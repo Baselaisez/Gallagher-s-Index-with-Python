@@ -449,3 +449,14 @@ Shamela holds no second edition of the book (author 830 lists only 9986) and no 
   copyright.» The package `content/samples/al-sira-al-nabawiyya-nadwi` reads ONLY al-Nadwī's matn: the hashiya, the editor's lineage tree
   (Shamela pp. 146–148, «من إضافات المحقق») and the editor's square-bracketed headings («بين المعقوفتين», his preface p. 2–3) are never authored.
   The e-text carries only the shadda; it is kept, every other vowel is the package's. Re-run the builder when the cache is complete.
+
+### v365-S1 — Raʾfat al-Bāshā's «صور من حياة الصحابة» (`suwar-min-hayat-al-sahaba-src.txt`)
+
+- `suwar-min-hayat-al-sahaba-src.txt` — ʿAbd al-Raḥmān Raʾfat al-Bāshā (d. 1406 AH / 1986), «صور من حياة الصحابة», the publisher's new two-volume
+  edition (Shamela book 30089, https://shamela.ws/book/30089), Shamela pp. 1–700 (vol. 1 and the start of vol. 2), built by `tools/authoring/suwar_src.py`
+  (run with `python3 -I`; re-runnable) from the cached pages. House format `=== p. <shamela page> (<vol>:<printed page>) [<companion's chapter>] ===`, matn,
+  then «--- hashiya ---» (the book's word glosses — never authored). The e-text is FULLY VOWELLED and kept exactly as given, footnote markers «(١)» and the
+  ligature ﷺ included. The owner, 2026-11-30, in his words: «Copyright is not problem he has bestowed the rights to the ummah.» (Note: the publisher's
+  word on Shamela pp. 1–2 asserts its sole right to print and distribute the author's books — recorded here so the owner's statement can be weighed against it.)
+- Packages from it (each `tools/authoring/author_<slug>.py`, proved letter-for-letter and vowel-for-vowel against this file by the «v365-S1» smoke check):
+  `suwar-ma-bika-ya-umayr` (ʿUmayr ibn Saʿd, printed pp. 243–244), `suwar-amirukum-faqir` (Saʿīd ibn ʿĀmir, printed pp. 25–26).

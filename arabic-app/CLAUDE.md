@@ -18287,3 +18287,31 @@ Neither takes phonemes (both read the vowelled letters; Chatterbox needs NFKD or
   coqui-tts 0.28 (MPL-2.0) `--no-deps`; every checkpoint `torch.load(weights_only=True)`. Models deleted after their tests.
 - Not verified: Open.Bible audio licence (the dataset card says nothing; open.bible not tried), whether CC BY-SA would reach
   the generated audio, Resemble's training data, nothing judged by ear.
+
+## v365-S1 — middle-length stories from «صور من حياة الصحابة» (tag `stories365a`)
+
+The owner (2026-11-30): «Easy and middle level stories also important.»; of Raʾfat al-Bāshā's book: «Copyright is not problem he has bestowed the rights
+to the ummah.» — recorded verbatim and dated in all three attributions (`PERMISSION_*` in the kit). A restart: the first agent left only
+`tools/authoring/iqd_src.py` (the ʿIqd converter, untested, not used — no ʿIqd text was taken).
+
+- **Source**: `tools/authoring/suwar_src.py` (`python3 -I`) → `research/sources/suwar-min-hayat-al-sahaba-src.txt` (Shamela 30089, pp. 1–700, house format,
+  README entry). The e-text is FULLY VOWELLED and kept as given. NOTE for the owner: the publisher's word (Shamela pp. 1–2) claims the sole right to print the
+  author's books; the owner's statement is the basis used.
+- **Kit** `tools/authoring/stories365_common.py` (S2 may import it): the Ṭabaqāt DSL + `guard()` = the letters proof AND a vowel-for-vowel proof — each
+  sentence must be a run of the matn's words after the previous sentence, and every token must equal its e-text word with its vowels unless the package's
+  `OURS` declares the difference (an undeclared or an unused declaration stops the write); `manifest()` (pages, span, our vowels, kept-as-printed, cuts at
+  the print's pauses, hoca, permission); `finish()` (sibling prefix `suwar-`); `PART` that does not repeat a self-described وَ/فَ (the first audit caught
+  «الْوَاوُ اسْتِئْنَافِيَّةٌ، وَأَيْنَ الْوَاوُ …»); VK `pu` (passive muḍāriʿ), `us-hatta`, `us-lam`; `MUNADA`, `FA_IDHA`, `ISHARA_J`; DIPT `tanith-ujma` (حِمْص, the Alfiyya's «كَجُورَ»).
+- **Packages** (shelf `akhbar` «الْأَخْبَار وَالتَّرَاجِم»: `suwar-` appended to its test in `LIB_SOURCES`):
+  `suwar-ma-bika-ya-umayr` (L1; ʿUmayr ibn Saʿd comes back from Ḥimṣ on foot; printed pp. 243–244 = Shamela 238–239, one whole section; 2 ch / 22 s / 193 t;
+  0 vowel differences) · `suwar-amirukum-faqir` (L2; Saʿīd ibn ʿĀmir and the purse; printed pp. 25–26 = Shamela 20–21, two consecutive sections; 2 ch / 24 s /
+  183 t; one declared vowel: the shadda of «وَزَّعَهَا», e-text وَزَعَهَا). Long print sentences cut only at the print's own pauses (listed in each manifest).
+- **Levels** by the v358 index (scratch `stories365a/bin/lv.py`): ʿUmayr 3.02, Saʿīd 4.06 (3.06 + 1 for «إِنَّا لِلَّهِ …», al-Baqara 2:156, marked as a quotation).
+  Both sit ABOVE the shelf's L1 cluster (1.6–2.7, yunus-wa-al-hut 3.42 with its two verses) — every Ṣuwar passage read measures ≈ 9.5–11 words a sentence; the
+  L1 label is the owner's book choice at its easiest, for the hoca to confirm.
+- **Not done (budget)**: Level 3. Chosen and measured: Zayd ibn Ḥāritha chooses the Prophet over his father, Shamela pp. 208–209 «وَفِي مَوْسِمٍ مِنْ مَوَاسِمِ
+  الْحَجِّ» … «وَمَا أَنَا بِالَّذِي يُفَارِقُهُ أَبَدًا.» (213 words, two sections, no ﷺ; the Prophet's words in the print's parentheses). Rejected: Ibn Ḥudhāfa and
+  Caesar (pp. 37–39, 326 words > 320), al-Ḥārith's visit to ʿUmayr (pp. 240–242, 309 words — a good L2 if wanted), Thumāma (ﷺ ligatures throughout).
+- **Smoke** «v365-S1 — …» (before «v333 — the received imports»): the suwar-* set and its shelf, counts, levels, 180–320 tokens in 2–4 chapters, attribution
+  (Raʾfat al-Bāshā, source file, printed + Shamela pages, NO correction, pending), the permission verbatim and dated in en/tr/ar, every sentence a run of the
+  matn and every token's vowels the e-text's unless declared in the attribution. v333's akhbar pin now leaves out `suwar-*` (pinned here).

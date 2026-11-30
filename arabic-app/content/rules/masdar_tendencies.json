@@ -2,7 +2,7 @@
  "version": 1,
  "status": "induced",
  "note": "Tendencies of the Form I maṣdar, induced from the verbs the corpus recites and promoted through a gate (support, confidence, gain over the rule refined). A teacher may show them; the builder never applies them — a Form I maṣdar is recited.",
- "trained_on": 718,
+ "trained_on": 719,
  "gate": {
   "min_support": 12,
   "min_confidence": 0.6,
@@ -12,8 +12,8 @@
   "plurality_support": 24
  },
  "default": "فَعْل",
- "cv_accuracy": 0.5418,
- "cv_baseline": 0.4819,
+ "cv_accuracy": 0.5424,
+ "cv_baseline": 0.4812,
  "rules": [
   {
    "if": {
@@ -83,16 +83,6 @@
   },
   {
    "if": {
-    "class": "mithal",
-    "transitive": "yes"
-   },
-   "then": "فَعْل",
-   "support": 19,
-   "confidence": 0.789,
-   "kind": "majority"
-  },
-  {
-   "if": {
     "class": "sahih",
     "mudari": "i"
    },
@@ -114,11 +104,21 @@
   {
    "if": {
     "class": "mithal",
+    "transitive": "yes"
+   },
+   "then": "فَعْل",
+   "support": 20,
+   "confidence": 0.75,
+   "kind": "majority"
+  },
+  {
+   "if": {
+    "class": "mithal",
     "mazi": "a"
    },
    "then": "فَعْل",
-   "support": 26,
-   "confidence": 0.731,
+   "support": 27,
+   "confidence": 0.704,
    "kind": "majority"
   },
   {
@@ -166,8 +166,8 @@
     "transitive": "yes"
    },
    "then": "فَعْل",
-   "support": 382,
-   "confidence": 0.639,
+   "support": 383,
+   "confidence": 0.637,
    "kind": "majority"
   },
   {
@@ -175,8 +175,8 @@
     "class": "mithal"
    },
    "then": "فَعْل",
-   "support": 33,
-   "confidence": 0.636,
+   "support": 34,
+   "confidence": 0.618,
    "kind": "majority"
   },
   {
