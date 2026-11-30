@@ -18287,3 +18287,43 @@ Neither takes phonemes (both read the vowelled letters; Chatterbox needs NFKD or
   coqui-tts 0.28 (MPL-2.0) `--no-deps`; every checkpoint `torch.load(weights_only=True)`. Models deleted after their tests.
 - Not verified: Open.Bible audio licence (the dataset card says nothing; open.bible not tried), whether CC BY-SA would reach
   the generated audio, Resemble's training data, nothing judged by ear.
+
+## v365-M — set expressions and the verb's preposition (tag `sila365`)
+
+The owner (2026-11-30): «develop İBARİ FİİLLER section. And mutalliqat section … لا بد … لا سيما … تاب إلى = repentance to God and تاب على is
+God's forgiving … قال ب · قال في · نظر في · نظر إلى … Also voice has to be added in this section.» Everything is `pending-scholarly-review`.
+
+- **Built by script** (`tools/sila365.py <taalluq_raw.json> [<book dumps dir>]`; the raw is `node tools/sila365_mine.js prototype/reader.html
+  <out>` = for every token whose authored line names it a jārr: `GrammarAudit339.taalluqRead` of that line + `TaalluqEngine.of` over
+  `SentenceAnalyzer` rows). Writes `content/rules/ibari.json` (10.7 KB raw / 3.4 KB gz), `content/rules/sila.json` (93 KB / 15 KB gz) and,
+  with the dumps dir, `research/sources/ibari-sila-src.txt` (the 13 cited Shamela pages, verbatim). Stories are never touched:
+  attestations are refs `[story, chapter, sentence id, token, …]`; the reader shows the tokens' own words, authored lines, translations.
+- **Set expressions** (24 entries, 140 attestations, 9 with a book line): each = the words as vowelled in the stories (the vowels
+  identify it: لَا بُدَّ not بَدَّ), authored-line tests that the story's own iʿrāb reads it so (لَا بُدَّ: the 2nd word is «اسم لا»; وَلَا شَكَّ
+  where شَكَّ is a past verb is NOT matched), joint meaning en/tr, refs (`m=1` = the words are quoted «لفظ محكي», not used). Book lines:
+  Mughnī p.175 (لا سيما), Janā pp. 395–396 (لا جرم = لا بد، لا محالة), Janā p.171 (بينا/بينما), Mughnī p.388 (ما دام), Janā p.3
+  (كأنما two words), Janā p.14 (ليت شعري), Janā p.339 (حبذا). «عَلَى أَنَّ» / «مَعَ أَنَّ» must open a clause; the shelf's six «عَلَى أَنَّ»
+  all hang on a verb (يَدُلُّ عَلَى أَنَّ) → kept out, in `hoca`.
+- **The verb's preposition**: the mined table (583 verb × preposition pairs attested ≥ 3) + 43 SENSE rows (the owner's list, every
+  listed pair the shelf attests, and the clear ≥ 3 pairs). A ref counts only when the preposition is the very next word, or ≤ 3 words
+  on with only the verb's fāʿil between (فَتَابَ اللهُ عَلَيْهِمَا); 7 refs dropped by hand (`DROP`). 8 rows rest on a book line (Ibn
+  al-Qūṭiyya p.284 تاب على/إلى, p.113 نظر في/إلى, p.103 رغب في/عن, p.278 دعا إلى; Mughnī p.127 ذهب بـ); the other 35 say «in these
+  sentences:» and show them with their authored translations. **Voice (active/passive)**: a ref is `p` when the verb's line says
+  مجهول / نائب فاعل, or a past verb carries ḍamma on its first letter; the card then says «passive here» (85 refs). For the hoca: قَالَ عَنْ,
+  نَظَرَ لِـ, مَالَ عَنْ (no attestation), خَرَجَ عَلَى (two senses), عَمِلَ بِـ (not «acted upon»), and al-Uṣūl 25 s11 «وَحُدِّثْتُ» —
+  vowelled passive, its line calls the pronoun «فاعل».
+- **Reader** (`Sila365`, search `v365-M`): the word sheet (tabs Anlam / İʿrāb) gets a card under the header — «Birlikte: لَا بُدَّ — …» or
+  «Fiil + harf-i cer: تَابَ + عَلَى — …», the book line, «Karşılaştır: تَابَ إِلَى — …», Dinle, a link to the section; the other word(s)
+  lit in the sentence (`.s365-hl`, shown only while `body.sheet-open347`). Each word keeps its own sheet and line. The Jumla lab:
+  `renderJumlaOut` is wrapped — after its output, the same detection on the analysed rows (TaalluqEngine for the preposition).
+  The section: Atölye → «عِبَارَات» (Fahm group; `LAB_TOOLS` 41), two tabs İbârî · Müteallikāt, search (Arabic letters or meaning),
+  entry → meaning, parsing (the first attestation's authored lines), book line, examples (▶ Dinle = `Voice347.sentence(sen).text`,
+  «Cümleye git» = `jumpTo`); the mined table under the list. **Voice** = `Voice347.say` with `state.rate`, the no-voice notice
+  `Voice347.noneHtml()` — no audio files.
+- **Lazy**: IBARI365 / SILA365 are JSON strings; `tools/pubsplit.py` appends them to the late tables (last body slice); parsed on the first
+  card / section open; the door reads neither.
+- **Checks** (before v333): «v365 — set expressions» and «v365 — the verb's preposition» (book lines ⊂ source, refs resolve to tokens
+  spelling the expression / a verb of that lemma with its preposition after it, passive marks only on passive verbs, the owner's examples,
+  the page's strings = the files, the cards in the sheet with the partner lit, Dinle sends the words, typed «تاب الرجل الى ربه» / «تاب الله
+  عليه» show تَابَ + إِلَى / عَلَى each naming the other, 390 px, 44 px, examples jump; Sila365 read only by sheet / lab / Jumla).
+  **Older checks changed**: v317 (40 → 41 tools, Fahm 5 → 6) and v321 (41 heads; «عِبَارَات» is a rule head).

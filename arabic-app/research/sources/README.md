@@ -449,3 +449,10 @@ Shamela holds no second edition of the book (author 830 lists only 9986) and no 
   copyright.» The package `content/samples/al-sira-al-nabawiyya-nadwi` reads ONLY al-Nadwī's matn: the hashiya, the editor's lineage tree
   (Shamela pp. 146–148, «من إضافات المحقق») and the editor's square-bracketed headings («بين المعقوفتين», his preface p. 2–3) are never authored.
   The e-text carries only the shadda; it is kept, every other vowel is the package's. Re-run the builder when the cache is complete.
+
+**`ibari-sila-src.txt`** (v365-M · sila365, 2026-11-30) — the 13 Shamela pages cited by `content/rules/ibari.json` (set expressions) and
+`content/rules/sila.json` (the verb with its preposition), verbatim, one block per page (`tools/authoring/shamela_src.py` over the cached
+pages, then `tools/sila365.py` keeps only the cited ones): Ibn al-Qūṭiyya, «كتاب الأفعال» (shamela.ws/book/16406, pp. 103, 113, 278, 284);
+Ibn Hishām, «مغني اللبيب» (shamela.ws/book/6972, pp. 127, 175, 388); al-Murādī, «الجنى الداني في حروف المعاني» (shamela.ws/book/26099,
+pp. 3, 14, 171, 339, 395, 396). The e-texts' own vowels only — nothing added. Every `ar` of a book line in the two JSON files is cut from
+this file by script and proved a substring of it by the smoke check «v365 — …». Public domain (the owner's list, 2026-11-30).
