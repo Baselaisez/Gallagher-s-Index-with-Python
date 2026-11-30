@@ -3330,6 +3330,99 @@ details.deep > summary, details.book-ex > summary, .set-group .rv344-sw { min-he
 .lib-mode header.app > h1.story-title { font-size: min(2.1rem, 8.9vw); }
 /* (9) the Guide's «?» beside the shelf's filter */
 .lib-filter .door-help { flex: none; font-weight: 700; font-size: var(--t-md); }
+/* ===== v366-D — design: visuals that carry meaning, and the ten fixes of the 2026-11-30 look (CLAUDE.md «v366-D»). Tokens only;
+   no animation; every picture is drawn here or by Vis366 when its page opens. ===== */
+:root { --stroke366: 1.75; --cell366: 14px; --sheettop366: calc(var(--tap) + var(--s3));
+  --lad366: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 12'%3E%3Cpath d='M0 9h2.5v3H0zM3.5 7.2H6V12H3.5zM7 5.4h2.5V12H7zM10.5 3.6H13V12h-2.5zM14 1.8h2.5V12H14zM17.5 0H20v12h-2.5z'/%3E%3C/svg%3E");
+  --find366: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M10 6h20l8 8v28H10z'/%3E%3Cpath d='M30 6v8h8M16 20h12M16 26h8'/%3E%3Ccircle cx='29' cy='31' r='6'/%3E%3Cpath d='M33.5 35.5L40 42'/%3E%3C/svg%3E"); }
+/* (1) the level ladder: six steps, the story's level and every step under it filled (one element, a mask; --n = the level) */
+.lad366 { display: inline-block; flex: none; width: 24.5px; height: 14px; margin-inline-end: .4em; vertical-align: -2px;
+  background: linear-gradient(to right, currentColor calc(var(--n) * 4.083px), color-mix(in srgb, currentColor 30%, transparent) 0);
+  -webkit-mask: var(--lad366) 0 0 / 100% 100% no-repeat; mask: var(--lad366) 0 0 / 100% 100% no-repeat; }
+/* (2) the story's reading progress as a ring in the header's chip row (read sentences / all, the stored progress) */
+.chip.prog366 { display: inline-flex; align-items: center; gap: .35em; }
+.ring366 { width: 16px; height: 16px; flex: none; transform: rotate(-90deg); }
+.ring366 circle { fill: none; stroke-width: 3.2; }
+.ring366 .bg { stroke: var(--line); } .ring366 .fg { stroke: var(--ok); stroke-linecap: round; }
+/* (3) the day's lesson as a path: the rail between two steps turns green once the upper step is done */
+.today-card .tc-steps > li { position: relative; }
+.today-card .tc-steps > li:not(:last-child)::after { content: ""; position: absolute; inset-inline-start: 11px; top: 34px; width: 2px; height: 20px;
+  background: var(--line); border-radius: 1px; pointer-events: none; }
+.today-card .tc-steps > li.d366:not(:last-child)::after { background: var(--ok); }
+/* (4) the course map: one cell per unit, in the book's order, a row per part / bāb */
+.map366 { margin: var(--s2) 0 var(--s3); font-family: var(--ui-font); }
+.map366 svg { display: block; width: 100%; max-width: calc(18 * (var(--cell366) + 3px)); height: auto; }
+.map366 rect { fill: var(--panel); stroke: var(--line); stroke-width: 1; }
+.map366 rect.d { fill: var(--ok); stroke: var(--ok); } .map366 rect.c { stroke: var(--accent); stroke-width: 2.5; }
+.map366 text { font: 600 9px var(--ui-font); fill: var(--ink-soft); }
+.map366 .k366 { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s1); font-size: var(--t-xs); color: var(--ink-soft); }
+.map366 .k366 i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; border: 1px solid var(--line); margin-inline-end: .35em; vertical-align: -1px; }
+.map366 .k366 i.d { background: var(--ok); border-color: var(--ok); } .map366 .k366 i.c { border: 2px solid var(--accent); }
+/* (5) the sentence's skeleton: the authored roles as boxes in reading order */
+.dg366 { margin: var(--s2) 0 var(--s3); padding: var(--s2) var(--s3); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); font-family: var(--ui-font); }
+.dg366 figcaption { font-size: var(--t-xs); color: var(--ink-soft); font-weight: 600; margin-bottom: var(--s1); }
+.dg366-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--s1) 0; direction: rtl; }
+.dg366-n { display: grid; justify-items: center; gap: 0; min-width: var(--tap); min-height: var(--tap); padding: var(--s1) var(--s2); border: 1px solid var(--line);
+  border-top: 3px solid var(--rc366, var(--accent)); border-radius: var(--r-sm); background: var(--ground); color: var(--ink); font: inherit; cursor: pointer; }
+button.dg366-n:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dg366-n .w { font-family: var(--ar-font); font-size: 1.2rem; line-height: 1.9; }
+.dg366-n .r { font-family: var(--ar-font); font-size: var(--t-md); line-height: 1.6; color: var(--rc366, var(--accent)); font-weight: 700; }
+.dg366-n small { font-size: var(--t-xs); color: var(--ink-soft); direction: ltr; }
+.dg366-n.ghost { border-style: dashed; border-top-style: solid; cursor: default; }
+.dg366-n[data-r="fil"] { --rc366: var(--accent); } .dg366-n[data-r="fail"] { --rc366: var(--role-fail); } .dg366-n[data-r="maful"] { --rc366: var(--role-maful); }
+.dg366-n[data-r="mubtada"] { --rc366: var(--role-mubtada); } .dg366-n[data-r="khabar"] { --rc366: var(--role-khabar); }
+.dg366-l { flex: 0 1 18px; min-width: 10px; height: 2px; background: var(--ink-soft); position: relative; }
+.dg366[data-kind="verbal"] .dg366-l::after { content: ""; position: absolute; left: -1px; top: -4px; border: 5px solid transparent; border-right: 6px solid var(--ink-soft); border-left: 0; }
+.dg366[data-kind="nominal"] .dg366-l { height: 6px; background: none; border-block: 2px solid var(--ink-soft); }
+/* (6) the Atölye's groups: one glyph each, one stroke */
+.pg366 { width: 20px; height: 20px; flex: none; vertical-align: -4px; margin-inline-end: .4em; color: var(--accent);
+  fill: none; stroke: currentColor; stroke-width: var(--stroke366); stroke-linecap: round; stroke-linejoin: round; }
+/* (7) set expressions: the words as tiles, joined, one meaning under them; the verb with its prepositions as branches */
+.ib366 { margin: var(--s2) 0 var(--s3); font-family: var(--ui-font); text-align: center; }
+.ib366-row { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: stretch; direction: rtl; }
+.ib366-w { font-family: var(--ar-font); font-size: 1.35rem; line-height: 2; padding: 0 var(--s3); border: 2px solid var(--accent); background: var(--accent-soft); color: var(--ink); }
+.ib366-w:first-child { border-start-start-radius: var(--r-md); border-end-start-radius: var(--r-md); }
+.ib366-w:last-child { border-start-end-radius: var(--r-md); border-end-end-radius: var(--r-md); }
+.ib366-w + .ib366-w { border-inline-start: 2px dashed var(--accent); }
+.ib366-b { margin: var(--s1) auto 0; max-width: 18rem; padding-top: var(--s1); border: 2px solid var(--accent); border-top: 0; border-radius: 0 0 var(--r-md) var(--r-md); height: 8px; }
+.ib366 p { margin: var(--s1) 0 0; font-size: var(--t-sm); color: var(--ink); }
+.ib366 p b { color: var(--accent); }
+.sl366 { margin: var(--s2) 0 var(--s3); font-family: var(--ui-font); text-align: center; }
+.sl366-v { display: inline-block; font-family: var(--ar-font); font-size: 1.45rem; line-height: 1.9; padding: 0 var(--s4); border-radius: var(--r-full); background: var(--accent); color: var(--accent-ink); }
+.sl366-t { width: 2px; height: 14px; margin: 0 auto; background: var(--accent); }
+.sl366-bs { display: grid; grid-template-columns: repeat(var(--k), minmax(0, 1fr)); gap: 0 var(--s2); direction: rtl; position: relative; }
+.sl366-bs[data-k="1"] { max-width: 14rem; margin: 0 auto; }
+.sl366-b { position: relative; padding-top: 14px; direction: ltr; }
+.sl366-b::before { content: ""; position: absolute; top: 0; left: 50%; width: 2px; height: 14px; background: var(--accent); }
+.sl366-bs:not([data-k="1"]) .sl366-b::after { content: ""; position: absolute; top: 0; height: 2px; background: var(--accent); left: calc(-1 * var(--s2) / 2); right: calc(-1 * var(--s2) / 2); }
+.sl366-bs:not([data-k="1"]) .sl366-b:first-child::after { right: 50%; }   /* the grid runs right to left: the first branch is the rightmost */
+.sl366-bs:not([data-k="1"]) .sl366-b:last-child::after { left: 50%; }
+.sl366-c { display: grid; gap: 2px; justify-items: center; width: 100%; min-height: var(--tap); box-sizing: border-box; padding: var(--s1); border: 1px solid var(--line); border-radius: var(--r-md);
+  background: var(--panel); color: var(--ink); font: inherit; font-size: var(--t-xs); line-height: var(--lh-tight); cursor: pointer; }
+.sl366-c [lang="ar"] { font-family: var(--ar-font); font-size: 1.2rem; line-height: 1.8; color: var(--accent); font-weight: 700; }
+.sl366-c[aria-current] { border: 2px solid var(--accent); background: var(--accent-soft); cursor: default; }
+.sl366 > p { margin: var(--s2) 0 0; font-size: var(--t-xs); color: var(--ink-soft); }
+/* (8) empty states: a page with a magnifier — nothing was found — in the accent, one sentence under it */
+.e366::before { content: ""; display: block; width: 44px; height: 44px; margin: var(--s3) auto var(--s2); background: color-mix(in srgb, var(--accent) 70%, transparent);
+  -webkit-mask: var(--find366) center / contain no-repeat; mask: var(--find366) center / contain no-repeat; }
+.e366 { text-align: center; color: var(--ink-soft); }
+/* (9) one type family for the interface (v351's rule carried to the pages it had not reached): the Atölye's group heads and search,
+   the expressions' lists and pages, the two courses' pages, the games' group heads, the sentence sheet's score line, Settings' buttons;
+   the Arabic inside them keeps the reading face */
+.lab-group h4, .lab-home #labSearch, .s365-list, .s365-det, .s365-card, .iz351, .game-group, .tq-score, .set-group button, .j365-ch h4 small { font-family: var(--ui-font); }
+.s365-list [lang="ar"], .s365-det [lang="ar"], .s365-card [lang="ar"], .iz351 [lang="ar"], .iz351 .iz-u-ar, .game-group .ar { font-family: var(--ar-font); }
+.lab-group h4 { display: flex; align-items: center; gap: .35em; }
+.lab-group h4 .pg366 { margin-inline-end: 0; }
+/* (10) the story's line under its title sat on the cover's medallion: a halo of the page's ground keeps every letter clear */
+body:not(.lib-mode) header.app > .story-sub { text-shadow: 0 0 3px var(--ground), 0 0 6px var(--ground), 0 0 10px var(--ground); color: var(--ink); }
+/* (11) the sentence sheet's table fit a 360 px phone (a long gloss pushed it 7 px wide) */
+table.irab-sheet td { overflow-wrap: anywhere; }
+table.irab-sheet td.w small { display: block; overflow-wrap: anywhere; }
+/* (12) a sheet's own scroll-into-view (the Atölye rail, a detail page) stops below the sticky close bar, not under it */
+.sheet .labrail > button, .sheet .s365-det, .sheet .iz351 { scroll-margin-top: var(--sheettop366); }
+/* (13) the expressions' search field wore the browser's white box on every theme: the Atölye search's own look */
+#s365q { padding: 0 var(--s3); border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); color: var(--ink); font: var(--t-md) var(--ui-font); }
+/* v366-D end */
 
 </style>
 
@@ -5920,7 +6013,7 @@ function renderLibrary(){
       <div class="meta-row">
         ${isNewStory(st) ? `<span class="chip newchip">${ui().newBadge}</span>` : ""}
         ${srcName(st) ? `<span class="chip src">${srcName(st)}</span>` : ""}
-        <span class="chip level">${ui().level} ${st.level} \u00b7 ${levelName(st)}</span>
+        <span class="chip level">${ladder366(st.level)}${ui().level} ${st.level} \u00b7 ${levelName(st)}</span>
         <span class="chip">${chapterCount148(st)} ${ui().chaptersWord}</span>
         <span class="chip">${accessLabel(st)}</span>
         ${isFreeThisWeek(st) ? `<span class="chip freeweek">${ui().freeWeek}</span>` : ""}
@@ -8414,12 +8507,16 @@ if (window.requestIdleCallback) requestIdleCallback(() => boot347(), { timeout: 
 function showSheet(){
   const ae = document.activeElement;
   if (!sheet.classList.contains("show")) SHEET_OPENER = ae && ae !== document.body && !sheet.contains(ae) ? ae : null;
+  /* (v366-D) a sheet opened from closed starts at its top: it kept the last sheet's scroll, so a new sheet's head (and the Atölye's rail)
+     opened under the close bar. Only when nothing scrolled it since it closed (a caller that places it first keeps its place). */
+  if (!sheet.classList.contains("show") && sheet.dataset.y366 != null) { const y = +sheet.dataset.y366; if (sheet.scrollTop === y || sheet.scrollTop === sheet.scrollHeight - sheet.clientHeight) sheet.scrollTop = 0; delete sheet.dataset.y366; }
   sheet.classList.add("show"); scrim.classList.add("show"); document.body.classList.add("sheet-open347");
   const x = document.getElementById("sheetClose"); if (x) { const c = ui().close340 || "Close"; x.setAttribute("aria-label", c); x.title = c; }
   if (!sheet.contains(ae) && !(ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))) { try { sheet.focus({ preventScroll: true }); } catch (e) {} }
 }
 function closeSheet(){
   const wasOpen = sheet.classList.contains("show"), ae = document.activeElement;
+  if (wasOpen && sheet.scrollTop) sheet.dataset.y366 = sheet.scrollTop;   /* (v366-D) read by showSheet */
   sheet.classList.remove("show"); scrim.classList.remove("show"); document.body.classList.remove("sheet-open347");
   if (wasOpen && SHEET_OPENER && SHEET_OPENER.isConnected && (sheet.contains(ae) || ae === document.body || !ae)) { try { SHEET_OPENER.focus({ preventScroll: true }); } catch (e) {} }
   if (wasOpen) SHEET_OPENER = null;
@@ -20466,7 +20563,7 @@ function renderFahmOut(){
       const pick = conjState.fahmPick >= 0 && conjState.fahmPick < a.v.words.length ? conjState.fahmPick : -1;
       const rows = a.items.map((x, i) => `<tr class="${x.how === "root" || !x.gloss ? "approx" : ""}"><td class="ar">${E(x.out)}</td><td>${x.lemma ? `<span lang="ar">${E(x.lemma)}</span> · ` : ""}${E(FahmEngine.sense(x.gloss, lang) || u.fahmUnknown)}${x.how === "root" ? `<small>${u.fahmByRoot}${x.root ? " · " + E(x.root) : ""}</small>` : x.how === "pattern" ? `<small>${u.fahmByPattern.replace("{w}", x.wazn || "")}${x.root ? " · " + E(x.root) : ""}</small>` : ""}</td><td>${E(a.structure[i].lbl)}${typeof x.head === "number" && a.v.words[x.head] ? `<small>← ${E(a.v.words[x.head].out)}</small>` : ""}</td><td>${E(FahmEngine.sarf(x, lang))}</td></tr>`).join("");
       const feats = a.features.map(f => `<li>${f.note ? `<button class="qw-note" data-note="${E(f.note)}" title="${E(T(GRAMMAR[f.note].title))}">§</button> ` : ""}<span lang="ar">${E(f.ar)}</span> — ${E(f.lbl)} <small lang="ar">(${E(f.words.join("، "))})</small></li>`).join("");
-      const nfeats = a.nearFeatures.map(f => `<li><button class="qw-note" data-note="${E(f.note)}">§</button> ${E(f.title)} <small>×${f.n}</small></li>`).join("");
+      const nfeats = a.nearFeatures.map(f => `<li><button class="qw-note" data-note="${E(f.note)}" title="${E(f.title)}" aria-label="${E(f.title)}">§</button> ${E(f.title)} <small>×${f.n}</small></li>`).join("");
       const sharedSet = new Set(a.near.flatMap(n => n.shared));
       const near = a.near.length ? a.near.map(n => `<li><button class="fahm-jump qw-note" data-jump="${E(n.st.id)}|${E(n.sn.id)}|${n.ch.n}" title="${E(u.fahmJump)}">↗</button><span class="ar">${(n.sn.tokens || []).map(t => sharedSet.has(t.s.full) ? `<mark>${E(t.s.full)}</mark>` : E(t.s.full)).join(" ")}</span><small>${E(T(n.st.title))}${n.sn.translation ? " — " + E(T(n.sn.translation)) : ""}</small></li>`).join("") : `<li><small>${u.fahmNearNone}</small></li>`;
       out.innerHTML = dabtLineHtml(a.v, { compare: false, pick }) +
@@ -48585,7 +48682,7 @@ function innaLegendHtml(lang){
     <div class="ref-group"><span class="ar" lang="ar">مَوَاضِعُ الْكَسْرِ</span><span>${ui().innaKasrSeats}</span></div><ul class="shop-list">${li("kasr")}</ul>
     <div class="ref-group"><span class="ar" lang="ar">مَوَاضِعُ الْفَتْحِ</span><span>${ui().innaFathSeats}</span></div><ul class="shop-list">${li("fath")}</ul>
     <div class="ref-group"><span class="ar" lang="ar">مَا جَازَ فِيهِ الْوَجْهَانِ</span><span>${ui().innaBothSeats}</span></div><ul class="shop-list">${li("both")}</ul>
-    ${GRAMMAR["mawadi-kasr-inna"] ? `<p class="ref-intro"><button class="qw-note" data-note="mawadi-kasr-inna">§</button> ${E(T(GRAMMAR["mawadi-kasr-inna"].title))}${GRAMMAR["inna-am-anna"] ? ` · <button class="qw-note" data-note="inna-am-anna">§</button> ${E(T(GRAMMAR["inna-am-anna"].title))}` : ""}</p>` : ""}
+    ${GRAMMAR["mawadi-kasr-inna"] ? `<p class="ref-intro"><button class="qw-note" data-note="mawadi-kasr-inna" title="${E(T(GRAMMAR["mawadi-kasr-inna"].title))}">§</button> ${E(T(GRAMMAR["mawadi-kasr-inna"].title))}${GRAMMAR["inna-am-anna"] ? ` · <button class="qw-note" data-note="inna-am-anna" title="${E(T(GRAMMAR["inna-am-anna"].title))}">§</button> ${E(T(GRAMMAR["inna-am-anna"].title))}` : ""}</p>` : ""}
   </details>`;
 }
 function renderInnaOut(){
@@ -52232,7 +52329,7 @@ const Khilaf344 = {
   of(ids){ const out = []; (ids || []).forEach(id => (this.index().get(id) || []).forEach(r => { if (!out.includes(r)) out.push(r); })); return out.sort((a, b) => a.n - b.n); },
   rowsHtml(ids, gid){ const rs = this.of(ids); if (!rs.length) return ""; const U = ui(), E = escapeAttr, g = E(gid || (ids || [])[0] || "");
     return `<div class="kh344" data-khg="${g}">${rs.slice(0, 2).map(r => `<button class="kh344-row" data-khn="${r.n}" data-khg="${g}">${E(U.kh344Row)} <span lang="ar" dir="rtl">${E(InsafData.show(r.title_ar))}</span> →</button>`).join("")}${
-      rs.length > 2 ? `<button class="kh344-more" data-khmore="${E(rs.map(r => r.n).join(","))}" data-khg="${g}">+${rs.length - 2}</button>` : ""}</div>`; },
+      rs.length > 2 ? `<button class="kh344-more" data-khmore="${E(rs.map(r => r.n).join(","))}" data-khg="${g}" aria-label="${E(ui().kh366More.replace("{n}", rs.length - 2))}" title="${E(ui().kh366More.replace("{n}", rs.length - 2))}">+${rs.length - 2}</button>` : ""}</div>`; },
   open(ns, gid){ const U = ui(), E = escapeAttr, back = this.backFn(gid);
     const rs = ns.map(n => InsafData.get(n)).filter(Boolean);
     sheetInner.innerHTML = `<div class="backrow"><button id="kh344Back">${E(U.back)}</button></div><h3 class="welcome-h">${E(U.kh344Title)}</h3>
@@ -52499,7 +52596,7 @@ function renderLibrarySkeleton(){
     card.innerHTML = `<div class="cover" style="background-image:url('${coverArt(st)}')"></div>
       <div class="t" lang="ar">${st.title.ar}</div>
       <div class="s">${T(st.subtitle) || T(st.title) || ""}</div>
-      <div class="meta-row"><span class="chip level">${ui().level} ${st.level} \u00b7 ${levelName(st)}</span><span class="chip">${st.chapters} ${ui().chaptersWord}</span></div>`;
+      <div class="meta-row"><span class="chip level">${ladder366(st.level)}${ui().level} ${st.level} \u00b7 ${levelName(st)}</span><span class="chip">${st.chapters} ${ui().chaptersWord}</span></div>`;
     card.addEventListener("click", () => { PENDING_OPEN = st.id; showToast(ui().loadingStory); });
     storyEl.appendChild(card);
   });
@@ -52665,7 +52762,7 @@ body.sheet-open347 .word.s365-hl { background: var(--accent-soft); outline: 1px 
 .s365-tbl td { border-bottom: 1px solid var(--line); padding: var(--s1); color: var(--ink); }
 #s365q { width: 100%; min-height: 44px; box-sizing: border-box; }`; document.head.appendChild(s); },
   bookName(b){ const ib = this.ib(); const x = ib && ib.books && ib.books[b]; return x ? x[this.L()] : b; },
-  bookHtml(bk){ return (bk || []).map(b => `<div class="s365-book"><p lang="ar" dir="rtl" class="s365-ar">${this.E(b.ar)}</p><p class="s365-mut">${this.E(this.bookName(b.b))} · ${this.E(ui().s365Page)} ${this.E(b.pr)} (shamela ${this.E(b.p)})</p></div>`).join(""); },
+  bookHtml(bk){ return (bk || []).map(b => `<div class="s365-book"><p lang="ar" dir="rtl" class="s365-ar">${this.E(b.ar)}</p><p class="s365-mut">${this.E(this.bookName(b.b))} · ${this.E(ui().s365Page)} ${this.E(b.pr)} · ${this.E(ui().s366Shamela)} ${this.E(b.p)}</p></div>`).join(""); },
   sayBtn(text){ return `<button class="chip" type="button" data-s365-say="${this.E(text)}" aria-label="${this.E(ui().s365Listen)}">${IconSet.svg("volume")} ${this.E(ui().wsListen340)}</button>`; },
   // ---- the word sheet's cards ----
   sheetHtml(tok){ try { if (!wordCtx || !wordCtx.sen || !wordCtx.sen.tokens || wordCtx.sen.tokens[wordCtx.ti] !== tok) return "";
@@ -52722,7 +52819,7 @@ body.sheet-open347 .word.s365-hl { background: var(--accent-soft); outline: 1px 
     if (this.open1) { const e = list.find(x => x.id === this.open1); if (e) { o.innerHTML = this.detail(e); o.querySelector("[data-s365-back]").addEventListener("click", () => { this.open1 = null; this.out(body); }); return; } }
     const xs = list.filter(e => this.hit(e, this.q.trim()));
     o.innerHTML = `<ul class="s365-list">${xs.map(e => `<li><button type="button" data-s365-id="${this.E(e.id)}"><span>${this.E(e[L])}</span><span lang="ar" dir="rtl" class="s365-ar">${this.E(e.ar || (e.verb + " " + (e.prep || U.s365Obj)))}</span></button></li>`).join("")}</ul>`
-      + (xs.length ? "" : `<p class="empty">${this.E(U.s365Empty)}</p>`) + (this.tab === "sl" && !this.q.trim() ? this.tableHtml() : "");
+      + (xs.length ? "" : `<p class="empty e366">${this.E(U.s365Empty)}</p>`) + (this.tab === "sl" && !this.q.trim() ? this.tableHtml() : "");
     o.querySelectorAll("[data-s365-id]").forEach(b => b.addEventListener("click", () => { this.open1 = b.dataset.s365Id; this.out(body); const d = o.querySelector(".s365-det"); if (d) d.scrollIntoView({ block: "start" }); })); },
   tableHtml(){ const U = ui(), t = this.sl().table.slice(0, 80);
     return `<h3 class="s365-k">${this.E(U.s365Table)}</h3><p class="s365-mut">${this.E(U.s365TableNote)}</p><table class="s365-tbl"><tbody>${t.map(r => `<tr><td lang="ar" dir="rtl">${this.E(r.v)} + ${this.E(r.p)}</td><td>${r.n}</td></tr>`).join("")}</tbody></table>`; },
@@ -52730,7 +52827,8 @@ body.sheet-open347 .word.s365-hl { background: var(--accent-soft); outline: 1px 
     const ar = sen.tokens.map((t, j) => tis.includes(j) ? `<mark>${this.E(t.s.full)}</mark>` : this.E(t.s.full)).join(" ");
     const v = r.length > 5 && r[5] === "p" ? ` · ${this.E(U.s365Passive)}` : "";
     return `<div class="s365-ex"><p lang="ar" dir="rtl" class="s365-sen">${ar}</p><p>${this.E(T(sen.translation))}</p>
-      <div class="s365-row"><button class="chip" type="button" data-s365-sen="${this.E(JSON.stringify(r.slice(0, 3)))}">${IconSet.svg("volume")} ${this.E(U.wsListen340)}</button><button class="chip" type="button" data-s365-go="${this.E(JSON.stringify(r.slice(0, 4)))}">${this.E(U.s365Go)}</button></div><p class="s365-mut">${this.E(r[0])} · ${r[1]}${v}</p></div>`; },
+      <div class="s365-row"><button class="chip" type="button" data-s365-sen="${this.E(JSON.stringify(r.slice(0, 3)))}">${IconSet.svg("volume")} ${this.E(U.wsListen340)}</button><button class="chip" type="button" data-s365-go="${this.E(JSON.stringify(r.slice(0, 4)))}">${this.E(U.s365Go)}</button></div><p class="s365-mut">${this.where366(r)}${v}</p></div>`; },
+  where366(r){ const st = STORIES.find(s => s.id === r[0]); return st && st.title ? `<span lang="ar" dir="rtl">${this.E(st.title.ar)}</span> · ${this.E(ui().chapter)} ${this.E(chOrd362(st, r[1]))}` : this.E(r[0]) + " · " + r[1]; },   /* (v366-D) the story by its title */
   detail(e){ const U = ui(), L = this.L(), isIb = this.tab === "ib";
     let h = `<div class="s365-det"><button class="chip" type="button" data-s365-back>← ${this.E(isIb ? U.s365IbTab : U.s365SilaTab)}</button>`;
     if (isIb) {
@@ -52892,7 +52990,7 @@ class Jana365 {
     const hs = d.harfs.filter(h => this.match(h, this.q));
     box.innerHTML = hs.length ? d.ch.map((c, k) => { const xs = hs.filter(h => h.ch === k + 1); return xs.length ? `<section class="j365-ch"><h4 lang="ar" dir="rtl">${this.E(c)} <small>${xs.length}</small></h4>${xs.map(h =>
       `<details class="j365h" data-j="${h.id}"><summary><b lang="ar" dir="rtl">${this.E(h.fv || h.f)}</b> <span lang="ar" dir="rtl">${this.E(h.t)}</span> <small>${ui().jana365Senses.replace("{n}", this.nSenses(h))} · ${ui().jana365Pages.replace("{a}", h.pr[0]).replace("{b}", h.pr[1])}</small></summary><div class="j365b"></div></details>`).join("")}</section>` : ""; }).join("")
-      : `<p class="ref-intro">${ui().jana365NoHit.replace("{q}", this.E(this.q))}</p>`;
+      : `<p class="ref-intro e366">${ui().jana365NoHit.replace("{q}", this.E(this.q))}</p>`;
     box.querySelectorAll("details.j365h").forEach(el => el.addEventListener("toggle", () => { if (el.open) this.fill(el); })); }
   static fill(el){ const b = el.querySelector(".j365b"); if (!b || b.dataset.done) return; const h = this.data().byId.get(el.dataset.j); b.dataset.done = "1";
     b.innerHTML = `<p class="j365-ar" lang="ar" dir="rtl">${this.E(h.h)}</p><div class="j365-row">${this.cite([0, "", h.h, h.p[0]])}${this.say(h.h)}</div>${this.groupsHtml(h, [], true)}<p class="j365-note">${ui().jana365Ours}</p>`; }
@@ -53000,6 +53098,126 @@ Object.assign(L.tr, {
   jana365Intro: "Murâdî'nin «el-Cenâ ed-Dânî»de ele aldığı bütün harfler, harf sayısına göre; saydığı anlamlar ve her biri için kendi satırı.",
   jana365Search: "Harf veya anlam ara (لا, istisnâ, sebep…)", jana365Pages: "s. {a}–{b}", jana365NoHit: "«{q}» ile eşleşen harf yok.", jana365None: "Harfler kitabı henüz yükleniyor." });
 // ── v365-N END
+// ── v366-D BEGIN · design: visuals that carry meaning (the owner, 2026-11-30: «Design increasing also needed with some visuals» ·
+// «speed and consumer friendly optimisation is the most crucial»). Every picture reads data the app already keeps and is built when its
+// page opens (nothing at boot beyond a 60-byte span in each shelf card's level chip): the level ladder (the story's level), the story's
+// ring (state.progress through storyStats), the day's lesson path (the steps' own «done»), the courses' maps (qissa-alfiyya358 /
+// qissa-izhar351 «done» + «cur»), the sentence's skeleton (the AUTHORED iʿrāb lines' heads — nothing is drawn when a role is missing),
+// the expressions' joined tiles and the verb's preposition branches (IBARI365 / SILA365). CSS: «v366-D» at the end of the main <style>.
+function ladder366(lv){ const n = Math.min(6, Math.max(1, Math.round(+lv) || 1)); return `<span class="lad366" style="--n:${n}" data-lv="${n}" aria-hidden="true"></span>`; }
+const Vis366 = {
+  E(s){ return escapeAttr(s == null ? "" : String(s)); },
+  // ---- the story's ring: read / all sentences, the stored progress ----
+  ringSvg(read, total){ const C = 2 * Math.PI * 6.4, f = total ? Math.min(1, read / total) : 0;
+    return `<svg class="ring366" viewBox="0 0 16 16" aria-hidden="true"><circle class="bg" cx="8" cy="8" r="6.4"/><circle class="fg" cx="8" cy="8" r="6.4" stroke-dasharray="${(C * f).toFixed(2)} ${C.toFixed(2)}"${f ? "" : ' stroke-opacity="0"'}/></svg>`; },
+  progChip(st){ if (!st) return ""; const { total, read } = storyStats(st); if (!total) return ""; const lbl = ui().p366Story.replace("{r}", read).replace("{n}", total);
+    return `<span class="chip prog366" id="prog366" role="img" aria-label="${this.E(lbl)}" title="${this.E(lbl)}" data-read="${read}" data-total="${total}">${this.ringSvg(read, total)}${read}/${total}</span>`; },
+  refreshRing(){ const c = document.getElementById("prog366"); if (!c || !CUR) return; if (String(storyStats(CUR).read) === c.dataset.read) return;   /* a read already counted writes nothing */
+    const h = this.progChip(CUR); if (h) c.outerHTML = h; },
+  // ---- the sentence's skeleton, from the AUTHORED lines' heads ----
+  bare(s){ return stripAr(String(s || "")).normalize("NFC").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي"); },
+  // the token's OWN head clause: the line cut at its commas, a clause about a prefixed / suffixed letter («الْفَاءُ عَاطِفَةٌ»,
+  // «وَالْهَاءُ ضَمِيرٌ …») skipped, the word itself dropped where the line opens with it
+  head(tok){ const ar = tok && tok.irab && tok.irab.ar; if (!ar) return ""; const w = this.bare(tok.s && tok.s.full).replace(/[^ء-ي]/g, ""), ws = [w, w.replace(/^[وف]/, "")];
+    for (let c of this.bare(ar).split(/[،,.؛]/)) { c = c.trim().replace(/^و(?=(فعل|فاعل|مفعول|مبتدا|خبر))/, ""); if (!c) continue;
+      const f = c.split(/\s+/); if (f.length > 1 && ws.includes(f[0]) && !/^(فعل|فاعل|مفعول|مبتدا|خبر)/.test(c)) f.shift(); c = f.join(" ");
+      if (/^و?ال(واو|فاء|باء|لام|كاف|سين|همزة|تاء|هاء|ياء|نون|ميم|الف)\s/.test(c) || /^و?(نا|هم|هما|كم) /.test(c)) continue;
+      return c; } return ""; },
+  // fil · fail · maful · mubtada · khabar from the head; "x" a verb or role the picture does not draw (nāqiṣ, passive, a nāsikh's
+  // noun or predicate); "p" a word that may stand before the sentence's anchor (a particle, a jarr phrase, a ẓarf); "o" anything else
+  roleOf(tok){ const c = this.head(tok); if (!c) return "o"; const all = this.bare(tok.irab.ar);
+    if (/^فعل (ماض|مضارع|امر)/.test(c)) return /ناقص|ناسخ|للمجهول|جامد|نائب/.test(all) ? "x" : "fil";
+    const m = /^(فاعل|مفعول به|مبتدا|خبر)( \S+)?/.exec(c) || (!/جمل/.test(c) && /في محل (?:رفع|نصب) (فاعل|مفعول به|مبتدا|خبر)( \S+)?/.exec(c));
+    if (!m) return /^اسم (ان|كان|لا|ما|ليس|لكن|ليت|لعل|اصبح|صار|ظل|كاد)/.test(c) ? "x" : /^(حرف|اسم مجرور|مجرور|مضاف اليه|ظرف|شبه)/.test(c) ? "p" : "o";
+    const r = { "فاعل": "fail", "مفعول به": "maful", "مبتدا": "mubtada", "خبر": "khabar" }[m[1]];
+    if (r === "khabar" && m[2] && !/^ (المبتدا|مرفوع|مقدم|ثان|مبني|اول|في)$/.test(m[2])) return "x";
+    if (r === "fail" && /نائب/.test(c)) return "x";
+    return r; },
+  // the hidden doer the verb's own line names («وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ هُوَ»): its word as the line vowels it
+  hidden(tok){ const ar = String(tok.irab.ar).normalize("NFC"); if (!/الْ?فَاعِلُ?\s*(ضَمِيرٌ\s*)?مُسْتَتِرٌ/.test(ar) && !/الفاعل (ضمير )?مستتر/.test(this.bare(ar))) return null;
+    const m = /تَقْدِيرُهُ\s*:?\s*«?\(?([ء-ْٰ]+)/.exec(ar); return m && /^(هو|هي|انا|نحن|انت|انتم|انتما|هما|هم|هن|انتن)$/.test(this.bare(m[1])) ? m[1] : null; },
+  // the sentence's anchor is its first word that is not a particle / jarr phrase / ẓarf: a plain verb → verbal (its doer — a word, or
+  // the hidden pronoun its own line names — and its object, before the next verb); a mubtadaʾ or a fronted khabar → nominal (its
+  // partner, before any verb). Anything else, or a role not found: null, and nothing is drawn.
+  skeleton(sen){ const ts = (sen && sen.tokens) || [], rs = ts.map(t => this.roleOf(t)), first = rs.findIndex(r => r !== "p");
+    if (first < 0 || !/^(fil|mubtada|khabar)$/.test(rs[first])) return null;
+    if (rs[first] === "fil") { const nextV = rs.findIndex((r, i) => i > first && (r === "fil" || r === "x")), end = nextV < 0 ? ts.length : nextV;
+      const fa = rs.findIndex((r, i) => i > first && i < end && r === "fail"), ma = rs.findIndex((r, i) => i > first && i < end && r === "maful");
+      const nodes = [{ r: "fil", ti: first }];
+      if (fa >= 0) nodes.push({ r: "fail", ti: fa }); else { const h = this.hidden(ts[first]); if (!h) return null; nodes.push({ r: "fail", ghost: h }); }
+      if (ma >= 0) nodes.push({ r: "maful", ti: ma });
+      nodes.sort((a, b) => (a.ti == null ? first + .5 : a.ti) - (b.ti == null ? first + .5 : b.ti));
+      return { kind: "verbal", nodes, more: nextV >= 0 }; }
+    const want = rs[first] === "mubtada" ? "khabar" : "mubtada", j = rs.findIndex((r, i) => i > first && r === want);
+    if (j < 0 || rs.slice(first + 1, j).some(r => r === "fil" || r === "x" || r === rs[first])) return null;
+    return { kind: "nominal", nodes: [{ r: rs[first], ti: first }, { r: want, ti: j }], more: rs.slice(j + 1).some(r => r === "fil" || r === "x") }; },
+  RN: { fil: "فِعْلٌ", fail: "فَاعِلٌ", maful: "مَفْعُولٌ بِهِ", mubtada: "مُبْتَدَأٌ", khabar: "خَبَرٌ" },
+  skeletonHtml(sen){ const k = this.skeleton(sen); if (!k) return ""; const U = ui(), E = x => this.E(x);
+    const node = n => { const inner = `<span class="w" lang="ar">${n.ghost ? "[" + E(n.ghost) + "]" : E(sen.tokens[n.ti].s.full)}</span><span class="r" lang="ar">${this.RN[n.r]}</span><small>${E(U["d366R_" + n.r])}${n.ghost ? " · " + E(U.d366Hidden) : ""}</small>`;
+      return n.ghost ? `<span class="dg366-n ghost" data-r="${n.r}">${inner}</span>` : `<button type="button" class="dg366-n" data-r="${n.r}" data-ti="${n.ti}">${inner}</button>`; };
+    return `<figure class="dg366" data-kind="${k.kind}" data-roles="${k.nodes.map(n => n.r + ":" + (n.ti == null ? "h" : n.ti)).join(",")}"><figcaption>${E(U.d366Title)} · ${E(U["d366K_" + k.kind])}${k.more ? " · " + E(U.d366First) : ""}</figcaption>
+      <div class="dg366-row">${k.nodes.map(node).join('<span class="dg366-l" aria-hidden="true"></span>')}</div></figure>`; },
+  // ---- the Atölye's group glyphs (24-grid, one stroke): ṣarf the mīzān · naḥw the ʿāmil acting on its maʿmūl · balāgha speech with
+  // its ornament · understanding the open book ----
+  G: { sarf: '<path d="M12 4v15M8 19.5h8M4.5 7h15M4.5 7 2 13h5zM19.5 7 17 13h5z"/>', nahw: '<rect x="2.5" y="8" width="7" height="8" rx="1.5"/><rect x="14.5" y="8" width="7" height="8" rx="1.5"/><path d="M14 12H10.5M12 10l-2 2 2 2"/>',
+    balagha: '<path d="M4 5h16v10h-9l-4 4v-4H4z"/><path d="M12 7.5v5M9.5 10h5"/>', fahm: '<path d="M12 6.5C10 5 7 4.5 4 5v12.5c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5V19"/>' },
+  glyph(g){ return this.G[g] ? `<svg class="pg366" viewBox="0 0 24 24" aria-hidden="true" data-g="${g}">${this.G[g]}</svg>` : ""; },
+  // ---- a course's map: one cell per unit, a row per part / bāb ----
+  mapHtml(rows, p, label){ const S = 17, w = 18 * S; let y = 0, cells = "";
+    rows.forEach(xs => { for (let i = 0; i < xs.length; i++) { if (i && i % 18 === 0) y += S; const x = xs[i];
+      cells += `<rect x="${(i % 18) * S + 1}" y="${y + 1}" width="14" height="14" rx="3"${p.done[x.id] ? ' class="d"' : p.cur === x.id ? ' class="c"' : ""}><title>${this.E(x.t)}</title></rect>`; } y += S + 4; });
+    const U = ui(), nd = rows.reduce((a, xs) => a + xs.filter(x => p.done[x.id]).length, 0);
+    return `<figure class="map366" data-done="${nd}"><svg viewBox="0 0 ${w} ${y}" role="img" aria-label="${this.E(label)}">${cells}</svg>
+      <figcaption class="k366"><span><i class="d"></i>${this.E(U.m366Done)}</span><span><i class="c"></i>${this.E(U.m366Cur)}</span><span><i></i>${this.E(U.m366Todo)}</span></figcaption></figure>`; },
+  // ---- set expressions: the words joined as one piece; the verb with its prepositions as branches ----
+  ibHtml(e){ const ws = String(e.ar || "").split(/\s+/).filter(Boolean); if (ws.length < 2) return ""; const U = ui();
+    return `<figure class="ib366" aria-label="${this.E(U.ib366Lbl.replace("{n}", ws.length))}"><div class="ib366-row" lang="ar">${ws.map(w => `<span class="ib366-w">${this.E(w)}</span>`).join("")}</div>
+      <div class="ib366-b" aria-hidden="true"></div><p><b>${this.E(U.ib366One)}</b> ${this.E(e[Sila365.L()])}</p></figure>`; },
+  slHtml(e){ const sl = Sila365.sl(); if (!sl) return ""; const rows = sl.byVf.get(e.vf) || [e], U = ui(), L = Sila365.L();
+    return `<figure class="sl366" aria-label="${this.E(U.sl366Lbl)}"><span class="sl366-v" lang="ar" dir="rtl">${this.E(e.verb)}</span><div class="sl366-t" aria-hidden="true"></div>
+      <div class="sl366-bs" data-k="${rows.length}" style="--k:${rows.length}">${rows.map(r => { const inner = `<span lang="ar" dir="rtl">${this.E(r.prep || U.s365Obj)}</span><span>${this.E(r[L])}</span>`;
+        return `<div class="sl366-b">${r === e ? `<div class="sl366-c" aria-current="true">${inner}</div>` : `<button type="button" class="sl366-c" data-s365-open="sl:${this.E(r.id)}">${inner}</button>`}</div>`; }).join("")}</div>
+      ${rows.length > 1 ? `<p>${this.E(U.sl366Cap)}</p>` : ""}</figure>`; },
+};
+window.Vis366 = Vis366;
+// the story's header: its ring beside the chips (the level ladder rides in the level chip itself)
+{ const H0 = setHeader; setHeader = function (a, b, c) { H0.call(this, a, b, c); try { if (CUR) { const row = document.getElementById("metaRow"), lv = row && row.querySelector(".chip.level");
+      if (lv && !lv.querySelector(".lad366")) lv.insertAdjacentHTML("afterbegin", ladder366(CUR.level));
+      const ch = Vis366.progChip(CUR); if (row && ch) { const ab = row.querySelector("#aboutChip"); if (ab) ab.insertAdjacentHTML("beforebegin", ch); else row.insertAdjacentHTML("beforeend", ch); } } } catch (e) {} }; }
+{ const M0 = markRead; markRead = function (sen, ch) { const r = M0.apply(this, arguments); try { Vis366.refreshRing(); } catch (e) {} return r; }; }
+// the day's lesson: a done step's rail turns green (a class on its <li>, no :has())
+{ const T0 = todayCardHtml; todayCardHtml = function (steps, fresh) { return T0.call(this, steps, fresh).replace(/<li><button class="tc-step done/g, '<li class="d366"><button class="tc-step done'); }; }
+// the sentence sheet: the skeleton under the translation; a box opens its word
+{ const O0 = openIrabSheet; openIrabSheet = function (sen) { const r = O0.apply(this, arguments); try { const tr = sheetInner.querySelector(".sheet-tr"), h = Vis366.skeletonHtml(sen);
+      if (tr && h) { tr.insertAdjacentHTML("afterend", h); sheetInner.querySelectorAll(".dg366 button[data-ti]").forEach(b => b.addEventListener("click", () => { const ti = +b.dataset.ti; openWord(sen.tokens[ti], null, null, { sen, ti }); })); } } catch (e) {} return r; }; }
+// the Atölye's index: a glyph per group; «nothing found» illustrated
+{ const X0 = LabIndex.html; LabIndex.html = function (q) { return X0.call(this, q).replace(/<section class="lab-group" data-group="(\w+)"><h4>/g, (m, g) => m + Vis366.glyph(g)).replace('class="ref-intro lab-empty"', 'class="ref-intro lab-empty e366"'); }; }
+// the courses: the map under the progress bar
+{ const A0 = Alfiyya358.home; Alfiyya358.home = function (body) { A0.call(this, body); try { const d = this.data(); if (!d) return; const p = this.load(), pg = body.querySelector(".iz-prog"); if (!pg) return;
+      const rows = []; for (let i = 0; i < d.units.length; i += this.PART) rows.push(d.units.slice(i, i + this.PART).map(x => ({ id: x.id, t: this.title(x) })));
+      pg.insertAdjacentHTML("afterend", Vis366.mapHtml(rows, p, ui().alf358Prog.replace("{d}", d.units.filter(x => p.done[x.id]).length).replace("{n}", d.units.length))); } catch (e) {} }; }
+{ const Z0 = Izhar351.home; Izhar351.home = function (body) { Z0.call(this, body); try { const d = this.data(); if (!d) return; const p = this.load(), pg = body.querySelector(".iz-prog"); if (!pg) return;
+      const rows = [1, 2, 3].map(b => d.items.filter(x => x.bab === b).map(x => ({ id: x.id, t: x.item }))).filter(xs => xs.length);
+      pg.insertAdjacentHTML("afterend", Vis366.mapHtml(rows, p, ui().iz351Prog.replace("{d}", d.items.filter(x => p.done[x.id]).length).replace("{n}", d.items.length))); } catch (e) {} }; }
+// set expressions / the verb's preposition: the pictures lead the page; the branches replace the «Compare:» chips they draw
+{ const D0 = Sila365.detail; Sila365.detail = function (e) { let h = D0.call(this, e); try { const pic = this.tab === "ib" ? Vis366.ibHtml(e) : Vis366.slHtml(e);
+      if (pic) { const i = h.indexOf("</h3>"); if (i > 0) h = h.slice(0, i + 5) + pic + h.slice(i + 5);
+        if (this.tab !== "ib") h = h.replace(/<p class="s365-mut">[^<]*<\/p><div class="s365-row">(<button class="chip" type="button" data-s365-open="sl:[^"]*">.*?<\/button>)+<\/div>/, ""); } } catch (x) {} return h; }; }
+Object.assign(L.en, {
+  p366Story: "{r} of {n} sentences read", d366Title: "The sentence's skeleton", d366K_verbal: "verbal sentence", d366K_nominal: "nominal sentence",
+  d366R_fil: "verb", d366R_fail: "doer", d366R_maful: "object", d366R_mubtada: "subject", d366R_khabar: "predicate", d366Hidden: "hidden in the verb", d366First: "its first clause",
+  m366Done: "learned", m366Cur: "where you are", m366Todo: "still ahead",
+  ib366One: "One meaning:", ib366Lbl: "{n} words read as one expression", sl366Lbl: "The verb and its prepositions", sl366Cap: "The same verb, another preposition — another meaning.",
+  kh366More: "{n} more", s366Shamela: "Shamela",
+});
+Object.assign(L.tr, {
+  p366Story: "{n} cümleden {r} okundu", d366Title: "Cümlenin iskeleti", d366K_verbal: "fiil cümlesi", d366K_nominal: "isim cümlesi",
+  d366R_fil: "fiil", d366R_fail: "fâil", d366R_maful: "mef'ûl", d366R_mubtada: "mübteda", d366R_khabar: "haber", d366Hidden: "fiilde gizli", d366First: "ilk kısmı",
+  m366Done: "öğrenildi", m366Cur: "şu an", m366Todo: "sırada",
+  ib366One: "Tek anlam:", ib366Lbl: "tek ifade olarak okunan {n} kelime", sl366Lbl: "Fiil ve harf-i cerleri", sl366Cap: "Aynı fiil, başka harf — başka anlam.",
+  kh366More: "{n} tane daha", s366Shamela: "Şâmile",
+});
+// ── v366-D END
 // The manifest shortcut lands on #deck; honour it, and any later hash change.
 function openFromHash(){
   if (location.hash === "#deck") openDeck();
