@@ -8472,14 +8472,22 @@ if (!CHROME) {
     // chip, and a second tap must restore the card EXACTLY — nothing is
     // retrained, so the roundtrip is byte-identical.
     const abl = await page.evaluate(() => {
-      const chips = [...document.querySelectorAll('.feat-chip[data-mc="0"]')];
-      const target = chips.find(c => c.textContent.includes('×')) || chips[chips.length - 1];
-      const b0 = document.getElementById('mbars0').innerHTML;
+      /* (v365-F) the typed cards now carry the neighbourhood chips (pp-verb, pp-verb×sign, fn — hoodRows, the owner's fix list): the
+         doer card الْوَلَدُ stands at 100 % on five concurring chips, and withholding any ONE of them leaves it at 100 % (measured: none of
+         its 15 chips moves it). The check takes the first card and chip — ×-chips first — whose withholding moves that card's bars (each
+         probe undone at once), and asserts the same three things on it. */
+      let target = null, mc = 0;
+      for (const card of [...document.querySelectorAll('[id^="mbars"]')]) { const k = card.id.slice(5), b = card.innerHTML;
+        const chips = [...document.querySelectorAll('.feat-chip[data-mc="' + k + '"]')];
+        for (const c of [...chips.filter(c => c.textContent.includes('×')), ...chips.filter(c => !c.textContent.includes('×'))]) { c.click(); const moved = card.innerHTML !== b; c.click(); if (moved) { target = c; mc = k; break; } }
+        if (target) break; }
+      target = target || [...document.querySelectorAll('.feat-chip[data-mc="0"]')].pop();
+      const b0 = document.getElementById('mbars' + mc).innerHTML;
       target.click();
-      const b1 = document.getElementById('mbars0').innerHTML;
+      const b1 = document.getElementById('mbars' + mc).innerHTML;
       const off = target.classList.contains('off');
       target.click();
-      const b2 = document.getElementById('mbars0').innerHTML;
+      const b2 = document.getElementById('mbars' + mc).innerHTML;
       return { hint: !!document.querySelector('.model-hint'),
                changed: b0 !== b1, off, roundtrip: b0 === b2,
                restored: !target.classList.contains('off') };
@@ -9723,7 +9731,8 @@ if (!CHROME) {
     const has = (x, lit) => N(x).includes(N(lit));
     // (v330) مَدْرَسَة entered the lexicon with the al-Ghazālī story, so the full vowelling now dresses the whole word; the
     // older answer (only the case vowel, the word unknown) is still accepted — a gain in knowledge must not fail the seed
-    if (![N('ذَهَبَ الطَّالِبُ الى المدرسةِ'), N('ذَهَبَ الطَّالِبُ الى الْمَدْرَسَةِ')].includes(N(r.jarr))) throw new Error('the seed sentence: ' + r.jarr);
+    /* (v365-F) the typed «الى» is matched hamza-folded against the jarr table and spelled «إِلَى» (the owner's fix list); the bare «الى» it kept before was the miss */
+    if (![N('ذَهَبَ الطَّالِبُ إِلَى المدرسةِ'), N('ذَهَبَ الطَّالِبُ إِلَى الْمَدْرَسَةِ')].includes(N(r.jarr))) throw new Error('the seed sentence: ' + r.jarr);
     if (!/^إِنَّ اللَّهَ \S+ٌ \S+ٌ$/.test(N(r.inna))) throw new Error('inna from bare letters: ' + r.inna);
     if (N(r.shart) !== N('مَنْ يَطْلُبِ الْعِلْمَ يَجِدْهُ')) throw new Error('the shart frame from bare letters: ' + r.shart);
     if (N(r.kana) !== N('كَانَ الْمُعَلِّمُ فِي الْبَيْتِ')) throw new Error('kana from bare letters: ' + r.kana);
@@ -21460,6 +21469,52 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (r.bad.length) throw new Error(r.bad.slice(0, 8).join(' | '));
     console.log('      A ' + r.n.A + ', B ' + r.n.B + ', C ' + r.n.C + ', D ' + r.n.D + ' held (records + the counter-examples)');
   });
+  await check('v365 — the fix list (the owner\'s, verified item by item): a TYPED sentence is vowelled whole — «بْنُ» between names without tanwīn, «عُمَرَ» after it (not عَمَّرَ), «إِلَى» from «الى», the foreign name after a jarr letter without tanwīn (سَاوَا), «فِيمَا بَعْدُ» / «أَمَّا بَعْدُ» (the cut-off ẓarf, not the verb بَعُدَ), «بَعْدَ مَا» / «مِنْ بَعْدِ مَا», «عَمَّا» (not عُمَّا) — while «اما … واما» stays unwritten (إِمَّا) and a typed «من بعد» still waits for its vowel; the grader runs as a learner types (gradeUnassisted / corpusUnassisted, the #dabtGradeFree button); IsmTagger reads أَمِينٌ as فَعِيل and the three diptote plural scales; SarfTagger peels فَـ only where the model is surer; the typed analyzer and the Model Lab pass prevPos / firstNoun; RuleMiner\'s new seats, SeatModel\'s guard, EloModel\'s consistent sort, the Zabt detail «follows word n», GovView\'s «—»', async () => {
+    const r = await page.evaluate(() => {
+      const N = x => String(x || '').normalize('NFC'); const bad = [];
+      const V = (s, m) => DabtEngine.vowel(s, m || 'full').words;
+      const line = (s, m) => N(V(s, m).map(x => x.out).join(' '));
+      // the owner's five
+      const want = [['سافر عبد الله بن عمر الى ساوا', 'سَافَرَ عَبْدُ اللَّهِ بْنُ عُمَرَ إِلَى سَاوَا'], ['فيما بعد', 'فِيمَا بَعْدُ'], ['اما بعد', 'أَمَّا بَعْدُ'], ['تكلم عما رأى', 'تَكَلَّمَ عَمَّا رَأَى'], ['رجع من بعد ما خرج', 'رَجَعَ مِنْ بَعْدِ مَا خَرَجَ']];
+      for (const [s, w] of want) { const o = line(s); if (o !== N(w)) bad.push('typed «' + s + '» → ' + o); }
+      { const w = V('سافر الرجل بعد ما كتب الدرس'); if (N(w[2].out) !== N('بَعْدَ') || w[2].rule !== 'zarf') bad.push('بعد ما → ' + w[2].out + '/' + w[2].rule); }
+      // must NOT change: إِمَّا … وَإِمَّا is not أَمَّا; «من بعد» typed may be مِنْ بُعْدٍ — no cut-off ẓarf forced; a vowelled كَلَامًا after a jarr word keeps its tanwīn
+      { const w = V('اما هذا واما ذاك'); if (/َّ/.test(N(w[0].out))) bad.push('إمّا read as أمّا: ' + w[0].out); }
+      { const w = V('رايته من بعد'); if (N(w[2].out) === N('بَعْدُ')) bad.push('من بعد forced to بَعْدُ'); }
+      // the learner-mode grader exists, withholds the hints and gives the gap as a number
+      const g = DabtEngine.corpus('full', ['jumal-al-tadrib'], 0), u = DabtEngine.corpusUnassisted('full', ['jumal-al-tadrib'], 0);
+      const ue = DabtEngine.corpusUnassisted('endings', ['jumal-al-tadrib'], 0);
+      if (DabtEngine._noHints365) bad.push('the learner flag outlived its call');
+      // IsmTagger / SarfTagger
+      const am = IsmTagger.tag('أَمِينٌ', 1)[0]; if (!am || am.wazn !== 'فَعِيل' || !(am.p > 0.5)) bad.push('أَمِينٌ → ' + JSON.stringify(am));
+      for (const [w, z] of [['مَسَاجِدُ', 'مَفَاعِل'], ['مَصَابِيحُ', 'مَفَاعِيل'], ['شَوَارِعُ', 'فَوَاعِل'], ['فُنُونٌ', 'فُعُول'], ['مَضْمُونٌ', 'مَفْعُول'], ['الْمُؤْمِنُونَ', 'مُفْعِل']]) { const t = IsmTagger.tag(w, 1)[0]; if (!t || t.wazn !== z) bad.push(w + ' → ' + (t && t.wazn)); }
+      if (!['مَفَاعِل', 'مَفَاعِيل', 'فَوَاعِل'].every(z => IsmTagger.SHAPES.some(s => s.w === z && s.mamnu) && (IsmTagger.ROLES[z] || []).includes('jamTaksir'))) bad.push('the three diptote scales');
+      { const t = SarfTagger.tag('فَيَكْتُبُ', 1)[0]; if (!t || !/^I\|mudari/.test(t.y)) bad.push('فَيَكْتُبُ → ' + (t && t.y)); }
+      { const t = SarfTagger.tag('فَتَحْتُمَا', 1)[0]; if (!t || !/^I\|mazi/.test(t.y)) bad.push('فَتَحْتُمَا (the root ف ت ح) → ' + (t && t.y)); }
+      // the typed hood: the analyzer's rows give the corpus's names
+      { const rows = SentenceAnalyzer.analyze('كتب الطالب الدرس'); const h1 = IrabModel.hoodRows(rows, 1), h2 = IrabModel.hoodRows(rows, 2);
+        if (h1.prevPos !== 'verb' || h1.firstNoun !== true || h2.prevPos !== 'noun' || h2.firstNoun !== false) bad.push('hoodRows ' + JSON.stringify([h1, h2]));
+        const fs = IrabModel.features(rows[1].w, 1, 3, 'verb', { prevFull: rows[0].w, nextFull: rows[2].w, ...h1 }); if (!fs.includes('pp-verb') || !fs.includes('fn')) bad.push('pp-verb / fn do not fire: ' + fs.join(',')); }
+      // RuleMiner / SeatModel / EloModel
+      const seat = s => RuleMiner.seatOf({ irab: { ar: s } });
+      if (seat('مَفْعُولٌ لِأَجْلِهِ مَنْصُوبٌ') !== 'mafulLah' || seat('اسْمُ أَصْبَحَ مَرْفُوعٌ') !== 'kanaIsm' || seat('خَبَرُ مَا زَالَ مَنْصُوبٌ') !== 'kanaKhabar' || seat('اسْمُ لَكِنَّ مَنْصُوبٌ') !== 'innaIsm') bad.push('RuleMiner seats');
+      if (JSON.stringify(SeatModel.predict({ seats: {}, feat: {}, n: 0, V: 0 }, ['k=N'])) !== '[]') bad.push('SeatModel on an empty model');
+      { const area = Object.keys(state.elo || {})[0]; const c = Array.from({ length: 30 }, (_, i) => i), t = EloModel.targetLevel(area), far = t >= 4 ? t - 3 : t + 3;   // a distance of 3 outweighs the 0.9 of noise every time
+        const o = EloModel.rank(c, area, i => i < 15 ? t : far);
+        if (o.length !== 30 || new Set(o).size !== 30 || !o.slice(0, 15).every(i => i < 15)) bad.push('EloModel.rank order ' + o.join(',')); }
+      // the Zabt detail and GovView
+      { const h = dabtDetailHtml({ words: [{ out: 'زَيْدٌ', rule: 'fail', src: 'nahw' }, { out: 'الْعَاقِلُ', rule: 'nat', src: 'nahw', head: 0 }] }, 1, 'en'); if (!h.includes(L.en.dabtHeadFollow.replace('{n}', 1))) bad.push('the naʿt follows its head'); }
+      { const h = GovView.cardHtml(['زَيْدٌ', 'قَامَ'], [{ kind: 'tabi', amil: null }, null], 0); if (/«<bdi lang="ar"><\/bdi>»/.test(h) || !h.includes('—')) bad.push('GovView empty «»'); }
+      if (!L.en.dabtGradeFree || !L.tr.dabtGradeFree || !L.tr.dabtHeadFollow) bad.push('strings');
+      return { bad, acc: g.acc, uAcc: u.acc, uCov: u.cov, ueAcc: ue.acc };
+    });
+    if (r.bad.length) throw new Error(r.bad.slice(0, 8).join(' | '));
+    // measured at v365: assisted full 98.6, learner-mode full 94.4 / endings 98.6 on the drill sentences — floors under the measurement
+    if (r.uAcc < 93 || r.ueAcc < 97) throw new Error('learner-mode ḍabṭ of the drill sentences fell: full ' + r.uAcc + ', endings ' + r.ueAcc);
+    if (r.uAcc > r.acc + 0.05) throw new Error('learner mode cannot beat the hinted grader: ' + r.uAcc + ' > ' + r.acc);
+    console.log('      typed sentences right; learner-mode ḍabṭ (jumal) full ' + r.uAcc + ' vs hinted ' + r.acc);
+  });
+
   await check('v333 — the received imports the hoca asked for by name: al-Tanūkhī\'s ḥikāya and three entries of al-Dhahabī\'s Siyar stand on the «Reports and lives» shelf, the Muʿallaqāt of Imruʾ al-Qays (81 verses), Zuhayr (62) and ʿAntara (75) and Labīd (88, both v335) and Ṭarafa (103, v336) and ʿAmr ibn Kulthūm (103) and al-Ḥārith ibn Ḥilliza (82, both v337) on the «Poetry» shelf — the seven complete — whole, in verse dress, none of them called ORIGINAL, all awaiting the hoca', async () => {
     const r = await page.evaluate(() => { const of = id => STORIES.find(s => s.id === id);
       const verses = id => { const st = of(id); let n = 0, bad = 0; (st ? st.chapters : []).slice(1).forEach(c => c.sentences.forEach(sn => { n++; const k = sn.tokens.filter(t => (t.punctAfter || t.p || '') === '•' || /•/.test(t.punctAfter || '')).length; if (k !== 1) bad++; })); return [n, bad]; };

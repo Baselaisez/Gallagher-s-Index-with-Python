@@ -18287,3 +18287,32 @@ Neither takes phonemes (both read the vowelled letters; Chatterbox needs NFKD or
   coqui-tts 0.28 (MPL-2.0) `--no-deps`; every checkpoint `torch.load(weights_only=True)`. Models deleted after their tests.
 - Not verified: Open.Bible audio licence (the dataset card says nothing; open.bible not tried), whether CC BY-SA would reach
   the generated audio, Resemble's training data, nothing judged by ear.
+
+## v365-F — the fix list (tag `fix365`)
+The owner's verified list (2026-11-30), item by item; every claim confirmed on a probe first. Patches: scratch `fix365/p*.py`
+(applied by `fix365/rep.py`, each old string asserted unique). Code: in-place edits marked `(v365-F fix365)` plus the block
+«v365-F BEGIN/END (fix365 · Dabt)» after v363-E.
+- **Applied**: `EloModel.rank` keys drawn once (Schwartzian); `IrabModel.hoodRows(rows,i)` — the analyzer's predict site, the Model
+  Lab's typed cards and `renderModelBook` now pass prevPos (verb/prep/part/noun) and firstNoun; IsmTagger peels ون/ين/ات only from
+  ≥5 letters and never a vowelled ون/ين closing on tanwīn/ḍamma/kasra, `sh:` read off the stem; the scales مَفَاعِل مَفَاعِيل فَوَاعِل
+  (mamnūʿ, jamTaksir); SarfTagger `peel365` — but read BOTH ways in `tag0` and kept only when twice as sure, and the analyzer's
+  verb-or-noun arbitration asks without it (`tag(w,1,true)`: inside feats it cost 0.7 pt unseen-root, in the analyzer it broke 5
+  corpus words); DabtEngine: hamza-folded match of JARR_HEAD / MABNI_SPELL / lemma in full mode, six spellings appended
+  (`MABNI365` first, before the lemma that gave «عُمَّا»), «اما» → أَمَّا only where بَعْدُ follows or a later فَـ shows the jawāb
+  (`amma365`; «اما … واما» stays unwritten), closed-class words no longer return early in full mode, the cut-off ẓarf after
+  أَمَّا/فِيمَا also from unvowelled input (a verb misparse cleared, spelled بَعْدُ/قَبْلُ), post-pass `fix365` (بن without tanwīn,
+  عُمَرَ after بن, a typed alif-final majrūr the lexicon does not know without tanwīn, بَعْدَ مَا / مِنْ بَعْدِ مَا), `_pos24` cleared at the
+  END of grade's finally, dead code gone, a crash fixed (`stem()` on wave 32's stemless construct: qisas-al-nabiyyin-4 full died);
+  `gradeUnassisted` / `corpusUnassisted` + `#dabtGradeFree`; `dabtHeadFollow`; Illa `F && F.w`; GovView «—»; RuleMiner mafulLah,
+  kāna's sisters (Ājurrūmiyya list; عَسَى left out — it is of كَادَ وَأَخَوَاتُهَا), sign= irc= nextAl= agree=; SeatModel guard + damping;
+  train_figures pos weights (√, cap 6) + `--check`; ablate_features held-out + ctx; release.py bab/figure gates.
+- **Measured, not shipped**: prev-bare after a verb (crossVal 65.66/80.59 → 65.59/80.58); the bab class features (61.3/80.5 →
+  59.3/79.6 on the same 796 roots — behind `--classes`).
+- **Numbers** (before → after): IsmTagger unseen 91.47/98.84 → 91.72/98.86; SarfTagger 74.42/90.63 = same; IrabModel crossVal
+  65.66/80.59 → 65.65/80.58 (IsmTagger moves its prev-word feature; −3 seats of 76,660, judged); BabModel shipped 57.0 (265 roots,
+  stale) → 61.3/80.5 (796); figure 26.6 top-3 / F1 4.9 (64 pos) → 22.3 / 11.4 (103 pos, 32 kinds; same 64: 28.1 / 9.3); RuleMiner rules
+  140 → 221 (engine 68.3 same); ḍabṭ assisted unchanged ±4 words per story; learner mode (corpusUnassisted) e.g. jumal 94.4 full /
+  98.6 endings, talkhis 71.0 / 95.6, kafiya 71.1 / 88.3. Audit: case contra 323 → 325 (3 new, judged E in
+  `research/story-audit-triage-delta-fix365.json`), mansub 17 → 16.
+- **Smoke**: «v365 — the fix list» (before v333). Moved: the seeded jarr sentence now wants «إِلَى»; the model-lab ablation takes the
+  first chip that moves a card (the doer card sits at 100 % on five concurring chips).

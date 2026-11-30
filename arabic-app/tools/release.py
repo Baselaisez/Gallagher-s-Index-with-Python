@@ -40,6 +40,9 @@ def main():
     # (v324) CI runs the qissa_core unit tests and the release did not: the masdar tendencies file is fitted on the
     # lexicon, so a new story's verbs move it — release caught nothing and CI went red. Same gate, both places now.
     run("qissa_core tests", [sys.executable, "-m", "unittest", "discover", "-s", "qissa_core/tests", "-t", "."])
+    # (v365-F fix365) the two offline-trained models are golden files like the IrabModel: refit and compared, a drift is named
+    run("bab model", [sys.executable, "tools/ml/train_bab.py", "--check"])
+    run("figure model", [sys.executable, "tools/ml/train_figures.py", "--check"])
     run("build main reader", [sys.executable, "tools/build_prototype.py"])
     hadith = ROOT / "content/user-uploads/deeds-are-by-intentions"
     (hadith / "reader.html").write_bytes((ROOT / "prototype/reader.html").read_bytes())

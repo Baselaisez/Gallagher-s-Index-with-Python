@@ -7,12 +7,36 @@ plain gradient descent in numpy-free Python; 5-fold cross-validation reports the
 Learning lab shows. The model is EVIDENCE for the Sarf lab when the corpus is silent — never a rule.
 
   python3 tools/ml/train_bab.py            → content/models/bab_model.json  (weights + held-out report)
+  python3 tools/ml/train_bab.py --check    → refit and compare with the shipped file; exit 1 on drift (the release gate)
+
+  python3 tools/ml/train_bab.py --classes  → MEASURE the v365 class features (prints, writes nothing with --check)
+
+(v365-F fix365) the owner's list asked for the radicals' CLASSES beside the one-hots — a guttural in second/third place (gutt23),
+waw / ya first, hamza second, guttural first, the mithal-wawi with a guttural (وَهَبَ يَهَبُ against وَعَدَ يَعِدُ), the two lafīf
+shapes, labial / sonorant / emphatic second and third radicals, the geminate with a guttural first, the class triple and pair
+(cls:GSW, c23:SW) — with L2 0.008 and class weights tempered by an exponent of 0.45. MEASURED on the same 796 roots and the same
+5 folds (seed 7): the shipped features 61.3% / top-2 80.5%; the list's set 59.3 / 79.6; the features alone 60.1 / 80.7; with
+L2 0.008 60.6 / 81.0; the class weights alone 61.2 / 80.0. Every variant is below the shipped features on the first guess, so they
+do NOT ship: they stay behind --classes for the next measurement, and BabModel.feats() in reader.html keeps mirroring the
+default feats() exactly.
 """
 import json, math, pathlib, random, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 DIA = re.compile("[ً-ْٰ]")
 LETTERS = list("ءابتثجحخدذرزسشصضطظعغفقكلمنهويى")
 GUTT = set("ءهعحغخ")
+LAB = set("بمفو"); SON = set("لرنم"); EMPH = set("صضطظ")
+CLASSES = "--classes" in sys.argv
+L2 = 0.008 if CLASSES else 0.003; CW_EXP = 0.45 if CLASSES else 0.0
+
+def cls(c):
+    if c == "ء": return "A"
+    if c in "وي": return "W"
+    if c in GUTT: return "G"
+    if c in EMPH: return "E"
+    if c in "بمف": return "L"
+    if c in "لرن": return "N"
+    return "S"
 BABS = ["nasara", "daraba", "fataha", "samia", "karuma", "hasiba"]
 WAZN_BAB = {"فَعَلَ يَفْعُلُ": "nasara", "فَعَلَ يَفْعِلُ": "daraba", "فَعَلَ يَفْعَلُ": "fataha", "فَعِلَ يَفْعَلُ": "samia", "فَعُلَ يَفْعُلُ": "karuma", "فَعِلَ يَفْعِلُ": "hasiba"}
 
@@ -58,11 +82,33 @@ def feats(root):
     if r2 == "ي": f["y2"] = 1.0
     if r3 == "و": f["w3"] = 1.0
     if r3 == "ي": f["y3"] = 1.0
+    if not CLASSES: return f
+    # (v365-F fix365) measured, not shipped — see the module note
+    if r2 in GUTT or r3 in GUTT: f["gutt23"] = 1.0
+    if r1 == "و": f["w1"] = 1.0
+    if r1 == "ي": f["y1"] = 1.0
+    if r2 == "ء": f["hamza2"] = 1.0
+    if r1 in GUTT: f["gutt1"] = 1.0
+    if r1 == "و" and (r2 in GUTT or r3 in GUTT): f["w1_gutt"] = 1.0
+    if r2 in "وي" and r3 in "وي": f["lafif_maqrun"] = 1.0
+    if r1 in "وي" and r3 in "وي": f["lafif_mafruq"] = 1.0
+    if r2 in LAB: f["lab2"] = 1.0
+    if r3 in LAB: f["lab3"] = 1.0
+    if r2 in SON: f["son2"] = 1.0
+    if r3 in SON: f["son3"] = 1.0
+    if r2 in EMPH: f["emph2"] = 1.0
+    if r3 in EMPH: f["emph3"] = 1.0
+    if r2 == r3 and r1 in GUTT: f["gem_gutt1"] = 1.0
+    f["cls:" + cls(r1) + cls(r2) + cls(r3)] = 1.0
+    f["c23:" + cls(r2) + cls(r3)] = 1.0
     return f
 
-def train(data, epochs=400, lr=0.15, l2=0.003):
+def train(data, epochs=400, lr=0.15, l2=L2, cw_exp=CW_EXP):
     W = {b: {} for b in BABS}
     n = len(data)
+    # tempered class weights: (n / (K · count))^cw_exp over the bābs present in this training set
+    cnt = {b: sum(1 for _, x in data if x == b) for b in BABS}; K0 = sum(1 for b in BABS if cnt[b])
+    cw = {b: ((n / (K0 * cnt[b])) ** cw_exp if cnt[b] else 1.0) for b in BABS}
     for ep in range(epochs):
         grad = {b: {} for b in BABS}
         for root, bab in data:
@@ -71,7 +117,7 @@ def train(data, epochs=400, lr=0.15, l2=0.003):
             m = max(scores.values()); ex = {b: math.exp(scores[b] - m) for b in BABS}; z = sum(ex.values())
             for b in BABS:
                 p = ex[b] / z; y = 1.0 if b == bab else 0.0
-                for k, v in f.items(): grad[b][k] = grad[b].get(k, 0.0) + (p - y) * v
+                for k, v in f.items(): grad[b][k] = grad[b].get(k, 0.0) + cw[bab] * (p - y) * v
         for b in BABS:
             for k, gv in grad[b].items():
                 W[b][k] = W[b].get(k, 0.0) - lr * (gv / n + l2 * W[b].get(k, 0.0))
@@ -102,8 +148,19 @@ def main():
     W = train(pairs)
     model = {"babs": BABS, "features": sorted({k for b in BABS for k in W[b]}), "weights": {b: {k: round(v, 4) for k, v in W[b].items() if abs(v) > 1e-4} for b in BABS},
              "trainedOn": len(pairs), "counts": counts, "heldOut": {"folds": K, "n": n, "acc": round(100 * hit / n, 1), "top2": round(100 * top2 / n, 1), "majority": round(100 * majority, 1), "confusion": conf},
-             "note": "multinomial logistic regression over radical one-hots; 5-fold held-out; evidence, not a rule"}
-    (ROOT / "content/models/bab_model.json").write_text(json.dumps(model, ensure_ascii=False, indent=1), encoding="utf-8")
+             "note": ("multinomial logistic regression over radical one-hots and radical classes; tempered class weights; 5-fold held-out; evidence, not a rule" if CLASSES else "multinomial logistic regression over radical one-hots; 5-fold held-out; evidence, not a rule")}
+    text = json.dumps(model, ensure_ascii=False, indent=1)
+    out = ROOT / "content/models/bab_model.json"
+    if CLASSES:
+        print("--classes: measured only, nothing written"); return
+    if "--check" in sys.argv:
+        was = out.read_text(encoding="utf-8") if out.exists() else ""
+        if was != text:
+            print(f"DRIFT: the shipped bab model no longer matches a fresh fit (fresh: {len(pairs)} roots, held-out {model['heldOut']['acc']}%). Run `python3 tools/ml/train_bab.py` and rebuild.")
+            sys.exit(1)
+        print(f"bab model unchanged — {len(pairs)} roots, held-out {model['heldOut']['acc']}% (top-2 {model['heldOut']['top2']}%)")
+        return
+    out.write_text(text, encoding="utf-8")
     print(f"bab model: {len(pairs)} roots, held-out acc {model['heldOut']['acc']}% (top-2 {model['heldOut']['top2']}%, majority {model['heldOut']['majority']}%)")
     print("counts", counts)
     for b in BABS: print(" ", b, conf[b])

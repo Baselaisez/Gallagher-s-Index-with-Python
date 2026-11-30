@@ -6,13 +6,24 @@ authored frames): top-3 hit rate (the authored kind is among the model's three b
 The model is a shortlist beside the engine's exact reading — evidence, never a rule.
 
   python3 tools/ml/train_figures.py [content/models/figure_feats.json]  → content/models/figure_model.json
+  python3 tools/ml/train_figures.py --check   → refit and compare with the shipped file; exit 1 on drift (the release gate)
+
+(v365-F fix365) each kind's POSITIVES are weighted by sqrt(negatives / positives) for that kind, capped at 6: a figure met in
+three sentences out of two hundred was learned as «never» (recall 2.6%); the square root and the cap keep the rare kinds from
+being inflated into false alarms.
 """
 import json, math, pathlib, random, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
-SRC = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "content/models/figure_feats.json"
+ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
+SRC = pathlib.Path(ARGS[0]) if ARGS else ROOT / "content/models/figure_feats.json"
+POS_CAP = 6.0
 
-def train(rows, kinds, epochs=300, lr=0.2, l2=0.002):
+def train(rows, kinds, epochs=300, lr=0.2, l2=0.002, pos_cap=POS_CAP):
     W = {k: {} for k in kinds}; n = len(rows)
+    pw = {}
+    for k in kinds:
+        pk = sum(1 for r in rows if k in r["labels"]); nk = len(rows) - pk
+        pw[k] = min(pos_cap, math.sqrt(nk / max(1, pk)))
     for ep in range(epochs):
         grad = {k: {} for k in kinds}
         for r in rows:
@@ -20,7 +31,8 @@ def train(rows, kinds, epochs=300, lr=0.2, l2=0.002):
             for k in kinds:
                 z = sum(W[k].get(a, 0.0) * v for a, v in f.items())
                 pz = 1.0 / (1.0 + math.exp(-max(-30, min(30, z)))); y = 1.0 if k in labs else 0.0
-                for a, v in f.items(): grad[k][a] = grad[k].get(a, 0.0) + (pz - y) * v
+                cw = pw[k] if y else 1.0
+                for a, v in f.items(): grad[k][a] = grad[k].get(a, 0.0) + cw * (pz - y) * v
         for k in kinds:
             for a, g in grad[k].items(): W[k][a] = W[k].get(a, 0.0) - lr * (g / n + l2 * W[k].get(a, 0.0))
     return W
@@ -56,8 +68,14 @@ def main():
              "weights": {k: {a: round(v, 4) for a, v in W[k].items() if abs(v) > 1e-4} for k in kinds},
              "trainedOn": len(data), "positives": len(pos), "negatives": len(neg), "counts": counts,
              "heldOut": {"byChapter": len(chapters), "n": n3, "top3": round(100 * hit3 / n3, 1) if n3 else 0.0, "precision": round(100 * prec, 1), "recall": round(100 * rec, 1), "f1": round(100 * f1, 1)},
-             "note": "one-vs-rest logistic regression over surface features; held out by chapter; a shortlist, never a rule"}
-    (ROOT / "content/models/figure_model.json").write_text(json.dumps(model, ensure_ascii=False, indent=1), encoding="utf-8")
+             "note": "one-vs-rest logistic regression over surface features, positives weighted sqrt(neg/pos) capped at 6; held out by chapter; a shortlist, never a rule"}
+    text = json.dumps(model, ensure_ascii=False, indent=1); out = ROOT / "content/models/figure_model.json"
+    if "--check" in sys.argv:
+        was = out.read_text(encoding="utf-8") if out.exists() else ""
+        if was != text:
+            print(f"DRIFT: the shipped figure model no longer matches a fresh fit (fresh: {len(pos)} labelled, top-3 {model['heldOut']['top3']}%). Run `python3 tools/ml/train_figures.py` and rebuild."); sys.exit(1)
+        print(f"figure model unchanged — {len(pos)} labelled sentences, top-3 {model['heldOut']['top3']}%, F1 {model['heldOut']['f1']}%"); return
+    out.write_text(text, encoding="utf-8")
     print(f"figure model: {len(pos)} labelled sentences (+{len(neg)} without a figure), {len(chapters)} chapters held out in turn: top-3 {model['heldOut']['top3']}%, P {model['heldOut']['precision']}% R {model['heldOut']['recall']}% F1 {model['heldOut']['f1']}%")
     print("counts", {k: v for k, v in counts.items() if v})
 
