@@ -18287,3 +18287,52 @@ Neither takes phonemes (both read the vowelled letters; Chatterbox needs NFKD or
   coqui-tts 0.28 (MPL-2.0) `--no-deps`; every checkpoint `torch.load(weights_only=True)`. Models deleted after their tests.
 - Not verified: Open.Bible audio licence (the dataset card says nothing; open.bible not tried), whether CC BY-SA would reach
   the generated audio, Resemble's training data, nothing judged by ear.
+
+## v365-A — Shudhūr finished as far as one wave goes; the Sharḥ Shudhūr ⚠ halved; the Alfiyya course's own guide (tag `alf365`)
+
+The owner, 2026-11-30: «Also Alfiyya's instructions have to be updated. Shudhūr has to be finished in feeding and as story.» A RESTART
+(the first agent delimited the matn and drafted bāb al-bināʾ; kept). Scratch `alf365/` (PROGRESS.md, matn_delim.py, matn_passages.json,
+eng1.json = the engine pass of all of src_bina.txt, draft1/ = chapters 8–14 as the builder made them, NOT reviewed, NOT shipped).
+- **How far the matn goes.** The matn is delimited in the web sharḥ (`sharh-shudhur-al-dhahab-src.txt`) as every toc passage that is not a
+  reply (`toc_shudhur_sharh.json`, `reply: false`): from its line «قلت / ثمَّ قلت» up to the first line opening «وأقول» — **98 passages,
+  ≈ 4,310 web words** (scratch matn_passages.json, each with its 5-gram coverage by the received files). The package held passages 1–19
+  (chapters 1–7, web pp. 15–88); it now holds 1–20: **chapter 8 «الْبِنَاءُ: الْمَبْنِيُّ عَلَى السُّكُونِ أَوْ نَائِبِهِ»** (3 sentences / 39 tokens,
+  print pp. 99–100; s1–s2 from the pp. 94–99 web sibling, s3 from the received file's line under «## 8», its harakāt kept). **Left: 78 passages,
+  ≈ 3,936 words** — the received part two (bābs 9–50 → passages 21–89; `tools/authoring/shudhur/src_bina.txt` already holds bābs 8–14 written
+  for the tokenizer, letters proved, bad 0) and the web-only end (passages 91–115, pp. 485–602, no received file — vowels would all be ours).
+- **Append-only.** `tools/authoring/shudhur/`: `src_bina.txt`, `fixes_bina.json` (17 corrections of chapter 8: the khabar of «وَالْمَبْنِيُّ» is the
+  maṣdar of «أَنْ يَطَّرِدَ»; «الْمَاضِي» joined to «الْمُضَارِعُ» (the engine had a particle); «الْمُتَّصِلُ» naʿt; the second «السُّكُونُ» joined to the
+  first; the quoted forms «لَفْظٌ مَحْكِيٌّ» AND what they are in themselves — built on sukūn for the women's nūn / a vowelled subject pronoun,
+  on dropping the nūn (اضْرِبَا …), on dropping the weak letter (اغْزُ، اخْشَ، ارْمِ); «وَاضْرِبَا» had been «joined without a conjunction»),
+  `trans_bina.json`, `lex_bina.json` (تَرَبَّصَ, key `tarabbasa`), `merge_bina.py <built pkg> <n>` (copies chapter n, appends the manifest entry
+  with en / tr titles, adds ONLY new glossary keys / paradigms; refuses a gap). Build: eng1.json filtered to chapter 8 → `pkg_from_engine.py
+  … --lex lex.json+lex_bina.json --trans trans_bina.json --fixes fixes_bina.json` → merge. Glossary 197 → 208, paradigms 38 → 40.
+  Inventory: the story's text hash necessarily moves on an append — `content/inventory-accepted.jsonl` (new file) carries the one line; the
+  smoke check pins chapters 1–7 by sha1 and the 197 older entries / 38 paradigms by hash. The manifest's subtitle / attribution («part one …
+  ends at the implied iʿrāb») were NOT edited (existing text) — **orchestrator: widen them when the bāb is complete**.
+- **Audit**: `node tools/grammar_audit.js` on the built page: 0 records on chapter 8 → `research/story-audit-triage-delta-alf365.json` (records []).
+- **Feeder — two of four ⚠ closed** (`Nahw342Engine`, inside «v360-Sh», sub-block «alf365 (v365-A) BEGIN/END»; `RULES360SH` APPENDED,
+  the `sh360` list extended): `badalHadir365` EXACT — a past verb written with the addressee's «تَ» + «نِي / نَا», then a noun in written rafʿ with
+  «كَ» closing the clause → «بَدَلٌ مِنْ تَاءِ الْمُخَاطَبِ … (بَدَلُ بَعْضٍ أَوِ اشْتِمَالٍ)» (p. 572; «أَعْجَبَتْنِي عَيْنُكَ» untouched; bare letters silent:
+  «وجهك» may be a verb, the tāʾ may be the feminine's); `bayanWajib365` EXACT — mubtadaʾ + verb + doer in written rafʿ + a noun whose ه / ها
+  agrees with the mubtadaʾ and NOT with the doer → the verb's doer, the doer «فَاعِلٌ», the follower «عَطْفُ بَيَانٍ … وُجُوبًا، لَا بَدَلٌ» (p. 563;
+  women's names without tāʾ from `MamnuEngine.FEM_NAMES`; «زَيْدٌ قَامَ عَمْرٌو أَخُوهُ» untouched). Corpus (scratch fires365.js, 111 stories /
+  91,931 tokens): no sh360 row fires on any authored token. Ledger rebuilt: **⚠ 4 → 2, applied 27 → 29**, no row left «applied».
+  Left (overrides' «why» updated): SH445.1 (vowelled the engine makes «عَمْرٌو» the khabar after «أَمْ»; bare «أزيد» = أَزِيدُ) and SH517.1 (bare
+  «أبشرا» = أَبْشِرَا; vowelled, the letters do not tell the question's hamza from a radical, nor the object from a fronted ḥāl) — the analyzer's
+  lane, held by another agent this wave. R5 / R34 / R50 stay «absent» (R34's ذلك half is R38's p. 182 sentence; the إيّا half is not in the text).
+- **The Alfiyya course's guide** (reader.html «v365-A BEGIN (alf365)» right after «v358-A END»; `AlfGuide365` wraps `Alfiyya358.home / unit`,
+  no edit there): seven short points, en + tr — a unit; learn; apply; check (4 of 5); what «✓ the engine reads the book's example so» means (a
+  test of the app, it adds nothing to the book; no ✓ ≠ not the book's); after a wrong answer; whose translations. OPEN on the course page the
+  first time (`qissa-alf365-guide`), closed after; collapsed at the top of every unit. `alf358Intro` shortened to one sentence. CSS injected on
+  first open (tokens only); ~4 KB code; nothing on the door's path.
+- **The course rebuilt** with today's engines: role questions **14** (no more can be asked: 196 construction probes, 137 vowelled-only — the
+  course's own rules); story links: the scan tried only 40 candidates per unit → **400** (`alfiyya_course_probe.js`, build time), and «محذوف»
+  joined the bare generic words (the wider scan had linked «إِلَهِي» (a dropped nidāʾ particle) and «كَثِيرًا» to the ishtighāl unit) → links
+  **79 → 84**, units without a story **44 → 42** (U06 العلم, U44 البدل); 39 older links replaced by others of the same ruling (first regex first).
+- **For the hoca**: `research/alfiyya-course-hoca-alf365.md` (`tools/alfiyya_hoca365.py`) — 51 rulings of Sharḥ Shudhūr (applied or open) in
+  18 units whose printed examples are nowhere in the unit's text: the unit's ruling may be incomplete; nothing rewritten. Chapter 8's lines
+  (the maṣdar khabar of «الْمَبْنِيُّ إِمَّا أَنْ يَطَّرِدَ», «الْمَاضِي» joined to «الْمُضَارِعُ», the second «السُّكُونُ»), our vowels on pp. 99's web
+  letters, the guide's wording.
+- **Checks** (before v333): «v365-A — Shudhūr chapter 8 …», «v365-A — the Sharḥ Shudhūr ⚠ rows …», «v365-A — the Alfiyya course's guide …».
+  No older check's pin moved (v360's ⚠ ≤ 4 / applied ≥ 27 still hold).
