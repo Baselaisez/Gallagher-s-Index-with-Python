@@ -21915,6 +21915,94 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     console.log('      guide: 7 points en + tr, open first then closed, in every unit; course: story links ' + C.corpus + ', units without ' + C.units_no_corpus + ', role questions ' + C.q_r);
   });
 
+  // ── v366-D (tag design365) — the owner (2026-11-30): «Design increasing also needed with some visuals» · «speed and consumer friendly
+  // optimisation is the most crucial». Each picture is checked against the data it claims to show (CLAUDE.md «v366-D»).
+  await check('v366 — design: visuals carry meaning — the level ladder shows each shelf card\'s and the open story\'s level (L1 and L5); the sentence\'s skeleton matches the AUTHORED roles of named sentences (فَقَامَ الْأَسَدُ: fiʿl + fāʿil, أَنْتَ صَغِيرٌ: mubtadaʾ + khabar, a hidden doer as its verb\'s line vowels it) and is absent when a role is missing (كَانَ …, a doer\'s line removed); the story\'s ring, the day\'s lesson path and the Alfiyya / Iẓhār maps equal the stored progress (and the ring follows a new read); every icon-only button on the checked screens has a label in en and tr; nothing on them is wider than a 360 px phone', async () => {
+    const J = JSON.stringify, bad = [];
+    for (const lang of ['tr', 'en']) {
+      const ctx = await browser.newContext({ viewport: { width: 360, height: 740 } });
+      try {
+        await ctx.addInitScript(l => { window.__QISSA_QUIET_OFF = true; window.__QISSA_RENDER_SYNC = true; try { localStorage.setItem('qissa-welcomed', '1'); localStorage.setItem('qissa-atolye-seen', '1'); localStorage.setItem('qissa-guide351', 'done'); localStorage.setItem('qissa-lang', l); } catch (e) {} }, lang);
+        const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
+        await p.goto(url); await p.waitForSelector('.lib-card:not(.skel)', { timeout: 120000 }); await p.waitForTimeout(500);
+        await p.addStyleTag({ content: '*, *::before, *::after { transition: none !important; animation: none !important; }' });
+        const r = await p.evaluate(async (lang) => { const w = ms => new Promise(res => setTimeout(res, ms || 60)), out = { bad: [] }, B = x => out.bad.push(x);
+          const vw = () => document.documentElement.clientWidth;
+          // icon-only buttons need a name; nothing wider than the phone unless a sideways scroller holds it
+          const scan = name => { const roots = sheet.classList.contains('show') ? [sheetInner] : [document.querySelector('header.app'), document.getElementById('story'), document.getElementById('tabbar')];
+            if (document.documentElement.scrollWidth > vw()) B(name + ': page ' + document.documentElement.scrollWidth);
+            const clipped = e => { for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) { const o = getComputedStyle(a).overflowX; if (o !== 'visible') return true; } return false; };
+            roots.filter(Boolean).forEach(root => root.querySelectorAll('*').forEach(e => { const q = e.getBoundingClientRect(); if (!q.width || !q.height) return; const cs = getComputedStyle(e); if (cs.visibility === 'hidden') return;
+              if ((q.right > vw() + 1 || q.left < -1) && !clipped(e)) B(name + ': wider than 360 — ' + (e.id || e.tagName + '.' + e.className).slice(0, 60) + ' ' + Math.round(q.left) + '..' + Math.round(q.right));
+              if (e.tagName === 'BUTTON') { const t = (e.textContent || '').replace(/\s/g, ''); if (!/[A-Za-zÇĞİÖŞÜçğıöşüÂâÎîÛû؀-ۿ0-9]{2}/.test(t) && !(e.getAttribute('aria-label') || '').trim() && !(e.title || '').trim() && !e.getAttribute('aria-labelledby'))
+                B(name + ': an icon button without a label — ' + (e.id || e.className || '?') + ' «' + t.slice(0, 8) + '»'); } })); };
+          scan('door');
+          // (1) the ladder: every shelf card's level chip and the open story's
+          const cards = [...document.querySelectorAll('.lib-card:not(.skel)')]; out.cards = cards.length;
+          cards.forEach(c => { const st = STORIES.find(s => s.id === c.dataset.storyId), l = c.querySelector('.chip.level .lad366'); if (!st || !l || +l.dataset.lv !== Math.min(6, st.level) || getComputedStyle(l).getPropertyValue('--n').trim() !== String(Math.min(6, st.level))) B('ladder on card ' + c.dataset.storyId); });
+          for (const lv of [1, 5]) { const st = STORIES.find(s => s.level === lv && !storyLocked(s)) || STORIES.find(s => s.level === lv); openStory(st); if (window.flushStoryRender) flushStoryRender(); await w();
+            const l = document.querySelector('#metaRow .chip.level .lad366'); if (!l || +l.dataset.lv !== lv || l.getBoundingClientRect().width < 20) B('header ladder L' + lv + ': ' + (l && l.dataset.lv)); }
+          // (2) the story's ring = the stored progress, and it follows a read
+          const ID = 'al-asad-wa-al-far', st = STORIES.find(s => s.id === ID), keep = JSON.stringify(state.progress[ID] || null);
+          state.progress[ID] = { '1:s1': 1, '1:s2': 1, '1:s3': 1 }; openStory(st); if (window.flushStoryRender) flushStoryRender(); await w();
+          const ring = () => document.getElementById('prog366'), s0 = storyStats(st);
+          if (!ring() || +ring().dataset.read !== 3 || +ring().dataset.total !== s0.total || s0.read !== 3) B('ring: ' + J([ring() && ring().dataset.read, ring() && ring().dataset.total, s0]));
+          else { const fg = ring().querySelector('circle.fg').getAttribute('stroke-dasharray').split(' ').map(Number); if (Math.abs(fg[0] / fg[1] - 3 / s0.total) > 0.01) B('ring arc ' + fg); }
+          const uch = st.chapters.find(c => c.sentences.some(x => !senRead(state.progress[ID], x, c, st))), unread = uch.sentences.find(x => !senRead(state.progress[ID], x, uch, st)); markRead(unread, uch); await w();
+          if (!ring() || +ring().dataset.read !== 4 || !/4/.test(ring().getAttribute('aria-label'))) B('ring after a read: ' + (ring() && ring().dataset.read));
+          scan('story');
+          // (3) the skeleton: named sentences, read against their authored lines here (not through the picture's code)
+          const sens = st.chapters.flatMap(c => c.sentences), txt = s => s.tokens.map(t => t.s.full).join(' ');
+          const bare = s => stripAr(String(s || '')).replace(/[أإآ]/g, 'ا');
+          const fig = () => sheetInner.querySelector('.dg366');
+          const v = sens.find(s => txt(s).startsWith('فَقَامَ الْأَسَدُ'));
+          openIrabSheet(v); await w(); let f = fig();
+          const iV = v.tokens.findIndex(t => t.s.full === 'فَقَامَ'), iF = v.tokens.findIndex(t => t.s.full === 'الْأَسَدُ');
+          if (!/فعل ماض/.test(bare(v.tokens[iV].irab.ar)) || !/^فاعل/.test(bare(v.tokens[iF].irab.ar))) B('the named sentence\'s authored lines changed');
+          if (!f || f.dataset.kind !== 'verbal' || f.dataset.roles !== 'fil:' + iV + ',fail:' + iF) B('verbal skeleton: ' + (f && J([f.dataset.kind, f.dataset.roles])));
+          else { const b = f.querySelector('button[data-r="fail"]'); if (b.getBoundingClientRect().height < 44 || !b.textContent.includes('الْأَسَدُ')) B('the doer box'); scan('sentence sheet');
+            b.click(); await w(); if (!wordCtx || wordCtx.ti !== iF) B('a box opens its word: ' + (wordCtx && wordCtx.ti)); }
+          const n = sens.find(s => txt(s).startsWith('أَنْتَ صَغِيرٌ')); closeSheet(); openIrabSheet(n); await w(); f = fig();
+          if (!/مبتدا/.test(bare(n.tokens[0].irab.ar)) || !/^خبر/.test(bare(n.tokens[1].irab.ar))) B('the nominal sentence\'s authored lines changed');
+          if (!f || f.dataset.kind !== 'nominal' || f.dataset.roles !== 'mubtada:0,khabar:1') B('nominal skeleton: ' + (f && J([f.dataset.kind, f.dataset.roles])));
+          const k = sens.find(s => txt(s).startsWith('كَانَ أَسَدٌ')); closeSheet(); openIrabSheet(k); await w(); if (fig()) B('a kāna sentence drew a skeleton');
+          const v2 = JSON.parse(JSON.stringify(v)); v2.tokens[iF].irab = null; closeSheet(); openIrabSheet(v2); await w(); if (fig()) B('a doer\'s line removed, the skeleton still drawn');
+          let g = null; for (const s0 of STORIES) { for (const c of (s0.chapters || [])) { for (const s of (c.sentences || [])) { const sk = Vis366.skeleton(s); if (sk && sk.nodes.some(x => x.ghost)) { g = [s, sk]; break; } } if (g) break; } if (g) break; }
+          if (!g) B('no hidden doer anywhere'); else { const vt = g[0].tokens[g[1].nodes[0].ti], gh = g[1].nodes.find(x => x.ghost).ghost; if (!vt.irab.ar.normalize('NFC').includes(gh) || !/مستتر/.test(bare(vt.irab.ar))) B('the hidden doer is not its verb\'s line: ' + gh); }
+          closeSheet();
+          state.progress[ID] = JSON.parse(keep); if (state.progress[ID] === null) delete state.progress[ID]; localStorage.setItem('qissa-progress', JSON.stringify(state.progress));
+          // (4) the day's lesson path: one green rail per done step
+          toDoor(); await w(); const tc = document.getElementById('todayCard');
+          if (tc && tc.querySelectorAll('li.d366').length !== tc.querySelectorAll('.tc-step.done').length) B('lesson path');
+          // (5) the courses' maps = the stored done / current
+          const kA = localStorage.getItem('qissa-alfiyya358'), kZ = localStorage.getItem('qissa-izhar351');
+          try { await new Promise(res => { Alfiyya358.open(); setTimeout(res, 50); }); for (let i = 0; i < 100 && !Alfiyya358.data(); i++) await w(100);
+            const d = Alfiyya358.data(), pa = Alfiyya358.load(); d.units.slice(0, 5).forEach(x => pa.done[x.id] = 1); pa.cur = d.units[6].id; Alfiyya358.save(pa); Alfiyya358.unitId = null; renderLabBody(); await w();
+            const m = sheetInner.querySelector('.map366'); if (!m || m.querySelectorAll('rect').length !== d.units.length || m.querySelectorAll('rect.d').length !== d.units.filter(x => Alfiyya358.load().done[x.id]).length || m.querySelectorAll('rect.c').length !== 1) B('Alfiyya map: ' + (m && [m.querySelectorAll('rect').length, m.querySelectorAll('rect.d').length]));
+            scan('Alfiyya course');
+            Izhar351.open(); await w(200); const dz = Izhar351.data(); const pz = Izhar351.load(); dz.items.slice(0, 3).forEach(x => pz.done[x.id] = 1); Izhar351.save(pz); Izhar351.unitId = null; renderLabBody(); await w();
+            const mz = sheetInner.querySelector('.map366'); if (!mz || mz.querySelectorAll('rect').length !== dz.items.length || mz.querySelectorAll('rect.d').length !== dz.items.filter(x => Izhar351.load().done[x.id]).length) B('Iẓhār map: ' + (mz && mz.querySelectorAll('rect.d').length));
+          } finally { if (kA === null) localStorage.removeItem('qissa-alfiyya358'); else localStorage.setItem('qissa-alfiyya358', kA); if (kZ === null) localStorage.removeItem('qissa-izhar351'); else localStorage.setItem('qissa-izhar351', kZ); }
+          // (6) the Atölye (a glyph per group), the two new pages (the joined words; the verb and its branches), an empty search
+          closeSheet(); conjState.lab = 'home'; conjState.labQ = ''; openAtolye(); await w(200);
+          const hs = [...sheetInner.querySelectorAll('.lab-group:not(.lab-recent)')]; if (!hs.length || hs.some(h => !h.querySelector('h4 svg.pg366[data-g="' + h.dataset.group + '"]'))) B('group glyphs');
+          scan('Atölye');
+          const inp = document.getElementById('labSearch'); inp.value = 'qqqzzx'; inp.dispatchEvent(new Event('input')); await w(400); if (!sheetInner.querySelector('.lab-empty.e366')) B('the empty search is not illustrated');
+          Sila365.open('ib', 'la-budda'); for (let i = 0; i < 100 && !sheetInner.querySelector('.s365-det'); i++) await w(100);
+          const ib = sheetInner.querySelector('.ib366'), e1 = Sila365.ib().entries.find(x => x.id === 'la-budda');
+          if (!ib || [...ib.querySelectorAll('.ib366-w')].map(x => x.textContent).join(' ') !== e1.ar) B('the joined words: ' + (ib && ib.textContent));
+          scan('expression page');
+          Sila365.open('sl', 'نظر-في'); await w(200); const t = sheetInner.querySelector('.sl366'), sib = Sila365.sl().byVf.get(Sila365.sl().rows.find(x => x.id === 'نظر-في').vf);
+          if (!t || t.querySelector('.sl366-v').textContent !== 'نَظَرَ' || t.querySelectorAll('.sl366-c').length !== sib.length || !t.querySelector('.sl366-c[aria-current]') || sib.some(r => !t.textContent.includes(r[lang === 'tr' ? 'tr' : 'en'])))
+            B('the verb\'s branches: ' + (t && t.textContent.slice(0, 120)));
+          scan('verb + preposition page');
+          closeSheet(); return out; }, lang);
+        r.bad.forEach(x => bad.push(lang + ' · ' + x)); errs.forEach(x => bad.push(lang + ' · pageerror ' + x));
+        if (r.cards < 50) bad.push(lang + ' · only ' + r.cards + ' cards');
+      } finally { await ctx.close(); }
+    }
+    if (bad.length) throw new Error(bad.slice(0, 8).join(' | ') + (bad.length > 8 ? ' … +' + (bad.length - 8) : ''));
+  });
   await check('v333 — the received imports the hoca asked for by name: al-Tanūkhī\'s ḥikāya and three entries of al-Dhahabī\'s Siyar stand on the «Reports and lives» shelf, the Muʿallaqāt of Imruʾ al-Qays (81 verses), Zuhayr (62) and ʿAntara (75) and Labīd (88, both v335) and Ṭarafa (103, v336) and ʿAmr ibn Kulthūm (103) and al-Ḥārith ibn Ḥilliza (82, both v337) on the «Poetry» shelf — the seven complete — whole, in verse dress, none of them called ORIGINAL, all awaiting the hoca', async () => {
     const r = await page.evaluate(() => { const of = id => STORIES.find(s => s.id === id);
       const verses = id => { const st = of(id); let n = 0, bad = 0; (st ? st.chapters : []).slice(1).forEach(c => c.sentences.forEach(sn => { n++; const k = sn.tokens.filter(t => (t.punctAfter || t.p || '') === '•' || /•/.test(t.punctAfter || '')).length; if (k !== 1) bad++; })); return [n, bad]; };

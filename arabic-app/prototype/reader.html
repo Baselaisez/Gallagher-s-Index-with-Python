@@ -6058,9 +6058,9 @@ function levelPills340(){
   storyEl.dataset.lvf = cur;
   const row = document.createElement("div");
   row.className = "lib-filter"; row.id = "libFilterRow";
-  const pill = (v, lbl) => `<button class="lv-pill${cur === v ? " on" : ""}" data-lvf="${v}" aria-pressed="${cur === v}">${lbl}</button>`;
+  const pill = (v, lbl, al) => `<button class="lv-pill${cur === v ? " on" : ""}" data-lvf="${v}" aria-pressed="${cur === v}"${al ? ` aria-label="${al}" title="${al}"` : ""}>${lbl}</button>`;   /* (v366-D) «4–6» alone named no level */
   row.innerHTML = `<div class="lv-pills" role="group" aria-label="${escapeAttr(U.level)}">${pill("", U.lvAll340)}${[1, 2, 3, 4].filter(b => have.has(b)).map(b =>
-      pill(String(b), b === 4 && top > 4 ? `4–${top}` : `${b} · ${escapeAttr(levelLabel(levelNameOf(b)))}`)).join("")}</div>
+      pill(String(b), b === 4 && top > 4 ? `4–${top}` : `${b} · ${escapeAttr(levelLabel(levelNameOf(b)))}`, b === 4 && top > 4 ? escapeAttr(`${U.level} 4–${top}`) : "")).join("")}</div>
     <button class="lib-filter-b" id="libFilter" aria-haspopup="dialog">${IconSet.svg("chev")}<span>${U.filter340}</span></button>
     <button class="door-b door-help" id="doorGuide" title="${escapeAttr(U.g351Help)}" aria-label="${escapeAttr(U.g351Help)}" aria-haspopup="dialog"><span aria-hidden="true">?</span></button>`;   /* (v351) the Guide, beside the shelf's filter: the header's row has no room for a fourth round button */
   row.querySelectorAll("[data-lvf]").forEach(b => b.addEventListener("click", () => {
