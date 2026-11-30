@@ -18603,3 +18603,67 @@ apart (10/14, no false), Faces floor 85.2 → 85.1 (Shudhūr 9:s1, 9:s3 silent);
 Wujuh 97.7 → 97.6 (7) and مَا 85 → 84.9 (7); wave 184 58 → 59 (1); v345 Sign miss 65 → 67 (5); v345-D contra 330 → 344 (4 + 13 + 2 moved
 in Shudhūr's older chapters); v328 litMd 44 → 45 (1), ẓarf extra 7 → 9 (2); v329 16 → 17 (1); v330 bad 1 → 2 (1). Every moved token is a
 right authored line the engine misreads (the engines' next round), none a wrong line.
+
+## v366-D — design: visuals that carry meaning (tag `design365`)
+
+The owner (2026-11-30): «Design increasing also needed with some visuals» · «speed and consumer friendly optimisation is the most crucial».
+One block `Vis366` + `ladder366()` («v366-D BEGIN … END», before `openFromHash`), one CSS block «v366-D» at the end of the main
+`<style>` (closed by `/* v366-D end */`), a handful of one-line edits in place. No story text, vowel, iʿrāb line or glossary touched
+(`inventory.py --check`: 0 changed). Added: CSS 10.3 KB + JS 15.3 KB raw (9.3 KB gzip) — strings, comments and the fixes included;
+the pictures themselves are inline SVG / CSS masks drawn in code, no image, no font, no request.
+**Look first** — screenshots (scratch, not committed): before `…/scratchpad/design365/before/*.png` (19 screens × Kâğıt/Gece 390,
+4 at 1280 en), after `…/design365/after/*.png` (same + `v1…v12` = the new visuals, Kâğıt/Gece 390 tr and 360 en).
+**The ten problems, most visible first, and what was done:**
+1. A sheet opened from closed kept the LAST sheet's scroll: a new sheet's head, and the Atölye's tool rail, opened under the sticky
+   close bar. `closeSheet` stores `sheet.dataset.y366`; `showSheet` (closed → open) returns to the top when nothing scrolled the sheet
+   since. A sheet's own scroll-into-view (the rail's buttons, a detail page, the courses) stops below the close bar (`scroll-margin-top:
+   var(--sheettop366)`).
+2. The book serif (`--body-font`, Times on a phone without Charter/Georgia) printed interface text: the Atölye's group heads and search,
+   the İbârât lists and pages, the Alfiyya guide and parts, the games' group heads, the tarkib score line, Settings' language buttons.
+   v351's «one UI face» rule carried to them; their Arabic keeps `--ar-font`.
+3. The story's line under its title lay on the cover's medallion: ink + a halo of `--ground` (no size change — the first sentence sits
+   at 337 of wave 72's 338 px, so the header may not grow by a pixel; the visuals below are placed inside existing rows).
+4. The tarkib sheet's table ran 7 px wider than a 360 px phone (a long gloss): `overflow-wrap: anywhere`.
+5. İbârât / Müteallikāt showed raw ids («salih-wa-al-naqa · 3») and «(shamela 396)»: the story's Arabic title · «Bölüm n»
+   (`Sila365.where366`, `chOrd362`), «s. 414 · Şâmile 396»; the search field wore the browser's white box on Gece.
+6. The Alfiyya / Iẓhār progress was a sentence and a thin bar: now also the course map (5 below).
+7. Today's lesson said «0/4» only: the four steps now read as a path (6 below).
+8. The Atölye's 42 tiles were text only: a glyph per group (7 below).
+9. Icon-only buttons without a name: the khilāf «+n» (`kh366More`), three «§» note buttons (titles), the «4–6» level pill
+   (`aria-label` «Seviye 4–6»).
+10. Empty results were bare text: `.e366` (a page with a magnifier, `--find366` mask in the accent) on the Atölye search, İbârât and
+    Harfler no-hit.
+**The visuals and what each reads:**
+1. **Level ladder** `ladder366(level)` — six ascending steps, the level and those under it filled (one span, a mask, `--n`); in every
+   shelf card's and skeleton card's level chip and the open story's level chip (inserted by the `setHeader` wrapper).
+2. **The story's ring** `#prog366` — a chip «◔ r/n» before «Bu metin hakkında»: `storyStats(CUR)` (= `state.progress`), `role=img`,
+   label `p366Story`; `markRead` wrapped: the chip is rewritten only when the read count changed (a read already counted writes nothing).
+3. **The day's lesson path** — `todayCardHtml` wrapped: a done step's `<li>` gets `.d366`; a 2 px rail between the step circles, green
+   below a done step (no `:has()`, no height).
+4. **The courses' maps** `.map366` — `Alfiyya358.home` / `Izhar351.home` wrapped: one 14 px cell per unit in the book's order, a row per
+   part of 18 (Elfiye) / per bāb (Iẓhār), filled = `load().done`, ringed = `cur`; legend learned · where you are · still ahead.
+5. **The sentence's skeleton** `.dg366` — `openIrabSheet` wrapped, under the translation. `Vis366.head(tok)` = the token's OWN clause of
+   its AUTHORED `irab.ar` (cut at commas; clauses about a prefixed / suffixed letter skipped; the word itself dropped where the line opens
+   with it); `roleOf` reads its head (or «فِي مَحَلِّ رَفْعٍ/نَصْبٍ X» in it): fil (not nāqiṣ / passive / jāmid), fail, maful, mubtada,
+   khabar (not a nāsikh's), «x» (a role it does not draw), «p» (particle, jarr phrase, ẓarf — may stand before the anchor). The anchor is
+   the first non-«p» word: a verb → verbal (its doer — a word, or the hidden pronoun its own line names, as the line vowels it — and its
+   object, before the next verb); a mubtadaʾ / fronted khabar → nominal (its partner before any verb); anything else, or a missing role →
+   nothing. Only the first clause; the caption says «ilk kısmı» when more follow. Boxes are buttons into the word sheet. 2552 of 7608
+   sentences draw one.
+6. **Atölye glyphs** `Vis366.glyph(group)` — `LabIndex.html` wrapped: ṣarf the mīzān (a balance), naḥw the ʿāmil acting on its maʿmūl,
+   balāgha speech with its ornament, understanding the open book; 24-grid, `--stroke366`.
+7. **İbârât** `Vis366.ibHtml` — the expression's words (`e.ar` split) as tiles joined into one bar, a bracket under them and «Tek anlam:»
+   + the meaning; one-word expressions draw nothing (no split is invented). **Müteallikāt** `Vis366.slHtml` — the verb in the middle, every
+   row of `SILA365.byVf(e.vf)` a branch with its preposition and sense, the open one marked, the others buttons into their pages; the old
+   «Karşılaştır:» chips it replaces are removed from the page.
+**Speed** (the suite's own 4× CPU checks, `SMOKE_ONLY="speed|v362|v354|v350|v343"`, 22 / 22 pass before and after; a shared, loaded
+machine, so the same page swings ±40 %). Interleaved A/B, the worktree's starting page vs this wave, two rounds each: door usable 1513 /
+1160 ms vs 1543 / 1129 ms; first use boot 221 / 275 vs 236 / 234 ms, story open 102 / 160 vs 121 / 106 ms; the Alfiyya course page 84 /
+83 vs 84 / 139 ms (budget 132: the second «after» run failed once, its unit page — untouched by this wave — swung the same way; a
+bench of the page with and without the map, 8 interleaved opens at 4×: medians 91 vs 117 ms, the map built in 0.1 ms). Nothing new
+runs at boot except the ladder's span in each card's string; every other picture is built by its page's own render; no animation.
+**Check**: «v366 — design: visuals carry meaning» (before «v333 — the received imports»), 360×740 in tr and en.
+**Left**: the desktop toolbar's four rows of controls; the story's subtitle still in the body serif (a face change re-wraps it and the
+header may not grow); the shelf cards' 450 ms entrance animation (older than this wave); the skeleton draws neither kāna / inna
+sentences, passives, nor a doer that is an attached pronoun; the Alfiyya guide still opens in full on the first visit (v365-A's rule);
+the deeds-are-by-intentions standalone reader not rebuilt (as since v363). Nothing was looked at on a real phone.

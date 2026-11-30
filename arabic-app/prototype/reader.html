@@ -3330,8 +3330,7 @@ details.deep > summary, details.book-ex > summary, .set-group .rv344-sw { min-he
 .lib-mode header.app > h1.story-title { font-size: min(2.1rem, 8.9vw); }
 /* (9) the Guide's «?» beside the shelf's filter */
 .lib-filter .door-help { flex: none; font-weight: 700; font-size: var(--t-md); }
-/* ===== v366-D — design: visuals that carry meaning, and the ten fixes of the 2026-11-30 look (CLAUDE.md «v366-D»). Tokens only;
-   no animation; every picture is drawn here or by Vis366 when its page opens. ===== */
+/* ===== v366-D — visuals that carry meaning + the ten fixes (CLAUDE.md «v366-D»); tokens only, no animation ===== */
 :root { --stroke366: 1.75; --cell366: 14px; --sheettop366: calc(var(--tap) + var(--s3));
   --lad366: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 12'%3E%3Cpath d='M0 9h2.5v3H0zM3.5 7.2H6V12H3.5zM7 5.4h2.5V12H7zM10.5 3.6H13V12h-2.5zM14 1.8h2.5V12H14zM17.5 0H20v12h-2.5z'/%3E%3C/svg%3E");
   --find366: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M10 6h20l8 8v28H10z'/%3E%3Cpath d='M30 6v8h8M16 20h12M16 26h8'/%3E%3Ccircle cx='29' cy='31' r='6'/%3E%3Cpath d='M33.5 35.5L40 42'/%3E%3C/svg%3E"); }
@@ -3406,21 +3405,19 @@ button.dg366-n:focus-visible { outline: 2px solid var(--accent); outline-offset:
 .e366::before { content: ""; display: block; width: 44px; height: 44px; margin: var(--s3) auto var(--s2); background: color-mix(in srgb, var(--accent) 70%, transparent);
   -webkit-mask: var(--find366) center / contain no-repeat; mask: var(--find366) center / contain no-repeat; }
 .e366 { text-align: center; color: var(--ink-soft); }
-/* (9) one type family for the interface (v351's rule carried to the pages it had not reached): the Atölye's group heads and search,
-   the expressions' lists and pages, the two courses' pages, the games' group heads, the sentence sheet's score line, Settings' buttons;
-   the Arabic inside them keeps the reading face */
+/* (9) v351's one UI face carried to the pages it had not reached; their Arabic keeps the reading face */
 .lab-group h4, .lab-home #labSearch, .s365-list, .s365-det, .s365-card, .iz351, .game-group, .tq-score, .set-group button, .j365-ch h4 small { font-family: var(--ui-font); }
 .s365-list [lang="ar"], .s365-det [lang="ar"], .s365-card [lang="ar"], .iz351 [lang="ar"], .iz351 .iz-u-ar, .game-group .ar { font-family: var(--ar-font); }
 .lab-group h4 { display: flex; align-items: center; gap: .35em; }
 .lab-group h4 .pg366 { margin-inline-end: 0; }
-/* (10) the story's line under its title sat on the cover's medallion: a halo of the page's ground keeps every letter clear */
+/* (10) the story's line sat on the cover's medallion: a halo of the ground */
 body:not(.lib-mode) header.app > .story-sub { text-shadow: 0 0 3px var(--ground), 0 0 6px var(--ground), 0 0 10px var(--ground); color: var(--ink); }
 /* (11) the sentence sheet's table fit a 360 px phone (a long gloss pushed it 7 px wide) */
 table.irab-sheet td { overflow-wrap: anywhere; }
 table.irab-sheet td.w small { display: block; overflow-wrap: anywhere; }
-/* (12) a sheet's own scroll-into-view (the Atölye rail, a detail page) stops below the sticky close bar, not under it */
+/* (12) a sheet's scroll-into-view stops below the sticky close bar */
 .sheet .labrail > button, .sheet .s365-det, .sheet .iz351 { scroll-margin-top: var(--sheettop366); }
-/* (13) the expressions' search field wore the browser's white box on every theme: the Atölye search's own look */
+/* (13) the expressions' search field: the Atölye search's look, not the browser's white box */
 #s365q { padding: 0 var(--s3); border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); color: var(--ink); font: var(--t-md) var(--ui-font); }
 /* v366-D end */
 
@@ -53098,12 +53095,8 @@ Object.assign(L.tr, {
   jana365Intro: "Murâdî'nin «el-Cenâ ed-Dânî»de ele aldığı bütün harfler, harf sayısına göre; saydığı anlamlar ve her biri için kendi satırı.",
   jana365Search: "Harf veya anlam ara (لا, istisnâ, sebep…)", jana365Pages: "s. {a}–{b}", jana365NoHit: "«{q}» ile eşleşen harf yok.", jana365None: "Harfler kitabı henüz yükleniyor." });
 // ── v365-N END
-// ── v366-D BEGIN · design: visuals that carry meaning (the owner, 2026-11-30: «Design increasing also needed with some visuals» ·
-// «speed and consumer friendly optimisation is the most crucial»). Every picture reads data the app already keeps and is built when its
-// page opens (nothing at boot beyond a 60-byte span in each shelf card's level chip): the level ladder (the story's level), the story's
-// ring (state.progress through storyStats), the day's lesson path (the steps' own «done»), the courses' maps (qissa-alfiyya358 /
-// qissa-izhar351 «done» + «cur»), the sentence's skeleton (the AUTHORED iʿrāb lines' heads — nothing is drawn when a role is missing),
-// the expressions' joined tiles and the verb's preposition branches (IBARI365 / SILA365). CSS: «v366-D» at the end of the main <style>.
+// ── v366-D BEGIN · design: visuals that carry meaning (CLAUDE.md «v366-D»). Each picture reads data the app already keeps and is built when
+// its page opens; the door pays only a span in each level chip. CSS: «v366-D» at the end of the main <style>.
 function ladder366(lv){ const n = Math.min(6, Math.max(1, Math.round(+lv) || 1)); return `<span class="lad366" style="--n:${n}" data-lv="${n}" aria-hidden="true"></span>`; }
 const Vis366 = {
   E(s){ return escapeAttr(s == null ? "" : String(s)); },
@@ -53165,7 +53158,7 @@ const Vis366 = {
   // ---- a course's map: one cell per unit, a row per part / bāb ----
   mapHtml(rows, p, label){ const S = 17, w = 18 * S; let y = 0, cells = "";
     rows.forEach(xs => { for (let i = 0; i < xs.length; i++) { if (i && i % 18 === 0) y += S; const x = xs[i];
-      cells += `<rect x="${(i % 18) * S + 1}" y="${y + 1}" width="14" height="14" rx="3"${p.done[x.id] ? ' class="d"' : p.cur === x.id ? ' class="c"' : ""}><title>${this.E(x.t)}</title></rect>`; } y += S + 4; });
+      cells += `<rect x="${(i % 18) * S + 1}" y="${y + 1}" width="14" height="14" rx="3"${p.done[x.id] ? ' class="d"' : p.cur === x.id ? ' class="c"' : ""}/>`; } y += S + 4; });   /* one node a unit: the list below names them */
     const U = ui(), nd = rows.reduce((a, xs) => a + xs.filter(x => p.done[x.id]).length, 0);
     return `<figure class="map366" data-done="${nd}"><svg viewBox="0 0 ${w} ${y}" role="img" aria-label="${this.E(label)}">${cells}</svg>
       <figcaption class="k366"><span><i class="d"></i>${this.E(U.m366Done)}</span><span><i class="c"></i>${this.E(U.m366Cur)}</span><span><i></i>${this.E(U.m366Todo)}</span></figcaption></figure>`; },
