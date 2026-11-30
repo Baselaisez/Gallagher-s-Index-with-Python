@@ -2,7 +2,7 @@
 taṣrīf table (the smoke check «every verb in every glossary owns a paradigm» found them): built by the project's sarf generator,
 APPENDED to content/samples/shudhur-al-dhahab/morphology.json as NEW keys only — every existing paradigm is kept byte-for-byte
 (the v365-A check pins the first 53 by hash). Our tables, pending review like the rest of the package.
-usage: python3 tools/authoring/shudhur/sarf_bina.py   (run from arabic-app; re-runnable: it owns exactly these seven keys)"""
+usage: python3 tools/authoring/shudhur/sarf_bina.py   (run from arabic-app; re-runnable: it owns exactly these keys — seven, + damma-vowel since v366-Sh)"""
 import sys, json, pathlib
 sys.path.insert(0, str(pathlib.Path("tools/authoring").resolve()))
 import sarf_gen as g
@@ -23,6 +23,9 @@ V["ajaza-permit"] = derived_hollow(B4 + " — أَجْوَفُ", W4, "ُ", "أَ
                      "أَجَازَ الشَّيْءَ يُجِيزُهُ إِجَازَةً: جَعَلَهُ جَائِزًا — أَجْوَفُ مِنَ الْإِفْعَالِ: يُجِيزُ ← لَمْ يُجِزْ.")
 V["inqasa"] = derived_hollow(B7 + " — أَجْوَفُ", W7, "َ", "اِنْقَاس", "اِنْقَس", "نْقَاس", "نْقَس", "اِنْقَاس", "اِنْقَس", "اِنْقِيَاس", "مُنْقَاس", None, None, None,
                      "انْقَاسَ يَنْقَاسُ انْقِيَاسًا: جَرَى عَلَى الْقِيَاسِ — أَجْوَفُ مِنْ بَابِ الِانْفِعَالِ، لَازِمٌ.")
+# (v366-Sh) chapter 12: ضَمَّ in «فِيمَنْ ضَمَّ» = to give the ḍamma — a new key (the shelf's damma-verb is «to gather in»); the same verb, so the
+#           generator's own table of ضَمَّ يَضُمُّ (SAMTI["damma-verb"], sense-free) under the new key
+V["damma-vowel"] = g.SAMTI["damma-verb"]
 P = pathlib.Path("content/samples/shudhur-al-dhahab/morphology.json")
 m = json.loads(P.read_text(encoding="utf-8")); add = list(V)   # the seven keys are this script's own (none existed before it); re-running rewrites them in place
 for k in add: m["verbs"][k] = g.nfc(V[k])

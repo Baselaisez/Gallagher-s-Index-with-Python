@@ -9,7 +9,8 @@ PKG = os.path.join(ROOT, "content/samples/shudhur-al-dhahab")
 TITLES = {8: {"en": "Bināʾ: built on sukūn or what stands in for it", "tr": "Binâ: sükûn veya onun yerine geçen üzere mebnî"},
           9: {"en": "Built on fatḥa", "tr": "Fetha üzere mebnî"},
           10: {"en": "The noun of «lā» that denies the genus", "tr": "Cinsi nefyeden «lâ»nın ismi"},
-          11: {"en": "Built on kasra", "tr": "Kesre üzere mebnî"}}   # (alf365, agent 3) chapter 9
+          11: {"en": "Built on kasra", "tr": "Kesre üzere mebnî"},
+          12: {"en": "Built on ḍamma", "tr": "Damme üzere mebnî"}}   # (v366-Sh) chapter 12   # (alf365, agent 3) chapter 9
 src, ns = sys.argv[1], [int(x) for x in sys.argv[2:]]
 J = lambda p: json.load(open(p, encoding="utf-8"))
 def W(p, d): open(p, "w", encoding="utf-8").write(json.dumps(d, ensure_ascii=False, indent=1) + "\n")
@@ -21,6 +22,17 @@ for n in ns:
     c = next(c for c in bman["chapters"] if c["n"] == n); c = {"n": n, "title": {"ar": c["title"]["ar"], **TITLES[n]}}
     man["chapters"].append(c); have.add(n)
     os.system(f"cp {src}/chapters/{n}.json {PKG}/chapters/{n}.json")
+    # (v366-Sh) segfix_bina.json: a token whose segments the builder wrote with the particle's key while the authored key differs
+    #           (its particle path ignores a fix's segments) — {"<n>:<sId>:<i>": [segments]}; applied to the NEW chapter only
+    SF = os.path.join(os.path.dirname(os.path.abspath(__file__)), "segfix_bina.json")
+    SF = {k: v for k, v in (J(SF).items() if os.path.exists(SF) else []) if k.startswith(f"{n}:")}
+    if SF:
+        C = J(f"{PKG}/chapters/{n}.json")
+        for s_ in C["sentences"]:
+            for i_, t_ in enumerate(s_["tokens"]):
+                w_ = f"{n}:{s_['id']}:{i_}"
+                if w_ in SF: assert "".join(x["form"] for x in SF[w_]) == t_["surface"]["full"], w_; t_["segments"] = SF[w_]
+        W(f"{PKG}/chapters/{n}.json", C)
 W(f"{PKG}/manifest.json", man)
 g, bg = J(f"{PKG}/glossary.json"), J(f"{src}/glossary.json")
 used = {t.get("lex") for n in ns for s in J(f"{PKG}/chapters/{n}.json")["sentences"] for t in s["tokens"]}

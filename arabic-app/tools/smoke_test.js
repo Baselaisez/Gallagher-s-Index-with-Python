@@ -21820,22 +21820,23 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
   });
 
   // ── v365-A (alf365) — Shudhūr finished as far as this wave went; the Sharḥ Shudhūr ledger's ⚠; the Alfiyya course's guide
-  await check('v365-A — Shudhūr chapters 8–11 (bāb al-bināʾ, matn pp. 99–123) APPENDED to shudhur-al-dhahab: chapters 1–10, every older glossary entry and paradigm byte-for-byte as before, every new sentence\'s letters in the received matn (or the pp. 94–99 web sibling), every token with its three lines and a glossary key, the engine corrections recorded, the audit\'s triage delta present, the inventory\'s acceptance line', async () => {
+  await check('v365-A — Shudhūr chapters 8–12 (bāb al-bināʾ, matn pp. 99–137) APPENDED to shudhur-al-dhahab: chapters 1–11, every older glossary entry and paradigm byte-for-byte as before, every new sentence\'s letters in the received matn (or the pp. 94–99 web sibling), every token with its three lines and a glossary key, the engine corrections recorded, the audit\'s triage delta present, the inventory\'s acceptance line', async () => {
     const fsx = require('fs'), pathx = require('path'), cr = require('crypto'), R = f => pathx.join(__dirname, '..', f), J = f => JSON.parse(fsx.readFileSync(R(f), 'utf8'));
     const P = 'content/samples/shudhur-al-dhahab/', bad = [], sha = x => cr.createHash('sha1').update(x).digest('hex');
     const PIN = ['470110dba91e6da43f8ef52611de872b88531193', '64d4a644345717a50212a7abe23c7492587fd03e', '150e4eb48d4c47a7e88c1e5de8dbaf674fb03888', 'efcab9428c0798dfed57a37b6761fadad3e1be7a',
       'e18bf2046ef70a1f642328d2065fdbf9dce040b9', '114439c1851835b0dd46be4a15ad968afc23ad32', '5f78aca5f90de7a54ea20748615c42370bd7ba50',   // chapters 1–7: measured 2026-11-30 before the chapter-8 append
       'f7b3949ea907f861d5fcb10dcb9366820519c633',   // chapter 8: measured 2026-11-30 before the chapter-9 append (alf365, agent 3)
       '6d718e4d0f67bbb1b695278e634f732083b12293',   // chapter 9: measured before the chapter-10 append
-      '0e553ac3129f0f08b8009548bf787f9fc809908c'];   // chapter 10: measured before the chapter-11 append
+      '0e553ac3129f0f08b8009548bf787f9fc809908c',   // chapter 10: measured before the chapter-11 append
+      'b147f8069e871e36fb3a5957a9f10f4b4c707d5c'];   // chapter 11: measured before the chapter-12 append (v366-Sh)
     PIN.forEach((h, k) => { if (sha(fsx.readFileSync(R(P + 'chapters/' + (k + 1) + '.json'))) !== h) bad.push('chapter ' + (k + 1) + ' changed'); });
-    const NEW = { 8: [3, 39], 9: [5, 110], 10: [5, 71], 11: [5, 69] };   // the appended chapters: sentences / tokens
+    const NEW = { 8: [3, 39], 9: [5, 110], 10: [5, 71], 11: [5, 69], 12: [4, 56] };   // the appended chapters: sentences / tokens
     const man = J(P + 'manifest.json'), g = J(P + 'glossary.json').entries, m = J(P + 'morphology.json').verbs;
-    if (man.chapters.map(c => c.n).join() !== '1,2,3,4,5,6,7,8,9,10,11' || man.chapters.slice(7).some(c => !c.title.en || !c.title.tr || /[ء-ي]/.test(c.title.en))) bad.push('manifest chapters');
+    if (man.chapters.map(c => c.n).join() !== '1,2,3,4,5,6,7,8,9,10,11,12' || man.chapters.slice(7).some(c => !c.title.en || !c.title.tr || /[ء-ي]/.test(c.title.en))) bad.push('manifest chapters');
     // the 197 glossary entries / 38 paradigms before chapter 8, then the 208 / 40 before chapter 9: their keys in the file's order, their content hashed as before (JSON.stringify of the picked objects)
     const pick = (o, ks) => Object.fromEntries(ks.map(k => [k, o[k]])), gk = n => Object.keys(g).slice(0, n), mk = n => Object.keys(m).slice(0, n);
-    const GPIN = [[197, '71364a79f55a2658f427bfb849076e9aea50ea32'], [208, 'bc941d479220c7e91c9ad5f656da10c0b8854af9'], [266, 'af66f18e11e363c895fe109b5a5c4e0654e12e72'], [286, 'e858c18d5e9d9b9f0ce0c0f9d7a5e5d632defeb8']],   // before chapters 8, 9, 10, 11
-      MPIN = [[38, '4e1673b08a06553262eb8a69da465bc8705c4675'], [40, 'c15130187bd7569cb31d7bdd3bb2d2bd916a8191'], [50, '646ecfcef314c1670e6da695480a4b3a507c3543'], [53, 'c04d61857cd5bdb3ef8438d0de4c822b927c3f30']];
+    const GPIN = [[197, '71364a79f55a2658f427bfb849076e9aea50ea32'], [208, 'bc941d479220c7e91c9ad5f656da10c0b8854af9'], [266, 'af66f18e11e363c895fe109b5a5c4e0654e12e72'], [286, 'e858c18d5e9d9b9f0ce0c0f9d7a5e5d632defeb8'], [321, '9149898e13c9fff3387fb83282c56f6bd5d5ba26']],   // before chapters 8, 9, 10, 11, 12
+      MPIN = [[38, '4e1673b08a06553262eb8a69da465bc8705c4675'], [40, 'c15130187bd7569cb31d7bdd3bb2d2bd916a8191'], [50, '646ecfcef314c1670e6da695480a4b3a507c3543'], [53, 'c04d61857cd5bdb3ef8438d0de4c822b927c3f30'], [64, 'bd91137467488c61a01efea1204e4169aeb105b4']];   // 64 = the 57 after chapter 11 + sarf_bina's seven (v365 merge)
     if (GPIN.some(([n, h]) => sha(JSON.stringify(pick(g, gk(n)))) !== h)) bad.push('an older glossary entry changed');
     if (MPIN.some(([n, h]) => sha(JSON.stringify(pick(m, mk(n)))) !== h)) bad.push('an older paradigm changed');
     // letters: every sentence of the appended chapters (its tokens' letters, spaces ignored) inside the received matn's lines 65–95 or the sibling web passage
@@ -21860,15 +21861,18 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     // chapter 11: «الْعَلَمُ» a proper name (the engine had ʿilm), «هُوَ» after «يَنْقَاسُ» the emphasis that lets «نَحْوُ» join the hidden doer, «وَيَخْتَصُّ هَذَا» with «هَذَا» its doer, «الْجَرْمِيُّ» the grammarian, «أَكْثَرُ» an elative mubtadaʾ (not a verb)
     if (lex(11, 's1', 4) !== 'alam-name' || !/توكيدللضميرالمستتر/.test(line(11, 's3', 9)) || !/معطوفعليالضميرالمستتر/.test(line(11, 's3', 10)) || !/فاعل/.test(line(11, 's3', 6)) || lex(11, 's1', 8) !== 'al-jarmi'
       || !/^الواواستئنافيةواكثرمبتدا/.test(line(11, 's5', 0)) || lex(11, 's5', 7) !== 'wabari') bad.push('the bāb\'s lines (11)');
+    // chapter 12 (v366-Sh): «عَلُ» quoted in a seat of rafʿ (never annexed), «غَيْرُ» after «لَيْسَ» built on ḍamma as its khabar (the sharḥ's first reading), «أَيُّهُمْ» the relative built on ḍamma (the engine had the particle أَيْ), «أَشَدُّ» an elative khabar (the engine had a verb), «وَأَوَّلُ» an adverb (the engine had أَوَّلَ «to interpret»), «حُذِفَ»'s deputy doer «مَا»
+    if (!/^لفظمحكيفيمحلرفعنائبفاعل/.test(line(12, 's2', 2)) || !/مبنيعليالضملقطعهعنالاضافةفيمحلنصبخبرليس/.test(line(12, 's3', 12)) || !/اسمموصولمبنيعليالضم/.test(line(12, 's4', 10)) || lex(12, 's4', 10) !== 'ayy'
+      || lex(12, 's4', 11) !== 'ashadd' || lex(12, 's1', 15) !== 'awwal' || !/نائبالفاعلمابعده/.test(line(12, 's3', 2)) || lex(12, 's3', 14) !== 'damma-vowel') bad.push('the bāb\'s lines (12)');
     if (!fsx.existsSync(R('tools/authoring/shudhur/merge_bina.py')) || !fsx.existsSync(R('tools/authoring/shudhur/fixes_bina.json'))) bad.push('the kit');
     const cor = fsx.readFileSync(R('research/shudhur-engine-corrections-alf365.jsonl'), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l));
-    if (cor.filter(r => r.where.startsWith('9:')).length < 75 || cor.filter(r => r.where.startsWith('10:')).length < 41 || cor.filter(r => r.where.startsWith('11:')).length < 43 || cor.some(r => !r.kind || !r.engine || !r.author || r.engine.ar === r.author.ar && r.engine.lex === r.author.lex)) bad.push('the corrections record');
+    if (cor.filter(r => r.where.startsWith('9:')).length < 75 || cor.filter(r => r.where.startsWith('10:')).length < 41 || cor.filter(r => r.where.startsWith('11:')).length < 43 || cor.filter(r => r.where.startsWith('12:')).length < 29 || cor.some(r => !r.kind || !r.engine || !r.author || r.engine.ar === r.author.ar && r.engine.lex === r.author.lex)) bad.push('the corrections record');
     const tri = J('research/story-audit-triage-delta-alf365.json'); if (tri.tag !== 'alf365' || !Array.isArray(tri.records)) bad.push('triage delta');
-    const acc = fsx.readFileSync(R('content/inventory-accepted.jsonl'), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)); if (!acc.some(a => a.what === 'shudhur-al-dhahab' && /v365-A/.test(a.by) && /chapter 11/.test(a.why))) bad.push('the acceptance line');
-    const pg = await page.evaluate(() => { const st = STORIES.find(s => s.id === 'shudhur-al-dhahab'); return st ? { n: (st.chapters || []).length, t: [8, 9, 10, 11].map(n => ((st.chapters || []).find(c => c.n === n) || { sentences: [] }).sentences.reduce((a, s) => a + s.tokens.length, 0)) } : null; });
-    if (!pg || pg.n !== 11 || pg.t.join() !== '39,110,71,69') bad.push('the page: ' + JSON.stringify(pg));
+    const acc = fsx.readFileSync(R('content/inventory-accepted.jsonl'), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)); if (!acc.some(a => a.what === 'shudhur-al-dhahab' && /v365-A/.test(a.by) && /chapter 12/.test(a.why))) bad.push('the acceptance line');
+    const pg = await page.evaluate(() => { const st = STORIES.find(s => s.id === 'shudhur-al-dhahab'); return st ? { n: (st.chapters || []).length, t: [8, 9, 10, 11, 12].map(n => ((st.chapters || []).find(c => c.n === n) || { sentences: [] }).sentences.reduce((a, s) => a + s.tokens.length, 0)) } : null; });
+    if (!pg || pg.n !== 12 || pg.t.join() !== '39,110,71,69,56') bad.push('the page: ' + JSON.stringify(pg));
     if (bad.length) throw new Error(bad.slice(0, 6).join(' | ') + ' (' + bad.length + ')');
-    console.log('      chapters 1–10 unchanged; appended: ' + Object.entries(NEW).map(([n, [a, b]]) => n + ' (' + a + ' s / ' + b + ' t)').join(', ') + ', letters in the source; glossary 197 → ' + Object.keys(g).length + '; corrections recorded ' + cor.length);
+    console.log('      chapters 1–11 unchanged; appended: ' + Object.entries(NEW).map(([n, [a, b]]) => n + ' (' + a + ' s / ' + b + ' t)').join(', ') + ', letters in the source; glossary 197 → ' + Object.keys(g).length + '; corrections recorded ' + cor.length);
   });
   await check('v365-A — the Sharḥ Shudhūr ⚠ rows SH543.1 / SH535.1 closed in Nahw342Engine\'s v360-Sh block (badalHadir365, bayanWajib365: the vowels decide, bare letters silent; controls untouched; cites verbatim in the web text), the ledger rebuilt with ⚠ ≤ 2 and no row leaving «applied», the course\'s hoca list', async () => {
     const fsx = require('fs'), pathx = require('path'), R = f => pathx.join(__dirname, '..', f), J = f => JSON.parse(fsx.readFileSync(R(f), 'utf8')), bad = [];
