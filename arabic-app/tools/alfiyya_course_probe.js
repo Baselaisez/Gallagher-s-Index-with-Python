@@ -40,7 +40,7 @@ const { chromium } = require('playwright'); const fs = require('fs'); const path
     const toks = [];
     STORIES.forEach(st => (st.chapters || []).forEach(ch => (ch.sentences || []).forEach(sen => { if (sen.tokens.length < 3 || sen.tokens.length > 12) return;
       sen.tokens.forEach((t, ti) => { if (t.irab && t.irab.ar) toks.push([st, ch, sen, ti, H(t.irab.ar)]); }); })));
-    const corpus = {}, memo = new Map(), GEN = new Set(['ناقص', 'اسمها', 'خبرها', 'مبني علي الفتح', 'شرط', 'عطف', 'نداء', 'مصدر', 'اشتغال', 'لازم', 'متعد', 'للتوكيد', 'الالف', 'الواو', 'الياء', 'مقدره', 'متعلق', 'جار']);   // «اشتغال المحل» of an estimated vowel is not the bāb of ishtighāl
+    const corpus = {}, memo = new Map(), GEN = new Set(['ناقص', 'اسمها', 'خبرها', 'مبني علي الفتح', 'شرط', 'عطف', 'نداء', 'مصدر', 'اشتغال', 'لازم', 'متعد', 'للتوكيد', 'الالف', 'الواو', 'الياء', 'مقدره', 'متعلق', 'جار', 'محذوف']);   // v365-A: + «محذوف» (a dropped verb, a dropped nidāʾ particle, a dropped maṣdar are not one ruling)   // «اشتغال المحل» of an estimated vowel is not the bāb of ishtighāl
     // a role or a construction is CLAIMED by the first unit (in the book's order) that finds a story token for it; a later unit does not
     // show the same kind again (الترخيم does not repeat النداء's munādā), and no token is shown twice
     const claim = new Map(), used = new Set();
@@ -50,7 +50,7 @@ const { chromium } = require('playwright'); const fs = require('fs'); const path
     for (const c of I.corpus) {
       const got = [], seen = new Set(); let tried = 0;
       for (const rs0 of c.re) { const rs = '(?:^|[^ء-ي])(?:' + rs0 + ')(?:[^ء-ي]|$)', re = new RegExp(rs);   // whole words: «فصل» is not «منفصل»
-        for (const [st, ch, sen, ti, a] of toks) { if (got.length >= 3 || tried >= 40) break; if (seen.has(st.id) || !re.test(a)) continue;
+        for (const [st, ch, sen, ti, a] of toks) { if (got.length >= 3 || tried >= 400) break;   // v365-A: 40 → 400 candidates (build time only; the same agreement rules) if (seen.has(st.id) || !re.test(a)) continue;
           const ja = judge(sen.tokens[ti].irab.ar, sen.tokens[ti].s.full, rs); if (!ja.hit || !belongs(ja, c)) continue; const ck = ja.named || ja.m0;
           if (claim.has(ck) && claim.get(ck) !== c.u) continue; if (used.has(st.id + ':' + ch.n + ':' + sen.id)) continue; tried++;
           const key = st.id + ':' + ch.n + ':' + sen.id; let rows = memo.get(key);

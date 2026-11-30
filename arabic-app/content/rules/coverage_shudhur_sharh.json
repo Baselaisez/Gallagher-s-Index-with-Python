@@ -6,15 +6,15 @@
  "counts": {
   "applied": 17,
   "applied-offered": 1,
-  "applied-offered-vowelled": 1,
-  "applied-vowelled": 8,
+  "applied-offered-vowelled": 2,
+  "applied-vowelled": 9,
   "joined": 10,
   "not-automatable": 37,
   "open": 25,
-  "status:applied": 37,
+  "status:applied": 39,
   "status:not-automatable": 37,
-  "status:open": 29,
-  "warn": 4
+  "status:open": 27,
+  "warn": 2
  },
  "by_section": {
   "عمل الفعل: اللازم والمتعدي": {
@@ -112,14 +112,14 @@
    "entries": 6,
    "applied": 1,
    "not-automatable": 3,
-   "warn": 1
+   "applied-vowelled": 1
   },
   "التوابع: البدل": {
    "not-automatable": 2,
    "entries": 6,
    "applied": 1,
    "applied-offered": 1,
-   "warn": 1,
+   "applied-offered-vowelled": 1,
    "joined": 1
   },
   "التوابع: عطف النسق": {
@@ -380,7 +380,7 @@
    ],
    "triage": {
     "cls": "b",
-    "why": "taʿlīq: the clause after the heart verb stands for its two objects; the engine (even vowelled) makes «عمرو» the khabar — a real gap, next wave"
+    "why": "taʿlīq: the clause after the heart verb stands for its two objects; the engine (even vowelled) makes «عمرو» the khabar — a real gap, next wave (v365-A: still open — vowelled, the engine makes «عَمْرٌو» the khabar of «أَزَيْدٌ»: the clause's khabar is «فِي الدَّارِ» and «عَمْرٌو» is joined by «أَمْ»; bare, «أزيد» is read as the verb أَزِيدُ — the analyzer's / DabtEngine's lane, which another agent holds in this wave)"
    },
    "status": "open",
    "warn": true
@@ -1270,7 +1270,7 @@
    ],
    "triage": {
     "cls": "b",
-    "why": "ishtighāl after the interrogative hamza with a jārr and a naʿt between noun and verb: the engine (vowelled too) makes «بشرا» a mubtadaʾ — gap, next wave"
+    "why": "ishtighāl after the interrogative hamza with a jārr and a naʿt between noun and verb: the engine (vowelled too) makes «بشرا» a mubtadaʾ — gap, next wave (v365-A: still open — a written-naṣb noun at the head of the clause with the verb's agreeing pronoun after it is ishtighāl, but after a fused «أَ» the letters do not tell the question's hamza from a radical (أَحَدًا، أَمْرًا) nor the object from a fronted ḥāl of the pronoun; bare, «أبشرا» is read as the imperative أَبْشِرَا — the analyzer's lane)"
    },
    "status": "open",
    "warn": true
@@ -1783,16 +1783,17 @@
      "re": "عطف بيان",
      "ok": false,
      "got": "اسم، والظاهر انه فاعل، والضمير مضاف اليه.",
-     "svok": false,
-     "svgot": "اسم، مرفوع وعلامه رفعه الواو نيابه عن الضمه لانه من الاسماء الخمسه، فاعل، والضمير مضاف اليه."
+     "svok": true,
+     "svgot": "اسم، مرفوع وعلامه رفعه الواو نيابه عن الضمه لانه من الاسماء الخمسه، والضمير مضاف اليه، عطف بيان علي «زيد» وجوبا، لا بدل: ضميره هو الرابط لجمله الخبر ب«هند».",
+     "vowelled": true
     }
    ],
    "triage": {
     "cls": "b",
-    "why": "the follower whose mention is required is ʿaṭf bayān (not badal); the engine makes «أخوها» the fāʿil and leaves «زيد» without office — gap, next wave"
+    "why": "(v365-A) closed on the VOWELLED probe by Nahw342Engine.bayanWajib365 (block v360-Sh): «أَخُوهَا» ʿaṭf bayān of «زَيْدٌ» of necessity, «زَيْدٌ» the doer; on bare letters the engine still reads «زيد» as an object (the verb's valency is the analyzer's) — silent there. Was: the engine made «أخوها» the fāʿil and left «زيد» without office."
    },
-   "status": "open",
-   "warn": true
+   "status": "applied",
+   "vowelled": true
   },
   {
    "id": "SH536.1",
@@ -1959,16 +1960,19 @@
      "re": "بدل",
      "ok": false,
      "got": "فعل ماض، مبني علي الفتح، وفيه ضمير هو المفعول به، والفاعل ضمير مستتر جوازا تقديره «هو».",
-     "svok": false,
-     "svgot": "اسم، مرفوع وعلامه رفعه الضمه الظاهره، والضمير مضاف اليه."
+     "svok": true,
+     "svgot": "اسم، مرفوع وعلامه رفعه الضمه الظاهره، والضمير مضاف اليه، بدل من تاء المخاطب في «اعجبتني» (بدل بعض او اشتمال من ضمير الحاضر).",
+     "vowelled": true,
+     "offered": true
     }
    ],
    "triage": {
     "cls": "b",
-    "why": "the badal of the addressee's tāʾ: the engine names no office (vowelled too) — gap, next wave"
+    "why": "(v365-A) closed on the VOWELLED probe by Nahw342Engine.badalHadir365 (block v360-Sh): «وَجْهُكَ» the badal of the addressee's tāʾ in «أَعْجَبْتَنِي»; on bare letters «وجهك» is read as a verb (وَجَّهَكَ) and «أعجبتني» may be the feminine tāʾ — the letters do not decide, the row stays silent. Was: the engine named no office."
    },
-   "status": "open",
-   "warn": true
+   "status": "applied",
+   "offered": true,
+   "vowelled": true
   },
   {
    "id": "SH545.1",
