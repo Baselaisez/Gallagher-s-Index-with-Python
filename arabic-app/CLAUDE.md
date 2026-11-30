@@ -18392,3 +18392,25 @@ builder and page cache; kept and continued.)
   vowel ours, for the scholar, pending), the subtitle, the README entry and builder. `kamil-*` pinned exactly; `iqd-*` only these two required (S1 may add more).
 - **Older check re-measured**: v333 pinned the akhbar shelf's four ids — it now filters out `iqd-`/`kamil-` (pinned by v365-S2), reason in its comment.
 - Scripts: scratchpad `stories365b/` (`bin/` dump/akh/kh/sec/cnt, `level365.py`, `t358/` lookup tools, `audit365b*.json`, `PROGRESS.md`).
+
+## v365 merge (first) — 2026-11-30
+The three v365 branches merged in order (`fix365` fast-forward, `sila365`, `stories365b`; conflicts only in CLAUDE.md / smoke_test.js / README, unioned,
+data rebuilt). Twelve checks then failed on the merged tree; each was traced to the branch that moved it and settled as follows.
+- **v338 marks** (sila365): v365-M wraps `renderJumlaOut`, so the check's `toString()` no longer saw `verifyMarkHtml(null)`. The wrapper keeps the original on
+  `.inner365` and the check reads `(renderJumlaOut.inner365 || renderJumlaOut)`.
+- **v362 windowed** (sila365): the partner words lit by the Sila365 card stayed lit after the sheet closed; `closeSheet` now calls `Sila365.unhl()`.
+- **wave 26** (stories365b): the new paradigm «مَتَّ يَمُتُّ» stores مَتَّتْ / مَتَّتَا — correct; IdghamRuleEngine's twinContracted guard misreads a suffix tāʾ
+  that equals the radical. Exactly these two cells are allowed in the check; engine miss listed for the next round.
+- **Izhar ch9** (fix365): «كَشَكَكْت» (kāf of «for instance» over a quoted verb) got a sukūn. Cause, measured by ablation in the page: NOT the three new
+  plural scales but fix365's peel guard (a vowelled ون/ين on tanwīn/ḍamma/kasra is not peeled) — it changed the training rows, IsmTagger's best for the word
+  fell from تَفْعِيل 0.149 to 0.090 (below SarfTagger's 0.113), the analyzer's arbitration made it a verb, and DabtEngine's wave-46c kāf retype is gated
+  `!isVerb`. The owner's peel fix is kept; instead the arbitration marks a verb it decided by the two taggers alone (`__mlVerb365`) and the kāf retype
+  also reads such a word (only its kāf-peeled host may match). Corpus diff over every sentence with a ك-word (endings mode): two sentences move, both the
+  same construction now kept — Iẓhār 9:s9 «كَشَكَكْت»/«كَلَمَسْت» and al-Kāfiya 30:s1 «كَخَرَجْت» (was wrong). IsmTagger unseen 91.72 / 98.86 unchanged.
+- **Pins re-measured on the new stories' tokens only** (older shelf unchanged): «مَا» wrong 57 → 58 (iqd-ismun 2:s11 «مَا عِلْمُكَ», 2:s20 «مَا يَصْلُحُ لَهُ»);
+  v334 Tartib audit 2739/1021/1 → 2751/1026/1 (12 clauses, 5 isnāds, no violation); v334 Faces / Hadhf: `iqd-`/`kamil-` join the received-text exclusion;
+  clause-maḥall contra 130/133 → 136 (v339, v345 framed: six offered readings against correct authored lines, named in v339's comment); v328 ẓarf extra
+  6 → 7 (iqd-arabi 2:s31 «وَبَيْنَكَ»); v329 إِذْ extra 15 → 16 (iqd-arabi 2:s25 إِذِ الْفُجَائِيَّةُ).
+- Timing: IrabModel crossVal (ceiling 14 s) measured 14.3–16.7 s alone on this box, and the pre-merge reader 14.7 s on the same box — the box, not the merge;
+  the ceiling is not raised here (it passed inside the third whole run). The speed checks v343 first use, v358 Alfiyya and v362 windowed failed once under the
+  whole suite and passed alone on the same tree; no budget was changed.

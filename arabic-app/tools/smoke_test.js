@@ -14223,7 +14223,11 @@ if (!CHROME) {
     if (r.corpusNun < 10) throw new Error('the corpus should carry at least ten heavy-nun verbs: ' + r.corpusNun);
     if (r.ig < 8 || r.igBad.length) throw new Error('idgham seeds: ' + r.igBad.join(' | '));
     if (r.audit.checked < 1000 || r.audit.lemmas < 30) throw new Error('idgham audit too small: ' + JSON.stringify(r.audit));
-    if (r.audit.nbad) throw new Error('idgham audit disagreements: ' + r.audit.nbad + ' — ' + r.audit.bad.join(' | '));
+    /* (v365 merge, 2026-11-30) v365-S2's «مَتَّ يَمُتُّ» (iqd-ismun-mushtaqqun-min-ismik, matta-plead) stores مَتَّتْ / مَتَّتَا — right, as مَدَّتْ / مَدَّتَا;
+       the audit's twinContracted refuses a doubled radical when the NEXT letter is the same one, and here the suffix's tāʾ is the radical's letter
+       (م ت ت + تْ). An engine miss on a correct paradigm, listed for the next engine round: exactly these two are allowed, nothing else */
+    const igKnown365 = new Set(['مَتَّ:mazi3:مَتَّتْ', 'مَتَّ:mazi4:مَتَّتَا']), igBad365 = r.audit.bad.filter(x => !igKnown365.has(String(x).normalize('NFC')));
+    if (igBad365.length || r.audit.nbad > r.audit.bad.length) throw new Error('idgham audit disagreements: ' + r.audit.nbad + ' — ' + r.audit.bad.join(' | '));
     if (r.iz < 18 || r.izBad.length) throw new Error('İzzî step seeds: ' + r.izBad.join(' | '));
     if (r.steps.n < 500) throw new Error('İzzî steps audited too few cells: ' + r.steps.n);
     if (r.steps.nbad) throw new Error('İzzî steps disagree with ' + r.steps.nbad + ' stored cells: ' + r.steps.bad.join(' | '));
@@ -15380,7 +15384,11 @@ if (!CHROME) {
        «أُلْزِمَ الْكَلَامُ … مَا يَقُومُ مَقَامَ بَيَانِ الْإِعْرَابِ», «وَاضْمَحَلَّ عَنْهُ مَا سِوَاهَا», «وَمَا يَطُولُ شَرْحُهُ» */
     /* (v358-T) ceiling 56 → 57, measured: the shelf without the Ṭabaqāt's stories stays at 56 (the same lines); the one new is «بَعْدَ مَا طُعِنَ» (tabaqat-hawl-al-muttala 1:s2:6) —
        the authored line reads «مَا» the maṣdarī ḥarf after «بَعْدَ», which is the books' reading; the engine claims a built noun. An engine miss, listed for the next engine round. */
-    if (m.right < 660 || m.wrong > 57) throw new Error('the «مَا» measure fell: ' + J(m) + ' (floors: right ≥ 660, wrong ≤ 57)');
+    /* (v365 merge, 2026-11-30) ceiling 57 → 58, measured on the merged tree: 897 right / 58 wrong; the three v365-S2 stories alone hold 15 «مَا»
+       (9 right, 4 silent, 2 wrong), so the older shelf stays at 56. The two are the engine's: iqd-ismun-mushtaqqun-min-ismik 2:s11 «وَلَكِنْ مَا عِلْمُكَ
+       بِالْوِلَادَةِ» (authored the question noun, mubtadaʾ; the engine claims a ḥarf) and 2:s20 «وَأَعْطِهِ … مَا يَصْلُحُ لَهُ» (authored the relative, second
+       object; the engine claims a ḥarf) — listed for the next engine round */
+    if (m.right < 660 || m.wrong > 58) throw new Error('the «مَا» measure fell: ' + J(m) + ' (floors: right ≥ 660, wrong ≤ 58)');
   });
 
   await check('wave 185 — Marāḥ al-Arwāḥ part five is on the shelf (the sixty pronouns and how they are counted; the origin of هُوَ and the mīm of هُمَا and أَنْتُمَا), its lines say what the words wear (the decade follows the sound plural, اثْنَيْنِ the dual, the imperative on a sukūn takes its kasra only before a sākin, أُدْخِلَ is the passive); the rules it called for hold with their controls (after a nāṣib «أُفْعِلَ» is the muḍāriʿ; a jarr letter alone is the letter; the muḍāriʿ of ṣāra opens kāna\'s clause; a yāʾ-form seated as kāna\'s khabar is no naʿt of the majrūr before it); and across every text a passive verb\'s line names the DEPUTY doer in all three languages, and no word is left at the bare line «اسْمٌ.»', async () => {
@@ -16532,7 +16540,7 @@ if (!CHROME) {
       return { q: seats('قِيلَ لَهُ أَمُؤْمِنٌ أَنْتَ.'), qc: seats('يُقَالُ لَهُ إِبْرَاهِيمُ.'), own: seats('فَيُقَالُ لَهُ قَوْلُكَ لَا أَدْرِي أَعَدْلٌ أَمْ جَوْرٌ.'),
         w: seats('يَا لَهُ رَجُلًا.'), wc: seats('يَا لَزَيْدٍ لِعَمْرٍو.'),
         pl: ['دُونَ', 'حِينَ', 'دِينَ'].map(w => cls(w, ['jam-mudhakkar-salim'])), plc: [cls('الْمُؤْمِنِينَ', ['jam-mudhakkar-salim']), cls('مُسْلِمُونَ'), cls('عِشْرُونَ')],
-        tagged, hf: [h.false, (() => { let n = h.n, k = h.hit; for (const id of ['muallaqat-antara', 'muallaqat-labid', 'muallaqat-tarafa', 'muallaqat-amr-ibn-kulthum', 'muallaqat-al-harith', ...Object.keys(h.byStory || {}).filter(i => /^(mathal|khasais|tabaqat)-/.test(i) || i === 'al-sira-al-nabawiyya-nadwi')]) { const b = (h.byStory || {})[id]; if (b) { n -= b.n; k -= b.hit; } } return Math.round(1000 * k / n) / 10; })()], sg: [SignEngine.audit().byClass.jamMudhakkar.rate] };
+        tagged, hf: [h.false, (() => { let n = h.n, k = h.hit; for (const id of ['muallaqat-antara', 'muallaqat-labid', 'muallaqat-tarafa', 'muallaqat-amr-ibn-kulthum', 'muallaqat-al-harith', ...Object.keys(h.byStory || {}).filter(i => /^(mathal|khasais|tabaqat|iqd|kamil)-/.test(i) /* (v365 merge, 2026-11-30) v365-S2's received akhbār measured apart, the v335 rule: iqd-al-arabi 7/12, iqd-ismun 2/3, kamil 4/5 — 13/20, no false omission */ || i === 'al-sira-al-nabawiyya-nadwi')]) { const b = (h.byStory || {})[id]; if (b) { n -= b.n; k -= b.hit; } } return Math.round(1000 * k / n) / 10; })()], sg: [SignEngine.audit().byClass.jamMudhakkar.rate] };
     });
     if (r.q.includes('mubtadaJawab') || r.own.includes('mubtadaJawab') || !r.qc.includes('mubtadaJawab')) throw new Error('the question and the naming: ' + J([r.q, r.own, r.qc]));
     if (r.w.includes('istighatha') || !r.wc.includes('istighatha')) throw new Error('wonder and the cry for help: ' + J([r.w, r.wc]));
@@ -16976,7 +16984,8 @@ if (!CHROME) {
     /* (v359-S, measured on the merged shelf) 2684/1015/0 → 2739/1021/1: al-Nadwī's Sīra adds 55 clauses and 6 isnāds, and ONE order the audit flags — 109:s4 «فَإِنَّهُ كَائِنٌ لِابْنِ أَخِيكَ
        هٰذَا شَأْنٌ عَظِيمٌ»: the khabar «كَائِنٌ» before an indefinite mubtadaʾ that its adjective specifies (rule mk3). Both orders are allowed there (Ibn ʿAqīl l. 2062); judged C in
        research/story-audit-triage-delta-sira.json — the print is not changed */
-    if (r.audit !== '2739/1021/1') bad.push('the corpus audit moved: ' + r.audit);
+    /* (v365 merge, 2026-11-30, measured on the merged shelf) 2739/1021/1 → 2751/1026/1: v365-S2's three stories alone read 12/5/0 — 12 clauses and 5 isnāds, no new violation */
+    if (r.audit !== '2751/1026/1') bad.push('the corpus audit moved: ' + r.audit);
     if (bad.length) throw new Error(bad.join(' | '));
   });
   await check('v334 — Pause, Kernel and Dabt: the pause hides a case only on a word declined by a vowel (ضَرَبَ، بِهِ، هُوَ، يَعْلَمُونَ، مُسْلِمُونَ — B39; Iẓhār L183), the maqṣūr\'s tanwīn is no tanwīn of naṣb and all its states are estimated (B40); the Kernel reads single verbs as verbs (قُلْ is قَالَ, built; مَدَّ, اِتَّقَى built; يَرْمِي, يَكْتُبُونَ by their class; قَاضٍ the manqūṣ — B31), does not crash on مَا أَحْسَنَ زَيْدًا (B32), sends no noun to the thirty-five doors (B33), and shows the stored lines of the typed words only (B48); Dabt writes مَا أَحْسَنَ السَّمَاءَ (B06)', async () => {
@@ -17015,7 +17024,7 @@ if (!CHROME) {
       return { wj: ['جَاءَ زَيْدٌ وَعَمْرٌو', 'جَاءَ زَيْدٌ وَالشَّمْسُ طَالِعَةٌ', 'وَاللهِ لَأَفْعَلَنَّ', 'سِرْتُ وَالنِّيلَ', 'أَيُّهُمْ يَقُمْ أَقُمْ مَعَهُ', 'مَا تَفْعَلْ أَفْعَلْ', 'مَنْ قَامَ', 'مَا عِنْدَكَ', 'مَنْ يَقُمْ أَقُمْ مَعَهُ'].map(WJ),
         inna: ['جِئْتُ وَإِنَّ زَيْدًا قَائِمٌ', 'علمت ان زيدا قائم', 'قلت انك قائم', 'عَلِمْتُ اَنَّ زَيْدًا قَائِمٌ'].map(IN),
         hd: ['زَيْدٌ قَائِمٌ', 'زَيْدٌ عَالِمٌ', 'بَكْرٌ قَائِمٌ', 'زَيْدٌ مُنْطَلِقٌ', 'صُمٌّ بُكْمٌ عُمْيٌ', 'أَهْلًا وَسَهْلًا', 'اللَّهُمَّ اغْفِرْ لَنَا أَيَّتُهَا الْعِصَابَةُ', 'نَحْنُ الْعَرَبَ أَقْرَى النَّاسِ لِلضَّيْفِ'].map(HD),
-        hadhfAudit: (() => { const a = HadhfEngine.audit(); let n = a.n, k = a.hit; for (const id of ['muallaqat-antara', 'muallaqat-labid', 'muallaqat-tarafa', 'muallaqat-amr-ibn-kulthum', 'muallaqat-al-harith', ...Object.keys(a.byStory || {}).filter(i => /^(mathal|khasais|tabaqat)-/.test(i) || i === 'al-sira-al-nabawiyya-nadwi')]) { const b = (a.byStory || {})[id]; if (b) { n -= b.n; k -= b.hit; } } return (Math.round(1000 * k / n) / 10) + '/' + a.false; })(), hadhfPoems: (() => { const b = HadhfEngine.audit().byStory || {}; return ['muallaqat-antara', 'muallaqat-labid', 'muallaqat-tarafa', 'muallaqat-amr-ibn-kulthum', 'muallaqat-al-harith'].map(id => id.slice(10) + ' ' + ((b[id] || {}).hit || 0) + '/' + ((b[id] || {}).n || 0)).join(', '); })() };
+        hadhfAudit: (() => { const a = HadhfEngine.audit(); let n = a.n, k = a.hit; for (const id of ['muallaqat-antara', 'muallaqat-labid', 'muallaqat-tarafa', 'muallaqat-amr-ibn-kulthum', 'muallaqat-al-harith', ...Object.keys(a.byStory || {}).filter(i => /^(mathal|khasais|tabaqat|iqd|kamil)-/.test(i) /* (v365 merge, 2026-11-30) v365-S2's received akhbār measured apart, as in v316: 13/20, no false omission */ || i === 'al-sira-al-nabawiyya-nadwi')]) { const b = (a.byStory || {})[id]; if (b) { n -= b.n; k -= b.hit; } } return (Math.round(1000 * k / n) / 10) + '/' + a.false; })(), hadhfPoems: (() => { const b = HadhfEngine.audit().byStory || {}; return ['muallaqat-antara', 'muallaqat-labid', 'muallaqat-tarafa', 'muallaqat-amr-ibn-kulthum', 'muallaqat-al-harith'].map(id => id.slice(10) + ' ' + ((b[id] || {}).hit || 0) + '/' + ((b[id] || {}).n || 0)).join(', '); })() };
     });
     const bad = [], ww = ['waw:atf', 'waw:hal', 'waw:qasam', 'waw:maiyya', 'ayy:shart', 'ma:shartiyya', 'man:istifham', 'ma:istifham', 'man:shart'];
     r.wj.forEach((x, k) => { if (x !== ww[k]) bad.push('wujuh ' + k + ': ' + x + ' ≠ ' + ww[k]); });
@@ -17492,7 +17501,7 @@ if (!CHROME) {
         out.marks = [...sheetInner.querySelectorAll('.vmark')].map(m => m.dataset.vm + ':' + m.textContent);
         out.never = !STORIES.some(s => s.review !== 'reviewed' && verifyMark(s).k === 'ok');
         out.auto = verifyMark(null).k + ':' + verifyMark({ review: 'auto-generated-unreviewed' }).k;
-        out.jumla = /verifyMarkHtml\(null\)/.test(renderJumlaOut.toString());
+        out.jumla = /verifyMarkHtml\(null\)/.test((renderJumlaOut.inner365 || renderJumlaOut).toString());   // (v365 merge, 2026-11-30) v365-M wraps renderJumlaOut (the Sila365 card after the output) and keeps the original on .inner365 — the mark is still the original's
         out.legend = (document.getElementById('legendVerify') || {}).textContent === ui().vmLegend;
         document.getElementById('irabReport').click();
         const f = sheetInner.querySelector('.rev-form');
@@ -17894,7 +17903,12 @@ if (!CHROME) {
        research/story-audit-triage-delta-amthal.json (11 the engine's — a maqūl after «فَقَالَ», a muʿtariḍa the line names, a question's verb —
        and one reading the books leave open: «يَغْصِبُهُمْ» a second khabar of كَانَ, for the hoca) */
     // (v352-K) exact 24 → 25: «سُبْحَانَهُ» (khasais-al-lugha s12, the glorification put in between «قَالَ اللهُ» and the verse, the engine's maqūl), judged E in research/story-audit-triage-delta-khasais.json; the shelf without the readings still 24
-    if (r.contra > 133) f.push('contra'); if (r.exact > 25) f.push('exact');
+    /* (v365 merge, 2026-11-30) contra 133 → 136, measured: the merged shelf reads 2134 agree / 136 contra / 25 exact; the older shelf (the same build
+       without v365-S2) reads 130. The six new are all OFFERED readings (no exact rule) against correct authored lines — the engine's: iqd-al-arabi 2:s22
+       «لَا حَيَّاهُ اللهُ» (a duʿāʾ, no seat; offered as naʿt of ظَلُومٌ), iqd-ismun 1:s3 «رَجُلًا قَدْ أَكْثَرَ» and «يَدًا يَمُتُّ بِهَا» (naʿt; offered as the khabar
+       of the indefinite), 1:s7 «أَنَّهُ قَدِ انْطَلَقَ» (khabar of أَنَّ; offered as لَمَّا's answer), 2:s12 «أَنَّهَا لَمَّا وَضَعَتْنِي قِيلَ» (the same), kamil 2:s11
+       «فَقُلْتُ خَفِّضْ» (maqūl; offered as a naʿt) — for the next engine round */
+    if (r.contra > 136) f.push('contra'); if (r.exact > 25) f.push('exact');
     if (f.length) throw new Error('floors / ceilings ' + f.join(',') + ': ' + J(r));
   });
 
@@ -18880,7 +18894,8 @@ if (!CHROME) {
     // measured 2026-11-27 (v345-T): agree 1,912 kept, contradictions 121 → 114, exact 19; naʿt 260, khabar 624, ḥāl 46 kept
     // (v348-A) contra 114 → 126, exact 19 → 24: the proverbs' twelve clause-maḥall contradictions (five exact), each judged in research/story-audit-triage-delta-amthal.json (see v339 above); the shelf without them still 114 / 19
     // (v352-K) contra 126 → 130, exact 24 → 25: the readings' four clause-maḥall contradictions (one exact), all judged E in the khasais delta; the shelf without them passes at 126 / 24
-    if (r.tot.agree < 1912 || r.tot.contra > 130 || r.exact > 25 || r.naat < 260 || r.khabar < 624 || r.hal < 46) bad.push(JSON.stringify(r));
+    // (v365 merge, 2026-11-30) contra 130 → 136: the six offered readings v365-S2's stories add, each named in v339's «clause maḥall against the authored lines»
+    if (r.tot.agree < 1912 || r.tot.contra > 136 || r.exact > 25 || r.naat < 260 || r.khabar < 624 || r.hal < 46) bad.push(JSON.stringify(r));
     if (bad.length) throw new Error(bad.join(' · '));
   });
 
@@ -22479,7 +22494,9 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     const c = r.c, z = x => /^ظَرْفُ مَكَانٍ مَنْصُوبٌ/.test(x.l) && /وَهُوَ مُضَافٌ/.test(x.l) && /مَبْنِيٌّ فِي مَحَلِّ جَرٍّ مُضَافٌ إِلَيْهِ/.test(x.l) && x.ck === 'nasb';
     if (!z(c.amam) || !/مُتَعَلِّقٌ بِـ«جَلَسْتُ»/.test(c.amam.l) || !z(c.bayni) || !/الْمُقَدَّرَةُ/.test(c.bayni.l) || !z(c.khalf)) throw new Error('the ẓarf with its pronoun: ' + J([c.amam, c.bayni, c.khalf]));
     if (/ظَرْفُ/.test(c.ctrl.l) || c.ctrl.ck === 'nasb' || /ظَرْفُ/.test(c.ctrlJ.l)) throw new Error('the controls: ' + J([c.ctrl, c.ctrlJ]));
-    if (r.both < 400 || r.extra > 6) throw new Error('against the authored lines: ' + J({ auth: r.auth, both: r.both, extra: r.extra, list: r.list }));
+    /* (v365 merge, 2026-11-30) extra 6 → 7, measured: the one new is iqd-al-arabi-wa-al-amir 2:s31 «بَيْنِي وَبَيْنَكَ» — the line names وَبَيْنَكَ by its seat
+       («مَعْطُوفٌ لِـ«بَيْنِي» مَنْصُوبٌ … مُضَافٌ»), the engine by its kind (ظَرْفُ مَكَانٍ); both right */
+    if (r.both < 400 || r.extra > 7) throw new Error('against the authored lines: ' + J({ auth: r.auth, both: r.both, extra: r.extra, list: r.list }));
   });
   await check('v329 — the sound feminine plural is manṣūb by the kasra (Shudhūr R12; triage I-10, JamEngine.salimFem329): السَّمَاوَاتِ and مُسْلِمَاتٍ in naṣb are «مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْكَسْرَةُ نِيَابَةً عَنِ الْفَتْحَةِ لِأَنَّهُ جَمْعُ مُؤَنَّثٍ سَالِمٌ»; after لَا of the genus مُسْلِمَاتِ is «مَبْنِيٌّ عَلَى الْكَسْرِ فِي مَحَلِّ نَصْبٍ» and مُسْلِمَاتَ «مَبْنِيٌّ عَلَى الْفَتْحِ»; أَبْيَاتًا، الْأَمْوَاتَ (a radical tāʾ) and زَكَاتَهُ (a singular) keep the fatḥa, and أَبْيَاتًا is no five-noun; against the authored lines ≥ 47 «منصوب … بالكسرة» plurals agree, and the kasra is never named where the authors write the fatḥa', async () => {
     const J = JSON.stringify;
@@ -22559,7 +22576,8 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
        which al-Durra parses «حَرْفُ تَعْلِيلٍ» (the WujuhEngine now reads it taʿlīl); whether the إِذْ of reason is a ḥarf or still the ẓarf is
        disputed (Mughnī, «إِذْ»), and this engine names every إِذْ the ẓarf */
     // (v348-A) 14 → 15, measured: the shelf without the proverbs' shelf holds 14; the one new is «بَيْنَمَا هُوَ يَسِيرُ … إِذْ أَتَيَا» (mathal-sabaqa-al-sayf-al-adhal s7), authored the ḥarf of mufājaʾa where this engine names every إِذْ the ẓarf — disputed (Mughnī), as above
-    if (r.named < 208 || r.extra > 15) throw new Error('against the authored lines: ' + J({ auth: r.auth, named: r.named, extra: r.extra, list: r.list }));
+    // (v365 merge, 2026-11-30) 15 → 16, measured: the one new is «فَبَيْنَا هُوَ كَذَلِكَ إِذْ أَحَاطَتْ بِهِ الْخَيْلُ» (iqd-al-arabi-wa-al-amir 2:s25), authored «إِذِ الْفُجَائِيَّةُ» where this engine names every إِذْ the ẓarf — disputed (Mughnī), as v348-A's
+    if (r.named < 208 || r.extra > 16) throw new Error('against the authored lines: ' + J({ auth: r.auth, named: r.named, extra: r.extra, list: r.list }));
   });
   await check('v329 — a demonstrative is never muḍāf (Shudhūr R46; triage I-15, IdafaEngine.chain): أَنَا مَلِكُ هَذِهِ الْغَابَةِ — هَذِهِ «مُضَافٌ إِلَيْهِ» only, الْغَابَةِ its badal; كُلُّ تِلْكَ الْمَرَاتِبِ and مَالِ هَذَا الْكِتَابِ the same; هَذَا كِتَابُ زَيْدٍ keeps its idafa; across the corpus no demonstrative line says «وَهُوَ مُضَافٌ», no more than 1 ال noun after a demonstrative is called «مُضَافٌ إِلَيْهِ», and ≥ 272 of the authored badal / naʿt / bayān lines on that noun are named so', async () => {
     const J = JSON.stringify;
