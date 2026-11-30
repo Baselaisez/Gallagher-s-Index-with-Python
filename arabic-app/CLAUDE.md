@@ -18623,7 +18623,8 @@ the pictures themselves are inline SVG / CSS masks drawn in code, no image, no f
    v351's «one UI face» rule carried to them; their Arabic keeps `--ar-font`.
 3. The story's line under its title lay on the cover's medallion: ink + a halo of `--ground` (no size change — the first sentence sits
    at 337 of wave 72's 338 px, so the header may not grow by a pixel; the visuals below are placed inside existing rows).
-4. The tarkib sheet's table ran 7 px wider than a 360 px phone (a long gloss): `overflow-wrap: anywhere`.
+4. The tarkib sheet's two tables ran 7 and 24 px wider than a 360 px phone (a long gloss; the «tahqiq» table's five columns): cells
+   `overflow-wrap: anywhere`, and at ≤ 380 px a narrower cell padding and head tracking — both now 326 / 326 px.
 5. İbârât / Müteallikāt showed raw ids («salih-wa-al-naqa · 3») and «(shamela 396)»: the story's Arabic title · «Bölüm n»
    (`Sila365.where366`, `chOrd362`), «s. 414 · Şâmile 396»; the search field wore the browser's white box on Gece.
 6. The Alfiyya / Iẓhār progress was a sentence and a thin bar: now also the course map (5 below).
