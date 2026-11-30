@@ -16640,15 +16640,15 @@ if (!CHROME) {
     }
   });
 
-  await check('v317 — the Atölye index (handoff 6): the rail and the index are drawn from one tool table; four groups hold all 40 tools (13 · 17 · 5 · 5; v339 added «الخلاف» to Naḥw, v351-I «إِظْهَار», v358-A «الألفية»); the search folds case, circumflexes, apostrophes, ı/i and harakāt — «ilal» finds İʿlāl, «جذر» and «kok» the Root Finder; a miss says so; a tile opens its tool and lands in «recently used»', async () => {
+  await check('v317 — the Atölye index (handoff 6): the rail and the index are drawn from one tool table; four groups hold all 41 tools (13 · 17 · 5 · 6; v339 added «الخلاف» to Naḥw, v351-I «إِظْهَار», v358-A «الألفية», v365-M «عِبَارَات» to Fahm); the search folds case, circumflexes, apostrophes, ı/i and harakāt — «ilal» finds İʿlāl, «جذر» and «kok» the Root Finder; a miss says so; a tile opens its tool and lands in «recently used»', async () => {
     const J = JSON.stringify;
     const keep = await page.evaluate(() => { const k = conjState.lab; try { localStorage.removeItem('qissa-lab-recent'); } catch (e) {} conjState.lab = 'home'; conjState.labQ = ''; openConjugator(); return k; });
     await page.waitForSelector('.sheet.show .lab-home', { timeout: 10000 });
     const r0 = await page.evaluate(() => ({ groups: [...document.querySelectorAll('.lab-group')].map(s => [s.dataset.group, s.querySelectorAll('.lab-tile').length]),
       rail: [...document.querySelectorAll('.labrail [data-lab]')].map(b => b.dataset.lab).filter(x => x !== 'home'), table: LAB_TOOLS.map(t => t.id),
       named: LAB_TOOLS.filter(t => !L.en[t.key] || !L.tr[t.key]).map(t => t.id) }));
-    if (J(r0.groups) !== J([['sarf', 13], ['nahw', 17], ['balagha', 5], ['fahm', 5]])) throw new Error('the groups: ' + J(r0.groups));   /* (v358-A) the Alfiyya course joins Naḥw beside the Iẓhār course */
-    if (J(r0.rail) !== J(r0.table) || r0.table.length !== 40 || new Set(r0.table).size !== 40) throw new Error('the rail and the table disagree: ' + J([r0.rail.length, r0.table.length]));
+    if (J(r0.groups) !== J([['sarf', 13], ['nahw', 17], ['balagha', 5], ['fahm', 6]])) throw new Error('the groups: ' + J(r0.groups));   /* (v358-A) the Alfiyya course joins Naḥw beside the Iẓhār course; (v365-M) set expressions · the verb's preposition join Fahm */
+    if (J(r0.rail) !== J(r0.table) || r0.table.length !== 41 || new Set(r0.table).size !== 41) throw new Error('the rail and the table disagree: ' + J([r0.rail.length, r0.table.length]));
     if (r0.named.length) throw new Error('tools without a name in both languages: ' + J(r0.named));
     const find = async q => { await page.fill('#labSearch', q); await page.waitForTimeout(260); return page.$$eval('#labHits .lab-tile', t => t.map(x => x.dataset.tool)); };
     const hits = { ilal: await find('ilal'), ILAL: await find("İ'LÂL"), jadhr: await find('جذر'), kok: await find('kok'), none: await find('qqqq') };
@@ -16771,7 +16771,7 @@ if (!CHROME) {
     if (Object.keys(low).length) throw new Error('text under its contrast floor: ' + J(low));
   });
 
-  await check('v321 — one frame for every Atölye tool (handoff 9, 11): all 40 tools open with the same head — the Arabic tile, the name, the science and the engine kind, statistical for the two learned tools only, «from the book» for the v339 khilaf table and the v351-I Iẓhār course; İʿlāl names the rule of its last step and the Marāḥ bāb of the root\'s class, Zabt the app\'s own note for the chosen word, and both offer «continue» chips that open their tool or game', async () => {
+  await check('v321 — one frame for every Atölye tool (handoff 9, 11): all 41 tools open with the same head — the Arabic tile, the name, the science and the engine kind, statistical for the two learned tools only, «from the book» for the v339 khilaf table and the v351-I Iẓhār course; İʿlāl names the rule of its last step and the Marāḥ bāb of the root\'s class, Zabt the app\'s own note for the chosen word, and both offer «continue» chips that open their tool or game', async () => {
     const J = JSON.stringify;
     const r = await page.evaluate(async () => { const heads = {}; const keep = conjState.lab;
       for (const t of LAB_TOOLS) { conjState.lab = t.id; openConjugator(); await new Promise(res => setTimeout(res, 20)); const h = document.querySelector('#labBody > .tool-head'); heads[t.id] = h ? (h.querySelector('.th-eng.stat') ? 'stat' : h.querySelector('.th-eng.src') ? 'src' : h.querySelector('.th-eng.rule') ? 'rule' : '?') : 'missing'; }
@@ -16783,7 +16783,7 @@ if (!CHROME) {
       const db = [(document.querySelector('.tool-ref [data-note]') || {}).dataset || {}].map(d => d.note)[0] || null;
       conjState.dabt = ''; conjState.dabtPick = -1; conjState.ilalShape = keepShape; conjState.lab = keep; closeSheet(); return { heads, il, il2, db }; });
     const bad = Object.entries(r.heads).filter(([k, v]) => v !== (k === 'model' || k === 'learn' ? 'stat' : k === 'khilaf' || k === 'izhar' || k === 'alfiyya' ? 'src' : 'rule'));   /* (v351-I) the Iẓhār course is read from the book; (v358-A) the Alfiyya course too */
-    if (Object.keys(r.heads).length !== 40 || bad.length) throw new Error('the heads: ' + J(bad));
+    if (Object.keys(r.heads).length !== 41 || bad.length) throw new Error('the heads: ' + J(bad));   /* (v365-M) + «عِبَارَات» (set expressions · the verb's preposition), a rule head */
     if (!/bāb 5|5\. bâb/.test(r.il[0]) || J(r.il[1]) !== J(['sarf', 'jadhr']) || !/bāb 4|4\. bâb/.test(r.il2)) throw new Error('İʿlāl reference: ' + J([r.il, r.il2]));
     if (!r.db) throw new Error('Zabt has no note for أَبْرَهَةُ');
   });
@@ -21515,6 +21515,107 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     console.log('      typed sentences right; learner-mode ḍabṭ (jumal) full ' + r.uAcc + ' vs hinted ' + r.acc);
   });
 
+  // (v365-M · sila365) set expressions + the verb's preposition: the data proved against the books and the stories, the cards in the page
+  const sila365Data = () => { const fsx = require('fs'), pathx = require('path'), R = f => pathx.join(__dirname, '..', f), J = f => JSON.parse(fsx.readFileSync(R(f), 'utf8'));
+    const src = fsx.readFileSync(R('research/sources/ibari-sila-src.txt'), 'utf8'), chaps = new Map(), gl = new Map();
+    for (const coll of ['content/samples', 'content/user-uploads']) { if (!fsx.existsSync(R(coll))) continue;
+      for (const d of fsx.readdirSync(R(coll))) { const dir = pathx.join(coll, d); if (!fsx.existsSync(R(pathx.join(dir, 'manifest.json')))) continue; const id = J(pathx.join(dir, 'manifest.json')).id;
+        try { gl.set(id, J(pathx.join(dir, 'glossary.json')).entries); } catch (e) { gl.set(id, {}); }
+        const cd = R(pathx.join(dir, 'chapters')); if (!fsx.existsSync(cd)) continue;
+        for (const f of fsx.readdirSync(cd)) { if (!f.endsWith('.json')) continue; const c = JSON.parse(fsx.readFileSync(pathx.join(cd, f), 'utf8')); const n = typeof c.chapter === 'number' ? c.chapter : c.chapter.n;
+          chaps.set(id + '|' + n, new Map(c.sentences.map(s => [s.id, s]))); } } }
+    const flat = s => String(s || '').normalize('NFC').replace(/[ً-ْٰـ]/g, '').replace(/[^ء-ي]/g, '');
+    const bare = s => flat(s).replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
+    const sen = r => (chaps.get(r[0] + '|' + r[1]) || new Map()).get(r[2]) || null;
+    return { fsx, R, J, src, sen, gl, flat, bare, ib: J('content/rules/ibari.json'), sl: J('content/rules/sila.json') }; };
+  const sila365Tap = async (sid, ch, senid, ti) => page.evaluate(async ([sid, ch, senid, ti]) => { const w = ms => new Promise(r => setTimeout(r, ms || 80));
+    jumpTo(sid, senid, ti, ch); await w(300); const st = STORIES.find(s => s.id === sid), sen = st.chapters.find(c => c.n === ch).sentences.find(s => s.id === senid);
+    const secs = [...document.querySelectorAll('.sentence')].filter(x => x.dataset.id === senid && x.querySelectorAll('.word').length === sen.tokens.length);
+    const el = secs.length ? secs[secs.length - 1].querySelectorAll('.word')[ti] : null; if (!el) return { err: 'no word element' };
+    el.click(); await w(250); const c = [...document.querySelectorAll('#sheet .s365-card, .s365-card')];
+    return { cards: c.map(x => x.innerText), hl: [...document.querySelectorAll('.word.s365-hl')].map(x => x.textContent.trim()), toks: sen.tokens.map(t => t.s.full) }; }, [sid, ch, senid, ti]);
+  await check('v365 — set expressions («İbârî fiiller»): content/rules/ibari.json — every book line a verbatim substring of research/sources/ibari-sila-src.txt, every attestation a real run of story tokens spelling the expression, the owner\'s لَا بُدَّ and لَا سِيَّمَا present; in the page IBARI365 = the file, a word of لَا بُدَّ shows «together» with its partner lit and its own line untouched, Dinle sends the words, the section opens to meaning · parsing · book line · examples that jump, a typed «لا بد من الصبر» shows the card', async () => {
+    const D = sila365Data(), bad = [];
+    for (const e of D.ib.entries) {
+      if (!e.en || !e.tr || e.review !== 'pending' || !e.ar) bad.push('fields ' + e.id);
+      for (const b of e.book) if (!D.src.includes(b.ar) || !D.ib.books[b.b]) bad.push('book ' + e.id);
+      if (!e.refs.length && !e.book.length) bad.push('no ground ' + e.id);
+      const ws = e.ar.split(' ').map(D.bare);
+      for (const r of e.refs) { const s = D.sen(r); if (!s) { bad.push('ref ' + e.id + ' ' + r.slice(0, 3)); continue; }
+        const got = s.tokens.slice(r[3], r[3] + r[4]).map(t => D.bare(t.surface.full)).join('');
+        if (got.replace(/^[وف]/, '') !== ws.join('') && got !== ws.join('')) bad.push('tokens ' + e.id + ' ' + r.slice(0, 4) + ' ' + got); } }
+    const by = new Map(D.ib.entries.map(e => [e.id, e]));
+    for (const k of ['la-budda', 'la-siyyama']) if (!by.get(k) || !by.get(k).refs.length) bad.push('owner example ' + k);
+    if (!(by.get('la-siyyama').book || []).some(b => b.b === 'mughni')) bad.push('Mughnī on لَا سِيَّمَا');
+    if (D.ib.entries.length < 20 || D.ib.entries.reduce((a, e) => a + e.refs.length, 0) < 100) bad.push('floors ' + D.ib.entries.length);
+    if (bad.length) throw new Error(bad.slice(0, 8).join(' | ') + ' (' + bad.length + ')');
+    const same = await page.evaluate(f => typeof IBARI365 === 'string' && JSON.stringify(JSON.parse(IBARI365)) === f, JSON.stringify(D.ib));
+    if (!same) throw new Error('IBARI365 is not the file');
+    await page.setViewportSize({ width: 390, height: 844 });
+    /* a long story renders its chapters on demand, so the word is opened as a tap opens it (ctx = its sentence); the partner is named by the card's data-s365-hl (the lit word itself is proved on a short story by the next check) */
+    const t = await page.evaluate(async () => { jumpTo('qisas-al-nabiyyin-2', 's15', 0, 1); await new Promise(r => setTimeout(r, 300));
+      const st = STORIES.find(s => s.id === 'qisas-al-nabiyyin-2'), sen = st.chapters.find(c => c.n === 1).sentences.find(s => s.id === 's15'), before = JSON.stringify(sen.tokens[0].irab);
+      openWord(sen.tokens[0], null, 'irab', { sen, ti: 0 }); await new Promise(r => setTimeout(r, 200));
+      const c = [...document.querySelectorAll('.s365-card')]; return { cards: c.map(x => x.innerText), hl: c.map(x => x.dataset.s365Hl), same: JSON.stringify(sen.tokens[0].irab) === before, w1: sen.tokens[1].s.full }; });
+    if (!t.cards.some(c => /لَا بُدَّ/.test(c)) || !t.hl.includes('1') || !/بُدَّ/.test(t.w1) || !t.same) throw new Error('the sheet: ' + JSON.stringify(t).slice(0, 300));
+    const r = await page.evaluate(async () => { const w = ms => new Promise(res => setTimeout(res, ms || 80)), out = {}; const said = []; const S0 = Voice347.say, A0 = arVoice;
+      Voice347.say = (x) => { said.push(x); }; arVoice = arVoice || { name: 'stub' };
+      try { const b = document.querySelector('.s365-card [data-s365-say]'); b.click(); out.said = said.slice(); out.line = document.querySelector('#sheet') ? document.querySelector('#sheet').innerText.includes('اسْمُ') : false;
+        closeSheet(); Sila365.open('ib', 'la-siyyama'); await w(300);
+        const d = document.querySelector('.s365-det'); out.det = d ? d.innerText : ''; out.book = !!(d && d.querySelector('.s365-book')); out.ex = d ? d.querySelectorAll('.s365-ex').length : 0;
+        out.small = [...document.querySelectorAll('.s365-det button')].filter(x => { const q = x.getBoundingClientRect(); return q.height && (q.height < 44 || q.width < 44); }).length;
+        out.over = document.documentElement.scrollWidth > 390;
+        const sb = d && d.querySelector('.s365-ex [data-s365-sen]'); said.length = 0; if (sb) sb.click(); out.senSaid = said.slice();
+        const g = d && d.querySelector('[data-s365-go]'); if (g) { g.click(); await w(400); } out.cur = CUR && CUR.id;
+        conjState.lab = 'jumla'; conjState.jumla = 'لا بد من الصبر'; openConjugator(); renderJumlaOut(); await w(100);
+        out.jumla = [...document.querySelectorAll('#jumlaOut .s365-card')].map(x => x.innerText.split('\n')[0]);
+      } finally { Voice347.say = S0; arVoice = A0; try { closeSheet(); } catch (e) {} } return out; });
+    if (!r.said.length || !/لَا\s*بُدَّ|لَا بُدَّ/.test(r.said[0])) throw new Error('Dinle: ' + JSON.stringify(r.said));
+    if (!r.book || r.ex < 1 || !/سِيَّمَا/.test(r.det) || r.small || r.over) throw new Error('the section: ' + JSON.stringify({ book: r.book, ex: r.ex, small: r.small, over: r.over }));
+    if (!r.senSaid.length || !/سِيَّمَا/.test(r.senSaid[0]) || r.cur !== 'muallaqat-imri-al-qays') throw new Error('the example: ' + JSON.stringify([r.senSaid, r.cur]));
+    if (!r.jumla.some(x => /لَا بُدَّ/.test(x))) throw new Error('the typed sentence: ' + JSON.stringify(r.jumla));
+  });
+  await check('v365 — the verb\'s preposition («Müteallikāt»): content/rules/sila.json — every sense row grounded in a book line (a verbatim substring of its source file) or in attested story sentences, every ref a real verb of that lemma with its preposition after it, a passive mark only on a passive verb; the owner\'s تَابَ إِلَى / عَلَى, قَالَ بِـ / فِي, نَظَرَ فِي / إِلَى present; typed «تاب الرجل الى ربه» and «تاب الله عليه» show the two cards, each naming the other; a story\'s فَتَابَ shows its card with the book line and عَلَيْهِمَا lit; the section lists every row and its examples jump; the two tables load lazily', async () => {
+    const D = sila365Data(), bad = [];
+    const prepOk = (t, pf) => { const segs = [t].concat(t.segments || []); const L = { 'في': 'fi', 'من': 'min', 'على': 'ala', 'إلى': 'ila', 'ل': 'li', 'ب': 'bi', 'عن': 'an' }[pf];
+      if (segs.some(g => g.lex === L || (L === 'an' && g.lex === 'an-jarr'))) return true; const b = D.bare(t.surface.full).replace(/^[وف]/, '');
+      return pf === 'إلى' ? b.startsWith('الي') : pf === 'على' ? b.startsWith('علي') : b.startsWith(D.bare(pf)); };
+    for (const e of D.sl.rows) {
+      if (!e.en || !e.tr || e.review !== 'pending' || !e.verb || !e.refs.length || !e.ex.length) bad.push('fields ' + e.id);
+      for (const b of e.book) if (!D.src.includes(b.ar)) bad.push('book ' + e.id);
+      for (const r of e.refs) { const s = D.sen(r); if (!s) { bad.push('ref ' + e.id + ' ' + r.slice(0, 3)); continue; }
+        const v = s.tokens[r[3]], p = s.tokens[r[4]]; if (!v || !p) { bad.push('index ' + e.id + ' ' + r.slice(0, 5)); continue; }
+        const lx = v.pos === 'verb' ? v.lex : ((v.segments || []).find(g => g.pos === 'verb') || {}).lex, lem = ((D.gl.get(r[0]) || {})[lx] || {}).lemma || lx;
+        if (D.flat(lem) !== e.vf) bad.push('verb ' + e.id + ' ' + r.slice(0, 4) + ' ' + lem);
+        if (e.prep && (r[4] <= r[3] || r[4] - r[3] > 3 || !prepOk(p, e.pf))) bad.push('prep ' + e.id + ' ' + r.slice(0, 5));
+        const vl = String((v.irab || {}).ar || '').normalize('NFC').replace(/[ً-ْٰ]/g, '');
+        if (r[5] === 'p' && !(/للمجهول|لما لم يسم فاعله|مبني للمفعول|نائب/.test(vl) || /^(?:[وف]َ)?.ُ/.test(v.surface.full.normalize('NFC')))) bad.push('voice ' + e.id + ' ' + r.slice(0, 4)); }
+      for (const x of e.ex) if (!e.refs.some(r => r.join() === x.join())) bad.push('example not attested ' + e.id); }
+    const ids = new Set(D.sl.rows.map(e => e.id));
+    for (const k of ['تاب-إلى', 'تاب-على', 'قال-ب', 'قال-في', 'نظر-في', 'نظر-إلى']) if (!ids.has(k)) bad.push('owner example ' + k);
+    if (!D.sl.rows.find(e => e.id === 'تاب-إلى').book.length || D.sl.rows.length < 40 || D.sl.table.length < 300) bad.push('floors');
+    if (bad.length) throw new Error(bad.slice(0, 8).join(' | ') + ' (' + bad.length + ')');
+    const code = D.fsx.readFileSync(D.R('prototype/reader.html'), 'utf8').split('// __DATA_START__')[0];
+    const calls = (code.match(/Sila365\.(sheetHtml|bindSheet|lab|jumlaHtml)\(/g) || []).length;
+    const ps = D.fsx.readFileSync(D.R('tools/pubsplit.py'), 'utf8');
+    if (!/"IBARI365","SILA365"/.test(ps) || calls !== 4) throw new Error('lazy: the late tuple, and Sila365 read only by the sheet, the lab and the typed sentence (' + calls + ')');
+    const same = await page.evaluate(f => typeof SILA365 === 'string' && JSON.stringify(JSON.parse(SILA365)) === f, JSON.stringify(D.sl));
+    if (!same) throw new Error('SILA365 is not the file');
+    await page.setViewportSize({ width: 390, height: 844 });
+    const t = await sila365Tap('adam-wa-iblis', 4, 's3', 0);
+    if (t.err || !t.cards.some(c => /تَابَ \+ عَلَى/.test(c) && c.includes('تاب الله على عبده') && /تَابَ إِلَى/.test(c)) || t.hl.length !== 1 || !/عَلَيْهِمَا/.test(t.hl[0])) throw new Error('the sheet: ' + JSON.stringify(t).slice(0, 400));
+    const r = await page.evaluate(async () => { const w = ms => new Promise(res => setTimeout(res, ms || 80)), out = {};
+      try { closeSheet(); out.typed = [];
+        for (const s of ['تاب الرجل الى ربه', 'تاب الله عليه']) { conjState.lab = 'jumla'; conjState.jumla = s; openConjugator(); renderJumlaOut(); await w(80); out.typed.push([...document.querySelectorAll('#jumlaOut .s365-card')].map(x => x.innerText)); }
+        Sila365.q = ''; Sila365.open('sl', null); await w(300); out.list = document.querySelectorAll('.s365-list button').length; out.table = document.querySelectorAll('.s365-tbl tr').length;
+        Sila365.open('sl', 'نظر-في'); await w(300); const d = document.querySelector('.s365-det'); out.det = d ? d.innerText : ''; out.ex = d ? d.querySelectorAll('.s365-ex').length : 0;
+        out.small = [...document.querySelectorAll('.s365-det button')].filter(x => { const q = x.getBoundingClientRect(); return q.height && (q.height < 44 || q.width < 44); }).length; out.over = document.documentElement.scrollWidth > 390;
+        const g = d && d.querySelector('[data-s365-go]'); const want = g && JSON.parse(g.dataset.s365Go)[0]; if (g) { g.click(); await w(400); } out.jump = !!want && CUR && CUR.id === want;
+      } finally { try { closeSheet(); } catch (e) {} } return out; });
+    const [a, b] = r.typed;
+    if (!a.some(c => /تَابَ \+ إِلَى/.test(c) && /تَابَ عَلَى/.test(c)) || !b.some(c => /تَابَ \+ عَلَى/.test(c) && /تَابَ إِلَى/.test(c))) throw new Error('typed: ' + JSON.stringify(r.typed).slice(0, 400));
+    if (r.list < 40 || r.table < 50 || r.ex < 3 || !r.det.includes('ونظرت في الكتاب') || r.small || r.over || !r.jump) throw new Error('the section: ' + JSON.stringify({ list: r.list, table: r.table, ex: r.ex, small: r.small, over: r.over, jump: r.jump }));
+  });
   await check('v333 — the received imports the hoca asked for by name: al-Tanūkhī\'s ḥikāya and three entries of al-Dhahabī\'s Siyar stand on the «Reports and lives» shelf, the Muʿallaqāt of Imruʾ al-Qays (81 verses), Zuhayr (62) and ʿAntara (75) and Labīd (88, both v335) and Ṭarafa (103, v336) and ʿAmr ibn Kulthūm (103) and al-Ḥārith ibn Ḥilliza (82, both v337) on the «Poetry» shelf — the seven complete — whole, in verse dress, none of them called ORIGINAL, all awaiting the hoca', async () => {
     const r = await page.evaluate(() => { const of = id => STORIES.find(s => s.id === id);
       const verses = id => { const st = of(id); let n = 0, bad = 0; (st ? st.chapters : []).slice(1).forEach(c => c.sentences.forEach(sn => { n++; const k = sn.tokens.filter(t => (t.punctAfter || t.p || '') === '•' || /•/.test(t.punctAfter || '')).length; if (k !== 1) bad++; })); return [n, bad]; };

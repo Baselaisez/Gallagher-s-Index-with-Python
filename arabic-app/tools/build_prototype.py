@@ -344,6 +344,15 @@ def load_alfcourse():
     return json.dumps({k: c[k] for k in ("babs", "verses", "units", "counts")}, ensure_ascii=False, separators=(",", ":"))
 
 
+def load_sila365(name):
+    """(v365-M · sila365) content/rules/ibari.json / sila.json (tools/sila365.py) — the set expressions and the verb with its preposition,
+    each ONE JSON string: tools/pubsplit.py moves them into the LAST body slice; Ibari365 / Sila365 parse them on first need."""
+    p = ROOT / "content/rules" / name
+    if not p.exists():
+        return None
+    return json.dumps(json.loads(p.read_text(encoding="utf-8")), ensure_ascii=False, separators=(",", ":"))
+
+
 def load_alfiyya():
     """(v352-A) content/rules/alfiyya.json — the Alfiyya's verses cut by script from Ibn ʿAqīl's Sharḥ (tools/ledger/aqil_alfiyya.py).
     Shipped compact: the verses joined to a grammar note (the «Elfiye» cards, the «beyti bul» round's items) and, for the round's
@@ -478,6 +487,9 @@ def main():
         # (v358-A) the Alfiyya course — one lazy string (the last body slice on the hosted copy), parsed on the course's first open
         js("ALFCOURSE358", load_alfcourse()),
         js("AMTHAL", load_amthal()),
+        # (v365-M) set expressions + the verb's preposition — two lazy strings (the last body slice on the hosted copy)
+        js("IBARI365", load_sila365("ibari.json")),
+        js("SILA365", load_sila365("sila.json")),
 
         # (v352-U) the kinds of ʿilla (al-Iqtirāḥ) and the khilaf lab's «İki yöntem» cards
         js("USUL", load_usul()),
