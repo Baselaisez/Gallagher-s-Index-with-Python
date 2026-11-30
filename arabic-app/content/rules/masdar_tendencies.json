@@ -2,7 +2,7 @@
  "version": 1,
  "status": "induced",
  "note": "Tendencies of the Form I maṣdar, induced from the verbs the corpus recites and promoted through a gate (support, confidence, gain over the rule refined). A teacher may show them; the builder never applies them — a Form I maṣdar is recited.",
- "trained_on": 719,
+ "trained_on": 720,
  "gate": {
   "min_support": 12,
   "min_confidence": 0.6,
@@ -12,8 +12,8 @@
   "plurality_support": 24
  },
  "default": "فَعْل",
- "cv_accuracy": 0.5424,
- "cv_baseline": 0.4812,
+ "cv_accuracy": 0.5375,
+ "cv_baseline": 0.4806,
  "rules": [
   {
    "if": {
@@ -166,8 +166,8 @@
     "transitive": "yes"
    },
    "then": "فَعْل",
-   "support": 383,
-   "confidence": 0.637,
+   "support": 384,
+   "confidence": 0.635,
    "kind": "majority"
   },
   {

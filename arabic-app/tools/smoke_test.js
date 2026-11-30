@@ -21462,9 +21462,10 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
   });
   await check('v365-S1 — middle-length stories from «صور من حياة الصحابة» (Raʾfat al-Bāshā, Shamela 30089): each package is ONE whole section of the book (or two consecutive), 180–320 tokens in 2–4 chapters, on the «Reports and lives» shelf (ids suwar-*), its level the measured one; every sentence\'s letters are the book\'s matn and every token keeps the e-text\'s own vowels unless the attribution declares the difference; the owner\'s permission verbatim and dated in en/tr/ar', async () => {
     // (v365-S1, stories365a) IDS: id → [chapters, sentences, tokens, level]. Levels by the v358 index (scratch lv.py): ma-bika-ya-umayr 3.02 → 1, amirukum-faqir 4.06
-    // (3.06 + 1 for the Qurʾān quotation) → 2. A new suwar-* package (S2 may add Level 4–6 ones) must be added here.
+    // (3.06 + 1 for the Qurʾān quotation) → 2, bal-uqimu-maak (Zayd ibn Ḥāritha, the third package) 3.57 → 3 (in the shelf's L3 cluster 2.56–4.06; lv.py's raw
+    // 8.57 counts the print's five bracketed sayings of the Prophet as quotations — the index's term is one per verse or Qurʾān quotation). A new suwar-* package (S2 may add Level 4–6 ones) must be added here.
     const fs = require('fs'), path = require('path'), J = JSON.stringify, ROOT = path.join(__dirname, '..');
-    const IDS = { 'suwar-ma-bika-ya-umayr': [2, 22, 193, 1], 'suwar-amirukum-faqir': [2, 24, 183, 2] };
+    const IDS = { 'suwar-ma-bika-ya-umayr': [2, 22, 193, 1], 'suwar-amirukum-faqir': [2, 24, 183, 2], 'suwar-bal-uqimu-maak': [3, 23, 213, 3] };
     const raw = fs.readFileSync(path.join(ROOT, 'research/sources/suwar-min-hayat-al-sahaba-src.txt'), 'utf8').normalize('NFC');
     let matn = [], keep = false;
     for (const l of raw.split('\n')) { if (/^=== p\. \d+ /.test(l)) { keep = true; continue; } if (l === '--- hashiya ---') { keep = false; continue; } if (keep) matn.push(l.replace(/\s*\([٠-٩]+\)/g, '')); }

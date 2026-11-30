@@ -459,4 +459,5 @@ Shamela holds no second edition of the book (author 830 lists only 9986) and no 
   ligature ﷺ included. The owner, 2026-11-30, in his words: «Copyright is not problem he has bestowed the rights to the ummah.» (Note: the publisher's
   word on Shamela pp. 1–2 asserts its sole right to print and distribute the author's books — recorded here so the owner's statement can be weighed against it.)
 - Packages from it (each `tools/authoring/author_<slug>.py`, proved letter-for-letter and vowel-for-vowel against this file by the «v365-S1» smoke check):
-  `suwar-ma-bika-ya-umayr` (ʿUmayr ibn Saʿd, printed pp. 243–244), `suwar-amirukum-faqir` (Saʿīd ibn ʿĀmir, printed pp. 25–26).
+  `suwar-ma-bika-ya-umayr` (ʿUmayr ibn Saʿd, printed pp. 243–244), `suwar-amirukum-faqir` (Saʿīd ibn ʿĀmir, printed pp. 25–26),
+  `suwar-bal-uqimu-maak` (Zayd ibn Ḥāritha chooses, printed pp. 213–214).
