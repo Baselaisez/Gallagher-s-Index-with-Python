@@ -58,11 +58,11 @@ def MA_HIJ(full, pre_ar, pre_en, pre_tr, g0):
 def ANA_ISM(p=None):
     return PART("أَنَا", "ana", "ضَمِيرٌ مُنْفَصِلٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ اسْمُ «مَا».", "«I», a detached pronoun, built, in the seat of raf' as the noun of مَا.",
                 "«Ene» munfasıl zamir, mahallen merfû, «mâ»nın ismi.", ["ma-la-mushabbaha", "al-mabni-wal-mudmar"], pos="pron", p=p)
-def BILLADHI():
+def BILLADHI():   # (v365 merge, 2026-11-30) the house style for a BUILT word after the extra bāʾ (Marāḥ s2/s3 «و«ما» اسم موصول مبني على السكون في محل نصب خبر «ليس»»): its place only — «في محل جر لفظا» named a lafẓī case a built word does not have
     return X("بِالَّذِي", "bi", "prep", ["huruf-jarr", "ism-mawsul", "ma-la-mushabbaha"],
-             "الْبَاءُ حَرْفُ جَرٍّ زَائِدٌ لِتَوْكِيدِ النَّفْيِ، وَالَّذِي اسْمٌ مَوْصُولٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ جَرٍّ لَفْظًا، مَنْصُوبٌ مَحَلًّا خَبَرُ «مَا».",
-             "The ba is extra, strengthening the denial; الَّذِي «the one who», a relative noun, in jarr in form and in nasb by its seat as the predicate of مَا.",
-             "Bâ nefyi pekiştiren zâid cer harfi; «ellezî» ism-i mevsûl, lafzen mecrûr, mahallen mansûb, «mâ»nın haberi.", pre=("bi",), s="alladhi", spos="pron")
+             "الْبَاءُ حَرْفُ جَرٍّ زَائِدٌ لِتَوْكِيدِ النَّفْيِ، وَالَّذِي اسْمٌ مَوْصُولٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ نَصْبٍ خَبَرُ «مَا».",
+             "The ba is extra, strengthening the denial; الَّذِي «the one who», a relative noun, built (the extra ba leaves a built word as it is), in the seat of nasb as the predicate of مَا.",
+             "Bâ nefyi pekiştiren zâid cer harfi; «ellezî» ism-i mevsûl, mebnî, mahallen mansûb, «mâ»nın haberi.", pre=("bi",), s="alladhi", spos="pron")
 def FA_IN(full):
     pre = ("الْفَاءُ اسْتِئْنَافِيَّةٌ، وَ", "The fa resumes; ", "Fâ isti'nâf içindir; ") if full.startswith("فَ") else ("الْوَاوُ عَاطِفَةٌ، وَ", "The waw conjoins; ", "Vâv atıf; ")
     return X(full, "in-shartiyya", "part", ["in-shartiyya"],

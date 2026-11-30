@@ -18571,3 +18571,35 @@ eng1.json = the engine pass of all of src_bina.txt, draft1/ = chapters 8–14 as
   calls the same wāw ʿāṭifa); «الْمَاضِي» as the khabar of «أَحَدُهَا» (or a badal of «سَبْعَةٌ»); «نَحْوَ» (print fatḥa) as the object of «أَعْنِي»;
   «مُلَاصِقًا» ʿaṭf bayān after «أَيْ»; «سَبًّا» a ḥāl; «مُطْلَقًا» left as the engine's «مَفْعُولٌ مُطْلَقٌ» (ḥāl is the other reading); the verses checked
   against the muṣḥaf from memory only (no muṣḥaf file in the tree).
+
+## v365 merge (second) — 2026-11-30
+
+Three branches merged into `claude/arabic-app-research-ozd58s`, in order, each committed locally: `tmp/stories365a` (v365-S1; its CLAUDE.md
+section finished above: the L3 package, totals, the owner's permission, the audit, the hoca's questions), `tmp/jana365` (v365-N), `tmp/alf365`
+(v365-A). Conflicts: reader.html code hunks at two seams where both sides added a line (the akhbar shelf test → `iqd-|kamil-|suwar-`; the lab
+dispatch → sila365 then jana), the rest data lines (rebuilt); `build_prototype.py` (IBARI365 / SILA365 then JANA365), `pubsplit.py` (all three
+lazy strings in the last body slice); CLAUDE.md / README / smoke_test.js unioned or rebuilt as ours + theirs. Atölye: **42 tools** — sarf 13
+(sarf, bab35, adad, jadhr, mizan, ism, maqsud, damir, hamza, isht, ilal, sledger, tawkid) · nahw 18 (jumla, alama, irabshop, inna, wujuh, hadhf,
+sign, tartib, idafa, nida, waqf, kernel, qawaid, dabt, khilaf, izhar, alfiyya, jana) · balagha 5 (tashbih, majaz, kinaya, badi, arud) · fahm 6
+(model, adab, fahm, sual, learn, sila365); v317 / v321 pinned there.
+
+Fixes the merged tree needed (none is a merge slip; each a side effect of a branch's new data, settled by the branches' own sections):
+- **The paradigm of وَفَى** (suwar-bal-uqimu-maak, «مَا يَفِي بِهِ») lists «أَفِي» (I fulfil) and the amr «فِي» — `RootFinder.fromCorpus` began to
+  answer the preposition (and «فِيهِ») with the verb: the Root Finder's «فِي» lost its closed-class answer, qisas-al-nabiyyin-1 14:s20 «تَأْكُلُونَ فِيهِ
+  مَا خَزَنْتُمْ» lost its relative مَا (v351-I), and «أَفِي الدَّارِ تَقُولُ زَيْدًا جَالِسًا» stopped being question + فِي (v360). Two narrow guards:
+  fromCorpus answers null for فِي (+ its pronouns, مَا / مَنْ) as before the paradigm; the analyzer's hamza peel drops the whole-word verb reading
+  when the rest is a jārr before «ال…ِ» (no verb precedes a majrūr). No story token matches the second guard's pattern.
+- **suwar-bal-uqimu-maak «بِالَّذِي»** (s16, s23): «فِي مَحَلِّ جَرٍّ لَفْظًا، مَنْصُوبٌ مَحَلًّا» named a lafẓī case a built word does not have; the author
+  script now writes the house style («… مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ نَصْبٍ خَبَرُ «مَا»», as Marāḥ s2/s3) — v346 / v357 / v361 green.
+- **Shudhūr chapters 9–11** brought seven glossary verbs without a taṣrīf table; `tools/authoring/shudhur/sarf_bina.py` builds them with the
+  sarf generator and appends them as new keys (تَرَبَّصَ، عَاتَبَ، اسْتَصْبَى، نَبَذَ، سَجَنَ، أَجَازَ، انْقَاسَ; the 53 pinned paradigms untouched). With
+  the two new Form-I verbs the induced maṣdar tendencies lost ONE rule under the gate («mithal + transitive → فَعْل», support 21; the default
+  is فَعْل already; cv 53.3 → 53.7) — the inventory named it REMOVED; recorded here and absorbed by `--write`. bab model 807 roots, 61.3 / 79.2.
+- wave 186 names Shudhūr 10:s1 «نَائِبه» (its ending left unwritten by the author on purpose) beside the āya's «فَأَلْقِهْ».
+
+Pins re-measured on the merged tree (each new set measured alone on the reader before and after; every moving token named in the check):
+v334 Tartīb 2751/1026/1 → 2779/1037/1 (Ṣuwar 17/6/0, Shudhūr 8–11 11/5/0); v334 Faces / v316 Hadhf: `suwar-` joins the received ids set
+apart (10/14, no false), Faces floor 85.2 → 85.1 (Shudhūr 9:s1, 9:s3 silent); v339 / v345 framed contra 136 → 139 (three offered readings);
+Wujuh 97.7 → 97.6 (7) and مَا 85 → 84.9 (7); wave 184 58 → 59 (1); v345 Sign miss 65 → 67 (5); v345-D contra 330 → 344 (4 + 13 + 2 moved
+in Shudhūr's older chapters); v328 litMd 44 → 45 (1), ẓarf extra 7 → 9 (2); v329 16 → 17 (1); v330 bad 1 → 2 (1). Every moved token is a
+right authored line the engine misreads (the engines' next round), none a wrong line.
