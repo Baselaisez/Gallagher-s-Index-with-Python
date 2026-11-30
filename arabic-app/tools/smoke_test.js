@@ -21460,10 +21460,58 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (r.bad.length) throw new Error(r.bad.slice(0, 8).join(' | '));
     console.log('      A ' + r.n.A + ', B ' + r.n.B + ', C ' + r.n.C + ', D ' + r.n.D + ' held (records + the counter-examples)');
   });
+  // ── v365-S2 (tag stories365b) — middle-length received stories for Levels 4, 5, 6 from the adab books: Ibn ʿAbd Rabbih's al-ʿIqd al-farīd
+  // (Shamela 23789) and al-Mubarrad's al-Kāmil (Shamela 8505), on the akhbar shelf. Source of truth tools/authoring/author_<id>.py (kit stories365b_common.py).
+  // Levels: the v358-T index (scratch stories365b/level365.py) measured 3.25 · 4.03 · 4.85; the shelf's declared ranges are L4 3.21–4.24, L5 3.57–7.91,
+  // L6 5.03–8.78 — the Kāmil piece is declared L6 as dense classical prose with al-Mubarrad's own lexicography (no verse, which the index rewards);
+  // the levels are listed for the hoca in CLAUDE.md «v365-S2».
+  await check('v365-S2 — middle-length stories for Levels 4, 5, 6: three received akhbār of 180–320 tokens in 2–4 chapters — al-ʿIqd\'s two Bedouins (L4), al-ʿIqd\'s al-Faḍl ibn Yaḥyā and the visitor (L5), al-Kāmil\'s Abū Bakr in his last illness with al-Mubarrad\'s glosses (L6) — on the akhbar shelf, every sentence\'s letters the book\'s own, every token with its iʿrāb in ar/en/tr, no correction, every vowel declared ours', async () => {
+    const fs = require('fs'), path = require('path'), J = JSON.stringify, ROOT = path.join(__dirname, '..');
+    // [chapters, sentences, tokens, level, book]
+    const IDS = { 'iqd-al-arabi-wa-al-amir': [2, 32, 190, 4, 'iqd'], 'iqd-ismun-mushtaqqun-min-ismik': [2, 21, 197, 5, 'iqd'], 'kamil-abu-bakr-fi-illatihi': [3, 21, 245, 6, 'kamil'] };
+    const BOOK = { iqd: ['al-iqd-al-farid-src.txt', /Ibn ʿAbd Rabbih/, /Shamela book 23789/], kamil: ['al-kamil-al-mubarrad-src.txt', /al-Mubarrad/, /Shamela book 8505/] };
+    const fold = s => s.normalize('NFC').replace(/[ً-ْٰـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/[^ء-ي]/g, '');
+    const matn = f => { const out = []; let keep = false; for (const l of fs.readFileSync(path.join(ROOT, 'research/sources', f), 'utf8').split('\n')) { if (/^=== p\. \d+ /.test(l)) { keep = true; continue; } if (l === '--- hashiya ---') { keep = false; continue; } if (keep) out.push(l); } return fold(out.join('\n')); };
+    const F = { iqd: matn(BOOK.iqd[0]), kamil: matn(BOOK.kamil[0]) };
+    const r = await page.evaluate((ids) => {
+      const out = {}; for (const id of ids) { const st = STORIES.find(s => s.id === id); if (!st) { out[id] = null; continue; } const S = st.chapters.flatMap(c => c.sentences);
+        out[id] = { shelf: sourceOf(st), level: st.level, n: [st.chapters.length, S.length, S.reduce((a, s) => a + s.tokens.length, 0)],
+          irab: S.every(s => s.tokens.every(t => t.irab && ['ar', 'en', 'tr'].every(k => (t.irab[k] || '').trim().length > 3))),
+          sen: S.map(s => ({ id: s.id, letters: s.tokens.map(t => (t.s || t.surface).full).join('') })) }; }
+      return { out, kamil: STORIES.filter(s => /^kamil-/.test(s.id)).map(s => s.id).sort(), akhbarLast: LIB_SOURCES.findIndex(x => x.id === 'akhbar') < LIB_SOURCES.findIndex(x => x.id === 'practice') };
+    }, Object.keys(IDS));
+    const bad = [], levels = [];
+    if (J(r.kamil) !== J(['kamil-abu-bakr-fi-illatihi'])) bad.push('the kamil-* packages are exactly this wave\'s: ' + J(r.kamil));
+    if (!r.akhbarLast) bad.push('the akhbar shelf stands before practice');
+    for (const [id, want] of Object.entries(IDS)) {
+      const p = r.out[id]; if (!p) { bad.push(id + ' missing'); continue; }
+      if (p.shelf !== 'akhbar') bad.push(id + ' is on shelf ' + p.shelf + ', not akhbar');
+      if (J(p.n) !== J(want.slice(0, 3))) bad.push(id + ' chapters/sentences/tokens ' + J(p.n) + ' ≠ ' + J(want.slice(0, 3)));
+      if (p.n[0] < 2 || p.n[0] > 4 || p.n[2] < 180 || p.n[2] > 320) bad.push(id + ' is not a middle-length story (2–4 chapters, 180–320 tokens)');
+      if (p.level !== want[3]) bad.push(id + ' level ' + p.level + ' ≠ ' + want[3]); levels.push(p.level);
+      if (!p.irab) bad.push(id + ': a token without its iʿrāb in ar/en/tr');
+      const P = fold(fs.readFileSync(path.join(ROOT, 'research/sources', id + '-src.txt'), 'utf8').split('\n\n').slice(1).join('\n'));
+      for (const s of p.sen) { const L = fold(s.letters); if (!F[want[4]].includes(L)) bad.push(id + ':' + s.id + ' — its letters are not the book\'s'); else if (!P.includes(L)) bad.push(id + ':' + s.id + ' — not in its saved passage'); }
+      const m = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/samples', id, 'manifest.json'), 'utf8')), a = m.attribution || {}, B = BOOK[want[4]];
+      if (/\bORIGINAL\b/.test(a.en || '') || a.reviewStatus !== 'pending-scholarly-review' || !/EVERY vowel in this package is ours/.test(a.en || '') || !/NO correction was made/.test(a.en || '')
+          || !B[1].test(a.en || '') || !B[2].test(a.en || '') || !/Shamela pp?\. \d/.test(a.en || '') || !/vol\. \d, printed pp?\. \d/.test(a.en || '') || !(a.en || '').includes('research/sources/' + B[0])
+          || !/LEFT FOR THE SCHOLAR/.test(a.en || '') || !/HOCAYA/.test(a.tr || '') || !/الْجُزْءُ/.test(a.ar || '')) bad.push(id + ': the about note (book, volume and page, Shamela page, no correction, every vowel ours, for the scholar, pending review)');
+      if (!fs.existsSync(path.join(ROOT, 'tools/authoring', 'author_' + id.replace(/-/g, '_') + '.py'))) bad.push(id + ': its author script');
+    }
+    if (J(levels) !== J([4, 5, 6])) bad.push('one story each for Levels 4, 5, 6: ' + J(levels));
+    const html = fs.readFileSync(path.join(ROOT, 'prototype/reader.html'), 'utf8').slice(0, 6e6);
+    if (!/srcAkhbarSub:"[^"]*ʿIqd[^"]*Kāmil/.test(html) || !/srcAkhbarSub:"[^"]*İkd[^"]*Kâmil/.test(html)) bad.push('the akhbar shelf\'s subtitle names the ʿIqd and the Kāmil (en and tr)');
+    const readme = fs.readFileSync(path.join(ROOT, 'research/sources/README.md'), 'utf8');
+    if (!readme.includes('al-kamil-al-mubarrad-src.txt') || !readme.includes('al-iqd-al-farid-src.txt') || !fs.existsSync(path.join(ROOT, 'tools/authoring/stories365b_src.py'))) bad.push('the two book files have their README entry and their builder');
+    if (bad.length) throw new Error(bad.slice(0, 8).join(' | '));
+    console.log('      3 stories (L4 190 · L5 197 · L6 245 tokens), 74 sentences, all the books\' letters, on the akhbar shelf');
+  });
+
   await check('v333 — the received imports the hoca asked for by name: al-Tanūkhī\'s ḥikāya and three entries of al-Dhahabī\'s Siyar stand on the «Reports and lives» shelf, the Muʿallaqāt of Imruʾ al-Qays (81 verses), Zuhayr (62) and ʿAntara (75) and Labīd (88, both v335) and Ṭarafa (103, v336) and ʿAmr ibn Kulthūm (103) and al-Ḥārith ibn Ḥilliza (82, both v337) on the «Poetry» shelf — the seven complete — whole, in verse dress, none of them called ORIGINAL, all awaiting the hoca', async () => {
     const r = await page.evaluate(() => { const of = id => STORIES.find(s => s.id === id);
       const verses = id => { const st = of(id); let n = 0, bad = 0; (st ? st.chapters : []).slice(1).forEach(c => c.sentences.forEach(sn => { n++; const k = sn.tokens.filter(t => (t.punctAfter || t.p || '') === '•' || /•/.test(t.punctAfter || '')).length; if (k !== 1) bad++; })); return [n, bad]; };
-      return { akhbar: STORIES.filter(s => sourceOf(s) === 'akhbar').map(s => s.id).sort(), shir: STORIES.filter(s => sourceOf(s) === 'shir').map(s => s.id).sort(),
+      // (v365-S2) the akhbar shelf now also holds the adab akhbār of al-ʿIqd (iqd-*) and al-Kāmil (kamil-*), pinned by «v365-S2 — …»; this check keeps its own four
+      return { akhbar: STORIES.filter(s => sourceOf(s) === 'akhbar').map(s => s.id).filter(id => !/^(iqd|kamil)-/.test(id)).sort(), shir: STORIES.filter(s => sourceOf(s) === 'shir').map(s => s.id).sort(),
         miq: verses('muallaqat-imri-al-qays'), zuh: verses('muallaqat-zuhayr'), ant: verses('muallaqat-antara'), lab: verses('muallaqat-labid'), tf: verses('muallaqat-tarafa'), amr: verses('muallaqat-amr-ibn-kulthum'), har: verses('muallaqat-al-harith'), labels: [ui().srcAkhbar, ui().srcShir, ui().srcAkhbarSub, ui().srcShirSub].every(Boolean),
         samai: (() => { try { return (sarfAudit().samai || []).slice().sort(); } catch (e) { return 'ERR ' + e.message; } })() }; });
     const J = JSON.stringify;

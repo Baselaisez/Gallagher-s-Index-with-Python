@@ -449,3 +449,15 @@ Shamela holds no second edition of the book (author 830 lists only 9986) and no 
   copyright.» The package `content/samples/al-sira-al-nabawiyya-nadwi` reads ONLY al-Nadwī's matn: the hashiya, the editor's lineage tree
   (Shamela pp. 146–148, «من إضافات المحقق») and the editor's square-bracketed headings («بين المعقوفتين», his preface p. 2–3) are never authored.
   The e-text carries only the shadda; it is kept, every other vowel is the package's. Re-run the builder when the cache is complete.
+
+### v365-S2 — al-Mubarrad's «الكامل» and Ibn ʿAbd Rabbih's «العقد الفريد» (page ranges read) and the three stories cut from them (tag `stories365b`)
+
+- `al-kamil-al-mubarrad-src.txt` — Abū al-ʿAbbās Muḥammad ibn Yazīd al-Mubarrad (d. 285 AH), «الكامل في اللغة والأدب», تحقيق محمد أبو الفضل إبراهيم، دار الفكر العربي، القاهرة، ط ٣، ١٤١٧ هـ / ١٩٩٧ م
+  (Shamela book 8505, «ترقيم الكتاب موافق للمطبوع»). Only the Shamela pages read: 6–9 (= vol. 1, printed pp. 10–13). House format
+  `=== p. <shamela page> (<vol>:<printed page>) [<heading>] ===`, matn, then «--- hashiya ---»; Shamela's letters and scattered marks unchanged.
+- `al-iqd-al-farid-src.txt` — Ibn ʿAbd Rabbih al-Andalusī (d. 328 AH), «العقد الفريد», دار الكتب العلمية، بيروت، ط ١، ١٤٠٤ هـ (Shamela book 23789). The S2 wave
+  read Shamela pp. 230–231 (vol. 1, pp. 227–228) and 1163 (vol. 4, p. 67); the file name is shared with v365-S1, whose page ranges the orchestrator unions in
+  (pages are merged, never dropped).
+- Both are built by `tools/authoring/stories365b_src.py <iqd|kamil> <pages>` (run with `python3 -I`; the cache is the downloaded Shamela html).
+- The passages: `iqd-al-arabi-wa-al-amir-src.txt` (L4), `iqd-ismun-mushtaqqun-min-ismik-src.txt` (L5), `kamil-abu-bakr-fi-illatihi-src.txt` (L6) — each written
+  by its author script from the book file (spans joined by «…»).
