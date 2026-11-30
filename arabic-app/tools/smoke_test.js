@@ -23912,6 +23912,54 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     } finally { await ctx.close(); try { srv.close(); } catch (e) {} try { fsx.rmSync(dir, { recursive: true, force: true }); } catch (e) {} }
   });
   // <<< v362-S
+  // >>> v367-S
+  await check('v367 — speed IX: the typed sentence answers at once, then fills in — at 4× CPU on the hosted copy (Quiet held): the Jumla lab\'s first reading comes before its two score lines (which fill after it), a typed 12-word sentence paints its words\' skeleton («…» where each line will stand) within budget and its whole reading in slices (no long task over budget), the stepped page equals the one-shot renderJumlaOut() string; the Harfler page\'s 97 closed rows are laid out only near the screen (content-visibility) and the page paints within budget', async () => {
+    // measured 2026-11-30 by THIS check, run alone twice (v367-S, 4×, 390×844, load ~1): first Jumla reading 6692 / 6337 ms (worst task 494 / 585), typed
+    // sentence skeleton 313 / 355 ms (the 140-ms debounce included), whole reading 930 / 975 ms (worst task 116 / 167), Harfler page open-to-paint 223 / 137 ms.
+    // Before v367-S (v.js A/B, same machine): the typed sentence's first paint WAS its whole reading (one 230–340-ms task), the first reading 5.1 s (worst 0.7 s).
+    const FIRST_MS = 9800, FIRST_WORST = 810, SKEL_MS = 500, TYPED_MS = 1430, TYPED_WORST = 215, JANA_MS = 270;   // = the mean of the two runs × 1.5
+    const cp = require('child_process'), os = require('os'), fsx = require('fs'), pathx = require('path'), http = require('http');
+    const dir = fsx.mkdtempSync(pathx.join(os.tmpdir(), 'qissa-v367-')); cp.execSync(`python3 tools/pubsplit.py prototype/reader.html "${dir}"`, { encoding: 'utf8' });
+    const srv = http.createServer((q, rs) => { const f = pathx.join(dir, decodeURIComponent(q.url.split('?')[0]).replace(/^\/+/, '') || 'reader.html');
+      if (!f.startsWith(dir) || !fsx.existsSync(f) || fsx.statSync(f).isDirectory()) { rs.writeHead(404); rs.end(); return; }
+      rs.writeHead(200, { 'content-type': f.endsWith('.html') ? 'text/html' : 'text/javascript', 'cache-control': 'no-store' }); fsx.createReadStream(f).pipe(rs); }).listen(0);
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    await ctx.addInitScript(() => { window.__QISSA_QUIET_OFF = true; try { localStorage.setItem('qissa-welcomed', '1'); localStorage.setItem('qissa-atolye-seen', '1'); } catch (e) {}
+      window.__lt367 = []; try { new PerformanceObserver(l => l.getEntries().forEach(e => window.__lt367.push([e.startTime, e.duration]))).observe({ type: 'longtask', buffered: true }); } catch (e) {} });
+    const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
+    const cdp = await ctx.newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+    try {
+      await p.goto('http://127.0.0.1:' + srv.address().port + '/reader.html'); await p.waitForFunction(() => window.BODY341 && BODY341.ready() && window.__qissaBootedAt, null, { timeout: 180000 });
+      const r = await p.evaluate(async () => { const o = {}, W = ms => new Promise(res => setTimeout(res, ms)), worst = (a, b) => Math.round(Math.max(0, ...window.__lt367.filter(([s]) => s >= a - 1 && s <= b).map(x => x[1])));
+        const paint = () => new Promise(res => requestAnimationFrame(() => { const c = new MessageChannel(); c.port1.onmessage = () => res(performance.now()); c.port2.postMessage(0); }));
+        openAtolye(); await W(400);
+        // 1 · the first reading, before the score lines
+        let t0 = performance.now(); document.querySelector('.labrail [data-lab="jumla"]').click(); o.busy = !!document.querySelector('#jumlaOut .warm341');
+        const done = () => { const x = document.getElementById('jumlaOut'); return x && x.querySelector('.vrow') && !x.querySelector('.warm341'); };
+        while (!done() && performance.now() - t0 < 120000) await W(20);
+        o.first = Math.round(performance.now() - t0); o.firstWorst = worst(t0, performance.now());
+        o.scoreAfter = (document.getElementById('jumlaScore') || {}).textContent === '…'; o.scoreQueued = Jumla367.after === null;
+        await W(1500);
+        // 2 · a typed 12-word sentence: the skeleton, then the whole reading
+        const S = 'ذهب الطالب المجتهد إلى المدرسة في الصباح ليقرأ كتابا جديدا عن التاريخ', out = document.getElementById('jumlaOut'), inp = document.getElementById('jumlaIn');
+        let skel = 0, sawSkel = false; const mo = new MutationObserver(() => { if (!skel && out.querySelector('.w367')) { skel = performance.now(); sawSkel = true; } }); mo.observe(out, { childList: true, subtree: true });
+        inp.value = S; t0 = performance.now(); inp.dispatchEvent(new Event('input'));
+        while (!(out.querySelectorAll('.vrow').length === 12 && !out.querySelector('.warm341') && out.textContent.includes('التاريخ')) && performance.now() - t0 < 60000) await W(5);
+        const t1 = performance.now(); mo.disconnect(); o.skel = skel ? Math.round(skel - t0) : -1; o.sawSkel = sawSkel; o.typed = Math.round(t1 - t0); o.typedWorst = worst(t0, t1);
+        const stepped = out.innerHTML; window.__QISSA_RENDER_SYNC = true; renderJumlaOut(); o.same = out.innerHTML === stepped; window.__QISSA_RENDER_SYNC = false;
+        // 3 · the Harfler page
+        conjState.lab = 'home'; renderLabBody(); await W(600); t0 = performance.now(); Jana365.open(); const tj = await paint(); o.jana = Math.round(tj - t0);
+        const rows = [...document.querySelectorAll('#j365list details.j365h')]; o.rows = rows.length; o.cv = rows.length ? getComputedStyle(rows[rows.length - 1]).contentVisibility : '';
+        closeSheet(); return o; });
+      if (errs.length) throw new Error('errors: ' + errs.slice(0, 2).join(' | '));
+      console.log(`      at 4×: first reading ${r.first} ms (worst ${r.firstWorst}); typed 12 words: skeleton ${r.skel} ms, whole ${r.typed} ms (worst task ${r.typedWorst}); Harfler page ${r.jana} ms, ${r.rows} rows (${r.cv})`);
+      if (!r.busy || !r.scoreAfter || !r.scoreQueued) throw new Error('the lab paints «…», the score lines wait for the first reading: ' + JSON.stringify(r));
+      if (!r.sawSkel || !r.same) throw new Error('the skeleton shows first, the stepped page equals the one-shot render: ' + JSON.stringify(r));
+      if (r.rows !== 97 || r.cv !== 'auto') throw new Error('97 Harfler rows, laid out near the screen only: ' + JSON.stringify(r));
+      if (r.first > FIRST_MS || r.firstWorst > FIRST_WORST || r.skel > SKEL_MS || r.typed > TYPED_MS || r.typedWorst > TYPED_WORST || r.jana > JANA_MS) throw new Error('over budget: ' + JSON.stringify(r));
+    } finally { await ctx.close(); try { srv.close(); } catch (e) {} try { fsx.rmSync(dir, { recursive: true, force: true }); } catch (e) {} }
+  });
+  // <<< v367-S
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
   });
