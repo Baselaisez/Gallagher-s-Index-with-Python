@@ -21678,11 +21678,57 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     console.log('      3 stories (L4 190 · L5 197 · L6 245 tokens), 74 sentences, all the books\' letters, on the akhbar shelf');
   });
 
+  await check('v365-S1 — middle-length stories from «صور من حياة الصحابة» (Raʾfat al-Bāshā, Shamela 30089): each package is ONE whole section of the book (or two consecutive), 180–320 tokens in 2–4 chapters, on the «Reports and lives» shelf (ids suwar-*), its level the measured one; every sentence\'s letters are the book\'s matn and every token keeps the e-text\'s own vowels unless the attribution declares the difference; the owner\'s permission verbatim and dated in en/tr/ar', async () => {
+    // (v365-S1, stories365a) IDS: id → [chapters, sentences, tokens, level]. Levels by the v358 index (scratch lv.py): ma-bika-ya-umayr 3.02 → 1, amirukum-faqir 4.06
+    // (3.06 + 1 for the Qurʾān quotation) → 2, bal-uqimu-maak (Zayd ibn Ḥāritha, the third package) 3.57 → 3 (in the shelf's L3 cluster 2.56–4.06; lv.py's raw
+    // 8.57 counts the print's five bracketed sayings of the Prophet as quotations — the index's term is one per verse or Qurʾān quotation). A new suwar-* package (S2 may add Level 4–6 ones) must be added here.
+    const fs = require('fs'), path = require('path'), J = JSON.stringify, ROOT = path.join(__dirname, '..');
+    const IDS = { 'suwar-ma-bika-ya-umayr': [2, 22, 193, 1], 'suwar-amirukum-faqir': [2, 24, 183, 2], 'suwar-bal-uqimu-maak': [3, 23, 213, 3] };
+    const raw = fs.readFileSync(path.join(ROOT, 'research/sources/suwar-min-hayat-al-sahaba-src.txt'), 'utf8').normalize('NFC');
+    let matn = [], keep = false;
+    for (const l of raw.split('\n')) { if (/^=== p\. \d+ /.test(l)) { keep = true; continue; } if (l === '--- hashiya ---') { keep = false; continue; } if (keep) matn.push(l.replace(/\s*\([٠-٩]+\)/g, '')); }
+    const fold = s => s.normalize('NFC').replace(/[ً-ْٰـ]/g, '').replace(/[^ء-ي]/g, '');
+    const vow = s => s.normalize('NFC').replace(/[^ء-يً-ْٰ]/g, '');
+    const F = fold(matn.join('\n')), W = matn.join('\n').split(/\s+/).map(vow).filter(w => fold(w)), WF = W.map(fold);
+    const r = await page.evaluate(() => {
+      const shelf = STORIES.filter(s => /^suwar-/.test(s.id)).map(s => [s.id, sourceOf(s)]);
+      const pk = {}; for (const [id] of shelf) { const st = STORIES.find(s => s.id === id); const S = st.chapters.flatMap(c => c.sentences);
+        pk[id] = { n: [st.chapters.length, S.length, S.reduce((a, s) => a + s.tokens.length, 0)], level: st.level, sen: S.map(s => ({ id: s.id, toks: s.tokens.map(t => (t.s || t.surface).full) })) }; }
+      return { shelf, pk };
+    });
+    const bad = [];
+    if (J(r.shelf.map(x => x[0]).sort()) !== J(Object.keys(IDS).sort())) bad.push('the suwar-* packages are exactly ' + J(Object.keys(IDS)) + ': ' + J(r.shelf));
+    if (r.shelf.some(x => x[1] !== 'akhbar')) bad.push('every suwar-* package sits on the akhbar shelf: ' + J(r.shelf));
+    const PERM = '«Copyright is not problem he has bestowed the rights to the ummah.»';
+    for (const [id, want] of Object.entries(IDS)) {
+      const p = r.pk[id]; if (!p) continue;
+      if (J(p.n) !== J(want.slice(0, 3))) bad.push(id + ' chapters/sentences/tokens ' + J(p.n) + ' ≠ ' + J(want.slice(0, 3)));
+      if (p.level !== want[3]) bad.push(id + ' level ' + p.level + ' ≠ ' + want[3]);
+      if (p.n[2] < 180 || p.n[2] > 320 || p.n[0] < 2 || p.n[0] > 4) bad.push(id + ': 180–320 tokens in 2–4 chapters');
+      const m = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/samples', id, 'manifest.json'), 'utf8')), a = m.attribution || {};
+      if (a.reviewStatus !== 'pending-scholarly-review' || /\bORIGINAL\b/.test(a.en || '') || !/Raʾfat al-Bāshā/.test(a.en || '') || !/NO correction was made/.test(a.en || '')
+          || !/research\/sources\/suwar-min-hayat-al-sahaba-src\.txt/.test(a.en || '') || !/printed pp?\. \d+.*Shamela pp?\. \d+/.test(a.en || ''))
+        bad.push(id + ': a received text of Raʾfat al-Bāshā, no correction, its source file and pages named, awaiting review');
+      for (const k of ['en', 'tr', 'ar']) if (!(a[k] || '').includes(PERM) || !(a[k] || '').includes(k === 'ar' ? '٢٠٢٦-١١-٣٠' : '2026-11-30')) bad.push(id + ': the owner\'s permission verbatim and dated in ' + k);
+      let at = 0;
+      for (const s of p.sen) {
+        if (!F.includes(fold(s.toks.join('')))) { bad.push(id + ':' + s.id + ' — its letters are not the book\'s'); continue; }
+        const tf = s.toks.map(fold); let hit = -1;
+        for (let i = at; i <= WF.length - tf.length; i++) { let ok = true; for (let j = 0; j < tf.length; j++) if (WF[i + j] !== tf[j]) { ok = false; break; } if (ok) { hit = i; break; } }
+        if (hit < 0) { bad.push(id + ':' + s.id + ' — not a run of the matn after the sentence before'); continue; }
+        at = hit + tf.length;
+        s.toks.forEach((t, j) => { if (vow(t) !== W[hit + j] && !(a.en || '').includes('«' + t.normalize('NFC') + '»')) bad.push(id + ':' + s.id + ' — «' + t + '» differs from the e-text «' + W[hit + j] + '» and is not declared'); });
+      }
+    }
+    if (bad.length) throw new Error(bad.slice(0, 8).join(' | '));
+    console.log('      ' + Object.keys(IDS).length + ' packages, ' + Object.values(IDS).reduce((a, x) => a + x[2], 0) + ' tokens, levels ' + Object.values(IDS).map(x => x[3]).join('/') + ', every letter and every e-text vowel proved');
+  });
+
   await check('v333 — the received imports the hoca asked for by name: al-Tanūkhī\'s ḥikāya and three entries of al-Dhahabī\'s Siyar stand on the «Reports and lives» shelf, the Muʿallaqāt of Imruʾ al-Qays (81 verses), Zuhayr (62) and ʿAntara (75) and Labīd (88, both v335) and Ṭarafa (103, v336) and ʿAmr ibn Kulthūm (103) and al-Ḥārith ibn Ḥilliza (82, both v337) on the «Poetry» shelf — the seven complete — whole, in verse dress, none of them called ORIGINAL, all awaiting the hoca', async () => {
     const r = await page.evaluate(() => { const of = id => STORIES.find(s => s.id === id);
       const verses = id => { const st = of(id); let n = 0, bad = 0; (st ? st.chapters : []).slice(1).forEach(c => c.sentences.forEach(sn => { n++; const k = sn.tokens.filter(t => (t.punctAfter || t.p || '') === '•' || /•/.test(t.punctAfter || '')).length; if (k !== 1) bad++; })); return [n, bad]; };
-      // (v365-S2) the akhbar shelf now also holds the adab akhbār of al-ʿIqd (iqd-*) and al-Kāmil (kamil-*), pinned by «v365-S2 — …»; this check keeps its own four
-      return { akhbar: STORIES.filter(s => sourceOf(s) === 'akhbar').map(s => s.id).filter(id => !/^(iqd|kamil)-/.test(id)).sort(), shir: STORIES.filter(s => sourceOf(s) === 'shir').map(s => s.id).sort(),
+      // (v365-S2) the akhbar shelf now also holds the adab akhbār of al-ʿIqd (iqd-*) and al-Kāmil (kamil-*), pinned by «v365-S2 — …»; this check keeps its own four (v365-S1) the Ṣuwar packages (suwar-*) too, pinned by «v365-S1 — …».
+      return { akhbar: STORIES.filter(s => sourceOf(s) === 'akhbar').map(s => s.id).filter(id => !/^(iqd|kamil|suwar)-/.test(id)).sort(), shir: STORIES.filter(s => sourceOf(s) === 'shir').map(s => s.id).sort(),
         miq: verses('muallaqat-imri-al-qays'), zuh: verses('muallaqat-zuhayr'), ant: verses('muallaqat-antara'), lab: verses('muallaqat-labid'), tf: verses('muallaqat-tarafa'), amr: verses('muallaqat-amr-ibn-kulthum'), har: verses('muallaqat-al-harith'), labels: [ui().srcAkhbar, ui().srcShir, ui().srcAkhbarSub, ui().srcShirSub].every(Boolean),
         samai: (() => { try { return (sarfAudit().samai || []).slice().sort(); } catch (e) { return 'ERR ' + e.message; } })() }; });
     const J = JSON.stringify;

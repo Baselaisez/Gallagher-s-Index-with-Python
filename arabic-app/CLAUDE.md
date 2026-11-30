@@ -18414,3 +18414,48 @@ data rebuilt). Twelve checks then failed on the merged tree; each was traced to 
 - Timing: IrabModel crossVal (ceiling 14 s) measured 14.3–16.7 s alone on this box, and the pre-merge reader 14.7 s on the same box — the box, not the merge;
   the ceiling is not raised here (it passed inside the third whole run). The speed checks v343 first use, v358 Alfiyya and v362 windowed failed once under the
   whole suite and passed alone on the same tree; no budget was changed.
+## v365-S1 — middle-length stories from «صور من حياة الصحابة» (tag `stories365a`)
+
+The owner (2026-11-30): «Easy and middle level stories also important.»; of Raʾfat al-Bāshā's book: «Copyright is not problem he has bestowed the rights
+to the ummah.» — recorded verbatim and dated in all three attributions (`PERMISSION_*` in the kit). A restart: the first agent left only
+`tools/authoring/iqd_src.py` (the ʿIqd converter, untested, not used — no ʿIqd text was taken).
+
+- **Source**: `tools/authoring/suwar_src.py` (`python3 -I`) → `research/sources/suwar-min-hayat-al-sahaba-src.txt` (Shamela 30089, pp. 1–700, house format,
+  README entry). The e-text is FULLY VOWELLED and kept as given. NOTE for the owner: the publisher's word (Shamela pp. 1–2) claims the sole right to print the
+  author's books; the owner's statement is the basis used.
+- **Kit** `tools/authoring/stories365_common.py` (S2 may import it): the Ṭabaqāt DSL + `guard()` = the letters proof AND a vowel-for-vowel proof — each
+  sentence must be a run of the matn's words after the previous sentence, and every token must equal its e-text word with its vowels unless the package's
+  `OURS` declares the difference (an undeclared or an unused declaration stops the write); `manifest()` (pages, span, our vowels, kept-as-printed, cuts at
+  the print's pauses, hoca, permission); `finish()` (sibling prefix `suwar-`); `PART` that does not repeat a self-described وَ/فَ (the first audit caught
+  «الْوَاوُ اسْتِئْنَافِيَّةٌ، وَأَيْنَ الْوَاوُ …»); VK `pu` (passive muḍāriʿ), `us-hatta`, `us-lam`; `MUNADA`, `FA_IDHA`, `ISHARA_J`; DIPT `tanith-ujma` (حِمْص, the Alfiyya's «كَجُورَ»).
+- **Packages** (shelf `akhbar` «الْأَخْبَار وَالتَّرَاجِم»: `suwar-` appended to its test in `LIB_SOURCES`):
+  `suwar-ma-bika-ya-umayr` (L1; ʿUmayr ibn Saʿd comes back from Ḥimṣ on foot; printed pp. 243–244 = Shamela 238–239, one whole section; 2 ch / 22 s / 193 t;
+  0 vowel differences) · `suwar-amirukum-faqir` (L2; Saʿīd ibn ʿĀmir and the purse; printed pp. 25–26 = Shamela 20–21, two consecutive sections; 2 ch / 24 s /
+  183 t; one declared vowel: the shadda of «وَزَّعَهَا», e-text وَزَعَهَا). Long print sentences cut only at the print's own pauses (listed in each manifest).
+- **Levels** by the v358 index (scratch `stories365a/bin/lv.py`): ʿUmayr 3.02, Saʿīd 4.06 (3.06 + 1 for «إِنَّا لِلَّهِ …», al-Baqara 2:156, marked as a quotation).
+  Both sit ABOVE the shelf's L1 cluster (1.6–2.7, yunus-wa-al-hut 3.42 with its two verses) — every Ṣuwar passage read measures ≈ 9.5–11 words a sentence; the
+  L1 label is the owner's book choice at its easiest, for the hoca to confirm.
+- **Level 3 (done in the second commit)**: `suwar-bal-uqimu-maak` «بَلْ أُقِيمُ مَعَكَ» — Zayd ibn Ḥāritha chooses the Prophet over his father and uncle;
+  printed pp. 213–214 = Shamela 208–209, two consecutive sections whole, «وَفِي مَوْسِمٍ مِنْ مَوَاسِمِ الْحَجِّ …» to «… يُفَارِقُهُ أَبَدًا.»; 3 ch / 23 s / 213 t;
+  v358 index 3.57 → L3 (in the shelf's L3 cluster 2.56–4.06; counting the print's five bracketed sayings as quotations would give 8.57 — the index counts one
+  per verse or Qurʾān quotation). Script `tools/authoring/author_suwar_bal_uqimu_maak.py`. Three declared vowels (OURS): «فِلْذَةَ» (e-text فَلِذَةَ, no word),
+  the article's sukūn in «الْكَبِدِ», the fatḥa in «فَقَالَا» s12 (the e-text writes it so in s14, s17). Rejected candidates: Ibn Ḥudhāfa and Caesar (326 words
+  > 320), al-Ḥārith's visit to ʿUmayr (pp. 240–242, 309 words — a good L2 if wanted), Thumāma (ﷺ ligatures throughout).
+- **Totals**: 3 packages, 7 chapters, 69 sentences, 589 tokens (193 + 183 + 213); levels 1 / 2 / 3; shelf `akhbar`.
+- **Permission** (the owner, 2026-11-30, verbatim in en/tr/ar of each attribution): «Copyright is not problem he has bestowed the rights to the ummah.» — i.e.
+  the author has given his rights to the ummah; this is the basis used. The publisher's contrary notice (Shamela pp. 1–2) is recorded in
+  `research/sources/README.md` so the owner can weigh it; no other clearance was sought.
+- **Audit** (`research/story-audit-triage-delta-stories365a.json`): `grammar_audit.js` on the new packages — 4 author lines corrected in the scripts (the jazm
+  sign of «آتِ», «يُوقَدُ»'s marfūʿ named nāʾib al-fāʿil, the ḥāl «آكُلُ» re-hung, «فَقَالَا»); 19 judged rows: 9 C (the line kept, each with its book line),
+  10 E (engine) — two of them the refit's new offers in al-usul-al-munifa 8:s9 (the object «السَّمَاءَ»), engine side.
+- **Open questions for the hoca** (each attribution's «LEFT FOR THE SCHOLAR»): the L1 label (the Ṣuwar prose measures ≈ 9.5–11 words a sentence, above
+  the shelf's L1 cluster 1.6–2.7 — the owner's choice of the book's easiest, to confirm); ʿUmayr: «فَدُهِشَ الْفَارُوقُ» passive with a deputy doer (دَهِشَ
+  also heard), «أَحْمِلُ مَعِي الدُّنْيَا» as a third khabar of «أَنَا», the bracketed aside s6 taken as the author's, «لَمَّا» as a particle (Sībawayh) not an
+  adverb; Saʿīd: the shadda of «وَزَّعَهَا» (ours), «إِنَّا لِلَّهِ …» (2:156) marked as a quotation, «وَمَا هُوَ إِلَّا قَلِيلٌ» (هُوَ the time, mubtadaʾ),
+  «كَأَنَّمَا نَزَلَتْ بِهِ نَازِلَةٌ» parenthetic or ḥāl; Zayd: «فِلْذَةَ» (ours), «شُرَاحِيلَ» diptote with the e-text's ḍamma kept (Ibn ʿAqīl vowels it شَرَاحِيل),
+  «وَفِيمَا كَانُوا يَطُوفُونَ … إِذَا هُمْ» (مَا maṣdariyya, hung on the surprise إِذَا), «وَجْهًا لِوَجْهٍ» ḥāl, «وَحَمَلَ / وَصَحِبَ» conjoined to «أَعَدَّ» inside
+  «فَمَا أَسْرَعَ أَنْ …», «وَهَلْ لَكُمَا فِيمَا هُوَ خَيْرٌ» (mubtadaʾ unsaid), «مَا يَفِي بِهِ» (the هِ = the son). And the publisher's notice above.
+- **Corpus-count pins** that the new stories move were left for the merged tree (see «v365 merge (second)»).
+- **Smoke** «v365-S1 — …» (before «v333 — the received imports»): the suwar-* set and its shelf, counts, levels, 180–320 tokens in 2–4 chapters, attribution
+  (Raʾfat al-Bāshā, source file, printed + Shamela pages, NO correction, pending), the permission verbatim and dated in en/tr/ar, every sentence a run of the
+  matn and every token's vowels the e-text's unless declared in the attribution. v333's akhbar pin now leaves out `suwar-*` (pinned here).

@@ -1,0 +1,292 @@
+{
+ "tag": "stories365a",
+ "wave": "v365-S1",
+ "note": "Raʾfat al-Bāshā's Ṣuwar (suwar-ma-bika-ya-umayr, suwar-amirukum-faqir): every contradiction tools/grammar_audit.js listed on the two new packages, judged by the line. The first run listed 14; three were the author's and were fixed in the author scripts (the jazm sign of «آتِ» said sukūn; the passive «يُوقَدُ» named its marfūʿ «fāʿil»; the ḥāl «آكُلُ» was hung on the mubtadaʾ «قَصْعَتِي» and now on the pronoun in the fronted khabar). The second run's 11 are judged here: 4 C (each with its book line), 7 E. v365-S1 (third package, suwar-bal-uqimu-maak): the run listed 7; one was the author's and was fixed in the script (the e-text's «فَقَالا» left without its fatḥa — now «فَقَالَا», declared ours); the other 6 are judged here: 5 C (each with its book line), 1 E. The refit with it also made the case layer offer the object «السَّمَاءَ» twice in al-usul-al-munifa 8:s9 (tokens 7, 23 — «أَفِي السَّمَاءِ») — judged E here; that story is not changed.",
+ "corrected": [
+  {
+   "engine": "sign",
+   "key": "suwar-ma-bika-ya-umayr:2:s16:3",
+   "word": "آتِ"
+  },
+  {
+   "engine": "adab",
+   "key": "suwar-amirukum-faqir:1:s8:8",
+   "word": "يُوقَدُ"
+  },
+  {
+   "engine": "jumla",
+   "key": "suwar-ma-bika-ya-umayr:1:s8:3",
+   "word": "آكُلُ"
+  },
+  {
+   "engine": "case",
+   "key": "suwar-bal-uqimu-maak:2:s12:1",
+   "word": "فَقَالا"
+  }
+ ],
+ "records": [
+  {
+   "engine": "jumla",
+   "key": "suwar-ma-bika-ya-umayr:1:s4:6",
+   "pkg": "suwar-ma-bika-ya-umayr",
+   "ch": "1",
+   "sen": "s4",
+   "word": "أَحْمِلُ",
+   "verdict": "C",
+   "why": "«فَأَنَا صَحِيحٌ مُعَافًى … أَحْمِلُ مَعِي الدُّنْيَا»: the line reads the clause as a further khabar of «أَنَا» (several khabars of one mubtadaʾ are allowed); the engine's ḥāl is the other reading — listed for the hoca.",
+   "wave": "v365-S1",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 2444,
+    "ar": "وأخبروا باثنين أو بأكثرا ... عن واحد كهم سراة شعرا (٢)"
+   },
+   "cluster": "khabar-or-hal"
+  },
+  {
+   "engine": "sign",
+   "key": "suwar-amirukum-faqir:1:s1:16",
+   "pkg": "suwar-amirukum-faqir",
+   "ch": "1",
+   "sen": "s1",
+   "word": "حِمْصَ",
+   "verdict": "C",
+   "why": "«حِمْصَ» is barred from tanwin: a feminine place-name of three letters with a quiet middle that is FOREIGN must be barred, as the Alfiyya's «كَجُورَ» (Ibn ʿAqīl: «فإن كان أعجميا كجور اسم بلد … منع»); the e-text itself vowels it «حِمْصَ» in jarr. The SignEngine treats it as a sound noun.",
+   "wave": "v365-S1",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 8531,
+    "ar": "وإن كان على ثلاثة أحرف فإن كان محرك الوسط منع أيضا كسقر وإن كان ساكن الوسط فإن ك"
+   },
+   "cluster": "hims-diptote"
+  },
+  {
+   "engine": "sign",
+   "key": "suwar-ma-bika-ya-umayr:2:s18:5",
+   "pkg": "suwar-ma-bika-ya-umayr",
+   "ch": "2",
+   "sen": "s18",
+   "word": "حِمْصَ",
+   "verdict": "C",
+   "why": "«حِمْصَ» is barred from tanwin: a feminine place-name of three letters with a quiet middle that is FOREIGN must be barred, as the Alfiyya's «كَجُورَ» (Ibn ʿAqīl: «فإن كان أعجميا كجور اسم بلد … منع»); the e-text itself vowels it «حِمْصَ» in jarr. The SignEngine treats it as a sound noun.",
+   "wave": "v365-S1",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 8531,
+    "ar": "وإن كان على ثلاثة أحرف فإن كان محرك الوسط منع أيضا كسقر وإن كان ساكن الوسط فإن ك"
+   },
+   "cluster": "hims-diptote"
+  },
+  {
+   "engine": "sign",
+   "key": "suwar-ma-bika-ya-umayr:2:s20:9",
+   "pkg": "suwar-ma-bika-ya-umayr",
+   "ch": "2",
+   "sen": "s20",
+   "word": "حِمْصَ",
+   "verdict": "C",
+   "why": "«حِمْصَ» is barred from tanwin: a feminine place-name of three letters with a quiet middle that is FOREIGN must be barred, as the Alfiyya's «كَجُورَ» (Ibn ʿAqīl: «فإن كان أعجميا كجور اسم بلد … منع»); the e-text itself vowels it «حِمْصَ» in jarr. The SignEngine treats it as a sound noun.",
+   "wave": "v365-S1",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 8531,
+    "ar": "وإن كان على ثلاثة أحرف فإن كان محرك الوسط منع أيضا كسقر وإن كان ساكن الوسط فإن ك"
+   },
+   "cluster": "hims-diptote"
+  },
+  {
+   "engine": "case",
+   "key": "suwar-amirukum-faqir:2:s17:2",
+   "pkg": "suwar-amirukum-faqir",
+   "ch": "2",
+   "sen": "s17",
+   "word": "أَأُصِيبَ",
+   "verdict": "E",
+   "why": "«أَأُصِيبَ الْمُسْلِمُونَ»: the question hamza on أُصِيبَ, the PAST passive of أَصَابَ (its nāʾib «الْمُسْلِمُونَ» follows; the e-text vowels it so); the case layer took it for the present «أُصِيبُ» («I strike»).",
+   "wave": "v365-S1"
+  },
+  {
+   "engine": "case",
+   "key": "suwar-ma-bika-ya-umayr:1:s1:7",
+   "pkg": "suwar-ma-bika-ya-umayr",
+   "ch": "1",
+   "sen": "s1",
+   "word": "بْنِ",
+   "verdict": "E",
+   "why": "«عَلَى أَمِيرِ الْمُؤْمِنِينَ عُمَرَ بْنِ الْخَطَّابِ»: «عُمَرَ» is a badal in JARR (a diptote, its fatḥa standing for the kasra), so its naʿt «بْنِ» is in jarr; the case layer read the fatḥa of «عُمَرَ» as nasb (the Sīra's «بْنِ / بْنَ» after a badal, the same miss).",
+   "wave": "v365-S1"
+  },
+  {
+   "engine": "case",
+   "key": "suwar-ma-bika-ya-umayr:2:s13:4",
+   "pkg": "suwar-ma-bika-ya-umayr",
+   "ch": "2",
+   "sen": "s13",
+   "word": "أُعْطِيتَ",
+   "verdict": "E",
+   "why": "«أَمَا أُعْطِيتَ مِنَ الْإِمَارَةِ دَابَّةً»: the passive past with the ta of the man addressed (ʿUmar asks ʿUmayr: «were YOU not given»), as the e-text vowels it; the paradigm layer offered the feminine «أُعْطِيَتْ», which the sense and the print exclude.",
+   "wave": "v365-S1"
+  },
+  {
+   "engine": "taalluq",
+   "key": "suwar-ma-bika-ya-umayr:1:s7:2",
+   "pkg": "suwar-ma-bika-ya-umayr",
+   "ch": "1",
+   "sen": "s7",
+   "word": "مَعِي",
+   "verdict": "E",
+   "why": "«مَعِي جِرَابِي»: the ẓarf placed before the mubtadaʾ is its khabar and hangs on an omitted «كَائِنٌ / اسْتَقَرَّ» — the line says so; the engine hung it on a verb of the next clause.",
+   "wave": "v365-S1"
+  },
+  {
+   "engine": "taalluq",
+   "key": "suwar-ma-bika-ya-umayr:1:s8:1",
+   "pkg": "suwar-ma-bika-ya-umayr",
+   "ch": "1",
+   "sen": "s8",
+   "word": "وَمَعِي",
+   "verdict": "E",
+   "why": "«وَمَعِي قَصْعَتِي»: as above, the fronted ẓarf is the khabar of «قَصْعَتِي», hanging on the omitted khabar.",
+   "wave": "v365-S1"
+  },
+  {
+   "engine": "taalluq",
+   "key": "suwar-ma-bika-ya-umayr:2:s15:3",
+   "pkg": "suwar-ma-bika-ya-umayr",
+   "ch": "2",
+   "sen": "s15",
+   "word": "وَأَيْنَ",
+   "verdict": "E",
+   "why": "«وَأَيْنَ مَا أَتَيْتَ بِهِ»: the question ẓarf «أَيْنَ» is the fronted khabar of the relative «مَا» and hangs on the omitted khabar; the engine hung it on «أَتَيْتَ», the verb of the ṣila, which cannot govern outside its relative.",
+   "wave": "v365-S1"
+  },
+  {
+   "engine": "taalluq",
+   "key": "suwar-ma-bika-ya-umayr:2:s19:2",
+   "pkg": "suwar-ma-bika-ya-umayr",
+   "ch": "2",
+   "sen": "s19",
+   "word": "كُلَّمَا",
+   "verdict": "E",
+   "why": "«كُلَّمَا جَمَعُوا شَيْئًا مِنْهُ؛ اسْتَشَرْتُهُمْ»: كُلَّ, the ẓarf of the conditional كُلَّمَا, hangs on its ANSWER «اسْتَشَرْتُهُمْ», as the line says (the condition clause is in jarr by the annexation and cannot govern it).",
+   "wave": "v365-S1"
+  },
+  {
+   "engine": "jumla",
+   "key": "suwar-bal-uqimu-maak:2:s8:8",
+   "pkg": "suwar-bal-uqimu-maak",
+   "ch": "2",
+   "sen": "s8",
+   "word": "تَفُكُّونَ",
+   "verdict": "C",
+   "why": "«أَنْتُمْ جِيرَانُ اللهِ، تَفُكُّونَ الْعَانِيَ …»: the line reads «تَفُكُّونَ …» (and the two verbs conjoined to it) as a second khabar of «أَنْتُمْ» — the praise of the people addressed; several khabars of one mubtadaʾ are allowed. The engine's ḥāl of «اللهِ» (or a fresh clause) is another reading; the ḥāl of the name of God does not fit the sense (it is the people who free the captive).",
+   "wave": "v365-S1",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 2444,
+    "ar": "وأخبروا باثنين أو بأكثرا ... عن واحد كهم سراة شعرا (٢)"
+   },
+   "cluster": "khabar-or-hal"
+  },
+  {
+   "engine": "sign",
+   "key": "suwar-bal-uqimu-maak:3:s19:3",
+   "pkg": "suwar-bal-uqimu-maak",
+   "ch": "3",
+   "sen": "s19",
+   "word": "أَبِي",
+   "verdict": "C",
+   "why": "«هَذَا أَبِي»: «أَب» is declined by the letters only when annexed to something OTHER than the ya of the speaker (Ibn Mālik: «وشرط ذا الإعراب أن يضفن لا لليا»); annexed to the ya it takes the estimated ḍamma, as the line says. The SignEngine asked for the waw of the five nouns.",
+   "wave": "v365-S1",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 491,
+    "ar": "وشرط ذا الإعراب أن يضفن لا ... لليا كجا أخو أبيك ذا اعتلا (٢)"
+   },
+   "cluster": "five-nouns-ya"
+  },
+  {
+   "engine": "sign",
+   "key": "suwar-bal-uqimu-maak:3:s19:6",
+   "pkg": "suwar-bal-uqimu-maak",
+   "ch": "3",
+   "sen": "s19",
+   "word": "شُرَاحِيلَ",
+   "verdict": "C",
+   "why": "«حَارِثَةُ بْنُ شُرَاحِيلَ»: barred from tanwin — Ibn ʿAqīl's own example of a proper name on the furthest-plural pattern, barred «للعلمية وشبه العجمة» («كشراحيل»); the e-text itself vowels it with fatḥa in jarr. The SignEngine treats it as a sound noun. (The e-text's ḍamma on the shīn, against Ibn ʿAqīl's pattern, is listed for the hoca.)",
+   "wave": "v365-S1",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 8516,
+    "ar": "أي إذا سمى بالجمع المتناهى أو بما ألحق به لكونه على زنته كشراحيل فإنه يمنع من ال"
+   },
+   "cluster": "sharahil-diptote"
+  },
+  {
+   "engine": "case",
+   "key": "suwar-bal-uqimu-maak:2:s10:1",
+   "pkg": "suwar-bal-uqimu-maak",
+   "ch": "2",
+   "sen": "s10",
+   "word": "فَامْنُنْ",
+   "verdict": "C",
+   "why": "«فَامْنُنْ عَلَيْنَا»: the imperative of the doubled مَنَّ written with the doubling undone, as the e-text has it — in jazm and what is like jazm (the imperative) both the merged and the undone forms are allowed (Ibn Mālik: «وفي جزم وشبه الجزم تخيير قفي»; Qurʾān «وَاغْضُضْ مِنْ صَوْتِكَ»). The case layer offered the paradigm cell only.",
+   "wave": "v365-S1",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 10110,
+    "ar": "نحو حللت ما حللته وفي ... جزم وشبه الجزم تخيير قفى"
+   },
+   "cluster": "fakk-al-idgham"
+  },
+  {
+   "engine": "case",
+   "key": "suwar-bal-uqimu-maak:3:s19:8",
+   "pkg": "suwar-bal-uqimu-maak",
+   "ch": "3",
+   "sen": "s19",
+   "word": "عَمِّي",
+   "verdict": "E",
+   "why": "«وَهَذَا عَمِّي كَعْبٌ»: «عَمِّي» is the khabar in raf' by a ḍamma estimated before the ya of the speaker, as the line says; the case layer's «عَمِّيٌ» put a tanwin on the ya of the speaker, which no form allows.",
+   "wave": "v365-S1"
+  },
+  {
+   "engine": "taalluq",
+   "key": "suwar-bal-uqimu-maak:2:s6:9",
+   "pkg": "suwar-bal-uqimu-maak",
+   "ch": "2",
+   "sen": "s6",
+   "word": "نَحْوَ",
+   "verdict": "C",
+   "why": "«يُغِذَّانِ السَّيْرَ نَحْوَ مَكَّةَ»: the line hangs the ẓarf of place on the verb «يُغِذَّانِ», the event that happens in it (Ibn Mālik: «فانصبه بالواقع فيه»); the engine's attachment to the maṣdar «السَّيْرَ» (which may govern with the article) is the other reading — both give «pressing on towards Mecca».",
+   "wave": "v365-S1",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 5775,
+    "ar": "فانصبه بالواقع فيه: مظهرا ... كان وإلا فانوه مقدرا (١)"
+   },
+   "cluster": "taalluq-verb-or-masdar"
+  },
+  {
+   "engine": "case",
+   "key": "al-usul-al-munifa:8:s9:7",
+   "pkg": "al-usul-al-munifa",
+   "ch": "8",
+   "sen": "s9",
+   "word": "السَّمَاءِ",
+   "verdict": "E",
+   "why": "«أَفِي السَّمَاءِ أَمْ فِي الْأَرْضِ»: «السَّمَاءِ» is majrūr by «فِي» (the question hamza on it), as the line says; the case layer offered the object «السَّمَاءَ». An older story's line, untouched: the contradiction appeared when the case layer's model was refitted with the third Ṣuwar package (v365-S1), and is judged here so the refit leaves nothing unjudged.",
+   "wave": "v365-S1"
+  },
+  {
+   "engine": "case",
+   "key": "al-usul-al-munifa:8:s9:23",
+   "pkg": "al-usul-al-munifa",
+   "ch": "8",
+   "sen": "s9",
+   "word": "السَّمَاءِ",
+   "verdict": "E",
+   "why": "«أَفِي السَّمَاءِ أَمْ فِي الْأَرْضِ»: «السَّمَاءِ» is majrūr by «فِي» (the question hamza on it), as the line says; the case layer offered the object «السَّمَاءَ». An older story's line, untouched: the contradiction appeared when the case layer's model was refitted with the third Ṣuwar package (v365-S1), and is judged here so the refit leaves nothing unjudged.",
+   "wave": "v365-S1"
+  }
+ ]
+}
