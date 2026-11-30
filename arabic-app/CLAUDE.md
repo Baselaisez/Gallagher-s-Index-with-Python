@@ -18727,3 +18727,32 @@ rows it writes. The first Jumla open is the corpus warm-up (bare index, taggers,
 and the Alfiyya page's first layout (97–145 ms / ~70 ms at 4×) is text layout: this machine has none of `--ar-font`'s faces, so every
 Arabic run goes through font fallback; a phone with Noto Naskh / Geeza Pro will differ. The long chapter's scroll: a chapter drawn on
 demand is one 50–100-ms task (WIN362 draws whole chapters). Nothing was measured on a real phone.
+
+## v366-Sh — Shudhūr chapters 12–14 appended: bāb al-bināʾ whole (continuing v365-A, tag `alf365`)
+- **Built exactly as chapters 8–11** (CLAUDE.md «v365-A»): `eng1.json` filtered to the chapter → `pkg_from_engine.py … --lex lex.json+lex_bina.json --trans
+  trans_bina.json --fixes fixes_bina.json` → `merge_bina.py <pkg> <n>`; the corrections are authored in scratch `alf365/fixes12.py`, `fixes13.py`, `fixes14.py`
+  (one script per chapter, `remerge.sh N` = fixes → build → restore the pre-N snapshot → merge → `sarf_bina.py` → corrections record → `widen.py`, the
+  manifest's subtitle / attribution). Chapters: **12 «الْمَبْنِيُّ عَلَى الضَّمِّ»** (4 s / 56 t, p. 137), **13 «الْمُنَادَى الْمُفْرَدُ الْمَعْرِفَةُ»** (1 s / 17 t,
+  p. 144), **14 «مَا لَا يَطَّرِدُ فِيهِ شَيْءٌ بِعَيْنِهِ»** (4 s / 69 t, p. 150). The package holds matn passages 1–26 of 98; **left 72 passages, ≈ 3,543 web
+  words** (from «بَابٌ – الاسْمُ نَكِرةٌ», received `## 15`; `src_bina.txt` ends at 14 — the next agent writes `## 15` from the received file and proves it).
+- **The engine's draft corrected token by token: 92 corrections** (12: 29, 13: 12, 14: 51) → `research/shudhur-engine-corrections-alf365.jsonl` (now 251).
+  Main kinds: the quoted examples read as live words (the ḥikāya frame, and what each word is in itself: «قَبْلُ / بَعْدُ / أَوَّلُ», «عَلُ», «صَهْ … هَيْتُ»,
+  «قُومِي / قُمْتَ / قُمْتِ / قُمْتُ» with the pronoun named as the example); wrong words — «وَأَوَّلُ» and «أَشَدُّ» read as verbs, «أَيٌّ / أَيُّهُمْ» as the
+  particle «أَيْ», «وَثَمَّ» as «ثُمَّ», «قُومِي» as «قَوْم», «الْأُولَاءِ» as the demonstrative, «ذَيْنِ» as «الَّذِينَ», «أَيًّا» as «أَيَا»; roles — «غَيْرُ»
+  after «لَيْسَ» built on ḍamma as its khabar (the sharḥ's first reading, the second in the line), «حُذِفَ»'s deputy doer «مَا», the vocatives built on
+  ḍamma / the alif / the wāw (the engine had «a noun»), naʿts and maʿṭūfs read as mubtadaʾs; senses — Asmāʾ the woman's name for «أَسْمَاء»,
+  أَمِين for «آمِينَ», ضَمَّ «to gather» for «to give the ḍamma», مَعْرِفَة «knowing» for «definite», مَثْلَثَ for «مُثَلَّثًا».
+- Kit additions: `segfix_bina.json` (merge_bina applies it to the NEW chapter only — the builder's particle path writes a token's segments with the
+  particle's key and ignores a fix's: «وَأَيٌّ», «كَقُومِي» (the addressee's yāʾ, pron-2fs), «وَثَمَّ»); `sarf_bina.py` + damma-vowel (the generator's own
+  ضَمَّ يَضُمُّ); new keys marifa-definite, damma-vowel, jayri, hayta, amin-amen, mudmar-pron, ishara-dem, dhat-taiyya (the Ṭayyiʾ relative, the sharḥ),
+  muthallath; `gloss_bina.json` damm, ayy (the shelf's «ayy» glossed for its relative use). Glossary 321 → 374, paradigms 64 → 72.
+- **Audit** (`grammar_audit.js`, whole shelf): ch 12 → 3 records (الضَّمّ case, وَأَسْمَاءِ diptote, بَعْدَ taʿalluq: E), ch 13 → 2 (الضَّمّ E; نَائِبه C
+  with the print's line, as 10:s1:4), ch 14 → 0; all in `research/story-audit-triage-delta-alf365.json` (16 records).
+- Manifest: the subtitle names the whole bāb al-bināʾ; the attribution «بَابُ الْبِنَاءِ إِلَى آخِرِهِ (ص ٩٩–١٥٠)». `content/inventory-accepted.jsonl` +3.
+  Check «v365-A — Shudhūr chapters 8–14 …» (widened): sha1 pins of chapters 1–13, glossary pins 321 / 339 / 342, paradigm pins 64 / 70, counts
+  {12: 4/56, 13: 1/17, 14: 4/69}, the bāb's lines per chapter, the corrections per chapter, the page's counts. No other check changed.
+- **For the hoca**: endings left unwritten — «الضَّمّ» (12, 13) and «نَائِبه» (13), the print vowels both with kasra; «لَفْظًا» tamyīz (or manṣūb ʿalā
+  nazʿ al-khāfiḍ); «وَأَسْمَاءِ الْجِهَاتِ» joined to «قَبْلُ» (an example) or to «الظُّرُوفِ»; «مُطْلَقًا» a ḥāl in 12 (as 5:s2) while 11:s5 keeps the engine's
+  mafʿūl muṭlaq — one of the two to settle; «بِعَيْنِهِ» a naʿt phrase (or the zāʾida bāʾ of tawkīd); «أَسْمَاءُ الْأَفْعَالِ» the khabar of an omitted «أَحَدُهَا»
+  (or a badal of «سَبْعَةٌ»); «وَهُوَ الْأَفْصَحُ» an aside; «فَكَالْمُثَنَّى» the fāʾ rābiṭa + an omitted «فَهِيَ»; «وَلَا تُضَافُ» left ʿāṭifa; «بَنَاهُ» keeps the key
+  «to build»; «أَيُّهُمْ أَشَدُّ» (Maryam 69) and «هَيْتَ لَكَ» from memory only (no muṣḥaf file in the tree).
