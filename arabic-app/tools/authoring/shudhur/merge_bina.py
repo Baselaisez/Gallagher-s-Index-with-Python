@@ -6,7 +6,10 @@ Chapters 1–7, every existing glossary entry and every existing paradigm are ke
 import json, sys, os
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 PKG = os.path.join(ROOT, "content/samples/shudhur-al-dhahab")
-TITLES = {8: {"en": "Bināʾ: built on sukūn or what stands in for it", "tr": "Binâ: sükûn veya onun yerine geçen üzere mebnî"}}
+TITLES = {8: {"en": "Bināʾ: built on sukūn or what stands in for it", "tr": "Binâ: sükûn veya onun yerine geçen üzere mebnî"},
+          9: {"en": "Built on fatḥa", "tr": "Fetha üzere mebnî"},
+          10: {"en": "The noun of «lā» that denies the genus", "tr": "Cinsi nefyeden «lâ»nın ismi"},
+          11: {"en": "Built on kasra", "tr": "Kesre üzere mebnî"}}   # (alf365, agent 3) chapter 9
 src, ns = sys.argv[1], [int(x) for x in sys.argv[2:]]
 J = lambda p: json.load(open(p, encoding="utf-8"))
 def W(p, d): open(p, "w", encoding="utf-8").write(json.dumps(d, ensure_ascii=False, indent=1) + "\n")
@@ -22,7 +25,8 @@ W(f"{PKG}/manifest.json", man)
 g, bg = J(f"{PKG}/glossary.json"), J(f"{src}/glossary.json")
 used = {t.get("lex") for n in ns for s in J(f"{PKG}/chapters/{n}.json")["sentences"] for t in s["tokens"]}
 add = [k for k in bg["entries"] if k not in g["entries"] and k in used]
-for k in add: g["entries"][k] = bg["entries"][k]
+GL = J(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gloss_bina.json")) if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gloss_bina.json")) else {}
+for k in add: g["entries"][k] = dict(bg["entries"][k], **GL.get(k, {}))   # (alf365, agent 3) a NEW entry whose shelf gloss names another story's sense («man; (here) sons») takes the kit's plain gloss
 W(f"{PKG}/glossary.json", g)
 m, bm = J(f"{PKG}/morphology.json"), J(f"{src}/morphology.json")
 addv = [k for k in bm["verbs"] if k not in m["verbs"] and k in used]

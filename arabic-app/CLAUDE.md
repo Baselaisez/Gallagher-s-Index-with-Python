@@ -18336,3 +18336,31 @@ eng1.json = the engine pass of all of src_bina.txt, draft1/ = chapters 8–14 as
   letters, the guide's wording.
 - **Checks** (before v333): «v365-A — Shudhūr chapter 8 …», «v365-A — the Sharḥ Shudhūr ⚠ rows …», «v365-A — the Alfiyya course's guide …».
   No older check's pin moved (v360's ⚠ ≤ 4 / applied ≥ 27 still hold).
+
+### v365-A (continued, agent 3) — Shudhūr chapters 9–11 appended (tag `alf365`)
+- **Built exactly as chapter 8**: `eng1.json` (the engine pass of `src_bina.txt`) filtered to the chapter → `pkg_from_engine.py … --lex lex.json+lex_bina.json
+  --trans trans_bina.json --fixes fixes_bina.json` → `merge_bina.py <pkg> <n>` (scratch `alf365/build_ch.sh N`; the corrections are authored in scratch
+  `alf365/fixes9.py`, `fixes10.py`, `fixes11.py`, which write the kit's `"9:*" / "10:*" / "11:*"` entries). Chapters: **9 «الْمَبْنِيُّ عَلَى الْفَتْحِ»** (5 s /
+  110 t, pp. 103–116), **10 «اسْمُ لَا النَّافِيَةِ لِلْجِنْسِ»** (5 s / 71 t, p. 116), **11 «الْمَبْنِيُّ عَلَى الْكَسْرِ»** (5 s / 69 t, p. 123). The package now
+  holds matn passages 1–23 of 98; **left ≈ 3,686 web words** (from «أَوِ الضَّمّ», chapter 12 in `src_bina.txt`; drafts 12–14 in scratch draft1 unreviewed).
+- **The engine's draft corrected token by token: 159 corrections** (9: 75, 10: 41, 11: 43), each recorded with the engine's key / pos / line, the
+  author's, and the kind → `research/shudhur-engine-corrections-alf365.jsonl` (`tools/authoring/shudhur/corrections_bina.py <draft-pkg> <n> <kinds>`;
+  engine training evidence). Main kinds: quoted forms / verses read as plain nouns (the ḥikāya frame, «لَفْظٌ مَحْكِيٌّ فِي مَحَلِّ جَرٍّ», and what the
+  word is in itself); compounds (أَحَدَ عَشَرَ، صَبَاحَ مَسَاءَ، بَيْنَ بَيْنَ، بَيْتَ بَيْتَ) read as two words; the bāb's built-in-a-seat nouns (حِينَ، دُونَ،
+  بَيْنَكُمْ، مِثْلَ — the sharḥ's own iʿrāb p. 405 / 362); doers misplaced (يَنفَعُ … صِدْقُهُمْ، تَقَطَّعَ بَيْنَكُمْ، يَخْتَصُّ هَذَا); the women's nūn of يَسْتَصْبِينَ
+  read as the five verbs'; elatives read as verbs (أَرْجَحُ، أَكْثَرُ); فَتَحْتَ split into فَ + تَحْتَ; wrong senses (fatḥ = conquest, الصِّبَا = the east
+  wind, الْعَلَمُ = knowledge, الْجَرْمِيُّ = a crime, حَوْل = around); the list's items as mubtadaʾs (they are maʿṭūf on «الْمَاضِي» / the khabar of «أَحَدُهَا»).
+- New kit pieces: `gloss_bina.json` (a plain gloss for a NEW key whose shelf gloss names another story's sense — rajul, kasr; merge applies it to new
+  keys only); new keys fath-vowel, dani-near, hawl-might, al-jarmi (Abū ʿUmar al-Jarmī, the sharḥ names him), asad-tribe, … (lex_bina.json).
+  The builder keys every «لَا» la-nafiya (its FACE_LA path ignores a fix's key) — the lines name the lā of the genus; left as the builder's.
+- **Audit** (`grammar_audit.js`, whole shelf): ch 9 → 6 records, ch 10 → 5 (one the author's: khabarNamed, line corrected), ch 11 → see the triage
+  file; every record judged in `research/story-audit-triage-delta-alf365.json` (E / C with verbatim cites, no «undecided»).
+- Manifest: subtitle / attribution no longer say «part one» — part one + bāb al-bināʾ through the mabnī on kasra (pp. 99–123), the print's own
+  vowels kept where it has them (`content/inventory-accepted.jsonl`: one line per appended chapter).
+- Check «v365-A — Shudhūr chapters 8–11 …» (the chapter-8 check widened): sha1 pins of chapters 1–10, glossary / paradigm pins before each append,
+  counts {8: 3/39, 9: 5/110, 10: 5/71, 11: 5/69}, the bāb's lines per chapter, the corrections record, the page's counts.
+- **For the hoca**: the endings left unwritten — «الْفَتْح» (print kasra), «نَائِبه» (print kasra), «الْكَسْر»; «يَوْمِئِذٍ» printed with kasra (the example's
+  point is the fatḥa reading); «أَسَدٍ» (print «أَسَدِ» without tanwīn); the wāw of «وَهُوَ سَبْعَةٌ» / «وَإِعْرَابُهُ» / «وَلَكَ» called istiʾnāfiyya (chapter 8
+  calls the same wāw ʿāṭifa); «الْمَاضِي» as the khabar of «أَحَدُهَا» (or a badal of «سَبْعَةٌ»); «نَحْوَ» (print fatḥa) as the object of «أَعْنِي»;
+  «مُلَاصِقًا» ʿaṭf bayān after «أَيْ»; «سَبًّا» a ḥāl; «مُطْلَقًا» left as the engine's «مَفْعُولٌ مُطْلَقٌ» (ḥāl is the other reading); the verses checked
+  against the muṣḥaf from memory only (no muṣḥaf file in the tree).

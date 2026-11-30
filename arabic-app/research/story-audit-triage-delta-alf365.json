@@ -1,12 +1,177 @@
 {
  "tag": "alf365",
- "about": "(v365-A) node tools/grammar_audit.js (jumla, sign, dabt, taʿalluq, adab, inna, tartib, the v332 manṣūbāt and the v336-Sh rules) on the built page with Shudhūr chapter 8 (bāb al-bināʾ, 3 sentences, 39 tokens, matn pp. 99–100) appended: NO contradiction on any token of chapter 8 — nothing to judge. Chapters 1–7 are unchanged (their findings belong to earlier deltas).",
+ "about": "(v365-A) node tools/grammar_audit.js (jumla, sign, dabt, taʿalluq, adab, inna, tartib, the v332 manṣūbāt and the v336-Sh rules) on the built page with Shudhūr chapter 8 (bāb al-bināʾ, 3 sentences, 39 tokens, matn pp. 99–100) appended: NO contradiction on any token of chapter 8 — nothing to judge. Chapters 1–7 are unchanged (their findings belong to earlier deltas). — (agent 3) chapter 9 (the mabnī on fatḥa, 5 sentences, 110 tokens, matn pp. 103–116) appended: the audit lists 6 records on it, all judged here E (the engine is wrong by the books; none was the author's). The tokens' «tok» in the audit is 1-based; the keys here are the audit's. — chapter 10 (the noun of «lā» that denies the genus, 5 sentences, 71 tokens, p. 116): 5 records; one was the author's (adab khabarNamed, line corrected, under «corrected»), four judged here (3 E, 1 C). — chapter 11 (the mabnī on kasra, 5 sentences, 69 tokens, p. 123): 1 record, judged E.",
  "measured": {
   "stories": 111,
   "tokens": 91931,
   "audit_records_total": 1371,
   "shudhur_records_chapters_1_7": 5,
-  "chapter8_records": 0
+  "chapter8_records": 0,
+  "audit_records_total_ch9_run": 1377,
+  "chapter9_records": 6,
+  "audit_records_total_ch10_run": 1382,
+  "chapter10_records": 5,
+  "audit_records_total_ch11_run": 1382,
+  "chapter11_records": 1
  },
- "records": []
+ "records": [
+  {
+   "engine": "jumla",
+   "key": "shudhur-al-dhahab:9:s3:16",
+   "pkg": "shudhur-al-dhahab",
+   "ch": "9",
+   "sen": "s3",
+   "word": "وَبَعْضُ",
+   "verdict": "E",
+   "why": "«وَبَعْضُ الْقَوْمِ يَسْقُطُ بَيْنَ بَيْنَ»: «بَعْضُ» is the mubtadaʾ and the clause «يَسْقُطُ …» its khabar — without it the mubtadaʾ has no predicate; «الْقَوْمِ» is a muḍāf ilayh, so a ḥāl / naʿt clause of «الْقَوْمِ» leaves the sentence unfinished. The sharḥ paraphrases the line with «يسقط» as its predicate.",
+   "cite": {
+    "file": "research/sources/sharh-shudhur-al-dhahab-src.txt",
+    "line": 362,
+    "ar": "إِذْ المُرَاد وَبَعض الْقَوْم يسْقط وسطا"
+   }
+  },
+  {
+   "engine": "case",
+   "key": "shudhur-al-dhahab:9:s4:12",
+   "pkg": "shudhur-al-dhahab",
+   "ch": "9",
+   "sen": "s4",
+   "word": "حِينَ",
+   "verdict": "E",
+   "why": "The bāb's own example: «حِينَ» before the built verb «عَاتَبْتُ» is preferably built on fatḥa (the matn: «وَإِعْرَابُهُ مَرْجُوحٌ قَبْلَ الْفِعْلِ الْمَبْنِيِّ»), so it is in the SEAT of jarr after «عَلَى»; the print vowels it «حِينَ». The case engine expects a visible kasra.",
+   "cite": {
+    "file": "research/sources/shudhur-al-dhahab-src.txt",
+    "line": 75,
+    "ar": "وإِعْرابهُ مَرْجُوحٌ قبْلَ الْفِعْلِ الْمبْنِيِّ نَحْوُ * عَلَى حِينَ عَاتَبْتُ الْمَشِيبَ عَلَى الصِّبا *"
+   }
+  },
+  {
+   "engine": "case",
+   "key": "shudhur-al-dhahab:9:s4:18",
+   "pkg": "shudhur-al-dhahab",
+   "ch": "9",
+   "sen": "s4",
+   "word": "حِينَ",
+   "verdict": "E",
+   "why": "As the record before: «حِينَ» before «يَسْتَصْبِينَ» (a present verb built on sukūn for the women's nūn) is built on fatḥa in the seat of jarr — the matn's second example of the same ruling, vowelled so by the print.",
+   "cite": {
+    "file": "research/sources/shudhur-al-dhahab-src.txt",
+    "line": 75,
+    "ar": "عَلَى حِينَ يَسْتَصْبِينَ كُلَّ حَلِيمِ"
+   }
+  },
+  {
+   "engine": "case",
+   "key": "shudhur-al-dhahab:9:s4:28",
+   "pkg": "shudhur-al-dhahab",
+   "ch": "9",
+   "sen": "s4",
+   "word": "يَنفَعُ",
+   "verdict": "E",
+   "why": "No disagreement of case: both say rafʿ. The written form is the muṣḥaf's (Q 5:119), which leaves the nūn hidden before «ف» without a sukūn; the engine writes «يَنْفَعُ». The received letters and vowels are kept verbatim."
+  },
+  {
+   "engine": "case",
+   "key": "shudhur-al-dhahab:9:s5:19",
+   "pkg": "shudhur-al-dhahab",
+   "ch": "9",
+   "sen": "s5",
+   "word": "تَنطِقُونَ",
+   "verdict": "E",
+   "why": "No disagreement of case: both say rafʿ (by keeping the nūn). The written form is the muṣḥaf's (Q 51:23), with no sukūn on the hidden nūn before «ط»; kept verbatim."
+  },
+  {
+   "engine": "mansub",
+   "key": "shudhur-al-dhahab:9:s5:16",
+   "pkg": "shudhur-al-dhahab",
+   "ch": "9",
+   "sen": "s5",
+   "word": "مِّثْلَ",
+   "verdict": "E",
+   "why": "«مِّثْلَ» is the bāb's example of a vague noun annexed to a built word: built on fatḥa in the SEAT of rafʿ as the naʿt of «لَحَقٌّ», so its written fatḥa is no case of its own; the sharḥ: read with rafʿ (iʿrāb, a ṣifa of ḥaqq) or with fatḥa (bināʾ). The engine withdraws the naʿt because it sees a naṣb ending.",
+   "cite": {
+    "file": "research/sources/sharh-shudhur-al-dhahab-src.txt",
+    "line": 405,
+    "ar": "بِرَفْع مثل على الْإِعْرَاب لِأَنَّهُ صفة لحق وَهُوَ مَرْفُوع وبالفتح على الْبناء"
+   }
+  },
+  {
+   "engine": "case",
+   "key": "shudhur-al-dhahab:10:s1:4",
+   "pkg": "shudhur-al-dhahab",
+   "ch": "10",
+   "sen": "s1",
+   "word": "نَائِبه",
+   "verdict": "C",
+   "why": "Both readings make «نَائِبه» joined to «الْفَتْح» (itself joined to the bāb's fāʿil «السُّكُونُ»), which asks for rafʿ, as the engine writes; the print vowels it with a kasra, so by the house rule its ending is left unwritten and listed for the hoca — the line asserts the role, not a sign.",
+   "cite": {
+    "file": "research/sources/shudhur-al-dhahab-src.txt",
+    "line": 81,
+    "ar": "أو الفتح أوْ نائبهِ"
+   }
+  },
+  {
+   "engine": "case",
+   "key": "shudhur-al-dhahab:10:s1:21",
+   "pkg": "shudhur-al-dhahab",
+   "ch": "10",
+   "sen": "s1",
+   "word": "قَائِمَاتِ",
+   "verdict": "E",
+   "why": "«لَا قَائِمَاتِ»: the noun of the genus-denying «lā», a sound feminine plural, is built on the kasra standing for the fatḥa, WITHOUT tanwīn (the print's own vowels; the matn goes on: «وَفَتْحُ نَحْوِ قَائِمَاتِ أَرْجَحُ مِنْ كَسْرِهِ»). The engine adds a tanwīn as for a declined noun.",
+   "cite": {
+    "file": "research/sources/shudhur-al-dhahab-src.txt",
+    "line": 81,
+    "ar": "وَ«لَا قَائِمَاتِ»، وَفَتْحُ نحو «قَائِمَاتِ» أَرْجَحُ مِنْ كَسْرِهِ"
+   }
+  },
+  {
+   "engine": "case",
+   "key": "shudhur-al-dhahab:10:s3:8",
+   "pkg": "shudhur-al-dhahab",
+   "ch": "10",
+   "sen": "s3",
+   "word": "رَجُلَ",
+   "verdict": "E",
+   "why": "«لَا رَجُلَ ظَرِيفٌ»: «رَجُلَ» is the noun of «lā», built on fatḥa (the print's own vowel); the engine reads it as the annexed noun of «نَحْوِ» before it and asks for a kasra — the quoted phrase is annexed as a whole.",
+   "cite": {
+    "file": "research/sources/shudhur-al-dhahab-src.txt",
+    "line": 82,
+    "ar": "مِنْ نَحْوِ «لَا رَجُلَ ظَرِيفٌ»"
+   }
+  },
+  {
+   "engine": "case",
+   "key": "shudhur-al-dhahab:10:s4:8",
+   "pkg": "shudhur-al-dhahab",
+   "ch": "10",
+   "sen": "s4",
+   "word": "قُوَّةَ",
+   "verdict": "E",
+   "why": "«لَا حَوْلَ وَلَا قُوَّةَ»: the second noun is the noun of the second «lā», built on fatḥa — the first of the ways the matn names («إن فتحت الأول»); the print vowels it so. The engine reads a noun joined in naṣb with tanwīn (the second way, «وَلَا قُوَّةً», is not what is written).",
+   "cite": {
+    "file": "research/sources/shudhur-al-dhahab-src.txt",
+    "line": 82,
+    "ar": "«لَا حَوْلَ وَ لَا قُوَّةَ» إن فَتَحْتَ الأَوَّل"
+   }
+  },
+  {
+   "engine": "taalluq",
+   "key": "shudhur-al-dhahab:11:s4:9",
+   "pkg": "shudhur-al-dhahab",
+   "ch": "11",
+   "sen": "s4",
+   "word": "وَكَذَلِكَ",
+   "verdict": "E",
+   "why": "«وَكَذَلِكَ «أَمْسِ» عِنْدَهُمْ»: a new nominal clause — «أَمْسِ» (the quoted word) is its mubtadaʾ, put last, and «كَذَلِكَ» its khabar, put first (the jarr phrase attaches to the omitted khabar); without it the mubtadaʾ «أَمْسِ» has no predicate. The engine attaches «كَذَلِكَ» to «لِمُؤَنَّثٍ» of the previous clause, across the comma and the wāw."
+  }
+ ],
+ "corrected": [
+  {
+   "engine": "adab",
+   "key": "shudhur-al-dhahab:10:s3:13",
+   "word": "النَّصْبُ",
+   "why": "the mubtadaʾ line now names its fronted khabar «لَكَ» (khabarNamed); «الثَّانِي» (10:s4:1) and «أَمْسِ» (11:s4:9) were given the same courtesy before the audit could ask"
+  }
+ ]
 }
