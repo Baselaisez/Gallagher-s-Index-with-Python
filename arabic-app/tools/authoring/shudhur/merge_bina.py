@@ -10,7 +10,8 @@ TITLES = {8: {"en": "Bināʾ: built on sukūn or what stands in for it", "tr": "
           9: {"en": "Built on fatḥa", "tr": "Fetha üzere mebnî"},
           10: {"en": "The noun of «lā» that denies the genus", "tr": "Cinsi nefyeden «lâ»nın ismi"},
           11: {"en": "Built on kasra", "tr": "Kesre üzere mebnî"},
-          12: {"en": "Built on ḍamma", "tr": "Damme üzere mebnî"}}   # (v366-Sh) chapter 12   # (alf365, agent 3) chapter 9
+          12: {"en": "Built on ḍamma", "tr": "Damme üzere mebnî"},
+          13: {"en": "The single definite vocative (built on ḍamma or what stands in for it)", "tr": "Müfred marife münâdâ (damme veya onun yerine geçen üzere mebnî)"}}   # (v366-Sh) chapter 12   # (alf365, agent 3) chapter 9
 src, ns = sys.argv[1], [int(x) for x in sys.argv[2:]]
 J = lambda p: json.load(open(p, encoding="utf-8"))
 def W(p, d): open(p, "w", encoding="utf-8").write(json.dumps(d, ensure_ascii=False, indent=1) + "\n")
