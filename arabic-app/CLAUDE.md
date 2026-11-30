@@ -18668,3 +18668,62 @@ runs at boot except the ladder's span in each card's string; every other picture
 header may not grow); the shelf cards' 450 ms entrance animation (older than this wave); the skeleton draws neither kāna / inna
 sentences, passives, nor a doer that is an attached pronoun; the Alfiyya guide still opens in full on the first visit (v365-A's rule);
 the deeds-are-by-intentions standalone reader not rebuilt (as since v363). Nothing was looked at on a real phone.
+
+## v367-S — speed IX: the typed sentence answers at once; measured after six stories, Shudhūr 8–11, İbârât / Harfler and v366-D
+
+The owner (2026-11-30): «speed and consumer friendly optimisation is the most crucial». Measured first (scratch `speed365/`: PROGRESS.md,
+`v.js` = x.js's frame with modes walk / type / ten / scroll / story / tj (a file evaluated as one op), `ab.sh` alternated A/B, `abtab.py`,
+`tr.js` (a CDP trace of one op: style / layout / paint), `site362` = v362-S's merged reader, `site0` = this wave's start, `site1` = now).
+4× CPU, 390×844, hosted split copy over http no-store, A/B alternated, load < 1.5. Nothing about a screen's content changed.
+
+**Measured against v362-S** (A = 760294c's reader, B = 7bf9e2a, 3 rounds, median): door local usable 1258 → 1129, at 4 Mbit/s 6089 → 6062;
+story L1 open 159 → 194 (re-measured 3 rounds: 198 / 193 — noise, not a regression); longest package 305 → 279; word sheet 102 → 113, «Neden?»
+25 → 30, sentence sheet 152 → 156; Atölye 173 → 198 (worst 113 → 130); Alfiyya page 101 → 118 (v366-D's map; its JS is 20 ms, its JSON 10 ms —
+the rest is layout); heap after boot 176 → 181 MB (content); core slice 0.501 → 0.508 MB gz, app.js 1.826 → 1.862. New screens: İbârât 49,
+Müteallikāt 57, Harfler **150 (worst 115)**. Unchanged and the largest: the Jumla lab's first reading **6.1 s, one task ~1 s**; a typed 12-word
+sentence **693–725 ms as ONE 300–370-ms task** (its first pixel = its last).
+IBARI365 / SILA365 / JANA365 / ALFCOURSE358 ride in the last body slice, not the core (checked). IRAB_MODEL / BAB_MODEL / FIGURE_MODEL /
+INSAF / ILAL stay in the core (≈114 KB gz): every door that reads them waits for BODY341.ready(), so they could move late (≈ −4 % of the
+bytes before the door at 4 Mbit/s), but Khilaf344.index caches its map on first call — left for a wave that proves each reader.
+
+**What changed** (same strings, same screens; each proved):
+1. **The typed sentence in slices** (`jumlaGen367` + `Jumla367`, before `renderJumlaOut`). The Jumla lab's reading is a generator — the old
+   body verbatim, with a `yield` after the analysis, after the frames / tree / ledger, after DabtEngine's reading and after each word's card.
+   `renderJumlaOut()` drains it in one go (every caller that reads `#jumlaOut` at once — 15 smoke checks — sees what it always saw);
+   typing and the lab's first open call `Jumla367.run()`: ~40-ms slices by message task, the words' skeleton (`.w367` cards: number, letters,
+   «…» under «إعرابه:»; `.warm341` + `aria-busy` until the end) painted at once and then at most every 200 ms, and the finished string handed
+   to `renderJumlaOut({ s367, lang367, h })` (so v365-M's Sila card is appended as before). A new sentence, a new language or a one-shot
+   render cancels a running one (`Jumla367.gen`). `__QISSA_RENDER_SYNC` / `__QISSA_JUMLA367 === false` keep the one-shot path;
+   `__QISSA_JUMLA367_B` sets the slice (the proof uses 0.01 ms: every step its own task).
+2. **The first reading before the score lines.** `irab-cv2` and `tagger-eval` (the models' folds: ≈4.6 s of slices at 4× that shared the
+   thread with the reading) start from `Jumla367.after`, i.e. after the first reading; their «…» shows meanwhile; their step returns «not
+   yet» while a reading is drawn (`Jumla367.idle()`). `Early343` (the dedup walk ≈15 s of slices) stands aside while a lab waits on
+   `Warm341.then` or a reading is drawn. `Warm341.then`'s ticks and Jumla367 yield by `next367` (a MessageChannel), not `setTimeout(0)`
+   (clamped to ≥ 4 ms after five links: ~15 % idle in a sliced first reading).
+3. **The Harfler rows** `.j365h:not([open]) { content-visibility: auto; contain-intrinsic-size: auto 46px }` — the 97 rows off screen are not
+   laid out (their Arabic not shaped) until near: the first layout 86–111 ms → two of ~31 (trace, tr.js).
+**Proofs**: `tools/jumla_equal.js <reader> <out.json>` — 200 corpus sentences (every k-th sentence of every story, 3–16 words; even ones bare,
+odd ones vowelled; even tr, odd en): the one-shot `#jumlaOut` HTML hashed — the wave's start vs now **0 of 200 differ** (`--diff a b`); and
+in the new page each sentence read FIRST by the stepped path (one step per task, 3,821 skeleton paints seen) equals the one-shot string,
+**0 differ**. The Harfler CSS: the same DOM; screenshots top / middle / end, Kâğıt and Gece, identical. Smoke subset (the 18 checks that
+touch the lab, Warm341, Early343, the rail): pass; `v338 — the analysis marks` reads the mark in `jumlaGen367` (the body moved there).
+
+**Before / after** (A = site0, B = site1, alternated, alone; median [min–max]; ab2 / ab3 / ab4):
+| 4× CPU | before | after |
+|---|---|---|
+| typed 12-word sentence: first paint · whole · worst task (1st typed) | 520 · 638 · 302 | **283** · 704 · **114** |
+| … the 2nd typed sentence | 503 · 642 · 233 | **264 · 574 · 82** |
+| Jumla lab first open → reading · worst task | 5,074 · 704 | **4,599 · 351** |
+| Harfler page paint · worst | 149 [129–169] · 123 | **107 [104–110] · 78** |
+| Atölye · İbârât · Müteallikāt · Alfiyya page / unit | 198 · 74 · 56 · 126 / 48 | 188 · 56 · 62 · 123 / 36 (spread) |
+| word sheet · iʿrāb tab · «Neden?» · sentence sheet | 92 · 78 · 34 · 158 | 128 · 80 · 27 · 152 (spread) |
+| heap after boot · after ten stories (MB) | 181 · 145 | 182 · 149 |
+| story L1 open · longest package (847 sent.) · reopen (3 rounds, ab4) | 184 · 289 · 89 | 202 · 296 · 88 (spreads overlap: 163–208 / 174–273) |
+**Check**: «v367 — speed IX» (after v362's speed checks): the first reading before the score lines, the typed skeleton then the whole
+reading equal to the one-shot render, the Harfler rows `content-visibility: auto`; budgets = the check's own two runs × 1.5 (written in it).
+**Still slow, and why**: the typed sentence's whole reading is engine work — DabtEngine.decide runs SIX times on one typed sentence (Shajara,
+vowel(), Murib._decide, Majaz and Tashbih under TaqdirEngine.ghosts, Tartib), not shareable: v362-S proved decide is not idempotent on the
+rows it writes. The first Jumla open is the corpus warm-up (bare index, taggers, ledger, DabtEngine's compile — already sliced). The Atölye's
+and the Alfiyya page's first layout (97–145 ms / ~70 ms at 4×) is text layout: this machine has none of `--ar-font`'s faces, so every
+Arabic run goes through font fallback; a phone with Noto Naskh / Geeza Pro will differ. The long chapter's scroll: a chapter drawn on
+demand is one 50–100-ms task (WIN362 draws whole chapters). Nothing was measured on a real phone.
