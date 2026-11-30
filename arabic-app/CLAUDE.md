@@ -18355,3 +18355,40 @@ God's forgiving … قال ب · قال في · نظر في · نظر إلى …
   the page's strings = the files, the cards in the sheet with the partner lit, Dinle sends the words, typed «تاب الرجل الى ربه» / «تاب الله
   عليه» show تَابَ + إِلَى / عَلَى each naming the other, 390 px, 44 px, examples jump; Sila365 read only by sheet / lab / Jumla).
   **Older checks changed**: v317 (40 → 41 tools, Fahm 5 → 6) and v321 (41 heads; «عِبَارَات» is a rule head).
+## v365-S2 — middle-length stories for Levels 4, 5, 6 (tag `stories365b`)
+
+The owner (2026-11-30): «Add middle-length stories for each level from the links you have given.» «Easy and middle level stories also important.»
+S2's share: ONE received story each for Levels 4, 5, 6, 180–320 tokens in 2–4 chapters, from the adab books. (A restart: the first agent left the ʿIqd
+builder and page cache; kept and continued.)
+
+- **Sources** (house format, built by `tools/authoring/stories365b_src.py <iqd|kamil> <pages>`, `python3 -I`; README entry): `research/sources/al-kamil-al-mubarrad-src.txt`
+  (al-Mubarrad, «الكامل», ed. Abū al-Faḍl Ibrāhīm, Dār al-Fikr al-ʿArabī 1997, Shamela 8505 — pp. 6–9 = vol. 1 pp. 10–13) and `research/sources/al-iqd-al-farid-src.txt`
+  (Ibn ʿAbd Rabbih, «العقد الفريد», Dār al-Kutub al-ʿIlmiyya 1404, Shamela 23789 — S2 read pp. 230–231, 1163; the file name is S1's too: **orchestrator, union the pages**,
+  the builder merges and never drops). The Kāmil e-text is full of typos (عمرو بن الخطاب for عثمان, فم يأته, وغنما …): candidates with a typo inside were left.
+- **Packages** (on the akhbar shelf: `iqd-|kamil-` appended to its LIB_SOURCES test; `srcAkhbarSub` en/tr now name the ʿIqd and the Kāmil) — each `tools/authoring/author_<id>.py`
+  is the source of truth, its passage saved first as `research/sources/<id>-src.txt` by `save_passage()`, letters proved by `letters_guard()` before the write:
+  `iqd-al-arabi-wa-al-amir` (L4, 2 ch, 32 s / 190 t — al-Shaybānī's two Bedouin akhbār, al-Saffāḥ at al-Anbār and al-Ḥajjāj, vol. 4 p. 67) ·
+  `iqd-ismun-mushtaqqun-min-ismik` (L5, 2 ch, 21 s / 197 t — al-Faḍl ibn Yaḥyā and the visitor Fuḍayl, vol. 1 pp. 227–228) ·
+  `kamil-abu-bakr-fi-illatihi` (L6, 3 ch, 21 s / 245 t — ʿAbd al-Raḥmān ibn ʿAwf's visit to the dying Abū Bakr with al-Mubarrad's frame, then five of al-Mubarrad's own
+  explanations in the book's order: نضائد، الأذربي، السعدان، يهيضك، ورم أنفه). 74 sentences, 632 tokens, 63 new keys. No correction anywhere.
+- **The kit** `tools/authoring/stories365b_common.py` (S1's `stories365_common.py` was not in this worktree): the Ṭabaqāt DSL; `finish()` with siblings `iqd-`/`kamil-`;
+  `manifest(book …)`; `save_passage`, `letters_guard`; `PARADIGM_FROM` (radicals swapped in the CELLS only — the old FROM_PARADIGM swaps the bāb/wazn labels too, e.g. ل in
+  «فَعَلَ»); two verb kinds appended in memory to the Ṭabaqāt VK table: `pu` (passive present, «نَائِبُ الْفَاعِلِ») and `uj-ilal` (jazm by the dropped weak letter).
+- **Names keyed apart** (the «All» rule): `abbas-saffah` ≠ `abbas-mubarrad` ≠ the Companion's `abbas-name`; `hajjaj-ibn-yusuf` (not the poet's `hajjaj-alam`); `fadl-ibn-yahya`
+  (not `fadl-alam`, Badīʿ al-Zamān's kunya); `yahya-barmaki`, `khalid-barmaki`, `mansur-rawi-father`, `fudayl-mustamnih`, `shaybani-rawi`; `malik-abd-al-malik` (the divine
+  name in ʿAbd al-Malik, not `malik-king`). Senses keyed apart: `araba-express` (أَعْرَبَ «to make plain», not the grammarians' `araba`), `bari-healed` (not the Creator),
+  `ammiyya-commonness`, `illa-sickness`, `walla-appoint`, `matta-plead`. New words carry honest levels (gharīb 5–6).
+- **Levels measured** (scratch `stories365b/level365.py`, the v358-T index): 3.25 · 4.03 · 4.85. The shelf's declared ranges by the same index (siyar, khasais, mathal,
+  tabaqat, tarikh): L4 3.21–4.24, L5 3.57–7.91, L6 5.03–8.78. L4 and L5 sit inside; **the Kāmil piece measures under every declared L6** — it is declared L6 as dense classical
+  prose (oaths with the nūn of emphasis, ḥikāya, al-Mubarrad's lexicography; no verse, which the index rewards by +1 each) — **for the hoca to confirm**.
+- **For the hoca** (each manifest lists its own): L4 «فَأَظْلَمُ وَأَغْشَمُ» read as elatives (passive reading noted), the caliph identified as al-Saffāḥ, «بِالْمَدِينَةِ» = Medina,
+  صَارَ + adverb; L5 «إِعْظَامًا لِاسْمِكَ أَنْ تُلْحِقَنِي بِكَ» (dropped «عَنْ/مِنْ»), «أَعْرَبَتْ بِهَا», the referent of «إِخْوَانُهُ», يَصْلُحُ, kept-as-printed «لا سمك» and the misplaced
+  shadda of «فسّمتني»; L6 «وَلَمَا لَقِيتُ» (lām + relative), «حُدِّثْنَا» passive, «فَمَا رَأَيْت» (tāʾ UNWRITTEN), «وَلَتَأْلَمُنَّ النَّوْمَ» (taḍmīn), «أَرَاكَ», feminine «فَتُضْرَبَ عُنُقُهُ»,
+  «يُنْضَدُ» Form I; «الْبَحْرُ» kept as the khabar prints it although al-Mubarrad's own gloss two pages on reads «البجر» — NOT corrected, rendered «the sea».
+- **Gate**: validators 0 errors; `tools/grammar_audit.js` first run 24 records on the three — 10 the author's (passive presents said «the doer», two weak jussives «by the
+  sukūn», the إِذًا line named «a present verb») corrected; second run 14, all judged E in `research/story-audit-triage-delta-stories365b.json` (no C, no undecided).
+- **Smoke** «v365-S2 — middle-length stories …» (before «v333 — the received imports»): ids, shelf akhbar, chapters / sentences / tokens / levels 4-5-6, 180–320 and 2–4,
+  every sentence's letters ⊂ the BOOK file's matn and ⊂ its passage, every token's iʿrāb ar/en/tr, the attribution (book, vol./page, Shamela page, no correction, every
+  vowel ours, for the scholar, pending), the subtitle, the README entry and builder. `kamil-*` pinned exactly; `iqd-*` only these two required (S1 may add more).
+- **Older check re-measured**: v333 pinned the akhbar shelf's four ids — it now filters out `iqd-`/`kamil-` (pinned by v365-S2), reason in its comment.
+- Scripts: scratchpad `stories365b/` (`bin/` dump/akh/kh/sec/cnt, `level365.py`, `t358/` lookup tools, `audit365b*.json`, `PROGRESS.md`).
