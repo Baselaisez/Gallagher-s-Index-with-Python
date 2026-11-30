@@ -763,6 +763,9 @@
   .w367 { border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); padding: var(--s3);
     padding-inline-start: calc(var(--s3) + 4px); font-family: var(--ui-font); }
   .w367 .w367l { margin-top: var(--s1); color: var(--ink-soft); }
+  /* (v367-S) the Harfler page's 97 closed rows: those off screen are not laid out (their Arabic shaped) until scrolled near —
+     the page's first layout was 111 ms at 4× CPU. Same rows, same order; a row's size is remembered once seen. */
+  .j365h:not([open]) { content-visibility: auto; contain-intrinsic-size: auto 46px; }
   .vhead { display: flex; align-items: baseline; gap: var(--s2); flex-wrap: wrap; }
   .vhead .vn { font-size: var(--t-xs); color: var(--ink-soft); font-variant-numeric: tabular-nums;
     min-width: 1.2rem; }
