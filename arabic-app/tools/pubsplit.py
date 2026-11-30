@@ -43,7 +43,7 @@ if cur: bodies.append(cur)
 late=""
 if os.environ.get("QISSA_NO_LATE354") != "1":
     # (v365-M) IBARI365 / SILA365 (the set expressions, the verb with its preposition): read only by Ibari365 / Sila365 on first need
-    for nm in ("ALFIYYA_JSON","AMTHAL","ALFCOURSE358","IBARI365","SILA365"):   # (v358-A) ALFCOURSE358: the Alfiyya course (~0.8 MB raw / ~0.2 MB gz), read only by Alfiyya358
+    for nm in ("ALFIYYA_JSON","AMTHAL","ALFCOURSE358","IBARI365","SILA365","JANA365"):   # (v365-N) + JANA365, al-Janā al-dānī's map (read only by Jana365)   # (v358-A) ALFCOURSE358: the Alfiyya course (~0.8 MB raw / ~0.2 MB gz), read only by Alfiyya358
         k=rest.find("\nconst "+nm+" = ")
         if k<0: continue
         e=rest.find("\n",k+1); line=rest[k+1:e if e>=0 else len(rest)]

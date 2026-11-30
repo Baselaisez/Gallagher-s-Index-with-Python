@@ -480,3 +480,13 @@ this file by script and proved a substring of it by the smoke check «v365 — �
 - Packages from it (each `tools/authoring/author_<slug>.py`, proved letter-for-letter and vowel-for-vowel against this file by the «v365-S1» smoke check):
   `suwar-ma-bika-ya-umayr` (ʿUmayr ibn Saʿd, printed pp. 243–244), `suwar-amirukum-faqir` (Saʿīd ibn ʿĀmir, printed pp. 25–26),
   `suwar-bal-uqimu-maak` (Zayd ibn Ḥāritha chooses, printed pp. 213–214).
+
+### v365-N — al-Murādī's «الجنى الداني في حروف المعاني» (`al-jana-al-dani-src.txt`)
+
+- `al-jana-al-dani-src.txt` — al-Ḥasan b. Qāsim al-Murādī, Ibn Umm Qāsim (d. 749 AH), «الجنى الداني في حروف المعاني» (Shamela book 26099),
+  https://shamela.ws/book/26099/1 to /604 — whole (printed pp. 19–622 of the Shamela edition): the muqaddima (five faṣls) and five bābs
+  by the number of letters (الأحادي p. 12, الثنائي p. 167, الثلاثي p. 341, الرباعي p. 490, الخماسي p. 597 — Shamela pages). The owner
+  (2026-11-30): «This is also a nahw feeder and teacher». Built by `tools/authoring/jana_src.py` (a wrapper of `shamela_src.py`; house
+  format `=== p. <shamela page> (<printed page>) [<Shamela's section>] ===`). The e-text is UNVOWELLED (Qurʾān included): every vowel
+  the app shows on its words is ours. The e-text drops some ḥarf headings (the bāʾ, p. 18, sits under «[الهمزة]» in Shamela's table);
+  the map `content/rules/toc_jana.json` (v365-N) places each ḥarf by the book's own first line. Never corrected.
