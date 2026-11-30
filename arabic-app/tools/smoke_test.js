@@ -17520,7 +17520,7 @@ if (!CHROME) {
         out.marks = [...sheetInner.querySelectorAll('.vmark')].map(m => m.dataset.vm + ':' + m.textContent);
         out.never = !STORIES.some(s => s.review !== 'reviewed' && verifyMark(s).k === 'ok');
         out.auto = verifyMark(null).k + ':' + verifyMark({ review: 'auto-generated-unreviewed' }).k;
-        out.jumla = /verifyMarkHtml\(null\)/.test((renderJumlaOut.inner365 || renderJumlaOut).toString());   // (v365 merge, 2026-11-30) v365-M wraps renderJumlaOut (the Sila365 card after the output) and keeps the original on .inner365 — the mark is still the original's
+        out.jumla = /verifyMarkHtml\(null\)/.test((/jumlaGen367/.test(String(renderJumlaOut.inner365 || renderJumlaOut)) ? jumlaGen367 : (renderJumlaOut.inner365 || renderJumlaOut)).toString());   /* (v367-S) the render's body is the generator jumlaGen367, which renderJumlaOut drains */   // (v365 merge, 2026-11-30) v365-M wraps renderJumlaOut (the Sila365 card after the output) and keeps the original on .inner365 — the mark is still the original's
         out.legend = (document.getElementById('legendVerify') || {}).textContent === ui().vmLegend;
         document.getElementById('irabReport').click();
         const f = sheetInner.querySelector('.rev-form');

@@ -759,6 +759,10 @@
   .vrow::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0;
     width: 4px; background: var(--accent); }
   .vrow.guess::before { background: var(--lvl3); }
+  /* (v367-S) a word's card while its line is still being read: the card's frame, its number and letters, «…» */
+  .w367 { border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); padding: var(--s3);
+    padding-inline-start: calc(var(--s3) + 4px); font-family: var(--ui-font); }
+  .w367 .w367l { margin-top: var(--s1); color: var(--ink-soft); }
   .vhead { display: flex; align-items: baseline; gap: var(--s2); flex-wrap: wrap; }
   .vhead .vn { font-size: var(--t-xs); color: var(--ink-soft); font-variant-numeric: tabular-nums;
     min-width: 1.2rem; }
@@ -18769,15 +18773,19 @@ function roughGloss(rows, lang){
   return bits.length > 1 ? bits.join(" — ") : null;
 }
 
-function renderJumlaOut(){
-  const out = document.getElementById("jumlaOut");
-  if (!out) return;
+/* (v367-S) THE TYPED SENTENCE ANSWERS AT ONCE, THEN FILLS IN. renderJumlaOut's work is the generator jumlaGen367 — the same
+   reading in the same order, with a yield after the analysis, after the frames and the tree, and after each word's card. The
+   one-shot renderJumlaOut() drains it in one go (every caller that reads #jumlaOut straight after still does); the lab's own
+   paths (typing, the first open) step it in ~24-ms slices (Jumla367.run): the words' skeleton paints after the analysis, the
+   cards fill one by one, and the finished string is the one the one-shot render writes (tools/jumla_equal.js proves it). */
+function* jumlaGen367(){
   const rows = SentenceAnalyzer.analyze(conjState.jumla);
-  if (!rows.length) { out.innerHTML = `<p class="empty">${ui().jadhrBad}</p>`; return; }
+  if (!rows.length) return null;
   const lang = state.uiLang === "tr" ? "tr" : "en";
   let h = verifyMarkHtml(null);   // (v338) a typed sentence is the engine's reading, and says so
   const st = sentenceType(rows);
   if (st) h += `<p class="conj-known"><span lang="ar">${SENT_TYPE_LBL[st].ar}</span> — ${SENT_TYPE_LBL[st][lang]}</p>`;
+  yield { h, rows, i: -1 };
   // the SHART frame, when one stands: the adat with its doctrine, the shart
   // and jawab pointed at by NUMBER (the cards below are numbered), and the
   // tense-nukta where the surface runs against the adat's asl.
@@ -18874,6 +18882,7 @@ function renderJumlaOut(){
   if (rough) h += `<p class="bab-line">${ui().roughLbl} ${rough}</p>`;
   h += `<div class="hoca">${hocaChain(rows, lang)}</div>`;
   h += shajaraHtml(rows, lang) + qawaidLedgerHtml(rows, lang);
+  yield { h, rows, i: -1 };
   // One CARD per word, not one table row. A table of i'rab needs a sideways
   // scroll on a phone, and an i'rab you have to scroll sideways to read is one
   // you do not read. The rail on the inline-start carries the certainty.
@@ -18888,7 +18897,8 @@ function renderJumlaOut(){
   h += `<ul class="vlist">`;
   /* (v346) the reason chain under each engine line, marked «Otomatik»: the governors from the Zabt reading of the same words (GovView) */
   let gv346 = null; try { const v = DabtEngine.vowel(rows.map(r => r.w).join(" "), "endings"); if (v && v.words.length === rows.length) gv346 = { r: GovView.forDabt(v).r, words: v.words.map(x => x.out || x.w) }; } catch (e) { gv346 = null; }
-  rows.forEach((r, i) => {
+  yield { h, rows, i: 0 };
+  for (let i = 0; i < rows.length; i++) { const r = rows[i];
     const chips = [];
     if (r.root) chips.push(`<span class="vchip ar" lang="ar">${ui().jadhrRoot} ${escapeAttr(r.root)}</span>`);
     if (r.wazn) chips.push(`<span class="vchip ar" lang="ar">${escapeAttr(r.wazn)}</span>`);
@@ -18924,7 +18934,8 @@ function renderJumlaOut(){
       chips.length ? `<div class="vmeta">${chips.join("")}</div>` : ""}${
       r.notes.length ? `<p class="vnote">${r.notes.map(n => n[lang]).join(" · ")}</p>` : ""}${
       tags.length ? `<div class="vtags">${tags.join("")}</div>` : ""}</li>`;
-  });
+    yield { h, rows, i: i + 1 };
+  }
   h += `</ul>`;
   try { h += adabLedgerHtml(rows, lang); } catch (e) {}
   try { h += tartibLedgerHtml(rows, lang); } catch (e) {}
@@ -18932,9 +18943,40 @@ function renderJumlaOut(){
   if (rd) h += `<div class="vread"><span class="vr-lbl">${ui().readLbl}</span>
     <p>${rd.text}</p>${rd.why ? `<p class="vnote">${rd.why}</p>` : ""}</div>`;
   h += `<p class="sarf-note">${ui().jumlaHonest}</p>`;
+  return h;
+}
+function renderJumlaOut(pre){
+  const out = document.getElementById("jumlaOut");
+  if (!out) return;
+  Jumla367.gen++;   /* (v367-S) a stepped render still running for an older sentence stops here */
+  const h = pre && pre.s367 === conjState.jumla && pre.lang367 === state.uiLang ? pre.h : Gen334.drain(null, null, () => jumlaGen367());
+  if (h === null) { out.innerHTML = `<p class="empty">${ui().jadhrBad}</p>`; return; }
   out.innerHTML = h;
   out.querySelectorAll(".qw-note[data-note]").forEach(b => b.addEventListener("click", () => openRef(b.dataset.note)));
 }
+const Jumla367 = {
+  gen: 0, after: null,
+  /* the skeleton of what is still coming: each word's number and letters, «…» where its line will stand */
+  skel(y){ const rest = y.rows.slice(Math.max(0, y.i)).map((r, k) => `<li class="w367" aria-busy="true"><div class="vhead"><span class="vn">${Math.max(0, y.i) + k + 1}</span>
+      <span class="vw" lang="ar" dir="rtl">${escapeAttr(r.w)}</span></div><div class="murib w367l" lang="ar">…</div></li>`).join("");
+    return y.h + (y.i < 0 ? `<ul class="vlist">` : "") + rest + `</ul><p class="ref-intro warm341" aria-busy="true">…</p>`; },
+  done(){ const f = this.after; this.after = null; if (f) try { f(); } catch (e) {} },
+  run(){ const out = document.getElementById("jumlaOut"); if (!out) return;
+    if (window.__QISSA_RENDER_SYNC === true || window.__QISSA_JUMLA367 === false) { renderJumlaOut(); this.done(); return; }
+    const my = ++this.gen, s = conjState.jumla, lang = state.uiLang; let g = null, last = null;
+    const tick = () => { if (my !== this.gen) return; const o = document.getElementById("jumlaOut"); if (!o) { this.busy = 0; return; }
+      if (conjState.jumla !== s || state.uiLang !== lang) { this.run(); return; }
+      const t0 = performance.now(); let r; this.busy = my;
+      try { if (!g) g = jumlaGen367(); do { r = g.next(); if (!r.done) last = r.value; } while (!r.done && performance.now() - t0 < (window.__QISSA_JUMLA367_B || 40)); }
+      catch (e) { this.busy = 0; renderJumlaOut(); this.done(); return; }
+      if (r.done) { this.busy = 0; renderJumlaOut({ s367: s, lang367: lang, h: r.value }); this.done(); return; }
+      /* the skeleton paints at once, then at most every 200 ms (each paint is a layout: painting every slice cost a third more) */
+      const now = performance.now(); if (last && (!painted || now - painted > 200 || window.__QISSA_JUMLA367_B)) { o.innerHTML = this.skel(last); painted = now; }
+      next367(tick); };
+    let painted = 0; tick(); },
+  /* the score lines' slices stand aside while a reading is being drawn (they were sharing the thread with it) */
+  busy: 0, idle(){ return !this.busy || this.busy !== this.gen; },
+};
 // The kernel panel. It lays out whatever the engines could settle, each row
 // wearing HOW it is known, and then — deliberately last and deliberately
 // visible — what none of them could decide.
@@ -19863,18 +19905,22 @@ function renderLabBody0(){
       </div>
       <div id="jumlaOut"></div>`;
     const inp = document.getElementById("jumlaIn");
-    inp.addEventListener("input", debounced(() => { conjState.jumla = inp.value; Warm341.then("jumlaOut", renderJumlaOut, 5); }));   /* (v341-S) the engines' first-use work in slices first */
-    if (window.__QISSA_RENDER_SYNC === true) renderJumlaOut(); else Warm341.then("jumlaOut", renderJumlaOut, 5);   /* (v343-S) W0–4: the analyzer and DabtEngine's first reading, now five tasks */   /* (wave 130) the sheet paints first; the analysis fills in a frame later */
+    inp.addEventListener("input", debounced(() => { conjState.jumla = inp.value; Warm341.then("jumlaOut", () => Jumla367.run(), 5); }));   /* (v341-S) the engines' first-use work in slices first; (v367-S) then the reading itself in slices, its skeleton first */
+    /* (v367-S) the two score lines (the models' folds, ≈4.6 s of slices at 4×) wait for the first reading: they shared the thread
+       with it, and the user's answer came after 6 s; now it comes first and the lines fill after (their «…» shows meanwhile) */
+    Jumla367.after = () => {
     // Grading the two distilled taggers costs about two seconds of arithmetic,
     // which is two seconds too many to spend before the panel paints. Paint
     // first, measure after, fill the line in when the number exists.
-    Relax.laterUntil334("irab-cv2", b => { if (!Warm341.step(b, 0)) return false; if (!IrabModel._cv) { const p = IrabModel._cvP341 || (IrabModel._cvP341 = IrabModel.cvPlan()); if (!IrabModel.cvStep341(p, b)) return false; IrabModel.cvFinish(p); IrabModel._cvP341 = null; } return IrabModel.accuracyStep341(b); },
+    Relax.laterUntil334("irab-cv2", b => { if (!Jumla367.idle()) return false; if (!Warm341.step(b, 0)) return false; if (!IrabModel._cv) { const p = IrabModel._cvP341 || (IrabModel._cvP341 = IrabModel.cvPlan()); if (!IrabModel.cvStep341(p, b)) return false; IrabModel.cvFinish(p); IrabModel._cvP341 = null; } return IrabModel.accuracyStep341(b); },
       () => { const cv = IrabModel._cv, acc = IrabModel.accuracy(); return { top1: cv.top1, top2: cv.top2, n: cv.n, folds: cv.folds, r: acc.top1 }; },   /* (wave 113) one fold per task; (v341-S) a fold in ~24-ms slices, accuracy() a sentence a step */
       v => { const el = document.getElementById("jumlaScore"); if (!el) return; el.textContent = v ? ui().mlScore.replace("{n}", v.n).replace("{k}", v.folds).replace("{a}", Math.round(v.top1 * 100)).replace("{b}", Math.round(v.top2 * 100)).replace("{r}", Math.round(v.r * 100)) : "…"; }, { persist: true, budget: 24 });   /* (wave 32p; v334-S 40 ms slices; v341-S 24) */
-    Relax.laterUntil334("tagger-eval", b => Warm341.step(b, 0) && SarfTagger.evalStep334(b) && IsmTagger.evalStep334(b), () => { const v = SarfTagger.evalUnseen(), i = IsmTagger.evalUnseen(); return { v: { top1: v.top1, top2: v.top2, examples: v.examples, roots: v.roots }, i: { top1: i.top1, top2: i.top2, examples: i.examples, roots: i.roots, shapes: i.shapes } }; },
+    Relax.laterUntil334("tagger-eval", b => Jumla367.idle() && Warm341.step(b, 0) && SarfTagger.evalStep334(b) && IsmTagger.evalStep334(b), () => { const v = SarfTagger.evalUnseen(), i = IsmTagger.evalUnseen(); return { v: { top1: v.top1, top2: v.top2, examples: v.examples, roots: v.roots }, i: { top1: i.top1, top2: i.top2, examples: i.examples, roots: i.roots, shapes: i.shapes } }; },
       r => { const line = document.getElementById("mlTagLine"); if (!line || !r) return; const pc = x => Math.round(x * 100); const v = r.v, i = r.i;
         line.textContent = ui().tagScore.replace("{v}", pc(v.top1)).replace("{v2}", pc(v.top2)).replace("{vn}", v.examples).replace("{vr}", v.roots)
           .replace("{i}", pc(i.top1)).replace("{i2}", pc(i.top2)).replace("{in}", i.examples).replace("{ir}", i.roots).replace("{is}", i.shapes); }, { persist: true, delay: 120 });
+    };
+    if (window.__QISSA_RENDER_SYNC === true) { renderJumlaOut(); Jumla367.done(); } else Warm341.then("jumlaOut", () => Jumla367.run(), 5);   /* (v343-S) W0–4: the analyzer and DabtEngine's first reading, now five tasks */   /* (wave 130) the sheet paints first; the analysis fills in a frame later */
     return;
   }
   if (conjState.lab === "kernel") {
@@ -49844,6 +49890,11 @@ const SUPPLY_STEP334 = {
    sheet is open, and the Atölye is one. Now the lab paints «…» and drives the same steps in slices of ~24 ms until they are done,
    then runs the analysis it would have run. Every step builds exactly what the one-shot builder builds (each is the builder
    walked a slice at a time); the analysis reads them as before. The harness's sync flag keeps the one-shot path. */
+/* (v367-S) the next slice of a stepped job as a message task, not setTimeout(0): a chain of timers is clamped to ≥ 4 ms a link
+   after the fifth, an idle gap after every 24-ms slice (≈15 % of a first analysis at 4× CPU). Input and frames still come between. */
+const next367 = (() => { let ch = null; const q = [];
+  return fn => { if (!ch) { try { ch = new MessageChannel(); ch.port1.onmessage = () => { const f = q.shift(); if (f) f(); }; } catch (e) { ch = false; } }
+    if (!ch) { setTimeout(fn, 0); return; } q.push(fn); ch.port2.postMessage(0); }; })();
 const Warm341 = {
   done: false, q: new Map(), _t: null,
   step(b, wN){ if (this.done) return true; const B = b || 24, NW = wN === undefined ? 1e9 : wN, t0 = performance.now(), left = () => Math.max(1, B - (performance.now() - t0));
@@ -49876,11 +49927,11 @@ const Warm341 = {
   then(outId, render, wN, need){ if (this.done || window.__QISSA_RENDER_SYNC === true) { render(); return; }
     const out = document.getElementById(outId); if (out && !out.children.length) out.innerHTML = `<p class="ref-intro warm341" aria-busy="true">…</p>`;
     this.q.set(outId, { render, need }); if (!need) this.wN = Math.max(this.wN || 0, wN || 0); if (this._t) return;
-    const tick = () => { for (const [id, e] of [...this.q]) if (e.need) { let met = true; try { met = this.stepFor343(24, e.need); } catch (x) {} if (!met) { this._t = setTimeout(tick, 0); return; } this.q.delete(id); try { e.render(); } catch (x) {} }   /* (v343-S) */
+    const tick = () => { for (const [id, e] of [...this.q]) if (e.need) { let met = true; try { met = this.stepFor343(24, e.need); } catch (x) {} if (!met) { this._t = 1; next367(tick); return; } this.q.delete(id); try { e.render(); } catch (x) {} }   /* (v343-S) */
       if (!this.q.size) { this._t = null; return; }
-      let ok = true; try { ok = this.step(24, this.wN); } catch (e) { ok = true; } if (!ok) { this._t = setTimeout(tick, 0); return; } this._t = null;
+      let ok = true; try { ok = this.step(24, this.wN); } catch (e) { ok = true; } if (!ok) { this._t = 1; next367(tick); return; } this._t = null;
       const q = [...this.q.values()]; this.q.clear(); q.forEach(e => { try { e.render(); } catch (x) {} }); };
-    this._t = setTimeout(tick, 0); },
+    this._t = 1; next367(tick); },
 };
 window.Warm341 = Warm341;
 const Gen334 = {
@@ -52691,6 +52742,9 @@ const Early343 = {
   run(d){ const s = this.steps[this.i]; if (!s) return;
     if (window.__QISSA_QUIET_OFF === true) { this._on = false; return; }
     if (document.visibilityState === "hidden" || (s.body && !BODY341.ready()) || performance.now() - Quiet.last < (s.idle || 300)) { this.kick(300); return; }
+    /* (v367-S) a lab that waits on the warm-up drives it itself (Warm341.then), and a typed reading is being drawn (Jumla367):
+       the shelf's own steps (the dedup walk, ≈15 s of slices at 4×) stand aside instead of taking every other slice from them */
+    try { if (Warm341.q.size || !Jumla367.idle()) { this.kick(300); return; } } catch (e) {}
     const t0 = performance.now(); let done = true; try { done = !!s.fn(16); } catch (e) { done = true; }
     const ms = performance.now() - t0; if (ms > 50 && this.slow.length < 40) this.slow.push([this.i, Math.round(ms)]);
     if (done) this.i++; this.kick(); },
