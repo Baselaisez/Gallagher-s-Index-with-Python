@@ -16631,15 +16631,15 @@ if (!CHROME) {
     }
   });
 
-  await check('v317 — the Atölye index (handoff 6): the rail and the index are drawn from one tool table; four groups hold all 40 tools (13 · 17 · 5 · 5; v339 added «الخلاف» to Naḥw, v351-I «إِظْهَار», v358-A «الألفية»); the search folds case, circumflexes, apostrophes, ı/i and harakāt — «ilal» finds İʿlāl, «جذر» and «kok» the Root Finder; a miss says so; a tile opens its tool and lands in «recently used»', async () => {
+  await check('v317 — the Atölye index (handoff 6): the rail and the index are drawn from one tool table; four groups hold all 41 tools (13 · 18 · 5 · 5; v339 added «الخلاف» to Naḥw, v351-I «إِظْهَار», v358-A «الألفية», v365-N «حُرُوفُ الْمَعَانِي»); the search folds case, circumflexes, apostrophes, ı/i and harakāt — «ilal» finds İʿlāl, «جذر» and «kok» the Root Finder; a miss says so; a tile opens its tool and lands in «recently used»', async () => {
     const J = JSON.stringify;
     const keep = await page.evaluate(() => { const k = conjState.lab; try { localStorage.removeItem('qissa-lab-recent'); } catch (e) {} conjState.lab = 'home'; conjState.labQ = ''; openConjugator(); return k; });
     await page.waitForSelector('.sheet.show .lab-home', { timeout: 10000 });
     const r0 = await page.evaluate(() => ({ groups: [...document.querySelectorAll('.lab-group')].map(s => [s.dataset.group, s.querySelectorAll('.lab-tile').length]),
       rail: [...document.querySelectorAll('.labrail [data-lab]')].map(b => b.dataset.lab).filter(x => x !== 'home'), table: LAB_TOOLS.map(t => t.id),
       named: LAB_TOOLS.filter(t => !L.en[t.key] || !L.tr[t.key]).map(t => t.id) }));
-    if (J(r0.groups) !== J([['sarf', 13], ['nahw', 17], ['balagha', 5], ['fahm', 5]])) throw new Error('the groups: ' + J(r0.groups));   /* (v358-A) the Alfiyya course joins Naḥw beside the Iẓhār course */
-    if (J(r0.rail) !== J(r0.table) || r0.table.length !== 40 || new Set(r0.table).size !== 40) throw new Error('the rail and the table disagree: ' + J([r0.rail.length, r0.table.length]));
+    if (J(r0.groups) !== J([['sarf', 13], ['nahw', 18], ['balagha', 5], ['fahm', 5]])) throw new Error('the groups: ' + J(r0.groups));   /* (v365-N) al-Janā al-dānī's particles page joins Naḥw: 17 → 18 */   /* (v358-A) the Alfiyya course joins Naḥw beside the Iẓhār course */
+    if (J(r0.rail) !== J(r0.table) || r0.table.length !== 41 || new Set(r0.table).size !== 41)   /* (v365-N) 40 → 41 */ throw new Error('the rail and the table disagree: ' + J([r0.rail.length, r0.table.length]));
     if (r0.named.length) throw new Error('tools without a name in both languages: ' + J(r0.named));
     const find = async q => { await page.fill('#labSearch', q); await page.waitForTimeout(260); return page.$$eval('#labHits .lab-tile', t => t.map(x => x.dataset.tool)); };
     const hits = { ilal: await find('ilal'), ILAL: await find("İ'LÂL"), jadhr: await find('جذر'), kok: await find('kok'), none: await find('qqqq') };
@@ -16762,7 +16762,7 @@ if (!CHROME) {
     if (Object.keys(low).length) throw new Error('text under its contrast floor: ' + J(low));
   });
 
-  await check('v321 — one frame for every Atölye tool (handoff 9, 11): all 40 tools open with the same head — the Arabic tile, the name, the science and the engine kind, statistical for the two learned tools only, «from the book» for the v339 khilaf table and the v351-I Iẓhār course; İʿlāl names the rule of its last step and the Marāḥ bāb of the root\'s class, Zabt the app\'s own note for the chosen word, and both offer «continue» chips that open their tool or game', async () => {
+  await check('v321 — one frame for every Atölye tool (handoff 9, 11): all 41 tools (v365-N: 40 → 41) open with the same head — the Arabic tile, the name, the science and the engine kind, statistical for the two learned tools only, «from the book» for the v339 khilaf table and the v351-I Iẓhār course; İʿlāl names the rule of its last step and the Marāḥ bāb of the root\'s class, Zabt the app\'s own note for the chosen word, and both offer «continue» chips that open their tool or game', async () => {
     const J = JSON.stringify;
     const r = await page.evaluate(async () => { const heads = {}; const keep = conjState.lab;
       for (const t of LAB_TOOLS) { conjState.lab = t.id; openConjugator(); await new Promise(res => setTimeout(res, 20)); const h = document.querySelector('#labBody > .tool-head'); heads[t.id] = h ? (h.querySelector('.th-eng.stat') ? 'stat' : h.querySelector('.th-eng.src') ? 'src' : h.querySelector('.th-eng.rule') ? 'rule' : '?') : 'missing'; }
@@ -16773,8 +16773,8 @@ if (!CHROME) {
       conjState.lab = 'dabt'; conjState.dabt = 'جاء أبرهة من اليمن بجيش كبير'; conjState.dabtPick = 1; openConjugator(); await new Promise(res => setTimeout(res, 50));
       const db = [(document.querySelector('.tool-ref [data-note]') || {}).dataset || {}].map(d => d.note)[0] || null;
       conjState.dabt = ''; conjState.dabtPick = -1; conjState.ilalShape = keepShape; conjState.lab = keep; closeSheet(); return { heads, il, il2, db }; });
-    const bad = Object.entries(r.heads).filter(([k, v]) => v !== (k === 'model' || k === 'learn' ? 'stat' : k === 'khilaf' || k === 'izhar' || k === 'alfiyya' ? 'src' : 'rule'));   /* (v351-I) the Iẓhār course is read from the book; (v358-A) the Alfiyya course too */
-    if (Object.keys(r.heads).length !== 40 || bad.length) throw new Error('the heads: ' + J(bad));
+    const bad = Object.entries(r.heads).filter(([k, v]) => v !== (k === 'model' || k === 'learn' ? 'stat' : k === 'khilaf' || k === 'izhar' || k === 'alfiyya' || k === 'jana' ? 'src' : 'rule'));   /* (v351-I) the Iẓhār course is read from the book; (v358-A) the Alfiyya course too */
+    if (Object.keys(r.heads).length !== 41 || bad.length) throw new Error('the heads: ' + J(bad));   /* (v365-N) + «jana», a book's table: «src» */
     if (!/bāb 5|5\. bâb/.test(r.il[0]) || J(r.il[1]) !== J(['sarf', 'jadhr']) || !/bāb 4|4\. bâb/.test(r.il2)) throw new Error('İʿlāl reference: ' + J([r.il, r.il2]));
     if (!r.db) throw new Error('Zabt has no note for أَبْرَهَةُ');
   });
@@ -21459,6 +21459,67 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     });
     if (r.bad.length) throw new Error(r.bad.slice(0, 8).join(' | '));
     console.log('      A ' + r.n.A + ', B ' + r.n.B + ', C ' + r.n.C + ', D ' + r.n.D + ' held (records + the counter-examples)');
+  });
+  await check('v365-N — al-Janā al-dānī: the source (604 Shamela pages) and the map of its 97 ḥarfs by the five bābs (14 · 31 · 31 · 19 · 2), every head / division / enumeration line verbatim in the source; the ledger coverage_jana.json (counts its rows\', pinned: 357 rows, applied ≥ 34, offered ≥ 10, ⚠ ≤ 16), every probe example the book\'s and every applied / offered probe re-proved here; the 13 Jana365 rules on the book\'s examples (each cite verbatim) and their controls; the card «الجنى الداني» on story tokens of «إِنَّ», «لَا», «مَا» (the authored line pointing at the sense) and in a typed sentence; the Atölye page searchable with «Dinle»; the data a lazy string', async () => {
+    const fsx = require('fs'), R = p => path.join(__dirname, '..', p), J = p => JSON.parse(fsx.readFileSync(R(p), 'utf8'));
+    const src = fsx.readFileSync(R('research/sources/al-jana-al-dani-src.txt'), 'utf8'), bad = [];
+    if ((src.match(/^=== p\. \d+ /mg) || []).length !== 604) throw new Error('the source pages');
+    const toc = J('content/rules/toc_jana.json');
+    if (toc.harfs.length !== 97 || JSON.stringify(toc.counts.by_chapter) !== JSON.stringify({ 1: 14, 2: 31, 3: 31, 4: 19, 5: 2 })) throw new Error('the map: ' + JSON.stringify(toc.counts));
+    for (const h of toc.harfs) { for (const s of [h.head, ...h.divisions.map(x => x.line), ...h.enumerations.map(r => r.intro)].filter(Boolean)) if (!src.includes(s)) bad.push(h.id + ' ' + s.slice(0, 30));
+      for (const r of h.enumerations) for (const x of r.items) { if (!src.includes(x.line)) bad.push(h.id + '.' + x.n); if (+x.printed !== x.page + 18) bad.push(h.id + ' printed'); } }
+    if (bad.length) throw new Error('not verbatim: ' + bad.slice(0, 5).join(' | '));
+    const led = J('content/rules/coverage_jana.json'), E = led.entries, C = {};
+    for (const e of E) { const k = e.warn ? 'open ⚠' : e.status; C[k] = (C[k] || 0) + 1; if (!src.includes(e.ar)) bad.push(e.id + ' ar'); if (e.probe && !src.includes(e.probe.s)) bad.push(e.id + ' s'); }
+    if (bad.length) throw new Error('ledger: ' + bad.join(' | '));
+    for (const k of Object.keys(led.counts)) if (led.counts[k] !== C[k]) throw new Error('the counts are the rows\': ' + JSON.stringify({ C, stored: led.counts }));
+    // measured 2026-11-30 (v365-N): 357 rows — applied 34, offered 10, open ⚠ 16, unprobed 297 (60 hand probes; 13 of the 44 moved by Jana365)
+    if (E.length !== 357 || (C.applied || 0) < 34 || (C.offered || 0) < 10 || (C['open ⚠'] || 0) > 16) throw new Error('the pins: ' + JSON.stringify(C));
+    const fsrc = fsx.readFileSync(R('tools/ledger/jana_probe.js'), 'utf8'), fn = fsrc.slice(fsrc.indexOf('(probes)'));
+    const ps = E.filter(e => /^(applied|offered)$/.test(e.status)).map(e => ({ s: e.probe.sv, w: e.probe.w, re: e.probe.re, id: e.id }));
+    const res = await page.evaluate(([f, q]) => (0, eval)('(' + f + ')')(q), [fn, ps]);
+    const fail = res.map((r, k) => new RegExp(ps[k].re).test(r.line) ? null : ps[k].id + ' → ' + r.line.slice(0, 70)).filter(Boolean);
+    if (fail.length) throw new Error(fail.length + ' applied / offered rows no longer prove: ' + fail.slice(0, 4).join(' | '));
+    const g = J('content/rules/jana_glosses.json'); if (g.review !== 'pending') throw new Error('glosses not pending');
+    if (!/"JANA365"/.test(fsx.readFileSync(R('tools/pubsplit.py'), 'utf8'))) throw new Error('JANA365 does not ride in the last body slice');
+    // the rules: cites verbatim; the book's examples and controls
+    const r = await page.evaluate(() => { const H = s => Jana365.F(s); const L = (s, w) => { const rows = SentenceAnalyzer.analyze(s); const i = rows.findIndex(x => H(x.w) === H(w)); return i < 0 ? 'NO ' + w : H((Murib.line(rows, i) || {}).ar); };
+      return { lazy: typeof JANA365 === 'string', cites: Jana365.RULES.map(x => x.cite), wrapped: /Jana365\.refine/.test(String(Murib.term)),
+        wala: L('مَا يَسْتَوِي زَيْدٌ وَلَا عَمْرٌو', 'وَلَا'), walaNo: L('لَا رَجُلَ فِي الدَّارِ وَلَا امْرَأَةَ', 'وَلَا'), min: L('مَا يَأْتِيهِمْ مِنْ ذِكْرٍ مِنْ رَبِّهِمْ مُحْدَثٍ', 'مِنْ'),
+        minNo: L('خَرَجْتُ مِنْ دَارٍ', 'مِنْ'), ala: L('أَلَا إِنَّ أَوْلِيَاءَ اللَّهِ لَا خَوْفٌ عَلَيْهِمْ', 'أَلَا'), ama: L('أَمَا وَاللَّهِ لَقَدْ كَانَ كَذَا وَكَذَا', 'أَمَا'),
+        bal: L('قَامَ زَيْدٌ بَلْ عَمْرٌو', 'بَلْ'), thumma: L('قَامَ زَيْدٌ ثُمَّ عَمْرٌو', 'ثُمَّ'), aw: L('خُذْ دِينَارًا أَوْ ثَوْبًا', 'أَوْ'), awNo: L('قَامَ زَيْدٌ أَوْ عَمْرٌو', 'أَوْ'),
+        ay: L('أَيْ زَيْدُ', 'أَيْ'), bila: L('جِئْتُ بِلَا زَادٍ', 'بِلَا'), lawla: L('لَوْلَا زَيْدٌ لَأَكْرَمْتُكَ', 'لَوْلَا'), min2: L('مِنَ الْمَسْجِدِ الْحَرَامِ إِلَى الْمَسْجِدِ الْأَقْصَى', 'مِنَ'),
+        ila: L('مِنَ الْمَسْجِدِ الْحَرَامِ إِلَى الْمَسْجِدِ الْأَقْصَى', 'إِلَى'), qad: L('قَدْ يَخْرُجُ زَيْدٌ', 'قَدْ'), qadM: L('قَدْ أَفْلَحَ الْمُؤْمِنُونَ', 'قَدْ') }; });
+    for (const c of r.cites) if (!src.includes(c)) bad.push('cite ' + c.slice(0, 30));
+    const want = { wala: /زائده لتوكيد النفي/, min: /زائد لتوكيد النفي ان كان مجروره فاعلا او/, ala: /حرف استفتاح وتنبيه/, ama: /حرف استفتاح/, bal: /حرف عطف واضراب/, thumma: /الترتيب بمهله/,
+      aw: /للتخيير او الاباحه/, ay: /حرف نداء/, bila: /زائده من جهه اللفظ/, lawla: /امتناع لوجوب/, min2: /لابتداء الغايه/, ila: /لانتهاء الغايه/, qad: /تحقيق او تقليل او توقع/ };
+    for (const [k, re] of Object.entries(want)) if (!re.test(r[k])) bad.push(k + ': ' + r[k].slice(0, 60));
+    if (/زائد/.test(r.walaNo) || /زائد/.test(r.minNo) || /تخيير/.test(r.awNo) || /توقع/.test(r.qadM)) bad.push('a control fired: ' + JSON.stringify([r.walaNo, r.minNo, r.awNo, r.qadM]));
+    if (!r.lazy || !r.wrapped || r.cites.length !== 13 || bad.length) throw new Error('rules: ' + bad.slice(0, 5).join(' | '));
+    // the card: three story tokens, a typed sentence, the page
+    const c = await page.evaluate(async () => { const H = s => Jana365.F(s), out = {};
+      const want = { 'إِنَّ': [/^إِنَّ$/, /توكيد/], 'لَا': [/^لَا$/, /للجنس/], 'مَا': [/^مَا$/, /مصدري/] };
+      for (const st of STORIES) { if (Object.keys(out).length === 3) break; let chs; try { chs = st.chapters; } catch (e) { continue; } if (!Array.isArray(chs)) continue;
+        for (const ch of chs) for (const s of (ch.sentences || [])) for (const t of (s.tokens || [])) { const f = String((t.s || {}).full || '').normalize('NFC');
+          for (const [k, [re, ln]] of Object.entries(want)) if (!out[k] && t.pos === 'part' && re.test(f) && t.irab && ln.test(H(t.irab.ar))) {
+            CUR = st; GLOSSARY = st.glossary; MORPH = st.morph; wordCtx = null; openWord(t, null, 'irab'); await new Promise(res => setTimeout(res, 30));
+            const card = document.querySelector('.sheet .jana365'); out[k] = { story: st.id, j: card && card.dataset.j, hit: [...document.querySelectorAll('.sheet .jana365 .j365-hit .j365-ar')].map(x => x.textContent),
+              say: [...document.querySelectorAll('.sheet .jana365 [data-j365-say]')].map(b => b.dataset.j365Say), on: document.querySelectorAll('.sheet .jana365 li.on').length,
+              wide: card ? card.scrollWidth > card.clientWidth + 1 : true }; } } }
+      closeSheet();
+      const d = document.createElement('div'); d.id = 'jumlaOut'; document.body.appendChild(d); conjState.jumla = 'لَا رَجُلَ فِي الدَّارِ'; renderJumlaOut(); await new Promise(res => setTimeout(res, 30));
+      const tc = d.querySelector('.jana365'); out.typed = { j: tc && tc.dataset.j, from: tc && (tc.querySelector('.j365-hit') || {}).dataset ? tc.querySelector('.j365-hit').dataset.from : null }; d.remove(); conjState.jumla = '';
+      Jana365.open('J34'); await new Promise(res => setTimeout(res, 60));
+      const sec = document.querySelectorAll('#j365list .j365-ch').length, open = document.querySelector('#j365list details[data-j="J34"]');
+      out.page = { lab: conjState.lab, sec, open: !!(open && open.open), lines: open ? [...open.querySelectorAll('.j365-ar')].map(x => x.textContent) : [], say: open ? open.querySelectorAll('[data-j365-say]').length : 0,
+        tile: !!LAB_TOOLS.find(t => t.id === 'jana' && t.group === 'nahw') };
+      Jana365.q = 'istisna'; Jana365.list(); out.page.hits = [...document.querySelectorAll('#j365list details')].map(x => x.dataset.j); Jana365.q = ''; closeSheet(); return out; });
+    for (const k of ['إِنَّ', 'لَا', 'مَا']) { const x = c[k]; if (!x || !x.j || !x.hit.length || !x.on || x.wide || x.say.some(s => !src.includes(s))) bad.push(k + ' ' + JSON.stringify(x || null).slice(0, 160)); }
+    if (c['إِنَّ'] && c['إِنَّ'].j !== 'J51') bad.push('inna is ' + c['إِنَّ'].j); if (c['لَا'] && c['لَا'].j !== 'J34') bad.push('la is ' + c['لَا'].j); if (c['مَا'] && c['مَا'].j !== 'J39') bad.push('ma is ' + c['مَا'].j);
+    if (c.typed.j !== 'J34' || c.typed.from !== 'auto') bad.push('typed ' + JSON.stringify(c.typed));
+    if (c.page.lab !== 'jana' || c.page.sec !== 5 || !c.page.open || c.page.lines.some(s => !src.includes(s)) || c.page.say < 5 || !c.page.tile || !c.page.hits.includes('J79')) bad.push('page ' + JSON.stringify(c.page).slice(0, 200));
+    if (bad.length) throw new Error('card / page: ' + bad.join(' | '));
+    console.log('      map ' + toc.harfs.length + ' ḥarfs / ' + toc.counts.sense_items + ' senses; ledger ' + E.length + ' ' + JSON.stringify(led.counts) + '; cards on ' + ['إِنَّ', 'لَا', 'مَا'].map(k => c[k].story).join(', '));
   });
   await check('v333 — the received imports the hoca asked for by name: al-Tanūkhī\'s ḥikāya and three entries of al-Dhahabī\'s Siyar stand on the «Reports and lives» shelf, the Muʿallaqāt of Imruʾ al-Qays (81 verses), Zuhayr (62) and ʿAntara (75) and Labīd (88, both v335) and Ṭarafa (103, v336) and ʿAmr ibn Kulthūm (103) and al-Ḥārith ibn Ḥilliza (82, both v337) on the «Poetry» shelf — the seven complete — whole, in verse dress, none of them called ORIGINAL, all awaiting the hoca', async () => {
     const r = await page.evaluate(() => { const of = id => STORIES.find(s => s.id === id);

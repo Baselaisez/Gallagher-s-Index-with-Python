@@ -332,6 +332,27 @@ def load_ilal():
     return {"books": books, "reasons": rs, "noteTopics": nt}
 
 
+
+def load_jana():
+    """(v365-N) al-Janā al-dānī's map (content/rules/toc_jana.json, tools/ledger/jana_toc.py) with our sense glosses (content/rules/
+    jana_glosses.json, review pending) as ONE compact JSON string: tools/pubsplit.py moves it into the LAST body slice; the reader parses it
+    when a particle's «الجنى الداني» card or the particles' page first needs it (Jana365.data)."""
+    import re as _re
+    p, g = ROOT / "content/rules/toc_jana.json", ROOT / "content/rules/jana_glosses.json"
+    if not p.exists():
+        return None
+    t = json.loads(p.read_text(encoding="utf-8")); G = json.loads(g.read_text(encoding="utf-8"))["glosses"] if g.exists() else {}
+    def stem(l):
+        l = _re.sub(r"^(أن (تكون|يكون|تقع|يقع)) ", "", l); return _re.split(r"[،.]| نحو| كقول| كقوله", l)[0].strip()
+    def it(x):
+        gl = G.get(stem(x["label"])) or ["", "", ""]
+        return [x.get("n", 0), x["label"], x["line"], x["page"], gl[0], gl[1], gl[2] if len(gl) > 2 else ""]
+    hs = [{"id": e["id"], "t": e["title"], "f": e["form"], "fv": e["form_v"], "ch": e["chapter"], "p": e["pages"], "pr": e["printed"],
+           "h": e["head"], "d": [it(x) for x in e["divisions"]],
+           "e": [{"i": r["intro"], "k": "s" if r["kind"] == "senses" else "o", "it": [it(x) for x in r["items"]]} for r in e["enumerations"]]}
+          for e in t["harfs"]]
+    return json.dumps({"v": 1, "ch": [c["ar"] for c in t["chapters"]], "src": t["source"], "harfs": hs}, ensure_ascii=False, separators=(",", ":"))
+
 def load_alfcourse():
     """(v358-A) content/rules/alfiyya_course.json (tools/alfiyya_course.py) — the Alfiyya as a course, cut to what Alfiyya358 reads, as ONE JSON
     string: tools/pubsplit.py moves it into the LAST body slice (like ALFIYYA_JSON), the reader parses it on the course's first open."""
@@ -478,6 +499,8 @@ def main():
         # (v358-A) the Alfiyya course — one lazy string (the last body slice on the hosted copy), parsed on the course's first open
         js("ALFCOURSE358", load_alfcourse()),
         js("AMTHAL", load_amthal()),
+        # (v365-N) al-Janā al-dānī — the particles' map and our glosses, one lazy string (the last body slice on the hosted copy)
+        js("JANA365", load_jana()),
 
         # (v352-U) the kinds of ʿilla (al-Iqtirāḥ) and the khilaf lab's «İki yöntem» cards
         js("USUL", load_usul()),

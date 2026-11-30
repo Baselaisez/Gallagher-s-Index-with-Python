@@ -449,3 +449,12 @@ Shamela holds no second edition of the book (author 830 lists only 9986) and no 
   copyright.» The package `content/samples/al-sira-al-nabawiyya-nadwi` reads ONLY al-Nadwī's matn: the hashiya, the editor's lineage tree
   (Shamela pp. 146–148, «من إضافات المحقق») and the editor's square-bracketed headings («بين المعقوفتين», his preface p. 2–3) are never authored.
   The e-text carries only the shadda; it is kept, every other vowel is the package's. Re-run the builder when the cache is complete.
+### v365-N — al-Murādī's «الجنى الداني في حروف المعاني» (`al-jana-al-dani-src.txt`)
+
+- `al-jana-al-dani-src.txt` — al-Ḥasan b. Qāsim al-Murādī, Ibn Umm Qāsim (d. 749 AH), «الجنى الداني في حروف المعاني» (Shamela book 26099),
+  https://shamela.ws/book/26099/1 to /604 — whole (printed pp. 19–622 of the Shamela edition): the muqaddima (five faṣls) and five bābs
+  by the number of letters (الأحادي p. 12, الثنائي p. 167, الثلاثي p. 341, الرباعي p. 490, الخماسي p. 597 — Shamela pages). The owner
+  (2026-11-30): «This is also a nahw feeder and teacher». Built by `tools/authoring/jana_src.py` (a wrapper of `shamela_src.py`; house
+  format `=== p. <shamela page> (<printed page>) [<Shamela's section>] ===`). The e-text is UNVOWELLED (Qurʾān included): every vowel
+  the app shows on its words is ours. The e-text drops some ḥarf headings (the bāʾ, p. 18, sits under «[الهمزة]» in Shamela's table);
+  the map `content/rules/toc_jana.json` (v365-N) places each ḥarf by the book's own first line. Never corrected.

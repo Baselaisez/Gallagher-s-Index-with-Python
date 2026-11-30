@@ -18287,3 +18287,40 @@ Neither takes phonemes (both read the vowelled letters; Chatterbox needs NFKD or
   coqui-tts 0.28 (MPL-2.0) `--no-deps`; every checkpoint `torch.load(weights_only=True)`. Models deleted after their tests.
 - Not verified: Open.Bible audio licence (the dataset card says nothing; open.bible not tried), whether CC BY-SA would reach
   the generated audio, Resemble's training data, nothing judged by ear.
+
+## v365-N — al-Janā al-dānī as a feeder and a teacher (tag `jana365`)
+
+The owner (2026-11-30), giving al-Murādī's «الجنى الداني في حروف المعاني» (Shamela 26099): «This is also a nahw feeder and teacher».
+- **Source + map.** `tools/authoring/jana_src.py` (a wrapper of `shamela_src.py`; `qatr` argument ready for Shamela 6970, NOT run) →
+  `research/sources/al-jana-al-dani-src.txt` (604 Shamela pages = printed pp. 19–622; printed = Shamela + 18 throughout; unvowelled; README
+  entry). `tools/ledger/jana_common.py` (heading lines «[X]» / bare titles from Shamela's table; the bāʾ's dropped heading placed by its first
+  line, p. 18) + `jana_toc.py` → `content/rules/toc_jana.json`: **97 ḥarfs** by the five bābs (أحادي 14 · ثنائي 31 · ثلاثي 31 · رباعي 19 ·
+  خماسي 2 — the shadda counts: إنْ J18 / إنّ J51, أنْ J19 / أنّ J52, لكنْ J90 / لكنّ J96, ألا J48 / ألّا J78, أمَا J50 / أمّا J80), each with pages,
+  its first line, the book's prose divisions («فأما لا النافية …», 47) and every «الأول: … والثاني: …» run (92; kind «senses» when its opening
+  sentence speaks of معان / أقسام / مواضع …: **310 sense items**, else «other»: conditions, opinions). Every line verbatim (asserted in the builder
+  and the smoke). `form_v` vowels are ours (review pending). Sense glosses en/tr: `content/rules/jana_glosses.json` (176 label stems, ours,
+  pending; a stem with no gloss shows the book's line alone).
+- **Feeder.** `tools/ledger/jana_ledger.py` → `content/rules/coverage_jana.json` (357 rows: the 310 senses + the first line of ḥarfs with no
+  list / asked by a probe). 60 hand probes `tools/ledger/jana_probes.json` (the book's example as printed, proved; our vowels `sv`, never
+  shown) through `jana_probe.js` / `jana_prove.js`. **applied 34 · offered 10 · open ⚠ 16 · unprobed 297** (before Jana365: 31 of the 60
+  hit). ⚠ left: the bāʾ's senses on its host noun (الإلصاق، التعدية، الاستعانة، المقابلة, the extra bāʾ of بحسبك / ليس … بقائم), the kāf of
+  likeness, the lām in إنّ's delayed ism, أو's شك / تقسيم after a statement, أن المفسرة «أشرت إليه أن لا تفعل» (the engine says مصدرية ونصب before a
+  majzūm verb), عن المجاوزة, في الظرفية, من التبعيض, أنّك (no line for أنّ + pronoun), the hamza of التسوية.
+- **Rules (class `Jana365`, block «v365-N BEGIN/END» at the end of the code script; `Murib.term` WRAPPED there, never edited; each rule only
+  APPENDS the sense to the engine's line — no word removed — so older ledgers' regexes still match; 136 applied probes of older ledgers that
+  touch these particles re-proved: 0 regress).** 13 rules, cite = the book's line: ayNida (أَيْ at the head + a noun), walaZaida (وَلَا + noun
+  after مَا/لَمْ/لَنْ/لَيْسَ/غَيْرِ, no لَا before), minZaida OFFERED (مِنْ + tanwīn noun after a negation / هَلْ), alaIstiftah (أَلَا before إِنَّ /
+  يَا), amaIstiftah (أَمَا وَاللَّهِ), balMufrad (بَلْ + one closing noun: عطف وإضراب), thummaMuhla (الترتيب بمهلة), awTalab OFFERED (أَوْ after an
+  amr: التخيير أو الإباحة), bilaZaida (بِلَا: زائدة من جهة اللفظ فقط), lawlaImtina (لَوْلَا + noun), minIbtida / ilaIntiha (مِنْ … إِلَى), qadTawaqqu
+  OFFERED (قَدْ + muḍāriʿ: «أو توقّع»).
+- **Teacher.** The word sheet's iʿrāb tab (story token, pos part / prep / conj) and the Jumla lab's particle rows carry the card «الجنى
+  الداني» (`Jana365.tokHtml` / `typedHtml`): the ḥarf's first line, the line of the sense the AUTHORED iʿrāb line names (typed: the engine's,
+  marked automatic) highlighted with page and «Dinle», the senses listed with our gloss, «All the particles». The Atölye tool «jana»
+  (`حُرُوفُ الْمَعَانِي`, Naḥw, beside الألفية; «from the book»): searchable by letters, label or gloss, each ḥarf filled on first open.
+  Data: `JANA365` — ONE JSON string (110 KB raw / 26 KB gzip) from `load_jana()` in `build_prototype.py`, parsed on the first card / page;
+  `tools/pubsplit.py` moves it into the LAST body slice on the hosted copy (nothing new at the door).
+- **Checks.** «v365-N — al-Janā al-dānī …» before v333. Pins moved: v317 Atölye 40 → 41 tools, Naḥw 17 → 18; v321 41 heads, «jana» = src.
+- **For the hoca.** The 60 test vowellings; the glosses; whether «أو تقليل» belongs on قَدْ before a māḍī (the engine's old line; the book
+  lists التقليل with the muḍāriʿ); minZaida's reading «زائد … إن كان مجروره فاعلا أو مفعولا به أو مبتدأ» (our wording of the Basran rule).
+- **Left.** Sharḥ Qaṭr al-Nadā (Shamela 6970) source + map not done; the 297 unprobed senses (mostly verse / meaning); the «other» runs
+  sometimes mix opinions with senses (رُبَّ J63); the e-text's dropped «والثاني» after quotes (لولا's ḥaḍḍ) is not in the map.
