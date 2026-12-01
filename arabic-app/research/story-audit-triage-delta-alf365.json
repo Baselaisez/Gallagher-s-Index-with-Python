@@ -1,6 +1,6 @@
 {
  "tag": "alf365",
- "about": "(v365-A) node tools/grammar_audit.js (jumla, sign, dabt, taʿalluq, adab, inna, tartib, the v332 manṣūbāt and the v336-Sh rules) on the built page with Shudhūr chapter 8 (bāb al-bināʾ, 3 sentences, 39 tokens, matn pp. 99–100) appended: NO contradiction on any token of chapter 8 — nothing to judge. Chapters 1–7 are unchanged (their findings belong to earlier deltas). — (agent 3) chapter 9 (the mabnī on fatḥa, 5 sentences, 110 tokens, matn pp. 103–116) appended: the audit lists 6 records on it, all judged here E (the engine is wrong by the books; none was the author's). The tokens' «tok» in the audit is 1-based; the keys here are the audit's. — chapter 10 (the noun of «lā» that denies the genus, 5 sentences, 71 tokens, p. 116): 5 records; one was the author's (adab khabarNamed, line corrected, under «corrected»), four judged here (3 E, 1 C). — chapter 11 (the mabnī on kasra, 5 sentences, 69 tokens, p. 123): 1 record, judged E. (v366-Sh) Chapter 12 (the mabnī on ḍamma, 4 s / 56 t): 3 records, all judged E. Chapter 13 (the single definite vocative, 1 s / 17 t): 2 records (1 E, 1 C as 10:s1:4). Chapter 14 (no one fixed ending, 4 s / 69 t): NO record — nothing to judge.",
+ "about": "(v365-A) node tools/grammar_audit.js (jumla, sign, dabt, taʿalluq, adab, inna, tartib, the v332 manṣūbāt and the v336-Sh rules) on the built page with Shudhūr chapter 8 (bāb al-bināʾ, 3 sentences, 39 tokens, matn pp. 99–100) appended: NO contradiction on any token of chapter 8 — nothing to judge. Chapters 1–7 are unchanged (their findings belong to earlier deltas). — (agent 3) chapter 9 (the mabnī on fatḥa, 5 sentences, 110 tokens, matn pp. 103–116) appended: the audit lists 6 records on it, all judged here E (the engine is wrong by the books; none was the author's). The tokens' «tok» in the audit is 1-based; the keys here are the audit's. — chapter 10 (the noun of «lā» that denies the genus, 5 sentences, 71 tokens, p. 116): 5 records; one was the author's (adab khabarNamed, line corrected, under «corrected»), four judged here (3 E, 1 C). — chapter 11 (the mabnī on kasra, 5 sentences, 69 tokens, p. 123): 1 record, judged E. (v366-Sh) Chapter 12 (the mabnī on ḍamma, 4 s / 56 t): 3 records, all judged E. Chapter 13 (the single definite vocative, 1 s / 17 t): 2 records (1 E, 1 C as 10:s1:4). Chapter 14 (no one fixed ending, 4 s / 69 t): NO record — nothing to judge. (v366-Sh, agent 5) Chapter 15 (the indefinite noun, 1 s / 7 t): NO record. Chapter 16 (the pronoun, 4 s / 78 t): 3 records (the Baqara 124 doer / object pair, «أَنَّ» after «الْأَصَحُّ»), all judged E.",
  "measured": {
   "stories": 111,
   "tokens": 91931,
@@ -18,7 +18,11 @@
   "audit_records_total_ch13_run": 1420,
   "chapter13_records": 2,
   "audit_records_total_ch14_run": 1420,
-  "chapter14_records": 0
+  "chapter14_records": 0,
+  "audit_records_total_ch15_run": 1420,
+  "chapter15_records": 0,
+  "audit_records_total_ch16_run": 1423,
+  "chapter16_records": 3
  },
  "records": [
   {
@@ -224,6 +228,41 @@
     "file": "research/sources/shudhur-al-dhahab-src.txt",
     "line": 92,
     "ar": "أَوِ الضَّمِّ أو نَائِبِهِ"
+   }
+  },
+  {
+   "engine": "case",
+   "key": "shudhur-al-dhahab:16:s2:14",
+   "pkg": "shudhur-al-dhahab",
+   "ch": "16",
+   "sen": "s2",
+   "word": "إِبْرَٰهِۧمَ",
+   "verdict": "E",
+   "why": "«وَإِذِ ابْتَلَى إِبْرَاهِيمَ رَبُّهُ» (al-Baqara 124): the muṣḥaf (and the received file, page 168–169) gives «إِبْرَٰهِـۧمَ» its fatḥa and «رَبُّهُۥ» its ḍamma — Ibrāhīm is the object put first and «رَبُّهُ» the doer; the sharḥ's point: the pronoun of «رَبُّهُ» returns to a word before it in wording, not in rank (web p. 155: «تقدم فِي اللَّفْظ دون التَّقْدِير»). The engine read the first noun after the verb as its doer."
+  },
+  {
+   "engine": "case",
+   "key": "shudhur-al-dhahab:16:s2:15",
+   "pkg": "shudhur-al-dhahab",
+   "ch": "16",
+   "sen": "s2",
+   "word": "رَبُّهُۥ",
+   "verdict": "E",
+   "why": "The same verse: «رَبُّهُۥ» is the doer, written with ḍamma in the muṣḥaf and the received file; the engine, having made «إِبْرَاهِيمَ» the doer, took «رَبُّهُ» for the object."
+  },
+  {
+   "engine": "inna",
+   "key": "shudhur-al-dhahab:16:s4:«أَنَّ»",
+   "pkg": "shudhur-al-dhahab",
+   "ch": "16",
+   "sen": "s4",
+   "word": "أَنَّ",
+   "verdict": "E",
+   "why": "«وَالْأَصَحُّ أَنَّ هَذَا ضَرُورَةٌ»: «أَنَّ» does not open the sentence — it stands where the khabar of «الْأَصَحُّ» (a noun of meaning) stands, and there it takes the fatḥa: the sharḥ's fifth seat of the fatḥa, «أَن تقع فِي مَوضِع خبر عَن اسْم معنى نَحْو اعتقادي أَنَّك فَاضل». The engine took the wāw for the start of a sentence (seat of ibtidāʾ).",
+   "cite": {
+    "file": "research/sources/sharh-shudhur-al-dhahab-src.txt",
+    "line": 1146,
+    "ar": "الْخَامِسَة أَن تقع فِي مَوضِع خبر عَن اسْم معنى نَحْو اعتقادي أَنَّك فَاضل"
    }
   }
  ],

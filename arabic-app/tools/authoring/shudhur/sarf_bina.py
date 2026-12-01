@@ -26,6 +26,9 @@ V["inqasa"] = derived_hollow(B7 + " — أَجْوَفُ", W7, "َ", "اِنْق
 # (v366-Sh) chapter 12: ضَمَّ in «فِيمَنْ ضَمَّ» = to give the ḍamma — a new key (the shelf's damma-verb is «to gather in»); the same verb, so the
 #           generator's own table of ضَمَّ يَضُمُّ (SAMTI["damma-verb"], sense-free) under the new key
 V["damma-vowel"] = g.SAMTI["damma-verb"]
+# (v366-Sh, agent 5) chapter 16: أَوْجَسَ in «فَأَوْجَسَ فِي نَفْسِهِ خِيفَةً مُوسَى» — Form IV, mithāl wāwī (يُوجِسُ، إِيجَاسٌ: the wāw after a kasra turns yāʾ)
+V["awjasa"] = derived(B4 + " — مِثَالٌ وَاوِيٌّ", W4, "ُ", "أَوْجَس", "وجِس", "أَوْجِس", "إِيجَاس", "مُوجِس", "مُوجَس", "أُوجِسَ", "يُوجَسُ",
+                     "أَوْجَسَ فِي نَفْسِهِ خِيفَةً يُوجِسُ إِيجَاسًا: أَضْمَرَهَا وَأَحَسَّ بِهَا — مِنَ الْإِفْعَالِ، مِثَالٌ وَاوِيٌّ: تَسْكُنُ وَاوُهُ بَعْدَ ضَمَّةٍ فِي الْمُضَارِعِ، وَتُقْلَبُ يَاءً فِي الْمَصْدَرِ بَعْدَ كَسْرَةٍ.")
 P = pathlib.Path("content/samples/shudhur-al-dhahab/morphology.json")
 m = json.loads(P.read_text(encoding="utf-8")); add = list(V)   # the seven keys are this script's own (none existed before it); re-running rewrites them in place
 for k in add: m["verbs"][k] = g.nfc(V[k])

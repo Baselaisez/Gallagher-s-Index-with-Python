@@ -13,7 +13,8 @@ TITLES = {8: {"en": "Bināʾ: built on sukūn or what stands in for it", "tr": "
           12: {"en": "Built on ḍamma", "tr": "Damme üzere mebnî"},
           13: {"en": "The single definite vocative (built on ḍamma or what stands in for it)", "tr": "Müfred marife münâdâ (damme veya onun yerine geçen üzere mebnî)"},
           14: {"en": "No one ending holds: the particles and the nouns not fully declinable", "tr": "Belli bir sonun sabit olmadığı: harfler ve mütemekkin olmayan isimler"},
-          15: {"en": "The indefinite noun", "tr": "Nekre"}}   # (v366-Sh, agent 5) chapters 15+ from src_bina.txt ## 15+ (engine pass: scratch eng2.json)   # (v366-Sh) chapter 12   # (alf365, agent 3) chapter 9
+          15: {"en": "The indefinite noun", "tr": "Nekre"},
+          16: {"en": "The definite noun: the pronoun", "tr": "Marife: zamir"}}   # (v366-Sh, agent 5) chapters 15+ from src_bina.txt ## 15+ (engine pass: scratch eng2.json)   # (v366-Sh) chapter 12   # (alf365, agent 3) chapter 9
 src, ns = sys.argv[1], [int(x) for x in sys.argv[2:]]
 J = lambda p: json.load(open(p, encoding="utf-8"))
 def W(p, d): open(p, "w", encoding="utf-8").write(json.dumps(d, ensure_ascii=False, indent=1) + "\n")
@@ -34,7 +35,10 @@ for n in ns:
         for s_ in C["sentences"]:
             for i_, t_ in enumerate(s_["tokens"]):
                 w_ = f"{n}:{s_['id']}:{i_}"
-                if w_ in SF: assert "".join(x["form"] for x in SF[w_]) == t_["surface"]["full"], w_; t_["segments"] = SF[w_]
+                if w_ in SF and isinstance(SF[w_], dict):   # (v366-Sh, agent 5) {"pos"?: …, "segments"?: […]} — the builder keeps the engine's part of speech on a re-keyed word
+                    if "pos" in SF[w_]: t_["pos"] = SF[w_]["pos"]
+                    if "segments" in SF[w_]: assert "".join(x["form"] for x in SF[w_]["segments"]) == t_["surface"]["full"], w_; t_["segments"] = SF[w_]["segments"]
+                elif w_ in SF: assert "".join(x["form"] for x in SF[w_]) == t_["surface"]["full"], w_; t_["segments"] = SF[w_]
         W(f"{PKG}/chapters/{n}.json", C)
 W(f"{PKG}/manifest.json", man)
 g, bg = J(f"{PKG}/glossary.json"), J(f"{src}/glossary.json")
