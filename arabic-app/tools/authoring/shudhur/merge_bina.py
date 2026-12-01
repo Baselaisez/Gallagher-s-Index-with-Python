@@ -16,7 +16,8 @@ TITLES = {8: {"en": "Bināʾ: built on sukūn or what stands in for it", "tr": "
           15: {"en": "The indefinite noun", "tr": "Nekre"},
           16: {"en": "The definite noun: the pronoun", "tr": "Marife: zamir"},
           17: {"en": "The proper name", "tr": "Alem"},
-          18: {"en": "The demonstrative", "tr": "İşaret ismi"}}   # (v366-Sh, agent 5) chapters 15+ from src_bina.txt ## 15+ (engine pass: scratch eng2.json)   # (v366-Sh) chapter 12   # (alf365, agent 3) chapter 9
+          18: {"en": "The demonstrative", "tr": "İşaret ismi"},
+          19: {"en": "The relative", "tr": "Mevsûl"}}   # (v366-Sh, agent 5) chapters 15+ from src_bina.txt ## 15+ (engine pass: scratch eng2.json)   # (v366-Sh) chapter 12   # (alf365, agent 3) chapter 9
 src, ns = sys.argv[1], [int(x) for x in sys.argv[2:]]
 J = lambda p: json.load(open(p, encoding="utf-8"))
 def W(p, d): open(p, "w", encoding="utf-8").write(json.dumps(d, ensure_ascii=False, indent=1) + "\n")
@@ -39,6 +40,7 @@ for n in ns:
                 w_ = f"{n}:{s_['id']}:{i_}"
                 if w_ in SF and isinstance(SF[w_], dict):   # (v366-Sh, agent 5) {"pos"?: …, "segments"?: […]} — the builder keeps the engine's part of speech on a re-keyed word
                     if "pos" in SF[w_]: t_["pos"] = SF[w_]["pos"]
+                    if "lex" in SF[w_]: t_["lex"] = SF[w_]["lex"]   # a key the builder's quoted-word path would not take (19:s2:23 «مَنْ» the interrogative)
                     if "segments" in SF[w_]: assert "".join(x["form"] for x in SF[w_]["segments"]) == t_["surface"]["full"], w_; t_["segments"] = SF[w_]["segments"]
                 elif w_ in SF: assert "".join(x["form"] for x in SF[w_]) == t_["surface"]["full"], w_; t_["segments"] = SF[w_]
         W(f"{PKG}/chapters/{n}.json", C)
@@ -47,7 +49,13 @@ g, bg = J(f"{PKG}/glossary.json"), J(f"{src}/glossary.json")
 used = {t.get("lex") for n in ns for s in J(f"{PKG}/chapters/{n}.json")["sentences"] for t in s["tokens"]}
 add = [k for k in bg["entries"] if k not in g["entries"] and k in used]
 GL = J(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gloss_bina.json")) if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gloss_bina.json")) else {}
-for k in add: g["entries"][k] = dict(bg["entries"][k], **GL.get(k, {}))   # (alf365, agent 3) a NEW entry whose shelf gloss names another story's sense («man; (here) sons») takes the kit's plain gloss
+for k in add: g["entries"][k] = dict(bg["entries"][k], **GL.get(k, {}))
+# (v366-Sh, agent 5) a key set by segfix_bina's "lex" and absent from the built glossary: the shelf's entry (the first package that owns it, as the builder does)
+import glob as _glob
+for k in sorted(x for x in used if x and x not in g["entries"]):
+    for f_ in sorted(_glob.glob(os.path.join(ROOT, "content/samples/*/glossary.json"))):
+        e_ = J(f_)["entries"].get(k)
+        if e_: g["entries"][k] = dict(e_, **GL.get(k, {})); add.append(k); break   # (alf365, agent 3) a NEW entry whose shelf gloss names another story's sense («man; (here) sons») takes the kit's plain gloss
 W(f"{PKG}/glossary.json", g)
 m, bm = J(f"{PKG}/morphology.json"), J(f"{src}/morphology.json")
 addv = [k for k in bm["verbs"] if k not in m["verbs"] and k in used]

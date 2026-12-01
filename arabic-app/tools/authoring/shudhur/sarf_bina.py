@@ -29,6 +29,9 @@ V["damma-vowel"] = g.SAMTI["damma-verb"]
 # (v366-Sh, agent 5) chapter 16: أَوْجَسَ in «فَأَوْجَسَ فِي نَفْسِهِ خِيفَةً مُوسَى» — Form IV, mithāl wāwī (يُوجِسُ، إِيجَاسٌ: the wāw after a kasra turns yāʾ)
 V["awjasa"] = derived(B4 + " — مِثَالٌ وَاوِيٌّ", W4, "ُ", "أَوْجَس", "وجِس", "أَوْجِس", "إِيجَاس", "مُوجِس", "مُوجَس", "أُوجِسَ", "يُوجَسُ",
                      "أَوْجَسَ فِي نَفْسِهِ خِيفَةً يُوجِسُ إِيجَاسًا: أَضْمَرَهَا وَأَحَسَّ بِهَا — مِنَ الْإِفْعَالِ، مِثَالٌ وَاوِيٌّ: تَسْكُنُ وَاوُهُ بَعْدَ ضَمَّةٍ فِي الْمُضَارِعِ، وَتُقْلَبُ يَاءً فِي الْمَصْدَرِ بَعْدَ كَسْرَةٍ.")
+# (v366-Sh, agent 5) chapter 19: «مَا افْتَقَرَ إِلَى الْوَصْلِ» — a new key for the sense «to need» (the shelf's iftaqara is «to become poor»); the same verb,
+#           so al-Kāfiya's own table of اِفْتَقَرَ يَفْتَقِرُ under the new key
+V["iftaqara-need"] = json.loads(pathlib.Path("content/samples/al-kafiya/morphology.json").read_text(encoding="utf-8"))["verbs"]["iftaqara"]
 P = pathlib.Path("content/samples/shudhur-al-dhahab/morphology.json")
 m = json.loads(P.read_text(encoding="utf-8")); add = list(V)   # the seven keys are this script's own (none existed before it); re-running rewrites them in place
 for k in add: m["verbs"][k] = g.nfc(V[k])
