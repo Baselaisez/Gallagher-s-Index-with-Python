@@ -1,5 +1,5 @@
 {
- "accepted_lines": 4,
+ "accepted_lines": 12,
  "catechism": {
   "alaka": {
    "ids": ["alaka-q1", "alaka-q10", "alaka-q11", "alaka-q12", "alaka-q13", "alaka-q14", "alaka-q15", "alaka-q16", "alaka-q17", "alaka-q18", "alaka-q19", "alaka-q2", "alaka-q20", "alaka-q21", "alaka-q22", "alaka-q23", "alaka-q24", "alaka-q25", "alaka-q26", "alaka-q27", "alaka-q28", "alaka-q29", "alaka-q3", "alaka-q30", "alaka-q31", "alaka-q32", "alaka-q33", "alaka-q34", "alaka-q35", "alaka-q36", "alaka-q37", "alaka-q38", "alaka-q39", "alaka-q4", "alaka-q40", "alaka-q41", "alaka-q42", "alaka-q43", "alaka-q44", "alaka-q45", "alaka-q46", "alaka-q47", "alaka-q48", "alaka-q49", "alaka-q5", "alaka-q50", "alaka-q51", "alaka-q52", "alaka-q53", "alaka-q54", "alaka-q55", "alaka-q56", "alaka-q57", "alaka-q58", "alaka-q59", "alaka-q6", "alaka-q60", "alaka-q61", "alaka-q62", "alaka-q63", "alaka-q64", "alaka-q65", "alaka-q66", "alaka-q67", "alaka-q68", "alaka-q69", "alaka-q7", "alaka-q70", "alaka-q8", "alaka-q9"],
@@ -1757,7 +1757,7 @@
  "hosted": {
   "missing": [],
   "slices": {
-   "app.js": 6393326,
+   "app.js": 6397929,
    "data/b1-e150f24207.js": 1747850,
    "data/b10-7a79824cee.js": 2322600,
    "data/b11-d71a0b48f4.js": 4711133,
@@ -1772,8 +1772,8 @@
    "data/b2-8d8b770b6f.js": 4620218,
    "data/b20-c813030f6a.js": 2793131,
    "data/b21-bc1446e6cb.js": 4407899,
-   "data/b22-349e23d431.js": 2309949,
-   "data/b23-37ac804e51.js": 1992443,
+   "data/b22-92a4f07d58.js": 2404645,
+   "data/b23-314726f93c.js": 2205669,
    "data/b24-06b31fbd2a.js": 5748077,
    "data/b25-8c259557c1.js": 200156,
    "data/b26-511c481349.js": 2554967,
@@ -1785,9 +1785,9 @@
    "data/b7-167d6ae88a.js": 2284319,
    "data/b8-4760fd91ce.js": 632214,
    "data/b9-e471329ff8.js": 4739169,
-   "data/d1-380b05c6eb.js": 1664478,
+   "data/d1-36368e0989.js": 1667024,
    "data/g1-50728a5a6c.js": 3619914,
-   "reader.html": 397002
+   "reader.html": 398340
   },
   "stories": 117
  },
@@ -5882,14 +5882,14 @@
    "tokens": 174
   },
   "shudhur-al-dhahab": {
-   "chapters": 11,
-   "gloss": "7078df6604421a20",
-   "irab": "40b4ccbff183a77c",
+   "chapters": 19,
+   "gloss": "6f95acafe84dc3ad",
+   "irab": "b6453f606680d1c9",
    "level": 4,
-   "sentences": 43,
+   "sentences": 63,
    "shelf": "mutun",
-   "text": "6acc8192bb591e49",
-   "tokens": 626
+   "text": "3965db643c26642f",
+   "tokens": 993
   },
   "sibawayh-fi-al-basra": {
    "chapters": 5,
@@ -6174,10 +6174,10 @@
  },
  "totals": {
   "(all)": {
-   "chapters": 941,
-   "sentences": 7608,
+   "chapters": 949,
+   "sentences": 7628,
    "stories": 117,
-   "tokens": 93402
+   "tokens": 93769
   },
   "akhbar": {
    "chapters": 35,
@@ -6216,10 +6216,10 @@
    "tokens": 1985
   },
   "mutun": {
-   "chapters": 407,
-   "sentences": 3311,
+   "chapters": 415,
+   "sentences": 3331,
    "stories": 11,
-   "tokens": 50278
+   "tokens": 50645
   },
   "practice": {
    "chapters": 8,

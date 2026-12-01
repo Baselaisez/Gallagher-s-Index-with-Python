@@ -18791,3 +18791,19 @@ demand is one 50–100-ms task (WIN362 draws whole chapters). Nothing was measur
   omitted «تَارَةً»; «ذَانِ / تَانِ» and the Ṭayyiʾ «ذُو» named without built / declined; «أَلْ» a relative NOUN (the matn's own count; al-Māzinī: a particle);
   «لِلْعَالِمِ», «لِغَيْرِهِ», «عِنْدَ طَيِّئٍ», «بَعْدَ مَا» tied to omitted ḥāls; the verses' vowels are the received file's; their references not checked
   against a muṣḥaf file (none in the tree; the print's «يس ٣٠» is 39).
+
+## v366 landing — Shudhūr chapters 12–19 on the dev branch (2026-12-01)
+
+`tmp/shudhur366` (eight chapters, «v366-Sh» above) fast-forwarded onto the speed pass. What landing needed:
+- **The models were stale**: the chapter agents did not refit. Without `node tools/gen_irab_model.js` the page finds «no IrabModel for this
+  corpus» and refits in the reader's first tasks — seven speed checks failed for that one reason (wave 136, v341, v343, v350, v354, v357, v367).
+  Rule for every content wave: run the whole refit chain (build → gen_irab_model → build → gen_drills → ml_engine → train_bab → figure_feats →
+  train_figures → build) BEFORE the whole suite. After it: irab 2478 weights / 78,368 rows; bāb 807 roots 61.3 / 79.2; figure top-3 22.3, F1 10.0.
+- **Six corpus-count pins** moved, each measured on chapters 12–19 alone (`STORIES` narrowed in the page after the full-corpus audits had built
+  every index) and each token named in its check: Wujuh «مَا» 84.9 → 84.6 (the definition frame «وَهُوَ مَا + verb» ×5 read nāfiya), wave 184
+  59 → 61 (19:s2 ×2), Tartīb 2779/1037/1 → 2784/1044/1, Hadhf 85.1 → 85.0 (3 silent + 1 the audit's own slip on «نَعْتٌ لِـ«الْمُنَادَى»»),
+  v345-D contra 344 → 352 (3 endings left unwritten for the hoca + 5 the engine's), v325 dis 4 → 5 (the check's reader of «مَبْنِيٌّ لِلْمَجْهُولِ
+  عَلَى الْفَتْحِ», not a disagreement).
+- **Engines' next round, from these chapters**: «وَهُوَ مَا + verb» is a relative (khabar); a quoted «مَا» as mubtadaʾ; the fronted object of an āya
+  («إِبْرَٰهِۧمَ رَبُّهُۥ»); jazm by dropping the weak letter («لَمْ تُلْغَ»); and the two extractor slips above (Hadhf audit, v325).
+- Whole suite on this tree: 674 pass, the six pins above failing; after the pins, those six pass alone (the reader unchanged between the two).

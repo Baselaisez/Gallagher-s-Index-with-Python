@@ -382,3 +382,11 @@ of the project is uploaded (nothing was). One agent, about 210,000 tokens (`scra
 - What stands: «Dinle» with the device's own Arabic voice; the app's built voice (eSpeak) off; the Azure adapter built,
   unused. The owner's choices now: his own Azure resource (the only route that takes the app's reading as phonemes), the
   hoca's recordings, or accepting Chatterbox with a consenting speaker's reference clip and its open questions.
+
+## 2026-12-01 02:31 UTC — v365–v367 round closed (the owner's API credit spent)
+- Pushed in order: 58fe64b (fix list + «عِبَارَات» + L4–L6 stories), b446919 (L1–L3 stories + al-Janā al-Dānī + Shudhūr 8–11 + Alfiyya guide),
+  7bf9e2a (v366-D design: visuals), 966abfc (v367-S speed IX), then Shudhūr chapters 12–19 with the refit models and six re-measured pins.
+- All agent work ran as API-billed headless child processes (the owner's word, 2026-11-30); about $200 of $208.46 spent; no agent ran on the plan
+  after that word. Two container restarts killed the speed agent twice; its four committed steps survived.
+- Not done: Shudhūr passages 33–98 (≈3,380 words; next chapter 20 «الْمُحَلَّى بِأَلْ»), Sharḥ Qaṭr al-Nadā and Mughnī as feeders, al-Janā's 297 unprobed
+  senses, the two held-back fix-list items, voice (waiting on the owner), the hoca's reviews of workbooks 03 and 04.
