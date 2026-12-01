@@ -18756,3 +18756,38 @@ demand is one 50–100-ms task (WIN362 draws whole chapters). Nothing was measur
   mafʿūl muṭlaq — one of the two to settle; «بِعَيْنِهِ» a naʿt phrase (or the zāʾida bāʾ of tawkīd); «أَسْمَاءُ الْأَفْعَالِ» the khabar of an omitted «أَحَدُهَا»
   (or a badal of «سَبْعَةٌ»); «وَهُوَ الْأَفْصَحُ» an aside; «فَكَالْمُثَنَّى» the fāʾ rābiṭa + an omitted «فَهِيَ»; «وَلَا تُضَافُ» left ʿāṭifa; «بَنَاهُ» keeps the key
   «to build»; «أَيُّهُمْ أَشَدُّ» (Maryam 69) and «هَيْتَ لَكَ» from memory only (no muṣḥaf file in the tree).
+
+### v366-Sh (continued, agent 5) — Shudhūr chapters 15–19: the indefinite noun and the first four definites (tag `alf365`)
+- **Built exactly as chapters 8–14**, from the received file's bābs 15–19 (lines 96–117, print pp. 164–176), written into `src_bina.txt` `## 15`–`## 19`
+  (a comment line per chapter names every departure); their engine pass is scratch `alf365/eng2.json` (`engine_author.js` on scratch `src15_19.txt`;
+  `build_ch.sh` takes eng2 for N ≥ 15); corrections in scratch `fixes15.py`–`fixes19.py` (shared tail `fxlib.py`); `smoke_widen.py N …` widens the check.
+  Chapters: **15 «النَّكِرَةُ»** (1 s / 7 t), **16 «الْمَعْرِفَةُ: الْمُضْمَرُ»** (4 s / 78 t, the verses Qadr 1, Yā Sīn 39, Baqara 124, Ṭāhā 67, Ikhlāṣ 1,
+  Jāthiya 24 in the received file's muṣḥaf letters), **17 «الْعَلَمُ»** (2 s / 36 t), **18 «اسْمُ الْإِشَارَةِ»** (2 s / 49 t), **19 «الْمَوْصُولُ»** (2 s / 55 t) —
+  11 sentences, 225 tokens. The package holds matn passages **1–32 of 98**; **left 66 passages, ≈ 3,381 web words** (next: received `## 20` «الْمُحَلَّى بِأَلْ»,
+  lines 118–125, many verses).
+- **The engine's draft corrected token by token: 132 corrections** (15: 4, 16: 52, 17: 19, 18: 23, 19: 34) → `research/shudhur-engine-corrections-alf365.jsonl`
+  (now 383). Main kinds: the quoted words read as live ones (ḥikāya frames: the demonstratives, the relatives, «رُبَّ», «هَا», the verses); wrong words —
+  «مَا» the negative for the relative khabar (16–19), «إِنَّآ» as «أَنَا», «فِى» as «أَلْفَى», «هِىَ» as «أَلْهَى», «أُلَاءِ» as «آلَاء», «ذِي» / «ذُو» as the
+  five nouns' ذُو, «أَلْ» as a verb in jazm, «أَيٌّ» as «أَيْ», «مَعْنَى» as «مَعَ», «كَذَا» as «likewise»; wrong senses — حَيَاة as a snake, الْعَلَم as ʿilm,
+  ذَات as the Ṭayyiʾ relative, كَافُ as «sufficient», خِيفَة as udder skin, the uṣūl «إِشَارَة» / «صَرِيح», the balāgha «مُجَرَّدَة»; a wrong man — «عَدِيَّ» (the
+  tribal ancestor → ʿAdī b. Ḥātim, new key); the nisba yāʾ of شَخْصِيٌّ / جِنْسِيٌّ read as «my»; roles — «أَنزَلْنَٰهُ» / «قَدَّرْنَٰهُ» built on sukūn with «نَا»
+  the doer (the engine: a hidden «he»), Baqara 124's object / doer, «زَيْدًا» a badal of the pronoun, «هُوَ» the ḍamīr al-shaʾn, the passive «أُفْرِدَا» /
+  «تُلْغَ» with deputy doers, «تَلْحَقُهُنَّ» a present verb, «مُسَمًّى» majrūr; «وَهُوَ مَا يَقْبَلُ رُبَّ» an aside between «نَكِرَةٌ» and chapter 16's «وَمَعْرِفَةٌ».
+- Kit: `merge_bina.py` TITLES 15–19; a `segfix_bina.json` value may be `{pos?, segments?, lex?}` (the builder keeps the engine's part of speech on a
+  re-keyed word, and its quoted-word path would not take «مَنْ» the interrogative — a key so set takes the shelf's entry); `sarf_bina.py` + awjasa
+  (Form IV mithāl), iftaqara-need (al-Kāfiya's table under the new key). New keys: mutaqaddim, awjasa, khifa, adi-ibn-hatim, shakhsi, jinsi, kunya,
+  harfi, fusha, iftaqara-need, khalaf-substitute, sarih-plain, dhu-taiyya, taiyi, dha-mawsula, al-mawsula. Glossary 374 → 456, paradigms 72 → 83.
+- **Audit**: ch 15 → 0, 16 → 3, 17 → 0, 18 → 1, 19 → 3 records, all judged E in `research/story-audit-triage-delta-alf365.json` (23 records).
+- Check «v365-A — Shudhūr chapters 8–19 …» (widened): sha1 pins of chapters 1–18, glossary pins 374 / 376 / 404 / 420 / 435, paradigm pins 72 / 77 / 80 / 81,
+  counts {15: 1/7, 16: 4/78, 17: 2/36, 18: 2/49, 19: 2/55}, the lines per chapter, the corrections per chapter, the page's counts; the letters are proved in
+  the received part two (lines 65 on; it was 65–95), and from chapter 18 a sentence holding the print's bracketed words (p. 172 «[ما دَلَّ عَلَى مُسَمًّى،
+  وإشارةٍ إليه، كـَ]», «[وَ«تَا»]», the editor's addition, which the web sharḥ has in the matn) must be in the received line with those words AND in the web
+  sharḥ. Manifest subtitle / attribution widened per chapter (pp. 99–176); `content/inventory-accepted.jsonl` +5. No other check changed.
+- **For the hoca**: «حَاتِم» (16) ending unwritten — the print «حَاتِمِ», the metre (ṭawīl) wants «حَاتِمٍ»; «كَأسَامَةَ» (17) hamza unwritten — the print fatḥa,
+  the lexicon «أُسَامَة»; «وَمِن الْعَلَمِ», «عَن الِاسْمِ» (17) the nūn unwritten — the print's sukūn before the article; the print's «جَزَي» written «جَزَى»; the
+  print's uncertain «[?مُتَقدِّم]» read «مُتَقَدِّمٍ» as the web text has it; the bracketed words of p. 172 kept; «ٱلدُّنْيَا» (Jāthiya 24) written with a plain
+  alif — the engine pass loops on «ٱل» + a lemma (DabtEngine.diptote's jarr-letter peel: engine lane); «مُطْلَقًا» a ḥāl in 16–18 (11:s5 keeps the engine's
+  mafʿūl muṭlaq), and «لَفْظًا / نِيَّةً» joined to it (or tamyīz); «وَهِيَ» / «وَهُوَ» after a definition called istiʾnāfiyya; «أُخْرَى» standing for an
+  omitted «تَارَةً»; «ذَانِ / تَانِ» and the Ṭayyiʾ «ذُو» named without built / declined; «أَلْ» a relative NOUN (the matn's own count; al-Māzinī: a particle);
+  «لِلْعَالِمِ», «لِغَيْرِهِ», «عِنْدَ طَيِّئٍ», «بَعْدَ مَا» tied to omitted ḥāls; the verses' vowels are the received file's; their references not checked
+  against a muṣḥaf file (none in the tree; the print's «يس ٣٠» is 39).
