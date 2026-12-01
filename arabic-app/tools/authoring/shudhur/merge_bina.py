@@ -15,7 +15,8 @@ TITLES = {8: {"en": "Bināʾ: built on sukūn or what stands in for it", "tr": "
           14: {"en": "No one ending holds: the particles and the nouns not fully declinable", "tr": "Belli bir sonun sabit olmadığı: harfler ve mütemekkin olmayan isimler"},
           15: {"en": "The indefinite noun", "tr": "Nekre"},
           16: {"en": "The definite noun: the pronoun", "tr": "Marife: zamir"},
-          17: {"en": "The proper name", "tr": "Alem"}}   # (v366-Sh, agent 5) chapters 15+ from src_bina.txt ## 15+ (engine pass: scratch eng2.json)   # (v366-Sh) chapter 12   # (alf365, agent 3) chapter 9
+          17: {"en": "The proper name", "tr": "Alem"},
+          18: {"en": "The demonstrative", "tr": "İşaret ismi"}}   # (v366-Sh, agent 5) chapters 15+ from src_bina.txt ## 15+ (engine pass: scratch eng2.json)   # (v366-Sh) chapter 12   # (alf365, agent 3) chapter 9
 src, ns = sys.argv[1], [int(x) for x in sys.argv[2:]]
 J = lambda p: json.load(open(p, encoding="utf-8"))
 def W(p, d): open(p, "w", encoding="utf-8").write(json.dumps(d, ensure_ascii=False, indent=1) + "\n")
