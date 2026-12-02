@@ -41,7 +41,7 @@ if _X.exists():
             _t = dict(json.loads(pathlib.Path(f"content/samples/{_e['copy'][0]}/morphology.json").read_text(encoding="utf-8"))["verbs"][_e["copy"][1]])
             if _e.get("note"): _t["note"] = _e["note"]
             V[_k] = _t
-        elif "gen" in _e: V[_k] = getattr(g, _e["gen"][0])(*_e["gen"][1:])
+        elif "gen" in _e: V[_k] = getattr(g, _e["gen"][0])(*[getattr(g, _a[1:]) if isinstance(_a, str) and _a.startswith("@") else _a for _a in _e["gen"][1:]])   # "@B5" = the generator's own constant
         else: V[_k] = _e
 P = pathlib.Path("content/samples/shudhur-al-dhahab/morphology.json")
 m = json.loads(P.read_text(encoding="utf-8")); add = list(V)   # the seven keys are this script's own (none existed before it); re-running rewrites them in place
