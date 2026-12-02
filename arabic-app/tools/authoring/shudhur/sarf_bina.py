@@ -32,6 +32,17 @@ V["awjasa"] = derived(B4 + " — مِثَالٌ وَاوِيٌّ", W4, "ُ", "أ
 # (v366-Sh, agent 5) chapter 19: «مَا افْتَقَرَ إِلَى الْوَصْلِ» — a new key for the sense «to need» (the shelf's iftaqara is «to become poor»); the same verb,
 #           so al-Kāfiya's own table of اِفْتَقَرَ يَفْتَقِرُ under the new key
 V["iftaqara-need"] = json.loads(pathlib.Path("content/samples/al-kafiya/morphology.json").read_text(encoding="utf-8"))["verbs"]["iftaqara"]
+# (v368-Sh) chapters 20+: sarf_extra.json beside this script — {"<key>": {a whole paradigm}} or {"<key>": {"copy": ["<package>", "<key>"], "note": "…"}}
+#           (the same verb under a new key for another sense: the shelf's own table, with this sense's note)
+_X = pathlib.Path("tools/authoring/shudhur/sarf_extra.json")
+if _X.exists():
+    for _k, _e in json.loads(_X.read_text(encoding="utf-8")).items():
+        if "copy" in _e:
+            _t = dict(json.loads(pathlib.Path(f"content/samples/{_e['copy'][0]}/morphology.json").read_text(encoding="utf-8"))["verbs"][_e["copy"][1]])
+            if _e.get("note"): _t["note"] = _e["note"]
+            V[_k] = _t
+        elif "gen" in _e: V[_k] = getattr(g, _e["gen"][0])(*_e["gen"][1:])
+        else: V[_k] = _e
 P = pathlib.Path("content/samples/shudhur-al-dhahab/morphology.json")
 m = json.loads(P.read_text(encoding="utf-8")); add = list(V)   # the seven keys are this script's own (none existed before it); re-running rewrites them in place
 for k in add: m["verbs"][k] = g.nfc(V[k])
