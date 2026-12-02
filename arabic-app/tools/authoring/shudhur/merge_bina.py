@@ -30,7 +30,21 @@ TITLES = {8: {"en": "Bināʾ: built on sukūn or what stands in for it", "tr": "
           28: {"en": "The noun of the particles that work like «laysa»", "tr": "«Leyse» gibi amel eden harflerin ismi"},
           29: {"en": "The khabar of «inna» and its sisters", "tr": "«İnne» ve kardeşlerinin haberi"},
           30: {"en": "The khabar of the «lā» that denies the genus", "tr": "Cinsi nefyeden «lâ»nın haberi"},
-          31: {"en": "The present verb with no particle of naṣb or jazm before it", "tr": "Kendisinden önce nâsıb ve câzim bulunmayan muzâri"}}   # (v366-Sh, agent 5) chapters 15+ from src_bina.txt ## 15+ (engine pass: scratch eng2.json)   # (v366-Sh) chapter 12   # (alf365, agent 3) chapter 9
+          31: {"en": "The present verb with no particle of naṣb or jazm before it", "tr": "Kendisinden önce nâsıb ve câzim bulunmayan muzâri"},
+          32: {"en": "The nouns in naṣb: the object", "tr": "Mansûbât: mef'ûlün bih"},
+          33: {"en": "The vocative, the specified noun, and warning and urging", "tr": "Münâdâ, ihtisâs, tahzîr ve iğrâ"},
+          34: {"en": "The absolute object", "tr": "Mef'ûl-i mutlak"},
+          35: {"en": "The object of purpose", "tr": "Mef'ûlün leh"},
+          36: {"en": "The object of time and place", "tr": "Mef'ûlün fîh"},
+          37: {"en": "The object of accompaniment", "tr": "Mef'ûlün maah"},
+          38: {"en": "What is likened to the object", "tr": "Mef'ûlün bihe benzetilen"},
+          39: {"en": "The ḥāl", "tr": "Hâl"},
+          40: {"en": "The tamyīz", "tr": "Temyiz"},
+          41: {"en": "The excepted noun", "tr": "Müstesnâ"},
+          42: {"en": "The khabar of «kāna», of «kāda», and of what is treated like «laysa»", "tr": "«Kâne»nin, «kâde»nin ve «leyse»ye hamledilenlerin haberi"},
+          43: {"en": "The noun of «inna» and its sisters: with «mā», and lightened", "tr": "«İnne» ve kardeşlerinin ismi: «mâ» ile ve tahfîf hâlinde"},
+          44: {"en": "The noun of the genus-denying «lā», in naṣb", "tr": "Cinsi nefyeden «lâ»nın mansûb ismi"},
+          45: {"en": "The present verb after a particle of naṣb", "tr": "Nâsıbdan sonra gelen muzâri"}}   # (v366-Sh, agent 5) chapters 15+ from src_bina.txt ## 15+ (engine pass: scratch eng2.json)   # (v366-Sh) chapter 12   # (alf365, agent 3) chapter 9
 src, ns = sys.argv[1], [int(x) for x in sys.argv[2:]]
 J = lambda p: json.load(open(p, encoding="utf-8"))
 def W(p, d): open(p, "w", encoding="utf-8").write(json.dumps(d, ensure_ascii=False, indent=1) + "\n")
