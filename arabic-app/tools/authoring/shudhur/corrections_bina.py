@@ -15,6 +15,6 @@ for sd, sa in zip(D["sentences"], A["sentences"]):
         if td["irab"]["ar"] == ta["irab"]["ar"] and td.get("lex") == ta.get("lex"): continue
         w = f"{n}:{sa['id']}:{i}"
         rows.append({"where": w, "surface": ta["surface"]["full"], "engine": {"lex": td.get("lex"), "pos": td.get("pos"), "ar": td["irab"]["ar"]},
-                     "author": {"lex": ta.get("lex"), "pos": ta.get("pos"), "ar": ta["irab"]["ar"]}, "kind": kinds.get(w, "")})
+                     "author": {"lex": ta.get("lex"), "pos": ta.get("pos"), "ar": ta["irab"]["ar"]}, "kind": kinds.get(w) or "follows from a neighbouring correction (the builder re-templated this line from the corrected context)"})   # (v368-Sh) a token the author did not touch but whose templated line moved
 open(OUT, "w", encoding="utf-8").write("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
 print(n, sum(1 for r in rows if r["where"].startswith(f"{n}:")), "corrections;", len(rows), "in all")

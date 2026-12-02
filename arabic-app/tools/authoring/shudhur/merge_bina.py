@@ -17,7 +17,20 @@ TITLES = {8: {"en": "Bināʾ: built on sukūn or what stands in for it", "tr": "
           16: {"en": "The definite noun: the pronoun", "tr": "Marife: zamir"},
           17: {"en": "The proper name", "tr": "Alem"},
           18: {"en": "The demonstrative", "tr": "İşaret ismi"},
-          19: {"en": "The relative", "tr": "Mevsûl"}}   # (v366-Sh, agent 5) chapters 15+ from src_bina.txt ## 15+ (engine pass: scratch eng2.json)   # (v366-Sh) chapter 12   # (alf365, agent 3) chapter 9
+          19: {"en": "The relative", "tr": "Mevsûl"},
+          # (v368-Sh) chapters 20+: the received file's bābs 20–50, then the web-only end of the matn
+          20: {"en": "The noun with «al»", "tr": "«El» takılı isim"},
+          21: {"en": "The noun annexed to a definite", "tr": "Marifeye muzâf olan isim"},
+          22: {"en": "The nouns in rafʿ: the doer", "tr": "Merfûlar: fâil"},
+          23: {"en": "The deputy doer", "tr": "Nâib-i fâil"},
+          24: {"en": "The mubtadaʾ", "tr": "Mübtedâ"},
+          25: {"en": "The khabar of the mubtadaʾ", "tr": "Mübtedânın haberi"},
+          26: {"en": "The noun of «kāna» and its sisters", "tr": "«Kâne» ve kardeşlerinin ismi"},
+          27: {"en": "The noun of the verbs of nearness", "tr": "Mukârebe fiillerinin ismi"},
+          28: {"en": "The noun of the particles that work like «laysa»", "tr": "«Leyse» gibi amel eden harflerin ismi"},
+          29: {"en": "The khabar of «inna» and its sisters", "tr": "«İnne» ve kardeşlerinin haberi"},
+          30: {"en": "The khabar of the «lā» that denies the genus", "tr": "Cinsi nefyeden «lâ»nın haberi"},
+          31: {"en": "The present verb with no particle of naṣb or jazm before it", "tr": "Kendisinden önce nâsıb ve câzim bulunmayan muzâri"}}   # (v366-Sh, agent 5) chapters 15+ from src_bina.txt ## 15+ (engine pass: scratch eng2.json)   # (v366-Sh) chapter 12   # (alf365, agent 3) chapter 9
 src, ns = sys.argv[1], [int(x) for x in sys.argv[2:]]
 J = lambda p: json.load(open(p, encoding="utf-8"))
 def W(p, d): open(p, "w", encoding="utf-8").write(json.dumps(d, ensure_ascii=False, indent=1) + "\n")
