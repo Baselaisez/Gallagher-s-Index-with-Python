@@ -5,7 +5,7 @@ item with the book's verbatim line. Every line is a substring of research/source
 smoke check «v365-N»). Run with `python3 -I tools/ledger/jana_toc.py`. The vowelled form `form_v` is OURS (review: pending)."""
 import json, re, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from jana_common import ROOT, SRC, harfs, ordinals, key
+from jana_common import ROOT, SRC, harfs, ordinals, key, ORDS
 OUT = os.path.join(ROOT, "content/rules/toc_jana.json")
 CH = {1: "الباب الأول في الأحادي", 2: "الباب الثاني في الثنائي", 3: "الباب الثالث في الثلاثي", 4: "الباب الرابع في الرباعي",
       5: "الباب الخامس في الخماسي"}
@@ -37,6 +37,7 @@ DIV_RE = re.compile(r'(?:^|(?<=\. ))((?:فأما|وأما) ((?:\S+ ){0,3}?\S+) (
 DIV_SKIP = {"السماع", "القياس", "الكسر", "الفتح", "قوله", "قولهم", "نحو", "إذا", "إذ", "من", "مع", "في", "الذي", "التي", "ما", "وجه", "جعله", "قول", "هذا", "ذلك", "كون", "البصريون", "الكوفيون", "سيبويه", "الحديث", "الثاني", "الوقف", "النيابة", "المعنوي", "المضارع", "الماضي", "الجر", "اللام", "لام"}
 DIV_HARF = {"واو", "باء", "تاء", "كاف", "لام", "فاء", "نون", "هاء", "سين", "ميم"}
 
+QISM_RE = re.compile(r'^القسم (الثاني|الثالث) من قسمي \S+: ')
 def sentence(t, a, cap=320):
     """the book's sentence from a: to the first «. » (or the line's end), cut at the last «،» before cap."""
     e = t.find(". ", a); e = len(t) if e < 0 else e + 1
@@ -75,6 +76,16 @@ def main():
                 cur = {"intro": intro, "kind": "senses" if SENSE_INTRO.search(intro) else "other", "items": []}; runs.append(cur)
             line = L[i][2]
             cur["items"].append({"n": n, "label": label(line, end), "line": sentence(line, pos), "page": L[i][0], "printed": L[i][1]})
+        # (v368-M) a second division the book opens in prose, after pages of the first, where the e-text keeps no «والثاني:» —
+        # «القسم الثاني من قسمي لولا: أن تكون حرف تحضيض،» (p. 587): it joins the run its «الأول:» opened («حرف له قسمان:»)
+        for i in range(h["start"], h["end"]):
+            m = QISM_RE.match(L[i][2])
+            if not m: continue
+            n = ORDS.index(m.group(1)) + 1
+            for r in runs:
+                if r["kind"] == "senses" and r["items"][-1]["n"] == n - 1 and "قسم" in r["intro"]:
+                    r["items"].append({"n": n, "label": label(L[i][2], m.end()), "line": sentence(L[i][2], 0).rstrip("،"), "page": L[i][0], "printed": L[i][1],
+                                       "note": "the book's own heading line of this division (no «والثاني:» in the e-text)"}); break
         for r in runs:
             if len(r["items"]) < 2: r["kind"] = "other" if r["kind"] != "senses" else r["kind"]
         divs = []   # the book's prose divisions: «فأما لا النافية فلها …», «وأما المصدرية فقسمان», «القسم الثاني: حتى العاطفة»

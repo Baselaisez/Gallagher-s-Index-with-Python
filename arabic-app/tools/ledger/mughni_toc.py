@@ -68,6 +68,12 @@ def label(t):
     if len(ws) > 7: e = len(" ".join(ws[:7]))
     b = f.find("{")
     if 0 <= b < e: e = b
+    for _ in range(3):                           # «موافقة عند», «بمعنى إلا في الاستثناء»: the name does not end on a connective
+        if not re.search(r'(?:^| )(موافقه|مرادفه|بمعني|بمنزله|معني|في|من|او|ان|بعد|بين|مع|علي|كان|واو|و)$', f[:e].strip()): break
+        nx = re.match(r'\s*\S+', f[e:])
+        if not nx or "{" in nx.group(0): break
+        e += nx.end()
+    if re.fullmatch(r'\s*(كقوله|قسمان|من اوجه|من وجهي|قول \S+.*)?\s*', f[:e]): e = 0
     if not f[:e].strip():                        # the item opens with «وهو / وهي …»: its first five words
         e = len(" ".join(f.split(" ")[:6])); b = f.find("{")
         if 0 <= b < e: e = b
@@ -130,7 +136,7 @@ def build_runs(L, a, z, a_at=0, eid=""):
         kf = key(intro)
         kind = "senses" if (SENSE_INTRO.search(kf) and not NOT_SENSE.search(kf) and len(r["items"]) >= 2) else "other"
         # a list deep inside a discussion (its parent is not itself a list of senses) is the discussion's, not the particle's
-        if kind == "senses" and r["parent"] is not None and (out[r["parent"]]["kind"] != "senses" or r["depth"] > 2): kind = "other"
+        if kind == "senses" and r["parent"] is not None and (out[r["parent"]]["kind"] != "senses" or r["depth"] > 2) and "معان" not in kf: kind = "other"
         lim = z
         if r["parent"] is not None:
             pit = R[r["parent"]]["items"][r["parent_item"]]
@@ -140,7 +146,9 @@ def build_runs(L, a, z, a_at=0, eid=""):
             tx = item_texts(L, it, lim)
             first = tx[0][1] if tx else ""
             full = L[it["idx"]][2][it["pos"]:(it["stop_pos"] if (it["stop"] == it["idx"] and it.get("stop_pos")) else None)]
-            x = {"n": it["n"], "label": label(first), "line": cut(full), "page": L[it["idx"]][0], "printed": printed(L[it["idx"]][0])}
+            lab = label(first)
+            if re.fullmatch(r'(كقوله|قول \S+.*|من كقول)', key(lab)): lab = ""
+            x = {"n": it["n"], "label": lab, "line": cut(full), "page": L[it["idx"]][0], "printed": printed(L[it["idx"]][0])}
             sh = override(L, f'{eid}.{r["k"]}.{it["n"]}', it["idx"], min(lim, (it["stop"] if it["stop"] is not None else lim) + 1, it["idx"] + 14), shahid(tx))
             if sh: sh["printed"] = printed(sh["page"]); x["shahid"] = sh
             items.append(x)
