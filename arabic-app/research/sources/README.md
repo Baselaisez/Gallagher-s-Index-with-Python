@@ -490,3 +490,16 @@ this file by script and proved a substring of it by the smoke check «v365 — �
   format `=== p. <shamela page> (<printed page>) [<Shamela's section>] ===`). The e-text is UNVOWELLED (Qurʾān included): every vowel
   the app shows on its words is ours. The e-text drops some ḥarf headings (the bāʾ, p. 18, sits under «[الهمزة]» in Shamela's table);
   the map `content/rules/toc_jana.json` (v365-N) places each ḥarf by the book's own first line. Never corrected.
+
+### v368-M — Ibn Hishām's «مغني اللبيب عن كتب الأعاريب» (`mughni-al-labib-src.txt`)
+
+- `mughni-al-labib-src.txt` — Jamāl al-Dīn ʿAbd Allāh b. Yūsuf Ibn Hishām al-Anṣārī (d. 761 AH), «مغني اللبيب عن كتب الأعاريب»
+  (Shamela book 6972), https://shamela.ws/book/6972/1 to /906 — whole: the muqaddima and the eight bābs (Shamela pages: Bāb 1 the
+  mufradāt 6–477, Bāb 2 the sentences 478–553, Bāb 3 the ẓarf and the jārr 554–575, Bāb 4 575–671, Bāb 5 672–841, Bāb 6 842–859,
+  Bāb 7 860–871, Bāb 8 872–906). Printed page = Shamela page + 11 to p. 196, + 12 from p. 197 (the page divs' own numbers; p. 5's
+  «1316» is the e-text's slip). Built by `tools/authoring/mughni_src.py` (a wrapper of `shamela_src.py`; house format
+  `=== p. <shamela page> (<printed page>) [<Shamela's section>] ===`). The e-text carries MECHANICAL vowels and NO punctuation; āyāt
+  stand in `{…}` (a few in `(…)`), verses in `(… ... …)` after the e-text's own shāhid counter (sometimes cut: «٣١ -» for 311). Its
+  LETTERS are the witness; the vowels are shown as the e-text has them and declared so. The e-text drops some entry headings (آ, أيا,
+  أجل run inside one line; «يا» has none) — the map `content/rules/toc_mughni.json` (v368-M) places each entry by the book's own
+  first words. Never corrected.
