@@ -18807,3 +18807,77 @@ demand is one 50–100-ms task (WIN362 draws whole chapters). Nothing was measur
 - **Engines' next round, from these chapters**: «وَهُوَ مَا + verb» is a relative (khabar); a quoted «مَا» as mubtadaʾ; the fronted object of an āya
   («إِبْرَٰهِۧمَ رَبُّهُۥ»); jazm by dropping the weak letter («لَمْ تُلْغَ»); and the two extractor slips above (Hadhf audit, v325).
 - Whole suite on this tree: 674 pass, the six pins above failing; after the pins, those six pass alone (the reader unchanged between the two).
+
+## v368-Q — Sharḥ Qaṭr al-Nadā as a feeder and a teacher (tag `qatr368`)
+
+The owner's brief (2026-12-02): Ibn Hishām's «شرح قطر الندى وبل الصدى» (Shamela 6970) brought in as Sharḥ Shudhūr (v360-Sh) and al-Janā
+al-dānī (v365-N) were. Everything here is `pending-scholarly-review`.
+- **Source.** `tools/authoring/qatr_src.py` (run with `python3 -I`; `shamela_src.py`'s reading of a page) →
+  `research/sources/sharh-qatr-al-nada-src.txt` (309 Shamela pages = printed pp. 10–334; 86 sections of Shamela's table; no footnotes; README
+  entry). The e-text marks the matn with a standalone «ص» and the sharḥ with a standalone «ش» (272 marks, alternating): the converter only
+  breaks a paragraph at them and adds OUR marker lines `--- matn ---` / `--- sharh ---` / `--- heading ---` (90 section titles: the table's
+  86 + «المفعول به», «العلة الثانية / الرابعة / الثامنة», which the table lacks). Two marks the e-text drops are supplied as marker lines only
+  (p. 97 the matn «وظرفا منصوبا نحو …»; p. 137 the sharḥ at the page top). Its vowels are MECHANICAL (no case endings) and it has slips
+  («أسم», «زلزوم», «تفلون», «موظعة», «بنة», «يجواز», «التوابيع» …): the LETTERS are the witness (`tools/ledger/qatr_common.py` `key()`), and
+  nothing is corrected — the app shows the e-text as it stands and says so.
+- **Map.** `tools/ledger/qatr_rules.txt` (by hand: `@ bāb` lines and `M<run> | first words | en | tr | examples`; only letters are typed) +
+  `qatr_toc.py` → `content/rules/toc_qatr.json`: **90 bābs** in the book's order (79 with rules; the nine «العلة …» headings, «مقدمة» and
+  «الأول اسم الفعل» have no matn of their own), the matn WHOLE — 137 runs from a «ص» to the next «ش» — cut into **231 rules** (id
+  `Q<run>.<n>`; the rules of a run, joined, ARE the run: asserted in the builder and the smoke), each the SOURCE's words with its Shamela /
+  printed page, our en / tr gloss, and **232 examples** (95 Qurʾān, 21 verse, 30 from the sharḥ under the rule; `pre` where the book joins the
+  example by a prefixed و / ف / ك, kept). A bāb links to its Alfiyya course unit, Iẓhār item and Shudhūr rule range (`LINKS`, by hand).
+  `card`: 30 patterns — which rule an iʿrāb line's term points at (ours).
+- **Ledger.** `tools/ledger/qatr_probes.json` (121 hand probes on 109 rules: the book's own example with OUR vowels `sv`, its letters proved
+  a run of the source's words nearest its rule; `w`, `re`) + `qatr_ledger.py` (through `jana_prove.js` / `jana_probe.js`) →
+  `content/rules/coverage_qatr.json`, 231 rows. **With Qatr368 off: applied 70 · offered 8 · open ⚠ 31 · unprobed 122; with it: applied 86 ·
+  offered 9 · open ⚠ 14 · unprobed 122** (`tools/ledger/qatr_measure.js` answers the same probes with the rules off). ⚠ left: Q34.1 (the
+  sentence-khabar: the engine names أبوه «مبتدأ», not «ثانٍ»), Q36.1 «الليلةَ الهلالُ», Q39.1 (زيد «مبتدأ» without «مؤخر» in «في الدار زيد»),
+  Q40.1 (the dropped mubtadaʾ of «سلام قوم منكرون»), Q43.1 (a verse: ليس's ism after its khabar), Q46.1 (kāna tāmma: «ذو عسرة» read as its
+  ism), Q66.3 «فريقًا هدى» (the fronted object), Q86.1 «قعدت مقعدَ زيد» (ẓarf; the engine says mafʿūl muṭlaq), Q91.1 (a verse: the ḥāl before
+  its indefinite owner), Q97.2 / Q101.1 (two-word fragments), Q108.1 (the naʿt sababī «قعودٌ غلمانه»), Q123.1 (أو after a statement: الشك /
+  التشكيك — the letters do not decide), Q126.1 (badal al-ghalaṭ «بدرهمٍ دينارٍ»). Unprobed: definitions, word lists, spelling, pause.
+- **Rules — class `Qatr368`** (ONE block «v368-Q BEGIN/END» right before `v366-D BEGIN`; source in the scratchpad `v368/qatr/tools/`,
+  spliced by `splice.py`). A 4th wrapper of `Murib.line` — a post-pass that runs ONCE per asked word (depth guard: the engines' own inner
+  readings of neighbouring words get the line as before), tests the word's cheap trigger first, keeps each sentence's folded letters in a
+  WeakMap, marks the line `qatr368`, and is switched off by `Qatr368.off` (A/B). 17 rules, `RULES` = {id, q = the map's rule, p = its page}:
+  taTanith (māḍī + تْ: the tāʾ named, Q5.1), khamsaHadhf (لم / لن + …وا with no case in the line, Q16.1), nunNiswa (a nāṣib / jāzim + …ونَ:
+  nūn al-niswa, the wāw radical, Q5.9), mubKhabar2 (two marfūʿ nouns alone: «خبر», not «بدل», Q32.1), khabarThani OFFERED (pronoun + two
+  «al» descriptives on فَعُول / فَعِيل / فَاعِل: «نعت، أو خبر ثانٍ», Q38.1), lawlaDamir (Q41.1), kanaZaida (مَا كَانَ أَفْعَلَ + manṣūb where the
+  engine read أفعل as a noun: four lines, Q47.1), inKhayran (Q49.1), lamIbtida (a proclitic lām on inna's ism / khabar, Q61.1), zannaThani
+  (أَفْعَلَ read as a verb before a genitive after رأيتُ … + manṣūb, Q64.1), taliqAyy (أَيُّ after a verb of knowing + its khabar, Q64.3),
+  bisaTamyiz (Q66.4), mustaghath (Q82.1), nudba (after «وَا», Q83.1), ammaMaful («والظاهر أنه مفعول به مقدم», Q101.2), faTartib (a closing
+  fāʾ-noun after a noun of the same ending, Q119.1), lakinAtf (لكنْ after a negation before ONE closing noun of an earlier noun's case,
+  Q125.1). **Corpus** (`qatr_measure.js`: 117 stories, 93,769 tokens, 7,628 sentences): 1,001 lines gain a statement — taTanith 946 (848
+  authored lines name the tāʾ, the other 98 are silent on it), lamIbtida 30 / 30, khabarThani 10 (8 authored «خبر»; the line keeps «نعت»),
+  faTartib 6 / 6, nunNiswa 3 / 3, khamsaHadhf 2 / 2, ammaMaful 2 / 2, lawlaDamir 1 / 1, inKhayran 1 / 1; **0 authored lines contradicted**;
+  the other 8 rules fire on no corpus token (seeds and controls only). Two first drafts were cut back by this measure: faTartib fired on 57
+  fāʾ-nouns the engine wrongly calls «معطوف» (now 6), ammaMaful on «أما الحواريّونَ» (now excluded).
+- **Teacher.** The card «قطر الندى» (`Qatr368.tokHtml` / `typedHtml`, hooked by wrapping `Jana365.tokHtml` / `typedHtml` — no shared line
+  edited): on a story token the rule the AUTHORED line's term names, on a Jumla lab row the rule that shaped the line (else the engine's
+  term, marked automatic) — a closed `<details>` stub; the book's line, page, «Dinle», examples and «Open the chapter» are read from the
+  data only when it is opened. The Atölye tool «qatr» (`قَطْرُ النَّدَى`, Naḥw, «from the book»; hooked by wrapping `renderLabBody0`): 90
+  bābs, a bāb's rows built on opening (three at once, three per slice), each rule the matn verbatim + gloss + page + «Dinle» + the ledger's
+  mark (✓ / ≈ / ⚠), each example «Dinle» and «try it» (the Jumla lab opens with OUR vowelled sentence where a probe has one, else the book's
+  words), links to the Alfiyya unit / Iẓhār item, search over bābs, rules, glosses and examples (12 shown). Data `QATR368`: one JSON string
+  from `load_qatr()` (125.8 KB raw / 40.8 KB gzip), moved by `tools/pubsplit.py` into the LAST body slice.
+- **Shared files touched** (for the merge): `tools/build_prototype.py` (`load_qatr` + one `js("QATR368", …)` line), `tools/pubsplit.py`
+  (the late tuple + "QATR368"), `tools/smoke_test.js` (the block «v368-Q checks BEGIN/END» before «v366 — design»; pins: v317 Atölye 42 →
+  43 tools, Naḥw 18 → 19; v321 43 heads, «qatr» = src). Handoff: `scratchpad/v368/handoff-to-mughni.md` (Jana365's «Dinle» label is white
+  on cream; this page overrides the colour for itself only).
+- **Speed.** Core slice d1: the SAME file before and after (1,667,024 B / 509,306 B gzip: growth 0); app.js 1,863,405 → 1,875,188 B gzip
+  (+11.8 KB, the class and its strings). Reading, A/B interleaved in one session over 199 corpus sentences / 2,451 words, medians of 5:
+  off 4,548 ms · on 4,687 ms (+3.1 %; two earlier runs −4 % and +2 % — inside the machine's noise, five agents on four cores). 4× CPU,
+  390 px: the page's own first build 18–21 ms, a bāb's first rows 4–7 ms, a search 7–12 ms (the index folds 8 ms at a time after the
+  page opens), the card's stub 0.5 ms; long tasks — none on a bāb's opening or a search; the tool's FIRST open rides the Atölye sheet's
+  rebuild (53–126 ms here; al-Janā 138–149, the Alfiyya course 59 + 72 on the same run), none on reopen — the sheet is shared code, not cut here.
+- **Checks.** Two «v368-Q — …» checks: the source / map / ledger (pins 231 rows, applied ≥ 86, offered ≥ 9, ⚠ ≤ 14; every applied /
+  offered probe re-proved), and the class (17 seeds, 15 controls, the off switch, the card, the page at 390 px, lazy data, the post-pass
+  once per word, timings). Subset run green: v368-Q ×2, v317 index, v321 frame, v365-N, v360 ×2, v342 ledgers, v345 ×12.
+- **For the hoca.** The 121 test vowellings and the 462 glosses; where each of the 231 rules ends (our cut of the matn); the e-text's slips
+  shown as the book's (a printed witness would let the matn be corrected); «نعت، أو خبر ثانٍ» for «الغفور الودود» and its eight corpus
+  kin; «والظاهر أنه مفعول به مقدم» after أمّا; «خبر» for the engine's «بدل» in «الله ربنا»; «لام الابتداء» on inna's delayed ism; the four
+  lines of «ما كان أحسن زيدا»; «عاطفة» beside the engine's «مهملة» for لكنْ; the 30 card patterns; the bāb links; whether the 98 terse
+  authored māḍī lines should name the tāʾ.
+- **Not done / not verified.** The whole suite (the merge runs it); the refit chain (no corpus content changed, but 1,001 engine lines
+  did — a generator or pin that reads the outer `Murib.line` over the corpus other than the v345 roles check was not re-measured); the
+  hosted copy in a browser (only its slice sizes); a real phone; the Turkish page and the dark / sepia themes by eye; the 122 unprobed rules.
