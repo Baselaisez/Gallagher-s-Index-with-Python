@@ -353,12 +353,12 @@ def load_jana():
           for e in t["harfs"]]
     out = {"v": 1, "ch": [c["ar"] for c in t["chapters"]], "src": t["source"], "harfs": hs}
     m = load_mughni368()
-    if m:   # (v368-M) Mughnī al-labīb rides inside this lazy string as its OWN JSON string (parsed only when a Mughnī card is tapped / a ḥarf opened)
+    if m:   # (v368-M) Mughnī al-labīb rides inside this lazy string as inner JSON strings (each parsed only when its card is tapped / its ḥarf opened)
         out["jm"] = m[0]; out["m368"] = m[1]
     return json.dumps(out, ensure_ascii=False, separators=(",", ":"))
 
 def load_mughni368():
-    """(v368-M) Mughnī al-labīb for the reader: (al-Janā id → Mughnī id, ONE compact JSON string) from content/rules/toc_mughni.json
+    """(v368-M) Mughnī al-labīb for the reader: (al-Janā id → Mughnī id, a small object of JSON STRINGS — one per entry, so a tapped card parses its own entry only) from content/rules/toc_mughni.json
     (tools/ledger/mughni_toc.py), join_harf.json (mughni_join.py) and our concept glosses harf_concepts.json (review pending). Only the
     lists of SENSES go to the page; the book's other enumerations (rulings, differences) stay in the toc."""
     pt, pj, pc = (ROOT / "content/rules" / n for n in ("toc_mughni.json", "join_harf.json", "harf_concepts.json"))
@@ -388,11 +388,18 @@ def load_mughni368():
     b2 = t["bab2"]
     def kind(x):
         return [x["n"], x["label"], x["line"], x["page"]] + sh(x)
-    doc = {"v": 1, "E": E, "J": JJ, "K": J["khilaf"], "C": {c[0]: [c[2], c[3]] for c in C if c[0] in used}, "only": J["m_only_entries"],
-           "B": [{"n": b["n"], "ar": b["ar"], "title": b["title"], "p": b["pages"], "s": [[s["ar"], s["page"]] for s in b["sections"]]} for b in t["babs"]],
-           "B2": {"defs": {k: [v["line"], v["page"]] for k, v in b2["defs"].items()}, "none": [kind(x) for x in b2["no_mahall"]], "has": [kind(x) for x in b2["has_mahall"]]}}
+    dj = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":"))
+    for mid, e in E.items():
+        if mid in JJ:
+            e["J"] = JJ[mid]
+    # inner STRINGS: one per entry (its senses and its join), X (khilāf rows, concept glosses, the entries only Mughnī heads), B (the bābs), B2
+    doc = {"E": {mid: dj(e) for mid, e in E.items()},
+           "X": dj({"K": J["khilaf"], "C": {c[0]: [c[2], c[3]] for c in C if c[0] in used},
+                    "only": [[m, E[m]["f"], E[m]["fv"], E[m]["t"], E[m]["p"][0], E[m]["p"][1]] for m in J["m_only_entries"]]}),
+           "B": dj([{"n": b["n"], "ar": b["ar"], "title": b["title"], "p": b["pages"], "s": [[s["ar"], s["page"]] for s in b["sections"]]} for b in t["babs"]]),
+           "B2": dj({"defs": {k: [v["line"], v["page"]] for k, v in b2["defs"].items()}, "none": [kind(x) for x in b2["no_mahall"]], "has": [kind(x) for x in b2["has_mahall"]]})}
     jm = {j: p["m"] for p in J["pairs"] for j in p["j"]}
-    return jm, json.dumps(doc, ensure_ascii=False, separators=(",", ":"))
+    return jm, doc
 
 def load_alfcourse():
     """(v358-A) content/rules/alfiyya_course.json (tools/alfiyya_course.py) — the Alfiyya as a course, cut to what Alfiyya358 reads, as ONE JSON

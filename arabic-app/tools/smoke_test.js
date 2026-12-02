@@ -22030,21 +22030,24 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (!r.wrapped || r.rules.length !== 12 || bad.length) throw new Error('rules: ' + bad.slice(0, 5).join(' | '));
     // 5 · the card (closed, nothing parsed until tapped) and the page (both books; 97 rows kept; Bāb 2 and the bābs on demand)
     const c = await page.evaluate(async () => { const W = ms => new Promise(res => setTimeout(res, ms)), out = {}, TA = (root, sel) => root ? [...root.querySelectorAll(sel)].flatMap(x => { const pc = x.querySelectorAll('.m368-pc'); return pc.length ? [...pc].map(y => y.textContent) : [x.textContent]; }) : [], T = sel => TA(document, sel);
-      Mughni368._d = undefined; out.inner = typeof JSON.parse(JANA365).m368 === 'string';
+      Mughni368._d = undefined; Mughni368.parses = 0; out.inner = typeof JSON.parse(JANA365).m368.E.M8 === 'string';
       let tok = null, st0 = null; for (const st of STORIES) { if (tok) break; let chs; try { chs = st.chapters; } catch (e) { continue; } if (!Array.isArray(chs)) continue;
         for (const ch of chs) for (const s of (ch.sentences || [])) for (const t of (s.tokens || [])) if (!tok && t.pos === 'part' && /^إِنَّ$/.test(String((t.s || {}).full || '').normalize('NFC')) && t.irab) { tok = t; st0 = st; } }
       CUR = st0; GLOSSARY = st0.glossary; MORPH = st0.morph; wordCtx = null; openWord(tok, null, 'irab'); await W(40);
-      const card = document.querySelector('.sheet details.mughni368'); out.card = { there: !!card, m: card && card.dataset.m, closed: card && !card.open, empty: card && !card.querySelector('.m368b').innerHTML, parsed: Mughni368._d !== undefined,
+      const card = document.querySelector('.sheet details.mughni368'); out.card = { there: !!card, m: card && card.dataset.m, closed: card && !card.open, empty: card && !card.querySelector('.m368b').innerHTML, parsed: Mughni368.parses > 0,
         after: !!(card && card.previousElementSibling && card.previousElementSibling.classList.contains('jana365')) };
-      if (card) { card.open = true; await W(60); out.card.ar = T('.sheet details.mughni368 .j365-ar'); out.card.rows = card.querySelectorAll('.m368-r').length; out.card.say = card.querySelectorAll('[data-j365-say]').length; out.card.wide = card.scrollWidth > card.clientWidth + 1; out.card.btn = !!card.querySelector('[data-j365-page]'); }
+      if (card) { card.open = true; await W(60); out.card.parsesAfter = Mughni368.parses; out.card.ar = T('.sheet details.mughni368 .j365-ar'); out.card.say = card.querySelectorAll('[data-j365-say]').length; out.card.wide = card.scrollWidth > card.clientWidth + 1; out.card.btn = !!card.querySelector('[data-j365-page]'); }
       closeSheet();
       Jana365.open('J28'); await W(80); const open = document.querySelector('#j365list details[data-j="J28"]');
       const t0 = performance.now(); const el8 = document.querySelector('#j365list details[data-j="J8"]'); el8.open = true; Jana365.fill(el8); out.fill8 = Math.round(performance.now() - t0);
+      out.senseRows = open ? open.querySelectorAll('.m368j details[data-x="sense"]').length : 0; out.tblClosed = !!(open && open.querySelector('.m368j details[data-x="join"]:not([open])')); out.senseEmpty = open ? [...open.querySelectorAll('.m368j details.m368s > .m368b')].every(b => !b.innerHTML) : false;
+      for (const root of [open, el8]) for (const d of [...root.querySelectorAll('.m368j details.m368s')].slice(0, 7)) d.open = true; await W(60); out.tbl = open ? [...open.querySelectorAll('.m368-r[data-k]')].map(x => x.dataset.k) : [];
       out.page = { rows: document.querySelectorAll('#j365list details.j365h').length, m: !!(open && open.querySelector('.m368j')), ar: TA(open, '.m368j .j365-ar'),
-        kh: open ? open.querySelectorAll('.m368-kh[data-kind="dispute"]').length : 0, tbl: open ? [...open.querySelectorAll('.m368-r[data-k]')].map(x => x.dataset.k) : [], extra: document.querySelectorAll('#m368x > details.m368x').length,
+        kh: open ? open.querySelectorAll('.m368-kh[data-kind="dispute"]').length : 0, extra: document.querySelectorAll('#m368x > details.m368x').length,
         extraEmpty: [...document.querySelectorAll('#m368x > details.m368x > .m368b')].every(b => !b.innerHTML), ar8: TA(el8, '.m368j .j365-ar') };
       const X = k => document.querySelector('#m368x > details[data-x="' + k + '"]'); for (const k of ['jumal', 'babs', 'only']) { X(k).open = true; }
-      await W(60); out.jumal = { li: X('jumal').querySelectorAll('ol.j365-s > li').length, ar: T('#m368x > details[data-x="jumal"] .j365-ar') }; out.babs = { n: X('babs').querySelectorAll('.m368-bab').length, ar: T('#m368x > details[data-x="babs"] .j365-ar, #m368x > details[data-x="babs"] .j365-l') };
+      await W(60); for (const d of X('jumal').querySelectorAll('details.m368s')) d.open = true; await W(60);
+      out.jumal = { li: X('jumal').querySelectorAll('ol.j365-s > li').length, ar: T('#m368x > details[data-x="jumal"] .j365-ar') }; for (const d of X('babs').querySelectorAll('details.m368-bab')) d.open = true; await W(60); out.babs = { n: X('babs').querySelectorAll('.m368-bab').length, ar: T('#m368x > details[data-x="babs"] .j365-ar, #m368x > details[data-x="babs"] .j365-l') };
       out.only = X('only').querySelectorAll('details.m368e').length; const e1 = X('only').querySelector('details.m368e'); e1.open = true; await W(40); out.onlyAr = TA(e1, '.j365-ar');
       Jana365.q = 'istisna'; Jana365.list(); out.searchExtra = !!document.getElementById('m368x'); Jana365.q = ''; closeSheet();
       // speed: the rules A/B on corpus sentences, interleaved
@@ -22056,12 +22059,15 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       return out; });
     const inEither = s => msrc.includes(s) || jsrc.includes(s);
     if (!c.inner || !c.card.there || c.card.m !== 'M8' || !c.card.closed || !c.card.empty || c.card.parsed || !c.card.after) bad.push('the card is a closed row after al-Janā\'s, nothing parsed: ' + JSON.stringify(c.card).slice(0, 200));
-    if (!c.card.ar || !c.card.ar.length || c.card.ar.some(s => !inEither(s)) || !c.card.say || c.card.wide || !c.card.btn) bad.push('the opened card: ' + JSON.stringify(c.card).slice(0, 240));
-    if (c.page.rows !== 97 || !c.page.m || !c.page.ar.length || c.page.ar.some(s => !inEither(s)) || c.page.kh < 1 || !c.page.tbl.includes('agree') || c.page.extra !== 3 || !c.page.extraEmpty || c.page.ar8.some(s => !inEither(s))) bad.push('the page: ' + JSON.stringify(c.page).slice(0, 300));
-    if (c.jumal.li !== 14 || c.jumal.ar.some(s => !inEither(s)) || c.babs.n !== 8 || c.babs.ar.some(s => !msrc.includes(s)) || c.only !== 19 || !c.onlyAr.length || c.onlyAr.some(s => !inEither(s)) || c.searchExtra) bad.push('Bāb 2 / bābs / only: ' + JSON.stringify({ j: c.jumal.li, b: c.babs.n, o: c.only, s: c.searchExtra }));
+    if (!c.card.ar || !c.card.ar.length || c.card.ar.some(s => !inEither(s)) || !c.card.say || c.card.wide || !c.card.btn || c.card.parsesAfter > 2) bad.push('the opened card: ' + JSON.stringify(c.card).slice(0, 240));
+    if (c.senseRows !== 6 || !c.senseEmpty) bad.push('قَدْ: Mughnī\'s six senses are closed rows, built when opened: ' + c.senseRows + ' ' + c.senseEmpty);
+    const notIn = xs => (xs || []).filter(s => !inEither(s)).map(s => s.slice(0, 40));
+    if (c.page.rows !== 97 || !c.page.m || !c.page.ar.length || notIn(c.page.ar).length || c.page.kh < 1 || !c.tblClosed || !(c.tbl || []).includes('agree') || c.page.extra !== 3 || !c.page.extraEmpty || notIn(c.page.ar8).length)
+      bad.push('the page: ' + JSON.stringify({ rows: c.page.rows, m: c.page.m, n: c.page.ar.length, notVerbatim: notIn(c.page.ar).concat(notIn(c.page.ar8)).slice(0, 3), kh: c.page.kh, tblClosed: c.tblClosed, tbl: (c.tbl || []).slice(0, 4), extra: c.page.extra, extraEmpty: c.page.extraEmpty }));
+    if (c.jumal.li !== 14 || c.jumal.ar.length < 34 || c.jumal.ar.some(s => !inEither(s)) || c.babs.n !== 8 || c.babs.ar.some(s => !msrc.includes(s)) || c.only !== 19 || !c.onlyAr.length || c.onlyAr.some(s => !inEither(s)) || c.searchExtra) bad.push('Bāb 2 / bābs / only: ' + JSON.stringify({ j: c.jumal.li, b: c.babs.n, o: c.only, s: c.searchExtra }));
     // speed, measured 2026-12-02 on the build machine: 200 corpus sentences A/B (tools/ledger/harf_corpus.js --time) rules off 3.51 s / on 3.41 s (median of 5, interleaved);
-    // here the line phase of 60 sentences × 3 rounds (off / on swapped sentence by sentence): on ≤ off × 1.15 + 25 ms; the largest ḥarf (the lām, 22 senses in Mughnī) filled with both books in FILL8 ms at 1× — budget × 1.5
-    const FILL_MS = /*FILL8*/60;
+    // here the line phase of 60 sentences × 3 rounds (off / on swapped sentence by sentence): on ≤ off × 1.15 + 25 ms; the largest ḥarf (the lām, 22 senses in Mughnī) filled with both books in 2–3 ms at 1× (budget 15)
+    const FILL_MS = 15;   // measured 2–3 ms at 1× (closed sense rows; the side-by-side table and each sense are built when opened)
     if (c.ab.on > c.ab.off * 1.15 + 25) bad.push('the rules slow the reading: ' + JSON.stringify(c.ab));
     if (c.fill8 > FILL_MS) bad.push('the lām filled in ' + c.fill8 + ' ms');
     if (bad.length) throw new Error(bad.join(' | '));
