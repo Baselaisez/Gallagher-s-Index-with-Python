@@ -44,7 +44,14 @@ TITLES = {8: {"en": "Bināʾ: built on sukūn or what stands in for it", "tr": "
           42: {"en": "The khabar of «kāna», of «kāda», and of what is treated like «laysa»", "tr": "«Kâne»nin, «kâde»nin ve «leyse»ye hamledilenlerin haberi"},
           43: {"en": "The noun of «inna» and its sisters: with «mā», and lightened", "tr": "«İnne» ve kardeşlerinin ismi: «mâ» ile ve tahfîf hâlinde"},
           44: {"en": "The noun of the genus-denying «lā», in naṣb", "tr": "Cinsi nefyeden «lâ»nın mansûb ismi"},
-          45: {"en": "The present verb after a particle of naṣb", "tr": "Nâsıbdan sonra gelen muzâri"}}   # (v366-Sh, agent 5) chapters 15+ from src_bina.txt ## 15+ (engine pass: scratch eng2.json)   # (v366-Sh) chapter 12   # (alf365, agent 3) chapter 9
+          45: {"en": "The present verb after a particle of naṣb", "tr": "Nâsıbdan sonra gelen muzâri"},
+          46: {"en": "The nouns in jarr: by a particle", "tr": "Mecrûrât: harf ile mecrûr"},
+          47: {"en": "In jarr by annexation", "tr": "İzâfetle mecrûr"},
+          48: {"en": "In jarr by neighbourhood", "tr": "Mücâveretle mecrûr"},
+          49: {"en": "The verbs in jazm: the particles, the condition and the answer", "tr": "Meczûmât: câzimler, şart ve cevap"},
+          50: {"en": "Dropping the condition and the answer", "tr": "Şartın ve cevabın hazfi"},
+          51: {"en": "The work of the verb: intransitive, and transitive to one object", "tr": "Fiilin ameli: lâzım ve tek mef'ûle müteaddî"},
+          52: {"en": "Transitive to two and to three objects", "tr": "İki ve üç mef'ûle müteaddî"}}   # (v366-Sh, agent 5) chapters 15+ from src_bina.txt ## 15+ (engine pass: scratch eng2.json)   # (v366-Sh) chapter 12   # (alf365, agent 3) chapter 9
 src, ns = sys.argv[1], [int(x) for x in sys.argv[2:]]
 J = lambda p: json.load(open(p, encoding="utf-8"))
 def W(p, d): open(p, "w", encoding="utf-8").write(json.dumps(d, ensure_ascii=False, indent=1) + "\n")

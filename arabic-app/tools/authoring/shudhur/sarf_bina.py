@@ -39,6 +39,9 @@ if _X.exists():
     for _k, _e in json.loads(_X.read_text(encoding="utf-8")).items():
         if "copy" in _e:
             _t = dict(json.loads(pathlib.Path(f"content/samples/{_e['copy'][0]}/morphology.json").read_text(encoding="utf-8"))["verbs"][_e["copy"][1]])
+            if _e.get("map"):   # (v368-Sh) another verb of the very same shape: the model's table with its radicals exchanged letter for letter (ذَلَّ from حَلَّ, شَحَا from دَعَا)
+                _tb = str.maketrans({a_: b_ for a_, b_ in _e["map"]}); _tr = lambda x_: x_.translate(_tb) if isinstance(x_, str) else [y_.translate(_tb) for y_ in x_] if isinstance(x_, list) else x_
+                _t = {k_: (_tr(v_) if k_ not in ("bab", "wazn", "note") else v_) for k_, v_ in _t.items()}; _t.pop("note", None); _t.update(_e.get("set", {}))
             if _e.get("note"): _t["note"] = _e["note"]
             V[_k] = _t
         elif "gen" in _e: V[_k] = getattr(g, _e["gen"][0])(*[getattr(g, _a[1:]) if isinstance(_a, str) and _a.startswith("@") else _a for _a in _e["gen"][1:]])   # "@B5" = the generator's own constant
