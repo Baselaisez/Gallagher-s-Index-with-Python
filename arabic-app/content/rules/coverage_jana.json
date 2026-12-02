@@ -1,17 +1,19 @@
 {
  "book": "al-Janā al-dānī fī ḥurūf al-maʿānī (al-Murādī) — Shamela 26099",
  "source_file": "research/sources/al-jana-al-dani-src.txt",
- "built_by": "tools/ledger/jana_ledger.py",
+ "built_by": "tools/ledger/harf_ledger.py (v368-M; v365-N's jana_ledger.py now calls it)",
  "tag": "jana365",
- "about": "python3 -I tools/ledger/jana_ledger.py             # probe in prototype/reader.html (jana_prove.js / jana_probe.js) and write\n  python3 -I tools/ledger/jana_ledger.py --no-prove  # reuse tools/ledger/.jana-proof-cache.json\n\nRows: every SENSE the book enumerates for a ḥarf (content/rules/toc_jana.json, enumerations of kind «senses»: id J<ḥarf>.<run>.<n>), and\nthe ḥarf's first line (J<ḥarf>.h) where the book makes no such list or a probe asks for it. Each row carries the book's line verbatim.\nProbes (tools/ledger/jana_probes.json, chosen by hand): the book's own example as printed (`s`, proved a substring of the source) and the\nsame words with OUR vowels (`sv`, never shown, review pending) through SentenceAnalyzer + Murib.line; the particle's line must name the\nsense (`re`, letters folded). Status:\n    applied  — the vowelled example's line names the sense, alone;\n    offered  — it names it beside another face («أو …»): the letters do not decide, the engine offers it among its faces;\n    open ⚠   — the engine is silent on the sense or says another (`got` kept);\n    unprobed — no example of the book typed here (a verse, a shāhid line, a single word, or a sense of meaning the letters cannot show).",
+ "about": "python3 -I tools/ledger/harf_ledger.py             # probe in prototype/reader.html (mughni_prove.js / mughni_probe.js) and write\n  python3 -I tools/ledger/harf_ledger.py --no-prove  # reuse tools/ledger/.harf-proof-cache.json\n\n  content/rules/coverage_jana.json   — al-Janā al-dānī (v365-N's ledger, same ids and row shape; now every sense with a prose example\n                                       or an āya of the book's own is probed, not only the 60 hand probes);\n  content/rules/coverage_mughni.json — Mughnī al-labīb: «bab1» the senses of Bāb 1 (ids M<entry>.<run>.<n>), «bab2» the book's own\n                                       examples of the seven sentences with no maḥall and the seven with one, against\n                                       JumlaMahallEngine (owned by the naḥw lane: its misses are handed over, not fixed here).\n\nStatuses (tools/ledger/harf_probes.py): applied · offered · by sense · open ⚠ · unprobed. A hand probe (jana_probes.json,\nmughni_probes.json: the book's example with OUR vowels, `sv`, never shown, review pending) overrides the automatic one (the example\ntyped as printed, no vowels: `as_typed`).",
  "counts": {
-  "applied": 34,
-  "offered": 10,
-  "open ⚠": 16,
-  "unprobed": 297
+  "applied": 44,
+  "by sense": 42,
+  "offered": 15,
+  "open ⚠": 9,
+  "unprobed": 248
  },
- "rows_total": 357,
- "probed": 60,
+ "rows_total": 358,
+ "probed": 180,
+ "probed_by_hand": 79,
  "entries": [
   {
    "id": "J1.0.1",
@@ -22,13 +24,14 @@
    "ar": "الأول: التسوية: نحو \" سواء عليهم أأنذرتهم أم لم تنذرهم \".",
    "page": 14,
    "printed": "32",
+   "concept": "taswiya",
    "probe": {
     "s": "سواء عليهم أأنذرتهم أم لم تنذرهم",
     "sv": "سَوَاءٌ عَلَيْهِمْ أَأَنْذَرْتَهُمْ أَمْ لَمْ تُنْذِرْهُمْ",
     "w": "أَأَنْذَرْتَهُمْ",
     "re": "تسويه",
     "got": "فعل ماض، مبني علي السكون لاتصاله بضمير رفع متحرك، والضمير مضاف اليه، والتاء ضمير متصل مبني في محل رفع فاعل.",
-    "printed_ok": false
+    "by": "hand"
    },
    "status": "open",
    "warn": true
@@ -42,7 +45,18 @@
    "ar": "الثاني: التقرير: وهو توقيف المخاطب على ما يعلم ثبوته أو نفيه.",
    "page": 14,
    "printed": "32",
-   "status": "unprobed"
+   "concept": "taqrir",
+   "probe": {
+    "s": "أأنت قلت للناس: اتخذوني",
+    "sv": "أَأَنْتَ قُلْتَ لِلنَّاسِ اتَّخِذُونِي",
+    "w": "أَأَنْتَ",
+    "re": "تقرير",
+    "got": "ضمير منفصل، مبني علي الفتح.",
+    "by": "hand"
+   },
+   "status": "open",
+   "warn": true,
+   "note": "the line does not give the particle's class"
   },
   {
    "id": "J1.0.3",
@@ -53,7 +67,18 @@
    "ar": "الثالث: التوبيخ: نحو \" أأذهبتم طيباتكم، في حياتكم الدنيا \".",
    "page": 14,
    "printed": "32",
-   "status": "unprobed"
+   "concept": "inkar",
+   "probe": {
+    "s": "أأذهبتم طيباتكم، في حياتكم الدنيا",
+    "sv": "أأذهبتم طيباتكم في حياتكم الدنيا",
+    "w": "أأذهبتم",
+    "re": "انكار|توبيخ",
+    "got": "فعل ماض، مبني علي السكون لاتصاله بضمير رفع متحرك، والتاء ضمير متصل مبني في محل رفع فاعل.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "typed as printed (no vowels) the engine does not name the sense — not vowelled by hand yet"
   },
   {
    "id": "J1.0.4",
@@ -64,7 +89,9 @@
    "ar": "الرابع: التحقيق: نحو قول جرير:",
    "page": 14,
    "printed": "32",
-   "status": "unprobed"
+   "concept": "tahqiq",
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J1.0.5",
@@ -75,7 +102,18 @@
    "ar": "الخامس: التذكير: نحو \" ألم يجدك يتيماً فآوى \".",
    "page": 14,
    "printed": "32",
-   "status": "unprobed"
+   "concept": null,
+   "probe": {
+    "s": "ألم يجدك يتيماً فآوى",
+    "sv": "ألم يجدك يتيماً فآوى",
+    "w": "ألم",
+    "re": "",
+    "got": "حرف لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "no key of ours for this sense (the label is not in the concept table)"
   },
   {
    "id": "J1.0.6",
@@ -86,7 +124,18 @@
    "ar": "السادس: التهديد: نحو \" ألم نهلك الأولين \".",
    "page": 15,
    "printed": "33",
-   "status": "unprobed"
+   "concept": null,
+   "probe": {
+    "s": "ألم نهلك الأولين",
+    "sv": "ألم نهلك الأولين",
+    "w": "ألم",
+    "re": "",
+    "got": "حرف لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "no key of ours for this sense (the label is not in the concept table)"
   },
   {
    "id": "J1.0.7",
@@ -97,7 +146,18 @@
    "ar": "السابع: التنبيه: نحو \" ألم تر أن الله أنزل من السماء ماء \".",
    "page": 15,
    "printed": "33",
-   "status": "unprobed"
+   "concept": "istiftah",
+   "probe": {
+    "s": "ألم تر أن الله أنزل من السماء ماء",
+    "sv": "ألم تر أن الله أنزل من السماء ماء",
+    "w": "ألم",
+    "re": "استفتاح|تنبيه",
+    "got": "حرف لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "typed as printed (no vowels) the engine does not name the sense — not vowelled by hand yet"
   },
   {
    "id": "J1.0.8",
@@ -108,7 +168,17 @@
    "ar": "الثامن: التعجب: نحو \" ألم تر إلى الذين تولوا قوماً، غضب الله عليهم \".",
    "page": 15,
    "printed": "33",
-   "status": "unprobed"
+   "concept": "taajjub",
+   "probe": {
+    "s": "ألم تر إلى الذين تولوا قوماً، غضب الله عليهم",
+    "sv": "ألم تر إلى الذين تولوا قوماً غضب الله عليهم",
+    "w": "ألم",
+    "re": "تعجب",
+    "got": "حرف لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "by sense"
   },
   {
    "id": "J1.0.9",
@@ -119,7 +189,18 @@
    "ar": "التاسع: الاستبطاء: نحو: \" ألم يأن للذين آمنوا \".",
    "page": 15,
    "printed": "33",
-   "status": "unprobed"
+   "concept": "istibta",
+   "probe": {
+    "s": "ألم يأن للذين آمنوا",
+    "sv": "أَلَمْ يَأْنِ لِلَّذِينَ آمَنُوا",
+    "w": "أَلَمْ",
+    "re": "استبطاء",
+    "got": "حرف لا محل له من الاعراب.",
+    "by": "hand"
+   },
+   "status": "open",
+   "warn": true,
+   "note": "the line does not give the particle's class"
   },
   {
    "id": "J1.0.10",
@@ -130,7 +211,18 @@
    "ar": "العاشر: الإنكار: نحو \" أصطفى البنات على البنين \".",
    "page": 15,
    "printed": "33",
-   "status": "unprobed"
+   "concept": "inkar",
+   "probe": {
+    "s": "أصطفى البنات على البنين",
+    "sv": "أَصْطَفَى الْبَنَاتِ عَلَى الْبَنِينَ",
+    "w": "أَصْطَفَى",
+    "re": "انكار|توبيخ",
+    "got": "اسم، مرفوع وعلامه رفعه الضمه المقدره علي الالف للتعذر، مبتدا، وخبره شبه الجمله «علي البنين» متعلق بمحذوف.",
+    "by": "hand"
+   },
+   "status": "open",
+   "warn": true,
+   "note": "the line does not give the particle's class"
   },
   {
    "id": "J1.0.11",
@@ -141,7 +233,18 @@
    "ar": "الحادي عشر: التهكم: نحو \" قالوا: يا شعيب أصلاتك \".",
    "page": 15,
    "printed": "33",
-   "status": "unprobed"
+   "concept": "tahakkum",
+   "probe": {
+    "s": "قالوا: يا شعيب أصلاتك",
+    "sv": "قالوا يا شعيب أصلاتك",
+    "w": "أصلاتك",
+    "re": "تهكم",
+    "got": "فعل امر، مبني علي حذف النون، وفيه ضمير هو المفعول به، والالف ضمير متصل مبني في محل رفع فاعل.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "typed as printed (no vowels) the engine does not name the sense — not vowelled by hand yet"
   },
   {
    "id": "J1.0.12",
@@ -152,7 +255,18 @@
    "ar": "الثاني عشر: معاقبة حرف القسم: كقولك: آلله لقد كان كذا.",
    "page": 15,
    "printed": "33",
-   "status": "unprobed"
+   "concept": "qasam",
+   "probe": {
+    "s": "آلله لقد كان كذا",
+    "sv": "آلله لقد كان كذا",
+    "w": "آلله",
+    "re": "قسم",
+    "got": "اسم، مبتدا، والضمير مضاف اليه.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "typed as printed (no vowels) the engine does not name the sense — not vowelled by hand yet"
   },
   {
    "id": "J2.0.1",
@@ -163,16 +277,16 @@
    "ar": "الأول: الإلصاق: وهو أصل معانيها.",
    "page": 18,
    "printed": "36",
+   "concept": "ilsaq",
    "probe": {
     "s": "مررت بزيد",
     "sv": "مَرَرْتُ بِزَيْدٍ",
     "w": "بِزَيْدٍ",
     "re": "الصاق",
     "got": "اسم، مجرور وعلامه جره الكسره الظاهره.",
-    "printed_ok": false
+    "by": "hand"
    },
-   "status": "open",
-   "warn": true
+   "status": "by sense"
   },
   {
    "id": "J2.0.2",
@@ -183,16 +297,16 @@
    "ar": "الثاني: التعدية: وباء التعدية هي القائمة مقام الهمزة، في إيصال معنى اللازم إلى المفعول به.",
    "page": 19,
    "printed": "37",
+   "concept": "tadiya",
    "probe": {
     "s": "ذهب الله بنورهم",
     "sv": "ذَهَبَ اللَّهُ بِنُورِهِمْ",
     "w": "بِنُورِهِمْ",
     "re": "تعديه",
     "got": "اسم، مجرور، والضمير مضاف اليه.",
-    "printed_ok": false
+    "by": "hand"
    },
-   "status": "open",
-   "warn": true
+   "status": "by sense"
   },
   {
    "id": "J2.0.3",
@@ -203,16 +317,16 @@
    "ar": "الثالث: الاستعانة: وباء الاستعانة هي الداخلة على آلة الفعل.",
    "page": 20,
    "printed": "38",
+   "concept": "istiana",
    "probe": {
     "s": "كتبت بالقلم",
     "sv": "كَتَبْتُ بِالْقَلَمِ",
     "w": "بِالْقَلَمِ",
     "re": "استعانه",
     "got": "اسم، مجرور وعلامه جره الكسره الظاهره.",
-    "printed_ok": false
+    "by": "hand"
    },
-   "status": "open",
-   "warn": true
+   "status": "by sense"
   },
   {
    "id": "J2.0.4",
@@ -223,7 +337,16 @@
    "ar": "الرابع: التعليل: قال ابن مالك: هي التي تصلح غالباً في موضعها اللام.",
    "page": 21,
    "printed": "39",
-   "status": "unprobed"
+   "concept": "sabab",
+   "probe": {
+    "s": "إنكم ظلمتم أنفسكم، باتخاذكم العجل",
+    "sv": "إِنَّكُمْ ظَلَمْتُمْ أَنْفُسَكُمْ بِاتِّخَاذِكُمُ الْعِجْلَ",
+    "w": "بِاتِّخَاذِكُمُ",
+    "re": "تعليل|سببيه",
+    "got": "اسم، مجرور وعلامه جره الكسره الظاهره، والضمير مضاف اليه.",
+    "by": "hand"
+   },
+   "status": "by sense"
   },
   {
    "id": "J2.0.5",
@@ -234,7 +357,16 @@
    "ar": "الخامس: المصاحبة: ولها علامتان: إحداهما أن يحسن في موضعها مع.",
    "page": 22,
    "printed": "40",
-   "status": "unprobed"
+   "concept": "maiyya",
+   "probe": {
+    "s": "قد جاءكم الرسول بالحق",
+    "sv": "قَدْ جَاءَكُمُ الرَّسُولُ بِالْحَقِّ",
+    "w": "بِالْحَقِّ",
+    "re": "مصاحبه|معيه",
+    "got": "اسم، مجرور وعلامه جره الكسره الظاهره.",
+    "by": "hand"
+   },
+   "status": "by sense"
   },
   {
    "id": "J2.0.6",
@@ -245,7 +377,16 @@
    "ar": "السادس: الظرفية: وعلامتها أن يحسن في موضعها في.",
    "page": 22,
    "printed": "40",
-   "status": "unprobed"
+   "concept": "fi",
+   "probe": {
+    "s": "ولقد نصركم الله ببدر",
+    "sv": "وَلَقَدْ نَصَرَكُمُ اللَّهُ بِبَدْرٍ",
+    "w": "بِبَدْرٍ",
+    "re": "ظرفيه",
+    "got": "اسم، مجرور وعلامه جره الكسره الظاهره.",
+    "by": "hand"
+   },
+   "status": "by sense"
   },
   {
    "id": "J2.0.7",
@@ -256,7 +397,9 @@
    "ar": "السابع: البدل: وعلامتها أن يحسن في موضعها بدل.",
    "page": 22,
    "printed": "40",
-   "status": "unprobed"
+   "concept": "badal",
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J2.0.8",
@@ -267,16 +410,16 @@
    "ar": "الثامن: المقابلة: قال ابن مالك: هي الباء الداخلة على الأثمان والأعواض.",
    "page": 23,
    "printed": "41",
+   "concept": "muqabala",
    "probe": {
     "s": "اشتريت الفرس بألف",
     "sv": "اشْتَرَيْتُ الْفَرَسَ بِأَلْفٍ",
     "w": "بِأَلْفٍ",
     "re": "مقابله|عوض",
     "got": "اسم، مجرور وعلامه جره الكسره الظاهره.",
-    "printed_ok": false
+    "by": "hand"
    },
-   "status": "open",
-   "warn": true
+   "status": "by sense"
   },
   {
    "id": "J2.0.9",
@@ -287,7 +430,9 @@
    "ar": "التاسع: المجاوزة: وعبر بعضهم عن هذا بموافقة عن.",
    "page": 23,
    "printed": "41",
-   "status": "unprobed"
+   "concept": "mujawaza",
+   "status": "unprobed",
+   "note": "the particle's word not found in the example"
   },
   {
    "id": "J2.0.10",
@@ -298,7 +443,18 @@
    "ar": "العاشر: الاستعلاء: وعبر بعضهم عنه بموافقة على.",
    "page": 24,
    "printed": "42",
-   "status": "unprobed"
+   "concept": "istila",
+   "probe": {
+    "s": "ومن أهل الكتاب من إن تأمنه بقنطار",
+    "sv": "ومن أهل الكتاب من إن تأمنه بقنطار",
+    "w": "بقنطار",
+    "re": "استعلاء",
+    "got": "اسم.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "typed as printed (no vowels) the engine does not name the sense — not vowelled by hand yet"
   },
   {
    "id": "J2.0.11",
@@ -309,7 +465,16 @@
    "ar": "الحادي عشر: التبعيض: وعبر بعضهم عن هذا بموافقة من، يعني التبعيضية، وفي هذا المعنى خلاف، وممن ذكره الأصمعي، والفارسي في التذكرة.",
    "page": 25,
    "printed": "43",
-   "status": "unprobed"
+   "concept": "tabid",
+   "probe": {
+    "s": "يشرب بها عباد الله",
+    "sv": "يَشْرَبُ بِهَا عِبَادُ اللَّهِ",
+    "w": "بِهَا",
+    "re": "تبعيض",
+    "got": "حرف جر، لا محل له من الاعراب، والضمير المتصل به مبني في محل جر.",
+    "by": "hand"
+   },
+   "status": "by sense"
   },
   {
    "id": "J2.0.12",
@@ -320,13 +485,14 @@
    "ar": "الثاني عشر: القسم: نحو: بالله لأفعلن.",
    "page": 27,
    "printed": "45",
+   "concept": "qasam",
    "probe": {
     "s": "بالله لأفعلن",
     "sv": "بِاللَّهِ لَأَفْعَلَنَّ",
     "w": "بِاللَّهِ",
     "re": "قسم",
     "got": "الباء حرف جر وقسم، ولفظ الجلاله مقسم به مجرور وعلامه جره الكسره، والجار والمجرور متعلقان بفعل قسم محذوف تقديره «اقسم».",
-    "printed_ok": true
+    "by": "hand"
    },
    "status": "applied"
   },
@@ -339,7 +505,9 @@
    "ar": "الثالث عشر: أن تكون بمعنى إلى نحو قوله تعالى \" وقد أحسن بي \" أي: إلي.",
    "page": 27,
    "printed": "45",
-   "status": "unprobed"
+   "concept": "intiha",
+   "status": "unprobed",
+   "note": "the particle's word not found in the example"
   },
   {
    "id": "J2.1.1",
@@ -350,13 +518,14 @@
    "ar": "الأول: الفاعل.",
    "page": 30,
    "printed": "48",
+   "concept": null,
    "probe": {
     "s": "كفى بالله شهيداً",
     "sv": "كَفَى بِاللَّهِ شَهِيدًا",
     "w": "بِاللَّهِ",
     "re": "زائد",
     "got": "الباء حرف جر زائد، و«الله» فاعل «كفي» مجرور لفظا مرفوع محلا.",
-    "printed_ok": false
+    "by": "hand"
    },
    "status": "applied"
   },
@@ -369,7 +538,18 @@
    "ar": "الثاني: المفعول، وزيادتها معه غير مقيسة، مع كثرتها.",
    "page": 33,
    "printed": "51",
-   "status": "unprobed"
+   "concept": null,
+   "probe": {
+    "s": "ولا تلقوا بأيديكم إلى التهلكة",
+    "sv": "ولا تلقوا بأيديكم إلى التهلكة",
+    "w": "بأيديكم",
+    "re": "",
+    "got": "اسم، وفيه ضمير هو المفعول به.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "no key of ours for this sense (the label is not in the concept table)"
   },
   {
    "id": "J2.1.3",
@@ -380,13 +560,14 @@
    "ar": "الثالث: المبتدأ، نحو بحسبك زيد.",
    "page": 35,
    "printed": "53",
+   "concept": null,
    "probe": {
     "s": "بحسبك زيد",
     "sv": "بِحَسْبِكَ زَيْدٌ",
     "w": "بِحَسْبِكَ",
     "re": "زائد",
     "got": "اسم، مجرور وعلامه جره الكسره الظاهره، والضمير مضاف اليه.",
-    "printed_ok": false
+    "by": "hand"
    },
    "status": "open",
    "warn": true
@@ -400,13 +581,14 @@
    "ar": "الرابع: الخبر.",
    "page": 35,
    "printed": "53",
+   "concept": null,
    "probe": {
     "s": "ليس زيد بقائم",
     "sv": "لَيْسَ زَيْدٌ بِقَائِمٍ",
     "w": "بِقَائِمٍ",
     "re": "زائد",
     "got": "اسم، مجرور وعلامه جره الكسره الظاهره.",
-    "printed_ok": false
+    "by": "hand"
    },
    "status": "open",
    "warn": true
@@ -420,7 +602,9 @@
    "ar": "الخامس: النفس والعين في باب التوكيد.",
    "page": 37,
    "printed": "55",
-   "status": "unprobed"
+   "concept": "zaida",
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J2.1.6",
@@ -431,7 +615,9 @@
    "ar": "السادس: الحال المنفية، لأنها شبيهة بالخبر.",
    "page": 37,
    "printed": "55",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J3.h",
@@ -442,13 +628,14 @@
    "ar": "حرف يكون عاملاً، وغير عامل.",
    "page": 38,
    "printed": "56",
+   "concept": null,
    "probe": {
     "s": "تالله تفتأ تذكر يوسف",
     "sv": "تَاللَّهِ تَفْتَأُ تَذْكُرُ يُوسُفَ",
     "w": "تَاللَّهِ",
     "re": "قسم",
     "got": "التاء حرف جر وقسم، ولفظ الجلاله مقسم به مجرور وعلامه جره الكسره، والجار والمجرور متعلقان بفعل قسم محذوف تقديره «اقسم».",
-    "printed_ok": true
+    "by": "hand"
    },
    "status": "applied"
   },
@@ -461,6 +648,7 @@
    "ar": "حرف مهمل.",
    "page": 41,
    "printed": "59",
+   "concept": null,
    "status": "unprobed"
   },
   {
@@ -472,6 +660,7 @@
    "ar": "حرف مهمل، يزاد وقفاً بعد كاف المخاطبة، في لغة تميم، كزيادة السين في لغة بكر.",
    "page": 43,
    "printed": "61",
+   "concept": null,
    "status": "unprobed"
   },
   {
@@ -483,6 +672,7 @@
    "ar": "حرف مهمل، خلافاً لمن زعم أنها تجر إذا نابت عن رب، ولمن ذهب إلى أنها تنصب المضارع في الأجوبة.",
    "page": 43,
    "printed": "61",
+   "concept": null,
    "status": "unprobed"
   },
   {
@@ -494,13 +684,14 @@
    "ar": "الأول: التشبيه: نحو زيد كالأسد.",
    "page": 66,
    "printed": "84",
+   "concept": "tashbih",
    "probe": {
     "s": "زيد كالأسد",
     "sv": "زَيْدٌ كَالْأَسَدِ",
     "w": "كَالْأَسَدِ",
     "re": "تشبيه",
     "got": "اسم، مجرور وعلامه جره الكسره الظاهره.",
-    "printed_ok": false
+    "by": "hand"
    },
    "status": "open",
    "warn": true
@@ -514,7 +705,9 @@
    "ar": "الثاني: التعليل: ذكره الأخفش وغيره، وجعلوا منه قوله تعالى \" كم أرسلنا فيكم رسولاً \".",
    "page": 66,
    "printed": "84",
-   "status": "unprobed"
+   "concept": "sabab",
+   "status": "unprobed",
+   "note": "the particle's word not found in the example"
   },
   {
    "id": "J7.1.1",
@@ -525,7 +718,9 @@
    "ar": "الأول: أن الكاف للتشبيه وما زائدة، والأصل: كن كأنت، أي: كن مماثلاً الآن لنفسك قبل.",
    "page": 67,
    "printed": "85",
-   "status": "unprobed"
+   "concept": "zaida",
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J7.1.2",
@@ -536,7 +731,9 @@
    "ar": "الثاني: أن تكون ما كافة للكاف عن العمل، وأنت مبتدأ، وخبره محذوف.",
    "page": 67,
    "printed": "85",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J7.1.3",
@@ -547,7 +744,9 @@
    "ar": "الثالث: أن تكون ما كافة أيضاً، ومهيئة لدخول الكاف على الجملة الفعلية، وأنت مرفوع بفعل مقدر، أي: كما كنت.",
    "page": 67,
    "printed": "85",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J7.1.4",
@@ -558,7 +757,18 @@
    "ar": "الرابع: أن تكون ما موصولة، وأنت خبر مبتدأ محذوف، أي: كالذي هو أنت.",
    "page": 67,
    "printed": "85",
-   "status": "unprobed"
+   "concept": "mawsul",
+   "probe": {
+    "s": "ليس كمثله شيء",
+    "sv": "ليس كمثله شيء",
+    "w": "كمثله",
+    "re": "موصول",
+    "got": "اسم، والضمير مضاف اليه.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "typed as printed (no vowels) the engine does not name the sense — not vowelled by hand yet"
   },
   {
    "id": "J8.2.1",
@@ -569,13 +779,14 @@
    "ar": "الأول: لام كي، وهي لام التعليل.",
    "page": 97,
    "printed": "115",
+   "concept": "sabab",
    "probe": {
     "s": "جئت لتكرمني",
     "sv": "جِئْتُ لِتُكْرِمَنِي",
     "w": "لِتُكْرِمَنِي",
     "re": "تعليل|كي",
     "got": "فعل مضارع، منصوب بان مضمره جوازا بعد لام التعليل وعلامه نصبه الفتحه الظاهره، والفاعل ضمير مستتر وجوبا تقديره «انت».",
-    "printed_ok": false
+    "by": "hand"
    },
    "status": "applied"
   },
@@ -588,13 +799,14 @@
    "ar": "الثاني: لام الجحود.",
    "page": 98,
    "printed": "116",
+   "concept": "nafy_tawkid",
    "probe": {
     "s": "ما كان زيد ليذهب",
     "sv": "مَا كَانَ زَيْدٌ لِيَذْهَبَ",
     "w": "لِيَذْهَبَ",
     "re": "جحود",
     "got": "فعل مضارع، منصوب بان مضمره وجوبا بعد لام الجحود وعلامه نصبه الفتحه الظاهره، والفاعل ضمير مستتر جوازا تقديره «هو».",
-    "printed_ok": false
+    "by": "hand"
    },
    "status": "applied"
   },
@@ -607,7 +819,16 @@
    "ar": "الثالث: لام الصيرورة.",
    "page": 103,
    "printed": "121",
-   "status": "unprobed"
+   "concept": "sayrura",
+   "probe": {
+    "s": "فالتقطه آل فرعون ليكون لهم عدواً وحزناً",
+    "sv": "فَالْتَقَطَهُ آلُ فِرْعَوْنَ لِيَكُونَ لَهُمْ عَدُوًّا وَحَزَنًا",
+    "w": "لِيَكُونَ",
+    "re": "عاقبه|صيروره",
+    "got": "فعل مضارع ناقص، منصوب بان مضمره جوازا بعد لام التعليل بالحروف، واسمها ضمير مستتر جوازا تقديره «هو».",
+    "by": "hand"
+   },
+   "status": "by sense"
   },
   {
    "id": "J8.2.4",
@@ -618,7 +839,17 @@
    "ar": "الرابع: اللام الزائدة.",
    "page": 103,
    "printed": "121",
-   "status": "unprobed"
+   "concept": "zaida",
+   "probe": {
+    "s": "يريد الله ليبين لكم",
+    "sv": "يُرِيدُ اللَّهُ لِيُبَيِّنَ لَكُمْ",
+    "w": "لِيُبَيِّنَ",
+    "re": "زائد",
+    "got": "فعل مضارع، منصوب بان مضمره جوازا بعد لام التعليل، والفاعل ضمير مستتر جوازا تقديره «هو».",
+    "by": "hand"
+   },
+   "status": "open",
+   "warn": true
   },
   {
    "id": "J8.2.5",
@@ -629,7 +860,18 @@
    "ar": "الخامس: اللام التي بمعنى أن.",
    "page": 104,
    "printed": "122",
-   "status": "unprobed"
+   "concept": null,
+   "probe": {
+    "s": "يريدون ليطفئوا",
+    "sv": "يريدون ليطفئوا",
+    "w": "ليطفئوا",
+    "re": "",
+    "got": "فعل مضارع، والواو ضمير متصل مبني في محل رفع فاعل.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "no key of ours for this sense (the label is not in the concept table)"
   },
   {
    "id": "J8.2.6",
@@ -640,7 +882,18 @@
    "ar": "السادس: اللام التي بمعنى الفاء.",
    "page": 105,
    "printed": "123",
-   "status": "unprobed"
+   "concept": null,
+   "probe": {
+    "s": "فالتقطه آل فرعون ليكون لهم عدواً وحزناً",
+    "sv": "فالتقطه آل فرعون ليكون لهم عدواً وحزناً",
+    "w": "آل",
+    "re": "",
+    "got": "اسم، خبر.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "no key of ours for this sense (the label is not in the concept table)"
   },
   {
    "id": "J8.3.1",
@@ -651,7 +904,9 @@
    "ar": "الأول: الخبر، بشرطين: أحدهما أن يكون مثبتاً.",
    "page": 113,
    "printed": "131",
-   "status": "unprobed"
+   "concept": "shart",
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J8.3.2",
@@ -662,13 +917,14 @@
    "ar": "الثاني: الاسم، إذا تأخر، نحو: إن في الدار لزيداً.",
    "page": 114,
    "printed": "132",
+   "concept": null,
    "probe": {
     "s": "إن في الدار لزيداً",
     "sv": "إِنَّ فِي الدَّارِ لَزَيْدًا",
     "w": "لَزَيْدًا",
     "re": "مزحلقه|لام الابتداء|توكيد",
     "got": "اسم، منصوب وعلامه نصبه الفتحه الظاهره، اسم ان.",
-    "printed_ok": false
+    "by": "hand"
    },
    "status": "open",
    "warn": true
@@ -682,7 +938,18 @@
    "ar": "الثالث: معمول الخبر، إذا توسط بينه وبين الاسم، نحو: إن زيداً لطعامك آكل.",
    "page": 114,
    "printed": "132",
-   "status": "unprobed"
+   "concept": null,
+   "probe": {
+    "s": "إن زيداً لطعامك آكل",
+    "sv": "إن زيداً لطعامك آكل",
+    "w": "لطعامك",
+    "re": "",
+    "got": "اسم، والضمير مضاف اليه.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "no key of ours for this sense (the label is not in the concept table)"
   },
   {
    "id": "J8.3.4",
@@ -693,7 +960,18 @@
    "ar": "الرابع: الفصل بين الاسم والخبر، نحو \" إن هذا لهو القصص الحق \".",
    "page": 114,
    "printed": "132",
-   "status": "unprobed"
+   "concept": "fasl",
+   "probe": {
+    "s": "إن هذا لهو القصص الحق",
+    "sv": "إن هذا لهو القصص الحق",
+    "w": "لهو",
+    "re": "",
+    "got": "اسم، خبر ان، وهو مضاف.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "typed as printed (no vowels) the engine does not name the sense — not vowelled by hand yet"
   },
   {
    "id": "J9.0.1",
@@ -704,7 +982,9 @@
    "ar": "الأول: قولهم في القسم: م الله، بضم الميم.",
    "page": 121,
    "printed": "139",
-   "status": "unprobed"
+   "concept": "qasam",
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J9.0.2",
@@ -715,7 +995,9 @@
    "ar": "الثاني: الميم التي هي بدل من لام التعريف، في لغة طيىء.",
    "page": 122,
    "printed": "140",
-   "status": "unprobed"
+   "concept": "tarif",
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J10.0.1",
@@ -726,7 +1008,9 @@
    "ar": "الأول: نون التوكيد.",
    "page": 123,
    "printed": "141",
-   "status": "unprobed"
+   "concept": "zaida",
+   "status": "unprobed",
+   "note": "the particle's word not found in the example"
   },
   {
    "id": "J10.0.2",
@@ -737,7 +1021,9 @@
    "ar": "الثاني: التنوين.",
    "page": 126,
    "printed": "144",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "a single word"
   },
   {
    "id": "J10.1.1",
@@ -748,7 +1034,9 @@
    "ar": "الأول: تنوين التمكين.",
    "page": 126,
    "printed": "144",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J10.1.2",
@@ -759,7 +1047,9 @@
    "ar": "والثاني: تنوين التنكير.",
    "page": 127,
    "printed": "145",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "a single word"
   },
   {
    "id": "J10.1.3",
@@ -770,7 +1060,9 @@
    "ar": "والثالث: تنوين المقابلة.",
    "page": 127,
    "printed": "145",
-   "status": "unprobed"
+   "concept": "muqabala",
+   "status": "unprobed",
+   "note": "a single word"
   },
   {
    "id": "J10.1.4",
@@ -781,7 +1073,9 @@
    "ar": "والرابع: تنوين العوض.",
    "page": 127,
    "printed": "145",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "a single word"
   },
   {
    "id": "J10.1.5",
@@ -792,7 +1086,9 @@
    "ar": "والخامس: تنوين الترنم.",
    "page": 127,
    "printed": "145",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J11.h",
@@ -803,6 +1099,7 @@
    "ar": "حرف مهمل، وهو هاء السكت.",
    "page": 134,
    "printed": "152",
+   "concept": null,
    "status": "unprobed"
   },
   {
@@ -814,13 +1111,14 @@
    "ar": "الأول: العاطفة.",
    "page": 140,
    "printed": "158",
+   "concept": "jam",
    "probe": {
     "s": "اختصم زيد وعمرو",
     "sv": "اخْتَصَمَ زَيْدٌ وَعَمْرٌو",
     "w": "وَعَمْرٌو",
     "re": "عطف|معطوف",
     "got": "اسم علم، مرفوع وعلامه رفعه الضمه الظاهره، معطوف.",
-    "printed_ok": true
+    "by": "hand"
    },
    "status": "applied"
   },
@@ -833,7 +1131,9 @@
    "ar": "الأول: أن تكون للانكار نحو: أعمراه! لمن قال: رأيت عمراً.",
    "page": 157,
    "printed": "175",
-   "status": "unprobed"
+   "concept": "inkar",
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J13.0.2",
@@ -844,7 +1144,9 @@
    "ar": "الثاني: أن تكون للتذكار نحو: رأيت الرجلا، تريد الرجل، ووقفت لتتذكر ما بعده.",
    "page": 157,
    "printed": "175",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "the particle's word not found in the example"
   },
   {
    "id": "J13.0.3",
@@ -855,7 +1157,9 @@
    "ar": "الثالث: أن تكون علامة التثنية في اللغة التي تقدم ذكرها.",
    "page": 157,
    "printed": "175",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J13.0.4",
@@ -866,7 +1170,9 @@
    "ar": "الرابع: أن تكون كافة.",
    "page": 157,
    "printed": "175",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J13.0.5",
@@ -877,7 +1183,9 @@
    "ar": "الخامس: أن تكون فصلاً بين نون التوكيد ونون الإناث، في نحو: اضربنان يا نسوة.",
    "page": 158,
    "printed": "176",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "the particle's word not found in the example"
   },
   {
    "id": "J13.0.6",
@@ -888,7 +1196,9 @@
    "ar": "السادس: أن تكون للندبة، نحو: وازيداه.",
    "page": 159,
    "printed": "177",
-   "status": "unprobed"
+   "concept": "nida",
+   "status": "unprobed",
+   "note": "a single word"
   },
   {
    "id": "J13.0.7",
@@ -899,7 +1209,9 @@
    "ar": "السابع: أن تكون للاستغاثة، كقول الشاعر:",
    "page": 159,
    "printed": "177",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J13.0.8",
@@ -910,7 +1222,9 @@
    "ar": "الثامن: أن تكون للتعجب، كقول الشاعر:",
    "page": 159,
    "printed": "177",
-   "status": "unprobed"
+   "concept": "taajjub",
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J13.0.9",
@@ -921,7 +1235,9 @@
    "ar": "التاسع: أن تكون بدلاً من نون التوكيد الخفيفة، نحو \" لنسفعا \".",
    "page": 159,
    "printed": "177",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "a single word"
   },
   {
    "id": "J13.0.10",
@@ -932,7 +1248,9 @@
    "ar": "العاشر: أن تكون بدلاً من تنوين المنصوب، نحو: رأيت زيدا.",
    "page": 159,
    "printed": "177",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "the particle's word not found in the example"
   },
   {
    "id": "J14.0.1",
@@ -943,7 +1261,9 @@
    "ar": "الأول: أن تكون للإنكار، نحو: أزيد نيه.",
    "page": 162,
    "printed": "180",
-   "status": "unprobed"
+   "concept": "inkar",
+   "status": "unprobed",
+   "note": "the particle's word not found in the example"
   },
   {
    "id": "J14.0.2",
@@ -954,7 +1274,9 @@
    "ar": "الثاني: أن تكون للتذكار، نحو: قدي،",
    "page": 163,
    "printed": "181",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "a single word"
   },
   {
    "id": "J14.0.3",
@@ -965,7 +1287,9 @@
    "ar": "الثالث: أن تكون حرفاً يدل على التأنيث والخطاب.",
    "page": 163,
    "printed": "181",
-   "status": "unprobed"
+   "concept": "tanith",
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J15.0.1",
@@ -976,7 +1300,16 @@
    "ar": "الأول: أن يكون ظرفاً لما مضى، من الزمان.",
    "page": 167,
    "printed": "185",
-   "status": "unprobed"
+   "concept": "tawqit",
+   "probe": {
+    "s": "بعد إذ هديتنا",
+    "sv": "بَعْدَ إِذْ هَدَيْتَنَا",
+    "w": "إِذْ",
+    "re": "ظرف",
+    "got": "ظرف لما مضي من الزمان مبني علي السكون في محل جر مضاف اليه، مضاف الي الجمله بعده.",
+    "by": "hand"
+   },
+   "status": "applied"
   },
   {
    "id": "J15.0.2",
@@ -987,7 +1320,18 @@
    "ar": "الثاني: أن يكون ظرفاً لما يستقبل من الزمان، بمعنى إذا.",
    "page": 170,
    "printed": "188",
-   "status": "unprobed"
+   "concept": "tawqit",
+   "probe": {
+    "s": "فسوف يعلمون إذ الأغلال في أعناقهم",
+    "sv": "فسوف يعلمون إذ الأغلال في أعناقهم",
+    "w": "إذ",
+    "re": "ظرف|زمان",
+    "got": "اسم، وهو مضاف.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "typed as printed (no vowels) the engine does not name the sense — not vowelled by hand yet"
   },
   {
    "id": "J15.0.3",
@@ -998,7 +1342,9 @@
    "ar": "الثالث: أن تكون للتعليل، نحو قوله تعالى \" ولن ينفعكم",
    "page": 170,
    "printed": "188",
-   "status": "unprobed"
+   "concept": "sabab",
+   "status": "unprobed",
+   "note": "the example spans a line break"
   },
   {
    "id": "J15.0.4",
@@ -1009,7 +1355,9 @@
    "ar": "الرابع: أن تكون للمفاجأة.",
    "page": 171,
    "printed": "189",
-   "status": "unprobed"
+   "concept": "mufajaa",
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J15.0.5",
@@ -1020,7 +1368,9 @@
    "ar": "الخامس: أن تكون شرطية، فيجزم بها.",
    "page": 172,
    "printed": "190",
-   "status": "unprobed"
+   "concept": "shart",
+   "status": "unprobed",
+   "note": "the particle's word not found in the example"
   },
   {
    "id": "J15.0.6",
@@ -1031,7 +1381,18 @@
    "ar": "السادس: أن تكون زائدة.",
    "page": 173,
    "printed": "191",
-   "status": "unprobed"
+   "concept": "zaida",
+   "probe": {
+    "s": "وإذ قال ربك للملائكة",
+    "sv": "وإذ قال ربك للملائكة",
+    "w": "وإذ",
+    "re": "زائد",
+    "got": "اسم.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "typed as printed (no vowels) the engine does not name the sense — not vowelled by hand yet"
   },
   {
    "id": "J16.0.1",
@@ -1042,7 +1403,9 @@
    "ar": "الأول: أن تكون حرف تعريف، ومذهب سيبويه أنه حرف ثنائي، وهمزته همزة وصل، معتد بها في الوضع، كالاعتداد ببمزة",
    "page": 174,
    "printed": "192",
-   "status": "unprobed"
+   "concept": "tarif",
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J16.0.2",
@@ -1053,7 +1416,9 @@
    "ar": "الثاني: أن تكون للحضور.",
    "page": 177,
    "printed": "195",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "the particle's word not found in the example"
   },
   {
    "id": "J16.0.3",
@@ -1064,7 +1429,9 @@
    "ar": "الثالث: أن تكون للغلبة.",
    "page": 178,
    "printed": "196",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "the particle's word not found in the example"
   },
   {
    "id": "J16.0.4",
@@ -1075,7 +1442,9 @@
    "ar": "الرابع: أن تكون للمح الصفة.",
    "page": 178,
    "printed": "196",
-   "status": "unprobed"
+   "concept": "sifa",
+   "status": "unprobed",
+   "note": "a single word"
   },
   {
    "id": "J16.0.5",
@@ -1086,7 +1455,9 @@
    "ar": "الخامس: أن تكون زائدة لازمة.",
    "page": 179,
    "printed": "197",
-   "status": "unprobed"
+   "concept": "zaida",
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J16.0.6",
@@ -1097,7 +1468,9 @@
    "ar": "السادس: أن تكون زائدة غير لازمة.",
    "page": 179,
    "printed": "197",
-   "status": "unprobed"
+   "concept": "zaida",
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J16.0.7",
@@ -1108,7 +1481,9 @@
    "ar": "السابع: أن تكون عوضاً من الضمير.",
    "page": 180,
    "printed": "198",
-   "status": "unprobed"
+   "concept": "damir",
+   "status": "unprobed",
+   "note": "the particle's word not found in the example"
   },
   {
    "id": "J16.0.8",
@@ -1119,7 +1494,9 @@
    "ar": "الثامن: أن تكون عوضاً من الهمزة.",
    "page": 181,
    "printed": "199",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J16.0.9",
@@ -1130,7 +1507,9 @@
    "ar": "التاسع: أن تكون للتعظيم والتفخيم.",
    "page": 182,
    "printed": "200",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J16.0.10",
@@ -1141,7 +1520,9 @@
    "ar": "العاشر: أن تكون بقية الذي.",
    "page": 183,
    "printed": "201",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J16.0.11",
@@ -1152,7 +1533,9 @@
    "ar": "الحادي عشر: الموصولة.",
    "page": 184,
    "printed": "202",
-   "status": "unprobed"
+   "concept": "mawsul",
+   "status": "unprobed",
+   "note": "a single word"
   },
   {
    "id": "J17.0.1",
@@ -1163,13 +1546,14 @@
    "ar": "الأول: أم المتصلة، وهي المعادلة لهمزة التسوية، نحو \"",
    "page": 186,
    "printed": "204",
+   "concept": "taswiya",
    "probe": {
     "s": "أقام زيد أم قعد",
     "sv": "أَقَامَ زَيْدٌ أَمْ قَعَدَ",
     "w": "أَمْ",
     "re": "متصله|معادله",
-    "got": "حرف عطف — «ام» المتصله ان سبقتها همزه استفهام او تسويه، والا فالمنقطعه بمعني «بل»، لا محل له من الاعراب.",
-    "printed_ok": true
+    "got": "حرف عطف، متصله ان تقدمتها همزه التسويه او التعيين، والا فمنقطعه بمعني «بل»، لا محل له من الاعراب.",
+    "by": "hand"
    },
    "status": "offered"
   },
@@ -1182,7 +1566,17 @@
    "ar": "الثاني: أم المنقطعة.",
    "page": 187,
    "printed": "205",
-   "status": "unprobed"
+   "concept": "munqatia",
+   "probe": {
+    "s": "أم هل تستوي الظلمات والنور",
+    "sv": "أم هل تستوي الظلمات والنور",
+    "w": "أم",
+    "re": "منقطعه|اضراب",
+    "got": "حرف عطف، متصله ان تقدمتها همزه التسويه او التعيين، والا فمنقطعه بمعني «بل»، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "offered"
   },
   {
    "id": "J17.0.3",
@@ -1193,7 +1587,18 @@
    "ar": "الثالث: أم الزائدة.",
    "page": 188,
    "printed": "206",
-   "status": "unprobed"
+   "concept": "zaida",
+   "probe": {
+    "s": "أم يقولون افتراه",
+    "sv": "أم يقولون افتراه",
+    "w": "أم",
+    "re": "زائد",
+    "got": "حرف عطف، متصله ان تقدمتها همزه التسويه او التعيين، والا فمنقطعه بمعني «بل»، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "typed as printed (no vowels) the engine does not name the sense — not vowelled by hand yet"
   },
   {
    "id": "J17.0.4",
@@ -1204,7 +1609,9 @@
    "ar": "الرابع: أم التي هي حرف تعريف، في لغة طيىء، وقيل لغة حمير.",
    "page": 189,
    "printed": "207",
-   "status": "unprobed"
+   "concept": "tarif",
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J18.0.1",
@@ -1215,7 +1622,9 @@
    "ar": "الأول: إن الشرطية، وهو حرف يجزم فعلين.",
    "page": 189,
    "printed": "207",
-   "status": "unprobed"
+   "concept": "shart",
+   "status": "unprobed",
+   "note": "the particle's word not found in the example"
   },
   {
    "id": "J18.0.2",
@@ -1226,13 +1635,14 @@
    "ar": "الثاني: إن المخففة من الثقيلة.",
    "page": 190,
    "printed": "208",
+   "concept": "mukhaffafa",
    "probe": {
     "s": "إن زيد لقائم",
     "sv": "إِنْ زَيْدٌ لَقَائِمٌ",
     "w": "إِنْ",
     "re": "مخففه",
     "got": "مخففه من الثقيله مهمله، حرف توكيد مبني علي السكون لا محل له من الاعراب — واللام في «لقائم» هي الفارقه بينها وبين النافيه.",
-    "printed_ok": false
+    "by": "hand"
    },
    "status": "applied"
   },
@@ -1245,13 +1655,14 @@
    "ar": "الثالث: إن النافية، وهي ضربان: عاملة، وغير عاملة.",
    "page": 191,
    "printed": "209",
+   "concept": "nafy",
    "probe": {
     "s": "إن الكافرون. إلا في غرور",
     "sv": "إِنِ الْكَافِرُونَ إِلَّا فِي غُرُورٍ",
     "w": "إِنِ",
     "re": "نافيه|نفي",
     "got": "نافيه بمعني «ما»، مهمله (انتقض نفيها ب«الا»)، حرف مبني علي السكون لا محل له من الاعراب.",
-    "printed_ok": false
+    "by": "hand"
    },
    "status": "applied"
   },
@@ -1264,13 +1675,14 @@
    "ar": "الرابع: إن الزائدة، وهي ضربان: كافة، وغير كافة.",
    "page": 192,
    "printed": "210",
+   "concept": "zaida",
    "probe": {
     "s": "ما إن زيد قائم",
     "sv": "مَا إِنْ زَيْدٌ قَائِمٌ",
     "w": "إِنْ",
     "re": "زائد",
     "got": "حرف زائد لتوكيد النفي، مبني علي السكون لا محل له من الاعراب.",
-    "printed_ok": false
+    "by": "hand"
    },
    "status": "applied"
   },
@@ -1283,7 +1695,9 @@
    "ar": "الخامس: إن التي هي بقية إما.",
    "page": 193,
    "printed": "211",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J18.0.6",
@@ -1294,7 +1708,18 @@
    "ar": "السادس: إن التي بمعنى إذ.",
    "page": 194,
    "printed": "212",
-   "status": "unprobed"
+   "concept": null,
+   "probe": {
+    "s": "وذروا ما بقي من الربا، إن كنتم مؤمنين",
+    "sv": "وذروا ما بقي من الربا إن كنتم مؤمنين",
+    "w": "إن",
+    "re": "",
+    "got": "حرف لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "no key of ours for this sense (the label is not in the concept table)"
   },
   {
    "id": "J18.0.7",
@@ -1305,7 +1730,18 @@
    "ar": "السابع: إن التي بمعنى قد.",
    "page": 196,
    "printed": "214",
-   "status": "unprobed"
+   "concept": null,
+   "probe": {
+    "s": "فذكر، إن نفعت الذكرى",
+    "sv": "فذكر إن نفعت الذكرى",
+    "w": "إن",
+    "re": "",
+    "got": "حرف لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "no key of ours for this sense (the label is not in the concept table)"
   },
   {
    "id": "J19.0.1",
@@ -1316,13 +1752,14 @@
    "ar": "الأول: المصدرية.",
    "page": 198,
    "printed": "216",
+   "concept": "masdariyya",
    "probe": {
     "s": "أعجبني أن فعلت",
     "sv": "أَعْجَبَنِي أَنْ فَعَلْتَ",
     "w": "أَنْ",
     "re": "مصدري",
     "got": "حرف مصدري والماضي بعده مبني — او مخففه من الثقيله ان كان الفعل دعاء — او تفسيريه ان سبقتها جمله فيها معني القول دون حروفه؛ والماضي بعدها لا يحسم، لا محل له من الاعراب.",
-    "printed_ok": true
+    "by": "hand"
    },
    "status": "offered"
   },
@@ -1335,7 +1772,17 @@
    "ar": "الثاني: المخففة من الثقيلة.",
    "page": 199,
    "printed": "217",
-   "status": "unprobed"
+   "concept": "mukhaffafa",
+   "probe": {
+    "s": "أن يا إبراهيم، قد صدقت الرؤيا",
+    "sv": "أن يا إبراهيم قد صدقت الرؤيا",
+    "w": "أن",
+    "re": "مخففه",
+    "got": "حرف مصدري ونصب — او مخففه من الثقيله، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "offered"
   },
   {
    "id": "J19.0.3",
@@ -1346,16 +1793,16 @@
    "ar": "الثالث: أن المفسرة، وهي التي يحسن في موضعها أي،",
    "page": 202,
    "printed": "220",
+   "concept": "mufassira",
    "probe": {
     "s": "أشرت إليه أن لا تفعل",
     "sv": "أَشَرْتُ إِلَيْهِ أَنْ لَا تَفْعَلْ",
     "w": "أَنْ",
     "re": "تفسير|مفسره",
-    "got": "حرف مصدري ونصب — او مخففه من الثقيله، لا محل له من الاعراب.",
-    "printed_ok": false
+    "got": "حرف مصدري ونصب — او مخففه من الثقيله، او مفسره بمعني «اي»، لا محل له من الاعراب.",
+    "by": "hand"
    },
-   "status": "open",
-   "warn": true
+   "status": "offered"
   },
   {
    "id": "J19.0.4",
@@ -1366,13 +1813,14 @@
    "ar": "الرابع: أن الزائدة.",
    "page": 203,
    "printed": "221",
+   "concept": "zaida",
    "probe": {
     "s": "فلما أن جاء البشير",
     "sv": "فَلَمَّا أَنْ جَاءَ الْبَشِيرُ",
     "w": "أَنْ",
     "re": "زائد",
     "got": "حرف زائد بعد «لما» — او حرف مصدري والماضي بعده مبني — او مخففه من الثقيله ان كان الفعل دعاء — او تفسيريه ان سبقتها جمله فيها معني القول دون حروفه؛ والماضي بعدها لا يحسم، لا محل له من الاعراب.",
-    "printed_ok": false
+    "by": "hand"
    },
    "status": "offered"
   },
@@ -1385,7 +1833,18 @@
    "ar": "الخامس: أن تكون شرطية، تفيد المجازاة.",
    "page": 205,
    "printed": "223",
-   "status": "unprobed"
+   "concept": "shart",
+   "probe": {
+    "s": "أن تضل إحداهما فتذكر",
+    "sv": "أن تضل إحداهما فتذكر",
+    "w": "أن",
+    "re": "شرط",
+    "got": "حرف مصدري ونصب — او مخففه من الثقيله، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "typed as printed (no vowels) the engine does not name the sense — not vowelled by hand yet"
   },
   {
    "id": "J19.0.6",
@@ -1396,7 +1855,18 @@
    "ar": "السادس: أن تكون نافية بمعنى لا.",
    "page": 206,
    "printed": "224",
-   "status": "unprobed"
+   "concept": "nafy",
+   "probe": {
+    "s": "قل: إن الهدى هدى الله أن يؤتى أحد",
+    "sv": "قل إن الهدى هدى الله أن يؤتى أحد",
+    "w": "أن",
+    "re": "نفي|نافيه",
+    "got": "حرف لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "typed as printed (no vowels) the engine does not name the sense — not vowelled by hand yet"
   },
   {
    "id": "J19.0.7",
@@ -1407,7 +1877,17 @@
    "ar": "السابع: أن تكون بمعنى لئلا.",
    "page": 206,
    "printed": "224",
-   "status": "unprobed"
+   "concept": "sabab",
+   "probe": {
+    "s": "يبين الله لكم أن تضلوا",
+    "sv": "يبين الله لكم أن تضلوا",
+    "w": "أن",
+    "re": "تعليل|سببيه",
+    "got": "حرف مصدري ونصب — او مخففه من الثقيله، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "by sense"
   },
   {
    "id": "J19.0.8",
@@ -1418,7 +1898,18 @@
    "ar": "الثامن: أن تكون بمعنى إذ مع الماضي.",
    "page": 207,
    "printed": "225",
-   "status": "unprobed"
+   "concept": null,
+   "probe": {
+    "s": "بل عجبوا أن جاءهم",
+    "sv": "بل عجبوا أن جاءهم",
+    "w": "أن",
+    "re": "",
+    "got": "حرف مصدري ونصب — او مخففه من الثقيله، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "no key of ours for this sense (the label is not in the concept table)"
   },
   {
    "id": "J19.0.9",
@@ -1429,7 +1920,17 @@
    "ar": "التاسع: أن تكون بمعنى إن المخففة من الثقيلة.",
    "page": 207,
    "printed": "225",
-   "status": "unprobed"
+   "concept": "mukhaffafa",
+   "probe": {
+    "s": "أن كان زيد لعالماً",
+    "sv": "أن كان زيد لعالماً",
+    "w": "أن",
+    "re": "مخففه",
+    "got": "حرف مصدري ونصب — او مخففه من الثقيله، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "offered"
   },
   {
    "id": "J19.0.10",
@@ -1440,7 +1941,9 @@
    "ar": "العاشر: أن تكون جازمة.",
    "page": 208,
    "printed": "226",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J20.0.1",
@@ -1451,16 +1954,16 @@
    "ar": "الأول: الشك.",
    "page": 210,
    "printed": "228",
+   "concept": "shakk",
    "probe": {
     "s": "قام زيد أو عمرو",
     "sv": "قَامَ زَيْدٌ أَوْ عَمْرٌو",
     "w": "أَوْ",
     "re": "شك",
     "got": "حرف عطف، لا محل له من الاعراب.",
-    "printed_ok": false
+    "by": "hand"
    },
-   "status": "open",
-   "warn": true
+   "status": "by sense"
   },
   {
    "id": "J20.0.3",
@@ -1471,13 +1974,14 @@
    "ar": "الثالث: التخيير.",
    "page": 210,
    "printed": "228",
+   "concept": "takhyir",
    "probe": {
     "s": "خذ ديناراً أو ثوباً",
     "sv": "خُذْ دِينَارًا أَوْ ثَوْبًا",
     "w": "أَوْ",
     "re": "تخيير",
     "got": "حرف عطف للتخيير او الاباحه، لا محل له من الاعراب.",
-    "printed_ok": true
+    "by": "hand"
    },
    "status": "offered"
   },
@@ -1490,13 +1994,14 @@
    "ar": "الرابع: الإباحة.",
    "page": 210,
    "printed": "228",
+   "concept": "ibaha",
    "probe": {
     "s": "جالس الحسن أو ابن سيرين",
     "sv": "جَالِسِ الْحَسَنَ أَوِ ابْنَ سِيرِينَ",
     "w": "أَوِ",
     "re": "اباحه",
     "got": "حرف عطف للتخيير او الاباحه، لا محل له من الاعراب.",
-    "printed_ok": false
+    "by": "hand"
    },
    "status": "offered"
   },
@@ -1509,16 +2014,16 @@
    "ar": "الخامس: التقسيم.",
    "page": 210,
    "printed": "228",
+   "concept": "taqsim",
    "probe": {
     "s": "الكلمة اسم أو فعل أو حرف",
     "sv": "الْكَلِمَةُ اسْمٌ أَوْ فِعْلٌ أَوْ حَرْفٌ",
     "w": "أَوْ",
     "re": "تقسيم",
     "got": "حرف عطف، لا محل له من الاعراب.",
-    "printed_ok": false
+    "by": "hand"
    },
-   "status": "open",
-   "warn": true
+   "status": "by sense"
   },
   {
    "id": "J20.0.6",
@@ -1529,7 +2034,18 @@
    "ar": "السادس: الإضراب.",
    "page": 211,
    "printed": "229",
-   "status": "unprobed"
+   "concept": "idrab",
+   "probe": {
+    "s": "وأرسلناه إلى مئة ألف أو يزيدون",
+    "sv": "وأرسلناه إلى مئة ألف أو يزيدون",
+    "w": "أو",
+    "re": "اضراب",
+    "got": "حرف عطف، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "typed as printed (no vowels) the engine does not name the sense — not vowelled by hand yet"
   },
   {
    "id": "J20.0.7",
@@ -1540,7 +2056,18 @@
    "ar": "السابع: معنى الواو.",
    "page": 211,
    "printed": "229",
-   "status": "unprobed"
+   "concept": null,
+   "probe": {
+    "s": "أو يزيدون",
+    "sv": "أو يزيدون",
+    "w": "أو",
+    "re": "",
+    "got": "حرف عطف، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "no key of ours for this sense (the label is not in the concept table)"
   },
   {
    "id": "J20.0.8",
@@ -1551,7 +2078,9 @@
    "ar": "الثامن: معنى ولا.",
    "page": 212,
    "printed": "230",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "the example spans a line break"
   },
   {
    "id": "J21.h",
@@ -1562,6 +2091,7 @@
    "ar": "حرف من حروف النداء، حكاه الأخفش، والكوفيون.",
    "page": 214,
    "printed": "232",
+   "concept": null,
    "status": "unprobed"
   },
   {
@@ -1573,13 +2103,14 @@
    "ar": "الأول: أن يكون حرف نداء، كقولك: أي زيد.",
    "page": 215,
    "printed": "233",
+   "concept": "nida",
    "probe": {
     "s": "أي زيد",
     "sv": "أَيْ زَيْدُ",
     "w": "أَيْ",
     "re": "نداء",
     "got": "حرف نداء، لا محل له من الاعراب.",
-    "printed_ok": false
+    "by": "hand"
    },
    "status": "applied"
   },
@@ -1592,7 +2123,9 @@
    "ar": "الثاني: أن تكون حرف تفسير، كقول الشاعر:",
    "page": 215,
    "printed": "233",
-   "status": "unprobed"
+   "concept": "mufassira",
+   "status": "unprobed",
+   "note": "the particle's word not found in the example"
   },
   {
    "id": "J23.h",
@@ -1603,6 +2136,7 @@
    "ar": "حرف بمعنى نعم.",
    "page": 216,
    "printed": "234",
+   "concept": null,
    "status": "unprobed"
   },
   {
@@ -1614,13 +2148,14 @@
    "ar": "الأول: أن تقع بعده جملة.",
    "page": 217,
    "printed": "235",
+   "concept": null,
    "probe": {
     "s": "قام زيد بل عمرو",
     "sv": "قَامَ زَيْدٌ بَلْ عَمْرٌو",
     "w": "بَلْ",
     "re": "اضراب|عطف",
     "got": "حرف عطف واضراب، لا محل له من الاعراب.",
-    "printed_ok": true
+    "by": "hand"
    },
    "status": "applied"
   },
@@ -1633,7 +2168,18 @@
    "ar": "والثاني: أن يقع بعده مفرد.",
    "page": 217,
    "printed": "235",
-   "status": "unprobed"
+   "concept": null,
+   "probe": {
+    "s": "أم يقولون: به جنة. بل جاءهم بالحق",
+    "sv": "أم يقولون به جنة بل جاءهم بالحق",
+    "w": "بل",
+    "re": "",
+    "got": "حرف عطف، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "no key of ours for this sense (the label is not in the concept table)"
   },
   {
    "id": "J25.0.1",
@@ -1644,7 +2190,17 @@
    "ar": "الأول: أن يكون اسم إشارة.",
    "page": 220,
    "printed": "238",
-   "status": "unprobed"
+   "concept": "ism",
+   "probe": {
+    "s": "ذا للقريب",
+    "sv": "ذا للقريب",
+    "w": "ذا",
+    "re": "اسم",
+    "got": "اسم، مبتدا، وهو مضاف.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "applied"
   },
   {
    "id": "J25.0.2",
@@ -1655,7 +2211,9 @@
    "ar": "الثاني: أن يكون موصولاً بمعنى الذي وفروعه.",
    "page": 221,
    "printed": "239",
-   "status": "unprobed"
+   "concept": "mawsul",
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J25.0.3",
@@ -1666,7 +2224,18 @@
    "ar": "الثالث: أن يكون ملغى.",
    "page": 221,
    "printed": "239",
-   "status": "unprobed"
+   "concept": null,
+   "probe": {
+    "s": "من ذا الذي يقرض الله قرضاً حسناً",
+    "sv": "من ذا الذي يقرض الله قرضاً حسناً",
+    "w": "ذا",
+    "re": "",
+    "got": "اسم، مبني لا يتغير اخره، وهو مضاف.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "no key of ours for this sense (the label is not in the concept table)"
   },
   {
    "id": "J25.0.4",
@@ -1677,7 +2246,18 @@
    "ar": "الرابع: أن يكون ذا بمعنى: صاحب.",
    "page": 223,
    "printed": "241",
-   "status": "unprobed"
+   "concept": null,
+   "probe": {
+    "s": "رأيت ذا مال",
+    "sv": "رأيت ذا مال",
+    "w": "ذا",
+    "re": "",
+    "got": "اسم، مفعول به.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "no key of ours for this sense (the label is not in the concept table)"
   },
   {
    "id": "J26.0.1",
@@ -1688,7 +2268,9 @@
    "ar": "الأول: أن تكون حرف جر.",
    "page": 227,
    "printed": "245",
-   "status": "unprobed"
+   "concept": "jarr",
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J26.1.1",
@@ -1699,16 +2281,16 @@
    "ar": "الأول: المجاوزة.",
    "page": 227,
    "printed": "245",
+   "concept": "mujawaza",
    "probe": {
     "s": "رغبت عن اللهو",
     "sv": "رَغِبْتُ عَنِ اللَّهْوِ",
     "w": "عَنِ",
     "re": "مجاوزه",
     "got": "حرف جر، لا محل له من الاعراب.",
-    "printed_ok": false
+    "by": "hand"
    },
-   "status": "open",
-   "warn": true
+   "status": "by sense"
   },
   {
    "id": "J26.1.2",
@@ -1719,7 +2301,17 @@
    "ar": "الثاني: البدل، نحو \" واتقوا يوماً لا تجزي نفس عن نفس شيئاً \"، وقولهم: حج فلان عن أبيه، وقضى عنه ديناً، وقول الآخر:",
    "page": 227,
    "printed": "245",
-   "status": "unprobed"
+   "concept": "badal",
+   "probe": {
+    "s": "واتقوا يوماً لا تجزي نفس عن نفس شيئاً",
+    "sv": "واتقوا يوماً لا تجزي نفس عن نفس شيئاً",
+    "w": "عن",
+    "re": "بدل",
+    "got": "حرف جر، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "by sense"
   },
   {
    "id": "J26.1.3",
@@ -1730,7 +2322,9 @@
    "ar": "الثالث: الاستعلاء.",
    "page": 228,
    "printed": "246",
-   "status": "unprobed"
+   "concept": "istila",
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J26.1.4",
@@ -1741,7 +2335,9 @@
    "ar": "الرابع: الاستعانة.",
    "page": 228,
    "printed": "246",
-   "status": "unprobed"
+   "concept": "istiana",
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J26.1.5",
@@ -1752,7 +2348,17 @@
    "ar": "الخامس: التعليل: كقوله تعالى \" وما كان استغفار إبراهيم لأبيه إلا عن موعدة \"، وقوله تعالى \" وما نحن بتاركي آلهتنا عن قولك \".",
    "page": 229,
    "printed": "247",
-   "status": "unprobed"
+   "concept": "sabab",
+   "probe": {
+    "s": "وما كان استغفار إبراهيم لأبيه إلا عن موعدة",
+    "sv": "وما كان استغفار إبراهيم لأبيه إلا عن موعدة",
+    "w": "عن",
+    "re": "تعليل|سببيه",
+    "got": "حرف جر، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "by sense"
   },
   {
    "id": "J26.1.6",
@@ -1763,7 +2369,17 @@
    "ar": "السادس: أن تكون بمعنى بعد، كقوله تعالى \" لتركبن طبقاً عن طبق \".",
    "page": 229,
    "printed": "247",
-   "status": "unprobed"
+   "concept": "bada",
+   "probe": {
+    "s": "لتركبن طبقاً عن طبق",
+    "sv": "لتركبن طبقاً عن طبق",
+    "w": "عن",
+    "re": "",
+    "got": "حرف جر، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "by sense"
   },
   {
    "id": "J26.1.7",
@@ -1774,7 +2390,9 @@
    "ar": "السابع: أن تكون بمعنى في، كقول الشاعر:",
    "page": 229,
    "printed": "247",
-   "status": "unprobed"
+   "concept": "fi",
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J26.1.8",
@@ -1785,7 +2403,9 @@
    "ar": "الثامن: أن تزاد عوضاً، كقول الشاعر:",
    "page": 230,
    "printed": "248",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J27.0.1",
@@ -1796,16 +2416,16 @@
    "ar": "الأول: الظرفية.",
    "page": 232,
    "printed": "250",
+   "concept": "fi",
    "probe": {
     "s": "ولكم في القصاص حياة",
     "sv": "وَلَكُمْ فِي الْقِصَاصِ حَيَاةٌ",
     "w": "فِي",
     "re": "ظرفيه",
     "got": "حرف جر، لا محل له من الاعراب.",
-    "printed_ok": false
+    "by": "hand"
    },
-   "status": "open",
-   "warn": true
+   "status": "by sense"
   },
   {
    "id": "J27.0.2",
@@ -1816,7 +2436,17 @@
    "ar": "الثاني: المصاحبة، نحو \" ادخلوا في أمم \" أي: مع أمم.",
    "page": 232,
    "printed": "250",
-   "status": "unprobed"
+   "concept": "maiyya",
+   "probe": {
+    "s": "ادخلوا في أمم",
+    "sv": "ادخلوا في أمم",
+    "w": "في",
+    "re": "مصاحبه|معيه",
+    "got": "حرف جر، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "by sense"
   },
   {
    "id": "J27.0.3",
@@ -1827,7 +2457,18 @@
    "ar": "الثالث: التعليل، نحو \" لمسكم فيما أخذتم \"، \" قالت: فذلكن الذي لمتنني فيه \".",
    "page": 232,
    "printed": "250",
-   "status": "unprobed"
+   "concept": "sabab",
+   "probe": {
+    "s": "لمسكم فيما أخذتم",
+    "sv": "لمسكم فيما أخذتم",
+    "w": "فيما",
+    "re": "تعليل|سببيه",
+    "got": "اسم، مبني لا يتغير اخره.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "typed as printed (no vowels) the engine does not name the sense — not vowelled by hand yet"
   },
   {
    "id": "J27.0.4",
@@ -1838,7 +2479,17 @@
    "ar": "الرابع: المقايسة، نحو \" فما الحياة الدنيا في الآخهرة إلا متاع \"، \" فما متاع الحياة الدنيا في الآخرة إلا قليل \".",
    "page": 233,
    "printed": "251",
-   "status": "unprobed"
+   "concept": "muqayasa",
+   "probe": {
+    "s": "فما الحياة الدنيا في الآخهرة إلا متاع",
+    "sv": "فما الحياة الدنيا في الآخهرة إلا متاع",
+    "w": "في",
+    "re": "",
+    "got": "حرف جر، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "by sense"
   },
   {
    "id": "J27.0.5",
@@ -1849,7 +2500,17 @@
    "ar": "الخامس: أن تكون بمعنى على، نحو \" ولأصلبنكم، في جذوع النخل \" أي: على جذوع النخل.",
    "page": 233,
    "printed": "251",
-   "status": "unprobed"
+   "concept": "istila",
+   "probe": {
+    "s": "ولأصلبنكم، في جذوع النخل",
+    "sv": "ولأصلبنكم في جذوع النخل",
+    "w": "في",
+    "re": "استعلاء",
+    "got": "حرف جر، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "by sense"
   },
   {
    "id": "J27.0.6",
@@ -1860,7 +2521,16 @@
    "ar": "السادس: أن تكون بمعنى الباء، كقول الشاعر:",
    "page": 233,
    "printed": "251",
-   "status": "unprobed"
+   "concept": "ba",
+   "probe": {
+    "s": "يذرؤكم فيه",
+    "sv": "يَذْرَؤُكُمْ فِيهِ",
+    "w": "فِيهِ",
+    "re": "(no line names it)",
+    "got": "حرف جر، لا محل له من الاعراب، والضمير المتصل به مبني في محل جر.",
+    "by": "hand"
+   },
+   "status": "by sense"
   },
   {
    "id": "J27.0.7",
@@ -1871,7 +2541,17 @@
    "ar": "السابع: أن تكون بمعنى إلى، كقوله تعالى \" فردوا أيديهم في أفواههم \"، أي: إلى أفواههم.",
    "page": 234,
    "printed": "252",
-   "status": "unprobed"
+   "concept": "intiha",
+   "probe": {
+    "s": "فردوا أيديهم في أفواههم",
+    "sv": "فردوا أيديهم في أفواههم",
+    "w": "في",
+    "re": "انتهاء",
+    "got": "حرف جر، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "by sense"
   },
   {
    "id": "J27.0.8",
@@ -1882,7 +2562,9 @@
    "ar": "الثامن: أن تكون بمعنى من، كقول امرىء القيس:",
    "page": 234,
    "printed": "252",
-   "status": "unprobed"
+   "concept": "min",
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J27.0.9",
@@ -1893,7 +2575,18 @@
    "ar": "التاسع: أن تكون زائدة.",
    "page": 234,
    "printed": "252",
-   "status": "unprobed"
+   "concept": "zaida",
+   "probe": {
+    "s": "اركبوا فيها",
+    "sv": "اركبوا فيها",
+    "w": "فيها",
+    "re": "زائد",
+    "got": "حرف جر، لا محل له من الاعراب، والضمير المتصل به مبني في محل جر.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "typed as printed (no vowels) the engine does not name the sense — not vowelled by hand yet"
   },
   {
    "id": "J28.0.1",
@@ -1904,7 +2597,9 @@
    "ar": "الأول: أن تكون بمعنى حسب.",
    "page": 235,
    "printed": "253",
-   "status": "unprobed"
+   "concept": "hasb",
+   "status": "unprobed",
+   "note": "a single word"
   },
   {
    "id": "J28.0.2",
@@ -1915,7 +2610,18 @@
    "ar": "الثاني: أن تكون اسم فعل بمعنى كفى.",
    "page": 235,
    "printed": "253",
-   "status": "unprobed"
+   "concept": "ism_fil",
+   "probe": {
+    "s": "يين في معنى قد",
+    "sv": "يين في معنى قد",
+    "w": "قد",
+    "re": "اسم فعل",
+    "got": "حرف تحقيق او تقليل، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "typed as printed (no vowels) the engine does not name the sense — not vowelled by hand yet"
   },
   {
    "id": "J28.1.1",
@@ -1926,13 +2632,14 @@
    "ar": "الأول: التوقع.",
    "page": 238,
    "printed": "256",
+   "concept": "tawaqqu",
    "probe": {
     "s": "قد يخرج زيد",
     "sv": "قَدْ يَخْرُجُ زَيْدٌ",
     "w": "قَدْ",
     "re": "توقع",
     "got": "حرف تحقيق او تقليل او توقع، لا محل له من الاعراب.",
-    "printed_ok": true
+    "by": "hand"
    },
    "status": "offered"
   },
@@ -1945,7 +2652,9 @@
    "ar": "الثاني: التقريب.",
    "page": 238,
    "printed": "256",
-   "status": "unprobed"
+   "concept": "taqrib",
+   "status": "unprobed",
+   "note": "the example spans a line break"
   },
   {
    "id": "J28.1.3",
@@ -1956,13 +2665,14 @@
    "ar": "الثالث: التقليل.",
    "page": 239,
    "printed": "257",
+   "concept": "taqlil",
    "probe": {
     "s": "إن البخيل قد يجود",
     "sv": "إِنَّ الْبَخِيلَ قَدْ يَجُودُ",
     "w": "قَدْ",
     "re": "تقليل",
     "got": "حرف تحقيق او تقليل او توقع، لا محل له من الاعراب.",
-    "printed_ok": true
+    "by": "hand"
    },
    "status": "offered"
   },
@@ -1975,7 +2685,17 @@
    "ar": "الرابع: التكثير.",
    "page": 240,
    "printed": "258",
-   "status": "unprobed"
+   "concept": "takthir",
+   "probe": {
+    "s": "قد نرى تقلب وجهك في السماء",
+    "sv": "قد نرى تقلب وجهك في السماء",
+    "w": "قد",
+    "re": "تكثير",
+    "got": "حرف تحقيق او تقليل او توقع، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "by sense"
   },
   {
    "id": "J28.1.5",
@@ -1986,15 +2706,16 @@
    "ar": "الخامس: التحقيق.",
    "page": 241,
    "printed": "259",
+   "concept": "tahqiq",
    "probe": {
     "s": "قد أفلح المؤمنون",
     "sv": "قَدْ أَفْلَحَ الْمُؤْمِنُونَ",
     "w": "قَدْ",
     "re": "تحقيق",
-    "got": "حرف تحقيق او تقليل، لا محل له من الاعراب.",
-    "printed_ok": true
+    "got": "حرف تحقيق، لا محل له من الاعراب.",
+    "by": "hand"
    },
-   "status": "offered"
+   "status": "applied"
   },
   {
    "id": "J29.h",
@@ -2005,6 +2726,7 @@
    "ar": "اسم لعدد مبهم الجنس، والمقدار.",
    "page": 243,
    "printed": "261",
+   "concept": null,
    "status": "unprobed"
   },
   {
@@ -2016,7 +2738,17 @@
    "ar": "الأول: أن تكون حرف جر، بمعنى لام التعليل.",
    "page": 243,
    "printed": "261",
-   "status": "unprobed"
+   "concept": "sabab",
+   "probe": {
+    "s": "جئت كي تكرمني",
+    "sv": "جئت كي تكرمني",
+    "w": "كي",
+    "re": "تعليل|سببيه",
+    "got": "حرف مصدري ونصب واللام مقدره قبله، او حرف تعليل وجر و«ان» مضمره بعده، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "offered"
   },
   {
    "id": "J30.0.2",
@@ -2027,13 +2759,14 @@
    "ar": "الثاني: أن تكون حرفاً مصدرياً، بمعنى أن.",
    "page": 245,
    "printed": "263",
+   "concept": "masdariyya",
    "probe": {
     "s": "جئت كي تكرمني",
     "sv": "جِئْتُ كَيْ تُكْرِمَنِي",
     "w": "كَيْ",
     "re": "مصدري|نصب",
     "got": "حرف مصدري ونصب واللام مقدره قبله، او حرف تعليل وجر و«ان» مضمره بعده، لا محل له من الاعراب.",
-    "printed_ok": true
+    "by": "hand"
    },
    "status": "offered"
   },
@@ -2046,7 +2779,9 @@
    "ar": "الثالث: أن تكون بمعنى كيف.",
    "page": 247,
    "printed": "265",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "the particle's word not found in the example"
   },
   {
    "id": "J31.0.1",
@@ -2057,13 +2792,14 @@
    "ar": "الأول: أن يكون جازماً، نحو \" لم يلد ولم يولد \".",
    "page": 248,
    "printed": "266",
+   "concept": null,
    "probe": {
     "s": "لم يلد ولم يولد",
     "sv": "لَمْ يَلِدْ وَلَمْ يُولَدْ",
     "w": "لَمْ",
     "re": "جزم",
     "got": "حرف نفي وجزم وقلب، لا محل له من الاعراب.",
-    "printed_ok": true
+    "by": "hand"
    },
    "status": "applied"
   },
@@ -2076,7 +2812,9 @@
    "ar": "الثاني: أن يكون ملغى، لا عمل له، فيرتفع الفعل المضارع بعده.",
    "page": 248,
    "printed": "266",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "the particle's word not found in the example"
   },
   {
    "id": "J31.0.3",
@@ -2087,7 +2825,18 @@
    "ar": "الثالث: أن يكون ناصباً للفعل.",
    "page": 248,
    "printed": "266",
-   "status": "unprobed"
+   "concept": null,
+   "probe": {
+    "s": "ألم نشرح لك صدرك",
+    "sv": "ألم نشرح لك صدرك",
+    "w": "ألم",
+    "re": "",
+    "got": "حرف لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "no key of ours for this sense (the label is not in the concept table)"
   },
   {
    "id": "J32.0.1",
@@ -2098,13 +2847,14 @@
    "ar": "الأول: أن البساطة أصل، والتركيب فرع، فلا يدعى إلا بدليل قاطع.",
    "page": 253,
    "printed": "271",
+   "concept": null,
    "probe": {
     "s": "لن يقوم زيد",
     "sv": "لَنْ يَقُومَ زَيْدٌ",
     "w": "لَنْ",
     "re": "نصب",
     "got": "حرف نفي ونصب واستقبال، لا محل له من الاعراب.",
-    "printed_ok": true
+    "by": "hand"
    },
    "status": "applied"
   },
@@ -2117,7 +2867,18 @@
    "ar": "والثاني: أنها لو كان أصلها لا أن لم يجز تقديم معمول معمولها عليها، وهو جائزز في نحو: زيداً لن أضرب.",
    "page": 253,
    "printed": "271",
-   "status": "unprobed"
+   "concept": null,
+   "probe": {
+    "s": "زيداً لن أضرب",
+    "sv": "زيداً لن أضرب",
+    "w": "لن",
+    "re": "",
+    "got": "حرف نفي ونصب واستقبال، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "no key of ours for this sense (the label is not in the concept table)"
   },
   {
    "id": "J32.0.3",
@@ -2128,7 +2889,18 @@
    "ar": "والثالث: أنه يلزم منه أن تكون أن وما بعدها في تقدير مفرد.",
    "page": 253,
    "printed": "271",
-   "status": "unprobed"
+   "concept": null,
+   "probe": {
+    "s": "يين أن من العرب من يجزم ب لن",
+    "sv": "يين أن من العرب من يجزم ب لن",
+    "w": "لن",
+    "re": "",
+    "got": "حرف نفي ونصب واستقبال، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "no key of ours for this sense (the label is not in the concept table)"
   },
   {
    "id": "J33.0.1",
@@ -2139,7 +2911,9 @@
    "ar": "الأول: لو الامتناعية.",
    "page": 254,
    "printed": "272",
-   "status": "unprobed"
+   "concept": "imtina",
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J34.0.1",
@@ -2150,13 +2924,14 @@
    "ar": "الأول: العاملة عمل إن.",
    "page": 272,
    "printed": "290",
+   "concept": "amila_inna",
    "probe": {
     "s": "لا طالب علم محروم",
     "sv": "لَا طَالِبَ عِلْمٍ مَحْرُومٌ",
     "w": "لَا",
     "re": "للجنس",
     "got": "«لا» النافيه للجنس، حرف نفي يعمل عمل «ان»، لا محل له من الاعراب.",
-    "printed_ok": false
+    "by": "hand"
    },
    "status": "applied"
   },
@@ -2169,7 +2944,9 @@
    "ar": "الثاني: العاملة عمل ليس.",
    "page": 274,
    "printed": "292",
-   "status": "unprobed"
+   "concept": "amila_laysa",
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J34.0.3",
@@ -2180,13 +2957,14 @@
    "ar": "الثالث: النافية غير العاملة.",
    "page": 276,
    "printed": "294",
+   "concept": "nafy",
    "probe": {
     "s": "اضرب زيداً لا عمراً",
     "sv": "اضْرِبْ زَيْدًا لَا عَمْرًا",
     "w": "لَا",
     "re": "عطف",
     "got": "حرف عطف ونفي، ينفي عن المعطوف «عمرا» ما ثبت للمعطوف عليه «زيدا»، لا محل له من الاعراب.",
-    "printed_ok": true
+    "by": "hand"
    },
    "status": "applied"
   },
@@ -2199,13 +2977,14 @@
    "ar": "الأول: أن تكون زائدة، من جهة اللفظ، فقط.",
    "page": 282,
    "printed": "300",
+   "concept": "zaida",
    "probe": {
     "s": "جئت بلا زاد",
     "sv": "جِئْتُ بِلَا زَادٍ",
     "w": "بِلَا",
     "re": "زائد",
     "got": "حرف جر، و«لا» زائده من جهه اللفظ فقط، لا محل له من الاعراب.",
-    "printed_ok": true
+    "by": "hand"
    },
    "status": "applied"
   },
@@ -2218,13 +2997,14 @@
    "ar": "الثاني: أن تكون زائدة، لتوكيد النفي.",
    "page": 283,
    "printed": "301",
+   "concept": "nafy_tawkid",
    "probe": {
     "s": "ما يستوي زيد ولا عمرو",
     "sv": "مَا يَسْتَوِي زَيْدٌ وَلَا عَمْرٌو",
     "w": "وَلَا",
     "re": "زائد|توكيد",
     "got": "حرف نفي، و«لا» زائده لتوكيد النفي، لا محل له من الاعراب.",
-    "printed_ok": true
+    "by": "hand"
    },
    "status": "applied"
   },
@@ -2237,7 +3017,9 @@
    "ar": "الثالث: أن تكون زائدة، دخولها كخروجها.",
    "page": 284,
    "printed": "302",
-   "status": "unprobed"
+   "concept": "zaida",
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J35.h",
@@ -2248,13 +3030,14 @@
    "ar": "لفظ مشترك؛ يكون حرفاً، واسماً.",
    "page": 286,
    "printed": "304",
+   "concept": null,
    "probe": {
     "s": "ما رأيته مذ يوم الجمعة",
     "sv": "مَا رَأَيْتُهُ مُذْ يَوْمِ الْجُمُعَةِ",
     "w": "مُذْ",
     "re": "جر",
     "got": "حرف جر، لا محل له من الاعراب.",
-    "printed_ok": true
+    "by": "hand"
    },
    "status": "applied"
   },
@@ -2267,7 +3050,9 @@
    "ar": "الأول: أن تكون ساكنة العين وهي لغة ربيعة وغنم.",
    "page": 287,
    "printed": "305",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J36.0.2",
@@ -2278,7 +3063,18 @@
    "ar": "والثاني: أن تكون مفتوحة العين.",
    "page": 288,
    "printed": "306",
-   "status": "unprobed"
+   "concept": null,
+   "probe": {
+    "s": "هذا ذكر من معي",
+    "sv": "هذا ذكر من معي",
+    "w": "معي",
+    "re": "",
+    "got": "اسم، ظرف — مفعول فيه.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "no key of ours for this sense (the label is not in the concept table)"
   },
   {
    "id": "J37.0.1",
@@ -2289,13 +3085,14 @@
    "ar": "الأول: ابتداء الغاية، في المكان اتفاقاً، نحو \" من المسجد الحرام إلى المسجد الأقصى \".",
    "page": 290,
    "printed": "308",
+   "concept": "ibtida",
    "probe": {
     "s": "من المسجد الحرام إلى المسجد الأقصى",
     "sv": "مِنَ الْمَسْجِدِ الْحَرَامِ إِلَى الْمَسْجِدِ الْأَقْصَى",
     "w": "مِنَ",
     "re": "ابتداء",
     "got": "حرف جر، لابتداء الغايه، لا محل له من الاعراب.",
-    "printed_ok": false
+    "by": "hand"
    },
    "status": "applied"
   },
@@ -2308,16 +3105,16 @@
    "ar": "الثاني: التبعيض، نحو \" منهم من كلم الله \".",
    "page": 291,
    "printed": "309",
+   "concept": "tabid",
    "probe": {
     "s": "منهم من كلم الله",
     "sv": "مِنْهُمْ مَنْ كَلَّمَ اللَّهُ",
     "w": "مِنْهُمْ",
     "re": "تبعيض",
-    "got": "حرف لا محل له من الاعراب.",
-    "printed_ok": false
+    "got": "حرف جر، لا محل له من الاعراب، والضمير المتصل به مبني في محل جر.",
+    "by": "hand"
    },
-   "status": "open",
-   "warn": true
+   "status": "by sense"
   },
   {
    "id": "J37.0.3",
@@ -2328,7 +3125,9 @@
    "ar": "الثالث: بيان الجنس، نحو \" فاجتنبوا الرجس، من",
    "page": 291,
    "printed": "309",
-   "status": "unprobed"
+   "concept": "bayan_jins",
+   "status": "unprobed",
+   "note": "the example spans a line break"
   },
   {
    "id": "J37.0.4",
@@ -2339,7 +3138,17 @@
    "ar": "الرابع: التعليل، نحو \" يجعلون أصابعهم في آذانهم، من الصواعق \"، \" من أجل ذلك كتبنا على بني إسرائيل \"، \" لما يهبط من خشية الله \".",
    "page": 292,
    "printed": "310",
-   "status": "unprobed"
+   "concept": "sabab",
+   "probe": {
+    "s": "يجعلون أصابعهم في آذانهم، من الصواعق",
+    "sv": "يجعلون أصابعهم في آذانهم من الصواعق",
+    "w": "من",
+    "re": "تعليل|سببيه",
+    "got": "حرف جر، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "by sense"
   },
   {
    "id": "J37.0.5",
@@ -2350,7 +3159,17 @@
    "ar": "الخامس: البدل، نحو \" أرضيتم بالحياة الدنيا من الآخرة \" أي: بدل الآخرة، و \" لجعلنا منكم ملائكة \"،",
    "page": 292,
    "printed": "310",
-   "status": "unprobed"
+   "concept": "badal",
+   "probe": {
+    "s": "أرضيتم بالحياة الدنيا من الآخرة",
+    "sv": "أرضيتم بالحياة الدنيا من الآخرة",
+    "w": "من",
+    "re": "بدل",
+    "got": "حرف جر، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "by sense"
   },
   {
    "id": "J37.0.6",
@@ -2361,7 +3180,17 @@
    "ar": "السادس: المجاوزة.",
    "page": 293,
    "printed": "311",
-   "status": "unprobed"
+   "concept": "mujawaza",
+   "probe": {
+    "s": "أطعمهم من جوع",
+    "sv": "أطعمهم من جوع",
+    "w": "من",
+    "re": "مجاوزه",
+    "got": "حرف جر، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "by sense"
   },
   {
    "id": "J37.0.7",
@@ -2372,7 +3201,18 @@
    "ar": "السابع: الانتهاء.",
    "page": 294,
    "printed": "312",
-   "status": "unprobed"
+   "concept": null,
+   "probe": {
+    "s": "رأيته من ذلك الموضع",
+    "sv": "رأيته من ذلك الموضع",
+    "w": "من",
+    "re": "",
+    "got": "حرف جر، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "no key of ours for this sense (the label is not in the concept table)"
   },
   {
    "id": "J37.0.8",
@@ -2383,7 +3223,18 @@
    "ar": "الثامن: أن تكون للغاية، نحو: أخذت من الصندوق.",
    "page": 295,
    "printed": "313",
-   "status": "unprobed"
+   "concept": null,
+   "probe": {
+    "s": "أخذت من الصندوق",
+    "sv": "أخذت من الصندوق",
+    "w": "من",
+    "re": "",
+    "got": "حرف جر، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "no key of ours for this sense (the label is not in the concept table)"
   },
   {
    "id": "J37.0.9",
@@ -2394,7 +3245,17 @@
    "ar": "التاسع: الاستعلاء، نحو \" ونصرناه من القوم \" أي: على القوم.",
    "page": 295,
    "printed": "313",
-   "status": "unprobed"
+   "concept": "istila",
+   "probe": {
+    "s": "ونصرناه من القوم",
+    "sv": "ونصرناه من القوم",
+    "w": "من",
+    "re": "استعلاء",
+    "got": "حرف جر، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "by sense"
   },
   {
    "id": "J37.0.10",
@@ -2405,7 +3266,17 @@
    "ar": "العاشر: الفصل، نحو \" والله يعلم المفسد من المصلح \"،",
    "page": 295,
    "printed": "313",
-   "status": "unprobed"
+   "concept": "fasl",
+   "probe": {
+    "s": "والله يعلم المفسد من المصلح",
+    "sv": "والله يعلم المفسد من المصلح",
+    "w": "من",
+    "re": "",
+    "got": "حرف جر، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "by sense"
   },
   {
    "id": "J37.0.11",
@@ -2416,7 +3287,17 @@
    "ar": "الحادي عشر: موافقة الباء، نحو \" ينظرون من طرف خفي \".",
    "page": 296,
    "printed": "314",
-   "status": "unprobed"
+   "concept": "ba",
+   "probe": {
+    "s": "ينظرون من طرف خفي",
+    "sv": "ينظرون من طرف خفي",
+    "w": "من",
+    "re": "",
+    "got": "حرف جر، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "by sense"
   },
   {
    "id": "J37.0.12",
@@ -2427,7 +3308,17 @@
    "ar": "الثاني عشر: أن تكون بمعنى في.",
    "page": 296,
    "printed": "314",
-   "status": "unprobed"
+   "concept": "fi",
+   "probe": {
+    "s": "ماذا خلقوا من الأرض",
+    "sv": "ماذا خلقوا من الأرض",
+    "w": "من",
+    "re": "ظرفيه",
+    "got": "حرف جر، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "by sense"
   },
   {
    "id": "J37.0.13",
@@ -2438,7 +3329,9 @@
    "ar": "الثالث عشر: أن تكون لموافقة رب.",
    "page": 297,
    "printed": "315",
-   "status": "unprobed"
+   "concept": "rubb",
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J37.0.14",
@@ -2449,7 +3342,18 @@
    "ar": "الرابع عشر: أن تكون للقسم.",
    "page": 297,
    "printed": "315",
-   "status": "unprobed"
+   "concept": "qasam",
+   "probe": {
+    "s": "فاجتنبوا الرجس من الأوثان",
+    "sv": "فاجتنبوا الرجس من الأوثان",
+    "w": "من",
+    "re": "قسم",
+    "got": "حرف جر، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "typed as printed (no vowels) the engine does not name the sense — not vowelled by hand yet"
   },
   {
    "id": "J37.2.1",
@@ -2460,7 +3364,9 @@
    "ar": "الأول: المبتدأ، نحو \" ما لكم من",
    "page": 301,
    "printed": "319",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "the example spans a line break"
   },
   {
    "id": "J37.2.2",
@@ -2471,13 +3377,14 @@
    "ar": "الثاني: الفاعل، نحو \" ما يأتيهم من ذكر من ربهم محدث \" الثالث: المفعول به، نحو \" وما أرسلنا من رسول، إلا بلسان قومه \".",
    "page": 302,
    "printed": "320",
+   "concept": null,
    "probe": {
     "s": "ما يأتيهم من ذكر من ربهم محدث",
     "sv": "مَا يَأْتِيهِمْ مِنْ ذِكْرٍ مِنْ رَبِّهِمْ مُحْدَثٍ",
     "w": "مِنْ",
     "re": "زائد",
     "got": "حرف جر، زائد لتوكيد النفي ان كان مجروره فاعلا او مفعولا به او مبتدا، لا محل له من الاعراب.",
-    "printed_ok": false
+    "by": "hand"
    },
    "status": "offered"
   },
@@ -2490,7 +3397,9 @@
    "ar": "الرابع: الحال، نحو قراءة زيد بن ثابت، وأبي الدرداء.",
    "page": 302,
    "printed": "320",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "the particle's word not found in the example"
   },
   {
    "id": "J38.h",
@@ -2501,6 +3410,7 @@
    "ar": "لفظ مختلف فيه.",
    "page": 303,
    "printed": "321",
+   "concept": null,
    "status": "unprobed"
   },
   {
@@ -2512,7 +3422,9 @@
    "ar": "الأول: أن تكون زائدة لمجرد التوكيد.",
    "page": 314,
    "printed": "332",
-   "status": "unprobed"
+   "concept": "zaida",
+   "status": "unprobed",
+   "note": "the particle's word not found in the example"
   },
   {
    "id": "J39.1.2",
@@ -2523,13 +3435,14 @@
    "ar": "الثاني: أن تكون كافة.",
    "page": 315,
    "printed": "333",
+   "concept": null,
    "probe": {
     "s": "إنما الله إله واحد",
     "sv": "إِنَّمَا اللَّهُ إِلَهٌ وَاحِدٌ",
     "w": "إِنَّمَا",
     "re": "كافه",
     "got": "«ان» حرف توكيد ونصب، و«ما» كافه تكفها عن العمل، لا محل لها من الاعراب.",
-    "printed_ok": false
+    "by": "hand"
    },
    "status": "applied"
   },
@@ -2542,7 +3455,18 @@
    "ar": "الثالث: أن تكون عوضاً.",
    "page": 315,
    "printed": "333",
-   "status": "unprobed"
+   "concept": null,
+   "probe": {
+    "s": "أما أنت منطلقاً انطلقت",
+    "sv": "أما أنت منطلقاً انطلقت",
+    "w": "أما",
+    "re": "",
+    "got": "حرف لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "no key of ours for this sense (the label is not in the concept table)"
   },
   {
    "id": "J39.1.4",
@@ -2553,7 +3477,18 @@
    "ar": "الرابع: أن تكون منبهة على وصف لائق.",
    "page": 316,
    "printed": "334",
-   "status": "unprobed"
+   "concept": null,
+   "probe": {
+    "s": "ضربته ضرباً ما",
+    "sv": "ضربته ضرباً ما",
+    "w": "ما",
+    "re": "",
+    "got": "اسم، مبني لا يتغير اخره.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "no key of ours for this sense (the label is not in the concept table)"
   },
   {
    "id": "J39.2.1",
@@ -2564,13 +3499,14 @@
    "ar": "الأول: باب التعجب، نحو: ما أحسن زيداً! فما في ذلك نكرة غير موصوفة، والجملة بعدها خبر.",
    "page": 319,
    "printed": "337",
+   "concept": "taajjub",
    "probe": {
     "s": "ما أحسن زيداً",
     "sv": "مَا أَحْسَنَ زَيْدًا",
     "w": "مَا",
     "re": "تعجب",
     "got": "«ما» التعجبيه، نكره تامه بمعني «شيء عظيم»، مبني علي السكون في محل رفع مبتدا، وجمله «احسن زيدا» في محل رفع خبره.",
-    "printed_ok": true
+    "by": "hand"
    },
    "status": "applied"
   },
@@ -2583,7 +3519,9 @@
    "ar": "الثاني: باب نعم وبئس، على خلاف فيه.",
    "page": 319,
    "printed": "337",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "the particle's word not found in the example"
   },
   {
    "id": "J40.1.1",
@@ -2594,7 +3532,9 @@
    "ar": "الأول: النفي، وقد تقدم.",
    "page": 326,
    "printed": "344",
-   "status": "unprobed"
+   "concept": "nafy",
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J40.1.2",
@@ -2605,7 +3545,18 @@
    "ar": "الثاني: أن تكون بمعنى قد.",
    "page": 326,
    "printed": "344",
-   "status": "unprobed"
+   "concept": null,
+   "probe": {
+    "s": "هل أتى عل الإنسان حين من الدهر",
+    "sv": "هل أتى عل الإنسان حين من الدهر",
+    "w": "هل",
+    "re": "",
+    "got": "حرف استفهام، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "no key of ours for this sense (the label is not in the concept table)"
   },
   {
    "id": "J40.1.3",
@@ -2616,7 +3567,18 @@
    "ar": "الثالث: أن تكون بمعنى إن.",
    "page": 327,
    "printed": "345",
-   "status": "unprobed"
+   "concept": null,
+   "probe": {
+    "s": "هل في ذلك قسم، لذي حجر",
+    "sv": "هل في ذلك قسم لذي حجر",
+    "w": "هل",
+    "re": "",
+    "got": "حرف استفهام، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "no key of ours for this sense (the label is not in the concept table)"
   },
   {
    "id": "J40.1.5",
@@ -2627,7 +3589,18 @@
    "ar": "الخامس: أن تكون للأمر، كقوله تعالى \" فهل أنتم منتهون \".",
    "page": 328,
    "printed": "346",
-   "status": "unprobed"
+   "concept": null,
+   "probe": {
+    "s": "فهل أنتم منتهون",
+    "sv": "فهل أنتم منتهون",
+    "w": "فهل",
+    "re": "",
+    "got": "حرف استفهام، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "no key of ours for this sense (the label is not in the concept table)"
   },
   {
    "id": "J40.h",
@@ -2638,13 +3611,14 @@
    "ar": "حرف استفهام تدخل على الأسماء والأفعال، لطلب التصديق الموجب، لا غير، نحو: هل قام زيد؟ وهل زيد قائم؟ فتساوي الهمزة في ذلك.",
    "page": 323,
    "printed": "341",
+   "concept": null,
    "probe": {
     "s": "هل قام زيد",
     "sv": "هَلْ قَامَ زَيْدٌ",
     "w": "هَلْ",
     "re": "استفهام",
     "got": "حرف استفهام، لا محل له من الاعراب.",
-    "printed_ok": true
+    "by": "hand"
    },
    "status": "applied"
   },
@@ -2657,7 +3631,9 @@
    "ar": "الأول: مع اسم الإشارة، نحو: هذا.",
    "page": 328,
    "printed": "346",
-   "status": "unprobed"
+   "concept": "ism",
+   "status": "unprobed",
+   "note": "a single word"
   },
   {
    "id": "J41.0.2",
@@ -2668,7 +3644,9 @@
    "ar": "الثاني: مع أي في النداء، نحو: يا أيها الرجل.",
    "page": 329,
    "printed": "347",
-   "status": "unprobed"
+   "concept": "nida",
+   "status": "unprobed",
+   "note": "the particle's word not found in the example"
   },
   {
    "id": "J41.0.3",
@@ -2679,7 +3657,17 @@
    "ar": "الثالث: مع ضمير الرفع المنفصل، إذا كان مبتدأ مخبراً عنه باسم الإشارة.",
    "page": 329,
    "printed": "347",
-   "status": "unprobed"
+   "concept": "ism",
+   "probe": {
+    "s": "ها أنتم هؤلاء",
+    "sv": "ها أنتم هؤلاء",
+    "w": "ها",
+    "re": "اسم",
+    "got": "اسم.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "applied"
   },
   {
    "id": "J41.0.4",
@@ -2690,7 +3678,18 @@
    "ar": "الرابع: مع اسم الله في القسم، نحو: ها الله.",
    "page": 331,
    "printed": "349",
-   "status": "unprobed"
+   "concept": "qasam",
+   "probe": {
+    "s": "ها الله",
+    "sv": "ها الله",
+    "w": "ها",
+    "re": "قسم",
+    "got": "اسم، وهو مضاف.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "typed as printed (no vowels) the engine does not name the sense — not vowelled by hand yet"
   },
   {
    "id": "J42.h",
@@ -2701,6 +3700,7 @@
    "ar": "إذا وقعت فصلاً، فيها خلاف بني النحويين.",
    "page": 332,
    "printed": "350",
+   "concept": null,
    "status": "unprobed"
   },
   {
@@ -2712,6 +3712,7 @@
    "ar": "حرف نداء، مختص بباب الندبة، فلا ينادى به إلا المندوب.",
    "page": 333,
    "printed": "351",
+   "concept": null,
    "status": "unprobed"
   },
   {
@@ -2723,6 +3724,7 @@
    "ar": "المعروف أنها اسم فعل، بمعنى: أعجب.",
    "page": 334,
    "printed": "352",
+   "concept": null,
    "status": "unprobed"
   },
   {
@@ -2734,13 +3736,14 @@
    "ar": "الأول: أن تكون لتنبيه المنادى، نحو: يا زيد، فهي، في هذا، حرف نداء.",
    "page": 336,
    "printed": "354",
+   "concept": "istiftah",
    "probe": {
     "s": "يا زيد",
     "sv": "يَا زَيْدُ",
     "w": "يَا",
     "re": "نداء",
     "got": "حرف نداء، لا محل له من الاعراب.",
-    "printed_ok": true
+    "by": "hand"
    },
    "status": "applied"
   },
@@ -2753,7 +3756,17 @@
    "ar": "الثاني: أن تكون لمجرد التنبيه، لا للنداء.",
    "page": 337,
    "printed": "355",
-   "status": "unprobed"
+   "concept": "nida",
+   "probe": {
+    "s": "ألا، يا ساجدوا",
+    "sv": "ألا يا ساجدوا",
+    "w": "يا",
+    "re": "نداء|ندبه",
+    "got": "حرف نداء، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "applied"
   },
   {
    "id": "J46.h",
@@ -2764,6 +3777,7 @@
    "ar": "حرف جواب مثل نعم.",
    "page": 341,
    "printed": "359",
+   "concept": null,
    "status": "unprobed"
   },
   {
@@ -2775,7 +3789,9 @@
    "ar": "الأول: أن تكون ظرفاً لما يستقبل من الزمان، متضمنة معنى الشرط.",
    "page": 349,
    "printed": "367",
-   "status": "unprobed"
+   "concept": "shart",
+   "status": "unprobed",
+   "note": "the example spans a line break"
   },
   {
    "id": "J47.1.2",
@@ -2786,7 +3802,9 @@
    "ar": "والثاني: اقتران جوابها بالفاء، وما بعد فاء الجزاء لا يعمل فيما قبلها.",
    "page": 351,
    "printed": "369",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "the particle's word not found in the example"
   },
   {
    "id": "J47.1.3",
@@ -2797,7 +3815,9 @@
    "ar": "والثالث: أن جوابها جاء منفياً بما، نحو \" وإذا تتلى عليهم آياتنا بينات ما كان حجتهم \"، وما بعد ما النافية لا يعمل فيما قبلها.",
    "page": 351,
    "printed": "369",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "the particle's word not found in the example"
   },
   {
    "id": "J47.1.4",
@@ -2808,7 +3828,9 @@
    "ar": "والرابع: اختلاف وقتي الشرط والجواب، في بعض المواضع، نحو: إذا جئتني غداً أجيئك بعد غد.",
    "page": 351,
    "printed": "369",
-   "status": "unprobed"
+   "concept": "shart",
+   "status": "unprobed",
+   "note": "the particle's word not found in the example"
   },
   {
    "id": "J47.2.1",
@@ -2819,7 +3841,9 @@
    "ar": "الأول: أن إذا الشرطية لا يليها إلا جملة فعلية، وإذا الفجائية لا يليها إلى جملة اسمية.",
    "page": 355,
    "printed": "373",
-   "status": "unprobed"
+   "concept": "shart",
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J47.2.2",
@@ -2830,7 +3854,9 @@
    "ar": "والثاني: أن إذا الشطرية تحتاج إلى جواب، وإذا الفجائية لا جواب هلا.",
    "page": 355,
    "printed": "373",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "the particle's word not found in the example"
   },
   {
    "id": "J47.2.3",
@@ -2841,7 +3867,9 @@
    "ar": "والثالث: أن إذا الشطرية للإستقبال، وإذا الفجائية للحال.",
    "page": 355,
    "printed": "373",
-   "status": "unprobed"
+   "concept": "hal",
+   "status": "unprobed",
+   "note": "the particle's word not found in the example"
   },
   {
    "id": "J47.2.4",
@@ -2852,7 +3880,9 @@
    "ar": "والرابع: أن الجملة، بعد إذا الشرطية، في موضع خفض بالإضافة، والجملة بعد إذا الفجائية",
    "page": 355,
    "printed": "373",
-   "status": "unprobed"
+   "concept": "shart",
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J47.2.5",
@@ -2863,7 +3893,9 @@
    "ar": "والخامس: أن إذا الشرطية تقع صدر الكلام، وإذا الفجائية لا تقع صدراً.",
    "page": 356,
    "printed": "374",
-   "status": "unprobed"
+   "concept": "shart",
+   "status": "unprobed",
+   "note": "the particle's word not found in the example"
   },
   {
    "id": "J48.0.1",
@@ -2874,13 +3906,14 @@
    "ar": "الأول: استفتاح الكلام وتنبيه المخاطب.",
    "page": 363,
    "printed": "381",
+   "concept": "istiftah",
    "probe": {
     "s": "ألا إن أولياء الله لا خوف عليهم",
     "sv": "أَلَا إِنَّ أَوْلِيَاءَ اللَّهِ لَا خَوْفٌ عَلَيْهِمْ",
     "w": "أَلَا",
     "re": "استفتاح|تنبيه",
     "got": "حرف استفتاح وتنبيه، لا محل له من الاعراب.",
-    "printed_ok": false
+    "by": "hand"
    },
    "status": "applied"
   },
@@ -2893,7 +3926,16 @@
    "ar": "الثاني: العرض.",
    "page": 364,
    "printed": "382",
-   "status": "unprobed"
+   "concept": "ard",
+   "probe": {
+    "s": "ألا تنزل عندنا فتحدث",
+    "sv": "أَلَا تَنْزِلُ عِنْدَنَا فَتُحَدِّثَ",
+    "w": "أَلَا",
+    "re": "عرض|تحضيض",
+    "got": "حرف عرض او تحضيض، او الهمزه للاستفهام و«لا» نافيه، لا محل له من الاعراب.",
+    "by": "hand"
+   },
+   "status": "offered"
   },
   {
    "id": "J48.0.3",
@@ -2904,7 +3946,9 @@
    "ar": "الثالث: الجواب.",
    "page": 365,
    "printed": "383",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J48.1.1",
@@ -2915,7 +3959,18 @@
    "ar": "الأول: أن يقصد بها مجرد الاستفهام عن النفي، نحو: ألا رجل في الدار.",
    "page": 366,
    "printed": "384",
-   "status": "unprobed"
+   "concept": "istifham",
+   "probe": {
+    "s": "ألا رجل في الدار",
+    "sv": "ألا رجل في الدار",
+    "w": "ألا",
+    "re": "استفهام",
+    "got": "اسم، وعلامته مقدره، وهو مضاف.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "typed as printed (no vowels) the engine does not name the sense — not vowelled by hand yet"
   },
   {
    "id": "J49.0.1",
@@ -2926,7 +3981,9 @@
    "ar": "الأول: انتهاء الغاية في الزمان، والمكان، وغيرهما.",
    "page": 367,
    "printed": "385",
-   "status": "unprobed"
+   "concept": "intiha",
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J49.0.2",
@@ -2937,7 +3994,9 @@
    "ar": "الثاني: أن تكون بمعنى مع، كقوله تعالى \" من أنصاري",
    "page": 367,
    "printed": "385",
-   "status": "unprobed"
+   "concept": "maiyya",
+   "status": "unprobed",
+   "note": "the example spans a line break"
   },
   {
    "id": "J49.0.3",
@@ -2948,7 +4007,16 @@
    "ar": "الثالث: التبيين.",
    "page": 368,
    "printed": "386",
-   "status": "unprobed"
+   "concept": "tabyin",
+   "probe": {
+    "s": "رب السجن أحب إلي",
+    "sv": "رَبِّ السِّجْنُ أَحَبُّ إِلَيَّ",
+    "w": "إِلَيَّ",
+    "re": "تبيين",
+    "got": "حرف جر، لا محل له من الاعراب، والضمير المتصل به مبني في محل جر.",
+    "by": "hand"
+   },
+   "status": "by sense"
   },
   {
    "id": "J49.0.4",
@@ -2959,7 +4027,16 @@
    "ar": "الرابع: موافقة اللام.",
    "page": 369,
    "printed": "387",
-   "status": "unprobed"
+   "concept": "lam",
+   "probe": {
+    "s": "والأمر إليك",
+    "sv": "وَالْأَمْرُ إِلَيْكِ",
+    "w": "إِلَيْكِ",
+    "re": "(no line names it)",
+    "got": "حرف جر، لا محل له من الاعراب، والضمير المتصل به مبني في محل جر.",
+    "by": "hand"
+   },
+   "status": "by sense"
   },
   {
    "id": "J49.0.5",
@@ -2970,7 +4047,17 @@
    "ar": "الخامس: موافقة في.",
    "page": 369,
    "printed": "387",
-   "status": "unprobed"
+   "concept": "fi",
+   "probe": {
+    "s": "ليجمعنكم إلى يوم القيامة",
+    "sv": "ليجمعنكم إلى يوم القيامة",
+    "w": "إلى",
+    "re": "ظرفيه",
+    "got": "حرف جر، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "by sense"
   },
   {
    "id": "J49.0.6",
@@ -2981,7 +4068,9 @@
    "ar": "السادس: موافقة من، كقول ابن أحمر:",
    "page": 370,
    "printed": "388",
-   "status": "unprobed"
+   "concept": "min",
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J49.0.7",
@@ -2992,7 +4081,9 @@
    "ar": "السابع: موافقة عند، كقول أبي كبير الهذلي:",
    "page": 371,
    "printed": "389",
-   "status": "unprobed"
+   "concept": "inda",
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J49.0.8",
@@ -3003,7 +4094,18 @@
    "ar": "الثامن: أن تكون زائدة.",
    "page": 371,
    "printed": "389",
-   "status": "unprobed"
+   "concept": "zaida",
+   "probe": {
+    "s": "فاجعل أفئدة، من الناس، تهوى إليهم",
+    "sv": "فاجعل أفئدة من الناس تهوى إليهم",
+    "w": "إليهم",
+    "re": "زائد",
+    "got": "حرف جر، لا محل له من الاعراب، والضمير المتصل به مبني في محل جر.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "typed as printed (no vowels) the engine does not name the sense — not vowelled by hand yet"
   },
   {
    "id": "J50.0.1",
@@ -3014,13 +4116,14 @@
    "ar": "الأول: أن يكون حرف استفتاح، مثل ألا.",
    "page": 372,
    "printed": "390",
+   "concept": "istiftah",
    "probe": {
     "s": "أما والله لقد كان كذا وكذا",
     "sv": "أَمَا وَاللَّهِ لَقَدْ كَانَ كَذَا وَكَذَا",
     "w": "أَمَا",
     "re": "استفتاح|تنبيه",
     "got": "حرف استفتاح، لا محل له من الاعراب.",
-    "printed_ok": true
+    "by": "hand"
    },
    "status": "applied"
   },
@@ -3033,7 +4136,18 @@
    "ar": "الثالث: أن تكون للعرض، كأحد معاني ألا المتقدمة الذكر.",
    "page": 374,
    "printed": "392",
-   "status": "unprobed"
+   "concept": "ard",
+   "probe": {
+    "s": "أما زيداً",
+    "sv": "أما زيداً",
+    "w": "أما",
+    "re": "عرض|تحضيض",
+    "got": "حرف لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "typed as printed (no vowels) the engine does not name the sense — not vowelled by hand yet"
   },
   {
    "id": "J51.0.1",
@@ -3044,13 +4158,14 @@
    "ar": "الأول: أن يكون حرف توكيد، ينصب الأسم ويرفع الخبر.",
    "page": 375,
    "printed": "393",
+   "concept": "ism",
    "probe": {
     "s": "إن زيداً ذاهب",
     "sv": "إِنَّ زَيْدًا ذَاهِبٌ",
     "w": "إِنَّ",
     "re": "توكيد",
     "got": "حرف توكيد ونصب، تنصب الاسم وترفع الخبر، لا محل له من الاعراب.",
-    "printed_ok": false
+    "by": "hand"
    },
    "status": "applied"
   },
@@ -3063,7 +4178,9 @@
    "ar": "الأول: أن تكون حرف توكيد، تنصب الاسم، وترفع الخبر، مثل إن المكسورة التي تقدم ذكرها.",
    "page": 384,
    "printed": "402",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "the example spans a line break"
   },
   {
    "id": "J52.1.1",
@@ -3074,7 +4191,9 @@
    "ar": "الأول: أن الكلام مع المكسورة جملة غير مؤولة بمفرد، بخلاف المفتوحة.",
    "page": 385,
    "printed": "403",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J52.1.2",
@@ -3085,7 +4204,9 @@
    "ar": "الثاني: أن المكسورة مستغنية بمعموليها عن زيادة، بخلاف المفتوحة.",
    "page": 385,
    "printed": "403",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J52.1.3",
@@ -3096,7 +4217,9 @@
    "ar": "الثالث: أن المفتوحة تصير مكسورة، بحذف ما تتعلق به.",
    "page": 385,
    "printed": "403",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J52.1.4",
@@ -3107,7 +4230,9 @@
    "ar": "الرابع: أن المكسورة تفيد معنى واحداً، وهو التوكيد.",
    "page": 386,
    "printed": "404",
-   "status": "unprobed"
+   "concept": "zaida",
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J52.1.5",
@@ -3118,7 +4243,9 @@
    "ar": "الخامس: أن المكسورة أشبه بالفعل، لأنها عاملة غير معمولة، كما هو أصل الفعل.",
    "page": 386,
    "printed": "404",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J52.1.6",
@@ -3129,7 +4256,9 @@
    "ar": "السادس: أن المكسورة كلمة مستقلة، والمفتوحة كبعض اسم.",
    "page": 386,
    "printed": "404",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J52.2.1",
@@ -3140,7 +4269,9 @@
    "ar": "الأول: ابتداء الكلام حقيقة، نحو \" إنا أعطيناك الكوثر \"،",
    "page": 386,
    "printed": "404",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "the particle's word not found in the example"
   },
   {
    "id": "J52.2.2",
@@ -3151,7 +4282,9 @@
    "ar": "الثاني: صلة الموصول، نحو \" وآتيناه من الكنوز ما إن مفاتحه لتنوء \".",
    "page": 387,
    "printed": "405",
-   "status": "unprobed"
+   "concept": "zaida",
+   "status": "unprobed",
+   "note": "the particle's word not found in the example"
   },
   {
    "id": "J52.2.3",
@@ -3162,7 +4295,9 @@
    "ar": "الثالث: جواب القسم نحو \" والعصر، إن الإنسان لفي خسر \" فإن كان في جملتها اللام، كالآية، فلا خاف في وجوب كسرها.",
    "page": 387,
    "printed": "405",
-   "status": "unprobed"
+   "concept": "qasam",
+   "status": "unprobed",
+   "note": "the particle's word not found in the example"
   },
   {
    "id": "J52.2.4",
@@ -3173,7 +4308,9 @@
    "ar": "الرابع: إذا حكيت بالقول، نحو \" قال الله: إني معكم \".",
    "page": 387,
    "printed": "405",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "the particle's word not found in the example"
   },
   {
    "id": "J52.2.5",
@@ -3184,7 +4321,9 @@
    "ar": "الخامس: أن تقع موقع الحال مصاحبة لواو الحال، نحو \" وإن فريقاً من المؤمنين لكارهون \"، أو غير مصاحبة، نحو \" إلا إنهم ليأكلون الطعام \".",
    "page": 388,
    "printed": "406",
-   "status": "unprobed"
+   "concept": "hal",
+   "status": "unprobed",
+   "note": "the particle's word not found in the example"
   },
   {
    "id": "J52.2.6",
@@ -3195,7 +4334,9 @@
    "ar": "السادس: أن تكون قبل لام معلقة، نحو \" والله يعلم إنك لرسوله \".",
    "page": 388,
    "printed": "406",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "the particle's word not found in the example"
   },
   {
    "id": "J52.2.7",
@@ -3206,7 +4347,9 @@
    "ar": "السابع: أن تكون واقعة موقع خبر اسم عين، نحو: زيد إنه قائم.",
    "page": 388,
    "printed": "406",
-   "status": "unprobed"
+   "concept": "ism",
+   "status": "unprobed",
+   "note": "the particle's word not found in the example"
   },
   {
    "id": "J52.2.8",
@@ -3217,7 +4360,9 @@
    "ar": "الثامن: أن تقع بعد حيث نحو: من حيث إنه فاضل.",
    "page": 389,
    "printed": "407",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "the particle's word not found in the example"
   },
   {
    "id": "J52.3.1",
@@ -3228,7 +4373,9 @@
    "ar": "الأول: أن تقع في موضع فاعل، نحو \" أو لم يكفهم",
    "page": 389,
    "printed": "407",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "the example spans a line break"
   },
   {
    "id": "J52.3.2",
@@ -3239,7 +4386,18 @@
    "ar": "الثاني: أن تقع في موضع نائبة، نحو \" قل: أوحي إلي أنه استمع \".",
    "page": 390,
    "printed": "408",
-   "status": "unprobed"
+   "concept": null,
+   "probe": {
+    "s": "قل: أوحي إلي أنه استمع",
+    "sv": "قل أوحي إلي أنه استمع",
+    "w": "أنه",
+    "re": "",
+    "got": "حرف لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "no key of ours for this sense (the label is not in the concept table)"
   },
   {
    "id": "J52.3.3",
@@ -3250,16 +4408,16 @@
    "ar": "الثالث: أن تقع في موضع مبتدأ، نحو: في ظني أنك فاضل.",
    "page": 390,
    "printed": "408",
+   "concept": null,
    "probe": {
     "s": "في ظني أنك فاضل",
     "sv": "فِي ظَنِّي أَنَّكَ فَاضِلٌ",
     "w": "أَنَّكَ",
     "re": "توكيد|مصدر",
-    "got": "حرف لا محل له من الاعراب.",
-    "printed_ok": false
+    "got": "حرف توكيد ونصب، لا محل له من الاعراب، والضمير المتصل به مبني في محل نصب اسمه.",
+    "by": "hand"
    },
-   "status": "open",
-   "warn": true
+   "status": "applied"
   },
   {
    "id": "J52.3.4",
@@ -3270,7 +4428,9 @@
    "ar": "الرابع: أن تقع اسم كان، نحو: كان، في ظني أنك فاضل.",
    "page": 390,
    "printed": "408",
-   "status": "unprobed"
+   "concept": "ism",
+   "status": "unprobed",
+   "note": "a single word"
   },
   {
    "id": "J52.3.5",
@@ -3281,7 +4441,18 @@
    "ar": "الخامس: أن تقع اسم إن مفصولة بالخبر، نحو: إن عندي أنك فاضل.",
    "page": 390,
    "printed": "408",
-   "status": "unprobed"
+   "concept": "ism",
+   "probe": {
+    "s": "إن عندي أنك فاضل",
+    "sv": "إن عندي أنك فاضل",
+    "w": "أنك",
+    "re": "اسم",
+    "got": "حرف لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "typed as printed (no vowels) the engine does not name the sense — not vowelled by hand yet"
   },
   {
    "id": "J52.3.6",
@@ -3292,7 +4463,18 @@
    "ar": "السادس: أن تكون خبر اسم معنى، نحو: أمرك أنك ذاهب.",
    "page": 391,
    "printed": "409",
-   "status": "unprobed"
+   "concept": "ism",
+   "probe": {
+    "s": "أمرك أنك ذاهب",
+    "sv": "أمرك أنك ذاهب",
+    "w": "أنك",
+    "re": "اسم",
+    "got": "حرف لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "typed as printed (no vowels) the engine does not name the sense — not vowelled by hand yet"
   },
   {
    "id": "J52.3.7",
@@ -3303,7 +4485,18 @@
    "ar": "السابع: أن تقع في موضع منصوب، غير خبر، نحو قوله تعالى \" ولا تخافون أنكم أشر كتم الله \".",
    "page": 391,
    "printed": "409",
-   "status": "unprobed"
+   "concept": null,
+   "probe": {
+    "s": "ولا تخافون أنكم أشر كتم الله",
+    "sv": "ولا تخافون أنكم أشر كتم الله",
+    "w": "أنكم",
+    "re": "",
+    "got": "حرف لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "no key of ours for this sense (the label is not in the concept table)"
   },
   {
    "id": "J52.3.8",
@@ -3314,7 +4507,9 @@
    "ar": "الثامن: أن تقع في موضع مجرور، بحرف، نحو \" ذلك بأن الله هو الحق \".",
    "page": 391,
    "printed": "409",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "the particle's word not found in the example"
   },
   {
    "id": "J52.4.1",
@@ -3325,7 +4520,9 @@
    "ar": "الأول: في نحو: أول قولي إني أحمد الله.",
    "page": 393,
    "printed": "411",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "the particle's word not found in the example"
   },
   {
    "id": "J52.4.2",
@@ -3336,7 +4533,9 @@
    "ar": "الثاني: بعد إذا الفجائية، كقول الشاعر:",
    "page": 393,
    "printed": "411",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J52.4.3",
@@ -3347,7 +4546,9 @@
    "ar": "الثالث: بعد فاء الجواب، كقوله تعالى \" كتب ربكم على",
    "page": 393,
    "printed": "411",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "the example spans a line break"
   },
   {
    "id": "J52.4.4",
@@ -3358,7 +4559,18 @@
    "ar": "الرابع: بعد أما، نحو: أما أنك ذاهب.",
    "page": 394,
    "printed": "412",
-   "status": "unprobed"
+   "concept": null,
+   "probe": {
+    "s": "أما أنك ذاهب",
+    "sv": "أما أنك ذاهب",
+    "w": "أنك",
+    "re": "",
+    "got": "حرف لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "no key of ours for this sense (the label is not in the concept table)"
   },
   {
    "id": "J52.4.5",
@@ -3369,7 +4581,18 @@
    "ar": "الخامس: بعد القسم، إذا لم توجد اللام، بشرط تقدم فعل القسم، نحو: أحلف بالله أن زيداً قائم.",
    "page": 394,
    "printed": "412",
-   "status": "unprobed"
+   "concept": "shart",
+   "probe": {
+    "s": "أحلف بالله أن زيداً قائم",
+    "sv": "أحلف بالله أن زيداً قائم",
+    "w": "أن",
+    "re": "شرط",
+    "got": "حرف مصدري ونصب — او مخففه من الثقيله، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "typed as printed (no vowels) the engine does not name the sense — not vowelled by hand yet"
   },
   {
    "id": "J52.4.6",
@@ -3380,7 +4603,18 @@
    "ar": "السادس: بعد حتى، نحو: عرفت أمورك حتى أنك فاضل.",
    "page": 395,
    "printed": "413",
-   "status": "unprobed"
+   "concept": null,
+   "probe": {
+    "s": "عرفت أمورك حتى أنك فاضل",
+    "sv": "عرفت أمورك حتى أنك فاضل",
+    "w": "أنك",
+    "re": "",
+    "got": "حرف لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "no key of ours for this sense (the label is not in the concept table)"
   },
   {
    "id": "J52.4.7",
@@ -3391,7 +4625,18 @@
    "ar": "السابع: بعد لا جرم.",
    "page": 395,
    "printed": "413",
-   "status": "unprobed"
+   "concept": null,
+   "probe": {
+    "s": "لا جرم أن لهم النار",
+    "sv": "لا جرم أن لهم النار",
+    "w": "أن",
+    "re": "",
+    "got": "حرف مصدري ونصب — او مخففه من الثقيله، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "no key of ours for this sense (the label is not in the concept table)"
   },
   {
    "id": "J52.4.8",
@@ -3402,7 +4647,18 @@
    "ar": "الثامن: بعد أما، إذا جاء بعدها ظرف، أو مجرور، نحو، أما في الدار فإن زيداً قائم، فيجوز الكسر على تقدير: فزيد قائم، ويتعلق المجرور بما في أما من معنى الفعل.",
    "page": 397,
    "printed": "415",
-   "status": "unprobed"
+   "concept": null,
+   "probe": {
+    "s": "قل: إنما يوحى إلي أنما إلهكم إله واحد",
+    "sv": "قل إنما يوحى إلي أنما إلهكم إله واحد",
+    "w": "أنما",
+    "re": "",
+    "got": "حرف لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "no key of ours for this sense (the label is not in the concept table)"
   },
   {
    "id": "J53.h",
@@ -3413,6 +4669,7 @@
    "ar": "هذه الألفاظ الثلاثة ضمائر منفصلة.",
    "page": 400,
    "printed": "418",
+   "concept": null,
    "status": "unprobed"
   },
   {
@@ -3424,6 +4681,7 @@
    "ar": "حرف نداء، حكاه الكوفيون، ولم يذكره سيبويه.",
    "page": 400,
    "printed": "418",
+   "concept": null,
    "status": "unprobed"
   },
   {
@@ -3435,6 +4693,7 @@
    "ar": "حرف من حروف النداء المتفق عليها.",
    "page": 401,
    "printed": "419",
+   "concept": null,
    "status": "unprobed"
   },
   {
@@ -3446,6 +4705,7 @@
    "ar": "لفظ مشترك؛ يكون اسماً، وحرفاً.",
    "page": 401,
    "printed": "419",
+   "concept": null,
    "status": "unprobed"
   },
   {
@@ -3457,6 +4717,7 @@
    "ar": "حرف ثلاثي الوضع، والألف من أصل الكملة، وليس أصلها بل التي للعطف، فدخلت الألف للإيجاب، أو للإضراب والرد، أو للتأنيث، كالتاء في ربت وثمت، خلافاً لزاعمي ذلك.",
    "page": 402,
    "printed": "420",
+   "concept": null,
    "status": "unprobed"
   },
   {
@@ -3468,6 +4729,7 @@
    "ar": "تكون اسم فعل بمعنى دع، فتنصب المفعول، وهي مبنية، نحو: بله زيداً.",
    "page": 406,
    "printed": "424",
+   "concept": null,
    "status": "unprobed"
   },
   {
@@ -3479,13 +4741,14 @@
    "ar": "الأول: أن تكون حرف عطف، يعطف مفرداً على مفرد، وجملة على جملة.",
    "page": 413,
    "printed": "431",
+   "concept": null,
    "probe": {
     "s": "قام زيد ثم عمرو",
     "sv": "قَامَ زَيْدٌ ثُمَّ عَمْرٌو",
     "w": "ثُمَّ",
     "re": "ترتيب|تراخ|مهله",
     "got": "حرف عطف يفيد الترتيب بمهله، لا محل له من الاعراب.",
-    "printed_ok": true
+    "by": "hand"
    },
    "status": "applied"
   },
@@ -3498,7 +4761,18 @@
    "ar": "والثاني: أن تكون حرف ابتداء؛ إما أن تكون حرف ابتداء، على الاصطلاح، أي: يكون بعدها المبتدأ والخبر.",
    "page": 413,
    "printed": "431",
-   "status": "unprobed"
+   "concept": "ibtidaiyya",
+   "probe": {
+    "s": "قل الله ينتجيكم منها ومن كل كرب. ثم أنتم تشركون",
+    "sv": "قل الله ينتجيكم منها ومن كل كرب ثم أنتم تشركون",
+    "w": "ثم",
+    "re": "ابتداء",
+    "got": "حرف عطف يفيد الترتيب بمهله، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "typed as printed (no vowels) the engine does not name the sense — not vowelled by hand yet"
   },
   {
    "id": "J60.h",
@@ -3509,6 +4783,7 @@
    "ar": "حرف من حروف الجواب، بمعنى نعم.",
    "page": 414,
    "printed": "432",
+   "concept": null,
    "status": "unprobed"
   },
   {
@@ -3520,6 +4795,7 @@
    "ar": "بكسر الراء وفتحها، والكسر أشهر فيها",
    "page": 415,
    "printed": "433",
+   "concept": null,
    "status": "unprobed"
   },
   {
@@ -3531,13 +4807,14 @@
    "ar": "لفظ مشترك؛ يكون حرفاً من حروف الجر، وفعلاً متعدياً.",
    "page": 418,
    "printed": "436",
+   "concept": null,
    "probe": {
     "s": "قام القوم خلا زيد",
     "sv": "قَامَ الْقَوْمُ خَلَا زَيْدٍ",
     "w": "خَلَا",
     "re": "جر",
     "got": "حرف جر للاستثناء، لا محل له من الاعراب، وما بعده مستثني مجرور به.",
-    "printed_ok": true
+    "by": "hand"
    },
    "status": "applied"
   },
@@ -3550,7 +4827,9 @@
    "ar": "الأول: أنها للتقليل.",
    "page": 421,
    "printed": "439",
-   "status": "unprobed"
+   "concept": "taqlil",
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J63.0.2",
@@ -3561,7 +4840,9 @@
    "ar": "والثاني: أنها للتكثير.",
    "page": 422,
    "printed": "440",
-   "status": "unprobed"
+   "concept": "takthir",
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J63.0.3",
@@ -3572,7 +4853,9 @@
    "ar": "الثالث: أنها تكون للتقليل والتكثير.",
    "page": 422,
    "printed": "440",
-   "status": "unprobed"
+   "concept": "taqlil",
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J63.0.4",
@@ -3583,7 +4866,9 @@
    "ar": "الرابع: أنها أكثر ما تكون للتقليل.",
    "page": 422,
    "printed": "440",
-   "status": "unprobed"
+   "concept": "taqlil",
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J63.0.5",
@@ -3594,7 +4879,9 @@
    "ar": "الخامس: أنها أكثر ما تكون للتكثير، والتقليل بها نادر.",
    "page": 422,
    "printed": "440",
-   "status": "unprobed"
+   "concept": "taqlil",
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J63.0.6",
@@ -3605,7 +4892,9 @@
    "ar": "السادس: أنها حرف إثبات، لم يوضع لتقليل ولا تكثير.",
    "page": 422,
    "printed": "440",
-   "status": "unprobed"
+   "concept": "taqlil",
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J63.0.7",
@@ -3616,7 +4905,9 @@
    "ar": "السابع: أنها للتكثير في موضع المباهاة والافتخار.",
    "page": 422,
    "printed": "440",
-   "status": "unprobed"
+   "concept": "takthir",
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J63.1.1",
@@ -3627,7 +4918,9 @@
    "ar": "الأول: أن رب في ذلك لتقليل النظير، فالمفتخر يزعم أن الشيء الذي يكثر وجوده منه يقل من غيره.",
    "page": 426,
    "printed": "444",
-   "status": "unprobed"
+   "concept": "taqlil",
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J63.1.2",
@@ -3638,7 +4931,9 @@
    "ar": "الثاني: أن القائل قد يقول: رب عالم لقيت، وهو قد لقي كثيراً من العلماء، ولكنه يقلل من لقيه تواضعاً.",
    "page": 426,
    "printed": "444",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J63.1.3",
@@ -3649,7 +4944,18 @@
    "ar": "الثالث: أن الرجل يقول لصاحبه: لا تعادي فربما ندمت.",
    "page": 426,
    "printed": "444",
-   "status": "unprobed"
+   "concept": null,
+   "probe": {
+    "s": "ربما يود الذين كفروا لو كانوا مسلمين",
+    "sv": "ربما يود الذين كفروا لو كانوا مسلمين",
+    "w": "ربما",
+    "re": "",
+    "got": "حرف لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "no key of ours for this sense (the label is not in the concept table)"
   },
   {
    "id": "J63.h",
@@ -3660,13 +4966,14 @@
    "ar": "حرف جر، عند البصريين.",
    "page": 420,
    "printed": "438",
+   "concept": null,
    "probe": {
     "s": "رب رجل صالح",
     "sv": "رُبَّ رَجُلٍ صَالِحٍ",
     "w": "رُبَّ",
     "re": "جر",
     "got": "حرف جر شبيه بالزائد، لا محل له من الاعراب.",
-    "printed_ok": true
+    "by": "hand"
    },
    "status": "applied"
   },
@@ -3679,6 +4986,7 @@
    "ar": "حرف تنفيس، يختص بالفعل المضارع، ويخلصه للإستقبال، كالسين.",
    "page": 440,
    "printed": "458",
+   "concept": null,
    "status": "unprobed"
   },
   {
@@ -3690,13 +4998,14 @@
    "ar": "لفظ مشترك، يكون حرفاً، وفعلاً.",
    "page": 442,
    "printed": "460",
+   "concept": null,
    "probe": {
     "s": "قام القوم عدا زيداً",
     "sv": "قَامَ الْقَوْمُ عَدَا زَيْدًا",
     "w": "عَدَا",
     "re": "فعل|استثناء",
     "got": "فعل ماض جامد للاستثناء مبني علي الفتح المقدر علي الالف للتعذر، والفاعل ضمير مستتر وجوبا تقديره «هو» يعود علي البعض المفهوم مما قبله.",
-    "printed_ok": true
+    "by": "hand"
    },
    "status": "applied"
   },
@@ -3709,6 +5018,7 @@
    "ar": "ذهب النحويين إلى أنه حرف.",
    "page": 443,
    "printed": "461",
+   "concept": null,
    "status": "unprobed"
   },
   {
@@ -3720,7 +5030,16 @@
    "ar": "الأول: الاستعلاء حساً، كقوله تعالى \" كل من عليها فان \"، أو معنى كقوله \" فضلنا بعضهم على بعض \".",
    "page": 458,
    "printed": "476",
-   "status": "unprobed"
+   "concept": "istila",
+   "probe": {
+    "s": "كل من عليها فان",
+    "sv": "كُلُّ مَنْ عَلَيْهَا فَانٍ",
+    "w": "عَلَيْهَا",
+    "re": "استعلاء",
+    "got": "حرف جر، لا محل له من الاعراب، والضمير المتصل به مبني في محل جر.",
+    "by": "hand"
+   },
+   "status": "by sense"
   },
   {
    "id": "J67.0.2",
@@ -3731,7 +5050,17 @@
    "ar": "الثاني: المصاحبة، كقوله تعالى \" وآتى المال على حبه \"، \" وإن ربك لذو مغفرة للناس، على ظلمهم \".",
    "page": 458,
    "printed": "476",
-   "status": "unprobed"
+   "concept": "maiyya",
+   "probe": {
+    "s": "وآتى المال على حبه",
+    "sv": "وآتى المال على حبه",
+    "w": "على",
+    "re": "مصاحبه|معيه",
+    "got": "حرف جر، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "by sense"
   },
   {
    "id": "J67.0.3",
@@ -3742,7 +5071,9 @@
    "ar": "الثالث: المجاوزة، كقول الشاعر:",
    "page": 459,
    "printed": "477",
-   "status": "unprobed"
+   "concept": "mujawaza",
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J67.0.4",
@@ -3753,7 +5084,17 @@
    "ar": "الرابع: التعليل، كقوله تعالى \" ولتكبروا الله على ما هداكم \".",
    "page": 459,
    "printed": "477",
-   "status": "unprobed"
+   "concept": "sabab",
+   "probe": {
+    "s": "ولتكبروا الله على ما هداكم",
+    "sv": "ولتكبروا الله على ما هداكم",
+    "w": "على",
+    "re": "تعليل|سببيه",
+    "got": "حرف جر، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "by sense"
   },
   {
    "id": "J67.0.5",
@@ -3764,7 +5105,17 @@
    "ar": "الخامس: الظرفية، كقوله تعالى \" واتبعوا ما تتلو الشياطين على ملك سليمان \".",
    "page": 459,
    "printed": "477",
-   "status": "unprobed"
+   "concept": "fi",
+   "probe": {
+    "s": "واتبعوا ما تتلو الشياطين على ملك سليمان",
+    "sv": "واتبعوا ما تتلو الشياطين على ملك سليمان",
+    "w": "على",
+    "re": "ظرفيه",
+    "got": "حرف جر، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "by sense"
   },
   {
    "id": "J67.0.6",
@@ -3775,7 +5126,17 @@
    "ar": "السادس: موافقة من، كقوله تعالى \" إذا اكتالوا على الناس يستوفون \".",
    "page": 460,
    "printed": "478",
-   "status": "unprobed"
+   "concept": "min",
+   "probe": {
+    "s": "إذا اكتالوا على الناس يستوفون",
+    "sv": "إذا اكتالوا على الناس يستوفون",
+    "w": "على",
+    "re": "",
+    "got": "حرف جر، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "by sense"
   },
   {
    "id": "J67.0.7",
@@ -3786,7 +5147,17 @@
    "ar": "السابع: موافقة الباء، كقوله تعالى \" حقيق على ألا أقول \"، أي بألا أقول.",
    "page": 460,
    "printed": "478",
-   "status": "unprobed"
+   "concept": "ba",
+   "probe": {
+    "s": "حقيق على ألا أقول",
+    "sv": "حقيق على ألا أقول",
+    "w": "على",
+    "re": "",
+    "got": "حرف جر، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "by sense"
   },
   {
    "id": "J67.0.8",
@@ -3797,7 +5168,18 @@
    "ar": "الثامن: أن تكون زائدة للتعويض، كقول الراجز:",
    "page": 460,
    "printed": "478",
-   "status": "unprobed"
+   "concept": "zaida",
+   "probe": {
+    "s": "أذلة على المؤمنين",
+    "sv": "أذلة على المؤمنين",
+    "w": "على",
+    "re": "زائد",
+    "got": "حرف جر، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "typed as printed (no vowels) the engine does not name the sense — not vowelled by hand yet"
   },
   {
    "id": "J68.0.1",
@@ -3808,7 +5190,18 @@
    "ar": "الأول: أن تكون موصولة.",
    "page": 462,
    "printed": "480",
-   "status": "unprobed"
+   "concept": "mawsul",
+   "probe": {
+    "s": "كما أرسلنا فيكم رسولاً منكم",
+    "sv": "كما أرسلنا فيكم رسولاً منكم",
+    "w": "كما",
+    "re": "موصول",
+    "got": "حرف لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "typed as printed (no vowels) the engine does not name the sense — not vowelled by hand yet"
   },
   {
    "id": "J68.0.2",
@@ -3819,7 +5212,18 @@
    "ar": "والثاني: أن تكون نكرة موصوفة.",
    "page": 462,
    "printed": "480",
-   "status": "unprobed"
+   "concept": null,
+   "probe": {
+    "s": "كما أرسلنا فيكم رسولاً منكم",
+    "sv": "كما أرسلنا فيكم رسولاً منكم",
+    "w": "كما",
+    "re": "",
+    "got": "حرف لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "no key of ours for this sense (the label is not in the concept table)"
   },
   {
    "id": "J68.1.1",
@@ -3830,7 +5234,18 @@
    "ar": "الأول: أن تكون بمعنى كي، فتنصب ما بعدها كما تنصب كي.",
    "page": 465,
    "printed": "483",
-   "status": "unprobed"
+   "concept": null,
+   "probe": {
+    "s": "أكرمتك كما تكرمني",
+    "sv": "أكرمتك كما تكرمني",
+    "w": "كما",
+    "re": "",
+    "got": "حرف لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "no key of ours for this sense (the label is not in the concept table)"
   },
   {
    "id": "J68.1.2",
@@ -3841,7 +5256,9 @@
    "ar": "الثاني: أن تكون بمعنى كأن.",
    "page": 465,
    "printed": "483",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "the example spans a line break"
   },
   {
    "id": "J68.1.3",
@@ -3852,7 +5269,18 @@
    "ar": "الثالث: أن تكون بمعنى لعل.",
    "page": 466,
    "printed": "484",
-   "status": "unprobed"
+   "concept": null,
+   "probe": {
+    "s": "لا تضرب زيداً كما لا يضربك",
+    "sv": "لا تضرب زيداً كما لا يضربك",
+    "w": "كما",
+    "re": "",
+    "got": "حرف لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "no key of ours for this sense (the label is not in the concept table)"
   },
   {
    "id": "J69.h",
@@ -3863,6 +5291,7 @@
    "ar": "حرف نفي، أصله لا، ثم زيدت عليها التاء كما زيدت في ثمت وربت.",
    "page": 467,
    "printed": "485",
+   "concept": null,
    "status": "unprobed"
   },
   {
@@ -3874,6 +5303,7 @@
    "ar": "حرف تمن، تكون في الممكن والمستحيل.",
    "page": 473,
    "printed": "491",
+   "concept": null,
    "status": "unprobed"
   },
   {
@@ -3885,7 +5315,9 @@
    "ar": "الأول: أن تكون من أخوات كأن.",
    "page": 477,
    "printed": "495",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J71.0.2",
@@ -3896,7 +5328,18 @@
    "ar": "الثاني: أن تكون من أدوات الاشتثناء.",
    "page": 477,
    "printed": "495",
-   "status": "unprobed"
+   "concept": null,
+   "probe": {
+    "s": "قام القوم ليس زيداً",
+    "sv": "قام القوم ليس زيداً",
+    "w": "ليس",
+    "re": "",
+    "got": "فعل ماض ناقص، مبني علي الفتح، ناقص للاستثناء، واسمه ضمير مستتر وجوبا تقديره «هو» (اي: بعضهم)، وخبره «زيدا» (وهو المستثني).",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "no key of ours for this sense (the label is not in the concept table)"
   },
   {
    "id": "J71.0.3",
@@ -3907,7 +5350,9 @@
    "ar": "الثالث: أن تكون مهملة، لا عمل لها.",
    "page": 477,
    "printed": "495",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "the particle's word not found in the example"
   },
   {
    "id": "J71.0.4",
@@ -3918,7 +5363,9 @@
    "ar": "الرابع: أن تكون حرفاً عاطفاً، على مذهب الكوفيين.",
    "page": 480,
    "printed": "498",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "the particle's word not found in the example"
   },
   {
    "id": "J72.h",
@@ -3929,6 +5376,7 @@
    "ar": "لفظ مشترك، يكون حرف جر، ويكون اسماً، كما تقدم في مذ.",
    "page": 482,
    "printed": "500",
+   "concept": null,
    "status": "unprobed"
   },
   {
@@ -3940,6 +5388,7 @@
    "ar": "المشهور فيها أنها اسم من الظروف، تكون شرطاً واستفهاماً.",
    "page": 487,
    "printed": "505",
+   "concept": null,
    "status": "unprobed"
   },
   {
@@ -3951,6 +5400,7 @@
    "ar": "حرف، من حروف الجواب.",
    "page": 487,
    "printed": "505",
+   "concept": null,
    "status": "unprobed"
   },
   {
@@ -3962,6 +5412,7 @@
    "ar": "إذا وقعت فصلاً.",
    "page": 489,
    "printed": "507",
+   "concept": null,
    "status": "unprobed"
   },
   {
@@ -3973,6 +5424,7 @@
    "ar": "حرف نداء، ينادي بها البعيد مسافة أو حكماً.",
    "page": 489,
    "printed": "507",
+   "concept": null,
    "status": "unprobed"
   },
   {
@@ -3984,6 +5436,7 @@
    "ar": "حرف شرط، عند سيبويه، تجزم فعلين مثل إن الشرطية.",
    "page": 490,
    "printed": "508",
+   "concept": null,
    "status": "unprobed"
   },
   {
@@ -3995,6 +5448,7 @@
    "ar": "حرف تحضيض لا عمل لها.",
    "page": 491,
    "printed": "509",
+   "concept": null,
    "status": "unprobed"
   },
   {
@@ -4006,13 +5460,14 @@
    "ar": "الأول: أن تكون حرف استثناء، نحو: قام القوم إلا زيداً.",
    "page": 492,
    "printed": "510",
+   "concept": "illa",
    "probe": {
     "s": "قام القوم إلا زيداً",
     "sv": "قَامَ الْقَوْمُ إِلَّا زَيْدًا",
     "w": "إِلَّا",
     "re": "استثناء",
     "got": "حرف استثناء، لا محل له من الاعراب.",
-    "printed_ok": false
+    "by": "hand"
    },
    "status": "applied"
   },
@@ -4025,6 +5480,7 @@
    "ar": "حرف بسيط، فيه معنى الشرط، مؤول بمهمها يكن من شيء، لأنه قائم مقام أداة الشرط وفعل شرط.",
    "page": 504,
    "printed": "522",
+   "concept": null,
    "status": "unprobed"
   },
   {
@@ -4036,7 +5492,9 @@
    "ar": "الأول: أن أو قد تكون بمعنى الواو وبمعنى بل، عند بعضهم، كما تقدم.",
    "page": 513,
    "printed": "531",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J81.0.2",
@@ -4047,7 +5505,18 @@
    "ar": "والثاني: أن إما لا بد من تكرارها، في الغالب، بخلاف أو، فإنها لا تكرر.",
    "page": 513,
    "printed": "531",
-   "status": "unprobed"
+   "concept": null,
+   "probe": {
+    "s": "وإنا أو إياكم لإما على هدى، أو في ضلال مبين",
+    "sv": "وإنا أو إياكم لإما على هدى أو في ضلال مبين",
+    "w": "لإما",
+    "re": "",
+    "got": "حرف لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "no key of ours for this sense (the label is not in the concept table)"
   },
   {
    "id": "J81.0.3",
@@ -4058,7 +5527,18 @@
    "ar": "والثالث: أن الكلام مع إما مبني من أوله على ما جيء بها لأجله، من شك وغيره، بخلاف أو فإن الكلام معها قد يفتتح على الجزم، ثم يطرأ الشك أو غيره.",
    "page": 513,
    "printed": "531",
-   "status": "unprobed"
+   "concept": null,
+   "probe": {
+    "s": "وإنا أو إياكم لإما على هدى، أو في ضلال مبين",
+    "sv": "وإنا أو إياكم لإما على هدى أو في ضلال مبين",
+    "w": "لإما",
+    "re": "",
+    "got": "حرف لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "no key of ours for this sense (the label is not in the concept table)"
   },
   {
    "id": "J82.h",
@@ -4069,6 +5549,7 @@
    "ar": "إذا وقع فصلاً.",
    "page": 518,
    "printed": "536",
+   "concept": null,
    "status": "unprobed"
   },
   {
@@ -4080,6 +5561,7 @@
    "ar": "للنحويين فيها مذاهب: الأول: أن إيا اسم مضمر، ولواحقه - أعني الياء، والكاف، والهاء - حروف تبين أحوال الضمير، من تكلم، وخطاب، وغيبة.",
    "page": 518,
    "printed": "536",
+   "concept": null,
    "status": "unprobed"
   },
   {
@@ -4091,6 +5573,7 @@
    "ar": "ذهب الزجاج، والرماني، إلى أنه حرف جر.",
    "page": 520,
    "printed": "538",
+   "concept": null,
    "status": "unprobed"
   },
   {
@@ -4102,7 +5585,17 @@
    "ar": "الأول: حتى الجارة.",
    "page": 524,
    "printed": "542",
-   "status": "unprobed"
+   "concept": "jarr",
+   "probe": {
+    "s": "حتى حين",
+    "sv": "حتى حين",
+    "w": "حتى",
+    "re": "جر",
+    "got": "حرف جر، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "applied"
   },
   {
    "id": "J85.4.1",
@@ -4113,7 +5606,9 @@
    "ar": "الأول: أن العاطفة يدخل ما بعدها في حكم ما قبلها.",
    "page": 531,
    "printed": "549",
-   "status": "unprobed"
+   "concept": "jam",
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J85.4.2",
@@ -4124,7 +5619,18 @@
    "ar": "الثاني: أن العاطفة يلزم أن يكون ما بعدها غاية لما قبلها، في زيادة، أو نقص.",
    "page": 531,
    "printed": "549",
-   "status": "unprobed"
+   "concept": "jam",
+   "probe": {
+    "s": "ليسجننه حتى حين",
+    "sv": "ليسجننه حتى حين",
+    "w": "حتى",
+    "re": "عطف",
+    "got": "حرف جر، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "typed as printed (no vowels) the engine does not name the sense — not vowelled by hand yet"
   },
   {
    "id": "J85.4.3",
@@ -4135,7 +5641,18 @@
    "ar": "الثالث: أنا ما بعده الجارة قد يكون ملاقياً لآخر جزء، بخلاف العاطفة، وقد تقدم.",
    "page": 532,
    "printed": "550",
-   "status": "unprobed"
+   "concept": "jam",
+   "probe": {
+    "s": "حتى مطلع الفجر",
+    "sv": "حتى مطلع الفجر",
+    "w": "حتى",
+    "re": "عطف",
+    "got": "حرف جر، لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "typed as printed (no vowels) the engine does not name the sense — not vowelled by hand yet"
   },
   {
    "id": "J86.0.1",
@@ -4146,7 +5663,9 @@
    "ar": "الأول: أن تكون فعلاً ماضياً، بمعنى استثنى، ومضارعها أحاشي.",
    "page": 540,
    "printed": "558",
-   "status": "unprobed"
+   "concept": "fil",
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J86.0.2",
@@ -4157,7 +5676,9 @@
    "ar": "الثاني: أن تكون للتنزيه.",
    "page": 541,
    "printed": "559",
-   "status": "unprobed"
+   "concept": "tanzih",
+   "status": "unprobed",
+   "note": "the particle's word not found in the example"
   },
   {
    "id": "J86.0.3",
@@ -4168,7 +5689,16 @@
    "ar": "الثالث: أن تكون من أدوات الاستثناء.",
    "page": 543,
    "printed": "561",
-   "status": "unprobed"
+   "concept": "illa",
+   "probe": {
+    "s": "قام القوم حاشا زيد",
+    "sv": "قَامَ الْقَوْمُ حَاشَا زَيْدٍ",
+    "w": "حَاشَا",
+    "re": "استثناء",
+    "got": "حرف جر للاستثناء، لا محل له من الاعراب، وما بعده مستثني مجرور به.",
+    "by": "hand"
+   },
+   "status": "applied"
   },
   {
    "id": "J87.0.1",
@@ -4179,13 +5709,14 @@
    "ar": "الأول: التشبيه.",
    "page": 552,
    "printed": "570",
+   "concept": "tashbih",
    "probe": {
     "s": "كأن زيداً قائم",
     "sv": "كَأَنَّ زَيْدًا قَائِمٌ",
     "w": "كَأَنَّ",
     "re": "تشبيه",
     "got": "حرف تشبيه ونصب، تنصب الاسم وترفع الخبر، لا محل له من الاعراب.",
-    "printed_ok": false
+    "by": "hand"
    },
    "status": "applied"
   },
@@ -4198,7 +5729,9 @@
    "ar": "الثاني: التحقيق.",
    "page": 553,
    "printed": "571",
-   "status": "unprobed"
+   "concept": "tahqiq",
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J87.0.3",
@@ -4209,7 +5742,18 @@
    "ar": "الثالث: أن تكون للشك، بمنزلة ظننت.",
    "page": 554,
    "printed": "572",
-   "status": "unprobed"
+   "concept": null,
+   "probe": {
+    "s": "كأن زيداً قام",
+    "sv": "كأن زيداً قام",
+    "w": "كأن",
+    "re": "",
+    "got": "حرف لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "no key of ours for this sense (the label is not in the concept table)"
   },
   {
    "id": "J87.0.4",
@@ -4220,7 +5764,18 @@
    "ar": "الرابع: التقريب.",
    "page": 555,
    "printed": "573",
-   "status": "unprobed"
+   "concept": "taqrib",
+   "probe": {
+    "s": "كأنك بالشتاء مقبل",
+    "sv": "كأنك بالشتاء مقبل",
+    "w": "كأنك",
+    "re": "تقريب",
+    "got": "حرف لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "typed as printed (no vowels) the engine does not name the sense — not vowelled by hand yet"
   },
   {
    "id": "J88.h",
@@ -4231,6 +5786,7 @@
    "ar": "حرف ردع وزجر.",
    "page": 559,
    "printed": "577",
+   "concept": null,
    "status": "unprobed"
   },
   {
@@ -4242,7 +5798,9 @@
    "ar": "الأول: أن يكون من أخوات إن، فينصب الأسم، ويرفع الخبر.",
    "page": 561,
    "printed": "579",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "the particle's word not found in the example"
   },
   {
    "id": "J89.1.1",
@@ -4253,7 +5811,16 @@
    "ar": "الأول: الترجي.",
    "page": 561,
    "printed": "579",
-   "status": "unprobed"
+   "concept": "tarajji",
+   "probe": {
+    "s": "لعل الله يرحمنا",
+    "sv": "لَعَلَّ اللَّهَ يَرْحَمُنَا",
+    "w": "لَعَلَّ",
+    "re": "ترج",
+    "got": "حرف ترج ونصب، تنصب الاسم وترفع الخبر، لا محل له من الاعراب.",
+    "by": "hand"
+   },
+   "status": "applied"
   },
   {
    "id": "J89.1.2",
@@ -4264,7 +5831,18 @@
    "ar": "الثاني: الإشفاق: نحو: لعل العدو يقدم.",
    "page": 562,
    "printed": "580",
-   "status": "unprobed"
+   "concept": null,
+   "probe": {
+    "s": "لعل العدو يقدم",
+    "sv": "لعل العدو يقدم",
+    "w": "لعل",
+    "re": "",
+    "got": "حرف لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "no key of ours for this sense (the label is not in the concept table)"
   },
   {
    "id": "J89.1.3",
@@ -4275,7 +5853,16 @@
    "ar": "الثالث: التعليل.",
    "page": 562,
    "printed": "580",
-   "status": "unprobed"
+   "concept": "sabab",
+   "probe": {
+    "s": "لعلكم تشكرون",
+    "sv": "لَعَلَّكُمْ تَشْكُرُونَ",
+    "w": "لَعَلَّكُمْ",
+    "re": "تعليل|سببيه",
+    "got": "حرف ترج ونصب، لا محل له من الاعراب، والضمير المتصل به مبني في محل نصب اسمه.",
+    "by": "hand"
+   },
+   "status": "by sense"
   },
   {
    "id": "J89.1.4",
@@ -4286,7 +5873,18 @@
    "ar": "الرابع: الاستفهام.",
    "page": 562,
    "printed": "580",
-   "status": "unprobed"
+   "concept": "istifham",
+   "probe": {
+    "s": "وما يدريك لعله يزكى",
+    "sv": "وما يدريك لعله يزكى",
+    "w": "لعله",
+    "re": "استفهام",
+    "got": "حرف لا محل له من الاعراب.",
+    "by": "auto",
+    "as_typed": true
+   },
+   "status": "unprobed",
+   "note": "typed as printed (no vowels) the engine does not name the sense — not vowelled by hand yet"
   },
   {
    "id": "J89.1.5",
@@ -4297,7 +5895,9 @@
    "ar": "الخامس: نقل النحاس عن الفراء، والطوال، أن لعل شك.",
    "page": 563,
    "printed": "581",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "a single word"
   },
   {
    "id": "J90.0.1",
@@ -4308,7 +5908,9 @@
    "ar": "الأول: أن تكون مخففة من لكن الثقيلة.",
    "page": 568,
    "printed": "586",
-   "status": "unprobed"
+   "concept": "mukhaffafa",
+   "status": "unprobed",
+   "note": "the example spans a line break"
   },
   {
    "id": "J90.0.2",
@@ -4319,13 +5921,14 @@
    "ar": "الثاني: أن تكون حرف عطف.",
    "page": 569,
    "printed": "587",
+   "concept": null,
    "probe": {
     "s": "ما ضربت زيداً لكن عمراً",
     "sv": "مَا ضَرَبْتُ زَيْدًا لَكِنْ عَمْرًا",
     "w": "لَكِنْ",
     "re": "عطف|استدراك",
     "got": "«لكن» المخففه من «لكن»، حرف استدراك مهمل، لا محل له من الاعراب.",
-    "printed_ok": true
+    "by": "hand"
    },
    "status": "applied"
   },
@@ -4338,7 +5941,9 @@
    "ar": "الأول: لما التي تجزم الفعل المضارع.",
    "page": 574,
    "printed": "592",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J91.0.2",
@@ -4349,7 +5954,9 @@
    "ar": "الثاني: لما التي بمعنى إلا.",
    "page": 575,
    "printed": "593",
-   "status": "unprobed"
+   "concept": "illa",
+   "status": "unprobed",
+   "note": "the particle's word not found in the example"
   },
   {
    "id": "J91.0.3",
@@ -4360,7 +5967,9 @@
    "ar": "الثالث: لما التعليقية.",
    "page": 576,
    "printed": "594",
-   "status": "unprobed"
+   "concept": null,
+   "status": "unprobed",
+   "note": "no prose example or āya in the item's text"
   },
   {
    "id": "J92.0.1",
@@ -4371,13 +5980,34 @@
    "ar": "الأول: أن يكون حرف امتناع لوجوب.",
    "page": 579,
    "printed": "597",
+   "concept": "imtina",
    "probe": {
     "s": "لولا زيد لأكرمتك",
     "sv": "لَوْلَا زَيْدٌ لَأَكْرَمْتُكَ",
     "w": "لَوْلَا",
     "re": "امتناع",
     "got": "حرف شرط وامتناع لوجوب، لا محل له من الاعراب.",
-    "printed_ok": true
+    "by": "hand"
+   },
+   "status": "applied"
+  },
+  {
+   "id": "J92.0.2",
+   "harf": "J92",
+   "form": "لولا",
+   "chapter": 4,
+   "label": "أن تكون حرف تحضيض",
+   "ar": "القسم الثاني من قسمي لولا: أن تكون حرف تحضيض",
+   "page": 587,
+   "printed": "605",
+   "concept": "ard",
+   "probe": {
+    "s": "فلولا تشكرون",
+    "sv": "فَلَوْلَا تَشْكُرُونَ",
+    "w": "فَلَوْلَا",
+    "re": "تحضيض",
+    "got": "حرف تحضيض، لا محل له من الاعراب.",
+    "by": "hand"
    },
    "status": "applied"
   },
@@ -4390,6 +6020,7 @@
    "ar": "حرف، له قسمان:",
    "page": 590,
    "printed": "608",
+   "concept": null,
    "status": "unprobed"
   },
   {
@@ -4401,6 +6032,7 @@
    "ar": "المشهور أنها اسم من أسماء الشرط، مجرد عن الظرفية، مثل من.",
    "page": 591,
    "printed": "609",
+   "concept": null,
    "status": "unprobed"
   },
   {
@@ -4412,6 +6044,7 @@
    "ar": "حرف تحضيض، لا يليه إلا فعل، أو معموله، كما تقدم في أخواته.",
    "page": 595,
    "printed": "613",
+   "concept": null,
    "status": "unprobed"
   },
   {
@@ -4423,6 +6056,7 @@
    "ar": "فهو حرف استدراك.",
    "page": 597,
    "printed": "615",
+   "concept": null,
    "status": "unprobed"
   },
   {
@@ -4434,6 +6068,7 @@
    "ar": "إذا وقعا فصلاً، ففيهما خلاف مشهور.",
    "page": 602,
    "printed": "620",
+   "concept": null,
    "status": "unprobed"
   }
  ]
