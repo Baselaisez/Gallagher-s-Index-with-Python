@@ -19,6 +19,7 @@ const { chromium } = require('playwright-core');
 const ROOT = path.resolve(__dirname, '..');
 const READER = process.env.READER ? path.resolve(process.env.READER) : path.join(ROOT, 'prototype/reader.html');
 const OUT = path.join(ROOT, 'content/models/irab_model.json');
+const REFIT = 'python3 tools/build_prototype.py && node tools/gen_irab_model.js && python3 tools/build_prototype.py && node tools/gen_drills.js && python3 -m qissa_core.ml_engine && python3 tools/ml/train_bab.py && node tools/ml/figure_feats.js > content/models/figure_feats.json && python3 tools/ml/train_figures.py && python3 tools/build_prototype.py';
 
 function findChrome() {
   const c = [];
@@ -68,7 +69,8 @@ function findChrome() {
     const was = fs.readFileSync(OUT, 'utf8');
     if (was.normalize('NFC') !== text.normalize('NFC')) {
       console.error('DRIFT: the shipped IrabModel no longer matches a fresh fit.');
-      console.error('Run `node tools/gen_irab_model.js`, rebuild the reader, and read the diff — the corpus or an engine changed.');
+      console.error('The corpus or an engine changed. Run the refit chain (v368-ML: the WHOLE chain, in this order — a stale model makes the page refit in its first tasks and seven speed checks fail for that one reason):');
+      console.error('  ' + REFIT);
       process.exit(1);
     }
     console.log(`irab model unchanged — ${model.fit.weights} weights over ${model.total} rows`);
