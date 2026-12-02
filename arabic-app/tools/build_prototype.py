@@ -351,7 +351,48 @@ def load_jana():
            "h": e["head"], "d": [it(x) for x in e["divisions"]],
            "e": [{"i": r["intro"], "k": "s" if r["kind"] == "senses" else "o", "it": [it(x) for x in r["items"]]} for r in e["enumerations"]]}
           for e in t["harfs"]]
-    return json.dumps({"v": 1, "ch": [c["ar"] for c in t["chapters"]], "src": t["source"], "harfs": hs}, ensure_ascii=False, separators=(",", ":"))
+    out = {"v": 1, "ch": [c["ar"] for c in t["chapters"]], "src": t["source"], "harfs": hs}
+    m = load_mughni368()
+    if m:   # (v368-M) Mughnī al-labīb rides inside this lazy string as its OWN JSON string (parsed only when a Mughnī card is tapped / a ḥarf opened)
+        out["jm"] = m[0]; out["m368"] = m[1]
+    return json.dumps(out, ensure_ascii=False, separators=(",", ":"))
+
+def load_mughni368():
+    """(v368-M) Mughnī al-labīb for the reader: (al-Janā id → Mughnī id, ONE compact JSON string) from content/rules/toc_mughni.json
+    (tools/ledger/mughni_toc.py), join_harf.json (mughni_join.py) and our concept glosses harf_concepts.json (review pending). Only the
+    lists of SENSES go to the page; the book's other enumerations (rulings, differences) stay in the toc."""
+    pt, pj, pc = (ROOT / "content/rules" / n for n in ("toc_mughni.json", "join_harf.json", "harf_concepts.json"))
+    if not (pt.exists() and pj.exists() and pc.exists()):
+        return None
+    import re as _re
+    t = json.loads(pt.read_text(encoding="utf-8")); J = json.loads(pj.read_text(encoding="utf-8")); C = json.loads(pc.read_text(encoding="utf-8"))["concepts"]
+    HAR = _re.compile(r"[ً-ْٰـ]")
+    def key(x):
+        return _re.sub(r"[أإآٱ]", "ا", HAR.sub("", x)).replace("ى", "ي").replace("ة", "ه")
+    R = [(c[0], _re.compile(c[1])) for c in C]
+    def cid(label):
+        k = key(label)
+        return next((i for i, rx in R if k.strip() and rx.search(k)), "")
+    def sh(x):
+        s = x.get("shahid")
+        return [s["kind"], s["ar"], s["page"], s.get("cont", "")] if s else ["", "", 0, ""]
+    E = {}
+    for e in t["entries"]:
+        runs = [{"k": r["k"], "i": r["intro"], "it": [[it["n"], it["label"], it["line"], it["page"], cid(it["label"])] + sh(it) for it in r["items"]]}
+                for r in e["enumerations"] if r["kind"] == "senses"]
+        E[e["id"]] = {"t": e["title"], "f": e["form"], "fv": e["form_v"], "p": e["pages"], "h": e["head"], "h2": e.get("head2", "") if not runs else "",
+                      "sh": (sh(e) if e.get("shahid") else None), "e": runs}
+    used = {c for e in E.values() for g in e["e"] for x in g["it"] for c in [x[4]] if c} | {r["c"] for p in J["pairs"] for r in p["rows"]}
+    JJ = {p["m"]: {"j": p["j"], "r": [[r["c"], r["kind"], 1 if r.get("names_differ") else 0, r["m"], r["j"]] for r in p["rows"]],
+                   "um": p.get("unpaired_m", []), "uj": p.get("unpaired_j", [])} for p in J["pairs"]}
+    b2 = t["bab2"]
+    def kind(x):
+        return [x["n"], x["label"], x["line"], x["page"]] + sh(x)
+    doc = {"v": 1, "E": E, "J": JJ, "K": J["khilaf"], "C": {c[0]: [c[2], c[3]] for c in C if c[0] in used}, "only": J["m_only_entries"],
+           "B": [{"n": b["n"], "ar": b["ar"], "title": b["title"], "p": b["pages"], "s": [[s["ar"], s["page"]] for s in b["sections"]]} for b in t["babs"]],
+           "B2": {"defs": {k: [v["line"], v["page"]] for k, v in b2["defs"].items()}, "none": [kind(x) for x in b2["no_mahall"]], "has": [kind(x) for x in b2["has_mahall"]]}}
+    jm = {j: p["m"] for p in J["pairs"] for j in p["j"]}
+    return jm, json.dumps(doc, ensure_ascii=False, separators=(",", ":"))
 
 def load_alfcourse():
     """(v358-A) content/rules/alfiyya_course.json (tools/alfiyya_course.py) — the Alfiyya as a course, cut to what Alfiyya358 reads, as ONE JSON
