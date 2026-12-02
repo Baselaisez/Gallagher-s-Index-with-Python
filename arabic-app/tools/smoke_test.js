@@ -17082,7 +17082,13 @@ if (!CHROME) {
        «وَإِذِ» (16:s2, the quoted āya under an omitted «اذْكُرْ») — right lines the engine misses — and «الْمَعْرِفَةُ» (13:s1), which is NOT an omission:
        the line says «نَعْتٌ ثَانٍ لِـ«الْمُنَادَى»» (the chapter's own heading word) and the audit's reader of the lines takes the word «الْمُنَادَى» for a
        vocative seat — the audit's own slip, left as measured */
-    if (parseFloat(r.hadhfAudit) < 85) bad.push('the Hadhf audit fell: ' + r.hadhfAudit);
+    /* (v368-N, 2026-12-02) 85.0 → 85.4: the audit's reader of the lines (HadhfEngine.authored) took the WORD «الْمُنَادَى» named in a line for a vocative
+       seat; it now reads only the line's own «مُنَادًى» (unprefixed, outside a «…» citation). Eight tokens leave the count, none of them a vocative —
+       in the pinned set six: al-asad-wa-al-far 4:s1:5 «الصَّغِيرَ» (نَعْتُ الْمُنَادَى الْمُضَافِ), al-kafiya 9:s2:12 and izhar-al-asrar 64:s2:0 «وَالْمُنَادَى» (the term itself,
+       maʿṭūf), izhar-al-asrar 64:s3:1 «كَانَ» (… اسْمُهُ مُسْتَتِرٌ — الْمُنَادَى), izhar-al-asrar 65:s1:11 «زَيْدُ» (بَدَلٌ مِنَ الْمُنَادَى), shudhur-al-dhahab 13:s1:7 «الْمَعْرِفَةُ»
+       (نَعْتٌ ثَانٍ لِـ«الْمُنَادَى» — the slip v366-Sh named); and two in ʿAmr ibn Kulthūm's poem, measured apart (9:s4:3, 9:s5:3 «بْنَ … عَلَى مَحَلِّ الْمُنَادَى»).
+       Measured: 1251 of 1465 = 85.4 (before: 1251 of 1471 = 85.0); the engine's hits and its one false reading unchanged */
+    if (parseFloat(r.hadhfAudit) < 85.4) bad.push('the Hadhf audit fell: ' + r.hadhfAudit);
     if (bad.length) throw new Error(bad.join(' | '));
   });
   await check('v334 — Qawāʿid checker and the iʿrāb map: a cross where the sentence broke a rule — كَانَ زَيْدٌ قَائِمٌ, يَا عَبْدُ اللهِ, غُلَامُ زَيْدٌ, رَأَيْتُ الْمُسْلِمُونَ, ضَرَبْتُ زَيْدٌ, مَرَرْتُ بِأَبُوكَ (B51), عِنْدِي عِشْرُونَ كِتَابٍ, مَرَرْتُ بِأَحْمَدِ, no iḍāfa in خَمْسَةَ عَشَرَ (B16; Iẓhār L46, L162); ضَرَبَ زَيْدٌ عَمْرًا keeps two rules (B46); no fāʿil arc beside the attached doer and none under كَانَ (B44)', async () => {
@@ -22559,7 +22565,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       const cases = { sukun: at('ضَرَبْتُ زَيْدًا'), damm: at('الرِّجَالُ ضَرَبُوا اللِّصَّ'), fath: at('ضَرَبَكَ زَيْدٌ'), alif: at('رَمَى الْوَلَدُ الْحَجَرَ'),
         niswa: at('النِّسَاءُ يَكْتُبْنَ'), amrNun: at('اُكْتُبُوا الدَّرْسَ'), ramat: at('رَمَتِ الْبِنْتُ الْحَجَرَ'), control: at('يَضْرِبُ زَيْدٌ عَمْرًا') };
       const V = { 'الْفَتْحِ': 'f', 'الضَّمِّ': 'd', 'السُّكُونِ': 's' }; let agree = 0, dis = 0;
-      const vOf = t => { const m = String(t || '').normalize('NFC').match(/مَبْنِيٌّ عَلَى (الْفَتْحِ|الضَّمِّ|السُّكُونِ)(?! الْمُقَدَّرِ)/); return m ? V[m[1]] : null; };
+      const vOf = t => { const m = String(t || '').normalize('NFC').match(/مَبْنِيٌّ (?:لِلْمَجْهُولِ |لِلْمَعْلُومِ )?عَلَى (الْفَتْحِ|الضَّمِّ|السُّكُونِ)(?! الْمُقَدَّرِ)/); return m ? V[m[1]] : null; };   /* (v368-N) «مَبْنِيٌّ لِلْمَجْهُولِ عَلَى الْفَتْحِ» is the verb's own bināʾ: read it, not the pronoun's sukūn later in the line */
       for (const st of STORIES) for (const c of st.chapters) for (const sn of c.sentences || []) { const T = sn.tokens || [];
         const need = T.map((t, i) => (t.pos === 'verb' && vOf((t.irab || {}).ar)) ? i : -1).filter(i => i >= 0); if (!need.length) continue;
         let rows; try { rows = SentenceAnalyzer.analyze(T.map(t => t.s.full).join(' ')); } catch (e) { continue; } if (!rows || rows.length !== T.length) continue;
@@ -22577,7 +22583,9 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     /* (v366-Sh, 2026-12-01) dis 4 → 5: Shudhūr chapters 12–19 add 24 agreeing and ONE counted apart — «أُفْرِدَا» (17:s2:15): the line says «مَبْنِيٌّ لِلْمَجْهُولِ عَلَى الْفَتْحِ»
        and the engine says fatḥ too; this check's reader of the line skips that wording and takes the «مَبْنِيٌّ عَلَى السُّكُونِ» of the alif pronoun in
        the same line — the check's own slip, not a disagreement; left as measured */
-    if (r.agree < 4900 || r.dis > 5) throw new Error('against the authored lines: ' + J({ agree: r.agree, dis: r.dis }));
+    /* (v368-N, 2026-12-02) dis 5 → 4: this check's reader now reads «مَبْنِيٌّ لِلْمَجْهُولِ عَلَى الْفَتْحِ» (above), so Shudhūr 17:s2:14 «أُفْرِدَا» agrees (7061 agree,
+       4 differ — the four of v337: al-Uṣūl al-Munīfa 2:s9:2, 2:s10:1, 14:s24:28, 24:s13:34) */
+    if (r.agree < 4900 || r.dis > 4) throw new Error('against the authored lines: ' + J({ agree: r.agree, dis: r.dis }));
   });
   await check('v325 — the defective verb wears its sign on the weak letter (Shudhūr R4, R90, R186, R195; triage T2): يَبْكِي / يَدْعُو raised by a ḍamma estimated for heaviness, يَرْضَى by one estimated on the alif, لَنْ يَرْضَى in naṣb by an estimated fatḥa, لَمْ يَدْعُ / لَمْ يَرْمِ in jazm by the dropped weak letter, while يَرْمِيَ keeps its written fatḥa and the five verbs stay theirs; against the authored lines ≥ 930 agree and no more than 16 differ (14 of them lines that call the estimated ḍamma «visible»)', async () => {
     const J = JSON.stringify;

@@ -45238,7 +45238,9 @@ class HadhfEngine {
     if (/على الاختصاص|الاختصاص بفعل/.test(s)) seats.push("ikhtisas");
     if (/استغاثة/.test(s)) seats.push("istighatha");
     if (/ندبة/.test(s)) seats.push("nudba");
-    if (/منادى/.test(s) && !seats.length) seats.push(/حرف النداء محذوف|حذف حرف النداء|بحرف نداء محذوف|عوض عن يا|حرف نداء محذوف|حذفت يا النداء|حذف حرف النداء/.test(s) ? "nidaMahdhuf" : "munada");
+    /* (v368-N) the word «الْمُنَادَى» NAMED in a line is no vocative seat: «نَعْتٌ ثَانٍ لِـ«الْمُنَادَى»» (Shudhūr 13:s1 — the chapter's own heading word),
+       «مَعْطُوفٌ عَلَى الْمُنَادَى». The seat is the line's own «مُنَادًى» — the word unprefixed, outside a «…» citation */
+    if (/(^|[\s،:؛—(])و?منادى/.test(s.replace(/«[^»]*»/g, "«»")) && !seats.length) seats.push(/حرف النداء محذوف|حذف حرف النداء|بحرف نداء محذوف|عوض عن يا|حرف نداء محذوف|حذفت يا النداء|حذف حرف النداء/.test(s) ? "nidaMahdhuf" : "munada");
     if (/خبره محذوف وجوبا|خبر[^.]*محذوف وجوبا/.test(s)) seats.push(/لولا/.test(s) ? "khabarLawla" : /قسم/.test(s) ? "khabarQasam" : /مع|معية/.test(s) ? "khabarMaiyya" : /حال/.test(s) ? "khabarHal" : "khabarLawla");
     if (/خبره محذوف|خبر محذوف/.test(s) && !/وجوبا/.test(s) && /إذا|اذا|فجائية|المفاجأة/.test(s)) seats.push("khabarIdha");
     if (/مبتدأ محذوف|مبتدإ محذوف|لمبتدأ محذوف|المبتدأ محذوف/.test(s)) seats.push(/نعم|بئس|المخصوص/.test(s) ? "mubtadaNima" : /مقطوع|قطع النعت|نعت مقطوع/.test(s) ? "mubtadaNat" : /وذلك نحو/.test(s) ? "mubtadaNahw" : /أحدهما|أحدها|إحداهما|إحداها/.test(s) ? "mubtadaTafsil" : "mubtadaJaiz");
