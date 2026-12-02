@@ -18807,3 +18807,79 @@ demand is one 50–100-ms task (WIN362 draws whole chapters). Nothing was measur
 - **Engines' next round, from these chapters**: «وَهُوَ مَا + verb» is a relative (khabar); a quoted «مَا» as mubtadaʾ; the fronted object of an āya
   («إِبْرَٰهِۧمَ رَبُّهُۥ»); jazm by dropping the weak letter («لَمْ تُلْغَ»); and the two extractor slips above (Hadhf audit, v325).
 - Whole suite on this tree: 674 pass, the six pins above failing; after the pins, those six pass alone (the reader unchanged between the two).
+
+## v368-M — Mughnī al-labīb as a feeder and a teacher; the two particle books joined (tag `mughni368`)
+
+The owner (2026-12-02): Ibn Hishām's «مغني اللبيب عن كتب الأعاريب» (Shamela 6972) as a grammar feeder, joined to al-Janā al-dānī.
+- **Source + map.** `tools/authoring/mughni_src.py` (a wrapper of `shamela_src.py`) → `research/sources/mughni-al-labib-src.txt` (906
+  Shamela pages; printed = Shamela + 11 to p. 196, + 12 after; README entry). The e-text has MECHANICAL vowels and NO punctuation: the
+  letters are the witness, every stored string is cut from the file itself (`mughni_common.fold()` keeps a map back), shown as the e-text
+  has it and declared so. `tools/ledger/mughni_common.py` (the 8 bābs; Bāb 1's **101 entries** by hand anchors — آ / أيا / أجل run
+  inside one line, «يا» has no heading; nested «أحدها … والثاني …» runs with gender agreement, declared counts, bare «٢ - …» counters) +
+  `mughni_toc.py` → `content/rules/toc_mughni.json`: the 8 bābs with pages and 127 section headings (bābs 3–8); Bāb 1: 144
+  enumerations, **68 lists of senses / 311 sense items** (53 entries), 283 with ONE shāhid of the book's own (141 āyāt, 71 verses, 71
+  prose — the prose cuts read by hand: `mughni_shahid_overrides.json`; «what is NOT said» — يمتنع / لا يقال — never taken); Bāb 2:
+  the definitions, the **seven sentences with no maḥall and the seven with one**, each with its line and first example.
+  KNOWN LIMITS: a list is «senses» by the wording of the line that opens it (معان / أوجه / أقسام …) — rulings and differences stay
+  «other» and are not shown; some labels are the item's first words («من أوجه حتى أن تكون عاطفة»); a few lists miss an item where the
+  e-text has no ordinal.
+- **The join.** `content/rules/harf_concepts.json` (105 concepts, OURS, pending: what each book's label says → one concept, our en / tr
+  gloss, what an iʿrāb line says, `s` = only the meaning decides) + `tools/ledger/mughni_join.py` → `content/rules/join_harf.json`:
+  **82 particles** both books head (37 where both list senses): **agree 114** (61 under different names — «التعليل» / «السببية»: both
+  names kept), **Mughnī adds 88**, al-Janā only 46, unpaired 44 + 82 (no concept of ours: claimed for neither side); 19 entries only
+  Mughnī heads (أيّ، إذا، غير، كلّ …), 14 only al-Janā. Disputes are NOT inferred: `tools/ledger/harf_khilaf.json` (by hand) → **7
+  khilāf rows**, each side's sentence cut from its own source — 3 where the books differ (قد's «التوقع»: Ibn Hishām «لَا تفِيد التوقع
+  أصلا»; أو: «مَوْضُوعَة لأحد الشَّيْئَيْنِ … وَأما بَقِيَّة الْمعَانِي فمستفاده من غَيرهَا»; the hamza's further senses «لَا صِحَة لَهَا»), 4 both report
+  (واو الثمانية, the bāʾ of تبعيض, لن's taʾbīd against al-Zamakhsharī, one preposition for another).
+- **The two al-Janā notes.** «لَوْلَا»: `jana_toc.py` now takes «القسم الثاني من قسمي لولا: أن تكون حرف تحضيض» (J92.0.2; sense items 310 →
+  311, ledger rows 357 → 358). «قَدْ» before a māḍī: rule qadMadi below.
+- **Feeder.** ONE page session builds both ledgers: `tools/ledger/harf_ledger.py` (`harf_probes.py`, `mughni_probe.js` /
+  `mughni_prove.js`; `jana_ledger.py` now calls it). Every sense with a prose example or an āya of the book's own is probed (typed as
+  printed); a miss typed without vowels is NOT a ⚠ (not a fair probe) — only a hand probe with OUR vowels decides one
+  (`jana_probes.json` 79, `mughni_probes.json` 73, built by scratch `hand.py`). New status **«by sense»**: the line is right on the
+  grammar and the sense is one only the meaning decides. **al-Janā (358 rows): applied 34 → 44 · offered 10 → 15 · by sense — → 42 ·
+  ⚠ 16 → 9 · unprobed 297 → 248** (before the rules, after probing: 41 / 14 / 35 / 20 / 248). **Mughnī Bāb 1 (311 rows): applied 28 ·
+  offered 13 · by sense 65 · ⚠ 20 · unprobed 185** (before the rules: 22 / 10 / 57 / 36 / 186). ⚠ left: the hamza's senses on a verb,
+  the fused preposition on its host noun (كَالْأَسَدِ, بِحَسْبِكَ, لَيْسَ … بِقَائِمٍ, أَحْسِنْ بِزَيْدٍ), قَطُّ, the oath's wāw, واو الحال / الاستئناف, كَيْفَ as
+  a condition, لَا العاطفة, إِلَّا as a ṣifa, غَيْر, مَا / مَنْ of question — all noun / verb lines of Murib, the naḥw lane's.
+  **Bāb 2** (`mughni_b2_probes.json`, 22 of the book's examples against JumlaMahallEngine): **applied 10 · offered 1 · ⚠ 11** —
+  written to `…/scratchpad/v368/handoff-to-nahw.md`, nothing edited (two say another: «زَيْدٌ قَائِمٌ أَظُنُّ» → naʿt / khabar, «زَيْدٌ أَظُنُّ
+  قَائِمٌ» → khabar, where the book has istiʾnāf and iʿtirāḍ; nine silent: the oath's answer, the nominal clause as khabar, both ḥāl
+  clauses, يَوْمَ + a verb, the nominal naʿt clause).
+- **Rules (class `Mughni368`, block «v368-M BEGIN/END» right before «v366-D BEGIN»; `Murib.term` wrapped AFTER Jana365's wrapper;
+  `Mughni368.off = true` switches them off).** 12, each cites Mughnī's words (and al-Janā's where it says the same): harfDamirJarr /
+  harfDamirInna (a preposition or a sister of إِنَّ wearing a pronoun — إِلَيْهِ، مِنْهُمْ، لَعَلَّكُمْ، إِنَّهُ typed were the bare «حَرْفٌ لَا مَحَلَّ لَهُ»),
+  qadMadi (قَدْ + māḍī: «حَرْفُ تَحْقِيقٍ», no «تقليل»), lawlaTahdid / lawlaTawbikh (لَوْلَا + a verb: not «شرط»), alaArd OFFERED (أَلَا +
+  «you …»), alaTanbih (أَلَا إِنَّهُمْ), awNasb (أَوْ + a manṣūb muḍāriʿ, no manṣūb verb before), anTafsir OFFERED (أَنْ + لَا of nahy),
+  immaTafsil (إِمَّا … وَإِمَّا / أَوْ — never the conditional إِمَّا تَرَيِنَّ), amMuttasila, idhaHal OFFERED (إِذَا after an oath). **Corpus**
+  (`tools/ledger/harf_corpus.js`: every story sentence read as typed, each particle line without / with the rules against the AUTHORED
+  line): 7,459 sentences, 18,512 particle words — **3,886 lines changed: agree 3,845 · silent 41 · contradict 0** (first draft: 4 real
+  contradictions — the conditional إِمَّا ×3, أَوْ after أَنْ يَدْخُلَ — both rules narrowed).
+- **Teacher.** The card «مغني اللبيب» stands after «الجنى الداني» on a particle (`Jana365.cardHtml` wrapped): a CLOSED row; tapped, it
+  shows the entry's first line, its senses with our gloss, how many senses both books list / Mughnī adds, the khilāf rows with both
+  citations. The page «حُرُوفُ الْمَعَانِي» (`Jana365.fill` / `list` wrapped; the 97 rows kept): an opened ḥarf shows Mughnī's part under
+  al-Janā's — head, each sense a row (line + shāhid on tap), the khilāf rows, «sense by sense: each book's own name» (table on tap);
+  under the list: «Headed in Mughnī only» (19), «The whole book: its eight bābs», «Bāb 2 — the sentences». Data: inside the lazy
+  `JANA365` string (`load_jana()` + `load_mughni368()` in `build_prototype.py`) as inner JSON STRINGS — `jm` (al-Janā id → Mughnī id) and
+  `m368` {E: one string per entry, X, B, B2}; nothing new in `pubsplit.py`.
+- **Checks.** «v368-M — Mughnī al-labīb …» before «v366 — design». «v365-N» changed, named in it: rows 357 → 358 (J92.0.2), pins
+  applied ≥ 44 / offered ≥ 15 / by sense ≥ 42 / ⚠ ≤ 9 (were ≥ 34 / ≥ 10 / ≤ 16 — the old sixteen ⚠ held nine «by sense» rows), the
+  wrapper test accepts Mughni368's wrapper of Jana365's, the page's lines are al-Janā's part of the row only.
+- **Speed.** Core slice d1: **509,306 B gzip before and after** (same hash); app.js 1.863 → 1.872 MB gz (the block); the last body slice
+  +58 KB gz (the map). Reading: 200 corpus sentences, every word's line, rules off / on swapped sentence by sentence, median of 5 —
+  **4,033 ms off / 4,020 ms on** (analyze itself 253 ms a round). At 4× CPU, A/B in one session (Mughnī's parts on / stubbed off,
+  median of 5): page open 71 / 59 ms, the lām (largest) 40 / 38 ms (worst task 54 with, 74 without), قد 34 / 18 ms, the word sheet with
+  the closed card 59 / 46 ms — no task over 50 ms added; a tapped card 34 ms with its entry's parse, a sense row 36, Bāb 2 27, the bābs
+  24, «only» 23 (no long task). «v367 — speed IX» green (Harfler page 180–202 ms at 4× on a loaded machine, 97 rows `auto`). The check
+  asserts: nothing parsed before the tap (`Mughni368.parses`), the A/B (on ≤ off × 1.15 + 25 ms), the lām filled ≤ 15 ms at 1×
+  (measured 2–3). No real phone measured.
+- **For the hoca.** (1) The 152 test vowellings (never shown). (2) The concept table: which of the two books' names are ONE sense
+  (التعليل = السببية؟ «بمعنى إلى» = «الغاية»؟ الزائدة = التوكيد؟) and which senses «only the meaning decides». (3) The en / tr glosses.
+  (4) The seven khilāf rows' summaries. (5) Showing Mughnī's lines with the e-text's mechanical vowels (wrong ones occur) — or
+  unvowelled like al-Janā's? (6) قَدْ + māḍī as «حَرْفُ تَحْقِيقٍ» alone (Mughnī also has «تقريب الماضي من الحال»). (7) لَوْلَا + māḍī «تَوْبِيخٍ
+  وَتَنْدِيمٍ، أَوْ تَحْضِيضٍ وَعَرْضٍ»; أَلَا + muḍāriʿ «عَرْضٍ أَوْ تَحْضِيضٍ، أَوِ الْهَمْزَةُ لِلِاسْتِفْهَامِ وَ«لَا» نَافِيَةٌ»; إِذَا after an oath «أَوْ لِلْحَالِ … لَا
+  شَرْطَ فِيهَا»; أَمْ's hedge when no «سَوَاء» is seen. (8) The prose shāhids cut by hand; Bāb 2's «زيد أضربه» as the khabar's example
+  (the book calls it disputed, then «وَهُوَ صَحِيح»).
+- **Left.** 248 + 185 unprobed senses (71 verses; items with no example in their own line; examples not vowelled by hand); the 127
+  section headings of bābs 3–8 are a map only (no rules read from them); Mughnī's «other» lists (conditions, differences) are in the
+  toc but not on the page; the definitions of Bāb 2 are cut at 300 characters.

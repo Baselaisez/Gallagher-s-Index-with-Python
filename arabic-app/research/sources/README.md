@@ -495,7 +495,7 @@ this file by script and proved a substring of it by the smoke check «v365 — �
 
 - `mughni-al-labib-src.txt` — Jamāl al-Dīn ʿAbd Allāh b. Yūsuf Ibn Hishām al-Anṣārī (d. 761 AH), «مغني اللبيب عن كتب الأعاريب»
   (Shamela book 6972), https://shamela.ws/book/6972/1 to /906 — whole: the muqaddima and the eight bābs (Shamela pages: Bāb 1 the
-  mufradāt 6–477, Bāb 2 the sentences 478–553, Bāb 3 the ẓarf and the jārr 554–575, Bāb 4 575–671, Bāb 5 672–841, Bāb 6 842–859,
+  mufradāt 6–477, Bāb 2 the sentences 478–553, Bāb 3 the ẓarf and the jārr 554–575, Bāb 4 576–671, Bāb 5 672–841, Bāb 6 842–859,
   Bāb 7 860–871, Bāb 8 872–906). Printed page = Shamela page + 11 to p. 196, + 12 from p. 197 (the page divs' own numbers; p. 5's
   «1316» is the e-text's slip). Built by `tools/authoring/mughni_src.py` (a wrapper of `shamela_src.py`; house format
   `=== p. <shamela page> (<printed page>) [<Shamela's section>] ===`). The e-text carries MECHANICAL vowels and NO punctuation; āyāt
