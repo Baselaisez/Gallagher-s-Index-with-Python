@@ -333,6 +333,30 @@ def load_ilal():
 
 
 
+def load_qatr():
+    """(v368-Q) Sharḥ Qaṭr al-Nadā's map (content/rules/toc_qatr.json, tools/ledger/qatr_toc.py) with the ledger's status of each rule
+    (content/rules/coverage_qatr.json) as ONE compact JSON string: tools/pubsplit.py moves it into the LAST body slice; the reader parses
+    it when a «قطر الندى» card is opened or the course page first needs it (Qatr368.data).
+    b: [id, title, Shamela pages a, b, printed a, b, Alfiyya unit, Iẓhār item, Shudhūr rules a, b]
+    r: [id, bāb index, the matn, Shamela page, printed page, en, tr, status a / o / w / "", examples [words, page, 0 matn | 1 sharḥ, kind, pre, our vowels]]"""
+    import re as _re
+    p, c = ROOT / "content/rules/toc_qatr.json", ROOT / "content/rules/coverage_qatr.json"
+    if not p.exists():
+        return None
+    t = json.loads(p.read_text(encoding="utf-8")); cov = json.loads(c.read_text(encoding="utf-8"))["entries"] if c.exists() else []
+    key = lambda s: _re.sub(r"[أإآٱ]", "ا", _re.sub(r"[\u064b-\u0652\u0670\u0640]", "", s)).replace("ى", "ي").replace("ة", "ه")
+    st = {e["id"]: ("w" if e.get("warn") else {"applied": "a", "offered": "o"}.get(e["status"], "")) for e in cov}
+    sv = {key(pr["sv"]): pr["sv"] for e in cov for pr in e.get("probes", [])}
+    bi = {b["id"]: k for k, b in enumerate(t["babs"])}
+    def ex(e):
+        k = key(e["t"]); v = sv.get(k) or (sv.get(k[1:]) if e.get("pre") else None) or ""
+        return [e["t"], e["p"], 1 if e["in"] == "sharh" else 0, e["k"], e.get("pre", ""), v]
+    bs = [[b["id"], b["title"], b["pages"][0], b["pages"][1], b["printed"][0], b["printed"][1], (b.get("links") or {}).get("alfiyya", ""),
+           (b.get("links") or {}).get("izhar", ""), ((b.get("links") or {}).get("shudhur") or [0, 0])[0], ((b.get("links") or {}).get("shudhur") or [0, 0])[1]] for b in t["babs"]]
+    rs = [[r["id"], bi[r["bab"]], r["ar"], r["page"], r["printed"], r["en"], r["tr"], st.get(r["id"], ""), [ex(e) for e in r["examples"]]] for r in t["rules"]]
+    return json.dumps({"b": bs, "r": rs}, ensure_ascii=False, separators=(",", ":"))
+
+
 def load_jana():
     """(v365-N) al-Janā al-dānī's map (content/rules/toc_jana.json, tools/ledger/jana_toc.py) with our sense glosses (content/rules/
     jana_glosses.json, review pending) as ONE compact JSON string: tools/pubsplit.py moves it into the LAST body slice; the reader parses it
@@ -513,6 +537,8 @@ def main():
         js("SILA365", load_sila365("sila.json")),
         # (v365-N) al-Janā al-dānī — the particles' map and our glosses, one lazy string (the last body slice on the hosted copy)
         js("JANA365", load_jana()),
+        # (v368-Q) Sharḥ Qaṭr al-Nadā — the course map and the ledger's marks, one lazy string (the last body slice on the hosted copy)
+        js("QATR368", load_qatr()),
 
         # (v352-U) the kinds of ʿilla (al-Iqtirāḥ) and the khilaf lab's «İki yöntem» cards
         js("USUL", load_usul()),
