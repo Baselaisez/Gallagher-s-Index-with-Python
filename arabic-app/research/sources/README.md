@@ -494,7 +494,7 @@ this file by script and proved a substring of it by the smoke check «v365 — �
 ### v368-Q — Ibn Hishām's «شرح قطر الندى وبل الصدى» (`sharh-qatr-al-nada-src.txt`)
 
 - `sharh-qatr-al-nada-src.txt` — Jamāl al-Dīn Ibn Hishām al-Anṣārī (d. 761 AH), «شرح قطر الندى وبل الصدى» (Shamela book 6970),
-  https://shamela.ws/book/6970/1 to /309 — whole (printed pp. 10–335 of the Shamela edition; 87 sections of Shamela's table, no
+  https://shamela.ws/book/6970/1 to /309 — whole (printed pp. 10–334 of the Shamela edition; 86 sections of Shamela's table, no
   footnotes). Given by the owner's brief of 2026-12-02 as a naḥw feeder and teacher. Built by `tools/authoring/qatr_src.py`
   (`shamela_src.py`'s reading of a page; house header `=== p. <shamela page> (<printed page>) [<Shamela's section>] ===`). The matn
   (Qaṭr al-Nadā) and the sharḥ are told apart by the e-text's OWN marks — a standalone «ص» opens the matn, a standalone «ش» the

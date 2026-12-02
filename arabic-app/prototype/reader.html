@@ -53167,7 +53167,13 @@ class Qatr368 {
   static F(x){ return String(x || "").normalize("NFC").replace(/[ً-ْٰـ]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه"); }
   static W(r){ return String((r && r.w) || "").normalize("NFC").replace(/[«»"'.,،؛:!?؟()\[\]\s]/g, ""); }
   static B(r){ return r ? this.F(this.W(r)) : ""; }
-  static T(r){ return this.W(r).replace(/ّ/g, ""); }   // without the shadda (NFC puts it AFTER the vowel): for tests on the last vowel
+  static T(r){ return this.W(r).replace(/ّ/g, ""); }
+  // the same three readings of rows[j], kept per sentence (a WeakMap on the rows array): the post-pass reads each word's letters once
+  static _m = new WeakMap();
+  static kept(rows){ let c = this._m.get(rows); if (!c) { c = { w: [], b: [], t: [] }; this._m.set(rows, c); } return c; }
+  static Wr(rows, j){ const c = this.kept(rows); return c.w[j] !== undefined ? c.w[j] : (c.w[j] = this.W(rows[j])); }
+  static Br(rows, j){ const c = this.kept(rows); return c.b[j] !== undefined ? c.b[j] : (c.b[j] = this.F(this.Wr(rows, j))); }
+  static Tr(rows, j){ const c = this.kept(rows); return c.t[j] !== undefined ? c.t[j] : (c.t[j] = this.Wr(rows, j).replace(/ّ/g, "")); }   // without the shadda (NFC puts it AFTER the vowel): for tests on the last vowel
   // a proclitic: the word opens with the letter and its lemma does not
   static pro(r, ch){ const b = this.B(r), l = this.F(r.lemma || ""); return !!l && b.length > 2 && b[0] === ch && l[0] !== ch; }
   static RULES = [
@@ -53175,7 +53181,7 @@ class Qatr368 {
     { id: "mubKhabar2", q: "Q32.1", p: 94 }, { id: "khabarThani", q: "Q38.1", p: 101, offered: true }, { id: "lawlaDamir", q: "Q41.1", p: 102 },
     { id: "kanaZaida", q: "Q47.1", p: 115 }, { id: "inKhayran", q: "Q49.1", p: 116 }, { id: "lamIbtida", q: "Q61.1", p: 139 },
     { id: "zannaThani", q: "Q64.1", p: 145 }, { id: "taliqAyy", q: "Q64.3", p: 145 }, { id: "bisaTamyiz", q: "Q66.4", p: 159 },
-    { id: "mustaghath", q: "Q82.1", p: 193 }, { id: "nudba", q: "Q83.1", p: 197 }, { id: "ammaMaful", q: "Q101.2", p: 244 },
+    { id: "mustaghath", q: "Q82.1", p: 193 }, { id: "nudba", q: "Q83.1", p: 197 }, { id: "ammaMaful", q: "Q101.2", p: 245 },
     { id: "faTartib", q: "Q119.1", p: 277 }, { id: "lakinAtf", q: "Q125.1", p: 281 },
   ];
   static EN = " (Qaṭr al-Nadā)"; static TR = " (Katru'n-Nedâ)";
@@ -53190,16 +53196,16 @@ class Qatr368 {
   static NEG = /^[وف]?(ما|لم|لن|لا|ليس)$/;
   static post(rows, i, L){
     const r = rows[i]; if (!r || !L || !L.ar || this.off) return null;
-    const w = this.W(r); if (!w) return null;
+    const w = this.Wr(rows, i); if (!w) return null;
     const kind = r.kind || "", verb = kind.startsWith("verb"), n = rows.length;
-    const b = this.F(w), p1 = i > 0 ? this.B(rows[i - 1]) : "", n1 = i + 1 < n ? this.B(rows[i + 1]) : "";
+    const b = this.Br(rows, i), p1 = i > 0 ? this.Br(rows, i - 1) : "", n1 = i + 1 < n ? this.Br(rows, i + 1) : "";
     let A = null; const a = () => A === null ? (A = this.F(L.ar)) : A;
     // وَا أَمِيرَ الْمُؤْمِنِينَا — the one lamented after «وَا» (Q83.1)
-    if (i <= 2 && n > 1 && this.W(rows[0]) === "وَا") {
+    if (i <= 2 && n > 1 && this.Wr(rows, 0) === "وَا") {
       if (i === 0) return this.whole(L, "حَرْفُ نِدَاءٍ لِلنُّدْبَةِ، لَا مَحَلَّ لَهُ مِنَ الْإِعْرَابِ", "the particle of lament", "nüdbe için nidâ harfi", "nudba");
       if (i === 1) return /َ$/.test(w) && n > 2 ? this.whole(L, "مُنَادًى مَنْدُوبٌ، مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ، وَهُوَ مُضَافٌ", "the one lamented, a munādā in naṣb; a muḍāf", "mendûb münâdâ, mansûb; muzâftır", "nudba")
         : this.whole(L, "مُنَادًى مَنْدُوبٌ" + (/ا$/.test(b) ? "، وَالْأَلِفُ لِلنُّدْبَةِ" : ""), "the one lamented", "mendûb münâdâ", "nudba");
-      if (i === 2 && /َ$/.test(this.W(rows[1])) && /ا$/.test(b)) return this.whole(L, "مُضَافٌ إِلَيْهِ مَجْرُورٌ، وَالْأَلِفُ لِلنُّدْبَةِ", "muḍāf ilayh; the alif is the alif of lament", "muzâfun ileyh; elif nüdbe elifidir", "nudba"); }
+      if (i === 2 && /َ$/.test(this.Wr(rows, 1)) && /ا$/.test(b)) return this.whole(L, "مُضَافٌ إِلَيْهِ مَجْرُورٌ، وَالْأَلِفُ لِلنُّدْبَةِ", "muḍāf ilayh; the alif is the alif of lament", "muzâfun ileyh; elif nüdbe elifidir", "nudba"); }
     if (verb) {
       // قَامَتْ هِنْدٌ — the māḍī with the quiescent tāʾ of the feminine (Q5.1, Q65.4): the tāʾ is named
       if (/َت[ِْ]$/.test(w) && a().startsWith("فعل ماض") && !/تانيث/.test(a()))
@@ -53210,17 +53216,17 @@ class Qatr368 {
         c.splice(1, 0, jz ? "مَجْزُومٌ وَعَلَامَةُ جَزْمِهِ حَذْفُ النُّونِ" : "مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ حَذْفُ النُّونِ");
         return this.out(L, c, jz ? "majzūm by dropping the nūn — one of the five verbs" : "manṣūb by dropping the nūn — one of the five verbs", jz ? "nûnun hazfiyle meczûm — ef'âl-i hamseden" : "nûnun hazfiyle mansûb — ef'âl-i hamseden", "khamsaHadhf"); }
       // أَنْ يَعْفُونَ — a nāṣib / jāzim before it and the nūn still written: not one of the five verbs but the nūn of the women; the wāw is the verb's own (Q5.9)
-      if (/ونَ$/.test(w) && /^[وف]?(ان|لن|كي|لكي|لم)$/.test(p1) && /مرفوع بالحروف/.test(a())) { const pw = this.W(rows[i - 1]);
+      if (/ونَ$/.test(w) && /^[وف]?(ان|لن|كي|لكي|لم)$/.test(p1) && /مرفوع بالحروف/.test(a())) { const pw = this.Wr(rows, i - 1);
         if (!/ّ/.test(pw) && (!/ان$/.test(p1) || /^[وف]?أ/.test(pw))) { const jz = /لم$/.test(p1);
           const c = this.cl(L).filter(x => !/مرفوع بالحروف|الواو ضمير/.test(this.F(x)));
           c.splice(1, 0, "مَبْنِيٌّ عَلَى السُّكُونِ لِاتِّصَالِهِ بِنُونِ النِّسْوَةِ فِي مَحَلِّ " + (jz ? "جَزْمٍ" : "نَصْبٍ"), "وَالْوَاوُ لَامُ الْفِعْلِ", "وَالنُّونُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ رَفْعٍ فَاعِلٌ");
           return this.out(L, c, "built on sukūn with the nūn of the women (the nūn would have dropped from one of the five verbs); the wāw is the verb's last root letter", "nûn-ı nisve ile sükûn üzere mebnî (ef'âl-i hamseden olsaydı nûn düşerdi); vâv fiilin aslî harfidir", "nunNiswa"); } }
       // رَأَيْتُ اللَّهَ أَكْبَرَ كُلِّ شَيْءٍ — أَفْعَلَ read as a verb, yet a genitive follows it: the second object of the verb of the heart (Q64.1)
-      if (i >= 2 && i + 1 < n && /^أَ.ْ.َ.َ$/.test(w) && /[ٍِ]$/.test(this.T(rows[i + 1])) && /[ًَ]ا?$/.test(this.T(rows[i - 1])) && /^[وف]?(رايت|راينا|ظننت|ظننا|حسبت|حسبنا|علمت|علمنا|وجدت|وجدنا|زعمت|خلت)$/.test(this.B(rows[i - 2])))
+      if (i >= 2 && i + 1 < n && /^أَ.ْ.َ.َ$/.test(w) && /[ٍِ]$/.test(this.Tr(rows, i + 1)) && /[ًَ]ا?$/.test(this.Tr(rows, i - 1)) && /^[وف]?(رايت|راينا|ظننت|ظننا|حسبت|حسبنا|علمت|علمنا|وجدت|وجدنا|زعمت|خلت)$/.test(this.Br(rows, i - 2)))
         return this.whole(L, "اسْمُ تَفْضِيلٍ، مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ، مَفْعُولٌ بِهِ ثَانٍ، وَهُوَ مُضَافٌ", "an ism al-tafḍīl, manṣūb: the second object of the verb of the heart; a muḍāf", "ism-i tafdîl, mansûb: kalbî fiilin ikinci mef'ûlü; muzâftır", "zannaThani");
     }
     // مَا كَانَ أَحْسَنَ زَيْدًا — كان between the mā of wonder and أَفْعَلَ (which the engine reads as a noun): added, with no work (Q47.1)
-    if (n >= 4 && i <= 3 && this.B(rows[0]) === "ما" && this.B(rows[1]) === "كان" && /^أَ.ْ.َ.َ$/.test(this.W(rows[2])) && !(rows[2].kind || "").startsWith("verb") && /[ًَ]ا?$/.test(this.T(rows[3]))) {
+    if (n >= 4 && i <= 3 && this.Br(rows, 0) === "ما" && this.Br(rows, 1) === "كان" && /^أَ.ْ.َ.َ$/.test(this.Wr(rows, 2)) && !(rows[2].kind || "").startsWith("verb") && /[ًَ]ا?$/.test(this.Tr(rows, 3))) {
       if (i === 0) return this.whole(L, "«مَا» التَّعَجُّبِيَّةُ، نَكِرَةٌ تَامَّةٌ مَبْنِيَّةٌ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ", "the mā of wonder, a mubtadaʾ meaning «a great thing»", "taaccüb mâ'sı; «büyük bir şey» mânâsında mübtedâ", "kanaZaida");
       if (i === 1) return this.whole(L, "فِعْلٌ مَاضٍ زَائِدٌ بَيْنَ «مَا» التَّعَجُّبِيَّةِ وَفِعْلِ التَّعَجُّبِ، لَا عَمَلَ لَهُ", "kāna added between the mā of wonder and its verb: it does no work", "taaccüb mâ'sı ile fiili arasında zâid «kâne»; amel etmez", "kanaZaida");
       if (i === 2) return this.whole(L, "فِعْلٌ مَاضٍ لِإِنْشَاءِ التَّعَجُّبِ، مَبْنِيٌّ عَلَى الْفَتْحِ، وَفَاعِلُهُ ضَمِيرٌ مُسْتَتِرٌ وُجُوبًا يَعُودُ عَلَى «مَا»، وَالْجُمْلَةُ فِي مَحَلِّ رَفْعٍ خَبَرُ «مَا»", "the verb of wonder, a māḍī whose doer is the hidden pronoun of mā; the sentence is mā's khabar", "taaccüb fiili; mâzîdir, fâili mâ'ya dönen müstetir zamirdir; cümle mâ'nın haberidir", "kanaZaida");
@@ -53237,7 +53243,7 @@ class Qatr368 {
       if (/^[وف]?لولا$/.test(p1) && a().startsWith("ضمير منفصل") && !/مبتدا/.test(a()))
         return this.add(L, "فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ، وَخَبَرُهُ مَحْذُوفٌ وُجُوبًا", "the mubtadaʾ; its khabar must be dropped before lawlā's answer", "mübtedâ; haberi levlâ'nın cevabından önce vücûben hazfedilir", "lawlaDamir");
       // إِنْ خَيْرًا فَخَيْرٌ — the same noun in naṣb after إِنْ and in rafʿ after the fāʾ: the khabar of a dropped كان with its ism (Q49.1)
-      if (p1 === "ان" && /ًا?$/.test(w) && n1 === "ف" + b.replace(/ا$/, "") && !/ّ/.test(this.W(rows[i - 1])) && !/خبر كان/.test(a()))
+      if (p1 === "ان" && /ًا?$/.test(w) && n1 === "ف" + b.replace(/ا$/, "") && !/ّ/.test(this.Wr(rows, i - 1)) && !/خبر كان/.test(a()))
         return this.swap(L, /^وخبره/, "خَبَرُ «كَانَ» الْمَحْذُوفَةِ مَعَ اسْمِهَا", "the khabar of a dropped kāna and its ism", "ismiyle birlikte hazfedilmiş «kâne»nin haberi", "inKhayran");
       // يَا لَلَّهِ — after يَا, a noun in jarr behind a lām with fatḥa: the one called to help (Q82.1)
       if (p1 === "يا" && /^لَ/.test(w) && /[ٍِ]$/.test(w) && /منادي/.test(a()) && /مجرور/.test(a()))
@@ -53246,10 +53252,10 @@ class Qatr368 {
       if (b === "اي" && /ُ/.test(w) && /^[وف]?(ل?[نتيا]علم|علم|علمت|[نتيا]دري|ادري|دريت|انظر|[نتي]نظر)$/.test(p1) && !/مبتدا/.test(a()))
         return this.add(L, "مُبْتَدَأٌ، وَالْفِعْلُ قَبْلَهُ مُعَلَّقٌ عَنِ الْعَمَلِ بِالِاسْتِفْهَامِ", "the mubtadaʾ; the verb before it is hung from its work by the question (taʿlīq)", "mübtedâ; önündeki fiil istifhâm sebebiyle amelden muallaktır (ta'lîk)", "taliqAyy");
       // أَمَّا الْعَسَلَ فَأَنَا شَرَّابٌ — a definite noun in naṣb between أَمَّا and the fāʾ: the object, set before what follows the fāʾ (Q101.2)
-      if (/^[وف]?اما$/.test(p1) && /َ$/.test(w) && /^ال/.test(b) && n1[0] === "ف" && /ّ/.test(this.W(rows[i - 1])) && !/^ال(يوم|ان|ليله|غد|ساعه)$/.test(b) && !/(ون|ين|ان)$/.test(b) && /منصوب/.test(a()) && !/مفعول|ظرف|حال|مبتدا|مرفوع/.test(a()))
+      if (/^[وف]?اما$/.test(p1) && /َ$/.test(w) && /^ال/.test(b) && n1[0] === "ف" && /ّ/.test(this.Wr(rows, i - 1)) && !/^ال(يوم|ان|ليله|غد|ساعه)$/.test(b) && !/(ون|ين|ان)$/.test(b) && /منصوب/.test(a()) && !/مفعول|ظرف|حال|مبتدا|مرفوع/.test(a()))
         return this.swap(L, /^وخبره/, "وَالظَّاهِرُ أَنَّهُ مَفْعُولٌ بِهِ مُقَدَّمٌ لِمَا بَعْدَ الْفَاءِ", "most likely the object, set before what follows the fāʾ", "zâhir olan, fâdan sonrakinin öne geçmiş mef'ûlü olmasıdır", "ammaMaful");
       // … لَكِنْ عَمْرٌو — the noun after the coordinating لَكِنْ
-      if (p1 === "لكن" && i + 1 === n && !/ّ/.test(this.W(rows[i - 1])) && this.lakin(rows, i - 1) && /مبتدا/.test(a()))
+      if (p1 === "لكن" && i + 1 === n && !/ّ/.test(this.Wr(rows, i - 1)) && this.lakin(rows, i - 1) && /مبتدا/.test(a()))
         return this.swap(L, /^مبتدا$/, "مَعْطُوفٌ بِـ«لَكِنْ» عَلَى مَا قَبْلَهَا", "coordinated by lākin with what is before it", "«lâkin» ile öncesine atfedilmiştir", "lakinAtf");
     }
     if (w[0] === "ل" || w[0] === "ف") {
@@ -53261,20 +53267,20 @@ class Qatr368 {
         return this.add(L, "وَالْفَاءُ حَرْفُ عَطْفٍ لِلتَّرْتِيبِ وَالتَّعْقِيبِ", "the fāʾ coordinates, for order and immediacy", "fâ atıf harfidir; tertîb ve ta'kîb bildirir", "faTartib"); }
     if (n === 2 && i === 1) {
       // اللَّهُ رَبُّنَا — two nouns in rafʿ ARE a sentence: the second is the khabar, not a badal (Q9.1, Q32.1)
-      if (/[ٌُ]$/.test(this.T(rows[0])) && /مرفوع/.test(a()) && /(^|، )بدل(،|\.|$)/.test(a()) && !/خبر/.test(a()))
+      if (/[ٌُ]$/.test(this.Tr(rows, 0)) && /مرفوع/.test(a()) && /(^|، )بدل(،|\.|$)/.test(a()) && !/خبر/.test(a()))
         return this.swap(L, /^بدل$/, "خَبَرٌ", "the khabar (two nouns alone make a sentence), not a badal", "haberdir (iki isim tek başına cümle kurar), bedel değil", "mubKhabar2"); }
     if (i >= 2) {
       // وَهُوَ الْغَفُورُ الْوَدُودُ — a pronoun, then two descriptives with «al» (both on فَعُول / فَعِيل / فَاعِل): the second may be a second khabar (Q38.1; offered)
-      if (b.startsWith("ال") && /ُ$/.test(w) && /^[وف]?(هو|هي|هم|انت|انا|نحن)$/.test(this.B(rows[i - 2])) && /^ال/.test(p1) && this.sifa(rows[i - 1]) && this.sifa(r) && /(^|، )نعت(،|\.|$)/.test(a()) && !/خبر/.test(a()))
+      if (b.startsWith("ال") && /ُ$/.test(w) && /^[وف]?(هو|هي|هم|انت|انا|نحن)$/.test(this.Br(rows, i - 2)) && /^ال/.test(p1) && this.sifa(rows[i - 1]) && this.sifa(r) && /(^|، )نعت(،|\.|$)/.test(a()) && !/خبر/.test(a()))
         return this.swap(L, /^نعت$/, "نَعْتٌ، أَوْ خَبَرٌ ثَانٍ", "or a second khabar: the khabar may be more than one", "veya ikinci haber: haber birden fazla olabilir", "khabarThani");
     }
     // بِئْسَ لِلظَّالِمِينَ بَدَلًا — an indefinite in naṣb after نعم / بئس with no doer written: the tamyīz of the hidden doer (Q66.4)
     if (i >= 1 && /ًا?$/.test(w)) { let j = i - 1, ok = false;
-      for (; j >= 0 && j >= i - 3; j--) { const x = this.B(rows[j]); if (/^[وفل]?ل?(نعم|بئس|نعمت|بئست)$/.test(x)) { ok = true; break; } if (/[ٌُ]$/.test(this.T(rows[j]))) break; }
+      for (; j >= 0 && j >= i - 3; j--) { const x = this.Br(rows, j); if (/^[وفل]?ل?(نعم|بئس|نعمت|بئست)$/.test(x)) { ok = true; break; } if (/[ٌُ]$/.test(this.Tr(rows, j))) break; }
       if (ok && /مفعول به/.test(a()) && !/تمييز/.test(a()))
         return this.swap(L, /مفعول به/, "تَمْيِيزٌ يُفَسِّرُ الْفَاعِلَ الْمُسْتَتِرَ", "the tamyīz that explains the hidden doer of niʿma / biʾsa", "ni'me / bi'se'nin müstetir fâilini açıklayan temyiz", "bisaTamyiz"); }
     // … أَيُّ الْحِزْبَيْنِ أَحْصَى — the khabar of that أَيُّ
-    if (i >= 3 && this.B(rows[i - 2]) === "اي" && /ُ/.test(this.W(rows[i - 2])) && /^[وف]?(ل?[نتيا]علم|علم|علمت|[نتيا]دري|ادري|دريت|انظر|[نتي]نظر)$/.test(this.B(rows[i - 3])) && /(^|، )مفعول به(،|\.|$)/.test(a()))
+    if (i >= 3 && this.Br(rows, i - 2) === "اي" && /ُ/.test(this.Wr(rows, i - 2)) && /^[وف]?(ل?[نتيا]علم|علم|علمت|[نتيا]دري|ادري|دريت|انظر|[نتي]نظر)$/.test(this.Br(rows, i - 3)) && /(^|، )مفعول به(،|\.|$)/.test(a()))
       return this.swap(L, /^مفعول به$/, "خَبَرُ الْمُبْتَدَإِ «أَيُّ»", "the khabar of the mubtadaʾ «ayyu»", "«eyyü» mübtedâsının haberi", "taliqAyy");
     return null; }
   // the class of a word's last vowel: 1 fatḥa, 2 ḍamma, 3 kasra (tanwīn alike; the wāw of عَمْرٌو set aside), 0 none written
@@ -53319,20 +53325,29 @@ class Qatr368 {
     this.css(); this.bind(); const d = this.data(); if (!d) { body.innerHTML = `<p class="ref-intro">${ui().qatr368None}</p>`; return; }
     body.innerHTML = `<div class="j365p q368p"><p class="ref-intro">${ui().qatr368Intro.replace("{b}", d.b.length).replace("{r}", d.r.length)}</p><input id="q368q" type="search" autocomplete="off" spellcheck="false" placeholder="${this.E(ui().qatr368Search)}" aria-label="${this.E(ui().qatr368Search)}" value="${this.E(this.q || "")}"><div id="q368list"></div><p class="j365-note">${ui().qatr368Ours}</p></div>`;
     const inp = body.querySelector("#q368q"); inp.addEventListener("input", debounced(() => { this.q = inp.value; this.list(); }));
-    this.list(); if (this.focus) { const el = body.querySelector(`details[data-b="${this.focus}"]`); if (el) { el.open = true; this.fill(el); el.scrollIntoView({ block: "start" }); } this.focus = null; } }
-  static hay(x){ return x.h || (x.h = LabIndex.fold([x[2], x[5], x[6], ...x[8].map(e => e[0])].join(" "))); }
+    this.list(); setTimeout(() => this.warm(0), 300); if (this.focus) { const el = body.querySelector(`details[data-b="${this.focus}"]`); if (el) { el.open = true; this.fill(el); el.scrollIntoView({ block: "start" }); } this.focus = null; } }
+  // the search's haystack of a rule (its bāb's title, the matn, both glosses, its examples), folded once; warm() folds for 8 ms at a time
+  // after the page opens, so the first search does not pay for all 231 at once
+  static hay(x){ return x.h || (x.h = LabIndex.fold([this._d.b[x[1]][1], x[2], x[5], x[6], ...x[8].map(e => e[0])].join(" "))); }
+  static warm(k){ const d = this.data(); if (!d || d.warm) return; k = k || 0; const t0 = performance.now(); while (k < d.r.length && performance.now() - t0 < 8) this.hay(d.r[k++]);
+    if (k >= d.r.length) { d.warm = true; return; } setTimeout(() => this.warm(k), 40); }
+  // rows on demand: `head`, then three rows at once and three more per timer slice; a later render of the same box cancels this one
+  static rows(box, head, xs, fn, tail){ const gen = box.dataset.gen = String((+box.dataset.gen || 0) + 1); box.innerHTML = head + xs.slice(0, 3).map(fn).join("") + (xs.length <= 3 ? tail || "" : "");
+    const more = k => { if (box.dataset.gen !== gen || !box.isConnected) return; const end = Math.min(xs.length, k + 3); box.insertAdjacentHTML("beforeend", xs.slice(k, end).map(fn).join("") + (end >= xs.length ? tail || "" : "")); if (end < xs.length) setTimeout(() => more(end), 16); };
+    if (xs.length > 3) setTimeout(() => more(3), 16); }
   static list(){ const d = this.data(), box = document.getElementById("q368list"); if (!d || !box) return; const f = this.q ? LabIndex.fold(this.q) : "";
-    if (f) { const hits = d.r.filter(x => this.hay(x).includes(f) || LabIndex.fold(d.b[x[1]][1]).includes(f)), CAP = 12;
-      box.innerHTML = hits.length ? `<p class="j365-note">${ui().qatr368Hits.replace("{n}", hits.length)}</p>` + hits.slice(0, CAP).map(x => `<p class="q368-bab" lang="ar" dir="rtl">${this.E(d.b[x[1]][1])}</p>${this.ruleHtml(x, true)}`).join("") + (hits.length > CAP ? `<p class="j365-note">${ui().qatr368More.replace("{n}", hits.length - CAP)}</p>` : "")
-        : `<p class="ref-intro e366">${ui().qatr368NoHit.replace("{q}", this.E(this.q))}</p>`; return; }
+    if (f) { const hits = d.r.filter(x => this.hay(x).includes(f)), CAP = 12;
+      if (!hits.length) { box.dataset.gen = String((+box.dataset.gen || 0) + 1); box.innerHTML = `<p class="ref-intro e366">${ui().qatr368NoHit.replace("{q}", this.E(this.q))}</p>`; return; }
+      this.rows(box, `<p class="j365-note">${ui().qatr368Hits.replace("{n}", hits.length)}</p>`, hits.slice(0, CAP), x => `<p class="q368-bab" lang="ar" dir="rtl">${this.E(d.b[x[1]][1])}</p>${this.ruleHtml(x, true)}`, hits.length > CAP ? `<p class="j365-note">${ui().qatr368More.replace("{n}", hits.length - CAP)}</p>` : ""); return; }
+    box.dataset.gen = String((+box.dataset.gen || 0) + 1);
     const cnt = new Map(); d.r.forEach(x => cnt.set(x[1], (cnt.get(x[1]) || 0) + 1));
-    box.innerHTML = d.b.map((b, k) => `<details class="j365h q368b" data-b="${b[0]}" data-k="${k}"><summary><span lang="ar" dir="rtl" class="j365-l">${this.E(b[1])}</span> <small>${cnt.get(k) ? ui().qatr368Rules.replace("{n}", cnt.get(k)) + " · " : ""}${ui().jana365Pages.replace("{a}", b[4]).replace("{b}", b[5])}</small></summary><div class="j365b"></div></details>`).join("");
+    box.innerHTML = d.b.map((b, k) => `<details class="j365h q368b" data-b="${b[0]}" data-k="${k}"><summary><span lang="ar" dir="rtl" class="j365-l">${this.E(b[1])}</span> <small>${cnt.get(k) ? (cnt.get(k) === 1 ? ui().qatr368Rule1 : ui().qatr368Rules.replace("{n}", cnt.get(k))) + " · " : ""}${ui().jana365Pages.replace("{a}", b[4]).replace("{b}", b[5])}</small></summary><div class="j365b"></div></details>`).join("");
     box.querySelectorAll("details.q368b").forEach(el => el.addEventListener("toggle", () => { if (el.open) this.fill(el); })); }
   static fill(el){ const bx = el.querySelector(".j365b"); if (!bx || bx.dataset.done) return; const d = this.data(), k = +el.dataset.k, b = d.b[k]; bx.dataset.done = "1"; const u = ui();
     const rs = d.r.filter(x => x[1] === k);
     const links = [b[6] ? `<button class="btn q368-lk" type="button" data-q368-alf="${b[6]}">${u.qatr368Alf}</button>` : "", b[7] ? `<button class="btn q368-lk" type="button" data-q368-iz="${b[7]}">${u.qatr368Iz}</button>` : "",
       b[8] ? `<small class="j365-g">${u.qatr368Sh.replace("{a}", b[8]).replace("{b}", b[9])}</small>` : ""].filter(Boolean).join(" ");
-    bx.innerHTML = (links ? `<div class="q368-links">${links}</div>` : "") + (rs.length ? rs.map(x => this.ruleHtml(x, true)).join("") : `<p class="j365-note">${u.qatr368NoRule.replace("{a}", b[4]).replace("{b}", b[5])}</p>`); }
+    this.rows(bx, (links ? `<div class="q368-links">${links}</div>` : "") + (rs.length ? "" : `<p class="j365-note">${u.qatr368NoRule.replace("{a}", b[4]).replace("{b}", b[5])}</p>`), rs, x => this.ruleHtml(x, true), ""); }
   static bind(){ if (this._b) return; this._b = true; Jana365.bind();
     document.addEventListener("toggle", e => { const t = e.target; if (t && t.classList && t.classList.contains("q368c") && t.open) this.fillCard(t); }, true);
     document.addEventListener("click", e => { const t = e.target.closest && e.target.closest("[data-q368-try],[data-q368-page],[data-q368-alf],[data-q368-iz]"); if (!t) return; e.preventDefault();
@@ -53342,16 +53357,20 @@ class Qatr368 {
       conjState.jumla = t.dataset.q368Try; conjState.lab = "jumla"; LabIndex.use("jumla"); openConjugator(); }, true); }
   static css(){ if (document.getElementById("q368css")) return; Jana365.css(); const s = document.createElement("style"); s.id = "q368css";
     s.textContent = `.q368b { content-visibility: auto; contain-intrinsic-size: auto var(--tap); }
-.q368-r { border-top: 1px solid var(--line); padding: var(--s2) 0; } .q368-g { margin: 0 0 var(--s1); color: var(--ink); font-size: var(--t-sm); }
+.q368-r { border-top: 1px solid var(--line); padding: var(--s2) 0; content-visibility: auto; contain-intrinsic-size: auto 9rem; } .q368-g { margin: 0 0 var(--s1); color: var(--ink); font-size: var(--t-sm); }
 .q368-bab { font-family: var(--ar-font); color: var(--ink-soft); direction: rtl; text-align: right; margin: var(--s2) 0 0; }
 .q368-ex { list-style: none; margin: var(--s1) 0 0; padding: 0; } .q368-ex li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2); padding: var(--s1) 0; border-top: 1px dashed var(--line); }
 .q368-b { display: inline-flex; flex-wrap: wrap; gap: var(--s2); } .q368-try, .q368-lk { min-height: var(--tap); }
 .q368-links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin: var(--s2) 0; }
-.q368-st { display: inline-block; min-width: 1.5em; text-align: center; border-radius: var(--r-full); font-size: var(--t-xs); color: var(--ink-soft); border: 1px solid var(--line); } .q368-st.w { color: var(--accent-ink); }
+.q368-st { display: inline-block; min-width: 1.5em; text-align: center; border-radius: var(--r-full); font-size: var(--t-xs); color: var(--ink-soft); border: 1px solid var(--line); } .q368-st.w { color: var(--accent); }
+.q368p .j365-say, .q368c .j365-say { color: var(--accent); }
 .q368c > summary small { color: var(--ink-soft); font-size: var(--t-xs); } .q368cb { margin: 0 var(--s3); }`;
     document.head.appendChild(s); }
 }
-{ const L3 = Murib.line; Murib.line = function (rows, i) { const L = L3.call(this, rows, i); if (!L || Qatr368.off) return L; let v = null; try { v = Qatr368.post(rows, i, L); } catch (e) { v = null; } return v || L; }; }
+// the post-pass runs ONCE per asked word: the engines below ask Murib.line for neighbouring words while they build a line (depth > 0) —
+// those inner calls get the line as it was before this class existed
+{ const L3 = Murib.line; Murib.line = function (rows, i) { Qatr368._dep = (Qatr368._dep || 0) + 1; let L; try { L = L3.call(this, rows, i); } finally { Qatr368._dep--; }
+    if (!L || Qatr368._dep || Qatr368.off) return L; Qatr368.calls = (Qatr368.calls || 0) + 1; let v = null; try { v = Qatr368.post(rows, i, L); } catch (e) { v = null; } return v || L; }; }
 { const r0 = renderLabBody0; renderLabBody0 = function () { if (conjState.lab === "qatr") { const body = document.getElementById("labBody"); if (body) Qatr368.lab(body); return; } return r0(); }; }
 { const t0 = Jana365.tokHtml, y0 = Jana365.typedHtml;
   Jana365.tokHtml = function (tok) { return t0.call(this, tok) + Qatr368.tokHtml(tok); };
@@ -53359,7 +53378,7 @@ class Qatr368 {
 LAB_TOOLS.push({ id: "qatr", ar: "قَطْرُ النَّدَى", key: "qatr368Tab", group: "nahw" });
 LabFrame.SRC.add("qatr");
 Object.assign(L.en, {
-  qatr368Tab: "Qaṭr al-Nadā — the course map", qatr368Cite: "Sharḥ Qaṭr al-Nadā, Shamela p. {p} (printed p. {pr})", qatr368Rules: "{n} rules",
+  qatr368Tab: "Qaṭr al-Nadā — the course map", qatr368Cite: "Sharḥ Qaṭr al-Nadā, Shamela p. {p} (printed p. {pr})", qatr368Rules: "{n} rules", qatr368Rule1: "1 rule",
   qatr368Intro: "Ibn Hishām's «Qaṭr al-Nadā» as a course map: {b} chapters in the book's order, the matn whole as {r} rules in its own words, and the book's own examples — listen, or try one in the Sentence lab.",
   qatr368Search: "Search a chapter, a rule or an example (الحال, tamyīz, لولا…)", qatr368Hits: "{n} rules match", qatr368More: "… and {n} more: narrow the search.", qatr368NoHit: "Nothing in the book matches «{q}».",
   qatr368None: "The book is still loading.", qatr368Try: "Try it", qatr368Quran: "Qurʾān", qatr368Verse: "verse", qatr368Sharh: "from the sharḥ, p. {p}",
@@ -53368,7 +53387,7 @@ Object.assign(L.en, {
   qatr368NoRule: "No matn of its own: explained in the sharḥ, printed pp. {a}–{b}.",
   qatr368StA: "The engine names this rule on the book's own example", qatr368StO: "The engine offers this reading among others", qatr368StW: "The engine does not yet carry this rule" });
 Object.assign(L.tr, {
-  qatr368Tab: "Katru'n-Nedâ — ders haritası", qatr368Cite: "Şerhu Katri'n-Nedâ, Şâmile s. {p} (basılı s. {pr})", qatr368Rules: "{n} kaide",
+  qatr368Tab: "Katru'n-Nedâ — ders haritası", qatr368Cite: "Şerhu Katri'n-Nedâ, Şâmile s. {p} (basılı s. {pr})", qatr368Rules: "{n} kaide", qatr368Rule1: "1 kaide",
   qatr368Intro: "İbn Hişâm'ın «Katru'n-Nedâ»sı ders haritası olarak: kitabın sırasıyla {b} bâb, metnin tamamı kendi sözleriyle {r} kaide ve kitabın kendi misalleri — dinle veya Cümle atölyesinde dene.",
   qatr368Search: "Bâb, kaide veya misal ara (الحال, temyiz, لولا…)", qatr368Hits: "{n} kaide eşleşti", qatr368More: "… ve {n} tane daha: aramayı daralt.", qatr368NoHit: "Kitapta «{q}» ile eşleşen yok.",
   qatr368None: "Kitap henüz yükleniyor.", qatr368Try: "Dene", qatr368Quran: "Kur'ân", qatr368Verse: "beyit", qatr368Sharh: "şerhten, s. {p}",

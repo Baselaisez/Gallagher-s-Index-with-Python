@@ -16669,15 +16669,15 @@ if (!CHROME) {
     }
   });
 
-  await check('v317 — the Atölye index (handoff 6): the rail and the index are drawn from one tool table; four groups hold all 42 tools (13 · 18 · 5 · 6; v339 added «الخلاف» to Naḥw, v351-I «إِظْهَار», v358-A «الألفية», v365-M «عِبَارَات» to Fahm, v365-N «حُرُوفُ الْمَعَانِي» to Naḥw); the search folds case, circumflexes, apostrophes, ı/i and harakāt — «ilal» finds İʿlāl, «جذر» and «kok» the Root Finder; a miss says so; a tile opens its tool and lands in «recently used»', async () => {
+  await check('v317 — the Atölye index (handoff 6): the rail and the index are drawn from one tool table; four groups hold all 43 tools (13 · 19 · 5 · 6; v339 added «الخلاف» to Naḥw, v351-I «إِظْهَار», v358-A «الألفية», v365-M «عِبَارَات» to Fahm, v365-N «حُرُوفُ الْمَعَانِي» to Naḥw, v368-Q «قَطْرُ النَّدَى» to Naḥw); the search folds case, circumflexes, apostrophes, ı/i and harakāt — «ilal» finds İʿlāl, «جذر» and «kok» the Root Finder; a miss says so; a tile opens its tool and lands in «recently used»', async () => {
     const J = JSON.stringify;
     const keep = await page.evaluate(() => { const k = conjState.lab; try { localStorage.removeItem('qissa-lab-recent'); } catch (e) {} conjState.lab = 'home'; conjState.labQ = ''; openConjugator(); return k; });
     await page.waitForSelector('.sheet.show .lab-home', { timeout: 10000 });
     const r0 = await page.evaluate(() => ({ groups: [...document.querySelectorAll('.lab-group')].map(s => [s.dataset.group, s.querySelectorAll('.lab-tile').length]),
       rail: [...document.querySelectorAll('.labrail [data-lab]')].map(b => b.dataset.lab).filter(x => x !== 'home'), table: LAB_TOOLS.map(t => t.id),
       named: LAB_TOOLS.filter(t => !L.en[t.key] || !L.tr[t.key]).map(t => t.id) }));
-    if (J(r0.groups) !== J([['sarf', 13], ['nahw', 18], ['balagha', 5], ['fahm', 6]])) throw new Error('the groups: ' + J(r0.groups));   /* (v358-A) the Alfiyya course joins Naḥw beside the Iẓhār course; (v365-M) set expressions · the verb's preposition join Fahm; (v365-N) al-Janā al-dānī's particles page «حُرُوفُ الْمَعَانِي» joins Naḥw — re-measured on the merged tree 2026-11-30: 42 */
-    if (J(r0.rail) !== J(r0.table) || r0.table.length !== 42 || new Set(r0.table).size !== 42)   /* (v365 merge) 40 + «عِبَارَات» (v365-M) + «jana» (v365-N) = 42 */ throw new Error('the rail and the table disagree: ' + J([r0.rail.length, r0.table.length]));
+    if (J(r0.groups) !== J([['sarf', 13], ['nahw', 19], ['balagha', 5], ['fahm', 6]])) throw new Error('the groups: ' + J(r0.groups));   /* (v358-A) the Alfiyya course joins Naḥw beside the Iẓhār course; (v365-M) set expressions · the verb's preposition join Fahm; (v365-N) al-Janā al-dānī's particles page «حُرُوفُ الْمَعَانِي» joins Naḥw — re-measured on the merged tree 2026-11-30: 42 */
+    if (J(r0.rail) !== J(r0.table) || r0.table.length !== 43 || new Set(r0.table).size !== 43)   /* (v365 merge) 40 + «عِبَارَات» (v365-M) + «jana» (v365-N) = 42; (v368-Q) + «qatr», Sharḥ Qaṭr al-Nadā's course map = 43 */ throw new Error('the rail and the table disagree: ' + J([r0.rail.length, r0.table.length]));
     if (r0.named.length) throw new Error('tools without a name in both languages: ' + J(r0.named));
     const find = async q => { await page.fill('#labSearch', q); await page.waitForTimeout(260); return page.$$eval('#labHits .lab-tile', t => t.map(x => x.dataset.tool)); };
     const hits = { ilal: await find('ilal'), ILAL: await find("İ'LÂL"), jadhr: await find('جذر'), kok: await find('kok'), none: await find('qqqq') };
@@ -16800,7 +16800,7 @@ if (!CHROME) {
     if (Object.keys(low).length) throw new Error('text under its contrast floor: ' + J(low));
   });
 
-  await check('v321 — one frame for every Atölye tool (handoff 9, 11): all 42 tools (v365-M + v365-N: 40 → 42) open with the same head — the Arabic tile, the name, the science and the engine kind, statistical for the two learned tools only, «from the book» for the v339 khilaf table and the v351-I Iẓhār course; İʿlāl names the rule of its last step and the Marāḥ bāb of the root\'s class, Zabt the app\'s own note for the chosen word, and both offer «continue» chips that open their tool or game', async () => {
+  await check('v321 — one frame for every Atölye tool (handoff 9, 11): all 43 tools (v365-M + v365-N: 40 → 42; v368-Q «qatr»: 43) open with the same head — the Arabic tile, the name, the science and the engine kind, statistical for the two learned tools only, «from the book» for the v339 khilaf table and the v351-I Iẓhār course; İʿlāl names the rule of its last step and the Marāḥ bāb of the root\'s class, Zabt the app\'s own note for the chosen word, and both offer «continue» chips that open their tool or game', async () => {
     const J = JSON.stringify;
     const r = await page.evaluate(async () => { const heads = {}; const keep = conjState.lab;
       for (const t of LAB_TOOLS) { conjState.lab = t.id; openConjugator(); await new Promise(res => setTimeout(res, 20)); const h = document.querySelector('#labBody > .tool-head'); heads[t.id] = h ? (h.querySelector('.th-eng.stat') ? 'stat' : h.querySelector('.th-eng.src') ? 'src' : h.querySelector('.th-eng.rule') ? 'rule' : '?') : 'missing'; }
@@ -16811,8 +16811,8 @@ if (!CHROME) {
       conjState.lab = 'dabt'; conjState.dabt = 'جاء أبرهة من اليمن بجيش كبير'; conjState.dabtPick = 1; openConjugator(); await new Promise(res => setTimeout(res, 50));
       const db = [(document.querySelector('.tool-ref [data-note]') || {}).dataset || {}].map(d => d.note)[0] || null;
       conjState.dabt = ''; conjState.dabtPick = -1; conjState.ilalShape = keepShape; conjState.lab = keep; closeSheet(); return { heads, il, il2, db }; });
-    const bad = Object.entries(r.heads).filter(([k, v]) => v !== (k === 'model' || k === 'learn' ? 'stat' : k === 'khilaf' || k === 'izhar' || k === 'alfiyya' || k === 'jana' ? 'src' : 'rule'));   /* (v351-I) the Iẓhār course is read from the book; (v358-A) the Alfiyya course too */
-    if (Object.keys(r.heads).length !== 42 || bad.length) throw new Error('the heads: ' + J(bad));   /* (v365-M) + «عِبَارَات» (set expressions · the verb's preposition), a rule head; (v365-N) + «jana», a book's table: «src» */
+    const bad = Object.entries(r.heads).filter(([k, v]) => v !== (k === 'model' || k === 'learn' ? 'stat' : k === 'khilaf' || k === 'izhar' || k === 'alfiyya' || k === 'jana' || k === 'qatr' ? 'src' : 'rule'));   /* (v351-I) the Iẓhār course is read from the book; (v358-A) the Alfiyya course too */
+    if (Object.keys(r.heads).length !== 43 || bad.length) throw new Error('the heads: ' + J(bad));   /* (v365-M) + «عِبَارَات» (set expressions · the verb's preposition), a rule head; (v365-N) + «jana», a book's table: «src» */
     if (!/bāb 5|5\. bâb/.test(r.il[0]) || J(r.il[1]) !== J(['sarf', 'jadhr']) || !/bāb 4|4\. bâb/.test(r.il2)) throw new Error('İʿlāl reference: ' + J([r.il, r.il2]));
     if (!r.db) throw new Error('Zabt has no note for أَبْرَهَةُ');
   });
@@ -21960,6 +21960,111 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (bad.length) throw new Error(bad.slice(0, 6).join(' | ') + ' (' + bad.length + ')');
     console.log('      guide: 7 points en + tr, open first then closed, in every unit; course: story links ' + C.corpus + ', units without ' + C.units_no_corpus + ', role questions ' + C.q_r);
   });
+
+  // ── v368-Q checks BEGIN (tag qatr368) — Ibn Hishām's «شرح قطر الندى وبل الصدى» (Shamela 6970) as a feeder and a teacher (CLAUDE.md «v368-Q»)
+  await check('v368-Q — Sharḥ Qaṭr al-Nadā: the source (309 Shamela pages, the matn told from the sharḥ by the e-text\'s own «ص» / «ش»: 137 matn runs) and the map toc_qatr.json — 90 bābs in the book\'s order, the matn WHOLE as 231 rules (the rules of a run, joined, are the run; every rule on its page), every example a run of the source\'s words; the ledger coverage_qatr.json (counts its rows\', pinned: 231 rows, applied ≥ 86, offered ≥ 9, ⚠ ≤ 14), every probe\'s letters the book\'s and every applied / offered probe re-proved here', async () => {
+    const fsx = require('fs'), R = p => path.join(__dirname, '..', p), J = p => JSON.parse(fsx.readFileSync(R(p), 'utf8'));
+    const K = s => s.normalize('NFC').replace(/[ً-ْٰـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
+    const src = fsx.readFileSync(R('research/sources/sharh-qatr-al-nada-src.txt'), 'utf8'), bad = [];
+    if ((src.match(/^=== p\. \d+ /mg) || []).length !== 309) throw new Error('the source pages');
+    // read the source as the converter wrote it: page → words by kind; the matn as runs (a «ص» opens one)
+    const runs = [], all = [], byPage = {}; let kind = 'sharh', resume = 'sharh', pg = 0, cur = null;
+    for (const l of src.split('\n')) { let m = l.match(/^=== p\. (\d+) /); if (m) { pg = +m[1]; kind = resume = 'sharh'; continue; } if (!pg || !l.trim()) continue;
+      m = l.match(/^--- (matn|sharh|heading) ---$/); if (m) { if (m[1] === 'heading') resume = kind !== 'heading' ? kind : resume; kind = m[1]; continue; }
+      if (kind === 'heading') { kind = resume; continue; }
+      const ws = l.split(' '), opens = ws[0] === 'ص' || ws[0] === 'ش', body = opens ? ws.slice(1) : ws;
+      if (kind === 'matn') { if (opens || !cur) { cur = []; runs.push(cur); } cur.push(...body); } else if (opens) cur = null;
+      all.push(...body); (byPage[pg] = byPage[pg] || []).push(...body); }
+    const matn = runs.filter(r => r.length).map(r => r.join(' ')); if (matn.length !== 137) throw new Error('matn runs: ' + matn.length);
+    const toc = J('content/rules/toc_qatr.json'), allS = ' ' + all.join(' ') + ' ', allK = ' ' + K(all.join(' ')) + ' ';
+    if (toc.babs.length !== 90 || toc.rules.length !== 231 || toc.review !== 'pending') throw new Error('the map: ' + JSON.stringify(toc.counts));
+    for (let n = 1; n <= 137; n++) { const rs = toc.rules.filter(r => r.run === n); if (!rs.length || rs.map(r => r.ar).join(' ') !== matn[n - 1]) bad.push('run ' + n + ' is not its rules'); }
+    for (const r of toc.rules) { if (!(' ' + (byPage[r.page] || []).join(' ') + ' ').includes(' ' + r.ar.split(' ').slice(0, 2).join(' ') + ' ')) bad.push(r.id + ' page'); if (!r.en || !r.tr) bad.push(r.id + ' gloss');
+      for (const e of r.examples) if (!allS.includes(' ' + e.t + ' ')) bad.push(r.id + ' ex ' + e.t.slice(0, 20)); }
+    const ids = new Set(toc.rules.map(r => r.id)); for (const b of toc.babs) for (const id of b.rules) if (!ids.has(id)) bad.push(b.id + ' → ' + id);
+    if (toc.babs.reduce((a, b) => a + b.rules.length, 0) !== 231) bad.push('a rule outside every bāb');
+    if (bad.length) throw new Error('the map: ' + bad.slice(0, 5).join(' | '));
+    const led = J('content/rules/coverage_qatr.json'), E = led.entries, C = {};
+    for (const e of E) { const k = e.warn ? 'open ⚠' : e.status; C[k] = (C[k] || 0) + 1; for (const p of (e.probes || [])) { const a = K(p.sv), b2 = K(p.s); if (!allK.includes(' ' + b2 + ' ') || !(a === b2 || (/^[وفك]/.test(b2) && b2.slice(1) === a))) bad.push(e.id + ' probe ' + p.s.slice(0, 20)); } }
+    if (bad.length) throw new Error('ledger: ' + bad.slice(0, 5).join(' | '));
+    for (const k of Object.keys(led.counts)) if (led.counts[k] !== C[k]) throw new Error('the counts are the rows\': ' + JSON.stringify({ C, stored: led.counts }));
+    // measured 2026-12-02 (v368-Q): 231 rows, 121 probes on 109 rules — with Qatr368 off: applied 70, offered 8, open ⚠ 31; with it: applied 86, offered 9, open ⚠ 14; unprobed 122
+    if (E.length !== 231 || (C.applied || 0) < 86 || (C.offered || 0) < 9 || (C['open ⚠'] || 0) > 14) throw new Error('the pins: ' + JSON.stringify(C));
+    const fsrc = fsx.readFileSync(R('tools/ledger/jana_probe.js'), 'utf8'), fn = fsrc.slice(fsrc.indexOf('(probes)'));
+    const ps = E.filter(e => /^(applied|offered)$/.test(e.status)).flatMap(e => e.probes.map(p => ({ s: p.sv, w: p.w, re: p.re, id: e.id })));
+    const res = await page.evaluate(([f, q]) => (0, eval)('(' + f + ')')(q), [fn, ps]);
+    const fail = res.map((r, k) => new RegExp(ps[k].re).test(r.line) ? null : ps[k].id + ' → ' + r.line.slice(0, 70)).filter(Boolean);
+    if (fail.length) throw new Error(fail.length + ' applied / offered rows no longer prove: ' + fail.slice(0, 4).join(' | '));
+  });
+
+  await check('v368-Q — class Qatr368: 17 rules, each citing its rule of the map on its page, fire on the book\'s own examples and keep silent on the controls, and Qatr368.off gives the engine\'s line back; the card «قطر الندى» is a closed stub that reads the book only when opened (a story line → the rule its term names; a typed row a rule shaped → that rule); the Atölye page «قَطْرُ النَّدَى» at 390 px: 90 bābs, no row built until its bāb is opened (then three at once and three per slice), «Dinle» and «try it» on the examples (44 px, no sideways scroll), search with a miss message, «try it» opens the Jumla lab with the sentence; the data is one lazy string (pubsplit\'s last slice); speed: the page\'s first build, a bāb\'s rows and a search each under 50 ms, and the rules do not slow the reading of 40 corpus sentences (A/B interleaved, the post-pass once per word)', async () => {
+    const fsx = require('fs'), R = p => path.join(__dirname, '..', p), J = p => JSON.parse(fsx.readFileSync(R(p), 'utf8')), toc = J('content/rules/toc_qatr.json'), bad = [];
+    if (!/"QATR368"/.test(fsx.readFileSync(R('tools/pubsplit.py'), 'utf8'))) throw new Error('QATR368 does not ride in the last body slice');
+    const r = await page.evaluate(() => { const H = s => Qatr368.F(s);
+      const LN = (s, w) => { const rows = SentenceAnalyzer.analyze(s); const i = rows.findIndex(x => H(x.w) === H(w)); const l = i < 0 ? null : Murib.line(rows, i); return i < 0 ? ['NO ' + w, ''] : [H((l || {}).ar), (l || {}).qatr368 || '']; };
+      const seeds = { taTanith: ['قَامَتْ هِنْدٌ', 'قَامَتْ'], khamsaHadhf: ['فَإِنْ لَمْ تَفْعَلُوا وَلَنْ تَفْعَلُوا', 'تَفْعَلُوا'], nunNiswa: ['إِلَّا أَنْ يَعْفُونَ', 'يَعْفُونَ'], mubKhabar2: ['اللَّهُ رَبُّنَا', 'رَبُّنَا'],
+        khabarThani: ['وَهُوَ الْغَفُورُ الْوَدُودُ', 'الْوَدُودُ'], lawlaDamir: ['لَوْلَا أَنْتُمْ لَكُنَّا مُؤْمِنِينَ', 'أَنْتُمْ'], kanaZaida: ['مَا كَانَ أَحْسَنَ زَيْدًا', 'كَانَ'], inKhayran: ['إِنْ خَيْرًا فَخَيْرٌ', 'خَيْرًا'],
+        lamIbtida: ['إِنَّ فِي ذَلِكَ لَعِبْرَةً', 'لَعِبْرَةً'], zannaThani: ['رَأَيْتُ اللَّهَ أَكْبَرَ كُلِّ شَيْءٍ', 'أَكْبَرَ'], taliqAyy: ['لِنَعْلَمَ أَيُّ الْحِزْبَيْنِ أَحْصَى', 'أَيُّ'], bisaTamyiz: ['بِئْسَ لِلظَّالِمِينَ بَدَلًا', 'بَدَلًا'],
+        mustaghath: ['يَا لَلَّهِ لِلْمُسْلِمِينَ', 'لَلَّهِ'], nudba: ['وَا أَمِيرَ الْمُؤْمِنِينَا', 'أَمِيرَ'], ammaMaful: ['أَمَّا الْعَسَلَ فَأَنَا شَرَّابٌ', 'الْعَسَلَ'], faTartib: ['جَاءَ زَيْدٌ فَعَمْرٌو', 'فَعَمْرٌو'], lakinAtf: ['مَا جَاءَنِي زَيْدٌ لَكِنْ عَمْرٌو', 'لَكِنْ'] };
+      const controls = [['قَامَ زَيْدٌ', 'قَامَ'], ['لَمْ يَسْكُتْ', 'يَسْكُتْ'], ['الرِّجَالُ يَعْفُونَ', 'يَعْفُونَ'], ['هُوَ الرَّجُلُ الْكَرِيمُ', 'الْكَرِيمُ'], ['أَنْتُمْ مُؤْمِنُونَ', 'أَنْتُمْ'], ['مَا كَانَ زَيْدٌ قَائِمًا', 'كَانَ'],
+        ['إِنَّ فِي الدَّارِ لَبَنًا', 'لَبَنًا'], ['رَأَيْتُ زَيْدًا أَكْرَمَ عَمْرًا', 'أَكْرَمَ'], ['أَيُّ الْحِزْبَيْنِ أَحْصَى', 'أَيُّ'], ['ضَرَبْتُ زَيْدًا', 'زَيْدًا'], ['يَا عَبْدَ اللَّهِ', 'عَبْدَ'], ['أَمَّا زَيْدٌ فَمُنْطَلِقٌ', 'زَيْدٌ'],
+        ['جَاءَ زَيْدٌ ثُمَّ فَاطِمَةُ', 'فَاطِمَةُ'], ['جَاءَنِي زَيْدٌ لَكِنْ عَمْرٌو لَمْ يَجِئْ', 'لَكِنْ'], ['نِعْمَ الرَّجُلُ زَيْدٌ', 'زَيْدٌ']];
+      const out = { rules: Qatr368.RULES, card: Qatr368.CARD, lazy: typeof QATR368 === 'string', wrapped: /Qatr368\.post/.test(String(Murib.line)), seeds: {}, controls: controls.map(c => LN(c[0], c[1])[1]) };
+      for (const k of Object.keys(seeds)) out.seeds[k] = LN(seeds[k][0], seeds[k][1]);
+      out.amr2 = LN('مَا جَاءَنِي زَيْدٌ لَكِنْ عَمْرٌو', 'عَمْرٌو'); Qatr368.off = true; out.off = LN('اللَّهُ رَبُّنَا', 'رَبُّنَا'); Qatr368.off = false;
+      const en = Object.keys(L.en || {}).filter(k => /^qatr368/.test(k)), tr = Object.keys(L.tr || {}).filter(k => /^qatr368/.test(k)); out.en = en.length; out.tr = tr.filter(k => en.includes(k)).length;
+      return out; });
+    const want = { taTanith: /تاء التانيث الساكنه/, khamsaHadhf: /مجزوم وعلامه جزمه حذف النون/, nunNiswa: /لاتصاله بنون النسوه في محل نصب/, mubKhabar2: /(^|، )خبر(،|\.)/, khabarThani: /نعت، او خبر ثان/, lawlaDamir: /مبتدا، وخبره محذوف وجوبا/,
+      kanaZaida: /زائد بين «ما» التعجبيه/, inKhayran: /خبر «كان» المحذوفه مع اسمها/, lamIbtida: /لام الابتداء/, zannaThani: /مفعول به ثان/, taliqAyy: /مبتدا، والفعل قبله معلق/, bisaTamyiz: /تمييز يفسر الفاعل المستتر/,
+      mustaghath: /مستغاث به/, nudba: /منادي مندوب/, ammaMaful: /مفعول به مقدم/, faTartib: /للترتيب والتعقيب/, lakinAtf: /عاطفه/ };
+    for (const [k, re] of Object.entries(want)) { const [line, mark] = r.seeds[k] || ['', '']; if (!re.test(line) || mark !== k) bad.push(k + ': ' + String(line).slice(0, 60) + ' [' + mark + ']'); }
+    if (/بدل/.test(r.seeds.mubKhabar2[0]) || !/(^|، )بدل(،|\.)/.test(r.off[0]) || r.off[1]) bad.push('the switch: ' + r.off[0].slice(0, 50));
+    if (!/معطوف ب«لكن»/.test(r.amr2[0])) bad.push('the noun after lākin: ' + r.amr2[0].slice(0, 50));
+    if (r.controls.some(Boolean)) bad.push('a control fired: ' + JSON.stringify(r.controls));
+    const byId = new Map(toc.rules.map(x => [x.id, x]));
+    for (const x of r.rules) { const t = byId.get(x.q); if (!t || t.page !== x.p) bad.push('cite ' + x.id + ' ' + x.q + ' p.' + x.p); }
+    if (r.rules.length !== 17 || JSON.stringify(r.card) !== JSON.stringify(toc.card) || !r.lazy || !r.wrapped || r.en < 20 || r.en !== r.tr) bad.push('shape: ' + JSON.stringify([r.rules.length, r.lazy, r.wrapped, r.en, r.tr]));
+    if (bad.length) throw new Error('rules: ' + bad.slice(0, 6).join(' | '));
+    // the card: a stub from the line's term; the book's words only once opened
+    const c = await page.evaluate(async () => { const h = Qatr368.tokHtml({ irab: { ar: 'فَاعِلٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ.' } }); const box = document.createElement('div'); box.innerHTML = h; document.body.appendChild(box);
+      const el = box.querySelector('details.q368c'); if (!el) { box.remove(); return { no: h.slice(0, 80) }; } const empty = !el.querySelector('.q368cb').innerHTML; el.open = true; await new Promise(z => setTimeout(z, 250));
+      const ar = (el.querySelector('.q368cb .j365-ar') || {}).textContent, say = !!el.querySelector('.q368cb [data-j365-say]'), pageBtn = (el.querySelector('[data-q368-page]') || { dataset: {} }).dataset.q368Page; box.remove();
+      const rows = SentenceAnalyzer.analyze('بِئْسَ لِلظَّالِمِينَ بَدَلًا'), ty = Qatr368.typedHtml(rows[2], Murib.line(rows, 2));
+      return { q: el.dataset.q, empty, ar, say, pageBtn, typed: (ty.match(/data-q="([^"]+)" data-from="([^"]+)"/) || []).slice(1), none: Qatr368.tokHtml({ irab: { ar: 'حَرْفُ جَرٍّ.' } }), hal: (Qatr368.tokHtml({ irab: { ar: 'حَالٌ مَنْصُوبَةٌ.' } }).match(/data-q="([^"]+)"/) || [])[1] }; });
+    if (c.q !== 'Q65.1' || !c.empty || c.ar !== byId.get('Q65.1').ar || !c.say || c.pageBtn !== byId.get('Q65.1').bab || c.typed[0] !== 'Q66.4' || c.typed[1] !== 'rule' || c.none !== '' || c.hal !== 'Q89.1') throw new Error('the card: ' + JSON.stringify(c).slice(0, 300));
+    // the page at 390 px
+    await page.setViewportSize({ width: 390, height: 844 });
+    try {
+      const keep = await page.evaluate(() => { const k = conjState.lab; Qatr368.q = ''; Qatr368.open(); return k; });
+      await page.waitForSelector('.sheet.show .q368p details.q368b', { timeout: 20000 });
+      const p1 = await page.evaluate(async () => { const body = document.getElementById('labBody'); const t0 = performance.now(); Qatr368.lab(body); const build = performance.now() - t0;
+        const ds = [...document.querySelectorAll('details.q368b')]; const fa = ds.find(d => Qatr368.F(d.querySelector('summary .j365-l').textContent) === 'الفاعل'); const k = +fa.dataset.k;
+        const t1 = performance.now(); fa.open = true; Qatr368.fill(fa); const fill = performance.now() - t1, first = fa.querySelectorAll('.q368-r').length; fa.scrollIntoView({ block: 'start' }); await new Promise(z => setTimeout(z, 500));
+        const hs = [...fa.querySelectorAll('button')].map(b => b.getBoundingClientRect().height);
+        return { first, babs: ds.length, built: ds.filter(d => d.querySelector('.j365b').innerHTML).length, cv: getComputedStyle(ds[0]).contentVisibility, build, fill, rules: fa.querySelectorAll('.q368-r').length, want: Qatr368.data().r.filter(x => x[1] === k).length,
+          says: fa.querySelectorAll('[data-j365-say]').length, tries: fa.querySelectorAll('[data-q368-try]').length, minH: Math.min(...hs), over: document.documentElement.scrollWidth - innerWidth,
+          wide: [...fa.querySelectorAll('*')].filter(x => x.getBoundingClientRect().right > innerWidth + 1 || x.getBoundingClientRect().left < -1).length, alf: !!fa.querySelector('[data-q368-alf="U18"]'), src: !!document.querySelector('.sheet.show') && LabFrame.SRC.has('qatr') }; });
+      if (p1.babs !== 90 || p1.first !== 3 || p1.built !== 1 || p1.cv !== 'auto' || p1.rules !== p1.want || p1.rules < 6 || p1.says < p1.rules || p1.tries < 4 || p1.minH < 43.5 || p1.over > 0 || p1.wide || !p1.alf || !p1.src) throw new Error('the page: ' + JSON.stringify(p1));
+      const p2 = await page.evaluate(async () => { Qatr368.data().r.forEach(x => Qatr368.hay(x)); const t0 = performance.now(); Qatr368.q = 'تمييز'; Qatr368.list(); const search = performance.now() - t0; await new Promise(z => setTimeout(z, 400)); const n = document.querySelectorAll('#q368list .q368-r').length;
+        Qatr368.q = 'temyiz'; Qatr368.list(); await new Promise(z => setTimeout(z, 300)); const lat = document.querySelectorAll('#q368list .q368-r').length; Qatr368.q = 'zzzqq'; Qatr368.list(); const miss = !!document.querySelector('#q368list .e366');
+        Qatr368.q = 'اللص'; Qatr368.list(); const bt = document.querySelector('#q368list [data-q368-try]'); const want = bt && bt.dataset.q368Try; if (bt) bt.click(); await new Promise(z => setTimeout(z, 400));
+        return { search, n, lat, miss, want, lab: conjState.lab, jumla: conjState.jumla }; });
+      if (!(p2.n >= 4 && p2.n <= 12) || p2.lat < 1 || !p2.miss || p2.lab !== 'jumla' || !p2.want || p2.jumla !== p2.want || !/ضَرَبْتُ/.test(p2.want)) throw new Error('search / try it: ' + JSON.stringify(p2));
+      // speed. Measured 2026-12-02 at 4x CPU, 390 px: the page's own first build 18 ms (the Atölye frame's first open is the frame's, the same for every tool), a bāb's first rows 4 ms (three at once, three more per slice),
+      // a search 12 ms once the index is warm (it warms 8 ms at a time after the page opens), the card's stub 0.5 ms; here, unthrottled, each must stay under the 50 ms line
+      if (p1.build > 50 || p1.fill > 50 || p2.search > 50) throw new Error('speed, the page: ' + JSON.stringify([p1.build, p1.fill, p2.search].map(x => +x.toFixed(1))));
+      // A/B, one session, interleaved: 40 corpus sentences, 3 rounds each way; measured 2026-12-02 over 199 sentences: 5,733 ms off vs 5,485 ms on (medians; within noise)
+      const abFn = () => { const S = []; let k = 0; for (const st of STORIES) { let chs; try { chs = st.chapters; } catch (e) { continue; } for (const ch of (chs || [])) for (const sn of (ch.sentences || [])) { const T = sn.tokens || []; if (T.length >= 4 && (k++ % 181) === 0 && S.length < 40) S.push(T.map(t => t.s.full).join(' ')); } }
+        let words = 0; const run = off => { Qatr368.off = off; words = 0; const t0 = performance.now(); for (const s of S) { const rows = SentenceAnalyzer.analyze(s); for (let i = 0; i < rows.length; i++) { Murib.line(rows, i); words++; } } Qatr368.off = false; return performance.now() - t0; };
+        run(true); run(false); const a = [], b = []; for (let r = 0; r < 5; r++) { if (r % 2) { b.push(run(false)); a.push(run(true)); } else { a.push(run(true)); b.push(run(false)); } }
+        const c0 = Qatr368.calls || 0; run(false); const med = x => x.slice().sort((p, q) => p - q)[2]; return { n: S.length, words, calls: (Qatr368.calls || 0) - c0, off: med(a), on: med(b) }; };
+      let ab = await page.evaluate(abFn); if (ab.on > ab.off * 1.25 + 30) ab = await page.evaluate(abFn);   /* a loaded machine: measured once more before it counts */
+      // the post-pass runs once per asked word (never for the engines' own inner readings), and reading is not slower with it (medians of 5, +25 % and 30 ms of noise allowed)
+      if (ab.n !== 40 || ab.calls !== ab.words || ab.on > ab.off * 1.25 + 30) throw new Error('speed, the rules: ' + JSON.stringify(ab));
+      await page.evaluate(k => { Qatr368.q = ''; conjState.lab = k || 'home'; closeSheet(); }, keep);
+    } finally { await page.setViewportSize({ width: 1280, height: 720 }); }
+  });
+  // ── v368-Q checks END
 
   // ── v366-D (tag design365) — the owner (2026-11-30): «Design increasing also needed with some visuals» · «speed and consumer friendly
   // optimisation is the most crucial». Each picture is checked against the data it claims to show (CLAUDE.md «v366-D»).
