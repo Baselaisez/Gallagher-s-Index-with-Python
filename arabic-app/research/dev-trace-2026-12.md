@@ -439,3 +439,42 @@ by us, not yet checked against a muṣḥaf.
 merged (5 s / 77 t, 44 corrections), in triage. New proper-name keys in chapter 64 (سَعِيد, نَصْر, الْبَكْرِيّ).
 
 **CI** on the trace commits `ea8aa34`, `57ef173`: green.
+
+
+## 2026-12-03 22:15 UTC — the five v369 failures fixed locally; Shudhūr finished (69 chapters); a container restart stopped its landing
+
+**v369 fix** (scratch `v369/fix/`, not pushed):
+- **`fd02833` engines.**
+  - «wave 190»: Tashkil369's endings pass now keeps the engine's jazm.
+  - «v332»: Nahw369 no longer names a hedged naʿt whose written case differs from its head's (the sound feminine plural's kasra is
+    exempt). natMis is back to 19. Both checks pass alone, 3 times each.
+  - DEV bare roles are unchanged. DEV vowelled: first =, right-or-offered =, wrong 279 → 276. TRAIN vowelled: first −1,
+    right-or-offered −3. Expected effect on the locked set (not read): vowelled first 0 to −1. The pins equal the final read exactly, so
+    «v369-T roles» may fail by one.
+- **`1e4d094` speed.** The typed sentence's skeleton is painted at once: 409–448 → 332–367 ms, same page hash, stepped = one-shot. The door's
+  pictures stand aside while a sheet is open.
+- Alone and alternated with `7c66c17`:
+  - v367: base 1 FAIL of 3, fixed tree 3 PASS.
+  - v362: 6 PASS.
+  - **v358 (Alfiyya course) fails 2 of 3 on BOTH trees** (samples 81–251 ms; layout of the opens, no v369 code). **Not fixed**: a
+    tight budget, not a v369 regression.
+- Profiles: v369's own share of the first reading is about 25–35 ms of about 6.5 s.
+- The DEV evals are identical before and after the speed cuts.
+
+**v368-Sh finished** (scratch `alf365/`, branch tmp/shudhur368, head `c0cda79`): the matn is whole.
+- 69 chapters, 98 passages, 265 sentences, 4,394 tokens.
+- Chapters 62–69 committed (`3e69675` … `746fc3c`): 44 sentences, 617 tokens, 400 corrections.
+- The whole 50–69 run: 101 sentences, 1,524 tokens, 1,023 engine corrections, 65 audit records (64 E, 1 C).
+- **Correction to the 19:40 entry:** chapters 50–61 hold 57 sentences / 907 tokens, not 64 / 1,007.
+- Hoca's file `research/shudhur-matn-hoca-v368.md`:
+  - 43 verse sentences not checked against a muṣḥaf;
+  - 10 unwritten endings;
+  - 11 chosen readings;
+  - 2 open audit records;
+  - 4 wrong-key items left in committed chapters.
+- validate_content: 25 errors in this package. They are Qurʾānic orthography marks in the bare layer (chapters 16, 20, 34, 45); 19 were
+  there before. Left for the hoca.
+
+**Restart ≈22:05:** the container restarted while the Shudhūr landing (merge staged in qissa-main, refit chain running) was in
+progress; the fix agent was lost. A new agent resumed at 22:13 from its PROGRESS.md: refit from the start, re-measure only corpus-count
+pins, inventory, subsets → «READY FOR WHOLE SUITE». Then: whole suite alone → push → CI → Android / Pages.
