@@ -22066,6 +22066,127 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
   });
   // ── v368-Q checks END
 
+  // ── v368-V checks BEGIN (tag voice368) — the owner lists «Voice» among what is left. What can honestly be done without a paid key: the
+  // device's own voice, as well as it can be asked (CLAUDE.md «v368-V»). A FAKE synthesiser stands in: nothing is spoken, no voice was heard.
+  await check('v368-V — voice: «Dinle» on every Arabic line of the pages added since v347 — the Alfiyya and Iẓhār units (bayts, rules, examples, iʿrāb lines), the book lines of İbârât / Müteallikāt, the group lines of Harfler, the Jumla lab\'s typed sentence and the Zabt lab\'s reading — through ONE helper (Say368), the pages\' own code untouched; a LINE is sent as its vowelled form (Qaṭr\'s examples by our vowels when they are the same letters; a typed sentence by DabtEngine\'s full reading, shown beside the button) with the pauses and abbreviations spelt out (the SEND rows; SEND347 unchanged); «vakıf» (off by default) sends the pausal form of a sentence\'s last word by WaqfEngine and leaves Voice347.sentence untouched when off; the line is lit and its word marked from a boundary event, then restored; the voice list ranks a man\'s voice first, a formant voice last, the v347 order kept; speed and «vakıf» in Settings and the sheet; with no Arabic voice the four Android steps in en and tr and «Check again»; nothing of it runs before a lab page is drawn', async () => {
+    const fsx = require('fs'), src = fsx.readFileSync(path.join(__dirname, '..', 'prototype', 'reader.html'), 'utf8').split('\n');
+    const b0 = src.findIndex(l => l.startsWith('// ── v368-V BEGIN')), b1 = src.findIndex(l => l.startsWith('// ── v368-V END')), d0 = src.findIndex(l => l.includes('v366-D BEGIN'));
+    if (b0 < 0 || b1 < b0 || d0 < b1) throw new Error('the block «v368-V BEGIN … END» stands before the line with v366-D BEGIN: ' + [b0, b1, d0]);
+    // nothing at boot: outside the class the block holds one wrapper of renderLabBody and the two string tables — no call, no data
+    const c1 = src.findIndex((l, i) => i > b0 && l === '}'), top = src.slice(c1 + 1, b1).filter(l => l.trim() && !l.startsWith('//') && !/^  [a-zA-Z0-9]+: /.test(l));
+    if (!/^class Say368 \{$/.test(src[b0 + 3]) || top.length !== 3 || !/^\{ const r0 = renderLabBody; renderLabBody = function/.test(top[0]) || !/^Object\.assign\(L\.en, \{$/.test(top[1]) || !/^Object\.assign\(L\.tr, \{$/.test(top[2])) throw new Error('top-level statements of the block: ' + JSON.stringify(top.map(x => x.slice(0, 50))) + ' / ' + src[b0 + 3]);
+    try {
+      await page.evaluate(() => { try { closeSheet(); } catch (e) {} });
+      await fake347([{ voiceURI: 'net-sa', name: 'Online SA', lang: 'ar-SA', localService: false }, { voiceURI: 'loc-eg', name: 'Local EG', lang: 'ar-EG', localService: true }, { voiceURI: 'loc-sa', name: 'Local SA', lang: 'ar-SA', localService: true }, { voiceURI: 'loc-ma', name: 'Local MA', lang: 'ar_MA', localService: true }]);
+      const r = await page.evaluate(async () => {
+        const out = {}, S = window.__fs347, w = ms => new Promise(r => setTimeout(r, ms)), last = () => S.utts[S.utts.length - 1];
+        const voices = vs => { speechSynthesis.getVoices = () => vs; localStorage.removeItem('qissa-voice'); Voice347.warned = false; Voice347.settle(true); };
+        const keep = { lab: conjState.lab, jumla: conjState.jumla, dabt: conjState.dabt, waqf: Say368.waqfOn(), rate: state.rate };
+        // 1 — the ranked list
+        out.pin = arabicVoices().map(v => v.voiceURI).join();
+        voices([{ voiceURI: 'a', name: 'Laila', lang: 'ar-SA', localService: true }, { voiceURI: 'b', name: 'eSpeak Arabic', lang: 'ar', localService: true }, { voiceURI: 'c', name: 'Maged', lang: 'ar-SA', localService: true },
+          { voiceURI: 'd', name: 'Microsoft Hamed Online (Natural) - Arabic (Saudi Arabia)', lang: 'ar-SA', localService: false }, { voiceURI: 'e', name: 'Maged (Enhanced)', lang: 'ar-001', localService: true },
+          { voiceURI: 'f', name: 'Mariam (Enhanced)', lang: 'ar-001', localService: true }, { voiceURI: 'h', name: 'Jamal', lang: 'ar-MA', localService: true }, { voiceURI: 'i', name: 'Arabic', lang: 'ar-SA', localService: true }]);
+        out.rank = arabicVoices().map(v => v.voiceURI).join(''); out.auto = arVoice && arVoice.name;
+        // 2 — the rows
+        const c = s => Say368.clean(s);
+        out.keys = Say368.SEND.map(x => x[0]).join(); out.keys347 = SEND347.length;
+        out.clean = [c('نعم الفتى (١) قال'), c('وأخرن ذا إلخ إلى أن'), c('سَنَةَ ٣٠٦م، وَاحْتَضَنَ'), c('توفي سنة 761 هـ.'), c('زَادِ الْمَعَادِ ١/ ١٨:'), c('اسم يعين المسمى مطلقا ... علمه كجعفر وخرنقا'), c('اسم يعين\nعلمه'), c('تَابَ + إِلَى'), c('ٱلصَّٰدِقِينَ إِنَّهُۥ'), c('(ص ١٢)')];
+        // 3 — the sentence path: off = Voice347.sentence but for the Qurʾānic spelling marks; on = the pausal last word, the ranges in order
+        Say368.setWaqf(false); let sens = 0, diff = 0, odd = 0;
+        STORIES.filter(s => BODY341.ready(s.id)).forEach(st => st.chapters.forEach(ch => ch.sentences.forEach(sen => { sens++; const a = Voice347.sentence(sen).text, x = Say368.sentence(sen).text; if (a !== x) { diff++; if (!/[ٱۥۦٓ]|[٠-٩]\s*[مهـ\/:]/.test(a)) odd++; } })));
+        Say368.setWaqf(true); let wq = 0, wbad = 0, wsame = 0;
+        STORIES.filter(s => BODY341.ready(s.id)).slice(0, 12).forEach(st => st.chapters.forEach(ch => ch.sentences.forEach(sen => { wq++; const a = Voice347.sentence(sen), x = Say368.sentence(sen), n = sen.tokens.length;
+          if (x.offsets.length !== n || x.offsets.some((o, i) => o.end < o.start || (i && o.start < x.offsets[i - 1].end))) wbad++;
+          else sen.tokens.forEach((t, i) => { const w0 = Voice347.clean(Say368.rows(t.s.full, true)).trim(), got = x.text.slice(x.offsets[i].start, x.offsets[i].end), stop = i === n - 1 || /^[.؟!]+$/.test(Voice347.clean(t.punctAfter || '').trim());
+            if (got !== w0 && !(stop && got === Say368.pauseWord(w0))) wbad++; });   /* every word keeps its range; only a word at a stop may change, and only into its pausal form */
+          if (a.text === x.text) wsame++; })));
+        out.sent = { sens, diff, odd, wq, wbad, wsame };
+        out.waqf = [Say368.line('ذَهَبَ الطَّالِبُ إِلَى الْمَدْرَسَةِ. وَرَأَى مُعَلِّمًا كَبِيرًا'), Say368.line('جَاءَ زَيْدٌ؟ نَعَمْ، جَاءَ زَيْدٌ'), Say368.line('رَأَيْتُ سَمَاءً'), Say368.line('ذهب الطالب')];
+        Say368.setWaqf(false); out.noWaqf = Say368.line('جَاءَ زَيْدٌ.');
+        // 4 — the pages
+        const alf = [...Alfiyya358.data().byId.values()].find(x => x.ex && x.ex.length && x.rul && x.rul.length); Alfiyya358.open(alf.id); await w(60);
+        const SEL = Say368.LINES.alfiyya; const body = document.getElementById('labBody');
+        out.alf = { lines: body.querySelectorAll(SEL).length, btns: body.querySelectorAll('[data-d368] > .say368').length, v: body.querySelectorAll('.alf-v[data-d368]').length, r: body.querySelectorAll('.alf-r[data-d368]').length, tap: Math.min(...[...body.querySelectorAll('[data-d368] > .say368')].slice(0, 6).map(b => Math.min(b.getBoundingClientRect().width, b.getBoundingClientRect().height))), wide: document.documentElement.scrollWidth > innerWidth + 1 };
+        const v = body.querySelector('.alf-v[data-d368]'), btn = v.querySelector('.say368'), before = v.innerHTML, n0 = S.utts.length; btn.click(); await w(10);
+        const u = last(); out.line = { spoke: S.utts.length - n0, same: u.text === Say368.line(Say368.textOf(btn)), pause: /،/.test(u.text) && !/\n|\.\.\./.test(u.text), lit: v.classList.contains('say368-lit'), on: btn.getAttribute('aria-pressed'), words: v.querySelectorAll('.w368').length === u.text.split(/\s+/).length };
+        u.onboundary({ charIndex: u.text.indexOf(' ', u.text.indexOf(' ') + 1) + 1, name: 'word' }); out.line.word = [...v.querySelectorAll('.w368')].findIndex(s => s.classList.contains('on'));
+        u.onend(); out.line.restored = v.innerHTML === before && !v.classList.contains('say368-lit') && !btn.classList.contains('say368-on');
+        btn.click(); await w(5); const n1 = S.utts.length; btn.click(); out.line.stop = S.utts.length === n1 && !btn.classList.contains('say368-on') && !document.querySelector('.say368-lit');
+        const iz = Izhar351.data(), ix = [...iz.byId.values()].find(x => x.book) || [...iz.byId.values()][5]; Izhar351.open(ix.id); await w(60);
+        out.iz = { lines: document.querySelectorAll('#labBody ' + Say368.LINES.izhar.split(', ').join(', #labBody ')).length, btns: document.querySelectorAll('#labBody [data-d368] > .say368').length };
+        const ib = Sila365.ib().entries.find(e => e.book && e.book.length); Sila365.open('ib', ib.id); await w(60); out.sila = document.querySelectorAll('#labBody .s365-book > .s365-ar[data-d368] > .say368').length;
+        // a page's own button: its line is lit; a Qaṭr example goes with our vowels when they are the same letters
+        Jana365.open('J22'); await w(250); const jb = document.querySelector('#labBody .j365b [data-j365-say]'), n2 = S.utts.length; jb.click(); await w(10);
+        out.jana = { spoke: S.utts.length - n2, lit: !!document.querySelector('#labBody .say368-lit'), on: jb.classList.contains('say368-on'), intro: document.querySelectorAll('#labBody .j365-i[data-d368] > .say368').length }; Voice347.stop(); out.jana.off = !document.querySelector('.say368-lit, .say368-on');
+        const qd = Qatr368.data(), qe = qd.r.flatMap(x => x[8]).filter(e => e[5]), q1 = qe.find(e => Say368.key(e[5]) === Say368.key(e[0]) && e[5] !== e[0]), q2 = qe.find(e => Say368.key(e[5]) !== Say368.key(e[0]));
+        out.qatr = { n: Say368.vmap().size, of: qe.length, ours: Say368.line(Voice347.clean(q1[0])) === Say368.clean(q1[5]), kept: !q2 || Say368.line(q2[0]) === Say368.clean(q2[0]), bad: [...Say368.vmap()].filter(([k, x]) => Say368.key(x) !== k).length };
+        // 5 — the typed sentence and the Zabt lab
+        conjState.jumla = 'ذهب الطالب الى المدرسة'; conjState.lab = 'jumla'; LabIndex.use('jumla'); openConjugator(); await w(60); renderJumlaOut(); await w(20);
+        const row = document.querySelector('.say368-row[data-for=jumla]'), n3 = S.utts.length; row.querySelector('.say368').click(); await w(20);
+        const full = DabtEngine.vowel('ذهب الطالب الى المدرسة', 'full').words.map(x => x.out || x.w).join(' ');
+        out.jumla = { before: row.nextElementSibling && row.nextElementSibling.id, spoke: S.utts.length - n3, full: last().text === Say368.clean(full) && /[ًٌٍَُِ]/.test(last().text), shown: row.querySelector('.say368-read').textContent.includes(full) && row.querySelector('.say368-read').textContent.includes(ui().say368Auto) };
+        Voice347.stop(); conjState.jumla = 'ذَهَبَ الطَّالِبُ'; renderJumlaOut(); await w(30); out.jumla.stale = row.querySelector('.say368-read').hidden;
+        row.querySelector('.say368').click(); await w(20); out.jumla.typed = last().text === 'ذَهَبَ الطَّالِبُ' && row.querySelector('.say368-read').textContent.includes(ui().say368Typed); Voice347.stop();
+        conjState.dabt = 'كان الرجل تاجرا في البصرة'; conjState.lab = 'dabt'; LabIndex.use('dabt'); openConjugator(); await w(200);
+        const r2 = document.querySelector('.say368-row[data-for=dabt]'), n4 = S.utts.length; r2.querySelector('.say368').click(); await w(20);
+        out.dabt = { spoke: S.utts.length - n4, full: last().text === Say368.clean(DabtEngine.vowel('كان الرجل تاجرا في البصرة', 'full').words.map(x => x.out || x.w).join(' ')) }; Voice347.stop();
+        // 6 — no Arabic voice
+        voices([{ voiceURI: 'en', name: 'English', lang: 'en-US', localService: true }]); Alfiyya358.open(alf.id); await w(60);
+        const n5 = S.utts.length, b5 = document.querySelector('#labBody [data-d368] > .say368'); b5.click(); await w(10);
+        const box = document.querySelector('#labBody .nv347'); out.none = { spoke: S.utts.length - n5, box: !!box, steps: box ? box.querySelectorAll('.nv368 ol li').length : 0, li: box ? box.querySelectorAll('.nv347-fix li').length : 0, en: box ? box.textContent : '' };
+        b5.click(); await w(10); out.none.once = document.querySelectorAll('#labBody .nv347').length;
+        state.uiLang = 'tr'; out.none.tr = Voice347.noneHtml(); state.uiLang = 'en';
+        speechSynthesis.getVoices = () => [{ voiceURI: 'x', name: 'Maged', lang: 'ar-SA', localService: true }]; box.querySelector('[data-nv368-again]').click(); await w(900);
+        out.none.found = arVoice && arVoice.name; out.none.gone = !document.querySelector('#labBody .nv347'); b5.click(); await w(10); out.none.now = S.utts.length - n5; Voice347.stop();
+        // 7 — Settings and the sheet
+        closeSheet(); openDoorSettings340(); await w(40); const g = document.getElementById('set347Voice');
+        out.set = { rates: g.querySelectorAll('[data-set368-rate]').length, tap: Math.min(...[...g.querySelectorAll('[data-set368-rate], [data-set368-waqf]')].map(b => b.getBoundingClientRect().height)) };
+        g.querySelector('[data-set368-rate="0.8"]').click(); out.set.rate = state.rate + '/' + localStorage.getItem('qissa-rate') + '/' + g.querySelector('[data-set368-rate].on').dataset.set368Rate;
+        g.querySelector('[data-set368-waqf]').click(); out.set.on = Say368.waqfOn() + '/' + g.querySelector('[data-set368-waqf]').getAttribute('aria-checked');
+        g.querySelector('[data-set368-waqf]').click(); out.set.off = Say368.waqfOn();
+        document.getElementById('set347VoiceOpen').click(); await w(30); out.sheet = { rows: sheetInner.querySelectorAll('.vs347-row').length, hint: (sheetInner.querySelector('.vs347-list .vs347-row:nth-child(2) small') || {}).textContent || '', order: !!sheetInner.querySelector('.vs368-h'), set: sheetInner.querySelectorAll('[data-set368-rate]').length }; closeSheet();
+        // put back
+        Say368.setWaqf(keep.waqf); Listen347.setRate(keep.rate || 1); conjState.jumla = keep.jumla; conjState.dabt = keep.dabt; conjState.lab = keep.lab || 'home';
+        return out;
+      });
+      console.log('      sentences ' + r.sent.sens + ' (off: ' + r.sent.diff + ' differ, all by Qurʾānic marks / year letters; on: ' + (r.sent.wq - r.sent.wsame) + '/' + r.sent.wq + ' last words pausal); Alfiyya unit ' + r.alf.btns + ' lines, Iẓhār unit ' + r.iz.btns + '; Qaṭr examples by our vowels ' + r.qatr.n + '/' + r.qatr.of + '; auto voice «' + r.auto + '»');
+      if (r.pin !== 'loc-sa,loc-eg,loc-ma,net-sa') throw new Error('the v347 order must stand: ' + r.pin);
+      if (r.rank !== 'echifadb' || r.auto !== 'Maged (Enhanced)') throw new Error('rank: on the device a man\'s voice (enhanced first), unknown, a woman\'s; then online; a formant voice last: ' + r.rank + ' / ' + r.auto);
+      if (r.keys !== 'footnote,etc,intaha,hijri,miladi,page,volume,ref,dots,lines,signs,wasla,smallwaw,smallya,madda,latin' || r.keys347 !== 15) throw new Error('the rows changed — update CLAUDE.md «v368-V»: ' + r.keys + ' / SEND347 ' + r.keys347);
+      const C = r.clean, W = ['نعم الفتى قال', 'وأخرن ذا إِلَى آخِرِهِ إلى أن', 'سَنَةَ ٣٠٦ مِيلَادِيَّة، وَاحْتَضَنَ', 'توفي سنة ٧٦١ هِجْرِيَّة.', 'زَادِ الْمَعَادِ ١، ١٨:', 'اسم يعين المسمى مطلقا، علمه كجعفر وخرنقا', 'اسم يعين، علمه', 'تَابَ إِلَى', 'الصَّٰدِقِينَ إِنَّهُو', 'صَفْحَة ١٢'];
+      W.forEach((x, i) => { if (C[i] !== x) throw new Error('row ' + i + ': «' + C[i] + '» for «' + x + '»'); });
+      if (!r.sent.sens || r.sent.diff > 12 || r.sent.odd || r.sent.wbad || r.sent.wsame > r.sent.wq * 0.5) throw new Error('the sentence path: ' + JSON.stringify(r.sent));
+      if (r.waqf.join('|') !== 'ذَهَبَ الطَّالِبُ إِلَى الْمَدْرَسَة. وَرَأَى مُعَلِّمًا كَبِيرَا|جَاءَ زَيْدْ؟ نَعَمْ، جَاءَ زَيْدْ|رَأَيْتُ سَمَاءَا|ذهب الطالب' || r.noWaqf !== 'جَاءَ زَيْدٌ.') throw new Error('vakıf: ' + JSON.stringify([r.waqf, r.noWaqf]));
+      if (!r.alf.lines || r.alf.btns !== r.alf.lines || !r.alf.v || !r.alf.r || r.alf.tap < 43.5 || r.alf.wide) throw new Error('the Alfiyya unit: every line a 44 px button, no sideways scroll: ' + JSON.stringify(r.alf));
+      if (r.line.spoke !== 1 || !r.line.same || !r.line.pause || !r.line.lit || r.line.on !== 'true' || !r.line.words || r.line.word !== 2 || !r.line.restored || !r.line.stop) throw new Error('a pressed line: ' + JSON.stringify(r.line));
+      if (!r.iz.lines || r.iz.btns !== r.iz.lines || r.sila < 1) throw new Error('the Iẓhār unit / the book line of İbârât: ' + JSON.stringify([r.iz, r.sila]));
+      if (r.jana.spoke !== 1 || !r.jana.lit || !r.jana.on || !r.jana.off || r.jana.intro < 1) throw new Error('a page\'s own button: ' + JSON.stringify(r.jana));
+      if (r.qatr.n < 90 || !r.qatr.ours || !r.qatr.kept || r.qatr.bad) throw new Error('Qaṭr\'s examples: our vowels only where the letters are the same: ' + JSON.stringify(r.qatr));
+      if (r.jumla.before !== 'jumlaOut' || r.jumla.spoke !== 1 || !r.jumla.full || !r.jumla.shown || !r.jumla.stale || !r.jumla.typed) throw new Error('the typed sentence: ' + JSON.stringify(r.jumla));
+      if (r.dabt.spoke !== 1 || !r.dabt.full) throw new Error('the Zabt lab: ' + JSON.stringify(r.dabt));
+      if (r.none.spoke !== 0 || !r.none.box || r.none.steps !== 4 || r.none.li !== 2 || r.none.once !== 1 || !/Install voice data/.test(r.none.en) || !/Speech Recognition & Synthesis from Google/.test(r.none.en) || !/General management → Text-to-speech/.test(r.none.en)) throw new Error('no Arabic voice (en): ' + JSON.stringify(r.none).slice(0, 400));
+      if (!/Ses verilerini yükle/.test(r.none.tr) || !/Genel yönetim → Metin okuma/.test(r.none.tr) || !/Yeniden dene/.test(r.none.tr)) throw new Error('no Arabic voice (tr): ' + r.none.tr.slice(0, 300));
+      if (r.none.found !== 'Maged' || !r.none.gone || r.none.now !== 1) throw new Error('«Check again»: ' + JSON.stringify([r.none.found, r.none.gone, r.none.now]));
+      if (r.set.rates !== 4 || r.set.tap < 43.5 || r.set.rate !== '0.8/0.8/0.8' || r.set.on !== 'true/true' || r.set.off !== false) throw new Error('Settings: ' + JSON.stringify(r.set));
+      if (r.sheet.rows !== 2 || !/a man's voice/.test(r.sheet.hint) || !r.sheet.order || r.sheet.set !== 4) throw new Error('the voice sheet: ' + JSON.stringify(r.sheet));
+    } finally { await unfake347(); await page.evaluate(() => { try { Say368.setWaqf(false); closeSheet(); } catch (e) {} }); }
+  });
+
+  await check('v368-V — the teacher\'s recordings: tools/narration_import.py aligns one recording per chapter to its sentences by silence + length and never guesses silently — its self-test on synthetic readings of a Level-1 chapter: clean pauses → every cut within the 120 ms of air and a pack that narration_pack.py accepts, written only with --accept-clean or after "confirmed": true; breaths inside sentences → the same cuts; a missing pause → refused, nothing cut; a pause inside a sentence longer than the one at its end → ⚠, not written until a human confirms; the reader\'s page docs/seslendirme-kilavuzu.md names the file pattern and the commands', async () => {
+    const { execFileSync } = require('node:child_process'), fsx = require('fs'), root = path.resolve(__dirname, '..');
+    let o; try { o = JSON.parse(execFileSync('python3', ['tools/narration_import.py', '--selftest'], { cwd: root }).toString()); } catch (e) { throw new Error('the self-test failed: ' + String((e.stdout || e.message)).slice(0, 600)); }
+    console.log('      ' + o.package + ' ch' + o.chapter + ', ' + o.sentences + ' sentences: clean ' + o.clean.max_cut_error_ms + ' ms, breaths ' + o.breaths.max_cut_error_ms + ' ms, missing pause «' + o.missing_pause.status + '», inner pause «' + o.long_inner_pause.status + '»');
+    if (!o.ok || o.clean.status !== 'clean' || o.clean.max_cut_error_ms > 130 || o.clean.written_without_confirmation || o.clean.written_unconfirmed_with_write || !o.clean.pack_ok) throw new Error('clean: ' + JSON.stringify(o.clean));
+    if (o.breaths.max_cut_error_ms > 130 || o.missing_pause.status !== 'refused' || o.missing_pause.cuts || o.missing_pause.pack) throw new Error('breaths / missing pause: ' + JSON.stringify([o.breaths, o.missing_pause]));
+    if (o.long_inner_pause.status !== 'review' || o.long_inner_pause.pack || !o.long_inner_pause.pack_after_confirmation) throw new Error('a long inner pause: ' + JSON.stringify(o.long_inner_pause));
+    const names = execFileSync('python3', ['tools/narration_import.py', '--names', '--package', 'al-asad-wa-al-far'], { cwd: root }).toString();
+    if (!/al-asad-wa-al-far-ch1\.m4a/.test(names) || !/al-asad-wa-al-far-ch4\.m4a/.test(names)) throw new Error('--names: ' + names.slice(0, 300));
+    const guide = fsx.readFileSync(path.join(root, 'docs', 'seslendirme-kilavuzu.md'), 'utf8');
+    for (const k of ['al-asad-wa-al-far-ch1.m4a', 'narration_import.py KLASÖR', '--names', '"confirmed": true', 'en az bir saniye', 'report.html', 'narration_pack.py']) if (!guide.includes(k)) throw new Error('the guide does not say: ' + k);
+  });
+  // ── v368-V checks END
+
   // ── v366-D (tag design365) — the owner (2026-11-30): «Design increasing also needed with some visuals» · «speed and consumer friendly
   // optimisation is the most crucial». Each picture is checked against the data it claims to show (CLAUDE.md «v366-D»).
   await check('v366 — design: visuals carry meaning — the level ladder shows each shelf card\'s and the open story\'s level (L1 and L5); the sentence\'s skeleton matches the AUTHORED roles of named sentences (فَقَامَ الْأَسَدُ: fiʿl + fāʿil, أَنْتَ صَغِيرٌ: mubtadaʾ + khabar, a hidden doer as its verb\'s line vowels it) and is absent when a role is missing (كَانَ …, a doer\'s line removed); the story\'s ring, the day\'s lesson path and the Alfiyya / Iẓhār maps equal the stored progress (and the ring follows a new read); every icon-only button on the checked screens has a label in en and tr; nothing on them is wider than a 360 px phone', async () => {
