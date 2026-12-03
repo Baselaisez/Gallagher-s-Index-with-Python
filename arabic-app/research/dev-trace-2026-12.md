@@ -274,3 +274,20 @@ run 3, from `alf365/PROGRESS.md`.
 - CI flake #2: d3450ac (trace only, code = 2fc21d3): one of two quality-gates runs failed «v346 — the four surfaces» (10:09); the other run and both runs of 5583378 passed. Two different one-off failures on identical code today (narration slice at 07:31, v346 at 10:09) → flaky checks on the CI machine; for the speed pass to harden. Not re-run (the next commit's runs passed).
 - A stray `PROGRESS.md` written by the pictures agent into the precheck worktree (outside its own scratch) was moved to `v369/pictures/`; the precheck branch is untouched.
 - Still to do after run 3: push if green; restart v368-Sh (chapter 50 uncommitted); merge v369-P, T1, T2.
+
+## 2026-12-03 13:14 UTC — whole suite run 3 alone: 686 / 5; one real slowdown found; push held; the speed pass started
+
+**Run 3** on `2fc6be7`, alone on the machine after the restart (12:16–13:05, load ≈ 1–2): **686 passed, 5 failed** — v357 (the
+role game's feedback), v358 speed, v362 speed, v367 speed (twice). Re-run alone (13:07–13:09): v357 and v358 pass. Then the
+pre-merge page `2fc21d3` against the merged page, alternated twice, quiet:
+- «v362 — the windowed chapter render within budget»: fails on the base too (1 of 2 each side; the synthetic jump 147–239 ms) →
+  flaky at its budget, not the merge.
+- **«v367 — speed IX»: base passes 2 of 2, merged fails 2 of 3 → a real slowdown from the merge.** A typed 12-word sentence's whole
+  reading at 4×: base 930–975 ms → merged **1,737 / 1,869 / 2,224 ms** (budget 1,430), worst task 288–330 ms (budget 215); the Jumla
+  lab's first reading 7.6–11.6 s (budget 9.8 s). The v368-N report had said «≈ 0.95 → 1.2 s»; measured alone it is worse.
+- v357 failed once in the whole run and passed alone (the role game picks its round): to be watched.
+
+**Decision:** no push with a known slowdown (the owner: speed «has to be most consumer friendly»). The speed pass v368-S started at
+13:20 on the merged tree, alone on the machine (scratch `v368/speed/`): first the typed sentence's cost, then the flaky v362 /
+v334-S measures and the two checks that failed once each on CI, then the speed table; answers must not change; then the whole
+suite again, then push. v368-Sh and the three v369 merges wait until it ends so its measurements stay clean.
