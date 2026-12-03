@@ -12751,7 +12751,12 @@ class RootFinder {
     this._lf333 = f; this._lf333For = idx; return f; }
   /* (v335) the same weight by LEMMA (a noun or a particle has no paradigm to weigh): tokens of each lemma across the shelf */
   static lemFreq335(){ const idx = this.corpusIndex(); if (this._lm335 && this._lm335For === idx) return this._lm335; const f = new Map();
-    for (const st of (typeof STORIES !== "undefined" ? STORIES : [])) { const g = st.glossary || {}; for (const ch of st.chapters || []) for (const sen of ch.sentences || []) for (const t of sen.tokens || []) { const e = t.lex && g[t.lex]; if (e && e.lemma) { const k = String(e.lemma).split(/[()\s،]/)[0].normalize("NFC"); f.set(k, (f.get(k) || 0) + 1); } } }
+    /* (v368-ML) the same counts, 25× cheaper: the lemma's key was split and normalised once per TOKEN (93,769 times — 350 ms cold, and the noun-or-verb
+       arbiter asks on the first typed sentence); now the tokens of a story are counted by lexeme and each lexeme's key is made once. Integer sums — the
+       map is the same map. */
+    for (const st of (typeof STORIES !== "undefined" ? STORIES : [])) { const g = st.glossary || {}, cnt = new Map();
+      for (const ch of st.chapters || []) for (const sen of ch.sentences || []) for (const t of sen.tokens || []) if (t.lex) cnt.set(t.lex, (cnt.get(t.lex) || 0) + 1);
+      for (const [lex, n] of cnt) { const e = g[lex]; if (e && e.lemma) { const k = String(e.lemma).split(/[()\s،]/)[0].normalize("NFC"); f.set(k, (f.get(k) || 0) + n); } } }
     this._lm335 = f; this._lm335For = idx; return f; }
   static lemN335(lemma){ try { return this.lemFreq335().get(String(lemma || "").split(/[()\s،]/)[0].normalize("NFC")) || 0; } catch (e) { return 0; } }
   /* (v335) the rare lemma against the MOOD of a common one: «أُرِيدُ أَنْ أَذْهَبَ» — أَذْهَبَ is, whole, the māḍī of ʿAntara's أَذْهَبَ «to take
@@ -18605,11 +18610,28 @@ function renderConjOut(){
     ${chip("لَنْ " + arSpan(r.mansub))}${chip("لَمْ " + arSpan(r.majzum))}${chip("لَا " + arSpan(r.majzum2))}
     ${(r.majzumAlt || []).map(x => chip("لَمْ " + arSpan(x))).join("")}
   </div>
+  ${conjMajhul368(cls, r)}
   ${(r.amrAlt && r.amrAlt.length) || r.amrWasl || r.amrWaqf || r.maziAlt || r.mudariAlt || r.sifa || (r.amrIdghamAlt && r.amrIdghamAlt.length) ? `<div class="facts">${(r.maziAlt || []).concat(r.mudariAlt || []).map(x => chip(arSpan(x))).join("")}${(r.amrAlt || []).concat(r.amrIdghamAlt || []).map(x => chip("الْأَمْرُ: " + arSpan(x))).join("")}${r.amrWasl ? chip("وَ" + arSpan(r.amrWasl)) : ""}${r.amrWaqf ? chip("الْوَقْفُ: " + arSpan(r.amrWaqf)) : ""}${r.sifa ? chip("الصِّفَةُ: " + arSpan(r.sifa)) : ""}</div>` : ""}
   ${r.note ? `<p class="sarf-note">${r.note}</p>` : ""}
   ${r.heard ? `<p class="sarf-note">${escapeAttr(r.heard)}</p>` : ""}
   <p class="sarf-note">${ui().conjNote}</p>`;
   out.innerHTML = h;
+}
+/* (v368-ML) THE PASSIVE OF A TYPED ROOT. The conjugator showed a verb of no story in the active only; the ṣarf books print the passive beside
+   it (187 of the 409 printed forms of ʿIzzī, Marāḥ and the Maqṣūd it could not show were passives). Form I is built by its CLASS — the
+   Maqṣūd's own recitation (MaqsudEngine.majhul: قِيلَ يُقَالُ, رُمِيَ يُرْمَى, مُدَّ يُمَدُّ, وُعِدَ يُوعَدُ); the augmented forms of a SOUND root by the
+   books' rule over each cell (sjMajhul: «ضُمَّ أَوَّلُهُ وَكُسِرَ مَا قَبْلَ آخِرِهِ …», اُسْتُخْرِجَ يُسْتَخْرَجُ). An augmented form of a weak root is not
+   shown rather than guessed. tools/eval_typed.js --tasrif grades what this lab draws against the books' printed forms. */
+function conjMajhul368(cls, r){
+  try { let pm = null, pu = null;
+    if (!cls || !cls.rs || !r || !Array.isArray(r.mazi) || !Array.isArray(r.mudari)) return "";
+    if (conjState.form === "I" && typeof MaqsudEngine !== "undefined") { const pj = MaqsudEngine.majhul({ root: cls.rs.join(" "), cls: cls.type || "sound" }, r); pm = pj && pj.mz; pu = pj && pj.md; }
+    else if (conjState.form !== "I" && (cls.type === "sound") && !cls.x) {   /* the rule gives the «he» of each tense; the persons are that stem through the same fourteen endings as the active */
+      const hm = sjMajhul(r.mazi[0], true), hu = sjMajhul(r.mudari[0], false);
+      if (hm && hu && /َ$/.test(hm) && /^ي[ً-ْ]*ُ/.test(hu.normalize("NFC")) && /ُ$/.test(hu)) { pm = sjMazi14(hm.replace(/َ$/, "")); pu = sjMudari14("ُ", hu.normalize("NFC").replace(/^يُ/, "").replace(/ُ$/, "")); } }
+    if (!Array.isArray(pm) || !Array.isArray(pu) || pm.length !== 14 || pu.length !== 14 || pm.some(x => !x) || pu.some(x => !x)) return "";
+    return `<h4 class="conj-h" lang="ar">الْمَاضِي الْمَبْنِيُّ لِلْمَجْهُولِ</h4>${conjTable(pm, PERSON_ROWS, "")}<h4 class="conj-h" lang="ar">الْمُضَارِعُ الْمَبْنِيُّ لِلْمَجْهُولِ</h4>${conjTable(pu, PERSON_ROWS, "")}`;
+  } catch (e) { return ""; }
 }
 function renderAdadOut(){
   const out = document.getElementById("adadOut");
@@ -53230,6 +53252,34 @@ class Rasm368 {
   static CLOSED = /^(?:[وفا]?[بلك]?)(?:ه(?:ذا|ذه|ذي|ذان|ذين|اتان|اتين|ؤلاء|كذا|هنا|ذاك)|ذلك[مان]*|[اأ]ولئك[م]?|لكن.{0,3}|الله.?|لله|(?:ال)?اله.{0,3}|(?:ال|ل)?رحمن|اسحق|اسمعيل|ابرهيم|هرون|سليمن|طه|يس|(?:ال|ل)?سموات|ثلث.{0,3}|ايهذا|ايتها)$/;
   static bare(w){ return String(w || "").replace(/[ً-ٰٕۖ-ۭٓ]/g, "").replace(/ٱ/g, "ا").replace(/[^ء-ي]/g, "").replace(/[أإآ]/g, "ا"); }
   /* one word → null (nothing to fold) or { f: the school spelling, fl: its letters, L: what each letter was written as ("" = itself), X: the signs after it } */
+  /* (v368-ML, the typed-sentence set) TWO HABITS OF THE KEYBOARD, read by what the shelf knows — only on a word the shelf does not know as typed:
+     · the closing yāʾ typed without its dots («فى», «الذى», «القاضى», «جاءنى» — the Egyptian and the Ottoman habit): where the word with «ي»
+       is a word of the shelf and the word with «ى» is not (عَلَى، إِلَى، مَتَى، مُوسَى stay);
+     · the hamza left off the alif («اكل», «ان», «الى», «اذا», Ottoman «اَكْرَمَ»): where exactly one of «أ», «إ» makes a word of the shelf.
+     The letter the engines read is written into the answer (فِي، أَكَلَ): that is the correction the writer wanted. */
+  static KEEP_YA = /^(?:[وفبلك]{0,2})(?:على|الى|إلى|حتى|متى|بلى|لدى|سوى|انى|أنى|مهما|اولى|أولى|احدى|إحدى|اخرى|أخرى|ذكرى|بشرى|موسى|عيسى|يحيى|مصطفى|هدى|فتى|معنى|مبنى|اعلى|أعلى|ادنى|أدنى|اقصى|أقصى)$/;
+  static known368(w){
+    const b = stripAr(w).replace(/[^ء-ي]/g, ""); if (!b) return false;
+    try { if (DabtEngine.closedClass(b) || Closed368.T[b] || SentenceAnalyzer.PARTICLES[b] || SentenceAnalyzer.PARTICLES[b.replace(/^[وف]/, "")]) return true; } catch (e) {}
+    try { if (DabtEngine.lex(w)) return true; } catch (e) {}
+    try { const c = RootFinder.fromCorpus(w); if (c && c.cell) return true; } catch (e) {}
+    return false;
+  }
+  static typed368(s){
+    let w = s, hit = false; const mk = /[ً-ْ]/.test(s);
+    if (!mk && /ى[«»،.:!؟؛]*$/.test(w)) { const b = stripAr(w).replace(/[^ء-ي]/g, "");
+      if (b.length >= 2 && !this.KEEP_YA.test(b)) { const y = w.replace(/ى(?=[«»،.:!؟؛]*$)/, "ي");
+        if (!this.known368(w) && (this.known368(y) || (/ن[ىي]$/.test(b) && b.length >= 5 && this.known368(b.slice(0, -2))))) { w = y; hit = true; } } }
+    const m = w.match(/^((?:[وف][ً-ْ]*)?(?:[بلك][ً-ْ]*)?)ا(?![ً-ْ]*ل[ً-ْ]*[ء-ي])([َُِ]?)(?=[ء-ي])/);   /* a word-initial bare alif, the article apart */
+    if (m && !/[أإآ]/.test(w) && stripAr(w).replace(/[^ء-ي]/g, "").length >= 2 && !this.known368(w)) {
+      const rest = w.slice(m[0].length), opts = m[2] === "َ" || m[2] === "ُ" ? ["أ"] : m[2] === "ِ" ? ["إ"] : ["أ", "إ"];
+      const ok = opts.map(h => m[1] + h + m[2] + rest).filter(x => this.known368(x));
+      if (ok.length === 1) { w = ok[0]; hit = true; } }
+    if (!hit && !mk && /[ء-ي]ا[ء-ي]/.test(w) && !/[أإآؤئء]/.test(w) && w.length >= 3 && w.length <= 9 && !this.known368(w)) {   /* «رايت», «سال», «يسال»: the hamza left off an inner alif */
+      const ok = []; for (let i = 1; i < w.length - 1 && ok.length < 2; i++) if (w[i] === "ا") { const x = w.slice(0, i) + "أ" + w.slice(i + 1); if (this.known368(x)) ok.push(x); }
+      if (ok.length === 1) { w = ok[0]; hit = true; } }
+    return hit ? w : null;
+  }
   static foldWord(w){
     const s = String(w || ""); if (!this.HAS.test(s)) return null;
     const n = s.normalize("NFC"); const dag = n.includes("ٰ");
@@ -53273,6 +53323,13 @@ class Rasm368 {
     const parts = splitter(t.normalize("NFC")).map(w => this.foldWord(w));
     return { text: ft, parts };
   }
+  /* the keyboard's habits over a whole input: null when no word changes (the test is one regex for the common case) */
+  static TYPED = /(?:^|[\s«»،.؛:!؟])(?:[وف][ً-ْ]*)?(?:[بلك][ً-ْ]*)?ا(?!ل)[َُِ]?[ء-ي]|ى(?=$|[\s«»،.؛:!؟])|[ء-ي]ا[ء-ي]/;
+  static typedText(text){
+    const t = String(text || ""); if (!this.TYPED.test(t)) return null;
+    let any = false; const out = t.replace(/[^\s«»،.؛:!؟]+/g, w => { if (w.length > 24) return w; let y = null; try { y = this.typed368(w.normalize("NFC")); } catch (e) {} if (y === null) return w; any = true; return y; });
+    return any ? out : null;
+  }
 }
 /* Closed368 — the closed class spelled as the shelf spells it (full mode: a typed word without vowels). The engine rebuilt particles and
    pronouns from the open lexicon — «ذلك» → ذُلّ + كَ, «وقد» → وَقَدَّ, «كما» → كُمَا, «وهو» left bare, «لأنه» → لأنهْ: 4,933 of its 25,343
@@ -53283,7 +53340,7 @@ class Rasm368 {
    وَ / فَ + a table word the analyzer read as a particle (وَكَمَا). Before the article a closing sukūn takes its helping vowel, as the
    shelf writes it 1,544 times of 1,547 (مِنَ، عَنِ، هُمُ). */
 class Closed368 {
-  static T = {"~الم":"ألم","~الى":"إلى","~الي":"إلي","~اليك":"إليك","~اليكم":"إليكم","~الينا":"إلينا","~اليه":"إليه","~اليها":"إليها","~اليهم":"إليهم","~انت":"أنت","~انتم":"أنتم","~انتما":"أنتما","~انما":"إنما","~او":"أو","~اولئك":"أولئك","~اي":"أي","~اياك":"إياك","~اياه":"إياه","~بالا":"بإلا","~بانا":"بأنا","~بانه":"بأنه","~فانت":"فأنت","~فانك":"فإنك","~فانما":"فإنما","~فانه":"فإنه","~فانها":"فإنها","~فانهم":"فإنهم","~فاني":"فإني","~كانك":"كأنك","~كانما":"كأنما","~كانه":"كأنه","~كانها":"كأنها","~كاني":"كأني","~لابي":"لأبي","~لان":"لأن","~لانه":"لأنه","~لانها":"لأنها","~لانهم":"لأنهم","~لاني":"لأني","~والا":"وإلا","~والى":"وإلى","~وانت":"وأنت","~وانما":"وإنما","~وانها":"وإنها","~واني":"وإني","~واياك":"وإياك","ألم":"أَلَمْ","أنا":"أَنَا|أَنَّا","أنت":"أَنْتَ|أَنْتِ","أنتم":"أَنْتُمْ","أنتما":"أَنْتُمَا","أنك":"أَنَّكَ","أنكم":"أَنَّكُمْ","أنني":"أَنَّنِي","أنه":"أَنَّهُ","أنها":"أَنَّهَا","أنهم":"أَنَّهُمْ","أنهما":"أَنَّهُمَا","أني":"أَنِّي","أو":"أَوْ","أولئك":"أُولٰئِكَ","أي":"أَيْ|أَيِّ|أَيُّ","إلا":"إِلَّا","إلى":"إِلَى","إلي":"إِلَيَّ","إليك":"إِلَيْكَ","إليكم":"إِلَيْكُمْ","إلينا":"إِلَيْنَا","إليه":"إِلَيْهِ","إليها":"إِلَيْهَا","إليهم":"إِلَيْهِمْ","إما":"إِمَّا","إنا":"إِنَّا","إنك":"إِنَّكَ","إنكم":"إِنَّكُمْ","إنما":"إِنَّمَا","إنه":"إِنَّهُ","إنها":"إِنَّهَا","إنهم":"إِنَّهُمْ","إني":"إِنِّي","إياك":"إِيَّاكَ","إياه":"إِيَّاهُ","التي":"الَّتِي","الذي":"الَّذِي","الذين":"الَّذِينَ","بأنا":"بِأَنَّا","بأنه":"بِأَنَّهُ","بإلا":"بِإِلَّا","بالذي":"بِالَّذِي","بجيشه":"بِجَيْشِهِ","بذلك":"بِذٰلِكَ","بك":"بِكَ","بل":"بَلْ","بلا":"بِلَا","بما":"بِمَا","بنا":"بِنَا","به":"بِهِ","بها":"بِهَا","بهذا":"بِهٰذَا","بهذه":"بِهٰذِهِ","بهم":"بِهِمْ","بهما":"بِهِمَا","تلك":"تِلْكَ","حتى":"حَتَّى","ذاك":"ذَاكَ","ذلك":"ذٰلِكَ","سوف":"سَوْفَ","على":"عَلَى","عليك":"عَلَيْكَ","عليكم":"عَلَيْكُمْ","علينا":"عَلَيْنَا","عليه":"عَلَيْهِ","عليها":"عَلَيْهَا","عليهم":"عَلَيْهِمْ","عليهما":"عَلَيْهِمَا","عما":"عَمَّا","عن":"عَنْ","عنا":"عَنَّا","عنك":"عَنْكَ","عنه":"عَنْهُ","عنها":"عَنْهَا","عنهم":"عَنْهُمْ","عنهما":"عَنْهُمَا","عني":"عَنِّي","فأما":"فَأَمَّا","فأنا":"فَأَنَا","فأنت":"فَأَنْتَ","فإنا":"فَإِنَّا","فإنك":"فَإِنَّكَ","فإنما":"فَإِنَّمَا","فإنه":"فَإِنَّهُ","فإنها":"فَإِنَّهَا","فإنهم":"فَإِنَّهُمْ","فإني":"فَإِنِّي","ففي":"فَفِي","فقد":"فَقَدْ","فقط":"فَقَطْ","فكذلك":"فَكَذٰلِكَ","فلا":"فَلَا","فلذلك":"فَلِذٰلِكَ","فلم":"فَلَمْ|فَلِمَ","فلما":"فَلَمَّا","فلماذا":"فَلِمَاذَا","فله":"فَلَهُ","فلو":"فَلَوْ","فهذا":"فَهٰذَا","فهذه":"فَهٰذِهِ","فهل":"فَهَلْ","فهو":"فَهُوَ","في":"فِي","فيما":"فِيمَا","فيمن":"فِيمَنْ","فينا":"فِينَا","فيه":"فِيهِ","فيها":"فِيهَا","فيهم":"فِيهِمْ","فيهما":"فِيهِمَا","قد":"قَدْ","كأنك":"كَأَنَّكَ","كأنما":"كَأَنَّمَا","كأنه":"كَأَنَّهُ","كأنها":"كَأَنَّهَا","كأني":"كَأَنِّي","كذلك":"كَذٰلِكَ","كما":"كَمَا","كي":"كَيْ","ل":"لِ","لأبي":"لِأَبِي","لأن":"لِأَنَّ","لأنه":"لِأَنَّهُ","لأنها":"لِأَنَّهَا","لأنهم":"لِأَنَّهُمْ","لأني":"لِأَنِّي","لئلا":"لِئَلَّا","لئن":"لَئِنْ","لا":"لَا","لذلك":"لِذٰلِكَ","لعل":"لَعَلَّ","لفي":"لَفِي","لقد":"لَقَدْ","لك":"لَكَ|لَكِ","لكم":"لَكُمْ","لم":"لَمْ|لِمَ","لماذا":"لِمَاذَا","لموسى":"لِمُوسَى","لن":"لَنْ","لنا":"لَنَا","له":"لَهُ","لها":"لَهَا","لهذا":"لِهٰذَا","لهذه":"لِهٰذِهِ","لهم":"لَهُمْ","لهما":"لَهُمَا","لو":"لَوْ","لولا":"لَوْلَا","لي":"لِي|لِيَ","ليت":"لَيْتَ","ما":"مَا","ماذا":"مَاذَا","مذ":"مُذْ","مما":"مِمَّا","من":"مِنْ|مَنْ","منا":"مِنَّا","منك":"مِنْكَ","منكم":"مِنْكُمْ","منه":"مِنْهُ","منها":"مِنْهَا","منهم":"مِنْهُمْ","منهما":"مِنْهُمَا","مني":"مِنِّي","نحن":"نَحْنُ","هؤلاء":"هٰؤُلَاءِ","هذا":"هٰذَا","هذه":"هٰذِهِ","هذين":"هٰذَيْنِ","هكذا":"هٰكَذَا","هل":"هَلْ","هلا":"هَلَّا","هن":"هُنَّ","هو":"هُوَ","هي":"هِيَ","و":"وَ","وأما":"وَأَمَّا","وأنت":"وَأَنْتَ","وأو":"وَأَوْ","وإذن":"وَإِذَنْ","وإلا":"وَإِلَّا","وإلى":"وَإِلَى","وإما":"وَإِمَّا","وإنا":"وَإِنَّا","وإنما":"وَإِنَّمَا","وإنه":"وَإِنَّهُ","وإنها":"وَإِنَّهَا","وإني":"وَإِنِّي","وإياك":"وَإِيَّاكَ","والتي":"وَالَّتِي","والذي":"وَالَّذِي","والذين":"وَالَّذِينَ","وبل":"وَبَلْ","وبما":"وَبِمَا","وبه":"وَبِهِ","وثم":"وَثُمَّ","وحاشا":"وَحَاشَا","وحتى":"وَحَتَّى","وذاك":"وَذَاكَ","وذلك":"وَذٰلِكَ","وسوف":"وَسَوْفَ","وعلى":"وَعَلَى","وعليه":"وَعَلَيْهِ","وعن":"وَعَنْ","وفي":"وَفِي","وفيما":"وَفِيمَا","وفيه":"وَفِيهِ","وفيها":"وَفِيهَا","وقد":"وَقَدْ","وكأن":"وَكَأَنَّ","وكذلك":"وَكَذٰلِكَ","وكم":"وَكَمْ","وكما":"وَكَمَا","وكي":"وَكَيْ","ولئن":"وَلَئِنْ","ولا":"وَلَا","ولذلك":"وَلِذٰلِكَ","ولعل":"وَلَعَلَّ","ولقد":"وَلَقَدْ","ولكنه":"وَلَكِنَّهُ","ولكنهم":"وَلٰكِنَّهُمْ","ولكني":"وَلٰكِنِّي","ولم":"وَلَمْ","ولما":"وَلَمَّا","ولماذا":"وَلِمَاذَا","ولن":"وَلَنْ","وله":"وَلَهُ","ولها":"وَلَهَا","ولهذا":"وَلِهٰذَا","ولو":"وَلَوْ","ولولا":"وَلَوْلَا","وما":"وَمَا","ومما":"وَمِمَّا","ومنه":"وَمِنْهُ","ومنها":"وَمِنْهَا","ومنهم":"وَمِنْهُمْ","ونحن":"وَنَحْنُ","وهذا":"وَهٰذَا","وهذه":"وَهٰذِهِ","وهكذا":"وَهٰكَذَا","وهل":"وَهَلْ","وهم":"وَهُمْ","وهما":"وَهُمَا","وهو":"وَهُوَ","وهي":"وَهِيَ","ويا":"وَيَا","يا":"يَا"};   /* GENERATED by tools/ml/gen_closed_spell.py — do not edit by hand */
+  static T = {"~الا":"إلا","~الم":"ألم","~الى":"إلى","~الي":"إلي","~اليك":"إليك","~اليكم":"إليكم","~الينا":"إلينا","~اليه":"إليه","~اليها":"إليها","~اليهم":"إليهم","~انت":"أنت","~انتم":"أنتم","~انتما":"أنتما","~انما":"إنما","~او":"أو","~اولئك":"أولئك","~اي":"أي","~اياك":"إياك","~اياه":"إياه","~بالا":"بإلا","~بانا":"بأنا","~بانه":"بأنه","~فاما":"فأما","~فانت":"فأنت","~فانك":"فإنك","~فانما":"فإنما","~فانه":"فإنه","~فانها":"فإنها","~فانهم":"فإنهم","~فاني":"فإني","~كانك":"كأنك","~كانما":"كأنما","~كانه":"كأنه","~كانها":"كأنها","~كاني":"كأني","~لابي":"لأبي","~لان":"لأن","~لانه":"لأنه","~لانها":"لأنها","~لانهم":"لأنهم","~لاني":"لأني","~والا":"وإلا","~والى":"وإلى","~وانت":"وأنت","~وانما":"وإنما","~وانها":"وإنها","~واني":"وإني","~واياك":"وإياك","ألم":"أَلَمْ","أنا":"أَنَا|أَنَّا","أنت":"أَنْتَ|أَنْتِ","أنتم":"أَنْتُمْ","أنتما":"أَنْتُمَا","أنك":"أَنَّكَ","أنكم":"أَنَّكُمْ","أنني":"أَنَّنِي","أنه":"أَنَّهُ","أنها":"أَنَّهَا","أنهم":"أَنَّهُمْ","أنهما":"أَنَّهُمَا","أني":"أَنِّي","أو":"أَوْ","أولئك":"أُولٰئِكَ","أي":"أَيْ|أَيِّ|أَيُّ","إلا":"إِلَّا","إلى":"إِلَى","إلي":"إِلَيَّ","إليك":"إِلَيْكَ","إليكم":"إِلَيْكُمْ","إلينا":"إِلَيْنَا","إليه":"إِلَيْهِ","إليها":"إِلَيْهَا","إليهم":"إِلَيْهِمْ","إما":"إِمَّا","إنا":"إِنَّا","إنك":"إِنَّكَ","إنكم":"إِنَّكُمْ","إنما":"إِنَّمَا","إنه":"إِنَّهُ","إنها":"إِنَّهَا","إنهم":"إِنَّهُمْ","إني":"إِنِّي","إياك":"إِيَّاكَ","إياه":"إِيَّاهُ","التي":"الَّتِي","الذي":"الَّذِي","الذين":"الَّذِينَ","بأنا":"بِأَنَّا","بأنه":"بِأَنَّهُ","بإلا":"بِإِلَّا","بالذي":"بِالَّذِي","بجيشه":"بِجَيْشِهِ","بذلك":"بِذٰلِكَ","بك":"بِكَ","بل":"بَلْ","بلا":"بِلَا","بما":"بِمَا","بنا":"بِنَا","به":"بِهِ","بها":"بِهَا","بهذا":"بِهٰذَا","بهذه":"بِهٰذِهِ","بهم":"بِهِمْ","بهما":"بِهِمَا","تلك":"تِلْكَ","حتى":"حَتَّى","ذاك":"ذَاكَ","ذلك":"ذٰلِكَ","سوف":"سَوْفَ","على":"عَلَى","عليك":"عَلَيْكَ","عليكم":"عَلَيْكُمْ","علينا":"عَلَيْنَا","عليه":"عَلَيْهِ","عليها":"عَلَيْهَا","عليهم":"عَلَيْهِمْ","عليهما":"عَلَيْهِمَا","عما":"عَمَّا","عن":"عَنْ","عنا":"عَنَّا","عنك":"عَنْكَ","عنه":"عَنْهُ","عنها":"عَنْهَا","عنهم":"عَنْهُمْ","عنهما":"عَنْهُمَا","عني":"عَنِّي","فأما":"فَأَمَّا","فأنا":"فَأَنَا","فأنت":"فَأَنْتَ","فإنا":"فَإِنَّا","فإنك":"فَإِنَّكَ","فإنما":"فَإِنَّمَا","فإنه":"فَإِنَّهُ","فإنها":"فَإِنَّهَا","فإنهم":"فَإِنَّهُمْ","فإني":"فَإِنِّي","ففي":"فَفِي","فقد":"فَقَدْ","فقط":"فَقَطْ","فكذلك":"فَكَذٰلِكَ","فلا":"فَلَا","فلذلك":"فَلِذٰلِكَ","فلم":"فَلَمْ|فَلِمَ","فلما":"فَلَمَّا","فلماذا":"فَلِمَاذَا","فله":"فَلَهُ","فلو":"فَلَوْ","فهذا":"فَهٰذَا","فهذه":"فَهٰذِهِ","فهل":"فَهَلْ","فهو":"فَهُوَ","في":"فِي","فيما":"فِيمَا","فيمن":"فِيمَنْ","فينا":"فِينَا","فيه":"فِيهِ","فيها":"فِيهَا","فيهم":"فِيهِمْ","فيهما":"فِيهِمَا","قد":"قَدْ","كأنك":"كَأَنَّكَ","كأنما":"كَأَنَّمَا","كأنه":"كَأَنَّهُ","كأنها":"كَأَنَّهَا","كأني":"كَأَنِّي","كذلك":"كَذٰلِكَ","كما":"كَمَا","كي":"كَيْ","ل":"لِ","لأبي":"لِأَبِي","لأن":"لِأَنَّ","لأنه":"لِأَنَّهُ","لأنها":"لِأَنَّهَا","لأنهم":"لِأَنَّهُمْ","لأني":"لِأَنِّي","لئلا":"لِئَلَّا","لئن":"لَئِنْ","لا":"لَا","لذلك":"لِذٰلِكَ","لعل":"لَعَلَّ","لفي":"لَفِي","لقد":"لَقَدْ","لك":"لَكَ|لَكِ","لكم":"لَكُمْ","لم":"لَمْ|لِمَ","لماذا":"لِمَاذَا","لموسى":"لِمُوسَى","لن":"لَنْ","لنا":"لَنَا","له":"لَهُ","لها":"لَهَا","لهذا":"لِهٰذَا","لهذه":"لِهٰذِهِ","لهم":"لَهُمْ","لهما":"لَهُمَا","لو":"لَوْ","لولا":"لَوْلَا","لي":"لِي|لِيَ","ليت":"لَيْتَ","ما":"مَا","ماذا":"مَاذَا","مذ":"مُذْ","مما":"مِمَّا","من":"مِنْ|مَنْ","منا":"مِنَّا","منك":"مِنْكَ","منكم":"مِنْكُمْ","منه":"مِنْهُ","منها":"مِنْهَا","منهم":"مِنْهُمْ","منهما":"مِنْهُمَا","مني":"مِنِّي","نحن":"نَحْنُ","هؤلاء":"هٰؤُلَاءِ","هذا":"هٰذَا","هذه":"هٰذِهِ","هذين":"هٰذَيْنِ","هكذا":"هٰكَذَا","هل":"هَلْ","هلا":"هَلَّا","هن":"هُنَّ","هو":"هُوَ","هي":"هِيَ","و":"وَ","وأما":"وَأَمَّا","وأنت":"وَأَنْتَ","وأو":"وَأَوْ","وإذن":"وَإِذَنْ","وإلا":"وَإِلَّا","وإلى":"وَإِلَى","وإما":"وَإِمَّا","وإنا":"وَإِنَّا","وإنما":"وَإِنَّمَا","وإنه":"وَإِنَّهُ","وإنها":"وَإِنَّهَا","وإني":"وَإِنِّي","وإياك":"وَإِيَّاكَ","والتي":"وَالَّتِي","والذي":"وَالَّذِي","والذين":"وَالَّذِينَ","وبل":"وَبَلْ","وبما":"وَبِمَا","وبه":"وَبِهِ","وثم":"وَثُمَّ","وحاشا":"وَحَاشَا","وحتى":"وَحَتَّى","وذاك":"وَذَاكَ","وذلك":"وَذٰلِكَ","وسوف":"وَسَوْفَ","وعلى":"وَعَلَى","وعليه":"وَعَلَيْهِ","وعن":"وَعَنْ","وفي":"وَفِي","وفيما":"وَفِيمَا","وفيه":"وَفِيهِ","وفيها":"وَفِيهَا","وقد":"وَقَدْ","وكأن":"وَكَأَنَّ","وكذلك":"وَكَذٰلِكَ","وكم":"وَكَمْ","وكما":"وَكَمَا","وكي":"وَكَيْ","ولئن":"وَلَئِنْ","ولا":"وَلَا","ولذلك":"وَلِذٰلِكَ","ولعل":"وَلَعَلَّ","ولقد":"وَلَقَدْ","ولكنه":"وَلَكِنَّهُ","ولكنهم":"وَلٰكِنَّهُمْ","ولكني":"وَلٰكِنِّي","ولم":"وَلَمْ","ولما":"وَلَمَّا","ولماذا":"وَلِمَاذَا","ولن":"وَلَنْ","وله":"وَلَهُ","ولها":"وَلَهَا","ولهذا":"وَلِهٰذَا","ولو":"وَلَوْ","ولولا":"وَلَوْلَا","وما":"وَمَا","ومما":"وَمِمَّا","ومنه":"وَمِنْهُ","ومنها":"وَمِنْهَا","ومنهم":"وَمِنْهُمْ","ونحن":"وَنَحْنُ","وهذا":"وَهٰذَا","وهذه":"وَهٰذِهِ","وهكذا":"وَهٰكَذَا","وهل":"وَهَلْ","وهم":"وَهُمْ","وهما":"وَهُمَا","وهو":"وَهُوَ","وهي":"وَهِيَ","ويا":"وَيَا","يا":"يَا"};   /* GENERATED by tools/ml/gen_closed_spell.py — do not edit by hand */
   static L(w){ return String(w || "").normalize("NFC").replace(/[^ء-ي]/g, ""); }
   static loose(s){ return String(s || "").normalize("NFC").replace(/َٰ|ٰ/g, "َ").replace(/[َُِ]$/, "ْ"); }   /* the dagger alif ~ the fatḥa; a closing helping vowel ~ the sukūn — for comparing only */
   static PRON = { "هو": "هُوَ", "هي": "هِيَ", "هما": "هُمَا", "هم": "هُمْ", "هن": "هُنَّ", "نحن": "نَحْنُ", "أنت": "أَنْتَ", "انت": "أَنْتَ", "أنتم": "أَنْتُمْ", "انتم": "أَنْتُمْ", "أنتما": "أَنْتُمَا", "انتما": "أَنْتُمَا" };
@@ -53313,7 +53370,8 @@ class Closed368 {
   static pass(v){
     const W = v.words, R = v.rows || [];
     for (let i = 0; i < W.length; i++) { const x = W[i]; if (!x || typeof x.out !== "string" || x.rule === "symbol") continue;
-      const b = this.L(x.w); if (b.length < 2 || b.length > 9) continue;
+      const b = this.L(x.w); if (b.length > 9) continue;
+      if (b.length < 2) { if ((b === "و" || b === "ف") && W[i + 1] && !/[ً-ْ]/.test(x.out)) { x.was368 = x.out; x.out = b + "َ"; x.src = "lexicon"; if (!x.rule) x.rule = "mabni"; x.closed368 = true; } continue; }   /* «و ان …»: the joiner typed apart is still وَ */
       const r = R[i] || null, nextB = W[i + 1] ? this.L(W[i + 1].w) : "";
       const sp = this.spell(b, r), out = x.out.normalize("NFC");
       if (!sp) {   /* no table word — a particle the engine itself spelled on a sukūn still takes its helping vowel before the article (أَنِ، إِنِ، وَمِنَ) */
@@ -53336,14 +53394,20 @@ class Closed368 {
    sure (p ≥ 0.7 either way: 1,965 readings righted, 184 wronged, held out). It never runs on a word that carries a vowel, on the closed
    class, after a jarr letter (the analyzer's own rule), or where the author's parts of speech are in hand. The row says so in a note. */
 class Arb368 {
-  static W = {"bias":0.682,"eng:N":1.1,"eng:V":0.056,"first":-0.442,"len:2":0.763,"len:3":0.785,"len:4":-0.111,"len:5":-0.61,"len:6":0.178,"lf:-1":-0.28,"lf:-2":-1.546,"lf:-3":-2.058,"lf:-4":-2.179,"lf:-5":-4.0,"lf:0":0.191,"lf:1":0.102,"lf:2":1.792,"lf:3":2.844,"lf:4":2.665,"lf:5":3.496,"mudpre":0.155,"np:adj":0.868,"np:adv":0.276,"np:noun":-0.098,"np:phrase":-0.107,"np:propn":0.381,"nx:al":0.125,"nx:end":0.347,"nx:jarr":-0.355,"nx:pron":-0.56,"pk:^":-0.442,"pk:noun:":1.063,"pk:noun:ishara":0.538,"pk:noun:istif-ism":0.632,"pk:noun:ma":-0.542,"pk:noun:man":0.56,"pk:noun:mawsul":-1.359,"pk:noun:pron":1.737,"pk:noun:shart-jazim":-0.381,"pk:noun:zarf-idh":-1.103,"pk:particle:":0.517,"pk:particle:am":1.128,"pk:particle:amma":-0.575,"pk:particle:an-amb":0.81,"pk:particle:atf":-0.105,"pk:particle:imma":0.353,"pk:particle:inna":-0.646,"pk:particle:istifham":-0.277,"pk:particle:istithna":0.147,"pk:particle:jarr":-1.335,"pk:particle:jazm":-1.464,"pk:particle:kinaya":-1.642,"pk:particle:ma":-2.093,"pk:particle:nafy":1.354,"pk:particle:nasb-verb":0.359,"pk:particle:nida":3.199,"pk:particle:qad":-2.995,"pk:particle:rad":0.598,"pk:particle:sawfa":0.814,"pk:particle:shart":-0.772,"pk:particle:waw":0.388,"pk:verb:":1.079,"pk:verb:kana":1.367,"pre:ف":-1.11,"pre:و":-0.584,"pv:al":-0.443,"pv:vpart":-1.527,"t:amr":1.601,"t:majzum":0.579,"t:majzum2":0.773,"t:mazi":-1.492,"t:mj-Mazi":-0.194,"t:mj-Mudari":0.186,"t:mudari":0.384,"vsuf":-0.527};   /* GENERATED by tools/ml/train_arb.py — do not edit by hand */
+  static W = {"bias":0.773,"eng:N":1.215,"eng:V":0.057,"first":-0.255,"len:2":0.814,"len:3":0.725,"len:4":-0.132,"len:5":-0.527,"len:6":0.242,"lf:-1":-0.563,"lf:-2":-1.464,"lf:-3":-2.2,"lf:-4":-2.158,"lf:-5":-3.88,"lf:0":0.232,"lf:1":0.251,"lf:2":1.877,"lf:3":2.826,"lf:4":2.762,"lf:5":3.44,"mudpre":0.063,"np:adj":0.918,"np:adv":0.284,"np:noun":-0.127,"np:phrase":-0.091,"np:propn":0.439,"nx:al":0.065,"nx:end":0.366,"nx:jarr":-0.357,"nx:pron":-0.422,"pk:^":-0.255,"pk:noun:":1.002,"pk:noun:ishara":0.516,"pk:noun:istif-ism":0.614,"pk:noun:ma":-0.559,"pk:noun:man":0.587,"pk:noun:mawsul":-1.349,"pk:noun:pron":1.776,"pk:noun:shart-jazim":-0.315,"pk:noun:zarf-idh":-1.096,"pk:particle:":0.503,"pk:particle:am":1.077,"pk:particle:amma":-0.521,"pk:particle:an-amb":0.746,"pk:particle:atf":-0.053,"pk:particle:imma":0.363,"pk:particle:inna":-0.7,"pk:particle:istifham":-0.333,"pk:particle:istithna":0.095,"pk:particle:jarr":-1.34,"pk:particle:jazm":-1.401,"pk:particle:kinaya":-1.643,"pk:particle:ma":-2.072,"pk:particle:nafy":1.278,"pk:particle:nasb-verb":0.413,"pk:particle:nida":3.178,"pk:particle:qad":-3.051,"pk:particle:rad":0.635,"pk:particle:sawfa":0.803,"pk:particle:shart":-0.755,"pk:particle:symbol":0.028,"pk:particle:waw":0.415,"pk:verb:":1.109,"pk:verb:kana":1.333,"pre:ف":-1.112,"pre:و":-0.535,"pv:al":-0.658,"pv:vpart":-1.628,"t:amr":1.759,"t:majzum":0.487,"t:majzum2":0.734,"t:mazi":-1.388,"t:mj-Mazi":-0.2,"t:mj-Mudari":0.181,"t:mudari":0.365,"vsuf":-0.495};   /* GENERATED by tools/ml/train_arb.py — do not edit by hand */
   static TH = 0.7;
   static OFF = false;
   static _tap = null;   /* the trainer's tap: candidates are collected, nothing is overruled */
   static JARR = new Set("من عن على الى إلى في حتى ب ل ك مع عند بين قبل بعد دون فوق تحت غير كل بعض مثل نحو ذو ذات اي أي".split(" "));
   static VPART = new Set("قد لم لن سوف لا ما اذا إذا ان إن لو لما كلما حتى كي لكي ثم هل ليت".split(" "));
   static bw(x){ return stripAr(x || "").replace(/[^ء-ي]/g, ""); }
-  static lemN(l){ try { return RootFinder.lemN335(l) || 0; } catch (e) { return 0; } }
+  /* how often the shelf uses a lemma: the lexemes' token counts (RootFinder.lexFreq333 — the walk the idle warm-up already takes in slices)
+     summed by each lexeme's lemma. No walk of its own: lemFreq335's first full pass over the tokens cost 380 ms on a cold first sentence. */
+  static _lm = null; static _lmFor = null;
+  static lemMap(){ const F = RootFinder.lexFreq333(); if (this._lm && this._lmFor === F) return this._lm; const seen = new Set(), A = new Map();
+    for (const st of (typeof STORIES === "undefined" ? [] : STORIES)) { const g = st.glossary || {}; for (const lex in g) { if (seen.has(lex)) continue; seen.add(lex); const n = F.get(lex) || 0, e = g[lex]; if (n && e && e.lemma) { const k = String(e.lemma).split(/[()\s،]/)[0].normalize("NFC"); A.set(k, (A.get(k) || 0) + n); } } }
+    this._lm = A; this._lmFor = F; return A; }
+  static lemN(l){ try { return this.lemMap().get(String(l || "").split(/[()\s،]/)[0].normalize("NFC")) || 0; } catch (e) { return 0; } }
   static feats(e, b, vf, nf, tense, npos, prKind, pb, nb, pre, i){
     const f = ["bias", "eng:" + e];
     f.push("lf:" + Math.max(-5, Math.min(5, Math.floor(Math.log2((nf + 1) / (vf + 1)) + 0.5))));
@@ -53433,6 +53497,7 @@ class Arb368 {
     try { if (v && Array.isArray(v.words) && v.words.length) { this.fix368(v, mode, typed); if (mode === "full") Closed368.pass(v); } } catch (e) {}
     return v; };
   DabtEngine.vowel = function(text, mode, ...rest){
+    if (typeof text === "string" && !this._depth368 && (this._noHints365 || !Array.isArray(this._pos24G))) { const ty = Rasm368.typedText(text); if (ty !== null) text = ty; }   /* a typed sentence only: an author's token is as its book prints it */
     if (this._depth368 || typeof text !== "string" || !Rasm368.HAS.test(text)) return full368.call(this, text, mode, rest);
     const F = Rasm368.fold(text, s => s.replace(/[.!؟]+\s*$/, "").replace(/[«»،.:!؟]/g, " ").trim().split(/\s+/).filter(Boolean));
     if (!F) return full368.call(this, text, mode, rest);
@@ -53443,6 +53508,7 @@ class Arb368 {
   const analyze368 = SentenceAnalyzer.analyze;
   const arb368 = rows => { try { Arb368.pass(rows); } catch (e) {} return rows; };
   SentenceAnalyzer.analyze = function(text){
+    if (typeof text === "string" && !Array.isArray(DabtEngine._pos24) && !DabtEngine._depth365) { const ty = Rasm368.typedText(text); if (ty !== null) { const rows = SentenceAnalyzer.analyze(ty); try { const a = text.split(/[\s،.؛:!؟]+/).filter(w => stripAr(w).length); if (rows && rows.length === a.length) rows.forEach((r, i) => { if (r && r.w !== a[i]) r.typed368 = a[i]; }); } catch (e) {} return rows; } }
     if (typeof text !== "string" || !Rasm368.HAS.test(text)) return arb368(analyze368.call(this, text));
     const split = s => s.split(/[\s،.؛:!؟]+/).filter(w => stripAr(w).length);
     const F = Rasm368.fold(text, split); if (!F) return arb368(analyze368.call(this, text));
@@ -53484,6 +53550,21 @@ class ModelGuard368 {
   Object.defineProperty(IrabModel, "_cv", { configurable: true,
     get(){ if (cv368 === null && live368) { const t = performance.now(); if (t - tried368 > 250) { tried368 = t; try { const s = IrabModel.shippedCv368(); if (s) cv368 = s; } catch (e) {} } } return cv368; },
     set(v){ cv368 = v; if (v === null) live368 = false; } });
+}
+/* (v368-ML) the Root Finder on a verb NO story holds: it read the scale (اِسْتَفْعَلَ، أَفْعَلَ، تَفَاعَلَ) and left the form unnamed — 54 of the 65
+   cells of the transfer drill (research/sources/bablara-nakil-12-wazn.txt) came back without it. The form is the scale's own name, so it is
+   said. And «اِنْتَصَرَ» was read اِنْفَعَلَ of «ت ص ر»: where the first radical would be a tāʾ and «ن + the rest» is a root the shelf conjugates,
+   it is اِفْتَعَلَ of that root (the nūn is the radical, the tāʾ the form's). */
+{ const lab368 = RootFinder.lab;
+  const FORM_OF = [[/^فَعَّلَ$/, "II"], [/^فَاعَلَ$/, "III"], [/^أَفْعَلَ$/, "IV"], [/^تَفَعَّلَ$/, "V"], [/^تَفَاعَلَ$/, "VI"], [/^[اٱ]ِ?نْفَعَلَ$/, "VII"], [/^[اٱ]ِ?فْتَعَلَ$/, "VIII"], [/^[اٱ]ِ?فْعَلَّ$/, "IX"], [/^[اٱ]ِ?سْتَفْعَلَ$/, "X"], [/^فَع[َُِ]لَ$/, "I"]];
+  RootFinder.lab = function(w, ...rest){
+    const L = lab368.call(this, w, ...rest);
+    try { const r = L && L.r; if (r && r.via === "rules" && r.wazn && !r.form) { const z = String(r.wazn).normalize("NFC");
+        let f = (FORM_OF.find(x => x[0].test(z)) || [])[1];
+        if (f === "VII") { const rs = String(r.root || "").split(/\s+/); if (rs.length === 3 && rs[0] === "ت") { const alt = "ن" + rs[1] + rs[2]; let known = false, own = false; try { known = IlalEngine.babOf(alt).length > 0; own = IlalEngine.babOf(rs.join("")).length > 0; } catch (e) {} if (known && !own) { r.root = "ن " + rs[1] + " " + rs[2]; r.wazn = "اِفْتَعَلَ"; if (L.wazn) L.wazn = "اِفْتَعَلَ"; f = "VIII"; } } }
+        if (f) r.form = f; } } catch (e) {}
+    return L;
+  };
 }
 // ── v368-ML END
 // ── v366-D BEGIN · design: visuals that carry meaning (CLAUDE.md «v366-D»). Each picture reads data the app already keeps and is built when
