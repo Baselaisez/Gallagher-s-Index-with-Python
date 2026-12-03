@@ -4,17 +4,17 @@
  "built_by": "tools/ledger/shudhur2_ledger.py",
  "about": "python3 tools/ledger/shudhur2_ledger.py            # toc + ledger, prove in prototype/reader.html (aqil_prove.js / aqil_probe.js)\n  python3 tools/ledger/shudhur2_ledger.py --no-prove # reuse tools/ledger/.shudhur2-proof-cache*.json\n\nSource: research/sources/sharh-shudhur-al-dhahab-src.txt (Shamela 6969, ed. al-Daqr; `web_page` = THAT edition's printed page — the\nowner's print pages differ: the owner's scans stop inside «عمل الفعل», which is this edition's p. 455).\n- `content/rules/toc_shudhur_sharh.json`: every matn passage («قلت / ثمَّ قلت …», the author's own matn inside his sharḥ) with its bāb,\n  web page, Shamela page and first words; the bābs with their page spans («ثمَّ قلت بَاب …»); per bāb the count of rules in the old\n  ledger (`shudhur-al-dhahab-qawaid.jsonl`, owner pages mapped by the matn anchors) — the thin ones are named.\n- `content/rules/coverage_shudhur_sharh.json` (a SIBLING ledger: the old one's ids «Shudhūr R<n>» stay): one entry per RULE STATEMENT\n  of the unread half (web pp. 455–602: عمل الفعل, the ten nouns that work like the verb, tanāzuʿ, ishtighāl, the five tawābiʿ and the\n  vocative's follower, the barriers to tanwīn, the numbers) — a sentence of the matn or the sharḥ (not a shāhid line, not an āya alone)\n  with a ruling marker AND its example (نحو / تقول / كقولك), cut by aqil_ledger's own markers; the example cut where the commentary\n  resumes. Status, in this order (as v352-A):\n    joined           — the same rule in the Shudhūr (old) / Qawāʿid / Iẓhār / Kāfiya / Ibn ʿAqīl ledgers (same topic, same example\n                       or ≥ 3 shared content words, Jaccard ≥ .3): it inherits that entry's status;\n    not-automatable  — poetic licence / rarity, a school's view, a dialect, a matter of meaning (marker in `reason`);\n    applied          — the book's example (as printed) through SentenceAnalyzer + Murib.line names the ruling; -offered when the line\n                       gives it beside another reading; -vowelled when only our test vowels (`sv`, never shown) read it;\n    open ⚠           — the engine misreads the book's example (`got` beside the book's sentence);\n    open             — no construction the iʿrāb line names / a single word cited.\n  Triage by hand: tools/ledger/shudhur2_overrides.json ({id: {cls, why, probes | status+reason}} — the v355 shape).",
  "counts": {
-  "applied": 17,
+  "applied": 19,
   "applied-offered": 1,
   "applied-offered-vowelled": 2,
-  "applied-vowelled": 9,
+  "applied-vowelled": 6,
   "joined": 10,
   "not-automatable": 37,
   "open": 25,
-  "status:applied": 39,
+  "status:applied": 38,
   "status:not-automatable": 37,
-  "status:open": 27,
-  "warn": 2
+  "status:open": 28,
+  "warn": 3
  },
  "by_section": {
   "عمل الفعل: اللازم والمتعدي": {
@@ -64,7 +64,7 @@
   "الأسماء العاملة: الظرف والمجرور المعتمدان": {
    "open": 2,
    "entries": 3,
-   "applied": 1
+   "warn": 1
   },
   "الأسماء العاملة: اسم المصدر": {
    "not-automatable": 1,
@@ -90,8 +90,9 @@
   "الاشتغال": {
    "warn": 1,
    "entries": 9,
-   "applied-vowelled": 5,
+   "applied": 3,
    "joined": 2,
+   "applied-vowelled": 2,
    "not-automatable": 1
   },
   "التوابع: التوكيد": {
@@ -536,7 +537,7 @@
      "w": "زيدا",
      "re": "مفعول به اول",
      "ok": false,
-     "got": "فعل امر، مبني علي حذف النون، فاعل، والالف ضمير متصل مبني في محل رفع فاعل.",
+     "got": "فعل امر، مبني علي حذف النون، مبتدا، والالف ضمير متصل مبني في محل رفع فاعل، وخبره «جالسا».",
      "svok": true,
      "svgot": "اسم، منصوب وعلامه نصبه الفتحه الظاهره، مفعول به اول ل«تقول» (القول بمعني الظن).",
      "vowelled": true
@@ -786,7 +787,7 @@
      "w": "وجهه",
      "re": "للصفه المشبهه",
      "ok": false,
-     "got": "اسم، وفيه ضمير هو المفعول به.",
+     "got": "فعل ماض، مبني علي الفتح، وفيه ضمير هو المفعول به، والفاعل ضمير مستتر جوازا تقديره «هو».",
      "svok": true,
      "svgot": "اسم، مرفوع وعلامه رفعه الضمه الظاهره، فاعل للصفه المشبهه «حسن»، او مبتدا مؤخر خبره «حسن» المقدم، والضمير مضاف اليه.",
      "vowelled": true,
@@ -928,11 +929,12 @@
     {
      "s": "ما عندك مال وما في الدار زيد",
      "any": "متعلق|ظرف|جار ومجرور|فاعل",
-     "ok": true,
-     "got": "مال: فعل ماض، مبني علي الفتح، والفاعل ضمير مستتر جوازا تقديره «هو»."
+     "ok": false,
+     "got": "ما: اسم، مبني لا يتغير اخره، وهو مضاف. | عندك: اسم، مضاف اليه. | مال: اسم، مبتدا، وخبره «زيد». | وما: اسم، مبني لا يتغير اخره. | في: حرف جر، لا محل له من الاعراب. | الدار: اسم. | زيد: اسم، خبر."
     }
    ],
-   "status": "applied"
+   "status": "open",
+   "warn": true
   },
   {
    "id": "SH498.1",
@@ -1297,19 +1299,17 @@
      "sv": "زَيْدٌ هَلْ رَأَيْتَهُ",
      "w": "زيد",
      "re": "^اسم.*مبتدا",
-     "ok": false,
-     "got": "فعل، مبتدا.",
+     "ok": true,
+     "got": "اسم، مبتدا.",
      "svok": true,
-     "svgot": "اسم، مرفوع وعلامه رفعه الضمه الظاهره، مبتدا.",
-     "vowelled": true
+     "svgot": "اسم، مرفوع وعلامه رفعه الضمه الظاهره، مبتدا."
     }
    ],
    "triage": {
     "cls": "c",
     "why": "c: the bāb regex wanted the dropped verb; the ruling is rafʿ by ibtidāʾ (what has ṣadāra follows)"
    },
-   "status": "applied",
-   "vowelled": true
+   "status": "applied"
   },
   {
    "id": "SH518.2",
@@ -1356,19 +1356,17 @@
      "sv": "زَيْدٌ إِنَّهُ فَاضِلٌ وَعَمْرٌو كَأَنَّهُ أَسَدٌ",
      "w": "زيد",
      "re": "^اسم.*مبتدا",
-     "ok": false,
-     "got": "فعل، مبتدا.",
+     "ok": true,
+     "got": "اسم، مبتدا، وخبره «اسد».",
      "svok": true,
-     "svgot": "اسم، مرفوع وعلامه رفعه الضمه الظاهره، مبتدا.",
-     "vowelled": true
+     "svgot": "اسم، مرفوع وعلامه رفعه الضمه الظاهره، مبتدا."
     }
    ],
    "triage": {
     "cls": "c",
     "why": "c: not ishtighāl (the worker is no verb): rafʿ"
    },
-   "status": "applied",
-   "vowelled": true
+   "status": "applied"
   },
   {
    "id": "SH520.1",
@@ -1462,19 +1460,17 @@
      "sv": "زَيْدٌ هَلْ رَأَيْتَهُ وَعَمْرٌو مَا لَقِيتَهُ",
      "w": "زيد",
      "re": "^اسم.*مبتدا",
-     "ok": false,
-     "got": "فعل، مبتدا.",
+     "ok": true,
+     "got": "اسم، مبتدا.",
      "svok": true,
-     "svgot": "اسم، مرفوع وعلامه رفعه الضمه الظاهره، مبتدا.",
-     "vowelled": true
+     "svgot": "اسم، مرفوع وعلامه رفعه الضمه الظاهره، مبتدا."
     }
    ],
    "triage": {
     "cls": "c",
     "why": "c: the ruling is rafʿ"
    },
-   "status": "applied",
-   "vowelled": true
+   "status": "applied"
   },
   {
    "id": "SH521.2",
@@ -2335,7 +2331,7 @@
      "s": "عندي احدى عشرة امرأة وأحد عشر رجلا",
      "any": "تمييز|عدد",
      "ok": true,
-     "got": "احدى: عدد مركب مبني علي فتح الجزاين، والفتح مقدر علي الف «احدي»."
+     "got": "إحدى: عدد مركب مبني علي فتح الجزاين، والفتح مقدر علي الف «احدي»."
     }
    ],
    "status": "applied"
