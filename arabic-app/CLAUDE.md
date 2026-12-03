@@ -19378,8 +19378,8 @@ rule against inline SVG — door usable 1605 vs 1560 ms, DOM once filled 3,098 v
 scrolls 2 vs 7 (sum 161 vs 602 ms). Shipped: the class rule — `Door369.cls(m)` inserts `.cv369.m-<name>{background-image:url("data:…")}`
 into one `<style id="cv369">` the first time a card wears that picture; a render asks only for the pictures of the cards it builds (10 of
 15 at the door), a picture no built card wears is never decoded, and 117 cards hold 117 class names and no copy of a drawing.
-Bytes: the 15 files 26,075 B; the generated line 32,548 B (budget 150 KB); `reader.html` 84,597,201 → 84,642,043 B; hosted `reader.html`
-414,456 → 418,751 B (94 → 95 KB gz), `app.js` 6,636,842 → 6,677,389 B (gzip 1,942,249 → 1,956,464: +14.2 KB), the core slice the SAME file
+Bytes: the 15 files 26,075 B; the generated line 32,548 B (budget 150 KB); `reader.html` 84,597,201 → 84,642,074 B; hosted `reader.html`
+414,456 → 418,751 B (94 → 95 KB gz), `app.js` 6,636,842 → 6,677,420 B (gzip 1,942,249 → 1,956,484: +14.2 KB), the core slice the SAME file
 (`d1-e19b21c8a6`, 0.511 MB gz), every body slice byte-identical.
 **Themes.** The picture keeps its own colours on its cream tile in all four; Gece (and `dark`, and the system's dark) lays a 20 % veil
 over tile and picture (`.cv369::after`) — dimmed, never inverted; the marks stand above the veil.
