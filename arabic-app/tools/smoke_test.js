@@ -20641,12 +20641,15 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
         const p2 = Izhar351.load(); p2.done['I-A02'] = 1; Izhar351.save(p2); out.cnt2 = state.today.izhar; out.sub3 = (renderLibrary(), row() && row().querySelector('small').textContent);
         // the shape: 390 px, three themes, tr and en
         out.shape = []; state.progress = {}; state.lastRead = null; const izk = localStorage.getItem('qissa-izhar351');
-        localStorage.setItem('qissa-today368', '1');   /* (v368-D) in the rows Today's lesson is one row until opened: the course's row is measured in the opened card (the list shows it open always) */
         for (const th of ['murekkep', 'gece', 'bahce']) for (const lg of ['tr', 'en']) {
           state.theme = th; applyTheme(); state.uiLang = lg; localStorage.removeItem('qissa-izhar351'); renderLibrary(); window.scrollTo(0, 0); await wait(60);
           const card0 = Math.round(document.querySelector('.lib-card').getBoundingClientRect().top), ids0 = ids(); localStorage.setItem('qissa-izhar351', izk); renderLibrary(); window.scrollTo(0, 0); await wait(60);
-          const b = row(), card = document.querySelector('.lib-card'); out.shape.push({ th, lg, card0, ids0, rows: document.querySelectorAll('#todayCard .tc-step').length, card: Math.round(card.getBoundingClientRect().top),
+          const b = row(), card = document.querySelector('.lib-card'), cardTop = Math.round(card.getBoundingClientRect().top);
+          /* (v368-D) in the rows Today's lesson is one row until the learner opens it: the shelf's place is read as the door opens (the pin), the course's row in the opened card */
+          const tx = document.getElementById('tx368'), fold = !!(tx && tx.offsetParent && tx.getAttribute('aria-expanded') === 'false'); if (fold) tx.click();
+          out.shape.push({ th, lg, card0, ids0, rows: document.querySelectorAll('#todayCard .tc-step').length, card: cardTop,
             h: b ? Math.round(b.getBoundingClientRect().height) : 0, over: document.documentElement.scrollWidth > 390 || (b && b.scrollWidth > b.clientWidth + 1), lbl: b ? b.querySelector('b').textContent : '' });
+          if (fold) tx.click();
         }
       } finally {
         K.forEach(k => { if (keep[k] === null) localStorage.removeItem(k); else localStorage.setItem(k, keep[k]); });
