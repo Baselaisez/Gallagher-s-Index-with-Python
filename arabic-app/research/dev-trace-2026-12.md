@@ -422,3 +422,20 @@ records judged E. Three wrong glossary links caught before merge (شَحَا, د
 committed chapters (kept byte-identical): 23:s4:11/14 «مَنْ», 28:s2:1, 28:s3:15/28 «لَا» on the general key; 28:s3:38 «ضَارَّكَ» → «ضَرّ»;
 33:s2:10 «أَقْرَى» → «أَقْرَع». Resumed 19:39 for chapters 62–69 (the end of the matn). For the hoca: Qurʾān verses in chapters 53+ are vowelled
 by us, not yet checked against a muṣḥaf.
+
+
+## 2026-12-03 20:22 UTC — the two engine failures of the v369 suite traced to their branches; Shudhūr at chapter 65
+
+**v369 fix** (scratch `v369/fix/`, nothing committed yet, not pushed). Each check was run alone on each tree:
+- **«wave 190»** fails on the vowel branch alone (`99e8320`). Cause: Tashkil369's endings pass drops the engine's jazm guard, so
+  «تُخْدَعْ» became «تُخْدَعُ».
+- **«v332»** (114 mismatched naʿts) fails on the roles branch alone (`c32318a`). Cause: Nahw369's post-pass hedges «وَالظَّاهِرُ أَنَّهُ
+  نَعْتٌ» on nouns whose case differs from their head's. Its natMis was 19 on the base and the other two branches.
+- Two edits make both pass. On DEV, the first version of the naʿt guard cost 6 right bare-mode roles. Those figures would fail the
+  re-pinned locked roles check, so the guard is being narrowed to cases actually written in the sentence. The re-run is in progress.
+- The three speed failures (v358, v362, v367) come next.
+
+**v368-Sh** (scratch `alf365/`): chapters 62 `3e69675` (6 s / 76 t), 63 `e0e8bed` (5 s / 72 t), 64 `ba6725d` (4 s / 70 t) committed; chapter 65
+merged (5 s / 77 t, 44 corrections), in triage. New proper-name keys in chapter 64 (سَعِيد, نَصْر, الْبَكْرِيّ).
+
+**CI** on the trace commits `ea8aa34`, `57ef173`: green.
