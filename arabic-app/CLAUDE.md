@@ -19471,9 +19471,12 @@ CPU rate; `abcheck.sh` one smoke check alternated on two trees; `tq.js` the v367
 4. **Two GitHub flakes.** «v346 — the four surfaces» (10:09): a role asked of the PRONOUN in a word (v361-N) is answered by the pronoun's own
    ladder (`data-pron`), but the check compared its length with the host word's chain — 35 of 558 random games draw one (n 5 against 6). The
    expected length is now the pronoun's ladder (`Naw357.pronsOf / pronSteps`); 0 of 579 differ. «recorded narration plays the sentence's slice»
-   (07:31, 13:16; `locator.click: Timeout 30000ms`, no call log; not reproduced alone or on one core): neither click is what it proves; a click
-   that does not land in 8 s now logs the element's box, the element at its centre, display / visibility, and runs the handler by
-   `element.click()` — the next failure names its cause.
+   (4 of the last 6 GitHub runs on 2026-12-03, Chrome 158 in passing and failing runs alike; `locator.click: Timeout 30000ms`, no call log; never
+   reproduced here, alone or on one core): before each of its two clicks the check now waits for the precondition — the element attached,
+   scrolled to the centre (the shelf scrolls sideways and snaps), its box steady over two frames, the element at its centre the element itself
+   (a sheet or toast left over it is closed by `closeSheet()` / the toast's `show` removed) — logs what stood in the way, then clicks; only a
+   click that still does not land in 8 s runs the same handler by `element.click()`. Proved with a stats sheet and a toast left over the
+   library («covered by div.pg-hero; cleared», the story opened). Whether this was CI's cause is NOT known until CI runs it.
 
 **Before / after** (4×; A = 2fc21d3, B = now; `tab_walk` / `tab_ten` / `tab_net`, 3 / 2 / 3 rounds; median [min–max]; the check figures are
 the checks' own lines, `ab_v367_*.log`):
@@ -19494,6 +19497,9 @@ the checks' own lines, `ab_v367_*.log`):
 | core slice d1 · app.js · reader.html (gzip) | 0.509 MB · 1.863 MB · 91 KB | — | 0.511 · 1.945 · 94 (the five branches' code) |
 **Check** «v368-S — speed X» (after the «v368 merge» checks): equality only — the bare sentence's first two steps carry no rows and the drained page
 equals the one-shot render, the cards' `content-visibility`, `lemStep368` = `lemMap()`, the ʿalāma walk after the pieces = the audit drained whole.
+**The whole suite** (`full.log`, alone, tree 01610f7): **691 PASS / 0 FAIL** (v367: typed whole 1,057 ms, worst 152; v362 deep link 130). The door's
+checks in the list view (`SMOKE_LIBVIEW=list`, `door_list.log`): 67 PASS / 4 FAIL — «back to library», «premium L4 sibling», «v340 sheet frame» (the
+subset's artefacts, as in «v368 merge») and «first run asks the level once» (fails alone in the list view on the merged head too).
 **Not cut, and why.** The Jumla lab's first reading (6.8–8.2 s at 4×): a cold reading builds EVERY Warm341 piece itself (probe `need.js`), so
 nothing can move behind the first answer — only faster pieces would help (`paradigmBares136` 1.6 s, the lexical ledger 0.8 s, the two taggers'
 training 1.1 s at 4×). The typed reading's worst task is now the concealed doer's card (130–160 ms: `TaqdirEngine.ghosts`) and the vowelling
