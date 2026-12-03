@@ -308,3 +308,29 @@ Running alone on the machine (load ≈ 1), scratch `v368/speed/`, on the merged 
   at 1×; 3 / 3 pass; the audit's output identical.
 - Now: the speed table (base vs now, 4×, with a 4 Mbit/s network leg) and an equality-only check block; then the whole suite alone.
 - CI on dad4660 (trace only; code = 2fc21d3): BOTH quality-gates runs failed, each on one check — (1) the narration slice click (third CI failure of that check today), (2) «the model is graded held-out … cross-validation took 14,605 ms» against its 14 s ceiling. (2) is fixed by the merged tree (v368-ML ships the cross-validation precomputed; ceiling 1.5 s) once it is pushed; (1) is on the speed pass's list. The dev branch on the server is red on its latest commit until then.
+
+## 2026-12-03 15:46 UTC — v368 pushed (`7c66c17`) after a green whole suite alone; Shudhūr restarted
+
+**Pushed** to the dev branch: the five-branch v368 merge + the speed pass v368-S, merged with the trace commits — head `7c66c17`.
+The gate: **whole suite alone on `01610f7`: 691 passed / 0 failed** (the owner's choice, «Wait for a quiet local run»). The two commits
+after it (`89ef3ba` the narration check's wait, `2742260` CLAUDE.md) were checked by checks 55–66 in order and a covered-card test,
+not by another whole run. GitHub CI on `7c66c17` is the next confirmation.
+
+**v368-S, speed X** (`82a2d10` `8298320` `8e37261` `cb397c8` `29a51e7` `01610f7` `89ef3ba` `2742260`):
+- typed 12-word bare sentence at 4× (load 1.2–2.0): 1,197 / 1,239 / 1,292 → 927 / 940 / 968 ms, worst task 255 / 209 / 224 → 133 / 141 /
+  201 (base before the merge 881–1,055). Causes: the vowelling ran in the analysis's own step, the cards grew 40 → 60 KB, a map built
+  cold. Answers unchanged (200 sentences equal; evals 433 / 608, 381 / 412, 1,903 / 1,682 / 1,566; inventory 0). **Not fixed:** «v367» failed
+  once in a subset run (worst 248; first Jumla reading 9.8 s at its 9.8 s budget) — still near its limit.
+- v362 deep link: 60–75 % forced layout, 82–142 ms noise on the same work → 3 warm-ups, best of 7; budget unchanged; margin thin (53–61 / 65).
+- v334-S cold slice: 632 → 41 ms (tables built in the warm-up's slices).
+- CI: «v346» compared the wrong ladder's length (35 of 558 games) — fixed (0 of 579). The narration check now waits until the element
+  is in view, steady and not covered; it never failed here, so whether that was CI's cause is unknown until CI runs.
+- **Got slower and not cut** (base → now): Atölye first open 258 → 282 ms (worst task 164 → 190); Harfler page 160 → 220 (a trace of
+  one open: 195 → 202); «Dinle» tap 33 → 50 ms; door at 4 Mbit/s +2.5 % (relative). Core slice 0.509 → 0.511 MB gz.
+- List view door subset: 67 / 4 — three subset-only artefacts; **«first run asks the level once» fails alone in the list view on the
+  merged head too** — open, to be traced to its branch.
+
+**Restarted:** v368-Sh (scratch `alf365/`) on the other model, from chapter 50 (uncommitted at the stop) onward.
+**Next:** CI on `7c66c17`; then the Android build (dev ref) and Pages (ref main); then the three v369 branches (pictures, vowel, roles)
+merged, refit, whole suite alone, push.
+- CI on 236e001 (trace only, old code): the narration check failed again (14:25) — 4th time today on GitHub; its diagnostic version (8298320) is in the unpushed tree.
