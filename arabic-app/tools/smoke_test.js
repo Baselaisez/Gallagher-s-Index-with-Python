@@ -4093,7 +4093,10 @@ if (!CHROME) {
     // corpus has grown 44 % in rows since the 8 s ceiling was written and the cost of a row has not risen (0.13 ms at
     // 39,843 rows, 0.115 ms now) — the same reader, more text. Ceiling 10 s. The next move here should be a speed-up
     // (cvPrepare's single 2 s featurisation is the one piece not yet taken in slices), not another raise.
-    if (a.ms > 14000) throw new Error('cross-validation took ' + a.ms + 'ms — too slow for a one-time idle cost (the ceiling follows the corpus: 4.5 s at 76 chapters, v178; 5.2 s at 42 texts, v228; 6.2 – 7.3 s at 57 texts, v287; at 78 texts, v333, 10.9 s alone — 2.7 s featurising 68,931 rows, 8.1 s for 78 leave-one-story-out folds — and 11.8 – 12.3 s under the full suite. The lab runs it sliced, a chapter or a fold per step, so it never holds the reader)');
+    // (v368-ML) the 117 folds no longer run in the reader: the score is computed by tools/gen_irab_model.js beside the fit, shipped in the model file and
+    // read for the corpus the model names (the gate `--check` re-validates; the stepped plan below still walks the folds and compares). Measured before:
+    // 14.7 s alone on the release box at 117 texts / 78,368 rows. The read is < 5 ms; ceiling 1.5 s (a page that had to refit would take ten times that).
+    if (a.ms > 1500) throw new Error('cross-validation took ' + a.ms + 'ms — too slow for a one-time idle cost (the ceiling follows the corpus: 4.5 s at 76 chapters, v178; 5.2 s at 42 texts, v228; 6.2 – 7.3 s at 57 texts, v287; at 78 texts, v333, 10.9 s alone — 2.7 s featurising 68,931 rows, 8.1 s for 78 leave-one-story-out folds — and 11.8 – 12.3 s under the full suite. The lab runs it sliced, a chapter or a fold per step, so it never holds the reader)');
     await page.evaluate(() => { conjState.lab = 'jumla'; });
     await page.locator('#conjOpen').click();
     await page.waitForSelector('.ml-score', { timeout: 30000 });   // (wave 61) the lab re-runs the folds on open; the speed is gated above, the paint only has to arrive
@@ -19023,7 +19026,9 @@ if (!CHROME) {
     /* (v366-Sh, 2026-12-01) contra 344 → 352: Shudhūr chapters 12–19, measured alone (DabtEngine.grade 'endings': 350 of 358), add 8 — three endings the author left
        unwritten for the hoca («الضَّمّ» 12:s1 and 13:s1, «نَائِبه» 13:s1), and five the engine's: «وَأَسْمَاءِ» (12:s1, a maʿṭūf in jarr), the āya's fronted object
        and delayed doer «إِبْرَٰهِۧمَ رَبُّهُۥ» (16:s2), «وَتَلْحَقُهُنَّ» (18:s2), «تُلْغَ» (19:s2, jazm by dropping the weak letter). Chapters 1–11: 12 missed, as before */
-    if (C.hit < 87169 || contra > 352) throw new Error('corpus (2026-11-27: agree 86,893, contra 663 → agree 87,169, contra 303): ' + J({ hit: C.hit, contra, und: C.und }));
+    /* (v368-ML, 2026-12-02) contra 352 → 350: the āya's fronted object and delayed doer «إِبْرَٰهِۧمَ رَبُّهُۥ» (shudhur-al-dhahab 16:s2:14 and :15) are read —
+       the muṣḥaf's small yāʾ is the name's yāʾ (إِبْرَاهِيمَ, a diptote), the ṣila after the pronoun no letter; measured whole (DabtEngine.grade 'endings': 93,028 of 93,378) */
+    if (C.hit < 87169 || contra > 350) throw new Error('corpus (2026-11-27: agree 86,893, contra 663 → agree 87,169, contra 303): ' + J({ hit: C.hit, contra, und: C.und }));
     const FL = { maful: 3534, mudafIlayh: 6918, nat: 2522, atf: 3932, badal: 519, tawkid: 80, fail: 3565, mubtada: 3382, khabar: 3071, jarr: 9370, raf: 5170, nasbVerb: 831, jazm: 611, shart: 165, mazi: 9231, amr: 718, hal: 736, zarf: 1612, kanaIsm: 968, naib: 560, jarrPron: 2006, mabni: 23619 };
     const low = Object.entries(FL).filter(([k, v]) => (C.hitBy[k] || 0) < v); if (low.length) throw new Error('an agreeing rule fell below its 2026-11-27 count: ' + J(low.map(([k, v]) => [k, C.hitBy[k] || 0, v])));
     const rd = f => JSON.parse(fsx.readFileSync(pathx.join(__dirname, '..', 'research', f), 'utf8'));
@@ -21963,6 +21968,106 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
 
   // ── v366-D (tag design365) — the owner (2026-11-30): «Design increasing also needed with some visuals» · «speed and consumer friendly
   // optimisation is the most crucial». Each picture is checked against the data it claims to show (CLAUDE.md «v366-D»).
+  // (v368-ML) the models and the vowelling engine — CLAUDE.md «v368-ML». One check: the guards (a shipped model that does not match the corpus
+  // fails HERE, by name, with the refit chain), the Uthmānī rasm (no letter of a received text may stop the engine), the two held-back
+  // fix-list items as shipped, a typed sentence's closed class / noun-or-verb arbitration / «نحو», the held-out score shipped with the model.
+  await check('v368-ML — the models match the corpus (IrabModel, bāb, figure: a stale one names the refit chain); the muṣḥaf\'s letters are read as letters (ٱ ٰ ۧ ۥ ۦ ۟ — «ٱلدُّنْيَا» no longer overflows the stack) and written back as received; prev-bare is silent after a verb and the bāb model carries the radicals\' classes; a typed sentence spells its particles as the shelf does (وَهُوَ، ذٰلِكَ، وَقَدْ، لِأَنَّهُ، أَنْ / أَنَّ by the typed hamza), reads غير / جمع as the nouns they are, «نَحْوُ» as the khabar it is; the held-out score rides with the model; the figure shortlist is gated', async () => {
+    const cp = require('child_process'), crypto = require('crypto'), pathx = require('path');
+    const r = await page.evaluate(() => {
+      const N = x => String(x || '').normalize('NFC'); const bad = []; const o = {};
+      // 1 · the guards
+      const s = ModelGuard368.status(); o.guard = { irab: s.irab, bab: s.bab, fig: { has: s.figure.has, labelled: s.figure.labelled, line: s.figure.line }, refit: s.refit };
+      // 2 · the rasm
+      const crash = [];
+      const tryIt = (w, f) => { try { f(); } catch (e) { crash.push(w + ': ' + String(e.message).slice(0, 60)); } };
+      const SYN = ['ٱلدُّنْيَا', 'ٱلدنيا', 'فِي ٱلدُّنْيَا', 'وَمَا ٱلْحَيَوٰةُ ٱلدُّنْيَآ إِلَّا مَتَٰعُ ٱلْغُرُورِ', 'ٱلْأُخْرَىٰ', 'ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ', 'يَٰٓأَيُّهَا ٱلنَّاسُ ٱعْبُدُوا۟ رَبَّكُمُ', 'ٱلْكُبْرَىٰ', 'وَإِذِ ٱبْتَلَىٰٓ إِبْرَٰهِۧمَ رَبُّهُۥ بِكَلِمَٰتٍ', 'إِنَّهُۥ كَانَ بِهِۦ عَلِيمًا', 'وَءَاتَيْنَا دَاوُۥدَ زَبُورًا'];
+      let rasmToks = 0, rasmBack = 0; const inv = new Set();
+      STORIES.forEach(st => st.chapters.forEach(ch => ch.sentences.forEach(sn => { let has = false; sn.tokens.forEach(t => { const f = N(t.s.full); for (const c of f) { const cp0 = c.codePointAt(0); if (cp0 === 0x671 || (cp0 >= 0x6d6 && cp0 <= 0x6ed)) { inv.add(c); has = true; } }
+        const P = Rasm368.foldWord(f); if (P) { rasmToks++; if (Rasm368.restore(P.f, P) === f) rasmBack++; } });
+        if (has) { const text = sn.tokens.map(t => t.s.full).join(' '); const key = st.id + ':' + ch.n + ':' + sn.id; tryIt(key, () => SentenceAnalyzer.analyze(text)); tryIt(key, () => DabtEngine.vowel(text, 'endings')); tryIt(key, () => DabtEngine.vowel(text, 'full')); } })));
+      SYN.forEach(w => { tryIt(w, () => SentenceAnalyzer.analyze(w)); tryIt(w, () => DabtEngine.vowel(w, 'endings')); tryIt(w, () => DabtEngine.vowel(w, 'full')); tryIt(w, () => w.split(' ').forEach(x => { DabtEngine.diptote(x, DabtEngine.lemmaOf(x), null, false); IsmTagger.tag(x, 1); SarfTagger.tag(x, 1); IrabModel.features(x, 0, 1, null, { prevFull: x, nextFull: x }); })); });
+      o.crash = crash; o.rasm = { toks: rasmToks, back: rasmBack, letters: [...inv].map(c => c.codePointAt(0).toString(16)).sort().join(' ') };
+      const E = (t, m) => N(DabtEngine.vowel(t, m || 'endings').words.map(x => x.out).join(' '));
+      if (stripAr('ٱلدُّنْيَا') !== 'الدنيا') bad.push('stripAr keeps the alif of waṣl as an alif: ' + stripAr('ٱلدُّنْيَا'));
+      if (E('فِي ٱلدُّنْيَا') !== N('فِي ٱلدُّنْيَا')) bad.push('ٱلدُّنْيَا after فِي → ' + E('فِي ٱلدُّنْيَا'));
+      if (E('ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ', 'full') !== N('ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ')) bad.push('the Fātiḥa\'s line from bare letters → ' + E('ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ', 'full'));
+      if (E('وَإِذِ ٱبْتَلَىٰٓ إِبْرَٰهِۧمَ رَبُّهُۥ بِكَلِمَٰتٍ') !== N('وَإِذِ ٱبْتَلَىٰٓ إِبْرَٰهِۧمَ رَبُّهُۥ بِكَلِمَٰتٍ')) bad.push('al-Baqara 124 → ' + E('وَإِذِ ٱبْتَلَىٰٓ إِبْرَٰهِۧمَ رَبُّهُۥ بِكَلِمَٰتٍ'));
+      for (const w of ['هٰذَا', 'ذٰلِكَ', 'لٰكِنْ', 'اللّٰهِ', 'الرَّحْمٰنِ', 'جَاءَا', 'الْجُزْءَانِ', 'مُوسَى', 'عَلَى']) if (Rasm368.foldWord(w)) bad.push('the school spelling folded: ' + w);
+      { const a = SentenceAnalyzer.analyze('قَوْلُهُ فِى الدَّارِ'); if (!(a[1] && a[1].kind === 'particle' && a[1].pk === 'jarr' && N(a[1].w) === N('فِى'))) bad.push('«فِى» → ' + JSON.stringify(a[1] && [a[1].w, a[1].kind, a[1].pk])); }
+      { const a = SentenceAnalyzer.analyze('ثَمَّ رَجُلٌ'), b2 = SentenceAnalyzer.analyze('ثُمَّ جَاءَ'); if (!(a[0].kind === 'noun' && a[0].pk === 'ishara') || !(b2[0].kind === 'particle' && b2[0].pk === 'atf')) bad.push('ثَمَّ / ثُمَّ → ' + JSON.stringify([a[0].kind, a[0].pk, b2[0].kind, b2[0].pk])); }
+      // 3 · the two held-back items
+      if (IrabModel.features('الدَّرْسَ', 1, 2, 'verb', { prevFull: 'كَتَبَ' }).includes('prev-bare')) bad.push('prev-bare after a verb');
+      if (!IrabModel.features('الدَّرْسِ', 1, 2, 'noun', { prevFull: 'كِتَابُ' }).includes('prev-bare')) bad.push('prev-bare after an iḍāfa head is gone');
+      { const f = Object.keys(BabModel.feats(['و', 'ه', 'ب'])).sort().join(' '); if (f !== 'L0:و L1:ه L2:ب bias c23:GL gutt2 gutt23 lab3 w1 w1_gutt weak1') bad.push('BabModel.feats(وهب) → ' + f);
+        const m = BabModel.model(); o.bab = { acc: m.heldOut.acc, top2: m.heldOut.top2, n: m.trainedOn, hasClass: m.features.includes('gutt23') && m.features.some(k => k.startsWith('c23:')), triple: m.features.some(k => k.startsWith('cls:')), best: ['وقي', 'طوي', 'قرأ'].map(x => BabModel.predict(x).best).join(' ') }; }
+      // 4 · a typed sentence
+      const F = t => E(t, 'full');
+      for (const [t, w] of [['وهو الاسم نحو زيد', 'وَهُوَ الِاسْمُ نَحْوُ زَيْدٍ'], ['ذلك الكتاب وهذا من الرجل', 'ذٰلِكَ الْكِتَابُ وَهٰذَا مِنَ الرَّجُلِ'], ['غير زيد وجمع المذكر', 'غَيْرُ زَيْدٍ وَجَمْعُ الْمُذَكَّرِ'], ['من قام فله درهم', null], ['سار الرجل نحو المدينة', null]]) { const g = F(t); if (w && g !== N(w)) bad.push('typed «' + t + '» → ' + g); }
+      const W = (t, i) => N(DabtEngine.vowel(t, 'full').words[i].out);
+      for (const [t, i, w] of [['وقد يحذف الفعل', 0, 'وَقَدْ'], ['علمت أن زيدا قائم', 1, 'أَنَّ'], ['أريد أن يقوم زيد', 1, 'أَنْ'], ['أريد أن يقوم زيد', 2, 'يَقُومَ'], ['فإن لم يكن', 0, 'فَإِنْ'], ['لأنه اسم', 0, 'لِأَنَّهُ'], ['وإنك كريم', 0, 'وَإِنَّكَ'], ['من قام فله درهم', 0, 'مَنْ'], ['سار الرجل نحو المدينة', 2, 'نَحْوَ'], ['وكان الرجل كريما', 0, 'وَكَانَ'], ['كما قال', 0, 'كَمَا'], ['فلما جاء', 0, 'فَلَمَّا'], ['هو اسم', 1, 'اسْمٌ'], ['يا ولد ادخل', 2, 'اُدْخُلْ'], ['وما بعدها مرفوع', 1, null]]) { const g = W(t, i); if (w && g !== N(w)) bad.push('typed «' + t + '»[' + i + '] → ' + g); }
+      { const rows = SentenceAnalyzer.analyze('غير زيد'); if (!(rows[0].kind === 'noun' && rows[0].__arb368 && (rows[0].notes || []).some(n => n.ml && /arbiter/.test(n.en) && /hakem/.test(n.tr)))) bad.push('the arbiter\'s row and its note: ' + JSON.stringify([rows[0].kind, !!rows[0].__arb368])); }
+      { const rows = SentenceAnalyzer.analyze('قَدْ عَلِمَ زَيْدٌ'); if (rows.some(x => x.__arb368)) bad.push('the arbiter touched a vowelled word'); }
+      // the closed table is the shelf's own majority, entry by entry
+      { const T = Closed368.T, cnt = {}; STORIES.forEach(st => st.chapters.forEach(ch => ch.sentences.forEach(sn => sn.tokens.forEach(t => { const w = N(t.s.full).replace(/[«»،.:!؟؛*"]/g, ''); const b = w.replace(/[ً-ْٰ]/g, ''); if (!T[b]) return; const c = cnt[b] || (cnt[b] = { n: 0, top: 0 }); c.n++; if (Closed368.loose(w) === Closed368.loose(T[b].split('|')[0])) c.top++; }))));
+        const keys = Object.keys(T).filter(b => b[0] !== '~'); o.closed = { forms: keys.length, bad: keys.filter(b => !cnt[b] || cnt[b].n < 4 || cnt[b].top / cnt[b].n < 0.8).concat(Object.keys(T).filter(b => b[0] === '~' && !T[T[b]])).slice(0, 8) }; }
+      // the arbiter on the Kāfiya's first 120 sentences (resubstitution; the held-out figure is tools/ml/train_arb.py's)
+      { const st = STORIES.find(x => x.id === 'al-kafiya'); let n = 0, eng = 0, mod = 0, k = 0; const wasH = DabtEngine._noHints365; DabtEngine._noHints365 = true; Arb368._tap = [];
+        try { st.chapters.forEach(ch => ch.sentences.forEach(sn => { if (k++ >= 120) return; Arb368._tap.length = 0; try { DabtEngine.vowel(sn.tokens.map(t => t.s.full).join(' '), 'full'); } catch (e) { return; }
+          const T = Arb368._tap.find(x => x.n === sn.tokens.length); if (!T) return;
+          T.C.forEach(c => { const pos = sn.tokens[c.i].pos || ''; if (!/^(noun|verb|propn|adj)$/.test(pos)) return; const y = pos === 'verb' ? 'V' : 'N', p = Arb368.p(c.f), pr = p >= Arb368.TH ? 'N' : p <= 1 - Arb368.TH ? 'V' : c.e; n++; if (c.e === y) eng++; if (pr === y) mod++; }); })); }
+        finally { DabtEngine._noHints365 = wasH; Arb368._tap = null; }
+        o.arb = { n, eng, mod, weights: Object.keys(Arb368.W).length }; }
+      // learner mode, pinned on three slices (hit, n)
+      const g = (m, id, lim) => { const x = DabtEngine.corpusUnassisted(m, [id], lim); return [x.hit, x.n]; };
+      o.learner = { jumalF: g('full', 'jumal-al-tadrib', 0), jumalE: g('endings', 'jumal-al-tadrib', 0), kafF: g('full', 'al-kafiya', 60), kafE: g('endings', 'al-kafiya', 60), talF: g('full', 'talkhis-al-miftah', 60), talE: g('endings', 'talkhis-al-miftah', 60) };
+      // 5 · the held-out score rides with the model
+      { const t0 = performance.now(); const cv = IrabModel._cv; const ms = performance.now() - t0; const M = IRAB_MODEL.cv || {}; const sh = IrabModel.shippedCv368(); o.cv = { ms: Math.round(ms), shipped: !!(sh && sh.shipped && sh.top1 === M.top1) /* an earlier check may have walked the folds afresh (it nulls _cv): the shipped score is asked for itself */, same: !!cv && cv.top1 === M.top1 && cv.top2 === M.top2 && cv.n === M.n && cv.folds === M.folds, top1: cv && cv.top1, top2: cv && cv.top2, folds: cv && cv.folds }; }
+      // 6 · the figure shortlist is gated
+      { const fig = t => { const rows = SentenceAnalyzer.analyze(t); const p = FigurePredictor.predict(rows); return [FigurePredictor.shown368(p).map(x => x.kind).join(','), FigurePredictor.badge(rows).length > 0]; };
+        o.fig = { tibaq: fig('يُحْيِي وَيُمِيتُ'), plain: fig('جَاءَ زَيْدٌ إِلَى الْمَدْرَسَةِ'), base: (FigurePredictor.model().heldOut || {}).majorityTop3, top3: FigurePredictor.model().heldOut.top3, gateEn: L.en.figureGuessGate368, gateTr: L.tr.figureGuessGate368 }; }
+      o.bad = bad; return o; });
+    const J = JSON.stringify;
+    const REFIT = ' — a shipped model does not match the corpus: run the refit chain  ' + r.guard.refit;
+    if (!r.guard.irab.ok) throw new Error('IrabModel ' + J(r.guard.irab) + REFIT);
+    const babSig = JSON.parse(cp.execSync('python3 tools/ml/train_bab.py --sig', { cwd: pathx.join(__dirname, '..'), encoding: 'utf8' }));
+    if (!r.guard.bab.has || r.guard.bab.has.sig !== babSig.sig || r.guard.bab.has.roots !== babSig.roots) throw new Error('bāb model ' + J([r.guard.bab.has, babSig]) + REFIT);
+    const figSig = crypto.createHash('sha1').update(r.guard.fig.line, 'utf8').digest('hex').slice(0, 12);
+    if (!r.guard.fig.has || r.guard.fig.has.sig !== figSig || r.guard.fig.has.labelled !== r.guard.fig.labelled) throw new Error('figure model ' + J([r.guard.fig.has, figSig, r.guard.fig.labelled]) + REFIT);
+    if (r.crash.length) throw new Error('a received letter stopped the engine: ' + J(r.crash.slice(0, 6)));
+    if (r.rasm.toks < 15 || r.rasm.back !== r.rasm.toks) throw new Error('the corpus\'s rasm tokens fold and come back letter for letter (15 at v368: ٱلصَّٰدِقِينَ، إِبْرَٰهِۧمَ، رَبُّهُۥ، نَفْسِهِۦ، وَقَالُوٓا۟، فِى، هِىَ …): ' + J(r.rasm));
+    for (const c of ['671', '6df', '6e5', '6e6', '6e7']) if (!r.rasm.letters.split(' ').includes(c)) throw new Error('the muṣḥaf letter U+0' + c.toUpperCase() + ' is no longer in the corpus\'s āyāt — the proof walks what is there: ' + r.rasm.letters);
+    if (r.bad.length) throw new Error(J(r.bad.slice(0, 8)));
+    /* bāb: 61.3 / 79.2 (one-hots) → 62.8 / 79.8 with the radicals' classes, 807 roots, the gate's shuffle (tools/ml/train_bab.py's note has the three-shuffle table) */
+    if (!r.bab.hasClass || r.bab.triple || r.bab.acc < 62.8 || r.bab.top2 < 79.8 || r.bab.best !== 'daraba daraba fataha') throw new Error('bāb model (62.8 / 79.8 at v368, 807 roots; وَقَى طَوَى → ḍaraba, قَرَأَ → fataḥa): ' + J(r.bab));
+    if (r.closed.forms < 240 || r.closed.bad.length) throw new Error('Closed368.T is the shelf\'s majority spelling, entry by entry (247 forms at v368; python3 tools/ml/gen_closed_spell.py --write): ' + J(r.closed));
+    /* the arbiter on the Kāfiya's first 120 sentences: the analyzer alone 92 of 195, overruled where the model is sure 175 (measured 2026-12-02); held out by story over the shelf 54.15 → 88.96 % */
+    if (r.arb.weights < 60 || r.arb.n < 180 || r.arb.mod < 170 || r.arb.mod < r.arb.eng + 60) throw new Error('the noun-or-verb arbiter (Kāfiya, first 120 sentences: 92 → 175 of 195 at v368): ' + J(r.arb));
+    /* learner mode (no author hints), measured 2026-12-02 — before this wave: jumal 204 / 216 full, 210 / 213 endings; the Kāfiya's first 60 sentences and the Talkhīṣ's are new pins */
+    const L = r.learner, FLOOR = { jumalF: 208, jumalE: 210, kafF: 518, kafE: 627, talF: 385, talE: 469 };
+    const low = Object.entries(FLOOR).filter(([k, v]) => L[k][0] < v); if (low.length) throw new Error('learner-mode words right fell below the v368 measurement: ' + J(low.map(([k, v]) => [k, L[k], v])));
+    if (!r.cv.shipped || !r.cv.same || r.cv.ms > 50 || r.cv.folds < 117) throw new Error('the held-out score rides with the model (read, not refitted: 0 ms against 14.7 s for 117 folds; node tools/gen_irab_model.js writes it, --check re-validates): ' + J(r.cv));
+    if (r.fig.tibaq[0] !== 'tibaq' || !r.fig.tibaq[1] || r.fig.plain[0] !== '' || r.fig.plain[1] || !(r.fig.base >= 0) || !r.fig.gateEn || !r.fig.gateTr) throw new Error('the figure shortlist is gated (a kind met in ≥ 5 framed sentences and given ≥ 0.5; nothing otherwise) and says so in both languages: ' + J(r.fig));
+    /* 7 · THE TYPED SENTENCE THAT IS IN NO STORY (the owner, 2026-12-03). content/eval/typed_sentences.jsonl: the grammar books' own examples, verbatim, with the
+       vowels the book prints — through the Zabt, Jumla and Sarf labs' own entry paths (tools/eval_typed_ml.js, which tools/eval_typed.js calls). Measured 2026-12-03 on the «ml» lines (572 sentences,
+       65 verb cells), v366 head → now: full-vowel words 1,652 → 1,903 of 3,132 (52.75 → 60.76 %); endings typed bare 1,550 → 1,682 of 2,279; endings typed with the
+       book's vowels 1,521 → 1,566; the root finder's form 11 → 55 of 65 (root 63 → 65); empty answers 2 → 0; 25 kinds of input a story never holds × 4 paths: 0 undefined.
+       The floors sit just under the measurement; lines another hand appends are run for crashes and emptiness, not counted in the floors. */
+    cp.execSync('python3 tools/build_typed_eval.py --verify', { cwd: pathx.join(__dirname, '..'), encoding: 'utf8' });
+    const EV = require('./eval_typed_ml.js'); const rows = EV.loadSet();   /* the records that carry expect.vowelled / expect.verb (agent «nahw»'s role half is run by tools/eval_typed.js) */
+    const all = await EV.evalTyped(page, rows); const A = all.summary;
+    if (A.crashes || A.empties || A.odd.bad.length) throw new Error('a typed sentence without a defined answer: ' + J({ crashes: A.crashes, empties: A.empties, odd: A.odd.bad.slice(0, 4), rows: all.rows.filter(o => o.crash.length || o.empty.length).slice(0, 4).map(o => [o.id, o.crash, o.empty]) }));
+    const mine = new Set(rows.filter(x => x.by === 'ml').map(x => x.id)); const M = { n: 0, words: 0, full: 0, end: 0, pend: 0, verbs: 0, rv: 0, fv: 0, rb: 0, fb: 0 };
+    for (const o of all.rows) { if (!mine.has(o.id)) continue; if (o.kind === 'verb') { M.verbs++; M.rv += o.root_v === 'right'; M.fv += o.form_v === 'right'; M.rb += o.root_b === 'right'; M.fb += o.form_b === 'right'; continue; } M.n++; if (typeof o.fullOk === 'number') { M.words += o.n; M.full += o.fullOk; M.end += o.endOk; } if (typeof o.pEndOk === 'number') M.pend += o.pEndOk; }
+    if (M.n < 572 || M.verbs < 65 || M.full < 1890 || M.end < 1670 || M.pend < 1550 || M.rv < 65 || M.fv < 55 || M.rb < 63 || M.fb < 43) throw new Error('the typed-sentence set fell below its 2026-12-03 measurement (1,903 full · 1,682 endings · 1,566 partial endings of 572 sentences; verbs 65 / 55 / 63 / 43 of 65): ' + J(M));
+    if (A.msPerSentence > 180) throw new Error('a typed sentence takes ' + A.msPerSentence + ' ms over its five renders (49–60 ms measured; ceiling 3×)');
+    /* 8 · the conjugation lab draws the passive of a typed root, and its cells against the ṣarf books' printed forms (ʿIzzī, Marāḥ, Maqṣūd): 958 → 1,111 of 1,361 */
+    const tz = await page.evaluate(EV.pageTasrif, ['tasrif-al-izzi', 'marah-al-arwah', 'min-muqaddimat-al-maqsud']);
+    if (tz.threw.length || tz.n < 1361 || tz.exact + tz.mood < 1105) throw new Error('the conjugation lab against the ṣarf books\' printed verb forms (1,111 of 1,361 at v368; 958 before the passive was drawn): ' + J({ n: tz.n, found: tz.exact + tz.mood, threw: tz.threw.slice(0, 3) }));
+    const pas = await page.evaluate(() => { const d = (root, form, bab) => { conjState.lab = 'sarf'; openConjugator(); conjState.root = root; conjState.form = form; conjState.bab = bab || 1; conjState.known = null; renderConjOut(); const tb = [...document.querySelectorAll('#conjOut table')]; const c = t => t ? [...t.querySelectorAll('td')].map(x => x.textContent.trim()).filter(x => /[\u064b-\u0652]/.test(x)) : []; return [c(tb[3])[0] || '', c(tb[3])[3] || '', c(tb[4])[0] || '']; };
+      return { qala: d('قول', 'I', 1), rama: d('رمي', 'I', 2), madda: d('مدد', 'I', 1), adghama: d('دغم', 'IV'), istakhraja: d('خرج', 'X'), awwada: d('عوض', 'II') }; });
+    const N2 = x => String(x).normalize('NFC');
+    for (const [k, w] of Object.entries({ qala: ['قِيلَ', 'قِيلَتْ', 'يُقَالُ'], rama: ['رُمِيَ', 'رُمِيَتْ', 'يُرْمَى'], madda: ['مُدَّ', 'مُدَّتْ', 'يُمَدُّ'], adghama: ['أُدْغِمَ', 'أُدْغِمَتْ', 'يُدْغَمُ'], istakhraja: ['اُسْتُخْرِجَ', 'اُسْتُخْرِجَتْ', 'يُسْتَخْرَجُ'], awwada: ['', '', ''] })) if (pas[k].map(N2).join(' ') !== w.map(N2).join(' ')) throw new Error('the passive of a typed root (' + k + '): ' + J(pas[k]) + ' wanted ' + J(w) + ' — an augmented form of a weak root is not drawn rather than guessed');
+  });
   await check('v366 — design: visuals carry meaning — the level ladder shows each shelf card\'s and the open story\'s level (L1 and L5); the sentence\'s skeleton matches the AUTHORED roles of named sentences (فَقَامَ الْأَسَدُ: fiʿl + fāʿil, أَنْتَ صَغِيرٌ: mubtadaʾ + khabar, a hidden doer as its verb\'s line vowels it) and is absent when a role is missing (كَانَ …, a doer\'s line removed); the story\'s ring, the day\'s lesson path and the Alfiyya / Iẓhār maps equal the stored progress (and the ring follows a new read); every icon-only button on the checked screens has a label in en and tr; nothing on them is wider than a 360 px phone', async () => {
     const J = JSON.stringify, bad = [];
     for (const lang of ['tr', 'en']) {

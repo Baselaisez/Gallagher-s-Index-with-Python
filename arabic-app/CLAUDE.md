@@ -18807,3 +18807,88 @@ demand is one 50–100-ms task (WIN362 draws whole chapters). Nothing was measur
 - **Engines' next round, from these chapters**: «وَهُوَ مَا + verb» is a relative (khabar); a quoted «مَا» as mubtadaʾ; the fronted object of an āya
   («إِبْرَٰهِۧمَ رَبُّهُۥ»); jazm by dropping the weak letter («لَمْ تُلْغَ»); and the two extractor slips above (Hadhf audit, v325).
 - Whole suite on this tree: 674 pass, the six pins above failing; after the pins, those six pass alone (the reader unchanged between the two).
+
+## v368-ML — the models and the vowelling engine; the typed sentence that is in no story (tag `ml368`)
+
+The owner: «I want real automations and ML's. Even a sentence that a user puts has to be analysed, iʿrābbed correctly»; 2026-12-03: «check their
+codes for non-story sentences which will be given by users». Code: in-place edits marked `(v368-ML)` and ONE block «v368-ML BEGIN/END» before v366-D
+(Rasm368, Closed368, Arb368, fix368, ModelGuard368, the shipped held-out score, the root finder's form). No story, authored line or glossary touched.
+
+| measured (commands below) | v366 head | now |
+|---|---|---|
+| learner mode, whole shelf, full vowels (`DabtEngine.gradeUnassisted`, 117 texts) | 62,904 / 88,249 = 71.28 % | 71,967 / 90,667 = **79.38 %** |
+| … endings | 83,963 / 91,331 = 91.93 % | 84,787 / 91,535 = 92.63 % |
+| … Talkhīṣ · Kāfiya · Shudhūr (full) | 71.0 · 71.1 · 62.0 | 77.5 · 82.4 · 74.0 |
+| … Level 1–2 stories (full · endings) · jumal-al-tadrib | 78.38 · 96.01 · 94.4 / 98.6 | 85.46 · 96.00 · 96.3 / 98.6 |
+| assisted endings contradictions (v345-D) | 352 | 350 |
+| typed-sentence set, 572 sentences in NO story (full-vowel words) | 1,652 / 3,132 = 52.75 % | 1,903 = **60.76 %** |
+| … endings typed bare · typed with the book's vowels | 1,550 / 2,279 · 1,521 / 2,276 | 1,682 · 1,566 / 2,279 |
+| … empty answers · crashes · odd inputs undefined (25 × 4 paths) | 2 · 0 · 0 | 0 · 0 · 0 |
+| root finder on 65 cells of the transfer drill: root · form (vowelled) | 63 · 11 | 65 · 55 |
+| conjugation lab against the ṣarf books' 1,361 printed verb forms | 958 (70.4 %) | 1,111 (81.6 %) |
+| IrabModel leave-one-story-out (78,368 seats, 117 folds) | 65.559 / 80.685 | 65.682 / 80.727 |
+| IsmTagger · SarfTagger unseen roots | 91.720 / 98.859 · 74.418 / 90.629 | unchanged (not touched) |
+| bāb model, 807 roots, 5-fold (three-shuffle mean) | 61.3 / 79.2 (60.76 / 79.60) | 62.8 / 79.8 (61.92 / 80.34) |
+| figure model top-3 · F1 (103 sentences, 32 kinds) | 22.3 · 10.0 | same — and gated (baseline 20.4) |
+| noun-or-verb arbiter, 9,281 bare words, leave-one-story-out | 54.15 % (the analyzer) | 88.96 % (model alone 90.20) |
+| «أن» / «إن» pre-vowelled from bare letters (1,986 tokens) | 30.0 % | 93.1 % |
+| cross-validation in the reader | 14.7 s (117 fits) | 0 ms (shipped; the gate re-validates) |
+
+- **Guards.** `tools/release.py` runs `gen_irab_model.js --check` BEFORE the smoke suite; the three model gates print the refit chain; the bāb and
+  figure models carry `"corpus"` (`--sig` prints the corpus's without training) and `ModelGuard368.status()` reports all three; the check «v368-ML»
+  fails by name on a stale model. New gate `tools/ml/gen_closed_spell.py --check`.
+- **The muṣḥaf's rasm.** `bare()` dropped «ٱ», so «ٱلدُّنْيَا» was «لدنيا» and `DabtEngine.diptote`'s jarr-letter peel never ended (stack overflow).
+  `stripAr` folds ٱ → ا and drops U+06D6–06ED; the peel recurses only when a letter was peeled; Rasm368 folds a pasted āya for the engines (dagger
+  alif outside the school's closed list, وٰ, ءَا at the head, ۧ / ۥ / ۦ as letters inside a word, the closing آ, the undotted closing yāʾ after a
+  kasra) and restores the written letters in the answer. 15 corpus tokens fold and come back exactly; 2,759 sentences respelt the muṣḥaf's way: 0
+  failures. **For the owner:** Shudhūr 16 still prints «الدُّنْيَا» with a plain alif (the author's workaround) — the story is untouched.
+- **The two held-back items, settled.** (a) `prev-bare` no longer fires after a verb. Three seeds of the UNCHANGED features span 65.537–65.635 /
+  80.641–80.750; under the guard 889 held-out seats flipped, 753 of them on rows the guard never touched (+411 / −342), 136 on changed rows
+  (+70 / −66): the 0.07 that held it back was the shuffle. Guard on: 65.682 / 80.727 at the shipped seed, three-seed mean 65.589 / 80.684 against
+  65.587 / 80.698. (b) The bāb class features were never the loss; the tempered class WEIGHTS were (rare bābs guessed twice as often: 24 roots
+  lost, 21 won at seed 7; −1.3 over three shuffles). Shipped: the owner's features without the weights and without the sparse triple (bytes:
+  3.2 → 4.9 KB gzip instead of 9.9). One shuffle's standard error on 807 roots is ≈ 1.7 points — «not lower» is the claim, not «better».
+- **A typed sentence (full mode).** By cluster, measured on the hard texts first: the closed class spelled as the shelf spells it (Closed368: 247
+  forms + 47 hamza-less keys from `gen_closed_spell.py`; وَهُوَ، ذٰلِكَ، وَقَدْ، كَمَا، لِأَنَّهُ; 4,933 of the 25,343 misses were these); «أن / إن» keep the typed
+  hamza (`DabtEngine.an368`); «مَنْ» before a verb; Arb368 for a bare word with both a verb's and a noun's reading on the shelf (غير، جمع، علم:
+  logistic, 75 weights in code, `tools/ml/arb_feats.js` + `train_arb.py`; overrules the analyzer at p ≥ 0.7: righted 3,495, wronged 265 held
+  out; its counts are the pre-warmed lexeme counts summed by lemma — no corpus walk of its own; says so in a note, en / tr); «نَحْوُ» the khabar of a dropped mubtadaʾ (914 of 981 on the shelf; a ẓarf only after a verb of motion); the alif
+  of waṣl bare (9,711 : 95), the imperative's kept; «بعدها / قبله» the ẓarf; «ثَمَّ» the far demonstrative; keyboard habits read by what the shelf
+  knows (Rasm368.typedText: «فى / الذى» → ي, «اكل / الى / رايت» → the hamza; a lone «و»).
+- **Sarf.** The root finder names the FORM of a verb it reads by its scale (and اِفْتَعَلَ of a known root before اِنْفَعَلَ of an unknown one); the
+  conjugation lab draws the PASSIVE of a typed root (`conjMajhul368`: form I by class through MaqsudEngine.majhul, augmented forms of a sound
+  root through the fourteen endings; an augmented form of a weak root is not drawn rather than guessed).
+- **The models.** The IrabModel's leave-one-story-out score is computed by `gen_irab_model.js` and shipped in the model (`"cv"`); `IrabModel._cv`
+  reads it for the corpus the model names; a `_cv = null` still forces a fresh validation (the stepped-plan check compares the two: equal). The
+  figure model cannot carry 32 kinds on 103 sentences (top-3 22.3 % against 20.4 % for the three commonest kinds named blindly — two sentences;
+  recall 6.1 %): the badge shows a kind only if met in ≥ 5 framed sentences and given ≥ 0.5, and says so (`figureGuessGate368`, en / tr).
+- **The eval set (shared with «nahw», who made the two files).** `content/eval/typed_sentences.jsonl`: «nahw»'s 608 role lines stand first,
+  byte for byte; after them 637 lines by «ml» in the same record shape (`expect.vowelled` — 383 examples, 166 āyāt, 23 verse — and `expect.verb`
+  — 65 cells of the transfer drill), each verbatim in its source file and in no story (`python3 tools/build_typed_eval.py [--verify]`; it keeps
+  every other hand's line). `tools/eval_typed.js` is «nahw»'s, unchanged but for one block before the browser closes that runs
+  `tools/eval_typed_ml.js` (the Zabt / Sarf labs' entry paths; `--tasrif`) on the records that carry those fields, and the exit code. Read the
+  role percentages with `--by nahw` (an unfiltered run walks the «ml» lines through the Jumla lab too and counts them in n). The floors in
+  the check count the «ml» lines. «nahw» measured that 152 of the 184 role misses on bare input are vowelling misses: every point here
+  reaches the iʿrāb the user sees once its Typed368.pre is merged.
+- **Speed.** Interleaved A/B, base (v366 head) against this tree in one browser, medians of 5 rounds, run twice (`speed_ab.js`): reading 200
+  authored sentences (analyze + endings) 1,669 → 1,696 ms and 1,689 → 1,685 ms (+1.6 % / −0.2 %); vowelling the same 200 typed bare 1,464 →
+  1,481 and 1,401 → 1,434 ms (+1.2 % / +2.4 %); the cold first typed sentence of 12 words 1,147–1,275 → 1,167–1,238 ms (equal). The first cut of
+  the arbiter cost 320 ms cold (lemFreq335's first walk of every token): it now reads the lexeme counts the idle warm-up already builds.
+  Core slice d1 509,306 → 511,253 B gzip (+1,947 B: the bāb model's classes, the models' corpus keys and the shipped score); app.js 1,863,405
+  → 1,882,584 B gzip (the block, two generated tables, the lab's passive). The 117 folds no longer run in any reader (14.7 s → a read). The typed
+  set: 49–60 ms per sentence over its five renders (base 62.9). A post-pass returns at once without its trigger (one regex per input for the
+  rasm, one for the keyboard habits; the closed table is a hash lookup per word). No real phone was measured; 4× CPU was not measured here.
+- **Check** «v368-ML — …» (guards, rasm, the two items, typed sentences, closed table against the shelf, arbiter, learner-mode floors, shipped
+  score, figure gate, the typed set's floors, the lab's passive). Pins tightened: v345-D contra 352 → 350 (shudhur 16:s2:14 «إِبْرَٰهِۧمَ», :15
+  «رَبُّهُۥ»); the cross-validation ceiling 14 s → 1.5 s.
+- **Commands.** scratch `…/scratchpad/v368/ml/`: `node run.js <reader> m_dabt.js out.json; python3 sum.py out.json` (whole shelf, 5 min);
+  `m_sub.js` + `rep2.py` (working set); `m_models.js`; `x_prevbare.js`; `x_bab.py`; `speed_ab.js <base> <new>`; PROGRESS.md has each step.
+- **Left, and why.** The 350 assisted contradictions were not cut by cluster (2 recovered through the rasm): the wave went to the typed
+  sentence, where the gap was forty times larger. Still missed on typed text, largest first: case endings (≈ 6 points on the hard texts),
+  passives read active (يُرْفَعُ → يَرْفَعُ: needs a learned voice model), nouns the shelf does not hold (the stem stays bare), duals read as sound
+  plurals (أَمْرَيْنِ → أَمْرِينَ), «دِرْهَمٌ» split as دَرّ + هُمْ, Ottoman «جَائَنِى». The lab's passive does not cover augmented weak roots; the emphatic
+  nūn's cells (92 of the books' forms) are not drawn for a triliteral. The dagger convention is the shelf's majority (هٰذَا): 38 tokens that print
+  «هَذَا» now count as misses. Amr keeps its waṣl vowel (jumal-al-tadrib writes it; the shelf's majority, 303 : 58, does not).
+- **Not verified.** The whole smoke suite (only the subsets named in the report); a real phone; the split build's door; whether the reviewers
+  agree with «نَحْوُ» as the default; the «wrong word» rows of `shudhur-engine-corrections-alf365.jsonl` beyond the eight probed (فِى، هِىَ، ٱبْتَلَىٰٓ،
+  إِنَّآ، فَأَوْجَسَ، أَوَّلُ، أَشَدُّ، قُومِي read right now; «أَلْ» still a noun, «وَأُلَاءِ» without a lemma).

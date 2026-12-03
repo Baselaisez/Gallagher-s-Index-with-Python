@@ -9,25 +9,40 @@ Learning lab shows. The model is EVIDENCE for the Sarf lab when the corpus is si
   python3 tools/ml/train_bab.py            → content/models/bab_model.json  (weights + held-out report)
   python3 tools/ml/train_bab.py --check    → refit and compare with the shipped file; exit 1 on drift (the release gate)
 
-  python3 tools/ml/train_bab.py --classes  → MEASURE the v365 class features (prints, writes nothing with --check)
+  python3 tools/ml/train_bab.py --sig      → the corpus signature only (no training): what the shipped model's "corpus" must equal
+
+  python3 tools/ml/train_bab.py --triple   → MEASURE the class triple (cls:GSW) on top; --cw → the tempered class weights (0.45) and L2 0.008
+                                              (both print, and write nothing)
 
 (v365-F fix365) the owner's list asked for the radicals' CLASSES beside the one-hots — a guttural in second/third place (gutt23),
 waw / ya first, hamza second, guttural first, the mithal-wawi with a guttural (وَهَبَ يَهَبُ against وَعَدَ يَعِدُ), the two lafīf
 shapes, labial / sonorant / emphatic second and third radicals, the geminate with a guttural first, the class triple and pair
-(cls:GSW, c23:SW) — with L2 0.008 and class weights tempered by an exponent of 0.45. MEASURED on the same 796 roots and the same
-5 folds (seed 7): the shipped features 61.3% / top-2 80.5%; the list's set 59.3 / 79.6; the features alone 60.1 / 80.7; with
-L2 0.008 60.6 / 81.0; the class weights alone 61.2 / 80.0. Every variant is below the shipped features on the first guess, so they
-do NOT ship: they stay behind --classes for the next measurement, and BabModel.feats() in reader.html keeps mirroring the
-default feats() exactly.
+(cls:GSW, c23:SW) — with L2 0.008 and class weights tempered by an exponent of 0.45. As specified it measured 59.3 / 79.6 against
+61.3 / 80.5 on 796 roots (one shuffle) and was held back.
+
+(v368-ML) WHY, and what ships. Measured again on 807 roots under THREE shuffles of the 5 folds (seeds 7, 11, 23; scratch x_bab.py),
+first guess / top-2, mean of the three:
+    the one-hots alone (shipped until now)                 60.76 / 79.60   (61.34, 60.10, 60.84 — the shuffle alone moves it 1.2 points)
+    the list as specified (features + L2 0.008 + weights)  60.14 / 79.22
+    the same without the class weights                     61.46 / 80.17
+    the features without the triple, L2 0.003 (SHIPS)      61.92 / 80.34   (62.83, 61.21, 61.71)
+    … the same with L2 0.008 and the class weights         60.88 / 79.72
+The class FEATURES were never the loss; the tempered class WEIGHTS are: they double the guesses of the rare bābs (samiʿa 27 → 56
+guesses, ḥasiba 0 → 5, karuma 0 → 3 at seed 7) and pay for them in the two large ones — وَجَدَ and وَأَدَ go to ḥasiba, عَبَسَ / حَرَمَ / غَمَسَ
+to samiʿa (24 roots lost, 21 won; over three shuffles −1.3 points). So the owner's features ship, the weights do not. The class
+TRIPLE is left out for its bytes, not its score (343 sparse cells for 807 roots: the model file's gzip 3.2 → 9.9 KB inside the
+core slice, against 4.9 KB without it; with it and L2 0.008: 61.46 / 80.17). One shuffle's standard error on 807 roots is about
+1.7 points: every figure above is inside it — «not lower» is what is claimed, not «better».
+BabModel.feats() in reader.html mirrors feats() below exactly.
 """
-import json, math, pathlib, random, re, sys
+import hashlib, json, math, pathlib, random, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 DIA = re.compile("[ً-ْٰ]")
 LETTERS = list("ءابتثجحخدذرزسشصضطظعغفقكلمنهويى")
 GUTT = set("ءهعحغخ")
 LAB = set("بمفو"); SON = set("لرنم"); EMPH = set("صضطظ")
-CLASSES = "--classes" in sys.argv
-L2 = 0.008 if CLASSES else 0.003; CW_EXP = 0.45 if CLASSES else 0.0
+TRIPLE = "--triple" in sys.argv; CW = "--cw" in sys.argv   # measurement switches (v368-ML): the class triple; the class weights + L2 0.008
+L2 = 0.008 if CW else 0.003; CW_EXP = 0.45 if CW else 0.0
 
 def cls(c):
     if c == "ء": return "A"
@@ -41,6 +56,13 @@ BABS = ["nasara", "daraba", "fataha", "samia", "karuma", "hasiba"]
 WAZN_BAB = {"فَعَلَ يَفْعُلُ": "nasara", "فَعَلَ يَفْعِلُ": "daraba", "فَعَلَ يَفْعَلُ": "fataha", "فَعِلَ يَفْعَلُ": "samia", "فَعُلَ يَفْعُلُ": "karuma", "فَعِلَ يَفْعِلُ": "hasiba"}
 
 def bare(s): return DIA.sub("", s or "").replace("ـ", "")
+
+# (v368-ML) the refit chain a stale model is answered with, and the corpus the model was fitted on in a line: the roots and their
+# bābs, hashed. `--sig` prints the corpus's signature without training (under a second) — the smoke suite compares it with the
+# signature the shipped model carries, so a model left behind by a content wave fails by name instead of by seven speed checks.
+REFIT = "python3 tools/build_prototype.py && node tools/gen_irab_model.js && python3 tools/build_prototype.py && node tools/gen_drills.js && python3 -m qissa_core.ml_engine && python3 tools/ml/train_bab.py && node tools/ml/figure_feats.js > content/models/figure_feats.json && python3 tools/ml/train_figures.py && python3 tools/build_prototype.py"
+def corpus_sig(data):
+    return hashlib.sha1("|".join(sorted("".join(r[0]) + ":" + r[1] for r in data)).encode("utf-8")).hexdigest()[:12]
 
 def load():
     rows = []
@@ -82,8 +104,7 @@ def feats(root):
     if r2 == "ي": f["y2"] = 1.0
     if r3 == "و": f["w3"] = 1.0
     if r3 == "ي": f["y3"] = 1.0
-    if not CLASSES: return f
-    # (v365-F fix365) measured, not shipped — see the module note
+    # (v368-ML) the radicals' classes — the owner's list (v365-F), shipped without the triple and without class weights: see the module note
     if r2 in GUTT or r3 in GUTT: f["gutt23"] = 1.0
     if r1 == "و": f["w1"] = 1.0
     if r1 == "ي": f["y1"] = 1.0
@@ -99,7 +120,7 @@ def feats(root):
     if r2 in EMPH: f["emph2"] = 1.0
     if r3 in EMPH: f["emph3"] = 1.0
     if r2 == r3 and r1 in GUTT: f["gem_gutt1"] = 1.0
-    f["cls:" + cls(r1) + cls(r2) + cls(r3)] = 1.0
+    if TRIPLE: f["cls:" + cls(r1) + cls(r2) + cls(r3)] = 1.0
     f["c23:" + cls(r2) + cls(r3)] = 1.0
     return f
 
@@ -131,6 +152,9 @@ def predict(W, root):
 
 def main():
     data = load()
+    if "--sig" in sys.argv:
+        print(json.dumps({"roots": len(data), "sig": corpus_sig(data)})); return
+    sig = {"roots": len(data), "sig": corpus_sig(data)}
     random.seed(7); random.shuffle(data)
     pairs = [(r[0], r[1]) for r in data]
     K = 5; folds = [pairs[i::K] for i in range(K)]
@@ -147,16 +171,16 @@ def main():
     majority = max(counts.values()) / len(pairs)
     W = train(pairs)
     model = {"babs": BABS, "features": sorted({k for b in BABS for k in W[b]}), "weights": {b: {k: round(v, 4) for k, v in W[b].items() if abs(v) > 1e-4} for b in BABS},
-             "trainedOn": len(pairs), "counts": counts, "heldOut": {"folds": K, "n": n, "acc": round(100 * hit / n, 1), "top2": round(100 * top2 / n, 1), "majority": round(100 * majority, 1), "confusion": conf},
-             "note": ("multinomial logistic regression over radical one-hots and radical classes; tempered class weights; 5-fold held-out; evidence, not a rule" if CLASSES else "multinomial logistic regression over radical one-hots; 5-fold held-out; evidence, not a rule")}
+             "trainedOn": len(pairs), "corpus": sig, "counts": counts, "heldOut": {"folds": K, "n": n, "acc": round(100 * hit / n, 1), "top2": round(100 * top2 / n, 1), "majority": round(100 * majority, 1), "confusion": conf},
+             "note": "multinomial logistic regression over radical one-hots and radical classes (no class weights); 5-fold held-out; evidence, not a rule"}
     text = json.dumps(model, ensure_ascii=False, indent=1)
     out = ROOT / "content/models/bab_model.json"
-    if CLASSES:
-        print("--classes: measured only, nothing written"); return
+    if TRIPLE or CW:
+        print(f"measured only, nothing written: {len(pairs)} roots, held-out {model['heldOut']['acc']}% (top-2 {model['heldOut']['top2']}%)" + (" · class triple" if TRIPLE else "") + (" · class weights 0.45, L2 0.008" if CW else "")); return
     if "--check" in sys.argv:
         was = out.read_text(encoding="utf-8") if out.exists() else ""
         if was != text:
-            print(f"DRIFT: the shipped bab model no longer matches a fresh fit (fresh: {len(pairs)} roots, held-out {model['heldOut']['acc']}%). Run `python3 tools/ml/train_bab.py` and rebuild.")
+            print(f"DRIFT: the shipped bab model no longer matches a fresh fit (fresh: {len(pairs)} roots, held-out {model['heldOut']['acc']}%). The corpus or the trainer changed — run the refit chain:\n  {REFIT}")
             sys.exit(1)
         print(f"bab model unchanged — {len(pairs)} roots, held-out {model['heldOut']['acc']}% (top-2 {model['heldOut']['top2']}%)")
         return
