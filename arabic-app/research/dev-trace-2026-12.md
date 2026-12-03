@@ -1,0 +1,96 @@
+# Development trace — December 2026
+
+A dated log of what is running, what landed, what failed and what is waiting. Newest entry last. Times are UTC.
+Earlier entries: `dev-trace-2026-11.md`. Entries are never rewritten; a correction is a new entry.
+
+## 2026-12-03 07:25 UTC — the trace resumed; 2026-12-01 … 12-03 written back from the records
+
+**Why this entry is late.** The scheduled trace was switched off on 2026-11-27 15:58 when that round closed and was not
+switched on again when work resumed on 2026-11-30. Rounds v365–v367 got one entry after the fact (2026-12-01 02:31) and round
+v368 got none until now. The owner, 2026-12-03: «Do not sabotage the trace. It is important.» The scheduled trace is on again
+from this entry (every two hours, this file); only the owner stops it. What follows is rebuilt from commit times, the agents'
+PROGRESS files and the session record, not written at the time.
+
+**2026-12-01 02:31** — `2fc21d3` pushed (Shudhūr chapters 12–19, models refit, six pins re-measured). CI green on it:
+quality-gates twice and the APK build. The owner's API credit was spent (about $200 of $208.46); work stopped.
+
+**2026-12-02 ≈17:50** — the owner: «Keep on use my weekly and finish what has left. Also ML and Qawaid automation code fixes
+are necessary», then «speed and optimisation is crucial», then: engines and ML for sentences that are in no story (vowelling,
+iʿrāb, taṣrīf), voice, and a phone main screen with levels down and stories across. Round **v368** started on the plan
+(briefs: scratch `V368_BRIEFS.md`), seven agents, each in its own worktree, all based on `2fc21d3`:
+
+| wave | worktree · branch | job |
+|---|---|---|
+| v368-Sh | qissa-feed1 · tmp/shudhur368 | Shudhūr's matn from chapter 20 to the end |
+| v368-N | qissa-feed2 · tmp/nahw368 | the naḥw engines and the Qawāʿid checker; roles of a typed sentence |
+| v368-ML | qissa-sarf · tmp/ml368 | models, vowelling, taṣrīf; the typed sentence; the two held-back fix-list items |
+| v368-Q | qissa-why · tmp/qatr368 | Sharḥ Qaṭr al-Nadā as a feeder and a teacher |
+| v368-V | qissa-why · tmp/voice368 (on qatr368) | «Dinle» on every Arabic line; an open voice behind the switch |
+| v368-M | qissa-audit · tmp/mughni368 | Mughnī al-Labīb as a feeder; al-Janā's untested meanings |
+| v368-D | qissa-speed · tmp/design368 | the phone's main screen |
+
+**2026-12-02 ≈19:00 → 12-03 ≈03:30** — the plan's weekly limit was reached. N, ML and Sh stopped with HTTP 429 in mid-work
+(no commit between 18:55 and 03:38 on those branches); Q and M had finished before it (19:42, 19:06). The three were resumed
+from their own transcripts after the reset. Nothing was lost.
+
+**2026-12-03 04:29–04:47** — N, V, D and ML reported. None of these numbers has been confirmed by a whole-suite run yet:
+- **ML** (`62c888d`): text typed without vowels, words fully right, shelf 71.28 → 79.38 % (Talkhīṣ 71.0 → 77.5, Kāfiya
+  71.1 → 82.4, level 1–2 stories 78.38 → 85.46); endings alone 91.9 → 92.6 %, Talkhīṣ endings 95.6 → 95.4 (a small loss);
+  noun-or-verb arbiter 54.15 → 88.96 % held out; «ٱ» no longer crashes the engine; both held-back fix-list items shipped
+  (IrabModel 65.559 / 80.685 → 65.682 / 80.727; bāb 61.3 / 79.2 → 62.8 / 79.8); a release now fails on stale models.
+  On 572 held-out book examples that are in no story: fully right words 52.8 → 60.8 %, verb form found 11 → 55 of 65,
+  conjugation against the ṣarf books' tables 958 → 1,111 of 1,361. **Not done:** case endings, passives read as active,
+  emphatic-nūn forms, weak-root derived passives; the figure-of-speech model stays weak and its badge is hidden unless sure.
+- **N** (`e859204`): Qawāʿid checker's false alarms 467 → 42 with all 38 seeded errors still caught; RuleMiner shows 93 of
+  286 rules; Murib agree 38,633 → 39,150, contradict 7,875 → 7,862; a typed bare sentence's roles right-or-offered
+  52.3 → 69.7 % of 608 book examples (92.2 % when the sentence is typed with vowels). Cost: the bare sentence's whole
+  reading about 0.95 → 1.2 s at 4× (it is vowelled first) — left for the speed pass.
+- **Q** (`f565235`): Sharḥ Qaṭr al-Nadā — 90 bābs, 231 rules, 232 examples; ledger applied 86, offered 9, ⚠ 14, unprobed 122;
+  class Qatr368 (17 rules); Atölye 43 tools.
+- **M** (`477e8fe`): Mughnī — 8 bābs mapped, Bāb 1 whole (101 entries, 311 senses, 283 shawāhid), class Mughni368 (12 rules;
+  0 contradictions on 3,886 changed lines); al-Janā's unprobed senses 297 → 248. **Not done:** Bāb 1's 185 unprobed
+  meanings, bābs 3–8 (map only), 6 of 11 clause probes still fail.
+- **V** (`8248b3a`): class Say368, 3,396 new «Dinle» buttons, voice picker / speed / pause in Settings; an open voice
+  (tiny-voca v2.1, Apache-2.0, 21 MB, a man's voice) wired **off**; a sample was sent to the owner — no answer yet.
+- **D** (`c4f13ba`): a row of story cards per level on a phone (page 32,055 → 7,047 px; door usable 1,303 → 1,080 ms),
+  «Tümü» opens the old list, setting «Kütüphane görünümü», `SMOKE_LIBVIEW=list`.
+
+**2026-12-03 04:59–06:36** — the merge (one agent, worktree qissa-main, scratch `v368/merge/`): `6a2e0c8` ml, `511940c`
+nahw, `6dde465` voice + qatr, `7697318` mughni, `6e5e2f7` design, `a77f5ec` two engine interactions settled (Mughnī's
+lām + pronoun rule was hiding the richer exact line on 766 tokens; a typed waṣl alif was respelt). Refit chain run; model
+gates, inventory (0 iʿrāb / 0 translation hashes changed) and i18n green. On the merged tree: typed bare roles 433 / 608 =
+71.2 %, with vowels 381 / 412 = 92.5 %; typed words fully right 1,903 / 3,132 = 60.76 %.
+
+**2026-12-03 ≈07:20** — whole suite, run 1, on `a77f5ec`: **679 pass / 10 fail.** The ten: Badīʿ lab shortlist (badge 0,
+chips 0); wave 187 (a noun wanted a verb); wave 195 (typed «غير»); wave 201 («لَا غَيْرُ» controls); v342 auxiliary ledger
+(awamil-birgivi-ottoman example 20); v345 roles («أَمْ»); v352-A (5 applied Ibn ʿAqīl entries no longer prove); v358 (3
+Alfiyya questions not re-proved); v360 (one Sharḥ Shudhūr example); v367 speed IX over budget while the machine was busy.
+The merge agent is attributing each to its branch. **Nothing of v368 is pushed**; the dev branch on the server is `2fc21d3`.
+
+**Running now**
+- merge of the five branches — scratch `v368/merge/` — attribution of the ten failures, then run 2, then the list view.
+- v368-Sh — scratch `alf365/`, branch tmp/shudhur368 — 22 commits, chapter 41 «الْمُسْتَثْنَى» committed (`d8b75d9`),
+  chapter 42 in work.
+- cover art for the cards — scratch `v369/art/` — vector covers generated in Figma (see below).
+
+**The owner, 2026-12-03 ≈07:15** — (1) cards more compact, like DuChinese; (2) Canva / Figma for better images, speed
+not to be harmed; (3) ML and the engines trained on sentences that are in no story, «success rate … has to be %100»;
+(4) the trace. Round **v369** is opened for these:
+- v369-D — compact cards (about three across) with illustrated covers; measured against the door's speed budgets.
+- v369-T — training on a large vowelled corpus outside the stories, a locked test that is never trained on, and a
+  certainty mark so that what the app states as certain is right. Said plainly to the owner: no system reads every
+  possible Arabic sentence right; the honest targets are 0 crashes, 0 empty answers, a stated-certain answer that is
+  right, and a measured rate on the locked test that rises round by round. The real rate is written here each time.
+- v368-S — the speed pass, alone on the machine, after the merge lands.
+
+**Found on the way**
+- This environment's network rules refuse downloads from www.figma.com (403 from the proxy); the pictures are taken out
+  through the Figma connector's inline export instead. The owner's Figma plan is «starter»; each generation spends its
+  AI credits — capped at 45 generations for the set.
+- No picture shows a person or an animal (places, objects, plants, sky) — a decision made here for the madrasa audience;
+  the owner can change it.
+
+**Waiting on people**
+- the owner: the voice sample (ship the open voice or not); the Azure Speech resource if the Azure voice is still wanted;
+- the hoca: workbooks 03 and 04, and the «for the hoca» lists of the rounds since (Shudhūr 12–41, Qaṭr's and Mughnī's
+  test vowellings and glosses).
