@@ -22164,7 +22164,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     /* 8 · the conjugation lab draws the passive of a typed root, and its cells against the ṣarf books' printed forms (ʿIzzī, Marāḥ, Maqṣūd): 958 → 1,111 of 1,361 */
     const tz = await page.evaluate(EV.pageTasrif, ['tasrif-al-izzi', 'marah-al-arwah', 'min-muqaddimat-al-maqsud']);
     if (tz.threw.length || tz.n < 1361 || tz.exact + tz.mood < 1111)   /* (v368 merge) the floor is the measurement: 1,111 (was 1,105) */ throw new Error('the conjugation lab against the ṣarf books\' printed verb forms (1,111 of 1,361 at v368; 958 before the passive was drawn): ' + J({ n: tz.n, found: tz.exact + tz.mood, threw: tz.threw.slice(0, 3) }));
-    const pas = await page.evaluate(() => { const d = (root, form, bab) => { conjState.lab = 'sarf'; openConjugator(); conjState.root = root; conjState.form = form; conjState.bab = bab || 1; conjState.known = null; renderConjOut(); const tb = [...document.querySelectorAll('#conjOut table')]; const c = t => t ? [...t.querySelectorAll('td')].map(x => x.textContent.trim()).filter(x => /[\u064b-\u0652]/.test(x)) : []; return [c(tb[3])[0] || '', c(tb[3])[3] || '', c(tb[4])[0] || '']; };
+    const pas = await page.evaluate(() => { const d = (root, form, bab) => { conjState.lab = 'sarf'; openConjugator(); conjState.root = root; conjState.form = form; conjState.bab = bab || 1; conjState.known = null; renderConjOut(); /* (v369-vowel) the passive's two tables are the ones under the headings «… الْمَبْنِيُّ لِلْمَجْهُولِ», not tables 4 and 5 by position: the emphatic nūn's tables now follow them, and where no passive is drawn (an augmented weak root) they would slide into those places */ const seq = [...document.querySelectorAll('#conjOut h4.conj-h, #conjOut table')]; const tb = []; seq.forEach((e, i) => { if (e.tagName === 'H4' && /لِلْمَجْهُولِ/.test(e.textContent)) tb.push(seq.slice(i + 1).find(x => x.tagName === 'TABLE')); }); const c = t => t ? [...t.querySelectorAll('td')].map(x => x.textContent.trim()).filter(x => /[\u064b-\u0652]/.test(x)) : []; return [c(tb[0])[0] || '', c(tb[0])[3] || '', c(tb[1])[0] || '']; };
       return { qala: d('قول', 'I', 1), rama: d('رمي', 'I', 2), madda: d('مدد', 'I', 1), adghama: d('دغم', 'IV'), istakhraja: d('خرج', 'X'), awwada: d('عوض', 'II') }; });
     const N2 = x => String(x).normalize('NFC');
     for (const [k, w] of Object.entries({ qala: ['قِيلَ', 'قِيلَتْ', 'يُقَالُ'], rama: ['رُمِيَ', 'رُمِيَتْ', 'يُرْمَى'], madda: ['مُدَّ', 'مُدَّتْ', 'يُمَدُّ'], adghama: ['أُدْغِمَ', 'أُدْغِمَتْ', 'يُدْغَمُ'], istakhraja: ['اُسْتُخْرِجَ', 'اُسْتُخْرِجَتْ', 'يُسْتَخْرَجُ'], awwada: ['', '', ''] })) if (pas[k].map(N2).join(' ') !== w.map(N2).join(' ')) throw new Error('the passive of a typed root (' + k + '): ' + J(pas[k]) + ' wanted ' + J(w) + ' — an augmented form of a weak root is not drawn rather than guessed');
@@ -22820,6 +22820,61 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     console.log('      typed: ' + r.n + ' steps (the first two without rows), stepped = one-shot; cards ' + r.cv + '; lemma counts in ' + r.lemSteps + ' steps = whole; ʿalāma walk = whole');
   });
   // ── v368-S checks END
+  // ── v369-vowel checks BEGIN (tag typed369-ml) — the sentence that is in no story: a trained prior under the vowelling engine, a certainty
+  // tier on every typed word, and the LOCKED test as a floor (CLAUDE.md «v369-vowel»). The locked set is never displayed: this check
+  // names aggregate figures only.
+  await check('v369-vowel — the trained prior rides in four lazy strings and parses nothing; a word the shelf does not hold gets its stem; every typed word carries tier / alts / p; «certain» offers no alternative and an alternative never repeats the answer; an author-hinted call and endings mode are left alone; the locked vowelling test (every 8th sentence, typed bare) and the dev-side twin hold their pinned floors — whole word, ending, the first choice or one offered, the precision and the coverage of «certain»; crashes 0, empty answers 0', async () => {
+    const fsx = require('fs'), pathx = require('path');
+    const LV = require('./eval_locked_vowel.js');
+    const F = JSON.parse(fsx.readFileSync(pathx.join(__dirname, '..', 'content/eval/locked_vowel_floor.json'), 'utf8'));
+    const r = await page.evaluate(() => {
+      const bad = []; const o = {};
+      o.types = [typeof TASHKIL369, typeof TASHKIL369_T, typeof TASHKIL369_F, typeof TASHKIL369_E].join(',');
+      if (o.types !== 'string,string,string,string') { bad.push('the four strings: ' + o.types); return { bad, o }; }
+      if (!Tashkil369.ready()) bad.push('Tashkil369.ready() is false with the strings in');
+      const M = Tashkil369._meta || {};
+      o.sizes = [TASHKIL369.length, TASHKIL369_T.length, TASHKIL369_F.length, TASHKIL369_E.length];
+      if (TASHKIL369_F.length !== (1 << M.frame.bits) || TASHKIL369_E.length !== (1 << M.ending.bits) * 7) bad.push('weights: one character a weight — ' + o.sizes.join(' / '));
+      if (!M.calib || !M.calib.full || Object.keys(M.calib.full).length < 100) bad.push('the calibration table is missing');
+      // a key is found by bisection, a missing one is null, the table is sorted
+      if (!Tashkil369.line('الكتاب') || Tashkil369.line('ققققققق') !== null) bad.push('bisection');
+      // dress = the trainer's build(): frame + slot mark; the joined هُ after a kasra
+      if (Tashkil369.dress('كتابه', 'ia-_u', 'i') !== 'كِتَابِهِ'.normalize('NFC') || Tashkil369.dress('كتابه', 'ia-_u', 'u') !== 'كِتَابُهُ'.normalize('NFC')) bad.push('dress');
+      o.crc = Tashkil369.crc('123456789');   /* the CRC-32 check value 0xCBF43926 */
+      if (o.crc !== 0xCBF43926) bad.push('crc32 is not the standard one: ' + o.crc.toString(16));
+      // typed sentences: every word judged; the fields' shape
+      const T = ['ان الحكومة اعلنت عن خطتها الجديدة', 'ذهب الولد الى المدرسة ثم كتب الدرس في الدفتر الجديد', 'قال رسول الله ان الدين النصيحة'];
+      o.sent = T.map(t => { const v = DabtEngine.vowel(t, 'full'); return { tier369: v.tier369 || null, w: v.words.map(x => ({ out: x.out, tier: x.tier, p: x.p, alts: x.alts, why: x.why369, was: x.was369 || '' })) }; });
+      for (const s of o.sent) { if (!s.tier369) bad.push('no tier369 on the result');
+        for (const w of s.w) { if (!/^(certain|likely|open)$/.test(w.tier || '')) bad.push('no tier on «' + w.out + '»'); if (!Array.isArray(w.alts)) bad.push('alts on «' + w.out + '»'); else { if (w.tier === 'certain' && w.alts.length) bad.push('a certain word offers alternatives: «' + w.out + '»'); if (w.alts.some(a => Tashkil369.eq(a) === Tashkil369.eq(w.out))) bad.push('an alternative repeats the answer: «' + w.out + '»'); if (w.alts.length > 3) bad.push('more than three alternatives'); }
+          if (typeof w.p !== 'number' || w.p < 0 || w.p > 1) bad.push('p on «' + w.out + '»'); } }
+      // «الحكومة» is in no story: its stem comes from the table (the engine alone leaves it bare)
+      const hk = o.sent[0].w[1]; if (!/ح[ُ]ك[ُ]وم/.test(String(hk.out).normalize('NFC'))) bad.push('«الحكومة» kept a bare stem: ' + hk.out);
+      Tashkil369.OFF = true; let off; try { off = DabtEngine.vowel(T[0], 'full'); } finally { Tashkil369.OFF = false; }
+      if (off.words[1].tier !== undefined || /ح[ُ]ك/.test(String(off.words[1].out).normalize('NFC'))) bad.push('OFF does not switch the pass off');
+      // endings mode and an author-hinted call are not touched
+      const e = DabtEngine.vowel('ذَهَبَ الْوَلَد إِلَى الْمَدْرَسَة', 'endings'); if (e.words.some(x => x.tier !== undefined)) bad.push('endings mode carries a tier (only full mode is judged)');
+      const pg = DabtEngine._pos24G; let h; DabtEngine._pos24G = ['verb', 'noun', 'particle', 'noun']; try { h = DabtEngine.vowel('ذهب الولد الى المدرسة', 'full'); } finally { DabtEngine._pos24G = pg; } if (h.words.some(x => x.tier !== undefined)) bad.push('an author-hinted call was judged');
+      // endings mode keeps every typed vowel: only the last mark may differ from the engine's own answer
+      Tashkil369.OFF = true; let e0; try { e0 = DabtEngine.vowel('ذَهَبَ الْوَلَد إِلَى الْمَدْرَسَة', 'endings'); } finally { Tashkil369.OFF = false; }
+      e.words.forEach((x, i) => { const a = String(x.out).normalize('NFC'), b = String(e0.words[i].out).normalize('NFC'); if (a.replace(/[ً-ْ]ّ?[اى]?$/, '') !== b.replace(/[ً-ْ]ّ?[اى]?$/, '')) bad.push('endings mode changed more than an ending: ' + b + ' → ' + a); });
+      return { bad, o };
+    });
+    if (r.bad.length) throw new Error(r.bad.slice(0, 6).join(' · '));
+    // the floors: measured figures, pinned (content/eval/locked_vowel_floor.json names the run that measured them)
+    const fail = [];
+    for (const [name, key] of [['locked', 'locked8'], ['devside', 'devside8']]) {
+      const rows = LV.loadSet(name).filter((x, i) => i % 8 === 0);
+      const S = LV.summarise(await LV.evalLocked(page, rows, { jumla: false }));
+      const pc = a => a[1] ? 100 * a[0] / a[1] : 0;
+      const got = { whole: pc(S.whole), ending: pc(S.ending), offered: pc(S.offered), certain: pc(S.tier.certain), coverage: S.whole[1] ? 100 * S.tier.certain[1] / S.whole[1] : 0 };
+      const fl = F[key] || {};
+      if (S.crashes || S.empties) fail.push(`${name}: crashes ${S.crashes}, empty answers ${S.empties}`);
+      for (const k of Object.keys(fl)) if (!(got[k] + 1e-9 >= fl[k])) fail.push(`${name}: ${k} ${got[k].toFixed(2)} % is below the pinned floor ${fl[k]} % (${S.whole[1]} words)`);
+    }
+    if (fail.length) throw new Error(fail.join(' · '));
+  });
+  // ── v369-vowel checks END
 
   // ── v366-D (tag design365) — the owner (2026-11-30): «Design increasing also needed with some visuals» · «speed and consumer friendly
   // optimisation is the most crucial». Each picture is checked against the data it claims to show (CLAUDE.md «v366-D»).
