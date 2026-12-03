@@ -19399,7 +19399,9 @@ exists to calibrate on (every Shamela print fetched went to the locked set).
   +4.7 %, the untouched read path −7.1 % (the noise band); repeated at load 1.3–2.3: cold 6.85–7.38 s → 6.74–7.21 s (equal), the
   Jumla lab after it 1.09–1.17 → 1.00–1.05 s, warm 200 typed +5.2 % (≈ 3 ms a sentence: the pass), read path +3.1 % (noise). «v367 — speed IX» (typed 12 words in the Jumla lab, budget 1,430 ms / worst task
   215) toggling only Tashkil369: off 964 / 1,402 ms (worst 170 / 233), on 1,107 / 1,371 ms (worst 174 / 263) — over budget in some runs either
-  way under this load; the merge's quiet run decides. Core slice: the data rides in the last body slice (not measured with pubsplit here).
+  way under this load; the merge's quiet run decides. Bytes (`tools/pubsplit.py` + speed365/bytes.py, base → now): core d1 0.511 MB gzip,
+  the same file (hash e19b21c8a6, 0 B); app.js 1.943 → 1.954 MB gzip (+11 KB, the block); the last body slice b27 744,535 → 2,358,533 B gzip
+  (+1.61 MB: the model, fetched after the door; parsed on the first typed sentence — the meta only); bodies 12.96 → 14.58 MB gzip.
 - **Check** «v369-vowel — …» (the strings, bisection, dress, CRC, fields on three typed sentences, OFF, endings mode and a hinted call untouched;
   the locked set's every 8th sentence and the devside twin's against `content/eval/locked_vowel_floor.json`). `node tools/eval_locked_vowel.js
   --floor` checks the whole locked set against the same file. «v368-ML»'s passive probe now finds the passive's two tables by their
