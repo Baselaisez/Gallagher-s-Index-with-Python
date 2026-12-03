@@ -114,3 +114,60 @@ failures were read while fixing); the new locked tests are whole books / sūras 
 seeded script, and only their aggregate numbers are ever printed. Four numbers are reported apart, never blended: crashes and
 empty answers; how often what is marked certain is right (and how much is marked); how often the right reading is among those
 offered; the first choice alone.
+
+## 2026-12-03 08:23 UTC — the locked tests exist and their first figures are lower than the ones quoted so far; merge run 2 in progress
+
+**The honest baseline (merged tree `a77f5ec`, before any v369 work).** The figures quoted until now came from 1,245 book
+examples that were read while fixing. On text nobody has read, the app does worse:
+
+| locked test | size | typed bare | typed with the source's vowels |
+|---|---|---|---|
+| vowelling (T1, `b6ebda6`) | 4,350 sentences / 52,882 words, whole books outside training | whole word **64.38 %**, stem 72.26 %, ending 76.78 % | ending (vowels given, endings stripped) 72.55 % |
+| roles (T2, `326ebd9`) | 780 verses / 4,359 graded roles, 17 locked sūras | first choice **60.5 %**, right-or-offered 61.2 %, wrong 704, silent 987 | first choice **66.8 %**, right-or-offered 67.5 %, wrong 492, silent 923 |
+
+- Vowelling by genre (whole word, bare): grammar prose 80.2, Qurʾān 73.1, uṣūl 70.1, fiqh 67.2, ḥadīth 66.2, adab 62.6, modern
+  standard 54.9, verse 37.4. Misses: stem 8,497, ending only 3,688, both 3,057, left bare 942, letters 490.
+- Roles: no certainty tier exists yet, so every wrong role is «wrong shown as certain» — 704 bare, 492 vowelled; precision of
+  what is shown = 60.8 % bare / 67.1 % vowelled. Passives typed bare: 23 of 113 read as passive. For comparison the development
+  set (the 608 book examples) gives 71.2 % bare / 92.5 % vowelled right-or-offered — the gap is the measure of how much those
+  examples flattered the engine.
+- Crashes 0 and empty answers 0 on both locked tests.
+- Sources: vowelling — Tashkeela (Hugging Face `community-datasets/tashkeela`, GPL-2.0, 97 Shamela books ≈ 75 M words), split
+  by BOOK 85 train / 6 dev / 6 locked; plus Tanzil Qurʾān text (CC BY 3.0), SadeedDiac-25's modern half (CC BY-NC-SA 4.0 —
+  used only in the locked test, not shipped: **for the owner: rights**), Shamela dīwāns and grammar books for verse and
+  grammar prose. One mis-sorted locked book (a tafsīr of reports drawn under «fiqh») kept as drawn and said. Roles — an
+  iʿrāb al-Qurʾān, Shamela book 86, 2,714 pages parsed word → role: 65,251 of 77,794 words labelled; the parser read right on
+  200 of 200 hand-checked rows; split by sūra 78 train / 19 dev / 17 locked. Its text is not shipped (**for the owner:
+  rights** — edition and status to be stated in T2's report).
+- T1 states it looked at no locked line; T2's runner refuses to print locked rows.
+
+**Running**
+- merge (scratch `v368/merge/`, head `46c857d`): the ten failures of run 1 attributed and settled — eight were the ML
+  branch's new noun-or-verb arbiter (it now reads «مال», «زيد», «كل», «حب», bare «طالب», «غير» as nouns; old checks and four
+  Ibn ʿAqīl ledger rows had been passing by accident on the verb reading: ledger applied 395 → 391, ⚠ 0 → 4, rows named), one
+  was Mughnī's «أَمْ» rule hiding the older exact rule (now steps aside), one a timing check that passes alone. Floors set in
+  the suite for the v368 figures. **Run 2 in progress: 543 passed so far, 2 failures, both timing checks** (five corpus walks:
+  longest slice 253 ms; search keystroke 22.1 ms against 15) while the machine's load is 5–6 with five agents — to be re-run
+  alone. Not pushed.
+- v368-Sh (scratch `alf365/`): chapter 45 committed (`2b5ce0d`), chapter 46 in work.
+- v369-D (scratch `v369/design/`, `cf08bbb`): the strip shows three cards and the edge of a fourth; a level row 199.5 px at
+  360 px wide, 208.6 at 390; 2.44 level rows on a fresh 390×780 screen (the brief asked 2.5 — **not reached**); 31 of 117
+  titles had vowel marks cut in the first draft — fixed by measuring ink; 9 long titles cut at a word. Door subset in both
+  views and the before/after speed table still to do.
+- v369-T1 (scratch `v369/vowel/`): baselines done; the one pass over the 85 training books not started yet.
+- v369-T2 (scratch `v369/roles/`): error classes read on the dev side — the largest are words left without an office
+  (plain nouns 540, mawṣūl / mā / man 195, demonstratives 87) rather than wrong ones; true ambiguities (khabar or naʿt, ḥāl
+  or mafʿūl) go to tiers with alternatives, not rules.
+
+**Finished short**
+- cover art (scratch `v369/art/`): **19 of 32.** Figma gave 15 vectors (26,075 bytes) and then the Starter plan's AI
+  credits ran out (reset 2026-12-04 00:00 UTC); Canva gave 4 bitmaps (200 px previews only) and then refused for quota.
+  Missing: bridge, rain, olive, door, hourglass, throne, forest, stars, minbar, road, camp, mountain, palace — one more try
+  is scheduled for 00:20 UTC. The last ten Figma files were transcribed by hand from the tool's output (they render
+  correctly; they could not be checksummed after the limit).
+
+**CI** — the trace-only commit `e39ab0d` (code identical to the green `2fc21d3`): one of its two quality-gates runs failed
+on one check, «recorded narration plays the sentence's slice» (a 30 s click timeout); the other run of the same commit and both
+runs of `8cb2756` passed. Re-run once (run 47058384031), still running. A fragile check on the CI machine — for the speed pass.
+
+**Disk** 5.2 GB free (was 6.6 at 07:30; T1's corpus). **Waiting on people** — unchanged.
