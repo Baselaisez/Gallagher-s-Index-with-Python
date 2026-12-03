@@ -19446,3 +19446,83 @@ Bilāl, a tent for the Year of the Elephant, a gate for Pharaoh and for Sulaymā
 the cream tiles are the brightest things on a dark page even under the veil; a darker tile of its own (not an inversion) would sit better, and
 needs the pictures' cream grounds drawn transparent first. Mürekkep and Bahçe take the tiles as Kâğıt does. The deeds-are-by-intentions
 standalone reader is not rebuilt (as since v363).
+
+## v369-P — a picture that belongs to its story (tag `pictures369`)
+
+The owner (2026-12-03): «Images has to be proper for the stories. Like Lion and Rabbit and a water fountain is not related». v369-D had mapped
+every story to one of 15 shared Figma motifs by mood (the lion and the hare wore a well, Ādam and Iblīs a fountain-garden). Now **every story
+wears its own picture of what it is about** — its animals, its objects, its place.
+**The rule of what is drawn.** Animals where the story has them (the lion under the net and the mouse; the crow with the cheese and the fox;
+the elephant before the Kaʿba with the birds and their stones; the hoopoe with the letter; the dog stretched at the cave's threshold; the
+she-camel before the rock houses; the whale in the dark sea; the oryx in the rain …). NO human figure, face or silhouette; never a prophet,
+a companion, an angel or Iblīs; nothing standing for God. A story about people shows its place and its objects (ʿUmayr's staff, bag, bowl
+and water-skin; the log with the dinars and the letter; the bricked-up door of Abū al-Aswad; the wall of Damascus with the rope; the empty
+chair al-Ghazzālī left). Ādam and Iblīs: the garden and its one tree, nothing more. A grammar book: its own object, from its title where the
+title is a picture (Shudhūr = flakes of gold on a book; al-Manār = a lighthouse; al-Miftāḥ = a key; Badʾ al-Amālī = verse «strung like
+pearls»; Mukhtaṣar … ). `content/covers.json` `stories`: id → `{pic, shows, why}` — the file, one line of what it shows, one line of the
+story it comes from (chapter title or translated line). The choices are mine, from each story's title, subtitle and first chapter.
+**For the hoca / the owner** (the more reserved picture was chosen; these wait for an eye): «لَسْتُ بِخَلِيفَةِ اللهِ» (a plain mosque of palm trunks — a guess at the place), «إنما الأعمال بالنيات» (palms, a path, the crescent —
+the hijra of the ḥadīth), «أَحَدٌ أَحَدٌ» (a blazing sun, sand and a rock — Bilāl's torment without a figure: too hard for children?),
+«مِنْ هَوْلِ الْمُطَّلَعِ» (only the bowl of milk ʿUmar drank after he was stabbed), «وَجَاءَتْ سَكْرَةُ الْمَوْتِ بِالْحَقِّ» (two folded garments before a
+setting sun — Abū Bakr's shroud), «إِنَّمَا أَنَا حَبَشِيٌّ» (a minaret: later than Bilāl's own adhān from a roof), «السِّيرَةُ النَّبَوِيَّةُ» (the cave of
+Ḥirāʾ with rays of light — may the light read as the revelation itself?), «قِصَصُ النَّبِيِّينَ ١» (the fire made cool among green bushes; no idol is
+drawn), «مُوسَى وَبَنُو إِسْرَائِيلَ» (the mountain and the camp — the calf is NOT drawn), the two pictures that draw the Kaʿba («أَصْحَابُ الْفِيل» with
+the elephant and the birds, «بَلْ أُقِيمُ مَعَكَ» with a camel), «صَلَاحُ الدِّينِ وَالْقُدْسُ» (the Dome of the Rock, simplified), «مِنْ عَقَائِدِ أَهْلِ السُّنَّة»
+(sun, crescent and stars over the earth for «the origination of the world»), and «قِصَصُ النَّبِيِّينَ ٤» (a queen's throne and Sulaymān's letter).
+**How they are made.** The design tools' quotas were spent, so the pictures are drawn by hand as code: `…/scratchpad/v369/pictures/lib.py` (a part is
+path data in its own box, placed by x / y / scale / mirror baked into the coordinates, integers only, neighbouring paths of one colour merged
+into one), `parts.py` (the library: lion, lion's head, mouse, hare, fox, crow, elephant, bird, dog (standing, drinking, lying), cat, camel
+(standing, running), sheep, ram, cow, horse, donkey, gazelle, oryx, hoopoe, ant, whale; tree, palm, branch, well, Kaʿba, mountain, cave, the
+Bedouin tent, ship, ark, waves, cloud, rain, sun, crescent, star, fire, pot, oil lamp, books, open book, the folding stand, scroll, reed pen,
+inkwell, writing board, scales, purse, coins, chest, key, door, sword, bow, arrow, banner, cannon, throne, chair, niche, minaret, dome,
+lighthouse, the Dome of the Rock, shelf, pearls …), `pics.py` (one function per picture), `mkmap.py` (writes covers.json, copies the files),
+`sheet.js` (contact sheets). ONE flat style, the Figma vectors' palette (deep teal #244E50 / #173F43, ochre #C89846, terracotta #BC6D50,
+cream #F4E8CC; one leaf green, one sky blue; their shades), a soft cream disc behind the subject on a transparent ground (night pieces —
+the cave, the whale, the cooking pot, the lamp, the ruins, the heavens — on a full dark ground like the Figma «cave»), no text. Each picture
+was looked at at 104 px on the cream tile and on the dark tile (sheets `…/scratchpad/v369/pictures/sheet-pilot.png`, `tryA/B/C/D.png`, the final
+`sheet-all-*.png`) and redrawn where it did not read: the birds first read as stars, the net hid the lion, the whale vanished teal on teal,
+roads drawn in perspective read as pyramids, the round city read as a target, a camel's neck as a dinosaur.
+Kept from v369-D: the mechanism (one CSS rule per picture, inserted the first time a built card wears it; `Door369.pick`; the generated
+cover as the fallback) — a story's entry now names ONE picture (`COVERS369.st[id]` = "name"; `load_covers` reads the object form). Of the 15
+Figma files only `lamp` and `pen` stay (the two course cards and a user's upload); the 13 others are deleted.
+**Bytes.** 119 files (117 + lamp, pen) = 156,375 B, each ≤ 3,026 B (the check: none over 4 KB); the generated `COVERS369` line 32,549 →
+173,433 B (gzip-6 10,226 → 39,352); hosted `app.js` 6,677,420 → 6,818,304 B (gzip-6 1,956,484 → 1,986,296: +29.8 KB); hosted `reader.html`
+418,751 → 419,545 B (the CSS block); the core slice and the body slices unchanged. After the two speed fixes (below): hosted `app.js` 6,677,420 → 6,822,501 B (gzip-6 1,956,484 → 1,987,781: +31.3 KB), single
+`reader.html` 84,642,074 → 84,787,949 B; the 119 files gzip to 35,843 B as one stream. The pictures ride in `app.js` (as v369-D's did, so
+the skeleton's first cards wear them); moving `COVERS369` to a late slice was NOT tried.
+**Themes.** Gece and dark (and the system's dark) lay the pictures on a slate tile (`--tile369: #2A3442`, was the paper's cream) under a
+0.22 veil (was 0.2) — the drawing and its disc keep their colours, nothing is inverted, the marks stand above the veil. Mürekkep and Bahçe
+keep the cream tile. Shots: `…/scratchpad/v369/pictures/sheet-themes.png` (the four themes, 390×780), `sheet-themes-scrolled.png`.
+**Speed** (split copy, 390×844 DPR 3, 4× CPU, level 3 stored, `…/scratchpad/v369/pictures/meas.js` = v369-D's probe, interleaved, median [min–max];
+EVERY figure «under load»: the machine's 1-minute load was 1.8–4.8 throughout, never below 1.5; a quiet repeat is owed).
+- First drop-in (B: v369-D's one CSS rule inserted per NEW picture) was WORSE (`ab1.jsonl`, 3 + 3, load 3.2–4.8): door usable 1243 → 1634,
+  style by boot + 1.5 s 275 → 596 ms, layout 208 → 305, the page's top → bottom scroll long tasks 3 → 8 (sum 163 → 609 ms). Cause: as the
+  idle fill built the rows, ~117 single `insertRule`s each invalidated the page's style; and each NEW SVG picture is laid out and drawn on the
+  main thread when it first scrolls in.
+- Fix 1 (C, `ab2.jsonl`, A/B/C × 3, load 1.8–3.9): the first card writes ALL rules into one `<style>` (`Door369.cls` replaced in the block
+  «v369-P»): style 251 / 454 / 352 ms — better than B, still above the base; page-scroll long-task sum 157 / 326 / 570 — not fixed.
+  (This is also the answer to «do 117 rules in one stylesheet cost anything»: written once they cost one parse and one style pass; the
+  rest of the style time is the pictures' own SVG documents. They were not put in the core stylesheet itself.)
+- Fix 2 (`Bmp369`, shipped as E): in idle time after the door and the bodies, up to 4 pictures per idle slice are drawn once into a PNG
+  bitmap at the card's size × density and the one sheet is rewritten after 24, 60 and all 119 (`window.__bmp369` marks the end; at 4× CPU
+  ≈ 11 s after boot, `probeD.js`); held by the harness's QUIET_OFF like Cover343. A first version (D: one at a time, one rewrite at the end)
+  finished only 15.3 s after boot.
+- Base → shipped (`ab4.jsonl`, A/E × 4, load 3.0–3.9): door usable 1189.5 [1031–1347] → 1269.5 [1041–1546] ms; the rows' first paint
+  871 → 949.5; longest task 221.5 → 233.5; long-task sum to boot + 1.5 s 1193 → 1276.5; style 287.5 → 410 (WORSE: 119 SVG documents are
+  styled once each, plus the rewrites; settled 287.5 → 452.5); layout 268.5 → 232; script 1827.5 → 1577.5; heap after the door 182.4 →
+  183.5 MB, settled 150.4 → 158.3 MB (WORSE by 8 MB); one strip flung: frames p95 24.5 → 26.5, frames over 34 ms 3.5 → 3; the page top →
+  bottom: long tasks 3.5 → 3.5, their sum 217.5 → 240 ms, worst 69 → 70.5, p95 41.5 → 51 (the bitmaps were in place before that scroll in
+  3 of the 4 loads). The usable / first-paint differences sit inside the spread of the runs; the style time and the heap are real costs.
+- v369-D's open item (layout +50 ms, script +120 ms by boot + 1.5 s for 26 built cards instead of 18) was NOT worked on.
+- In the harness (bitmaps held): «v343» prints the rows' worst task while scrolling 225 ms at 4× (load ~5; v369-D: 66–96 ms with 15
+  pictures) — the cost a student meets if he scrolls fast in the first ~11 s.
+**Checks.** «v369-D — compact cards, pictures» read for one picture per story: every story an entry `{pic, shows, why}` whose file exists;
+no two stories of one level share a picture; no SVG over 4 KB; the budget 156,375 B of files / 173,433 B in the page × 1.25 (was 150 KB for
+15 shared pictures); gece's tile darker than paper's (was: the same tile). The rules stand in ONE stylesheet written once (a render still asks only for its own cards'
+pictures). Run (`…/scratchpad/v369/pictures/sub1.log`, `sub_rows.log`): the five cover checks PASS; the door's 71 checks in the rows view: 68 PASS,
+the same three subset-only failures as v369-D («back to library…», «premium L4 sibling», «v340 — the sheet frame»); «v341 — speed: the
+door» PASS. `check_i18n` clean (no new string); `inventory.py --check` 0 changed.
+**Left / not verified.** The whole suite was not run; the list view was not re-measured (its code path is untouched; `app.js` is bigger
+for it too); no quiet-machine repeat; no real phone (the pictures at a real 3× screen, the bitmap pass on a slow phone's idle time). The
+pictures were judged by me alone at 104 px — the owner's and the hoca's eye is owed (the list above; and every `shows` / `why` line is
+mine). Courses keep the Figma lamp and pen. Not tried: a late slice for `COVERS369`, building fewer cards at boot.
