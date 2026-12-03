@@ -44,14 +44,22 @@ AZURE = {"id": "azure355", "name": "Microsoft Azure neural voice — the app's r
          + os.environ.get("AZURE_TTS_VOICE", "ar-SA-HamedNeural") + ", fed the app's reading as IPA phonemes, run at build time",
          "licence": "audio generated with the owner's Azure Speech resource (Microsoft's terms: the voice must be disclosed as synthetic — "
                     "the app labels it «otomatik / automatic»); no engine ships", "automatic": True, "format": "m4a", "codec": "AAC-LC mono 16 kHz 24 kb/s"}
+# (v368-V) an OPEN neural voice run at build time (tools/voice_tinyvoca.py): the same reading as phonemes; off until the owner has heard it
+TINY = {"id": "tinyvoca368", "name": "tiny-voca-arabic v2.1 — the app's reading", "engine": "tiny-voca-arabic v2.1 (4.5 M parameters, ONNX), voice "
+        + os.environ.get("TINYVOCA_VOICE", "sm3") + ", fed the app's reading as phonemes, run at build time",
+        "licence": "model and its training corpus: Apache-2.0 by their cards (huggingface.co/oddadmix/tiny-voca-arabic-v2.1); the corpus is "
+                   "synthetic speech whose generator the card does not name; no engine ships", "automatic": True, "format": "m4a", "codec": "AAC-LC mono 16 kHz 24 kb/s"}
 NOTE = {"espeak": "A generated voice: the app's rule-based reading of the written vowels (every ending pronounced, «وَصْلًا»), "
                   "spoken by a formant synthesiser. Not a teacher's recitation; ظ is said as ذ (the engine has no emphatic ẓ).",
         "azure": "A generated voice: the app's rule-based reading of the written vowels (every ending pronounced, «وَصْلًا») sent as "
-                 "phonemes to a hosted neural voice (Microsoft Azure). Automatic, not a teacher's recitation."}
+                 "phonemes to a hosted neural voice (Microsoft Azure). Automatic, not a teacher's recitation.",
+        "tinyvoca": "A generated voice: the app's rule-based reading of the written vowels (every ending pronounced, «وَصْلًا») spoken "
+                    "from phonemes by a small open neural voice (tiny-voca-arabic), prepared before publishing. Automatic, synthetic, "
+                    "not a teacher's recitation; no human ear has checked it."}
 
 
 def voice():
-    return AZURE if ENGINE == "azure" else VOICE
+    return AZURE if ENGINE == "azure" else TINY if ENGINE == "tinyvoca" else VOICE
 
 
 def chapter_jobs(pkg):
@@ -119,6 +127,9 @@ def build_story(pkg, stand_in=False, out_root=OUT, force=False):
             elif ENGINE == "azure":
                 import voice_azure
                 clips = [voice_azure.synthesize(text)[0] for _, text in sens]
+            elif ENGINE == "tinyvoca":
+                import voice_tinyvoca
+                clips = [voice_tinyvoca.synthesize(text)[0] for _, text in sens]
             else:
                 jobs = [(pathlib.Path(tmp) / f"{i}.wav", ve.espeak_phonemes(text)) for i, (_, text) in enumerate(sens)]
                 render(jobs, tmp)
@@ -139,8 +150,8 @@ def build_story(pkg, stand_in=False, out_root=OUT, force=False):
 def shelf_key():
     """everything a render depends on: the reading version, this tool, the reading, eSpeak's pinned version, every sent text."""
     h = hashlib.sha1(READING_VERSION.encode())
-    h.update(ENGINE.encode() + os.environ.get("AZURE_TTS_VOICE", "").encode())
-    for f in ("tools/voice_app.py", "tools/voice_eval.py", "tools/voice_espeak.mjs", "tools/voice_azure.py"):
+    h.update(ENGINE.encode() + os.environ.get("AZURE_TTS_VOICE", "").encode() + (os.environ.get("TINYVOCA_VOICE", "sm3").encode() if ENGINE == "tinyvoca" else b""))
+    for f in ("tools/voice_app.py", "tools/voice_eval.py", "tools/voice_espeak.mjs", "tools/voice_azure.py") + (("tools/voice_tinyvoca.py",) if ENGINE == "tinyvoca" else ()):
         h.update((ROOT / f).read_bytes())
     pj = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
     h.update(str((pj.get("devDependencies") or {}).get("espeak-ng")).encode())
@@ -210,12 +221,12 @@ def main():
     ap.add_argument("--out", help="render into this folder instead of prototype/narration"); ap.add_argument("--key", action="store_true")
     ap.add_argument("--stand-in", metavar="OUT", help="write tone packs into OUT (not prototype/narration)")
     ap.add_argument("--force", action="store_true"); ap.add_argument("--jobs", type=int, default=os.cpu_count() or 1)
-    ap.add_argument("--engine", choices=("espeak", "azure"), help="who speaks the reading (default: $QISSA_VOICE_ENGINE or espeak)")
+    ap.add_argument("--engine", choices=("espeak", "azure", "tinyvoca"), help="who speaks the reading (default: $QISSA_VOICE_ENGINE or espeak)")
     a = ap.parse_args()
     global ENGINE
     if a.engine:
         ENGINE = a.engine
-    if ENGINE not in ("espeak", "azure"):
+    if ENGINE not in ("espeak", "azure", "tinyvoca"):
         sys.exit("unknown engine " + ENGINE)
     if a.check:
         return check()
@@ -227,6 +238,10 @@ def main():
     # here and the v355 check, which asks for exactly that sentence, failed on 297cd01
     if ENGINE == "azure" and not a.stand_in and not (os.environ.get("AZURE_SPEECH_KEY") and os.environ.get("AZURE_SPEECH_REGION")):
         sys.exit("--engine azure needs AZURE_SPEECH_KEY and AZURE_SPEECH_REGION (the owner's Speech resource) — nothing was sent")
+    if ENGINE == "tinyvoca" and not a.stand_in:
+        import voice_tinyvoca
+        if not voice_tinyvoca.have_model():
+            sys.exit("--engine tinyvoca needs the voice model on this machine: python3 tools/voice_tinyvoca.py --fetch — nothing was downloaded")
     if not shutil.which("ffmpeg"):
         sys.exit("ffmpeg is needed to write the .m4a files")
     out = pathlib.Path(a.stand_in or a.out).resolve() if (a.stand_in or a.out) else OUT
