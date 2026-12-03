@@ -63,7 +63,7 @@
   }
  },
  "engines": {
-  "classes": ["AdabEngine", "AdadEngine", "AlamaEngine", "AmilEngine", "AnEngine", "Arb368", "Bab35Engine", "BabModel", "BadiEngine", "CaseEngine", "CatechismEngine", "Closed368", "DabtEngine", "DamirEngine", "Determ361", "DistractorEngine", "DoctrineSearch", "EloModel", "Emsile359", "FahmEngine", "FigurePredictor", "GameFactory", "GamePool", "GrammarKernel", "Guide351", "HadhfEngine", "HamzaEngine", "HarakeAuditor", "Hint351", "IconSet", "IdafaEngine", "IdghamRuleEngine", "IlalEngine", "InnaEngine", "InshaEngine", "IqtibasEngine", "IrabModel", "IrabShopEngine", "IrabSign", "IshtiqaqEngine", "IsmEngine", "IsmFilEngine", "IsmKindsEngine", "IsmTagger", "IstiaraEngine", "IstifhamEngine", "IstithnaEngine", "IttiradEngine", "IzziSteps", "JamEngine", "Jana365", "JinasEngine", "Jumla368", "JumlaMahallEngine", "KalamiEngine", "KinayaEngine", "LazimEngine", "Listen347", "LuzumEngine", "MaEngine", "MajazEngine", "MamnuEngine", "MansubEngine", "MaqsudEngine", "ModelGuard368", "MubalaghaEngine", "MudariShape", "MudmaraEngine", "Mughni368", "MuqarabaEngine", "Murib", "MuwazanaEngine", "Nahw342Engine", "Nahw368", "Narr347", "NasikhGate", "NidaEngine", "Onboarding", "Own349", "ProgressPage", "QalbEngine", "QasrEngine", "Qatr368", "Qawaid368", "QawaidAtlas", "QawaidEngine", "QawlMujibEngine", "RaddEngine", "Rasm368", "ReadingEngine", "RoleEngine", "Roles345", "RootFinder", "RuleMiner", "SajEngine", "SarfLedger", "SarfMusahhih", "SarfTagger", "SariqaEngine", "Say368", "SeatModel", "SentenceAnalyzer", "Sh336Engine", "Shajara", "ShartEngine", "ShartIsmEngine", "SifaEngine", "SignEngine", "Studio347", "TaalluqEngine", "TajahulEngine", "TajridEngine", "TakidEngine", "TalilEngine", "TaqdimEngine", "TaqdirEngine", "TartibEngine", "TashbihEngine", "TashriEngine", "TashtirEngine", "TawkidEngine", "TawkidNunEngine", "Tour351", "Voice347", "WaqfEngine", "WaslEngine", "WawEngine", "WaznEngine", "WujuhEngine", "Xp", "ZarfBinaEngine", "adds"],
+  "classes": ["AdabEngine", "AdadEngine", "AlamaEngine", "AmilEngine", "AnEngine", "Arb368", "Bab35Engine", "BabModel", "BadiEngine", "CaseEngine", "CatechismEngine", "Closed368", "DabtEngine", "DamirEngine", "Determ361", "DistractorEngine", "DoctrineSearch", "EloModel", "Emsile359", "FahmEngine", "FigurePredictor", "GameFactory", "GamePool", "GrammarKernel", "Guide351", "HadhfEngine", "HamzaEngine", "HarakeAuditor", "Hint351", "IconSet", "IdafaEngine", "IdghamRuleEngine", "IlalEngine", "InnaEngine", "InshaEngine", "IqtibasEngine", "IrabModel", "IrabShopEngine", "IrabSign", "IshtiqaqEngine", "IsmEngine", "IsmFilEngine", "IsmKindsEngine", "IsmTagger", "IstiaraEngine", "IstifhamEngine", "IstithnaEngine", "IttiradEngine", "IzziSteps", "JamEngine", "Jana365", "JinasEngine", "Jumla368", "JumlaMahallEngine", "KalamiEngine", "KinayaEngine", "LazimEngine", "Listen347", "LuzumEngine", "MaEngine", "MajazEngine", "MamnuEngine", "MansubEngine", "MaqsudEngine", "ModelGuard368", "MubalaghaEngine", "MudariShape", "MudmaraEngine", "Mughni368", "MuqarabaEngine", "Murib", "MuwazanaEngine", "Nahw342Engine", "Nahw368", "Nahw369", "Narr347", "NasikhGate", "NidaEngine", "Onboarding", "Own349", "ProgressPage", "QalbEngine", "QasrEngine", "Qatr368", "Qawaid368", "QawaidAtlas", "QawaidEngine", "QawlMujibEngine", "RaddEngine", "Rasm368", "ReadingEngine", "RoleEngine", "Roles345", "RootFinder", "RuleMiner", "SajEngine", "SarfLedger", "SarfMusahhih", "SarfTagger", "SariqaEngine", "Say368", "SeatModel", "SentenceAnalyzer", "Sh336Engine", "Shajara", "ShartEngine", "ShartIsmEngine", "SifaEngine", "SignEngine", "Studio347", "TaalluqEngine", "TajahulEngine", "TajridEngine", "TakidEngine", "TalilEngine", "TaqdimEngine", "TaqdirEngine", "TartibEngine", "TashbihEngine", "TashriEngine", "TashtirEngine", "TawkidEngine", "TawkidNunEngine", "Tour351", "Voice347", "WaqfEngine", "WaslEngine", "WawEngine", "WaznEngine", "WujuhEngine", "Xp", "ZarfBinaEngine", "adds"],
   "tables": {
    "AdabEngine": {
     "RULES": {
@@ -1188,6 +1188,20 @@
      "n": 7
     }
    },
+   "Nahw369": {
+    "OFF": {
+     "ids": ["atf", "badal", "fail", "ismInna", "ismKana", "khabar", "maful", "majrur", "mubtada", "mudafIlayh", "naib", "nat", "zarf"],
+     "n": 13
+    },
+    "RULES": {
+     "ids": ["failAfterObj", "jamMuannath", "jarrNamed", "mabniSeat", "mudafNamed", "officeNamed"],
+     "n": 6
+    },
+    "SEAT": {
+     "ids": ["isharaf|Njarr", "isharaf|Njarr|V", "isharaf|S", "isharaf|S|V", "isharaf|V", "isharaw|Njarr", "isharaw|Nmaful", "isharaw|P", "isharaw|P|N", "ishara|Natf", "ishara|Nfail", "ishara|Njarr", "ishara|Njarr|N", "ishara|Nmaful", "ishara|Nmaful|N", "ishara|Nmubtada", "ishara|Nmubtada|N", "ishara|NmudafIlayh", "ishara|NmudafIlayh|N", "ishara|P", "ishara|Pinna", "ishara|Pinna|N", "ishara|Pjarr", "ishara|Pjarr|N", "ishara|S", "ishara|S|N", "ishara|S|P", "ishara|S|V", "ishara|V", "ishara|V|N", "manw|S", "manw|V", "man|Njarr", "man|Njarr|V", "man|P", "man|P|V", "man|V", "man|V|V", "mawsulf|V", "mawsulw|S", "mawsulw|S|N", "mawsulw|S|V", "mawsulw|V", "mawsul|N:ishara", "mawsul|N:ishara|V", "mawsul|N:pron", "mawsul|N:pron|V", "mawsul|Njarr", "mawsul|Njarr|V", "mawsul|Nmabni", "mawsul|Nmabni|V", "mawsul|Nmaful", "mawsul|Nmubtada", "mawsul|NmudafIlayh", "mawsul|NmudafIlayh|V", "mawsul|Pinna", "mawsul|Pinna|N", "mawsul|Pinna|V", "mawsul|Pjarr", "mawsul|Pjarr|V", "mawsul|S", "mawsul|S|N", "mawsul|S|V", "mawsul|V", "mawsul|V|N", "mawsul|V|V", "maw|Natf", "maw|NmudafIlayh", "ma|Njarr", "ma|Njarr|P", "ma|NmudafIlayh", "ma|P", "ma|Pistithna", "ma|Pistithna|V", "ma|P|P", "ma|P|V", "ma|V", "ma|V|N", "ma|V|P", "ma|V|V", "pron|N:ma", "pron|N:mawsul", "pron|N:mawsul|P", "pron|Nfail", "pron|Njarr", "pron|Njarr|N", "pron|NmudafIlayh", "pron|NmudafIlayh|P", "pron|P", "pron|Pinna", "pron|Pinna|P", "pron|Pistithna", "pron|Pistithna|N", "pron|Pma", "pron|Pma|N", "pron|Pnafy", "pron|Pnafy|V", "pron|Pshart", "pron|P|N", "pron|V", "pron|V|N"],
+     "n": 101
+    }
+   },
    "NasikhGate": {
     "COND": {
      "ids": ["bariha", "dama", "fatia", "infakka", "zala"],
@@ -1847,7 +1861,7 @@
  "hosted": {
   "missing": [],
   "slices": {
-   "app.js": 6635584,
+   "app.js": 6715512,
    "data/b1-e150f24207.js": 1747850,
    "data/b10-7a79824cee.js": 2322600,
    "data/b11-d71a0b48f4.js": 4711133,
