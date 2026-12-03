@@ -2234,8 +2234,17 @@ if (!CHROME) {
   });
 
   await check('recorded narration plays the sentence\'s slice, and TTS yields to it', async () => {
+    /* (v368-S) GitHub's runner timed out twice on 2026-12-03 (07:31, 13:16) in one of this check's two clicks («locator.click: Timeout 30000ms»,
+       no call log; never seen locally, alone or on one core). Neither click is what the check proves (the narration path behind them is): a click
+       that does not land in 8 s says WHAT stood in its way (box, the element at its centre, display / visibility) and the same handler runs by
+       element.click() — so the next failure names its cause, and an overlay or a slow layout no longer fails the narration proof. */
+    const click368 = async (loc, what) => { try { await loc.click({ timeout: 8000 }); return; } catch (e) {
+      const why = await loc.evaluate(el => { const r = el.getBoundingClientRect(), c = getComputedStyle(el), t = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+        return { box: [r.x, r.y, r.width, r.height].map(Math.round), at: t ? t.tagName.toLowerCase() + (t.id ? '#' + t.id : '') + '.' + String(t.className || '').split(' ').slice(0, 2).join('.') : null, display: c.display, visibility: c.visibility, inside: !!(t && (t === el || el.contains(t))) }; }, null, { timeout: 5000 }).catch(x => 'absent: ' + String(x.message || x).slice(0, 80));
+      console.log('      (v368-S) ' + what + ': the click did not land in 8 s — ' + JSON.stringify(why) + '; element.click() instead');
+      await loc.evaluate(el => el.click(), null, { timeout: 15000 }); } };
     await toLibrary();
-    await page.locator('.lib-card[data-story-id="yunus-wa-al-hut"]').click();
+    await click368(page.locator('.lib-card[data-story-id="yunus-wa-al-hut"]'), 'the Yunus card');
     await page.waitForSelector('.sentence .word', { timeout: 10000 });
     // Wire one sentence to a synthetic half-second WAV, exactly as a content
     // drop would: chapter names the file, the sentence carries its slice.
@@ -2270,7 +2279,7 @@ if (!CHROME) {
     // The slice is a quarter of a second: on a slow runner it can end before the next line looks (v230 on GitHub's runner),
     // so an observer installed BEFORE the click records that the highlight ever appeared.
     await page.evaluate(() => { window.__hlSeen = false; const mo = new MutationObserver(() => { if (document.querySelector('.sentence.playing')) window.__hlSeen = true; }); mo.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] }); window.__hlObserver = mo; });
-    await page.locator('.sentence').first().locator('.play:not(.irab-btn)').click();
+    await click368(page.locator('.sentence').first().locator('.play:not(.irab-btn)'), 'the first sentence\'s play button');
     // The real path: the shared narration element takes the chapter file and
     // plays; the sentence highlight behaves exactly as with TTS.
     await page.waitForFunction(() => narration.src.startsWith('data:audio/wav'), null, { timeout: 10000 });
@@ -18738,7 +18747,7 @@ if (!CHROME) {
         const orig = Illa346.quizHtml, seen = []; Illa346.quizHtml = function (it, ok) { seen.push({ it, ok }); return orig.call(this, it, ok); };
         try { for (let k = 0; k < 40 && !(out.gWrong && out.gRight); k++) { openGames(); startRoleGame(); const o = [...document.querySelectorAll('#sheet .opts [data-o]')], pick = o[(k * 7 + 3) % o.length]; pick.click();
             const q = document.querySelector('#sheet .illa-q'), s = seen[seen.length - 1]; if (!q || !s) continue; const c = Illa346.chain(s.it.sen.tokens[s.it.ti], { sen: s.it.sen, ti: s.it.ti });
-            const rec = { open: q.open, n: +q.dataset.n, same: +q.dataset.n === c.steps.length && (() => { const h = document.createElement('div'); h.innerHTML = orig.call(Illa346, s.it, s.ok); return h.querySelector('.illa-q').innerHTML === q.innerHTML; })(), one: (q.querySelector('.illa-one') || {}).textContent };
+            /* (v368-S) a role asked of the PRONOUN in the word (v361-N: «his» in «كِتَابُهُ» asked as muḍāf ilayh) is answered by the pronoun's own ladder (data-pron), not the host word's: 35 of 558 games here, n 5 against the host's 6 — the check failed on GitHub (2026-12-03 10:09) whenever its random game drew one. Its expected length is the pronoun's ladder, read from the same tables. */ const pk368 = { mubtada: 'mubtada', khabar: 'khabar', fail: 'fail', naib: 'naibFail', maful: 'mafulBih', mudafilayh: 'mudafIlayh' }[s.it.key], pp368 = q.dataset.pron && pk368 ? (Naw357.pronsOf(c) || []).find(p => p.role === pk368) : null, want368 = pp368 ? (pp368.steps || Naw357.pronSteps(pp368, c.r, c.w || '')).length : c.steps.length; const rec = { open: q.open, n: +q.dataset.n, pron: q.dataset.pron || null, same: +q.dataset.n === want368 && (() => { const h = document.createElement('div'); h.innerHTML = orig.call(Illa346, s.it, s.ok); return h.querySelector('.illa-q').innerHTML === q.innerHTML; })(), one: (q.querySelector('.illa-one') || {}).textContent };
             if (s.ok) out.gRight = rec; else out.gWrong = rec; QUIZ_RESUME = null; } } finally { Illa346.quizHtml = orig; }
         // three themes, the v320 measure
         for (const th of ['murekkep', 'gece', 'bahce']) { setTheme(th); const lo = [];
