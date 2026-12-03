@@ -1,0 +1,605 @@
+{
+ "note": "v369-P — the door's pictures: each story its OWN picture of what the story is about — its animals, its objects, its place; never a human figure, face or silhouette, never a prophet, companion, angel or Iblīs, nothing standing for God. `stories`: story id → {pic: a file content/covers/<pic>.svg, shows: what the picture shows, why: the line of the story it comes from}. Drawn by hand as small flat SVGs in the palette of the first Figma vectors (deep teal, ochre, terracotta, cream, one leaf green, one sky blue); each ≤ 4 KB. `sources`: a collection's picture for a story without an entry (a user's upload). `courses`: the course cards. A name without a file falls back to the story's own generated cover (v340).",
+ "sources": {
+  "*": "lamp",
+  "mutun": "pen",
+  "practice": "pen"
+ },
+ "courses": {
+  "izhar": [
+   "lamp",
+   "pen"
+  ],
+  "alfiyya": [
+   "pen",
+   "lamp"
+  ]
+ },
+ "stories": {
+  "abu-hanifa-wa-al-safina": {
+   "pic": "cargoship",
+   "shows": "a loaded ship on a river with no one aboard",
+   "why": "«a ship that sails with no sailor» (subtitle)"
+  },
+  "adam-wa-iblis": {
+   "pic": "eden",
+   "shows": "the garden with its one tree, a river and flowers — nothing more",
+   "why": "«The Tree» (ch. 3); the brief: the garden with the one tree, no figure"
+  },
+  "al-abras-wa-al-aqra-wa-al-ama": {
+   "pic": "threegifts",
+   "shows": "a she-camel, a cow and a sheep",
+   "why": "the three men are given a she-camel, a cow and a sheep («The Blessing»)"
+  },
+  "al-amana-wa-al-khashaba": {
+   "pic": "log",
+   "shows": "a hollowed log with dinars and a letter, drifting on the sea",
+   "why": "«finding no ship, he sends the money in a log» (subtitle)"
+  },
+  "al-asad-wa-al-arnab": {
+   "pic": "lionhare",
+   "shows": "a lion and a hare beside a well",
+   "why": "«The Well» (ch. 3): the hare leads the lion to the well"
+  },
+  "al-asad-wa-al-far": {
+   "pic": "lionmouse",
+   "shows": "a lion under a rope net under a tree, a mouse at the net",
+   "why": "the mouse frees the lion from the net («The net», ch. 3); the lion sleeps under a tree (ch. 1)"
+  },
+  "al-bukhari-fi-baghdad": {
+   "pic": "pages",
+   "shows": "a stack of written pages, a reed pen, a dome of Baghdad",
+   "why": "«a hundred ḥadīths whose chains they have turned about» (subtitle)"
+  },
+  "al-ghazali-wa-al-uzla": {
+   "pic": "chair",
+   "shows": "an empty teacher's chair with a book, a staff, a road away",
+   "why": "«A scholar leaves his chair in Baghdad» (subtitle)"
+  },
+  "al-ghurab-wa-al-thalab": {
+   "pic": "crowfox",
+   "shows": "a crow with cheese on a branch, a fox sitting below",
+   "why": "«the crow stood on top of the tree with the cheese in its mouth. Under the tree there was a hungry fox» (ch. 1)"
+  },
+  "al-kafiya": {
+   "pic": "rahle",
+   "shows": "an open book on its folding stand",
+   "why": "a matn read chapter by chapter"
+  },
+  "al-maqamat-birgivi": {
+   "pic": "steps",
+   "shows": "four steps rising to a lamp and a star",
+   "why": "the forty stations in four ranks — Sharīʿa, Ṭarīqa, Maʿrifa, Ḥaqīqa (subtitle)"
+  },
+  "al-rahma-bil-hayawan": {
+   "pic": "dogwell",
+   "shows": "a well, a leather sock full of water, a dog drinking",
+   "why": "«he filled his leather sock with water» for the thirsty dog by the well (ch. 1–2)"
+  },
+  "al-sira-al-nabawiyya-nadwi": {
+   "pic": "hira",
+   "shows": "a mountain with a cave near its top, light, stars",
+   "why": "«From the Noble Birth to the Great Mission» (ch. 1) — the cave of Ḥirāʾ; no figure"
+  },
+  "al-usul-al-munifa": {
+   "pic": "fivebooks",
+   "shows": "five books stacked",
+   "why": "a compilation of five texts: al-Fiqh al-Akbar, al-Absaṭ, al-Risāla, al-ʿĀlim, al-Waṣiyya (subtitle)"
+  },
+  "alb-arslan-wa-malazgird": {
+   "pic": "horsebow",
+   "shows": "a horse with a bow, a banner and a crescent",
+   "why": "the Seljuk sultan's battle at Manzikert"
+  },
+  "aqaid-ahl-al-sunna": {
+   "pic": "heavens",
+   "shows": "sun, crescent and stars above the earth",
+   "why": "«The Origination of the World» (ch. 3)"
+  },
+  "ashab-al-fil": {
+   "pic": "fil",
+   "shows": "an elephant before the Kaʿba, birds above carrying stones",
+   "why": "Abraha's army came with «a huge elephant» to demolish the Kaʿba; the birds (Sūrat al-Fīl)"
+  },
+  "ashab-al-ghar": {
+   "pic": "ghar",
+   "shows": "a cave in the rain, its mouth shut by a rock",
+   "why": "«a heavy rain fell on them … a huge rock … blocked the mouth of the cave» (ch. 1)"
+  },
+  "ashab-al-kahf": {
+   "pic": "kahf",
+   "shows": "the cave at night, a dog stretched at its threshold",
+   "why": "«The Cave», «The Long Sleep» (ch. 2–3); the dog at the threshold (al-Kahf 18:18)"
+  },
+  "ayn-jalut": {
+   "pic": "ayn",
+   "shows": "a spring among green hills between two banners",
+   "why": "«ʿAyn Jālūt» — the spring of Goliath, the battlefield"
+  },
+  "ayyub-wa-al-sabr": {
+   "pic": "spring",
+   "shows": "cold water springing from the ground",
+   "why": "«he was commanded to strike the ground with his foot. Cold water came out of the ground»"
+  },
+  "bad-al-amali": {
+   "pic": "pearls",
+   "shows": "a string of pearls over an open book",
+   "why": "«in verse strung like pearls» (the opening verse)"
+  },
+  "bina-baghdad": {
+   "pic": "roundcity",
+   "shows": "the round walled city by the river, its gates and green dome",
+   "why": "«The round city» on the Tigris (ch. 4)"
+  },
+  "dawud-wa-jalut": {
+   "pic": "sling",
+   "shows": "a sling with a stone, stones by the river, a sheep",
+   "why": "«Dawud took his sling and five stones from the river»; he was a shepherd («The River», «The Young Shepherd»)"
+  },
+  "deeds-are-by-intentions": {
+   "pic": "hijra",
+   "shows": "palms, a path and the crescent",
+   "why": "the ḥadīth of intentions, whose example is the hijra; for the hoca: a reserved picture"
+  },
+  "dhu-al-qarnayn-wa-al-sadd": {
+   "pic": "sadd",
+   "shows": "a barrier of iron blocks between two mountains, molten copper on top",
+   "why": "«Building the Barrier» between the two mountains (ch. 3)"
+  },
+  "fath-al-qustantiniyya": {
+   "pic": "shipsland",
+   "shows": "a ship drawn over a green hill on rollers, the city's towers",
+   "why": "«Ships over Land» (ch. 4)"
+  },
+  "habil-wa-qabil": {
+   "pic": "offering",
+   "shows": "a sheaf of wheat, a ram, a crow on the ground",
+   "why": "«Habil tended the sheep and Qabil tilled the land» — the two offerings; the crow that dug (ch. 4)"
+  },
+  "hud-wa-aad": {
+   "pic": "adwind",
+   "shows": "pillared houses cut in the mountain, the wind over the sand",
+   "why": "ʿĀd «used to build big houses on the mountains» (ch. 1); «The Wind» (ch. 3)"
+  },
+  "ibn-battuta-yakhruju-min-tanja": {
+   "pic": "tangier",
+   "shows": "the walled gate of Tangier by the sea, a ship, a traveller's pack",
+   "why": "«he left Tangier alone … with no companion and no caravan» (ch. 1)"
+  },
+  "ibn-khaldun-wa-timur": {
+   "pic": "wallrope",
+   "shows": "the city wall with a rope hanging down, a tent outside",
+   "why": "«a scholar let down from its wall by a rope» (subtitle)"
+  },
+  "ibn-sina-yatallam": {
+   "pic": "mortar",
+   "shows": "books, a mortar and pestle, a medicine jar",
+   "why": "«The young physician», «A hard book» (ch. 2–3)"
+  },
+  "iqd-al-arabi-wa-al-amir": {
+   "pic": "bedouin",
+   "shows": "a Bedouin tent, a dish of dates and a bowl of milk",
+   "why": "the caliph lost on his outing comes to a Bedouin (ch. 1)"
+  },
+  "iqd-ismun-mushtaqqun-min-ismik": {
+   "pic": "door",
+   "shows": "a closed wooden door in a wall",
+   "why": "«There is a man at the door» (ch. 1)"
+  },
+  "izhar-al-asrar": {
+   "pic": "izhar",
+   "shows": "an open book on its stand, rays of light from it",
+   "why": "the title: «disclosing the secrets»"
+  },
+  "juha-wa-al-himar": {
+   "pic": "donkey",
+   "shows": "a saddled donkey on the road, a town gate",
+   "why": "«Juha set out for the market with his son, and with them was a small donkey» (ch. 1)"
+  },
+  "jumal-al-tadrib": {
+   "pic": "lawh",
+   "shows": "a madrasa writing board, an inkwell and a reed pen",
+   "why": "practice sentences read «hoca-style» (subtitle)"
+  },
+  "jurayj-al-abid": {
+   "pic": "sawmaa",
+   "shows": "a hermitage tower of clay, sheep grazing near it",
+   "why": "«he had a hermitage»; «put it back of clay»; the shepherd «grazed the sheep near the hermitage»"
+  },
+  "kamil-abu-bakr-fi-illatihi": {
+   "pic": "dawnsea",
+   "shows": "dawn over the sea",
+   "why": "«It is, by God, only the dawn — or the sea» (ch. 2)"
+  },
+  "khasais-al-irab": {
+   "pic": "lamppage",
+   "shows": "a lamp lighting a written page",
+   "why": "iʿrāb is «making meanings plain»"
+  },
+  "khasais-al-kalam-wal-qawl": {
+   "pic": "kalam",
+   "shows": "two speech bubbles, one ending in a full stop",
+   "why": "kalām: «every utterance that stands by itself and conveys its meaning»"
+  },
+  "khasais-al-lugha": {
+   "pic": "bubbles",
+   "shows": "three speech bubbles of different colours",
+   "why": "language: «sounds by which every people expresses its purposes»"
+  },
+  "khasais-al-nahw": {
+   "pic": "nahw",
+   "shows": "a road leading from a book to a Bedouin tent",
+   "why": "naḥw is «following the way the Arabs speak»"
+  },
+  "khasais-asl-al-lugha": {
+   "pic": "naturesounds",
+   "shows": "wind, thunder from a cloud, a crow calling",
+   "why": "inspiration or convention? — the view that speech began from the sounds heard in nature"
+  },
+  "khasais-ilal-al-arabiyya": {
+   "pic": "scalebook",
+   "shows": "scales over a book",
+   "why": "the causes of the grammarians weighed against the theologians' and the jurists'"
+  },
+  "khasais-iradat-al-arab": {
+   "pic": "target",
+   "shows": "an arrow in the centre of a target",
+   "why": "«the Arabs meant this» — intention, not chance"
+  },
+  "khasais-shajaat-al-arabiyya": {
+   "pic": "swordscroll",
+   "shows": "a sword between two written pages",
+   "why": "«The Courage of Arabic: Ellipsis»"
+  },
+  "kitab-al-buyu": {
+   "pic": "stall",
+   "shows": "a market stall with sacks, coins and a contract",
+   "why": "«A sale is the exchange of property for property» (ch. 1)"
+  },
+  "kitab-al-kaffarat": {
+   "pic": "bowls",
+   "shows": "bowls of food and a crescent",
+   "why": "the expiations: feeding the poor; the fast"
+  },
+  "kitab-al-sulh": {
+   "pic": "sulh",
+   "shows": "balanced scales between two sealed documents",
+   "why": "«a contract that lifts the dispute between two contending parties» (ch. 1)"
+  },
+  "kitab-al-waqf": {
+   "pic": "sabil",
+   "shows": "a domed public fountain, its water endowed for all",
+   "why": "waqf: «directing its benefit to His servants» (ch. 1) — the endowed fountain"
+  },
+  "luqman-wa-ibnuh": {
+   "pic": "rain",
+   "shows": "rain on the earth and a sprouting plant",
+   "why": "«the heart lives by wisdom as the earth lives by rain» (the counsels)"
+  },
+  "marah-al-arwah": {
+   "pic": "grid",
+   "shows": "a page of paradigm boxes and a reed pen",
+   "why": "a matn on ṣarf: «the sound word and the maṣdar, derivation»"
+  },
+  "marj-dabiq": {
+   "pic": "cannon",
+   "shows": "a cannon between two banners on the meadow",
+   "why": "«The Day of Marj Dābiq»: the Ottoman guns"
+  },
+  "mathal-al-maru-yajizu": {
+   "pic": "blockeddoor",
+   "shows": "a door bricked up",
+   "why": "«his cousin wanted to block it … kept it blocked» — the door between them"
+  },
+  "mathal-arafatni-nasaaha-allah": {
+   "pic": "mare",
+   "shows": "a saddled mare",
+   "why": "«a man had a mare, and she was taken from him» — she knew her master"
+  },
+  "mathal-asa-al-ghuwayr-abusan": {
+   "pic": "chests",
+   "shows": "a camel carrying chests, a little cave",
+   "why": "«al-Zabbāʾ and Qaṣīr's chests» (subtitle); al-Ghuwayr «the little cave»"
+  },
+  "mathal-asmin-kalbaka-yakulka": {
+   "pic": "fatdog",
+   "shows": "a fat dog beside its bowl",
+   "why": "«Fatten your dog, and it will eat you»"
+  },
+  "mathal-ati-al-qaws-bariha": {
+   "pic": "bow",
+   "shows": "a bow and arrows",
+   "why": "«Give the bow to the one who shapes it»"
+  },
+  "mathal-bi-khuffay-hunayn": {
+   "pic": "boots",
+   "shows": "two boots on the road and a camel",
+   "why": "the proverb of Ḥunayn's two boots: the man came back with the boots, not the camel"
+  },
+  "mathal-inda-al-sabah": {
+   "pic": "dawn",
+   "shows": "the sun rising over the dunes, camels on the march",
+   "why": "«At dawn the travellers praise the night's march» — Khālid crosses the desert"
+  },
+  "mathal-istanwaqa-al-jamal": {
+   "pic": "camelbrand",
+   "shows": "a camel with a brand on its neck",
+   "why": "a poem describing a he-camel turned to the she-camel's brand (subtitle)"
+  },
+  "mathal-kilahuma-wa-tamran": {
+   "pic": "dates",
+   "shows": "a dish of dates between two cups",
+   "why": "«Both of them, and dates besides»"
+  },
+  "mathal-sabaqa-al-sayf-al-adhal": {
+   "pic": "swordcloak",
+   "shows": "a striped cloak hanging beside a sword",
+   "why": "the tale of Ḍabba ibn Udd: the sword came before the blame"
+  },
+  "mathal-wafaqa-shannun-tabaqah": {
+   "pic": "waterskin",
+   "shows": "a leather water-skin and its lid",
+   "why": "«The waterskin met its lid» (the proverb's sense)"
+  },
+  "min-muqaddimat-al-maqsud": {
+   "pic": "inkpen",
+   "shows": "an inkwell, two reed pens, a book",
+   "why": "«On Seeking Knowledge», «The Author's Preface» on taṣrīf"
+  },
+  "muallaqat-al-harith": {
+   "pic": "runcamel",
+   "shows": "a camel at a run",
+   "why": "«The Swift-Paced Camel» (ch. 3)"
+  },
+  "muallaqat-amr-ibn-kulthum": {
+   "pic": "tentsword",
+   "shows": "a tent and a sword",
+   "why": "ʿAmr ibn Kulthūm's story at ʿAmr ibn Hind's tent; his sword"
+  },
+  "muallaqat-antara": {
+   "pic": "horse",
+   "shows": "a dark horse on the meadow",
+   "why": "«the meadow and its fly; the horseman» (ch. 4) — ʿAntara's horse"
+  },
+  "muallaqat-imri-al-qays": {
+   "pic": "ruins",
+   "shows": "the ruins of a camp on the sand at night",
+   "why": "«The halt at the ruins» (verses 1–6)"
+  },
+  "muallaqat-labid": {
+   "pic": "oryx",
+   "shows": "a white oryx in the rain",
+   "why": "«The Effaced Dwellings» — the rains and the wild cow of Labīd's ode"
+  },
+  "muallaqat-tarafa": {
+   "pic": "gazelle",
+   "shows": "a gazelle",
+   "why": "«the fawn of the tribe» (verses 1–6)"
+  },
+  "muallaqat-zuhayr": {
+   "pic": "camels",
+   "shows": "three camels in a row",
+   "why": "«The Two Peacemakers» who paid the blood-wit in camels"
+  },
+  "muhammad-ibn-zayd-wa-al-umawi": {
+   "pic": "jewel",
+   "shows": "a red jewel on a cloth, gold coins",
+   "why": "«Al-Manṣūr's Jewel» (ch. 3); the Dāʿī's distribution (ch. 1)"
+  },
+  "mukhtasar-al-manar": {
+   "pic": "lighthouse",
+   "shows": "a lighthouse by the sea",
+   "why": "al-Manār: «the lighthouse»"
+  },
+  "musa-fi-madyan": {
+   "pic": "madyanwell",
+   "shows": "the well of Madyan with sheep and a shade tree",
+   "why": "«At the Well» (ch. 2): the flocks watered at the well of Madyan"
+  },
+  "musa-wa-bani-israil": {
+   "pic": "tur",
+   "shows": "the mountain above the desert, the tents of the camp",
+   "why": "«Musa went to the mountain for forty nights» (ch. 1); «In the Desert» (ch. 3)"
+  },
+  "musa-wa-firawn": {
+   "pic": "sea",
+   "shows": "the sea parted, a dry path between two walls of water",
+   "why": "«The Sea» (ch. 4)"
+  },
+  "musa-wal-khadir": {
+   "pic": "khidrship",
+   "shows": "a ship with a hole in its side, on the waves",
+   "why": "«The Ship» (ch. 2): al-Khiḍr holes the ship"
+  },
+  "nuh-wa-al-safina": {
+   "pic": "ark",
+   "shows": "the ark on high waves under rain clouds",
+   "why": "«Building the Ship», «The Flood» (ch. 2–3)"
+  },
+  "qarun-wa-kunuzuh": {
+   "pic": "treasure",
+   "shows": "a treasure chest, heavy keys, the earth cracking",
+   "why": "«the keys of his treasures were heavy»; «The Swallowing Earth» (ch. 4)"
+  },
+  "qisas-al-nabiyyin-1": {
+   "pic": "coolfire",
+   "shows": "a fire burning among green bushes and flowers",
+   "why": "«A cold fire» (ch. 3): the fire made cool for Ibrāhīm; no idol is drawn"
+  },
+  "qisas-al-nabiyyin-2": {
+   "pic": "judi",
+   "shows": "the ark resting on a mountain top above the water, a bird",
+   "why": "the part opens with «The ship of Nūḥ» (ch. 1–); the ark come to rest"
+  },
+  "qisas-al-nabiyyin-4": {
+   "pic": "bilqis",
+   "shows": "a royal throne and a sealed letter",
+   "why": "Sulaymān's letter to the queen and her throne (the part's chapter on Dāwūd and Sulaymān)"
+  },
+  "sahib-al-jannatayn": {
+   "pic": "twogardens",
+   "shows": "two gardens of vines and palms with a river between",
+   "why": "«two gardens of grapes, with many palm trees around them … and a river» (ch. 1)"
+  },
+  "salah-al-din-wa-al-quds": {
+   "pic": "domerock",
+   "shows": "the Dome of the Rock with a palm",
+   "why": "«Jerusalem surrendered on terms» — the Dome of the Rock (ch. 1)"
+  },
+  "salih-wa-al-naqa": {
+   "pic": "naqa",
+   "shows": "the she-camel before houses carved in the rock",
+   "why": "«The She-Camel of Allah» (ch. 2); Thamūd «used to carve their houses in the mountains» (ch. 1)"
+  },
+  "shuayb-wa-ahl-madyan": {
+   "pic": "scales",
+   "shows": "the market's scales and a measure",
+   "why": "«they gave short measure and short weight» in «a great market» (ch. 1)"
+  },
+  "shudhur-al-dhahab": {
+   "pic": "goldflakes",
+   "shows": "an open book with flakes of gold",
+   "why": "the title: «flakes of gold»"
+  },
+  "sibawayh-fi-al-basra": {
+   "pic": "kitab",
+   "shows": "«the Book», a reed pen, a palm by Basra's water",
+   "why": "«he writes «the Book»» (subtitle); «A young man in Basra» (ch. 1)"
+  },
+  "siyar-abi-hanifa": {
+   "pic": "silk",
+   "shows": "a bolt of silk and a lamp at night",
+   "why": "«His Origin and His Trade» (a cloth merchant), «The Night Vigil»"
+  },
+  "siyar-al-shaykh-al-mufid": {
+   "pic": "shelf",
+   "shows": "a shelf of books and a small lamp",
+   "why": "«the author of the works»; «His Debating and His Teaching»"
+  },
+  "siyar-ibn-al-mubarak": {
+   "pic": "pursesword",
+   "shows": "a sword and a purse with a name tag",
+   "why": "«The Pilgrims' Provisions», «The Purse with His Name on It»"
+  },
+  "sulayman-wa-al-hudhud": {
+   "pic": "hudhud",
+   "shows": "the hoopoe carrying a sealed letter, ants on the ground",
+   "why": "«The Valley of the Ants», «The Letter» (ch. 2, 4)"
+  },
+  "suwar-amirukum-faqir": {
+   "pic": "purse",
+   "shows": "a list of names, a purse of dinars",
+   "why": "«they handed up a list» … «a thousand dinars, put them in a purse»"
+  },
+  "suwar-bal-uqimu-maak": {
+   "pic": "kaabahajj",
+   "shows": "the Kaʿba among the hills of Mecca, a camel of the pilgrims",
+   "why": "«a band of Zayd's people made for the Sacred House» in the pilgrimage (ch. 1)"
+  },
+  "suwar-ma-bika-ya-umayr": {
+   "pic": "umayr",
+   "shows": "a staff, a bag, a bowl and a water-skin",
+   "why": "ʿUmayr names all he owns: «my bag … my bowl … a water-skin … » and he came on foot (ch. 2)"
+  },
+  "tabaqat-abu-bakr-fi-al-suq": {
+   "pic": "garments",
+   "shows": "a stack of garments for sale under a market awning",
+   "why": "«he set out … for the market with garments on his neck to trade in»"
+  },
+  "tabaqat-ahad-ahad": {
+   "pic": "hotsand",
+   "shows": "a blazing sun over hot sand and a rock",
+   "why": "Bilāl under torment in the heat — no figure drawn; for the hoca: is the scene too hard for children?"
+  },
+  "tabaqat-dhat-al-nitaqayn": {
+   "pic": "foodbag",
+   "shows": "a food-bag and a water-skin tied with strips of a girdle, a mountain with a cave",
+   "why": "«I made the Prophet's food-bag … when he meant to emigrate»; «Split it in two»"
+  },
+  "tabaqat-hawl-al-muttala": {
+   "pic": "milk",
+   "shows": "a bowl of milk",
+   "why": "«ʿUmar called for milk after he had been stabbed» — only the bowl is drawn"
+  },
+  "tabaqat-innama-ana-habashi": {
+   "pic": "minaret",
+   "shows": "a minaret at dawn over flat roofs",
+   "why": "Bilāl, the caller to prayer; for the hoca: the minaret is later than his time"
+  },
+  "tabaqat-lastu-bi-khalifat-allah": {
+   "pic": "masjid",
+   "shows": "a plain mosque of palm trunks and a roof of fronds",
+   "why": "Abū Bakr turns down a title — the plain Medina of his caliphate; for the hoca: a reserved picture of a place"
+  },
+  "tabaqat-said-ibn-al-musayyib": {
+   "pic": "rows",
+   "shows": "a prayer niche, a lamp and rows of prayer rugs",
+   "why": "Saʿīd ibn al-Musayyib and the congregational prayer for forty years"
+  },
+  "tabaqat-sakrat-al-mawt": {
+   "pic": "twocloths",
+   "shows": "two folded garments before a setting sun",
+   "why": "«shroud me in the two of them» — for the hoca: is a death scene's cloth too much?"
+  },
+  "talkhis-al-miftah": {
+   "pic": "key",
+   "shows": "a key on a book",
+   "why": "al-Miftāḥ: «the key»"
+  },
+  "tariq-ibn-ziyad": {
+   "pic": "strait",
+   "shows": "ships crossing the strait toward a rock",
+   "why": "«Crossing the Strait» (ch. 2); «a mountain takes his name»"
+  },
+  "tasrif-al-izzi": {
+   "pic": "roots",
+   "shows": "a tree with its roots showing",
+   "why": "taṣrīf: the verb's forms grown from the root"
+  },
+  "tawbat-al-qatil": {
+   "pic": "twotowns",
+   "shows": "a road from a small dark town to a larger one, a staff",
+   "why": "«The learned man and the road», «The land draws near» (ch. 2, 4)"
+  },
+  "umar-ibn-abd-al-aziz-wa-al-siraj": {
+   "pic": "siraj",
+   "shows": "an oil lamp burning beside the treasury's coins, at night",
+   "why": "«The lamp» (ch. 3): the treasury's lamp"
+  },
+  "umar-wa-al-qidr": {
+   "pic": "qidr",
+   "shows": "a cooking pot on a fire at night, a sack of flour",
+   "why": "«The pot», «The flour store» (ch. 2–3); «They saw a fire» (ch. 1)"
+  },
+  "wasiyyat-abi-hanifa-L2": {
+   "pic": "basraroad",
+   "shows": "the sealed testament and the road to Basra between palms",
+   "why": "«Yusuf wanted to return to his city, Basra»; «listen to my testament» (ch. 1)"
+  },
+  "wasiyyat-abi-hanifa-L4": {
+   "pic": "fruittree",
+   "shows": "a tree heavy with fruit beside books",
+   "why": "«knowledge without practice is like a tree without fruit» (ch. 1)"
+  },
+  "wasiyyat-abi-hanifa-samti": {
+   "pic": "basragate",
+   "shows": "the gate of Basra and a sealed counsel",
+   "why": "«The Counsels for Entering Basra» (ch. 3)"
+  },
+  "wasiyyat-abi-yusuf-L5": {
+   "pic": "court",
+   "shows": "an empty ruler's seat under a canopy, a letter",
+   "why": "«On Dealing with the Ruler», «At the Ruler's Court»"
+  },
+  "yunus-wa-al-hut": {
+   "pic": "whale",
+   "shows": "the whale in the dark sea under the moon",
+   "why": "«A prayer from the darkness of the sea» (subtitle)"
+  },
+  "zakariyya-wa-yahya": {
+   "pic": "mihrab",
+   "shows": "the prayer niche with a lamp and a bowl of fruit",
+   "why": "«he used to go in to her in her prayer-niche … he used to see with her food» (ch. 1)"
+  }
+ }
+}

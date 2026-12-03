@@ -270,6 +270,52 @@ def course351(stories):
 
 CAT_START = "// __CATALOG_START__"
 CAT_END = "// __CATALOG_END__"
+COV_START = "// __COVERS369_START__"
+COV_END = "// __COVERS369_END__"
+
+
+def load_covers(stories):
+    """(v369-D) the door's pictures: COVERS369 = {pic: name → data URI, st: story id → "first second", src: collection → name,
+    co: course → "first second"}. The SET of pictures is the files of content/covers/ (<name>.svg, <name>.webp) — a new file needs
+    no code change; content/covers.json maps each story to two of them (`stories`) and may name one not drawn yet (`later`),
+    which leads the day its file is there. A name without a file is dropped here, so the page never asks for a missing picture
+    (a story left with none wears its own generated cover, v340). An SVG is carried as a CSS-ready data URI (double quotes →
+    single, # < > % escaped), a bitmap as base64."""
+    import base64
+    import re
+    d = ROOT / "content/covers"
+    pic = {}
+    if d.exists():
+        for f in sorted(d.iterdir()):
+            if not re.fullmatch(r"[a-z][a-z0-9]*", f.stem):
+                continue
+            if f.suffix == ".svg":
+                t = re.sub(r">\s+<", "><", " ".join(f.read_text(encoding="utf-8").split()))
+                if "'" in t:
+                    raise SystemExit(f"{f}: an apostrophe in the SVG (the picture is carried in single quotes)")
+                t = t.replace('"', "'").replace("%", "%25").replace("#", "%23").replace("<", "%3C").replace(">", "%3E")
+                pic[f.stem] = "data:image/svg+xml," + t
+            elif f.suffix == ".webp":
+                pic[f.stem] = "data:image/webp;base64," + base64.b64encode(f.read_bytes()).decode("ascii")
+    mp = ROOT / "content/covers.json"
+    m = json.loads(mp.read_text(encoding="utf-8")) if mp.exists() else {}
+    have = lambda xs: [x for x in xs if x in pic]
+    later = m.get("later") or {}
+    st = {}
+    ids = {s["id"] for s in stories}
+    for sid, xs in (m.get("stories") or {}).items():
+        if sid not in ids:
+            continue
+        if isinstance(xs, dict):  # v369-P: {pic, shows, why} — the story's own picture (a list under "pic" may add a second)
+            xs = xs.get("pic") or []
+            xs = [xs] if isinstance(xs, str) else xs
+        ys = have(([later[sid]] if sid in later else []) + list(xs))
+        ys = [y for i, y in enumerate(ys) if y not in ys[:i]][:2]
+        if ys:
+            st[sid] = " ".join(ys)
+    src = {k: v for k, v in (m.get("sources") or {}).items() if v in pic}
+    co = {k: " ".join(have(v)[:2]) for k, v in (m.get("courses") or {}).items() if have(v)}
+    return {"pic": pic, "st": st, "src": src, "co": co}
 
 
 def build_shelf_catalog(stories):
@@ -649,6 +695,10 @@ def main():
     if ci == -1 or cj == -1:
         raise SystemExit(f"markers {CAT_START} / {CAT_END} not found in {args.html} — the reader predates wave 127")
     html = html[:ci] + "\n".join([CAT_START, catalog_js, CAT_END]) + html[cj + len(CAT_END):]
+    # (v369-D) the door's pictures, in the code (the hosted copy's app.js): the skeleton's first rows wear them
+    vi, vj = html.find(COV_START), html.find(COV_END)
+    if vi != -1 and vj != -1 and is_full_discovery:
+        html = html[:vi] + "\n".join([COV_START, js("COVERS369", load_covers(stories)), COV_END]) + html[vj + len(COV_END):]
     args.html.write_text(html, encoding="utf-8")
     n_tokens = sum(st["stats"]["tokens"] for st in stories)   # (wave 148) the bodies are strings now
     print(f"Rebuilt {args.html}: {len(stories)} stories, {n_tokens} tokens, "
