@@ -18843,6 +18843,6 @@ demand is one 50–100-ms task (WIN362 draws whole chapters). Nothing was measur
   the per-chapter source notes (50).
 - **Wrong keys left in committed chapters** (the append-only pin keeps them; a later wave re-pins them with the owner's leave; the lines are right):
   23:s4:11, 23:s4:14 «مَنْ» (fix man-istifham, built man); 28:s2:1, 28:s3:15, 28:s3:28 «لَا» (fix la-hijaziyya, built la-nafiya); 28:s3:38 «ضَارَّكَ»
-  (key darr = the shelf's «ضَرّ»); 33:s2:10 «أَقْرَى» (key aqra = the shelf's «أَقْرَع»). Readable but awkward: 18 verb lines in chapters 42–57 close
-  with «وَصِلَتُهُ الْجُمْلَةُ بَعْدَهُ» (the relative's ṣila); from chapter 60 the verb says «وَالْجُمْلَةُ صِلَةُ «مَا»».
+  (key darr = the shelf's «ضَرّ»); 33:s2:10 «أَقْرَى» (key aqra = the shelf's «أَقْرَع»). Readable but awkward: 18 verb lines in chapters 42–65 close
+  with «وَصِلَتُهُ الْجُمْلَةُ بَعْدَهُ» (the relative's ṣila); chapters 60–61 say «وَالْجُمْلَةُ صِلَةُ «مَا»» instead.
 - **Speed**: content only — the chapters ride in the body slices like chapters 1–19; no code changed; the core slice was not re-measured on this branch.
