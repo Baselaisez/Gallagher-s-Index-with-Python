@@ -51,7 +51,24 @@ TITLES = {8: {"en": "Bināʾ: built on sukūn or what stands in for it", "tr": "
           49: {"en": "The verbs in jazm: the particles, the condition and the answer", "tr": "Meczûmât: câzimler, şart ve cevap"},
           50: {"en": "Dropping the condition and the answer", "tr": "Şartın ve cevabın hazfi"},
           51: {"en": "The work of the verb: intransitive, and transitive to one object", "tr": "Fiilin ameli: lâzım ve tek mef'ûle müteaddî"},
-          52: {"en": "Transitive to two and to three objects", "tr": "İki ve üç mef'ûle müteaddî"}}   # (v366-Sh, agent 5) chapters 15+ from src_bina.txt ## 15+ (engine pass: scratch eng2.json)   # (v366-Sh) chapter 12   # (alf365, agent 3) chapter 9
+          52: {"en": "Transitive to two and to three objects", "tr": "İki ve üç mef'ûle müteaddî"},
+          53: {"en": "Dropping an object; «saying» treated as «supposing»", "tr": "Mef'ûlün hazfi; kavlin zan yerine kullanılması"},
+          54: {"en": "The nouns that work as the verb does: the maṣdar", "tr": "Fiil gibi amel eden isimler: masdar"},
+          55: {"en": "The active participle, the intensive forms and the passive participle", "tr": "İsm-i fâil, mübâlağa sîgaları ve ism-i mef'ûl"},
+          56: {"en": "The adjective likened to the participle", "tr": "Sıfat-ı müşebbehe"},
+          57: {"en": "The verbal noun (ism al-fiʿl)", "tr": "İsm-i fiil"},
+          58: {"en": "The adverb and the jarr-phrase that lean on something; the noun of the maṣdar", "tr": "Mu'temid zarf ve câr-mecrûr; ism-i masdar"},
+          59: {"en": "The elative, and the verbs of wonder", "tr": "İsm-i tafdîl ve taaccüb fiilleri"},
+          60: {"en": "Tanāzuʿ: two governors contending for one word", "tr": "Tenâzu"},
+          61: {"en": "Ishtighāl: the verb busied with a pronoun", "tr": "İştigâl"},
+          62: {"en": "The followers: the emphasis (tawkīd)", "tr": "Tevâbi: te'kîd"},
+          63: {"en": "The adjective (naʿt)", "tr": "Na't"},
+          64: {"en": "The explanatory apposition (ʿaṭf al-bayān)", "tr": "Atf-ı beyân"},
+          65: {"en": "The substitute (badal)", "tr": "Bedel"},
+          66: {"en": "Conjunction (ʿaṭf al-nasaq)", "tr": "Atf-ı nesak"},
+          67: {"en": "Section: what follows a vocative", "tr": "Fasıl: münâdânın tâbii"},
+          68: {"en": "What bars a noun from tanwīn (the diptotes)", "tr": "Gayr-i munsarif sebepleri"},
+          69: {"en": "The numerals", "tr": "Aded"}}   # (v366-Sh, agent 5) chapters 15+ from src_bina.txt ## 15+ (engine pass: scratch eng2.json)   # (v366-Sh) chapter 12   # (alf365, agent 3) chapter 9
 src, ns = sys.argv[1], [int(x) for x in sys.argv[2:]]
 J = lambda p: json.load(open(p, encoding="utf-8"))
 def W(p, d): open(p, "w", encoding="utf-8").write(json.dumps(d, ensure_ascii=False, indent=1) + "\n")
