@@ -2234,28 +2234,29 @@ if (!CHROME) {
     if (mismatch.wrong) throw new Error(mismatch.wrong + ' words carry the wrong data-ti');
   });
 
+  /* (CI, 2026-12-03) click368 stands outside the narration check so the check after it can use it too (#refOpen); the same helper, unchanged. */
+  const click368 = async (loc, what) => {
+    /* (v368-S, after 4 of 6 CI runs failed here on 2026-12-03) the precondition the click needs, waited for explicitly: the element attached,
+       brought to the centre of the view (the shelf scrolls sideways and snaps), its box steady over two frames, and the element at its centre
+       the element itself — not a sheet, scrim or toast an earlier check left over it (those are closed the app's own way, closeSheet()).
+       What stood in the way is logged; then the real click. Only if that still does not land, the same handler runs by element.click(). */
+    await loc.waitFor({ state: 'attached', timeout: 30000 });
+    const probe = () => loc.evaluate(async el => { el.scrollIntoView({ block: 'center', inline: 'center' }); const box = () => { const r = el.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(Math.round); };
+      const b0 = box(); await new Promise(res => requestAnimationFrame(() => requestAnimationFrame(res))); const b1 = box(), c = getComputedStyle(el);
+      if (!b1[2] || !b1[3]) return 'no box (display ' + c.display + ', visibility ' + c.visibility + ')'; if (b0.join() !== b1.join()) return 'moving ' + b0 + ' → ' + b1;
+      const t = document.elementFromPoint(b1[0] + b1[2] / 2, b1[1] + b1[3] / 2); if (t && (t === el || el.contains(t))) return '';
+      return 'covered by ' + (t ? t.tagName.toLowerCase() + (t.id ? '#' + t.id : '') + '.' + String(t.className || '').split(' ').slice(0, 2).join('.') : 'nothing (off screen) at ' + b1); }, null, { timeout: 10000 }).catch(x => 'probe: ' + String(x.message || x).slice(0, 80));
+    let why = await probe(); const first = why;
+    for (let k = 0; why && k < 40; k++) { if (/^covered/.test(why)) await page.evaluate(() => { try { closeSheet(); } catch (e) {} document.querySelectorAll('.toast.show, #toast.show').forEach(t => t.classList.remove('show')); }); await page.waitForTimeout(250); why = await probe(); }
+    if (first) console.log('      (v368-S) ' + what + ': ' + first + (why ? '; still: ' + why : '; cleared') );
+    try { await loc.click({ timeout: 8000 }); return; } catch (e) {
+      console.log('      (v368-S) ' + what + ': the click did not land in 8 s (' + (why || 'precondition met') + '); element.click() instead');
+      await loc.evaluate(el => el.click(), null, { timeout: 15000 }); } };
   await check('recorded narration plays the sentence\'s slice, and TTS yields to it', async () => {
     /* (v368-S) GitHub's runner timed out twice on 2026-12-03 (07:31, 13:16) in one of this check's two clicks («locator.click: Timeout 30000ms»,
        no call log; never seen locally, alone or on one core). Neither click is what the check proves (the narration path behind them is): a click
        that does not land in 8 s says WHAT stood in its way (box, the element at its centre, display / visibility) and the same handler runs by
        element.click() — so the next failure names its cause, and an overlay or a slow layout no longer fails the narration proof. */
-    const click368 = async (loc, what) => {
-      /* (v368-S, after 4 of 6 CI runs failed here on 2026-12-03) the precondition the click needs, waited for explicitly: the element attached,
-         brought to the centre of the view (the shelf scrolls sideways and snaps), its box steady over two frames, and the element at its centre
-         the element itself — not a sheet, scrim or toast an earlier check left over it (those are closed the app's own way, closeSheet()).
-         What stood in the way is logged; then the real click. Only if that still does not land, the same handler runs by element.click(). */
-      await loc.waitFor({ state: 'attached', timeout: 30000 });
-      const probe = () => loc.evaluate(async el => { el.scrollIntoView({ block: 'center', inline: 'center' }); const box = () => { const r = el.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(Math.round); };
-        const b0 = box(); await new Promise(res => requestAnimationFrame(() => requestAnimationFrame(res))); const b1 = box(), c = getComputedStyle(el);
-        if (!b1[2] || !b1[3]) return 'no box (display ' + c.display + ', visibility ' + c.visibility + ')'; if (b0.join() !== b1.join()) return 'moving ' + b0 + ' → ' + b1;
-        const t = document.elementFromPoint(b1[0] + b1[2] / 2, b1[1] + b1[3] / 2); if (t && (t === el || el.contains(t))) return '';
-        return 'covered by ' + (t ? t.tagName.toLowerCase() + (t.id ? '#' + t.id : '') + '.' + String(t.className || '').split(' ').slice(0, 2).join('.') : 'nothing (off screen) at ' + b1); }, null, { timeout: 10000 }).catch(x => 'probe: ' + String(x.message || x).slice(0, 80));
-      let why = await probe(); const first = why;
-      for (let k = 0; why && k < 40; k++) { if (/^covered/.test(why)) await page.evaluate(() => { try { closeSheet(); } catch (e) {} document.querySelectorAll('.toast.show, #toast.show').forEach(t => t.classList.remove('show')); }); await page.waitForTimeout(250); why = await probe(); }
-      if (first) console.log('      (v368-S) ' + what + ': ' + first + (why ? '; still: ' + why : '; cleared') );
-      try { await loc.click({ timeout: 8000 }); return; } catch (e) {
-        console.log('      (v368-S) ' + what + ': the click did not land in 8 s (' + (why || 'precondition met') + '); element.click() instead');
-        await loc.evaluate(el => el.click(), null, { timeout: 15000 }); } };
     await toLibrary();
     await click368(page.locator('.lib-card[data-story-id="yunus-wa-al-hut"]'), 'the Yunus card');
     await page.waitForSelector('.sentence .word', { timeout: 10000 });
@@ -2308,7 +2309,7 @@ if (!CHROME) {
     // while its chapter has a recording — half-wired narration falls back.
     const second = await page.evaluate(() => !!SEN_AUDIO.get(CHAPTERS[0].sentences[1].id));
     if (second) throw new Error('a sentence with no span was mapped to the recording');
-    await page.locator('.sentence').nth(1).locator('.play:not(.irab-btn)').click();
+    await click368(page.locator('.sentence').nth(1).locator('.play:not(.irab-btn)'), 'the second sentence\'s play button');
     // (The fallback guarantee is the SEN_AUDIO assert above — the un-spanned
     // sentence never enters the narration path at all.)
     } finally {
@@ -2321,13 +2322,13 @@ if (!CHROME) {
         buildSenAudio();
       });
     }
-    await page.locator('#backLib').click();
+    await click368(page.locator('#backLib'), 'the back-to-library button');
     await page.waitForSelector('.lib-card', { timeout: 10000 });
   });
 
   await check('a grammar topic can be reviewed like a word', async () => {
     await page.evaluate(() => { state.deck.length = 0; persistDeck(); });
-    await page.locator('#refOpen').click();
+    await click368(page.locator('#refOpen'), 'the grammar reference button');
     await page.waitForSelector('.sheet.show .ref-list', { timeout: 10000 });
     await page.locator('.ref-list [data-note]').first().click();
     await page.waitForSelector('.gnote [data-note-save]', { timeout: 10000 });
