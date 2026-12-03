@@ -306,6 +306,9 @@ def load_covers(stories):
     for sid, xs in (m.get("stories") or {}).items():
         if sid not in ids:
             continue
+        if isinstance(xs, dict):  # v369-P: {pic, shows, why} — the story's own picture (a list under "pic" may add a second)
+            xs = xs.get("pic") or []
+            xs = [xs] if isinstance(xs, str) else xs
         ys = have(([later[sid]] if sid in later else []) + list(xs))
         ys = [y for i, y in enumerate(ys) if y not in ys[:i]][:2]
         if ys:
