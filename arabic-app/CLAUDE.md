@@ -18881,3 +18881,123 @@ al-dānī (v365-N) were. Everything here is `pending-scholarly-review`.
 - **Not done / not verified.** The whole suite (the merge runs it); the refit chain (no corpus content changed, but 1,001 engine lines
   did — a generator or pin that reads the outer `Murib.line` over the corpus other than the v345 roles check was not re-measured); the
   hosted copy in a browser (only its slice sizes); a real phone; the Turkish page and the dark / sepia themes by eye; the 122 unprobed rules.
+
+## v368-V — voice: «Dinle» on every Arabic line, an open voice one switch away, the teacher's recordings (tag `voice368`)
+
+The owner lists «Voice» among what is left; no Azure resource exists, so v355's adapter stays unused. What could honestly be done
+without a paid key, in three parts. **No human has heard any of it** — every statement about a voice below is a measurement or a
+quotation, never a judgement of its sound. Scratch (scripts, logs, the sample): `…/scratchpad/v368/voice/`.
+
+**1. The device's voice, asked as well as it can be — `class Say368` (ONE block before `v366-D BEGIN`) beside `Voice347`.**
+- **One helper.** `Say368.btn(text)` is a «Dinle» button for any page (`Say368.btn(text, true)` writes the word too); one delegated
+  listener, bound on first use. Pages owned by others are NOT edited: `Say368.LINES[<lab id>]` names a page's Arabic lines by CSS
+  selector and the lab's body is watched (one MutationObserver, connected by a wrapper of `renderLabBody`, only while such a page
+  is open) — lines get a floated 44 px button, 16 at once and the rest in 24 ms timer slices. The Jumla and Zabt labs get one row
+  before `#jumlaOut` / `#dabtOut`. Every existing page button (`data-j365-say`, `data-s365-say`, `data-s365-sen`, the word sheet's)
+  reaches the same code because `Voice347.say` hands every call but the story sentence to `Say368.say`.
+- **The audit** (`audit.js`; one unit of each page drawn, then every unit of both courses): İbârât, Müteallikāt, Harfler and Qaṭr
+  already had a button on their main lines; the Iẓhār and Alfiyya units, the book lines of İbârât / Müteallikāt, Harfler's group
+  lines, the Jumla lab's sentence and the Zabt lab's reading had none. Given «Dinle»: **Iẓhār 557 lines (100 units) + Alfiyya
+  2,727 (72 units) + 18 book lines + 92 group lines + 2 lab rows = 3,396.** Left without, on purpose: headings, captions (a story's
+  title under an example), the 80-row verb + preposition frequency table, the short sense labels of a closed card, the Jumla lab's
+  per-word iʿrāb lines. The Mughnī card (tmp/mughni368) already uses `Jana365.say` on its lines: nothing to add
+  (`…/scratchpad/v368/handoff-to-merge.md` has the one optional selector line and the merge notes).
+- **What the voice is SENT** (never what is shown). A story sentence: `Say368.sentence(sen)` = `Voice347.sentence(sen)` (it IS that
+  object when «vakıf» is off and the sentence has none of ٱ ۥ ۦ ٓ or a year's م / هـ: 7,624 of 7,628 sentences). A line:
+  `Say368.line(text)` = (a) the vowelled form the app holds — a Qaṭr example by its «our vowels» column when that is the same words
+  letter for letter (102 of the 120 that carry one; the map is built on the first press after the Qaṭr data was parsed); a TYPED
+  sentence by `DabtEngine.vowel(text, "full")` unless the learner typed the vowels (≥ half the letters marked) — and the row
+  shows the exact text that is read, marked «motorun harekesi (otomatik)»; (b) `Say368.SEND` then `SEND347` (whose 15 rows are
+  pinned and unchanged): footnote marks «(١)» dropped, إلخ → إِلَى آخِرِهِ, اهـ → اِنْتَهَى, a year's هـ / م, ص / ج before a number,
+  a pause between the numbers of «١/ ١٨» and «٤:١٠», the e-texts' «...» and a bayt's line break → a pause, the page's own signs
+  (+ →), ٱ → ا, ۥ → و, ۦ → ي, ٓ dropped, Latin letters dropped. **Numbers stay digits** (Arabic-Indic, v347): spelling them out
+  needs the counted noun's gender and case, which the app cannot assert — the device voice reads them (7 story sentences carry one).
+  An unvowelled book line (all 555 Harfler lines, every Alfiyya line, half of Qaṭr's) is sent as the book has it and the first such
+  press of a session says so («ses, harekeleri kendi tahminiyle okur») — DabtEngine is used for typed text only.
+- **«Vakıf»** (`qissa-waqf368`, Settings and the voice sheet, **off by default** — v349's «every written vowel is read» stands): on,
+  the word before `. ؟ !` and the last word are sent in their pausal form by `WaqfEngine.pause` (Qaṭr's rules: sukūn, tanwīn
+  dropped, -an → ā); for the voice a tāʾ marbūṭa stays «ة» with no vowel and «ءً» becomes «ءَا»; a hemistich end (•) and an
+  unvowelled word are left alone. ≈ 0.9 ms a sentence at 4× CPU.
+- **Highlight.** Stories: unchanged (word from boundary events, else the sentence). A line: the pressed button and its line are lit
+  (`.say368-lit`); when the line is plain text and its words are the sent words one for one, each word is wrapped while it is read
+  and marked from boundary events; the line's DOM is restored when the voice ends, errs or is superseded. A second press stops.
+- **The picker** (`Voice347.rank` / `hint`): on the device before online (an online voice last of all while offline), a formant
+  voice (eSpeak, «compact») after both; then a man's voice before an unknown one before a woman's — told from the voice's NAME
+  (Apple's and Microsoft's Arabic voice names, written from memory of their lists, unverified here; Google's Android voices carry
+  codes, so they rank as unknown) — then a name that says enhanced / premium / neural / natural, then ar-SA, ar-EG, other, bare
+  «ar». The v347 order is unchanged for names that say nothing. The sheet shows each voice's hint, says that nothing was judged by
+  ear, and carries speed (0.6–1.2) and «vakıf»; Settings' «Arapça ses» group carries the same two controls. The web utterance now
+  takes the chosen voice's own locale, and a synthesiser left paused is resumed before it is asked to speak.
+- **No Arabic voice:** `.nv347` keeps v347's two lines and adds «Adım adım (Android)» — four steps in en and tr (Settings → System
+  → Languages → Text-to-speech output, Samsung's General management path, or the Settings search box; the engine «Speech
+  Recognition & Synthesis from Google»; ⚙ → Install voice data → Arabic; back to Qissa) — and **«Yeniden dene»**
+  (`Voice347.recheck`): the engine is asked anew without a reload. The menu names were not checked on a phone.
+
+**2. The open voices, re-checked for what changed since v364-V** (the Hub's API: 279 text-to-speech models listed for Arabic /
+«arabic», 148 created or modified since 2026-11-26; cards read as untrusted text in `…/v368/voice/hf/cards`):
+| model | verdict |
+|---|---|
+| oddadmix/tiny-voca-arabic-v2.1 (created 11-24, changed 12-02) | **RUN — passes the measured bar** (below) |
+| oddadmix micro- / nano- / pico- / femto- / atto-voca-arabic (12.4 – 3.8 MB) | the same recipe, smaller; not run |
+| abdullah/tiny-voca-ar-v2 (12-02; Apache-2.0, reads tashkīl as written, 21 + 17 MB) | OUT by its own card: «Not cleared for client use. The voice-rights question is open»; 343 text rows «carry no clear redistribution licence»; «UTMOS is about 2» |
+| batteryphil/tiny-voca-arabic-v2.1-prime | a re-quantisation of the same weights; not run |
+| Trelis/egyptian-arabic-tts-research | OUT — CC BY-NC 4.0, Egyptian |
+| 314rock/supertonic-3-prk | Supertonic 3 again (v355: it overrides written vowels) |
+| gabrione/pocket-tts-phonemes-multilang, yours-research/Sona-1, neugi-com/swarai, … | no Arabic |
+
+**tiny-voca-arabic v2.1, voice `sm3`, fed the app's own reading** (same 30 sentences and measure as v355 / v364: Whisper-small
+int8 through sherpa-onnx 2.0.3, letter error on bare letters; calibration = kareem fed the app's reading, 5.1 %, 2 inner long vowels):
+| bar | measured |
+|---|---|
+| 1 licence | model card «License — Apache-2.0» and the repository's LICENSE (Apache 2.0; pinned by sha256); training corpus `oddadmix/tiny-voca-arabic-v2.1-dataset` «License — Apache-2.0». **Flag:** the corpus is «eight synthetic voices» and neither card names what generated them (the v1 / v2 repositories answer 401). Only the audio would ship — the model runs at build time |
+| 2 letters heard | **2.7 %** (nm2 4.1 %, am6 4.9 %, pm2 8.7 %); a second pass without the recogniser's 6-tokens-a-second limit: the same |
+| 2 short vowels said long | 1 (لذريق), calibration 2 |
+| 2 emphatics | ص 17/17 · ض 3/3 · ط 3/3 · ظ 2/2 (ق 18/18, ع 31/31, ح 15/15) |
+| 3 a man's voice | the card: «sm3 — Story — male»; median F0 151 Hz (autocorrelation over 8 files; nm2 167, am6 158) |
+| 4 CPU / size | 0.116 s of compute a second of audio (4 threads, machine load ≈ 10) → the shelf's 16.3 h ≈ 1.9 h; ONNX 21.4 MB, 4.5 M parameters |
+It takes PHONEMES (49 symbols with sˤ dˤ tˤ ðˤ, a backed ɑ, a dark lˤ), so what it says is `voice_eval.g2p`, not its own guess.
+- **Wired, OFF:** `tools/voice_tinyvoca.py` (`tokens()` = the reading in the model's format — backing of a / aː beside ص ض ط ظ ق
+  and after خ غ ر, the dark lām of الله unless a kasra precedes, one stress a word; `--selftest` needs neither model nor network:
+  over the 30 sentences the tokens ARE the reading phoneme for phoneme; `--fetch` downloads `onnx/model.onnx`, `onnx/model.json`,
+  `LICENSE` at the pinned revision `8562a4e…`, sha256 checked, into `$TINYVOCA_DIR` or `~/.cache/qissa/…`; nothing of the
+  repository's Python is executed; `TINYVOCA_VOICE`, default `sm3`). `tools/voice_app.py --engine tinyvoca` (index voice
+  `tinyvoca368`, chapter keys end `-tinyvoca`, stops with «nothing was downloaded» when the model is absent). Pages workflow:
+  `voice_engine` accepts `tinyvoca` (then `pip install numpy onnxruntime` + `--fetch` run in the render step); **`app_voice` stays
+  'false', `voice_engine` 'espeak'**. The page's «bu nedir?» note for that voice is `o368Note` (en / tr: open neural voice,
+  synthetic, «no human ear has checked it»). No model file is in the repository; the downloads were deleted after the test.
+- **The sample for the owner's ear** (the same Level-1 opening as every earlier sample, 30 s, AAC 16 kHz 24 kb/s):
+  `…/scratchpad/v368/voice/sample-tinyvoca-sm3.m4a`. To ship after a yes: deploy with `app_voice: true, voice_engine: tinyvoca`
+  (the workflow that RUNS is main's copy — v349's merge note).
+- **Not established:** the sound (by any ear); what generated the synthetic corpus; whether the phrase-final case endings the
+  app's reading sends are said — the model was trained on pausal phrase ends and the recogniser writes no vowels; the whole
+  shelf was not rendered with it (30 sentences and the sample only); ONNX Runtime on a CI runner.
+
+**3. The teacher's recordings.** `docs/seslendirme-kilavuzu.md` (tr, one page: the phone, how to read — one file a chapter, a full
+second of silence after every sentence —, the file names `<story-id>-ch<N>.m4a`, how the app cuts, what happens to the files).
+`tools/narration_import.py`: `--names [--level N]` (949 chapters, ≈ 659 minutes at 10 letters a second), `--script ID`,
+`FOLDER` → decode (ffmpeg; mono 24 kHz) → pauses from the recording's own noise floor and voice level (10 ms frames, ≥ 350 ms) →
+N − 1 cuts chosen by a DP over the pauses against each sentence's share of the letters, longer pauses preferred; FEWER pauses than
+needed → nothing is cut. It writes `report.html` (▶ plays each sentence's slice) and `alignment.json`, with ⚠ where the length
+does not fit, a longer pause sits inside a sentence than at its end, or another cut fits almost as well. **A pack is written only
+for a chapter whose entry says `"confirmed": true`**, or with `--accept-clean` for chapters without ⚠ — the studio's own pack
+(`qissa-narration-<story>-ch<N>.zip`), which the page imports and `tools/narration_pack.py` ships. No story file is touched.
+`--selftest` (synthetic tones on a real chapter): clean → every cut inside the 120 ms of air and a pack `narration_pack.py`
+accepts; breaths inside sentences → the same cuts; a missing pause → refused; a long inner pause → ⚠ until confirmed.
+Tried on tones and on an AAC round trip only — never on a human recording.
+
+**Speed.** Core slice 0.509 → 0.509 MB gz (the same file, `d1-36368e0989`); app.js 1.876 → 1.886 MB gz (the block: 25 KB of code
+and strings, parsed, not run). Nothing at boot: on a fresh page no style, observer, listener or map exists (`speed368.js`); the
+block's top level is the class, one wrapper and two string tables. At 4× CPU, one session, interleaved, median of 25 (the five
+largest units): an Alfiyya unit of 66–107 lines draws in 32.1 ms without the buttons and 37.0 ms with them (the first slice of 16:
+1.9 ms, worst 3.3; later slices in their own timer tasks); an Iẓhār unit 22.7 → 26.4 ms. The first press of a line 44 ms; the
+Jumla row's press 46–52 ms, of which `DabtEngine.vowel(…, "full")` is the bulk. 200 story sentences: `Voice347.sentence` 23.7 ms,
+`Say368.sentence` 25.5 ms («vakıf» on: 176 ms). No engine was touched, so no sentence is read slower.
+
+**Smoke** (ONE block after `// ── v368-Q checks END`): «v368-V — voice: «Dinle» on every Arabic line…» (a fake synthesiser),
+«v368-V — the teacher's recordings…» (the self-test, the guide), «v368-V — an open voice is ONE switch away…». Older checks
+changed: none (v347 ×6, v349 ×2, v355, v365 ×5, v368-Q ×2, v366 design, v367 speed IX re-run green with this code).
+`check_i18n.py` clean; `inventory.py --check`: nothing lost (no content changed — no refit needed).
+
+**For the owner.** (1) Listen to `sample-tinyvoca-sm3.m4a` beside the earlier samples; (2) if it is to ship, decide whether the
+unnamed generator of its training voices is acceptable (or ask its author); (3) on an Android phone: do the four steps match the
+menus, which voice does «Otomatik» pick, is «vakıf» audible; (4) a reader for the recordings — the guide and the import are ready.

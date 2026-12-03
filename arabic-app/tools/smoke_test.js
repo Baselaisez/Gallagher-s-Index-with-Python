@@ -22105,19 +22105,20 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
         out.waqf = [Say368.line('ذَهَبَ الطَّالِبُ إِلَى الْمَدْرَسَةِ. وَرَأَى مُعَلِّمًا كَبِيرًا'), Say368.line('جَاءَ زَيْدٌ؟ نَعَمْ، جَاءَ زَيْدٌ'), Say368.line('رَأَيْتُ سَمَاءً'), Say368.line('ذهب الطالب')];
         Say368.setWaqf(false); out.noWaqf = Say368.line('جَاءَ زَيْدٌ.');
         // 4 — the pages
-        const alf = [...Alfiyya358.data().byId.values()].find(x => x.ex && x.ex.length && x.rul && x.rul.length); Alfiyya358.open(alf.id); await w(60);
+        const alf = [...Alfiyya358.data().byId.values()].find(x => x.ex && x.ex.length && x.rul && x.rul.length); Alfiyya358.open(alf.id); const first = document.querySelectorAll('#labBody [data-d368] > .say368').length;   /* the first slice is there at once */
+        const settled = async () => { for (let k = 0; k < 80 && Say368._t; k++) await w(25); }; await settled();
         const SEL = Say368.LINES.alfiyya; const body = document.getElementById('labBody');
-        out.alf = { lines: body.querySelectorAll(SEL).length, btns: body.querySelectorAll('[data-d368] > .say368').length, v: body.querySelectorAll('.alf-v[data-d368]').length, r: body.querySelectorAll('.alf-r[data-d368]').length, tap: Math.min(...[...body.querySelectorAll('[data-d368] > .say368')].slice(0, 6).map(b => Math.min(b.getBoundingClientRect().width, b.getBoundingClientRect().height))), wide: document.documentElement.scrollWidth > innerWidth + 1 };
+        out.alf = { first, slice: Say368.SLICE, lines: body.querySelectorAll(SEL).length, btns: body.querySelectorAll('[data-d368] > .say368').length, v: body.querySelectorAll('.alf-v[data-d368]').length, r: body.querySelectorAll('.alf-r[data-d368]').length, tap: Math.min(...[...body.querySelectorAll('[data-d368] > .say368')].slice(0, 6).map(b => Math.min(b.getBoundingClientRect().width, b.getBoundingClientRect().height))), wide: document.documentElement.scrollWidth > innerWidth + 1 };
         const v = body.querySelector('.alf-v[data-d368]'), btn = v.querySelector('.say368'), before = v.innerHTML, n0 = S.utts.length; btn.click(); await w(10);
         const u = last(); out.line = { spoke: S.utts.length - n0, same: u.text === Say368.line(Say368.textOf(btn)), pause: /،/.test(u.text) && !/\n|\.\.\./.test(u.text), lit: v.classList.contains('say368-lit'), on: btn.getAttribute('aria-pressed'), words: v.querySelectorAll('.w368').length === u.text.split(/\s+/).length };
         u.onboundary({ charIndex: u.text.indexOf(' ', u.text.indexOf(' ') + 1) + 1, name: 'word' }); out.line.word = [...v.querySelectorAll('.w368')].findIndex(s => s.classList.contains('on'));
         u.onend(); out.line.restored = v.innerHTML === before && !v.classList.contains('say368-lit') && !btn.classList.contains('say368-on');
         btn.click(); await w(5); const n1 = S.utts.length; btn.click(); out.line.stop = S.utts.length === n1 && !btn.classList.contains('say368-on') && !document.querySelector('.say368-lit');
-        const iz = Izhar351.data(), ix = [...iz.byId.values()].find(x => x.book) || [...iz.byId.values()][5]; Izhar351.open(ix.id); await w(60);
+        const iz = Izhar351.data(), ix = [...iz.byId.values()].find(x => x.book) || [...iz.byId.values()][5]; Izhar351.open(ix.id); await settled();
         out.iz = { lines: document.querySelectorAll('#labBody ' + Say368.LINES.izhar.split(', ').join(', #labBody ')).length, btns: document.querySelectorAll('#labBody [data-d368] > .say368').length };
-        const ib = Sila365.ib().entries.find(e => e.book && e.book.length); Sila365.open('ib', ib.id); await w(60); out.sila = document.querySelectorAll('#labBody .s365-book > .s365-ar[data-d368] > .say368').length;
+        const ib = Sila365.ib().entries.find(e => e.book && e.book.length); Sila365.open('ib', ib.id); await w(40); await settled(); out.sila = document.querySelectorAll('#labBody .s365-book > .s365-ar[data-d368] > .say368').length;
         // a page's own button: its line is lit; a Qaṭr example goes with our vowels when they are the same letters
-        Jana365.open('J22'); await w(250); const jb = document.querySelector('#labBody .j365b [data-j365-say]'), n2 = S.utts.length; jb.click(); await w(10);
+        Jana365.open('J22'); await w(250); await settled(); const jb = document.querySelector('#labBody .j365b [data-j365-say]'), n2 = S.utts.length; jb.click(); await w(10);
         out.jana = { spoke: S.utts.length - n2, lit: !!document.querySelector('#labBody .say368-lit'), on: jb.classList.contains('say368-on'), intro: document.querySelectorAll('#labBody .j365-i[data-d368] > .say368').length }; Voice347.stop(); out.jana.off = !document.querySelector('.say368-lit, .say368-on');
         const qd = Qatr368.data(), qe = qd.r.flatMap(x => x[8]).filter(e => e[5]), q1 = qe.find(e => Say368.key(e[5]) === Say368.key(e[0]) && e[5] !== e[0]), q2 = qe.find(e => Say368.key(e[5]) !== Say368.key(e[0]));
         out.qatr = { n: Say368.vmap().size, of: qe.length, ours: Say368.line(Voice347.clean(q1[0])) === Say368.clean(q1[5]), kept: !q2 || Say368.line(q2[0]) === Say368.clean(q2[0]), bad: [...Say368.vmap()].filter(([k, x]) => Say368.key(x) !== k).length };
@@ -22132,7 +22133,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
         const r2 = document.querySelector('.say368-row[data-for=dabt]'), n4 = S.utts.length; r2.querySelector('.say368').click(); await w(20);
         out.dabt = { spoke: S.utts.length - n4, full: last().text === Say368.clean(DabtEngine.vowel('كان الرجل تاجرا في البصرة', 'full').words.map(x => x.out || x.w).join(' ')) }; Voice347.stop();
         // 6 — no Arabic voice
-        voices([{ voiceURI: 'en', name: 'English', lang: 'en-US', localService: true }]); Alfiyya358.open(alf.id); await w(60);
+        voices([{ voiceURI: 'en', name: 'English', lang: 'en-US', localService: true }]); Alfiyya358.open(alf.id); await settled();
         const n5 = S.utts.length, b5 = document.querySelector('#labBody [data-d368] > .say368'); b5.click(); await w(10);
         const box = document.querySelector('#labBody .nv347'); out.none = { spoke: S.utts.length - n5, box: !!box, steps: box ? box.querySelectorAll('.nv368 ol li').length : 0, li: box ? box.querySelectorAll('.nv347-fix li').length : 0, en: box ? box.textContent : '' };
         b5.click(); await w(10); out.none.once = document.querySelectorAll('#labBody .nv347').length;
@@ -22158,7 +22159,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       W.forEach((x, i) => { if (C[i] !== x) throw new Error('row ' + i + ': «' + C[i] + '» for «' + x + '»'); });
       if (!r.sent.sens || r.sent.diff > 12 || r.sent.odd || r.sent.wbad || r.sent.wsame > r.sent.wq * 0.5) throw new Error('the sentence path: ' + JSON.stringify(r.sent));
       if (r.waqf.join('|') !== 'ذَهَبَ الطَّالِبُ إِلَى الْمَدْرَسَة. وَرَأَى مُعَلِّمًا كَبِيرَا|جَاءَ زَيْدْ؟ نَعَمْ، جَاءَ زَيْدْ|رَأَيْتُ سَمَاءَا|ذهب الطالب' || r.noWaqf !== 'جَاءَ زَيْدٌ.') throw new Error('vakıf: ' + JSON.stringify([r.waqf, r.noWaqf]));
-      if (!r.alf.lines || r.alf.btns !== r.alf.lines || !r.alf.v || !r.alf.r || r.alf.tap < 43.5 || r.alf.wide) throw new Error('the Alfiyya unit: every line a 44 px button, no sideways scroll: ' + JSON.stringify(r.alf));
+      if (!r.alf.lines || r.alf.btns !== r.alf.lines || r.alf.first !== Math.min(r.alf.lines, r.alf.slice) || !r.alf.v || !r.alf.r || r.alf.tap < 43.5 || r.alf.wide) throw new Error('the Alfiyya unit: every line a 44 px button, no sideways scroll: ' + JSON.stringify(r.alf));
       if (r.line.spoke !== 1 || !r.line.same || !r.line.pause || !r.line.lit || r.line.on !== 'true' || !r.line.words || r.line.word !== 2 || !r.line.restored || !r.line.stop) throw new Error('a pressed line: ' + JSON.stringify(r.line));
       if (!r.iz.lines || r.iz.btns !== r.iz.lines || r.sila < 1) throw new Error('the Iẓhār unit / the book line of İbârât: ' + JSON.stringify([r.iz, r.sila]));
       if (r.jana.spoke !== 1 || !r.jana.lit || !r.jana.on || !r.jana.off || r.jana.intro < 1) throw new Error('a page\'s own button: ' + JSON.stringify(r.jana));

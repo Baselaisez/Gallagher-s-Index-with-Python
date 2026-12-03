@@ -53447,8 +53447,9 @@ class Say368 {
   static key(t){ return stripAr(String(t || "").normalize("NFC")).replace(/[^ء-ي]+/g, " ").trim(); }
   static marks(t){ const L = (String(t).match(/[ء-ي]/g) || []).length, H = (String(t).match(/[ً-ْ]/g) || []).length; return L ? H / L : 1; }
   // (2) the VOWELLED form the app already holds for a book's example (Sharḥ Qaṭr al-Nadā's: «our vowels», review pending) — used only when
-  // it is the same words letter for letter; the map is built on the first press, from the page's lazy data
-  static vmap(){ if (this._vm) return this._vm; let d = null; try { d = Qatr368.data(); } catch (e) { d = null; } if (!d) return null;
+  // it is the same words letter for letter; the map is built on the first press AFTER the Qaṭr page or card has parsed its lazy data
+  // (a press elsewhere never pays for that parse — and no Qaṭr example is on screen before it)
+  static vmap(){ if (this._vm) return this._vm; let d = null; try { d = Qatr368._d; } catch (e) { d = null; } if (!d) return null;
     const m = new Map(); d.r.forEach(x => (x[8] || []).forEach(e => { if (e[5] && this.key(e[5]) === this.key(e[0])) m.set(this.key(e[0]), e[5]); })); return (this._vm = m); }
   static vowelled(t){ if (this.marks(t) > 0.7) return t; const m = this.vmap(); return (m && m.get(this.key(t))) || t; }
   // a TYPED sentence: the learner's own vowels when the sentence carries them, else DabtEngine's full reading (automatic; shown beside the button)
@@ -53574,9 +53575,12 @@ class Say368 {
     if (this._ob) this._ob.disconnect(); this._at = body;
     this._ob = new MutationObserver(() => { if (this._q) return; this._q = true; Promise.resolve().then(() => { this._q = false; try { this.dress(); } catch (e) {} }); });
     this._ob.observe(body, { childList: true, subtree: true }); this.dress(); }
-  static dress(){ const lab = conjState.lab, sel = this.LINES[lab], body = this._at; if (!body || !body.isConnected) return 0; let n = 0;
-    if (sel) body.querySelectorAll(sel).forEach(el => { if (el.dataset.d368 != null || el.closest("button, summary")) return; el.dataset.d368 = "";
-      if (!/[ء-ي]{2}/.test(el.textContent)) return; el.insertAdjacentHTML("afterbegin", this.btn("")); n++; });
+  // SLICE lines at once (what is on screen), the rest in timer slices — a unit of a hundred lines must not make one long task
+  static SLICE = 16;
+  static dress(all){ const lab = conjState.lab, sel = this.LINES[lab], body = this._at; if (!body || !body.isConnected) return 0; let n = 0;
+    if (sel && (all || !this._t)) { const todo = [...body.querySelectorAll(sel)].filter(el => el.dataset.d368 == null);
+      todo.slice(0, all ? todo.length : this.SLICE).forEach(el => { el.dataset.d368 = ""; if (el.closest("button, summary") || !/[ء-ي]{2}/.test(el.textContent)) return; el.insertAdjacentHTML("afterbegin", this.btn("")); n++; });
+      if (!all && todo.length > this.SLICE) this._t = setTimeout(() => { this._t = 0; try { this.dress(); } catch (e) {} }, 24); }
     const id = this.ROWS[lab], out = id && document.getElementById(id);
     const old = out && out.previousElementSibling && out.previousElementSibling.querySelector(".say368-read");   // a reading shown for an earlier sentence goes when the sentence changes
     if (old && !old.hidden && old.dataset.src !== (conjState[lab] || "").trim()) old.hidden = true;
