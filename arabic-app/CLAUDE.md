@@ -19885,3 +19885,35 @@ sentences equal. Door (v369-P's `meas.js`, 3 + 3): usable 1,050 → 1,255 ms, st
 trees (2 + 3) and in the door subset in order; the one failure on record (v368-S `door_list.log`) did not come back — not traced to a branch.
 **Subsets run** (no whole suite): door 71 + v368-D + v369-D in the list view 69 / 4 and the rows view 70 / 3 (the subset's own «back to library»,
 «premium L4 sibling», «v340 sheet frame»; v351 in the list run before the chip fix); 25 engine patterns 108 / 0. READY FOR WHOLE SUITE.
+
+## v369 fix — the five failures of the merged tree's whole suite (2026-12-03)
+
+On a0a9162 (`…/scratchpad/v369/fix/`, PROGRESS.md is the trace). The whole run (`v369/whole/run1.log`) gave 689 / 5. Each cause was found by
+running the check alone on a0a9162, on the three branch tips and on 7c66c17 (`cause.log`, the probe `p/nat.js` = the check's natMis loop).
+**1 «wave 190 — لا before the passive»** (`يَا زَيْد لَا تُخْدَع` → تُخْدَعُ/jazm): the VOWEL branch alone. The check calls `DabtEngine.vowel(t)`
+with no mode → `Tashkil369.passEnd` (endings mode), which lacked the full pass's guard (2) — the engine's jazm after its jāzim (Qaṭr: لَا
+الطَّلَبِيَّةُ تَجْزِمُ). Now passEnd keeps the engine's word when its rule is jazm and the model's slot mark differs.
+**2 «v332 — the naʿt must agree with its head in case»** (natMis 114 > 20): the ROLES branch alone. `Nahw369.post` (officeNamed) hedged
+«وَالظَّاهِرُ أَنَّهُ نَعْتٌ» back onto 95 shelf nouns whose case differs from the head's — the naʿt the inner engines had withheld
+(MansubEngine.natMismatch / veto). `Nahw369.natOff`: no hedged naʿt where the WRITTEN cases of the word and its head (`d.out[i].head`)
+differ (al-Ājurrūmiyya: the naʿt follows its head in its iʿrāb), except the sound feminine plural's kasra beside a naṣb (Kāfiya 2:s13 —
+«أَيَّامًا مَعْدُودَاتٍ»); rows the Jumla lab vowelled itself (`Typed368`; `Nahw369.eng`, a WeakSet filled in `jumlaGen367`) have no written
+case and keep the hedge. natMis 114 → 19 (= 7c66c17's 19 words). `Yaqin369.CAL` re-fitted on the TRAIN sūras (the block's own rule after a
+Murib change; `roles_calibrate.py cal` on the merge's R1.jsonl reproduces the shipped table exactly): 4 OPEN cells change («v|-», «v|-|nat»
+new, «v|nat?», «v|nat?|nat» gone), the 44 certain cells are identical.
+Measured (DEV / TRAIN only): DEV roles bare identical; vowelled first 3,265 =, right-or-offered 3,946 =, wrong 279 → 276, certain 869 / 875 =.
+TRAIN vowelled (in-sample for CAL): first 11,823 → 11,822, right-or-offered 14,464 → 14,461, wrong 751 → 744 (lost: «الْعَزِيزُ» after
+«بَيْنَهُمَا», a wrong head; «الْحَقُّ» ×2 offered → wrong: with the hedge gone an inner engine names نَائِبُ فَاعِلٍ). DEV typed roles identical;
+endings typed less the endings 1,668 → 1,669 of 2,279; the rest of eval_typed_ml identical. **Expected on the LOCKED sets (not read):** roles
+bare unchanged; vowelled first 0 (−1 possible), right-or-offered 0 to −1, wrong −1 to −3, certain unchanged — the «v369-T roles» pins are the
+final read's exact figures, so that check may fail by one on a vowelled floor; locked vowels: only «less the endings» can move (not pinned).
+**3–5 the speed checks.** Alone, alternated with 7c66c17, the merged tree is NOT slower: v358 fails 2 of 3 on BOTH trees at load 1.4–1.9
+(page / unit samples 81–251 ms; the opens' cost is layout, the same on both trees); v362 6 / 6 pass on both (jump 53–56, deep link 119–135);
+v367 in-page the merged tree's first reading, skeleton and whole equal the base's (Tashkil369 14–20 ms, Nahw369.post 1–6, Yaqin369.card 2–8 of
+a reading). In the whole run every other timed check was equal or faster than in v368's, and only the LAST two (v362, v367) were 1.3–2×
+slower — the run's late conditions; a heavy DEV-side workload in the main page first (`hv.js`) did not reproduce it. Cuts made anyway (same
+answers: the typed DEV evals equal before / after, the stepped page's hash identical): (1) `Jumla367.run` ends a slice at the first step that
+holds rows, so the skeleton is painted at once rather than after the next steps that still fit in 40 ms — skeleton 448 / 409 / 440 → 332 /
+351 / 367 ms in-page; the check alone: v367 3 / 3 PASS (skeleton 424 / 357 / 363) where 7c66c17 passed 2 / 3 (577 / 468 / 417); (2) `Bmp369`
+stands aside while a sheet is open or the door is not on screen (a stylesheet swap — a whole-door restyle — had landed inside the Alfiyya
+open). Not cut: the Alfiyya course's open (pre-existing layout cost, both trees), the first reading's Warm341 pieces.

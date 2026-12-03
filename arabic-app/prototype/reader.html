@@ -19219,7 +19219,7 @@ const Jumla367 = {
     const tick = () => { if (my !== this.gen) return; const o = document.getElementById("jumlaOut"); if (!o) { this.busy = 0; return; }
       if (conjState.jumla !== s || state.uiLang !== lang) { this.run(); return; }
       const t0 = performance.now(); let r; this.busy = my;
-      try { if (!g) g = jumlaGen367(); do { r = g.next(); if (!r.done) last = r.value; } while (!r.done && performance.now() - t0 < (window.__QISSA_JUMLA367_B || 40)); }
+      try { if (!g) g = jumlaGen367(); do { r = g.next(); if (!r.done) last = r.value; } while (!r.done && performance.now() - t0 < (window.__QISSA_JUMLA367_B || 40) && (painted || !last || !last.rows.length)); }   /* (v369 fix) the first step that holds rows ends the slice: the skeleton is painted at once, not after the next steps that still fit in the 40 ms (the same steps, the same order) */
       catch (e) { this.busy = 0; renderJumlaOut(); this.done(); return; }
       if (r.done) { this.busy = 0; renderJumlaOut({ s367: s, lang367: lang, h: r.value }); this.done(); return; }
       /* the skeleton paints at once, then at most every 200 ms (each paint is a layout: painting every slice cost a third more) */
@@ -55416,6 +55416,7 @@ const Bmp369 = { q: null, url: {}, busy: false, done: false, px: 0, n: 0, swaps:
   // a few pictures per idle slice (while the slice has time), the sheet rewritten after the first 24, after 60 and at the end
   step(d){ try {
     if (window.__QISSA_QUIET_OFF === true) { this.busy = false; return; }
+    if (this.away()) { this.later(600); return; }   /* (v369 fix) the pictures serve the door: while a sheet stands over it or a story / lab is open, no bitmap is drawn and the sheet is not rewritten (measured: a swap — a whole-door restyle — landed inside the Alfiyya course's open) */
     if (!window.__qissaBootedAt || !BODY341.ready() || (typeof Quiet !== "undefined" && performance.now() - Quiet.last < 400)) { this.later(500); return; }
     if (!this.q) { const C = COVERS369, first = [...Door369.used]; this.q = first.concat(Object.keys(C.pic).filter(k => !Door369.used.has(k) && /^data:image\/svg/.test(C.pic[k])));
       const c = document.querySelector("#story .cv369"); this.px = Math.ceil(Math.max(88, c ? c.getBoundingClientRect().width : 116) * Math.min(3, Math.max(1, window.devicePixelRatio || 1))); }
@@ -55425,7 +55426,9 @@ const Bmp369 = { q: null, url: {}, busy: false, done: false, px: 0, n: 0, swaps:
           cv.toBlob(b => { if (b) { this.url[k] = URL.createObjectURL(b); this.n++; } fin(); }, "image/png"); } catch (e) { fin(); } };
       img.onerror = fin; img.src = COVERS369.pic[k]; } while (open < 4 && d && d.timeRemaining && d.timeRemaining() > 12);
     if (!open) this.swap(true); } catch (e) { this.busy = false; } },
-  swap(end){ if (end) { this.done = true; this.busy = false; } try { const C = COVERS369, el = Door369.sheet && Door369.sheet.ownerNode; if (!el) return; this.swaps++;
+  away(){ try { return (typeof sheet !== "undefined" && !!sheet && sheet.classList.contains("show")) || !document.body.classList.contains("lib-mode"); } catch (e) { return false; } },
+  swap(end){ if (this.away()) { clearTimeout(this._sw); const e0 = !!end || !!this._swEnd; this._swEnd = e0; this._sw = setTimeout(() => { this._swEnd = false; this.swap(e0); }, 600); return; }
+    if (end) { this.done = true; this.busy = false; } try { const C = COVERS369, el = Door369.sheet && Door369.sheet.ownerNode; if (!el) return; this.swaps++;
     el.textContent = Object.keys(C.pic).map(k => `.cv369.m-${k}{background-image:url("${this.url[k] || C.pic[k]}")}`).join("\n"); Door369.sheet = el.sheet; if (end) window.__bmp369 = performance.now(); } catch (e) {} },
 };
 // ── v369-P END
