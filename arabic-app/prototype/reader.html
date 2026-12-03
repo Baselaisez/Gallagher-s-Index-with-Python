@@ -46014,7 +46014,12 @@ class SignEngine {
   }
   // ── the corpus: every authored sign statement against the derivation from the word's class
   static audit(limit = 0){ if (this._audit && this._audit.limit === limit) return this._audit; return Gen334.drain(limit === 0 ? this : null, "_g334", () => this.auditGen334(limit)); }
-  static auditStep334(b){ if (this._audit && this._audit.limit === 0) return true; return Gen334.step(this, "_g334", () => this.auditGen334(0), b); }   /* (v334-S) */
+  static auditStep334(b){ if (this._audit && this._audit.limit === 0) return true;
+    /* (v368-S) the walk's classify reads the corpus through MamnuEngine.verbVouch → RootFinder.fromCorpus: on a fresh page its 90th sentence parsed
+       all 117 bodies, counted the lexemes and built the bare index in ONE slice (632 ms at 1×; the check's ceiling is 400). Those tables are built
+       first, in the warm-up's own slices (Warm341's pieces: the same tables), then the walk. */
+    if (!Warm341.stepFor343(b || 20, ["parse", "bare", "lexf", "nouns"])) return false;
+    return Gen334.step(this, "_g334", () => this.auditGen334(0), b); }   /* (v334-S) */
   static *auditGen334(limit = 0){
     if (this._audit && this._audit.limit === limit) return this._audit;
     const out = { limit, n: 0, hit: 0, viaTag: 0, mannerN: 0, mannerHit: 0, byClass: {}, essence: { haraka: 0, harf: 0, hadhf: 0 }, attribute: { lafzi: 0, taqdiri: 0, mahalli: 0 }, bySign: {}, misses: [], examples: {} };
@@ -50192,7 +50197,7 @@ const Warm341 = {
   /* (v343-S) THE ROOT LAB'S ANSWER FIRST. RootFinder.lab reads the parsed bodies, the bare index and the shelf's lemma counts and
      nothing else of the warm-up (measured: the taggers, the ledger and the noun index stay unbuilt after a cold answer), so its
      first answer waits for those three; the taggers, the ledger and the rest follow (Early343, Quiet). The same answer. */
-  PIECES343: { parse: b => parseStep343(b), bare: b => RootFinder.bareIndexStep(b), lexf: b => RootFinder.lexFreqStep341(b) },
+  PIECES343: { parse: b => parseStep343(b), bare: b => RootFinder.bareIndexStep(b), lexf: b => RootFinder.lexFreqStep341(b), nouns: b => RootFinder.nounIndexStep341(b) /* (v368-S) */ },
   stepFor343(b, need){ const t0 = performance.now(); for (const k of need) { if (!this.PIECES343[k](Math.max(1, b - (performance.now() - t0)))) return false; if (performance.now() - t0 > b) return false; } return true; },
   then(outId, render, wN, need){ if (this.done || window.__QISSA_RENDER_SYNC === true) { render(); return; }
     const out = document.getElementById(outId); if (out && !out.children.length) out.innerHTML = `<p class="ref-intro warm341" aria-busy="true">…</p>`;
