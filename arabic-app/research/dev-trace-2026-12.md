@@ -94,3 +94,23 @@ not to be harmed; (3) ML and the engines trained on sentences that are in no sto
 - the owner: the voice sample (ship the open voice or not); the Azure Speech resource if the Azure voice is still wanted;
 - the hoca: workbooks 03 and 04, and the «for the hoca» lists of the rounds since (Shudhūr 12–41, Qaṭr's and Mughnī's
   test vowellings and glosses).
+
+## 2026-12-03 07:29 UTC — round v369 started (three agents); the scheduled trace is on
+
+Briefs: scratch `V369_BRIEFS.md`. All three are based on the merged tree `a77f5ec`; none pushes; the merge stays the gate.
+
+| wave | worktree · branch | scratch | job |
+|---|---|---|---|
+| v369-D | qissa-speed · tmp/design369 | `v369/design/` | compact cards (about three across), the pictures wired in, nothing slower |
+| v369-T1 «vowel» | qissa-sarf · tmp/typed369-ml | `v369/vowel/` | a locked vowelling test from books nobody trained on; training on a large vowelled corpus outside the stories; certainty tiers |
+| v369-T2 «roles» | qissa-feed2 · tmp/typed369-n | `v369/roles/` | a role-labelled corpus outside the stories from a word-by-word iʿrāb book; roles' certainty; the one certainty display |
+| art | — | `v369/art/` | about 30 vector covers generated in Figma (cap 45 generations), exported inline |
+
+Still running from v368: the merge (scratch `v368/merge/`; ten failures of run 1 being attributed) and v368-Sh (scratch `alf365/`).
+The scheduled trace (every two hours) was switched on again at 07:26; the December file's first entry is on the server as `8cb2756`.
+
+The test rule for v369-T, so the figures cannot be gamed: the 1,245 book examples used in v368 are now a development set (their
+failures were read while fixing); the new locked tests are whole books / sūras outside every training split, built once by a
+seeded script, and only their aggregate numbers are ever printed. Four numbers are reported apart, never blended: crashes and
+empty answers; how often what is marked certain is right (and how much is marked); how often the right reading is among those
+offered; the first choice alone.
