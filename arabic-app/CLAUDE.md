@@ -19334,3 +19334,115 @@ In a SUBSET run three fail for reasons older than this wave: «back to library�
 feel and the font fallback (this machine has none of `--ar-font`'s faces) are unseen; at 360 px the «4–6» pill still slides under the
 filter button; the row's cards do not open at the first unread story; a mouse without a sideways wheel walks a narrow window's rows by
 keyboard only; the tablet (700–860 px) gets the phone's rows, not a grid; the deeds-are-by-intentions standalone reader is not rebuilt.
+
+## v369-D — compact cards with pictures (tag `design369`)
+
+The owner (2026-12-03): «Make the cards more compact like DuChinese. And use Canva-Figma for better images (speed and optimisation has not to
+be harmed, speed has to be most consumer friendly)» · «Do not sabotage the trace». One JS block `Door369` + the generated `COVERS369` line
+(«v369-D BEGIN … END», right before «v366-D BEGIN»), one CSS block «v369-D» after `/* v368-D end */` (the v368 card rules it replaces are
+deleted from the v368 block), in-place edits in `Door368` (`size`, `inner`, `card`, `rowHtml`, `build`, `fill`, `near`, `land`) and in
+`renderLibrary` (the hero's art, the body class `rows369`) / `renderLibrarySkeleton`. No story text, vowel, iʿrāb line or glossary touched
+(`inventory.py --check`: 0 changed; +2 UI strings, `top369` and `cont369`). The list view (`qissa-libview = list`) keeps its code path, covers and look.
+**The card** (`button.lib-card.cd368`, ONE button per story, named for a screen reader «title · level n · n sentences · read state»; a card
+not yet built: «title · level n»): a square picture on its own cream tile (`--tile369`), a 3 px bar in the level's colour under it, the
+Arabic title in a two-line field (17 px, 15 px from 17 letters; 24 px lines), ONE quiet line (the length; a gold lozenge for Premium), NEW
+on the picture's top corner, read = a check and in progress = the ring on its bottom corner (never a text). The summary, «Ücretsiz hikâye»,
+the level chip and the other chips are still in the card's DOM, hidden by CSS (they are the list's card and what older checks read).
+Width `--cw` = `clamp(92px, (100vw − 41.6px) / 3.3, 108px)`: three whole cards and 29–32 px of the fourth at 360–390 px; 116 px from 700 px
+(the strip shows more cards of the same size); from 861 px the same cards stand as a grid (`repeat(auto-fill, var(--cw))`).
+A level = a ONE-line head (26 px: ladder · «Seviye n» · name · «n hikâye · m okundu» · «Tümü ›», its 44 px target overhanging) + the strip:
+`--cw + 103 px` → 199.5 px at 360, 208.6 px at 390 (before: 303 px). The page at 390 px: 7,089 → 5,108 px. A fresh 390×780 screen shows
+Today's lesson, the pills and 2.44 levels (v368: one and a third; the brief's 2.5 is not reached — the title's measured ink room took 4 px a level).
+**The title's box was measured, not guessed** (the check's canvas measure: each line's words as the browser laid them, their ink by
+`measureText().actualBoundingBox*`): with 2 px above and 1 px below the two lines, 31 of 117 titles had marks cut (up to 4.3 px above,
+2 px below) and a hidden third line's marks showed up to 3.3 px under the second. So the box is two 24 px lines + 6 px above + 3 px below
+(ink now −0.3 / 0 px against a 0.5 px tolerance), and a title longer than two lines is CUT AT A WORD and ends in «…» (`Door369.cut`: word
+widths on a canvas with the card's own face, no layout read, cached per story and width; the CSS two-line clamp stays as the net) — 9 of
+117 at 360 px, each ≥ 23 letters; the whole title is in the card's label (translated) and the story's sheet.
+**The pictures.** Asked for: 32 flat vector covers; arrived: 15 vectors from Figma (cave, dunes, garden, gate, lamp, letter, market, meal,
+mosque, oasis, pen, ship, sword, tent, well — 26,075 B, each ≤ 2.5 KB) and 4 Canva bitmaps of 200 px (scales, coins, shelf, rahle); the
+tools' quotas ended there. The four bitmaps were looked at beside the vectors at card size on a 3× screen (`…/v369/design/try/bitmaps3x*.png`):
+soft edges and a paler tile of their own — NOT shipped, nothing mapped to them. `content/covers/<name>.svg` = the set; `content/covers.json`:
+`stories` (every story → [picture, second choice], both among the files; authored from title and summary — a ship story the ship, a cave
+the cave, a grammar book the pen or the lamp), `later` (55 stories → the picture they take FIRST the day its file is in the folder: the
+13 undrawn names and rahle / shelf / scales / coins as vectors), `sources` (a collection's default), `courses`. `tools/build_prototype.py`
+`load_covers()` reads the FOLDER (a new file needs no code change), drops names without a file, and writes the line between
+`// __COVERS369_START__ / END__` inside the code — so it rides in the hosted copy's `app.js`, not in a data slice (the skeleton's first
+rows wear pictures before the data arrives). In a row a card takes its second picture where the card to its left wears its first
+(`Door369.pick`, resolved when the row's HTML is built) — under every sort. A story with no picture keeps its generated cover (v340), which
+also stays in the story's header, the chapter-end sheet and the whole list view.
+**How they ship was measured.** Bench (`…/v369/design/bench/`, 120 cards, 15 pictures, 4× CPU, load 7–8): DOM nodes — symbol + `<use>`
+3,479 · inline `<svg>` per card 2,873 · data URI in each card's style 1,199 · ONE CSS RULE PER PICTURE + a class 1,201; innerHTML 17.9 /
+36.9 / 12.6 / 6.4 ms; to the first frame ≈ 200 / 128 / 282 / 192 ms. In the real page (split copy, interleaved, n = 5, load 6–9): the class
+rule against inline SVG — door usable 1605 vs 1560 ms, DOM once filled 3,098 vs 5,006 (6,613 after a scroll), long tasks while the page
+scrolls 2 vs 7 (sum 161 vs 602 ms). Shipped: the class rule — `Door369.cls(m)` inserts `.cv369.m-<name>{background-image:url("data:…")}`
+into one `<style id="cv369">` the first time a card wears that picture; a render asks only for the pictures of the cards it builds (10 of
+15 at the door), a picture no built card wears is never decoded, and 117 cards hold 117 class names and no copy of a drawing.
+Bytes: the 15 files 26,075 B; the generated line 32,548 B (budget 150 KB); `reader.html` 84,597,201 → 84,642,043 B; hosted `reader.html`
+414,456 → 418,751 B (94 → 95 KB gz), `app.js` 6,636,842 → 6,677,389 B (gzip 1,942,249 → 1,956,464: +14.2 KB), the core slice the SAME file
+(`d1-e19b21c8a6`, 0.511 MB gz), every body slice byte-identical.
+**Themes.** The picture keeps its own colours on its cream tile in all four; Gece (and `dark`, and the system's dark) lays a 20 % veil
+over tile and picture (`.cv369::after`) — dimmed, never inverted; the marks stand above the veil.
+**The leftovers of v368-D.** (1) all five level pills whole at 360 px (joined into one segmented row at ≤ 380 px; the row's fading end is
+off in the rows — the «4–6» pill slid under it); (2) from 700 px more cards of the same size, never a stretched phone card; (3) the landing
+scrolls no further than it must (`Door369.low`: the student's level whole and as LOW on the screen as it goes — a level-2 student is not
+scrolled at all at 390×780, the header stays) and, wherever the header is off screen, ONE round button above the tab bar returns to it
+(`#top369`, an IntersectionObserver on the header, rows view only); the week's free-stories line stands after the levels on a phone.
+The story in hand: the same hero at about half its height (88 px: its picture, «Devam · Bölüm n · Seviye n», the title on one line, the bar).
+**Speed** (split copy, 390×844 DPR 3, 4× CPU, level 3 stored, `…/v369/design/meas.js`, interleaved before / after, median [min–max]):
+Three interleaved sets of the before / after pair — 14 + 14 page loads — with the machine's 1-minute load at 6.2–9.0 throughout (other agents'
+jobs): EVERY figure here is «under load»; no quiet minute came, so a quiet repeat is owed. `pool.py abc1.jsonl ab2.jsonl ab3.jsonl`.
+- door usable 1586.5 [1091–2378] → 1592.5 [1158–2054] ms (the three sets alone: 1857 → 1605, 1428 → 1580, 1859.5 → 1589 — the noise is larger
+  than any difference); the rows' first paint 1156.5 → 1160; skeleton 899 → 892.5; first contentful paint 570 → 548; longest task 307.5 → 281;
+  long-task sum 1731.5 → 1736.5; style 374.5 → 326.5 ms.
+- **Worse**: layout 272.5 → 322.5 ms and script 1966 → 2085.5 ms by boot + 1.5 s. The first screen and the rows near it now hold 26 built cards
+  where they held 18 (the screen shows about twice as many), and the idle fill is done by then (117 cards against ~100). Not fixed: it is what
+  showing more cards costs. Up to boot + 7.5 s (4 + 4 loads) the main thread's task time is 11,650 → 11,528 ms, long tasks 32.5 → 24.5 (their
+  sum 3,581 → 2,830 ms).
+- heap after the door 183.9 → 183.8 MB, settled 174.5 → 147.1 MB (the rows no longer make 117 cover bitmaps); DOM nodes once every card is filled
+  3,092 → 3,098, after the shelves fill 3,914 → 3,920.
+- one strip flung sideways (a 2,400 px wheel gesture; the touch source does not move this headless page): long tasks 1.5 [0–7] → 0 [0–1], frames
+  p95 34.5 → 26 ms, frames over 34 ms 8.5 → 3 (not the same strip — the landing differs: Level 3's 11 big cards before, Level 1's 15 after).
+  The page top → bottom: long tasks 8 → 3, their sum 777 → 209.5 ms, worst 168.5 → 72.5, p95 51.5 → 42 ms (6,245 → 4,264 px).
+- in one page (`rl.js`, 3 pages × 9 renders each): `renderLibrary` to the next paint 102 [63–112] → 85 [78–138] ms; the first title cut 0.4–2.3 ms.
+- the list view (3 + 3 loads): door usable 1772 → 1538 ms, DOM 1,978 → 1,978, heap 184.2 → 184.3 MB, the 31,000 px scroll's long tasks 22 → 21
+  (sum 1560 [1124–2505] → 1929 [1255–3418] ms: overlapping, one 1.2 s outlier after). Its look: the first screen pixel-identical to the base's
+  (same md5); 2,400 px down identical to the base at another moment (the base's own two shots differ by the same 2.7 k pixels — covers turning
+  into bitmaps).
+- the six door checks' wall time, base → now (one run each, load 6.5, all pass): New badges 699 → 364 ms, first run 9,278 → 8,096, wave 72
+  6,250 → 6,654 (slower), v338 Today 278 → 331 (slower), v340 door 612 → 333, v355-T 2,299 → 2,276. «v341 — speed: the door» (budget 1800 ms,
+  best of 3) alternated with the base tree, every try: base 1390 · 1381 · 1654 · 1593 · 1968 / 2927 / 1768 · FAIL (2028 / 2729 / 2441) · FAIL
+  (2052 / 4322 / 2559); now 1449 · 1867 / 2300 / 1771 · 1512 · 1578 · 1903 / 1958 / 1040 · FAIL (1873 / 3362 / 2455) · FAIL (2379 / 3066 /
+  2888) — both pass at load 5–7.5, both fail at 8.8–11 (medians of all tries 2028 and 1903).
+- in the check: rows render 125–137 ms, list render 192–214 ms (4× CPU, to the next paint; v368 wrote 106–119 / 180–221 at a lower load), a
+  34-card row filled in 15–31 ms; v343: worst task while scrolling the rows 66–96 ms, the list 154–160 ms.
+**Checks.** New «v369-D — compact cards, pictures» (before the «v366 — design» block). «v368-D» read for the new card: the card's width
+(24–31 % of the screen, the FOURTH in sight — was 60–70 %, the second), any card may rest at the snap, the landing (the level whole in view
+and no further — was «top within 120 px and y > 300»), «titles whole» (the box is two whole lines under a two-line clamp — the new check
+measures the ink and pins the cut titles), the quiet line's contrast (was the summary's), the ground read from the token (the card has no
+ground of its own; the body's colour cross-fades). Four older checks that read a card's cover: «every shelf card wears its woven cover» (the
+generated svg or, in the rows, the story's picture), «wave 72» (the cover is the card's SQUARE picture, ≤ 120 px and ≤ 35 % of the screen —
+was a ≤ 90 px thumbnail), «v340 — covers» (the rows' card wears the picture; the generated cover is proved as its fallback by taking a
+story's picture away), «v343 — the shelf's covers as bitmaps» (rows: every cover a picture by a shared rule, at most one rule per picture,
+nothing inline; then the same page switched to the list, where all 117 generated covers become bitmaps as before). `SMOKE_TIMES=1` prints
+each check's wall time.
+Run: the door's 71 checks (v368's list) in the rows view and in the list view (`SMOKE_LIBVIEW=list`) — rows: 63 of 71 on the first run, 67 of 71 after the five cover checks were read anew (`sub_rows2.log`); list: 67 of 71; the first twenty checks in order: 20 of 20. Failing for
+reasons older than this wave, in both views: «back to library…» and «premium L4 sibling» (they need the check before them), «v340 — the sheet
+frame» (the theme cross-fade when its neighbours are filtered out), and «v341 — speed: the door» whenever the machine's load is above ~8 (the
+base tree fails it the same way, above). `check_i18n` clean; `inventory.py --check` 0 changed, 2 UI strings (en + tr) added and accepted.
+**Screenshots** (scratch, not committed): before `…/scratchpad/v369/design/before/*.png`, after `…/after/*.png` (DSF 2; 390×780 and
+360×740, Kâğıt / Gece, tr / en, a fresh student and one with history), the four themes `…/after/themes-*.png`.
+**Left / not verified**: the whole suite was not run (the merge runs it). Every speed figure was taken at load 6–9: a quiet repeat is owed. Nothing was
+looked at on a real phone — the strip's momentum and snap, the pictures at a real 3× density, the title face (this machine has none of
+`--ar-font`'s faces: the measured ink room is the fallback face's); the flings were wheel gestures, not a finger; the Android shell was not
+built (the pictures are `data:` URIs in one inserted `<style>`, as the generated covers always were). 17 of the 32 pictures are not drawn
+(13 never made, 4 only as soft bitmaps): the grammar books share the pen and the lamp, `lamp` leads 17 stories; `later` puts the others in
+when their files come (one build, then the «neighbours differ» check). A level-3+ student still lands with the header and the story in hand
+scrolled off (the level row whole in view costs 100–700 px) — the round button is the way back; whether the story in hand should win over the
+level row is the owner's call. 2.44, not 2.5, levels on a fresh 390×780 screen; 9 titles end in «…» at 360 px (4 at 390). From 861 px the grid
+of small cards was looked at once (1280 px) and not tuned; the courses' two cards (and their two pictures' rules) are built with the door.
+The picture choices in covers.json are mine, from titles and summaries, and wait for the owner's eye (a mosque for Jurayj's hermitage and for
+Bilāl, a tent for the Year of the Elephant, a gate for Pharaoh and for Sulaymān, a garden for the fables). Which theme I would change: Gece —
+the cream tiles are the brightest things on a dark page even under the veil; a darker tile of its own (not an inversion) would sit better, and
+needs the pictures' cream grounds drawn transparent first. Mürekkep and Bahçe take the tiles as Kâğıt does. The deeds-are-by-intentions
+standalone reader is not rebuilt (as since v363).

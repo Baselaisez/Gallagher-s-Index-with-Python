@@ -3735,11 +3735,12 @@ if (!CHROME) {
     const r = await page.evaluate(() => ({
       cards: document.querySelectorAll('.lib-card').length,
       covers: document.querySelectorAll('.lib-card .cover').length,
-      svg: (document.querySelector('.lib-card .cover') || {style:{backgroundImage:''}})
-             .style.backgroundImage.includes('data:image/svg'),
+      svg: (() => { const cv = document.querySelector('.lib-card .cover'); if (!cv) return false;
+        /* (v369-D) the generated svg (the list; a story without a picture) or, in the rows, the story's PICTURE — one of the page's set, by its CSS rule */
+        return cv.style.backgroundImage.includes('data:image/svg') || (cv.classList.contains('cv369') && /^url\("data:image\/(svg\+xml|webp)/.test(getComputedStyle(cv).backgroundImage)); })(),
     }));
     if (r.cards !== r.covers) throw new Error(`covers=${r.covers} cards=${r.cards}`);
-    if (!r.svg) throw new Error('cover background is not the generated svg');
+    if (!r.svg) throw new Error('cover background is neither the generated svg nor (in the rows) the story\'s picture');
   });
 
   await check('the Ism engine: tasgir by pattern, nisba with the semai table first', async () => {
@@ -12554,7 +12555,7 @@ if (!CHROME) {
     if (lib.shelf >= 844) throw new Error('the first library card must start inside the first phone screen: ' + lib.shelf);
     if (lib.role || !lib.lang) throw new Error('front door on a phone: the role toggle must hide and the language segment stay: ' + JSON.stringify(lib));
     const shelf = await p9.evaluate(() => ({ visible: [...document.querySelectorAll('.lib-card')].filter(c => c.getBoundingClientRect().top < 844).length, cover: (() => { const cv = document.querySelector('.lib-card .cover'), t = document.querySelector('.lib-card .t'); if (!cv || !cv.offsetParent) return false; const a = cv.getBoundingClientRect(), b = t.getBoundingClientRect();
-        if (document.getElementById('story').classList.contains('rows368')) return a.height > 90 || b.top - a.bottom > 12 || a.width > 390 * 0.7;   /* (v368-D) a row's card: the cover is the card's own thumbnail (≤ 90 px, the title right under it), never a strip across the screen */
+        if (document.getElementById('story').classList.contains('rows368')) return a.height > 120 || Math.abs(a.width - a.height) > 1 || b.top - a.bottom > 12 || a.width > 390 * 0.35;   /* (v368-D, v369-D) a row's card: the cover is the card's own SQUARE picture (≤ 120 px — it was a ≤ 90 px thumbnail — the title right under it), never a strip across the screen */
         return Math.abs(a.top - b.top) > 1 || Math.abs(a.height - b.height) > 1; })(), h: Math.round(document.querySelector('.lib-card').getBoundingClientRect().height) }));
     if (shelf.visible < 1) throw new Error('wave 75 (v338: the Today card now stands above the shelf): a card should start inside the first phone screen, got ' + shelf.visible + ' (card ' + shelf.h + 'px)');
     if (shelf.cover) throw new Error('wave 75 (v340: the generated cover is the title\'s own field): the cover must not render as a strip of its own on a phone');
@@ -17726,7 +17727,9 @@ if (!CHROME) {
       if (k) setTheme(k); else { localStorage.removeItem('qissa-theme'); setTheme(''); }
       renderLibrary();
       const card = document.querySelector('.lib-card'); const cv = card.querySelector('.cover');
-      out.card = /data:image\/svg\+xml/.test(cv.style.backgroundImage) && getComputedStyle(cv).display !== 'none';
+      /* (v369-D) the rows' card wears the story's picture where one is drawn; the generated cover is the list's card and the rows' fallback — proved by taking the first story's picture away */
+      out.card = (/data:image\/svg\+xml/.test(cv.style.backgroundImage) || (cv.classList.contains('cv369') && /^url\("data:image/.test(getComputedStyle(cv).backgroundImage))) && getComputedStyle(cv).display !== 'none';
+      out.fallback = (() => { const st = STORIES[0], k1 = COVERS369.st[st.id], k2 = COVERS369.src; delete COVERS369.st[st.id]; COVERS369.src = {}; let h = ''; try { h = Door369.cover(st, Door369.pick(st, ''), ''); } finally { if (k1) COVERS369.st[st.id] = k1; COVERS369.src = k2; } return !/cv369/.test(h) && h.includes(coverArt(st)); })();
       const st = STORIES.find(s => s.id === 'ashab-al-fil'); openStory(st);
       out.header = /data:image\/svg\+xml/.test(document.querySelector('header.app').style.getPropertyValue('--cover-img'));
       openChapterEnd(st, CHAPTERS[0]); out.chEnd = !!document.querySelector('.sheet.show #chapterEnd .ce-cover') && /data:image/.test(document.querySelector('#chapterEnd .ce-cover').style.backgroundImage);
@@ -17736,7 +17739,7 @@ if (!CHROME) {
     if (r.distinct !== r.n || !r.same || !r.rebuilt) throw new Error('deterministic and distinct: ' + JSON.stringify(r));
     if (!r.fam.every(Boolean)) throw new Error('each shelf has its own pattern family: ' + JSON.stringify(r.fam));
     if (!r.themed) throw new Error('the cover takes its colour from the live theme\'s level token');
-    if (!r.card || !r.header || !r.chEnd) throw new Error('used on the card, the header and the chapter end: ' + JSON.stringify(r));
+    if (!r.card || !r.fallback || !r.header || !r.chEnd) throw new Error('used on the card (the list\'s; the rows\' where a story has no picture), the header and the chapter end: ' + JSON.stringify(r));
     if (r.cold > 400 || r.warm > 20) throw new Error('covers are cheap: ' + r.cold.toFixed(1) + ' ms for all, ' + r.warm.toFixed(1) + ' ms cached');
     console.log('    v340 covers: ' + r.n + ' built in ' + r.cold.toFixed(1) + ' ms, cached ' + r.warm.toFixed(2) + ' ms');
   });
@@ -19235,6 +19238,16 @@ if (!CHROME) {
     try {
       await p.goto(split343.url); await p.waitForFunction(() => window.BODY341 && BODY341.ready() && window.__qissaBootedAt, null, { timeout: 180000 });
       await p.waitForFunction(() => !Cover343.busy && !Cover343.q.length && document.querySelectorAll('#story .lib-card .cover').length > 50, null, { timeout: 120000 });
+      /* (v369-D) in the rows a card wears its PICTURE: one CSS rule per picture, shared by every card that wears it — nothing inline, nothing to redraw per card;
+         a story without a picture keeps its generated cover, and that one is a bitmap as before. The bitmap proof itself is then made on the LIST view of the
+         same page, where every card wears its generated cover. */
+      const rw = await p.evaluate(async () => { if (!storyEl.classList.contains('rows368')) return null; const cs = [...document.querySelectorAll('#story .lib-card .cover')], pc = cs.filter(c => c.classList.contains('cv369')), gen = cs.filter(c => !c.classList.contains('cv369'));
+        const o = { n: cs.length, pics: pc.length, inline: pc.filter(c => c.style.backgroundImage).length, distinct: new Set(pc.map(c => (c.className.match(/\bm-\w+/) || [''])[0])).size, set: Object.keys(COVERS369.pic).length, rules: (document.getElementById('cv369') || { sheet: { cssRules: [] } }).sheet.cssRules.length, gen: gen.length, genBlob: gen.filter(c => c.style.backgroundImage.startsWith('url("blob:')).length };
+        const t0 = performance.now(); for (let i = 0; i < 30; i++) { window.scrollBy(0, 500); await new Promise(r => requestAnimationFrame(r)); } window.scrollTo(0, 0); o.scrollWorst = Math.round(Math.max(0, ...window.__lt343.filter(([s]) => s >= t0).map(x => x[1])));
+        Door368.setView('list'); return o; });
+      if (rw) { console.log('      the rows: ' + rw.pics + '/' + rw.n + ' covers are pictures — ' + rw.distinct + ' different, ' + rw.rules + ' CSS rules for a set of ' + rw.set + '; worst task while scrolling ' + rw.scrollWorst + ' ms at 4×');
+        if (rw.pics + rw.gen !== rw.n || rw.inline || !rw.distinct || rw.distinct > rw.set || rw.rules > rw.set || rw.genBlob !== rw.gen) throw new Error('the rows\' covers: a picture by its shared rule, or the generated cover as a bitmap: ' + JSON.stringify(rw));
+        await p.waitForFunction(() => !Cover343.busy && !Cover343.q.length && document.querySelectorAll('#story > .lib-card .cover').length > 50 && [...document.querySelectorAll('#story > .lib-card .cover')].every(c => c.style.backgroundImage.startsWith('url("blob:')), null, { timeout: 120000 }); }
       const r = await p.evaluate(async () => { const cs = [...document.querySelectorAll('#story .lib-card .cover')], o = { n: cs.length, blob: cs.filter(c => c.style.backgroundImage.startsWith('url("blob:')).length };
         const c = cs[0], st = STORIES.find(s => s.id === c.closest('.lib-card').dataset.storyId); o.svg = /^data:image\/svg\+xml/.test(coverArt(st)); o.size = getComputedStyle(c).backgroundSize;
         const img = new Image(); img.src = c.style.backgroundImage.slice(5, -2); await img.decode(); o.h = img.naturalHeight; o.want = Math.round(Math.round(c.getBoundingClientRect().height) * Math.min(3, devicePixelRatio));
@@ -22785,7 +22798,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
         o.marks = { ok: !!okm, okLabel: okm && okm.getAttribute('aria-label') === ui().finishedLbl, okIn: okm && (() => { const q = okm.getBoundingClientRect(), k = c0.querySelector('.cover').getBoundingClientRect(); return q.right <= k.right && q.bottom <= k.bottom && q.left > k.left + k.width / 2 && q.top > k.top + k.height / 2; })(), ring: !!(rg && rg.querySelector('.ring366')),
           l0: c0.getAttribute('aria-label').includes(ui().finishedLbl), l1: c1.getAttribute('aria-label').includes(ui().p366Story.replace('{r}', 2).replace('{n}', storyStats(free[1]).total)), noText: !V.vis(c0.querySelector('.chip.done')) && !V.vis(c1.querySelector('.chip.rd368')), head: document.querySelector('.lv368[data-lv="1"] .lc368').textContent, wantHead: ui().lv368Count.replace('{n}', STORIES.filter(s => s.level === 1).length).replace('{m}', 1) };
         const hero = document.querySelector('#story > .continue-card'), art = hero && hero.querySelector('.cc-art');
-        o.hero = hero ? { id: hero.dataset.storyId, h: Math.round(hero.getBoundingClientRect().height), pic: art.classList.contains('cv369') && /^url\("data:image\/svg/.test(getComputedStyle(art).backgroundImage), art: [Math.round(art.getBoundingClientRect().width), Math.round(art.getBoundingClientRect().height)], chip: getComputedStyle(hero.querySelector('.cc-chip'), '::before').content.includes(ui().continueReading),
+        o.hero = hero ? { id: hero.dataset.storyId, h: Math.round(hero.getBoundingClientRect().height), pic: art.classList.contains('cv369') && /^url\("data:image\/svg/.test(getComputedStyle(art).backgroundImage), art: [Math.round(art.getBoundingClientRect().width), Math.round(art.getBoundingClientRect().height)], chip: getComputedStyle(hero.querySelector('.cc-chip'), '::before').content.includes(ui().cont369) && hero.querySelector('.cc-chip').scrollWidth <= hero.querySelector('.cc-chip').clientWidth + 1 /* «continue · chapter · level» whole on its line */,
           parts: ['.cc-title', '.cc-sub', '.cc-count', '.cc-bar', '.cc-play'].every(q => V.vis(hero.querySelector(q))), label: hero.getAttribute('aria-label').includes(ui().continueReading), before: !!(hero.compareDocumentPosition(document.getElementById('todayCard')) & 4) } : null;
         return o; });
       // 4 · en; gece (the picture dimmed, the same picture); the list view keeps what it had

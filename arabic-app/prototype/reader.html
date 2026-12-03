@@ -3568,7 +3568,7 @@ table.irab-sheet td.w small { display: block; overflow-wrap: anywhere; }
   body.lib-mode.rows369 header.app > h1.story-title { font-size: min(1.8rem, 7.7vw); }
   #story.rows368 .lv368 + .free-line { margin: 0 0 var(--s3); }
   /* back to the header from anywhere down the door: one round button, shown while the header is off screen (Door369.top) */
-  body.lib-mode .top369.on { display: grid; }
+  body.lib-mode.rows369 .top369.on { display: grid; }
 }
 @media (max-width: 380px) {
   #story.rows368 #libFilterRow:not(.lb368r) .lv-pills { gap: 0; }
@@ -6100,7 +6100,7 @@ function renderLibrary(){
     hero.setAttribute("aria-label", `${U.continueReading}: ${T(lastSt.title) || lastSt.title.ar} — ${read}/${total} ${U.heroSent340}`);
     const m369 = rows368 ? Door369.cls(Door369.pick(lastSt, "")) : "";   // (v369-D) the rows' hero wears the story's picture; the list's keeps the generated cover
     hero.innerHTML = `<span class="cc-art${m369}"${m369 ? "" : ` style="background-image:url('${coverArt(lastSt)}')"`} aria-hidden="true"></span>
-      <span class="cc-chip" data-c369="${escapeAttr(U.continueReading)}">${U.heroCh340.replace("{n}", chAt)} · ${U.heroLv340.replace("{n}", lastSt.level)}</span>
+      <span class="cc-chip" data-c369="${escapeAttr(U.cont369)}">${U.heroCh340.replace("{n}", chAt)} · ${U.heroLv340.replace("{n}", lastSt.level)}</span>
       <span class="cc-title" lang="ar">${lastSt.title.ar}</span>
       <span class="cc-foot"><span class="cc-main"><span class="cc-row"><span class="cc-sub">${T(lastSt.title) || T(lastSt.subtitle) || ""}</span>
         <span class="cc-count">${read}/${total} ${U.heroSent340}</span></span>
@@ -54863,8 +54863,8 @@ const Door369 = {
         const s = document.getElementById("doorSearch"); if (s) try { s.focus({ preventScroll: true }); } catch (e) {} });
       new IntersectionObserver(es => { for (const e of es) b.classList.toggle("on", !e.isIntersecting); }).observe(document.querySelector("header.app")); } catch (e) {} },
 };
-Object.assign(L.en, { top369: "Back to the top" });
-Object.assign(L.tr, { top369: "Başa dön" });
+Object.assign(L.en, { top369: "Back to the top", cont369: "Continue" });
+Object.assign(L.tr, { top369: "Başa dön", cont369: "Devam" });
 // ── v369-D END
 // ── v366-D BEGIN · design: visuals that carry meaning (CLAUDE.md «v366-D»). Each picture reads data the app already keeps and is built when
 // its page opens; the door pays only a span in each level chip. CSS: «v366-D» at the end of the main <style>.
