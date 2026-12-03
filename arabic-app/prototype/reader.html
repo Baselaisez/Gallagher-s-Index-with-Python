@@ -54873,6 +54873,40 @@ const Door369 = {
 Object.assign(L.en, { top369: "Back to the top", cont369: "Continue" });
 Object.assign(L.tr, { top369: "Başa dön", cont369: "Devam" });
 // ── v369-D END
+// ── v369-P BEGIN · a picture that belongs to its story (CLAUDE.md «v369-P»). Every story now wears its OWN picture, so the door meets up
+// to 117 different pictures where v369-D met 15. Inserting one CSS rule per new picture (v369-D's way) made the page re-style itself once
+// per picture while the idle fill built the rows (measured: style time doubled by boot + 1.5 s, A/B). So the first card that wears a
+// picture writes ALL the pictures' rules at once into one <style> — one parse, one style invalidation; a rule costs nothing until a card
+// on screen matches it, and a picture is decoded only when a card wearing it is painted. `used` still records what was asked for.
+Door369.cls = function (m) { const C = COVERS369; if (!m || !C.pic[m]) return ""; this.used.add(m);
+  if (!this.sheet) { try { const s = document.createElement("style"); s.id = "cv369";
+      s.textContent = Object.keys(C.pic).map(k => `.cv369.m-${k}{background-image:url("${C.pic[k]}")}`).join("\n"); document.head.appendChild(s); this.sheet = s.sheet; } catch (e) { return ""; } }
+  Bmp369.kick(); return " cv369 m-" + m; };
+// A picture painted as SVG is laid out and drawn on the main thread each time a new one scrolls into view (measured: the page's top →
+// bottom scroll's long tasks 157 → 326–570 ms with 117 pictures against 15, A/B). So, in idle time after the door and the bodies, each
+// picture is drawn ONCE into a bitmap at the card's size × the screen's density (as Cover343 does for the generated covers), and when
+// all are drawn the one stylesheet is rewritten with the bitmaps — one more style pass, and from then on a card's picture is an image
+// the compositor decodes off the main thread. The same picture; the harness's hold (QUIET_OFF) holds it, as it holds Cover343.
+const Bmp369 = { q: null, url: {}, busy: false, done: false, px: 0, n: 0, swaps: 0,
+  kick(){ if (this.busy || this.done || !this.sheet369()) return; this.busy = true; const go = d => this.step(d); if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 3000 }); else setTimeout(go, 200); },
+  sheet369(){ return !!(Door369.sheet && window.URL && URL.createObjectURL && HTMLCanvasElement.prototype.toBlob); },
+  later(ms){ setTimeout(() => { this.busy = false; this.kick(); }, ms); },
+  // a few pictures per idle slice (while the slice has time), the sheet rewritten after the first 24, after 60 and at the end
+  step(d){ try {
+    if (window.__QISSA_QUIET_OFF === true) { this.busy = false; return; }
+    if (!window.__qissaBootedAt || !BODY341.ready() || (typeof Quiet !== "undefined" && performance.now() - Quiet.last < 400)) { this.later(500); return; }
+    if (!this.q) { const C = COVERS369, first = [...Door369.used]; this.q = first.concat(Object.keys(C.pic).filter(k => !Door369.used.has(k) && /^data:image\/svg/.test(C.pic[k])));
+      const c = document.querySelector("#story .cv369"); this.px = Math.ceil(Math.max(88, c ? c.getBoundingClientRect().width : 116) * Math.min(3, Math.max(1, window.devicePixelRatio || 1))); }
+    let open = 0; const N = this.px, fin = () => { if (--open) return; if (this.n >= 24 && this.swaps === 0 || this.n >= 60 && this.swaps === 1) this.swap(false); this.later(0); };
+    do { const k = this.q.shift(); if (!k) break; open++; const img = new Image();
+      img.onload = () => { try { const cv = document.createElement("canvas"); cv.width = cv.height = N; cv.getContext("2d").drawImage(img, 0, 0, N, N);
+          cv.toBlob(b => { if (b) { this.url[k] = URL.createObjectURL(b); this.n++; } fin(); }, "image/png"); } catch (e) { fin(); } };
+      img.onerror = fin; img.src = COVERS369.pic[k]; } while (open < 4 && d && d.timeRemaining && d.timeRemaining() > 12);
+    if (!open) this.swap(true); } catch (e) { this.busy = false; } },
+  swap(end){ if (end) { this.done = true; this.busy = false; } try { const C = COVERS369, el = Door369.sheet && Door369.sheet.ownerNode; if (!el) return; this.swaps++;
+    el.textContent = Object.keys(C.pic).map(k => `.cv369.m-${k}{background-image:url("${this.url[k] || C.pic[k]}")}`).join("\n"); Door369.sheet = el.sheet; if (end) window.__bmp369 = performance.now(); } catch (e) {} },
+};
+// ── v369-P END
 // ── v366-D BEGIN · design: visuals that carry meaning (CLAUDE.md «v366-D»). Each picture reads data the app already keeps and is built when
 // its page opens; the door pays only a span in each level chip. CSS: «v366-D» at the end of the main <style>.
 function ladder366(lv){ const n = Math.min(6, Math.max(1, Math.round(+lv) || 1)); return `<span class="lad366" style="--n:${n}" data-lv="${n}" aria-hidden="true"></span>`; }
