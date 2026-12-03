@@ -18848,7 +18848,7 @@ Interleaved A/B, the split copy, 4× CPU, 390×844, `speed365/m.js boot`, level 
 longest task 234 → 217; long-task sum 1463 → 1150; style 467 → 283 ms; layout 187 → 227 (the landing reads one position); heap 183 → 183 MB.
 An earlier 6 rounds at load 8–10: door usable 1574 → 1355. In one page (the check): rows render 106–119 ms, list render 180–221 ms; a
 34-card row filled in 10–21 ms. Bytes: core slice 0.509 → 0.509 MB gz (same hash); reader.html 398 → 414 KB (91 → 94 gz); app.js +20 KB (+7 gz).
-**Other improvements** (before / after in `improve/` and the door shots): (1) the level pills all in sight at 390 px, both views; (2) the
+**Other improvements** (before / after in `improve/` and the door shots): (1) the level pills all in sight at 390 px in the rows (5 of 5; before 2 of 5; the list, which keeps its «Filtrele» label, shows 3); (2) the
 date eyebrow on one line at 360 px (it wrapped under the buttons in English); (3) the continue hero's medallion fades before its foot — the
 level seal sat under «5/20 cümle»; (4) Settings: a group's name is a section label and the groups stand a step apart; the two-way switches
 share the width. The contrast audit of the door, Settings and the reader's head in Kâğıt and Gece found nothing below 4.5 : 1 in the shell;
