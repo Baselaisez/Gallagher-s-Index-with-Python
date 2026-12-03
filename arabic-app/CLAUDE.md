@@ -19917,3 +19917,61 @@ holds rows, so the skeleton is painted at once rather than after the next steps 
 351 / 367 ms in-page; the check alone: v367 3 / 3 PASS (skeleton 424 / 357 / 363) where 7c66c17 passed 2 / 3 (577 / 468 / 417); (2) `Bmp369`
 stands aside while a sheet is open or the door is not on screen (a stylesheet swap — a whole-door restyle — had landed inside the Alfiyya
 open). Not cut: the Alfiyya course's open (pre-existing layout cost, both trees), the first reading's Warm341 pieces.
+## v368-Sh — Shudhūr chapters 20–69 appended: the matn to its end (continuing v365-A / v366-Sh, tag `alf365`)
+- **The matn is whole.** `content/samples/shudhur-al-dhahab` now holds chapters 1–69 = all 98 matn passages (scratch `alf365/matn_passages.json`;
+  chapter 69 «بَابُ الْعَدَدِ» is passage 115, 55 words = 55 tokens). Added here: **chapters 20–69, 202 sentences / 3,401 tokens** (20–49: 101 s /
+  1,877 t; 50–69: 101 s / 1,524 t). Package: 69 chapters, 265 sentences, 4,394 tokens; longest chapter 10 sentences (68; the coordinator's cap 12,
+  chapters split at the matn's own sub-headings: 49/50 the jawāzim, 51/52 the work of the verb). Glossary 456 → 1,304, paradigms 83 → 310.
+- **Sources.** Chapters 20–52 = received bābs 20–50 (print pp. 180–367): sections written into `tools/authoring/shudhur/src_bina.txt` from the
+  received file, letters and vowels as printed, each sentence proved a substring (scratch `prove2.py`); a comment line per chapter names every
+  departure. Chapters 53–69 = the web sharḥ's matn alone (web pp. 485–596; the print file stops at bāb 50): the letters are Shamela's, **every vowel
+  is ours**, misprints kept bare and unvowelled («ممائل» 61, «ومردافة» 66). The check's letters proof gained a clause for n ≥ 53: the sentence must
+  be in the web file read without its «=== p.» page-marker and «#» lines (`KW2`).
+- **Method unchanged** (CLAUDE.md «v365-A», «v366-Sh»): engine pass (`engine_author.js` on scratch `src20_31/32_45/46_52/53_69.txt` → eng3–eng6;
+  «ٱ» copied as «ا» for the pass, DabtEngine.diptote loops on ٱل + lemma — handoff note) → `fixesNN.py` (scratch, one per chapter, built on
+  `ig.py`) → `remerge.sh N` → `merge_bina.py` (TITLES 20–69) → `sarf_bina.py` (+ `sarf_extra.json`, the 'map' mode) → `corrections_bina.py` →
+  `widen2.py` (manifest subtitle / attribution; the print part stops at p. 367, the web part is named after it) → audit → triage → subset → commit.
+  Scratch helpers: `nx.sh` (remerge + `rekey.py` + review dump), `go.sh` (smoke clause from `mkl.py`, acceptance line, cycle), `cm.sh` (commit),
+  `keychk.py` (a new key that collides with a shelf key of another word), `tk.py` (full lines). One commit per chapter (`v368-Sh: Shudhūr chapter N …`,
+  50 commits, 12227ea … 746fc3c); the built page every fifth chapter and the last.
+- **The engine's draft corrected token by token: 2,209 corrections** on chapters 20–69 (`research/shudhur-engine-corrections-alf365.jsonl`, now
+  2,592). Main kinds as before: quoted words read as live ones (ḥikāya frames for cited particles, verbs, patterns, verses), wrong words and senses,
+  roles, the relatives' ṣila, the hidden doers. Shelf-key collisions caught before merging: «شَحَا» → shaha-gape (the shelf's shaha = «شَاهَ»), «دَالّ» →
+  dall-pointing (= «ضَالّ»), «حَجَا» → haja-suppose (= «حَاجَة»), «سَعِيدُ / نَصْرُ» the names → said-alam / nasr-alam, «الْبَكْرِيّ» → bakri.
+- **Audit** (`grammar_audit.js`, whole shelf, after each chapter): 111 records on chapters 20–69, all judged in
+  `research/story-audit-triage-delta-alf365.json` (now 134): 110 E, 1 C (66:s7:14, the two verbs' tanāzuʿ, cited to the matn's own bāb, src line
+  2533). One adab record was ours (61:s4:5, a relative without its ṣila) and was fixed in the line. A C verdict needs a book cite (check v342): the
+  open «قِتَالٍ فِيهِ» (65:s2:19) is judged E with the choice listed for the hoca.
+- **Checks**: only «v365-A — Shudhūr chapters 8–69 …» changed (widened per chapter: sha1 pins of chapters 1–68, glossary and paradigm pins,
+  counts per chapter, the lines per chapter, a corrections floor per chapter, the KW2 letters clause); `content/inventory-accepted.jsonl` one line
+  per chapter. Subset per chapter `v365-A|v360|v336|v342|v356`: 31 PASS each (failures met on the way: ch36 a root on «قَالَ» nap → no root field;
+  ch51 sarfAudit on the collided key; v342 C without a cite — all fixed before the commit). The models were NOT refitted (the landing runs the chain).
+- **For the hoca**: compiled into ONE file, `research/shudhur-matn-hoca-v368.md` (+ `.json`): 43 sentences quoting Qurʾān verses — **not checked
+  against a muṣḥaf** (none in the tree; 20–52 in the received file's letters, 53–69 vowelled by us); 10 tokens whose ending or letter is left
+  unwritten; 11 readings we chose (e.g. «بَدَلَ» 64:s3:2, «مُجْرَى» 53:s2:5, «مُطْلَقًا» a ḥāl throughout, 69:s3 «وَالْعَشَرَةِ»); 2 audit records left open;
+  the per-chapter source notes (50).
+- **Wrong keys left in committed chapters** (the append-only pin keeps them; a later wave re-pins them with the owner's leave; the lines are right):
+  23:s4:11, 23:s4:14 «مَنْ» (fix man-istifham, built man); 28:s2:1, 28:s3:15, 28:s3:28 «لَا» (fix la-hijaziyya, built la-nafiya); 28:s3:38 «ضَارَّكَ»
+  (key darr = the shelf's «ضَرّ»); 33:s2:10 «أَقْرَى» (key aqra = the shelf's «أَقْرَع»). Readable but awkward: 18 verb lines in chapters 42–65 close
+  with «وَصِلَتُهُ الْجُمْلَةُ بَعْدَهُ» (the relative's ṣila); chapters 60–61 say «وَالْجُمْلَةُ صِلَةُ «مَا»» instead.
+- **Speed**: content only — the chapters ride in the body slices like chapters 1–19; no code changed; the core slice was not re-measured on this branch.
+
+## v369 landing — v368-Sh (Shudhūr chapters 20–69) on the v369 tree (2026-12-03)
+On 1e4d094, `git merge --no-commit tmp/shudhur368` (c0cda79), scratch `…/scratchpad/v369/fix/` (PROGRESS.md is the trace). One conflict, this file (unioned).
+**Refit** (the v369 merge's list without the v368 arbiter steps: `gen_closed_spell.py --write`, then the «All» chain; gates rc 0): IrabModel 2,471 → 2,500
+weights, 78,368 → 81,316 rows, held-out 65.68 / 80.73 → 65.40 / 80.49 %; bāb 807 → 819 roots, held-out 62.8 → 60.7 % (top-2 79.8 → 80.8; three shuffles on
+819 roots 60.68 / 61.05 / 61.42, the 12 new roots' labels and the 807 old ones' unchanged — `p/bab3.py`); figure top-3 22.3 → 23.3 %, F1 10.0 → 9.8
+(figure_feats +202 rows, 5 old rows' shelf-wide features move); Closed368.T 295 → 299 forms (+ إليهما بأل ولك ومهما and their folds; «أي» + أَيٍّ, «منهم» +
+مِّنْهُمْ from a verse in 41; − «فقد» (the verbs فَقَدَ / فُقِدَ in 35 / 23 put it under 97 % closed-class) and − «وهل» (24 cites «وَهَلْ» tagged noun) — recorded
+by `inventory.py --write`); masdar tendencies trained on 728 → 738; drills: «صُوَرِ» lemma صُورَة → صُور, «حَالِي» lemma حَال → حَالِيّ (new glossary keys).
+**Attribution** (the 19 failing checks of the engine subset run on scratch pages): with HEAD's 19-chapter Shudhūr and the new models / Closed368.T, 17 pass
+(the other two: page ≠ tree, by construction) — so nothing here comes from the refit's tables; with HEAD's chapters and the NEW Shudhūr glossary only
+v368-Q fails. `grammar_audit.js`: 1,415 → 1,552 records, all 137 new in chapters 20–69 (taʿalluq 91, case 24, sign 11, jumla 7, …), none elsewhere.
+**Moved**: the Tartīb count 2784/1044/1 → 2825/1108/1 (41 clauses, 64 isnāds, no new violation). **Judged**: jumla 23:s4:21 «ٱنشَقَّتْ» E (the merged
+engines' khabar reading; the matn's own example of the doer of a deleted verb, Sharḥ src l. 907 / 910) in the alf365 triage delta.
+**NOT moved — quality pins that fail in the whole suite on chapters 20–69** (for the owner / main conversation): WujuhEngine 97.3 < 97.6 %; HadhfEngine
+false 10 > 3 (wave 201) and 84.7 < 85.4 (v334 Faces); v339 clause maḥall contra 136 > 121, exact 22 > 19; v339 taʿalluq exact 299 > 256; v345 framed
+contra 136 > 129; v345 taʿalluq contra 332 > 244, exact 299 > 215; v345 SignEngine miss 78 > 67, mabni 10 > 6; v345-D endings contra 374 > 350; v346
+tokens with no step 6,946 > 6,600; v361 one contradiction (33:s4:6 «تَكَرَّرَ»); v368-ML bāb 60.7 < 62.8; v368-N grammar-text alarms 35 > 22; v368-Q
+Q84.2 («ثَمَانِينَ» in «فَاجْلِدُوهُمْ ثَمَانِينَ جَلْدَةً») no longer proves; v327 fp 8 > 7 (50:s3:10); v330 pronoun-only lines 206 > 200.
+**Left**: `validate_content.py` on the package, 25 errors (Qurʾānic orthography marks in the bare layer of quoted verses, chapters 16, 20, 34, 45; 19 older).
