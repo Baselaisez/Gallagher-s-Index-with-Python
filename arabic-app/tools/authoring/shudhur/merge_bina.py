@@ -110,6 +110,8 @@ for k in sorted(x for x in used if x and x not in g["entries"]):
     else:   # (v368-Sh) a key no package owns yet, set by segfix_bina's "lex" (a NEW particle: the builder's particle path keeps the engine's key): the kit's own lexicon entry
         e_ = next((v_ for v_ in J(os.path.join(os.path.dirname(os.path.abspath(__file__)), "lex_bina.json")).values() if isinstance(v_, dict) and v_.get("key") == k), None)
         if e_: g["entries"][k] = dict({x_: y_ for x_, y_ in e_.items() if x_ != "key"}, **GL.get(k, {})); add.append(k)
+for k in add:   # (v368-Sh) gloss_bina {"root": ""}: the entry carries NO root field (a verb whose root in the reader's root index would turn an ishtiqāq probe of another book — «qala-nap», chapter 36)
+    if "root" in g["entries"][k] and not g["entries"][k]["root"]: del g["entries"][k]["root"]
 W(f"{PKG}/glossary.json", g)
 m, bm = J(f"{PKG}/morphology.json"), J(f"{src}/morphology.json")
 addv = [k for k in bm["verbs"] if k not in m["verbs"] and k in used]
