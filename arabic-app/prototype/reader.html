@@ -53443,7 +53443,10 @@ class Rasm368 {
       if (b.length >= 2 && !this.KEEP_YA.test(b)) { const y = w.replace(/ى(?=[«»،.:!؟؛]*$)/, "ي");
         if (!this.known368(w) && (this.known368(y) || (/ن[ىي]$/.test(b) && b.length >= 5 && this.known368(b.slice(0, -2))))) { w = y; hit = true; } } }
     const m = w.match(/^((?:[وف][ً-ْ]*)?(?:[بلك][ً-ْ]*)?)ا(?![ً-ْ]*ل[ً-ْ]*[ء-ي])([َُِ]?)(?=[ء-ي])/);   /* a word-initial bare alif, the article apart */
-    if (m && !/[أإآ]/.test(w) && stripAr(w).replace(/[^ء-ي]/g, "").length >= 2 && !this.known368(w)) {
+    /* (v368 merge) a word typed WITH its vowels whose opening alif carries none and whose next letter carries a sukūn has the alif of waṣl (a hamza always carries a vowel):
+       taṣrīf al-ʿIzzī 16:s6:3 / 16:s17:2 «كَارْضَ» (the amr «اِرْضَ» after the kāf of tamthīl) was respelt «كَأرْضَ», read as «أَرْض» and raised a jarr alarm in the Qawāʿid checker. */
+    const wasl368 = mk && m && m[2] === "" && /^[ء-ي]ْ/.test(w.slice(m[0].length));
+    if (m && !wasl368 && !/[أإآ]/.test(w) && stripAr(w).replace(/[^ء-ي]/g, "").length >= 2 && !this.known368(w)) {
       const rest = w.slice(m[0].length), opts = m[2] === "َ" || m[2] === "ُ" ? ["أ"] : m[2] === "ِ" ? ["إ"] : ["أ", "إ"];
       const ok = opts.map(h => m[1] + h + m[2] + rest).filter(x => this.known368(x));
       if (ok.length === 1) { w = ok[0]; hit = true; } }
@@ -54589,6 +54592,7 @@ class Mughni368 {
     "لكن": ["حَرْفُ اسْتِدْرَاكٍ وَنَصْبٍ", "correction and naṣb", "istidrâk ve nasb harfi"] };
   static PRON = /^(الي|علي|لدي|من|عن|في|ب|ل|ان|كان|لعل|ليت|لكن)(ه|ها|هم|هما|هن|ك|كم|كما|كن|ي|ني|نا)$/;
   static mk(b, ar, en, tr, id){ return { ...(b || {}), ar, en, tr, m368: id }; }
+  static lam355(r){ try { return /^((?:[وف]َ)?)لَ(كَ|كِ|هُ|هَا|هُمْ|هُمَا|هُنَ|كُمْ|كُمَا|كُنَ|نَا)$/.test(Nahw342Engine.V355(r)); } catch (e) { return false; } }   // (v368 merge) lamPron355's own gate
   static app(b, ar, en, tr, id){ const i = b.ar.lastIndexOf(this.NM), A = i >= 0 ? b.ar.slice(0, i) + ar + b.ar.slice(i) : b.ar + ar; return { ...b, ar: A, en: b.en + " — " + en, tr: b.tr + " — " + tr, m368: id }; }
   static refine(b, r, rows, i, t0){
     const w = String(r.w || "").normalize("NFC"), kk = Jana365.F(Murib.bareOf(w)), k = /^في/.test(kk) && !/^فَ/.test(w) ? kk : kk.replace(/^[وف](?=..)/, "");
@@ -54600,6 +54604,9 @@ class Mughni368 {
       else { const m = k.match(this.PRON); if (m) { base = m[1]; pron = true; } }
       if (pron && this.JARR[base]) {
         if (base === "من" && !/مِ/.test(w)) return null; if (base === "ل" && (k === "لكن" || k === "لن" || k === "لي" && !/لِي$/.test(w))) return null;
+        /* (v368 merge) لَهُ / لَكَ / لَهُمْ … already have an exact line: lamPron355 (Ibn ʿAqīl 3:280) names the lām, the pronoun and its bināʾ — but only on the bare-particle line, which a
+           term from here pre-empted on 766 corpus tokens (abu-hanifa-wa-al-safina 1:s6:1 «لَهُمْ», adam-wa-iblis 1:s3:8 «لَهُ», al-sira-al-nabawiyya-nadwi 102:s4:15 «لَكَ» …). Step aside for exactly its words. */
+        if (base === "ل" && this.lam355(r)) return null;
         let b0 = null; try { b0 = t0({ ...r, w: this.JARR[base] }, rows, i); } catch (e) { b0 = null; }
         const head = b0 && /حَرْفُ جَرٍّ/.test(b0.ar) ? b0.ar.replace(/\.$/, "") : "حَرْفُ جَرٍّ" + this.NM;
         return this.mk(b0, head + "، وَالضَّمِيرُ الْمُتَّصِلُ بِهِ مَبْنِيٌّ فِي مَحَلِّ جَرٍّ", ((b0 && b0.en) || "a preposition (jarr)") + " — the pronoun it wears stands in the place of jarr (Mughnī al-labīb)",
