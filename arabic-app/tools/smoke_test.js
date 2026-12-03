@@ -42,7 +42,11 @@ if (!CHROME) {
 
 (async () => {
   const browser = await chromium.launch({ executablePath: CHROME });
-  const page = await browser.newPage();
+  // (v368-D) SMOKE_LIBVIEW=list runs every page of the suite with the library as the one list (Settings → «Library view»); unset, the
+  // door is the default rows. The checks that read the door hold in both — run the door's subset once each way.
+  const LIBVIEW = process.env.SMOKE_LIBVIEW || '';
+  if (LIBVIEW) { const nc = browser.newContext.bind(browser); browser.newContext = async (...a) => { const c = await nc(...a); await c.addInitScript(v => { try { if (!localStorage.getItem('qissa-libview')) localStorage.setItem('qissa-libview', v); } catch (e) {} }, LIBVIEW); return c; }; }
+  const page = await (LIBVIEW ? (await browser.newContext()).newPage() : browser.newPage());
   const errors = [];
   page.on('pageerror', e => errors.push('pageerror: ' + e.message));
   page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
@@ -1985,8 +1989,22 @@ if (!CHROME) {
       [...document.querySelectorAll('.lib-card')].map(c => c.dataset.storyId));
     const dates = await page.evaluate(ids => ids.map(id =>
       STORIES.find(s => s.id === id).published), order);
-    for (let i = 1; i < dates.length; i++)
-      if (dates[i] > dates[i - 1]) throw new Error('newest-first sort is out of order at ' + i + ': ' + dates);
+    // (v368-D) the door's default is one row per level: there «newest» orders each level's row, and the levels stay in order; the list
+    // (Settings → «Library view: list») is the one newest-first shelf it always was — both are read
+    const rowsView = await page.evaluate(() => typeof Door368 !== 'undefined' && Door368.view() === 'rows');
+    if (rowsView) {
+      const lvOf = await page.evaluate(ids => ids.map(id => STORIES.find(s => s.id === id).level), order);
+      for (let i = 1; i < dates.length; i++) {
+        if (lvOf[i] < lvOf[i - 1]) throw new Error('the rows left the level order at ' + i + ': ' + lvOf);
+        if (lvOf[i] === lvOf[i - 1] && dates[i] > dates[i - 1]) throw new Error('newest-first inside a level\'s row is out of order at ' + i + ': ' + dates);
+      }
+    }
+    const flatDates = rowsView ? await page.evaluate(() => { const was = localStorage.getItem('qissa-libview'); localStorage.setItem('qissa-libview', 'list'); renderLibrary();
+      const d = [...document.querySelectorAll('#story > .lib-card')].map(c => STORIES.find(s => s.id === c.dataset.storyId).published);
+      if (was === null) localStorage.removeItem('qissa-libview'); else localStorage.setItem('qissa-libview', was); renderLibrary(); return d; }) : dates;
+    if (flatDates.length !== order.length) throw new Error('the list holds ' + flatDates.length + ' cards, the rows ' + order.length);
+    for (let i = 1; i < flatDates.length; i++)
+      if (flatDates[i] > flatDates[i - 1]) throw new Error('newest-first sort is out of order at ' + i + ': ' + flatDates);
     if (order.length !== byLevel.length) throw new Error('sorting dropped or duplicated cards');
     if (new Set(order).size !== order.length) throw new Error('a story appears twice after sorting');
     await page.locator('.lib-sort [data-sort="level"]').click();
@@ -2747,10 +2765,20 @@ if (!CHROME) {
         sort: state.libSort,
         // The comparator's whole contract: walking the rendered shelf, the
         // distance-rank must never decrease.
-        ranks: [...document.querySelectorAll('.lib-card')].map(c =>
-          forYouRank(STORIES.find(s => s.id === c.dataset.storyId))),
+        // (v368-D) read on the ONE list (Settings → «Library view: list»); in the rows the levels keep their order and the student's
+        // own level is what the door scrolls to — both are checked below
+        ranks: (() => { const rows = typeof Door368 !== 'undefined' && Door368.view() === 'rows', was = localStorage.getItem('qissa-libview');
+          if (rows) { localStorage.setItem('qissa-libview', 'list'); renderLibrary(); }
+          const r = [...document.querySelectorAll('#story > .lib-card')].map(c => forYouRank(STORIES.find(s => s.id === c.dataset.storyId)));
+          if (rows) { if (was === null) localStorage.removeItem('qissa-libview'); else localStorage.setItem('qissa-libview', was); toDoor(); }
+          return r; })(),
+        rows: typeof Door368 !== 'undefined' && Door368.view() === 'rows' ? { lvs: [...document.querySelectorAll('#story .lv368')].map(s => +s.dataset.lv),
+          mine: (() => { const s = document.querySelector('#story .lv368.my'); return s ? [+s.dataset.lv, Math.round(s.getBoundingClientRect().top), innerHeight, !!s.querySelector('.you368')] : null; })() } : null,
         chip: (document.getElementById('myLevelChip') || {}).textContent || '',
       }));
+      if (after.rows && (after.rows.lvs.some((l, i) => i && l < after.rows.lvs[i - 1]) || !after.rows.mine || String(after.rows.mine[0]) !== mid || after.rows.mine[1] < 0 || after.rows.mine[1] > after.rows.mine[2] * 0.6 || !after.rows.mine[3]))
+        throw new Error('rows: the levels in order and the chosen level scrolled into view: ' + JSON.stringify(after.rows));
+      if (!after.ranks.length) throw new Error('the list view held no card');
       if (after.level !== mid) throw new Error('level not persisted: ' + after.level);
       if (after.sort !== 'foryou') throw new Error('choosing a level did not select "For you"');
       if (after.ranks.some((r, i) => i && r < after.ranks[i - 1]))
@@ -12519,7 +12547,9 @@ if (!CHROME) {
     if (lib.top > LIB_MAX) throw new Error('the door\'s first way into the text at ' + lib.top + 'px on a phone (max ' + LIB_MAX + ')');
     if (lib.shelf >= 844) throw new Error('the first library card must start inside the first phone screen: ' + lib.shelf);
     if (lib.role || !lib.lang) throw new Error('front door on a phone: the role toggle must hide and the language segment stay: ' + JSON.stringify(lib));
-    const shelf = await p9.evaluate(() => ({ visible: [...document.querySelectorAll('.lib-card')].filter(c => c.getBoundingClientRect().top < 844).length, cover: (() => { const cv = document.querySelector('.lib-card .cover'), t = document.querySelector('.lib-card .t'); if (!cv || !cv.offsetParent) return false; const a = cv.getBoundingClientRect(), b = t.getBoundingClientRect(); return Math.abs(a.top - b.top) > 1 || Math.abs(a.height - b.height) > 1; })(), h: Math.round(document.querySelector('.lib-card').getBoundingClientRect().height) }));
+    const shelf = await p9.evaluate(() => ({ visible: [...document.querySelectorAll('.lib-card')].filter(c => c.getBoundingClientRect().top < 844).length, cover: (() => { const cv = document.querySelector('.lib-card .cover'), t = document.querySelector('.lib-card .t'); if (!cv || !cv.offsetParent) return false; const a = cv.getBoundingClientRect(), b = t.getBoundingClientRect();
+        if (document.getElementById('story').classList.contains('rows368')) return a.height > 90 || b.top - a.bottom > 12 || a.width > 390 * 0.7;   /* (v368-D) a row's card: the cover is the card's own thumbnail (≤ 90 px, the title right under it), never a strip across the screen */
+        return Math.abs(a.top - b.top) > 1 || Math.abs(a.height - b.height) > 1; })(), h: Math.round(document.querySelector('.lib-card').getBoundingClientRect().height) }));
     if (shelf.visible < 1) throw new Error('wave 75 (v338: the Today card now stands above the shelf): a card should start inside the first phone screen, got ' + shelf.visible + ' (card ' + shelf.h + 'px)');
     if (shelf.cover) throw new Error('wave 75 (v340: the generated cover is the title\'s own field): the cover must not render as a strip of its own on a phone');
     await p9.locator('.lib-card').first().click(); await p9.waitForSelector('section.sentence'); await p9.waitForTimeout(300);
@@ -17400,7 +17430,9 @@ if (!CHROME) {
       const keep = { progress: state.progress, deck: state.deck, today: JSON.stringify(state.today), lang: state.uiLang, chq: localStorage.getItem('qissa-chq'), last: state.lastRead };
       const out = {};
       const snap = () => { const c = document.getElementById('todayCard'); const g = document.getElementById('todayGo');
-        return { first: (document.getElementById('story').firstElementChild || {}).id, steps: [...c.querySelectorAll('.tc-step')].map(b => b.dataset.ls + (b.classList.contains('done') ? '+' : '')),
+        /* (v368-D) in the rows the story in hand leads the door and Today's card is the very next thing; «first» names the card either way */
+        const k0 = document.getElementById('story').firstElementChild, lead = k0 && k0.id === 'contH' && document.getElementById('story').classList.contains('rows368');
+        return { first: lead ? ((document.querySelector('#story > #contH + .continue-card + #todayCard') || {}).id || 'contH') : (k0 || {}).id, steps: [...c.querySelectorAll('.tc-step')].map(b => b.dataset.ls + (b.classList.contains('done') ? '+' : '')),
           go: g ? g.dataset.ls : null, goTxt: g ? g.textContent.trim() : null, hint: (document.getElementById('tcFirst') || {}).textContent || null, h: c.querySelector('.tc-h').textContent,
           over: document.documentElement.scrollWidth > innerWidth || Math.round(c.getBoundingClientRect().right) > innerWidth, n: c.querySelectorAll('.tc-step').length }; };
       try {
@@ -17604,10 +17636,10 @@ if (!CHROME) {
           closeSheet(); renderLibrary();
           out.filt.dup = document.querySelectorAll('#srcPick').length;
           document.querySelector('#libFilterRow [data-lvf="2"]').click();
-          const shown = [...document.querySelectorAll('#story > .lib-card')].filter(c => c.offsetParent);
+          const shown = [...document.querySelectorAll('#story .lib-card')].filter(c => c.offsetParent);   /* (v368-D) a card sits in #story (the list) or in its level's row */
           out.lvf = { shown: shown.length, all2: shown.every(c => c.dataset.lvlc === '2'), want: STORIES.filter(s => Math.min(4, s.level) === 2).length, dom: document.querySelectorAll('.lib-card').length };
           document.querySelector('#libFilterRow [data-lvf=""]').click();
-          out.lvf.back = [...document.querySelectorAll('#story > .lib-card')].filter(c => c.offsetParent).length;
+          out.lvf.back = [...document.querySelectorAll('#story .lib-card')].filter(c => c.offsetParent).length;
           // first run: until a language is chosen the switch stays in sight
           localStorage.removeItem('qissa-lang'); renderLibrary();
           out.firstRun = !!document.getElementById('uiLangSeg').offsetParent;
@@ -20581,7 +20613,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
   await check('v355-T — the Iẓhār course in Today\'s lesson: no row for a learner who never opened it; one invitation under the story\'s header at or above its level, gone for good once dismissed; a started course\'s next unit in «Kendini dene»\'s place (four rows), the tap opens it, a pass from the card counts in the day (qissa-today, the streak, the ✓) and the row moves to the next unit; 390 px in three themes, tr and en', async () => {
     await page.setViewportSize({ width: 390, height: 844 });
     const r = await page.evaluate(async () => {
-      const K = ['qissa-izhar351', 'qissa-iztoday', 'qissa-today', 'qissa-streak', 'qissa-chq', 'qissa-lang', 'qissa-mylevel', 'qissa-theme'], keep = {}; K.forEach(k => { keep[k] = localStorage.getItem(k); });
+      const K = ['qissa-izhar351', 'qissa-iztoday', 'qissa-today', 'qissa-streak', 'qissa-chq', 'qissa-lang', 'qissa-mylevel', 'qissa-theme', 'qissa-today368'], keep = {}; K.forEach(k => { keep[k] = localStorage.getItem(k); });
       const ks = { today: JSON.stringify(state.today), streak: JSON.stringify(state.streak), lv: state.myLevel, lang: state.uiLang, theme: state.theme, progress: JSON.stringify(state.progress), deck: JSON.stringify(state.deck), last: state.lastRead };
       const out = {}, wait = ms => new Promise(res => setTimeout(res, ms)), ids = () => [...document.querySelectorAll('#todayCard .tc-step')].map(b => b.dataset.ls).join();
       const row = () => document.querySelector('#todayCard [data-ls="izhar"]'), st = STORIES.find(s => s.id === 'izhar-al-asrar');
@@ -20609,6 +20641,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
         const p2 = Izhar351.load(); p2.done['I-A02'] = 1; Izhar351.save(p2); out.cnt2 = state.today.izhar; out.sub3 = (renderLibrary(), row() && row().querySelector('small').textContent);
         // the shape: 390 px, three themes, tr and en
         out.shape = []; state.progress = {}; state.lastRead = null; const izk = localStorage.getItem('qissa-izhar351');
+        localStorage.setItem('qissa-today368', '1');   /* (v368-D) in the rows Today's lesson is one row until opened: the course's row is measured in the opened card (the list shows it open always) */
         for (const th of ['murekkep', 'gece', 'bahce']) for (const lg of ['tr', 'en']) {
           state.theme = th; applyTheme(); state.uiLang = lg; localStorage.removeItem('qissa-izhar351'); renderLibrary(); window.scrollTo(0, 0); await wait(60);
           const card0 = Math.round(document.querySelector('.lib-card').getBoundingClientRect().top), ids0 = ids(); localStorage.setItem('qissa-izhar351', izk); renderLibrary(); window.scrollTo(0, 0); await wait(60);
@@ -21963,6 +21996,139 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
 
   // ── v366-D (tag design365) — the owner (2026-11-30): «Design increasing also needed with some visuals» · «speed and consumer friendly
   // optimisation is the most crucial». Each picture is checked against the data it claims to show (CLAUDE.md «v366-D»).
+  await check('v368-D — levels down, stories across: on a phone the door is one section per level in order (Level 1 first), each a role=list row of story cards that scrolls sideways under scroll-snap while the page does not; every story keeps exactly one library card and a render builds only the first cards of the rows near the screen (the rest when a row is scrolled, or idle); the student\'s level is scrolled into view and no level is hidden; «see all» opens a level as the list and comes back; the level pills and a source narrow the rows, search is one list; the shelves and the courses follow as rows built on approach; Today\'s lesson is one row that opens; Settings switches rows / list; nothing overflows 360 px, titles are whole, targets are 44 px, in both themes and languages; the rows\' render is no slower than the list\'s at 4× CPU', async () => {
+    const J = JSON.stringify, ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+    try {
+      await ctx.addInitScript(() => { try { localStorage.setItem('qissa-welcomed', '1'); localStorage.setItem('qissa-atolye-seen', '1'); localStorage.setItem('qissa-guide351', 'done'); localStorage.setItem('qissa-lang', 'tr'); localStorage.removeItem('qissa-libview'); } catch (e) {} window.__QISSA_QUIET_OFF = true; });
+      const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
+      await p.goto(url); await p.waitForFunction(() => typeof STORIES !== 'undefined' && document.querySelector('.lib-card:not(.skel)') && !document.body.classList.contains('data-pending'), null, { timeout: 180000 });
+      const r = await p.evaluate(async () => {
+        const o = {}, sleep = ms => new Promise(res => setTimeout(res, ms)), frame = () => new Promise(res => requestAnimationFrame(() => setTimeout(res, 0))), vis = e => !!(e && e.offsetParent);
+        const lum = c => { const m = c.match(/[\d.]+/g).map(Number), f = v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }; return .2126 * f(m[0]) + .7152 * f(m[1]) + .0722 * f(m[2]); };
+        const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+        const bgOf = e => { for (; e; e = e.parentElement) { const c = getComputedStyle(e).backgroundColor; if (c && !/rgba\(0, 0, 0, 0\)|transparent/.test(c)) return c; } return 'rgb(255, 255, 255)'; };
+        state.progress = {}; state.deck = []; state.lastRead = null; state.myLevel = 0; state.libSort = 'level'; state.libSource = ''; localStorage.removeItem('qissa-liblevel'); localStorage.removeItem('qissa-today368');
+        // 1 · the levels in order, one card per story, only the near rows' first cards built by a render
+        renderLibrary(); window.scrollTo(0, 0);
+        const secs = [...document.querySelectorAll('#story .lv368')], lvs = [...new Set(STORIES.map(s => s.level))].sort((a, b) => a - b), cards = [...document.querySelectorAll('#story .lib-card')];
+        o.order = { got: secs.map(s => +s.dataset.lv), want: lvs, rows: storyEl.classList.contains('rows368'), view: Door368.view() };
+        o.one = { cards: cards.length, uniq: new Set(cards.map(c => c.dataset.storyId)).size, stories: STORIES.length, inLevel: cards.every(c => +c.closest('.lv368').dataset.lv === STORIES.find(s => s.id === c.dataset.storyId).level) };
+        o.lazy = { built: cards.filter(c => !c.classList.contains('ph368')).length, first: [...secs[0].querySelectorAll('.lib-card')].slice(0, 4).every(c => !c.classList.contains('ph368') && c.querySelector('.cover') && c.querySelector('.t') && c.querySelector('.lad366')), shelf: document.querySelectorAll('#story .bk368:not(.ph368)').length };
+        o.aria = { list: secs.every(s => { const row = s.querySelector('.row368'); return row.getAttribute('role') === 'list' && row.getAttribute('aria-label') && [...row.children].every(i => i.getAttribute('role') === 'listitem'); }),
+          head: secs.every(s => { const h = s.querySelector('h2'); return h && s.getAttribute('aria-labelledby') === h.id && h.textContent.includes(ui().level + ' ' + s.dataset.lv); }),
+          count: secs[0].querySelector('.lc368').textContent, wantCount: ui().lv368Count.replace('{n}', STORIES.filter(s => s.level === lvs[0]).length).replace('{m}', 0), ph: (document.querySelector('.lib-card.ph368') || { getAttribute: () => 'none' }).getAttribute('aria-label') };
+        // 2 · a row slides sideways; the page does not
+        const row = secs[0].querySelector('.row368'), c0 = row.querySelector('.lib-card'), c1 = row.querySelectorAll('.lib-card')[1], cs = getComputedStyle(row);
+        o.row = { ox: cs.overflowX, snap: cs.scrollSnapType, align: getComputedStyle(c0.parentElement).scrollSnapAlign, wide: row.scrollWidth > row.clientWidth + 100, w: c0.getBoundingClientRect().width / innerWidth, peek: c1.getBoundingClientRect().left < innerWidth - 24, dir: getComputedStyle(row).direction, tdir: getComputedStyle(c0.querySelector('.t')).direction };
+        row.scrollLeft = 320; await sleep(450);
+        o.row.left = row.scrollLeft; o.row.pageX = window.scrollX; o.row.over = document.documentElement.scrollWidth > innerWidth; o.row.filled = !row.querySelector('.ph368'); o.row.snapped = Math.abs((row.querySelectorAll('.it368')[1].getBoundingClientRect().left) - parseFloat(cs.scrollPaddingLeft || 0)) < 3 || Math.abs(row.querySelectorAll('.it368')[2].getBoundingClientRect().left - parseFloat(cs.scrollPaddingLeft || 0)) < 3;
+        // the keyboard: → moves to the next card of the row
+        row.scrollLeft = 0; await sleep(200); c0.focus(); c0.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true })); o.key = document.activeElement === c1;
+        // 3 · the student's level in view, nothing before it hidden; the card in hand wears the ring, a finished one the check
+        const l3 = STORIES.filter(s => s.level === 3 && !storyLocked(s)), mk = n => { const x = {}; for (let i = 1; i <= n; i++) x['1:s' + i] = 1; return x; };
+        state.progress[l3[0].id] = mk(3); state.progress[l3[1].id] = mk(storyStats(l3[1]).total); state.lastRead = l3[0].id; state.myLevel = 3; toDoor(); await frame();
+        const s3 = document.querySelector('.lv368[data-lv="3"]'), top3 = s3.getBoundingClientRect().top;
+        o.land = { top: Math.round(top3), you: !!s3.querySelector('.you368') && s3.querySelector('.you368').textContent === ui().lv368Yours, before: [...document.querySelectorAll('.lv368')].filter(s => +s.dataset.lv < 3).every(vis), y: Math.round(scrollY),
+          ring: !!document.querySelector(`.lib-card[data-story-id="${l3[0].id}"] .cover .rg368.cur .ring366`), ok: !!document.querySelector(`.lib-card[data-story-id="${l3[1].id}"] .cover .ok368`), done: !!document.querySelector(`.lib-card[data-story-id="${l3[1].id}"] .chip.done`),
+          hero: (document.getElementById('story').firstElementChild || {}).id + '>' + ((document.querySelector('#story > .continue-card') || {}).dataset || {}).storyId, heroBeforeToday: !!(document.querySelector('.continue-card').compareDocumentPosition(document.getElementById('todayCard')) & 4), read: s3.querySelector('.lc368').textContent };
+        // 4 · «see all»: the level as the list, and back to its row
+        const all = s3.querySelector('.all368'), end = s3.querySelector('.more368'); o.all = { btn: all.dataset.all368, end: end && end.dataset.all368, box: [all.getBoundingClientRect().width, all.getBoundingClientRect().height].map(Math.round) };
+        all.click(); const lst = [...document.querySelectorAll('#story > .lib-card')];
+        o.all.list = { n: lst.length, want: STORIES.filter(s => s.level === 3).length, all3: lst.every(c => STORIES.find(s => s.id === c.dataset.storyId).level === 3), rows: storyEl.classList.contains('rows368'), back: !!document.getElementById('lb368'), head: (document.getElementById('lbh368') || {}).textContent || '', y: Math.round(scrollY), chips: !!lst[0].querySelector('.chip.newwords, .chip.done, .chip.level') };
+        document.getElementById('lb368').click(); await frame(); o.all.back = { rows: storyEl.classList.contains('rows368'), top: Math.round(document.querySelector('.lv368[data-lv="3"]').getBoundingClientRect().top) };
+        // 5 · the pills and a source narrow the rows; search is one list
+        document.querySelector('#libFilterRow [data-lvf="2"]').click(); const shown = [...document.querySelectorAll('.lv368')].filter(vis).map(s => +s.dataset.lv);
+        o.pill = { shown, shelves: [...document.querySelectorAll('.sh368')].filter(vis).length, cards: [...document.querySelectorAll('#story .lib-card')].filter(vis).length, want: STORIES.filter(s => s.level === 2).length, dom: document.querySelectorAll('#story .lib-card').length };
+        document.querySelector('#libFilterRow [data-lvf="4"]').click(); o.pill.top = [...document.querySelectorAll('.lv368')].filter(vis).map(s => +s.dataset.lv);
+        document.querySelector('#libFilterRow [data-lvf=""]').click(); o.pill.back = [...document.querySelectorAll('.lv368')].filter(vis).length;
+        o.pill.box = [...document.querySelectorAll('#libFilterRow button')].filter(vis).map(b => { const q = b.getBoundingClientRect(); return Math.min(Math.round(q.width), Math.round(q.height)); });
+        o.pill.fit = (() => { const ps = [...document.querySelectorAll('#libFilterRow .lv-pill')], last = ps[ps.length - 1].getBoundingClientRect(), box = document.querySelector('#libFilterRow .lv-pills').getBoundingClientRect(); return last.right <= box.right + 1; })();
+        setLibSource('mutun'); const mc = [...document.querySelectorAll('#story .lib-card')];
+        o.src = { n: mc.length, want: STORIES.filter(s => sourceOf(s) === 'mutun').length, all: mc.every(c => sourceOf(STORIES.find(s => s.id === c.dataset.storyId)) === 'mutun'), shelves: document.querySelectorAll('.sh368').length, empty: [...document.querySelectorAll('.lv368')].some(s => !s.querySelector('.lib-card')) };
+        setLibSource('mutun'); o.src.back = document.querySelectorAll('#story .lib-card').length;
+        document.getElementById('doorSearch').click(); const inp = document.querySelector('.sheet.show input'); o.search = { open: !!inp };
+        if (inp) { inp.value = 'الأسد'; inp.dispatchEvent(new Event('input', { bubbles: true })); await sleep(1500); o.search.hits = document.querySelectorAll('.sheet.show .hit, .sheet.show .txt-hit, .sheet.show .hit-lex').length; o.search.rowsInSheet = document.querySelectorAll('.sheet.show .row368').length; }
+        closeSheet();
+        // 6 · the shelves and the courses: rows of the same kind, built when they come near
+        state.myLevel = 0; state.lastRead = null; state.progress = {}; toDoor(); await frame();
+        const sh = [...document.querySelectorAll('.sh368:not(.co368s)')], srcs = [...new Set(STORIES.map(sourceOf).filter(Boolean))];
+        o.shelf = { n: sh.length, want: srcs.length, first: sh[0] && sh[0].dataset.src, before: document.querySelectorAll('.bk368:not(.ph368)').length, named: sh.every(s => { const h = s.querySelector('h2'); return h && h.querySelector('[lang="ar"]') && h.textContent.includes(ui()['src' + LIB_SOURCES.find(x => x.id === s.dataset.src).k]); }),
+          cardsOnce: document.querySelectorAll('#story .lib-card').length, shudhur: !!(sh[0] && sh[0].querySelector('[data-sid368="shudhur-al-dhahab"]')) };
+        document.getElementById('sh368H').scrollIntoView(); await sleep(400); o.shelf.after = sh[0].querySelectorAll('.bk368:not(.ph368)').length; o.shelf.kind = (() => { const c = sh[0].querySelector('.bk368'); return !!(c.querySelector('.cover') && c.querySelector('.t') && c.querySelector('.s') && c.querySelector('.lad366')) && Math.round(c.getBoundingClientRect().height) === Math.round(document.querySelector('.lv368 .lib-card').getBoundingClientRect().height); })();
+        const co = [...document.querySelectorAll('.co368s .co368')]; o.course = { n: co.length, names: co.map(c => c.querySelector('.tu368').textContent), want: [ui().izharTab, ui().alf358Tab] };
+        const pick = sh[0].querySelector('.bk368'); pick.click(); await sleep(50); o.shelf.opens = !!(CUR && CUR.id === pick.dataset.sid368) || !!document.querySelector('.sheet.show');
+        closeSheet(); state.lastRead = null; state.progress = {}; toDoor(); await frame();
+        // 7 · Today's lesson: one row that opens
+        const tc = document.getElementById('todayCard'), tx = document.getElementById('tx368');
+        o.today = { h: Math.round(tc.getBoundingClientRect().height), steps: vis(tc.querySelector('.tc-step')), go: vis(document.getElementById('todayGo')), exp: tx.getAttribute('aria-expanded'), lbl: tx.getAttribute('aria-label') === ui().tc368More, box: [Math.round(tx.getBoundingClientRect().width), Math.round(tx.getBoundingClientRect().height)], first: storyEl.firstElementChild.id };
+        tx.click(); o.today.open = { steps: vis(tc.querySelector('.tc-step')), n: tc.querySelectorAll('.tc-step').length, exp: tx.getAttribute('aria-expanded'), lbl: tx.getAttribute('aria-label') === ui().tc368Less, key: localStorage.getItem('qissa-today368'), chips: vis(document.getElementById('statStrip')) };
+        tx.click(); o.today.shut = !vis(tc.querySelector('.tc-step')) && localStorage.getItem('qissa-today368') === null;
+        // 8 · the setting: rows / list
+        openDoorSettings340(); const seg = document.querySelector('.sheet.show #setView368'); o.set = { there: !!seg, lbl: seg && seg.parentElement.querySelector('.ls-lbl').textContent === ui().view368, btn: seg ? [...seg.querySelectorAll('button')].map(b => b.textContent + (b.classList.contains('on') ? '*' : '')) : [] };
+        seg.querySelector('[data-view368="list"]').click();
+        o.set.list = { key: localStorage.getItem('qissa-libview'), rows: storyEl.classList.contains('rows368'), flat: document.querySelectorAll('#story > .lib-card').length, secs: document.querySelectorAll('.lv368').length, first: storyEl.firstElementChild.id, sheet: !!document.querySelector('.sheet.show'), steps: vis(document.querySelector('#todayCard .tc-step')) };
+        openDoorSettings340(); document.querySelector('.sheet.show [data-view368="rows"]').click(); o.set.rows = { key: localStorage.getItem('qissa-libview'), rows: storyEl.classList.contains('rows368'), secs: document.querySelectorAll('.lv368').length };
+        // 9 · both themes × both languages × 390 / 360: nothing overflows, titles whole, targets 44 px, text reads on its ground
+        o.looks = []; const keepT = localStorage.getItem('qissa-theme') || '';
+        for (const th of ['paper', 'gece']) for (const lg of ['tr', 'en']) { setTheme(th); state.uiLang = lg; localStorage.setItem('qissa-lang', lg); state.myLevel = 2; toDoor(); document.querySelectorAll('.lv368 .row368').forEach(x => Door368.fillRow(x)); await frame();
+          const cds = [...document.querySelectorAll('.lv368 .lib-card')].filter(c => { const q = c.getBoundingClientRect(); return q.bottom > 0 && q.top < innerHeight * 3; }), c = cds[0], h = document.querySelector('.lv368 h2');
+          o.looks.push({ th, lg, w: innerWidth, over: document.documentElement.scrollWidth > innerWidth, clip: cds.filter(x => { const t = x.querySelector('.t'); return t.scrollHeight > t.clientHeight + 1; }).map(x => x.dataset.storyId), n: cds.length,
+            title: +ratio(getComputedStyle(c.querySelector('.t')).color, bgOf(c)).toFixed(1), sub: +ratio(getComputedStyle(c.querySelector('.s')).color, bgOf(c)).toFixed(1), count: +ratio(getComputedStyle(document.querySelector('.lc368')).color, (() => { const d = document.createElement('div'); d.style.background = 'var(--ground)'; document.body.appendChild(d); const g = getComputedStyle(d).backgroundColor; d.remove(); return g; })()).toFixed(1),
+            head: h.textContent.includes(ui().level) && h.textContent.includes(levelLabel(levelNameOf(+h.closest('.lv368').dataset.lv))), all: document.querySelector('.all368').textContent.includes(ui().lv368AllS), len: c.querySelector('.len368').textContent === ui().len368.replace('{n}', storyStats(STORIES.find(s => s.id === c.dataset.storyId)).total),
+            small: [...document.querySelectorAll('#story .all368, #story .more368, #tx368, #libFilterRow button, #story .lv368 .lib-card')].filter(vis).filter(b => { const q = b.getBoundingClientRect(); return q.width < 44 || q.height < 44; }).length, ground: bgOf(c) }); }
+        setTheme(keepT || ''); if (!keepT) localStorage.removeItem('qissa-theme'); state.uiLang = 'tr'; localStorage.setItem('qissa-lang', 'tr'); state.myLevel = 0; localStorage.removeItem('qissa-mylevel'); state.libSort = 'level'; toDoor();
+        return o; });
+      await p.setViewportSize({ width: 360, height: 740 });
+      const n = await p.evaluate(async () => { const out = []; for (const lg of ['tr', 'en']) { state.uiLang = lg; state.myLevel = 0; toDoor(); document.querySelectorAll('.row368').forEach(x => Door368.fillRow(x)); await new Promise(res => requestAnimationFrame(() => setTimeout(res, 50)));
+          const cds = [...document.querySelectorAll('#story .cd368')]; out.push({ lg, w: innerWidth, over: document.documentElement.scrollWidth > innerWidth, n: cds.length, clip: cds.filter(x => { const t = x.querySelector('.t'); return t && t.offsetParent && t.scrollHeight > t.clientHeight + 1; }).map(x => x.dataset.storyId || x.dataset.sid368),
+            w0: Math.round(cds[0].getBoundingClientRect().width), hs: [...new Set(cds.map(x => Math.round(x.getBoundingClientRect().height)).filter(Boolean))], today: Math.round(document.getElementById('todayCard').getBoundingClientRect().height),
+            small: [...document.querySelectorAll('#story .all368, #story .more368, #tx368, #libFilterRow button, #doorActs button')].filter(b => b.offsetParent).filter(b => { const q = b.getBoundingClientRect(); return q.width < 44 || q.height < 44; }).map(b => b.id || b.className) }); }
+        state.uiLang = 'tr'; return out; });
+      // 10 · speed at 4× CPU, one page, interleaved: the rows' render against the list's; a long row filled in one go
+      await p.setViewportSize({ width: 390, height: 844 }); const cdp = await ctx.newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+      const sp = await p.evaluate(async () => { const med = a => a.slice().sort((x, y) => x - y)[a.length >> 1], T = { rows: [], list: [] }; const paint = () => new Promise(res => requestAnimationFrame(() => { const c = new MessageChannel(); c.port1.onmessage = () => res(); c.port2.postMessage(0); }));
+        state.myLevel = 0; state.lastRead = null;
+        for (let i = 0; i < 5; i++) for (const v of ['rows', 'list']) { localStorage.setItem('qissa-libview', v); window.scrollTo(0, 0); await paint(); const t0 = performance.now(); renderLibrary(); await paint(); T[v].push(performance.now() - t0); }
+        localStorage.setItem('qissa-libview', 'rows'); renderLibrary(); await paint();
+        const long = [...document.querySelectorAll('.lv368 .row368')].sort((a, b) => b.children.length - a.children.length)[0], t1 = performance.now(); Door368.fillRow(long); const fill = performance.now() - t1;
+        localStorage.removeItem('qissa-libview'); renderLibrary();
+        return { rows: Math.round(med(T.rows)), list: Math.round(med(T.list)), fill: Math.round(fill), n: long.children.length }; });
+      await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
+      console.log('      rows render ' + sp.rows + ' ms · list render ' + sp.list + ' ms (4× CPU, median of 5, to the next paint) · a ' + sp.n + '-card row filled in ' + sp.fill + ' ms');
+      if (errs.length) throw new Error('page errors: ' + errs.slice(0, 2).join(' | '));
+      if (!r.order.rows || r.order.view !== 'rows' || J(r.order.got) !== J(r.order.want) || r.order.got[0] !== 1) throw new Error('one section per level, in order, by default: ' + J(r.order));
+      if (r.one.cards !== r.one.stories || r.one.uniq !== r.one.stories || !r.one.inLevel) throw new Error('every story keeps exactly one library card, in its level\'s row: ' + J(r.one));
+      if (r.lazy.built > 16 || !r.lazy.first || r.lazy.shelf) throw new Error('a render builds only the first cards of the rows near the screen: ' + J(r.lazy));
+      if (!r.aria.list || !r.aria.head || r.aria.count !== r.aria.wantCount || !r.aria.ph || r.aria.ph === 'none') throw new Error('rows are lists with names, sections named by their headings, a card not yet built has its title for a name: ' + J(r.aria));
+      if (r.row.ox !== 'auto' || !/^x /.test(r.row.snap) || r.row.align !== 'start' || !r.row.wide || r.row.w < 0.6 || r.row.w > 0.7 || !r.row.peek || r.row.dir !== 'ltr' || r.row.tdir !== 'rtl') throw new Error('a row of cards 60–70 % wide with the next one in sight, LTR with RTL titles, under scroll-snap: ' + J(r.row));
+      if (!(r.row.left > 100) || r.row.pageX !== 0 || r.row.over || !r.row.filled || !r.row.snapped) throw new Error('the row scrolls sideways (and fills, and snaps); the page does not: ' + J(r.row));
+      if (!r.key) throw new Error('→ moves to the row\'s next card');
+      if (r.land.top < 0 || r.land.top > 120 || !r.land.you || !r.land.before || !(r.land.y > 300)) throw new Error('the student\'s level scrolled into view, the levels before it still there: ' + J(r.land));
+      if (!r.land.ring || !r.land.ok || !r.land.done || !/^contH>/.test(r.land.hero) || !r.land.heroBeforeToday || !/1/.test(r.land.read)) throw new Error('the story in hand leads the door and wears the ring; a finished one the check: ' + J(r.land));
+      if (r.all.btn !== 'lv:3' || r.all.end !== 'lv:3' || r.all.box[0] < 44 || r.all.box[1] < 44) throw new Error('«see all» at the heading and at the row\'s end, 44 px: ' + J(r.all));
+      if (r.all.list.n !== r.all.list.want || !r.all.list.all3 || r.all.list.rows || !r.all.list.back || !/3/.test(r.all.list.head) || r.all.list.y !== 0 || !r.all.list.chips) throw new Error('«see all» is the level as the list: ' + J(r.all.list));
+      if (!r.all.back.rows || r.all.back.top < 0 || r.all.back.top > 120) throw new Error('back from «see all» returns to the level\'s row: ' + J(r.all.back));
+      if (J(r.pill.shown) !== '[2]' || r.pill.shelves || r.pill.cards !== r.pill.want || r.pill.dom !== r.one.stories || r.pill.top.some(l => l < 4) || !r.pill.top.length || r.pill.back !== r.order.want.length) throw new Error('a level pill narrows the rows by CSS: ' + J(r.pill));
+      if (r.pill.box.some(x => x < 44) || !r.pill.fit) throw new Error('every level pill in sight at 390 px, 44 px each: ' + J(r.pill));
+      if (r.src.n !== r.src.want || !r.src.all || r.src.shelves || r.src.empty || r.src.back !== r.one.stories) throw new Error('a source narrows the rows: ' + J(r.src));
+      if (!r.search.open || !(r.search.hits > 0) || r.search.rowsInSheet) throw new Error('search answers in one list: ' + J(r.search));
+      if (r.shelf.n !== r.shelf.want || r.shelf.first !== 'mutun' || !r.shelf.shudhur || r.shelf.before !== 0 || r.shelf.after !== 4 || !r.shelf.named || !r.shelf.kind || r.shelf.cardsOnce !== r.one.stories || !r.shelf.opens) throw new Error('the shelves follow as named rows of the same kind, built on approach: ' + J(r.shelf));
+      if (r.course.n !== 2 || J(r.course.names) !== J(r.course.want)) throw new Error('the courses\' row: ' + J(r.course));
+      if (r.today.h > 76 || r.today.steps || !r.today.go || r.today.exp !== 'false' || !r.today.lbl || r.today.box[0] < 44 || r.today.box[1] < 44 || r.today.first !== 'todayCard') throw new Error('Today\'s lesson is one row: ' + J(r.today));
+      if (!r.today.open.steps || r.today.open.n < 4 || r.today.open.exp !== 'true' || !r.today.open.lbl || r.today.open.key !== '1' || !r.today.open.chips || !r.today.shut) throw new Error('…that opens to its steps and closes: ' + J(r.today));
+      if (!r.set.there || !r.set.lbl || r.set.btn.length !== 2 || !/\*$/.test(r.set.btn[0])) throw new Error('Settings carries «Library view»: ' + J(r.set));
+      if (r.set.list.key !== 'list' || r.set.list.rows || r.set.list.flat !== r.one.stories || r.set.list.secs || r.set.list.first !== 'todayCard' || !r.set.list.steps) throw new Error('the list view is the old door: ' + J(r.set.list));
+      if (r.set.rows.key !== 'rows' || !r.set.rows.rows || r.set.rows.secs !== r.order.want.length) throw new Error('and back to rows: ' + J(r.set.rows));
+      for (const x of r.looks) if (x.over || x.clip.length || x.title < 7 || x.sub < 4.5 || x.count < 4.5 || !x.head || !x.all || !x.len || x.small || x.n < 8) throw new Error('390 px ' + x.th + ' ' + x.lg + ': ' + J(x));
+      if (new Set(r.looks.map(x => x.ground)).size < 2) throw new Error('the two themes paint the same card');
+      for (const x of n) if (x.w !== 360 || x.over || x.clip.length || x.hs.length !== 1 || x.w0 / 360 < 0.6 || x.w0 / 360 > 0.7 || x.small.length || x.today > 76) throw new Error('360 px ' + x.lg + ': ' + J(x));
+      /* budgets: the rows' render may not be slower than the list's (the same page, interleaved; + 15 % and 10 ms for noise), and a whole row filled
+         at once — what the first sideways scroll costs — stays under a 50-ms task at 4× (measured 2026-12-03: rows / list / fill in the log line) */
+      if (sp.rows > sp.list * 1.15 + 10) throw new Error('the rows\' render (' + sp.rows + ' ms) is slower than the list\'s (' + sp.list + ' ms) at 4× CPU');
+      if (sp.fill > 50) throw new Error('filling a ' + sp.n + '-card row took ' + sp.fill + ' ms at 4× CPU (budget 50)');
+    } finally { await ctx.close(); }
+  });
+
   await check('v366 — design: visuals carry meaning — the level ladder shows each shelf card\'s and the open story\'s level (L1 and L5); the sentence\'s skeleton matches the AUTHORED roles of named sentences (فَقَامَ الْأَسَدُ: fiʿl + fāʿil, أَنْتَ صَغِيرٌ: mubtadaʾ + khabar, a hidden doer as its verb\'s line vowels it) and is absent when a role is missing (كَانَ …, a doer\'s line removed); the story\'s ring, the day\'s lesson path and the Alfiyya / Iẓhār maps equal the stored progress (and the ring follows a new read); every icon-only button on the checked screens has a label in en and tr; nothing on them is wider than a 360 px phone', async () => {
     const J = JSON.stringify, bad = [];
     for (const lang of ['tr', 'en']) {
