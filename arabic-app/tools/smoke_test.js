@@ -21752,7 +21752,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     console.log('      3 stories (L4 190 · L5 197 · L6 245 tokens), 74 sentences, all the books\' letters, on the akhbar shelf');
   });
 
-  await check('v365-N — al-Janā al-dānī: the source (604 Shamela pages) and the map of its 97 ḥarfs by the five bābs (14 · 31 · 31 · 19 · 2), every head / division / enumeration line verbatim in the source; the ledger coverage_jana.json (counts its rows\', pinned: 357 rows, applied ≥ 34, offered ≥ 10, ⚠ ≤ 16), every probe example the book\'s and every applied / offered probe re-proved here; the 13 Jana365 rules on the book\'s examples (each cite verbatim) and their controls; the card «الجنى الداني» on story tokens of «إِنَّ», «لَا», «مَا» (the authored line pointing at the sense) and in a typed sentence; the Atölye page searchable with «Dinle»; the data a lazy string', async () => {
+  await check('v365-N — al-Janā al-dānī: the source (604 Shamela pages) and the map of its 97 ḥarfs by the five bābs (14 · 31 · 31 · 19 · 2), every head / division / enumeration line verbatim in the source; the ledger coverage_jana.json (counts its rows\', pinned: 358 rows, applied ≥ 44, offered ≥ 15, ⚠ ≤ 9), every probe example the book\'s and every applied / offered probe re-proved here; the 13 Jana365 rules on the book\'s examples (each cite verbatim) and their controls; the card «الجنى الداني» on story tokens of «إِنَّ», «لَا», «مَا» (the authored line pointing at the sense) and in a typed sentence; the Atölye page searchable with «Dinle»; the data a lazy string', async () => {
     const fsx = require('fs'), R = p => path.join(__dirname, '..', p), J = p => JSON.parse(fsx.readFileSync(R(p), 'utf8'));
     const src = fsx.readFileSync(R('research/sources/al-jana-al-dani-src.txt'), 'utf8'), bad = [];
     if ((src.match(/^=== p\. \d+ /mg) || []).length !== 604) throw new Error('the source pages');
@@ -21766,7 +21766,10 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (bad.length) throw new Error('ledger: ' + bad.join(' | '));
     for (const k of Object.keys(led.counts)) if (led.counts[k] !== C[k]) throw new Error('the counts are the rows\': ' + JSON.stringify({ C, stored: led.counts }));
     // measured 2026-11-30 (v365-N): 357 rows — applied 34, offered 10, open ⚠ 16, unprobed 297 (60 hand probes; 13 of the 44 moved by Jana365)
-    if (E.length !== 357 || (C.applied || 0) < 34 || (C.offered || 0) < 10 || (C['open ⚠'] || 0) > 16) throw new Error('the pins: ' + JSON.stringify(C));
+    // (v368-M, 2026-12-02) 358 rows: + J92.0.2 «القسم الثاني من قسمي لولا: أن تكون حرف تحضيض» (the e-text has no «والثاني:» there); every sense with a
+    // prose example or an āya now probed (tools/ledger/harf_ledger.py: 79 by hand, the rest typed as printed) — applied 44, offered 15, by sense 42
+    // (the engine right on the grammar, the sense one only the meaning decides: e.g. the bāʾ's الإلصاق — nine of the old sixteen ⚠), open ⚠ 9, unprobed 248
+    if (E.length !== 358 || (C.applied || 0) < 44 || (C.offered || 0) < 15 || (C['by sense'] || 0) < 42 || (C['open ⚠'] || 0) > 9) throw new Error('the pins: ' + JSON.stringify(C));
     const fsrc = fsx.readFileSync(R('tools/ledger/jana_probe.js'), 'utf8'), fn = fsrc.slice(fsrc.indexOf('(probes)'));
     const ps = E.filter(e => /^(applied|offered)$/.test(e.status)).map(e => ({ s: e.probe.sv, w: e.probe.w, re: e.probe.re, id: e.id }));
     const res = await page.evaluate(([f, q]) => (0, eval)('(' + f + ')')(q), [fn, ps]);
@@ -21776,7 +21779,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (!/"JANA365"/.test(fsx.readFileSync(R('tools/pubsplit.py'), 'utf8'))) throw new Error('JANA365 does not ride in the last body slice');
     // the rules: cites verbatim; the book's examples and controls
     const r = await page.evaluate(() => { const H = s => Jana365.F(s); const L = (s, w) => { const rows = SentenceAnalyzer.analyze(s); const i = rows.findIndex(x => H(x.w) === H(w)); return i < 0 ? 'NO ' + w : H((Murib.line(rows, i) || {}).ar); };
-      return { lazy: typeof JANA365 === 'string', cites: Jana365.RULES.map(x => x.cite), wrapped: /Jana365\.refine/.test(String(Murib.term)),
+      return { lazy: typeof JANA365 === 'string', cites: Jana365.RULES.map(x => x.cite), wrapped: /Jana365\.refine|Mughni368\.refine/.test(String(Murib.term)),   // (v368-M) Mughni368 wraps Jana365's wrapper; the thirteen outputs below still prove Jana365 runs
         wala: L('مَا يَسْتَوِي زَيْدٌ وَلَا عَمْرٌو', 'وَلَا'), walaNo: L('لَا رَجُلَ فِي الدَّارِ وَلَا امْرَأَةَ', 'وَلَا'), min: L('مَا يَأْتِيهِمْ مِنْ ذِكْرٍ مِنْ رَبِّهِمْ مُحْدَثٍ', 'مِنْ'),
         minNo: L('خَرَجْتُ مِنْ دَارٍ', 'مِنْ'), ala: L('أَلَا إِنَّ أَوْلِيَاءَ اللَّهِ لَا خَوْفٌ عَلَيْهِمْ', 'أَلَا'), ama: L('أَمَا وَاللَّهِ لَقَدْ كَانَ كَذَا وَكَذَا', 'أَمَا'),
         bal: L('قَامَ زَيْدٌ بَلْ عَمْرٌو', 'بَلْ'), thumma: L('قَامَ زَيْدٌ ثُمَّ عَمْرٌو', 'ثُمَّ'), aw: L('خُذْ دِينَارًا أَوْ ثَوْبًا', 'أَوْ'), awNo: L('قَامَ زَيْدٌ أَوْ عَمْرٌو', 'أَوْ'),
@@ -21803,7 +21806,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       const tc = d.querySelector('.jana365'); out.typed = { j: tc && tc.dataset.j, from: tc && (tc.querySelector('.j365-hit') || {}).dataset ? tc.querySelector('.j365-hit').dataset.from : null }; d.remove(); conjState.jumla = '';
       Jana365.open('J34'); await new Promise(res => setTimeout(res, 60));
       const sec = document.querySelectorAll('#j365list .j365-ch').length, open = document.querySelector('#j365list details[data-j="J34"]');
-      out.page = { lab: conjState.lab, sec, open: !!(open && open.open), lines: open ? [...open.querySelectorAll('.j365-ar')].map(x => x.textContent) : [], say: open ? open.querySelectorAll('[data-j365-say]').length : 0,
+      out.page = { lab: conjState.lab, sec, open: !!(open && open.open), lines: open ? [...open.querySelectorAll('.j365-ar')].filter(x => !x.closest('.m368j')).map(x => x.textContent) : [] /* (v368-M) Mughnī's part of the row is proved against ITS source by the v368-M check */, say: open ? open.querySelectorAll('[data-j365-say]').length : 0,
         tile: !!LAB_TOOLS.find(t => t.id === 'jana' && t.group === 'nahw') };
       Jana365.q = 'istisna'; Jana365.list(); out.page.hits = [...document.querySelectorAll('#j365list details')].map(x => x.dataset.j); Jana365.q = ''; closeSheet(); return out; });
     for (const k of ['إِنَّ', 'لَا', 'مَا']) { const x = c[k]; if (!x || !x.j || !x.hit.length || !x.on || x.wide || x.say.some(s => !src.includes(s))) bad.push(k + ' ' + JSON.stringify(x || null).slice(0, 160)); }
@@ -22424,6 +22427,115 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     } finally { fsx.rmSync(empty, { recursive: true, force: true }); }
   });
   // ── v368-V checks END
+
+  // >>> v368-M
+  await check('v368-M — Mughnī al-labīb: the source (906 Shamela pages) and the map of the whole book (8 bābs; Bāb 1\'s 101 entries with every head / list / sense line and shāhid verbatim in the source; Bāb 2\'s 7 + 7 sentences); the join with al-Janā (82 particles: every item id resolves, each khilāf row\'s two sentences verbatim in their own sources); the ledger coverage_mughni.json (counts its rows\', pinned; every applied / offered probe re-proved here; Bāb 2 against JumlaMahallEngine pinned, not fixed); the 12 Mughni368 rules on the books\' examples with their controls and the off switch; the card «مغني اللبيب» a closed row that parses nothing until tapped; the page «حُرُوفُ الْمَعَانِي» with both books side by side, the 97 rows kept, Bāb 2 and the eight bābs on demand; speed: the rules do not slow the reading (A/B, interleaved), the filled ḥarf within budget', async () => {
+    const fsx = require('fs'), R = p => path.join(__dirname, '..', p), J = p => JSON.parse(fsx.readFileSync(R(p), 'utf8'));
+    const msrc = fsx.readFileSync(R('research/sources/mughni-al-labib-src.txt'), 'utf8'), jsrc = fsx.readFileSync(R('research/sources/al-jana-al-dani-src.txt'), 'utf8'), bad = [];
+    const K = s => String(s || '').normalize('NFC').replace(/[ً-ْٰـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه'), mkey = K(msrc);
+    if ((msrc.match(/^=== p\. \d+ /mg) || []).length !== 906) throw new Error('the source pages');
+    // 1 · the map
+    const toc = J('content/rules/toc_mughni.json'), pr = p => p + (p <= 196 ? 11 : 12);
+    if (toc.babs.length !== 8 || toc.entries.length !== 101 || toc.bab2.no_mahall.length !== 7 || toc.bab2.has_mahall.length !== 7 || toc.review !== 'pending') throw new Error('the map: ' + JSON.stringify(toc.counts));
+    const inM = (s, w) => { if (s && !msrc.includes(s)) bad.push(w + ' ' + String(s).slice(0, 30)); };
+    for (const b of toc.babs) { inM(b.ar, 'bab'); inM(b.title, 'bab'); if (b.printed[0] !== pr(b.pages[0])) bad.push('bab printed'); for (const s of b.sections) inM(s.ar, 'sec'); }
+    let nS = 0, nSh = 0;
+    for (const e of toc.entries) { inM(e.head, e.id); inM(e.head2, e.id); if (e.shahid) inM(e.shahid.ar, e.id);
+      for (const r of e.enumerations) { inM(r.intro, e.id); for (const x of r.items) { inM(x.label, e.id); inM(x.line, e.id + '.' + x.n); if (x.printed !== pr(x.page)) bad.push(e.id + ' printed');
+        if (x.shahid) { inM(x.shahid.ar, e.id + ' sh'); inM(x.shahid.cont, e.id + ' sh'); } if (r.kind === 'senses') { nS++; if (x.shahid) nSh++; } } } }
+    for (const w of ['no_mahall', 'has_mahall']) for (const x of toc.bab2[w]) { inM(x.label, w); inM(x.line, w); if (!x.shahid) bad.push(w + ' ' + x.n + ' has no example'); else { inM(x.shahid.ar, w); inM(x.shahid.cont, w); } }
+    for (const d of Object.values(toc.bab2.defs)) inM(d.line, 'def');
+    if (bad.length) throw new Error('not verbatim: ' + bad.slice(0, 5).join(' | '));
+    // measured 2026-12-02: 68 lists of senses, 311 sense items, 283 with a shāhid of the book's own (141 āyāt, 71 verses, 71 prose)
+    if (nS !== toc.counts.sense_items || nS < 311 || nSh < 283) throw new Error('the senses: ' + nS + ' / with shāhid ' + nSh);
+    // 2 · the join and the khilāf rows
+    const jn = J('content/rules/join_harf.json'), tj = J('content/rules/toc_jana.json'), con = J('content/rules/harf_concepts.json');
+    const mIds = new Set(toc.entries.flatMap(e => e.enumerations.flatMap(r => r.items.map(x => e.id + '.' + r.k + '.' + x.n)))), jIds = new Set(tj.harfs.flatMap(e => e.enumerations.flatMap((r, k) => r.items.map(x => e.id + '.' + k + '.' + x.n))));
+    const cids = new Set(con.concepts.map(c => c[0]));
+    if (con.review !== 'pending' || con.concepts.some(c => !c[2] || !c[3])) throw new Error('concept glosses: en / tr, pending');
+    for (const p of jn.pairs) for (const r of p.rows) { if (!cids.has(r.c)) bad.push('concept ' + r.c); for (const i of r.m) if (!mIds.has(i)) bad.push('m ' + i); for (const i of r.j) if (!jIds.has(i)) bad.push('j ' + i);
+      if ((r.kind === 'agree') !== (r.m.length > 0 && r.j.length > 0)) bad.push('kind ' + p.m + ' ' + r.c); }
+    for (const k of jn.khilaf) { if (!msrc.includes(k.m_ar)) bad.push(k.id + ' m'); if (k.j_ar && !jsrc.includes(k.j_ar)) bad.push(k.id + ' j'); if (!k.en || !k.tr) bad.push(k.id + ' gloss'); }
+    if (jn.pairs.length !== 82 || jn.khilaf.length < 7 || jn.m_only_entries.length !== 19 || jn.j_only_harfs.length !== 14 || bad.length) throw new Error('join: ' + JSON.stringify(jn.counts) + ' ' + bad.slice(0, 5).join(' | '));
+    // 3 · the ledger
+    const led = J('content/rules/coverage_mughni.json'), E = led.bab1.entries, C = {}, C2 = {};
+    for (const e of E) { const k = e.warn ? 'open ⚠' : e.status; C[k] = (C[k] || 0) + 1; if (!msrc.includes(e.ar)) bad.push(e.id + ' ar'); if (e.probe && !mkey.includes(K(e.probe.s))) bad.push(e.id + ' s'); }
+    for (const e of led.bab2.entries) { const k = e.warn ? 'open ⚠' : e.status; C2[k] = (C2[k] || 0) + 1; for (const s of e.s.concat([e.book])) if (!mkey.includes(K(s))) bad.push(e.id + ' s'); }
+    for (const k of Object.keys(led.bab1.counts)) if (led.bab1.counts[k] !== C[k]) bad.push('bab1 counts'); for (const k of Object.keys(led.bab2.counts)) if (led.bab2.counts[k] !== C2[k]) bad.push('bab2 counts');
+    if (bad.length) throw new Error('ledger: ' + bad.slice(0, 5).join(' | '));
+    // measured 2026-12-02 (v368-M): Bāb 1 — 311 rows: applied 28, offered 13, by sense 65, open ⚠ 20, unprobed 185 (before the rules: 22 / 10 / 57 / 36 / 186);
+    // Bāb 2 against JumlaMahallEngine — 22 rows: applied 10, offered 1, open ⚠ 11 (handed to the naḥw lane, not fixed here)
+    if (E.length !== 311 || (C.applied || 0) < 28 || (C.offered || 0) < 13 || (C['by sense'] || 0) < 65 || (C['open ⚠'] || 0) > 20) throw new Error('Bāb 1 pins: ' + JSON.stringify(C));
+    if (led.bab2.entries.length !== 22 || (C2.applied || 0) + (C2.offered || 0) < 11) throw new Error('Bāb 2 pins: ' + JSON.stringify(C2));
+    const fsrc = fsx.readFileSync(R('tools/ledger/mughni_probe.js'), 'utf8'), fn = fsrc.slice(fsrc.indexOf('(probes)'));
+    const ps = E.filter(e => /^(applied|offered)$/.test(e.status)).map(e => ({ s: e.probe.sv, w: e.probe.w, re: e.probe.re, id: e.id }));
+    const res = await page.evaluate(([f, q]) => (0, eval)('(' + f + ')')(q), [fn, ps]);
+    const fail = res.map((r, k) => new RegExp(ps[k].re).test(r.line) ? null : ps[k].id + ' → ' + r.line.slice(0, 70)).filter(Boolean);
+    if (fail.length) throw new Error(fail.length + ' applied / offered rows no longer prove: ' + fail.slice(0, 4).join(' | '));
+    // 4 · the rules: cites verbatim; the books' examples and their controls; the switch
+    const r = await page.evaluate(() => { const H = s => Jana365.F(s); const L = (s, w) => { const rows = SentenceAnalyzer.analyze(s); const i = rows.findIndex(x => H(x.w) === H(w)); return i < 0 ? 'NO ' + w : H((Murib.line(rows, i) || {}).ar); };
+      const o = { rules: Mughni368.RULES.map(x => [x.id, x.cite, x.jcite]), wrapped: /Mughni368\.refine/.test(String(Murib.term)),
+        ilayhi: L('ذَهَبْتُ إِلَيْهِ', 'إِلَيْهِ'), minhum: L('أَخَذْتُ مِنْهُمْ كِتَابًا', 'مِنْهُمْ'), innahu: L('إِنَّهُ كَرِيمٌ', 'إِنَّهُ'), laalla: L('لَعَلَّكُمْ تَشْكُرُونَ', 'لَعَلَّكُمْ'), manNo: L('مَنْ قَامَ', 'مَنْ'),
+        qadM: L('قَدْ قَامَ زَيْدٌ', 'قَدْ'), qadMu: L('قَدْ يَخْرُجُ زَيْدٌ', 'قَدْ'), lawlaV: L('لَوْلَا تَسْتَغْفِرُونَ اللَّهَ', 'لَوْلَا'), lawlaN: L('لَوْلَا زَيْدٌ لَأَكْرَمْتُكَ', 'لَوْلَا'),
+        lawlaMadi: L('لَوْلَا جَاءُوا عَلَيْهِ بِأَرْبَعَةِ شُهَدَاءَ', 'لَوْلَا'), alaArd: L('أَلَا تُحِبُّونَ أَنْ يَغْفِرَ اللَّهُ لَكُمْ', 'أَلَا'), alaTan: L('أَلَا إِنَّهُمْ هُمُ السُّفَهَاءُ', 'أَلَا'),
+        aw: L('لَأَقْتُلَنَّهُ أَوْ يُسْلِمَ', 'أَوْ'), awNo: L('قَامَ زَيْدٌ أَوْ عَمْرٌو', 'أَوْ'), an: L('أَشَرْتُ إِلَيْهِ أَنْ لَا تَفْعَلْ', 'أَنْ'), anNo: L('أُرِيدُ أَنْ أَقُومَ', 'أَنْ'),
+        imma: L('جَاءَنِي إِمَّا زَيْدٌ وَإِمَّا عَمْرٌو', 'إِمَّا'), immaNo: L('فَإِمَّا تَرَيِنَّ مِنَ الْبَشَرِ أَحَدًا', 'فَإِمَّا'), am: L('سَوَاءٌ عَلَيْهِمْ أَسْتَغْفَرْتَ لَهُمْ أَمْ لَمْ تَسْتَغْفِرْ لَهُمْ', 'أَمْ'),
+        idha: L('وَاللَّيْلِ إِذَا يَغْشَى', 'إِذَا'), idhaNo: L('إِذَا جَاءَ زَيْدٌ أَكْرَمْتُهُ', 'إِذَا') };
+      Mughni368.off = true; o.off = [L('ذَهَبْتُ إِلَيْهِ', 'إِلَيْهِ'), L('قَدْ قَامَ زَيْدٌ', 'قَدْ')]; Mughni368.off = false; return o; });
+    for (const [id, c, jc] of r.rules) { if (!c || !msrc.includes(c)) bad.push('cite ' + id); if (jc && !jsrc.includes(jc)) bad.push('jcite ' + id); }
+    const want = { ilayhi: /حرف جر.*الضمير المتصل به مبني في محل جر/, minhum: /حرف جر.*في محل جر/, innahu: /توكيد ونصب.*في محل نصب اسمه/, laalla: /ترج ونصب.*اسمه/, qadM: /^حرف تحقيق،/, qadMu: /تحقيق او تقليل/,
+      lawlaV: /حرف تحضيض/, lawlaN: /امتناع لوجوب/, lawlaMadi: /توبيخ وتنديم/, alaArd: /حرف عرض او تحضيض/, alaTan: /استفتاح وتنبيه/, aw: /بمعني «الا» او «الي»/, an: /او مفسره بمعني «اي»/,
+      imma: /حرف تفصيل/, am: /متصله بعد همزه التسويه/, idha: /او للحال بعد القسم/ };
+    for (const [k, re] of Object.entries(want)) if (!re.test(r[k])) bad.push(k + ': ' + r[k].slice(0, 70));
+    if (/تقليل/.test(r.qadM) || /تحضيض/.test(r.lawlaN) || /«الا»/.test(r.awNo) || /مفسره/.test(r.anNo) || /تفصيل/.test(r.immaNo) || /للحال/.test(r.idhaNo) || /حرف جر/.test(r.manNo)) bad.push('a control fired: ' + JSON.stringify([r.qadM, r.lawlaN, r.awNo, r.anNo, r.immaNo, r.idhaNo, r.manNo]).slice(0, 300));
+    if (/حرف جر/.test(r.off[0]) || !/تقليل/.test(r.off[1])) bad.push('the off switch: ' + JSON.stringify(r.off));
+    if (!r.wrapped || r.rules.length !== 12 || bad.length) throw new Error('rules: ' + bad.slice(0, 5).join(' | '));
+    // 5 · the card (closed, nothing parsed until tapped) and the page (both books; 97 rows kept; Bāb 2 and the bābs on demand)
+    const c = await page.evaluate(async () => { const W = ms => new Promise(res => setTimeout(res, ms)), out = {}, TA = (root, sel) => root ? [...root.querySelectorAll(sel)].flatMap(x => { const pc = x.querySelectorAll('.m368-pc'); return pc.length ? [...pc].map(y => y.textContent) : [x.textContent]; }) : [], T = sel => TA(document, sel);
+      Mughni368._d = undefined; Mughni368.parses = 0; out.inner = typeof JSON.parse(JANA365).m368.E.M8 === 'string';
+      let tok = null, st0 = null; for (const st of STORIES) { if (tok) break; let chs; try { chs = st.chapters; } catch (e) { continue; } if (!Array.isArray(chs)) continue;
+        for (const ch of chs) for (const s of (ch.sentences || [])) for (const t of (s.tokens || [])) if (!tok && t.pos === 'part' && /^إِنَّ$/.test(String((t.s || {}).full || '').normalize('NFC')) && t.irab) { tok = t; st0 = st; } }
+      CUR = st0; GLOSSARY = st0.glossary; MORPH = st0.morph; wordCtx = null; openWord(tok, null, 'irab'); await W(40);
+      const card = document.querySelector('.sheet details.mughni368'); out.card = { there: !!card, m: card && card.dataset.m, closed: card && !card.open, empty: card && !card.querySelector('.m368b').innerHTML, parsed: Mughni368.parses > 0,
+        after: !!(card && card.previousElementSibling && card.previousElementSibling.classList.contains('jana365')) };
+      if (card) { card.open = true; await W(60); out.card.parsesAfter = Mughni368.parses; out.card.ar = T('.sheet details.mughni368 .j365-ar'); out.card.say = card.querySelectorAll('[data-j365-say]').length; out.card.wide = card.scrollWidth > card.clientWidth + 1; out.card.btn = !!card.querySelector('[data-j365-page]'); }
+      closeSheet();
+      Jana365.open('J28'); await W(80); const open = document.querySelector('#j365list details[data-j="J28"]');
+      const t0 = performance.now(); const el8 = document.querySelector('#j365list details[data-j="J8"]'); el8.open = true; Jana365.fill(el8); out.fill8 = Math.round(performance.now() - t0);
+      out.senseRows = open ? open.querySelectorAll('.m368j details[data-x="sense"]').length : 0; out.tblClosed = !!(open && open.querySelector('.m368j details[data-x="join"]:not([open])')); out.senseEmpty = open ? [...open.querySelectorAll('.m368j details.m368s > .m368b')].every(b => !b.innerHTML) : false;
+      for (const root of [open, el8]) for (const d of [...root.querySelectorAll('.m368j details.m368s')].slice(0, 7)) d.open = true; await W(60); out.tbl = open ? [...open.querySelectorAll('.m368-r[data-k]')].map(x => x.dataset.k) : [];
+      out.page = { rows: document.querySelectorAll('#j365list details.j365h').length, m: !!(open && open.querySelector('.m368j')), ar: TA(open, '.m368j .j365-ar'),
+        kh: open ? open.querySelectorAll('.m368-kh[data-kind="dispute"]').length : 0, extra: document.querySelectorAll('#m368x > details.m368x').length,
+        extraEmpty: [...document.querySelectorAll('#m368x > details.m368x > .m368b')].every(b => !b.innerHTML), ar8: TA(el8, '.m368j .j365-ar') };
+      const X = k => document.querySelector('#m368x > details[data-x="' + k + '"]'); for (const k of ['jumal', 'babs', 'only']) { X(k).open = true; }
+      await W(60); for (const d of X('jumal').querySelectorAll('details.m368s')) d.open = true; await W(60);
+      out.jumal = { li: X('jumal').querySelectorAll('ol.j365-s > li').length, ar: T('#m368x > details[data-x="jumal"] .j365-ar') }; for (const d of X('babs').querySelectorAll('details.m368-bab')) d.open = true; await W(60); out.babs = { n: X('babs').querySelectorAll('.m368-bab').length, ar: T('#m368x > details[data-x="babs"] .j365-ar, #m368x > details[data-x="babs"] .j365-l') };
+      out.only = X('only').querySelectorAll('details.m368e').length; const e1 = X('only').querySelector('details.m368e'); e1.open = true; await W(40); out.onlyAr = TA(e1, '.j365-ar');
+      Jana365.q = 'istisna'; Jana365.list(); out.searchExtra = !!document.getElementById('m368x'); Jana365.q = ''; closeSheet();
+      // speed: the rules A/B on corpus sentences, interleaved
+      const S = []; for (const st of STORIES) { if (S.length >= 60) break; let chs; try { chs = st.chapters; } catch (e) { continue; } if (!Array.isArray(chs)) continue; for (const ch of chs) for (const s of (ch.sentences || []).slice(0, 2)) if (S.length < 60 && (s.tokens || []).length > 3) S.push(s.tokens.map(t => (t.s || {}).full || '').join(' ')); }
+      const lines = (rows, off) => { Mughni368.off = off; const a = performance.now(); for (let i = 0; i < rows.length; i++) Murib.line(rows, i); return performance.now() - a; };
+      const A = [], B = []; for (let k = 0; k < 4; k++) { let a = 0, b = 0; S.forEach((s, n) => { const r1 = SentenceAnalyzer.analyze(s), r2 = SentenceAnalyzer.analyze(s);
+          if ((n + k) % 2) { a += lines(r1, true); b += lines(r2, false); } else { b += lines(r1, false); a += lines(r2, true); } }); if (k) { A.push(a); B.push(b); } }
+      Mughni368.off = false; const med = x => x.slice().sort((p, q) => p - q)[1]; out.ab = { n: S.length, off: Math.round(med(A)), on: Math.round(med(B)) };
+      return out; });
+    const inEither = s => msrc.includes(s) || jsrc.includes(s);
+    if (!c.inner || !c.card.there || c.card.m !== 'M8' || !c.card.closed || !c.card.empty || c.card.parsed || !c.card.after) bad.push('the card is a closed row after al-Janā\'s, nothing parsed: ' + JSON.stringify(c.card).slice(0, 200));
+    if (!c.card.ar || !c.card.ar.length || c.card.ar.some(s => !inEither(s)) || !c.card.say || c.card.wide || !c.card.btn || c.card.parsesAfter > 2) bad.push('the opened card: ' + JSON.stringify(c.card).slice(0, 240));
+    if (c.senseRows !== 6 || !c.senseEmpty) bad.push('قَدْ: Mughnī\'s six senses are closed rows, built when opened: ' + c.senseRows + ' ' + c.senseEmpty);
+    const notIn = xs => (xs || []).filter(s => !inEither(s)).map(s => s.slice(0, 40));
+    if (c.page.rows !== 97 || !c.page.m || !c.page.ar.length || notIn(c.page.ar).length || c.page.kh < 1 || !c.tblClosed || !(c.tbl || []).includes('agree') || c.page.extra !== 3 || !c.page.extraEmpty || notIn(c.page.ar8).length)
+      bad.push('the page: ' + JSON.stringify({ rows: c.page.rows, m: c.page.m, n: c.page.ar.length, notVerbatim: notIn(c.page.ar).concat(notIn(c.page.ar8)).slice(0, 3), kh: c.page.kh, tblClosed: c.tblClosed, tbl: (c.tbl || []).slice(0, 4), extra: c.page.extra, extraEmpty: c.page.extraEmpty }));
+    if (c.jumal.li !== 14 || c.jumal.ar.length < 34 || c.jumal.ar.some(s => !inEither(s)) || c.babs.n !== 8 || c.babs.ar.some(s => !msrc.includes(s)) || c.only !== 19 || !c.onlyAr.length || c.onlyAr.some(s => !inEither(s)) || c.searchExtra) bad.push('Bāb 2 / bābs / only: ' + JSON.stringify({ j: c.jumal.li, b: c.babs.n, o: c.only, s: c.searchExtra }));
+    // speed, measured 2026-12-02 on the build machine: 200 corpus sentences A/B (tools/ledger/harf_corpus.js --time) rules off 3.51 s / on 3.41 s (median of 5, interleaved);
+    // here the line phase of 60 sentences × 3 rounds (off / on swapped sentence by sentence): on ≤ off × 1.15 + 25 ms; the largest ḥarf (the lām, 22 senses in Mughnī) filled with both books in 2–3 ms at 1× (budget 15)
+    const FILL_MS = 15;   // measured 2–3 ms at 1× (closed sense rows; the side-by-side table and each sense are built when opened)
+    if (c.ab.on > c.ab.off * 1.15 + 25) bad.push('the rules slow the reading: ' + JSON.stringify(c.ab));
+    if (c.fill8 > FILL_MS) bad.push('the lām filled in ' + c.fill8 + ' ms');
+    if (bad.length) throw new Error(bad.join(' | '));
+    console.log('      map ' + toc.entries.length + ' entries / ' + nS + ' senses (' + nSh + ' with shāhid); join ' + JSON.stringify(jn.counts) + '; Bāb 1 ' + JSON.stringify(C) + '; Bāb 2 ' + JSON.stringify(C2) + '; A/B ' + JSON.stringify(c.ab) + '; lām filled in ' + c.fill8 + ' ms');
+  });
+  // <<< v368-M
 
   // ── v366-D (tag design365) — the owner (2026-11-30): «Design increasing also needed with some visuals» · «speed and consumer friendly
   // optimisation is the most crucial». Each picture is checked against the data it claims to show (CLAUDE.md «v366-D»).
