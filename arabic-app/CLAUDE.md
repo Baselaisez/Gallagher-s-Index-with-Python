@@ -19441,3 +19441,61 @@ startup, «v334-S» search, «v341» door — timing under load 7–8. Those fou
 **Left.** `tmp/shudhur368` (not merged, still being written). The v334-S sign walk's cold first slice (over budget on the base page too) — for
 v368-S, the speed round alone on the machine. The three role tokens above and the three bare typed sentences the arbiter reads as nouns — for
 the owning branches.
+
+## v368-S — speed X, after the merge, alone on the machine
+
+Measured on the merged tree (2fc6be7) against the base before the merge (2fc21d3) and against the merged head itself, alone on the machine
+(load 0.6–2.9: the load is the measuring browser), 4× CPU, 390×844, the split copy over http no-store, A/B alternated, medians of ≥ 3. Scratch
+`…/scratchpad/v368/speed/` (PROGRESS.md; `v.js` = v367-S's probe with modes walk / ten / tp (the Jumla lab opened, then a file as one op) / tj,
+`NET=4` for 4 Mbit/s, `TRACE` / `TRMIN` / `RAWPROF`; `kids.py` the callee tree of a raw profile; `pf.js` a file:// probe of a js file at a given
+CPU rate; `abcheck.sh` one smoke check alternated on two trees; `tq.js` the v367 check's flow with every task source timed). No real phone was measured.
+
+**What was wrong, and what changed** (each proved equal; commits 82a2d10, 8298320, 8e37261, cb397c8, 29a51e7):
+1. **The typed bare 12-word sentence** (the real regression; «v367 — speed IX» failed 2 of 3). v368-N vowels a sentence typed bare first:
+   `Typed368.pre` = one `DabtEngine.vowel` call (0.15–0.3 s at 4×: the bare analysis 84, decide 105, `Arb368.lemMap` built cold 57) ran inside
+   the generator's FIRST step with the analysis and the frames; the cards are fuller (60 KB / 963 nodes against 40 KB / 648 — vowelled words
+   get their reasons), so the last paint was a 128-ms layout; the verb with a concealed doer («لِيَقْرَأَ») pays `TaqdirEngine.ghosts` (Majaz /
+   Tashbih decide) inside its card's step (~200 ms). Cut: `jumlaGen367` runs the bare analysis as a step of its own (its lookups are remembered:
+   the vowelling's own analysis then costs 8–15 ms), the vowelling as the next, and yields after each word's `Murib.line` (same calls, same
+   order); `Jumla367` paints nothing for a step with no rows; `#jumlaOut .vlist > li { content-visibility: auto }`; `Arb368.lemStep368` builds the
+   same map a story a step in the score lines' chain after the first reading. Proofs: `tools/jumla_equal.js` 0 of 200 differ (merged head vs
+   now), stepped = one-shot; `eval_typed.js --by nahw` 433 / 608 bare, 381 / 412 held; `eval_typed_ml.js` 1,903 / 1,682 / 1,566; inventory 0.
+2. **«v362 — the windowed chapter render within budget»** failed 1 of 2 on the base too. 60–75 % of the 150-chapter deep link is
+   scrollIntoView's forced layout, and ten identical calls in one page do the SAME layout work (2,458 of 2,582 objects dirty) in 82–142 ms — the
+   first ~3 calls slower (text-shaping caches warming; a gc() before each call changed nothing), then ±30 %. The check's `best()` now takes three
+   warm-up calls and the best of seven (was one and five); budgets unchanged.
+3. **«v334-S — the five corpus walks»** failed alone on both trees (the «sign» walk's slice 492–1,077 ms against 400): on a fresh page its ~90th
+   sentence reached `MamnuEngine.verbVouch → RootFinder.fromCorpus`, which parsed all 117 bodies, counted the lexemes and built the bare index
+   (311 ms) and the noun index in ONE slice. `SignEngine.auditStep334` first advances Warm341's pieces (`parse`, `bare`, `lexf`, and a new piece
+   `nouns`) in their own slices. Fresh page at 1×: 632 → 41 ms; `SignEngine.audit()`'s JSON identical (41,358 chars, same hash).
+4. **Two GitHub flakes.** «v346 — the four surfaces» (10:09): a role asked of the PRONOUN in a word (v361-N) is answered by the pronoun's own
+   ladder (`data-pron`), but the check compared its length with the host word's chain — 35 of 558 random games draw one (n 5 against 6). The
+   expected length is now the pronoun's ladder (`Naw357.pronsOf / pronSteps`); 0 of 579 differ. «recorded narration plays the sentence's slice»
+   (07:31, 13:16; `locator.click: Timeout 30000ms`, no call log; not reproduced alone or on one core): neither click is what it proves; a click
+   that does not land in 8 s now logs the element's box, the element at its centre, display / visibility, and runs the handler by
+   `element.click()` — the next failure names its cause.
+
+**Before / after** (4×; A = 2fc21d3, B = now; `tab_walk` / `tab_ten` / `tab_net`, 3 / 2 / 3 rounds; median [min–max]; the check figures are
+the checks' own lines, `ab_v367_*.log`):
+| measure | base | merged head | now |
+|---|---|---|---|
+| typed 12 words, the check: whole · worst task | 881 / 1,055 / 1,035 · 114–204 | 1,197 / 1,239 / 1,292 · 209–255 (1,445–2,224 in the merge's runs) | **927 / 940 / 968 · 133–201** |
+| Jumla lab first reading (the check) | 6.3–8.3 s | 6.6–8.7 s | 6.8–8.2 s (9.8 once, in a subset run) |
+| v362 deep link (150 ch.) · the Sīra's last sentence | 147–239 (1 of 2 fail) | 147–239 | 138 / 144 / 152 · 53 / 59 / 61 (budget 65: thin) |
+| v334-S sign slice (fresh, 1×) | 492–1,077 | 632 | **40–55** |
+| boot usable · longest (walk) | 1,348 · 293 | — | 1,266 · 302 |
+| door at 4 Mbit/s, uncompressed server (usable) | 18,286 | — | 18,748 (+2.5 %; relative only) |
+| story L1 · longest package · word sheet · iʿrāb tab · «Neden?» · sentence sheet | 263 · 454 · 132 · 110 · 34 · 227 | — | 242 · 491 · 132 · 117 · 37 · 219 |
+| Atölye first open · worst | 258 · 164 | — | 282 · 190 |
+| İbârât · Müteallikāt · Harfler page (worst) · a ḥarf opened | 61 · 83 · 160 (121) · 71 | — | 83 · 83 · 220 (149; a trace of one open: 202 against 195 — equal) · 99 |
+| «Dinle» tap · search open · first keystroke «كت» · second «علم» | 33 · 53 · 362 · 149 | — | 50 · 66 · 378 · 174 |
+| Qaṭr page (new) · Alfiyya page / unit | — · 134 / 49 | — | 148 (worst 72) · 155 / 56 |
+| heap after boot · after ten stories (MB) | 184 · 140 | — | 184 · 144 |
+| core slice d1 · app.js · reader.html (gzip) | 0.509 MB · 1.863 MB · 91 KB | — | 0.511 · 1.945 · 94 (the five branches' code) |
+**Check** «v368-S — speed X» (after the «v368 merge» checks): equality only — the bare sentence's first two steps carry no rows and the drained page
+equals the one-shot render, the cards' `content-visibility`, `lemStep368` = `lemMap()`, the ʿalāma walk after the pieces = the audit drained whole.
+**Not cut, and why.** The Jumla lab's first reading (6.8–8.2 s at 4×): a cold reading builds EVERY Warm341 piece itself (probe `need.js`), so
+nothing can move behind the first answer — only faster pieces would help (`paradigmBares136` 1.6 s, the lexical ledger 0.8 s, the two taggers'
+training 1.1 s at 4×). The typed reading's worst task is now the concealed doer's card (130–160 ms: `TaqdirEngine.ghosts`) and the vowelling
+(105–157 ms): both single engine calls; pre-computing ghosts earlier would move Majaz / Tashbih's writes to the rows (v362-S) — not attempted.
+Atölye / İbârât / «Dinle» read 10–25 ms slower than the base (spreads overlap; the five branches' code). No real phone was measured.
