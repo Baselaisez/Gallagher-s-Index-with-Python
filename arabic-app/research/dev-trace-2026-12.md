@@ -334,3 +334,17 @@ not by another whole run. GitHub CI on `7c66c17` is the next confirmation.
 **Next:** CI on `7c66c17`; then the Android build (dev ref) and Pages (ref main); then the three v369 branches (pictures, vowel, roles)
 merged, refit, whole suite alone, push.
 - CI on 236e001 (trace only, old code): the narration check failed again (14:25) — 4th time today on GitHub; its diagnostic version (8298320) is in the unpushed tree.
+
+## 2026-12-03 15:49 UTC — the owner: stop for the week when the current tasks are done; the v369 merge started
+
+**The owner, ≈15:50:** «We will stop for this week when current tasks are done.» — The current tasks, and nothing new after them:
+1. GitHub CI on the pushed v368 head (`7c66c17`, running), then the Android build (dev ref) and Pages (ref main).
+2. **v369 merge** (started now, scratch `v369/merge/`): the three finished branches — vowel (`tmp/typed369-ml`), roles
+   (`tmp/typed369-n`), cards + story pictures (`tmp/design369`) — into the dev branch on top of `7c66c17`; refit; the locked runners read
+   once each at the end; speed merged vs `7c66c17`; the list-view «first run asks the level once» failure traced. Then the whole suite
+   alone on a quiet machine (run by the main conversation), then push.
+3. v368-Sh, Shudhūr to the end of the matn (scratch `alf365/`), then its landing (refit, pins, whole suite, push).
+4. The closing entry of this trace, the Android / Pages builds of the final head, and then the scheduled trace is switched off (on
+   the owner's word; it is switched on again when work resumes).
+Left for later rounds, not started: a fresh locked test set (v370), the slower Atölye / Harfler / «Dinle» opens, Mughnī bābs 3–8,
+Qaṭr's unprobed rules, the voice decision, the hoca's reviews.
