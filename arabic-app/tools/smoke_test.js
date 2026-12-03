@@ -4988,7 +4988,9 @@ if (!CHROME) {
        8 «مَا», 3 read; the five missed are ONE frame, the matn's definition «وَهُوَ مَا + verb» (12:s1 «وَهُوَ مَا قُطِعَ», 15:s1 «وَهُوَ مَا يَقْبَلُ رُبَّ», 16:s1
        «وَهُوَ مَا دَلَّ عَلَى مُتَكَلِّمٍ», 18:s1 «وَهُوَ مَا دَلَّ عَلَى مُسَمًّى», 19:s1 «وَهُوَ مَا افْتَقَرَ») — the lines' mawṣūla (khabar of «هُوَ») is right, the engine reads
        nāfiya: the engines' next round (the khabar seat after a pronoun mubtadaʾ owes a noun) */
-    if (r.man < 400 || r.maAcc < 84.6) throw new Error('مَا: ' + r.maAcc + '% of ' + r.man + ' (floor 84.6% of 400)');
+    /* (v368-N, 2026-12-02) floor 84.6 → 85: the definition frame «وَهُوَ: مَا + verb» is read as the relative (WujuhEngine.readMa: the colon after the definiendum's
+       pronoun stands for the copula) — the five tokens v366-Sh named now agree (Shudhūr 12:s1, 15:s1, 16:s1, 18:s1, 19:s1): 967 of 1137 = 85.0 */
+    if (r.man < 400 || r.maAcc < 85) throw new Error('مَا: ' + r.maAcc + '% of ' + r.man + ' (floor 85% of 400)');
     if (r.seeds < 40 || r.bad.length) throw new Error('the book\'s seeds: ' + r.seeds + ', misses ' + JSON.stringify(r.bad));
     if (r.inShart !== 'shart' || r.laJins !== 'jins' || r.laNahy !== 'nahiya' || r.idhaMuf !== 'mufajaa' || r.manQ !== 'istifham') throw new Error('the five sample faces: ' + JSON.stringify(r));
     if (r.minSkip !== 0 || r.innaSkip !== 0) throw new Error('the homographs مِنْ and إِنَّ must not enter the table: ' + r.minSkip + ' ' + r.innaSkip);
@@ -15409,7 +15411,10 @@ if (!CHROME) {
     /* (v366-Sh, 2026-12-01) ceiling 59 → 61: Shudhūr chapters 12–19, measured alone, hold 8 right and TWO wrong, both in 19:s2 — «وَمَا بِمَعْنَاهُنَّ» (the
        relative, joined to the list of relatives before it) and «وَمَا لِغَيْرِهِ» (the word «مَا» itself, quoted as a mubtadaʾ: «مَنْ لِلْعَالِمِ وَمَا لِغَيْرِهِ») — the
        lines are right, the engine reads a particle; the engines' next round */
-    if (m.right < 660 || m.wrong > 61) throw new Error('the «مَا» measure fell: ' + J(m) + ' (floors: right ≥ 660, wrong ≤ 61)');
+    /* (v368-N, 2026-12-02) ceiling 61 → 58, measured 919 right / 58 wrong: three tokens the case engine read as a letter are nouns now (Nahw368.maSeat) — Shudhūr
+       19:s2:9 «وَمَا بِمَعْنَاهُنَّ» (the relative), 19:s2:14 «وَمَا لِغَيْرِهِ» (the word named, after «مَنْ لِلْعَالِمِ»), suwar-amirukum-faqir 2:s19:1 «وَمَا أَعْظَمُ مِنْ …»
+       (the question before an elative in rafʿ); none read the other way */
+    if (m.right < 660 || m.wrong > 58) throw new Error('the «مَا» measure fell: ' + J(m) + ' (floors: right ≥ 660, wrong ≤ 58)');
   });
 
   await check('wave 185 — Marāḥ al-Arwāḥ part five is on the shelf (the sixty pronouns and how they are counted; the origin of هُوَ and the mīm of هُمَا and أَنْتُمَا), its lines say what the words wear (the decade follows the sound plural, اثْنَيْنِ the dual, the imperative on a sukūn takes its kasra only before a sākin, أُدْخِلَ is the passive); the rules it called for hold with their controls (after a nāṣib «أُفْعِلَ» is the muḍāriʿ; a jarr letter alone is the letter; the muḍāriʿ of ṣāra opens kāna\'s clause; a yāʾ-form seated as kāna\'s khabar is no naʿt of the majrūr before it); and across every text a passive verb\'s line names the DEPUTY doer in all three languages, and no word is left at the bare line «اسْمٌ.»', async () => {
@@ -17950,7 +17955,15 @@ if (!CHROME) {
        readings (no exact rule) against correct authored lines — the engine's: suwar-ma-bika-ya-umayr 1:s4 «أَحْمِلُ مَعِي الدُّنْيَا» and suwar-bal-uqimu-maak
        2:s8 «أَنْتُمْ جِيرَانُ اللهِ تَفُكُّونَ الْعَانِيَ» (a further khabar of the pronoun; offered as a ḥāl — the ʿUmayr line is on the hoca's list), Shudhūr
        9:s3 the cited «وَبَعْضُ الْقَوْمِ يَسْقُطُ بَيْنَ بَيْنَ» (بَعْضُ a mubtadaʾ, «يَسْقُطُ» its khabar; offered as a ḥāl or naʿt) */
-    if (r.contra > 139) f.push('contra'); if (r.exact > 25) f.push('exact');
+    /* (v368-N, 2026-12-02) contra 139 → 129, exact 25 → 22, measured (agree 2174 → 2228). Three things moved, each named:
+       (1) the audit's reader of the lines attributed «وَالْجُمْلَةُ مَعْطُوفَةٌ عَلَى جُمْلَةِ «X»» to X's clause instead of the line's own — eleven records were that
+       slip and are gone: muallaqat-al-harith 4:s1:8, 8:s3:4; muallaqat-amr-ibn-kulthum 12:s5:7, 13:s3:8; muallaqat-imri-al-qays 4:s4:6, 6:s4:5, 9:s2:6;
+       muallaqat-tarafa 3:s1:8, 7:s6:7, 16:s1:5, 16:s2:7; «مُضَافٌ إِلَيْهَا» is read as the muḍāf seat and a line that names only the maḥall agrees with a verdict
+       of that maḥall; (2) Mughnī's «يَوْمَ + verb» rule (Jumla368.mudafZaman) now agrees with the lines it was silent on (Iẓhār 19:s9 «يَوْمَ يَنْفَعُ», Qiṣaṣ 4
+       22:s7 «يَوْمَ وُلِدَ وَيَوْمَ يَمُوتُ وَيَوْمَ يُبْعَثُ», Imruʾ al-Qays 4:s1 «وَيَوْمَ دَخَلْتُ» …); (3) ONE new exact record, judged in
+       research/story-audit-triage-delta-nahw368.json: qisas-al-nabiyyin-4 36:s6:28 «حِينَ يَشَاءُ», authored «وَالْجُمْلَةُ صِلَةُ الْمَوْصُولِ» where the book's rule gives
+       the muḍāf ilayh of «حِينَ» (Mughnī p. 535) — for the hoca */
+    if (r.contra > 129) f.push('contra'); if (r.exact > 22) f.push('exact');
     if (f.length) throw new Error('floors / ceilings ' + f.join(',') + ': ' + J(r));
   });
 
@@ -18939,7 +18952,8 @@ if (!CHROME) {
     // (v352-K) contra 126 → 130, exact 24 → 25: the readings' four clause-maḥall contradictions (one exact), all judged E in the khasais delta; the shelf without them passes at 126 / 24
     // (v365 merge, 2026-11-30) contra 130 → 136: the six offered readings v365-S2's stories add, each named in v339's «clause maḥall against the authored lines»
     // (v365 merge, second) contra 136 → 139: the three offered readings v365-S1 and v365-A add, each named in v339's «clause maḥall against the authored lines»
-    if (r.tot.agree < 1912 || r.tot.contra > 139 || r.exact > 25 || r.naat < 260 || r.khabar < 624 || r.hal < 46) bad.push(JSON.stringify(r));
+    // (v368-N, 2026-12-02) contra 139 → 129, exact 25 → 22, agree floor 1912 → 2200 (measured 2228): the eleven records and the one new are named in v339's «clause maḥall against the authored lines»
+    if (r.tot.agree < 2200 || r.tot.contra > 129 || r.exact > 22 || r.naat < 260 || r.khabar < 624 || r.hal < 46) bad.push(JSON.stringify(r));
     if (bad.length) throw new Error(bad.join(' · '));
   });
 
@@ -21969,6 +21983,89 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
 
   // ── v366-D (tag design365) — the owner (2026-11-30): «Design increasing also needed with some visuals» · «speed and consumer friendly
   // optimisation is the most crucial». Each picture is checked against the data it claims to show (CLAUDE.md «v366-D»).
+  // ── v368-N (tag nahw368) — the naḥw engines' round and the Qawāʿid automation (CLAUDE.md «v368-N»)
+  await check('v368-N — the engines read what the reviewers corrected: the Qawāʿid checker reviews its alarms (38 seeded wrong sentences caught, 18 book controls silent, the grammar texts\' false alarms ≤ the measured ceiling), a detached pronoun that opens its clause is the mubtadaʾ (وَهُوَ سَبْعَةٌ; never أَنَا وَأَنْتَ), كَضَرَبَ is a word named, a noun is never majzūm, «وَهُوَ: مَا قُطِعَ» / «مَا بِمَعْنَاهُ» / «مَنْ لِلْعَالِمِ وَمَا لِغَيْرِهِ» / «وَمَا أَعْظَمُ مِنْ» are nouns, Mughnī\'s four clauses (يَوْمَ وُلِدْتُ، زَيْدٌ قَائِمٌ أَظُنُّ، وَلَا تَمْنُنْ تَسْتَكْثِرُ، زَيْدٌ أَبُوهُ قَائِمٌ), the word «الْمُنَادَى» named is no vocative seat, a mined rule is shown only at ≥ 95 %, and the sentence that is in no story — 608 book examples of content/eval/typed_sentences.jsonl through the Jumla lab\'s own path, bare and vowelled — keeps its floors with no crash and no empty answer', async () => {
+    const J = JSON.stringify;
+    const TY = fs.readFileSync(path.join(__dirname, '..', 'content', 'eval', 'typed_sentences.jsonl'), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)).filter(x => x.by === 'nahw' && x.expect && x.expect.role);
+    const r = await page.evaluate((TY) => {
+      const H = x => stripAr(String(x || '')).replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي');
+      const run = s => { let rows = []; try { rows = SentenceAnalyzer.analyze(s); } catch (e) {} let a = { violations: [], checks: [] }; try { a = QawaidEngine.audit(rows); } catch (e) {} return a; };
+      const o = {};
+      // 1 · the Qawāʿid checker
+      const seeds = QawaidEngine.seedCheck(); o.seedN = seeds.length; o.seedMissed = seeds.filter(s => !s.caught).map(s => s.ar + ' (' + s.rule + ')');
+      o.ctrl = Qawaid368.CONTROLS.filter(s => run(s).violations.length).map(s => s + ' → ' + run(s).violations.map(v => v.rule).join(','));
+      o.nCtrl = Qawaid368.CONTROLS.length;
+      o.excuseCited = Object.entries(Qawaid368.RULES).filter(([k, R]) => !(R.cite && R.cite.length && R.gate)).map(x => x[0]).concat(Object.entries(Qawaid368.EXTRA).filter(([k, R]) => !(R.cite && R.cite.length && R.gate && QawaidEngine.RULES[R.rule])).map(x => x[0]));
+      let n = 0, fa = []; const ex = {};
+      for (const sid of ['al-kafiya', 'marah-al-arwah', 'izhar-al-asrar', 'tasrif-al-izzi', 'shudhur-al-dhahab']) { const st = STORIES.find(s => s.id === sid); if (!st) continue;
+        st.chapters.forEach(ch => ch.sentences.forEach(sen => { let rows; try { rows = SentenceAnalyzer.analyze(sen.tokens.map(t => t.s.full).join(' ')); } catch (e) { return; } const a = QawaidEngine.audit(rows); n++;
+          a.checks.forEach(c => { if (c.excused) ex[c.excused] = (ex[c.excused] || 0) + 1; }); a.violations.forEach(v => fa.push(sid.slice(0, 8) + ' ' + ch.n + ':' + sen.id + ' ' + v.rule + ' ' + v.w)); })); }
+      o.gramN = n; o.gramFa = fa.length; o.gramFaList = fa; o.excused = Object.values(ex).reduce((a, b) => a + b, 0); o.excuseKinds = Object.keys(ex).length;
+      // 2 · Murib's three rules
+      const line = (s, pick) => { const rows = SentenceAnalyzer.analyze(s); const k = rows.findIndex(x => String(x.w).normalize('NFC') === pick.normalize('NFC')); return k < 0 ? '?' : ((Murib.line(rows, k) || {}).ar || ''); };
+      o.huwa = line('أَوِ الْفَتْح وَهُوَ سَبْعَةٌ', 'وَهُوَ'); o.fath = line('أَوِ الْفَتْح وَهُوَ سَبْعَةٌ', 'الْفَتْح');
+      o.anta = line('أَنَا وَأَنْتَ ذَهَبْنَا إِلَى الْمَسْجِدِ', 'وَأَنْتَ'); o.tawkid = line('قُمْتُ أَنَا', 'أَنَا'); o.last = line('جَاءَ زَيْدٌ وَهُوَ', 'وَهُوَ');
+      o.kaf = line('الْمَاضِي الْمُجَرَّدُ كَضَرَبَ وَضَرَبَكَ وَضَرَبَا', 'كَضَرَبَ'); o.kafCtl = line('كَتَبَ زَيْدٌ الدَّرْسَ', 'كَتَبَ');
+      // 3 · the «مَا» the lines name
+      const sh = STORIES.find(s => s.id === 'shudhur-al-dhahab'); const sen = (c, s) => sh.chapters.find(x => x.n === c).sentences.find(x => x.id === s);
+      const ma = (src, k) => { const T = WujuhEngine.table(src, { withMa: true }); return T.items.filter(v => v.key === 'ma').map(v => v.i + ':' + v.face).join(','); };
+      o.defStory = [[12, 's1'], [15, 's1'], [16, 's1'], [18, 's1'], [19, 's1']].map(([c, s]) => ma(sen(c, s))); o.defTyped = ma('وَهُوَ مَا قُطِعَ لَفْظًا لَا مَعْنًى عَنِ الْإِضَافَةِ');
+      o.elative = ma('قَالَتْ وَمَا أَعْظَمُ مِنْ ذٰلِكَ'); o.taajjub = ma('مَا أَحْسَنَ السَّمَاءَ'); o.nafy = ma('مَا جَاءَ زَيْدٌ');
+      const claim = (s, at) => { const rows = SentenceAnalyzer.analyze(s); const c = CaseEngine.claim(rows, at); return c ? c.k + '/' + (c.by || '') : null; };
+      { const s19 = sen(19, 's2'); const text = s19.tokens.map(t => t.s.full).join(' '); const rows = SentenceAnalyzer.analyze(text); o.ma19 = [9, 14].map(i => rows[i].w + '=' + ((CaseEngine.claim(rows, i) || {}).k) + '/' + ((CaseEngine.claim(rows, i) || {}).by || '')); }
+      o.maCtl = claim('مَا جَاءَ زَيْدٌ', 0);
+      // 4 · Mughnī's four clauses
+      const jm = s => { const rows = SentenceAnalyzer.analyze(s); return JumlaMahallEngine.all(rows).map(v => v.i + ':' + (v.r368 || v.rule) + ':' + (v.mahall || 'none')).join(','); };
+      o.jm = ['وَالسَّلَامُ عَلَيَّ يَوْمَ وُلِدْتُ', 'زَيْدٌ قَائِمٌ أَظُنُّ', 'زَيْدٌ أَظُنُّ قَائِمٌ', 'وَلَا تَمْنُنْ تَسْتَكْثِرُ', 'زَيْدٌ أَبُوهُ قَائِمٌ', 'زَيْدٌ قَامَ أَبُوهُ', 'أَظُنُّ زَيْدًا قَائِمًا', 'إِنْ تَقُمْ أَقُمْ'].map(jm);
+      // 5 · the audit's reader, the miner's gate
+      o.munada = [HadhfEngine.authored('نَعْتٌ ثَانٍ لِـ«الْمُنَادَى» مَرْفُوعٌ بِالضَّمَّةِ.'), HadhfEngine.authored('بَدَلٌ مِنَ الْمُنَادَى مَبْنِيٌّ عَلَى الضَّمِّ.'), HadhfEngine.authored('مُنَادًى مَبْنِيٌّ عَلَى الضَّمِّ فِي مَحَلِّ نَصْبٍ.'), HadhfEngine.authored('الْوَاوُ عَاطِفَةٌ، وَمُنَادًى مُضَافٌ مَنْصُوبٌ بِالْفَتْحَةِ.')].map(a => a ? a.seats.join('+') : null);
+      { const toks = RuleMiner.tokens(['aqaid-ahl-al-sunna', 'talkhis-al-miftah'], 60); const a = RuleMiner.mine(toks, 8, 0.8), b = RuleMiner.mine(toks); o.mine = { toks: toks.length, loose: a.length, shown: b.length, minConf: b.length ? Math.min(...b.map(x => x.conf)) : null, counted: b.every(x => x.support >= 8 && x.hits >= 1 && x.hits <= x.support) }; }
+      o.rules = [Object.keys(Nahw368.RULES).length, Object.keys(Jumla368.RULES).length, Object.keys(Qawaid368.RULES).length, Object.keys(Qawaid368.EXTRA).length];
+      o.cites = [].concat(Object.values(Nahw368.RULES), Object.values(Jumla368.RULES)).every(R => R.cite && R.cite.length && R.gate && R.cert);
+      // 6 · the sentence that is in no story: the Jumla lab's own path (what renderJumlaOut() drains), graded on the printed lines — tools/eval_typed.js
+      { const strip = x => String(x || '').normalize('NFC').replace(/[\u064B-\u0652\u0670\u0640\u06D6-\u06ED]/g, ''); const HH = x => strip(x).replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي'); const keep = conjState.jumla;
+        const lab = text => { let h = null, err = null; try { conjState.jumla = text; h = Gen334.drain(null, null, () => jumlaGen367()); } catch (e) { err = String(e && e.message || e).slice(0, 120); } const cards = []; if (h) { const d = new DOMParser().parseFromString('<div>' + h + '</div>', 'text/html'); d.querySelectorAll('li').forEach(li => { const w = li.querySelector('.vw'), m = li.querySelector('.murib'); if (w) cards.push({ w: w.textContent, line: m ? m.textContent : '' }); }); } return { err, h: h || '', cards }; };
+        const grade = (x, cards) => { const E = x.expect.role; const re = new RegExp(HH(E.re || E.any)); const not = E.not ? new RegExp(HH(E.not)) : null; let lines = cards.map(c => HH(c.line)); if (E.word) { const wb = HH(E.word).replace(/[^ء-ي]/g, ''); const k = cards.findIndex(c => HH(c.w).replace(/[^ء-ي]/g, '') === wb); if (k < 0) return false; lines = [lines[k]]; } return lines.some(l => re.test(l) && !(not && not.test(l))); };
+        const T = { n: TY.length, bare: 0, held: 0, heldN: 0, crash: [], empty: [] };
+        for (const x of TY) { for (const mode of ['bare', 'held']) { if (mode === 'held' && !x.vowelled) continue; const a = lab(mode === 'bare' ? strip(x.text) : x.text); if (mode === 'held') T.heldN++; if (a.err) { T.crash.push(x.id + ' ' + a.err); continue; } if (!a.cards.length) { T.empty.push(x.id); continue; } if (grade(x, a.cards)) T[mode]++; } }
+        const v0 = TY.find(x => x.vowelled && x.text.split(/\s+/).length >= 4).text; const long = TY.filter(x => x.vowelled).slice(0, 14).map(x => x.text).join(' ').split(/\s+/).slice(0, 45).join(' ');
+        const RB = { noVowels: strip(v0), tatweel: v0.replace(/([بتثجحخسشصضطظعغفقكلمنهي])(?=[\u064B-\u0652]?[ء-ي])/, '$1ـ'), digits: v0 + ' 123, (45) ١٢٣.', alifPlain: strip(v0).replace(/[أإآٱ]/g, 'ا'), wasla: v0.replace(/(^|\s)ال/g, '$1ٱل'), oneWord: strip(v0).split(/\s+/)[0], long, longBare: strip(long), two: v0 + '. ' + v0 + '؟', latin: 'hello ' + v0 + ' merhaba dünya', spaces: '   ' + v0 + ' \n ', quran: v0.replace(/\s/, ' ۖ ') + ' ۚ', yaHa: strip(v0).replace(/ي(\s|$)/g, 'ى$1').replace(/ة(\s|$)/g, 'ه$1') };
+        T.robustBad = Object.entries(RB).filter(([k, t]) => { const a = lab(t); return a.err || !a.cards.length; }).map(x => x[0]); T.robustN = Object.keys(RB).length;
+        T.blank = ['', '   ', '؟ . ،'].map(t => { const a = lab(t); return a.err ? 'ERR ' + a.err : a.cards.length; }); T.latin = lab('hello world 123').cards.map(c => c.line);
+        T.noteBare = /typed368/.test(lab(strip(v0)).h); T.noteVowelled = /typed368/.test(lab(v0).h); conjState.jumla = keep; o.typed = T; }
+      return o;
+    }, TY);
+    const bad = [];
+    if (r.seedN < 38 || r.seedMissed.length) bad.push('seeded wrong sentences not caught: ' + J(r.seedMissed) + ' of ' + r.seedN);
+    if (r.nCtrl < 18 || r.ctrl.length) bad.push('a book control raised an alarm: ' + J(r.ctrl));
+    if (r.excuseCited.length || !r.cites) bad.push('a rule without its cite / gate: ' + J(r.excuseCited));
+    /* measured 2026-12-02 on the five grammar texts (the shelf's densest in cited words): 1816 sentences, false alarms 228 before the review → 22 after
+       (the whole shelf, 7,628 sentences: 467 → 43); the ceiling is the measured number — an alarm added here is the checker's, to be read */
+    if (r.gramN < 1000 || r.gramFa > 22) bad.push('the grammar texts raise ' + r.gramFa + ' alarms on ' + r.gramN + ' sentences (ceiling 22): ' + r.gramFaList.slice(0, 8).join(' | '));
+    if (r.excused < 270 || r.excuseKinds < 20) bad.push('the review withdrew too little: ' + r.excused + ' alarms by ' + r.excuseKinds + ' rules');
+    if (!/فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ/.test(r.huwa)) bad.push('وَهُوَ سَبْعَةٌ: ' + r.huwa);
+    if (/مَجْزُومٌ/.test(r.fath) || !/لَمْ يُضْبَطْ آخِرُهُ/.test(r.fath)) bad.push('a noun with an unwritten ending is not majzūm: ' + r.fath);
+    if (/فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ\.$/.test(r.anta) || /فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ\.$/.test(r.last)) bad.push('the maʿṭūf pronoun and the last word stay as they were: ' + J([r.anta, r.last]));
+    if (!/^الْكَافُ حَرْفُ جَرٍّ لِلتَّمْثِيلِ، وَ«ضَرَبَ» لَفْظٌ مَحْكِيٌّ فِي مَحَلِّ جَرٍّ بِالْكَافِ — (وَهُوَ فِي نَفْسِهِ فِعْلٌ مَاضٍ|فِعْلٌ قُصِدَ لَفْظُهُ)/.test(r.kaf) || /مَحْكِيٌّ/.test(r.kafCtl)) bad.push('كَضَرَبَ: ' + J([r.kaf, r.kafCtl]));
+    if (!r.defStory.every(x => /:mawsula/.test(x)) || !/mawsula/.test(r.defTyped)) bad.push('«وَهُوَ: مَا + verb» is the relative: ' + J([r.defStory, r.defTyped]));
+    if (!/istifham/.test(r.elative) || !/taajjub/.test(r.taajjub) || !/nafiya/.test(r.nafy)) bad.push('مَا before an elative in rafʿ; the controls: ' + J([r.elative, r.taajjub, r.nafy]));
+    if (!/=mabni\/maMana368/.test(r.ma19[0]) || !/=mabni\/maNamed368/.test(r.ma19[1]) || !/^harf/.test(String(r.maCtl))) bad.push('Shudhūr 19:s2\'s two «مَا» and the negation: ' + J([r.ma19, r.maCtl]));
+    const wj = ['3:mudafZaman:jarr', '2:mulgha:none', '1:mulgha:none', '2:halJazm:nasb', '1:khabarIsmi:raf'];
+    wj.forEach((w, k) => { if (!String(r.jm[k]).split(',').includes(w)) bad.push('Mughnī clause ' + k + ': ' + r.jm[k] + ' ∌ ' + w); });
+    if (!/khabarMubtada/.test(r.jm[5]) || /mulgha/.test(r.jm[6]) || /368|hal/.test(r.jm[7])) bad.push('the clause controls: ' + J(r.jm.slice(5)));
+    if (r.munada[0] !== null || r.munada[1] !== null || r.munada[2] !== 'munada' || r.munada[3] !== 'munada') bad.push('the audit\'s reader of «مُنَادًى»: ' + J(r.munada));
+    if (!(r.mine.shown >= 5) || r.mine.minConf < 95 || !r.mine.counted || r.mine.loose <= r.mine.shown) bad.push('the miner\'s gate: ' + J(r.mine));
+    if (r.rules[0] < 7 || r.rules[1] < 4 || r.rules[2] < 40 || r.rules[3] < 5) bad.push('the rule tables: ' + J(r.rules));
+    /* measured 2026-12-03 (tools/eval_typed.js, 608 records / 573 sentences, none in a story): typed BARE — the stated role right or offered 318 (52.3 %) before
+       the lab vowelled a bare sentence first, 424 (69.7 %) after; typed with vowels 380 of 412 (92.2 %); crashes 0, empty answers 0. The floors sit
+       under the measurement by the offered readings this check does not separate */
+    { const T = r.typed; if (T.n < 600 || T.crash.length || T.empty.length) bad.push('the typed set: ' + J({ n: T.n, crash: T.crash.slice(0, 3), empty: T.empty.slice(0, 3) }));
+      if (T.bare < 420 || T.held < 378) bad.push('typed roles fell: bare ' + T.bare + ' of ' + T.n + ' (floor 420), with vowels ' + T.held + ' of ' + T.heldN + ' (floor 378)');
+      if (T.robustBad.length || T.robustN < 13 || T.blank.some(x => x !== 0) || T.latin.length !== 3 || !T.latin.every(l => /لَيْسَ لَفْظًا عَرَبِيًّا/.test(l))) bad.push('an input a story never holds gave no defined answer: ' + J([T.robustBad, T.blank, T.latin]));
+      if (!T.noteBare || T.noteVowelled) bad.push('the lab says it vowelled a bare sentence first (and only then): ' + J([T.noteBare, T.noteVowelled])); }
+    if (bad.length) throw new Error(bad.join(' | ') + ' — ' + J({ typed: [r.typed.bare, r.typed.held, r.typed.heldN], gramN: r.gramN, gramFa: r.gramFa, excused: r.excused, kinds: r.excuseKinds, mine: r.mine, jm: r.jm }));
+  });
+
   await check('v366 — design: visuals carry meaning — the level ladder shows each shelf card\'s and the open story\'s level (L1 and L5); the sentence\'s skeleton matches the AUTHORED roles of named sentences (فَقَامَ الْأَسَدُ: fiʿl + fāʿil, أَنْتَ صَغِيرٌ: mubtadaʾ + khabar, a hidden doer as its verb\'s line vowels it) and is absent when a role is missing (كَانَ …, a doer\'s line removed); the story\'s ring, the day\'s lesson path and the Alfiyya / Iẓhār maps equal the stored progress (and the ring follows a new read); every icon-only button on the checked screens has a label in en and tr; nothing on them is wider than a 360 px phone', async () => {
     const J = JSON.stringify, bad = [];
     for (const lang of ['tr', 'en']) {
@@ -24001,7 +24098,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
         const S = 'ذهب الطالب المجتهد إلى المدرسة في الصباح ليقرأ كتابا جديدا عن التاريخ', out = document.getElementById('jumlaOut'), inp = document.getElementById('jumlaIn');
         let skel = 0, sawSkel = false; const mo = new MutationObserver(() => { if (!skel && out.querySelector('.w367')) { skel = performance.now(); sawSkel = true; } }); mo.observe(out, { childList: true, subtree: true });
         inp.value = S; t0 = performance.now(); inp.dispatchEvent(new Event('input'));
-        while (!(out.querySelectorAll('.vrow').length === 12 && !out.querySelector('.warm341') && out.textContent.includes('التاريخ')) && performance.now() - t0 < 60000) await W(5);
+        while (!(out.querySelectorAll('.vrow').length === 12 && !out.querySelector('.warm341') && out.textContent.replace(/[\u064B-\u0652]/g, '').includes('التاريخ')) && performance.now() - t0 < 60000) await W(5);   /* (v368-N) the lab vowels a sentence typed bare before it reads it (Typed368), so the page shows «التَّارِيخِ»: the wait reads the letters */
         const t1 = performance.now(); mo.disconnect(); o.skel = skel ? Math.round(skel - t0) : -1; o.sawSkel = sawSkel; o.typed = Math.round(t1 - t0); o.typedWorst = worst(t0, t1);
         const stepped = out.innerHTML; window.__QISSA_RENDER_SYNC = true; renderJumlaOut(); o.same = out.innerHTML === stepped; window.__QISSA_RENDER_SYNC = false;
         // 3 · the Harfler page

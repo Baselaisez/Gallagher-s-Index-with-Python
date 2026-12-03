@@ -18782,10 +18782,12 @@ function roughGloss(rows, lang){
    paths (typing, the first open) step it in ~24-ms slices (Jumla367.run): the words' skeleton paints after the analysis, the
    cards fill one by one, and the finished string is the one the one-shot render writes (tools/jumla_equal.js proves it). */
 function* jumlaGen367(){
-  const rows = SentenceAnalyzer.analyze(conjState.jumla);
+  let tv368 = null; try { tv368 = Typed368.pre(conjState.jumla); } catch (e) { tv368 = null; }   // (v368-N) typed without vowels: the vowelling engine reads it first (Typed368)
+  const rows = SentenceAnalyzer.analyze(tv368 ? tv368.text : conjState.jumla);
   if (!rows.length) return null;
   const lang = state.uiLang === "tr" ? "tr" : "en";
   let h = verifyMarkHtml(null);   // (v338) a typed sentence is the engine's reading, and says so
+  if (tv368) h += Typed368.note(tv368, lang);
   const st = sentenceType(rows);
   if (st) h += `<p class="conj-known"><span lang="ar">${SENT_TYPE_LBL[st].ar}</span> — ${SENT_TYPE_LBL[st][lang]}</p>`;
   yield { h, rows, i: -1 };
@@ -25853,13 +25855,15 @@ JumlaMahallEngine.S = x => stripAr(String(x || "")).replace(/[أإآٱ]/g, "ا")
 JumlaMahallEngine.authored = function (line, j, words) {
   const S = this.S, B = x => S(x).replace(/[^ء-ي]/g, ""), out = []; const A = S(line).replace(/، (او|صفة|نعت)(?=[ .])/g, " $1"); if (!/جمل/.test(A)) return out;
   for (const g of A.split(/[،؛.]| — /)) { if (!/جمل/.test(g)) continue; if (/شبه الجمل|عوض عن الجمل|مع جملتها|تاويل|جملتها في حكم/.test(g)) continue;
-    const q = (g.match(/جمل\S* «([^»]*)»/) || [])[1] || ""; const gg = g.replace(/«[^»]*»/g, " ");
+    /* (v368-N) «وَالْجُمْلَةُ مَعْطُوفَةٌ عَلَى جُمْلَةِ «دَخَلْتُ»»: the clause named after «عَلَى» is the one joined TO — the statement is about the line's own clause
+       (Imruʾ al-Qays 4:s1: the line of «فَقَالَتْ» was read as a statement about «دَخَلْتُ»'s clause) */
+    const q = (g.match(/(?<!علي )جمل\S* «([^»]*)»/) || [])[1] || ""; const gg = g.replace(/«[^»]*»/g, " ");
     let seat = null, m = null; const mm = gg.match(/في محل (رفع|نصب|جر|جزم)/); if (mm) m = { "رفع": "raf", "نصب": "nasb", "جر": "jarr", "جزم": "jazm" }[mm[1]]; if (/لا محل/.test(gg)) m = "none";
     if (/محكي/.test(gg) && /مضاف/.test(gg)) seat = "hikaya";
     else if (/جملتا الشرط والجواب/.test(gg)) seat = "khabar";
     else if (/نائب (ال)?فاعل/.test(gg) && /جمل/.test(gg) && !/مستتر/.test(gg)) seat = "maqul";
     else if (/(نعت|صفة)/.test(gg) && /حال/.test(gg) && !/جواب|خبر|صل/.test(gg)) seat = "naat";
-    else if (/جر مضاف|مضاف (الي|إلى)? ?(ال)?جمل|جر (ب|ل)?(ال)?اضاف|باضافت|بإضافة/.test(gg)) { seat = "mudaf"; m = m || "jarr"; }
+    else if (/جر مضاف|مضاف (الي|إلى)? ?(ال)?جمل|مضاف اليها|جر (ب|ل)?(ال)?اضاف|باضافت|بإضافة/.test(gg)) { seat = "mudaf"; m = m || "jarr"; }   /* (v368-N) «وَالْجُمْلَةُ مُضَافٌ إِلَيْهَا فِي مَحَلِّ جَرٍّ» (Iẓhār 19:s9) */
     else if (/صل(ة|ته|تها)/.test(gg)) { seat = "sila"; m = "none"; }
     else if (/معترض|اعتراض/.test(gg)) { seat = "mutarida"; m = "none"; }
     else if (/تفسير/.test(gg)) { seat = "tafsir"; m = "none"; }
@@ -25885,7 +25889,8 @@ JumlaMahallEngine.authored = function (line, j, words) {
 JumlaMahallEngine.audit = function (opt) { opt = opt || {}; if (this._audit && !opt.fresh) return this._audit;
   const R = {}, C = [], bump = (s, k) => { const x = R[s] || (R[s] = { auth: 0, agree: 0, silent: 0, contra: 0, eng: 0, engOnly: 0 }); x[k]++; };
   const PART = /^(قد|وقد|فقد|لقد|لا|ولا|فلا|لم|ولم|فلم|ما|وما|لن|ولن|و|ف|سوف)$/, B = x => this.S(x).replace(/[^ء-ي]/g, "");
-  const ok = (a, e) => a.seat === e.seat || (e.alt && (a.seat === e.alt || (e.alt === "none" && a.m === "none"))) || (a.seat === "jawab" && /^jawab/.test(e.seat)) || (/^jawab/.test(e.seat) && a.seat === "jawab");
+  /* (v368-N) a line that names only the clause's maḥall («وَالْجُمْلَةُ فِي مَحَلِّ جَرٍّ», no seat) agrees with a verdict of that maḥall */
+  const ok = (a, e) => a.seat === e.seat || (a.seat === "other" && !!a.m && a.m === e.mahall) || (e.alt && (a.seat === e.alt || (e.alt === "none" && a.m === "none"))) || (a.seat === "jawab" && /^jawab/.test(e.seat)) || (/^jawab/.test(e.seat) && a.seat === "jawab");
   let n = 0;
   for (const st of STORIES) for (const ch of (st.chapters || [])) for (const sn of (ch.sentences || [])) { const T = sn.tokens || []; if (!T.length) continue; let rows = null;
     try { rows = SentenceAnalyzer.analyze(T.map(t => t.s.full).join(" ")); } catch (e) { continue; } if (rows.length !== T.length) continue; n++;
@@ -40188,11 +40193,14 @@ class RuleMiner {
   }
   // rules = feature-pairs → seat, with support and confidence; only bundles of two features (an ʿāmil and a shape)
   static mine(toks, minSupport, minConf){
-    const ms = minSupport || 8, mc = minConf || 0.8; const tab = {};
+    /* (v368-N) the default gate: a mined rule is SHOWN only when it holds on ≥ 95 % of its support (was 80 %) — the Learning lab prints each rule
+       with its count («support · conf %»), and a rule that fails one token in five is no rule to show a learner. A caller that names its own
+       threshold (the smoke check's 0.7 on one creed) keeps it. */
+    const ms = minSupport || 8, mc = minConf || 0.95; const tab = {};
     toks.forEach(t => { const fs = t.feats; for (let a = 0; a < fs.length; a++) for (let b = a + 1; b < fs.length; b++) { const key = fs[a] + " & " + fs[b]; const e = (tab[key] = tab[key] || { n: 0, seats: {} }); e.n++; e.seats[t.seat] = (e.seats[t.seat] || 0) + 1; } });
     const rules = [];
     Object.entries(tab).forEach(([key, e]) => { if (e.n < ms) return; const best = Object.entries(e.seats).sort((x, y) => y[1] - x[1])[0]; const conf = best[1] / e.n; if (conf < mc) return;
-      const [a, b] = key.split(" & "); if (/^k=/.test(a) && /^k=/.test(b)) return; rules.push({ when: [a, b], seat: best[0], support: e.n, conf: Math.round(conf * 1000) / 10, seatAr: this.SEAT_LBL[best[0]] || best[0] }); });
+      const [a, b] = key.split(" & "); if (/^k=/.test(a) && /^k=/.test(b)) return; rules.push({ when: [a, b], seat: best[0], support: e.n, hits: best[1], conf: Math.round(conf * 1000) / 10, seatAr: this.SEAT_LBL[best[0]] || best[0] }); });
     rules.sort((x, y) => y.support * y.conf - x.support * x.conf);
     // keep the most informative: drop a rule whose seat and support a shorter-keyed sibling already gives at ≥ its confidence
     return rules;
@@ -44495,7 +44503,10 @@ class WujuhEngine {
     const commaBefore = pv && /[،]/.test(pv.punct || "");
     // (round 73a) the definiendum's COLON is no clause stop: الْمَعْرِفَةُ: مَا وُضِعَ لِشَيْءٍ بِعَيْنِهِ is the definitional frame
     // with the colon standing for the copula — the مَا after it is the khabar's relative, never a fresh negation
-    const defColon = !!(pv && /:/.test(pv.punct || "") && !prefix && !qawlBefore && !this.isVerb(pv) && !this.isPron(pv) && (this.hasAl(pv) || this.construct(pv, rows, i - 1)));
+    /* (v368-N) the same frame with the definiendum's PRONOUN: «وَهُوَ: مَا قُطِعَ لَفْظًا …», «وَهُوَ: مَا دَلَّ عَلَى مُتَكَلِّمٍ» (Shudhūr 12:s1, 15:s1, 16:s1, 18:s1, 19:s1) —
+       the colon after هُوَ / هِيَ stands for the copula, and the khabar seat after a pronoun mubtadaʾ owes a noun: the relative, as the same words read
+       when typed without the colon */
+    const defColon = !!(pv && /:/.test(pv.punct || "") && !prefix && !qawlBefore && !this.isVerb(pv) && ((!this.isPron(pv) && (this.hasAl(pv) || this.construct(pv, rows, i - 1))) || /^[وف]?(هو|هي|هما|هم|هن)$/.test(this.bare(pv.full))));
     const clauseInitial = !defColon && (stop || !!prefix || commaBefore || qawlBefore || /^(لكن|ولكن|ثم|بل|لقد|قد|أنه|إنه|انه|أنهم|إنهم|أنها|إنها|لعله|لكنه|أني|إني|أنا|إنا|أنك|إنك|وأنه|وإنه)$/.test(pc) || this.CITE.test(pc) || rows.slice(Math.max(0, i - 4), i).some(x => /^(يا|أيا|ايا|هيا|أي)$/.test(this.core(x.full)) || /^[وف]?(يقسم|أقسم|اقسم|حلف|يحلف|أقسموا|حلفوا)$/.test(this.bare(x.full))));
     const otherQ = (() => { for (let j = i - 1; j >= 0; j--) { if (/[.:!؟؛]/.test(rows[j].punct || "")) return false; if (/^(كيف|هل|ماذا|لماذا|أين|اين|متى|أنى|انى|كم|أي|اي|من|لم)$/.test(this.core(rows[j].full))) return true; } return false; })();
     const fusedMaBefore = rows.slice(Math.max(0, i - 3), i).some(x => /^[وف]?(ما|بما|مما|لما|فيما|عما|كما|إلاما|مهما)$/.test(this.bare(x.full)) && !/ّ/.test(this.strip(x.full)));
@@ -44514,6 +44525,9 @@ class WujuhEngine {
     const afalaStem = nx ? this.stripSuffix(nxA) : "";
     const afala = nx && /^أ/.test(this.bare(afalaStem)) && (this.bare(afalaStem).length === 4 || (this.bare(afalaStem).length === 3 && /ّ/.test(afalaStem))) && /^أَ/.test(nxA) && /َ$/.test(afalaStem.replace(/ّ$/, "")) && !/^(أ[ًٌٍ-ْ]*ل)/.test(nxA) && !(nx.pos && nx.pos !== "verb" && nx.pos !== "noun");
     if (afala && nx2 && !this.isVerb(nx2) && !this.isJarrPhrase(nx2) && (this.nounEnd(nx2) === "َ" || /ً/.test(this.strip(nx2.full)))) return R("taajjub", "مَا أَفْعَلَ and a manṣūb after it — «how … it is!»", "mâ ef'ale ve ardında mansûb — «ne kadar …!»");
+    /* (v368-N) مَا + an elative in written RAFʿ + مِنْ or a majrūr, opening its clause: the question's mubtadaʾ and its khabar («وَمَا أَعْظَمُ مِنْ …؟»,
+       «فَمَا أَهَمُّ الْفَرِيقَيْنِ عِنْدَكَ») — the wonder wants أَفْعَلَ in fatḥa (above), a negation wants a clause (Qawāʿid bāb 3, مَا the question) */
+    { const nxE = nx ? this.strip(this.afterPrefix(nx.full)).replace(/ّ/g, "") : ""; if (nx && nx2 && /^أَ.ْ.َ.ُ$|^أَ.َ.ُ$/.test(nxE) && (stop || !!prefix || qawlBefore || !pv) && (/^(من|منه|منها|منهم|منك|مني)$/.test(this.core(nx2.full)) || (this.hasAl(nx2) && /(ِ|َيْنِ|ِينَ)$/.test(this.strip(nx2.full).replace(/ّ/g, ""))))) return R("istifham", "an elative in rafʿ and مِنْ / a majrūr after it — «what is more … than …?»: the question, its khabar the elative", "ardından merfû ism-i tafdîl ve مِنْ / mecrûr — «…den daha … olan nedir?»: istifhâm, haberi ism-i tafdîl"); }
     if (afala && /(هُ|هَا|هُمْ|كَ|نِي|نَا)$/.test(nxA) && nx2 && /^بِ/.test(this.strip(nx2.full))) return R("taajjub", "مَا أَشْبَهَهُ بِـ — wonder with the pronoun as its object", "mâ eşbehehû bi — zamir mef'ûlü olan taaccüb");
     // 3. after a preposition, a construct noun, إِلَّا or a sister of إِنَّ — the relative
     if (pv && !nxVerb && nx && /^(سوى|عدا|خلا|حاشا)/.test(nc)) return R("mawsula", "مَا سِوَى / مَا عَدَا — «what is other than»", "mâ sivâ / mâ adâ — «… dışındaki»");
@@ -53188,7 +53202,7 @@ class Qawaid368 {
     khamsaNun: { cite: ["QawaidEngine.RULES.afalKhamsa («تُنْصَبُ وَتُجْزَمُ بِحَذْفِ النُّونِ»)"], gate: "one of the five verbs with its nūn dropped after a nāṣib: naṣb and jazm wear the same sign" },
     niswa:     { cite: ["Shudhūr 6:s2 «وَأَمَّا إِلَّا أَنْ يَعْفُونَ فَالْوَاوُ أَصْلٌ وَالْفِعْلُ مَبْنِيٌّ»", "Shudhūr 8:s2 «السُّكُونُ وَهُوَ الْمُضَارِعُ الْمُتَّصِلُ بِنُونِ الْإِنَاثِ»"], gate: "a muḍāriʿ in ـْنَ / ـنَّ, or in ـُونَ from a root whose last radical is wāw: the nūn of women — built, the jāzim / nāṣib leaves no sign" },
     encDamm:   { cite: ["Shudhūr 8:s2 (the pronoun is built; its mīm takes the ḍamma before a quiescent)"], gate: "the ḍamma on «كُمُ / هُمُ» is the pronoun's mīm before a quiescent, not the verb's rafʿ" },
-    mukhaffafa:{ cite: ["Kāfiya 35:s6 «وَتُخَفَّفُ الْمَكْسُورَةُ فَيَلْزَمُهَا اللَّامُ»", "Kāfiya 36:s1 «كَأَنْ ثَدْيَاهُ حُقَّانِ»", "Qawāʿid m. Q280"], gate: "إِنْ / أَنْ / كَأَنْ / لٰكِنْ written light: no ʿamal — after the light إِنْ the lām fāriqa (لَمِنَ …) shows it is no condition" },
+    mukhaffafa:{ cite: ["Kāfiya 35:s6 «وَتُخَفَّفُ إِنَّ فَتَبْقَى إِنْ وَيَلْزَمُ خَبَرَهَا اللَّامُ»", "Kāfiya 36:s1 «كَأَنْ ثَدْيَاهُ حُقَّانِ»", "Qawāʿid m. Q280"], gate: "إِنْ / أَنْ / كَأَنْ / لٰكِنْ written light: no ʿamal — after the light إِنْ the lām fāriqa (لَمِنَ …) shows it is no condition" },
     jawabInna: { cite: ["Qawāʿid m. 63 (the clause after the answer's fāʾ)", "Roles345.RULES.shartOff"], gate: "a verb in rafʿ after «فَإِنَّ…» inside a condition: the khabar of إِنَّ — the answer is the fāʾ's nominal clause" },
     maqul:     { cite: ["Qawāʿid m. 49 (the clause said after a verb of saying)"], gate: "a verb in rafʿ right after قِيلَ / يُقَالُ / قُلْنَا inside «فَإِنْ قِيلَ …»: the saying, not the answer" },
     mabniKasr: { cite: ["Kāfiya 3:s4 «وَأَلْقَابُهُ الضَّمُّ نَحْوُ يَا زَيْدُ وَالْفَتْحُ نَحْوُ لَا أَحَدَ وَالْكَسْرُ نَحْوُ أَمْسِ»"], gate: "a word built on kasra (أُولَاءِ، هٰؤُلَاءِ، أَمْسِ, the فَعَالِ names, a cited amr) — or one the decision engine names built: its kasra is no jarr" },
@@ -53205,6 +53219,7 @@ class Qawaid368 {
     hikAmil:   { cite: ["Kāfiya 21:s3 «فَأَنْ تَنْصِبُ الْمُضَارِعَ»", "Kāfiya 39:s5 «وَأَنْ تُزَادُ كَثِيرًا»"], gate: "in a sentence that speaks of grammar, a governor followed by a verb of the art in rafʿ (تَنْصِبُ، تُزَادُ، تَدْخُلُ …), or a governor right after a jarr letter / a ẓarf: the governor is NAMED — the mubtadaʾ or the majrūr — and governs nothing" },
     maziNoIrab:{ cite: ["QawaidEngine.audit § 3 («لَمَّا + mazi, أَنْ + mazi: no i'rab to keep»)"], gate: "the verb is a māḍī by the decision engine's reading" },
     munadaDamm:{ cite: ["QawaidEngine.RULES.munada"], gate: "a vocative on a written ḍamma without tanwīn: the rule kept (the ḍamma is its bināʾ, not a rafʿ)" },
+    waqf:      { cite: ["Nahw368.RULES.nounJazm"], gate: "a noun whose ending is left unwritten settles no case: nothing to check" },
     istifham:  { cite: ["Kāfiya 22:s8 (the jazm of an answer needs a condition or a demand)"], gate: "a verb in rafʿ right after لِمَ / أَنَّى / كَيْفَ: the question's verb, no jawāb" },
   };
   static META = /^(نحو|مثل|اصله|اصلها|لفظ|كلمه|قولك|قوله|قولهم|يقال|تقول|قلنا|قيل|حذف|حذفت|ادغام|قلبت|ابدلت|واو|ياء|الف|همزه|تاء|نون|هاء|فتح|ضم|كسر|فتحه|ضمه|كسره|مضارع|ماضي|مجزوم|مرفوع|منصوب|مجرور|فاعل|مفعول|مبتدا|خبر|اسم|فعل|حرف|جر|نصب|رفع|جزم|مبني|معرب|وزن|باب|مصدر|جمع|مفرد|تثنيه|مثني|تصغير|اضافه|مضاف|صفه|نعت|عطف|معطوف|بدل|حال|تمييز|ظرف|ضمير|موصول|اشاره|نكره|معرفه|تنوين|اعراب|بناء|عامل|معمول|تانيث|تذكير|مذكر|مؤنث|زائده|اصليه|حروف|افعال|اسماء|سالم|مكسر|شرط|جواب|استفهام|نفي|نداء|منادي|مستثني|استثناء|توكيد|لغه|شاذ|قياس|سماع|يجوز|يجب|يمتنع)$/;
@@ -53263,6 +53278,7 @@ class Qawaid368 {
     const jn = this.joined(r) || ((r.seg || []).length > 1 && /^[وف]$/.test(Q.bare((r.seg || [])[0])));
     if (c.rule === "jarr") {
       if (said === "jarr" || !said) return null;
+      if (said === "jazm" && Q.isNoun(r)) return "waqf";
       if (jn) return "hikJoin";
       if (p && /^(خلا|عدا|حاشا)$/.test(pb) && said === "nasb") return "khala";
       if (p && /^حتي$/.test(pb) && said === "raf") return "hattaRaf";
@@ -53371,6 +53387,144 @@ QawaidEngine.SEEDS.push(
 /* correct sentences of the books that must raise no alarm (Qawāʿid al-Iʿrāb's own examples of the ledger's open rows Q231, Q237, Q260, Q274,
    Q280, Q318, Q395, Q400, Q417; Q73's «إِنْ قَامَا وَيَقْعُدَا») */
 Qawaid368.CONTROLS = ["زَيْدٌ كَالْأَسَدِ", "كَانَ زَيْدٌ قَائِمًا", "إِنْ عِنْدَكُمْ مِنْ سُلْطَانٍ بِهٰذَا", "وَإِنَّ كُلًّا لَمَّا لَيُوَفِّيَنَّهُمْ", "مَا عِنْدَ اللهِ خَيْرٌ مِنَ اللَّهْوِ وَمِنَ التِّجَارَةِ", "وَالتِّينِ وَالزَّيْتُونِ", "كَلَّا وَالْقَمَرِ", "حَتَّى عَفَوْا وَقَالُوا", "وَلَمَّا يَعْلَمِ اللهُ الَّذِينَ جَاهَدُوا مِنْكُمْ", "مَرَرْتُ بِمَنْ مُعْجِبٍ لَكَ", "لَوْلَايَ لَكَانَ كَذَا", "إِنْ قَامَا وَيَقْعُدَا أَقُمْ", "كَانَ رِيحًا شَدِيدَةً", "لَمْ يَدْعُ زَيْدٌ", "مَرَرْتُ بِمَسَاجِدَ", "رَأَيْتُ أَبَاكَ", "جَاءَ أَخُوكَ", "لَا رَجُلَ فِي الدَّارِ"];
+/* ── Nahw368 · the readings the reviewers of Shudhūr 8–19 corrected most often, as rules (research/shudhur-engine-corrections-alf365.jsonl:
+   383 corrections, clustered in CLAUDE.md «v368-N»). One hook after Determ361's: post(rows, i, L) reads the line Murib composed and rewrites
+   only what a rule's gate decides; every rule tests its cheap trigger first (the word's own letters) and returns at once otherwise. A second,
+   one-property hook on CaseEngine.claim seats the three «مَا» the lines name and the engine read as a letter. */
+class Nahw368 {
+  static RULES = {
+    pronMubtada: { cert: "exact", cite: ["Iẓhār 1:s9 «وَمِنْ خَوَاصِّهِ … وَكَوْنُهُ مُبْتَدَأً وَفَاعِلًا وَمُضَافًا»", "Kāfiya 3:s11 «وَالْمُنْفَصِلُ نَحْوُ أَنَا وَنَحْنُ وَأَنْتَ»", "Shudhūr 9:s1 «وَهُوَ سَبْعَةٌ»", "Shudhūr 12:s1 «وَهُوَ مَا قُطِعَ»"],
+                   gate: "a detached rafʿ pronoun that opens the sentence, or wears a joined وَ / فَ, or follows إِنَّمَا / بَلْ / هَلْ / أَوْ, with a word after it and no office in its line: the mubtadaʾ of the clause it opens (never after another pronoun — أَنَا وَأَنْتَ — and never the last word)" },
+    kafVerb:     { cert: "exact", cite: ["Shudhūr 9:s1 «الْمَاضِي الْمُجَرَّدُ كَضَرَبَ وَضَرَبَكَ وَضَرَبَا»", "Iẓhār 1:s9 (jarr is the noun's mark)"],
+                   gate: "the kāf of tamthīl written on a verb (the decision engine's own reading of the kāf, or of a pattern verb cited as a word): the verb is a word NAMED — لَفْظٌ مَحْكِيٌّ in the seat of jarr — and its own iʿrāb is kept after it" },
+    nounJazm:    { cert: "exact", cite: ["Iẓhār 54:s3 (jazm is the muḍāriʿ's)", "Kāfiya 2:s11 (the noun's cases: rafʿ, naṣb, jarr)"],
+                   gate: "a noun whose ending is left unwritten: no case is named — jazm is never a noun's" },
+    nonArabic:   { cert: "exact", cite: ["Shudhūr 1:s3 «فَالِاسْمُ مَا يَقْبَلُ أَلْ أَوِ النِّدَاءَ أَوِ الْإِسْنَادَ إِلَيْهِ» (the three kinds of the Arabic word: a typed «hello» or «123» is none of them)"],
+                   gate: "a typed token with no Arabic letter (Latin words, digits, marks): it was printed «حَرْفٌ لَا مَحَلَّ لَهُ … وَهُوَ مُضَافٌ»; it now says it is no Arabic word" },
+    maMana:      { cert: "exact", cite: ["Shudhūr 19:s2 «وَمَا بِمَعْنَاهُنَّ»"], gate: "مَا right before «بِمَعْنَى…»: the relative whose ṣila is the jarr phrase («what has its meaning») — a noun, not a letter" },
+    maNamed:     { cert: "exact", cite: ["Shudhūr 19:s2 «مَنْ لِلْعَالِمِ وَمَا لِغَيْرِهِ»", "Kāfiya 5:s12 «وَمَنْ لِذَوِي الْعُقُولِ وَمَا لِغَيْرِهِمْ»"], gate: "وَمَا before a lām phrase, with «مَنْ + a lām phrase» within the four words before it: the two words NAMED, each a mubtadaʾ whose khabar says what it is for" },
+    maElative:   { cert: "exact", cite: ["Qawāʿid bāb 3 (مَا: «وَاسْتِفْهَامِيَّة»)", "Shudhūr R65 (the elative khabar)"], gate: "مَا opening its clause (or after a verb of saying) before an elative in written rafʿ (أَعْظَمُ، أَهَمُّ) and then مِنْ or a majrūr: the question's mubtadaʾ — the wonder wants أَفْعَلَ in fatḥa, the negation a clause" },
+  };
+  static H(s){ return String(s || "").normalize("NFC").replace(/[ً-ْٰـ]/g, ""); }
+  static F(r){ return String((r && r.w) || "").normalize("NFC").replace(/[«»،.:!؟؛•"()]/g, ""); }
+  static bare(r){ return this.H((r || {}).w).replace(/[^ء-ي]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي"); }
+  static PRON = /^[وف]?(هو|هي|هما|هم|هن|انا|نحن|انت|انتم|انتما|انتن)$/;
+  static OFFICE = /مبتدا|خبر|فاعل|توكيد|ضمير (ال)?فصل|معطوف|بدل|مفعول|اسم (كان|ان|ليس)|شان|محكي|منادي/;
+  static put(L, ar, en, tr, rule){ return Object.assign({}, L, { ar, en, tr, r368: rule }); }
+  static post(rows, i, L){
+    if (!L || !L.ar) return null; const r = rows[i]; if (!r) return null;
+    const k = r.kind || "";
+    if (!/[\u0621-\u064A]/.test(String(r.w || ""))) return this.put(L, "لَيْسَ لَفْظًا عَرَبِيًّا، فَلَا يُعْرَبُ.", "not an Arabic word (Latin letters, digits or marks) — it has no iʿrāb", "Arapça bir kelime değil (Latin harfi, rakam veya işaret) — i'râbı yoktur", "nonArabic");
+    if (k === "particle") return null;                               // the three rules below read nouns, pronouns and verbs only
+    const w = String(r.w || "");
+    if (k.startsWith("verb")) { if (!/^[«"(]?ك/.test(w)) return null; return this.kafVerb(rows, i, L, r); }   // «كَ…» only
+    if (w.length <= 14) { const b = this.bare(r); if (b.length <= 5 && this.PRON.test(b)) return this.pronMubtada(rows, i, L, r, b); }   // a pronoun is short: longer words skip the fold
+    if (L.ar.indexOf("مَجْزُومٌ") >= 0) return this.nounJazm(rows, i, L, r);
+    return null;
+  }
+  // ── pronMubtada · وَهُوَ سَبْعَةٌ
+  static pronMubtada(rows, i, L, r, b){
+    if (i === rows.length - 1 || /[.؟!]/.test(String(r.punct || ""))) return null;
+    const la = this.H(L.ar).replace(/[أإآ]/g, "ا").replace(/ى/g, "ي"); if (this.OFFICE.test(la)) return null;
+    const joined = /^[وف]/.test(b); const p = rows[i - 1]; const pb = p ? this.bare(p) : "";
+    if (i > 0 && !joined && !/^(?:[وف]َ)?(إِنَّمَا|بَلْ|هَلْ)$|^أَوْ$|^أَوِ$/.test(this.F(p))) return null;
+    if (joined && p && /^[وف]?[كبل]?(هو|هي|هما|هم|هن|انا|نحن|انت|انتم|انتما|انتن)$/.test(pb)) return null;   // أَنَا وَأَنْتَ، كَأَنَا وَأَنْتَ: the maʿṭūf
+    if (/هْ[يو]/.test(this.F(r))) return null;                                                      // وَهْيَ، فَهْوَ cited as forms (Marāḥ 25:s4)
+    if (p && /^[وف]?(الا|لولا|اذا|حتي)$/.test(pb)) return null;
+    const ar = L.ar.replace(/[.۔]\s*$/, "") + "، فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ.";
+    return this.put(L, ar, (L.en ? L.en + " — " : "") + "in the seat of rafʿ: the MUBTADAʾ of the clause it opens", (L.tr ? L.tr + " — " : "") + "ref mahallinde: açtığı cümlenin MÜBTEDÂSI", "pronMubtada");
+  }
+  // ── kafVerb · كَضَرَبَ
+  static kafVerb(rows, i, L, r){
+    const f = this.F(r); if (!/^كَ/.test(f) || /محكي/.test(this.H(L.ar))) return null;
+    let x = null; try { const d = Murib._decidePure(rows); x = d && d.__rows164 ? d.__rows164[i] : null; } catch (e) { x = null; }
+    if (!x || !(x.__kafVerb151 || (x.__tplCited151 && /^كَ/.test(f)))) return null;
+    const rest = f.replace(/^كَ/, "");
+    const own = /^فِعْلٌ|^فِعْلُ/.test(L.ar);   // the decision engine may already have retyped the cited verb «اسْمٌ مَبْنِيٌّ»: then the frame says it all
+    const ar = "الْكَافُ حَرْفُ جَرٍّ لِلتَّمْثِيلِ، وَ«" + rest + "» لَفْظٌ مَحْكِيٌّ فِي مَحَلِّ جَرٍّ بِالْكَافِ" + (own ? " — وَهُوَ فِي نَفْسِهِ " + L.ar : " — فِعْلٌ قُصِدَ لَفْظُهُ.");
+    return this.put(L, ar, "the kāf of exemplification (a jarr letter) and «" + rest + "», a word NAMED as it is said, in the seat of jarr — in itself: " + (L.en || ""), "temsil kâfı (cer harfi) ve «" + rest + "»: olduğu gibi HİKÂYE edilen lafız, cer mahallinde — kendi başına: " + (L.tr || ""), "kafVerb");
+  }
+  // ── nounJazm · a noun is never majzūm
+  static nounJazm(rows, i, L, r){
+    const m = L.ar.match(/،\s*مَجْزُومٌ وَعَلَامَةُ جَزْمِهِ السُّكُونُ(?: الظَّاهِرَةُ)?/); if (!m) return null;
+    const ar = L.ar.replace(m[0], "، لَمْ يُضْبَطْ آخِرُهُ فَلَا يُحْكَمُ عَلَيْهِ بِإِعْرَابٍ");
+    return this.put(L, ar, String(L.en || "").replace(/majz[uū]m[^—]*/i, "its ending is left unwritten, so no case is named"), String(L.tr || "").replace(/mecz[uû]m[^—]*/i, "sonu harekelenmemiş; i'râbına hükmedilmez"), "nounJazm");
+  }
+  // ── the three «مَا» the case engine read as a letter (CaseEngine.claim hook: the row is «مَا» with the analyzer's pk)
+  static maSeat(rows, i, c){
+    const r = rows[i]; const b = this.bare(r); if (b !== "ما" && b !== "وما" && b !== "فما") return null;
+    if (c && c.k !== "harf") return null;
+    const n = rows[i + 1]; if (!n) return null; const nb = this.bare(n); const nf = this.F(n);
+    if (/^بمعن[يا]/.test(nb)) return { k: "mabni", by: "maMana368" };
+    if (/^[وف]/.test(b) && /^لِ/.test(nf) && nb.length >= 4) { for (let j = i - 1; j >= Math.max(0, i - 4); j--) if (/^[وف]?من$/.test(this.bare(rows[j])) && /ْ$|ِ$/.test(this.F(rows[j])) && rows[j + 1] && /^لِ/.test(this.F(rows[j + 1]))) return { k: "mabni", by: "maNamed368" }; }
+    if (this.elativeQ(rows, i)) return { k: "mabni", by: "maElative368" };
+    return null;
+  }
+  static elativeQ(rows, i){
+    const n = rows[i + 1], n2 = rows[i + 2]; if (!n || !n2) return false; const nf = this.F(n).replace(/ّ/g, "");
+    if (!/^أَ.ْ.َ.ُ$|^أَ.َ.ُ$/.test(nf)) return false;
+    const p = rows[i - 1]; const pb = p ? this.bare(p) : "";
+    if (i > 0 && !/^[وف]/.test(this.bare(rows[i])) && !/^[وف]?(قال|قالت|قالوا|قلت|قيل|فقال|فقالت)$/.test(pb) && !/[.:!؟؛،]/.test(String((p || {}).punct || ""))) return false;
+    const n2b = this.bare(n2), n2f = this.F(n2).replace(/ّ/g, "");
+    return /^(من|منه|منها|منهم|منك|مني)$/.test(n2b) || (/^ال/.test(n2b) && /(ِ|َيْنِ|ِينَ)$/.test(n2f));
+  }
+}
+{ const L368 = Murib.line; Murib.line = function (rows, i) { const L = L368.call(this, rows, i); let v = null; try { v = Nahw368.post(rows, i, L); } catch (e) { v = null; } return v || L; }; }
+{ const C368 = CaseEngine.claim; CaseEngine.claim = function (rows, i) { const c = C368.call(this, rows, i); const r = rows && rows[i]; if (!r || r.pk !== "ma") return c; let v = null; try { v = Nahw368.maSeat(rows, i, c); } catch (e) { v = null; } return v || c; }; }
+/* ── Jumla368 · Mughnī al-labīb, Bāb 2 against the clause-maḥall engine (the Mughnī agent's hand-over, 2026-12-02: 22 probes, 11 where
+   the engine contradicted or missed the book). Four of them as rules, each read off the letters right at the clause's head; the rest are
+   listed in CLAUDE.md «v368-N». The hook reads JumlaMahallEngine._of's verdict and replaces it only where a gate below decides. */
+class Jumla368 {
+  static RULES = {
+    mudafZaman: { cert: "exact", cite: ["Mughnī p. 535 «الْجُمْلَة الرَّابِعَة الْمُضَاف اليها ومحلها الْجَرّ» … «{وَالسَّلَام عَليّ يَوْم ولدت}» — the first of the eight: «أَسمَاء الزَّمَان ظروفا كَانَت أَو أَسمَاء» (the Shamela text, as received; the Mughnī agent's hand-over)"],
+                  gate: "a verb right after يَوْمَ / حِينَ / وَقْتَ / سَاعَةَ / زَمَنَ written with no tanwīn, no «أَلْ» and no pronoun: the noun of time is annexed to the clause" },
+    mulgha:     { cert: "exact", cite: ["Mughnī p. 488 «وَمِنْه جملَة الْعَامِل الملغى لتأخره نَحْو زيد قَائِم أَظن» … «فَأَما الْعَامِل الملغى لتوسطه نَحْو زيد أَظن قَائِم فجملته أَيْضا لَا مَحل لَهَا إِلَّا أَنَّهَا من بَاب جمل الِاعْتِرَاض» (as received)"],
+                  gate: "أَظُنُّ / أَحْسِبُ / أَخَالُ / أَزْعُمُ alone (no object, no pronoun on it) after a mubtadaʾ and its khabar both in written rafʿ, or between them: the idle heart verb — its clause has no seat (mustaʾnafa at the end, muʿtariḍa in the middle)" },
+    halJazm:    { cert: "exact", cite: ["Mughnī p. 524 «الْجُمْلَة الثَّانِيَة الْوَاقِعَة حَالا وموضعها نصب نَحْو {وَلَا تمنن تستكثر}» (as received)"],
+                  gate: "a muḍāriʿ in written rafʿ right after a muḍāriʿ in written jazm that لَا / لَمْ governs, with no conjunction between: no answer (it is not majzūm) and no maʿṭūf — the ḥāl" },
+    khabarIsmi: { cert: "exact", cite: ["Mughnī p. 485 «الْكُبْرَى هِيَ الاسمية الَّتِي خَبَرهَا جملَة نَحْو زيد قَامَ أَبوهُ وَزيد أَبوهُ قَائِم» (as received)", "Qawāʿid m.49"],
+                  gate: "a three-word sentence: a definite noun in written rafʿ, a noun in written rafʿ wearing a pronoun, an indefinite in written rafʿ — the second and third are a nominal clause, the khabar of the first" },
+  };
+  static TIME = /^[وف]?(يوم|حين|وقت|ساعه|زمن|زمان|ليله|عام|سنه|ايام)$/;
+  static HEART = /^(اظن|احسب|اخال|ازعم)$/;
+  static of(rows, i, v){
+    const J = JumlaMahallEngine, r = rows[i]; if (!r) return undefined;
+    if (J.isVerb(r)) { const p = rows[i - 1]; if (!p) return undefined; const B = J.b(r), f = J.nf(r);
+      if (this.HEART.test(B) && !r.enc) { const raf = x => !!x && J.isNoun(x) && /[ٌُ]$/.test(J.nf(x)); const n = rows[i + 1];
+        if (raf(p) && raf(rows[i - 2]) && (i === rows.length - 1 || J.brk(r)) && i === 2) return J.V("mutarida", { lo: i, hi: i, rule: "mulgha", seat: "istinaf", r368: "mulgha", cite: this.RULES.mulgha.cite[0] });
+        if (raf(p) && raf(n) && i === 1 && rows.length === 3) return J.V("mutarida", { lo: i, hi: i, r368: "mulgha", cite: this.RULES.mulgha.cite[0] });
+        return undefined; }
+      const pb = J.b(p).replace(/ة$/, "ه");
+      if (this.TIME.test(pb) && !J.brk(p) && !J.joined(r) && /[َِ]$/.test(J.nf(p)) && !/^(?:[وف]َ)?(?:ال|لِل|بِال)/.test(J.nf(p)) && !p.enc && !(v && /^(maqul|sila|khabarKana|jawab)/.test(v.rule || ""))) return J.V("mudaf", { lo: i, hi: J.end(rows, i), anchor: i - 1, zarf: p.w, r368: "mudafZaman", cite: this.RULES.mudafZaman.cite[0] });
+      if (!v && /ُ$/.test(f) && J.mudari(r) && !J.joined(r) && J.isVerb(p) && /ْ$/.test(J.nf(p)) && J.mudari(p) && !J.brkC(p) && rows[i - 2] && /^[وف]?(لا|لم)$/.test(J.b(rows[i - 2]))) return J.V("hal", { lo: i, hi: J.end(rows, i), rule: "halJazm", alt: null, certainty: "exact", r368: "halJazm", owner: p.w, cite: this.RULES.halJazm.cite[0] });
+      return undefined; }
+    if (!v && i === 1 && rows.length === 3 && J.isNoun(r) && r.enc && /^(ه|ها|هما|هم|هن)$/.test(r.enc)) { const a = rows[0], c = rows[2];
+      if (J.isNoun(a) && J.isNoun(c) && /[ٌُ]$/.test(J.nf(a)) && /ٌ$/.test(J.nf(c)) && /ُ(هُ|هَا|هُمَا|هُمْ|هُنَّ)$|و(هُ|هَا|هُمْ)$/.test(J.nf(r)) && (J.name(a) || /^ال/.test(J.b(a)))) return J.V("khabarMubtada", { lo: 1, hi: 2, anchor: 0, mubtada: a.w, r368: "khabarIsmi", cite: this.RULES.khabarIsmi.cite[0] }); }
+    return undefined;
+  }
+}
+{ const O368 = JumlaMahallEngine._of; JumlaMahallEngine._of = function (rows, i) { const v = O368.call(this, rows, i); let x; try { x = Jumla368.of(rows, i, v); } catch (e) { x = undefined; } return x === undefined ? v : x; };
+  const L0368 = JumlaMahallEngine.line0; JumlaMahallEngine.line0 = function (rows, i) { const v = this.of(rows, i);
+    if (v && v.show && v.rule === "mulgha") return { ar: "وَالْجُمْلَةُ مُسْتَأْنَفَةٌ لَا مَحَلَّ لَهَا مِنَ الْإِعْرَابِ (الْعَامِلُ مُلْغًى لِتَأَخُّرِهِ)", en: "the clause is a fresh start with no seat in iʿrāb — the heart verb is idle (mulghā), coming after both its nouns (Mughnī p. 488)", tr: "cümle müste'nefedir, i'râbdan mahalli yok — kalb fiili iki isimden sonra geldiği için amelden düşmüştür (Muğnî s. 488)" };
+    if (v && v.show && v.rule === "halJazm") return { ar: "وَالْجُمْلَةُ فِي مَحَلِّ نَصْبٍ حَالٌ", en: "the clause is a ḤĀL, in the seat of naṣb — a muḍāriʿ in rafʿ right after a majzūm verb, with no conjunction (Mughnī p. 524)", tr: "cümle HÂL'dir, nasb mahallinde — meczûm fiilden hemen sonra, atıfsız merfû muzâri (Muğnî s. 524)" };
+    return L0368.call(this, rows, i); }; }
+/* ── Typed368 · the sentence a user types WITHOUT vowels (the owner, 2026-12-03). A story's sentence carries its vowels and the engines read
+   them; a pasted sentence usually carries none, and the analyzer then guesses every ending. The Jumla lab now hands such a sentence to the
+   vowelling engine first (DabtEngine.vowel — the Zabt lab's own pass) and reads the vowelled words, saying so above the reading. Measured
+   on the 608 held-out book examples of content/eval/typed_sentences.jsonl typed bare: the stated role right or offered 52.3 % → 69.7 %
+   (tools/eval_typed.js). A sentence that carries vowels on more than one letter in five is read as typed. One memo: the same string is
+   vowelled once (the stepped render and the final render ask twice). */
+const Typed368 = {
+  TXT: { en: "No vowels were typed: the rule engine vowelled the sentence first, and the iʿrāb below reads those vowels — check them (the Vowelling lab shows why each was written).",
+         tr: "Hareke yazılmamış: kural motoru önce cümleyi harekeledi; aşağıdaki i'râb bu harekelere göre okundu — kontrol edin (her harekenin gerekçesi Zabt atölyesinde)." },
+  _k: null, _v: null,
+  bare(s){ let letters = 0, marks = 0; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); if (c >= 0x621 && c <= 0x64A) letters++; else if (c >= 0x64B && c <= 0x652) marks++; } return letters >= 4 && marks * 5 <= letters; },
+  pre(raw){ const s = String(raw || ""); if (s.length < 4 || !this.bare(s)) return null; if (this._k === s) return this._v;
+    let v = null; try { const d = DabtEngine.vowel(s, "full"); const W = (d && d.words) || []; const out = W.map(x => x.out || x.w || "").join(" ").trim();
+      if (out && out !== s.trim() && W.length && !this.bare(out)) v = { text: out }; } catch (e) { v = null; }
+    this._k = s; this._v = v; return v; },
+  note(v, lang){ return `<p class="vnote typed368"><span lang="ar" dir="rtl" class="ar">${escapeAttr(v.text)}</span><br>${escapeAttr(this.TXT[lang === "tr" ? "tr" : "en"])}</p>`; },
+};
 // ── v368-N END
 // ── v366-D BEGIN · design: visuals that carry meaning (CLAUDE.md «v366-D»). Each picture reads data the app already keeps and is built when
 // its page opens; the door pays only a span in each level chip. CSS: «v366-D» at the end of the main <style>.

@@ -18807,3 +18807,117 @@ demand is one 50–100-ms task (WIN362 draws whole chapters). Nothing was measur
 - **Engines' next round, from these chapters**: «وَهُوَ مَا + verb» is a relative (khabar); a quoted «مَا» as mubtadaʾ; the fronted object of an āya
   («إِبْرَٰهِۧمَ رَبُّهُۥ»); jazm by dropping the weak letter («لَمْ تُلْغَ»); and the two extractor slips above (Hadhf audit, v325).
 - Whole suite on this tree: 674 pass, the six pins above failing; after the pins, those six pass alone (the reader unchanged between the two).
+
+## v368-N — the naḥw engines' round and the Qawāʿid automation (tag `nahw368`)
+
+The owner: «I want real automations … Even a sentence that a user puts has to be analysed, iʿrābbed correctly», «ML and Qawaid automation code
+fixes are necessary», and (2026-12-03) «check their codes for non-story sentences which will be given by users». Evidence worked from: the 383
+corrections a reviewer made to the engine's draft of Shudhūr 8–19 (`research/shudhur-engine-corrections-alf365.jsonl`), the «engines' next
+round» lists of «v365 merge (second)» / «v366 landing», the two reader slips named in tools/smoke_test.js, the Mughnī agent's hand-over
+(Bāb 2 against JumlaMahallEngine), and the typed-sentence addendum. Every fix was measured over the whole shelf (117 texts, 7,628 sentences,
+93,769 tokens) before and after; scripts in the scratchpad `v368/nahw/` (meas.js, fa.js, ab.js, diff.py; PROGRESS.md).
+
+**The 383 corrections, clustered** (note: that file's «engine» side was the authoring kit — DabtEngine.vowel + WujuhEngine.table +
+tools/authoring/pkg_from_engine.py — not Murib; the user-facing reading is SentenceAnalyzer.analyze + Murib.line, which is what was measured):
+ḥikāya (a quoted word / phrase / verse read as live) 99 · wrong word-class («read as …» — the analyzer's arbitration, agent ml's) 64 · role:
+mubtadaʾ/khabar ↔ maʿṭūf / naʿt / khabar of an omitted mubtadaʾ (the matn's lists) 55 · lexicon key / sense (no engine rule) 33 · the wāw's kind
+24 · doer / object / deputy / voice 23 · muḍāf, muḍāf ilayh, majrūr, badal, naʿt 20 · bināʾ / sign 14 · seats (condition, answer, jazm, clause,
+taʿalluq) 13 · line empty 11 · manṣūbāt 11 · mā / lā 5 · pronoun naming 5 · other 6.
+
+**Code (one block «v368-N BEGIN … END» right before «v366-D BEGIN», each class a post-pass; in-place edits named):**
+- `Qawaid368` — the checker reviews its own alarms. It runs ONLY when `QawaidEngine.audit` raised one and withdraws the alarm when a cited
+  rule gives the sentence a sound reading (43 excuses, each with its book line and gate in `Qawaid368.RULES`): a verb after a jarr letter is a
+  word named (Iẓhār 1:s9), the example after نَحْوُ / مِثْلُ / بَابِ (Kāfiya 13:s5), a governor named as a word, the naʿt of a named particle
+  (مَا النَّافِيَةِ), a far maʿṭūf (Kāfiya 46:s7), كَمْ's tamyīz (Kāfiya 7:s5), the vocative whose yāʾ fell (Ibn ʿAqīl l. 8207), the manqūṣ, the
+  diptote's fatḥa, بْنُ between two names (Kāfiya 44:s9), the built compounds (Shudhūr 9:s3), the five verbs' shared sign, the nūn of women
+  (Shudhūr 6:s2, 8:s2), a misbuilt condition frame, the rafʿ answer after a past condition (Iẓhār 43:s3), إِذَنْ (Kāfiya 21:s6), the light
+  إِنْ / كَأَنْ (Kāfiya 35:s6, 36:s1) … and five new CHECKS (`Qawaid368.EXTRA`) for wrong sentences the audit let pass: the five nouns by seat
+  (رَأَيْتُ أَبُوكَ، جَاءَ أَخِيكَ), لَمْ + a kept weak letter (لَمْ يَدْعُو), a مَفَاعِل with tanwīn (بِمَسَاجِدٍ), a kept nūn before a majrūr
+  (مُسْلِمُونَ الْمَدِينَةِ), لَا + tanwīn-kasra. Seeds 18 → 38 (`QawaidEngine.SEEDS`), 18 book controls (`Qawaid368.CONTROLS`: Qawāʿid al-Iʿrāb's
+  own examples of the ledger's open rows Q73, Q231, Q237, Q260, Q274, Q280, Q318, Q395, Q400, Q417).
+- `Nahw368` (after Determ361 on `Murib.line`; one-property hook on `CaseEngine.claim`): `pronMubtada` — a detached pronoun that opens the
+  sentence or wears وَ / فَ, with a word after it and no office in its line, is «فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ» (never after another pronoun,
+  never last); `kafVerb` — كَضَرَبَ: «الْكَافُ حَرْفُ جَرٍّ لِلتَّمْثِيلِ، وَ«ضَرَبَ» لَفْظٌ مَحْكِيٌّ فِي مَحَلِّ جَرٍّ»; `nounJazm` — a noun with an
+  unwritten ending was printed «مَجْزُومٌ»: no case is named; `nonArabic` — a typed «hello» / «123» was printed «حَرْفٌ … وَهُوَ مُضَافٌ»: it
+  now says it is no Arabic word; `maSeat` — three «مَا» the case engine read as a letter: «مَا بِمَعْنَاهُ», «مَنْ لِـ… وَمَا لِـ…» (the words
+  named), مَا + an elative in rafʿ + مِنْ (the question).
+- `Jumla368` (hook on `JumlaMahallEngine._of`; Mughnī Bāb 2, the hand-over's 11 ⚠ → 6): `mudafZaman` يَوْمَ / حِينَ + a verb (p. 535),
+  `mulgha` زَيْدٌ قَائِمٌ أَظُنُّ / زَيْدٌ أَظُنُّ قَائِمٌ (p. 488), `halJazm` وَلَا تَمْنُنْ تَسْتَكْثِرُ (p. 524), `khabarIsmi` زَيْدٌ أَبُوهُ قَائِمٌ
+  (p. 485). Left: the oath's answer after تَاللهِ / وَالْقُرْآنِ … إِنَّكَ (N4.a, N4.b — the oath is not recognised: TawkidNun's qasam), «عَمْرٌو
+  هَلْ جَاءَكَ» (H1.d), the wāw of ḥāl before a pronoun (H2.b — letters do not separate it from istiʾnāf; offering it raises contradictions),
+  the nominal naʿt «يَوْمٌ لَا بَيْعٌ فِيهِ» (H6.a), the verdict of the surprise إِذَا's clause (H5.b).
+- `Typed368` + ONE in-place line at the head of `jumlaGen367`: a sentence typed with vowels on at most one letter in five is handed to
+  `DabtEngine.vowel(text, "full")` first; the lab reads the vowelled words and says so above the reading (en / tr). A memo of one string.
+- In place: `WujuhEngine.readMa` (the definition frame's colon after a pronoun — «وَهُوَ: مَا قُطِعَ» is the relative, as the same words typed;
+  the elative question), `RuleMiner.mine` (default confidence 0.8 → 0.95; each rule carries `hits`), `HadhfEngine.authored` (the WORD
+  «الْمُنَادَى» named is no vocative seat), `JumlaMahallEngine.authored` + the audit's `ok` («مَعْطُوفَةٌ عَلَى جُمْلَةِ «X»» is a statement about the
+  line's own clause; «مُضَافٌ إِلَيْهَا»; a line that names only the maḥall agrees with a verdict of that maḥall).
+
+**Measured, before → after** (the whole shelf unless said):
+
+| what | before | after |
+|---|---:|---:|
+| Qawāʿid checker: false alarms on 7,628 authored sentences (fresh rows, as the tool reads) | 467 | **42** |
+| — seeded wrong sentences caught | 18 of 18 | 38 of 38 |
+| — 30 wrong sentences written before the work: caught | 20 | 26 |
+| Murib's line names the role the authored line names (93,769 tokens): agree / silent / contradict | 38,633 / 7,253 / 7,875 | **39,150** / 6,749 / 7,862 |
+| — the 383 corrected tokens: role agree / contradict / silent | 118 / 125 / 81 | 135 / 123 / 66 |
+| — a noun printed «مَجْزُومٌ» | 8 | 0 (1 line of another shape) |
+| Wujuh «مَا» (1,137) | 962 = 84.6 % | 967 = 85.0 % |
+| wave-184 «مَا» noun-or-letter: wrong | 61 | 58 |
+| clause maḥall (JumlaMahallEngine.audit): agree / contradict / exact | 2,174 / 139 / 25 | **2,228 / 129 / 22** |
+| Hadhf audit: authored seats counted / pin | 1,648 / 85.0 | 1,640 / 85.4 |
+| v325 bināʾ vowel: differ | 5 | 4 |
+| RuleMiner rules shown (17,049 tokens, 40 sentences a story) | 286 (≥ 80 %) | 93 (≥ 95 %) |
+| grammar_audit records (all engines) | 1,427 | 1,417 (sign 67, case 352, taʿalluq 241, adab 569, inna 18, order 1, manṣūbāt 18, sh336 22 unchanged) |
+| typed vs story, 300 sentences typed with their vowels: Wujuh / Hadhf / Inna the same reading | 289 / 294 / 294 | 291 / 294 / 294 |
+| — the typed line names the story line's role: tokens / whole sentences | 1,083 of 1,527 / 51 | 1,098 of 1,527 / 53 |
+| held-out book examples typed BARE (608 records, `node tools/eval_typed.js`): stated role right or offered | 318 = 52.3 % | **424 = 69.7 %** |
+| — typed with vowels (412) | 380 = 92.2 % | 380 = 92.2 % |
+| — crashes / empty answers / robustness inputs with a defined answer | 0 / 0 / 25 of 25 | 0 / 0 / 25 of 25 |
+
+Tokens that moved the wrong way (each read): izhar-al-asrar 57:s3:6 «لَفْظِيٌّ» (authored «خَبَرٌ لِمُبْتَدَإٍ مَحْذُوفٍ»; the engine now says naʿt of
+«ثَلَاثَةٌ» once «فَهُوَ» is the mubtadaʾ — the engine's); one new clause record, qisas-al-nabiyyin-4 36:s6:28 «حِينَ يَشَاءُ», judged L in
+`research/story-audit-triage-delta-nahw368.json`. The Qawāʿid alarms left (42): poetry's rhyme and a badal across a verse (9), Taṣrīf's cited
+amr forms «اِيتِ، تِ، اِيوِ» (6), «الْحَسَنُ وَجْهِهِ» (the lafẓī iḍāfa), misbuilt frames of ShartEngine (6), single lines (fa-final.json).
+The four wrong sentences still not caught: «ذَهَبَ الطَّالِبِ» and «فِي الْبَيْتِ رَجُلٍ» (a sound reading exists: ذَهَبُ الطَّالِبِ; a naʿt chain),
+«يَا زَيْدًا», «يَا عَبْدُ اللهِ أَقْبِلْ» (the rule needs the sentence to end there).
+
+**The typed-sentence test set** (the addendum; agent ml had not created the files, so they were created here in the format the addendum
+describes — hand-over in scratchpad `v368/handoff-to-ml.md`): `content/eval/typed_sentences.jsonl` (608 records / 573 sentences, the books' own
+examples from the ledgers of Ibn ʿAqīl 325, Shudhūr 156, Qawāʿid 41, Iẓhār 41, Sharḥ Shudhūr 29, Kāfiya 16; the 230 that also stand in a
+story dropped; `"by": "nahw"`, the role half only — the builder `tools/eval/build_typed_roles.py` keeps other agents' lines), and
+`tools/eval_typed.js` (the Jumla lab's own path: `conjState.jumla = text; Gen334.drain(null, null, () => jumlaGen367())`, graded on the printed
+lines; bare and as held; crashes, empties, role right / offered / wrong / silent, ms per sentence; 25 robustness inputs). The vowelled texts
+are the ledgers' probes (already checks, so the 92.2 % is not held out in the strict sense); the BARE run is new. Of the 184 bare misses the
+vowelled run reads 152 — they are vowelling misses (agent ml's lane), which now reach the iʿrāb through Typed368.
+
+**Speed.** A/B in one browser session, two tabs interleaved (base copy vs this tree), 200 corpus sentences, median of 7 rounds, machine load
+7–10: SentenceAnalyzer.analyze 344 → 341 ms, QawaidEngine.audit 493 → 505, Murib.line on every word 4,832 → 4,721, WujuhEngine.table 462 → 526,
+total 6,154 → 6,142 ms (−0.2 %; the same file against itself read +1.3 % total with ±20 % on the small parts, so the parts are inside the
+noise). Every new rule tests its trigger letters first (Qawaid368 only on an alarm; Nahw368 by the word's first letter / length; Jumla368 by
+the word before; maSeat only on a «مَا» row). A sentence typed BARE now pays the vowelling pass: at 4× CPU the 12-word bare sentence of
+«v367 — speed IX» paints its skeleton in 396 ms (313 / 355 before) and its whole reading in 1,197 ms (930 / 975 before), worst task 186 ms —
+inside that check's budgets (500 / 1,430 / 215), the cost of reading vowels the user did not type. Nothing new at boot; no new data in the core
+slice (code only: the block is 58.0 kB of source, 19.4 kB gzip, in the page's code; no data file is added, so the core DATA slice is byte-identical; the test set is not shipped).
+
+**Checks.** ONE new: «v368-N — the engines read what the reviewers corrected …» (seeds, controls, the grammar texts' alarms ≤ 22 of 1,816
+sentences — 305 before —, the Murib / مَا / Mughnī probes with controls, the readers, the miner's gate, the typed set's floors: bare ≥ 420 of
+608, vowelled ≥ 378 of 412, no crash, no empty answer, 13 robustness inputs). Pins TIGHTENED, each with its tokens named in the check: Hadhf
+85.0 → 85.4, v325 dis 5 → 4, Wujuh مَا 84.6 → 85, wave-184 61 → 58, clause maḥall contra 139 → 129 / exact 25 → 22 / agree floor 1,912 → 2,200
+(two checks). One older check's WAIT changed: «v367 — speed IX» waited for the bare letters «التاريخ» in the page; the lab now shows the vowelled
+word, so the wait strips the marks (budgets untouched). Subset run (330 checks: every v325–v367 check, waves 130–2xx, the Qawāʿid and Wujuh
+checks): 328 pass; «tap-word opens sheet with tabs» is a subset artefact (it needs the story an earlier, filtered-out check opens) and «v362 —
+speed» was over budget under four other agents' load — neither touches this code. i18n and the inventory gate green (0 hashes changed).
+
+**For the hoca.** qisas-al-nabiyyin-4 36:s6 «حِينَ يَشَاءُ»: the line says «وَالْجُمْلَةُ صِلَةُ الْمَوْصُولِ» — no relative stands there; the books make
+the clause the muḍāf ilayh of «حِينَ». al-usul-al-munifa 24:s15 «فَمَا أَهَمُّ الْفَرِيقَيْنِ» is authored the Hijazi مَا where the engine now reads the
+question (it read the negation before — a miss either way).
+
+**Left, and why.** The wāw's kind (1,987 lines name it, Murib names none): ʿāṭifa / istiʾnāfiyya / ḥāliyya are not decided by the letters and
+naming the majority would add ~1,100 contradictions. The ḥikāya of words INSIDE a cited example (4,740 authored «مَحْكِيّ», 35 named now): the
+decision engine's own «hikaya» rule is 74 % precise — not a rule to print. The 7,862 role contradictions are led by DabtEngine.decide's
+offices (muḍāf ilayh printed as plain majrūr 809, a maʿṭūf read as a verb 371, mubtadaʾ ↔ maʿṭūf 319 …) — agent ml's lane; Murib prints what
+decide rules. Sign misses (67: حِمْصَ ×3, شُرَاحِيلَ …), Tartīb's one violation, the Hadhf audit's silent seats, «إِذْ» fujāʾiyya, the ẓarf
+«بَيْنِي وَبَيْنَكُمْ» were not reached. Not verified: no real phone; the whole suite was not run (the merge runs it);
+the Mughnī probes file (it lives in the other worktree — the four rules were proved on the hand-over's sentences as typed here).
