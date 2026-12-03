@@ -63,7 +63,7 @@
   }
  },
  "engines": {
-  "classes": ["AdabEngine", "AdadEngine", "AlamaEngine", "AmilEngine", "AnEngine", "Arb368", "Bab35Engine", "BabModel", "BadiEngine", "CaseEngine", "CatechismEngine", "Closed368", "DabtEngine", "DamirEngine", "Determ361", "DistractorEngine", "DoctrineSearch", "EloModel", "Emsile359", "FahmEngine", "FigurePredictor", "GameFactory", "GamePool", "GrammarKernel", "Guide351", "HadhfEngine", "HamzaEngine", "HarakeAuditor", "Hint351", "IconSet", "IdafaEngine", "IdghamRuleEngine", "IlalEngine", "InnaEngine", "InshaEngine", "IqtibasEngine", "IrabModel", "IrabShopEngine", "IrabSign", "IshtiqaqEngine", "IsmEngine", "IsmFilEngine", "IsmKindsEngine", "IsmTagger", "IstiaraEngine", "IstifhamEngine", "IstithnaEngine", "IttiradEngine", "IzziSteps", "JamEngine", "Jana365", "JinasEngine", "Jumla368", "JumlaMahallEngine", "KalamiEngine", "KinayaEngine", "LazimEngine", "Listen347", "LuzumEngine", "MaEngine", "MajazEngine", "MamnuEngine", "MansubEngine", "MaqsudEngine", "ModelGuard368", "MubalaghaEngine", "MudariShape", "MudmaraEngine", "Mughni368", "MuqarabaEngine", "Murib", "MuwazanaEngine", "Nahw342Engine", "Nahw368", "Narr347", "NasikhGate", "NidaEngine", "Onboarding", "Own349", "ProgressPage", "QalbEngine", "QasrEngine", "Qatr368", "Qawaid368", "QawaidAtlas", "QawaidEngine", "QawlMujibEngine", "RaddEngine", "Rasm368", "ReadingEngine", "RoleEngine", "Roles345", "RootFinder", "RuleMiner", "SajEngine", "SarfLedger", "SarfMusahhih", "SarfTagger", "SariqaEngine", "Say368", "SeatModel", "SentenceAnalyzer", "Sh336Engine", "Shajara", "ShartEngine", "ShartIsmEngine", "SifaEngine", "SignEngine", "Studio347", "TaalluqEngine", "TajahulEngine", "TajridEngine", "TakidEngine", "TalilEngine", "TaqdimEngine", "TaqdirEngine", "TartibEngine", "TashbihEngine", "TashriEngine", "TashtirEngine", "TawkidEngine", "TawkidNunEngine", "Tour351", "Voice347", "WaqfEngine", "WaslEngine", "WawEngine", "WaznEngine", "WujuhEngine", "Xp", "ZarfBinaEngine", "adds"],
+  "classes": ["AdabEngine", "AdadEngine", "AlamaEngine", "AmilEngine", "AnEngine", "Arb368", "Bab35Engine", "BabModel", "BadiEngine", "CaseEngine", "CatechismEngine", "Closed368", "DabtEngine", "DamirEngine", "Determ361", "DistractorEngine", "DoctrineSearch", "EloModel", "Emsile359", "FahmEngine", "FigurePredictor", "GameFactory", "GamePool", "GrammarKernel", "Guide351", "HadhfEngine", "HamzaEngine", "HarakeAuditor", "Hint351", "IconSet", "IdafaEngine", "IdghamRuleEngine", "IlalEngine", "InnaEngine", "InshaEngine", "IqtibasEngine", "IrabModel", "IrabShopEngine", "IrabSign", "IshtiqaqEngine", "IsmEngine", "IsmFilEngine", "IsmKindsEngine", "IsmTagger", "IstiaraEngine", "IstifhamEngine", "IstithnaEngine", "IttiradEngine", "IzziSteps", "JamEngine", "Jana365", "JinasEngine", "Jumla368", "JumlaMahallEngine", "KalamiEngine", "KinayaEngine", "LazimEngine", "Listen347", "LuzumEngine", "MaEngine", "MajazEngine", "MamnuEngine", "MansubEngine", "MaqsudEngine", "ModelGuard368", "MubalaghaEngine", "MudariShape", "MudmaraEngine", "Mughni368", "MuqarabaEngine", "Murib", "MuwazanaEngine", "Nahw342Engine", "Nahw368", "Narr347", "NasikhGate", "NidaEngine", "Onboarding", "Own349", "ProgressPage", "QalbEngine", "QasrEngine", "Qatr368", "Qawaid368", "QawaidAtlas", "QawaidEngine", "QawlMujibEngine", "RaddEngine", "Rasm368", "ReadingEngine", "RoleEngine", "Roles345", "RootFinder", "RuleMiner", "SajEngine", "SarfLedger", "SarfMusahhih", "SarfTagger", "SariqaEngine", "Say368", "SeatModel", "SentenceAnalyzer", "Sh336Engine", "Shajara", "ShartEngine", "ShartIsmEngine", "SifaEngine", "SignEngine", "Studio347", "TaalluqEngine", "TajahulEngine", "TajridEngine", "TakidEngine", "TalilEngine", "TaqdimEngine", "TaqdirEngine", "TartibEngine", "TashbihEngine", "Tashkil369", "TashriEngine", "TashtirEngine", "TawkidEngine", "TawkidNunEngine", "Tour351", "Voice347", "WaqfEngine", "WaslEngine", "WawEngine", "WaznEngine", "WujuhEngine", "Xp", "ZarfBinaEngine", "adds"],
   "tables": {
    "AdabEngine": {
     "RULES": {
@@ -1699,6 +1699,28 @@
      "n": 6
     }
    },
+   "Tashkil369": {
+    "PM": {
+     "ids": ["-", "A", "E", "F", "I", "S", "U", "a", "e", "i", "o", "u"],
+     "n": 12
+    },
+    "PRON": {
+     "ids": ["ك", "كم", "كما", "كن", "نا", "ه", "ها", "هم", "هما", "هن"],
+     "n": 10
+    },
+    "SL": {
+     "ids": ["a", "an", "i", "in", "o", "u", "un"],
+     "n": 7
+    },
+    "SM": {
+     "ids": ["a", "an", "i", "in", "o", "u", "un"],
+     "n": 7
+    },
+    "WHY": {
+     "ids": ["bare", "end", "frame", "new", "same"],
+     "n": 5
+    }
+   },
    "TashtirEngine": {
     "SEEDS": {
      "ids": ["تَدْبِيرُ مُعْتَصِمٍ بِاللهِ مُنْتَقِمٍ * لِلَّهِ مُرْتَغِبٍ"],
@@ -1847,7 +1869,7 @@
  "hosted": {
   "missing": [],
   "slices": {
-   "app.js": 6635584,
+   "app.js": 6667747,
    "data/b1-e150f24207.js": 1747850,
    "data/b10-7a79824cee.js": 2322600,
    "data/b11-d71a0b48f4.js": 4711133,
@@ -1867,7 +1889,7 @@
    "data/b24-06b31fbd2a.js": 5748077,
    "data/b25-8c259557c1.js": 200156,
    "data/b26-511c481349.js": 2554967,
-   "data/b27-29b1e49c7e.js": 3673123,
+   "data/b27-9016f7747a.js": 8586383,
    "data/b3-465e237364.js": 1522598,
    "data/b4-5d272a57e6.js": 994916,
    "data/b5-840452f21b.js": 7498558,
@@ -3301,7 +3323,7 @@
   }
  },
  "page": {
-  "consts": ["ALFCOURSE358", "ALFIYYA_JSON", "AMTHAL", "BAB_MODEL", "CATECHISM", "FIGURE_MODEL", "GRAMMAR", "IBARI365", "ILAL", "INSAF", "IRAB_MODEL", "ISHTIQAQ_LAW", "JANA365", "QATR368", "REF_GROUPS", "SILA365", "STORIES", "USUL"],
+  "consts": ["ALFCOURSE358", "ALFIYYA_JSON", "AMTHAL", "BAB_MODEL", "CATECHISM", "FIGURE_MODEL", "GRAMMAR", "IBARI365", "ILAL", "INSAF", "IRAB_MODEL", "ISHTIQAQ_LAW", "JANA365", "QATR368", "REF_GROUPS", "SILA365", "STORIES", "TASHKIL369", "TASHKIL369_E", "TASHKIL369_F", "TASHKIL369_T", "USUL"],
   "mismatch": [],
   "stories": 117
  },

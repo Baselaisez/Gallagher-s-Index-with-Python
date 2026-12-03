@@ -35,7 +35,7 @@ function pageLib() {
   const open = lab => { if (conjState.lab !== lab || !document.getElementById(lab === 'dabt' ? 'dabtOut' : lab === 'jumla' ? 'jumlaOut' : lab === 'jadhr' ? 'jadhrOut' : 'conjOut')) { conjState.lab = lab; openConjugator(); } };
   const zabt = (text, mode) => { open('dabt'); conjState.dabt = text; conjState.dabtMode = mode; conjState.dabtPick = -1; const out = document.getElementById('dabtOut'); out.__v = null; const t0 = performance.now(); let err = null;
     try { renderDabtOut(); } catch (e) { err = String(e && e.message).slice(0, 120); }
-    const v = out.__v; return { ms: performance.now() - t0, err, words: v && v.words ? v.words.map(x => String(x.out || x.w || '')) : null, html: out.innerHTML.length, emptyMsg: !!out.querySelector('p.empty') }; };
+    const v = out.__v; return { ms: performance.now() - t0, err, words: v && v.words ? v.words.map(x => String(x.out || x.w || '')) : null, tiers: v && v.words ? v.words.map(x => x.tier || '') : null, alts: v && v.words ? v.words.map(x => Array.isArray(x.alts) ? x.alts.map(String) : []) : null, html: out.innerHTML.length, emptyMsg: !!out.querySelector('p.empty') }; };   /* (v369) tier / alts: the certainty a typed word carries */
   const jumla = text => { open('jumla'); conjState.jumla = text; const out = document.getElementById('jumlaOut'); const t0 = performance.now(); let err = null;
     try { renderJumlaOut(); } catch (e) { err = String(e && e.message).slice(0, 120); }
     return { ms: performance.now() - t0, err, rows: out.querySelectorAll('.vlist > li').length, html: out.innerHTML.length, emptyMsg: !!out.querySelector('p.empty') }; };
@@ -59,8 +59,9 @@ function pageRun(rows) {
     const want = L.words((r.expect && r.expect.vowelled) || r.text); const n = want.length; o.n = n;
     // typed bare → full mode
     { const z = L.zabt(L.bareOf(r.text), 'full'); note('zabt-full', z); if (!z.err && (!z.words || !z.words.length)) o.empty.push('zabt-full');
-      if (z.words && z.words.length === n) { o.fullOk = 0; o.endOk = 0; o.endN = 0; o.miss = [];
-        z.words.forEach((w, i) => { const a = L.norm(w), b = L.norm(want[i]); if (a === b) o.fullOk++; else if (o.miss.length < 6) o.miss.push(want[i] + '→' + w); const eb = L.ending(want[i]); if (eb) { o.endN++; if (L.ending(w) === eb) o.endOk++; } }); }
+      if (z.words && z.words.length === n) { o.fullOk = 0; o.endOk = 0; o.endN = 0; o.miss = []; o.cert = [0, 0]; o.offered = 0; o.tiered = 0;
+        z.words.forEach((w, i) => { const a = L.norm(w), b = L.norm(want[i]); if (a === b) o.fullOk++; else if (o.miss.length < 6) o.miss.push(want[i] + '→' + w);
+          const t = z.tiers ? z.tiers[i] : ''; if (t) o.tiered++; if (t === 'certain') { o.cert[1]++; if (a === b) o.cert[0]++; } if (a === b || (z.alts && z.alts[i].some(y => L.norm(y) === b))) o.offered++;   /* (v369) the four numbers: (b) certain right / marked, (c) first choice or offered */ const eb = L.ending(want[i]); if (eb) { o.endN++; if (L.ending(w) === eb) o.endOk++; } }); }
       else if (z.words) o.unaligned = [z.words.length, n]; }
     // typed with the book's vowels less the endings → endings mode
     { const z = L.zabt(L.lessEndings(r.text), 'endings'); note('zabt-endings', z); if (!z.err && (!z.words || !z.words.length)) o.empty.push('zabt-endings');
@@ -139,12 +140,13 @@ async function evalTyped(page, rows) {
   await page.evaluate(src => { window.__EV_SRC = src; window.__EV = null; }, pageLib.toString());
   const res = []; for (let i = 0; i < rows.length; i += 40) res.push(...await page.evaluate(pageRun, rows.slice(i, i + 40)));
   const odd = await page.evaluate(pageOdd, ODD);
-  const S = { sentences: 0, words: 0, fullOk: 0, endOk: 0, endN: 0, pEndOk: 0, pEndN: 0, unaligned: 0, crashes: 0, empties: 0, ms: 0, verbs: 0, root_v: 0, form_v: 0, root_b: 0, form_b: 0, silent_v: 0, silent_b: 0, byKind: {}, slowest: 0 };
+  const S = { sentences: 0, words: 0, fullOk: 0, endOk: 0, endN: 0, pEndOk: 0, pEndN: 0, certOk: 0, certN: 0, offered: 0, tiered: 0, unaligned: 0, crashes: 0, empties: 0, ms: 0, verbs: 0, root_v: 0, form_v: 0, root_b: 0, form_b: 0, silent_v: 0, silent_b: 0, byKind: {}, slowest: 0 };
   for (const o of res) { S.crashes += o.crash.length; S.empties += o.empty.length; S.ms += o.ms; S.slowest = Math.max(S.slowest, o.ms);
     if (o.kind === 'verb') { S.verbs++; for (const t of ['v', 'b']) { if (o['root_' + t] === 'right') S['root_' + t]++; if (o['form_' + t] === 'right') S['form_' + t]++; if (o['root_' + t] === 'silent') S['silent_' + t]++; } continue; }
     S.sentences++; const K = S.byKind[o.kind] || (S.byKind[o.kind] = { sentences: 0, words: 0, fullOk: 0, endOk: 0, endN: 0, pEndOk: 0, pEndN: 0 }); K.sentences++;
     if (o.unaligned) { S.unaligned++; continue; }
     if (typeof o.fullOk === 'number') { S.words += o.n; S.fullOk += o.fullOk; S.endOk += o.endOk; S.endN += o.endN; K.words += o.n; K.fullOk += o.fullOk; K.endOk += o.endOk; K.endN += o.endN; }
+    if (o.cert) { S.certOk += o.cert[0]; S.certN += o.cert[1]; S.offered += o.offered; S.tiered += o.tiered; }
     if (typeof o.pEndOk === 'number') { S.pEndOk += o.pEndOk; S.pEndN += o.pEndN; K.pEndOk += o.pEndOk; K.pEndN += o.pEndN; } }
   S.odd = { cases: odd.length, bad: odd.filter(o => o.bad.length).map(o => [o.name, o.bad]), slowest: Math.round(Math.max(...odd.map(o => o.ms))) };
   S.msPerSentence = Math.round(10 * S.ms / Math.max(1, res.length)) / 10; S.ms = Math.round(S.ms); S.slowest = Math.round(S.slowest);
@@ -155,6 +157,7 @@ function report(S) {
   const L = [];
   L.push(`typed sentences: ${S.sentences} (+${S.verbs} verb cells) — crashes ${S.crashes}, empty answers ${S.empties}, sentences the lab re-split ${S.unaligned}`);
   L.push(`  typed bare → full vowels:   words right ${S.fullOk} / ${S.words} = ${pct(S.fullOk, S.words)};  endings right ${S.endOk} / ${S.endN} = ${pct(S.endOk, S.endN)}`);
+  L.push(S.tiered ? `  (v369) marked «certain»: right ${S.certOk} / ${S.certN} = ${pct(S.certOk, S.certN)}, coverage ${pct(S.certN, S.words)} of the words;  right as first choice or among those offered ${S.offered} / ${S.words} = ${pct(S.offered, S.words)}` : `  (v369) no certainty tier on this build: every word is shown with one confidence`);
   L.push(`  typed with the book's vowels less the endings → endings right ${S.pEndOk} / ${S.pEndN} = ${pct(S.pEndOk, S.pEndN)}`);
   for (const [k, v] of Object.entries(S.byKind)) L.push(`    ${k}: ${v.sentences} sentences — full ${pct(v.fullOk, v.words)}, endings (bare) ${pct(v.endOk, v.endN)}, endings (partial) ${pct(v.pEndOk, v.pEndN)}`);
   L.push(`  verb cells (root finder): vowelled — root ${S.root_v} / ${S.verbs}, form ${S.form_v} / ${S.verbs}, silent ${S.silent_v};  bare — root ${S.root_b} / ${S.verbs}, form ${S.form_b} / ${S.verbs}, silent ${S.silent_b}`);

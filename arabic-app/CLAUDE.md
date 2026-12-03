@@ -19334,3 +19334,66 @@ In a SUBSET run three fail for reasons older than this wave: «back to library�
 feel and the font fallback (this machine has none of `--ar-font`'s faces) are unseen; at 360 px the «4–6» pill still slides under the
 filter button; the row's cards do not open at the first unread story; a mouse without a sideways wheel walks a narrow window's rows by
 keyboard only; the tablet (700–860 px) gets the phone's rows, not a grid; the deeds-are-by-intentions standalone reader is not rebuilt.
+
+## v369-vowel — the sentence that is in no story: a trained prior under the vowelling engine, a certainty tier, a locked test (tag `typed369-ml`)
+
+The owner, 2026-12-03: «With non-story sentences ML and Automations has to be trained and our success rate in random sentences that can be
+given in the future by users has to be %100. Do not sabotage the trace.» «100 %» is reported as FOUR numbers, never blended: (a) crashes and
+empty answers, (b) of the words marked «certain», the share right — and the coverage, (c) the right reading is the first choice or among the
+alternatives shown, (d) the first choice alone. Code: ONE block «v369-vowel BEGIN/END» before v366-D (`Tashkil369`, the `DabtEngine.vowel`
+wrapper, `conjTawkid369`) and one line in `renderConjOut` (the emphatic nūn of a typed root). No story, authored line or glossary touched.
+
+**The tests.** `content/eval/locked_vowel.jsonl` — 4,350 sentences / 52,858 words (46,246 with whole-word gold) of whole books outside the
+app and outside training (Qurʾān: T2's 17 locked sūras, Tanzil «simple»; ḥadīth, adab, uṣūl, fiqh: Tashkeela books drawn by
+`tools/ml/tk369.py`, seed 369; grammar prose and verse: Shamela vowelled prints; MSA: the MSA half of SadeedDiac-25). Built ONCE by
+`tools/eval/build_locked_vowel.py`; NOBODY READS IT: `tools/eval_locked_vowel.js` prints aggregates only (refuses `--rows` for it). Its
+readable twin `content/eval/devside_vowel.jsonl` (2,750 sentences, 6 dev books + T2's dev sūras) is the calibration side; DEV =
+`typed_sentences.jsonl` (v368). Split by book: `tools/ml/corpus_split.json` (85 train / 6 dev / 6 locked Tashkeela books).
+
+**The corpus.** Tashkeela (huggingface.co/datasets/community-datasets/tashkeela; **GPL-2.0**; 97 classical books from Shamela, ≈ 75 M words).
+`tools/ml/tashkil_extract.py`: the 85 train books → 4,073,428 runs / 55.6 M words; every run sharing six words with a locked / dev-side /
+DEV sentence or a story dropped (125,622 runs). `tools/ml/train_tashkil.py` (9 M words, 3 epochs): a FRAME table (bare word → the marks of its
+letters less the final case/mood SLOT; 130,000 keys, rarer readings left out) and two hashed linear models (which frame: noun / verb,
+active / passive — 2^18 weights; which slot mark of 7 — 2^17 × 7), weights as one character each. Held out (every 33rd run, unseen): whole
+word 91.88 %, frame among several 87.37 % (commonest-frame prior 80.14), ending 90.40 %. No corpus text ships — counts and weights only.
+
+**The pass.** After `DabtEngine.vowel(text, "full")` on a TYPED sentence (no author hints) `Tashkil369.pass` reads each word against the
+table and the models (four candidates: E the engine's, C the corpus's, EM engine frame + model ending, CE corpus frame + engine ending) and
+takes the candidate the CALIBRATION table names for the most specific key (relation of the two readings | engine source | rule | the models'
+margins). `tools/ml/calib_tashkil.py` fits that table on DEV-side rows only (observe mode `QISSA_T369=observe`: train-side held-out runs,
+devside, DEV, the shelf in two parts) with `--consensus 10`: a key leaves the engine only if the candidate is at least as good on EVERY
+source holding ≥ 10 of its words — the corpus wins on classical prose and loses on the app's own register, so the engine stays the judge
+there (988 keys: C 298, E 690). Three governed readings the engine keeps, each with its book line in the code: «إِنَّ» before the ism the
+engine read; a muḍāriʿ in jazm after its jāzim; a noun right after the engine's verb is not made majrūr. Endings mode: `passEnd` sets the
+model's slot mark on the frame the typed stem names, where `calib.endings` puts it above the engine (never on a closing ي / و or a written
+fatḥa before ا / ى); it carries NO tier.
+**Fields** (T2 draws them; `…/scratchpad/v369/handoff-to-roles.md`): `word.tier` certain | likely | open (certain = key right ≥ 99.5 % of ≥ 300
+times; likely ≥ 88 %), `word.alts` (≤ 3, none for certain; a reading that only leaves out marks of the answer, a sukūn on a shadda or two
+closing sukūns is dropped), `word.p`, `word.why369`, `word.was369` / `src369` when changed; `v.tier369` = counts.
+
+| measured | base a77f5ec | now |
+|---|---|---|
+| LOCKED (a) crashes / empty, five renders | 0 / 0 | 0 / 0 |
+| LOCKED (b) «certain» right · coverage | — (no tier) | 10,207 / 10,262 = **99.46 %** · 22.19 % |
+| LOCKED (c) first or offered | 65.02 % | **88.31 %** |
+| LOCKED (d) typed bare: whole word · stem · ending | 65.02 · 72.46 · 76.87 % | **77.37** · 84.85 · 82.63 % |
+| LOCKED typed with the source's vowels less the endings: ending | 74.34 % | 81.57 % |
+| LOCKED whole word by genre q · ḥ · adab · uṣūl · fiqh · gram · verse · msa | 73.2 · 66.2 · 63.8 · 71.1 · 68.0 · 82.3 · 33.5 · 55.1 | 81.6 · 82.1 · 76.0 · 89.3 · 83.3 · 88.1 · 38.6 · 65.3 |
+| DEV-side twin (in-sample for the table): (b) · (c) · (d) · less-endings ending | — · 72.60 · 72.60 · 76.85 % | 99.79 % at 25.05 % · 95.99 · 86.08 · 84.39 % |
+| DEV `eval_typed_ml.js`: whole · endings bare · endings vowelled · certain | 60.76 · 73.80 · 68.71 % · — | 68.58 · 78.59 · 73.19 % · 97.27 % at 17.53 % |
+| shelf learner mode, full (`gradeUnassisted`, 117 texts) | 71,967 / 90,667 = 79.38 % | 77,672 / 91,404 = **84.98 %** |
+| … endings · L1–2 full · L1–2 endings | 92.63 · 85.47 · 96.00 % | 92.63 (−4 words) · 88.85 · 96.00 % |
+| … jumal-al-tadrib full · Talkhīṣ · Kāfiya · Shudhūr | 208 / 216 · 77.5 · 82.4 · 74.0 | 208 / 217 · 83.8 · 88.9 · 78.9 |
+| conjugation lab against the ṣarf books' 1,361 printed forms | 1,111 (81.63 %) | 1,193 (87.66 %) |
+
+The shelf's figures are IN-SAMPLE for the calibration table (the shelf is DEV-side and is one of its sources); the LOCKED figures are not.
+LOCKED «certain» is below the 99 % target on verse (86.92 % of 107 words) and grammar prose (98.66 %): no DEV-side verse or grammar prose
+exists to calibrate on (every Shamela print fetched went to the locked set).
+- **Ships.** Four lazy strings in the last body slice (`tools/pubsplit.py`): TASHKIL369 (meta + calibration, 8.5 KB gzip), _T (table, 920 KB),
+  _F (176 KB), _E (507 KB) — 1.61 MB gzip; nothing parsed but the meta: a key by bisection, a weight by charCodeAt.
+- **Check** «v369-vowel — …» (the strings, bisection, dress, CRC, fields on three typed sentences, OFF, endings mode and a hinted call untouched;
+  the locked set's every 8th sentence and the devside twin's against `content/eval/locked_vowel_floor.json`). `node tools/eval_locked_vowel.js
+  --floor` checks the whole locked set against the same file.
+- **Commands.** `node tools/eval_locked_vowel.js [--set devside | --file F] [--no-jumla] [--json F] [--rows F (not locked)]`;
+  `QISSA_T369=observe|off`; `python3 tools/ml/calib_tashkil.py <rows…> --consensus 10 [--holdout f] [--write]`; `python3 tools/build_prototype.py`.
+  Scratch `…/scratchpad/v369/vowel/` (PROGRESS.md: every step, chain*.sh).

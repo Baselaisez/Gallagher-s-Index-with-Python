@@ -1,7 +1,7 @@
 // tools/eval_locked_vowel.js — the LOCKED vowelling test (v369-T1) and its DEV-side twin, run through the Zabt lab's own entry path.
 //   node tools/eval_locked_vowel.js                    → content/eval/locked_vowel.jsonl: AGGREGATES ONLY (by genre, by error class)
 //   node tools/eval_locked_vowel.js --set devside      → content/eval/devside_vowel.jsonl (the calibration side; --rows FILE writes every row)
-//   --json FILE  the aggregate numbers · --limit n · --genre g · --no-jumla (skip the Jumla lab's crash / empty pass) · --floor (exit 1
+//   --json FILE  the aggregate numbers · --limit n · --every k (each k-th sentence: the smoke check runs --every 8) · --genre g · --no-jumla (skip the Jumla lab's crash / empty pass) · --floor (exit 1
 //   below the pinned floors in content/eval/locked_vowel_floor.json) · READER=<file> another build of the page
 // THE LOCKED SET IS NEVER DISPLAYED: this tool prints counts and rates, never a sentence, a word or a miss of it, and `--rows` is refused
 // for it. No rule or weight is fitted to it (tools/eval/build_locked_vowel.py says what it is made of).
@@ -38,6 +38,18 @@ function pageLib() {
   const ending = w => { const n = norm(w), m = n.match(endA) || n.match(endB); return m ? m[1] : ''; };
   const stem = w => { const n = norm(w); return endA.test(n) ? n.replace(endA, '$2$3') : n.replace(endB, '$2'); };
   const letters = w => norm(w).replace(/[ً-ْٰ]/g, '');
+  /* (comparator v2, 2026-12-03, from the DEV-side rows) two prints of one reading:
+     liaison — before a word that opens with a waṣl alif one print keeps the sukūn (مِنْ الْ — the Shamela prints), another writes the
+     helping vowel (مِنَ الْ، عَنِ الْ، لَهُمُ الْ — the muṣḥaf, the app): the same word. Only the helping vowel itself is forgiven: a kasra,
+     the fatḥa of «مِنَ», the ḍamma of ـهُمُ / ـكُمُ / ـتُمُ.
+     lightEnd — a gold word that ends in an unmarked letter + alif (إِلا، رَجُلا) left its shadda / tanwīn out: it is not counted. */
+  const raw = w => String(w || '').normalize('NFC').replace(/[«»،.:!؟؛"()\[\]{}ـ]/g, '');
+  const noEnd = w => /(?:ْ|[ء-ي])$/.test(raw(w));
+  const liaison = (g, o, next) => { if (!/^[اٱ]/.test(raw(next))) return false; const G = raw(g), O = raw(o); const v = noEnd(G) && !noEnd(O) ? O : noEnd(O) && !noEnd(G) ? G : ''; if (!v) return false;
+    const m = v.match(/([َُِ])$/); if (!m) return false; const bl = v.replace(/[ً-ْٰ]/g, '');
+    if (m[1] === 'َ' && !/^[وف]?من$/.test(bl)) return false; if (m[1] === 'ُ' && !/(?:هم|كم|تم)$/.test(bl)) return false;
+    return norm(G).replace(/[َُِ]$/, '') === norm(O).replace(/[َُِ]$/, ''); };
+  const lightEnd = g => /[ء-هي]ا$/.test(raw(g));
   const bareOf = t => String(t).normalize('NFC').replace(/[ً-ْٰـ]/g, '');
   const lessEndings = t => String(t).normalize('NFC').split(/\s+/).map(w => w.replace(/[ً-ِْ](ّ?)([«»،.:!؟؛]*)$/, '$1$2').replace(/ً(ّ?)(?=[اى][«»،.:!؟؛]*$)/, '$1')).join(' ');   /* the final letter keeps its shadda */
   const words = t => String(t).normalize('NFC').replace(/[«»،.:!؟؛]/g, ' ').trim().split(/\s+/).filter(Boolean);
@@ -48,7 +60,7 @@ function pageLib() {
   const jumla = text => { open('jumla'); conjState.jumla = text; const out = document.getElementById('jumlaOut'); const t0 = performance.now(); let err = null;
     try { renderJumlaOut(); } catch (e) { err = String(e && e.message).slice(0, 120); }
     return { ms: performance.now() - t0, err, rows: out.querySelectorAll('.vlist > li').length, emptyMsg: !!out.querySelector('p.empty') }; };
-  return { norm, ending, stem, letters, bareOf, lessEndings, words, zabt, jumla };
+  return { norm, ending, stem, letters, bareOf, lessEndings, words, zabt, jumla, liaison, lightEnd };
 }
 function pageRun(arg) {
   const L = window.__LV || (window.__LV = (new Function('return (' + window.__LV_SRC + ')()'))());
@@ -58,8 +70,10 @@ function pageRun(arg) {
     const gold = L.words(r.text), code = String(r.code || ''), n = gold.length; o.n = n;
     const note = x => { o.ms += x.ms; if (x.err) o.crash++; };
     { const z = L.zabt(L.bareOf(r.text), 'full'); note(z); o.msBare = z.ms; if (!z.err && (!z.W || !z.W.length)) o.empty++;
-      if (z.W && z.W.length === n) z.W.forEach((x, i) => { const c = +code[i] || 0, g = gold[i], a = L.norm(x.o), b = L.norm(g);
-          const ok = a === b, sOk = L.stem(x.o) === L.stem(g), eg = L.ending(g), eOk = eg ? L.ending(x.o) === eg : null;
+      if (z.W && z.W.length === n) z.W.forEach((x, i) => { let c = +code[i] || 0; const g = gold[i], a = L.norm(x.o), b = L.norm(g);
+          if (L.lightEnd(g)) c = 0;   /* «إِلا»، «رَجُلا»: the print left the last mark out */
+          const lia = !(a === b) && i + 1 < n && L.liaison(g, x.o, gold[i + 1]);
+          const ok = a === b || lia, sOk = L.stem(x.o) === L.stem(g), eg = L.ending(g), eOk = eg ? (lia || L.ending(x.o) === eg) : null;
           const cls = ok ? '' : !/[ً-ْ]/.test(x.o) ? 'left bare' : L.letters(x.o) !== L.letters(g) ? 'letters' : sOk ? 'ending only' : (eOk === false ? 'stem and ending' : 'stem');
           const off = ok || x.a.some(y => L.norm(y) === b);
           const row = { c, ok, sOk, e: eg ? (eOk ? 1 : 0) : -1, t: x.t, off, cls, src: x.src, rule: x.rule, by: x.by, na: x.a.length };
@@ -67,7 +81,9 @@ function pageRun(arg) {
           o.w.push(row); });
       else if (z.W) o.unaligned = 1; }
     { const z = L.zabt(L.lessEndings(r.text), 'endings'); note(z); if (!z.err && (!z.W || !z.W.length)) o.empty++;
-      if (z.W && z.W.length === n) { o.pe = [0, 0]; z.W.forEach((x, i) => { if ((+code[i] || 0) < 2) return; const eg = L.ending(gold[i]); if (eg) { o.pe[1]++; if (L.ending(x.o) === eg) o.pe[0]++; } }); } }
+      if (z.W && z.W.length === n) { o.pe = [0, 0]; if (arg.keep) o.pw = [];
+        z.W.forEach((x, i) => { if ((+code[i] || 0) < 2 || L.lightEnd(gold[i])) return; const eg = L.ending(gold[i]); const lia = y => i + 1 < n && L.liaison(gold[i], y, gold[i + 1]);
+          if (eg) { o.pe[1]++; const ok = L.ending(x.o) === eg || lia(x.o); if (ok) o.pe[0]++; if (arg.keep && x.c && x.c.keys) o.pw.push({ keys: x.c.keys, rel: x.c.rel, eok: ok ? 1 : 0, cok: (L.ending(x.c.C) === eg || lia(x.c.C)) ? 1 : 0, g: gold[i], o: x.o, C: x.c.C }); } }); } }
     { const z = L.zabt(r.text, 'endings'); note(z); if (!z.err && (!z.W || !z.W.length)) o.empty++; }
     if (arg.jumla) for (const t of [L.bareOf(r.text), r.text]) { const j = L.jumla(t); note(j); if (!j.err && (!j.rows || j.emptyMsg)) o.empty++; }
     out.push(o); }
@@ -83,7 +99,7 @@ async function openPage(file) {
   await page.goto('file://' + file); await page.waitForFunction(() => typeof window.__qissaBootedAt === 'number' && typeof STORIES !== 'undefined' && STORIES.length > 10, null, { timeout: 300000 }); page.setDefaultTimeout(0);
   return { browser, page, errs };
 }
-function loadSet(name, genre) { return fs.readFileSync(path.join(ROOT, SETS[name]), 'utf8').split('\n').filter(l => l.trim()).map(l => JSON.parse(l)).filter(r => !genre || r.genre === genre); }
+function loadSet(name, genre, file) { return fs.readFileSync(file || path.join(ROOT, SETS[name]), 'utf8').split('\n').filter(l => l.trim()).map(l => JSON.parse(l)).filter(r => !genre || r.genre === genre); }
 const Z = () => ({ sentences: 0, unaligned: 0, crashes: 0, empties: 0, words: 0, whole: [0, 0], stem: [0, 0], ending: [0, 0], pEnding: [0, 0], offered: [0, 0], tier: { certain: [0, 0], likely: [0, 0], open: [0, 0], none: [0, 0] }, cls: {}, ms: 0, msBare: 0 });
 function summarise(res) {
   const S = Z(); S.byGenre = {}; S.bySrc = {};
@@ -113,6 +129,8 @@ function report(S, name) {
 }
 async function evalLocked(page, rows, opt) {
   await page.evaluate(src => { window.__LV_SRC = src; window.__LV = null; }, pageLib.toString());
+  /* QISSA_T369=observe | off | on: the trained pass only watches (the calibration's tap), is switched off (the engine alone), or decides */
+  await page.evaluate(m => { if (typeof Tashkil369 !== 'undefined' && m) { Tashkil369.MODE = m === 'off' ? 'on' : m; Tashkil369.OFF = m === 'off'; } }, process.env.QISSA_T369 || '');
   const res = []; for (let i = 0; i < rows.length; i += 40) res.push(...await page.evaluate(pageRun, { rows: rows.slice(i, i + 40), jumla: !!(opt && opt.jumla), keep: !!(opt && opt.keep) }));
   return res;
 }
@@ -128,17 +146,18 @@ module.exports = { evalLocked, loadSet, summarise, report, floors, pct };
 
 if (require.main === module) (async () => {
   const arg = k => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null; };
-  const name = arg('--set') || 'locked';
-  if (!SETS[name]) { console.error('unknown set'); process.exit(2); }
+  const name = arg('--file') ? 'file' : (arg('--set') || 'locked');   /* --file <jsonl>: any set in the same record shape (the calibration side) */
+  if (name !== 'file' && !SETS[name]) { console.error('unknown set'); process.exit(2); }
+  if (arg('--file') && path.resolve(arg('--file')) === path.join(ROOT, SETS.locked)) { console.error('the locked set is run by its name only'); process.exit(2); }
   if (name === 'locked' && arg('--rows')) { console.error('the locked set is never displayed: --rows is refused for it'); process.exit(2); }
   const file = process.env.READER ? path.resolve(process.env.READER) : path.join(ROOT, 'prototype/reader.html');
-  let rows = loadSet(name, arg('--genre')); if (arg('--limit')) rows = rows.slice(0, +arg('--limit'));
+  let rows = loadSet(name, arg('--genre'), arg('--file')); if (arg('--every')) rows = rows.filter((x, i) => i % +arg('--every') === 0); if (arg('--limit')) rows = rows.slice(0, +arg('--limit'));   /* --every 8: the smoke check's subset */
   const { browser, page, errs } = await openPage(file);
   const res = await evalLocked(page, rows, { jumla: !process.argv.includes('--no-jumla'), keep: name !== 'locked' && !!arg('--rows') }); await browser.close();
   const S = summarise(res);
   if (arg('--rows')) fs.writeFileSync(arg('--rows'), JSON.stringify(res));
   if (arg('--json')) fs.writeFileSync(arg('--json'), JSON.stringify(S, null, 1));
-  console.log(report(S, name === 'locked' ? 'LOCKED' : 'DEV-side'));
+  console.log(report(S, name === 'locked' ? 'LOCKED' : name === 'file' ? path.basename(arg('--file')) : 'DEV-side'));
   if (process.argv.includes('--src')) Object.entries(S.bySrc).sort((a, b) => b[1][1] - a[1][1]).slice(0, 60).forEach(([k, v]) => console.log('   ', k.padEnd(40), frac(v)));
   if (errs.length) console.error('page errors:', errs.length);
   const bad = process.argv.includes('--floor') && name === 'locked' ? floors(S) : [];

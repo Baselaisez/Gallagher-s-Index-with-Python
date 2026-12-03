@@ -14,7 +14,7 @@ of Tashkeela only (tools/ml/tashkil_extract.py wrote <work>/lex.tsv and <work>/s
      shows on that frame are candidates.
   Both are written as 6-bit weights, one character each (no decoding on the page: a weight is read with charCodeAt).
   `--write` writes content/models/tashkil369.json: {"v", "corpus", "table", "frame": {"bits", "w"}, "ending": {"bits", "w"}, "heldout"}.
-The held-out figure printed (and stored) is on the last 3 % of the sampled runs, which no weight saw; the DEV-side books and the LOCKED
+The held-out figure printed (and stored) is on every 33rd sampled run, which no weight saw; the DEV-side books and the LOCKED
 set are measured through the page (tools/eval_locked_vowel.js).
 """
 import argparse, collections, json, math, os, pathlib, sys, time, zlib
@@ -46,7 +46,7 @@ def load_lex():
 
 def make_table(lex, tot):
     is_host = lambda b: tot.get(b, 0) >= 5 or (b.endswith("ت") and tot.get(b[:-1] + "ة", 0) >= 5)
-    table = {}; fcache = {}
+    table = {}; fcache = {}; rare = make_table.rare = set()
     keys = [b for b, _ in tot.most_common(A.keys)]
     for b in keys:
         fr = collections.defaultdict(lambda: [0, collections.Counter()])
@@ -65,12 +65,15 @@ def make_table(lex, tot):
                 if k >= max(2, 0.005 * c) or k == max(sl.values()): mask |= 1 << SLI[s]
             if ("_" in pat or "=" in pat) and not mask: continue
             out.append((pat, c, mask))
-        if out: table[b] = out
+        if out:
+            table[b] = out
+            if sum(x[1] for x in out) < 0.997 * n: rare.add(b)   # readings left out of the table (each under 2 %): the word has rivals the page cannot name
     return table, is_host, fcache
 
 
 def table_text(table):
-    """key TAB pat mask(2 hex) logcount(2 base36: round(4·log2 c)) [SPACE …] — sorted by key (the page finds a key by bisection)"""
+    """key TAB pat mask(2 hex) logcount(2 base36: round(4·log2 c)) [SPACE …] [SPACE !] — sorted by key (the page finds a key by
+    bisection); a closing «!» says the corpus shows further, rarer readings of the word that the table does not hold"""
     b36 = "0123456789abcdefghijklmnopqrstuvwxyz"
     lines = []
     for b in sorted(table):
@@ -78,7 +81,7 @@ def table_text(table):
         for pat, c, mask in table[b]:
             q = min(36 * 36 - 1, int(round(4 * math.log2(max(1, c)))))
             fs.append("%s%02x%s%s" % (pat, mask, b36[q // 36], b36[q % 36]))
-        lines.append(b + "\t" + " ".join(fs))
+        lines.append(b + "\t" + " ".join(fs) + (" !" if b in getattr(make_table, "rare", ()) else ""))
     return "\n".join(lines)
 
 
@@ -90,8 +93,12 @@ def read_sents(table, fcache, is_host, limit):
     """the sampled runs → per word: bare letters, its frame (None when the print left the word partly vowelled or the frame is not in
     the table), slot class, the punctuation after it"""
     out = []; n = 0
-    with open(os.path.join(A.work, "sents.txt"), encoding="utf-8") as f:
-        for line in f:
+    path = os.path.join(A.work, "sents.txt"); size = os.path.getsize(path)
+    total = json.load(open(os.path.join(A.work, "extract.json"), encoding="utf-8")).get("sampled words") or size // 16
+    ratio = min(1.0, limit / max(1, total))   # runs taken evenly through the file, so the sample spans every book
+    with open(path, encoding="utf-8") as f:
+        for ln, line in enumerate(f):
+            if int((ln + 1) * ratio) == int(ln * ratio): continue
             toks = line.split()
             S = []
             for t in toks:
@@ -127,7 +134,8 @@ def frame_feats(c, pat):
     return ["w|" + b0 + "|" + pat, "m1|" + bm1 + "|" + pat, "p1|" + bp1 + "|" + pat, "m1w|" + bm1 + "|" + b0 + "|" + pat, "p1w|" + bp1 + "|" + b0 + "|" + pat,
             "c1|" + c1 + "|" + pat, "pp|" + pp + "|" + co, "m1c|" + bm1 + "|" + co, "p1c|" + bp1 + "|" + co, "m2c|" + bm2 + "|" + co, "p2c|" + bp2 + "|" + co,
             "c1c|" + c1 + "|" + co, "pu|" + pm1 + "|" + co, "pu0|" + p0 + "|" + co, "m1s|" + bm1[-2:] + "|" + co, "p1s|" + bp1[:2] + "|" + co, "bias|" + co,
-            "ppw|" + pp + "|" + b0 + "|" + pat]
+            "ppw|" + pp + "|" + b0 + "|" + pat, "m2|" + bm2 + "|" + pat, "p2|" + bp2 + "|" + pat, "c12|" + c1 + "|" + c2 + "|" + co, "m1p1|" + bm1 + "|" + bp1 + "|" + co,
+            "m1f|" + bm1[:2] + "|" + co, "p1e|" + bp1[-2:] + "|" + co]
 
 
 def end_feats(c, pat):
@@ -138,14 +146,15 @@ def end_feats(c, pat):
             "f1|" + b0[:1], "f2|" + b0[:2], "f3|" + b0[:3], "c1|" + c1, "c12|" + c1 + "|" + c2, "pp|" + pp, "pu|" + pm1, "pu0|" + p0,
             "m1w|" + bm1 + "|" + b0, "m1pat|" + bm1 + "|" + pat, "c1pat|" + c1 + "|" + pat, "pppat|" + pp + "|" + pat, "wp1|" + b0 + "|" + bp1,
             "al|" + al0 + al1 + "|" + c1, "m1al|" + bm1 + "|" + al0, "p1f|" + bp1[:2] + "|" + pat, "m1s|" + bm1[-2:] + "|" + pat, "m2m1|" + bm2 + "|" + bm1,
-            "c1s2|" + c1 + "|" + b0[-2:] + "|" + al0, "m1c1|" + bm1 + "|" + c1, "patp1|" + pat + "|" + bp1, "len|" + str(min(len(b0), 8)) + "|" + al0]
+            "c1s2|" + c1 + "|" + b0[-2:] + "|" + al0, "m1c1|" + bm1 + "|" + c1, "patp1|" + pat + "|" + bp1, "len|" + str(min(len(b0), 8)) + "|" + al0,
+            "m1p1|" + bm1 + "|" + bp1, "p1p2|" + bp1 + "|" + bp2, "p1e|" + bp1[-2:] + "|" + pat, "m1f|" + bm1[:2] + "|" + pat, "c2pat|" + c2 + "|" + pat, "wm2|" + b0 + "|" + bm2]
 
 
 def train(sents, table):
     FM = (1 << A.fbits) - 1; EM = (1 << A.ebits) - 1
     fw = np.zeros(1 << A.fbits, dtype=np.float32); fsum = np.zeros_like(fw); fts = np.zeros(1 << A.fbits, dtype=np.int32)
     ew = np.zeros((1 << A.ebits, 7), dtype=np.float32); esum = np.zeros_like(ew); ets = np.zeros(1 << A.ebits, dtype=np.int32)
-    cut = int(len(sents) * 0.97); tr, ho = sents[:cut], sents[cut:]
+    tr = [x for k, x in enumerate(sents) if k % 33 != 32]; ho = [x for k, x in enumerate(sents) if k % 33 == 32]   # every 33rd run is held out
     step = 0; t0 = time.time()
     prior = {b: [4 * math.log2(c / sum(x[1] for x in fs)) for _, c, _ in fs] for b, fs in table.items()}
     def run(data, learn):
@@ -200,7 +209,7 @@ def train(sents, table):
     fa = fsum / max(1, step); ea = esum / max(1, step)
     fw[:] = fa; ew[:] = ea
     st = run(ho, False)
-    print("held out (last 3 %% of the sampled runs): %s" % {k: int(v) for k, v in st.items()}, flush=True)
+    print("held out (every 33rd sampled run): %s" % {k: int(v) for k, v in st.items()}, flush=True)
     return fa, ea, dict((k, int(v)) for k, v in st.items())
 
 
@@ -220,6 +229,9 @@ def main():
     cov = sum(tot[b] for b in table) / max(1, sum(tot.values()))
     print("table: %d keys, %d frames, %d keys with several frames; %.2f %% of the train books' fully vowelled words; %d bytes, gzip %d" % (len(table), nfr, amb, 100 * cov, len(tt.encode()), len(zlib.compress(tt.encode(), 9))), flush=True)
     if A.stage == "table": return
+    if A.stage == "retable":   # the table alone, into a model already trained (the frames kept are the same: only the «!» marks change)
+        out = pathlib.Path(A.work) / "tashkil369.json"; m = json.loads(out.read_text(encoding="utf-8")); m["table"] = tt
+        out.write_text(json.dumps(m, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"); print("table replaced in", out, "— words with rarer readings left out:", len(make_table.rare)); return
     sents = read_sents(table, fcache, is_host, A.tokens)
     print("sampled runs read: %d (%d words)" % (len(sents), sum(len(s) for s in sents)), flush=True)
     fa, ea, held = train(sents, table)

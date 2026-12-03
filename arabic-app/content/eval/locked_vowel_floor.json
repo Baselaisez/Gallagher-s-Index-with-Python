@@ -1,0 +1,26 @@
+{
+ "_": "v369-vowel floors (CLAUDE.md «v369-vowel»): measured 2026-12-03 on the build of commit «v369-vowel 2», each pinned a little under the measurement (rates −0.3 pt, coverage −1 pt). floor = the whole locked set (node tools/eval_locked_vowel.js --floor); locked8 / devside8 = every 8th sentence, typed bare, Zabt lab (the smoke check). Measured: whole set — whole 77.37, stem 84.85, ending 82.63, less-endings ending 81.57, offered 88.31, certain 99.46 at 22.19 % coverage; locked8 — whole 78.01, ending 83.44, offered 88.63, certain 99.32 at 22.70 %; devside8 — whole 86.03, ending 87.44, offered 96.07, certain 99.92 at 25.01 %.",
+ "floor": {
+  "whole": 77.0,
+  "stem": 84.5,
+  "ending": 82.3,
+  "pEnding": 81.2,
+  "offered": 88.0,
+  "certain": 99.1,
+  "coverage": 21.1
+ },
+ "locked8": {
+  "whole": 77.7,
+  "ending": 83.1,
+  "offered": 88.3,
+  "certain": 99.0,
+  "coverage": 21.7
+ },
+ "devside8": {
+  "whole": 85.7,
+  "ending": 87.1,
+  "offered": 95.7,
+  "certain": 99.6,
+  "coverage": 24.0
+ }
+}
