@@ -22185,6 +22185,35 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     const guide = fsx.readFileSync(path.join(root, 'docs', 'seslendirme-kilavuzu.md'), 'utf8');
     for (const k of ['al-asad-wa-al-far-ch1.m4a', 'narration_import.py KLASÖR', '--names', '"confirmed": true', 'en az bir saniye', 'report.html', 'narration_pack.py']) if (!guide.includes(k)) throw new Error('the guide does not say: ' + k);
   });
+  await check('v368-V — an open voice is ONE switch away and nothing of it runs, downloads or ships without that switch: tools/voice_tinyvoca.py maps the app\'s own reading onto the model\'s 49 symbols — over the 30-sentence set the tokens ARE the reading phoneme for phoneme (un-backing ɑ and the dark lām), the four emphatics keep their own symbols, one stress a word — pins the model by revision and sha256, and refuses to synthesise when the model is not on the machine; voice_app.py --engine tinyvoca stops without it («nothing was downloaded»); the eSpeak sample still verifies; the Pages workflow keeps app_voice \'false\' and voice_engine \'espeak\' and fetches the model only for that engine; no model file is in the repository; the page\'s note for that voice says what it is in en and tr', async () => {
+    const { execFileSync, spawnSync } = require('node:child_process'), fsx = require('fs'), os = require('os'), root = path.resolve(__dirname, '..');
+    const empty = fsx.mkdtempSync(path.join(os.tmpdir(), 'tv368-')), env = Object.assign({}, process.env, { TINYVOCA_DIR: empty });
+    try {
+      const o = JSON.parse(execFileSync('python3', ['tools/voice_tinyvoca.py', '--selftest'], { cwd: root, env }).toString());
+      if (o.sentences !== 30 || o.bad.length || o.emphatics.join() !== 'dˤ,sˤ,tˤ,ðˤ' || o.symbols !== 49 || o.model_present || !o.refuses_without_model || !/^[0-9a-f]{40}$/.test(o.revision)) throw new Error('the self-test: ' + JSON.stringify(o));
+      const tk = execFileSync('python3', ['tools/voice_tinyvoca.py', '--tokens', 'قَالَ اللَّهُ. بِسْمِ اللَّهِ'], { cwd: root, env }).toString().trim();
+      if (tk !== '<bos> q ˈɑː l a <sp> l lˤ ˈɑː h u . b ˈi s m i <sp> l l ˈaː h i <eos>') throw new Error('the dark lām after a / u, the plain one after a kasra; ɑ after q: ' + tk);
+      const out = fsx.mkdtempSync(path.join(os.tmpdir(), 'tv368o-'));
+      const r = spawnSync('python3', ['tools/voice_app.py', '--engine', 'tinyvoca', '--package', 'content/samples/al-asad-wa-al-far', '--out', out], { cwd: root, env });
+      const said = String(r.stderr) + String(r.stdout);
+      if (r.status === 0 || !/nothing was downloaded/.test(said) || fsx.readdirSync(out).length) throw new Error('voice_app --engine tinyvoca without the model must stop and write nothing: ' + said.slice(0, 300));
+      fsx.rmSync(out, { recursive: true, force: true });
+      const ver = execFileSync('python3', ['tools/voice_app.py', '--verify', '--package', 'content/samples/al-asad-wa-al-far'], { cwd: root, env }).toString();
+      if (!/is current/.test(ver)) throw new Error('the eSpeak sample must still verify: ' + ver.slice(0, 200));
+      const src = fsx.readFileSync(path.join(root, 'tools', 'voice_tinyvoca.py'), 'utf8');
+      if ((src.match(/"[0-9a-f]{64}"/g) || []).length !== 3 || !/resolve\/\{REVISION\}/.test(src) || /import (torch|pickle)|exec\(|eval\(/.test(src)) throw new Error('the adapter pins three files by sha256, fetches by revision, executes nothing of the repository');
+      const wf = fsx.readFileSync(path.join(root, '..', '.github', 'workflows', 'qissa-pages.yml'), 'utf8');
+      const inp = k => { const i = wf.indexOf('      ' + k + ':'); return wf.slice(i, wf.indexOf('\n      ', i + 10 + k.length + 200) < 0 ? i + 900 : i + 900); };
+      if (!/default: 'false'/.test(inp('app_voice').slice(0, 400)) || !/default: 'espeak'/.test(inp('voice_engine').slice(0, 700))) throw new Error('the workflow\'s defaults: app_voice false, voice_engine espeak');
+      if (!/if \[ "\$QISSA_VOICE_ENGINE" = "tinyvoca" \]; then pip install --quiet numpy onnxruntime && python tools\/voice_tinyvoca\.py --fetch; fi/.test(wf)) throw new Error('the workflow fetches the model only for that engine');
+      const walk = d => fsx.readdirSync(d, { withFileTypes: true }).flatMap(e => e.name === 'node_modules' || e.name === '.git' ? [] : e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
+      const onnx = ['tools', 'prototype', 'content/models'].flatMap(d => fsx.existsSync(path.join(root, d)) ? walk(path.join(root, d)) : []).filter(f => /\.(onnx|safetensors|pt)$/.test(f));
+      if (onnx.length) throw new Error('no voice model belongs in the repository: ' + onnx.slice(0, 3).join(', '));
+      const n = await page.evaluate(() => { const keep = Own349.vid, lang = state.uiLang, o = {}; try { state.uiLang = 'en'; Own349.vid = 'tinyvoca368'; o.en = Own349.note(); Own349.vid = 'azure355'; o.az = Own349.note() === ui().o355Note; Own349.vid = 'app349'; o.esp = Own349.note() === ui().o349Note; o.tr = L.tr.o368Note; } finally { Own349.vid = keep; state.uiLang = lang; } return o; });
+      if (!/tiny-voca-arabic/.test(n.en) || !/no human ear/.test(n.en) || !/synthetic/.test(n.en) || !n.az || !n.esp || !/tiny-voca-arabic/.test(n.tr) || !/hiçbir insan kulağı/.test(n.tr)) throw new Error('the page\'s note: ' + JSON.stringify(n).slice(0, 400));
+      console.log('      ' + o.tokens + ' tokens over 30 sentences are the reading; model ' + o.repo + '@' + o.revision.slice(0, 7) + ' pinned, absent here, nothing fetched');
+    } finally { fsx.rmSync(empty, { recursive: true, force: true }); }
+  });
   // ── v368-V checks END
 
   // ── v366-D (tag design365) — the owner (2026-11-30): «Design increasing also needed with some visuals» · «speed and consumer friendly

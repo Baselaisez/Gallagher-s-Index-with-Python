@@ -8202,7 +8202,7 @@ class Own349 {
   static off = false; static _site = null;
   // (v355) which voice the site publishes — eSpeak (app349) or the hosted neural voice (azure355): its note says so
   static vid = null;
-  static note(){ return this.vid && this.vid !== "app349" ? ui().o355Note : ui().o349Note; }
+  static note(){ return this.vid === "tinyvoca368" ? ui().o368Note : this.vid && this.vid !== "app349" ? ui().o355Note : ui().o349Note; }   // (v368-V) the open voice has its own note
   static site(){ return this._site || (this._site = this.get(this.base() + "narration/app-voice.json").then(b => b.text()).then(t => { try { this.vid = JSON.parse(t).id || this.vid; } catch (x) {} return true; }, e => {
     if (/^HTTP 4\d\d/.test(String(e && e.message || ""))) { this.off = true; this.say(null); } else this._site = null; return false; })); }
   static fail(){ this.site().then(() => { if (!this.off) this.say({ k: "fail" }); }); }
@@ -53614,6 +53614,7 @@ Object.assign(L.en, {
   nv368S2: "Preferred engine: choose «Speech Recognition & Synthesis from Google» (older name: «Speech Services by Google»). If it is not listed, install it from the Play Store.",
   nv368S3: "Tap the ⚙ beside the engine → «Install voice data» → «Arabic» → download a voice and wait until it finishes.",
   nv368S4: "Come back to Qissa and press «Check again».",
+  o368Note: "An automatic voice: the app's own reading of every written vowel and case ending, spoken from phonemes by a small open neural voice (tiny-voca-arabic) and prepared before publishing. It is synthetic, not a teacher reciting, and no human ear has checked it; a teacher's recording, where there is one, always plays instead.",
   nv368Again: "Check again", nv368Found: "An Arabic voice was found: {n}", nv368Still: "Still no Arabic voice. If you have just installed one, close Qissa and open it again." });
 Object.assign(L.tr, {
   say368Listen: "Dinle", say368Unv: "Bu satır kitapta harekesiz: ses, harekeleri kendi tahminiyle okur.",
@@ -53627,6 +53628,7 @@ Object.assign(L.tr, {
   nv368S2: "Tercih edilen motor: «Google'ın Konuşma Tanıma ve Sentezleme hizmeti»ni seçin (eski adı: «Google Konuşma Hizmetleri»). Listede yoksa Play Store'dan yükleyin.",
   nv368S3: "Motorun yanındaki ⚙ simgesine dokunun → «Ses verilerini yükle» → «Arapça» → bir ses indirin ve indirme bitene kadar bekleyin.",
   nv368S4: "Qissa'ya dönün ve «Yeniden dene»ye basın.",
+  o368Note: "Otomatik bir ses: uygulamanın her harekeyi ve i'râb sonunu okuyuşu, küçük ve açık bir sinir ağı sesiyle (tiny-voca-arabic) fonemlerden okunmuş, yayından önce hazırlanmış. Yapay bir sestir, okuyan bir hoca değildir; hiçbir insan kulağı denetlemedi. Bir hocanın kaydı varsa her zaman o çalar.",
   nv368Again: "Yeniden dene", nv368Found: "Arapça ses bulundu: {n}", nv368Still: "Hâlâ Arapça ses yok. Sesi yeni yüklediyseniz Qissa'yı kapatıp yeniden açın." });
 // ── v368-V END
 // ── v366-D BEGIN · design: visuals that carry meaning (CLAUDE.md «v366-D»). Each picture reads data the app already keeps and is built when

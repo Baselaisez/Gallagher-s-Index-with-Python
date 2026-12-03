@@ -13,7 +13,7 @@ on:
         description: "(v349) render the app's own voice (eSpeak NG, robotic) into the site — 'true' ships it; OFF until the owner has heard the samples and said yes"
         default: 'false'
       voice_engine:
-        description: "(v355) who speaks the app's reading when app_voice is 'true': 'espeak' (v349, robotic) or 'azure' (a neural voice; needs the repository secret AZURE_SPEECH_KEY and the variable AZURE_SPEECH_REGION — the owner's Speech resource)"
+        description: "(v355) who speaks the app's reading when app_voice is 'true': 'espeak' (v349, robotic), 'azure' (a neural voice; needs the repository secret AZURE_SPEECH_KEY and the variable AZURE_SPEECH_REGION — the owner's Speech resource) or (v368-V) 'tinyvoca' (an open neural voice, Apache-2.0 by its card, fetched and run here at deploy time — not heard by a human yet)"
         default: 'espeak'
 
 permissions:
@@ -79,6 +79,8 @@ jobs:
           ffmpeg -hide_banner -encoders 2>/dev/null | grep -qE '^ A[.A-Z]+ aac ' || { echo "::error::ffmpeg has no AAC encoder — the app voice cannot be written"; exit 1; }
           cd arabic-app
           npm ci --ignore-scripts
+          # (v368-V) the open voice: its runtime and the pinned model (sha256 checked) are fetched here, only when it is the chosen engine
+          if [ "$QISSA_VOICE_ENGINE" = "tinyvoca" ]; then pip install --quiet numpy onnxruntime && python tools/voice_tinyvoca.py --fetch; fi
           time python tools/voice_app.py --out ../voice-cache
           python tools/voice_app.py --verify --out ../voice-cache
           mkdir -p ../site/narration && cp -r ../voice-cache/. ../site/narration/
