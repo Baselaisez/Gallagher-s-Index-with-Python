@@ -348,3 +348,13 @@ merged, refit, whole suite alone, push.
    the owner's word; it is switched on again when work resumes).
 Left for later rounds, not started: a fresh locked test set (v370), the slower Atölye / Harfler / «Dinle» opens, Mughnī bābs 3–8,
 Qaṭr's unprobed rules, the voice decision, the hoca's reviews.
+
+## 2026-12-03 16:22 UTC — first CI runs on the pushed v368 head green; v369 merged locally, refit running; Shudhūr at chapter 52
+
+- **CI on `7c66c17`** (v368 + speed pass): one quality-gates run **passed** (the second still running); the trace commits `8f534f4` and
+  `4ad04e6` likewise one passed each, one running. The narration check passed in the finished runs — first time since 07:31.
+- **v369 merge** (scratch `v369/merge/`): three merges done locally — `527e00b` vowel, `612edcc` roles, `723275f` cards + pictures (one hunk
+  by hand: the 173 KB pictures line was taken for data). Refit chain running (16:09). Next: the list-view first-run probe, roles
+  recalibration, evals, the locked runners once, speed vs `7c66c17`. Not pushed.
+- **v368-Sh** (scratch `alf365/`, restarted 15:3x on the other model): chapter 50 committed `3ca9ae3` (7 s / 132 t, 81 engine corrections),
+  chapter 51 `5847375` (7 s / 113 t, 84 corrections), chapter 52 merged (9 s / 141 t, 105 corrections), in triage.
