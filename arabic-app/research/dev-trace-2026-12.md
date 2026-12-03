@@ -171,3 +171,32 @@ on one check, «recorded narration plays the sentence's slice» (a 30 s click ti
 runs of `8cb2756` passed. Re-run once (run 47058384031), still running. A fragile check on the CI machine — for the speed pass.
 
 **Disk** 5.2 GB free (was 6.6 at 07:30; T1's corpus). **Waiting on people** — unchanged.
+
+## 2026-12-03 09:56 UTC — the plan's limit for the main model reached (until 2026-12-10 03:00 UTC); work moved to another model; the owner on the pictures
+
+**Stopped by a limit.** At about 09:50 the plan's limit for the model the agents ran on was reached («resets Dec 10, 3am UTC»);
+the merge agent and v369-T1 stopped in mid-work, and a resume on the same model failed again at once. Nothing committed was lost
+(merge head `46c857d`, T1 `b6ebda6`). The owner switched the session to another model (Opus 5.5); from now on the agents run on
+it, restarted from their own PROGRESS files. Commit trailers name the model that wrote the commit. v369-T2 and v368-Sh were still
+running on the old model at this entry and will be restarted the same way when they stop.
+
+**Landed on a branch (not merged): v369-D compact cards** — `tmp/design369` `cf08bbb` `0cff3dd` `5ecb0c3` `d5fc68a`. Three whole cards
+and the edge of a fourth; a level row 303 → 199.5 px at 360 (208.6 at 390); 2.44 level rows on a fresh 390×780 screen (2.5 asked —
+not reached). Measured at machine load 6–9 (no quiet repeat yet): door usable 1,586.5 → 1,592.5 ms (no difference shown either way),
+**layout by boot + 1.5 s 272.5 → 322.5 ms and script 1,966 → 2,085.5 ms — worse** (26 cards built on the first screen instead of
+18; not fixed), page-scroll long tasks 777 → 209.5 ms, heap settled 174.5 → 147.1 MB, reader.html +44,873 bytes, hosted app.js
++14.2 KB gzip. The four Canva bitmaps were judged soft and are not used. Not tested on a phone.
+
+**The owner, ≈10:00:** «Images has to be proper for the stories. Like Lion and Rabbit and a water fountain is not related.» — Right:
+v369-D had given each story one of 15 generic pictures by mood. Decided: every card gets a picture of ITS story (its animals,
+objects, place). Animals are now allowed (this reverses my morning rule of «no animals»); still no human figure, and never a
+prophet, companion, angel or Iblīs — people's stories show their place and objects. The Figma credits and the Canva quota being
+spent, the pictures are drawn as small SVG by an agent in the Figma set's style, pilot of eight first for the owner's eye.
+The 00:20 job that was to generate 13 more generic pictures was changed to generate nothing unless the pictures work asks for it
+(deleting it was refused by the session's safety check; changing its prompt was allowed).
+
+**Running**
+- merge, finishing (scratch `v368/merge/`) — run 2's failures are timing checks under load; the base page fails the same ones
+  under the same load (A/B in `ab_speed.log`); left: list-view re-runs alone, CLAUDE.md, commit. Not pushed.
+- v369-P pictures (scratch `v369/pictures/`, branch `tmp/design369`).
+- v369-T1 vowel, restarted (scratch `v369/vowel/`). v369-T2 roles (scratch `v369/roles/`). v368-Sh (scratch `alf365/`, chapter 46).
