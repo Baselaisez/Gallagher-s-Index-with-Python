@@ -1,0 +1,779 @@
+{
+ "chapter": 53,
+ "sentences": [
+  {
+   "id": "s1",
+   "page": 485,
+   "translation": {
+    "en": "No object may be dropped in the chapter of «ẓanna», nor any but the first in the chapter of «aʿlama» and «arā», except when there is a sign for it.",
+    "tr": "«Zanne» bâbında mef'ûlün, «a'leme» ve «erâ» bâbında da birincinin dışındakilerin hazfi ancak bir delil bulunduğunda câizdir."
+   },
+   "tokens": [
+    {
+     "surface": {
+      "full": "وَلَا",
+      "smart": "وَلَا",
+      "bare": "ولا"
+     },
+     "lex": "la-nafiya",
+     "pos": "part",
+     "irab": {
+      "ar": "الْوَاوُ اسْتِئْنَافِيَّةٌ، «لَا» حَرْفُ نَفْيٍ مَبْنِيٌّ عَلَى السُّكُونِ.",
+      "en": "The wāw opens a new statement; «lā» is a negative particle, built on sukūn.",
+      "tr": "Vâv isti'nâfiyye; «lâ» nefy harfi, sükûn üzere mebnî."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "لَا",
+       "lex": "la-nafiya",
+       "pos": "part"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "يَجُوزُ",
+      "smart": "يَجُوزُ",
+      "bare": "يجوز"
+     },
+     "lex": "jaaza",
+     "pos": "verb",
+     "irab": {
+      "ar": "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ، وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ.",
+      "en": "A present verb, in raf'.",
+      "tr": "Muzâri fiil, merfû."
+     }
+    },
+    {
+     "surface": {
+      "full": "حَذْفُ",
+      "smart": "حَذْفُ",
+      "bare": "حذف"
+     },
+     "lex": "hadhf",
+     "pos": "noun",
+     "grammar": [
+      "fail",
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "فَاعِلٌ مَرْفُوعٌ بِالضَّمَّةِ، مُضَافٌ.",
+      "en": "The doer (fa'il), in raf'; the sign is the damma; annexed (mudaf).",
+      "tr": "Fâil, merfû; alâmeti damme ile; muzâf."
+     }
+    },
+    {
+     "surface": {
+      "full": "مَفْعُولٍ",
+      "smart": "مَفْعُولٍ",
+      "bare": "مفعول"
+     },
+     "lex": "maful-object",
+     "pos": "noun",
+     "grammar": [
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "The annexed noun (mudaf ilayh), in jarr; the sign is the kasra.",
+      "tr": "Muzâfun ileyh, mecrûr; alâmeti kesre ile."
+     }
+    },
+    {
+     "surface": {
+      "full": "فِي",
+      "smart": "فِي",
+      "bare": "في"
+     },
+     "lex": "fi",
+     "pos": "part",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "«فِي» حَرْفُ جَرٍّ مَبْنِيٌّ عَلَى السُّكُونِ.",
+      "en": "«in» — a preposition.",
+      "tr": "«-de, içinde» — harf-i cer."
+     }
+    },
+    {
+     "surface": {
+      "full": "بَابِ",
+      "smart": "بَابِ",
+      "bare": "باب"
+     },
+     "lex": "bab",
+     "pos": "noun",
+     "irab": {
+      "ar": "مَجْرُورٌ بِـ«فِي» بِالْكَسْرَةِ، مُضَافٌ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقٌ بِـ«حَذْفُ».",
+      "en": "In jarr after «fī», by the kasra; annexed; the phrase is tied to «ḥadhfu».",
+      "tr": "«fî» ile kesre ile mecrûr; muzâf; câr-mecrûr «hazfu» lafzına müteallik."
+     },
+     "grammar": [
+      "huruf-jarr",
+      "idafa-definiteness"
+     ]
+    },
+    {
+     "surface": {
+      "full": "ظَنَّ",
+      "smart": "ظَنَّ",
+      "bare": "ظن"
+     },
+     "lex": "zanna",
+     "pos": "verb",
+     "irab": {
+      "ar": "لَفْظٌ مَحْكِيٌّ فِي مَحَلِّ جَرٍّ مُضَافٌ إِلَيْهِ.",
+      "en": "A quoted word, in the seat of jarr as the annexed noun.",
+      "tr": "Hikâye edilen kelime, cer mahallinde muzâfun ileyh."
+     },
+     "punctAfter": "،",
+     "grammar": [
+      "idafa-definiteness"
+     ]
+    },
+    {
+     "surface": {
+      "full": "وَلَا",
+      "smart": "وَلَا",
+      "bare": "ولا"
+     },
+     "lex": "la-nafiya",
+     "pos": "part",
+     "grammar": [
+      "la-nafiya"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَ«لَا» حَرْفُ نَفْيٍ مَبْنِيٌّ عَلَى السُّكُونِ.",
+      "en": "«not» — the negation.",
+      "tr": "«değil / -mez» — nefiy harfi."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "لَا",
+       "lex": "la-nafiya",
+       "pos": "part"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "غَيْرِ",
+      "smart": "غَيْرِ",
+      "bare": "غير"
+     },
+     "lex": "ghayr",
+     "pos": "noun",
+     "irab": {
+      "ar": "مَعْطُوفٌ عَلَى «مَفْعُولٍ» مَجْرُورٌ بِالْكَسْرَةِ، مُضَافٌ.",
+      "en": "Joined to «mafʿūlin», in jarr by the kasra; annexed.",
+      "tr": "«mef'ûlin» lafzına ma'tûf, kesre ile mecrûr; muzâf."
+     },
+     "grammar": [
+      "atf-nasaq",
+      "idafa-definiteness"
+     ]
+    },
+    {
+     "surface": {
+      "full": "الْأَوَّلِ",
+      "smart": "الْأَوَّلِ",
+      "bare": "الأول"
+     },
+     "lex": "awwal",
+     "pos": "noun",
+     "grammar": [
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "The annexed noun (mudaf ilayh), in jarr; the sign is the kasra.",
+      "tr": "Muzâfun ileyh, mecrûr; alâmeti kesre ile."
+     }
+    },
+    {
+     "surface": {
+      "full": "فِي",
+      "smart": "فِي",
+      "bare": "في"
+     },
+     "lex": "fi",
+     "pos": "part",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "«فِي» حَرْفُ جَرٍّ مَبْنِيٌّ عَلَى السُّكُونِ.",
+      "en": "«in» — a preposition.",
+      "tr": "«-de, içinde» — harf-i cer."
+     }
+    },
+    {
+     "surface": {
+      "full": "بَابِ",
+      "smart": "بَابِ",
+      "bare": "باب"
+     },
+     "lex": "bab",
+     "pos": "noun",
+     "irab": {
+      "ar": "مَجْرُورٌ بِـ«فِي» بِالْكَسْرَةِ، مُضَافٌ.",
+      "en": "In jarr after «fī», by the kasra; annexed.",
+      "tr": "«fî» ile kesre ile mecrûr; muzâf."
+     },
+     "grammar": [
+      "huruf-jarr",
+      "idafa-definiteness"
+     ]
+    },
+    {
+     "surface": {
+      "full": "أَعْلَمَ",
+      "smart": "أَعْلَمَ",
+      "bare": "أعلم"
+     },
+     "lex": "aalama",
+     "pos": "verb",
+     "irab": {
+      "ar": "لَفْظٌ مَحْكِيٌّ فِي مَحَلِّ جَرٍّ مُضَافٌ إِلَيْهِ.",
+      "en": "A quoted word, in the seat of jarr as the annexed noun.",
+      "tr": "Hikâye edilen kelime, cer mahallinde muzâfun ileyh."
+     },
+     "grammar": [
+      "idafa-definiteness"
+     ]
+    },
+    {
+     "surface": {
+      "full": "وَأَرَى",
+      "smart": "وَأَرَى",
+      "bare": "وأرى"
+     },
+     "lex": "ara",
+     "pos": "verb",
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَالْمَعْطُوفُ عَلَى «أَعْلَمَ» لَفْظٌ مَحْكِيٌّ فِي مَحَلِّ جَرٍّ.",
+      "en": "The wāw conjoins; what is joined to «aʿlama» is a quoted word, in the seat of jarr.",
+      "tr": "Vâv atıf harfi; «a'leme» lafzına ma'tûf hikâye edilen kelimedir, cer mahallinde."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "أَرَى",
+       "lex": "ara",
+       "pos": "verb"
+      }
+     ],
+     "grammar": [
+      "atf-nasaq"
+     ]
+    },
+    {
+     "surface": {
+      "full": "إِلَّا",
+      "smart": "إِلَّا",
+      "bare": "إلا"
+     },
+     "lex": "illa",
+     "pos": "part",
+     "irab": {
+      "ar": "أَدَاةُ حَصْرٍ مَبْنِيَّةٌ عَلَى السُّكُونِ لَا عَمَلَ لَهَا.",
+      "en": "A particle of restriction, built on sukūn, governing nothing.",
+      "tr": "Hasr edatı, sükûn üzere mebnî, amel etmez."
+     },
+     "grammar": [
+      "istithna"
+     ]
+    },
+    {
+     "surface": {
+      "full": "لِدَلِيلٍ",
+      "smart": "لِدَلِيلٍ",
+      "bare": "لدليل"
+     },
+     "lex": "dalil-proof",
+     "pos": "noun",
+     "irab": {
+      "ar": "اللَّامُ حَرْفُ جَرٍّ، وَ«دَلِيلٍ» مَجْرُورٌ بِالْكَسْرَةِ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقٌ بِـ«يَجُوزُ».",
+      "en": "«li» is a preposition; «dalīlin»: in jarr, by the kasra; the phrase is tied to «yajūzu».",
+      "tr": "«li» harf-i cer; «delîlin»: kesre ile mecrûr; câr-mecrûr «yecûzu» lafzına müteallik."
+     },
+     "segments": [
+      {
+       "form": "لِ",
+       "lex": "li",
+       "pos": "prep"
+      },
+      {
+       "form": "دَلِيلٍ",
+       "lex": "dalil-proof",
+       "pos": "noun"
+      }
+     ],
+     "punctAfter": ".",
+     "grammar": [
+      "huruf-jarr"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "page": 485,
+   "translation": {
+    "en": "The Banū Sulaym allow «saying» to be treated as «supposing»; the others keep this to the form «taqūlu» after a question that touches it, or is parted from it by an adverb, a governed word or a jarr-phrase.",
+    "tr": "Süleymoğulları «kavl»in zan yerine kullanılmasını câiz görür; diğerleri ise bunu, kendisine bitişik ya da zarf, ma'mûl veya mecrûr ile ayrılmış bir istifhâmdan sonra gelen «tekûlü» sîgasına hasreder."
+   },
+   "tokens": [
+    {
+     "surface": {
+      "full": "وَبَنُو",
+      "smart": "وَبَنُو",
+      "bare": "وبنو"
+     },
+     "lex": "ibn",
+     "pos": "noun",
+     "irab": {
+      "ar": "الْوَاوُ اسْتِئْنَافِيَّةٌ، وَ«بَنُو» مُبْتَدَأٌ مَرْفُوعٌ بِالْوَاوِ لِأَنَّهُ مُلْحَقٌ بِجَمْعِ الْمُذَكَّرِ السَّالِمِ، مُضَافٌ.",
+      "en": "The wāw opens a new statement; «banū» is the mubtadaʾ, in rafʿ by the wāw (it is treated like the sound masculine plural); annexed.",
+      "tr": "Vâv isti'nâfiyye; «benû» mübtedâ, cem-i müzekker sâlime mülhak olduğu için vâv ile merfû; muzâf."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "بَنُو",
+       "lex": "ibn",
+       "pos": "noun"
+      }
+     ],
+     "grammar": [
+      "mubtada-khabar",
+      "jam-mudhakkar-salim"
+     ]
+    },
+    {
+     "surface": {
+      "full": "سُلَيْمٍ",
+      "smart": "سُلَيْمٍ",
+      "bare": "سليم"
+     },
+     "lex": "sulaym",
+     "pos": "propn",
+     "irab": {
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "The annexed noun, in jarr by the kasra.",
+      "tr": "Muzâfun ileyh, kesre ile mecrûr."
+     },
+     "grammar": [
+      "idafa-definiteness"
+     ]
+    },
+    {
+     "surface": {
+      "full": "يُجِيزُونَ",
+      "smart": "يُجِيزُونَ",
+      "bare": "يجيزون"
+     },
+     "lex": "ajaza-permit",
+     "pos": "verb",
+     "irab": {
+      "ar": "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ بِثُبُوتِ النُّونِ لِأَنَّهُ مِنَ الْأَفْعَالِ الْخَمْسَةِ، وَوَاوُ الْجَمَاعَةِ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ رَفْعٍ فَاعِلٌ، وَالْجُمْلَةُ فِي مَحَلِّ رَفْعٍ خَبَرٌ.",
+      "en": "A present verb, in rafʿ by keeping the nūn (one of the five verbs); the plural wāw is an attached pronoun, in the seat of rafʿ as the doer; the clause is in the seat of rafʿ as the khabar.",
+      "tr": "Muzâri fiil, ef'âl-i hamseden olduğu için nûnun sübûtu ile merfû; cemaat vâvı bitişik zamir, ref mahallinde fâil; cümle ref mahallinde haberdir."
+     },
+     "grammar": [
+      "fail",
+      "mubtada-khabar"
+     ]
+    },
+    {
+     "surface": {
+      "full": "إِجْرَاءَ",
+      "smart": "إِجْرَاءَ",
+      "bare": "إجراء"
+     },
+     "lex": "ijra",
+     "pos": "noun",
+     "grammar": [
+      "maful-bihi",
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "مَفْعُولٌ بِهِ مَنْصُوبٌ بِالْفَتْحَةِ، مُضَافٌ.",
+      "en": "The object (maf'ul bihi), in nasb; the sign is the fatha; annexed (mudaf).",
+      "tr": "Mef'ûlün bih, mansûb; alâmeti fetha ile; muzâf."
+     }
+    },
+    {
+     "surface": {
+      "full": "الْقَوْلِ",
+      "smart": "الْقَوْلِ",
+      "bare": "القول"
+     },
+     "lex": "qawl",
+     "pos": "noun",
+     "grammar": [
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "The annexed noun (mudaf ilayh), in jarr; the sign is the kasra.",
+      "tr": "Muzâfun ileyh, mecrûr; alâmeti kesre ile."
+     }
+    },
+    {
+     "surface": {
+      "full": "مُجْرَى",
+      "smart": "مُجْرَى",
+      "bare": "مجرى"
+     },
+     "lex": "mujra",
+     "pos": "noun",
+     "irab": {
+      "ar": "مَفْعُولٌ مُطْلَقٌ مَنْصُوبٌ بِفَتْحَةٍ مُقَدَّرَةٍ عَلَى الْأَلِفِ لِلتَّعَذُّرِ، مُضَافٌ.",
+      "en": "An absolute object, in naṣb by a fatḥa implied on the alif; annexed.",
+      "tr": "Mef'ûl-i mutlak, elif üzerinde takdîrî fetha ile mansûb; muzâf."
+     },
+     "grammar": [
+      "maful-mutlaq",
+      "ism-maqsur-manqus",
+      "idafa-definiteness"
+     ]
+    },
+    {
+     "surface": {
+      "full": "الظَّنِّ",
+      "smart": "الظَّنِّ",
+      "bare": "الظن"
+     },
+     "lex": "zann",
+     "pos": "noun",
+     "grammar": [
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "The annexed noun (mudaf ilayh), in jarr; the sign is the kasra.",
+      "tr": "Muzâfun ileyh, mecrûr; alâmeti kesre ile."
+     },
+     "punctAfter": "،"
+    },
+    {
+     "surface": {
+      "full": "وَغَيْرُهُمْ",
+      "smart": "وَغَيْرُهُمْ",
+      "bare": "وغيرهم"
+     },
+     "lex": "ghayr",
+     "pos": "noun",
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَ«غَيْرُ» مُبْتَدَأٌ مَرْفُوعٌ بِالضَّمَّةِ، مُضَافٌ، وَ«هُمْ» ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ جَرٍّ مُضَافٌ إِلَيْهِ.",
+      "en": "The wāw conjoins; «ghayru»: mubtadaʾ, in rafʿ by the ḍamma; annexed; the suffixed pronoun «-hum» is in the seat of jarr as the annexed noun.",
+      "tr": "Vâv atıf harfi; «gayru»: mübtedâ, damme ile merfû; muzâf; bitişik zamir «-hüm» cer mahallinde muzâfun ileyh."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "غَيْرُ",
+       "lex": "ghayr",
+       "pos": "noun"
+      },
+      {
+       "form": "هُمْ",
+       "lex": "pron-3mp",
+       "pos": "pron"
+      }
+     ],
+     "grammar": [
+      "atf-nasaq",
+      "mubtada-khabar",
+      "idafa-definiteness"
+     ]
+    },
+    {
+     "surface": {
+      "full": "يَخُصُّهُ",
+      "smart": "يَخُصُّهُ",
+      "bare": "يخصه"
+     },
+     "lex": "khassa-single-out",
+     "pos": "verb",
+     "irab": {
+      "ar": "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ بِالضَّمَّةِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ «هُوَ» يَعُودُ عَلَى «غَيْرُهُمْ»، وَالْهَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ، وَالْجُمْلَةُ فِي مَحَلِّ رَفْعٍ خَبَرٌ.",
+      "en": "A present verb, in rafʿ by the ḍamma; its doer is a hidden «huwa» returning to «ghayruhum»; the suffixed pronoun «-hu» is in the seat of naṣb as the object; the clause is in the seat of rafʿ as the khabar.",
+      "tr": "Muzâri fiil, damme ile merfû; fâili gizli «hüve» zamiri («gayruhum» lafzına döner); bitişik zamir «-hû» nasb mahallinde mef'ûlün bih; cümle ref mahallinde haberdir."
+     },
+     "segments": [
+      {
+       "form": "يَخُصُّ",
+       "lex": "khassa-single-out",
+       "pos": "verb"
+      },
+      {
+       "form": "هُ",
+       "lex": "pron-3ms",
+       "pos": "pron"
+      }
+     ],
+     "grammar": [
+      "fail",
+      "maful-bihi",
+      "mubtada-khabar"
+     ]
+    },
+    {
+     "surface": {
+      "full": "بِصِيغَةِ",
+      "smart": "بِصِيغَةِ",
+      "bare": "بصيغة"
+     },
+     "lex": "sigha",
+     "pos": "noun",
+     "irab": {
+      "ar": "الْبَاءُ حَرْفُ جَرٍّ، وَ«صِيغَةِ» مَجْرُورٌ بِالْكَسْرَةِ، مُضَافٌ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقٌ بِـ«يَخُصُّهُ».",
+      "en": "«bi» is a preposition; «ṣīghati»: in jarr, by the kasra; annexed; the phrase is tied to «yakhuṣṣuhu».",
+      "tr": "«bi» harf-i cer; «sîgati»: kesre ile mecrûr; muzâf; câr-mecrûr «yehussuhu» lafzına müteallik."
+     },
+     "segments": [
+      {
+       "form": "بِ",
+       "lex": "bi",
+       "pos": "prep"
+      },
+      {
+       "form": "صِيغَةِ",
+       "lex": "sigha",
+       "pos": "noun"
+      }
+     ],
+     "grammar": [
+      "huruf-jarr",
+      "idafa-definiteness"
+     ]
+    },
+    {
+     "surface": {
+      "full": "تَقُولُ",
+      "smart": "تَقُولُ",
+      "bare": "تقول"
+     },
+     "lex": "qala",
+     "pos": "verb",
+     "irab": {
+      "ar": "لَفْظٌ مَحْكِيٌّ قُصِدَ لَفْظُهُ، فِي مَحَلِّ جَرٍّ مُضَافٌ إِلَيْهِ.",
+      "en": "The word itself is quoted; in the place of jarr as the mudaf ilayh.",
+      "tr": "Kelimenin kendisi kastedilmiştir (hikâye); mahallen mecrûr, muzâfun ileyh."
+     }
+    },
+    {
+     "surface": {
+      "full": "بَعْدَ",
+      "smart": "بَعْدَ",
+      "bare": "بعد"
+     },
+     "lex": "bada",
+     "pos": "noun",
+     "irab": {
+      "ar": "ظَرْفُ زَمَانٍ مَنْصُوبٌ بِالْفَتْحَةِ، مُضَافٌ، وَالظَّرْفُ مُتَعَلِّقٌ بِمَحْذُوفٍ حَالٌ مِنْ «تَقُولُ».",
+      "en": "An adverb of time, in naṣb by the fatḥa; annexed; the adverb is tied to an omitted ḥāl of «taqūlu».",
+      "tr": "Zaman zarfı, fetha ile mansûb; muzâf; zarf «tekûlu» lafzından hazfedilmiş hâle müteallik."
+     },
+     "grammar": [
+      "maful-fih",
+      "idafa-definiteness",
+      "hal",
+      "hadhf-wa-taqdir"
+     ]
+    },
+    {
+     "surface": {
+      "full": "اسْتِفْهَامٍ",
+      "smart": "اسْتِفْهَامٍ",
+      "bare": "استفهام"
+     },
+     "lex": "istifham",
+     "pos": "noun",
+     "grammar": [
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "The annexed noun (mudaf ilayh), in jarr; the sign is the kasra.",
+      "tr": "Muzâfun ileyh, mecrûr; alâmeti kesre ile."
+     }
+    },
+    {
+     "surface": {
+      "full": "مُتَّصِلٍ",
+      "smart": "مُتَّصِلٍ",
+      "bare": "متصل"
+     },
+     "lex": "muttasil",
+     "pos": "noun",
+     "irab": {
+      "ar": "نَعْتٌ لِـ«اسْتِفْهَامٍ» مَجْرُورٌ بِالْكَسْرَةِ — أَيْ: مُتَّصِلٍ بِالْفِعْلِ.",
+      "en": "An adjective (naʿt) of «istifhāmin», in jarr by the kasra — that is, touching the verb.",
+      "tr": "«istifhâmin» lafzının na'tı, kesre ile mecrûr — yani fiile bitişik."
+     },
+     "grammar": [
+      "naat-sifa"
+     ]
+    },
+    {
+     "surface": {
+      "full": "أَوْ",
+      "smart": "أَوْ",
+      "bare": "أو"
+     },
+     "lex": "aw",
+     "pos": "part",
+     "grammar": [
+      "atf-nasaq"
+     ],
+     "irab": {
+      "ar": "حَرْفُ عَطْفٍ مَبْنِيٌّ عَلَى السُّكُونِ.",
+      "en": "«or».",
+      "tr": "«veya»."
+     }
+    },
+    {
+     "surface": {
+      "full": "مُنْفَصِلٍ",
+      "smart": "مُنْفَصِلٍ",
+      "bare": "منفصل"
+     },
+     "lex": "munfasil",
+     "pos": "noun",
+     "irab": {
+      "ar": "مَعْطُوفٌ عَلَى «مُتَّصِلٍ» مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "Joined to «muttaṣilin», in jarr by the kasra.",
+      "tr": "«muttesilin» lafzına ma'tûf, kesre ile mecrûr."
+     },
+     "grammar": [
+      "atf-nasaq"
+     ]
+    },
+    {
+     "surface": {
+      "full": "بِظَرْفٍ",
+      "smart": "بِظَرْفٍ",
+      "bare": "بظرف"
+     },
+     "lex": "zarf",
+     "pos": "noun",
+     "irab": {
+      "ar": "الْبَاءُ حَرْفُ جَرٍّ، وَ«ظَرْفٍ» مَجْرُورٌ بِالْكَسْرَةِ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقٌ بِـ«مُنْفَصِلٍ».",
+      "en": "«bi» is a preposition; «ẓarfin»: in jarr, by the kasra; the phrase is tied to «munfaṣilin».",
+      "tr": "«bi» harf-i cer; «zarfin»: kesre ile mecrûr; câr-mecrûr «munfesilin» lafzına müteallik."
+     },
+     "segments": [
+      {
+       "form": "بِ",
+       "lex": "bi",
+       "pos": "prep"
+      },
+      {
+       "form": "ظَرْفٍ",
+       "lex": "zarf",
+       "pos": "noun"
+      }
+     ],
+     "grammar": [
+      "huruf-jarr"
+     ]
+    },
+    {
+     "surface": {
+      "full": "أَوْ",
+      "smart": "أَوْ",
+      "bare": "أو"
+     },
+     "lex": "aw",
+     "pos": "part",
+     "grammar": [
+      "atf-nasaq"
+     ],
+     "irab": {
+      "ar": "حَرْفُ عَطْفٍ مَبْنِيٌّ عَلَى السُّكُونِ.",
+      "en": "«or».",
+      "tr": "«veya»."
+     }
+    },
+    {
+     "surface": {
+      "full": "مَعْمُولٍ",
+      "smart": "مَعْمُولٍ",
+      "bare": "معمول"
+     },
+     "lex": "mamul",
+     "pos": "noun",
+     "irab": {
+      "ar": "مَعْطُوفٌ عَلَى «ظَرْفٍ» مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "Joined to «ẓarfin», in jarr by the kasra.",
+      "tr": "«zarfin» lafzına ma'tûf, kesre ile mecrûr."
+     },
+     "grammar": [
+      "atf-nasaq"
+     ]
+    },
+    {
+     "surface": {
+      "full": "أَوْ",
+      "smart": "أَوْ",
+      "bare": "أو"
+     },
+     "lex": "aw",
+     "pos": "part",
+     "grammar": [
+      "atf-nasaq"
+     ],
+     "irab": {
+      "ar": "حَرْفُ عَطْفٍ مَبْنِيٌّ عَلَى السُّكُونِ.",
+      "en": "«or».",
+      "tr": "«veya»."
+     }
+    },
+    {
+     "surface": {
+      "full": "مَجْرُورٍ",
+      "smart": "مَجْرُورٍ",
+      "bare": "مجرور"
+     },
+     "lex": "majrur",
+     "pos": "noun",
+     "irab": {
+      "ar": "مَعْطُوفٌ عَلَى «ظَرْفٍ» مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "Joined to «ẓarfin», in jarr by the kasra.",
+      "tr": "«zarfin» lafzına ma'tûf, kesre ile mecrûr."
+     },
+     "punctAfter": ".",
+     "grammar": [
+      "atf-nasaq"
+     ]
+    }
+   ]
+  }
+ ]
+}
