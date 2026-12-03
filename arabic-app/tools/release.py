@@ -53,6 +53,10 @@ def main():
     # (v365-F fix365) the two offline-trained models are golden files like the IrabModel: refit and compared, a drift is named
     run("bab model", [sys.executable, "tools/ml/train_bab.py", "--check"], hint=STALE)
     run("figure model", [sys.executable, "tools/ml/train_figures.py", "--check"], hint=STALE)
+    # (v368-ML) the closed-class spelling table in the page's code is the shelf's own majority spelling, entry by entry (2 s, no browser):
+    # new forms a content wave brings are reported, a majority that moved blocks
+    run("closed-class spellings", [sys.executable, "tools/ml/gen_closed_spell.py", "--check"],
+        hint="Run `python3 tools/ml/gen_closed_spell.py --write` and read the diff of Closed368.T in prototype/reader.html.")
     run("build main reader", [sys.executable, "tools/build_prototype.py"])
     # (v368-ML) the shipped IrabModel against a fresh fit in the page just built — BEFORE the smoke suite: a stale model is one
     # named failure here (25 s) instead of seven speed checks forty minutes later. Needs the browser, so it shares the smoke skip.

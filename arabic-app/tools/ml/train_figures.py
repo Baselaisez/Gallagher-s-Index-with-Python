@@ -9,6 +9,12 @@ The model is a shortlist beside the engine's exact reading — evidence, never a
   python3 tools/ml/train_figures.py --sig     → the labelled corpus's signature only (no training)
   python3 tools/ml/train_figures.py --check   → refit and compare with the shipped file; exit 1 on drift (the release gate)
 
+(v368-ML) WHAT 103 LABELLED SENTENCES CAN CARRY. 32 kinds, 21 of them met in three sentences or fewer (ten in ONE): the held-out
+top-3 is 22.3 % against 20.4 % for always naming the three commonest kinds of the training fold ("majorityTop3" in the model's
+report) — two sentences of 103 — and F1 is 10 (recall 6.1 %). The data cannot carry a 32-way shortlist. The page therefore shows a kind only where the model met it in at
+least five framed sentences AND now gives it 0.5 or more (FigurePredictor.badge), says so beside it, and shows nothing otherwise;
+the exact reading stays BadiEngine's. More framed sentences are the remedy, not a different estimator.
+
 (v365-F fix365) each kind's POSITIVES are weighted by sqrt(negatives / positives) for that kind, capped at 6: a figure met in
 three sentences out of two hundred was learned as «never» (recall 2.6%); the square root and the cap keep the rare kinds from
 being inflated into false alarms.
@@ -59,10 +65,16 @@ def main():
     random.seed(11); random.shuffle(neg); neg = neg[: max(len(pos) * 3, 60)]
     data = pos + neg
     chapters = sorted({(r["story"], r["ch"]) for r in pos})
-    hit3 = 0; n3 = 0; tp = fp = fn = 0
+    hit3 = 0; n3 = 0; tp = fp = fn = 0; base3 = 0
     for chk in chapters:
         test = [r for r in data if (r["story"], r["ch"]) == chk and r["labels"]]
         tr = [r for r in data if (r["story"], r["ch"]) != chk]
+        # (v368-ML) the baseline the shortlist must beat to mean anything: always naming the three commonest kinds of the training fold
+        cnt = {}
+        for r in tr:
+            for k in r["labels"]: cnt[k] = cnt.get(k, 0) + 1
+        maj = sorted(cnt, key=lambda k: (-cnt[k], kinds.index(k)))[:3]
+        base3 += sum(1 for r in test if any(k in maj for k in r["labels"]))
         W = train(tr, kinds)
         for r in test:
             pr = predict(W, kinds, r["feats"]); top3 = sorted(pr, key=pr.get, reverse=True)[:3]
@@ -77,16 +89,16 @@ def main():
     model = {"kinds": kinds, "features": sorted({a for k in kinds for a in W[k]}),
              "weights": {k: {a: round(v, 4) for a, v in W[k].items() if abs(v) > 1e-4} for k in kinds},
              "trainedOn": len(data), "corpus": sig, "positives": len(pos), "negatives": len(neg), "counts": counts,
-             "heldOut": {"byChapter": len(chapters), "n": n3, "top3": round(100 * hit3 / n3, 1) if n3 else 0.0, "precision": round(100 * prec, 1), "recall": round(100 * rec, 1), "f1": round(100 * f1, 1)},
+             "heldOut": {"byChapter": len(chapters), "n": n3, "top3": round(100 * hit3 / n3, 1) if n3 else 0.0, "majorityTop3": round(100 * base3 / n3, 1) if n3 else 0.0, "precision": round(100 * prec, 1), "recall": round(100 * rec, 1), "f1": round(100 * f1, 1)},
              "note": "one-vs-rest logistic regression over surface features, positives weighted sqrt(neg/pos) capped at 6; held out by chapter; a shortlist, never a rule"}
     text = json.dumps(model, ensure_ascii=False, indent=1); out = ROOT / "content/models/figure_model.json"
     if "--check" in sys.argv:
         was = out.read_text(encoding="utf-8") if out.exists() else ""
         if was != text:
             print(f"DRIFT: the shipped figure model no longer matches a fresh fit (fresh: {len(pos)} labelled, top-3 {model['heldOut']['top3']}%). The corpus, the features or the trainer changed — run the refit chain:\n  {REFIT}"); sys.exit(1)
-        print(f"figure model unchanged — {len(pos)} labelled sentences, top-3 {model['heldOut']['top3']}%, F1 {model['heldOut']['f1']}%"); return
+        print(f"figure model unchanged — {len(pos)} labelled sentences, top-3 {model['heldOut']['top3']}% (always naming the three commonest kinds: {model['heldOut']['majorityTop3']}%), F1 {model['heldOut']['f1']}%"); return
     out.write_text(text, encoding="utf-8")
-    print(f"figure model: {len(pos)} labelled sentences (+{len(neg)} without a figure), {len(chapters)} chapters held out in turn: top-3 {model['heldOut']['top3']}%, P {model['heldOut']['precision']}% R {model['heldOut']['recall']}% F1 {model['heldOut']['f1']}%")
+    print(f"figure model: {len(pos)} labelled sentences (+{len(neg)} without a figure), {len(chapters)} chapters held out in turn: top-3 {model['heldOut']['top3']}% (the three commonest kinds alone: {model['heldOut']['majorityTop3']}%), P {model['heldOut']['precision']}% R {model['heldOut']['recall']}% F1 {model['heldOut']['f1']}%")
     print("counts", {k: v for k, v in counts.items() if v})
 
 if __name__ == "__main__": main()

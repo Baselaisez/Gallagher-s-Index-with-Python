@@ -1521,6 +1521,11 @@
   }
  },
  "trainedOn": 412,
+ "corpus": {
+  "sentences": 7628,
+  "labelled": 103,
+  "sig": "63c101eedc93"
+ },
  "positives": 103,
  "negatives": 309,
  "counts": {
@@ -1561,6 +1566,7 @@
   "byChapter": 15,
   "n": 103,
   "top3": 22.3,
+  "majorityTop3": 20.4,
   "precision": 28.0,
   "recall": 6.1,
   "f1": 10.0
