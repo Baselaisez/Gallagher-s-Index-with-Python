@@ -22784,6 +22784,31 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
   });
   // ── v368 merge checks END
 
+  // ── v368-S checks BEGIN (speed X, after the merge — CLAUDE.md «v368-S»)
+  await check('v368-S — speed X: what the speed pass changed answers as before — a bare typed sentence is vowelled in steps of its own (no rows painted for them) and its stepped page equals the one-shot render; the Jumla lab\'s word cards are laid out near the screen only; the noun-or-verb arbiter\'s lemma counts built a story a step equal the map built whole; the ʿalāma walk builds the corpus tables in the warm-up\'s slices before its first sentence, and its audit equals the audit drained whole', async () => {
+    const r = await page.evaluate(() => {
+      const o = {}, keepLab = conjState.lab, keepJ = conjState.jumla, keepSync = window.__QISSA_RENDER_SYNC;
+      try {
+        openAtolye(); conjState.lab = 'jumla'; renderLabBody(); Warm341.q.clear(); window.__QISSA_RENDER_SYNC = true;
+        const S = 'ذهب الطالب المجتهد إلى المدرسة في الصباح ليقرأ كتابا جديدا عن التاريخ'; Typed368._k = null; Typed368._v = null; conjState.jumla = S;
+        const g = jumlaGen367(), steps = []; let x; do { x = g.next(); if (!x.done) steps.push(x.value.rows.length); } while (!x.done);
+        o.pre = steps.slice(0, 2); o.n = steps.length; const sd = document.createElement('div'); sd.innerHTML = x.value; o.stepped = sd.innerHTML; renderJumlaOut(); const out = document.getElementById('jumlaOut'); o.same = out.innerHTML === o.stepped && o.stepped.length > 1000;   /* both as the page serialises them */
+        const li = out.querySelector('.vlist > li'); o.cv = li ? getComputedStyle(li).contentVisibility : '';
+        const A = Arb368.lemMap(), ka = JSON.stringify([...A]); Arb368._lm = null; Arb368._lmFor = null; let k = 0; while (!Arb368.lemStep368(0.01) && k < 1e5) k++; o.lemSame = JSON.stringify([...Arb368._lm]) === ka && A.size > 1000; o.lemSteps = k;
+        SignEngine._audit = null; SignEngine._g334 = null; let n = 0; while (!SignEngine.auditStep334(3) && n < 1e6) n++; const sl = JSON.stringify(SignEngine._audit); SignEngine._audit = null; SignEngine._g334 = null; o.signSame = JSON.stringify(SignEngine.audit()) === sl && sl.length > 1000;
+        o.pieces = typeof Warm341.PIECES343.nouns === 'function' && !!RootFinder._nouns && !!RootFinder._bareIdx;
+      } finally { window.__QISSA_RENDER_SYNC = keepSync; conjState.jumla = keepJ; conjState.lab = keepLab; closeSheet(); }
+      delete o.stepped; return o;
+    });
+    // the bare sentence: the analysis step and the vowelling step carry no rows (nothing painted), then the reading's steps
+    if (r.pre[0] !== 0 || r.pre[1] !== 0 || r.n < 14 || !r.same) throw new Error('the typed reading in steps, equal to the one-shot render: ' + JSON.stringify(r));
+    if (r.cv !== 'auto') throw new Error('the lab\'s word cards: content-visibility ' + r.cv);
+    if (!r.lemSame || r.lemSteps < 2) throw new Error('the arbiter\'s lemma counts a story a step: ' + JSON.stringify(r));
+    if (!r.signSame || !r.pieces) throw new Error('the ʿalāma walk after the warm-up\'s pieces: ' + JSON.stringify(r));
+    console.log('      typed: ' + r.n + ' steps (the first two without rows), stepped = one-shot; cards ' + r.cv + '; lemma counts in ' + r.lemSteps + ' steps = whole; ʿalāma walk = whole');
+  });
+  // ── v368-S checks END
+
   // ── v366-D (tag design365) — the owner (2026-11-30): «Design increasing also needed with some visuals» · «speed and consumer friendly
   // optimisation is the most crucial». Each picture is checked against the data it claims to show (CLAUDE.md «v366-D»).
   await check('v366 — design: visuals carry meaning — the level ladder shows each shelf card\'s and the open story\'s level (L1 and L5); the sentence\'s skeleton matches the AUTHORED roles of named sentences (فَقَامَ الْأَسَدُ: fiʿl + fāʿil, أَنْتَ صَغِيرٌ: mubtadaʾ + khabar, a hidden doer as its verb\'s line vowels it) and is absent when a role is missing (كَانَ …, a doer\'s line removed); the story\'s ring, the day\'s lesson path and the Alfiyya / Iẓhār maps equal the stored progress (and the ring follows a new read); every icon-only button on the checked screens has a label in en and tr; nothing on them is wider than a 360 px phone', async () => {
