@@ -267,3 +267,10 @@ fresh locked set is needed** (other whole books / sūras), read once, at the end
 **Stopped:** v368-Sh — by the model limit at ≈10:05 (its last turn: «You've hit your … limit»). Chapters 20–49 committed
 (`ec05d41`); chapter 50 merged into the working tree, **not committed** (15 files). To be restarted on the other model after
 run 3, from `alf365/PROGRESS.md`.
+
+## 2026-12-03 12:23 UTC — whole suite run 3 in progress alone; a second one-off CI failure on unchanged code
+
+- Run 3 on `2fc6be7` (alone on the machine, load 1.19): 257 passed, 0 failed so far (scratch `v368/final/full3.log`).
+- CI flake #2: d3450ac (trace only, code = 2fc21d3): one of two quality-gates runs failed «v346 — the four surfaces» (10:09); the other run and both runs of 5583378 passed. Two different one-off failures on identical code today (narration slice at 07:31, v346 at 10:09) → flaky checks on the CI machine; for the speed pass to harden. Not re-run (the next commit's runs passed).
+- A stray `PROGRESS.md` written by the pictures agent into the precheck worktree (outside its own scratch) was moved to `v369/pictures/`; the precheck branch is untouched.
+- Still to do after run 3: push if green; restart v368-Sh (chapter 50 uncommitted); merge v369-P, T1, T2.
