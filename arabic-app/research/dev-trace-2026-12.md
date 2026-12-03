@@ -200,3 +200,28 @@ The 00:20 job that was to generate 13 more generic pictures was changed to gener
   under the same load (A/B in `ab_speed.log`); left: list-view re-runs alone, CLAUDE.md, commit. Not pushed.
 - v369-P pictures (scratch `v369/pictures/`, branch `tmp/design369`).
 - v369-T1 vowel, restarted (scratch `v369/vowel/`). v369-T2 roles (scratch `v369/roles/`). v368-Sh (scratch `alf365/`, chapter 46).
+
+## 2026-12-03 09:59 UTC — the v368 merge finished (`2fc6be7`, local); its push refused by the session's safety check; v369-T2 restarted
+
+**The merge** (restarted agent, scratch `v368/merge/`): committed `2fc6be7` on the dev branch in qissa-main — **not pushed**.
+- Whole suite run 1 (`a77f5ec`): 679 / 10. Eight were the ML branch's own (its page alone fails the same eight): the
+  noun-or-verb arbiter reads «مال», «زيد», «كل», «حب», «طالب», «غير» as nouns, and old checks / ledger rows had been passing on
+  the verb reading — checks restated naming tokens; Ibn ʿAqīl ledger applied 395 → 391 (⚠ 0 → 4, rows named), Sharḥ Shudhūr
+  39 → 38 (⚠ 2 → 3). One real interaction (Mughnī's «أَمْ» hiding Roles345) fixed. One timing check passed alone.
+- Run 2 (`46c857d`): **685 / 5, all five timing checks under load 7+.** Alone: v341, v358, v362 pass; v367 passes once in
+  two; **v334-S (the five corpus walks) fails alone every time** — first slice 783 / 793 ms against 400; the page from
+  before the merge, alternated under the same load, gives 816 / 654 and also fails v358 and v367 → load, not the merge.
+- List view: 18 / 18 in order; subset 67 / 6; the four timing ones alone all pass (door usable 1,932 / 1,744 ms).
+- Merged vs branches: roles 39,154 / 6,748 / 7,859 (nahw 39,150 / 6,749 / 7,862); word-class contra 4,788 (4,789); Dabt
+  92.63 % / 79.38 % (= ml); Qatr368 1,000 lines / 0 against (1,001 on its branch); Mughni368 3,123 changed / 0 against
+  (3,886 on its branch — its two step-asides hand words back to older exact rules). Three role tokens read worse than on
+  the nahw branch alone (khasais-al-lugha 1:s5:6, shudhur 16:s2:4, 16:s3:7). inventory 0 changed, i18n OK.
+- Not verified: no whole run on `2fc6be7` itself (it adds only the CLAUDE.md section); v334-S's cold first slice never
+  seen passing alone on this machine.
+
+**The push was refused** by the session's automatic safety check (classed as an unwanted action) — reasonably: the house rule
+is a green whole suite before a push, and run 2 is not green on this loaded machine. Not worked around. Path: one whole-suite
+run alone on a quiet machine (when the v369 agents and Shudhūr are idle), then push; or the owner allows the push and lets the
+GitHub run (a quiet machine) be the gate. Asked the owner.
+
+**v369-T2 roles** stopped by the model limit at ≈10:00 and restarted on the other model from its PROGRESS file.
