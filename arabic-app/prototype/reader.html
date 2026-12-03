@@ -54964,13 +54964,21 @@ class Tashkil369 {
              conditional is followed by a verb (Mughnī, «إِنْ») — «قَالَتِ الْبِنْتُ إِنَّ الْكِتَابَ جَدِيدٌ» is not «إِنْ الْكِتَابَ».
          (2) a muḍāriʿ the engine put in jazm after its jāzim (rule jazm: لَا الطَّلَبِيَّةُ، لَمْ، لَمَّا، لَامُ الْأَمْرِ تَجْزِمُ — Qaṭr): the engine read the mood with its
              reading of the verb — «لَا تَكْتُبْ» is not «لَا تُكْتَبُ»: the engine's word stands. */
+      const opt0 = opt;
       if (opt !== "E" && /^[اأإ]ن$/.test(B[i]) && W[i + 1] && W[i + 1].rule === "innaIsm" && /َّ/.test(E)) { opt = "E"; out = E; }
       else if (opt !== "E" && x.rule === "jazm" && this.endOf(E) !== this.endOf(out)) { opt = "E"; out = E; }
       /* (3) a noun right after the engine's verb is not majrūr: «الْمَخْفُوضَاتُ ثَلَاثَةٌ: مَخْفُوضٌ بِالْحَرْفِ، وَمَخْفُوضٌ بِالْإِضَافَةِ، وَتَابِعٌ لِلْمَخْفُوضِ» (al-Ājurrūmiyya) —
              a verb is none of the three, so «خَرَجَ الطُّلَّابُ» does not become «خَرَجَ الطُّلَّابِ»; the corpus's frame keeps the engine's ending (CE) or the engine's word stands. */
       else if (opt !== "E" && i > 0 && W[i - 1] && W[i - 1].src === "cell" && W[i - 1].src369 === undefined && /^i/.test(this.endOf(out)) && !/^i/.test(this.endOf(E)) && this.endOf(E)) { if (a.CE && this.endOf(a.CE) === this.endOf(E)) { opt = "CE"; out = a.CE; } else { opt = "E"; out = E; } }
+      /* (4) «اما» that the engine KEPT unwritten (src kept: «اما هذا واما ذاك» — إِمَّا … وَإِمَّا or أَمَّا … ؟ — the v365 fix list) stays unwritten: an
+             uncertain vowel stays unwritten (house rule); the corpus's readings ride as alternatives. (Other kept words are filled where the table
+             says so: on devside rows the corpus is right on 149 of 180 kept closed words, the engine's bare word on 6.) (5) «قَبْل / بَعْد»: whether the muḍāf ilayh is meant decides «مِنْ قَبْلُ وَمِنْ بَعْدُ» (built on
+             the ḍamma when cut off with its meaning intended — Qaṭr al-Nadā, «قَبْلُ وَبَعْدُ») against «مِنْ بَعْدِ مَا»; the engine's v365 rule reads that, the
+             corpus cannot: the engine's word stands («أَمَّا بَعْدُ», and «رَأَيْتُهُ مِنْ بَعْد» is not forced to بَعْدُ). */
+      else if (opt !== "E" && ((x.src === "kept" && /^[وف]?[اأإ]ما$/.test(B[i])) || /^[وف]?(قبل|بعد)$/.test(B[i]))) { opt = "E"; out = E; }
       if (opt !== "E" && out && out !== E) { x.was369 = x.out; x.out = out; x.src369 = opt; }
-      x.tier = d.p >= TH[0] ? "certain" : d.p >= TH[1] ? "likely" : "open"; x.p = Math.round(d.p * 100) / 100; tally[x.tier]++;
+      const held = opt0 !== "E" && opt !== opt0;   /* a guard kept the engine against the table: two readings, the corpus's among the alternatives */
+      x.tier = held ? "open" : d.p >= TH[0] ? "certain" : d.p >= TH[1] ? "likely" : "open"; x.p = held ? 0.5 : Math.round(d.p * 100) / 100; tally[x.tier]++;
       x.why369 = opt === "E" ? (a.rel === "same" ? "agree" : (x.src === "lexicon" || x.src === "cell") && a.rel !== "bare" ? "engine" : "rule") : this.WHY[a.rel] || "model";
       const al = []; const fin = this.eq(x.out); for (const y of [E, a.C, a.EM, a.CE, ...this.alts(o, 3)]) { if (!y || !/[ً-ْ]/.test(y) || /ّْ|ْ[ء-ي]ْ$/.test(y)) continue; const q = this.eq(y);   /* no reading: a sukūn on a shadda (إِنّْ), two sukūns closing the word (أَعْلَنْتْ) */ if (q !== fin && !this.under(y, x.out) && !al.some(z => this.eq(z) === q)) al.push(y); }
       x.alts = x.tier === "certain" ? [] : al.slice(0, 3);

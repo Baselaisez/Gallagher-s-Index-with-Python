@@ -19363,8 +19363,10 @@ takes the candidate the CALIBRATION table names for the most specific key (relat
 margins). `tools/ml/calib_tashkil.py` fits that table on DEV-side rows only (observe mode `QISSA_T369=observe`: train-side held-out runs,
 devside, DEV, the shelf in two parts) with `--consensus 10`: a key leaves the engine only if the candidate is at least as good on EVERY
 source holding ≥ 10 of its words — the corpus wins on classical prose and loses on the app's own register, so the engine stays the judge
-there (988 keys: C 298, E 690). Three governed readings the engine keeps, each with its book line in the code: «إِنَّ» before the ism the
-engine read; a muḍāriʿ in jazm after its jāzim; a noun right after the engine's verb is not made majrūr. Endings mode: `passEnd` sets the
+there (988 keys: C 298, E 690). Five readings the engine keeps, each with its book line in the code: «إِنَّ» before the ism the engine
+read; a muḍāriʿ in jazm after its jāzim; a noun right after the engine's verb is not made majrūr; «اما» the engine kept unwritten (إِمَّا /
+أَمَّا — the v365 fix list); «قَبْل / بَعْد» (the cut-off ẓarf is the engine's v365 rule). A guarded word is tier «open», the corpus's
+reading among its alternatives. Endings mode: `passEnd` sets the
 model's slot mark on the frame the typed stem names, where `calib.endings` puts it above the engine (never on a closing ي / و or a written
 fatḥa before ا / ى); it carries NO tier.
 **Fields** (T2 draws them; `…/scratchpad/v369/handoff-to-roles.md`): `word.tier` certain | likely | open (certain = key right ≥ 99.5 % of ≥ 300
@@ -19376,13 +19378,13 @@ closing sukūns is dropped), `word.p`, `word.why369`, `word.was369` / `src369` w
 | LOCKED (a) crashes / empty, five renders | 0 / 0 | 0 / 0 |
 | LOCKED (b) «certain» right · coverage | — (no tier) | 10,207 / 10,262 = **99.46 %** · 22.19 % |
 | LOCKED (c) first or offered | 65.02 % | **88.31 %** |
-| LOCKED (d) typed bare: whole word · stem · ending | 65.02 · 72.46 · 76.87 % | **77.37** · 84.85 · 82.63 % |
+| LOCKED (d) typed bare: whole word · stem · ending | 65.02 · 72.46 · 76.87 % | **77.37** · 84.86 · 82.63 % |
 | LOCKED typed with the source's vowels less the endings: ending | 74.34 % | 81.57 % |
 | LOCKED whole word by genre q · ḥ · adab · uṣūl · fiqh · gram · verse · msa | 73.2 · 66.2 · 63.8 · 71.1 · 68.0 · 82.3 · 33.5 · 55.1 | 81.6 · 82.1 · 76.0 · 89.3 · 83.3 · 88.1 · 38.6 · 65.3 |
 | DEV-side twin (in-sample for the table): (b) · (c) · (d) · less-endings ending | — · 72.60 · 72.60 · 76.85 % | 99.79 % at 25.05 % · 95.99 · 86.08 · 84.39 % |
 | DEV `eval_typed_ml.js`: whole · endings bare · endings vowelled · certain | 60.76 · 73.80 · 68.71 % · — | 68.58 · 78.59 · 73.19 % · 97.27 % at 17.53 % |
-| shelf learner mode, full (`gradeUnassisted`, 117 texts) | 71,967 / 90,667 = 79.38 % | 77,672 / 91,404 = **84.98 %** |
-| … endings · L1–2 full · L1–2 endings | 92.63 · 85.47 · 96.00 % | 92.63 (−4 words) · 88.85 · 96.00 % |
+| shelf learner mode, full (`gradeUnassisted`, 117 texts) | 71,967 / 90,667 = 79.38 % | 77,659 / 91,404 = **84.96 %** |
+| … endings · L1–2 full · L1–2 endings | 92.63 · 85.47 · 96.00 % | 92.63 (−4 words) · 88.83 · 96.00 % |
 | … jumal-al-tadrib full · Talkhīṣ · Kāfiya · Shudhūr | 208 / 216 · 77.5 · 82.4 · 74.0 | 208 / 217 · 83.8 · 88.9 · 78.9 |
 | conjugation lab against the ṣarf books' 1,361 printed forms | 1,111 (81.63 %) | 1,193 (87.66 %) |
 
@@ -19391,9 +19393,17 @@ LOCKED «certain» is below the 99 % target on verse (86.92 % of 107 words) and 
 exists to calibrate on (every Shamela print fetched went to the locked set).
 - **Ships.** Four lazy strings in the last body slice (`tools/pubsplit.py`): TASHKIL369 (meta + calibration, 8.5 KB gzip), _T (table, 920 KB),
   _F (176 KB), _E (507 KB) — 1.61 MB gzip; nothing parsed but the meta: a key by bisection, a weight by charCodeAt.
+- **Speed** (under load 2.6–3.6; no quiet run was possible; no phone): the pass costs 11–23 ms on its first use and 5–6 ms per 12-word
+  sentence after at 4× (`cold369.js`); `Tashkil369.ready()` 3–5 ms. Interleaved A/B in one browser at 4× (`speed369.js`): the cold first
+  typed 12-word sentence in the Zabt lab 6.0–6.4 s → 6.7–7.1 s (the engine's own first call is ≈ 6 s of it), warm 200 typed sentences
+  +4.7 %, the untouched read path −7.1 % (the noise band); repeated at load 1.3–2.3: cold 6.85–7.38 s → 6.74–7.21 s (equal), the
+  Jumla lab after it 1.09–1.17 → 1.00–1.05 s, warm 200 typed +5.2 % (≈ 3 ms a sentence: the pass), read path +3.1 % (noise). «v367 — speed IX» (typed 12 words in the Jumla lab, budget 1,430 ms / worst task
+  215) toggling only Tashkil369: off 964 / 1,402 ms (worst 170 / 233), on 1,107 / 1,371 ms (worst 174 / 263) — over budget in some runs either
+  way under this load; the merge's quiet run decides. Core slice: the data rides in the last body slice (not measured with pubsplit here).
 - **Check** «v369-vowel — …» (the strings, bisection, dress, CRC, fields on three typed sentences, OFF, endings mode and a hinted call untouched;
   the locked set's every 8th sentence and the devside twin's against `content/eval/locked_vowel_floor.json`). `node tools/eval_locked_vowel.js
-  --floor` checks the whole locked set against the same file.
+  --floor` checks the whole locked set against the same file. «v368-ML»'s passive probe now finds the passive's two tables by their
+  «… لِلْمَجْهُولِ» headings, not as tables 4 and 5 (the emphatic nūn's tables follow them; same answers on the base build).
 - **Commands.** `node tools/eval_locked_vowel.js [--set devside | --file F] [--no-jumla] [--json F] [--rows F (not locked)]`;
   `QISSA_T369=observe|off`; `python3 tools/ml/calib_tashkil.py <rows…> --consensus 10 [--holdout f] [--write]`; `python3 tools/build_prototype.py`.
   Scratch `…/scratchpad/v369/vowel/` (PROGRESS.md: every step, chain*.sh).
