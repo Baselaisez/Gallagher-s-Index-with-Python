@@ -19334,3 +19334,110 @@ In a SUBSET run three fail for reasons older than this wave: «back to library�
 feel and the font fallback (this machine has none of `--ar-font`'s faces) are unseen; at 360 px the «4–6» pill still slides under the
 filter button; the row's cards do not open at the first unread story; a mouse without a sideways wheel walks a narrow window's rows by
 keyboard only; the tablet (700–860 px) gets the phone's rows, not a grid; the deeds-are-by-intentions standalone reader is not rebuilt.
+
+## v368 merge — five branches on the development branch (2026-12-03)
+
+Merged into `claude/arabic-app-research-ozd58s`, one at a time, each committed locally (nothing pushed): `tmp/ml368` (v368-ML) → `tmp/nahw368`
+(v368-N) → `tmp/voice368` (v368-Q + v368-V) → `tmp/mughni368` (v368-M) → `tmp/design368` (v368-D). `tmp/shudhur368` was NOT merged (still being
+written). Method as «v365 merge (second)»; two scratch tools added: `ins_block.py <branch> <tag>` (a branch's block placed before «v366-D BEGIN»,
+after the blocks already there) and `verify_merge.py <base> <ours> <theirs> [file]` (on the code lines the branch's delta must equal the merged
+delta — every merge was proved so for reader.html, smoke_test.js, CLAUDE.md).
+
+**Conflicts.** reader.html: every feeder put its block at the same seam — kept whole, in merge order: «v368-ML», «v368-N», «v368-Q», «v368-V»,
+«v368-M», then «v366-D», then «v368-D» (the voice block stays the only one that reassigns `renderLabBody`: Qaṭr wraps `renderLabBody0`, Mughnī
+wraps `Jana365.*`). Data lines: ours, then rebuilt (the build is stable after each merge). `content/eval/typed_sentences.jsonl` and
+`tools/eval_typed.js` (add / add): the ml368 versions (the first 608 lines are nahw368's byte for byte). `build_prototype.py` / `pubsplit.py`:
+merged by git (QATR368 in the last body slice; Mughnī's map inside JANA365). CLAUDE.md, README, smoke_test.js: unioned; the check blocks re-ordered
+to merge order (ML, N, Q, V, M, D, then «v368 merge», then «v366 — design»). Atölye: **43 tools** (13 · 19 · 5 · 6; «qatr» joined Naḥw).
+Hand-overs applied: «Dinle» on the particle page (`.j365-say`) was `--accent-ink` on `--panel` (1.02 : 1) → `--accent`, the token `.say368`
+uses (4.97 : 1 Kâğıt, 8.90 : 1 Gece, 5.76 Mürekkep, 5.31 Bahçe — proved in the new check); the voice hand-over's selector gives «Dinle» to the
+group lines of Mughnī's part of an opened ḥarf. Not done: the Qaṭr page was not added to the door's «Dersler» row (it is a map, not a course).
+
+**Models.** The corpus did not move (117 texts, 93,769 tokens), so the refit chain reproduced the ml368 models byte for byte: closed-class table
+295 forms, the arbiter's weights unchanged, IrabModel 2,471 weights / 78,368 rows (held out 65.682 / 80.727), bāb 807 roots 62.8 / 79.8, figure
+top-3 22.3 / F1 10.0. Gates `gen_irab_model.js --check`, `train_bab.py --check`, `train_figures.py --check`, `gen_closed_spell.py --check`: all 0.
+
+**The engines on one tree** (each branch's own measure, re-run on the merged page; scripts in the branches' scratch folders, outputs in
+`…/scratchpad/v368/merge/`):
+
+| engine · measure | branch alone | merged, as merged | merged, final |
+|---|---|---|---|
+| DabtEngine: assisted endings contradictions · learner endings · learner full (ml) | 350 · 92.63 % · 79.38 % | the same | the same |
+| Murib's line names the authored role, 93,769 tokens: agree / silent / contradict (nahw) | 39,150 / 6,749 / 7,862 | 38,670 / 6,751 / **8,340** | 39,154 / 6,748 / 7,859 |
+| — word-class contradictions | 4,789 | 5,113 | 4,788 |
+| — the 383 corrected tokens: role agree / contradict / silent | 135 / 123 / 66 | 140 / 120 / 64 | 140 / 120 / 64 |
+| Qawāʿid checker: false alarms on 7,628 sentences (the tool's reading · one page session) | 42 · 48 | 44 · 50 | 42 · 48 |
+| Wujuh · «مَا» · Hadhf · Tartīb · sign · inna (nahw) | 4,888 · 967 · 1,331 of 1,640 · 2,784 / 1,044 / 1 · 67 · 18 | the same | the same |
+| clause maḥall: agree / contradict / exact (nahw) | 2,228 / 129 / 22 | the same | the same |
+| grammar_audit records, all engines | 1,417 (case 352) | 1,415 (case 350: ml's two) | 1,415 (case 350) |
+| typed as the story has it, 300 sentences: role tokens · whole sentences (nahw) | 1,098 of 1,527 · 53 | 1,082 · 49 | 1,098 · 53 |
+| Qatr368: lines shaped / authored lines contradicted (qatr) | 1,001 / 0 | 1,000 / 0 | 1,000 / 0 |
+| Mughni368: particle lines changed · agree · silent · contradict (mughni) | 3,886 · 3,845 · 41 · 0 | the same | 3,123 · 3,090 · 33 · 0 (2,978 → 2,267 «لَهُ …» given back to lamPron355, 55 → 3 «أَمْ» to Roles345.am) |
+| ledgers: Qaṭr · al-Janā · Mughnī Bāb 1 (applied / offered / ⚠) | 86 / 9 / 14 · 44 / 15 / 9 · 28 / 13 / 20 | the same | the same |
+| — Mughnī Bāb 2 against JumlaMahallEngine: applied / offered / ⚠ | 10 / 1 / 11 | **15 / 1 / 6** (Jumla368) | the same |
+
+**Three interactions, found by those measures and by the suite; each fixed in the block that caused it, marked `(v368 merge)`:**
+- **Mughni368 × lamPron355.** `harfDamirJarr` gave «لَهُ / لَكَ / لَهُمْ …» a TERM; `Nahw342Engine.lamPron355` (v355-N2, Ibn ʿAqīl 3:280: the lām, the
+  pronoun named, its bināʾ) only speaks on the bare-particle line and fell silent on **766 corpus tokens** (abu-hanifa-wa-al-safina 1:s6:1
+  «لَهُمْ», adam-wa-iblis 1:s3:8 «لَهُ», al-sira-al-nabawiyya-nadwi 102:s4:15 «لَكَ» …) — role contradictions 8,340 against 7,862 on the naḥw branch
+  (the particle branch's own measure counted them «agree»: both lines say «حرف جر … في محل جر»). `Mughni368.lam355(r)`: the rule steps aside for
+  exactly lamPron355's words. (This was already so on tmp/mughni368 alone; only the naḥw branch's measure shows it.)
+- **Mughni368 × Roles345.am.** `amMuttasila` pre-empted the v345 rule that DECIDES «أَمْ» after a question hamza («الْمُتَّصِلَةُ الْمُعَادِلَةُ
+  لِلْهَمْزَةِ»): the line became a hedge (qisas-al-nabiyyin-1 13:s28:3 «ءَأَرْبَابٌ مُتَفَرِّقُونَ خَيْرٌ أَمِ اللهُ»; check «v345 — the roles Murib did
+  not name»). `Mughni368.amOwn345`: without «سَوَاء» the rule steps aside wherever Roles345.am itself answers; with «سَوَاء» it still names
+  the hamza of taswiya.
+- **Rasm368.typed368 × Qawaid368.** The keyboard-habit rule supplied a hamza to «كَارْضَ» (taṣrīf al-ʿIzzī 16:s6:3, 16:s17:2: the amr «اِرْضَ» after
+  the kāf of tamthīl), which was then read «أَرْض» and raised two jarr alarms. A word typed WITH its vowels whose opening alif has none before a
+  sukūn keeps its alif of waṣl (`wasl368`); «اكل» → «أكل» and «اَكْرَمَ» → «أَكْرَمَ» as before.
+- Not an error, noted: Qatr368's `taTanith` no longer fires on Shudhūr 1:s4:9 «كَقَامَتْ» (1,001 → 1,000) — Nahw368's `kafVerb` names the quoted
+  word first. At the final measure three role tokens read worse than on the naḥw branch alone, eight better (ml's readings under nahw's
+  rules; four and eleven before the fixes — tasrif-al-izzi 15:s33:12 is right again): khasais-al-lugha 1:s5:6, shudhur-al-dhahab 16:s2:4 and
+  16:s3:7 (the muṣḥaf's rasm is now read — and misread — where it was skipped).
+
+**What the models branch changed under older checks (its section says «the whole suite was not run»); all deliberate there, so the checks
+follow, each naming its tokens, 2026-12-03:**
+- the figure shortlist is gated → «the list figures' shapes …» reads the gate on its sentence (three kinds ranked, exactly the gated ones drawn —
+  none there — and a drawn badge says what the gate is) instead of «one badge, three chips»;
+- the noun-or-verb arbiter (Arb368) overrules bare «طالب» and «غير»: waves 187, 195, 201 keep their controls as the ANALYZER's own reading
+  (`Arb368.OFF`) and accept, with the arbiter on, the verb or the arbiter's noted noun. **Known cost, typed bare:** «طالب الرجل بحقه», «غير زيد
+  رأيه», «لا غير الله حالكم» are read as nouns (three of the arbiter's «wronged» readings); «ليته طالب» is righted;
+- the ledgers were re-proved on the merged page («applied is never claimed by reading code»): **Ibn ʿAqīl 395 → 391 applied, 0 → 4 ⚠** —
+  A53.2 «جاءني ذو مال», A651.1 «جاء ضاحكا زيد وضربت مجردة هندا», A730.3 «كل وبعض وأي», A986.1 «اضربنان بنون مشددة مكسورة قبلها ألف»: each was
+  «applied» while bare «مال / زيد / كل» were read as VERBS and some line held the probe's loose word; the arbiter reads the nouns and the rest of
+  the (never right) reading shows — bare «جاءني» is read as a noun, «ضاحكا» as a doer. Pin moved in «v352-A» with the four rows named.
+  **Sharḥ Shudhūr 39 → 38, ⚠ 2 → 3** (SH497.2 «ما عندك مال وما في الدار زيد», the same cause; inside «v360»'s pins, moved in «v365-A» with the row
+  named). **Auxiliary ledger 737 → 738 applied** (awamil-birgivi-ottoman ex13 «أَعْبُدُ اللهَ» newly proved; ex20's probe learns the quoted
+  «اسْمُ «مَا»»). The Alfiyya course rebuilt from the ledger: role questions 14 → 19, example lines 16 → 21, verse questions 42 → 40; one
+  skip-reason label of `alfiyya_course.json` («the engine's line contradicts itself …») has no row any more — the inventory named it removed;
+  absorbed by `--write`.
+
+**Typed sentences (the shared set, 1,245 records).** `node tools/eval_typed.js --by nahw`: roles typed bare **433 of 608 = 71.2 %** (nahw alone
+424 = 69.7 %: ml's vowelling reaches the iʿrāb through Typed368), with vowels **381 of 412 = 92.5 %** (380); `node tools/eval_typed_ml.js`: full-vowel
+words **1,903 of 3,132 = 60.76 %**, endings typed bare 1,682 of 2,279, with the book's vowels less the endings 1,566; verb cells root 65 / form 55
+of 65 (bare 63 / 43); crashes 0, empty answers 0, 25 of 25 robustness inputs and 25 × 4 odd inputs defined. Floors in «v368-ML» / «v368-N» set to
+these (typed 1,903 · 1,682 · 1,566; roles 433 / 381; the arbiter on the Kāfiya 176 of 195; Talkhīṣ full 386; the conjugation lab 1,111 of 1,361).
+
+**Checks.** New: «v368 merge — …» (block order and the single `renderLabBody` wrapper; «Dinle» ≥ 4.5 : 1 in Kâğıt and Gece; لَهُ → lamPron355,
+إِلَيْهِ → Mughni368; «كَارْضَ»; «كَقَامَتْ»). Changed, as above: the list-figures check, waves 187 / 195 / 201, «v352-A» (391 / 4, rows named),
+«v365-A» (38 / 3, row named), «v368-M» (Bāb 2 tightened to applied + offered ≥ 16, ⚠ ≤ 6, rows named), the floors of «v368-ML» / «v368-N».
+No corpus-count pin moved: the corpus is the same and every older pin held or had been tightened by its branch.
+
+**The whole suite** (logs in `…/scratchpad/v368/merge/`). **Run 1** (`full.log`, tree a77f5ec): 679 PASS / 10 FAIL — the list figures,
+waves 187 / 195 / 201, «v342», «v352-A», «v358 — the Alfiyya course, proved», «v360»: the models branch's own (the merged smoke fails the same
+eight on the ml368 page alone, none on the naḥw page) → the checks restated and the ledgers re-proved as above, the course rebuilt; «v345» →
+Mughni368 × Roles345.am, fixed; «v367 speed IX» → PASS alone (`rerun_v367.log`). **Run 2** (`full2.log`, tree 46c857d): **685 PASS / 5 FAIL**,
+all five speed, under load 7+ from other agents' jobs: «v334-S» the five corpus walks, «v341» search keystroke, «v358» speed, «v362» windowed
+render, «v367» speed IX. Re-run alone (`rerun2.log`, `rerun3.log`, `rerun4.log`; load 4–8.5): v341 PASS (median 10 ms of a 15 ms budget),
+v358 PASS (page 34 / 132 ms, unit 34 / 125), v362 PASS (the Sīra opens in 56 ms; 150 chapters 80 ms, deep link 140 ms), v367 PASS in one
+run of two. **«v334-S — the five corpus walks» fails alone every time**: the sign walk's FIRST slice on a fresh page (783 / 793 ms, budget
+400; it passed inside run 1). The page BEFORE the merge (2fc21d3), alternated with the merged page under the same load (`ab_speed.log`,
+`speed_base.log`), fails it the same way (816 / 654 ms), and fails v358 speed and v367 as the merged page does (v367: base FAIL / PASS,
+typed 1,760 / 1,080 ms; merged PASS / FAIL, 1,214 / 1,772 ms) → load and the cold first slice, not the merge. **Library list view**
+(`SMOKE_LIBVIEW=list`, the door checks): checks 1–18 in order 18 / 18 (`list_slice.log`); the door's checks + «v368-D» + «v368 merge» 67 PASS /
+6 FAIL (`list_sub.log`): back to library, the premium L4 sibling (both pass in order) and «v340» sheet frame — artefacts of the subset; wave 69
+startup, «v334-S» search, «v341» door — timing under load 7–8. Those four re-run alone in the list view (`list_rerun.log`): all PASS
+(startup 12,895 ms to 117 cards; the door usable 1,932 / 1,744 ms, all in at 5,029 ms).
+
+**Left.** `tmp/shudhur368` (not merged, still being written). The v334-S sign walk's cold first slice (over budget on the base page too) — for
+v368-S, the speed round alone on the machine. The three role tokens above and the three bare typed sentences the arbiter reads as nouns — for
+the owning branches.
