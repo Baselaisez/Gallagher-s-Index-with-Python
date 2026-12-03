@@ -32,19 +32,19 @@ const CHROME = [process.env.CHROMIUM_PATH, '/opt/pw-browsers/chromium-1243/chrom
     const strip = x => String(x || '').normalize('NFC').replace(/[ً-ْٰـۖ-ۭ]/g, '');
     const H = x => strip(x).replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي');
     const lab = text => { const t0 = performance.now(); let h = null, err = null; try { conjState.jumla = text; h = Gen334.drain(null, null, () => jumlaGen367()); } catch (e) { err = String(e && e.message || e).slice(0, 160); }
-      const ms = performance.now() - t0; const cards = []; if (h) { const d = new DOMParser().parseFromString('<div>' + h + '</div>', 'text/html'); d.querySelectorAll('li').forEach(li => { const w = li.querySelector('.vw'), m = li.querySelector('.murib'); if (w) cards.push({ w: w.textContent, line: m ? m.textContent : '' }); }); }
+      const ms = performance.now() - t0; const cards = []; if (h) { const d = new DOMParser().parseFromString('<div>' + h + '</div>', 'text/html'); d.querySelectorAll('li').forEach(li => { const w = li.querySelector('.vw'), m = li.querySelector('.murib'); if (w) cards.push({ w: w.textContent, line: m ? m.textContent : '', tier: li.getAttribute('data-tier') || '', alts: li.getAttribute('data-alts') || '' }); }); }
       return { err, empty: !err && (!h || !cards.length || cards.every(c => !c.line.trim())), cards, ms }; };
     const ROLE = /مبتدا|خبر|فاعل|مفعول|مضاف اليه|مجرور|نعت|صفه|معطوف|بدل|حال|تمييز|ظرف|توكيد|منادي|مستثني|اسم (كان|ان|لا)|محكي|في محل/;
     const grade = (r, cards) => { const E = r.expect && r.expect.role; if (!E) return null; const re = new RegExp(H(E.re || E.any)); const not = E.not ? new RegExp(H(E.not)) : null;
-      let lines = cards.map(c => H(c.line)); if (E.word) { const wb = H(E.word).replace(/[^ء-ي]/g, ''); const k = cards.findIndex(c => H(c.w).replace(/[^ء-ي]/g, '') === wb); if (k < 0) return 'silent'; lines = [lines[k]]; }
+      let lines = cards.map(c => H(c.line)); grade.tier = ''; if (E.word) { const wb = H(E.word).replace(/[^ء-ي]/g, ''); const k = cards.findIndex(c => H(c.w).replace(/[^ء-ي]/g, '') === wb); if (k < 0) return 'silent'; lines = [lines[k]]; grade.tier = cards[k].tier || ''; }   // (v369) the tier of the word the book speaks about (Yaqin369: certain / likely / open)
       const hit = lines.find(l => re.test(l) && !(not && not.test(l))); if (hit) return /(^|[ ،])او |يحتمل|وقيل|ويجوز/.test(hit) ? 'offered' : 'right';
       return lines.some(l => ROLE.test(l)) ? 'wrong' : 'silent'; };
     const R = { n: recs.length, runs: {}, crashes: [], empties: [], rows: [] };
-    for (const mode of (window.__PREVOWEL ? ['bare', 'bareThenVowelled', 'asHeld'] : ['bare', 'asHeld'])) { const S = { n: 0, right: 0, offered: 0, wrong: 0, silent: 0, ms: 0, worst: 0 };
+    for (const mode of (window.__PREVOWEL ? ['bare', 'bareThenVowelled', 'asHeld'] : ['bare', 'asHeld'])) { const S = { n: 0, right: 0, offered: 0, wrong: 0, silent: 0, ms: 0, worst: 0, graded: 0, certain: 0, certainRight: 0, certainWrong: 0 };
       for (const r of recs) { if (mode === 'asHeld' && !r.vowelled) continue; let text = mode === 'asHeld' ? r.text : strip(r.text); if (mode === 'bareThenVowelled') { try { const v = DabtEngine.vowel(text, 'full'); text = v.words.map(x => x.out || x.w || '').join(' '); } catch (e) {} } const a = lab(text); S.n++; S.ms += a.ms; if (a.ms > S.worst) S.worst = a.ms;
         if (a.err) { R.crashes.push(r.id + ' [' + mode + '] ' + a.err); continue; } if (a.empty) { R.empties.push(r.id + ' [' + mode + '] ' + text.slice(0, 60)); continue; }
-        const g = grade(r, a.cards); if (g) { S[g]++; R.rows.push([r.id, mode, g]); } }
-      S.msPer = S.n ? Math.round(10 * S.ms / S.n) / 10 : 0; S.ms = Math.round(S.ms); S.worst = Math.round(S.worst); S.pct = S.n ? Math.round(1000 * (S.right + S.offered) / S.n) / 10 : 0; R.runs[mode] = S; }
+        const g = grade(r, a.cards); if (g) { S[g]++; S.graded++; if (grade.tier === 'certain') { S.certain++; if (g === 'right') S.certainRight++; if (g === 'wrong') S.certainWrong++; } R.rows.push([r.id, mode, g, grade.tier]); } }
+      S.msPer = S.n ? Math.round(10 * S.ms / S.n) / 10 : 0; S.ms = Math.round(S.ms); S.worst = Math.round(S.worst); S.pct = S.graded ? Math.round(1000 * (S.right + S.offered) / S.graded) / 10 : 0; S.pctFirst = S.graded ? Math.round(1000 * S.right / S.graded) / 10 : 0; R.runs[mode] = S; }   // (v369) of the records that state a role (the vowel-only records are not this half's)
     // ── robustness: input a story never holds — mechanical transforms of the file's own sentences (nothing composed)
     const vow = recs.filter(r => r.vowelled && r.text.split(/\s+/).length >= 4).slice(0, 40).map(r => r.text); const one = vow[0] || 'قَامَ زَيْدٌ';
     const long = vow.slice(0, 12).join(' ').split(/\s+/).slice(0, 48).join(' ');
@@ -58,7 +58,7 @@ const CHROME = [process.env.CHROMIUM_PATH, '/opt/pw-browsers/chromium-1243/chrom
   }, recs);
   const bad = Object.entries(out.robust).filter(([k, v]) => !v.ok);
   console.log('typed sentences: ' + out.n + ' records (' + recs.filter(r => r.vowelled).length + ' carry vowels)');
-  for (const [m, S] of Object.entries(out.runs)) console.log('  ' + m.padEnd(7) + ' n ' + S.n + ' · role right ' + S.right + ' · offered ' + S.offered + ' · wrong ' + S.wrong + ' · silent ' + S.silent + ' · ' + S.pct + ' % · ' + S.msPer + ' ms / sentence (worst ' + S.worst + ')');
+  for (const [m, S] of Object.entries(out.runs)) console.log('  ' + m.padEnd(7) + ' n ' + S.n + ' · role right ' + S.right + ' · offered ' + S.offered + ' · wrong ' + S.wrong + ' · silent ' + S.silent + ' · of ' + S.graded + ' records with a stated role: first choice ' + S.pctFirst + ' %, right or offered ' + S.pct + ' % · the stated word shown as CERTAIN ' + S.certain + ' (right ' + S.certainRight + ', wrong ' + S.certainWrong + ') · ' + S.msPer + ' ms / sentence (worst ' + S.worst + ')');
   console.log('  crashes ' + out.crashes.length + ' · empty answers ' + out.empties.length + (out.crashes.length ? ' — ' + out.crashes.slice(0, 5).join(' | ') : '') + (out.empties.length ? ' — ' + out.empties.slice(0, 5).join(' | ') : ''));
   console.log('  robustness: ' + (Object.keys(out.robust).length - bad.length) + ' of ' + Object.keys(out.robust).length + ' inputs give a defined answer' + (bad.length ? ' — FAILED: ' + bad.map(([k, v]) => k + (v.err ? ' (' + v.err + ')' : ' (no cards)')).join(', ') : '') + ' · slowest ' + Math.max(...Object.values(out.robust).map(v => v.ms)) + ' ms');
   // ── (agent «ml») the vowelling and the taṣrīf halves — the records that carry expect.vowelled / expect.verb, through the Zabt and Sarf labs' entry paths

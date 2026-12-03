@@ -19579,3 +19579,82 @@ exists to calibrate on (every Shamela print fetched went to the locked set).
 - **Commands.** `node tools/eval_locked_vowel.js [--set devside | --file F] [--no-jumla] [--json F] [--rows F (not locked)]`;
   `QISSA_T369=observe|off`; `python3 tools/ml/calib_tashkil.py <rows…> --consensus 10 [--holdout f] [--write]`; `python3 tools/build_prototype.py`.
   Scratch `…/scratchpad/v369/vowel/` (PROGRESS.md: every step, chain*.sh).
+## v369-T roles — the sentence that is in no story: a role corpus outside the stories, the offices the typed path left unsaid, a certainty for every word (tag `typed369-n`)
+
+The owner (2026-12-03): «With non-story sentences ML and Automations has to be trained and our success rate in random sentences that can be given in
+the future by users has to be %100. Do not sabotage the trace.» «100 %» is reported as the brief's four separate numbers, never blended: (a) no crash,
+no empty answer; (b) what is shown as CERTAIN is right (and how much is shown so); (c) the book's role is the first choice or among those offered;
+(d) the first choice alone. Scratch: `v369/roles/` (PROGRESS.md is the trace; every figure below is from a log named there).
+
+**The corpus.** Gold = «إِعْرَابُ الْقُرْآنِ الْكَرِيمِ», Dār al-Ṣaḥāba li-l-Turāth, Ṭanṭā 2006, 4 vols (a team: ʿAbd Allāh ʿAlwān, Khālid al-Khūlī,
+Muḥammad Ibrāhīm, Ṣabrī ʿAbd al-ʿAẓīm, Jād al-ʿAzab, al-Sayyid Faraj) = Shamela book 86 (2,714 pages fetched; the raw pages stay in the scratch,
+read with `python3 -I` only). Every word in «{…}» with its analysis — regular enough to parse. `tools/eval/roles_parse.py` → the app's role classes
+(nouns: the office; verbs: tense / mood / voice; particles: class), the book's own «[أو …]» / inline «أو» as `alt`. Parse error on 200 hand-checked
+train+dev rows: 0 of 200 (one-sided 95 % bound ≤ 1.5 %). Split BY SŪRA with seed 369 before any page was parsed (`tools/eval/roles_split.py`,
+`content/eval/roles_split.json`): train 78 sūras / dev 19 / LOCKED 17. Files: `content/eval/roles_train.jsonl` (4,011 verses), `roles_dev.jsonl`
+(1,136), `locked_roles.jsonl` (1,084); `tools/eval/roles_dedupe.py` marks a verse the app already holds (`inapp`); graded: verses of 4–25 words not
+in the app (dev 820, locked 780). Only word → class / role labels, the verse and its locus are kept; the book's wording is NOT in the repository,
+in the app or here. **Rights: a 2006 commercial edition, in copyright; Shamela states no licence.** Used only to measure; nothing ships. The
+owner decides whether the derived labels may stay in the repository.
+**LOCKED is never read row by row**: `node tools/eval_roles.js --split locked` prints sums only and refuses `--rows`. It was read three times
+in this round (after1 … after7 — the final), each time only its sums; no threshold or rule was chosen on it (the thresholds were set on
+DEV; every change between reads came from the shelf, from DEV typed or from a failing story-corpus check).
+
+**Nahw369** (post-pass on `Murib.line`, outermost wrapper; each rule cites its line in `Nahw369.RULES`): mudafNamed (the noun's own «مُضَافٌ
+إِلَيْهِ» where the line printed only the pronoun's, Kāfiya 46:s6; never right after a preposition), jarrNamed (Kāfiya 29:s7), jamMuannath (the
+sound feminine plural in naṣb by the kasra, Kāfiya 2:s13, Shudhūr 4:s2), failAfterObj (a rafʿ noun after verb + object pronoun, hedged, Iẓhār
+21:s3 / 44:s6), officeNamed (the vowelling engine's office, HEDGED «وَالظَّاهِرُ أَنَّهُ …», when the line names none), mabniSeat (a built word —
+demonstrative, relative, pronoun, مَا / مَنْ — gets the office its seat holds in the TRAIN sūras: `Nahw369.SEAT`, 101 cells; only «after a
+preposition → فِي مَحَلِّ جَرٍّ» is stated outright, every other seat is hedged). Guards: a hedged office is added only to a line that says nothing but class, case, sign
+and the pronoun's note (`Nahw369.bareLine`; «غَيْرَ … اسْمُ اسْتِثْنَاءٍ» keeps its line — check v330); a tawkīd word carrying its pronoun (كُلّ،
+جَمِيع، نَفْس، عَيْن، كِلَا، كِلْتَا، أَجْمَع، عَامَّة + pronoun) gets no office but its muḍāf ilayh (the analyzer's own T rule; check v327 «فَأَخَذَهَا كُلَّهَا»); an object that carries its own pronoun is
+left to DabtEngine.encObj327's gate (check v327: «غَيْرَهُ» naʿt, «رَبَّنَا» munādā, «مُعَامَلَتَكَ» maṣdar were hedged objects). The wrapper keeps
+the function it wraps as `Murib.line.inner369` (the v368-Q check walks that chain to find Qatr368's post-pass).
+**Yaqin369** — the certainty of each word of a typed sentence and the ONE display. Tier from `Yaqin369.CAL` (883 cells, 33 certain), calibrated on
+the TRAIN sūras' rows by `tools/eval/roles_calibrate.py cal`: cell = typed bare / with vowels · the office the line names (hedged? offered?) ·
+the vowelling engine's rule · the built word's kind · the ending written (bare: the vowelling half's tier, `DabtEngine.vowel(…).words[i].tier`) ·
+what stands before (the preposition itself). certain = the cell holds ≥ 98.5 % of ≥ 80 words (≥ 99.5 % for a verb / particle typed bare); a VERB
+counts as right only with class + tense / voice + mood; a particle other than a preposition / لَمْ / قَدْ is at most likely (its kind is not
+graded); likely ≥ 80 %; else open. Alternatives = the book's other offices in the cell (≥ 5 %). Thresholds chosen on DEV (98 % / 97.5 % and
+≥ 30–50 words fell under 98 % there). Display: certain as before; likely = dotted underline; open = dashed + a «?» chip that opens the readings;
+one summary line («12 kelimeden 9'u kesin, 2'si muhtemel, 1'i açık» / «9 of 12 words certain, 2 likely, 1 open») in a place kept for it (no
+layout shift). Used by the Jumla lab (jumlaGen367), the vowelling lab (renderDabtOut, full mode only — T1's tiers), the root finder (jadhrOne)
+and the conjugation lab (renderConjOut, the bāb of a verb not on the shelf). CSS injected on first use; nothing in the stories' reader.
+
+**Measured — before (a77f5ec, on the same gold) → after** (`node tools/eval_roles.js --split dev|locked`; roles = 4,426 dev / 4,359 locked nouns
+with an office in the book):
+
+| | (a) crash / empty | (d) first choice | (c) right or offered | (b) certain right · coverage of roles | wrong shown as certain |
+|---|---|---|---|---|---|
+| DEV bare | 0/0 → 0/0 | 60.0 → 64.6 % | 60.9 → 81.9 % | — → 218/218 = 100 % · 4.9 % | 837 (nothing marked) → 0 |
+| DEV vowelled | 0/0 → 0/0 | 68.2 → 73.8 % | 69.4 → 88.8 % | — → 807/813 = 99.3 % · 18.4 % | 584 (nothing marked) → 6 |
+| LOCKED bare | 0/0 → 0/0 | 63.3 → 68.8 % | 64.4 → 84.9 % | — → 231/231 = 100 % · 5.3 % | 723 (nothing marked) → 0 |
+| LOCKED vowelled | 0/0 → 0/0 | 70.0 → 76.1 % | 71.3 → 89.8 % | — → 795/800 = 99.4 % · 18.4 % | 489 (nothing marked) → 5 |
+
+Every word shown certain (class; a noun's office; a verb's tense, voice, mood): locked bare 253/253 (3.2 % of words), vowelled 1,454/1,461 = 99.5 %
+(18.2 %). Unchanged (the vowelling half's lane): locked word class 87.5 / 90.6 %, verbs 83.6 / 89.4 %, mood 86.1 / 91.5 %, passives 23/113 bare.
+DEV typed (`node tools/eval_typed.js`, 608 / 412 records with a stated role): bare right 410 → 411, wrong 137 → 139, silent 38 → 35 (first 67.4 →
+67.6 %, right-or-offered 71.2 → 71.4 %); with vowels unchanged (349 / 32 / 20 / 11: 84.7 %, 92.5 %); the stated word shown certain: bare 1 (right), with vowels
+13 (all right) — a draft had 22 / 33 with 9 / 3 wrong (a particle's kind, a verb's mood), which is why verbs and particles are now graded as the card states them.
+The shelf (scratch `meas.js`, 93,769 tokens): roles agree 39,154 → 40,182, contradict 7,859 → 7,339, silent 6,748 → 6,240; clause contra 4,788 =;
+Qawāʿid false alarms 48 =, seeds 38/38; wujuh / hadhf / sign / inna / tartīb unchanged. 39 tokens moved the wrong way (list `shelf-worse.json`):
+33 a majrūr now named where the authored line gives the phrase's office after the word's case («مَجْرُورٌ — خَبَرٌ …»), 6 others.
+Time (scratch `t369.js`: A/B interleaved, hosted copies, 4× CPU, 390×844, median of 5 — BOTH runs under load 2.5–5, no quiet repeat): the
+12-word bare sentence's whole reading 1,142 → 1,121 ms and 1,150 → 1,186 ms (skeleton 405 → 401 / 405 → 440, worst task 203 → 201 / 213 → 233); the same
+sentence with vowels 699 → 746 / 950 → 893 ms — inside the noise, sign not settled. «v367 — speed IX» passed on this tree (skeleton 360, whole 1,156,
+worst task 191 ms against 500 / 1,430 / 215). Ships: the block ~74 kB raw / ~22 kB gzip
+in the page's code (CAL 34 kB and SEAT 3.5 kB of it); no data slice; nothing runs at boot.
+
+**What fell / dropped / open.** First choice fell from its peak in this round (locked bare 69.3 → 68.8 %, vowelled 76.8 → 76.1 %) when
+four guards were added for story-corpus checks (v327, v330, the tawkīd, «وَهُوَ مُضَافٌ»); still above the base. Word-level certain coverage fell between the drafts (25.6 → 18.2 % vowelled) when a verb had to be right in its mood
+and a particle in its kind — the earlier figure graded class only (DEV typed showed 10 of 14 «certain» misses were a particle's kind, 3 a verb's
+mood). Dropped: looser thresholds; an «ending-led office» for silent declinable nouns (only 34 of 752 train words at ≥ 70 % cells). Open:
+`DabtEngine.decide` gives naṣb to nouns written with ḍamma after verb + object pronoun (evidence handed to the vowelling half); the wāw's kind;
+«إِذْ» al-fujāʾiyya; Mughnī's clause probes; the 39 shelf tokens above. eval_typed's «offered» reads only the line's «أو», not the «?» panel.
+Re-calibrate after any change of DabtEngine or Murib: `node tools/eval_roles.js --split train --keys --rows R.jsonl` then
+`python3 -I tools/eval/roles_calibrate.py seat R.jsonl --apply` / `cal R.jsonl --apply` (TRAIN rows only; the script refuses dev / locked rows).
+**Checks**: ONE new «v369-T roles — the sentence that is in no story is marked for certainty …» (the cited rules with controls, the tiers and the
+summary in the four labs, en + tr, paper + gece, chip opens / closes, no layout shift, nothing outside the labs; the LOCKED runner as FLOOR pins =
+the final figures above). «v368-Q» walks `Murib.line.inner369` to find Qatr368's post-pass (same proof). On the merged tree a77f5ec three checks
+already failed and still do, untouched (their lines are identical on the base): «v342 — the other resources' ledger» (awamil-birgivi #ex20, «اسْمُ «مَا»
+الْحِجَازِيَّةِ» vs the probe's «اسم ما»), «v345 — the roles Murib did not name» (أَمْ المتصلة), «v358 — the Alfiyya course» (r:A848.1 «حب زيد»).

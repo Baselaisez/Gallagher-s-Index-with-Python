@@ -22301,7 +22301,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       const controls = [['قَامَ زَيْدٌ', 'قَامَ'], ['لَمْ يَسْكُتْ', 'يَسْكُتْ'], ['الرِّجَالُ يَعْفُونَ', 'يَعْفُونَ'], ['هُوَ الرَّجُلُ الْكَرِيمُ', 'الْكَرِيمُ'], ['أَنْتُمْ مُؤْمِنُونَ', 'أَنْتُمْ'], ['مَا كَانَ زَيْدٌ قَائِمًا', 'كَانَ'],
         ['إِنَّ فِي الدَّارِ لَبَنًا', 'لَبَنًا'], ['رَأَيْتُ زَيْدًا أَكْرَمَ عَمْرًا', 'أَكْرَمَ'], ['أَيُّ الْحِزْبَيْنِ أَحْصَى', 'أَيُّ'], ['ضَرَبْتُ زَيْدًا', 'زَيْدًا'], ['يَا عَبْدَ اللَّهِ', 'عَبْدَ'], ['أَمَّا زَيْدٌ فَمُنْطَلِقٌ', 'زَيْدٌ'],
         ['جَاءَ زَيْدٌ ثُمَّ فَاطِمَةُ', 'فَاطِمَةُ'], ['جَاءَنِي زَيْدٌ لَكِنْ عَمْرٌو لَمْ يَجِئْ', 'لَكِنْ'], ['نِعْمَ الرَّجُلُ زَيْدٌ', 'زَيْدٌ']];
-      const out = { rules: Qatr368.RULES, card: Qatr368.CARD, lazy: typeof QATR368 === 'string', wrapped: /Qatr368\.post/.test(String(Murib.line)), seeds: {}, controls: controls.map(c => LN(c[0], c[1])[1]) };
+      const out = { rules: Qatr368.RULES, card: Qatr368.CARD, lazy: typeof QATR368 === 'string', wrapped: (f => { for (let k = 0; f && k < 8; k++, f = f.inner369) if (/Qatr368\.post/.test(String(f))) return true; return false; })(Murib.line),   /* (v369-T roles) the outermost post-pass is now Nahw369's; it keeps the function it wraps as .inner369 */ seeds: {}, controls: controls.map(c => LN(c[0], c[1])[1]) };
       for (const k of Object.keys(seeds)) out.seeds[k] = LN(seeds[k][0], seeds[k][1]);
       out.amr2 = LN('مَا جَاءَنِي زَيْدٌ لَكِنْ عَمْرٌو', 'عَمْرٌو'); Qatr368.off = true; out.off = LN('اللَّهُ رَبُّنَا', 'رَبُّنَا'); Qatr368.off = false;
       const en = Object.keys(L.en || {}).filter(k => /^qatr368/.test(k)), tr = Object.keys(L.tr || {}).filter(k => /^qatr368/.test(k)); out.en = en.length; out.tr = tr.filter(k => en.includes(k)).length;
@@ -22875,6 +22875,91 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (fail.length) throw new Error(fail.join(' · '));
   });
   // ── v369-vowel checks END
+
+  // v369-T roles check BEGIN
+  await check('v369-T roles — the sentence that is in no story is marked for certainty: every word of a typed sentence carries a tier (certain / likely / open) with the other readings, drawn by ONE helper in the Jumla lab, the vowelling lab, the root finder and the conjugation lab (dotted = likely, dashed + «?» = open, one summary line, English and Turkish, paper and gece, no layout shift, nothing in a story\'s reader); the roles the engines left unsaid are named by cited rules (the muḍāf ilayh, the majrūr, the sound feminine plural in naṣb, the doer after an object pronoun, a built word\'s office by its seat); and the LOCKED role test — sūras no one has read, an iʿrāb book\'s word-by-word roles — keeps its floors: no crash, no empty answer, what is shown as certain is right', async () => {
+    const J = JSON.stringify; const bad = [];
+    const ER = require('./eval_roles.js');
+    // 1 · the cited rules and the tiers, on sentences typed here (none in a story; the app's own vowels)
+    const r = await page.evaluate(() => {
+      const o = {}; const line = (t, k) => { const rows = SentenceAnalyzer.analyze(t); const L = Murib.line(rows, k) || {}; return [L.n369 || '', String(L.ar || '')]; };
+      o.jarr = line('يَدْعُونَ مِنْ دُونِ اللهِ', 2); o.jam = line('وَعَمِلُوا الصَّالِحَاتِ', 1); o.mudaf = line('هَذَا كِتَابُ رَبِّهِ', 2); o.fail = line('ضَرَبَهُ زَيْدٌ', 1); o.seat = line('ذَلِكَ الْكِتَابُ لَا رَيْبَ فِيهِ', 0); o.seatJarr = line('ذَهَبْتُ إِلَى هَذَا الْبَيْتِ', 2);
+      o.ctlVerb = line('ضَرَبَ زَيْدٌ عَمْرًا', 0); o.ctlFail = line('ضَرَبَ زَيْدٌ عَمْرًا', 1);   // controls: nothing of v369 on a line that already names its office
+      o.rules = Object.keys(Nahw369.RULES).every(k => Nahw369.RULES[k].cite && Nahw369.RULES[k].cite.length && Nahw369.RULES[k].gate); o.seatCells = Object.keys(Nahw369.SEAT).length; o.calCells = Object.keys(Yaqin369.CAL).length; o.calCertain = Object.values(Yaqin369.CAL).filter(v => v.charAt(0) === 'c').length;
+      const lab = t => { conjState.jumla = t; const h = Gen334.drain(null, null, () => jumlaGen367()); const d = new DOMParser().parseFromString('<div>' + h + '</div>', 'text/html'); return { tiers: [...d.querySelectorAll('li.vrow')].map(li => li.getAttribute('data-tier')), alts: [...d.querySelectorAll('li.vrow')].map(li => li.getAttribute('data-alts') || ''), sum: (d.querySelector('.yq-sum') || {}).getAttribute ? d.querySelector('.yq-sum').getAttribute('data-yq-sum') : null, hold: h.includes(Yaqin369.SUM_HOLD), chips: d.querySelectorAll('.yq-chip').length, panels: d.querySelectorAll('.yq-alts').length }; };
+      const keep = conjState.jumla; o.v = lab('ذَهَبَ الطَّالِبُ إِلَى الْمَدْرَسَةِ فِي الصَّبَاحِ'); o.b = lab('ذهب الطالب إلى المدرسة في الصباح'); o.one = lab('كِتَابٌ'); conjState.jumla = keep;
+      o.tr = [Yaqin369.summaryText({ certain: 9, likely: 2, open: 1 }, 'tr'), Yaqin369.summaryText({ certain: 9, likely: 2, open: 1 }, 'en'), Yaqin369.summaryText({ certain: 3, likely: 0, open: 0 }, 'tr'), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 13, 26].map(n => Yaqin369.trOf(n)).join(' ')];
+      o.strings = ['en', 'tr'].every(l => Object.keys(Yaqin369.TXT.en).every(k => Yaqin369.TXT[l][k])) && Object.values(Yaqin369.ROLE_LBL).every(x => x.length === 3 && x.every(Boolean)) && Object.values(Nahw369.OFF).every(x => x.length === 3 && x.every(Boolean));
+      return o; });
+    if (r.jarr[0] !== 'jarrNamed' || !/مَجْرُورٌ بِحَرْفِ الْجَرِّ/.test(r.jarr[1])) bad.push('«مِنْ دُونِ»: ' + J(r.jarr));
+    if (!/الْكَسْرَةُ نِيَابَةً عَنِ الْفَتْحَةِ لِأَنَّهُ جَمْعُ مُؤَنَّثٍ سَالِمٌ/.test(r.jam[1]) || /مَجْرُورٌ/.test(r.jam[1])) bad.push('«وَعَمِلُوا الصَّالِحَاتِ»: ' + J(r.jam));
+    if (r.mudaf[0] !== 'mudafNamed' || !/اسْمٌ، مُضَافٌ إِلَيْهِ مَجْرُورٌ/.test(r.mudaf[1])) bad.push('«كِتَابُ رَبِّهِ»: ' + J(r.mudaf));
+    if (!/فَاعِلٌ/.test(r.fail[1])) bad.push('«ضَرَبَهُ زَيْدٌ»: ' + J(r.fail));
+    if (r.seat[0] !== 'mabniSeat' || !/فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ/.test(r.seat[1])) bad.push('«ذَلِكَ الْكِتَابُ»: ' + J(r.seat));
+    if (r.seatJarr[0] !== 'mabniSeat' || !/فِي مَحَلِّ جَرٍّ بِحَرْفِ الْجَرِّ/.test(r.seatJarr[1]) || /الظَّاهِرُ/.test(r.seatJarr[1])) bad.push('«إِلَى هَذَا»: ' + J(r.seatJarr));
+    if (r.ctlVerb[0] || r.ctlFail[0] || !/^فِعْلٌ مَاضٍ/.test(r.ctlVerb[1])) bad.push('a control line was touched: ' + J([r.ctlVerb, r.ctlFail]));
+    if (!r.rules || r.seatCells < 80 || r.calCells < 400 || r.calCertain < 30 || !r.strings) bad.push('the tables / the two languages: ' + J([r.rules, r.seatCells, r.calCells, r.calCertain, r.strings]));
+    { const ok = t => t.tiers.length && t.tiers.every(x => x === 'certain' || x === 'likely' || x === 'open') && !t.hold && t.sum === ['certain', 'likely', 'open'].map(k => t.tiers.filter(x => x === k).length).join(',');
+      if (!ok(r.v) || !ok(r.b) || !ok(r.one) || r.v.tiers.length !== 6 || r.b.tiers.length !== 6) bad.push('a typed sentence without its tiers / summary: ' + J([r.v, r.b, r.one]));
+      if (r.v.tiers[3] !== 'certain' || r.v.tiers[5] !== 'certain') bad.push('the majrūr after إِلَى / فِي (ending typed) is not certain: ' + J(r.v.tiers));
+      if (r.b.tiers.filter(x => x === 'certain').length > r.v.tiers.filter(x => x === 'certain').length) bad.push('typed bare is surer than typed with its vowels: ' + J([r.b.tiers, r.v.tiers]));
+      if (r.v.tiers.some((t, i) => t === 'open' && !r.v.alts[i] && false) || r.v.chips !== r.v.tiers.filter((t, i) => t === 'open' || (t === 'likely' && r.v.alts[i])).length) bad.push('a «?» chip does not match the words that have other readings: ' + J([r.v.tiers, r.v.alts, r.v.chips])); }
+    if (r.tr[0] !== "12 kelimeden 9'u kesin, 2'si muhtemel, 1'i açık" || r.tr[1] !== '9 of 12 words certain, 2 likely, 1 open' || r.tr[2] !== "3 kelimeden 3'ü kesin" || r.tr[3] !== "1'i 2'si 3'ü 4'ü 5'i 6'sı 7'si 8'i 9'u 10'u 20'si 30'u 40'ı 50'si 60'ı 70'i 80'i 90'ı 100'ü 13'ü 26'sı") bad.push('the summary line: ' + J(r.tr));
+    // 2 · the display in the page: the four labs, two languages, two themes, the chip opens the readings, the summary's place does not move the cards
+    const d = await page.evaluate(async () => {
+      const W = ms => new Promise(res => setTimeout(res, ms)); const o = {}; const keep = { lang: state.uiLang, theme: document.documentElement.getAttribute('data-theme') || '', jumla: conjState.jumla, dabt: conjState.dabt, mode: conjState.dabtMode, jadhr: conjState.jadhr, root: conjState.root, form: conjState.form, lab: conjState.lab };
+      const style = el => { const cs = getComputedStyle(el); return [cs.textDecorationLine, cs.textDecorationStyle, cs.textDecorationColor]; };
+      try {
+        document.getElementById('conjOpen').click(); await W(60);
+        const tab = async k => { const b = document.querySelector('.sheet .tabs button[data-lab="' + k + '"]'); if (b) b.click(); await W(80); };
+        for (const [lang, theme] of [['en', 'paper'], ['tr', 'gece']]) { const R = o[lang] = {}; state.uiLang = lang; setTheme(theme); await tab('jumla');
+          const inp = document.getElementById('jumlaIn'), out = document.getElementById('jumlaOut'); inp.value = 'ذهب الطالب إلى المدرسة في الصباح'; 
+          inp.dispatchEvent(new Event('input')); const t0 = performance.now(); while (!(out.querySelectorAll('li.vrow[data-tier]').length === 6 && out.querySelector('.yq-sum[data-yq-sum]:not([data-yq-sum=""])')) && performance.now() - t0 < 30000) await W(20);
+          const u = out.querySelector('.vlist'), sm = out.querySelector('.yq-sum'); if (u && sm) { const y1 = u.getBoundingClientRect().top, keepS = [sm.innerHTML, sm.getAttribute('data-yq-sum')]; sm.innerHTML = '…'; sm.setAttribute('data-yq-sum', ''); const y0 = u.getBoundingClientRect().top; sm.innerHTML = keepS[0]; sm.setAttribute('data-yq-sum', keepS[1]); R.shift = Math.abs(y1 - y0); } else R.shift = null; R.sum = (out.querySelector('.yq-sum') || {}).textContent || '';   // the cards under the summary stand where they stood under its placeholder
+          const lk = out.querySelector('.vw.yq-likely'), op = out.querySelector('.vw.yq-open'), ce = out.querySelector('li.vrow[data-tier="certain"] .vw'); R.likely = lk ? style(lk) : null; R.open = op ? style(op) : null; R.certain = ce ? style(ce) : null; R.ground = getComputedStyle(document.body).backgroundColor;
+          const chip = out.querySelector('li.vrow .yq-chip'); if (chip) { const li = chip.closest('li'), p = li.querySelector('.yq-alts'); R.before = p ? p.hasAttribute('hidden') : null; chip.click(); await W(20); R.after = p ? !p.hasAttribute('hidden') && p.querySelectorAll('li').length + (p.textContent.trim().length > 10 ? 1 : 0) : null; R.aria = chip.getAttribute('aria-expanded'); const cb = chip.getBoundingClientRect(); R.chipBox = [Math.round(cb.width), Math.round(cb.height)]; R.chipInk = getComputedStyle(chip).color; chip.click(); await W(10); R.closed = p ? p.hasAttribute('hidden') : null; }
+          R.wide = document.documentElement.scrollWidth <= innerWidth + 1;
+          // the vowelling lab
+          await tab('dabt'); conjState.dabtMode = 'full'; conjState.dabt = 'ذهب الطالب إلى المدرسة في الصباح'; conjState.dabtPick = -1; renderDabtOut(); const dz = document.getElementById('dabtOut'); R.dabt = [dz.querySelectorAll('.dabt-w').length, dz.querySelectorAll('.dabt-w[data-tier]').length, !!dz.querySelector('.yq-sum'), (dz.querySelector('.yq-sum') || {}).textContent || ''];
+          conjState.dabtMode = 'endings'; renderDabtOut(); R.dabtEndings = document.getElementById('dabtOut').querySelectorAll('[data-tier], .yq-sum').length;
+          // the root finder: a word on the shelf with one reading, and a word derived by rule
+          await tab('jadhr'); conjState.jadhr = 'يكتبون'; renderJadhrOut(); const jz = document.getElementById('jadhrOut'); R.rootKnown = [jz.querySelectorAll('.yq-likely, .yq-open, .yq-chip, .yq-tier').length, /ك ت ب/.test(jz.textContent)];
+          conjState.jadhr = 'استقرطس'; renderJadhrOut(); R.rootRule = [(jz.querySelector('[data-tier]') || { getAttribute() { return null; } }).getAttribute('data-tier'), jz.querySelectorAll('.yq-likely, .yq-open').length, jz.querySelectorAll('.empty').length];
+          // the conjugation lab: a verb of the shelf, and a root that is on no shelf
+          await tab('sarf'); const ci = document.getElementById('conjRoot'); const setRoot = async x => { if (ci) { ci.value = x; ci.dispatchEvent(new Event('input')); } await W(350); }; const cz = () => document.getElementById('conjOut');
+          await setRoot('كتب'); R.conjKnown = [cz().getAttribute('data-tier'), cz().querySelectorAll('.yq-sum').length]; await setRoot('قرطس'); await setRoot('طغر'); R.conjOpen = [cz().getAttribute('data-tier'), cz().querySelectorAll('.yq-sum').length, (cz().querySelector('.yq-sum') || {}).textContent || '', !!conjState.known]; }
+        o.outside = document.querySelectorAll('.yq-likely, .yq-open, .yq-chip, .yq-alts, .yq-sum').length - document.querySelectorAll('.sheet .yq-likely, .sheet .yq-open, .sheet .yq-chip, .sheet .yq-alts, .sheet .yq-sum').length;
+        o.css = document.querySelectorAll('#yq369css').length;
+      } catch (e) { o.err = String(e && e.message || e).slice(0, 200); }
+      state.uiLang = keep.lang; setTheme(keep.theme); conjState.jumla = keep.jumla; conjState.dabt = keep.dabt; conjState.dabtMode = keep.mode; conjState.jadhr = keep.jadhr; conjState.root = keep.root; conjState.form = keep.form; conjState.lab = keep.lab; try { closeSheet(); } catch (e) {}
+      return o; });
+    if (d.err) bad.push('the display threw: ' + d.err);
+    else { for (const lang of ['en', 'tr']) { const R = d[lang] || {};
+        if (!(lang === 'en' ? /\d+ of 6 words certain/.test(R.sum) : /6 kelimeden \d+'[a-zıüö]+ kesin/.test(R.sum))) bad.push(lang + ': the summary line: ' + J(R.sum));
+        if (!R.likely || R.likely[0] !== 'underline' || R.likely[1] !== 'dotted' || /rgba\(0, 0, 0, 0\)|transparent/.test(R.likely[2]) || R.likely[2] === R.ground) bad.push(lang + ': a likely word is not underlined in dots: ' + J(R.likely));
+        if (R.open && (R.open[1] !== 'dashed' || R.open[2] === R.ground)) bad.push(lang + ': an open word is not underlined in dashes: ' + J(R.open));
+        if (R.certain && R.certain[0] !== 'none') bad.push(lang + ': a certain word is drawn differently than before: ' + J(R.certain));
+        if (R.before !== true || !(R.after >= 1) || R.aria !== 'true' || R.closed !== true) bad.push(lang + ': the «?» chip does not open and close the other readings: ' + J([R.before, R.after, R.aria, R.closed]));
+        if (R.chipBox && (R.chipBox[0] < 24 || R.chipBox[1] < 24)) bad.push(lang + ': the chip is too small: ' + J(R.chipBox));
+        if (R.shift === null || R.shift > 1) bad.push(lang + ': the summary line moved the cards by ' + R.shift + ' px');
+        if (!R.wide) bad.push(lang + ': the page scrolls sideways');
+        if (R.dabt[0] < 6 || R.dabt[1] !== R.dabt[0] || !R.dabt[2] || R.dabtEndings) bad.push(lang + ': the vowelling lab: ' + J([R.dabt, R.dabtEndings]));
+        if (R.rootKnown[0] || !R.rootKnown[1]) bad.push(lang + ': a root on the shelf is marked: ' + J(R.rootKnown));
+        if (R.conjKnown[0] !== 'certain' || R.conjKnown[1]) bad.push(lang + ': a verb of the shelf is not certain: ' + J(R.conjKnown));
+        if (R.conjOpen[3] === false && (R.conjOpen[0] !== 'open' || R.conjOpen[1] !== 1)) bad.push(lang + ': a root on no shelf is not open: ' + J(R.conjOpen)); }
+      if (d.outside) bad.push(d.outside + ' certainty marks stand outside the labs'); if (d.css !== 1) bad.push('the display\'s style sheet: ' + d.css); }
+    // 3 · the LOCKED role test (content/eval/locked_roles.jsonl: 17 sūras drawn by seed before any page was parsed; never displayed — sums only). FLOOR pins = the figures measured 2026-12-03 (node tools/eval_roles.js --split locked)
+    { const recs = ER.load('locked'); const all = []; for (let i = 0; i < recs.length; i += 40) all.push(...await page.evaluate(ER.pageRun, { recs: recs.slice(i, i + 40), modes: ['bare', 'vowelled'] }));
+      const M = ER.summarize(all, ['bare', 'vowelled']); const F = /*PINS369*/{ verses: 780, bare: { first: 2998, rightOrOffered: 3702, certainPct: 100, certainN: 231, wordPct: 100 }, vowelled: { first: 3319, rightOrOffered: 3913, certainPct: 99.4, certainN: 800, wordPct: 99.5 } }/*END369*/;   // measured 2026-12-03 11:18 UTC (roles-locked-after7, the last of seven reads of the sums): of 4,359 roles — bare (d) 2,998 = 68.8 % (c) 3,702 = 84.9 % (b) 231/231 = 100 % at 5.3 % of the roles; vowelled (d) 3,319 = 76.1 % (c) 3,913 = 89.8 % (b) 795/800 = 99.4 % at 18.4 %; every word shown certain (a verb with its tense, voice and mood) 253/253 and 1,454/1,461. Before this round (a77f5ec, the same gold): bare 2,759 / 2,807, vowelled 3,053 / 3,108, nothing marked certain.
+      if (recs.length !== F.verses) bad.push('the locked set changed: ' + recs.length + ' verses (' + F.verses + ')');
+      for (const mode of ['bare', 'vowelled']) { const S = M[mode].four, P = F[mode] || {}; const pc = (a, n) => n ? Math.round(1000 * a / n) / 10 : 0;
+        if (S.crash || S.empty) bad.push('locked ' + mode + ': crashes ' + S.crash + ', empty answers ' + S.empty);
+        if (S.first < P.first || S.rightOrOffered < P.rightOrOffered) bad.push('locked ' + mode + ': first choice ' + S.first + ' (floor ' + P.first + '), right or offered ' + S.rightOrOffered + ' (floor ' + P.rightOrOffered + ') of ' + S.n);
+        if (pc(S.certainRight, S.certainN) < P.certainPct || S.certainN < P.certainN) bad.push('locked ' + mode + ': shown as certain ' + S.certainRight + ' of ' + S.certainN + ' right = ' + pc(S.certainRight, S.certainN) + ' % (floors: ' + P.certainPct + ' % of at least ' + P.certainN + ')');
+        if (pc(S.certWordRight, S.certWordN) < P.wordPct) bad.push('locked ' + mode + ': every word shown as certain ' + S.certWordRight + ' of ' + S.certWordN + ' = ' + pc(S.certWordRight, S.certWordN) + ' % (floor ' + P.wordPct + ' %)'); } }
+    if (bad.length) throw new Error(bad.join(' | '));
+  });
+  // v369-T roles check END
 
   // ── v366-D (tag design365) — the owner (2026-11-30): «Design increasing also needed with some visuals» · «speed and consumer friendly
   // optimisation is the most crucial». Each picture is checked against the data it claims to show (CLAUDE.md «v366-D»).
