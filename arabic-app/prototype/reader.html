@@ -3498,7 +3498,7 @@ table.irab-sheet td.w small { display: block; overflow-wrap: anywhere; }
 #story.rows368[data-lvf="1"] .sh368h, #story.rows368[data-lvf="2"] .sh368h, #story.rows368[data-lvf="3"] .sh368h, #story.rows368[data-lvf="4"] .sh368h { display: none; }
 /* «see all»: the list's head */
 .lb368r { margin-top: 0; } .lbh368 { flex: 1; min-width: 0; margin: 0; display: block; font: 700 var(--t-md)/1.3 var(--ui-font); color: var(--ink); }
-.lbh368 small { display: block; font: 400 var(--t-xs)/1.4 var(--ui-font); color: var(--ink-soft); } #setView368 button { flex: 1; } .lb368 svg { transform: none; }
+.lbh368 small { display: block; font: 400 var(--t-xs)/1.4 var(--ui-font); color: var(--ink-soft); } .lb368 svg { transform: none; }
 .tx368 { display: none; }
 :root { --filt368: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 7h10M18 7h2M4 17h2M10 17h10'/%3E%3Ccircle cx='16' cy='7' r='2'/%3E%3Ccircle cx='8' cy='17' r='2'/%3E%3C/svg%3E"); }
 @media (max-width: 860px) {
@@ -3540,6 +3540,13 @@ table.irab-sheet td.w small { display: block; overflow-wrap: anywhere; }
   #story.rows368 .sh368:not(.co368s), #story.rows368 .sh368h { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .row368 { scroll-behavior: auto; } #story.rows368 .today-card .tx368 svg { transition: none; } }
+/* v368-D, the other improvements (each shown by a before / after screenshot, CLAUDE.md «v368-D») */
+/* the continue hero: the cover's medallion fades out before the foot, so the translated title, the count and the bar stand on a clean ground */
+.cc340 .cc-art { -webkit-mask-image: linear-gradient(to bottom, #000 38%, transparent 84%); mask-image: linear-gradient(to bottom, #000 38%, transparent 84%); }
+/* Settings: a group's name is a section label (the door's own heading style), the groups one step apart — the names read as body text before */
+.sheet .set-group > .ls-lbl { display: block; margin: 0 0 var(--s2); font: 600 var(--t-xs)/1.4 var(--ui-font); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--ink-soft); }
+.sheet .set-group + .set-group { margin-top: var(--s5); }
+.sheet .set-group > .seg { display: flex; } .sheet .set-group > .seg > button { flex: 1; }
 /* v368-D end */
 
 </style>
