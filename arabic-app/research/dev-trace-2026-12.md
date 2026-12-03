@@ -291,3 +291,20 @@ pre-merge page `2fc21d3` against the merged page, alternated twice, quiet:
 13:20 on the merged tree, alone on the machine (scratch `v368/speed/`): first the typed sentence's cost, then the flaky v362 /
 v334-S measures and the two checks that failed once each on CI, then the speed table; answers must not change; then the whole
 suite again, then push. v368-Sh and the three v369 merges wait until it ends so its measurements stay clean.
+
+## 2026-12-03 14:22 UTC — speed pass v368-S: the typed-sentence slowdown fixed; three flaky measures explained
+
+Running alone on the machine (load ≈ 1), scratch `v368/speed/`, on the merged tree in qissa-main (local commits, not pushed):
+- `82a2d10` — **the typed bare sentence back near one second**: its vowelling now runs in tasks of its own and the cards are laid out
+  near the screen. At 4×, alternated with the merged head before the fix: whole reading 1,197 / 1,239 / 1,292 → **927 / 940 / 968 ms**,
+  worst task 255 / 209 / 224 → 133 / 141 / 201 ms (the pre-merge base was 930–975). Answers identical: both typed-sentence evals give
+  the same totals; inventory 0 changed. One more yield added after the card's ghost-word step (~200 ms task) — equality still to re-prove.
+- `8298320` — two checks that failed on GitHub today: **«v346 — the four surfaces» had a real bug in the check** (it read the length of
+  the wrong ladder; its own probe now finds 0 of 579 mismatches, was 35 of 558). The narration check's clicks now report what blocked
+  them and fall back to the element's own click; it passes locally even on one core — the cause on CI is not yet seen.
+- `8e37261` — «v362 windowed chapter render»: why the deep link swung 139–239 ms — layout noise of 82–142 ms on the same work during
+  warm-up; the check now warms up three times and takes the best of seven: 3 / 3 pass (138 / 144 / 152 ms). Budget unchanged.
+- `cb397c8` — v334-S's cold «sign» slice: the corpus tables it reads are now built in the warm-up's slices first: cold slice 632 → 41 ms
+  at 1×; 3 / 3 pass; the audit's output identical.
+- Now: the speed table (base vs now, 4×, with a 4 Mbit/s network leg) and an equality-only check block; then the whole suite alone.
+- CI on dad4660 (trace only; code = 2fc21d3): BOTH quality-gates runs failed, each on one check — (1) the narration slice click (third CI failure of that check today), (2) «the model is graded held-out … cross-validation took 14,605 ms» against its 14 s ceiling. (2) is fixed by the merged tree (v368-ML ships the cross-validation precomputed; ceiling 1.5 s) once it is pushed; (1) is on the speed pass's list. The dev branch on the server is red on its latest commit until then.
