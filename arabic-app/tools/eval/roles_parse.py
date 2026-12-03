@@ -183,6 +183,7 @@ def analyse(head, toks):
             for x in ([m2.group(1)] if m2 else []) + alts:
                 for r in alt_roles(x):
                     if r != out['role'] and r not in a: a.append(r)
+            if re.search(r'مجرور لفظا', b) and out['role'] != 'majrur' and 'majrur' not in a: a.append('majrur')      # «مجرور لفظا مرفوع محلا مبتدأ» (مِنْ الزائدة): the book itself calls the word majrūr in its letters
             if a: out['alt'] = a
             cs = 'jarr' if re.search(r'مجرور|في محل جر', b) else 'nasb' if re.search(r'منصوب|في محل نصب', b) else 'raf' if re.search(r'مرفوع|في محل رفع', b) else 'jazm' if re.search(r'في محل جزم', b) else CASE_OF.get(out['role'])
             if cs: out['case'] = cs
