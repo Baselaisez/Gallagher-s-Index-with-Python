@@ -225,3 +225,45 @@ run alone on a quiet machine (when the v369 agents and Shudhūr are idle), then 
 GitHub run (a quiet machine) be the gate. Asked the owner.
 
 **v369-T2 roles** stopped by the model limit at ≈10:00 and restarted on the other model from its PROGRESS file.
+
+## 2026-12-03 12:17 UTC — container restarted ≈12:15; three v369 agents had finished before it; Shudhūr stopped by the limit; the owner chose to wait for a quiet run
+
+**The owner, ≈10:15**, on the held push: «Wait for a quiet local run.» So: one whole-suite run on the merged tree with nothing else on
+the machine, then push. The container restarted at ≈12:15 (all processes gone; worktrees and scratch kept), which left the machine
+quiet: **whole suite run 3 on `2fc6be7` started at 12:16 alone** (scratch `v368/final/full3.log`). Nothing else runs until it ends.
+
+**Finished (local branches, not merged):**
+- **v369-P pictures** (`tmp/design369` `231d68b` `5b1f23f` `c00011c`, 10:59): 119 pictures drawn as SVG, one per story (117) +
+  2 course pictures, each of its own story (lion and hare at the well, crow and fox, the elephant before the Kaʿba under the birds,
+  the ark, the whale …); 156,375 B in all, largest 3,026 B; one gzip stream 35,843 B; hosted app.js +31,297 B gzip. Speed under load
+  3–4 (not a measurement by the house rule; quiet repeat owed): door usable 1,189.5 → 1,269.5 ms (**worse**), style 287.5 → 410 ms
+  (**worse**), script 1,827.5 → 1,577.5, layout 268.5 → 232; the pictures are turned into bitmaps when idle (Bmp369) to keep
+  scrolling smooth. Thirteen stories are on a «for the hoca / owner» list (pictures for the Companions' deaths, Bilāl's torment,
+  Ḥirāʾ's light, the Kaʿba drawn twice, the Dome of the Rock, Sulaymān's letter …). Pilot and level-1 sheets shown to the owner.
+- **v369-T1 vowel** (`tmp/typed369-ml` `b6ebda6` `fc7ecab` `1ad845e` `99e8320`, 12:10). LOCKED vowelling, typed bare, the shipped
+  build: whole word 65.02 % → **77.37 %** (the comparator was refined during the work; the first baseline line read 64.38 %);
+  ending 76.87 → 82.63 %; the right reading among those offered 88.31 %; **certain: 10,207 / 10,262 = 99.46 % right, at 22.19 % of
+  the words**; likely 91.1 %; open 49.0 %; crashes 0, empty 0. By genre (whole word): uṣūl 89.3, grammar 88.1, fiqh 83.3, ḥadīth
+  82.1, Qurʾān 81.6, adab 76.1, modern standard **65.3**, verse **38.6**; none fell. **Below target:** «certain» in verse 86.9 %
+  (107 words) and grammar prose 98.7 % — no verse or grammar prose was left on the training side to calibrate on.
+  The story shelf: unvowelled words fully right 79.38 → 84.96 %, endings 92.63 % (−4 words, 1 newly wrong), level 1–2 85.47 →
+  88.83 %. DEV examples 60.76 → 68.58 %. Training: Tashkeela (GPL-2.0, 85 train books), a 988-key table + endings model, rule-guarded
+  («the engine stays the judge where it knows»). Shipped: core slice unchanged, app.js +11 KB gzip, **+1.61 MB gzip in the last body
+  slice** (loaded late). Typed sentence: cold first 12-word sentence ≈ equal (6.85–7.38 s → 6.74–7.21 s at 4×, load 1.3–2.3), 200
+  warm sentences +5.2 % (≈ 3 ms each).
+- **v369-T2 roles** (`tmp/typed369-n` `22ab307` `326ebd9` `6cb8b9f` `c32318a`, 11:35). LOCKED roles, first choice: bare 60.5 → **68.8 %**,
+  vowelled 66.8 → **76.1 %**; right-or-offered: bare 61.2 → **84.9 %**, vowelled 67.5 → **89.8 %**; **certain: bare 231 / 231 = 100 %
+  at 5.3 % of roles, vowelled 795 / 800 = 99.4 % at 18.4 %** (wrong shown as certain: 704 → 0 bare, 492 → 5 vowelled — the rest
+  are now shown as «likely» or «open» with alternatives). The story shelf: roles agree 39,154 → 40,182, contradict 7,859 → 7,339;
+  Qawāʿid false alarms 48 (=), seeds 38 / 38. Typed time under load 2.8: bare whole reading 1,150 → 1,186 ms (sign not settled).
+  The one certainty display (dotted / dashed underline, «?» chip, a summary line in tr / en) in every typed-input tool.
+
+**Said plainly — the locked tests were read more than once.** T1 read the locked aggregates four times and once chose between two
+guard variants partly on a locked subset (a variant that cost 0.77 points there was dropped); T2 read its locked sums seven times
+while settling four guards the story corpus' checks demanded (the locked figures fell by those guards: bare 69.3 → 68.8, they were
+not tuned upward). No locked sentence was displayed. Still, both locked figures above are now slightly optimistic. **For v370 a
+fresh locked set is needed** (other whole books / sūras), read once, at the end.
+
+**Stopped:** v368-Sh — by the model limit at ≈10:05 (its last turn: «You've hit your … limit»). Chapters 20–49 committed
+(`ec05d41`); chapter 50 merged into the working tree, **not committed** (15 files). To be restarted on the other model after
+run 3, from `alf365/PROGRESS.md`.
