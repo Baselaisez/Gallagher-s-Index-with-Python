@@ -358,3 +358,40 @@ Qaṭr's unprobed rules, the voice decision, the hoca's reviews.
   recalibration, evals, the locked runners once, speed vs `7c66c17`. Not pushed.
 - **v368-Sh** (scratch `alf365/`, restarted 15:3x on the other model): chapter 50 committed `3ca9ae3` (7 s / 132 t, 81 engine corrections),
   chapter 51 `5847375` (7 s / 113 t, 84 corrections), chapter 52 merged (9 s / 141 t, 105 corrections), in triage.
+
+
+## 2026-12-03 18:22 UTC — v368 builds green; v369 merged, refit and checked, final locked reads running; Shudhūr at chapter 61
+
+**Landed / built since 16:22**
+- **Android** run 47150822596 (dev ref, head `7c66c17`) and **Pages** run 47150828118 (ref main): both **succeeded** (16:27). Not opened
+  on a device from here.
+
+**v369 merge** (scratch `v369/merge/`, local, not pushed; tree frozen at `efa77b2`):
+- `1cebba3` refit chain on the merged tree: iʿrāb 65.68 / 80.73, bāb 62.8 / 79.8, figure top-3 22.3, closed 295 — all unchanged. The
+  copied refit script also retrained the v368 arbiter (not in the chain) — **reverted**; figure_feats.json still differs in one row
+  (wasiyyat-abi-hanifa-samti 9:s58) from the merged engines — kept as the chain's output.
+- Roles certainty table re-fitted on TRAIN rows only (needed because T1's tier letters now reach bare sentences; before it, bare
+  "certain" showed 0 of 0). DEV after: bare first 67.5 % (branch 64.6), right-or-offered 84.7 (81.9), **certain 587 / 592 = 99.2 % at
+  13.4 % coverage — 5 wrong** (branch 218 / 218 = 100 % at 4.9 %); vowelled certain 869 / 875 = 99.3 % at 19.8 %. Stricter bars do not
+  remove the misses (0.997 → 685 / 2 wrong). The locked pins (bare certain 100 %) were **not** loosened; if the final read is below, it is
+  reported, not fixed after reading.
+- **Locked aggregate seen once before the final read** (the T2 smoke check runs the locked runner): bare first 3,062 (floor 2,998),
+  right-or-offered 3,590 (floor 3,702) of 4,359, certain 0 of 0 — before the re-calibration. Written here plainly.
+- `1ce8815` list view: «first run asks the level once» **passes** alone and in the door subset (base and merged, 2 + 2); the earlier
+  failure did not reproduce; a 450 ms tour timer racing the reload is suspected, not proved. A new failure found and fixed: the
+  certainty «?» chip's hit area was 42 px (now 44).
+- Subsets: door list 69 / 4, door rows 70 / 3 (the known subset-only artefacts), engine subset 108 / 0.
+- Shelf: roles agree 40,182 · contra 7,339 (= T2 branch); vowelling learner 84.96 %, endings 92.63 % (= T1 branch); no engine worse.
+- **Slower, not fixed** (under load 2.2–2.9, so indicative): typed sentence whole 959–1,163 → 1,162–1,418 ms (Nahw369 post-pass +25–65 ms
+  in Murib.line; Tashkil369 7–11 ms); door usable 1,050 → 1,255 ms median, style 290 → 442 ms, heap after boot 184 → 195 MB (the 119
+  story pictures styled once, T1's model strings).
+- `efa77b2` inventory: 0 iʿrāb / 0 translation hashes changed. Now: the four runners, once each (final_reads.sh).
+- Pre-existing, not from this merge: validate reports 19 errors in the shudhur-al-dhahab package («segment lex 'pron-*' not in
+  glossary.json») — for the Shudhūr landing.
+
+**v368-Sh** (scratch `alf365/`, branch tmp/shudhur368): chapters 52 `29788d6` (9 s / 141 t), 53 `6d74e78`, 54 `a51a9d6`, 55 `c86e122`,
+56 `ff8f3ce`, 57 `199a457`, 58 `bb39352`, 59 `3b1528c`, 60 `b96b0af` (3 s / 36 t, 27 corrections) committed, each with subset 31 PASS;
+chapter 61 merged (6 s / 101 t, 72 corrections), in triage.
+
+**Next:** the v369 merge report → whole suite alone (Shudhūr paused at a chapter boundary) → push → CI → builds. **Waiting on people:**
+the 13 pictures for the hoca / owner, the voice sample, the hoca's reviews, rights notes (SadeedDiac; Shamela 86 edition).
