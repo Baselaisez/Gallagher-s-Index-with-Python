@@ -1,0 +1,491 @@
+{
+ "seed": 369,
+ "source": "huggingface.co/datasets/community-datasets/tashkeela (GPL-2.0)",
+ "books": {
+  "أحكام القرآن لابن العربي": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 4543133
+  },
+  "أحكام القرآن للجصاص": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 91848
+  },
+  "أخلاق حملة القرأن": {
+   "genre": "adab",
+   "split": "train",
+   "chars": 80485
+  },
+  "أدب الدنيا والدين": {
+   "genre": "adab",
+   "split": "train",
+   "chars": 792437
+  },
+  "أسنى المطالب": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 15874911
+  },
+  "أنوار البروق في أنواع الفروق": {
+   "genre": "usul",
+   "split": "train",
+   "chars": 7060984
+  },
+  "إتحاف المهرة لابن حجر": {
+   "genre": "hadith",
+   "split": "dev",
+   "chars": 5599573
+  },
+  "إعلام الموقعين عن رب العالمين": {
+   "genre": "usul",
+   "split": "train",
+   "chars": 42360
+  },
+  "الآحاد والمثاني": {
+   "genre": "hadith",
+   "split": "train",
+   "chars": 1871718
+  },
+  "الآداب الشرعية": {
+   "genre": "adab",
+   "split": "train",
+   "chars": 2975579
+  },
+  "الأحكام السلطانية": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 758273
+  },
+  "الأشباه والنظائر": {
+   "genre": "usul",
+   "split": "train",
+   "chars": 1375490
+  },
+  "الإنصاف.": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 10487784
+  },
+  "الاعتصام.": {
+   "genre": "adab",
+   "split": "dev",
+   "chars": 1433342
+  },
+  "البحر الرائق شرح كنز الدقائق": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 19617202
+  },
+  "البحر المحيط": {
+   "genre": "usul",
+   "split": "train",
+   "chars": 5537302
+  },
+  "التاج والإكليل لمختصر خليل": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 6102119
+  },
+  "التقرير والتحبير": {
+   "genre": "usul",
+   "split": "train",
+   "chars": 5082753
+  },
+  "التلخيص الحبير في تخريج أحاديث الرافعي الكبير": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 3139611
+  },
+  "الجوهرة النيرة": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 3359585
+  },
+  "الروض الأنف": {
+   "genre": "adab",
+   "split": "train",
+   "chars": 4365975
+  },
+  "الزواجر عن اقتراف الكبائر": {
+   "genre": "adab",
+   "split": "train",
+   "chars": 2491285
+  },
+  "السنن الكبرى للبيهقي وفي ذيله الجوهر النقي": {
+   "genre": "hadith",
+   "split": "train",
+   "chars": 17419457
+  },
+  "السياسة الشرعية": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 30229
+  },
+  "الطرق الحكمية": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 197817
+  },
+  "العناية شرح الهداية": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 10548028
+  },
+  "الفتاوى الفقهية الكبرى": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 7237793
+  },
+  "الفتاوى الهندية": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 14883549
+  },
+  "الفروع لابن مفلح": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 7208727
+  },
+  "الفواكه الدواني على رسالة ابن أبي زيد القيرواني": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 4986866
+  },
+  "القواعد لابن رجب": {
+   "genre": "usul",
+   "split": "dev",
+   "chars": 1519860
+  },
+  "المبسوط": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 21884827
+  },
+  "المحلى": {
+   "genre": "fiqh",
+   "split": "dev",
+   "chars": 6282357
+  },
+  "المدخل للعبدري": {
+   "genre": "adab",
+   "split": "train",
+   "chars": 3210871
+  },
+  "المدونة.": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 7724396
+  },
+  "المنتقى شرح الموطأ": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 9815703
+  },
+  "الورقات في أصول الفقه": {
+   "genre": "usul",
+   "split": "train",
+   "chars": 14528
+  },
+  "بدائع الصنائع في ترتيب الشرائع": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 12899971
+  },
+  "بريقة محمودية في شرح طريقة محمدية وشريعة نبوية": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 4899568
+  },
+  "تاريخ الإسلام 1 و 2 المشكول": {
+   "genre": "adab",
+   "split": "dev",
+   "chars": 3972812
+  },
+  "تبصرة الحكام في أصول الأقضية ومناهج الأحكام": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 2175475
+  },
+  "تبيين الحقائق شرح كنز الدقائق": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 13939878
+  },
+  "تحفة المحتاج في شرح المنهاج": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 36188324
+  },
+  "تفسير ابن أبي حاتم": {
+   "genre": "fiqh",
+   "split": "locked",
+   "chars": 7708407
+  },
+  "تقريب الأسانيد وترتيب المسانيد": {
+   "genre": "hadith",
+   "split": "train",
+   "chars": 255908
+  },
+  "تنقيح الفتاوى الحامدية": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 3426455
+  },
+  "حاشية البجيرمي على الخطيب": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 10715901
+  },
+  "حاشية الدسوقي على الشرح الكبير": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 14403496
+  },
+  "حاشية السندي على ابن ماجه": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 1914205
+  },
+  "حاشية السيوطي والسندي على سنن النسائي": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 2339106
+  },
+  "حاشية الصاوي على الشرح الصغير": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 7397138
+  },
+  "حاشية العدوي على شرح كفاية الطالب الرباني": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 5743612
+  },
+  "حاشية العطار على شرح الجلال المحلي على جمع الجوامع": {
+   "genre": "usul",
+   "split": "train",
+   "chars": 4676498
+  },
+  "حاشيتا قليوبي وعميرة": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 10458472
+  },
+  "درر الحكام شرح غرر الأحكام": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 5686046
+  },
+  "درر الحكام في شرح مجلة الأحكام": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 9761210
+  },
+  "رد المحتار": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 21152468
+  },
+  "سيرة ابن هشام": {
+   "genre": "adab",
+   "split": "train",
+   "chars": 2297411
+  },
+  "شرح البهجة الوردية": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 14641265
+  },
+  "شرح السير الكبير": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 3332108
+  },
+  "شرح حدود ابن عرفة": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 1463637
+  },
+  "شرح مختصر خليل للخرشي": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 17170671
+  },
+  "شرح مختصر في أصول العقائد الدينية": {
+   "genre": "usul",
+   "split": "train",
+   "chars": 280329
+  },
+  "شرح منتهى الإرادات": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 5979116
+  },
+  "شرح ميارة": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 2643526
+  },
+  "صحيح مسلم": {
+   "genre": "hadith",
+   "split": "locked",
+   "chars": 4292637
+  },
+  "صحيفة السجادية": {
+   "genre": "adab",
+   "split": "train",
+   "chars": 219034
+  },
+  "طرح التثريب": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 5908302
+  },
+  "طلبة الطلبة": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 618501
+  },
+  "غذاء الألباب في شرح منظومة الآداب": {
+   "genre": "adab",
+   "split": "locked",
+   "chars": 2792276
+  },
+  "غمز عيون البصائر في شرح الأشباه والنظائر": {
+   "genre": "usul",
+   "split": "locked",
+   "chars": 3923003
+  },
+  "فتاوى الرملي": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 2080336
+  },
+  "فتاوى السبكي": {
+   "genre": "fiqh",
+   "split": "dev",
+   "chars": 3661136
+  },
+  "فتح القدير": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 17702165
+  },
+  "فضائل مجالس الذكر": {
+   "genre": "adab",
+   "split": "train",
+   "chars": 13078
+  },
+  "كتاب الأم للشافعي": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 59464
+  },
+  "كشاف القناع عن متن الإقناع": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 10015831
+  },
+  "كشف الأسرار": {
+   "genre": "usul",
+   "split": "train",
+   "chars": 140860
+  },
+  "مبعث النبى صلى الله عليه وسلم": {
+   "genre": "adab",
+   "split": "train",
+   "chars": 119285
+  },
+  "متن سلم الوصول إلى علم الأصول": {
+   "genre": "usul",
+   "split": "train",
+   "chars": 24119
+  },
+  "مجمع الأنهر في شرح ملتقى الأبحر": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 5258071
+  },
+  "مجمع الضمانات": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 1931145
+  },
+  "مستخرج أبي عوانة": {
+   "genre": "hadith",
+   "split": "train",
+   "chars": 4749418
+  },
+  "مسند أحمد": {
+   "genre": "hadith",
+   "split": "train",
+   "chars": 13391887
+  },
+  "مشكل الآثار": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 3674491
+  },
+  "مطالب أولي النهى في شرح غاية المنتهى": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 9768208
+  },
+  "معالم القربة في طلب الحسبة": {
+   "genre": "fiqh",
+   "split": "locked",
+   "chars": 455478
+  },
+  "معين الحكام فيما يتردد بين الخصمين من الأحكام": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 956573
+  },
+  "مغازي الواقدي": {
+   "genre": "adab",
+   "split": "locked",
+   "chars": 2099493
+  },
+  "مغني المحتاج إلى معرفة ألفاظ المنهاج": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 11499499
+  },
+  "منح الجليل شرح مختصر خليل": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 12938890
+  },
+  "موطأ مالك": {
+   "genre": "hadith",
+   "split": "train",
+   "chars": 1221972
+  },
+  "نخبة الفكر": {
+   "genre": "usul",
+   "split": "train",
+   "chars": 16205
+  },
+  "نصب الراية": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 40953
+  },
+  "نهاية الرتبة الظريفة في طلب الحسبة الشريفة": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 159684
+  },
+  "نهاية المحتاج إلى شرح المنهاج": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 20149070
+  },
+  "نيل الأوتار": {
+   "genre": "fiqh",
+   "split": "train",
+   "chars": 57104
+  }
+ }
+}

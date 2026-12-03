@@ -333,6 +333,20 @@ def load_ilal():
 
 
 
+def tashkil369_js():
+    """(v369-vowel) content/models/tashkil369.json (tools/ml/train_tashkil.py) as four string constants: TASHKIL369 (the small meta JSON:
+    bits, scales, the corpus named, the calibration table), TASHKIL369_T (bare word → frames, sorted, one line a word: found by bisection),
+    TASHKIL369_F / _E (6-bit weights, one character each, read with charCodeAt). tools/pubsplit.py moves all four to the LAST body slice."""
+    p = ROOT / "content/models/tashkil369.json"
+    if not p.exists():
+        return [js(n, None) for n in ("TASHKIL369", "TASHKIL369_T", "TASHKIL369_F", "TASHKIL369_E")]
+    m = json.loads(p.read_text(encoding="utf-8"))
+    meta = {k: v for k, v in m.items() if k != "table"}
+    meta["frame"] = {k: v for k, v in m["frame"].items() if k != "w"}; meta["ending"] = {k: v for k, v in m["ending"].items() if k != "w"}
+    return [js("TASHKIL369", json.dumps(meta, ensure_ascii=False, separators=(",", ":"))), js("TASHKIL369_T", m["table"]),
+            js("TASHKIL369_F", m["frame"]["w"]), js("TASHKIL369_E", m["ending"]["w"])]
+
+
 def load_qatr():
     """(v368-Q) Sharḥ Qaṭr al-Nadā's map (content/rules/toc_qatr.json, tools/ledger/qatr_toc.py) with the ledger's status of each rule
     (content/rules/coverage_qatr.json) as ONE compact JSON string: tools/pubsplit.py moves it into the LAST body slice; the reader parses
@@ -587,6 +601,9 @@ def main():
         js("JANA365", load_jana()),
         # (v368-Q) Sharḥ Qaṭr al-Nadā — the course map and the ledger's marks, one lazy string (the last body slice on the hosted copy)
         js("QATR368", load_qatr()),
+        # (v369-vowel) the trained prior under the vowelling engine — four lazy strings (the last body slice on the hosted copy): the
+        # meta JSON, the table of frames, the frame model's and the ending model's weights (one character a weight; nothing is parsed)
+        *tashkil369_js(),
 
         # (v352-U) the kinds of ʿilla (al-Iqtirāḥ) and the khilaf lab's «İki yöntem» cards
         js("USUL", load_usul()),
