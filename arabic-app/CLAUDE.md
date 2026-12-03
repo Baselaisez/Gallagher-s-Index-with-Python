@@ -19276,3 +19276,61 @@ The owner (2026-12-02): Ibn Hishām's «مغني اللبيب عن كتب الأ
 - **Left.** 248 + 185 unprobed senses (71 verses; items with no example in their own line; examples not vowelled by hand); the 127
   section headings of bābs 3–8 are a map only (no rules read from them); Mughnī's «other» lists (conditions, differences) are in the
   toc but not on the page; the definitions of Bāb 2 are cut at 300 characters.
+
+## v368-D — the phone's main screen: levels down, stories across (tag `design368`)
+
+The owner (2026-12-03): «a design update for phone that maybe — like in DuChinese — we can make stories seen in the main screen in a vertical
+axis of levels and within levels sliding in the horizontal axis. Look for better design updates» · «speed and optimisation is crucial».
+One block `Door368` («v368-D BEGIN … END», right after «v366-D END»), one CSS block «v368-D» after `/* v366-D end */`, and in-place edits only
+in `renderLibrary`, `levelPills340` (one line), `openDoorSettings340` (two), `renderLibrarySkeleton` (two), `toDoor` (one). No story text,
+vowel, iʿrāb line or glossary touched (`inventory.py --check`: nothing lost); no data added (the rows are built from STORIES / CATALOG).
+**Look first** (scratch, not committed: `…/scratchpad/v368/design/before/*.png`, `after/*.png`, `improve/*.png`; 390×844 and 360×740, Kâğıt and Gece,
+tr and en; `door.js` takes them). Before: the door was ONE list of 117 cards, 32,055 px tall at 390 px; a first-time student saw Today's
+lesson filling half the screen and half of one card; of the level pills only «Tümü» and «1 · Başlangıç» showed (the rest slid under
+«Filtrele»); the first Level 3 card stood at 8,974 px — eleven screens down, or: swipe the pills, tap «3», tap the card.
+**The door now** (the default; `qissa-libview` = `rows` | `list`, Settings → «Kütüphane görünümü: Satırlar / Liste»):
+- the story in hand (`.continue-card`, kept) leads, then Today's lesson as ONE row (ring · «Bugünün dersi n/4» · the primary button · an
+  opener `#tx368`; the same `#todayCard` with every part it had — the steps, the hint and the three chips open under it; `qissa-today368`);
+- the level pills (numbers alone on a phone — the names are the sections' headings — so all five show at 390 px; «Filtrele» is an icon
+  there), then ONE SECTION PER LEVEL, Level 1 → 6 (`section.lv368[data-lv]`: the ladder, «Seviye n», the level's name, «n hikâye · m
+  okundu», «Tümü ›») and in it `div.row368[role=list]`: cards 66 % of the width (`min(66vw, 17rem)`), `scroll-snap-type: x mandatory`,
+  the next card in sight, the row LTR and each title `dir=rtl`; a «Tümünü gör» tile ends the row. ≥ 861 px the same sections are grids.
+- a card (`button.lib-card.cd368`, ONE per story, 15rem tall whatever it holds): the generated cover as its thumbnail, the Arabic title in
+  a two-line field (1.8 / 1.5 / 1.3 / 1.05 rem by its length — `Door368.size`; none of the 117 is cut at 360 or 390 px), one line of
+  summary, the ladder · «n cümle» · the access mark; NEW on the cover; a finished story a check, a started one its ring (`Vis366.ringSvg`,
+  the one in hand in the accent). The list card's chips are all still in it (hidden by CSS), so what read a card reads it.
+- the student's level is scrolled to (`Door368.land`: on the boot, back from a story, a new level; never while a pill filters), the levels
+  before it stay; «Seviyen» marks it. «See all» (`Door368.seeAll`) is the OLD list code filtered to that level or shelf, with «← Seviyeler».
+- after the levels «Kitaplar ve koleksiyonlar»: one row per source (`LIB_SOURCES`, mutūn first — Shudhūr leads it), cards `.bk368` (a
+  second door to the story, not a `.lib-card`), and «Dersler» (Iẓhār, Elfiye from `LAB_TOOLS`). A wide screen keeps its `.src-shelf` instead.
+- pills narrow the rows by CSS (`#story.rows368[data-lvf] .lv368`), a source filter rebuilds them, search stays the one list in its sheet.
+- keyboard: ← → Home End walk a row; a wheel's sideways delta and a touch pan are native; `role=list` / `listitem`, sections named by `h2`.
+**Taps to a Level 3 story**: before — swipe + 2 taps (or eleven screens); after — a student whose level is 3: ONE (the door opens on it);
+anyone else: tap «3» + the card, or one screen and a half of scrolling (first Level 3 card at 942 px).
+**Speed.** A render builds the first four cards of the rows near the screen (two rows + the student's); every other story is a placeholder
+`.ph368` — the same button, empty, the card's fixed size — filled when its row nears (one IntersectionObserver, 500 px), when the row is
+first scrolled (`fillRow`, one capture listener), or six per idle slice after the bodies (`Door368.idle`); shelves build nothing until near;
+sections are `content-visibility: auto` with their exact height (18.75rem + 3px), so nothing moves when a card fills. No script on scroll, no
+animation (the cards' 450 ms entrance is off in the rows), covers go to `Cover343` as cards fill. `__QISSA_RENDER_SYNC` fills all (the suite).
+Interleaved A/B, the split copy, 4× CPU, 390×844, `speed365/m.js boot`, level 3 stored, 7 rounds at load 3.8–5.5 (before → after, median
+[min–max]): first paint 476 [228–900] → 412 [352–600] ms; skeleton 689 → 557; **door usable 1303 [1183–1341] → 1080 [1014–1248]**;
+longest task 234 → 217; long-task sum 1463 → 1150; style 467 → 283 ms; layout 187 → 227 (the landing reads one position); heap 183 → 183 MB.
+An earlier 6 rounds at load 8–10: door usable 1574 → 1355. In one page (the check): rows render 106–119 ms, list render 180–221 ms; a
+34-card row filled in 10–21 ms. Bytes: core slice 0.509 → 0.509 MB gz (same hash); reader.html 398 → 414 KB (91 → 94 gz); app.js +20 KB (+7 gz).
+**Other improvements** (before / after in `improve/` and the door shots): (1) the level pills all in sight at 390 px in the rows (5 of 5; before 2 of 5; the list, which keeps its «Filtrele» label, shows 3); (2) the
+date eyebrow on one line at 360 px (it wrapped under the buttons in English); (3) the continue hero's medallion fades before its foot — the
+level seal sat under «5/20 cümle»; (4) Settings: a group's name is a section label and the groups stand a step apart; the two-way switches
+share the width. The contrast audit of the door, Settings and the reader's head in Kâğıt and Gece found nothing below 4.5 : 1 in the shell;
+the one known («Dinle», Harfler page: `--accent-ink` on `--panel`) belongs to `Jana365` → `…/scratchpad/v368/handoff-to-merge.md`.
+**Checks.** New: «v368-D — levels down, stories across» (before «v366 — design: visuals carry meaning»). The harness: `SMOKE_LIBVIEW=list`
+stores the list view in every context — the door's 71 checks (`…/v368/design/door_rx.txt`) were run both ways: rows 18/18 in order + the
+subset, list the same. Updated, each still proving its point in the list: «library: New badges and a sort…» (newest inside each level's row,
+then the one list), «first run asks the level once…» (the rank on the list; rows: the levels in order, the chosen one in view), «v338 — the
+Today card» (with a story in hand the hero leads and the card is next), «v340 — the door…» (`#story .lib-card`, not `>`), «wave 72» (a
+row card's cover is its thumbnail, ≤ 90 px, never a strip), «v355-T» (the shelf's pin as the door opens, the course's row in the opened card).
+In a SUBSET run three fail for reasons older than this wave: «back to library…» and «premium L4 sibling» need the check before them;
+«v340 — the sheet frame» reads the theme cross-fade (0.45 s) when the checks between are filtered out — all three pass in order / alone.
+**Left / not verified**: the whole suite was not run (the merge runs it); nothing was looked at on a real phone — momentum, the snap's
+feel and the font fallback (this machine has none of `--ar-font`'s faces) are unseen; at 360 px the «4–6» pill still slides under the
+filter button; the row's cards do not open at the first unread story; a mouse without a sideways wheel walks a narrow window's rows by
+keyboard only; the tablet (700–860 px) gets the phone's rows, not a grid; the deeds-are-by-intentions standalone reader is not rebuilt.
