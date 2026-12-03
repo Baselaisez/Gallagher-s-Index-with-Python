@@ -7402,7 +7402,7 @@ function speakTts347(sen, sec, gen, finish){
     return;
   }
   // (v347) what is SENT is the sendable text (SEND347), never the displayed text; the offsets are into the sent string
-  const { text, offsets } = Voice347.sentence(sen);
+  const { text, offsets } = Say368.sentence(sen);   // (v368-V) + the pausal last word when «vakıf» is on
   // Follow the voice word by word. Boundary events are best-effort — Chrome
   // fires them, some engines never do, and none of them are contractual — so
   // this is written as pure enrichment: if nothing arrives, the sentence-level
@@ -7430,7 +7430,7 @@ function speakTts347(sen, sec, gen, finish){
     clearSpokenWord();
     if (playAllActive) Listen347.failed();   // (v347) halted on this sentence, said in the bar — never advanced
   };
-  Voice347.say(text, { rate: state.rate || 1, onBoundary, onEnd: finish, onError });
+  Voice347.say(text, { sent368: true, rate: state.rate || 1, onBoundary, onEnd: finish, onError });
 }
 
 // ---------- audiobook: continuous "Play all" queue ----------
@@ -8044,8 +8044,19 @@ class Voice347 {
     sen.tokens.forEach((t, ti) => { const w = this.clean(t.s.full).trim(); offsets.push({ start: text.length, end: text.length + w.length }); text += w;
       const p = this.clean(t.punctAfter || "").trim(); if (p) text += (p === "،" || /^[.:؛؟!]$/.test(p) ? "" : " ") + p; if (ti < sen.tokens.length - 1) text += " "; });
     return { text: text.replace(/\s{2,}/g, " "), offsets }; }
-  static rank(v){ const l = String(v.lang || "").toLowerCase().replace("_", "-");
-    return (v.localService === false ? 10 : 0) + (l === "ar-sa" ? 0 : l === "ar-eg" ? 1 : l === "ar" ? 3 : 2); }
+  // (v368-V) what a voice's NAME tells: q 0 = enhanced / premium / neural / natural, 2 = a formant voice (eSpeak, «compact»), 1 = unknown;
+  // g 0 = a man's voice, 2 = a woman's, 1 = unknown — by the vendors' voice names (Apple, Microsoft); Google's Android voices carry codes, not names
+  static GOOD368 = /enhanced|premium|neural|natural|wavenet|studio|siri|gelişmiş|geliştirilmiş|محسّن/i;
+  static POOR368 = /e-?speak|compact|pico|festival|flite|rhvoice/i;
+  static MALE368 = /(^|[^a-z])(male|maged|majed|tarik|tariq|hamed|naayf|shakir|fahed|hamdan|bassel|taim|rami|omar|jamal|abdullah|moaz|laith|hedi|saleh|ismael|ali)([^a-z]|$)|erkek|رجل|ذكر/i;
+  static FEMALE368 = /(^|[^a-z])(female|laila|layla|mariam|maryam|hoda|zariyah|salma|noura|fatima|rana|sana|iman|mouna|aysha|amal|amany|reem|amina)([^a-z]|$)|kadın|أنثى|امرأة/i;
+  static hint(v){ const n = String((v && v.name) || "") + " " + String((v && v.voiceURI) || "");
+    return { q: this.POOR368.test(n) ? 2 : this.GOOD368.test(n) ? 0 : 1, g: this.FEMALE368.test(n) ? 2 : this.MALE368.test(n) ? 0 : 1 }; }
+  // a voice on the device before an online one (the app is read offline), a formant voice after both (it was judged unfit), an online
+  // voice last of all while the device is offline; then a man's voice before an unknown one before a woman's (the owner asked for a
+  // man's voice); then the name's quality hint; then ar-SA, ar-EG, any other Arabic, bare «ar»
+  static rank(v){ const l = String(v.lang || "").toLowerCase().replace("_", "-"), h = this.hint(v);
+    return (v.localService === false ? (navigator.onLine === false ? 3000 : 1000) : h.q === 2 ? 2000 : 0) + h.g * 100 + h.q * 10 + (l === "ar-sa" ? 0 : l === "ar-eg" ? 1 : l === "ar" ? 3 : 2); }
   static list(){ let vs;
     if (this.plugin()) vs = (this.nv || []).slice();
     else { try { vs = speechSynthesis.getVoices().filter(v => v.lang && v.lang.toLowerCase().startsWith("ar")); } catch (e) { vs = []; } }
@@ -8067,7 +8078,11 @@ class Voice347 {
     try { speechSynthesis.addEventListener("voiceschanged", () => this.settle(true)); } catch (e) {}
     this.settle(false); setTimeout(() => this.settle(true), 1500); }
   // speak one string; o = { rate, onBoundary(charIndex, name), onEnd(), onError(e) }
-  static say(text, o){ o = o || {}; const rate = o.rate || state.rate || 1, v = arVoice; this.cur = o;
+  static say(text, o){ o = o || {};
+    // (v368-V) every caller but the story sentence hands a LINE: Say368 sends its vowelled form with the pauses and lights the line being read
+    if (!o.sent368) { let h = false; try { h = Say368.say(text, o); } catch (e) { h = false; } if (h) return; }
+    try { Say368.unlit(o); } catch (e) {}
+    const rate = o.rate || state.rate || 1, v = arVoice; this.cur = o;
     const P = this.plugin();
     if (P) {
       if (!this.lis && P.addListener) { this.lis = true; try { P.addListener("onRangeStart", i => { const c = this.cur; if (c && c.onBoundary && i) c.onBoundary(i.start, "word"); }); } catch (e) {} }
@@ -8078,14 +8093,15 @@ class Voice347 {
     if (!("speechSynthesis" in window)) { if (o.onError) setTimeout(() => o.onError(new Error("no speechSynthesis")), 0); return; }
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = "ar-SA"; u.rate = rate;
+    u.lang = v && !v.native && /^ar/i.test(v.lang || "") ? String(v.lang).replace("_", "-") : "ar-SA"; u.rate = rate;   // (v368-V) the chosen voice's own locale
     if (v && !v.native) u.voice = v;
     // boundary events are best-effort (Chrome fires them, some engines never do): pure enrichment, never required
     u.onboundary = e => { if (o.onBoundary) o.onBoundary(e.charIndex, e.name); };
     u.onend = () => { if (o.onEnd) o.onEnd(); };
     u.onerror = e => { if (o.onError) o.onError(e); };
+    try { if (speechSynthesis.paused) speechSynthesis.resume(); } catch (e) {}   // (v368-V) a synthesiser the system left paused would stay silent
     speechSynthesis.speak(u); }
-  static stop(){ this.cur = null; const P = this.plugin();
+  static stop(){ this.cur = null; try { Say368.unlit(); } catch (e) {} const P = this.plugin();
     if (P) { try { Promise.resolve(P.stop()).catch(() => {}); } catch (e) {} return; }
     if ("speechSynthesis" in window) speechSynthesis.cancel(); }
   static platform(){ const ua = navigator.userAgent || ""; return /Android/i.test(ua) || this.plugin() ? "android" : /iPhone|iPad|Macintosh|Mac OS/i.test(ua) ? "apple" : "other"; }
@@ -8093,13 +8109,20 @@ class Voice347 {
     const a = `<li>${E(U.l347FixAndroid)}</li>`, b = `<li>${E(U.l347FixApple)}</li>`;
     return `<ul class="nv347-fix">${p === "apple" ? b + a : a + b}</ul>`; }
   static noneHtml(){ const U = ui(), E = escapeAttr;
-    return `<div class="nv347" role="alert"><p class="nv347-h">${E(U.l347NoneTitle)}</p><p class="nv347-b">${E(U.l347NoneBody)}</p>${this.fixHtml()}</div>`; }
+    return `<div class="nv347" role="alert"><p class="nv347-h">${E(U.l347NoneTitle)}</p><p class="nv347-b">${E(U.l347NoneBody)}</p>${this.fixHtml()}${this.more368()}</div>`; }
+  // (v368-V) the exact steps on Android and «Check again»: after the learner installed a voice the engine is asked anew, no reload
+  static more368(){ try { return Say368.noneMore(); } catch (e) { return ""; } }
+  static recheck(){ this.warned = false; try { voiceWarned = false; } catch (e) {}
+    if (this.plugin()) return this.load();
+    if (!("speechSynthesis" in window)) return Promise.resolve();
+    try { speechSynthesis.getVoices(); } catch (e) {} this.settle(false);
+    return new Promise(r => setTimeout(() => { this.settle(true); r(); }, 700)); }
   // where the learner pressed: the bar when it is up, the word sheet inline, otherwise a toast once per session
   static tellNone(){ if (this.warned) return; this.warned = true;
     if (playAllActive) { Listen347.render(); return; }
     try { showToast(ui().l347NoneTitle + ". " + (this.platform() === "apple" ? ui().l347FixApple : ui().l347FixAndroid)); } catch (e) {} }
   static sample(){ const f = SENTENCE_FLAT[playAllIdx >= 0 ? playAllIdx : 0];
-    return f ? this.sentence(f.sen).text : "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ"; }
+    return f ? Say368.sentence(f.sen).text : "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ"; }   // (v368-V) as a sentence is sent: «vakıf» included
   static openSheet(){ this.drawSheet(); showSheet(); }
   static drawSheet(){ const U = ui(), E = escapeAttr, vs = this.list(), want = localStorage.getItem("qissa-voice") || "";
     let body;
@@ -8111,10 +8134,10 @@ class Voice347 {
     else if (!vs.length) body = (own ? `<p class="ref-intro">${E(U.o349Own)}</p><div class="vs347-list" role="radiogroup" aria-label="${E(U.l347Sheet)}">${own}</div>` : "") + this.noneHtml();
     else body = `<div class="vs347-list" role="radiogroup" aria-label="${E(U.l347Sheet)}">${own}${[{ voiceURI: "", name: U.l347Auto, auto: true }].concat(vs).map(v => `
       <div class="vs347-row"><label><input type="radio" name="vs347" value="${E(v.voiceURI)}"${(v.voiceURI || "") === want ? " checked" : ""}>
-        <span class="vs347-n">${E(v.name)}<small>${v.auto ? E(U.l347AutoSub) : E(v.lang) + " · " + E(v.localService === false ? U.l347Remote : U.l347Local)}</small></span></label>
+        <span class="vs347-n">${E(v.name)}<small>${v.auto ? E(U.l347AutoSub) : E(v.lang) + " · " + E(v.localService === false ? U.l347Remote : U.l347Local) + Say368.hintHtml(v)}</small></span></label>
         <button type="button" class="btn vs347-try" data-vs-try="${E(v.voiceURI)}">${E(U.l347Try)}</button></div>`).join("")}</div>
-      <p class="ref-intro">${E(U.l347Order)}</p>`;
-    sheetInner.innerHTML = `<div class="vs347"><h3 class="welcome-h">${E(U.l347Sheet)}</h3><p class="vs347-path">${E(this.own() ? U.o349Auto + " — " + U.o349Sub : this.path() === "native" ? U.l347PathNative : U.l347PathWeb)}</p>${body}
+      <p class="ref-intro">${E(U.l347Order)}</p><p class="ref-intro vs368-h">${E(U.v368Order)}</p>`;
+    sheetInner.innerHTML = `<div class="vs347"><h3 class="welcome-h">${E(U.l347Sheet)}</h3><p class="vs347-path">${E(this.own() ? U.o349Auto + " — " + U.o349Sub : this.path() === "native" ? U.l347PathNative : U.l347PathWeb)}</p>${body}${Say368.settingsHtml()}
       <p class="vs347-sample"><small>${E(U.l347Sample)}</small><span lang="ar" dir="rtl">${E(this.sample())}</span></p></div>`;
     sheetInner.querySelectorAll('input[name="vs347"]').forEach(r => r.addEventListener("change", () => { setVoice(r.value); try { Listen347.render(); } catch (e) {} }));
     sheetInner.querySelectorAll("[data-o349-why]").forEach(b => b.addEventListener("click", e => { e.preventDefault(); const n = sheetInner.querySelector(".o349-note"); if (!n) return; n.hidden = !n.hidden;
@@ -8124,7 +8147,7 @@ class Voice347 {
       if (b.dataset.vsTry === OWN349) { const f = SENTENCE_FLAT[playAllIdx >= 0 ? playAllIdx : 0]; if (!f) return;
         const g = ++speakGen; Own349.speak(f.sen, f.sec, g, () => {}, () => {}); return; }
       const keep = arVoice, uri = b.dataset.vsTry; arVoice = (uri && vs.find(v => v.voiceURI === uri)) || vs[0] || null;
-      this.say(this.sample(), {}); arVoice = keep; })); }
+      this.say(this.sample(), { sent368: true }); arVoice = keep; })); }
 }
 
 // a recording's URL: a shipped audioFile is package-relative and is served at narration/<story id>/<file> beside the
@@ -8344,7 +8367,7 @@ class Listen347 {
     } catch (e) {} }
   static settingsHtml(){ const U = ui(), E = escapeAttr;
     return `<div class="set-group" id="set347Voice"><span class="ls-lbl">${E(U.set347Voice)}</span>
-      <button class="btn" id="set347VoiceOpen" type="button">${E(arVoice ? arVoice.name : (Voice347.status === "none" ? U.l347NoneTitle : U.l347Auto))}</button></div>`; }
+      <button class="btn" id="set347VoiceOpen" type="button">${E(arVoice ? arVoice.name : (Voice347.status === "none" ? U.l347NoneTitle : U.l347Auto))}</button>${Say368.settingsHtml()}</div>`; }
 }
 // the learner scrolls away during a long story: the voice keeps going, the page stops chasing it, the bar offers the way back
 ["wheel", "touchmove"].forEach(ev => window.addEventListener(ev, () => { if (playAllActive && Listen347.follow) { Listen347.follow = false; Listen347.render(); } }, { passive: true }));
@@ -53396,6 +53419,216 @@ Object.assign(L.tr, {
   qatr368NoRule: "Kendi metni yok: şerhte açıklanır, basılı s. {a}–{b}.",
   qatr368StA: "Motor bu kaideyi kitabın kendi misalinde söylüyor", qatr368StO: "Motor bu okuyuşu diğerleriyle birlikte sunuyor", qatr368StW: "Motor bu kaideyi henüz taşımıyor" });
 // ── v368-Q END
+// ── v368-V BEGIN · voice: «Dinle» on every Arabic line (CLAUDE.md «v368-V»). ONE class beside Voice347: what a LINE hands the voice (its
+// vowelled form, the pauses, the abbreviations spelt out — never what is shown), the pausal reading when «vakıf» is on, the lit line, and
+// «Dinle» on the pages that had none. Nothing here runs before a lab page opens or a button is pressed; no data, no boot work.
+class Say368 {
+  // (1) what the VOICE is sent beyond SEND347 (whose rows are pinned): one row per thing a voice trips on in a book's e-text
+  static SEND = [
+    ["footnote", /\s*[(\[]\s*[٠-٩0-9]{1,3}\s*[)\]]\s*/g, " ", "an editor's footnote mark (١) → removed"],
+    ["etc",      /(^|[\s،])(?:إلخ|الخ)(?=$|[\s،.:؛])/g, "$1إِلَى آخِرِهِ", "إلخ → إِلَى آخِرِهِ"],
+    ["intaha",   /(^|[\s،.])(?:ا\s?هـ|أ\.?\s?هـ)(?=$|[\s،.:؛])/g, "$1اِنْتَهَى", "اهـ → اِنْتَهَى"],
+    ["hijri",    /([٠-٩0-9])\s*هـ(?=$|[\s،.:؛)])/g, "$1 هِجْرِيَّة", "a year's هـ → هِجْرِيَّة"],
+    ["miladi",   /([٠-٩0-9])\s*م(?=$|[\s،.:؛)])/g, "$1 مِيلَادِيَّة", "a year's م → مِيلَادِيَّة"],
+    ["page",     /(^|[\s(])ص\s*(?=[٠-٩0-9])/g, "$1صَفْحَة ", "ص before a number → صَفْحَة"],
+    ["volume",   /(^|[\s(])ج\s*(?=[٠-٩0-9])/g, "$1الْجُزْء ", "ج before a number → الْجُزْء"],
+    ["ref",      /([٠-٩0-9])\s*[\/:]\s*(?=[٠-٩0-9])/g, "$1، ", "volume / page, chapter : verse → a pause between the two numbers"],
+    ["dots",     /\s*\.{2,}\s*/g, "، ", "the e-texts' «...» between the halves of a bayt → a pause"],
+    ["lines",    /\s*\n+\s*/g, "، ", "a line break (the two halves of a bayt as shown) → a pause"],
+    ["signs",    /\s*[+=→←↔|\\]\s*/g, " ", "the page's own signs (+ → …) → a space"],
+    ["wasla",    /ٱ/g, "ا", "alif waṣla ٱ (Qurʾānic spelling) → ا"],
+    ["smallwaw", /ۥ/g, "و", "the small wāw of a lengthened hāʾ → و"],
+    ["smallya",  /ۦ/g, "ي", "the small yāʾ of a lengthened hāʾ → ي"],
+    ["madda",    /ٓ/g, "", "the madda sign above → removed"],
+    ["latin",    /[A-Za-z]+[0-9]*/g, " ", "Latin letters inside an Arabic line (a level mark, a gloss) → removed"],
+  ];
+  static rows(s, word){ let t = String(s == null ? "" : s); for (const r of this.SEND) { if (word && (r[0] === "latin" || r[0] === "lines")) continue; t = t.replace(r[1], r[2]); } return t; }
+  static clean(s){ return Voice347.clean(this.rows(s)).replace(/\s+([،.:؛؟!])/g, "$1").replace(/(?:،\s*){2,}/g, "، ").replace(/^[،\s]+|[،\s]+$/g, "").trim(); }
+  static key(t){ return stripAr(String(t || "").normalize("NFC")).replace(/[^ء-ي]+/g, " ").trim(); }
+  static marks(t){ const L = (String(t).match(/[ء-ي]/g) || []).length, H = (String(t).match(/[ً-ْ]/g) || []).length; return L ? H / L : 1; }
+  // (2) the VOWELLED form the app already holds for a book's example (Sharḥ Qaṭr al-Nadā's: «our vowels», review pending) — used only when
+  // it is the same words letter for letter; the map is built on the first press, from the page's lazy data
+  static vmap(){ if (this._vm) return this._vm; let d = null; try { d = Qatr368.data(); } catch (e) { d = null; } if (!d) return null;
+    const m = new Map(); d.r.forEach(x => (x[8] || []).forEach(e => { if (e[5] && this.key(e[5]) === this.key(e[0])) m.set(this.key(e[0]), e[5]); })); return (this._vm = m); }
+  static vowelled(t){ if (this.marks(t) > 0.7) return t; const m = this.vmap(); return (m && m.get(this.key(t))) || t; }
+  // a TYPED sentence: the learner's own vowels when the sentence carries them, else DabtEngine's full reading (automatic; shown beside the button)
+  static typed(t){ t = String(t || "").trim(); if (!t || this.marks(t) >= 0.5) return { text: t, by: "typed" };
+    let v = null; try { v = DabtEngine.vowel(t, "full"); } catch (e) { v = null; }
+    return v && v.words && v.words.length ? { text: v.words.map(x => x.out || x.w).join(" "), by: "auto" } : { text: t, by: "typed" }; }
+  // (3) «vakıf»: the pausal form of a sentence's last word, by WaqfEngine (Qaṭr al-Nadā's rules of waqf). For the VOICE the tāʾ marbūṭa
+  // stays ة with no vowel (every Arabic voice reads that as the pause's h); a word WaqfEngine cannot read (unvowelled) goes as it is
+  static KEY = "qissa-waqf368";
+  static waqfOn(){ try { return localStorage.getItem(this.KEY) === "1"; } catch (e) { return false; } }
+  static setWaqf(on){ try { if (on) localStorage.setItem(this.KEY, "1"); else localStorage.removeItem(this.KEY); } catch (e) {} }
+  static pauseWord(w){ const m = String(w || "").match(/^(.*?)([.،؛:!؟…\s]*)$/), core = m[1], tail = m[2]; if (!core) return w;
+    if (/ة[ًٌٍَُِ]?$/.test(core)) return core.replace(/ة[ًٌٍَُِ]?$/, "ة") + tail;
+    let r = null; try { r = WaqfEngine.pause(core); } catch (e) { r = null; }
+    if (r && r.ok && r.out) return r.out + tail;
+    if (r && r.reason === "hamza") return core.replace(/ءً$/, "ءَا") + tail;
+    return w; }
+  static waqfLine(t){ return String(t).replace(/([^\s.؟!،؛:]+)(?=\s*(?:[.؟!]|$))/g, w => this.pauseWord(w)); }
+  // the sendable form of a LINE
+  static line(text, o){ o = o || {}; let t = String(text == null ? "" : text); if (!o.typed) t = this.vowelled(t);
+    t = this.clean(t); if (t && this.waqfOn()) t = this.waqfLine(t); return t; }
+  // a STORY sentence: Voice347.sentence's text and ranges, with the rows above per word and — «vakıf» on — the pausal form of the last
+  // word and of a word before . ؟ ! ; with the setting off and no such mark in the sentence it IS Voice347.sentence(sen)
+  static sentence(sen){ const base = Voice347.sentence(sen), wq = this.waqfOn();
+    if (!wq && !/[ٱۥۦٓ]|[٠-٩]\s*[مهـ\/:]/.test(base.text)) return base;
+    const offsets = []; let text = ""; const n = sen.tokens.length;
+    sen.tokens.forEach((t, ti) => { let w = Voice347.clean(this.rows(t.s.full, true)).trim(); const p = Voice347.clean(t.punctAfter || "").trim();
+      if (wq && (ti === n - 1 || /^[.؟!]+$/.test(p)) && !/•/.test(t.punctAfter || "")) w = this.pauseWord(w);
+      offsets.push({ start: text.length, end: text.length + w.length }); text += w;
+      if (p) text += (p === "،" || /^[.:؛؟!]$/.test(p) ? "" : " ") + p; if (ti < n - 1) text += " "; });
+    return { text: text.replace(/\s{2,}/g, " "), offsets }; }
+  // (4) speaking a line: Voice347.say hands every caller's line here (the story sentence comes with sent368 and skips this)
+  static cur = null;
+  static trigger(){ try { const ev = window.event, t = ev && ev.target && ev.target.closest && ev.target.closest("[data-j365-say],[data-s365-say],[data-s365-sen],[data-say368]"); if (t && t.isConnected) return t; } catch (e) {}
+    return null; }
+  static lineOf(b){ if (!b || !b.closest) return null; const d = b.closest("[data-d368]"); if (d) return d;
+    for (let row = b, k = 0; row && k < 2; k++, row = row.parentElement) { let p = row.previousElementSibling;
+      for (let j = 0; p && j < 3; j++, p = p.previousElementSibling) if (p.getAttribute("lang") === "ar" || p.classList.contains("s365-sen")) return p; }
+    const li = b.closest("li"), s = li && li.querySelector('[lang="ar"]'); return s && !s.contains(b) ? s : null; }
+  static say(text, o){ o = o || {}; const sent = this.line(text, o); if (!sent) return true;
+    const btn = o.btn || this.trigger(), el = this.lineOf(btn); this.unlit();
+    const c = this.cur = { btn, el, words: null, n: sent.split(/\s+/).length, sent }; this.css();
+    if (btn) { btn.classList.add("say368-on"); btn.setAttribute("aria-pressed", "true"); }
+    if (el) { el.classList.add("say368-lit"); this.spans(c); }
+    if (btn && !o.typed && this.marks(sent) < 0.3 && !this._told) { this._told = true; try { showToast(ui().say368Unv); } catch (e) {} }   // said once a session: an unvowelled book line is the voice's own guess
+    const done = f => a => { if (this.cur === c) this.unlit(); if (f) f(a); };
+    Voice347.say(sent, Object.assign({}, o, { sent368: true, rate: o.rate || state.rate || 1, keep368: c,
+      onBoundary: (ci, name) => { try { this.word(c, ci, name); } catch (e) {} if (o.onBoundary) o.onBoundary(ci, name); },
+      onEnd: done(o.onEnd), onError: done(o.onError) }));
+    return true; }
+  // word by word where the engine reports boundaries: only a line of plain text whose words are the sent words, one for one
+  static spans(c){ const el = c.el, kids = [...el.childNodes].filter(n => !(n.nodeType === 1 && n.classList.contains("say368")));
+    if (!kids.length || kids.some(n => n.nodeType !== 3)) return; const parts = kids.map(n => n.nodeValue).join("").split(/(\s+)/);
+    if (parts.filter(x => x && !/^\s+$/.test(x)).length !== c.n) return;
+    const frag = document.createDocumentFragment(), ws = []; parts.forEach(x => { if (!x) return; if (/^\s+$/.test(x)) { frag.appendChild(document.createTextNode(x)); return; }
+      const s = document.createElement("span"); s.className = "w368"; s.textContent = x; ws.push(s); frag.appendChild(s); });
+    c.orig = kids; c.words = ws; c.frag = [...frag.childNodes]; kids[0].before(frag); kids.forEach(n => n.remove()); }
+  static word(c, ci, name){ if (this.cur !== c || !c.words || (name && name !== "word")) return; let k = 0; const re = /\s+/g; let m;
+    while ((m = re.exec(c.sent)) && m.index < ci) k++; const w = c.words[k]; if (!w || w === c.on) return;
+    if (c.on) c.on.classList.remove("on"); w.classList.add("on"); c.on = w; }
+  static unlit(o){ const c = this.cur; if (!c || (o && o.keep368 === c)) return; this.cur = null;
+    if (c.btn) { c.btn.classList.remove("say368-on"); c.btn.removeAttribute("aria-pressed"); }
+    if (c.el) { c.el.classList.remove("say368-lit");
+      if (c.orig && c.frag && c.frag[0] && c.frag[0].parentNode === c.el) { c.orig.forEach(n => c.frag[0].before(n)); c.frag.forEach(n => n.remove()); } } }
+  // (5) the ONE helper for a «Dinle» button: Say368.btn(text) in a page's HTML — or data-say368 on a line this class dresses
+  static E(s){ return escapeAttr(s == null ? "" : String(s)); }
+  static btn(text, label){ this.bind(); this.css(); const U = ui();
+    return `<button class="say368${label ? " chip" : ""}" type="button" data-say368="${this.E(text)}" aria-label="${this.E(U.say368Listen)}" title="${this.E(U.say368Listen)}">${IconSet.svg("volume")}${label ? " " + this.E(U.say368Listen) : ""}</button>`; }
+  static textOf(b){ if (b.dataset.say368) return b.dataset.say368; const el = b.closest("[data-d368]"); if (!el) return "";
+    const pick = n => n.nodeType === 3 ? n.nodeValue : (n.nodeType !== 1 || n.matches("button, small, s, .say368")) ? "" : n.textContent;
+    if (el.getAttribute("lang") === "ar") return [...el.childNodes].map(pick).join("");
+    return [...el.querySelectorAll('[lang="ar"]')].map(x => x.textContent).join("، "); }
+  static quiet(){ try { if (playAllActive) stopPlayAll(); else { speakGen++; stopNarration(); } } catch (e) {}
+    try { document.querySelectorAll(".sentence.playing").forEach(x => x.classList.remove("playing")); clearSpokenWord(); } catch (e) {} }
+  static none(b){ if (arVoice || Voice347.status === "pending") return false;
+    const at = b.closest(".say368-row") || b.closest("[data-d368]") || b; if (!(at.nextElementSibling && at.nextElementSibling.classList.contains("nv347"))) at.insertAdjacentHTML("afterend", Voice347.noneHtml()); return true; }
+  static play(b){ try { boot347(); } catch (e) {}
+    if (b.classList.contains("say368-on")) { Voice347.stop(); return; }   // a second press stops
+    this.quiet();
+    const go = () => { if (!b.isConnected || this.none(b)) return; const kind = b.dataset.say368Kind || "";
+      if (kind) { this.lab(b, kind); return; }
+      Voice347.say(this.textOf(b), { btn: b }); };
+    if (!arVoice && Voice347.status === "pending") Voice347.ready().then(go); else go(); }
+  // the Jumla lab's typed sentence and the Zabt lab's vowelled line: what is read is written beside the button
+  static lab(b, kind){ const U = ui(); let r;
+    const t = (conjState[kind] || "").trim(); if (!t) return;
+    if (kind === "dabt") { let v = null; try { v = DabtEngine.vowel(t, "full"); } catch (e) { v = null; }   // the Zabt lab's own engine, every vowel (the lab may be showing the endings only)
+      r = v && v.words && v.words.length ? { text: v.words.map(x => x.out || x.w).join(" "), by: "auto" } : { text: t, by: "typed" }; }
+    else r = this.typed(t);
+    const row = b.closest(".say368-row"), p = row && row.querySelector(".say368-read");
+    if (p) { p.hidden = false; p.dataset.src = t; p.innerHTML = `<small>${this.E(U.say368Read)}</small> <span lang="ar" dir="rtl">${this.E(r.text)}</span> <small>${this.E(r.by === "auto" ? U.say368Auto : U.say368Typed)}</small>`; }
+    Voice347.say(r.text, { btn: b, typed: true }); }
+  static bind(){ if (this._b) return; this._b = true;
+    document.addEventListener("click", e => { const t = e.target.closest && e.target.closest("[data-say368],[data-nv368-again],[data-set368-rate],[data-set368-waqf]"); if (!t) return;
+      e.preventDefault(); e.stopPropagation();
+      if (t.dataset.nv368Again != null) { this.again(t); return; }
+      if (t.dataset.set368Rate) { Listen347.setRate(parseFloat(t.dataset.set368Rate)); this.syncSet(); return; }
+      if (t.dataset.set368Waqf != null) { this.setWaqf(!this.waqfOn()); this.syncSet(); return; }
+      this.play(t); }, true); }
+  static css(){ if (this._css) return; this._css = true; const s = document.createElement("style"); s.id = "say368css";
+    s.textContent = `.say368 { display: inline-flex; align-items: center; justify-content: center; gap: var(--s1); min-width: var(--tap); min-height: var(--tap); border: 1px solid var(--line); border-radius: var(--r-full); background: var(--panel); color: var(--accent); font: inherit; font-family: var(--ui-font); font-size: var(--t-sm); cursor: pointer; padding: 0 var(--s2); }
+.say368 svg { width: 1.25em; height: 1.25em; flex: none; }
+.say368.say368-on, .say368-on[data-j365-say], .say368-on[data-s365-say], .say368-on[data-s365-sen] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+[data-d368] { display: flow-root; } [data-d368] > .say368 { float: inline-end; margin-inline-start: var(--s2); }
+.say368-lit { background: var(--accent-soft); border-radius: var(--r-sm); }
+.w368.on { background: var(--accent); color: var(--accent-ink); border-radius: var(--r-sm); }
+.say368-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin: var(--s2) 0; font-family: var(--ui-font); }
+.say368-read { flex: 1 1 100%; margin: 0; color: var(--ink); } .say368-read span { font-family: var(--ar-font); font-size: var(--t-md); line-height: 2; } .say368-read small { color: var(--ink-soft); font-size: var(--t-xs); }
+.set368 { display: grid; gap: var(--s2); justify-items: start; margin-top: var(--s3); font-family: var(--ui-font); } .set368 .ls-lbl { font-family: var(--ui-font); font-size: var(--t-sm); color: var(--ink-soft); }
+.set368 .seg button, .set368 .tbtn, .nv368 button { min-height: var(--tap); min-width: var(--tap); font-family: var(--ui-font); } .set368 .seg button { padding: 0 var(--s3); } .set368 .tbtn { padding: 0 var(--s4); } .set368 .ref-intro { margin: 0; }
+.nv368 { margin-top: var(--s2); font-family: var(--ui-font); font-size: var(--t-sm); color: var(--ink); } .nv368 summary { padding: var(--s3) 0; cursor: pointer; font-weight: 600; } .nv368 ol { margin: 0 0 var(--s2); padding-inline-start: var(--s4); } .nv368 li { margin: var(--s1) 0; }
+.vs368-h { color: var(--ink-soft); font-size: var(--t-xs); }`; document.head.appendChild(s); }
+  // (6) the pages that had no «Dinle» on these lines (the pages' own code is not touched): the lab's body is watched while such a page is open
+  static LINES = {
+    izhar: ".iz-unit .iz-matn > .iz-ar, .iz-unit .iz-x > .iz-ar, .iz-unit .iz-x > .iz-irab, .iz-unit .iz-contrast .iz-ar",
+    alfiyya: ".iz-unit .alf-v, .iz-unit .alf-r, .iz-unit .iz-x > .iz-ar, .iz-unit .iz-x > .iz-irab",
+    sila365: ".s365-book > .s365-ar",
+    jana: ".j365b > .j365-i",
+  };
+  static ROWS = { jumla: "jumlaOut", dabt: "dabtOut" };
+  static watch(){ const lab = conjState.lab; if (!this.LINES[lab] && !this.ROWS[lab]) { if (this._ob) { this._ob.disconnect(); this._ob = null; this._at = null; } return; } const body = document.getElementById("labBody"); if (!body) return;
+    if (this._ob && this._at === body) { this.dress(); return; }
+    if (this._ob) this._ob.disconnect(); this._at = body;
+    this._ob = new MutationObserver(() => { if (this._q) return; this._q = true; Promise.resolve().then(() => { this._q = false; try { this.dress(); } catch (e) {} }); });
+    this._ob.observe(body, { childList: true, subtree: true }); this.dress(); }
+  static dress(){ const lab = conjState.lab, sel = this.LINES[lab], body = this._at; if (!body || !body.isConnected) return 0; let n = 0;
+    if (sel) body.querySelectorAll(sel).forEach(el => { if (el.dataset.d368 != null || el.closest("button, summary")) return; el.dataset.d368 = "";
+      if (!/[ء-ي]{2}/.test(el.textContent)) return; el.insertAdjacentHTML("afterbegin", this.btn("")); n++; });
+    const id = this.ROWS[lab], out = id && document.getElementById(id);
+    const old = out && out.previousElementSibling && out.previousElementSibling.querySelector(".say368-read");   // a reading shown for an earlier sentence goes when the sentence changes
+    if (old && !old.hidden && old.dataset.src !== (conjState[lab] || "").trim()) old.hidden = true;
+    if (out && !(out.previousElementSibling && out.previousElementSibling.classList.contains("say368-row"))) {
+      this.bind(); this.css(); const U = ui();
+      out.insertAdjacentHTML("beforebegin", `<div class="say368-row" data-for="${lab}"><button class="say368 chip" type="button" data-say368="" data-say368-kind="${lab}" aria-label="${this.E(U.say368Listen)}">${IconSet.svg("volume")} ${this.E(U.say368Listen)}</button><p class="say368-read" hidden></p></div>`); n++; }
+    return n; }
+  // (7) Settings' voice section and the voice sheet: speed, «vakıf», what the picker knows of a voice, and the fix when there is none
+  static settingsHtml(){ this.bind(); this.css(); const U = ui(), E = s => this.E(s), on = this.waqfOn();
+    return `<div class="set368"><span class="ls-lbl">${E(U.set368Rate)}</span><div class="seg" role="group" aria-label="${E(U.set368Rate)}">${Listen347.RATES.map(r => `<button type="button" data-set368-rate="${r}" class="${(state.rate || 1) === r ? "on" : ""}">${r}×</button>`).join("")}</div>
+      <span class="ls-lbl">${E(U.set368Waqf)}</span><button class="tbtn rv344-sw${on ? " on" : ""}" type="button" role="switch" aria-checked="${on}" data-set368-waqf>${E(on ? U.rv344On : U.rv344Off)}</button><p class="ref-intro">${E(U.set368WaqfSub)}</p></div>`; }
+  static syncSet(){ const on = this.waqfOn(), U = ui();
+    document.querySelectorAll("[data-set368-rate]").forEach(x => x.classList.toggle("on", parseFloat(x.dataset.set368Rate) === (state.rate || 1)));
+    document.querySelectorAll("[data-set368-waqf]").forEach(x => { x.classList.toggle("on", on); x.setAttribute("aria-checked", String(on)); x.textContent = on ? U.rv344On : U.rv344Off; }); }
+  static hintHtml(v){ const U = ui(), h = Voice347.hint(v), a = []; if (h.q === 0) a.push(U.v368Good); if (h.q === 2) a.push(U.v368Poor); if (h.g === 0) a.push(U.v368Male); if (h.g === 2) a.push(U.v368Female);
+    return a.length ? " · " + this.E(a.join(" · ")) : ""; }
+  static noneMore(){ this.bind(); this.css(); const U = ui(), E = s => this.E(s);
+    return `<details class="nv368"${Voice347.platform() === "android" ? " open" : ""}><summary>${E(U.nv368Steps)}</summary><ol>${[U.nv368S1, U.nv368S2, U.nv368S3, U.nv368S4].map(x => `<li>${E(x)}</li>`).join("")}</ol></details>
+      <p class="nv368"><button class="btn" type="button" data-nv368-again>${E(U.nv368Again)}</button></p>`; }
+  static again(b){ b.disabled = true; Voice347.recheck().then(() => { b.disabled = false; const U = ui();
+      if (arVoice) { document.querySelectorAll(".nv347").forEach(x => { if (!x.closest(".vs347")) x.remove(); }); try { showToast(U.nv368Found.replace("{n}", arVoice.name || arVoice.lang)); } catch (e) {} }
+      else { try { showToast(U.nv368Still); } catch (e) {} } }); }
+}
+// a lab page is drawn: the lines of the pages above get their button (one observer on the lab's body, only while such a page is open)
+{ const r0 = renderLabBody; renderLabBody = function () { const r = r0.apply(this, arguments); try { Say368.watch(); } catch (e) {} return r; }; }
+Object.assign(L.en, {
+  say368Listen: "Listen", say368Unv: "This line has no vowel marks in the book: the voice reads it with its own guess of the vowels.",
+  say368Read: "Read aloud as:", say368Auto: "— the engine's vowels (automatic); the voice is sent exactly this", say368Typed: "— your own vowels, as typed",
+  set368Rate: "Listening speed", set368Waqf: "Pause (waqf) at the end of a sentence",
+  set368WaqfSub: "On: a sentence's last word is read in its pausal form — the case vowel is not said, tanwīn drops (after a fatḥa it becomes an alif), ة is read h. Off: every written vowel is read, also the last one.",
+  v368Good: "enhanced", v368Poor: "basic (robotic)", v368Male: "a man's voice", v368Female: "a woman's voice",
+  v368Order: "Within these, Automatic puts a man's voice first (known by the voice's name), then a voice whose name says enhanced / natural; a robotic (formant) voice comes last. No voice has been judged by ear by the makers — press «Try» and keep the one you like; your pick is remembered.",
+  nv368Steps: "Step by step (Android)",
+  nv368S1: "Open the phone's Settings → System → Languages (older phones: «Languages & input») → Text-to-speech output. Samsung: Settings → General management → Text-to-speech. Or type «text-to-speech» into the search box of Settings.",
+  nv368S2: "Preferred engine: choose «Speech Recognition & Synthesis from Google» (older name: «Speech Services by Google»). If it is not listed, install it from the Play Store.",
+  nv368S3: "Tap the ⚙ beside the engine → «Install voice data» → «Arabic» → download a voice and wait until it finishes.",
+  nv368S4: "Come back to Qissa and press «Check again».",
+  nv368Again: "Check again", nv368Found: "An Arabic voice was found: {n}", nv368Still: "Still no Arabic voice. If you have just installed one, close Qissa and open it again." });
+Object.assign(L.tr, {
+  say368Listen: "Dinle", say368Unv: "Bu satır kitapta harekesiz: ses, harekeleri kendi tahminiyle okur.",
+  say368Read: "Okunan metin:", say368Auto: "— motorun harekesi (otomatik); sese tam olarak bu gönderilir", say368Typed: "— sizin harekeniz, yazıldığı gibi",
+  set368Rate: "Dinleme hızı", set368Waqf: "Cümle sonunda vakıf",
+  set368WaqfSub: "Açık: cümlenin son kelimesi vakıf hâliyle okunur — i'rab harekesi söylenmez, tenvin düşer (fethadan sonra elif olur), ة «h» okunur. Kapalı: yazılı her hareke okunur, sondaki de.",
+  v368Good: "gelişmiş", v368Poor: "temel (robotik)", v368Male: "erkek sesi", v368Female: "kadın sesi",
+  v368Order: "Bunların içinde Otomatik önce erkek sesini (sesin adından bilinir), sonra adında «gelişmiş / doğal» geçen sesi seçer; robotik (formant) ses en sona kalır. Hiçbir ses yapımcılar tarafından kulakla değerlendirilmedi — «Dene»ye basın, beğendiğinizi seçin; seçiminiz hatırlanır.",
+  nv368Steps: "Adım adım (Android)",
+  nv368S1: "Telefonun Ayarlar'ı → Sistem → Diller (eski telefonlarda «Diller ve giriş») → Metin okuma çıkışı (bazı telefonlarda «Metin-konuşma çıkışı»). Samsung: Ayarlar → Genel yönetim → Metin okuma. Ya da Ayarlar'ın arama kutusuna «metin okuma» yazın.",
+  nv368S2: "Tercih edilen motor: «Google'ın Konuşma Tanıma ve Sentezleme hizmeti»ni seçin (eski adı: «Google Konuşma Hizmetleri»). Listede yoksa Play Store'dan yükleyin.",
+  nv368S3: "Motorun yanındaki ⚙ simgesine dokunun → «Ses verilerini yükle» → «Arapça» → bir ses indirin ve indirme bitene kadar bekleyin.",
+  nv368S4: "Qissa'ya dönün ve «Yeniden dene»ye basın.",
+  nv368Again: "Yeniden dene", nv368Found: "Arapça ses bulundu: {n}", nv368Still: "Hâlâ Arapça ses yok. Sesi yeni yüklediyseniz Qissa'yı kapatıp yeniden açın." });
+// ── v368-V END
 // ── v366-D BEGIN · design: visuals that carry meaning (CLAUDE.md «v366-D»). Each picture reads data the app already keeps and is built when
 // its page opens; the door pays only a span in each level chip. CSS: «v366-D» at the end of the main <style>.
 function ladder366(lv){ const n = Math.min(6, Math.max(1, Math.round(+lv) || 1)); return `<span class="lad366" style="--n:${n}" data-lv="${n}" aria-hidden="true"></span>`; }
