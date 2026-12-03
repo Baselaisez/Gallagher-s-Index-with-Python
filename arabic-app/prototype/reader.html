@@ -766,6 +766,9 @@
   /* (v367-S) the Harfler page's 97 closed rows: those off screen are not laid out (their Arabic shaped) until scrolled near —
      the page's first layout was 111 ms at 4× CPU. Same rows, same order; a row's size is remembered once seen. */
   .j365h:not([open]) { content-visibility: auto; contain-intrinsic-size: auto 46px; }
+  /* (v368-S) the Jumla lab's word cards (12 words: ~750 nodes, 46 KB of Arabic) are laid out only near the screen — the typed reading's
+     last paint was a 128-ms layout at 4× CPU. Same cards, same order; a card's height is remembered once seen. */
+  #jumlaOut .vlist > li { content-visibility: auto; contain-intrinsic-size: auto 280px; }
   .vhead { display: flex; align-items: baseline; gap: var(--s2); flex-wrap: wrap; }
   .vhead .vn { font-size: var(--t-xs); color: var(--ink-soft); font-variant-numeric: tabular-nums;
     min-width: 1.2rem; }
@@ -18966,7 +18969,12 @@ function roughGloss(rows, lang){
    paths (typing, the first open) step it in ~24-ms slices (Jumla367.run): the words' skeleton paints after the analysis, the
    cards fill one by one, and the finished string is the one the one-shot render writes (tools/jumla_equal.js proves it). */
 function* jumlaGen367(){
-  let tv368 = null; try { tv368 = Typed368.pre(conjState.jumla); } catch (e) { tv368 = null; }   // (v368-N) typed without vowels: the vowelling engine reads it first (Typed368)
+  /* (v368-S) a sentence typed bare is vowelled first (Typed368.pre: one DabtEngine.vowel call, 0.15–0.3 s at 4× CPU, which was the reading's
+     longest task): its bare analysis runs as a task of its own first (the words' lookups are then remembered and the vowelling's own analysis
+     reads them), the vowelling as the next. Same calls, same answer (tools/jumla_equal.js; the typed evals' totals); a yield with no rows paints nothing. */
+  { const s0 = String(conjState.jumla || ""); if (s0.length >= 4 && Typed368._k !== s0 && Typed368.bare(s0)) { try { SentenceAnalyzer.analyze(s0); } catch (e) {} yield { h: "", rows: [], i: -1 }; } }
+  let tv368 = null; try { tv368 = Typed368.pre(conjState.jumla); } catch (e) { tv368 = null; }
+  if (tv368) yield { h: "", rows: [], i: -1 };   // (v368-N) typed without vowels: the vowelling engine reads it first (Typed368)
   const rows = SentenceAnalyzer.analyze(tv368 ? tv368.text : conjState.jumla);
   if (!rows.length) return null;
   const lang = state.uiLang === "tr" ? "tr" : "en";
@@ -19110,6 +19118,7 @@ function* jumlaGen367(){
     // reading under it and the model's vote (if that is all there is for
     // the office) badged OUTSIDE the line.
     let mb = null; try { mb = Murib.line(rows, i); } catch (e) {}
+    yield { h, rows, i };   /* (v368-S) the word's line (up to 0.2 s at 4× CPU where a concealed doer is read: TaqdirEngine.ghosts) and its card's reasons in two tasks; same calls, same order */
     h += `<li class="vrow${r.sure ? "" : " guess"}">
       <div class="vhead"><span class="vn">${i + 1}</span>
         <span class="vw" lang="ar" dir="rtl">${escapeAttr(r.w)}</span>${
@@ -19160,7 +19169,7 @@ const Jumla367 = {
       catch (e) { this.busy = 0; renderJumlaOut(); this.done(); return; }
       if (r.done) { this.busy = 0; renderJumlaOut({ s367: s, lang367: lang, h: r.value }); this.done(); return; }
       /* the skeleton paints at once, then at most every 200 ms (each paint is a layout: painting every slice cost a third more) */
-      const now = performance.now(); if (last && (!painted || now - painted > 200 || window.__QISSA_JUMLA367_B)) { o.innerHTML = this.skel(last); painted = now; }
+      const now = performance.now(); if (last && last.rows.length /* (v368-S) the vowelling's own steps paint nothing */ && (!painted || now - painted > 200 || window.__QISSA_JUMLA367_B)) { o.innerHTML = this.skel(last); painted = now; }
       next367(tick); };
     let painted = 0; tick(); },
   /* the score lines' slices stand aside while a reading is being drawn (they were sharing the thread with it) */
@@ -20104,7 +20113,7 @@ function renderLabBody0(){
     Relax.laterUntil334("irab-cv2", b => { if (!Jumla367.idle()) return false; if (!Warm341.step(b, 0)) return false; if (!IrabModel._cv) { const p = IrabModel._cvP341 || (IrabModel._cvP341 = IrabModel.cvPlan()); if (!IrabModel.cvStep341(p, b)) return false; IrabModel.cvFinish(p); IrabModel._cvP341 = null; } return IrabModel.accuracyStep341(b); },
       () => { const cv = IrabModel._cv, acc = IrabModel.accuracy(); return { top1: cv.top1, top2: cv.top2, n: cv.n, folds: cv.folds, r: acc.top1 }; },   /* (wave 113) one fold per task; (v341-S) a fold in ~24-ms slices, accuracy() a sentence a step */
       v => { const el = document.getElementById("jumlaScore"); if (!el) return; el.textContent = v ? ui().mlScore.replace("{n}", v.n).replace("{k}", v.folds).replace("{a}", Math.round(v.top1 * 100)).replace("{b}", Math.round(v.top2 * 100)).replace("{r}", Math.round(v.r * 100)) : "…"; }, { persist: true, budget: 24 });   /* (wave 32p; v334-S 40 ms slices; v341-S 24) */
-    Relax.laterUntil334("tagger-eval", b => Jumla367.idle() && Warm341.step(b, 0) && SarfTagger.evalStep334(b) && IsmTagger.evalStep334(b), () => { const v = SarfTagger.evalUnseen(), i = IsmTagger.evalUnseen(); return { v: { top1: v.top1, top2: v.top2, examples: v.examples, roots: v.roots }, i: { top1: i.top1, top2: i.top2, examples: i.examples, roots: i.roots, shapes: i.shapes } }; },
+    Relax.laterUntil334("tagger-eval", b => Jumla367.idle() && Warm341.step(b, 0) && Arb368.lemStep368(b) /* (v368-S) */ && SarfTagger.evalStep334(b) && IsmTagger.evalStep334(b), () => { const v = SarfTagger.evalUnseen(), i = IsmTagger.evalUnseen(); return { v: { top1: v.top1, top2: v.top2, examples: v.examples, roots: v.roots }, i: { top1: i.top1, top2: i.top2, examples: i.examples, roots: i.roots, shapes: i.shapes } }; },
       r => { const line = document.getElementById("mlTagLine"); if (!line || !r) return; const pc = x => Math.round(x * 100); const v = r.v, i = r.i;
         line.textContent = ui().tagScore.replace("{v}", pc(v.top1)).replace("{v2}", pc(v.top2)).replace("{vn}", v.examples).replace("{vr}", v.roots)
           .replace("{i}", pc(i.top1)).replace("{i2}", pc(i.top2)).replace("{in}", i.examples).replace("{ir}", i.roots).replace("{is}", i.shapes); }, { persist: true, delay: 120 });
@@ -53582,6 +53591,14 @@ class Arb368 {
   static lemMap(){ const F = RootFinder.lexFreq333(); if (this._lm && this._lmFor === F) return this._lm; const seen = new Set(), A = new Map();
     for (const st of (typeof STORIES === "undefined" ? [] : STORIES)) { const g = st.glossary || {}; for (const lex in g) { if (seen.has(lex)) continue; seen.add(lex); const n = F.get(lex) || 0, e = g[lex]; if (n && e && e.lemma) { const k = String(e.lemma).split(/[()\s،]/)[0].normalize("NFC"); A.set(k, (A.get(k) || 0) + n); } } }
     this._lm = A; this._lmFor = F; return A; }
+  /* (v368-S) the same map built a story a step, after the Jumla lab's first reading (its score lines' chain): the first typed bare sentence
+     built it inside its vowelling (57 ms at 4× CPU). Same loop, same order, same map; lemMap() still builds it whole if asked first. */
+  static _lmP368 = null;
+  static lemStep368(b){ try { const F = RootFinder.lexFreq333(); if (this._lm && this._lmFor === F) return true;
+    const P = (this._lmP368 && this._lmP368.F === F) ? this._lmP368 : (this._lmP368 = { F, i: 0, seen: new Set(), A: new Map() }), L = typeof STORIES === "undefined" ? [] : STORIES, t0 = performance.now(), seen = P.seen, A = P.A;
+    while (P.i < L.length) { const g = L[P.i++].glossary || {}; for (const lex in g) { if (seen.has(lex)) continue; seen.add(lex); const n = F.get(lex) || 0, e = g[lex]; if (n && e && e.lemma) { const k = String(e.lemma).split(/[()\s،]/)[0].normalize("NFC"); A.set(k, (A.get(k) || 0) + n); } }
+      if (performance.now() - t0 > (b || 20)) return false; }
+    this._lm = A; this._lmFor = F; this._lmP368 = null; return true; } catch (e) { return true; } }
   static lemN(l){ try { return this.lemMap().get(String(l || "").split(/[()\s،]/)[0].normalize("NFC")) || 0; } catch (e) { return 0; } }
   static feats(e, b, vf, nf, tense, npos, prKind, pb, nb, pre, i){
     const f = ["bias", "eng:" + e];
