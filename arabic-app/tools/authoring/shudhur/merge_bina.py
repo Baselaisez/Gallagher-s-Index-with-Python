@@ -90,6 +90,9 @@ for k in sorted(x for x in used if x and x not in g["entries"]):
     for f_ in sorted(_glob.glob(os.path.join(ROOT, "content/samples/*/glossary.json"))):
         e_ = J(f_)["entries"].get(k)
         if e_: g["entries"][k] = dict(e_, **GL.get(k, {})); add.append(k); break   # (alf365, agent 3) a NEW entry whose shelf gloss names another story's sense («man; (here) sons») takes the kit's plain gloss
+    else:   # (v368-Sh) a key no package owns yet, set by segfix_bina's "lex" (a NEW particle: the builder's particle path keeps the engine's key): the kit's own lexicon entry
+        e_ = next((v_ for v_ in J(os.path.join(os.path.dirname(os.path.abspath(__file__)), "lex_bina.json")).values() if isinstance(v_, dict) and v_.get("key") == k), None)
+        if e_: g["entries"][k] = dict({x_: y_ for x_, y_ in e_.items() if x_ != "key"}, **GL.get(k, {})); add.append(k)
 W(f"{PKG}/glossary.json", g)
 m, bm = J(f"{PKG}/morphology.json"), J(f"{src}/morphology.json")
 addv = [k for k in bm["verbs"] if k not in m["verbs"] and k in used]
