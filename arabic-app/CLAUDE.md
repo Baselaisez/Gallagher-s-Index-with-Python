@@ -19849,3 +19849,39 @@ door» PASS. `check_i18n` clean (no new string); `inventory.py --check` 0 change
 for it too); no quiet-machine repeat; no real phone (the pictures at a real 3× screen, the bitmap pass on a slow phone's idle time). The
 pictures were judged by me alone at 104 px — the owner's and the hoca's eye is owed (the list above; and every `shows` / `why` line is
 mine). Courses keep the Figma lamp and pen. Not tried: a late slice for `COVERS369`, building fewer cards at boot.
+
+## v369 merge — three branches on the development branch (2026-12-03)
+
+On `7c66c17` + trace (`4ad04e6`), scratch `…/scratchpad/v369/merge/` (PROGRESS.md is the trace; every figure below is from a log named there).
+**Merges.** (1) `tmp/typed369-ml` → 527e00b: smoke — the ṣarf-books floor keeps the v368 merge's measured 1,111 with the branch's heading-based
+passive probe; inventory sizes regenerated. (2) `tmp/typed369-n` → 612edcc: `jumlaGen367` — v368-S's yield after `Murib.line` kept, then
+`Yaqin369.card` and the `<li>` (same calls, same order); the «v369-roles» block (its CAL line is 34 kB, so `stack_merge.sh` took the hunk for
+data) put whole after «v369-vowel»; the branch's check block moved before the v366-D comment. (3) `tmp/design369` → 723275f: the Door369 /
+v369-P blocks (the generated COVERS369 line is 173 kB: same trap) put whole after «v369-roles»; the door's in-place edits and CSS auto-merged
+(`verify_merge.py`: each branch's code delta exactly). Blocks before «v366-D BEGIN»: … v368-M, v369-vowel, v369-roles, v369-D, v369-P.
+**Stepped = one-shot.** T1's `Tashkil369` wraps `DabtEngine.vowel`, which `Typed368.pre` calls inside v368-S's own step: both kept. «v368-S —
+speed X» PASS on the merged tree («typed: 29 steps (the first two without rows), stepped = one-shot»).
+**After the merges.** The «All» refit chain: IrabModel / bāb / figure / closed spellings unchanged (gates rc 0); `figure_feats.json` moves in one
+row (wasiyyat-abi-hanifa-samti 9:s58), its model unchanged. (The v368 script also re-ran `train_arb.py --write`, which is not in the chain: its new
+weights were reverted.) `Yaqin369.CAL` re-fitted on the TRAIN sūras over the merged vowelling, as both v369-T handoffs asked (1,001 cells, 44
+certain; was 883 / 33); `Nahw369.SEAT` kept (rows read with SEAT active count only the seats it leaves unnamed). One seam fixed: the «?» chip's
+hit area was 42 px (inset −10 on a 24 px box with a 1 px border) — «v351 — the design pass» failed once T1's tiers reached the Jumla lab's
+default bare sentence; now −11 px (1ce8815). release guards (one by one, the tracked hadith reader not rebuilt): green except `validate` on
+`shudhur-al-dhahab` (19 «segment lex 'pron-*' not in glossary.json», content untouched by this merge: the Shudhūr agent's package).
+**The four runners, read ONCE at the end on efa77b2** (nothing changed after): DEV typed roles bare 455 / 608 right-or-offered (first 69.9 %),
+held 381 / 412; DEV vowels 68.58 % · endings 78.59 / 73.19 % · certain 97.27 % at 17.53 % (== T1). LOCKED vowels: certain 99.46 % at 22.19 %,
+offered 88.31 %, whole 77.37 % (== T1). LOCKED roles: bare first 70.2 % (T2 68.8), offered 86.6 % (84.9), certain 614 / 617 = 99.5 % at 14.2 %
+(T2 231 / 231 at 5.3 %); vowelled 76.1 % (=), 90.3 % (89.8), certain 875 / 881 = 99.3 % at 20.2 % (795 / 800 = 99.4 % at 18.4 %). **The check
+«v369-T roles» pins 100 % / 100 % (bare) and 99.4 % (vowelled certain): it will fail on those three** — DEV had predicted it (bare certain
+587 / 592 after the re-fit; a stricter bar did not remove the misses, `simcal.py`), and it was decided before the read not to weaken the pins:
+the owner / main conversation decides. The brief's targets (≥ 98 % roles, ≥ 99 % vowels marked certain) are met.
+**Shelf** (`measure.sh`): roles 40,182 / 6,240 / 7,339 (== T2), class contra 4,788, Qawāʿid false alarms 48, learner full 84.96 % (== T1), harf
+3,123 / 3,090 / 33 / 0, audit 1,415 — no engine worse than both branches.
+**Speed, merged vs 7c66c17, alternated, UNDER LOAD (2.0–2.9: the Shudhūr agent's suite)** — typed 12 words («v367», 3 runs of the base, 6 of the
+merged): whole 959–1,163 → 965–1,418 ms, skeleton 396–427 → 455–515; the check failed 1 of 3 on the base, 4 of 6 merged; in the page at 4× the first
+sentence's `Murib.line` +25–65 ms (Nahw369's post-pass), `DabtEngine.vowel` +13–18 (`Tashkil369.pass` 7–11), `Yaqin369.card` 3–4, later
+sentences equal. Door (v369-P's `meas.js`, 3 + 3): usable 1,050 → 1,255 ms, style 290 → 442, heap after boot 184 → 195 MB; scrolling better
+(page long-task sum 569 → 123). Not fixed: reported, a quiet repeat is owed. «first run asks the level once» (list view): PASS alone on both
+trees (2 + 3) and in the door subset in order; the one failure on record (v368-S `door_list.log`) did not come back — not traced to a branch.
+**Subsets run** (no whole suite): door 71 + v368-D + v369-D in the list view 69 / 4 and the rows view 70 / 3 (the subset's own «back to library»,
+«premium L4 sibling», «v340 sheet frame»; v351 in the list run before the chip fix); 25 engine patterns 108 / 0. READY FOR WHOLE SUITE.
