@@ -395,3 +395,30 @@ chapter 61 merged (6 s / 101 t, 72 corrections), in triage.
 
 **Next:** the v369 merge report → whole suite alone (Shudhūr paused at a chapter boundary) → push → CI → builds. **Waiting on people:**
 the 13 pictures for the hoca / owner, the voice sample, the hoca's reviews, rights notes (SadeedDiac; Shamela 86 edition).
+
+
+## 2026-12-03 19:40 UTC — v369 locked reads done; the owner re-pinned the roles check; whole suite 689 / 5 — not pushed
+
+**v369 merge report** (scratch `v369/merge/`, commits `527e00b` `612edcc` `723275f` `1cebba3` `1ce8815` `efa77b2` `ff8ec76`). Locked runners,
+read once each on `efa77b2`: vowels certain 99.46 % right at 22.19 % coverage, offered 88.31 %, first 77.37 % (= T1 branch); roles bare
+first 70.2 %, offered 86.6 %, **certain 614 / 617 = 99.5 %** (branch 231 / 231 = 100 %); vowelled first 76.1 %, offered 90.3 %, certain
+875 / 881 = 99.3 % (branch 795 / 800 = 99.4 %). The check's pins (100 % / 100 % / 99.4 %) would fail.
+
+**The owner, ≈18:50 (asked whether to re-pin, hold v369, or mark fewer words):** «Use measured figures». → `17cc8d2`: the roles check
+pinned to the one final read (bare certain 99.5 % of ≥ 617, vowelled 99.3 % of ≥ 881; first / offered floors raised). The earlier pins
+came from a set read seven times; a fresh locked set is owed in v370.
+
+**Whole suite on `a0a9162`** (alone, quiet, Shudhūr paused, 18:45–19:36): **689 PASS / 5 FAIL**, so **not pushed**:
+- «wave 190» — «لا» before the passive: {"passive":"تُكْتَبُ/raf","nida":"تُخْدَعُ/jazm","active":"تَضْرِبِ/jazm"} — engine, new on the merge.
+- «v332» naʿt agreement: case-mismatched «نَعْتٌ» lines 114, where the check allows ≤ 20 — engine, new on the merge.
+- «v358» Alfiyya course speed: unit 144 ms against a 125 budget.
+- «v362» windowed chapter render speed (jump 107, synthetic jump 188).
+- «v367» typed sentence speed: first reading 10,322 ms (worst task 615), whole 1,420 ms.
+A fix agent started 19:38 (scratch `v369/fix/`): cause per branch, engine fixes without loosening any check, real speed cuts (Nahw369's
+post-pass and Tashkil369 off the first reading's path), then «READY FOR WHOLE SUITE» → whole suite alone → push.
+
+**v368-Sh:** chapter 61 committed `e9da5a1` (6 s / 101 t, 72 corrections). Chapters 50–61: 64 sentences, 1,007 tokens; all 37 audit
+records judged E. Three wrong glossary links caught before merge (شَحَا, دَالّ, حَجَا) and a key check `keychk.py` added. Left unrepaired in
+committed chapters (kept byte-identical): 23:s4:11/14 «مَنْ», 28:s2:1, 28:s3:15/28 «لَا» on the general key; 28:s3:38 «ضَارَّكَ» → «ضَرّ»;
+33:s2:10 «أَقْرَى» → «أَقْرَع». Resumed 19:39 for chapters 62–69 (the end of the matn). For the hoca: Qurʾān verses in chapters 53+ are vowelled
+by us, not yet checked against a muṣḥaf.
