@@ -3428,6 +3428,119 @@ table.irab-sheet td.w small { display: block; overflow-wrap: anywhere; }
 #s365q { padding: 0 var(--s3); border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); color: var(--ink); font: var(--t-md) var(--ui-font); }
 @media (max-width: 380px) { table.irab-sheet th, table.irab-sheet td { padding-inline: .22rem; } table.irab-sheet th { letter-spacing: .04em; } }
 /* v366-D end */
+/* v368-D — the door: levels down, stories across (CLAUDE.md «v368-D»; code: Door368). One section per level, a row of cards that slides
+   sideways under the finger on a phone (scroll-snap, no script on scroll) and is a grid from 861 px; the shelves and the courses after
+   them are rows of the same kind. Tokens only. A section off screen is not laid out (content-visibility), a card has ONE height, so a
+   card that fills in later moves nothing. */
+#story.rows368 .lv368, #story.rows368 .sh368 { margin: 0 0 var(--s3); content-visibility: auto; contain-intrinsic-size: auto calc(18.75rem + 3px); }
+#story.rows368 .sh368h { margin: var(--s5) 0 var(--s1); }
+.lh368 { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "h you all" "c c all"; align-items: center; align-content: center; column-gap: var(--s2); height: 3rem; font-family: var(--ui-font); }
+.lt368 { grid-area: h; margin: 0; display: flex; align-items: baseline; gap: var(--s2); min-width: 0; font: 700 var(--t-lg)/1.3 var(--ui-font); color: var(--ink); letter-spacing: 0; text-transform: none; }
+.lt368 small { font: 500 var(--t-sm)/1.3 var(--ui-font); color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lt368 .lad366 { align-self: center; width: 28px; height: 16px; margin-inline-end: 0; }
+.lt368 .ar { font: 1.25rem/1.4 var(--ar-font); }
+.lv368[data-lvb="1"] { --lvlc: var(--lvl1); } .lv368[data-lvb="2"] { --lvlc: var(--lvl2); } .lv368[data-lvb="3"] { --lvlc: var(--lvl3); } .lv368[data-lvb="4"] { --lvlc: var(--lvl4); }
+.lv368 .lt368 .lad366 { color: var(--lvlc, var(--accent)); }
+.you368 { grid-area: you; justify-self: start; padding: 2px var(--s2); border-radius: var(--r-full); background: var(--accent); color: var(--accent-ink); font: 700 var(--t-xs)/1.4 var(--ui-font); white-space: nowrap; }
+.lc368 { grid-area: c; font: var(--t-xs)/1.4 var(--ui-font); color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.all368 { grid-area: all; min-height: var(--tap); min-width: var(--tap); padding: 0 var(--s1) 0 var(--s3); border: 0; background: none; cursor: pointer; white-space: nowrap;
+  font: 600 var(--t-sm) var(--ui-font); color: color-mix(in srgb, var(--accent) 72%, var(--ink)); border-radius: var(--r-md); }
+.all368:focus-visible, .more368:focus-visible, #story.rows368 .cd368:focus-visible, .tx368:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.row368 { display: flex; gap: var(--s3); margin: var(--s1) -1.1rem 0; padding: 3px 1.1rem var(--s2); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding-inline: 1.1rem;
+  overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.row368::-webkit-scrollbar { display: none; }
+.it368 { flex: none; display: flex; width: min(66vw, 17rem); scroll-snap-align: start; }
+.it368.end368 { width: min(38vw, 9rem); }
+/* the card: cover, the Arabic title large in a two-line field, one line of summary, the ladder · length · access */
+#story.rows368 .cd368 { --ch: 15rem; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; align-content: start; width: 100%; height: var(--ch); min-height: 0; margin: 0; padding: 0;
+  position: relative; overflow: hidden; text-align: start; cursor: pointer; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); color: var(--ink); font-family: var(--ui-font);
+  box-shadow: var(--btn-sh2); animation: none; content-visibility: auto; contain-intrinsic-size: auto 15rem; transition: border-color var(--dur-fast) var(--ease); }
+#story.rows368 .cd368::before { content: ""; position: absolute; z-index: 2; inset-block: 0; inset-inline-start: 0; width: 4px; background: var(--lvlc, var(--line)); }
+#story.rows368 .bk368[data-lvlc="1"] { --lvlc: var(--lvl1); } #story.rows368 .bk368[data-lvlc="2"] { --lvlc: var(--lvl2); } #story.rows368 .bk368[data-lvlc="3"] { --lvlc: var(--lvl3); } #story.rows368 .bk368[data-lvlc="4"] { --lvlc: var(--lvl4); }
+#story.rows368 .cd368:hover { border-color: var(--accent); transform: none; }
+#story.rows368 .cd368 .cover { grid-area: auto; display: block; position: relative; height: 5.25rem; min-height: 0; margin: 0; border-radius: 0; border-bottom: 1px solid var(--line);
+  background-repeat: no-repeat; background-size: auto 100%; background-position: left center; background-color: color-mix(in srgb, var(--lvlc, var(--accent)) 11%, var(--panel)); }
+#story.rows368 .cd368.ph368::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 5.25rem; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--lvlc, var(--accent)) 11%, var(--panel)); }
+#story.rows368 .cd368 .t { grid-area: auto; z-index: auto; display: grid; align-content: center; justify-content: stretch; height: 4.8rem; min-height: 0; margin: var(--s1) var(--s3) 0 calc(var(--s3) + 4px); padding: 0; overflow: hidden;
+  font: 1.5rem/1.6 var(--ar-font); direction: rtl; text-align: right; background: none; border: 0; color: var(--ink); }
+#story.rows368 .cd368.t0 .t { font-size: 1.8rem; line-height: 1.33; }
+#story.rows368 .cd368.t2 .t { font-size: 1.3rem; line-height: 1.75; }
+#story.rows368 .cd368.t3 .t { font-size: 1.05rem; line-height: 1.5; }
+#story.rows368 .cd368 .t::after { content: none; }
+#story.rows368 .cd368 .s { margin: 0 var(--s3) 0 calc(var(--s3) + 4px); font: var(--t-sm)/1.45 var(--ui-font); color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#story.rows368 .cd368 .meta-row { align-self: end; display: flex; flex-wrap: nowrap; align-items: center; gap: var(--s2); min-width: 0; margin: 0 var(--s3) var(--s3) calc(var(--s3) + 4px); overflow: hidden; }
+#story.rows368 .cd368 .meta-row .chip { flex: none; margin: 0; font-size: var(--t-xs); line-height: 1.5; white-space: nowrap; }
+#story.rows368 .cd368 .chip.src, #story.rows368 .cd368 .chip.ch368, #story.rows368 .cd368 .chip.rd368, #story.rows368 .cd368 .chip.newwords, #story.rows368 .cd368 .chip.done,
+#story.rows368 .cd368 .meta-row.fw .ac368, #story.rows368 .cd368 .ln368, #story.rows368 .lv368 .cd368 .lw368, #story.rows368 .bk368 .lx368, #story.rows368 .cd368 .progress { display: none; }
+#story.rows368 .cd368 .chip.level { padding-inline: var(--s2); }
+#story.rows368 .lv368 .cd368 .chip.level { padding-inline: 0; border-color: transparent; background: transparent; } #story.rows368 .lv368 .cd368 .chip.level .lad366 { margin-inline-end: 0; }
+#story.rows368 .cd368 .chip.level .lad366 { margin-inline-end: .3em; }
+#story.rows368 .cd368 .chip.len368, #story.rows368 .cd368 .chip.ac368 { border-color: transparent; background: transparent; padding-inline: 0; color: var(--ink-soft); }
+#story.rows368 .cd368 .chip.ac368 { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+#story.rows368 .cd368 .chip.ac368.pr { color: color-mix(in srgb, var(--gold) 70%, var(--ink)); font-weight: 700; }
+#story.rows368 .cd368 .chip.len368 + .chip.ch368 + .chip.ac368::before { content: "\00b7\00a0"; }
+#story.rows368 .cd368 .chip.newchip { position: absolute; z-index: 1; top: var(--s2); inset-inline-end: var(--s2); }
+/* read: a check; in progress: the ring (the story in hand: the accent's) — on the cover's calm end */
+.ok368, .rg368 { position: absolute; inset-block-end: var(--s2); inset-inline-end: var(--s2); width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--panel); box-shadow: 0 0 0 1px var(--line); }
+.ok368 { background: var(--ok); color: var(--panel); box-shadow: none; } .ok368 svg { width: 16px; height: 16px; }
+.rg368 .ring366 { width: 22px; height: 22px; } .rg368.cur .ring366 .fg { stroke: var(--accent); } .rg368.cur { box-shadow: 0 0 0 2px var(--accent); }
+/* a course's card: the book's name on the field, what it is under it */
+#story.rows368 .co368 .cover { display: grid; place-items: center; background-image: var(--arabesque); background-size: 56px; background-repeat: repeat; background-color: color-mix(in srgb, var(--accent) 9%, var(--panel)); }
+#story.rows368 .co368 .cover span { font: 1.7rem/1.6 var(--ar-font); color: var(--ink); }
+#story.rows368 .co368 .t.tu368 { direction: inherit; text-align: start; height: auto; margin-top: var(--s3); font: 700 var(--t-md)/1.3 var(--ui-font); }
+#story.rows368 .co368 .s { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; margin-top: var(--s1); }
+.more368 { width: 100%; height: 15rem; display: grid; place-content: center; justify-items: center; gap: var(--s1); padding: var(--s3); cursor: pointer; text-align: center;
+  border: 1.5px dashed var(--line); border-radius: var(--radius); background: transparent; color: color-mix(in srgb, var(--accent) 72%, var(--ink)); font-family: var(--ui-font); }
+.more368 b { font-size: var(--t-sm); } .more368 small { font-size: var(--t-xs); color: var(--ink-soft); } .more368 span { font-size: var(--t-lg); line-height: 1; }
+/* the level pills narrow the rows; a level filter leaves the cross-level shelves aside */
+#story.rows368[data-lvf="1"] .lv368:not([data-lvb="1"]), #story.rows368[data-lvf="2"] .lv368:not([data-lvb="2"]), #story.rows368[data-lvf="3"] .lv368:not([data-lvb="3"]), #story.rows368[data-lvf="4"] .lv368:not([data-lvb="4"]),
+#story.rows368[data-lvf="1"] .sh368, #story.rows368[data-lvf="2"] .sh368, #story.rows368[data-lvf="3"] .sh368, #story.rows368[data-lvf="4"] .sh368,
+#story.rows368[data-lvf="1"] .sh368h, #story.rows368[data-lvf="2"] .sh368h, #story.rows368[data-lvf="3"] .sh368h, #story.rows368[data-lvf="4"] .sh368h { display: none; }
+/* «see all»: the list's head */
+.lb368r { margin-top: 0; } .lbh368 { flex: 1; min-width: 0; margin: 0; display: block; font: 700 var(--t-md)/1.3 var(--ui-font); color: var(--ink); }
+.lbh368 small { display: block; font: 400 var(--t-xs)/1.4 var(--ui-font); color: var(--ink-soft); } #setView368 button { flex: 1; } .lb368 svg { transform: none; }
+.tx368 { display: none; }
+:root { --filt368: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 7h10M18 7h2M4 17h2M10 17h10'/%3E%3Ccircle cx='16' cy='7' r='2'/%3E%3Ccircle cx='8' cy='17' r='2'/%3E%3C/svg%3E"); }
+@media (max-width: 860px) {
+  /* the level pills: the numbers alone (the names are the sections' headings), so all of them show at 360 px */
+  .lv-pill .pl368 { display: none; } .lv-pill { min-width: var(--tap); padding: 0 var(--s3); }
+  #story.rows368 .lib-filter { gap: var(--s1); } #story.rows368 .lv-pills { gap: var(--s1); } #story.rows368 .lv-pill { min-width: var(--tap); padding: 0 var(--s2); }
+  #story.rows368 #libFilterRow:not(.lb368r) #libFilter { width: var(--tap); padding: 0; justify-content: center; }
+  #story.rows368 #libFilterRow:not(.lb368r) #libFilter svg { display: none; }
+  #story.rows368 #libFilterRow:not(.lb368r) #libFilter span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #story.rows368 #libFilterRow:not(.lb368r) #libFilter::before { content: ""; width: 20px; height: 20px; background: currentColor;
+    -webkit-mask: var(--filt368) center / contain no-repeat; mask: var(--filt368) center / contain no-repeat; }
+  /* Today's lesson in one row: ring · «Today's lesson n/4» · the primary button · the opener; the steps open under it */
+  #story.rows368 .today-card { grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: var(--s2); padding: var(--s2) var(--s2) var(--s2) var(--s3); }
+  #story.rows368 .today-card .tc-head { grid-column: 1; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "ring h" "ring goal"; }
+  #story.rows368 .today-card .tc-head .goal-card { padding: 2px; } #story.rows368 .today-card .tc-head .goal-ring { width: 40px; height: 40px; } #story.rows368 .today-card .tc-head .goal-ring > span { width: 31px; height: 31px; }
+  #story.rows368 .today-card .tc-go { grid-column: 2; grid-row: 1; width: auto; min-height: var(--tap); padding: 0 var(--s3); font-size: var(--t-sm); white-space: nowrap; }
+  #story.rows368 .today-card .tc-done { grid-column: 2; grid-row: 1; font-size: var(--t-xs); } #story.rows368 .today-card .tc-done .goal-ring { display: none; }
+  #story.rows368 .today-card .tx368 { grid-column: 3; grid-row: 1; display: grid; place-items: center; width: var(--tap); height: var(--tap); margin-inline-start: calc(-1 * var(--s2)); padding: 0; border: 0; border-radius: var(--r-md); background: none; color: var(--ink-soft); cursor: pointer; }
+  #story.rows368 .today-card .tx368 svg { width: 18px; height: 18px; transform: rotate(90deg); transition: transform var(--dur-fast) var(--ease); }
+  #story.rows368 .today-card.x368 .tx368 svg { transform: rotate(-90deg); }
+  #story.rows368 .today-card:not(.x368) .tc-steps, #story.rows368 .today-card:not(.x368) .tc-first, #story.rows368 .today-card:not(.x368) #statStrip, #story.rows368 .today-card:not(.x368) .tc-done { display: none; }
+  #story.rows368 .today-card .tc-head { grid-row: 1; }
+  #story.rows368 .today-card.x368 .tc-steps, #story.rows368 .today-card.x368 .tc-first { grid-column: 1 / -1; }
+  #story.rows368 .today-card.x368 { padding-inline-end: var(--s3); }
+  #story.rows368 .today-card.x368 .tc-head { grid-column: 1 / -1; grid-row: 1; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "ring h chips" "ring goal goal"; }
+  #story.rows368 .today-card.x368 .tx368 { grid-column: 1 / -1; grid-row: auto; width: 100%; margin-inline-start: 0; display: flex; align-items: center; justify-content: center; gap: var(--s2); font: var(--t-xs) var(--ui-font); }
+  #story.rows368 .today-card.x368 .tx368::after { content: attr(aria-label); }
+  #story.rows368 .today-card.x368 .tc-go { grid-column: 1 / -1; grid-row: auto; width: 100%; }
+  #story.rows368 .door-h { margin-top: var(--s2); }
+  #story.rows368 .continue-card.cc340 { margin-bottom: var(--s3); }
+  #story.rows368 .lib-filter { margin-top: var(--s3); }
+}
+@media (max-width: 380px) { #story.rows368 .cd368 .meta-row { gap: var(--s1); } #story.rows368 .cd368 .meta-row .chip { font-size: .68rem; } .lib-mode header.app > .eyebrow { letter-spacing: .04em; white-space: nowrap; } #story.rows368 .today-card:not(.x368) .tc-head .goal-card { display: none; } #story.rows368 .today-card:not(.x368) .tc-head { grid-template-columns: minmax(0, 1fr); grid-template-areas: "h" "goal"; } }
+@media (min-width: 861px) {
+  #story.rows368 .lv368, #story.rows368 .sh368 { content-visibility: visible; margin-bottom: var(--s5); }
+  .row368 { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--s3) var(--s4); margin: var(--s2) 0 0; padding: 0; overflow: visible; scroll-snap-type: none; }
+  .it368 { width: auto; } .it368.end368 { display: none; }
+  /* a wide screen keeps its sources row above the shelf (.src-shelf): the shelves' story rows are the phone's */
+  #story.rows368 .sh368:not(.co368s), #story.rows368 .sh368h { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .row368 { scroll-behavior: auto; } #story.rows368 .today-card .tx368 svg { transition: none; } }
+/* v368-D end */
 
 </style>
 
@@ -5906,6 +6019,7 @@ function coverArt(st, theme = coverTheme340()){
 
 function renderLibrary(){
   stopPlayAll();
+  const fresh368 = !!CUR || !Door368.booted || Door368.lv !== (state.myLevel || 0); Door368.booted = true; Door368.lv = state.myLevel || 0;   // (v368-D) a door opened anew — the boot, back from a story, a new level — lands on the student's level
   RENDER_GEN++; STORY_RENDER_FLUSH = null; WIN362.reset(); WIN362.story = null;
   CUR = null; GLOSSARY = {}; MORPH = {}; CHAPTERS = [];
   document.body.classList.add("lib-mode");
@@ -5920,31 +6034,12 @@ function renderLibrary(){
   if (pr) pr.addEventListener("click", () => { setPremium(false); renderLibrary(); });
   doorHeader340();
   storyEl.innerHTML = ""; shelf350();
+  const rows368 = Door368.rows(), open368 = Door368.seeing(); storyEl.classList.toggle("rows368", rows368);   // (v368-D) rows: levels down, stories across · open368: «see all» — one level or shelf as the list
   { const old = sheetInner.querySelector(".lib-sort"); if (old) old.remove(); }   // a sort bar the filter sheet borrowed is rebuilt below
   // design wave 9 / 79 / v338, joined in v340: ONE card — the goal ring at the head with the goal line and today's XP, the
   // three stat chips (same ids, same data, one tap into the deck) folded into that head, the lesson's steps under it and one
   // primary button. Every number is read live from deckStats() / state.streak, so the card cannot disagree with the deck.
-  const dStats = deckStats();
-  const lsSteps = lessonSteps();
-  const lsFresh = !state.deck.length && !Object.values(state.progress || {}).some(p => p && Object.keys(p).length);
-  storyEl.insertAdjacentHTML("beforeend", todayCardHtml(lsSteps, lsFresh));
-  document.getElementById("goalCard").addEventListener("click", () => openDeck());
-  bindTodayCard(lsSteps);
-  const strip = document.createElement("div");
-  strip.className = "stat-strip mini in-card";
-  strip.id = "statStrip";
-  const tile = (k, n, lbl, ar, ic) =>
-    `<button class="st-tile" data-st="${k}" title="${escapeAttr(lbl)}"><span class="st-ar" lang="ar">${ar}</span><span class="st-i">${IconSet.svg(ic, true)}</span>` +
-    `<span class="st-n">${n}</span><span class="st-l">${lbl}</span></button>`;
-  strip.innerHTML =
-    tile("streak", state.streak.days || 0, ui().statStreak, "مُوَاظَبَة", "fire") +
-    tile("due", dStats.due, ui().statDue, "مُرَاجَعَة", "deck") +
-    tile("known", dStats.mature, ui().statKnown, "مَحْفُوظ", "checkc");
-  strip.querySelectorAll("[data-st]").forEach(b2 =>
-    b2.addEventListener("click", () => openDeck()));
-  document.querySelector("#todayCard .tc-head").appendChild(strip);
-  // «Continue reading»: the dark hero of the design — the chapter and level, the Arabic title large, the translated title,
-  // the sentences read as a bar, a round play button; it is the Read step's target, so the step itself just says «continue».
+  const hero368 = () => {
   const lastSt = continueStory();
   if (lastSt) {
     const { total, read } = storyStats(lastSt);
@@ -5967,9 +6062,36 @@ function renderLibrary(){
     storyEl.insertAdjacentHTML("beforeend", `<h2 class="door-h" id="contH">${ui().continueReading}</h2>`);
     storyEl.appendChild(hero);
   }
+  };
+  if (rows368) hero368();   // (v368-D) the story in hand leads the rows; Today's lesson follows it as one row
+  if (!open368) {
+  const dStats = deckStats();
+  const lsSteps = lessonSteps();
+  const lsFresh = !state.deck.length && !Object.values(state.progress || {}).some(p => p && Object.keys(p).length);
+  storyEl.insertAdjacentHTML("beforeend", todayCardHtml(lsSteps, lsFresh));
+  document.getElementById("goalCard").addEventListener("click", () => openDeck());
+  bindTodayCard(lsSteps);
+  const strip = document.createElement("div");
+  strip.className = "stat-strip mini in-card";
+  strip.id = "statStrip";
+  const tile = (k, n, lbl, ar, ic) =>
+    `<button class="st-tile" data-st="${k}" title="${escapeAttr(lbl)}"><span class="st-ar" lang="ar">${ar}</span><span class="st-i">${IconSet.svg(ic, true)}</span>` +
+    `<span class="st-n">${n}</span><span class="st-l">${lbl}</span></button>`;
+  strip.innerHTML =
+    tile("streak", state.streak.days || 0, ui().statStreak, "مُوَاظَبَة", "fire") +
+    tile("due", dStats.due, ui().statDue, "مُرَاجَعَة", "deck") +
+    tile("known", dStats.mature, ui().statKnown, "مَحْفُوظ", "checkc");
+  strip.querySelectorAll("[data-st]").forEach(b2 =>
+    b2.addEventListener("click", () => openDeck()));
+  document.querySelector("#todayCard .tc-head").appendChild(strip);
+  if (rows368) Door368.today();
+  }
+  // «Continue reading»: the dark hero of the design — the chapter and level, the Arabic title large, the translated title,
+  // the sentences read as a bar, a round play button; it is the Read step's target, so the step itself just says «continue».
+  if (!rows368 && !open368) hero368();
   // Cards waiting for review are surfaced where the reader already is, instead
   // of hoping they think to open the deck.
-  const due = dueCards().length;
+  const due = open368 ? 0 : dueCards().length;
   if (due) {
     const nudge = document.createElement("button");
     nudge.className = "review-nudge";
@@ -5979,7 +6101,7 @@ function renderLibrary(){
   }
   // (v340) the filter row: level pills that scroll sideways, and — on a phone — one «Filter» button; sort, your level, the
   // newest chip and the sources live in the sort bar, which a phone shows in that button's sheet (same element, same ids)
-  storyEl.appendChild(levelPills340());
+  if (open368) { storyEl.appendChild(Door368.backBar()); storyEl.dataset.lvf = ""; } else storyEl.appendChild(levelPills340());
   const sortBar = document.createElement("div");
   sortBar.className = "lib-sort";
   const fresh = STORIES.filter(isNewStory).length;
@@ -5999,11 +6121,11 @@ function renderLibrary(){
   const mlc = sortBar.querySelector("#myLevelChip");
   if (mlc) mlc.addEventListener("click", () => openLevelPicker());
   storyEl.appendChild(sortBar);
-  storyEl.appendChild(renderSourceShelf());
-  if (!state.premium && premiumIds().length) storyEl.insertAdjacentHTML("beforeend", `<p class="free-line" id="freeLine">${escapeAttr(ui().freeLine340
+  if (!open368) storyEl.appendChild(renderSourceShelf());
+  if (!open368 && !state.premium && premiumIds().length) storyEl.insertAdjacentHTML("beforeend", `<p class="free-line" id="freeLine">${escapeAttr(ui().freeLine340
     .replace("{n}", Math.min(FREE_ROTATION, premiumIds().length)).replace("{d}", daysLeftInRotation()))}</p>`);
   const have = new Set(state.deck.filter(d => d.type === "word").map(d => d.lex));
-  storiesSorted().filter(st => { const a = activeLibSource(); return !a || sourceOf(st) === a; }).forEach(st => {
+  if (rows368) Door368.build(have); else storiesSorted().filter(st => { const a = activeLibSource(); return (!a || sourceOf(st) === a) && Door368.keep(st); }).forEach(st => {
     const {total, read} = storyStats(st);
     const nw = storyNewWords(st, have);
     const card = document.createElement("button");
@@ -6032,6 +6154,7 @@ function renderLibrary(){
   });
   shelf350();
   closeSheet();
+  if (rows368 && fresh368) { try { window.scrollTo(0, 0); } catch (e) {} Door368.land(); }
 }
 /* (v350-S) #story carries .shelf350 exactly while it holds a .lib-card (the shelf's grid and the reading column's measure key on it).
    It was «#story:has(.lib-card)» — the same family as the page-wide :has() that cost 1.7 s at the door (v347): every change inside
@@ -6065,7 +6188,7 @@ function levelPills340(){
   row.className = "lib-filter"; row.id = "libFilterRow";
   const pill = (v, lbl, al) => `<button class="lv-pill${cur === v ? " on" : ""}" data-lvf="${v}" aria-pressed="${cur === v}"${al ? ` aria-label="${al}" title="${al}"` : ""}>${lbl}</button>`;   /* (v366-D) «4–6» alone named no level */
   row.innerHTML = `<div class="lv-pills" role="group" aria-label="${escapeAttr(U.level)}">${pill("", U.lvAll340)}${[1, 2, 3, 4].filter(b => have.has(b)).map(b =>
-      pill(String(b), b === 4 && top > 4 ? `4–${top}` : `${b} · ${escapeAttr(levelLabel(levelNameOf(b)))}`, b === 4 && top > 4 ? escapeAttr(`${U.level} 4–${top}`) : "")).join("")}</div>
+      pill(String(b), b === 4 && top > 4 ? `4–${top}` : `${b}<span class="pl368"> · ${escapeAttr(levelLabel(levelNameOf(b)))}</span>`, b === 4 && top > 4 ? escapeAttr(`${U.level} 4–${top}`) : escapeAttr(`${U.level} ${b} · ${levelLabel(levelNameOf(b))}`))).join("")}</div>
     <button class="lib-filter-b" id="libFilter" aria-haspopup="dialog">${IconSet.svg("chev")}<span>${U.filter340}</span></button>
     <button class="door-b door-help" id="doorGuide" title="${escapeAttr(U.g351Help)}" aria-label="${escapeAttr(U.g351Help)}" aria-haspopup="dialog"><span aria-hidden="true">?</span></button>`;   /* (v351) the Guide, beside the shelf's filter: the header's row has no room for a fourth round button */
   row.querySelectorAll("[data-lvf]").forEach(b => b.addEventListener("click", () => {
@@ -6094,7 +6217,7 @@ function openDoorSettings340(){
           <button data-set-ui="en" class="${state.uiLang === "en" ? "on" : ""}">English</button>
           <button data-set-ui="tr" class="${state.uiLang === "tr" ? "on" : ""}">Türkçe</button></div></div>
       <div class="set-group"><span class="ls-lbl">${U.setTheme340}</span>${themeCardsHtml()}</div>
-      ${LevelEv344.html()}${Review344.settingsHtml()}${Listen347.settingsHtml()}${Studio347.settingsHtml()}${Guide351.settingsHtml()}`;
+      ${Door368.settingsHtml()}${LevelEv344.html()}${Review344.settingsHtml()}${Listen347.settingsHtml()}${Studio347.settingsHtml()}${Guide351.settingsHtml()}`;
     sheetInner.querySelectorAll("[data-set-ui]").forEach(b => b.addEventListener("click", () => {
       const t = document.querySelector(`#uiLangSeg [data-ui="${b.dataset.setUi}"]`); if (t) t.click();
       openDoorSettings340();
@@ -6103,6 +6226,7 @@ function openDoorSettings340(){
     LevelEv344.bind(draw); Review344.bindSettings(draw);   // (v344)
     Studio347.bindSettings(draw);   // (v347) the voice sheet and the narration studio
     Guide351.bindSettings();   // (v351) the Guide page
+    Door368.bindSettings();   // (v368-D) the library's view: rows / list
   };
   draw();
   showSheet();
@@ -52073,7 +52197,7 @@ function lessonStepEnd(){
   LESSON = null; showToast(ui().lsStepDone);
   if (!CUR) toDoor(); else closeSheet();
 }
-function toDoor(){ renderLibrary(); try { window.scrollTo(0, 0); } catch (e) {} }
+function toDoor(){ renderLibrary(); try { window.scrollTo(0, 0); Door368.land(); } catch (e) {} }
 // runQuiz's last «next»: a coach round started from the card ends the step instead of replaying
 function lessonRoundEnd(cfg){
   if (cfg.chq || !LESSON || LESSON.step !== "strong") return false;
@@ -52640,6 +52764,8 @@ function renderLibrarySkeleton(){
   document.getElementById("backLib").hidden = true;
   setHeader("\u0642\u0650\u0635\u0651\u064e\u0629", ui().libSub, `<span class="chip level">${CATALOG.length} ${ui().stories}</span>`);
   storyEl.innerHTML = "";
+  if (Door368.rows()) { storyEl.classList.add("rows368"); Door368.build(null, true); shelf350(); return; }   // (v368-D) the skeleton in the door's own shape: the levels' rows
+  storyEl.classList.remove("rows368");
   const my = state.myLevel || 0;
   const rank = st => my ? (st.level === my ? 0 : st.level < my ? 2 * (my - st.level) : 2 * (st.level - my) + 1) : st.level;
   CATALOG.slice().sort((a, b) => rank(a) - rank(b) || a.id.localeCompare(b.id)).forEach(st => {
@@ -53269,6 +53395,142 @@ Object.assign(L.tr, {
   kh366More: "{n} tane daha", s366Shamela: "Şâmile",
 });
 // ── v366-D END
+// ── v368-D BEGIN · the door: levels down, stories across (CLAUDE.md «v368-D»). The phone's main screen is one section per level, top to
+// bottom from Level 1, and inside each a row of story cards that slides sideways (CSS scroll-snap; ≥ 861 px the same sections are grids);
+// after the levels the shelves by source and the courses, as rows of the same kind. Every story keeps exactly ONE .lib-card in the door, with
+// the parts the list's card has; a card far from the screen is a placeholder (.ph368: the same button, no content) filled when its row nears
+// the screen, when its row is scrolled, or in idle time — the harness's __QISSA_RENDER_SYNC fills all at once. «See all» opens a level or a
+// shelf as the vertical list (the old code path, filtered); Settings keeps «Library view: rows / list». CSS: «v368-D» at the end of the
+// main <style>. Nothing here runs before the door's own render, and a render builds at most the first four cards of the rows near the screen.
+const Door368 = {
+  KEY: "qissa-libview", TKEY: "qissa-today368", open: null, booted: false, skel: false, have: null, byId: new Map(), io: null, idleOn: false, FIRST: 4,
+  E(s){ return escapeAttr(s == null ? "" : String(s)); },
+  view(){ let v = ""; try { v = localStorage.getItem(this.KEY) || ""; } catch (e) {} return v === "list" ? "list" : "rows"; },
+  rows(){ return this.view() === "rows" && !this.open; },
+  seeing(){ return this.view() === "rows" ? this.open : null; },
+  phone(){ try { return matchMedia("(max-width: 860px)").matches; } catch (e) { return innerWidth <= 860; } },
+  setView(v){ try { localStorage.setItem(this.KEY, v === "list" ? "list" : "rows"); } catch (e) {} this.open = null; renderLibrary(); try { window.scrollTo(0, 0); } catch (e) {} },
+  // «see all»: a level ("lv") or a shelf ("src") as the vertical list; «back» returns to the rows, at that section
+  seeAll(k, v){ this.open = { k, v: k === "lv" ? +v : v }; renderLibrary(); try { window.scrollTo(0, 0); } catch (e) {} const b = document.getElementById("lb368"); if (b) try { b.focus({ preventScroll: true }); } catch (e) {} },
+  back(){ const o = this.open; this.open = null; renderLibrary(); if (!o) return;
+    const sec = storyEl.querySelector(o.k === "lv" ? `.lv368[data-lv="${o.v}"]` : `.sh368[data-src="${o.v}"]`); if (sec) { this.to(sec); const b = sec.querySelector(".all368"); if (b) try { b.focus({ preventScroll: true }); } catch (e) {} } },
+  keep(st){ const o = this.seeing(); return !o || (o.k === "lv" ? (st.level || 1) === o.v : sourceOf(st) === o.v); },
+  to(sec){ try { const nav = document.querySelector("nav.controls"), off = nav && nav.offsetParent && getComputedStyle(nav).position === "sticky" ? nav.offsetHeight : 0;   /* a wide screen's toolbar stays on top */
+    window.scrollTo(0, Math.max(0, Math.round(sec.getBoundingClientRect().top + (window.scrollY || 0)) - 8 - off)); } catch (e) {} },
+  // the student's own level opens in view: scrolled to, never by hiding or reordering the levels before it
+  land(){ const my = state.myLevel; if (!my || !storyEl.classList.contains("rows368")) return; const sec = storyEl.querySelector(`.lv368[data-lv="${my}"]`);
+    if (storyEl.dataset.lvf || !sec || !sec.offsetParent || !sec.previousElementSibling || !sec.previousElementSibling.classList.contains("lv368")) return; this.to(sec); },
+  title(st){ return T(st.title) || st.title.ar; },
+  size(st){ const n = stripAr(st.title.ar).replace(/[^ء-ي]/g, "").length; return n > 32 ? " t3" : n > 20 ? " t2" : n <= 11 ? " t0" : ""; },
+  lvChip(st){ const U = ui(); return `<span class="chip level">${ladder366(st.level)}<span class="lw368"><span class="lx368">${U.level} </span>${st.level}</span><span class="ln368"> · ${levelName(st)}</span></span>`; },
+  // the card's parts: the list card's own (cover, title, summary, the same chips, the bar) + the read mark on the cover and the length
+  inner(st){ const U = ui(), E = this.E, cov = `style="background-image:url('${coverArt(st)}')"`, head = `<div class="t" lang="ar" dir="rtl">${st.title.ar}</div><div class="s">${T(st.subtitle) || T(st.title) || ""}</div>`;
+    if (this.skel) return `<div class="cover" ${cov}></div>${head}<div class="meta-row">${this.lvChip(st)}<span class="chip ch368">${st.chapters} ${U.chaptersWord}</span></div>`;
+    const { total, read } = storyStats(st), nw = storyNewWords(st, this.have), done = !!total && read === total, part = read > 0 && !done, fw = isFreeThisWeek(st);
+    const mark = done ? `<span class="ok368" role="img" aria-label="${E(U.finishedLbl)}">${IconSet.svg("check", true)}</span>`
+      : part ? `<span class="rg368${st.id === state.lastRead ? " cur" : ""}" role="img" aria-label="${E(U.p366Story.replace("{r}", read).replace("{n}", total))}">${Vis366.ringSvg(read, total)}</span>` : "";
+    return `<div class="cover" ${cov}>${mark}</div>${head}<div class="meta-row${fw ? " fw" : ""}">${isNewStory(st) ? `<span class="chip newchip">${U.newBadge}</span>` : ""}${srcName(st) ? `<span class="chip src">${srcName(st)}</span>` : ""}${this.lvChip(st)}` +
+      `<span class="chip len368">${U.len368.replace("{n}", total)}</span><span class="chip ch368">${chapterCount148(st)} ${U.chaptersWord}</span><span class="chip ac368${st.access === "premium" ? " pr" : ""}">${accessLabel(st)}</span>${fw ? `<span class="chip freeweek">${U.freeWeek}</span>` : ""}` +
+      `${done ? `<span class="chip done">✓ ${U.finishedLbl}</span>` : `<span class="chip rd368">${read}/${total} ${U.readLbl}</span>`}${nw ? `<span class="chip newwords">${U.newWordsChip.replace("{n}", nw)}</span>` : ""}</div>` +
+      `<div class="progress"><div style="width:${total ? Math.round(100 * read / total) : 0}%"></div></div>`; },
+  // one card: a level row's is THE story's .lib-card (data-story-id); a shelf row's is a second door to it (.bk368, data-sid368)
+  card(st, full, shelf){ const lvc = Math.min(4, Math.max(1, st.level || 1)), id = this.E(st.id), cls = (shelf ? "bk368" : "lib-card") + " cd368" + this.size(st) + (this.skel ? " skel" : "");
+    return `<div class="it368" role="listitem"><button type="button" class="${cls}${full ? "" : " ph368"}" ${shelf ? "data-sid368" : "data-story-id"}="${id}" data-lvlc="${lvc}"${full ? "" : ` aria-label="${this.E(this.title(st))}"`}>${full ? this.inner(st) : ""}</button></div>`; },
+  rowHtml(list, n, shelf, all, lbl){ const U = ui();
+    return `<div class="row368" role="list" dir="ltr" aria-label="${this.E(lbl)}">${list.map((st, i) => this.card(st, i < n, shelf)).join("")}` +
+      (all ? `<div class="it368 end368" role="listitem"><button type="button" class="more368" data-all368="${all}"><b>${U.lv368All}</b><small>${U.lv368N.replace("{n}", list.length)}</small><span aria-hidden="true">→</span></button></div>` : "") + `</div>`; },
+  headHtml(id, title, sub, all, extra){ const U = ui();
+    return `<div class="lh368"><h2 class="lt368" id="${id}">${title}</h2>${extra || ""}<span class="lc368">${sub}</span>${all ? `<button type="button" class="all368" data-all368="${all}" aria-describedby="${id}">${U.lv368AllS}<span aria-hidden="true"> ›</span></button>` : ""}</div>`; },
+  // the whole door under the filter row: the level sections, then (with the stories in) the shelves and the courses
+  build(have, skel){ const U = ui(), E = this.E; this.skel = !!skel; this.have = have || new Set(); if (this.io) { try { this.io.disconnect(); } catch (e) {} this.io = null; }
+    const all = skel ? CATALOG.slice().sort(LIB_SORTS.level) : storiesSorted(), src = skel ? "" : activeLibSource(), list = src ? all.filter(st => sourceOf(st) === src) : all;
+    this.byId = new Map(all.map(st => [st.id, st]));
+    const sync = window.__QISSA_RENDER_SYNC === true || !window.IntersectionObserver, wide = !this.phone(), my = state.myLevel || 0, byLv = new Map();
+    for (const st of list) { const lv = Math.min(6, Math.max(1, st.level || 1)); if (!byLv.has(lv)) byLv.set(lv, []); byLv.get(lv).push(st); }
+    const lvs = [...byLv.keys()].sort((a, b) => a - b); let h = "";
+    lvs.forEach((lv, k) => { const xs = byLv.get(lv), near = k < 2 || (my && (lv === my || lv === my + 1)), n = sync ? xs.length : near ? (wide ? xs.length : this.FIRST) : 0;
+      const nm = levelLabel(levelNameOf(lv)), read = skel ? 0 : xs.filter(st => { const s = storyStats(st); return s.total && s.read === s.total; }).length;
+      const sub = skel ? `${xs.length} ${U.stories}` : U.lv368Count.replace("{n}", xs.length).replace("{m}", read);
+      h += `<section class="lv368${lv === my ? " my" : ""}" data-lv="${lv}" data-lvb="${Math.min(4, lv)}" aria-labelledby="lv368h${lv}">` +
+        this.headHtml("lv368h" + lv, `${ladder366(lv)}<span>${U.level} ${lv}</span><small>${E(nm)}</small>`, sub, skel ? "" : "lv:" + lv, lv === my ? `<span class="you368">${U.lv368Yours}</span>` : "") +
+        this.rowHtml(xs, n, false, skel ? "" : "lv:" + lv, `${U.level} ${lv} · ${nm}`) + `</section>`; });
+    if (!skel && !src) { const by = new Map(); for (const st of all) { const s = sourceOf(st); if (s) { if (!by.has(s)) by.set(s, []); by.get(s).push(st); } }
+      const order = ["mutun", "kutub", "shir", "amthal", "akhbar", "tabaqat", "tarikh", "qisas", "hikaya", "maqamat", "wasaya", "fiqh", "practice"], srcs = LIB_SOURCES.filter(s => by.has(s.id)).sort((a, b) => (order.indexOf(a.id) + 99) % 99 - (order.indexOf(b.id) + 99) % 99);
+      if (srcs.length) h += `<h2 class="door-h sh368h" id="sh368H">${U.sh368Head}</h2>`;
+      for (const s of srcs) { const xs = by.get(s.id), nm = U["src" + s.k];
+        h += `<section class="sh368" data-src="${s.id}" aria-labelledby="sh368h-${s.id}">` + this.headHtml("sh368h-" + s.id, `<span class="ar" lang="ar" dir="rtl">${s.ar}</span><span>${E(nm)}</span>`, `${E(U["src" + s.k + "Sub"])} · ${xs.length === 1 ? U.srcCount1 : U.srcCount.replace("{n}", xs.length)}`, "src:" + s.id) +
+          this.rowHtml(xs, 0, true, "src:" + s.id, nm) + `</section>`; }
+      const cs = this.courses(); if (cs.length) h += `<section class="sh368 co368s" data-src="courses" aria-labelledby="sh368h-co">` + this.headHtml("sh368h-co", `<span>${U.co368Head}</span>`, U.co368Sub, "") +
+        `<div class="row368" role="list" dir="ltr" aria-label="${E(U.co368Head)}">${cs.map(c => `<div class="it368" role="listitem"><button type="button" class="cd368 co368" data-co368="${c.id}"><div class="cover"><span lang="ar" dir="rtl">${c.ar}</span></div><div class="t tu368">${E(c.name)}</div><div class="s">${E(c.sub)}</div></button></div>`).join("")}</div></section>`; }
+    storyEl.insertAdjacentHTML("beforeend", h);
+    if (typeof Cover343 !== "undefined" && !skel) { storyEl.querySelectorAll(".lv368 .lib-card:not(.ph368) > .cover").forEach(c => Cover343.q.push(c)); Cover343.kick(); }
+    if (sync && !window.IntersectionObserver) { storyEl.querySelectorAll(".row368").forEach(r => this.fillRow(r)); return; }
+    this.io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { this.io.unobserve(e.target); this.near(e.target); } }, { rootMargin: "500px 0px 500px 0px" });
+    storyEl.querySelectorAll(".row368").forEach(r => { if (r.querySelector(".ph368")) this.io.observe(r); });
+    if (!skel && !sync) this.idle(); },
+  courses(){ const U = ui(); return [["izhar", U.iz351Intro], ["alfiyya", U.alf358Intro]].map(([id, sub]) => { const t = (typeof LAB_TOOLS !== "undefined" ? LAB_TOOLS : []).find(x => x.id === id); return t ? { id, sub: sub || "", ar: t.ar, name: U[t.key] || id } : null; }).filter(Boolean); },
+  st(card){ return this.byId.get(card.dataset.storyId || card.dataset.sid368) || null; },
+  fill(card){ if (!card.classList.contains("ph368")) return false; const st = this.st(card); if (!st) return false; card.innerHTML = this.inner(st); card.classList.remove("ph368"); card.removeAttribute("aria-label");
+    if (!this.skel && typeof Cover343 !== "undefined" && card.firstElementChild) Cover343.q.push(card.firstElementChild); return true; },
+  // a row near the screen: its first cards now (a grid: all of them); the rest when the row is first scrolled, or in idle time
+  near(row){ const ph = row.querySelectorAll(".ph368"); if (!ph.length) return; const all = !this.phone(), n0 = row.querySelectorAll(".cd368:not(.ph368)").length; let n = 0;
+    for (const c of ph) { if (!all && n0 + n >= this.FIRST) break; if (this.fill(c)) n++; } if (typeof Cover343 !== "undefined") Cover343.kick(); },
+  fillRow(row){ if (!row || row.dataset.f368) return; row.dataset.f368 = "1"; row.querySelectorAll(".ph368").forEach(c => this.fill(c)); if (typeof Cover343 !== "undefined") Cover343.kick(); },
+  // the level rows' remaining cards, a few per idle slice, after the door and the bodies and never while the reader scrolls or taps
+  idle(){ if (this.idleOn) return; this.idleOn = true; const ric = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 3000 }) : f => setTimeout(() => f({ timeRemaining: () => 8 }), 200);
+    const step = dl => { const wait = !window.__qissaBootedAt || (typeof BODY341 !== "undefined" && !BODY341.ready()) || (typeof Quiet !== "undefined" && performance.now() - Quiet.last < 400);
+      if (wait) { setTimeout(() => ric(step), 400); return; }
+      let n = 0, c; while (n < 6 && (n < 1 || dl.timeRemaining() > 3) && (c = storyEl.querySelector(".lv368 .ph368"))) { this.fill(c); n++; }
+      if (n && typeof Cover343 !== "undefined") Cover343.kick();
+      if (storyEl.querySelector(".lv368 .ph368")) ric(step); else this.idleOn = false; };
+    ric(step); },
+  // Today's lesson as one row on a phone: the head and the primary button; the steps open under it
+  today(){ const c = document.getElementById("todayCard"); if (!c) return; const U = ui(); let o = false; try { o = localStorage.getItem(this.TKEY) === "1"; } catch (e) {}
+    const steps = c.querySelector(".tc-steps"); if (steps) steps.id = "tcSteps368";
+    c.insertAdjacentHTML("beforeend", `<button type="button" class="tx368" id="tx368" aria-controls="tcSteps368">${IconSet.svg("chev")}</button>`);
+    const b = c.lastElementChild, set = on => { c.classList.toggle("x368", on); b.setAttribute("aria-expanded", String(on)); const l = on ? U.tc368Less : U.tc368More; b.setAttribute("aria-label", l); b.title = l; };
+    set(o); b.addEventListener("click", () => { const on = !c.classList.contains("x368"); set(on); try { if (on) localStorage.setItem(this.TKEY, "1"); else localStorage.removeItem(this.TKEY); } catch (e) {} }); },
+  // «see all»'s head: back to the rows, what is listed, and the filter sheet's button
+  backBar(){ const U = ui(), o = this.open, row = document.createElement("div"); row.className = "lib-filter lb368r"; row.id = "libFilterRow";
+    const a = activeLibSource(), n = STORIES.filter(st => this.keep(st) && (!a || sourceOf(st) === a)).length, s = o.k === "src" ? LIB_SOURCES.find(x => x.id === o.v) : null;
+    const name = o.k === "lv" ? `${ladder366(o.v)}${U.level} ${o.v} · ${this.E(levelLabel(levelNameOf(o.v)))}` : this.E(s ? U["src" + s.k] : "");
+    row.innerHTML = `<button type="button" class="lib-filter-b lb368" id="lb368"><span aria-hidden="true">←</span><span>${o.k === "lv" ? U.lv368Back : U.sh368Back}</span></button>
+      <h2 class="lbh368" id="lbh368">${name}<small>${U.lv368N.replace("{n}", n)}</small></h2>
+      <button class="lib-filter-b" id="libFilter" aria-haspopup="dialog">${IconSet.svg("chev")}<span>${U.filter340}</span></button>`;
+    row.querySelector("#lb368").addEventListener("click", () => this.back());
+    row.querySelector("#libFilter").addEventListener("click", openLibFilter340);
+    return row; },
+  settingsHtml(){ const U = ui(), v = this.view();
+    return `<div class="set-group"><span class="ls-lbl">${U.view368}</span><div class="seg" role="group" aria-label="${this.E(U.view368)}" id="setView368">
+      <button data-view368="rows" class="${v === "rows" ? "on" : ""}" aria-pressed="${v === "rows"}">${U.view368Rows}</button><button data-view368="list" class="${v === "list" ? "on" : ""}" aria-pressed="${v === "list"}">${U.view368List}</button></div></div>`; },
+  bindSettings(){ sheetInner.querySelectorAll("[data-view368]").forEach(b => b.addEventListener("click", () => this.setView(b.dataset.view368))); },
+  click(e){ const t = e.target && e.target.closest ? e.target.closest("[data-all368], .cd368") : null; if (!t || !storyEl.contains(t)) return;
+    if (t.dataset.all368) { const i = t.dataset.all368.indexOf(":"); this.seeAll(t.dataset.all368.slice(0, i), t.dataset.all368.slice(i + 1)); return; }
+    if (t.dataset.co368) { if (t.dataset.co368 === "izhar") Izhar351.open(); else if (t.dataset.co368 === "alfiyya") Alfiyya358.open(); return; }
+    const id = t.dataset.storyId || t.dataset.sid368; if (!id) return;
+    if (this.skel || t.classList.contains("skel")) { PENDING_OPEN = id; showToast(ui().loadingStory); return; }
+    const st = STORIES.find(s => s.id === id); if (st) openStory(st); },
+  // ← → Home End walk a row's cards (the row follows the focus); a card reached by the keyboard is filled first
+  key(e){ if (!/^(ArrowLeft|ArrowRight|Home|End)$/.test(e.key) || e.altKey || e.ctrlKey || e.metaKey) return; const t = e.target, row = t && t.closest ? t.closest(".row368") : null; if (!row || !t.closest(".it368")) return;
+    const its = [...row.querySelectorAll(".it368 > button")], i = its.indexOf(t.closest(".it368").firstElementChild); if (i < 0) return;
+    const j = e.key === "Home" ? 0 : e.key === "End" ? its.length - 1 : Math.min(its.length - 1, Math.max(0, i + (e.key === "ArrowRight" ? 1 : -1))); if (j === i) return;
+    e.preventDefault(); this.fillRow(row); its[j].focus(); },
+  init(){ storyEl.addEventListener("click", e => this.click(e)); storyEl.addEventListener("keydown", e => this.key(e));
+    storyEl.addEventListener("scroll", e => { const r = e.target; if (r && r.classList && r.classList.contains("row368") && !r.dataset.f368) this.fillRow(r); }, { capture: true, passive: true });
+    storyEl.addEventListener("focusin", e => { const c = e.target; if (c && c.classList && c.classList.contains("ph368")) { this.fill(c); if (typeof Cover343 !== "undefined") Cover343.kick(); } }); },
+};
+Door368.init();
+Object.assign(L.en, {
+  lv368Count: "{n} stories · {m} read", lv368N: "{n} stories", lv368All: "See all", lv368AllS: "All", lv368Yours: "Your level", lv368Back: "Levels", sh368Back: "Library",
+  sh368Head: "Books and collections", co368Head: "Courses", co368Sub: "A book, unit by unit", len368: "{n} sentences",
+  view368: "Library view", view368Rows: "Rows", view368List: "List", tc368More: "Show the lesson's steps", tc368Less: "Hide the lesson's steps",
+});
+Object.assign(L.tr, {
+  lv368Count: "{n} hikâye · {m} okundu", lv368N: "{n} hikâye", lv368All: "Tümünü gör", lv368AllS: "Tümü", lv368Yours: "Seviyen", lv368Back: "Seviyeler", sh368Back: "Kütüphane",
+  sh368Head: "Kitaplar ve koleksiyonlar", co368Head: "Dersler", co368Sub: "Bir kitap, ünite ünite", len368: "{n} cümle",
+  view368: "Kütüphane görünümü", view368Rows: "Satırlar", view368List: "Liste", tc368More: "Dersin adımlarını göster", tc368Less: "Dersin adımlarını gizle",
+});
+// ── v368-D END
 // The manifest shortcut lands on #deck; honour it, and any later hash change.
 function openFromHash(){
   if (location.hash === "#deck") openDeck();
