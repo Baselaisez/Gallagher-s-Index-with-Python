@@ -143,3 +143,10 @@ The line of each token says why (the print and the grammar disagree, the print i
 - 28:s2:1, 28:s3:15, 28:s3:28 «لَا»: the fix keyed la-hijaziyya; the build kept la-nafiya (the lines are right).
 - 28:s3:38 «ضَارَّكَ»: key darr, whose package glossary entry is the shelf's «ضَرّ» (harm), not «ضَارّ».
 - 33:s2:10 «أَقْرَى»: key aqra, whose package glossary entry is the shelf's «أَقْرَع» (bald), not «أَقْرَى».
+
+## 7. Questions the engines' round raised (v370-Sh, 2026-12-04; the lines were left as they are)
+
+- «وَنَحْوُ» after an earlier «نَحْوُ» in one sentence is written two ways in this package: 20:s1:18 and 20:s1:24 «خَبَرٌ لِمُبْتَدَإٍ مَحْذُوفٍ تَقْدِيرُهُ «ذٰلِكَ»»
+  (as Iẓhār and Marāḥ write it throughout), 20:s4:11, 45:s6:20, 49:s7:15, 64:s1:18 «مَعْطُوفٌ عَلَى «نَحْوُ»». Both readings are sound; the engine now gives the
+  first and offers the second. Should the package keep one reading for the matn's list of examples?
+- 33:s4 «السَّيْفَ وَالرُّمْحَ» is written as ighrāʾ; the engine reads the sword as a thing warned of (taḥdhīr) — the book's own word decides; no change asked.

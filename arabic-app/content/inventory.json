@@ -884,8 +884,8 @@
      "n": 5
     },
     "RULES": {
-     "ids": ["hal", "halOrNaat", "jawabBare", "jawabJazm", "jawabNonJazim", "khabarInna", "khabarKada", "khabarKana", "khabarMubtada", "maqul", "maqulNaib", "mudaf", "mudafLamma", "mutarida", "naat", "naatOffered", "naatOrHal", "naatOrKhabar", "qasam", "sila"],
-     "n": 20
+     "ids": ["hal", "halOrNaat", "jawabBare", "jawabJazm", "jawabNonJazim", "khabarInna", "khabarKada", "khabarKana", "khabarMubtada", "maqul", "maqulNaib", "mudaf", "mudafLamma", "mutarida", "naat", "naatOffered", "naatOrHal", "naatOrKhabar", "qasam", "sila", "tafsir370"],
+     "n": 21
     },
     "TXT": {
      "ids": ["EN", "TR", "jarr", "jazm", "nasb", "raf"],
@@ -1260,8 +1260,8 @@
      "n": 5
     },
     "RULES": {
-     "ids": ["alamHead", "atfFar", "atfMudaf", "dualYa", "encDamm", "fusedJarr", "hattaRaf", "hikAmil", "hikJoin", "hikNahw", "hikVerb", "ibn", "idhan", "istifham", "jawabFa", "jawabInna", "jawabRaf", "jazmHadhf", "kam", "kanaNaat", "khala", "khamsaNun", "maZaida", "mabniKasr", "mamnuFatha", "manqus", "maqul", "maziNoIrab", "mudafHead", "mudhRaf", "mukhaffafa", "munadaDamm", "munadaYa", "murakkab", "naatMahki", "nasbAn", "niswa", "qasam", "qasamJawab", "shartFrame", "verbDoer", "waqf", "zarfNasb"],
-     "n": 43
+     "ids": ["alamHead", "atfFar", "atfMudaf", "bare370", "barred370", "dualMudaf370", "dualYa", "encDamm", "fusedJarr", "hattaRaf", "hikAmil", "hikHarf370", "hikJoin", "hikKaf370", "hikKana370", "hikNahw", "hikVerb", "ibn", "idhan", "istifham", "jawabFa", "jawabInna", "jawabRaf", "jazmHadhf", "kam", "kanaNaat", "khala", "khamsaNun", "maMawsul370", "maZaida", "mabniKasr", "mamnuFatha", "manqus", "maqul", "maziNoIrab", "mudafHead", "mudhRaf", "mukhaffafa", "munadaDamm", "munadaYa", "murakkab", "naatJarr370", "naatMahki", "nasbAn", "niswa", "qasam", "qasamJawab", "shartFrame", "verbDoer", "waqf", "zarfNasb"],
+     "n": 51
     }
    },
    "QawaidAtlas": {
@@ -1883,7 +1883,7 @@
  "hosted": {
   "missing": [],
   "slices": {
-   "app.js": 6944883,
+   "app.js": 7004472,
    "data/b1-e150f24207.js": 1747850,
    "data/b10-7a79824cee.js": 2322600,
    "data/b11-d71a0b48f4.js": 4711133,
@@ -1913,7 +1913,7 @@
    "data/b7-167d6ae88a.js": 2284319,
    "data/b8-4760fd91ce.js": 632214,
    "data/b9-e471329ff8.js": 4739169,
-   "data/d1-87df703626.js": 1683070,
+   "data/d1-f7c411212d.js": 1683032,
    "data/g1-50728a5a6c.js": 3619914,
    "reader.html": 421012
   },

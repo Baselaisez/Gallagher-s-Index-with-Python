@@ -34,6 +34,14 @@ TRIPLE is left out for its bytes, not its score (343 sparse cells for 807 roots:
 core slice, against 4.9 KB without it; with it and L2 0.008: 61.46 / 80.17). One shuffle's standard error on 807 roots is about
 1.7 points: every figure above is inside it — «not lower» is what is claimed, not «better».
 BabModel.feats() in reader.html mirrors feats() below exactly.
+
+(v370-Sh, 2026-12-04) The roots are 819 now (807 at v368-ML; 14 are held by Shudhūr alone: نبذ سجن جلد ندر ذلل فغر ظرف شحو حقد
+حجو تخذ خلف حدد لصق) and the same fit falls to 61.05 / 80.9 over the three shuffles (60.68, 61.05, 61.42; the
+gate's shuffle 60.7). Tried on 819 roots (scratch v370/sh/bx*.py, means of seeds 7 / 11 / 23): the pair features r2r3 61.05, c12 + c13
+61.0, a neighbour back-off on r2r3 60.80, naive Bayes and NB + LR ensembles ≤ 60.8, no first-radical one-hot 59.2, L2 0.002 / 0.005
+61.25 / 61.34 — and TRAINING TO CONVERGENCE: 400 passes at 0.15 stopped short (the loss still falling); 1200 passes at 0.45 (SHIPS)
+61.54 / 82.13 (61.42, 61.05, 62.15 — no shuffle lower than before), 1600 → 61.46, 2000 → 61.42. Still inside one shuffle's error:
+«not lower», as above. The gate's 62.8 was the 807-root shuffle (62.83); on 819 roots no honest change found here reaches it.
 """
 import hashlib, json, math, pathlib, random, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
@@ -124,7 +132,7 @@ def feats(root):
     f["c23:" + cls(r2) + cls(r3)] = 1.0
     return f
 
-def train(data, epochs=400, lr=0.15, l2=L2, cw_exp=CW_EXP):
+def train(data, epochs=1200, lr=0.45, l2=L2, cw_exp=CW_EXP):   # (v370-Sh) to convergence: was 400 / 0.15
     W = {b: {} for b in BABS}
     n = len(data)
     # tempered class weights: (n / (K · count))^cw_exp over the bābs present in this training set
