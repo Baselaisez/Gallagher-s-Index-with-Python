@@ -21025,7 +21025,10 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
         const orig = Illa346.quizHtml, seen = []; Illa346.quizHtml = function (it, ok) { seen.push({ it, ok }); return orig.call(this, it, ok); };
         try { for (let k = 0; k < 12 && !out.game; k++) { openGames(); startRoleGame(); const o = [...document.querySelectorAll('#sheet .opts [data-o]')]; if (!o.length) continue; o[k % o.length].click();
             const q = document.querySelector('#sheet .illa-q'), s = seen[seen.length - 1]; if (!q || !s) { QUIZ_RESUME = null; continue; }
-            const c = Illa346.chain(s.it.sen.tokens[s.it.ti], { sen: s.it.sen, ti: s.it.ti }); out.game = { n: +q.dataset.n, want: c.steps.length, one: (q.querySelector('.illa-one') || {}).textContent, wide: wide() }; QUIZ_RESUME = null; } }
+            const c = Illa346.chain(s.it.sen.tokens[s.it.ti], { sen: s.it.sen, ti: s.it.ti });
+            /* (v369, CI 2026-12-04) when the asked role is a PRONOUN's inside the word (v361-N), the feedback is that pronoun's ladder (data-pron), not the host's chain: want its steps */
+            let want = c.steps.length; if (q.dataset.pron) { const pk = { mubtada: 'mubtada', khabar: 'khabar', fail: 'fail', naib: 'naibFail', maful: 'mafulBih', mudafilayh: 'mudafIlayh' }[s.it.key]; const pp = (Naw357.pronsOf(c) || []).find(p => p.role === pk); want = pp ? (pp.steps || Naw357.pronSteps(pp, c.r, c.w || '')).length : -1; }
+            out.game = { n: +q.dataset.n, want, pron: q.dataset.pron || '', one: (q.querySelector('.illa-one') || {}).textContent, wide: wide() }; QUIZ_RESUME = null; } }
         finally { Illa346.quizHtml = orig; }
         // the screenshot's round: the feedback of five kinds of word, inside the sheet at 390 px
         const kinds = { pron: at, ishara: find(t => /^اسم إشارة مبني على السكون في محل رفع مبتدأ/.test(Illa346.S(t.irab.ar))), madi: find(t => /^فعل ماض مبني على الفتح\.?$/.test(Illa346.S(t.irab.ar))),
