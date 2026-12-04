@@ -526,3 +526,20 @@ next week after the engines learn it, re-pin the 16 checks naming the new tokens
   - re-pin the 16 failing checks with the new tokens named and push both, **or**
   - fix the engines first.
   Nothing is pushed before the answer and a green whole suite on the tree that is pushed.
+
+
+## 2026-12-04 04:25 UTC — whole suite 694 / 0 on v369 (without the new Shudhūr chapters); v369 pushed
+
+- **Why runs 2 and 3 died:** they were started detached, with nothing in the session waiting on them, and the idle session's container
+  was reclaimed (≈01:09, ≈02:27). Run 4 was started with the session waiting on it.
+- **Run 4** on `tmp/v369-only` `e65b768`, alone on a quiet machine, 03:05–03:40: **694 PASS / 0 FAIL**. Log: `v369/whole/run4_only.log`.
+  - Includes «v369-T roles» and «v369-vowel», which read the locked sets once more as part of the check. The pins held.
+  - v367: first reading 4,460 ms, typed skeleton 326 ms, whole 786 ms (worst task 123).
+- **Pushed `b589f5c`** to the dev branch. It is that tree plus this trace only, and contains:
+  - the v369 merge (cards + story pictures, vowelling, roles);
+  - the owner's re-pin `17cc8d2`;
+  - the fixes `fd02833`, `1e4d094`;
+  - the narration-click CI fix `a751bce`.
+- **Not pushed:** the Shudhūr landing (`c0bfa61` + `f9d6cc9`, local dev branch in qissa-main; 16 quality checks fail on chapters
+  20–69). It waits for the owner's choice: land it after an engine round, or re-pin naming the new tokens.
+- **Next:** CI on `b589f5c`; then the Android build (dev ref) and Pages (ref main).
