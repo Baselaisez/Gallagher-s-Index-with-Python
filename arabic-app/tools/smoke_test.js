@@ -22650,7 +22650,10 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       if (r.keys !== 'footnote,etc,intaha,hijri,miladi,page,volume,ref,dots,lines,signs,wasla,smallwaw,smallya,madda,latin' || r.keys347 !== 15) throw new Error('the rows changed — update CLAUDE.md «v368-V»: ' + r.keys + ' / SEND347 ' + r.keys347);
       const C = r.clean, W = ['نعم الفتى قال', 'وأخرن ذا إِلَى آخِرِهِ إلى أن', 'سَنَةَ ٣٠٦ مِيلَادِيَّة، وَاحْتَضَنَ', 'توفي سنة ٧٦١ هِجْرِيَّة.', 'زَادِ الْمَعَادِ ١، ١٨:', 'اسم يعين المسمى مطلقا، علمه كجعفر وخرنقا', 'اسم يعين، علمه', 'تَابَ إِلَى', 'الصَّٰدِقِينَ إِنَّهُو', 'صَفْحَة ١٢'];
       W.forEach((x, i) => { if (C[i] !== x) throw new Error('row ' + i + ': «' + C[i] + '» for «' + x + '»'); });
-      if (!r.sent.sens || r.sent.diff > 12 || r.sent.odd || r.sent.wbad || r.sent.wsame > r.sent.wq * 0.5) throw new Error('the sentence path: ' + JSON.stringify(r.sent));
+      /* (v370-Sh, 2026-12-04, the owner's approval «Ok») diff counts lines the Qurʾānic-spelling clean-up CHANGES on purpose; every one must be explained
+         (odd = 0 is the error guard and stands). Shudhūr chapters 20–69 bring muṣḥaf-spelled lines (ٱ ۥ ۦ ٓ): diff 4 → 18, 14 of them from those
+         chapters, odd 0. The ceiling 12 → 18 follows the content, not an error count. */
+      if (!r.sent.sens || r.sent.diff > 18 || r.sent.odd || r.sent.wbad || r.sent.wsame > r.sent.wq * 0.5) throw new Error('the sentence path: ' + JSON.stringify(r.sent));
       if (r.waqf.join('|') !== 'ذَهَبَ الطَّالِبُ إِلَى الْمَدْرَسَة. وَرَأَى مُعَلِّمًا كَبِيرَا|جَاءَ زَيْدْ؟ نَعَمْ، جَاءَ زَيْدْ|رَأَيْتُ سَمَاءَا|ذهب الطالب' || r.noWaqf !== 'جَاءَ زَيْدٌ.') throw new Error('vakıf: ' + JSON.stringify([r.waqf, r.noWaqf]));
       if (!r.alf.lines || r.alf.btns !== r.alf.lines || r.alf.first !== Math.min(r.alf.lines, r.alf.slice) || !r.alf.v || !r.alf.r || r.alf.tap < 43.5 || r.alf.wide) throw new Error('the Alfiyya unit: every line a 44 px button, no sideways scroll: ' + JSON.stringify(r.alf));
       if (r.line.spoke !== 1 || !r.line.same || !r.line.pause || !r.line.lit || r.line.on !== 'true' || !r.line.words || r.line.word !== 2 || !r.line.restored || !r.line.stop) throw new Error('a pressed line: ' + JSON.stringify(r.line));
