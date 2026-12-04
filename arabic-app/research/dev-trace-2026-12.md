@@ -942,3 +942,20 @@ Pages run 47385588029 succeeded: v370 is live. CI is green on `0d33210` and `108
 - **Decided:** the model is not used.
 - **What is worth having is its data:** the **Tashkeela corpus**, 75 M vowelled words from 97 mostly classical books. It is on Kaggle, which needs a Kaggle account or its host allowed; its licence is to be read.
 - The plan keeps the corpus for the fine-tuning pilot and the frequency memory (week 2).
+
+## 2026-12-04 19:55 UTC — plan: camel_tools' vocabulary and verbs into the taṣrīf engines (next week)
+
+**Owner:** «Feeding from Camel words vocabulary and taking verbs into our tasrif/conjugator engines can be also a task for the next week I think».
+
+**Owner, just before:** «Approved. Our main feeders and sources is prior to thoose … All Shuzur Alfiyyah Izhar Marah Amsila all thoose feeders and resources are the main. Our story analysis and current are main thoose are just for support.»
+- This is now a rule in CLAUDE.md, «Which source decides» (`7ec27db`).
+
+**Added to week 1, next to the bāb model:**
+- **What is extracted:** the verbs of calima-msa-r13: root, form, and for Form I the past and present vowels, which give the bāb.
+- **How they enter:** as a SUPPORT list, each entry marked «camel».
+  - (a) The Sarf lab / conjugator can conjugate a root the shelf does not know. The conjugation is done by OUR engines and rules (Marāḥ, ʿIzzī, the Amthila). camel only supplies that the verb exists, and its bāb as a candidate.
+  - (b) The Form I bābs are extra TRAINING data for the bāb model, tagged by source. It is still measured on the 819 package roots' held-out folds, so the figure stays comparable. This may be the honest road back to ≥ 62.8.
+  - (c) The words are a vocabulary for the typed sentence's candidates (week 2 memory).
+- **Where they disagree:** a main source (book, story, ledger) wins. Every disagreement is listed for the hoca, never applied.
+- **Speed:** the list is loaded lazily, outside the core slice, within the size budget. All speed checks green.
+- **Licence:** calima-msa-r13 is GPL v2. Whether a list derived from it may ship in the app is the owner's decision. Until then it is used only at build time and for training.
