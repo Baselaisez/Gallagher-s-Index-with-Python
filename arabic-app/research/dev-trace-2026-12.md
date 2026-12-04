@@ -597,3 +597,27 @@ leave them local. The answer: «2 but increase the success rate of engines and M
 triaged audit records of chapters 20–69, the ML refit with held-out ≥ the old pins, the refit chain, subsets (the locked sets not read)
 → «READY FOR WHOLE SUITE» → whole suite alone → push → CI → Android / Pages.
 The weekly stop waits for this task; the scheduled trace stays on.
+
+
+## 2026-12-04 08:22 UTC — v370-Sh: Wujūh, Hadhf, clause-maḥall and SignEngine back to their pins in trial (not committed)
+
+**v370-Sh** (scratch `v370/sh/`, qissa-main, local, not pushed). Commit `7f9346c` merges the dev branch, so the v357 fix and one
+click368 are in.
+- **Measured, with and without chapters 20–69 spliced out:**
+  - Wujūh 97.6 → 97.3 %; its «مَا» part 85.0 → 84.4, which is also under its own 85 floor, found now.
+  - Hadhf faces 85.4 → 84.7, false alarms 1 → 10.
+  - Taʿalluq contradictions 241 → 332, exact 212 → 299.
+  - Sign misses 67 → 78.
+  - Endings contradictions 350 → 374.
+  - Zero-step tokens 6,456 → 6,946.
+- **Trial patches** (in-page, not yet in the reader file or committed):
+  - **WujuhEngine** 5,045 / 5,170 = **97.6 %**, «مَا» 85.5 %. The new rules cover لَا of ʿaṭf, «بِمَعْنَى», إِذَا + pronoun + muḍāriʿ,
+    إِنْ … وَإِلَّا, «مَا» after a ẓarf with a pronoun, and others.
+  - **HadhfEngine** faces 1,370 / 1,605 = **85.4 %**, false alarms 10 → **1**. The new rules include the judgment word that closes a «نَحْوُ»
+    example, ishtighāl after wāw, نِعْمَتِ / نِعِمَّا, and «الْآيَةَ».
+  - **JumlaMahallEngine** contradictions 136 → **128** (pin 129), exact 22. The new rules cover the mufassira clause after إِذَا / إِنْ /
+    لَوْ + noun, and the ishtighāl verb.
+  - **SignEngine** misses 78 → **67**, mabni 10 → **6** (pins 67 / 6). All 11 new misses are gone, and «أَخًا» is kept.
+- **Next:** taʿalluq, endings, zero-step tokens, v361, v368-N/Q, v327, v330, then the bāb model; then the refit and subsets.
+- **Note on the log:** the agent's PROGRESS.md carries step times ahead of the clock (09:35, 10:05 written before 08:22). The times are
+  estimates, not measurements; the figures are its own.
