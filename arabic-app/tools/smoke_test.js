@@ -22334,7 +22334,11 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     for (const c of ['671', '6df', '6e5', '6e6', '6e7']) if (!r.rasm.letters.split(' ').includes(c)) throw new Error('the muṣḥaf letter U+0' + c.toUpperCase() + ' is no longer in the corpus\'s āyāt — the proof walks what is there: ' + r.rasm.letters);
     if (r.bad.length) throw new Error(J(r.bad.slice(0, 8)));
     /* bāb: 61.3 / 79.2 (one-hots) → 62.8 / 79.8 with the radicals' classes, 807 roots, the gate's shuffle (tools/ml/train_bab.py's note has the three-shuffle table) */
-    if (!r.bab.hasClass || r.bab.triple || r.bab.acc < 62.8 || r.bab.top2 < 79.8 || r.bab.best !== 'daraba daraba fataha') throw new Error('bāb model (62.8 / 79.8 at v368, 807 roots; وَقَى طَوَى → ḍaraba, قَرَأَ → fataḥa): ' + J(r.bab));
+    /* (v370-Sh, 2026-12-04, the owner's decision «A is ok»: the pin is the MEASURED figure) Shudhūr 20–69 brought 12 roots (807 → 819) and re-dealt the
+       5 folds: the same fit fell to 60.7 on the gate's shuffle. Training to convergence (1200 passes at 0.45) raised it to 61.4 / 82.1 (three-shuffle
+       mean 61.05 → 61.54, no shuffle lower); no honest change found reaches the old 62.8, which was one favourable shuffle of 807 roots (one shuffle's
+       standard error about 1.7 points). The pin follows the measurement; the other conditions are unchanged. */
+    if (!r.bab.hasClass || r.bab.triple || r.bab.acc < 61.4 || r.bab.top2 < 79.8 || r.bab.best !== 'daraba daraba fataha') throw new Error('bāb model (61.4 / 79.8 at v370, 819 roots — was 62.8 at v368 on 807; وَقَى طَوَى → ḍaraba, قَرَأَ → fataḥa): ' + J(r.bab));
     if (r.closed.forms < 240 || r.closed.bad.length) throw new Error('Closed368.T is the shelf\'s majority spelling, entry by entry (247 forms at v368; python3 tools/ml/gen_closed_spell.py --write): ' + J(r.closed));
     /* the arbiter on the Kāfiya's first 120 sentences: the analyzer alone 92 of 195, overruled where the model is sure 175 (measured 2026-12-02); held out by story over the shelf 54.15 → 88.96 % */
     /* (v368 merge, 2026-12-03) floors re-measured on the merged tree: the arbiter 176 of 195 (175 on the branch; the analyzer alone 92), learner mode Talkhīṣ full 386 (385) — the others as the branch measured them */
