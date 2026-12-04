@@ -582,3 +582,18 @@ next week after the engines learn it, re-pin the 16 checks naming the new tokens
   - the hoca: 13 pictures, Shudhūr hoca file, the reviews;
   - the voice sample;
   - rights notes (SadeedDiac; Shamela 86).
+
+
+## 2026-12-04 07:05 UTC — the owner: ship the whole Shudhūr matn, «but increase the success rate of engines and ML»
+
+**The owner, ≈07:00:** asked whether to save the Shudhūr chapters 20–69 on a side branch, ship them now re-pinning the 16 checks, or
+leave them local. The answer: «2 but increase the success rate of engines and ML which you have mentioned».
+**Decided:** the chapters ship. The 16 checks they broke must pass by improving the engines and models, not by loosening:
+- Rate and accuracy pins (Wujūh 97.6 %, Hadhf audit 85.4 %, bāb held-out 62.8 %, false alarms, misses, v361's contradiction, the Qaṭr
+  probe) stay as they are.
+- A count pin may move only where it grows with the corpus and its rate per token is not worse, with the new tokens named.
+
+**Started v370-Sh** (scratch `v370/sh/`, worktree qissa-main, on `f9d6cc9` + the server's `8f29adb` v357 fix): engine work from the
+triaged audit records of chapters 20–69, the ML refit with held-out ≥ the old pins, the refit chain, subsets (the locked sets not read)
+→ «READY FOR WHOLE SUITE» → whole suite alone → push → CI → Android / Pages.
+The weekly stop waits for this task; the scheduled trace stays on.
