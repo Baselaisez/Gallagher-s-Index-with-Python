@@ -4,6 +4,20 @@ An Arabic graded-reader app (DuChinese-shaped) built on classical Islamic texts,
 with madrasah grammar attached to every word. Target: iOS + Android launch.
 Everything here is the *why*; the code is the *what*.
 
+## Which source decides (owner, 2026-12-04)
+
+«Our main feeders and sources is prior to thoose … All Shuzur Alfiyyah Izhar Marah Amsila all thoose feeders and resources are the
+main. Our story analysis and current are main thoose are just for support.»
+
+1. **Main, and they decide:** the madrasa books and feeders already on the shelf — Shudhūr al-Dhahab, the Alfiyya (with Ibn ʿAqīl),
+   Iẓhār al-Asrār, Marāḥ al-Arwāḥ, al-Amthila, and the other grammar and ṣarf books in the ledgers — and the stories' authored
+   analysis (iʿrāb, vowels, glossary) with the engines built on them.
+2. **Support only:** outside libraries, corpora and models — camel_tools (calima-msa-r13), the Tashkeela corpus, any fine-tuned
+   model. They may OFFER a candidate where the main sources and the engines are silent or undecided, always named as their
+   source; they never override a reading the main sources or a certain engine reading give, never change authored content, and
+   never decide what a rule or a check expects. Where they disagree with a main source, the main source stands and the
+   disagreement is logged, not applied.
+
 ## The gate before any push of code (owner, 2026-12-04)
 
 `bash tools/local_gate.sh` runs exactly the CI steps of `.github/workflows/qissa-ci.yml`: the three `validate_content.py` packages,
