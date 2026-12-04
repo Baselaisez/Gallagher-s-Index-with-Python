@@ -896,3 +896,27 @@ Pages run 47385588029 succeeded: v370 is live. CI is green on `0d33210` and `108
 9. The fresh locked set.
 10. Polish: student testing on phones; the voice finished; crash reporting.
 11. **Last:** the fine-tuning pilot, on the shelf plus the owner-revised sentences, measured on the fresh locked set.
+
+## 2026-12-04 19:20 UTC — plan: two outside libraries as the models' «memory» (week 2, before the fine-tuning pilot)
+
+**Owner:** «https://github.com/Anwarvic/Arabic-Tashkeela-Model https://github.com/CAMeL-Lab/camel_tools Can we add thoose libraries as a memory for the model with speed optimisation (with no problem for speed and being user friendly)».
+
+**Decided (plan):** both are used at BUILD time, not at run time. The app is HTML / JS in a WebView; there is no Python on the phone; a server would break offline use and add delay.
+- **camel_tools** (Python; morphological analyser and diacritiser):
+  - At build time it runs over the shelf's words, the typed battery, and a frequency list of classical words.
+  - It writes a compact lookup: word form → candidate vowellings, lemma, root, POS.
+  - The lookup is loaded lazily in a body slice, never in the core slice, after the first paint. Budget: ≤ 2–3 MB gzipped.
+  - It is asked ONLY where the rule engines are silent or offer choices. It never overrides a certain rule reading. Its answer is shown as an offered choice, with its source named.
+- **Arabic-Tashkeela-Model / the Tashkeela corpus** (vowelled classical text, mostly from Shamela):
+  - (a) Training data for the fine-tuning pilot, the case endings first.
+  - (b) A frequency memory: the most common vowelling of each word form in classical text, built the same lazy, compact way.
+  - The model itself is not shipped: it is too large and too slow for the phone.
+- **Gates:**
+  - every speed check green, including the door, the first use of the labs, and a typed sentence;
+  - the size budget above;
+  - measured on the fresh locked set: first-choice accuracy up, certain-precision ≥ 99.5 %.
+- **Needs:**
+  - the two repositories attached to the session (add_repo, read-only);
+  - camel_tools' data download host allowed, proposed to the owner through the environment tool;
+  - a licence check. camel_tools is believed MIT; the Tashkeela corpus and the model repository are to be read. Licences are noted as for SadeedDiac (NC).
+- **Place in the plan:** week 2, as the first step of the ML track, before the fine-tuning pilot. The pilot then trains on the shelf, the owner-revised sentences and Tashkeela.
