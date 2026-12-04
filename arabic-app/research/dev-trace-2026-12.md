@@ -678,3 +678,44 @@ click368 are in.
 - **wave 83:** a cited form no longer stays undecided.
 - **the badīʿ panels / Sarf lab:** the 🧠 guess no longer shows for a root the corpus is silent on (`known:true`). This may be because of the new roots.
 - **What I do next:** I let the suite finish, then send every failure back for engine fixes under the same rules, without loosening a pin. Nothing is pushed until the whole suite is green.
+
+## 2026-12-04 14:22 UTC — whole suite on 12487dd: 676 PASS / 18 FAIL; round 2 fixing; owner: bāb pin to the measured figure
+
+**Whole suite** (`v370/whole/run1.log`, 11:05–12:08 UTC, alone): **676 PASS, 18 FAIL** of 694. Nothing was pushed.
+- **The ten failures after the eight named at 12:22:**
+  - v353-I taʿalluq ceilings: 296 / 267 against 224 / 196.
+  - **v368-ML bāb 61.4 < 62.8.**
+  - v368-V voice sentence path: diff 18.
+  - v328 taʿalluq bi-maḥdhūf.
+  - v328 implied أَنْ.
+  - v329 built ẓurūf: extra 18 > 13.
+  - v332 naʿt: natMis 21 > 20.
+  - v332 ḥāl: 4 > 3.
+  - v332 mafʿūl muṭlaq: 3 > 2.
+  - v367 speed IX: first reading 8,964 ms.
+- **Which failures came with the landing:** the agent ran the 18 on the page from before this round's engine work (`ab18_pre.log`).
+  - 12 fail there too, so they came with the Shudhūr landing itself: badīʿ/Sarf lab, waves 180, 184, 203, 208, v353-I, v368-V, v328 ×2, v329, v332 naʿt, v332 mafʿūl muṭlaq.
+  - 5 pass there, so this round's own changes broke them: waves 83, 181, 211, v332 ḥāl, v367 speed.
+
+**CI:** quality-gates on the 12:22 trace commit `a6d3d34` failed once on v358 (the Alfiyya speed check, unit 128 against 125 ms). That commit carries no code. The re-run passed.
+
+**Owner, 13:0x UTC:** «When you are going to finish and give me the apk and link. When this weeks tasks will be done?»
+- **Answered:** tonight about 20:00–21:00 UTC if the next whole suite is green; one more round (about 3 h) otherwise. I gave the v369 APK run 47275393619 and the Pages link meanwhile.
+- **On the bāb pin, owner: «A is ok».** If no honest change reaches 62.8 tonight, the pin is set to the measured figure (61.4 / 82.1 on 819 roots), with the reason written in the check and CLAUDE.md. Its other conditions are kept.
+- **Who applies it:** the agent left it to me because the decision came relayed, so I apply it in the main conversation after the agent's report.
+
+**Round 2** (agent, scratch `v370/sh/`, qissa-main, not pushed):
+- **`c556dd1`:** fixes waves 83 / 181 / 211, v332 ×3, wave 203 and the Sarf lab's root test.
+  - The vowelling wrapper keeps cited forms and the engine's labels.
+  - «ل ص ق» is now a known root, so the Sarf lab check uses ق ش ر.
+  - Subset 16 / 16.
+- **Later trial fixes:**
+  - **wave 180:** a nisba entry (Shudhūr's «اسْمِيّ») no longer blocks the speaker's yāʾ.
+  - **wave 184:** «مَا» wrong 65 → 59, right 957 → 966. The pin moves 58 → 59 by rate (5.94 % → 5.76 %), with 2 tokens named.
+  - **wave 208:** unknown hamzas 41 → 36.
+  - **v328 أَنْ:** rdis 1 → 0.
+  - **v329:** extra 18 → 17.
+  - **v328 taʿalluq:** litMd 58 → 56. The pin moves 45 → 56 by rate (4.96 % → 4.35 %), with 11 tokens named.
+  - **taʿalluq:** contra / exact 296 / 267 → 294 / 265.
+  - **v353-I:** pin moved by the same rate proof as v345.
+- **Next:** v368-V (all 18 diffs are Shudhūr's muṣḥaf-spelled lines), v367 speed, then «READY FOR WHOLE SUITE».
