@@ -12507,7 +12507,8 @@ class IshtiqaqEngine {
         const conf = own ? "verb" : (vb || lx.roots.has(rk)) ? "root" : "shape";
         if (conf === "shape" && (!m.full || /[بلك]/.test(st.pre.replace("ال", "")))) continue;
         if (c.pat.needs_verb && !own) continue;
-        const score = (own ? 6 : vb ? 3 : conf === "root" ? 2 : 0) + (m.full ? 2 : 0) + m.ev * 0.1 - (st.pre ? 0.5 : 0) - (st.suf ? 0.3 : 0) - (c.pat.vowelled ? 0.5 : 0) + (this.PRIOR[c.pat.roles[0]] || 0) - (R[0] === "ي" ? 0.2 : 0) - c.pat.bab * 0.01 - (c.jz ? 0.4 : 0);
+        const said370 = !!own && [own.ismFail, own.ismMaful, own.masdar].some(bk => bk && this.recites(bk, r.out));   /* (v370-Sh) a form the verb's own entry RECITES outranks one only built: bare «متخذ» is «مُتَّخِذٌ» (اِتَّخَذَ recites it), not a مَفْعَل of تَخِذَ (Shudhūr's «تَخِذَ» recites none) */
+        const score = (own ? 6 : vb ? 3 : conf === "root" ? 2 : 0) + (said370 ? 0.5 : 0) + (m.full ? 2 : 0) + m.ev * 0.1 - (st.pre ? 0.5 : 0) - (st.suf ? 0.3 : 0) - (c.pat.vowelled ? 0.5 : 0) + (this.PRIOR[c.pat.roles[0]] || 0) - (R[0] === "ي" ? 0.2 : 0) - c.pat.bab * 0.01 - (c.jz ? 0.4 : 0);
         const prev = found.get(key);
         if (prev && prev.score >= score) continue;
         found.set(key, { root: R, rootKey: rk, pat: c.pat, roles: c.pat.roles, bab: c.pat.bab, wazn: r.tpl, asl: r.asl, out: r.out, steps: r.steps, cls: r.cls,
@@ -25540,7 +25541,7 @@ class MansubEngine {
   static NEG_BEFORE = /^(لا|لم|لن|ما|قد|سوف|ان|كي|لكي|حتى|لما|هل)$/;
   /* the accusatives of time, place and manner that are no ḥāl by their shape alone (سَابِقًا، بَعِيدًا، دَائِمًا …): the engine does not name them */
   static ADVERB = /^(سابقا|انفا|لاحقا|قديما|حديثا|قريبا|بعيدا|طويلا|دائما|ابدا|غالبا|عادة|اولا|ثانيا|ثالثا|رابعا|اخيرا|اخرا|مؤخرا|مقدما|حالا|فورا|احيانا|يوما|ليلا|نهارا|صباحا|مساء|غدا|معا|جدا|حقا|مثلا|ايضا|مطلقا|قطعا|اصلا|حينا|زمانا|مدة|ساعة|ليلة|تارة|مرة|مرارا|كثيرا|قليلا)$/;
-  static DECADE = /^(عشرون|عشرين|ثلاثون|ثلاثين|اربعون|اربعين|خمسون|خمسين|ستون|ستين|سبعون|سبعين|ثمانون|ثمانين|تسعون|تسعين)$/;
+  static DECADE = /^(عشرون|عشرين|ثلاثون|ثلاثين|اربعون|اربعين|خمسون|خمسين|ستون|ستين|سبعون|سبعين|ثمانون|ثمانين|ثمنون|ثمنين|تسعون|تسعين)$/;   // (v370-Sh) ثمنون / ثمنين: the muṣḥaf's «ثَمَٰنِينَ» with the dagger alif (Shudhūr 34:s2)
   static UNIT = /^(ثلاث|ثلاثة|اربع|اربعة|خمس|خمسة|ست|ستة|سبع|سبعة|ثمان|ثماني|ثمانية|تسع|تسعة|عشر|عشرة|مائة|مئة|الف)$/;
   static TIME = /^(ال)?(يوم|ليلة|ساعة|غد|غدا|امس|صباح|مساء|غداة|عشية|شهر|سنة|عام|حين|وقت|ان)$/;
   static tn(w){ const s = String(w || "").replace(/ّ/g, ""); return /ً[اى]?$/.test(s) || /[اى]ً$/.test(s); }   // the tanwīn of naṣb, written
@@ -25695,8 +25696,9 @@ class MansubEngine {
     /* ── I-8 · كُلّ / بَعْض / أَيّ / an elative / a number before a maṣdar of the verb's own root */
     if (!joined && nx && this.isN(nx) && !this.stop(r)) { const nw = this.W(nx), nk = S.ck(i + 1), unit = this.UNIT.test(b0) || this.DECADE.test(b0), kull = this.KULL.test(b0), el = !kull && !unit && this.isElative(r, w);
       const GV = (kull || unit || el) ? (G ? G.V : (pv && !pvStop && this.isN(pv) && this.derived(pv, this.W(pv)) ? pv : null)) : null;   // the governor: the verb, or the ṣifa right before it (حَرِيصِينَ كُلَّ الْحِرْصِ)
-      if (GV && !r.enc && !al && this.sameRoot(GV, nx) && !this.derived(nx, nw) && (unit || this.masdar(nx, nw)) && ((nk === "jarr" && !tn) || (unit && nk === "nasb" && this.tn(nw))))
+      if (GV && !r.enc && !al && (this.sameRoot(GV, nx) || (unit && /^(مرة|مره|مرات)$/.test(this.B(nw).replace(/^[وف](?=...)/, "")))) && !this.derived(nx, nw) && (unit || this.masdar(nx, nw)) && ((nk === "jarr" && !tn) || (unit && nk === "nasb" && this.tn(nw))))
         return this.O("I-8", "نَائِبٌ عَنِ الْمَفْعُولِ الْمُطْلَقِ — " + (unit ? "عَدَدُ مَصْدَرِ «" : "أُضِيفَ إِلَى مَصْدَرِ «") + GV.w + "»", "the deputy of the MAFʿŪL MUṬLAQ — " + (unit ? "the number of" : "annexed to") + " the maṣdar of its own governor «" + GV.w + "»", "MEF'ÛL-İ MUTLAK'ın NÂİBİ — «" + GV.w + "»in masdarına " + (unit ? "sayı olmuş" : "muzâf olmuş"), { exact: true, rule: "mafulMutlaq", naib: true }); }
+    /* (v370-Sh) «مَرَّة / مَرَّات» counts the act itself — «فَقَرَأَهُ أَرْبَعِينَ مَرَّةً» (ibn-sina 3:s4): the number is the deputy of the maṣdar, as with «ثَمَانِينَ جَلْدَةً» — never a ḥāl */
     /* the counted maṣdar after such a number is its tamyīz (ثَمَانِينَ جَلْدَةً) — the decade frame above has already named it */
     /* ── I-8 · the same-root maṣdar after its verb */
     if (G && !joined && rule !== "mafulMutlaq" && rule !== "tamyiz" && rule !== "zarf" && !al && !der && (tn || (!r.enc && /[ء-ي]َ$/.test(w.replace(/ّ/g, "")) && nx && this.isN(nx) && S.ck(i + 1) === "jarr")) && this.sameRoot(G.V, r) && this.masdar(r, w)
@@ -55681,6 +55683,7 @@ const V370 = (() => {
               (Shudhūr 33:s3, 39:s3, 20:s1, 25:s2, 68:s4) */
       if (t.kind === "found" && t.at < i) { let o = -1; for (let k = t.at + 1; k < i; k++) if (opener(rows[k])) o = k;
         if (o >= 0) { let q = -1; for (let k = i + 1; k < rows.length && k <= i + 4; k++) { if (opener(rows[k])) break; if (isV(rows[k])) { q = k; break; } }
+          if (q < 0 && o === i - 2 && !isV(rows[i - 1])) return t;   /* a one-word example right before the phrase («نَحْوُ اُنْقِيدَ كَمَجْهُولِ الثُّلَاثِيِّ», al-Kāfiya 23:s5): the matn resumes, the engine's own reading stands */
           return q >= 0 ? found(rows, q, "citeAhead") : mahdhuf(t, null, "", "cite"); } }
       /* (T4) «وَمِنْهُ / وَعَلَيْهِمَا / مِنْهَا» after a cited example — the matn's own fronted khabar («and of this kind is …»), not a word of the example:
               Shudhūr 20:s3, 23:s3, 23:s7, 24:s4, 32:s2 */
@@ -55723,8 +55726,10 @@ const V370 = (() => {
     const res = v0.apply(this, arguments); if (!res || !res.words || mode !== "endings") return res;   /* the endings mode only: the words keep the page's own inner vowels there (the corpus grade, a vowelled sentence typed); the bare → full mode writes its own */
     try { const W = res.words, rows = res.rows || [];
       let H = null; const hadhf = () => { if (H === null) { try { H = HadhfEngine.read(rows) || []; } catch (e) { H = []; } } return H; };
-      W.forEach((x, i) => { if (!x || !x.w || !x.out) return; const w = N(x.w), wb = B(w), r = rows[i] || {}, nx = W[i + 1], nxb = nx ? B(nx.w) : "", pv = W[i - 1], pvb = pv ? B(pv.w) : "";
-        const isVerb = (r.kind || "").startsWith("verb"), set = (out, rule) => { x.out = out.normalize("NFC"); x.rule = rule; x.src = "v370"; };
+      const gs370 = (D._gradeSen136 && D._gradeSen136.tokens) || null, cited370 = i => { const t = gs370 && gs370[i]; return !!t && /محكي|قصد لفظه/.test(B(String((t.irab && t.irab.ar) || ""))); };
+      W.forEach((x, i) => { if (!x || !x.w || !x.out || x.src === "kept" || x.rule === "hikaya" || cited370(i)) return;   /* a cited form stays undecided under its own label: the engine keeps it, or the line being graded names it «مَحْكِيٌّ» (wave 83: «إِنَّ زَيْدًا وَعَمْرو قَائِمٌ», al-Kāfiya 35:s2) */
+        const w = N(x.w), wb = B(w), r = rows[i] || {}, nx = W[i + 1], nxb = nx ? B(nx.w) : "", pv = W[i - 1], pvb = pv ? B(pv.w) : "";
+        const isVerb = (r.kind || "").startsWith("verb"), set = (out, rule) => { const o = out.normalize("NFC"); if (o === N(x.out)) return; x.out = o; x.rule = rule; x.src = "v370"; };   /* the engine already wrote it: its own label stays (waves 181, 211: «أَرْبَعَةَ عَشَرَ» mabnī) */
         /* (D1) the nūn of the feminine plural: a muḍāriʿ whose nūn follows a sukūn is built — «يُذَكَّرْنَ» (Shudhūr 69:s1) */
         if (isVerb && /^(?:[وف]َ)?(?:لِ|سَ)?[يت][َُ]/.test(w) && /ْن$/.test(w) && wb.replace(/^[وف]/, "").length >= 5 && !/^(لا|فلا|ولا)$/.test(pvb)) { set(w + "َ", "niswa370"); return; }
         /* (D2) a yāʾ with a shadda at the end is the nisba (or a doubled yāʾ), never the speaker's yāʾ — «خَبَرِيٌّ»، «جَوَابِيٍّ» (43:s4, 62:s6) */
@@ -55804,6 +55809,18 @@ I.read = function (lineAr, w0) { const out = r0.apply(this, arguments);
     if (alt && alt !== out.role) { out.role370 = out.role.id; out.role = alt; }
   } catch (e) { out.err370 = String(e && e.message); }
   return out; };
+})();
+/* ── DabtEngine.decide: a naʿt's head across a manṣūb pair (v332 «the naʿt agrees with its head», vetoNat ≤ 4) ─────────────────────
+   «مِنْ فِعْلٍ ثُلَاثِيٍّ مُجَرَّدٍ لَفْظًا وَتَقْدِيرًا تَامٍّ مُتَفَاوِتِ الْمَعْنَى» (Shudhūr 59:s4): the majrūr adjectives after «لَفْظًا وَتَقْدِيرًا» describe «فِعْلٍ», not the manṣūb
+   tamyīz before them. Where a naʿt was hung on a word of ANOTHER case and only indefinite manṣūb words (at most two) stand between it and a noun of its
+   own case, that noun is its head. */
+(() => { const D = DabtEngine, { N } = V370; const dec0 = D.decide; const CS = { raf: 1, nasb: 1, jarr: 1 }, ck = (rows, j) => { try { return (CaseEngine.claim(rows, j) || {}).k || null; } catch (e) { return null; } };   /* the written case of both, as the measure reads it */
+  D.decide = function (rows) { const d = dec0.apply(this, arguments);
+    try { const out = (d && d.out) || []; out.forEach((o, i) => { if (!o || o.rule !== "nat" || typeof o.head !== "number" || !CS[o.k]) return; const h = o.head, oh = out[h] || {};
+        if (!CS[oh.k] || oh.k === o.k) return; let q = h, n = 0;
+        while (q >= 0 && n < 2 && (out[q] || {}).k === "nasb" && rows[q] && (rows[q].kind || "").startsWith("noun") && /ً[اى]?$/.test(N(rows[q].w || "").replace(/[ّ«»،.:!؟؛]/g, ""))) { q--; n++; }
+        if (n && q >= 0 && (out[q] || {}).k === o.k && rows[q] && (rows[q].kind || "").startsWith("noun") && ck(rows, i) === o.k && ck(rows, q) === o.k) { o.head370 = h; o.head = q; } }); } catch (e) {}
+    return d; };
 })();
 /* ==== v370-Sh END ==== */
 // ── v366-D BEGIN · design: visuals that carry meaning (CLAUDE.md «v366-D»). Each picture reads data the app already keeps and is built when

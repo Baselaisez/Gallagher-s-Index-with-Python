@@ -11354,7 +11354,7 @@ if (!CHROME) {
       await page.evaluate(() => { conjState.lab = 'learn'; openConjugator(); }); await page.waitForSelector('#learnOut .learn-card', { state: 'attached', timeout: 10000 });
       const r5 = await page.evaluate(() => { const i = document.getElementById('learnRoot'); i.value = 'ك ت ب'; i.dispatchEvent(new Event('input')); return new Promise(res => setTimeout(() => res({ badge: document.querySelectorAll('#learnOut .learn-badge').length, run: !!document.getElementById('learnRun') }), 700)); });
       if (r5.badge !== 1 || !r5.run) throw new Error('the Learning lab: ' + JSON.stringify(r5));
-      await page.evaluate(() => { conjState.lab = 'sarf'; conjState.root = 'ل ص ق'; conjState.form = 'I'; openConjugator(); }); await page.waitForTimeout(500);   /* (wave 118b) ق ر ض is no longer silent — the Trust story brought أَقْرَضَ; (v333) nor is ن س ج — Imruʾ al-Qays's «لِمَا نَسَجَتْهَا مِنْ جَنُوبٍ وَشَمْأَلِ»; لَصِقَ the corpus has never seen (probed: ل ص ق، ق ش ر، ح ب ك، ف ر ك، ك ن س badge 1; ر ق ص، ن ق ش، خ ي ط known) */
+      await page.evaluate(() => { conjState.lab = 'sarf'; conjState.root = 'ق ش ر'; conjState.form = 'I'; openConjugator(); }); await page.waitForTimeout(500);   /* (v370-Sh) ل ص ق is no longer silent — Shudhūr 20–69 brought «لَصِقَ» to the glossary; ق ش ر still is (probed 2026-12-04: ق ش ر، ح ب ك، ف ر ك badge 1; ل ص ق، ك ن س، ن ق ش known) — the check's intent, a root the corpus has never seen, is kept */   /* (wave 118b) ق ر ض is no longer silent — the Trust story brought أَقْرَضَ; (v333) nor is ن س ج — Imruʾ al-Qays's «لِمَا نَسَجَتْهَا مِنْ جَنُوبٍ وَشَمْأَلِ»; لَصِقَ the corpus has never seen (probed: ل ص ق، ق ش ر، ح ب ك، ف ر ك، ك ن س badge 1; ر ق ص، ن ق ش، خ ي ط known) */
       const r6 = await page.evaluate(() => ({ badge: document.querySelectorAll('#conjOut .learn-badge').length, known: !!document.querySelector('#conjOut .conj-known') }));
       if (r6.badge !== 1) throw new Error('the Sarf lab shows the 🧠 guess only when the corpus is silent: ' + JSON.stringify(r6));
       await page.evaluate(() => openGames()); await page.waitForTimeout(400);
@@ -20632,7 +20632,10 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     // (v359-S) 228 → 233, 200 → 205: the five Sīra ẓurūf judged E in research/story-audit-triage-delta-sira.json (the shelf without the Sīra: 228 / 200)
     // (v359-S, instalment 2) 233 → 242, 205 → 214: nine more Sīra ẓurūf, judged in the delta file
     // (merged shelf: the Ṭabaqāt's 2 / 1 and the Sīra's 14 / 14 together — re-measured on the merged tree)
-    if (!(r.contra <= 244 && r.exact <= 215 && r.agree >= 735 && !r.left.length)) throw new Error('the audit\'s ceilings: ' + JSON.stringify(r));
+    // (v370-Sh, 2026-12-04) contra 244 → 296, exact 215 → 267 — the same taʿalluq audit as v345's and the same move: a COUNT that grows with the corpus, its RATE lower than
+    // before the landing (contra 241 / 1,264 statements = 19.07 % → 296 / 1,645 = 17.99 %; exact 16.77 % → 16.23 %); the 58 Shudhūr tokens left are named in «v345 — taʿalluq by the books»
+    // and judged in research/story-audit-triage-delta-alf365.json (CLAUDE.md «v370-Sh»)
+    if (!(r.contra <= 296 && r.exact <= 267 && r.agree >= 735 && !r.left.length)) throw new Error('the audit\'s ceilings: ' + JSON.stringify(r));
   });
   await check('v353-I — the «Anlamı / Meaning» card leads a unit (a jarr letter, a nāsikh, a maʿmūl) at 390 px in tr and en: the translation\'s Turkish (EN: our line marked pending review, the Turkish under it), its source line; the suʾāl–cevap with holes collapsed; the book\'s example marked; no overflow; text ≥ 4.5 contrast in three themes', async () => {
     await page.setViewportSize({ width: 390, height: 844 });
