@@ -286,7 +286,10 @@ class Analyzer:
                     continue
                 if wazn.needs_verb and not own:
                     continue
-                score = ((6 if own else 3 if has_verb else 2 if conf == "root" else 0) + (2 if full else 0)
+                # (v370-Sh) a form the verb's own entry RECITES outranks one only built (the twin of reader.html's said370):
+                # bare «متخذ» is «مُتَّخِذٌ» (اِتَّخَذَ recites it), not a مَفْعَل of تَخِذَ (Shudhūr's «تَخِذَ» recites none)
+                said = bool(own) and any(b and self.recites(b, d.out) for b in (own.ism_fail, own.ism_maful, own.masdar))
+                score = ((6 if own else 3 if has_verb else 2 if conf == "root" else 0) + (0.5 if said else 0) + (2 if full else 0)
                          + ev * 0.1 - (0.5 if st.pre else 0) - (0.3 if st.suf else 0)
                          - (0.5 if wazn.vowelled else 0) + _PRIOR.get(wazn.roles[0], 0)
                          - (0.2 if root.f == "ي" else 0) - wazn.bab * 0.01 - (0.4 if jz else 0))
