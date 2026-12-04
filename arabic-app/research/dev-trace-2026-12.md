@@ -853,3 +853,46 @@ Pages run 47385588029 succeeded: v370 is live. CI is green on `0d33210` and `108
 7. the fresh locked set;
 8. polish (item 9), with the voice finished. The voice needs the owner's Azure Speech region, then the key through the secure form, then one story sample for the owner's ear;
 9. **then** the fine-tuning pilot.
+
+## 2026-12-04 19:00 UTC — the two-week plan (7–20 December): owner's sources, owner's sentences on the 10th, owner's revision list
+
+**Owner:** «Thoose has to be added for the next week. Also give me the revision need by me. Also add next week a task that I'll give you some sentences for fine-tune in the next week when the weekly plan will be revised at 10th of the month. Your LLM ML ENGINES will try to analyse it wowel and conjugate details it. I'll revise. All those will be next week and the other week».
+
+**New sources (owner's links):**
+
+| Link | Book | Status |
+|---|---|---|
+| https://shamela.ws/book/133416 | «فتح الأقفال وحل الإشكال بشرح لامية الأفعال» (al-Sharḥ al-Kabīr, the commentary on Ibn Mālik's Lāmiyyat al-Afʿāl) | the ṣarf engines |
+| https://shamela.ws/book/6972 | «مغني اللبيب عن كتب الأعاريب» (Ibn Hishām) | the main source for the Ḥurūf al-Maʿānī lessons (its first part is the particles) |
+| https://al-maktaba.org/book/31618/34757 | not yet identified | the host is refused by this environment's network |
+| https://shamela.org/pdf/c46eab84ad8645b3be7355aca1c1c729 | a PDF, not yet identified | the host is refused (403) |
+
+- Access to al-maktaba.org and shamela.org will be proposed to the owner through the environment tool when the work starts.
+- Rights are noted per book, as for the Shamela 86 edition.
+
+**The owner's sentences (from the 10th of December):**
+- The owner gives a set of sentences.
+- The engines analyse each one: vowels, iʿrāb, and the conjugation of each verb (root, bāb, form, ṣīgha).
+- The owner revises every analysis.
+- The revised set becomes:
+  - (a) a new held-out set that the engines are measured on;
+  - (b) the first owner-checked training data for the fine-tuning pilot.
+- Not one of these sentences enters training and testing both.
+
+**Week 1 (7–13 Dec):**
+1. Testing: the whole suite in 4 parallel parts; rate pins; speed measured against the previous version; the JS / Python ṣarf agreement test.
+2. The named wrong words behind the moved pins.
+3. The bāb model back to ≥ 62.8.
+4. The new sources:
+   - Lāmiyyat al-Afʿāl's sharḥ into the ṣarf ledger and engines;
+   - Mughnī al-Labīb as the source of the Ḥurūf al-Maʿānī lessons, which start this week;
+   - the other two once they are identified.
+5. From the 10th: the owner's sentences analysed; the owner's revision is fed back.
+
+**Week 2 (14–20 Dec):**
+6. Alfiyya: story links and role questions.
+7. Ḥurūf al-Maʿānī lessons completed.
+8. Turkish explanations and details.
+9. The fresh locked set.
+10. Polish: student testing on phones; the voice finished; crash reporting.
+11. **Last:** the fine-tuning pilot, on the shelf plus the owner-revised sentences, measured on the fresh locked set.
