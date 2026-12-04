@@ -555,3 +555,30 @@ next week after the engines learn it, re-pin the 16 checks naming the new tokens
 - **Fix `8f29adb`:** when the feedback is a pronoun's ladder, the check expects that ladder's steps. All other assertions are unchanged.
   Passed alone 3 of 3. Pushed; the change is test-only. The previous whole suite (694 / 0) was on the same app code.
 - The same change is still to be made on the Shudhūr landing branch in qissa-main.
+
+
+## 2026-12-04 06:23 UTC — v369 green on CI; Android and Pages built; the Shudhūr landing waits, local only
+
+- **CI on `8f29adb`** (v369 + the v357 check fix): quality-gates **passed** on both runs (05:38). The earlier failed run on `b589f5c`
+  was the v357 random-token fault.
+- **Builds of the pushed head:**
+  - Android run 47275393619 (dev ref): **success**.
+  - Pages run 47275396621 (ref main): **success** (05:4x).
+  - Neither was opened on a device from here.
+- **Shipped this week as v369:**
+  - compact cards with one story-specific picture each (119 SVGs);
+  - vowelling of typed sentences (locked: certain 99.46 % at 22.19 %, first 77.37 %);
+  - roles with certainty marks (locked: bare certain 99.5 %, vowelled 99.3 %);
+  - the v368 speed pass;
+  - the narration and v357 CI fixes.
+- **Not shipped:** the Shudhūr landing.
+  - What it is: chapters 20–69, the whole matn; `c0bfa61` + `f9d6cc9`, in qissa-main only, **not on GitHub**.
+  - Why: 16 quality checks fail on the new chapters (see 00:21).
+  - It also still needs the v357 check fix.
+  - The owner was asked whether to push it to a separate branch so a wiped machine does not lose it. The question was interrupted by
+    a worker restart and is open.
+- **Waiting on people:**
+  - the owner: the Shudhūr decision and the separate branch;
+  - the hoca: 13 pictures, Shudhūr hoca file, the reviews;
+  - the voice sample;
+  - rights notes (SadeedDiac; Shamela 86).
