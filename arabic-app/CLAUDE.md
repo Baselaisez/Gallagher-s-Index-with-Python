@@ -20059,3 +20059,37 @@ lab over 160 DEV texts: 9,496 / 9,686 ms → 9,949 / 9,910 ms (+3–5 %, every e
 eval_typed 54.3 → 54.0 ms per sentence.
 **Still failing:** v368-ML (bāb 61.4 / 82.1 against 62.8 / 79.8). Commits 7f9346c (merge), aab7ee4 (engines), b822514 (DEV narrowing, bāb, pins, inventory),
 c9c5337 (ʿAmr, the review's class, the role re-read, the endings triage), and this section.
+
+### v370-Sh — the whole-suite round (2026-12-04, 12487dd: 676 PASS / 18 FAIL)
+Each of the 18 was run first on the page before this round (`reader.pre370`, scratch `ab18_pre.log`): 13 failed there too (the landing's chapters), 5 were this
+round's own (waves 83, 181, 211; v332 ḥāl; v367 speed). Fixed (commits c556dd1, 047a0a1; the code in the same «v370-Sh» block and `p/edits.json`):
+- **DabtEngine's v370 wrapper** leaves a token the engine keeps, or whose graded line names it «مَحْكِيٌّ» (wave 83: «إِنَّ زَيْدًا وَعَمْرو قَائِمٌ», al-Kāfiya 35:s2), and an
+  ending the engine already wrote keeps the engine's own label (waves 181, 211: «أَرْبَعَةَ عَشَرَ» mabnī, not murakkab370).
+- **v332**: TaalluqEngine T3 leaves the engine's reading after a one-word example («نَحْوُ اُنْقِيدَ كَمَجْهُولِ الثُّلَاثِيِّ», al-Kāfiya 23:s5 — the naʿt the line no
+  longer printed); MansubEngine I-8 counts «مَرَّة / مَرَّات» as the act («فَقَرَأَهُ أَرْبَعِينَ مَرَّةً» — the deputy of the maṣdar, not a ḥāl) and reads the muṣḥaf's
+  «ثَمَٰنِينَ» as a decade (Shudhūr 34:s2); DabtEngine.decide hangs a majrūr naʿt across an indefinite manṣūb pair on the noun of its case («مُجَرَّدٍ لَفْظًا وَتَقْدِيرًا تَامٍّ»,
+  59:s4: vetoNat 5 → 4).
+- **wave 180**: a NISBA the lexicon owns (Shudhūr's «اسْمِيٌّ») no longer blocks the speaker's yāʾ of the typed «اسمي أحمد» / «عَنِ اسمي» (DabtEngine.decide).
+- **wave 184**: Nahw368.maSeat reads «مَا» the noun in the matn's frames (the definition after the pronoun, after «مَعَ» — not «مَعَ مَا الْمَصْدَرِيَّةِ» —, the wonder
+  «مَا أَحْسَنَهُ» closing the clause, the doer / deputy after a jarr phrase — a bare «مَا», never «فَمَا حَضَرْتَ»): wrong 65 → 59, right 957 → 966, no «مَا» lost.
+- **wave 203**: IshtiqaqEngine.analyze — a form the verb's own entry RECITES outranks one only built (bare «متخذ» = «مُتَّخِذٌ», not a مَفْعَل of Shudhūr's «تَخِذَ»).
+- **wave 208**: HamzaEngine reads the muṣḥaf's hand as letters — «ٱ», «ءَا» (= «آ»), the madda sign over a long alif before a hamza, «يَٰٓأَيُّهَا» (other 5 → 1, unknown 41 → 36).
+- **v328 أَنْ**: MudmaraEngine — «أَوْ» after a sentence that names the rule «عَطَفْنَ عَلَى اسْمٍ خَالِصٍ» is «جَوَازًا» (45:s7, rdis 1 → 0).
+- **v329**: «إِذْ مَا» is a letter of condition (Shudhūr 49:s3 «وَهُمَا حَرْفَانِ»), not the ẓarf (extra 18 → 17) — a post-pass over Murib.line that keeps the
+  function it wraps as `.inner369`, as the others do (v368-Q walks that chain to find Qatr368's; the first cut without it failed v368-Q's «shape»).
+- **v328 taʿalluq / T1**: the clause's own verb, three or more words back and no gloss or cited example before it, takes «بِمَعْنَى» («… مَا فَعَلَهُ فَاعِلُ عَامِلٍ …
+  بِمَعْنَاهُ», Iẓhār 32:s2; «مَا ازْدَادَ وُضُوحًا … بِمَعْنًى», Mukhtaṣar al-Manār 5:s3): taʿalluq contra / exact 296 / 267 → 294 / 265, litMd 58 → 56.
+- **The badīʿ panels' Sarf lab** probe root ل ص ق → ق ش ر: Shudhūr's glossary brought «لَصِقَ»; the check's intent (a root the corpus has never seen) kept.
+**Pins moved (counts, rate not worse, tokens named in the checks):** v353-I taʿalluq 244 / 215 → 296 / 267 (the v345 audit and proof); wave 184 «مَا» wrong 58 → 59
+(58 / 977 = 5.94 % → 59 / 1,025 = 5.76 %; the two left are cited examples, 24:s3:8, 26:s3:5); v328 litMd 45 → 56 (45 / 907 = 4.96 % → 56 / 1,288 = 4.35 %; 11 Shudhūr
+tokens, each in the alf365 triage).
+**Not fixed here:** v368-ML bāb (the owner's decision, «A is ok», to be applied by the coordinator: the pin to the measured 61.4 / 82.1); v368-V «the sentence
+path» diff 18 > 12 — all 18 are Shudhūr lines in the muṣḥaf's spelling (ٱ ۥ ۦ ٓ), `odd` 0: the count is of content, not of errors, but per token it rose, so by the rule
+it is not moved — for the owner. v367 speed IX failed once in the whole suite (typed 1,587 ms, worst task 259 ms); quiet A/B, three runs each: before the round
+whole 886 / 1,164 / 1,039 ms (worst 136 / 161 / 138), after 1,118 / 1,208 / 1,104 ms (worst 166 / 233 / 174, one over the 215 budget); in the page, the Jumla lab over
+160 DEV texts 10,711 / 10,199 ms before against 10,507 / 11,717 after — no engine of the round costs consistently; the typed battery (121 sentences, the Jumla lab's path) 1,658 / 1,579 ms before against 1,588 / 1,536 after.
+It failed again in the engine subset (worst task 268) and passed in the last run (whole 1,129 ms, worst 177): the check's 215-ms worst-task budget fails on both
+pages in v369's own A/B too — noise at that budget.
+**Subsets on the final tree:** engine (the 25 patterns + v357 + the 18) all PASS but v368-ML, v368-V; Shudhūr 31 / 31; door rows and list 70 PASS + the three
+subset-only failures; `inventory.py --check` OK (hashes changed 0; added MudmaraEngine.L.awJawaz) → `--write`. DEV: eval_typed / typed_ml full vowels 2,150 → 2,151
+words (verse 65.32 → 66.13 %), roles DEV unchanged (the one row). Locked (not read): the vowel set may move up with the typed set; roles as before.
