@@ -748,3 +748,197 @@ click368 are in.
 **Running:** whole suite run 2 on `ebbe853` (`v370/whole/run2.log`, started 16:05 UTC, alone).
 - It started before `7d6fb1e`, so v368-V is re-run alone afterwards.
 - **If green:** merge the server trace, push, CI, the APK and Pages builds, the links to the owner, the closing entry, and the scheduled trace switched off for the week.
+
+## 2026-12-04 17:25 UTC — CLOSING for the week: v370 (Shudhūr ch20–69 + engine fixes) pushed, CI green, APK built, Pages building; next week's plan
+
+**What landed**
+- v370 is pushed. CI quality-gates is green on `5286c3a` (both runs).
+- **Local whole suite on `ebbe853`:** 691 / 694. Each of the three that failed was re-run alone:
+  - v368-ML passed after the typed-set rebuild (`4c4bd84`).
+  - v368-V passed with the owner-approved ceiling (`7d6fb1e`).
+  - v358, the Alfiyya speed check, is noise. Side by side, v369 and v370 each passed once and failed once (unit 114 / 149 against 121 / 139 ms, budget 125).
+- **Commits since 16:22:**
+  - `4c4bd84`: the typed held-out set had 4 lines that Shudhūr 20–69 now also carries. The builder swapped them for the next verbatim lines; the floors are unchanged.
+  - `a75a7ae`: the push.
+  - `5286c3a`: CI failed on a Python unit test (`test_permitted_variants`: «متخذ» read as a مَفْعَل of the new root تخذ). The Python ṣarf analyzer lacked the rule its reader twin had (a recited form outranks a built one). Fixed in code; 31 / 31 unit tests pass.
+  - `eef84ea`: `tools/local_gate.sh`, the local gate identical to CI.
+  - `0d33210`: CLAUDE.md, the gate rule.
+- **APK:** run 47376914587, artifact «qissa-android», 68.6 MB, built from `a75a7ae`. Its reader.html is identical to `5286c3a`.
+- **Pages:** dispatched at 17:2x UTC, publishing from the dev branch.
+
+**What failed today, plainly**
+- The engine agent's subsets missed 18 whole-suite failures.
+- Then CI caught a Python test that the local run did not include.
+- The cause is the process, not the engines: the subsets did not match the whole suite, the local gate did not match CI, the count pins move with the shelf, the speed checks are noisy, and the ṣarf engine exists in two copies.
+- **Fixed today:** the local gate (`tools/local_gate.sh`, required by CLAUDE.md before any push of code).
+
+**What only moved a pin (not fixed — owed next week)**
+- **wave 184 «مَا»:** 59 wrong, by rate.
+- **v328 taʿalluq bi-maḥdhūf:** 56, by rate.
+- **v345 / v339 / v353-I taʿalluq:** 296 / 267, by rate.
+- In all three, every wrong token is named in the check. The rates fell, but these words are still wrong.
+- **bāb model:** 61.4 against the old 62.8, pinned to the measured figure by the owner's decision.
+- **v368-V:** the ceiling moved 12 → 18. These are intended differences (odd 0), so nothing is owed.
+
+**Owner since 14:22 (quoted)**
+- «Ok but this has to be the last task of this week then give me apk and link of the latest». This approved v368-V and closed the week.
+- «Why we are having that much of failures from GitHub is there any problem about our development of engines qawaid stories and overall (and Alfiyyah Huruf al-Maa'ni Turkish explanations and details has to be included for the Next Weeks plan)».
+- «Ok and our current test even if they are failing we are replicating the tests until we get the real results for real fixes right?» I answered: re-runs are only for timing checks, and only after a side-by-side comparison. Real failures get real fixes.
+- «Are thoose fixed? … If not add for the next weeks plan. Also if GitHub fixes would not waste much tokens fix it immediately» and «I think this is crucial … lets do it immediately». The local gate was done at once (`eef84ea`, `0d33210`).
+- The owner noted that 71 % of the weekly usage was spent.
+
+**NEXT WEEK'S PLAN (owner-approved list)**
+1. **Testing:**
+   - the whole suite in 4 parallel parts, which agents run before they report;
+   - error-count pins turned into rate pins that keep their named tokens;
+   - speed measured against the previous version on the same machine;
+   - an agreement test between the JS and Python ṣarf engines.
+2. **Fix the named wrong words** behind the moved count pins («مَا» 59, litMd 56, taʿalluq 296 / 267), then lower the pins again.
+3. **The bāb model back to ≥ 62.8:** more training data (Form-I bābs attested in the ṣarf books and on the vowelled shelf), with the held-out folds kept comparable.
+4. **Alfiyya:** story links for the 44 units without them; more role questions (14 now); the course completed.
+5. **Ḥurūf al-Maʿānī:** a lesson per particle, with its meanings, the engine's reading and story examples, building on the Harfler page (97 rows).
+6. **Turkish explanations and details:** every note, rule and «Neden?» step in full Turkish, starting with the pending kit wording (ḥāl, tamyīz, naʿt, KH_MUQ2, LAHU).
+7. **Owed from before:** a fresh locked set (v370), and the bāb training-data idea.
+
+**Waiting on people:**
+- the 13 pictures (hoca / owner);
+- the hoca's Shudhūr file, whose verses are not yet checked against a muṣḥaf, plus its §7 questions;
+- the voice sample and Azure region / key;
+- the hoca's reviews;
+- the rights notes (SadeedDiac CC BY-NC-SA; Shamela 86 edition).
+
+**Stopped for the week:** the scheduled trace (trig_01D7fvjYBGFo7NTv9eqvcRX1) and the Figma trigger are switched off until work resumes. No agent is running.
+
+## 2026-12-04 18:10 UTC — next week's plan: two items added by the owner (fine-tuning)
+
+Pages run 47385588029 succeeded: v370 is live. CI is green on `0d33210` and `108ef55`.
+
+**Owner, after the closing entry:**
+- «Can we say this is a fine-tuned developed app?» My answer: not yet. It is an advanced, heavily tested beta under scholarly review. The engines are rule-based, and the small models are hints only (IrabModel 65.4 %, bāb 61.4 % held out).
+- «How can we make it become fine-tuned?» and then «Add this also next weeks' plan». The two items below are added.
+
+**8. Fine-tuning pilot (ML):**
+- **Model and data:**
+  - fine-tune an open Classical-Arabic encoder (e.g. CAMeLBERT-CA) on the shelf's authored endings: 97,170 tokens, plus the hoca's corrections;
+  - case endings only, as a first step.
+- **What the model does:** the rule engines stay the authority. The model only RANKS the offered choices where the rules are not certain.
+- **Gate:** measured once on a FRESH locked set (the v370 locked set already owed).
+  - It ships only if first-choice accuracy rises AND certain-precision stays ≥ 99.5 %.
+  - It must fit the phone: quantized, about 20–50 MB, with every speed check green.
+- **Needs:**
+  - huggingface.co reachable from the environment, proposed to the owner through the environment tool;
+  - optionally a GPU on the owner's side (Colab / Kaggle);
+  - a licence check on every corpus and base model (SadeedDiac is NC).
+- **Afterwards:** if the pilot helps, the iʿrāb-role model follows, and retraining is monthly from the corrections.
+
+**9. Fine-tuned as in polished:**
+- the hoca's reviews and the named wrong readings fixed (items 2–3);
+- a week of use by a few students on real phones, with every report collected and fixed;
+- the voice finished (Azure key + the owner's approval by ear);
+- crash and error reporting inside the app.
+
+## 2026-12-04 18:20 UTC — next week's plan: order set by the owner
+
+**Owner:** «That will be great after all those and voice task done».
+
+**Decided:** the fine-tuning pilot (item 8) comes LAST, after every other item and after the voice task.
+
+**Order:**
+1. testing fixes;
+2. the named wrong words;
+3. the bāb model;
+4. Alfiyya;
+5. Ḥurūf al-Maʿānī;
+6. Turkish explanations;
+7. the fresh locked set;
+8. polish (item 9), with the voice finished. The voice needs the owner's Azure Speech region, then the key through the secure form, then one story sample for the owner's ear;
+9. **then** the fine-tuning pilot.
+
+## 2026-12-04 19:00 UTC — the two-week plan (7–20 December): owner's sources, owner's sentences on the 10th, owner's revision list
+
+**Owner:** «Thoose has to be added for the next week. Also give me the revision need by me. Also add next week a task that I'll give you some sentences for fine-tune in the next week when the weekly plan will be revised at 10th of the month. Your LLM ML ENGINES will try to analyse it wowel and conjugate details it. I'll revise. All those will be next week and the other week».
+
+**New sources (owner's links):**
+
+| Link | Book | Status |
+|---|---|---|
+| https://shamela.ws/book/133416 | «فتح الأقفال وحل الإشكال بشرح لامية الأفعال» (al-Sharḥ al-Kabīr, the commentary on Ibn Mālik's Lāmiyyat al-Afʿāl) | the ṣarf engines |
+| https://shamela.ws/book/6972 | «مغني اللبيب عن كتب الأعاريب» (Ibn Hishām) | the main source for the Ḥurūf al-Maʿānī lessons (its first part is the particles) |
+| https://al-maktaba.org/book/31618/34757 | not yet identified | the host is refused by this environment's network |
+| https://shamela.org/pdf/c46eab84ad8645b3be7355aca1c1c729 | a PDF, not yet identified | the host is refused (403) |
+
+- Access to al-maktaba.org and shamela.org will be proposed to the owner through the environment tool when the work starts.
+- Rights are noted per book, as for the Shamela 86 edition.
+
+**The owner's sentences (from the 10th of December):**
+- The owner gives a set of sentences.
+- The engines analyse each one: vowels, iʿrāb, and the conjugation of each verb (root, bāb, form, ṣīgha).
+- The owner revises every analysis.
+- The revised set becomes:
+  - (a) a new held-out set that the engines are measured on;
+  - (b) the first owner-checked training data for the fine-tuning pilot.
+- Not one of these sentences enters training and testing both.
+
+**Week 1 (7–13 Dec):**
+1. Testing: the whole suite in 4 parallel parts; rate pins; speed measured against the previous version; the JS / Python ṣarf agreement test.
+2. The named wrong words behind the moved pins.
+3. The bāb model back to ≥ 62.8.
+4. The new sources:
+   - Lāmiyyat al-Afʿāl's sharḥ into the ṣarf ledger and engines;
+   - Mughnī al-Labīb as the source of the Ḥurūf al-Maʿānī lessons, which start this week;
+   - the other two once they are identified.
+5. From the 10th: the owner's sentences analysed; the owner's revision is fed back.
+
+**Week 2 (14–20 Dec):**
+6. Alfiyya: story links and role questions.
+7. Ḥurūf al-Maʿānī lessons completed.
+8. Turkish explanations and details.
+9. The fresh locked set.
+10. Polish: student testing on phones; the voice finished; crash reporting.
+11. **Last:** the fine-tuning pilot, on the shelf plus the owner-revised sentences, measured on the fresh locked set.
+
+## 2026-12-04 19:20 UTC — plan: two outside libraries as the models' «memory» (week 2, before the fine-tuning pilot)
+
+**Owner:** «https://github.com/Anwarvic/Arabic-Tashkeela-Model https://github.com/CAMeL-Lab/camel_tools Can we add thoose libraries as a memory for the model with speed optimisation (with no problem for speed and being user friendly)».
+
+**Decided (plan):** both are used at BUILD time, not at run time. The app is HTML / JS in a WebView; there is no Python on the phone; a server would break offline use and add delay.
+- **camel_tools** (Python; morphological analyser and diacritiser):
+  - At build time it runs over the shelf's words, the typed battery, and a frequency list of classical words.
+  - It writes a compact lookup: word form → candidate vowellings, lemma, root, POS.
+  - The lookup is loaded lazily in a body slice, never in the core slice, after the first paint. Budget: ≤ 2–3 MB gzipped.
+  - It is asked ONLY where the rule engines are silent or offer choices. It never overrides a certain rule reading. Its answer is shown as an offered choice, with its source named.
+- **Arabic-Tashkeela-Model / the Tashkeela corpus** (vowelled classical text, mostly from Shamela):
+  - (a) Training data for the fine-tuning pilot, the case endings first.
+  - (b) A frequency memory: the most common vowelling of each word form in classical text, built the same lazy, compact way.
+  - The model itself is not shipped: it is too large and too slow for the phone.
+- **Gates:**
+  - every speed check green, including the door, the first use of the labs, and a typed sentence;
+  - the size budget above;
+  - measured on the fresh locked set: first-choice accuracy up, certain-precision ≥ 99.5 %.
+- **Needs:**
+  - the two repositories attached to the session (add_repo, read-only);
+  - camel_tools' data download host allowed, proposed to the owner through the environment tool;
+  - a licence check. camel_tools is believed MIT; the Tashkeela corpus and the model repository are to be read. Licences are noted as for SadeedDiac (NC).
+- **Place in the plan:** week 2, as the first step of the ML track, before the fine-tuning pilot. The pilot then trains on the shelf, the owner-revised sentences and Tashkeela.
+
+## 2026-12-04 19:40 UTC — the two libraries installed in scratch (not in the app, not committed)
+
+**Owner:** «If adding installing thoose would not consume much tokens let's do it».
+
+**camel_tools 1.6.0 (MIT)**
+- Installed in scratch at `ml/camelenv`, without torch / transformers, which the morphology analyser does not need.
+- The morphology database is **calima-msa-r13 (GPL v2, 40.5 MB)**.
+- **Licence slip, corrected:** a first download took **calima-msa-s31, whose licence is LDC**. That licence cannot ship in the app, so it was deleted.
+- **Works:** 5 words analysed in 3 ms; it reads MSA. On our probes:
+  - «متخذ» gives only «مُتَّخَذ» (no «مُتَّخِذ»);
+  - «اسمي» gives 19 readings;
+  - «يجب» gives 6.
+  - So it is a source of candidates, not an authority.
+- **Licence note for the owner:** a lookup table derived from a GPL v2 database may carry GPL obligations if shipped. This is to be decided before anything derived from it ships.
+
+**Arabic-Tashkeela-Model**
+- Cloned into scratch at `ml/tashkeela-model` (40 MB). The repository has **no licence file**, so it is all rights reserved: we can study it, but not ship it.
+- **It is weak:** a character n-gram HMM, word accuracy **34.9 %** and character accuracy 72.5 % (its own README).
+- **Decided:** the model is not used.
+- **What is worth having is its data:** the **Tashkeela corpus**, 75 M vowelled words from 97 mostly classical books. It is on Kaggle, which needs a Kaggle account or its host allowed; its licence is to be read.
+- The plan keeps the corpus for the fine-tuning pilot and the frequency memory (week 2).
