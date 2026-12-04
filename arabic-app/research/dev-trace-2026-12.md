@@ -920,3 +920,25 @@ Pages run 47385588029 succeeded: v370 is live. CI is green on `0d33210` and `108
   - camel_tools' data download host allowed, proposed to the owner through the environment tool;
   - a licence check. camel_tools is believed MIT; the Tashkeela corpus and the model repository are to be read. Licences are noted as for SadeedDiac (NC).
 - **Place in the plan:** week 2, as the first step of the ML track, before the fine-tuning pilot. The pilot then trains on the shelf, the owner-revised sentences and Tashkeela.
+
+## 2026-12-04 19:40 UTC — the two libraries installed in scratch (not in the app, not committed)
+
+**Owner:** «If adding installing thoose would not consume much tokens let's do it».
+
+**camel_tools 1.6.0 (MIT)**
+- Installed in scratch at `ml/camelenv`, without torch / transformers, which the morphology analyser does not need.
+- The morphology database is **calima-msa-r13 (GPL v2, 40.5 MB)**.
+- **Licence slip, corrected:** a first download took **calima-msa-s31, whose licence is LDC**. That licence cannot ship in the app, so it was deleted.
+- **Works:** 5 words analysed in 3 ms; it reads MSA. On our probes:
+  - «متخذ» gives only «مُتَّخَذ» (no «مُتَّخِذ»);
+  - «اسمي» gives 19 readings;
+  - «يجب» gives 6.
+  - So it is a source of candidates, not an authority.
+- **Licence note for the owner:** a lookup table derived from a GPL v2 database may carry GPL obligations if shipped. This is to be decided before anything derived from it ships.
+
+**Arabic-Tashkeela-Model**
+- Cloned into scratch at `ml/tashkeela-model` (40 MB). The repository has **no licence file**, so it is all rights reserved: we can study it, but not ship it.
+- **It is weak:** a character n-gram HMM, word accuracy **34.9 %** and character accuracy 72.5 % (its own README).
+- **Decided:** the model is not used.
+- **What is worth having is its data:** the **Tashkeela corpus**, 75 M vowelled words from 97 mostly classical books. It is on Kaggle, which needs a Kaggle account or its host allowed; its licence is to be read.
+- The plan keeps the corpus for the fine-tuning pilot and the frequency memory (week 2).
