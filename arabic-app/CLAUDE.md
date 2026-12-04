@@ -19975,3 +19975,87 @@ contra 136 > 129; v345 taʿalluq contra 332 > 244, exact 299 > 215; v345 SignEng
 tokens with no step 6,946 > 6,600; v361 one contradiction (33:s4:6 «تَكَرَّرَ»); v368-ML bāb 60.7 < 62.8; v368-N grammar-text alarms 35 > 22; v368-Q
 Q84.2 («ثَمَانِينَ» in «فَاجْلِدُوهُمْ ثَمَانِينَ جَلْدَةً») no longer proves; v327 fp 8 > 7 (50:s3:10); v330 pronoun-only lines 206 > 200.
 **Left**: `validate_content.py` on the package, 25 errors (Qurʾānic orthography marks in the bare layer of quoted verses, chapters 16, 20, 34, 45; 19 older).
+
+## v370-Sh — the engines learn the grammar book's own sentences: Shudhūr chapters 20–69 ship (2026-12-04)
+The owner, 2026-12-04 ≈07:00: ship the whole Shudhūr matn now, «but increase the success rate of engines and ML». On the landed tree (c0bfa61 + the
+dev branch's b8ff2e6 merged, 7f9346c), scratch `…/scratchpad/v370/sh/` (PROGRESS.md is the trace; every figure from a file named there). The 16 checks
+the chapters broke were measured in the page (`ev.js` + `p/metrics.js`), the base being the same page with chapters 20–69 spliced out in-page.
+**Where the code is.** ONE block «v370-Sh BEGIN … END» before «v366-D BEGIN» (wrappers over the engines' entry points, each rule commented with the
+book and the Shudhūr place it was met), and in-place edits (`p/edits.json`, the same old → new pairs the trials applied by re-evaluating each method's
+own source): `JumlaMahallEngine.authored` (the reader: «مُفَسِّرَةٌ» is the tafsīr seat; «مَحْكِيٌّ … قَبْلَهَا» stays on the line's own word),
+`SignEngine.authored` (the case word outside «…» and not «الْمَنْصُوبَاتِ / وَالْمَجْرُورُ»), `SignEngine.classify` («أَيًّا» with tanwīn declines;
+«لَا أَبَا لَهُ»; a dual annexed with its nūn dropped), `Murib.encSeat330`, `DabtEngine.encObj327` («مَكَانَكِ»), `Illa346.measure` (a word named in «…»
+states no case), `RootFinder._nounFromCorpus00` (a written kasra before the yāʾ is the plural, never the dual, where the corpus knows the form),
+`HadhfEngine.auditGen334` (an engine «ذٰلِكَ نَحْوُ» that OFFERS «مَعْطُوفٌ عَلَى «نَحْوُ»» is no false omission where the line says so).
+**The rules, by engine** (the Shudhūr places in brackets; each one measured against the whole shelf — a rule that lost an older agreement was narrowed or dropped):
+- **WujuhEngine** (97.3 → 97.6 %; مَا 84.4 → 85.5 %): لَا of ʿaṭf between a word and a single word of its rank in an affirmative sentence (Mughnī) — «فِي قَلْبِهِ لَا فِي
+  جِسْمِهِ»، «جَائِزَةٌ لَا وَاجِبَةٌ» (19 older misses, the largest group); «لَا بِمَعْنَى» (52:s4–s5); «لَا غَيْرُ» the negation; «مَنْ» after قَالَ followed by «أَوْ مَنْ»
+  — two questions (23:s4); إِذَا + a detached pronoun + a muḍāriʿ = surprise (49:s7); إِنْ … «وَإِلَّا» = condition (60:s2); إِنْ + mubtadaʾ + manṣūb khabar = لَيْسِيَّة
+  (28:s3); مَا: before a ẓarf of place with the pronoun (40:s2, 69:s2–s3), «وَمَا» + a passive māḍī (9:s3, 52:s9, 57:s3), «مَا بِمَعْنَى» (34:s2), verb–مَا–the same verb
+  (33:s3), «مَا أَفْعَلَهُ» with nothing after (61:s5), after a nunated indefinite at the phrase's end = the extra mā (66:s7). Older hits lost: 0.
+- **HadhfEngine** (audit 84.7 → 85.4 %, false 10 → 1): a judgment word (شَاذٌّ، مُتَأَوَّلٌ …) closes «نَحْوُ»'s example — nothing omitted (33:s3); فَ + noun + muḍāriʿ
+  = mubtadaʾ and khabar (41:s3); «إِذَا هُمْ يَقْنَطُونَ» no omitted verb (49:s7); a naʿt's ishtighāl moved to its head «أَبَشَرًا مِنَّا وَاحِدًا نَتَّبِعُهُ», none after
+  «أَوْ» (61:s2, 49:s7); the wāw-led ishtighāl after a verbal clause (61:s6, 61:s2, 32:s2); «بِمَعْنَى إِلَى، نَحْوُ» (45:s5, 47:s5); «الْآيَةَ» after a verse = «اقْرَأْ»
+  (20:s1, 49:s6); «نَحْنُ مَعَاشِرَ» ikhtiṣāṣ (33:s2); «نِعْمَتِ / نِعِمَّا» + the praised (23:s7, 20:s3); «بَابُ …» a title; the second «وَنَحْوُ» OFFERS «مَعْطُوفٌ
+  عَلَى «نَحْوُ»» beside the omitted «ذٰلِكَ». Reader: «تَقْدِيرُهُ «أَخُصُّ»» is the ikhtiṣāṣ. TRIED AND DROPPED: the second «وَنَحْوُ» as maʿṭūf outright — 17 older
+  hits lost (Iẓhār ×9, Marāḥ ×4, Shudhūr 20:s1 ×2 …: the shelf's authors give each example its own «ذٰلِكَ»).
+- **JumlaMahallEngine** (contra 136 → 128, exact 22 =): the clause after إِذَا / إِنْ / لَوْ (and «إِذَا مَا», «وَإِذَا») + a noun EXPLAINS the omitted verb — no seat (23:s4;
+  4 older Muʿallaqāt records answered too); the ishtighāl verb after «أَ + manṣūb …» likewise (61:s2); an offered naʿt / ḥāl whose owner opens the clause in rafʿ
+  is its khabar (24:s4 «رَجُلٌ صَالِحٌ جَاءَنِي»). TRIED AND DROPPED: any non-verb as «clause opener» — 7 new exact errors.
+- **TaalluqEngine** (contra / exact 332 / 299 → 296 / 267, agree 955 → 991, no new contradiction on the shelf): T1 «بِمَعْنَى / بِخِلَافِ» a ḥāl on an omitted amil
+  (a live muḍāriʿ before keeps it: «وَتُقَدَّرُ بِمَعْنَى فِي»); T3 a governor before a cited example («نَحْوُ/نَحْوِ:», «كَـverb» — not «نَحْوَ» «towards», not
+  «كَانَ»'s own kāf) is barred: a verb of the example after the phrase, else omitted; T4 «وَمِنْهُ / وَعَلَيْهِمَا / مِنْهَا» after an example = the matn's fronted
+  khabar; T5 a wāw-led phrase shares the governor of the phrase it is joined to; T2 the participle (مُفْعِل … مَفْعُول, فَاعٍ of a weak-final lemma) or «بِـ+maṣdar» right
+  before the phrase, never over a verb the engine found; T6 دَائِمًا / مُطْلَقًا … and «كَوْن» + ẓarf take no phrase; T7 «وَذَلِكَ» opens a wall.
+  TRIED AND DROPPED: T2 on any derived noun (19 new contradictions: the kāf, ẓarfs, nisba adjectives, «إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ»).
+- **SignEngine** (miss / mabni 78 / 10 → 67 / 6): see the edits above; six lines «… مَعْطُوفٌ عَلَى «بِالْوَاوِ»» no longer read as «the sign is the wāw».
+- **DabtEngine** (endings contra 374 → 360): D1 the nūn al-niswa, D2 the nisba's shadda, D3 the dual annexed, D4 ʿAmr's written wāw (a page that keeps it
+  says rafʿ or jarr — «وَضَرَبَ عَمْرٌو» 22:s1, «جَاءَنِي زَيْدٌ عَمْرٌو» 65:s3; the kept and the untanwīned «عَمْرَو بْنَ» left alone), D5 the compound number, D6 the ikhtiṣāṣ classes
+  after نَحْنُ, D7 أَوْ after the nūn of emphasis, D8 the dagger alif of feminization, D9 the kashīda tanwīn, D11 mafāʿil in jarr, D12 the khabar of «وَهِيَ»
+  after a NAMED «لَيْسَ». DROPPED: the wāw of maʿiyya / the pure noun (40 older endings lost), a noun
+  before ذَلِكَ (13 lost), D12 without the named sister (8 ḍamīr-al-faṣl lines lost).
+- **Qawaid368** (grammar-text alarms 35 → 21, the book controls silent, every excuse cited): hikHarf370, hikKaf370, hikKana370, dualMudaf370,
+  naatJarr370, maMawsul370, barred370, bare370; jawabFa / naatMahki widened. Left: 51:s2 «النِّسْبَةِ».
+- **Naw357.murab** (the hoca's review list 147 → 141, pin 145): the class is taken back where the line and the letters show the sign — «نَصْرَا» whose line
+  says «الْأَلِفُ بَدَلٌ مِنَ التَّنْوِينِ» is no maqṣūr (64:s3); a manqūṣ annexed with its fatḥa on the yāʾ — «مَاضِيَ الْمَعْنَى» (49:s5), and four older:
+  «هَادِيَ الطَّرِيقِ»، «تَوَالِيَ»، «قَاصِيَ»، «بَوَادِيَهَا» — is no word annexed to the speaker's yāʾ (lafẓī); «بَيْنِي» stays on the list.
+- **Illa346.read** (v357 family conflicts 287 → 142, ceiling 260 — the landing's 28, exposed once v357's contradiction gate passed; the shelf without
+  chapters 20–69: 259): where the first role the reader matched belongs to a family whose case the line contradicts, the roles are matched again with the
+  cited words emptied («مَعْطُوفٌ عَلَى «تَمْيِيزٍ»»، «وَ«الْمُسْتَثْنَى» مَجْرُورٌ»), the governor named with a lām or in «…» read («خَبَرٌ ثَانٍ لِـ«كَانَ»»، «خَبَرُ الْمَصْدَرِ
+  النَّاقِصِ «كَوْن»»، «خَبَرُ «لَاتَ»»), the earliest agreeing role wins; failing that lā / in / mā take kāna's places (ch. 28) and the Tamīmī «مَا» its khabar. 117 older
+  conflicts answered too («خَبَرٌ ثَانٍ لِـ«كَانَ»» ×22, «تَمْيِيزُ كَمْ مَجْرُورٌ» ×17, «ظَرْفٌ مَجْرُورٌ بِمِنْ» ×16, «مُبْتَدَأٌ …، خَبَرُهُ …» ×14 …); the lafẓan / maḥallan lines keep
+  their reading (a first cut cost 12 of them: lmFamily floor 55); contradictions 0; every v357 / v361 floor kept.
+- **Illa346** (tokens with no reason 6,946 → 2,301 of 97,170): a CITED word now explains itself — ḥikāya (named, not used, kept as said), the seat the quotation
+  fills (maḥallī), and the reading it keeps inside, as its line states (step kinds hikaya / hikayaSeat / hikayaInner / hikayaJoin / hikayaJar).
+- **CaseEngine / RootFinder** (Q84.2): «ثَمَانِينَ» after a verb is naṣb (the decade's ـِينَ with no jarr governor) — the Qaṭr probe proves again; the cause was
+  Shudhūr's glossary teaching the analyzer «جَلَدَ» (the unknown verb had let the number pass as its object).
+- v327 «مَكَانَكِ» no object (fp 8 → 7); v330 (206 → 192): the office is printed beside the pronoun unless the noun is adjectival (مِثْل / غَيْر / شِبْه / سِوَى), follows a word ending in a bare ا / و (the construct dual «رَبِّكَ»), is a fronted khabar of jarr / ẓarf / rafʿ, or is the ṣifa's doer after a negation or question (the DEV lines 18:110 «مِثْلُكُمْ», 42:40 «مِثْلُهَا», 20:47, 86:20:47 taught the four exclusions; a first cut at 185 cost three DEV rows); v361 «يَعُودُ عَلَى «الْمَنْصُوبُ»» (1 → 0).
+- **DabtEngine's wrapper runs in the endings mode only**: in bare → full it wrote the bare word plus an ending (typed vowels −1 word on DEV) — found by the
+  DEV evals, not by a check.
+**Pins moved (COUNT pins, the rate not worse, the tokens named in the checks' comments):** v345 taʿalluq contra 244 → 296 and exact 215 → 267, v339 taʿalluq
+exact 256 → 267 (contra 241 / 1,264 statements = 19.07 % → 296 / 1,645 = 17.99 %; exact 16.77 % → 16.23 %) — the 58 Shudhūr tokens left are named in the v345
+comment, each judged in `research/story-audit-triage-delta-alf365.json` (E, but 66:s7:14 C: the tanāzuʿ of «يُعْطَفُ / يُؤَكَّدُ»); v345-D endings 350 → 360
+(0.3748 % → 0.3721 % of 96,736), the 11 tokens named, each judged E in the new `research/story-audit-triage-delta-shudhur370.json` (the check also
+asks every Shudhūr endings contradiction to be judged in a delta file). No rate or accuracy pin moved.
+**Models (the refit chain «All», no arbiter retrain; every gate rc 0).** IrabModel 65.40 / 80.49 (117 folds) =; figure top-3 23.3 / F1 9.8 =; closed spellings
+299 =; figure_feats.json byte-identical (the engines' round changes no figure feature). **bāb 60.7 / 80.8 → 61.4 / 82.1** (the gate's shuffle; three shuffles
+61.05 → 61.54): `train()` runs to convergence, 1200 passes at 0.45 (400 at 0.15 stopped with the loss still falling); trained on the same 819 roots. Tried
+and dropped on 819 roots (means of seeds 7 / 11 / 23, scratch `bx*.py`): the r2r3 pair 61.05, c12 + c13 61.0, a back-off on r2r3 60.8, naive Bayes and NB + LR
+≤ 60.8, no first-radical one-hot 59.2, L2 0.002 / 0.005 at 1200 passes 61.25 / 61.34, 1600 / 2000 passes 61.46 / 61.42. **v368-ML still FAILS on 62.8**:
+that was the 807-root shuffle (62.83; the same fit's other shuffles 61.21 / 61.71); the 12 roots Shudhūr added (14 held by it alone: نبذ سجن جلد ندر ذلل
+فغر ظرف شحو حقد حجو تخذ خلف حدد لصق) re-deal the folds; no honest change found reaches it, and the pin is an accuracy: it does not move.
+**DEV (never the locked sets).** eval_typed, eval_typed_ml and eval_roles --split dev on the final page equal the landing's (L1, `…/v369/fix/ev_L1_*`) in every
+count (one DEV row, 86:17:71 word 11, now shows «مُبْتَدَأٌ» first where it was silent; the book's mafʿūl is still offered — verdict unchanged). **Locked
+(not read), expected:** «v369-T roles» and «v369-vowel» unchanged — the vowelling wrapper is endings-only and the typed / DEV vowel rows are identical; the
+roles rows move only where encSeat330 prints an office, which DEV shows as one row's first choice (silent → «مُبْتَدَأٌ», the book's office still offered); a drop of one there is possible but not expected.
+The vowelling the locked set reads is the bare → full mode, where none of the v370 endings rules runs (the wrapper returns at once).
+**Subsets on the final tree** (never the whole suite; «v369-T roles» and «v369-vowel» not run): the engine subset (the 25 patterns + wave 166 + the WujuhEngine
+check + v357) 111 PASS / 1 FAIL (v368-ML, the bāb pin above); Shudhūr's 31 PASS; the door rows and list 70 PASS each + the three subset-only failures every
+v369 run shows too (back to library, premium L4, v340). `tools/inventory.py --check` OK (irab / translation / glossary hashes changed 0; added: tafsir370 and
+eight Qawaid368 excuses) → `--write`. **Speed:** every speed check in the subsets passes. v358 «the Alfiyya course» failed twice in the first subset (unit
+152 / 133 against 125) and passed in the last (101): A/B in the smoke check (pre-round 101 / 117 / 100, round 101 / 129 / 127) and in the page (15 openings,
+no throttle: 34.1 / 33.5 against 33.5 / 35.0 ms) — the unit makes no Illa346.chain call and draws the same HTML: noise, as v369's own runs (84–144). The Jumla
+lab over 160 DEV texts: 9,496 / 9,686 ms → 9,949 / 9,910 ms (+3–5 %, every engine alike); eval_roles DEV at the same hour 60 / 44 → 63 / 46 ms per verse,
+eval_typed 54.3 → 54.0 ms per sentence.
+**Still failing:** v368-ML (bāb 61.4 / 82.1 against 62.8 / 79.8). Commits 7f9346c (merge), aab7ee4 (engines), b822514 (DEV narrowing, bāb, pins, inventory),
+c9c5337 (ʿAmr, the review's class, the role re-read, the endings triage), and this section.
