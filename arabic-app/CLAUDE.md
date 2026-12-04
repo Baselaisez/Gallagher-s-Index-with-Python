@@ -4,6 +4,15 @@ An Arabic graded-reader app (DuChinese-shaped) built on classical Islamic texts,
 with madrasah grammar attached to every word. Target: iOS + Android launch.
 Everything here is the *why*; the code is the *what*.
 
+## The gate before any push of code (owner, 2026-12-04)
+
+`bash tools/local_gate.sh` runs exactly the CI steps of `.github/workflows/qissa-ci.yml`: the three `validate_content.py` packages,
+the Python unit tests (`qissa_core/tests`), `build_prototype.py` with no drift in `reader.html` / `catalog.json`, then the whole
+smoke suite. `--quick` runs all but the smoke suite in seconds. Every agent runs `--quick` after its last code edit and before it
+reports; nothing is pushed until the full gate is green. A step added to the CI workflow is added to the script the same day.
+(Why: on 2026-12-04 CI failed on a Python unit test — the Python ṣarf analyzer lacked a rule its reader.html twin had — that the
+local whole-suite run did not include.)
+
 ## Core mission: depth over breadth (owner's rule, 2026-11-17)
 
 The core engines come first and must be excellent, in this order:
