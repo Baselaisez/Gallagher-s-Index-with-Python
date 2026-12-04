@@ -748,3 +748,63 @@ click368 are in.
 **Running:** whole suite run 2 on `ebbe853` (`v370/whole/run2.log`, started 16:05 UTC, alone).
 - It started before `7d6fb1e`, so v368-V is re-run alone afterwards.
 - **If green:** merge the server trace, push, CI, the APK and Pages builds, the links to the owner, the closing entry, and the scheduled trace switched off for the week.
+
+## 2026-12-04 17:25 UTC — CLOSING for the week: v370 (Shudhūr ch20–69 + engine fixes) pushed, CI green, APK built, Pages building; next week's plan
+
+**What landed**
+- v370 is pushed. CI quality-gates is green on `5286c3a` (both runs).
+- **Local whole suite on `ebbe853`:** 691 / 694. Each of the three that failed was re-run alone:
+  - v368-ML passed after the typed-set rebuild (`4c4bd84`).
+  - v368-V passed with the owner-approved ceiling (`7d6fb1e`).
+  - v358, the Alfiyya speed check, is noise. Side by side, v369 and v370 each passed once and failed once (unit 114 / 149 against 121 / 139 ms, budget 125).
+- **Commits since 16:22:**
+  - `4c4bd84`: the typed held-out set had 4 lines that Shudhūr 20–69 now also carries. The builder swapped them for the next verbatim lines; the floors are unchanged.
+  - `a75a7ae`: the push.
+  - `5286c3a`: CI failed on a Python unit test (`test_permitted_variants`: «متخذ» read as a مَفْعَل of the new root تخذ). The Python ṣarf analyzer lacked the rule its reader twin had (a recited form outranks a built one). Fixed in code; 31 / 31 unit tests pass.
+  - `eef84ea`: `tools/local_gate.sh`, the local gate identical to CI.
+  - `0d33210`: CLAUDE.md, the gate rule.
+- **APK:** run 47376914587, artifact «qissa-android», 68.6 MB, built from `a75a7ae`. Its reader.html is identical to `5286c3a`.
+- **Pages:** dispatched at 17:2x UTC, publishing from the dev branch.
+
+**What failed today, plainly**
+- The engine agent's subsets missed 18 whole-suite failures.
+- Then CI caught a Python test that the local run did not include.
+- The cause is the process, not the engines: the subsets did not match the whole suite, the local gate did not match CI, the count pins move with the shelf, the speed checks are noisy, and the ṣarf engine exists in two copies.
+- **Fixed today:** the local gate (`tools/local_gate.sh`, required by CLAUDE.md before any push of code).
+
+**What only moved a pin (not fixed — owed next week)**
+- **wave 184 «مَا»:** 59 wrong, by rate.
+- **v328 taʿalluq bi-maḥdhūf:** 56, by rate.
+- **v345 / v339 / v353-I taʿalluq:** 296 / 267, by rate.
+- In all three, every wrong token is named in the check. The rates fell, but these words are still wrong.
+- **bāb model:** 61.4 against the old 62.8, pinned to the measured figure by the owner's decision.
+- **v368-V:** the ceiling moved 12 → 18. These are intended differences (odd 0), so nothing is owed.
+
+**Owner since 14:22 (quoted)**
+- «Ok but this has to be the last task of this week then give me apk and link of the latest». This approved v368-V and closed the week.
+- «Why we are having that much of failures from GitHub is there any problem about our development of engines qawaid stories and overall (and Alfiyyah Huruf al-Maa'ni Turkish explanations and details has to be included for the Next Weeks plan)».
+- «Ok and our current test even if they are failing we are replicating the tests until we get the real results for real fixes right?» I answered: re-runs are only for timing checks, and only after a side-by-side comparison. Real failures get real fixes.
+- «Are thoose fixed? … If not add for the next weeks plan. Also if GitHub fixes would not waste much tokens fix it immediately» and «I think this is crucial … lets do it immediately». The local gate was done at once (`eef84ea`, `0d33210`).
+- The owner noted that 71 % of the weekly usage was spent.
+
+**NEXT WEEK'S PLAN (owner-approved list)**
+1. **Testing:**
+   - the whole suite in 4 parallel parts, which agents run before they report;
+   - error-count pins turned into rate pins that keep their named tokens;
+   - speed measured against the previous version on the same machine;
+   - an agreement test between the JS and Python ṣarf engines.
+2. **Fix the named wrong words** behind the moved count pins («مَا» 59, litMd 56, taʿalluq 296 / 267), then lower the pins again.
+3. **The bāb model back to ≥ 62.8:** more training data (Form-I bābs attested in the ṣarf books and on the vowelled shelf), with the held-out folds kept comparable.
+4. **Alfiyya:** story links for the 44 units without them; more role questions (14 now); the course completed.
+5. **Ḥurūf al-Maʿānī:** a lesson per particle, with its meanings, the engine's reading and story examples, building on the Harfler page (97 rows).
+6. **Turkish explanations and details:** every note, rule and «Neden?» step in full Turkish, starting with the pending kit wording (ḥāl, tamyīz, naʿt, KH_MUQ2, LAHU).
+7. **Owed from before:** a fresh locked set (v370), and the bāb training-data idea.
+
+**Waiting on people:**
+- the 13 pictures (hoca / owner);
+- the hoca's Shudhūr file, whose verses are not yet checked against a muṣḥaf, plus its §7 questions;
+- the voice sample and Azure region / key;
+- the hoca's reviews;
+- the rights notes (SadeedDiac CC BY-NC-SA; Shamela 86 edition).
+
+**Stopped for the week:** the scheduled trace (trig_01D7fvjYBGFo7NTv9eqvcRX1) and the Figma trigger are switched off until work resumes. No agent is running.
