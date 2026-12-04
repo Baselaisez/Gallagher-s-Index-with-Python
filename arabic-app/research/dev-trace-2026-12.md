@@ -654,3 +654,27 @@ click368 are in.
 - **inventory --check OK:** changed hashes **0**. Added: tafsir370 and 8 Qawāʿid368 excuses.
 - **Note on the log:** the steps after 08:38 carry real clock times. The earlier estimated times are corrected in the agent's own file.
 - **Next:** the subsets; the agent's report on the bāb pin; then the whole suite alone in qissa-main; then the push.
+
+## 2026-12-04 12:22 UTC — v370-Sh reported «READY FOR WHOLE SUITE»; whole suite running on the merged tree: 8 failures so far
+
+**v370-Sh finished** (agent report, scratch `v370/sh/`). Five commits in qissa-main, none pushed:
+`7f9346c`, `aab7ee4`, `b822514`, `c9c5337` (later engine fixes, endings triage), `12487dd` (CLAUDE.md «v370-Sh»).
+- **Its subsets:**
+  - engine subset 111 / 1 — the 1 is v368-ML, the bāb model, 61.4 against the pin 62.8. The pin is not lowered.
+  - Shudhūr 31 / 31.
+  - Door rows and door list: 70 each, plus the three failures every v369 subset run shows.
+- **Since 10:22:**
+  - v357 family conflicts 287 → 142 (ceiling 260).
+  - The hoca's review list 147 → 141 (pin 145).
+  - Endings contradictions 362 → 360 (rate 0.3721 %).
+  - The hoca file gets §7 with two questions.
+
+**Whole suite** (`v370/whole/run1.log`, started about 11:05, alone, tracked in the background). At 12:22 it is at 512 lines: **500 PASS, 8 FAIL**. The agent's subsets did not cover these checks; I name them all here:
+- **wave 180, typed gauge:** 1,202 / 1,215 = **98.93 %**, under the 99 % floor. Wrong endings it now gives include «طبيبةُ», «اسميُّ», «نََزَلِ», «اللهَ».
+- **wave 184, «مَا» on the shelf:** right 957, wrong **65** against the ceiling 58.
+- **wave 181 and wave 211:** the new compound-number reading («murakkab370», rule D5) takes «أَرْبَعَةَ», «سِتَّةَ» … away from the readings the checks expect.
+- **wave 203, the derivation engine:** Shudhūr's new root «تخذ» brings in the reading «مَتْخَذٌ» beside «مُتَّخِذٌ».
+- **wave 208, hamza:** 41 hamzas are now unexplained.
+- **wave 83:** a cited form no longer stays undecided.
+- **the badīʿ panels / Sarf lab:** the 🧠 guess no longer shows for a root the corpus is silent on (`known:true`). This may be because of the new roots.
+- **What I do next:** I let the suite finish, then send every failure back for engine fixes under the same rules, without loosening a pin. Nothing is pushed until the whole suite is green.
