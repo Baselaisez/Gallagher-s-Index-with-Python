@@ -543,3 +543,15 @@ next week after the engines learn it, re-pin the 16 checks naming the new tokens
 - **Not pushed:** the Shudhūr landing (`c0bfa61` + `f9d6cc9`, local dev branch in qissa-main; 16 quality checks fail on chapters
   20–69). It waits for the owner's choice: land it after an engine round, or re-pin naming the new tokens.
 - **Next:** CI on `b589f5c`; then the Android build (dev ref) and Pages (ref main).
+
+
+## 2026-12-04 05:10 UTC — CI on the pushed v369: one run failed in «v357»; check fixed and pushed (`8f29adb`)
+
+- CI on `b589f5c`: quality-gates run 47266291993 **failed** in «v357 — the kind of iʿrāb where the reasons show», at the role game's
+  feedback: {"n":5,"want":2,"one":"çünkü muttasıl zamir → mebnî → mahallen mecrûr (çıkarım)"}. The second run was still in progress.
+- **Cause:** the role game picks its token at random. When the asked role belongs to a pronoun inside the word (v361-N), the feedback
+  shows the pronoun's ladder (data-pron, 5 steps). The check compared it with the host word's chain (2 steps). This passed locally only
+  because the random token differed. It is a fault in the check, not in the app.
+- **Fix `8f29adb`:** when the feedback is a pronoun's ladder, the check expects that ladder's steps. All other assertions are unchanged.
+  Passed alone 3 of 3. Pushed; the change is test-only. The previous whole suite (694 / 0) was on the same app code.
+- The same change is still to be made on the Shudhūr landing branch in qissa-main.
