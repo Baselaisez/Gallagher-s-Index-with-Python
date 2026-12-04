@@ -1,0 +1,121 @@
+{
+ "tag": "shudhur370",
+ "about": "(v370-Sh, 2026-12-04) DabtEngine.grade('endings') over the shelf after the engines' round on Shudhūr chapters 20–69: 360 contradictions of 96,736 endings (0.3721 %; 350 / 93,378 = 0.3748 % before the landing). Chapters 20–69 brought 24; the round answered 13 of them (D1–D12 and ʿAmr's written wāw) and one older (muallaqat-zuhayr 9:s3) with no ending lost anywhere. The 11 left are judged here; every one is the engine's (E) — none is the author's, so nothing goes to the hoca from this file beyond what research/shudhur-matn-hoca-v368.md already holds (61:s1:17 in its 0-based count: the misprint «ممائل»). The keys here are the grade's (1-based token).",
+ "measured": {
+  "endings": 96736,
+  "contra": 360,
+  "shudhurLeft": 11
+ },
+ "records": [
+  {
+   "engine": "case",
+   "key": "shudhur-al-dhahab:23:s1:9",
+   "pkg": "shudhur-al-dhahab",
+   "ch": "23",
+   "sen": "s1",
+   "word": "مُقَامَهُ",
+   "verdict": "E",
+   "why": "«وَأُقِيمَ هُوَ مُقَامَهُ»: «هُوَ» stresses the hidden nāʾib of «أُقِيمَ», and «مُقَامَهُ» is a ẓarf of place, manṣūb, as the line says; the engine took «هُوَ» for a mubtadaʾ and wrote «مُقَامُهُ» as its khabar. Rules for «a verb + a detached pronoun + a noun» were not tried: «قَالَ هُوَ الْحَقُّ» opens a nominal clause after a verb of saying."
+  },
+  {
+   "engine": "case",
+   "key": "shudhur-al-dhahab:28:s3:15",
+   "pkg": "shudhur-al-dhahab",
+   "ch": "28",
+   "sen": "s3",
+   "word": "مَعْمُولَي",
+   "verdict": "E",
+   "why": "«وَتَنْكِيرُ مَعْمُولَيْ لَا»: a dual annexed to the cited «لَا», its nūn dropped; the print leaves the yāʾ bare (the line says so). The engine wrote «مَعْمُولِي» — the speaker's yāʾ — because the next word is not «ال…» (its v370 dual rule D3 needs the article)."
+  },
+  {
+   "engine": "case",
+   "key": "shudhur-al-dhahab:28:s3:39",
+   "pkg": "shudhur-al-dhahab",
+   "ch": "28",
+   "sen": "s3",
+   "word": "ضَارَّكَ",
+   "verdict": "E",
+   "why": "«وَإِنْ ذَلِكَ نَافِعَكَ وَلَا ضَارَّكَ»: maʿṭūf on «نَافِعَكَ», manṣūb by the fatḥa, as the line says; the engine wrote «ضَارِّيَكَ» (a plural annexed), misled by the glossary key «ضَرّ» (the hoca's list, §6: 28:s3:38)."
+  },
+  {
+   "engine": "case",
+   "key": "shudhur-al-dhahab:36:s1:7",
+   "pkg": "shudhur-al-dhahab",
+   "ch": "36",
+   "sen": "s1",
+   "word": "فَضْلَةً",
+   "verdict": "E",
+   "why": "«مَا ذُكِرَ فَضْلَةً»: the nāʾib of «ذُكِرَ» is the pronoun hidden in it (returning to «مَا»), and «فَضْلَةً» is a ḥāl, as the line says; the engine made the indefinite noun after the passive verb its nāʾib (rafʿ)."
+  },
+  {
+   "engine": "case",
+   "key": "shudhur-al-dhahab:45:s5:14",
+   "pkg": "shudhur-al-dhahab",
+   "ch": "45",
+   "sen": "s5",
+   "word": "تَقْضِيَنِي",
+   "verdict": "E",
+   "why": "«لَأَلْزَمَنَّكَ أَوْ تَقْضِيَنِي حَقِّي»: the bāb's own example — manṣūb by «أَنْ» hidden after «أَوْ» meaning «إِلَى / إِلَّا»; the engine kept the indicative. The rules tried for the hidden «أَنْ» (after أَوْ / وَاو / فَاء) cost 40 older endings and were dropped (CLAUDE.md «v370-Sh», DabtEngine)."
+  },
+  {
+   "engine": "case",
+   "key": "shudhur-al-dhahab:45:s6:31",
+   "pkg": "shudhur-al-dhahab",
+   "ch": "45",
+   "sen": "s6",
+   "word": "وَتَأْتِيَ",
+   "verdict": "E",
+   "why": "«لَا تَنْهَ عَنْ خُلُقٍ وَتَأْتِيَ مِثْلَهُ»: the wāw of maʿiyya after a prohibition, the muḍāriʿ manṣūb by the hidden «أَنْ» (the line); the engine joined it to «تَنْهَ» in jazm. Same family as 45:s5:14."
+  },
+  {
+   "engine": "case",
+   "key": "shudhur-al-dhahab:45:s7:17",
+   "pkg": "shudhur-al-dhahab",
+   "ch": "45",
+   "sen": "s7",
+   "word": "وَتَقَرَّ",
+   "verdict": "E",
+   "why": "«وَلَلُبْسُ عَبَاءَةٍ وَتَقَرَّ عَيْنِي»: the muḍāriʿ joined by the wāw to a pure noun («لُبْسُ») is manṣūb by a hidden «أَنْ» (the line); the engine read it indicative. Same family as 45:s5:14."
+  },
+  {
+   "engine": "case",
+   "key": "shudhur-al-dhahab:47:s4:10",
+   "pkg": "shudhur-al-dhahab",
+   "ch": "47",
+   "sen": "s4",
+   "word": "وَفَصِيلهَا",
+   "verdict": "E",
+   "why": "«وَكَمْ نَاقَةٍ وَفَصِيلِهَا لَكَ»: maʿṭūf on «نَاقَةٍ», majrūr (the line); the received text leaves the lām bare. The engine wrote the fatḥa (a maʿiyya / object reading)."
+  },
+  {
+   "engine": "case",
+   "key": "shudhur-al-dhahab:50:s4:1",
+   "pkg": "shudhur-al-dhahab",
+   "ch": "50",
+   "sen": "s4",
+   "word": "وَشَرْطُ",
+   "verdict": "E",
+   "why": "«وَشَرْطُ ذَلِكَ …»: a mubtadaʾ annexed to «ذَلِكَ» (the line: «مُضَافٌ»); the engine nunated it. A rule «a noun before ذَلِكَ is annexed» was tried and dropped: 13 older endings lost (names, «سَجِيَّةٌ تِلْكَ»)."
+  },
+  {
+   "engine": "case",
+   "key": "shudhur-al-dhahab:61:s1:18",
+   "pkg": "shudhur-al-dhahab",
+   "ch": "61",
+   "sen": "s1",
+   "word": "ممائل",
+   "verdict": "E",
+   "why": "«بِمَحْذُوفٍ ممائل لِلْمَذْكُورِ»: the received text's «ممائل» stands for «مُمَاثِلٍ», a naʿt majrūr (the line, which leaves the word bare: the hoca's list); the engine wrote a fatḥa (a diptote reading of the misprint)."
+  },
+  {
+   "engine": "case",
+   "key": "shudhur-al-dhahab:68:s8:9",
+   "pkg": "shudhur-al-dhahab",
+   "ch": "68",
+   "sen": "s8",
+   "word": "وَصَفْوَانٌ",
+   "verdict": "E",
+   "why": "«فَأَرْنَبٌ وَصَفْوَانٌ بِمَعْنَى ذَلِيلٍ وَقَاسٍ … مُنْصَرِفَةٌ»: the matn's own example of a faʿlān that is NOT a diptote (not a ṣifa in origin); the engine applied the faʿlān rule. The line follows the book."
+  }
+ ]
+}
