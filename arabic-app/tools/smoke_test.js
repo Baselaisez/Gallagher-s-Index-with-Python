@@ -19125,11 +19125,14 @@ if (!CHROME) {
        and delayed doer «إِبْرَٰهِۧمَ رَبُّهُۥ» (16:s2), «وَتَلْحَقُهُنَّ» (18:s2), «تُلْغَ» (19:s2, jazm by dropping the weak letter). Chapters 1–11: 12 missed, as before */
     /* (v368-ML, 2026-12-02) contra 352 → 350: the āya's fronted object and delayed doer «إِبْرَٰهِۧمَ رَبُّهُۥ» (shudhur-al-dhahab 16:s2:14 and :15) are read —
        the muṣḥaf's small yāʾ is the name's yāʾ (إِبْرَاهِيمَ, a diptote), the ṣila after the pronoun no letter; measured whole (DabtEngine.grade 'endings': 93,028 of 93,378) */
-    /* (v370-Sh, 2026-12-04) contra 350 → 362 — a COUNT that grows with the corpus, its RATE lower than before the landing (350 / 93,378 endings = 0.3748 % →
-       362 / 96,731 = 0.3742 %). Shudhūr 20–69 brought 24; the vowelling engine's round (D1–D12 in CLAUDE.md «v370-Sh»: the nūn al-niswa, the nisba's shadda,
-       the dual annexed, the compound number, the ikhtiṣāṣ classes, the dagger alif of feminization, the kashīda tanwīn, mafāʿil in jarr, the khabar of «وَهِيَ»
-       after a NAMED «لَيْسَ») answered 11 of them and one older (muallaqat-zuhayr 9:s3 «يُسْتَغْنَ»), no ending lost anywhere; the 13 left (shudhur-al-dhahab): 22:s1:27 عَمْرٌو، 65:s3:16 عَمْرٌو (the doer of «ضَرَبَ» in a cited list, read as its object), 23:s1:9 مُقَامَهُ، 28:s3:15 مَعْمُولَي (the yāʾ left unvowelled by the print), 28:s3:39 ضَارَّكَ، 36:s1:7 فَضْلَةً، 45:s5:14 تَقْضِيَنِي، 45:s6:31 وَتَأْتِيَ، 45:s7:17 وَتَقَرَّ (the muḍāriʿ manṣūb by a hidden أَنْ — the rules tried for them lost 40 older endings, dropped), 47:s4:10 وَفَصِيلهَا and 61:s1:18 ممائل (unvowelled in the received text, the hoca's list), 50:s4:1 وَشَرْطُ (annexed to ذَلِكَ), 68:s8:9 وَصَفْوَانٌ */
-    if (C.hit < 87169 || contra > 362) throw new Error('corpus (2026-11-27: agree 86,893, contra 663 → agree 87,169, contra 303): ' + J({ hit: C.hit, contra, und: C.und }));
+    /* (v370-Sh, 2026-12-04) contra 350 → 360 — a COUNT that grows with the corpus, its RATE lower than before the landing (350 / 93,378 endings = 0.3748 % →
+       360 / 96,736 = 0.3721 %). Shudhūr 20–69 brought 24; the vowelling engine's round (D1–D12 in CLAUDE.md «v370-Sh»: the nūn al-niswa, the nisba's shadda,
+       the dual annexed, ʿAmr's written wāw (no naṣb), the compound number, the ikhtiṣāṣ classes, the dagger alif of feminization, the kashīda tanwīn, mafāʿil in jarr,
+       the khabar of «وَهِيَ» after a NAMED «لَيْسَ») answered 13 of them and one older (muallaqat-zuhayr 9:s3 «يُسْتَغْنَ»), no ending lost anywhere; the 11 left,
+       each judged E in research/story-audit-triage-delta-shudhur370.json (shudhur-al-dhahab): 23:s1:9 مُقَامَهُ، 28:s3:15 مَعْمُولَي (the yāʾ left unvowelled by the print),
+       28:s3:39 ضَارَّكَ، 36:s1:7 فَضْلَةً، 45:s5:14 تَقْضِيَنِي، 45:s6:31 وَتَأْتِيَ، 45:s7:17 وَتَقَرَّ (the muḍāriʿ manṣūb by a hidden أَنْ — the rules tried for them lost 40 older
+       endings, dropped), 47:s4:10 وَفَصِيلهَا and 61:s1:18 ممائل (unvowelled in the received text), 50:s4:1 وَشَرْطُ (annexed to ذَلِكَ), 68:s8:9 وَصَفْوَانٌ */
+    if (C.hit < 87169 || contra > 360) throw new Error('corpus (2026-11-27: agree 86,893, contra 663 → agree 87,169, contra 303): ' + J({ hit: C.hit, contra, und: C.und }));
     const FL = { maful: 3534, mudafIlayh: 6918, nat: 2522, atf: 3932, badal: 519, tawkid: 80, fail: 3565, mubtada: 3382, khabar: 3071, jarr: 9370, raf: 5170, nasbVerb: 831, jazm: 611, shart: 165, mazi: 9231, amr: 718, hal: 736, zarf: 1612, kanaIsm: 968, naib: 560, jarrPron: 2006, mabni: 23619 };
     const low = Object.entries(FL).filter(([k, v]) => (C.hitBy[k] || 0) < v); if (low.length) throw new Error('an agreeing rule fell below its 2026-11-27 count: ' + J(low.map(([k, v]) => [k, C.hitBy[k] || 0, v])));
     const rd = f => JSON.parse(fsx.readFileSync(pathx.join(__dirname, '..', 'research', f), 'utf8'));

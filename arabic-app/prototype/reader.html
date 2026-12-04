@@ -22009,7 +22009,9 @@ const Naw357 = {
     if (this.BUILT.test(o)) { r.review357 = r.review357 || { why: "signAndBuilt", rule: "muʿrab (a sign) or mabnī?" }; return null; }   // the line names a sign and a building: the chain yields
     const e = c ? SignEngine.expect(c.cls, kase, w) : null, saysQ = /مقدر/.test(o), saysZ = /ظاهر/.test(o) && !saysQ;
     const clsQ = !!(e && e.manner === "taqdiri"), taq = r.manner === "taqdiri" || saysQ;
-    if (clsQ && !taq) { r.review357 = { why: saysZ ? "zahirVsTaqdiri" : "taqdiriUnsaid", rule: c.cls + (c.said ? " (the line's class)" : " (SignEngine's class)") }; return null; }
+    const full370 = String(r.orig || o || "").replace(/[\u064B-\u0652\u0670]/g, ""), wv370 = String(wN || w || "").normalize("NFC");   /* (v370-Sh) the class is taken back where the line and the letters show the sign: «نَصْرَا» whose line says «الْأَلِفُ بَدَلٌ مِنَ التَّنْوِينِ» is no maqṣūr (Shudhūr 64:s3); a manqūṣ whose yāʾ carries the fatḥa and is annexed — «مَاضِيَ الْمَعْنَى» (49:s5), «هَادِيَ الطَّرِيقِ», «تَوَالِيَ»، «قَاصِيَ»، «بَوَادِيَهَا» — is no word annexed to the speaker's yāʾ: its fatḥa is seen (lafẓī) */
+    const shown370 = c && ((c.cls === "maqsur" && /الالف بدل من التنوين|الألف بدل من التنوين/.test(full370)) || (c.cls === "mudafYa" && /بالفتحة/.test(o) && /مضاف/.test(o) && !/ياء/.test(o) && /ا[ء-ي]ّ?ِيَ(?:[هك][َُِ]?(?:ا|م|ما|ن|نّ)?|نَا)?$/.test(wv370)));
+    if (clsQ && !taq && !shown370) { r.review357 = { why: saysZ ? "zahirVsTaqdiri" : "taqdiriUnsaid", rule: c.cls + (c.said ? " (the line's class)" : " (SignEngine's class)") }; return null; }
     if (taq) {
       const cause = /للتعذر|على الألف/.test(o) ? "taadhur" : /للثقل|على الياء|على الواو/.test(o) ? "thiqal" : /المناسبة|ياء المتكلم|اشتغال المحل/.test(o) ? "munasaba"
         : /الساكنين/.test(o) ? "sakinayn" : /حكاية|محكي/.test(o) ? "hikaya" : /الوقف/.test(o) ? "waqf"
@@ -55730,8 +55732,11 @@ const V370 = (() => {
           set(w + (def ? VOW[x.k] : x.k === "nasb" ? "ًا" : TAN[x.k]), "nisba370"); return; }
         /* (D3) a dual annexed — its nūn dropped, the yāʾ after a FATḤA kept: «نَعْتَيِ الْإِشَارَةِ» (20:s4); the jarr/naṣb writer must not turn it into the speaker's yāʾ */
         if (!isVerb && /[ء-ي]َي$/.test(w) && nx && /^(?:[وف]َ)?(?:ال|ٱل)/.test(N(nx.w)) && x.k && x.k !== "raf" && /ِي$/.test(N(x.out))) { set(w + "ِ", "dual370"); return; }
-        /* (D4) ʿAmr's silent wāw is written only where he is not manṣūb: the page's letters say rafʿ or jarr — «وَضَرَبَ عَمْرٌو» (22:s1, 65:s3: the doer) */
-        if (x.rule === "amr-waw" && x.k === "nasb" && /عمرو$/.test(wb) && /[ٌٍ]و$/.test(w)) { const j = /ٍو$/.test(w); set(w.replace(/ع[ً-ٰ]*م[ً-ٰ]*ر[ً-ٰ]*و[ً-ٰ]*$/, "") + (j ? "عَمْرٍو" : "عَمْرٌو"), "amr370"); x.k = j ? "jarr" : "raf"; return; }
+        /* (D4) ʿAmr's silent wāw is written only where he is not manṣūb (naṣb writes «عَمْرًا»): a page that keeps the wāw says rafʿ or jarr — «وَضَرَبَ عَمْرٌو»
+           (22:s1: the doer), «جَاءَنِي زَيْدٌ عَمْرٌو» (65:s3: the badal of a marfūʿ); jarr after a jarr letter or «ابْن / أَبُو …»; the kept and the untanwīned
+           (عَمْرَو بْنَ، يَا عَمْرُو) are left as the engine has them */
+        if (x.rule === "amr-waw" && x.k === "nasb" && x.src !== "kept" && /عمرو$/.test(wb) && /عَمْرًا$/.test(N(x.out))) { const j = /^[بلك]عمرو$/.test(wb) || /^(من|الى|إلى|عن|على|في|حتى|منذ|مذ|رب|ابن|بن|ابي|أبي|ابو|أبو|ابا|أبا)$/.test(pvb);
+          set(w.replace(/ع[ً-ٰ]*م[ً-ٰ]*ر[ً-ٰ]*و[ً-ٰ]*$/, "") + (j ? "عَمْرٍو" : "عَمْرٌو"), "amr370"); x.k = j ? "jarr" : "raf"; return; }
         /* (D5) the compound number is built on the fatḥa of both parts — «كَالْأَحَدَ عَشَرَ» (69:s4) */
         if (!isVerb && /^(?:[وف]َ)?(?:[بلك]َ?ِ?)?(?:ال)?(احد|أحد|ثلاثة|اربعة|أربعة|خمسة|ستة|سبعة|ثمانية|تسعة|ثلاث|اربع|أربع|خمس|ست|سبع|ثماني|تسع)$/.test(wb) && /^(عشر|عشرة)$/.test(nxb)) { set(w + "َ", "murakkab370"); return; }
         /* (D6) the ikhtiṣāṣ: after «نَحْنُ / أَنَا» the noun the omitted «أَخُصُّ» governs is manṣūb — «نَحْنُ الْعَرَبَ»، «نَحْنُ مَعَاشِرَ الْأَنْبِيَاءِ» (33:s2) */
@@ -55776,6 +55781,29 @@ const V370 = (() => {
       if (inner && /[ء-ي]/.test(inner)) add("hikayaInner", "Inside the quotation the word keeps its own iʿrāb: " + inner, "Alıntının içinde kelime kendi i'râbını korur: " + inner, inner);
       c.steps = steps; c.hikaya370 = true; } catch (e) {}
     return c; };
+})();
+/* ── Illa346.read: the role a line names, read again where its family's case is not the line's own (v357 «family conflicts» 287 → 142) ──────────
+   Shudhūr's lines name the governor in «…» or with a lām — «خَبَرُ «كَوْن»»، «خَبَرٌ ثَانٍ لِلْمَصْدَرِ النَّاقِصِ «كَوْن»»، «خَبَرٌ لِـ«كَانَ» الْمَحْذُوفَةِ مَعَ اسْمِهَا» (42:s1, 55:s3,
+   59:s3) —, cite words that are no role of the word («مَعْطُوفٌ عَلَى «تَمْيِيزٍ»»، «وَ«الْمُسْتَثْنَى» مَجْرُورٌ»: 59:s1, 41:s3, 44:s1) and parse lā / in / mā / lāta working
+   like laysa (ch. 28: «اسْمُ «لَا» مَرْفُوعٌ»، «خَبَرُ «إِنْ» مَنْصُوبٌ»، «خَبَرُ «لَاتَ»»; «خَبَرُ «مَا» مَرْفُوعٌ» the Tamīmī mā, 33:s2). Where the first role the reader
+   matched belongs to a family whose case the line contradicts, the roles are matched again on the line with the cited words emptied, the
+   earliest one whose family agrees with the line wins (a follower's role if none); failing that, lā / in / mā take kāna's places. The
+   lafẓan / maḥallan lines keep their own reading. Over the shelf: the 28 of chapters 20–69 and 117 older conflicts answered («خَبَرٌ ثَانٍ لِـ«كَانَ»» ×22, «تَمْيِيزُ كَمْ مَجْرُورٌ» ×17,
+   «ظَرْفٌ مَجْرُورٌ بِمِنْ» ×16, «مُبْتَدَأٌ …، خَبَرُهُ …» ×14 …); contradictions 0, every v357 / v361 floor kept. */
+(() => { const I = Illa346, r0 = I.read;
+I.read = function (lineAr, w0) { const out = r0.apply(this, arguments);
+  try { if (!out || out.cited || out.verb || !out.role || out.role.tabi || !out.kase || /مجرور لفظا/.test(out.own || "")) return out;   /* lafẓan / maḥallan: the family step names the place itself */
+    const fam = R => { const f = I.famOf(R), fk = f && (typeof f === "string" ? f : f.k); return fk === "tabai" ? "tabai" : fk && I.FAM[fk] ? I.FAM[fk].kase : null; };
+    const fc = fam(out.role); if (!fc || fc === "tabai" || fc === out.kase) return out;
+    let oq = String(out.own || "").replace(/(اسم|خبر)(\s+(?:ثان|ثالث|رابع))?\s+(?:للمصدر الناقص\s+|المصدر الناقص\s+|لـ?)?«/g, "$1 «").replace(/(خبر «[^»]*»[^،]*?)\s*مع اسمه(ا)?/g, "$1")
+      .replace(/«(كون|يكونان|تكونان|يكونوا|لات)»/g, "«كان»").replace(/(اسم|خبر)?(\s*)«([^»]*)»/g, (m0, h, sp) => h ? m0 : sp + "«»");
+    const L = I.roles().map(R => { const m = oq.match(R.re); return m ? { R, at: m.index } : null; }).filter(Boolean).sort((a, b) => a.at - b.at);
+    let alt = (L.find(x => !x.R.tabi && fam(x.R) === out.kase) || L.find(x => x.R.tabi) || {}).R || null;
+    if (!alt) { const id = out.role.id, by = id => I.roles().find(x => x.id === id);
+      alt = (/^(ismLa|ismInna|ismMa)$/.test(id) && out.kase === "raf") ? by("ismKana") : (/^(khabarLa|khabarInna)$/.test(id) && out.kase === "nasb") ? by("khabarKana") : (id === "khabarMa" && out.kase === "raf") ? by("khabar") : null; }
+    if (alt && alt !== out.role) { out.role370 = out.role.id; out.role = alt; }
+  } catch (e) { out.err370 = String(e && e.message); }
+  return out; };
 })();
 /* ==== v370-Sh END ==== */
 // ── v366-D BEGIN · design: visuals that carry meaning (CLAUDE.md «v366-D»). Each picture reads data the app already keeps and is built when
