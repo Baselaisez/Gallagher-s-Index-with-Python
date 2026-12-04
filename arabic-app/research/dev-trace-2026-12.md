@@ -478,3 +478,36 @@ merged (5 s / 77 t, 44 corrections), in triage. New proper-name keys in chapter 
 **Restart ≈22:05:** the container restarted while the Shudhūr landing (merge staged in qissa-main, refit chain running) was in
 progress; the fix agent was lost. A new agent resumed at 22:13 from its PROGRESS.md: refit from the start, re-measure only corpus-count
 pins, inventory, subsets → «READY FOR WHOLE SUITE». Then: whole suite alone → push → CI → Android / Pages.
+
+
+## 2026-12-04 00:21 UTC — Shudhūr landed locally: 16 quality checks fail on chapters 20–69; owner's decision pending; nothing pushed
+
+**Shudhūr landing** (scratch `v369/fix/`, local, not pushed):
+- **`c0bfa61`** merges tmp/shudhur368 on the fixed v369 tree. The refit chain ran again from the start after the 22:05 restart. Model
+  changes:
+  - IrabModel: 2,471 → 2,500 weights; held-out 65.68 / 80.73 → 65.40 / 80.49 %.
+  - bāb: 807 → 819 roots; held-out **62.8 → 60.7 %** (three shuffles 60.7–61.4).
+  - figure top-3: 22.3 → 23.3 % (F1 10.0 → 9.8).
+  - Closed368.T: 295 → 299 forms («فقد», «وهل» drop below 97 %).
+- Typed DEV certain: 534 / 550 → one more wrong.
+- Inventory: changed hashes only in shudhur-al-dhahab. One corpus-count pin moved: «v334 Tartīb» 2784/1044/1 → 2825/1108/1 (41 clauses,
+  64 isnāds of chapters 20–69; 0 violations).
+- One audit record judged E (23:s4:21 «ٱنشَقَّتْ», the Sharḥ src line 907).
+- **`f9d6cc9`** CI: the narration check's last three clicks (and the next check's first) go through click368. The check failed once more
+  on GitHub (run 47215085812, 22:15, code `7c66c17`) and passed on re-run (23:34). Locally it passes alone 3 of 3.
+- Subsets: Shudhūr 31 PASS (after the triage / inventory steps); door rows 70 / 3 and list 70 / 3 (the known artefacts); **engine 91 / 19**.
+- Without chapters 20–69 those checks pass, so the failures come from the new chapters. 3 of the 19 now pass; **16 quality checks fail
+  and were NOT re-pinned**:
+  - WujuhEngine 97.3 < 97.6 %;
+  - HadhfEngine false alarms 10 > 3, audit 84.7 < 85.4;
+  - v339 clause maḥall 136 > 121 / 22 > 19; v339 taʿalluq 299 > 256;
+  - v345 framed clause 136 > 129; v345 taʿalluq 332 > 244 / 299 > 215; v345 SignEngine 78 > 67 / 10 > 6;
+  - v345-D endings 374 > 350; v346 no-step 6,946 > 6,600;
+  - v361 one contradiction (33:s4:6 «تَكَرَّرَ»); v368-ML bāb 60.7 < 62.8; v368-N alarms 35 > 22;
+  - v368-Q probe Q84.2 broken by the new glossary; v327 8 > 7 (50:s3:10); v330 206 > 200.
+- The full audit: 1,415 → 1,552 records, all 137 new ones in chapters 20–69.
+
+**Decision needed from the owner** (asked; the question was cut by a worker restart and is asked again): push v369 alone and land Shudhūr
+next week after the engines learn it, re-pin the 16 checks naming the new tokens, or fix the engines first.
+
+**Figma** (scheduled 00:20): the pictures log names no story for Figma, so nothing was generated.
