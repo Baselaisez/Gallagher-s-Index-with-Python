@@ -836,3 +836,20 @@ Pages run 47385588029 succeeded: v370 is live. CI is green on `0d33210` and `108
 - a week of use by a few students on real phones, with every report collected and fixed;
 - the voice finished (Azure key + the owner's approval by ear);
 - crash and error reporting inside the app.
+
+## 2026-12-04 18:20 UTC — next week's plan: order set by the owner
+
+**Owner:** «That will be great after all those and voice task done».
+
+**Decided:** the fine-tuning pilot (item 8) comes LAST, after every other item and after the voice task.
+
+**Order:**
+1. testing fixes;
+2. the named wrong words;
+3. the bāb model;
+4. Alfiyya;
+5. Ḥurūf al-Maʿānī;
+6. Turkish explanations;
+7. the fresh locked set;
+8. polish (item 9), with the voice finished. The voice needs the owner's Azure Speech region, then the key through the secure form, then one story sample for the owner's ear;
+9. **then** the fine-tuning pilot.
