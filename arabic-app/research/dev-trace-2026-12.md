@@ -808,3 +808,31 @@ click368 are in.
 - the rights notes (SadeedDiac CC BY-NC-SA; Shamela 86 edition).
 
 **Stopped for the week:** the scheduled trace (trig_01D7fvjYBGFo7NTv9eqvcRX1) and the Figma trigger are switched off until work resumes. No agent is running.
+
+## 2026-12-04 18:10 UTC — next week's plan: two items added by the owner (fine-tuning)
+
+Pages run 47385588029 succeeded: v370 is live. CI is green on `0d33210` and `108ef55`.
+
+**Owner, after the closing entry:**
+- «Can we say this is a fine-tuned developed app?» My answer: not yet. It is an advanced, heavily tested beta under scholarly review. The engines are rule-based, and the small models are hints only (IrabModel 65.4 %, bāb 61.4 % held out).
+- «How can we make it become fine-tuned?» and then «Add this also next weeks' plan». The two items below are added.
+
+**8. Fine-tuning pilot (ML):**
+- **Model and data:**
+  - fine-tune an open Classical-Arabic encoder (e.g. CAMeLBERT-CA) on the shelf's authored endings: 97,170 tokens, plus the hoca's corrections;
+  - case endings only, as a first step.
+- **What the model does:** the rule engines stay the authority. The model only RANKS the offered choices where the rules are not certain.
+- **Gate:** measured once on a FRESH locked set (the v370 locked set already owed).
+  - It ships only if first-choice accuracy rises AND certain-precision stays ≥ 99.5 %.
+  - It must fit the phone: quantized, about 20–50 MB, with every speed check green.
+- **Needs:**
+  - huggingface.co reachable from the environment, proposed to the owner through the environment tool;
+  - optionally a GPU on the owner's side (Colab / Kaggle);
+  - a licence check on every corpus and base model (SadeedDiac is NC).
+- **Afterwards:** if the pilot helps, the iʿrāb-role model follows, and retraining is monthly from the corrections.
+
+**9. Fine-tuned as in polished:**
+- the hoca's reviews and the named wrong readings fixed (items 2–3);
+- a week of use by a few students on real phones, with every report collected and fixed;
+- the voice finished (Azure key + the owner's approval by ear);
+- crash and error reporting inside the app.
