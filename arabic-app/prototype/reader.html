@@ -31299,7 +31299,8 @@ class DabtEngine {
           /* اسمي أحمد، بيتي قريب: the noun the lexicon owns, with the speaker's yāʾ — where it opens the sentence or follows a verb or a particle (after a bare noun the same letters may be its nisba: بحث علمي) */
           if (/ي$/.test(bW) && bW.length >= 4 && !hasAl(r) && !r.enc && (!r.construct || (r.construct.num === "jam" && r.construct.letter === "ya" && !r.construct.mulhaq && !r.construct.enc && !/^م[ء-ي]{3,}$/.test(bW.slice(0, -1)) && !/^[ء-ي]ا[ء-ي]{2}$/.test(bW.slice(0, -1)))) /* اسمي أحمد: اِسْم has no sound plural to annex — only a quality's measure does */ && (i === 0 || (pv && (isVerb(pv) || (pv.kind || "") === "particle")))) {
             const stem = bW.slice(0, -1), wholeN = nounOf(wN), n0 = nounOf(stem);
-            if (!(wholeN && lemB(wholeN) === bW) && openN(n0) && !/propn/.test(n0.pos || "") && lemB(n0) === stem) {
+            const nisba370 = !!wholeN && /يّ$/.test(String(wholeN.lemma || "").split(/[()\s]/)[0].normalize("NFC").replace(/[ًٌٍَُِْ]/g, ""));   /* (v370-Sh) the lexicon owning the letters as a NISBA (Shudhūr's «اسْمِيٌّ», the nominal sentence) does not take the speaker's yāʾ from «اسمي أحمد» where the word opens the sentence or follows a verb or a particle */
+            if (!(wholeN && lemB(wholeN) === bW && !nisba370) && openN(n0) && !/propn/.test(n0.pos || "") && lemB(n0) === stem) {
               if (isVerb(r) && r.cell && /amr/i.test(r.cell.tense || "")) toNoun(n0, "ي");
               else if (isNoun(r) && !isVerb(r)) { r.enc = "ي"; r.seg = [stem, "ي"]; r.lemma = String(n0.lemma || "").split(/[()\s]/)[0]; r.__encCell26 = true; r.construct = null; } } }
           /* أبي معلم، اشترى أبي سيارة: before a common noun أَبِي is «my father» — the kunya's second word is a name (أَبِي بَكْرٍ) */
@@ -55677,7 +55678,11 @@ const V370 = (() => {
       const r = rows[i], f = B(r.w), fw = f.replace(/^[وف](?=..)/, "");
       /* (T1) «بِمَعْنَى …» and «بِخِلَافِ …» — «ظَنَّ لَا بِمَعْنَى اتَّهَمَ»، «بَلْهَ زَيْدًا بِمَعْنَى دَعْهُ»، «بِخِلَافِ: لِئَلَّا يَعْلَمَ» (Shudhūr 52:s4–s6, 57:s1–s2,
               45:s4, 68:s4): «in the sense of», «unlike» — a ḤĀL of what was named, on an omitted «كَائِنًا»; the verb before it is a word quoted, it governs nothing */
-      if (/^(بمعنى|بمعناه|بمعناها|بمعناهما|بخلاف)$/.test(fw) && !(t.kind === "found" && t.at === i - 1 && isV(rows[i - 1]) && /^(?:[وف]َ)?[يتن][َُ]/.test(N(rows[i - 1].w)))) {   /* a live muḍāriʿ right before keeps it: «وَتُقَدَّرُ بِمَعْنَى فِي» (47:s5) */ let j = i - 1; while (j >= 0 && /^(لا|ولا)$/.test(B(rows[j].w))) j--; return mahdhuf(t, "hal", j >= 0 ? rows[j].w : "", "maana"); }
+      if (/^(بمعنى|بمعناه|بمعناها|بمعناهما|بخلاف)$/.test(fw) && !(t.kind === "found" && t.at === i - 1 && isV(rows[i - 1]) && /^(?:[وف]َ)?[يتن][َُ]/.test(N(rows[i - 1].w)))) {   /* a live muḍāriʿ right before keeps it: «وَتُقَدَّرُ بِمَعْنَى فِي» (47:s5) */ let j = i - 1; while (j >= 0 && /^(لا|ولا)$/.test(B(rows[j].w))) j--;
+        /* (v370-Sh, the whole suite) a verb of the matn in the same clause, the phrase not negated by «لَا», takes it as the authors write: «… مَا فَعَلَهُ فَاعِلُ عَامِلٍ مَذْكُورٍ لَفْظًا أَوْ تَقْدِيرًا
+           بِمَعْنَاهُ» (Iẓhār 32:s2), «وَالنَّصُّ مَا ازْدَادَ وُضُوحًا عَلَى الظَّاهِرِ بِمَعْنًى …» (Mukhtaṣar al-Manār 5:s3) */
+        if (j === i - 1) for (let k = i - 1; k >= 0 && k >= i - 8; k--) { const x = rows[k]; if (k < i - 1 && /[.:!؟؛،]/.test(String(x.punct || ""))) break; if (opener(x)) break; if (isV(x)) { const gl = rows.slice(Math.max(0, k - 6), k).some(y => opener(y) || /^[وف]?(بمعنى|بمعناه|بمعناها|بخلاف)$/.test(B(y.w))); if (k <= i - 3 && !gl) return found(rows, k, "maanaVerb"); break; } }   /* a verb right before is the word explained, a verb that is itself a gloss («بَلْهَ زَيْدًا بِمَعْنَى دَعْهُ، وَعَلَيْكَهُ بِمَعْنَى الْزَمْهُ», Shudhūr 57) or a word of a cited example («نَحْوُ لِيَغْفِرَ لَكَ اللَّهُ بِخِلَافِ …», 45:s4) takes nothing: the ḥāl stands */
+        return mahdhuf(t, "hal", j >= 0 ? rows[j].w : "", "maana"); }
       /* (T3) the governor found lies BEFORE a cited example that opens between it and the phrase («نَحْوُ: …», «كَجَاءَ …») — the phrase is inside the
               example and cannot hang on the matn's word: a verb of the example after it takes it (fronted, «بِكَ اللهَ نَرْجُو»), else an omitted amil
               (Shudhūr 33:s3, 39:s3, 20:s1, 25:s2, 68:s4) */
@@ -55821,6 +55826,55 @@ I.read = function (lineAr, w0) { const out = r0.apply(this, arguments);
         while (q >= 0 && n < 2 && (out[q] || {}).k === "nasb" && rows[q] && (rows[q].kind || "").startsWith("noun") && /ً[اى]?$/.test(N(rows[q].w || "").replace(/[ّ«»،.:!؟؛]/g, ""))) { q--; n++; }
         if (n && q >= 0 && (out[q] || {}).k === o.k && rows[q] && (rows[q].kind || "").startsWith("noun") && ck(rows, i) === o.k && ck(rows, q) === o.k) { o.head370 = h; o.head = q; } }); } catch (e) {}
     return d; };
+})();
+/* ── Nahw368.maSeat: «مَا» the noun in the matn's own frames (wave 184 «the seat decides», wrong ≤ 58) ─────────────────────────────────
+   Shudhūr's definitions and rules read «مَا» as a noun where the case engine had left a particle: «وَهُوَ مَا حُوِّلَ …» (the definition frame after the
+   pronoun, 55:s4), «إِلَّا مَعَ مَا اتَّصَلَ بِهِ» (after «مَعَ», 62:s6 — not «مَعَ مَا الْمَصْدَرِيَّةِ», the particle named), «وَزَيْدٌ مَا أَحْسَنَهُ» (the wonder, 61:s5), «وَيَغْلِبُ لِكَأَنَّ مَا وَجَبَ لِأَنَّ» /
+   «وَالْمُضَافِ إِلَيْهَا مَا يَخْتَصُّ» (the doer / deputy of the verb or participle before a jarr phrase, 43:s4, 29:s3 — a bare «مَا», not «فَمَا حَضَرْتَ»). */
+(() => { const NS = Nahw368, { N, B } = V370; const ms0 = NS.maSeat;
+  const NAQ = /^(زال|يزال|تزال|نزال|برح|يبرح|فتئ|يفتا|انفك|ينفك|دام)$/, SPEECH = /^[وف]?(قال|قالت|قالوا|قلت|يقول|تقول|يقولون|قيل|فقال)$/;
+  NS.maSeat = function (rows, i, c) { const v = ms0.apply(this, arguments); if (v) return v;
+    try { const r = rows[i]; const b = this.bare(r); if (!/^[وف]?ما$/.test(b) || (c && c.k !== "harf")) return null;
+      const n = rows[i + 1], p = rows[i - 1], p2 = rows[i - 2]; if (!n) return null; const nb = this.bare(n), nf = N(String(n.w || "")).replace(/[«»،.:!؟؛]/g, ""), isV = x => !!x && (x.kind || "").startsWith("verb") && !x.__kindNoun;
+      const pb = p ? this.bare(p) : "", pStop = !p || /[.:!؟؛،]/.test(String(p.punct || ""));
+      if (/^[وف]?(هو|هي)$/.test(pb) && !pStop && isV(n) && !NAQ.test(nb)) return { k: "mabni", by: "maDef370" };
+      if (/^[وف]?مع$/.test(pb) && !pStop && !/^ال[ء-ي]+(ية|يه|ي)$/.test(nb)) return { k: "mabni", by: "maMaa370" };
+      if (/^أَ[ء-ي]ْ[ء-ي]َ[ء-ي]َ(?:هُ|هَا|هُمْ|هُمَا|هُنَّ|كَ|كُمْ|نَا)$/.test(nf.replace(/ّ/g, "")) && (!rows[i + 2] || /[.:!؟؛،]/.test(String(n.punct || "")))) return { k: "mabni", by: "maTaajjub370" };
+      if (b === "ما" && p && p2 && !pStop && isV(n) && !/[.:!؟؛،]/.test(String(p2.punct || "")) && (p.afterJarr || /^(ل|ب)/.test(String((p.seg || [])[0] || "")) || /^(اليها|اليه|اليهم|عليها|عليه|عليهم|لها|له|لهم|بها|به|بهم|منها|منه|منهم|لكان|لكأن)$/.test(pb.replace(/[أإآ]/g, "ا")))
+          && (isV(p2) || /^ال?م[ء-ي]{3,}/.test(this.bare(p2).replace(/^[وف](?=..)/, ""))) && !SPEECH.test(this.bare(p2))) return { k: "mabni", by: "maDoer370" };
+    } catch (e) {}
+    return null; };
+})();
+/* ── HamzaEngine: the muṣḥaf's hand read as the letters it stands for (wave 208 «none left unexplained») ──────────────────────────────
+   Shudhūr's verses keep the received muṣḥaf spelling: the waṣl alif «ٱ» is an alif («ٱلْإِنسَٰنُ»: the hamza after the article is a head hamza), «ءَا» at a word's head is the madda «آ» («ءَاتِيَةٌ»، «وَلَءَامَنَ»), the madda sign
+   over a long alif before a hamza only lengthens it («ٱلسَّمَآءُ»، «خَآئِفًا»), and the vocative «يَٰٓ» is written joined to «أَيُّهَا». The word is read as those letters; nothing else changes. */
+(() => { const HZ = HamzaEngine; const a0 = HZ.analyse;
+  HZ.analyse = function (word, opts) { let w = String(word || "").normalize("NFC");
+    if (/[ٱۥۦٓ]|ءَا|آ[ءأؤئ]/.test(w)) w = w.replace(/ٱ/g, "ا").replace(/[ۥۦ]/g, "").replace(/^يَٰٓ/, "").replace(/آ(?=[ءأؤئ])/g, "ا").replace(/ٰٓ/g, "ٰ").replace(/ٓ/g, "")
+      .replace(/^((?:[وفلبك][َُِ]?){0,3})ءَا/, "$1آ");   /* the madda sign over a long alif before the hamza («ٱلسَّمَآءُ»، «خَآئِفًا») lengthens, it is no hamza; «يَٰٓأَيُّهَا» is «يَا» + «أَيُّهَا» written joined */
+    return a0.call(this, w, opts); };
+})();
+/* ── MudmaraEngine: «أَوْ» joined to a pure noun leaves the أَنْ optional (v328 «the implied أَنْ», the rule the line names) ────────────
+   Shudhūr 45:s7 states it and cites it in one sentence: «وَبَعْدَ الْفَاءِ وَالْوَاوِ وَأَوْ وَثُمَّ إِنْ عَطَفْنَ عَلَى اسْمٍ خَالِصٍ، نَحْوُ: أَوْ يُرْسِلَ رَسُولًا»
+   — the verse's «وَحْيًا» is the pure noun; the «أَوْ» of «until / unless» (wujūban) is not this one. Where the sentence itself names the rule (عَطَفَ …
+   عَلَى اسْمٍ خَالِصٍ / صَرِيحٍ) before the «أَوْ», the أَنْ is «جَوَازًا». */
+(() => { const M = MudmaraEngine, { B } = V370; const rd0 = M.read;
+  M.L.awJawaz = { ar: "بِأَنْ مُضْمَرَةٍ جَوَازًا بَعْدَ «أَوْ» الْعَاطِفَةِ عَلَى اسْمٍ خَالِصٍ", en: "by an أَنْ that MAY stay unwritten after «aw» joining the verb to a pure noun (the rule its own sentence names)", tr: "halis bir isme atfeden «ev»den sonra yazılmayabilen «en» ile: cevâzen (cümlenin kendi andığı kural)" };
+  M.read = function (rows, i) { const o = rd0.apply(this, arguments);
+    try { if (o && o.gov === "aw" && typeof o.at === "number") { const pre = rows.slice(0, o.at).map(x => B(String(x.w || "")).replace(/^[وف](?=...)/, ""));
+        const k = pre.findIndex((x, j) => /^(خالص|صريح)$/.test(x) && pre[j - 1] === "اسم");
+        if (k >= 0 && pre.slice(0, k).some(x => /^(عطفن|عطف|عطفت|يعطف|عطفا)$/.test(x))) return Object.assign({}, o, { gov: "awJawaz" }, M.L.awJawaz); } } catch (e) {}
+    return o; };
+})();
+/* ── Murib.line: «إِذْ مَا» is a letter of condition, not the ẓarf (v329 «the built ẓurūf», extra ≤ 17) ─────────────────────────────────
+   Shudhūr 49:s3 «وَجَازِمٌ لِفِعْلَيْنِ وَهُوَ أَدَوَاتُ الشَّرْطِ: إِنْ وَإِذْ مَا لِمُجَرَّدِ التَّعْلِيقِ، وَهُمَا حَرْفَانِ» — the book's own word: «إِذْ مَا» is a ḥarf (Sībawayh),
+   so the «إِذْ» that «مَا» follows is not «ظَرْفٌ لِمَا مَضَى». */
+(() => { const { N, B } = V370; const L0 = Murib.line;
+  Murib.line = function (rows, i) { const L = L0.apply(this, arguments);
+    try { const r = rows && rows[i], n = rows && rows[i + 1]; if (!L || !r || !n || !/^[وف]?اذ$/.test(B(String(r.w || "")).replace(/[أإآ]/g, "ا")) || B(String(n.w || "")) !== "ما" || !/ظَرْفٌ/.test(L.ar || "")) return L;
+      const w = /^[وف]/.test(B(String(r.w || ""))) ? (B(String(r.w)).startsWith("ف") ? "الْفَاءُ عَاطِفَةٌ، وَ" : "الْوَاوُ عَاطِفَةٌ، وَ") : "";
+      return Object.assign({}, L, { ar: w + "«إِذْ مَا» حَرْفُ شَرْطٍ جَازِمٌ، مَبْنِيٌّ عَلَى السُّكُونِ، لَا مَحَلَّ لَهُ مِنَ الْإِعْرَابِ — «وَهُمَا حَرْفَانِ» (شُذُورُ الذَّهَبِ)", idhma370: true }); } catch (e) {}
+    return L; };
 })();
 /* ==== v370-Sh END ==== */
 // ── v366-D BEGIN · design: visuals that carry meaning (CLAUDE.md «v366-D»). Each picture reads data the app already keeps and is built when
