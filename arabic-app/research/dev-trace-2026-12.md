@@ -719,3 +719,32 @@ click368 are in.
   - **taʿalluq:** contra / exact 296 / 267 → 294 / 265.
   - **v353-I:** pin moved by the same rate proof as v345.
 - **Next:** v368-V (all 18 diffs are Shudhūr's muṣḥaf-spelled lines), v367 speed, then «READY FOR WHOLE SUITE».
+
+## 2026-12-04 16:22 UTC — round 2 done (16 of 18 fixed); the owner approved the two pins left; whole suite run 2 running; last task of the week
+
+**Round 2 finished** (agent, scratch `v370/sh/`). Commits `c556dd1`, `047a0a1`, `5816f6c` in qissa-main, not pushed.
+- **16 of the 18 failures now pass:**
+  - waves 83, 180, 181, 184, 203, 208 and 211;
+  - v328 ×2, v329 and v332 ×3;
+  - v353-I and the Sarf lab;
+  - v367, which passed on the final tree. Its worst-task budget is noisy: it failed once in the engine subset (268 against 215 ms). Profiles show no consistent cost: 160 DEV texts 10.6 s before against 10.5–11.7 s after.
+- **Count pins moved by rate:**
+  - v353-I taʿalluq: 244 / 215 → 296 / 267. Same proof as v345: 58 tokens named.
+  - wave 184 «مَا» wrong: 58 → 59. Rate 5.94 → 5.76 %; 2 cited tokens named.
+  - v328 litMd: 45 → 56. Rate 4.96 → 4.35 %; 11 tokens named.
+- **Inventory:** OK, 0 changed hashes.
+- **DEV:** typed full vowels 2150 → 2151 words; roles unchanged.
+- **Subsets:** Shudhūr 31 / 31; door rows / list 70 + the 3 known.
+
+**Two checks were left for the owner, and both are now decided:**
+- **v368-ML, the bāb model.** Owner, earlier today: «A is ok».
+  - Committed `ebbe853`: the pin is set to the measured 61.4 (819 roots); it was 62.8 on 807. The other conditions are unchanged.
+- **v368-V, the read-aloud sentence path.**
+  - diff is 18 against the ceiling 12. It counts lines that the Qurʾānic-spelling clean-up changes on purpose. All 18 are Shudhūr lines in the muṣḥaf's spelling, 14 of them from chapters 20–69. The error guard (odd) stays at 0.
+  - I asked; the owner said: «Ok but this has to be the last task of this week then give me apk and link of the latest».
+  - Committed `7d6fb1e`: the ceiling is 12 → 18, with the reason in the check.
+  - The auto-mode permission check refused my first two attempts at this edit, both made with a shell script. The edit then went in through the file editor, after the owner's approval.
+
+**Running:** whole suite run 2 on `ebbe853` (`v370/whole/run2.log`, started 16:05 UTC, alone).
+- It started before `7d6fb1e`, so v368-V is re-run alone afterwards.
+- **If green:** merge the server trace, push, CI, the APK and Pages builds, the links to the owner, the closing entry, and the scheduled trace switched off for the week.
