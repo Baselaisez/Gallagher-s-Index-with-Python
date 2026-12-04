@@ -511,3 +511,18 @@ pins, inventory, subsets → «READY FOR WHOLE SUITE». Then: whole suite alone 
 next week after the engines learn it, re-pin the 16 checks naming the new tokens, or fix the engines first.
 
 **Figma** (scheduled 00:20): the pictures log names no story for Figma, so nothing was generated.
+
+
+## 2026-12-04 02:23 UTC — a whole suite on v369 without the new Shudhūr chapters; two restarts; the owner's decision still pending
+
+- **Tree `tmp/v369-only`** (worktree `v369/only/`, head `e65b768`) = `1e4d094` (the v369 fixes) + the narration-click CI fix
+  (`a751bce`, the same change as `f9d6cc9`) + the server's trace. The Shudhūr landing stays whole on the dev branch in qissa-main
+  (`c0bfa61`, `f9d6cc9`, not pushed).
+- **Run 2** on it started 01:03; a container restart killed it at 01:09 after 265 PASS / 0 FAIL. **Run 3** started 02:23 (log
+  `v369/whole/run3_only.log`).
+- **Worker restarts:** ≈01:20 and 02:20. The question to the owner (below) was interrupted before an answer.
+- **Waiting on the owner:**
+  - push v369 now without chapters 20–69 (Shudhūr lands next week, no check loosened), **or**
+  - re-pin the 16 failing checks with the new tokens named and push both, **or**
+  - fix the engines first.
+  Nothing is pushed before the answer and a green whole suite on the tree that is pushed.
