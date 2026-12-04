@@ -621,3 +621,36 @@ click368 are in.
 - **Next:** taʿalluq, endings, zero-step tokens, v361, v368-N/Q, v327, v330, then the bāb model; then the refit and subsets.
 - **Note on the log:** the agent's PROGRESS.md carries step times ahead of the clock (09:35, 10:05 written before 08:22). The times are
   estimates, not measurements; the figures are its own.
+
+## 2026-12-04 10:22 UTC — v370-Sh: engines integrated and committed (aab7ee4, b822514); bāb model short of its pin; subsets running
+
+**v370-Sh** (scratch `v370/sh/`, qissa-main, local, not pushed). The work is now committed as `aab7ee4` (engines) and `b822514`
+(DEV narrowing, bāb training, count pins, inventory). The subsets are running (`subs.sh`).
+- **Final page r5, measured** (each against the target the rate rule sets for the Shudhūr-landed tree):
+  - Wujūh 5,045 / 5,170 = **97.6 %**, «مَا» **85.5 %**: both back above the landing's rate and the 85 floor.
+  - Hadhf faces 1,370 / 1,605 = **85.4 %**, false alarms 10 → **1** (that one, iẓhār 20:s7, is older).
+  - Clause maḥall: contradictions 136 → **128** (pin 129), exact 22.
+  - Signs: misses 78 → **67**, mabni 10 → **6**, both at their pins.
+  - Endings: contradictions 374 → **362** / 96,731 = 0.3742 %. This is a rate pin, not under the count 350; it is no worse than the landing's 0.3748 %.
+  - Taʿalluq: contradictions 332 → **296**, exact 299 → **267**; no new contradiction anywhere on the shelf.
+    - By rate this is 18.0 % / 16.2 %, under the landing's 19.07 % / 16.77 %.
+    - The count pins (244 / 215 / 256) move to these figures. All 58 new tokens are named in the pin comment.
+  - Illa: tokens with no step 6,946 → **2,301**, now under the 6,600 pin. A cited word now gets its own reasons (ḥikāya). Contradictions 0; v361 pronoun contradiction 1 → 0.
+  - v330: **192** (pin 200). v327: **7** (pin 7). v368-N grammar-text alarms 35 → **21** (ceiling 22). Q84.2 proves again: «ثَمَانِينَ» no longer reads as a dual.
+- **DEV evals (E4 vs the landing):**
+  - The typed sets and typed-ml are identical.
+  - The role counts on the DEV set are identical; one row changed its first choice, and the verdict did not change.
+  - Two regressions found in E1 were narrowed before the commit: encSeat330 on adjectival nouns, and the Dabt wrapper running in full mode.
+- **Refit chain:** all models are unchanged; the gates return rc 0.
+- **NOT reached — bāb model:**
+  - Held-out accuracy is 60.7 → **61.4 %** (top-2 82.1 %) after training to convergence (1,200 passes). The mean over three shuffles is 61.05 → 61.54.
+  - The pin is **62.8**, so this check still fails. The pin was **not lowered**.
+  - Tried and worse: neighbour back-off, naïve Bayes, ensembles (all ≤ 60.8); L2 at 1,200 passes; no-L0 (59.2).
+- **Tried and dropped** (each lost hits on the shelf):
+  - Wujūh: the second «وَنَحْوُ» as maʿṭūf (−17 hits).
+  - Clause maḥall: J3 with a loose opener (7 new exact errors).
+  - Endings: D7 wāw (40 new misses), D10 (13 new misses), D12 unrestricted (8 new misses).
+  - Taʿalluq: T2 on any derived noun (19 new contradictions).
+- **inventory --check OK:** changed hashes **0**. Added: tafsir370 and 8 Qawāʿid368 excuses.
+- **Note on the log:** the steps after 08:38 carry real clock times. The earlier estimated times are corrected in the agent's own file.
+- **Next:** the subsets; the agent's report on the bāb pin; then the whole suite alone in qissa-main; then the push.
