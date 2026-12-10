@@ -1,7 +1,7 @@
 {
  "_": "v371-M — the split of the app's own fine-tuned model (tools/ml/ft_data.py build). TRAIN: the shelf, the role corpus' TRAIN sūras (roles_split.json), the owner's TRAIN records less the DEV slice, a Tashkeela sample of the TRAIN books (corpus_split.json). DEV: typed_sentences (vowelled gold), devside_vowel, roles_dev (graded verses), the owner DEV slice. TEST: the owner's TEST records. The locked sets are not opened.",
  "seed": "v371-M",
- "commit_page_bytes": 93594899,
+ "commit_page_bytes": 93688473,
  "end_classes": [
   "a",
   "u",
@@ -70,7 +70,22 @@
   "kanal-078",
   "kanal-080",
   "kanal-081",
-  "kanal-082"
+  "kanal-082",
+  "kanal3-001",
+  "kanal3-030",
+  "kanal3-050",
+  "kanal3-066",
+  "kanal3-068",
+  "kanal3-076",
+  "kanal3-084",
+  "kanal3-088",
+  "kanal3-092",
+  "kanal3-100",
+  "kanal3-115",
+  "kanal3-118",
+  "kanal3-127",
+  "kanal3-162",
+  "kanal3-187"
  ],
  "owner_test": [
   "ibare-019",
@@ -102,24 +117,107 @@
   "kanal-092",
   "kanal-093",
   "kanal-094",
-  "kanal-096"
+  "kanal-096",
+  "kanal3-002",
+  "kanal3-011",
+  "kanal3-014",
+  "kanal3-020",
+  "kanal3-021",
+  "kanal3-022",
+  "kanal3-031",
+  "kanal3-040",
+  "kanal3-045",
+  "kanal3-051",
+  "kanal3-053",
+  "kanal3-055",
+  "kanal3-057",
+  "kanal3-069",
+  "kanal3-082",
+  "kanal3-086",
+  "kanal3-093",
+  "kanal3-094",
+  "kanal3-101",
+  "kanal3-106",
+  "kanal3-111",
+  "kanal3-120",
+  "kanal3-125",
+  "kanal3-129",
+  "kanal3-148",
+  "kanal3-150",
+  "kanal3-157",
+  "kanal3-161",
+  "kanal3-189",
+  "kanal3-199"
  ],
+ "owner_sets": {
+  "ibare": {
+   "train records": 70,
+   "train words": 1471,
+   "train endings": 1447,
+   "dev records": 15,
+   "dev words": 292,
+   "dev endings": 291,
+   "test records": 15,
+   "test words": 276,
+   "test endings": 273
+  },
+  "kanal": {
+   "train records": 68,
+   "train words": 1526,
+   "train endings": 1501,
+   "dev records": 15,
+   "dev words": 345,
+   "dev endings": 340,
+   "test records": 15,
+   "test words": 281,
+   "test endings": 275
+  },
+  "kanal3": {
+   "train records": 151,
+   "train words": 3094,
+   "train endings": 3067,
+   "dev records": 15,
+   "dev words": 343,
+   "dev endings": 340,
+   "test records": 30,
+   "test words": 634,
+   "test endings": 630
+  }
+ },
+ "second_check": {
+  "files": {
+   "kanal3-second_check_train.jsonl": "949dfcb31bbffcf0",
+   "kanal3-source-vowel-artefacts.json": "66a40fdce0f4806e"
+  },
+  "counts": {
+   "vowelled C applied": 28,
+   "case C applied": 22,
+   "role E held": 16,
+   "vowelled D held": 5,
+   "role C applied": 7,
+   "vowelled E held": 15,
+   "case E held": 5,
+   "vowelled C not readable — held": 1,
+   "artefact words given their confirmed full form": 26,
+   "rows of a record that is not TRAIN — not read": 3
+  }
+ },
  "files": {
   "train": {
-   "sha256": "ae48ca21f7d15ad51c4d0329205ea71107277706423bfb676306a46c3b757ad9",
-   "rows": 45654,
+   "sha256": "4aa2ef6ea5d6d69d96526ab1f7d579a940249ddc2c42afab9e3efde49148310b",
+   "rows": 45787,
    "by_source": {
     "owner": {
-     "rows": 138,
-     "words": 2997,
-     "endings": 2963,
-     "roles": 2972
+     "rows": 289,
+     "words": 6091,
+     "endings": 6015,
+     "roles": 6038
     },
     "quran-roles": {
-     "rows": 3499,
-     "words": 41438,
-     "endings": 39751,
-     "roles": 34904
+     "rows": 3497,
+     "words": 41339,
+     "endings": 39653,
+     "roles": 34824
     },
     "shelf": {
      "rows": 7552,
@@ -128,16 +226,16 @@
      "roles": 87131
     },
     "tashkeela": {
-     "rows": 34465,
-     "words": 502062,
-     "endings": 496201,
+     "rows": 34449,
+     "words": 501773,
+     "endings": 495914,
      "roles": 0
     }
    }
   },
   "dev": {
-   "sha256": "d0243f4c131e3738be06de03193e465623d73c4c028c19d029229e5b6f73ffe3",
-   "rows": 4172,
+   "sha256": "0ad0c66dcbae6b8e99de627f936d2e8b557e4aa02c89f98e33e58c8f1e25e8ef",
+   "rows": 4187,
    "by_source": {
     "dev-roles": {
      "rows": 820,
@@ -158,64 +256,65 @@
      "roles": 0
     },
     "owner-dev": {
-     "rows": 30,
-     "words": 637,
-     "endings": 632,
-     "roles": 633
+     "rows": 45,
+     "words": 980,
+     "endings": 971,
+     "roles": 972
     }
    }
   },
   "test": {
-   "sha256": "3f4296dc76deff6e9b3f7d9b6a5f8efeb15802492dfe15790560ba72902079c0",
-   "rows": 30,
+   "sha256": "c03ed49d1557f786642fb617384bd8877070f9178dc7efc6924212ddca6cff50",
+   "rows": 60,
    "by_source": {
     "owner-test": {
-     "rows": 30,
-     "words": 557,
-     "endings": 552,
-     "roles": 555
+     "rows": 60,
+     "words": 1191,
+     "endings": 1178,
+     "roles": 1184
     }
    }
   }
  },
  "train_end_classes": {
-  "a": 138685,
-  "i": 137115,
-  "-": 119511,
-  "u": 100295,
-  "o": 71294,
-  "in": 23453,
-  "an": 21141,
-  "un": 18745
+  "a": 139276,
+  "i": 137898,
+  "-": 119982,
+  "u": 100697,
+  "o": 71506,
+  "in": 23515,
+  "an": 21229,
+  "un": 18803
  },
  "train_roles": {
-  "verb": 26343,
-  "particle": 23676,
-  "majrur": 16988,
-  "mudafIlayh": 10506,
-  "atf": 6592,
-  "maful": 6571,
-  "mubtada": 6546,
-  "khabar": 5343,
-  "fail": 5200,
-  "nat": 4120,
-  "zarf": 3688,
-  "ismKana": 1395,
-  "khabarKana": 1270,
-  "ismInna": 1224,
-  "hal": 1073,
-  "naib": 934,
-  "badal": 884,
-  "khabarInna": 811,
-  "mutlaq": 688,
-  "tamyiz": 354,
-  "munada": 323,
-  "tawkid": 214,
-  "lah": 143,
-  "mustathna": 115,
-  "maah": 6
+  "verb": 26814,
+  "particle": 24454,
+  "majrur": 17435,
+  "mudafIlayh": 10854,
+  "atf": 6734,
+  "mubtada": 6700,
+  "maful": 6671,
+  "khabar": 5414,
+  "fail": 5303,
+  "nat": 4184,
+  "zarf": 3772,
+  "ismKana": 1369,
+  "ismInna": 1327,
+  "khabarKana": 1292,
+  "hal": 1095,
+  "naib": 948,
+  "badal": 908,
+  "khabarInna": 838,
+  "mutlaq": 703,
+  "tamyiz": 362,
+  "munada": 324,
+  "tawkid": 216,
+  "lah": 147,
+  "mustathna": 118,
+  "maah": 6,
+  "noun": 5
  },
- "hosts": 29388,
+ "hosts": 30011,
  "licenses": {
   "shelf": "own (the stories' authored analysis)",
   "owner": "own (the owner's gold)",

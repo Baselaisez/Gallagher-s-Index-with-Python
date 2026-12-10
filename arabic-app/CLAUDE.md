@@ -21014,3 +21014,32 @@ Frozen on DEV: TAU open 0.0, likely 0.7; THETA 0.80. Reports `research/ft-model/
   size. 110 MB is still 7× the app's bodies: the on-device question (a distilled student or an optional download) stands as written above.
 - **If the owner's GPU run arrives,** this run is its CPU twin (same recipe and seed; different arithmetic): the two together give a first
   idea of run-to-run spread. Not done: a second seed here, the per-letter head, a phone.
+
+## v371-M (data 2) — the owner's third set in the training data; the bundle he trains on (2026-12-10)
+
+The owner returned kanal3 (200 sentences, HIS split 170 / 30) and trains on Colab himself. `tools/ml/ft_data.py build` was re-run on the
+merged tree (tmp/i371 4383f5c: `owner_sentences.jsonl` = 400 records) into a NEW scratch folder (`work2/`; `work/` — the data Runs M / S / F
+were trained and read on — is kept, its manifest and report saved as `research/ft-model/ft_split-runMF.json`, `leakage-v371-runMF.*`).
+**No model read any TEST record for this; no training here.**
+- **The second check of kanal3 is not in the gold file yet** (sets 1–2 carry theirs), so the builder applies it itself, TRAIN records only,
+  as the scorer does (`--second-check`): C = the checker's answer is the gold where the scorer's own readers read it (vowelling 28, role 7,
+  case 22; 1 vowelling not readable → held) · D / E = held, the field is no label (vowelling 5 + 15, role 16, case 5). `--artefacts`: the 26
+  TRAIN words whose typed form carries the source's vowels but no ending get the full form the second checker confirmed (all 26 now carry
+  an ending label). And a guard for every set: a half-vowelled typed word («typed by the owner», not every mark written) never yields the
+  label «-» (no mark) from its bare last letter — 4 train words and 1 dev word lost that label; a mark the source does write stays.
+- **Owner rows, before → after** (records · words · words with an ending label): TRAIN ibare 70 · 1,471 · 1,447 (same) — kanal 68 · 1,526 ·
+  1,516 → 1,501 (its second check is now in the gold) — kanal3 0 → **151** · 3,094 · 3,067 (170 less the 15 of the DEV slice less 4 dropped
+  by the wall: they quote a DEV / devside item or a locked sūra's verse); total 138 → **289 records**, 2,997 → 6,091 words. DEV slice
+  30 → 45 records (15 of each set, the rule unchanged: first 15 by sha1("v371-M|id")), 637 → 980 words. TEST 30 → 60 records (557 → 1,191
+  words), in `work2/test.jsonl` only.
+- **Leakage** (`research/ft-model/leakage-v371.txt`, `tools/ml/ft_split.json`): the wall now holds 60 TEST records; 45,787 training rows
+  re-checked, 0 collisions, 0 test ids in train / dev; an independent scan (not the builder's code) of the same file against the 60 TEST
+  records: 0. The new TEST records cost the training 2 Qurʾān verses and 1 Tashkeela piece (15 more Tashkeela pieces touch the new owner
+  TRAIN records); no story sentence collides with them (the shelf's 43 are the old ones).
+- **The bundle:** `qissa_ft_bundle_main.zip`, 2,168,609 B, sha256 48b8a703…5cc0f19 — `ft_train.py` (the file of this commit),
+  `train.jsonl` (shelf 7,552 · Qurʾān verses 3,497 · owner 289), `dev.jsonl` (4,187 rows); no TEST row. With the notebook
+  (`tools/ml/ft_colab.ipynb`, its first cell names this build and the hash) in `~/Gallagher-s-Index-with-Python/qissa-owner-review/model/`.
+  A zip's hash changes with every build (timestamps): this one is not rebuilt.
+- **When his `qissa_run_main.zip` comes back:** the engines' candidates must be dumped again for the new DEV / TEST rows
+  (`ft_eval.py records` + `ft_engine.js --run` on the page of the commit it is compared with), then `ft_eval.py dev`, then ONE read of
+  the 60 TEST records. The old `work/` dumps cover the first 30 only and the page of 6b38724.

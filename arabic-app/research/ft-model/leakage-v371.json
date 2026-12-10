@@ -1,8 +1,8 @@
 {
- "made": "2026-12-10T08:45:55Z",
+ "made": "2026-12-10T13:11:13Z",
  "wall": {
-  "owner test records": 30,
-  "owner dev-slice records": 30,
+  "owner test records": 60,
+  "owner dev-slice records": 45,
   "DEV typed records": 1245,
   "DEV-side records": 2750,
   "DEV role verses": 1136,
@@ -31,10 +31,10 @@
   },
   "quran-roles": {
    "items": 4011,
-   "kept": 3499,
-   "words": 41438,
-   "words with an ending": 39751,
-   "words with a role": 34904,
+   "kept": 3497,
+   "words": 41339,
+   "words with an ending": 39653,
+   "words with a role": 34824,
    "dropped: DEV (roles_dev) · same text": 12,
    "dropped: QURAN-LOCKED sūra · six words": 144,
    "dropped: DEV (typed_sentences) · holds a whole short item": 42,
@@ -42,6 +42,7 @@
    "dropped: DEV (roles_dev) · six words": 76,
    "dropped: DEV (devside_vowel) · six words": 107,
    "dropped: DEV (devside_vowel) · holds a whole short item": 28,
+   "dropped: TEST (owner) · six words": 2,
    "dropped: QURAN-LOCKED sūra · same text": 13,
    "dropped: DEV (devside_vowel) · same text": 18,
    "dropped: DEV (typed_sentences) · same text": 20,
@@ -50,20 +51,26 @@
    "dropped: QURAN-LOCKED sūra · holds a whole short item": 1
   },
   "owner": {
-   "items": 140,
-   "kept": 138,
-   "words": 2997,
-   "words with an ending": 2963,
-   "words with a role": 2972,
+   "items": 295,
+   "kept": 289,
+   "words": 6091,
+   "words with an ending": 6015,
+   "words with a role": 6038,
    "dropped: DEV (devside_vowel) · same text": 1,
-   "dropped: TEST (owner) · six words": 1
+   "dropped: TEST (owner) · six words": 1,
+   "dropped: DEV (devside_vowel) · six words": 1,
+   "dropped: DEV (typed_sentences) · holds a whole short item": 1,
+   "dropped: DEV (roles_dev) · six words": 1,
+   "dropped: QURAN-LOCKED sūra · six words": 1
   },
   "tashkeela": {
    "items": 34465,
-   "kept": 34465,
-   "words": 502062,
-   "words with an ending": 496201,
-   "words with a role": 0
+   "kept": 34449,
+   "words": 501773,
+   "words with an ending": 495914,
+   "words with a role": 0,
+   "dropped: TEST (owner) · six words": 1,
+   "dropped: OWNER (train record) · six words": 15
   }
  },
  "dropped_train_ids": {
@@ -392,6 +399,7 @@
    "86:2:169",
    "86:2:173",
    "86:2:182",
+   "(a TEST collision: id withheld)",
    "86:2:197",
    "86:2:198",
    "86:2:199",
@@ -489,6 +497,7 @@
    "86:5:10",
    "86:5:11",
    "86:5:20",
+   "(a TEST collision: id withheld)",
    "86:5:34",
    "86:5:35",
    "86:5:39",
@@ -863,14 +872,75 @@
   ],
   "owner": [
    "kanal-006",
-   "(a TEST collision: id withheld)"
+   "(a TEST collision: id withheld)",
+   "kanal3-037",
+   "kanal3-078",
+   "kanal3-169",
+   "kanal3-170"
   ],
-  "tashkeela": 0
+  "tashkeela": 16
+ },
+ "second_check": {
+  "files": {
+   "kanal3-second_check_train.jsonl": "949dfcb31bbffcf0",
+   "kanal3-source-vowel-artefacts.json": "66a40fdce0f4806e"
+  },
+  "counts": {
+   "vowelled C applied": 28,
+   "case C applied": 22,
+   "role E held": 16,
+   "vowelled D held": 5,
+   "role C applied": 7,
+   "vowelled E held": 15,
+   "case E held": 5,
+   "vowelled C not readable — held": 1,
+   "artefact words given their confirmed full form": 26,
+   "rows of a record that is not TRAIN — not read": 3
+  }
  },
  "proof": {
-  "training rows re-checked": 45654,
+  "training rows re-checked": 45787,
   "collisions left": {},
   "ids in two splits or twice": 0,
   "owner test ids in train / dev": 0
+ },
+ "owner_sets": {
+  "ibare": {
+   "train records": 70,
+   "train words": 1471,
+   "train endings": 1447,
+   "dev records": 15,
+   "dev words": 292,
+   "dev endings": 291,
+   "test records": 15,
+   "test words": 276,
+   "test endings": 273
+  },
+  "kanal": {
+   "train records": 68,
+   "train words": 1526,
+   "train endings": 1501,
+   "dev records": 15,
+   "dev words": 345,
+   "dev endings": 340,
+   "test records": 15,
+   "test words": 281,
+   "test endings": 275
+  },
+  "kanal3": {
+   "train records": 151,
+   "train words": 3094,
+   "train endings": 3067,
+   "dev records": 15,
+   "dev words": 343,
+   "dev endings": 340,
+   "test records": 30,
+   "test words": 634,
+   "test endings": 630
+  }
+ },
+ "guards": {
+  "owner: «no mark» not taken from a half-vowelled typed word": 4,
+  "owner-dev: «no mark» not taken from a half-vowelled typed word": 1
  }
 }

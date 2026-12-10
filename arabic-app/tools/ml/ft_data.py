@@ -5,7 +5,7 @@ manifest and the leakage report. One command builds it (the two before it prepar
   python3 -I tools/ml/ft_data.py quran     --raw DL/quran     --work WORK     # Tanzil «simple-clean» (CC BY 3.0) → WORK/quran_bare.jsonl
   python3 -I tools/ml/ft_data.py tashkeela --raw DL/tashkeela --work WORK [--target 60000] [--done-dir DIR]
                                                                                # a SAMPLE of the TRAIN books → WORK/tashkeela_sample.jsonl
-  python3    tools/ml/ft_data.py build     --work WORK [--no-tashkeela] [--no-roles]
+  python3    tools/ml/ft_data.py build     --work WORK [--no-tashkeela] [--no-roles] [--second-check F.jsonl …] [--artefacts F.json …]
         → WORK/train.jsonl · dev.jsonl · test.jsonl · hosts.json   (scratch: never committed — Tashkeela is GPL-2.0, the test is the owner's)
         → tools/ml/ft_split.json                                   (the manifest: sources, counts, the owner DEV slice's ids, file hashes)
         → research/ft-model/leakage-v371.json + .txt               (what was dropped from training and why; the final proof pass)
@@ -23,8 +23,8 @@ THE SPLIT (nothing is invented here — every cut is one the project already mad
   DEV     dev-typed       content/eval/typed_sentences.jsonl (v368/v369's DEV) — the records that carry a vowelled gold
           dev-roles       content/eval/roles_dev.jsonl — the DEV sūras, the graded verses (4–25 words, not held by the app)
           dev-side        content/eval/devside_vowel.jsonl — the DEV-side books / sūras of v369-vowel
-          owner-dev       a slice of the owner's TRAIN records: the first 15 of each batch by sha1("v371-M|" + id)
-  TEST    owner-test      the owner's TEST records (15 ibare + 15 kanal). Read once, at the end, by tools/ml/ft_eval.py.
+          owner-dev       a slice of the owner's TRAIN records: the first 15 of each batch (set) by sha1("v371-M|" + id)
+  TEST    owner-test      the owner's TEST records of every set (HIS split). Read by tools/ml/ft_eval.py only, at the end.
   The LOCKED sets (content/eval/locked_*.jsonl) are NOT opened by this tool. What protects them: their sūras are excluded by NUMBER
   (roles_split.json; the verses' letters come from Tanzil, not from the locked file) and their Tashkeela books by TITLE
   (corpus_split.json: locked and dev books are never opened).
@@ -126,6 +126,49 @@ def owner_records():
     for batch in sorted({r["id"].split("-")[0] for r in tr}):
         ids = sorted((r["id"] for r in tr if r["id"].split("-")[0] == batch), key=lambda i: sha(SEED + "|" + i)); dev.update(ids[:15])
     return R, dev
+
+
+def apply_checks(R, second_files, artefact_files, rep):
+    """a SECOND CHECK that the gold file does not yet carry (a set whose gold was written before its check), on TRAIN records only,
+    exactly as tools/owner_sentences_score.py applies one: C = an error the owner missed → the checker's answer is the gold (where
+    the scorer's own readers can read it; else the field is held) · D / E = held for the owner's ruling → the field is NOT a label.
+    The artefact list (a typed word that carries the SOURCE's vowels but no ending, so the «gold» is the typed form): the full form
+    the second checker confirmed is written in. Only vowelling, role and case are touched — the fields this model trains on."""
+    if not second_files and not artefact_files: return R
+    sys.path.insert(0, str(ROOT / "tools")); import owner_sentences_sheet as SH
+    by = {r["id"]: r for r in R}; c = collections.Counter(); files = {}
+    def rows_of(f):
+        L = read_jsonl(f) if str(f).endswith(".jsonl") else json.loads(pathlib.Path(f).read_text(encoding="utf-8")); files[os.path.basename(str(f))] = hashlib.sha256(pathlib.Path(f).read_bytes()).hexdigest()[:16]; return L
+    def word(x):
+        r = by.get(x.get("id"))
+        if r is None or x.get("word_no") is None: return None
+        if r.get("split") != "train": c["rows of a record that is not TRAIN — not read"] += 1; return None
+        W = r["expect"]["words"]; i = int(x["word_no"]) - 1
+        return W[i] if 0 <= i < len(W) else None
+    def hold(w, key, why): w.pop(key, None); w.setdefault("status", {})[key] = why
+    for f in second_files or []:
+        for x in rows_of(f):
+            cls = x.get("class"); fld = {"hareke": "vowelled", "görev": "role", "hal": "case"}.get(x.get("field"))
+            if cls not in ("C", "D", "E") or not fld: continue
+            w = word(x)
+            if w is None: continue
+            mine = C.nfc(str(x.get("mine") or "")).strip()
+            if cls in ("D", "E"): hold(w, fld, "held (second check %s)" % cls); c["%s %s held" % (fld, cls)] += 1; continue
+            if fld == "vowelled": ok = bool(C.MARK.search(mine)) and "/" not in mine and " " not in mine and fold(mine) == fold(w["typed"]); val = clean(mine)
+            elif fld == "role": val = SH.read_role(mine); ok = val is not None
+            else: val = SH.read_case(mine); ok = val is not None
+            if ok: w[fld] = val; w.setdefault("status", {})[fld] = "second check C (the checker's answer)"; c["%s C applied" % fld] += 1
+            else: hold(w, fld, "held (second check C, not readable)"); c["%s C not readable — held" % fld] += 1
+    for f in artefact_files or []:
+        for x in rows_of(f):
+            if x.get("field") != "hareke": continue
+            w = word(x)
+            if w is None: continue
+            mine = C.nfc(str(x.get("mine") or "")).strip()
+            if C.MARK.search(mine) and "/" not in mine and " " not in mine and fold(mine) == fold(w["typed"]): w["vowelled"] = clean(mine); w.setdefault("status", {})["vowelled"] = "source-vowel artefact: the confirmed full form"; c["artefact words given their confirmed full form"] += 1
+            else: hold(w, "vowelled", "held (source-vowel artefact)"); c["artefact words held"] += 1
+    rep["second_check"] = {"files": files, "counts": dict(c)}
+    return R
 
 
 def quran_side():
@@ -232,7 +275,8 @@ def page_roles(lines, work):
 
 def cmd_build(A):
     work = pathlib.Path(A.work); work.mkdir(parents=True, exist_ok=True)
-    R, devids = owner_records(); W, wn = build_wall(work, with_owner_all=False); Wout, _ = build_wall(work, with_owner_all=True)
+    R, devids = owner_records(); W, wn = build_wall(work, with_owner_all=False); Wout, _ = build_wall(work, with_owner_all=True); rep0 = {}
+    R = apply_checks(R, A.second_check, A.artefacts, rep0)
     if any(k.startswith("!!") for k in wn) and not A.no_quran_wall: print("!! WORK/quran_bare.jsonl is missing: run the `quran` step (or pass --no-quran-wall and say so)"); sys.exit(1)
     # ── the vocabulary of hosts (a joined pronoun is split only from a word the MAIN sources hold)
     hosts = set(); shelf = list(shelf_sentences())
@@ -246,7 +290,7 @@ def cmd_build(A):
         if r.get("split") == "train" and r["id"] not in devids: hosts.update(bare(x["typed"]) for x in r["expect"]["words"])
     hosts.discard(""); (work / "hosts.json").write_text(json.dumps(sorted(hosts), ensure_ascii=False), encoding="utf-8")
     E = lambda v, implicit=False: end_class(v, hosts, implicit) if v else None
-    rep = {"made": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "wall": dict(wn), "sources": {}, "dropped_train_ids": {}}
+    rep = {"made": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "wall": dict(wn), "sources": {}, "dropped_train_ids": {}}; rep.update(rep0); guard = collections.Counter()
     train, dev, test = [], [], []
 
     def row(id, source, split, group, words, vow, role=None, case=None, implicit=False, end=None):
@@ -292,8 +336,12 @@ def cmd_build(A):
     take([role_row(r, "quran-roles", "train") for r in read_jsonl(ROOT / "content/eval/roles_train.jsonl")], "quran-roles", W)
     # ── the owner's records
     def owner_row(r, source, split):
-        X = r["expect"]["words"]; ws = [bare(x["typed"]) for x in X]
-        return dict(row(r["id"], source, split, r["id"].split("-")[0], ws, [x.get("vowelled") for x in X], [x.get("role") or None for x in X], [x.get("case") or None for x in X]), text=r["text"])
+        X = r["expect"]["words"]; ws = [bare(x["typed"]) for x in X]; vs = [x.get("vowelled") for x in X]; en = [E(v) for v in vs]
+        for i, x in enumerate(X):   # a typed word that carries (the source's) vowels but not every mark stands in the gold as it was typed: an ending it
+            # does NOT write must not become the label «-» (no mark) just because its last letter is ا و ي ى; a mark it does write stays a label
+            if en[i] == "-" and (x.get("status") or {}).get("vowelled") == "typed by the owner" and T.wcode(clean(vs[i])) < 2:
+                en[i] = None; guard[source + ": «no mark» not taken from a half-vowelled typed word"] += 1
+        return dict(row(r["id"], source, split, r["id"].split("-")[0], ws, vs, [x.get("role") or None for x in X], [x.get("case") or None for x in X], end=en), text=r["text"])
     take([owner_row(r, "owner", "train") for r in R if r.get("split") == "train" and r["id"] not in devids], "owner", W, own_of=lambda r: r["id"])
     # ── TRAIN · Tashkeela sample (support; endings only)
     tk = work / "tashkeela_sample.jsonl"
@@ -337,9 +385,14 @@ def cmd_build(A):
         for r in rows: by[r["source"]] += 1; wd[r["source"]] += len(r["words"]); en[r["source"]] += sum(1 for e in r["end"] if e); rl[r["source"]] += sum(1 for e in r["role"] if e)
         files[name] = {"sha256": hashlib.sha256(p.read_bytes()).hexdigest(), "rows": len(rows), "by_source": {s: {"rows": by[s], "words": wd[s], "endings": en[s], "roles": rl[s]} for s in sorted(by)}}
     endc = collections.Counter(e for r in train for e in r["end"] if e); rolc = collections.Counter(e for r in train for e in r["role"] if e)
+    sets = collections.defaultdict(lambda: collections.Counter())
+    for name, rows in (("train", train), ("dev", dev), ("test", test)):
+        for r in rows:
+            if r["source"].startswith("owner"): sets[r["id"].split("-")[0]][name + " records"] += 1; sets[r["id"].split("-")[0]][name + " words"] += len(r["words"]); sets[r["id"].split("-")[0]][name + " endings"] += sum(1 for e in r["end"] if e)
+    rep["owner_sets"] = {k: dict(v) for k, v in sorted(sets.items())}; rep["guards"] = dict(guard)
     man = {"_": "v371-M — the split of the app's own fine-tuned model (tools/ml/ft_data.py build). TRAIN: the shelf, the role corpus' TRAIN sūras (roles_split.json), the owner's TRAIN records less the DEV slice, a Tashkeela sample of the TRAIN books (corpus_split.json). DEV: typed_sentences (vowelled gold), devside_vowel, roles_dev (graded verses), the owner DEV slice. TEST: the owner's TEST records. The locked sets are not opened.",
            "seed": SEED, "commit_page_bytes": (ROOT / "prototype/reader.html").stat().st_size, "end_classes": END_CLASSES, "roles": ROLES,
-           "owner_dev_slice": sorted(devids), "owner_test": sorted(r["id"] for r in test), "files": files, "train_end_classes": dict(endc.most_common()), "train_roles": dict(rolc.most_common()),
+           "owner_dev_slice": sorted(devids), "owner_test": sorted(r["id"] for r in test), "owner_sets": rep["owner_sets"], "second_check": rep.get("second_check"), "files": files, "train_end_classes": dict(endc.most_common()), "train_roles": dict(rolc.most_common()),
            "hosts": len(hosts), "licenses": LICENSE, "tashkeela_sample": json.loads((work / "tashkeela_sample.json").read_text(encoding="utf-8")) if (work / "tashkeela_sample.json").exists() and not A.no_tashkeela else None}
     if not A.dry: (ROOT / "tools/ml/ft_split.json").write_text(json.dumps(man, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     rd_ = ROOT / "research/ft-model"
@@ -349,6 +402,9 @@ def cmd_build(A):
          "The wall (what a training item must not touch):"] + ["  %-62s %7d" % (k, v) for k, v in rep["wall"].items()] + ["", "Training sources (items in → dropped by reason → kept):"]
     for s, c in rep["sources"].items():
         L.append("  " + s); L += ["    %-58s %8s" % (k, v) for k, v in c.items()]
+    L += ["", "The owner's records by set (records / words / words with an ending label):"] + ["  %-8s %s" % (k, "  ".join("%s %d" % kv for kv in sorted(v.items()))) for k, v in rep["owner_sets"].items()]
+    if rep.get("second_check"): L += ["", "A second check applied here (TRAIN records only; the gold file does not carry it yet): " + ", ".join("%s (sha256 %s…)" % kv for kv in rep["second_check"]["files"].items())] + ["  %-62s %7d" % kv for kv in sorted(rep["second_check"]["counts"].items())]
+    if guard: L += [""] + ["  %-62s %7d" % kv for kv in sorted(guard.items())]
     L += ["", "Proof pass on the written train.jsonl:"] + ["  %-62s %s" % (k, v) for k, v in rep["proof"].items()]
     L += ["", "Files:"] + ["  %-6s %6d rows  %s" % (n, f["rows"], "  ".join("%s %d rows / %d words / %d endings / %d roles" % (s, x["rows"], x["words"], x["endings"], x["roles"]) for s, x in f["by_source"].items())) for n, f in files.items()]
     L += ["", "RESULT: " + ("CLEAN — no training row shares six words, a whole short item or its bare text with a TEST or DEV item or a DEV / LOCKED sūra." if ok else "NOT CLEAN — see «collisions left».")]
@@ -378,5 +434,6 @@ if __name__ == "__main__":
     q = sub.add_parser("quran"); q.add_argument("--raw", required=True); q.add_argument("--work", required=True)
     t = sub.add_parser("tashkeela"); t.add_argument("--raw", required=True); t.add_argument("--work", required=True); t.add_argument("--target", type=int, default=60000); t.add_argument("--done-dir", default="")
     b = sub.add_parser("build"); b.add_argument("--work", required=True); b.add_argument("--no-tashkeela", action="store_true"); b.add_argument("--no-roles", action="store_true"); b.add_argument("--no-quran-wall", action="store_true"); b.add_argument("--dry", action="store_true")
+    b.add_argument("--second-check", action="append", help="a second_check_train.jsonl the gold file does not carry yet (TRAIN rows): C applied, D / E held"); b.add_argument("--artefacts", action="append", help="the list of typed words that carry source vowels but no ending (TRAIN rows are read)")
     z = sub.add_parser("bundle"); z.add_argument("--work", required=True); z.add_argument("--out", required=True); z.add_argument("--sources", default="shelf,quran-roles,owner")
     A = ap.parse_args(); {"quran": cmd_quran, "tashkeela": cmd_tashkeela, "build": cmd_build, "bundle": cmd_bundle}[A.cmd](A)
