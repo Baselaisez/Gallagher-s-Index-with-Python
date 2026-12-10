@@ -20528,3 +20528,20 @@ ruling the book states without khilāf, cited verbatim at its printed page (the 
 - Check: «v371-P — the Qawāʿid checker from the new feeders» (cites verbatim at their pages, seeds, controls, and the shelf's 1,000+ sentences that hold a
   trigger read by the new checks alone: 0 alarms, pinned). The v368-N ceiling (22) and «the Qawaid engine»'s zero on the negative texts stand as they were.
 
+**C · grammar notes from the Lāmiyya.** Searched first (content/grammar, 354): the hollow / فَاعَلَ passive (R4) is taught by `al-majhul-fil-kafiya`
+and `hollow-verbs`; مَفْعَلَة of abundance (R3) by `ism-al-zaman-wal-makan`; the tool noun by `ism-al-ala` — no note for those. Three notes added
+(`review: "pending-scholarly-review"`, explanation «ours — awaiting the hoca's review», every Lāmiyya quote verbatim at its line and printed page,
+story examples as the stories write them, en + tr in the notes' Turkish):
+- `lamiyya-mudari-ayn-qiyas` — the present's ʿayn by class (R1). Missing because `thulathi-mujarrad-babs` says the bāb «cannot be derived from the
+  letters» and names only bāb 3's throat condition; the Lāmiyya's qiyās (wāw fāʾ / yāʾ ʿayn / yāʾ lām / doubled lāzim → kasr; doubled transitive, wāw
+  ʿayn / lām → ḍamm; throat letter → fatḥ with its conditions; else either) was nowhere.
+- `lamiyya-masdar-qiyas` — the six qiyās maṣdar shapes and the meanings that move them (R2), with the khilāf (al-Farrāʾ against Sībawayh / al-Akhfash)
+  and Baḥraq's فَعَالَة-only view. Missing because `masdar` says the bare verb's maṣdar has «no rule to apply».
+- `lamiyya-fail-by-bab` — the doer's noun by the bāb (فَاعِل not from فَعُلَ; فَعْل / فَعِيل from فَعُلَ; فَعِل / أَفْعَل / فَعْلَان from the lāzim فَعِلَ; فَاعِل from
+  any verb when ḥudūth is meant; فَعِيل for مَفْعُول heard). Missing because `ism-fail` gives فَاعِل for every bare verb and the ṣifa notes call the
+  shapes heard.
+- Linked from 8 story tokens where the books state the same ruling (ʿIzzī 2:s2 يَسْأَلُ / يَمْنَعُ, 2:s4 يَفْعَلُ / حَسِبَ, 2:s5 يَفْعُلُ, 11:s5 وَفَعِيلٌ; Marāḥ
+  6:s1 وَمَصْدَرُ, 37:s1 الْفَعِيلِ — only their `grammar` lists, no text / vowel / iʿrāb touched) and from `relatedNotes` of thulathi-mujarrad-babs,
+  masdar, ism-fail, sifa-mushabbaha. Check «v371-P — the Lāmiyya's grammar notes». Inventory: 3 notes added, 0 irab / gloss hashes changed.
+- **For the hoca.** The three notes' wording; whether the qiyās of R1 should also be shown on the ʿIzzī's bāb lines in the reader; R3's doubled root
+  (مَحْبَبَة) above; the khilāf on «قَدْ لَا» (Mughnī's «الْمُثبت» is applied as categorical).

@@ -25801,6 +25801,31 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (r.checks.length < 4 || r.seeds.length < 14 || r.ctrl.length < 17 || r.cand < 1000 || r.fa.length > 0) bad.push('pins: ' + JSON.stringify({ checks: r.checks.length, seeds: r.seeds.length, ctrl: r.ctrl.length, cand: r.cand, fa: r.fa.slice(0, 6) }));
     if (bad.length) throw new Error(bad.slice(0, 6).join(' | '));
   });
+  await check('v371-P — the Lāmiyya\'s grammar notes: the present\'s middle vowel by qiyās, the bare verb\'s maṣdar by qiyās, the doer\'s noun by the bāb — every quote verbatim at its line and printed page, every story example the sentence as the story writes it, en + tr, pending review, linked from the stories\' tokens and from the neighbouring notes', async () => {
+    const fsx = require('fs'), R = p => path.join(__dirname, '..', p), J = p => JSON.parse(fsx.readFileSync(R(p), 'utf8'));
+    const L = fsx.readFileSync(R('research/sources/lamiyyat-al-afal-bahraq-src.txt'), 'utf8').split('\n');
+    const printedAt = k => { for (let j = k; j >= 0; j--) { const m = /^=== p\. \d+ \((\d+)\)/.exec(L[j]); if (m) return +m[1]; } return null; };
+    const IDS = { 'lamiyya-mudari-ayn-qiyas': ['thulathi-mujarrad-babs'], 'lamiyya-masdar-qiyas': ['masdar'], 'lamiyya-fail-by-bab': ['ism-fail', 'sifa-mushabbaha'] }, bad = [], linked = {};
+    for (const dir of ['content/samples']) for (const pkg of fsx.readdirSync(R(dir))) { const cd = R(dir + '/' + pkg + '/chapters'); if (!fsx.existsSync(cd)) continue;
+      for (const f of fsx.readdirSync(cd)) { const ch = JSON.parse(fsx.readFileSync(path.join(cd, f), 'utf8')); for (const s of ch.sentences) for (const t of s.tokens) for (const g of (t.grammar || [])) if (IDS[g]) linked[g] = (linked[g] || 0) + 1; } }
+    for (const [id, from] of Object.entries(IDS)) { const n = J('content/grammar/' + id + '.json');
+      if (n.review !== 'pending-scholarly-review' || n.group !== 'sarf' || !n.title.ar || !n.title.en || !n.title.tr || !n.explanation.en || !n.explanation.tr || !/hoca/.test(n.explanation.en + n.explanation.tr)) bad.push(id + ' fields / review');
+      let lam = 0, sto = 0;
+      for (const x of n.examples) { if (!x.en || !x.tr) bad.push(id + ' example en/tr');
+        const m = /^lamiyyat-al-afal-bahraq-src\.txt:(\d+) \(ص (\d+)\)$/.exec(x.source || '');
+        if (m) { lam++; if (!L[+m[1] - 1].includes(x.ar)) bad.push(id + ' quote not at line ' + m[1]); if (printedAt(+m[1] - 1) !== +m[2]) bad.push(id + ' page ' + m[2] + ' ≠ ' + printedAt(+m[1] - 1)); }
+        else if (x.sourceStory) { sto++; const ch = J('content/samples/' + x.sourceStory + '/chapters/' + x.chapter + '.json'), s = ch.sentences.find(y => y.id === x.sentence); if (!s || s.tokens.map(t => t.surface.full).join(' ') !== x.ar) bad.push(id + ' story example ' + x.sourceStory + ' ' + x.chapter + ':' + x.sentence); }
+        else bad.push(id + ' example without a source'); }
+      if (lam < 5 || sto < 1) bad.push(id + ' quotes ' + lam + ' / story examples ' + sto);
+      if (!linked[id]) bad.push(id + ' linked from no token');
+      for (const f of from) if (!(J('content/grammar/' + f + '.json').relatedNotes || []).includes(id)) bad.push(f + ' does not point to ' + id); }
+    const pg = await page.evaluate(ids => ids.map(id => !!(GRAMMAR[id] && GRAMMAR[id].title && GRAMMAR[id].title.ar)), Object.keys(IDS));
+    if (pg.some(x => !x)) bad.push('the page lacks a note: ' + JSON.stringify(pg));
+    // measured 2026-12-10 (v371-P): 3 notes, 26 examples (21 quotes of the Lāmiyya, 5 story sentences), linked from 8 tokens (ʿIzzī 2:s2, 2:s4, 2:s5, 11:s5; Marāḥ 6:s1, 37:s1)
+    if (Object.values(linked).reduce((a, b) => a + b, 0) < 8) bad.push('tokens linked: ' + JSON.stringify(linked));
+    if (bad.length) throw new Error(bad.slice(0, 6).join(' | '));
+    console.log('      3 notes; tokens linked ' + JSON.stringify(linked));
+  });
   // <<< v371-P (the OOP core's twins)
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
