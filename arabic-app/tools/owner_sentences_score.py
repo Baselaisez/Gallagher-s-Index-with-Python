@@ -35,7 +35,7 @@ from collections import Counter, defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import owner_sentences_sheet as SH  # noqa: E402
 from owner_sentences_sheet import (nfc, bare, judge, units, ending, read_role, read_case, same_case, read_bab, read_form, read_tense,  # noqa: E402
-                                   read_voice, read_sigha, root_key, COARSE, ROLE_LBL, CASE_LBL, COLS, LISTS)
+                                   read_voice, read_sigha, root_key, COARSE, ROLE_LBL, CASE_LBL, COLS, LISTS, VOID, is_dash, case_of_line, latin)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ENGINE = {
@@ -127,6 +127,87 @@ def phenomena(w, field, eng, gold):
     if field in ('vowel', 'ending') and z.get('src'): t.append('zabt source=' + z['src'])
     return t
 
+# ---- the second check (v371-R) and the owner's rulings on it ----------------------------------------------------------------------
+SC_COL = {'hareke': 'v_gold', 'görev': 'role_gold', 'hal': 'case_gold', 'kök': 'root_gold', 'bâb': 'bab_gold', 'form': 'form_gold', 'zaman': 'tense_gold',
+          'voice': 'voice_gold', "ma'lûm-meçhûl": 'voice_gold', 'sîga': 'sigha_gold'}
+VERB_COLS = ('root_gold', 'bab_gold', 'form_gold', 'tense_gold', 'voice_gold', 'sigha_gold')
+def readable(col, v):
+    """can the scorer read this answer for this column? (a second checker's «mine» that it cannot read is not applied)"""
+    v = nfc(v).strip()
+    if not v: return False
+    if col == 'v_gold': return bool(re.search('[\u064b-\u0652]', v)) and '/' not in v
+    if col in VERB_COLS and is_dash(v): return True
+    return {'role_gold': read_role, 'case_gold': read_case, 'root_gold': root_key, 'bab_gold': read_bab, 'form_gold': read_form,
+            'tense_gold': lambda x: read_tense(x)[0], 'voice_gold': read_voice, 'sigha_gold': read_sigha}[col](v) is not None
+def load_second_check(path):
+    """second_check.jsonl: per word-field {id, word_no, field, class, engine, owner, mine, group?}. C = the owner left the engine's wrong
+    answer (it counts as an engine error, gold = «mine») · D = the owner's correction is doubtful (dropped from the gold until he rules) ·
+    E = two defensible readings (not counted either way) · U = an answer the scorer could not read (now read by the readers themselves)"""
+    out = defaultdict(list); order = []
+    for l in open(path, encoding='utf-8'):
+        if not l.strip(): continue
+        r = json.loads(l)
+        if r.get('counts') or r.get('class') not in ('C', 'D', 'E', 'U'): continue
+        out[(r['id'], int(r['word_no']))].append(r)
+        if r.get('group') and (r['group'], r['field'], r['class']) not in order: order.append((r['group'], r['field'], r['class']))
+    return out, order
+def load_rulings(path, second, order):
+    """the owner's «✎ Karar» on the second-check sheet: M = the engine is right · S = his own answer is right · K = the second check is
+    right · anything else = his answer itself. The «GENEL KARARLAR» rows rule a whole group (in the sheet's order of the groups); the
+    record rows («005 · #10») one word-field."""
+    from openpyxl import load_workbook
+    ws = load_workbook(path, data_only=True).worksheets[0]
+    hdr_row = next(i for i, r in enumerate(ws.iter_rows(values_only=True), 1) if r and r[0] == 'Kayıt · #')
+    hdr = [str(c.value or '').strip() for c in ws[hdr_row]]; ci = {h: k for k, h in enumerate(hdr)}
+    kcol = next(k for h, k in ci.items() if 'Karar' in h)
+    rul = {}; gi = 0; grows = defaultdict(list)
+    for key, rs in second.items():
+        for r in rs:
+            if r.get('group'): grows[(r['group'], r['field'], r['class'])].append(r)
+    for row in ws.iter_rows(min_row=hdr_row + 1, values_only=True):
+        a = str(row[0] or '').strip()
+        m_g = re.match(r'^(\d+) yer$', a); m_r = re.match(r'^(\d+)\s*·\s*#(\d+)$', a)
+        if not (m_g or m_r): continue
+        k = str(row[kcol] if kcol < len(row) and row[kcol] is not None else '').strip()
+        if m_g:
+            g = order[gi] if gi < len(order) else None; gi += 1
+            if g and k:
+                if len(grows[g]) != int(m_g.group(1)): print(f'  rulings: group {g} has {len(grows[g])} rows, the sheet says {m_g.group(1)} — applied all the same')
+                for r in grows[g]: rul[(r['id'], int(r['word_no']), r['field'])] = k
+            continue
+        if k:
+            rid_tail, wn, field = m_r.group(1), int(m_r.group(2)), str(row[ci['Alan']] or '').strip()
+            ids = {r['id'] for rs in second.values() for r in rs if r['id'].endswith('-' + rid_tail)}
+            for rid in ids: rul[(rid, wn, field)] = k
+    return rul
+
+def effective_row(row, sc, rulings, rid, i, tally, warnings):
+    """the owner's row as the checked gold has it: a C row's «mine» written in, D / E rows held («?»), his rulings over both"""
+    row = dict(row)
+    for r in sc:
+        col = SC_COL.get(r['field']); cls = r['class']
+        if not col or cls == 'U': continue
+        k = (rulings or {}).get((rid, i, r['field']), '')
+        K = k.strip().upper()
+        if K in ('M', 'S', 'K'):
+            tally['ruling ' + K] += 1
+            if K == 'M': row[col] = ''                         # the engine is right
+            elif K == 'K': row[col] = r.get('mine', '')       # the second check is right
+            continue                                          # S: his own answer stands as he wrote it
+        if k: row[col] = k; tally['ruling (his answer)'] += 1; continue
+        if cls == 'C':
+            if readable(col, r.get('mine', '')): row[col] = r['mine']; tally['C applied'] += 1
+            else: tally['C not readable — not applied'] += 1; warnings.append(f"second check {rid}#{i} {r['field']}: «{r.get('mine', '')}» not readable — not applied")
+        else: row[col] = '?'; tally[cls + ' held'] += 1; row.setdefault('_held', []).append((col, cls))
+    return row
+
+def engine_role(ir):
+    """the role the engine's line names. The page's reader (Yaqin369.read) lists «لا» among kāna's sisters before «اسْمُ لَا النَّافِيَةِ
+    لِلْجِنْسِ», so the line «… اسْمُ لَا النَّافِيَةِ لِلْجِنْسِ» came out ismKana; the line itself says the noun of lā (ismInna's class)"""
+    r = ir.get('role') or ''
+    if r == 'ismKana' and 'النافيه للجنس' in re.sub('[أإآٱ]', 'ا', bare(ir.get('ar', ''))).replace('ة', 'ه'): return 'ismInna'
+    return r
+
 def ctx_of(s, w, n=12):
     """the word in its piece (the engines' unit): up to n words either side, as the engine vowelled them"""
     ws = [x for x in s['words'] if x.get('seg', 1) == w.get('seg', 1)]
@@ -134,20 +215,33 @@ def ctx_of(s, w, n=12):
     out = ' '.join((x.get('zabt') or {}).get('out') or x['typed'] for x in ws[max(0, k - n):k + n + 1])
     return ('… ' if k > n else '') + out + (' …' if k + n + 1 < len(ws) else '')
 
-def score(doc, rows, done, seen, source):
+def score(doc, rows, done, seen, source, second=None, rulings=None):
     sents = doc['sentences']; mode = doc.get('mode', 'bare')
     reviewed = [s for s in sents if s['n'] in done] if done else list(sents)
     all_marked = not done
     stat = {f: Counter() for f in ORDER}           # n, right, certain, certainWrong, silent
     sstat = {f: Counter() for f in ORDER}          # sentence-level: n, right
-    errors = []; records = []; warnings = []
+    errors = []; records = []; warnings = []; tally = Counter()
+    def warn(m):   # the test firewall: an answer on a TEST record that is not read is counted, never shown
+        if cur.get('split') == 'test': tally['answers on TEST records not read (not shown)'] += 1
+        else: warnings.append(m)
+    cur = {}
     for s in reviewed:
+        cur = s
         sent_ok = {}
         rec_words = []
         for w in s['words']:
             row = rows.get((s['n'], w['i']), {})
+            if second: row = effective_row(row, second.get((s.get('id'), w['i']), []), rulings, s.get('id'), w['i'], tally, warnings if s.get('split') != 'test' else [])
             z = w.get('zabt') or {}; ir = w.get('irab') or {}; V = w.get('verb'); ml = w.get('ml') or {}
             gw = {'i': w['i'], 'word': w['bare'], 'typed': w['typed'], 'status': {}}
+            for col, cls in row.get('_held', []):   # held until the owner rules: in no figure and in no gold
+                gw['status'][{'v_gold': 'vowelled', 'role_gold': 'role', 'case_gold': 'case'}.get(col, col.replace('_gold', ''))] = f'held (second check {cls})'
+            # «اهـ» in the vowel column: the abbreviation of انتهى — no vowels, no iʿrāb (the word is not scored)
+            if re.sub('[ـ\\s]', '', bare(row.get('v_gold', ''))) == 'اه' and not re.search('[\u064b-\u0652]', row.get('v_gold', '')):
+                gw['status']['vowelled'] = 'abbreviation (اهـ)'; tally['اهـ (abbreviation, not scored)'] += 1; rec_words.append(gw); continue
+            # «—» in a verb column other than the bāb: the owner says the word is no verb — the engine's verb fields are void
+            notverb = any(is_dash(row.get(c, '')) for c in VERB_COLS if c != 'bab_gold')
             def put(field, eng, gold, right, tier, ex=None, status='confirmed'):
                 if right is None: return
                 st = stat[field]; st['n'] += 1; st['right'] += bool(right)
@@ -162,7 +256,7 @@ def score(doc, rows, done, seen, source):
             g = row.get('v_gold', ''); eng = z.get('out', '')
             if g == '?' or not eng: gold = None
             elif g and not re.search('[\u064b-\u0652]', g):   # a correction with no vowel at all says nothing about the vowelling
-                warnings.append(f"{s['n']}:{w['i']} vowels «{g}» carry no mark — not scored"); gold = None
+                warn(f"{s['n']}:{w['i']} vowels «{g}» carry no mark — not scored"); gold = None
             elif g: gold, stv = g, 'corrected'
             elif mode == 'bare' and re.search('[ً-ْ]', w['typed']): gold, stv = w['typed'], 'typed by the owner'
             else: gold, stv = eng, 'confirmed'
@@ -172,27 +266,34 @@ def score(doc, rows, done, seen, source):
                 if units(gold) and [x[0] for x in units(gold)] == [x[0] for x in units(eng)] and (ending(gold) or stv == 'confirmed'):
                     put('ending', eng, gold, ending(gold) == ending(eng), z.get('tier'))
             # ── the role and the case
-            g = row.get('role_gold', ''); er = ir.get('role') if ir else None
-            groe = None
+            g = row.get('role_gold', ''); er = engine_role(ir) if ir else None
+            groe = None; lanote = re.search('nafiye|nafiyeli|cins', latin(row.get('note', ''))) or 'النافية للجنس' in bare(row.get('note', ''))
             if g and g != '?':
                 groe = read_role(g)
-                if groe is None: warnings.append(f"{s['n']}:{w['i']} role «{g}» not read — kept as text, counted against the engine"); groe = 'text:' + g
-                put('role', er or '(none)', groe, groe == er, ir.get('tier'))
+                if groe == 'noun' and lanote:   # «isim · اسْمٌ» with his note: the noun of لا النافية للجنس (v371-R §5)
+                    groe = 'ismInna'
+                    if not row.get('case_gold'): row['case_gold'] = 'mahallen mansûb'
+                if groe is None: warn(f"{s['n']}:{w['i']} role «{g}» not read — kept as text, counted against the engine"); groe = 'text:' + g
+                right = (ir.get('cls') == 'noun') if groe == 'noun' else groe == er   # «isim» alone names the class, not an office
+                put('role', er or '(none)', groe, right, ir.get('tier'))
                 gw['role'] = groe; gw['status']['role'] = 'corrected'
+            elif not g and notverb and er == 'verb':
+                put('role', er, 'not a verb', False, ir.get('tier')); gw['role'] = 'notVerb'; gw['status']['role'] = 'corrected («—» in the verb columns)'
             elif not g and er:
                 put('role', er, er, True, ir.get('tier')); gw['role'] = er; gw['status']['role'] = 'confirmed'
-            g = row.get('case_gold', ''); ec = ir.get('case') if ir else ''
+            g = row.get('case_gold', ''); ec = (case_of_line(ir['ar'], ir.get('cls', '')) if ir.get('ar') else ir.get('case', '')) if ir else ''   # a verb's own state, never its pronoun's seat
             if g and g != '?':
                 gc = read_case(g)
-                if gc is None: warnings.append(f"{s['n']}:{w['i']} case «{g}» not read"); gc = 'text:' + g
+                if gc is None: warn(f"{s['n']}:{w['i']} case «{g}» not read"); gc = 'text:' + g
                 put('case', ec or '(none)', gc, bool(same_case(ec, gc)), ir.get('tier')); gw['case'] = gc; gw['status']['case'] = 'corrected'
             elif not g and ec:
                 put('case', ec, ec, True, ir.get('tier')); gw['case'] = ec; gw['status']['case'] = 'confirmed'
             if ir: gw['roleAr'] = ROLE_LBL.get(gw.get('role'), ('',))[0]
             # ── the verb
             gv = {}
-            if gw.get('role') not in (None, 'verb'): V = None   # the owner reads it as no verb: the verb's fields are not the engine's to be scored on
-            if V or any(row.get(k) not in (None, '', '?') for k in ('root_gold', 'bab_gold', 'form_gold', 'tense_gold', 'voice_gold', 'sigha_gold')):
+            if gw.get('role') not in (None, 'verb') or notverb: V = None   # the owner reads it as no verb: the verb's fields are not the engine's to be scored on
+            if notverb: tally['«—» in the verb columns (not a verb: verb fields void)'] += 1
+            if V or (not notverb and any(row.get(k) not in (None, '', '?') and not is_dash(row.get(k)) for k in VERB_COLS)):
                 V = V or {}; F = V.get('finder') or {}; cj = V.get('conj') or {}
                 ok = {}
                 def vf(field, col, eng, reader, tier, cmp=lambda a, b: a == b):
@@ -200,7 +301,7 @@ def score(doc, rows, done, seen, source):
                     if g == '?': return None
                     if g:
                         gg = reader(g)
-                        if gg is None: warnings.append(f"{s['n']}:{w['i']} {field} «{g}» not read"); gg = 'text:' + g
+                        if gg is None: warn(f"{s['n']}:{w['i']} {field} «{g}» not read"); gg = 'text:' + g
                         put(field, eng if eng not in (None, '', 0) else '(none)', gg, cmp(eng, gg), tier); gv[field] = gg; gw['status'][field] = 'corrected'; ok[field] = cmp(eng, gg); return gg
                     if eng not in (None, '', 0):
                         put(field, eng, eng, True, tier); gv[field] = eng; gw['status'][field] = 'confirmed'; ok[field] = True; return eng
@@ -210,12 +311,12 @@ def score(doc, rows, done, seen, source):
                 gform = vf('form', 'form_gold', V.get('form'), read_form, ftier)
                 if (gform or V.get('form')) == 'I':
                     btier = 'certain' if V.get('babBy') == 'RootFinder (the shelf)' and ftier == 'certain' else cj.get('tier', '')
-                    vf('bab', 'bab_gold', V.get('babNo') or None, read_bab, btier)
+                    vf('bab', 'bab_gold', V.get('babNo') or None, lambda x: VOID if is_dash(x) else read_bab(x), btier)   # «—»: no bāb (ليس, a jāmid verb)
                 tg = row.get('tense_gold', '')
                 if tg and tg != '?':
                     t_, m_, v_ = read_tense(tg)
                     if t_: put('tense', V.get('tense') or '(none)', t_, t_ == V.get('tense'), ''); gv['tense'] = t_; gw['status']['tense'] = 'corrected'; ok['tense'] = t_ == V.get('tense')
-                    else: warnings.append(f"{s['n']}:{w['i']} tense «{tg}» not read")
+                    else: warn(f"{s['n']}:{w['i']} tense «{tg}» not read")
                     if m_ and (t_ or V.get('tense')) == 'mudari': put('mood', V.get('mood') or '(none)', m_, m_ == V.get('mood'), ''); gv['mood'] = m_
                     if v_ and not row.get('voice_gold'): put('voice', V.get('voice') or '(none)', v_, v_ == V.get('voice'), ''); gv['voice'] = v_
                 elif not tg and V.get('tense'):
@@ -250,7 +351,7 @@ def score(doc, rows, done, seen, source):
                         'source': src, 'verse': False, 'kind': 'sentence', 'by': 'owner', 'split': s.get('split', ''),   # the owner's split, kept exactly; empty = not decided
                         'expect': {'vowelled': gold_sent, 'words': rec_words},
                         'engine': {'vowelled': s.get('vowelled', ''), 'mode': mode, 'made': doc.get('made', '')}})
-    return {'reviewed': len(reviewed), 'sentences': len(sents), 'allMarked': all_marked, 'stat': stat, 'sstat': sstat, 'errors': errors, 'records': records, 'warnings': warnings}
+    return {'reviewed': len(reviewed), 'sentences': len(sents), 'allMarked': all_marked, 'stat': stat, 'sstat': sstat, 'errors': errors, 'records': records, 'warnings': warnings, 'tally': tally}
 
 def pct(a, b): return f'{100 * a / b:5.1f} %' if b else '   — '
 
@@ -273,12 +374,13 @@ def report(R, source, out_dir):
     L = []; S = R['stat']
     L.append(f"OWNER SENTENCES — scored ({source}): {R['reviewed']} of {R['sentences']} sentences read" + (' (none marked «Bitti»: all read)' if R['allMarked'] else ' (those marked «Bitti»)'))
     L.append('')
-    L.append(f"{'field':8} {'engine / model':52} {'words':>6} {'right':>6} {'acc':>8} {'sent. right':>12} {'CERTAIN':>8} {'cert. wrong':>11} {'cert. prec.':>11} {'TEST acc':>14}")
+    L.append(f"{'field':8} {'engine / model':52} {'words':>6} {'right':>6} {'acc':>8} {'sent. right':>12} {'CERTAIN':>8} {'cert. wrong':>11} {'cert. prec.':>11} {'TRAIN acc':>15} {'TEST acc':>14}")
     for f in ORDER:
         st, ss = S[f], R['sstat'][f]
         if not st['n']: continue
         L.append(f"{f:8} {ENGINE[f]:52} {st['n']:6} {st['right']:6} {pct(st['right'], st['n']):>8} {str(ss['right']) + '/' + str(ss['n']):>7} {pct(ss['right'], ss['n']):>5}"
-                 f" {st['certain']:8} {st['certainWrong']:11} {pct(st['certain'] - st['certainWrong'], st['certain']):>11} {(pct(st['testRight'], st['testN']) + ' of ' + str(st['testN'])) if st['testN'] else '':>14}")
+                 f" {st['certain']:8} {st['certainWrong']:11} {pct(st['certain'] - st['certainWrong'], st['certain']):>11} {(pct(st['right'] - st['testRight'], st['n'] - st['testN']) + ' of ' + str(st['n'] - st['testN'])) if st['testN'] else '':>15} {(pct(st['testRight'], st['testN']) + ' of ' + str(st['testN'])) if st['testN'] else '':>14}")
+    if R.get('tally'): L.append('  gold as checked: ' + ' · '.join(f'{k} {v}' for k, v in sorted(R['tally'].items())))
     cw = sum(S[f]['certainWrong'] for f in ORDER); cn = sum(S[f]['certain'] for f in ORDER)
     L.append(f"  CERTAIN and wrong — the number that matters most: {cw} of {cn} answers marked certain" + (' — ' + ', '.join(f"{f} {S[f]['certainWrong']}" for f in ORDER if S[f]['certainWrong']) if cw else ''))
     prim, phen = clusters(R['errors'])
@@ -441,6 +543,22 @@ def selftest():
     assert read_bab('4 · semia · سَمِعَ يَسْمَعُ') == 4 and read_bab('nasara') == 1 and read_form('X') == 'X' and read_form('أَفْعَلَ') == 'IV' and read_form('فَعَّلَ') == 'II'
     assert read_tense('muzâri · meczûm') == ('mudari', 'majzum', None) and read_voice('meçhûl') == 'majhul' and read_sigha('3 · gâibûn') == 3 and read_sigha('gâibe') == 4
     assert root_key('ق و ل') == root_key('قول') and judge('الطالبُ', 'الطَّالِبُ') and not judge('الطالبُ', 'الطَّالِبَ') and judge('شيئاً', 'شَيْئًا') and judge('يكتبْ', 'يَكْتُبْ')
+    # (v371-O, the second checker's §5) the sheet's own drop-down values, «—», the governor's khabar, «mahalsiz»
+    assert read_role('fiil · فِعْلٌ') == 'verb' and read_role('harf · حَرْفٌ') == 'particle' and read_role('isim · اسْمٌ') == 'noun' and read_role('فِعْلٌ') == 'verb'
+    assert read_role("kâne'nin haberi · خَبَرُ كَانَ") == 'khabarKana' and read_role("ليس'nin haberi (bâ zâide)") == 'khabarKana' and read_role("ma'tûf") == 'atf' and read_role('—') is None
+    assert is_dash('—') and is_dash('— (câmid)') and is_dash('(boş — kelime fiil değil)') and not is_dash('-1') and readable('bab_gold', '— (câmid)') and not readable('v_gold', 'قَلَّدَ / قُلِّدَ')
+    assert read_case('mebnî (mahalsiz; x)') == 'mabni:-' and same_case('mabni', 'mabni:-') and not same_case('mabni:majzum', 'mabni:-') and read_case('mebnî; cümle mahallen mansûb') == 'mabni'
+    # a verb's case is its own: never its attached pronoun's seat nor its sentence's; «فِي مَحَلِّ جَزْمٍ فِعْلُ الشَّرْطِ» is its own
+    assert case_of_line('فِعْلٌ مَاضٍ، مَبْنِيٌّ عَلَى السُّكُونِ لِاتِّصَالِهِ بِضَمِيرِ رَفْعٍ مُتَحَرِّكٍ، وَالتَّاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ رَفْعٍ فَاعِلٌ.', 'verb') == 'mabni'
+    assert case_of_line('فِعْلٌ مَاضٍ، مَبْنِيٌّ عَلَى السُّكُونِ لِاتِّصَالِهِ بِضَمِيرِ رَفْعٍ مُتَحَرِّكٍ، فِي مَحَلِّ جَزْمٍ فِعْلُ الشَّرْطِ، وَالتَّاءُ ضَمِيرٌ', 'verb') == 'mabni:majzum'
+    assert case_of_line('اسْمٌ مَبْنِيٌّ عَلَى الضَّمِّ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ', 'noun') == 'mabni:marfu'
+    assert engine_role({'role': 'ismKana', 'ar': 'اسْمٌ، مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ نَصْبٍ، اسْمُ لَا النَّافِيَةِ لِلْجِنْسِ.'}) == 'ismInna'
+    # the second check: C writes «mine» in, D / E are held, the owner's rulings win
+    T = Counter(); Wn = []; sc = [{'field': 'kök', 'class': 'C', 'mine': 'ف ت ي'}, {'field': 'hareke', 'class': 'D', 'mine': 'يَحْرُمَا'}, {'field': 'görev', 'class': 'E', 'mine': 'a / b'}]
+    r0 = {'root_gold': '', 'v_gold': 'يُحَرَّمَا', 'role_gold': ''}
+    e = effective_row(r0, sc, {}, 'x', 1, T, Wn); assert e['root_gold'] == 'ف ت ي' and e['v_gold'] == '?' and e['role_gold'] == '?'
+    e = effective_row(r0, sc, {('x', 1, 'kök'): 'M', ('x', 1, 'hareke'): 's', ('x', 1, 'görev'): 'fâil'}, 'x', 1, T, Wn)
+    assert e['root_gold'] == '' and e['v_gold'] == 'يُحَرَّمَا' and e['role_gold'] == 'fâil'
     print('selftest OK')
 
 def main():
@@ -449,6 +567,8 @@ def main():
     ap.add_argument('--out'); ap.add_argument('--jsonl', default=os.path.join(ROOT, 'content/eval/owner_sentences.jsonl'))
     ap.add_argument('--source', default='owner-2026-12-10'); ap.add_argument('--analysis'); ap.add_argument('--no-jsonl', action='store_true')
     ap.add_argument('--fill-from'); ap.add_argument('--selftest', action='store_true'); ap.add_argument('--picture', action='store_true')
+    ap.add_argument('--second-check', help='second_check.jsonl: C rows count as engine errors (gold = the checker\'s answer), D held, E not counted')
+    ap.add_argument('--rulings', help='the second-check sheet with the owner\'s «✎ Karar» column (M / S / K / his answer); needs --second-check')
     a = ap.parse_args()
     if a.selftest: return selftest()
     if a.picture:   # SHEET may be the .xlsx or the owner_analysis.json
@@ -458,7 +578,12 @@ def main():
     if a.fill_from: return fill_from(a.fill_from, a.sheet, a.extra[0])
     if not a.sheet: ap.error('the corrected sheet is needed')
     doc, rows, done, seen = load_sheet(a.sheet, a.analysis)
-    R = score(doc, rows, done, seen, a.source)
+    second = rulings = None
+    if a.rulings and not a.second_check: ap.error('--rulings needs --second-check')
+    if a.second_check:
+        second, order = load_second_check(a.second_check)
+        if a.rulings: rulings = load_rulings(a.rulings, second, order); print(f'  rulings read: {len(rulings)} word-fields')
+    R = score(doc, rows, done, seen, a.source, second, rulings)
     out = a.out or os.path.join(os.path.dirname(os.path.abspath(a.sheet)), 'owner_score')
     print(report(R, a.source, out))
     print(f"\n  → {os.path.join(out, 'owner_score.txt')} · owner_score.json")
