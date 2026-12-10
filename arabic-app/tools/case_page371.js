@@ -7,6 +7,10 @@
 const fs = require('fs'), path = require('path');
 const SENTENCE = ([fs0, withAr]) => fs0.map(([a, c, d]) => { const st = STORIES[a], sen = st.chapters[c].sentences[d], text = sen.tokens.map(t => t.s.full).join(' ');
       let rows = []; try { rows = SentenceAnalyzer.analyze(text); } catch (e) { return JSON.stringify({ id: st.id + ' ' + st.chapters[c].n + ':' + sen.id, err: String(e.message || e) }); }
+      /* (v371-G) the rows settle first: a claim's decide writes its notes into the rows (a verb re-read as a noun …, «decide is not idempotent», v371-T), so a
+         claim taken before a later one rewrote its row answers for a row the dump no longer holds (al-Nadwī 116:s2 «أَبْعَدَ»: a verb at claim 3, a noun after
+         claim 14). One pass over the sentence first; the claims compared are the second pass's, on the rows the dump records. */
+      rows.forEach((_, i) => { try { CaseEngine.claim(rows, i); } catch (e) {} });
       const claims = rows.map((_, i) => { try { return CaseEngine.claim(rows, i); } catch (e) { return { err: String(e.message || e) }; } });
       const T = (f) => { try { return f(); } catch (e) { return { err: String(e && e.message || e).slice(0, 80) }; } };
       const pick = r => ({ w: r.w, kind: r.kind, pk: r.pk, cell: r.cell ? { tense: r.cell.tense, form: r.cell.form, gov: r.cell.gov } : null, lemma: r.lemma, root: r.root, enc: r.enc, seg: r.seg,
@@ -37,7 +41,7 @@ const SENTENCE = ([fs0, withAr]) => fs0.map(([a, c, d]) => { const st = STORIES[
         return { al, h: h || null, ar: withAr && h ? String((t.irab || {}).ar || '').slice(0, 220) : undefined }; });
       /* the sign classes: SignEngine.classify on every token, the options as SignEngine.audit builds them; MamnuEngine.verdict's answers logged */
       const MV0 = MamnuEngine.verdict; let LOG = null;
-      MamnuEngine.verdict = function (g, o) { const v = MV0.apply(this, arguments); if (LOG) LOG[String(g) + '|' + !!(o && o.propn)] = v ? { sure: !!v.sure, barred: !!v.barred, mabni: !!v.mabni, causes: v.causes || [] } : null; return v; };
+      MamnuEngine.verdict = function (g, o) { const v = MV0.apply(this, arguments); if (LOG) LOG[String(g) + '|' + (o && o.propn !== undefined ? !!o.propn : 'u')] = v ? { sure: !!v.sure, barred: !!v.barred, mabni: !!v.mabni, causes: v.causes || [], propn: !!v.propn } : null;   /* (v371-G) «u»: asked with no pos (behind a fused jarr letter); propn: the pos the verdict judged by */ return v; };
       const SG = toks.map((t, i) => { const ar = String((t.irab || {}).ar || '').normalize('NFC'); let a = null; try { a = ar ? SignEngine.authored(ar) : null; } catch (e) { a = null; }
         const w = (t.s || t.surface || {}).full || '', nx = toks[i + 1], ge = (st.glossary || {})[t.lex] || {};
         const opt = { pos: t.pos, manqusHint: a ? a.why : undefined, lex: t.lex, lemma: ge.lemma, plural: ge.plural, cell: t.cell, kase: a ? a.kase : undefined, tags: t.grammar,

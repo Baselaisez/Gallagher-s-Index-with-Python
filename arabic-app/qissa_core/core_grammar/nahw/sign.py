@@ -270,7 +270,7 @@ class SignClassifier:
                 return R("khamsaVerbs", "five verbs")
             if _t("[^ْ][وي]َا$", f1) and _t("[وىاي]$", L) and not o.rhyme:
                 return R("khamsaVerbs", "five verbs (the dual of a weak-final verb)")
-            if _t("ِي$", f1) and o.tagged("afal-khamsa"):
+            if _t("ِّ?ي$", f1) and o.tagged("afal-khamsa"):   # (v371-G) تَرُدِّي: NFC writes the kasra before the shadda
                 return R("khamsaVerbs", "five verbs (the 2fs of a weak-final verb)", True)
             if _t("ُّ?و(?:كُمُ?|كُمْ|هُمُ?|هُمْ|نِي|نَا|هُ|هَا|كَ|كِ)$", f1):
                 return R("khamsaVerbs", "five verbs (the plural's wāw before an object pronoun)")
@@ -310,8 +310,9 @@ class SignClassifier:
         if (_t("^(اب|اخ|حم|هن)$", L) and not TANWIN.search(f) and len(b) >= 2 and _t(re.escape(L[-1:]) + "[اوي]$", b)
                 and (enc or (k == "jarr" and f.endswith("ِي") and o.next and _t("^(noun|propn)$", o.next_pos) and not has_al(nx)))):
             return R("khamsa", "five nouns (by the lemma)")
-        if L == "فم" and o.tagged("five-nouns") and _t("^(في|فو|فا)$", b):
-            return R("khamsa", "five nouns (فَم without its mīm)", True)
+        # (v371-G) فَم without its mīm, annexed (a pronoun or a following noun; not the speaker's yāʾ) — Shudhūr l. 34; the tag is no longer required
+        if L == "فم" and _t("^(في|فو|فا)$", b) and (o.tagged("five-nouns") or ((enc or annexed_to(f, o)) and not f1.endswith("يَّ"))):
+            return R("khamsa", "five nouns (فَم without its mīm)", o.tagged("five-nouns"))
         if L.endswith("ى") and (enc or annexed_to(f, o)) and _t("[ىا]$", b):
             return R("maqsur", "maqṣūr (by the lemma)", False, o.tagged("mamnu-min-sarf") and not has_al(f))
         if o.tagged("mamnu-min-sarf") and o.tagged("ism-maqsur-manqus") and f.endswith("ٍ"):
@@ -351,7 +352,7 @@ class SignClassifier:
         if (pos in ("prep", "part") and _t("^(?:[وف]َ)?(?:[بكل]ِ|كَ)", f0)
                 and (len(bare(f0)) >= 5 or (len(bare(sp0)) >= 3 and _t("[ًٌٍَُِ]$|ًا$|ًى$|ِّ?ي$", f0))
                      or (sp0 != f0 and len(bare(sp0)) >= 2 and _t("[ًٌٍَُِ]ّ?$|ِّ?ي$", f0)))):
-            return self.classify(sp0, o.with_(pos="noun", al363=has_al(f0) or _t("^(?:[وف]َ)?لِلِا", f0)), mv)
+            return self.classify(sp0, o.with_(pos="noun", al363=has_al(f0) or _t("^(?:[وف]َ)?لِلِا", f0), fused371=True), mv)
         x = self.fix345(f0, f1, f, enc, o, is_verb0, R)
         if x:
             return x
@@ -381,7 +382,7 @@ class SignClassifier:
             if not enc and _t("ُو$|ِي$|َا$", f) and o.lemma and _t("[وىاي]$", lem_b) and not f.endswith("ُوا"):
                 return R("mudariMutall", "weak-final: the lemma ends in a weak letter")
             if ((_t("[ُّ]ونَ$|[َّ]انِ$|[ِّ]ينَ$|َّ?وْنَ$|َّ?يْنَ$", f) and not sub)
-                    or (_t("ُوا$|َا$|ِي$|َّ?وْا$|َوُا$|[ُّ]و$", f) and sub)):
+                    or (_t("ُوا$|َا$|ِّ?ي$|َّ?وْا$|َوُا$|[ُّ]و$", f) and sub)):   # (v371-G) تَرُدِّيهِ: the shadda NFC sets after the kasra
                 return R("khamsaVerbs", "five verbs")
             if (_t("[ُّ]ونَنِي?$|[ُّ]ونِي$|[ِّ]ينَنِي?$|[َّ]انِنِي?$", f1)
                     or (o.tagged("afal-khamsa") and _t("(ونَ|ينَ|انِ|ُنَّ|ِنَّ|انِّ|ونِ|ينِ)", f1))):
@@ -492,9 +493,14 @@ class SignClassifier:
             elif mamnu_tag:
                 why = "diptote (tagged)"
             else:
-                v = mv.get(g + "|" + ("true" if propn else "false"))
+                # (v371-G) behind a fused jarr letter the page asks MamnuEngine with no pos («u»: the lexicon decides whether it is a name)
+                v = mv.get(g + "|" + ("u" if o.fused371 else ("true" if propn else "false")))
                 if isinstance(v, dict) and v.get("sure") and v.get("barred") and not v.get("mabni"):
                     why = "diptote: " + "+".join(_s(c) for c in (v.get("causes") or []))
+                # (v371-G) a name certainly in jarr wearing the fatḥa, free of al / tanwīn / a pronoun / an annexation: the diptote's own sign (Shudhūr l. 30)
+                elif ((propn or (o.fused371 and isinstance(v, dict) and v.get("propn"))) and f.replace("ّ", "").endswith("َ") and not annexed
+                      and (kase == "jarr" or (o.fused371 and not kase))):
+                    why = "diptote: a name in jarr wearing the fatḥa"
             annexed_dip = ((annexed and not f.replace("ّ", "").endswith("َ")) or (own_tail and f.endswith("ِ"))
                            or (f.endswith("ِ") and (kase == "jarr" or not kase) and (bool(o.next) or bool(o.rhyme))))
             if why:

@@ -26213,21 +26213,65 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (r.junk.length) bad.push('junk ' + JSON.stringify(r.junk));
     if (bad.length) throw new Error(bad.join(' · '));
   });
-  await check('v371-E4 — «لَيْسَ» in the conjugation lab draws its own past and nothing else (a frozen verb: no muḍāriʿ, no command, no bāb — لَسْتُ، لَسْنَ); the lām an augmented verb does not show is read from the family (Lam371: أَفْتَى / يُفْتِي / فَتْوَى → ف ت ي by the Alfiyya\'s «مِنْ لَامِ فَعْلَى اسْمًا أَتَى الْوَاوُ بَدَلْ يَاءٍ», اِخْتَلَى → خ ل و); controls: «كتب» is the conjugator\'s as before, أَعْطَى keeps ع ط و, رَمَى ر م ي', async () => {
+  await check('v371-E4 — «لَيْسَ» in the conjugation lab draws its own past and nothing else (a frozen verb: no muḍāriʿ, no command, no bāb — لَسْتُ، لَسْنَ); the lām an augmented verb does not show is read from the family (Lam371: اِخْتَلَى → خ ل و by the Alfiyya\'s «مِنْ لَامِ فَعْلَى اسْمًا أَتَى الْوَاوُ بَدَلْ يَاءٍ»; the fatwā family — أَفْتَى / يُفْتِي / اِسْتَفْتَى / الْمُفْتِي / فَتْوَى — → ف ت و by the owner\'s ruling of 2026-12-10, Lam371.RULED); controls: «كتب» is the conjugator\'s as before, أَعْطَى keeps ع ط و, رَمَى ر م ي, فَتًى «a youth» ف ت ي', async () => {
     const r = await page.evaluate(() => { const lab = w => { const L = RootFinder.lab(w); return L && L.r ? [L.r.root, L.r.form || '', L.r.rootWas371 || ''].join('|') : null; };
       const keep = { root: conjState.root, form: conjState.form, mulhaq: conjState.mulhaq, lab: conjState.lab };
       conjState.lab = 'sarf'; openConjugator(); conjState.root = 'ليس'; conjState.form = 'I'; conjState.mulhaq = null; renderConjOut(); const out = document.getElementById('conjOut');
       const a = out ? out.textContent.normalize('NFC') : ''; conjState.root = 'كتب'; conjAutoPick(); renderConjOut(); const b = out ? out.textContent.normalize('NFC') : '';
       conjState.root = keep.root; conjState.form = keep.form; conjState.mulhaq = keep.mulhaq; try { renderConjOut(); } catch (e) {}
-      return { a, b: b.slice(0, 4000), lab: ['أفتى', 'يفتي', 'فتوى', 'اختلى', 'أعطى', 'رمى', 'استفتى'].map(lab) }; });
+      return { a, b: b.slice(0, 4000), lab: ['أفتى', 'يفتي', 'فتوى', 'اختلى', 'أعطى', 'رمى', 'استفتى', 'الْمُفْتِي', 'الفتوى', 'فَتًى'].map(lab) }; });
     const bad = [], N = s => s.normalize('NFC');
     if (!r.a.includes(N('جَامِدٌ')) || !r.a.includes(N('لَسْتُ')) || !r.a.includes(N('لَسْنَ')) || !r.a.includes(N('لَيْسُوا')) || /يَلِيسُ|لِسْ|الْأَمْرُ/.test(r.a)) bad.push('laysa ' + r.a.slice(0, 200));
     if (!r.b.includes(N('يَكْتُبُ')) || r.b.includes(N('جَامِدٌ'))) bad.push('control conj ' + r.b.slice(0, 120));
-    const want = ['ف ت ي|IV|ف ت و', 'ف ت ي|IV|ف ت و', 'ف ت ي||ف ت و', 'خ ل و|VIII|خ ل ي', 'ع ط و|IV|', 'ر م ي|I|', 'ف ت ي|X|'];
+    /* (v371-G) CORRECTED by the owner's ruling of 2026-12-10 «Root of أفتى is ف ت و» (Lam371.RULED; a main source decides — not a loosening): the fatwā
+       family answers ف ت و (it was pinned ف ت ي by the E4 general rule, which still reads اِخْتَلَى → خ ل و); اِسْتَفْتَى keeps the package's ف ت ي in rootWas371;
+       the noun فَتًى «a youth» is another word and keeps ف ت ي */
+    const want = ['ف ت و|IV|', 'ف ت و|IV|', 'ف ت و||', 'خ ل و|VIII|خ ل ي', 'ع ط و|IV|', 'ر م ي|I|', 'ف ت و|X|ف ت ي', 'ف ت و||', 'ف ت و||', 'ف ت ي||'];
     if (JSON.stringify(r.lab) !== JSON.stringify(want)) bad.push('lab ' + JSON.stringify(r.lab));
     if (bad.length) throw new Error(bad.join(' · '));
   });
   // <<< v371-E4
+  // >>> v371-G — the merged shelf's eight engine misses, fixed at their rule (CLAUDE.md «v371-G»)
+  await check('v371-G — SignEngine: the five verbs\' yāʾ after a doubled letter (أَنْ تَرُدِّيهِ — NFC writes the kasra before the shadda; Shudhūr l. 48, 51, 54), a name in jarr wearing its fatḥa (بِطَرَسُوسَ، بِمَنْبِجَ — the fatḥa is the diptote\'s sign, Shudhūr l. 30; لِعُقْبَةَ — the lexicon\'s name behind a fused jarr letter, ʿalamiyya + the tāʾ), فَم without its mīm annexed (مِنْ فِيهِ, Shudhūr l. 34) — the shelf\'s own tokens read right, and the controls do not move: the weak-final verb that shows its fatḥa (أَنْ يُصَلِّيَ، يُسَمِّيَهُ), يَرْمِي in rafʿ, a declinable name in jarr (بِمُحَمَّدٍ، زَيْدٍ), the annexed name (بِأَحْمَدِكُمْ), the preposition فِيهِ, فِيَّ (the speaker\'s yāʾ), فَمِهِ', async () => {
+    const r = await page.evaluate(() => { const C = (w, o) => { const c = SignEngine.classify(w, o); return c ? c.cls : null; };
+      const tok = (id, n, sid, i) => { const st = STORIES.find(x => x.id === id), ch = st && st.chapters.find(c => String(c.n) === String(n)), sen = ch && ch.sentences.find(x => x.id === sid); if (!sen) return 'missing';
+        const toks = sen.tokens, t = toks[i - 1], nx = toks[i], ge = (st.glossary || {})[t.lex] || {}, a = SignEngine.authored(String((t.irab || {}).ar || '').normalize('NFC'));
+        const c = SignEngine.classify(t.s.full, { pos: t.pos, manqusHint: a && a.why, lex: t.lex, lemma: ge.lemma, plural: ge.plural, cell: t.cell, kase: a && a.kase, tags: t.grammar, next: nx ? { w: nx.s.full, pos: nx.pos } : null });
+        const e = c && a ? SignEngine.expect(c.cls, a.kase, t.s.full, c) : null; return (c && c.cls) + ':' + (e && e.sign) + '/' + (a && a.sign); };
+      return { shelf: [tok('tabaqat-jawhar-fatima', 1, 's5', 4), tok('siyar-al-mubariz-bi-tarasus', 1, 's3', 8), tok('siyar-ibn-al-mubarak-wa-al-sufiyya', 1, 's1', 23), tok('tabaqat-ghulam-muallam', 1, 's2', 6), tok('tabaqat-ghulam-muallam', 1, 's12', 3)],
+        fix: [C('تَرُدِّيهِ', { pos: 'verb', lemma: 'رَدَّ', kase: 'nasb' }), C('تَرُدِّي', { pos: 'verb', lemma: 'رَدَّ', kase: 'jazm' }), C('بِطَرَسُوسَ', { pos: 'prep', lemma: 'بِ', kase: 'jarr', tags: ['huruf-jarr'] }),
+          C('لِعُقْبَةَ', { pos: 'prep', lemma: 'لِ', kase: 'jarr', tags: ['huruf-jarr'] }), C('حِمْصَ', { pos: 'propn', kase: 'jarr' }), C('فِيهِ', { pos: 'noun', lex: 'fam', lemma: 'فَم', kase: 'jarr' })],
+        ctl: [C('يُصَلِّيَ', { pos: 'verb', lemma: 'صَلَّى', kase: 'nasb' }), C('يُسَمِّيَهُ', { pos: 'verb', lemma: 'سَمَّى', kase: 'nasb' }), C('يَرْمِي', { pos: 'verb', lemma: 'رَمَى', kase: 'raf' }),
+          C('بِمُحَمَّدٍ', { pos: 'prep', kase: 'jarr', tags: ['huruf-jarr'] }), C('زَيْدٍ', { pos: 'propn', kase: 'jarr' }), C('بِأَحْمَدِكُمْ', { pos: 'prep', kase: 'jarr', tags: ['huruf-jarr'] }), C('زَيْدَ', { pos: 'propn', kase: 'nasb', next: { w: 'بْنَ', pos: 'noun' } }),
+          C('فِيهِ', { pos: 'prep', lex: 'fi', lemma: 'فِي', kase: 'jarr', tags: ['huruf-jarr'] }), C('فِيَّ', { pos: 'noun', lex: 'fam', lemma: 'فَم', kase: 'jarr' }), C('فَمِهِ', { pos: 'noun', lex: 'fam', lemma: 'فَم', kase: 'jarr' })] }; });
+    const J = JSON.stringify, bad = [];
+    const wantShelf = ['khamsaVerbs:hadhfNun/hadhfNun', 'mamnu:fatha/fatha', 'mamnu:fatha/fatha', 'mamnu:fatha/fatha', 'khamsa:ya/ya'];
+    const wantFix = ['khamsaVerbs', 'khamsaVerbs', 'mamnu', 'mamnu', 'mamnu', 'khamsa'], wantCtl = ['mudariMutall', 'mudariMutall', 'mudariMutall', 'sahih', 'sahih', 'sahih', 'sahih', 'mabni', 'sahih', 'sahih'];
+    if (J(r.shelf) !== J(wantShelf)) bad.push('the shelf\'s tokens: ' + J(r.shelf));
+    if (J(r.fix) !== J(wantFix)) bad.push('the rules: ' + J(r.fix));
+    if (J(r.ctl) !== J(wantCtl)) bad.push('the controls moved: ' + J(r.ctl));
+    if (bad.length) throw new Error(bad.join(' · '));
+  });
+  await check('v371-G — إِنَّ / أَنَّ: an authored «وَالْجُمْلَةُ مَقُولُ الْقَوْلِ» says the word\'s OWN clause is quoted — the word is no verb of saying, so an أَنَّ further in takes its own seat (Ibn ʿAqīl l. 3398 «وهمز إن افتح لسد مصدر مسدها», l. 3431 the maḥkiyya): after «لَوْ», as kāna\'s khabar after its ism (a new seat, kanaKhabar), as the doer of «بَلَغَنِي» — fatḥa; the controls keep their kasra: «قَالَ إِنَّ …», a line naming the maqūl AFTER the word («وَالْجُمْلَةُ بَعْدَهُ … مَقُولُ الْقَوْلِ»), «كَانَ الرَّجُلُ إِنَّهُ قَائِمٌ» (a concrete ism: Shudhūr l. 179)', async () => {
+    const r = await page.evaluate(() => { const T = ws => ({ tokens: ws.map(([w, pos, ar, p]) => ({ s: { full: w }, pos, lex: '', irab: { ar: ar || '' }, punctAfter: p || '' })) });
+      const I = sen => InnaEngine.table(sen).inna.map(v => v.seat + ':' + v.hamza).join(' ');
+      const S = (id, n, sid) => { const st = STORIES.find(x => x.id === id), ch = st && st.chapters.find(c => String(c.n) === String(n)), sen = ch && ch.sentences.find(x => x.id === sid); return sen ? I(sen) : 'missing'; };
+      const OWN = 'وَالْجُمْلَةُ مَقُولُ الْقَوْلِ.', AFTER = 'فِعْلٌ مَاضٍ، وَالْجُمْلَةُ بَعْدَهُ فِي مَحَلِّ نَصْبٍ مَقُولُ الْقَوْلِ.';
+      return { shelf: [S('tabaqat-said-wa-al-sakran', 1, 's4'), S('tabaqat-ibrahim-al-taymi-fi-al-sijn', 1, 's2'), S('siyar-ibn-al-mubarak-inda-hammad-ibn-zayd', 1, 's1')],
+        fix: [I(T([['فَقُلْتُ', 'verb', '', ':'], ['لَوْ', 'part', 'حَرْفُ شَرْطٍ — ' + OWN], ['أَنَّ', 'part'], ['رَجُلًا', 'noun'], ['وَجَدَ', 'verb']])),
+          I(T([['كَانَ', 'verb', 'فِعْلٌ مَاضٍ نَاقِصٌ — ' + OWN], ['سَبَبُ', 'noun'], ['حَبْسِهِ', 'noun'], ['أَنَّ', 'part'], ['الرَّجُلَ', 'noun'], ['خَرَجَ', 'verb']])),
+          I(T([['قَالَ', 'verb', '', ':'], ['بَلَغَنِي', 'verb', 'فِعْلٌ مَاضٍ، وَالْفَاعِلُ الْمَصْدَرُ الْمُؤَوَّلُ — ' + OWN], ['أَنَّ', 'part'], ['زَيْدًا', 'propn'], ['قَدِمَ', 'verb']]))],
+        ctl: [InnaEngine.table('قَالَ إِنَّ زَيْدًا قَائِمٌ').inna.map(v => v.seat + ':' + v.hamza).join(' '), I(T([['نَادَاهُ', 'verb', AFTER], ['إِنَّ', 'part'], ['زَيْدًا', 'propn'], ['قَائِمٌ', 'noun']])),
+          I(T([['كَانَ', 'verb'], ['الرَّجُلُ', 'noun'], ['إِنَّهُ', 'part'], ['قَائِمٌ', 'noun']]))],
+        lines: [InnaEngine.saysByLine371(AFTER), InnaEngine.saysByLine371('… «أَنَّ» وَمَا بَعْدَهَا فِي مَحَلِّ نَصْبٍ مَقُولُ الْقَوْلِ'), InnaEngine.saysByLine371('فِعْلٌ — ' + OWN), InnaEngine.saysByLine371('وَالْفَاعِلُ بَعْدَهُ — وَالْجُمْلَةُ فِي مَحَلِّ نَصْبٍ مَقُولُ الْقَوْلِ.')] }; });
+    const J = JSON.stringify, bad = [];
+    if (J(r.shelf) !== J(['law:fath', 'kanaKhabar:fath', 'fail:fath'])) bad.push('the shelf\'s three: ' + J(r.shelf));
+    if (J(r.fix) !== J(['law:fath', 'kanaKhabar:fath', 'fail:fath'])) bad.push('the rules: ' + J(r.fix));
+    if (J(r.ctl) !== J(['qawl:kasr', 'qawl:kasr', 'khabarAyn:kasr'])) bad.push('the controls moved: ' + J(r.ctl));
+    if (J(r.lines) !== J([true, true, false, false])) bad.push('the line reader: ' + J(r.lines));
+    if (bad.length) throw new Error(bad.join(' · '));
+  });
+  // <<< v371-G
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
   });
