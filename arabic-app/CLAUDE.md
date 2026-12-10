@@ -18399,6 +18399,16 @@ holds no copyright.» That statement is recorded, dated and in his words, in all
     participle) — all in `research/story-audit-triage-delta-sira.json`; undecided still 2.
   - **Not run here (the brief's subset)**: the older checks that pin Sīra-moved counts (v345 Sign / taʿalluq / إِنَّ / order, v345-D,
     v353-I, v342 triage) — the new E records are judged, but a pinned count may move and is the merge's re-measure, as in round 2.
+  - **Gate (2026-12-10, load 5–6.5 from the shared runs)**: validators 0 errors; the driver's dry run = the committed package; the
+    refit chain EXIT 0; `local_gate.sh --quick` OK; inventory `--check` «nothing is lost» (one accepted line: the Sīra's text hash,
+    chapters appended). Smoke subset: v359 PASS (20 / 128 / 2,103), v356 PASS, v362 windowed render PASS; **v362 «within budget at 4×»
+    FAILED twice on one metric**: A/B against the release (base 0d33210, 3 pairs) open 36/79 ×0.46 and 73/146 ×0.50 (the story opens
+    faster), synthetic 150-chapter open ×0.90 / ×0.72, deep link ×1.21 / ×1.04 — but **jump** (the deep link to the Sīra's LAST
+    sentence) 189/149 ×1.29 (ceiling 115 = 65 × load 1.76) and 162/131 ×1.50 (ceiling 151 = 65 × 2.33). The jump draws the last
+    chapter: now ch. 120 (9 sentences, 133 tokens) where the base draws ch. 112 (6 sentences, 99 tokens) — 1.34× the tokens, the
+    ratio measured. On a quiet machine (L = 1) it should land near 1.3 × the base's ≈ 43 ms, under the 65 ms budget; under load the
+    jump metric slows more than the median L. NOT re-pinned and the chapter NOT re-cut to suit the metric: left for the orchestrator
+    (re-run quiet; or make the jump budget scale with the last chapter's size — every later instalment moves it).
 
 ## v362-S — speed VIII: the closing optimisation pass, alone on the machine
 
