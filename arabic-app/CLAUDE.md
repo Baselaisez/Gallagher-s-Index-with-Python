@@ -79,6 +79,37 @@ budgets unchanged.
   150-chapter open), the proof run ×1.43 and ×1.00 — inconclusive at three pairs; A/A ×0.80–1.10. The owner decides, or the next
   release stamp (sw.js) moves the base.
 
+**The slowdowns the A/B found, chased (v371-T, round 2, 2026-12-10).** Paired A/B of whole builds (scratch `ab.js`: two revisions' hosted
+copies, fresh profiles, the converted checks' own measures) and DevTools traces of the long tasks (`tr.js`: RunTask durations with the CPU
+samples inside each) — not a bisect: each cause showed in the trace.
+- **v367, the first reading's worst task ×2.48 — a measuring fault, not a slowdown.** The long-task entries reach a PerformanceObserver
+  AFTER their task; the check read `__lt367` the moment the reading was done, so the LAST task never counted. In the release that last
+  task was the whole render (`renderJumlaOut`, 860–976 ms at 4×, one task); its «233 ms» was its second-largest task. Read once the
+  observer has delivered (250 ms later, up to the done time): today 388–409 against the release's 790–860 ms — ×0.45–0.47; the typed
+  sentence's worst task ×0.31–0.43. Today's longest first-reading tasks are DabtEngine.decide's first call (the compile of its
+  1.2-MB body: 329–499 ms at 4×, the release 262–365 — the same function) and the warm-up's first sentence vowelled (≈ 416 ms).
+- **v358, the unit ×1.14–1.28.** Not the code (its JS 17 / 15 ms): the unit's sheet grew from 447 to 565 nodes — the 32 «Dinle» buttons
+  with their icons (v368-V) and the course guide (v365-A) — and the 2-frame measure lays out and paints an 8,000-px sheet. The verse groups
+  and the sections under them now take `content-visibility: auto` (laid out near the screen only; the same nodes and text): unit ×0.84
+  against the unfixed page, ×0.87 against the release. The course page (×1.03–1.24) is the v366-D course map (one SVG, 72 nodes) and the
+  guide on screen — feature cost, within R and its budget; not changed.
+- **v362, settled: real, ×1.2–1.4 (deep link ×1.28–2.31 by the order the pages opened; A/A ×0.78–1.11).** The trace of al-Nadwī's Sīra
+  opening: no new step — every token's stored line read twice over at render (TaqdirEngine.fromLine → HadhfEngine.authored, ~30 regular
+  expressions a line, more each round), 28 % of the open. Both read the line's text only, so they are now kept by the text (a bounded Map,
+  a fresh copy handed out); proved equal for all 97,170 lines of the shelf, first and remembered call («v371-T — the remembered line
+  readers»). Against the unfixed page: open ×0.71, deep link ×0.86, the 150-chapter open ×0.65; against the release ×0.88 / ×0.93 / ×0.59.
+- **The typed sentence ×1.05–1.58 (most runs 1.4–1.6) — new work; the check's relative bound (1.5) fails on it about one run in two: for the owner.** Typed368 vowels a bare typed sentence
+  before reading it (DabtEngine.vowel(s, "full"), with Tashkil369's trained prior inside: ≈ 210 ms at 4×, one task), and each word's card
+  now carries Yaqin369's certainty and Nahw369's office (inside the stepped render, a word a task). The skeleton is already painted before
+  the vowelling (≈ 400 ms with the 140-ms debounce); the reading reads the vowelled words, so painting a reading of the bare letters first
+  would show a reading the engine is about to revise — confidently wrong first, which the owner's rule forbids. Its worst task is half
+  the release's. What COULD move is the certainty tier (Yaqin369's card) — paint each word's card, then mark it — a visible change of
+  the reading's sequence, so the owner's to choose; or the release stamp moves (sw.js) and the new work becomes the base.
+- **Identical output:** `tools/jumla_equal.js` over 200 sentences (bare and vowelled, stepped and one-shot): 0 differ, the same hash
+  (242b0e63…) on both pages; `tools/eval_typed.js` (the held-out typed sentences, bare and as held): every count equal — only its timing
+  fields differ; `tools/eval_roles.js --split dev`: all 1,640 rows equal outside their per-row ms; «v371-T — the remembered line readers»:
+  the 97,170 lines of the shelf, first and remembered call. No rule dropped, no budget raised; the locked sets were not read.
+
 **Rate pins (`rate371`) — the helper for any agent that converts or lowers a pin.** In `tools/smoke_test.js`, next to `check`:
 `rate371(label, num, den, [pinNum, pinDen])` is null while num / den ≤ pinNum / pinDen (integer arithmetic: num·pinDen ≤ pinNum·den),
 else the failure text naming both rates (also in `rate371.last`). Use it as `if (rate371('what', errs, judged, [N, D]) || floor < F)

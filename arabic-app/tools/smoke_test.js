@@ -25493,7 +25493,9 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
         let t0 = performance.now(); document.querySelector('.labrail [data-lab="jumla"]').click(); o.busy = !!document.querySelector('#jumlaOut .warm341');
         const done = () => { const x = document.getElementById('jumlaOut'); return x && x.querySelector('.vrow') && !x.querySelector('.warm341'); };
         while (!done() && performance.now() - t0 < 120000) await W(20);
-        o.first = Math.round(performance.now() - t0); o.firstWorst = worst(t0, performance.now());
+        /* (v371-T) the long-task entries reach the observer AFTER their task: the last task of the reading (the release's whole render, ~1 s at 4×)
+           was never in __lt367 when it was read at once, so «worst» missed it on both pages — read it once the observer has delivered */
+        const tDone = performance.now(); o.first = Math.round(tDone - t0); await W(250); o.firstWorst = worst(t0, tDone);
         o.scoreAfter = (document.getElementById('jumlaScore') || {}).textContent === '…'; o.scoreQueued = typeof Jumla367 !== 'undefined' && Jumla367.after === null;
         await W(1500);
         // 2 · a typed 12-word sentence: the skeleton, then the whole reading
@@ -25501,7 +25503,8 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
         let skel = 0, sawSkel = false; const mo = new MutationObserver(() => { if (!skel && out.querySelector('.w367')) { skel = performance.now(); sawSkel = true; } }); mo.observe(out, { childList: true, subtree: true });
         inp.value = S; t0 = performance.now(); inp.dispatchEvent(new Event('input'));
         while (!(out.querySelectorAll('.vrow').length === 12 && !out.querySelector('.warm341') && out.textContent.replace(/[\u064B-\u0652]/g, '').includes('التاريخ')) && performance.now() - t0 < 60000) await W(5);   /* (v368-N) the lab vowels a sentence typed bare before it reads it (Typed368), so the page shows «التَّارِيخِ»: the wait reads the letters */
-        const t1 = performance.now(); mo.disconnect(); o.skel = skel ? Math.round(skel - t0) : null; o.sawSkel = sawSkel; o.typedDone = t1 - t0 < 60000; o.typed = o.typedDone ? Math.round(t1 - t0) : null; o.typedWorst = o.typedDone ? worst(t0, t1) : null;
+        const t1 = performance.now(); mo.disconnect(); await W(250);   /* (v371-T) the last task's long-task entry, delivered after it */
+        o.skel = skel ? Math.round(skel - t0) : null; o.sawSkel = sawSkel; o.typedDone = t1 - t0 < 60000; o.typed = o.typedDone ? Math.round(t1 - t0) : null; o.typedWorst = o.typedDone ? worst(t0, t1) : null;
         const stepped = out.innerHTML; window.__QISSA_RENDER_SYNC = true; renderJumlaOut(); o.same = out.innerHTML === stepped; window.__QISSA_RENDER_SYNC = false;
         // 3 · the Harfler page
         conjState.lab = 'home'; renderLabBody(); await W(600); if (typeof Jana365 !== 'undefined') { t0 = performance.now(); Jana365.open(); const tj = await paint(); o.jana = Math.round(tj - t0); } else o.jana = null;
@@ -25538,6 +25541,16 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     const PIN = { root: 0, wazn: 0, jsOnly: 0, pyOnly: 0 };
     const over = Object.keys(PIN).filter(k => n(k) > PIN[k]);
     if (js.words.length < 30000 || cls.same < 10000 || over.length) throw new Error(sum + ' — over the pin: ' + JSON.stringify(over.map(k => [k, n(k), PIN[k], cls[k].slice(0, 4)])));
+  });
+  await check('v371-T — the remembered line readers: TaqdirEngine.fromLine and HadhfEngine.authored kept by the line\'s text give, for every token of the shelf, the answer the plain readers give — on the first call and on the remembered one — and a caller that adds to its copy changes nothing kept', async () => {
+    const r = await page.evaluate(() => { const H = HadhfEngine, T = TaqdirEngine, J = JSON.stringify, o = { n: 0, ghosts: 0, seats: 0, bad: [] };
+      for (const st of STORIES) for (const ch of st.chapters) for (const sen of ch.sentences) for (const t of sen.tokens) { const ar = t.irab && t.irab.ar; if (typeof ar !== 'string') continue; o.n++;
+        const a0 = J(H.authored0371.call(H, ar)), f0 = J(T.fromLine0371.call(T, t)), a1 = J(H.authored(ar)), a2 = H.authored(ar), f1 = J(T.fromLine(t)), f2 = T.fromLine(t);
+        if (a2) { o.seats++; a2.seats.push('x371'); } if (f2) { o.ghosts++; f2.text = 'x371'; }
+        if (a0 !== a1 || a0 !== J(H.authored(ar)) || f0 !== f1 || f0 !== J(T.fromLine(t))) { if (o.bad.length < 5) o.bad.push([st.id, ch.n, sen.id, ar.slice(0, 60)]); } }
+      return o; });
+    console.log('      ' + r.n + ' lines, ' + r.seats + ' with an unsaid seat, ' + r.ghosts + ' with a ghost');
+    if (r.bad.length || r.n < 90000 || r.ghosts < 1000) throw new Error(JSON.stringify(r));
   });
   // <<< v371-T
   // >>> v371-S (Lāmiyyat al-Afʿāl)
