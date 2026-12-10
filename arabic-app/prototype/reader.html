@@ -20143,7 +20143,7 @@ function renderLabBody0(){
     inp.addEventListener("input", debounced(() => { conjState.model = inp.value; conjState.modelSen = null; renderModelOut(); renderModelSentChips(); }));
     bindModelSentChips();
     { const o = document.getElementById("modelOut"); if (o && !IrabModel._model) o.innerHTML = `<p class="ref-intro">…</p>`; }
-    setTimeout(renderModelOut, 30);   /* (wave 32p) the first analysis trains the perceptron (~3 s): after the panel paints */
+    if (window.__QISSA_RENDER_SYNC === true) setTimeout(renderModelOut, 30); else Warm341.then("modelOut", renderModelOut, 5);   /* (wave 32p) the first analysis trains the perceptron (~3 s): after the panel paints; (v371-T) the analyzer's first-use work (the indexes, the taggers, DabtEngine's first reading) in slices first, as the Jumla lab: the tab's first open was a 615-ms and a 448-ms task at 4× */
     Relax.laterUntil334("irab-cv", b => { if (!Warm341.step(b, 0)) return false; if (!IrabModel._cv) { const p = IrabModel._cvP341 || (IrabModel._cvP341 = IrabModel.cvPlan()); if (!IrabModel.cvStep341(p, b)) return false; IrabModel.cvFinish(p); IrabModel._cvP341 = null; } return true; },   /* (v343-S) the Jumla lab's sliced plan: the same folds, the same counts */
       () => { const cv = IrabModel._cv; return { top1: cv.top1, top2: cv.top2, n: cv.n, folds: cv.folds, size: IrabModel.trainingSize() }; },   /* (wave 113) one fold per task; (v343-S) a fold in ~24-ms slices */
       v => { const el = document.getElementById("modelScore"); if (!el) return; el.textContent = v ? ui().modelScore.replace("{n}", v.size).replace("{a}", Math.round(v.top1 * 100)).replace("{b}", Math.round(v.top2 * 100)) : "…"; }, { persist: true, budget: 24 });   /* (wave 32p) */
@@ -20297,7 +20297,7 @@ function renderLabBody0(){
       <div id="ismOut"></div>`;
     const inp = document.getElementById("ismIn");
     inp.addEventListener("input", debounced(() => { conjState.ism = inp.value; renderIsmOut(); }));
-    if (window.__QISSA_RENDER_SYNC === true) renderIsmOut(); else setTimeout(renderIsmOut, 0);   /* (wave 130) the sheet paints first; the analysis fills in a frame later */
+    if (window.__QISSA_RENDER_SYNC === true) renderIsmOut(); else Warm341.then("ismOut", renderIsmOut, 0, ["parse", "bare", "lexf", "nouns"]);   /* (wave 130) the sheet paints first; (v371-T) the bare and noun indexes its first answer reads are built in slices before it (the root lab's way, v343-S): the tab's first open was one 650-ms task at 4× */
     return;
   }
   if (conjState.lab === "irabshop") {
@@ -22345,8 +22345,16 @@ const Izhar351 = {
     const w = body.querySelector("#iz351Writer"); if (w) w.addEventListener("click", () => this.writerRound());
   },
   // ── one unit
+  /* (v371-T) a unit's examples stand in other stories, and a story's body is parsed on its first read (wave 148): a unit's first open parsed
+     them all in the one task that drew it. They are parsed first, a story a task (the page shows «…»), then the unit is drawn as before. */
+  gate371(x, id){ if (window.__QISSA_RENDER_SYNC === true) return false; const keys = [].concat(x.pkg ? [this.SID + ":"] : [], x.book && x.book.k ? [x.book.k] : [], x.examples || [], (x.pool || []).slice(0, 6));
+    const need = [...new Set(keys.map(k => String(k).split(":")[0]))].map(p => STORIES.find(s => s.id === p)).filter(st => st && !storyParsed148(st, "chapters"));
+    if (!need.length) return false;
+    const step = () => { const st = need.shift(); try { if (st) void st.chapters; } catch (e) {} if (need.length) next367(step); else if (conjState.lab === "izhar" && this.unitId === id) renderLabBody(); };
+    next367(step); return true; },
   unit(body, id){
     const d = this.data(), u = ui(), l = this.L(), x = d && d.byId.get(id); if (!x) { this.unitId = null; return this.home(body); }
+    if (this.gate371(x, id)) { body.innerHTML = `<p class="ref-intro warm341" aria-busy="true">…</p>`; return; }
     const p = this.load(); p.cur = id; this.save(p);
     const pk = x.pkg, mt = pk ? (() => { const r = this.tok(this.SID + ":" + pk.ch + ":" + pk.sid + ":" + ((pk.hi == null ? 0 : pk.hi) + 1)); return r ? this.senHtml(r.sen, pk.hi == null ? -1 : pk.hi) : this.E(pk.ar); })() : "";
     const trs = (x.tr || []).map(t => l === "tr"
@@ -22394,7 +22402,7 @@ const Izhar351 = {
       : `<p class="iz-mean">${this.E(c.en || "")} <span class="iz-pend">${u.iz351Pending}</span></p><p class="iz-tl" lang="tr">${this.E(c.m)}</p>`;
     return `<section class="iz-card" data-tc="1"><h4>${u.iz353Card}</h4>${body}${ex}${src}</section>`; },
   items(x){ const seen = new Set(), out = []; if (!(x.examples || []).length && x.book && x.book.ok) { const r = this.tok(x.book.k); if (r && r.tok.irab) out.push(r); }
-    for (const k of [].concat(x.examples || [], x.pool || [])) { if (seen.has(k)) continue; seen.add(k); const r = this.tok(k); if (r && r.tok.irab) out.push(r); } return out.slice(0, 6); },
+    for (const k of [].concat(x.examples || [], x.pool || [])) { if (out.length >= 6) break; if (seen.has(k)) continue; seen.add(k); const r = this.tok(k); if (r && r.tok.irab) out.push(r); } return out.slice(0, 6); },   /* (v371-T) the first six are the six shown: the rest of the pool was read (and each of its stories' bodies parsed — one 1.3–1.6-s task at 4× on a unit's first open) for nothing */
   others(x){ const d = this.data(), n = +x.id.slice(3), same = d.items.filter(y => y.bab === x.bab && y.id !== x.id && y.item !== x.item);
     const rg = (this.RANGES[x.bab] || []).find(([a, b]) => n >= a && n <= b) || [0, 0], near = same.filter(y => { const m = +y.id.slice(3); return m >= rg[0] && m <= rg[1]; });
     const pick = shuffle(near.slice()).slice(0, 3); if (pick.length < 3) pick.push(...shuffle(same.filter(y => !pick.includes(y))).slice(0, 3 - pick.length)); return pick; },
