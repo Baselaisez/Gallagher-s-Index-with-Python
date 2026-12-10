@@ -73,6 +73,8 @@ def compare(lines, hoca=None):
         if "rows" not in d:
             continue
         out["sentences"] += 1
+        if d.get("rw"):   # (v371-Q) an engine rewrote a row while the page read its claims: the claims were read again on the settled rows
+            out["rewritten"] = out.get("rewritten", 0) + 1
         rows = [Row(r) for r in d["rows"]]
         mine = []
         for i, pc in enumerate(d["claims"]):
