@@ -25586,6 +25586,16 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     console.log('      ' + r.n + ' lines, ' + r.seats + ' with an unsaid seat, ' + r.ghosts + ' with a ghost');
     if (r.bad.length || r.n < 90000 || r.ghosts < 1000) throw new Error(JSON.stringify(r));
   });
+  await check('v371-T — one sentence\'s decision, kept once settled: for 400 sentences of the shelf read as a user types them (bare and vowelled), four calls of DabtEngine.decide on one set of rows give, call by call, what four calls of the plain decide give on a twin set (decide writes notes into its rows, so a second call may answer otherwise — the kept answer must follow that), and a caller that changes its copy changes nothing kept', async () => {
+    const r = await page.evaluate(() => { const D = DabtEngine, J = JSON.stringify, o = { n: 0, hits0: D.decide.kept371(), bad: [], moved: 0 }, strip = t => t.replace(/[ً-ْ]/g, '');
+      const sens = []; let k = 0; for (const st of STORIES) for (const ch of st.chapters) for (const sen of ch.sentences) { if (k++ % 23) continue; const t = sen.tokens.map(x => x.s.full).join(' '); if (t.split(' ').length >= 3 && t.split(' ').length <= 16) sens.push(t); }
+      for (const t of sens.slice(0, 200)) for (const text of [t, strip(t)]) { let A, B; try { A = SentenceAnalyzer.analyze(text); B = SentenceAnalyzer.analyze(text); } catch (e) { continue; } if (!A || !A.length || A === B) continue; o.n++;
+        const pa = [], pb = []; for (let c = 0; c < 4; c++) { pa.push(J(D.decide0371.call(D, A))); const x = D.decide(B); pb.push(J(x)); if (x && Array.isArray(x.out) && x.out[0]) x.out[0].k = 'x371'; }
+        if (pa[0] !== pa[1]) o.moved++; if (J(pa) !== J(pb)) { if (o.bad.length < 5) o.bad.push(text.slice(0, 60)); } }
+      o.hits = D.decide.kept371() - o.hits0; return o; });
+    console.log('      ' + r.n + ' sentences, ' + r.hits + ' calls answered from a kept decision; on ' + r.moved + ' the second call answers otherwise than the first (decide\'s notes in its rows)');
+    if (r.bad.length || r.n < 300 || r.hits < r.n) throw new Error(JSON.stringify(r));
+  });
   // <<< v371-T
   // >>> v371-S (Lāmiyyat al-Afʿāl)
   await check('v371-S — the ledger of the Lāmiyya: the source (199 Shamela pages, printed 23–221, its header), every anchor and ruling verbatim at its line, the statuses from the probes (every probe re-run here, its verdict unchanged), the counts pinned (applied ≥ 63, ⚠ ≤ 2, open ≤ 29), the edition and the review mark', async () => {
