@@ -21474,6 +21474,9 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       return { shelf, pk, labels: [ui().srcTabaqat, ui().srcTabaqatSub].every(Boolean), ar: (LIB_SOURCES.find(x => x.id === 'tabaqat') || {}).ar,
                last: LIB_SOURCES[LIB_SOURCES.length - 1].id };
     });
+    // (v371-A) the imported spans made into packages (research/story-imports-2026-12-10.json) stand on this shelf too, pinned by «v371-A — …»; this check keeps its eight
+    const IMP371 = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'research/story-imports-2026-12-10.json'), 'utf8')).stories.map(s => s.slug));
+    r.shelf = r.shelf.filter(id => !IMP371.has(id)); for (const id of Object.keys(r.pk)) if (IMP371.has(id)) delete r.pk[id];
     if (J(r.shelf) !== J(Object.keys(IDS).sort())) throw new Error('the shelf holds exactly the eight accounts: ' + J(r.shelf));
     if (!r.labels || r.ar !== 'مِنَ الطَّبَقَاتِ الْكُبْرَى' || r.last !== 'practice') throw new Error('the shelf is labelled «مِنَ الطَّبَقَاتِ الْكُبْرَى» with its en/tr name and subtitle, before «practice»');
     const bad = [], levels = new Set();
@@ -21493,6 +21496,73 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (bad.length) throw new Error(bad.slice(0, 8).join(' | '));
     console.log('      8 accounts, ' + Object.values(IDS).reduce((a, x) => a + x[1], 0) + ' sentences, ' + Object.values(IDS).reduce((a, x) => a + x[2], 0) + ' tokens, Levels 2–6, all the book\'s letters');
   });
+
+  // >>> v371-A — the imported stories, first batch (research/story-imports-2026-12-10.json → packages; CLAUDE.md «v371-A»)
+  await check('v371-A — the imported stories, first batch: ten of the 29 spans v371-I imported verbatim (Ibn Saʿd\'s Ṭabaqāt on «مِنَ الطَّبَقَاتِ الْكُبْرَى», al-Dhahabī\'s Siyar on «الْأَخْبَار وَالتَّرَاجِم») are packages — each package\'s letters EQUAL its imported span\'s (no word moved, added or dropped), every vowel a Siyar print writes kept (only the shelf\'s declared spellings touch one) and the vowels we add named in the about note, the Siyar witness compared, the isnād kept, no correction, a list for the hoca, every key an older package holds reused with its lemma, every audit record on them judged, all awaiting review', async () => {
+    const fs = require('fs'), path = require('path'), J = JSON.stringify, ROOT = path.join(__dirname, '..');
+    // [chapters, sentences, tokens, level, shelf] — the level from the v358-T index (scratch v371/a/level371.py, recorded in CLAUDE.md «v371-A»)
+    const IDS = {
+      'tabaqat-umar-wa-jariya-hazila': [1, 11, 61, 2, 'tabaqat'], 'tabaqat-shurayh-wa-faras-umar': [1, 13, 69, 3, 'tabaqat'], 'tabaqat-abu-ghadira-al-dabbi': [1, 11, 73, 3, 'tabaqat'],
+      'tabaqat-ata-yunsitu': [1, 8, 77, 4, 'tabaqat'], 'tabaqat-shurayh-yaqdi-ala-ibnih': [1, 10, 87, 4, 'tabaqat'], 'tabaqat-jawhar-fatima': [1, 13, 100, 3, 'tabaqat'],
+      'siyar-ibn-al-mubarak-fi-al-kuttab': [1, 10, 62, 3, 'akhbar'], 'siyar-hammad-wa-al-wadai': [1, 7, 62, 4, 'akhbar'], 'siyar-sabat-alaf-dirham': [1, 8, 77, 4, 'akhbar'],
+      'siyar-ibn-al-mubarak-inda-malik': [1, 8, 83, 4, 'akhbar'] };
+    const IMP = JSON.parse(fs.readFileSync(path.join(ROOT, 'research/story-imports-2026-12-10.json'), 'utf8')).stories, IMPS = new Set(IMP.map(s => s.slug));
+    const r = await page.evaluate(ids => {
+      const out = {}; for (const id of ids) { const st = STORIES.find(s => s.id === id); if (!st) { out[id] = null; continue; } const S = st.chapters.flatMap(c => c.sentences);
+        out[id] = { shelf: sourceOf(st), n: [st.chapters.length, S.length, S.reduce((a, s) => a + s.tokens.length, 0)], level: st.level, words: S.flatMap(s => s.tokens.map(t => (t.s || t.surface).full)),
+          dots: S.reduce((a, s) => a + s.tokens.filter(t => /•/.test(t.punctAfter || '')).length, 0) }; }
+      return { out, shelved: STORIES.map(s => s.id) };
+    }, Object.keys(IDS));
+    const bad = [];
+    // a shelved import must be pinned here (a later batch adds its own ids to this table)
+    for (const id of r.shelved) if (IMPS.has(id) && !(id in IDS)) bad.push(id + ' is shelved but not pinned by this check');
+    const DIA = /[ً-ْٰ]/, fold = w => w.normalize('NFC').replace(/[ً-ْٰـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/[^ء-ي]/g, '');
+    const words = txt => txt.normalize('NFC').replace(/\([٠-٩0-9]+\)/g, ' ').split(/\s+/).map(w => w.replace(/^[^ء-ي]+|[^ء-يً-ْٰ]+$/g, '')).filter(w => fold(w));
+    const span = (id, kind) => fs.readFileSync(path.join(ROOT, 'research/sources', id + '-' + kind + '.txt'), 'utf8').split('\n').filter(l => l.trim() && !l.startsWith('#') && !l.startsWith('--- span') && l.trim() !== '[…]').join('\n');
+    const split = w => { const o = []; for (const ch of w.normalize('NFC')) { if (DIA.test(ch) && o.length) o[o.length - 1][1] += ch; else if (!DIA.test(ch)) o.push([ch, '']); } return o.map(([l, m]) => [l, [...m].sort().join('')]); };
+    const sub = (a, b) => [...a].every(c => b.includes(c));
+    const G = {}; for (const d of fs.readdirSync(path.join(ROOT, 'content/samples'))) { const f = path.join(ROOT, 'content/samples', d, 'glossary.json'); if (!IDS[d] && fs.existsSync(f)) G[d] = JSON.parse(fs.readFileSync(f, 'utf8')).entries; }
+    const lem = e => String((e && e.lemma) || '').normalize('NFC').replace(/[ً-ْٰ]/g, '');
+    let added = 0, tokens = 0;
+    for (const [id, want] of Object.entries(IDS)) {
+      const p = r.out[id]; if (!p) { bad.push(id + ' missing'); continue; } tokens += p.n[2];
+      if (J(p.n) !== J(want.slice(0, 3)) || p.level !== want[3] || p.shelf !== want[4]) bad.push(id + ' ' + J([p.n, p.level, p.shelf]) + ' ≠ ' + J(want));
+      if (p.dots) bad.push(id + ' carries a verse mark');
+      // the span guard: the package's words ARE the span's words, letter for letter once the vowels are stripped
+      const src = words(span(id, 'src')); if (J(src.map(fold)) !== J(p.words.map(fold))) bad.push(id + ' — its letters are not its imported span\'s');
+      const m = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/samples', id, 'manifest.json'), 'utf8')), a = m.attribution || {};
+      if (/\bORIGINAL\b/.test(a.en || '') || a.reviewStatus !== 'pending-scholarly-review' || !(id === 'siyar-hammad-wa-al-wadai' /* al-Dhahabī's own words: no isnād */ || /The isnād is kept as the book gives it/.test(a.en || '')) || !/LEFT FOR THE SCHOLAR/.test(a.en || '') || !/HOCAYA BIRAKILANLAR/.test(a.tr || '')
+          || !/v371-I/.test(a.en || '') || m.published !== '2026-12-10' || !fs.existsSync(path.join(ROOT, 'research/sources', id + '-src.txt'))) bad.push(id + ': the about note (received, isnād, hoca list, the import named, pending)');
+      if (id.startsWith('tabaqat-')) {
+        if (!/EVERY vowel in this package is ours/.test(a.en || '') || !/NO correction was made/.test(a.en || '') || !/Ibn Saʿd/.test(a.en || '') || !/vol\. \d, printed pp?\. \d/.test(a.en || '')) bad.push(id + ': Ibn Saʿd, no correction, every vowel ours, volume and page');
+      } else {
+        // the print's vowels: every mark the Risāla page writes is kept, but for the shelf's declared spellings; each letter we vowel is named in the note
+        let changed = 0; const ours = [];
+        if (src.length === p.words.length) src.forEach((a0, k) => { const A = split(a0), B = split(p.words[k]); if (A.length !== B.length) { changed++; return; } const ed = [];
+          A.forEach(([la, ma], i) => { const [lb, mb] = B[i]; if (ma === mb) return; const nx = A[i + 1] || ['', ''];
+            if (la === 'ا' && ['َ', 'ً', 'َّ'].includes(ma) && mb === '') return; if (nx[0] === 'ا' && ['َ', 'ً', 'َّ'].includes(nx[1]) && [...(ma + nx[1])].sort().join('') === mb) return;
+            if ('وي'.includes(la) && ma === 'ْ' && mb === '' && i > 0 && /[ُِ]/.test(B[i - 1][1])) return; if (ma === 'َ' && mb === 'ٰ') return; if (/^(ال|ل|وال|فال|بال|تال)له$/.test(fold(a0))) return;
+            if (ma === '' && la === 'ل' && i && A[i - 1][0] === 'ا' && mb === 'ْ') return; if (ma === '' && la === 'ب' && fold(a0) === 'بن' && mb === 'ْ') return;
+            if (sub(ma, mb)) { ed.push(lb); return; } changed++; }); if (ed.length) ours.push(p.words[k]); });
+        if (changed) bad.push(id + ': ' + changed + ' printed vowel(s) changed');
+        const missing = ours.filter(w => !(a.en || '').includes(w.normalize('NFC'))); if (missing.length) bad.push(id + ': vowels of ours not named: ' + missing.slice(0, 3).join(' '));
+        if (!/TWO VOWELLING LAYERS/.test(a.en || '') || !/THE WITNESS: compared word for word with the Dār al-Ḥadīth print/.test(a.en || '') || !fs.existsSync(path.join(ROOT, 'research/sources', id + '-witness.txt'))
+            || !/al-Dhahabī/.test(a.en || '') || !/vol\. \d, printed pp?\. \d/.test(a.en || '')) bad.push(id + ': al-Dhahabī, the two layers, the witness');
+        // the witness: if its words differ from the span's, the note says so (here they agree; a difference is recorded, never resolved)
+        const w = words(span(id, 'witness')).map(fold).join(' '), sw = src.map(fold).join(' ');
+        if ((w === sw) !== /the span has the same words/.test(a.en || '')) bad.push(id + ': the witness note does not match the witness');
+      }
+      // a key an older package holds is reused with its lemma (never re-coined); a key no older package holds is this batch's own
+      const g = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/samples', id, 'glossary.json'), 'utf8')).entries;
+      for (const [k, e] of Object.entries(g)) { const old = Object.values(G).map(x => x[k]).filter(Boolean); if (!old.length) { added++; continue; } if (!old.some(o => lem(o) === lem(e))) bad.push(id + ': key ' + k + ' re-coined (' + lem(e) + ' ≠ ' + lem(old[0]) + ')'); }
+    }
+    // every audit record on the batch judged by the line (tools/grammar_audit.js, 2026-12-10: 9 → 1 the author's wording, corrected; 8 E)
+    const D = JSON.parse(fs.readFileSync(path.join(ROOT, 'research/story-audit-triage-delta-imports371.json'), 'utf8'));
+    if (D.tag !== 'imports371' || D.records.length !== 8 || D.records.some(x => !(x.pkg in IDS) || !['E', 'C', 'L'].includes(x.verdict) || !x.why)) bad.push('the triage delta: ' + J(D.records.map(x => [x.key, x.verdict])));
+    if (bad.length) throw new Error(bad.slice(0, 8).join(' | ') + (bad.length > 8 ? ' … +' + (bad.length - 8) : ''));
+    console.log('      ' + Object.keys(IDS).length + ' of the ' + IMP.length + ' imported spans shelved, ' + Object.values(IDS).reduce((a, x) => a + x[1], 0) + ' sentences, ' + tokens + ' tokens, Levels ' + [...new Set(Object.values(IDS).map(x => x[3]))].sort().join('/') + '; ' + added + ' glossary keys the batch coined');
+  });
+  // <<< v371-A
 
   // ── v360-Sh — Sharḥ Shudhūr al-Dhahab whole, from the web text (research/sources/sharh-shudhur-al-dhahab-src.txt, Shamela 6969, ed. al-Daqr;
   // its printed pages are NOT the owner's print's). LETTERS are the witness: harakāt / tatweel / punctuation off, أ إ آ ٱ → ا, ى → ي; the e-text's
@@ -23592,6 +23662,8 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
         miq: verses('muallaqat-imri-al-qays'), zuh: verses('muallaqat-zuhayr'), ant: verses('muallaqat-antara'), lab: verses('muallaqat-labid'), tf: verses('muallaqat-tarafa'), amr: verses('muallaqat-amr-ibn-kulthum'), har: verses('muallaqat-al-harith'), labels: [ui().srcAkhbar, ui().srcShir, ui().srcAkhbarSub, ui().srcShirSub].every(Boolean),
         samai: (() => { try { return (sarfAudit().samai || []).slice().sort(); } catch (e) { return 'ERR ' + e.message; } })() }; });
     const J = JSON.stringify;
+    // (v371-A) the imported Siyar spans made into packages (siyar-* of research/story-imports-2026-12-10.json) shelve here too, pinned by «v371-A — …»; this check keeps its four
+    { const IMP371 = new Set(JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'research', 'story-imports-2026-12-10.json'), 'utf8')).stories.map(s => s.slug)); r.akhbar = r.akhbar.filter(id => !IMP371.has(id)); }
     if (J(r.akhbar) !== J(['muhammad-ibn-zayd-wa-al-umawi', 'siyar-abi-hanifa', 'siyar-al-shaykh-al-mufid', 'siyar-ibn-al-mubarak']) || J(r.shir) !== J(['muallaqat-al-harith', 'muallaqat-amr-ibn-kulthum', 'muallaqat-antara', 'muallaqat-imri-al-qays', 'muallaqat-labid', 'muallaqat-tarafa', 'muallaqat-zuhayr']) || !r.labels) throw new Error('the shelves: ' + J(r));
     if (r.miq[0] !== 81 || r.miq[1] || r.zuh[0] !== 62 || r.zuh[1] || r.ant[0] !== 75 || r.ant[1] || r.lab[0] !== 88 || r.lab[1] || r.tf[0] !== 103 || r.tf[1] || r.amr[0] !== 103 || r.amr[1] || r.har[0] !== 82 || r.har[1]) throw new Error('the poems are not whole or a verse lacks its one hemistich mark: ' + J([r.miq, r.zuh, r.ant, r.lab, r.tf, r.amr, r.har]));   // (v335) ʿAntara's, whole: 75 verses; Labīd's, whole: 88; (v336) Ṭarafa's, whole: 103; (v337) ʿAmr ibn Kulthūm's, whole: 103; al-Ḥārith's, whole: 82
     /* (v333) the HEARD paradigms the Sarf audit skips (samai: true) are exactly هَرَاقَ يُهَرِيقُ and تَحَيَّلَ — the flag may not spread unseen.

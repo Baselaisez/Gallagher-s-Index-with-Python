@@ -1,0 +1,99 @@
+{
+ "tag": "imports371",
+ "wave": "v371-A",
+ "note": "The first batch of the imported story spans (v371-I → v371-A): every contradiction tools/grammar_audit.js listed on the ten new packages, judged by the line. The first run listed 9; one was the author's wording and was corrected in the package (listed under «corrected»: the line on «حَتَّى» in siyar-hammad-wa-al-wadai spoke of «a past verb» without its doer, the adab rule of Qawāʿid bāb 4). The other 8 are judged here: E = the engine is wrong by the books. No C, no undecided.",
+ "corrected": [
+  {
+   "engine": "adab",
+   "key": "siyar-hammad-wa-al-wadai:1:s7:5",
+   "word": "حَتَّى"
+  }
+ ],
+ "records": [
+  {
+   "engine": "jumla",
+   "key": "tabaqat-shurayh-wa-faras-umar:1:s1:10",
+   "pkg": "tabaqat-shurayh-wa-faras-umar",
+   "ch": "1",
+   "sen": "s1",
+   "word": "يَعْنِي",
+   "verdict": "E",
+   "cite": {
+    "file": "research/sources/qawaid-al-irab-ibn-hisham-matn.txt",
+    "line": 128,
+    "ar": "الثالثة: … المعترضة اللفظ بين شيئين، في التسديد أو في التبيين."
+   },
+   "why": "«يَعْنِي الشَّيْبَانِيَّ» stands between two links of one isnād («عَنْ أَبِي إِسْحَاقَ … عَنِ الشَّعْبِيِّ», both hanging on «أَخْبَرَنَا») to explain the first — a muʿtariḍa between two things «في التبيين», a clause with no seat. The engine offers a ḥāl of «إِسْحَاقَ» or a fresh sentence; neither fits a clause set inside the chain."
+  },
+  {
+   "engine": "sign",
+   "key": "tabaqat-jawhar-fatima:1:s5:4",
+   "pkg": "tabaqat-jawhar-fatima",
+   "ch": "1",
+   "sen": "s5",
+   "word": "تَرُدِّيهِ",
+   "verdict": "E",
+   "why": "«تَرُدِّيهِ» is تَرُدِّي (the doubled رَدَّ with the ya of the woman addressed — one of the five verbs, its nūn dropped after «أَنْ») + the object «هِ»; the engine takes the yāʾ for the verb's own weak last letter and asks for a fatḥa. The five verbs are in nasb by dropping the nūn (Shudhūr, bāb al-iʿrāb)."
+  },
+  {
+   "engine": "case",
+   "key": "tabaqat-abu-ghadira-al-dabbi:1:s2:8",
+   "pkg": "tabaqat-abu-ghadira-al-dabbi",
+   "ch": "1",
+   "sen": "s2",
+   "word": "وَفَدْنَا",
+   "verdict": "E",
+   "why": "«وَفَدْنَا» «we came (as a delegation)»: the past verb with «nā» of the doers is built on sukūn (وَفَدْنَا); the engine's cell «وَفَدنَا» leaves the dāl bare, as if «nā» were the object («he came to us») — the next words «إِلَى عُمَرَ … فِي وَفْدِ بَنِي ضَبَّةَ» make the speakers the ones who came."
+  },
+  {
+   "engine": "case",
+   "key": "tabaqat-shurayh-wa-faras-umar:1:s13:3",
+   "pkg": "tabaqat-shurayh-wa-faras-umar",
+   "ch": "1",
+   "sen": "s13",
+   "word": "لَأَوَّلُ",
+   "verdict": "E",
+   "why": "«لَأَوَّلُ» is the noun أَوَّل (the predicate of «إِنَّ» with the lām moved onto it, annexed to «يَوْمٍ»); the engine reads it as the form-II past verb أَوَّلَ «to interpret» and asks for a final fatḥa."
+  },
+  {
+   "engine": "case",
+   "key": "tabaqat-shurayh-wa-faras-umar:1:s13:4",
+   "pkg": "tabaqat-shurayh-wa-faras-umar",
+   "ch": "1",
+   "sen": "s13",
+   "word": "يَوْمٍ",
+   "verdict": "E",
+   "why": "«يَوْمٍ» is the second term of the iḍāfa after «أَوَّلُ» («the first day»), so in jarr; the engine, having read «لَأَوَّلَ» as a verb, makes «يَوْمَ» a ẓarf in nasb."
+  },
+  {
+   "engine": "taalluq",
+   "key": "siyar-hammad-wa-al-wadai:1:s7:8",
+   "pkg": "siyar-hammad-wa-al-wadai",
+   "ch": "1",
+   "sen": "s7",
+   "word": "عِنْدَ",
+   "verdict": "E",
+   "why": "«أَوْدَعَهَا الْقَاضِي عِنْدَ أَمِينٍ» — «deposited them with a trustworthy man»: «عِنْدَ» hangs on the verb «أَوْدَعَ»; the engine hangs it on «الْقَاضِي», the verb's doer, a noun used as a title here (it governs nothing in this clause)."
+  },
+  {
+   "engine": "taalluq",
+   "key": "tabaqat-abu-ghadira-al-dabbi:1:s4:8",
+   "pkg": "tabaqat-abu-ghadira-al-dabbi",
+   "ch": "1",
+   "sen": "s4",
+   "word": "خَلْفَ",
+   "verdict": "E",
+   "why": "«فَإِذَا أَنَا خَلْفَ عُمَرَ» — after the «إِذَا» of surprise a new nominal sentence begins: «أَنَا» its mubtadaʾ, the ẓarf «خَلْفَ» hanging on its omitted khabar; the engine reaches back past «إِذَا» to the verb of the previous clause «فَوَثَبْتُ»."
+  },
+  {
+   "engine": "taalluq",
+   "key": "tabaqat-jawhar-fatima:1:s13:3",
+   "pkg": "tabaqat-jawhar-fatima",
+   "ch": "1",
+   "sen": "s13",
+   "word": "بَيْنَ",
+   "verdict": "E",
+   "why": "«فَقَسَمَهُ يَزِيدُ بَيْنَ أَهْلِهِ وَوَلَدِهِ» — «بَيْنَ» hangs on «قَسَمَ» (he divided it among); the engine hangs it on «يَزِيدُ», a proper name, which can carry no ẓarf."
+  }
+ ]
+}

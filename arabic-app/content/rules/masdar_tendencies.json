@@ -2,7 +2,7 @@
  "version": 1,
  "status": "induced",
  "note": "Tendencies of the Form I maṣdar, induced from the verbs the corpus recites and promoted through a gate (support, confidence, gain over the rule refined). A teacher may show them; the builder never applies them — a Form I maṣdar is recited.",
- "trained_on": 738,
+ "trained_on": 742,
  "gate": {
   "min_support": 12,
   "min_confidence": 0.6,
@@ -12,8 +12,8 @@
   "plurality_support": 24
  },
  "default": "فَعْل",
- "cv_accuracy": 0.5257,
- "cv_baseline": 0.4824,
+ "cv_accuracy": 0.5256,
+ "cv_baseline": 0.4825,
  "rules": [
   {
    "if": {
@@ -39,13 +39,35 @@
   },
   {
    "if": {
+    "class": "hollow",
+    "mudari": "u",
+    "transitive": "yes"
+   },
+   "then": "فَعْل",
+   "support": 19,
+   "confidence": 0.737,
+   "kind": "majority"
+  },
+  {
+   "if": {
+    "class": "hollow",
+    "mazi": "a",
+    "transitive": "yes"
+   },
+   "then": "فَعْل",
+   "support": 32,
+   "confidence": 0.719,
+   "kind": "majority"
+  },
+  {
+   "if": {
     "class": "sahih",
     "mazi": "i",
     "transitive": "no"
    },
    "then": "فَعَل",
-   "support": 50,
-   "confidence": 0.58,
+   "support": 51,
+   "confidence": 0.588,
    "kind": "plurality"
   },
   {
@@ -66,8 +88,8 @@
     "transitive": "no"
    },
    "then": "فَعَل",
-   "support": 67,
-   "confidence": 0.433,
+   "support": 68,
+   "confidence": 0.441,
    "kind": "plurality"
   },
   {
@@ -137,8 +159,8 @@
     "transitive": "no"
    },
    "then": "فَعَل",
-   "support": 77,
-   "confidence": 0.442,
+   "support": 79,
+   "confidence": 0.443,
    "kind": "plurality"
   },
   {
@@ -147,8 +169,8 @@
     "mazi": "i"
    },
    "then": "فَعَل",
-   "support": 86,
-   "confidence": 0.43,
+   "support": 87,
+   "confidence": 0.437,
    "kind": "plurality"
   },
   {
@@ -156,8 +178,8 @@
     "transitive": "yes"
    },
    "then": "فَعْل",
-   "support": 399,
-   "confidence": 0.637,
+   "support": 401,
+   "confidence": 0.638,
    "kind": "majority"
   },
   {
@@ -165,8 +187,8 @@
     "class": "hollow"
    },
    "then": "فَعْل",
-   "support": 121,
-   "confidence": 0.603,
+   "support": 123,
+   "confidence": 0.61,
    "kind": "majority"
   },
   {
@@ -192,8 +214,8 @@
     "mazi": "i"
    },
    "then": "فَعَل",
-   "support": 131,
-   "confidence": 0.344,
+   "support": 133,
+   "confidence": 0.346,
    "kind": "plurality"
   }
  ]
