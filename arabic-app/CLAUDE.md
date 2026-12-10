@@ -26,6 +26,81 @@ smoke suite. `--quick` runs all but the smoke suite in seconds. Every agent runs
 reports; nothing is pushed until the full gate is green. A step added to the CI workflow is added to the script the same day.
 (Why: on 2026-12-04 CI failed on a Python unit test — the Python ṣarf analyzer lacked a rule its reader.html twin had — that the
 local whole-suite run did not include.)
+The full gate runs the smoke suite as `python3 tools/smoke_shards.py` (v371-T): four parallel shards, then the speed checks alone —
+proven equal to a serial run check for check (below). CI still runs `node tools/smoke_test.js` serially; the two are the same suite.
+
+## v371-T — the suite in shards, the speed checks A/B, rate pins, the ṣarf twins (2026-12-10)
+
+Why (2026-12-04): agents ran subsets and 18 whole-suite failures surfaced late; count pins («≤ 58 wrong») broke whenever a book
+landed though the error RATE fell; speed checks failed as noise on a busy machine (v358 failed and passed on two trees side by side);
+the ṣarf analyzer exists twice and had drifted.
+
+**The suite in shards.** `SMOKE_SHARD=i/n` runs the i-th of n contiguous blocks of checks; `SMOKE_SPEED=skip` leaves out the speed
+checks, `SMOKE_SPEED=only` runs nothing else. `tools/smoke_shards.json` holds the cuts (the name prefix of the first check of blocks
+2..n), the speed list and `every` (the checks each process runs: «no JS errors on page» — merged, it passes only where it passes in
+every process). `python3 tools/smoke_shards.py` runs the n shards in parallel (each its own browser and its own short TMPDIR), then
+the speed pass alone, and prints one PASS / FAIL line per check in the suite's order (logs kept in `--logs DIR`, default a temp
+folder, printed); it fails when a check ran nowhere or twice, when a cut names no check (a renamed check: fix the cut), or when the
+processes disagree on the suite's size. `--no-speed` / `--speed-only` run one half. A shard starts on a fresh page, so a cut sits
+only where its block's first check stands alone; when checks are added, `--cuts-from <SMOKE_TIMES=1 serial log> --write` re-balances
+and the new cuts are proven the same way (one serial run, one sharded run, `diff` of the verdicts).
+- **A new speed check** (one that asserts a duration of the page's work) goes into `speed` in `smoke_shards.json` the same day:
+  inside the shards four browsers share four cores and a timing means nothing.
+- **Proof (2026-12-10):** one serial run of e3d6b0a (694 checks: 693 PASS, 1 FAIL — v358, noise) against one sharded run of this
+  branch (695 = the same 694 + the new ṣarf check; shards 504 / 86 / 29 / 41 checks + the speed pass 38): every one of the 692 checks
+  outside the converted speed checks has the same verdict (all PASS), no check ran twice or nowhere, every cut was found. The only
+  difference is v367, whose verdict is now against the release (below). No order dependence surfaced at these cuts.
+- **Wall time (the same loaded machine, 4 cores, two other agents' jobs):** serial 57.2 min; sharded 34.6 min = the shards 22.6 min
+  (finishing at 14.6 / 16.3 / 18.6 / 22.6 min) + the speed pass 12.0 min. The cuts were balanced on the serial times; shard 1 is the
+  long pole under contention — a re-balance (`--cuts-from` a sharded SMOKE_TIMES log) must be proven again.
+
+**The speed checks, A/B (`ab371`).** A timing on a shared machine is noise unless a control is measured in the same seconds.
+`ab371(label, spec, budgets)` opens TODAY's page (the hosted copy of `prototype/reader.html`, or `SMOKE_READER`) and the BASE page —
+the reader of the last release stamp (the last commit that bumped `prototype/sw.js`), or `SMOKE_AB_BASE` (a revision or a reader.html
+path) — and measures them in pairs, alternately (two warm-up pairs not counted; `spec.fresh` = a page per rep, for a first-use cost).
+Per metric: **relative** — the median of the pairs' ratios today / base ≤ `AB371.R` = 1.5 (the factor every budget was written with:
+«budget = 1.5 × the quiet median»); **ceiling** — the median of today's reps ≤ the check's own budget × L, L = max(1, median over the
+metrics of base / (budget / 1.5)), the load factor: how much slower the base page runs now than on the quiet machine the budget was set
+on. On a quiet machine L = 1 and every budget stands as written — no budget was raised; a metric the base page lacks (a feature newer
+than the release) is judged by its ceiling alone. Converted: v358 (the Alfiyya course; 21 pairs, both pages open, Quiet held in both so
+one page's warm-up cannot land in the other's measure), v362 (the windowed render; 3 pairs of its best-of-seven), v367 (the typed
+sentence; 3 fresh pairs). Not yet converted (they run in the speed pass, alone, with their budgets as before): the other checks in
+`speed`. To convert one: move its page work into `spec.open` / `spec.rep`, keep its structural asserts on `ab.runs.today`, pass its
+budgets unchanged.
+- **Measured noise (v358, 2026-12-10, loads 7.7–16.6 on 4 cores, the other agents' jobs running):** the absolute medians ran
+  3–4.6× the budgets' quiet medians (the old check would fail every time); A/A (today against itself) ratios home ×1.04 ×1.01 ×0.88,
+  unit ×0.88 ×0.95 ×0.80. A real slowdown still fails: a fixed CPU loop added to every `Alfiyya358.open` read ×2.07 / ×2.17 → FAIL
+  (relative and ceiling). v362 A/A ×0.80–1.10.
+- **What the A/B found against the release 1267701 (2026-11-27)** — numbers for the owner, not noise: **v358** the unit ×1.06–1.40
+  over six runs (A/A ×0.80–0.95), and in the proof run, on a quiet stretch (L 1.00), the unit at 132 ms against its 125-ms budget:
+  FAIL by the ceiling (the serial run's old check failed the same way, 133 / 125). **v367** the first reading's worst task ×2.48 (496 /
+  233 ms: FAIL by the relative bound; the old check passed it under its 810-ms budget), the typed sentence ×1.15–1.45 (the release does
+  not vowel a bare typed sentence first — Typed368 is new work). **v362** one run under load ×2.74 (the deep link) and ×2.31 (the
+  150-chapter open), the proof run ×1.43 and ×1.00 — inconclusive at three pairs; A/A ×0.80–1.10. The owner decides, or the next
+  release stamp (sw.js) moves the base.
+
+**Rate pins (`rate371`) — the helper for any agent that converts or lowers a pin.** In `tools/smoke_test.js`, next to `check`:
+`rate371(label, num, den, [pinNum, pinDen])` is null while num / den ≤ pinNum / pinDen (integer arithmetic: num·pinDen ≤ pinNum·den),
+else the failure text naming both rates (also in `rate371.last`). Use it as `if (rate371('what', errs, judged, [N, D]) || floor < F)
+throw new Error((rate371.last || '') + ' — …')`. Rules: the pin is the fraction MEASURED when converting or lowering (`SMOKE_TRACE=1`
+prints `RATE371 label num / den`), never rounded, never looser; the denominator is what the errors are counted over (the judged
+statements: agree + errors, or the walked items) and the check's floors on it stay; the named token lists stay. A fix that lowers the
+errors writes the new measured fraction. Converted on 2026-12-10 (count → rate): JamEngine's qiyasi disagreements ≤ 312 → 312 / 672 (46.43 %); MamnuEngine against the ḍabṭ engine ≤ 9 → 9 / 6,320; HamzaEngine's
+unseated hamzas ≤ 40 → 36 / 20,114; SignEngine's misses ≤ 67 → 67 / 39,351 and «mabni» on a case line ≤ 6 → 6 / 39,351; إِنَّ / أَنَّ
+missed ≤ 22 → 19 / 1,281; v345-D endings contradicted ≤ 360 → 360 / 96,731; v326 intransitive ≤ 5 → 5 / 13; v327 object + pronoun ≤ 7
+→ 7 / 457; v327 kāna ≤ 55 → 55 / 1,138; v329 built ẓurūf ≤ 17 → 17 / 308; v330 ism fiʿl ≤ 2 → 2 / 45. Left to v371-E (lowering them
+the same day): wave 184 «مَا», v328 litMd, v345 / v339 / v353-I taʿalluq, and v345's framed clause (the v339 audit's own numbers).
+Not converted (not error counts over the shelf, or pins at 0 where a rate adds nothing): v334's «2825/1108/1» (an exact content
+count), the v336-Sh per-rule contra pins, the ledgers' book pins.
+
+**The ṣarf analyzer's two interpreters agree.** The check «v371-T — the ṣarf analyzer's two interpreters agree» reads every written form
+of the shelf and every word of `tools/typed_battery.txt` (30,658 words) through `IshtiqaqEngine.analyze` (the page) and
+`qissa_core/core_grammar/sarf/analyzer.py` (`tools/sarf_agree.py`) and compares the top reading (root, wazn). Before: 21 root / 1
+wazn / 512 page-only / 19 Python-only. The missing twin rules, ported to Python: the forms a verb's entry recites (the page's lex
+«said», `Analyzer.said()`, `Lexicon.entries`), the فَعْلَان quality (v333 A31), the written sukūn as evidence in `compare()`,
+`plain()`'s wave-200 yāʾ, the «fail» / «maful» keys, the iftiʿāl of the tafāʿul sense keeping its ʿayn (`SOUND_HOLLOW_VIII`, Marāḥ
+L774). After: 10,281 read by both, 0 disagreements in every class — pinned at 0. **A rule added to `IshtiqaqEngine` gets its Python
+twin the same day; this check names the word that drifts.**
 
 ## Core mission: depth over breadth (owner's rule, 2026-11-17)
 
