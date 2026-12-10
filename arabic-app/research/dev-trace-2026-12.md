@@ -1422,3 +1422,47 @@ Pages run 47385588029 succeeded: v370 is live. CI is green on `0d33210` and `108
 - the level of `siyar-kisa-abi-hanifa`; glossary entries (هَاتِ, أَجَازَ, «Hirash», حَدَّ; «استفتى» ف ت ي in Waṣiyyat Abī Yūsuf);
 - rights: Ḥayāt al-Ṣaḥāba's edition, the Fawāʾid edition;
 - the al-maktaba.org book's title; a matn edition of the Kāfiya; the hoca lists.
+
+
+## 2026-12-10 20:22 UTC — a container restart; the Qawāʿid checker twinned at 0; the eight engine misses fixed; the merged tree's quick gate green; still NOT pushed, by the owner's word (one push at the end)
+
+**The container was restarted at about 18:40 UTC.** Two agents (v371-G, v371-Q) were stopped with their background processes; the disk survived; both were resumed from their transcripts. A refit was cut mid-run and was re-run from its start. 3.5 GB of finished agents' scratch was deleted (the disk had been at 90 %).
+
+**Merged locally in `qissa-main` (NOT pushed): `f41d0ca`.** Quick gate OK (97 unit tests).
+- `328e026` tmp/q371, `f41d0ca` tmp/g371, on top of `42b75ba`.
+
+**v371-Q (Fable; `1b00f6e`, `cb62ad3`, `7d59a17`, `5b83742`, `741826a`) — the Qawāʿid checker in the OOP core:**
+- `qissa_core/core_grammar/nahw/qawaid/`: 80 rule classes — 20 base rules, 5 extra checks, 51 excuses, 4 feeder checks; frozen dataclasses for the inputs; citations generated from the page's tables, never typed.
+- **0 disagreements with the page** over 8,215 sentences (the shelf, 52 seeds, 35 controls; 41,693 ledger lines) and over 16,343 with every shelf sentence turned wrong. Seeds 52 / 52 caught, controls 35 / 35 silent.
+- The shelf's false alarms: 45 in 43 of 8,128 sentences (39 of 7,830 this morning); all read, none a plain story error.
+- Limits: 13 things it reads from engines without a twin come from a record of the page; 4 of 84 clauses never fired on either side.
+- Citations: the 20 base rules carry no book line in the page; of 87 cites on excuses and extras, 3 are verbatim in the sources, 36 match by letters, 2 are not where cited.
+- Page behaviours found, not fixed: two excuses test the heavy nūn on a reading already stripped of its shadda; an engine rewrites a row mid-audit («أَبْعَدَ», al-Nadwī 116:s2 — decide is not idempotent).
+
+**v371-G (Opus high; `e692a7f`, `bdffc21`):**
+- The eight misses fixed at their rule: the five verbs with a shadda before the yāʾ; a name in jarr written with fatḥa read as a diptote (cleared four older misses too: حِمْصَ ×3, شُرَاحِيلَ); «فِيهِ» of the five nouns; the three أَنَّ (one fault: «مَقُولُ الْقَوْل» on the word's own clause read as a verb of saying).
+- The owner's ruling as `Lam371.RULED`: أفتى and its family read ف ت و.
+- The audit: exactly 12 records gone, none new. Sign 72 → 63 of 41,042; إِنَّ / أَنَّ 22 → 19 of 1,316.
+- Refit: iʿrāb model 65.49 / 80.62; **bāb model 61.2 / 82.3** (61.8 / 82.4 before the new stories; no floor touched). The closed-class spellings were rewritten (302 forms).
+- Pins converted by the helper, every added record one of the new content's own: clause maḥall 135 / 2,608; taʿalluq 252 / 1,348 (exact 222); v336-Sh I26 4 / 12; v332 vetoNat 5 / 3,472; v332 i4other 4 / 60.
+- **Left failing:** the case gauge (1,227 / 83,062 against 1,165 / 80,181 — unjudged records); three ṣarf checks on one stored paradigm of a new story (يَصْطَفَّ against the derived يَصْطَفِفْ).
+
+**Running:**
+- **v371-J** (Opus high; `qissa-feed1`, tmp/j371, `v371/j`) on those two:
+  - `395348d`: the shelf stores the doubled jussive merged in 488 of 488 paradigms, so the new entry now does too; the three ṣarf checks pass.
+  - `3850b4a`: «استفتى» in Waṣiyyat Abī Yūsuf → ف ت و, by the owner's word; one accepted inventory line.
+  - `f95633f`: **43 iʿrāb lines of today's imported stories were the authors' fault** — the kit named a fused وَ / فَ twice; corrected in the kit. The rest judged: 38 E, 9 K; the older shelf's +4 explained. The gauge is now 1,216 / 83,064. Its refit started 20:13.
+- **v371-N2** (Opus high; `qissa-fawaid`, tmp/n2-371, `v371/n2`): al-Nadwī chapters 126–128 (`41d1c22`…`f8f570e`): 11 sentences, 216 tokens; the package 28 chapters / 169 sentences / 2,710 tokens. Audit: 3 records (2 E, 1 C). Its refit started 20:16.
+
+**The owner said:**
+- «Yes change it to ف ت و, keep going. Just 2-3 Nadwi chapters are ok. Stop for pushing new apk and link. After all done push it»
+- Decided: one push at the end, with one APK and link. Nadwī stops at chapter 128.
+
+**Next, in order:** J and N2 report → merge → one refit on the merged shelf → the whole suite once → push, APK, Pages → the fine-tuning when the owner's Colab result arrives → close the week.
+
+**Waiting on people:**
+- the owner's Colab result;
+- his rulings on 91 + 69 + 128 rows; the edited kanal2 sheet;
+- the level of `siyar-kisa-abi-hanifa`; glossary entries (هَاتِ, أَجَازَ, «Hirash», حَدَّ);
+- rights: Ḥayāt al-Ṣaḥāba's edition, the Fawāʾid edition;
+- the al-maktaba.org book's title; a matn edition of the Kāfiya; the hoca lists (now also `research/qawaid-hoca-v371.md`).
