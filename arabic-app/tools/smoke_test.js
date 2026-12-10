@@ -21534,7 +21534,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       if (/\bORIGINAL\b/.test(a.en || '') || a.reviewStatus !== 'pending-scholarly-review' || !(id === 'siyar-hammad-wa-al-wadai' /* al-Dhahabī's own words: no isnād */ || /The isnād is kept as the book gives it/.test(a.en || '')) || !/LEFT FOR THE SCHOLAR/.test(a.en || '') || !/HOCAYA BIRAKILANLAR/.test(a.tr || '')
           || !/v371-I/.test(a.en || '') || m.published !== '2026-12-10' || !fs.existsSync(path.join(ROOT, 'research/sources', id + '-src.txt'))) bad.push(id + ': the about note (received, isnād, hoca list, the import named, pending)');
       if (id.startsWith('tabaqat-')) {
-        if (!/EVERY vowel in this package is ours/.test(a.en || '') || !/NO correction was made/.test(a.en || '') || !/Ibn Saʿd/.test(a.en || '') || !/vol\. \d, printed pp?\. \d/.test(a.en || '')) bad.push(id + ': Ibn Saʿd, no correction, every vowel ours, volume and page');
+        if (!/EVERY vowel in this package is ours/.test(a.en || '') || !/NO correction was made/.test(a.en || '') || !/[Ii]bn Saʿd/.test(a.en || '') || !/vol\. \d, printed pp?\. \d/.test(a.en || '')) bad.push(id + ': Ibn Saʿd, no correction, every vowel ours, volume and page');
       } else {
         // the print's vowels: every mark the Risāla page writes is kept, but for the shelf's declared spellings; each letter we vowel is named in the note
         let changed = 0; const ours = [];
