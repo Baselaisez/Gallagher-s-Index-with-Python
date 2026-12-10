@@ -11374,8 +11374,10 @@ if (!CHROME) {
       if (r4.cells !== 4 || r4.diff !== 1 || r4.seeds < 20) throw new Error('the Badiʿ lab: ' + JSON.stringify(r4));
       await page.evaluate(() => { conjState.badi = 'فِيهَا سُرُرٌ مَرْفُوعَةٌ وَأَكْوَابٌ مَوْضُوعَةٌ'; renderBadiOut(); }); await page.waitForSelector('#badiOut .sj-fasila', { state: 'attached', timeout: 10000 });
       await page.evaluate(() => { conjState.lab = 'learn'; openConjugator(); }); await page.waitForSelector('#learnOut .learn-card', { state: 'attached', timeout: 10000 });
-      const r5 = await page.evaluate(() => { const i = document.getElementById('learnRoot'); i.value = 'ك ت ب'; i.dispatchEvent(new Event('input')); return new Promise(res => setTimeout(() => res({ badge: document.querySelectorAll('#learnOut .learn-badge').length, run: !!document.getElementById('learnRun') }), 700)); });
-      if (r5.badge !== 1 || !r5.run) throw new Error('the Learning lab: ' + JSON.stringify(r5));
+      const r5 = await page.evaluate(() => { const i = document.getElementById('learnRoot'); i.value = 'ك ت ب'; i.dispatchEvent(new Event('input')); return new Promise(res => setTimeout(() => res({ badge: document.querySelectorAll('#learnOut .learn-badge:not(.lam371)').length, lam: document.querySelectorAll('#learnOut .learn-badge.lam371').length, run: !!document.getElementById('learnRun') }), 700)); });
+      /* (v371-P, 2026-12-10) the lab's root box now shows TWO badges: the bāb model's guess (1, as before) and, since v371-S, the Lāmiyya's qiyās
+         for the root (Lamiyya371.badgeHtml through the BabModel.labBadge wrapper, «learn-badge lam371») — each counted apart, each exactly 1 */
+      if (r5.badge !== 1 || r5.lam !== 1 || !r5.run) throw new Error('the Learning lab: ' + JSON.stringify(r5));
       await page.evaluate(() => { conjState.lab = 'sarf'; conjState.root = 'ق ش ر'; conjState.form = 'I'; openConjugator(); }); await page.waitForTimeout(500);   /* (v370-Sh) ل ص ق is no longer silent — Shudhūr 20–69 brought «لَصِقَ» to the glossary; ق ش ر still is (probed 2026-12-04: ق ش ر، ح ب ك، ف ر ك badge 1; ل ص ق، ك ن س، ن ق ش known) — the check's intent, a root the corpus has never seen, is kept */   /* (wave 118b) ق ر ض is no longer silent — the Trust story brought أَقْرَضَ; (v333) nor is ن س ج — Imruʾ al-Qays's «لِمَا نَسَجَتْهَا مِنْ جَنُوبٍ وَشَمْأَلِ»; لَصِقَ the corpus has never seen (probed: ل ص ق، ق ش ر، ح ب ك، ف ر ك، ك ن س badge 1; ر ق ص، ن ق ش، خ ي ط known) */
       const r6 = await page.evaluate(() => ({ badge: document.querySelectorAll('#conjOut .learn-badge').length, known: !!document.querySelector('#conjOut .conj-known') }));
       if (r6.badge !== 1) throw new Error('the Sarf lab shows the 🧠 guess only when the corpus is silent: ' + JSON.stringify(r6));
@@ -25966,13 +25968,15 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       for (const x of n.examples) { if (!x.en || !x.tr) bad.push(id + ' example en/tr');
         const m = /^lamiyyat-al-afal-bahraq-src\.txt:(\d+) \(ص (\d+)\)$/.exec(x.source || '');
         if (m) { lam++; if (!L[+m[1] - 1].includes(x.ar)) bad.push(id + ' quote not at line ' + m[1]); if (printedAt(+m[1] - 1) !== +m[2]) bad.push(id + ' page ' + m[2] + ' ≠ ' + printedAt(+m[1] - 1)); }
-        else if (x.sourceStory) { sto++; const ch = J('content/samples/' + x.sourceStory + '/chapters/' + x.chapter + '.json'), s = ch.sentences.find(y => y.id === x.sentence); if (!s || s.tokens.map(t => t.surface.full).join(' ') !== x.ar) bad.push(id + ' story example ' + x.sourceStory + ' ' + x.chapter + ':' + x.sentence); }
+        else if (x.sourceStory) { sto++; const ch = J('content/samples/' + x.sourceStory + '/chapters/' + x.chapter + '.json'), s = ch.sentences.find(y => y.id === x.sentence); if (!s || s.tokens.map(t => t.surface.full + (t.punctAfter || '')).join(' ') !== x.ar.replace(/[«»]/g, '')) bad.push(id + ' story example ' + x.sourceStory + ' ' + x.chapter + ':' + x.sentence); }
         else bad.push(id + ' example without a source'); }
       if (lam < 5 || sto < 1) bad.push(id + ' quotes ' + lam + ' / story examples ' + sto);
       if (!linked[id]) bad.push(id + ' linked from no token');
       for (const f of from) if (!(J('content/grammar/' + f + '.json').relatedNotes || []).includes(id)) bad.push(f + ' does not point to ' + id); }
     const pg = await page.evaluate(ids => ids.map(id => !!(GRAMMAR[id] && GRAMMAR[id].title && GRAMMAR[id].title.ar)), Object.keys(IDS));
     if (pg.some(x => !x)) bad.push('the page lacks a note: ' + JSON.stringify(pg));
+    // (v371-P, round 4) the 5 story examples quote their book line verbatim (v342 / v344: a substring of research/sources/…); the story writes the same
+    // sentence with its punctuation after the tokens and without the quote marks «» — compared so
     // measured 2026-12-10 (v371-P): 3 notes, 26 examples (21 quotes of the Lāmiyya, 5 story sentences), linked from 8 tokens (ʿIzzī 2:s2, 2:s4, 2:s5, 11:s5; Marāḥ 6:s1, 37:s1)
     if (Object.values(linked).reduce((a, b) => a + b, 0) < 8) bad.push('tokens linked: ' + JSON.stringify(linked));
     if (bad.length) throw new Error(bad.slice(0, 6).join(' | '));
