@@ -30,7 +30,7 @@ tables) on branch `tmp/s371` at commit 9d7a657, BEFORE any explanation was added
 | 5d | Rule texts — the particle senses' names (harf_concepts) | 105 | 105 | 0 | 0 | 105 | names by design; see 2b |
 | 6 | **«Neden?» — the roles** (name + one sentence each) | 29 roles | 29 | 0 | 0 | 0 | e.g. «Hâl — iş olurken fâilin ya da mef'ûlün durumunu anlatan.» |
 | 6b | «Neden?» — the step sentences (`illa*`, `naw*` templates) | 68 strings | 68 | 0 | 0 | 0 | 16 are chip labels by design («çünkü», «mebnî»); the step sentences are full sentences in both |
-| 7 | **Lab** — the 44 tools on the index | 44 tiles | 44 | 0 | 0 | 44 | a tile is the Arabic name + a one- or two-word label («Sarf», «Çözücü», «Zabt»); no sentence says what the tool does |
+| 7 | **Lab** — the 44 tools on the index | 44 tiles | 44 | 0 | 0 | 44 | a tile is the Arabic name + a one- or two-word label («Sarf», «Çözücü», «Zabt»); the Ṣarf, Analyzer and Ḍabṭ tools open on a full intro in both languages (`conjIntro`, `jumlaIntro`, `dabtIntro`) — the other tools' intros were not read one by one |
 | 7b | Lab — strings inside the Ṣarf / Jumla / Ḍabṭ tools | 36 strings | 36 | 0 | 0 | — | labels where labels belong |
 | 8 | All other screen strings (`L.en` / `L.tr`) | 2,015 keys | 2,015 | 0 | 0 | — | every English key has its Turkish |
 | 9 | Stories — sentence translations and iʿrāb lines | 97,170 tokens | all | 0 | 0 | — | `check_i18n.py` clean |
@@ -71,3 +71,23 @@ uses it, which this wave may not do. Proposed wordings, for a decision:
 | LAHU | «اللَّامُ حَرْفُ جَرٍّ، وَالضَّمِيرُ مَبْنِيٌّ فِي مَحَلِّ جَرٍّ» | 107 | does not say what the built pronoun is built ON, nor what the phrase attaches to | «… وَالْهَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى الضَّمِّ فِي مَحَلِّ جَرٍّ» (+ the mutaʿallaq where the kit knows it) |
 
 (Token counts: iʿrāb lines in content/ carrying that wording today.)
+
+## 3. After the wave (2026-12-10, v371-X) — before → after
+
+| # | Where | Items | Both: before → after | Missing: before → after | What was done |
+|---|---|---:|---|---|---|
+| 1a | Alfiyya — a summary per unit | 72 | 0 → **72** | 72 → 0 | ours, pending review |
+| 1b | Alfiyya — what the verses say | 1,006 verses | 50 → **1,006** | 956 → 0 | 352 runs of verses, each verse in exactly one; follows Ibn ʿAqīl, his page cited; an explanation, not a translation |
+| 1c | Alfiyya — each ruling (806 ledger rows) | 806 | 0 → 0 (each now points to the run of verses that explains its page) | 806 → 806 | NOT rendered one by one — the run's explanation is the ruling in plain words; the row keeps Ibn ʿAqīl's Arabic |
+| 1e | Alfiyya — «applied in the stories» | 72 units | 30 → **37** units (84 → 104 links) | 42 → 35 | a second pass with the bāb's own wording, engine-proved |
+| 1f | Alfiyya — role questions | — | 19 → **47** (19 on the book's examples + 28 on story sentences, 10 units) | — | asked only where the authored and the engine's line agree |
+| 2a | Particles — a lesson per Mughnī entry | 101 | 37 → **101** | 64 → 0 | every entry of Mughnī's first part; khilāf named |
+| 2b | Particles — each sense | 254 → 389 senses | names only (unchanged) | — | still a name + Mughnī's Arabic line: left |
+| 3 | Iẓhār — a unit's meaning | 100 | 75 → **100** | 25 → 0 | the 25 are ours (marked so), the 75 stay the received tercüme |
+| 5 | The reasons (ʿilal) | 170 | 164 → 164 | 6 → 6 | left |
+| 7 | Lab tiles | 44 | labels (unchanged) | — | left; the three named tools already explain themselves inside |
+| 11 | Kit wording | 5 | — | — | not changed (authored iʿrāb); proposals in 2.5 |
+
+**Totals over rows 1a, 1b, 1c, 2a, 3, 5 (2,255 places): both languages 326 → 1,443; missing 1,929 → 812** — the 812 are the 806 Alfiyya ledger rows (each
+now pointing to its verses' explanation) and the 6 reasons. Every new text is marked `pending-scholarly-review` and shown as «our explanation · awaiting the
+teacher's review» / «açıklama bizimdir · hoca onayı bekliyor».
