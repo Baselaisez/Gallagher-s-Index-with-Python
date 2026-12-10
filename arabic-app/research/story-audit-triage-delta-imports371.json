@@ -1,0 +1,275 @@
+{
+ "tag": "imports371",
+ "wave": "v371-A",
+ "note": "The first batch of the imported story spans (v371-I → v371-A): every contradiction tools/grammar_audit.js listed on the ten new packages, judged by the line. The first run listed 9; one was the author's wording and was corrected in the package (listed under «corrected»: the line on «حَتَّى» in siyar-hammad-wa-al-wadai spoke of «a past verb» without its doer, the adab rule of Qawāʿid bāb 4). The other 8 are judged here: E = the engine is wrong by the books. No C, no undecided. BATCH 2 (the next ten spans, one audit at the end of the batch): the audit listed 16 new records, all on the ten new packages (jumla 1, sign 4, case 4, taalluq 3, mansub 1, inna 3); none on an older package, and the only record gone is the batch-1 adab line already corrected. 15 are E; one is L — «يَأْمُرُكُ», the Risāla print's ḍamma on the kāf of address, kept by the rule that the print's vowels are never changed and remarked on in its iʿrāb (nothing corrected).",
+ "corrected": [
+  {
+   "engine": "adab",
+   "key": "siyar-hammad-wa-al-wadai:1:s7:5",
+   "word": "حَتَّى"
+  }
+ ],
+ "records": [
+  {
+   "engine": "jumla",
+   "key": "tabaqat-shurayh-wa-faras-umar:1:s1:10",
+   "pkg": "tabaqat-shurayh-wa-faras-umar",
+   "ch": "1",
+   "sen": "s1",
+   "word": "يَعْنِي",
+   "verdict": "E",
+   "cite": {
+    "file": "research/sources/qawaid-al-irab-ibn-hisham-matn.txt",
+    "line": 128,
+    "ar": "الثالثة: … المعترضة اللفظ بين شيئين، في التسديد أو في التبيين."
+   },
+   "why": "«يَعْنِي الشَّيْبَانِيَّ» stands between two links of one isnād («عَنْ أَبِي إِسْحَاقَ … عَنِ الشَّعْبِيِّ», both hanging on «أَخْبَرَنَا») to explain the first — a muʿtariḍa between two things «في التبيين», a clause with no seat. The engine offers a ḥāl of «إِسْحَاقَ» or a fresh sentence; neither fits a clause set inside the chain."
+  },
+  {
+   "engine": "sign",
+   "key": "tabaqat-jawhar-fatima:1:s5:4",
+   "pkg": "tabaqat-jawhar-fatima",
+   "ch": "1",
+   "sen": "s5",
+   "word": "تَرُدِّيهِ",
+   "verdict": "E",
+   "why": "«تَرُدِّيهِ» is تَرُدِّي (the doubled رَدَّ with the ya of the woman addressed — one of the five verbs, its nūn dropped after «أَنْ») + the object «هِ»; the engine takes the yāʾ for the verb's own weak last letter and asks for a fatḥa. The five verbs are in nasb by dropping the nūn (Shudhūr, bāb al-iʿrāb)."
+  },
+  {
+   "engine": "case",
+   "key": "tabaqat-abu-ghadira-al-dabbi:1:s2:8",
+   "pkg": "tabaqat-abu-ghadira-al-dabbi",
+   "ch": "1",
+   "sen": "s2",
+   "word": "وَفَدْنَا",
+   "verdict": "E",
+   "why": "«وَفَدْنَا» «we came (as a delegation)»: the past verb with «nā» of the doers is built on sukūn (وَفَدْنَا); the engine's cell «وَفَدنَا» leaves the dāl bare, as if «nā» were the object («he came to us») — the next words «إِلَى عُمَرَ … فِي وَفْدِ بَنِي ضَبَّةَ» make the speakers the ones who came."
+  },
+  {
+   "engine": "case",
+   "key": "tabaqat-shurayh-wa-faras-umar:1:s13:3",
+   "pkg": "tabaqat-shurayh-wa-faras-umar",
+   "ch": "1",
+   "sen": "s13",
+   "word": "لَأَوَّلُ",
+   "verdict": "E",
+   "why": "«لَأَوَّلُ» is the noun أَوَّل (the predicate of «إِنَّ» with the lām moved onto it, annexed to «يَوْمٍ»); the engine reads it as the form-II past verb أَوَّلَ «to interpret» and asks for a final fatḥa."
+  },
+  {
+   "engine": "case",
+   "key": "tabaqat-shurayh-wa-faras-umar:1:s13:4",
+   "pkg": "tabaqat-shurayh-wa-faras-umar",
+   "ch": "1",
+   "sen": "s13",
+   "word": "يَوْمٍ",
+   "verdict": "E",
+   "why": "«يَوْمٍ» is the second term of the iḍāfa after «أَوَّلُ» («the first day»), so in jarr; the engine, having read «لَأَوَّلَ» as a verb, makes «يَوْمَ» a ẓarf in nasb."
+  },
+  {
+   "engine": "taalluq",
+   "key": "siyar-hammad-wa-al-wadai:1:s7:8",
+   "pkg": "siyar-hammad-wa-al-wadai",
+   "ch": "1",
+   "sen": "s7",
+   "word": "عِنْدَ",
+   "verdict": "E",
+   "why": "«أَوْدَعَهَا الْقَاضِي عِنْدَ أَمِينٍ» — «deposited them with a trustworthy man»: «عِنْدَ» hangs on the verb «أَوْدَعَ»; the engine hangs it on «الْقَاضِي», the verb's doer, a noun used as a title here (it governs nothing in this clause)."
+  },
+  {
+   "engine": "taalluq",
+   "key": "tabaqat-abu-ghadira-al-dabbi:1:s4:8",
+   "pkg": "tabaqat-abu-ghadira-al-dabbi",
+   "ch": "1",
+   "sen": "s4",
+   "word": "خَلْفَ",
+   "verdict": "E",
+   "why": "«فَإِذَا أَنَا خَلْفَ عُمَرَ» — after the «إِذَا» of surprise a new nominal sentence begins: «أَنَا» its mubtadaʾ, the ẓarf «خَلْفَ» hanging on its omitted khabar; the engine reaches back past «إِذَا» to the verb of the previous clause «فَوَثَبْتُ»."
+  },
+  {
+   "engine": "taalluq",
+   "key": "tabaqat-jawhar-fatima:1:s13:3",
+   "pkg": "tabaqat-jawhar-fatima",
+   "ch": "1",
+   "sen": "s13",
+   "word": "بَيْنَ",
+   "verdict": "E",
+   "why": "«فَقَسَمَهُ يَزِيدُ بَيْنَ أَهْلِهِ وَوَلَدِهِ» — «بَيْنَ» hangs on «قَسَمَ» (he divided it among); the engine hangs it on «يَزِيدُ», a proper name, which can carry no ẓarf."
+  },
+  {
+   "engine": "jumla",
+   "key": "siyar-ibn-al-mubarak-inda-hammad-ibn-zayd:1:s1:6",
+   "pkg": "siyar-ibn-al-mubarak-inda-hammad-ibn-zayd",
+   "ch": "1",
+   "sen": "s1",
+   "word": "بَلَغَنِي",
+   "verdict": "E",
+   "why": "«قَالَ أَحْمَدُ بْنُ سِنَانٍ الْقَطَّانُ: بَلَغَنِي …» — «الْقَطَّانُ» is a naʿt of «أَحْمَدُ», the doer of «قَالَ»; «بَلَغَنِي …» is what he said (maqūl al-qawl, in the seat of nasb). The engine makes it the khabar of «الْقَطَّانُ» as if that were a mubtadaʾ; no mubtadaʾ stands here.",
+   "batch": 2
+  },
+  {
+   "engine": "sign",
+   "key": "siyar-al-mubariz-bi-tarasus:1:s3:8",
+   "pkg": "siyar-al-mubariz-bi-tarasus",
+   "ch": "1",
+   "sen": "s3",
+   "word": "بِطَرَسُوسَ",
+   "verdict": "E",
+   "why": "«بِطَرَسُوسَ» — a foreign town name, a diptote (ʿalamiyya and ʿujma), in jarr by the fatḥa standing for the kasra; the print itself writes the fatḥa. The engine takes it as a sound noun with kasra.",
+   "batch": 2
+  },
+  {
+   "engine": "sign",
+   "key": "siyar-ibn-al-mubarak-wa-al-sufiyya:1:s1:23",
+   "pkg": "siyar-ibn-al-mubarak-wa-al-sufiyya",
+   "ch": "1",
+   "sen": "s1",
+   "word": "بِمَنْبِجَ",
+   "verdict": "E",
+   "why": "«بِمَنْبِجَ» — a foreign town name, a diptote, in jarr by the fatḥa; the print writes the fatḥa. The engine takes it as sound.",
+   "batch": 2
+  },
+  {
+   "engine": "sign",
+   "key": "tabaqat-ghulam-muallam:1:s2:6",
+   "pkg": "tabaqat-ghulam-muallam",
+   "ch": "1",
+   "sen": "s2",
+   "word": "لِعُقْبَةَ",
+   "verdict": "E",
+   "why": "«لِعُقْبَةَ» — a masculine name ending in tāʾ marbūṭa, a diptote (ʿalamiyya and taʾnīth lafẓī), in jarr by the fatḥa. The engine takes it as sound.",
+   "batch": 2
+  },
+  {
+   "engine": "sign",
+   "key": "tabaqat-ghulam-muallam:1:s12:3",
+   "pkg": "tabaqat-ghulam-muallam",
+   "ch": "1",
+   "sen": "s12",
+   "word": "فِيهِ",
+   "verdict": "E",
+   "why": "«مِنْ فِيهِ» — «فِي» here is «فَم» annexed, one of the five nouns (فُوهُ / فَاهُ / فِيهِ), in jarr by the yāʾ. The engine reads the word as the preposition-shaped form with kasra.",
+   "batch": 2
+  },
+  {
+   "engine": "case",
+   "key": "siyar-abu-hanifa-wa-al-mansur:1:s3:3",
+   "pkg": "siyar-abu-hanifa-wa-al-mansur",
+   "ch": "1",
+   "sen": "s3",
+   "word": "يَأْمُرُكُ",
+   "verdict": "L",
+   "why": "«يَأْمُرُكُ» — the ḍamma on the kāf of address is the Risāla print's own vowel; by the Siyar rule the print's vowels are never changed, so it stays, and the iʿrāb line already says the kāf of a man addressed properly takes fatḥa («يَأْمُرُكَ», as the engine reads). The written vowel is the slip; nothing is corrected in the package — it is on the hoca list.",
+   "batch": 2
+  },
+  {
+   "engine": "case",
+   "key": "siyar-al-mubariz-bi-tarasus:1:s2:9",
+   "pkg": "siyar-al-mubariz-bi-tarasus",
+   "ch": "1",
+   "sen": "s2",
+   "word": "سِنَانٍ",
+   "verdict": "E",
+   "why": "«سِنَانٍ» — fiʿāl from س ن ن, its nūn a root letter, so no added alif-nūn: the name is fully declined, in jarr with tanwīn, and the print writes «سِنَانٍ». The engine treats it as a diptote ending in -ān («سِنَانَ»).",
+   "batch": 2
+  },
+  {
+   "engine": "case",
+   "key": "siyar-al-mubariz-bi-tarasus:1:s4:9",
+   "pkg": "siyar-al-mubariz-bi-tarasus",
+   "ch": "1",
+   "sen": "s4",
+   "word": "رُومِيٌّ",
+   "verdict": "E",
+   "why": "«خَرَجَ رُومِيٌّ» — «رُومِيٌّ» is the doer of the intransitive «خَرَجَ», in rafʿ. The engine wants an object in nasb («رُومِيًّا»).",
+   "batch": 2
+  },
+  {
+   "engine": "case",
+   "key": "siyar-ibn-al-mubarak-inda-hammad-ibn-zayd:1:s1:4",
+   "pkg": "siyar-ibn-al-mubarak-inda-hammad-ibn-zayd",
+   "ch": "1",
+   "sen": "s1",
+   "word": "سِنَانٍ",
+   "verdict": "E",
+   "why": "«سِنَانٍ» — as in siyar-al-mubariz-bi-tarasus 1:s2:9: the nūn is a root letter, the name is declined, the print writes the tanwīn. The engine takes it as a diptote.",
+   "batch": 2
+  },
+  {
+   "engine": "taalluq",
+   "key": "siyar-mafawiz-al-isnad:1:s8:2",
+   "pkg": "siyar-mafawiz-al-isnad",
+   "ch": "1",
+   "sen": "s8",
+   "word": "بَيْنَهُ",
+   "verdict": "E",
+   "why": "«بَيْنَهُ وَبَيْنَ النَّبِيِّ … مَفَاوِزُ» — «بَيْنَ» is the fronted predicate of «مَفَاوِزُ» (a ẓarf mustaqarr hanging on an omitted «كَائِنَةٌ»), inside what is said. The engine hangs it on «قَالَ», outside the quoted sentence.",
+   "batch": 2
+  },
+  {
+   "engine": "taalluq",
+   "key": "tabaqat-ghulam-muallam:1:s4:5",
+   "pkg": "tabaqat-ghulam-muallam",
+   "ch": "1",
+   "sen": "s4",
+   "word": "عِنْدَكَ",
+   "verdict": "E",
+   "why": "«هَلْ عِنْدَكَ مِنْ لَبَنٍ» — «عِنْدَ» is the fronted predicate of «لَبَنٍ» (after the extra «مِنْ»), inside the question. The engine hangs it on «قَالَا», outside what is said.",
+   "batch": 2
+  },
+  {
+   "engine": "taalluq",
+   "key": "tabaqat-ghulam-muallam:1:s6:8",
+   "pkg": "tabaqat-ghulam-muallam",
+   "ch": "1",
+   "sen": "s6",
+   "word": "عِنْدَكَ",
+   "verdict": "E",
+   "why": "«هَلْ عِنْدَكَ مِنْ جَذَعَةٍ» — as 1:s4:5: the fronted predicate inside the question; the engine hangs it on «قَالَ».",
+   "batch": 2
+  },
+  {
+   "engine": "mansub",
+   "key": "siyar-kisa-abi-hanifa:1:s7:16",
+   "pkg": "siyar-kisa-abi-hanifa",
+   "ch": "1",
+   "sen": "s7",
+   "word": "هَيُوبًا",
+   "verdict": "E",
+   "why": "«كَانَ أَبِي جَمِيلًا، تَعْلُوهُ سُمْرَةٌ، حَسَنَ الْهَيْئَةِ، كَثِيرَ التَّعَطُّرِ، هَيُوبًا» — a run of predicates of «كَانَ»; «هَيُوبًا» is one more of them, like «حَسَنَ» and «كَثِيرَ» before it. The engine offers a ḥāl after the clause «تَعْلُوهُ سُمْرَةٌ», breaking the series.",
+   "batch": 2
+  },
+  {
+   "engine": "inna",
+   "key": "siyar-ibn-al-mubarak-inda-hammad-ibn-zayd:1:s1:7",
+   "pkg": "siyar-ibn-al-mubarak-inda-hammad-ibn-zayd",
+   "ch": "1",
+   "sen": "s1",
+   "word": "أَنَّ",
+   "verdict": "E",
+   "why": "«بَلَغَنِي أَنَّ ابْنَ الْمُبَارَكِ أَتَى …» — the أَنَّ-clause is the doer of «بَلَغَ» (a maṣdar in the seat of rafʿ), so the hamza takes fatḥa; «قَالَ» governs the whole sentence «بَلَغَنِي …», not the أَنَّ. The engine wants the kasra of a quotation.",
+   "batch": 2
+  },
+  {
+   "engine": "inna",
+   "key": "tabaqat-ibrahim-al-taymi-fi-al-sijn:1:s2:6",
+   "pkg": "tabaqat-ibrahim-al-taymi-fi-al-sijn",
+   "ch": "1",
+   "sen": "s2",
+   "word": "أَنَّ",
+   "verdict": "E",
+   "why": "«كَانَ سَبَبُ حَبْسِ … أَنَّ الْحَجَّاجَ طَلَبَ …» — the أَنَّ-clause is the predicate of «كَانَ» (a maṣdar), so fatḥa; no verb of saying governs it. The engine wants kasra.",
+   "batch": 2
+  },
+  {
+   "engine": "inna",
+   "key": "tabaqat-said-wa-al-sakran:1:s4:2",
+   "pkg": "tabaqat-said-wa-al-sakran",
+   "ch": "1",
+   "sen": "s4",
+   "word": "أَنَّ",
+   "verdict": "E",
+   "why": "«لَوْ أَنَّ رَجُلًا وَجَدَ …» — after «لَوْ» the hamza is always opened (the maṣdar the doer of an omitted «ثَبَتَ», or a mubtadaʾ); the engine wants the kasra of a quotation because «فَقُلْتُ:» precedes the sentence.",
+   "batch": 2
+  }
+ ]
+}

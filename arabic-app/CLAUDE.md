@@ -21165,3 +21165,150 @@ draws ch. 112 alone (6) and the window (41) arrives a frame later — on HEAD's 
 In repro.js the jump's task is now renderStory 12–18 + scroll 43–72 ms vs the release's 15–43 + 32–73; what remains above the release
 is the layout of the 13 more chapter heads and pills (the window's design), not drawing. **Not done**: the review note's jump left drawing
 its window in its task; the deferred frames themselves (≤ RENDER_BATCH sentences per frame, ~10 ms budget) not separately timed.
+
+## v371-A — the imported stories, first batch
+
+The owner (2026-12-10): «new stories important with speed». v371-I imported 29 story spans verbatim (17 of Ibn Saʿd's «الطبقات الكبرى», 12 of
+al-Dhahabī's «سير أعلام النبلاء»; `research/story-imports-2026-12-10.md` / `.json`) without analysing them. This wave made the first ten of them —
+the lower proposed levels first, from both books — into finished packages at the house's Ṭabaqāt / Siyar standard. Worktree `tmp/a371`,
+scratch `v371/a/` (PROGRESS.md; `bin/` = the v358 lookups re-pointed: `lk.py` lemma → keys, `kc.py` key free?, `ex.py` how the shelf
+parsed a form, `level371.py` the level index; `audit1.*`, `levels.txt`, `refit.log`, `sub*.log`).
+
+- **The kit** `tools/authoring/imports371_common.py` (re-exports the whole Ṭabaqāt DSL of `tabaqat_common.py`): `finish()` = the
+  Khaṣāʾiṣ / Ṭabaqāt finish with the SIBLING set narrowed to the 29 import slugs — a key one of these packages coins may be reused by another
+  of them for the same lemma; a key any older package holds can never be re-declared (the global-claim assert fired three times while
+  authoring: `wara` = وَرَاءَ, `wadia` = وَضِيعَة, `qari` = قَارٍ → `wara-piety`, `wadia-deposit`, `qari-reader`). **The span guard**: every
+  package's words, vowels stripped, EQUAL its imported span's words (`research/sources/<slug>-src.txt`) one for one — not «are found in»:
+  no word moved, added or dropped. **`siyar_layers()`**: every mark the Risāla page writes is kept, only the shelf's declared spellings
+  touch one (no sukūn on a madd letter, an alif's fatḥa / tanwīn / shadda on the letter before it, the qamarī lām's and «بْن»'s sukūn, the
+  dagger alif, the Name); every letter we vowel is returned word by word and the attribution lists them (the script asserts no printed
+  vowel changed). **`witness_diff()`**: the span word by word against the Dār al-Ḥadīth print (`-witness.txt`); a difference would be listed
+  in the attribution and the Risāla reading kept — the four Siyar spans of this batch agree with their witness in every word.
+  `manifest_tabaqat()` (tabaqat_common's, dated, the import named) / `manifest_siyar()` (the two layers, the witness, the hoca list).
+  Helpers: `AKHBARANI`, `KUNNA`, `INNI`, `MAN_Q`, `MA_Q`, `AYYUHA` / `AYY_NAAT`, `ANNA_ISNAD`, `ISM_LA`, `BI_HADHA`, `HADHA` / `HADHIHI`,
+  `AMIR_MUMININ`, `HEAD_DH` (al-Dhahabī's «X: حدثني» shorthand, the siyar-ibn-al-mubarak line), `SEGLEX` (the lām of an oath's answer
+  segmented `lam-qasam`), roles `isminna-anna` / `khinna-anna` / `mustathna`, and `LIKE(key, subs)` — a new verb's paradigm from a stored
+  one of its bāb with only the CELLS rewritten, radical by radical (FROM_PARADIGM's letter swap would also rewrite «تُمَا / تُمْ» and the
+  bāb's own text when a radical is م or ل): بَرِئَ from ظَمِئَ.
+- **The ten packages** (99 sentences, 751 tokens, 43 new keys; each `tools/authoring/author_<slug with _>.py` is the source of truth;
+  one chapter each; every khabar whole with its isnād; NO correction anywhere; all `pending-scholarly-review`, published 2026-12-10):
+
+  | slug | book · vol:page | level (proposed → measured) | sentences / tokens |
+  |---|---|---|---|
+  | `tabaqat-umar-wa-jariya-hazila` | Ibn Saʿd 3:210 (ʿUmar) | 2 → **2** (2.39) | 11 / 61 |
+  | `tabaqat-shurayh-wa-faras-umar` | Ibn Saʿd 6:183 (Shurayḥ) | 2 → **3** (2.64) | 13 / 69 |
+  | `tabaqat-abu-ghadira-al-dabbi` | Ibn Saʿd 6:207 | 2 → **3** (3.35) | 11 / 73 |
+  | `tabaqat-ata-yunsitu` | Ibn Saʿd 6:21 (ʿAṭāʾ) | 3 → **4** (3.68) | 8 / 77 |
+  | `tabaqat-shurayh-yaqdi-ala-ibnih` | Ibn Saʿd 6:184–185 | 3 → **4** (3.60) | 10 / 87 |
+  | `tabaqat-jawhar-fatima` | Ibn Saʿd 5:307 (ʿUmar II) | 3 → **3** (3.01) | 13 / 100 |
+  | `siyar-ibn-al-mubarak-fi-al-kuttab` | Siyar 8:393 | 2 → **3** (3.11) | 10 / 62 |
+  | `siyar-hammad-wa-al-wadai` | Siyar 6:403 (Abū Ḥanīfa's entry) | 3 → **4** (4.06) | 7 / 62 |
+  | `siyar-sabat-alaf-dirham` | Siyar 8:386 | 3 → **4** (4.16) | 8 / 77 |
+  | `siyar-ibn-al-mubarak-inda-malik` | Siyar 8:420 | 3 → **4** (3.83) | 8 / 83 |
+
+  No Qurʾān or ḥadīth stands inside these ten (the manifest's quotations are all in the spans left). The Siyar packages shelve on
+  «الْأَخْبَار وَالتَّرَاجِم» (`^siyar-`), the Ṭabaqāt ones on «مِنَ الطَّبَقَاتِ الْكُبْرَى» (`^tabaqat-`) — no shelf code changed.
+- **Levels measured** (scratch `level371.py` = v358-T's index; the eight v358 packages reproduce 2.43 … 7.27 exactly; isnād sentences
+  left out — for the batch also a chain line ending «قَالَ:» with «عَنْ / سَمِعْتُ / بْن» in it): eight of the ten moved UP one level from
+  the import's proposal (committed as one change, 0730621). The Ṭabaqāt and the Siyar are harder than their length suggests: the
+  glossary levels of the names and the isnād's words.
+- **For the hoca** (each manifest lists its own, en + tr): the e-text's «عرفة» (shurayh-wa-faras-umar s13; the sense wants «عَرَفَهُ»; KEPT
+  with its letters and UNVOWELLED, no correction without a witness); «اهله» written أَهْلِهِ with the same letters (jawhar, shurayh-yaqdi; the
+  v358 precedent); hazila: «هُزَالًا» tamyīz or mafʿūl li-ajlih, «عَمَلُكَ» the doer of an understood verb or a mubtadaʾ, «أَغُرُّكَ مِنْ وَلَدِكَ»'s
+  sense; abu-ghadira: the names غُدَيْرَة / خَصَفَة vowelled by us, «فَقَضَوْا» active, «عَلَى رَاحِلَتِهِ» khabar or ḥāl; ata: «لَأَنَا أَعْلَمُ بِهِ
+  مِنْهُ» (lām of the opening, ḥāl), «وَلَعَسَى» (the lām of an understood oath on a rigid verb, عَسَى complete), «كَأَنِّي» ḥāl or second
+  object; shurayh-yaqdi: «مِثْلَهُمْ» tamyīz (the bare letters allow «مِثْلِهِمْ»), «وَلٰكِنَّ اللهَ» with its shadda (the light «وَلٰكِنِ اللهُ» is
+  allowed), the speaker of «وَاللهِ لَوْ لَمْ أَتَقَدَّمْ», «أَنَّ الْقَضَاءَ» by a dropped «بِ»; jawhar: the maṣdar after «إِمَّا» a khabar of an omitted
+  «الْأَمْرُ», «وَأَرْجِعُ … !» a question with its hamza understood; kuttab: «خُطْبَةً» mafʿūl muṭlaq, «وَمَا عَلَيَّ» a question of denial;
+  hammad: «الْحَاكِم» = «الْقَاضِي», «حَتَّى» before a past verb; sabat: «كَمِ الدَّيْنُ» (kam the fronted khabar), «فَأَجِزْ» (to pass a sum);
+  inda-malik: the deputy doer «لِعَبْدِ اللهِ», «تَزَحْزَحَ» a ḥāl, «أَوْ» the narrator's doubt.
+- **Shared entries listed for the owner — NOT changed** (each reused as it is; where this story's sense differs, a GLOSS_HERE gives the
+  package its own gloss, the house practice): `hati` (shudhur-al-dhahab) glosses «هَاتِ» «a noun-verb of command (ism fiʿl)», while the
+  Shudhūr matn puts it under the amr — «أَوْ أَمْرٌ … مَعَ قَبُولِ يَاءِ الْمُخَاطَبَةِ كَقُومِي وَمِنْهُ هَاتِ وَتَعَالَ» (shudhur-al-dhahab 1:s5): the
+  two batch stories parse it as a rigid imperative VERB by the matn; `ajaza-permit` glosses «to permit» where sabat-alaf's «فَأَجِزْ لَهُ» is «pass
+  / pay out (a sum)»; `jariya` is «the ship» (a new key `jariya-girl` carries «girl»); `fadl-alam` is Badīʿ al-Zamān's kunya (v358's
+  ahad-ahad already reused it for ʿĀrim's father).
+- **The audit** (`tools/grammar_audit.js`, the whole shelf, 8.5 min): 9 records on the ten; one was the author's wording (hammad s7 «حَتَّى»:
+  its line spoke of «a past verb» without a doer — the adab rule of Qawāʿid bāb 4) and was reworded; the other 8 are judged in
+  `research/story-audit-triage-delta-imports371.json`, all E (the engine wrong by the books): the muʿtariḍa «يَعْنِي الشَّيْبَانِيَّ» offered as
+  ḥāl / mustaʾnafa (Qawāʿid l. 128 «المعترضة … بين شيئين … في التبيين»); SignEngine reads «تَرُدِّيهِ» (five verbs + object) as a weak-final
+  verb; the case layer drops «وَفَدْنَا»'s sukūn, reads «لَأَوَّلُ» as the verb أَوَّلَ and so makes «يَوْمٍ» a ẓarf; TaalluqEngine hangs «عِنْدَ» on
+  the doer «الْقَاضِي», «خَلْفَ» across «إِذَا» of surprise, «بَيْنَ» on the name «يَزِيدُ».
+- **Smoke** «v371-A — the imported stories, first batch …» (a marked block after «v358 — the Ṭabaqāt's stories»): the ten on their shelves
+  with counts and measured levels; every shelved import pinned by the table (a later batch adds its rows); each package's words = its span's;
+  for the Siyar every printed vowel kept (the layers ported to the page check) and every vowel of ours named in the note, the two layers and
+  the witness stated (and «the same words» only when the witness agrees); Ibn Saʿd / al-Dhahabī, isnād, no correction, hoca list en + tr, the
+  import named, pending; every key an older package holds reused with its lemma; the delta file's 8 records judged. **Older checks
+  changed**: «v358 — the Ṭabaqāt's stories» and «v333 — the received imports» keep their exact shelves by filtering the import slugs out
+  (they keep their eight / four).
+- **Finish** (2026-12-10): validators 0 errors on the ten; `check_i18n.py` clean; `inventory.py --check` OK — irab / translation-glossary
+  hashes changed 0, no text hash changed, additions only (the ten stories, and other waves' pending additions; `--write` left to the
+  orchestrator as v356-G says); refit chain exit 0 (25 min; irab_model 2,502 weights over 81,996 rows, 127 texts, held-out 65.4 / 80.6; bab
+  model held-out 62.2 %); `local_gate.sh --quick` OK. Smoke subset (`SMOKE_ONLY` = v371-A | v358 Ṭabaqāt | v356 | v341 door; it matches no
+  locked check): run 1 — v341 PASS (door 1,545 ms), v356 PASS, v358 PASS, v371-A FAIL («ibn Saʿd» is lower-case in the kit's source line;
+  the check's regex fixed); run 2 — v371-A PASS, v358 PASS, v356 PASS, v341 FAIL on timing alone (best of three 2,043 ms > 1,800 at load
+  5.2; run 1 passed). **The door, paired A/B** (scratch `door/door.js` of v371-T, fresh profiles at 4×, today against the dev head before the
+  batch 07b8820): door ×0.95 / ×1.19 / ×1.12 (5, 5, 7 pairs, loads 5.8–7.4), a first story's open ×1.16 / ×1.03 / ×1.08; the core slice grew
+  10.5 KB raw (3.2 KB gz, +0.6 %), app.js byte-identical — the bodies are lazy like every story's.
+- **Not run, by the brief (the older checks the ten move)** — re-measure the v333 way before the full gate: v339's ceiling taʿalluq exact ≤ 211
+  (the audit now counts 214; the three ẓarf records above are this batch's), the v345 taʿalluq and v353-I ceilings (+3, the same), v345's
+  SignEngine miss (+1, «تَرُدِّيهِ»), v345-D's case contra (+3: «وَفَدْنَا», «لَأَوَّلُ», «يَوْمٍ»); «v333 — the received imports» was edited (its
+  akhbar shelf filters the import slugs) and not run.
+- **What is left of the 29** (19, in the manifest's order of level): L3 `siyar-ibn-al-mubarak-inda-hammad-ibn-zayd`, `tabaqat-said-wa-al-sakran`;
+  L4 `siyar-mafawiz-al-isnad` (the Muqaddima saying), `siyar-ibn-al-mubarak-wa-al-sufiyya`, `tabaqat-said-yuzawwiju-ibnatahu`,
+  `tabaqat-ibrahim-al-taymi-fi-al-sijn`, `siyar-kisa-abi-hanifa`, `tabaqat-ghulam-muallam` (ḥadīth inside), `siyar-abu-hanifa-wa-al-mansur`,
+  `siyar-al-mubariz-bi-tarasus`, `tabaqat-dar-al-taam`, `tabaqat-umar-wa-al-fitam`; L5 `tabaqat-taam-umar`, `tabaqat-uways-ala-shatt-al-furat`
+  (al-Dukhān 44:1–3, 6), `tabaqat-umar-wa-mutammim`, `tabaqat-umm-sulaym-wa-abu-talha` (ḥadīth), `siyar-abu-hanifa-yatruku-al-kalam`; L6
+  `siyar-ya-abid-al-haramayn` (verse, ḥadīth, Āl ʿImrān 3:169), `tabaqat-said-wa-abd-al-malik`. The kit takes them as they are: a new
+  script per span, its rows added to the smoke check's table (the check refuses a shelved import it does not pin). Expect the measure to
+  lift their proposed levels too.
+- **The older checks the batch moves (v371-A follow-up, 2026-12-10)** — run on this tree and on the reader of 07b8820 (the dev head before
+  the batch), compared token by token (scratch `older/probe.js`): **taʿalluq** (GrammarAudit339) 1,047 / 240 / 211 (agree / contra / exact) →
+  1,057 / 243 / 214 — the three new are exactly the batch's E records (hammad 1:s7:8 «عِنْدَ», abu-ghadira 1:s4:8 «خَلْفَ», jawhar 1:s13:3 «بَيْنَ»),
+  none gone, no other new. The three count pins on it (v339 exact ≤ 211; v345 «taʿalluq by the books» and v353-I contra ≤ 240 / exact ≤ 211)
+  are now **rate pins** (rate371) at the measured fraction over the judged statements (agree + contra): contra 243 / 1,300, exact 214 / 1,300;
+  the floors (agree ≥ 735, v339's 600) stay. All three PASS; «v333 — the received imports» (its filter) PASS. **v345-D** (DabtEngine.grade
+  'endings', already a rate pin 360 / 96,731): 360 / 96,731 → 360 / 97,480, PASS — but the SET moved: +3 the batch's («وَفَدْنَا»، «لَأَوَّلُ»،
+  «يَوْمٍ», judged E) and −3 older ones the new corpus answered (al-usul-al-munifa 24:s7:11 «بْن», 2:s26:2 «مَيْمُون», talkhis-al-miftah
+  75:s13:9 «رَاجِعُونَا» — the lexicon now holds the batch's مَيْمُون, رَاجَعَ and its many «بْن»); no pin moved for it. **v345 SignEngine (already a
+  rate pin 67 / 39,351) FAILS: 68 / 39,693** — the one new miss is the batch's «تَرُدِّيهِ» (jawhar 1:s5:4, judged E). NOT re-pinned (rate371:
+  never looser). The engine's slip is one character: the five-verbs test `ِي$` in `SignEngine.classify` (and `sign.py`'s twin) does not
+  allow the shadda that NFC puts after the kasra of a doubled stem (تَرُدِّي → «ِّي»); `ِّ?ي$` in both twins would read it — an engine
+  change for the owner / v371-E to take (the page and the Python twin together), or a decision to re-pin.
+- **Batch 2 (v371-A, 2026-12-10)** — the next ten spans in the manifest's order of level, one script and one commit each, the same kit and
+  guards: `siyar-ibn-al-mubarak-inda-hammad-ibn-zayd` (L3), `tabaqat-said-wa-al-sakran` (L4), `siyar-mafawiz-al-isnad` (L3),
+  `siyar-ibn-al-mubarak-wa-al-sufiyya` (L4), `tabaqat-said-yuzawwiju-ibnatahu` (L4), `tabaqat-ibrahim-al-taymi-fi-al-sijn` (L4),
+  `siyar-kisa-abi-hanifa` (**L6**), `tabaqat-ghulam-muallam` (L4), `siyar-abu-hanifa-wa-al-mansur` (L4), `siyar-al-mubariz-bi-tarasus` (L4) —
+  112 sentences, 1,126 tokens. Levels are the v358 index (scratch `level371.py`): seven keep the proposal; mafawiz 4 → 3 (its isnād sentence
+  is out of the count), sakran 3 → 4, kisa 4 → 6 (index 6.40: four long portrait sentences, msl 15.7, ~4 hard constructions per sentence,
+  mostly kāna's predicates) — flagged for the owner, who may prefer to cap it. **Qurʾān / ḥadīth inside**: `QH(slug)` in the kit takes the
+  import entry's `quran_hadith` and puts its reference VERBATIM in the iʿrāb of the quotation's first token, in a «QURʾĀN / ḤADĪTH INSIDE»
+  extra of the about note (en / tr / ar), and on the hoca list as «… — TO BE CHECKED: ref»; the wording stays letter for letter. Batch 2 has
+  two: the athar in mafawiz (Ibn al-Mubārak's saying; Muslim's Muqaddima) and the ḥadīth in ghulam-muallam (the Prophet's words; Aḥmad's
+  Musnad). The smoke check asserts all three places for every entry that has one. **The witness's signs**: Dār al-Ḥadīth writes the taṣliya
+  «ﷺ» and the taraḥḥum «﵀» as single signs; the kit (and the smoke check) read them as their words, so they are not counted as differences
+  (no batch-1 witness has them; the batch-1 packages rebuild byte-identical). Recorded witness differences: sufiyya «عشرين» missing in the
+  witness; mansur «أويس» / «أوليس»; mubariz the witness lacks al-Dhahabī's lead line «قد أسلفنا …». Print vowels kept and remarked on:
+  «عَشْرَةَ» (sukūn on the shīn), «يَأمُرُكُ» (ḍamma on the kāf), «خَجلْتَنِي» completed on its bare jīm. Ṭabaqāt e-text ى/ي spellings written with
+  the same letters (v358 precedent): «صلى» → صَلِّي, «إلي» → إِلَيَّ, «فأتي» → فَأُتِيَ, «فألقى» → فَأُلْقِيَ (passives; on the hoca list).
+  **One audit at the end of the batch** (`tools/grammar_audit.js`, 8 min): 16 new records, all on the ten packages (jumla 1, sign 4, case 4,
+  taalluq 3, mansub 1, inna 3), none on an older package; the only record gone is batch 1's corrected adab line. 15 E, 1 L («يَأْمُرُكُ», the
+  print's own vowel, kept by rule) — in the delta file (24 records). **One refit** (25 min): irab model 2,499 weights over 83,008 rows, 137
+  texts, held-out 65.3 / 80.6; bab model held-out 61.0 % (62.2 % after batch 1). The quick gate's tasrif shelf test caught the package's
+  unmerged imperative «اِصْطَفِفْ» (the shelf writes a doubled verb's imperative merged, اِصْطَفَّ) — fixed. `local_gate.sh --quick` OK;
+  `inventory.py --check` OK, 0 iʿrāb / gloss hashes changed. Smoke subset (`^(v371-A — the imported|v358 — the Ṭabaqāt|v356 — nothing is
+  lost|v333 — the received imports)`, no locked check matched): all four PASS (20 spans, 211 sentences, 1,877 tokens, 2 quotations marked).
+  **The older checks batch 2 moves** (run on this tree and on the readers of 07b8820 and of batch 1, 10698bd): clause maḥall contra 129 → 130
+  (the batch's «بَلَغَنِي», E) — the count pins «≤ 129» in «v339 — clause maḥall against the authored lines» and «v345 — the framed clause»
+  are now rate pins at 130 / 2,531 (both PASS; exact ≤ 22 did not move). Taʿalluq 246 / 1,320 and exact 217 / 1,320 (+3, the batch's
+  «بَيْنَهُ», «عِنْدَكَ» ×2) and DabtEngine 364 / 98,604 (+4) stay under their rate pins — PASS. **Two rate pins FAIL and are NOT loosened**
+  (rate371: never looser): v345 SignEngine 72 / 40,210 (+4 now: the diptote names «بِطَرَسُوسَ», «بِمَنْبِجَ», «لِعُقْبَةَ» read as sound, and «فِيهِ» = فَم
+  of the five nouns; on top of batch 1's «تَرُدِّيهِ») and v345 إِنَّ / أَنَّ 22 / 1,304 against 19 / 1,281 (+3: أَنَّ after «لَوْ», as kāna's
+  predicate, as the doer of «بَلَغَ» — the engine wants the kasra of a quotation because a «قَالَ:» stands earlier). Both are the engines' to
+  fix (SignEngine's diptote / five-noun reading; InnaEngine's seat after لَوْ and as a maṣdar), or the owner's to re-pin. **Door A/B** (fresh
+  profiles, 4×, paired): today / batch 1 ×1.04 and ×1.01 door, ×0.83 / ×0.89 first open (loads 4.4, 3.8); today / 07b8820 ×0.95 door, ×0.83
+  open (load 5.0); the core slice +11.6 KB raw over batch 1 (+3.4 KB gz), app.js identical.
+- **What is left of the 29 after batch 2** (9): L4 `tabaqat-dar-al-taam`, `tabaqat-umar-wa-al-fitam`; L5 `tabaqat-taam-umar`,
+  `tabaqat-uways-ala-shatt-al-furat` (al-Dukhān 44:1–3, 6), `tabaqat-umar-wa-mutammim`, `tabaqat-umm-sulaym-wa-abu-talha` (ḥadīth),
+  `siyar-abu-hanifa-yatruku-al-kalam`; L6 `siyar-ya-abid-al-haramayn` (verse, ḥadīth, Āl ʿImrān 3:169), `tabaqat-said-wa-abd-al-malik`. `QH()`
+  marks their quotations; a verse wants its «•» and the v371-A check's «no verse mark» rule relaxed for those packages.
