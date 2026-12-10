@@ -55,7 +55,7 @@ def witness_text(slug):
     out = []
     for l in (ROOT / "research/sources" / (slug + "-witness.txt")).read_text(encoding="utf-8").split("\n"):
         if not l.strip() or l.startswith("#") or l.strip() == "[…]": continue
-        out.append(l)
+        out.append(l.replace("ﷺ", " صلى الله عليه وسلم "))   # the witness's taṣliya sign read as its words (batch 2; no batch-1 witness has it)
     return "\n".join(out)
 def _words(text):
     """the span's words as printed (footnote marks «(١)», hyphens and bare punctuation out; a word keeps its own vowels)"""
@@ -303,3 +303,21 @@ def ISM_LA(full, lex, p=None, note=("", "", "")):
         "اسْمُ لَا النَّافِيَةِ لِلْجِنْسِ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ نَصْبٍ، لِأَنَّهُ مُفْرَدٌ نَكِرَةٌ" + note[0] + ".",
         "The noun of the لَا that denies the kind: built on fatḥa, in the seat of nasb — a single indefinite noun, so it takes no tanwin" + note[1] + ".",
         "Cinsi nefyeden lâ'nın ismi: müfred nekre olduğu için fetha üzere mebnî, mahallen mansûb" + note[2] + ".", punct=p)
+
+# ---- batch 2: a Qurʾān verse, ḥadīth or athar inside a span (the manifest's «quran_hadith», its reference given exactly) ----------------
+QH_KIND = {"athar": ("أَثَرٌ", "an athar (a saying of an early authority)", "bir eser (selefin sözü)"),
+           "hadith": ("حَدِيثٌ", "a ḥadīth (the Prophet's words)", "bir hadis (Peygamber'in sözü)"),
+           "quran": ("آيَاتٌ مِنَ الْقُرْآنِ", "Qurʾān", "Kur'ân âyetleri")}
+def QH(slug, i=0):
+    """(note on the quotation's first token, attribution extras (en, tr, ar), hoca entry) for the i-th «quran_hadith» of the import entry —
+    the reference is the manifest's, verbatim; the quoted wording stays letter for letter as received"""
+    e = BY_SLUG[slug]["quran_hadith"][i]
+    k = QH_KIND[e["kind"]]
+    note = (" — وَمِنْ هُنَا " + k[0] + " دَاخِلَ الْخَبَرِ، لَفْظُهُ كَمَا وَرَدَ، وَمَرْجِعُهُ مَذْكُورٌ فِي الْإِنْكِلِيزِيَّةِ",
+            " — here begins " + k[1] + " inside the khabar, its wording as received; reference: " + e["ref"],
+            " — haberin içindeki " + k[2] + " buradan başlar, lafzı geldiği gibidir; kaynak: " + e["ref"])
+    extra = ("QURʾĀN / ḤADĪTH INSIDE: " + k[1] + " — «" + e["text"] + "»; reference: " + e["ref"] + ". Its wording is kept letter for letter as received. ",
+             "İÇİNDEKİ KUR'ÂN / HADİS: " + k[2] + " — «" + e["text"] + "»; kaynak: " + e["ref"] + ". Lafzı harfi harfine geldiği gibi korunmuştur. ",
+             "وَفِي الْخَبَرِ " + k[0] + ": «" + e["text"] + "»، أُبْقِيَ لَفْظُهُ كَمَا وَرَدَ حَرْفًا حَرْفًا، وَمَرْجِعُهُ مَذْكُورٌ فِي الْإِنْكِلِيزِيَّةِ. ")
+    hoca = ("«" + e["text"] + "» — TO BE CHECKED: " + e["ref"], "«" + e["text"] + "» — KONTROL EDİLECEK: " + e["ref"])
+    return note, extra, hoca
