@@ -47,6 +47,20 @@ CHAPTER_IDS = [
     (110, "قصة الراهب بحيرى", 156),
     (111, "قصة الراهب بحيرى", 157),
     (112, "قصة الراهب بحيرى", 157),
+    # (v371-N, round 3) appended:
+    (113, "مثال غريب من التعصب الديني والإمعان في الافتراض والتخمين", 158),
+    (114, "مثال غريب من التعصب الديني والإمعان في الافتراض والتخمين", 158),
+    (115, "مثال غريب من التعصب الديني والإمعان في الافتراض والتخمين", 159),
+    (116, "مثال غريب من التعصب الديني والإمعان في الافتراض والتخمين", 160),
+    (117, "مثال غريب من التعصب الديني والإمعان في الافتراض والتخمين", 161),
+    (118, "مثال غريب من التعصب الديني والإمعان في الافتراض والتخمين", 162),
+    (119, "مثال غريب من التعصب الديني والإمعان في الافتراض والتخمين", 162),
+    (120, "زواجه صلى الله عليه وسلم من خديجة", 163),
+    (121, "زواجه صلى الله عليه وسلم من خديجة", 164),
+    (122, "زواجه صلى الله عليه وسلم من خديجة", 165),
+    (123, "زواجه صلى الله عليه وسلم من خديجة", 165),
+    (124, "زواجه صلى الله عليه وسلم من خديجة", 166),
+    (125, "زواجه صلى الله عليه وسلم من خديجة", 166),
 ]
 
 PERMISSION_EN = ("PERMISSION — the project owner's statement, in his words (2026-11-27): «I do have the permission of al-Nadwī. And "
@@ -211,7 +225,20 @@ def finish(CHAPS, metas, NEW_GLOSS, MANIFEST, **kw):
         assert fold(m["title"]["ar"]) == fold(led[1]), ("the heading is the ledger's", n, m["title"]["ar"])
     guard(CHAPS)
     TITLES = [m["title"] for m in metas]
-    PKG = _finish(SLUG, TITLES, [S for n, S in CHAPS], NEW_GLOSS, MANIFEST, **kw)
+    # (v371-N) a key the Sīra coined and a LATER package reused for the SAME lemma (kinana — v365-S2's ʿIqd took it with the same
+    # lemma) is one claim, not a clash: the proverbs' finish refuses any other holder, so such a key is handed to it as an old key
+    # and the Sīra's own entry is written back unchanged afterwards (the built glossary is byte-identical to the one before).
+    SAMPLES = ROOT / "content/samples"
+    OTHER = {d.name: json.loads((d / "glossary.json").read_text(encoding="utf-8"))["entries"] for d in SAMPLES.iterdir()
+             if d.name != SLUG and (d / "glossary.json").exists()}
+    _lid = lambda e: re.sub("[ً-ٰ]", "", unicodedata.normalize("NFC", e.get("lemma", "")))
+    SHARED = {k: e for k, e in NEW_GLOSS.items() if [p for p in OTHER if k in OTHER[p]] and e.get("pos") != "verb"
+              and all(_lid(OTHER[p][k]) == _lid(e) for p in OTHER if k in OTHER[p])}
+    PKG = _finish(SLUG, TITLES, [S for n, S in CHAPS], {k: e for k, e in NEW_GLOSS.items() if k not in SHARED}, MANIFEST, **kw)
+    if SHARED:
+        gl = json.loads((PKG / "glossary.json").read_text(encoding="utf-8"))
+        for k, e in SHARED.items(): gl["entries"][k] = e
+        (PKG / "glossary.json").write_text(json.dumps(gl, ensure_ascii=False, indent=1), encoding="utf-8")
     man = json.loads((PKG / "manifest.json").read_text(encoding="utf-8"))
     for i, (n, S) in enumerate(CHAPS, 1):
         (PKG / f"chapters/{i}.json").rename(PKG / f"chapters/tmp{n}.json")
@@ -262,3 +289,31 @@ def JP(full, lex, enc, hang, who, en, tr, p=None):
     """a jarr letter with an attached pronoun, hanging on a verb"""
     return T(full, lex, "prep", ["huruf-jarr", "al-bariz-al-muttasil"], "حَرْفُ جَرٍّ، وَ" + PRON_AR.get(enc, enc) + " ضَمِيرٌ مُتَّصِلٌ فِي مَحَلِّ جَرٍّ يَعُودُ عَلَى " + who[0] + J("بِـ«" + hang[0] + "»") + ".",
              "A jarr letter with «" + who[1] + "» — the phrase hangs on «" + hang[1] + "»: «" + en + "».", "Cer harfi; zamir (" + who[2] + ") mahallen mecrûr — câr-mecrûr «" + hang[2] + "»e müteallik: «" + tr + "».", p=p, enc=enc)
+
+# ---- helpers for the chapters from 113 on (v371-N, round 3; appended — nothing above changed) -----------------------------
+def ALLAH_J(p=None):
+    """«اللهِ» the second term of an idafa (رَسُولِ اللهِ، بِنَصْرِ اللهِ)"""
+    return T("اللهِ", "allah", "propn", ["idafa-definiteness"], "لَفْظُ الْجَلَالَةِ مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْكَسْرَةِ.",
+             "The name of Allah, the second term of the idafa, in jarr.", "Lafza-i celâl, muzâfun ileyh, mecrûr.", p=p)
+SIGN_AR = {"raf": "مَرْفُوعٌ بِالضَّمَّةِ", "nasb": "مَنْصُوبٌ بِالْفَتْحَةِ", "jarr": "مَجْرُورٌ بِالْكَسْرَةِ",
+           "raf-waw": "مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الْوَاوُ لِأَنَّهُ جَمْعُ مُذَكَّرٍ سَالِمٌ", "nasb-ya": "مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْيَاءُ لِأَنَّهُ جَمْعُ مُذَكَّرٍ سَالِمٌ",
+           "jarr-ya": "مَجْرُورٌ وَعَلَامَةُ جَرِّهِ الْيَاءُ لِأَنَّهُ جَمْعُ مُذَكَّرٍ سَالِمٌ", "nasb-kasra": "مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْكَسْرَةُ لِأَنَّهُ جَمْعُ مُؤَنَّثٍ سَالِمٌ",
+           "jarr-fatha": "مَجْرُورٌ وَعَلَامَةُ جَرِّهِ الْفَتْحَةُ نِيَابَةً عَنِ الْكَسْرَةِ لِأَنَّهُ مَمْنُوعٌ مِنَ الصَّرْفِ"}
+SIGN_EN = {"raf": "raf'", "nasb": "nasb", "jarr": "jarr", "raf-waw": "raf' by the waw (a sound masculine plural)", "nasb-ya": "nasb by the ya (a sound masculine plural)",
+           "jarr-ya": "jarr by the ya (a sound masculine plural)", "nasb-kasra": "nasb by the kasra (a sound feminine plural)", "jarr-fatha": "jarr by the fatha (a diptote)"}
+SIGN_TR = {"raf": "merfû", "nasb": "mansûb", "jarr": "mecrûr", "raf-waw": "vâv ile merfû (cem-i müzekker-i sâlim)", "nasb-ya": "yâ ile mansûb (cem-i müzekker-i sâlim)",
+           "jarr-ya": "yâ ile mecrûr (cem-i müzekker-i sâlim)", "nasb-kasra": "kesre ile mansûb (cem-i müennes-i sâlim)", "jarr-fatha": "fetha ile mecrûr (gayr-i munsarif)"}
+def ATF(full, lex, of, case, en, tr, p=None, g=(), mudaf=False, enc=None, note=("", "", ""), conj=("wa", "الْوَاوُ عَاطِفَةٌ", "The waw conjoins", "Vâv atıf")):
+    """a noun conjoined by a fused وَ (or فَ / ثُمَّ given in `conj`) to «of», with its case sign; `mudaf` / `enc` as in MJ"""
+    k, car, cen, ctr = conj
+    stem = N(full)[2:] if k in ("wa", "fa") else N(full)
+    m = ("", "", "")
+    if mudaf: m = ("، مُضَافٌ", ", annexed", ", muzâf")
+    if enc: m = ("، مُضَافٌ، وَ" + PRON_AR.get(enc, enc) + " ضَمِيرٌ مُتَّصِلٌ فِي مَحَلِّ جَرٍّ مُضَافٌ إِلَيْهِ", ", annexed to the pronoun", ", muzâf; zamir muzâfun ileyh")
+    return T(full, lex, "noun", ["atf-nasaq", *g], car + "، وَ" + stem + " مَعْطُوفٌ عَلَى «" + of[0] + "» " + SIGN_AR[case] + m[0] + note[0] + ".",
+             cen + "; «" + en + "» is conjoined to «" + of[1] + "», in " + SIGN_EN[case] + m[1] + note[1] + ".",
+             ctr + "; «" + tr + "» «" + of[2] + "»e ma'tûf, " + SIGN_TR[case] + m[2] + note[2] + ".", p=p, pre=(k,) if k in ("wa", "fa") else (), enc=enc)
+def NA2(full, lex, of, case, en, tr, p=None, g=()):
+    """an adjective with any case sign of SIGN_AR (NA with the plural and diptote signs)"""
+    return T(full, lex, "noun", ["naat-sifa", *g], "نَعْتٌ لِـ«" + of + "» " + SIGN_AR[case] + ".", "An adjective of «" + en[0] + "», in " + SIGN_EN[case] + ": «" + en[1] + "».",
+             "«" + tr[0] + "»nin na'tı, " + SIGN_TR[case] + ": «" + tr[1] + "».", p=p)

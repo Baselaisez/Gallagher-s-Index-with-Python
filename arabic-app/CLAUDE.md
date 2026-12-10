@@ -18366,6 +18366,76 @@ holds no copyright.» That statement is recorded, dated and in his words, in all
   unchanged. The windowed chapter render is the orchestrator's final pass (story render path untouched here).
 - Subset (the brief's): 73 pass, 4 fail before the re-measures (the four above); after them all pass (v359 and the four re-run alone).
   Scripts: scratchpad `sira359/` (`bin/matn.py`, `bin/lk.py`, `bin/kc.py`, `speed359.js`, `smoke359.js`, `audit*`, `PROGRESS.md`).
+- **Round 3 (v371-N, 2026-12-10)** — the owner: «new stories important with speed. You have to keep on Siyar of Nadwi also it is
+  crucial». Two instalments, chapters 113–120, printed pp. 166–172 (Shamela 158–164), 57 sentences, 976 tokens; package now 20 chapters /
+  128 sentences / 2,103 tokens. 113–119 «مثال غريب من التعصّب الدينيّ والإمعان في الافتراض والتخمين» (1)–(7) — al-Nadwī's whole section:
+  the Orientalists and Carra de Vaux (113, 76 t); ONE long paragraph, cut at its own commas (114, 192 t); al-Rūm 30:1–7 as the print
+  vowels it, and Quraysh's wager (115, 128 t); Gibbon (116, 124 t); the other prophecies and why the story is told at all (117, 116 t);
+  the two paragraphs under the editor's bracketed «[التربية الإلهية:]» — the heading not shown, the text al-Nadwī's and kept in his
+  section (118, 82 t); al-Fijār and the shepherd's work, «وأنا» (119, 125 t). 120 «زواجه صلى الله عليه وسلم من خديجة» (1) (133 t) — the
+  marriage, up to the editor's «[قصة بنيان الكعبة …]»; the section continues (next: the Kaʿba, حلف الفضول, then «قلق غامض …»; next
+  chapter 121). Commits: 58e2a47 (113–116), the next (117–120).
+  - **The kit (appended only)**: ALLAH_J, ATF (a noun conjoined by a fused وَ/فَ with any case sign), NA2, SIGN_AR/EN/TR (the plural and
+    diptote signs). **finish()** — the driver FAILED at HEAD: v365-S2's ʿIqd had reused the Sīra's key «kinana» for the same lemma and
+    the proverbs' finish refuses any other holder. A NEW key whose every other holder has the same lemma is now passed as an old key
+    and the Sīra's own entry written back: chapters 101–112 and every old glossary / paradigm entry rebuild byte-identical (checked).
+  - **New in the text**: Latin names and figures ride as punctuation (`p=" (Carra De vaux)"`, `": (Edward Gibbon)"`, `" (٦٠٣- ٦١٦)"`,
+    `" ٦٢٥ م"`); the edition's square-bracketed Qurʾān references «[الروم: ١- ٧]» left out like its headings; Qurʾān verse numbers ride as
+    printed; round brackets round Arabic words not kept (the words are tokens); the muqaṭṭaʿa «الٓمٓ» with the muṣḥaf's madda; «اللَّهِ»
+    in the quoted verses keeps the print's shadda. A wrong key the pos check caught: the shelf's «rajaha» is the verb رَجَحَ — the noun
+    رَجَاحَة is «rajaha-mind». MJ's default sign is the kasra: a sound plural after a jarr letter needs its own line (117:s2:10 — the
+    audit caught it; corrected).
+  - **For the hoca (the manifest lists each)**: «وَأَغْرَبُ مِنْ هٰذَا أَنَّ …» (أَغْرَبُ the fronted predicate); «تَلْفِظُ نَفَسَهَا الْأَخِيرَ»
+    (نَفَس, hence the masculine adjective); «إِلَّا مَا يَسْتَغْرِقُهُ» (مَا for the time, in place of the ẓarf); «وَالْمُصْلِحِينَ … وَكِبَارُ» (jarr,
+    then rafʿ); «وَالتَّمْيِيزَ … وَتَعَرُّضَ» (nasb on «الْمَسَائِلَ»; jarr on «نَقْدِ» possible); the foreign words' vowels (بُرُوتِسْتَانْتِيّ،
+    إِمْبَرَاطُورِيَّة، بِيزَنْطِيّ، سَاسَانِيّ، هِرَقْل); al-Rūm 30:1–7 kept with the print's vowels; «وَهُمْ … هُمْ غَافِلُونَ» (a second mubtadaʾ);
+    «نُبُوَّة» = prophecy (own key); «جبون / جيبون» both as printed; «كَمَا أَنَّ … كَذٰلِكَ تَحَوَّلَ … فَارِسًا» (one comparison; «فَارِسًا» the
+    predicate of a صَارَ-like «تَحَوَّلَ»); «الْوَهَّاجِ» an adjective of «نُورِ»; «مُبِينًا / مُبَيَّنًا»; «يَتْلُوهُ وَيَحْفَظُهُ أَكْبَرُ» (tanāzuʿ);
+    «أَرْبَعَ أَوْ خَمْسَ عَشْرَةَ» (fourteen or fifteen); the print's kasr «إِنَّهُ» after «وَفَوْقَ ذٰلِكَ كُلِّهِ»; «مَا مِنْ نَبِيٍّ إِلَّا وَقَدْ رَعَى»
+    (the waw of the hal); «وَبَلَغَهَا مِنْ كِبَرِ شَأْنِهِ» (the doer left out; al-Akhfash's added مِنْ); «رَجَاحَةَ عَقْلٍ …» (tamyīz).
+  - **Audit** (`tools/grammar_audit.js`, two runs): 7 new records on 113–116 (5 E; 2 C with book lines — «الٓمٓ» by Ibn ʿAqīl l. 322 on
+    the opening letters, «بَيْنَ» two taʿalluqs) and 7 on 117–120 (one the author's, corrected; 6 E: two answers of «لَمَّا» read as
+    adjectives of «سَنَةً», «أَرْبَعَ» read alone, «كُلَّهُمْ» read as a doer, «حِينَ» hung on the nearest masdar, «طَالِبٍ» of Abū Ṭālib read as a
+    participle) — all in `research/story-audit-triage-delta-sira.json`; undecided still 2.
+  - **Not run here (the brief's subset)**: the older checks that pin Sīra-moved counts (v345 Sign / taʿalluq / إِنَّ / order, v345-D,
+    v353-I, v342 triage) — the new E records are judged, but a pinned count may move and is the merge's re-measure, as in round 2.
+  - **Gate (2026-12-10, load 5–6.5 from the shared runs)**: validators 0 errors; the driver's dry run = the committed package; the
+    refit chain EXIT 0; `local_gate.sh --quick` OK; inventory `--check` «nothing is lost» (one accepted line: the Sīra's text hash,
+    chapters appended). Smoke subset: v359 PASS (20 / 128 / 2,103), v356 PASS, v362 windowed render PASS; **v362 «within budget at 4×»
+    FAILED twice on one metric**: A/B against the release (base 0d33210, 3 pairs) open 36/79 ×0.46 and 73/146 ×0.50 (the story opens
+    faster), synthetic 150-chapter open ×0.90 / ×0.72, deep link ×1.21 / ×1.04 — but **jump** (the deep link to the Sīra's LAST
+    sentence) 189/149 ×1.29 (ceiling 115 = 65 × load 1.76) and 162/131 ×1.50 (ceiling 151 = 65 × 2.33). The jump draws the last
+    chapter: now ch. 120 (9 sentences, 133 tokens) where the base draws ch. 112 (6 sentences, 99 tokens) — 1.34× the tokens, the
+    ratio measured. On a quiet machine (L = 1) it should land near 1.3 × the base's ≈ 43 ms, under the 65 ms budget; under load the
+    jump metric slows more than the median L. NOT re-pinned and the chapter NOT re-cut to suit the metric: left for the orchestrator
+    (re-run quiet; or make the jump budget scale with the last chapter's size — every later instalment moves it).
+  - **The v362 jump made like-for-like (the coordinator's decision, 2026-12-10)**: the TIMED deep link now targets the last sentence of
+    chapter 112 — the last chapter BOTH pages hold — because «the story's last sentence» was a different, longer chapter on today's page
+    than on the release's and every instalment moved it; R, the budgets and the load rule unchanged; one UNTIMED assertion keeps today's
+    real last sentence (ch. 120): the deep link draws that chapter and opens the word (it does). Run once (load 6.0 → 7.3, L ×2.14):
+    open 47/107 ×0.50, synOpen ×0.52, synJump ×0.82 — but jump 229/69 **×3.32** (ceiling 139): FAILS on the same target. A real finding,
+    not adjusted further: the deep link re-opens the story at the target chapter (the timing loop calls renderLibrary() before each
+    call), and the windowed open draws the opened chapter WITH the whole chapters after it up to 40 sentences — on the release's page
+    ch. 112 is the last chapter and is drawn alone; on today's it is drawn with 113–117. So the same target is still not the same work:
+    the cost of a deep link into the Sīra grows with the instalments after the target until the 40-sentence fill is reached, then stays.
+    Whether the fill after a deep-link target should be deferred to the background (like the heads near the viewport) is the
+    orchestrator's call (shared story render path).
+  - **Instalments 5–6 (v371-N, the coordinator's continuation)**: chapters 121–125 «زواجه صلى الله عليه وسلم من خديجة» (2)–(6), printed
+    pp. 172–174 (Shamela 164–166), 30 sentences, 391 tokens — package 25 chapters / 158 sentences / 2,494 tokens: the Kaʿba under the
+    editor's bracketed «[قصة بنيان الكعبة …]» (121 the rebuilding and the quarrel, 81 t; 122 the bowl of blood and «هذا الأمين رضينا»,
+    62 t; 123 the cloak, 82 t) and the Ḥilf al-Fuḍūl under his «[حلف الفضول:]» (124 the Zubaydī and the pact, 117 t; 125 «لقد شهدت في
+    دار عبد الله بن جدعان حلفا …», 49 t). Commits 7d9feeb (121–124), 961cd48 (125 — a short sixth instalment: the context ran low).
+    Next: the section's last paragraph «ويرى المتتبّع …» (ch. 126), then «قلق غامض وعدم ترقّب لنبوّة أو رسالة».
+    For the hoca: «لِيَسْقُفُوهَا» (سَقَفَ; سَقَّفَ heard); the print's «الآخرى» (with the madda) for «الْأُخْرَى», kept, its khāʾ unvowelled;
+    «يَرْكَبُ بَعْضُهَا عَلَى بَعْضٍ» (active); «هٰذَا الْأَمِينُ رَضِينَا» (a new clause); «هُمْ وَبَنُو عَدِيٍّ» (the emphasis that allows the
+    conjunction); «فَيَكُونُ» (rafʿ); «وَضَعَهُ هُوَ» (emphasis); «الْعَاصِ» written without its yāʾ (the manqūṣ, estimated signs; «الْعَاصُ»
+    heard); «لَيَكُونُنَّ» (answer of the oath in «تَعَاهَدُوا بِاللهِ»); «أَنَّ لِي بِهِ حُمْرَ النَّعَمِ» (the ba of exchange); «يَعُزَّ» = يَغْلِبَ
+    (the editor's own gloss). عَزَّ يَعُزُّ «to overpower» takes the shelf's paradigm of رَدَّ يَرُدُّ with its letters changed (`_azza()` in
+    sira_ch125.py; bāb and wazn kept). ONE audit after both: 11 new records (7 E, 4 C: «الْعَاصِ» by Ibn ʿAqīl l. 760 on the manqūṣ, three
+    ẓurūf with two taʿalluqs), none the author's. **Pinned counts the round moves** (left for the merge's re-measure, the coordinator's
+    instruction; from the audits' totals, before round 3 → after): jumla contra 128 → 134 (exact 22 unchanged); case layer (kase) contra
+    360 → 370 (v345-D); taʿalluq contra 240 → 246, exact 210 → 216 (v345 taʿalluq, v353-I ceilings); manṣūbāt 18 → 19; Shudhūr
+    (sh336) 23 → 24; sign, إِنَّ, order unchanged — every new record judged in the delta file (v342), undecided still within the limit.
 
 ## v362-S — speed VIII: the closing optimisation pass, alone on the machine
 
@@ -21057,3 +21127,41 @@ were trained and read on — is kept, its manifest and report saved as `research
 - **When his `qissa_run_main.zip` comes back:** the engines' candidates must be dumped again for the new DEV / TEST rows
   (`ft_eval.py records` + `ft_engine.js --run` on the page of the commit it is compared with), then `ft_eval.py dev`, then ONE read of
   the 60 TEST records. The old `work/` dumps cover the first 30 only and the page of 6b38724.
+
+## v371-W — a deep link draws its chapter alone
+
+The finding (v371-N, «Round 3» above): once al-Nadwī's Sīra grew past chapter 112, the timed deep link of «v362 — … within budget at 4×»
+(the last sentence of ch. 112) ran ×3.3–3.9 the release (229–234 / 63–69 ms). **Cause** (measured, scratchpad `v371/w/repro.js`, file://,
+4×): `renderStory`'s windowed branch (reader.html, `WIN362`) opens the window AT the deep link's chapter (`jumpTo` → `WIN362.at` →
+`openStory`) and draws its first `RENDER_FIRST` (40) entries in the same task — ch. 112's 6 sentences AND ch. 113–117's 34; renderStory
+73–109 ms + the `scrollIntoView` forced layout 212–266 ms on today's page against 17–25 + 35–66 on the release's (ch. 112 drawn alone, the
+last chapter there). A pill (`ensureChapter362` → `renderCh`) and a jump inside the open text already drew the chapter alone; only a deep
+link that OPENS the text had the shape. Every instalment after the target added to it until the 40-sentence fill was reached.
+
+**Fix** (reader.html only): `jumpTo` that opens the text sets `WIN362.alone`; `openStory` passes `{ at, alone }`; renderStory then draws
+only the target chapter (at most RENDER_FIRST of it, as before) in the task, and the rest of the SAME window follows in the existing `more`
+frame batches (RENDER_MIN144 / RENDER_BATCH / RENDER_MS144), then `settle()` and the IntersectionObserver as before. If the page is then
+too short below the target for `scrollIntoView({block:"center"})` (the scroll stopped at the bottom), `jumpTo` calls `WIN362.fill()` (the
+rest of the window at once) and scrolls again, so the target lands where it did. `__QISSA_JUMP371 === false` keeps the old shape (the
+check's comparison). Not changed: R, any budget, the load rule, RENDER_FIRST, the plain open, «continue reading» (`resumeCh362`), a review
+note's jump (`ReviewNotes.goto` keeps the window drawn in its task — the same shape, left as it was: it scrolls smoothly), the pill, the
+player (reads CHAPTERS / SENTENCE_FLAT after `flushStoryRender`), `newWordsHere` (STORY_JOBS362).
+
+**Proof of sameness** (`v371/w/equal.js`, all 23 windowed stories — every chapter of the Sīra, seven spread chapters of the rest — 358 deep links, first and last sentence of
+spread chapters, waited until the window, the observer and the idle `.se-n` word count were quiet): HEAD's page = the new page with the
+switch off = the new page, for innerHTML, SENTENCE_FLAT's order, scrollY and the target's top right after the call AND after the deferred
+work, the word sheet; 310 of 358 drew fewer sentences in the jump's task. At a 2,400-px viewport (Sīra, 50 links) the bottom refill fired
+4 times (ch. 121–124), still equal. Smoke: «v362 — the windowed chapter render» now also takes, for every windowed story, a deep link into
+a middle chapter and the one before the last: that chapter alone in the task, the word open, and once the window is in, the page, the
+order and both scroll positions = the same jump with `__QISSA_JUMP371 = false`; «… within budget at 4×» asserts untimed that the jump
+draws ch. 112 alone (6) and the window (41) arrives a frame later — on HEAD's page that assertion fails (40 in the task), as it should.
+
+**A/B by the check's own paired measure** (base 0d33210, 3 pairs, R 1.5; machine shared, 1-min load 4.3–5.9):
+| | open | jump (ch. 112) | synOpen | synJump |
+|---|---|---|---|---|
+| before (HEAD 03728d1 as SMOKE_READER; L ×1.17 / ×1.07) | ×0.49 / ×0.41 | **210/54 ×3.82 · 151/64 ×2.50** FAIL | ×0.61 / ×0.56 | ×0.96 / ×1.04 |
+| (v371-N's runs, for the record) | ×0.50 / ×1.47 | 229/69 ×3.32 · 234/63 ×3.86 | ×0.52 / ×0.54 | ×0.82 / ×1.33 |
+| after (L ×1.20 / ×1.00 / ×1.35 / ×1.03) | ×0.27 / ×0.59 / ×0.85 / ×0.90 | **64/53 ×1.21 · 62/52 ×1.22 · 87/59 ×1.47 · 46/66 ×0.65** PASS ×4 | ×0.60 / ×0.74 / ×0.36 / ×0.44 | ×1.01 / ×0.94 / ×0.91 / ×0.82 |
+In repro.js the jump's task is now renderStory 12–18 + scroll 43–72 ms vs the release's 15–43 + 32–73; what remains above the release
+is the layout of the 13 more chapter heads and pills (the window's design), not drawing. **Not done**: the review note's jump left drawing
+its window in its task; the deferred frames themselves (≤ RENDER_BATCH sentences per frame, ~10 ms budget) not separately timed.
