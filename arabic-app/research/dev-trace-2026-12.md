@@ -1150,3 +1150,68 @@ Pages run 47385588029 succeeded: v370 is live. CI is green on `0d33210` and `108
 - the owner's rulings on the 91 rows;
 - the al-maktaba.org book's title;
 - the hoca's lists: the Lāmiyya's 11 verbs, bāb-camel's 47 rows, the kit wording.
+
+## 2026-12-10 10:23 UTC — model tiers; three more owner sets in; second check of kanal; speed rounds 2–3; Fawāʾid, design, OOP, imports merged; whole suite running on 681efc6
+
+**Owner since 08:28 (quoted):**
+- «Add it, I approve» — `download.pytorch.org` was added to the «Default» environment. `download-r2.pytorch.org`, where the file itself is served, was proposed and approved by prompt.
+- With kanal2 (100) and kanal3 (200): «Keep developing in all Resources Feeders New stories Sarf Nahw engines and bab engine improvements ML LLM and fine tune Speed optimisation Design (with canva and figma OOP's and qawaid engines Grammar notes. For thoughest and most crucial fable is needed … for importants opus 5.5 high performance. For kind of ordinary demands like figma design and kind of importing story texts (just importing part of job not analysis) opus 5.5 medium can be used. Fable is General orchestrator».
+  - The tiers were applied to the three agents started after it: OOP / Qawāʿid / notes = Opus high; story imports and design = Opus medium.
+  - The model pilot and the second check run on the session's model.
+  - The engines, Fawāʾid and speed agents had started earlier and keep their own.
+- «Keep going, I'll send the revisions within the day».
+- «Add thoose revisions to the current tasks» with two files. **NOT added, plainly:**
+  - Both files are cell-for-cell identical to the sheets I sent (kanal2 1,206,389 B, kanal3 2,434,260 B; 0 «✎» cells, no «Bitti»).
+  - Scoring an empty sheet would have stored about 6,300 unchecked words as the owner's gold.
+  - I scored them in a throwaway worktree, saw role / case / root at 100 %, and discarded it. Nothing was committed.
+  - The owner was told and asked for the edited copies.
+
+**Owner sets:** 500 records are now in (ibare 100, kanal 100, kanal2 100, kanal3 200; about 10,500 words), each with his split. Gold exists for ibare and kanal only.
+
+**Landed and merged locally since the last entry** (dev tree `681efc6`; quick gate OK; 59 unit tests; inventory 0 changed):
+- **v371-O (reader fixes, `8c516af`):** the owner's «fiil / harf / isim / — / اهـ» cells are read; a verb's case comes from its own clause; `--second-check` and `--rulings`.
+  - ibare against the CHECKED gold (train): vowel 90.0, ending 93.7, role 85.1, case 83.7, root 86.9, form 87.2, bāb 83.6, voice 79.3.
+  - Certain-and-wrong 18 → **30 of 2,507** (the second check's missed errors are mostly certain ones: ف ت ي, ليس's bāb).
+- **v371-R (second check of kanal-100):** 8,485 cells — A 6,937 · B 1,479 · C 43 · D 2 · E 24. Four suspected source misprints. 69 rows went to the owner.
+  - kanal against the checked gold, BEFORE fixes (`2fe7e63` side): vowel 85.1, ending 90.6, role 85.2, case 80.7, root 91.0, form 86.2, bāb 86.9, voice 81.3; certain-and-wrong 37.
+- **v371-T round 2 (`3444530`, `50383b7`):**
+  - v367's «×2.48» was a MEASURING fault: long-task entries were read before delivery. Today's worst task is ×0.45 of the release's.
+  - The v358 unit: content-visibility; ×0.87–1.07 against the release.
+  - v362: the line readers are memoised; open ×0.71, 150-chapter open ×0.65.
+  - Output identical (200 sentences, eval_typed, eval_roles dev, 97,170 lines).
+- **v371-T round 3 (`0c7c2da`, `9362066`, `5e4e830`):**
+  - **Correction of its own round-2 finding:** the «3.5–4 s Jumla tab task» was the CPU profiler. Untraced, the click takes 14 ms.
+  - Real cold freezes fixed: the Ism tab 4.7–8.5 s → first frame about 0.1 s; the Model tab about 20 s → about 0.23 s; an Iẓhār lesson 1.5–2.3 s → 414 ms.
+  - The Ḥurūf course page after the design pass: ×1.24 → ×0.90 against the pre-design page.
+  - The door: ×0.77–0.88 against the release.
+  - **Open:** a story's first open ×1.15–1.30; the typed sentence ×1.4–1.7. Its cost is Murib.line (600–1,350 ms) and the pre-vowelling (420–470 ms), not the certainty card. The «card first» variant is ruled out and was not built.
+- **v371-S / F (`81c4155`, `56acd9e`; merge `bde0bdf`) — al-Fawāʾid al-Ḍiyāʾiyya:**
+  - Source: 851 pages; 84 sections.
+  - Ledger: 131 rows joined to the Kāfiya. 41 were located; 90 were not, because the shelf's Kāfiya lines are a notebook's wording.
+  - Rules F1 (the fāʾ in the khabar) and F2 (the seven heard maṣdars). 33 khilāf sentences; 15 proposed reasons; 36 ML rows.
+  - **Rights:** the EPUB is marked CC BY-NC-SA 3.0. Reported to the owner.
+- **v371-I (`e1bc6f1`):** 29 story spans imported verbatim (Ṭabaqāt 17, Siyar 12; 61–248 words; levels 2–6), not analysed.
+- **v371-D (`936699a`; merge `98a23ae`):** the Ḥurūf course and lesson laid out; the explanation blocks; the «Hakkında» notice with the copyright. The core slice is unchanged; app.js +4.1 KB gz.
+  - **The Figma file is only a rough draft** (the plan's call limit). Canva was not used.
+- **v371-P round 1 (`2e7ab2c`, `c0f6f32`, `7c7bb56`; merge `669a934`) and round 2 (`c4a9009`):**
+  - Python twins: the Lāmiyya's R1–R4 and the bāb lookup (0 disagreements over about 60,000 inputs); the conjugator (31,178 paradigms, about 1.77 M cells, 0 disagreements).
+  - Engines with a whole twin: 1 → 6 of 110.
+  - Qawāʿid: 4 new checks. Seeded wrong sentences caught 38 / 38 → 52 / 52; shelf false alarms 39 / 7,830 unchanged.
+  - 3 grammar notes.
+  - **The page departs from the books in three forms** (يُبِيَعُ / يُبَاعُ, رُمِى / رُمِيَ, مَحْبَبَة / مَحَبَّة). Listed and passed to the engines agent.
+
+**Running:**
+- **Whole suite in shards** on `681efc6` (`v371/whole/run1.log`). It carries the one sanctioned read of the locked sets for this tree. Push follows if green.
+- **v371-E round 2** (`qissa-feed1`): the gold clusters of ibare-train, and the passive forms.
+- **v371-M** (`qissa-sarf`): two CPU pilot runs finished (2,151 steps each).
+  - Model alone on a DEV sample: endings 91.6 / 92.9 %, role about 90.2 %.
+  - Now it measures model-ranking against the engine baseline.
+- **v371-P round 3:** the first naḥw twin (CaseEngine.claim). First sample: 4,941 / 4,943 tokens agree.
+
+**Waiting on people:**
+- the owner's rulings on 91 + 69 rows;
+- the edited kanal2 / kanal3 sheets;
+- the al-maktaba.org book's title;
+- whether a matn edition of the Kāfiya is to be added;
+- the hoca lists (Lāmiyya, bāb-camel, taṣrīf, Fawāʾid, notes, kit wording);
+- rights: the Fawāʾid edition is NC.
