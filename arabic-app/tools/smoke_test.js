@@ -25521,6 +25521,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
         openAtolye(); await W(400);
         // 1 · the first reading, before the score lines
         let t0 = performance.now(); document.querySelector('.labrail [data-lab="jumla"]').click(); o.busy = !!document.querySelector('#jumlaOut .warm341');
+        o.clickPaint = Math.round(await paint() - t0);   /* (v371-T) from the click to the lab's first frame — counted from the click, as a user feels it */
         const done = () => { const x = document.getElementById('jumlaOut'); return x && x.querySelector('.vrow') && !x.querySelector('.warm341'); };
         while (!done() && performance.now() - t0 < 120000) await W(20);
         /* (v371-T) the long-task entries reach the observer AFTER their task: the last task of the reading (the release's whole render, ~1 s at 4×)
@@ -25541,7 +25542,8 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
         const rows = [...document.querySelectorAll('#j365list details.j365h')]; o.rows = rows.length; o.cv = rows.length ? getComputedStyle(rows[rows.length - 1]).contentVisibility : '';
         closeSheet(); return o; }), { errs: errs.slice() }),
       close: async ({ ctx }) => ctx.close() };
-    const ab = await ab371('v367 the typed sentence', spec, { first: FIRST_MS, firstWorst: FIRST_WORST, skel: SKEL_MS, typed: TYPED_MS, typedWorst: TYPED_WORST, jana: JANA_MS });
+    const CLICK_MS = 400;   // (v371-T) the lab's first frame after the tab's click: the ceiling wave 130 set for every lab's shell («the tab should paint its shell at once», 400 ms) — not a new allowance
+    const ab = await ab371('v367 the typed sentence', spec, { clickPaint: CLICK_MS, first: FIRST_MS, firstWorst: FIRST_WORST, skel: SKEL_MS, typed: TYPED_MS, typedWorst: TYPED_WORST, jana: JANA_MS });
     const errs = ab.runs.today.flatMap(x => x.errs); if (errs.length) throw new Error('errors: ' + errs.slice(0, 2).join(' | '));
     for (const r of ab.runs.today) {
       console.log(`      at 4×: first reading ${r.first} ms (worst ${r.firstWorst}); typed 12 words: skeleton ${r.skel} ms, whole ${r.typed} ms (worst task ${r.typedWorst}); Harfler page ${r.jana} ms, ${r.rows} rows (${r.cv})`);
