@@ -56297,14 +56297,27 @@ const Open371 = (() => { const { N, B } = V370;
    اسْتَشْكَلَ»، «فَحُرِّمَتِ الْخَمْرُ»، «قَدِ اسْتُعْمِلَ»; «مِنَ» takes the fatḥa before the article, the plural «ـهُمُ / ـكُمُ / ـتُمُ» the ḍamma. The engine did it for some
    words («فَلَوِ الْتَزَمَ»); now for all, in the bare → full mode only (the shelf's endings keep the page's own). */
 (() => { const { N } = V370; const V0 = DabtEngine.vowel;
-  const WASL = w => /^(?:ٱ|ا(?![ًٌٍَُِّْ]))/.test(N(w || ""));
+  const WASL = w => /^(?:ٱ|ا)(?:[ء-ي]ْ|[ء-ي][َُِ]?ّ|ل[ء-ي]ّ|لْ)/.test(N(w || ""));   /* the alif of waṣl shows itself: the letter after it is quiescent (اسْتَـ، الْـ) or doubled (اتَّـ، الشَّـ); a bare alif before a voweled letter («اوزان»، «اطاع») is an unwritten hamza of qaṭʿ */
   DabtEngine.vowel = function (text, mode) { const res = V0.apply(this, arguments); if (mode !== "full" || !res || !Array.isArray(res.words)) return res;
     try { const W = res.words; for (let i = 0; i + 1 < W.length; i++) { const x = W[i], y = W[i + 1]; if (!x || !y || typeof x.out !== "string" || typeof y.out !== "string") continue;
-        const o = N(x.out); if (!/[ء-ي]ْ$/.test(o) || !WASL(y.out)) continue;
+        const o = N(x.out); if (!/[ء-ي]ْ$/.test(o) || /(?:ِيْ|ُوْ|َيْ|[اى]ْ)$/.test(o) || !WASL(y.out)) continue;   /* a long vowel is no sākin that takes a vowel («ضَرْبِي الْعَبْدَ»); the «ـَيْ» of a dual or plural annexed is left as the engine reads it (its kasra waits on that reading) */
         let z; if (/^(?:[وف]َ)?مِنْ$/.test(o) && /^ال/.test(N(y.out))) z = o.replace(/ْ$/, "َ"); else if (/(?:هُ|كُ|تُ)مْ$/.test(o) || /^(?:[وف]َ)?مُذْ$/.test(o)) z = o.replace(/ْ$/, "ُ"); else z = o.replace(/ْ$/, "ِ");
-        x.out = z.normalize("NFC"); x.wasl371 = true; } } catch (e) {}
+        x.sakin371 = x.out; x.out = z.normalize("NFC"); x.wasl371 = true; } } catch (e) {}
     return res; };
+  /* the Jumla lab reads a typed bare sentence through its vowelling (Typed368.pre): the analyzer is handed the words as the engine vowelled them
+     BEFORE the vowel of the meeting, «وَخَشَعَتْ الْأَصْوَاتُ» not «وَخَشَعَتِ …» — a verb's kasra of iltiqāʾ would read to the analyzer as a noun's jarr
+     (dev verse 86:20:108 lost its lā of the genus that way). The Zabt lab shows the vowel of the meeting; the iʿrāb reads the word's own ending. */
+  if (typeof Typed368 === "object" && Typed368 && typeof Typed368.pre === "function") { const P0 = Typed368.pre;
+    Typed368.pre = function (raw) { const v = P0.apply(this, arguments);
+      try { if (!v || !Array.isArray(v.w) || !v.w.some(x => x && x.sakin371)) return v;
+        const w = v.w.map(x => x && x.sakin371 ? Object.assign({}, x, { out: x.sakin371 }) : x);
+        return Object.assign({}, v, { text: w.map(x => (x && (x.out || x.w)) || "").join(" ").trim(), w }); } catch (e) { return v; } }; }
 })();
+/* ── Yaqin369.read · «اسْمُ لَا النَّافِيَةِ لِلْجِنْسِ» is inna's family, not kāna's (v371-R's finding): the kāna-sisters' pattern listed «لَا» (the lā that works as
+   laysa) and matched first, so the engine's right line was labelled ismKana. The lā of the genus is inna's sister (Shudhūr ch. 31; Alfiyya «عَمَلَ إِنَّ اجْعَلْ لِلَا
+   فِي نَكِرَهْ») — its ism goes to ismInna. */
+(() => { try { const R = Yaqin369.ROLE, k = R.findIndex(x => x[0] === "ismKana"); if (k >= 0) R[k] = ["ismKana", new RegExp(R[k][1].source.replace("»?(?![ا-ي])", "»?(?![ا-ي])(?!»? النافي[هة] للجنس)"))];
+    const j = R.findIndex(x => x[0] === "ismInna"); if (j >= 0) R[j] = ["ismInna", new RegExp(R[j][1].source.replace("النافيه للجنس", "النافي[هة] للجنس"))]; } catch (e) {} })();   /* the reader keeps the tāʾ marbūṭa: «النَّافِيَةِ» */
 /* ==== v371-E2 END ==== */
 /* ==== v371-S BEGIN · Lāmiyyat al-Afʿāl — Ibn Mālik's matn with Baḥraq's «فتح الأقفال» (al-Sharḥ al-Kabīr, Shamela 133416; CLAUDE.md
    «v371-S»). The rules the matn states that the ṣarf engines lacked, each citing its anchor (an id of content/rules/coverage_lamiyya.json
