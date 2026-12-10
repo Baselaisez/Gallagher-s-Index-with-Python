@@ -202,7 +202,7 @@ HOCA = [("«خَجلْتَنِي» — the print's sukūn on the lām kept; the 
         ("«هَيُوبًا» — glossed «held in awe»; Lane gives both «much feared» and «much fearing»", "«heyûben» — «heybetli» diye açıklandı; sözlükler hem «çok korkulan» hem «çok korkan» verir"),
         ("«جَوَابًا» — a maṣdar standing as a ḥāl (إِلَّا مُجِيبًا)", "«cevâben» — hâl yerinde masdar"),
         ("«قَوَّمْتُهُ ثَلَاثِينَ» — in nasb with «بِ» dropped", "«kavvemtuhû selâsîne» — «bi» hazfiyle mansûb")]
-MANIFEST = manifest_siyar(SLUG, 4, {"ar": "كِسَاءُ أَبِي حَنِيفَةَ", "en": "Abū Ḥanīfa's Cloak", "tr": "Ebû Hanîfe'nin Abası"},
+MANIFEST = manifest_siyar(SLUG, 6, {"ar": "كِسَاءُ أَبِي حَنِيفَةَ", "en": "Abū Ḥanīfa's Cloak", "tr": "Ebû Hanîfe'nin Abası"},
   {"ar": "صِفَةُ أَبِي حَنِيفَةَ وَهَيْئَتُهُ", "en": "Abū Ḥanīfa as his people saw him", "tr": "Yakınlarının gözünden Ebû Hanîfe"},
   "the entry on Abū Ḥanīfa al-Nuʿmān ibn Thābit (no. 163)", "Ebû Hanîfe Nu'mân b. Sâbit maddesi (no. 163)", "تَرْجَمَةُ أَبِي حَنِيفَةَ النُّعْمَانِ بْنِ ثَابِتٍ (رَقْمُ ١٦٣)", 6, "399–400", "vol. 6, p. 458",
   "from «وَعَنِ النَّضْرِ بنِ مُحَمَّدٍ» to «مِنْ أَبِي حَنِيْفَةَ» — al-Naḍr's cloak story and the portraits by Abū Yūsuf, Ḥammād and Ibn al-Mubārak",

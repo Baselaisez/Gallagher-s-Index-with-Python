@@ -125,7 +125,7 @@ HOCA = [QH_HOCA,
         ("«يُصَلِّي عَنْ أَبَوَيْهِ» — taken as a ḥāl of «الرَّجُلِ»; a description (the article naming the kind) is the other reading", "«yusallî an ebeveyhi» — «er-racül»den hâl alındı; (cins için «el») na't okuması da mümkündür"),
         ("«شِهَابُ بْنُ خِرَاشٍ» — the doer of «يَرْوِيهِ» left out; the predicate of an omitted «هُوَ» is the other reading", "«Şihâbu bnu Hırâş» — mahzûf «yervîhi»nin fâili; mahzûf «hüve»nin haberi de olabilir"),
         ("«إِجَازَةً» — a maṣdar standing as a ḥāl («by licence»)", "«icâzeten» — hâl yerinde masdar («icâzetle»)")]
-MANIFEST = manifest_siyar(SLUG, 4, {"ar": "مَفَاوِزُ تَنْقَطِعُ فِيهَا أَعْنَاقُ الْإِبِلِ", "en": "Deserts Where Camels' Necks Give Out", "tr": "Develerin Boyunlarının Koptuğu Çöller"},
+MANIFEST = manifest_siyar(SLUG, 3, {"ar": "مَفَاوِزُ تَنْقَطِعُ فِيهَا أَعْنَاقُ الْإِبِلِ", "en": "Deserts Where Camels' Necks Give Out", "tr": "Develerin Boyunlarının Koptuğu Çöller"},
   {"ar": "ابْنُ الْمُبَارَكِ وَالْإِسْنَادُ", "en": "Ibn al-Mubārak and the isnād", "tr": "İbnü'l-Mübârek ve isnad"},
   "the entry on ʿAbd Allāh ibn al-Mubārak (no. 112)", "Abdullah b. el-Mübârek maddesi (no. 112)", "تَرْجَمَةُ عَبْدِ اللهِ بْنِ الْمُبَارَكِ (رَقْمُ ١١٢)", 8, "400", "vol. 7, p. 378",
   "from «أَخْبَرَنَا أَحْمَدُ بنُ سَلاَمَةَ إِجَازَةً» to «أَعْنَاقُ الإِبِلِ» — al-Dhahabī's own isnād to Abū Isḥāq al-Ṭālaqānī and the exchange with Ibn al-Mubārak",

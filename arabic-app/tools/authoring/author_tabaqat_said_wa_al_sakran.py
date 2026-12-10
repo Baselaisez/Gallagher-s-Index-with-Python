@@ -202,7 +202,7 @@ HOCA = [("«حَدَّثَنَا مُحَمَّدُ بْنُ سَعْدٍ» — 
         ("«لَا تَجُوزُ لَكَ شَهَادَةٌ» — taken as a second predicate of «كُنْتَ»; a ḥāl, or a fresh explaining clause, is also possible", "«lâ tecûzu leke şehâdetun» — «kunte»nin ikinci haberi alındı; hâl ya da açıklayıcı yeni cümle de olabilir"),
         ("«أَدْخَلْتُهُ مَنْزِلِي» — «مَنْزِلِي» taken as the second object; nasb with «فِي» dropped is the other view", "«edhaltuhû menzilî» — «menzilî» ikinci mef'ûl alındı; «fî» hazfiyle mansûb olduğu da söylenir"),
         ("«الْمُسَيّبِ» — the ya's vowel is left, as in tabaqat-said-ibn-al-musayyib", "«el-Müseyyib» — yânın harekesi, tabaqat-said-ibn-al-musayyib'deki gibi bırakıldı")]
-MANIFEST = manifest_tabaqat(SLUG, 3, {"ar": "اسْتُرْهُ بِثَوْبِكَ", "en": "Cover Him with Your Garment", "tr": "Onu Elbisenle Ört"},
+MANIFEST = manifest_tabaqat(SLUG, 4, {"ar": "اسْتُرْهُ بِثَوْبِكَ", "en": "Cover Him with Your Garment", "tr": "Onu Elbisenle Ört"},
   {"ar": "سَعِيدُ بْنُ الْمُسَيّبِ وَالسَّكْرَانُ", "en": "Saʿīd ibn al-Musayyib and the drunk man", "tr": "Saîd b. el-Müseyyeb ve sarhoş"}, "tabiun",
   "Saʿīd ibn al-Musayyib's entry, vol. 5, printed p. 104 (Shamela p. 1532)", "Saîd b. el-Müseyyeb maddesi, cilt 5, matbû s. 104 (Şâmile s. 1532)",
   "تَرْجَمَةُ سَعِيدِ بْنِ الْمُسَيّبِ، الْجُزْءُ ٥، ص ١٠٤ (الشَّامِلَةُ ص ١٥٣٢)",
