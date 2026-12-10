@@ -115,6 +115,7 @@ GLOSS_HERE = {"ahmad": ("Aḥmad — here Aḥmad ibn Salāma (al-Dhahabī's mas
               "shihab-alam": ("Shihāb — here Shihāb ibn Khirāsh", "Şihâb — burada Şihâb b. Hırâş"),
               "hirash": ("Khirāsh — here the father of Shihāb ibn Khirāsh", "Hırâş — burada Şihâb b. Hırâş'ın babası"),
               "hajjaj-alam": ("al-Ḥajjāj — here al-Ḥajjāj ibn Dīnār", "Haccâc — burada Haccâc b. Dînâr"),
+              "salla": ("to pray (a prayer); of God, to bless (صَلَّى اللهُ عَلَيْهِ)", "namaz kılmak; Allah için: salât etmek (sallallâhu aleyhi)"),
               "thiqa": ("trustworthy — said of a reliable transmitter (the maṣdar used as a description)", "güvenilir — sağlam râvi için (vasıf olarak kullanılan masdar)"),
               "ijaza": ("licence — the master's permission to transmit what he relates, without hearing it read", "icâzet — hocanın, okunduğunu dinletmeden rivayetine verdiği izin")}
 _bad, OURS = siyar_layers(SLUG, CHAPS)
