@@ -20708,3 +20708,19 @@ spellings the page's audit tolerates, 1 by اِدَّخَرَ / اِذَّخَر
 `MafalaBuilder(page_compat=False)` write the book's form, the default reproduces the page (the engines agent fixes the page). The inventory
 (`research/oop-core-inventory-2026-12-10.md`) is updated (whole twins 6, partial 4, none 98) and carries the plan for the first naḥw twin:
 `CaseEngine.claim` with `SignEngine.classify`, on the page's own rows, measured per token by rate371 and against the authored iʿrāb lines.
+
+**Round 3 · the first naḥw twins (v371-P, 2026-12-10).** `qissa_core/core_grammar/nahw/case.py` is the Python twin of `CaseEngine.claim`
+with the three passes the page lays over it later in the file (`Nahw368.maSeat` + its v370 extension → `MaSeat`; V370's decade → `DecadeNasb`;
+v371-E's «مَا» of negation → `MaNegation` — **a new wrapper of `CaseEngine.claim` in the page needs its pass here**, or the check fails).
+The page's claim reads the WRITTEN ENDING guarded by the neighbours, not governor by governor, so the twin's classes are the claim's own stages
+(`Preamble`, `ClosedClass`, `BuiltNouns`, `Construct`, `Neighbours`, `MoodReader`, `NounEnding`); the governor families are the report's axis
+(the rule `Murib._decidePure` names). `nahw/sign.py` is the twin of `SignEngine.classify` (`fix345`, `annexedTo`, `ownsTail`, `joinedAlif361`).
+Input: the page's own analyzer rows; the engines the two consult and that are not twinned (`Murib.officeCase` / `_decidePure`,
+`RootFinder.nounFromCorpus`, `MamnuEngine.verdict`, `TaalluqEngine.zarfBase328` / `endVowel328`, `AdadEngine.claim330`, `IsmFilEngine.read`,
+`DabtEngine.diptote` / `alifSeat`, `CaseEngine.laMudaf330`) answer per token as an oracle. Check «v371-P — the case engine's twins agree»
+(`tools/case_page371.js` dumps, `tools/case_agree.py` compares; ≈ 5 min): 7,830 sentences, **97,170 tokens — 0 disagreements** for the claim
+(every stage, every family) and **0 of 97,170** for the sign class, pinned at 0. Second gauge in the same check: the claim against the case the
+authored line names (`CaseEngine.humanCase`, aligned as `engineCheck` aligns it) — 79,016 / 80,181 agree, the 1,165 a rate pin (rate371);
+`research/case-hoca-v371.md` (+ `.json`) sorts them: 79 the claim's sign reading (the diptote's fatḥa in jarr, the manqūṣ tanwīn, the dual /
+plural yāʾ by office), 118 for the hoca (the written vowel and the line disagree), the rest conventions (ḥikāya, «مَا» letter or noun), the
+line's reader, the analyzer's kind. Unit tests `test_case.py` (10). When the engines agent's naḥw round lands: re-run the check, port the change.
