@@ -5,6 +5,22 @@
   "en": "The hamza (أَ) is the mother of the question letters: it asks whether something is so (أَزَيْدٌ قَائِمٌ؟) or which of two (with أَمْ), and it can also call someone near. Many of its further shades (rebuke, making the hearer admit) come from the context, not from the letter.",
   "tr": "Hemze (أَ) soru edatlarının aslıdır: bir şeyin olup olmadığını (أَزَيْدٌ قَائِمٌ؟) ya da (أَمْ ile) ikisinden hangisi olduğunu sorar; yakındakine seslenmek için de kullanılır. İnkâr, takrîr gibi ince anlamları harften değil bağlamdan gelir."
  },
+ "M2": {
+  "en": "آ (with madd) is a particle for calling someone far away. It is known from hearing; Sībawayh did not mention it, others did.",
+  "tr": "آ (medli), uzaktakine seslenmek için kullanılan nidâ harfidir. Semâîdir; Sîbeveyh zikretmemiş, başkaları zikretmiştir."
+ },
+ "M3": {
+  "en": "أَيَا is a particle for calling the one who is far. Al-Jawharī's al-Ṣiḥāḥ says it serves near and far alike; Ibn Hishām rejects that. Its hamza is sometimes turned into hāʾ (هَيَا).",
+  "tr": "أَيَا uzaktakine seslenmek için nidâ harfidir. Cevherî Sıhâh'ta yakın ve uzak için ortak olduğunu söyler; İbn Hişâm bunu kabul etmez. Hemzesi bazen hâ'ya çevrilir (هَيَا)."
+ },
+ "M4": {
+  "en": "أَجَلْ is an answer particle like نَعَمْ: it confirms the one who tells, informs the one who asks, and promises the one who requests. Some limit it to statements; al-Akhfash says it is better than نَعَمْ after a statement and نَعَمْ better after a question.",
+  "tr": "أَجَلْ, نَعَمْ gibi bir cevap harfidir: haber vereni tasdik, soranı bilgilendirme ve isteyene vaad için gelir. Bazıları onu habere mahsus kılar; Ahfeş'e göre haberden sonra أَجَلْ, sorudan sonra نَعَمْ daha güzeldir."
+ },
+ "M5": {
+  "en": "إِذَنْ is, for the majority, a particle (some Kufans call it a noun). Sībawayh: its meaning is answer and requital. It puts the muḍāriʿ in naṣb on three conditions: it stands first, the verb means the future, and nothing but an oath or لَا comes between them.",
+  "tr": "إِذَنْ, cumhûra göre harftir (bazı Kûfeliler isim der). Sîbeveyh'e göre mânası cevap ve cezâdır. Muzâriyi üç şartla nasb eder: başta bulunması, fiilin istikbâl mânasında olması ve arada yemin ya da لَا'dan başka bir şeyin bulunmaması."
+ },
  "M6": {
   "en": "إِنْ (light, kasra) is most often the condition letter that puts two verbs in jazm (إِنْ تَجْتَهِدْ تَنْجَحْ); it can also deny (= مَا, usually with إِلَّا after it), be lightened from إِنَّ (a lām follows), or be extra after مَا.",
   "tr": "Hafif ve kesreli إِنْ çoğunlukla iki fiili cezm eden şart harfidir (إِنْ تَجْتَهِدْ تَنْجَحْ); ayrıca nefy bildirir (= مَا, çoğunlukla ardından إِلَّا gelir), إِنَّ'den hafifletilmiş olur (ardından lâm gelir) ya da مَا'dan sonra zâid olur."
@@ -21,33 +37,189 @@
   "en": "أَنَّ (doubled, fatḥa) also stresses and governs like إِنَّ, but its clause stands where a single noun would stand (عَلِمْتُ أَنَّ زَيْدًا قَائِمٌ = I knew Zayd's standing).",
   "tr": "Şeddeli ve fethalı أَنَّ de إِنَّ gibi te'kid eder ve amel eder; ama cümlesi tek bir ismin yerinde durur (عَلِمْتُ أَنَّ زَيْدًا قَائِمٌ = Zeyd'in ayakta olduğunu bildim)."
  },
+ "M10": {
+  "en": "أَمْ has four uses. Connected (muttaṣila): after the hamza of «it is all the same» or a hamza asking «which of the two». Cut off (munqaṭiʿa): it turns away from what came before, like بَلْ. It may be extra, and in the dialect of Ṭayyiʾ and Ḥimyar it is a definite article.",
+  "tr": "أَمْ dört vecih üzeredir. Muttasıla: tesviye hemzesinden ya da «ikisinden hangisi» diye soran hemzeden sonra gelir. Munkatıa: öncekinden döner, بَلْ gibidir. Zâide olabilir; Tayyi' ve Himyer lehçesinde ise ta'rîf edatıdır."
+ },
  "M11": {
   "en": "أَلْ is mostly the article that makes a noun definite; on an active or passive participle it can be a relative («the one who …»), and in a few words it is extra. The letters alone rarely tell these apart.",
   "tr": "أَلْ çoğunlukla ismi belirli kılan harf-i tarîftir; ism-i fâil ya da ism-i mef'ûl üzerinde ism-i mevsûl («… olan») olabilir, bazı kelimelerde de zâiddir. Harfler bunları nadiren ayırt eder."
+ },
+ "M12": {
+  "en": "أَمَا (light, with fatḥa) has two uses: an opening particle like أَلَا, common before an oath; and a word meaning «truly» (حَقًّا) or «is it true that», after which أَنَّ is opened.",
+  "tr": "Fethalı ve şeddesiz أَمَا iki vecih üzeredir: أَلَا gibi istiftâh harfidir, yeminden önce çok gelir; ya da «hakkan» veya «gerçekten mi» mânasındadır, bundan sonra أَنَّ fethalı okunur."
+ },
+ "M13": {
+  "en": "أَمَّا sets out parts and carries the sense of a condition: its answer always takes the fāʾ (أَمَّا زَيْدٌ فَمُنْطَلِقٌ).",
+  "tr": "أَمَّا tafsîl eder ve şart mânâsı taşır: cevabı daima fâ alır (أَمَّا زَيْدٌ فَمُنْطَلِقٌ)."
+ },
+ "M14": {
+  "en": "إِمَّا (kasra, doubled mīm) comes for doubt, for leaving something vague, for choice, for permission and for detailing. The second إِمَّا is a conjunction for most grammarians; Yūnus, al-Fārisī and Ibn Kaysān say the wāw before it is the conjunction.",
+  "tr": "Kesreli ve şeddeli إِمَّا şek, ibhâm, tahyîr, ibâha ve tafsîl için gelir. İkinci إِمَّا çoğunluğa göre atıf harfidir; Yûnus, Fârisî ve İbn Keysân'a göre atıf harfi ondan önceki vâvdır."
+ },
+ "M15": {
+  "en": "أَوْ joins one of two: doubt, vagueness, choice, permission, dividing — the meaning of the sentence tells which; after a verb it can mean «until / unless» with naṣb.",
+  "tr": "أَوْ ikisinden birini atfeder: şek, ibhâm, tahyîr, ibâha, taksîm — hangisi olduğunu cümlenin mânâsı söyler; fiilden sonra nasb ile «-inceye kadar / meğer ki» mânâsına gelir."
+ },
+ "M16": {
+  "en": "أَلَا (light) has five uses: to draw attention and open the speech; to rebuke; to wish; to ask about a negation; and to offer or urge — in the last two a verb follows it.",
+  "tr": "Şeddesiz أَلَا beş vecih üzeredir: tenbîh ve istiftâh; tevbîh ve inkâr; temennî; nefiyden soru; arz ve tahdîd — son ikisinde ardından fiil gelir."
+ },
+ "M17": {
+  "en": "إِلَّا excepts («except, but»): the excepted noun takes naṣb or follows the case of what it is excepted from; after a negation the sentence may be a restriction (لَا إِلٰهَ إِلَّا اللَّهُ).",
+  "tr": "إِلَّا istisnâ eder («-den başka»): müstesnâ mansub olur ya da müstesnâ minhine tâbi olur; nefiyden sonra cümle kasr bildirebilir (لَا إِلٰهَ إِلَّا اللَّهُ)."
+ },
+ "M18": {
+  "en": "أَلَّا (doubled) is a particle of urging, used only before verbal sentences, like the other particles of urging (هَلَّا، لَوْلَا، لَوْمَا).",
+  "tr": "Şeddeli أَلَّا tahdîd harfidir; diğer tahdîd edatları (هَلَّا، لَوْلَا، لَوْمَا) gibi yalnız fiil cümlesinin başına gelir."
  },
  "M19": {
   "en": "إِلَى is a preposition of the end point («to, until»); Mughnī lists further senses (= مَعَ, = فِي, = عِنْدَ …) that only the meaning decides.",
   "tr": "إِلَى gâyenin sonunu bildiren cer harfidir («-e, -e kadar»); Muğnî'nin saydığı diğer mânâları (= مَعَ, = فِي, = عِنْدَ …) yalnız mânâ belirler."
  },
+ "M20": {
+  "en": "إِي is an answer particle meaning نَعَمْ. It is used only before an oath: إِي وَرَبِّي.",
+  "tr": "إِي, نَعَمْ mânasında cevap harfidir. Yalnız yeminden önce kullanılır: إِي وَرَبِّي."
+ },
+ "M21": {
+  "en": "أَيْ (light) has two uses: a particle for calling — the near, the far or the middle one, by different views — and a particle of explanation: what follows it explains what came before, and is an ʿaṭf bayān or a badal of it.",
+  "tr": "Şeddesiz أَيْ iki vecih üzeredir: nidâ harfidir — yakın, uzak ya da orta mesafe için olduğu ihtilâflıdır — ve tefsîr harfidir: sonrası öncesini açıklar; ona atf-ı beyân ya da bedel olur."
+ },
+ "M22": {
+  "en": "أَيّ (doubled) is a noun with five uses: conditional, interrogative, relative, descriptive of an indefinite to show perfection (رَجُلٌ أَيُّ رَجُلٍ), and a link for calling a noun with أل (يَا أَيُّهَا الرَّجُلُ). Alone among its sisters it is declined.",
+  "tr": "Şeddeli أَيّ beş vecih üzere gelen bir isimdir: şart, istifhâm, mevsûl, kemâl bildiren sıfat (رَجُلٌ أَيُّ رَجُلٍ) ve أل'lı ismin nidâsına vesile (يَا أَيُّهَا الرَّجُلُ). Benzerleri arasında yalnız o mu'rebdir."
+ },
  "M23": {
   "en": "إِذْ is a time word for the past («when»), always followed by a sentence; it can also mean «suddenly» after بَيْنَا / بَيْنَمَا, and give a reason.",
   "tr": "إِذْ geçmiş için zaman zarfıdır («-dığı zaman»), ardından daima cümle gelir; بَيْنَا / بَيْنَمَا'dan sonra müfâcee («ansızın») ve ta'lîl de bildirir."
+ },
+ "M24": {
+  "en": "إِذْ مَا is a conditional word that puts two verbs in jazm. For Sībawayh it is a particle like إِنْ; for al-Mubarrad, Ibn al-Sarrāj and al-Fārisī it is a ẓarf.",
+  "tr": "إِذْ مَا iki fiili cezm eden şart edatıdır. Sîbeveyh'e göre إِنْ gibi harftir; Müberred, İbnü's-Serrâc ve Fârisî'ye göre zarftır."
  },
  "M25": {
   "en": "إِذَا is usually a time word for the future carrying the sense of a condition (إِذَا جَاءَ … فَـ…); with a noun after it, often after فَ, it is the إِذَا of surprise («and behold»).",
   "tr": "إِذَا çoğunlukla şart mânâsı taşıyan gelecek zaman zarfıdır (إِذَا جَاءَ … فَـ…); ardından isim gelirse, çoğu kez فَ'den sonra, müfâcee («bir de baktı ki») bildirir."
  },
+ "M26": {
+  "en": "اَيْمُنُ, used only in oaths, is a noun, not a particle (against al-Zajjāj and al-Rummānī): a single word from الْيُمْن «blessing», with hamzat al-waṣl. The Kufans hold it is the plural of يَمِين with a cutting hamza.",
+  "tr": "Yalnız yeminde kullanılan اَيْمُنُ harf değil isimdir (Zeccâc ve Rummânî aksi görüştedir): «bereket» mânasındaki الْيُمْن'den türemiş müfred bir kelimedir, hemzesi vasıl hemzesidir. Kûfelilere göre يَمِين'in cem'idir ve hemzesi kat'dır."
+ },
+ "M27": {
+  "en": "The bāʾ is a preposition of attachment above all; it also makes a verb transitive, names the tool («by means of»), the cause, the price, «with», and is extra (بِحَسْبِكَ، لَيْسَ … بِقَائِمٍ).",
+  "tr": "Bâ her şeyden önce ilsâk bildiren cer harfidir; ayrıca fiili geçişli kılar, âleti, sebebi, bedeli, beraberliği bildirir ve zâide olur (بِحَسْبِكَ، لَيْسَ … بِقَائِمٍ)."
+ },
+ "M28": {
+  "en": "بَجَلْ has two uses: a particle meaning نَعَمْ, and a noun — either a verbal noun meaning «it suffices», or a noun meaning حَسْب «enough».",
+  "tr": "بَجَلْ iki vecih üzeredir: نَعَمْ mânasında harf ve isim — isim olduğunda ya «yeter» mânasında ism-i fiil ya da حَسْب ile eş anlamlı isimdir."
+ },
  "M29": {
   "en": "بَلْ turns away from what came before («rather»): before a single word it joins (ʿaṭf with iḍrāb); before a sentence it opens a new one.",
   "tr": "بَلْ öncekinden döner («bilakis»): tek kelimeden önce atıf ve idrâb harfidir; cümleden önce yeni bir cümle başlatır."
+ },
+ "M30": {
+  "en": "بَلَى is an answer particle that belongs to the negative: it cancels the negation, whether the negation stands alone or comes with a question. So after «أَلَسْتُ بِرَبِّكُمْ» the answer is بَلَى; نَعَمْ there would confirm the negation.",
+  "tr": "بَلَى nefye mahsus bir cevap harfidir: nefiy ister yalın ister istifhâmla birlikte olsun, onu iptal eder. Bu yüzden «أَلَسْتُ بِرَبِّكُمْ»'ün cevabı بَلَى'dır; orada نَعَمْ denseydi nefiy tasdik edilmiş olurdu."
+ },
+ "M31": {
+  "en": "بَيْدَ (also مَيْدَ) is a noun always annexed to أَنَّ and its clause. It means غَيْر «except that» — only in naṣb, never an adjective — and, in a second sense, «because of».",
+  "tr": "بَيْدَ (مَيْدَ de denir), daima أَنَّ ve sılasına muzâf olan bir isimdir. غَيْر mânasındadır — yalnız mansûb gelir, sıfat olmaz — ikinci mânası «-den dolayı»dır."
+ },
+ "M32": {
+  "en": "بَلْهَ has three uses: a verbal noun meaning «leave» (what follows is in naṣb), a maṣdar meaning «leaving» (what follows is in jarr), and a noun meaning كَيْفَ (what follows is in rafʿ).",
+  "tr": "بَلْهَ üç vecih üzeredir: «bırak» mânasında ism-i fiil (sonrası mansûb), «terk» mânasında masdar (sonrası mecrûr) ve كَيْفَ mânasında isim (sonrası merfû)."
+ },
+ "M33": {
+  "en": "The single tāʾ: at the head of a noun it is the particle of oath, used with the name اللّٰه and expressing wonder (تَاللّٰهِ). At the end of a verb it is the pronoun of the doer when vowelled (قُمْتُ), and the sign of the feminine when quiescent (قَامَتْ).",
+  "tr": "Tek tâ: ismin başında kasem harfidir, اللّٰه lafzına mahsustur ve taaccüb bildirir (تَاللّٰهِ). Fiilin sonunda harekeli olursa fâil zamiridir (قُمْتُ), sâkin olursa te'nîs alâmetidir (قَامَتْ)."
  },
  "M34": {
   "en": "ثُمَّ joins with order and an interval: what follows came after, and later («then»).",
   "tr": "ثُمَّ sıra ve aralıkla atfeder: sonraki, öncekinden sonra ve bir süre geçtikten sonra olmuştur («sonra»)."
  },
+ "M35": {
+  "en": "ثَمَّ (with fatḥa) is a noun that points to a far place: «there». It is a ẓarf that is used in no other way; one who parses it as the object of رَأَيْتَ in «وَإِذَا رَأَيْتَ ثَمَّ» is mistaken.",
+  "tr": "Fethalı ثَمَّ uzak mekâna işaret eden bir isimdir: «orada». Gayr-ı mutasarrıf bir zarftır; «وَإِذَا رَأَيْتَ ثَمَّ»'de onu رَأَيْتَ'nin mef'ûlü olarak i'râb eden yanılmıştır."
+ },
+ "M36": {
+  "en": "جَيْرِ (with kasra, or fatḥa) is an answer particle meaning نَعَمْ — not a noun meaning «truly» nor one meaning «ever», for then it would be declined.",
+  "tr": "جَيْرِ (kesre ya da fetha ile) نَعَمْ mânasında cevap harfidir — «hakkan» ya da «ebeden» mânasında isim değildir; öyle olsaydı mu'reb olurdu."
+ },
+ "M37": {
+  "en": "جَلَلْ is a particle meaning نَعَمْ (reported by al-Zajjāj), and a noun meaning «great», «slight», or «for the sake of».",
+  "tr": "جَلَلْ, (Zeccâc'ın naklettiğine göre) نَعَمْ mânasında harftir; ayrıca «büyük», «önemsiz» ya da «-den dolayı» mânasında isimdir."
+ },
+ "M38": {
+  "en": "حَاشَا has three uses: a conjugated transitive verb («I except»); a word of declaring free of fault (حَاشَ لِلّٰهِ) — a noun in the sounder view; and a word of exception, which for Sībawayh is always a preposition, while al-Mubarrad and others allow it as a verb with naṣb too.",
+  "tr": "حَاشَا üç vecih üzeredir: mutasarrıf müteaddî fiil («istisnâ ediyorum»); tenzîh lafzı (حَاشَ لِلّٰهِ) — daha sahih görüşe göre isim; ve istisnâ edatı: Sîbeveyh'e göre daima harf-i cerdir, Müberred ve başkaları nasb eden fiil olmasını da câiz görür."
+ },
  "M39": {
   "en": "حَتَّى has three faces: a preposition of the end point («until», then a muḍāriʿ after it is in naṣb), a joining letter («even»), and an opener of a new sentence.",
   "tr": "حَتَّى üç yüzlüdür: gâyenin sonunu bildiren cer harfi («-e kadar»; ardındaki muzâri mansub olur), atıf harfi («hatta») ve yeni cümle başlatan ibtidâ harfi."
+ },
+ "M40": {
+  "en": "حَيْثُ is a ẓarf of place (al-Akhfash: sometimes of time), built on ḍamma, and mostly annexed to a sentence. With مَا attached (حَيْثُمَا) it becomes a conditional word that puts two verbs in jazm.",
+  "tr": "حَيْثُ mekân zarfıdır (Ahfeş'e göre bazen zaman için de gelir), damme üzere mebnîdir ve çoğunlukla cümleye muzâf olur. مَا bitişince (حَيْثُمَا) iki fiili cezm eden şart edatı olur."
+ },
+ "M41": {
+  "en": "خَلَا has two uses in exception: a preposition that puts the excepted word in jarr, and a transitive verb that puts it in naṣb, its doer hidden. After مَا (مَا خَلَا) it is a verb, and naṣb is required.",
+  "tr": "خَلَا istisnâda iki vecih üzeredir: müstesnâyı cer eden harf-i cer ve onu nasb eden müteaddî fiil — fâili müstetirdir. مَا'dan sonra (مَا خَلَا) fiildir ve nasb vâcibdir."
+ },
+ "M42": {
+  "en": "رُبَّ is a preposition (the Kufans call it a noun). It does not always mean «few»: it comes for «many» often and for «few» seldom. It stands first, governs an indefinite that is described, and the verb it attaches to is past.",
+  "tr": "رُبَّ harf-i cerdir (Kûfeliler isim olduğunu söyler). Her zaman taklîl için değildir: çoğunlukla teksîr, az olarak taklîl bildirir. Söz başında gelir, vasıflanmış nekreyi cer eder ve taalluk ettiği fiil mâzî olur."
+ },
+ "M43": {
+  "en": "The sīn is a particle that belongs to the muḍāriʿ and turns it to the future; it sits like a part of the verb, so it does not govern it. It is not cut from سَوْفَ (against the Kufans), and the Basrans hold that its future is not nearer than that of سَوْفَ.",
+  "tr": "Sîn muzâriye mahsus bir harftir ve onu istikbâle çevirir; fiilin bir parçası gibi olduğundan onda amel etmez. سَوْفَ'den kısaltılmış değildir (Kûfeliler aksini söyler); Basralılara göre bildirdiği gelecek سَوْفَ'ninkinden daha yakın değildir."
+ },
+ "M44": {
+  "en": "سَوْفَ is the same as the sīn — or wider in the future it gives, by the other view. It differs from the sīn in that the lām may enter on it (وَلَسَوْفَ) and it may be separated from the verb.",
+  "tr": "سَوْفَ, sîn ile eş anlamlıdır — diğer görüşe göre bildirdiği gelecek daha geniştir. Sînden farkı: başına lâm gelebilir (وَلَسَوْفَ) ve fiilden ayrılabilir."
+ },
+ "M45": {
+  "en": "سِيّ in لَا سِيَّمَا is a noun meaning مِثْل. The noun after لَا سِيَّمَا may be in jarr (the best), in rafʿ, or — if it is indefinite — in naṣb as tamyīz.",
+  "tr": "لَا سِيَّمَا'daki سِيّ, مِثْل mânasında bir isimdir. لَا سِيَّمَا'dan sonraki isim mecrûr (en iyisi), merfû ya da — nekre ise — temyîz olarak mansûb olabilir."
+ },
+ "M46": {
+  "en": "سَوَاء means «level, equal»; it describes a place midway between two places, and means «the middle» and «complete». It also comes in the sense of غَيْر in exception, as سِوًى does.",
+  "tr": "سَوَاء «denk, eşit» mânasındadır; iki yerin ortasındaki mekânı niteler, «orta» ve «tam» mânalarına gelir. İstisnâda, سِوًى gibi, غَيْر mânasında da gelir."
+ },
+ "M47": {
+  "en": "عَدَا is like خَلَا in both uses — a preposition with jarr, or a verb with naṣb — and in its ruling with مَا. Sībawayh recorded only its use as a verb.",
+  "tr": "عَدَا iki vechinde de — cer eden harf ya da nasb eden fiil — ve مَا ile hükmünde خَلَا gibidir. Sîbeveyh onun yalnız fiil olarak kullanımını kaydetmiştir."
+ },
+ "M48": {
+  "en": "عَلَى is a preposition of being over (istiʿlāʾ); Mughnī lists «with», «because of», «in», «although» and more, which only the meaning decides.",
+  "tr": "عَلَى isti'lâ bildiren cer harfidir; Muğnî'nin saydığı beraberlik, ta'lîl, zarfiyye, istidrâk vb. mânâları yalnız mânâ belirler."
+ },
+ "M49": {
+  "en": "عَنْ is a preposition of going past and away (mujāwaza); Mughnī adds «after», «because of», «instead of» and more, which only the meaning decides.",
+  "tr": "عَنْ mücâveze bildiren cer harfidir; Muğnî'nin eklediği «sonra», ta'lîl, bedel vb. mânâları yalnız mânâ belirler."
+ },
+ "M50": {
+  "en": "عَوْضُ is a ẓarf that takes in all of the future, like أَبَدًا, but is used only with a negation: لَا أَفْعَلُهُ عَوْضُ. It is declined when annexed and built when not.",
+  "tr": "عَوْضُ, أَبَدًا gibi geleceğin tamamını kuşatan bir zarftır; ancak yalnız nefiyle kullanılır: لَا أَفْعَلُهُ عَوْضُ. Muzâf olursa mu'reb, olmazsa mebnîdir."
+ },
+ "M51": {
+  "en": "عَسَى is a verb in every use (Ibn al-Sarrāj and Thaʿlab call it a particle). It means hope for what is liked and fear of what is disliked. Its usual form: عَسَى زَيْدٌ أَنْ يَقُومَ; in عَسَاكَ and عَسَاهُ Sībawayh treats it like لَعَلَّ.",
+  "tr": "عَسَى her kullanımında fiildir (İbnü's-Serrâc ve Sa'leb harf olduğunu söyler). Sevilen şeyde ümit, sevilmeyende korku bildirir. Yaygın şekli: عَسَى زَيْدٌ أَنْ يَقُومَ; عَسَاكَ ve عَسَاهُ'da Sîbeveyh onu لَعَلَّ gibi sayar."
+ },
+ "M52": {
+  "en": "عَلُ (light lām) is a noun meaning «above». Two things are kept in it: it comes only in jarr by مِنْ, and it is never annexed — one does not say مِنْ عَلِ السَّطْحِ.",
+  "tr": "Şeddesiz lâm ile عَلُ, «üst» mânasında bir isimdir. İki şey gözetilir: yalnız مِنْ ile mecrûr gelir ve muzâf olmaz — مِنْ عَلِ السَّطْحِ denmez."
+ },
+ "M53": {
+  "en": "عَلَّ (doubled lām) is a dialect form of لَعَلَّ — and its root, for those who say the first lām of لَعَلَّ is extra.",
+  "tr": "Şeddeli lâm ile عَلَّ, لَعَلَّ'nin bir lügatidir — لَعَلَّ'nin ilk lâmını zâid sayanlara göre de aslıdır."
+ },
+ "M54": {
+  "en": "عِنْدَ is a noun for being present, in the senses or in the mind, and for nearness. It is used only as a ẓarf or in jarr by مِنْ. لَدَى and لَدُنْ are near it in meaning, with differences the book lists.",
+  "tr": "عِنْدَ, hissî ya da ma'nevî huzur ve yakınlık bildiren bir isimdir. Yalnız zarf olarak ya da مِنْ ile mecrûr olarak kullanılır. لَدَى ve لَدُنْ mânaca ona yakındır; aralarındaki farkları kitap sayar."
+ },
+ "M55": {
+  "en": "غَيْر is a noun always annexed in meaning. It is in origin an adjective for an indefinite, and it also serves for exception — then it takes the case the word after إِلَّا would have. It may be cut from annexion in wording after لَيْسَ; «لَا غَيْرُ» Ibn Hishām calls a mistake.",
+  "tr": "غَيْر mânaca daima muzâf olan bir isimdir. Aslında nekrenin sıfatıdır; istisnâ için de kullanılır — o zaman إِلَّا'dan sonraki ismin alacağı i'râbı alır. لَيْسَ'den sonra lafzan izâfetten kesilebilir; «لَا غَيْرُ» ifadesini İbn Hişâm hatalı sayar."
  },
  "M56": {
   "en": "The fāʾ joins with order and no interval («and then, so»); it also ties an answer to its condition (the rābiṭa), gives the cause, and resumes a new sentence.",
@@ -61,9 +233,49 @@
   "en": "قَدْ before a past verb gives certainty and brings it near the present (قَدْ قَامَتِ الصَّلَاةُ); before a muḍāriʿ it gives fewness or the expected. Mughnī doubts the «expected» sense.",
   "tr": "قَدْ mâzîden önce tahkîk bildirir ve onu hâle yaklaştırır (قَدْ قَامَتِ الصَّلَاةُ); muzâriden önce taklîl ya da tevakku' bildirir. Muğnî «tevakku'» mânâsını kabul etmez."
  },
+ "M59": {
+  "en": "قَطُّ has three uses: a ẓarf that takes in all of the past, used only with a negation (مَا فَعَلْتُهُ قَطُّ); a word meaning حَسْب «enough» (قَطْ, quiescent); and a verbal noun meaning «it suffices».",
+  "tr": "قَطُّ üç vecih üzeredir: geçmişin tamamını kuşatan ve yalnız nefiyle kullanılan zarf (مَا فَعَلْتُهُ قَطُّ); حَسْب «yeter» mânasında kelime (sâkin قَطْ); ve «yeter» mânasında ism-i fiil."
+ },
+ "M60": {
+  "en": "The kāf is a preposition of likeness («like»); Mughnī adds cause and emphasis (extra), which only the meaning decides.",
+  "tr": "Kâf teşbîh bildiren cer harfidir («gibi»); Muğnî'nin eklediği ta'lîl ve te'kid (zâide) mânâlarını yalnız mânâ belirler."
+ },
  "M61": {
   "en": "كَيْ makes a verbal noun and puts the muḍāriʿ in naṣb, usually after a lām (لِكَيْ تَعْلَمُوا, «so that»); it can also be a preposition of cause.",
   "tr": "كَيْ masdariyyedir ve muzâriyi nasbeder, çoğunlukla lâmdan sonra gelir (لِكَيْ تَعْلَمُوا, «-sın diye»); ta'lîl bildiren cer harfi de olabilir."
+ },
+ "M62": {
+  "en": "كَمْ has two uses: predicative, meaning «many», and interrogative, meaning «what number». Both are nouns, built, standing first and needing a tamyīz; they differ in five things — among them, the tamyīz of the first is in jarr and of the second in naṣb.",
+  "tr": "كَمْ iki vecih üzeredir: «çok» mânasında haberiyye ve «kaç» mânasında istifhâmiyye. İkisi de isimdir, mebnîdir, sadâret ister ve temyîze muhtaçtır; beş şeyde ayrılırlar — bunlardan biri: birincinin temyîzi mecrûr, ikincinin mansûbdur."
+ },
+ "M63": {
+  "en": "كَأَيٍّ (written كَأَيِّنْ) is a noun made of the kāf of likeness and أَيّ with tanwīn. Like the predicative كَمْ it means «many», stands first and is built; its tamyīz mostly takes مِنْ.",
+  "tr": "كَأَيٍّ (كَأَيِّنْ yazılır), teşbîh kâfı ile tenvinli أَيّ'den mürekkeb bir isimdir. Haberiyye كَمْ gibi «çok» mânasındadır, sadâret ister ve mebnîdir; temyîzi çoğunlukla مِنْ ile gelir."
+ },
+ "M64": {
+  "en": "كَذَا comes in three ways: as two words, the kāf of likeness and the demonstrative ذَا; as one compound word standing for something not a number («such and such»); and as one compound word standing for a number, with a tamyīz in naṣb.",
+  "tr": "كَذَا üç vecih üzere gelir: teşbîh kâfı ile ism-i işâret ذَا'dan ibaret iki kelime; sayı olmayan bir şeyden kinâye olan tek mürekkeb kelime («şöyle şöyle»); ve sayıdan kinâye olan tek mürekkeb kelime — temyîzi mansûbdur."
+ },
+ "M65": {
+  "en": "كَلَّا for Sībawayh, al-Khalīl and most Basrans is a particle of rebuke and restraint, nothing else. Others add: «truly» (al-Kisāʾī), an opening particle like أَلَا (Abū Ḥātim), and an answer particle like إِي (al-Naḍr, al-Farrāʾ).",
+  "tr": "كَلَّا; Sîbeveyh, Halîl ve Basralıların çoğuna göre yalnız red' ve zecr harfidir. Başkaları şunları ekler: «hakkan» (Kisâî), أَلَا gibi istiftâh harfi (Ebû Hâtim) ve إِي gibi cevap harfi (Nadr, Ferrâ)."
+ },
+ "M66": {
+  "en": "كَأَنَّ is, for most, a compound of the kāf of likeness and أَنَّ. It works like إِنَّ. Its senses: likeness (the usual one), doubt and supposition, certainty, and nearness — the last three by the Kufans and others.",
+  "tr": "كَأَنَّ, çoğunluğa göre teşbîh kâfı ile أَنَّ'den mürekkebdir. إِنَّ gibi amel eder. Mânaları: teşbîh (gâlib olan), şek ve zan, tahkîk ve takrîb — son üçü Kûfelilere ve başkalarına göredir."
+ },
+ "M67": {
+  "en": "كُلّ is a noun made to take in every member of an indefinite, every member of a definite plural, and every part of a definite singular. It is annexed to an explicit noun, to a dropped pronoun, or to a pronoun — as a tawkīd. With a negation, the place of كُلّ changes what is denied.",
+  "tr": "كُلّ; nekrenin bütün fertlerini, ma'rife cem'in bütün fertlerini ve ma'rife müfredin bütün cüzlerini kuşatmak için konmuş bir isimdir. Zâhir isme, mahzûf zamire ya da zamire — te'kîd olarak — muzâf olur. Nefiyle birlikte كُلّ'ün yeri, nefyedilen mânayı değiştirir."
+ },
+ "M68": {
+  "en": "كِلَا and كِلْتَا are singular in wording and dual in meaning, always annexed to one definite word that means two. A pronoun may refer to them in the singular (by the wording — the more frequent) or in the dual (by the meaning).",
+  "tr": "كِلَا ve كِلْتَا lafzan müfred, mânaca tesniyedir; daima iki şeye delâlet eden tek bir ma'rife kelimeye muzâf olurlar. Onlara dönen zamir müfred (lafza göre — daha çok) ya da tesniye (mânaya göre) gelebilir."
+ },
+ "M69": {
+  "en": "كَيْفَ is a noun with two uses: conditional — in meaning only, it does not give jazm for the Basrans (the Kufans allow it) — and, most often, interrogative. As a question it is a khabar before what cannot do without it, and a ḥāl before what can.",
+  "tr": "كَيْفَ iki vecih üzere gelen bir isimdir: şart — yalnız mânaca; Basralılara göre cezm etmez (Kûfeliler câiz görür) — ve çoğunlukla istifhâm. İstifhâmda, kendisinden müstağni olmayanın önünde haber, müstağni olanın önünde hâl olur."
  },
  "M70": {
   "en": "The lām is a preposition (belonging, cause, the one spoken to), puts a muḍāriʿ in naṣb (lām of cause, of denial) or jazm (lām of command), and, opened, stresses (lām of the beginning, of the answer).",
@@ -73,13 +285,41 @@
   "en": "لَا denies (on a verb, or on a whole kind, working like إِنَّ: لَا رَجُلَ فِي الدَّارِ), forbids (jazm on the muḍāriʿ), joins (in an affirmative sentence), answers («no»), or is extra to stress a negation.",
   "tr": "لَا nefy eder (fiil üzerinde ya da إِنَّ gibi amel ederek bütün cinsi: لَا رَجُلَ فِي الدَّارِ), nehy eder (muzâriyi cezmeder), müsbet cümlede atfeder, cevap verir («hayır») ya da nefyi pekiştirmek için zâid olur."
  },
+ "M72": {
+  "en": "لَاتَ: its nature and its work are both disputed. For most it is the negating لَا with a tāʾ added, and it works like لَيْسَ — only on words of time, with one of its two terms always dropped (وَلَاتَ حِينَ مَنَاصٍ). Al-Akhfash: it does not work at all.",
+  "tr": "لَاتَ: hem mâhiyeti hem ameli ihtilâflıdır. Çoğunluğa göre tâ eklenmiş nâfiye لَا'dır ve لَيْسَ gibi amel eder — yalnız zaman lafızlarında, iki ma'mûlünden biri daima mahzûf olarak (وَلَاتَ حِينَ مَنَاصٍ). Ahfeş'e göre hiç amel etmez."
+ },
+ "M73": {
+  "en": "لَوْ is mostly the condition of the past: the answer failed because the condition failed (لَوْ جَاءَ لَأَكْرَمْتُهُ); it can also wish («if only»), make a verbal noun after a verb of wishing, and mean «even if».",
+  "tr": "لَوْ çoğunlukla geçmişin şartıdır: şart olmadığı için cevap da olmadı (لَوْ جَاءَ لَأَكْرَمْتُهُ); temennî («keşke»), temennî fiilinden sonra masdariyye ve «olsa bile» mânâlarına da gelir."
+ },
+ "M74": {
+  "en": "لَوْلَا has four uses: before a nominal sentence followed by a verbal one, it ties the second's not happening to the first's existing (the khabar is dropped); to urge and to offer, before a muḍāriʿ; to rebuke and cause regret, before a māḍī; and — by one view — a question.",
+  "tr": "لَوْلَا dört vecih üzeredir: isim cümlesiyle ardından gelen fiil cümlesinin başında, ikincinin olmamasını birincinin varlığına bağlar (haber mahzûftur); muzâriden önce tahdîd ve arz; mâzîden önce tevbîh ve tendîm; ve — bir görüşe göre — istifhâm."
+ },
+ "M75": {
+  "en": "لَوْمَا is like لَوْلَا: لَوْمَا زَيْدٌ لَأَكْرَمْتُكَ. Al-Mālaqī claims it comes only to urge; a line of verse refutes him.",
+  "tr": "لَوْمَا, لَوْلَا gibidir: لَوْمَا زَيْدٌ لَأَكْرَمْتُكَ. Mâlekî yalnız tahdîd için geldiğini ileri sürer; bir beyit bunu reddeder."
+ },
  "M76": {
   "en": "لَمْ puts the muḍāriʿ in jazm, denies it and turns it to the past (لَمْ يَذْهَبْ = he did not go).",
   "tr": "لَمْ muzâriyi cezmeder, nefy eder ve onu geçmişe çevirir (لَمْ يَذْهَبْ = gitmedi)."
  },
+ "M77": {
+  "en": "لَمَّا before a past verb is a time word («when», with an answer); before a muḍāriʿ it puts it in jazm and denies it up to now; after an oath or a negation it can mean «except».",
+  "tr": "لَمَّا mâzîden önce zaman zarfıdır («-dığı zaman», cevabı vardır); muzâriden önce onu cezmeder ve şimdiye kadar nefy eder; kasem ya da nefiyden sonra «-den başka» mânâsına gelebilir."
+ },
  "M78": {
   "en": "لَنْ puts the muḍāriʿ in naṣb and denies it for the future (لَنْ يَذْهَبَ = he will not go). Mughnī rejects the claim that it denies for ever.",
   "tr": "لَنْ muzâriyi nasbeder ve gelecek için nefy eder (لَنْ يَذْهَبَ = gitmeyecek). Muğnî ebedî nefy bildirdiği iddiasını kabul etmez."
+ },
+ "M79": {
+  "en": "لَيْتَ is the particle of wishing, mostly for what is impossible and seldom for what is possible. It puts the ism in naṣb and the khabar in rafʿ; with مَا attached (لَيْتَمَا) it may still work or be left idle.",
+  "tr": "لَيْتَ temennî harfidir; çoğunlukla imkânsız, az olarak mümkün olan şey için gelir. İsmini nasb, haberini ref' eder; مَا bitişince (لَيْتَمَا) amel de edebilir, ihmal de edilebilir."
+ },
+ "M80": {
+  "en": "لَعَلَّ puts the ism in naṣb and the khabar in rafʿ. Its senses: expectation — hope for the liked, fear of the disliked; giving the reason (al-Akhfash, al-Kisāʾī); and a question (the Kufans). The tribe of ʿUqayl use it as a preposition.",
+  "tr": "لَعَلَّ ismini nasb, haberini ref' eder. Mânaları: tevakku' — sevilende ümit, sevilmeyende korku; ta'lîl (Ahfeş, Kisâî); ve istifhâm (Kûfeliler). Ukayl kabilesi onu harf-i cer olarak kullanır."
  },
  "M81": {
   "en": "لَكِنَّ (doubled) stresses and corrects what came before (istidrāk); it governs like إِنَّ: its noun in naṣb, its predicate in rafʿ.",
@@ -88,6 +328,10 @@
  "M82": {
   "en": "لَكِنْ (light) corrects what came before; before a single word after a negation it joins (ʿaṭf), before a sentence it governs nothing.",
   "tr": "Hafif لَكِنْ istidrâk eder; nefiyden sonra tek kelimeden önce atıf harfidir, cümleden önce amel etmez."
+ },
+ "M83": {
+  "en": "لَيْسَ denies the present, and other times when something points to them. It is a verb that does not conjugate (some called it a particle). It puts its ism in rafʿ and its khabar in naṣb, and also serves for exception.",
+  "tr": "لَيْسَ hâli nefyeder; karîne varsa diğer zamanları da nefyeder. Gayr-ı mutasarrıf bir fiildir (harf diyenler de olmuştur). İsmini ref', haberini nasb eder; istisnâ için de kullanılır."
  },
  "M84": {
   "en": "مَا has many faces: as a noun it is a relative, a question, a condition, the wonder (مَا أَحْسَنَ!), an indefinite; as a letter it denies (and may work like لَيْسَ), makes a verbal noun, holds back a governor (كَافَّة) or is extra.",
@@ -101,52 +345,64 @@
   "en": "مَنْ is a noun for people: a condition (مَنْ يَعْمَلْ … يُجْزَ), a question («who?»), a relative («the one who»), or an indefinite described by what follows.",
   "tr": "مَنْ akıllılar için bir isimdir: şart (مَنْ يَعْمَلْ … يُجْزَ), istifhâm («kim?»), mevsûl («… olan kimse») ya da ardındakiyle nitelenen nekire."
  },
+ "M87": {
+  "en": "مَهْمَا is a noun — a pronoun refers back to it. It has three senses: a condition for what has no reason and is not time (the usual one); time with condition; and — rarely — a question.",
+  "tr": "مَهْمَا isimdir — ona zamir döner. Üç mânası vardır: akılsız ve zaman dışı şey için şart (gâlib olan); zaman ile birlikte şart; ve — nâdiren — istifhâm."
+ },
+ "M88": {
+  "en": "مَعَ is a noun, as its tanwīn in مَعًا shows. It has three senses: the place of being together, its time, and the sense of عِنْدَ. Standing alone as مَعًا it is a ḥāl.",
+  "tr": "مَعَ isimdir; مَعًا'daki tenvin buna delildir. Üç mânası vardır: birlikteliğin yeri, zamanı ve عِنْدَ mânası. Tek başına مَعًا şeklinde gelince hâl olur."
+ },
+ "M89": {
+  "en": "مَتَى has five uses: an interrogative noun, a conditional noun, a noun meaning «the middle», and — in the dialect of Hudhayl — a particle meaning مِنْ, or one meaning فِي.",
+  "tr": "مَتَى beş vecih üzeredir: istifhâm ismi, şart ismi, «orta» mânasında isim ve — Hüzeyl lehçesinde — مِنْ mânasında ya da فِي mânasında harf."
+ },
+ "M90": {
+  "en": "مُنْذُ and مُذْ have three states: followed by a noun in jarr, they are prepositions — meaning مِنْ for the past and فِي for the present; followed by a noun in rafʿ, they are mubtadaʾs (in the sounder view); followed by a sentence, they are ẓarfs annexed to it.",
+  "tr": "مُنْذُ ve مُذْ üç hâl üzeredir: ardlarından mecrûr isim gelirse harf-i cerdirler — geçmişte مِنْ, hâlde فِي mânasında; merfû isim gelirse (daha sahih görüşe göre) mübtedâdırlar; cümle gelirse ona muzâf zarftırlar."
+ },
+ "M91": {
+  "en": "The single nūn comes in four ways: the nūn of emphasis, light and heavy, on the verb; the tanwīn, with its kinds; the nūn of the feminine plural; and the nūn of protection before the yāʾ of the speaker.",
+  "tr": "Tek nûn dört vecih üzere gelir: fiile bitişen hafif ve şeddeli te'kîd nûnu; çeşitleriyle tenvin; cem-i müennes nûnu; ve mütekellim yâ'sından önceki vikâye nûnu."
+ },
+ "M92": {
+  "en": "نَعَمْ is a particle of confirming, promising and informing: after a statement, a command or prohibition, and a question. It confirms what came before as it is — so after a negative it confirms the negation, where بَلَى would cancel it.",
+  "tr": "نَعَمْ tasdik, vaad ve i'lâm harfidir: haberden, emir ya da nehiyden ve sorudan sonra gelir. Öncekini olduğu gibi tasdik eder — bu yüzden menfî sözden sonra nefyi tasdik eder; بَلَى ise onu iptal ederdi."
+ },
+ "M93": {
+  "en": "The single hāʾ comes in five ways: the pronoun of the absent one, in naṣb and jarr; a particle of absence in إِيَّاهُ; the hāʾ of silence in pause; the hāʾ changed from the question hamza; and the hāʾ of the feminine in pause.",
+  "tr": "Tek hâ beş vecih üzere gelir: nasb ve cer mahallinde gâib zamiri; إِيَّاهُ'daki gaybet harfi; vakıfta sekte hâ'sı; istifhâm hemzesinden çevrilmiş hâ; ve vakıfta te'nîs hâ'sı."
+ },
+ "M94": {
+  "en": "هَا comes in three ways: a verbal noun meaning «take» (هَاءَ too); the pronoun of the feminine; and a particle of drawing attention — before a demonstrative (هٰذَا), a pronoun of rafʿ (هَا أَنْتُمْ), after أَيّ in calling, and with the name of God in an oath.",
+  "tr": "هَا üç vecih üzere gelir: «al» mânasında ism-i fiil (هَاءَ da denir); müennes zamiri; ve tenbîh harfi — ism-i işâretten önce (هٰذَا), ref' zamirinden önce (هَا أَنْتُمْ), nidâda أَيّ'den sonra ve yeminde lafza-i celâl ile."
+ },
  "M95": {
   "en": "هَلْ asks only whether something is so (yes or no); it is not used to ask which of two.",
   "tr": "هَلْ yalnız bir şeyin olup olmadığını sorar (evet ya da hayır); ikisinden hangisi diye sormak için kullanılmaz."
+ },
+ "M96": {
+  "en": "هُوَ and its branches are mostly nouns. In «زَيْدٌ هُوَ الْفَاضِلُ», read as a pronoun of separation with no place in iʿrāb, they are particles for most Basrans; others say they are nouns even then.",
+  "tr": "هُوَ ve fer'leri çoğunlukla isimdir. «زَيْدٌ هُوَ الْفَاضِلُ»'da, i'râbdan mahalli olmayan fasıl zamiri sayıldığında Basralıların çoğuna göre harftirler; başkalarına göre o zaman da isimdirler."
  },
  "M97": {
   "en": "The wāw joins without order (ʿaṭf) above all; it also opens a new sentence (istiʾnāf), introduces a state (ḥāl), means «with» (its noun in naṣb), swears (jarr), and stands for رُبَّ.",
   "tr": "Vâv her şeyden önce sıra bildirmeden atfeder; ayrıca yeni cümle başlatır (isti'nâf), hâl bildirir, «ile» mânâsında ismini nasbeder (maiyye), kasem için cer eder ve رُبَّ yerine geçer."
  },
+ "M98": {
+  "en": "وَا has two uses: a particle of calling kept for lament (وَا زَيْدَاهْ) — some allow it for a true call — and a verbal noun meaning «I wonder».",
+  "tr": "وَا iki vecih üzeredir: nüdbeye mahsus nidâ harfi (وَا زَيْدَاهْ) — bazıları hakikî nidâda da câiz görür — ve «şaşarım» mânasında ism-i fiil."
+ },
+ "M99": {
+  "en": "The alif here is the soft letter that cannot begin a word. Among its uses: the alif of disapproval and of recollection, the pronoun of two (قَامَا), the sign of two in the dialect of «أَكَلُونِي الْبَرَاغِيثُ», the alif that stops a word's work, the one that separates, and the one changed from the light nūn or the tanwīn in pause.",
+  "tr": "Buradaki elif, kelime başında gelemeyen med harfidir. Kullanımlarından: inkâr ve tezekkür elifi, tesniye zamiri (قَامَا), «أَكَلُونِي الْبَرَاغِيثُ» lehçesinde tesniye alâmeti, kâffe elif, fâsıla elif ve vakıfta hafif nûndan ya da tenvinden çevrilmiş elif."
+ },
+ "M100": {
+  "en": "The single yāʾ comes in three ways: the pronoun of the feminine addressed (تَقُومِينَ، قُومِي) — al-Akhfash and al-Māzinī call it a sign of the feminine, the doer being hidden; a particle of disapproval; and a particle of recollection.",
+  "tr": "Tek yâ üç vecih üzere gelir: muhâtaba zamiri (تَقُومِينَ، قُومِي) — Ahfeş ve Mâzinî'ye göre te'nîs harfidir, fâil müstetirdir; inkâr harfi; ve tezekkür harfi."
+ },
  "M101": {
   "en": "يَا is the calling letter for the near and the far (يَا رَبِّ); before a verb or a particle it calls attention.",
   "tr": "يَا yakın ve uzağa seslenme harfidir (يَا رَبِّ); fiil ya da harften önce tenbîh bildirir."
- },
- "M27": {
-  "en": "The bāʾ is a preposition of attachment above all; it also makes a verb transitive, names the tool («by means of»), the cause, the price, «with», and is extra (بِحَسْبِكَ، لَيْسَ … بِقَائِمٍ).",
-  "tr": "Bâ her şeyden önce ilsâk bildiren cer harfidir; ayrıca fiili geçişli kılar, âleti, sebebi, bedeli, beraberliği bildirir ve zâide olur (بِحَسْبِكَ، لَيْسَ … بِقَائِمٍ)."
- },
- "M48": {
-  "en": "عَلَى is a preposition of being over (istiʿlāʾ); Mughnī lists «with», «because of», «in», «although» and more, which only the meaning decides.",
-  "tr": "عَلَى isti'lâ bildiren cer harfidir; Muğnî'nin saydığı beraberlik, ta'lîl, zarfiyye, istidrâk vb. mânâları yalnız mânâ belirler."
- },
- "M15": {
-  "en": "أَوْ joins one of two: doubt, vagueness, choice, permission, dividing — the meaning of the sentence tells which; after a verb it can mean «until / unless» with naṣb.",
-  "tr": "أَوْ ikisinden birini atfeder: şek, ibhâm, tahyîr, ibâha, taksîm — hangisi olduğunu cümlenin mânâsı söyler; fiilden sonra nasb ile «-inceye kadar / meğer ki» mânâsına gelir."
- },
- "M60": {
-  "en": "The kāf is a preposition of likeness («like»); Mughnī adds cause and emphasis (extra), which only the meaning decides.",
-  "tr": "Kâf teşbîh bildiren cer harfidir («gibi»); Muğnî'nin eklediği ta'lîl ve te'kid (zâide) mânâlarını yalnız mânâ belirler."
- },
- "M49": {
-  "en": "عَنْ is a preposition of going past and away (mujāwaza); Mughnī adds «after», «because of», «instead of» and more, which only the meaning decides.",
-  "tr": "عَنْ mücâveze bildiren cer harfidir; Muğnî'nin eklediği «sonra», ta'lîl, bedel vb. mânâları yalnız mânâ belirler."
- },
- "M17": {
-  "en": "إِلَّا excepts («except, but»): the excepted noun takes naṣb or follows the case of what it is excepted from; after a negation the sentence may be a restriction (لَا إِلٰهَ إِلَّا اللَّهُ).",
-  "tr": "إِلَّا istisnâ eder («-den başka»): müstesnâ mansub olur ya da müstesnâ minhine tâbi olur; nefiyden sonra cümle kasr bildirebilir (لَا إِلٰهَ إِلَّا اللَّهُ)."
- },
- "M77": {
-  "en": "لَمَّا before a past verb is a time word («when», with an answer); before a muḍāriʿ it puts it in jazm and denies it up to now; after an oath or a negation it can mean «except».",
-  "tr": "لَمَّا mâzîden önce zaman zarfıdır («-dığı zaman», cevabı vardır); muzâriden önce onu cezmeder ve şimdiye kadar nefy eder; kasem ya da nefiyden sonra «-den başka» mânâsına gelebilir."
- },
- "M13": {
-  "en": "أَمَّا sets out parts and carries the sense of a condition: its answer always takes the fāʾ (أَمَّا زَيْدٌ فَمُنْطَلِقٌ).",
-  "tr": "أَمَّا tafsîl eder ve şart mânâsı taşır: cevabı daima fâ alır (أَمَّا زَيْدٌ فَمُنْطَلِقٌ)."
- },
- "M73": {
-  "en": "لَوْ is mostly the condition of the past: the answer failed because the condition failed (لَوْ جَاءَ لَأَكْرَمْتُهُ); it can also wish («if only»), make a verbal noun after a verb of wishing, and mean «even if».",
-  "tr": "لَوْ çoğunlukla geçmişin şartıdır: şart olmadığı için cevap da olmadı (لَوْ جَاءَ لَأَكْرَمْتُهُ); temennî («keşke»), temennî fiilinden sonra masdariyye ve «olsa bile» mânâlarına da gelir."
  }
 }

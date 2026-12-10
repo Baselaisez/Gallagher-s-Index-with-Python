@@ -9,7 +9,7 @@
 // plus the sentence once per key: {ar, en, tr, n (tokens)}. Nothing is decided here: tools/huruf_course.py reads the concepts off both lines.
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
 (async () => {
-  const [tf, out] = process.argv.slice(2); const T = JSON.parse(fs.readFileSync(tf, 'utf8'));
+  const [tf, out] = process.argv.slice(2); const T = JSON.parse(fs.readFileSync(tf, 'utf8')); if (process.env.HURUF_LAZY === '1') T.lazy = true;
   const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH }); const p = await b.newPage();
   p.on('pageerror', e => console.error('PAGEERR', e.message.slice(0, 200)));
   await p.addInitScript(() => { try { localStorage.setItem('qissa-welcomed', '1'); } catch (e) {} });
@@ -33,6 +33,7 @@ const { chromium } = require('playwright'); const fs = require('fs'); const path
         const cand = [];
         toks.forEach((t, i) => { const f = NFC(t.s.full), b = H(f).replace(/[^ء-ي]/g, ''), ia = H((t.irab || {}).ar || '');
           for (const L of T.lessons) {
+            if (L.how === 'none') continue;   // (v371-X) an entry that is a letter INSIDE a word (the nūn, the hāʾ, the alif, the yāʾ): no token is the particle
             if (L.how === 'clitic') { const lt = L.letter; let bb = b; if (lt !== 'و' && lt !== 'ف' && /^[وف]/.test(bb) && /^ال(واو|فاء)/.test(ia.replace(/^[«(]/, ''))) bb = bb.slice(1);
               if (lt === 'ا' ? /^ا(?=[^ل])/.test(b) || /^ا(لم|ليس|لا|ما|ف|و)/.test(b) : bb[0] === lt) { if (b.length > 1 && new RegExp(L.irab).test(ia)) cand.push([i, L.m]); else if (b === lt) cand.push([i, L.m]); } continue; }
             if (L.how === 'al') { const bb = b.replace(/^[وف]/, '').replace(/^(ب|ل|ك)/, ''); if (/^ال/.test(bb) && bb.length > 3 && !/^(الذي|التي|اللذ|اللت|الذين|اللاتي|اللائي|الا|الي|الله)$/.test(bb) || /^لل/.test(b.replace(/^[وف]/, '')) && b.length > 4) cand.push([i, L.m]); continue; }
@@ -43,11 +44,20 @@ const { chromium } = require('playwright'); const fs = require('fs'); const path
             if (!hit) continue;
             // the vowels that tell the homographs apart (إِنْ / إِنَّ, أَنْ / أَنَّ, مِنْ / مَنْ, لٰكِنْ / لٰكِنَّ)
             const fa = f.replace(/^[وف][َ]?/, '');
-            if (L.shadda === true && !/ّ/.test(fa)) continue; if (L.shadda === false && /ّ/.test(fa.slice(0, 4))) continue;
+            if (L.shadda === true && !/ّ/.test(fa)) continue;
+            // (v371-X) NFC puts the vowel BEFORE the shadda (إِنَّ = إ ِ ن َ ّ): «the first four» never saw it and إِنَّ / أَنَّ / لٰكِنَّ were counted under the light
+            // particle too — the whole word is read now (the first five marks where a pronoun, which may carry its own shadda, is set aside)
+            if (L.shadda === false && /ّ/.test(L.pron ? fa.slice(0, 5) : fa)) continue;
             if (L.vowel && fa[1] !== L.vowel && !(fa[1] === 'ّ' && fa[2] === L.vowel)) continue;
             if (L.hamza && !fa.startsWith(L.hamza)) continue;
+            if (L.irab && !new RegExp(L.irab).test(ia)) continue;   // (v371-X) a homograph only the authored line tells apart (أَجَلْ the answer / أَجَل the term)
             cand.push([i, L.m]); } });
-        let T1 = null; try { T1 = WujuhEngine.table(sen, { prev }); } catch (e) { T1 = null; } prev = T1 ? T1.rows : null;
+        let T1 = null;
+        // (v371-X) HURUF_LAZY=1 (T.lazy): the faces' table only for a sentence that holds one of the asked particles, read ALONE (no «prev» — as
+        // the smoke check re-proves a face: a first cut passed the sentence before it and نَعَمْ's face moved, tasdiq / iʿlām) — two minutes
+        // instead of the whole shelf's hour, for a run of rare particles (the full run reads every sentence in a chain)
+        if (T.lazy) { if (cand.length) { try { T1 = WujuhEngine.table(sen, { prev: null }); } catch (e) { T1 = null; } } }
+        else { try { T1 = WujuhEngine.table(sen, { prev }); } catch (e) { T1 = null; } prev = T1 ? T1.rows : null; }
         if (!cand.length) continue;
         const text = toks.map(t => t.s.full + (t.punctAfter || '')).join(' ');
         let rows = null; try { rows = SentenceAnalyzer.analyze(text); } catch (e) { rows = null; }

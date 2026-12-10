@@ -37,6 +37,27 @@ LESSONS = [CL("M1", "ا", "الهمزه"), W("M6", ["ان"], hamza="إ", shadda=
 NAMED = [x["m"] for x in LESSONS]
 EXTRA = [CL("M27", "ب", "الباء"), W("M48", ["علي"], pron=True), W("M15", ["او"], hamza="أ"), CL("M60", "ك", "الكاف"), W("M49", ["عن"], pron=True),
          W("M17", ["الا"], hamza="إ", shadda=True), W("M77", ["لما"], shadda=True), W("M13", ["اما"], hamza="أ", shadda=True), W("M73", ["لو"])]
+# ── (v371-X) the other 64 entries of Mughnī's first part, in the book's order. `irab`: a homograph only the authored line tells apart; `N`: a
+#    letter that lives INSIDE a word (the nūn, the hāʾ, the alif, the yāʾ) — the lesson is the book's lines and our explanation, no token is counted.
+N = lambda m: {"m": m, "how": "none", "forms": []}
+EX = "استثناء|حرف جر|مستثن"
+REST = [W("M2", ["ا"], hamza="آ"), W("M3", ["ايا"], hamza="أ", shadda=False), W("M4", ["اجل"], hamza="أ", irab="جواب"), W("M5", ["اذن"], hamza="إ", irab="جواب|نصب|جزاء"),
+        W("M10", ["ام"], hamza="أ", vowel="َ", shadda=False), W("M12", ["اما"], hamza="أ", shadda=False), W("M14", ["اما"], hamza="إ", shadda=True),
+        W("M16", ["الا"], hamza="أ", shadda=False), W("M18", ["الا"], hamza="أ", shadda=True), W("M20", ["اي"], hamza="إ"), W("M21", ["اي"], hamza="أ", shadda=False),
+        W("M22", ["اي", "ايت"], hamza="أ", shadda=True, pron=True), W("M24", ["اذما"]), W("M26", ["ايمن"], irab="قسم"), W("M28", ["بجل"]), W("M30", ["بلي"]),
+        W("M31", ["بيد"], vowel="َ"), W("M32", ["بله"], vowel="َ"), CL("M33", "ت", "التاء حرف|تاء القسم"), W("M35", ["ثم"], vowel="َ"), W("M36", ["جير"]), W("M37", ["جلل"]),
+        W("M38", ["حاشا", "حاش", "حاشي"]), W("M40", ["حيث", "حيثما"]), W("M41", ["خلا", "ماخلا"], irab=EX), W("M42", ["رب", "ربما", "ربت"], vowel="ُ"),
+        CL("M43", "س", "السين"), W("M44", ["سوف", "لسوف"]), W("M45", ["لاسيما", "سيما"]), W("M46", ["سواء"]), W("M47", ["عدا", "ماعدا"], irab=EX),
+        W("M50", ["عوض"], vowel="َ"), W("M51", ["عسي", "عسا"], pron=True), W("M52", ["عل"], vowel="َ", shadda=False, irab="ظرف|فوق|من عل|مبني علي الضم"), W("M53", ["عل"], vowel="َ", shadda=True, irab="لعل|ترج"),
+        W("M54", ["عند"], vowel="ِ", pron=True), W("M55", ["غير"], vowel="َ", shadda=False, pron=True), W("M59", ["قط"], vowel="َ"), W("M62", ["كم"]),
+        W("M63", ["كاي", "كاين"]), W("M64", ["كذا"]), W("M65", ["كلا"], vowel="َ", shadda=True), W("M66", ["كان", "كانما"], shadda=True, pron=True),
+        W("M67", ["كل"], vowel="ُ", shadda=True, pron=True), W("M68", ["كلا", "كلتا", "كلي", "كلتي"], vowel="ِ", shadda=False, pron=True), W("M69", ["كيف", "كيفما"]),
+        W("M72", ["لات", "ولات"]), W("M74", ["لولا"], pron=True), W("M75", ["لوما"]), W("M79", ["ليت", "ياليت"], pron=True), W("M80", ["لعل"], pron=True),
+        W("M83", ["ليس", "ليست", "لست", "لسنا", "ليسوا", "لستم", "لسن", "لستما", "ليسا", "ليستا", "لستن"]), W("M87", ["مهما"]), W("M88", ["مع", "معا"], vowel="َ", pron=True, irab="ظرف|حال|مصاحب"),
+        W("M89", ["متي"]), W("M90", ["منذ", "مذ"]), N("M91"), W("M92", ["نعم"], vowel="َ", shadda=False), N("M93"), W("M94", ["ها"]),
+        W("M96", ["هو", "هي", "هم", "هما", "هن"], irab="ضمير فصل|ضمير الفصل|للفصل|عماد"), W("M98", ["وا"], irab="ندب|نداء"), N("M99"), N("M100")]
+REST_IDS = {x["m"] for x in REST}
+ORDER37 = ["M11", "M97", "M56", "M57", "M70", "M85", "M71", "M84", "M19", "M7", "M6", "M76", "M8", "M25", "M58", "M9", "M86", "M34", "M101", "M39", "M1", "M82", "M95", "M81", "M29", "M23", "M78", "M61", "M27", "M48", "M60", "M15", "M49", "M17", "M77", "M13", "M73"]
 # ── WujuhEngine's faces → our concepts (OURS, pending): the engine's own name is shown beside the concept's
 FACE = {"in": {"shart": "shart", "nafiya": "nafy", "mukhaffafa": "mukhaffafa", "zaida": "zaida"},
         "an": {"masdariyya": "masdariyya", "mukhaffafa": "mukhaffafa", "tafsiriyya": "mufassira", "zaida": "zaida"},
@@ -52,16 +73,35 @@ FACE = {"in": {"shart": "shart", "nafiya": "nafy", "mukhaffafa": "mukhaffafa", "
         "lakin": {"amila": "tawkid_nasb", "ibtida": "ibtidaiyya", "atifa": "jam"}, "bal": {"atf": "idrab", "ibtida": "ibtidaiyya"},
         "hatta": {"jarr": "intiha", "nasb": "ila_an", "atf": "jam", "ibtida": "ibtidaiyya"}, "amma": {"tafsil": "tafsil"},
         "waw": {"atf": "jam", "istinaf": "istinaf", "hal": "hal", "maiyya": "mafulmaah", "qasam": "qasam", "rubba": "rubb", "zaida": "zaida"},
-        "ayy": {"nida": "nida", "istifham": "istifham", "shart": "shart", "mawsul": "mawsul", "tafsir": "mufassira"}}
+        "ayy": {"nida": "nida", "istifham": "istifham", "shart": "shart", "mawsul": "mawsul", "tafsir": "mufassira", "kamal": "sifa"},
+        # (v371-X) the faces WujuhEngine gives the 64's words
+        "bala": {"jawab": "jawab"}, "ajal": {"jawab": "jawab"}, "iy": {"qasam": "jawab"}, "awdu": {"istiqbal": "tawqit"}, "qattu": {"istighraq": "tawqit"},
+        "kalla": {"rad": "rad", "tasdiq": "jawab", "istiftah": "istiftah"}, "naam": {"tasdiq": "jawab", "wad": "jawab", "ilam": "jawab"}}
+# (v371-X) أَيْ and أَيّ share the engine's one key «ayy»: each lesson keeps only its own senses
+ONLY = {"M21": ["mufassira", "nida"], "M22": ["shart", "istifham", "mawsul", "sifa", "nida"]}
 # concepts the table has no row for (OURS, pending): لا of forbidding, the jazm of لم, the article's kinds
 LOCAL = [["nahy", "طلب الترك|النهي|ناهيه", "forbidding (lā of nahy)", "nehiy (nâhiye lâ)", "ناهيه|نهي", 0, ""],
+         # (v371-X) for the 64: the sīn and سوف, كَلَّا, the pronoun of separation
+         ["istiqbal", "الاستقبال|التنفيس", "the future: it turns the muḍāriʿ to the future (tanfīs)", "istikbâl — muzâriyi geleceğe çevirir (tenfîs)", "استقبال|تنفيس|تسويف", 0, ""],
+         ["rad", "الردع|الزجر", "rebuke: «no indeed!» (radʿ, zajr)", "red' ve zecr — «hayır, asla!»", "ردع|زجر", 0, ""],
+         ["dfasl", "ضمير الفصل", "pronoun of separation (ḍamīr al-faṣl)", "fasıl zamiri", "ضمير فصل|ضمير الفصل|للفصل|عماد", 0, ""],
          ["jazm", "جزم", "jussive: it puts the verb in jazm", "cezm eder", "جزم", 0, ""]]
 # the particle's own class, as an iʿrāb line names it (OURS): a preposition's «حرف جر», لَمْ's jazm …
 PREP = ["jarr"]
 CLASS = {"M19": PREP, "M48": PREP, "M49": PREP, "M57": PREP, "M85": PREP, "M27": PREP, "M60": PREP + ["tashbih"], "M70": PREP + ["amr", "sabab", "jawab"],
          "M76": ["nafy", "jazm"], "M78": ["nafy"], "M8": ["tawkid_nasb"], "M9": ["tawkid_nasb"], "M81": ["tawkid_nasb"], "M34": ["jam"], "M15": ["jam"],
          "M101": ["nida"], "M95": ["istifham"], "M17": ["illa"], "M13": ["tafsil"], "M56": ["jam", "rabita", "sabab", "istinaf"], "M1": ["istifham", "nida"],
-         "M11": ["tarif", "mawsul", "zaida"], "M61": ["masdariyya", "sabab"], "M29": ["idrab"], "M58": ["tahqiq"]}
+         "M11": ["tarif", "mawsul", "zaida"], "M61": ["masdariyya", "sabab"], "M29": ["idrab"], "M58": ["tahqiq"],
+         # (v371-X) the 64
+         "M2": ["nida"], "M3": ["nida"], "M98": ["nida"], "M4": ["jawab"], "M20": ["jawab"], "M30": ["jawab"], "M36": ["jawab"], "M37": ["jawab"], "M92": ["jawab"],
+         "M28": ["jawab", "ism_fil", "hasb"], "M5": ["jawab"], "M10": ["jam", "muttasila", "munqatia"], "M12": ["istiftah"], "M14": ["tafsil", "takhyir"],
+         "M16": ["istiftah", "ard"], "M18": ["ard"], "M21": ["mufassira", "nida"], "M22": ["shart", "istifham", "mawsul", "sifa"], "M24": ["shart"], "M26": ["qasam"],
+         "M33": ["qasam", "jarr"], "M38": ["illa", "tanzih", "jarr", "fil"], "M41": ["illa", "jarr", "fil"], "M47": ["illa", "jarr", "fil"], "M42": ["jarr", "taqlil", "takthir"],
+         "M43": ["istiqbal"], "M44": ["istiqbal"], "M50": ["tawqit"], "M51": ["fil", "tarajji"], "M53": ["tarajji"], "M79": ["tamanni"], "M80": ["tarajji"],
+         "M66": ["tashbih"], "M74": ["imtina", "ard", "tandim"], "M75": ["imtina", "ard"], "M83": ["nafy", "fil"], "M62": ["istifham", "takthir"], "M63": ["takthir"],
+         "M69": ["istifham", "shart"], "M87": ["shart"], "M89": ["istifham", "shart"], "M90": ["jarr", "tawqit"], "M88": ["maiyya"], "M55": ["sifa", "illa"],
+         "M59": ["tawqit", "hasb", "ism_fil"], "M65": ["rad", "haqqan", "istiftah"], "M72": ["nafy", "amila_laysa"], "M94": ["istiftah", "ism_fil", "damir"],
+         "M96": ["dfasl"], "M93": ["damir", "sakt", "tanith"], "M32": ["ism_fil"]}
 # an iʿrāb line says «عاطفة» as often as «حرف عطف»: the concept's letters are widened for READING lines only (OURS)
 ALIAS = {"jam": "عطف|عاطف", "nafy": "نفي|نافي", "hal": "حال", "istinaf": "استئناف|مستانف"}
 CLITIC_NAME = {"M97": "الواو", "M56": "الفاء", "M27": "الباء", "M70": "اللام", "M60": "الكاف", "M1": "الهمزه", "M11": "ال"}
@@ -85,7 +125,10 @@ def main():
         if c[0] in ALIAS: c[4] = ALIAS[c[0]]
     CI = {c[0]: c for c in C}; CRE = {c[0]: re.compile(c[4]) for c in C if c[4]}
     text = json.load(open(TEXT, encoding="utf-8"))
-    L = LESSONS + EXTRA
+    L = LESSONS + EXTRA + REST
+    if "--targets" in sys.argv:   # (v371-X) write the probe's target file for some lessons only: --targets <out.json> M2,M3,… | rest
+        tf, which = sys.argv[sys.argv.index("--targets") + 1:][:2]; ids = REST_IDS if which == "rest" else set(which.split(","))
+        json.dump({"lessons": [x for x in L if x["m"] in ids]}, open(tf, "w", encoding="utf-8"), ensure_ascii=False); print(tf, len(ids)); return
     pf = next((sys.argv[i + 1] for i, a in enumerate(sys.argv) if a == "--probe"), None)
     if not pf:
         pf = os.path.join(SCR, "huruf_probe.json"); tf = os.path.join(SCR, "huruf_targets.json")
@@ -95,6 +138,12 @@ def main():
     for f in pf.split(","):   # several runs may be joined (a lesson re-probed alone replaces its records)
         P = json.load(open(f, encoding="utf-8")); ms = {r["m"] for r in P["recs"]}
         recs = [r for r in recs if r["m"] not in ms] + P["recs"]; sens.update(P["sens"])
+    # (v371-X) the light particles' records taken before the probe's shadda rule was mended (NFC: the vowel stands before the shadda, so «the
+    # first four marks» let إِنَّ / أَنَّ / لٰكِنَّ in under إِنْ / أَنْ / لٰكِنْ): the same rule the probe now applies, on the stored word
+    light = {x["m"]: x.get("pron") for x in L if x.get("shadda") is False}
+    def heavy(r):
+        fa = re.sub("^[وف][َ]?", "", unicodedata.normalize("NFC", r["w"])); return "ّ" in (fa[:5] if light[r["m"]] else fa)
+    recs = [r for r in recs if not (r["m"] in light and heavy(r))]
     by = defaultdict(list)
     for r in recs: by[r["m"]].append(r)
     count = {m: len(v) for m, v in by.items()}
@@ -130,6 +179,7 @@ def main():
         # the lesson's sense set: the books' senses' concepts, the engine's faces for the word, and the particle's own class (CLASS) — never a
         # concept that only some other word's clause on the same line happens to name
         cand |= set(CLASS.get(m, []))
+        if m in ONLY: cand = set(ONLY[m])
         use = [c for c in order if c in cand]
         S = {c: {"auth": 0, "eng": 0, "both": 0, "contra": 0, "ex": []} for c in use}
         stat = Counter()
@@ -178,7 +228,9 @@ def main():
         tx = text.get(m) or {}
         units.append({"m": m, "named": m in NAMED, "form": e.get("form_v") or e["form"], "title": e["title"], "pages": e["printed"], "head": e["head"], "j": jids,
                       "n": count.get(m, 0), "stat": dict(stat), "senses": senses, "mi": mi, "ji": ji, "q": quiz, "en": tx.get("en", ""), "tr": tx.get("tr", "")})
-    units.sort(key=lambda u: (not u["named"], -u["n"]))
+    # (v371-X) the first 37 keep the order — and so the numbers H1 … H37 — they were given (their shelf counts of 2026-12-10, before the
+    # light particles' counts were mended); the 64 follow, by their count on the shelf
+    units.sort(key=lambda u: (0, ORDER37.index(u["m"])) if u["m"] in ORDER37 else (1, -u["n"], int(u["m"][1:])))
     for k, u in enumerate(units): u["id"] = "H%d" % (k + 1)
     need = sorted({x["k"].rsplit(":", 1)[0] for u in units for s in u["senses"] for x in s["ex"]} | {x["k"].rsplit(":", 1)[0] for u in units for x in u["q"]})
     doc = {"about": __doc__.split("\n\n", 1)[1].strip()[:900], "tag": "s371", "review": "pending-scholarly-review",

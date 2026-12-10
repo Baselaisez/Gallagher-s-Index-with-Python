@@ -25465,7 +25465,11 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (bad.length) throw new Error(bad.slice(0, 6).join(' | '));
     // measured 2026-12-10 (v371-S): 37 lessons (28 named), 254 senses — the engine reads 83, only the meaning 99, not told apart 72; 210 examples; 134 questions in 17 lessons
     const C = D.counts;
-    if (C.lessons < 37 || C.named !== 28 || C.reads < 83 || C.examples < 210 || C.questions < 134 || C.with_quiz < 17) throw new Error('pins: ' + JSON.stringify(C));
+    // (v371-X) the other 64 Mughnī entries added — every entry of the first part is a lesson now: 37 → 101 lessons, reads 83 → 131, examples 210 → 317, questions
+    // 134 → 149 in 17 → 20 lessons (the first 37 alone: reads 82, examples 207, questions 130 in 16 — the probe's shadda rule was mended: إِنَّ / أَنَّ / لٰكِنَّ had
+    // been counted under إِنْ / أَنْ / لٰكِنْ, and لٰكِنْ's four questions were on لٰكِنَّ tokens)
+    if (C.lessons < 101 || C.named !== 28 || C.reads < 131 || C.examples < 317 || C.questions < 149 || C.with_quiz < 20) throw new Error('pins: ' + JSON.stringify(C));
+    { const tm = J('content/rules/toc_mughni.json').entries.map(e => e.id), got = new Set(D.units.map(u => u.m)); if (tm.some(m => !got.has(m)) || D.units.slice(0, 37).some((u, k) => u.id !== 'H' + (k + 1) || !u.named && k < 28)) throw new Error('every Mughnī entry is a lesson, the first 37 keep their numbers'); }
     // the page re-proves every example and question on the stories as they are now
     const items = []; for (const u of D.units) { for (const s of u.senses) for (const e of s.ex) items.push({ m: u.m, c: s.c, k: e.k, w: e.w, a: e.a, f: e.f || null, opts: [] }); for (const q of u.q) items.push({ m: u.m, c: q.key, k: q.k, w: q.w, a: q.a, f: q.f || null, opts: q.opts }); }
     const res = await page.evaluate(([items, con, face, cl]) => {
@@ -25503,7 +25507,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       conjState.lab = keep; closeSheet(); return o; });
     if (vp0) await page.setViewportSize(vp0);
     if (!ui.tapK || ui.story !== ui.tapK.split(':')[0]) throw new Error('the story tap: ' + JSON.stringify([ui.tapK, ui.story]));
-    if (!ui.lazy || ui.keys.length || ui.units < 37 || ui.wide || !ui.unit || !ui.unit[0] || ui.unit[1] < 2 || !ui.unit[2] || !ui.unit[3] || !(ui.quiz >= 2) || ui.right !== 1) throw new Error('the page: ' + JSON.stringify(ui));
+    if (!ui.lazy || ui.keys.length || ui.units < 101 || ui.wide || !ui.unit || !ui.unit[0] || ui.unit[1] < 2 || !ui.unit[2] || !ui.unit[3] || !(ui.quiz >= 2) || ui.right !== 1) throw new Error('the page: ' + JSON.stringify(ui));
     if (!fsx.readFileSync(R('tools/pubsplit.py'), 'utf8').includes('"HURUF371"')) throw new Error('HURUF371 must ride in the last body slice');
     console.log(`      ${C.lessons} lessons (${C.named} named): senses ${C.senses} — the engine reads ${C.reads}, only the meaning ${C.meaning}, not told apart ${C.silent}; ${C.examples} examples, ${C.questions} questions in ${C.with_quiz} lessons — ${items.length} re-proved`);
   });
