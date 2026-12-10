@@ -20144,7 +20144,8 @@ the ṣifa offered (wave 70: 55:s1, 55:s5). 45 of the 58 Shudhūr tokens v370 na
 61:s1:17, 61:s1:19 (the received «ممائل» unvowelled), 61:s2:25 (the analyzer's noun «خَلَقَهَا»), 62:s5:2 (its noun «وَتُؤَكّدُ»), 63:s5:7, 65:s2:19, 66:s7:14 (C).
 TRIED AND NARROWED (each first cut made new contradictions, found by the diff): the named phrase onto the nearest verb (E5) hung «لِإِلَّا» on the analyzer's verb
 «أَثَرَ» (41:s2), overrode a right «الْمُسْتَثْنَى» (41:s4:19) and took the kāf of «كَلَكِنْ» (66:s5) — now the bāʾ and the lām only, the engine's reading right before kept,
-lā's noun excluded; lā's khabar (E11) took «وَلَا يُتْبَعَ قَبْلَ الْعَمَلِ» (54:s2) — the muḍāriʿ excluded;
+lā's noun excluded; lā's khabar (E11) took «وَلَا يُتْبَعَ قَبْلَ الْعَمَلِ» (54:s2) — the muḍāriʿ excluded; the kāf on the word (E18) right after a one-word example
+(«نَحْوُ اُنْقِيدَ كَمَجْهُولِ الثُّلَاثِيِّ», al-Kāfiya 23:s5) made Murib print «نَعْتٌ» across cases (v332 natMis 20 → 21, found by the engine subset) — v370's T3 exception kept;
 the participle doer by the learned scale (it took the maṣdar «تَوَاطُؤُهُمْ» — «لَا يُتَصَوَّرُ تَوَاطُؤُهُمْ عَلَى الْكَذِبِ», ʿAqāʾid 2:s3, Manār 13:s2: two new contradictions; now by
 the participle's own shape); the ḥāl-khabar over a ẓarf (45:s4 «تَعْلِيلِيَّةً مَعَ»); the named verb after any «لَفْظ» (Talkhīṣ 55:s7 «لَفْظٌ أُرِيدَ بِهِ»: only a muḍāf in
 jarr names).
