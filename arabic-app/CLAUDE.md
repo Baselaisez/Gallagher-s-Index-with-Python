@@ -18436,6 +18436,52 @@ holds no copyright.» That statement is recorded, dated and in his words, in all
     instruction; from the audits' totals, before round 3 → after): jumla contra 128 → 134 (exact 22 unchanged); case layer (kase) contra
     360 → 370 (v345-D); taʿalluq contra 240 → 246, exact 210 → 216 (v345 taʿalluq, v353-I ceilings); manṣūbāt 18 → 19; Shudhūr
     (sh336) 23 → 24; sign, إِنَّ, order unchanged — every new record judged in the delta file (v342), undecided still within the limit.
+- **Round 4 (v371-N2, 2026-12-10)** — the owner: «just 2–3 Nadwī chapters». Chapters 126–128, printed pp. 175–176 (Shamela 167–168),
+  11 sentences, 216 tokens; package now 28 chapters / 169 sentences / 2,710 tokens. 126 «زواجه صلى الله عليه وسلم من خديجة» (7) — the
+  section's last paragraph «ويرى المتتبّع لأوضاع جزيرة العرب …» (it opens Shamela p. 167, whose page label is the next heading, and
+  stands BEFORE al-Nadwī's own heading there): what moved the men of the Ḥilf al-Fuḍūl (3 s, 74 t; one print sentence of 37 tokens kept
+  whole, the verb «يَرَى» and its أَنَّ-clause together). 127–128 «قلق غامض وعدم ترقّب لنبوّة أو رسالة» (1)–(2) — al-Nadwī's whole
+  section, cut at its second paragraph: the obscure unease and al-Shūrā 42:52, al-Qaṣaṣ 28:86 (127, 4 s, 81 t); raised unlettered by
+  Allah's wisdom, al-ʿAnkabūt 29:48, al-Aʿrāf 7:157 (128, 4 s, 61 t). This closes Faṣl 2. Commits: f8f570e (chapters), the next (refit,
+  inventory, this block).
+  - **Kit and text**: nothing in the kit changed but the ledger (three lines appended). The verses keep the print's vowels in the house
+    way (ch115's: dagger alif in ذٰلِكَ / لٰكِنْ, tanwīn on the letter before the alif), the alif after the waw of a singular verb as the
+    muṣḥaf writes it («تَرْجُوا»، «تَتْلُوا»: the iʿrāb line says so, the estimated ḍamma on the waw); the edition's bracketed references
+    «[الشورى: ٥٢]» … «[الأعراف: ١٥٧]» left out (LEFT); the print's «- … -» round «خصوصا بعد حرب الفجار» rides as «—» (ch101's way).
+    27 new keys: 22 nouns (a second key where the shelf's key has another sense: «damir-conscience» (ضَمِير «pronoun» is the grammar
+    term), «insha-founding», «gharib-stranger», «waqi-reality», «wad-situation», «masdar-source», «sani-craftsman»; «khatara» was taken
+    by خَاطَرَ → «khatara-mind»), 5 verbs with paradigms — خَطَرَ and حَلَمَ (sound1, bāb naṣara), اِرْتَابَ (VIII hollow), لَقَّبَ (II), and
+    خَطَّ يَخُطُّ from the shelf's رَدَّ يَرُدُّ with its letters changed (ch125's `_azza` way). GLOSS_HERE for six shelf keys not yet in the
+    Sīra (sifa «بِصِفَةٍ عَامَّةٍ», amm, fard-single, adam, sada «to prevail», khusus «خُصُوصًا»). Chapters 101–125 and every older glossary
+    and paradigm entry rebuild byte-identical (checked).
+  - **For the hoca (the manifest lists each)**: «أَوْ لِبَعْضِ حُقُوقٍ مَهْضُومَةٍ» (the lām causal, on an omitted predicate conjoined to
+    «حَادِثَةً»; on «تَتَعَلَّقُ» by «بِفَرْدٍ» also read); «هُوَ الْقَلَقَ … وَالشُّعُورَ» (the pronoun of separation and nasb; «هُوَ الْقَلَقُ …
+    وَالشُّعُورُ» equally correct); «وَاحْتِرَامِ … وَحِمَايَةِ» in jarr on «الْأَمْنِ» (nasb on «الشُّعُورَ» possible); «لَحْظَةً مَا اللهُ مُكْرِمُهُ بِهِ»
+    («مَا» the relative and the doer of «يَخْطُرُ», not the «مَا» of vagueness); «يَخْطُرُ» (al-Miṣbāḥ; «يَخْطِرُ» al-Ṣiḥāḥ); the two verses
+    of 127 as the print vowels them, «تَرْجُوا» with its alif; «إِلَّا رَحْمَةً» (the exception cut off; an object of purpose for others);
+    «تَتْلُوا» (128); «الَّذِينَ» of 7:157 quoted from mid-verse, its seat given as in the verse (jarr, a substitute for «لِلَّذِينَ يَتَّقُونَ»);
+    «لَا يَقْرَأُ وَلَا يَكْتُبُ» (an adjective of «أُمِّيًّا»; a second ḥāl also read).
+  - **Audit** (`tools/grammar_audit.js`, one run after all three): exactly 3 new records on the shelf, none gone, none the author's — judged
+    in `research/story-audit-triage-delta-sira.json`: 2 E (128:s3:17 the clause after «إِذًا» — the engine reads the particle of answer
+    as the adverb «إِذَا» and wants jarr by annexation; 127:s3:27 «لَتَهْدِي» — the case layer takes the lām slid onto the predicate of
+    «إِنَّ» (Ibn ʿAqīl l. 3524) for the lām of command), 1 C (126:s3:7 «بَعْدَ» on «الْحَاجَةِ» or on «الِاسْتِقْرَارِ», the cluster
+    taalluq-two-readings with its book line). Undecided still 1.
+  - **Pinned counts the round moves** (NOT re-pinned — the coordinator re-measures once on the merged shelf; from the audit's totals,
+    v371-G's merged shelf → after): clause maḥall contra 135 / 2,608 → 136 / 2,623, exact 22 → 23 (v339 «against the lines», v345 «the
+    framed clause»: both over their pins by this one E record); taʿalluq contra 252 / 1,348 → 253 / 1,351 (v339, v345, v353-I: over the rate
+    pin by the one C), exact 222 / 1,348 → 222 / 1,351 (within); DabtEngine case endings 372 / 99,971 → 373 / 100,186 (v345-D: 360 / 96,731
+    — over by the one E record); Sign 63, إِنَّ / أَنَّ 19, order 1, manṣūbāt 20, Shudhūr (sh336) 24, adab 569 unchanged (their rate pins
+    pass on the larger shelf).
+  - **Gate**: (2026-12-10, load 0.8–3.6) validators 0 errors; the package's guard passes; the driver's dry run = the committed package; the
+    refit chain EXIT 0 (20:16–20:40 UTC: irab model 2,503 weights over 84,476 rows, held-out 65.535 / 80.638; bāb model 832 roots, held-out
+    59.9 % (top-2 81.9 %) against 61.2 / 82.3 at v371-G; figure top-3 23.3 %); inventory `--check` «nothing is lost» (one accepted line:
+    the Sīra's text hash, chapters 126–128 appended; the only changed story hashes are the Sīra's); `local_gate.sh --quick` OK. Smoke
+    subset (v359, v356, the three v362 checks; 20:43–20:47 UTC): 5 PASS — v359 (101–128, 169 / 2,710); the A/B of «within budget at 4×»
+    (base a20dbbe, 3 pairs, load ×1.00): open 37/33 ×1.15, jump (ch. 112) 64/54 ×1.06 (ceiling 65), synOpen ×1.04, synJump ×1.26; today's
+    last sentence (ch. 128) drawn, word open. Next in the book: Faṣl 3 «العهد المكّيّ من البعثة إلى الهجرة» — Shamela p. 169 (printed
+    177) is its title page listing its sections (a contents page: whether it is shown is the next round's call); p. 170 (179) opens with
+    the Faṣl's title, the editor's bracketed «[تباشير الصبح وطلائع السعادة:]» (not shown) and «أتمّ رسول الله صلى الله عليه وسلم أربعين
+    سنة …» — next chapter 129.
 
 ## v362-S — speed VIII: the closing optimisation pass, alone on the machine
 

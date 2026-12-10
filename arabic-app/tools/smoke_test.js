@@ -21857,8 +21857,11 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       // (v371-N, instalment 5) appended:
       [121, 'زواجه صلى الله عليه وسلم من خديجة', 'ولمابلغرسولاللهصلياللهعليهوسلمخمساوثلاثين'], [122, 'زواجه صلى الله عليه وسلم من خديجة', 'واستعدواللقتال'], [123, 'زواجه صلى الله عليه وسلم من خديجة', 'ودعارسولاللهصل'], [124, 'زواجه صلى الله عليه وسلم من خديجة', 'وشهدرسولاللهصل'],
       // (v371-N, instalment 6) appended:
-      [125, 'زواجه صلى الله عليه وسلم من خديجة', 'وكانرسولاللهصلياللهعليهوسلممغتبط']];
-    const COUNTS = [25, 158, 2494], LEVEL = 5;
+      [125, 'زواجه صلى الله عليه وسلم من خديجة', 'وكانرسولاللهصلياللهعليهوسلممغتبط'],
+      // (v371-N2, round 4) appended:
+      [126, 'زواجه صلى الله عليه وسلم من خديجة', 'ويريالمتتبع'], [127, 'قلق غامض وعدم ترقب لنبوة أو رسالة', 'وكانرسولاللهصلياللهعليهوسلميجد'],
+      [128, 'قلق غامض وعدم ترقب لنبوة أو رسالة', 'وكانمنحكمهالله']];
+    const COUNTS = [28, 169, 2710], LEVEL = 5;
     const PERMISSION = '«I do have the permission of al-Nadwī. And al-Nadwī bestowed all his Arabic teaching materials of this kind on the whole Islamic world; his family holds no copyright.»';
     const raw = fs.readFileSync(path.join(ROOT, 'research/sources/al-sira-al-nabawiyya-nadwi-src.txt'), 'utf8').normalize('NFC');
     let matn = [], keep = false;   // al-Nadwī's matn only: the hashiya (the editor's notes) is never read
