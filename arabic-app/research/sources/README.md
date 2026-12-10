@@ -529,3 +529,15 @@ this file by script and proved a substring of it by the smoke check «v365 — �
   «( … ... … )» — a whole bayt, or a hemistich with the other half dotted out where the commentary takes the verse in pieces; some hemistichs stand
   without parentheses. The commentator quotes his own lines too («وقد نظمت ذلك فقلت»). Never corrected. Ledger: `content/rules/coverage_lamiyya.json`
   (v371-S). Rights of the Shamela edition: to be checked by the owner.
+
+### v371-F — al-Jāmī's «الفوائد الضيائية شرح كافية ابن الحاجب» (`fawaid-diyaiyya-jami-src.txt`)
+
+- `fawaid-diyaiyya-jami-src.txt` — Nūr al-Dīn ʿAbd al-Raḥmān al-Jāmī (Molla Câmî, d. 898 AH), «الفوائد الضيائية» (Şerh-i Molla Câmî), his
+  commentary on Ibn al-Ḥājib's Kāfiya; ed. Usāma Ṭāhā al-Rifāʿī (دراسة وتحقيق), two volumes. Shamela book 11370 («الشاملة الذهبية»), from the
+  owner's EPUB of shamela.org (`c46eab84ad8645b3be7355aca1c1c729.epub`, 909 KB, dated 2022-04-05; its metadata declares Creative Commons
+  BY-NC-SA 3.0 — the edition's own rights to be checked by the owner). Whole: 851 e-text pages (vol. 1: 440, printed 1–451; vol. 2: 411, printed 2–412 —
+  the e-text skips some printed numbers); the editor's study comes first, the edited text from 1:163. Built by `tools/authoring/fawaid_src.py` (the EPUB unpacked into its own folder, read with `python -I`; house format
+  `=== p. <n> (<vol>:<page>) [] ===`, the e-text's own page marks «[v/ p]»). The text is MAMZŪJ: the matn of the Kāfiya stands between “ … ”, but
+  the quotes are not reliable (a gloss sometimes inside, a matn word outside); the manuscript's folio marks («/١٤٦/أ/») stay where the e-text has
+  them; the editor's notes follow the page. Mostly unvowelled. Never corrected. Ledger: `content/rules/coverage_fawaid.json` (v371-F).
+
