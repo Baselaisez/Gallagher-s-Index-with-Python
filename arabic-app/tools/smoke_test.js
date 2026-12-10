@@ -21225,27 +21225,91 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (!one(r.today.ids1) || !r.today.ids2.includes('alfiyya') || r.today.ids2.includes('izhar') || !r.today.ids3.includes('izhar') || r.today.ids3.includes('alfiyya') || !one(r.today.ids2) || !one(r.today.ids3)) throw new Error('Today\'s single row: ' + J(r.today));
     if (r.low.length) throw new Error('contrast under 4.5: ' + r.low.slice(0, 4).join(' | '));
   });
+  // >>> v371-T — speed A/B
+  // A timing on a shared machine is noise unless it is set beside a control measured in the same seconds (v358 failed and passed on
+  // two trees side by side, 2026-12-04). ab371 opens TODAY's page (the hosted copy of prototype/reader.html, or SMOKE_READER) and the
+  // BASE page — the reader of the last release stamp (the last commit that bumped prototype/sw.js), or SMOKE_AB_BASE (a git revision,
+  // or a reader.html path) — and measures them in PAIRS, alternately (today·base, base·today, …): a rep on one page, the same rep on the
+  // other at once, so the machine's load falls on both. Per metric, over the pairs:
+  //   relative — the median of the pairs' ratios today / base ≤ AB371.R (R from the A/A noise measured 2026-12-10, CLAUDE.md «v371-T —
+  //              speed A/B»): a real slowdown against the release fails on any machine; the machine's own load cancels;
+  //   ceiling  — the median of today's reps ≤ the check's own budget × L, L = max(1, median over the metrics of base / (budget / 1.5)):
+  //              how much slower the base page runs now than on the quiet machine the budget was set on (each budget is 1.5 × a quiet
+  //              median). On a quiet machine L = 1 and the budget is the budget as written — no budget is raised. A metric the base
+  //              page lacks (a feature newer than the release) is judged by the ceiling alone.
+  const AB371 = { R: 1.5 };
+  const ab371Pages = async () => {
+    if (ab371Pages.v) return ab371Pages.v;
+    const cp = require('child_process'), os = require('os'), fsx = require('fs'), pathx = require('path'), http = require('http'), app = path.resolve(__dirname, '..');
+    const tmp = fsx.mkdtempSync(pathx.join(os.tmpdir(), 'qissa-ab371-'));
+    const close = () => { for (const k of ['today', 'base']) try { ab371Pages.v[k].srv.close(); } catch (e) {} try { fsx.rmSync(tmp, { recursive: true, force: true }); } catch (e) {} };
+    process.on('exit', close);
+    const split = async (name, reader, tool) => { const dir = pathx.join(tmp, name); cp.execFileSync('python3', [tool, reader, dir], { cwd: app });
+      const srv = http.createServer((q, r) => { const f = pathx.join(dir, decodeURIComponent(q.url.split('?')[0]).replace(/^\/+/, '') || 'reader.html');
+        if (!f.startsWith(dir) || !fsx.existsSync(f) || fsx.statSync(f).isDirectory()) { r.writeHead(404); r.end(); return; }
+        r.writeHead(200, { 'content-type': f.endsWith('.html') ? 'text/html' : 'text/javascript', 'cache-control': 'no-store' }); fsx.createReadStream(f).pipe(r); });
+      await new Promise(res => srv.listen(0, res)); srv.unref(); return { dir, srv, url: 'http://127.0.0.1:' + srv.address().port + '/reader.html' }; };
+    let rev = process.env.SMOKE_AB_BASE || cp.execSync('git log -1 --format=%H -- prototype/sw.js', { cwd: app, encoding: 'utf8' }).trim(), bReader, bTool = pathx.join(app, 'tools/pubsplit.py');
+    if (fsx.existsSync(rev)) { bReader = pathx.resolve(rev); rev = pathx.relative(app, bReader); }
+    else { fsx.mkdirSync(pathx.join(tmp, 'src')); bReader = pathx.join(tmp, 'src', 'reader.html'); fsx.writeFileSync(bReader, cp.execSync('git show ' + rev + ':./prototype/reader.html', { cwd: app, maxBuffer: 1 << 30 }));
+      try { const t = cp.execSync('git show ' + rev + ':./tools/pubsplit.py', { cwd: app, maxBuffer: 1 << 24 }); bTool = pathx.join(tmp, 'base-pubsplit.py'); fsx.writeFileSync(bTool, t); } catch (e) {}
+      rev = cp.execSync('git log -1 --format="%h %ad" --date=short ' + rev, { cwd: app, encoding: 'utf8' }).trim(); }
+    ab371Pages.v = { rev, close };
+    ab371Pages.v.today = await split('today', process.env.SMOKE_READER ? path.resolve(process.env.SMOKE_READER) : pathx.join(app, 'prototype/reader.html'), pathx.join(app, 'tools/pubsplit.py'));
+    ab371Pages.v.base = await split('base', bReader, bTool);
+    if (bReader.startsWith(tmp)) fsx.rmSync(bReader, { force: true });   // split: its 90 MB copy is no longer read (pubsplit names the page after its source: reader.html)
+    return ab371Pages.v;
+  };
+  // spec: { open(url, side) → handle, rep(handle, i) → { metric: ms | null, … }, close(handle), reps, fresh } — fresh: every rep on a
+  // page of its own (a first-use cost happens once a page); budgets: { metric: the check's own budget, unchanged }. Returns the runs,
+  // the medians, the paired ratios, the load factor and the failures; the caller throws after its structural checks on today's runs.
+  const ab371 = async (label, spec, budgets) => {
+    const P = await ab371Pages(), runs = { today: [], base: [] }, ms = Object.keys(budgets), N = +(process.env.SMOKE_AB_REPS || 0) || spec.reps || 5, H = {};
+    try {
+      if (!spec.fresh) { for (const side of ['today', 'base']) H[side] = await spec.open(P[side].url, side);   // both open, then two warm-up pairs not counted
+        for (let i = 0; i < 2; i++) for (const side of ['base', 'today']) await spec.rep(H[side], -1); }
+      for (let i = 0; i < N; i++) for (const side of (i % 2 ? ['base', 'today'] : ['today', 'base'])) {
+        if (!spec.fresh) { runs[side].push(await spec.rep(H[side], i)); continue; }
+        const h = await spec.open(P[side].url, side); try { runs[side].push(await spec.rep(h, i)); } finally { await spec.close(h); } }
+    } finally { for (const side of Object.keys(H)) await spec.close(H[side]); }
+    const med = a => { const v = a.filter(x => typeof x === 'number' && isFinite(x)).sort((x, y) => x - y), n = v.length; return n ? (n % 2 ? v[n >> 1] : (v[n / 2 - 1] + v[n / 2]) / 2) : null; };
+    const num = x => typeof x === 'number' && isFinite(x), T = {}, B = {}, Q = {};
+    for (const m of ms) { T[m] = med(runs.today.map(r => r && r[m])); const has = runs.base.every(r => r && num(r[m]));
+      B[m] = has ? med(runs.base.map(r => r[m])) : null; Q[m] = has ? med(runs.today.map((r, i) => r && num(r[m]) ? r[m] / Math.max(1, runs.base[i][m]) : null)) : null; }
+    const L = Math.max(1, med(ms.filter(m => B[m] != null).map(m => B[m] / (budgets[m] / 1.5))) || 1), bad = [], r0 = x => x == null ? '—' : Math.round(x);
+    const line = ms.map(m => { const t = T[m], q = Q[m], ceil = Math.round(budgets[m] * L);
+      if (t == null) bad.push(m + ': no measure on today\'s page');
+      else { if (q != null && q > AB371.R) bad.push(m + ' ×' + q.toFixed(2) + ' the base (today ' + r0(t) + ' / base ' + r0(B[m]) + ' ms) > R ' + AB371.R); if (t > ceil) bad.push(m + ' ' + r0(t) + ' ms > ceiling ' + ceil + ' (budget ' + budgets[m] + ' × load ' + L.toFixed(2) + ')'); }
+      return m + ' ' + r0(t) + ' / ' + r0(B[m]) + (q != null ? ' ×' + q.toFixed(2) : '') + ' ≤ ' + ceil; });
+    console.log('      A/B ' + label + ' (base ' + P.rev + ', ' + N + ' pairs, R ' + AB371.R + ', load ×' + L.toFixed(2) + '): ' + line.join('; '));
+    if (process.env.SMOKE_TRACE) console.log('      AB371 ' + JSON.stringify({ label, T, B, Q, L, runs: { today: runs.today.map(r => Object.fromEntries(ms.map(m => [m, r && r[m]]))), base: runs.base.map(r => Object.fromEntries(ms.map(m => [m, r && r[m]]))) } }));
+    return { runs, T, B, Q, L, bad };
+  };
+  // <<< v371-T
   await check('v358 — speed: the Alfiyya course — its table rides in the last body slice (never the core), the course page and a unit open at 4× CPU at 390×844 within 1.5× of the measured medians', async () => {
     // measured 2026-11-27 (v358-A, hosted copy, 4× CPU, 390×844, five fresh parses each, load ≈ 2.5): course page 88 ms, unit U10 83 ms (medians)
+    // (v371-T) judged by ab371: today's page against the release's, interleaved — the budgets below are its ceilings, unchanged
     const HOME = 132, UNIT = 125;
-    await split354(async ({ dir, url, fresh }) => {   // its own hosted copy: split343's is removed by the check that used it last
-      const fsx = require('fs'), pathx = require('path'), files = fsx.readdirSync(pathx.join(dir, 'data')), rd = f => fsx.readFileSync(pathx.join(dir, 'data', f), 'utf8');
+    const P = await ab371Pages(), dir = P.today.dir;
+    { const fsx = require('fs'), pathx = require('path'), files = fsx.readdirSync(pathx.join(dir, 'data')), rd = f => fsx.readFileSync(pathx.join(dir, 'data', f), 'utf8');
       const slices = JSON.parse((fsx.readFileSync(pathx.join(dir, 'reader.html'), 'utf8').match(/bodies:(\[\[.*?\]\])\}/) || [])[1] || '[]');
-      if (/ALFCOURSE358 = /.test(rd(files.find(f => /^d1-/.test(f)))) || !slices.length || !/\nvar ALFCOURSE358 = /.test('\n' + rd(pathx.basename(slices[slices.length - 1][0])))) throw new Error('ALFCOURSE358 belongs in the last body slice, not the core');
-      const { ctx, p, errs } = await fresh(4);
-      try {
+      if (/ALFCOURSE358 = /.test(rd(files.find(f => /^d1-/.test(f)))) || !slices.length || !/\nvar ALFCOURSE358 = /.test('\n' + rd(pathx.basename(slices[slices.length - 1][0])))) throw new Error('ALFCOURSE358 belongs in the last body slice, not the core'); }
+    // (v371-T) both pages open side by side, the background jobs held (Quiet: the claim is the open's own work, and one page's warm-up must
+    // not land in the other's measure), each rep = the course page then unit U10 on one page, then on the other
+    const spec = { reps: 21,
+      open: async (url) => { const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+        await ctx.addInitScript(() => { window.__QISSA_QUIET_OFF = true; try { localStorage.setItem('qissa-welcomed', '1'); localStorage.setItem('qissa-atolye-seen', '1'); localStorage.setItem('qissa-mylevel', '5'); } catch (e) {} });
+        const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message)); const c = await ctx.newCDPSession(p); await c.send('Emulation.setCPUThrottlingRate', { rate: 4 });
         await p.goto(url); await p.waitForFunction(() => window.BODY341 && BODY341.ready() && typeof Alfiyya358 !== 'undefined', null, { timeout: 300000 }); await p.waitForTimeout(2000);
-        const r = await p.evaluate(async () => { const fr = () => new Promise(res => requestAnimationFrame(() => requestAnimationFrame(res))), out = { home: [], unit: [] };
-          for (let i = 0; i < 5; i++) { closeSheet(); await fr(); Alfiyya358._d = undefined; const s = document.getElementById('alf358css'); if (s) s.remove();
-            let t0 = performance.now(); Alfiyya358.open(); await fr(); out.home.push(performance.now() - t0);
-            t0 = performance.now(); Alfiyya358.open('U10'); await fr(); out.unit.push(performance.now() - t0); }
-          closeSheet(); localStorage.removeItem('qissa-alfiyya358'); return out; });
-        const med = a => Math.round(a.slice().sort((x, y) => x - y)[2]), mh = med(r.home), mu = med(r.unit);
-        console.log('      course page ' + mh + ' ms (budget ' + HOME + '), unit ' + mu + ' ms (budget ' + UNIT + ') — medians of ' + JSON.stringify(r.home.map(Math.round)) + ' / ' + JSON.stringify(r.unit.map(Math.round)));
-        if (errs.length) throw new Error('errors: ' + errs.slice(0, 2).join(' | '));
-        if (mh > HOME || mu > UNIT) throw new Error('slower than 1.5× the measured: page ' + mh + ' / ' + HOME + ', unit ' + mu + ' / ' + UNIT);
-      } finally { await ctx.close(); }
-    });
+        return { ctx, p, errs }; },
+      rep: async ({ p, errs }) => Object.assign(await p.evaluate(async () => { const fr = () => new Promise(res => requestAnimationFrame(() => requestAnimationFrame(res)));
+          closeSheet(); await fr(); Alfiyya358._d = undefined; const s = document.getElementById('alf358css'); if (s) s.remove();
+          let t0 = performance.now(); Alfiyya358.open(); await fr(); const home = performance.now() - t0;
+          t0 = performance.now(); Alfiyya358.open('U10'); await fr(); const unit = performance.now() - t0; closeSheet(); localStorage.removeItem('qissa-alfiyya358'); return { home, unit }; }), { errs: errs.slice() }),
+      close: async ({ ctx }) => ctx.close() };
+    const ab = await ab371('v358 the Alfiyya course', spec, { home: HOME, unit: UNIT });
+    const errs = ab.runs.today.flatMap(r => r.errs); if (errs.length) throw new Error('errors: ' + errs.slice(0, 2).join(' | '));
+    if (ab.bad.length) throw new Error('slower: ' + ab.bad.join('; '));
   });
   // <<< v358-A
   // >>> v359-E
@@ -25339,20 +25403,15 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
   });
   await check('v362 — speed: the windowed chapter render within budget at 4× CPU — al-Nadwī\'s Sīra opens drawing its first chapters, its last chapter\'s pill and a deep link to its last sentence draw that chapter; a synthetic copy of the package grown to 150 chapters (≈ 890 sentences, in this page only) opens and deep-links in one short task with a page of ~1–2 k nodes, where the full render drew 22 k (each the best of five after a warm-up call, the work of the synchronous call, the background jobs held)', async () => {
     const OPEN_MS = 83, JUMP_MS = 65, SYN_OPEN_MS = 110, SYN_JUMP_MS = 183, SYN_NODES = 2570;   // v362-S at 4× alone (load 0.95–1.3), seven runs: medians 55 / 43 / 73 / 122 ms (max 71 / 54 / 93 / 145), 1,711 nodes (the full render drew 21,986; its deep link ~2.5 s); budget = median × 1.5
-    // its own split copy and server (split341's is closed after the v341 checks)
-    const cp = require('child_process'), os = require('os'), fsx = require('fs'), pathx = require('path'), http = require('http');
-    const dir = fsx.mkdtempSync(pathx.join(os.tmpdir(), 'qissa-v362-')); cp.execSync(`python3 tools/pubsplit.py prototype/reader.html "${dir}"`, { encoding: 'utf8' });
-    const srv = http.createServer((q, rs) => { const f = pathx.join(dir, decodeURIComponent(q.url.split('?')[0]).replace(/^\/+/, '') || 'reader.html');
-      if (!f.startsWith(dir) || !fsx.existsSync(f) || fsx.statSync(f).isDirectory()) { rs.writeHead(404); rs.end(); return; }
-      rs.writeHead(200, { 'content-type': f.endsWith('.html') ? 'text/html' : 'text/javascript', 'cache-control': 'no-store' }); fsx.createReadStream(f).pipe(rs); }).listen(0);
-    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
-    // the background jobs held from the start (the claim is the open's own work: a warm-up GC landing in one call read 107 against 55 ms)
-    await ctx.addInitScript(() => { window.__QISSA_QUIET_OFF = true; try { localStorage.setItem('qissa-welcomed', '1'); localStorage.setItem('qissa-atolye-seen', '1'); } catch (e) {} });
-    const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
-    const cdp = await ctx.newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
-    try {
-      await p.goto('http://127.0.0.1:' + srv.address().port + '/reader.html'); await p.waitForFunction(() => window.BODY341 && BODY341.ready() && window.__qissaBootedAt, null, { timeout: 180000 });
-      const r = await p.evaluate(async () => { window.__QISSA_QUIET_OFF = true; const o = {}; const best = async (fn) => { let b = Infinity; for (let k = 0; k < 10; k++) { renderLibrary(); await new Promise(r => setTimeout(r, 150)); const t0 = performance.now(); fn(); if (k >= 3) b = Math.min(b, performance.now() - t0); } return Math.round(b); };   /* three warm-up calls, then the best of seven. (v368-S) Why the 150-chapter deep link swung 139–239 ms under «one warm-up, best of five» (it failed 1 of 2 on the base tree too): 60–75 % of the call is scrollIntoView's forced layout, and a CDP trace of ten identical calls in one page shows the SAME work (2,458 of 2,582 layout objects dirty) taking 82–142 ms — the first ~3 calls slower (the text-shaping caches warming; gc() before each call changed nothing), then ±30 % call to call. More warm-ups and more samples, the budget unchanged */
+    // (v371-T) judged by ab371: today's page and the release's, both open, three paired reps of the best-of-seven above; the budgets are
+    // the ceilings, unchanged; the structure (windowed, 150 pills, the nodes) is asserted on today's page
+    const spec = { reps: 3,
+      open: async (url) => { const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+        await ctx.addInitScript(() => { window.__QISSA_QUIET_OFF = true; try { localStorage.setItem('qissa-welcomed', '1'); localStorage.setItem('qissa-atolye-seen', '1'); } catch (e) {} });
+        const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
+        const cdp = await ctx.newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+        await p.goto(url); await p.waitForFunction(() => window.BODY341 && BODY341.ready() && window.__qissaBootedAt, null, { timeout: 180000 }); return { ctx, p, errs }; },
+      rep: async ({ p, errs }) => Object.assign(await p.evaluate(async () => { window.__QISSA_QUIET_OFF = true; const o = {}; const best = async (fn) => { let b = Infinity; for (let k = 0; k < 10; k++) { renderLibrary(); await new Promise(r => setTimeout(r, 150)); const t0 = performance.now(); fn(); if (k >= 3) b = Math.min(b, performance.now() - t0); } return Math.round(b); };   /* three warm-up calls, then the best of seven. (v368-S) Why the 150-chapter deep link swung 139–239 ms under «one warm-up, best of five» (it failed 1 of 2 on the base tree too): 60–75 % of the call is scrollIntoView's forced layout, and a CDP trace of ten identical calls in one page shows the SAME work (2,458 of 2,582 layout objects dirty) taking 82–142 ms — the first ~3 calls slower (the text-shaping caches warming; gc() before each call changed nothing), then ±30 % call to call. More warm-ups and more samples, the budget unchanged */
         const S = STORIES.find(s => s.id === 'al-sira-al-nabawiyya-nadwi'), last = S.chapters[S.chapters.length - 1];
         o.open = await best(() => openStory(S)); o.win = WIN362.on;
         o.jump = await best(() => { jumpTo(S.id, last.sentences[last.sentences.length - 1].id, 0, last.n); closeSheet(); });
@@ -25362,12 +25421,14 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
           const c = chs[149]; o.synJump = await best(() => { jumpTo('synth362', c.sentences[c.sentences.length - 1].id, 0, c.n); closeSheet(); }); o.synJumpNodes = document.getElementsByTagName('*').length;
           o.synPills = document.querySelectorAll('.ch-nav.ch-nav-row .ch-pill').length; o.label = (document.querySelector('.ch-pill[data-ch="250"]') || {}).textContent; }
         finally { renderLibrary(); STORIES.splice(STORIES.indexOf(syn), 1); }
-        return o; });
-      if (errs.length) throw new Error('errors: ' + errs.slice(0, 2).join(' | '));
-      console.log('      at 4×: the Sīra opens in ' + r.open + ' ms, its last sentence ' + r.jump + ' ms; 150 chapters (' + r.synSent + ' sentences): open ' + r.synOpen + ' ms / ' + r.synOpenNodes + ' nodes, deep link ' + r.synJump + ' ms / ' + r.synJumpNodes + ' nodes');
-      if (!r.win || r.synPills !== 150 || !/ 150$/.test(r.label || '')) throw new Error('windowed, 150 pills in one scrolling row, the last «… 150»: ' + JSON.stringify(r));
-      if (r.open > OPEN_MS || r.jump > JUMP_MS || r.synOpen > SYN_OPEN_MS || r.synJump > SYN_JUMP_MS || r.synOpenNodes > SYN_NODES || r.synJumpNodes > SYN_NODES) throw new Error('over budget: ' + JSON.stringify(r));
-    } finally { await ctx.close(); try { srv.close(); } catch (e) {} try { fsx.rmSync(dir, { recursive: true, force: true }); } catch (e) {} }
+        return o; }), { errs: errs.slice() }),
+      close: async ({ ctx }) => ctx.close() };
+    const ab = await ab371('v362 the windowed chapter render', spec, { open: OPEN_MS, jump: JUMP_MS, synOpen: SYN_OPEN_MS, synJump: SYN_JUMP_MS }), r = ab.runs.today[0];
+    const errs = ab.runs.today.flatMap(x => x.errs); if (errs.length) throw new Error('errors: ' + errs.slice(0, 2).join(' | '));
+    console.log('      at 4×: the Sīra opens in ' + r.open + ' ms, its last sentence ' + r.jump + ' ms; 150 chapters (' + r.synSent + ' sentences): open ' + r.synOpen + ' ms / ' + r.synOpenNodes + ' nodes, deep link ' + r.synJump + ' ms / ' + r.synJumpNodes + ' nodes');
+    if (!r.win || r.synPills !== 150 || !/ 150$/.test(r.label || '')) throw new Error('windowed, 150 pills in one scrolling row, the last «… 150»: ' + JSON.stringify(r));
+    if (r.synOpenNodes > SYN_NODES || r.synJumpNodes > SYN_NODES) throw new Error('the page holds too many nodes: ' + JSON.stringify(r));
+    if (ab.bad.length) throw new Error('over budget: ' + ab.bad.join('; '));
   });
   // <<< v362-S
   // >>> v367-S
@@ -25376,19 +25437,16 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     // sentence skeleton 313 / 355 ms (the 140-ms debounce included), whole reading 930 / 975 ms (worst task 116 / 167), Harfler page open-to-paint 223 / 137 ms.
     // Before v367-S (v.js A/B, same machine): the typed sentence's first paint WAS its whole reading (one 230–340-ms task), the first reading 5.1 s (worst 0.7 s).
     const FIRST_MS = 9800, FIRST_WORST = 810, SKEL_MS = 500, TYPED_MS = 1430, TYPED_WORST = 215, JANA_MS = 270;   // = the mean of the two runs × 1.5
-    const cp = require('child_process'), os = require('os'), fsx = require('fs'), pathx = require('path'), http = require('http');
-    const dir = fsx.mkdtempSync(pathx.join(os.tmpdir(), 'qissa-v367-')); cp.execSync(`python3 tools/pubsplit.py prototype/reader.html "${dir}"`, { encoding: 'utf8' });
-    const srv = http.createServer((q, rs) => { const f = pathx.join(dir, decodeURIComponent(q.url.split('?')[0]).replace(/^\/+/, '') || 'reader.html');
-      if (!f.startsWith(dir) || !fsx.existsSync(f) || fsx.statSync(f).isDirectory()) { rs.writeHead(404); rs.end(); return; }
-      rs.writeHead(200, { 'content-type': f.endsWith('.html') ? 'text/html' : 'text/javascript', 'cache-control': 'no-store' }); fsx.createReadStream(f).pipe(rs); }).listen(0);
-    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
-    await ctx.addInitScript(() => { window.__QISSA_QUIET_OFF = true; try { localStorage.setItem('qissa-welcomed', '1'); localStorage.setItem('qissa-atolye-seen', '1'); } catch (e) {}
-      window.__lt367 = []; try { new PerformanceObserver(l => l.getEntries().forEach(e => window.__lt367.push([e.startTime, e.duration]))).observe({ type: 'longtask', buffered: true }); } catch (e) {} });
-    const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
-    const cdp = await ctx.newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
-    try {
-      await p.goto('http://127.0.0.1:' + srv.address().port + '/reader.html'); await p.waitForFunction(() => window.BODY341 && BODY341.ready() && window.__qissaBootedAt, null, { timeout: 180000 });
-      const r = await p.evaluate(async () => { const o = {}, W = ms => new Promise(res => setTimeout(res, ms)), worst = (a, b) => Math.round(Math.max(0, ...window.__lt367.filter(([s]) => s >= a - 1 && s <= b).map(x => x[1])));
+    // (v371-T) judged by ab371: today's page and the release's, each rep a fresh page (the first reading happens once a page), three pairs;
+    // the budgets are the ceilings, unchanged; a measure the release cannot give (the skeleton, the Harfler page) is judged by its ceiling
+    const spec = { reps: 3, fresh: true,
+      open: async (url) => { const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+        await ctx.addInitScript(() => { window.__QISSA_QUIET_OFF = true; try { localStorage.setItem('qissa-welcomed', '1'); localStorage.setItem('qissa-atolye-seen', '1'); } catch (e) {}
+          window.__lt367 = []; try { new PerformanceObserver(l => l.getEntries().forEach(e => window.__lt367.push([e.startTime, e.duration]))).observe({ type: 'longtask', buffered: true }); } catch (e) {} });
+        const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
+        const cdp = await ctx.newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+        await p.goto(url); await p.waitForFunction(() => window.BODY341 && BODY341.ready() && window.__qissaBootedAt, null, { timeout: 180000 }); return { ctx, p, errs }; },
+      rep: async ({ p, errs }) => Object.assign(await p.evaluate(async () => { const o = {}, W = ms => new Promise(res => setTimeout(res, ms)), worst = (a, b) => Math.round(Math.max(0, ...window.__lt367.filter(([s]) => s >= a - 1 && s <= b).map(x => x[1])));
         const paint = () => new Promise(res => requestAnimationFrame(() => { const c = new MessageChannel(); c.port1.onmessage = () => res(performance.now()); c.port2.postMessage(0); }));
         openAtolye(); await W(400);
         // 1 · the first reading, before the score lines
@@ -25396,26 +25454,28 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
         const done = () => { const x = document.getElementById('jumlaOut'); return x && x.querySelector('.vrow') && !x.querySelector('.warm341'); };
         while (!done() && performance.now() - t0 < 120000) await W(20);
         o.first = Math.round(performance.now() - t0); o.firstWorst = worst(t0, performance.now());
-        o.scoreAfter = (document.getElementById('jumlaScore') || {}).textContent === '…'; o.scoreQueued = Jumla367.after === null;
+        o.scoreAfter = (document.getElementById('jumlaScore') || {}).textContent === '…'; o.scoreQueued = typeof Jumla367 !== 'undefined' && Jumla367.after === null;
         await W(1500);
         // 2 · a typed 12-word sentence: the skeleton, then the whole reading
         const S = 'ذهب الطالب المجتهد إلى المدرسة في الصباح ليقرأ كتابا جديدا عن التاريخ', out = document.getElementById('jumlaOut'), inp = document.getElementById('jumlaIn');
         let skel = 0, sawSkel = false; const mo = new MutationObserver(() => { if (!skel && out.querySelector('.w367')) { skel = performance.now(); sawSkel = true; } }); mo.observe(out, { childList: true, subtree: true });
         inp.value = S; t0 = performance.now(); inp.dispatchEvent(new Event('input'));
         while (!(out.querySelectorAll('.vrow').length === 12 && !out.querySelector('.warm341') && out.textContent.replace(/[\u064B-\u0652]/g, '').includes('التاريخ')) && performance.now() - t0 < 60000) await W(5);   /* (v368-N) the lab vowels a sentence typed bare before it reads it (Typed368), so the page shows «التَّارِيخِ»: the wait reads the letters */
-        const t1 = performance.now(); mo.disconnect(); o.skel = skel ? Math.round(skel - t0) : -1; o.sawSkel = sawSkel; o.typed = Math.round(t1 - t0); o.typedWorst = worst(t0, t1);
+        const t1 = performance.now(); mo.disconnect(); o.skel = skel ? Math.round(skel - t0) : null; o.sawSkel = sawSkel; o.typedDone = t1 - t0 < 60000; o.typed = o.typedDone ? Math.round(t1 - t0) : null; o.typedWorst = o.typedDone ? worst(t0, t1) : null;
         const stepped = out.innerHTML; window.__QISSA_RENDER_SYNC = true; renderJumlaOut(); o.same = out.innerHTML === stepped; window.__QISSA_RENDER_SYNC = false;
         // 3 · the Harfler page
-        conjState.lab = 'home'; renderLabBody(); await W(600); t0 = performance.now(); Jana365.open(); const tj = await paint(); o.jana = Math.round(tj - t0);
+        conjState.lab = 'home'; renderLabBody(); await W(600); if (typeof Jana365 !== 'undefined') { t0 = performance.now(); Jana365.open(); const tj = await paint(); o.jana = Math.round(tj - t0); } else o.jana = null;
         const rows = [...document.querySelectorAll('#j365list details.j365h')]; o.rows = rows.length; o.cv = rows.length ? getComputedStyle(rows[rows.length - 1]).contentVisibility : '';
-        closeSheet(); return o; });
-      if (errs.length) throw new Error('errors: ' + errs.slice(0, 2).join(' | '));
+        closeSheet(); return o; }), { errs: errs.slice() }),
+      close: async ({ ctx }) => ctx.close() };
+    const ab = await ab371('v367 the typed sentence', spec, { first: FIRST_MS, firstWorst: FIRST_WORST, skel: SKEL_MS, typed: TYPED_MS, typedWorst: TYPED_WORST, jana: JANA_MS });
+    const errs = ab.runs.today.flatMap(x => x.errs); if (errs.length) throw new Error('errors: ' + errs.slice(0, 2).join(' | '));
+    for (const r of ab.runs.today) {
       console.log(`      at 4×: first reading ${r.first} ms (worst ${r.firstWorst}); typed 12 words: skeleton ${r.skel} ms, whole ${r.typed} ms (worst task ${r.typedWorst}); Harfler page ${r.jana} ms, ${r.rows} rows (${r.cv})`);
       if (!r.busy || !r.scoreAfter || !r.scoreQueued) throw new Error('the lab paints «…», the score lines wait for the first reading: ' + JSON.stringify(r));
       if (!r.sawSkel || !r.same) throw new Error('the skeleton shows first, the stepped page equals the one-shot render: ' + JSON.stringify(r));
-      if (r.rows !== 97 || r.cv !== 'auto') throw new Error('97 Harfler rows, laid out near the screen only: ' + JSON.stringify(r));
-      if (r.first > FIRST_MS || r.firstWorst > FIRST_WORST || r.skel > SKEL_MS || r.typed > TYPED_MS || r.typedWorst > TYPED_WORST || r.jana > JANA_MS) throw new Error('over budget: ' + JSON.stringify(r));
-    } finally { await ctx.close(); try { srv.close(); } catch (e) {} try { fsx.rmSync(dir, { recursive: true, force: true }); } catch (e) {} }
+      if (r.rows !== 97 || r.cv !== 'auto') throw new Error('97 Harfler rows, laid out near the screen only: ' + JSON.stringify(r)); }
+    if (ab.bad.length) throw new Error('over budget: ' + ab.bad.join('; '));
   });
   // <<< v367-S
   // >>> v371-T
