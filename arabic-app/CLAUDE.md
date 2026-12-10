@@ -140,6 +140,37 @@ sliced. Run a dummy evaluate and wait before the measured work, and confirm any 
   total measurably; the owner's choice is the one above (accept the vowelling's cost, or move the release stamp).
 - **v367 counts the tab from the click:** `clickPaint` (click → the lab's first frame) under wave 130's lab-shell ceiling (400 ms).
 
+**The typed sentence, round 4 (v371-T, 2026-12-10): what is computed twice, and why a memo must watch the rows.** Counted in one typed
+reading (12 words, 4× CPU): SentenceAnalyzer.analyze 5 calls (the bare text 3×; 70 ms in all — cheap), DabtEngine.vowel 2 (Typed368's
+«full» on the bare text, the reasons' «endings» on the vowelled text — two modes, not one result), **DabtEngine.decide 4 top-level calls on
+the same rows** (Murib's line; MajazEngine and TashbihEngine under the ghosts; TartibEngine's ledger: 200–300 ms), Murib.line 28 for 12 words
+(the adab ledger re-asks all 12 — kept by the rows they cost nothing measurable, so that memo was not kept).
+- **decide is not idempotent.** Its first call on fresh rows writes working notes into them (`__kindNoun`, `__mabni25`, `__lateMubtada133`,
+  a verb re-read as a noun with its `cell` moved to `__vcell` …), other engines write theirs between the calls, and a later call reads them:
+  on 11 of 400 shelf sentences a second call answers otherwise than the first. A memo keyed on the words (tried first: the reading ×0.62)
+  would have handed the later callers the first answer — not the page's. The memo kept (`DabtEngine.decide` outermost, top-level calls only)
+  stores an answer only when the call left every own field of every row as it found it, and hands it back only while the rows are in that
+  state: exact, and it saves what it can — on a typed reading the fourth call (decide 237–254 → 124–175 ms; the reading ×0.88 against the
+  same page without it, 5 pairs). Proved call by call on twin rows («v371-T — one sentence's decision, kept once settled»: 400 sentences,
+  four calls each), and tools/jumla_equal.js (200, 0 differ), eval_typed and eval_roles DEV equal outside their timings.
+- **The large saving needs an engine change, not a memo:** decide's notes kept out of the rows (a side table per call), or the second
+  answer made the first — then one decision per sentence serves all four callers (≈ ×0.62 of the reading measured). For v371-E: the
+  11 sentences are listed by the check's twin test (its `moved` count).
+- **Against what users have:** the typed sentence against v370 as deployed (0d33210, the APK and Pages of 2026-12-04) is ×0.94–1.20 before
+  this round and ×0.97 after; against the sw.js «release» 1267701 (v363) ×1.36–1.67 before, ×1.10–1.62 after (5 pairs; the measure swings
+  with the load). The difference is v368's Typed368 vowelling (≈ 100–190 ms at 4×, one task), shipped since v368.
+- **The whole suite in shards on this tree (the locked checks left out), 2026-12-10:** 705 / 710 PASS. v342 «the books' lines», v344 «the rule
+  of the day», v348-F «the commentaries' reasons» (book lines not verbatim in their sources; the join table 354 rows for 357 notes) and the
+  badīʿ panels' Learning-lab badge are content, outside this round; v367 fails on the typed sentence (×2.01 in that run, 3 pairs) and on
+  its new `clickPaint` (150 against the release's 72 ms, ×2.08 — under its 400-ms ceiling, over R): numbers for the owner.
+- **A release defect: v368, v369 and v370 shipped without a sw.js bump** (CACHE `qissa-v481` since 1267701). (1) Android: tools/build_android.py
+  takes versionCode / versionName from that number, so the v369 and v370 APKs carry 481 like v363's — Play refuses a used versionCode and a
+  build can no longer be traced to its reader. (2) Pages: the worker is cache-first with a background refresh, so returning users still get
+  the new page one launch late; but without a new worker nothing clears the old cache, and reader.html and app.js (its name not hashed) are
+  refreshed separately — a launch that refreshed the 0.4-MB page but not the 6-MB app.js before it closed starts the next one with the new
+  page and the old code. A bump (tools/release.py) installs the page fresh and drops the old cache. Run release.py for every shipped
+  build; naming app.js by its hash in pubsplit.py would close the mixed-build window for good.
+
 **Rate pins (`rate371`) — the helper for any agent that converts or lowers a pin.** In `tools/smoke_test.js`, next to `check`:
 `rate371(label, num, den, [pinNum, pinDen])` is null while num / den ≤ pinNum / pinDen (integer arithmetic: num·pinDen ≤ pinNum·den),
 else the failure text naming both rates (also in `rate371.last`). Use it as `if (rate371('what', errs, judged, [N, D]) || floor < F)
