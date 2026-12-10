@@ -21500,15 +21500,20 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     console.log('      8 accounts, ' + Object.values(IDS).reduce((a, x) => a + x[1], 0) + ' sentences, ' + Object.values(IDS).reduce((a, x) => a + x[2], 0) + ' tokens, Levels 2–6, all the book\'s letters');
   });
 
-  // >>> v371-A — the imported stories, first batch (research/story-imports-2026-12-10.json → packages; CLAUDE.md «v371-A»)
-  await check('v371-A — the imported stories, first batch: ten of the 29 spans v371-I imported verbatim (Ibn Saʿd\'s Ṭabaqāt on «مِنَ الطَّبَقَاتِ الْكُبْرَى», al-Dhahabī\'s Siyar on «الْأَخْبَار وَالتَّرَاجِم») are packages — each package\'s letters EQUAL its imported span\'s (no word moved, added or dropped), every vowel a Siyar print writes kept (only the shelf\'s declared spellings touch one) and the vowels we add named in the about note, the Siyar witness compared, the isnād kept, no correction, a list for the hoca, every key an older package holds reused with its lemma, every audit record on them judged, all awaiting review', async () => {
+  // >>> v371-A — the imported stories, first and second batches (research/story-imports-2026-12-10.json → packages; CLAUDE.md «v371-A»)
+  await check('v371-A — the imported stories, first and second batches: twenty of the 29 spans v371-I imported verbatim (Ibn Saʿd\'s Ṭabaqāt on «مِنَ الطَّبَقَاتِ الْكُبْرَى», al-Dhahabī\'s Siyar on «الْأَخْبَار وَالتَّرَاجِم») are packages — each package\'s letters EQUAL its imported span\'s (no word moved, added or dropped), every vowel a Siyar print writes kept (only the shelf\'s declared spellings touch one) and the vowels we add named in the about note, the Siyar witness compared, the isnād kept, no correction, a list for the hoca, every key an older package holds reused with its lemma, every audit record on them judged, all awaiting review', async () => {
     const fs = require('fs'), path = require('path'), J = JSON.stringify, ROOT = path.join(__dirname, '..');
     // [chapters, sentences, tokens, level, shelf] — the level from the v358-T index (scratch v371/a/level371.py, recorded in CLAUDE.md «v371-A»)
     const IDS = {
       'tabaqat-umar-wa-jariya-hazila': [1, 11, 61, 2, 'tabaqat'], 'tabaqat-shurayh-wa-faras-umar': [1, 13, 69, 3, 'tabaqat'], 'tabaqat-abu-ghadira-al-dabbi': [1, 11, 73, 3, 'tabaqat'],
       'tabaqat-ata-yunsitu': [1, 8, 77, 4, 'tabaqat'], 'tabaqat-shurayh-yaqdi-ala-ibnih': [1, 10, 87, 4, 'tabaqat'], 'tabaqat-jawhar-fatima': [1, 13, 100, 3, 'tabaqat'],
       'siyar-ibn-al-mubarak-fi-al-kuttab': [1, 10, 62, 3, 'akhbar'], 'siyar-hammad-wa-al-wadai': [1, 7, 62, 4, 'akhbar'], 'siyar-sabat-alaf-dirham': [1, 8, 77, 4, 'akhbar'],
-      'siyar-ibn-al-mubarak-inda-malik': [1, 8, 83, 4, 'akhbar'] };
+      'siyar-ibn-al-mubarak-inda-malik': [1, 8, 83, 4, 'akhbar'],
+      // batch 2 (the Qurʾān / ḥadīth spans begin: siyar-mafawiz-al-isnad an athar, tabaqat-ghulam-muallam a ḥadīth)
+      'siyar-ibn-al-mubarak-inda-hammad-ibn-zayd': [1, 14, 109, 3, 'akhbar'], 'tabaqat-said-wa-al-sakran': [1, 10, 101, 4, 'tabaqat'], 'siyar-mafawiz-al-isnad': [1, 8, 84, 3, 'akhbar'],
+      'siyar-ibn-al-mubarak-wa-al-sufiyya': [1, 8, 102, 4, 'akhbar'], 'tabaqat-said-yuzawwiju-ibnatahu': [1, 10, 109, 4, 'tabaqat'], 'tabaqat-ibrahim-al-taymi-fi-al-sijn': [1, 15, 115, 4, 'tabaqat'],
+      'siyar-kisa-abi-hanifa': [1, 8, 115, 6, 'akhbar'], 'tabaqat-ghulam-muallam': [1, 12, 128, 4, 'tabaqat'], 'siyar-abu-hanifa-wa-al-mansur': [1, 16, 133, 4, 'akhbar'],
+      'siyar-al-mubariz-bi-tarasus': [1, 11, 130, 4, 'akhbar'] };
     const IMP = JSON.parse(fs.readFileSync(path.join(ROOT, 'research/story-imports-2026-12-10.json'), 'utf8')).stories, IMPS = new Set(IMP.map(s => s.slug));
     const r = await page.evaluate(ids => {
       const out = {}; for (const id of ids) { const st = STORIES.find(s => s.id === id); if (!st) { out[id] = null; continue; } const S = st.chapters.flatMap(c => c.sentences);
@@ -21521,12 +21526,14 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     for (const id of r.shelved) if (IMPS.has(id) && !(id in IDS)) bad.push(id + ' is shelved but not pinned by this check');
     const DIA = /[ً-ْٰ]/, fold = w => w.normalize('NFC').replace(/[ً-ْٰـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/[^ء-ي]/g, '');
     const words = txt => txt.normalize('NFC').replace(/\([٠-٩0-9]+\)/g, ' ').split(/\s+/).map(w => w.replace(/^[^ء-ي]+|[^ء-يً-ْٰ]+$/g, '')).filter(w => fold(w));
-    const span = (id, kind) => fs.readFileSync(path.join(ROOT, 'research/sources', id + '-' + kind + '.txt'), 'utf8').split('\n').filter(l => l.trim() && !l.startsWith('#') && !l.startsWith('--- span') && l.trim() !== '[…]').join('\n');
+    // (batch 2) the witness's taṣliya / taraḥḥum signs «ﷺ» «﵀» are read as their words, as the authoring kit reads them
+    const span = (id, kind) => fs.readFileSync(path.join(ROOT, 'research/sources', id + '-' + kind + '.txt'), 'utf8').split('\n').filter(l => l.trim() && !l.startsWith('#') && !l.startsWith('--- span') && l.trim() !== '[…]').join('\n')
+      .replace(/ﷺ/g, ' صلى الله عليه وسلم ').replace(/﵀/g, ' رحمه الله ');
     const split = w => { const o = []; for (const ch of w.normalize('NFC')) { if (DIA.test(ch) && o.length) o[o.length - 1][1] += ch; else if (!DIA.test(ch)) o.push([ch, '']); } return o.map(([l, m]) => [l, [...m].sort().join('')]); };
     const sub = (a, b) => [...a].every(c => b.includes(c));
     const G = {}; for (const d of fs.readdirSync(path.join(ROOT, 'content/samples'))) { const f = path.join(ROOT, 'content/samples', d, 'glossary.json'); if (!IDS[d] && fs.existsSync(f)) G[d] = JSON.parse(fs.readFileSync(f, 'utf8')).entries; }
     const lem = e => String((e && e.lemma) || '').normalize('NFC').replace(/[ً-ْٰ]/g, '');
-    let added = 0, tokens = 0;
+    let added = 0, tokens = 0, qhN = 0;
     for (const [id, want] of Object.entries(IDS)) {
       const p = r.out[id]; if (!p) { bad.push(id + ' missing'); continue; } tokens += p.n[2];
       if (J(p.n) !== J(want.slice(0, 3)) || p.level !== want[3] || p.shelf !== want[4]) bad.push(id + ' ' + J([p.n, p.level, p.shelf]) + ' ≠ ' + J(want));
@@ -21555,15 +21562,22 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
         const w = words(span(id, 'witness')).map(fold).join(' '), sw = src.map(fold).join(' ');
         if ((w === sw) !== /the span has the same words/.test(a.en || '')) bad.push(id + ': the witness note does not match the witness');
       }
+      // (batch 2) a Qurʾān verse, ḥadīth or athar inside the span: marked with the manifest's reference VERBATIM — in the about note, on the hoca list
+      // «TO BE CHECKED», and in the iʿrāb of the quotation's first token
+      for (const q of (IMP.find(s => s.slug === id) || {}).quran_hadith || []) { qhN++;
+        const toks = fs.readdirSync(path.join(ROOT, 'content/samples', id, 'chapters')).flatMap(f => JSON.parse(fs.readFileSync(path.join(ROOT, 'content/samples', id, 'chapters', f), 'utf8')).sentences.flatMap(s => s.tokens));
+        if (!(a.en || '').includes('QURʾĀN / ḤADĪTH INSIDE') || !(a.en || '').includes('TO BE CHECKED: ' + q.ref) || !(a.tr || '').includes(q.ref) || !toks.some(t => ((t.irab || {}).en || '').includes('reference: ' + q.ref)))
+          bad.push(id + ': the ' + q.kind + ' «' + q.text.slice(0, 20) + '…» is not marked with its reference'); }
       // a key an older package holds is reused with its lemma (never re-coined); a key no older package holds is this batch's own
       const g = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/samples', id, 'glossary.json'), 'utf8')).entries;
       for (const [k, e] of Object.entries(g)) { const old = Object.values(G).map(x => x[k]).filter(Boolean); if (!old.length) { added++; continue; } if (!old.some(o => lem(o) === lem(e))) bad.push(id + ': key ' + k + ' re-coined (' + lem(e) + ' ≠ ' + lem(old[0]) + ')'); }
     }
-    // every audit record on the batch judged by the line (tools/grammar_audit.js, 2026-12-10: 9 → 1 the author's wording, corrected; 8 E)
+    // every audit record on the batches judged by the line (tools/grammar_audit.js, 2026-12-10: batch 1, 9 → 1 the author's wording, corrected; 8 E;
+    // batch 2, one audit at the end of the batch: 16 new, all on its ten packages → 15 E, 1 L (the print's «يَأْمُرُكُ», kept by the Siyar rule))
     const D = JSON.parse(fs.readFileSync(path.join(ROOT, 'research/story-audit-triage-delta-imports371.json'), 'utf8'));
-    if (D.tag !== 'imports371' || D.records.length !== 8 || D.records.some(x => !(x.pkg in IDS) || !['E', 'C', 'L'].includes(x.verdict) || !x.why)) bad.push('the triage delta: ' + J(D.records.map(x => [x.key, x.verdict])));
+    if (D.tag !== 'imports371' || D.records.length !== 24 || D.records.some(x => !(x.pkg in IDS) || !['E', 'C', 'L'].includes(x.verdict) || !x.why)) bad.push('the triage delta: ' + J(D.records.map(x => [x.key, x.verdict])));
     if (bad.length) throw new Error(bad.slice(0, 8).join(' | ') + (bad.length > 8 ? ' … +' + (bad.length - 8) : ''));
-    console.log('      ' + Object.keys(IDS).length + ' of the ' + IMP.length + ' imported spans shelved, ' + Object.values(IDS).reduce((a, x) => a + x[1], 0) + ' sentences, ' + tokens + ' tokens, Levels ' + [...new Set(Object.values(IDS).map(x => x[3]))].sort().join('/') + '; ' + added + ' glossary keys the batch coined');
+    console.log('      ' + Object.keys(IDS).length + ' of the ' + IMP.length + ' imported spans shelved, ' + Object.values(IDS).reduce((a, x) => a + x[1], 0) + ' sentences, ' + tokens + ' tokens, Levels ' + [...new Set(Object.values(IDS).map(x => x[3]))].sort().join('/') + '; ' + added + ' glossary keys the batches coined; ' + qhN + ' Qurʾān / ḥadīth quotation(s) marked with their reference');
   });
   // <<< v371-A
 
