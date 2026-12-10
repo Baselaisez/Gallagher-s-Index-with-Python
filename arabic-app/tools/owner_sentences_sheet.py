@@ -115,21 +115,48 @@ ROLE_TR = {  # Turkish / transliterated spellings, read through latin()
 _TR_ALIAS = {a: k for k, v in ROLE_TR.items() for a in v.split()}
 for k, v in ROLE_LBL.items():
     _TR_ALIAS.setdefault(latin(v[2]), k); _TR_ALIAS.setdefault(latin(v[1]), k); _TR_ALIAS.setdefault(latin(k), k)
-def read_role(s):
-    s = nfc(s).strip()
-    if not s: return None
-    if re.search('[ء-ي]', s):
-        b = re.sub('[أإآٱ]', 'ا', bare(s)).replace('ى', 'ي').replace('ة', 'ه').replace('.', ' ').strip()
-        best, at = None, 10 ** 9
-        for k, rx in ROLE_RE:
-            m = re.search(rx, b)
-            if m and m.start() < at: best, at = k, m.start()
-        return best
-    t = latin(s.split('·')[0]) or latin(s)
+VOID = '—'   # «—» in a verb column: «this word is not a verb — the engine's verb fields are void»; in the bāb column alone: «no bāb»
+def is_dash(s):
+    t = nfc(s).strip()
+    return bool(t) and (t[0] in '—–-' and not re.search('[a-zA-Z0-9]', t[:2])) or t.startswith('(boş')
+KANA = 'كان|ليس|صار|يكون|تكون|كانت|كانوا|اصبح|امسي|اضحي|ظل|بات|ما زال|لا يزال|ما دام|زال|يزال|دام'
+INNA = 'ان|لكن|كان|لعل|ليت'
+def _role_ar(s):
+    b = re.sub('[أإآٱ]', 'ا', bare(s)).replace('ى', 'ي').replace('ة', 'ه').replace('.', ' ').strip()
+    best, at = None, 10 ** 9
+    for k, rx in ROLE_RE:
+        m = re.search(rx, b)
+        if m and m.start() < at: best, at = k, m.start()
+    return best
+def _role_tr(s):
+    t = latin(s)
+    if not t: return None
     if t in _TR_ALIAS: return _TR_ALIAS[t]
     for a in sorted(_TR_ALIAS, key=len, reverse=True):   # «mef'ûlün bih (nesne)», «fâil, merfû»
         if len(a) >= 3 and t.startswith(a): return _TR_ALIAS[a]
     return None
+def read_role(s):
+    """a role as the owner writes it: the sheet's own drop-down value («fiil · فِعْلٌ», «mef'ûlün bih · مَفْعُولٌ بِهِ» — the Turkish half is
+    read first, then the Arabic), Turkish or Arabic alone, or «<a governor>'nin haberi / ismi» («ليس'nin haberi», «kâne'nin ismi»)"""
+    s = nfc(s).strip()
+    if not s or is_dash(s): return None
+    m = re.match("^\\s*([\u0621-\u064a\u064b-\u0652 ]+?)\\s*['’]?\\s*n[iı]n\\s+(haber|ism)", s)
+    if m:
+        g = re.sub('[أإآٱ]', 'ا', bare(m.group(1))).replace('ى', 'ي').strip(); ism = m.group(2) == 'ism'
+        if re.fullmatch(KANA, g): return 'ismKana' if ism else 'khabarKana'
+        if re.fullmatch(INNA, g): return 'ismInna' if ism else 'khabarInna'
+        if g == 'لا': return 'ismInna' if ism else 'khabarInna'
+    parts = [p.strip() for p in s.split('·') if p.strip()]
+    for p in parts:   # the Turkish half first (the sheet's drop-down puts it first), then each Arabic half
+        if not re.search('[ء-ي]', p):
+            r = _role_tr(p)
+            if r: return r
+    for p in parts:
+        if re.search('[ء-ي]', p):
+            r = _role_ar(p)
+            if r: return r
+    if re.search('[ء-ي]', s): return _role_ar(s) or _role_tr(re.sub('[ء-ي]', '', s))
+    return _role_tr(s)
 def read_case(s):
     t = latin(s); b = re.sub('[أإآ]', 'ا', bare(s))
     mah = None
@@ -141,13 +168,34 @@ def read_case(s):
         rest = re.sub('^mahall(en|i)?', '', t)
         for c, ks, ar in CS:
             if any(rest.startswith(x) for x in ks): mah = c
+    if 'mahalsiz' in t or 'mahalli yok' in s or 'لا محل' in b: return 'mabni:-'   # built, and no seat at all
     if 'مبني' in b or t.startswith('mebni') or t.startswith('mabni'): return 'mabni:' + mah if mah else 'mabni'
     if mah: return 'mabni:' + mah
     for c, ks, ar in CS:
         if ar in b or any(t.startswith(x) for x in ks): return c
     return None
+CASE_AR = (('مرفوع', 'marfu'), ('منصوب', 'mansub'), ('مجرور', 'majrur'), ('مجزوم', 'majzum'), ('مبني', 'mabni'))
+def case_of_line(ar, cls=''):
+    """the case / mood / built state an iʿrāb line names (tools/owner_sentences.js's caseOf). For a VERB only its own clause is read: the line
+    goes on to its attached subject pronoun («…، وَالتَّاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ رَفْعٍ فَاعِلٌ») and to its sentence («وَالْجُمْلَةُ … فِي مَحَلِّ
+    جَرٍّ»), whose seats are not the verb's own; «فِي مَحَلِّ جَزْمٍ فِعْلُ الشَّرْطِ» right after the verb's state is its own"""
+    b = re.sub('[أإآٱ]', 'ا', bare(ar)).replace('ى', 'ي')
+    if cls == 'verb':   # its own clause: the line's items up to the first that opens with «وَ» (وَالتَّاءُ…، وَالْفَاعِلُ…، وَالْجُمْلَةُ…)
+        segs = [x.strip() for x in re.split('[،.]', b)]; keep = []
+        for k, x in enumerate(segs):
+            if k and x.startswith('و'): break
+            keep.append(x)
+        b = '، '.join(keep)
+    best, at = None, 10 ** 9
+    for w, v in CASE_AR:
+        i = b.find(w)
+        if 0 <= i < at: best, at = v, i
+    m = re.search('في محل (رفع|نصب|جر|جزم)', b)
+    if best == 'mabni' and m: best = 'mabni:' + {'رفع': 'marfu', 'نصب': 'mansub', 'جر': 'majrur', 'جزم': 'majzum'}[m.group(1)]
+    return best or ''
 def same_case(eng, gold):
     if not eng or not gold: return None
+    if gold == 'mabni:-': return eng == 'mabni'
     if gold == 'mabni': return eng.startswith('mabni')
     if eng.startswith('mabni:') and not gold.startswith('mabni'): return eng[6:] == gold   # the owner wrote the seat's case for a built word
     return eng == gold
@@ -244,6 +292,7 @@ def role_text(r):
     return f'{v[0]} · {v[2]}' if v else r
 def case_text(c, sign=''):
     if not c: return ''
+    if c == 'mabni:-': return 'mebnî · mahalsiz'
     if c.startswith('mabni:'): return f'mebnî · mahallen {CASE_LBL[c[6:]][1]}'
     return CASE_LBL[c][1] + (f' · {sign}' if sign else '')
 
@@ -257,7 +306,7 @@ def word_cells(s, w, mode):
         c['role_eng'] = role_text(ir.get('role')) + (' (?)' if ir.get('hedged') else '')
         alts = [ROLE_LBL[a['role']][2] + (f" %{a['pct']}" if a.get('pct') else '') for a in (ir.get('alts') or []) if a.get('role') in ROLE_LBL]
         c['role_tier'] = TIER_TR.get(ir.get('tier', ''), ir.get('tier', '')) + (' — veya: ' + ', '.join(alts) if alts else '')
-        c['case_eng'] = case_text(ir.get('case', ''), '')
+        c['case_eng'] = case_text(case_of_line(ir.get('ar', ''), ir.get('cls', '')) if ir.get('ar') else ir.get('case', ''), '')
         n = ir.get('neden') or {}
         c['why'] = (n.get('one') or '') + (' — ' + ' '.join(n.get('steps') or [])[:400] if n.get('steps') else '')
     hints = []

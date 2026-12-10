@@ -132,6 +132,13 @@ python3 tools/owner_sentences_score.py --picture DIR/owner_analysis.json --out D
   number that matters most), then the errors clustered by engine · field · kind with examples, and by phenomenon (ending, stem vowels,
   hamza, weak letter, attached pronoun, …). The gold records keep the owner's split (`"split"`, empty when he gave none) — nothing
   goes into a training set until the coordinator decides. The owner is a main source («Which source decides»).
+- What his answers mean (the second checker's §5, v371-R): the sheet's own drop-down values are read Turkish half first («fiil ·
+  فِعْلٌ» = a verb, «harf», «isim» — with his note on لا النافية للجنس, its noun, mahallen mansûb); «—» in a verb column = «not a verb:
+  the engine's verb fields are void» (in the bāb column alone: no bāb — ليس); «اهـ» in the vowel column = the abbreviation, not scored;
+  «X'nin haberi / ismi»; «mahalsiz». A verb's «hal» is its OWN state — never its attached pronoun's seat nor its sentence's.
+- A second check: `--second-check second_check.jsonl` scores against the checked gold (C = an error the owner missed: it counts, gold =
+  the checker's answer · D = a doubtful correction: held · E = two readings: held); `--rulings SECOND-CHECK.xlsx` reads his «✎ Karar»
+  (M engine · S his · K the checker's · or his answer; a «GENEL KARARLAR» row rules its whole group). Held fields stay out of the gold.
 - Test the loop without the owner: `python3 tools/owner_sentences_score.py --fill-from REF.txt SHEET.xlsx OUT.xlsx` writes a
   stand-in revision from a file of the same sentences with their endings written (tools/typed_battery.txt's form); `--selftest`
   checks the readers of his answers. (2026-12-10, 15 battery sentences: vowels 52/53, case 46/47, 0 of 63 certain answers wrong.)
