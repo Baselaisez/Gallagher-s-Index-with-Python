@@ -59,14 +59,27 @@ if (!CHROME) {
   await page.addInitScript(() => { window.__QISSA_RENDER_SYNC = true; window.__QISSA_QUIET_OFF = true; });
   await page.goto(url);
   let checkN = 0;
+  // (v371-T) SMOKE_SHARD=i/n runs the i-th of n contiguous blocks of the suite — tools/smoke_shards.json names the first check of each
+  // block (cuts), the speed checks (speed: a check that times the page) and the checks every process runs (every); tools/smoke_shards.py
+  // runs the blocks as parallel processes and merges their lines. SMOKE_SPEED=skip leaves the speed checks out, SMOKE_SPEED=only runs
+  // nothing else: the speed pass runs alone, after the shards (four browsers on four cores make a timing meaningless).
+  const SH371 = (() => { const m = /^(\d+)\/(\d+)$/.exec(process.env.SMOKE_SHARD || ''), on = !!(m || process.env.SMOKE_SPEED);
+    return { i: m ? +m[1] : 0, n: m ? +m[2] : 0, cur: 1, ran: 0, cfg: on ? JSON.parse(fs.readFileSync(path.join(__dirname, 'smoke_shards.json'), 'utf8')) : null }; })();
+  const sh371 = name => { const c = SH371.cfg; if (!c) return true; const has = a => a.some(p => name.startsWith(p));
+    if (SH371.n && SH371.cur < SH371.n && name.startsWith(c.cuts[SH371.cur - 1])) SH371.cur++;
+    const speed = has(c.speed), every = has(c.every);
+    if (process.env.SMOKE_SPEED === 'only') return speed || every;
+    if (speed && process.env.SMOKE_SPEED === 'skip') return false;
+    return !SH371.n || every || SH371.cur === SH371.i; };
   const check = async (name, fn) => {
-    checkN++;
+    checkN++; const go371 = sh371(name);   // (v371-T) first, so the shard's cursor sees every name
     if (process.env.SMOKE_SLICE) { const [a, b] = process.env.SMOKE_SLICE.split('-').map(Number); if (checkN < a || checkN > b) return; }   // an ordinal slice, for a chunked release run — CI runs everything
     if (process.env.SMOKE_ONLY && !new RegExp(process.env.SMOKE_ONLY).test(name)) return;   // a named subset, for triage — the release runs everything
+    if (!go371) return; SH371.ran++;
     const t0369 = Date.now();
-    try { await fn(); console.log('PASS', name); if (process.env.SMOKE_TIMES) console.log('TIME', Date.now() - t0369, 'ms ·', name.slice(0, 70)); }
+    try { await fn(); console.log('PASS', name); if (SH371.cfg) console.log('ORD371', checkN); if (process.env.SMOKE_TIMES) console.log('TIME', Date.now() - t0369, 'ms ·', name.slice(0, 70)); }
     catch (e) {
-      console.log('FAIL', name, '—', e.message.split('\n')[0]); process.exitCode = 1;
+      console.log('FAIL', name, '—', e.message.split('\n')[0]); process.exitCode = 1; if (SH371.cfg) console.log('ORD371', checkN);
       // A check that throws part-way leaves whatever sheet it opened on screen,
       // and the next check's click lands on the scrim and times out. One real
       // failure then reads as three. Dismiss the sheet before moving on so the
@@ -25446,5 +25459,6 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (errors2.length) throw new Error(errors2.join(' | '));
   });
 
+  if (SH371.cfg) console.log('SHARD371 ' + (process.env.SMOKE_SPEED === 'only' ? 'speed' : SH371.i + '/' + SH371.n) + ' ran ' + SH371.ran + ' of ' + checkN + ' checks; block ' + SH371.cur + ' reached');   // (v371-T) tools/smoke_shards.py reads it
   await browser.close();
 })();
