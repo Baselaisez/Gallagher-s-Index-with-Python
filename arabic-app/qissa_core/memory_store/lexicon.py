@@ -9,7 +9,7 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Dict, Iterator, Mapping, Optional, Set
+from typing import Dict, Iterator, List, Mapping, Optional, Set
 
 from ..orthography import fold, letters_only
 
@@ -44,6 +44,9 @@ class Lexicon:
 
     verbs: Dict[str, Dict[int, VerbEntry]] = field(default_factory=dict)
     roots: Set[str] = field(default_factory=set)
+    # (v371-T) every verb entry in load order, one per key (the first seen) — not only the one kept per (root, bāb):
+    # what each entry RECITES of itself is read back by the analyzer (the twin of reader.html's IshtiqaqEngine lex «said»)
+    entries: List[VerbEntry] = field(default_factory=list)
 
     @staticmethod
     def bab_of(form: Optional[str], wazn: Optional[str], babs: Mapping[str, Mapping[str, object]]) -> Optional[int]:
@@ -83,6 +86,7 @@ class Lexicon:
     def from_content(cls, content_dir: Path, babs: Mapping[str, Mapping[str, object]]) -> "Lexicon":
         """Load every package under ``content/samples`` (glossary + morphology)."""
         lex = cls()
+        seen: Set[str] = set()
         for pkg in sorted((content_dir / "samples").iterdir()):
             gpath, mpath = pkg / "glossary.json", pkg / "morphology.json"
             if not gpath.is_file():
@@ -107,7 +111,13 @@ class Lexicon:
                 bab = cls.bab_of(e.get("form"), m.get("wazn"), babs)
                 if len(key) != 3 or bab is None:
                     continue
-                lex.add(VerbEntry(lex=name, root=key, bab=bab, lemma=str(e.get("lemma", "")),
-                                  gloss=dict(e.get("gloss") or {}), masdar=m.get("masdar"),
-                                  ism_fail=m.get("ismFail"), ism_maful=m.get("ismMaful"), wazn=m.get("wazn")))
+                # (v371-T) «fail» / «maful» are read beside «ismFail» / «ismMaful», as reader.html's lex reads them
+                ve = VerbEntry(lex=name, root=key, bab=bab, lemma=str(e.get("lemma", "")),
+                               gloss=dict(e.get("gloss") or {}), masdar=m.get("masdar"),
+                               ism_fail=m.get("fail") or m.get("ismFail"), ism_maful=m.get("maful") or m.get("ismMaful"),
+                               wazn=m.get("wazn"))
+                lex.add(ve)
+                if name not in seen:
+                    seen.add(name)
+                    lex.entries.append(ve)
         return lex

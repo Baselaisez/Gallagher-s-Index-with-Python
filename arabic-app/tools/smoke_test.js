@@ -59,14 +59,27 @@ if (!CHROME) {
   await page.addInitScript(() => { window.__QISSA_RENDER_SYNC = true; window.__QISSA_QUIET_OFF = true; });
   await page.goto(url);
   let checkN = 0;
+  // (v371-T) SMOKE_SHARD=i/n runs the i-th of n contiguous blocks of the suite — tools/smoke_shards.json names the first check of each
+  // block (cuts), the speed checks (speed: a check that times the page) and the checks every process runs (every); tools/smoke_shards.py
+  // runs the blocks as parallel processes and merges their lines. SMOKE_SPEED=skip leaves the speed checks out, SMOKE_SPEED=only runs
+  // nothing else: the speed pass runs alone, after the shards (four browsers on four cores make a timing meaningless).
+  const SH371 = (() => { const m = /^(\d+)\/(\d+)$/.exec(process.env.SMOKE_SHARD || ''), on = !!(m || process.env.SMOKE_SPEED);
+    return { i: m ? +m[1] : 0, n: m ? +m[2] : 0, cur: 1, ran: 0, cfg: on ? JSON.parse(fs.readFileSync(path.join(__dirname, 'smoke_shards.json'), 'utf8')) : null }; })();
+  const sh371 = name => { const c = SH371.cfg; if (!c) return true; const has = a => a.some(p => name.startsWith(p));
+    if (SH371.n && SH371.cur < SH371.n && name.startsWith(c.cuts[SH371.cur - 1])) SH371.cur++;
+    const speed = has(c.speed), every = has(c.every);
+    if (process.env.SMOKE_SPEED === 'only') return speed || every;
+    if (speed && process.env.SMOKE_SPEED === 'skip') return false;
+    return !SH371.n || every || SH371.cur === SH371.i; };
   const check = async (name, fn) => {
-    checkN++;
+    checkN++; const go371 = sh371(name);   // (v371-T) first, so the shard's cursor sees every name
     if (process.env.SMOKE_SLICE) { const [a, b] = process.env.SMOKE_SLICE.split('-').map(Number); if (checkN < a || checkN > b) return; }   // an ordinal slice, for a chunked release run — CI runs everything
     if (process.env.SMOKE_ONLY && !new RegExp(process.env.SMOKE_ONLY).test(name)) return;   // a named subset, for triage — the release runs everything
+    if (!go371) return; SH371.ran++;
     const t0369 = Date.now();
-    try { await fn(); console.log('PASS', name); if (process.env.SMOKE_TIMES) console.log('TIME', Date.now() - t0369, 'ms ·', name.slice(0, 70)); }
+    try { await fn(); console.log('PASS', name); if (SH371.cfg) console.log('ORD371', checkN); if (process.env.SMOKE_TIMES) console.log('TIME', Date.now() - t0369, 'ms ·', name.slice(0, 70)); }
     catch (e) {
-      console.log('FAIL', name, '—', e.message.split('\n')[0]); process.exitCode = 1;
+      console.log('FAIL', name, '—', e.message.split('\n')[0]); process.exitCode = 1; if (SH371.cfg) console.log('ORD371', checkN);
       // A check that throws part-way leaves whatever sheet it opened on screen,
       // and the next check's click lands on the scrim and times out. One real
       // failure then reads as three. Dismiss the sheet before moving on so the
@@ -79,6 +92,14 @@ if (!CHROME) {
     }
   };
 
+  // (v371-T) A RATE PIN. An error count over the shelf rises when a book lands even while its rate falls, so such a pin is a rate:
+  // rate371(label, num, den, [pinNum, pinDen]) is null while num / den ≤ pinNum / pinDen (exact: num·pinDen ≤ pinNum·den), else the
+  // failure text naming both rates (kept in rate371.last). The pin is the fraction measured when the count pin was converted or last
+  // lowered — never rounded, never looser; a fix that lowers the errors writes the new measured fraction. The check keeps its floors
+  // and its named token lists. SMOKE_TRACE=1 prints every measure (RATE371 label num / den). CLAUDE.md «v371-T — rate pins».
+  const rate371 = (label, num, den, [pn, pd]) => { if (process.env.SMOKE_TRACE) console.log('      RATE371 ' + label + ' ' + num + ' / ' + den);
+    const pc = (a, b) => (100 * a / b).toFixed(3) + ' %';
+    return (rate371.last = den > 0 && num * pd <= pn * den ? null : label + ' ' + num + ' / ' + den + ' = ' + (den > 0 ? pc(num, den) : '—') + ', above the pinned ' + pn + ' / ' + pd + ' = ' + pc(pn, pd)); };
   // Select a library card by the story it holds, never by position: the library
   // sorts (by level, or newest-first), so a card's index is not its place in
   // STORIES. reader.html stamps data-story-id for exactly this.
@@ -10099,7 +10120,8 @@ if (!CHROME) {
        (خَطِيئَة → خَطَايَا): the older shelf 301 → 295, ʿAmr's fifteen → 310. al-Ḥārith ibn Ḥilliza's Muʿallaqa then adds two HEARD plurals, each examined:
        رِئَال of رَأْل (a plural of plenty beside the builder's paucity أَفْعُل) and قَرَاضِبَة of قُرْضُوب (al-Zawzanī; the builder's فَعَالِيل) — its جَنَايَا and
        أَلْوِيَة the builder now writes itself. 310 + 2 = 312 */
-    if (r.disagree > 312) throw new Error('the qiyasi builder disagrees with more stored plurals than at v337 (312 DISTINCT — the weak lām written (older 301 → 295), ʿAmr ibn Kulthūm adds fifteen, al-Ḥārith ibn Ḥilliza two heard (رِئَال، قَرَاضِبَة); before: ʿAmr ibn Kulthūm adds fifteen: twelve heard plurals of plenty, two colour/defect فُعْل, one أَفْعِلَاء; at v336 301 DISTINCT — Ṭarafa adds twelve heard plurals after the builder\'s own أَفْعِلَة / أَفْعَال gaps closed (older 297 → 289); at v335 297 DISTINCT — Labīd\'s Muʿallaqa added nineteen HEARD plurals, each examined: the plurals of plenty and the فُعُل / فُعْل beside the builder\'s paucity (عُجُوب، ذُحُول، بِهَام، جُزُر، خُلُج، قُطُن، قُرُم، زُبُر، عُوذ، صِيرَان، مَصَايِف، أَحِزَّة، لُبَانَات); the فُعْل of a colour or defect adjective that the builder takes for a noun أَفْعَل / فَعْلَاء (غُبْس، غُضْف، غُلْب، عِين — its own gap), and أَشْلَاء of شِلْو (the builder\'s weak-final أَشْلَاو, owed with the iʿlāl round); and نِهْي «a pool» (نِهَاء), whose bare letters it shares with نَهْي, so the older line نَهْي → نَوَاهٍ is replaced by نَهْي → نَوَاهٍ/نِهَاء (278 − 1 + 20 lines); at v335 with ʿAntara alone it was 278 DISTINCT — ʿAntara\'s Muʿallaqa added the HEARD plurals of plenty غُرُوب of غَرْب، كُعُوب of كَعْب، قِدَاح of قِدْح and قُلُص of قَلُوص beside the builder\'s paucity / فَعَائِل — four new lines, and one older line no longer reached: ʿAntara\'s زَائِر «roaring» (no plural stored) now answers the lemma زَائِر before al-Talkhīṣ\'s «visitor», so زَائِر → زَوَائِر ≠ زُوَّار drops out (275 + 4 − 1); at v333 it was 275 DISTINCT — the two Muʿallaqāt and the Siyar entries added thirty-eight HEARD plurals from al-Zawzanī\'s gharīb that the builder cannot derive: the plurals of plenty فُعُول / فِعَال beside its paucity (جُذُوع، كُشُوح، خُيُوط، خُدُور، مُرُوط، قِفَار، قُيُود، رُسُوم، صُخُور، سُدُول، سُتُور، عُهُون، رُبُوع، تُبُول، بُرُوج، حُزُون), the فُعُل of a four-letter noun with a long third (بُجُد، ذُلُل، عُصُم، لُجُم), the فُعَلَاء / فَعْلَى / فُعْلَان of a فَعِيل (عُتَقَاء، غُرَمَاء، غَرْقَى، كُثْبَان), the collectives نَعَام and مُلَاء, قِنْوَان, إِفَال, عِين of أَعْيَن, كُبَر of كُبْرَى, أَحْلَاف, أَحْرَاس, عَرَائِس, عِقَاص, مَنَاوِر, عَمَايَات — and three of its OWN gaps, owed to the iʿlāl round: the weak-final أَفْعَال it leaves unturned (أَقْنَاو، أَثْنَاي for أَقْنَاء، أَثْنَاء — the wāw / yāʾ after the added alif becomes hamza), the hamza it does not write as madda (أَرْئَام for أَرْآم) and أَجْوِءَة for أَجْوِيَة; at v330 it was 237 DISTINCT — the fourth history wave added the HEARD plural مُرُوج of مَرْج beside the builder\'s paucity; at v327 it was 236 DISTINCT — the third history wave added the HEARD plural قُصُور of قَصْر beside the builder\'s paucity أَقْصُر; at v325 it was 235 DISTINCT — the second history wave added two HEARD plurals the builder cannot derive: أَسَانِيد of إِسْنَاد (a plural of a plural\'s shape, heard) and شُرُوح of شَرْح beside the builder\'s paucity أَشْرُح; at v324 it was 233 DISTINCT — the four upper-level history stories added three HEARD plurals the builder cannot derive: شُحُوم of شَحْم beside the builder\'s paucity أَشْحُم, مَلَّاحُونَ of مَلَّاح — the sound plural of a فَعَّال trade-name, which it still tries to break (أَمْلِحَة) — and مَضَايِق of مَضِيق beside أَمْضِقَة, the مَفَاعِل of a mīm-initial فَعِيل; at v256 it was 230 DISTINCT — the Uṣūl added ten HEARD plurals the builder cannot derive: عَاجِزُونَ، عُتَقَاء، أَدْوِيَة، أَحْبَار، مَجْبُورُونَ، نُعُوت، رِوَايَات، شَافِعُونَ، شُرَكَاء, and أَنْبَاء of نَبَأ beside the builder\'s أَنْبَاأ — the hamza-final أَفْعَال, its own gap, owed to a later round; before them 219 DISTINCT — the Maqāmāt added four HEARD plurals the builder cannot derive: أَدْرَاك of دَرْك beside the builder\'s أَدْرُك, هَالِكُونَ of هَالِك (a sound plural for a person) beside هَوَالِك, خَطَايَا of خَطِيئَة beside its broken خَطَائِئ — the hamza-final فَعِيلَة, its own gap, owed to a later round — and أَنْصِبَاء of نَصِيب beside أَنْصِبَة — heard, the glossary stores them; at v229 it was 215 DISTINCT — the four Level-3 originals added four HEARD plurals the builder cannot derive: كُفَلَاء of كَفِيل beside the builder\'s أَكْفِلَة, أُجَرَاء of أَجِير beside آجِرَة, آنِيَة of إِنَاء beside its broken attempt, رُهْبَان of رَاهِب beside رَوَاهِب — heard, the glossary stores them; at v228 the distinct count was 211 — the audit now counts a lemma+plural once however many keys carry it (wave 112); the eight new stories added four HEARD plurals the builder cannot derive: حُسُد of حَسُود beside the builder\'s أَحْسِدَة, نَادِمُونَ of نَادِم (a sound plural for a person) beside نَوَادِم, حَمْقَى of أَحْمَق (the فَعْلَى of afflictions) beside أَحَامِق, عَجَائِز of عَجُوز beside أَعْجِزَة — heard, the glossary stores them; the raw list with copies stood at 220, at v225 the copies-included count was 215 — the Mūsā story added the HEARD plural of plenty حِبَال of حَبْل beside the builder\'s paucity أَحْبُل — the plural of plenty is heard, the glossary stores it; at v217 it was 214 — the Nasafī ch25–46 added the HEARD plural مَعَاصٍ of مَعْصِيَة beside the builder\'s مَعَاصِي, the manqūṣ muntahā it does not yet shorten — its own gap, owed to a later round; at v216 it was 213 — al-Kafiya ch5–46 added three HEARD plurals: جِرَاحَات of جِرَاحَة beside the builder\'s جَرَائِح, أَسِنَّة of سِنَان beside the uncontracted أَسْنِنَة, and جِمَال of جَمَل beside أَجْمَال — its own gaps, owed to a later round; at v214 it was 212 — ch32–66 of the Iẓhār added two HEARD plurals: قِرَاءَات of قِرَاءَة beside the builder\'s قَرَائِء, and ظُرَفَاء of ظَرِيف beside أَظْرِفَة — its own gaps, owed to a later round; at v213 it was 210 — ch25–31 of the Iẓhār added the HEARD plural عَلَامَات of عَلَامَة beside the builder\'s عَلَائِم, its own gap, owed to a later round; at v197 it was 209 — Part Two ch12–39 added four HEARD plurals: سَحَابَات of سَحَابَة, مَبْعُوثُونَ of مَبْعُوث, نُجَبَاء of نَجِيب, نُقُوش of نَقْش — the builder offers سَحَائِب، مَبَاعِيث، أَنْجِبَة، أَنْقُش, its own gap, owed to a later round; at v196 it was 205 — Part Two ch9–11 added four HEARD plurals: سُرُج of سِرَاج, رِمَال of رَمْل, and the sound نَجَّارُونَ / حَدَّادُونَ of the فَعَّال trade-names, which the builder still tries to break (أَنْجِرَة، أَحْدِدَة) — its own gap, owed to a later round; at v195 it was 201 — Part Two ch5–8 added the HEARD plural أَصْدِقَاء of صَدِيق (أَصْدِقَاءُ نُوحٍ) beside the builder\'s أَصْدِقَة; at v194 it was 200 — the fourth and second parts of the Qiṣaṣ added twenty-three HEARD plurals: قُرُون، دُرُوع، سَابِغَات، حُذَّاق، قُدُور، كُرُوم، رُؤَسَاء، أَعْضَاء، قُشُور، عُرُوق، صُحُف، شُعُوب، عُهُود، أَشْرَاف، أَطِبَّاء، حُرُوب، أَنْصَار، زُعَمَاء، خِرَاف، زُمَلَاء، خُرَافَات، دُرُوب، مَآسٍ — each reviewed; the builder\'s أَعْضَاو and مَأَاسِا are its own gaps, the wāw-final أَفْعَال and the hamza-initial مَفَاعِل, owed to a later round; at v193 it was 178 — ch4–6 of the Iẓhār added ثَدْي، كَارِه، كَنْز; at v192 it was 175; at v186 it was 167 — ch11 of the Qiṣaṣ added أُمَنَاء، بُرَآء، دِلَاء; at v183 it was 161 — ch8 added شُبَّان، أَقْوِيَاء، طَبَائِع، أَذْكِيَاء; at v178 it was 151 — the corpus grew by twelve chapters of samaʿi plurals: رُسُل، شُهُور، قُلُوب، أَحَادِيث، كَرَامَات، أَئِمَّة; the builder is unchanged): ' + r.disagree + ' — ' + r.dis.join(' | '));
+    // (v371-T, 2026-12-10) the count pin «≤ 312» is a RATE pin at the measured fraction (rate371): a book that lands raises the count, not the rate
+    if (rate371('JamEngine: the qiyasi builder against the stored plurals', r.disagree, r.agree + r.disagree, [312, 672])) throw new Error(rate371.last + ' — the qiyasi builder disagrees with more stored plurals than at v337 (312 DISTINCT — the weak lām written (older 301 → 295), ʿAmr ibn Kulthūm adds fifteen, al-Ḥārith ibn Ḥilliza two heard (رِئَال، قَرَاضِبَة); before: ʿAmr ibn Kulthūm adds fifteen: twelve heard plurals of plenty, two colour/defect فُعْل, one أَفْعِلَاء; at v336 301 DISTINCT — Ṭarafa adds twelve heard plurals after the builder\'s own أَفْعِلَة / أَفْعَال gaps closed (older 297 → 289); at v335 297 DISTINCT — Labīd\'s Muʿallaqa added nineteen HEARD plurals, each examined: the plurals of plenty and the فُعُل / فُعْل beside the builder\'s paucity (عُجُوب، ذُحُول، بِهَام، جُزُر، خُلُج، قُطُن، قُرُم، زُبُر، عُوذ، صِيرَان، مَصَايِف، أَحِزَّة، لُبَانَات); the فُعْل of a colour or defect adjective that the builder takes for a noun أَفْعَل / فَعْلَاء (غُبْس، غُضْف، غُلْب، عِين — its own gap), and أَشْلَاء of شِلْو (the builder\'s weak-final أَشْلَاو, owed with the iʿlāl round); and نِهْي «a pool» (نِهَاء), whose bare letters it shares with نَهْي, so the older line نَهْي → نَوَاهٍ is replaced by نَهْي → نَوَاهٍ/نِهَاء (278 − 1 + 20 lines); at v335 with ʿAntara alone it was 278 DISTINCT — ʿAntara\'s Muʿallaqa added the HEARD plurals of plenty غُرُوب of غَرْب، كُعُوب of كَعْب، قِدَاح of قِدْح and قُلُص of قَلُوص beside the builder\'s paucity / فَعَائِل — four new lines, and one older line no longer reached: ʿAntara\'s زَائِر «roaring» (no plural stored) now answers the lemma زَائِر before al-Talkhīṣ\'s «visitor», so زَائِر → زَوَائِر ≠ زُوَّار drops out (275 + 4 − 1); at v333 it was 275 DISTINCT — the two Muʿallaqāt and the Siyar entries added thirty-eight HEARD plurals from al-Zawzanī\'s gharīb that the builder cannot derive: the plurals of plenty فُعُول / فِعَال beside its paucity (جُذُوع، كُشُوح، خُيُوط، خُدُور، مُرُوط، قِفَار، قُيُود، رُسُوم، صُخُور، سُدُول، سُتُور، عُهُون، رُبُوع، تُبُول، بُرُوج، حُزُون), the فُعُل of a four-letter noun with a long third (بُجُد، ذُلُل، عُصُم، لُجُم), the فُعَلَاء / فَعْلَى / فُعْلَان of a فَعِيل (عُتَقَاء، غُرَمَاء، غَرْقَى، كُثْبَان), the collectives نَعَام and مُلَاء, قِنْوَان, إِفَال, عِين of أَعْيَن, كُبَر of كُبْرَى, أَحْلَاف, أَحْرَاس, عَرَائِس, عِقَاص, مَنَاوِر, عَمَايَات — and three of its OWN gaps, owed to the iʿlāl round: the weak-final أَفْعَال it leaves unturned (أَقْنَاو، أَثْنَاي for أَقْنَاء، أَثْنَاء — the wāw / yāʾ after the added alif becomes hamza), the hamza it does not write as madda (أَرْئَام for أَرْآم) and أَجْوِءَة for أَجْوِيَة; at v330 it was 237 DISTINCT — the fourth history wave added the HEARD plural مُرُوج of مَرْج beside the builder\'s paucity; at v327 it was 236 DISTINCT — the third history wave added the HEARD plural قُصُور of قَصْر beside the builder\'s paucity أَقْصُر; at v325 it was 235 DISTINCT — the second history wave added two HEARD plurals the builder cannot derive: أَسَانِيد of إِسْنَاد (a plural of a plural\'s shape, heard) and شُرُوح of شَرْح beside the builder\'s paucity أَشْرُح; at v324 it was 233 DISTINCT — the four upper-level history stories added three HEARD plurals the builder cannot derive: شُحُوم of شَحْم beside the builder\'s paucity أَشْحُم, مَلَّاحُونَ of مَلَّاح — the sound plural of a فَعَّال trade-name, which it still tries to break (أَمْلِحَة) — and مَضَايِق of مَضِيق beside أَمْضِقَة, the مَفَاعِل of a mīm-initial فَعِيل; at v256 it was 230 DISTINCT — the Uṣūl added ten HEARD plurals the builder cannot derive: عَاجِزُونَ، عُتَقَاء، أَدْوِيَة، أَحْبَار، مَجْبُورُونَ، نُعُوت، رِوَايَات، شَافِعُونَ، شُرَكَاء, and أَنْبَاء of نَبَأ beside the builder\'s أَنْبَاأ — the hamza-final أَفْعَال, its own gap, owed to a later round; before them 219 DISTINCT — the Maqāmāt added four HEARD plurals the builder cannot derive: أَدْرَاك of دَرْك beside the builder\'s أَدْرُك, هَالِكُونَ of هَالِك (a sound plural for a person) beside هَوَالِك, خَطَايَا of خَطِيئَة beside its broken خَطَائِئ — the hamza-final فَعِيلَة, its own gap, owed to a later round — and أَنْصِبَاء of نَصِيب beside أَنْصِبَة — heard, the glossary stores them; at v229 it was 215 DISTINCT — the four Level-3 originals added four HEARD plurals the builder cannot derive: كُفَلَاء of كَفِيل beside the builder\'s أَكْفِلَة, أُجَرَاء of أَجِير beside آجِرَة, آنِيَة of إِنَاء beside its broken attempt, رُهْبَان of رَاهِب beside رَوَاهِب — heard, the glossary stores them; at v228 the distinct count was 211 — the audit now counts a lemma+plural once however many keys carry it (wave 112); the eight new stories added four HEARD plurals the builder cannot derive: حُسُد of حَسُود beside the builder\'s أَحْسِدَة, نَادِمُونَ of نَادِم (a sound plural for a person) beside نَوَادِم, حَمْقَى of أَحْمَق (the فَعْلَى of afflictions) beside أَحَامِق, عَجَائِز of عَجُوز beside أَعْجِزَة — heard, the glossary stores them; the raw list with copies stood at 220, at v225 the copies-included count was 215 — the Mūsā story added the HEARD plural of plenty حِبَال of حَبْل beside the builder\'s paucity أَحْبُل — the plural of plenty is heard, the glossary stores it; at v217 it was 214 — the Nasafī ch25–46 added the HEARD plural مَعَاصٍ of مَعْصِيَة beside the builder\'s مَعَاصِي, the manqūṣ muntahā it does not yet shorten — its own gap, owed to a later round; at v216 it was 213 — al-Kafiya ch5–46 added three HEARD plurals: جِرَاحَات of جِرَاحَة beside the builder\'s جَرَائِح, أَسِنَّة of سِنَان beside the uncontracted أَسْنِنَة, and جِمَال of جَمَل beside أَجْمَال — its own gaps, owed to a later round; at v214 it was 212 — ch32–66 of the Iẓhār added two HEARD plurals: قِرَاءَات of قِرَاءَة beside the builder\'s قَرَائِء, and ظُرَفَاء of ظَرِيف beside أَظْرِفَة — its own gaps, owed to a later round; at v213 it was 210 — ch25–31 of the Iẓhār added the HEARD plural عَلَامَات of عَلَامَة beside the builder\'s عَلَائِم, its own gap, owed to a later round; at v197 it was 209 — Part Two ch12–39 added four HEARD plurals: سَحَابَات of سَحَابَة, مَبْعُوثُونَ of مَبْعُوث, نُجَبَاء of نَجِيب, نُقُوش of نَقْش — the builder offers سَحَائِب، مَبَاعِيث، أَنْجِبَة، أَنْقُش, its own gap, owed to a later round; at v196 it was 205 — Part Two ch9–11 added four HEARD plurals: سُرُج of سِرَاج, رِمَال of رَمْل, and the sound نَجَّارُونَ / حَدَّادُونَ of the فَعَّال trade-names, which the builder still tries to break (أَنْجِرَة، أَحْدِدَة) — its own gap, owed to a later round; at v195 it was 201 — Part Two ch5–8 added the HEARD plural أَصْدِقَاء of صَدِيق (أَصْدِقَاءُ نُوحٍ) beside the builder\'s أَصْدِقَة; at v194 it was 200 — the fourth and second parts of the Qiṣaṣ added twenty-three HEARD plurals: قُرُون، دُرُوع، سَابِغَات، حُذَّاق، قُدُور، كُرُوم، رُؤَسَاء، أَعْضَاء، قُشُور، عُرُوق، صُحُف، شُعُوب، عُهُود، أَشْرَاف، أَطِبَّاء، حُرُوب، أَنْصَار، زُعَمَاء، خِرَاف، زُمَلَاء، خُرَافَات، دُرُوب، مَآسٍ — each reviewed; the builder\'s أَعْضَاو and مَأَاسِا are its own gaps, the wāw-final أَفْعَال and the hamza-initial مَفَاعِل, owed to a later round; at v193 it was 178 — ch4–6 of the Iẓhār added ثَدْي، كَارِه، كَنْز; at v192 it was 175; at v186 it was 167 — ch11 of the Qiṣaṣ added أُمَنَاء، بُرَآء، دِلَاء; at v183 it was 161 — ch8 added شُبَّان، أَقْوِيَاء، طَبَائِع، أَذْكِيَاء; at v178 it was 151 — the corpus grew by twelve chapters of samaʿi plurals: رُسُل، شُهُور، قُلُوب، أَحَادِيث، كَرَامَات، أَئِمَّة; the builder is unchanged): ' + r.disagree + ' — ' + r.dis.join(' | '));
     if (!/^(كُتُب|أَكْتِبَة)/.test((r.b1 || '').normalize('NFC')) && r.b1 !== 'refuse') throw new Error('كِتَاب builds on فُعُل/أَفْعِلَة or refuses — got ' + r.b1);
     if (r.b3.normalize('NFC') !== 'مَسَاجِد' && r.b3 !== 'refuse') throw new Error('مَسْجِد → مَسَاجِد — got ' + r.b3);
   });
@@ -13452,7 +13474,8 @@ if (!CHROME) {
     if (p.shaytan !== 'free' || p.arkan !== 'free' || p.yaqzan !== 'barred') throw new Error('فَعْلَان is barred only on evidence of adjectivity: ' + JSON.stringify(p));
     if (p.filastin !== 'barred' || p.abras !== 'barred' || p.tamim !== 'unsure') throw new Error('the foreign name and the أَفْعَل adjective are barred, the rootless تَمِيم is left unsure: ' + JSON.stringify(p));
     // (v348-A) 8 → 9, measured the v333 way: the older shelf still gives 8 (the rows unchanged); the one new row is «الْأَغْلَب» (al-Aghlab al-ʿIjlī, mathal-inda-al-sabah / the proverbs' shelf) — an أَفْعَل proper name, barred by ʿalamiyya + wazn al-fiʿl as MamnuEngine says, the same family as الْأَخْفَش / الْأَعْرَج already listed; the ḍabṭ engine's article-borne name is the gap, not the line
-    if (r.n < 3000 || r.dis > 9) throw new Error('the ḍabṭ engine and MamnuEngine should agree on the lexicon: ' + JSON.stringify(r));
+    // (v371-T, 2026-12-10) the count pin «≤ 9» is a RATE pin at the measured fraction (rate371): a book that lands raises the count, not the rate
+    if (rate371('MamnuEngine against the ḍabṭ engine on the lexicon', r.dis, r.n, [9, 6320]) || r.n < 3000) throw new Error((rate371.last || '') + ' — the ḍabṭ engine and MamnuEngine should agree on the lexicon: ' + JSON.stringify(r));
   });
   await check('wave 100 — «Luqman and His Son», the twelfth original story and the fourth at Level 2: four chapters, sixteen sentences, every token with trilingual i\'rab, free, pending review; the diptote name behind its lam, the vocative بُنَيَّ, the imperatives and prohibitions of defective and hollow verbs, إِذَا with its clause, the dual وَالِدَيْكَ, the five-noun أَبِيهِ, the lam of purpose and the ultimate plural وَصَايَا are tagged; the ḍabṭ engine re-derives its endings', async () => {
     const r = await page.evaluate(() => {
@@ -16374,7 +16397,8 @@ if (!CHROME) {
     /* (v348-A) «other» 0 → the one listed, measured the v333 way: the shelf without the proverbs' shelf still has none; the one new is «سَيِّءَ»
        (mathal-al-maru-yajizu s6, «كَانَ سَيِّءَ الْخُلُقِ») — the received print writes the hamza on the line after the doubled yāʾ, and a received text is
        not corrected without a witness (none found); the rules would seat it on the yāʾ (سَيِّئَ) — for the hoca. Pinned by word, so a second stays a failure. */
-    if (A.total < 15000 || A.matn + A.later + A.other + A.unknown !== A.total || A.other !== 1 || J(A.otherEx) !== J(['سَيِّءَ']) || A.unknown > 40 || A.matn / A.total < 0.96 || A.later < 400 || A.pool.some(n => n < 20)) throw new Error('the shelf\'s hamzas by the five rules: ' + J(A));
+    // (v371-T, 2026-12-10) the count pin «≤ 40» is a RATE pin at the measured fraction (rate371): a book that lands raises the count, not the rate
+    if (A.total < 15000 || A.matn + A.later + A.other + A.unknown !== A.total || A.other !== 1 || J(A.otherEx) !== J(['سَيِّءَ']) || rate371('HamzaEngine: the shelf\'s hamzas no rule seats', A.unknown, A.total, [36, 20114]) || A.matn / A.total < 0.96 || A.later < 400 || A.pool.some(n => n < 20)) throw new Error('the shelf\'s hamzas by the five rules: ' + J(A));
     if (r.rules.some(x => x.len < 30 || !x.hz || x.en < 30 || x.tr < 30) || J(r.rules.map(x => x.sen)) !== J(['s1', 's2', 's3', 's4', 's5'])) throw new Error('each rule must stand beside its sentence of chapter 62: ' + J(r.rules));
     if (!r.maq.startsWith('وَرِضَائِهِ|'.normalize('NFC')) || !r.maq.includes('مَعْطُوفٌ مَجْرُورٌ بِالْكَسْرَةِ'.normalize('NFC'))) throw new Error('the Maqāmāt\'s corrected word (10:s7 #3): ' + r.maq);
     if (r.ids !== r.uniq || !r.old || !r.neu || !r.oldStr[0] || !r.oldStr[1] || r.oldStr[0] === r.oldStr[1]) throw new Error('the game catalogue: every id once, gHamza (the hamza of the question) and gKursi (the seat) side by side: ' + J([r.ids, r.uniq, r.old, r.neu, r.oldStr]));
@@ -18962,7 +18986,8 @@ if (!CHROME) {
     // (v359-S, instalment 2) miss 63 → 64: «حِينَذَاكَ» (107:s3:4 — حِينَ annexed to ذَاكَ, read as a dual), judged E in the same delta file
     // (merged shelf: the Ṭabaqāt's 1 and the Sīra's 4 together — re-measured on the merged tree)
     // (v365 merge, second, 2026-11-30) miss 65 → 67, measured on the new sets alone (suwar-* 232 read, 5 missed; Shudhūr ch. 8–11 none; the older shelf 62): the five are the engine's — «حِمْصَ» ×3 (suwar-amirukum-faqir s1, suwar-ma-bika-ya-umayr s18, s20) and «شُرَاحِيلَ» (suwar-bal-uqimu-maak s19), diptotes in jarr read as sound (the lines' «بِالْفَتْحَةِ نِيَابَةً عَنِ الْكَسْرَةِ» are right: feminine + foreign, the Alfiyya's «كَجُورَ»), «أَبِي» (suwar-bal-uqimu-maak s19, raf' by the ḍamma estimated before the speaker's yāʾ) read by the wāw
-    if (r.hit < 34327 || r.n - r.hit > 67 || r.mabni > 6) throw new Error('the audit: ' + J({ hit: r.hit, miss: r.n - r.hit, mabni: r.mabni }));
+    // (v371-T, 2026-12-10) the count pin «misses ≤ 67, «mabni» ≤ 6» is a RATE pin at the measured fraction (rate371): a book that lands raises the count, not the rate
+    if (rate371('SignEngine: the audit\'s misses', r.n - r.hit, r.n, [67, 39351]) || rate371('SignEngine: «mabni» on a case line', r.mabni, r.n, [6, 39351]) || r.hit < 34327) throw new Error((rate371.last || '') + ' — the audit: ' + J({ n: r.n, hit: r.hit, miss: r.n - r.hit, mabni: r.mabni }));
   });
   await check('v345 — the naḥw ledgers\' own examples the notes carried and the engines misread (Shudhūr R13, R17, R21, R23, R72–R81, R85, R88, R97, R106, R126, R137–R150, R154, R161, R173, R205, R210; Qawāʿid m.98, m.415, m.439–453; Iẓhār l. 26, 33, 110, 113, 122, 131; Kāfiya 4:s5, 16:s14, 28:s10 and the digest) — and the singles: AdabEngine naibNotFail, the manṣūbāt naʿt veto', async () => {
     const r = await page.evaluate(() => { const H = x => String(x || '').normalize('NFC').replace(/[ً-ْٰـ]/g, ''); const L = (s, w) => { const rows = SentenceAnalyzer.analyze(s); const i = typeof w === 'number' ? w : rows.findIndex(x => H(x.w) === w); return i < 0 ? '(no ' + w + ')' : H((Murib.line(rows, i) || {}).ar); };
@@ -19093,7 +19118,8 @@ if (!CHROME) {
     // where our sentence division starts a sentence (tabaqat-ahad-ahad s6, tabaqat-dhat-al-nitaqayn s7) — are the engine's, judged in research/story-audit-triage-delta-tabaqat.json
     // (v359-S) miss 17 → 20, measured the v333 way: three أَنَّ of the Sīra the engine wants with kasr — 110:s2:9 and 111:s3:6 (doers of جَاءَ / وَقَعَ, fatḥ, E) and 111:s3:10 «وأنّه» (the print's hamza above; the sense wants «وَإِنَّهُ» — undecided, for the hoca)
     // (merged shelf: the Ṭabaqāt's 2 and the Sīra's 3 together — re-measured on the merged tree)
-    if (r.hit < 1179 || r.miss > 22 || (r.seat.ibtida || {}).hit < 186 || (r.seat.atf || {}).hit < 70) bad.push(JSON.stringify({ hit: r.hit, miss: r.miss, ibtida: r.seat.ibtida, atf: r.seat.atf }));
+    // (v371-T, 2026-12-10) the count pin «≤ 22» is a RATE pin at the measured fraction (rate371): a book that lands raises the count, not the rate
+    if (r.hit < 1179 || rate371('InnaEngine: the seats missed', r.miss, r.hit + r.miss, [19, 1281]) || (r.seat.ibtida || {}).hit < 186 || (r.seat.atf || {}).hit < 70) bad.push(JSON.stringify({ hit: r.hit, miss: r.miss, ibtida: r.seat.ibtida, atf: r.seat.atf }));
     if (bad.length) throw new Error(bad.join(' · '));
   });
 
@@ -19168,7 +19194,8 @@ if (!CHROME) {
        each judged E in research/story-audit-triage-delta-shudhur370.json (shudhur-al-dhahab): 23:s1:9 مُقَامَهُ، 28:s3:15 مَعْمُولَي (the yāʾ left unvowelled by the print),
        28:s3:39 ضَارَّكَ، 36:s1:7 فَضْلَةً، 45:s5:14 تَقْضِيَنِي، 45:s6:31 وَتَأْتِيَ، 45:s7:17 وَتَقَرَّ (the muḍāriʿ manṣūb by a hidden أَنْ — the rules tried for them lost 40 older
        endings, dropped), 47:s4:10 وَفَصِيلهَا and 61:s1:18 ممائل (unvowelled in the received text), 50:s4:1 وَشَرْطُ (annexed to ذَلِكَ), 68:s8:9 وَصَفْوَانٌ */
-    if (C.hit < 87169 || contra > 360) throw new Error('corpus (2026-11-27: agree 86,893, contra 663 → agree 87,169, contra 303): ' + J({ hit: C.hit, contra, und: C.und }));
+    // (v371-T, 2026-12-10) the count pin «≤ 360» is a RATE pin at the measured fraction (rate371): a book that lands raises the count, not the rate
+    if (rate371('DabtEngine: the case endings contradicted', contra, C.hit + contra, [360, 96731]) || C.hit < 87169) throw new Error((rate371.last || '') + ' — corpus (2026-11-27: agree 86,893, contra 663 → agree 87,169, contra 303): ' + J({ hit: C.hit, contra, und: C.und }));
     const FL = { maful: 3534, mudafIlayh: 6918, nat: 2522, atf: 3932, badal: 519, tawkid: 80, fail: 3565, mubtada: 3382, khabar: 3071, jarr: 9370, raf: 5170, nasbVerb: 831, jazm: 611, shart: 165, mazi: 9231, amr: 718, hal: 736, zarf: 1612, kanaIsm: 968, naib: 560, jarrPron: 2006, mabni: 23619 };
     const low = Object.entries(FL).filter(([k, v]) => (C.hitBy[k] || 0) < v); if (low.length) throw new Error('an agreeing rule fell below its 2026-11-27 count: ' + J(low.map(([k, v]) => [k, C.hitBy[k] || 0, v])));
     const rd = f => JSON.parse(fsx.readFileSync(pathx.join(__dirname, '..', 'research', f), 'utf8'));
@@ -21230,27 +21257,91 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (!one(r.today.ids1) || !r.today.ids2.includes('alfiyya') || r.today.ids2.includes('izhar') || !r.today.ids3.includes('izhar') || r.today.ids3.includes('alfiyya') || !one(r.today.ids2) || !one(r.today.ids3)) throw new Error('Today\'s single row: ' + J(r.today));
     if (r.low.length) throw new Error('contrast under 4.5: ' + r.low.slice(0, 4).join(' | '));
   });
+  // >>> v371-T — speed A/B
+  // A timing on a shared machine is noise unless it is set beside a control measured in the same seconds (v358 failed and passed on
+  // two trees side by side, 2026-12-04). ab371 opens TODAY's page (the hosted copy of prototype/reader.html, or SMOKE_READER) and the
+  // BASE page — the reader of the last release stamp (the last commit that bumped prototype/sw.js), or SMOKE_AB_BASE (a git revision,
+  // or a reader.html path) — and measures them in PAIRS, alternately (today·base, base·today, …): a rep on one page, the same rep on the
+  // other at once, so the machine's load falls on both. Per metric, over the pairs:
+  //   relative — the median of the pairs' ratios today / base ≤ AB371.R (R from the A/A noise measured 2026-12-10, CLAUDE.md «v371-T —
+  //              speed A/B»): a real slowdown against the release fails on any machine; the machine's own load cancels;
+  //   ceiling  — the median of today's reps ≤ the check's own budget × L, L = max(1, median over the metrics of base / (budget / 1.5)):
+  //              how much slower the base page runs now than on the quiet machine the budget was set on (each budget is 1.5 × a quiet
+  //              median). On a quiet machine L = 1 and the budget is the budget as written — no budget is raised. A metric the base
+  //              page lacks (a feature newer than the release) is judged by the ceiling alone.
+  const AB371 = { R: 1.5 };
+  const ab371Pages = async () => {
+    if (ab371Pages.v) return ab371Pages.v;
+    const cp = require('child_process'), os = require('os'), fsx = require('fs'), pathx = require('path'), http = require('http'), app = path.resolve(__dirname, '..');
+    const tmp = fsx.mkdtempSync(pathx.join(os.tmpdir(), 'qissa-ab371-'));
+    const close = () => { for (const k of ['today', 'base']) try { ab371Pages.v[k].srv.close(); } catch (e) {} try { fsx.rmSync(tmp, { recursive: true, force: true }); } catch (e) {} };
+    process.on('exit', close);
+    const split = async (name, reader, tool) => { const dir = pathx.join(tmp, name); cp.execFileSync('python3', [tool, reader, dir], { cwd: app });
+      const srv = http.createServer((q, r) => { const f = pathx.join(dir, decodeURIComponent(q.url.split('?')[0]).replace(/^\/+/, '') || 'reader.html');
+        if (!f.startsWith(dir) || !fsx.existsSync(f) || fsx.statSync(f).isDirectory()) { r.writeHead(404); r.end(); return; }
+        r.writeHead(200, { 'content-type': f.endsWith('.html') ? 'text/html' : 'text/javascript', 'cache-control': 'no-store' }); fsx.createReadStream(f).pipe(r); });
+      await new Promise(res => srv.listen(0, res)); srv.unref(); return { dir, srv, url: 'http://127.0.0.1:' + srv.address().port + '/reader.html' }; };
+    let rev = process.env.SMOKE_AB_BASE || cp.execSync('git log -1 --format=%H -- prototype/sw.js', { cwd: app, encoding: 'utf8' }).trim(), bReader, bTool = pathx.join(app, 'tools/pubsplit.py');
+    if (fsx.existsSync(rev)) { bReader = pathx.resolve(rev); rev = pathx.relative(app, bReader); }
+    else { fsx.mkdirSync(pathx.join(tmp, 'src')); bReader = pathx.join(tmp, 'src', 'reader.html'); fsx.writeFileSync(bReader, cp.execSync('git show ' + rev + ':./prototype/reader.html', { cwd: app, maxBuffer: 1 << 30 }));
+      try { const t = cp.execSync('git show ' + rev + ':./tools/pubsplit.py', { cwd: app, maxBuffer: 1 << 24 }); bTool = pathx.join(tmp, 'base-pubsplit.py'); fsx.writeFileSync(bTool, t); } catch (e) {}
+      rev = cp.execSync('git log -1 --format="%h %ad" --date=short ' + rev, { cwd: app, encoding: 'utf8' }).trim(); }
+    ab371Pages.v = { rev, close };
+    ab371Pages.v.today = await split('today', process.env.SMOKE_READER ? path.resolve(process.env.SMOKE_READER) : pathx.join(app, 'prototype/reader.html'), pathx.join(app, 'tools/pubsplit.py'));
+    ab371Pages.v.base = await split('base', bReader, bTool);
+    if (bReader.startsWith(tmp)) fsx.rmSync(bReader, { force: true });   // split: its 90 MB copy is no longer read (pubsplit names the page after its source: reader.html)
+    return ab371Pages.v;
+  };
+  // spec: { open(url, side) → handle, rep(handle, i) → { metric: ms | null, … }, close(handle), reps, fresh } — fresh: every rep on a
+  // page of its own (a first-use cost happens once a page); budgets: { metric: the check's own budget, unchanged }. Returns the runs,
+  // the medians, the paired ratios, the load factor and the failures; the caller throws after its structural checks on today's runs.
+  const ab371 = async (label, spec, budgets) => {
+    const P = await ab371Pages(), runs = { today: [], base: [] }, ms = Object.keys(budgets), N = +(process.env.SMOKE_AB_REPS || 0) || spec.reps || 5, H = {};
+    try {
+      if (!spec.fresh) { for (const side of ['today', 'base']) H[side] = await spec.open(P[side].url, side);   // both open, then two warm-up pairs not counted
+        for (let i = 0; i < 2; i++) for (const side of ['base', 'today']) await spec.rep(H[side], -1); }
+      for (let i = 0; i < N; i++) for (const side of (i % 2 ? ['base', 'today'] : ['today', 'base'])) {
+        if (!spec.fresh) { runs[side].push(await spec.rep(H[side], i)); continue; }
+        const h = await spec.open(P[side].url, side); try { runs[side].push(await spec.rep(h, i)); } finally { await spec.close(h); } }
+    } finally { for (const side of Object.keys(H)) await spec.close(H[side]); }
+    const med = a => { const v = a.filter(x => typeof x === 'number' && isFinite(x)).sort((x, y) => x - y), n = v.length; return n ? (n % 2 ? v[n >> 1] : (v[n / 2 - 1] + v[n / 2]) / 2) : null; };
+    const num = x => typeof x === 'number' && isFinite(x), T = {}, B = {}, Q = {};
+    for (const m of ms) { T[m] = med(runs.today.map(r => r && r[m])); const has = runs.base.every(r => r && num(r[m]));
+      B[m] = has ? med(runs.base.map(r => r[m])) : null; Q[m] = has ? med(runs.today.map((r, i) => r && num(r[m]) ? r[m] / Math.max(1, runs.base[i][m]) : null)) : null; }
+    const L = Math.max(1, med(ms.filter(m => B[m] != null).map(m => B[m] / (budgets[m] / 1.5))) || 1), bad = [], r0 = x => x == null ? '—' : Math.round(x);
+    const line = ms.map(m => { const t = T[m], q = Q[m], ceil = Math.round(budgets[m] * L);
+      if (t == null) bad.push(m + ': no measure on today\'s page');
+      else { if (q != null && q > AB371.R) bad.push(m + ' ×' + q.toFixed(2) + ' the base (today ' + r0(t) + ' / base ' + r0(B[m]) + ' ms) > R ' + AB371.R); if (t > ceil) bad.push(m + ' ' + r0(t) + ' ms > ceiling ' + ceil + ' (budget ' + budgets[m] + ' × load ' + L.toFixed(2) + ')'); }
+      return m + ' ' + r0(t) + ' / ' + r0(B[m]) + (q != null ? ' ×' + q.toFixed(2) : '') + ' ≤ ' + ceil; });
+    console.log('      A/B ' + label + ' (base ' + P.rev + ', ' + N + ' pairs, R ' + AB371.R + ', load ×' + L.toFixed(2) + '): ' + line.join('; '));
+    if (process.env.SMOKE_TRACE) console.log('      AB371 ' + JSON.stringify({ label, T, B, Q, L, runs: { today: runs.today.map(r => Object.fromEntries(ms.map(m => [m, r && r[m]]))), base: runs.base.map(r => Object.fromEntries(ms.map(m => [m, r && r[m]]))) } }));
+    return { runs, T, B, Q, L, bad };
+  };
+  // <<< v371-T
   await check('v358 — speed: the Alfiyya course — its table rides in the last body slice (never the core), the course page and a unit open at 4× CPU at 390×844 within 1.5× of the measured medians', async () => {
     // measured 2026-11-27 (v358-A, hosted copy, 4× CPU, 390×844, five fresh parses each, load ≈ 2.5): course page 88 ms, unit U10 83 ms (medians)
+    // (v371-T) judged by ab371: today's page against the release's, interleaved — the budgets below are its ceilings, unchanged
     const HOME = 132, UNIT = 125;
-    await split354(async ({ dir, url, fresh }) => {   // its own hosted copy: split343's is removed by the check that used it last
-      const fsx = require('fs'), pathx = require('path'), files = fsx.readdirSync(pathx.join(dir, 'data')), rd = f => fsx.readFileSync(pathx.join(dir, 'data', f), 'utf8');
+    const P = await ab371Pages(), dir = P.today.dir;
+    { const fsx = require('fs'), pathx = require('path'), files = fsx.readdirSync(pathx.join(dir, 'data')), rd = f => fsx.readFileSync(pathx.join(dir, 'data', f), 'utf8');
       const slices = JSON.parse((fsx.readFileSync(pathx.join(dir, 'reader.html'), 'utf8').match(/bodies:(\[\[.*?\]\])\}/) || [])[1] || '[]');
-      if (/ALFCOURSE358 = /.test(rd(files.find(f => /^d1-/.test(f)))) || !slices.length || !/\nvar ALFCOURSE358 = /.test('\n' + rd(pathx.basename(slices[slices.length - 1][0])))) throw new Error('ALFCOURSE358 belongs in the last body slice, not the core');
-      const { ctx, p, errs } = await fresh(4);
-      try {
+      if (/ALFCOURSE358 = /.test(rd(files.find(f => /^d1-/.test(f)))) || !slices.length || !/\nvar ALFCOURSE358 = /.test('\n' + rd(pathx.basename(slices[slices.length - 1][0])))) throw new Error('ALFCOURSE358 belongs in the last body slice, not the core'); }
+    // (v371-T) both pages open side by side, the background jobs held (Quiet: the claim is the open's own work, and one page's warm-up must
+    // not land in the other's measure), each rep = the course page then unit U10 on one page, then on the other
+    const spec = { reps: 21,
+      open: async (url) => { const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+        await ctx.addInitScript(() => { window.__QISSA_QUIET_OFF = true; try { localStorage.setItem('qissa-welcomed', '1'); localStorage.setItem('qissa-atolye-seen', '1'); localStorage.setItem('qissa-mylevel', '5'); } catch (e) {} });
+        const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message)); const c = await ctx.newCDPSession(p); await c.send('Emulation.setCPUThrottlingRate', { rate: 4 });
         await p.goto(url); await p.waitForFunction(() => window.BODY341 && BODY341.ready() && typeof Alfiyya358 !== 'undefined', null, { timeout: 300000 }); await p.waitForTimeout(2000);
-        const r = await p.evaluate(async () => { const fr = () => new Promise(res => requestAnimationFrame(() => requestAnimationFrame(res))), out = { home: [], unit: [] };
-          for (let i = 0; i < 5; i++) { closeSheet(); await fr(); Alfiyya358._d = undefined; const s = document.getElementById('alf358css'); if (s) s.remove();
-            let t0 = performance.now(); Alfiyya358.open(); await fr(); out.home.push(performance.now() - t0);
-            t0 = performance.now(); Alfiyya358.open('U10'); await fr(); out.unit.push(performance.now() - t0); }
-          closeSheet(); localStorage.removeItem('qissa-alfiyya358'); return out; });
-        const med = a => Math.round(a.slice().sort((x, y) => x - y)[2]), mh = med(r.home), mu = med(r.unit);
-        console.log('      course page ' + mh + ' ms (budget ' + HOME + '), unit ' + mu + ' ms (budget ' + UNIT + ') — medians of ' + JSON.stringify(r.home.map(Math.round)) + ' / ' + JSON.stringify(r.unit.map(Math.round)));
-        if (errs.length) throw new Error('errors: ' + errs.slice(0, 2).join(' | '));
-        if (mh > HOME || mu > UNIT) throw new Error('slower than 1.5× the measured: page ' + mh + ' / ' + HOME + ', unit ' + mu + ' / ' + UNIT);
-      } finally { await ctx.close(); }
-    });
+        return { ctx, p, errs }; },
+      rep: async ({ p, errs }) => Object.assign(await p.evaluate(async () => { const fr = () => new Promise(res => requestAnimationFrame(() => requestAnimationFrame(res)));
+          closeSheet(); await fr(); Alfiyya358._d = undefined; const s = document.getElementById('alf358css'); if (s) s.remove();
+          let t0 = performance.now(); Alfiyya358.open(); await fr(); const home = performance.now() - t0;
+          t0 = performance.now(); Alfiyya358.open('U10'); await fr(); const unit = performance.now() - t0; closeSheet(); localStorage.removeItem('qissa-alfiyya358'); return { home, unit }; }), { errs: errs.slice() }),
+      close: async ({ ctx }) => ctx.close() };
+    const ab = await ab371('v358 the Alfiyya course', spec, { home: HOME, unit: UNIT });
+    const errs = ab.runs.today.flatMap(r => r.errs); if (errs.length) throw new Error('errors: ' + errs.slice(0, 2).join(' | '));
+    if (ab.bad.length) throw new Error('slower: ' + ab.bad.join('; '));
   });
   // <<< v358-A
   // >>> v359-E
@@ -24097,7 +24188,8 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (!/تَمْيِيزٌ — الْفِعْلُ «طَابَ» لَازِمٌ بِشَهَادَةِ الْمُتُونِ/.test(c.taba[2].line) || !/حَالٌ/.test(c.musri[2].line)) throw new Error('the ledger\'s lāzim, and the derived noun: ' + J([c.taba, c.musri]));
     if (p.kasara || !/مَفْعُولٌ بِهِ/.test(c.kasara[2].line) || /تَمْيِيزٌ|حَالٌ/.test(c.kasara[2].line)) throw new Error('the control كَسَرَ الْوَلَدُ الْإِنَاءَ: ' + J(c.kasara));
     // (v348-A) 3 → 5, measured: the shelf without the proverbs' shelf holds 3; the two new are «عَسَى الْغُوَيْرُ أَبْؤُسًا» ×2 (mathal-asa-al-ghuwayr-abusan), ʿasā's khabar the engine offers as a tamyīz — the engine's
-    if (r.agree < 6 || r.dis > 5) throw new Error('against the authored lines: ' + J({ agree: r.agree, dis: r.dis, list: r.list }));
+    // (v371-T, 2026-12-10) the count pin «≤ 5» is a RATE pin at the measured fraction (rate371): a book that lands raises the count, not the rate
+    if (rate371('the intransitive patterns against the authored lines', r.dis, r.agree + r.dis, [5, 13]) || r.agree < 6) throw new Error((rate371.last || '') + ' — against the authored lines: ' + J({ agree: r.agree, dis: r.dis, list: r.list }));
   });
   await check('v327 — أَنْ is decided by what follows (Shudhūr R152, R143, R144, R154; triage I-1, AnEngine): before a manṣūb muḍāriʿ it is «حَرْفٌ مَصْدَرِيٌّ وَنَصْبٍ» with no hedge; before سَـ / قَدْ / لَنْ / لَوْ / لَمْ, a noun in rafʿ or a nominal clause it is the lightened أَنَّ, its ism the deleted pronoun of the matter; أَلَّا is أَنْ + لَا and its verb is manṣūb by the dropped nūn, not «the answer of a request»; before a māḍī the readings are named, not chosen; أَنَّ is untouched; against the authored lines ≥ 510 agree and no more than 3 differ', async () => {
     const J = JSON.stringify;
@@ -24152,7 +24244,8 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     // (v336-Sh, below); together 5, both examined
     // (v348-A) 5 → 6, measured: the shelf without the proverbs' shelf holds 5; the one new, «أَقَامَ مَكَانَهُ» (mathal-ati-al-qaws-bariha 1:s4:8), is authored a ẓarf of place — he stayed where he was — and the engine names an object (the engine's)
     // (v352-K) 6 → 7: «وَكُلَفَهُ» (khasais-iradat-al-arab s4), authored «مَعْطُوفٌ عَلَى مَشَاقَّهُ» — conjoined to the object, as the line says, where the engine names the conjunct itself an object (both are naṣb; the line is the parse); the shelf without the readings holds 6
-    if (r.both < 335 || r.fp > 7) throw new Error('against the authored lines: ' + J({ both: r.both, auth: r.auth, fp: r.fp, list: r.list }));   // (v336-Sh) 3 → 4: al-usul-al-munifa:23:s7:34 مَرْضَاتَهُ is now «مَفْعُولٌ بِهِ لِاسْمِ الْفَاعِلِ «طَالِبًا»» (Shudhūr R92) where the line says «خبر كان … بالكسرة» — the v329 corpus slip
+    // (v371-T, 2026-12-10) the count pin «≤ 7» is a RATE pin at the measured fraction (rate371): a book that lands raises the count, not the rate
+    if (rate371('the object carrying its pronoun: named where the lines do not', r.fp, r.both + r.fp, [7, 457]) || r.both < 335) throw new Error((rate371.last || '') + ' — against the authored lines: ' + J({ both: r.both, auth: r.auth, fp: r.fp, list: r.list }));   // (v336-Sh) 3 → 4: al-usul-al-munifa:23:s7:34 مَرْضَاتَهُ is now «مَفْعُولٌ بِهِ لِاسْمِ الْفَاعِلِ «طَالِبًا»» (Shudhūr R92) where the line says «خبر كان … بالكسرة» — the v329 corpus slip
   });
   await check('v327 — kāna and its sisters raise an ISM, never a doer (Shudhūr R70, R71, R200; triage I-2, NasikhGate): the concealed and the attached ism are «اسْمُهَا» (كَانَ أَبْعَدَ، فَصَارَ بَشَرًا، كُنْتُ نَائِمًا، لَا يَزَالُونَ مُخْتَلِفِينَ); دَامَ is a nāsikh only after مَا (مَا دُمْتُ حَيًّا: the tāʾ its ism, حَيًّا its khabar) and زَالَ only after a negation — زَالَ الْخَطَرُ and دَامَ الْمَطَرُ are complete, their noun the doer; a sister with nothing after it names both readings; against the authored lines ≥ 880 agree and no more than 38 differ (complete kāna by meaning, and authored slips)', async () => {
     const J = JSON.stringify;
@@ -24198,7 +24291,8 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     // (v352-K) 51 → 54, measured: the shelf without the readings holds 51; the three new — «يَكُونَ تَأْوِيلُهُ: أَقْدَرَ …» (its khabar a quoted clause), «أَنْ يَكُونَ ذٰلِكَ كُلُّهُ … اتِّفَاقًا» (the khabar far off, after the editor's note), «الَّذِي كَانَ لَهُ» (kāna tāmma) — read rightly by their lines; the gate cannot see them
     /* (v359-S) dis 54 → 55, measured the v333 way: the one new is al-sira-al-nabawiyya-nadwi:111:s4:10 «وَإِنْ كَانَ» — the authored line reads the complete kāna («وُجِدَ», its doer hidden),
        the class this check's name allows; the engine names an ism */
-    if (r.agree < 880 || r.dis > 55 || r.hid < 200) throw new Error('against the authored lines: ' + J({ agree: r.agree, dis: r.dis, hid: r.hid, hidAuth: r.hidAuth, list: r.list }));
+    // (v371-T, 2026-12-10) the count pin «≤ 55» is a RATE pin at the measured fraction (rate371): a book that lands raises the count, not the rate
+    if (rate371('kāna and its sisters against the authored lines', r.dis, r.agree + r.dis, [55, 1138]) || r.agree < 880 || r.hid < 200) throw new Error((rate371.last || '') + ' — against the authored lines: ' + J({ agree: r.agree, dis: r.dis, hid: r.hid, hidAuth: r.hidAuth, list: r.list }));
   });
   await check('v328 — taʿalluq bi-maḥdhūf where the letters decide it (Qawāʿid al-Iʿrāb bāb 2; Shudhūr R104): a jarr phrase or ẓarf that is the khabar of a deficient kāna (وَكَانَ عِنْدَ عُمَرَ سِرَاجٌ — fronted; كَانَ ابْنُ بَطُّوطَةَ مِنْ أَهْلِ طَنْجَةَ), of لَا of the genus (لَا رَيْبَ فِيهِ), of إِنَّ (inna\'s clause is a wall: قَالُوا إِنَّا مَعَكُمْ), a ṣila (بِمَنْ مَعَهُ) or a fronted khabar (وَمَعَهُ خَادِمُهُ) hangs on an OMITTED كَائِنٌ / اسْتَقَرَّ and says which seat; after a nakira the found governor keeps its claim and the naʿt is offered beside it (wave 70), except حَدِيثٍ بَعْدَ حَدِيثٍ; the controls keep their verb; the older shelf ≥ 55.5%, the new histories ≥ 29 of 55, and no more than 42 written-word targets answered «maḥdhūf» on the older shelf', async () => {
     const J = JSON.stringify;
@@ -24372,7 +24466,8 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     // (v348-A) 14 → 15, measured: the shelf without the proverbs' shelf holds 14; the one new is «بَيْنَمَا هُوَ يَسِيرُ … إِذْ أَتَيَا» (mathal-sabaqa-al-sayf-al-adhal s7), authored the ḥarf of mufājaʾa where this engine names every إِذْ the ẓarf — disputed (Mughnī), as above
     // (v365 merge, 2026-11-30) 15 → 16, measured: the one new is «فَبَيْنَا هُوَ كَذَلِكَ إِذْ أَحَاطَتْ بِهِ الْخَيْلُ» (iqd-al-arabi-wa-al-amir 2:s25), authored «إِذِ الْفُجَائِيَّةُ» where this engine names every إِذْ the ẓarf — disputed (Mughnī), as v348-A's
     // (v365 merge, second, 2026-11-30) 16 → 17, measured: Shudhūr 11:s5 «وَفِي أَمْسِ فِي الْجَرِّ وَالنَّصْبِ» — «أَمْسِ» is the cited word (لَفْظٌ مَحْكِيٌّ) in jarr by «فِي», the engine names it the built ẓarf: the line's reading is the book's (the word is quoted)
-    if (r.named < 208 || r.extra > 17) throw new Error('against the authored lines: ' + J({ auth: r.auth, named: r.named, extra: r.extra, list: r.list }));
+    // (v371-T, 2026-12-10) the count pin «≤ 17» is a RATE pin at the measured fraction (rate371): a book that lands raises the count, not the rate
+    if (rate371('the built ẓurūf named where the lines do not', r.extra, r.named + r.extra, [17, 308]) || r.named < 208) throw new Error((rate371.last || '') + ' — against the authored lines: ' + J({ auth: r.auth, named: r.named, extra: r.extra, list: r.list }));
   });
   await check('v329 — a demonstrative is never muḍāf (Shudhūr R46; triage I-15, IdafaEngine.chain): أَنَا مَلِكُ هَذِهِ الْغَابَةِ — هَذِهِ «مُضَافٌ إِلَيْهِ» only, الْغَابَةِ its badal; كُلُّ تِلْكَ الْمَرَاتِبِ and مَالِ هَذَا الْكِتَابِ the same; هَذَا كِتَابُ زَيْدٍ keeps its idafa; across the corpus no demonstrative line says «وَهُوَ مُضَافٌ», no more than 1 ال noun after a demonstrative is called «مُضَافٌ إِلَيْهِ», and ≥ 272 of the authored badal / naʿt / bayān lines on that noun are named so', async () => {
     const J = JSON.stringify;
@@ -25103,7 +25198,8 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (/اسْمُ فِعْلٍ/.test(c.ctrl.join(' ')) || !/مَجْرُورٌ/.test(c.ctrl[1])) throw new Error('the control: ' + J(c.ctrl));
     // (v352-K) bad 0 → ≤ 1, measured: the shelf without the readings holds 0; the one is «وَإِيهٍ» (khasais-al-kalam-wal-qawl s5, Ibn Jinnī's «مِنْ نَحْوِ صَهٍ وَإِيهٍ»), authored an ism fiʿl built on kasra with the tanwin of indefiniteness — the case engine, which does not know إِيهٍ, claims it as a ḥarf / majrūr after «نَحْوِ»: the engine's
     // (v365 merge, second, 2026-11-30) bad ≤ 1 → ≤ 2: Shudhūr 11:s2 «كَنَزَالِ» — authored «الْكَافُ حَرْفُ جَرٍّ لِلتَّمْثِيلِ، وَمَا بَعْدَهَا لَفْظٌ مَحْكِيٌّ فِي مَحَلِّ جَرٍّ — وَ«نَزَالِ» فِي نَفْسِهِ اسْمُ فِعْلِ أَمْرٍ … مَبْنِيٌّ», the case engine claims the token as majrūr after the kāf: like «وَإِيهٍ», the engine's
-    if (r.named < 29 || r.bad > 2) throw new Error('against the authored lines: ' + J({ auth: r.auth, named: r.named, bad: r.bad, list: r.list }));
+    // (v371-T, 2026-12-10) the count pin «≤ 2» is a RATE pin at the measured fraction (rate371): a book that lands raises the count, not the rate
+    if (rate371('the ism fiʿl claimed as a ḥarf / majrūr', r.bad, r.named + r.bad, [2, 45]) || r.named < 29) throw new Error((rate371.last || '') + ' — against the authored lines: ' + J({ auth: r.auth, named: r.named, bad: r.bad, list: r.list }));
   });
   await check('v330 — the fāʿil and the mubtadaʾ keep their office beside their pronoun (the v327 note; Murib.encSeat330, DabtEngine.diptoteObj330): جَاءَ صَاحِبُهُ — «فَاعِلٌ، وَالضَّمِيرُ مُضَافٌ إِلَيْهِ»; كِتَابُهُ جَمِيلٌ — «مُبْتَدَأٌ، وَالضَّمِيرُ مُضَافٌ إِلَيْهِ»; وَإِذِ ابْتَلَى إِبْرَاهِيمَ رَبُّهُ — رَبُّهُ the doer, إِبْرَاهِيمَ the object; سَمِعَ الْمَلِكُ سُؤَالَهُ keeps v327\'s object; against the authored lines ≥ 230 fāʿils, ≥ 250 mubtadaʾs and ≥ 75 kāna-isms with a pronoun named so, and no more than 200 such lines left with only «وَالضَّمِيرُ مُضَافٌ إِلَيْهِ»', async () => {
     const J = JSON.stringify;
@@ -25347,20 +25443,15 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
   });
   await check('v362 — speed: the windowed chapter render within budget at 4× CPU — al-Nadwī\'s Sīra opens drawing its first chapters, its last chapter\'s pill and a deep link to its last sentence draw that chapter; a synthetic copy of the package grown to 150 chapters (≈ 890 sentences, in this page only) opens and deep-links in one short task with a page of ~1–2 k nodes, where the full render drew 22 k (each the best of five after a warm-up call, the work of the synchronous call, the background jobs held)', async () => {
     const OPEN_MS = 83, JUMP_MS = 65, SYN_OPEN_MS = 110, SYN_JUMP_MS = 183, SYN_NODES = 2570;   // v362-S at 4× alone (load 0.95–1.3), seven runs: medians 55 / 43 / 73 / 122 ms (max 71 / 54 / 93 / 145), 1,711 nodes (the full render drew 21,986; its deep link ~2.5 s); budget = median × 1.5
-    // its own split copy and server (split341's is closed after the v341 checks)
-    const cp = require('child_process'), os = require('os'), fsx = require('fs'), pathx = require('path'), http = require('http');
-    const dir = fsx.mkdtempSync(pathx.join(os.tmpdir(), 'qissa-v362-')); cp.execSync(`python3 tools/pubsplit.py prototype/reader.html "${dir}"`, { encoding: 'utf8' });
-    const srv = http.createServer((q, rs) => { const f = pathx.join(dir, decodeURIComponent(q.url.split('?')[0]).replace(/^\/+/, '') || 'reader.html');
-      if (!f.startsWith(dir) || !fsx.existsSync(f) || fsx.statSync(f).isDirectory()) { rs.writeHead(404); rs.end(); return; }
-      rs.writeHead(200, { 'content-type': f.endsWith('.html') ? 'text/html' : 'text/javascript', 'cache-control': 'no-store' }); fsx.createReadStream(f).pipe(rs); }).listen(0);
-    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
-    // the background jobs held from the start (the claim is the open's own work: a warm-up GC landing in one call read 107 against 55 ms)
-    await ctx.addInitScript(() => { window.__QISSA_QUIET_OFF = true; try { localStorage.setItem('qissa-welcomed', '1'); localStorage.setItem('qissa-atolye-seen', '1'); } catch (e) {} });
-    const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
-    const cdp = await ctx.newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
-    try {
-      await p.goto('http://127.0.0.1:' + srv.address().port + '/reader.html'); await p.waitForFunction(() => window.BODY341 && BODY341.ready() && window.__qissaBootedAt, null, { timeout: 180000 });
-      const r = await p.evaluate(async () => { window.__QISSA_QUIET_OFF = true; const o = {}; const best = async (fn) => { let b = Infinity; for (let k = 0; k < 10; k++) { renderLibrary(); await new Promise(r => setTimeout(r, 150)); const t0 = performance.now(); fn(); if (k >= 3) b = Math.min(b, performance.now() - t0); } return Math.round(b); };   /* three warm-up calls, then the best of seven. (v368-S) Why the 150-chapter deep link swung 139–239 ms under «one warm-up, best of five» (it failed 1 of 2 on the base tree too): 60–75 % of the call is scrollIntoView's forced layout, and a CDP trace of ten identical calls in one page shows the SAME work (2,458 of 2,582 layout objects dirty) taking 82–142 ms — the first ~3 calls slower (the text-shaping caches warming; gc() before each call changed nothing), then ±30 % call to call. More warm-ups and more samples, the budget unchanged */
+    // (v371-T) judged by ab371: today's page and the release's, both open, three paired reps of the best-of-seven above; the budgets are
+    // the ceilings, unchanged; the structure (windowed, 150 pills, the nodes) is asserted on today's page
+    const spec = { reps: 3,
+      open: async (url) => { const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+        await ctx.addInitScript(() => { window.__QISSA_QUIET_OFF = true; try { localStorage.setItem('qissa-welcomed', '1'); localStorage.setItem('qissa-atolye-seen', '1'); } catch (e) {} });
+        const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
+        const cdp = await ctx.newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+        await p.goto(url); await p.waitForFunction(() => window.BODY341 && BODY341.ready() && window.__qissaBootedAt, null, { timeout: 180000 }); return { ctx, p, errs }; },
+      rep: async ({ p, errs }) => Object.assign(await p.evaluate(async () => { window.__QISSA_QUIET_OFF = true; const o = {}; const best = async (fn) => { let b = Infinity; for (let k = 0; k < 10; k++) { renderLibrary(); await new Promise(r => setTimeout(r, 150)); const t0 = performance.now(); fn(); if (k >= 3) b = Math.min(b, performance.now() - t0); } return Math.round(b); };   /* three warm-up calls, then the best of seven. (v368-S) Why the 150-chapter deep link swung 139–239 ms under «one warm-up, best of five» (it failed 1 of 2 on the base tree too): 60–75 % of the call is scrollIntoView's forced layout, and a CDP trace of ten identical calls in one page shows the SAME work (2,458 of 2,582 layout objects dirty) taking 82–142 ms — the first ~3 calls slower (the text-shaping caches warming; gc() before each call changed nothing), then ±30 % call to call. More warm-ups and more samples, the budget unchanged */
         const S = STORIES.find(s => s.id === 'al-sira-al-nabawiyya-nadwi'), last = S.chapters[S.chapters.length - 1];
         o.open = await best(() => openStory(S)); o.win = WIN362.on;
         o.jump = await best(() => { jumpTo(S.id, last.sentences[last.sentences.length - 1].id, 0, last.n); closeSheet(); });
@@ -25370,12 +25461,14 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
           const c = chs[149]; o.synJump = await best(() => { jumpTo('synth362', c.sentences[c.sentences.length - 1].id, 0, c.n); closeSheet(); }); o.synJumpNodes = document.getElementsByTagName('*').length;
           o.synPills = document.querySelectorAll('.ch-nav.ch-nav-row .ch-pill').length; o.label = (document.querySelector('.ch-pill[data-ch="250"]') || {}).textContent; }
         finally { renderLibrary(); STORIES.splice(STORIES.indexOf(syn), 1); }
-        return o; });
-      if (errs.length) throw new Error('errors: ' + errs.slice(0, 2).join(' | '));
-      console.log('      at 4×: the Sīra opens in ' + r.open + ' ms, its last sentence ' + r.jump + ' ms; 150 chapters (' + r.synSent + ' sentences): open ' + r.synOpen + ' ms / ' + r.synOpenNodes + ' nodes, deep link ' + r.synJump + ' ms / ' + r.synJumpNodes + ' nodes');
-      if (!r.win || r.synPills !== 150 || !/ 150$/.test(r.label || '')) throw new Error('windowed, 150 pills in one scrolling row, the last «… 150»: ' + JSON.stringify(r));
-      if (r.open > OPEN_MS || r.jump > JUMP_MS || r.synOpen > SYN_OPEN_MS || r.synJump > SYN_JUMP_MS || r.synOpenNodes > SYN_NODES || r.synJumpNodes > SYN_NODES) throw new Error('over budget: ' + JSON.stringify(r));
-    } finally { await ctx.close(); try { srv.close(); } catch (e) {} try { fsx.rmSync(dir, { recursive: true, force: true }); } catch (e) {} }
+        return o; }), { errs: errs.slice() }),
+      close: async ({ ctx }) => ctx.close() };
+    const ab = await ab371('v362 the windowed chapter render', spec, { open: OPEN_MS, jump: JUMP_MS, synOpen: SYN_OPEN_MS, synJump: SYN_JUMP_MS }), r = ab.runs.today[0];
+    const errs = ab.runs.today.flatMap(x => x.errs); if (errs.length) throw new Error('errors: ' + errs.slice(0, 2).join(' | '));
+    console.log('      at 4×: the Sīra opens in ' + r.open + ' ms, its last sentence ' + r.jump + ' ms; 150 chapters (' + r.synSent + ' sentences): open ' + r.synOpen + ' ms / ' + r.synOpenNodes + ' nodes, deep link ' + r.synJump + ' ms / ' + r.synJumpNodes + ' nodes');
+    if (!r.win || r.synPills !== 150 || !/ 150$/.test(r.label || '')) throw new Error('windowed, 150 pills in one scrolling row, the last «… 150»: ' + JSON.stringify(r));
+    if (r.synOpenNodes > SYN_NODES || r.synJumpNodes > SYN_NODES) throw new Error('the page holds too many nodes: ' + JSON.stringify(r));
+    if (ab.bad.length) throw new Error('over budget: ' + ab.bad.join('; '));
   });
   // <<< v362-S
   // >>> v367-S
@@ -25384,19 +25477,16 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     // sentence skeleton 313 / 355 ms (the 140-ms debounce included), whole reading 930 / 975 ms (worst task 116 / 167), Harfler page open-to-paint 223 / 137 ms.
     // Before v367-S (v.js A/B, same machine): the typed sentence's first paint WAS its whole reading (one 230–340-ms task), the first reading 5.1 s (worst 0.7 s).
     const FIRST_MS = 9800, FIRST_WORST = 810, SKEL_MS = 500, TYPED_MS = 1430, TYPED_WORST = 215, JANA_MS = 270;   // = the mean of the two runs × 1.5
-    const cp = require('child_process'), os = require('os'), fsx = require('fs'), pathx = require('path'), http = require('http');
-    const dir = fsx.mkdtempSync(pathx.join(os.tmpdir(), 'qissa-v367-')); cp.execSync(`python3 tools/pubsplit.py prototype/reader.html "${dir}"`, { encoding: 'utf8' });
-    const srv = http.createServer((q, rs) => { const f = pathx.join(dir, decodeURIComponent(q.url.split('?')[0]).replace(/^\/+/, '') || 'reader.html');
-      if (!f.startsWith(dir) || !fsx.existsSync(f) || fsx.statSync(f).isDirectory()) { rs.writeHead(404); rs.end(); return; }
-      rs.writeHead(200, { 'content-type': f.endsWith('.html') ? 'text/html' : 'text/javascript', 'cache-control': 'no-store' }); fsx.createReadStream(f).pipe(rs); }).listen(0);
-    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
-    await ctx.addInitScript(() => { window.__QISSA_QUIET_OFF = true; try { localStorage.setItem('qissa-welcomed', '1'); localStorage.setItem('qissa-atolye-seen', '1'); } catch (e) {}
-      window.__lt367 = []; try { new PerformanceObserver(l => l.getEntries().forEach(e => window.__lt367.push([e.startTime, e.duration]))).observe({ type: 'longtask', buffered: true }); } catch (e) {} });
-    const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
-    const cdp = await ctx.newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
-    try {
-      await p.goto('http://127.0.0.1:' + srv.address().port + '/reader.html'); await p.waitForFunction(() => window.BODY341 && BODY341.ready() && window.__qissaBootedAt, null, { timeout: 180000 });
-      const r = await p.evaluate(async () => { const o = {}, W = ms => new Promise(res => setTimeout(res, ms)), worst = (a, b) => Math.round(Math.max(0, ...window.__lt367.filter(([s]) => s >= a - 1 && s <= b).map(x => x[1])));
+    // (v371-T) judged by ab371: today's page and the release's, each rep a fresh page (the first reading happens once a page), three pairs;
+    // the budgets are the ceilings, unchanged; a measure the release cannot give (the skeleton, the Harfler page) is judged by its ceiling
+    const spec = { reps: 3, fresh: true,
+      open: async (url) => { const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+        await ctx.addInitScript(() => { window.__QISSA_QUIET_OFF = true; try { localStorage.setItem('qissa-welcomed', '1'); localStorage.setItem('qissa-atolye-seen', '1'); } catch (e) {}
+          window.__lt367 = []; try { new PerformanceObserver(l => l.getEntries().forEach(e => window.__lt367.push([e.startTime, e.duration]))).observe({ type: 'longtask', buffered: true }); } catch (e) {} });
+        const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
+        const cdp = await ctx.newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+        await p.goto(url); await p.waitForFunction(() => window.BODY341 && BODY341.ready() && window.__qissaBootedAt, null, { timeout: 180000 }); return { ctx, p, errs }; },
+      rep: async ({ p, errs }) => Object.assign(await p.evaluate(async () => { const o = {}, W = ms => new Promise(res => setTimeout(res, ms)), worst = (a, b) => Math.round(Math.max(0, ...window.__lt367.filter(([s]) => s >= a - 1 && s <= b).map(x => x[1])));
         const paint = () => new Promise(res => requestAnimationFrame(() => { const c = new MessageChannel(); c.port1.onmessage = () => res(performance.now()); c.port2.postMessage(0); }));
         openAtolye(); await W(400);
         // 1 · the first reading, before the score lines
@@ -25404,28 +25494,52 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
         const done = () => { const x = document.getElementById('jumlaOut'); return x && x.querySelector('.vrow') && !x.querySelector('.warm341'); };
         while (!done() && performance.now() - t0 < 120000) await W(20);
         o.first = Math.round(performance.now() - t0); o.firstWorst = worst(t0, performance.now());
-        o.scoreAfter = (document.getElementById('jumlaScore') || {}).textContent === '…'; o.scoreQueued = Jumla367.after === null;
+        o.scoreAfter = (document.getElementById('jumlaScore') || {}).textContent === '…'; o.scoreQueued = typeof Jumla367 !== 'undefined' && Jumla367.after === null;
         await W(1500);
         // 2 · a typed 12-word sentence: the skeleton, then the whole reading
         const S = 'ذهب الطالب المجتهد إلى المدرسة في الصباح ليقرأ كتابا جديدا عن التاريخ', out = document.getElementById('jumlaOut'), inp = document.getElementById('jumlaIn');
         let skel = 0, sawSkel = false; const mo = new MutationObserver(() => { if (!skel && out.querySelector('.w367')) { skel = performance.now(); sawSkel = true; } }); mo.observe(out, { childList: true, subtree: true });
         inp.value = S; t0 = performance.now(); inp.dispatchEvent(new Event('input'));
         while (!(out.querySelectorAll('.vrow').length === 12 && !out.querySelector('.warm341') && out.textContent.replace(/[\u064B-\u0652]/g, '').includes('التاريخ')) && performance.now() - t0 < 60000) await W(5);   /* (v368-N) the lab vowels a sentence typed bare before it reads it (Typed368), so the page shows «التَّارِيخِ»: the wait reads the letters */
-        const t1 = performance.now(); mo.disconnect(); o.skel = skel ? Math.round(skel - t0) : -1; o.sawSkel = sawSkel; o.typed = Math.round(t1 - t0); o.typedWorst = worst(t0, t1);
+        const t1 = performance.now(); mo.disconnect(); o.skel = skel ? Math.round(skel - t0) : null; o.sawSkel = sawSkel; o.typedDone = t1 - t0 < 60000; o.typed = o.typedDone ? Math.round(t1 - t0) : null; o.typedWorst = o.typedDone ? worst(t0, t1) : null;
         const stepped = out.innerHTML; window.__QISSA_RENDER_SYNC = true; renderJumlaOut(); o.same = out.innerHTML === stepped; window.__QISSA_RENDER_SYNC = false;
         // 3 · the Harfler page
-        conjState.lab = 'home'; renderLabBody(); await W(600); t0 = performance.now(); Jana365.open(); const tj = await paint(); o.jana = Math.round(tj - t0);
+        conjState.lab = 'home'; renderLabBody(); await W(600); if (typeof Jana365 !== 'undefined') { t0 = performance.now(); Jana365.open(); const tj = await paint(); o.jana = Math.round(tj - t0); } else o.jana = null;
         const rows = [...document.querySelectorAll('#j365list details.j365h')]; o.rows = rows.length; o.cv = rows.length ? getComputedStyle(rows[rows.length - 1]).contentVisibility : '';
-        closeSheet(); return o; });
-      if (errs.length) throw new Error('errors: ' + errs.slice(0, 2).join(' | '));
+        closeSheet(); return o; }), { errs: errs.slice() }),
+      close: async ({ ctx }) => ctx.close() };
+    const ab = await ab371('v367 the typed sentence', spec, { first: FIRST_MS, firstWorst: FIRST_WORST, skel: SKEL_MS, typed: TYPED_MS, typedWorst: TYPED_WORST, jana: JANA_MS });
+    const errs = ab.runs.today.flatMap(x => x.errs); if (errs.length) throw new Error('errors: ' + errs.slice(0, 2).join(' | '));
+    for (const r of ab.runs.today) {
       console.log(`      at 4×: first reading ${r.first} ms (worst ${r.firstWorst}); typed 12 words: skeleton ${r.skel} ms, whole ${r.typed} ms (worst task ${r.typedWorst}); Harfler page ${r.jana} ms, ${r.rows} rows (${r.cv})`);
       if (!r.busy || !r.scoreAfter || !r.scoreQueued) throw new Error('the lab paints «…», the score lines wait for the first reading: ' + JSON.stringify(r));
       if (!r.sawSkel || !r.same) throw new Error('the skeleton shows first, the stepped page equals the one-shot render: ' + JSON.stringify(r));
-      if (r.rows !== 97 || r.cv !== 'auto') throw new Error('97 Harfler rows, laid out near the screen only: ' + JSON.stringify(r));
-      if (r.first > FIRST_MS || r.firstWorst > FIRST_WORST || r.skel > SKEL_MS || r.typed > TYPED_MS || r.typedWorst > TYPED_WORST || r.jana > JANA_MS) throw new Error('over budget: ' + JSON.stringify(r));
-    } finally { await ctx.close(); try { srv.close(); } catch (e) {} try { fsx.rmSync(dir, { recursive: true, force: true }); } catch (e) {} }
+      if (r.rows !== 97 || r.cv !== 'auto') throw new Error('97 Harfler rows, laid out near the screen only: ' + JSON.stringify(r)); }
+    if (ab.bad.length) throw new Error('over budget: ' + ab.bad.join('; '));
   });
   // <<< v367-S
+  // >>> v371-T
+  await check('v371-T — the ṣarf analyzer\'s two interpreters agree: every written form of the shelf and every word of tools/typed_battery.txt read by IshtiqaqEngine.analyze (the page) and by qissa_core/core_grammar/sarf/analyzer.py (tools/sarf_agree.py); the top reading (root, wazn) compared, the disagreements no more than measured', async () => {
+    const bat = fs.readFileSync(path.resolve(__dirname, 'typed_battery.txt'), 'utf8').split('\n').filter(l => l.trim() && !l.startsWith('#'))
+      .flatMap(l => l.split(/\s+/)).map(w => w.replace(/^~/, '').replace(/[^ء-ْٰٱ]/g, '')).filter(w => w.length > 1);
+    const js = await page.evaluate((bat) => { const I = IshtiqaqEngine, seen = new Set();
+      for (const st of STORIES) for (const ch of st.chapters) for (const sen of ch.sentences) for (const t of sen.tokens) if (t.s && t.s.full) seen.add(t.s.full);
+      bat.forEach(w => seen.add(w)); const words = [...seen].sort();
+      return { words, got: words.map(w => { const a = I.analyze(w)[0]; return a ? [a.rootKey, a.pat.id] : null; }) }; }, bat);
+    const py = require('node:child_process').spawnSync('python3', ['tools/sarf_agree.py'], { cwd: path.resolve(__dirname, '..'), input: JSON.stringify(js.words), encoding: 'utf8', maxBuffer: 1 << 28 });
+    if (py.status !== 0) throw new Error('tools/sarf_agree.py: ' + (py.stderr || '').slice(-400));
+    const P = JSON.parse(py.stdout), cls = { both: 0, same: 0, root: [], wazn: [], jsOnly: [], pyOnly: [] };
+    js.words.forEach((w, i) => { const a = js.got[i], b = P[i]; if (!a && !b) return; if (a && b) { cls.both++; if (a[0] !== b[0]) cls.root.push([w, a, b]); else if (a[1] !== b[1]) cls.wazn.push([w, a, b]); else cls.same++; } else (a ? cls.jsOnly : cls.pyOnly).push([w, a || b]); });
+    const n = k => cls[k].length, sum = 'words ' + js.words.length + ', read by both ' + cls.both + ' (the same ' + cls.same + '), root differs ' + n('root') + ', wazn differs ' + n('wazn') + ', page only ' + n('jsOnly') + ', Python only ' + n('pyOnly');
+    console.log('      ' + sum);
+    if (process.env.SMOKE_TRACE) fs.writeFileSync(path.join(process.env.SMOKE_TRACE_DIR || require('node:os').tmpdir(), 'sarf371.json'), JSON.stringify(cls, null, 1));
+    // measured 2026-12-10 (v371-T): before the twin rules 21 root / 1 wazn / 512 page-only / 19 Python-only (the recited forms, فَعْلَان, the written
+    // sukūn, plain()'s wave-200 yāʾ, the iftiʿāl of تَفَاعُل's sense — ported to Python); after: 30,658 words, 10,281 read by both, every one the same
+    const PIN = { root: 0, wazn: 0, jsOnly: 0, pyOnly: 0 };
+    const over = Object.keys(PIN).filter(k => n(k) > PIN[k]);
+    if (js.words.length < 30000 || cls.same < 10000 || over.length) throw new Error(sum + ' — over the pin: ' + JSON.stringify(over.map(k => [k, n(k), PIN[k], cls[k].slice(0, 4)])));
+  });
+  // <<< v371-T
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
   });
@@ -25445,5 +25559,6 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (errors2.length) throw new Error(errors2.join(' | '));
   });
 
+  if (SH371.cfg) console.log('SHARD371 ' + (process.env.SMOKE_SPEED === 'only' ? 'speed' : SH371.i + '/' + SH371.n) + ' ran ' + SH371.ran + ' of ' + checkN + ' checks; block ' + SH371.cur + ' reached');   // (v371-T) tools/smoke_shards.py reads it
   await browser.close();
 })();

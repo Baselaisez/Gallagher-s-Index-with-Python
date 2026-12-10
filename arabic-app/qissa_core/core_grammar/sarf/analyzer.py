@@ -8,12 +8,14 @@ and only a rebuild that lands on the written word, vowel for vowel, is kept.
 
 from __future__ import annotations
 
+import functools
+import re
 from dataclasses import dataclass
 from typing import Dict, List, Optional, Sequence, Tuple
 
 from ...memory_store.lexicon import Lexicon, VerbEntry
 from .derivation import Derivation, Deriver
-from .orthography import SHADDA, SUKUN, Unit, fold, is_sakin, join, norm_marks, parse, vowel
+from .orthography import SHADDA, SUKUN, TANWIN, SHORT, Unit, fold, is_sakin, join, norm_marks, parse, vowel
 from .root import Root
 from .wazn import LawTable, Wazn
 
@@ -47,6 +49,18 @@ class Reading:
     score: float
     verb: Optional[VerbEntry] = None
     verb1: Optional[VerbEntry] = None
+    said: bool = False       # (v371-T) the form is the one the verb's entry RECITES (or the heard فَعْلَان), not a rebuild
+
+
+@dataclass(frozen=True)
+class Said:
+    """(v371-T) One form a verb's entry recites of itself: its maṣdar or a participle."""
+
+    kind: str                # "masdar" | "ism-fail" | "ism-maful"
+    form: str
+    root: str
+    bab: int
+    lex: str
 
 
 def _letters(text: str) -> List[str]:
@@ -65,6 +79,8 @@ def plain(text: str) -> str:
     u = parse(fold(text))
     if u and u[0].c == "ا":
         u[0].m = ""
+        if len(u) > 1 and u[1].c == "ء" and not vowel(u[1].m):   # (v371-T) the twin of reader.html's plain() (wave 200)
+            u[1] = Unit("ي", "")
     out: List[str] = []
     for i, x in enumerate(u):
         if i == len(u) - 1:
@@ -95,6 +111,23 @@ class Analyzer:
         self.lexicon = lexicon
         self.deriver = deriver or Deriver()
         self._inverse: Optional[Dict[int, List[Tuple[Wazn, Root, List[str], str]]]] = None
+        self._said: Optional[Dict[str, List[Said]]] = None
+
+    def said(self) -> Dict[str, List[Said]]:
+        """(v371-T) What each verb entry RECITES of itself, by its letters (at most six a shape) — reader.html's lex «said»."""
+        if self._said is None:
+            out: Dict[str, List[Said]] = {}
+            for e in self.lexicon.entries:
+                for kind, val in (("masdar", e.masdar), ("ism-fail", e.ism_fail), ("ism-maful", e.ism_maful)):
+                    for a in alternatives(val):
+                        u = parse(fold(a))
+                        if len(u) < 3:
+                            continue
+                        arr = out.setdefault("".join(_letters(join(u))), [])
+                        if len(arr) < 6:
+                            arr.append(Said(kind, a, e.root, e.bab, e.lex))
+            self._said = out
+        return self._said
 
     # -- the inverse templates ---------------------------------------------
     @staticmethod
@@ -160,6 +193,10 @@ class Analyzer:
             if mv:
                 need += 1
             if not mi:
+                # (v371-T) a WRITTEN sukūn is evidence too — the twin of reader.html's cmp() (v333 · audit A31): a letter the
+                # writer made silent is not a vowelled letter («عَطْشَان» is no maṣdar عَطَش under the dual's ـان)
+                if SUKUN in stem[i].m and any(ch in mv for ch in TANWIN + SHORT):
+                    return None
                 continue
             if mi.replace("ً", "َ") != mv:
                 return None
@@ -298,7 +335,62 @@ class Analyzer:
                     continue
                 found[key] = Reading(root=root, wazn=wazn, derivation=d, stem=st, confidence=conf, full=full,
                                      score=score, verb=own, verb1=self.lexicon.verb(root.key, 1))
-        return sorted(found.values(), key=lambda r: -r.score)
+        # (v371-T) the forms the verbs' entries RECITE — the twin of reader.html's second pass (lex «said»)
+        said = self.said()
+        for st in self.stems(word):
+            for h in said.get("".join(_letters(join(list(st.units)))), []):
+                m = self.compare(st.units, fold(h.form) + ("" if re.search("[ًٌٍَُِ]$", h.form) else "ٌ"))
+                if not m:
+                    continue
+                key = (h.root, "said-" + h.kind)
+                if any(x.root.key == h.root and x.wazn.roles[0] == h.kind for x in found.values()):
+                    continue
+                role = "sifa" if h.kind == "ism-fail" and not re.match("^(.ا|مُ)", re.sub("[ً-ْ]", "", fold(h.form))) else h.kind
+                ev, need = m
+                score = 6 + (2 if ev >= need else 0) + ev * 0.1 - (0.5 if st.pre else 0) - (0.3 if st.suf else 0) - 0.6
+                prev = found.get(key)
+                if prev and prev.score >= score:
+                    continue
+                root = Root(*h.root)
+                wz = Wazn(id="said-" + h.kind, bab=h.bab, roles=(role,), tpl="")
+                found[key] = Reading(root=root, wazn=wz, derivation=Derivation(root=root, wazn=wz, tpl="", asl="", out=fold(h.form)),
+                                     stem=st, confidence="verb", full=ev >= need, score=score,
+                                     verb=self.lexicon.verb(h.root, h.bab), verb1=self.lexicon.verb(h.root, 1), said=True)
+        # (v371-T) الصِّفَةُ الْمُشَبَّهَةُ عَلَى فَعْلَانَ, read only where everything proves it — the twin of reader.html's (v333 · audit A31):
+        # the writer's vowels (fatḥa, silence, fatḥa, ـان), a nūn that is not the dual's, the root's verb on the shelf an intransitive فَعِلَ
+        for st in self.stems(word):
+            u = st.units
+            if st.suf or len(u) != 5 or u[3].c != "ا" or u[4].c != "ن":
+                continue
+            if (vowel(u[0].m) != "َ" or vowel(u[1].m) or SHADDA in u[1].m or vowel(u[2].m) != "َ" or SHADDA in u[2].m
+                    or re.search("[ٍِ]", u[4].m)):
+                continue
+            rs = [u[0].c, u[1].c, u[2].c]
+            if any(x in "اىةآءوي" for x in rs) or rs[0] == rs[1] or rs[1] == rs[2]:
+                continue
+            root = Root(*rs)
+            own = self.lexicon.verb(root.key, 1)
+            if not own or own.ism_maful:
+                continue
+            mz = parse(fold(str(own.wazn or "").split()[0] if str(own.wazn or "").split() else ""))
+            if len(mz) < 3 or vowel(mz[1].m) != "ِ":
+                continue
+            for k2 in [k for k, x in found.items() if x.root.key == root.key and x.said and x.wazn.roles[0] == "sifa"]:
+                del found[k2]
+            wz = Wazn(id="sifa-falan", bab=1, roles=("sifa",), tpl="فَعْلَانُ")
+            found[(root.key, "sifa-falan")] = Reading(
+                root=root, wazn=wz, derivation=Derivation(root=root, wazn=wz, tpl="فَعْلَانُ", asl="", out=fold(rs[0] + "َ" + rs[1] + "ْ" + rs[2] + "َانُ")),
+                stem=st, confidence="verb", full=True, score=8.2 - (0.5 if st.pre else 0) + _PRIOR["sifa"], verb=own, verb1=own, said=True)
+
+        def order(a: Reading, b: Reading) -> int:
+            # (v352-K, the page's tie) two recited readings of one score are settled by the lex key, not by the load order
+            if b.score != a.score:
+                return -1 if b.score < a.score else 1
+            if a.said and b.said:
+                la, lb = (a.verb.lex if a.verb else ""), (b.verb.lex if b.verb else "")
+                return (la > lb) - (la < lb)
+            return 0
+        return sorted(found.values(), key=functools.cmp_to_key(order))
 
     def read(self, word: str) -> Optional[Reading]:
         readings = self.analyze(word)
