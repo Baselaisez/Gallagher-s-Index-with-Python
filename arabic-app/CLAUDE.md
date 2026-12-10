@@ -18420,6 +18420,22 @@ holds no copyright.» That statement is recorded, dated and in his words, in all
     the cost of a deep link into the Sīra grows with the instalments after the target until the 40-sentence fill is reached, then stays.
     Whether the fill after a deep-link target should be deferred to the background (like the heads near the viewport) is the
     orchestrator's call (shared story render path).
+  - **Instalments 5–6 (v371-N, the coordinator's continuation)**: chapters 121–125 «زواجه صلى الله عليه وسلم من خديجة» (2)–(6), printed
+    pp. 172–174 (Shamela 164–166), 30 sentences, 391 tokens — package 25 chapters / 158 sentences / 2,494 tokens: the Kaʿba under the
+    editor's bracketed «[قصة بنيان الكعبة …]» (121 the rebuilding and the quarrel, 81 t; 122 the bowl of blood and «هذا الأمين رضينا»,
+    62 t; 123 the cloak, 82 t) and the Ḥilf al-Fuḍūl under his «[حلف الفضول:]» (124 the Zubaydī and the pact, 117 t; 125 «لقد شهدت في
+    دار عبد الله بن جدعان حلفا …», 49 t). Commits 7d9feeb (121–124), 961cd48 (125 — a short sixth instalment: the context ran low).
+    Next: the section's last paragraph «ويرى المتتبّع …» (ch. 126), then «قلق غامض وعدم ترقّب لنبوّة أو رسالة».
+    For the hoca: «لِيَسْقُفُوهَا» (سَقَفَ; سَقَّفَ heard); the print's «الآخرى» (with the madda) for «الْأُخْرَى», kept, its khāʾ unvowelled;
+    «يَرْكَبُ بَعْضُهَا عَلَى بَعْضٍ» (active); «هٰذَا الْأَمِينُ رَضِينَا» (a new clause); «هُمْ وَبَنُو عَدِيٍّ» (the emphasis that allows the
+    conjunction); «فَيَكُونُ» (rafʿ); «وَضَعَهُ هُوَ» (emphasis); «الْعَاصِ» written without its yāʾ (the manqūṣ, estimated signs; «الْعَاصُ»
+    heard); «لَيَكُونُنَّ» (answer of the oath in «تَعَاهَدُوا بِاللهِ»); «أَنَّ لِي بِهِ حُمْرَ النَّعَمِ» (the ba of exchange); «يَعُزَّ» = يَغْلِبَ
+    (the editor's own gloss). عَزَّ يَعُزُّ «to overpower» takes the shelf's paradigm of رَدَّ يَرُدُّ with its letters changed (`_azza()` in
+    sira_ch125.py; bāb and wazn kept). ONE audit after both: 11 new records (7 E, 4 C: «الْعَاصِ» by Ibn ʿAqīl l. 760 on the manqūṣ, three
+    ẓurūf with two taʿalluqs), none the author's. **Pinned counts the round moves** (left for the merge's re-measure, the coordinator's
+    instruction; from the audits' totals, before round 3 → after): jumla contra 128 → 134 (exact 22 unchanged); case layer (kase) contra
+    360 → 370 (v345-D); taʿalluq contra 240 → 246, exact 210 → 216 (v345 taʿalluq, v353-I ceilings); manṣūbāt 18 → 19; Shudhūr
+    (sh336) 23 → 24; sign, إِنَّ, order unchanged — every new record judged in the delta file (v342), undecided still within the limit.
 
 ## v362-S — speed VIII: the closing optimisation pass, alone on the machine
 

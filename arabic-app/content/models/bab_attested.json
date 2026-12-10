@@ -1,21 +1,21 @@
 {
  "note": "Form-I bābs the shelf attests (the stories' tokens and the books' cited past–present pairs) for roots no package paradigm labels — MAIN-source training rows for the bāb model (tools/ml/bab_attest.py; the source rule: no outside library)",
- "roots": 88,
+ "roots": 87,
  "bySrc": {
-  "text": 55,
+  "text": 54,
   "pairs+text": 32,
   "majority+text": 1
  },
  "byBab": {
   "nasara": 23,
-  "samia": 16,
+  "samia": 15,
   "fataha": 25,
   "daraba": 19,
   "karuma": 2,
   "hasiba": 3
  },
  "precisionOnPackageRoots": {
-  "agree": 308,
+  "agree": 309,
   "disagree": 8,
   "agreeByMajority": 36,
   "disagreeByMajority": 1,
@@ -33,7 +33,7 @@
     "disagree": 0
    },
    "sound": {
-    "agree": 223,
+    "agree": 224,
     "disagree": 7
    }
   }
@@ -1050,19 +1050,6 @@
    ]
   },
   {
-   "root": "ن ش ب",
-   "bab": "samia",
-   "src": [
-    "text"
-   ],
-   "n": 15,
-   "at": [
-    "alaka-ilm-bayan.txt نَشِبَتْ",
-    "alaka-ilm-bayan.txt نَشِبَتْ",
-    "alaka-ilm-bayan.txt نَشِبَتْ"
-   ]
-  },
-  {
    "root": "ن ش ط",
    "bab": "samia",
    "src": [
@@ -1622,7 +1609,7 @@
    "past": {
     "u": 14,
     "i": 15,
-    "a": 113
+    "a": 114
    },
    "pres": {
     "u": 63,
@@ -1659,7 +1646,7 @@
   {
    "root": "ق د م",
    "past": {
-    "i": 37,
+    "i": 38,
     "u": 3
    },
    "pres": {
@@ -1670,9 +1657,9 @@
     "al-amana-wa-al-khashaba:3:s4:2 قَدِمَ",
     "al-kafiya:37:s7:36 قَدِمَ",
     "al-sira-al-nabawiyya-nadwi:106:s3:1 وَقَدِمَتْ",
+    "al-sira-al-nabawiyya-nadwi:124:s2:7 قَدِمَ",
     "al-usul-al-munifa:20:s5:9 قَدِمَ",
-    "al-usul-al-munifa:24:s7:15 قَدِمَ",
-    "ibn-sina-yatallam:1:s5:2 قَدِمَ"
+    "al-usul-al-munifa:24:s7:15 قَدِمَ"
    ]
   },
   {
