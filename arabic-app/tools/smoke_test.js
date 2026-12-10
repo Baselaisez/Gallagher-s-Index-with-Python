@@ -25769,6 +25769,38 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (over.length) throw new Error(sum + ' — over the pin / under the floor: ' + JSON.stringify(over.map(k => [k, res[k].n, res[k].diff.slice(0, 3)])));
     if (js.shelf.n !== P.shelf.n || js.shelf.agree !== P.shelf.agree || JSON.stringify(js.shelf.contra) !== JSON.stringify(P.shelf.contra) || js.shelf.n < 835) throw new Error('the shelf against R1: ' + JSON.stringify([js.shelf, P.shelf]));
   });
+  await check('v371-P — the Qawāʿid checker from the new feeders: Mughnī\'s لَمْ / لَنْ / السِّين / سَوْفَ before a māḍī, قَدْ and هَلْ out of their domain, the Lāmiyya\'s past passive written with a vowel before its alif — every cite verbatim at its printed page, every seeded wrong sentence caught, every book control silent, and no alarm of the new checks on any authored sentence of the shelf', async () => {
+    const fsx = require('fs'), R = p => path.join(__dirname, '..', p);
+    const SRC = { mughni: fsx.readFileSync(R('research/sources/mughni-al-labib-src.txt'), 'utf8').split('\n'), lamiyya: fsx.readFileSync(R('research/sources/lamiyyat-al-afal-bahraq-src.txt'), 'utf8').split('\n') };
+    const printedAt = (L, k) => { for (let j = k; j >= 0; j--) { const m = /^=== p\. \d+ \((\d+)\)/.exec(L[j]); if (m) return +m[1]; } return null; };
+    const r = await page.evaluate(() => {
+      const run = s => { let rows = []; try { rows = SentenceAnalyzer.analyze(s); } catch (e) {} let a = { violations: [], checks: [] }; try { a = QawaidEngine.audit(rows); } catch (e) {} return a; };
+      const o = { checks: Object.entries(Qawaid371.CHECKS).map(([k, c]) => { const R = QawaidEngine.RULES[c.rule] || {}; return { k, cite: c.cite, gate: !!c.gate, rule: !!(R.ar && R.en && R.tr), note: !!GRAMMAR[R.note] }; }) };
+      o.seeds = Qawaid371.SEEDS.map(s => { const a = run(s.ar); return [s.ar, s.rule, a.violations.some(v => v.rule === s.rule)]; });
+      o.inSeeds = Qawaid371.SEEDS.every(s => QawaidEngine.SEEDS.some(x => x.ar === s.ar && x.rule === s.rule));
+      o.ctrl = Qawaid371.CONTROLS.map(s => [s, run(s).violations.map(v => v.rule + ':' + v.w)]);
+      // the shelf: every authored sentence that holds a trigger (the particle, a vowel before an alif, a سَـ on a word whose lemma lacks it), read
+      // by the analyzer and handed to the new checks alone — the whole audit's ceilings stay with «v368-N» and «the Qawaid engine»
+      const T = /(^| )[وف]?(لم|لن|سوف|قد|هل)( |$)/, bare = w => stripAr(String(w || '')).replace(/[^ء-ي ]/g, '');
+      let n = 0, cand = 0; const fa = [];
+      for (const st of STORIES) st.chapters.forEach(ch => ch.sentences.forEach(sen => { n++; const full = sen.tokens.map(t => t.s.full).join(' '), b = bare(full);
+        const sin = sen.tokens.some(t => /^[وف]?سَ/.test(String(t.s.full || '').normalize('NFC')) && (st.glossary[t.lex] || {}).pos === 'verb');
+        if (!T.test(b) && !/[ُِ]ا(?![ًٌٍَُِّْ])/.test(full.normalize('NFC')) && !sin) return; cand++;
+        let rows; try { rows = SentenceAnalyzer.analyze(full); } catch (e) { return; }
+        const a = Qawaid371.extra(rows, { checks: [], violations: [], passed: 0, rules: [] }); (a.violations || []).forEach(v => fa.push(st.id + ' ' + ch.n + ':' + sen.id + ' ' + v.rule + ' ' + v.w)); }));
+      o.n = n; o.cand = cand; o.fa = fa; return o; });
+    const bad = [];
+    for (const c of r.checks) { if (!c.gate || !c.rule || !c.note || !c.cite.length) bad.push(c.k + ' gate / rule / note');
+      for (const [book, text, pg] of c.cite) { const L = SRC[book], k = L ? L.findIndex(l => l.includes(text)) : -1; if (k < 0) bad.push(c.k + ' cite not verbatim: ' + text.slice(0, 30)); else if (printedAt(L, k) !== pg) bad.push(c.k + ' cite page ' + pg + ' ≠ ' + printedAt(L, k)); } }
+    const missed = r.seeds.filter(s => !s[2]), loud = r.ctrl.filter(c => c[1].length);
+    if (missed.length || !r.inSeeds) bad.push('seeds not caught: ' + JSON.stringify(missed));
+    if (loud.length) bad.push('book controls raise an alarm: ' + JSON.stringify(loud));
+    console.log(`      ${r.checks.length} checks; seeds ${r.seeds.length - missed.length}/${r.seeds.length} caught; controls ${r.ctrl.length - loud.length}/${r.ctrl.length} silent; the shelf: ${r.cand} of ${r.n} sentences hold a trigger, alarms ${r.fa.length}`);
+    // measured 2026-12-10 (v371-P): 4 checks, 14 seeds caught, 17 controls silent; the shelf's sentences with a trigger raise 0 alarms of the new checks (a first
+    // cut raised 5 — the Talkhīṣ's «هَلْ زَيْدًا ضَرَبْتَهُ» (ishtighāl), فَسَدَتْ / وَسَقَتْ (their own fāʾ / wāw), سَبَقُونَا read as سَـ + بَقُوا, a muʿallaqa's تُبْلِغَنِّي read as a noun — the gates were narrowed, the pin is 0)
+    if (r.checks.length < 4 || r.seeds.length < 14 || r.ctrl.length < 17 || r.cand < 1000 || r.fa.length > 0) bad.push('pins: ' + JSON.stringify({ checks: r.checks.length, seeds: r.seeds.length, ctrl: r.ctrl.length, cand: r.cand, fa: r.fa.slice(0, 6) }));
+    if (bad.length) throw new Error(bad.slice(0, 6).join(' | '));
+  });
   // <<< v371-P (the OOP core's twins)
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));

@@ -20505,3 +20505,26 @@ first lexicon key wins), `attested()` = `sjAttested` (the model verb named, else
   sides, the same 11 roots. A rule added to `Lamiyya371`, `sjMajhul` or `IlalEngine.babOf` gets its Python twin the same day.
 - Found, not changed (page behaviour stays): R3 builds مَفْعَلَة of a doubled root without idghām (حبب → مَحْبَبَةٌ; the books: مَحَبَّة) — the twin
   agrees with the page, for the hoca.
+
+**B · the Qawāʿid checker from the new feeders.** Measured on the dev head first (scratch `qw.js`: the page's own audit): seeded wrong sentences
+38 / 38 caught, the 18 book controls silent, the five grammar texts 21 alarms on 2,018 sentences (the v368-N ceiling is 22), the four negative
+texts of «the Qawaid engine» 0 on 1,166, the whole shelf 39 on 7,830. The audit let pass every one of the wrong sentences below — and the analyzer
+READS «بِاعَ» as a passive (sjMajhul builds it for recognition). `Qawaid371` (block «v371-P BEGIN/END (qawaid371)» right after «v368-N END»; a
+wrapper of `QawaidEngine.audit` after Qawaid368's, so the review never excuses these; `Qawaid371.off` switches it off) adds four CHECKS, each a
+ruling the book states without khilāf, cited verbatim at its printed page (the Ḥurūf course's convention), each with its own RULES entry and note:
+- `mudariOnly` — Mughnī: لَمْ «حرف جزم لنفي الْمُضَارع» (p. 365), لَنْ «حرف نصب وَنفي واستقبال» (p. 373), the sīn «يخْتَص بالمضارع» (p. 184), سَوْفَ
+  «مرادفة للسين» (p. 185): لَمْ / لَنْ / سَوْفَ ذَهَبَ ✗, سَذَهَبَ ✗ (only a word that is exactly سَ + the matched māḍī cell, no pronoun, a lemma not on سـ).
+- `qadFil` — Mughnī قد (p. 227) «فمختصة بِالْفِعْلِ الْمُتَصَرف الخبري الْمُثبت الْمُجَرّد من جازم وناصب وحرف تَنْفِيس»: قَدْ لَمْ / لَنْ / لَا / سَوْفَ / سَـ /
+  لَيْسَ / نِعْمَ / بِئْسَ ✗; the word right after قَدْ only, so the oath between them (قَدْ وَاللهِ أَوْطَأْتَ, Mughnī's shāhid) is silent.
+- `halIjab` — Mughnī هل (p. 456–458) «فَيمْتَنع نَحْو هَل زيدا ضربت», «وَيمْتَنع هَل لم يقم», «لَا تدخل على الشَّرْط وَلَا على إِن وَلَا على اسْم بعده فعل فِي
+  الِاخْتِيَار»: هَلْ لَمْ يَقُمْ ✗، هَلْ إِنَّ زَيْدًا قَائِمٌ ✗، هَلْ زَيْدًا ضَرَبْتَ ✗ — in prose; a verb carrying a pronoun is the ishtighāl the Talkhīṣ
+  allows (24:s5 «هَلْ زَيْدًا ضَرَبْتَهُ», now a control).
+- `majhulAlif` — the Lāmiyya «ولا يكون الألف إلا ساكناً» (p. 131) and lam:L790 (p. 158): a past passive written with a kasra / ḍamma before its alif
+  (بِاعَ، قُاتِلَ، اُخْتِارَ ✗); every dialect the commentary names turns the alif (بِيعَ، بُوعَ، the ishmām) — «لَيْتَ شَبَابًا بُوعَ» is a silent control.
+- **Measured after:** seeds 52 / 52 caught (+14), controls 18 + 17 silent, the grammar texts 21 / 2,018 (the ceiling not touched), the four negative
+  texts 0 / 1,166, the whole shelf 39 / 7,830 — **not one new alarm**. A first cut raised 5 on the shelf (the Talkhīṣ's ishtighāl; فَسَدَتْ / وَسَقَتْ, whose
+  fāʾ / wāw are their own; سَبَقُونَا read as سَـ + بَقُوا; a muʿallaqa's تُبْلِغَنِّي read as a noun) — the gates were narrowed until 0. Not added: the
+  Lāmiyya's R1–R3 (heard exceptions in the book: no «لا يجوز»), لَنْ's jazm and لَمْ's rafʿ (khilāf named by Mughnī itself), «قَدْ» before a noun (the ismiyya).
+- Check: «v371-P — the Qawāʿid checker from the new feeders» (cites verbatim at their pages, seeds, controls, and the shelf's 1,000+ sentences that hold a
+  trigger read by the new checks alone: 0 alarms, pinned). The v368-N ceiling (22) and «the Qawaid engine»'s zero on the negative texts stand as they were.
+
