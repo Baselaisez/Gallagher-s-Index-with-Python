@@ -1368,3 +1368,57 @@ Pages run 47385588029 succeeded: v370 is live. CI is green on `0d33210` and `108
 - the level of `siyar-kisa-abi-hanifa`; glossary entries (هَاتِ, أَجَازَ, جَارِيَة, «Hirash», حَدَّ);
 - rights: Ḥayāt al-Ṣaḥāba's edition, the Fawāʾid edition;
 - the root of أفتى; the al-maktaba.org book's title; a matn edition of the Kāfiya; the hoca lists.
+
+
+## 2026-12-10 18:22 UTC — everything finished is merged locally (137 stories); the engine rounds measured on the unseen sets; the owner ruled the root of أفتى; two agents running
+
+**Merged locally in `qissa-main` (NOT pushed): `42b75ba`.**
+- `16625f4` tmp/w371 (al-Nadwī 113–125 and the deep-link fix), `1c941c5` tmp/a371 (twenty stories), `321aab5` tmp/e371 (v371-E4), `42b75ba` the owner's ruling in the gold.
+- The shelf: 137 stories, 100,414 tokens.
+- **Its quick gate FAILS one unit test** (`test_the_written_tendencies_are_this_fit`): the maṣdar tendencies file is stale after the merge. The generated files were merged by taking one side and wait for the refit. Nothing is pushed until the gate is green.
+
+**v371-E4 reported (`4708660`, `6914873`, `194ac6c`).** On ibare-train: vowel 1,568 → 1,597 / 1,738; ending 1,631 → 1,651; role 1,491 → 1,554 / 1,745; case 1,169 → 1,234 / 1,372; root 252 → 283 / 290; tense 243 → 271 / 274; voice 216 → 253 / 270; certain-and-wrong 17 → 9.
+- Dropped on the shelf's evidence: «a definite noun after a complete jarr phrase is marfūʿ» (25 new Dabt contradictions against 2 owner words); «transitive verb + one noun → passive» (67 new train errors).
+- One loss: the ḥāl in 25:72 «مَرُّوا كِرَامًا» (vowelled DEV ḥāl 23 → 22). Not fixed.
+- Not done: cluster 7 (the case twin's 79 sign readings).
+- Part of the case gain is a fix of the scoring tool (cluster 5: it never read «مبني على …، في محل»), +11 words.
+
+**The unseen measure** (`v371/unseen/result.txt`; the saved «before» analyses against a fresh run of the merged page `321aab5`; one scorer for both; totals only):
+
+| field | kanal (100) | kanal3 (200) |
+|---|---|---|
+| vowel | 1,849 → 1,854 / 2,172 | 3,621 → 3,631 / 4,137 |
+| ending | 1,952 → 1,957 / 2,165 | 3,839 / 4,171 → 3,834 / 4,172 |
+| role | 1,846 → 1,876 / 2,177 | 3,517 → 3,565 / 4,151 |
+| case | 1,387 → 1,439 / 1,714 | 2,634 → 2,725 / 3,252 |
+| root | 344 → 350 / 378 | 627 → 644 / 710 |
+| form | 326 → 337 / 378 | 605 → 628 / 710 |
+| bāb | 219 → 221 / 245 | 391 → 398 / 456 |
+| tense | 324 → 352 / 374 | 578 → 656 / 708 |
+| voice | 304 → 333 / 374 | 562 → 637 / 710 |
+| ṣīgha | 306 → 333 / 374 | 564 → 640 / 712 |
+| certain-and-wrong | 31 → 31 | 56 → 56 |
+
+- What carried over: the verb fields (+7 to +11 points), case, root and form (about +3), role (+1.2 to +1.4).
+- **What did not: vowelling and endings barely moved, and certain-and-wrong did not fall at all on unseen sentences** (it fell 17 → 9 on the set the rules were written from).
+- The case column includes the scoring-tool fix above.
+- kanal3's train part is in the model's training data, but no engine agent has seen kanal or kanal3.
+
+**The owner said:**
+- «Root of أفتى is ف ت و, keep going»
+- «Also how fine-tuning Python OOP's going on. You know ML, engines and OOP engineering for qawaid automated Arabic grammer rules are much and much prior to the embedded data.»
+- «Just some Nadwi chapters and fine-tune after the already on the desk tasks are done»
+- Decided: the ruling overrules v371-E4's ف ت ي. Eight gold cells changed to ف ت و (`42b75ba`: six of أفتى / يفتي / أفتوا, and استفتى / يستفتون as the same family — the owner was told he can keep those two apart). No glossary was changed. The nine remaining imported stories wait for next week. After the desk is clear: some Nadwī chapters and the fine-tuning only, then the week closes.
+
+**Running:**
+- **v371-G** (`qissa-feed1`, tmp/g371, `v371/g`), Opus high: the eight misses fixed at their rule and the owner's ruling as `Lam371.RULED` (`e692a7f`). The audit: exactly 12 records gone (9 sign — 4 of them on older stories: حِمْصَ ×3, شُرَاحِيلَ — and 3 إِنَّ / أَنَّ), none new. Case and sign twins at 0. First refit: bāb 61.2 / 82.3, iʿrāb 65.49 / 80.62; a second refit follows the ruling. **The case gauge's rate pin fails** (1,227 / 83,062 against 1,165 / 80,181; the new stories carry 39 / 1,632 and the Sīra's new chapters 19 / 1,221). Its PROGRESS time stamps run ahead of the clock.
+- **v371-Q** (`qissa-oop`, tmp/q371, `v371/q`), Fable: the Qawāʿid checker as an OOP Python package — 20 checks, 5 extras, 51 excuses, 4 feeder checks, a registry and the checker; a first sample of 387 sentences: 0 differ from the page. Nothing committed yet.
+
+**Next, in order:** G's report → merge → Q's report → merge → the whole suite once on a quiet machine → push, APK, Pages → some Nadwī chapters and the fine-tuning → close.
+
+**Waiting on people:**
+- the owner's Colab result;
+- his rulings on 91 + 69 + 128 rows; the edited kanal2 sheet;
+- the level of `siyar-kisa-abi-hanifa`; glossary entries (هَاتِ, أَجَازَ, «Hirash», حَدَّ; «استفتى» ف ت ي in Waṣiyyat Abī Yūsuf);
+- rights: Ḥayāt al-Ṣaḥāba's edition, the Fawāʾid edition;
+- the al-maktaba.org book's title; a matn edition of the Kāfiya; the hoca lists.
