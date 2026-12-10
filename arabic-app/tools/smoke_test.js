@@ -21314,6 +21314,11 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
         r.writeHead(200, { 'content-type': f.endsWith('.html') ? 'text/html' : 'text/javascript', 'cache-control': 'no-store' }); fsx.createReadStream(f).pipe(r); });
       await new Promise(res => srv.listen(0, res)); srv.unref(); return { dir, srv, url: 'http://127.0.0.1:' + srv.address().port + '/reader.html' }; };
     let rev = process.env.SMOKE_AB_BASE || cp.execSync('git log -1 --format=%H -- prototype/sw.js', { cwd: app, encoding: 'utf8' }).trim(), bReader, bTool = pathx.join(app, 'tools/pubsplit.py');
+    // (v371-T round 4) a build shipped without its stamp is still the release users have: tools/shipped.json lists such builds, and the
+    // last of them is the base when it is LATER than the last sw.js bump (v368–v370 shipped at qissa-v481). In a shallow clone the
+    // listed revision is not there and the base stays as it was.
+    if (!process.env.SMOKE_AB_BASE) try { const sh = JSON.parse(fsx.readFileSync(pathx.join(app, 'tools/shipped.json'), 'utf8')).shipped, last = sh[sh.length - 1];
+      cp.execSync('git merge-base --is-ancestor ' + rev + ' ' + last.rev, { cwd: app, stdio: 'ignore' }); rev = cp.execSync('git rev-parse ' + last.rev, { cwd: app, encoding: 'utf8' }).trim(); } catch (e) {}
     if (fsx.existsSync(rev)) { bReader = pathx.resolve(rev); rev = pathx.relative(app, bReader); }
     else { fsx.mkdirSync(pathx.join(tmp, 'src')); bReader = pathx.join(tmp, 'src', 'reader.html'); fsx.writeFileSync(bReader, cp.execSync('git show ' + rev + ':./prototype/reader.html', { cwd: app, maxBuffer: 1 << 30 }));
       try { const t = cp.execSync('git show ' + rev + ':./tools/pubsplit.py', { cwd: app, maxBuffer: 1 << 24 }); bTool = pathx.join(tmp, 'base-pubsplit.py'); fsx.writeFileSync(bTool, t); } catch (e) {}

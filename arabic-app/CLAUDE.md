@@ -170,6 +170,13 @@ the same rows** (Murib's line; MajazEngine and TashbihEngine under the ghosts; T
   refreshed separately — a launch that refreshed the 0.4-MB page but not the 6-MB app.js before it closed starts the next one with the new
   page and the old code. A bump (tools/release.py) installs the page fresh and drops the old cache. Run release.py for every shipped
   build; naming app.js by its hash in pubsplit.py would close the mixed-build window for good.
+- **The base after that finding (orchestrator, 2026-12-10): the A/B's «release» is the build users have.** `tools/shipped.json` lists a
+  build shipped without its stamp; ab371 takes the last of them as its base when it is later than the last sw.js bump (in a shallow clone,
+  as CI's, the revision is absent and the base stays the stamp's — there the pair is the page against itself). Today that is v370
+  (0d33210, the APK and Pages of 2026-12-04). Measured on the merged tree with the strict memo, 3 pairs: against v370 v367 PASSES
+  (clickPaint ×1.22, first ×1.20, firstWorst ×1.50, typed ×1.14); against v363 the same tree FAILS on clickPaint alone (×1.69, 170 /
+  124 ms; typed ×1.09). R is unchanged at 1.5. The gap to v363 is v368–v370's shipped work (Typed368). The NEXT release is stamped by
+  release.py, and nothing is added to shipped.json for a stamped build.
 
 **Rate pins (`rate371`) — the helper for any agent that converts or lowers a pin.** In `tools/smoke_test.js`, next to `check`:
 `rate371(label, num, den, [pinNum, pinDen])` is null while num / den ≤ pinNum / pinDen (integer arithmetic: num·pinDen ≤ pinNum·den),
