@@ -1,0 +1,222 @@
+# -*- coding: utf-8 -*-
+"""ft_eval.py — (v371-M) the fine-tuned model AGAINST THE ENGINES, the way it would be used: the rule engines stay the authority.
+
+  · where the engine is CERTAIN (tier «certain») it decides — the model is not asked;
+  · where it is likely / open, the model RANKS THE ENGINE'S OWN CANDIDATES (its first choice and the other vowellings it offers) by the
+    ending each one carries, and never puts a reading the engine did not offer; it leaves the first choice only when its preference
+    is at least TAU stronger — a TAU per tier, chosen on DEV; «never» = that tier keeps the engine's first choice;
+  · as a CHECKER it raises a flag where its own best ending (any of the eight) differs from the engine's first choice with
+    probability ≥ THETA — the flag is scored against the gold: precision = flagged words the engine really had wrong, recall = the
+    share of the engine's wrong words it flagged. THETA is chosen on the «likely» words (the tier whose answer is shown as it is).
+
+  python3 -I tools/ml/ft_eval.py records --work WORK                       # WORK/engine_in_{dev,test}.jsonl for tools/ml/ft_engine.js --run
+  python3 -I tools/ml/ft_eval.py dev  --work WORK --run RUN [--out DIR]    # every DEV part; chooses TAU and THETA on DEV → RUN/frozen.json
+  python3 -I tools/ml/ft_eval.py test --work WORK --run RUN --final        # the owner's TEST records with the frozen choices — sums only
+
+Needs: WORK/{dev,test}.jsonl + hosts.json (tools/ml/ft_data.py build), WORK/engine_{dev,test}.jsonl (ft_engine.js --run: the page of the
+commit it was run on), RUN/pred_{dev,test}.jsonl (tools/ml/ft_train.py predict). No torch here.
+THE TEST FIREWALL: `test` prints and writes aggregates only — no id, no word; it reads RUN/frozen.json (it refuses to choose
+anything) and appends a line to RUN/test_reads.log each time it is run: the count of reads is part of the report.
+"""
+import argparse, collections, json, os, pathlib, sys, time
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools" / "ml"))
+import tashkil_common as C
+import ft_data as D
+
+END = D.END_CLASSES; ROLE = D.ROLES
+TAUS = [0.0, 0.1, 0.2, 0.3, 0.5, 0.7]; THETAS = [0.0, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.98]
+
+
+def normv(w):
+    """a vowelled word for the whole-word comparison: the app's dress, no sukūn, the dagger alif as a fatḥa (tools/owner_sentences.js normV)"""
+    w = D.clean(w)
+    try: w = C.canon(w)
+    except Exception: pass
+    return C.nfc(w.replace(C.SU, "").replace(C.FA + C.DG, C.FA).replace(C.DG, C.FA))
+
+
+def load(work, run, split):
+    work = pathlib.Path(work); rows = D.read_jsonl(work / (split + ".jsonl")); hosts = set(json.loads((work / "hosts.json").read_text(encoding="utf-8")))
+    eng = {r["id"]: r for r in D.read_jsonl(work / ("engine_%s.jsonl" % split))}
+    pf = pathlib.Path(run) / ("pred_%s.jsonl" % split) if run else None
+    pred = {r["id"]: r for r in D.read_jsonl(pf)} if pf and pf.exists() else {}
+    return rows, eng, pred, hosts
+
+
+def words_of(rows, eng, pred, hosts):
+    """one record per word that can be judged: gold, the engine's candidates, the model's probabilities"""
+    out = []; skip = collections.Counter()
+    for r in rows:
+        e = eng.get(r["id"]); p = pred.get(r["id"])
+        if not e: skip["rows the engine dump lacks"] += 1; continue
+        if len(e["words"]) != len(r["words"]) or any(D.fold(a["bare"]) != D.fold(b) for a, b in zip(e["words"], r["words"])): skip["rows the labs split differently (not judged)"] += 1; continue
+        for i, w in enumerate(r["words"]):
+            x = e["words"][i]; cands = [c for c in [x.get("out") or ""] + list(x.get("alts") or []) if c]
+            ce = [D.end_class(c, hosts) for c in cands]
+            out.append({"part": r["source"] + ((" · " + r["genre"]) if r.get("genre") and r["source"] in ("dev-side",) else ""), "src": r["source"], "gold": r["end"][i], "vow": r["vow"][i],
+                        "cands": cands, "ce": ce, "tier": x.get("tier") or "none", "pe": (p["end"][i] if p and p.get("end") else None), "pr": (p["role"][i] if p and p.get("role") else None),
+                        "grole": r["role"][i], "erole": x.get("role") or "", "eralts": x.get("roleAlts") or [], "rtier": x.get("roleTier") or "none"})
+    return out, skip
+
+
+NEVER = 9.0   # a TAU no probability gap reaches: the tier keeps the engine's first choice
+
+
+def rank(w, tau):
+    """the ending the engine + model ranking gives, and the index of the candidate that carries it. tau = {"open": t, "likely": t}"""
+    ce = w["ce"]
+    if not ce: return None, -1
+    if w["tier"] == "certain" or w["pe"] is None or ce[0] is None and all(c is None for c in ce): return ce[0], 0
+    tau = tau.get(w["tier"], tau["open"]) if isinstance(tau, dict) else tau
+    if tau >= NEVER: return ce[0], 0
+    P = lambda c: w["pe"][END.index(c)] if c in END else -1.0
+    best = 0
+    for k in range(1, len(ce)):
+        if ce[k] is not None and P(ce[k]) > P(ce[best]): best = k
+    if best and P(ce[best]) - P(ce[0]) < tau: best = 0
+    return ce[best], best
+
+
+def score(W, tau, theta):
+    """sums over a list of words → dict"""
+    s = collections.Counter()
+    for w in W:
+        g = w["gold"]
+        if g is None: continue
+        ce = w["ce"]; e0 = ce[0] if ce else None; t = w["tier"]; s["n"] += 1; s["n:" + t] += 1
+        s["eng"] += e0 == g; s["eng:" + t] += e0 == g
+        s["offered"] += g in ce; s["offered:" + t] += g in ce
+        c, k = rank(w, tau); s["rank"] += c == g; s["rank:" + t] += c == g
+        if k > 0: s["moved"] += 1; s["moved right→wrong"] += (e0 == g); s["moved wrong→right"] += (c == g)
+        if w["pe"] is not None:
+            m = max(range(len(END)), key=lambda j: w["pe"][j]); s["model alone"] += END[m] == g; s["model alone:" + t] += END[m] == g
+            wrong = e0 != g; flag = END[m] != e0 and w["pe"][m] >= theta
+            for tt in ("all", t):
+                s["chk n:" + tt] += 1; s["chk wrong:" + tt] += wrong; s["chk flag:" + tt] += flag; s["chk hit:" + tt] += flag and wrong
+        # the whole word: the candidate that carries the chosen ending against the gold's vowelling (where the source wrote the whole word)
+        if w["vow"] and w["cands"]:
+            gv = normv(w["vow"]); s["word n"] += 1; s["word eng"] += normv(w["cands"][0]) == gv; s["word rank"] += normv(w["cands"][max(k, 0)]) == gv
+            s["word offered"] += any(normv(c) == gv for c in w["cands"])
+    # ── the role head (a first figure: the engine's first role, the model alone, the model ranking the engine's own roles)
+    for w in W:
+        g = w["grole"]
+        if g is None or g not in ROLE: continue
+        s["role n"] += 1; e = w["erole"]; s["role eng"] += e == g; s["role eng silent"] += not e
+        if w["pr"] is not None:
+            m = ROLE[max(range(len(ROLE)), key=lambda j: w["pr"][j])]; s["role model alone"] += m == g
+            cs = [c for c in [e] + list(w["eralts"]) if c in ROLE]; pick = e
+            if cs and w["rtier"] != "certain": pick = max(cs, key=lambda c: (w["pr"][ROLE.index(c)], -cs.index(c)))
+            s["role rank"] += pick == g; s["role offered"] += g in cs
+    return s
+
+
+def pct(a, b): return "%5.2f %% (%d / %d)" % (100.0 * a / b, a, b) if b else "—"
+
+
+def sign_p(b, c):
+    """exact two-sided sign test (McNemar) on the words the ranking moved: b wrong→right, c right→wrong"""
+    import math
+    n = b + c
+    if not n: return 1.0
+    k = min(b, c); from fractions import Fraction; return min(1.0, float(Fraction(2 * sum(math.comb(n, i) for i in range(k + 1)), 2 ** n)))
+
+
+def lines_for(name, s, theta):
+    L = ["%s — %d words with a written ending" % (name, s["n"])]
+    if not s["n"]: return L
+    L.append("   ending, all words        engine first %s · engine + ranking %s · right or offered %s · model alone %s" % (pct(s["eng"], s["n"]), pct(s["rank"], s["n"]), pct(s["offered"], s["n"]), pct(s["model alone"], s["n"])))
+    for t in ("certain", "likely", "open", "none"):
+        n = s["n:" + t]
+        if n: L.append("     tier %-8s %6d      engine first %s · engine + ranking %s · offered %s · model alone %s" % (t, n, pct(s["eng:" + t], n), pct(s["rank:" + t], n), pct(s["offered:" + t], n), pct(s["model alone:" + t], n)))
+    L.append("   ranking moved %d words off the engine's first choice: wrong→right %d, right→wrong %d (net %+d; exact sign test p = %.2g)" % (s["moved"], s["moved wrong→right"], s["moved right→wrong"], s["moved wrong→right"] - s["moved right→wrong"], sign_p(s["moved wrong→right"], s["moved right→wrong"])))
+    if s["word n"]: L.append("   whole word (%d written whole)   engine first %s · engine + ranking %s · right or offered %s" % (s["word n"], pct(s["word eng"], s["word n"]), pct(s["word rank"], s["word n"]), pct(s["word offered"], s["word n"])))
+    for tt in ("all", "likely", "open", "certain"):
+        n = s["chk n:" + tt]
+        if n: L.append("   checker θ=%.2f, tier %-7s  engine wrong %d of %d · flags %d · precision %s · recall %s" % (theta, tt, s["chk wrong:" + tt], n, s["chk flag:" + tt], pct(s["chk hit:" + tt], s["chk flag:" + tt]), pct(s["chk hit:" + tt], s["chk wrong:" + tt])))
+    if s["role n"]: L.append("   role (%d words with a gold role)   engine first %s (silent %d) · engine + ranking %s · right or offered %s · model alone %s" % (s["role n"], pct(s["role eng"], s["role n"]), s["role eng silent"], pct(s["role rank"], s["role n"]), pct(s["role offered"], s["role n"]), pct(s["role model alone"], s["role n"])))
+    return L
+
+
+def cmd_records(A):
+    work = pathlib.Path(A.work)
+    for n in ("dev", "test"):
+        with open(work / ("engine_in_%s.jsonl" % n), "w", encoding="utf-8") as o:
+            for r in D.read_jsonl(work / (n + ".jsonl")): o.write(json.dumps({"id": r["id"], "arabic": r.get("text") or " ".join(r["words"])}, ensure_ascii=False) + "\n")
+    print("records written: WORK/engine_in_dev.jsonl, WORK/engine_in_test.jsonl")
+
+
+def by_part(W):
+    P = collections.defaultdict(list)
+    for w in W: P[w["part"]].append(w)
+    return P
+
+
+def cmd_dev(A):
+    rows, eng, pred, hosts = load(A.work, A.run, "dev"); W, skip = words_of(rows, eng, pred, hosts); P = by_part(W); srcs = collections.defaultdict(list)
+    for w in W: srcs[w["src"]].append(w)
+    L = ["v371-M — DEV: the engine alone against engine + model ranking, and the model as a checker (%s)" % time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime()),
+         "run: %s" % A.run, "rows %d, words judged %d, %s" % (len(rows), len(W), dict(skip) or "every row aligned"), ""]
+    # ── the choices, on DEV only (each the best MACRO figure over the four DEV sources, so that each register counts once):
+    #    TAU per tier = the ending accuracy of the ranking on that tier's words (NEVER = the tier keeps the engine's first choice);
+    #    THETA = the F1 of the flags on LIKELY words (design B: the model's disagreement with a «likely» engine answer raises a flag)
+    macro = lambda f: sum(f(ws) for ws in srcs.values()) / len(srcs)
+    def acc(ws, tier, t):
+        s = score([w for w in ws if w["tier"] == tier], {"open": t, "likely": t}, 1.0); return s["rank"] / max(1, s["n"])
+    def f1(ws, th):
+        s = score(ws, NEVER, th); hit = s["chk hit:likely"]; fl = s["chk flag:likely"]; wr = s["chk wrong:likely"]
+        p = hit / fl if fl else 0.0; r = hit / wr if wr else 0.0; return 2 * p * r / (p + r) if p + r else 0.0
+    tau = {}; ta = {}
+    for tier in ("open", "likely"):
+        ta[tier] = {t: macro(lambda ws: acc(ws, tier, t)) for t in TAUS + [NEVER]}; tau[tier] = max(TAUS + [NEVER], key=lambda t: (ta[tier][t], t))
+    tf = {t: macro(lambda ws: f1(ws, t)) for t in THETAS}; theta = max(THETAS, key=lambda t: (tf[t], t))
+    L += ["TAU — how much stronger the model's preference must be to leave the engine's first choice (macro ending accuracy of the tier over the DEV sources; «never» = the tier keeps the engine's choice):"]
+    for tier in ("open", "likely"): L.append("   %-6s " % tier + "  ".join(("τ=%.1f" % t if t < NEVER else "never") + " %.4f" % ta[tier][t] for t in TAUS + [NEVER]) + "   → chosen " + ("τ = %.1f" % tau[tier] if tau[tier] < NEVER else "NEVER (the model does not re-rank this tier)"))
+    L += ["THETA — the checker's threshold (macro F1 of the flags on LIKELY words):", "   " + "  ".join("θ=%.2f %.3f" % (t, tf[t]) for t in THETAS) + "   → chosen θ = %.2f" % theta, ""]
+    res = {}
+    for name in sorted(srcs): s = score(srcs[name], tau, theta); res[name] = dict(s); L += lines_for(name, s, theta) + [""]
+    L.append("── dev-side by genre");
+    for name in sorted(P):
+        if name.startswith("dev-side ·"): s = score(P[name], tau, theta); res[name] = dict(s); L += lines_for(name, s, theta)[:2]
+    L += ["", "── the checker at every θ, all DEV sources pooled, by the engine's tier (flags · precision = flagged words the engine had wrong · recall = the engine's wrong words flagged)"]
+    for tt in ("likely", "open", "certain"):
+        for th in THETAS:
+            s = score(W, tau, th)
+            L.append("   %-7s θ=%.2f  engine wrong %5d of %6d · flags %5d · precision %s · recall %s" % (tt, th, s["chk wrong:" + tt], s["chk n:" + tt], s["chk flag:" + tt], pct(s["chk hit:" + tt], s["chk flag:" + tt]), pct(s["chk hit:" + tt], s["chk wrong:" + tt])))
+    out = pathlib.Path(A.out or A.run); out.mkdir(parents=True, exist_ok=True)
+    if pred: (pathlib.Path(A.run) / "frozen.json").write_text(json.dumps({"tau": tau, "theta": theta, "chosen_on": "DEV (macro over dev-roles, dev-side, dev-typed, owner-dev)", "made": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}))
+    (out / "eval_dev.txt").write_text("\n".join(L) + "\n", encoding="utf-8"); (out / "eval_dev.json").write_text(json.dumps({"tau": tau, "theta": theta, "taus": ta, "thetas": tf, "parts": res}, ensure_ascii=False, indent=1))
+    print("\n".join(L))
+    if A.rows:   # DEV rows may be read (never the test's)
+        with open(A.rows, "w", encoding="utf-8") as o:
+            for w in W: o.write(json.dumps({k: w[k] for k in ("part", "gold", "vow", "cands", "ce", "tier")} | {"rank": rank(w, tau)[0], "model": (END[max(range(len(END)), key=lambda j: w["pe"][j])] if w["pe"] else None)}, ensure_ascii=False) + "\n")
+
+
+def cmd_test(A):
+    if not A.final: print("the TEST records are read once, at the end: pass --final (and say so in the report)"); sys.exit(2)
+    fz = pathlib.Path(A.run) / "frozen.json"
+    if not fz.exists(): print("no RUN/frozen.json — run `dev` first: nothing is chosen on the test"); sys.exit(2)
+    F = json.loads(fz.read_text()); tau, theta = F["tau"], F["theta"]
+    rows, eng, pred, hosts = load(A.work, A.run, "test"); W, skip = words_of(rows, eng, pred, hosts)
+    if not pred: print("no RUN/pred_test.jsonl"); sys.exit(2)
+    logf = pathlib.Path(A.run) / "test_reads.log"; n = (len(logf.read_text().splitlines()) if logf.exists() else 0) + 1
+    with open(logf, "a") as o: o.write("%s read %d\n" % (time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), n))
+    L = ["v371-M — the owner's TEST records (read %d of this run; τ = %s and θ = %.2f frozen on DEV; sums only)" % (n, json.dumps(tau), theta), "run: %s" % A.run,
+         "records %d, words judged %d, not judged: %s" % (len(rows), len(W), dict(skip) or "none"), ""]
+    res = {}
+    s = score(W, tau, theta); res["owner-test (both batches)"] = dict(s); L += lines_for("owner-test (both batches)", s, theta) + [""]
+    gs = collections.defaultdict(list)
+    for r in rows: gs[r.get("genre") or ""].append(r["id"])
+    for g, ids in sorted(gs.items()):
+        ids = set(ids); sub_rows = [r for r in rows if r["id"] in ids]; ws, _ = words_of(sub_rows, eng, pred, hosts); s = score(ws, tau, theta); res[g] = dict(s); L += lines_for(g, s, theta) + [""]
+    out = pathlib.Path(A.out or A.run); (out / "eval_test.txt").write_text("\n".join(L) + "\n", encoding="utf-8"); (out / "eval_test.json").write_text(json.dumps({"tau": tau, "theta": theta, "read": n, "parts": res}, ensure_ascii=False, indent=1))
+    print("\n".join(L))
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["records", "dev", "test"]); ap.add_argument("--work", required=True); ap.add_argument("--run"); ap.add_argument("--out")
+    ap.add_argument("--rows", help="dev only: one line per judged word (for reading the DEV errors)"); ap.add_argument("--final", action="store_true")
+    A = ap.parse_args()
+    if A.cmd == "test" and A.rows: print("the test's rows are never written"); sys.exit(2)
+    {"records": cmd_records, "dev": cmd_dev, "test": cmd_test}[A.cmd](A)

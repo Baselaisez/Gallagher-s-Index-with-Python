@@ -1,0 +1,36 @@
+{
+ "exporter": "torch.onnx.export (TorchScript exporter), opset 17",
+ "onnxruntime": "1.32.0",
+ "torch": "2.15.0+cpu",
+ "threads": 1,
+ "sentences": 200,
+ "load_1min": 9.5576171875,
+ "words_per_sentence": 13.8,
+ "subtokens_per_sentence": 20.0,
+ "float32": {
+  "file_MB": 434.3,
+  "ms_per_sentence_median": 81.7,
+  "ms_p90": 118.6,
+  "ms_mean": 84.6
+ },
+ "int8": {
+  "file_MB": 109.4,
+  "ms_per_sentence_median": 25.7,
+  "ms_p90": 37.8,
+  "ms_mean": 26.0
+ },
+ "torch_float32": {
+  "ms_per_sentence_median": 110.8
+ },
+ "words": 2770,
+ "ending_same_as_torch": {
+  "float32": 100.0,
+  "int8": 93.39
+ },
+ "ending_accuracy": {
+  "float32": 89.81,
+  "int8": 88.05,
+  "torch": 89.81
+ },
+ "words_with_gold": 2670
+}

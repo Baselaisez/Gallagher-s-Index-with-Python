@@ -20724,3 +20724,133 @@ authored line names (`CaseEngine.humanCase`, aligned as `engineCheck` aligns it)
 `research/case-hoca-v371.md` (+ `.json`) sorts them: 79 the claim's sign reading (the diptote's fatḥa in jarr, the manqūṣ tanwīn, the dual /
 plural yāʾ by office), 118 for the hoca (the written vowel and the line disagree), the rest conventions (ḥikāya, «مَا» letter or noun), the
 line's reader, the analyzer's kind. Unit tests `test_case.py` (10). When the engines agent's naḥw round lands: re-run the check, port the change.
+
+## v371-M — the app's own model (pilot) (2026-12-10)
+
+The owner: «Sentences – Engines and ML – Your and my check … – error fixes – fine tuning – then stories»; the app is to have its «own
+LLM-Fine Tuned-ML» that also checks vowelling, taṣrīf and naḥw. This round: the pipeline, the data with its firewall, and a first
+measurement on a CPU. **Nothing is wired into the app; no weight file is in the repository** (scratch `…/scratchpad/v371/m/`, PROGRESS.md
+is the trace). Worktree `qissa-sarf` (tmp/m371). **The engine baseline is the page of commit 6b38724** (`prototype/reader.html`, no drift).
+
+**What the model is.** A classical-Arabic encoder (CAMeL-Lab/bert-base-arabic-camelbert-ca, **Apache-2.0**, 109 M weights) with two
+word-level heads, read on the BARE sentence a user types: (1) the ENDING — the mark in the case / mood slot of `tools/ml/tashkil_common.py`
+(the last letter's, or the host's before a joined pronoun): a u i an un in o, or «-» for a word that ends in a long vowel; (2) the ROLE —
+`Yaqin369.ROLE_LBL`'s inventory (23 offices + noun / verb / particle). The per-letter vowelling head (3) is not started.
+**How it is used (design B, as measured):** the engines stay the authority. A word the engine marks «certain» is never touched. On a
+«likely» / «open» word the model RANKS THE ENGINE'S OWN CANDIDATES (the Zabt lab's first choice and the other vowellings it offers) by
+the ending each carries — it cannot put a reading the engine did not offer — and leaves the first choice only when its preference is
+TAU stronger (a TAU per tier, chosen on DEV). As a CHECKER it flags a word where its own best ending differs from the engine's with
+probability ≥ THETA.
+
+**Commands** (venv with torch / transformers; `NODE_PATH` / `CHROMIUM_PATH` as for the smoke test; WORK and RUN are scratch folders):
+```sh
+python3 -I tools/ml/ft_data.py quran     --raw DL/quran --work WORK          # Tanzil simple-clean (CC BY 3.0; hf: nazimali/quran) → the sūra wall
+python3 -I tools/ml/ft_data.py tashkeela --raw DL/tashkeela --work WORK      # a sample of the TRAIN books (hf: community-datasets/tashkeela)
+python3    tools/ml/ft_data.py build     --work WORK                         # train / dev / test .jsonl + tools/ml/ft_split.json + research/ft-model/leakage-v371.*
+python3 -I tools/ml/ft_eval.py records   --work WORK                         # the records the engines are run on
+node tools/ml/ft_engine.js --run WORK/engine_in_dev.jsonl --out WORK/engine_dev.jsonl [--pages 2]    # (and _test) the engines' candidates, resumable
+python tools/ml/ft_train.py train   --work WORK --base BASE --out RUN --sources shelf,quran-roles,owner --role-sources shelf,owner \
+       --freeze 8 --bs 16 --lr 1e-4 --max-steps 2151 --eval-every 359 --dev-cap 150 --threads 1          # the CPU pilot (resumable: same line)
+python tools/ml/ft_train.py predict --work WORK --base BASE --run RUN --rows WORK/dev.jsonl --out RUN/pred_dev.jsonl
+python3 -I tools/ml/ft_eval.py dev  --work WORK --run RUN [--rows F]         # engine alone vs engine + ranking, the checker; freezes TAU / THETA
+python3 -I tools/ml/ft_eval.py test --work WORK --run RUN --final            # the owner's TEST records: sums only, counts its own reads
+python tools/ml/ft_export.py --work WORK --base BASE --run RUN               # ONNX, 8-bit, size and ms per sentence
+python3 tools/ml/ft_data.py bundle --work WORK --out qissa_ft_bundle_main.zip   # what the owner uploads to tools/ml/ft_colab.ipynb
+```
+
+**The split — nothing invented** (`tools/ml/ft_split.json` is the manifest: counts, the owner DEV slice's ids, file hashes). v369 defined
+a split by SŪRA (`content/eval/roles_split.json`) and by Tashkeela BOOK (`tools/ml/corpus_split.json`) and DEV = `typed_sentences.jsonl`;
+it defined NO split of the shelf by story (the shelf was its in-sample side) — so the whole shelf trains and the DEV side is what v369
+already held out. TRAIN: the shelf (7,552 of 7,830 sentences, 91,382 words: endings 91,324, roles 87,131 read by the page's own
+`Yaqin369.read` through `ft_engine.js --read-lines`), the role corpus' TRAIN sūras (3,499 of 4,011 verses, 41,438 words), the owner's
+TRAIN records less the DEV slice (138 of 140 records, 2,997 words; a field he or the second check holds is absent from the gold and is
+unlabelled — the gold of 6b38724; kanal's second check had not landed), and a Tashkeela sample of the 85 TRAIN books (34,465 pieces,
+502,062 words, endings only). DEV: `typed_sentences` with a vowelled gold (572 records, 3,134 words), `devside_vowel` (2,750 / 42,591),
+`roles_dev`'s graded verses (820 / 9,179), and an owner slice — the first 15 train records of each batch by sha1("v371-M|id") (30 / 637).
+TEST: the owner's 30 TEST records (557 words). **The locked sets were not opened** — by this tool or by hand; «v369-T roles» and
+«v369-vowel» were not run.
+**The firewall** (applied to every training source, then proved again on the written file — `research/ft-model/leakage-v371.txt`:
+45,654 rows re-checked, 0 collisions, 0 test ids outside the test). A training item is dropped when it shares six consecutive words
+(letters only, hamza seats folded) with a TEST record, a DEV item or a verse of a DEV / LOCKED sūra (the verses' letters from Tanzil —
+the locked file is not read), holds a whole 4–5-word item of those, or has the same bare text; an outside-corpus item also against all
+200 owner records. Dropped: shelf 278 (43 of them for six words shared with an owner TEST record; 120 for a locked sūra's verse),
+role corpus 512, owner train 2 (one shares six words with a TEST record), Tashkeela — at sampling — 594 pieces for six words shared with an
+owner TEST record and 58 with an owner train record (the owner's books ARE in Tashkeela; formulae count too — the test text was not
+looked at to tell which). The 12 dev / locked Tashkeela books are not opened (by title). Where the collision is with a TEST record the
+report withholds even the training item's id. **Not covered:** a LOCKED non-Qurʾān sentence quoted inside a TRAIN Tashkeela book (v369's
+`tashkil_extract.py` filtered those by reading the locked file's n-grams by machine; this tool was told not to open it) — it touches Run S
+only. The base model was pre-trained (unlabelled) on classical text that may hold any of these sentences bare; that cannot be checked.
+
+**Licences read (cards kept in scratch `cards/`).** CAMeLBERT-CA Apache-2.0. `community-datasets/tashkeela` **GPL-2.0** (97 books with
+titles — the copy v369 used; the book split applies to it). `arbml/tashkeela`, `arbml/tashkeelav2`, `asas-ai/Tashkeela`: **no licence on
+the card**, sentence rows without book titles (the book split cannot be applied) — not used. `Misraj/Sadeed_Tashkeela`: gated, card not
+readable — not used. `nazimali/quran` (Tanzil) CC BY 3.0 — bare letters only, for the wall. The role corpus' labels are from a 2006 edition
+in copyright («v369-T roles»: the owner decides). **So: what could ship by licence is a model trained on the shelf, the owner's records
+and the Qurʾān's own vowels (Run M: `--role-sources shelf,owner` keeps the iʿrāb book's role labels out). Anything trained with Tashkeela
+(Run S) is an experiment.** camel's database was not used.
+
+**The pilot (CPU, this machine shared; one seed, 371).** Top 4 of 12 layers + heads trained (28.4 M weights), batch 16, 2,151 steps
+(Run M = 3 passes over the main sources, the owner's records read 3× a pass), 52 min each at one thread (1.1–1.3 s a step once the load
+fell to 5–7; under load 17–21 and four threads it had been 10–20 s a step — one thread is the fast setting on a contended machine).
+- **Run M — main sources only.** **Run S — the same steps with 11,500 Tashkeela pieces added** (so the main sources were read 1.5×).
+
+| ENDING: engine first → engine + ranking (words) | Run M | Run S (GPL) | right or offered (the ceiling) | model alone M |
+|---|---|---|---|---|
+| DEV owner slice (632) | 92.56 → **97.31 %** (585 → 615) | 97.47 % (616) | 98.58 % | 94.62 % |
+| DEV roles_dev — Qurʾān dev sūras (8,852) | 88.07 → **94.36 %** | 93.97 % | 96.37 % | 94.76 % |
+| DEV devside_vowel (41,133) | 89.35 → **94.43 %** | 95.14 % | 97.98 % | 89.47 % |
+| … fiqh · uṣūl · adab · ḥadīth · Qurʾān | 90.23 → 94.99 · 91.19 → 96.02 · 88.32 → 94.28 · 90.01 → 93.56 · 87.17 → 94.08 | 96.02 · 97.34 · 94.49 · 94.83 · 93.69 | | 91.41 · 91.30 · 92.08 · 81.88 · 94.43 |
+| DEV typed_sentences (3,102) | 79.27 → **86.23 %** | 85.49 % | 90.75 % | 87.01 % |
+| **TEST — the owner's 30 records (552), ONE read, Run M** | 89.49 → **95.47 %** (494 → 527: 40 righted, 7 wronged) | not read | 98.37 % | 94.02 % |
+| … ibare (273) · kanal (279) | 90.84 → 97.07 % · 88.17 → 93.91 % | | 98.17 · 98.57 % | 95.24 · 92.83 % |
+
+- **By the engine's tier (Run M).** Open words carry the gain: DEV 73.17 → 88.20 (roles), 70.41 → 86.65 (devside), 63.36 → 76.12 (typed),
+  73.62 → 92.02 (owner slice); TEST 64.71 → 85.62 % (99 → 131 of 153). Likely words barely move (TAU 0.7: TEST 260 → 261 of 263; DEV
+  96.50 → 97.82, 96.72 → 96.99, 92.49 → 95.09, 273 = 273 of 277). Certain words are the engine's (TEST 135 / 136; the model alone would
+  have had 130). Chosen on DEV and frozen before the test: TAU open 0.2, likely 0.7; THETA 0.70.
+- **The whole word** (the candidate that carries the chosen ending against the gold's full vowelling): TEST 85.87 → 91.85 % (474 → 507 of
+  552; ceiling 96.01); DEV owner slice 88.92 → 93.20, roles 72.55 → 77.23, devside 84.70 → 88.86, typed 64.12 → 69.41.
+- **The combination beats both halves** on the owner's register and on prose: TEST engine 89.49 · model alone 94.02 · together 95.47;
+  devside 89.35 · 89.47 · 94.43. On Qurʾān verses and typed book examples the model alone is as good or slightly better (94.76 / 87.01
+  against 94.36 / 86.23): the candidates' ceiling binds there.
+- **As a checker it does NOT yet do what was hoped on «likely» words.** A flag against a likely engine answer is right 1 time in 4
+  (DEV pooled, θ 0.70: 1,670 flags, 485 right = 29.0 %, recall 59.7 %; at θ 0.98: 47.9 % / 39.2 %; TEST: 11 flags, 3 right — all 3 of the
+  engine's likely errors caught). The engine is right on 96.5 % of DEV's likely words (pooled) and the pilot model alone on 89.6–96.5 % by source: a weaker reader
+  cannot audit a stronger one. On open words a flag is right 77–92 % of the time (TEST 46 of 51), but there the ranking already uses it.
+  On certain words flags are noise (DEV: 566 flags with 31 right at θ 0, 62 with 12 right at θ 0.98; TEST 3, 0): **never flag a certain word.** Run S is better here (likely,
+  θ 0.80: 49.2 % / 58.6 %) — still not a checker to show a learner.
+- **Role (a first figure; the head trained on the shelf's and the owner's roles only).** TEST 555 words: engine first 86.13 % (26 silent)
+  · model alone 92.61 % · model ranking the engine's own roles 88.83 % (ceiling 90.99). DEV owner slice 88.31 · 95.58 · 91.94; roles_dev
+  (Qurʾān, 7,757) 73.20 · 87.92 · 83.14. The book's alternative roles are not counted as right; no TAU was tuned for roles.
+- **What Tashkeela bought (Run S against Run M, DEV only):** + 0.71 on devside (its own register: fiqh + 1.03, uṣūl + 1.32, ḥadīth
+  + 1.27), − 0.39 on Qurʾān verses, − 0.74 on typed examples, + 1 word of 632 on the owner slice. At this scale the outside corpus is
+  not what the owner's register needs.
+- **How sure:** 552 test words from 30 records, one seed; the standard error of one such percentage is ≈ 1–1.3 points and words of one
+  record are not independent. The sign of the gain is not in doubt (40 : 7 on TEST, 32 : 2 on the owner slice, 2,772 : 685 on devside);
+  its size is ± a few points. «Ending» is compared by machine: a particle's junction vowel (عَنْ / عَنِ) or a print's habit (إِذاً, فىِ)
+  counts as a miss for engine and model alike — most of the engine's 111 «certain» misses on DEV are these (read by eye on DEV rows).
+
+**For the owner — the full training on a free GPU** (`tools/ml/ft_colab.ipynb`; he offered). Upload ONE file, `qissa_ft_bundle_main.zip`
+(2.1 MB: `ft_train.py`, `train.jsonl` of the main sources, `dev.jsonl`; the TEST is not in it) to Colab / Kaggle with a T4 GPU, run the
+cells (all 12 layers trained, batch 32, 4 passes, resumable; expected minutes per pass — not measured), download ONE file,
+`qissa_run_main.zip` (≈ 220 MB: `model.pt` in half precision, `log.jsonl`, `args.json`) and send it back; `ft_eval.py` then repeats the
+table above here. The experiment bundle with Tashkeela (7.1 MB) is a second, optional cell. The PyTorch script is the one the pilot ran; its notebook options (all layers, half-precision file, stop and continue, reading the file back) were run for a few steps on the CPU; **the GPU path itself (mixed precision) could not be run here.**
+
+**What it would take to ship (one measured point: `ft_export.py`, Run M, 200 DEV sentences of 13.8 words / 20 sub-tokens, ONE thread,
+onnxruntime 1.32 native, load 9.5 — under load).** float32 ONNX 434.3 MB, 81.7 ms a sentence (median; p90 118.6), endings identical to
+PyTorch; 8-bit weights (dynamic quantisation) **109.4 MB** (67.5 MB gzip), **25.7 ms** (p90 37.8) — but 6.6 % of the endings change and
+the accuracy on those sentences falls 89.81 → 88.05 %: naive 8-bit costs about what the ranking's margin can spare, so a shipped
+8-bit model needs quantisation-aware care or half precision (≈ 217 MB, not measured). ESTIMATES, not measured: onnxruntime-web (WASM, one thread) on a
+phone is commonly 2–5× slower than native here, so ≈ 50–250 ms a sentence; the download is 7× the whole app's bodies (14.6 MB gzip) and
+needs ≈ 250–300 MB of memory. So on the device it is a distilled small student (a 4–6-layer model of 10–25 MB, to be trained from this
+one) or an optional download; on a server one CPU thread reads 12–40 sentences a second. No phone was measured.
+
+**Design points argued.** (1) The ranking should be the first use, on OPEN words only at first (TAU 0.2), with likely words left to the
+engine until the full training shows a model that is at least the engine's equal there. (2) The «own checker» is not ready: say so in
+the UI or leave it out; the honest product of this round is a better first choice on the words the engine itself leaves open. (3) The
+ending head is fed by the stories and the owner's records well enough that GPL data is not needed for his register — the shippable arm
+is not the weaker one on the owner's sets. (4) The candidates' ceiling (right-or-offered 98.4 % on TEST, 90.75 % on typed examples) is
+the engines' to raise; the model cannot. (5) More owner-checked sentences are worth more than more Tashkeela: 138 records were read 3×
+a pass and the owner slice gained most.
+**Not done / not verified:** the GPU run; the per-letter vowelling head; taṣrīf (root / form / bāb) heads; a second seed; kanal's second
+check; a phone; the role comparison with the book's alternatives; a TAU for roles; the locked sets (untouched by design). New checks / pins: none.
