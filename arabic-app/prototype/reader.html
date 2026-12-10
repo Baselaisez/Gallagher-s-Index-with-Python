@@ -11130,7 +11130,7 @@ function renderIshtOut(){
     for (const f of fam) {
       if (f.bab !== last) { last = f.bab; const B = L.babs[String(f.bab)] || {}; h += `<tr class="isht-bab"><td colspan="3"><span lang="ar" dir="rtl">${E(f.verb.lemma)}</span> — ${E(FahmEngine.sense(f.verb.gloss, tr ? "tr" : "en"))}${B.name ? ` · ${E(tr ? B.name.tr : B.name.en)}` : ""}</td></tr>`; }
       const role = L.roles[f.roles[0]] || {};
-      h += `<tr><td class="ar" lang="ar"><button class="isht-pick" data-isht="${E(f.shown)}" lang="ar" dir="rtl">${E(f.shown)}</button></td><td class="rule"><span class="ar" lang="ar">${E(role.ar || "")}</span></td><td class="rule">${E((tr ? f.gloss.tr : f.gloss.en) || "")}${f.tend && f.tend.rule && f.tend.said ? `<div class="isht-tend ${f.tend.agrees ? "yes" : "no"}">${(f.tend.agrees ? ui().ishtTendYes : ui().ishtTendNo).replace("{shape}", `<span lang="ar" dir="rtl">${E(f.tend.expect)}</span>`).replace("{pct}", Math.round(f.tend.rule.confidence * 100)).replace("{n}", f.tend.rule.support)}</div>` : ""}</td></tr>`;
+      h += `<tr><td class="ar" lang="ar"><button class="isht-pick" data-isht="${E(f.shown)}" lang="ar" dir="rtl">${E(f.shown)}</button></td><td class="rule"><span class="ar" lang="ar">${E(role.ar || "")}</span></td><td class="rule">${E((tr ? f.gloss.tr : f.gloss.en) || "")}${f.tend && f.tend.rule && f.tend.said ? `<div class="isht-tend ${f.tend.agrees ? "yes" : "no"}">${(f.tend.agrees ? ui().ishtTendYes : ui().ishtTendNo).replace("{shape}", `<span lang="ar" dir="rtl">${E(f.tend.expect)}</span>`).replace("{pct}", Math.round(f.tend.rule.confidence * 100)).replace("{n}", f.tend.rule.support)}</div>` : ""}${(() => { try { return Lamiyya371.tendHtml(f.tend); } catch (e) { return ""; } })() /* (v371-S) the Lāmiyya's qiyās beside the shelf's tendency */}</td></tr>`;
     }
     out.innerHTML = h + `</table>`;
   } else {
@@ -55878,6 +55878,128 @@ I.read = function (lineAr, w0) { const out = r0.apply(this, arguments);
   Murib.line.inner369 = L0;   /* the post-passes keep the function they wrap (v368-Q walks the chain to find Qatr368's) */
 })();
 /* ==== v370-Sh END ==== */
+/* ==== v371-S BEGIN · Lāmiyyat al-Afʿāl — Ibn Mālik's matn with Baḥraq's «فتح الأقفال» (al-Sharḥ al-Kabīr, Shamela 133416; CLAUDE.md
+   «v371-S»). The rules the matn states that the ṣarf engines lacked, each citing its anchor (an id of content/rules/coverage_lamiyya.json
+   = the line of research/sources/lamiyyat-al-afal-bahraq-src.txt that quotes the verse) and the printed page; the check «v371-S — the
+   Lāmiyya's rules» asserts every cited verse verbatim in the source and runs each rule on the book's examples and on a control.
+   Lamiyya371.off = true switches the two wrappers off (the learning lab's bāb badge, the maṣdar row's tendency).
+   R1 qiyas()  — the muḍāriʿ's ʿayn of a Form I verb by class (lam:L178 فَعُلَ / فَعِلَ; lam:L189 / L183 the heard فَعِلَ; lam:L211 kasr for the
+                 wāw fāʾ, the yāʾ ʿayn, the yāʾ lām and the doubled lāzim; lam:L270 the doubled transitive ḍamm; lam:L388 ḍamm for the wāw
+                 ʿayn or lām; lam:L426 / L453 fatḥ for a throat ʿayn or lām; lam:L488 otherwise kasr or ḍamm).
+   R2 masdar() — the Form I maṣdar by qiyās (lam:L959 فَعْل of the transitive; فُعُول of the lāzim فَعَلَ, short of the voice / the illness / the
+                 flight; lam:L977 فَعَل of the lāzim فَعِلَ; lam:L983 فَعَالَة / فُعُولَة of فَعُلَ).
+   R4 sjMajhul — the past passive of the hollow verb and of فَاعَلَ (lam:L790, lam:L776): بِيعَ، اُخْتِيرَ، قُوتِلَ (below the object).
+   R3 mafala() — the land where a thing abounds: مَفْعَلَة from a three-letter noun (lam:L1186 «كمثل مسبعة»), never from more (lam:L1194).
+   A rule the letters cannot decide (the mughālaba of lam:L417, a verb's meaning — a voice, an illness, a craft) is NAMED in `unless`, never applied.
+   The heard lists of فَعِلَ (lam:L183, lam:L189) are the verses' own words read as roots — our reading, review pending. */
+const Lamiyya371 = {
+  off: false,
+  G: new Set("ءهعحغخ"),
+  W(c){ return c === "و" || c === "ي"; },
+  rs(root){ const k = IlalEngine.rootKey(Array.isArray(root) ? root.join("") : root); return k.length === 3 ? k.split("") : null; },
+  /* lam:L183 «وجهان فيه من أحسب مع وغرت وحر ... ت أنعم بئست يئست أوله يبس وهلا» — فَعِلَ with both يَفْعَلُ and يَفْعِلُ;
+     lam:L189 «وأفرد الكسر فيما من ورث وولى ... ورم ورعت ومقت مع وفقت حلا» + «وثقت مع وري المخ» — يَفْعِلُ alone (p. 60–62) */
+  HEARD_BOTH: ["حسب", "وغر", "وحر", "نعم", "بءس", "يءس", "وله", "يبس", "وهل"],
+  HEARD_KASR: ["ورث", "ولي", "ورم", "ورع", "ومق", "وفق", "وثق", "وري"],
+  CITE: { u: ["lam:L178", 60], i: ["lam:L178", 60], iBoth: ["lam:L183", 60], iKasr: ["lam:L189", 61], kasr: ["lam:L211", 65], gemMuta: ["lam:L270", 78],
+    damm: ["lam:L388", 92], gutt: ["lam:L426", 99], guttCond: ["lam:L453", 106], either: ["lam:L488", 113], mughalaba: ["lam:L417", 98],
+    msMuta: ["lam:L959", 181], msLazimA: ["lam:L959", 181], msVoice: ["lam:L975", 184], msLazimI: ["lam:L977", 184], msU: ["lam:L983", 185],
+    msIll: ["lam:L997", 187], msFlight: ["lam:L1000", 187], msCraft: ["lam:L1005", 188], mafala: ["lam:L1186", 216], mafala4: ["lam:L1194", 217] },
+  cite(k){ const c = this.CITE[k]; return { id: c[0], page: c[1] }; },
+  /* R1. opt.mazi: the māḍī's ʿayn — "a" (فَعَلَ), "i" (فَعِلَ), "u" (فَعُلَ); opt.lazim: true / false / null (unknown). Returns the bābs (the
+     table's numbers: 1 نَصَرَ, 2 ضَرَبَ, 3 فَتَحَ, 4 عَلِمَ, 5 حَسُنَ, 6 حَسِبَ) the qiyās gives first, the ones it also allows, and the rule. */
+  qiyas(root, opt = {}){
+    const R = this.rs(root); if (!R) return null; const [f, a, l] = R, key = R.join(""), mazi = opt.mazi || "a";
+    const out = (babs, also, rule, unless) => ({ babs, also: also || [], rule, ...this.cite(rule), unless: unless || [] });
+    if (mazi === "u") return out([5], [], "u");
+    if (mazi === "i") return this.HEARD_KASR.includes(key) ? out([6], [], "iKasr") : this.HEARD_BOTH.includes(key) ? out([4, 6], [], "iBoth") : out([4], [], "i");
+    const unl = ["mughalaba"];   // فَاعَلَنِي فَفَعَلْتُهُ أَفْعُلُهُ: the meaning, not the letters (lam:L417)
+    if (a === l && !this.W(a)) {   // the doubled: lāzim kasr (L211), transitive ḍamm (L270); the heard exceptions stay the shelf's
+      if (opt.lazim === true) return out([2], [], "kasr", unl);
+      if (opt.lazim === false) return out([1], [], "gemMuta", unl);
+      return out([1, 2], [], "gemMuta", unl);
+    }
+    if (l === "ي") return this.G.has(a) ? out([3], [2], "gutt", ["famous"].concat(unl))   // سَعَى يَسْعَى (L426); بَغَى يَبْغِي is the famous kasr (L453)
+                                         : out([2], [], "kasr", unl);                     // رَمَى يَرْمِي، أَتَى يَأْتِي، and the lafīf: رَوَى يَرْوِي، طَوَى يَطْوِي (L211)
+    if (a === "و") return out([1], [], "damm");              // قَالَ يَقُولُ (L388) — the weak ʿayn decides before a throat lām (رَاحَ يَرُوحُ)
+    if (a === "ي") return out([2], this.G.has(l) ? [3] : [], "kasr");   // بَاعَ يَبِيعُ، ضَاعَ يَضِيعُ (L211)
+    if (l === "و") return out([1], [], "damm", unl);         // دَعَا يَدْعُو (L388), a throat ʿayn notwithstanding
+    if (f === "و") return out([2], this.G.has(a) || this.G.has(l) ? [3] : [], "kasr", unl);   // وَعَدَ يَعِدُ (L211); وَضَعَ يَضَعُ, the throat letter's fatḥ, is allowed beside it (L426)
+    if (this.G.has(a) || this.G.has(l))                       // سَأَلَ يَسْأَلُ (L426) — unless doubled or famous with kasr / ḍamm (L453: يَدْخُلُ)
+      return out([3], [1, 2], "gutt", ["famous"].concat(unl));
+    return out([1, 2], [], "either", ["famous"].concat(unl));       // «فاكسر أو اضمم» (L488)
+  },
+  /* R2. The Form I maṣdar's shape by qiyās: opt.mazi as above, opt.lazim. `unless` names the meanings that move it (the book's own list). */
+  masdar(opt = {}){
+    const m = opt.mazi || "a", o = (shapes, rule, unless) => ({ shapes, rule, ...this.cite(rule), unless: unless || [] });
+    if (m === "u") return o(["فَعَالَة", "فُعُولَة"], "msU");
+    if (opt.lazim === false) return o(["فَعْل"], "msMuta");
+    if (opt.lazim !== true) return null;
+    if (m === "i") return o(["فَعَل"], "msLazimI", ["colour"]);   // a colour: فُعْلَة (the commentary, p. 185)
+    return o(["فُعُول"], "msLazimA", ["voice", "illness", "flight", "craft"]);
+  },
+  /* R3. مَفْعَلَة of a three-letter noun: the land where it abounds (مَسْبَعَة، مَأْسَدَة). A weak letter is left to the books (null). */
+  mafala(root){
+    const R = this.rs(root); if (!R || R.some(c => this.W(c))) return null;
+    const [f, a, l] = R; let w = "مَ" + f + "ْ" + a + "َ" + l + "َةٌ";
+    try { w = sjSeatHamza(w); } catch (e) {}
+    return { out: w.normalize("NFC"), ...this.cite("mafala") };
+  },
+  // the bāb number → the māḍī's vowel
+  maziOf(bab){ return bab === 4 || bab === 6 ? "i" : bab === 5 ? "u" : "a"; },
+  /* the shelf against R1 / R2: every Form I verb the corpus recites (IlalEngine.babOf / corpusIndex), its transitivity read as tendency()
+     reads it (a recited ism mafʿūl). Returns {r1: {n, agree, contra: [...]}, r2: {n, agree, contra: [...]}} — the hoca's list. */
+  shelf(){
+    if (this._shelf) return this._shelf;
+    const r1 = { n: 0, agree: 0, contra: [] }, r2 = { n: 0, agree: 0, other: 0, contra: [] }, seen = new Set();
+    let idx = []; try { idx = RootFinder.corpusIndex(); } catch (e) {}
+    for (const v of idx) {
+      if (!v.m || v.m.jamid) continue; const R = this.rs(v.root); if (!R) continue;
+      const at = (() => { try { return sjAttested(v.m); } catch (e) { return null; } })(); if (!at || at.form !== "I" || !at.bab) continue;
+      const key = R.join("") + "|" + at.bab; if (seen.has(key)) continue; seen.add(key);
+      const lazim = (v.m.maful || v.m.ismMaful) ? false : true, mazi = this.maziOf(at.bab);
+      const q = this.qiyas(R, { mazi, lazim }); r1.n++;
+      if (q.babs.includes(at.bab) || q.also.includes(at.bab)) r1.agree++;
+      else r1.contra.push({ root: R.join(" "), bab: at.bab, mazi: sjN((v.m.mazi || [])[0] || ""), mudari: sjN((v.m.mudari || [])[0] || ""), want: q.babs, rule: q.rule, id: q.id, lazim });
+      const ms = String(v.m.masdar || "").trim(); if (!ms) continue;
+      const shapes = IshtiqaqEngine.alts(ms).map(x => IshtiqaqEngine.shapeOf(x, R)).filter(Boolean), qm = this.masdar({ mazi, lazim }); if (!qm || !shapes.length) continue;
+      r2.n++; const F = s => IshtiqaqEngine.fold(s).replace(/[ًٌٍ]/g, "").replace(/ة$/, "ة");
+      if (shapes.some(s => qm.shapes.some(x => F(x) === F(s)))) r2.agree++;
+      else { r2.other++; if (r2.contra.length < 400) r2.contra.push({ root: R.join(" "), bab: at.bab, masdar: ms, shape: shapes[0], want: qm.shapes, rule: qm.rule, lazim, unless: qm.unless }); }
+    }
+    return (this._shelf = { r1, r2 });
+  },
+  // the learning lab's bāb badge: one line under the shelf's answer or the model's guess — what the Lāmiyya's qiyās gives for the root
+  // (as فَعَلَ, transitivity unknown), with the verse's place. Read only; nothing is guessed that the line does not say.
+  badgeHtml(rootLetters){
+    const R = this.rs(rootLetters); if (!R) return ""; const q = this.qiyas(R, { mazi: "a", lazim: null }); if (!q) return "";
+    const u = ui(), E = escapeAttr, nm = b => BabModel.NAMES[BabModel.BAB_KEY[b]].ar;
+    return `<div class="learn-badge lam371"><span lang="ar" dir="rtl">لَامِيَّةُ الْأَفْعَالِ</span> · ${E(u.lam371Qiyas)} ${q.babs.map(b => `<span class="ts-chip"><span lang="ar">${nm(b)}</span></span>`).join("")}`
+      + (q.also.length ? ` <small>${E(u.lam371Also)} ${q.also.map(b => `<span lang="ar">${nm(b)}</span>`).join("، ")}</small>` : "")
+      + ` <span class="learn-meta">${E(u.lam371Page.replace("{p}", q.page))}${q.unless.length ? " · " + E(u.lam371Unless) : ""}</span></div>`;
+  },
+  tendHtml(t){
+    if (!t || !t.lam371) return ""; const L = t.lam371, u = ui(), E = escapeAttr;
+    return `<div class="isht-tend lam371 ${L.agrees ? "yes" : "no"}">${E((L.agrees ? u.lam371MsYes : u.lam371MsNo).replace("{shape}", L.shapes.join(" / ")).replace("{p}", L.page))}</div>`;
+  },
+};
+/* R4 (lam:L790 «وما لِفَا نحو باع اجعل لثالث نحو اختار وانقاد كاختير الذي فضلا», p. 158; lam:L776, p. 157). The past passive of a hollow
+   verb and of فَاعَلَ: the vowel rule (sjMajhul0: «ضُمَّ أَوَّلُهُ وَكُسِرَ مَا قَبْلَ آخِرِهِ», stepping back over a madd alif) leaves a kasra or a
+   ḍamma in front of the alif — بِاعَ، اُخْتِارَ، اُنْقِادَ، قُاتِلَ — a spelling Arabic never writes. The book: the fāʾ of بَاعَ takes the kasra with
+   its yāʾ (بِيعَ، قِيلَ), and so does the THIRD letter of اِخْتَارَ / اِنْقَادَ (اُخْتِيرَ، اُنْقِيدَ); the alif of فَاعَلَ after the ḍamma is a wāw
+   (قُوتِلَ — the commentary on lam:L776). Only those two impossible pairs are rewritten; every other output is the rule's own. */
+{ const MJ0 = sjMajhul; sjMajhul = function (cell, past) { const v = MJ0(cell, past); if (!past || typeof v !== "string" || Lamiyya371.off) return v;
+    if (!/[ُِ]ا/.test(v)) return v; return v.replace(/ِا(?![ًٌٍَُِّْ])/g, "ِي").replace(/ُا(?![ًٌٍَُِّْ])/g, "ُو").normalize("NFC"); }; }
+{ const B0 = BabModel.labBadge; BabModel.labBadge = function (rootLetters) { const h = B0.call(this, rootLetters); if (Lamiyya371.off) return h; let x = ""; try { x = Lamiyya371.badgeHtml(rootLetters); } catch (e) {} return h + x; }; }
+{ const T0 = IshtiqaqEngine.tendency; IshtiqaqEngine.tendency = function (v, R) { const t = T0.call(this, v, R); if (Lamiyya371.off || !t) return t;
+    try { const q = Lamiyya371.masdar({ mazi: t.feats.mazi, lazim: t.feats.transitive === "no" }); if (q) { const F = s => IshtiqaqEngine.fold(s);
+      t.lam371 = { shapes: q.shapes, page: q.page, id: q.id, unless: q.unless, agrees: !!t.said && q.shapes.some(x => F(x) === F(t.said)) }; } } catch (e) {}
+    return t; }; }
+Object.assign(L.en, { lam371Qiyas: "the qiyās gives", lam371Also: "also allowed:", lam371Page: "Lāmiyya, p. {p}", lam371Unless: "unless the meaning or a heard form says otherwise",
+  lam371MsYes: "the Lāmiyya's qiyās is {shape} (p. {p}) — the recited maṣdar agrees", lam371MsNo: "the Lāmiyya's qiyās is {shape} (p. {p}) — the recited maṣdar is heard otherwise" });
+Object.assign(L.tr, { lam371Qiyas: "kıyas şunu verir:", lam371Also: "şu da caiz:", lam371Page: "Lâmiyye, s. {p}", lam371Unless: "mânâ ya da semâî bir kalıp başka demiyorsa",
+  lam371MsYes: "Lâmiyye'nin kıyası {shape} (s. {p}) — rivayet edilen masdar uyuyor", lam371MsNo: "Lâmiyye'nin kıyası {shape} (s. {p}) — rivayet edilen masdar semâî olarak başka" });
+/* ==== v371-S END ==== */
 // ── v366-D BEGIN · design: visuals that carry meaning (CLAUDE.md «v366-D»). Each picture reads data the app already keeps and is built when
 // its page opens; the door pays only a span in each level chip. CSS: «v366-D» at the end of the main <style>.
 function ladder366(lv){ const n = Math.min(6, Math.max(1, Math.round(+lv) || 1)); return `<span class="lad366" style="--n:${n}" data-lv="${n}" aria-hidden="true"></span>`; }

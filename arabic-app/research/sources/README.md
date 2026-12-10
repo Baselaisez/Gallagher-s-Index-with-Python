@@ -516,3 +516,16 @@ this file by script and proved a substring of it by the smoke check «v365 — �
   LETTERS are the witness; the vowels are shown as the e-text has them and declared so. The e-text drops some entry headings (آ, أيا,
   أجل run inside one line; «يا» has none) — the map `content/rules/toc_mughni.json` (v368-M) places each entry by the book's own
   first words. Never corrected.
+
+### v371-S — Baḥraq's «فتح الأقفال وحل الإشكال بشرح لامية الأفعال» (`lamiyyat-al-afal-bahraq-src.txt`)
+
+- `lamiyyat-al-afal-bahraq-src.txt` — Jamāl al-Dīn Muḥammad b. ʿUmar Baḥraq al-Yamanī (869–930 AH), «فتح الأقفال وحل الإشكال بشرح لامية
+  الأفعال», known as al-Sharḥ al-Kabīr, on Ibn Mālik's Lāmiyyat al-Afʿāl (the ṣarf of the verb in a qaṣīda rhyming in ـلا); ed. Muṣṭafā al-Naḥḥās,
+  Kuwait University, Faculty of Arts, 1414 / 1993. Shamela book 133416 (the owner's link, 2026-12-10), https://shamela.ws/book/133416/1 to /199 —
+  whole: the author's muqaddima and the matn's five bābs (the bare verb and its muḍāriʿ; the augmented verb; the participles; the maṣādir; the
+  مَفْعَل / مَفْعِل with the noun of the tool), printed pp. 23–221 («ترقيم الكتاب موافق للمطبوع» — the page divs' own numbers = printed). Fetched one
+  page at a time with pauses; built by `tools/authoring/lamiyya_src.py` (a wrapper of `shamela_src.py`; house format `=== p. <shamela page> (<printed
+  page>) [<Shamela's section>] ===`, matn then «--- hashiya ---» and the editor's notes). The e-text is mostly UNVOWELLED; the matn stands in
+  «( … ... … )» — a whole bayt, or a hemistich with the other half dotted out where the commentary takes the verse in pieces; some hemistichs stand
+  without parentheses. The commentator quotes his own lines too («وقد نظمت ذلك فقلت»). Never corrected. Ledger: `content/rules/coverage_lamiyya.json`
+  (v371-S). Rights of the Shamela edition: to be checked by the owner.
