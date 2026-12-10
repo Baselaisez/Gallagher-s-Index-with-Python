@@ -170,7 +170,6 @@ S1 = [
 CHAPS = [S1]
 NEW_GLOSS = {
  "aslafa": NV("أَسْلَفَ", "س ل ف", "IV", "to set down before, to mention earlier", "önceden kaydetmek, daha önce anmak", level=5),
- "furusiyya": NN("فُرُوسِيَّة", "ف ر س", "horsemanship, knightly prowess", "binicilik, süvarilik", level=5),
  "muthanna-name": NP("الْمُثَنَّى", "al-Muthannā — a man's name (here the father of Muḥammad ibn al-Muthannā, Abū Mūsā al-ʿAnazī)", "el-Müsennâ — erkek adı (burada Muhammed b. el-Müsennâ'nın babası)", level=5),
  "mutamir": NP("مُعْتَمِر", "Muʿtamir — a man's name (here Muʿtamir ibn Sulaymān al-Taymī of Baṣra)", "Mu'temir — erkek adı (burada Basralı Mu'temir b. Süleymân et-Teymî)", level=5),
  "istaffa": NV("اِصْطَفَّ", "ص ف ف", "VIII", "to stand in rows, to line up (for battle)", "saf tutmak, (savaş için) dizilmek", level=5),
@@ -182,11 +181,13 @@ NEW_GLOSS = {
 V_NEW = {
  "aslafa": SG.derived(SG.B4, SG.W4, "ُ", "أَسْلَف", "سْلِف", "أَسْلِف", "إِسْلَاف", "مُسْلِف", "مُسْلَف", "أُسْلِفَ", "يُسْلَفُ", "أَسْلَفَ الشَّيْءَ يُسْلِفُهُ إِسْلَافًا: قَدَّمَهُ."),
  "istaffa": SG.derived_hollow(SG.B8 + " — مُضَاعَفٌ", SG.W8, "َ", "اِصْطَفّ", "اِصْطَفَف", "صْطَفّ", "صْطَفِف", "اِصْطَفّ", "اِصْطَفِف", "اِصْطِفَاف", "مُصْطَفّ", None, None, None,
-                              "مِنْ بَابِ الِافْتِعَالِ، مُضَاعَفٌ: اصْطَفَّ الْقَوْمُ: قَامُوا صَفًّا؛ تُبْدَلُ تَاءُ الِافْتِعَالِ طَاءً بَعْدَ الصَّادِ، وَيُفَكُّ الْإِدْغَامُ عِنْدَ السُّكُونِ: اصْطَفَفْنَا."),
+                              "مِنْ بَابِ الِافْتِعَالِ، مُضَاعَفٌ: اصْطَفَّ الْقَوْمُ: قَامُوا صَفًّا؛ تُبْدَلُ تَاءُ الِافْتِعَالِ طَاءً بَعْدَ الصَّادِ، وَيُفَكُّ الْإِدْغَامُ قَبْلَ ضَمِيرِ الرَّفْعِ الْمُتَحَرِّكِ: اصْطَفَفْنَا؛ وَفِي الْمَجْزُومِ وَالْأَمْرِ الْإِدْغَامُ وَالْفَكُّ: لَمْ يَصْطَفَّ وَلَمْ يَصْطَفِفْ."),
  "kaa": SG.hollow1("daraba", "أَجْوَفُ يَائِيٌّ", "كَاع", "كِع", "كِيع", "كِع", "كِيع", "كِع", "كَيْع", "كَائِع", None, None, None, "كَاعَ يَكِيعُ كَيْعًا: جَبُنَ وَنَكَصَ."),
 }
 V_NEW["istaffa"]["amr"][0] = "اِصْطَفَّ"   # the shelf's doubled imperative is the merged form (فِرَّ، أَحِلَّ), as the conjugator builds it
-GLOSS_HERE = {"muhammad": ("Muḥammad — here Muḥammad ibn al-Muthannā, the Baṣran master", "Muhammed — burada Basralı hadis hocası Muhammed b. el-Müsennâ"),
+V_NEW["istaffa"]["majzum"] = "يَصْطَفَّ"; V_NEW["istaffa"]["majzum2"] = "تَصْطَفَّ"   # (v371-J) and so is its jussive: every doubled verb on the shelf stores both merged (يَرُدَّ / رُدَّ، يَخْتَصَّ / اِخْتَصَّ); the fakk is the other dialect (ʿIzzī: «لَمْ يَمُدَّ … وَلَمْ يَمْدُدْ بِفَكِّ الْإِدْغَامِ»)
+GLOSS_HERE = {"furusiyya": ("horsemanship, knightly prowess", "binicilik, süvarilik"),   # (v371-J) the key the Sīra (ch. 119) coined first for the same lemma — reused, this story's gloss kept
+              "muhammad": ("Muḥammad — here Muḥammad ibn al-Muthannā, the Baṣran master", "Muhammed — burada Basralı hadis hocası Muhammed b. el-Müsennâ"),
               "sinan-name": ("Sinān — here the father of ʿAbd Allāh ibn Sinān", "Sinân — burada Abdullah b. Sinân'ın babası"),
               "sulayman": ("Sulaymān — here the father of Muʿtamir (Sulaymān al-Taymī)", "Süleymân — burada Mu'temir'in babası (Süleymân et-Teymî)"),
               "jam": ("a host, a gathered force; dual الْجَمْعَانِ: the two armies", "toplanmış kalabalık, ordu; ikili «el-cem'ân»: iki ordu"),

@@ -21492,3 +21492,38 @@ after it. Measured before / after on the page (scratch `probe_all.js`, and `tool
   wave 180 (the typed battery) | the drill checks; no locked check matched; 70 checks, 19:18–19:35 UTC, load 0.8–1.4): 62 PASS, then v342 / v336-Sh / the two v332 PASS after
   the cite and the conversions above; still FAIL: the v371-P gauge (above) and the three sarfAudit checks (above). The speed checks of the subset (v358, v362 with v371-W) PASS.
   `local_gate.sh --quick` OK.
+
+## v371-J — the case gauge judged, the doubled jussive (2026-12-10)
+Worktree `tmp/j371` on the merged tree f41d0ca, scratch `v371/j/` (PROGRESS.md; `dumpat.js` + `pgauge.py` = the case dump and the second gauge on ANY commit's
+reader.html, from the page's own claims; `mktriage.py` / `mkfile.py` build the triage file). Two failing checks brought to a pass by judging records.
+- **Check 1 — the doubled jussive** (sarfAudit: v345-Q typed iʿlāl road, v333 Sarf lab, v333 Tawkīd nūn lab). The import's «istaffa» (اِصْطَفَّ, VIII) stored its
+  jussive UNMERGED (يَصْطَفِفْ; the audit's line reads «derived ≠ stored», so the merged يَصْطَفَّ was sarfDerive's). The shelf's convention, counted: all 488 paradigms of
+  doubled roots that can merge (Forms I, III, IV, VI, VII, VIII, X, 95 packages) store the jussive AND the imperative merged, and sarfDerive builds both merged — the
+  entry now does too (`author_siyar_al_mubariz_bi_tarasus.py`; its note: «وَفِي الْمَجْزُومِ وَالْأَمْرِ الْإِدْغَامُ وَالْفَكُّ»; both are the books': ʿIzzī «لَمْ يَمُدَّ … وَلَمْ يَمْدُدْ
+  بِفَكِّ الْإِدْغَامِ», Ibn ʿAqīl «وأما الامر والمضارع المجزوم بالسكون فيجوز فيهما الفك والإدغام»). The one older departure, for the owner: talkhis-al-miftah «massa» stores
+  the jussive يَمْسَسْ (the book's «لَمْ تَمْسَسْهُ») and the imperative مَسَّ (sarfDerive builds no paradigm for it, so the audit skips it). The rebuild needed «furusiyya»
+  (the Sīra coined it first, ch. 119, same lemma): reused with this story's gloss (GLOSS_HERE). The three checks PASS.
+- **The owner's word on «istafta»** (wasiyyat-abi-yusuf-l5): root ف ت ي → ف ت و (the package's glossary.json is its own source; no script writes it); the accepted
+  line in `content/inventory-accepted.jsonl`; the v371-E4 lab pin for اِسْتَفْتَى is now «ف ت و|X|» (no other package root left for rootWas371).
+- **Check 2 — the case gauge** («v371-P — the case engine's twins agree», its second gauge). `tools/case_agree.py --hoca F` is the listing (id, row, word, claim, line,
+  family, stage, the line's text with `case_page371.js --ar`). Today's 58 (imports 39, al-Nadwī 113–125 19), each read: **17 A** — one slip of the import kit: a line for
+  a fused وَ / فَ opens with the kit's «الْوَاوُ عَاطِفَةٌ، وَ<stem> …» and the author wrote the letter again («… وَلَا الْوَاوُ حَالِيَّةٌ، وَلَا حَرْفُ نَفْيٍ» — one letter, two functions)
+  or the stem again («وَقَدْ قَدْ حَرْفُ تَحْقِيقٍ»). The slip stood on **43 lines** of the twenty imports; `imports371_common.own_letter()` keeps the author's own opening
+  (ar / en / tr), a doubled stem written once; nothing else in any token moved. After it 47 on today's content, **38 E, 9 K** (ḥīna before a built verb ×3, maṣdarī «مَا»,
+  «لَمَّا», «إِذَا» of surprise ×3, «وَمَا عَلَيَّ»), none undecided — `research/story-audit-triage-delta-case371.json` (engine «case371»; `judged` A/E/K, `verdict` L/E/C for v342;
+  every cite verbatim at its line). The E's in short: the elative read as a Form IV past (7), a noun as a past verb (حَقَّهُ، وَلَدَهُ، أَوَّلَ), the diptote's fatḥa in jarr (3),
+  the plural / dual yāʾ by office (4), the munādā muḍāf (3), «مَا» noun / letter (3), the page's line reader (حَرْف the noun; «في محل» of the clause).
+- **The older shelf's +4** (1,165 / 80,181 at the pin 4a35f67 → 1,169 / 80,209), measured on every merge's reader: w371 (al-Nadwī 113–125) +6 — the Sīra's new keys are
+  homographs (ama-v أَعْمَى ×2, daraba-partner وَضَارِبِ, faris-ant فَارِسَ, fijar الْفُجَّارَ; وَأُمِّي moved with the corpus); a371 +1 (haza → وَحُزْنِي); **v371-E4's Fil371 +8 / −11**
+  (+24 judged): سَفِهَ and فَسَقَ are the engine now RIGHT and the OLDER LINES wrong (al-usul-al-munifa 20:s12, 25:s13 — for the owner); **six are a regression of Fil371**
+  («a verb by its SEAT and its SHAPE»), the line right: تَعَاوَرُهُ (antara 8:s4, agreed before), عِمْرَانَ through «بِنْتُ» read as a verb (zakariyya 1:s2, agreed before),
+  عَارُوهَا (marah 1:s3), أَيَّمَا (harith 6:s1), وَرَبَّكُمْ ×2 (qisas-4 43:s6, 44:s7) — for the engines agent; v371-Q, v371-G: none. In the triage file's «older».
+- **The pin** (rate371, measured after the refit): 1,216 / 83,064 (was 1,165 / 80,181); every disagreement above the old pin is a judged E / K of today's content or an
+  explained older record. The check now also LISTS the disagreements and fails on any not judged in `research/case-hoca-v371.json` (the pin's 1,165) or the v371-J file.
+- **Refit** once after the last content edit (24 min, exit 0): irab model 2,504 weights / 84,278 rows, held-out 65.49 / 80.62; bāb 61.2 % (top-2 82.3 %); figures top-3
+  23.3 %; drills 9,217 — no generated file changed. Every `--check` gate OK; inventory: iʿrāb 0 / glossary 1 (wasiyyat-abi-yusuf-l5, accepted) on older stories.
+- **Gate.** `local_gate.sh --quick` OK. Smoke subset (`SMOKE_ONLY` = v345-Q iʿlāl road | v333 | v371-P twins | v371-T ṣarf twins | v371-Q | v371-A | v371-E4 lab | v371-G |
+  v359 | v356 | v358 | v339 | v345* | v353-I | v342 triaged | the drill garden | wave 180; no locked check matched; 52 checks): 51 PASS, the case gauge at 1,216 / 83,064
+  under its new pin, the claim and sign twins 0 / 100,414. **FAIL: v371-Q**, the Qawāʿid checker's shelf false alarms 50 / 8,128 against its pin 45 / 8,128 — and the
+  SAME on the merged tree f41d0ca before any edit here (SMOKE_READER = its reader: 50 / 8,128, the same by rule: mudafIlayh 11, jarrAmil 20, mamnuJarr 5, shart 6, jazm 2,
+  jarr 4, nunKept 1, maful 1). Not this round's: v371-Q pinned 45 before v371-G merged; for whoever owns that check (read the 5 new alarms, or re-pin by rate371).
