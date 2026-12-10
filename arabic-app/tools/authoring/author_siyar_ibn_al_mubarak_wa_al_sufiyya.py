@@ -154,7 +154,8 @@ NEW_GLOSS = {
  "tast": NN("طَسْت", "ط س ت", "a basin, a large bowl (a Persian loan)", "leğen, büyük tas (Farsçadan)", level=5),
  "mindil": NN("مِنْدِيل", "ن د ل", "a cloth, a kerchief", "mendil, örtü", level=5),
 }
-GLOSS_HERE = {"hakim-ruler": ("al-Ḥākim — here the by-name of Abū ʿAbd Allāh al-Naysābūrī (d. 405 AH), the ḥadīth master", "el-Hâkim — burada hadis hâfızı Ebû Abdullah en-Nîsâbûrî'nin (ö. 405) lakabı"),
+GLOSS_HERE = {"nafir": ("the call to arms; the body of men who go out to fight", "sefer çağrısı, nefîr; savaşa çıkan topluluk"),   # (v371-J) the key's first holder's gloss (siyar-ibn-al-mubarak), as this package was built; a later holder's own gloss no longer wins the tie
+              "hakim-ruler": ("al-Ḥākim — here the by-name of Abū ʿAbd Allāh al-Naysābūrī (d. 405 AH), the ḥadīth master", "el-Hâkim — burada hadis hâfızı Ebû Abdullah en-Nîsâbûrî'nin (ö. 405) lakabı"),
               "muhammad": ("Muḥammad — here Muḥammad ibn Aḥmad ibn ʿUmar and Muḥammad ibn al-Mundhir", "Muhammed — burada Muhammed b. Ahmed b. Ömer ve Muhammed b. el-Münzir"),
               "ahmad": ("Aḥmad — here the father of Muḥammad ibn Aḥmad", "Ahmed — burada Muhammed b. Ahmed'in babası"),
               "umar": ("ʿUmar — a diptote name; here three men of the isnād", "Ömer — gayr-i munsarif ad; burada isnaddaki üç kişi"),

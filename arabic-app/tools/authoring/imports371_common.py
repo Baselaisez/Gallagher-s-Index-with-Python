@@ -127,8 +127,38 @@ def witness_diff(slug):
     return out
 
 # ---- the finish ------------------------------------------------------------------------------------------------------
+def own_letter(CHAPS):
+    """(v371-J) a line that names its fused وَ / فَ ITSELF keeps only its own words. The kit opens a line with the prefix's function and the stem
+    («الْوَاوُ عَاطِفَةٌ، وَلَا …», PRE_TXT of `pre`); where the author also wrote the letter's function into the line («الْوَاوُ حَالِيَّةٌ، وَلَا حَرْفُ نَفْيٍ»)
+    the line named ONE letter twice — often with two functions («عَاطِفَةٌ» and «حَالِيَّةٌ»), which no book allows — and where the author wrote the
+    stem again («وَقَدْ قَدْ حَرْفُ تَحْقِيقٍ») the word stood twice. The kit's opening gives way to the author's (ar / en / tr together), and a doubled
+    stem is written once. Returns [(sentence id, token index, old ar, new ar)]."""
+    D = re.compile("[\u064b-\u0652\u0670]")
+    out = []
+    for S in CHAPS:
+        for s in S:
+            for i, t in enumerate(s["tokens"]):
+                ir = t.get("irab") or {}
+                ar = ir.get("ar", "")
+                for k in ("wa", "fa", "wa-isti", "fa-isti", "wa-hal", "fa-sabab"):
+                    pa, pe, pt = PRE_TXT[k]
+                    if not ar.startswith(pa): continue
+                    stem, _, rest = ar[len(pa):].partition(" ")
+                    if re.match("ال(واو|فاء)\\s", D.sub("", rest)):
+                        ir["ar"] = rest
+                        if ir.get("en", "").startswith(pe): e = ir["en"][len(pe):]; ir["en"] = e[:1].upper() + e[1:]
+                        if ir.get("tr", "").startswith(pt): ir["tr"] = ir["tr"][len(pt):]
+                    elif rest.startswith(stem + " "):
+                        ir["ar"] = pa + stem + " " + rest[len(stem) + 1:]
+                    else:
+                        break
+                    out.append((s["id"], i, ar, ir["ar"]))
+                    break
+    return out
+
 def finish(SLUG, TITLES, CHAPS, NEW_GLOSS, MANIFEST, GLOSS_HERE=None, LEMMA_HERE=None, V_NEW=None):
     assert SLUG in BY_SLUG, ("not one of the 29 imported spans", SLUG)
+    for sid, i, a, b in own_letter(CHAPS): print("  own letter", sid, i, "«" + a[:40] + "…» →", "«" + b[:40] + "…»")
     n = span_guard(SLUG, CHAPS)
     print(SLUG, "— the span guard: the package's", n, "words are the imported span's, in order")
     return _finish(SLUG, TITLES, CHAPS, NEW_GLOSS, MANIFEST, GLOSS_HERE, LEMMA_HERE, V_NEW)
