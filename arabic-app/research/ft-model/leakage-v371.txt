@@ -1,8 +1,8 @@
-v371-M — LEAKAGE REPORT of the fine-tuning data (tools/ml/ft_data.py build, 2026-12-10T08:45:55Z)
+v371-M — LEAKAGE REPORT of the fine-tuning data (tools/ml/ft_data.py build, 2026-12-10T13:11:13Z)
 
 The wall (what a training item must not touch):
-  owner test records                                                  30
-  owner dev-slice records                                             30
+  owner test records                                                  60
+  owner dev-slice records                                             45
   DEV typed records                                                 1245
   DEV-side records                                                  2750
   DEV role verses                                                   1136
@@ -30,10 +30,10 @@ Training sources (items in → dropped by reason → kept):
     dropped: QURAN-LOCKED sūra · holds a whole short item             1
   quran-roles
     items                                                          4011
-    kept                                                           3499
-    words                                                         41438
-    words with an ending                                          39751
-    words with a role                                             34904
+    kept                                                           3497
+    words                                                         41339
+    words with an ending                                          39653
+    words with a role                                             34824
     dropped: DEV (roles_dev) · same text                             12
     dropped: QURAN-LOCKED sūra · six words                          144
     dropped: DEV (typed_sentences) · holds a whole short item        42
@@ -41,6 +41,7 @@ Training sources (items in → dropped by reason → kept):
     dropped: DEV (roles_dev) · six words                             76
     dropped: DEV (devside_vowel) · six words                        107
     dropped: DEV (devside_vowel) · holds a whole short item          28
+    dropped: TEST (owner) · six words                                 2
     dropped: QURAN-LOCKED sūra · same text                           13
     dropped: DEV (devside_vowel) · same text                         18
     dropped: DEV (typed_sentences) · same text                       20
@@ -48,29 +49,55 @@ Training sources (items in → dropped by reason → kept):
     ids the source repeats (numbered)                                 1
     dropped: QURAN-LOCKED sūra · holds a whole short item             1
   owner
-    items                                                           140
-    kept                                                            138
-    words                                                          2997
-    words with an ending                                           2963
-    words with a role                                              2972
+    items                                                           295
+    kept                                                            289
+    words                                                          6091
+    words with an ending                                           6015
+    words with a role                                              6038
     dropped: DEV (devside_vowel) · same text                          1
     dropped: TEST (owner) · six words                                 1
+    dropped: DEV (devside_vowel) · six words                          1
+    dropped: DEV (typed_sentences) · holds a whole short item         1
+    dropped: DEV (roles_dev) · six words                              1
+    dropped: QURAN-LOCKED sūra · six words                            1
   tashkeela
     items                                                         34465
-    kept                                                          34465
-    words                                                        502062
-    words with an ending                                         496201
+    kept                                                          34449
+    words                                                        501773
+    words with an ending                                         495914
     words with a role                                                 0
+    dropped: TEST (owner) · six words                                 1
+    dropped: OWNER (train record) · six words                        15
+
+The owner's records by set (records / words / words with an ending label):
+  ibare    dev endings 291  dev records 15  dev words 292  test endings 273  test records 15  test words 276  train endings 1447  train records 70  train words 1471
+  kanal    dev endings 340  dev records 15  dev words 345  test endings 275  test records 15  test words 281  train endings 1501  train records 68  train words 1526
+  kanal3   dev endings 340  dev records 15  dev words 343  test endings 630  test records 30  test words 634  train endings 3067  train records 151  train words 3094
+
+A second check applied here (TRAIN records only; the gold file does not carry it yet): kanal3-second_check_train.jsonl (sha256 949dfcb31bbffcf0…), kanal3-source-vowel-artefacts.json (sha256 66a40fdce0f4806e…)
+  artefact words given their confirmed full form                      26
+  case C applied                                                      22
+  case E held                                                          5
+  role C applied                                                       7
+  role E held                                                         16
+  rows of a record that is not TRAIN — not read                        3
+  vowelled C applied                                                  28
+  vowelled C not readable — held                                       1
+  vowelled D held                                                      5
+  vowelled E held                                                     15
+
+  owner-dev: «no mark» not taken from a half-vowelled typed word       1
+  owner: «no mark» not taken from a half-vowelled typed word           4
 
 Proof pass on the written train.jsonl:
-  training rows re-checked                                       45654
+  training rows re-checked                                       45787
   collisions left                                                {}
   ids in two splits or twice                                     0
   owner test ids in train / dev                                  0
 
 Files:
-  train   45654 rows  owner 138 rows / 2997 words / 2963 endings / 2972 roles  quran-roles 3499 rows / 41438 words / 39751 endings / 34904 roles  shelf 7552 rows / 91382 words / 91324 endings / 87131 roles  tashkeela 34465 rows / 502062 words / 496201 endings / 0 roles
-  dev      4172 rows  dev-roles 820 rows / 9179 words / 8852 endings / 7757 roles  dev-side 2750 rows / 42591 words / 41133 endings / 0 roles  dev-typed 572 rows / 3134 words / 3102 endings / 0 roles  owner-dev 30 rows / 637 words / 632 endings / 633 roles
-  test       30 rows  owner-test 30 rows / 557 words / 552 endings / 555 roles
+  train   45787 rows  owner 289 rows / 6091 words / 6015 endings / 6038 roles  quran-roles 3497 rows / 41339 words / 39653 endings / 34824 roles  shelf 7552 rows / 91382 words / 91324 endings / 87131 roles  tashkeela 34449 rows / 501773 words / 495914 endings / 0 roles
+  dev      4187 rows  dev-roles 820 rows / 9179 words / 8852 endings / 7757 roles  dev-side 2750 rows / 42591 words / 41133 endings / 0 roles  dev-typed 572 rows / 3134 words / 3102 endings / 0 roles  owner-dev 45 rows / 980 words / 971 endings / 972 roles
+  test       60 rows  owner-test 60 rows / 1191 words / 1178 endings / 1184 roles
 
 RESULT: CLEAN — no training row shares six words, a whole short item or its bare text with a TEST or DEV item or a DEV / LOCKED sūra.

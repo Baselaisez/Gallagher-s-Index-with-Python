@@ -11,6 +11,7 @@
 
   python3 -I tools/ml/ft_eval.py records --work WORK                       # WORK/engine_in_{dev,test}.jsonl for tools/ml/ft_engine.js --run
   python3 -I tools/ml/ft_eval.py dev  --work WORK --run RUN [--out DIR]    # every DEV part; chooses TAU and THETA on DEV → RUN/frozen.json
+  python3 -I tools/ml/ft_eval.py dev  --work WORK --run RUN --pred-name pred_dev.int8.jsonl --use-frozen   # a quantised reader of the same run, DEV only
   python3 -I tools/ml/ft_eval.py test --work WORK --run RUN --final        # the owner's TEST records with the frozen choices — sums only
 
 Needs: WORK/{dev,test}.jsonl + hosts.json (tools/ml/ft_data.py build), WORK/engine_{dev,test}.jsonl (ft_engine.js --run: the page of the
@@ -37,10 +38,10 @@ def normv(w):
     return C.nfc(w.replace(C.SU, "").replace(C.FA + C.DG, C.FA).replace(C.DG, C.FA))
 
 
-def load(work, run, split):
+def load(work, run, split, pred_name=None):
     work = pathlib.Path(work); rows = D.read_jsonl(work / (split + ".jsonl")); hosts = set(json.loads((work / "hosts.json").read_text(encoding="utf-8")))
     eng = {r["id"]: r for r in D.read_jsonl(work / ("engine_%s.jsonl" % split))}
-    pf = pathlib.Path(run) / ("pred_%s.jsonl" % split) if run else None
+    pf = pathlib.Path(run) / (pred_name or "pred_%s.jsonl" % split) if run else None
     pred = {r["id"]: r for r in D.read_jsonl(pf)} if pf and pf.exists() else {}
     return rows, eng, pred, hosts
 
@@ -154,7 +155,7 @@ def by_part(W):
 
 
 def cmd_dev(A):
-    rows, eng, pred, hosts = load(A.work, A.run, "dev"); W, skip = words_of(rows, eng, pred, hosts); P = by_part(W); srcs = collections.defaultdict(list)
+    rows, eng, pred, hosts = load(A.work, A.run, "dev", A.pred_name); W, skip = words_of(rows, eng, pred, hosts); P = by_part(W); srcs = collections.defaultdict(list)
     for w in W: srcs[w["src"]].append(w)
     L = ["v371-M — DEV: the engine alone against engine + model ranking, and the model as a checker (%s)" % time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime()),
          "run: %s" % A.run, "rows %d, words judged %d, %s" % (len(rows), len(W), dict(skip) or "every row aligned"), ""]
@@ -171,6 +172,9 @@ def cmd_dev(A):
     for tier in ("open", "likely"):
         ta[tier] = {t: macro(lambda ws: acc(ws, tier, t)) for t in TAUS + [NEVER]}; tau[tier] = max(TAUS + [NEVER], key=lambda t: (ta[tier][t], t))
     tf = {t: macro(lambda ws: f1(ws, t)) for t in THETAS}; theta = max(THETAS, key=lambda t: (tf[t], t))
+    if A.use_frozen:   # another reader of the same run (a quantised file): scored with the choices already frozen, which stay as they are
+        Fz = json.loads((pathlib.Path(A.run) / "frozen.json").read_text()); tau, theta = Fz["tau"], Fz["theta"]
+        L.append("(scored with the run's FROZEN choices — tau %s, theta %.2f; the lines below show what this reader would have chosen, for information)" % (json.dumps(tau), theta))
     L += ["TAU — how much stronger the model's preference must be to leave the engine's first choice (macro ending accuracy of the tier over the DEV sources; «never» = the tier keeps the engine's choice):"]
     for tier in ("open", "likely"): L.append("   %-6s " % tier + "  ".join(("τ=%.1f" % t if t < NEVER else "never") + " %.4f" % ta[tier][t] for t in TAUS + [NEVER]) + "   → chosen " + ("τ = %.1f" % tau[tier] if tau[tier] < NEVER else "NEVER (the model does not re-rank this tier)"))
     L += ["THETA — the checker's threshold (macro F1 of the flags on LIKELY words):", "   " + "  ".join("θ=%.2f %.3f" % (t, tf[t]) for t in THETAS) + "   → chosen θ = %.2f" % theta, ""]
@@ -185,8 +189,9 @@ def cmd_dev(A):
             s = score(W, tau, th)
             L.append("   %-7s θ=%.2f  engine wrong %5d of %6d · flags %5d · precision %s · recall %s" % (tt, th, s["chk wrong:" + tt], s["chk n:" + tt], s["chk flag:" + tt], pct(s["chk hit:" + tt], s["chk flag:" + tt]), pct(s["chk hit:" + tt], s["chk wrong:" + tt])))
     out = pathlib.Path(A.out or A.run); out.mkdir(parents=True, exist_ok=True)
-    if pred: (pathlib.Path(A.run) / "frozen.json").write_text(json.dumps({"tau": tau, "theta": theta, "chosen_on": "DEV (macro over dev-roles, dev-side, dev-typed, owner-dev)", "made": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}))
-    (out / "eval_dev.txt").write_text("\n".join(L) + "\n", encoding="utf-8"); (out / "eval_dev.json").write_text(json.dumps({"tau": tau, "theta": theta, "taus": ta, "thetas": tf, "parts": res}, ensure_ascii=False, indent=1))
+    if pred and not A.use_frozen and not A.pred_name: (pathlib.Path(A.run) / "frozen.json").write_text(json.dumps({"tau": tau, "theta": theta, "chosen_on": "DEV (macro over dev-roles, dev-side, dev-typed, owner-dev)", "made": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}))
+    tag = "" if not A.pred_name else "." + A.pred_name.replace("pred_dev.", "").replace(".jsonl", "")
+    (out / ("eval_dev%s.txt" % tag)).write_text("\n".join(L) + "\n", encoding="utf-8"); (out / ("eval_dev%s.json" % tag)).write_text(json.dumps({"tau": tau, "theta": theta, "taus": ta, "thetas": tf, "parts": res}, ensure_ascii=False, indent=1))
     print("\n".join(L))
     if A.rows:   # DEV rows may be read (never the test's)
         with open(A.rows, "w", encoding="utf-8") as o:
@@ -217,6 +222,8 @@ def cmd_test(A):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["records", "dev", "test"]); ap.add_argument("--work", required=True); ap.add_argument("--run"); ap.add_argument("--out")
     ap.add_argument("--rows", help="dev only: one line per judged word (for reading the DEV errors)"); ap.add_argument("--final", action="store_true")
+    ap.add_argument("--pred-name", help="dev only: another prediction file of the run (RUN/pred_dev.<variant>.jsonl from ft_export.py --pred-dev)"); ap.add_argument("--use-frozen", action="store_true", help="dev only: score with RUN/frozen.json as it stands")
     A = ap.parse_args()
-    if A.cmd == "test" and A.rows: print("the test's rows are never written"); sys.exit(2)
+    if A.cmd == "test" and (A.rows or A.pred_name or A.use_frozen): print("the test takes no option but --final: its rows are never written and it is read with the run's own predictions"); sys.exit(2)
+    if A.pred_name and not A.use_frozen: print("--pred-name goes with --use-frozen (the run's choices are made once, on its own predictions)"); sys.exit(2)
     {"records": cmd_records, "dev": cmd_dev, "test": cmd_test}[A.cmd](A)

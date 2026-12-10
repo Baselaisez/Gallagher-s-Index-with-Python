@@ -20970,3 +20970,90 @@ khabars also stand in the shelf's whole Ṭabaqāt / Ṣuwar / Nadwī sources an
 narrations are classical quotations; selection, arrangement and headings are the compiler's; the vowelling is likely the editor's; the owner
 decides). Builder: `tools/authoring/story_imports_hayat_v371.py <cache dir>` (python3 -I; spec `story_imports_hayat_v371.json`). Nothing is
 analysed yet: no iʿrāb, vowelling, glossary or package.
+
+## v371-M (full) — Run F: the full training, here on a CPU (2026-12-10)
+
+The owner could not run Colab; the coordinator ordered the notebook's recipe here. **Pre-registered in the scratch PROGRESS.md at 10:54 UTC,
+before the run:** all 12 layers, Run M's data (the main sources; `train.jsonl` sha256 ae48ca21…), batch 32, lr 3e-5 / head 1e-3, 4 passes =
+1,436 steps, seed 371, fp32; no early stop — the weights kept are the evaluation step (every half pass) with the best macro DEV ending
+accuracy of the model alone (the script's rule, the pilot's); TAU / THETA chosen by `ft_eval.py dev` and frozen; ONE read of the owner's
+TEST records, reported BESIDE the pilot's as two separate pre-registered reads; the same engine dump (the page of 6b38724 — the dev
+tree's later engine rounds are NOT in this baseline); quantised variants on DEV only.
+**What happened:** 2 h wall (10:54 → 12:54). Two threads until step 800 (4 s a step at load 5, 10–11 s at load 9 — then one thread, 4–6 s);
+the kernel killed the trainer once for memory near step 1,225 (the session's shared limit) and the launcher's loop resumed it from the
+step-1200 checkpoint. DEV sample by evaluation: .8713 · .9146 · .9284 · .9334 · .9367 · .9392 · **.9432 (step 1,260, kept)** · .9425 (last).
+Frozen on DEV: TAU open 0.0, likely 0.7; THETA 0.80. Reports `research/ft-model/full-v371-runF-*`; weights in scratch only.
+
+| ENDING: engine first → engine + ranking | pilot Run M | **Run F (full)** | ceiling | model alone F |
+|---|---|---|---|---|
+| DEV owner slice (632) | 92.56 → 97.31 % (615) | **98.10 %** (620) | 98.58 % | 97.63 % |
+| DEV roles_dev (8,852) | 88.07 → 94.36 % | **94.63 %** | 96.37 % | 95.92 % |
+| DEV devside (41,133) | 89.35 → 94.43 % | **95.22 %** | 97.98 % | 93.79 % |
+| … fiqh · uṣūl · adab · ḥadīth · Qurʾān | 94.99 · 96.02 · 94.28 · 93.56 · 94.08 | 95.51 · 96.75 · 94.94 · 94.85 · 94.63 | | 94.39 · 95.26 · 94.58 · 90.69 · 95.94 |
+| DEV typed (3,102) | 79.27 → 86.23 % | **86.81 %** | 90.75 % | 88.59 % |
+| **TEST, 552 words — each model ONE read** | 89.49 → 95.47 % (527; 40 righted, 7 wronged) | **95.83 %** (529; 43 righted, 8 wronged) | 98.37 % | 95.83 % (529) |
+| … ibare (273) · kanal (279) | 97.07 % (265) · 93.91 % (262) | 95.97 % (262) · 95.70 % (267) | | 96.34 · 95.34 % |
+
+- **Read honestly:** on DEV the full model is better on every set (+ 0.3 to + 0.8 points; + 5 words of 632 on the owner slice). On TEST
+  it is 2 words of 552 above the pilot (529 against 527) — inside the noise of 30 records; by batch it moved − 3 words on ibare and + 5
+  on kanal. Both reads say the same thing: engine + ranking ≈ 95.5–95.8 % where the engine alone has 89.5 %.
+- **By tier (Run F, TEST):** open 64.71 → 86.27 % (99 → 132 of 153); likely 260 → 262 of 263; certain 135 / 136 (the engine's). DEV open:
+  73.17 → 88.79 (roles), 70.41 → 88.36 (devside), 63.36 → 77.27 (typed), 73.62 → 93.25 (owner slice). Whole word: TEST 85.87 → 92.21 %
+  (509 of 552); DEV owner slice 93.99, roles 77.56, devside 89.61, typed 69.86.
+- **The model alone now equals the combination on TEST (529 = 529)** and passes it on Qurʾān verses and typed examples (95.92 / 88.59
+  against 94.63 / 86.81): the candidates' ceiling binds harder as the model improves. On prose the engine still adds (devside 93.79
+  alone, 95.22 together); on certain words the engine alone is still the better reader (TEST 135 against 133 of 136).
+- **The checker, θ 0.80.** On «likely» words: DEV pooled 946 flags, 462 right = **48.8 %**, recall 56.8 % (pilot: 29.0 % / 59.7 %); by
+  source 73.8 % / 71.5 % (roles), 43.1 % / 55.2 % (devside), 70.0 % / 43.2 % (typed), 4 of 5 flags right and all 4 errors caught (owner
+  slice); TEST 6 flags, 3 right, all 3 of the engine's likely errors caught. Better — a flag is now right about every second time, and
+  at θ 0.98 two times in three (67.8 % at 40 % recall) — still not a verdict to show a learner; usable as «check this word» for a
+  reviewer. On open words 88–94 % of flags are right (TEST 46 of 50). On certain words still noise (DEV 58 flags, 17 right; TEST 2, 0).
+- **Role (TEST, 555 words):** engine first 86.13 % (478) · model alone **94.77 %** (526; pilot 92.61) · ranking the engine's own roles
+  89.37 % (496; ceiling 90.99). DEV owner slice 88.31 · 96.21 · 91.94; roles_dev 73.20 · 88.93 · 83.50. The role ceiling of the
+  engine's own offers is far below the model alone — for roles, «rank only what the engine offers» costs 5 points.
+- **Smaller files (DEV only; 300 sentences of 13.8 words, one thread, onnxruntime native, load 3–5; and the WHOLE DEV through the
+  ranking with the frozen choices):**
+
+| file | MB (gzip) | ms / sentence (p90) | same ending as fp32 | ending accuracy (3,997 words) | DEV ranking: roles · devside · typed · owner slice |
+|---|---|---|---|---|---|
+| float32 | 434.3 (404) | 58.6 (81.2) | 100 % | 94.47 % | 94.63 · 95.22 · 86.81 · 98.10 |
+| float16 weights, float32 arithmetic | 217.6 (201) | 58.7 (81.5) | 100 % | 94.47 % | the same file numerically |
+| 8-bit, one scale per tensor (the naive one) | 109.4 (70) | 14.1 (20.2) | 97.32 % | 93.67 % | 94.31 · 94.97 · 86.56 · 97.94 |
+| **8-bit, one scale per channel** | 109.8 (93) | 14.7 (21.1) | 99.47 % | 94.40 % | **94.63 · 95.25 · 86.65 · 98.10** |
+| … with the last layer and heads kept float | 131.0 (113) | 20.3 (28.5) | 99.42 % | 94.37 % | not run |
+| static 8-bit (QDQ, per channel, 64 TRAIN sentences to calibrate) | 180.2 (165) | 20.9 (27.4) | 98.58 % | 94.10 % | not run — larger, slower and less faithful than the per-channel dynamic file |
+
+  So the pilot's 8-bit loss (− 1.8 points) was the naive setting on a half-trained model: per-channel 8-bit costs nothing measurable
+  here (− 0.07 on the sample; the ranking unchanged on three DEV sets, − 5 words of 3,102 on typed), at 4× the speed and a quarter of the
+  size. 110 MB is still 7× the app's bodies: the on-device question (a distilled student or an optional download) stands as written above.
+- **If the owner's GPU run arrives,** this run is its CPU twin (same recipe and seed; different arithmetic): the two together give a first
+  idea of run-to-run spread. Not done: a second seed here, the per-letter head, a phone.
+
+## v371-M (data 2) — the owner's third set in the training data; the bundle he trains on (2026-12-10)
+
+The owner returned kanal3 (200 sentences, HIS split 170 / 30) and trains on Colab himself. `tools/ml/ft_data.py build` was re-run on the
+merged tree (tmp/i371 4383f5c: `owner_sentences.jsonl` = 400 records) into a NEW scratch folder (`work2/`; `work/` — the data Runs M / S / F
+were trained and read on — is kept, its manifest and report saved as `research/ft-model/ft_split-runMF.json`, `leakage-v371-runMF.*`).
+**No model read any TEST record for this; no training here.**
+- **The second check of kanal3 is not in the gold file yet** (sets 1–2 carry theirs), so the builder applies it itself, TRAIN records only,
+  as the scorer does (`--second-check`): C = the checker's answer is the gold where the scorer's own readers read it (vowelling 28, role 7,
+  case 22; 1 vowelling not readable → held) · D / E = held, the field is no label (vowelling 5 + 15, role 16, case 5). `--artefacts`: the 26
+  TRAIN words whose typed form carries the source's vowels but no ending get the full form the second checker confirmed (all 26 now carry
+  an ending label). And a guard for every set: a half-vowelled typed word («typed by the owner», not every mark written) never yields the
+  label «-» (no mark) from its bare last letter — 4 train words and 1 dev word lost that label; a mark the source does write stays.
+- **Owner rows, before → after** (records · words · words with an ending label): TRAIN ibare 70 · 1,471 · 1,447 (same) — kanal 68 · 1,526 ·
+  1,516 → 1,501 (its second check is now in the gold) — kanal3 0 → **151** · 3,094 · 3,067 (170 less the 15 of the DEV slice less 4 dropped
+  by the wall: they quote a DEV / devside item or a locked sūra's verse); total 138 → **289 records**, 2,997 → 6,091 words. DEV slice
+  30 → 45 records (15 of each set, the rule unchanged: first 15 by sha1("v371-M|id")), 637 → 980 words. TEST 30 → 60 records (557 → 1,191
+  words), in `work2/test.jsonl` only.
+- **Leakage** (`research/ft-model/leakage-v371.txt`, `tools/ml/ft_split.json`): the wall now holds 60 TEST records; 45,787 training rows
+  re-checked, 0 collisions, 0 test ids in train / dev; an independent scan (not the builder's code) of the same file against the 60 TEST
+  records: 0. The new TEST records cost the training 2 Qurʾān verses and 1 Tashkeela piece (15 more Tashkeela pieces touch the new owner
+  TRAIN records); no story sentence collides with them (the shelf's 43 are the old ones).
+- **The bundle:** `qissa_ft_bundle_main.zip`, 2,168,609 B, sha256 48b8a703…5cc0f19 — `ft_train.py` (the file of this commit),
+  `train.jsonl` (shelf 7,552 · Qurʾān verses 3,497 · owner 289), `dev.jsonl` (4,187 rows); no TEST row. With the notebook
+  (`tools/ml/ft_colab.ipynb`, its first cell names this build and the hash) in `~/Gallagher-s-Index-with-Python/qissa-owner-review/model/`.
+  A zip's hash changes with every build (timestamps): this one is not rebuilt.
+- **When his `qissa_run_main.zip` comes back:** the engines' candidates must be dumped again for the new DEV / TEST rows
+  (`ft_eval.py records` + `ft_engine.js --run` on the page of the commit it is compared with), then `ft_eval.py dev`, then ONE read of
+  the 60 TEST records. The old `work/` dumps cover the first 30 only and the page of 6b38724.
