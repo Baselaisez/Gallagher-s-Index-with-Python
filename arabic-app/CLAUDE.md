@@ -20829,13 +20829,15 @@ kanal set were never opened. Nothing runs at load: every piece is a wrapper on a
   Shelf audits: taʿalluq 1047 / 240 / 211 =, Wujūh 5,045 =, Hadhf 1,370 / 1 =, clause maḥall 2,256 / 128 → 2,260 / 127, Sign 67 / 6 =, Dabt endings 360 → 358 (0 new),
   Illa 0, litMd 44, «مَا» 55, natMis 20. DEV: eval_typed bare right 426 → 427, asHeld 349 → 350; eval_typed_ml words 2163 → 2169, endings 1802 → 1807, certain
   535 / 550 → 537 / 552, partial endings 1674 → 1679, verb cells' form 55 → 63 / 65; eval_roles dev bare: every role ≥ (mubtadaʾ 183 → 209, fāʿil 139 → 142, mafʿūl 372 →
-  374); vowelled: mubtadaʾ 208 → 233, nāʾib 17 → 20, **ḥāl 23 → 22** (25:72 «مَرُّوا كِرَامًا»: the second «مَرُّوا» is now the verb it is — it was «Marw» —, and the engine's
+  373); vowelled: mubtadaʾ 208 → 234, nāʾib 17 → 20, **ḥāl 23 → 22** (25:72 «مَرُّوا كِرَامًا»: the second «مَرُّوا» is now the verb it is — it was «Marw» —, and the engine's
   general rule gives «كِرَامًا» mafʿūl first, ḥāl offered). Speed, in the page, the 121 typed-battery sentences, four interleaved rounds: Zabt 369 ms off / 365 ms on,
   the Jumla path 541 / 515 ms — no cost seen; one sentence changes (نَزَلَ الْمَطَرُ, it was «نَزَلِ»).
 - **Not done / left:** cluster 7 (the 79 sign readings of `CaseEngine.claim` and its Python twin) was not started. Side effects kept and known: «إِذَا صَلُبَ وَغَلُظَ
   وَقَوْلُهُمْ» — the noun joined by wāw is read the doer of the verb before it (the engine's own rule: «إِذَا قَامَ وَقَوْلُهُمْ حَقٌّ» does the same with a lexicon verb).
   Still wrong on train: verbs with no seat (وَخَبَرَ، وَضَحَ), passives whose doer is an antecedent in another piece, كُرِهَ / يُسْتَحَبُّ (not attested passive on the shelf),
   الْإِبَاحَةُ / الْأَشْيَاءُ / الْبِيَاعَاتُ after a jarr phrase (the dropped rule), الْمُخْتَارُ / الصَّحِيحُ (an adjective opening a clause).
+- **The refit chain's drift check taught one more:** with no seat, «أَفْعَلَ» written on a fatḥa is as much the elative in naṣb as the fourth form («لِيَكُونَ أَعْذَبَ
+  لَفْظًا» — Talkhīṣ 76:s1, caught by `gen_drills.js --check`): only فَاعَلَ's shape speaks alone. After it the drill bank, the iʿrāb model and the bāb model are unchanged.
 - **What the suite's own checks taught (each a guard now):** a word written with its vowels that opens with the lām on a muḍāriʿ letter is never retyped
   («وَلِيَضْرِبَا» keeps lamAmr's jazm — Iẓhār ch. 24); kāna and her sisters are the analyzer's own (their tāʾ is the ism: «لَسْتُ» — the v327 audit stays 55 / 1138);
   a separate pronoun that is the last word, or joined by وَ to a pronoun («أَنَا وَأَنْتَ ذَهَبْنَا»), is not called a mubtadaʾ (v368-N's pins).
