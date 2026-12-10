@@ -1,7 +1,7 @@
 """The Qawāʿid checker's twin (v371-Q): qissa_core/core_grammar/nahw/qawaid against the page's QawaidEngine / Qawaid368 / Qawaid371.
 
 ``fixtures/qawaid_page.jsonl`` is the page's own record for its seeded wrong sentences (QawaidEngine.SEEDS, 52), its book controls
-(Qawaid368.CONTROLS 18 + Qawaid371.CONTROLS 17) and the probe sentences of tools/qawaid_probes.json (83): the analyzer's rows, the
+(Qawaid368.CONTROLS 18 + Qawaid371.CONTROLS 19) and the probe sentences of tools/qawaid_probes.json (83): the analyzer's rows, the
 answers the audit consulted, the page's ledger. Made by
     node tools/qawaid_page371.js /tmp/q.jsonl --seeds-only && python3 tools/qawaid_agree.py /tmp/q.jsonl --fixture qissa_core/tests/fixtures/qawaid_page.jsonl
 The whole shelf is compared by the smoke check «v371-Q — the Qawāʿid checker's twins agree» (tools/qawaid_agree.py).
@@ -104,7 +104,7 @@ class TestThePagesOwnSets(unittest.TestCase):
     def test_every_book_control_is_silent(self):
         ctl = [r for r in RECS if r["id"].startswith("control")]
         self.assertEqual([r["text"] for r in ctl], CHECKER.controls())
-        self.assertEqual(len(ctl), 35)
+        self.assertEqual(len(ctl), 37)   # 35 + the two of v371-K: «إِنَّا لِلَّهِ …», «لِلَّهِ لَا يُؤَخَّرُ الْأَجَلُ» (the Name behind its lām is no diptote)
         for r in ctl:
             self.assertEqual([c.rule for c in audit(r).alarms], [], r["text"])
 

@@ -29315,7 +29315,7 @@ class QawaidEngine {
       if (i === 0 && rows.length === 2 && this.isNoun(r) && this.isNoun(nx) && !r.pk && !nx.pk && !r.enc && /[َُ]$/.test(F(r)) && !/[ًٌٍ]/.test(F(r)) && !/^ال/.test(B0(r)) && /[ًٌ]$|ًا$/.test(F(nx)) && !r.alam && (() => { try { const c = SignEngine.classify(F(r), { pos: "noun" }); const n = RootFinder.nounFromCorpus(r.w); return c && c.cls === "sahih" && !(n && /propn/.test(n.pos || "")); } catch (e) { return false; } })()) put("mudafIlayh", 1, false, ck(1), "jarr", { head: 0 });
       // the diptote after a jarr letter wears the fatḥa (مَرَرْتُ بِأَحْمَدَ), unless annexed — or the rhyme of a verse
       if (this.isNoun(r) && (r.afterJarr || this.fused(r)) && /ِ$/.test(F(r)) && !/^(?:[بلك]ِ)?ال/.test(F(r).replace(/^[وف]َ/, "")) && !r.enc && !(nx && this.isNoun(nx)) && !(versed && (i === rows.length - 1 || /•/.test(String(r.punct || ""))))) {
-        let c = null; try { c = SignEngine.classify(F(r).replace(/ِ$/, "َ"), { pos: r.alam ? "propn" : "noun", kase: "jarr" }); } catch (e) {}
+        let c = null; try { c = SignEngine.classify(F(r).replace(/ِ$/, "َ"), { pos: r.alam ? "propn" : "noun", kase: "jarr", supposed371: true }); } catch (e) {}   /* (v371-K) the fatḥa is this rule's supposition, not the writer's */
         if (((c && c.cls === "mamnu" && c.why === "afʿal") || (c && c.cls === "mamnu" && r.alam)) && !(i === rows.length - 1 && rows.length >= 6)) put("mamnuJarr", i, false, "kasra", "fatha"); }   // the last word of a long line may be a rhyme, declined for the metre
       // the tamyīz of twenty to ninety
       if (this.isNoun(r) && /^(عشر|ثلاث|اربع|أربع|خمس|ست|سبع|ثمان|تسع)(ون|ين)$/.test(B0(r)) && this.isNoun(nx) && !nx.pk && !nx.afterJarr) { const k = ck(i + 1);
@@ -46460,7 +46460,10 @@ class SignEngine {
            cause may be one the letters cannot show (the ʿujma of بِطَرَسُوسَ / بِمَنْبِجَ is known by report — Ibn ʿAqīl l. 8535 «وشرطه أن يكون علما في
            اللسان الأعجمى»). Shudhūr l. 30 «أَحَدُهَا: مَا لَا يَنْصَرِفُ، فَإِنَّهُ يُجَرُّ بِالْفَتْحَةِ … إِلَّا إِنْ أُضِيفَ أَوْ دَخَلَتْهُ أَلْ»; the Alfiyya (Ibn ʿAqīl l. 722)
            «وجر بالفتحة ما لا ينصرف ... ما لم يضف أو يك بعد أل ردف». Controls: بِمُحَمَّدٍ، عَنْ زَيْدٍ (the kasra and tanwīn), بِأَحْمَدِكُمْ (annexed). */
-        else if ((propn || (opt.fused371 && v && v.propn)) && /َ$/.test(f.replace(/ّ/g, "")) && !annexed && (opt.kase === "jarr" || (opt.fused371 && !opt.kase))) why = "diptote: a name in jarr wearing the fatḥa";
+        /* (v371-K) the fatḥa must be the WRITTEN one: QawaidEngine's «mamnuJarr» asks «were this kasra a fatḥa, would the word be a diptote?» and marks the
+           question `supposed371` — a fatḥa nobody wrote is no sign, so there only a cause MamnuEngine knows bars the word («إِنَّا لِلَّهِ» was called a diptote
+           wanting its fatḥa: five false alarms on the shelf). */
+        else if ((propn || (opt.fused371 && v && v.propn)) && /َ$/.test(f.replace(/ّ/g, "")) && !annexed && !opt.supposed371 && (opt.kase === "jarr" || (opt.fused371 && !opt.kase))) why = "diptote: a name in jarr wearing the fatḥa";
       } catch (e) {} }
       const annexedDip = (annexed && !/َ$/.test(f.replace(/ّ/g, ""))) || (ownTail && /ِ$/.test(f)) || (/ِ$/.test(f) && (opt.kase === "jarr" || !opt.kase) && (!!opt.next || !!opt.rhyme));   /* (v333) فَحَوْمَلِ، مَنْشِمِ: at the rhyme a diptote may be declined for the metre — the written kasra decides */
       if (why) return annexedDip ? R("sahih", why + " — annexed, so fully declined") : R("mamnu", why, why === "diptote (tagged)");
@@ -54658,7 +54661,9 @@ class Qawaid371 {
   static CONTROLS = ["لَمْ يَلِدْ وَلَمْ يُولَدْ", "زَيْدًا لَنْ أَضْرِبَ", "فَسَيَكْفِيكَهُمُ اللهُ", "وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَى",
     "قَدْ يَقْدَمُ الْغَائِبُ", "قَدْ قَامَتِ الصَّلَاةُ", "أَخَالِدُ قَدْ وَاللهِ أَوْطَأْتَ عَشْوَةً",
     "هَلْ زَيْدٌ قَائِمٌ", "هَلْ تُسَافِرُ", "أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ", "فَهَلْ وَجَدْتُمْ مَا وَعَدَ رَبُّكُمْ حَقًّا", "هَلْ زَيْدًا ضَرَبْتَهُ", "هَلْ قَامَ زَيْدٌ",
-    "اُخْتِيرَ زَيْدٌ", "وَانْقِيدَ لَهُ", "وَغِيضَ الْمَاءُ", "لَيْتَ شَبَابًا بُوعَ فَاشْتَرَيْتُ"];
+    "اُخْتِيرَ زَيْدٌ", "وَانْقِيدَ لَهُ", "وَغِيضَ الْمَاءُ", "لَيْتَ شَبَابًا بُوعَ فَاشْتَرَيْتُ",
+    /* (v371-K) the Name behind its lām, in jarr on its kasra: no diptote (the base rule «mamnuJarr» supposes a fatḥa — SignEngine must not take it for a written one) */
+    "إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ", "لِلَّهِ لَا يُؤَخَّرُ الْأَجَلُ"];
   static SEEDS = [{ ar: "لَمْ ذَهَبَ زَيْدٌ", rule: "mudariOnly" }, { ar: "لَنْ ذَهَبَ زَيْدٌ", rule: "mudariOnly" }, { ar: "سَوْفَ ذَهَبَ زَيْدٌ", rule: "mudariOnly" }, { ar: "سَذَهَبَ زَيْدٌ", rule: "mudariOnly" },
     { ar: "قَدْ لَمْ يَذْهَبْ زَيْدٌ", rule: "qadFil" }, { ar: "قَدْ لَنْ يَذْهَبَ زَيْدٌ", rule: "qadFil" }, { ar: "قَدْ سَيَذْهَبُ زَيْدٌ", rule: "qadFil" }, { ar: "قَدْ لَيْسَ زَيْدٌ هُنَا", rule: "qadFil" },
     { ar: "هَلْ لَمْ يَقُمْ زَيْدٌ", rule: "halIjab" }, { ar: "هَلْ زَيْدًا ضَرَبْتَ", rule: "halIjab" }, { ar: "هَلْ إِنَّ زَيْدًا قَائِمٌ", rule: "halIjab" },

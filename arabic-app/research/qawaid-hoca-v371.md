@@ -296,3 +296,29 @@ By cause: the checker's own misreading of a sound sentence 36 (ḥikāya and cit
 - tabaqat-ibrahim-al-taymi-fi-al-sijn 1:s12 `jazm` «أَصْبَحَ» — «فَلَمَّا أَصْبَحَ قَالَ»: as fath-al-qustantiniyya 4:s4
 
 (Diffed against the v371-P list `…/scratchpad/v371/p/qw_after2.json`: the 39 of this morning are all still there, nothing left the list.)
+
+### C4 · The five alarms the merged tree added (v371-K, 2026-12-10) — one regression, fixed at its cause
+
+After v371-G's engine fixes were merged the count stood at **50 in 48 of 8,139 sentences**. The five above the pin, each read:
+
+| sentence | rule | word | says → wants |
+|---|---|---|---|
+| al-kafiya 31:s2 «نَحْوُ لِلَّهِ لَا يُؤَخَّرُ الْأَجَلُ» | `mamnuJarr` | لِلَّهِ | kasra → fatha |
+| aqaid-ahl-al-sunna 6:s1 «وَالتَّكْوِينُ صِفَةٌ لِلَّهِ تَعَالَى أَزَلِيَّةٌ» | `mamnuJarr` | لِلَّهِ | kasra → fatha |
+| suwar-amirukum-faqir 2:s13 «إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ» | `mamnuJarr` | لِلَّهِ | kasra → fatha |
+| wasiyyat-abi-hanifa-L2 3:s12 «وَأَخْلِصْ نِيَّتَكَ لِلَّهِ فِي كُلِّ عَمَلٍ» | `mamnuJarr` | لِلَّهِ | kasra → fatha |
+| wasiyyat-abi-yusuf-L5 2:s11 «وَكُنْ لِلَّهِ فِي سِرِّكَ» | `mamnuJarr` | لِلَّهِ | kasra → fatha |
+
+**Verdict: all five are one engine regression of v371-G, none a slip of a story, none a known kind on new sentences** (all five stories are
+older than today). The base rule `mamnuJarr` asks `SignEngine.classify` a supposition — «were this kasra a fatḥa, would the word be a
+diptote?» (`F(r).replace(/ِ$/, "َ")`, `kase: "jarr"`). v371-G's rule «a NAME certainly in jarr that wears a fatḥa is the diptote, though its
+cause may be one the letters cannot show» (for بِطَرَسُوسَ / بِمَنْبِجَ) took that supposed fatḥa for a written one, so every name the rule
+reaches — a noun in jarr on a plain kasra with no tanwīn, no visible article, no pronoun and no noun after it: in practice the Name behind its
+lām — was called a diptote wanting its fatḥa. **Fix at the cause:** the checker marks its question `supposed371: true`, and SignEngine's
+written-fatḥa rule does not fire on a supposed one (page and both twins: `nahw/sign.py`, `qawaid/checks.py`); a cause MamnuEngine knows still
+bars the word, so the seeds «مَرَرْتُ بِأَحْمَدِ» / «مَرَرْتُ بِمَسَاجِدٍ» are caught as before. **Controls** (in `Qawaid371.CONTROLS`, 37 controls
+now): «إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ», «لِلَّهِ لَا يُؤَخَّرُ الْأَجَلُ» (the Kāfiya's own example) — both alarmed before the fix and are silent
+after it. v371-G's own controls (بِطَرَسُوسَ، بِمَنْبِجَ، لِعُقْبَةَ in the sign audit) are untouched: SignEngine.audit never supposes.
+
+**Measured after the fix:** 45 alarms in 43 of 8,139 sentences — the same 45 as C1, word for word (diffed against the v371-Q list
+`…/scratchpad/v371/q/fa.json`); the twins 0 disagreements. The pin is 45 / 8,139 (was 45 / 8,128: the measured fraction, never looser).

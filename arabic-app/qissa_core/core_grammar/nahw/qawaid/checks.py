@@ -612,7 +612,8 @@ class MamnuJarr(Check):
                     and not (nx is not None and nx.is_noun) and not (s.versed and (i == s.n - 1 or "•" in r.punct))):
                 continue
             try:
-                c = s.engines.sign_class(sub1("ِ$", "َ", fr), {"pos": "propn" if r.alam else "noun", "kase": "jarr"})
+                # (v371-K) the fatḥa is this rule's supposition, not the writer's: SignEngine must not read it as the diptote's written sign
+                c = s.engines.sign_class(sub1("ِ$", "َ", fr), {"pos": "propn" if r.alam else "noun", "kase": "jarr", "supposed371": True})
             except EngineError:
                 c = None
             if c and c.cls == "mamnu" and (c.why == "afʿal" or r.alam) and not (i == s.n - 1 and s.n >= 6):

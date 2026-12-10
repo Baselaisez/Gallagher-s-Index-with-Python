@@ -26205,14 +26205,19 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     // The twins under the audit: the claim 0 of 125,817, the sign class 0 of 819, the fused jarr letter 0 of 125,817. A deliberate break shows (an
     // excuse left out 105 sentences, two clauses out of order 31, the lexicon's veto off 5,043, two sections of the ledger swapped 1,742).
     // The shelf's false alarms: 45 in 43 of 8,128 sentences (39 of 7,830 before today's stories — the 6 new ones are in research/qawaid-hoca-v371.md).
+    // (v371-K, 2026-12-10) on the merged tree the count stood at 50 of 8,139: the five new ones were ONE regression, «لِلَّهِ» called a diptote «wanting its
+    // fatḥa» (al-kafiya 31:s2, aqaid-ahl-al-sunna 6:s1, suwar-amirukum-faqir 2:s13, wasiyyat-abi-hanifa-L2 3:s12, wasiyyat-abi-yusuf-L5 2:s11) — v371-G's
+    // «a name in jarr wearing the fatḥa is the diptote» read the fatḥa this checker's own rule «mamnuJarr» SUPPOSES when it asks SignEngine. The question is now
+    // marked `supposed371` (page and twins) and two controls stand in Qawaid371.CONTROLS (37 controls). Measured after: the same 45 alarms as pinned, word for
+    // word, in 43 of 8,139 sentences — the pin lowered to that fraction (rate371: never looser).
     if (R.tables.length) throw new Error('the page\'s tables and qissa_core/core_grammar/nahw/qawaid/page_tables.py part — a rule added to QawaidEngine / Qawaid368 / Qawaid371 gets its Python twin the same day: ' + R.tables.join(' | ').slice(0, 600));
     if (R.differ > 0 || R.page_err > 0 || R.oracle_miss > 0) throw new Error('ledgers differ in ' + R.differ + ' of ' + R.sentences + ' sentences (' + fam + '): ' + JSON.stringify(R.first.slice(0, 3)).slice(0, 1200));
     if (R.claims.differ > 0 || R.sign.differ > 0 || R.fused.differ > 0) throw new Error('the twins under the audit: ' + JSON.stringify([R.claims.first, R.sign.first, R.fused.first]).slice(0, 900));
     if (R.rewritten_changed > 0) throw new Error('an engine rewrote a row while the audit read it and the first ledger is not the settled one — the page\'s verdict depends on the moment: ' + JSON.stringify(R.rewritten_list).slice(0, 600));
     if (R.shelf < 8000 || R.lines < 45000 || F.review.n < 900 || R.probes < 80 || R.perturbed < 2000) throw new Error('under the floors: ' + JSON.stringify([R.shelf, R.lines, F.review.n, R.probes, R.perturbed]));
     if (R.seeds < 52 || R.seeds_caught !== R.seeds) throw new Error('seeds caught ' + R.seeds_caught + ' of ' + R.seeds + ': ' + JSON.stringify(R.seeds_missed));
-    if (R.controls < 35 || R.controls_silent !== R.controls) throw new Error('controls silent ' + R.controls_silent + ' of ' + R.controls + ': ' + JSON.stringify(R.controls_loud));
-    const rq = rate371('the Qawāʿid checker\'s false alarms on the shelf', R.shelf_alarms, R.shelf, [45, 8128]); if (rq) throw new Error(rq + ' ' + JSON.stringify(R.shelf_by_rule));
+    if (R.controls < 37 || R.controls_silent !== R.controls) throw new Error('controls silent ' + R.controls_silent + ' of ' + R.controls + ': ' + JSON.stringify(R.controls_loud));
+    const rq = rate371('the Qawāʿid checker\'s false alarms on the shelf', R.shelf_alarms, R.shelf, [45, 8139]); if (rq) throw new Error(rq + ' ' + JSON.stringify(R.shelf_by_rule));
   });
   // <<< v371-Q (the Qawāʿid checker's twins)
   // >>> v371-E4 (the owner's fiqh sentences, round 3 — CLAUDE.md «v371-E4»)

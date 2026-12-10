@@ -498,8 +498,9 @@ class SignClassifier:
                 if isinstance(v, dict) and v.get("sure") and v.get("barred") and not v.get("mabni"):
                     why = "diptote: " + "+".join(_s(c) for c in (v.get("causes") or []))
                 # (v371-G) a name certainly in jarr wearing the fatḥa, free of al / tanwīn / a pronoun / an annexation: the diptote's own sign (Shudhūr l. 30)
+                # (v371-K) … the WRITTEN fatḥa: a question marked ``supposed371`` (QawaidEngine's mamnuJarr asks «were this kasra a fatḥa?») carries none
                 elif ((propn or (o.fused371 and isinstance(v, dict) and v.get("propn"))) and f.replace("ّ", "").endswith("َ") and not annexed
-                      and (kase == "jarr" or (o.fused371 and not kase))):
+                      and not o.supposed371 and (kase == "jarr" or (o.fused371 and not kase))):
                     why = "diptote: a name in jarr wearing the fatḥa"
             annexed_dip = ((annexed and not f.replace("ّ", "").endswith("َ")) or (own_tail and f.endswith("ِ"))
                            or (f.endswith("ِ") and (kase == "jarr" or not kase) and (bool(o.next) or bool(o.rhyme))))
