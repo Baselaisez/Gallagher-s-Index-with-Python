@@ -21750,8 +21750,11 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       [106, 'ولادته الكريمة ونسبه الزكي', 'ولمتزلتتعرف'],
       // (v359-S, instalment 2) appended:
       [107, 'وفاة عبد الله وآمنة وعبد المطلب وكفالة أبي طالب', 'وقدتحققانابا'], [108, 'وفاة عبد الله وآمنة وعبد المطلب وكفالة أبي طالب', 'وعادتبهام'],
-      [109, 'قصة الراهب بحيرى', 'يقالانابا'], [110, 'قصة الراهب بحيرى', 'وقدجاءتهذه'], [111, 'قصة الراهب بحيرى', 'وممايقدحفي'], [112, 'قصة الراهب بحيرى', 'ونختمهذا']];
-    const COUNTS = [12, 71, 1127], LEVEL = 5;
+      [109, 'قصة الراهب بحيرى', 'يقالانابا'], [110, 'قصة الراهب بحيرى', 'وقدجاءتهذه'], [111, 'قصة الراهب بحيرى', 'وممايقدحفي'], [112, 'قصة الراهب بحيرى', 'ونختمهذا'],
+      // (v371-N, round 3) appended:
+      [113, 'مثال غريب من التعصب الديني والإمعان في الافتراض والتخمين', 'وانتهزالمستشرق'], [114, 'مثال غريب من التعصب الديني والإمعان في الافتراض والتخمين', 'هذاانصحتالرواي'],
+      [115, 'مثال غريب من التعصب الديني والإمعان في الافتراض والتخمين', 'المغلبتالرومفي'], [116, 'مثال غريب من التعصب الديني والإمعان في الافتراض والتخمين', 'يقولالمورخالان']];
+    const COUNTS = [16, 99, 1647], LEVEL = 5;
     const PERMISSION = '«I do have the permission of al-Nadwī. And al-Nadwī bestowed all his Arabic teaching materials of this kind on the whole Islamic world; his family holds no copyright.»';
     const raw = fs.readFileSync(path.join(ROOT, 'research/sources/al-sira-al-nabawiyya-nadwi-src.txt'), 'utf8').normalize('NFC');
     let matn = [], keep = false;   // al-Nadwī's matn only: the hashiya (the editor's notes) is never read

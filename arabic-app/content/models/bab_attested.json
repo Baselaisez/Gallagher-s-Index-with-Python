@@ -1,13 +1,13 @@
 {
  "note": "Form-I bābs the shelf attests (the stories' tokens and the books' cited past–present pairs) for roots no package paradigm labels — MAIN-source training rows for the bāb model (tools/ml/bab_attest.py; the source rule: no outside library)",
- "roots": 88,
+ "roots": 89,
  "bySrc": {
-  "text": 55,
+  "text": 56,
   "pairs+text": 32,
   "majority+text": 1
  },
  "byBab": {
-  "nasara": 23,
+  "nasara": 24,
   "samia": 16,
   "fataha": 25,
   "daraba": 19,
@@ -758,6 +758,18 @@
    "at": [
     "insaf-ibn-al-anbari-src.txt تَعْبَأْ",
     "insaf-ibn-al-anbari-src.txt عَبَأْتُ"
+   ]
+  },
+  {
+   "root": "ع ت ل",
+   "bab": "nasara",
+   "src": [
+    "text"
+   ],
+   "n": 2,
+   "at": [
+    "lamiyyat-al-afal-bahraq-src.txt يَعْتُله",
+    "sharh-al-shafiya-radi-src.txt عَتَلْتُه"
    ]
   },
   {
@@ -1586,13 +1598,14 @@
   {
    "root": "ف ر ق",
    "past": {
-    "i": 1,
-    "a": 1
+    "a": 2,
+    "i": 1
    },
    "pres": {
     "i": 1
    },
    "at": [
+    "lamiyyat-al-afal-bahraq-src.txt فَرَقْنَاهُ",
     "sharh-al-shafiya-radi-src.txt فَرِقْتُهُ",
     "sharh-al-shafiya-radi-src.txt تَفْرِقان",
     "tabaqat-ibn-sad-src.txt فَرَقْناهُ"
@@ -1627,7 +1640,7 @@
    "pres": {
     "u": 63,
     "i": 54,
-    "a": 239
+    "a": 240
    },
    "at": [
     "marah-al-arwah:43:s4 فَعُلَ يَفْعُلُ",

@@ -1,7 +1,7 @@
 {
  "tag": "sira",
  "wave": "v359-S",
- "note": "al-Nadwī's Sīra (al-sira-al-nabawiyya-nadwi, chapters 101–106): every contradiction tools/grammar_audit.js listed on the new package, judged by the line. The first run listed 15; five were the author's (the clause line of «وَسَلَّمَ» in the prayer after the Prophet's name said «conjoined to صَلَّى» where Qawāʿid al-Iʿrāb names a clause conjoined to a muʿtariḍa as part of the muʿtariḍa with no seat) and the kit's line was corrected (listed under «corrected»). Second run: 10 records, all judged here: E = the engine is wrong by the books. One record is an older line (talkhis-al-miftah 14:s4:2) that the case engine reads differently once the Sīra is on the shelf; judged E, the authored line unchanged. Instalment 2 (chapters 107–112): the audit listed 18 new records on the package, judged here (15 E, 2 C, 1 undecided — «وأنّه», listed for the hoca); none was the author's.",
+ "note": "al-Nadwī's Sīra (al-sira-al-nabawiyya-nadwi, chapters 101–106): every contradiction tools/grammar_audit.js listed on the new package, judged by the line. The first run listed 15; five were the author's (the clause line of «وَسَلَّمَ» in the prayer after the Prophet's name said «conjoined to صَلَّى» where Qawāʿid al-Iʿrāb names a clause conjoined to a muʿtariḍa as part of the muʿtariḍa with no seat) and the kit's line was corrected (listed under «corrected»). Second run: 10 records, all judged here: E = the engine is wrong by the books. One record is an older line (talkhis-al-miftah 14:s4:2) that the case engine reads differently once the Sīra is on the shelf; judged E, the authored line unchanged. Instalment 2 (chapters 107–112): the audit listed 18 new records on the package, judged here (15 E, 2 C, 1 undecided — «وأنّه», listed for the hoca); none was the author's. Instalment 3 (v371-N, chapters 113–116): the audit listed 7 new records on the package, judged here (5 E, 2 C with book lines — «الٓمٓ» by Ibn ʿAqīl l. 322 on the opening letters, «بَيْنَ» two taʿalluqs); none was the author's.",
  "corrected": [
   {
    "engine": "jumla",
@@ -349,6 +349,95 @@
     "ar": "الرابع: أن توصف (١) نحو رجل من الكرام عندنا."
    },
    "cluster": "nakira-mawsufa"
+  },
+  {
+   "engine": "jumla",
+   "key": "al-sira-al-nabawiyya-nadwi:114:s2:6",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "114",
+   "sen": "s2",
+   "word": "يُجَاوِزُ",
+   "verdict": "E",
+   "why": "«أَنَّ غُلَامًا لَا يُجَاوِزُ عُمْرُهُ … تَلَقَّى مِنْ شَيْخٍ»: the clause after the nakira «غُلَامًا» describes it (a clause after a nakira is its naʿt); the predicate of «أَنَّ» is «تَلَقَّى», which comes after the two parenthetical «عَلَى الْأَصَحِّ / عَلَى الْأَكْثَرِ». The engine takes the first clause after the noun of «أَنَّ» for its predicate.",
+   "wave": "v371-N instalment 3"
+  },
+  {
+   "engine": "case",
+   "key": "al-sira-al-nabawiyya-nadwi:115:s1:1",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "115",
+   "sen": "s1",
+   "word": "الٓمٓ",
+   "verdict": "C",
+   "why": "«الٓمٓ» (al-Rūm 30:1): the line follows the view that the opening letters of the sūras have no place in the iʿrāb; Ibn ʿAqīl names the others — a mubtadaʾ with its predicate left out, a predicate, a nasb by «اقرأ», a jarr by the oath — so the engine's mubtadaʾ is one of the named readings, not the line's.",
+   "wave": "v371-N instalment 3",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 322,
+    "ar": "وهذا جار على القول بأن فواتح السور لا محل لها من الاعراب"
+   },
+   "cluster": "fawatih-al-suwar"
+  },
+  {
+   "engine": "case",
+   "key": "al-sira-al-nabawiyya-nadwi:116:s1:4",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "116",
+   "sen": "s1",
+   "word": "جِبُونُ",
+   "verdict": "E",
+   "why": "«جِبُونُ» is a foreign proper name of more than three letters (Gibbon), barred from tanwīn for ʿalamiyya with ʿujma (the Alfiyya's «كذا ذو عجمة»); the engine gives it tanwīn as a declinable noun.",
+   "wave": "v371-N instalment 3"
+  },
+  {
+   "engine": "case",
+   "key": "al-sira-al-nabawiyya-nadwi:116:s1:10",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "116",
+   "sen": "s1",
+   "word": "فُتُوحُ",
+   "verdict": "E",
+   "why": "«حِينَ بَلَغَتْ فُتُوحُ الْإِيرَانِيِّينَ أَوْجَهَا»: «فُتُوحُ» (plural of فَتْح) is the doer of «بَلَغَتْ», in rafʿ, annexed; the case layer reads it as the cell «فَتُوح» in jazm/jarr — a misreading of the word, not of the sentence.",
+   "wave": "v371-N instalment 3"
+  },
+  {
+   "engine": "case",
+   "key": "al-sira-al-nabawiyya-nadwi:116:s4:2",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "116",
+   "sen": "s4",
+   "word": "جِيبُونُ",
+   "verdict": "E",
+   "why": "«يَقُولُ «جِيبُونُ» فِي أُسْلُوبِهِ»: the name is the doer, in rafʿ by the ḍamma, a diptote (ʿalamiyya and ʿujma); the engine takes its «ـُونَ» for the ending of a sound masculine plural and writes «جِيبُونَ».",
+   "wave": "v371-N instalment 3"
+  },
+  {
+   "engine": "taalluq",
+   "key": "al-sira-al-nabawiyya-nadwi:114:s5:3",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "114",
+   "sen": "s5",
+   "word": "بَيْنَ",
+   "verdict": "C",
+   "why": "«وَالتَّمْيِيزَ الدَّقِيقَ بَيْنَ عَقَائِدِ الْفِرَقِ»: the ẓarf may hang on the masdar «التَّمْيِيزَ» (as the line says — distinguishing between) or on the adjective «الدَّقِيقَ» (fine between); the sense is the same.",
+   "wave": "v371-N instalment 3",
+   "cite": {
+    "file": "research/sources/muallaqat-imri-al-qays-src.txt",
+    "line": 768,
+    "ar": "كدأبك: جار ومجرور، قيل: متعلقان بقوله (قفا نبك) وقيل: الكاف اسم بمعنى "
+   },
+   "cluster": "taalluq-two-readings"
+  },
+  {
+   "engine": "taalluq",
+   "key": "al-sira-al-nabawiyya-nadwi:114:s5:18",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "114",
+   "sen": "s5",
+   "word": "حِينَ",
+   "verdict": "E",
+   "why": "«لِحَوَادِثَ لَمْ تَحْدُثْ إِلَّا بَعْدَ ثَلَاثِينَ وَأَرْبَعِينَ سَنَةً، حِينَ أَصْبَحَتْ عِظَامُ بَحِيرَى نَخِرَةً»: «حِينَ» times the happening of the events (it hangs on «تَحْدُثْ»); a number is not described by a time, and «وَأَرْبَعِينَ» is conjoined in an idafa — the engine hangs the ẓarf on the nearest noun.",
+   "wave": "v371-N instalment 3"
   }
  ]
 }
