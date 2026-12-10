@@ -296,3 +296,10 @@ def BI_HADHA(seat_ar, seat_en, seat_tr, p=None):
         "The ba is a jarr letter; «this», a demonstrative, built, in the seat of jarr" + seat_en + ".", "Bâ cer harfi; «hâzâ» işaret ismi, mebnî, mahallen mecrûr" + seat_tr + ".",
         ["huruf-jarr", "asma-al-ishara-wa-sighuha"], pre=("bi",), s="hadha", spos="pron", p=p)
 PRON.update({"يَ": "pron-1s"}); PRON_AR.update({"يَ": "الْيَاءُ"})
+PRON.update({"كِ": "pron-2fs"}); PRON_AR.update({"كِ": "الْكَافُ"})
+def ISM_LA(full, lex, p=None, note=("", "", "")):
+    """the noun of the لَا that denies the kind: built on fatḥa in the seat of nasb"""
+    return tok(full, lex, "noun", ["la-nafiya-lil-jins"],
+        "اسْمُ لَا النَّافِيَةِ لِلْجِنْسِ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ نَصْبٍ، لِأَنَّهُ مُفْرَدٌ نَكِرَةٌ" + note[0] + ".",
+        "The noun of the لَا that denies the kind: built on fatḥa, in the seat of nasb — a single indefinite noun, so it takes no tanwin" + note[1] + ".",
+        "Cinsi nefyeden lâ'nın ismi: müfred nekre olduğu için fetha üzere mebnî, mahallen mansûb" + note[2] + ".", punct=p)
