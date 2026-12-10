@@ -57031,6 +57031,25 @@ Object.assign(L.tr, {
   T.fromLine = function (tok) { const ar = tok && tok.irab && tok.irab.ar; if (typeof ar !== "string" || this !== T) return fl0.apply(this, arguments);
     let g = FL371.get(ar); if (g === undefined) { if (FL371.size >= cap) FL371.clear(); g = fl0.call(this, tok) || null; FL371.set(ar, cpF(g)); } return cpF(g); };
   H.authored0371 = au0; T.fromLine0371 = fl0; }
+// ── v371-T · one sentence's decision, made once it is settled. The Jumla lab's reading asks DabtEngine.decide for the same rows four times
+// (Murib's line, MajazEngine and TashbihEngine under the ghosts, TartibEngine's ledger): 200–300 ms of a typed sentence's reading at 4×.
+// decide is NOT idempotent: its first call on fresh rows writes its working notes into them (__kindNoun, __mabni25, a verb re-read as a
+// noun …) and a second call reads those notes — on some sentences it answers otherwise (CLAUDE.md «v371-T, round 4»). So an answer is kept
+// only when the call left the rows exactly as it found it (every own field of every row, before and after), and handed back only while
+// the rows still are in that state: a kept answer is the answer the call would give, and skipping it skips nothing. Top-level calls only
+// (inside vowel() the sentence's context is live). A copy two levels deep is handed out. The same answer: «v371-T — one sentence's
+// decision», tools/jumla_equal.js, eval_typed and eval_roles DEV equal.
+{ const D0371 = DabtEngine.decide, KEEP = new WeakMap(); let depth = 0;
+  const val = v => v === null || typeof v !== "object" ? typeof v + ":" + String(v) : JSON.stringify(v);
+  const sig = rows => { try { return rows.map(r => r && typeof r === "object" ? Object.keys(r).map(k => k + "=" + val(r[k])).join("\u0001") : val(r)).join("\u0002"); } catch (e) { return null; } };
+  const cp = d => { if (!d || typeof d !== "object") return d; const o = Object.assign({}, d); if (Array.isArray(d.out)) o.out = d.out.map(x => x && typeof x === "object" ? Object.assign({}, x) : x); return o; };
+  DabtEngine.decide = function (rows) {
+    if (depth > 0 || this._depth361 > 0 || arguments.length !== 1 || !Array.isArray(rows) || !rows.length) { depth++; try { return D0371.apply(this, arguments); } finally { depth--; } }
+    const k = sig(rows), e = KEEP.get(rows); if (k !== null && e && e.k === k) { KEEP.hits = (KEEP.hits || 0) + 1; return cp(e.d); }
+    let d; depth++; try { d = D0371.call(this, rows); } finally { depth--; }
+    if (k !== null && sig(rows) === k) KEEP.set(rows, { k, d: cp(d) }); else KEEP.delete(rows);
+    return d; };
+  DabtEngine.decide.kept371 = () => KEEP.hits || 0; DabtEngine.decide0371 = D0371; }
 // The manifest shortcut lands on #deck; honour it, and any later hash change.
 function openFromHash(){
   if (location.hash === "#deck") openDeck();
