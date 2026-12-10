@@ -25743,6 +25743,46 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     console.log('      ' + need.length + ' units explained (ours), ' + (T.units.length - need.length) + ' keep the tercüme');
   });
   // <<< v371-X (alf371)
+  // >>> v371-D — the design pass
+  await check('v371-D — the design pass: the Ḥurūf course page (the guide folded, a legend of the three states with their counts, every particle a tile with a bar of its senses by state and a full label) and a lesson (the form\'s tile, our explanation tagged on its own line, Mughnī\'s lines with their page under their own right edge, the shelf in four numbers, every sense a fold with its state\'s dot — the same senses, examples and check) at 390 px in tr and en with every control ≥ 44 px and nothing wider than the screen; the Alfiyya unit\'s Arabic inside our explanation isolated with the text unchanged; Settings → About carries the copyright in tr and en', async () => {
+    await page.waitForFunction(() => typeof BODY341 === 'undefined' || BODY341.ready(), null, { timeout: 300000 });
+    const vp0 = page.viewportSize(); await page.setViewportSize({ width: 390, height: 844 });
+    const r = await page.evaluate(async () => { const o = { bad: [] }, w = ms => new Promise(f => setTimeout(f, ms)), keepL = state.uiLang, keepLab = conjState.lab;
+      const meas = name => { const vw = document.documentElement.clientWidth; if (document.documentElement.scrollWidth > vw + 1) o.bad.push(name + ': page wide');
+        (document.getElementById('h371') || sheetInner).querySelectorAll('button, summary, [role=button]').forEach(el => { const q = el.getBoundingClientRect(); if (!q.width || !q.height || el.closest('details:not([open]) > :not(summary)')) return;
+          if (q.height < 43.5) o.bad.push(name + ': small ' + (el.id || el.className || el.tagName) + ' ' + Math.round(q.height)); if (q.right > vw + 1) o.bad.push(name + ': wide ' + (el.className || el.tagName)); }); };
+      const D = Huruf371.data();
+      for (const l of ['tr', 'en']) { state.uiLang = l; closeSheet(); Huruf371.open(); await w(300); const h = document.getElementById('h371'); meas('course-' + l);
+        const tiles = [...h.querySelectorAll('.iz-units [data-h371]')];
+        o['course_' + l] = { guide: !!h.querySelector('details.d371-guide:not([open])'), leg: h.querySelectorAll('.d371-leg li').length, legN: [...h.querySelectorAll('.d371-leg b')].map(b => +b.textContent.replace(/\D/g, '')),
+          tiles: tiles.length, bars: tiles.filter(b => b.querySelector('.d371-mix i')).length, withS: tiles.filter(b => D.byId.get(b.dataset.h371).senses.length).length, labels: tiles.filter(b => (b.getAttribute('aria-label') || '').includes(D.byId.get(b.dataset.h371).form)).length };
+        const x = D.units.find(u => u.senses.length >= 8 && u.senses.some(s => s.ex.length)); Huruf371.unitId = x.id; renderLabBody(); await w(250); const un = document.querySelector('#h371.iz-unit'); meas('lesson-' + l);
+        const pend = un.querySelector(':scope > .iz-mean > .iz-pend'), mean = un.querySelector(':scope > .iz-mean');
+        const q = un.querySelector('.d371-q'), qa = q && q.querySelector('.h371-ar').getBoundingClientRect(), qs = q && q.querySelector('.d371-src').getBoundingClientRect();
+        o['lesson_' + l] = { tile: !!un.querySelector('.d371-tile.h371-big'), folds: un.querySelectorAll('details.h371-s.d371-s').length, senses: x.senses.length, open: un.querySelectorAll('details.h371-s[open]').length,
+          ex: un.querySelectorAll('[data-h371-open]').length, exN: x.senses.reduce((a, s) => a + s.ex.length, 0), stats: un.querySelectorAll('.d371-stats li').length,
+          dots: [...un.querySelectorAll('details.d371-s > summary > i')].filter(i => getComputedStyle(i).backgroundColor !== 'rgba(0, 0, 0, 0)').length,
+          pendOwnLine: !!pend && getComputedStyle(pend).display === 'block' && pend.getBoundingClientRect().top >= mean.getBoundingClientRect().top + 10,
+          srcRight: q ? Math.abs(qa.right - qs.right) <= 2 : false, text: mean.firstChild && mean.textContent.startsWith(x[l]) };
+        Huruf371.unitId = null; }
+      // the Alfiyya unit: our explanation's Arabic isolated, the text unchanged
+      state.uiLang = 'tr'; closeSheet(); Alfiyya358.open('U10'); await w(400); const au = document.querySelector('#alf358.iz-unit'), t = AlfText371.data().units[au.dataset.unit];
+      const sum = au.querySelector('.alf371-sum'); o.alf = { iso: au.querySelectorAll('.alf371-sum .d371-a, .alf371-x .iz-mean .d371-a').length, same: !!sum && sum.textContent.startsWith(t.sum.tr),
+        bidi: [...au.querySelectorAll('.d371-a')].every(s => getComputedStyle(s).unicodeBidi === 'isolate' && s.lang === 'ar') };
+      // Settings → About
+      o.about = {}; for (const l of ['tr', 'en']) { state.uiLang = l; closeSheet(); openDoorSettings340(); await w(100); const a = document.getElementById('about371'); o.about[l] = a ? a.textContent.replace(/\s+/g, ' ').trim() : ''; }
+      state.uiLang = keepL; conjState.lab = keepLab; closeSheet(); return o; });
+    if (vp0) await page.setViewportSize(vp0);
+    const J = JSON.stringify, D = r.course_tr;
+    if (r.bad.length) throw new Error('layout: ' + r.bad.slice(0, 6).join(' | '));
+    for (const l of ['tr', 'en']) { const c = r['course_' + l], u = r['lesson_' + l];
+      if (!c.guide || c.leg !== 3 || c.legN.reduce((a, b) => a + b, 0) < 389 || c.tiles < 101 || c.bars !== c.withS || c.withS < 90 || c.labels !== c.tiles) throw new Error('the course page ' + l + ': ' + J(c));
+      if (!u.tile || u.folds !== u.senses || u.open !== 1 || u.ex !== u.exN || u.stats !== 4 || u.dots !== u.senses || !u.pendOwnLine || !u.srcRight || !u.text) throw new Error('the lesson ' + l + ': ' + J(u)); }
+    if (!(r.alf.iso >= 1) || !r.alf.same || !r.alf.bidi) throw new Error('the Alfiyya explanation: ' + J(r.alf));
+    if (!/Qissa © 2026 Mehmet Beyazıt Mete \(baselaisez\)\. Tüm hakları saklıdır\./.test(r.about.tr) || !/müelliflerinindir/.test(r.about.tr) || !/^About ?Qissa © 2026 Mehmet Beyazıt Mete \(baselaisez\)\. All rights reserved\./.test(r.about.en) || !/publishers/.test(r.about.en)) throw new Error('About: ' + J(r.about));
+    console.log(`      course: ${D.tiles} tiles, legend ${D.legN.join(' / ')}; lesson: ${r.lesson_tr.folds} folds, ${r.lesson_tr.ex} examples; Alfiyya U10: ${r.alf.iso} Arabic runs isolated`);
+  });
+  // <<< v371-D — the design pass
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
   });
