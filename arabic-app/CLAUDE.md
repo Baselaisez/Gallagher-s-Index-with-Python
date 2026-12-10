@@ -20547,3 +20547,54 @@ scratch `…/scratchpad/v371/f/` (PROGRESS.md is the trace). All new data is `pe
   edition of the Kāfiya would join them.
 - **Engine gaps seen, not mended.** The engine reads «فَلَهُ دِرْهَمٌ» into the ṣila of الذي («وجملة يأتيني فله درهم صلة») — F1 names the fāʾ but the
   clause line stays; «خَيْرَ مَقْدَمٍ»; the ṣifa mushabbaha (حَسَنُ الْوَجْهِ) not named as such on its line (the probe reads the fāʿil وجهه).
+
+## v371-D — design pass: the Ḥurūf course laid out, the explanation blocks read well, «About» in Settings (2026-12-10)
+
+The owner (2026-12-10): «Speed optimisation and design also matters» · «Design (with canva and figma)»; the standing rule «speed has to be most
+consumer friendly». Worktree `qissa-design` (tmp/d371), scratch `…/scratchpad/v371/d/`. The audit (ten screens at 390×844, tr light and en dark;
+findings, not images): `research/design-audit-2026-12-10.md`. Every screen looked at already met v351's rule (controls ≥ 44 px, nothing wider
+than the screen); the weaknesses were hierarchy, reading and RTL/LTR mixing — mostly in the pages content agents built (v371-S, v371-X).
+- **Code.** One JS block «v371-D BEGIN … END» right after «v371-S END (huruf371)»: `D371` (helpers + its CSS, injected on first use —
+  nothing added to the door's paint), `Huruf371.home` / `Huruf371.unit` REPLACED there (same data, strings, ids and data-* hooks as v371-S's;
+  if v371-S changes what a lesson shows, change it in the v371-D block), wrappers on `Alfiyya358.unit` and `Izhar351.unit` (after v371-X's),
+  `About371D` + strings `d371*` (en + tr). One CSS block «v371-D» after `/* v369-P end */`. One in-place token in `openDoorSettings340`
+  (`${About371D.html()}`, marked). Engines, data, received text untouched (`inventory.py --check`: 0 changed).
+- **The Ḥurūf course page.** The seven-line intro folded under the Alfiyya's «Bu ders nasıl çalışılır»; a legend «Motor neyi kontrol
+  edebilir» with the three states in three colours and their counts over the course (131 / 122 / 136); every particle a tile: its form
+  (larger), a 5 px bar of its senses by state (green = the engine tells it apart · gold = only the meaning decides · grey = not told apart),
+  «n mânâ / rafta 16.958» (thousands separated) — the four-line sentence of numbers moved into the tile's aria-label, whole; ✓ in the corner
+  when learned, the current lesson outlined.
+- **A lesson.** The form in a tile with Mughnī's pages, the shelf count, the bar and «n mânâ · motor … okuyor»; the title is shown only where
+  it differs from the form (أل was printed twice); our explanation with its tag on its own line; Mughnī's (and al-Janā's) lines as quotes with
+  a rule on their right and their page UNDER THEIR OWN RIGHT EDGE; the shelf in four numbers (rafta · mânâ söyledi · yazarla aynı · başka mânâ;
+  the full sentence is the list's label); every sense a fold (dot in its state's colour, the sense, the state in words, «hikâyelerden n»),
+  the first sense with a story sentence open — في's 11 senses no longer a 4,000 px wall; the examples on a tinted card; the check unchanged.
+- **The explanation blocks everywhere (v371-X).** (1) «açıklama bizimdir · hoca onayı bekliyor» trailed the text and its dashed frame broke
+  across two lines → its own line under the text (`.iz-mean > .iz-pend`, also the older «çeviri · …» tags). (2) Arabic inside a Turkish /
+  English explanation → `<span class="d371-a" lang="ar" dir="rtl">` (isolated, the Arabic face, 1.12em): only direct text nodes are wrapped,
+  textContent is identical; the Iẓhār card's STRING is left as v371-X builds it (its check compares the string) and wrapped once on the page.
+  (3) The Alfiyya's page captions under a verse / a ruling stand under the line's right edge. (4) The courses' folding summaries (flex boxes,
+  no browser triangle) got a turning chevron. (5) The story header's summary `text-wrap: balance` (no word alone on its second line).
+- **Copyright in the app** (the owner's instruction): Settings → «Hakkında / About»: «Qissa © 2026 Mehmet Beyazıt Mete (baselaisez). Tüm
+  hakları saklıdır. / All rights reserved.» and «the classical texts belong to their authors; the editions quoted as sources remain their
+  publishers'» (COPYRIGHT.md).
+- **Sizes (pubsplit of the tree, gzip -9):** core slice `d1-…` byte-identical (1,683,145 B / 508,817 gz — the same hash); every body slice
+  identical; `app.js` 7,095,695 → 7,113,352 B (2,067,438 → 2,071,554 gz: +4.1 KB, the block and its strings); hosted `reader.html` 421,012 →
+  422,391 B (94,586 → 95,019 gz: +0.4 KB, the CSS block). No font, no image, nothing at the door's first paint (the door's CSS gains one
+  `text-wrap` rule on a header hidden at the door; no layout shift).
+- **Speed (load 13–20 on 4 cores; report sizes and counts, not ms).** «v358 — speed» A/B against the tree before (SMOKE_AB_BASE=HEAD, 21
+  pairs): course page ×1.01, unit ×0.80 — PASS (against the release 1267701: ×1.10 / ×1.30, PASS). The Ḥurūf pages (scratch `hspeed*.js`,
+  split copies interleaved, 4× CPU, medians of 4): the course page's build 44 → 75 ms of script (101 tiles with a bar and a label; the number
+  formatter cached), its re-render to the frame 318 → 243 ms, the open to the frame 436 → 489 ms (another run 249 → 497: noise of the same
+  size); long tasks 4 → 5; a lesson (فِي) 289 → 261 / 345 → 376 ms with 288 → 370 nodes (the folds are in the DOM, laid out closed).
+  «v368-D», «v340 — the sheet frame», «v351 — the guided tour»: PASS on this tree (they failed once in a mixed subset at load 20 and passed on
+  both trees when run alone).
+- **Figma.** https://www.figma.com/design/bRTgThHCwin42bY8Pg0zUE — colour variables (Kâğıt), three components (particle tile, stat box, sense
+  row) and a first draft of the lesson; the Starter plan's MCP call limit ended the session before the draft's two collapsed instance heights
+  and the explanation's direction were fixed. Canva: not needed (no screen needed an illustration).
+- **Check.** «v371-D — the design pass» (after «<<< v371-X (alf371)»): the course page and a lesson in tr and en at 390 px (≥ 44 px,
+  nothing wide), legend 3 states summing ≥ 389, a bar and a full label on every tile, folds = senses, one open, examples = the lesson's, the
+  tag on its own line, the citation under the quote's right edge, the explanation's text unchanged; the Alfiyya U10's Arabic runs isolated with
+  the text unchanged; About in tr and en.
+- **Left for the owner:** Today's lesson collapsed row cuts its title in English and the goal line in both languages — the fix is a layout
+  choice (drop the goal line's «%0», which repeats the ring, or two-line head; the v340 pin on the first card's height then re-measured).
