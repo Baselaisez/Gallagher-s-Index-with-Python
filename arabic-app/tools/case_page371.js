@@ -42,7 +42,7 @@ const SENTENCE = ([fs0, withAr]) => fs0.map(([a, c, d]) => { const st = STORIES[
         return { al, h: h || null, ar: withAr && h ? String((t.irab || {}).ar || '').slice(0, 220) : undefined }; });
       /* the sign classes: SignEngine.classify on every token, the options as SignEngine.audit builds them; MamnuEngine.verdict's answers logged */
       const MV0 = MamnuEngine.verdict; let LOG = null;
-      MamnuEngine.verdict = function (g, o) { const v = MV0.apply(this, arguments); if (LOG) LOG[String(g) + '|' + !!(o && o.propn)] = v ? { sure: !!v.sure, barred: !!v.barred, mabni: !!v.mabni, causes: v.causes || [] } : null; return v; };
+      MamnuEngine.verdict = function (g, o) { const v = MV0.apply(this, arguments); if (LOG) LOG[String(g) + '|' + (o && o.propn !== undefined ? !!o.propn : 'u')] = v ? { sure: !!v.sure, barred: !!v.barred, mabni: !!v.mabni, causes: v.causes || [], propn: !!v.propn } : null;   /* (v371-G) «u»: asked with no pos (behind a fused jarr letter); propn: the pos the verdict judged by */ return v; };
       const SG = toks.map((t, i) => { const ar = String((t.irab || {}).ar || '').normalize('NFC'); let a = null; try { a = ar ? SignEngine.authored(ar) : null; } catch (e) { a = null; }
         const w = (t.s || t.surface || {}).full || '', nx = toks[i + 1], ge = (st.glossary || {})[t.lex] || {};
         const opt = { pos: t.pos, manqusHint: a ? a.why : undefined, lex: t.lex, lemma: ge.lemma, plural: ge.plural, cell: t.cell, kase: a ? a.kase : undefined, tags: t.grammar,

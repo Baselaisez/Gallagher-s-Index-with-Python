@@ -21437,3 +21437,58 @@ this work (the merge's «generated files to be refitted»); `local_gate.sh --qui
 «v371-Q» PASS; the ṣarf analyzer's, the OOP core's and the conjugator's twins PASS; the case engine's twins 0 / 100,414, its second gauge over its pin (above).
 The inventory (`research/oop-core-inventory-2026-12-10.md`): Round 4, whole twins 9, in part 6, none 95 of 112, five checks pinned at 0; the next twins by
 value: `Murib._decidePure` / `DabtEngine.decide`, `IdafaEngine.chain`, `RootFinder.nounFromCorpus`, `ShartEngine.read`, the small gates, the analyzer.
+
+## v371-G — the merged shelf: eight misses fixed, refit, pins (2026-12-10)
+Worktree `tmp/g371` on the merged tree 321aab5 (137 stories, 100,414 tokens), scratch `v371/g/` (PROGRESS.md). Engine commit e692a7f; refit and pins in the commit
+after it. Measured before / after on the page (scratch `probe_all.js`, and `tools/grammar_audit.js` on both readers): exactly 12 records gone, none new.
+- **The five verbs after a doubled letter** (tabaqat-jawhar-fatima 1:s5:4 «أَنْ تَرُدِّيهِ»). NFC writes the kasra BEFORE the shadda (… ِ ّ ي), so `SignEngine.classify`'s
+  «ِي$» never saw it. The rule (not a pattern for one word): in naṣb / jazm a muḍāriʿ ending in a yāʾ after the kasra, with no fatḥa on it, cannot be weak-final —
+  the weak verb shows its fatḥa (Shudhūr l. 54: only the ḍamma is estimated on «يَدْعُو / يَرْمِي») and drops its letter in jazm (l. 51) — so the yāʾ is the pronoun and
+  the verb one of the five (l. 48). «ِّ?ي$» in the khamsaVerbs line and in fix345's afal-khamsa line, page and `nahw/sign.py`. Controls: أَنْ يُصَلِّيَ / يُسَمِّيَهُ stay
+  weak-final (the fatḥa written), يَرْمِي in rafʿ.
+- **A name in jarr wearing its fatḥa** (siyar-al-mubariz 1:s3:8 «بِطَرَسُوسَ», siyar-…-wa-al-sufiyya 1:s1:23 «بِمَنْبِجَ», tabaqat-ghulam-muallam 1:s2:6 «لِعُقْبَةَ»). Behind a fused
+  jarr letter the classifier re-read the noun as «noun» and asked MamnuEngine with `propn: false`; it now asks with no pos (the lexicon says whether it is a name:
+  عُقْبَة → ʿalamiyya + the tāʾ, Ibn ʿAqīl l. 8525), and a NAME certainly in jarr (behind its fused letter, or with the jarr given) written with the fatḥa, free of the
+  article, tanwīn, a pronoun and an annexation, is the diptote even when its cause is one the letters cannot show (the ʿujma — Ibn ʿAqīl l. 8535): Shudhūr l. 30
+  «مَا لَا يَنْصَرِفُ، فَإِنَّهُ يُجَرُّ بِالْفَتْحَةِ … إِلَّا إِنْ أُضِيفَ أَوْ دَخَلَتْهُ أَلْ», the Alfiyya (Ibn ʿAqīl l. 722) «وجر بالفتحة ما لا ينصرف». `MamnuEngine.verdict` now reports
+  `propn` (the pos it judged by). The same rule cleared four OLDER misses judged E at v365: «حِمْصَ» ×3, «شُرَاحِيلَ». Controls: بِمُحَمَّدٍ، زَيْدٍ، بِأَحْمَدِكُمْ، «زَيْدَ بْنَ» in naṣb.
+- **فَم without its mīm** (tabaqat-ghulam-muallam 1:s12:3 «مِنْ فِيهِ»): the lemma فَم + في / فو / فا, annexed (a pronoun or a following noun, not the speaker's yāʾ — «لِغَيْرِ
+  الْيَاءِ»), is one of the five nouns without the corpus's «five-nouns» tag (Shudhūr l. 34). Controls: the preposition فِيهِ, فِيَّ, فَمِهِ.
+- **أَنَّ under an earlier «قَالَ:»** (tabaqat-said-wa-al-sakran 1:s4 after «لَوْ», tabaqat-ibrahim-al-taymi 1:s2 «كَانَ سَبَبُ حَبْسِ … أَنَّ», siyar-…-inda-hammad 1:s1
+  «بَلَغَنِي أَنَّ»). The fault was one reading: `InnaEngine.says` took an authored «وَالْجُمْلَةُ مَقُولُ الْقَوْلِ» on لَوْ / كَانَ / بَلَغَنِي for a verb of saying. That line says
+  the word's OWN clause is quoted; only a line naming the clause AFTER the word («وَالْجُمْلَةُ بَعْدَهُ … مَقُولُ الْقَوْلِ»، «وَمَا بَعْدَهَا …») makes it one (`saysByLine371`) —
+  the kasra of the maḥkiyya is for the إِنَّ that opens the quoted clause (Ibn ʿAqīl l. 3431), «وهمز إن افتح لسد مصدر مسدها» (l. 3398). New seat `kanaKhabar`: أَنَّ after
+  kāna (or a sister) and its written ism is kāna's khabar, a maṣdar — fatḥ; a concrete ism keeps the kasra (khabarAyn, Shudhūr l. 179). Controls: «قَالَ إِنَّ …», a line
+  naming the maqūl after the word, «كَانَ الرَّجُلُ إِنَّهُ قَائِمٌ». InnaEngine has no Python twin.
+- **9 · The owner's ruling «Root of أفتى is ف ت و» (2026-12-10).** `Lam371.RULED` — a ruled-roots table (family → root, dated), the place later rulings of this kind go —
+  stands before E4's general rule and before what a package records: أَفْتَى، يُفْتِي، اِسْتَفْتَى، يَسْتَفْتِي، إِفْتَاء، اِسْتِفْتَاء، مُفْتٍ / الْمُفْتِي، مُسْتَفْتٍ، فَتْوَى، فَتَاوَى، فُتْيَا → ف ت و
+  (`ruled371` on the answer; `rootWas371` keeps a package's other root; a misread root — م ف ت، س ف ت — drops its form). فَتًى «a youth» (فِتْيَة، فِتْيَان) keeps ف ت ي;
+  اِخْتَلَى → خ ل و and أَنْقَى → ن ق و stay as E4 left them. The v371-E4 check's pins for this family were CORRECTED to the ruling (a main source decides — not a loosening).
+  Found: on the merged shelf E4's flip of أَفْتَى had already stopped (the Sīra's «فُتُوَّة» is recorded ف ت و, a «showing» word). **For the owner (no glossary edited):** the
+  only fatwā-family entry that disagrees is wasiyyat-abi-yusuf-l5 «istafta» اِسْتَفْتَى ف ت ي; kitab-al-waqf, mukhtasar-al-manar, qisas-al-nabiyyin-4, siyar-abi-hanifa
+  «afta» ف ت و agree; al-Nadwī's «futuwwa» فُتُوَّة ف ت و is the youth's family, outside the ruling.
+- **The twins.** `nahw/sign.py` carries every rule above; `tools/case_page371.js` logs MamnuEngine's pos-less question as «u» with its `propn`, and SETTLES the rows with one pass
+  of claims before the claims it compares: on the merged tree the twin check found 1 claim disagreement before any edit (al-Nadwī 116:s2 «أَبْعَدَ» — a verb at claim 3, a
+  noun after claim 14 rewrote the row: «decide is not idempotent», v371-T); after: claim 0 / 100,414, sign 0 / 100,414; the conjugator and OOP twins 0.
+- **Counts, before → after (the merged shelf):** Sign 72 → 63 / 41,042; إِنَّ / أَنَّ 22 / 1,313 → 19 / 1,316; clause maḥall 135 / 2,608 (exact 22), Dabt endings 372 / 99,971,
+  taʿalluq 252 / 222 / 1,348, adab 569, order 1, manṣūb 20, sh336 24 — all unchanged; the case gauge (v371-P) 1,227 / 83,062 unchanged.
+- **Refit** (the REFIT chain after the last engine edit, run whole three times — the third from the start after the container restart: 23 min, exit 0): irab model 2,504 weights
+  over 84,278 rows, held-out 65.49 / 80.62; bāb model 830 roots (+86 attested), **held-out 61.2 % (top-2 82.3 %)** — against 61.8 / 82.4 at the dev head and 62.2 → 61.0
+  on the import branch; no floor touched; figure model unchanged (top-3 23.3 %); drill bank unchanged (9,217 rows); bab_attested.json and masdar_tendencies.json regenerated.
+  The closed-class spellings gate failed on the merged shelf (إليك / عليك / وأنت / ولما now split between two spellings; three new forms) → `gen_closed_spell.py --write`
+  (302 forms), then every `--check` gate OK: bāb, figures, closed-class, bab_attest, iʿrāb model, drills, inventory `--check --files-only` (0 iʿrāb / translation /
+  glossary hashes changed).
+- **Pins** (rate371 at the measured fraction; every added record is the new content's own, judged in research/story-audit-triage-delta-sira.json / -imports371.json):
+  clause maḥall (v339 against the lines, v345 the framed clause) 130 / 2,531 → 135 / 2,608 (+6 al-Nadwī 114–124; the older shelf 128 → 127 by E4); taʿalluq (v339 the
+  audit, v345, v353-I) 243 / 1,300 → 252 / 1,348, exact 214 / 1,300 → 222 / 1,348 (+3 batch 2, +6 / +5 exact al-Nadwī); v336-Sh I26 ≤ 3 → 4 / 12 (al-Nadwī 120:s8:8
+  «الْخُطْبَةَ»); v332 vetoNat ≤ 4 → 5 / 3,472 (al-Nadwī 124:s2:13 «بْنُ»); v332 i4other ≤ 3 → 4 / 60 (siyar-kisa-abi-hanifa 1:s7:16 «هَيُوبًا»). By the fix: Sign → 63 / 41,042,
+  إِنَّ → 19 / 1,316. v345-D (DabtEngine 372 / 99,971) passes its 360 / 96,731. **Not converted, FAILS:** the v371-P second gauge 1,227 / 83,062 (1.477 %) against 1,165 /
+  80,181 (1.453 %) — its disagreements are no judged records (older shelf 1,169 / 80,209, the imports 39 / 1,632, al-Nadwī 113–125 19 / 1,221); for the owner.
+  v342's triage: the imports' L record «يَأْمُرُكُ» had no book line — cited Ibn ʿAqīl l. 3752 «" أنك " بكسر كاف الخطاب لان المخاطب أنثى».
+- **Failing on the merged tree before this round (321aab5 measured the same), NOT fixed — content:** v345-Q «the typed iʿlāl road», v333 «Sarf lab: the nāqiṣ …», v333
+  «Tawkīd nūn lab»: `sarfAudit` bad 1 — the import's stored paradigm «istaffa» writes the jussive merged (يَصْطَفَّ) where sarfDerive builds يَصْطَفِفْ (both are the books'
+  dialects; the package or the audit is the owner's call — no story is edited here).
+- **Smoke subset** (`SMOKE_ONLY` = v371-G | v339 | v345* | v353-I | v333 | v342 triage | v356 | v358 | v359 | v362 (with v371-W) | v371-A | v371-E4 | v371-P | v336-Sh against | v332 |
+  wave 180 (the typed battery) | the drill checks; no locked check matched; 70 checks, 19:18–19:35 UTC, load 0.8–1.4): 62 PASS, then v342 / v336-Sh / the two v332 PASS after
+  the cite and the conversions above; still FAIL: the v371-P gauge (above) and the three sarfAudit checks (above). The speed checks of the subset (v358, v362 with v371-W) PASS.
+  `local_gate.sh --quick` OK.
