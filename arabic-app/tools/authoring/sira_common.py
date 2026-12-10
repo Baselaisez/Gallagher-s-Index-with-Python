@@ -60,6 +60,7 @@ CHAPTER_IDS = [
     (122, "زواجه صلى الله عليه وسلم من خديجة", 165),
     (123, "زواجه صلى الله عليه وسلم من خديجة", 165),
     (124, "زواجه صلى الله عليه وسلم من خديجة", 166),
+    (125, "زواجه صلى الله عليه وسلم من خديجة", 166),
 ]
 
 PERMISSION_EN = ("PERMISSION — the project owner's statement, in his words (2026-11-27): «I do have the permission of al-Nadwī. And "
