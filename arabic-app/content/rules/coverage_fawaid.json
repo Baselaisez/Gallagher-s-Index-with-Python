@@ -1,0 +1,4190 @@
+{
+ "book": "al-Fawāʾid al-Ḍiyāʾiyya (al-Jāmī)",
+ "title": "الْفَوَائِدُ الضِّيَائِيَّةُ شَرْحُ كَافِيَةِ ابْنِ الْحَاجِبِ",
+ "source": "research/sources/fawaid-diyaiyya-jami-src.txt",
+ "edition": "Shamela 11370 (the Golden Shamela) — ed. Usāma Ṭāhā al-Rifāʿī, two volumes (study + edition); Shamela.org's EPUB of the BOK file (2022-04-05), which declares Creative Commons BY-NC-SA 3.0. The edition's own rights: to be checked by the owner.",
+ "generated_by": "tools/ledger/fawaid_ledger.py",
+ "tag": "f371",
+ "review": "pending-scholarly-review",
+ "counts": {
+  "rows": 131,
+  "located": 41,
+  "applied": 63,
+  "noted": 46,
+  "not-automatable": 20,
+  "open": 2,
+  "warn": 0,
+  "hand_miss": [
+   "F:D88#h17"
+  ],
+  "applied_by_jami_example": 3,
+  "probes": 20,
+  "probes_ok": 6,
+  "hand": 21,
+  "reasons": 15,
+  "khilaf": 1,
+  "sections": 84,
+  "khilaf_named": 33,
+  "khilaf_insaf": 12,
+  "khilaf_books": 1,
+  "molla_cami_joined": 44,
+  "molla_cami_rows": 6
+ },
+ "khilaf": [
+  {
+   "ar": "جائر خلافا للأخفش وبان جني ومستندهما في ذلك قول الشاعر:",
+   "page": "1:256",
+   "section": "المرفوعات",
+   "names": []
+  },
+  {
+   "ar": "لكن لا يمكن قطعه بما هو طريق القطع عندهم، وهو اضمار الفاعل في الأول عند البصريين، وفي الثاني عند الكوفيين، لأنه لا يمكن اضماره مع (إلا) لأنه حرف لا يصح اضماره ولا بدونه لفساد المعنى، لأنه يفيد، نفي الفعل عن الفاعل، والمقصود اثباته له.",
+   "page": "1:263",
+   "section": "المرفوعات",
+   "names": [
+    "البصريين",
+    "الكوفيين"
+   ],
+   "insaf": {
+    "n": 13,
+    "title": "القول في أولى العاملين بالعمل في التنازع"
+   }
+  },
+  {
+   "ar": "ويظهر أثر الخلاف في نحو: (ضرباني وأكرمني الزيدان) عن البصريين، وضربني وأكرمني الزيدان، عند الكسائي.",
+   "page": "1:266",
+   "section": "المرفوعات",
+   "names": [
+    "البصريين",
+    "الكسائي"
+   ],
+   "insaf": {
+    "n": 13,
+    "title": "القول في أولى العاملين بالعمل في التنازع"
+   }
+  },
+  {
+   "ar": "العوامل اللفظية، ليسند إلى شيء أو ليسند إليه شيء، فمعنى الابتداء عامل في المبتدأ والخبر، رافع لهما عند البصريين.",
+   "page": "1:279",
+   "section": "المبتدأ والخبر",
+   "names": [
+    "البصريين"
+   ],
+   "insaf": {
+    "n": 5,
+    "title": "القولُ في رافع المبتدأ ورافع الخبر"
+   }
+  },
+  {
+   "ar": "فذهب البصريون إلى أن تقديره: ضربي زيدا حاصل إذا كان قائما، فحذف حاصل كما يحذف متعلقات الظروف، نحو: زيد عندك، فبقى (إذا كان)، ثم حذف (إذا) مع شرطه العامل في الحال، وأقيم الحال مقام الظرف، لأن في الحال معنى الظرفية، فالحال قائم مقام الظرف القائم مقام الخبر، فيكون الحال قائما مقام الخبر.",
+   "page": "1:295",
+   "section": "المبتدأ والخبر",
+   "names": [
+    "البصريون"
+   ]
+  },
+  {
+   "ar": "وقال الكوفيون: تقديره: ضربي زيدا قائما حاصل، بجعل (قائما) من متعلقات المبتدأ، فيلزمهم حذف الخبر من غير سد شيء مسده وتقييد المبتدأ المقصود عمومه بدليل الاستعمال.",
+   "page": "1:296",
+   "section": "المبتدأ والخبر",
+   "names": [
+    "الكوفيون"
+   ]
+  },
+  {
+   "ar": "وانتصاب المنادى عند سيبويه على أنه مفعول به، وناصبه الفعل المقدر.",
+   "page": "1:323",
+   "section": "المنادى",
+   "names": [
+    "سيبويه"
+   ]
+  },
+  {
+   "ar": "وعند المبرد: بحرف النداء لسده مسد الفعل.",
+   "page": "1:323",
+   "section": "المنادى",
+   "names": [
+    "المبرد"
+   ]
+  },
+  {
+   "ar": "فعند سيبويه كلا جزئي الجملة - أي: الفعل والفاعل - مقدران.",
+   "page": "1:324",
+   "section": "المنادى",
+   "names": [
+    "سيبويه"
+   ]
+  },
+  {
+   "ar": "وعند المبرد حرف النداء قائم مقام أحد جزئي الجملة، أي: الفعل، والفاعل مقدر.",
+   "page": "1:324",
+   "section": "المنادى",
+   "names": [
+    "المبرد"
+   ]
+  },
+  {
+   "ar": "“ و ” الآية “ جملتان ” مستقلتان “ عند سيبويه ” إذ (الزانية) مبتدأ محذوف المضاف و (الزاني) عطف عليه والخبر محذوف أي: حكم الزانية والزاني فيما يتلى عليكم بعد.",
+   "page": "1:362",
+   "section": "ترخيم المنادى",
+   "names": [
+    "سيبويه"
+   ]
+  },
+  {
+   "ar": "وعند الكوفيين: يجوز خروجهما عن الظرفية، والتصرف فيهما رفعا ونصبا وجرا كـ (غير) متمسكين بقول الشاعر:",
+   "page": "1:429",
+   "section": "المستثنى",
+   "names": [
+    "الكوفيين"
+   ],
+   "insaf": {
+    "n": 39,
+    "title": "هل تكون \"سوى\" اسمًا أو تلزم الظرفية؟"
+   }
+  },
+  {
+   "ar": "“ خلافا لسيبويه ” والخليل وجمهور النحاة، وإنما خصّ سيبويه بهذا الخلاف، لأنه العمدة فيما بينهم، أو لأن المقصود بيان الخلاف لا تعيين المخالفين، فمذهب سيبويه والخليل وجمهور النحاة أن مثل هذا التركيب مضاف حقيقة باعتبار المعنى، واقحام اللام بين المضاف والمضاف إليه تأكيد للاّم المقدرة.",
+   "page": "1:448",
+   "section": "المنصوب بـ (لا) التي لنفي الجنس",
+   "names": [
+    "سيبويه"
+   ]
+  },
+  {
+   "ar": "وهي زائدة عن البصريين، نافية مؤكدة عند الكوفيين.",
+   "page": "1:450",
+   "section": "المنصوب بـ (لا) التي لنفي الجنس",
+   "names": [
+    "البصريين",
+    "الكوفيين"
+   ],
+   "insaf": {
+    "n": 89,
+    "title": "القول في \"إن\" الواقعة بعد \"ما\" أَنَافِيَةٌ مؤكدة أم زائدة؟"
+   }
+  },
+  {
+   "ar": "والشيء المعرّف عند سيبويه نحو قوله تعالى {فنعمّا هي} أي: نعم شيئا أو: نعم الشيء هي.",
+   "page": "2:106",
+   "section": "الموصول",
+   "names": [
+    "سيبويه"
+   ]
+  },
+  {
+   "ar": "ويستعمل الشرط مع (ما) على ضعف عند البصريين، نحو (كيفما تجلس أجلس أي: على أي هيئة تجلس أجلس.",
+   "page": "2:141",
+   "section": "الظروف",
+   "names": [
+    "البصريين"
+   ],
+   "insaf": {
+    "n": 91,
+    "title": "هل يجازى بكيف؟"
+   }
+  },
+  {
+   "ar": "ومطلقا عند الكوفيين نحو (كيف تجلس أجلس).",
+   "page": "2:141",
+   "section": "الظروف",
+   "names": [
+    "الكوفيين"
+   ],
+   "insaf": {
+    "n": 91,
+    "title": "هل يجازى بكيف؟"
+   }
+  },
+  {
+   "ar": "(طلحة) فإنه لا يجمع بالواو والنون خلافا للكوفيين، وابن كيسان، فإنهم ١٤٦/أ/ أجازوا (طلحون) بسكون اللام، وابن كيسان بفتحها.",
+   "page": "2:181",
+   "section": "المجموع",
+   "names": [],
+   "insaf": {
+    "n": 4,
+    "title": "هل يجوز جَمْعُ العلم المؤنث بالتاء جَمْعَ المذكر السالم؟"
+   }
+  },
+  {
+   "ar": "“ والنصب على التشبيه ” أي: تشبيه معمول الصفة “ بالمفعول في ” المعمول “ المعرفة وعلى التمييز ” أي: جعل معمول الصفة تمييزا “ في ” المعمول “ النكرة ” هذا عند البصريين.",
+   "page": "2:204",
+   "section": "الصفة المشبهة",
+   "names": [
+    "البصريين"
+   ]
+  },
+  {
+   "ar": "وقال الكوفيون: بل هو على التمييز في الجميع، لأنهم يجوزون تعريف المميز.",
+   "page": "2:204",
+   "section": "الصفة المشبهة",
+   "names": [
+    "الكوفيون"
+   ]
+  },
+  {
+   "ar": "وأما عدم امتناعه عند الكسائي، فلأنه يقول (معناه بحسب العرف: إن تكفر تدخل النار.",
+   "page": "2:263",
+   "section": "المضارع",
+   "names": [
+    "الكسائي"
+   ]
+  },
+  {
+   "ar": "وذهب الكوفيون إلى أنه معرب مجزوم بلام مقدرة.",
+   "page": "2:266",
+   "section": "الأمر",
+   "names": [
+    "الكوفيون"
+   ],
+   "insaf": {
+    "n": 72,
+    "title": "فعل الأمر معرب أو مبنيّ؟"
+   }
+  },
+  {
+   "ar": "وقال الكوفيون (أن يفعل) في محل الرفع بدلا مما قبله، بدل الاشتمال، لأن فيه إجمالا تفصيلا، وفي إبهام الشيء ثم تفسيره وقع عظيم لذلك الشيء في النفس.",
+   "page": "2:299",
+   "section": "أفعال المقاربة",
+   "names": [
+    "الكوفيون"
+   ]
+  },
+  {
+   "ar": "“ وما بعدها ” أي: ما بعد (ما) “ الخبر ” من باب (شرّ أهرّ ذا ناب)، “ وموصولة ” أي: (ما) موصولة “ عند الأخفش ”.",
+   "page": "2:308",
+   "section": "فعل التعجب",
+   "names": [
+    "الأخفش"
+   ]
+  },
+  {
+   "ar": "“ فلا ضمير ” عند سيبويه “ في أفعل ” لأن الفاعل واحد ليس إلا.",
+   "page": "2:309",
+   "section": "فعل التعجب",
+   "names": [
+    "سيبويه"
+   ]
+  },
+  {
+   "ar": "(وبه) أي: مجروره “ مفعول عند الأخفش ” لـ (أحسن) بمعنى (صر ذا حسن) على أن تكون همزة (أفعل) للصيرورة “ والباء للتعدية ” أي: لجعل اللازم",
+   "page": "2:309",
+   "section": "فعل التعجب",
+   "names": [
+    "الأخفش"
+   ]
+  },
+  {
+   "ar": "“ خلافا للكوفيين في مطابقة التمييز ” في الإفراد والتثنية والجمع والتذكير والتأنيث، فإنهم يقولون: (ربه رجلا، وربهما رجالا وربها امرأة وربهما امرأتين، وربهن نساء).",
+   "page": "2:327",
+   "section": "حروف الجر",
+   "names": []
+  },
+  {
+   "ar": "وهذه الواو للعطف عند سيبويه وليست بجارة.",
+   "page": "2:328",
+   "section": "حروف الجر",
+   "names": [
+    "سيبويه"
+   ],
+   "insaf": {
+    "n": 55,
+    "title": "واو رُبَّ، هل هي التي تعمل الجر؟"
+   }
+  },
+  {
+   "ar": "فمن حيث إنّه خبر عن اسم (إن) يكون العامل في رفعه (إنّ) ومن حيث إنّه خبر المعطوف على اسمه يكون العامل في رفعه الابتداء، فيلزم اجتماع عاملين أعني (إنّ) والابتداء على رفعه وهو باطل “ خلافا للكوفيين ” فإنهم لا يشترطون",
+   "page": "2:341",
+   "section": "الحروف المشبهة بالفعل",
+   "names": [],
+   "insaf": {
+    "n": 23,
+    "title": "القول في العطف على اسم \"إنَّ\" بالرفع قبل مجيء الخبر"
+   }
+  },
+  {
+   "ar": "“ خلافا للكوفيين في التعميم ” أي: تعميم الدخول وعدم تخصيصه بدواخل",
+   "page": "2:345",
+   "section": "الحروف المشبهة بالفعل",
+   "names": [],
+   "insaf": {
+    "n": 23,
+    "title": "القول في العطف على اسم \"إنَّ\" بالرفع قبل مجيء الخبر"
+   }
+  },
+  {
+   "ar": "“ ولكنّ ” وهي عند البصريين مفردة.",
+   "page": "2:350",
+   "section": "الحروف المشبهة بالفعل",
+   "names": [
+    "البصريين"
+   ]
+  },
+  {
+   "ar": "وقال الكوفيون هي مركبة من (لا وإنّ) المكسورة المصدرة بالكاف الزائدة وأصله (لا كإنّ) فنقلت كسرة الهمزة إلى الكاف وحذفت الهمزة.",
+   "page": "2:350",
+   "section": "الحروف المشبهة بالفعل",
+   "names": [
+    "الكوفيون"
+   ]
+  },
+  {
+   "ar": "واختصاص (ما) المصدرية بالفعلية إنما هو عند سيبويه وجوز غيره بعدها الاسمية.",
+   "page": "2:374",
+   "section": "حروف المصدر",
+   "names": [
+    "سيبويه"
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "id": "F:K1:s5",
+   "kafiya": "K1:s5",
+   "kafiya_ar": "اللَّفْظُ مَا يَتَلَفَّظُ بِهِ الْإِنْسَانُ حَقِيقَةً أَوْ حُكْمًا مُهْمَلًا كَانَ أَوْ مَوْضُوعًا مُفْرَدًا كَانَ أَوْ مُرَكَّبًا",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K1:s5"
+    },
+    {
+     "note": "tarifat-daftar-al-kafiya"
+    }
+   ],
+   "section": "الكلمة",
+   "located": true,
+   "score": 0.96,
+   "page": "1:166",
+   "rule": "“ لفظ ” اللفظ في اللغة: الرمي يقال: (أكلت التمرة ولفظت النواة) أي: رميتها، ثم نقل في عرف النحاة ابتدءا أو بعد جعله بمعنى الملفوظ، كـ (الخلق) بمعنى المخلوق إلى ما يتلفظ به الإنسان حقيقة كان أو حكما مهملا كان أو موضوعا، مفردا كان أو مركبا.",
+   "examples": [
+    {
+     "s": "أكلت التمرة ولفظت النواة",
+     "page": "1:166"
+    },
+    {
+     "s": "زيد ضرب",
+     "page": "1:166"
+    }
+   ],
+   "reasons": [],
+   "khilaf": [],
+   "role": null,
+   "probes": [],
+   "status": "noted",
+   "joined": true,
+   "molla_cami": [
+    8,
+    9,
+    10,
+    12
+   ]
+  },
+  {
+   "id": "F:K1:s7",
+   "kafiya": "K1:s7",
+   "kafiya_ar": "وَالْمَعْنَى مَا يُقْصَدُ بِشَيْءٍ",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K1:s7"
+    },
+    {
+     "note": "tarifat-daftar-al-kafiya"
+    }
+   ],
+   "section": "الكلمة",
+   "located": true,
+   "score": 1.0,
+   "page": "1:167",
+   "rule": "“ لمعنى ” المعنى: ما يقصد بشيء، فهو إما (مفعل) اسم مكان بمعنى المقصد أو مصدر ميمي بمعنى (المفعول) أو مخفف (معنى) اسم المفعول، كـ (مرمي).",
+   "examples": [],
+   "reasons": [],
+   "khilaf": [],
+   "role": null,
+   "probes": [],
+   "status": "noted",
+   "joined": true,
+   "molla_cami": [
+    12,
+    19
+   ]
+  },
+  {
+   "id": "F:K1:s11",
+   "kafiya": "K1:s11",
+   "kafiya_ar": "وَالْكَلَامُ مَا تَضَمَّنَ كَلِمَتَيْنِ بِالْإِسْنَادِ",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K1:s11"
+    },
+    {
+     "note": "al-kalima-wal-kalam"
+    }
+   ],
+   "section": "الكلام",
+   "located": true,
+   "score": 0.95,
+   "page": "1:175",
+   "rule": "“ الكلام ”",
+   "examples": [
+    {
+     "s": "غلام زيد",
+     "page": "1:175"
+    },
+    {
+     "s": "رجل فاضل",
+     "page": "1:175"
+    },
+    {
+     "s": "ضرب زيد",
+     "page": "1:175"
+    },
+    {
+     "s": "ضربت هند",
+     "page": "1:175"
+    }
+   ],
+   "reasons": [],
+   "khilaf": [],
+   "role": null,
+   "probes": [
+    {
+     "id": "F:K1:s11#h11",
+     "hand": true,
+     "ok": true,
+     "got": "اسم، مرفوع وعلامه رفعه الضمه الظاهره، فاعل."
+    }
+   ],
+   "status": "applied",
+   "molla_cami": [
+    15,
+    20
+   ]
+  },
+  {
+   "id": "F:K1:s15",
+   "kafiya": "K1:s15",
+   "kafiya_ar": "وَالِاسْمُ مَا دَلَّ عَلَى مَعْنًى فِي نَفْسِهِ غَيْرِ مُقْتَرِنٍ بِأَحَدِ الْأَزْمِنَةِ الثَّلَاثَةِ",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K1:s15"
+    },
+    {
+     "note": "al-fil-wal-madi-wal-mudari-fil-kafiya"
+    },
+    {
+     "note": "al-harf-wa-huruf-al-jarr-fil-kafiya"
+    }
+   ],
+   "located": false,
+   "status": "noted",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K1:s16",
+   "kafiya": "K1:s16",
+   "kafiya_ar": "وَالْفِعْلُ مَا دَلَّ عَلَى مَعْنًى فِي نَفْسِهِ مُقْتَرِنٍ بِأَحَدِ الْأَزْمِنَةِ الثَّلَاثَةِ",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K1:s16"
+    },
+    {
+     "note": "al-fil-wal-madi-wal-mudari-fil-kafiya"
+    },
+    {
+     "note": "al-harf-wa-huruf-al-jarr-fil-kafiya"
+    }
+   ],
+   "located": false,
+   "status": "noted",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K1:s17",
+   "kafiya": "K1:s17",
+   "kafiya_ar": "وَالْحَرْفُ مَا دَلَّ عَلَى مَعْنًى فِي غَيْرِهِ",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K1:s17"
+    },
+    {
+     "note": "al-fil-wal-madi-wal-mudari-fil-kafiya"
+    },
+    {
+     "note": "al-harf-wa-huruf-al-jarr-fil-kafiya"
+    }
+   ],
+   "located": true,
+   "score": 0.99,
+   "page": "1:179",
+   "rule": "قال المصنف في الإيضاح شرح المفصل: الضمير في (ما دلّ على معنى في نفسه) يرجع إلى (معنى) أي: ما دل على معنى باعتباره في نفسه وبالنظر إليه في نفسه، لا باعتبار أمر خارج عنه، كقولك: الدار في نفسها حكمها كذا، أي: لا باعتبار أمر خارج عنها، ولذلك قيل: الحرف ما دل على معنى في غيره أي: حاصل في غيره، أي: باعتبار متعلقه لا باعتباره في نفسه انتهى كلامه، ومحصوله: ما ذكره بعض المحققين حيث قال: كما أن في الخارج موجودا قائما بذاته",
+   "examples": [],
+   "reasons": [],
+   "khilaf": [],
+   "role": "حرف",
+   "probes": [],
+   "status": "noted",
+   "joined": true
+  },
+  {
+   "id": "F:K1:s19",
+   "kafiya": "K1:s19",
+   "kafiya_ar": "وَالْخَاصَّةُ مَا يَخْتَصُّ بِشَيْءٍ وَلَا يُوجَدُ فِي غَيْرِهِ",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K1:s19"
+    },
+    {
+     "note": "tarifat-daftar-al-kafiya"
+    }
+   ],
+   "located": false,
+   "status": "noted",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K2:s4",
+   "kafiya": "K2:s4",
+   "kafiya_ar": "وَالْإِعْرَابُ مَا اخْتَلَفَ آخِرُهُ بِهِ لِيَدُلَّ عَلَى الْمَعَانِي الْمُعْتَوِرَةِ عَلَيْهِ",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K2:s4"
+    },
+    {
+     "note": "al-murab-wal-mabni-wal-irab"
+    }
+   ],
+   "located": false,
+   "status": "noted",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K2:s9",
+   "kafiya": "K2:s9",
+   "kafiya_ar": "وَالْعَامِلُ مَا بِهِ يَتَقَوَّمُ الْمَعْنَى الْمُقْتَضِي لِلْإِعْرَابِ",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K2:s9"
+    },
+    {
+     "note": "al-murab-wal-mabni-wal-irab"
+    }
+   ],
+   "section": "الكلام",
+   "located": true,
+   "score": 0.98,
+   "page": "1:197",
+   "rule": "“ والعامل ”، لفظيا كان أو معنويا “ ما به يتقوم ” أي: يحصل “ المعنى المقتضي ” أي: معنى من المعاني المعتورة على المعرب المقتضية “ للإعراب ” ففي (جاءني زيد)، جاء: عامل إذ به حصل معنى الفاعلية في (زيد) فجعلا لرفع علامة لها وفي (رأيت زيدا)، رأيت: عامل إذ به حصل معنى المفعولية في (زيد) فجعل النصب علامة لها، وفي (مررت بزيد)، الباء: عامل إذ به حصل معنى الإضافة في (زيد)، فجعل الجر علامة لها.",
+   "examples": [
+    {
+     "s": "جاءني زيد",
+     "page": "1:197"
+    },
+    {
+     "s": "رأيت زيدا",
+     "page": "1:197"
+    },
+    {
+     "s": "مررت بزيد",
+     "page": "1:197"
+    },
+    {
+     "s": "زيد، ورجل",
+     "page": "1:197"
+    }
+   ],
+   "reasons": [],
+   "khilaf": [],
+   "role": null,
+   "probes": [
+    {
+     "id": "F:K2:s9#h8",
+     "hand": true,
+     "ok": true,
+     "got": "اسم، مرفوع وعلامه رفعه الضمه الظاهره، فاعل."
+    },
+    {
+     "id": "F:K2:s9#h9",
+     "hand": true,
+     "ok": true,
+     "got": "اسم، منصوب وعلامه نصبه الفتحه الظاهره، مفعول به."
+    },
+    {
+     "id": "F:K2:s9#h10",
+     "hand": true,
+     "ok": true,
+     "got": "اسم، مجرور وعلامه جره الكسره الظاهره."
+    }
+   ],
+   "status": "applied"
+  },
+  {
+   "id": "F:K3:s1",
+   "kafiya": "K3:s1",
+   "kafiya_ar": "الْمَبْنِيُّ مَا نَاسَبَ مَبْنِيَّ الْأَصْلِ أَوْ وَقَعَ غَيْرَ مُرَكَّبٍ",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K3:s1"
+    },
+    {
+     "note": "al-mabni-wal-mudmar"
+    }
+   ],
+   "located": false,
+   "status": "noted",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K3:s6",
+   "kafiya": "K3:s6",
+   "kafiya_ar": "الْمُضْمَرُ مَا وُضِعَ لِمُتَكَلِّمٍ أَوْ مُخَاطَبٍ أَوْ غَائِبٍ تَقَدَّمَ ذِكْرُهُ لَفْظًا أَوْ مَعْنًى أَوْ حُكْمًا",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K3:s6"
+    },
+    {
+     "note": "al-mabni-wal-mudmar"
+    }
+   ],
+   "located": true,
+   "score": 0.92,
+   "page": "2:76",
+   "rule": "“ المضمر ”",
+   "examples": [
+    {
+     "s": "ضرب زيد غلامه",
+     "page": "2:76"
+    },
+    {
+     "s": "ضرب غلامه زيد",
+     "page": "2:76"
+    }
+   ],
+   "reasons": [],
+   "khilaf": [],
+   "role": "ضمير",
+   "probes": [
+    {
+     "id": "F:K3:s6#1",
+     "ok": true,
+     "got": "غلامه: اسم، والضمير مضاف اليه."
+    },
+    {
+     "id": "F:K3:s6#2",
+     "ok": true,
+     "got": "غلامه: اسم، فاعل، والضمير مضاف اليه."
+    }
+   ],
+   "status": "applied"
+  },
+  {
+   "id": "F:K3:s13",
+   "kafiya": "K3:s13",
+   "kafiya_ar": "وَلَا يَجُوزُ الْمُنْفَصِلُ مَعَ إِمْكَانِ الْمُتَّصِلِ لِأَنَّ الضَّمَائِرَ وُضِعَتْ لِلِاخْتِصَارِ",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K3:s13"
+    },
+    {
+     "note": "al-mabni-wal-mudmar"
+    }
+   ],
+   "located": false,
+   "status": "noted",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K4:s4",
+   "kafiya": "K4:s4",
+   "kafiya_ar": "وَإِلَّا وَجَبَ الِانْفِصَالُ نَحْوُ أَعْطَيْتُهُ إِيَّاهُ وَأَعْطَيْتُهُ إِيَّاكَ",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "K4:s4"
+    }
+   ],
+   "section": "المرفوعات",
+   "located": true,
+   "score": 0.96,
+   "page": "1:257",
+   "rule": "أن يطلق على ما وضع بإزاء شيء أنه قرينة عليه فلا يرد إن ذكر الإعراب مستغنى عنه إذ القرينة شاملة له، وهي إما لفظية نحو (ضربت موسى حبلى) أو معنوية نحو (أكل الكمثرى يحيى) “ أو كان ” الفاعل “ مضمرا متصلا ” بالفعل بارزا كـ (ضربت زيدا) أو مستكنا كـ (زيد ضرب غلامه) بشرط أن يكون المفعول متأخرا عن الفعل، لئلا ينتقض بمثل (زيدا ضربت) “ أو وقع مفعوله ” أي: مفعول الفاعل “ بعد (إلا) ” بشرط توسطها بينهما في صورتي التقديم والتأخير",
+   "examples": [
+    {
+     "s": "ضربت موسى حبلى",
+     "page": "1:257"
+    },
+    {
+     "s": "أكل الكمثرى يحيى",
+     "page": "1:257"
+    },
+    {
+     "s": "ضربت زيدا",
+     "page": "1:257"
+    },
+    {
+     "s": "زيد ضرب غلامه",
+     "page": "1:257"
+    }
+   ],
+   "reasons": [],
+   "khilaf": [],
+   "role": null,
+   "probes": [],
+   "status": "applied",
+   "joined": true,
+   "molla_cami": [
+    60,
+    61
+   ]
+  },
+  {
+   "id": "F:K4:s5",
+   "kafiya": "K4:s5",
+   "kafiya_ar": "وَخَبَرُ بَابِ كَانَ إِذَا كَانَ ضَمِيرًا جَازَ اِتِّصَالُهُ وَالْمُخْتَارُ اِنْفِصَالُهُ نَحْوُ كَانَ زَيْدٌ قَائِمًا وَكُنْتُ إِيَّاهُ",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "K4:s5"
+    },
+    {
+     "note": "mawadi-al-munfasil-wa-damir-al-fasl-wal-shan"
+    }
+   ],
+   "located": false,
+   "status": "applied",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K4:s11",
+   "kafiya": "K4:s11",
+   "kafiya_ar": "وَشَرْطُهُ كَوْنُ الْخَبَرِ مَعْرِفَةً أَوْ أَفْعَلَ مِنْ نَحْوُ كَانَ زَيْدٌ هُوَ الْقَائِمَ وَكَانَ زَيْدٌ هُوَ أَفْضَلَ مِنْ عَمْرٍو وَلَا مَحَلَّ لَهُ مِنَ الْإِعْرَابِ عِنْدَ الْخَلِيلِ لِأَنَّهُ حَرْفٌ وَبَعْضُ الْعَرَبِ يَجْعَلُهُ مُبْتَدَأً",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "K4:s11"
+    }
+   ],
+   "located": false,
+   "status": "applied",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K5:s1",
+   "kafiya": "K5:s1",
+   "kafiya_ar": "اسْمُ الْإِشَارَةِ مَا وُضِعَ لِمُشَارٍ إِلَيْهِ",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K5:s1"
+    },
+    {
+     "note": "asma-al-ishara-wal-mawsulat"
+    }
+   ],
+   "located": false,
+   "status": "noted",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K5:s9",
+   "kafiya": "K5:s9",
+   "kafiya_ar": "الْمَوْصُولُ مَا لَا يَتِمُّ جُزْءًا إِلَّا بِصِلَةٍ وَعَائِدٍ",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K5:s9"
+    },
+    {
+     "note": "asma-al-ishara-wal-mawsulat"
+    }
+   ],
+   "located": false,
+   "status": "noted",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K6:s1",
+   "kafiya": "K6:s1",
+   "kafiya_ar": "أَسْمَاءُ الْأَفْعَالِ مَا كَانَ بِمَعْنَى الْأَمْرِ أَوِ الْمَاضِي",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K6:s1"
+    },
+    {
+     "note": "asma-al-afal-wal-aswat-wal-murakkabat"
+    }
+   ],
+   "located": true,
+   "score": 0.99,
+   "page": "2:110",
+   "rule": "“ (أسماء الأفعال) ”",
+   "examples": [],
+   "reasons": [],
+   "khilaf": [],
+   "role": "امر",
+   "probes": [],
+   "status": "noted",
+   "joined": true
+  },
+  {
+   "id": "F:K8:s7",
+   "kafiya": "K8:s7",
+   "kafiya_ar": "وَالظَّرْفُ الْمُضَافُ إِلَى الْجُمْلَةِ أَوْ إِلَى إِذْ يَجُوزُ بِنَاؤُهُ عَلَى الْفَتْحِ نَحْوُ يَوْمَ يَنْفَعُ الصَّادِقِينَ صِدْقُهُمْ وَمِنْ خِزْيِ يَوْمَئِذٍ",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "K8:s7"
+    },
+    {
+     "note": "jaiz-al-bina-al-zuruf-al-mudafa-ila-al-jumla-wa-la-al-mukarrara-wa-sifat-ismiha"
+    }
+   ],
+   "located": false,
+   "status": "applied",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K8:s10",
+   "kafiya": "K8:s10",
+   "kafiya_ar": "فَإِنَّ مِثْلَ فِي هٰذِهِ الْأَمْثِلَةِ يَجُوزُ بِنَاؤُهُ عَلَى الْفَتْحِ وَإِعْرَابُهُ مَرْفُوعًا عَلَى الْخَبَرِيَّةِ",
+   "kafiya_status": "not-automatable",
+   "carried_by": [
+    {
+     "kafiya": "K8:s10"
+    }
+   ],
+   "located": false,
+   "status": "not-automatable",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K9:s1",
+   "kafiya": "K9:s1",
+   "kafiya_ar": "الْمَعْرِفَةُ مَا وُضِعَ لِشَيْءٍ بِعَيْنِهِ",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K9:s1"
+    },
+    {
+     "note": "al-marifa-wal-nakira-fil-kafiya"
+    }
+   ],
+   "located": true,
+   "score": 0.99,
+   "page": "2:148",
+   "rule": "“ المعرفة ”: ما “ أي: اسم ” وضع “ بوضع جزئي أو كلّي لشيء متلبس ” بعينه \" أي: بذاته المعينة المعلومة للمتكلم والمخاطب المعهودة بينهما.",
+   "examples": [],
+   "reasons": [],
+   "khilaf": [],
+   "role": "معرفه|علم|ضمير",
+   "probes": [],
+   "status": "noted",
+   "joined": true
+  },
+  {
+   "id": "F:K9:s3",
+   "kafiya": "K9:s3",
+   "kafiya_ar": "الْعَلَمُ مَا وُضِعَ لِشَيْءٍ بِعَيْنِهِ غَيْرَ مُتَنَاوِلٍ غَيْرَهُ بِوَضْعٍ وَاحِدٍ نَحْوُ زَيْدٌ وَعَمْرٌو وَبَكْرٌ",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K9:s3"
+    },
+    {
+     "note": "al-marifa-wal-nakira-fil-kafiya"
+    }
+   ],
+   "located": true,
+   "score": 0.9,
+   "page": "2:152",
+   "rule": "“ (العلم) ”",
+   "examples": [],
+   "reasons": [
+    {
+     "ar": "اسما كان أو لقبا أو كنية، لأنه إن صدر بالأب أو الأم أو الابن أو البنت فهو كنية، وإلا، فإن قصد به مدح أو ذم فهو اللقب وإلا فهو اسم.",
+     "page": "2:152"
+    },
+    {
+     "ar": "“ ما وضع لشيء بعينه ” شخصا أو جنسا واحترز به عن النكرات، والأعلام الغالبة التي تعني لفرد معين بغلبة الاستعمال فيه داخلة في التعريف لأن غلبة استعمال المستعملين بحيث اختص العلم الغالب لمفرد معين بمنزلة الوضع من واضع معين، فكأن هؤلاء المستعملين وضعوا له ذلك.",
+     "page": "2:152"
+    },
+    {
+     "ar": "وقوله “ بوضع واحد ” أي: تناولا بوضع واحد لئلا يخرج الأعلام المشتركة.",
+     "page": "2:152"
+    }
+   ],
+   "khilaf": [],
+   "role": "علم",
+   "probes": [],
+   "status": "noted",
+   "joined": true
+  },
+  {
+   "id": "F:K9:s5",
+   "kafiya": "K9:s5",
+   "kafiya_ar": "النَّكِرَةُ مَا وُضِعَ لِشَيْءٍ لَا بِعَيْنِهِ نَحْوُ رَجُلٌ وَامْرَأَةٌ",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K9:s5"
+    },
+    {
+     "note": "al-marifa-wal-nakira-fil-kafiya"
+    }
+   ],
+   "located": true,
+   "score": 0.99,
+   "page": "2:154",
+   "rule": "“ (النكرة) ”",
+   "examples": [],
+   "reasons": [],
+   "khilaf": [],
+   "role": "نكره",
+   "probes": [],
+   "status": "noted",
+   "joined": true
+  },
+  {
+   "id": "F:K10:s1",
+   "kafiya": "K10:s1",
+   "kafiya_ar": "أَسْمَاءُ الْعَدَدِ مَا وُضِعَ لِكَمِّيَّةِ آحَادِ الْأَشْيَاءِ",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K10:s1"
+    },
+    {
+     "note": "asma-al-adad-fil-kafiya"
+    }
+   ],
+   "located": true,
+   "score": 0.98,
+   "page": "2:155",
+   "rule": "“ (أسماء العدد) ”",
+   "examples": [],
+   "reasons": [
+    {
+     "ar": "إنما أفردها بالذكر، لأن لها أحكاما خاصة ليست بغيرها.",
+     "page": "2:155"
+    }
+   ],
+   "khilaf": [],
+   "role": "عدد|تمييز",
+   "probes": [],
+   "status": "noted",
+   "joined": true
+  },
+  {
+   "id": "F:K11:s1",
+   "kafiya": "K11:s1",
+   "kafiya_ar": "الْمُؤَنَّثُ مَا فِيهِ عَلَامَةُ التَّأْنِيثِ لَفْظًا أَوْ تَقْدِيرًا",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K11:s1"
+    },
+    {
+     "note": "al-muannath-wa-alamatuh"
+    },
+    {
+     "note": "al-muannath-wal-mudhakkar-fil-kafiya"
+    }
+   ],
+   "located": true,
+   "score": 0.95,
+   "page": "2:166",
+   "rule": "“ والمؤنث: ما فيه ” أي: اسم كان فيه “ علامة التأنيث لفظا ” أي: ملفوظة كانت تلك العلامة حقيقية كـ (امرأة وناقة وغرفة) أو حكما كـ (عقرب) إذ الحرف الرابع في المؤنث السماعي في حكم تاء التأنيث، ولهذا لا تظهر التاء في تصغير الرباعي من المؤنثات السماعية “ أو تقديرا ” أي: مقدرة غير ظاهرة في اللفظ كـ (دار ونار ونعل وقدم) وغيرها من المؤنثات السماعية.",
+   "examples": [
+    {
+     "s": "امرأة وناقة وغرفة",
+     "page": "2:166"
+    },
+    {
+     "s": "دار ونار ونعل وقدم",
+     "page": "2:166"
+    }
+   ],
+   "reasons": [],
+   "khilaf": [],
+   "role": "مءنث|تانيث",
+   "probes": [
+    {
+     "id": "F:K11:s1#1",
+     "ok": false,
+     "got": "اسم، مبتدا. | اسم، معطوف. | اسم، معطوف."
+    },
+    {
+     "id": "F:K11:s1#2",
+     "ok": false,
+     "got": "اسم، مبتدا. | اسم، معطوف. | اسم، معطوف. | فعل ماض، مبني علي الفتح، والفاعل ضمير مستتر جوازا تقديره «هو»."
+    }
+   ],
+   "status": "noted",
+   "joined": true
+  },
+  {
+   "id": "F:K11:s4",
+   "kafiya": "K11:s4",
+   "kafiya_ar": "الْحَقِيقِيُّ مَا بِإِزَائِهِ ذَكَرٌ مِنَ الْحَيَوَانِ نَحْوُ امْرَأَةٌ بِإِزَاءِ رَجُلٍ وَنَاقَةٌ بِإِزَاءِ جَمَلٍ",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K11:s4"
+    },
+    {
+     "note": "al-muannath-wal-mudhakkar-fil-kafiya"
+    }
+   ],
+   "section": "المذكر والمؤنث",
+   "located": true,
+   "score": 0.99,
+   "page": "2:167",
+   "rule": "“ وهو ” أي: المؤنث “ حقيقي، ولفظي، فالحقيقي: ما ” أي: اسم “ بإزائه أي: في مقابلته ” ذكر من “ جنس ” الحيوان كـ (امرأة) “ في مقابلة (رجل) ” ناقة \" في مقابلة (جمل).",
+   "examples": [],
+   "reasons": [],
+   "khilaf": [],
+   "role": "مءنث|تانيث",
+   "probes": [],
+   "status": "noted",
+   "joined": true
+  },
+  {
+   "id": "F:K11:s5",
+   "kafiya": "K11:s5",
+   "kafiya_ar": "وَاللَّفْظِيُّ مَا لَيْسَ بِإِزَائِهِ ذَكَرٌ مِنَ الْحَيَوَانِ نَحْوُ ظُلْمَةٌ وَعَيْنٌ",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K11:s5"
+    },
+    {
+     "note": "al-muannath-wal-mudhakkar-fil-kafiya"
+    }
+   ],
+   "located": false,
+   "status": "noted",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K12:s1",
+   "kafiya": "K12:s1",
+   "kafiya_ar": "الْمُثَنَّى مَا لَحِقَ آخِرَهُ أَلِفٌ أَوْ يَاءٌ مَفْتُوحٌ مَا قَبْلَهَا وَنُونٌ مَكْسُورَةٌ لِيَدُلَّ عَلَى أَنَّ مَعَهُ مِثْلَهُ مِنْ جِنْسِهِ نَحْوُ مُسْلِمَانِ",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K12:s1"
+    },
+    {
+     "note": "al-muthanna-fil-kafiya"
+    }
+   ],
+   "located": true,
+   "score": 0.9,
+   "page": "2:171",
+   "rule": "“ (المثنى) ”",
+   "examples": [
+    {
+     "s": "مسلمان ومسلمين",
+     "page": "2:171"
+    }
+   ],
+   "reasons": [
+    {
+     "ar": "“ ونون ” عوضا عن الحركة أو التنوين “ مكسورة ” لئلا تتوالى الفتحات في صورة الرفع، وهي فتحة ما قبل الألف التي في حكم الفتحتين، وفتحة النون، “ ليدل ” ذلك اللحوق أو اللاحق وحده مع الملحوق.",
+     "page": "2:171"
+    },
+    {
+     "ar": "ولا بأس باشتماله على لحوق النون وعدم دلالة لحوقها على ذلك، لأنه على تقدير تسليمه إذا دل أمران من أمور ثلاثة على شيء صح أن يقال أن هذه الأمور الثلاثة دالة عليه غاية ما في الباب أن تكون دلالتها بواسطة هذين الأمرين.",
+     "page": "2:171"
+    }
+   ],
+   "khilaf": [
+    {
+     "ar": "ولو أريد بقوله (مثله) ما يماثله في الوحدة والجنس جميعا، لاستغنى عن قوله: (من جنسه) وقوله (ليدل) إشارة إلى فائدة لحوق هذه الحروف بالاسم المفرد، وإلى أنه لا يجوز تثنية الاسم باعتبار معنيين مختلفين، فلا يقال: (قرءآن) ويراد بها الطهر والحيض، بل يراد بها (طهران) أو (حيضان) على الصحيح خلافا لبعضهم.",
+     "page": "2:171"
+    }
+   ],
+   "role": "مثني",
+   "probes": [
+    {
+     "id": "F:K12:s1#1",
+     "ok": false,
+     "got": "اسم، مبتدا. | اسم، معطوف."
+    },
+    {
+     "id": "F:K12:s1#h6",
+     "hand": true,
+     "ok": true,
+     "got": "اسم، مرفوع وعلامه رفعه الالف لانه مثني، والظاهر انه فاعل."
+    }
+   ],
+   "status": "applied"
+  },
+  {
+   "id": "F:K13:s1",
+   "kafiya": "K13:s1",
+   "kafiya_ar": "الْمَجْمُوعُ مَا دَلَّ عَلَى آحَادٍ مَقْصُودَةٍ بِحُرُوفِ مُفْرَدِهِ بِتَغَيُّرٍ مَا",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K13:s1"
+    },
+    {
+     "note": "al-jam-al-salim-fil-kafiya"
+    }
+   ],
+   "located": true,
+   "score": 0.86,
+   "page": "2:177",
+   "rule": "“ (المجموع) ”",
+   "examples": [],
+   "reasons": [],
+   "khilaf": [],
+   "role": "جمع",
+   "probes": [],
+   "status": "noted",
+   "joined": true
+  },
+  {
+   "id": "F:K13:s7",
+   "kafiya": "K13:s7",
+   "kafiya_ar": "وَشَرْطُ مُفْرَدِهِ إِنْ كَانَ اسْمًا أَنْ يَكُونَ عَلَمَ مُذَكَّرٍ عَاقِلٍ خَالٍ مِنَ التَّاءِ وَالتَّرْكِيبِ نَحْوُ زَيْدُونَ",
+   "kafiya_status": "not-automatable",
+   "carried_by": [
+    {
+     "kafiya": "K13:s7"
+    }
+   ],
+   "located": false,
+   "status": "not-automatable",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K13:s11",
+   "kafiya": "K13:s11",
+   "kafiya_ar": "وَمُفْرَدُهُ إِنْ كَانَ صِفَةً فَشَرْطُهُ أَنْ يَكُونَ لِمُذَكَّرِهِ جَمْعٌ بِالْوَاوِ وَالنُّونِ نَحْوُ نَاصِرَاتٌ وَمَنْصُورَاتٌ وَإِنْ لَمْ يَكُنْ لَهُ مُذَكَّرٌ فَشَرْطُهُ أَنْ لَا يَكُونَ مُجَرَّدًا مِنَ التَّاءِ فَلَا يُقَالُ حَائِضَاتٌ وَإِنْ كَانَ اسْمًا فَمُطْلَقٌ",
+   "kafiya_status": "not-automatable",
+   "carried_by": [
+    {
+     "kafiya": "K13:s11"
+    }
+   ],
+   "located": false,
+   "status": "not-automatable",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K14:s1",
+   "kafiya": "K14:s1",
+   "kafiya_ar": "جَمْعُ التَّكْسِيرِ مَا تَغَيَّرَ بِنَاءُ وَاحِدِهِ نَحْوُ رِجَالٌ وَأَفْرَاسٌ",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K14:s1"
+    },
+    {
+     "note": "jam-al-taksir-fil-kafiya"
+    }
+   ],
+   "section": "جمع التكسير",
+   "located": true,
+   "score": 0.99,
+   "page": "2:185",
+   "rule": "“ (جمع التكسير) ”",
+   "examples": [],
+   "reasons": [],
+   "khilaf": [],
+   "role": null,
+   "probes": [],
+   "status": "noted",
+   "joined": true
+  },
+  {
+   "id": "F:K14:s2",
+   "kafiya": "K14:s2",
+   "kafiya_ar": "وَجَمْعُ الْقِلَّةِ مَا يُطْلَقُ عَلَى الثَّلَاثَةِ إِلَى الْعَشَرَةِ وَلَهُ أَرْبَعَةُ أَوْزَانٍ أَفْعُلٌ وَأَفْعَالٌ وَأَفْعِلَةٌ وَفِعْلَةٌ",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K14:s2"
+    },
+    {
+     "note": "jam-al-taksir-fil-kafiya"
+    }
+   ],
+   "located": false,
+   "status": "noted",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K15:s6",
+   "kafiya": "K15:s6",
+   "kafiya_ar": "وَلَا يَتَقَدَّمُ مَعْمُولُهُ عَلَيْهِ فَلَا يُقَالُ أَعْجَبَنِي عَمْرًا ضَرْبُ زَيْدٍ وَلَا يُضْمَرُ فِيهِ فَاعِلُهُ وَلَا يَلْزَمُ ذِكْرُهُ نَحْوُ أَعْجَبَنِي ضَرْبٌ زَيْدًا",
+   "kafiya_status": "not-automatable",
+   "carried_by": [
+    {
+     "kafiya": "K15:s6"
+    }
+   ],
+   "section": "المصدر",
+   "located": true,
+   "score": 0.96,
+   "page": "2:189",
+   "rule": "“ ولا يتقدم معموله ” أي: معمول المصدر “ عليه ” لكونه بتقدير الفعل مع (أن) وشيء مما في حيز (أن) لا يتقدم عليه، فلا يقال (أعجبني عمرا ضرب زيد).",
+   "examples": [],
+   "reasons": [
+    {
+     "ar": "“ ولا يتقدم معموله ” أي: معمول المصدر “ عليه ” لكونه بتقدير الفعل مع (أن) وشيء مما في حيز (أن) لا يتقدم عليه، فلا يقال (أعجبني عمرا ضرب زيد).",
+     "page": "2:189"
+    },
+    {
+     "ar": "“ ولا يضمر ” أي: معموله “ فيه ” - أو يكون الظرف مفعول ما لم يسم فاعله - لأنه لو أضمر فيه، لأضمر في المثنى والمجموع قياسا على الواحد، فيلزم اجتماع التثنيتين والجمعين نظرا إلى المصدر والفاعل.",
+     "page": "2:190"
+    }
+   ],
+   "khilaf": [],
+   "role": "مصدر",
+   "probes": [],
+   "status": "not-automatable",
+   "joined": true
+  },
+  {
+   "id": "F:K16:s1",
+   "kafiya": "K16:s1",
+   "kafiya_ar": "اسْمُ الْفَاعِلِ مَا اشْتُقَّ مِنْ فِعْلٍ لِمَنْ قَامَ بِهِ بِمَعْنَى الْحُدُوثِ",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K16:s1"
+    },
+    {
+     "note": "ism-al-fail-wal-maful-fil-kafiya"
+    }
+   ],
+   "located": true,
+   "score": 0.95,
+   "page": "2:194",
+   "rule": "“ (اسم الفاعل) ”",
+   "examples": [],
+   "reasons": [
+    {
+     "ar": "ولو قال: لما قام به الفعل لكان أولى، لأن ما جهل أمره يذكر بلفظ (ما) ولعله قصد التغليب.",
+     "page": "2:194"
+    }
+   ],
+   "khilaf": [],
+   "role": "اسم فاعل",
+   "probes": [],
+   "status": "noted",
+   "joined": true
+  },
+  {
+   "id": "F:K16:s5",
+   "kafiya": "K16:s5",
+   "kafiya_ar": "فَعِنْدَ الْكِسَائِيِّ الْإِضَافَةُ جَائِزَةٌ لَا وَاجِبَةٌ وَهِيَ لَفْظِيَّةٌ وَالْإِضَافَةُ مَعْنَوِيَّةٌ عِنْدَ غَيْرِهِ لِعَدَمِ شَرْطِ الْعَمَلِ فَالْمُضَافُ صِفَةٌ مُضَافَةٌ إِلَى غَيْرِ مَعْمُولِهَا",
+   "kafiya_status": "not-automatable",
+   "carried_by": [
+    {
+     "kafiya": "K16:s5"
+    }
+   ],
+   "located": false,
+   "status": "not-automatable",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K16:s7",
+   "kafiya": "K16:s7",
+   "kafiya_ar": "وَإِذَا دَخَلَتْهُ اللَّامُ عَمِلَ بِلَا شَرْطٍ نَحْوُ مَرَرْتُ بِالضَّارِبِ أَبُوهُ زَيْدًا أَمْسِ أَوِ الْآنَ أَوْ غَدًا",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "K16:s7"
+    },
+    {
+     "note": "ism-al-fail-wal-maful-fil-kafiya"
+    }
+   ],
+   "located": false,
+   "status": "applied",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K16:s11",
+   "kafiya": "K16:s11",
+   "kafiya_ar": "وَيَجُوزُ حَذْفُ نُونِ التَّثْنِيَةِ وَالْجَمْعِ تَخْفِيفًا مِنَ الْمُعَرَّفِ بِاللَّامِ نَحْوُ الْمُقِيمِي الصَّلَاةَ عَلَى قِرَاءَةِ النَّصْبِ وَعَلَى قِرَاءَةِ الْجَرِّ حَذْفُهَا وَاجِبٌ لِلْإِضَافَةِ",
+   "kafiya_status": "not-automatable",
+   "carried_by": [
+    {
+     "kafiya": "K16:s11"
+    }
+   ],
+   "located": false,
+   "status": "not-automatable",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K16:s12",
+   "kafiya": "K16:s12",
+   "kafiya_ar": "اسْمُ الْمَفْعُولِ مَا اشْتُقَّ مِنْ فِعْلٍ لِمَنْ وَقَعَ عَلَيْهِ",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K16:s12"
+    },
+    {
+     "note": "ism-al-fail-wal-maful-fil-kafiya"
+    }
+   ],
+   "located": true,
+   "score": 0.99,
+   "page": "2:201",
+   "rule": "“ (اسم المفعول) ”",
+   "examples": [],
+   "reasons": [],
+   "khilaf": [],
+   "role": "اسم مفعول",
+   "probes": [],
+   "status": "noted",
+   "joined": true
+  },
+  {
+   "id": "F:K16:s14",
+   "kafiya": "K16:s14",
+   "kafiya_ar": "وَكَذَا زَيْدٌ مُعْطًى غُلَامُهُ دِرْهَمًا وَمَعَ اللَّامِ يَعْمَلُ بِلَا شَرْطٍ زَيْدٌ الْمُعْطَى غُلَامُهُ دِرْهَمًا أَمْسِ",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "K16:s14"
+    }
+   ],
+   "located": false,
+   "status": "applied",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K17:s1",
+   "kafiya": "K17:s1",
+   "kafiya_ar": "الصِّفَةُ الْمُشَبَّهَةُ مَا اشْتُقَّ مِنْ فِعْلٍ لَازِمٍ لِمَنْ قَامَ بِهِ بِمَعْنَى الثُّبُوتِ نَحْوُ حَسَنٍ وَكَرِيمٍ",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K17:s1"
+    },
+    {
+     "note": "al-sifa-al-mushabbaha-fil-kafiya"
+    }
+   ],
+   "located": true,
+   "score": 0.9,
+   "page": "2:202",
+   "rule": "“ (الصفة المشبهة) ”",
+   "examples": [
+    {
+     "s": "ضامر وطالق",
+     "page": "2:202"
+    }
+   ],
+   "reasons": [],
+   "khilaf": [],
+   "role": "صفه مشبهه",
+   "probes": [
+    {
+     "id": "F:K17:s1#1",
+     "ok": false,
+     "got": "اسم، مبتدا، وخبره «وطالق». | اسم، خبر."
+    },
+    {
+     "id": "F:K17:s1#h7",
+     "hand": true,
+     "ok": true,
+     "got": "اسم، مرفوع وعلامه رفعه الضمه الظاهره، فاعل للصفه المشبهه «حسن»، او مبتدا مءخر خبره «حسن» المقدم، والضمير مضاف اليه."
+    }
+   ],
+   "status": "applied"
+  },
+  {
+   "id": "F:K17:s9",
+   "kafiya": "K17:s9",
+   "kafiya_ar": "وَيَمْتَنِعُ مِنْهَا الْحَسَنُ وَجْهِهِ لِأَنَّ الْإِضَافَةَ اللَّفْظِيَّةَ لَمْ تُفِدْ تَخْفِيفًا وَالْحَسَنُ وَجْهٍ لِأَنَّ الْمَعْرِفَةَ لَا تُضَافُ إِلَى النَّكِرَةِ",
+   "kafiya_status": "not-automatable",
+   "carried_by": [
+    {
+     "kafiya": "K17:s9"
+    }
+   ],
+   "located": false,
+   "status": "not-automatable",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K19:s1",
+   "kafiya": "K19:s1",
+   "kafiya_ar": "اسْمُ التَّفْضِيلِ مَا اشْتُقَّ مِنْ فِعْلٍ لِمَوْصُوفٍ بِزِيَادَةٍ عَلَى غَيْرِهِ",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K19:s1"
+    },
+    {
+     "note": "ism-al-tafdil-fil-kafiya"
+    }
+   ],
+   "located": true,
+   "score": 0.97,
+   "page": "2:210",
+   "rule": "“ (اسم التفضيل) ”",
+   "examples": [],
+   "reasons": [],
+   "khilaf": [],
+   "role": "تفضيل",
+   "probes": [],
+   "status": "noted",
+   "joined": true
+  },
+  {
+   "id": "F:K19:s4",
+   "kafiya": "K19:s4",
+   "kafiya_ar": "وَشَرْطُهُ أَنْ يُبْنَى مِنْ ثُلَاثِيٍّ مُجَرَّدٍ لَيْسَ بِلَوْنٍ وَلَا عَيْبٍ نَحْوُ زَيْدٌ أَفْضَلُ النَّاسِ فَلَا يُبْنَى مِنْ نَحْوِ أَحْمَرَ وَأَعْوَرَ",
+   "kafiya_status": "not-automatable",
+   "carried_by": [
+    {
+     "kafiya": "K19:s4"
+    }
+   ],
+   "section": "اسم التفضيل",
+   "located": true,
+   "score": 0.89,
+   "page": "2:210",
+   "rule": "“ وشرطه أن يبنى ” أي: اسم التفضيل “ من ” حدث “ ثلاثي ” لا رباعي",
+   "examples": [],
+   "reasons": [
+    {
+     "ar": "“ مجرد ” لا مزيد فيه “ ليمكن البناء ” أي: بناء (أفعل) و (فعلى) منه، إذ البناء من الرباعي والثلاثي المزيد فيه مع المحافظة على تمام حروفه، متعذر، لأن هذه الصيغة لا تتسع الزيادة على ثلاثة أحرف.",
+     "page": "2:211"
+    }
+   ],
+   "khilaf": [],
+   "role": "تفضيل",
+   "probes": [],
+   "status": "not-automatable",
+   "joined": true
+  },
+  {
+   "id": "F:K19:s9",
+   "kafiya": "K19:s9",
+   "kafiya_ar": "وَالْمُضَافُ عَلَى مَعْنَيَيْنِ زِيَادَةُ الْمَوْصُوفِ عَلَى الْمُضَافِ إِلَيْهِ بِشَرْطِ أَنْ يَكُونَ بَعْضًا مِنْهُ نَحْوُ زَيْدٌ أَفْضَلُ النَّاسِ فَلَا يُقَالُ يُوسُفُ أَحْسَنُ إِخْوَتِهِ بِهٰذَا الْمَعْنَى وَالزِّيَادَةُ مُطْلَقًا وَالْإِضَافَةُ لِلْإِيضَاحِ فَيَجُوزُ يُوسُفُ أَحْسَنُ إِخْوَتِهِ",
+   "kafiya_status": "not-automatable",
+   "carried_by": [
+    {
+     "kafiya": "K19:s9"
+    }
+   ],
+   "located": false,
+   "status": "not-automatable",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K19:s10",
+   "kafiya": "K19:s10",
+   "kafiya_ar": "وَفِي الْأَوَّلِ يَجُوزُ إِفْرَادُهُ وَمُطَابَقَتُهُ لِلْمَوْصُوفِ نَحْوُ الزَّيْدَانِ أَفْضَلُ النَّاسِ وَأَفْضَلَا النَّاسِ وَهِنْدٌ أَفْضَلُ النَّاسِ وَفُضْلَى النِّسَاءِ وَفِي الثَّانِي وَمَعَ اللَّامِ تَلْزَمُ الْمُطَابَقَةُ وَمَعَ مِنْ يَلْزَمُ الْإِفْرَادُ وَالتَّذْكِيرُ نَحْوُ هِنْدٌ أَفْضَلُ مِنْ عَمْرٍو",
+   "kafiya_status": "not-automatable",
+   "carried_by": [
+    {
+     "kafiya": "K19:s10"
+    }
+   ],
+   "located": false,
+   "status": "not-automatable",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K19:s12",
+   "kafiya": "K19:s12",
+   "kafiya_ar": "نَحْوُ مَا رَأَيْتُ رَجُلًا أَحْسَنَ فِي عَيْنِهِ الْكُحْلُ مِنْهُ فِي عَيْنِ زَيْدٍ فَالْكُحْلُ فَاعِلُ أَحْسَنَ",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K19:s12"
+    },
+    {
+     "note": "amal-ism-al-tafdil-wal-masdar"
+    },
+    {
+     "note": "ism-al-tafdil-fil-kafiya"
+    }
+   ],
+   "located": false,
+   "status": "noted",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K20:s1",
+   "kafiya": "K20:s1",
+   "kafiya_ar": "الْفِعْلُ مَا دَلَّ عَلَى مَعْنًى فِي نَفْسِهِ مُقْتَرِنٍ بِأَحَدِ الْأَزْمِنَةِ الثَّلَاثَةِ",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K20:s1"
+    },
+    {
+     "note": "al-fil-wal-madi-wal-mudari-fil-kafiya"
+    },
+    {
+     "note": "al-harf-wa-huruf-al-jarr-fil-kafiya"
+    }
+   ],
+   "located": false,
+   "status": "noted",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K20:s4",
+   "kafiya": "K20:s4",
+   "kafiya_ar": "الْمَاضِي مَا دَلَّ عَلَى زَمَانٍ قَبْلَ زَمَانِكَ",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K20:s4"
+    },
+    {
+     "note": "al-fil-wal-madi-wal-mudari-fil-kafiya"
+    }
+   ],
+   "located": true,
+   "score": 0.98,
+   "page": "2:230",
+   "rule": "“ (الماضي) ”",
+   "examples": [],
+   "reasons": [],
+   "khilaf": [],
+   "role": "ماض",
+   "probes": [],
+   "status": "noted",
+   "joined": true
+  },
+  {
+   "id": "F:K20:s6",
+   "kafiya": "K20:s6",
+   "kafiya_ar": "الْمُضَارِعُ مَا أَشْبَهَ الِاسْمَ بِأَحَدِ حُرُوفِ نَأَيْتَ",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K20:s6"
+    },
+    {
+     "note": "al-fil-wal-madi-wal-mudari-fil-kafiya"
+    }
+   ],
+   "located": true,
+   "score": 0.99,
+   "page": "2:232",
+   "rule": "“ (المضارع) ”",
+   "examples": [],
+   "reasons": [],
+   "khilaf": [],
+   "role": "مضارع",
+   "probes": [],
+   "status": "noted",
+   "joined": true
+  },
+  {
+   "id": "F:K21:s4",
+   "kafiya": "K21:s4",
+   "kafiya_ar": "وَأَنْ بَعْدَ أَفْعَالِ الْيَقِينِ كَالْعِلْمِ هِيَ الْمُخَفَّفَةُ مِنَ الثَّقِيلَةِ لَا النَّاصِبَةُ نَحْوُ عَلِمْتُ أَنْ سَيَقُومُ وَبَعْدَ أَفْعَالِ الظَّنِّ يَجُوزُ الْوَجْهَانِ نَحْوُ وَحَسِبُوا أَنْ لَا تَكُونَ فِتْنَةٌ",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "K21:s4"
+    },
+    {
+     "note": "nawasib-al-mudari-fil-kafiya"
+    }
+   ],
+   "located": false,
+   "status": "applied",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K21:s6",
+   "kafiya": "K21:s6",
+   "kafiya_ar": "وَإِذَنْ تَنْصِبُ بِشَرْطَيْنِ أَنْ لَا يَعْتَمِدَ مَا بَعْدَهَا عَلَى مَا قَبْلَهَا وَأَنْ يَكُونَ الْفِعْلُ مُسْتَقْبَلًا نَحْوُ إِذَنْ تَدْخُلَ الْجَنَّةَ لِمَنْ قَالَ أَسْلَمْتُ فَإِنْ فُقِدَ شَرْطٌ رُفِعَ نَحْوُ أَنَا إِذَنْ أَظُنُّكَ كَاذِبًا وَبَعْدَ الْوَاوِ وَالْفَاءِ يَجُوزُ الْوَجْهَانِ نَحْوُ فَإِذَنْ أُكْرِمَكَ",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "K21:s6"
+    }
+   ],
+   "located": false,
+   "status": "applied",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K21:s11",
+   "kafiya": "K21:s11",
+   "kafiya_ar": "وَيَجُوزُ إِظْهَارُ أَنْ بَعْدَ لَامِ كَيْ وَحَرْفِ الْعَطْفِ نَحْوُ أَسْلَمْتُ لِأَنْ أَدْخُلَ الْجَنَّةَ وَأَنْ تَشْتُمَ وَيَجِبُ إِذَا دَخَلَتْ لَا عَلَى الْمُضَارِعِ نَحْوُ لِئَلَّا يَعْلَمَ",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "K21:s11"
+    }
+   ],
+   "located": false,
+   "status": "applied",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K22:s4",
+   "kafiya": "K22:s4",
+   "kafiya_ar": "وَيَجُوزُ حَذْفُ الْمَنْفِيِّ بِلَمَّا لِقَرِينَةٍ نَحْوُ قَارَبْتُ الْمَدِينَةَ وَلَمَّا أَيْ وَلَمَّا أَدْخُلْهَا وَلَا يَجُوزُ مَعَ لَمْ وَتَدْخُلُ أَدَوَاتُ الشَّرْطِ عَلَى لَمْ لَا عَلَى لَمَّا فَيُقَالُ إِنْ لَمْ يَضْرِبْ وَلَا يُقَالُ إِنْ لَمَّا يَضْرِبْ",
+   "kafiya_status": "not-automatable",
+   "carried_by": [
+    {
+     "kafiya": "K22:s4"
+    }
+   ],
+   "located": false,
+   "status": "not-automatable",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K23:s3",
+   "kafiya": "K23:s3",
+   "kafiya_ar": "وَفِي مَا عَيْنُهُ مُعْتَلَّةٌ الْأَفْصَحُ قِيلَ وَبِيعَ وَجَاءَ فَصِيحًا بِالْإِشْمَامِ وَجَاءَ ضَعِيفًا قُولَ وَبُوعَ",
+   "kafiya_status": "not-automatable",
+   "carried_by": [
+    {
+     "kafiya": "K23:s3"
+    }
+   ],
+   "located": false,
+   "status": "not-automatable",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K23:s7",
+   "kafiya": "K23:s7",
+   "kafiya_ar": "وَفِي مَا عَيْنُهُ مُعْتَلَّةٌ وَاوًا كَانَتْ أَوْ يَاءً تُقْلَبُ الْعَيْنُ أَلِفًا نَحْوُ يُقَالُ وَيُخْتَارُ",
+   "kafiya_status": "not-automatable",
+   "carried_by": [
+    {
+     "kafiya": "K23:s7"
+    }
+   ],
+   "located": false,
+   "status": "not-automatable",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K24:s1",
+   "kafiya": "K24:s1",
+   "kafiya_ar": "الْمُتَعَدِّي مَا يَتَوَقَّفُ فَهْمُهُ عَلَى مُتَعَلَّقٍ نَحْوُ ضَرَبَ",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K24:s1"
+    },
+    {
+     "note": "al-mutaaddi-wa-afal-al-qulub-fil-kafiya"
+    }
+   ],
+   "located": true,
+   "score": 0.99,
+   "page": "2:273",
+   "rule": "“ فالمتعدي ” من الفعل “ ما يتوقف فهمه على متعلق ” أي: على أمر غير الفاعل يتعلق الفعل به، ويتوقف فهمه عليه.",
+   "examples": [],
+   "reasons": [],
+   "khilaf": [],
+   "role": "مفعول به",
+   "probes": [],
+   "status": "noted",
+   "joined": true
+  },
+  {
+   "id": "F:K24:s2",
+   "kafiya": "K24:s2",
+   "kafiya_ar": "وَاللَّازِمُ مَا لَا يَتَوَقَّفُ فَهْمُهُ عَلَى مُتَعَلَّقٍ نَحْوُ قَعَدَ",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K24:s2"
+    },
+    {
+     "note": "al-mutaaddi-wa-afal-al-qulub-fil-kafiya"
+    }
+   ],
+   "located": false,
+   "status": "noted",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K24:s7",
+   "kafiya": "K24:s7",
+   "kafiya_ar": "وَمِنْ خَوَاصِّهَا أَنَّ مَفْعُولَيْهَا فِي الْأَصْلِ مُبْتَدَأٌ وَخَبَرٌ فَإِذَا ذُكِرَ أَحَدُهُمَا لَزِمَ ذِكْرُ الْآخَرِ بِخِلَافِ بَابِ أَعْطَيْتُ فَيَجُوزُ فِيهِ ذِكْرُ أَحَدِهِمَا وَحَذْفُ الْآخَرِ",
+   "kafiya_status": "not-automatable",
+   "carried_by": [
+    {
+     "kafiya": "K24:s7"
+    }
+   ],
+   "located": false,
+   "status": "not-automatable",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K24:s8",
+   "kafiya": "K24:s8",
+   "kafiya_ar": "وَمِنْهَا جَوَازُ الْإِلْغَاءِ إِذَا تَوَسَّطَتْ أَوْ تَأَخَّرَتْ نَحْوُ زَيْدٌ عَلِمْتُ قَائِمٌ وَيَجُوزُ زَيْدًا عَلِمْتُ قَائِمًا وَزَيْدٌ قَائِمٌ عَلِمْتُ وَيَجُوزُ زَيْدًا قَائِمًا عَلِمْتُ",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "K24:s8"
+    }
+   ],
+   "section": "أفعال القلوب",
+   "located": true,
+   "score": 0.98,
+   "page": "2:278",
+   "rule": "“ ومنها ” أي: ومن خصائص أفعال القلوب “ جواز الإلغاء ” أي إبطال عملها “ إذا توسطت ” بين مفعوليها نحو (زيد ظننت قائم).",
+   "examples": [
+    {
+     "s": "زيد ظننت قائم",
+     "page": "2:278"
+    },
+    {
+     "s": "زيد قائم ظننت",
+     "page": "2:278"
+    }
+   ],
+   "reasons": [],
+   "khilaf": [],
+   "role": null,
+   "probes": [
+    {
+     "id": "F:K24:s8#h5",
+     "hand": true,
+     "ok": true,
+     "got": "فعل ماض، مبني علي السكون لاتصاله بضمير رفع متحرك، والتاء ضمير متصل مبني في محل رفع فاعل، والجمله في محل رفع خبر المبتدا «زيد»، وهو فعل قلبي ملغي عن العمل لتوسطه"
+    }
+   ],
+   "status": "applied"
+  },
+  {
+   "id": "F:K25:s1",
+   "kafiya": "K25:s1",
+   "kafiya_ar": "الْأَفْعَالُ النَّاقِصَةُ مَا وُضِعَ لِتَقْرِيرِ الْفَاعِلِ عَلَى صِفَةٍ",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K25:s1"
+    },
+    {
+     "note": "al-afal-al-naqisa-fil-kafiya"
+    }
+   ],
+   "located": true,
+   "score": 0.98,
+   "page": "2:285",
+   "rule": "“ (الأفعال الناقصة) ”",
+   "examples": [],
+   "reasons": [
+    {
+     "ar": "إنما سميت ناقصة لأنها لا تتم بمرفوعها كالأفعال الغير الناقصة.",
+     "page": "2:285"
+    }
+   ],
+   "khilaf": [],
+   "role": "فاعل",
+   "probes": [],
+   "status": "noted",
+   "joined": true
+  },
+  {
+   "id": "F:K25:s10",
+   "kafiya": "K25:s10",
+   "kafiya_ar": "وَيَجُوزُ تَقْدِيمُ أَخْبَارِهَا عَلَى أَسْمَائِهَا إِذَا لَمْ يَمْنَعْ مَانِعٌ نَحْوُ لَيْسَ قَائِمًا زَيْدٌ وَأَمَّا تَقْدِيمُهَا عَلَى الْأَفْعَالِ أَنْفُسِهَا فَجَائِزٌ فِي الْأَحَدَ عَشَرَ مِنْ كَانَ إِلَى رَاحَ وَمُمْتَنِعٌ فِيمَا فِي أَوَّلِهِ مَا وَمُخْتَلَفٌ فِيهِ فِي لَيْسَ",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "K25:s10"
+    }
+   ],
+   "section": "الأفعال الناقصة",
+   "located": true,
+   "score": 0.93,
+   "page": "2:295",
+   "rule": "“ ويجوز تقديم أخبارها ” أي: أخبار الأفعال الناقصة “ كلها على أسمائها ” إذ ليس فيها إلا تقديم المنصوب على المرفوع فيما عامله فعل.",
+   "examples": [
+    {
+     "s": "كم كان مالك",
+     "page": "2:295"
+    },
+    {
+     "s": "صار عدوّي صديقي",
+     "page": "2:295"
+    }
+   ],
+   "reasons": [
+    {
+     "ar": "وإن أريد به نفي الضرورة عن جانب العدم فقط فينبغي أن يقيد بمثل قولنا: (إذا لم يمنع مانع من التقديم) وحينئذ يجوز أن يكون واجبا كالمثال المذكور.",
+     "page": "2:295"
+    }
+   ],
+   "khilaf": [],
+   "role": "كان|ناقص",
+   "probes": [
+    {
+     "id": "F:K25:s10#1",
+     "ok": true,
+     "got": "كان: فعل ماض ناقص، مبني علي الفتح، واسمها ضمير مستتر جوازا تقديره «هو»."
+    },
+    {
+     "id": "F:K25:s10#2",
+     "ok": true,
+     "got": "صار: فعل ماض ناقص، مبني علي الفتح، واسمها «عدوي»."
+    }
+   ],
+   "status": "applied"
+  },
+  {
+   "id": "F:K26:s1",
+   "kafiya": "K26:s1",
+   "kafiya_ar": "أَفْعَالُ الْمُقَارَبَةِ مَا وُضِعَ لِدُنُوِّ الْخَبَرِ رَجَاءً أَوْ حُصُولًا أَوْ أَخْذًا فِيهِ",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K26:s1"
+    },
+    {
+     "note": "afal-al-muqaraba-fil-kafiya"
+    }
+   ],
+   "located": true,
+   "score": 0.89,
+   "page": "2:297",
+   "rule": "“ (أفعال المقاربة) ”",
+   "examples": [
+    {
+     "s": "عسى زيد أن يخرج",
+     "page": "2:297"
+    },
+    {
+     "s": "كاد زيد أن يخرج",
+     "page": "2:297"
+    }
+   ],
+   "reasons": [],
+   "khilaf": [],
+   "role": "خبر",
+   "probes": [
+    {
+     "id": "F:K26:s1#1",
+     "ok": false,
+     "got": "فعل ماض، مبني علي الفتح المقدر علي الالف للتعذر، وفاعله «زيد». | اسم، فاعل. | حرف مصدري ونصب — او مخففه من الثقيله، لا محل له من الاعراب. | فعل مضارع، والفاعل ض"
+    },
+    {
+     "id": "F:K26:s1#2",
+     "ok": false,
+     "got": "فعل ماض، مبني علي الفتح، وفاعله «زيد». | اسم، فاعل. | حرف مصدري ونصب — او مخففه من الثقيله، لا محل له من الاعراب. | فعل مضارع، والفاعل ضمير مستتر جوازا تقديره «"
+    },
+    {
+     "id": "F:K26:s1#h4",
+     "hand": true,
+     "ok": true,
+     "got": "عَسَى: فعل ماض، مبني علي الفتح المقدر علي الالف للتعذر، ناقص من افعال الرجاء، اسمها «زيد»، المصدر المءول من «ان» و«يخرج» في محل نصب خبرها."
+    }
+   ],
+   "status": "applied"
+  },
+  {
+   "id": "F:K27:s1",
+   "kafiya": "K27:s1",
+   "kafiya_ar": "فِعْلُ التَّعَجُّبِ مَا وُضِعَ لِإِنْشَاءِ التَّعَجُّبِ",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K27:s1"
+    },
+    {
+     "note": "fil-al-taajjub-fil-kafiya"
+    }
+   ],
+   "located": true,
+   "score": 0.99,
+   "page": "2:305",
+   "rule": "“ (فعل التعجب) ”",
+   "examples": [],
+   "reasons": [],
+   "khilaf": [],
+   "role": "تعجب",
+   "probes": [],
+   "status": "noted",
+   "joined": true
+  },
+  {
+   "id": "F:K27:s2",
+   "kafiya": "K27:s2",
+   "kafiya_ar": "وَلَهُ صِيغَتَانِ مَا أَفْعَلَهُ نَحْوُ مَا أَحْسَنَ زَيْدًا وَأَفْعِلْ بِهِ نَحْوُ أَحْسِنْ بِزَيْدٍ وَهُمَا غَيْرُ مُتَصَرِّفَيْنِ لَا مُضَارِعَ لَهُمَا وَلَا مَجْهُولَ",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "K27:s2"
+    }
+   ],
+   "section": "فعل التعجب",
+   "located": true,
+   "score": 0.98,
+   "page": "2:305",
+   "rule": "“ وله ” أي: لفعل التعجب أو لما وضع لإنشاء التعجب “ صيغتان ”:",
+   "examples": [],
+   "reasons": [],
+   "khilaf": [],
+   "role": "تعجب",
+   "probes": [
+    {
+     "id": "F:K27:s2#h18",
+     "hand": true,
+     "ok": true,
+     "got": "«ما» التعجبيه، نكره تامه بمعني «شيء عظيم»، مبني علي السكون في محل رفع مبتدا، وجمله «احسن زيدا» في محل رفع خبره."
+    }
+   ],
+   "status": "applied"
+  },
+  {
+   "id": "F:K27:s5",
+   "kafiya": "K27:s5",
+   "kafiya_ar": "وَلَا بِفَصْلٍ بَيْنَ الْعَامِلِ وَالْمَعْمُولِ وَعِنْدَ الْمَازِنِيِّ يَجُوزُ الْفَصْلُ بِالظَّرْفِ نَحْوُ مَا أَحْسَنَ بِالرَّجُلِ أَنْ يَصْدُقَ وَعِنْدَ أَكْثَرِهِمْ الْفَصْلُ بِكَانَ نَحْوُ مَا كَانَ أَحْسَنَ زَيْدًا",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K27:s5"
+    },
+    {
+     "note": "fil-al-taajjub-fil-kafiya"
+    }
+   ],
+   "located": false,
+   "status": "noted",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K27:s6",
+   "kafiya": "K27:s6",
+   "kafiya_ar": "وَمَا فِي مَا أَفْعَلَهُ عِنْدَ سِيبَوَيْهِ نَكِرَةٌ بِمَعْنَى شَيْءٍ مُبْتَدَأٌ وَأَفْعَلَهُ خَبَرُهَا وَعِنْدَ الْأَخْفَشِ مَوْصُولَةٌ مُبْتَدَأٌ وَأَفْعَلَهُ صِلَتُهَا وَالْخَبَرُ مَحْذُوفٌ فَمَا أَحْسَنَ زَيْدًا بِمَعْنَى الَّذِي أَحْسَنَ زَيْدًا شَيْءٌ عَظِيمٌ",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "K27:s6"
+    },
+    {
+     "note": "fil-al-taajjub-fil-kafiya"
+    }
+   ],
+   "located": false,
+   "status": "applied",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K28:s2",
+   "kafiya": "K28:s2",
+   "kafiya_ar": "وَشَرْطُ عَمَلِ نِعْمَ وَبِئْسَ أَحَدُ ثَلَاثَةٍ أَنْ يَكُونَ فَاعِلُهُمَا مُعَرَّفًا بِاللَّامِ نَحْوُ نِعْمَ الرَّجُلُ زَيْدٌ أَوْ مُضَافًا إِلَى الْمُعَرَّفِ بِاللَّامِ نَحْوُ نِعْمَ صَاحِبُ الرَّجُلِ زَيْدٌ",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "K28:s2"
+    }
+   ],
+   "located": false,
+   "status": "applied",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K28:s5",
+   "kafiya": "K28:s5",
+   "kafiya_ar": "وَشَرْطُ الْمَخْصُوصِ مُطَابَقَتُهُ لِلْفَاعِلِ إِفْرَادًا وَتَثْنِيَةً وَجَمْعًا وَتَذْكِيرًا وَتَأْنِيثًا نَحْوُ نِعْمَ الرَّجُلُ زَيْدٌ وَنِعْمَ الرَّجُلَانِ الزَّيْدَانِ وَنِعْمَ الرِّجَالُ الزَّيْدُونَ وَنِعْمَتِ الْمَرْأَةُ هِنْدٌ",
+   "kafiya_status": "not-automatable",
+   "carried_by": [
+    {
+     "kafiya": "K28:s5"
+    }
+   ],
+   "located": false,
+   "status": "not-automatable",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K28:s10",
+   "kafiya": "K28:s10",
+   "kafiya_ar": "وَيَجُوزُ قَبْلَ مَخْصُوصِهَا وَبَعْدَهُ تَمْيِيزٌ أَوْ حَالٌ مُوَافِقٌ لَهُ نَحْوُ حَبَّذَا رَجُلًا زَيْدٌ وَحَبَّذَا زَيْدٌ رَجُلًا وَحَبَّذَا رَاكِبًا زَيْدٌ وَحَبَّذَا هِنْدٌ رَاكِبَةً",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "K28:s10"
+    },
+    {
+     "note": "afal-al-madh-wal-dhamm-fil-kafiya"
+    }
+   ],
+   "located": false,
+   "status": "applied",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K29:s1",
+   "kafiya": "K29:s1",
+   "kafiya_ar": "الْحَرْفُ مَا دَلَّ عَلَى مَعْنًى فِي غَيْرِهِ",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K29:s1"
+    },
+    {
+     "note": "al-fil-wal-madi-wal-mudari-fil-kafiya"
+    },
+    {
+     "note": "al-harf-wa-huruf-al-jarr-fil-kafiya"
+    }
+   ],
+   "located": true,
+   "score": 0.99,
+   "page": "1:179",
+   "rule": "قال المصنف في الإيضاح شرح المفصل: الضمير في (ما دلّ على معنى في نفسه) يرجع إلى (معنى) أي: ما دل على معنى باعتباره في نفسه وبالنظر إليه في نفسه، لا باعتبار أمر خارج عنه، كقولك: الدار في نفسها حكمها كذا، أي: لا باعتبار أمر خارج عنها، ولذلك قيل: الحرف ما دل على معنى في غيره أي: حاصل في غيره، أي: باعتبار متعلقه لا باعتباره في نفسه انتهى كلامه، ومحصوله: ما ذكره بعض المحققين حيث قال: كما أن في الخارج موجودا قائما بذاته",
+   "examples": [],
+   "reasons": [],
+   "khilaf": [],
+   "role": "حرف",
+   "probes": [],
+   "status": "noted",
+   "joined": true
+  },
+  {
+   "id": "F:K29:s3",
+   "kafiya": "K29:s3",
+   "kafiya_ar": "حَرْفُ الْجَرِّ مَا وُضِعَ لِلْإِفْضَاءِ بِفِعْلٍ أَوْ مَعْنَاهُ إِلَى مَا يَلِيهِ",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K29:s3"
+    },
+    {
+     "note": "al-harf-wa-huruf-al-jarr-fil-kafiya"
+    }
+   ],
+   "located": true,
+   "score": 0.87,
+   "page": "2:318",
+   "rule": "“ (حروف الجر) ”",
+   "examples": [
+    {
+     "s": "مررت بزيد",
+     "page": "2:318"
+    },
+    {
+     "s": "أنا مارّ بزيد",
+     "page": "2:318"
+    },
+    {
+     "s": "ضاقت عليهم الأرض بما رحبت",
+     "page": "2:318"
+    }
+   ],
+   "reasons": [],
+   "khilaf": [],
+   "role": "جر",
+   "probes": [
+    {
+     "id": "F:K29:s3#1",
+     "ok": true,
+     "got": "بزيد: اسم، مجرور بحرف الجر."
+    },
+    {
+     "id": "F:K29:s3#2",
+     "ok": false,
+     "got": "ضمير منفصل، مبني علي السكون، في محل رفع مبتدا، وخبره «مار». | اسم، خبر، وهو مضاف. | اسم، مضاف اليه."
+    },
+    {
+     "id": "F:K29:s3#3",
+     "ok": true,
+     "got": "عليهم: حرف جر، لا محل له من الاعراب، والضمير المتصل به مبني في محل جر."
+    }
+   ],
+   "status": "applied"
+  },
+  {
+   "id": "F:K31:s6",
+   "kafiya": "K31:s6",
+   "kafiya_ar": "وَتَلْحَقُهَا مَا الْكَافَّةُ فَتَدْخُلُ عَلَى الْجُمْلَةِ نَحْوُ رُبَمَا يَوَدُّ الَّذِينَ كَفَرُوا لَوْ كَانُوا مُسْلِمِينَ",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "K31:s6"
+    },
+    {
+     "note": "al-lam-wa-rubba-fil-kafiya"
+    }
+   ],
+   "located": true,
+   "score": 0.94,
+   "page": "2:336",
+   "rule": "“ وتلحقها ” أي: هذه الحروف “ ما ” الكافة “ فتلغي ” أي: تعزل هذه الحروف عن العمل لمكان (ما) الكافة “ على الأفصح ” أي: على أفصح اللغات، مثل (إنما زيد قائم).",
+   "examples": [
+    {
+     "s": "إنما زيد قائم",
+     "page": "2:336"
+    },
+    {
+     "s": "إنّ زيدا قائم",
+     "page": "2:336"
+    },
+    {
+     "s": "زيد قائم",
+     "page": "2:336"
+    }
+   ],
+   "reasons": [
+    {
+     "ar": "“ على الأفعال ” لأن (ما) الكافة أخرجتها عن العمل فلا يلزم أن يكون مدخولها صالحا للعمل.",
+     "page": "2:336"
+    }
+   ],
+   "khilaf": [],
+   "role": "كافه",
+   "probes": [
+    {
+     "id": "F:K31:s6#1",
+     "ok": false,
+     "got": "حرف لا محل له من الاعراب. | اسم، مبتدا، وخبره «قاءم». | اسم، خبر."
+    },
+    {
+     "id": "F:K31:s6#2",
+     "ok": false,
+     "got": "حرف توكيد ونصب، تنصب الاسم وترفع الخبر، لا محل له من الاعراب. | فعل امر، مبني علي حذف النون، اسم ان، والالف ضمير متصل مبني في محل رفع فاعل. | اسم، خبر ان."
+    },
+    {
+     "id": "F:K31:s6#3",
+     "ok": false,
+     "got": "اسم، مبتدا، وخبره «قاءم». | اسم، خبر."
+    },
+    {
+     "id": "F:K31:s6#h1",
+     "hand": true,
+     "ok": true,
+     "got": "«ان» حرف توكيد ونصب، و«ما» كافه تكفها عن العمل، لا محل لها من الاعراب."
+    }
+   ],
+   "status": "applied"
+  },
+  {
+   "id": "F:K34:s4",
+   "kafiya": "K34:s4",
+   "kafiya_ar": "وَتَلْحَقُهَا مَا الْكَافَّةُ فَتُكَفُّ عَنِ الْعَمَلِ عَلَى الْأَفْصَحِ وَتَدْخُلُ عَلَى الْفِعْلِ نَحْوُ إِنَّمَا قَامَ زَيْدٌ",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "K34:s4"
+    }
+   ],
+   "located": false,
+   "status": "applied",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K34:s9",
+   "kafiya": "K34:s9",
+   "kafiya_ar": "وَحَيْثُ يَجُوزُ التَّقْدِيرَانِ يَجُوزُ الْأَمْرَانِ الْكَسْرَةُ وَالْفَتْحَةُ فَفِي مَنْ يُكْرِمْنِي فَإِنِّي أُكْرِمُهُ بَعْدَ فَاءِ الْجَزَاءِ تَجِبُ الْكَسْرَةُ إِنْ أُرِيدَ فَأَنَا أُكْرِمُهُ وَتَجِبُ الْفَتْحَةُ إِنْ أُرِيدَ فَجَزَاؤُهُ أَنِّي أُكْرِمُهُ",
+   "kafiya_status": "not-automatable",
+   "carried_by": [
+    {
+     "kafiya": "K34:s9"
+    }
+   ],
+   "located": false,
+   "status": "not-automatable",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K34:s10",
+   "kafiya": "K34:s10",
+   "kafiya_ar": "وَفِي كُنْتُ أُرَى زَيْدًا كَمَا قِيلَ سَيِّدًا إِذَا إِنَّهُ عَبْدُ الْقَفَا وَاللَّهَازِمِ بَعْدَ إِذَا الْمُفَاجَأَةِ يَجُوزُ الْكَسْرُ بِتَقْدِيرِ الْجُمْلَةِ وَالْفَتْحُ بِتَقْدِيرِ مُبْتَدَإٍ مَحْذُوفِ الْخَبَرِ",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "K34:s10"
+    },
+    {
+     "note": "al-huruf-al-mushabbaha-bil-fil-fil-kafiya"
+    }
+   ],
+   "located": false,
+   "status": "applied",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K35:s1",
+   "kafiya": "K35:s1",
+   "kafiya_ar": "وَيَجُوزُ الْعَطْفُ بِالرَّفْعِ عَلَى مَحَلِّ اسْمِ إِنَّ لَفْظًا وَحُكْمًا لِأَنَّهَا لَا تُغَيِّرُ مَعْنَى الْجُمْلَةِ فَلَفْظًا نَحْوُ إِنَّ زَيْدًا قَائِمٌ وَعَمْرٌو وَحُكْمًا وَهِيَ أَنَّ بَعْدَ عَلِمَ نَحْوُ عَلِمْتُ أَنَّ زَيْدًا قَائِمٌ وَعَمْرٌو وَلَا يَجُوزُ عَلَى مَحَلِّ اسْمِ أَنَّ",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "K35:s1"
+    },
+    {
+     "note": "masail-inna-wal-mukhaffafa-fil-kafiya"
+    }
+   ],
+   "located": false,
+   "status": "applied",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K35:s2",
+   "kafiya": "K35:s2",
+   "kafiya_ar": "وَشَرْطُهُ تَقْدِيمُ الْخَبَرِ لَفْظًا أَوْ تَقْدِيرًا فَلَفْظًا نَحْوُ إِنَّ زَيْدًا قَائِمٌ وَعَمْرٌو وَتَقْدِيرًا نَحْوُ إِنَّ زَيْدًا وَعَمْرٌو قَائِمٌ أَيْ إِنَّ زَيْدًا قَائِمٌ وَعَمْرٌو قَائِمٌ لِأَنَّ الْخَبَرَ لَوْ لَمْ يَتَقَدَّمْ لَاجْتَمَعَ عَامِلَانِ عَلَى إِعْرَابٍ وَاحِدٍ كَمَا فِي إِنَّ زَيْدًا وَعَمْرٌو ذَاهِبَانِ وَهُوَ بَاطِلٌ",
+   "kafiya_status": "not-automatable",
+   "carried_by": [
+    {
+     "kafiya": "K35:s2"
+    }
+   ],
+   "located": false,
+   "status": "not-automatable",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K35:s5",
+   "kafiya": "K35:s5",
+   "kafiya_ar": "وَيَجُوزُ دُخُولُ لَامِ الِابْتِدَاءِ مَعَ إِنَّ دُونَ أَنَّ عَلَى خَبَرِهَا نَحْوُ إِنَّ زَيْدًا لَقَائِمٌ وَعَلَى اسْمِهَا إِذَا فُصِلَ بَيْنَهُمَا نَحْوُ إِنَّ فِي الدَّارِ لَزَيْدًا وَعَلَى مَا بَيْنَ اسْمِهَا وَخَبَرِهَا نَحْوُ إِنَّ زَيْدًا لَطَعَامَكَ آكِلٌ وَدُخُولُهَا مَعَ لَكِنَّ ضَعِيفٌ",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "K35:s5"
+    }
+   ],
+   "located": false,
+   "status": "applied",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K35:s6",
+   "kafiya": "K35:s6",
+   "kafiya_ar": "وَتُخَفَّفُ إِنَّ فَتَبْقَى إِنْ وَيَلْزَمُ خَبَرَهَا اللَّامُ لِلْفَرْقِ بَيْنَهَا وَبَيْنَ إِنِ النَّافِيَةِ وَحِينَئِذٍ يَجُوزُ تَرْكُ عَمَلِهَا وَدُخُولُهَا عَلَى فِعْلٍ مِنْ أَفْعَالِ الْمُبْتَدَإِ وَالْخَبَرِ نَحْوُ وَإِنْ كَانَتْ لَكَبِيرَةً وَإِنْ نَظُنُّكَ لَمِنَ الْكَاذِبِينَ",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "K35:s6"
+    }
+   ],
+   "located": false,
+   "status": "applied",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K35:s9",
+   "kafiya": "K35:s9",
+   "kafiya_ar": "وَيَلْزَمُ أَنْ مَعَ الْفِعْلِ الْمُتَصَرِّفِ غَيْرِ الشَّرْطِ وَالدُّعَاءِ أَحَدُ أَرْبَعَةٍ السِّينُ نَحْوُ عَلِمَ أَنْ سَيَكُونُ مِنْكُمْ مَرْضَى أَوْ سَوْفَ نَحْوُ وَاعْلَمْ فَعِلْمُ الْمَرْءِ يَنْفَعُهُ أَنْ سَوْفَ يَأْتِي كُلُّ مَا قُدِرَا",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "K35:s9"
+    },
+    {
+     "note": "an-masdariyya"
+    },
+    {
+     "note": "masail-inna-wal-mukhaffafa-fil-kafiya"
+    }
+   ],
+   "located": false,
+   "status": "applied",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K36:s3",
+   "kafiya": "K36:s3",
+   "kafiya_ar": "وَتُخَفَّفُ لَكِنَّ فَتَبْقَى لَكِنْ وَتُهْمَلُ وَيَجُوزُ مَجِيءُ الْوَاوِ مَعَ لَكِنَّ",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "K36:s3"
+    },
+    {
+     "note": "kaanna-lakinna-layta-laalla-fil-kafiya"
+    }
+   ],
+   "located": false,
+   "status": "applied",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K38:s3",
+   "kafiya": "K38:s3",
+   "kafiya_ar": "فَلِذَلِكَ لَا يَجُوزُ أَرَأَيْتَ زَيْدًا أَمْ عَمْرًا عِنْدَ الْمُصَنِّفِ لِأَنَّ أَحَدَ الْمُتَسَاوِيَيْنِ وَإِنْ تَبِعَ أَمِ الْمُتَّصِلَةَ لَمْ يَتْبَعِ الْآخَرُ هَمْزَةَ الِاسْتِفْهَامِ وَعِنْدَ سِيبَوَيْهِ أَرَأَيْتَ زَيْدًا أَمْ عَمْرًا جَائِزٌ حَسَنٌ لَكِنْ أَزَيْدًا رَأَيْتَ أَمْ عَمْرًا أَحْسَنُ",
+   "kafiya_status": "not-automatable",
+   "carried_by": [
+    {
+     "kafiya": "K38:s3"
+    }
+   ],
+   "located": false,
+   "status": "not-automatable",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K38:s6",
+   "kafiya": "K38:s6",
+   "kafiya_ar": "وَإِذَا عُطِفَ بِإِمَّا لَزِمَ مَجِيءُ إِمَّا أُخْرَى قَبْلَ الْمَعْطُوفِ عَلَيْهِ نَحْوُ جَاءَنِي إِمَّا زَيْدٌ وَإِمَّا عَمْرٌو وَإِذَا عُطِفَ بِأَوْ جَازَ مَجِيءُ إِمَّا جَاءَنِي إِمَّا زَيْدٌ أَوْ عَمْرٌو جَائِزٌ وَجَاءَنِي زَيْدٌ أَوْ عَمْرٌو جَائِزٌ",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K38:s6"
+    },
+    {
+     "note": "aw-imma-am-la-bal-lakin-fil-kafiya"
+    }
+   ],
+   "located": false,
+   "status": "noted",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K38:s9",
+   "kafiya": "K38:s9",
+   "kafiya_ar": "حُرُوفُ التَّنْبِيهِ مَا يَقَعُ فِي صَدْرِ الْجُمْلَةِ لِتَنْبِيهِ الْمُخَاطَبِينَ أَلَا وَأَمَا وَهَا نَحْوُ أَلَا زَيْدٌ قَائِمٌ أَمَا زَيْدٌ قَائِمٌ هَا زَيْدٌ قَائِمٌ",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K38:s9"
+    },
+    {
+     "note": "huruf-tanbih"
+    }
+   ],
+   "located": false,
+   "status": "noted",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K39:s6",
+   "kafiya": "K39:s6",
+   "kafiya_ar": "وَمَا تُزَادُ مَعَ إِذَا وَمَتَى وَأَيٍّ وَأَيْنَ وَإِنْ وَتُسْتَعْمَلُ هَذِهِ الْكَلِمَاتُ مَعَ مَا أَدَوَاتِ شَرْطٍ نَحْوُ أَيًّا مَا تَدْعُوا فَلَهُ الْأَسْمَاءُ الْحُسْنَى وَمَعَ بَعْضِ حُرُوفِ الْجَرِّ نَحْوُ فَبِمَا رَحْمَةٍ وَقَلِيلًا مَعَ الْمُضَافِ نَحْوُ غَضِبْتُ مِنْ غَيْرِ مَا جُرْمٍ",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "K39:s6"
+    },
+    {
+     "note": "huruf-al-ziyada-fil-kafiya"
+    }
+   ],
+   "located": false,
+   "status": "applied",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K40:s9",
+   "kafiya": "K40:s9",
+   "kafiya_ar": "وَتُسْتَعْمَلُ الْهَمْزَةُ فِي مُقَابَلَةِ أَمِ الْمُتَّصِلَةِ نَحْوُ أَزَيْدٌ عِنْدَكَ أَمْ عَمْرٌو وَهَلْ فِي مُقَابَلَةِ أَمِ الْمُنْقَطِعَةِ نَحْوُ هَلْ زَيْدٌ عِنْدَكَ أَمْ عَمْرٌو وَتَدْخُلُ الْهَمْزَةُ عَلَى ثُمَّ وَالْفَاءِ وَالْوَاوِ نَحْوُ أَثُمَّ إِذَا مَا وَقَعَ أَفَمَنْ كَانَ أَوَمَنْ كَانَ وَلَا تَدْخُلُ هَلْ",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K40:s9"
+    },
+    {
+     "note": "al-tahdid-wa-qad-wal-istifham-fil-kafiya"
+    }
+   ],
+   "located": false,
+   "status": "noted",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K41:s7",
+   "kafiya": "K41:s7",
+   "kafiya_ar": "فَإِنْ كَانَ الْخَبَرُ جَامِدًا جَازَ كَوْنُهُ خَبَرًا إِذْ لَا يُمْكِنُ مَجِيءُ الْفِعْلِ مَوْضِعَهُ نَحْوُ وَلَوْ أَنَّ مَا فِي الْأَرْضِ مِنْ شَجَرَةٍ أَقْلَامٌ",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K41:s7"
+    },
+    {
+     "note": "huruf-al-shart-fil-kafiya"
+    }
+   ],
+   "located": false,
+   "status": "noted",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K42:s1",
+   "kafiya": "K42:s1",
+   "kafiya_ar": "وَإِذَا تَقَدَّمَ الْقَسَمُ عَلَى الشَّرْطِ فِي صَدْرِ الْكَلَامِ لَزِمَ كَوْنُ الشَّرْطِ مَاضِيًا لَفْظًا أَوْ مَعْنًى وَكَانَ الْجَوَابُ لِلْقَسَمِ لَفْظًا وَلَهُمَا مَعْنًى",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "K42:s1"
+    }
+   ],
+   "located": false,
+   "status": "applied",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K42:s3",
+   "kafiya": "K42:s3",
+   "kafiya_ar": "وَإِذَا تَوَسَّطَ الْقَسَمُ بِتَقْدِيمِ الشَّرْطِ أَوْ غَيْرِهِ جَازَ اِعْتِبَارُ الْقَسَمِ وَإِلْغَاءُ الشَّرْطِ وَجَازَ اِعْتِبَارُ الشَّرْطِ وَإِلْغَاءُ الْقَسَمِ",
+   "kafiya_status": "not-automatable",
+   "carried_by": [
+    {
+     "kafiya": "K42:s3"
+    }
+   ],
+   "located": false,
+   "status": "not-automatable",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K43:s4",
+   "kafiya": "K43:s4",
+   "kafiya_ar": "وَفِعْلُ أَمَّا مَحْذُوفٌ فَعِنْدَ سِيبَوَيْهِ يُؤْتَى بِجُزْءٍ بَيْنَ أَمَّا وَالْفَاءِ مِنَ الْكَلَامِ الَّذِي بَعْدَ الْفَاءِ جَازَ تَقْدِيمُهُ أَوْ لَمْ يَجُزْ وَعِنْدَ الْمُبَرِّدِ يُؤْتَى بِمَعْمُولِ الْفِعْلِ الْمَحْذُوفِ مُطْلَقًا",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K43:s4"
+    },
+    {
+     "note": "amma-fil-kafiya"
+    }
+   ],
+   "located": false,
+   "status": "noted",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K44:s7",
+   "kafiya": "K44:s7",
+   "kafiya_ar": "تَنْوِينُ التَّمَكُّنِ مَا يَدُلُّ عَلَى أَنَّ الْكَلِمَةَ مُنْصَرِفَةٌ نَحْوُ زَيْدٌ وَتَنْوِينُ التَّنْكِيرِ مَا يُفَرِّقُ بَيْنَ الْمَعْرِفَةِ وَالنَّكِرَةِ نَحْوُ رَجُلٌ",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K44:s7"
+    },
+    {
+     "note": "kalla-wa-ta-al-tanith-wal-tanwin-fil-kafiya"
+    }
+   ],
+   "located": false,
+   "status": "noted",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K44:s8",
+   "kafiya": "K44:s8",
+   "kafiya_ar": "وَتَنْوِينُ الْعِوَضِ مَا يَلْحَقُ آخِرَ الِاسْمِ عِوَضًا عَنِ الْمُضَافِ إِلَيْهِ نَحْوُ يَوْمَئِذٍ وَأَصْلُهُ يَوْمَ إِذْ كَانَ كَذَا وَتَنْوِينُ الْمُقَابَلَةِ مَا فِي جَمْعِ الْمُؤَنَّثِ فِي مُقَابَلَةِ نُونِ جَمْعِ الْمُذَكَّرِ نَحْوُ مُسْلِمَاتٌ وَتَنْوِينُ التَّرَنُّمِ مَا فِي أَوَاخِرِ الْمَصَارِيعِ وَالْأَبْيَاتِ",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K44:s8"
+    },
+    {
+     "note": "kalla-wa-ta-al-tanith-wal-tanwin-fil-kafiya"
+    }
+   ],
+   "located": false,
+   "status": "noted",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K46:s3",
+   "kafiya": "K46:s3",
+   "kafiya_ar": "وَالْمَعْنَى مَا يُقْصَدُ بِشَيْءٍ كَمَا يُقْصَدُ بِرَجُلٍ ذَكَرٌ عَاقِلٌ بَالِغٌ",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K46:s3"
+    },
+    {
+     "note": "tarifat-daftar-al-kafiya"
+    }
+   ],
+   "located": false,
+   "status": "noted",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K46:s5",
+   "kafiya": "K46:s5",
+   "kafiya_ar": "وَالْخَاصَّةُ مَا يَخْتَصُّ بِشَيْءٍ وَلَا يُوجَدُ فِي غَيْرِهِ",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K46:s5"
+    },
+    {
+     "note": "tarifat-daftar-al-kafiya"
+    }
+   ],
+   "located": false,
+   "status": "noted",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:K46:s6",
+   "kafiya": "K46:s6",
+   "kafiya_ar": "وَالْمَرْفُوعَاتُ مَا اشْتَمَلَ عَلَى عَلَمِ الْفَاعِلِيَّةِ وَالْمَنْصُوبَاتُ مَا اشْتَمَلَ عَلَى عَلَمِ الْمَفْعُولِيَّةِ وَالْمَجْرُورَاتُ مَا اشْتَمَلَ عَلَى عَلَمِ الْمُضَافِ إِلَيْهِ",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "K46:s6"
+    },
+    {
+     "note": "tarifat-daftar-al-kafiya"
+    }
+   ],
+   "located": false,
+   "status": "noted",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:D32",
+   "kafiya": "D32",
+   "kafiya_ar": "",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "D32"
+    }
+   ],
+   "located": false,
+   "status": "applied",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:D34",
+   "kafiya": "D34",
+   "kafiya_ar": "سلاسلا واغلالا",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "D34"
+    }
+   ],
+   "section": "غير المنصرف",
+   "located": true,
+   "score": 1.0,
+   "page": "1:213",
+   "rule": "“ مثل: سلاسلا وأغلالا ” حيث صرف (سلاسلا) ليناسب المنصرف الذي يليه - أعني (أغلالا) - فقوله: (سلاسلا وأغلالا) مثال لمجموع غير المنصرف الذي صرف، والمنصرف الذي صرف غير المنصرف لتناسبه “ وما يقوم مقامهما ” أي: العلة الواحدة التي تقوم مقام العلتين من العلل التسع، علتان مكررتان قامت كل واحدة منهما مقام علتين لتكررهما.",
+   "examples": [],
+   "reasons": [],
+   "khilaf": [],
+   "role": null,
+   "probes": [],
+   "status": "applied",
+   "joined": true,
+   "molla_cami": [
+    32,
+    34
+   ]
+  },
+  {
+   "id": "F:D37",
+   "kafiya": "D37",
+   "kafiya_ar": "نصرموسى عيسى … نصرت زيدا … زيد نصر … ما ضرب زيد الا عمروا … انما ضرب زيد عمروا",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "D37"
+    }
+   ],
+   "located": false,
+   "status": "applied",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:D42",
+   "kafiya": "D42",
+   "kafiya_ar": "ضرب زيدا غلامه … ما ضرب عمروا الا زيد … انما ضرب عمروا زيد … ضربك زيد",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "D42"
+    }
+   ],
+   "located": false,
+   "status": "applied",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:D47",
+   "kafiya": "D47",
+   "kafiya_ar": "ضرني واكرمنى زيد … ضربتواكرمت زيدا … اكرمنى وضربت زيدا",
+   "kafiya_status": "open",
+   "carried_by": [
+    {
+     "kafiya": "D47"
+    }
+   ],
+   "located": false,
+   "status": "open",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:D52",
+   "kafiya": "D52",
+   "kafiya_ar": "من ابوك … زيد المنطلق … افضل منك افضل منِّي … زيد قام",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "D52"
+    }
+   ],
+   "located": false,
+   "status": "applied",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:D58",
+   "kafiya": "D58",
+   "kafiya_ar": "اين زيد … فى الدار رجل … على التمرة مثلها زبدا … عندىانك قاءم",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "D58"
+    }
+   ],
+   "located": false,
+   "status": "applied",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:D64",
+   "kafiya": "D64",
+   "kafiya_ar": "الذى يأتينى فله درهم … الذى فى الدار فله درهم … كل رجل يأتينى فله درهم … كل رجل يأتينى فله درهم … ليت ولعل",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "D64"
+    }
+   ],
+   "section": "المبتدأ والخبر",
+   "located": true,
+   "score": 0.93,
+   "page": "1:289",
+   "rule": "وفي حكمهما الاسم المضاف إليها “ مثل: الذي يأتيني ” هذا مثال للاسم الموصول ٣٩/أ بفعل “ أو ” الذي “ في الدار ” هذا مثال للاسم الموصول بظرف “ فله درهم ” وأما مثال الاسم الموصوف بالاسم الموصول المذكور فقوله تعالى: {قل إنّ الموت الذي تفرون منه فإنّه ملاقيكم} “ و” مثل “ كل رجل يأتيني ” هذا مثال للاسم الموصوف بفعل “ أو ” كل رجل “ في الدار ” هذا مثال للاسم الموصوف بظرف “ فله درهم ”.",
+   "examples": [],
+   "reasons": [],
+   "khilaf": [],
+   "role": "مبتدا",
+   "probes": [
+    {
+     "id": "F:D64#h16",
+     "hand": true,
+     "ok": true,
+     "got": "الفاء زاءده في خبر المبتدا لتضمنه معني الشرط، واللام حرف جر، و«ه» ضمير متصل مبني علي الضم في محل جر باللام."
+    }
+   ],
+   "status": "applied",
+   "molla_cami": [
+    76
+   ]
+  },
+  {
+   "id": "F:D71",
+   "kafiya": "D71",
+   "kafiya_ar": "الهلال والله اى هذا الهلال والله … الحمدلله اهلُ الحمد … اى هو",
+   "kafiya_status": "not-automatable",
+   "carried_by": [
+    {
+     "kafiya": "D71"
+    }
+   ],
+   "located": false,
+   "status": "not-automatable",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:D74",
+   "kafiya": "D74",
+   "kafiya_ar": "خرجت فاذا السبع … اى واقف … لولا زيد لكان كذا … ضربى زيدا قاءما … اى حاصل قاءما … كل رجل وضيعته … اى مقرون مع ضيعته",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "D74"
+    }
+   ],
+   "located": false,
+   "status": "applied",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:D84",
+   "kafiya": "D84",
+   "kafiya_ar": "جلست جلوسا … جلست جِلسة … جلست جَلسة",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "D84"
+    }
+   ],
+   "located": false,
+   "status": "applied",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:D88",
+   "kafiya": "D88",
+   "kafiya_ar": "خير مقدم … اى قدمت قدوما خير مقدم … سقيا اى سقاك الله سقيا … رعيا اى رعاك الله رعيا … خيبة اى خاب الرجل خيبة … جدعا اى جُدِع جدعا … حمدا اى حمدت حمدا … شكرا اى شكرت شكرا … عجبا اى عجبت عجبا … ما انت الا سيرا اى تسيرسيرا … اىتسير سيرا … انما انت سيرا … زيد سيرا سيرا اى يسير سيرا سيرا … فشدوا الوثاق فِاما َمنا بعدُ وامافداءً … اما تمنون منا بعدَ الشدِّ واما يفدون فِداءً",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "D88"
+    }
+   ],
+   "section": "المفعول المطلق",
+   "located": true,
+   "score": 0.95,
+   "page": "1:310",
+   "rule": "“ وقد يحذف الفعل ” الناصب للمفعول المطلق “ لقيام قرينة جواز كقولك لمن قدم ” من سفره “ خير مقدم ” أي: قدمت قدوما خير مقدم، فخير اسم تفضيل، ومصدريته باعتبار الموصوف والمضاف إليه، لأن اسم التفضيل له حكم ما أضيف إليه.",
+   "examples": [],
+   "reasons": [
+    {
+     "ar": "“ وقد يحذف الفعل ” الناصب للمفعول المطلق “ لقيام قرينة جواز كقولك لمن قدم ” من سفره “ خير مقدم ” أي: قدمت قدوما خير مقدم، فخير اسم تفضيل، ومصدريته باعتبار الموصوف والمضاف إليه، لأن اسم التفضيل له حكم ما أضيف إليه.",
+     "page": "1:310"
+    },
+    {
+     "ar": "“ ووجوبا ” أي: حذفا واجبا “ سماعا ” أي: سماعيا موقوف على السماع لا قاعدة له يعرف بها “ نحو: سقيا ” أي: سقاك الله سقيا، “ ورعيا ” أي: رعاك الله رعيا “ وخيبة ” أي: خاب خيبة، من خاب الرجل خيبة، إذا لم ينل ما طلبه “ وجدعا ” أي: جدع جدعا، والجدع: قطع الأنف والأذن والشفة واليد.",
+     "page": "1:310"
+    }
+   ],
+   "khilaf": [],
+   "role": "مطلق",
+   "probes": [
+    {
+     "id": "F:D88#h17",
+     "hand": true,
+     "ok": false,
+     "got": "اسم، منصوب وعلامه نصبه الفتحه الظاهره، وهو مضاف."
+    },
+    {
+     "id": "F:D88#h19",
+     "hand": true,
+     "ok": true,
+     "got": "مفعول مطلق لفعل محذوف وجوبا سماعا، منصوب وعلامه نصبه الفتحه الظاهره."
+    },
+    {
+     "id": "F:D88#h20",
+     "hand": true,
+     "ok": true,
+     "got": "مفعول مطلق لفعل محذوف وجوبا سماعا، منصوب وعلامه نصبه الفتحه الظاهره."
+    },
+    {
+     "id": "F:D88#h21",
+     "hand": true,
+     "ok": true,
+     "got": "مفعول مطلق لفعل محذوف وجوبا، منصوب وعلامه نصبه الفتحه الظاهره."
+    }
+   ],
+   "status": "applied"
+  },
+  {
+   "id": "F:D100",
+   "kafiya": "D100",
+   "kafiya_ar": "من اضربُ … اِضربْ زيدا … اِمْرأ ونفسه … اُترُكِ امْرأ ونفسه … يا زيدُ اى ادعو زيدا … زيدا ضربته … ضربت زيدا ضربته … اياك والاسد اى بعِّدْ نفسك من الاسد … الطريق الطريق اى اتَّقِ",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "D100"
+    }
+   ],
+   "located": false,
+   "status": "applied",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:D108",
+   "kafiya": "D108",
+   "kafiya_ar": "يا زيدُ … يا زيدون … يا لزيدٍ … يا زيداه … يا عبدَالله … يا رجلاً … يا طالعا جبلا",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "D108"
+    }
+   ],
+   "located": false,
+   "status": "applied",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:D113",
+   "kafiya": "D113",
+   "kafiya_ar": "ترخيم المنادى … يا حارِ اى حارثُ … يا ثمو اى ثمودُ",
+   "kafiya_status": "open",
+   "carried_by": [
+    {
+     "kafiya": "D113"
+    }
+   ],
+   "located": false,
+   "status": "open",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:D118",
+   "kafiya": "D118",
+   "kafiya_ar": "صمت دهرا … افطرت اليومَ … جلست خلفك … جلست فى المسجد",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "D118"
+    }
+   ],
+   "section": "المفعول فيه",
+   "located": true,
+   "score": 0.95,
+   "page": "1:368",
+   "rule": "والمحدود منها محول عليه أي: على المبهم، لاشتراكهما في الزمانية نحوه (صمت دهرا) و (أفطرت اليوم).",
+   "examples": [],
+   "reasons": [],
+   "khilaf": [],
+   "role": "ظرف|فيه",
+   "probes": [
+    {
+     "id": "F:D118#h12",
+     "hand": true,
+     "ok": true,
+     "got": "ظرف زمان منصوب وعلامه نصبه الفتحه الظاهره."
+    },
+    {
+     "id": "F:D118#h13",
+     "hand": true,
+     "ok": true,
+     "got": "ظرف مكان منصوب وعلامه نصبه الفتحه الظاهره، وهو مضاف، والكاف ضمير متصل مبني في محل جر مضاف اليه، متعلق ب«جلست»."
+    }
+   ],
+   "status": "applied"
+  },
+  {
+   "id": "F:D126",
+   "kafiya": "D126",
+   "kafiya_ar": "ضربتُ زيدا تأديبا … قعدت عن الحرب خُبْنًا",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "D126"
+    }
+   ],
+   "located": false,
+   "status": "applied",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:D130",
+   "kafiya": "D130",
+   "kafiya_ar": "استوى الماء والخشبةَ … ما لك وزيدا",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "D130"
+    }
+   ],
+   "located": false,
+   "status": "applied",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:D132",
+   "kafiya": "D132",
+   "kafiya_ar": "ضربت زيدا قاءماً … زيد فى الدار قاءماً … هذا زيد قائماً",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "D132"
+    }
+   ],
+   "section": "الحال",
+   "located": true,
+   "score": 0.94,
+   "page": "1:382",
+   "rule": "“ مثل (ضربت زيدا قائما) ” مثال اللفظي الملفوظ حقيقة فإن فاعلية تاء ٦٦/أ المتكلم ومفعولية “ زيدا ” إنما هي باعتبار لفظ هذا الكلام ومنطوقه من غير اعتبار معنى خارج عنه، وهما ملفوظان حقيقة “ و (زيد في الدار قائما) ” مثال اللفظي الملفوظ حكما فإن فاعلية الضمير المستكن في الظرف إنما هي باعتبار لفظ هذا الكلام ومنطوقه من غير اعتبار معنى خارج عنه، والضمير المستكن ملفوظ حكما.",
+   "examples": [],
+   "reasons": [],
+   "khilaf": [],
+   "role": "حال",
+   "probes": [
+    {
+     "id": "F:D132#h14",
+     "hand": true,
+     "ok": true,
+     "got": "حال منصوب وعلامه نصبه الفتحه الظاهره."
+    },
+    {
+     "id": "F:D132#h15",
+     "hand": true,
+     "ok": true,
+     "got": "اسم، منصوب وعلامه نصبه الفتحه الظاهره، حال."
+    }
+   ],
+   "status": "applied"
+  },
+  {
+   "id": "F:D136",
+   "kafiya": "D136",
+   "kafiya_ar": "عشرون درهما … رطلٌ زيتاً … قفزان برا … طاب زيد نفسا … زيد طيِّبٌ اباً",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "D136"
+    }
+   ],
+   "located": false,
+   "status": "applied",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:D145",
+   "kafiya": "D145",
+   "kafiya_ar": "جاءنى القوم الا زيداً",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "D145"
+    }
+   ],
+   "section": "المستثنى",
+   "located": true,
+   "score": 1.0,
+   "page": "1:412",
+   "rule": "أي: الاسم الذي أخرج: واحترز ٧٥/ب به عن غير المخرج كجزئيات المستثنى المنقطع. “ من متعدد ” جزئياته نحو (ما جاءني أحد إلا زيدا) أو أجزاؤه، مثل (اشتريت العبد إلا نصفه) سواء كان ذلك المتعدد “ لفظا ” أي: ملفوظا، نحو (جاءني القوم إلا زيدا، “ أو تقديرا ” أي: مقدارا نحو: (ما جاءني إلا زيد) أي: ما جاءني أحد إلا زيد “ بإلا ” غير الصفة “ وأخواتها ” واحترز به عن نحو (جاءني القوم إلا زيد) (وما جاءني القوم لكن زيد جاء).",
+   "examples": [
+    {
+     "s": "ما جاءني أحد إلا زيدا",
+     "page": "1:412"
+    },
+    {
+     "s": "اشتريت العبد إلا نصفه",
+     "page": "1:412"
+    },
+    {
+     "s": "ما جاءني إلا زيد",
+     "page": "1:412"
+    },
+    {
+     "s": "جاءني القوم إلا زيد",
+     "page": "1:412"
+    }
+   ],
+   "reasons": [],
+   "khilaf": [],
+   "role": "مستثني|استثناء",
+   "probes": [
+    {
+     "id": "F:D145#1",
+     "ok": false,
+     "got": "حرف لا محل له من الاعراب. | اسم، وفيه ضمير هو المفعول به. | اسم. | حرف لا محل له من الاعراب. | فعل امر، مبني علي حذف النون، مبتدا، والالف ضمير متصل مبني في محل "
+    },
+    {
+     "id": "F:D145#2",
+     "ok": false,
+     "got": "فعل ماض، مبني علي السكون لاتصاله بضمير رفع متحرك، والتاء ضمير متصل مبني في محل رفع فاعل. | اسم، والظاهر انه مفعول به. | حرف لا محل له من الاعراب. | فعل مضارع، و"
+    },
+    {
+     "id": "F:D145#3",
+     "ok": false,
+     "got": "حرف لا محل له من الاعراب. | اسم، وفيه ضمير هو المفعول به. | حرف لا محل له من الاعراب. | اسم، مبتدا، وخبره «جاءني» مقدم."
+    },
+    {
+     "id": "F:D145#4",
+     "ok": false,
+     "got": "اسم، وفيه ضمير هو المفعول به، وخبره «القوم». | اسم، خبر. | حرف لا محل له من الاعراب. | اسم، خبر."
+    },
+    {
+     "id": "F:D145#h2",
+     "hand": true,
+     "ok": true,
+     "got": "اسم، منصوب وعلامه نصبه الفتحه الظاهره، مستثني ب«الا»."
+    },
+    {
+     "id": "F:D145#h3",
+     "hand": true,
+     "ok": true,
+     "got": "اسم، منصوب وعلامه نصبه الفتحه الظاهره، مستثني ب«الا»."
+    }
+   ],
+   "status": "applied"
+  },
+  {
+   "id": "F:D149",
+   "kafiya": "D149",
+   "kafiya_ar": "جاءنى الا زيداً القوم … ما فى الدار احد الا حمارا … ما عدا … ما خلا … لا يكون … ما فعلوه الا قليلٌ او قليلاًً",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "D149"
+    }
+   ],
+   "located": false,
+   "status": "applied",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:D155",
+   "kafiya": "D155",
+   "kafiya_ar": "الا زيدٌ … ما ضربنى … ما جائنى من احدٍ الا زيدٌ",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "D155"
+    }
+   ],
+   "located": false,
+   "status": "applied",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:D159",
+   "kafiya": "D159",
+   "kafiya_ar": "",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "D159"
+    }
+   ],
+   "located": false,
+   "status": "applied",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:D167",
+   "kafiya": "D167",
+   "kafiya_ar": "جائنى زيد زيد … فسجد الملائكة كلهم اجمعون",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "D167"
+    }
+   ],
+   "located": false,
+   "status": "applied",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:D170",
+   "kafiya": "D170",
+   "kafiya_ar": "جائني زيد اخوك … ضربت زيدا رأسه … سُلِبَ زيد ثوبه … رأيت زيدا حمارا",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "D170"
+    }
+   ],
+   "located": false,
+   "status": "applied",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:D197",
+   "kafiya": "D197",
+   "kafiya_ar": "زيد هو العالم … زيد هو افضل من عمروٍ",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "D197"
+    }
+   ],
+   "located": false,
+   "status": "applied",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:D200",
+   "kafiya": "D200",
+   "kafiya_ar": "قل هو الله احد … فانها لاََتَعْمَى الابصارُ",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "D200"
+    }
+   ],
+   "located": false,
+   "status": "applied",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:D205",
+   "kafiya": "D205",
+   "kafiya_ar": "جائنى ثلاثة ُ رجالٍ … جائنى خمسةَََََََََ عشرَ رجلاً … جائنى الفان رجلٍ",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "D205"
+    }
+   ],
+   "located": false,
+   "status": "applied",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:D209",
+   "kafiya": "D209",
+   "kafiya_ar": "زيد ضارب ابوه … جاء الضارب ابوه … جاء رجل ضارب ابوه … الفعل ما دل على معنى فى نفسه مقترن باحد الازمنة الثلاثة … فعلتَِ ُ",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "D209"
+    },
+    {
+     "note": "al-fil-wal-madi-wal-mudari-fil-kafiya"
+    },
+    {
+     "note": "al-harf-wa-huruf-al-jarr-fil-kafiya"
+    }
+   ],
+   "located": false,
+   "status": "applied",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:D220",
+   "kafiya": "D220",
+   "kafiya_ar": "سرت حتى ادخلها … مرض فلان حتى لايرجونه … لام كى … اسلمتُ لادخلَ الجنة … لام جحود … وما كان الله ليعذبَهم … زرنى فاكرمَك … زرنى واكرمَك … الى ان … الا ان … او تعطينى حقى … اى الى ان",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "D220"
+    }
+   ],
+   "located": false,
+   "status": "applied",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:D230",
+   "kafiya": "D230",
+   "kafiya_ar": "زرنى اكرمْك … ان تزرْنى اكرمْك … لاتفعلِ الشرّ يكن خيرا لك … ان لم تفعلْه يكن خيرا لك … هل عندكم ماءٌ اشربْه … ان يكن عندكم ماءٌ اشربْه … ليت لى مالا اُنفِقْه … ان يكن لى مالٌ أُنفقْه … الا تنزلُ تصبْ خيرا … ان تنزلْ تصبْ خيرا",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "D230"
+    }
+   ],
+   "located": false,
+   "status": "applied",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:D253",
+   "kafiya": "D253",
+   "kafiya_ar": "افعال الناقصة",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "D253"
+    }
+   ],
+   "located": false,
+   "status": "applied",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:D316",
+   "kafiya": "D316",
+   "kafiya_ar": "إِن زيدا قائمٌ … واللهِ إِن زيدا قائمٌ … واَتَيْناَه من الكُنُوزِ ما إن مفاتحه … زيدٌ إنه قائمٌ … علمتُ إن زيدا لقائم … قُلْ إن اللهَ تعالي واحدٌ … أتَقولُ ذالك حتي إنّ زيدا يقوله",
+   "kafiya_status": "applied",
+   "carried_by": [
+    {
+     "kafiya": "D316"
+    }
+   ],
+   "located": false,
+   "status": "applied",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  },
+  {
+   "id": "F:D327",
+   "kafiya": "D327",
+   "kafiya_ar": "بَلَغَنِى أنك قاءمٌ … علمتُ أن زيدا قاءمٌ … عِنْدِى أنك قاءم … إجْلِسْ حيثُ أن زيدا جالسٌ … لو أنك قاءم لكان كذا",
+   "kafiya_status": "noted",
+   "carried_by": [
+    {
+     "kafiya": "D327"
+    },
+    {
+     "note": "al-huruf-al-mushabbaha-bil-fil-fil-kafiya"
+    }
+   ],
+   "located": false,
+   "status": "noted",
+   "why": "not located in Jāmī's text: the shelf's line is the Ottoman notebook's wording, or Jāmī quotes the matn otherwise"
+  }
+ ],
+ "khilaf_books": [
+  {
+   "id": "FK1",
+   "question": "what raises the khabar (the governor of the mubtadaʾ and the khabar)",
+   "jami": {
+    "page": "1:279",
+    "ar": "فمعنى الابتداء عامل في المبتدأ والخبر، رافع لهما عند البصريين."
+   },
+   "other": {
+    "book": "sharh-ibn-aqil",
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "page": "1:200",
+    "ar": "مذهب سيبويه وجمهور البصريين أن المبتدأ مرفوع بالابتداء وأن الخبر مرفوع بالمبتدأ."
+   },
+   "how": "the attribution differs: al-Jāmī gives the Baṣrans «al-ibtidāʾ raises both»; Ibn ʿAqīl (after Ibn Mālik «كذاك رفع خبر بالمبتدا») gives Sībawayh and most Baṣrans «the mubtadaʾ raises the khabar» — al-Jāmī names that view as another's («وأما عند غيرهم، فقال بعضهم: الابتداء عامل في المبتدأ، والمبتدأ عامل في الخبر»). Inṣāf 5.",
+   "insaf": 5
+  }
+ ],
+ "molla_cami": [
+  {
+   "n": 1,
+   "q_tr": "Nahiv ilminin tarifi, mevzuu ve gayesi nedir?",
+   "page": null,
+   "quotes": []
+  },
+  {
+   "n": 2,
+   "q_tr": "İbn Hâcib hazretleri niçin kitabına hamdele ile başlatmadı?",
+   "page": null,
+   "quotes": []
+  },
+  {
+   "n": 3,
+   "q_tr": "Kâfiye kitabının musannifi kimdir? «Kâfiye» ne kelimedir?",
+   "page": null,
+   "quotes": []
+  },
+  {
+   "n": 4,
+   "q_tr": "Musannif hazretleri kitabını niçin kelime ve kelâmın tarifleriyle başlatmıştır?",
+   "page": "1:164",
+   "quotes": [
+    {
+     "ar": "الْكَلِمَةُ وَالْكَلَامُ",
+     "pages": [
+      "1:164"
+     ],
+     "how": "near"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "q_tr": "Musannif hazretleri kitabında niçin kelimeyi kelâm üzerine takdim etti?",
+   "page": null,
+   "quotes": []
+  },
+  {
+   "n": 6,
+   "q_tr": "Kelimenin tarifi nedir? «Kelime» ve «kelâm» neden müştaktır? Delil nedir?",
+   "page": null,
+   "quotes": []
+  },
+  {
+   "n": 7,
+   "q_tr": "«الْكَلِمَة» lafzındaki lâm ve tâ niçindir?",
+   "page": null,
+   "quotes": []
+  },
+  {
+   "n": 8,
+   "q_tr": "Lafzın lügavî ve ıstılâhî tarifi nedir? Lafız kaç kısımdır?",
+   "page": "1:166",
+   "quotes": [
+    {
+     "ar": "مَا يَتَلَفَّظُ بِهِ الْإِنْسَانُ حَقِيقَةً أَوْ حُكْمًا مُهْمَلًا كَانَ أَوْ مَوْضُوعًا مُفْرَدًا كَانَ أَوْ مُرَكَّبًا",
+     "pages": [
+      "1:166"
+     ],
+     "how": "near"
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "q_tr": "Mahzuflar, Allah Teâlâ'nın kelâm-ı lafzîsi, meleklerin ve cinlerin kelimeleri ve devâll-i erbaa lafzın tarifine dâhil midir?",
+   "page": "1:166",
+   "quotes": [
+    {
+     "ar": "الدَّوَالُّ الْأَرْبَعُ",
+     "pages": [
+      "1:166"
+     ],
+     "how": "near"
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "q_tr": "Devâll-i erbaa ne demektir ve nelerdir?",
+   "page": "1:166",
+   "quotes": [
+    {
+     "ar": "الْخُطُوطُ وَالْعُقُودُ وَالْإِشَارَاتُ وَالنُّصُبُ",
+     "pages": [
+      "1:166"
+     ],
+     "how": "exact"
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "q_tr": "Vaz'ın tarifi nedir?",
+   "page": null,
+   "quotes": []
+  },
+  {
+   "n": 12,
+   "q_tr": "Mânânın tarifi nedir? «مَعْنًى» lafzı ne kelimedir?",
+   "page": "1:167",
+   "quotes": [
+    {
+     "ar": "مَا يُقْصَدُ بِشَيْءٍ",
+     "pages": [
+      "1:167"
+     ],
+     "how": "exact"
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "q_tr": "Müfredin tarifi nedir?",
+   "page": null,
+   "quotes": []
+  },
+  {
+   "n": 14,
+   "q_tr": "Nahiv ilminde «müfred» lafzı kaç mânâda kullanılır?",
+   "page": null,
+   "quotes": []
+  },
+  {
+   "n": 15,
+   "q_tr": "Arap kelâmında kaç kısım terkib vardır? Hangisinden kelâm hâsıl olur?",
+   "page": "1:175",
+   "quotes": [
+    {
+     "ar": "خَمْسَةَ عَشَرَ",
+     "pages": [
+      "1:238"
+     ],
+     "how": "near"
+    },
+    {
+     "ar": "زَيْدٌ قَائِمٌ",
+     "pages": [
+      "1:175"
+     ],
+     "how": "near"
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "q_tr": "Delâletin tarifi nedir? Delâlet vaz'ı mı, yoksa vaz' delâleti mi îcab ettirir?",
+   "page": "1:171",
+   "quotes": [
+    {
+     "ar": "كَوْنُ الشَّيْءِ بِحَيْثُ يُفْهَمُ مِنْهُ شَيْءٌ آخَرُ",
+     "pages": [
+      "1:171"
+     ],
+     "how": "near"
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "q_tr": "Kelimenin kısımları nelerdir? Neden üç kısma münhasırdır?",
+   "page": "1:171",
+   "quotes": [
+    {
+     "ar": "الْكَلِمَةُ اسْمٌ وَفِعْلٌ وَحَرْفٌ",
+     "pages": [
+      "1:171"
+     ],
+     "how": "exact"
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "q_tr": "«İsim» lafzı ne kelimedir?",
+   "page": null,
+   "quotes": []
+  },
+  {
+   "n": 19,
+   "q_tr": "İsim, fiil ve harften her biri diğerlerinden ne ile ayrılır?",
+   "page": "1:168",
+   "quotes": [
+    {
+     "ar": "الِاسْمُ وَالْفِعْلُ وَالْحَرْفُ",
+     "pages": [
+      "1:168"
+     ],
+     "how": "exact"
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "q_tr": "Kelâmın lügavî ve ıstılâhî tarifleri nedir?",
+   "page": "1:175",
+   "quotes": [
+    {
+     "ar": "مَا يُتَكَلَّمُ بِهِ قَلِيلًا كَانَ أَوْ كَثِيرًا",
+     "pages": [
+      "1:175"
+     ],
+     "how": "exact"
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "q_tr": "İsnadın tarifi nedir?",
+   "page": null,
+   "quotes": []
+  },
+  {
+   "n": 22,
+   "q_tr": "Kelâm nelerden hâsıl olur? Niçin?",
+   "page": null,
+   "quotes": [
+    {
+     "ar": "الْمُسْنَدُ وَالْمُسْنَدُ إِلَيْهِ",
+     "pages": [
+      "2:275"
+     ],
+     "how": "exact"
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "q_tr": "İsmin tarifi nedir? Hususiyetleri nelerdir?",
+   "page": null,
+   "quotes": []
+  },
+  {
+   "n": 24,
+   "q_tr": "İsim kaç kısımdır? Mu'reb nedir? Hükmü nedir?",
+   "page": "1:188",
+   "quotes": [
+    {
+     "ar": "الْمُرَكَّبُ الَّذِي لَمْ يُشْبِهْ مَبْنِيَّ الْأَصْلِ",
+     "pages": [
+      "1:188"
+     ],
+     "how": "exact"
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "q_tr": "Mebnî-i asıllar kaçtır ve nelerdir?",
+   "page": "1:188",
+   "quotes": [
+    {
+     "ar": "مَبْنِيَّ الْأَصْلِ",
+     "pages": [
+      "1:188"
+     ],
+     "how": "near"
+    }
+   ]
+  },
+  {
+   "n": 26,
+   "q_tr": "İ'rabın tarifi nedir? Nevileri nelerdir? Ref', nasb ve cer neyin alâmetidir?",
+   "page": null,
+   "quotes": []
+  },
+  {
+   "n": 27,
+   "q_tr": "Ref', nasb ve cer neye mahsus kılındı?",
+   "page": null,
+   "quotes": [
+    {
+     "ar": "الرَّفْعُ وَالنَّصْبُ وَالْجَرُّ",
+     "pages": [
+      "2:93"
+     ],
+     "how": "exact"
+    }
+   ]
+  },
+  {
+   "n": 28,
+   "q_tr": "Mu'rebin nevilerinin i'rabı nasıldır?",
+   "page": null,
+   "quotes": []
+  },
+  {
+   "n": 29,
+   "q_tr": "İ'rab-ı takdirî nerelerde olur?",
+   "page": null,
+   "quotes": []
+  },
+  {
+   "n": 30,
+   "q_tr": "Gayr-i munsarıfın tarifi nedir? İlletleri nelerdir?",
+   "page": null,
+   "quotes": []
+  },
+  {
+   "n": 31,
+   "q_tr": "Gayr-i munsarıfın hükmü nedir? Sebebi nedir?",
+   "page": "1:192",
+   "quotes": [
+    {
+     "ar": "مَرَرْتُ بِأَحْمَدَ",
+     "pages": [
+      "1:192"
+     ],
+     "how": "near"
+    }
+   ]
+  },
+  {
+   "n": 32,
+   "q_tr": "Gayr-i munsarıf isim munsarıf olur mu?",
+   "page": "1:213",
+   "quotes": [
+    {
+     "ar": "سَلَاسِلًا وَأَغْلَالًا",
+     "pages": [
+      "1:213"
+     ],
+     "how": "near"
+    }
+   ]
+  },
+  {
+   "n": 33,
+   "q_tr": "Gayr-i munsarıfın munsarıf hükmünde kılınmasının misalleri nelerdir?",
+   "page": "1:212",
+   "quotes": [
+    {
+     "ar": "صُبَّتْ عَلَيَّ مَصَائِبٌ لَوْ أَنَّهَا صُبَّتْ عَلَى الْأَيَّامِ صِرْنَ لَيَالِيَا",
+     "pages": [
+      "1:212"
+     ],
+     "how": "exact"
+    }
+   ]
+  },
+  {
+   "n": 34,
+   "q_tr": "İki illet makamına kâim olan illetler nelerdir? Niçin iki illet makamına kâimdir?",
+   "page": "1:213",
+   "quotes": [
+    {
+     "ar": "أَكَالِبُ أَسَاوِرُ أَنَاعِيمُ",
+     "pages": [
+      "1:213"
+     ],
+     "how": "near"
+    }
+   ]
+  },
+  {
+   "n": 35,
+   "q_tr": "Adlin tarifi nedir? Kaç kısımdır?",
+   "page": null,
+   "quotes": []
+  },
+  {
+   "n": 36,
+   "q_tr": "Adl-i tahkîkî ve adl-i takdirînin misalleri nelerdir?",
+   "page": "1:216",
+   "quotes": [
+    {
+     "ar": "ثُلَاثَ وَمَثْلَثَ",
+     "pages": [
+      "1:216"
+     ],
+     "how": "near"
+    }
+   ]
+  },
+  {
+   "n": 37,
+   "q_tr": "Vasfın tarifi nedir? Vasfın şartı nedir?",
+   "page": "1:222",
+   "quotes": [
+    {
+     "ar": "كَوْنُ الِاسْمِ دَالًّا عَلَى ذَاتٍ مُبْهَمَةٍ مَأْخُوذَةٍ مَعَ بَعْضِ صِفَاتِهَا",
+     "pages": [
+      "1:222"
+     ],
+     "how": "exact"
+    },
+    {
+     "ar": "مَرَرْتُ بِنِسْوَةٍ أَرْبَعٍ",
+     "pages": [
+      "1:222",
+      "1:223"
+     ],
+     "how": "exact"
+    }
+   ]
+  },
+  {
+   "n": 38,
+   "q_tr": "Tâ ile olan te'nis-i lafzînin ve te'nis-i mânevînin şartları nelerdir?",
+   "page": null,
+   "quotes": []
+  },
+  {
+   "n": 39,
+   "q_tr": "Te'nis-i mânevî olan bir isimle müzekker adlandırılırsa şartı nedir?",
+   "page": null,
+   "quotes": []
+  },
+  {
+   "n": 40,
+   "q_tr": "Ma'rifenin şartı nedir? Sebebi nedir?",
+   "page": null,
+   "quotes": []
+  },
+  {
+   "n": 41,
+   "q_tr": "Ucmenin tarifi nedir? Şartı nedir?",
+   "page": "1:228",
+   "quotes": [
+    {
+     "ar": "كَوْنُ اللَّفْظِ مِمَّا وَضَعَهُ غَيْرُ الْعَرَبِ",
+     "pages": [
+      "1:228"
+     ],
+     "how": "exact"
+    }
+   ]
+  },
+  {
+   "n": 42,
+   "q_tr": "Peygamber isimleri munsarıf mıdır, gayr-i munsarıf mıdır?",
+   "page": "1:230",
+   "quotes": [
+    {
+     "ar": "هُودٌ وَنُوحٌ وَلُوطٌ",
+     "pages": [
+      "1:230"
+     ],
+     "how": "near"
+    }
+   ]
+  },
+  {
+   "n": 43,
+   "q_tr": "Cem'in şartı nedir? Sîga-i müntehe'l-cümû'un tarifini yapınız.",
+   "page": "1:231",
+   "quotes": [
+    {
+     "ar": "الصِّيغَةُ الَّتِي كَانَ أَوَّلُهَا مَفْتُوحًا وَثَالِثُهَا أَلِفًا وَبَعْدَ الْأَلِفِ حَرْفَانِ مُتَحَرِّكَانِ أَوْ ثَلَاثَةُ أَحْرُفٍ أَوْسَطُهَا سَاكِنٌ",
+     "pages": [
+      "1:231"
+     ],
+     "how": "exact"
+    }
+   ]
+  },
+  {
+   "n": 44,
+   "q_tr": "مَسَاجِدُ، مَصَابِيحُ ve فَرَازِنَةٌ kelimelerini îzah ediniz.",
+   "page": null,
+   "quotes": []
+  },
+  {
+   "n": 45,
+   "q_tr": "حَضَاجِرُ kelimesini îzah ediniz.",
+   "page": null,
+   "quotes": []
+  },
+  {
+   "n": 46,
+   "q_tr": "سَرَاوِيلُ kelimesini îzah ediniz.",
+   "page": null,
+   "quotes": []
+  },
+  {
+   "n": 47,
+   "q_tr": "Musannifin جَوَارٍ kelimesiyle kastı nedir?",
+   "page": null,
+   "quotes": []
+  },
+  {
+   "n": 48,
+   "q_tr": "جَوَارٍ kelimesini îzah ediniz.",
+   "page": null,
+   "quotes": []
+  },
+  {
+   "n": 49,
+   "q_tr": "Terkibin tarifi nedir? Şartları nelerdir?",
+   "page": "1:237",
+   "quotes": [
+    {
+     "ar": "صَيْرُورَةُ كَلِمَتَيْنِ أَوْ أَكْثَرَ كَلِمَةً وَاحِدَةً مِنْ غَيْرِ حَرْفِيَّةِ جُزْءٍ",
+     "pages": [
+      "1:237"
+     ],
+     "how": "exact"
+    }
+   ]
+  },
+  {
+   "n": 50,
+   "q_tr": "Elif-nûn-i zâidetânın şartları nelerdir?",
+   "page": null,
+   "quotes": []
+  },
+  {
+   "n": 51,
+   "q_tr": "رَحْمَنُ، سَكْرَانُ ve نَدْمَانُ kelimeleri munsarıf mıdır?",
+   "page": null,
+   "quotes": []
+  },
+  {
+   "n": 52,
+   "q_tr": "Vezn-i fiilin tarifi nedir? Şartları nelerdir?",
+   "page": "1:241",
+   "quotes": [
+    {
+     "ar": "كَوْنُ الِاسْمِ عَلَى وَزْنٍ يُعَدُّ مِنْ أَوْزَانِ الْفِعْلِ",
+     "pages": [
+      "1:241"
+     ],
+     "how": "exact"
+    }
+   ]
+  },
+  {
+   "n": 53,
+   "q_tr": "Kendisinde müessir alemiyyet bulunan gayr-i munsarıf isim nekre kılındığı zaman ne olur?",
+   "page": null,
+   "quotes": []
+  },
+  {
+   "n": 54,
+   "q_tr": "Alem olan أَحْمَرُ kelimesi hakkında Ahfeş ve Sîbeveyh'in görüşü nedir?",
+   "page": null,
+   "quotes": []
+  },
+  {
+   "n": 55,
+   "q_tr": "Gayr-i munsarıf isimler ne zaman kesre ile olan cerri kabul eder? Niçin?",
+   "page": null,
+   "quotes": []
+  },
+  {
+   "n": 56,
+   "q_tr": "«Merfûât» ne kelimedir? Merfûâtın tarifi nedir? Fâiliyyet alâmetleri nelerdir?",
+   "page": "1:252",
+   "quotes": [
+    {
+     "ar": "مَا اشْتَمَلَ عَلَى عَلَمِ الْفَاعِلِيَّةِ",
+     "pages": [
+      "1:252"
+     ],
+     "how": "near"
+    }
+   ]
+  },
+  {
+   "n": 57,
+   "q_tr": "Fâil nedir? Fiilin fâil ile kıyam ciheti ne demektir?",
+   "page": "1:255",
+   "quotes": [
+    {
+     "ar": "زَيْدٌ قَائِمٌ أَبُوهُ",
+     "pages": [
+      "1:255"
+     ],
+     "how": "exact"
+    }
+   ]
+  },
+  {
+   "n": 58,
+   "q_tr": "Fâilde asıl olan nedir? ضَرَبَ غُلَامَهُ زَيْدٌ ve ضَرَبَ غُلَامُهُ زَيْدًا câiz midir?",
+   "page": "1:255",
+   "quotes": [
+    {
+     "ar": "ضَرَبَ غُلَامَهُ زَيْدٌ",
+     "pages": [
+      "1:255",
+      "2:76"
+     ],
+     "how": "exact"
+    }
+   ]
+  },
+  {
+   "n": 59,
+   "q_tr": "Hem lafzan hem rütbeten izmâr kable'z-zikre cevaz veren var mıdır? Delilleri nedir?",
+   "page": "1:256",
+   "quotes": [
+    {
+     "ar": "جَزَى رَبُّهُ عَنِّي عَدِيَّ بْنَ حَاتِمٍ",
+     "pages": [
+      "1:256"
+     ],
+     "how": "exact"
+    }
+   ]
+  },
+  {
+   "n": 60,
+   "q_tr": "Fâilin takdiminin vâcib olduğu yerler nerelerdir? Niçin?",
+   "page": "1:257",
+   "quotes": [
+    {
+     "ar": "مَا ضَرَبَ زَيْدٌ إِلَّا عَمْرًا",
+     "pages": [
+      "1:257"
+     ],
+     "how": "exact"
+    }
+   ]
+  },
+  {
+   "n": 61,
+   "q_tr": "Fâilin te'hirinin vâcib olduğu yerler nerelerdir? Niçin?",
+   "page": "1:258",
+   "quotes": [
+    {
+     "ar": "ضَرَبَ زَيْدًا غُلَامُهُ",
+     "pages": [
+      "2:64"
+     ],
+     "how": "near"
+    },
+    {
+     "ar": "ضَرَبَكَ زَيْدٌ",
+     "pages": [
+      "1:258"
+     ],
+     "how": "near"
+    }
+   ]
+  },
+  {
+   "n": 62,
+   "q_tr": "Fâilin fiilinin hazfi kaç şekilde olur?",
+   "page": "1:261",
+   "quotes": [
+    {
+     "ar": "وَإِنْ أَحَدٌ مِنَ الْمُشْرِكِينَ اسْتَجَارَكَ",
+     "pages": [
+      "1:261",
+      "2:382"
+     ],
+     "how": "exact"
+    }
+   ]
+  },
+  {
+   "n": 63,
+   "q_tr": "Tenâzu' nedir? Basralılar ve Kûfelilerin ihtiyarı nedir?",
+   "page": "1:264",
+   "quotes": [
+    {
+     "ar": "ضَرَبَنِي وَأَكْرَمَنِي زَيْدٌ",
+     "pages": [
+      "1:264",
+      "1:267",
+      "1:268"
+     ],
+     "how": "exact"
+    },
+    {
+     "ar": "ضَرَبْتُ وَأَكْرَمْتُ زَيْدًا",
+     "pages": [
+      "1:265"
+     ],
+     "how": "exact"
+    }
+   ]
+  },
+  {
+   "n": 64,
+   "q_tr": "كَفَانِي وَلَمْ أَطْلُبْ قَلِيلٌ مِنَ الْمَالِ şiirinin tamamı nasıldır ve nüktesi nedir?",
+   "page": "1:269",
+   "quotes": [
+    {
+     "ar": "كَفَانِي وَلَمْ أَطْلُبْ قَلِيلٌ مِنَ الْمَالِ",
+     "pages": [
+      "1:269"
+     ],
+     "how": "exact"
+    }
+   ]
+  },
+  {
+   "n": 65,
+   "q_tr": "Nâib-i fâil nedir? Şartı nedir?",
+   "page": null,
+   "quotes": []
+  },
+  {
+   "n": 66,
+   "q_tr": "Nâib-i fâil vâki olmayan mef'ûller nelerdir? Niçin?",
+   "page": null,
+   "quotes": []
+  },
+  {
+   "n": 67,
+   "q_tr": "Mübtedânın tarifi nedir? Misalleri nelerdir? Mübtedâda ne zaman iki emir câiz olur?",
+   "page": "1:277",
+   "quotes": [
+    {
+     "ar": "أَقَائِمٌ الزَّيْدَانِ",
+     "pages": [
+      "1:277"
+     ],
+     "how": "near"
+    }
+   ]
+  },
+  {
+   "n": 68,
+   "q_tr": "Haberin tarifi nedir? Mübtedâ ve haberde âmil nedir?",
+   "page": null,
+   "quotes": []
+  },
+  {
+   "n": 69,
+   "q_tr": "Mübtedâda asıl olan nedir? فِي دَارِهِ زَيْدٌ ve صَاحِبُهَا فِي الدَّارِ câiz midir?",
+   "page": "1:279",
+   "quotes": [
+    {
+     "ar": "فِي دَارِهِ زَيْدٌ",
+     "pages": [
+      "1:279"
+     ],
+     "how": "exact"
+    }
+   ]
+  },
+  {
+   "n": 70,
+   "q_tr": "Mübtedâ nekre olur mu? Tahsis vecihleri nelerdir?",
+   "page": "1:280",
+   "quotes": [
+    {
+     "ar": "وَلَعَبْدٌ مُؤْمِنٌ خَيْرٌ مِنْ مُشْرِكٍ",
+     "pages": [
+      "1:280"
+     ],
+     "how": "exact"
+    },
+    {
+     "ar": "شَرٌّ أَهَرَّ ذَا نَابٍ",
+     "pages": [
+      "1:281",
+      "2:308"
+     ],
+     "how": "exact"
+    }
+   ]
+  },
+  {
+   "n": 71,
+   "q_tr": "Mübtedânın haberi cümle olduğu zaman ne lâzım gelir?",
+   "page": "1:283",
+   "quotes": [
+    {
+     "ar": "الْحَاقَّةُ مَا الْحَاقَّةُ",
+     "pages": [
+      "1:283"
+     ],
+     "how": "exact"
+    },
+    {
+     "ar": "قُلْ هُوَ اللهُ أَحَدٌ",
+     "pages": [
+      "1:283"
+     ],
+     "how": "exact"
+    }
+   ]
+  },
+  {
+   "n": 72,
+   "q_tr": "Zarf (zarf-ı zaman, zarf-ı mekân veya câr-mecrûr) vâki olan haber cümle midir, müfred midir?",
+   "page": null,
+   "quotes": [
+    {
+     "ar": "زَيْدٌ فِي الدَّارِ",
+     "pages": [
+      "1:382",
+      "1:383",
+      "1:387",
+      "1:438",
+      "2:280"
+     ],
+     "how": "exact"
+    }
+   ]
+  },
+  {
+   "n": 73,
+   "q_tr": "Mübtedânın haber üzerine takdiminin vâcib olduğu yerler nelerdir? Sebepleri nelerdir?",
+   "page": "1:285",
+   "quotes": [
+    {
+     "ar": "زَيْدٌ الْمُنْطَلِقُ",
+     "pages": [
+      "1:285"
+     ],
+     "how": "near"
+    },
+    {
+     "ar": "أَفْضَلُ مِنْكَ أَفْضَلُ مِنِّي",
+     "pages": [
+      "1:285"
+     ],
+     "how": "exact"
+    }
+   ]
+  },
+  {
+   "n": 74,
+   "q_tr": "Haberin mübtedâ üzerine takdiminin vâcib olduğu yerler nelerdir? Sebepleri nelerdir?",
+   "page": "1:288",
+   "quotes": [
+    {
+     "ar": "عَلَى التَّمْرَةِ مِثْلُهَا زُبْدًا",
+     "pages": [
+      "1:400"
+     ],
+     "how": "exact"
+    },
+    {
+     "ar": "عِنْدِي أَنَّكَ قَائِمٌ",
+     "pages": [
+      "1:288"
+     ],
+     "how": "exact"
+    }
+   ]
+  },
+  {
+   "n": 75,
+   "q_tr": "Haberin taaddüdü câiz midir?",
+   "page": "1:288",
+   "quotes": [
+    {
+     "ar": "زَيْدٌ عَالِمٌ عَاقِلٌ",
+     "pages": [
+      "1:288"
+     ],
+     "how": "exact"
+    }
+   ]
+  },
+  {
+   "n": 76,
+   "q_tr": "Mübtedânın haberine fânın dühûlü ne zaman sahih olur?",
+   "page": "1:290",
+   "quotes": [
+    {
+     "ar": "الَّذِي يَأْتِينِي فَلَهُ دِرْهَمٌ",
+     "pages": [
+      "1:290"
+     ],
+     "how": "near"
+    }
+   ]
+  },
+  {
+   "n": 77,
+   "q_tr": "Mübtedânın hazfi kaç şekilde olur?",
+   "page": "1:292",
+   "quotes": [
+    {
+     "ar": "الْحَمْدُ لِلَّهِ أَهْلُ الْحَمْدِ",
+     "pages": [
+      "1:292"
+     ],
+     "how": "exact"
+    }
+   ]
+  },
+  {
+   "n": 78,
+   "q_tr": "Haberin hazfi kaç şekilde olur? Vücûben hazfi nerelerde olur?",
+   "page": "1:295",
+   "quotes": [
+    {
+     "ar": "ضَرْبِي زَيْدًا قَائِمًا",
+     "pages": [
+      "1:295",
+      "1:296"
+     ],
+     "how": "exact"
+    },
+    {
+     "ar": "كُلُّ رَجُلٍ وَضَيْعَتُهُ",
+     "pages": [
+      "1:297"
+     ],
+     "how": "exact"
+    }
+   ]
+  },
+  {
+   "n": 79,
+   "q_tr": "إِنَّ bâbının haberinin ismi üzerine takdimi câiz midir?",
+   "page": "1:299",
+   "quotes": [
+    {
+     "ar": "إِنَّ إِلَيْنَا إِيَابَهُمْ",
+     "pages": [
+      "1:299"
+     ],
+     "how": "exact"
+    },
+    {
+     "ar": "إِنَّ مِنَ الْبَيَانِ لَسِحْرًا",
+     "pages": [
+      "1:300"
+     ],
+     "how": "exact"
+    }
+   ]
+  },
+  {
+   "n": 80,
+   "q_tr": "لَيْسَ'ye benzeyen مَا ve لَا, لَيْسَ'ye nerede benzer?",
+   "page": "1:304",
+   "quotes": [
+    {
+     "ar": "مَا زَيْدٌ قَائِمًا",
+     "pages": [
+      "1:304",
+      "2:105"
+     ],
+     "how": "exact"
+    }
+   ]
+  }
+ ]
+}

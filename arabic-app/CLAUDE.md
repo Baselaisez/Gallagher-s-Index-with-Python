@@ -20481,3 +20481,69 @@ The owner (2026-12-10): «Turkish/English explanatories for Huruf al-Ma'ni and A
   Alfiyya texts ≈ 206 KB raw, the 64 lessons, the story links and questions, the Iẓhār texts); app.js 7,052,108 → 7,059,163 B raw, 2,054,141 → 2,056,102 B
   gzip (+2.0 KB). «v358 — speed: the Alfiyya course» passed here under load 5–7 (course page 58 ms / 132, unit 108 ms / 125): the unit now parses
   ALFTEXT371 on its first open and adds one block per run — to be read again on a quiet machine.
+
+## v371-F — al-Jāmī's al-Fawāʾid al-Ḍiyāʾiyya as a naḥw feeder: the source, a ledger joined to the Kāfiya, two rules (tag `f371`)
+
+The owner (2026-12-10): «Fawaid al-Diyaiyyah is also important feeder of engines and grammar resources OOP and ML». Jāmī's commentary on the Kāfiya
+(Molla Câmî), from the owner's shamela.org EPUB (Shamela 11370, ed. al-Rifāʿī). Worktree `qissa-fawaid` (tmp/f371, on top of tmp/s371 with v371-X),
+scratch `…/scratchpad/v371/f/` (PROGRESS.md is the trace). All new data is `pending-scholarly-review`; no received text, vowel, authored iʿrāb or gloss changed.
+- **Source.** `tools/authoring/fawaid_src.py` (the EPUB unpacked in its own folder, read with `python -I`) → `research/sources/fawaid-diyaiyya-jami-src.txt`
+  (851 e-text pages, house format `=== p. N (vol:page) [] ===`; README entry; the EPUB declares CC BY-NC-SA 3.0, the edition's rights to be checked
+  by the owner). The edited text begins at 1:163 (the editor's study before it). MAMZŪJ: the matn in “ … ”, the quotes not reliable.
+- **The toc** `content/rules/toc_fawaid.json`: 84 sections — the standalone “ X ” heads, verbatim at their page.
+- **The ledger** (`tools/ledger/fawaid_common.py`, `fawaid_ledger.py` → `content/rules/coverage_fawaid.json`, `research/book-coverage-2026-12-10.fawaid.md`).
+  One row per rule row of `coverage_kafiya.json` (131), the Kāfiya line located in Jāmī's TEXT (not only between the quotes): anchored on its longest
+  word, the line cut at «نحو» and to 14 words, kept only at score ≥ 0.85 with its head at the start and a span ≤ 10 × its length — **41 located**
+  (90 not: the shelf's Kāfiya lines are Ziya Sungur-oğlu's notebook wording, not the matn). A located row carries Jāmī's ruling sentence, his
+  parenthesized examples (terms and section names filtered), his reasons («لأن / لئلا / إذ …») and any khilāf sentence, all verbatim with the page;
+  the role our keyword table reads from the line; the Molla Câmî questions on that page. Probes: Jāmī's printed examples (unvowelled) and 21 hand
+  probes (`fawaid_hand_probes.json`, OUR vowels, never shown), run in the page by `fawaid_prove.js` / `fawaid_probe_eval.js` (the cache
+  `.fawaid-proof-cache.json`; `--no-prove` reuses it). Status: a probe that passes → applied; a hand probe that fails → ⚠; else the Kāfiya ledger's.
+  **All 131: applied 63 · noted 46 · not automatable 20 · open 2 · ⚠ 0** (the Kāfiya ledger had applied 56 / noted 53: seven rows now proved by
+  Jāmī's examples or the hand probes). Located 41: applied 18 · noted 21 · n-a 2. Jāmī's printed examples: 6 of 20 named (3 rows applied by them
+  alone); hand probes 20 of 21 — the miss **F:D88#h17 «خَيْرَ مَقْدَمٍ»** (the deputy of the mafʿūl muṭlaq, its verb dropped for a clue, Jāmī 1:310:
+  the engine says nothing of the dropped verb) stays a hand miss for the hoca and the engine.
+- **The Molla Câmî sheet** (`content/catechism/jami.json`, 80 Ottoman questions) joined to Jāmī's page by each question's Arabic quotes (exact letters
+  in a row, or locate ≥ 0.85), the sheet's order kept (−10 … +40 pages of the previous question): **44 of 80 placed**; rows on that page or the next
+  carry the question's number (`molla_cami`).
+- **Khilāf, named, never resolved.** 33 sentences where Jāmī names a school or a grammarian (عند البصريين / الكوفيين / سيبويه / المبرد / الأخفش …,
+  خلافا لـ …) over the whole book, 12 of them beside the Inṣāf masʾala on the same question (hand map `fawaid_khilaf_insaf.json`: masāʾil 4, 5, 13,
+  23, 39, 55, 72, 89, 91). Between the books (`fawaid_khilaf_books.json`, both sides verbatim): **FK1** what raises the khabar — Jāmī 1:279 «فمعنى
+  الابتداء عامل في المبتدأ والخبر، رافع لهما عند البصريين.» against Ibn ʿAqīl 1:200 «مذهب سيبويه وجمهور البصريين أن المبتدأ مرفوع بالابتداء وأن
+  الخبر مرفوع بالمبتدأ.» (the attribution differs; Inṣāf 5).
+- **Rules added** (block «v371-F BEGIN/END» after «v371-S END»; `Fawaid371.off = true` switches both off; a post-pass of `Murib.line`, `inner369` kept):
+  F1 `faKhabar` — the fāʾ in the khabar of a mubtadaʾ carrying a condition's sense (the Kāfiya «وقد يتضمن المبتدأ معنى الشرط فيصح دخول الفاء في
+  الخبر»; Jāmī 1:288–289: the الذي-family relative with a verb or a ẓarf ṣila, or كل + an indefinite with a verb): the line on «فَلَهُ» now opens
+  «الْفَاءُ زَائِدَةٌ فِي خَبَرِ الْمُبْتَدَإِ لِتَضَمُّنِهِ مَعْنَى الشَّرْطِ، وَ…». Controls silent: «زيد فله درهم», «الذي يأتيني له درهم», «جاء الذي أكرمني
+  فشكرته», «فيه / فيها» (في and فان / فلا / فما / فلم / فلن / فهل / فاذا / فاما excluded). On the shelf: 301 candidate sentences, 1 fire —
+  qisas-al-nabiyyin-1:4:s10 «الَّذِي خَلَقَنِي فَهُوَ يَهْدِينِ», which its author reads the same way. F2 `masdarSamai` — the seven heard maṣdars
+  (Jāmī 1:310–311 «ووجوبا سماعا نحو: سقيا ورعيا وخيبة وجدعا وحمدا وشكرا وعجبا»): a bare accusative one of them, no verb before it, reads
+  «مَفْعُولٌ مُطْلَقٌ لِفِعْلٍ مَحْذُوفٍ وُجُوبًا سَمَاعًا»; controls «حَمِدْتُ اللَّهَ حَمْدًا», «رَأَيْتُ عَجَبًا», «صَبْرًا جَمِيلًا» silent; the shelf: 10
+  sentences, 0 fires.
+- **«Neden?» proposals** `content/rules/fawaid_ilal.json`: 15 of Jāmī's reasons, verbatim with page and the Kāfiya row, status `proposed` —
+  nothing overwritten; the hoca chooses where one is clearer than ours.
+- **ML** `content/eval/fawaid_typed.jsonl`: 36 rows in the typed-corpus format (`by: "fawaid"`, `source.ledger: coverage_fawaid.json`, page,
+  `ruling` verbatim, `engine_ok`), Jāmī's own printed examples (unvowelled, `vowelled: false`); 16 carry only the generic «a case is named»
+  expectation. Not wired into any eval (the hoca first).
+- **A Kāfiya course — the plan only (not built).** The Alfiyya / Iẓhār pattern (`alfiyya_course.json`: units of verses, the commentator's line
+  `r`/`rp`, rulings, examples, shawāhid, story links, questions): (1) one unit per toc section (84 → about 60 units, the small ḥurūf sections
+  merged), the Kāfiya matn line as the «verse» (from Jāmī's “ … ”, located as in the ledger; the notebook's wording kept for the Ottoman reader
+  where the shelf has it); (2) Jāmī's ruling sentence as `r` with its page, his reason as the «Neden?» line (the 15 proposals first), the Molla
+  Câmî question (44 placed) as the Turkish question of the unit; (3) examples: Jāmī's printed examples, the corpus sentences the engines read with
+  the unit's role (the probe machinery of this ledger); (4) khilāf as the app's khilāf link (Inṣāf where mapped); (5) en + tr explanations per unit
+  by the v371-X pattern; levels 5–6 (after the Alfiyya course). The order and the merges for the hoca.
+- **Checks** (after «<<< v371-X (alf371)»): «v371-F — al-Jāmī's Fawāʾid joined to the Kāfiya …» — the source's 851 pages and header; every toc head,
+  located row's ruling / examples / reasons / khilāf, the 33 khilāf sentences, the between-the-books rows (both books) and the 15 proposals verbatim
+  at their page; the Kāfiya statuses inherited; pins (located ≥ 41, applied ≥ 18 of them, ⚠ ≤ 0, khilāf ≥ 33, ML ≥ 36, proposals ≥ 15, Molla
+  Câmî ≥ 44 of 80); every probe re-run with its verdict unchanged; F1 / F2 on Jāmī's examples, the controls, the off switch; F1 / F2 on the
+  shelf ≤ 1 line.
+- **Proved on** the naḥw subset (19 checks: the Kāfiya / Shudhūr / Qaṭr / Mughnī / al-Janā / Ibn ʿAqīl ledgers, Nahw342Engine, the roles against the
+  authored lines, v357, v368-ML / N, v371-S, v371-F; the locked v369 checks excluded) — all PASS; the DEV evals A/B against 08cf971 (`eval_typed.js`,
+  `eval_typed_ml.js --json`, `eval_roles.js --split dev`): every accuracy number identical (F1 / F2 touch none of their sentences).
+- **For the hoca.** (1) F1's span (the relative with a verb or a ẓarf ṣila, كل + indefinite + verb; Jāmī 1:288 also counts «النكرة الموصوفة
+  بهما» alone and the noun described by the relative — not taken: a bare indefinite + verb + fāʾ is too often something else) and its wording;
+  (2) F2's list is exactly Jāmī's seven; whether more heard maṣdars belong there (the Kāfiya's «نحو» leaves the list open); (3) «خَيْرَ مَقْدَمٍ» (F:D88#h17); (4) FK1 and the 33 khilāf sentences — which to show in the app; (5) the 15 «Neden?»
+  proposals; (6) the 36 ML rows (their roles are our keyword table's); (7) the 90 Kāfiya rows not located (the notebook's wording) — a matn
+  edition of the Kāfiya would join them.
+- **Engine gaps seen, not mended.** The engine reads «فَلَهُ دِرْهَمٌ» into the ṣila of الذي («وجملة يأتيني فله درهم صلة») — F1 names the fāʾ but the
+  clause line stays; «خَيْرَ مَقْدَمٍ»; the ṣifa mushabbaha (حَسَنُ الْوَجْهِ) not named as such on its line (the probe reads the fāʿil وجهه).

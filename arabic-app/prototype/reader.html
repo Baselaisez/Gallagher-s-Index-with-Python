@@ -56371,6 +56371,55 @@ Object.assign(L.en, { lam371Qiyas: "the qiyās gives", lam371Also: "also allowed
 Object.assign(L.tr, { lam371Qiyas: "kıyas şunu verir:", lam371Also: "şu da caiz:", lam371Page: "Lâmiyye, s. {p}", lam371Unless: "mânâ ya da semâî bir kalıp başka demiyorsa",
   lam371MsYes: "Lâmiyye'nin kıyası {shape} (s. {p}) — rivayet edilen masdar uyuyor", lam371MsNo: "Lâmiyye'nin kıyası {shape} (s. {p}) — rivayet edilen masdar semâî olarak başka" });
 /* ==== v371-S END ==== */
+/* ==== v371-F BEGIN · al-Jāmī's «الفوائد الضيائية» (Molla Câmî on the Kāfiya; CLAUDE.md «v371-F»). Rules the Kāfiya and Jāmī state that the naḥw
+   engines lacked, each with its place in research/sources/fawaid-diyaiyya-jami-src.txt; `Fawaid371.off = true` switches them off.
+   F1 faKhabar — the fāʾ in the KHABAR of a mubtadaʾ that carries a condition's sense (the Kāfiya «وقد يتضمن المبتدأ معنى الشرط فيصح دخول الفاء
+      في الخبر», Jāmī 1:288–289: «إما الاسم الموصول بفعل أو ظرف … مثل: الذي يأتيني أو الذي في الدار فله درهم … وكل رجل يأتيني فله درهم»; his
+      reason: «ليتأكد مشابهته الشرط، لأن الشرط لا يكون إلا فعلا»). The engine's line on «فَلَهُ» named the lām and said nothing of the fāʾ. A post-pass
+      over Murib.line: the clause opens with a relative of the الَّذِي family (or كُلّ + an indefinite), its ṣila is a verb or a ẓarf / jārr phrase (≤ 5
+      words), the word that opens the khabar carries a fāʾ, and the line does not already speak of a fāʾ → «الْفَاءُ زَائِدَةٌ … لِتَضَمُّنِهِ مَعْنَى الشَّرْطِ»
+      is put in front (nothing removed). مَنْ / مَا are left alone: they may be conditional, and their fāʾ is then the condition's own.
+   F2 masdarSamai — the seven heard maṣdars of a verb dropped of necessity (below, on the object). */
+const Fawaid371 = {
+  off: false,
+  B(w){ return String(w || "").normalize("NFC").replace(/[ً-ْٰـ]/g, "").replace(/[أإآٱ]/g, "ا").replace(/[^ء-ي]/g, ""); },
+  MAWSUL: /^(الذي|التي|الذين|اللذان|اللتان|اللذين|اللتين|اللاتي|اللاءي|اللواتي)$/,
+  STOP: /[.:!؟؛]/,
+  JARR: /^(في|ب|ل|عند|علي|من|الي|مع|لدي|فوق|تحت|بين|امام|خلف)/,
+  faKhabar(rows, i){
+    const r = rows && rows[i]; if (!r || i < 2) return false; const b = this.B(r.w);
+    if (!/^ف/.test(b) || b.length < 3 || /^(في|فوق)/.test(b) || /^(فان|فلا|فما|فلم|فلن|فهل|فاذا|فاما)$/.test(b)) return false;   // فِيهِ / فِيهَا is the preposition, not a fāʾ
+    let s = i - 1; while (s > 0 && !this.STOP.test(rows[s - 1].punct || "")) s--;
+    const b0 = this.B(rows[s].w).replace(/^و(?=ال)/, ""), span = i - s; if (span < 2 || span > 6) return false;
+    for (let k = s + 1; k < i; k++) if ((/^ف/.test(this.B(rows[k].w)) && !/^(في|فوق)/.test(this.B(rows[k].w))) || this.STOP.test(rows[k].punct || "") || /[،]/.test(rows[k].punct || "")) return false;
+    const verb = k => (rows[k].kind || "").startsWith("verb"), jarr = k => this.JARR.test(this.B(rows[k].w));
+    if (this.MAWSUL.test(b0)) return verb(s + 1) || jarr(s + 1);
+    if (b0 === "كل" && rows[s + 1] && !/^ال/.test(this.B(rows[s + 1].w)) && span >= 3) { for (let k = s + 2; k < i; k++) if (verb(k)) return true; }
+    return false;
+  },
+  /* F2 masdarSamai — «ووجوبا سماعا نحو: سقيا ورعيا وخيبة وجدعا وحمدا وشكرا وعجبا» (the Kāfiya; Jāmī 1:310–311, each with its verb: «أي: سقاك الله
+     سقيا … حمدت حمدا … عجبت عجبا»). The engine named the dropped verb's maṣdar only before «لَكَ / لَهُ» (HadhfEngine's masdarDropped); the book's
+     own examples stand alone or joined («حَمْدًا وَشُكْرًا لِلَّهِ»). Here: one of the seven, nunated in naṣb, opening its sentence, and no verb in the
+     sentence → «مَفْعُولٌ مُطْلَقٌ لِفِعْلٍ مَحْذُوفٍ وُجُوبًا» — the words «اسْمٌ، » give way to it, the sign is kept. */
+  SAMAI7: /^(سقيا|رعيا|خيبه|جدعا|حمدا|شكرا|عجبا)$/,
+  masdarSamai(rows, i){
+    const r = rows && rows[i]; if (!r) return false; const f = String(r.w || "").normalize("NFC"), b = this.B(f).replace(/ة$/, "ه");
+    if (!this.SAMAI7.test(b) || !/ً(ا|ى)?$|ةً$/.test(f.replace(/[«»،.:!؟؛]+$/, ""))) return false;
+    if (i > 0 && !this.STOP.test(rows[i - 1].punct || "")) return false;
+    for (let k = i; k < rows.length; k++) { if ((rows[k].kind || "").startsWith("verb")) return false; if (k > i && this.STOP.test(rows[k - 1].punct || "")) break; }
+    return true;
+  },
+  fires: 0,
+};
+(() => { const L0 = Murib.line;
+  Murib.line = function (rows, i) { const L = L0.apply(this, arguments);
+    try { if (!Fawaid371.off && L && L.ar && !/مُطْلَقٌ/.test(L.ar) && /^اسْمٌ، مَنْصُوبٌ/.test(L.ar) && Fawaid371.masdarSamai(rows, i)) { Fawaid371.fires++;
+        return Object.assign({}, L, { ar: L.ar.replace(/^اسْمٌ، /, "مَفْعُولٌ مُطْلَقٌ لِفِعْلٍ مَحْذُوفٍ وُجُوبًا سَمَاعًا، "), f371: "masdarSamai" }); }
+      if (Fawaid371.off || !L || !L.ar || /الْفَاءُ|الفاء/.test(L.ar) || !Fawaid371.faKhabar(rows, i)) return L; Fawaid371.fires++;
+      return Object.assign({}, L, { ar: "الْفَاءُ زَائِدَةٌ فِي خَبَرِ الْمُبْتَدَإِ لِتَضَمُّنِهِ مَعْنَى الشَّرْطِ، وَ" + L.ar, f371: "faKhabar" }); } catch (e) { return L; } };
+  Murib.line.inner369 = L0;   /* the post-passes keep the function they wrap (v368-Q walks the chain) */
+})();
+/* ==== v371-F END ==== */
 // ── v366-D BEGIN · design: visuals that carry meaning (CLAUDE.md «v366-D»). Each picture reads data the app already keeps and is built when
 // its page opens; the door pays only a span in each level chip. CSS: «v366-D» at the end of the main <style>.
 function ladder366(lv){ const n = Math.min(6, Math.max(1, Math.round(+lv) || 1)); return `<span class="lad366" style="--n:${n}" data-lv="${n}" aria-hidden="true"></span>`; }

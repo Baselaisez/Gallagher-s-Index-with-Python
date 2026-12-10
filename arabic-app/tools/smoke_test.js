@@ -25743,6 +25743,58 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     console.log('      ' + need.length + ' units explained (ours), ' + (T.units.length - need.length) + ' keep the tercüme');
   });
   // <<< v371-X (alf371)
+  // >>> v371-F (Fawāʾid)
+  await check('v371-F — al-Jāmī\'s Fawāʾid joined to the Kāfiya: the source (851 pages, its header), the toc and every located row\'s ruling, examples, reasons and khilāf verbatim at their page, the Kāfiya statuses inherited, the counts pinned (located ≥ 41, applied ≥ 18 of them, ⚠ rows ≤ 0), every probe re-run here with its verdict unchanged; the Inṣāf map\'s mas\'alas exist; the «Neden?» proposals and the ML rows well-formed and marked; F1 (the fāʾ in the khabar of a conditional mubtadaʾ) and F2 (the seven heard maṣdars) on Jāmī\'s examples with their controls and the off switch; F1 / F2 change at most one story line', async () => {
+    const fsx = require('fs'), R = p => path.join(__dirname, '..', p), J = p => JSON.parse(fsx.readFileSync(R(p), 'utf8'));
+    const src = fsx.readFileSync(R('research/sources/fawaid-diyaiyya-jami-src.txt'), 'utf8'), bad = [];
+    if ((src.match(/^=== p\. \d+ /mg) || []).length !== 851 || !/^# الفوائد الضيائية شرح كافية ابن الحاجب .*\(كتاب 11370\).*كما هو$/.test(src.split('\n')[0])) throw new Error('the source: pages / header');
+    const pageText = {}; let cur = null; for (const l of src.split('\n')) { const m = /^=== p\. \d+ \((\d+:\d+)\) \[\] ===$/.exec(l); if (m) { cur = m[1]; pageText[cur] = ''; continue; } if (cur) pageText[cur] += l + '\n'; }
+    const at = (s, pg) => !!pageText[pg] && pageText[pg].includes(s);
+    const toc = J('content/rules/toc_fawaid.json'); for (const h of toc.sections) if (!at(h.line, h.page)) bad.push('toc ' + h.n);
+    const D = J('content/rules/coverage_fawaid.json'), K = new Map(J('content/rules/coverage_kafiya.json').entries.map(e => [e.id, e]));
+    if (D.review !== 'pending-scholarly-review' || !/11370/.test(D.edition) || !/owner/.test(D.edition)) bad.push('edition / review');
+    const C = {}; let loc = 0;
+    for (const r of D.rows) { const k = K.get(r.kafiya); if (!k || k.ar !== r.kafiya_ar || k.status !== r.kafiya_status) bad.push(r.id + ' kafiya'); if (!r.located) { if (r.status !== r.kafiya_status) bad.push(r.id + ' inherit'); continue; }
+      loc++; C[r.status] = (C[r.status] || 0) + 1; if (!at(r.rule, r.page)) bad.push(r.id + ' rule');
+      for (const x of r.examples) if (!at('(' + x.s + ')', x.page)) bad.push(r.id + ' ex'); for (const x of r.reasons.concat(r.khilaf)) if (!at(x.ar, x.page)) bad.push(r.id + ' reason'); }
+    for (const k of D.khilaf) { if (!at(k.ar, k.page)) bad.push('khilaf ' + k.page); }
+    for (const k of (D.khilaf_books || [])) { const o = {}; let c = null; for (const l of fsx.readFileSync(R(k.other.file), 'utf8').split('\n')) { const m = /^=== p\. \d+ \((\d+:\d+)\)/.exec(l); if (m) { c = m[1]; o[c] = ''; continue; } if (c) o[c] += l + '\n'; }
+      if (!at(k.jami.ar, k.jami.page) || !(o[k.other.page] || '').includes(k.other.ar)) bad.push('between the books ' + k.id); }
+    if ((D.khilaf_books || []).length < 1) bad.push('between the books: none');
+    // the Molla Câmî sheet placed at Jāmī's page by its Arabic quotes (measured 2026-12-10: 44 of 80; the sheet's order kept)
+    const mc = D.molla_cami || [], mcJ = mc.filter(m => m.page); if (mc.length !== 80 || mcJ.length < 44 || mcJ.some(m => !(m.page in pageText) || !m.quotes.some(q => q.pages.includes(m.page)))) bad.push('the Molla Câmî join');
+    const ins = new Set(J('content/rules/insaf_masail.json').masail.map(m => m.n)); for (const n of Object.values(J('tools/ledger/fawaid_khilaf_insaf.json').map)) if (!ins.has(n)) bad.push('insaf ' + n);
+    const il = J('content/rules/fawaid_ilal.json'); if (il.review !== 'pending-scholarly-review') bad.push('ilal review'); for (const x of il.rows) if (!at(x.ar, x.page) || x.status !== 'proposed') bad.push('ilal ' + x.id);
+    const ml = fsx.readFileSync(R('content/eval/fawaid_typed.jsonl'), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l));
+    for (const x of ml) if (x.by !== 'fawaid' || x.source.ledger !== 'coverage_fawaid.json' || x.review !== 'pending-scholarly-review' || !at('(' + x.text + ')', x.source.page)) bad.push('ml ' + x.id);
+    if (bad.length) throw new Error(bad.slice(0, 6).join(' | '));
+    // measured 2026-12-10 (v371-F): 131 rows, 41 located — applied 18 · noted 21 · not automatable 2 · ⚠ 0 (one hand probe misses: «خَيْرَ مَقْدَمٍ», for the hoca); 33 khilāf, 12 beside an Inṣāf mas'ala
+    if (loc < 41 || (C.applied || 0) < 18 || (C.warn || 0) > 0 || D.khilaf.length < 33 || ml.length < 36 || il.rows.length < 15) throw new Error('pins: ' + JSON.stringify([loc, C, D.khilaf.length, ml.length, il.rows.length]));
+    // every probe re-run: its verdict must be the stored one
+    const cache = J('tools/ledger/.fawaid-proof-cache.json'), hand = J('tools/ledger/fawaid_hand_probes.json').probes, srcE = require('./ledger/fawaid_probe_eval.js');
+    const ps = []; for (const r of D.rows) (r.examples || []).forEach((x, k) => { if (r.role) ps.push({ id: r.id + '#' + (k + 1), s: x.s, re: r.role }); });
+    const res = await page.evaluate(([s, ps, hand]) => { const Q = (0, eval)(s); const o = {}; for (const p of ps.concat(hand)) o[p.id] = Q.run(p).ok; return o; }, [srcE, ps, hand]);
+    const moved = Object.keys(res).filter(id => !!(cache.probes[id] || cache.hand[id] || {}).ok !== res[id]); if (moved.length) throw new Error('probe verdicts moved: ' + moved.slice(0, 6).join(' | '));
+    // the two rules on Jāmī's examples, their controls, the off switch, and the shelf
+    const r = await page.evaluate(() => { const L = (s, w) => { const rows = SentenceAnalyzer.analyze(s); const i = rows.findIndex(x => stripAr(x.w).replace(/[^ء-ي]/g, '') === w); return i < 0 ? 'NO ' + w : (Murib.line(rows, i) || {}).ar; };
+      const o = { f1: [L('الَّذِي يَأْتِينِي فَلَهُ دِرْهَمٌ', 'فله'), L('الَّذِي فِي الدَّارِ فَلَهُ دِرْهَمٌ', 'فله'), L('كُلُّ رَجُلٍ يَأْتِينِي فَلَهُ دِرْهَمٌ', 'فله')],
+        f1c: [L('زَيْدٌ فَلَهُ دِرْهَمٌ', 'فله'), L('جَاءَ الَّذِي أَكْرَمَنِي فَشَكَرْتُهُ', 'فشكرته'), L('الَّذِي تَجَلَّى فِيهِ عَجْزُهُ', 'فيه')],
+        f2: [L('حَمْدًا وَشُكْرًا', 'حمدا'), L('عَجَبًا', 'عجبا'), L('خَيْبَةً لَهُ', 'خيبة')], f2c: [L('حَمِدْتُ اللَّهَ حَمْدًا', 'حمدا'), L('رَأَيْتُ عَجَبًا', 'عجبا')] };
+      Fawaid371.off = true; o.off = [L('الَّذِي يَأْتِينِي فَلَهُ دِرْهَمٌ', 'فله'), L('عَجَبًا', 'عجبا')]; Fawaid371.off = false;
+      let n = 0; const H = x => stripAr(String(x || '')).replace(/[^ء-ي]/g, '');
+      for (const st of STORIES) { let chs; try { chs = st.chapters; } catch (e) { continue; } if (!Array.isArray(chs)) continue; for (const ch of chs) for (const sen of (ch.sentences || [])) { const t = sen.tokens || [];
+        const bs = t.map(x => H(x.s && x.s.full)); if (!(bs.some(b => /^(و)?(الذي|التي|الذين|اللذان|اللتان|كل)$/.test(b)) && bs.some(b => /^ف/.test(b))) && !bs.some(b => /^[وف]?(سقيا|رعيا|خيبة|جدعا|حمدا|شكرا|عجبا)$/.test(b))) continue;
+        let rows; try { rows = SentenceAnalyzer.analyze(t.map(x => x.s.full + (x.punctAfter || '')).join(' ')); } catch (e) { continue; } if (rows.length !== t.length) continue;
+        rows.forEach((x, i) => { let l = null; try { l = Murib.line(rows, i); } catch (e) {} if (l && l.f371) n++; }); } }
+      o.shelf = n; return o; });
+    const fa = /الْفَاءُ زَائِدَةٌ فِي خَبَرِ الْمُبْتَدَإِ لِتَضَمُّنِهِ مَعْنَى الشَّرْطِ/, ms = /^مَفْعُولٌ مُطْلَقٌ لِفِعْلٍ مَحْذُوفٍ وُجُوبًا/;
+    if (!r.f1.every(x => fa.test(x)) || r.f1c.some(x => fa.test(x)) || !r.f2.every(x => ms.test(x)) || r.f2c.some(x => /مَحْذُوفٍ وُجُوبًا سَمَاعًا/.test(x)) || fa.test(r.off[0]) || /سَمَاعًا/.test(r.off[1]))
+      throw new Error('the rules: ' + JSON.stringify(r).slice(0, 600));
+    // measured 2026-12-10: F1 changes one story line (qisas-al-nabiyyin-1:4:s10 «فَهُوَ», which its author reads the same way), F2 none
+    if (r.shelf > 1) throw new Error('the rules reach more story lines than measured: ' + r.shelf);
+    console.log(`      ${loc} of ${D.rows.length} rows located: applied ${C.applied} · noted ${C.noted || 0} · n/a ${C['not-automatable'] || 0}; ${D.khilaf.length} khilāf; ${Object.keys(res).length} probes re-run; F1/F2 on the shelf: ${r.shelf}`);
+  });
+  // <<< v371-F (Fawāʾid)
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
   });
