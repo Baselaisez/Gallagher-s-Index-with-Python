@@ -25,7 +25,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import khasais_common as _kc
 import tabaqat_common as _tc
 from tabaqat_common import *          # noqa: F401,F403 — the DSL and the house wordings
-from tabaqat_common import ROOT, OUT_ROOT, N, PF
+from tabaqat_common import ROOT, OUT_ROOT, N, PF, _pre_txt, _pf, _lc
 
 IMPORTS = json.loads((ROOT / "research/story-imports-2026-12-10.json").read_text(encoding="utf-8"))
 BY_SLUG = {s["slug"]: s for s in IMPORTS["stories"]}
@@ -245,3 +245,23 @@ def AYY_NAAT(full, lex, p=None):
         "An adjective (naʿt) of «ayyu», in rafʿ by the ḍamma, following its wording.", "«eyyü» lafzının na'tı, lafzına tâbi olarak damme ile merfû.", punct=p)
 ROLE["isminna-anna"] = ("اسْمُ أَنَّ", "The noun of anna", "Enne'nin ismi", ["inna-wa-akhawatuha"], "nasb")
 ROLE["khinna-anna"] = ("خَبَرُ أَنَّ", "The predicate of anna", "Enne'nin haberi", ["inna-wa-akhawatuha"], "raf")
+def AKHBARANI(note=("", "", ""), pre=()):
+    """أَخْبَرَنِي: the nūn that guards, the speaker's yāʾ its object, the doer after it"""
+    full = ("وَ" if pre else "") + "أَخْبَرَنِي"
+    segs = ([seg("وَ", "wa", "conj")] if pre else []) + [seg("أَخْبَرَ", "akhbara", "verb"), seg("نِي", "pron-1s", "pron")]
+    w = ("الْوَاوُ عَاطِفَةٌ، وَأَخْبَرَ ", "The waw conjoins; a", "«ve» + ") if pre else ("", "A", "")
+    return tok(full, "akhbara", "verb", ["form-iv-verbs", "ya-al-mutakallim", "al-bariz-al-muttasil", "maful-bihi"],
+        w[0] + "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالنُّونُ لِلْوِقَايَةِ، وَالْيَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ، وَالْفَاعِلُ بَعْدَهُ" + note[0] + ".",
+        w[1] + " past verb built on fatḥa; the nūn guards it and the ya («me») is its object, in the seat of nasb; its doer follows" + note[1] + ".",
+        w[2] + "Fetha üzere mebnî mâzî; nûn vikâye içindir, yâ (bana) mef'ûlün bih, mahallen mansûb; fâili sonra gelir" + note[2] + ".", segments=segs)
+HEAD_DH = (" — لِفِعْلٍ مَحْذُوفٍ تَقْدِيرُهُ: قَالَ؛ هٰكَذَا يَخْتَصِرُ الذَّهَبِيُّ: يَذْكُرُ الرَّاوِيَ ثُمَّ يَسُوقُ قَوْلَهُ",
+           " — of a verb left unsaid, «said»: al-Dhahabī's shorthand — he names the transmitter and goes straight to his words",
+           " — hazfedilmiş «dedi» fiilinin; Zehebî'nin ihtisar tarzı: râvîyi anar, sonra doğrudan sözünü nakleder")
+def KUNNA(cl=("", "", ""), p=None, pre=()):
+    """كُنَّا: kāna with «nā», its noun"""
+    full = ("وَ" if pre == ("wa",) else "فَ" if pre == ("fa",) else "") + "كُنَّا"
+    pa, pe, pt = _pre_txt(pre, full, "نَا")
+    return X(full, "kana", "verb", ["kana-wa-akhawatuha", "hollow-verbs", "al-bariz-al-muttasil"],
+        pa + "فِعْلٌ مَاضٍ نَاقِصٌ مَبْنِيٌّ عَلَى السُّكُونِ لِاتِّصَالِهِ بِـ«نَا»، وَنَا ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ اسْمُ كَانَ" + cl[0] + ".",
+        _lc(pe, "A defective past verb built on sukūn because «nā» is attached; «nā» («we») is its noun, in the seat of raf'" + cl[1] + "."),
+        pt + "«nâ» bitiştiği için sükûn üzere mebnî nâkıs mâzî; «nâ» (biz) ismi, mahallen merfû" + cl[2] + ".", p=p, pre=_pf(pre), enc="نَا")
