@@ -55,7 +55,7 @@ def witness_text(slug):
     out = []
     for l in (ROOT / "research/sources" / (slug + "-witness.txt")).read_text(encoding="utf-8").split("\n"):
         if not l.strip() or l.startswith("#") or l.strip() == "[…]": continue
-        out.append(l.replace("ﷺ", " صلى الله عليه وسلم "))   # the witness's taṣliya sign read as its words (batch 2; no batch-1 witness has it)
+        out.append(l.replace("ﷺ", " صلى الله عليه وسلم ").replace("﵀", " رحمه الله "))   # the witness's taṣliya / taraḥḥum signs read as their words (batch 2; no batch-1 witness has them)
     return "\n".join(out)
 def _words(text):
     """the span's words as printed (footnote marks «(١)», hyphens and bare punctuation out; a word keeps its own vowels)"""
