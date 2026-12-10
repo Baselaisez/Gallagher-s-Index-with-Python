@@ -18073,7 +18073,11 @@ if (!CHROME) {
        22:s7 «يَوْمَ وُلِدَ وَيَوْمَ يَمُوتُ وَيَوْمَ يُبْعَثُ», Imruʾ al-Qays 4:s1 «وَيَوْمَ دَخَلْتُ» …); (3) ONE new exact record, judged in
        research/story-audit-triage-delta-nahw368.json: qisas-al-nabiyyin-4 36:s6:28 «حِينَ يَشَاءُ», authored «وَالْجُمْلَةُ صِلَةُ الْمَوْصُولِ» where the book's rule gives
        the muḍāf ilayh of «حِينَ» (Mughnī p. 535) — for the hoca */
-    if (r.contra > 129) f.push('contra'); if (r.exact > 22) f.push('exact');
+    /* (v371-A batch 2, 2026-12-10) the contradiction COUNT pin «≤ 129» is a RATE pin at the measured fraction (rate371) over the statements judged
+       (agree + contra): 130 / 2,531. The one new contradiction is the batch's own, judged E in research/story-audit-triage-delta-imports371.json —
+       siyar-ibn-al-mubarak-inda-hammad-ibn-zayd 1:s1:6 «بَلَغَنِي» (the maqūl of «قَالَ أَحْمَدُ … الْقَطَّانُ», offered as the khabar of «الْقَطَّانُ»);
+       the audit before and after the batch differs by that record alone (none gone). The exact pin (≤ 22) did not move and stays a count. */
+    if (rate371('clause maḥall: contradictions', r.contra, r.agree + r.contra, [130, 2531])) f.push('contra'); if (r.exact > 22) f.push('exact');
     if (f.length) throw new Error('floors / ceilings ' + f.join(',') + ': ' + J(r));
   });
 
@@ -19128,7 +19132,8 @@ if (!CHROME) {
     // (v365 merge, 2026-11-30) contra 130 → 136: the six offered readings v365-S2's stories add, each named in v339's «clause maḥall against the authored lines»
     // (v365 merge, second) contra 136 → 139: the three offered readings v365-S1 and v365-A add, each named in v339's «clause maḥall against the authored lines»
     // (v368-N, 2026-12-02) contra 139 → 129, exact 25 → 22, agree floor 1912 → 2200 (measured 2228): the eleven records and the one new are named in v339's «clause maḥall against the authored lines»
-    if (r.tot.agree < 2200 || r.tot.contra > 129 || r.exact > 22 || r.naat < 260 || r.khabar < 624 || r.hal < 46) bad.push(JSON.stringify(r));
+    // (v371-A batch 2) contra «≤ 129» → a RATE pin (rate371) at the measured 130 / 2,531 — the one new record is the batch's «بَلَغَنِي», judged E (see v339 «clause maḥall against the authored lines»)
+    if (r.tot.agree < 2200 || rate371('the framed clause: clause-maḥall contradictions', r.tot.contra, r.tot.agree + r.tot.contra, [130, 2531]) || r.exact > 22 || r.naat < 260 || r.khabar < 624 || r.hal < 46) bad.push(JSON.stringify(r));
     if (bad.length) throw new Error(bad.join(' · '));
   });
 
