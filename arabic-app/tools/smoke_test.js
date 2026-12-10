@@ -25978,6 +25978,23 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (bad.length) throw new Error(bad.slice(0, 6).join(' | '));
     console.log('      3 notes; tokens linked ' + JSON.stringify(linked));
   });
+  await check('v371-P — the case engine\'s twins agree: CaseEngine.claim (with the three passes laid over it: the «مَا» seat, the decade\'s naṣb, the «مَا» of negation) and SignEngine.classify under it, on every token of every authored sentence of the shelf, against qissa_core/core_grammar/nahw/case.py and sign.py (tools/case_page371.js → tools/case_agree.py) — and the second gauge, the claim against the case the authored iʿrāb line names', async () => {
+    const os = require('node:os'), tmp = path.join(process.env.SMOKE_TRACE_DIR || os.tmpdir(), 'case371-' + process.pid + '.jsonl');
+    const n = await require('./case_page371.js').dump(page, tmp);
+    const py = require('node:child_process').spawnSync('python3', ['tools/case_agree.py', tmp], { cwd: path.resolve(__dirname, '..'), encoding: 'utf8', maxBuffer: 1 << 26 });
+    try { if (!process.env.SMOKE_TRACE) fs.unlinkSync(tmp); } catch (e) {}
+    if (py.status !== 0) throw new Error('tools/case_agree.py: ' + (py.stderr || '').slice(-400));
+    const R = JSON.parse(py.stdout), S = R.sign, G = R.gauge;
+    console.log(`      ${n} sentences, ${R.tokens} tokens: the claim the same ${R.same}, differ ${R.differ} (page errors ${R.page_err}); the sign class the same ${S.same}, differ ${S.differ}; the authored lines: ${G.agree} / ${G.judged} agree (${G.rate} %)`);
+    // measured 2026-12-10 (v371-P, round 3): 7,830 sentences, 97,170 tokens — the claim 0 disagreements in every stage and every governor family (the
+    // page's decision rule: jarr & iḍāfa 18,484, inna & kāna 3,462, the moods 7,664, the verb's seats 12,367, the followers 8,531, the nominal clause 6,873,
+    // built / no rule 39,789); the sign class 0 disagreements on 97,170 classify calls. Pinned at 0. The second gauge: 80,181 tokens judged (the row aligned,
+    // both the claim and the line name a case), 1,165 disagree (1.45 %) — a rate pin (rate371), never looser; research/case-hoca-v371.md sorts them.
+    if (R.differ > 0 || R.page_err > 0 || R.tokens < 97000) throw new Error('claim: differ ' + R.differ + ' of ' + R.tokens + ' ' + JSON.stringify(R.differ_by_family) + ' ' + JSON.stringify(R.first.slice(0, 3)));
+    if (S.differ > 0 || S.page_err > 0 || S.n < 97000) throw new Error('sign: differ ' + S.differ + ' of ' + S.n + ' ' + JSON.stringify(S.first.slice(0, 3)));
+    if (G.judged < 80000) throw new Error('the second gauge judged only ' + G.judged);
+    const rg = rate371('the claim against the authored lines: disagree', G.disagree, G.judged, [1165, 80181]); if (rg) throw new Error(rg + ' ' + JSON.stringify(G.by_pair));
+  });
   // <<< v371-P (the OOP core's twins)
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
