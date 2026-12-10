@@ -12,13 +12,17 @@ and the errors clustered into a work order (which engine or model to fix, on whi
         (tools/typed_battery.txt's form: «~word» not judged); where the engine's word fails the typed gauge's judge the reference word is
         written into «✎ Doğru hareke», and where its written ending settles the case and the engine's case differs, into «✎ Doğru hal».
     python3 tools/owner_sentences_score.py --selftest
+    python3 tools/owner_sentences_score.py --picture DIR/owner_analysis.json --out DIR     the FIRST error picture, before any gold: the
+        engines' certainty, the words no lexicon knows, the verbs the Sarf path could not place, the words with no role, crashes, time
 
 The sheet's rule: an EMPTY «✎» cell = the engine is right (confirmed by the owner), «?» = unsure (not scored), anything else = the
 owner's answer. Only sentences marked in «✎ Bitti» are read (all of them, when none is marked). The owner's own vowels, where he typed
 the sentence vowelled and left «✎ Doğru hareke» empty, are his answer for the vowelling.
 
-Writes DIR/owner_score.txt (the report), DIR/owner_score.json, and the gold records (split «», kept out of every training set until the
-coordinator decides the split).
+Writes DIR/owner_score.txt (the report), DIR/owner_score.json, and the gold records (the owner's own split kept as given, «» when he gave
+none; nothing enters a training set until the coordinator decides). THE TEST FIREWALL: errors on the owner's «test» records are counted
+in every figure but never listed with their text (clusters, phenomena, the picture's lists) — nothing learned from them may feed a rule
+or a training set.
 """
 import argparse
 import datetime
@@ -123,6 +127,13 @@ def phenomena(w, field, eng, gold):
     if field in ('vowel', 'ending') and z.get('src'): t.append('zabt source=' + z['src'])
     return t
 
+def ctx_of(s, w, n=12):
+    """the word in its piece (the engines' unit): up to n words either side, as the engine vowelled them"""
+    ws = [x for x in s['words'] if x.get('seg', 1) == w.get('seg', 1)]
+    k = next((j for j, x in enumerate(ws) if x['i'] == w['i']), 0)
+    out = ' '.join((x.get('zabt') or {}).get('out') or x['typed'] for x in ws[max(0, k - n):k + n + 1])
+    return ('… ' if k > n else '') + out + (' …' if k + n + 1 < len(ws) else '')
+
 def score(doc, rows, done, seen, source):
     sents = doc['sentences']; mode = doc.get('mode', 'bare')
     reviewed = [s for s in sents if s['n'] in done] if done else list(sents)
@@ -140,12 +151,13 @@ def score(doc, rows, done, seen, source):
             def put(field, eng, gold, right, tier, ex=None, status='confirmed'):
                 if right is None: return
                 st = stat[field]; st['n'] += 1; st['right'] += bool(right)
+                if s.get('split') == 'test': st['testN'] += 1; st['testRight'] += bool(right)
                 if tier == 'certain': st['certain'] += 1; st['certainWrong'] += (not right)
                 sent_ok[field] = sent_ok.get(field, True) and bool(right)
                 if not right:
-                    errors.append({'id': f"{s['n']}:{w['i']}", 'sentence': s['n'], 'field': field, 'engine': ENGINE[field], 'word': w['typed'], 'eng': eng, 'gold': gold,
+                    errors.append({'id': f"{s['n']}:{w['i']}", 'rid': (s.get('id') or '') + (f"#{w['i']}" if s.get('id') else ''), 'split': s.get('split', ''), 'sentence': s['n'], 'field': field, 'engine': ENGINE[field], 'word': w['typed'], 'eng': eng, 'gold': gold,
                                    'tier': tier or '', 'phen': phenomena(w, field, str(eng), str(gold)) if field in ('vowel', 'ending') else phenomena(w, field, '', ''),
-                                   'rule': z.get('rule', ''), 'src': z.get('src', ''), 'line': (ir.get('ar') or '')[:160], 'ctx': s.get('vowelled', ''), **(ex or {})})
+                                   'rule': z.get('rule', ''), 'src': z.get('src', ''), 'line': (ir.get('ar') or '')[:160], 'ctx': ctx_of(s, w), **(ex or {})})
             # ── the vowelling
             g = row.get('v_gold', ''); eng = z.get('out', '')
             if g == '?' or not eng: gold = None
@@ -231,9 +243,11 @@ def score(doc, rows, done, seen, source):
             rec_words.append(gw)
         for f, okk in sent_ok.items(): sstat[f]['n'] += 1; sstat[f]['right'] += okk
         gold_sent = ' '.join(x.get('vowelled') or x['typed'] for x in rec_words)
-        records.append({'id': f"{source}:{s['n']}", 'text': ' '.join(w['typed'] for w in s['words']), 'vowelled': bool(s.get('typedVowelled')),
-                        'source': {'book': source, 'by': 'owner', 'file': os.path.basename(doc.get('input', '')), 'line': s.get('line')},
-                        'verse': False, 'kind': 'sentence', 'by': 'owner', 'split': '',
+        src = {'book': source, 'by': 'owner', 'file': os.path.basename(doc.get('input', '')), 'line': s.get('line')}
+        for f in ('kaynak', 'foy', 'ibare'):
+            if s.get(f) not in (None, ''): src[f] = s[f]
+        records.append({'id': s.get('id') or f"{source}:{s['n']}", 'text': s['raw'] if s.get('id') else ' '.join(w['typed'] for w in s['words']), 'vowelled': bool(s.get('typedVowelled')),
+                        'source': src, 'verse': False, 'kind': 'sentence', 'by': 'owner', 'split': s.get('split', ''),   # the owner's split, kept exactly; empty = not decided
                         'expect': {'vowelled': gold_sent, 'words': rec_words},
                         'engine': {'vowelled': s.get('vowelled', ''), 'mode': mode, 'made': doc.get('made', '')}})
     return {'reviewed': len(reviewed), 'sentences': len(sents), 'allMarked': all_marked, 'stat': stat, 'sstat': sstat, 'errors': errors, 'records': records, 'warnings': warnings}
@@ -259,17 +273,18 @@ def report(R, source, out_dir):
     L = []; S = R['stat']
     L.append(f"OWNER SENTENCES — scored ({source}): {R['reviewed']} of {R['sentences']} sentences read" + (' (none marked «Bitti»: all read)' if R['allMarked'] else ' (those marked «Bitti»)'))
     L.append('')
-    L.append(f"{'field':8} {'engine / model':52} {'words':>6} {'right':>6} {'acc':>8} {'sent. right':>12} {'CERTAIN':>8} {'cert. wrong':>11} {'cert. prec.':>11}")
+    L.append(f"{'field':8} {'engine / model':52} {'words':>6} {'right':>6} {'acc':>8} {'sent. right':>12} {'CERTAIN':>8} {'cert. wrong':>11} {'cert. prec.':>11} {'TEST acc':>14}")
     for f in ORDER:
         st, ss = S[f], R['sstat'][f]
         if not st['n']: continue
         L.append(f"{f:8} {ENGINE[f]:52} {st['n']:6} {st['right']:6} {pct(st['right'], st['n']):>8} {str(ss['right']) + '/' + str(ss['n']):>7} {pct(ss['right'], ss['n']):>5}"
-                 f" {st['certain']:8} {st['certainWrong']:11} {pct(st['certain'] - st['certainWrong'], st['certain']):>11}")
+                 f" {st['certain']:8} {st['certainWrong']:11} {pct(st['certain'] - st['certainWrong'], st['certain']):>11} {(pct(st['testRight'], st['testN']) + ' of ' + str(st['testN'])) if st['testN'] else '':>14}")
     cw = sum(S[f]['certainWrong'] for f in ORDER); cn = sum(S[f]['certain'] for f in ORDER)
     L.append(f"  CERTAIN and wrong — the number that matters most: {cw} of {cn} answers marked certain" + (' — ' + ', '.join(f"{f} {S[f]['certainWrong']}" for f in ORDER if S[f]['certainWrong']) if cw else ''))
     prim, phen = clusters(R['errors'])
     L.append('')
     L.append(f"WORK ORDER — {len(R['errors'])} errors in {len(prim)} clusters (engine · field · kind), largest first; ★ = the engine said CERTAIN")
+    L.append("  (the owner's TEST records are counted, never shown: nothing learned from their gold may feed a rule or a training set)")
     rank = lambda x: (x[0][1].startswith('ml_'), -sum(e['tier'] == 'certain' for e in x[1]) * 3 - len(x[1]), ORDER.index(x[0][1]), x[0][2])   # the engines, then the models' hints
     hint_head = False
     for k, (key, es) in enumerate(sorted(prim.items(), key=rank), 1):
@@ -277,13 +292,16 @@ def report(R, source, out_dir):
             hint_head = True; L.append(''); L.append("THE MODELS' HINTS — where IrabModel's / BabModel's top choice misses the owner's answer (the fine-tuning's work order)")
         eng, f, sub = key; nc = sum(e['tier'] == 'certain' for e in es)
         L.append(f"{k:3}. [{eng}] {f}: {sub} — {len(es)} error{'s' if len(es) > 1 else ''}" + (f", {nc} ★certain" if nc else ''))
-        for e in es[:6]:
-            L.append(f"       {e['id']:>7}  {e['word']}  engine «{e['eng']}»  owner «{e['gold']}»  ({e['tier'] or '—'}{'★' if e['tier'] == 'certain' else ''})  in: {e['ctx']}")
-        if len(es) > 6: L.append(f"       … and {len(es) - 6} more ({', '.join(e['id'] for e in es[6:20])})")
+        shown = [e for e in es if e.get('split') != 'test']; nt = len(es) - len(shown)
+        for e in shown[:6]:
+            L.append(f"       {e.get('rid') or e['id']:>7}  {e['word']}  engine «{e['eng']}»  owner «{e['gold']}»  ({e['tier'] or '—'}{'★' if e['tier'] == 'certain' else ''})  in: {e['ctx']}")
+        if len(shown) > 6: L.append(f"       … and {len(shown) - 6} more ({', '.join(e.get('rid') or e['id'] for e in shown[6:20])})")
+        if nt: L.append(f"       + {nt} on TEST records (not shown)")
     L.append('')
     L.append('PHENOMENA — engine × what the word is (an error can carry several)')
     for (eng, p), es in sorted(phen.items(), key=lambda x: (-len(x[1]), x[0]))[:60]:
-        L.append(f"  {len(es):4}  [{eng}] {p}  — {', '.join(sorted(set(e['id'] for e in es))[:12])}")
+        nt = sum(e.get('split') == 'test' for e in es)
+        L.append(f"  {len(es):4}  [{eng}] {p}  — {', '.join(sorted(set(e.get('rid') or e['id'] for e in es if e.get('split') != 'test'))[:12])}{f' (+{nt} test)' if nt else ''}")
     if R['warnings']:
         L.append(''); L.append(f"answers not read ({len(R['warnings'])}): " + ' | '.join(R['warnings'][:20]))
     txt = '\n'.join(L)
@@ -291,8 +309,10 @@ def report(R, source, out_dir):
     open(os.path.join(out_dir, 'owner_score.txt'), 'w', encoding='utf-8').write(txt + '\n')
     js = {'source': source, 'reviewed': R['reviewed'], 'sentences': R['sentences'],
           'engines': {f: {'engine': ENGINE[f], **dict(R['stat'][f]), 'sentences': dict(R['sstat'][f])} for f in ORDER if R['stat'][f]['n']},
-          'clusters': [{'engine': k[0], 'field': k[1], 'kind': k[2], 'n': len(v), 'certain': sum(e['tier'] == 'certain' for e in v), 'examples': v[:12]} for k, v in sorted(prim.items(), key=lambda x: -len(x[1]))],
-          'phenomena': [{'engine': k[0], 'phenomenon': k[1], 'n': len(v), 'ids': [e['id'] for e in v]} for k, v in sorted(phen.items(), key=lambda x: -len(x[1]))],
+          'clusters': [{'engine': k[0], 'field': k[1], 'kind': k[2], 'n': len(v), 'test': sum(e.get('split') == 'test' for e in v), 'certain': sum(e['tier'] == 'certain' for e in v),
+                        'examples': [e for e in v if e.get('split') != 'test'][:12]} for k, v in sorted(prim.items(), key=lambda x: -len(x[1]))],
+          'phenomena': [{'engine': k[0], 'phenomenon': k[1], 'n': len(v), 'test': sum(e.get('split') == 'test' for e in v), 'ids': [e.get('rid') or e['id'] for e in v if e.get('split') != 'test']}
+                        for k, v in sorted(phen.items(), key=lambda x: -len(x[1]))],
           'warnings': R['warnings']}
     json.dump(js, open(os.path.join(out_dir, 'owner_score.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     return txt
@@ -343,6 +363,78 @@ def fill_from(ref_path, sheet, out):
     wb.save(out)
     print(f'  stand-in revision: {nv} vowellings and {nc} cases corrected, {ns} sentences marked «Bitti» → {out}')
 
+# ---- the first error picture, before the gold (the engines' own uncertainty and silences) ----------------------------------------
+def picture(doc, out_dir, top=50):
+    """what the engines could not do, read off the analysis alone: the certainty of the vowelling, the words no lexicon knows, the verbs
+    the Sarf path could not place, the words the Jumla path gave no role, crashes and empties, time. Lists come from the records that
+    are NOT the owner's test records (those are counted only)."""
+    S = doc['sentences']; W = [(s, w) for s in S for w in s['words']]
+    train = lambda s: s.get('split') != 'test'
+    L = []; J = {}
+    nt = sum(1 for s in S if s.get('split') == 'test')
+    L.append(f"FIRST ERROR PICTURE (no gold yet) — {len(S)} records ({nt} test), {len(W)} words, {doc.get('pieces', '?')} pieces; engines run on the text BARE")
+    # Zabt
+    tiers = Counter((w.get('zabt') or {}).get('tier') or 'none' for s, w in W)
+    offered = sum(1 for s, w in W if (w.get('zabt') or {}).get('tier') in ('likely', 'open') and (w['zabt'].get('alts') or []))
+    nothing = sum(1 for s, w in W if not w.get('zabt') or not re.search('[ً-ْ]', w['zabt'].get('out', '')) or w['zabt'].get('src') == 'none')
+    src = Counter((w.get('zabt') or {}).get('src') or 'none' for s, w in W)
+    J['zabt'] = {'certain': tiers['certain'], 'likely': tiers['likely'], 'open': tiers['open'], 'offeredChoices': offered, 'nothing': nothing, 'source': dict(src)}
+    L.append(f"\nZabt · DabtEngine (vowelling): CERTAIN {tiers['certain']} ({pct(tiers['certain'], len(W)).strip()}) · likely {tiers['likely']} · open {tiers['open']} — "
+             f"of the not-certain, {offered} come with other vowellings offered · no vowel written at all {nothing} · source of the vowels: " + ', '.join(f'{k} {v}' for k, v in src.most_common()))
+    # Jumla
+    noun_norole = [(s, w) for s, w in W if (w.get('irab') or {}).get('cls') == 'noun' and not w['irab'].get('role')]
+    no_irab = [(s, w) for s, w in W if not w.get('irab')]
+    ytiers = Counter((w.get('irab') or {}).get('tier') or 'none' for s, w in W)
+    guess = sum(1 for s, w in W if w.get('irab') and not w['irab'].get('sure'))
+    recs_norole = sorted({s.get('id') or str(s['n']) for s, w in noun_norole})
+    J['jumla'] = {'noRow': len(no_irab), 'nounNoRole': len(noun_norole), 'recordsWithANounWithoutRole': len(recs_norole), 'tiers': dict(ytiers), 'analyzerGuess': guess}
+    L.append(f"\nJumla · SentenceAnalyzer + Murib (iʿrāb): role tier CERTAIN {ytiers['certain']} · likely {ytiers['likely']} · open {ytiers['open']} · words the analyzer marks a guess {guess}; "
+             f"a noun with NO role named {len(noun_norole)} words in {len(recs_norole)} records; a word with no card {len(no_irab)}")
+    ex = Counter(bare(w['typed']) for s, w in noun_norole if train(s))
+    L.append('   no role, most frequent (train records): ' + ', '.join(f'{k} {v}' for k, v in ex.most_common(25)))
+    # the lexicon
+    # (a closed-class word — a pronoun, a demonstrative, مَا, كَانَ / لَيْسَ, a particle with its pronoun — carries no lemma by design: not a gap)
+    unk = [(s, w) for s, w in W if (w.get('irab') or {}).get('cls') in ('noun', 'verb') and not w['irab'].get('lemma') and not w['irab'].get('pk') and (w.get('zabt') or {}).get('src') != 'bina']
+    cu = Counter(bare(w['typed']) for s, w in unk if train(s))
+    J['lexicon'] = {'unknownWords': len(unk), 'unknownTrain': sum(cu.values()), 'distinctTrain': len(cu), 'top': cu.most_common(top)}
+    L.append(f"\nWords no lexicon knows (an open-class noun or verb the analyzer gives no lemma): {len(unk)} of {len(W)} ({pct(len(unk), len(W)).strip()}); {len(cu)} distinct in the train records. The {top} most frequent (train):")
+    items = cu.most_common(top)
+    for k in range(0, len(items), 10): L.append('   ' + '، '.join(f'{w} {n}' for w, n in items[k:k + 10]))
+    # Sarf
+    V = [(s, w, w['verb']) for s, w in W if w.get('verb')]
+    rules = [(s, w, v) for s, w, v in V if (v.get('finder') or {}).get('via') != 'corpus']
+    noform = [(s, w, v) for s, w, v in V if not v.get('form')]
+    babhint = [(s, w, v) for s, w, v in V if v.get('form') == 'I' and 'BabModel' in (v.get('babBy') or '')]
+    notdrawn = [(s, w, v) for s, w, v in V if (v.get('conj') or {}).get('drawn') == 'no']
+    J['sarf'] = {'verbs': len(V), 'rootByRuleNotShelf': len(rules), 'noForm': len(noform), 'formIbabFromBabModelOnly': len(babhint), 'conjNotDrawn': len(notdrawn),
+                 'forms': dict(Counter(v.get('form') or '-' for s, w, v in V))}
+    L.append(f"\nSarf · RootFinder + conjugation lab: {len(V)} verbs (forms " + ', '.join(f'{k} {n}' for k, n in Counter(v.get('form') or '-' for s, w, v in V).most_common()) + ")")
+    def lst(xs): return ', '.join(f"{w['typed']}→{v.get('root') or '?'}{' ' + v['form'] if v.get('form') else ''}" for s, w, v in xs if train(s))[:900]
+    L.append(f"   root found by RULE, not on the shelf: {len(rules)} — {lst(rules)}")
+    L.append(f"   no form found: {len(noform)} — {lst(noform)}")
+    L.append(f"   Form I with the bāb from BabModel only (the shelf silent; samāʿī): {len(babhint)} — {lst(babhint)}")
+    L.append(f"   the conjugation lab does not draw the verb's own form: {len(notdrawn)} — {lst(notdrawn)}")
+    # the models
+    mi = [(s, w) for s, w in W if (w.get('ml') or {}).get('irab')]
+    agree = sum(1 for s, w in mi if (w.get('irab') or {}).get('role') and COARSE.get(w['irab']['role']) == w['ml']['irab']['top'][0]['r'])
+    mb = [(s, w) for s, w in W if (w.get('ml') or {}).get('bab')]
+    bagree = sum(1 for s, w in mb if w['verb'].get('babNo') and w['ml']['bab']['top'][0]['no'] == w['verb']['babNo'] and 'BabModel' not in (w['verb'].get('babBy') or ''))
+    bshelf = sum(1 for s, w in mb if w['verb'].get('babNo') and 'BabModel' not in (w['verb'].get('babBy') or ''))
+    J['models'] = {'irabHints': len(mi), 'irabAgreesWithJumla': agree, 'babHints': len(mb), 'babAgreesWithShelf': bagree, 'babShelfKnown': bshelf}
+    L.append(f"\nModels (hints): IrabModel's top choice agrees with the Jumla role on {agree} of {len(mi)} words it ranks; BabModel agrees with the shelf's bāb on {bagree} of {bshelf} Form-I verbs the shelf knows")
+    # crashes, empties, time
+    errs = [e for s in S for e in s.get('err', [])]
+    empt = [s.get('id') or s['n'] for s in S if any(not w.get('zabt') or not (w['zabt'].get('out')) for w in s['words'])]
+    unal = [s.get('id') or s['n'] for s in S if not s.get('aligned', True)]
+    ms = [sum((s.get('ms') or {}).values()) for s in S]
+    J['run'] = {'crashes': len(errs), 'empties': len(empt), 'unaligned': unal, 'msPerRecord': round(sum(ms) / max(1, len(ms))), 'msPerPiece': doc.get('msPerPiece'), 'msWorstPiece': doc.get('msWorstPiece'), 'pageErrors': len(doc.get('pageErrors') or [])}
+    L.append(f"\nRun: crashes {len(errs)} · empty answers {len(empt)} · pieces the labs split differently {len(unal)} · page errors {len(doc.get('pageErrors') or [])} · "
+             f"{round(sum(ms) / max(1, len(ms)))} ms per record in the labs ({doc.get('msPerPiece')} ms per piece, worst {doc.get('msWorstPiece')} ms — the first, the page warming)")
+    txt = '\n'.join(L); os.makedirs(out_dir, exist_ok=True)
+    open(os.path.join(out_dir, 'owner_picture.txt'), 'w', encoding='utf-8').write(txt + '\n')
+    json.dump(J, open(os.path.join(out_dir, 'owner_picture.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    return txt
+
 def selftest():
     assert read_role('fâil') == 'fail' and read_role("mef'ûlün bih · مَفْعُولٌ بِهِ") == 'maful' and read_role('مبتدأ') == 'mubtada' and read_role('muzâfun ileyh') == 'mudafIlayh'
     assert read_case('mahallen mansûb') == 'mabni:mansub' and read_case('mecrûr · مَجْرُورٌ') == 'majrur' and same_case('mabni:marfu', 'marfu') and same_case('mabni:mansub', 'mabni')
@@ -356,9 +448,13 @@ def main():
     ap.add_argument('sheet', nargs='?'); ap.add_argument('extra', nargs='*')
     ap.add_argument('--out'); ap.add_argument('--jsonl', default=os.path.join(ROOT, 'content/eval/owner_sentences.jsonl'))
     ap.add_argument('--source', default='owner-2026-12-10'); ap.add_argument('--analysis'); ap.add_argument('--no-jsonl', action='store_true')
-    ap.add_argument('--fill-from'); ap.add_argument('--selftest', action='store_true')
+    ap.add_argument('--fill-from'); ap.add_argument('--selftest', action='store_true'); ap.add_argument('--picture', action='store_true')
     a = ap.parse_args()
     if a.selftest: return selftest()
+    if a.picture:   # SHEET may be the .xlsx or the owner_analysis.json
+        doc = json.load(open(a.sheet, encoding='utf-8')) if a.sheet.endswith('.json') else load_sheet(a.sheet)[0]
+        out = a.out or os.path.join(os.path.dirname(os.path.abspath(a.sheet)), 'owner_score')
+        print(picture(doc, out)); print(f"\n  → {os.path.join(out, 'owner_picture.txt')} · owner_picture.json"); return
     if a.fill_from: return fill_from(a.fill_from, a.sheet, a.extra[0])
     if not a.sheet: ap.error('the corrected sheet is needed')
     doc, rows, done, seen = load_sheet(a.sheet, a.analysis)

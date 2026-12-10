@@ -36,7 +36,17 @@ engines, look where the errors occur, fix the engines and MLs» (2026-12-10). On
 node tools/owner_sentences.js SENTENCES.txt --out DIR          # → DIR/owner_analysis.json + DIR/owner_review.xlsx (send him the .xlsx)
 python3 tools/owner_sentences_score.py CORRECTED.xlsx --out DIR # → DIR/owner_score.txt (scores + the error clusters = the work order)
                                                                 #   + his gold in content/eval/owner_sentences.jsonl
+python3 tools/owner_sentences_score.py --picture DIR/owner_analysis.json --out DIR   # before the gold: what the engines could not do
 ```
+
+- The input may be a text file (a sentence a line) or his records as `.jsonl` / `.csv` (`{id, split, foy, ibare, kaynak, arabic}`);
+  a record is cut at its punctuation and brackets for the engines (≤ 40 words a piece) and put back together, so the sheet keeps one
+  row per word under the record's id; id, split, föy, ibare and kaynak go through to the sheet and the gold. `--sheet FILE.xlsx` names
+  the sheet. The first batch (2026-12-10): 100 ibare of fiqh prose, 2,039 words, 85 train / 15 test (HIS split), 22 s; the sheet he
+  opens lives at `~/Gallagher-s-Index-with-Python/qissa-owner-review/` — outside the app tree, never committed.
+- **The test firewall.** His «test» records are in the sheet and in every figure (a TEST column), but their errors are never listed
+  with their text — not in the clusters, the phenomena or the picture's word lists. Nothing learned from them may feed a rule, a
+  lexicon entry or a training set.
 
 - The run takes each sentence BARE (the hardest case) through the labs' own entry paths — Zabt (`renderDabtOut`), Jumla
   (`Gen334.drain(jumlaGen367)`), the root finder and the conjugation lab — and tags every value with the engine or model that gave it;

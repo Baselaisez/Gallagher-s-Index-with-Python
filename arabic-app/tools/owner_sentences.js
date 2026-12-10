@@ -4,12 +4,15 @@
 // engines ML's and start the fine-tuning in this way.»  This is the first half of the loop; tools/owner_sentences_score.py is the second.
 //
 //   node tools/owner_sentences.js SENTENCES.txt --out DIR          → DIR/owner_analysis.json + DIR/owner_review.xlsx (the review sheet)
+//        SENTENCES may be the owner's records as .jsonl / .csv ({id, split, foy, ibare, kaynak, arabic}); [--sheet FILE.xlsx] names the sheet
 //        [--as-given]   run the labs on the text as typed (default: every sentence BARE of vowels — the hardest case, and the owner's own
 //                       vowels, where he wrote them, are kept as his answer for the vowelling)
 //        [--limit n] [--pages k (parallel pages, default 1)] [--no-sheet] [--reader FILE]
 //
 // Input: a plain text file, one sentence per line, bare or vowelled; numbering («12.», «(3)», «١٢ -»), punctuation, tatweel, Qurʾānic
 // marks and Latin are tolerated (stripped for the run, the line kept as received). Blank lines and lines starting with # are skipped.
+// A record (a line, or a .jsonl / .csv record) is cut at its punctuation and brackets (، . : ؛ ( ) [ ] { } « » -, at most 40 words a piece) for
+// the engines; the pieces are put back in order, so the sheet keeps one row per word under the record (its id and split carried through).
 //
 // Each sentence goes through the entry paths a user's typed sentence takes in the built page (as tools/eval_typed.js / eval_typed_ml.js):
 //   · Zabt lab   (conjState.dabt / dabtMode «full» → renderDabtOut → DabtEngine.vowel; read off #dabtOut.__v): each word's vowelling, its
@@ -27,18 +30,55 @@ const arg = k => { const i = process.argv.indexOf(k); return i > 0 ? process.arg
 
 // ---- the input ------------------------------------------------------------------------------------------------------------------
 const MARKS = /[ً-ْٰ]/g;
-function cleanLine(raw) {
+const SEP = /[،.:؛؟!?;,()\[\]{}«»"“”—–\-]|\.\.\./g;   // where a long record is cut for the engines (the sheet keeps the record whole)
+function tokens(raw, numbered) {
   let s = String(raw).normalize('NFC').replace(/^﻿/, '').replace(/[​-‏‪-‮⁦-⁩]/g, ' ').replace(/ـ/g, '').replace(/[ۖ-ۭ۝]/g, ' ');
-  s = s.replace(/^\s*[\(\[]?\s*[0-9٠-٩۰-۹]+\s*[\)\].\-–—:،,/]*\s*/, '');            // «12.», «(3)», «١٢ -»
-  s = s.replace(/ٱ/g, 'ا');
-  const toks = s.split(/\s+/).map(t => t.replace(/[^ء-يً-ْٰ]/g, '')).filter(t => /[ء-ي]/.test(t));   // Arabic words only (letters + their marks)
-  return toks;
-}
-function readSentences(file) {
-  const out = []; let n = 0;
-  fs.readFileSync(file, 'utf8').split(/\r?\n/).forEach((line, k) => { if (!line.trim() || /^\s*#/.test(line)) return; const toks = cleanLine(line); if (!toks.length) return;
-    n++; const vowelled = toks.some(t => /[ً-ْ]/.test(t)); out.push({ n, line: k + 1, raw: line.trim(), words: toks, vowelled, bare: toks.map(t => t.replace(MARKS, '')) }); });
+  if (numbered) s = s.replace(/^\s*[\(\[]?\s*[0-9٠-٩۰-۹]+\s*[\)\].\-–—:،,/]*\s*/, '');            // «12.», «(3)», «١٢ -»
+  s = s.replace(/ٱ/g, 'ا').replace(SEP, ' ¦ ');
+  const out = []; let seg = 0, pend = false;
+  for (const t0 of s.split(/\s+/)) { if (t0 === '¦') { pend = true; continue; } const t = t0.replace(/[^ء-يً-ْٰ]/g, ''); if (!/[ء-ي]/.test(t)) continue;   // Arabic words only (letters + their marks); ﷺ and digits are not words of the run
+    if (pend && out.length) seg++; pend = false; out.push({ w: t, seg }); }
   return out;
+}
+function cleanLine(raw) { return tokens(raw, true).map(x => x.w); }
+const MAXSEG = 40;
+function mkItem(n, raw, toks, extra) {
+  const words = toks.map(x => x.w); const segs = []; let a = 0;
+  for (let i = 1; i <= toks.length; i++) if (i === toks.length || toks[i].seg !== toks[i - 1].seg || i - a >= MAXSEG) { segs.push([a, i]); a = i; }
+  return Object.assign({ n, raw: String(raw).trim(), words, bare: words.map(t => t.replace(MARKS, '')), vowelled: words.some(t => /[ً-ْ]/.test(t)), segs }, extra || {});
+}
+function parseCsv(text) {   // RFC 4180: quoted fields, doubled quotes, newlines inside quotes
+  const rows = []; let row = [], f = '', q = false;
+  for (let i = 0; i < text.length; i++) { const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; continue; }
+    if (c === '"') q = true; else if (c === ',') { row.push(f); f = ''; } else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; } else f += c; }
+  if (f || row.length) { row.push(f); rows.push(row); }
+  const head = (rows.shift() || []).map(h => h.replace(/^﻿/, '').trim());
+  return rows.filter(r => r.some(x => x.trim())).map(r => Object.fromEntries(head.map((h, j) => [h, r[j] === undefined ? '' : r[j]])));
+}
+/* The input: a plain text file (one sentence per line), or the owner's records as .jsonl / .csv — {id, split, foy, ibare, kaynak, arabic}
+   (the text field may also be called text / sentence). A record is ONE unit of the sheet; the engines get it cut at its punctuation. */
+function readSentences(file) {
+  const txt = fs.readFileSync(file, 'utf8'); const out = [];
+  let recs = null;
+  if (/\.jsonl$/i.test(file)) recs = txt.split(/\r?\n/).filter(l => l.trim()).map(l => JSON.parse(l));
+  else if (/\.csv$/i.test(file)) recs = parseCsv(txt);
+  if (recs) { recs.forEach((r, k) => { const raw = r.arabic || r.text || r.sentence || ''; const toks = tokens(raw, false); if (!toks.length) return;
+      out.push(mkItem(out.length + 1, raw, toks, { line: k + 1, id: String(r.id || ''), split: String(r.split || ''), foy: r.foy === undefined ? '' : r.foy, ibare: r.ibare === undefined ? '' : r.ibare, kaynak: String(r.kaynak || '') })); });
+    return out; }
+  txt.split(/\r?\n/).forEach((line, k) => { if (!line.trim() || /^\s*#/.test(line)) return; const toks = tokens(line, true); if (!toks.length) return; out.push(mkItem(out.length + 1, line, toks, { line: k + 1 })); });
+  return out;
+}
+/* the engines' results for a record's pieces, put back together: one entry per word of the record, in its order */
+function regroup(items, segRes) {
+  let k = 0;
+  return items.map(it => { const parts = segRes.slice(k, k + it.segs.length); k += it.segs.length; let i = 0;
+    const words = parts.flatMap((p, j) => p.words.map(w => Object.assign({}, w, { i: ++i, seg: j + 1 })));
+    const ms = {}; parts.forEach(p => Object.entries(p.ms || {}).forEach(([a, v]) => { ms[a] = (ms[a] || 0) + v; }));
+    const meta = {}; for (const f of ['id', 'split', 'foy', 'ibare', 'kaynak']) if (it[f] !== undefined) meta[f] = it[f];
+    return Object.assign({ n: it.n, line: it.line, raw: it.raw, typedVowelled: it.vowelled, input: parts.map(p => p.input).join(' | '), segments: parts.length,
+      err: parts.flatMap(p => p.err), ms, aligned: parts.every(p => p.aligned), nRows: parts.reduce((a, p) => a + p.nRows, 0), nZabt: parts.reduce((a, p) => a + p.nZabt, 0),
+      sentenceType: [...new Set(parts.map(p => p.sentenceType).filter(Boolean))].join(' | '), vowelled: parts.map(p => p.vowelled).join(' '), words }, meta); });
 }
 
 // ---- runs IN THE PAGE: one sentence through the labs -------------------------------------------------------------------------------
@@ -162,29 +202,31 @@ async function analyse(sents, opt) {
   const res = new Array(sents.length); let next = 0, done = 0; const t0 = Date.now();
   await Promise.all(pages.map(async ({ page }) => { for (;;) { const k = next; next += 5; if (k >= sents.length) break; const batch = sents.slice(k, k + 5);
     const r = await page.evaluate(([items, asGiven, src]) => (new Function('return (' + src + ')')())(items, asGiven), [batch, !!opt.asGiven, pageOwner.toString()]);
-    r.forEach((x, j) => { res[k + j] = Object.assign({ line: batch[j].line, raw: batch[j].raw, typedVowelled: batch[j].vowelled }, x); }); done += batch.length;
+    r.forEach((x, j) => { res[k + j] = x; }); done += batch.length;
     if (!opt.quiet) process.stderr.write(`\r  ${done} / ${sents.length} sentences · ${((Date.now() - t0) / 1000).toFixed(0)} s`); } }));
   if (!opt.quiet) process.stderr.write('\n');
   const pageErrors = pages.flatMap(p => p.errs); await browser.close();
   return { results: res, pageErrors, seconds: Math.round((Date.now() - t0) / 100) / 10 };
 }
 
-module.exports = { readSentences, cleanLine, analyse, pageOwner };
+module.exports = { readSentences, cleanLine, tokens, regroup, analyse, pageOwner };
 
 if (require.main === module) (async () => {
-  const file = process.argv[2]; if (!file || file.startsWith('--')) { console.error('usage: node tools/owner_sentences.js SENTENCES.txt --out DIR [--as-given] [--limit n] [--pages k] [--no-sheet]'); process.exit(2); }
+  const file = process.argv[2]; if (!file || file.startsWith('--')) { console.error('usage: node tools/owner_sentences.js SENTENCES.txt|RECORDS.jsonl|RECORDS.csv --out DIR [--sheet FILE.xlsx] [--as-given] [--limit n] [--pages k] [--no-sheet]'); process.exit(2); }
   const outDir = path.resolve(arg('--out') || path.join(path.dirname(path.resolve(file)), 'owner_review'));
   fs.mkdirSync(outDir, { recursive: true });
   let sents = readSentences(file); if (arg('--limit')) sents = sents.slice(0, +arg('--limit'));
   console.log(`owner sentences: ${sents.length} read from ${file} (${sents.filter(s => s.vowelled).length} carry vowels) — through the Zabt, Jumla and Sarf labs ${process.argv.includes('--as-given') ? 'as typed' : 'BARE of vowels'}`);
-  const A = await analyse(sents, { asGiven: process.argv.includes('--as-given'), pages: arg('--pages'), reader: arg('--reader'), quiet: process.argv.includes('--quiet') || !process.stderr.isTTY });
+  const pieces = sents.flatMap(it => it.segs.map(([a, b]) => ({ n: it.n, words: it.words.slice(a, b), bare: it.bare.slice(a, b) })));
+  const A = await analyse(pieces, { asGiven: process.argv.includes('--as-given'), pages: arg('--pages'), reader: arg('--reader'), quiet: process.argv.includes('--quiet') || !process.stderr.isTTY });
+  const segTimes = A.results.map(r => (r.ms.zabt || 0) + (r.ms.jumla || 0)); A.results = regroup(sents, A.results);
   const words = A.results.reduce((a, r) => a + r.words.length, 0), verbs = A.results.reduce((a, r) => a + r.words.filter(w => w.verb).length, 0);
   const errs = A.results.flatMap(r => r.err.map(e => r.n + ': ' + e)), unal = A.results.filter(r => !r.aligned).map(r => r.n);
-  const doc = { tool: 'tools/owner_sentences.js', made: new Date().toISOString(), input: path.resolve(file), mode: process.argv.includes('--as-given') ? 'as-given' : 'bare', reader: 'prototype/reader.html', seconds: A.seconds, sentences: A.results, pageErrors: A.pageErrors.slice(0, 20) };
+  const doc = { tool: 'tools/owner_sentences.js', made: new Date().toISOString(), input: path.resolve(file), mode: process.argv.includes('--as-given') ? 'as-given' : 'bare', reader: 'prototype/reader.html', seconds: A.seconds, pieces: pieces.length, msPerPiece: Math.round(segTimes.reduce((a, b) => a + b, 0) / Math.max(1, segTimes.length)), msWorstPiece: Math.max(0, ...segTimes), sentences: A.results, pageErrors: A.pageErrors.slice(0, 20) };
   const jf = path.join(outDir, 'owner_analysis.json'); fs.writeFileSync(jf, JSON.stringify(doc));
-  console.log(`  ${words} words, ${verbs} verbs in ${A.seconds} s (${(A.seconds / Math.max(1, sents.length)).toFixed(2)} s / sentence) · lab errors ${errs.length}${errs.length ? ': ' + errs.slice(0, 5).join(' | ') : ''} · sentences the labs split differently ${unal.length}${unal.length ? ' (' + unal.slice(0, 10).join(', ') + ')' : ''} · page errors ${A.pageErrors.length}`);
+  console.log(`  ${words} words, ${verbs} verbs, ${pieces.length} pieces cut at the punctuation, in ${A.seconds} s (${(A.seconds / Math.max(1, sents.length)).toFixed(2)} s / record; ${doc.msPerPiece} ms / piece in the labs, worst ${doc.msWorstPiece}) · lab errors ${errs.length}${errs.length ? ': ' + errs.slice(0, 5).join(' | ') : ''} · sentences the labs split differently ${unal.length}${unal.length ? ' (' + unal.slice(0, 10).join(', ') + ')' : ''} · page errors ${A.pageErrors.length}`);
   console.log('  → ' + jf);
-  if (!process.argv.includes('--no-sheet')) { const xf = path.join(outDir, 'owner_review.xlsx');
+  if (!process.argv.includes('--no-sheet')) { const xf = path.resolve(arg('--sheet') || path.join(outDir, 'owner_review.xlsx'));
     const p = spawnSync('python3', [path.join(__dirname, 'owner_sentences_sheet.py'), jf, xf], { stdio: 'inherit' }); if (p.status) process.exit(p.status || 1); }
   process.exit(errs.length ? 1 : 0);
 })().catch(e => { console.error('FAIL', e); process.exit(2); });

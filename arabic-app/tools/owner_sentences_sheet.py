@@ -222,7 +222,7 @@ COLS = [
     ('voice_eng', "Ma'lûm / meçhûl", 11, 'info'), ('voice_gold', '✎ Doğru', 9, 'gold'),
     ('sigha_eng', 'Sîga', 20, 'info'), ('sigha_gold', '✎ Doğru sîga (1–14)', 12, 'gold'),
     ('conj_eng', 'Tasrîf lab', 18, 'info'), ('why', 'Neden? (motor)', 30, 'info'), ('ml', 'Model ipucu 🧠 (hint)', 22, 'info'),
-    ('note', '✎ Not', 24, 'note'), ('key', '_key', 6, 'key'),
+    ('note', '✎ Not', 24, 'note'), ('rid', 'Kayıt · id', 10, 'info'), ('split', 'Bölüm · split', 7, 'info'), ('seg', 'Parça · piece', 6, 'info'), ('key', '_key', 6, 'key'),
 ]
 COLKEYS = [c[0] for c in COLS]
 GOLD_OF = {'v_gold': 'vowel', 'role_gold': 'role', 'case_gold': 'case', 'root_gold': 'root', 'bab_gold': 'bab', 'form_gold': 'form', 'tense_gold': 'tense',
@@ -250,7 +250,7 @@ def case_text(c, sign=''):
 def word_cells(s, w, mode):
     """the engine's half of one word's row: {column key: value} and the tiers for colouring"""
     z = w.get('zabt') or {}; ir = w.get('irab') or {}; V = w.get('verb'); ml = w.get('ml') or {}
-    c = {'sn': s['n'], 'wi': w['i'], 'typed': w['typed'], 'key': f"{s['n']}:{w['i']}"}
+    c = {'sn': s['n'], 'wi': w['i'], 'typed': w['typed'], 'key': f"{s['n']}:{w['i']}", 'rid': s.get('id', ''), 'split': s.get('split', ''), 'seg': w.get('seg', '')}
     c['v_eng'] = z.get('out', ''); c['v_tier'] = TIER_TR.get(z.get('tier', ''), z.get('tier', '')); c['v_alts'] = ' · '.join(z.get('alts') or [])
     if ir:
         c['irab_ar'] = ir.get('ar', ''); c['irab_tr'] = ir.get('tr', '')
@@ -285,7 +285,8 @@ INSTR = ("Bu tabloda gönderdiğiniz cümleler, uygulamanın kendi motorlarıyla
          "«x» koyun — yalnız işaretli cümleler sayılır (hiçbiri işaretli değilse hepsi sayılır). Söylemek istediğiniz her şey için «✎ Not» "
          "sütunu var. «Kesin mi?» sütunu motorun kendinden ne kadar emin olduğunu gösterir: yeşil «kesin», sarı «muhtemel», kırmızı «açık»; "
          "en çok, «kesin» denip yanlış olan yerler işimize yarar. 🧠 sütunu yapay öğrenme modellerinin tahminidir, yalnız ipucudur. "
-         "Dosyayı Excel'de, Google E-Tablolar'da ya da telefonda düzenleyip aynı adla geri gönderin.")
+         "Uzun ibareler motorlara noktalama yerlerinden parça parça verildi; tabloda kelimeler yine ibarenin sırasıyla, kendi kimliği "
+         "(«Kayıt») ve sizin ayırdığınız bölümüyle («train / test») durur. Dosyayı Excel'de, Google E-Tablolar'da ya da telefonda düzenleyip aynı adla geri gönderin.")
 
 def build(doc, out_path):
     from openpyxl import Workbook
@@ -315,12 +316,17 @@ def build(doc, out_path):
     col = {k: j for j, (k, *_ ) in enumerate(COLS, 1)}
     r = 2
     for s in doc['sentences']:
-        vals = {'sn': s['n'], 'typed': ' '.join(w['typed'] for w in s['words']), 'v_eng': s.get('vowelled', ''), 'irab_tr': s.get('sentenceType', ''), 'key': f"{s['n']}:0"}
+        meta = ' · '.join(x for x in [s.get('id', ''), s.get('split', ''), (f"föy {s['foy']}" if s.get('foy') not in (None, '') else ''), (f"ibare {s['ibare']}" if s.get('ibare') not in (None, '') else ''), s.get('kaynak', '')] if x)
+        raw = s.get('raw') or ' '.join(w['typed'] for w in s['words'])
+        # the record's grey row: its id, the text as received (in the wide i'rab column, wrapped), where it comes from
+        vals = {'sn': s['n'], 'typed': s.get('id') or '', 'irab_ar': raw, 'irab_tr': (meta + ' — ' if meta else '') + ' | '.join(dict.fromkeys(x for x in s.get('sentenceType', '').split(' | ') if x)),
+                'key': f"{s['n']}:0", 'rid': s.get('id', ''), 'split': s.get('split', '')}
         for k, j in col.items():
             c = ws.cell(row=r, column=j, value=vals.get(k)); c.fill = fills['gold'] if k == 'done' else fills['sent']
-            c.alignment = RTLW if k in ('typed', 'v_eng') else LTR
-            if k in ('typed', 'v_eng'): c.font = SENT
-        ws.row_dimensions[r].height = 44; r += 1
+            c.alignment = RTLW if k == 'irab_ar' else LTR
+            if k == 'irab_ar': c.font = SENT
+            if k == 'typed': c.font = Font(bold=True)
+        ws.row_dimensions[r].height = max(30, 24 * (len(raw) // 38 + 1)); r += 1
         for w in s['words']:
             vals, tiers = word_cells(s, w, doc.get('mode'))
             isverb = bool(w.get('verb'))
