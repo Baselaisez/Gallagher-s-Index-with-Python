@@ -99,6 +99,18 @@ for e in E:
         if not p.get("ok"): continue   # proved only by our vowels (or not at all): never shown, never asked
         q = {"s": p["s"], "w": p["w"], "re": p["re"]} if p.get("w") else {"s": p["s"], "any": p["any"]}
         pkey[(e["id"], k)] = len(probes); probes.append(q)
+# (v371-X) OURS, pending: for a unit the ledger's probes leave without a story link — the bāb's ruling as an iʿrāb line names it (folded
+# letters). Read only in the probe's SECOND pass (a unit still empty after the first), under the same proof: the authored line and the
+# engine's line both carry the words on the word's own clauses. A wording no story and engine agree on simply finds nothing.
+EXTRA_RE = {
+    "U02": ["فعل مضارع", "فعل امر"], "U03": ["مبني علي السكون", "مبني علي الضم", "مبني علي الكسر", "الاسماء الخمسه"], "U07": ["اسم اشاره"],
+    "U13": ["افعال المقاربه", "افعال الشروع", "افعال الرجاء"], "U16": ["افعال القلوب", "سد مسد مفعولي", "ينصب مفعولين"], "U20": ["علي الاشتغال"],
+    "U22": ["تنازع"], "U25": ["مفعول معه"], "U31": ["لقطعه عن الاضافه", "مقطوع عن الاضافه", "في محل جر بالاضافه"],
+    "U32": ["اشتغال المحل بحركه المناسبه"], "U33": ["اسم فاعل", "اسم مفعول"], "U36": ["صفه مشبهه"], "U37": ["فعل تعجب", "تعجبيه", "للتعجب"],
+    "U38": ["لانشاء المدح", "لانشاء الذم", "المخصوص بالمدح", "المخصوص بالذم"], "U39": ["اسم تفضيل"], "U46": ["المحذوفه للتخفيف"],
+    "U47": ["مستغاث", "مندوب"], "U48": ["مرخم"], "U49": ["علي الاختصاص", "علي التحذير", "علي الاغراء"], "U51": ["نون التوكيد"],
+    "U53": ["ان مضمره", "منصوب ب(?:ان|لن|كي)", "حرف نصب"], "U58": ["كم الخبريه", "كم الاستفهاميه"], "U62": ["جمع تكسير"], "U65": ["ياء النسب", "اسم منسوب"],
+}
 corpus_in = []
 for ui, U in enumerate(units):
     rx = []
@@ -108,7 +120,7 @@ for ui, U in enumerate(units):
             for p in e.get("probes") or []:
                 r0 = p.get("re") or p.get("any")
                 if (p.get("ok") or p.get("svok")) and r0 and not loose(r0) and H(r0) not in rx: rx.append(H(r0))   # the ruling's wording (a vowelled proof's regex too: only the corpus is shown)
-    corpus_in.append({"u": "U%02d" % (ui + 1), "re": rx, "notes": U["notes"]})
+    corpus_in.append({"u": "U%02d" % (ui + 1), "re": rx, "notes": U["notes"], "x": [H(r) for r in EXTRA_RE.get("U%02d" % (ui + 1), [])]})
 topics_all = sorted({t for e in E for t in e.get("topics") or []})
 inp = {"probes": probes, "corpus": corpus_in, "topics": topics_all}
 sig = hashlib.sha256(json.dumps(inp, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]
@@ -249,12 +261,24 @@ for ui, U in enumerate(units):
     tt = U["notes"]
     lv = min([note_level(g) for g in tt if note_level(g)] or [4])
     title = [b["bab"] for b, _ in U["parts"]]
+    # (v371-X) c — «which role does this word have in the story's sentence?»: a story link whose AUTHORED line and ENGINE line give the word
+    # the same role (the probe's g.q); the wrong options are same-family roles neither line names; never a line offering a second reading
+    corp_out = []
+    for g in CORP.get(uid, []):
+        q = g.get("q"); corp_out.append({k: v for k, v in g.items() if k != "q"})
+        if not q: continue
+        if q.get("off") or q.get("clash") or not q.get("t"): skip("a story link whose line offers a second reading or contradicts itself: not asked"); continue
+        if len(q.get("sibs") or []) < 2: skip("a story link with fewer than two siblings in the role's family: not asked"); continue
+        qid = "c:" + g["k"]; sb = q["sibs"]; h0 = int(hashlib.md5(qid.encode()).hexdigest(), 16) % len(sb)
+        qs.append({"k": "c", "id": qid, "s": g["ar"], "w": g["w"], "i": int(g["k"].rsplit(":", 1)[1]) - 1, "t": q["t"], "e": q["e"], "key": q["role"],
+                   "opts": (sb[h0:] + sb[:h0])[:3], "sk": g["k"]})
     course["units"].append({"id": uid, "b": [bab_ix[t] for t in title], "half": U["half"], "lv": lv, "vg": vgroups, "rul": rul, "ex": exs,
-                            "sh": sh_out, "topics": tt, "corpus": CORP.get(uid, []), "q": qs})
+                            "sh": sh_out, "topics": tt, "corpus": corp_out, "q": qs})
 cnt = {"units": len(course["units"]), "verses": len(course["verses"]), "rulings": sum(len(u["rul"]) for u in course["units"]),
        "examples": sum(len(u["ex"]) for u in course["units"]), "shawahid_irab": sum(len(u["sh"]) for u in course["units"]),
        "corpus": sum(len(u["corpus"]) for u in course["units"]), "units_no_corpus": sum(1 for u in course["units"] if not u["corpus"])}
-for k in "rhvs": cnt["q_" + k] = sum(1 for u in course["units"] for q in u["q"] if q["k"] == k)
+cnt["corpus_x"] = sum(1 for u in course["units"] for c in u["corpus"] if c.get("x"))
+for k in "rhvsc": cnt["q_" + k] = sum(1 for u in course["units"] for q in u["q"] if q["k"] == k)
 cnt["q_s_said"] = sum(1 for u in course["units"] for q in u["q"] if q["k"] == "s" and q["said"])
 course["counts"] = cnt
 OUT.write_text(json.dumps(course, ensure_ascii=False, indent=0), encoding="utf-8")

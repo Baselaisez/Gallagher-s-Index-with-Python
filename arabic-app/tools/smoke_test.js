@@ -21155,7 +21155,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
         // the keys: every question's options carry exactly one right answer, and it is the key
         const d = A.data(), kinds = {}; let wrongKey = 0;
         for (const x of d.units) for (const q of x.q) { const os = A.options(q), ok = os.filter(o => o.ok); kinds[q.k] = (kinds[q.k] || 0) + 1;
-          const good = ok.length === 1 && (q.k === 'r' ? ok[0].id === q.key && os.length === 1 + q.opts.length : q.k === 'h' ? ok[0].id === 'h' + q.n && ok[0].html.includes(A.E(A.halves(q.n)[1])) : q.k === 'v' ? ok[0].id === 'v' + q.n : ok[0].id === (q.said ? 'said' : 'not'));
+          const good = ok.length === 1 && (q.k === 'r' || q.k === 'c' /* (v371-X) a story question is held to the role question's rule */ ? ok[0].id === q.key && os.length === 1 + q.opts.length : q.k === 'h' ? ok[0].id === 'h' + q.n && ok[0].html.includes(A.E(A.halves(q.n)[1])) : q.k === 'v' ? ok[0].id === 'v' + q.n : ok[0].id === (q.said ? 'said' : 'not'));
           if (!good) wrongKey++; }
         out.kinds = kinds; out.wrongKey = wrongKey;
         // a round answered right → learned; a round answered wrong → its questions come back first
@@ -25508,6 +25508,55 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     console.log(`      ${C.lessons} lessons (${C.named} named): senses ${C.senses} — the engine reads ${C.reads}, only the meaning ${C.meaning}, not told apart ${C.silent}; ${C.examples} examples, ${C.questions} questions in ${C.with_quiz} lessons — ${items.length} re-proved`);
   });
   // <<< v371-S (huruf371)
+  // >>> v371-X (alf371) — the Alfiyya course's explanations, the second-pass story links, the story questions
+  await check('v371-X — the Alfiyya course explained in English and Turkish: content/rules/alfiyya_course_text.json gives every unit a summary and every verse, once, a run of verses with an en + tr explanation that sits on the course\'s verse groups, its page Ibn ʿAqīl\'s own (stamped from the course file), marked pending review; ALFTEXT371 is that file, lazy, in the last body slice; a unit shows the summary, one explanation before each run and a pointer under each ruling, in tr and en at 390 px; a second-pass story link is re-proved (the authored and the engine\'s line both carry the wording); a story question\'s key is the role both lines give and no wrong option is named on either line', async () => {
+    const fsx = require('fs'), pathx = require('path'), R = f => pathx.join(__dirname, '..', f), J = f => JSON.parse(fsx.readFileSync(R(f), 'utf8'));
+    const C = J('content/rules/alfiyya_course.json'), X = J('content/rules/alfiyya_course_text.json'), bad = [];
+    if (X.review !== 'pending-scholarly-review') throw new Error('the explanations are marked pending review');
+    let runs = 0, verses = 0;
+    for (const u of C.units) { const t = X.units[u.id]; if (!t || !t.sum || !t.sum.en || !t.sum.tr) { bad.push('summary ' + u.id); continue; }
+      const starts = new Map(u.vg.map(g => [g.v[0], g])), ends = new Set(u.vg.map(g => g.v[g.v.length - 1])); let exp = u.vg[0].v[0];
+      for (const it of t.x) { runs++; verses += it.v[1] - it.v[0] + 1;
+        if (it.v[0] !== exp || !starts.has(it.v[0]) || !ends.has(it.v[1])) bad.push('run ' + u.id + ' ' + it.v.join('-'));
+        if (!it.en || !it.tr || it.en === it.tr || /\s\s/.test(it.en + it.tr)) bad.push('text ' + u.id + ' ' + it.v[0]);
+        const g = starts.get(it.v[0]); if (it.p !== ((g && g.rp) || C.verses[it.v[0]].page)) bad.push('page ' + u.id + ' ' + it.v[0]);
+        exp = it.v[1] + 1; }
+      if (exp !== u.vg[u.vg.length - 1].v.slice(-1)[0] + 1) bad.push('the runs end with the unit ' + u.id); }
+    if (Object.keys(X.units).length !== C.units.length) bad.push('a text for a unit the course does not have');
+    if (bad.length) throw new Error(bad.length + ' explanations do not sit on the course: ' + bad.slice(0, 6).join(' | '));
+    // measured 2026-12-10 (v371-X): 72 summaries, 352 runs over 1,006 verses; story links 104 in 37 units (19 from the second pass); story questions 28 in 10 units
+    const cq = C.units.flatMap(u => u.q.filter(q => q.k === 'c')), xl = C.units.flatMap(u => u.corpus.filter(c => c.x));
+    if (runs < 352 || verses !== Object.keys(C.verses).length || C.units.filter(u => u.corpus.length).length < 37 || cq.length < 28) throw new Error('the floors: ' + JSON.stringify([runs, verses, C.units.filter(u => u.corpus.length).length, cq.length]));
+    for (const q of cq) { const u = C.units.find(y => y.q.includes(q)), c = u.corpus.find(y => y.k === q.sk); if (!c || c.ar !== q.s || c.w !== q.w || q.opts.length < 2 || q.opts.includes(q.key) || !q.t) bad.push('story q ' + q.id); }
+    if (bad.length) throw new Error(bad.join(' | '));
+    if (!fsx.readFileSync(R('tools/pubsplit.py'), 'utf8').includes('"ALFTEXT371"')) throw new Error('ALFTEXT371 must ride in the last body slice');
+    const vp0 = page.viewportSize(); await page.setViewportSize({ width: 390, height: 844 });
+    const r = await page.evaluate(async ([cq, xl, XU]) => { const o = { bad: [] }, keep = conjState.lab, lang0 = state.uiLang;
+      const H = x => String(x || '').normalize('NFC').replace(/[ً-ْٰـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه'), OFF = /(^|[^ء-ي])(او|وقيل|ويجوز)([^ء-ي]|$)/, RO = Illa346.roles();
+      const tok = k => { const [sid, ch, sn, ti1] = k.split(':'), st = STORIES.find(s0 => s0.id === sid), C2 = st && st.chapters.find(y => String(y.n) === ch), sen = C2 && C2.sentences.find(y => y.id === sn); return sen ? [sen, +ti1 - 1] : null; };
+      const eng = (sen, ti) => { const rows = SentenceAnalyzer.analyze(sen.tokens.map(t => t.s.full).join(' ')); return rows.length === sen.tokens.length ? (Murib.line(rows, ti) || {}).ar || '' : ''; };
+      for (const q of cq) { const g = tok(q.sk); if (!g) { o.bad.push('no sentence ' + q.id); continue; } const [sen, ti] = g, e = eng(sen, ti), a = sen.tokens[ti].irab.ar, rd = Illa346.read(e, q.w) || {}, ra = Illa346.read(a, q.w) || {};
+        if (!rd.role || !ra.role || rd.role.id !== q.key || ra.role.id !== q.key) o.bad.push('key ' + q.id); if (OFF.test(H(e)) || OFF.test(H(a))) o.bad.push('offered ' + q.id);
+        const t = Illa346.frag(e, (Illa346.S(e).match(rd.role ? rd.role.re : /$^/) || [''])[0].trim()).replace(/[\s،.]+$/, ''); if (t !== q.t) o.bad.push('words ' + q.id);
+        for (const id of q.opts) { const x = RO.find(y => y.id === id); if (!x || x.re.test(Illa346.S(e)) || x.re.test(Illa346.S(a))) o.bad.push('distractor named ' + q.id + ' ' + id); }
+        const ops = Alfiyya358.options(q); if (ops.filter(y => y.ok).length !== 1 || ops.find(y => y.ok).id !== q.key || !/game-q/.test(Alfiyya358.question(q)) || !Alfiyya358.why(q, {})) o.bad.push('page q ' + q.id); }
+      for (const c of xl) { const g = tok(c.k); if (!g) { o.bad.push('no sentence ' + c.k); continue; } const [sen, ti] = g, re = new RegExp('(?:^|[^ء-ي])(?:' + c.re + ')(?:[^ء-ي]|$)'), own = l => H((Illa346.read(l, c.w) || {}).own || '');
+        if (sen.tokens[ti].s.full !== c.w || sen.tokens[ti].irab.ar !== c.a || !re.test(own(eng(sen, ti))) || !re.test(own(c.a))) o.bad.push('link ' + c.k); }
+      o.lazy = typeof ALFTEXT371 === 'string' && JSON.stringify(JSON.parse(ALFTEXT371).units) === JSON.stringify(XU); o.keys = Object.keys(L.en).filter(k => /^alf371/.test(k)).filter(k => !L.tr[k] || L.tr[k] === L.en[k]);
+      o.page = {};
+      for (const lang of ['tr', 'en']) { state.uiLang = lang; Alfiyya358.open('U10'); await new Promise(r0 => setTimeout(r0, 250)); const root = document.querySelector('#alf358.iz-unit'), t = XU.U10;
+        const xs = root ? [...root.querySelectorAll('.alf371-x')] : [];
+        o.page[lang] = { sum: !!root && (root.querySelector('.alf371-sum') || {}).textContent.startsWith(t.sum[lang]), n: xs.length, text: xs.every((x, k) => x.querySelector('.iz-mean').textContent.startsWith(t.x[k][lang]) && x.parentElement.firstElementChild === x),
+          at: root ? root.querySelectorAll('.alf-rul .alf371-at').length : 0, rul: root ? root.querySelectorAll('.alf-rul ol > li').length : -1, pend: root ? root.querySelectorAll('.alf371-x .iz-pend').length : 0,
+          wide: document.documentElement.scrollWidth > window.innerWidth + 1 }; }
+      state.uiLang = lang0; Alfiyya358.unitId = null; conjState.lab = keep; closeSheet(); return o; }, [cq, xl, X.units]);
+    if (vp0) await page.setViewportSize(vp0);
+    if (r.bad.length) throw new Error(r.bad.length + ' not re-proved in the page: ' + r.bad.slice(0, 5).join(' | '));
+    const n10 = X.units.U10.x.length, ok = p => p.sum && p.n === n10 && p.text && p.at === p.rul && p.rul > 0 && p.pend === n10 && !p.wide;
+    if (!r.lazy || r.keys.length || !ok(r.page.tr) || !ok(r.page.en)) throw new Error('the page: ' + JSON.stringify(r));
+    console.log(`      ${Object.keys(X.units).length} summaries, ${runs} runs over ${verses} verses; story links ${C.units.reduce((a, u) => a + u.corpus.length, 0)} in ${C.units.filter(u => u.corpus.length).length} units (${xl.length} second pass); ${cq.length} story questions re-proved`);
+  });
+  // <<< v371-X (alf371)
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
   });

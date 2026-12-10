@@ -62,6 +62,37 @@ const { chromium } = require('playwright'); const fs = require('fs'); const path
         if (got.length >= 3) break; }
       corpus[c.u] = got;
     }
+    // (v371-X) pass 2 — only for a unit the first pass left WITHOUT a story link: our own wordings of the bāb's ruling as an iʿrāb line names it
+    // (c.x, tools/alfiyya_course.py EXTRA_RE), under the same proof — the authored line and the engine's line both carry the words on the
+    // word's own clauses, naming the same role where they name one — distinct stories. The first pass's claims and used sentences stand, so no
+    // earlier link moves.
+    for (const c of I.corpus) { if ((corpus[c.u] || []).length || !(c.x || []).length) continue;
+      const got = [], seen = new Set();
+      for (const rs0 of c.x) { const rs = '(?:^|[^ء-ي])(?:' + rs0 + ')(?:[^ء-ي]|$)', re = new RegExp(rs); let tried = 0;
+        for (const [st, ch, sen, ti, a] of toks) { if (got.length >= 3 || tried >= 400) break; if (seen.has(st.id) || !re.test(a)) continue;
+          const key = st.id + ':' + ch.n + ':' + sen.id; if (used.has(key)) continue;
+          const ja = judge(sen.tokens[ti].irab.ar, sen.tokens[ti].s.full, rs); if (!ja.hit || !belongs(ja, c)) continue; const ck = ja.named || ja.m0;
+          if (claim.has(ck) && claim.get(ck) !== c.u) continue; tried++;
+          let rows = memo.get(key);
+          if (!rows) { try { rows = SentenceAnalyzer.analyze(sen.tokens.map(t => t.s.full).join(' ')); } catch (e) { rows = []; } memo.set(key, rows); }
+          if (rows.length !== sen.tokens.length) continue;
+          let eng = ''; try { eng = (Murib.line(rows, ti) || {}).ar || ''; } catch (e) {}
+          const je = judge(eng, sen.tokens[ti].s.full, rs); if (!je.hit || je.named !== ja.named) continue;
+          seen.add(st.id); claim.set(ck, c.u); used.add(key); got.push({ k: key + ':' + (ti + 1), ar: sen.tokens.map(t => t.s.full + (t.punctAfter || '')).join(' '), w: sen.tokens[ti].s.full, a: sen.tokens[ti].irab.ar, re: rs0, m: ck, x: 1 }); }
+        if (got.length >= 3) break; }
+      corpus[c.u] = got;
+    }
+    // (v371-X) a story link that names a ROLE can be asked: the role the engine's line AND the authored line both give the word; the
+    // engine's own words for it (vowelled — the story's sentence is), the same-family roles NEITHER line names (the wrong options)
+    for (const u of Object.keys(corpus)) for (const g of corpus[u]) { try {
+      const ps = g.k.split(':'), rows = memo.get(ps[0] + ':' + ps[1] + ':' + ps[2]), ti = +ps[3] - 1; if (!rows) continue;
+      const e = (Murib.line(rows, ti) || {}).ar || '', rd = Illa346.read(e, g.w) || {}, ra = Illa346.read(g.a, g.w) || {};
+      if (!rd.role || !ra.role || rd.role.id !== ra.role.id || rd.role.id !== g.m) continue;
+      const S = Illa346.S(e), Sa = Illa346.S(g.a), fk = fam(rd.role), mr = (S.match(rd.role.re) || [''])[0].trim();
+      g.q = { role: rd.role.id, e, t: mr ? Illa346.frag(e, mr).replace(/[\s،.]+$/, '') : '', fam: fk,
+        sibs: fk ? R.filter(x => x.id !== rd.role.id && fam(x) === fk && !x.re.test(S) && !x.re.test(Sa)).map(x => x.id) : [],
+        off: OFF.test(H(e)) || OFF.test(H(g.a)), clash: /^فعل/.test(H(e)) };
+    } catch (err) {} }
     const topics = {}; for (const t of I.topics) if (GRAMMAR[t]) topics[t] = GRAMMAR[t].level || 0;
     return { probes, corpus, topics };
   }, inp);
