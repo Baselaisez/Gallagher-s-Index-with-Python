@@ -93,7 +93,9 @@ function pageOwner(items, asGiven) {
   const babNoOf = (s, head) => { const b = H(s); for (const [k, n] of BABNO) if (b.includes(k)) return n; const hw = String(head || '').normalize('NFC').split(/\s+/).slice(0, 2).join(' '); return HEADBAB[hw] || 0; };
   const normV = w => String(w || '').normalize('NFC').replace(/ـ/g, '').replace(/ٱ/g, 'ا').replace(/ْ/g, '').replace(/َ?ٰ/g, 'َ').normalize('NFC');
   const CASES = [['مرفوع', 'marfu'], ['منصوب', 'mansub'], ['مجرور', 'majrur'], ['مجزوم', 'majzum'], ['مبني', 'mabni']];
-  const caseOf = ar => { const b = H(ar); let best = null, at = 1e9; for (const [k, v] of CASES) { const i = b.indexOf(k); if (i >= 0 && i < at) { at = i; best = v; } } if (best === 'mabni' && /في محل (رفع|نصب|جر|جزم)/.test(b)) best = 'mabni:' + { 'رفع': 'marfu', 'نصب': 'mansub', 'جر': 'majrur', 'جزم': 'majzum' }[b.match(/في محل (رفع|نصب|جر|جزم)/)[1]]; return best; };
+  const caseOf = ar => { const b = H(ar); let best = null, at = 1e9; for (const [k, v] of CASES) { const i = b.indexOf(k); if (i >= 0 && i < at) { at = i; best = v; } } if (best === 'mabni' && /في محل (رفع|نصب|جر|جزم)/.test(b)) best = 'mabni:' + { 'رفع': 'marfu', 'نصب': 'mansub', 'جر': 'majrur', 'جزم': 'majzum' }[b.match(/في محل (رفع|نصب|جر|جزم)/)[1]];
+    else { const m = b.match(/مبني(?: على [^ ،.]+| لا يتغير اخره)?،? في محل (رفع|نصب|جر|جزم)/); if (m && best !== 'mabni' && !/ضمير[^،]*$/.test(b.slice(0, m.index)) && !/(الهاء|الكاف|الياء|الواو|الالف|النون|التاء)[^،]*$/.test(b.slice(0, m.index))) best = 'mabni:' + { 'رفع': 'marfu', 'نصب': 'mansub', 'جر': 'majrur', 'جزم': 'majzum' }[m[1]]; }   /* (v371-E) the word's own place, stated after «مبني», outranks an earlier case word that describes it: إذا «… مَنْصُوبٌ بِجَوَابِهِ، مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ نَصْبٍ» */
+    return best; };
   const signOf = ar => { const s = String(ar || '').normalize('NFC'); let m = s.match(/وَ?عَلَامَةُ (?:رَفْعِهِ|نَصْبِهِ|جَرِّهِ|جَزْمِهِ) ([^،.]+)/); if (m) return m[1].trim(); m = s.match(/مَبْنِيٌّ عَلَى ([^،.]+)/); return m ? 'مَبْنِيٌّ عَلَى ' + m[1].trim() : ''; };
   const out = [];
   state.uiLang = 'tr'; window.__QISSA_RENDER_SYNC = true;
@@ -152,6 +154,10 @@ function pageOwner(items, asGiven) {
           try { open('jadhr'); conjState.jadhr = r.w; renderJadhrOut(); const L = RootFinder.lab(r.w); if (L && L.r) { const rr = L.r;
               V.finder = { by: 'RootFinder · Sarf lab (root finder)', root: String(rr.root || '').replace(/\s+/g, ' ').trim(), form: rr.form || '', bab: rr.bab || '', babNo: babNoOf(rr.bab, L.headWazn), headWazn: L.headWazn || '', via: rr.via || '', weak: !!rr.weak, tier: Yaqin369.rootTier(L) || '', alts: (L.alts || []).slice(0, 3).map(a => typeof a === 'string' ? a : a.root || '') }; }
             else V.finder = { by: 'RootFinder · Sarf lab (root finder)', root: '', silent: true }; } catch (e) { R.err.push('jadhr ' + r.w + ': ' + String(e && e.message).slice(0, 120)); }
+          /* (v371-E) a verb the Jumla row gives no cell (kāna and its sisters): the root finder's own cell for the word stands in — the page shows it */
+          try { if (!cell) { const L2 = RootFinder.lab(r.w); const c2 = L2 && L2.r && L2.r.cell; if (c2 && c2.tense) { const t2 = String(c2.tense); V.tense = /majhulMazi|mazi/.test(t2) ? 'mazi' : /amr/.test(t2) ? 'amr' : 'mudari'; V.voice = /majhul/.test(t2) ? 'majhul' : 'maruf';
+              const pi = c2.person !== undefined ? c2.person : c2.i; if (typeof pi === 'number' && !/mansub|majzum/.test(t2)) V.sigha = t2 === 'amr' && pi < 6 ? pi + 7 : pi + 1; V.cellBy = 'RootFinder (the word\'s own cell)'; } } } catch (e) {}
+          const jamid = /جَامِد|جامد/.test(String((V.finder || {}).bab || ''));   /* (v371-E) a FROZEN verb (لَيْسَ، عَسَى، نِعْمَ، بِئْسَ — the finder says «جَامِدٌ») has no muḍāriʿ and no bāb */
           const F = V.finder || {}; V.root = F.root || V.root; V.form = F.form || ((FORM.find(x => x[0].test(String(V.wazn).normalize('NFC'))) || [])[1] || ''); V.babNo = F.babNo || 0; V.bab = F.bab || '';
           V.babBy = F.bab ? 'RootFinder (the shelf)' : '';
           // BabModel — a hint, Form I only
@@ -160,8 +166,9 @@ function pageOwner(items, asGiven) {
           // the conjugation lab: does the generator DRAW this verb's own form for its root, form and bāb? and how sure is it of the bāb?
           if (letters.length === 3 && V.form) { try { open('sarf'); conjState.root = letters; conjState.mulhaq = null; conjAutoPick(); const kn = conjState.known;
               conjState.form = V.form; let babSrc = '';
-              if (V.form === 'I') { if (V.babNo) { conjState.bab = V.babNo; babSrc = V.babBy; } else if (kn && kn.bab) { conjState.bab = kn.bab; babSrc = 'conjugation lab (the shelf)'; } else if (W.ml && W.ml.bab) { conjState.bab = W.ml.bab.top[0].no; babSrc = 'BabModel (hint) — the shelf is silent'; } }
-              if (V.form === 'I' && !V.babNo) { V.babNo = conjState.bab || 0; V.babBy = babSrc; }
+              if (V.form === 'I' && jamid) { babSrc = 'none — a frozen verb (جَامِدٌ)'; }
+              else if (V.form === 'I') { if (V.babNo) { conjState.bab = V.babNo; babSrc = V.babBy; } else if (kn && kn.bab) { conjState.bab = kn.bab; babSrc = 'conjugation lab (the shelf)'; } else if (W.ml && W.ml.bab) { conjState.bab = W.ml.bab.top[0].no; babSrc = 'BabModel (hint) — the shelf is silent'; } }
+              if (V.form === 'I' && !V.babNo && !jamid) { V.babNo = conjState.bab || 0; V.babBy = babSrc; }
               const o = document.getElementById('conjOut'); o.innerHTML = ''; renderConjOut();
               const cells = new Set(); o.querySelectorAll('td, .ts-chip, [lang=ar], b').forEach(el => String(el.textContent || '').split(/[\s\/،,:—-]+/).forEach(y => { if (/[ً-ْ]/.test(y)) cells.add(normV(y).replace(/^ا[َُِ]/, 'ا')); }));
               const surf = normV(r.w).replace(/[«»،.:!؟؛]/g, ''); const cands = [surf, surf.replace(/^[وف]َ/, '')]; for (const c0 of [...cands]) { cands.push(c0.replace(/^(?:لَ|لِ|سَ)/, '')); }

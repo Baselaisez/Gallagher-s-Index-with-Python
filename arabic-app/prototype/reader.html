@@ -56052,6 +56052,70 @@ I.read = function (lineAr, w0) { const out = r0.apply(this, arguments);
     return c; };
 })();
 /* ==== v371-E END ==== */
+/* ==== v371-E2 BEGIN · the owner's sentences (round 2, CLAUDE.md «v371-E2»): what the 85 TRAIN records of his first set showed the engines
+   cannot do, fixed by the books' rules — each with its control, measured on his gold AND on the shelf. No rule reads his gold. ==== */
+/* ── SentenceAnalyzer · the opener «وَاعْلَمْ أَنَّ» (owner sentences, v371-E round 2) ───────────────────────────────────────────────────────
+   The commentators' formula: a clause opened by «اِعْلَمْ» (with «وَ / فَ») and followed by «أَنَّ» is the IMPERATIVE «know that …» — its alif is the
+   hamzat al-waṣl, not the first person's «أَ» (Marāḥ: the amr of فَعِلَ يَفْعَلُ is «اِفْعَلْ»; the opener of every sharḥ). Bare text writes both alike;
+   the following «أَنَّ» settles it for the formula. The word is read as written «وَاعْلَمْ», then given back its typed letters. */
+const Open371 = (() => { const { N, B } = V370;
+  const OPEN = { "اعلم": "اِعْلَمْ", "واعلم": "وَاعْلَمْ", "فاعلم": "فَاعْلَمْ", "اعلموا": "اِعْلَمُوا", "واعلموا": "وَاعْلَمُوا", "فاعلموا": "فَاعْلَمُوا" };
+  const ANNA = /^(ان|أن|انه|أنه|انها|أنها|انهم|أنهم|انك|أنك|انما|أنما)$/;
+  /* the text with the formula written out, or null */
+  const write = text => { if (typeof text !== "string" || !/علم/.test(text)) return null;
+    const ws = text.split(/(\s+)/); let hit = false, first = true;
+    for (let k = 0; k < ws.length; k++) { const w = ws[k]; if (/^\s+$/.test(w) || !w) continue; const b = B(w);
+      if (first && OPEN[b] && !/[ًٌٍَُِْ]/.test(N(w))) { let n = k + 1; while (n < ws.length && /^\s*$/.test(ws[n])) n++; if (n < ws.length && ANNA.test(B(ws[n]))) { ws[k] = OPEN[b]; hit = true; } }
+      first = /[.:!؟؛،]$/.test(w); }
+    return hit ? ws.join("") : null; };
+  const A0 = SentenceAnalyzer.analyze;
+  SentenceAnalyzer.analyze = function (text) { const t = write(text); if (t === null) return A0.apply(this, arguments);
+    const rows = A0.call(this, t, ...Array.prototype.slice.call(arguments, 1));
+    try { const was = text.split(/\s+/).filter(x => stripAr(x).length); if (Array.isArray(rows) && rows.length === was.length) rows.forEach((r, i) => { if (r && OPEN[B(was[i])] && r.w !== was[i] && B(r.w) === B(was[i])) { r.typed371 = was[i]; r.w = was[i]; } }); } catch (e) {}
+    return rows; };
+  /* the Zabt lab (bare → full) keeps a word the text already vowels: the formula is handed to it written out */
+  const V0 = DabtEngine.vowel;
+  DabtEngine.vowel = function (text, mode) { if (mode !== "full") return V0.apply(this, arguments); const t = write(text); return t === null ? V0.apply(this, arguments) : V0.call(this, t, ...Array.prototype.slice.call(arguments, 1)); };
+  return { write, OPEN };
+})();
+/* ── Murib.line · a BUILT noun names its place (owner sentences, v371-E round 2) ─────────────────────────────────────────────────────────
+   «وَالْمَبْنِيُّ لَا يَظْهَرُ فِيهِ أَثَرُ الْعَامِلِ، وَيَكُونُ فِي مَحَلِّ رَفْعٍ أَوْ نَصْبٍ أَوْ جَرٍّ» (Shudhūr ch. 2; Qatr): where the line says the word is built and
+   the office it names fixes the case — after a jarr letter, fused («فِيمَا»، «مِمَّا»، «عَمَّا»، «بِمَا»، «لِهٰذَا»، «وَكَالَّذِي») or written apart, or as a muḍāf
+   ilayh — the line now states the place: «فِي مَحَلِّ جَرٍّ». A fused «فِيمَا / بِمَا …» the engine read as the letter alone is read as the letter and its
+   «مَا» in that place (the maṣdariyya's «مَا» with its verb make the maṣdar that stands there). «لِمَا» and «كَمَا» are left alone (لَمَّا، كَمَا). */
+(() => { const { N, B } = V370; const L0 = Murib.line;
+  const FUSED = /^[وف]?(?:(ب|ل|ك|في|عن|من)(ما|من|هذا|هذه|ذلك|ذا|تلك|الذي|التي|الذين|هؤلاء)|(مم|عم|فيم|بم)(ا|ن))$/;
+  const BUILT = /^[وف]?(ما|من|هذا|هذه|ذلك|ذا|تلك|الذي|التي|الذين|هؤلاء|هو|هي|هم|هما|هن|انا|أنا|نحن|انت|أنت|انتم|أنتم)$/;
+  const MAH = { ar: "فِي مَحَلِّ جَرٍّ", en: "in the place of jarr", tr: "mahallen mecrûr" };
+  const put = (L, why) => { const ar = String(L.ar || ""); if (/مَحَلِّ/.test(ar) || !/مَبْنِيٌّ/.test(ar)) return null;
+    const ar2 = ar.replace(/(مَبْنِيٌّ (?:عَلَى [^،.]+|لَا يَتَغَيَّرُ آخِرُهُ))/, "$1، " + MAH.ar); if (ar2 === ar) return null;
+    const o = Object.assign({}, L, { ar: ar2, mahall371: why }); if (L.tr) o.tr = String(L.tr).replace(/\s*$/, "") + " — " + MAH.tr; if (L.en) o.en = String(L.en).replace(/\s*$/, "") + " — " + MAH.en; return o; };
+  Murib.line = function (rows, i) { const L = L0.apply(this, arguments);
+    try { const r = rows && rows[i]; if (!L || !r) return L; const b = B(String(r.w || "")), ar = String(L.ar || ""), p = rows[i - 1];
+      if (b !== "لما" && b !== "كما" && b !== "كذلك" && b !== "كذا" && FUSED.test(b)) {
+        if (/^حَرْفٌ لَا مَحَلَّ لَهُ/.test(ar)) { const m = FUSED.exec(b), x = m[2] || ("م" + m[4]);
+          return Object.assign({}, L, { ar: "حَرْفُ جَرٍّ، وَ«" + (x === "ما" || x === "ما" ? "مَا" : x === "من" ? "مَنْ" : x) + "» مَبْنِيٌّ عَلَى السُّكُونِ " + MAH.ar + " بِهِ", tr: "cer harfi; «" + x + "» mebnîdir, mahallen mecrûr", en: "a jarr letter; «" + x + "» is built, in the place of jarr", mahall371: "fused" }); }
+        return put(L, "fused") || L; }
+      const prevJarr = p && p.kind === "particle" && TaalluqEngine.JARR.has(B(String(p.w || "")).replace(/^[وف](?=..)/, ""));
+      if (BUILT.test(b) && (prevJarr || /^[^،]*،[^،]*مُضَافٌ إِلَيْهِ|مَبْنِيٌّ [^،]+، مُضَافٌ إِلَيْهِ/.test(ar))) return put(L, prevJarr ? "afterJarr" : "mudafIlayh") || L;
+    } catch (e) {}
+    return L; };
+  Murib.line.inner369 = L0;
+})();
+/* ── DabtEngine (bare → full) · two sākins meet across a word: the first takes the kasra (owner sentences, v371-E round 2) ─────────────────
+   «إِذَا الْتَقَى سَاكِنَانِ … حُرِّكَ الْأَوَّلُ بِالْكَسْرِ» (Marāḥ; Shudhūr): a word that ends in a sukūn before a word that opens on the hamzat al-waṣl — «وَقَدِ
+   اسْتَشْكَلَ»، «فَحُرِّمَتِ الْخَمْرُ»، «قَدِ اسْتُعْمِلَ»; «مِنَ» takes the fatḥa before the article, the plural «ـهُمُ / ـكُمُ / ـتُمُ» the ḍamma. The engine did it for some
+   words («فَلَوِ الْتَزَمَ»); now for all, in the bare → full mode only (the shelf's endings keep the page's own). */
+(() => { const { N } = V370; const V0 = DabtEngine.vowel;
+  const WASL = w => /^(?:ٱ|ا(?![ًٌٍَُِّْ]))/.test(N(w || ""));
+  DabtEngine.vowel = function (text, mode) { const res = V0.apply(this, arguments); if (mode !== "full" || !res || !Array.isArray(res.words)) return res;
+    try { const W = res.words; for (let i = 0; i + 1 < W.length; i++) { const x = W[i], y = W[i + 1]; if (!x || !y || typeof x.out !== "string" || typeof y.out !== "string") continue;
+        const o = N(x.out); if (!/[ء-ي]ْ$/.test(o) || !WASL(y.out)) continue;
+        let z; if (/^(?:[وف]َ)?مِنْ$/.test(o) && /^ال/.test(N(y.out))) z = o.replace(/ْ$/, "َ"); else if (/(?:هُ|كُ|تُ)مْ$/.test(o) || /^(?:[وف]َ)?مُذْ$/.test(o)) z = o.replace(/ْ$/, "ُ"); else z = o.replace(/ْ$/, "ِ");
+        x.out = z.normalize("NFC"); x.wasl371 = true; } } catch (e) {}
+    return res; };
+})();
+/* ==== v371-E2 END ==== */
 // ── v366-D BEGIN · design: visuals that carry meaning (CLAUDE.md «v366-D»). Each picture reads data the app already keeps and is built when
 // its page opens; the door pays only a span in each level chip. CSS: «v366-D» at the end of the main <style>.
 function ladder366(lv){ const n = Math.min(6, Math.max(1, Math.round(+lv) || 1)); return `<span class="lad366" style="--n:${n}" data-lv="${n}" aria-hidden="true"></span>`; }
