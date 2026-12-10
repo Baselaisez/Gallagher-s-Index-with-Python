@@ -20481,3 +20481,120 @@ The owner (2026-12-10): «Turkish/English explanatories for Huruf al-Ma'ni and A
   Alfiyya texts ≈ 206 KB raw, the 64 lessons, the story links and questions, the Iẓhār texts); app.js 7,052,108 → 7,059,163 B raw, 2,054,141 → 2,056,102 B
   gzip (+2.0 KB). «v358 — speed: the Alfiyya course» passed here under load 5–7 (course page 58 ms / 132, unit 108 ms / 125): the unit now parses
   ALFTEXT371 on its first open and adds one block per run — to be read again on a quiet machine.
+
+## v371-F — al-Jāmī's al-Fawāʾid al-Ḍiyāʾiyya as a naḥw feeder: the source, a ledger joined to the Kāfiya, two rules (tag `f371`)
+
+The owner (2026-12-10): «Fawaid al-Diyaiyyah is also important feeder of engines and grammar resources OOP and ML». Jāmī's commentary on the Kāfiya
+(Molla Câmî), from the owner's shamela.org EPUB (Shamela 11370, ed. al-Rifāʿī). Worktree `qissa-fawaid` (tmp/f371, on top of tmp/s371 with v371-X),
+scratch `…/scratchpad/v371/f/` (PROGRESS.md is the trace). All new data is `pending-scholarly-review`; no received text, vowel, authored iʿrāb or gloss changed.
+- **Source.** `tools/authoring/fawaid_src.py` (the EPUB unpacked in its own folder, read with `python -I`) → `research/sources/fawaid-diyaiyya-jami-src.txt`
+  (851 e-text pages, house format `=== p. N (vol:page) [] ===`; README entry; the EPUB declares CC BY-NC-SA 3.0, the edition's rights to be checked
+  by the owner). The edited text begins at 1:163 (the editor's study before it). MAMZŪJ: the matn in “ … ”, the quotes not reliable.
+- **The toc** `content/rules/toc_fawaid.json`: 84 sections — the standalone “ X ” heads, verbatim at their page.
+- **The ledger** (`tools/ledger/fawaid_common.py`, `fawaid_ledger.py` → `content/rules/coverage_fawaid.json`, `research/book-coverage-2026-12-10.fawaid.md`).
+  One row per rule row of `coverage_kafiya.json` (131), the Kāfiya line located in Jāmī's TEXT (not only between the quotes): anchored on its longest
+  word, the line cut at «نحو» and to 14 words, kept only at score ≥ 0.85 with its head at the start and a span ≤ 10 × its length — **41 located**
+  (90 not: the shelf's Kāfiya lines are Ziya Sungur-oğlu's notebook wording, not the matn). A located row carries Jāmī's ruling sentence, his
+  parenthesized examples (terms and section names filtered), his reasons («لأن / لئلا / إذ …») and any khilāf sentence, all verbatim with the page;
+  the role our keyword table reads from the line; the Molla Câmî questions on that page. Probes: Jāmī's printed examples (unvowelled) and 21 hand
+  probes (`fawaid_hand_probes.json`, OUR vowels, never shown), run in the page by `fawaid_prove.js` / `fawaid_probe_eval.js` (the cache
+  `.fawaid-proof-cache.json`; `--no-prove` reuses it). Status: a probe that passes → applied; a hand probe that fails → ⚠; else the Kāfiya ledger's.
+  **All 131: applied 63 · noted 46 · not automatable 20 · open 2 · ⚠ 0** (the Kāfiya ledger had applied 56 / noted 53: seven rows now proved by
+  Jāmī's examples or the hand probes). Located 41: applied 18 · noted 21 · n-a 2. Jāmī's printed examples: 6 of 20 named (3 rows applied by them
+  alone); hand probes 20 of 21 — the miss **F:D88#h17 «خَيْرَ مَقْدَمٍ»** (the deputy of the mafʿūl muṭlaq, its verb dropped for a clue, Jāmī 1:310:
+  the engine says nothing of the dropped verb) stays a hand miss for the hoca and the engine.
+- **The Molla Câmî sheet** (`content/catechism/jami.json`, 80 Ottoman questions) joined to Jāmī's page by each question's Arabic quotes (exact letters
+  in a row, or locate ≥ 0.85), the sheet's order kept (−10 … +40 pages of the previous question): **44 of 80 placed**; rows on that page or the next
+  carry the question's number (`molla_cami`).
+- **Khilāf, named, never resolved.** 33 sentences where Jāmī names a school or a grammarian (عند البصريين / الكوفيين / سيبويه / المبرد / الأخفش …,
+  خلافا لـ …) over the whole book, 12 of them beside the Inṣāf masʾala on the same question (hand map `fawaid_khilaf_insaf.json`: masāʾil 4, 5, 13,
+  23, 39, 55, 72, 89, 91). Between the books (`fawaid_khilaf_books.json`, both sides verbatim): **FK1** what raises the khabar — Jāmī 1:279 «فمعنى
+  الابتداء عامل في المبتدأ والخبر، رافع لهما عند البصريين.» against Ibn ʿAqīl 1:200 «مذهب سيبويه وجمهور البصريين أن المبتدأ مرفوع بالابتداء وأن
+  الخبر مرفوع بالمبتدأ.» (the attribution differs; Inṣāf 5).
+- **Rules added** (block «v371-F BEGIN/END» after «v371-S END»; `Fawaid371.off = true` switches both off; a post-pass of `Murib.line`, `inner369` kept):
+  F1 `faKhabar` — the fāʾ in the khabar of a mubtadaʾ carrying a condition's sense (the Kāfiya «وقد يتضمن المبتدأ معنى الشرط فيصح دخول الفاء في
+  الخبر»; Jāmī 1:288–289: the الذي-family relative with a verb or a ẓarf ṣila, or كل + an indefinite with a verb): the line on «فَلَهُ» now opens
+  «الْفَاءُ زَائِدَةٌ فِي خَبَرِ الْمُبْتَدَإِ لِتَضَمُّنِهِ مَعْنَى الشَّرْطِ، وَ…». Controls silent: «زيد فله درهم», «الذي يأتيني له درهم», «جاء الذي أكرمني
+  فشكرته», «فيه / فيها» (في and فان / فلا / فما / فلم / فلن / فهل / فاذا / فاما excluded). On the shelf: 301 candidate sentences, 1 fire —
+  qisas-al-nabiyyin-1:4:s10 «الَّذِي خَلَقَنِي فَهُوَ يَهْدِينِ», which its author reads the same way. F2 `masdarSamai` — the seven heard maṣdars
+  (Jāmī 1:310–311 «ووجوبا سماعا نحو: سقيا ورعيا وخيبة وجدعا وحمدا وشكرا وعجبا»): a bare accusative one of them, no verb before it, reads
+  «مَفْعُولٌ مُطْلَقٌ لِفِعْلٍ مَحْذُوفٍ وُجُوبًا سَمَاعًا»; controls «حَمِدْتُ اللَّهَ حَمْدًا», «رَأَيْتُ عَجَبًا», «صَبْرًا جَمِيلًا» silent; the shelf: 10
+  sentences, 0 fires.
+- **«Neden?» proposals** `content/rules/fawaid_ilal.json`: 15 of Jāmī's reasons, verbatim with page and the Kāfiya row, status `proposed` —
+  nothing overwritten; the hoca chooses where one is clearer than ours.
+- **ML** `content/eval/fawaid_typed.jsonl`: 36 rows in the typed-corpus format (`by: "fawaid"`, `source.ledger: coverage_fawaid.json`, page,
+  `ruling` verbatim, `engine_ok`), Jāmī's own printed examples (unvowelled, `vowelled: false`); 16 carry only the generic «a case is named»
+  expectation. Not wired into any eval (the hoca first).
+- **A Kāfiya course — the plan only (not built).** The Alfiyya / Iẓhār pattern (`alfiyya_course.json`: units of verses, the commentator's line
+  `r`/`rp`, rulings, examples, shawāhid, story links, questions): (1) one unit per toc section (84 → about 60 units, the small ḥurūf sections
+  merged), the Kāfiya matn line as the «verse» (from Jāmī's “ … ”, located as in the ledger; the notebook's wording kept for the Ottoman reader
+  where the shelf has it); (2) Jāmī's ruling sentence as `r` with its page, his reason as the «Neden?» line (the 15 proposals first), the Molla
+  Câmî question (44 placed) as the Turkish question of the unit; (3) examples: Jāmī's printed examples, the corpus sentences the engines read with
+  the unit's role (the probe machinery of this ledger); (4) khilāf as the app's khilāf link (Inṣāf where mapped); (5) en + tr explanations per unit
+  by the v371-X pattern; levels 5–6 (after the Alfiyya course). The order and the merges for the hoca.
+- **Checks** (after «<<< v371-X (alf371)»): «v371-F — al-Jāmī's Fawāʾid joined to the Kāfiya …» — the source's 851 pages and header; every toc head,
+  located row's ruling / examples / reasons / khilāf, the 33 khilāf sentences, the between-the-books rows (both books) and the 15 proposals verbatim
+  at their page; the Kāfiya statuses inherited; pins (located ≥ 41, applied ≥ 18 of them, ⚠ ≤ 0, khilāf ≥ 33, ML ≥ 36, proposals ≥ 15, Molla
+  Câmî ≥ 44 of 80); every probe re-run with its verdict unchanged; F1 / F2 on Jāmī's examples, the controls, the off switch; F1 / F2 on the
+  shelf ≤ 1 line.
+- **Proved on** the naḥw subset (19 checks: the Kāfiya / Shudhūr / Qaṭr / Mughnī / al-Janā / Ibn ʿAqīl ledgers, Nahw342Engine, the roles against the
+  authored lines, v357, v368-ML / N, v371-S, v371-F; the locked v369 checks excluded) — all PASS; the DEV evals A/B against 08cf971 (`eval_typed.js`,
+  `eval_typed_ml.js --json`, `eval_roles.js --split dev`): every accuracy number identical (F1 / F2 touch none of their sentences).
+- **For the hoca.** (1) F1's span (the relative with a verb or a ẓarf ṣila, كل + indefinite + verb; Jāmī 1:288 also counts «النكرة الموصوفة
+  بهما» alone and the noun described by the relative — not taken: a bare indefinite + verb + fāʾ is too often something else) and its wording;
+  (2) F2's list is exactly Jāmī's seven; whether more heard maṣdars belong there (the Kāfiya's «نحو» leaves the list open); (3) «خَيْرَ مَقْدَمٍ» (F:D88#h17); (4) FK1 and the 33 khilāf sentences — which to show in the app; (5) the 15 «Neden?»
+  proposals; (6) the 36 ML rows (their roles are our keyword table's); (7) the 90 Kāfiya rows not located (the notebook's wording) — a matn
+  edition of the Kāfiya would join them.
+- **Engine gaps seen, not mended.** The engine reads «فَلَهُ دِرْهَمٌ» into the ṣila of الذي («وجملة يأتيني فله درهم صلة») — F1 names the fāʾ but the
+  clause line stays; «خَيْرَ مَقْدَمٍ»; the ṣifa mushabbaha (حَسَنُ الْوَجْهِ) not named as such on its line (the probe reads the fāʿil وجهه).
+
+## v371-D — design pass: the Ḥurūf course laid out, the explanation blocks read well, «About» in Settings (2026-12-10)
+
+The owner (2026-12-10): «Speed optimisation and design also matters» · «Design (with canva and figma)»; the standing rule «speed has to be most
+consumer friendly». Worktree `qissa-design` (tmp/d371), scratch `…/scratchpad/v371/d/`. The audit (ten screens at 390×844, tr light and en dark;
+findings, not images): `research/design-audit-2026-12-10.md`. Every screen looked at already met v351's rule (controls ≥ 44 px, nothing wider
+than the screen); the weaknesses were hierarchy, reading and RTL/LTR mixing — mostly in the pages content agents built (v371-S, v371-X).
+- **Code.** One JS block «v371-D BEGIN … END» right after «v371-S END (huruf371)»: `D371` (helpers + its CSS, injected on first use —
+  nothing added to the door's paint), `Huruf371.home` / `Huruf371.unit` REPLACED there (same data, strings, ids and data-* hooks as v371-S's;
+  if v371-S changes what a lesson shows, change it in the v371-D block), wrappers on `Alfiyya358.unit` and `Izhar351.unit` (after v371-X's),
+  `About371D` + strings `d371*` (en + tr). One CSS block «v371-D» after `/* v369-P end */`. One in-place token in `openDoorSettings340`
+  (`${About371D.html()}`, marked). Engines, data, received text untouched (`inventory.py --check`: 0 changed).
+- **The Ḥurūf course page.** The seven-line intro folded under the Alfiyya's «Bu ders nasıl çalışılır»; a legend «Motor neyi kontrol
+  edebilir» with the three states in three colours and their counts over the course (131 / 122 / 136); every particle a tile: its form
+  (larger), a 5 px bar of its senses by state (green = the engine tells it apart · gold = only the meaning decides · grey = not told apart),
+  «n mânâ / rafta 16.958» (thousands separated) — the four-line sentence of numbers moved into the tile's aria-label, whole; ✓ in the corner
+  when learned, the current lesson outlined.
+- **A lesson.** The form in a tile with Mughnī's pages, the shelf count, the bar and «n mânâ · motor … okuyor»; the title is shown only where
+  it differs from the form (أل was printed twice); our explanation with its tag on its own line; Mughnī's (and al-Janā's) lines as quotes with
+  a rule on their right and their page UNDER THEIR OWN RIGHT EDGE; the shelf in four numbers (rafta · mânâ söyledi · yazarla aynı · başka mânâ;
+  the full sentence is the list's label); every sense a fold (dot in its state's colour, the sense, the state in words, «hikâyelerden n»),
+  the first sense with a story sentence open — في's 11 senses no longer a 4,000 px wall; the examples on a tinted card; the check unchanged.
+- **The explanation blocks everywhere (v371-X).** (1) «açıklama bizimdir · hoca onayı bekliyor» trailed the text and its dashed frame broke
+  across two lines → its own line under the text (`.iz-mean > .iz-pend`, also the older «çeviri · …» tags). (2) Arabic inside a Turkish /
+  English explanation → `<span class="d371-a" lang="ar" dir="rtl">` (isolated, the Arabic face, 1.12em): only direct text nodes are wrapped,
+  textContent is identical; the Iẓhār card's STRING is left as v371-X builds it (its check compares the string) and wrapped once on the page.
+  (3) The Alfiyya's page captions under a verse / a ruling stand under the line's right edge. (4) The courses' folding summaries (flex boxes,
+  no browser triangle) got a turning chevron. (5) The story header's summary `text-wrap: balance` (no word alone on its second line).
+- **Copyright in the app** (the owner's instruction): Settings → «Hakkında / About»: «Qissa © 2026 Mehmet Beyazıt Mete (baselaisez). Tüm
+  hakları saklıdır. / All rights reserved.» and «the classical texts belong to their authors; the editions quoted as sources remain their
+  publishers'» (COPYRIGHT.md).
+- **Sizes (pubsplit of the tree, gzip -9):** core slice `d1-…` byte-identical (1,683,145 B / 508,817 gz — the same hash); every body slice
+  identical; `app.js` 7,095,695 → 7,113,352 B (2,067,438 → 2,071,554 gz: +4.1 KB, the block and its strings); hosted `reader.html` 421,012 →
+  422,391 B (94,586 → 95,019 gz: +0.4 KB, the CSS block). No font, no image, nothing at the door's first paint (the door's CSS gains one
+  `text-wrap` rule on a header hidden at the door; no layout shift).
+- **Speed (load 13–20 on 4 cores; report sizes and counts, not ms).** «v358 — speed» A/B against the tree before (SMOKE_AB_BASE=HEAD, 21
+  pairs): course page ×1.01, unit ×0.80 — PASS (against the release 1267701: ×1.10 / ×1.30, PASS). The Ḥurūf pages (scratch `hspeed*.js`,
+  split copies interleaved, 4× CPU, medians of 4): the course page's build 44 → 75 ms of script (101 tiles with a bar and a label; the number
+  formatter cached), its re-render to the frame 318 → 243 ms, the open to the frame 436 → 489 ms (another run 249 → 497: noise of the same
+  size); long tasks 4 → 5; a lesson (فِي) 289 → 261 / 345 → 376 ms with 288 → 370 nodes (the folds are in the DOM, laid out closed).
+  «v368-D», «v340 — the sheet frame», «v351 — the guided tour»: PASS on this tree (they failed once in a mixed subset at load 20 and passed on
+  both trees when run alone).
+- **Figma.** https://www.figma.com/design/bRTgThHCwin42bY8Pg0zUE — colour variables (Kâğıt), three components (particle tile, stat box, sense
+  row) and a first draft of the lesson; the Starter plan's MCP call limit ended the session before the draft's two collapsed instance heights
+  and the explanation's direction were fixed. Canva: not needed (no screen needed an illustration).
+- **Check.** «v371-D — the design pass» (after «<<< v371-X (alf371)»): the course page and a lesson in tr and en at 390 px (≥ 44 px,
+  nothing wide), legend 3 states summing ≥ 389, a bar and a full label on every tile, folds = senses, one open, examples = the lesson's, the
+  tag on its own line, the citation under the quote's right edge, the explanation's text unchanged; the Alfiyya U10's Arabic runs isolated with
+  the text unchanged; About in tr and en.
+- **Left for the owner:** Today's lesson collapsed row cuts its title in English and the goal line in both languages — the fix is a layout
+  choice (drop the goal line's «%0», which repeats the ring, or two-line head; the v340 pin on the first card's height then re-measured).
