@@ -285,3 +285,13 @@ def LIKE(key, subs, **over):
                 else: out[k2] = v2
             return out
     raise KeyError(key)
+def SEGLEX(t, i, lex):
+    """set the lex of a token's i-th segment (the lam of an oath's answer is «lam-qasam», not the opening lam PF gives)"""
+    t["segments"][i]["lex"] = lex
+    for k in ("en", "tr"): t["irab"][k] = t["irab"][k].replace("; The lam", "; the lam").replace("; Lâm", "; lâm")
+    return t
+def BI_HADHA(seat_ar, seat_en, seat_tr, p=None):
+    """بِهٰذَا: the ba and the demonstrative in jarr"""
+    return PART("بِهٰذَا", "bi", "الْبَاءُ حَرْفُ جَرٍّ، وَهٰذَا اسْمُ إِشَارَةٍ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ جَرٍّ" + seat_ar + ".",
+        "The ba is a jarr letter; «this», a demonstrative, built, in the seat of jarr" + seat_en + ".", "Bâ cer harfi; «hâzâ» işaret ismi, mebnî, mahallen mecrûr" + seat_tr + ".",
+        ["huruf-jarr", "asma-al-ishara-wa-sighuha"], pre=("bi",), s="hadha", spos="pron", p=p)
