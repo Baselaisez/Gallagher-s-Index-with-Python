@@ -75,7 +75,7 @@ S1 = [
   VERB("حَفِظَهَا", "hafiza", "m", enc="هَا", encref=KH, hid="هُوَ", ref=IM, cl=HALCL, p=".")]),
  SEN(8, "Nuʿaym ibn Ḥammād: I heard Ibn al-Mubārak; he said:",
      "Nuaym b. Hammâd: İbnü'l-Mübârek'i işittim; dedi ki:",
- [NOTE(NAME("نُعَيْمُ", "nuaym", "fail", note=NT), HEAD_DH[0], HEAD_DH[1], HEAD_DH[2]),
+ [NAME("نُعَيْمُ", "nuaym", "fail", note=tuple(a + b for a, b in zip(HEAD_DH, NT))),
   BN("raf", ("نُعَيْمُ", "Nuʿaym", "Nuaym")), NAME("حَمَّادٍ", "hammad-name", "mi", p=":"),
   VERB("سَمِعْتُ", "samia", "mtu", cl=(" — وَالْجُمْلَةُ مَقُولُ الْقَوْلِ الْمَحْذُوفِ", "; the clause is what the unsaid «said» says", "; cümle mahzûf «dedi»nin mekūlü")),
   NOUN("ابْنَ", "ibn", "maful", mudaf=True), NAME("الْمُبَارَكِ", "mubarak-name", "mi", p="،"),
