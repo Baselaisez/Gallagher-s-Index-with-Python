@@ -25861,6 +25861,34 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (over.length) throw new Error(sum + ' — over the pin / under the floor: ' + JSON.stringify(over.map(k => [k, res[k].n, res[k].diff.slice(0, 3)])));
     if (js.shelf.n !== P.shelf.n || js.shelf.agree !== P.shelf.agree || JSON.stringify(js.shelf.contra) !== JSON.stringify(P.shelf.contra) || js.shelf.n < 835) throw new Error('the shelf against R1: ' + JSON.stringify([js.shelf, P.shelf]));
   });
+  await check('v371-P — the conjugator\'s twins agree: every root of the shelf that sarfClassX classifies, through Form I\'s six bābs and Forms II–X, built by sarfDerive (every key: the fourteen ṣīghas, the governed cells, the participles, the maṣdar, the wazn, the note, the alternatives) and the passive the Sarf lab draws (conjMajhul368\'s two lists), against qissa_core/core_grammar/sarf/tasrif (tools/tasrif_agree.py)', async () => {
+    const os = require('node:os'), tmp = path.join(process.env.SMOKE_TRACE_DIR || os.tmpdir(), 'tasrif371-' + process.pid + '.jsonl');
+    const roots = await page.evaluate(() => { const s = new Set(); for (const st of STORIES) for (const e of Object.values(st.glossary || {})) if (e && typeof e.root === 'string' && e.root.trim()) s.add(e.root.trim()); return [...s].sort(); });
+    const fd = fs.openSync(tmp, 'w'); let n = 0;
+    for (let i = 0; i < roots.length; i += 150) {
+      const lines = await page.evaluate(rs => { const out = [], FORMS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'X'];
+        const lab = (cls, form, r) => { let pm = null, pu = null;   // conjMajhul368's two lists, without the HTML
+          try { if (!cls || !cls.rs || !r || !Array.isArray(r.mazi) || !Array.isArray(r.mudari)) return null;
+            if (form === 'I') { const pj = MaqsudEngine.majhul({ root: cls.rs.join(' '), cls: cls.type || 'sound' }, r); pm = pj && pj.mz; pu = pj && pj.md; }
+            else if (cls.type === 'sound' && !cls.x) { const hm = sjMajhul(r.mazi[0], true), hu = sjMajhul(r.mudari[0], false);
+              if (hm && hu && /َ$/.test(hm) && /^ي[ً-ْ]*ُ/.test(hu.normalize('NFC')) && /ُ$/.test(hu)) { pm = sjMazi14(hm.replace(/َ$/, '')); pu = sjMudari14('ُ', hu.normalize('NFC').replace(/^يُ/, '').replace(/ُ$/, '')); } }
+            if (!Array.isArray(pm) || !Array.isArray(pu) || pm.length !== 14 || pu.length !== 14 || pm.some(x => !x) || pu.some(x => !x)) return null;
+            return [pm, pu]; } catch (e) { return null; } };
+        for (const root of rs) { let cls = null; try { cls = sarfClassX({ root }); } catch (e) { cls = null; } if (!cls) continue;
+          for (const form of FORMS) for (const bab of (form === 'I' ? [1, 2, 3, 4, 5, 6] : [1])) { let d; try { d = sarfDerive(cls, form, bab); } catch (e) { d = { ok: false, reason: 'THROW ' + e.message }; }
+            out.push(JSON.stringify({ root, form, bab, d, p: d && d.ok ? lab(cls, form, d) : null })); } }
+        return out; }, roots.slice(i, i + 150));
+      fs.writeSync(fd, lines.join('\n') + '\n'); n += lines.length; }
+    fs.closeSync(fd);
+    const py = require('node:child_process').spawnSync('python3', ['tools/tasrif_agree.py', tmp], { cwd: path.resolve(__dirname, '..'), encoding: 'utf8', maxBuffer: 1 << 26 });
+    try { if (!process.env.SMOKE_TRACE) fs.unlinkSync(tmp); } catch (e) {}
+    if (py.status !== 0) throw new Error('tools/tasrif_agree.py: ' + (py.stderr || '').slice(-400));
+    const R = JSON.parse(py.stdout);
+    console.log(`      ${roots.length} roots, ${R.n} (root, form, bāb) items: the same ${R.same}, differ ${R.differ}`);
+    // measured 2026-12-10 (v371-P, round 2): 2,348 roots, 31,178 items (28,962 built, 20,706 with the lab's passive; 1.77 M cells) — 0 disagreements at the
+    // first run; pinned at 0. Where the page departs from the books the twin reproduces it (page_compat) and research/tasrif-hoca-v371.md names the book's form.
+    if (R.differ > 0 || R.n < 31000) throw new Error('differ ' + R.differ + ' of ' + R.n + ': ' + JSON.stringify(R.by_key) + ' ' + JSON.stringify(R.first.slice(0, 3)));
+  });
   await check('v371-P — the Qawāʿid checker from the new feeders: Mughnī\'s لَمْ / لَنْ / السِّين / سَوْفَ before a māḍī, قَدْ and هَلْ out of their domain, the Lāmiyya\'s past passive written with a vowel before its alif — every cite verbatim at its printed page, every seeded wrong sentence caught, every book control silent, and no alarm of the new checks on any authored sentence of the shelf', async () => {
     const fsx = require('fs'), R = p => path.join(__dirname, '..', p);
     const SRC = { mughni: fsx.readFileSync(R('research/sources/mughni-al-labib-src.txt'), 'utf8').split('\n'), lamiyya: fsx.readFileSync(R('research/sources/lamiyyat-al-afal-bahraq-src.txt'), 'utf8').split('\n') };

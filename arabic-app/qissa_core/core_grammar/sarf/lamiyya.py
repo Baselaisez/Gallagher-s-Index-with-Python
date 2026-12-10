@@ -181,12 +181,19 @@ class MafalaBuilder:
     letters (lam:L1194, p. 217).  A root with a weak letter is left to the books (``None``).  The hamza takes its seat as the
     page's ``sjSeatHamza`` gives it (the shared spelling rules, :func:`qissa_core.orthography.seat`)."""
 
+    #: ``page_compat=False``: a doubled root takes the idghām the books write — مَحَبَّة، مَذَمَّة، مَضَنَّة (Lāmiyya lam:L1129 «… مذمة منسك
+    #: مضنة البخلا», p. 204); the page builds مَحْبَبَة (research/tasrif-hoca-v371.md)
+    def __init__(self, page_compat: bool = True) -> None:
+        self.page_compat = page_compat
+
     def build(self, root: RootLike) -> Optional[Built]:
         r = letters3(root)
         if r is None or any(_weak(c) for c in r):
             return None
         f, a, l = r
         w = "مَ" + f + "ْ" + a + "َ" + l + "َةٌ"
+        if not self.page_compat and a == l:
+            w = "مَ" + f + "َ" + a + "َّ" + "ةٌ"
         if "ء" in w:
             w = seat(w)
         return Built(nfc(w), CITES["mafala"])
@@ -230,9 +237,31 @@ class PassiveVowelRule:
     الماضي «ضُمَّ أَوَّلُهُ وَكُسِرَ مَا قَبْلَ آخِرِهِ، وَيُضَمُّ الثَّانِي مَعَ التَّاءِ الزَّائِدَةِ وَالثَّالِثُ مَعَ هَمْزَةِ الْوَصْلِ» — نُصِرَ، تُعُلِّمَ، اُسْتُخْرِجَ;
     المضارع «ضُمَّ أَوَّلُهُ وَفُتِحَ مَا قَبْلَ آخِرِهِ» — يُنْصَرُ.  The person suffixes are stepped over; a madd alif carries no vowel of its own,
     so the vowel goes on the letter before it (which is why the hollow past needs R4).  The naqis passive ends on an alif maqṣūra.
+
+    ``page_compat`` (default True) reproduces the page, which feeds this builder to its recognition indexes.  Two of its outputs are not
+    the books' (research/tasrif-hoca-v371.md, for the engines agent to fix in the page); ``page_compat=False`` writes the books' form:
+    * the passive muḍāriʿ of the hollow (and of IV / X hollow): يَبِيعُ → page يُبِيَعُ, book يُبَاعُ — the ʿayn's long vowel after naql becomes the
+      alif of the fatḥa (Maqṣūd L865 «مضارع مجهول؛ يُقَالُ يُقَالَانِ …»; ʿIzzī L134 «وَيُقَالُ لَهُ الْأَصَمُّ»);
+    * the passive māḍī of the nāqiṣ: رَمَى → page رُمِى, book رُمِيَ (Maqṣūd L902 «ماضى مجهول؛ غُزِيَ غُزِيَا …»).
     """
 
+    def __init__(self, page_compat: bool = True) -> None:
+        self.page_compat = page_compat
+
     def build(self, cell: str, past: bool) -> Optional[str]:
+        v = self._build(cell, past)
+        if self.page_compat or not isinstance(v, str):
+            return v
+        return self.book_form(v, past)
+
+    @staticmethod
+    def book_form(v: str, past: bool) -> str:
+        """The books' spelling of what the vowel rule built (see the class doc)."""
+        if past:
+            return nfc(re.sub("\u0650[\u0649\u0627]\Z", "\u0650\u064a\u064e", v))   # رُمِى، دُعِا → رُمِيَ، دُعِيَ
+        return nfc(re.sub("[\u064f\u0650][\u0648\u064a]\u064e(?=[\u0621-\u064a][\u064b-\u0652]*\Z)", "\u064e\u0627", v))   # يُبِيَعُ → يُبَاعُ
+
+    def _build(self, cell: str, past: bool) -> Optional[str]:
         M = _marks(cell)
         if len(M) < 3:
             return None

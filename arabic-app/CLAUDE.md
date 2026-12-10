@@ -20662,3 +20662,19 @@ story examples as the stories write them, en + tr in the notes' Turkish):
   masdar, ism-fail, sifa-mushabbaha. Check «v371-P — the Lāmiyya's grammar notes». Inventory: 3 notes added, 0 irab / gloss hashes changed.
 - **For the hoca.** The three notes' wording; whether the qiyās of R1 should also be shown on the ʿIzzī's bāb lines in the reader; R3's doubled root
   (مَحْبَبَة) above; the khilāf on «قَدْ لَا» (Mughnī's «الْمُثبت» is applied as categorical).
+
+**Round 2 · the conjugator's twin (v371-P, 2026-12-10).** `qissa_core/core_grammar/sarf/tasrif/` is the Python twin of `sarfDerive` (with
+`sarfDerive0/1/X`, `sjGemJazm334`, `sjLafifMafruq`, `sjSeatHamza` + `HamzaEngine.laterSeat`, `sjQalbTwo`, `nakilClass` / `sarfClassX`) and of what
+the Sarf lab draws for the passive (`conjMajhul368` → `MaqsudEngine.majhul` / `.seat` for Form I; the vowel rule over the sound augmented forms).
+One responsibility per class (`Endings`, `RootClassifier`, `FormIConjugator`, `AugmentedConjugator`, `NunOfVII`, `DoubledJussive`, `LafifMafruq`,
+`HamzatedAndLafif`, `HamzaSeat`, `TwoHamzas`, `MaqsudSeat`, `LabPassive`, behind `Conjugator`); the heard forms are `tasrif/heard.py` (generated once
+from `SJ_HEARD_X` — keep the two in step). Check «v371-P — the conjugator's twins agree» (`tools/tasrif_agree.py`): every root of the shelf
+`sarfClassX` classifies (2,348) × Form I's six bābs and II–X = 31,178 items (28,962 built, 20,706 with the lab's passive, 1.77 M cells), every key
+compared — **0 disagreements at the first run**, pinned at 0 (a deliberate break of one builder showed 3,542). Unit tests `test_tasrif.py` (12):
+the books' model verbs class by class, and the shelf's 2,025 stored paradigms rebuilt — 1,968 equal cell for cell, 56 by the seat / final-alif
+spellings the page's audit tolerates, 1 by اِدَّخَرَ / اِذَّخَرَ (both in Marāḥ L549). **The page's departures from the books are not copied silently:**
+`research/tasrif-hoca-v371.md` — the vowel rule's passive muḍāriʿ of the hollow (يُبِيَعُ; book يُبَاعُ, Maqṣūd L865), its passive māḍī of the nāqiṣ
+(رُمِى; book رُمِيَ, Maqṣūd L902), R3's مَحْبَبَة (book مَحَبَّة, Lāmiyya lam:L1129 p. 204); `PassiveVowelRule(page_compat=False)` and
+`MafalaBuilder(page_compat=False)` write the book's form, the default reproduces the page (the engines agent fixes the page). The inventory
+(`research/oop-core-inventory-2026-12-10.md`) is updated (whole twins 6, partial 4, none 98) and carries the plan for the first naḥw twin:
+`CaseEngine.claim` with `SignEngine.classify`, on the page's own rows, measured per token by rate371 and against the authored iʿrāb lines.

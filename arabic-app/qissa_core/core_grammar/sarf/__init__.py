@@ -7,6 +7,7 @@ from ...memory_store.lexicon import Lexicon
 from .analyzer import Analyzer, Reading
 from .bab import BabLookup, ShelfIndex, attested
 from .deducer import Meaning, SemanticDeducer
+from .tasrif import Conjugator, RootClassifier
 from .lamiyya import HollowPassive, Lamiyya, MafalaBuilder, MasdarQiyas, MudariQiyas, PassiveVowelRule
 from .derivation import Derivation, Deriver, Step
 from .orthography import fold, seat
@@ -44,6 +45,6 @@ class Sarf:
         return self.deducer.deduce(reading) if reading else None
 
 
-__all__ = ["Analyzer", "BabLookup", "Derivation", "Deriver", "HollowPassive", "Lamiyya", "LawTable", "MafalaBuilder", "MasdarQiyas",
+__all__ = ["Analyzer", "BabLookup", "Conjugator", "RootClassifier", "Derivation", "Deriver", "HollowPassive", "Lamiyya", "LawTable", "MafalaBuilder", "MasdarQiyas",
            "Meaning", "MudariQiyas", "PassiveVowelRule", "PhonologicalRule", "Reading", "Root", "Sarf", "SemanticDeducer",
            "ShelfIndex", "Step", "Wazn", "attested", "fold", "seat"]
