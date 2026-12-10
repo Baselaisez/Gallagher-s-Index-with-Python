@@ -959,3 +959,35 @@ Pages run 47385588029 succeeded: v370 is live. CI is green on `0d33210` and `108
 - **Where they disagree:** a main source (book, story, ledger) wins. Every disagreement is listed for the hoca, never applied.
 - **Speed:** the list is loaded lazily, outside the core slice, within the size budget. All speed checks green.
 - **Licence:** calima-msa-r13 is GPL v2. Whether a list derived from it may ship in the app is the owner's decision. Until then it is used only at build time and for training.
+
+## 2026-12-10 06:22 UTC — week 1 started: three agents (testing, engines, sources); scheduled trace back on
+
+**Owner, 2026-12-04 (after the last entry):**
+- «Feeding from Camel words vocabulary and taking verbs into our tasrif/conjugator engines can be also a task for the next week I think» — planned.
+- «No more check needed. It is ok for this week» — I stopped watching PR #1's checks.
+
+**Owner, 2026-12-10:** «Go on».
+- The week's plan has started. The scheduled trace is enabled again.
+- Old worktrees cleaned: qissa-audit, qissa-feed2, qissa-why and `v369/only` removed, all merged and clean. Disk free 3.3 → 4.4 GB.
+- Asked the owner for:
+  - the sentences due on the 10th;
+  - the two blocked hosts, al-maktaba.org and shamela.org. This session is on «Default», and the environment saved for the repository cannot be switched to while the session runs. The owner may add the hosts in Settings, or ask me to propose them for «Default».
+
+**Running** (all three local, nothing pushed):
+- **v371-T, testing** (`/home/user/qissa-speed`, tmp/t371, scratch `v371/t/`):
+  - `6524aef`: the ṣarf agreement check. The JS and Python analyzers were compared over 30,658 words. The first measure gave 21 root and 1 wazn disagreements, 512 JS-only and 19 Python-only. After porting the missing twin rules: **0 disagreements**, both read 10,281.
+  - `79356ee`: eleven error counts turned into rate pins at the measured fraction (rate371).
+  - The shard runner is written; its proof and the speed A/B are still to do.
+- **v371-E, engines** (`/home/user/qissa-feed1`, tmp/e371, scratch `v371/e/`), in trial, not committed:
+  - taʿalluq contradictions / exact 294 / 265 → **240 / 211**, agreements 993 → 1,047, no new contradiction. This is now under the pre-Shudhūr pins 244 / 215.
+  - litMd 56 → **44**, under the old 45.
+  - «مَا» wrong 59 → **55**, under the old 58; none lost.
+  - bāb: +70 roots attested in our own books and on the vowelled shelf (no camel data) → gate's shuffle **62.15**, three-shuffle mean **62.72**. The pin of 62.8 is not yet reached.
+- **v371-S, sources** (`/home/user/qissa-sarf`, tmp/s371, scratch `v371/s/`):
+  - `005f701`: Lāmiyyat al-Afʿāl (Baḥraq's al-Sharḥ al-Kabīr, Shamela 133416). The source text, a ledger of 116 anchors (applied 63, ⚠ 2, open 29) and rules R1–R4.
+  - The Ḥurūf al-Maʿānī course has started: 37 en / tr texts drafted.
+
+**Found wrong, plainly:**
+- v371-S's rule R4, a global passive wrapper, lowered the locked vowelling floor in «v369-T roles» (3316 < 3319). It was rescoped to Lāmiyya only.
+- But v371-S ran the locked-set checks during development. Its brief said not to read the locked sets, but did not name the two checks.
+- I told it to stop and to prove R4 on the DEV evals. The locked checks run once, in the whole suite.
