@@ -26173,7 +26173,12 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     // Fil371 («a verb by its SEAT and its SHAPE»), the line right: تَعَاوَرُهُ (muallaqat-antara 8:s4), عِمْرَانَ via «بِنْتُ» read as a verb (zakariyya-wa-yahya
     // 1:s2), عَارُوهَا (marah 1:s3), أَيَّمَا (muallaqat-al-harith 6:s1), وَرَبَّكُمْ ×2 (qisas-al-nabiyyin-4 43:s6, 44:s7) — reported for the engines agent,
     // NOT absorbed silently: they are named here and the listing below must find each disagreement judged. Measured: 1,216 / 83,064 (was 1,165 / 80,181).
-    const rg = rate371('the claim against the authored lines: disagree', G.disagree, G.judged, [1216, 83064]); if (rg) throw new Error(rg + ' ' + JSON.stringify(G.by_pair));
+    // (v371-K, 2026-12-10) THE SIX ARE CLOSED by guards in Fil371 that state rules (check «v371-K — the verb rule's guards», each with its controls and the
+    // switch Fil371.noK; the records keep their history in the triage file, `closed`): the built past's fatḥa before a pronoun (تَعَاوَرُهُ), the doer's tāʾ not shown
+    // on a word that is the lexicon's noun letter for letter (بِنْتُ → عِمْرَانَ), the doer a verb still owes is a noun's seat (عَارُوهَا), no seat + a never-met root
+    // (أَيَّمَا), a lexicon noun behind its pronoun (وَرَبَّكُمْ ×2). سَفِهَ / فَسَقَ stay (the engine right, the older line wrong — the owner's). Re-measured on the
+    // merged shelf with al-Nadwī 126–128 (1,218 / 83,257 before the guards): 1,212 / 83,257 — the pin lowered to the measured fraction.
+    const rg = rate371('the claim against the authored lines: disagree', G.disagree, G.judged, [1212, 83257]); if (rg) throw new Error(rg + ' ' + JSON.stringify(G.by_pair));
     /* every disagreement is a judged record: the pin's own list (research/case-hoca-v371.json, the 1,165 of 4a35f67) or the v371-J triage (today's records,
        the older shelf's explained ones) — a NEW disagreement fails here even under the rate */
     const RJ = f => JSON.parse(fs.readFileSync(path.join(path.resolve(__dirname, '..'), f), 'utf8')), T371 = RJ('research/story-audit-triage-delta-case371.json');
@@ -26289,6 +26294,28 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
   });
   // <<< v371-E4
   // >>> v371-G — the merged shelf's eight engine misses, fixed at their rule (CLAUDE.md «v371-G»)
+  await check('v371-K — the verb rule\'s guards (Fil371, the six regressions the case gauge named): a built past keeps its fatḥa before a pronoun («تَعَاوَرُهُ» is no تَعَاوَرَ + هُ — ʿAntara 8:s4; «فَضَحِكَ» is no فَضَحَ + كَ), a word that is a noun of the lexicon letter for letter does not show the doer\'s tāʾ («مَرْيَمُ بِنْتُ عِمْرَانَ» — Zakariyyā 1:s2), a lexicon noun behind its pronoun stays a noun before a guess («وَرَبَّكُمْ» — Qiṣaṣ 4, 43:s6), the doer a verb still owes is a noun\'s seat («يَطْغَى فِي الرِّوَايَاتِ عَارُوهَا» — Marāḥ 1:s3), a root the shelf never met is not read with no seat («أَيَّمَا» — al-Ḥārith 6:s1); controls: وَصَبَّرَهُمْ، وَقَدْ رَجَّحَهُ، فَقُلْتُ، رَجَّحُوهُ / عَادُوهُ with no seat stay verbs; Fil371.noK = the page as v371-E4 left it', async () => {
+    const r = await page.evaluate(() => { const sig = x => [x.kind, x.cell ? x.cell.tense + ':' + x.cell.i + ':' + (x.cell.form || '') : '', x.fil371 ? x.fil371.by + '/' + x.fil371.seat : '', x.__verbSure ? 'sure' : ''].join('|');
+      const both = (t, i, claim) => { const run = off => { Fil371.noK = off; try { const rows = SentenceAnalyzer.analyze(t); let c = ''; if (claim !== undefined) { try { c = (CaseEngine.claim(rows, claim) || {}).k || ''; } catch (e) { c = 'ERR'; } } return sig(rows[i]) + (claim !== undefined ? ' ⇒ ' + c : ''); } finally { Fil371.noK = false; } }; return [run(false), run(true)]; };
+      return { antara: both('إِذْ لَا أَزَالُ عَلَى رِحَالَةِ سَابِحٍ نَهْدٍ تَعَاوَرُهُ الْكُمَاةُ مُكَلَّمِ', 7, 7), zak: both('وَكَانَتْ مَرْيَمُ بِنْتُ عِمْرَانَ فِي كَفَالَتِهِ وَهِيَ صَغِيرَةٌ', 2, 3),
+        marah: both('وَيَقْوَى فِي الدِّرَايَاتِ دَارُوهَا وَيَطْغَى فِي الرِّوَايَاتِ عَارُوهَا', 7), marahBare: both('ويقوى في الدرايات داروها ويطغى في الروايات عاروها', 7),
+        harith: both('أَيَّمَا خُطَّةٍ أَرَدْتُمْ فَأَدُّوهَا إِلَيْنَا', 0), rabb: both('اعْبُدُوا اللهَ رَبِّي وَرَبَّكُمْ', 3),
+        dahika: both('فَضَحِكَ الرَّجُلُ', 0), ittaba: both('رَبَّنَا آمَنَّا بِمَا أَنْزَلْتَ وَاتَّبَعْنَا الرَّسُولَ', 4),
+        sabbar: both('وَصَبَّرَهُمْ عَلَى الْبَلَاءِ', 0), rajjaha: both('وَقَدْ رَجَّحَهُ الشَّيْخُ', 1), qultu: both('فَقُلْتُ لَهُ', 0), waw: both('رجحوه على غيره', 0), wawV: both('رَجَّحُوهُ عَلَى غَيْرِهِ', 0), adu: both('عادوه وحاربوه', 0),
+        seam: ['تَعَاوَرُهُ', 'تَعَاوَرَهُ', 'رَدَّهُ', 'ضَرَبْنَهُ', 'ضَرَبُهُ', 'ضَرَبِهِ'].map(w => Fil371.derive(w).filter(c => /mazi/.test(c.tense)).map(c => c.cell).join(',')) }; });
+    const bad = [], want = (k, on, noK) => { if (r[k][0] !== on || (noK !== undefined && r[k][1] !== noK)) bad.push(k + ' ' + JSON.stringify(r[k])); };
+    /* the six, each with the page as v371-E4 left it (the guard bites) */
+    want('antara', 'verb||| ⇒ raf', 'verb|mazi:0:تَعَاوَرَ|rule/shape138|sure ⇒ mabni');
+    want('zak', 'verb|mazi:12:بِنْتُ|| ⇒ jarr', 'verb|mazi:12:بِنْتُ||sure ⇒ nasb');
+    want('marah', 'noun|||', 'verb|mazi:2:عَارُوا|rule/shape|sure'); want('marahBare', 'noun|||', 'verb|mazi:2:عَارُوا|rule/shape|sure');
+    want('harith', 'verb|||', 'verb|mazi:1:أَيَّمَا|rule/shape138|sure'); want('rabb', 'verb|||', 'verb|mazi:0:رَبَّ|rule/shape138|sure');
+    /* what the seam's rule returns besides: the reading the wrong cell was hiding */
+    want('dahika', 'verb|mazi:0:ضَحِكَ|rule/shape138|sure', 'verb|||'); want('ittaba', 'verb|mazi:13:اِتَّبَعْنَا|rule/atf|sure', 'verb|mazi:0:اِتَّبَعَ|rule/atf|sure');
+    /* controls: v371-E4's readings stand, guards on or off */
+    for (const [k, v] of [['sabbar', 'verb|mazi:0:صَبَّرَ|rule/shape138|sure'], ['rajjaha', 'verb|mazi:0:رَجَّحَ|rule/qad|sure'], ['qultu', 'verb|mazi:12:قُلْتُ||sure'], ['waw', 'verb|mazi:2:رَجَّحُوا|rule/shape|sure'], ['wawV', 'verb|mazi:2:رَجَّحُوا|rule/shape|sure'], ['adu', 'verb|mazi:2:عَادُوا|rule/shape|sure']]) want(k, v, v);
+    if (JSON.stringify(r.seam) !== JSON.stringify(['', 'تَعَاوَرَ', 'رَدَّ', 'ضَرَبْنَ', '', ''])) bad.push('seam ' + JSON.stringify(r.seam));
+    if (bad.length) throw new Error(bad.join(' · '));
+  });
   await check('v371-G — SignEngine: the five verbs\' yāʾ after a doubled letter (أَنْ تَرُدِّيهِ — NFC writes the kasra before the shadda; Shudhūr l. 48, 51, 54), a name in jarr wearing its fatḥa (بِطَرَسُوسَ، بِمَنْبِجَ — the fatḥa is the diptote\'s sign, Shudhūr l. 30; لِعُقْبَةَ — the lexicon\'s name behind a fused jarr letter, ʿalamiyya + the tāʾ), فَم without its mīm annexed (مِنْ فِيهِ, Shudhūr l. 34) — the shelf\'s own tokens read right, and the controls do not move: the weak-final verb that shows its fatḥa (أَنْ يُصَلِّيَ، يُسَمِّيَهُ), يَرْمِي in rafʿ, a declinable name in jarr (بِمُحَمَّدٍ، زَيْدٍ), the annexed name (بِأَحْمَدِكُمْ), the preposition فِيهِ, فِيَّ (the speaker\'s yāʾ), فَمِهِ', async () => {
     const r = await page.evaluate(() => { const C = (w, o) => { const c = SignEngine.classify(w, o); return c ? c.cls : null; };
       const tok = (id, n, sid, i) => { const st = STORIES.find(x => x.id === id), ch = st && st.chapters.find(c => String(c.n) === String(n)), sen = ch && ch.sentences.find(x => x.id === sid); if (!sen) return 'missing';

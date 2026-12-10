@@ -49,7 +49,14 @@
   "pin_before": [
    1165,
    80181
-  ]
+  ],
+  "after_v371K": {
+   "all": [
+    1212,
+    83257
+   ],
+   "note": "the merged shelf with al-Nadwī 126–128 (ef1041a: 1,218 / 83,257 — the chapters add 193 judged tokens and 2 disagreements, both judged E above: 128:s2:1 أَبْعَدَ, 128:s3:15 إِذًا) and the six Fil371 regressions closed (older.closed_v371K)"
+  }
  },
  "note": "Today's 58 disagreements (the twenty imports 39, al-Nadwī 113–125 19), each read against its sentence. 17 were the author's: one slip of the import kit used twice — the kit opens a line for a fused وَ / فَ with the letter's function and the stem («الْوَاوُ عَاطِفَةٌ، وَلَا …») and the author wrote the letter (or the stem) into the line again, so one letter was named twice, often with two functions («الْوَاوُ عَاطِفَةٌ، وَلَا الْوَاوُ حَالِيَّةٌ»), or the stem twice («وَقَدْ قَدْ حَرْفُ تَحْقِيقٍ»). The same slip stood on 43 lines of the twenty imports in all; every one is corrected by imports371_common.own_letter() (the author's own opening kept, the kit's dropped; a doubled stem written once) — ar / en / tr together, nothing else in any token moved. After the correction 13 of the 17 agree; 4 still differ and are judged K («لَمَّا» ẓarf or letter, «إِذَا» of surprise ×2, «وَمَا عَلَيَّ» question or negation), and two corrected lines that had agreed only by the accident of the doubled opening now differ (mubariz 1:s10 «وَإِذَا» K; hammad 1:s7 «فَمَا» E). The other 41: 37 E, 4 K. Final: 47 on today's content, 38 E and 9 K, none undecided. The older shelf moved 1,165 / 80,181 → 1,169 / 80,209 between the pin (4a35f67) and the merged tree: see «older». No older story was edited.",
  "records": [
@@ -1379,6 +1386,46 @@
     "old": "الْفَاءُ عَاطِفَةٌ، وَمَا الْفَاءُ عَاطِفَةٌ، وَمَا حَرْفُ نَفْيٍ مَبْنِيٌّ عَلَى السُّكُونِ لَا عَمَلَ لَهُ.",
     "new": "الْفَاءُ عَاطِفَةٌ، وَمَا حَرْفُ نَفْيٍ مَبْنِيٌّ عَلَى السُّكُونِ لَا عَمَلَ لَهُ."
    }
+  },
+  {
+   "engine": "case371",
+   "key": "al-sira-al-nabawiyya-nadwi:128:s2:1",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "128",
+   "sen": "s2",
+   "tok": 1,
+   "word": "أَبْعَدَ",
+   "engineClaim": "mabni",
+   "authored": "nasb",
+   "judged": "E",
+   "verdict": "E",
+   "why": "«فَكَانَ أَبْعَدَ عَنْ تُهْمَةِ الْأَعْدَاءِ»: the khabar of «كَانَ», an elative (أَفْعَل, a diptote by the waṣf and the verb's weight) in naṣb, read by the engine as a past verb of Form IV (built on the fatḥa); the line is right — the same class as the seven elatives of al-Nadwī 113–125 above",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 8481,
+    "ar": "ووصف أصلى ووزن أفعلا ... ممنوع تأنيث بتا كأشهلا"
+   },
+   "wave": "v371-K (al-Nadwī 126–128, v371-N2 round 4)"
+  },
+  {
+   "engine": "case371",
+   "key": "al-sira-al-nabawiyya-nadwi:128:s3:15",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "128",
+   "sen": "s3",
+   "tok": 15,
+   "word": "إِذًا",
+   "engineClaim": "mabni",
+   "authored": "harf",
+   "judged": "E",
+   "verdict": "E",
+   "why": "«وَلَا تَخُطُّهُ بِيَمِينِكَ إِذًا لَارْتَابَ الْمُبْطِلُونَ» (al-ʿAnkabūt 29:48): «إِذًا» written with tanwīn is the particle of answer and requital, here before a past verb and governing nothing (the line: «حَرْفُ جَوَابٍ وَجَزَاءٍ مُهْمَلٌ»); the engine reads it as the adverb «إِذَا», a built NOUN — the same misreading as the clause record 128:s3:17 in research/story-audit-triage-delta-sira.json; the line is right",
+   "cite": {
+    "file": "research/sources/shudhur-al-dhahab-src.txt",
+    "line": 256,
+    "ar": "و«إِذَنْ» إِنْ صُدِّرَتْ وَكانَ الْفِعْلُ مُسْتَقْبَلًا"
+   },
+   "wave": "v371-K (al-Nadwī 126–128, v371-N2 round 4)"
   }
  ],
  "corrected_other": [
@@ -1771,6 +1818,12 @@
      "file": "research/sources/sharh-ibn-aqil-src.txt",
      "line": 10103,
      "ar": "وأشار بقوله كذلك نحو تتجلى واستتر إلى أن الفعل المبتدأ بتاءين مثل تتجلى يجوز فيه الفك والإدغام فمن فك وهو القياس نظر إلى أن المثلين مصدران ومن أدغم أراد التخفيف فيقول أتجلى فيدغم أحد المثلين في الآخر فتسكن إحدى التاءين فيؤتى بهمزة الوصل توص"
+    },
+    "closed": {
+     "wave": "v371-K",
+     "date": "2026-12-10",
+     "guard": "the seam: a built past keeps its fatḥa before a pronoun (ضَرَبَهُ) — a written ḍamma there is another word's; Fil371.agree let any vowel stand on the letter before the pronoun",
+     "now": "agrees again (raf)"
     }
    },
    {
@@ -1791,6 +1844,12 @@
      "file": "research/sources/shudhur-al-dhahab-src.txt",
      "line": 30,
      "ar": "أَحَدُهَا: مَا لَا يَنْصَرِفُ، فَإِنَّهُ يُجَرُّ بِالْفَتْحَةِ، نَحْوُ «بِأَفْضَلَ مِنْهُ» إِلَّا إِنْ أُضِيفَ أَوْ دَخَلَتْهُ أَلْ، نَحْوُ «بِأَفْضَلِكُمْ» «وَبِالْأَفْضَلِ»."
+    },
+    "closed": {
+     "wave": "v371-K",
+     "date": "2026-12-10",
+     "guard": "the doer's tāʾ: «بِنْتُ» was made a sure verb by the sign «تَاءُ الْفَاعِلِ» though the word is, letter for letter and vowel for vowel, the lexicon's noun بِنْت — the sign is not shown there and the engine's own reading decides",
+     "now": "agrees again (jarr)"
     }
    },
    {
@@ -1811,6 +1870,12 @@
      "file": "research/sources/sharh-ibn-aqil-src.txt",
      "line": 6972,
      "ar": "نونا تلي الإعراب أو تنوينا ... مما تضيف أحذف كطور سينا"
+    },
+    "closed": {
+     "wave": "v371-K",
+     "date": "2026-12-10",
+     "guard": "the shape «ـُوهَا» spoke alone in a NOUN's seat: after a third-person verb and its jarr phrase closed by a definite noun, with no joining وَ / فَ, the word is the doer the verb still owes — the sound plural, its nūn dropped in annexation",
+     "now": "a noun again; no claim, as before v371-E4"
     }
    },
    {
@@ -1826,7 +1891,13 @@
     "cause": "regression-E4",
     "judged": "E",
     "verdict": "E",
-    "why": "newly judged and wrong: Fil371 builds the Form II past «أَيَّمَ» for «أَيَّمَا خُطَّةٍ» — أَيَّ (a conditional noun, the fronted object) + the extra «مَا»; was not judged before"
+    "why": "newly judged and wrong: Fil371 builds the Form II past «أَيَّمَ» for «أَيَّمَا خُطَّةٍ» — أَيَّ (a conditional noun, the fronted object) + the extra «مَا»; was not judged before",
+    "closed": {
+     "wave": "v371-K",
+     "date": "2026-12-10",
+     "guard": "no seat and a root the shelf never met (ء ي م): the analyzer's verb-by-shape row took the conjugator's cell on the derivation alone — with no seat a vowelled word of a never-met root is now read only where it wears a sign of the verb (a verb-only or distinct augmented shape, the sīn, the doer's tāʾ / nā)",
+     "now": "no cell and no claim, as before v371-E4"
+    }
    },
    {
     "engine": "case371",
@@ -1841,7 +1912,13 @@
     "cause": "regression-E4",
     "judged": "E",
     "verdict": "E",
-    "why": "newly judged and wrong: Fil371 builds the past «رَبَّ» for «رَبِّي وَرَبَّكُمْ» — the noun رَبّ joined to «رَبِّي»; was not judged before"
+    "why": "newly judged and wrong: Fil371 builds the past «رَبَّ» for «رَبِّي وَرَبَّكُمْ» — the noun رَبّ joined to «رَبِّي»; was not judged before",
+    "closed": {
+     "wave": "v371-K",
+     "date": "2026-12-10",
+     "guard": "a noun the lexicon holds stays a noun before a guess: outside a verb-only seat the conjugator's cell is not put on a lexicon noun behind its attached pronoun whose vowels the written ones do not refute (رَبّ + كُمْ)",
+     "now": "no cell and no claim, as before v371-E4"
+    }
    },
    {
     "engine": "case371",
@@ -1856,8 +1933,33 @@
     "cause": "regression-E4",
     "judged": "E",
     "verdict": "E",
-    "why": "the same, the second «اعْبُدُوا اللهَ رَبِّي وَرَبَّكُمْ»"
+    "why": "the same, the second «اعْبُدُوا اللهَ رَبِّي وَرَبَّكُمْ»",
+    "closed": {
+     "wave": "v371-K",
+     "date": "2026-12-10",
+     "guard": "the same guard (رَبّ + كُمْ)",
+     "now": "no cell and no claim, as before v371-E4"
+    }
    }
-  ]
+  ],
+  "closed_v371K": {
+   "note": "v371-K (2026-12-10): the six regressions of v371-E4's Fil371 are CLOSED by five guards that state rules (the smoke check «v371-K — the verb rule's guards» holds each with its controls and the switch Fil371.noK); the records stay here as the history of the judgment, each with `closed`. Measured on the merged tree ef1041a → with the guards: 1,218 / 83,257 → 1,212 / 83,257 — the six gone (two agree again, four have no claim, as before v371-E4), no new disagreement, four tokens newly agree (الِاثْنَيْنِ al-kafiya 2:s21; فَضَحِكَ ×3 — the seam's rule refuses «فَضَحَ + كَ», leaving the one reading ضَحِكَ), none lost. The owner's ibare TRAIN: every word of the 85 records equal before and after. سَفِهَ and فَسَقَ (al-usul-al-munifa 20:s12, 25:s13) stay as they are: the engine right, the older line wrong — the owner's.",
+   "gauge": {
+    "before": [
+     1218,
+     83257
+    ],
+    "after": [
+     1212,
+     83257
+    ]
+   },
+   "new_agreements": [
+    "al-kafiya 2:s21:5 الِاثْنَيْنِ",
+    "juha-wa-al-himar 3:s1:0 فَضَحِكَ",
+    "nuh-wa-al-safina 1:s5:0 فَضَحِكَ",
+    "salih-wa-al-naqa 3:s8:0 فَضَحِكَ"
+   ]
+  }
  }
 }

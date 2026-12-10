@@ -56910,10 +56910,10 @@ const Fil371 = (() => {
   /* ---- (1c) the word against the proposals: every reading the conjugator confirms ------------------------------------------------------ */
   const _der = new Map();
   function derive(word){
-    const w = N(word).replace(/[«»"“”،؛.:!؟()\[\]\s]/g, ""); if (_der.has(w)) return _der.get(w);
+    const w = N(word).replace(/[«»"“”،؛.:!؟()\[\]\s]/g, ""), wk = (Fil371.noK ? "~" : "") + w; if (_der.has(wk)) return _der.get(wk);
     let out = [];
     try { out = derive0(w); } catch (e) { out = []; }
-    if (_der.size > 4000) _der.clear(); _der.set(w, out); return out;
+    if (_der.size > 4000) _der.clear(); _der.set(wk, out); return out;
   }
   /* the readings a rule may take: never the imperative (no seat here calls one) — but a word an imperative ALSO spells, its last vowel unwritten, is
      ambiguous and left alone outside a verb-only seat; never the passive of a root the shelf never met */
@@ -56959,6 +56959,9 @@ const Fil371 = (() => {
     if (HAS_V(x)) { try { const a = sjMarks(x), c2 = sjMarks(cc); if (a.length === c2.length) for (let q = 0; q < a.length - 1; q++) { const am = String(a[q].m || ""), cm = String(c2[q].m || ""); if (/ّ/.test(am) !== /ّ/.test(cm) && (am || /[َُِْ]/.test(String(a[q + 1] && a[q + 1].m || "")))) return false; } } catch (e) {} }   /* «وَصِيَّتَكَ» is no «صِيتَ»: a written shadda the cell has not (and the reverse, where the word is vowelled around it) */
     /* a built past's last vowel is its own: a written ḍamma / kasra on it is another word's case (حَجَرُ، قِيلُ) — the pronoun's seam aside */
     if (!enc && /َ$/.test(N(cc)) && /[ُِ]$/.test(x)) return false;
+    /* (v371-K) and before a pronoun the built ending is still its own — ضَرَبَهُ، رَدَّهُ، ضَرَبْنَهُ keep their fatḥa: a ḍamma, a kasra or a sukūn written on that letter is
+       another word's («تَعَاوَرُهُ» — ʿAntara 8:s4, the muḍāriʿ with one tāʾ dropped — is no «تَعَاوَرَ» + هُ). A letter left bare still agrees. */
+    if (enc && !Fil371.noK && /َّ?$/.test(N(cc)) && /[ُِْ]ّ?$/.test(N(x))) return false;
     if (enc && /تْ$/.test(N(cc)) && /[َُِ]$/.test(x)) return false;   /* «أَقَّتَهُ» is no «أَقَّتْ» + هُ: the feminine tāʾ is still before a pronoun */
     return true;
   }
@@ -57052,6 +57055,22 @@ const Fil371 = (() => {
     if (!c.enc && /وا$/.test(x) && x.length >= 5 && ((/mazi/i.test(c.tense) && c.i === 2) || (/^(mansub|majzum)$/.test(c.tense) && (c.person === 2 || c.person === 8))) && !/^(اول|ذو)/.test(x)) return "wawAlif";
     return "";
   }
+  /* (v371-K) the doer a verb still owes is a NOUN's seat: «لَا بُدَّ لِلْفِعْلِ مِنْ فَاعِلٍ» (Nahw371 (b) reads the same seat for the doer after its verb's jarr phrase). A third-person
+     verb, its jarr phrase closed by a definite noun, and then — with no joining وَ / فَ — a word in «ـُوهَا»: the wāw is the sound plural's, its nūn dropped in annexation
+     (the participle's: «وَيَطْغَى فِي الرِّوَايَاتِ عَارُوهَا» — Marāḥ 1:s3, عَارُونَ + هَا), not the doers' wāw of a new clause that nothing joins. There the shape does not speak alone. */
+  function doerOwed(rows, i){ const m = rows[i - 1]; if (!m || isV(m) || !(m.kind || "").startsWith("noun") || /^[وف]/.test(B(rows[i].w || ""))) return false;
+    const mb = B(m.w || ""); if (!(/^[وف]?[بلك]?ال|^[وف]?لل/.test(mb) || m.enc)) return false;
+    let h = -1; if (m.fusedJarr || /^[بلك]ال|^لل/.test(mb)) h = i - 1; else if (rows[i - 2] && (rows[i - 2].pk || "") === "jarr") h = i - 2; if (h < 1) return false;
+    const v = rows[h - 1]; if (!isV(v) || !v.cell || v.enc) return false; const per = v.cell.person !== undefined ? v.cell.person : v.cell.i;
+    return (per === 0 || per === 3) && !/amr|majhul/i.test(String(v.cell.tense || "")); }
+  /* (v371-K) the lexicon's noun behind its attached pronoun, the written vowels asked: the host's marks must not refute the noun's own (sjSarfAgree) */
+  const hostNounV = (w, b) => { try { const x = b.replace(/^[وف](?=...)/, ""), j = x !== b; for (const e of ENC) if (x.endsWith(e) && x.length - e.length >= 2) { const h = x.slice(0, -e.length);
+        const l = DabtEngine.lex(h, true) || DabtEngine.lex(h); if (!l || /verb|part|prep|pron|conj/.test(String(l.pos || ""))) continue; const lm = N(String(l.lemma || "").split(/[()\s]/)[0]); if (B(lm).replace(/^ال/, "") !== h) continue;
+        if (!HAS_V(w) || !HAS_V(lm)) return true; let v = N(w); if (j) v = v.replace(/^[وف][ً-ْ]*/, ""); let k = 0, cut = v.length; for (let q = 0; q < v.length; q++) if (/[ء-ي]/.test(v[q])) { if (k === h.length) { cut = q; break; } k++; }
+        if (sjSarfAgree(v.slice(0, cut), lm)) return true; } } catch (e) {} return false; };
+  /* (v371-K) the word is, letter for letter, a noun the lexicon holds, and its written vowels are that noun's (behind a joining وَ / فَ too) */
+  const nounWhole = w => { try { const nn = RootFinder.nounFromCorpus(w); if (!nn || /verb/.test(String(nn.pos || ""))) return false; const lm = N(String(nn.lemma || "").split(/[()\s،]/)[0]), x = N(w), xb = B(x); let y = x;
+      if (B(lm) !== xb) { if (/^[وف]/.test(xb) && B(lm) === xb.slice(1)) y = x.replace(/^[وف][ً-ْ]*/, ""); else return false; } return !HAS_V(lm) || sjSarfAgree(y, lm); } catch (e) { return false; } };
   /* a distinct augmented shape: its extra letters stand written (فَاعَلَ's alif, the tāʾ of تَفَعَّلَ / تَفَاعَلَ / اِفْتَعَلَ, the nūn of اِنْفَعَلَ, the sīn-tāʾ) */
   const augOf = c => /^(III|V|VI|VII|VIII|X)$/.test(c.form) || (c.form === "IV" && /mazi/i.test(c.tense));
   /* ---- the row made a verb ------------------------------------------------------------------------------------------------------------------ */
@@ -57095,7 +57114,7 @@ const Fil371 = (() => {
       if (isV(r) && r.cell && r.cell.form && !(st && st.k === "lugha")) { const tn = String(r.cell.tense || ""), per = r.cell.person !== undefined ? r.cell.person : r.cell.i;
         if (lv === 2 && /mazi/i.test(tn)) r.__verbSure = true;
         /* تَاءُ الْفَاعِلِ: a past written with the doer's tāʾ / nā and its own vowels is a verb (Shudhūr, the signs of the past) — «فَقُلْتُ» is no noun in rafʿ */
-        if (/^mazi$/.test(tn) && per >= 6 && HAS_V(w) && N(w).replace(/^[وف]َ/, "") === N(r.cell.form) && !/^(ليس|كان|صار|اصبح|أصبح|امسى|أمسى|اضحى|أضحى|ظل|بات|زال|برح|فتئ|انفك|دام)$/.test(B(String(r.lemma || "")))) r.__verbSure = true;   /* not kāna's sisters: their tāʾ is the ism (لَسْتُ — v327) */
+        if (/^mazi$/.test(tn) && per >= 6 && HAS_V(w) && N(w).replace(/^[وف]َ/, "") === N(r.cell.form) && !/^(ليس|كان|صار|اصبح|أصبح|امسى|أمسى|اضحى|أضحى|ظل|بات|زال|برح|فتئ|انفك|دام)$/.test(B(String(r.lemma || ""))) && (Fil371.noK || !nounWhole(w))) r.__verbSure = true;   /* not kāna's sisters: their tāʾ is the ism (لَسْتُ — v327); (v371-K) nor a word that is, letter for letter and vowel for vowel, a NOUN the lexicon holds — «مَرْيَمُ بِنْتُ عِمْرَانَ» (Zakariyyā 1:s2): the tāʾ is the noun's own last letter and the ḍamma its rafʿ, so the sign of the past is not shown and the engine's own reading decides */
         /* a command joined to a statement: typed bare, «…لَمْ يَرْتَابُوا وَجَاهَدُوا» — the letters the «you» of the command shares with the «they» of the past, joined
            by وَ / فَ to a third-person verb, are that past (the unmarked reading, wave 179; ʿaṭf joins a report to a report) */
         if (/^amr$/.test(tn) && !HAS_V(w) && /^[وف]/.test(b) && st && st.k === "atf" && !rows.some(x => (x.pk || "") === "nida")) { const pvb = (() => { for (let k = i - 1; k >= 0; k--) if (isV(rows[k]) && rows[k].cell) return rows[k]; return null; })(); const q = pvb ? (pvb.cell.person !== undefined ? pvb.cell.person : pvb.cell.i) : -1;
@@ -57108,8 +57127,17 @@ const Fil371 = (() => {
       if (al && !(/^[وف]?الت[^ا]..?$/.test(b) && lv === 2)) continue;       /* the article's own: only «الْتَـ» (اِفْتَعَلَ of a lām root) in a verb-only seat may be a verb */
       /* the analyzer's own verb (by its shape) that no cell names: the conjugator's cell */
       if (isV(r) && !(st && st.k === "lugha")) { if (nasbAlif(w, b) || /^[وف]?ل[يتنأا]/.test(b)) continue;   /* «وَلِيَضْرِبَا»: the lām of command / of «كَيْ» on a muḍāriʿ is the engine's own reading (its jazm or naṣb) */
+        /* (v371-K) a noun the lexicon holds stays a noun before a guess: outside a verb-only seat the conjugator's cell is not put on a noun of the lexicon that
+           stands behind its attached pronoun with vowels the noun's own do not refute («اعْبُدُوا اللهَ رَبِّي وَرَبَّكُمْ» — Qiṣaṣ 4, 43:s6: رَبّ + كُمْ, no «رَبَّ» the
+           verb; «وَصَبَّرَهُمْ» is no صَبْر: its shadda refutes the noun) — the guard path (b) keeps below, here with the written vowels asked */
+        if (!Fil371.noK && lv < 2 && hostNounV(w, b)) continue;
         let d0 = readings(w, lv); if (st && st.want === "mudari") d0 = d0.filter(c => !/mazi/i.test(c.tense)); if (d0.length && HAS_V(w)) { const kf = c => c.root + "|" + c.form + "|" + (/mazi/i.test(c.tense) ? "p" : "m"), nk = a => new Set(a.map(kf)).size; if (nk(d0) > 1) { const kn = d0.filter(c => rootKnown(c.root)); d0 = kn.length && nk(kn) === 1 ? kn : []; } }   /* a vowelled word two roots build (نُذِقْهُ) keeps the analyzer's reading — unless one root only is a root the shelf holds (يُنَافِي: ن ف ي) */
         if (d0.length && HAS_V(w) && !d0.some(c => rootKnown(c.root))) { let part = false; try { const mk = sjMarks(w); for (let q = 0; q < mk.length - 1; q++) if (!mk[q].m && !/[اوىي]/.test(mk[q].l)) { part = true; break; } } catch (e) {} if (part) d0 = []; }   /* the shelf's word less its ending (نُذِقـهُ): a root no book holds is not read into a letter left bare */
+        /* (v371-K) both keys are asked here too: with NO seat, a word written with its vowels whose root the shelf never met is read only where the word itself
+           wears a sign of the verb — a shape that is a verb's alone, a distinct augmented one, the sīn of the future, the doer's tāʾ / nā (Shudhūr, the verb's signs) —
+           as path (b) asks of a word with no seat. «أَيَّمَا خُطَّةٍ أَرَدْتُمْ» (al-Ḥārith 6:s1) is أَيّ + مَا, no dual «أَيَّمَا» of a root ء ي م no book of the shelf holds.
+           (A bare word is left as v371-E4 read it: there the reading only holds the ḍabṭ back — «وظلت» stays undecided rather than «وَظَلْتْ».) */
+        if (d0.length && !st && HAS_V(w) && !Fil371.noK && !d0.some(c => rootKnown(c.root))) { const tq = rank(d0, "", w, "")[0], pq = tq.person !== undefined ? tq.person : tq.i; if (!shapeOnly(tq, b) && !augOf(tq) && tq.pre !== "س" && !(/^mazi$/.test(tq.tense) && pq >= 6)) d0 = []; }
         if (d0.length) { const t0 = rank(d0, st ? st.want : "", w, st && st.mood)[0]; const kn = r.kind; retype(r, t0, st || { k: "shape138", lv: 0 }, d0.length); r.__was371 = kn; } continue; }
       const nounOwn = nounLex(w) || hostNoun(b); let lexAny = nounOwn; if (!lexAny) { try { const lx = DabtEngine.lex(w); lexAny = !!lx && ownsAs(w, lx); } catch (e) {} }
       const encNoun = hostNoun(b);
@@ -57150,7 +57178,7 @@ const Fil371 = (() => {
       else if (st && st.k === "la") ok = !lexAny && !corpusNoun;
       else if (st && st.k === "atf") ok = !lexAny && (st.far ? (!!sh || prior || aug || vp) && (he || !past) : HAS_V(w) ? (!!sh || vp || !past) : (!corpusNoun || !!sh || prior));   /* a vowelled word needs its own sign: «ظَهَرَ فَسَادُ» is no فَـ + سَادَ */
       else if (st && (st.k === "jawab" || st.k === "khabarInna")) ok = !lexAny && he && !top.enc && (!!sh || prior || aug || vp);
-      else ok = !lexAny && ((!!sh && sh !== "wawAlif") || (sh === "wawAlif" && !corpusNoun) || ((prior || (shapeV && top.form === "III")) && he && !(rows[i - 1] && (rows[i - 1].pk || "") === "jarr")));   /* with no seat, «أَفْعَلَ» on a fatḥa is as much the elative (a diptote in naṣb: «لِيَكُونَ أَعْذَبَ لَفْظًا» — Talkhīṣ 76) as the fourth form: only فَاعَلَ's shape speaks alone */
+      else ok = !lexAny && ((!!sh && sh !== "wawAlif" && !(sh === "waw" && !Fil371.noK && doerOwed(rows, i))) || (sh === "wawAlif" && !corpusNoun) || ((prior || (shapeV && top.form === "III")) && he && !(rows[i - 1] && (rows[i - 1].pk || "") === "jarr")));   /* with no seat, «أَفْعَلَ» on a fatḥa is as much the elative (a diptote in naṣb: «لِيَكُونَ أَعْذَبَ لَفْظًا» — Talkhīṣ 76) as the fourth form: only فَاعَلَ's shape speaks alone */
       if (!ok) continue;
       retype(r, top, st || { k: prior ? "prior" : "shape", lv: 0 }, ds.length); if (sh) r.fil371.shape = sh; if (prior) r.fil371.prior = "Tashkil369";
       if (st && st.twin) { const y = rows[st.twin]; const dy = readings(N(y.w || ""), 2).filter(c => c.root === top.root && c.form === top.form && /^mudari$/.test(c.tense) && c.i === 0 && c.person === undefined); if (dy.length) { const ty = rank(dy, "mudari", N(y.w || ""))[0]; const kn = y.kind; retype(y, ty, { k: "lugha", lv: 2 }, dy.length); y.__was371 = kn; } }
@@ -57278,7 +57306,7 @@ const Fil371 = (() => {
           x.alts = [alt].concat(Array.isArray(x.alts) ? x.alts.filter(a => a !== alt) : []).slice(0, 3); x.voice371 = r.voice371.rule; }
         /* «الْفَاعِلُ مَرْفُوعٌ»: in the lexicographers' formula (مَجَنَ الشَّيْءُ يَمْجُنُ) the noun between the past and its present is the doer: the engine's ending stands */
         const pr = v.rows[k - 1]; if (x && pr && pr.fil371 && pr.fil371.seat === "lugha" && x.rule === "fail" && typeof x.was369 === "string" && /ُ$/.test(N(x.was369)) && !/ُ$/.test(N(x.out || ""))) { x.out = x.was369; x.src369 = undefined; x.tier = "open"; } }); } catch (e) {} return v; }; } catch (e) {}
-  return { off: false, derive, rank, seat, pass, par, stemProps, agree, shapeOnly, rootKnown, labRead, verbLike, pre, frames, ownsAs, nounLex, voicePass, passiveOf, GENRE, voiceOff: false, B, N };
+  return { off: false, noK: false, derive, rank, seat, pass, par, stemProps, agree, shapeOnly, rootKnown, labRead, verbLike, pre, frames, ownsAs, nounLex, voicePass, passiveOf, GENRE, voiceOff: false, B, N };
 })();
 /* ── Nahw371 · the noun after a jarr phrase, the built noun's place of rafʿ, the khabar of «لَيْسَ» under the bāʾ (owner sentences, v371-E4
    clusters 3–4). Each a rule of the books, each with its control; Nahw371.off = true switches all of it off.
