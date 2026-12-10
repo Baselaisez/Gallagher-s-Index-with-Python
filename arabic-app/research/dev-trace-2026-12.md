@@ -1046,3 +1046,55 @@ Pages run 47385588029 succeeded: v370 is live. CI is green on `0d33210` and `108
   - Alfiyya units: explanations, the 44 story links, role questions;
   - the remaining 64 Ḥurūf lessons;
   - the «Neden?» steps, the notes and the kit wording.
+
+## 2026-12-10 08:19 UTC — both owner sets scored; second check running; repo found PUBLIC; Fawāʾid in hand
+
+**Correction:** the previous entry's header says 07:45 UTC; it was written at 07:25 UTC.
+
+**Owner since then (quoted):**
+- On the process: «Sentences-Engines and ML-Your and my check of engines and ML's wovelling tasrif and nahw explanations about the sentences-error fixes-fine tuning-then stories. Isn't it better?» — adopted.
+- «Speed optimisation and design also matters. You can also increase stories from already given resources.»
+- «For Camel (our engines and own feeders stories are prior to it) do with GPL what you recommend but I do not want this app to be stealed this is of a huge labour of mine.»
+- «You have Tabaqat of Ibn al-Sa'd and Zahabi you can feed stories and engines from there also. Fawaid al-Diyaiyyah is also important feeder of engines and grammar resources OOP and ML».
+- «Your revision also matters that has to be with own LLM-Fine Tuned-ML Arabic teaching app.»
+
+**Reports since the last entry:**
+- **v371-T** («READY FOR MERGE», merged locally):
+  - The suite runs in 4 shards plus a speed pass. Proved against a serial run: 692 checks have the same verdict. Wall time 57.2 → 34.6 min under load.
+  - Speed A/B for v358, v362 and v367 against the release 1267701.
+  - 12 rate pins (rate371).
+  - The ṣarf twins: 22 disagreements, 512 JS-only → 0 disagreements over 30,658 words.
+  - **Real slowdowns found:** v367's first reading has a worst task ×2.48 (496 vs 233 ms); the v358 unit is at 132 ms against a 125 ms budget; the typed sentence is ×1.15–1.45. The same agent is now fixing them, with the engines' output to stay byte-identical.
+- **v371-O** («READY», merged locally: `bd785c3`, `0eb31a0`): the analyse → review sheet → score loop, with the test firewall.
+
+**The owner's sentences — scores on the dev head, before any fix:**
+
+| Field | ibare-100 | kanal-100 (unseen baseline) |
+|---|---|---|
+| Vowels (whole word) | 90.3 % | 85.6 % |
+| Endings | 93.9 % | 91.0 % |
+| Role | 85.9 % | 84.9 % |
+| Case | 84.6 % | 81.6 % |
+| Root | 87.2 % | 86.7 % |
+| Form | 85.2 % | 80.9 % |
+| Bāb | 88.6 % | 88.6 % |
+| Voice | 77.6 % | 76.8 % |
+| Ṣīgha | 79.1 % | 77.0 % |
+| CERTAIN and wrong | 18 of 2,506 | 33 of 2,476 (form 18, root 7, bāb 6) |
+
+- Both sets keep the owner's split, 85 train / 15 test each.
+- The gold and the scores are committed locally: `89bd92a`, `92d6d2d`, `168a1cf`.
+- **Caution, written plainly:** the owner filled 1,398 cells within about half an hour. An empty cell counts as «engine right», so these accuracies are upper bounds until the second check is done.
+
+**Running:**
+- **v371-E** (engines): first-set clusters from the TRAIN records only. The kanal set is kept unseen for a before / after measure.
+- **v371-R** (second check, scratch `v371/r/`): every word of the first set, then the kanal set. It compares the engine, the owner and its own reading. The disagreements go to the owner for his ruling.
+- **v371-T** (speed fixes).
+- **v371-X** (tr / en explanations; Alfiyya; the Ḥurūf lessons left).
+- **v371-S**, resumed as the Fawāʾid feeder (new worktree `/home/user/qissa-fawaid`, tmp/f371): «الفوائد الضيائية» (Jāmī on the Kāfiya). The EPUB (909 KB) was fetched from shamela.org; the PDF link still fails.
+
+**Found, for the owner's decision:**
+- The repository is **PUBLIC** and carries **no licence file**. Everything pushed (engines, content, trace) is readable by anyone, and the Pages site serves the whole app.
+- No licence means all rights reserved in law, but nothing technical stops copying.
+- Reported to the owner with a recommendation: make the repository private (his own action in GitHub Settings), add a copyright notice, and ship nothing derived from the GPL database.
+- Until he answers, nothing new is pushed except this trace.
