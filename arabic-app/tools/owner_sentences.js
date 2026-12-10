@@ -96,6 +96,9 @@ function pageOwner(items, asGiven) {
   const caseOf = ar => { const b = H(ar); let best = null, at = 1e9; for (const [k, v] of CASES) { const i = b.indexOf(k); if (i >= 0 && i < at) { at = i; best = v; } } if (best === 'mabni' && /في محل (رفع|نصب|جر|جزم)/.test(b)) best = 'mabni:' + { 'رفع': 'marfu', 'نصب': 'mansub', 'جر': 'majrur', 'جزم': 'majzum' }[b.match(/في محل (رفع|نصب|جر|جزم)/)[1]];
     else { const m = b.match(/مبني(?: على [^ ،.]+| لا يتغير اخره)?،? في محل (رفع|نصب|جر|جزم)/); if (m && best !== 'mabni' && !/ضمير[^،]*$/.test(b.slice(0, m.index)) && !/(الهاء|الكاف|الياء|الواو|الالف|النون|التاء)[^،]*$/.test(b.slice(0, m.index))) best = 'mabni:' + { 'رفع': 'marfu', 'نصب': 'mansub', 'جر': 'majrur', 'جزم': 'majzum' }[m[1]]; }   /* (v371-E) the word's own place, stated after «مبني», outranks an earlier case word that describes it: إذا «… مَنْصُوبٌ بِجَوَابِهِ، مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ نَصْبٍ» */
     return best; };
+  /* a verb's own clause: the line goes on to its attached subject pronoun («…، وَالتَّاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ رَفْعٍ فَاعِلٌ») and its sentence
+     («وَالْجُمْلَةُ … فِي مَحَلِّ جَرٍّ»), whose seats are not the verb's (the sheet's «hal» cell showed «mebnî · mahallen merfû» for قُلْتُ — v371-R) */
+  const ownClause = ar => { const segs = String(ar || '').normalize('NFC').split(/[،.]/).map(x => x.trim()); const keep = []; for (let k = 0; k < segs.length; k++) { if (k && /^و/.test(strip(segs[k]))) break; keep.push(segs[k]); } return keep.join('، '); };   /* up to the first item that opens with «وَ» (وَالتَّاءُ…، وَالْجُمْلَةُ…) */
   const signOf = ar => { const s = String(ar || '').normalize('NFC'); let m = s.match(/وَ?عَلَامَةُ (?:رَفْعِهِ|نَصْبِهِ|جَرِّهِ|جَزْمِهِ) ([^،.]+)/); if (m) return m[1].trim(); m = s.match(/مَبْنِيٌّ عَلَى ([^،.]+)/); return m ? 'مَبْنِيٌّ عَلَى ' + m[1].trim() : ''; };
   const out = [];
   state.uiLang = 'tr'; window.__QISSA_RENDER_SYNC = true;
@@ -135,8 +138,8 @@ function pageOwner(items, asGiven) {
     for (let i = 0; i < N; i++) { const W = { i: i + 1, typed: it.words[i], bare: it.bare[i] }; const z = zw.length === N ? zw[i] : (zw.find(x => H(x.w) === H(it.bare[i])) || null); W.zabt = z;
       const k = rowAt[i]; const r = k >= 0 ? rows[k] : null; const c = k >= 0 ? cards[k] : null;
       if (r && c) { const rd = Yaqin369.read(c.ar); const y = yq[k];
-        W.irab = { by: 'SentenceAnalyzer + Murib · Jumla lab', shown: c.w, ar: c.ar, tr: c.tr, cls: rd.cls, role: rd.cls === 'noun' ? (rd.role || '') : rd.cls, roleAr: rd.role && Yaqin369.ROLE_LBL[rd.role] ? Yaqin369.ROLE_LBL[rd.role][0] : '', roleTr: rd.role && Yaqin369.ROLE_LBL[rd.role] ? Yaqin369.ROLE_LBL[rd.role][2] : '', hedged: !!rd.hedged, offered: rd.offered,
-          case: caseOf(c.ar) || '', sign: signOf(c.ar), caseChip: c.caseChip,
+        W.irab = { by: 'SentenceAnalyzer + Murib · Jumla lab', shown: c.w, ar: c.ar, tr: c.tr, cls: rd.cls, role: rd.cls === 'noun' ? (rd.role === 'ismKana' && /النافيه للجنس/.test(H(c.ar).replace(/ة/g, 'ه')) ? 'ismInna' : (rd.role || '')) : rd.cls,   /* Yaqin369.read lists «لا» among kāna's sisters before «اسم لا النافية للجنس» */ roleAr: rd.role && Yaqin369.ROLE_LBL[rd.role] ? Yaqin369.ROLE_LBL[rd.role][0] : '', roleTr: rd.role && Yaqin369.ROLE_LBL[rd.role] ? Yaqin369.ROLE_LBL[rd.role][2] : '', hedged: !!rd.hedged, offered: rd.offered,
+          case: caseOf(rd.cls === 'verb' ? ownClause(c.ar) : c.ar) || '', sign: signOf(c.ar), caseChip: c.caseChip,
           tierBy: 'Yaqin369 (certainty, calibrated)', tier: (y && y.tier) || c.tier, alts: y ? y.alts.map(a => ({ role: a.role, pct: a.pct })) : c.alts.map(a => ({ role: a, pct: 0 })),
           neden: c.neden ? Object.assign({ by: 'Illa346 · «Neden?»' }, c.neden) : null, sure: !!r.sure, kind: r.kind || '', seg: r.seg || [], enc: r.enc || '', pk: r.pk || '', lemma: r.lemma || c.lemma || '', gloss: r.gloss ? (r.gloss.tr || r.gloss.en || '') : c.gloss, root: r.root || '', wazn: r.wazn || '' };
         if (Array.isArray(r.ml) && r.ml.length) W.ml = { irab: { by: 'IrabModel (hint)', top: r.ml.slice(0, 3).map(m => ({ r: m.r, pct: m.pct })) } };

@@ -497,6 +497,36 @@ def load_alfcourse():
     return json.dumps({k: c[k] for k in ("babs", "verses", "units", "counts")}, ensure_ascii=False, separators=(",", ":"))
 
 
+def load_alftext():
+    """(v371-X) content/rules/alfiyya_course_text.json (tools/alfiyya_text.py) — the Alfiyya course's en / tr explanations (a summary per unit,
+    what each run of verses says), ONE JSON string of its own: tools/pubsplit.py moves it into the LAST body slice; AlfText371 parses it when a
+    unit of the course is first opened (the course page itself does not read it)."""
+    p = ROOT / "content/rules/alfiyya_course_text.json"
+    if not p.exists():
+        return None
+    c = json.loads(p.read_text(encoding="utf-8"))
+    return json.dumps({"units": c["units"]}, ensure_ascii=False, separators=(",", ":"))
+
+
+def load_iztext():
+    """(v371-X) content/rules/izhar_course_text.json — our en / tr explanation of the Iẓhār units the received tercüme has no line for, ONE JSON
+    string: tools/pubsplit.py moves it into the LAST body slice; IzText371 parses it when such a unit's card is first drawn."""
+    p = ROOT / "content/rules/izhar_course_text.json"
+    if not p.exists():
+        return None
+    return json.dumps(json.loads(p.read_text(encoding="utf-8"))["units"], ensure_ascii=False, separators=(",", ":"))
+
+
+def load_huruf():
+    """(v371-S) content/rules/huruf_course.json (tools/huruf_course.py) — the Ḥurūf al-Maʿānī course, cut to what Huruf371 reads, as ONE JSON
+    string: tools/pubsplit.py moves it into the LAST body slice, the reader parses it on the course's first open."""
+    p = ROOT / "content/rules/huruf_course.json"
+    if not p.exists():
+        return None
+    c = json.loads(p.read_text(encoding="utf-8"))
+    return json.dumps({k: c[k] for k in ("concepts", "sentences", "units", "counts")}, ensure_ascii=False, separators=(",", ":"))
+
+
 def load_sila365(name):
     """(v365-M · sila365) content/rules/ibari.json / sila.json (tools/sila365.py) — the set expressions and the verb with its preposition,
     each ONE JSON string: tools/pubsplit.py moves them into the LAST body slice; Ibari365 / Sila365 parse them on first need."""
@@ -639,12 +669,17 @@ def main():
         js("ALFIYYA_JSON", json.dumps(load_alfiyya(), ensure_ascii=False, separators=(",", ":"))),
         # (v358-A) the Alfiyya course — one lazy string (the last body slice on the hosted copy), parsed on the course's first open
         js("ALFCOURSE358", load_alfcourse()),
+        # (v371-X) the Alfiyya course's explanations (en / tr) — one lazy string of their own (the last body slice on the hosted copy)
+        js("ALFTEXT371", load_alftext()),
+        js("IZTEXT371", load_iztext()),
         js("AMTHAL", load_amthal()),
         # (v365-M) set expressions + the verb's preposition — two lazy strings (the last body slice on the hosted copy)
         js("IBARI365", load_sila365("ibari.json")),
         js("SILA365", load_sila365("sila.json")),
         # (v365-N) al-Janā al-dānī — the particles' map and our glosses, one lazy string (the last body slice on the hosted copy)
         js("JANA365", load_jana()),
+        # (v371-S) the Ḥurūf al-Maʿānī course — one lazy string (the last body slice on the hosted copy), parsed on the course's first open
+        js("HURUF371", load_huruf()),
         # (v368-Q) Sharḥ Qaṭr al-Nadā — the course map and the ledger's marks, one lazy string (the last body slice on the hosted copy)
         js("QATR368", load_qatr()),
         # (v369-vowel) the trained prior under the vowelling engine — four lazy strings (the last body slice on the hosted copy): the
