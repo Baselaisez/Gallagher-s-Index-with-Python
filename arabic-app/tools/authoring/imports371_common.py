@@ -266,3 +266,22 @@ def KUNNA(cl=("", "", ""), p=None, pre=()):
         _lc(pe, "A defective past verb built on sukūn because «nā» is attached; «nā» («we») is its noun, in the seat of raf'" + cl[1] + "."),
         pt + "«nâ» bitiştiği için sükûn üzere mebnî nâkıs mâzî; «nâ» (biz) ismi, mahallen merfû" + cl[2] + ".", p=p, pre=_pf(pre), enc="نَا")
 ROLE["mustathna"] = ("مُسْتَثْنًى", "The excepted term", "Müstesnâ", ["istithna"], "nasb")
+_CELLS = ("mazi", "mudari", "amr", "mansub", "majzum", "majzum2", "majhulMazi", "majhulMudari")
+def LIKE(key, subs, **over):
+    """a new verb's paradigm from a stored one of the same bāb and class: only the conjugation CELLS are rewritten, each radical in its seat
+    (subs = [(regex, replacement)] — written on the radicals with their marks, so the suffixes «تُمَا / تُمْ» and the bāb's own text stay as they
+    are; FROM_PARADIGM's letter swap would rewrite them too); the masdar, participles and note are given by `over`"""
+    for f in sorted((ROOT / "content/samples").glob("*/morphology.json")):
+        v = json.loads(f.read_text(encoding="utf-8")).get("verbs", {})
+        if key in v:
+            out = json.loads(json.dumps(v[key], ensure_ascii=False))
+            def sub(x):
+                for a, b in subs: x = re.sub(a, b, x)
+                return x
+            for c in _CELLS:
+                if c in out: out[c] = [sub(x) for x in out[c]] if isinstance(out[c], list) else sub(out[c])
+            for k2, v2 in over.items():
+                if v2 is None: out.pop(k2, None)
+                else: out[k2] = v2
+            return out
+    raise KeyError(key)
