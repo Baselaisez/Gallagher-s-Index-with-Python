@@ -102,6 +102,40 @@ wazn / 512 page-only / 19 Python-only. The missing twin rules, ported to Python:
 L774). After: 10,281 read by both, 0 disagreements in every class — pinned at 0. **A rule added to `IshtiqaqEngine` gets its Python
 twin the same day; this check names the word that drifts.**
 
+## Owner sentences (v371-O)
+
+The owner's own sentences, through the engines and models, then back with his corrections — «try the sentences with models and
+engines, look where the errors occur, fix the engines and MLs» (2026-12-10). One line each way (NODE_PATH / CHROMIUM_PATH as for the smoke test):
+
+```sh
+node tools/owner_sentences.js SENTENCES.txt --out DIR          # → DIR/owner_analysis.json + DIR/owner_review.xlsx (send him the .xlsx)
+python3 tools/owner_sentences_score.py CORRECTED.xlsx --out DIR # → DIR/owner_score.txt (scores + the error clusters = the work order)
+                                                                #   + his gold in content/eval/owner_sentences.jsonl
+python3 tools/owner_sentences_score.py --picture DIR/owner_analysis.json --out DIR   # before the gold: what the engines could not do
+```
+
+- The input may be a text file (a sentence a line) or his records as `.jsonl` / `.csv` (`{id, split, foy, ibare, kaynak, arabic}`);
+  a record is cut at its punctuation and brackets for the engines (≤ 40 words a piece) and put back together, so the sheet keeps one
+  row per word under the record's id; id, split, föy, ibare and kaynak go through to the sheet and the gold. `--sheet FILE.xlsx` names
+  the sheet. The first batch (2026-12-10): 100 ibare of fiqh prose, 2,039 words, 85 train / 15 test (HIS split), 22 s; the sheet he
+  opens lives at `~/Gallagher-s-Index-with-Python/qissa-owner-review/` — outside the app tree, never committed.
+- **The test firewall.** His «test» records are in the sheet and in every figure (a TEST column), but their errors are never listed
+  with their text — not in the clusters, the phenomena or the picture's word lists. Nothing learned from them may feed a rule, a
+  lexicon entry or a training set.
+
+- The run takes each sentence BARE (the hardest case) through the labs' own entry paths — Zabt (`renderDabtOut`), Jumla
+  (`Gen334.drain(jumlaGen367)`), the root finder and the conjugation lab — and tags every value with the engine or model that gave it;
+  IrabModel / BabModel answers are hints. About 0.05–0.25 s a sentence after a 10-s page load (408 sentences: 18 s).
+- The sheet: one row per word, a yellow «✎» column beside each field. Empty = the engine is right; «?» = unsure; only sentences marked
+  «✎ Bitti» are read (all, when none is). The analysis rides in a hidden sheet, so the returned file alone is enough.
+- The score: word- and sentence-level accuracy per engine/model, **certain-precision** (how often a CERTAIN answer was wrong — the
+  number that matters most), then the errors clustered by engine · field · kind with examples, and by phenomenon (ending, stem vowels,
+  hamza, weak letter, attached pronoun, …). The gold records keep the owner's split (`"split"`, empty when he gave none) — nothing
+  goes into a training set until the coordinator decides. The owner is a main source («Which source decides»).
+- Test the loop without the owner: `python3 tools/owner_sentences_score.py --fill-from REF.txt SHEET.xlsx OUT.xlsx` writes a
+  stand-in revision from a file of the same sentences with their endings written (tools/typed_battery.txt's form); `--selftest`
+  checks the readers of his answers. (2026-12-10, 15 battery sentences: vowels 52/53, case 46/47, 0 of 63 certain answers wrong.)
+
 ## Core mission: depth over breadth (owner's rule, 2026-11-17)
 
 The core engines come first and must be excellent, in this order:
