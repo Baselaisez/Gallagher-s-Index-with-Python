@@ -110,6 +110,36 @@ samples inside each) — not a bisect: each cause showed in the trace.
   fields differ; `tools/eval_roles.js --split dev`: all 1,640 rows equal outside their per-row ms; «v371-T — the remembered line readers»:
   the 97,170 lines of the shelf, first and remembered call. No rule dropped, no budget raised; the locked sets were not read.
 
+**The labs' and courses' cold opens (v371-T, round 3, 2026-12-10).** Measured untraced at 4× (scratch `tabs.js`, `course.js`, `door.js`,
+`hur2.js`; a long task read from the observer after delivery). **A trace lies about a first call:** a DevTools trace with the CPU
+profiler starts the profiler on the first JavaScript it sees and V8 logs every code object — seconds of «V8.InvokeApiInterruptCallbacks»
+in one task. Round 2's «3.5–4 s Jumla-tab task» was that; untraced the tab's click is 14 ms (the release 20) and its tasks were already
+sliced. Run a dummy evaluate and wait before the measured work, and confirm any trace finding untraced.
+- **Fixed — the real cold freezes** (each tab the first clicked after boot): the **Ism** tab built RootFinder's bare and noun indexes
+  inside its first answer — one task of 4.7–8.5 s; it now goes through `Warm341.then` with the root lab's pieces (parse, bare, lexf,
+  nouns): first frame 90–115 ms, longest task 342–544 ms under load. The **Model** tab's first analysis was one task of ~20 s; it now
+  takes the Jumla lab's warm-up (wN 5): first frame ~230 ms, longest 307–649 ms. An **Iẓhār unit** read its whole example pool — parsing
+  every story it named — to show six (one task of 1.5–2.3 s): the pool stops at six, and the unit's stories are parsed a task each first
+  (`Izhar351.gate371`, «…» meanwhile): the lesson's longest task 414 ms. Same HTML: the Ism and Model answers and six Iẓhār units hash
+  equal on the old page, the new stepped page and the new one-shot page (Math.random seeded).
+- **The Ḥurūf course page (the design pass v371-D):** 418 → 801 nodes, ×1.24 slower to open than 69e86c6's page (its build ×1.39). The
+  folded group's 64 tiles are built a task later (the same HTML and handlers; one-shot under the harness's sync flag) and every tile takes
+  `content-visibility: auto`: ×0.90 against the design page (build ×0.66), ×0.90 against the pre-design page (21 pairs, warm); the
+  filled page is byte-identical to the design page (tr and en); «v371-D — the design pass» passes. The Alfiyya course page, the
+  reference, opens in the same time on the same page.
+- **Listed, not changed (over ~200 ms once, cold, under load 5–15):** the Jumla tab's warm-up (DabtEngine.decide's compile and the first
+  sentence vowelled, 300–500 ms, the release's too); bab35 214–227; jadhr 300 (the release 367); wujuh 351 (the release 96: its audit's
+  slice); badi 282; khilaf 255; jana 212; the Alfiyya course page cold 300–600 (its first layout: `railSync`'s scrollIntoView forces it).
+- **The door and a first story, against the release 1267701 (5 fresh pairs, three runs):** the door ×0.77 / ×0.87 / ×0.88 — the late
+  slices (ALFTEXT371, IZTEXT371, HURUF371) do not delay it; a story's first open ×1.15–1.30 (its longest task 188–214 ms, the release
+  169–210): setHeader's newer wrappers (the ladder, the progress chip), the header cover's first getComputedStyle, and the scroll
+  listener reading scrollY (the layout moves from the frame into it). Caching the cover tints per theme gained nothing (×1.03) and was
+  not kept.
+- **The typed sentence's certainty chip a slice later — not built, by its numbers:** Yaqin369.card costs 12–53 ms of a 3.0–4.6-s typed
+  reading at 4× (0.4–1.2 %); Murib.line 600–1,350 ms and Typed368.pre 420–470 ms are the reading. Deferring the chip cannot move the
+  total measurably; the owner's choice is the one above (accept the vowelling's cost, or move the release stamp).
+- **v367 counts the tab from the click:** `clickPaint` (click → the lab's first frame) under wave 130's lab-shell ceiling (400 ms).
+
 **Rate pins (`rate371`) — the helper for any agent that converts or lowers a pin.** In `tools/smoke_test.js`, next to `check`:
 `rate371(label, num, den, [pinNum, pinDen])` is null while num / den ≤ pinNum / pinDen (integer arithmetic: num·pinDen ≤ pinNum·den),
 else the failure text naming both rates (also in `rate371.last`). Use it as `if (rate371('what', errs, judged, [N, D]) || floor < F)
