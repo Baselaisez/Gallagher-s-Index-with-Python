@@ -1261,3 +1261,70 @@ Pages run 47385588029 succeeded: v370 is live. CI is green on `0d33210` and `108
 - the root of أفتى (ف ت و or ف ت ي);
 - the al-maktaba.org book's title; a matn edition of the Kāfiya;
 - the hoca lists; the Fawāʾid edition's rights.
+
+
+## 2026-12-10 14:22 UTC — the push was REFUSED (gate not cleanly green); set 3 scored and second-checked; full model run measured; ten new stories; Nadwī chapters 113–120; Ḥayāt imported
+
+**Code is still NOT pushed.** Local tree `b47901c` in `qissa-main` (stamp `a20dbbe`: sw.js qissa-v482; merged: tmp/t371 round 4 `ca26046`, the base record `07b8820`, tmp/h371 `7107fad`, tmp/m371 `b47901c`).
+- I tried to push at about 13:50. The session's safety check refused it, because the gate is not cleanly green. I did not work around it. The owner was asked.
+- If he does not answer, the plan is one whole-suite run on a quiet machine and a push only if it is green.
+
+**The whole suite on `07b8820` (`v371/whole/run2.log`): 692 / 712.** Not a fair run:
+- 17 failures are «Target crashed»: the kernel killed Chrome twice for memory (12:32 and 12:49; the model training held 6 GB).
+- 3 are speed checks under load (v350, v362, v367).
+- The 20 re-run on the same tree (`run2b.log`, `run2c.log`): 19 pass.
+- **v367 (the typed sentence) is unsteady.** Five runs on this tree against v370: pass, fail, fail, pass, fail. It fails only on the absolute ceiling of the longest task (299, 282, 348 ms against 230–280); in one failing run v370 itself measured 238 ms, over the ceiling. No ratio against v370 went over 1.25.
+
+**v371-T round 4 (`e31f2f5`, `a40ee86`; merge `ca26046`).**
+- Kept: a strict memo of DabtEngine.decide (an answer is kept only if the call left the rows unchanged). The typed sentence ×0.88 against the same page without it. Output identical (400-sentence twin check, 200 sentences, eval_typed, roles DEV).
+- Not reached: the ≤ 1.5 target against v363. The large saving (×0.62) needs decide made idempotent — an engine change.
+- **Found: v368, v369 and v370 shipped without a sw.js stamp.** Their APKs carry versionCode 481, the same as v363's.
+- **Decided by the orchestrator (`07b8820`):** the speed A/B's base is the last build really shipped. `tools/shipped.json` records v370 (0d33210). R stays 1.5. Against v370 v367's ratios pass; against v363 the same tree fails on clickPaint alone (×1.69, 170 / 124 ms). The owner was told he can overturn this.
+
+**release.py, run for the first time since v363:**
+- BLOCKED at «validate shudhur-al-dhahab»: 25 errors (Qurʾānic marks left in the bare layer of 8 words; two segment fields). The package is unchanged since v370, so these shipped. CI validates only three packages. Not fixed; task #74.
+- Its other gates, run by hand, all pass: bāb, figures, closed-class, iʿrāb model, drills, voice sample, i18n, canon, inventory, pwa. Dart is not installed here.
+
+**Owner sentences, set 3 (kanal3, 200 sentences):**
+- This time the owner's sheet is a real revision: 3,393 filled cells, all 200 marked. Gold `c528ad4` (tmp/i371), his split 170 train / 30 test.
+- Engines against his first gold (4,190 words): vowel 87.6, ending 92.6, role 84.9, case 80.9, root 88.1, form 85.2, bāb 85.8, voice 79.2 %; certain-and-wrong 76 of 4,593.
+- **Second check (v371-R3, Fable, `4383f5c`; `v371/r3`):** 16,119 word-fields. C 73, D 9, E 46 → 128 rows for the owner (train 112, test 16). First gold wrong 0.51 %.
+- Against the checked gold: vowel 86.9, ending 92.1, role 84.7, case 80.1, bāb 84.3 %; certain-and-wrong 82 of 4,592.
+- Scorer artefact: 29 words counted wrong in vowelling only because the typed word carries source vowels without an ending.
+- Limits the checker stated: rules cited from memory; the second pass on roles and cases was by targeted scans, not a full re-read.
+
+**v371-M (`1a5465e`, `46cee6c`, `97d179d`; merge `b47901c`):**
+- **Run F, all 12 layers on CPU, 1,436 steps, 2 h.** Killed once by the kernel for memory near step 1,225; resumed from the step-1200 checkpoint. One thread from step 800.
+- The ONE read of the 30 TEST records: endings 494 → 529 of 552 (89.49 → 95.83 %); the pilot's read was 527. Two words apart: inside the noise.
+- DEV, engine first → engine + ranking: owner slice 92.56 → 98.10; roles 88.07 → 94.63; typed 79.27 → 86.81 %.
+- Role on TEST: engine 478, ranking 496, model alone 526 of 555.
+- The checker on «likely» words: 48.8 % of its flags right on DEV (pilot 29 %). Still not for learners.
+- 8-bit per channel: 109.8 MB, 14.7 ms a sentence, 99.47 % the same endings.
+- **The kanal3 bundle** for the owner's Colab run: owner rows 138 → 289 records, 2,997 → 6,091 words; TEST wall 30 → 60 records; leakage 0 by two independent scans. sha256 `48b8a703…`.
+- **A slip:** the agent printed two rows of TEST record kanal3-022 (two words) while inspecting a helper file. Nothing was done with them.
+- The GPU path has still not been run here.
+
+**Stories:**
+- **v371-A (tmp/a371, 16 commits to `cf06589`; `v371/a`), NOT merged:** ten of the 29 imported spans are packages — 6 Ṭabaqāt, 4 Siyar; 99 sentences, 751 tokens; levels 2–4. Span guard word for word; the four Siyar spans agree with the second print. Audit: 9 records, 1 the author's (fixed), 8 the engines'. Door A/B ×0.95 / ×1.19 / ×1.12 under load; v341 failed once on its budget (2,043 against 1,800 ms) after passing at 1,545.
+  - **Open:** five older count pins move with the new stories (v339 taʿalluq 211 → 214, v345 ×2, v353-I, v345-D). The agent was told to convert them with rate371 and to stop if a count moved for any other reason.
+- **v371-N (tmp/n371; `v371/n`), running:** al-Nadwī's Sīra, chapters 113–116 (`58e2a47`) and 117–120 (`1669bbc`); the package now 20 chapters / 128 sentences / 2,103 tokens. Audit of the second part: 7 records, 1 the author's (fixed), 6 the engines'.
+- **v371-H (`02effc5`; merge `7107fad`):** «حياة الصحابة» (Shamela 8528, ed. Bashshār ʿAwwād Maʿrūf). 25 spans imported verbatim, 74–194 words, every bāb; the table of contents (765 headings). The Shamela text stops at 4:205: the end of volume 4 and volume 5 are missing. Two stories left out as unsuitable for children. The compiler died in 1965; rights are for the owner.
+
+**Running:**
+- **v371-E4 on Fable** (`qissa-feed1`, `v371/e4`), nothing committed yet. Integrated and measured on ibare-train: vowel 1,568 → 1,597 / 1,738; role 1,491 → 1,554 / 1,745; case 1,169 → 1,234 / 1,372; tense 243 → 271 / 274; voice 216 → 253 / 270; certain-and-wrong 17 → 9. Shelf: Dabt 360 → 358; taʿalluq unchanged. DEV typed 426 → 427. One loss: a ḥāl on «مَرُّوا كِرَامًا» (23 → 22).
+- **v371-A batch 2** (the same branch): the pins first, then the next ten stories.
+- **v371-N:** its smoke subset; further instalments.
+
+**The owner said:**
+- (with the kanal3 sheet) «I'll do Colab this night»
+- «Build the fresh bundle with kanal3, I'll wait for it. Also new stories important with speed. You have to keep on Siyar of Nadwi also it is crucial. Hayat al-Sahaba also kind of good resource. Beside current tasks»
+- Decided: three story agents started (Nadwī and the imported stories on Opus high, the Ḥayāt import on Opus medium); the bundle was built and sent.
+
+**Waiting on people:**
+- the owner's word on the push;
+- his rulings on 91 + 69 + 128 rows;
+- the edited kanal2 sheet;
+- his Colab result (`qissa_run_main.zip`);
+- rights: Ḥayāt al-Ṣaḥāba's edition, the Fawāʾid edition;
+- three glossary entries listed by v371-A (هَاتِ, أَجَازَ, جَارِيَة); the root of أفتى;
+- the al-maktaba.org book's title; a matn edition of the Kāfiya; the hoca lists.
