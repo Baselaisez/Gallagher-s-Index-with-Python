@@ -1328,3 +1328,43 @@ Pages run 47385588029 succeeded: v370 is live. CI is green on `0d33210` and `108
 - rights: Ḥayāt al-Ṣaḥāba's edition, the Fawāʾid edition;
 - three glossary entries listed by v371-A (هَاتِ, أَجَازَ, جَارِيَة); the root of أفتى;
 - the al-maktaba.org book's title; a matn edition of the Kāfiya; the hoca lists.
+
+
+## 2026-12-10 16:22 UTC — v371 PUSHED with the owner's word, CI green, APK 482 and Pages out; 20 new stories and Nadwī 113–125 on branches; a real jump slowdown found and fixed
+
+**Pushed: `243132f`** (14:29 UTC). The owner: «Push it, I approve what you recommend».
+- CI on `243132f`: both runs green (48568460043, 48568444141), the whole suite on a clean runner, v367 included.
+- **Android** run 48577203651: success; artifact `qissa-android` 69,513,474 bytes; the log shows versionCode 482, versionName 0.482 — the first new number since v363.
+- **Pages** run 48577209040: success; https://baselaisez.github.io/Gallagher-s-Index-with-Python/
+- Not tested on a phone by me.
+
+**Landed on branches since 14:22 (NOT merged, NOT pushed):**
+- **v371-N (tmp/n371; `e6898d0`, `7d9feeb`, `961cd48`, `03728d1`):** al-Nadwī's Sīra chapters 121–125 (the Kaʿba, the Black Stone). The package: 25 chapters / 158 sentences / 2,494 tokens. Round 3 in all: chapters 113–125, 87 sentences, 1,367 tokens. Audit of 121–125: 11 records, 7 E, 4 C. The agent stopped at 125 (context); next are chapter 126 and «قلق غامض».
+- **A real slowdown found by v371-N.** With the jump timed on the same chapter on both pages (chapter 112), today's page took 229–234 ms against 63–69 ms (×3.3–3.9): a deep link into the middle of the story drew its chapter plus the 34 sentences after it in one task.
+- **v371-W (tmp/w371 = tmp/n371 + `5ca3714`), the fix:** a deep link that opens the story draws its chapter alone; the window follows in the next frames. Jump after the fix: ×1.21, ×1.22, ×1.47, ×0.65 (four runs, load 4.3–5.9; R 1.5). Identical output over 358 deep links in all 23 windowed stories (innerHTML, order, scroll, word sheet). 12 of 12 checks. No budget, R or window changed. Left as it was: the review note's jump (same shape).
+- **v371-A batch 2 (tmp/a371, to `bd8677c`):** ten more stories, 112 sentences, 1,126 tokens. 20 of the 29 imported spans are now packages (211 sentences, 1,877 tokens). Two quotations marked and listed for the hoca. Three witness differences recorded. Audit: 16 records, 15 E, 1 L.
+  - Count pins converted to rate pins by the helper: taʿalluq (contra 243 / 1,300, exact 214 / 1,300; now 246 / 217 of 1,320, inside), clause maḥall 130 / 2,531.
+  - **Two rate pins FAIL and were not loosened:** SignEngine 72 / 40,210 (five new misses: «تَرُدِّيهِ», three diptote names, «فِيهِ»); إِنَّ / أَنَّ 22 / 1,304 against 19 / 1,281 (three new). All are the new stories' records. They go to the engines as fixes.
+  - **The bāb model's held-out score fell 62.2 → 61.0 %** after the refit with the new stories. To be re-measured on the merged tree.
+  - `siyar-kisa-abi-hanifa` measures level 6 against the proposed 4.
+
+**Running:**
+- **v371-E4 on Fable** (`qissa-feed1`, `v371/e4`): committed `4708660` and `6914873`. On ibare-train: vowel 1,568 → 1,597 / 1,738; role 1,491 → 1,554 / 1,745; case 1,169 → 1,234 / 1,372; tense 243 → 271; voice 216 → 253; certain-and-wrong 17 → 9. After the commit the drill bank drifted on one sentence («لِيَكُونَ أَعْذَبَ لَفْظًا»: the elative read as a Form IV verb); fixed, not yet committed; its last checks are running. Cluster 7 (the case engine and its Python twin) was not done.
+
+**Failed or not done:**
+- v371-N delivered 2.3 of the 3 instalments asked.
+- The first A/B log of v371-W broke on a file-naming fault; its «before» numbers are from the second log.
+
+**The owner said:**
+- «Push it, I approve what you recommend. Also tell me what has left from last weeks plan and how fine-tuning going on» — answered with the plan's table.
+- «Ok after all thoose tasks done we will just keep on for fine tuning a little bit more and more data and revises then we'll stop for this week»
+- Decided: no new feature round. Finish what runs, merge with one whole-suite run, then fine-tuning with his Colab result, his rulings and any new data, then close the week.
+
+**Next, in order:** E4's report → merge tmp/w371, tmp/a371, tmp/e371 in `qissa-main` → the engine fixes for the seven new misses → refit chain → the pins on the merged shelf → the whole suite once → push.
+
+**Waiting on people:**
+- the owner's Colab result (`qissa_run_main.zip`);
+- his rulings on 91 + 69 + 128 rows; the edited kanal2 sheet;
+- the level of `siyar-kisa-abi-hanifa`; glossary entries (هَاتِ, أَجَازَ, جَارِيَة, «Hirash», حَدَّ);
+- rights: Ḥayāt al-Ṣaḥāba's edition, the Fawāʾid edition;
+- the root of أفتى; the al-maktaba.org book's title; a matn edition of the Kāfiya; the hoca lists.
