@@ -16782,8 +16782,8 @@ if (!CHROME) {
     const r0 = await page.evaluate(() => ({ groups: [...document.querySelectorAll('.lab-group')].map(s => [s.dataset.group, s.querySelectorAll('.lab-tile').length]),
       rail: [...document.querySelectorAll('.labrail [data-lab]')].map(b => b.dataset.lab).filter(x => x !== 'home'), table: LAB_TOOLS.map(t => t.id),
       named: LAB_TOOLS.filter(t => !L.en[t.key] || !L.tr[t.key]).map(t => t.id) }));
-    if (J(r0.groups) !== J([['sarf', 13], ['nahw', 19], ['balagha', 5], ['fahm', 6]])) throw new Error('the groups: ' + J(r0.groups));   /* (v358-A) the Alfiyya course joins Naḥw beside the Iẓhār course; (v365-M) set expressions · the verb's preposition join Fahm; (v365-N) al-Janā al-dānī's particles page «حُرُوفُ الْمَعَانِي» joins Naḥw — re-measured on the merged tree 2026-11-30: 42 */
-    if (J(r0.rail) !== J(r0.table) || r0.table.length !== 43 || new Set(r0.table).size !== 43)   /* (v365 merge) 40 + «عِبَارَات» (v365-M) + «jana» (v365-N) = 42; (v368-Q) + «qatr», Sharḥ Qaṭr al-Nadā's course map = 43 */ throw new Error('the rail and the table disagree: ' + J([r0.rail.length, r0.table.length]));
+    if (J(r0.groups) !== J([['sarf', 13], ['nahw', 20], ['balagha', 5], ['fahm', 6]])) throw new Error('the groups: ' + J(r0.groups));   /* (v371-S) + «huruf», the Ḥurūf al-Maʿānī course, to Naḥw: 19 → 20 (the new tool, nothing else) */   /* (v358-A) the Alfiyya course joins Naḥw beside the Iẓhār course; (v365-M) set expressions · the verb's preposition join Fahm; (v365-N) al-Janā al-dānī's particles page «حُرُوفُ الْمَعَانِي» joins Naḥw — re-measured on the merged tree 2026-11-30: 42 */
+    if (J(r0.rail) !== J(r0.table) || r0.table.length !== 44 || new Set(r0.table).size !== 44)   /* (v371-S) + «huruf» = 44 */   /* (v365 merge) 40 + «عِبَارَات» (v365-M) + «jana» (v365-N) = 42; (v368-Q) + «qatr», Sharḥ Qaṭr al-Nadā's course map = 43 */ throw new Error('the rail and the table disagree: ' + J([r0.rail.length, r0.table.length]));
     if (r0.named.length) throw new Error('tools without a name in both languages: ' + J(r0.named));
     const find = async q => { await page.fill('#labSearch', q); await page.waitForTimeout(260); return page.$$eval('#labHits .lab-tile', t => t.map(x => x.dataset.tool)); };
     const hits = { ilal: await find('ilal'), ILAL: await find("İ'LÂL"), jadhr: await find('جذر'), kok: await find('kok'), none: await find('qqqq') };
@@ -16917,8 +16917,8 @@ if (!CHROME) {
       conjState.lab = 'dabt'; conjState.dabt = 'جاء أبرهة من اليمن بجيش كبير'; conjState.dabtPick = 1; openConjugator(); await new Promise(res => setTimeout(res, 50));
       const db = [(document.querySelector('.tool-ref [data-note]') || {}).dataset || {}].map(d => d.note)[0] || null;
       conjState.dabt = ''; conjState.dabtPick = -1; conjState.ilalShape = keepShape; conjState.lab = keep; closeSheet(); return { heads, il, il2, db }; });
-    const bad = Object.entries(r.heads).filter(([k, v]) => v !== (k === 'model' || k === 'learn' ? 'stat' : k === 'khilaf' || k === 'izhar' || k === 'alfiyya' || k === 'jana' || k === 'qatr' ? 'src' : 'rule'));   /* (v351-I) the Iẓhār course is read from the book; (v358-A) the Alfiyya course too */
-    if (Object.keys(r.heads).length !== 43 || bad.length) throw new Error('the heads: ' + J(bad));   /* (v365-M) + «عِبَارَات» (set expressions · the verb's preposition), a rule head; (v365-N) + «jana», a book's table: «src» */
+    const bad = Object.entries(r.heads).filter(([k, v]) => v !== (k === 'model' || k === 'learn' ? 'stat' : k === 'khilaf' || k === 'izhar' || k === 'alfiyya' || k === 'jana' || k === 'qatr' || k === 'huruf' ? 'src' : 'rule'));   /* (v371-S) the particles course is read from the books: «src» */   /* (v351-I) the Iẓhār course is read from the book; (v358-A) the Alfiyya course too */
+    if (Object.keys(r.heads).length !== 44 || bad.length) throw new Error('the heads: ' + J(bad));   /* (v371-S) + «huruf»: 44 */   /* (v365-M) + «عِبَارَات» (set expressions · the verb's preposition), a rule head; (v365-N) + «jana», a book's table: «src» */
     if (!/bāb 5|5\. bâb/.test(r.il[0]) || J(r.il[1]) !== J(['sarf', 'jadhr']) || !/bāb 4|4\. bâb/.test(r.il2)) throw new Error('İʿlāl reference: ' + J([r.il, r.il2]));
     if (!r.db) throw new Error('Zabt has no note for أَبْرَهَةُ');
   });
@@ -21214,7 +21214,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
         // the keys: every question's options carry exactly one right answer, and it is the key
         const d = A.data(), kinds = {}; let wrongKey = 0;
         for (const x of d.units) for (const q of x.q) { const os = A.options(q), ok = os.filter(o => o.ok); kinds[q.k] = (kinds[q.k] || 0) + 1;
-          const good = ok.length === 1 && (q.k === 'r' ? ok[0].id === q.key && os.length === 1 + q.opts.length : q.k === 'h' ? ok[0].id === 'h' + q.n && ok[0].html.includes(A.E(A.halves(q.n)[1])) : q.k === 'v' ? ok[0].id === 'v' + q.n : ok[0].id === (q.said ? 'said' : 'not'));
+          const good = ok.length === 1 && (q.k === 'r' || q.k === 'c' /* (v371-X) a story question is held to the role question's rule */ ? ok[0].id === q.key && os.length === 1 + q.opts.length : q.k === 'h' ? ok[0].id === 'h' + q.n && ok[0].html.includes(A.E(A.halves(q.n)[1])) : q.k === 'v' ? ok[0].id === 'v' + q.n : ok[0].id === (q.said ? 'said' : 'not'));
           if (!good) wrongKey++; }
         out.kinds = kinds; out.wrongKey = wrongKey;
         // a round answered right → learned; a round answered wrong → its questions come back first
@@ -25540,6 +25540,196 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (js.words.length < 30000 || cls.same < 10000 || over.length) throw new Error(sum + ' — over the pin: ' + JSON.stringify(over.map(k => [k, n(k), PIN[k], cls[k].slice(0, 4)])));
   });
   // <<< v371-T
+  // >>> v371-S (Lāmiyyat al-Afʿāl)
+  await check('v371-S — the ledger of the Lāmiyya: the source (199 Shamela pages, printed 23–221, its header), every anchor and ruling verbatim at its line, the statuses from the probes (every probe re-run here, its verdict unchanged), the counts pinned (applied ≥ 63, ⚠ ≤ 2, open ≤ 29), the edition and the review mark', async () => {
+    const fsx = require('fs'), R = p => path.join(__dirname, '..', p), J = p => JSON.parse(fsx.readFileSync(R(p), 'utf8'));
+    const src = fsx.readFileSync(R('research/sources/lamiyyat-al-afal-bahraq-src.txt'), 'utf8'), L = src.split('\n'), bad = [];
+    if ((src.match(/^=== p\. \d+ /mg) || []).length !== 199 || !/^# فتح الأقفال وحل الإشكال بشرح لامية الأفعال .*\(كتاب 133416\)، كما هو$/.test(L[0])) throw new Error('the source: pages / header');
+    if (!src.includes('=== p. 1 (23) [') || !src.includes('=== p. 199 (221) [')) throw new Error('the printed pages 23–221');
+    const led = J('content/rules/coverage_lamiyya.json'), E = led.entries, C = {};
+    if (led.review !== 'pending-scholarly-review' || !/Shamela 133416/.test(led.edition) || !/owner/.test(led.edition)) throw new Error('edition / review');
+    let prevLine = 0;
+    for (const e of E) { C[e.status] = (C[e.status] || 0) + 1;
+      if (!L[e.line - 1].includes(e.ar)) bad.push(e.id + ' verse not at its line');
+      if (e.rule && !L.slice(e.line - 1, e.to).some(l => l.includes(e.rule))) bad.push(e.id + ' ruling not in its span');
+      if (e.line < prevLine) bad.push(e.id + ' order'); prevLine = e.line;
+      const V = e.carried_by.map(c => c.v);
+      if (e.status === 'applied' && !V.includes('pass')) bad.push(e.id + ' applied without a passing probe');
+      if (e.status === 'warn' && !V.includes('contra')) bad.push(e.id + ' ⚠ without a contra');
+      if (e.status === 'not-automatable' && !e.why) bad.push(e.id + ' n/a without a reason');
+      if (e.status === 'open' && V.some(v => v !== 'silent')) bad.push(e.id + ' open with a speaking probe'); }
+    for (const k of ['applied', 'warn', 'open', 'not-automatable']) if ((led.counts[k] || 0) !== (C[k] || 0)) bad.push('counts ' + k);
+    if (bad.length) throw new Error(bad.slice(0, 6).join(' | '));
+    // measured 2026-12-10 (v371-S): 116 entries (108 matn, 8 the commentator's own lines) — applied 63 (7 only by a v371 rule), ⚠ 2, open 29, not automatable 22
+    if (E.length !== 116 || (C.applied || 0) < 63 || (C.warn || 0) > 2 || (C.open || 0) > 29) throw new Error('pins: ' + JSON.stringify(C));
+    // every probe re-run in the page: its verdict must be the stored one (a pass that fails, or a contra that changes, is a regression to read)
+    const P = J('tools/ledger/lamiyya_probes.json').probes, src2 = require('./ledger/lamiyya_probe_eval.js')(require('./ledger/sarf_probe_eval.js'));
+    const stored = {}; for (const e of E) for (const c of e.carried_by) stored[c.probe] = c.v;
+    const res = await page.evaluate(([s, P]) => { const Q = (0, eval)(s); const o = {}; for (const ps of Object.values(P)) for (const x of ps) o[x.id] = Q.run(x).v; return o; }, [src2, P]);
+    const diff = Object.keys(res).filter(k => stored[k] && res[k] !== stored[k]).map(k => k + ' ' + stored[k] + '→' + res[k]);
+    if (diff.length) throw new Error('probe verdicts moved: ' + diff.slice(0, 6).join(' | '));
+    console.log(`      116 anchors: applied ${C.applied} · ⚠ ${C.warn} · open ${C.open} · n/a ${C['not-automatable']}; ${Object.keys(res).length} probes re-run`);
+  });
+  await check('v371-S — the Lāmiyya\'s rules in the engines: R1 the muḍāriʿ\'s ʿayn by class (the book\'s examples + controls; the shelf agrees ≥ 98.6 %), R2 the maṣdar\'s qiyās, R3 the مَفْعَلَة of abundance, R4 the past passive of the hollow verb and of فَاعَلَ (controls unchanged; sjMajhul, which the recognition reads, untouched); each cited verse verbatim; the learning lab\'s bāb badge and the maṣdar row show the book', async () => {
+    const fsx = require('fs'), R = p => path.join(__dirname, '..', p), led = JSON.parse(fsx.readFileSync(R('content/rules/coverage_lamiyya.json'), 'utf8'));
+    const byId = new Map(led.entries.map(e => [e.id, e]));
+    const r = await page.evaluate(() => { const q = (x, o) => { const v = Lamiyya371.qiyas(x, o); return v ? v.babs.join(',') + '|' + v.also.join(',') + '|' + v.id : null; };
+      const o = { cite: Object.values(Lamiyya371.CITE).map(c => [c[0], c[1]]),
+        r1: [q('كرم', { mazi: 'u' }), q('فرح', { mazi: 'i' }), q('ورث', { mazi: 'i' }), q('حسب', { mazi: 'i' }), q('وعد', {}), q('بيع', {}), q('رمي', {}), q('روي', {}), q('حنن', { lazim: true }), q('مدد', { lazim: false }), q('قول', {}), q('دعو', {}), q('سأل', {}), q('نصر', {}), q('كتب', {})],
+        r1ctl: [q('حنن', { lazim: false }), q('علم', { mazi: 'i' }), q('ضرب', {}), q('دحرج', {})],
+        r2: [Lamiyya371.masdar({ mazi: 'a', lazim: false }), Lamiyya371.masdar({ mazi: 'a', lazim: true }), Lamiyya371.masdar({ mazi: 'i', lazim: true }), Lamiyya371.masdar({ mazi: 'u' }), Lamiyya371.masdar({ mazi: 'a', lazim: null })].map(x => x ? x.shapes.join('/') + '|' + x.id : null),
+        r3: [Lamiyya371.mafala('سبع'), Lamiyya371.mafala('أسد'), Lamiyya371.mafala('ضفدع'), Lamiyya371.mafala('وعد')].map(x => x ? x.out : null),
+        r4: ['بَاعَ', 'قَالَ', 'اِخْتَارَ', 'اِنْقَادَ', 'قَاتَلَ', 'نَصَرَ', 'اِسْتَخْرَجَ', 'تَقَاتَلَ'].map(w => Lamiyya371.majhul(w, true)), r4mud: Lamiyya371.majhul('يَبِيعُ', false) };
+      o.r4off = ['بَاعَ', 'قَاتَلَ'].map(w => sjMajhul(w, true));   // recognition keeps the vowel rule's own output (paradigmBares136 reads it)
+      const S = Lamiyya371.shelf(); o.shelf = { n: S.r1.n, agree: S.r1.agree, n2: S.r2.n, agree2: S.r2.agree };
+      o.badge = BabModel.labBadge('كتب'); return o; });
+    const bad = [], L = fsx.readFileSync(R('research/sources/lamiyyat-al-afal-bahraq-src.txt'), 'utf8').split('\n');
+    for (const [id, pg] of r.cite) { const e = byId.get(id); if (!e) { bad.push('cite ' + id); continue; } if (+e.printed !== pg || !L[e.line - 1].includes(e.ar)) bad.push('cite page / verse ' + id); }
+    const want1 = ['5||lam:L178', '4||lam:L178', '6||lam:L189', '4,6||lam:L183', '2|3|lam:L211', '2|3|lam:L211', '2||lam:L211', '2||lam:L211', '2||lam:L211', '1||lam:L270', '1||lam:L388', '1||lam:L388', '3|1,2|lam:L426', '1,2||lam:L488', '1,2||lam:L488'];
+    r.r1.forEach((x, k) => { if (x !== want1[k]) bad.push('R1 #' + k + ' ' + x + ' ≠ ' + want1[k]); });
+    const ctl1 = ['1||lam:L270', '4||lam:L178', '1,2||lam:L488', null];   // controls: transitive doubled = ḍamm; عَلِمَ = يَعْلَمُ; ضَرَبَ has no throat letter → «either»; four letters → none
+    r.r1ctl.forEach((x, k) => { if (x !== ctl1[k]) bad.push('R1 control #' + k + ' ' + x + ' ≠ ' + ctl1[k]); });
+    if (JSON.stringify(r.r2) !== JSON.stringify(['فَعْل|lam:L959', 'فُعُول|lam:L959', 'فَعَل|lam:L977', 'فَعَالَة/فُعُولَة|lam:L983', null])) bad.push('R2 ' + JSON.stringify(r.r2));
+    if (JSON.stringify(r.r3) !== JSON.stringify(['مَسْبَعَةٌ', 'مَأْسَدَةٌ', null, null])) bad.push('R3 ' + JSON.stringify(r.r3));
+    if (JSON.stringify(r.r4) !== JSON.stringify(['بِيعَ', 'قِيلَ', 'اُخْتِيرَ', 'اُنْقِيدَ', 'قُوتِلَ', 'نُصِرَ', 'اُسْتُخْرِجَ', 'تُقُوتِلَ'])) bad.push('R4 ' + JSON.stringify(r.r4));
+    if (r.r4off[0] === 'بِيعَ' || r.r4off[1] === 'قُوتِلَ') bad.push('R4 must not reach sjMajhul (the recognition indexes) ' + JSON.stringify(r.r4off));
+    // measured 2026-12-10: R1 — 824 of 835 Form I verbs the shelf recites (98.68 %); R2 — 364 of 758 recited maṣdars (48.0 %: the rest heard, or the transitivity read from the entry)
+    if (r.shelf.agree / r.shelf.n < 0.986 || r.shelf.n < 835 || r.shelf.agree2 / r.shelf.n2 < 0.48) bad.push('shelf ' + JSON.stringify(r.shelf));
+    if (!/lam371/.test(r.badge) || !/لَامِيَّةُ الْأَفْعَالِ/.test(r.badge)) bad.push('the badge');
+    if (bad.length) throw new Error(bad.slice(0, 8).join(' | '));
+    console.log(`      R1 shelf ${r.shelf.agree}/${r.shelf.n}; R2 ${r.shelf.agree2}/${r.shelf.n2}; R4 mudāriʿ untouched: ${r.r4mud}`);
+  });
+  // <<< v371-S (Lāmiyyat al-Afʿāl)
+  // >>> v371-S (huruf371)
+  await check('v371-S — the Ḥurūf al-Maʿānī course: a lesson per particle (the 28 Mughnī opens with, then the shelf\'s most frequent), Mughnī\'s and al-Janā\'s lines verbatim in their sources, en + tr for every lesson, every example and every «Kendini dene» question re-proved here (the engine\'s line or face and the author\'s name the same sense; the other options not named), the page: lessons, a lesson\'s sections, the check\'s one right option, story tap, 390 px; HURUF371 lazy (the last body slice), the file\'s own cut', async () => {
+    const fsx = require('fs'), R = p => path.join(__dirname, '..', p), J = p => JSON.parse(fsx.readFileSync(R(p), 'utf8'));
+    const msrc = fsx.readFileSync(R('research/sources/mughni-al-labib-src.txt'), 'utf8'), jsrc = fsx.readFileSync(R('research/sources/al-jana-al-dani-src.txt'), 'utf8'), bad = [];
+    const D = J('content/rules/huruf_course.json'), txt = J('content/rules/huruf_course_text.json');
+    if (D.review !== 'pending-scholarly-review' || txt.review !== 'pending-scholarly-review') throw new Error('review marks');
+    const NAMED = ['M1', 'M6', 'M7', 'M8', 'M9', 'M11', 'M19', 'M23', 'M25', 'M29', 'M34', 'M39', 'M56', 'M57', 'M58', 'M61', 'M70', 'M71', 'M76', 'M78', 'M81', 'M82', 'M84', 'M85', 'M86', 'M95', 'M97', 'M101'];
+    const byM = new Map(D.units.map(u => [u.m, u]));
+    for (const m of NAMED) if (!byM.has(m) || !byM.get(m).named) bad.push('missing ' + m);
+    for (const u of D.units) {
+      if (!u.en || !u.tr || u.en !== (txt[u.m] || {}).en || u.tr !== (txt[u.m] || {}).tr) bad.push(u.m + ' en/tr');
+      if (!msrc.includes(u.head)) bad.push(u.m + ' head');
+      for (const it of u.mi) { if (!msrc.includes(it.line) || !msrc.includes(it.label)) bad.push(it.id + ' line'); if (it.sh && !msrc.includes(it.sh.ar)) bad.push(it.id + ' sh'); }
+      for (const it of u.ji) if (!jsrc.includes(it.line)) bad.push(it.id + ' jana');
+      for (const s of u.senses) { if (!D.concepts[s.c]) bad.push(u.m + ' concept ' + s.c); if ((s.eng === 'reads') !== (s.both > 0)) bad.push(u.m + ' ' + s.c + ' reads'); if (s.ex.length && s.eng !== 'reads') bad.push(u.m + ' ex without reads'); }
+      for (const q of u.q) { if (!u.senses.some(s => s.c === q.key && s.eng === 'reads') || q.opts.some(o => !u.senses.some(s => s.c === o && s.eng === 'reads')) || !q.opts.length) bad.push(u.m + ' quiz options'); } }
+    if (bad.length) throw new Error(bad.slice(0, 6).join(' | '));
+    // measured 2026-12-10 (v371-S): 37 lessons (28 named), 254 senses — the engine reads 83, only the meaning 99, not told apart 72; 210 examples; 134 questions in 17 lessons
+    const C = D.counts;
+    // (v371-X) the other 64 Mughnī entries added — every entry of the first part is a lesson now: 37 → 101 lessons, reads 83 → 131, examples 210 → 317, questions
+    // 134 → 149 in 17 → 20 lessons (the first 37 alone: reads 82, examples 207, questions 130 in 16 — the probe's shadda rule was mended: إِنَّ / أَنَّ / لٰكِنَّ had
+    // been counted under إِنْ / أَنْ / لٰكِنْ, and لٰكِنْ's four questions were on لٰكِنَّ tokens)
+    if (C.lessons < 101 || C.named !== 28 || C.reads < 131 || C.examples < 317 || C.questions < 149 || C.with_quiz < 20) throw new Error('pins: ' + JSON.stringify(C));
+    { const tm = J('content/rules/toc_mughni.json').entries.map(e => e.id), got = new Set(D.units.map(u => u.m)); if (tm.some(m => !got.has(m)) || D.units.slice(0, 37).some((u, k) => u.id !== 'H' + (k + 1) || !u.named && k < 28)) throw new Error('every Mughnī entry is a lesson, the first 37 keep their numbers'); }
+    // the page re-proves every example and question on the stories as they are now
+    const items = []; for (const u of D.units) { for (const s of u.senses) for (const e of s.ex) items.push({ m: u.m, c: s.c, k: e.k, w: e.w, a: e.a, f: e.f || null, opts: [] }); for (const q of u.q) items.push({ m: u.m, c: q.key, k: q.k, w: q.w, a: q.a, f: q.f || null, opts: q.opts }); }
+    const res = await page.evaluate(([items, con, face, cl]) => {
+      const H = s => String(s || '').normalize('NFC').replace(/[ً-ْٰـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
+      const part = (line, m) => { const h = H(line); if (m === 'M11') { const k = h.indexOf('«ال»'); return k >= 0 ? h.slice(k, k + 40).split('،')[0] : ''; } if (cl[m]) { const k = h.indexOf(cl[m]); if (k < 0) return ''; const sg = h.slice(k), nx = /\sو(?!او)[ء-ي]/.exec(sg.slice(cl[m].length)); const z = [sg.indexOf('،'), sg.indexOf('؛'), sg.indexOf('.'), nx ? nx.index + cl[m].length : -1].filter(x => x > 0); return sg.slice(0, z.length ? Math.min(...z) : sg.length); } let w = h; if (/^ال(واو|فاء|باء|لام|كاف|همزه)\s/.test(w) && w.includes('،')) w = w.slice(w.indexOf('،') + 1).trim(); const z = w.indexOf('،'); return z > 0 ? w.slice(0, z) : w; };   // = tools/huruf_course.py part()
+      const out = []; const memo = new Map();
+      for (const it of items) { const [sid, ch, sen, ti] = it.k.split(':'); const st = STORIES.find(s => s.id === sid); const c0 = st && st.chapters.find(c => String(c.n) === ch); const S = c0 && c0.sentences.find(s => s.id === sen);
+        if (!S) { out.push(it.k + ' gone'); continue; } const i = +ti - 1, tok = S.tokens[i];
+        if (!tok || tok.s.full !== it.w || !String((tok.irab || {}).ar || '').startsWith(it.a.slice(0, 200))) { out.push(it.k + ' token / author line'); continue; }
+        const text = S.tokens.map(t => t.s.full + (t.punctAfter || '')).join(' ');
+        if (it.f) { const [k, f] = it.f.split(':'); let got = null;
+          try { if (k === 'waw') { const v = WujuhEngine.waw334(WujuhEngine.rows(text), i); got = v && v.face; } else { const T = WujuhEngine.table(S, {}); const v = T.items.find(x => x.i === i); got = v && v.key === k ? v.face : null; } } catch (e) { got = 'ERR'; }
+          if (got !== f || (face[k] || {})[f] !== it.c) out.push(it.k + ' face ' + got + ' ≠ ' + f); continue; }
+        let rows = memo.get(text); if (!rows) { try { rows = SentenceAnalyzer.analyze(text); } catch (e) { rows = []; } memo.set(text, rows); }
+        if (rows.length !== S.tokens.length) { out.push(it.k + ' not aligned'); continue; }
+        let e = ''; try { e = (Murib.line(rows, i) || {}).ar || ''; } catch (x) {}
+        const p = part(e, it.m), pa = part(tok.irab.ar, it.m), re = c => con[c] && con[c][3] ? new RegExp(con[c][3]) : null;
+        if (!re(it.c) || !re(it.c).test(p) || !re(it.c).test(pa)) { out.push(it.k + ' ' + it.c + ' not named: ' + p.slice(0, 60)); continue; }
+        for (const o of it.opts) if (re(o) && re(o).test(p)) out.push(it.k + ' the option ' + o + ' is named too'); }
+      return out; }, [items, D.concepts, D.face, D.clitic]);
+    if (res.length) throw new Error(res.length + ' of ' + items.length + ' not re-proved: ' + res.slice(0, 5).join(' | '));
+    // the page
+    const vp0 = page.viewportSize(); await page.setViewportSize({ width: 390, height: 844 });
+    const ui = await page.evaluate(async () => { const o = {}; const keep = conjState.lab;
+      o.lazy = typeof HURUF371 === 'string'; o.keys = Object.keys(L.en).filter(k => /^h371/.test(k)).filter(k => !L.tr[k]);
+      Huruf371.open(); await new Promise(r => setTimeout(r, 300)); const b = document.getElementById('h371');
+      o.units = b ? b.querySelectorAll('[data-h371]').length : 0; o.wide = document.documentElement.scrollWidth > window.innerWidth + 1;
+      const first = Huruf371.data().units.find(u => u.m === 'M71'); Huruf371.unitId = first.id; renderLabBody(); await new Promise(r => setTimeout(r, 200));
+      const un = document.querySelector('#h371.iz-unit'); o.unit = un ? [!!un.querySelector('.h371-big'), un.querySelectorAll('.h371-s').length, un.querySelectorAll('[data-h371-open]').length, !!un.querySelector('#h371Quiz')] : null;
+      o.tapTiny = [...(un ? un.querySelectorAll('button') : [])].filter(x => x.getBoundingClientRect().height && x.getBoundingClientRect().height < 30).length;
+      const q = un && un.querySelector('#h371Quiz'); if (q) { q.click(); await new Promise(r => setTimeout(r, 200)); const opts = [...document.querySelectorAll('.opts button')]; o.quiz = opts.length;
+        if (opts[0]) { opts[0].click(); await new Promise(r => setTimeout(r, 150)); o.right = document.querySelectorAll('.opts button.right').length; } }
+      Huruf371.unitId = first.id; conjState.lab = 'huruf'; openConjugator(); await new Promise(r => setTimeout(r, 200));
+      const tap = document.querySelector('[data-h371-open]'); o.tapK = tap ? tap.dataset.h371Open : null; if (tap) { tap.click(); await new Promise(r => setTimeout(r, 900)); o.story = typeof CUR !== 'undefined' && CUR ? CUR.id : null; }
+      conjState.lab = keep; closeSheet(); return o; });
+    if (vp0) await page.setViewportSize(vp0);
+    if (!ui.tapK || ui.story !== ui.tapK.split(':')[0]) throw new Error('the story tap: ' + JSON.stringify([ui.tapK, ui.story]));
+    if (!ui.lazy || ui.keys.length || ui.units < 101 || ui.wide || !ui.unit || !ui.unit[0] || ui.unit[1] < 2 || !ui.unit[2] || !ui.unit[3] || !(ui.quiz >= 2) || ui.right !== 1) throw new Error('the page: ' + JSON.stringify(ui));
+    if (!fsx.readFileSync(R('tools/pubsplit.py'), 'utf8').includes('"HURUF371"')) throw new Error('HURUF371 must ride in the last body slice');
+    console.log(`      ${C.lessons} lessons (${C.named} named): senses ${C.senses} — the engine reads ${C.reads}, only the meaning ${C.meaning}, not told apart ${C.silent}; ${C.examples} examples, ${C.questions} questions in ${C.with_quiz} lessons — ${items.length} re-proved`);
+  });
+  // <<< v371-S (huruf371)
+  // >>> v371-X (alf371) — the Alfiyya course's explanations, the second-pass story links, the story questions
+  await check('v371-X — the Alfiyya course explained in English and Turkish: content/rules/alfiyya_course_text.json gives every unit a summary and every verse, once, a run of verses with an en + tr explanation that sits on the course\'s verse groups, its page Ibn ʿAqīl\'s own (stamped from the course file), marked pending review; ALFTEXT371 is that file, lazy, in the last body slice; a unit shows the summary, one explanation before each run and a pointer under each ruling, in tr and en at 390 px; a second-pass story link is re-proved (the authored and the engine\'s line both carry the wording); a story question\'s key is the role both lines give and no wrong option is named on either line', async () => {
+    const fsx = require('fs'), pathx = require('path'), R = f => pathx.join(__dirname, '..', f), J = f => JSON.parse(fsx.readFileSync(R(f), 'utf8'));
+    const C = J('content/rules/alfiyya_course.json'), X = J('content/rules/alfiyya_course_text.json'), bad = [];
+    if (X.review !== 'pending-scholarly-review') throw new Error('the explanations are marked pending review');
+    let runs = 0, verses = 0;
+    for (const u of C.units) { const t = X.units[u.id]; if (!t || !t.sum || !t.sum.en || !t.sum.tr) { bad.push('summary ' + u.id); continue; }
+      const starts = new Map(u.vg.map(g => [g.v[0], g])), ends = new Set(u.vg.map(g => g.v[g.v.length - 1])); let exp = u.vg[0].v[0];
+      for (const it of t.x) { runs++; verses += it.v[1] - it.v[0] + 1;
+        if (it.v[0] !== exp || !starts.has(it.v[0]) || !ends.has(it.v[1])) bad.push('run ' + u.id + ' ' + it.v.join('-'));
+        if (!it.en || !it.tr || it.en === it.tr || /\s\s/.test(it.en + it.tr)) bad.push('text ' + u.id + ' ' + it.v[0]);
+        const g = starts.get(it.v[0]); if (it.p !== ((g && g.rp) || C.verses[it.v[0]].page)) bad.push('page ' + u.id + ' ' + it.v[0]);
+        exp = it.v[1] + 1; }
+      if (exp !== u.vg[u.vg.length - 1].v.slice(-1)[0] + 1) bad.push('the runs end with the unit ' + u.id); }
+    if (Object.keys(X.units).length !== C.units.length) bad.push('a text for a unit the course does not have');
+    if (bad.length) throw new Error(bad.length + ' explanations do not sit on the course: ' + bad.slice(0, 6).join(' | '));
+    // measured 2026-12-10 (v371-X): 72 summaries, 352 runs over 1,006 verses; story links 104 in 37 units (19 from the second pass); story questions 28 in 10 units
+    const cq = C.units.flatMap(u => u.q.filter(q => q.k === 'c')), xl = C.units.flatMap(u => u.corpus.filter(c => c.x));
+    if (runs < 352 || verses !== Object.keys(C.verses).length || C.units.filter(u => u.corpus.length).length < 37 || cq.length < 28) throw new Error('the floors: ' + JSON.stringify([runs, verses, C.units.filter(u => u.corpus.length).length, cq.length]));
+    for (const q of cq) { const u = C.units.find(y => y.q.includes(q)), c = u.corpus.find(y => y.k === q.sk); if (!c || c.ar !== q.s || c.w !== q.w || q.opts.length < 2 || q.opts.includes(q.key) || !q.t) bad.push('story q ' + q.id); }
+    if (bad.length) throw new Error(bad.join(' | '));
+    if (!fsx.readFileSync(R('tools/pubsplit.py'), 'utf8').includes('"ALFTEXT371"')) throw new Error('ALFTEXT371 must ride in the last body slice');
+    const vp0 = page.viewportSize(); await page.setViewportSize({ width: 390, height: 844 });
+    const r = await page.evaluate(async ([cq, xl, XU]) => { const o = { bad: [] }, keep = conjState.lab, lang0 = state.uiLang;
+      const H = x => String(x || '').normalize('NFC').replace(/[ً-ْٰـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه'), OFF = /(^|[^ء-ي])(او|وقيل|ويجوز)([^ء-ي]|$)/, RO = Illa346.roles();
+      const tok = k => { const [sid, ch, sn, ti1] = k.split(':'), st = STORIES.find(s0 => s0.id === sid), C2 = st && st.chapters.find(y => String(y.n) === ch), sen = C2 && C2.sentences.find(y => y.id === sn); return sen ? [sen, +ti1 - 1] : null; };
+      const eng = (sen, ti) => { const rows = SentenceAnalyzer.analyze(sen.tokens.map(t => t.s.full).join(' ')); return rows.length === sen.tokens.length ? (Murib.line(rows, ti) || {}).ar || '' : ''; };
+      for (const q of cq) { const g = tok(q.sk); if (!g) { o.bad.push('no sentence ' + q.id); continue; } const [sen, ti] = g, e = eng(sen, ti), a = sen.tokens[ti].irab.ar, rd = Illa346.read(e, q.w) || {}, ra = Illa346.read(a, q.w) || {};
+        if (!rd.role || !ra.role || rd.role.id !== q.key || ra.role.id !== q.key) o.bad.push('key ' + q.id); if (OFF.test(H(e)) || OFF.test(H(a))) o.bad.push('offered ' + q.id);
+        const t = Illa346.frag(e, (Illa346.S(e).match(rd.role ? rd.role.re : /$^/) || [''])[0].trim()).replace(/[\s،.]+$/, ''); if (t !== q.t) o.bad.push('words ' + q.id);
+        for (const id of q.opts) { const x = RO.find(y => y.id === id); if (!x || x.re.test(Illa346.S(e)) || x.re.test(Illa346.S(a))) o.bad.push('distractor named ' + q.id + ' ' + id); }
+        const ops = Alfiyya358.options(q); if (ops.filter(y => y.ok).length !== 1 || ops.find(y => y.ok).id !== q.key || !/game-q/.test(Alfiyya358.question(q)) || !Alfiyya358.why(q, {})) o.bad.push('page q ' + q.id); }
+      for (const c of xl) { const g = tok(c.k); if (!g) { o.bad.push('no sentence ' + c.k); continue; } const [sen, ti] = g, re = new RegExp('(?:^|[^ء-ي])(?:' + c.re + ')(?:[^ء-ي]|$)'), own = l => H((Illa346.read(l, c.w) || {}).own || '');
+        if (sen.tokens[ti].s.full !== c.w || sen.tokens[ti].irab.ar !== c.a || !re.test(own(eng(sen, ti))) || !re.test(own(c.a))) o.bad.push('link ' + c.k); }
+      o.lazy = typeof ALFTEXT371 === 'string' && JSON.stringify(JSON.parse(ALFTEXT371).units) === JSON.stringify(XU); o.keys = Object.keys(L.en).filter(k => /^alf371/.test(k)).filter(k => !L.tr[k] || L.tr[k] === L.en[k]);
+      o.page = {};
+      for (const lang of ['tr', 'en']) { state.uiLang = lang; Alfiyya358.open('U10'); await new Promise(r0 => setTimeout(r0, 250)); const root = document.querySelector('#alf358.iz-unit'), t = XU.U10;
+        const xs = root ? [...root.querySelectorAll('.alf371-x')] : [];
+        o.page[lang] = { sum: !!root && (root.querySelector('.alf371-sum') || {}).textContent.startsWith(t.sum[lang]), n: xs.length, text: xs.every((x, k) => x.querySelector('.iz-mean').textContent.startsWith(t.x[k][lang]) && x.parentElement.firstElementChild === x),
+          at: root ? root.querySelectorAll('.alf-rul .alf371-at').length : 0, rul: root ? root.querySelectorAll('.alf-rul ol > li').length : -1, pend: root ? root.querySelectorAll('.alf371-x .iz-pend').length : 0,
+          wide: document.documentElement.scrollWidth > window.innerWidth + 1 }; }
+      state.uiLang = lang0; Alfiyya358.unitId = null; conjState.lab = keep; closeSheet(); return o; }, [cq, xl, X.units]);
+    if (vp0) await page.setViewportSize(vp0);
+    if (r.bad.length) throw new Error(r.bad.length + ' not re-proved in the page: ' + r.bad.slice(0, 5).join(' | '));
+    const n10 = X.units.U10.x.length, ok = p => p.sum && p.n === n10 && p.text && p.at === p.rul && p.rul > 0 && p.pend === n10 && !p.wide;
+    if (!r.lazy || r.keys.length || !ok(r.page.tr) || !ok(r.page.en)) throw new Error('the page: ' + JSON.stringify(r));
+    console.log(`      ${Object.keys(X.units).length} summaries, ${runs} runs over ${verses} verses; story links ${C.units.reduce((a, u) => a + u.corpus.length, 0)} in ${C.units.filter(u => u.corpus.length).length} units (${xl.length} second pass); ${cq.length} story questions re-proved`);
+  });
+  await check('v371-X — the Iẓhār course\'s 25 units without a tercüme line carry our explanation: content/rules/izhar_course_text.json holds exactly the units izhar_tercume.json has no meaning for, en + tr, pending review; such a unit\'s card shows it marked «our explanation» in tr and en, a unit with the tercüme keeps the tercüme\'s card; IZTEXT371 is that file, lazy, in the last body slice', async () => {
+    const fsx = require('fs'), pathx = require('path'), R = f => pathx.join(__dirname, '..', f), J = f => JSON.parse(fsx.readFileSync(R(f), 'utf8'));
+    const X = J('content/rules/izhar_course_text.json'), T = J('content/rules/izhar_tercume.json'), need = T.units.filter(u => !u.meaning_tr).map(u => u.id);
+    if (X.review !== 'pending-scholarly-review' || JSON.stringify(Object.keys(X.units)) !== JSON.stringify(need) || need.length < 25) throw new Error('the units: ' + need.length + ' / ' + Object.keys(X.units).length);
+    const bad = Object.entries(X.units).filter(([k, t]) => !t.en || !t.tr || t.en === t.tr).map(([k]) => k); if (bad.length) throw new Error('not bilingual: ' + bad.join(' '));
+    if (!fsx.readFileSync(R('tools/pubsplit.py'), 'utf8').includes('"IZTEXT371"')) throw new Error('IZTEXT371 must ride in the last body slice');
+    const withT = T.units.find(u => u.meaning_tr).id;
+    const r = await page.evaluate(async ([XU, id, withT]) => { const o = {}, lang0 = state.uiLang, keep = conjState.lab;
+      o.lazy = typeof IZTEXT371 === 'string' && IZTEXT371 === JSON.stringify(XU);
+      const d = Izhar351.data ? Izhar351.data() : null, units = d && (d.items || d.units || []), x = units.find(u => u.id === id), y = units.find(u => u.id === withT);
+      for (const lang of ['tr', 'en']) { state.uiLang = lang; const h = x ? Izhar351.card(x) : ''; o[lang] = /data-tc="x371"/.test(h) && h.includes(escapeAttr(XU[id][lang])) && h.includes(escapeAttr(L[lang].alf371Pend)); }
+      state.uiLang = lang0; o.kept = y ? /data-tc="1"/.test(Izhar351.card(y)) : false; conjState.lab = keep; return o; }, [X.units, need[0], withT]);
+    if (!r.lazy || !r.tr || !r.en || !r.kept) throw new Error('the card: ' + JSON.stringify(r));
+    console.log('      ' + need.length + ' units explained (ours), ' + (T.units.length - need.length) + ' keep the tercüme');
+  });
+  // <<< v371-X (alf371)
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
   });
