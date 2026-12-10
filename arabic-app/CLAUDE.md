@@ -20225,3 +20225,57 @@ pages in v369's own A/B too — noise at that budget.
 **Subsets on the final tree:** engine (the 25 patterns + v357 + the 18) all PASS but v368-ML, v368-V; Shudhūr 31 / 31; door rows and list 70 PASS + the three
 subset-only failures; `inventory.py --check` OK (hashes changed 0; added MudmaraEngine.L.awJawaz) → `--write`. DEV: eval_typed / typed_ml full vowels 2,150 → 2,151
 words (verse 65.32 → 66.13 %), roles DEV unchanged (the one row). Locked (not read): the vowel set may move up with the typed set; roles as before.
+
+## v371-E — the named wrong words fixed in the engines, the bāb model's more data, camel's verbs measured (2026-12-10)
+On 2026-12-04 three groups of count pins were moved by rate when Shudhūr 20–69 landed (v370-Sh). This round fixes the words behind them in the ENGINES and
+lowers each pin to the new measurement, below the pins before the landing. Scratch `…/scratchpad/v371/e/` (PROGRESS.md is the trace; every figure from a file
+named there: the trial harness `ev.sh` / `ev.js`, the patch `p/v371.patch.js`, `integrate371.py`).
+**Where the code is.** ONE block «v371-E BEGIN … END» right after «v370-Sh END»: a wrapper over `TaalluqEngine.of` (rules E0–E24, each commented with its book
+and the Shudhūr place it was met) and one over `CaseEngine.claim` for «مَا». No rule reads the authored line.
+**TaalluqEngine** (the taʿalluq audit contra / exact 294 / 265 → **240 / 211**, agree 993 → 1,047, NO new contradiction anywhere on the shelf — the item keys diffed
+before / after): the exception emptied of its excepted-from hangs on the negated verb, and a «وَلَا» with no verb repeats the verb of the negation before it, the
+one whose phrase has the same letter (Shudhūr 41:s2 «فَلَا أَثَرَ فِيهِ لِإِلَّا»: 53:s1, 62:s6, 66:s7); the elative takes its «مِنْ» and the phrase put before it
+(Alfiyya «صِلْهُ … بِمِنْ», «فَلَهُمَا كُنْ أَبَدًا مُقَدِّمَا»: 63:s2, 61:s2, 68:s10); a run of three NAMED verbs takes no phrase — «وَهِيَ كَادَ وَكَرَبَ وَأَوْشَكَ لِدُنُوِّ
+الْخَبَرِ» a ḥāl (27:s1 ×3); a named particle after a jarr letter («لِكَأَنَّ»، «بِإِنِ»، «بِبَلْ»، «وَبِخَلَا» — Ibn ʿAqīl: the letter whose wording is meant is a noun)
+governs nothing and hangs like any phrase (28:s3, 41:s1, 41:s4, 43:s4, 65:s3), so do the verbs NAMED after «بِصِيغَةِ / بَابِ» and in a kāf example («كَشَمَّرَ
+وَضُرِبَ») (53:s2, 68:s10); «تَعَلَّمْ بِمَعْنَى اعْلَمْ» — the imperative named, no live muḍāriʿ — is T1's ḥāl (52:s6); «وَلَوْ» + a phrase is kāna's khabar (Alfiyya «وَبَعْدَ
+إِنْ وَلَوْ كَثِيرًا ذَا اشْتَهَرْ», 50:s2); the new item of a list after a wāw takes the phrase, never the majrūr of the item before (49:s4, 66:s1 ×3, 66:s4, 19:s2 ×2,
+42:s1 — a participle item governs it); the pronoun or «وَذَلِكَ» that opens a clause + the phrase = its khabar (66:s1, 12:s3); «وَكَذَلِكَ» + a noun is the fronted
+khabar (11:s4); the noun of lā of the genus governs nothing (41:s2 — the analyzer's «أَثَرَ» verb); a lām with the kasra is no lām of ibtidāʾ (Mughnī: that lām is
+open) — ibn-sina-yatallam 3:s5 «فَحَزِنَ لِذٰلِكَ», 43:s4 «لِكَأَنَّ»; the manqūṣ participle (the lexicon's «تَالٍ»، «عَارٍ», and «تَالِيَةً» as its feminine) governs
+(Shudhūr 55: 26:s2, 50:s7, 56:s3); «بِالنِّسْبَةِ / بِالنَّظَرِ … إِلَى» complete their maṣdar (51:s3, 45:s3); the kāf of tashbīh kept on the word but not in its lemma
+(«كَمَفْعُولِ»، «كَتَابِعِ»، «كَمَعْدِيكَرِبَ») is mustaqarr, the found word offered (52:s2, 67:s2, 68:s5); a participle that is the verb's doer relies on nothing
+(Shudhūr 55's iʿtimād: 63:s5); the lām of a MEANING after a list item's majrūr is a ḥāl (v353-I's lists: 66:s5 ×2); the maṣdar annexed to its object takes the
+second complement (66:s5 «وَإِثْبَاتِ نَقِيضِهِ لِتَالِيهَا»); a mubtadaʾ + its ḥāl + the phrase = khabar (69:s2); «كَمْ» + its tamyīz + the phrase = kam's khabar (47:s4);
+the partitive «مِنْ» after «قَلِيل / كَثِير» excepted is their ṣifa (41:s1, 41:s3); «دَائِمًا» is no fronted khabar (43:s4); the second phrase of a verb keeps the verb,
+the ṣifa offered (wave 70: 55:s1, 55:s5). 45 of the 58 Shudhūr tokens v370 named, the four of chapters 11–19 and five older (ibn-sina-yatallam 3:s5, izhar-al-asrar
+16:s2, mukhtasar-al-manar 6:s3 and 9:s4, wasiyyat-abi-hanifa-L4 1:s2) are answered. Left (13): 28:s1:23, 29:s3:25 (offered), 39:s1:18, 43:s2:4, 45:s6:10, 57:s3:13,
+61:s1:17, 61:s1:19 (the received «ممائل» unvowelled), 61:s2:25 (the analyzer's noun «خَلَقَهَا»), 62:s5:2 (its noun «وَتُؤَكّدُ»), 63:s5:7, 65:s2:19, 66:s7:14 (C).
+TRIED AND NARROWED (each first cut made new contradictions, found by the diff): the named phrase onto the nearest verb (E5) hung «لِإِلَّا» on the analyzer's verb
+«أَثَرَ» (41:s2), overrode a right «الْمُسْتَثْنَى» (41:s4:19) and took the kāf of «كَلَكِنْ» (66:s5) — now the bāʾ and the lām only, the engine's reading right before kept,
+lā's noun excluded; lā's khabar (E11) took «وَلَا يُتْبَعَ قَبْلَ الْعَمَلِ» (54:s2) — the muḍāriʿ excluded; the kāf on the word (E18) right after a one-word example
+(«نَحْوُ اُنْقِيدَ كَمَجْهُولِ الثُّلَاثِيِّ», al-Kāfiya 23:s5) made Murib print «نَعْتٌ» across cases (v332 natMis 20 → 21, found by the engine subset) — v370's T3 exception kept;
+the participle doer by the learned scale (it took the maṣdar «تَوَاطُؤُهُمْ» — «لَا يُتَصَوَّرُ تَوَاطُؤُهُمْ عَلَى الْكَذِبِ», ʿAqāʾid 2:s3, Manār 13:s2: two new contradictions; now by
+the participle's own shape); the ḥāl-khabar over a ẓarf (45:s4 «تَعْلِيلِيَّةً مَعَ»); the named verb after any «لَفْظ» (Talkhīṣ 55:s7 «لَفْظٌ أُرِيدَ بِهِ»: only a muḍāf in
+jarr names).
+**v328 litMd** 56 → **44**: ten of the eleven Shudhūr tokens and ibn-sina-yatallam 3:s5; left 62:s5 «وَتُؤَكّدُ بِإِعَادَةِ» (the analyzer's noun).
+**«مَا» (wave 184)** right / wrong 966 / 59 → **970 / 55**, no «مَا» lost: the answer of «لَوْ», «لَئِنْ» and an oath negated in the past takes «مَا» of negation
+(Mughnī) — umar-wa-al-qidr 2:s4, Talkhīṣ 75:s11 and 71:s12 ×2 (the joined «وَمَا غَوَى»); «لَوْ كَانَ لِي مَا طَلَعَتْ عَلَيْهِ الشَّمْسُ» (kāna still owes its ism) and
+«لَوْ عَلِمْتَ مَا …» (the object) stay nouns. The two Shudhūr citations v370 named (24:s3:8, 26:s3:5) are NOT fixed: their lines read the quotation's seat
+(«مِثَالٌ مَحْكِيٌّ … — «مَا» حَرْفُ نَفْيٍ») and the engine names the letter inside; a «cited head is built» rule would turn six Iẓhār / Kāfiya «وَمَا» lines that read
+«حَرْفُ نَفْيٍ» wrong — a measure question, not an engine one, left for the owner. WujuhEngine (97.6 %, مَا 85.5 %), HadhfEngine, Jumla, Sign, Dabt, Illa: unchanged
+(scratch o_met0 / o_met1).
+**Pins (counts, lowered to the measurement):** v345 taʿalluq 296 / 267 → 240 / 211; v339 C taʿalluq exact 267 → 211; v353-I 296 / 267 → 240 / 211; v328 litMd 56 → 44;
+wave 184 wrong 59 → 55 — every one below its pre-landing pin (244 / 215, 256, 244 / 215, 45, 58). New check «v371-E — taʿalluq in the grammar book's own
+sentences …»: every rule above with its control.
+**The bāb model** 61.4 / 82.1 → **61.8 / 82.4** (the gate's shuffle; three shuffles 61.54 → 62.27) — MORE TRAINING DATA, main sources only:
+`tools/ml/bab_attest.py` → `content/models/bab_attested.json`, 88 Form-I roots whose bāb the shelf attests (the books' cited past–present pairs, the packages'
+tokens, the sure past / present forms of the running text — both tenses for one root), tagged by road, TRAINING only; the held-out folds are the 819 package roots.
+Its precision where it meets a package paradigm: 307 of 315. camel's calima-msa-r13 (GPL v2, the owner's decision pending) measured, NOT shipped: (a)+(b) 62.52 on
+the gate's shuffle, 61.87 over three (top-2 83.9). The pin follows the shipped figure (v368-ML 61.4 / 79.8 → 61.8 / 82.4); 62.8 is still not reached. Disagreements
+(camel ≠ a main source: 32 + 7; attested ≠ package: 8) are in `research/bab-camel-hoca-v371.md` (+ .json) for the hoca — never applied. `train_bab.py`'s note
+has the table; the refit re-reads the attestations first.
+**camel's verbs for the conjugator (build-time only):** `tools/ml/camel_verbs.py` writes to scratch only (it refuses a path inside the repository): 8,082
+verb lexes of calima-msa-r13 (2,947 Form I, 2,561 with a bāb), 3,115 roots; the shelf's lexicon knows 2,221 roots (verbs 1,186; the package paradigms 819);
+camel would add 1,986 verb roots the Sarf lab does not know (1,527 with a Form I; 1,481 with a bāb); its bāb agrees with the package paradigms 617 times in 649
+(32 differ) and with the attested 59 in 66. Not shipped (licence pending).
