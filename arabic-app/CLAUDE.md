@@ -20598,3 +20598,67 @@ than the screen); the weaknesses were hierarchy, reading and RTL/LTR mixing — 
   the text unchanged; About in tr and en.
 - **Left for the owner:** Today's lesson collapsed row cuts its title in English and the goal line in both languages — the fix is a layout
   choice (drop the goal line's «%0», which repeats the ring, or two-line head; the v340 pin on the first card's height then re-measured).
+
+## v371-P — the OOP core in step with the engines, the Qawāʿid checker from the new feeders, the Lāmiyya's notes (tag `p371`)
+
+The owner's list (2026-12-10): «OOP's and qawaid engines», «Grammar notes». Worktree `qissa-oop` (tmp/p371), scratch `…/scratchpad/v371/p/`
+(PROGRESS.md is the trace).
+
+**A · the OOP core.** (1) `research/oop-core-inventory-2026-12-10.md`: 110 page engines, each with what it does, its Python twin and how the
+twin is held to it. Before: one whole twin (`IshtiqaqEngine`), one in part (`IlalEngine`'s noun rules); after: 5 whole, 2 in part, 2 trainers
+only, 101 none (the naḥw side has none — `core_grammar/nahw` is still reserved). (2) **The Lāmiyya's four rules in Python**
+(`qissa_core/core_grammar/sarf/lamiyya.py`): `MudariQiyas` (R1), `MasdarQiyas` (R2), `MafalaBuilder` (R3), `HollowPassive` (R4) on
+`PassiveVowelRule` (the twin of `sjMajhul0`), each answer carrying its ledger anchor and page (`CITES` = `Lamiyya371.CITE`); `Lamiyya` puts
+them behind one object and counts the shelf against R1 (`shelf_r1`). (3) **The bāb lookup** (`sarf/bab.py`, the next twin by the inventory —
+every Form I rule and any future conjugator twin needs the shelf's recited bāb): `ShelfIndex` = `RootFinder.corpusIndex` (the build order,
+first lexicon key wins), `attested()` = `sjAttested` (the model verb named, else the wave-129 two vowels), `BabLookup` = `IlalEngine.babOf`
+(a paradigm stored in the passive names no bāb). No global state: an index is built from a content directory and handed in.
+- **Tests** (`qissa_core/tests/test_lamiyya.py`, 16): every probe of the ledger of kinds q / ms / mj / mf / bab (77) gives the verdict the ledger
+  stores; the page check's book examples and controls answer for answer; the shelf ≥ 98.6 %.
+- **The twins compared** — «v371-P — the OOP core's twins agree» (block «>>> v371-P» before «no JS errors on page»): the page enumerates
+  the shelf's inputs and answers, `tools/lamiyya_agree.py` (sibling of sarf_agree.py) answers the same inputs: R1 10,656 (every three-letter
+  root × the māḍī vowel × lāzim true / false / unknown), R2 9, R3 1,205 roots, R4 26,407 past cells, the vowel rule 21,961 present cells, the
+  bāb lookup 1,205 roots — **0 disagreements in every one at the first run** (pinned at 0, with floors); the shelf against R1 824 / 835 on both
+  sides, the same 11 roots. A rule added to `Lamiyya371`, `sjMajhul` or `IlalEngine.babOf` gets its Python twin the same day.
+- Found, not changed (page behaviour stays): R3 builds مَفْعَلَة of a doubled root without idghām (حبب → مَحْبَبَةٌ; the books: مَحَبَّة) — the twin
+  agrees with the page, for the hoca.
+
+**B · the Qawāʿid checker from the new feeders.** Measured on the dev head first (scratch `qw.js`: the page's own audit): seeded wrong sentences
+38 / 38 caught, the 18 book controls silent, the five grammar texts 21 alarms on 2,018 sentences (the v368-N ceiling is 22), the four negative
+texts of «the Qawaid engine» 0 on 1,166, the whole shelf 39 on 7,830. The audit let pass every one of the wrong sentences below — and the analyzer
+READS «بِاعَ» as a passive (sjMajhul builds it for recognition). `Qawaid371` (block «v371-P BEGIN/END (qawaid371)» right after «v368-N END»; a
+wrapper of `QawaidEngine.audit` after Qawaid368's, so the review never excuses these; `Qawaid371.off` switches it off) adds four CHECKS, each a
+ruling the book states without khilāf, cited verbatim at its printed page (the Ḥurūf course's convention), each with its own RULES entry and note:
+- `mudariOnly` — Mughnī: لَمْ «حرف جزم لنفي الْمُضَارع» (p. 365), لَنْ «حرف نصب وَنفي واستقبال» (p. 373), the sīn «يخْتَص بالمضارع» (p. 184), سَوْفَ
+  «مرادفة للسين» (p. 185): لَمْ / لَنْ / سَوْفَ ذَهَبَ ✗, سَذَهَبَ ✗ (only a word that is exactly سَ + the matched māḍī cell, no pronoun, a lemma not on سـ).
+- `qadFil` — Mughnī قد (p. 227) «فمختصة بِالْفِعْلِ الْمُتَصَرف الخبري الْمُثبت الْمُجَرّد من جازم وناصب وحرف تَنْفِيس»: قَدْ لَمْ / لَنْ / لَا / سَوْفَ / سَـ /
+  لَيْسَ / نِعْمَ / بِئْسَ ✗; the word right after قَدْ only, so the oath between them (قَدْ وَاللهِ أَوْطَأْتَ, Mughnī's shāhid) is silent.
+- `halIjab` — Mughnī هل (p. 456–458) «فَيمْتَنع نَحْو هَل زيدا ضربت», «وَيمْتَنع هَل لم يقم», «لَا تدخل على الشَّرْط وَلَا على إِن وَلَا على اسْم بعده فعل فِي
+  الِاخْتِيَار»: هَلْ لَمْ يَقُمْ ✗، هَلْ إِنَّ زَيْدًا قَائِمٌ ✗، هَلْ زَيْدًا ضَرَبْتَ ✗ — in prose; a verb carrying a pronoun is the ishtighāl the Talkhīṣ
+  allows (24:s5 «هَلْ زَيْدًا ضَرَبْتَهُ», now a control).
+- `majhulAlif` — the Lāmiyya «ولا يكون الألف إلا ساكناً» (p. 131) and lam:L790 (p. 158): a past passive written with a kasra / ḍamma before its alif
+  (بِاعَ، قُاتِلَ، اُخْتِارَ ✗); every dialect the commentary names turns the alif (بِيعَ، بُوعَ، the ishmām) — «لَيْتَ شَبَابًا بُوعَ» is a silent control.
+- **Measured after:** seeds 52 / 52 caught (+14), controls 18 + 17 silent, the grammar texts 21 / 2,018 (the ceiling not touched), the four negative
+  texts 0 / 1,166, the whole shelf 39 / 7,830 — **not one new alarm**. A first cut raised 5 on the shelf (the Talkhīṣ's ishtighāl; فَسَدَتْ / وَسَقَتْ, whose
+  fāʾ / wāw are their own; سَبَقُونَا read as سَـ + بَقُوا; a muʿallaqa's تُبْلِغَنِّي read as a noun) — the gates were narrowed until 0. Not added: the
+  Lāmiyya's R1–R3 (heard exceptions in the book: no «لا يجوز»), لَنْ's jazm and لَمْ's rafʿ (khilāf named by Mughnī itself), «قَدْ» before a noun (the ismiyya).
+- Check: «v371-P — the Qawāʿid checker from the new feeders» (cites verbatim at their pages, seeds, controls, and the shelf's 1,000+ sentences that hold a
+  trigger read by the new checks alone: 0 alarms, pinned). The v368-N ceiling (22) and «the Qawaid engine»'s zero on the negative texts stand as they were.
+
+**C · grammar notes from the Lāmiyya.** Searched first (content/grammar, 354): the hollow / فَاعَلَ passive (R4) is taught by `al-majhul-fil-kafiya`
+and `hollow-verbs`; مَفْعَلَة of abundance (R3) by `ism-al-zaman-wal-makan`; the tool noun by `ism-al-ala` — no note for those. Three notes added
+(`review: "pending-scholarly-review"`, explanation «ours — awaiting the hoca's review», every Lāmiyya quote verbatim at its line and printed page,
+story examples as the stories write them, en + tr in the notes' Turkish):
+- `lamiyya-mudari-ayn-qiyas` — the present's ʿayn by class (R1). Missing because `thulathi-mujarrad-babs` says the bāb «cannot be derived from the
+  letters» and names only bāb 3's throat condition; the Lāmiyya's qiyās (wāw fāʾ / yāʾ ʿayn / yāʾ lām / doubled lāzim → kasr; doubled transitive, wāw
+  ʿayn / lām → ḍamm; throat letter → fatḥ with its conditions; else either) was nowhere.
+- `lamiyya-masdar-qiyas` — the six qiyās maṣdar shapes and the meanings that move them (R2), with the khilāf (al-Farrāʾ against Sībawayh / al-Akhfash)
+  and Baḥraq's فَعَالَة-only view. Missing because `masdar` says the bare verb's maṣdar has «no rule to apply».
+- `lamiyya-fail-by-bab` — the doer's noun by the bāb (فَاعِل not from فَعُلَ; فَعْل / فَعِيل from فَعُلَ; فَعِل / أَفْعَل / فَعْلَان from the lāzim فَعِلَ; فَاعِل from
+  any verb when ḥudūth is meant; فَعِيل for مَفْعُول heard). Missing because `ism-fail` gives فَاعِل for every bare verb and the ṣifa notes call the
+  shapes heard.
+- Linked from 8 story tokens where the books state the same ruling (ʿIzzī 2:s2 يَسْأَلُ / يَمْنَعُ, 2:s4 يَفْعَلُ / حَسِبَ, 2:s5 يَفْعُلُ, 11:s5 وَفَعِيلٌ; Marāḥ
+  6:s1 وَمَصْدَرُ, 37:s1 الْفَعِيلِ — only their `grammar` lists, no text / vowel / iʿrāb touched) and from `relatedNotes` of thulathi-mujarrad-babs,
+  masdar, ism-fail, sifa-mushabbaha. Check «v371-P — the Lāmiyya's grammar notes». Inventory: 3 notes added, 0 irab / gloss hashes changed.
+- **For the hoca.** The three notes' wording; whether the qiyās of R1 should also be shown on the ʿIzzī's bāb lines in the reader; R3's doubled root
+  (مَحْبَبَة) above; the khilāf on «قَدْ لَا» (Mughnī's «الْمُثبت» is applied as categorical).

@@ -25835,6 +25835,90 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     console.log(`      course: ${D.tiles} tiles, legend ${D.legN.join(' / ')}; lesson: ${r.lesson_tr.folds} folds, ${r.lesson_tr.ex} examples; Alfiyya U10: ${r.alf.iso} Arabic runs isolated`);
   });
   // <<< v371-D — the design pass
+  // >>> v371-P (the OOP core's twins)
+  await check('v371-P — the OOP core\'s twins agree: the Lāmiyya\'s R1–R4 (Lamiyya371), the passive vowel rule (sjMajhul) and the bāb lookup (IlalEngine.babOf) against qissa_core/core_grammar/sarf/lamiyya.py and bab.py (tools/lamiyya_agree.py) on the shelf\'s own inputs — every root × māḍī vowel × lāzim, every root, every stored past and present cell — and the shelf against R1 counted the same on both sides', async () => {
+    const js = await page.evaluate(() => { const L = Lamiyya371, roots = new Map(), past = new Set(), pres = new Set();
+      for (const v of RootFinder.corpusIndex()) { if (!v.root) continue; roots.set(IlalEngine.rootKey(v.root), v.root); const m = v.m || {};
+        for (const c of (Array.isArray(m.mazi) ? m.mazi : [])) if (c) past.add(c); for (const c of (Array.isArray(m.mudari) ? m.mudari : [])) if (c) pres.add(c); }
+      const R = [...roots.values()].sort(), inp = { r1: [], r2: [], r3: R, r4: [...past].sort(), pv: [...pres].sort(), bab: R };
+      for (const r of R.filter(r => L.rs(r))) for (const m of ['a', 'i', 'u']) for (const lz of [true, false, null]) inp.r1.push([r, m, lz]);
+      for (const m of ['a', 'i', 'u']) for (const lz of [true, false, null]) inp.r2.push([m, lz]);
+      const q1 = a => a ? a.babs.join(',') + '|' + a.also.join(',') + '|' + a.id + '|' + a.rule + '|' + a.unless.join(',') : null;
+      const q2 = a => a ? a.shapes.join('/') + '|' + a.id + '|' + a.unless.join(',') : null;
+      const got = { r1: inp.r1.map(([r, m, lz]) => q1(L.qiyas(r, { mazi: m, lazim: lz }))), r2: inp.r2.map(([m, lz]) => q2(L.masdar({ mazi: m, lazim: lz }))),
+        r3: inp.r3.map(r => { const d = L.mafala(r); return d ? d.out : null; }), r4: inp.r4.map(c => L.majhul(c, true)), pv: inp.pv.map(c => sjMajhul(c, false)),
+        bab: inp.bab.map(r => (IlalEngine.babOf(r) || []).map(x => [x.bab, x.mazi, x.mudari])) };
+      const S = L.shelf(); return { inp, got, shelf: { n: S.r1.n, agree: S.r1.agree, contra: S.r1.contra.map(c => c.root + '|' + c.bab).sort() } }; });
+    const py = require('node:child_process').spawnSync('python3', ['tools/lamiyya_agree.py'], { cwd: path.resolve(__dirname, '..'), input: JSON.stringify(js.inp), encoding: 'utf8', maxBuffer: 1 << 28 });
+    if (py.status !== 0) throw new Error('tools/lamiyya_agree.py: ' + (py.stderr || '').slice(-400));
+    const P = JSON.parse(py.stdout), res = {};
+    for (const k of ['r1', 'r2', 'r3', 'r4', 'pv', 'bab']) { const d = []; js.got[k].forEach((a, i) => { if (JSON.stringify(a) !== JSON.stringify(P[k][i])) d.push([js.inp[k][i], a, P[k][i]]); }); res[k] = { n: js.got[k].length, diff: d }; }
+    const sum = Object.entries(res).map(([k, v]) => k + ' ' + v.n + (v.diff.length ? ' (' + v.diff.length + ' differ)' : '')).join(', ') + '; the shelf against R1: page ' + js.shelf.agree + '/' + js.shelf.n + ', Python ' + P.shelf.agree + '/' + P.shelf.n;
+    console.log('      ' + sum);
+    // measured 2026-12-10 (v371-P): r1 10,656 · r2 9 · r3 1,205 · r4 26,407 · pv 21,961 · bab 1,205 inputs — 0 disagreements in each; the shelf 824 / 835 on both sides, the same 11 roots
+    const PIN = { r1: 0, r2: 0, r3: 0, r4: 0, pv: 0, bab: 0 }, FLOOR = { r1: 10000, r2: 9, r3: 1200, r4: 26000, pv: 21000, bab: 1200 };
+    const over = Object.keys(PIN).filter(k => res[k].diff.length > PIN[k] || res[k].n < FLOOR[k]);
+    if (over.length) throw new Error(sum + ' — over the pin / under the floor: ' + JSON.stringify(over.map(k => [k, res[k].n, res[k].diff.slice(0, 3)])));
+    if (js.shelf.n !== P.shelf.n || js.shelf.agree !== P.shelf.agree || JSON.stringify(js.shelf.contra) !== JSON.stringify(P.shelf.contra) || js.shelf.n < 835) throw new Error('the shelf against R1: ' + JSON.stringify([js.shelf, P.shelf]));
+  });
+  await check('v371-P — the Qawāʿid checker from the new feeders: Mughnī\'s لَمْ / لَنْ / السِّين / سَوْفَ before a māḍī, قَدْ and هَلْ out of their domain, the Lāmiyya\'s past passive written with a vowel before its alif — every cite verbatim at its printed page, every seeded wrong sentence caught, every book control silent, and no alarm of the new checks on any authored sentence of the shelf', async () => {
+    const fsx = require('fs'), R = p => path.join(__dirname, '..', p);
+    const SRC = { mughni: fsx.readFileSync(R('research/sources/mughni-al-labib-src.txt'), 'utf8').split('\n'), lamiyya: fsx.readFileSync(R('research/sources/lamiyyat-al-afal-bahraq-src.txt'), 'utf8').split('\n') };
+    const printedAt = (L, k) => { for (let j = k; j >= 0; j--) { const m = /^=== p\. \d+ \((\d+)\)/.exec(L[j]); if (m) return +m[1]; } return null; };
+    const r = await page.evaluate(() => {
+      const run = s => { let rows = []; try { rows = SentenceAnalyzer.analyze(s); } catch (e) {} let a = { violations: [], checks: [] }; try { a = QawaidEngine.audit(rows); } catch (e) {} return a; };
+      const o = { checks: Object.entries(Qawaid371.CHECKS).map(([k, c]) => { const R = QawaidEngine.RULES[c.rule] || {}; return { k, cite: c.cite, gate: !!c.gate, rule: !!(R.ar && R.en && R.tr), note: !!GRAMMAR[R.note] }; }) };
+      o.seeds = Qawaid371.SEEDS.map(s => { const a = run(s.ar); return [s.ar, s.rule, a.violations.some(v => v.rule === s.rule)]; });
+      o.inSeeds = Qawaid371.SEEDS.every(s => QawaidEngine.SEEDS.some(x => x.ar === s.ar && x.rule === s.rule));
+      o.ctrl = Qawaid371.CONTROLS.map(s => [s, run(s).violations.map(v => v.rule + ':' + v.w)]);
+      // the shelf: every authored sentence that holds a trigger (the particle, a vowel before an alif, a سَـ on a word whose lemma lacks it), read
+      // by the analyzer and handed to the new checks alone — the whole audit's ceilings stay with «v368-N» and «the Qawaid engine»
+      const T = /(^| )[وف]?(لم|لن|سوف|قد|هل)( |$)/, bare = w => stripAr(String(w || '')).replace(/[^ء-ي ]/g, '');
+      let n = 0, cand = 0; const fa = [];
+      for (const st of STORIES) st.chapters.forEach(ch => ch.sentences.forEach(sen => { n++; const full = sen.tokens.map(t => t.s.full).join(' '), b = bare(full);
+        const sin = sen.tokens.some(t => /^[وف]?سَ/.test(String(t.s.full || '').normalize('NFC')) && (st.glossary[t.lex] || {}).pos === 'verb');
+        if (!T.test(b) && !/[ُِ]ا(?![ًٌٍَُِّْ])/.test(full.normalize('NFC')) && !sin) return; cand++;
+        let rows; try { rows = SentenceAnalyzer.analyze(full); } catch (e) { return; }
+        const a = Qawaid371.extra(rows, { checks: [], violations: [], passed: 0, rules: [] }); (a.violations || []).forEach(v => fa.push(st.id + ' ' + ch.n + ':' + sen.id + ' ' + v.rule + ' ' + v.w)); }));
+      o.n = n; o.cand = cand; o.fa = fa; return o; });
+    const bad = [];
+    for (const c of r.checks) { if (!c.gate || !c.rule || !c.note || !c.cite.length) bad.push(c.k + ' gate / rule / note');
+      for (const [book, text, pg] of c.cite) { const L = SRC[book], k = L ? L.findIndex(l => l.includes(text)) : -1; if (k < 0) bad.push(c.k + ' cite not verbatim: ' + text.slice(0, 30)); else if (printedAt(L, k) !== pg) bad.push(c.k + ' cite page ' + pg + ' ≠ ' + printedAt(L, k)); } }
+    const missed = r.seeds.filter(s => !s[2]), loud = r.ctrl.filter(c => c[1].length);
+    if (missed.length || !r.inSeeds) bad.push('seeds not caught: ' + JSON.stringify(missed));
+    if (loud.length) bad.push('book controls raise an alarm: ' + JSON.stringify(loud));
+    console.log(`      ${r.checks.length} checks; seeds ${r.seeds.length - missed.length}/${r.seeds.length} caught; controls ${r.ctrl.length - loud.length}/${r.ctrl.length} silent; the shelf: ${r.cand} of ${r.n} sentences hold a trigger, alarms ${r.fa.length}`);
+    // measured 2026-12-10 (v371-P): 4 checks, 14 seeds caught, 17 controls silent; the shelf's sentences with a trigger raise 0 alarms of the new checks (a first
+    // cut raised 5 — the Talkhīṣ's «هَلْ زَيْدًا ضَرَبْتَهُ» (ishtighāl), فَسَدَتْ / وَسَقَتْ (their own fāʾ / wāw), سَبَقُونَا read as سَـ + بَقُوا, a muʿallaqa's تُبْلِغَنِّي read as a noun — the gates were narrowed, the pin is 0)
+    if (r.checks.length < 4 || r.seeds.length < 14 || r.ctrl.length < 17 || r.cand < 1000 || r.fa.length > 0) bad.push('pins: ' + JSON.stringify({ checks: r.checks.length, seeds: r.seeds.length, ctrl: r.ctrl.length, cand: r.cand, fa: r.fa.slice(0, 6) }));
+    if (bad.length) throw new Error(bad.slice(0, 6).join(' | '));
+  });
+  await check('v371-P — the Lāmiyya\'s grammar notes: the present\'s middle vowel by qiyās, the bare verb\'s maṣdar by qiyās, the doer\'s noun by the bāb — every quote verbatim at its line and printed page, every story example the sentence as the story writes it, en + tr, pending review, linked from the stories\' tokens and from the neighbouring notes', async () => {
+    const fsx = require('fs'), R = p => path.join(__dirname, '..', p), J = p => JSON.parse(fsx.readFileSync(R(p), 'utf8'));
+    const L = fsx.readFileSync(R('research/sources/lamiyyat-al-afal-bahraq-src.txt'), 'utf8').split('\n');
+    const printedAt = k => { for (let j = k; j >= 0; j--) { const m = /^=== p\. \d+ \((\d+)\)/.exec(L[j]); if (m) return +m[1]; } return null; };
+    const IDS = { 'lamiyya-mudari-ayn-qiyas': ['thulathi-mujarrad-babs'], 'lamiyya-masdar-qiyas': ['masdar'], 'lamiyya-fail-by-bab': ['ism-fail', 'sifa-mushabbaha'] }, bad = [], linked = {};
+    for (const dir of ['content/samples']) for (const pkg of fsx.readdirSync(R(dir))) { const cd = R(dir + '/' + pkg + '/chapters'); if (!fsx.existsSync(cd)) continue;
+      for (const f of fsx.readdirSync(cd)) { const ch = JSON.parse(fsx.readFileSync(path.join(cd, f), 'utf8')); for (const s of ch.sentences) for (const t of s.tokens) for (const g of (t.grammar || [])) if (IDS[g]) linked[g] = (linked[g] || 0) + 1; } }
+    for (const [id, from] of Object.entries(IDS)) { const n = J('content/grammar/' + id + '.json');
+      if (n.review !== 'pending-scholarly-review' || n.group !== 'sarf' || !n.title.ar || !n.title.en || !n.title.tr || !n.explanation.en || !n.explanation.tr || !/hoca/.test(n.explanation.en + n.explanation.tr)) bad.push(id + ' fields / review');
+      let lam = 0, sto = 0;
+      for (const x of n.examples) { if (!x.en || !x.tr) bad.push(id + ' example en/tr');
+        const m = /^lamiyyat-al-afal-bahraq-src\.txt:(\d+) \(ص (\d+)\)$/.exec(x.source || '');
+        if (m) { lam++; if (!L[+m[1] - 1].includes(x.ar)) bad.push(id + ' quote not at line ' + m[1]); if (printedAt(+m[1] - 1) !== +m[2]) bad.push(id + ' page ' + m[2] + ' ≠ ' + printedAt(+m[1] - 1)); }
+        else if (x.sourceStory) { sto++; const ch = J('content/samples/' + x.sourceStory + '/chapters/' + x.chapter + '.json'), s = ch.sentences.find(y => y.id === x.sentence); if (!s || s.tokens.map(t => t.surface.full).join(' ') !== x.ar) bad.push(id + ' story example ' + x.sourceStory + ' ' + x.chapter + ':' + x.sentence); }
+        else bad.push(id + ' example without a source'); }
+      if (lam < 5 || sto < 1) bad.push(id + ' quotes ' + lam + ' / story examples ' + sto);
+      if (!linked[id]) bad.push(id + ' linked from no token');
+      for (const f of from) if (!(J('content/grammar/' + f + '.json').relatedNotes || []).includes(id)) bad.push(f + ' does not point to ' + id); }
+    const pg = await page.evaluate(ids => ids.map(id => !!(GRAMMAR[id] && GRAMMAR[id].title && GRAMMAR[id].title.ar)), Object.keys(IDS));
+    if (pg.some(x => !x)) bad.push('the page lacks a note: ' + JSON.stringify(pg));
+    // measured 2026-12-10 (v371-P): 3 notes, 26 examples (21 quotes of the Lāmiyya, 5 story sentences), linked from 8 tokens (ʿIzzī 2:s2, 2:s4, 2:s5, 11:s5; Marāḥ 6:s1, 37:s1)
+    if (Object.values(linked).reduce((a, b) => a + b, 0) < 8) bad.push('tokens linked: ' + JSON.stringify(linked));
+    if (bad.length) throw new Error(bad.slice(0, 6).join(' | '));
+    console.log('      3 notes; tokens linked ' + JSON.stringify(linked));
+  });
+  // <<< v371-P (the OOP core's twins)
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
   });
