@@ -26147,8 +26147,10 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
   await check('v371-P — the case engine\'s twins agree: CaseEngine.claim (with the three passes laid over it: the «مَا» seat, the decade\'s naṣb, the «مَا» of negation) and SignEngine.classify under it, on every token of every authored sentence of the shelf, against qissa_core/core_grammar/nahw/case.py and sign.py (tools/case_page371.js → tools/case_agree.py) — and the second gauge, the claim against the case the authored iʿrāb line names', async () => {
     const os = require('node:os'), tmp = path.join(process.env.SMOKE_TRACE_DIR || os.tmpdir(), 'case371-' + process.pid + '.jsonl');
     const n = await require('./case_page371.js').dump(page, tmp);
-    const py = require('node:child_process').spawnSync('python3', ['tools/case_agree.py', tmp], { cwd: path.resolve(__dirname, '..'), encoding: 'utf8', maxBuffer: 1 << 26 });
-    try { if (!process.env.SMOKE_TRACE) fs.unlinkSync(tmp); } catch (e) {}
+    const tmpH = tmp.replace(/\.jsonl$/, '-hoca.json');   /* (v371-J) the listing of every disagreement of the second gauge, judged below */
+    const py = require('node:child_process').spawnSync('python3', ['tools/case_agree.py', tmp, '--hoca', tmpH], { cwd: path.resolve(__dirname, '..'), encoding: 'utf8', maxBuffer: 1 << 26 });
+    let HOCA = []; try { HOCA = JSON.parse(fs.readFileSync(tmpH, 'utf8')); } catch (e) {}
+    try { if (!process.env.SMOKE_TRACE) { fs.unlinkSync(tmp); fs.unlinkSync(tmpH); } } catch (e) {}
     if (py.status !== 0) throw new Error('tools/case_agree.py: ' + (py.stderr || '').slice(-400));
     const R = JSON.parse(py.stdout), S = R.sign, G = R.gauge;
     console.log(`      ${n} sentences, ${R.tokens} tokens: the claim the same ${R.same}, differ ${R.differ} (page errors ${R.page_err}); the sign class the same ${S.same}, differ ${S.differ}; the authored lines: ${G.agree} / ${G.judged} agree (${G.rate} %)`);
@@ -26156,10 +26158,26 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     // page's decision rule: jarr & iḍāfa 18,484, inna & kāna 3,462, the moods 7,664, the verb's seats 12,367, the followers 8,531, the nominal clause 6,873,
     // built / no rule 39,789); the sign class 0 disagreements on 97,170 classify calls. Pinned at 0. The second gauge: 80,181 tokens judged (the row aligned,
     // both the claim and the line name a case), 1,165 disagree (1.45 %) — a rate pin (rate371), never looser; research/case-hoca-v371.md sorts them.
+    // The judgments of the disagreements above that pin: research/story-audit-triage-delta-case371.json (v371-J, below).
     if (R.differ > 0 || R.page_err > 0 || R.tokens < 97000) throw new Error('claim: differ ' + R.differ + ' of ' + R.tokens + ' ' + JSON.stringify(R.differ_by_family) + ' ' + JSON.stringify(R.first.slice(0, 3)));
     if (S.differ > 0 || S.page_err > 0 || S.n < 97000) throw new Error('sign: differ ' + S.differ + ' of ' + S.n + ' ' + JSON.stringify(S.first.slice(0, 3)));
     if (G.judged < 80000) throw new Error('the second gauge judged only ' + G.judged);
-    const rg = rate371('the claim against the authored lines: disagree', G.disagree, G.judged, [1165, 80181]); if (rg) throw new Error(rg + ' ' + JSON.stringify(G.by_pair));
+    // (v371-J, 2026-12-10) re-pinned on the merged shelf after the 58 disagreements of the day's content were JUDGED, record by record, in
+    // research/story-audit-triage-delta-case371.json (A the author's slip — 17, corrected in the import kit: 43 lines named their fused وَ / فَ twice;
+    // E the engine — 38; K a khilāf with its book line — 9; the today's 47 left are all E or K) and the older shelf's +4 since the pin explained token by
+    // token in its «older» part: +6 by the Sīra's new lexicon keys (أَعْمَى ×2, وَضَارِبِ, فَارِسَ, الْفُجَّارَ, وَأُمِّي), +1 by the imports' «haza» (وَحُزْنِي),
+    // v371-E4's Fil371 +8 / −11 — of the 8, سَفِهَ and فَسَقَ are the engine now right and the OLDER lines wrong (for the owner), and SIX ARE A REGRESSION of
+    // Fil371 («a verb by its SEAT and its SHAPE»), the line right: تَعَاوَرُهُ (muallaqat-antara 8:s4), عِمْرَانَ via «بِنْتُ» read as a verb (zakariyya-wa-yahya
+    // 1:s2), عَارُوهَا (marah 1:s3), أَيَّمَا (muallaqat-al-harith 6:s1), وَرَبَّكُمْ ×2 (qisas-al-nabiyyin-4 43:s6, 44:s7) — reported for the engines agent,
+    // NOT absorbed silently: they are named here and the listing below must find each disagreement judged. Measured: 1,216 / 83,064 (was 1,165 / 80,181).
+    const rg = rate371('the claim against the authored lines: disagree', G.disagree, G.judged, [1216, 83064]); if (rg) throw new Error(rg + ' ' + JSON.stringify(G.by_pair));
+    /* every disagreement is a judged record: the pin's own list (research/case-hoca-v371.json, the 1,165 of 4a35f67) or the v371-J triage (today's records,
+       the older shelf's explained ones) — a NEW disagreement fails here even under the rate */
+    const RJ = f => JSON.parse(fs.readFileSync(path.join(path.resolve(__dirname, '..'), f), 'utf8')), T371 = RJ('research/story-audit-triage-delta-case371.json');
+    const known = new Set(RJ('research/case-hoca-v371.json').map(x => x.id + '#' + x.i));
+    for (const x of T371.records.concat(T371.older.records)) if (x.judged !== 'A' || (x.after && typeof x.after === 'object')) known.add(x.pkg + ' ' + x.ch + ':' + x.sen + '#' + x.tok);
+    const unjudged = HOCA.filter(x => !known.has(x.id + '#' + x.i));
+    if (HOCA.length !== G.disagree || unjudged.length) throw new Error('a disagreement no triage judges (judge it in a delta file): ' + HOCA.length + ' listed, ' + JSON.stringify(unjudged.slice(0, 8).map(x => [x.id, x.i, x.w, x.claim && x.claim.k, x.line])));
   });
   // <<< v371-P (the OOP core's twins)
   // >>> v371-Q (the Qawāʿid checker's twins)
