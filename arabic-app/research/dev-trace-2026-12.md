@@ -1466,3 +1466,39 @@ Pages run 47385588029 succeeded: v370 is live. CI is green on `0d33210` and `108
 - the level of `siyar-kisa-abi-hanifa`; glossary entries (هَاتِ, أَجَازَ, «Hirash», حَدَّ);
 - rights: Ḥayāt al-Ṣaḥāba's edition, the Fawāʾid edition;
 - the al-maktaba.org book's title; a matn edition of the Kāfiya; the hoca lists (now also `research/qawaid-hoca-v371.md`).
+
+
+## 2026-12-10 22:22 UTC — all of today merged locally (`ef1041a`); the final pass running; a second machine restart at 22:21; still NOT pushed (one push at the end, by the owner's word)
+
+**Merged locally in `qissa-main`: `ef1041a`** — `6a6c490` tmp/j371 and `ef1041a` tmp/n2-371 on top of `f41d0ca`. 137 stories, 100,630 tokens.
+
+**Lost time, my fault:** the merge command of 20:50 hung for 30 minutes on a `grep` that was given no file and waited on its input; it was stopped by its time limit. The merge itself was intact and was finished by hand at 21:37.
+
+**v371-J (Opus high; `395348d`, `3850b4a`, `f95633f`, `65b3212`):**
+- The doubled jussive: the earlier diagnosis was backwards. The new story stored the unmerged يَصْطَفِفْ; the shelf stores the merged form in 488 of 488 doubled paradigms; the entry now stores يَصْطَفَّ. The three ṣarf checks pass.
+- «استفتى» in wasiyyat-abi-yusuf-l5 → ف ت و, by the owner's word; one accepted inventory line.
+- The case gauge's 58 disagreements on today's content: **17 the authors' (one slip: the import kit named a fused وَ / فَ twice — it stood on 43 lines in 18 of the 20 new stories, all corrected in the kit)**, 37 the engine's, 4 differences of view. After the correction: 38 E, 9 K.
+- The older shelf's +4 traced merge by merge. **Six are a regression of v371-E4's `Fil371`** with the authored line right (antara 8:s4, zakariyya 1:s2 — «بِنْتُ» read as a verb —, marah 1:s3, harith 6:s1, qisas-4 43:s6 and 44:s7). Two are the engine now right and the older line wrong (al-usul-al-munifa 20:s12 «سَفِهَ», 25:s13 «فَسَقَ»): for the owner, not edited.
+- The gauge's pin 1,165 / 80,181 → 1,216 / 83,064, every disagreement above the old pin judged or explained; the check now fails on any unjudged disagreement.
+- Left failing: v371-Q's false alarms, 50 against a pin of 45.
+
+**v371-N2 (Opus high; `f8f570e`, `98e5ffc`):** al-Nadwī chapters 126–128 (printed pp. 175–176): 11 sentences, 216 tokens; the end of «زواجه … من خديجة» and the whole of «قلق غامض وعدم ترقّب لنبوّة أو رسالة», which ends Faṣl 2. The package: 28 chapters / 169 sentences / 2,710 tokens. Audit: 3 records (2 E, 1 C). Its refit gave the **bāb model 59.9 / 81.9** (61.2 / 82.3 before these chapters). The v362 jump: 64 ms against a ceiling of 65.
+
+**Running: v371-K, the final pass** (Fable; `qissa-feed1`, tmp/k371, `v371/k`):
+- Step 1 `3f113e2`: the six `Fil371` regressions closed by guards that state rules; the owner's train records: 0 words differ; the case gauge 1,218 → 1,212 / 83,257 (six closed, four more agree, none lost).
+- Step 2 `c82a245`: the Qawāʿid checker's five new false alarms were ONE regression, fixed at its cause; 50 → 45 of 8,139 sentences, the pinned 45 word for word; the twins at 0.
+- Step 3 (the three chapters' pins) was in its smoke subset when **the machine restarted again at about 22:21 UTC**. Its pin edits are uncommitted in `tools/smoke_test.js`; the scratch is intact. Steps 1 and 2 are committed.
+
+**The owner said:**
+- «Yes change it to ف ت و, keep going. Just 2-3 Nadwi chapters are ok. Stop for pushing new apk and link. After all done push it»
+
+**Next, in order:** K's steps 3–4 (pins, inventory, the refit, the gates) → merge → the whole suite once → ONE push, the APK and Pages → the fine-tuning when the owner's Colab result arrives → close the week.
+
+**The risk, stated plainly:** two restarts in four hours, and today's merged tree exists only on this machine. The disk survived both.
+
+**Waiting on people:**
+- the owner's Colab result;
+- his rulings on 91 + 69 + 128 rows; the edited kanal2 sheet;
+- «سَفِهَ» and «فَسَقَ» in al-Uṣūl al-Munīfa; the level of `siyar-kisa-abi-hanifa`; glossary entries (هَاتِ, أَجَازَ, «Hirash», حَدَّ);
+- rights: Ḥayāt al-Ṣaḥāba's edition, the Fawāʾid edition;
+- the al-maktaba.org book's title; a matn edition of the Kāfiya; the hoca lists.
