@@ -20788,3 +20788,58 @@ The OOP agent's twin (v371-P) found three places where the PAGE departs from the
   14 cells should come from the «he» (as conjMajhul368 does for the sound augmented verb). A task of its own.
 - Check «v371-E3 — the page builds the books' passive and maf'ala …» (controls: the sound verb يُنْصَرُ / نُصِرَ / يُكْرَمُ, VIII hollow يُخْتَارُ,
   R4's بِيعَ / قُوتِلَ, the dual's alif, sjMajhul unchanged).
+
+## v371-E4 — the owner's fiqh sentences, round 3: verbs by rule, the passive from the seat, the built noun's place, the passive's persons (2026-12-10)
+Block `/* ==== v371-E4 BEGIN … END ==== */` in `prototype/reader.html` (after «v371-F END»). Rules written from the ibare TRAIN records only; the TEST records and the
+kanal set were never opened. Nothing runs at load: every piece is a wrapper on a typed sentence, a looked-up word or an opened lab. Switches: `Fil371.off`,
+`Fil371.voiceOff`, `Nahw371.off`, `Lam371.off`.
+- **Fil371 — a verb the lexicon does not hold (cluster 1).** Two things make a verb, both asked. (1) The DERIVATION: the word is a cell of a paradigm the page's
+  own conjugator (`sarfDerive`) draws for a root its letters give by the bābs' shapes (sound, hollow, doubled, defective, mithāl; behind وَ / فَ that wear their
+  fatḥa, before the pronouns) — no word list. (2) The SEAT, in three levels: verb-only (after قَدْ، لَمْ / لَنْ / سَوْفَ، the particles of condition — Shudhūr, the
+  verb's signs; Mughnī «إِذَا»، «لَوْ» —, the lexicographers' «X … يَفْعَلُ» formula), a clause's seat (the ṣila of مَا / a relative, مَنْ، أَنْ), a weak seat (لَا + the muḍāriʿ's
+  letter, ʿaṭf on a verb, an owed answer, the khabar of إِنَّ) — the weaker the seat, the more evidence asked (a verb-only shape, the corpus prior's built past, a
+  written past ending). The candidates are ranked (known root, the corpus prior, mood, Lāmiyya qiyās). A derived verb is never «certain» (`Yaqin369.card` and the
+  Zabt tier are capped at likely). Also: a lexicon verb the analyzer typed a noun gets its own cell in a seat; a jussive typed bare with no jāzim is the past of
+  the same letters (وَنَقَلَ، نَزَلَ الْمَطَرُ). `RootFinder.lab` reads a vowelled unknown verb off the paradigm. Guards (each from a shelf or DEV miss): a lexicon noun
+  owns its word (فَسَادُ is no فَـ + سَادَ; ownsAs knows a radical fāʾ), the naṣb's alif is no dual (خَاتَمًا), a noun before a verb is that verb's noun, strict shadda,
+  the feminine tāʾ stays still before a pronoun, a vowelled word two roots build keeps the analyzer's reading unless one root is the shelf's.
+- **Majhul371 — the passive read from the seat (cluster 2).** Rules: A the ṣila of «مَا» with no doer and no object; K «كَمَا» + a transitive verb; M «أَمَّا X فَـ V»;
+  R the same verb again; G the genre's verbs the shelf itself writes passive at least as often as active, each with its frame (قِيلَ؛ رُوِيَ / حُكِيَ / نُقِلَ / سُئِلَ + عَنْ؛
+  اُخْتُلِفَ + فِي؛ اُعْتُبِرَ / اُشْتُرِطَ / يُشْتَرَطُ + one noun phrase؛ اُسْتُعْمِلَ / يُسْتَعْمَلُ + فِي). The active is always offered beside it (tier open). DROPPED: «a transitive verb +
+  one noun, no antecedent in the piece → passive» (67 new errors on train: the antecedent is in the previous piece).
+- **Nahw371 (clusters 3–5).** (a) إِذْ / حَيْثُ are annexed to a sentence (Mughnī): the definite noun after them is its mubtadaʾ («إِذِ التَّرْجِيحُ…»; «مِنْ حَيْثُ الْإِعْرَابِ» left as
+  the shelf writes it). (b) the doer after its verb's jarr phrase: a tāmm intransitive verb with no doer yet takes the definite jāmid noun after its jarr phrase
+  («كَيْفَ جَازَ لِلْمَشَايِخِ الْإِفْتَاءُ»; Qaṭr / Shudhūr, bāb al-fāʿil). (c) the built noun states its place of rafʿ (separate pronouns, a demonstrative that opens a
+  clause, «مَا» after أَمَّا or a fronted jarr phrase). (d) «لَيْسَ بِـ…»: the bāʾ zāʾida, the khabar majrūr lafẓan / manṣūb maḥallan (Alfiyya «وَبَعْدَ مَا وَلَيْسَ جَرَّ الْبَا
+  الْخَبَرْ»). (e) the answer of a PAST condition negated by «لَا» is in rafʿ and the «لَا» negates (Alfiyya «وَبَعْدَ مَاضٍ رَفْعُكَ الْجَزَا حَسَنْ»; a prohibition would need the fāʾ).
+  DROPPED on the shelf's evidence: «a definite jāmid noun after a complete jarr phrase = delayed mubtadaʾ / khabar» — 25 new contradictions on the vowelled shelf
+  (the numbers, السَّيِّئَةِ، الزَّوَائِدِ، «مِنَ الْكَافِرِ الْكُفْرَ») against 2 owner words (الْإِبَاحَةُ، الْأَشْيَاءُ). Cluster 5 (إِذَا built, in a place of naṣb) was the owner tool's
+  reader: `tools/owner_sentences.js` `caseOf` never matched «مبني على» after H() folds ى → ي (+11 case); the engine's line was right.
+- **The passive's fourteen persons from its «he» (cluster 8).** `MaqsudEngine.majhulHe371(he past, he muḍāriʿ)`; `MaqsudEngine.recite`'s augmented doors use it:
+  أُكْرِمَا، أُكْرِمَتْ، يُكْرَمْنَ; the hollow أُقِيمَا / أُقِمْنَ / يُقَمْنَ; the defective أُعْطِيَا / أُعْطُوا / يُعْطَيْنَ, زُكِّيَ; the doubled أُمِدَّا / أُمْدِدْنَ / يُمْدَدْنَ (it was cell by cell:
+  أُكْرَمِا، يُقِمَنَ). conjMajhul368 and the conjugator's Python twin are untouched (tasrif twin at 0). The E3 smoke pins moved to the right cells.
+- **«لَيْسَ» in the conjugation lab (cluster 4)** draws its own fourteen past cells and says «فِعْلٌ مَاضٍ جَامِدٌ» — no muḍāriʿ, no command, no bāb (Shudhūr, kāna's sisters).
+- **Lam371 — the lām an augmented verb does not show (cluster 6).** أَفْتَى / يُفْتِي write their lām the same for و and ي; the root is read from the family's words
+  that show it, and the wāw of «فَتْوَى» is no witness (Alfiyya, al-ibdāl: «مِنْ لَامِ فَعْلَى اسْمًا أَتَى الْوَاوُ بَدَلْ يَاءٍ كَتَقْوَى»). Where the shelf records an augmented verb
+  under F-ʿ-و with no other word of that root, and holds words of F-ʿ-ي that show the yāʾ (or the reverse), `RootFinder.lab` answers the family's root and keeps
+  the package's in `rootWas371`: أَفْتَى → ف ت ي, اِخْتَلَى → خ ل و, أَنْقَى → ن ق و. No glossary changed. **For the owner — the packages disagree:** «afta»
+  is recorded ف ت و in kitab-al-waqf, mukhtasar-al-manar, qisas-al-nabiyyin-4, siyar-abi-hanifa; «istafta» ف ت ي in wasiyyat-abi-yusuf-L5; «fata / fatan» ف ت ي in 13 packages.
+- **Measured (the owner's ibare TRAIN, 85 records, fresh run; base → after):** vowel 1568 → 1597 / 1738, ending 1631 → 1651, role 1491 → 1554 / 1745, case 1169 → 1234 /
+  1372, root 252 → 283 / 290, form 253 → 282, bāb 165 → 176 / 186, tense 243 → 271 / 274, voice 216 → 253 / 270, ṣīgha 229 → 259 / 273; certain-and-wrong 17 → 9.
+  Shelf audits: taʿalluq 1047 / 240 / 211 =, Wujūh 5,045 =, Hadhf 1,370 / 1 =, clause maḥall 2,256 / 128 → 2,260 / 127, Sign 67 / 6 =, Dabt endings 360 → 358 (0 new),
+  Illa 0, litMd 44, «مَا» 55, natMis 20. DEV: eval_typed bare right 426 → 427, asHeld 349 → 350; eval_typed_ml words 2163 → 2169, endings 1802 → 1807, certain
+  535 / 550 → 537 / 552, partial endings 1674 → 1679, verb cells' form 55 → 63 / 65; eval_roles dev bare: every role ≥ (mubtadaʾ 183 → 209, fāʿil 139 → 142, mafʿūl 372 →
+  374); vowelled: mubtadaʾ 208 → 233, nāʾib 17 → 20, **ḥāl 23 → 22** (25:72 «مَرُّوا كِرَامًا»: the second «مَرُّوا» is now the verb it is — it was «Marw» —, and the engine's
+  general rule gives «كِرَامًا» mafʿūl first, ḥāl offered). Speed, in the page, the 121 typed-battery sentences, four interleaved rounds: Zabt 369 ms off / 365 ms on,
+  the Jumla path 541 / 515 ms — no cost seen; one sentence changes (نَزَلَ الْمَطَرُ, it was «نَزَلِ»).
+- **Not done / left:** cluster 7 (the 79 sign readings of `CaseEngine.claim` and its Python twin) was not started. Side effects kept and known: «إِذَا صَلُبَ وَغَلُظَ
+  وَقَوْلُهُمْ» — the noun joined by wāw is read the doer of the verb before it (the engine's own rule: «إِذَا قَامَ وَقَوْلُهُمْ حَقٌّ» does the same with a lexicon verb).
+  Still wrong on train: verbs with no seat (وَخَبَرَ، وَضَحَ), passives whose doer is an antecedent in another piece, كُرِهَ / يُسْتَحَبُّ (not attested passive on the shelf),
+  الْإِبَاحَةُ / الْأَشْيَاءُ / الْبِيَاعَاتُ after a jarr phrase (the dropped rule), الْمُخْتَارُ / الصَّحِيحُ (an adjective opening a clause).
+- **What the suite's own checks taught (each a guard now):** a word written with its vowels that opens with the lām on a muḍāriʿ letter is never retyped
+  («وَلِيَضْرِبَا» keeps lamAmr's jazm — Iẓhār ch. 24); kāna and her sisters are the analyzer's own (their tāʾ is the ism: «لَسْتُ» — the v327 audit stays 55 / 1138);
+  a separate pronoun that is the last word, or joined by وَ to a pronoun («أَنَا وَأَنْتَ ذَهَبْنَا»), is not called a mubtadaʾ (v368-N's pins).
+- **Checks:** five smoke checks «v371-E4 — …» (each rule with its controls and its off-switch). Subsets run (never «v369-T roles» / «v369-vowel»): the E4 / E3 / E2
+  checks, the three twin checks «v371-P — …» and «v371-O — …» (0 disagreements; the case engine's second gauge unchanged), v339, v327, v368-N, the Iẓhār checks,
+  the typed battery — 44 / 44; the engine / Shudhūr subset 176 pass, its 4 failures fixed above, «games: harakat round» fails only inside a subset (known).
+  `tools/inventory.py --check`: nothing lost.
