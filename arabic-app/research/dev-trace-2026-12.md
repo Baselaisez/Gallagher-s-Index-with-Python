@@ -1215,3 +1215,49 @@ Pages run 47385588029 succeeded: v370 is live. CI is green on `0d33210` and `108
 - whether a matn edition of the Kāfiya is to be added;
 - the hoca lists (Lāmiyya, bāb-camel, taṣrīf, Fawāʾid, notes, kit wording);
 - rights: the Fawāʾid edition is NC.
+
+
+## 2026-12-10 12:25 UTC — whole suite 703 / 708 on `681efc6`; four of the five fixed locally; model pilot measured; three agents running; code NOT pushed
+
+**The whole suite (shards, `v371/whole/run1.log`, tree `681efc6`): 703 PASS / 5 FAIL.** The locked checks passed. Because of the five, nothing was pushed.
+- **v342 and v344:** the three new Lāmiyya notes had dropped punctuation from 5 quoted book lines. The check was right. Quotes made verbatim; sources untouched.
+- **v348-F:** the three notes had no rows in the reasons table (357 notes against 354 rows). Rows added by the table's own script.
+- **Learning lab badge:** the page was right, the check was out of date (two badges since the Lāmiyya rule). The check now expects exactly one of each.
+- These four are fixed in `536a159` (tmp/p371 round 4, merged locally). The agent's subset: 17 PASS / 0 FAIL. Quick gate OK, 70 unit tests.
+- **v367, the typed sentence, is still open:** ×1.67 against the reference (1,232 / 739 ms), bound 1.5.
+
+**Landed since 10:23 (all LOCAL; the server has only the trace):**
+- **v371-E rounds 2–3 (`b4c4424`, `8809c18`, `a429f88`; merge `1350063`).** On ibare-train: vowel 1,564 → 1,568 / 1,738; role 1,484 → 1,491 / 1,745; case 1,150 → 1,169 / 1,372; tense 235 → 243; certain-and-wrong 21 → 17. The page now draws the books' passive and mafʿala forms (يُبَاعُ، رُمِيَ، مَحَبَّة). Recognition was left as it was: a trial cost the Dabt audit one word.
+- **v371-P round 3 (`4a35f67`):** Python twins of CaseEngine.claim and SignEngine.classify, 0 disagreements over 97,170 tokens. Agreement with the authored lines is 79,016 / 80,181, pinned.
+- **v371-M pilot (`efa08e8`, `407c5b2`; merge `c425ca6`).** Run M (top 4 layers, CPU, 2,151 steps):
+  - DEV, engine first → engine + model ranking: roles set 88.07 → 94.36 %; typed set 79.27 → 86.23 %; owner-dev 92.56 → 97.31 %.
+  - **The one read of the owner's 30 TEST records:** endings 494 → 527 of 552 (89.49 → 95.47 %); 40 righted, 7 wronged; open tier 99 → 131 of 153; certain 135 / 136 unchanged.
+  - **The checker is not usable:** on «likely» words 11 flags, 3 right.
+  - Export: int8 109.4 MB, 25.7 ms per sentence, accuracy 89.81 → 88.05 %. Per-channel int8 keeps 97.9 % of the float endings at 109.8 MB.
+  - The Colab notebook's GPU path was NOT run here.
+
+**Failed, dropped or found wrong:**
+- The owner's kanal2 and kanal3 «revision» sheets were cell for cell the sheets I had sent (0 filled cells). They were NOT added as gold. The trial scoring was discarded. The owner was told.
+- The owner's `kanal3_cumleleri_200.csv` is the same 200 sentences as the jsonl already received.
+- v371-T round 4: a memo of Murib.line gave no gain and was reverted. The first memo of DabtEngine.decide was UNSAFE: decide is not idempotent (it writes notes into its rows; 11 of 400 sentences answer otherwise on a second call). It was replaced by a strict memo.
+- v371-E4: dropped inside cluster 1 — «من» read as مَنْ mid-sentence (made «مأخوذ مِنْ غِلَظِ» wrong); certainty on muḍāriʿ rows (cost «لَمْ يَصِحَّ» its jazm); a first trial lost 7 DEV sentences and was restructured.
+- Run F fell to 10–11 s per step when the machine was loaded by the browser shards. It was stopped at the step-800 checkpoint and continued on one thread. The 12:50 end time will slip.
+
+**Running:**
+- **v371-T round 4** (`qissa-speed`, `v371/t2`): the strict memo gives the typed sentence ×0.88 against today's tree; against the deployed v370 the base is ×1.20 / ×0.94 and the fix ×0.97. Proofs identical (200 sentences, eval_typed, roles DEV). Its suite run without the locked checks is going.
+- **v371-E4 on Fable** (`qissa-feed1`, `v371/e4`): cluster 1 (verbs the lexicon does not know, read by seat and by the conjugator's paradigm) measured alone: on train tense 243 → 270 / 274, voice 216 → 244; DEV typed 426 → 427; roles dev 145 words gained, 14 lost; Dabt contradictions 360 → 364. Cluster 2 (passives) in work. Nothing committed yet.
+- **v371-M Run F** (`qissa-sarf`, `v371/m/runF`): all 12 layers, CPU, 1,436 steps; past step 800.
+
+**The owner said:**
+- «Keep developing in all Resources Feeders New stories Sarf Nahw engines and bab engine improvements ML LLM and fine tune Speed optimisation Design (with canva and figma OOP's and qawaid engines Grammar notes. For thoughest and most crucial fable is needed … for importants opus 5.5 high performance. … Fable is General orchestrator»
+- «Keep going, I'll send the revisions within the day»
+- «Add thoose revisions to the current tasks» (the two sheets above).
+- «Do it on Google Colab it is free if you need computer I can make you connect to the computer. Here are new sentences»
+- Decided: the hard analyzer cases went to a Fable agent; the Colab bundle and notebook are in the owner's review folder for a GPU run.
+
+**Waiting on people:**
+- the edited kanal2 / kanal3 sheets;
+- the rulings on 91 + 69 rows;
+- the root of أفتى (ف ت و or ف ت ي);
+- the al-maktaba.org book's title; a matn edition of the Kāfiya;
+- the hoca lists; the Fawāʾid edition's rights.
