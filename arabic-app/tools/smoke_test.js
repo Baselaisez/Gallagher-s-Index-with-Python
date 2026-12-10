@@ -26153,6 +26153,33 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     const rg = rate371('the claim against the authored lines: disagree', G.disagree, G.judged, [1165, 80181]); if (rg) throw new Error(rg + ' ' + JSON.stringify(G.by_pair));
   });
   // <<< v371-P (the OOP core's twins)
+  // >>> v371-Q (the Qawāʿid checker's twins)
+  await check('v371-Q — the Qawāʿid checker\'s twins agree: QawaidEngine.audit as it stands after every wrapper (the base audit\'s 20 ledger rules, Qawaid368\'s five extra checks and its review — 43 excuses and the v370 block\'s 8 — and Qawaid371\'s four checks) against qissa_core/core_grammar/nahw/qawaid (tools/qawaid_page371.js → tools/qawaid_agree.py), ledger line for ledger line, on every authored sentence of the shelf, every seeded wrong sentence, every book control, the probe sentences and wrong sentences made from the shelf', async () => {
+    const os = require('node:os'), tmp = path.join(process.env.SMOKE_TRACE_DIR || os.tmpdir(), 'qawaid371-' + process.pid + '.jsonl'), QP = require('./qawaid_page371.js');
+    // every 4th shelf sentence also as a WRONG sentence (one mark turned: the alarms and the excuses at work); SMOKE_Q371_FULL=1 turns every one
+    await QP.dump(page, tmp, { probes: QP.PROBES(), perturb: process.env.SMOKE_Q371_FULL ? 1 : 4 });
+    const py = require('node:child_process').spawnSync('python3', ['tools/qawaid_agree.py', tmp], { cwd: path.resolve(__dirname, '..'), encoding: 'utf8', maxBuffer: 1 << 26 });
+    try { if (!process.env.SMOKE_TRACE) fs.unlinkSync(tmp); } catch (e) {}
+    if (py.status !== 0) throw new Error('tools/qawaid_agree.py: ' + (py.stderr || '').slice(-400));
+    const R = JSON.parse(py.stdout), F = R.family, fam = Object.keys(F).map(k => k + ' ' + F[k].n + (F[k].differ ? ' (' + F[k].differ + ' differ)' : '')).join(', ');
+    console.log(`      ${R.sentences} sentences (shelf ${R.shelf}, seeds ${R.seeds}, controls ${R.controls}, probes ${R.probes}, wrong sentences made from the shelf ${R.perturbed}), ${R.lines} ledger lines: differ ${R.differ} (page errors ${R.page_err}, questions the page never asked ${R.oracle_miss}); by family: ${fam}`);
+    console.log(`      alarms ${R.alarms}, excuses used ${R.excused} (${Object.keys(R.excuses_used).length} of 51 excuses); seeds caught ${R.seeds_caught} / ${R.seeds}, controls silent ${R.controls_silent} / ${R.controls}; the shelf's false alarms ${R.shelf_alarms} in ${R.shelf_alarm_sentences} of ${R.shelf} sentences ${JSON.stringify(R.shelf_by_rule)}; the twins under the audit: claim ${R.claims.differ} / ${R.claims.n} differ, sign class ${R.sign.differ} / ${R.sign.n}, the fused jarr letter ${R.fused.differ} / ${R.fused.n}; rows an engine rewrote under the audit: ${R.rewritten} (the first ledger other than the settled one: ${R.rewritten_changed})`);
+    // measured 2026-12-10 (v371-Q): the shelf 8,128 sentences + 52 seeds + 35 controls + 83 probes + 2,032 wrong sentences = 10,330 sentences, 51,692
+    // ledger lines (base 51,670 · extra checks 8 · alarms reviewed 1,087 · feeder checks 14) — 0 disagreements in every family, pinned at 0. With
+    // SMOKE_Q371_FULL (every shelf sentence also turned wrong: 16,343 + 83 sentences, 82,526 lines without the probes, 2,564 alarms reviewed) 0 as well.
+    // The twins under the audit: the claim 0 of 125,817, the sign class 0 of 819, the fused jarr letter 0 of 125,817. A deliberate break shows (an
+    // excuse left out 105 sentences, two clauses out of order 31, the lexicon's veto off 5,043, two sections of the ledger swapped 1,742).
+    // The shelf's false alarms: 45 in 43 of 8,128 sentences (39 of 7,830 before today's stories — the 6 new ones are in research/qawaid-hoca-v371.md).
+    if (R.tables.length) throw new Error('the page\'s tables and qissa_core/core_grammar/nahw/qawaid/page_tables.py part — a rule added to QawaidEngine / Qawaid368 / Qawaid371 gets its Python twin the same day: ' + R.tables.join(' | ').slice(0, 600));
+    if (R.differ > 0 || R.page_err > 0 || R.oracle_miss > 0) throw new Error('ledgers differ in ' + R.differ + ' of ' + R.sentences + ' sentences (' + fam + '): ' + JSON.stringify(R.first.slice(0, 3)).slice(0, 1200));
+    if (R.claims.differ > 0 || R.sign.differ > 0 || R.fused.differ > 0) throw new Error('the twins under the audit: ' + JSON.stringify([R.claims.first, R.sign.first, R.fused.first]).slice(0, 900));
+    if (R.rewritten_changed > 0) throw new Error('an engine rewrote a row while the audit read it and the first ledger is not the settled one — the page\'s verdict depends on the moment: ' + JSON.stringify(R.rewritten_list).slice(0, 600));
+    if (R.shelf < 8000 || R.lines < 45000 || F.review.n < 900 || R.probes < 80 || R.perturbed < 2000) throw new Error('under the floors: ' + JSON.stringify([R.shelf, R.lines, F.review.n, R.probes, R.perturbed]));
+    if (R.seeds < 52 || R.seeds_caught !== R.seeds) throw new Error('seeds caught ' + R.seeds_caught + ' of ' + R.seeds + ': ' + JSON.stringify(R.seeds_missed));
+    if (R.controls < 35 || R.controls_silent !== R.controls) throw new Error('controls silent ' + R.controls_silent + ' of ' + R.controls + ': ' + JSON.stringify(R.controls_loud));
+    const rq = rate371('the Qawāʿid checker\'s false alarms on the shelf', R.shelf_alarms, R.shelf, [45, 8128]); if (rq) throw new Error(rq + ' ' + JSON.stringify(R.shelf_by_rule));
+  });
+  // <<< v371-Q (the Qawāʿid checker's twins)
   // >>> v371-E4 (the owner's fiqh sentences, round 3 — CLAUDE.md «v371-E4»)
   await check('v371-E4 — a verb the lexicon does not hold is derived and seated (Fil371): «وَقَدْ رَجَّحُوهُ» (after قَدْ, the conjugator\'s فَعَّلَ of ر ج ح, the doers\' wāw before the pronoun), «إِذَا الْتَزَمَ الْمُقَلِّدُ» (the condition\'s seat, اِفْتَعَلَ of ل ز م) — a likely / open reading, never certain; controls: «مَا زَيْدٌ إِلَّا رَسُولٌ» (no زِيدَ), «ظَهَرَ فَسَادُ» (no فَـ + سَادَ), «وَلَوْ خَاتَمًا» (the naṣb\'s alif is no dual), Fil371.off = the page as it was', async () => {
     const r = await page.evaluate(() => { const reset = () => { DabtEngine._lex24 = null; DabtEngine._pos24 = null; Typed368._k = null; Typed368._v = null; };
