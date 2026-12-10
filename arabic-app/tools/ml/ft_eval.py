@@ -4,10 +4,10 @@
   · where the engine is CERTAIN (tier «certain») it decides — the model is not asked;
   · where it is likely / open, the model RANKS THE ENGINE'S OWN CANDIDATES (its first choice and the other vowellings it offers) by the
     ending each one carries, and never puts a reading the engine did not offer; it leaves the first choice only when its preference
-    is at least TAU stronger;
+    is at least TAU stronger — a TAU per tier, chosen on DEV; «never» = that tier keeps the engine's first choice;
   · as a CHECKER it raises a flag where its own best ending (any of the eight) differs from the engine's first choice with
     probability ≥ THETA — the flag is scored against the gold: precision = flagged words the engine really had wrong, recall = the
-    share of the engine's wrong words it flagged.
+    share of the engine's wrong words it flagged. THETA is chosen on the «likely» words (the tier whose answer is shown as it is).
 
   python3 -I tools/ml/ft_eval.py records --work WORK                       # WORK/engine_in_{dev,test}.jsonl for tools/ml/ft_engine.js --run
   python3 -I tools/ml/ft_eval.py dev  --work WORK --run RUN [--out DIR]    # every DEV part; chooses TAU and THETA on DEV → RUN/frozen.json
@@ -61,11 +61,16 @@ def words_of(rows, eng, pred, hosts):
     return out, skip
 
 
+NEVER = 9.0   # a TAU no probability gap reaches: the tier keeps the engine's first choice
+
+
 def rank(w, tau):
-    """the ending the engine + model ranking gives, and the index of the candidate that carries it"""
+    """the ending the engine + model ranking gives, and the index of the candidate that carries it. tau = {"open": t, "likely": t}"""
     ce = w["ce"]
     if not ce: return None, -1
     if w["tier"] == "certain" or w["pe"] is None or ce[0] is None and all(c is None for c in ce): return ce[0], 0
+    tau = tau.get(w["tier"], tau["open"]) if isinstance(tau, dict) else tau
+    if tau >= NEVER: return ce[0], 0
     P = lambda c: w["pe"][END.index(c)] if c in END else -1.0
     best = 0
     for k in range(1, len(ce)):
@@ -110,6 +115,14 @@ def score(W, tau, theta):
 def pct(a, b): return "%5.2f %% (%d / %d)" % (100.0 * a / b, a, b) if b else "—"
 
 
+def sign_p(b, c):
+    """exact two-sided sign test (McNemar) on the words the ranking moved: b wrong→right, c right→wrong"""
+    import math
+    n = b + c
+    if not n: return 1.0
+    k = min(b, c); from fractions import Fraction; return min(1.0, float(Fraction(2 * sum(math.comb(n, i) for i in range(k + 1)), 2 ** n)))
+
+
 def lines_for(name, s, theta):
     L = ["%s — %d words with a written ending" % (name, s["n"])]
     if not s["n"]: return L
@@ -117,7 +130,7 @@ def lines_for(name, s, theta):
     for t in ("certain", "likely", "open", "none"):
         n = s["n:" + t]
         if n: L.append("     tier %-8s %6d      engine first %s · engine + ranking %s · offered %s · model alone %s" % (t, n, pct(s["eng:" + t], n), pct(s["rank:" + t], n), pct(s["offered:" + t], n), pct(s["model alone:" + t], n)))
-    L.append("   ranking moved %d words off the engine's first choice: wrong→right %d, right→wrong %d (net %+d)" % (s["moved"], s["moved wrong→right"], s["moved right→wrong"], s["moved wrong→right"] - s["moved right→wrong"]))
+    L.append("   ranking moved %d words off the engine's first choice: wrong→right %d, right→wrong %d (net %+d; exact sign test p = %.2g)" % (s["moved"], s["moved wrong→right"], s["moved right→wrong"], s["moved wrong→right"] - s["moved right→wrong"], sign_p(s["moved wrong→right"], s["moved right→wrong"])))
     if s["word n"]: L.append("   whole word (%d written whole)   engine first %s · engine + ranking %s · right or offered %s" % (s["word n"], pct(s["word eng"], s["word n"]), pct(s["word rank"], s["word n"]), pct(s["word offered"], s["word n"])))
     for tt in ("all", "likely", "open", "certain"):
         n = s["chk n:" + tt]
@@ -145,27 +158,32 @@ def cmd_dev(A):
     for w in W: srcs[w["src"]].append(w)
     L = ["v371-M — DEV: the engine alone against engine + model ranking, and the model as a checker (%s)" % time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime()),
          "run: %s" % A.run, "rows %d, words judged %d, %s" % (len(rows), len(W), dict(skip) or "every row aligned"), ""]
-    # ── the two choices, on DEV only: TAU = the best macro ending accuracy of the ranking over the four DEV sources; THETA = the best macro F1 of the flags on non-certain words
+    # ── the choices, on DEV only (each the best MACRO figure over the four DEV sources, so that each register counts once):
+    #    TAU per tier = the ending accuracy of the ranking on that tier's words (NEVER = the tier keeps the engine's first choice);
+    #    THETA = the F1 of the flags on LIKELY words (design B: the model's disagreement with a «likely» engine answer raises a flag)
     macro = lambda f: sum(f(ws) for ws in srcs.values()) / len(srcs)
-    def acc(ws, tau):
-        s = score(ws, tau, 1.0); return s["rank"] / max(1, s["n"])
+    def acc(ws, tier, t):
+        s = score([w for w in ws if w["tier"] == tier], {"open": t, "likely": t}, 1.0); return s["rank"] / max(1, s["n"])
     def f1(ws, th):
-        s = score(ws, 0.0, th); hit = s["chk hit:likely"] + s["chk hit:open"]; fl = s["chk flag:likely"] + s["chk flag:open"]; wr = s["chk wrong:likely"] + s["chk wrong:open"]
+        s = score(ws, NEVER, th); hit = s["chk hit:likely"]; fl = s["chk flag:likely"]; wr = s["chk wrong:likely"]
         p = hit / fl if fl else 0.0; r = hit / wr if wr else 0.0; return 2 * p * r / (p + r) if p + r else 0.0
-    ta = {t: macro(lambda ws: acc(ws, t)) for t in TAUS}; tau = max(TAUS, key=lambda t: (ta[t], -t))
+    tau = {}; ta = {}
+    for tier in ("open", "likely"):
+        ta[tier] = {t: macro(lambda ws: acc(ws, tier, t)) for t in TAUS + [NEVER]}; tau[tier] = max(TAUS + [NEVER], key=lambda t: (ta[tier][t], t))
     tf = {t: macro(lambda ws: f1(ws, t)) for t in THETAS}; theta = max(THETAS, key=lambda t: (tf[t], t))
-    L += ["TAU (how much stronger the model's preference must be to leave the engine's first choice) — macro ending accuracy over the DEV sources:",
-          "   " + "  ".join("τ=%.1f %.4f" % (t, ta[t]) for t in TAUS) + "   → chosen τ = %.1f" % tau,
-          "THETA (the checker's threshold) — macro F1 of the flags on likely / open words:", "   " + "  ".join("θ=%.2f %.3f" % (t, tf[t]) for t in THETAS) + "   → chosen θ = %.2f" % theta, ""]
+    L += ["TAU — how much stronger the model's preference must be to leave the engine's first choice (macro ending accuracy of the tier over the DEV sources; «never» = the tier keeps the engine's choice):"]
+    for tier in ("open", "likely"): L.append("   %-6s " % tier + "  ".join(("τ=%.1f" % t if t < NEVER else "never") + " %.4f" % ta[tier][t] for t in TAUS + [NEVER]) + "   → chosen " + ("τ = %.1f" % tau[tier] if tau[tier] < NEVER else "NEVER (the model does not re-rank this tier)"))
+    L += ["THETA — the checker's threshold (macro F1 of the flags on LIKELY words):", "   " + "  ".join("θ=%.2f %.3f" % (t, tf[t]) for t in THETAS) + "   → chosen θ = %.2f" % theta, ""]
     res = {}
     for name in sorted(srcs): s = score(srcs[name], tau, theta); res[name] = dict(s); L += lines_for(name, s, theta) + [""]
     L.append("── dev-side by genre");
     for name in sorted(P):
         if name.startswith("dev-side ·"): s = score(P[name], tau, theta); res[name] = dict(s); L += lines_for(name, s, theta)[:2]
-    L += ["", "── the checker's threshold, every θ (non-certain words of all DEV sources pooled: flags · precision · recall)"]
-    for th in THETAS:
-        s = score(W, tau, th); hit = s["chk hit:likely"] + s["chk hit:open"] + s["chk hit:none"]; fl = s["chk flag:likely"] + s["chk flag:open"] + s["chk flag:none"]; wr = s["chk wrong:likely"] + s["chk wrong:open"] + s["chk wrong:none"]
-        L.append("   θ=%.2f  flags %6d · precision %s · recall %s   | on CERTAIN words: flags %d, of them the engine really wrong %d (the engine's certain words wrong in all: %d of %d)" % (th, fl, pct(hit, fl), pct(hit, wr), s["chk flag:certain"], s["chk hit:certain"], s["chk wrong:certain"], s["chk n:certain"]))
+    L += ["", "── the checker at every θ, all DEV sources pooled, by the engine's tier (flags · precision = flagged words the engine had wrong · recall = the engine's wrong words flagged)"]
+    for tt in ("likely", "open", "certain"):
+        for th in THETAS:
+            s = score(W, tau, th)
+            L.append("   %-7s θ=%.2f  engine wrong %5d of %6d · flags %5d · precision %s · recall %s" % (tt, th, s["chk wrong:" + tt], s["chk n:" + tt], s["chk flag:" + tt], pct(s["chk hit:" + tt], s["chk flag:" + tt]), pct(s["chk hit:" + tt], s["chk wrong:" + tt])))
     out = pathlib.Path(A.out or A.run); out.mkdir(parents=True, exist_ok=True)
     if pred: (pathlib.Path(A.run) / "frozen.json").write_text(json.dumps({"tau": tau, "theta": theta, "chosen_on": "DEV (macro over dev-roles, dev-side, dev-typed, owner-dev)", "made": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}))
     (out / "eval_dev.txt").write_text("\n".join(L) + "\n", encoding="utf-8"); (out / "eval_dev.json").write_text(json.dumps({"tau": tau, "theta": theta, "taus": ta, "thetas": tf, "parts": res}, ensure_ascii=False, indent=1))
@@ -184,7 +202,7 @@ def cmd_test(A):
     if not pred: print("no RUN/pred_test.jsonl"); sys.exit(2)
     logf = pathlib.Path(A.run) / "test_reads.log"; n = (len(logf.read_text().splitlines()) if logf.exists() else 0) + 1
     with open(logf, "a") as o: o.write("%s read %d\n" % (time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), n))
-    L = ["v371-M — the owner's TEST records (read %d of this run; τ = %.1f and θ = %.2f frozen on DEV; sums only)" % (n, tau, theta), "run: %s" % A.run,
+    L = ["v371-M — the owner's TEST records (read %d of this run; τ = %s and θ = %.2f frozen on DEV; sums only)" % (n, json.dumps(tau), theta), "run: %s" % A.run,
          "records %d, words judged %d, not judged: %s" % (len(rows), len(W), dict(skip) or "none"), ""]
     res = {}
     s = score(W, tau, theta); res["owner-test (both batches)"] = dict(s); L += lines_for("owner-test (both batches)", s, theta) + [""]

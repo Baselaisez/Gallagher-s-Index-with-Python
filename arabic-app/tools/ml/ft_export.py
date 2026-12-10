@@ -34,12 +34,13 @@ def main():
     S = F.make_samples(rows, P, tasks, train=False)
     ex = F.collate([S[0]], tok.pad_token_id, torch)[:4]; out = pathlib.Path(A.run) / "onnx"; out.mkdir(parents=True, exist_ok=True); f32 = str(out / "model.onnx"); f8 = str(out / "model.int8.onnx")
     names = ["end", "role"] if len(tasks) == 2 else tasks; dyn = {"input_ids": {0: "b", 1: "t"}, "attention_mask": {0: "b", 1: "t"}, "first": {0: "b", 1: "w"}, "last": {0: "b", 1: "w"}}
-    try: torch.onnx.export(Wrap(model), ex, f32, input_names=list(dyn), output_names=names, dynamic_axes=dict(dyn, **{n: {0: "b", 1: "w"} for n in names}), opset_version=17, dynamo=False); how = "torch.onnx.export (TorchScript exporter), opset 17"
+    wrap = Wrap(model).eval()   # the wrapper too: the exporter puts back the mode it found, and a wrapper left in training mode would switch the dropout on again
+    try: torch.onnx.export(wrap, ex, f32, input_names=list(dyn), output_names=names, dynamic_axes=dict(dyn, **{n: {0: "b", 1: "w"} for n in names}), opset_version=17, dynamo=False); how = "torch.onnx.export (TorchScript exporter), opset 17"
     except Exception as e1:
         from torch.export import Dim
         b, t, w = Dim("b", min=1, max=64), Dim("t", min=3, max=512), Dim("w", min=1, max=256)
-        torch.onnx.export(Wrap(model), ex, f32, input_names=list(dyn), output_names=names, dynamo=True, dynamic_shapes=({0: b, 1: t}, {0: b, 1: t}, {0: b, 1: w}, {0: b, 1: w}), external_data=False); how = "torch.onnx.export (dynamo) after: " + str(e1)[:120]
-    quantize_dynamic(f32, f8, weight_type=QuantType.QInt8)
+        torch.onnx.export(wrap, ex, f32, input_names=list(dyn), output_names=names, dynamo=True, dynamic_shapes=({0: b, 1: t}, {0: b, 1: t}, {0: b, 1: w}, {0: b, 1: w}), external_data=False); how = "torch.onnx.export (dynamo) after: " + str(e1)[:120]
+    model.eval(); quantize_dynamic(f32, f8, weight_type=QuantType.QInt8)
     so = ort.SessionOptions(); so.intra_op_num_threads = A.threads; so.inter_op_num_threads = 1
     res = {"exporter": how, "onnxruntime": ort.__version__, "torch": torch.__version__, "threads": A.threads, "sentences": len(S), "load_1min": os.getloadavg()[0],
            "words_per_sentence": round(sum(len(s[1]) for s in S) / len(S), 1), "subtokens_per_sentence": round(sum(len(s[0]) for s in S) / len(S), 1)}
