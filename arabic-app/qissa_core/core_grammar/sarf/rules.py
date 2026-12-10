@@ -61,10 +61,18 @@ class Naql(PhonologicalRule):
         return False
 
 
+# (v371-T) the iftiʿāl that carries the sense of tafāʿul keeps its ʿayn (Marāḥ L774 «وَنَحْوُ «عَوِرَ» وَ «اجْتَوَرَ» لِأَنَّ حَرَكَةَ الْعَيْنِ
+# وَالتَّاءِ فِي حُكْمِ السُّكُونِ … وَأَلِفِ «تَجَاوَرَ»»): which roots carry that sense is lexical — the twin of reader.html's SOUND_HOLLOW_VIII
+# (IlalEngine's «hukm-sukun» gate). مُعْتَوِرٌ، مُجْتَوِرٌ، مُزْدَوِجٌ, not مُعْتَارٌ.
+SOUND_HOLLOW_VIII = {"جور": "تَجَاوَرَ", "عور": "تَعَاوَرَ", "زوج": "تَزَاوَجَ"}
+
+
 class QalbAlif(PhonologicalRule):
     id = "qalb-alif"
 
     def apply(self, u: List[Unit], ctx: Context) -> bool:
+        if ctx.root is not None and ctx.wazn is not None and ctx.wazn.bab == 8 and ctx.root.key in SOUND_HOLLOW_VIII:
+            return False
         for i in range(1, len(u)):
             if not is_weak(u[i].c) or not is_short(u[i].m) or vowel(u[i - 1].m) != FATHA:
                 continue

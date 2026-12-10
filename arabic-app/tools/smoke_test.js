@@ -25386,6 +25386,28 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     } finally { await ctx.close(); try { srv.close(); } catch (e) {} try { fsx.rmSync(dir, { recursive: true, force: true }); } catch (e) {} }
   });
   // <<< v367-S
+  // >>> v371-T
+  await check('v371-T — the ṣarf analyzer\'s two interpreters agree: every written form of the shelf and every word of tools/typed_battery.txt read by IshtiqaqEngine.analyze (the page) and by qissa_core/core_grammar/sarf/analyzer.py (tools/sarf_agree.py); the top reading (root, wazn) compared, the disagreements no more than measured', async () => {
+    const bat = fs.readFileSync(path.resolve(__dirname, 'typed_battery.txt'), 'utf8').split('\n').filter(l => l.trim() && !l.startsWith('#'))
+      .flatMap(l => l.split(/\s+/)).map(w => w.replace(/^~/, '').replace(/[^ء-ْٰٱ]/g, '')).filter(w => w.length > 1);
+    const js = await page.evaluate((bat) => { const I = IshtiqaqEngine, seen = new Set();
+      for (const st of STORIES) for (const ch of st.chapters) for (const sen of ch.sentences) for (const t of sen.tokens) if (t.s && t.s.full) seen.add(t.s.full);
+      bat.forEach(w => seen.add(w)); const words = [...seen].sort();
+      return { words, got: words.map(w => { const a = I.analyze(w)[0]; return a ? [a.rootKey, a.pat.id] : null; }) }; }, bat);
+    const py = require('node:child_process').spawnSync('python3', ['tools/sarf_agree.py'], { cwd: path.resolve(__dirname, '..'), input: JSON.stringify(js.words), encoding: 'utf8', maxBuffer: 1 << 28 });
+    if (py.status !== 0) throw new Error('tools/sarf_agree.py: ' + (py.stderr || '').slice(-400));
+    const P = JSON.parse(py.stdout), cls = { both: 0, same: 0, root: [], wazn: [], jsOnly: [], pyOnly: [] };
+    js.words.forEach((w, i) => { const a = js.got[i], b = P[i]; if (!a && !b) return; if (a && b) { cls.both++; if (a[0] !== b[0]) cls.root.push([w, a, b]); else if (a[1] !== b[1]) cls.wazn.push([w, a, b]); else cls.same++; } else (a ? cls.jsOnly : cls.pyOnly).push([w, a || b]); });
+    const n = k => cls[k].length, sum = 'words ' + js.words.length + ', read by both ' + cls.both + ' (the same ' + cls.same + '), root differs ' + n('root') + ', wazn differs ' + n('wazn') + ', page only ' + n('jsOnly') + ', Python only ' + n('pyOnly');
+    console.log('      ' + sum);
+    if (process.env.SMOKE_TRACE) fs.writeFileSync(path.join(process.env.SMOKE_TRACE_DIR || require('node:os').tmpdir(), 'sarf371.json'), JSON.stringify(cls, null, 1));
+    // measured 2026-12-10 (v371-T): before the twin rules 21 root / 1 wazn / 512 page-only / 19 Python-only (the recited forms, فَعْلَان, the written
+    // sukūn, plain()'s wave-200 yāʾ, the iftiʿāl of تَفَاعُل's sense — ported to Python); after: 30,658 words, 10,281 read by both, every one the same
+    const PIN = { root: 0, wazn: 0, jsOnly: 0, pyOnly: 0 };
+    const over = Object.keys(PIN).filter(k => n(k) > PIN[k]);
+    if (js.words.length < 30000 || cls.same < 10000 || over.length) throw new Error(sum + ' — over the pin: ' + JSON.stringify(over.map(k => [k, n(k), PIN[k], cls[k].slice(0, 4)])));
+  });
+  // <<< v371-T
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
   });
