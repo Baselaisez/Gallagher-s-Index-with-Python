@@ -21026,3 +21026,41 @@ The OOP agent's twin (v371-P) found three places where the PAGE departs from the
   14 cells should come from the «he» (as conjMajhul368 does for the sound augmented verb). A task of its own.
 - Check «v371-E3 — the page builds the books' passive and maf'ala …» (controls: the sound verb يُنْصَرُ / نُصِرَ / يُكْرَمُ, VIII hollow يُخْتَارُ,
   R4's بِيعَ / قُوتِلَ, the dual's alif, sjMajhul unchanged).
+
+## v371-W — a deep link draws its chapter alone
+
+The finding (v371-N, «Round 3» above): once al-Nadwī's Sīra grew past chapter 112, the timed deep link of «v362 — … within budget at 4×»
+(the last sentence of ch. 112) ran ×3.3–3.9 the release (229–234 / 63–69 ms). **Cause** (measured, scratchpad `v371/w/repro.js`, file://,
+4×): `renderStory`'s windowed branch (reader.html, `WIN362`) opens the window AT the deep link's chapter (`jumpTo` → `WIN362.at` →
+`openStory`) and draws its first `RENDER_FIRST` (40) entries in the same task — ch. 112's 6 sentences AND ch. 113–117's 34; renderStory
+73–109 ms + the `scrollIntoView` forced layout 212–266 ms on today's page against 17–25 + 35–66 on the release's (ch. 112 drawn alone, the
+last chapter there). A pill (`ensureChapter362` → `renderCh`) and a jump inside the open text already drew the chapter alone; only a deep
+link that OPENS the text had the shape. Every instalment after the target added to it until the 40-sentence fill was reached.
+
+**Fix** (reader.html only): `jumpTo` that opens the text sets `WIN362.alone`; `openStory` passes `{ at, alone }`; renderStory then draws
+only the target chapter (at most RENDER_FIRST of it, as before) in the task, and the rest of the SAME window follows in the existing `more`
+frame batches (RENDER_MIN144 / RENDER_BATCH / RENDER_MS144), then `settle()` and the IntersectionObserver as before. If the page is then
+too short below the target for `scrollIntoView({block:"center"})` (the scroll stopped at the bottom), `jumpTo` calls `WIN362.fill()` (the
+rest of the window at once) and scrolls again, so the target lands where it did. `__QISSA_JUMP371 === false` keeps the old shape (the
+check's comparison). Not changed: R, any budget, the load rule, RENDER_FIRST, the plain open, «continue reading» (`resumeCh362`), a review
+note's jump (`ReviewNotes.goto` keeps the window drawn in its task — the same shape, left as it was: it scrolls smoothly), the pill, the
+player (reads CHAPTERS / SENTENCE_FLAT after `flushStoryRender`), `newWordsHere` (STORY_JOBS362).
+
+**Proof of sameness** (`v371/w/equal.js`, all 23 windowed stories — every chapter of the Sīra, seven spread chapters of the rest — 358 deep links, first and last sentence of
+spread chapters, waited until the window, the observer and the idle `.se-n` word count were quiet): HEAD's page = the new page with the
+switch off = the new page, for innerHTML, SENTENCE_FLAT's order, scrollY and the target's top right after the call AND after the deferred
+work, the word sheet; 310 of 358 drew fewer sentences in the jump's task. At a 2,400-px viewport (Sīra, 50 links) the bottom refill fired
+4 times (ch. 121–124), still equal. Smoke: «v362 — the windowed chapter render» now also takes, for every windowed story, a deep link into
+a middle chapter and the one before the last: that chapter alone in the task, the word open, and once the window is in, the page, the
+order and both scroll positions = the same jump with `__QISSA_JUMP371 = false`; «… within budget at 4×» asserts untimed that the jump
+draws ch. 112 alone (6) and the window (41) arrives a frame later — on HEAD's page that assertion fails (40 in the task), as it should.
+
+**A/B by the check's own paired measure** (base 0d33210, 3 pairs, R 1.5; machine shared, 1-min load 4.3–5.9):
+| | open | jump (ch. 112) | synOpen | synJump |
+|---|---|---|---|---|
+| before (HEAD 03728d1 as SMOKE_READER; L ×1.17 / ×1.07) | ×0.49 / ×0.41 | **210/54 ×3.82 · 151/64 ×2.50** FAIL | ×0.61 / ×0.56 | ×0.96 / ×1.04 |
+| (v371-N's runs, for the record) | ×0.50 / ×1.47 | 229/69 ×3.32 · 234/63 ×3.86 | ×0.52 / ×0.54 | ×0.82 / ×1.33 |
+| after (L ×1.20 / ×1.00 / ×1.35 / ×1.03) | ×0.27 / ×0.59 / ×0.85 / ×0.90 | **64/53 ×1.21 · 62/52 ×1.22 · 87/59 ×1.47 · 46/66 ×0.65** PASS ×4 | ×0.60 / ×0.74 / ×0.36 / ×0.44 | ×1.01 / ×0.94 / ×0.91 / ×0.82 |
+In repro.js the jump's task is now renderStory 12–18 + scroll 43–72 ms vs the release's 15–43 + 32–73; what remains above the release
+is the layout of the 13 more chapter heads and pills (the window's design), not drawing. **Not done**: the review note's jump left drawing
+its window in its task; the deferred frames themselves (≤ RENDER_BATCH sentences per frame, ~10 ms budget) not separately timed.

@@ -25363,7 +25363,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (r.lahNamed < 51 || r.i18other > 1) throw new Error('against the authored lines: ' + J({ lahA: r.lahA, lahNamed: r.lahNamed, i18: r.i18, i18agree: r.i18agree, i18other: r.i18other, list: r.list.i18 }));
   });
   // >>> v362-S (speed VIII): the windowed chapter render, the chapter's display ordinal
-  await check('v362 — speed: the windowed chapter render — a text of more than 80 sentences, or of 10 chapters or more, draws every chapter\'s HEAD, the opened chapter (whole chapters after it to 40 sentences) and the rest ON DEMAND; for EVERY such story: the opened chapter is node-for-node the full render\'s, the flushed page equals the full render (innerHTML and SENTENCE_FLAT\'s order), a deep link to its last sentence (jumpTo — search hits, the sentence sheet, the courses\' corpus links) draws that chapter only and opens the word, a pill draws its chapter, «continue reading» lands on the first unread sentence, a review note finds its sentence, «learn N new words» lists the same words, «Dinle» queues the whole text; a word in a chapter drawn late opens its sheet; a head scrolled near the viewport draws its chapter; the background work is not held by the chapters kept for later', async () => {
+  await check('v362 — speed: the windowed chapter render — a text of more than 80 sentences, or of 10 chapters or more, draws every chapter\'s HEAD, the opened chapter (whole chapters after it to 40 sentences) and the rest ON DEMAND; for EVERY such story: the opened chapter is node-for-node the full render\'s, the flushed page equals the full render (innerHTML and SENTENCE_FLAT\'s order), a deep link to its last sentence (jumpTo — search hits, the sentence sheet, the courses\' corpus links) draws that chapter only and opens the word; (v371-W) a deep link that opens the text in a middle chapter (and in the one before the last) draws THAT chapter alone in its task, the word open, and the whole chapters after it to 40 sentences a frame later — once they are in, the page (innerHTML, SENTENCE_FLAT\'s order) and the scroll equal the same jump with the window drawn in the task (__QISSA_JUMP371 = false, the code before v371-W); a pill draws its chapter, «continue reading» lands on the first unread sentence, a review note finds its sentence, «learn N new words» lists the same words, «Dinle» queues the whole text; a word in a chapter drawn late opens its sheet; a head scrolled near the viewport draws its chapter; the background work is not held by the chapters kept for later', async () => {
     const J = JSON.stringify;
     const r = await page.evaluate(async () => {
       const out = { stories: 0, bad: [], ids: [] }; const prem = state.premium; state.premium = true;
@@ -25408,6 +25408,26 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
         if (!sheetInner.querySelector('.ws-head')) bad('the deep link opened no word');
         if (storyEl.querySelectorAll('.sentence').length > Math.max(last.sentences.length, 40) + 40) bad('the deep link drew too much: ' + storyEl.querySelectorAll('.sentence').length);
         closeSheet();
+        // (v371-W) a deep link opening the text in a middle chapter (and in the one before the last: the page may end below the target):
+        // the target chapter alone in the jump's task; the window after it arrives a frame later and equals the window drawn at once
+        for (const mc of [...new Set([st.chapters[Math.floor(st.chapters.length / 2)], st.chapters[st.chapters.length - 2]])]) {
+          const ms = mc.sentences[mc.sentences.length - 1], seN = h => h.replace(/<span class="se-n">[^<]*<\/span>/g, '');
+          const settleW = async () => { for (let i = 0; i < 600 && WIN362.on && !WIN362.settled; i++) await new Promise(r => requestAnimationFrame(r)); };
+          const sentOf = () => [...storyEl.querySelectorAll('.sentence')].map(e => { let h = e.previousElementSibling; while (h && !h.classList.contains('chapter-head')) h = h.previousElementSibling; return (h ? h.dataset.ch : '?') + ':' + e.dataset.id; });
+          const res = {};
+          for (const off of [true, false]) {
+            state.progress = JSON.parse(pj); window.__QISSA_JUMP371 = off ? false : undefined; renderLibrary(); window.scrollTo(0, 0);
+            jumpTo(st.id, ms.id, 0, mc.n); const o = res[off ? 'off' : 'on'] = { y: window.scrollY, task: sentOf(), sheet: !!sheetInner.querySelector('.ws-head') };
+            await settleW(); Object.assign(o, { y2: window.scrollY, html: seN(storyEl.innerHTML), flat: flatIds(), later: sentOf() }); closeSheet(); }
+          delete window.__QISSA_JUMP371; const { on, off } = res, tag = ' (ch ' + mc.n + ')';
+          if (!on.sheet) bad('the mid deep link opened no word' + tag);
+          if (on.task.some(k => k.split(':')[0] !== String(mc.n)) || on.task.length !== Math.min(mc.sentences.length, 40)) bad('the mid deep link drew more than its chapter in its task: ' + on.task.length + tag);
+          if (JSON.stringify(on.later) !== JSON.stringify(off.later)) bad('the window after the mid deep link did not arrive as drawn at once: ' + on.later.length + ' vs ' + off.later.length + tag);
+          if (on.html !== off.html) bad('the page after the mid deep link\'s window differs' + tag);
+          if (on.flat !== off.flat) bad('SENTENCE_FLAT after the mid deep link differs' + tag);
+          if (on.y !== off.y || on.y2 !== off.y2) bad('the mid deep link scrolled elsewhere: ' + JSON.stringify([on.y, on.y2, off.y, off.y2]) + tag);
+        }
+        state.progress = JSON.parse(pj);
         // «continue reading»: every chapter but the last read
         const pr = state.progress[st.id] = {}; st.chapters.slice(0, -1).forEach(c => c.sentences.forEach(s => { pr[progKey(s, c, st)] = true; }));
         const pr2 = JSON.stringify(state.progress); window.__QISSA_RENDER_SYNC = true; renderLibrary(); openStory(st, true); const fullRes = frag(last.n);
@@ -25487,7 +25507,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (r.bad.length || r.n < 300 || r.words < 20000) throw new Error(J(r));
     console.log('      ' + r.words + ' words and ' + r.lines + ' line texts the plain helpers\' answers; ' + r.n + ' sentences the same rows and lines with the plain helpers');
   });
-  await check('v362 — speed: the windowed chapter render within budget at 4× CPU — al-Nadwī\'s Sīra opens drawing its first chapters, its last chapter\'s pill and a deep link to its last sentence draw that chapter; a synthetic copy of the package grown to 150 chapters (≈ 890 sentences, in this page only) opens and deep-links in one short task with a page of ~1–2 k nodes, where the full render drew 22 k (each the best of five after a warm-up call, the work of the synchronous call, the background jobs held)', async () => {
+  await check('v362 — speed: the windowed chapter render within budget at 4× CPU — al-Nadwī\'s Sīra opens drawing its first chapters, its last chapter\'s pill and a deep link to its last sentence draw that chapter; (v371-W) a deep link into a middle chapter draws the target chapter in the jump\'s task and the window after it a task later (asserted: it arrives); a synthetic copy of the package grown to 150 chapters (≈ 890 sentences, in this page only) opens and deep-links in one short task with a page of ~1–2 k nodes, where the full render drew 22 k (each the best of five after a warm-up call, the work of the synchronous call, the background jobs held)', async () => {
     const OPEN_MS = 83, JUMP_MS = 65, SYN_OPEN_MS = 110, SYN_JUMP_MS = 183, SYN_NODES = 2570;   // v362-S at 4× alone (load 0.95–1.3), seven runs: medians 55 / 43 / 73 / 122 ms (max 71 / 54 / 93 / 145), 1,711 nodes (the full render drew 21,986; its deep link ~2.5 s); budget = median × 1.5
     // (v371-T) judged by ab371: today's page and the release's, both open, three paired reps of the best-of-seven above; the budgets are
     // the ceilings, unchanged; the structure (windowed, 150 pills, the nodes) is asserted on today's page
@@ -25501,10 +25521,16 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
         /* (v371-N) the TIMED deep link (and its pill) targets the last sentence of chapter 112 — the last chapter BOTH pages hold —
            so the A/B compares the same action on both: «the story's last sentence» was a different, longer chapter on today's page than
            on the release's (every instalment moved it: 112 → 120 made the drawn chapter 99 → 133 tokens, the jump ratio 1.29–1.50 under
-           load). R, the budgets and the load rule are unchanged. Today's REAL last sentence is asserted untimed below. */
+           load). R, the budgets and the load rule are unchanged. Today's REAL last sentence is asserted untimed below.
+           (v371-W) once ch. 112 was no longer the last, the timed jump drew ch. 112 AND the chapters after it to 40 sentences in its task
+           (×3.3–3.9 the base). A deep link opening the text now draws the target chapter alone in the jump's task; the window after it
+           follows a frame later — asserted untimed below (o.task / o.later against the window renderStory opens). */
         const S = STORIES.find(s => s.id === 'al-sira-al-nabawiyya-nadwi'), last = S.chapters[S.chapters.length - 1], ab112 = S.chapters.find(c => c.n === 112) || last;
         o.open = await best(() => openStory(S)); o.win = WIN362.on;
         o.jump = await best(() => { jumpTo(S.id, ab112.sentences[ab112.sentences.length - 1].id, 0, ab112.n); closeSheet(); });
+        { renderLibrary(); jumpTo(S.id, ab112.sentences[ab112.sentences.length - 1].id, 0, ab112.n); closeSheet(); o.task = storyEl.querySelectorAll('.sentence').length;   // (v371-W) untimed: the deferred window arrives
+          for (let i = 0; i < 600 && WIN362.on && !WIN362.settled; i++) await new Promise(r => requestAnimationFrame(r));
+          o.later = storyEl.querySelectorAll('.sentence').length; const j0 = S.chapters.indexOf(ab112); let cnt = 0; for (let j = j0; j < S.chapters.length && (j === j0 || cnt < 40); j++) cnt += S.chapters[j].sentences.length; o.winN = cnt; o.chLen = ab112.sentences.length; }
         { const ls = last.sentences[last.sentences.length - 1]; jumpTo(S.id, ls.id, 0, last.n);   // untimed: the real last sentence draws its chapter and opens its first word
           const f = SENTENCE_FLAT.find(x => x.sen.id === ls.id && x.ch.n === last.n);
           o.lastN = last.n; o.lastDrawn = !!(f && f.sec && f.sec.isConnected); o.lastSheet = !!document.querySelector('.sheet.show'); closeSheet(); }
@@ -25520,6 +25546,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     const errs = ab.runs.today.flatMap(x => x.errs); if (errs.length) throw new Error('errors: ' + errs.slice(0, 2).join(' | '));
     console.log('      at 4×: the Sīra opens in ' + r.open + ' ms, the last sentence of ch. 112 ' + r.jump + ' ms (today\'s last, ch. ' + r.lastN + ': drawn, word open); 150 chapters (' + r.synSent + ' sentences): open ' + r.synOpen + ' ms / ' + r.synOpenNodes + ' nodes, deep link ' + r.synJump + ' ms / ' + r.synJumpNodes + ' nodes');
     if (!r.win || r.synPills !== 150 || !/ 150$/.test(r.label || '')) throw new Error('windowed, 150 pills in one scrolling row, the last «… 150»: ' + JSON.stringify(r));
+    if (r.task !== r.chLen || r.later !== r.winN) throw new Error('(v371-W) the deep link draws ch. 112 alone in its task (' + r.chLen + '), the window after it (' + r.winN + ' sentences) a frame later: ' + JSON.stringify({ task: r.task, later: r.later }));
     if (!r.lastDrawn || !r.lastSheet) throw new Error('a deep link to the Sīra\'s real last sentence (chapter ' + r.lastN + ') draws that chapter and opens the word: ' + JSON.stringify({ drawn: r.lastDrawn, sheet: r.lastSheet }));
     if (r.synOpenNodes > SYN_NODES || r.synJumpNodes > SYN_NODES) throw new Error('the page holds too many nodes: ' + JSON.stringify(r));
     if (ab.bad.length) throw new Error('over budget: ' + ab.bad.join('; '));

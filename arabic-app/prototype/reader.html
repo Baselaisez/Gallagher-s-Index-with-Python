@@ -5252,9 +5252,14 @@ window.flushStoryRender = flushStoryRender;
    (resumeScroll), a review note (ReviewNotes.goto). flushStoryRender() still renders the whole text («Dinle» / startPlayAll, the
    harness). A chapter is drawn by the SAME renderOne into its place (before the next head), so the opened chapter is node-for-node the
    full render's and the flushed page equals it (smoke «v362 — speed: the windowed chapter render»). The test harness's
-   __QISSA_RENDER_SYNC (and __QISSA_WIN362 === false) keep the full render. */
-const WIN362 = { on: false, settled: true, io: null, ensure: null, at: null, story: null,
-  reset(){ if (this.io) { try { this.io.disconnect(); } catch (e) {} } this.io = null; this.on = false; this.settled = true; this.ensure = null; } };
+   __QISSA_RENDER_SYNC (and __QISSA_WIN362 === false) keep the full render.
+   (v371-W) A deep link that OPENS the text (jumpTo from another story or the library: WIN362.alone) draws its chapter ALONE in the
+   jump's task; the whole chapters after it up to RENDER_FIRST follow in the next frames (the same `more` batches), so the page after
+   that work equals the one drawn at once before. Were the page then too short to centre the target (the scroll stopped at the
+   bottom), jumpTo draws the rest of the window at once (WIN362.fill) and scrolls again — the target lands where it did.
+   __QISSA_JUMP371 === false keeps the jump's window drawn in its task (the check's comparison). */
+const WIN362 = { on: false, settled: true, io: null, ensure: null, fill: null, at: null, alone: false, story: null,
+  reset(){ if (this.io) { try { this.io.disconnect(); } catch (e) {} } this.io = null; this.on = false; this.settled = true; this.ensure = null; this.fill = null; } };
 const WIN362_CH = 10;   // (v362-S) a text is windowed above RENDER_SYNC_MAX sentences, or from this many chapters (the Sīra: 12 today, ~150 whole)
 let STORY_JOBS362 = [];   // [{sen, ch, si}] of the text being read, in reading order — SENTENCE_FLAT's order once everything is in
 function ensureChapter362(n){ if (WIN362.on && WIN362.ensure) WIN362.ensure(n); }
@@ -5563,6 +5568,7 @@ function renderStory(open362){
     let w = 0;
     WIN362.on = true; WIN362.settled = false; WIN362.story = CUR.id;
     WIN362.ensure = n => { if (gen !== RENDER_GEN) return; const ch = order.find(c => String(c.n) === String(n)); if (ch) renderCh(ch); };
+    WIN362.fill = () => { if (gen !== RENDER_GEN || !STORY_RENDER_FLUSH || w >= win.length) return false; while (w < win.length) one(win[w++]); sortFlat(); return true; };   // (v371-W) the rest of the window, now
     STORY_RENDER_FLUSH = () => { if (gen !== RENDER_GEN) { STORY_RENDER_FLUSH = null; return; } for (let i = 0; i < jobs.length; i++) one(i); sortFlat(); STORY_RENDER_FLUSH = null; WIN362.reset(); storyEl.classList.remove("rendering"); };
     const settle = () => { if (gen !== RENDER_GEN || !WIN362.on) return; WIN362.settled = true; storyEl.classList.remove("rendering");
       /* the heads near the viewport queue their chapters; a frame draws whole chapters until RENDER_MS144 is spent (one at least), the rest
@@ -5576,7 +5582,10 @@ function renderStory(open362){
           if (want.length && !pumping) { pumping = true; requestAnimationFrame(pump); } }, { rootMargin: "1200px 0px" });
         order.forEach(ch => { if (!chIn(ch)) io.observe(heads.get(ch)); }); } };
     storyEl.classList.add("rendering");
-    for (const end = Math.min(win.length, RENDER_FIRST); w < end; w++) one(win[w]); sortFlat();
+    /* (v371-W) a deep link opening the text draws its chapter alone now (at most RENDER_FIRST of it, as before); the chapters after it in
+       the window come in the frames below */
+    const first371 = open362 && open362.alone && order[c0] && String(order[c0].n) === String(want) ? Math.min(RENDER_FIRST, range.get(order[c0])[1] - range.get(order[c0])[0]) : RENDER_FIRST;
+    for (const end = Math.min(win.length, first371); w < end; w++) one(win[w]); sortFlat();
     if (keep362) { const h = heads.get(order[c0]); if (h) window.scrollBy(0, h.getBoundingClientRect().top - keep362.top); }
     if (w >= win.length) settle();
     else { const more = () => { if (gen !== RENDER_GEN || !STORY_RENDER_FLUSH) return; const t0 = performance.now(); let n = 0;
@@ -6526,8 +6535,8 @@ function openStory(st, resume){
   const ab = document.getElementById("aboutChip");
   if (ab) ab.addEventListener("click", () => openAbout(st));
   closeSheet();
-  const at362 = WIN362.at != null ? WIN362.at : resume ? resumeCh362(st) : null; WIN362.at = null;
-  renderStory({ at: at362 });   // (v362-S) the window opens at the chapter read next (or the deep link's)
+  const at362 = WIN362.at != null ? WIN362.at : resume ? resumeCh362(st) : null, alone371 = WIN362.alone && WIN362.at != null; WIN362.at = null; WIN362.alone = false;
+  renderStory({ at: at362, alone: alone371 });   // (v362-S) the window opens at the chapter read next (or the deep link's); (v371-W) a deep link's chapter alone, the window after it a frame later
   window.scrollTo(0, 0);
   if (resume) resumeScroll();
 }
@@ -23906,7 +23915,8 @@ function jumpTo(storyId, senId, ti, chN){
   if (!st) return;
   const wantCh = chN === undefined || chN === null || Number.isNaN(chN) ? null : Number(chN);
   const tc362 = (st.chapters || []).find(c => (wantCh === null || c.n === wantCh) && (c.sentences || []).some(s => s.id === senId));   // (v362-S)
-  if (!CUR || CUR.id !== st.id) { WIN362.at = tc362 ? tc362.n : null; openStory(st); }
+  let alone371 = false;
+  if (!CUR || CUR.id !== st.id) { WIN362.at = tc362 ? tc362.n : null; WIN362.alone = alone371 = !!tc362 && window.__QISSA_JUMP371 !== false; openStory(st); }   // (v371-W) its chapter alone in this task
   closeSheet();
   if (WIN362.on) { if (tc362) ensureChapter362(tc362.n); } else flushStoryRender();
   const found = SENTENCE_FLAT.find(({ sen, ch }) => sen.id === senId && (wantCh === null || ch.n === wantCh));
@@ -23915,6 +23925,10 @@ function jumpTo(storyId, senId, ti, chN){
     return;
   }
   found.sec.scrollIntoView({ block: "center" });
+  /* (v371-W) the chapters after the target arrive a frame later: if the page ran out below it (the scroll stopped at the bottom, so the
+     target is not where the whole window would put it), draw the window now and scroll again — the same place as before */
+  if (alone371 && WIN362.on && WIN362.fill) { const se = document.scrollingElement || document.documentElement;
+    if (se.scrollTop + se.clientHeight >= se.scrollHeight - 1 && WIN362.fill()) found.sec.scrollIntoView({ block: "center" }); }
   const words = found.sec.querySelectorAll(".word");
   const w = words[ti];
   if (w) { markRead(found.sen, found.ch); openWord(found.sen.tokens[ti], w, null, { sen: found.sen, ti }); }
