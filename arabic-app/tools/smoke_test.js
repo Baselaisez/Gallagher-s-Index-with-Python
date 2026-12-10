@@ -26260,9 +26260,9 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (!r.a.includes(N('جَامِدٌ')) || !r.a.includes(N('لَسْتُ')) || !r.a.includes(N('لَسْنَ')) || !r.a.includes(N('لَيْسُوا')) || /يَلِيسُ|لِسْ|الْأَمْرُ/.test(r.a)) bad.push('laysa ' + r.a.slice(0, 200));
     if (!r.b.includes(N('يَكْتُبُ')) || r.b.includes(N('جَامِدٌ'))) bad.push('control conj ' + r.b.slice(0, 120));
     /* (v371-G) CORRECTED by the owner's ruling of 2026-12-10 «Root of أفتى is ف ت و» (Lam371.RULED; a main source decides — not a loosening): the fatwā
-       family answers ف ت و (it was pinned ف ت ي by the E4 general rule, which still reads اِخْتَلَى → خ ل و); اِسْتَفْتَى keeps the package's ف ت ي in rootWas371;
-       the noun فَتًى «a youth» is another word and keeps ف ت ي */
-    const want = ['ف ت و|IV|', 'ف ت و|IV|', 'ف ت و||', 'خ ل و|VIII|خ ل ي', 'ع ط و|IV|', 'ر م ي|I|', 'ف ت و|X|ف ت ي', 'ف ت و||', 'ف ت و||', 'ف ت ي||'];
+       family answers ف ت و (it was pinned ف ت ي by the E4 general rule, which still reads اِخْتَلَى → خ ل و); the noun فَتًى «a youth» is another word and keeps ف ت ي.
+       (v371-J) wasiyyat-abi-yusuf-l5's «istafta» now records ف ت و itself (the owner's word, 2026-12-10), so اِسْتَفْتَى has no other package root to keep (rootWas371 empty) */
+    const want = ['ف ت و|IV|', 'ف ت و|IV|', 'ف ت و||', 'خ ل و|VIII|خ ل ي', 'ع ط و|IV|', 'ر م ي|I|', 'ف ت و|X|', 'ف ت و||', 'ف ت و||', 'ف ت ي||'];
     if (JSON.stringify(r.lab) !== JSON.stringify(want)) bad.push('lab ' + JSON.stringify(r.lab));
     if (bad.length) throw new Error(bad.join(' · '));
   });
