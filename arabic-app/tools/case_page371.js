@@ -7,7 +7,12 @@
 const fs = require('fs'), path = require('path');
 const SENTENCE = ([fs0, withAr]) => fs0.map(([a, c, d]) => { const st = STORIES[a], sen = st.chapters[c].sentences[d], text = sen.tokens.map(t => t.s.full).join(' ');
       let rows = []; try { rows = SentenceAnalyzer.analyze(text); } catch (e) { return JSON.stringify({ id: st.id + ' ' + st.chapters[c].n + ':' + sen.id, err: String(e.message || e) }); }
-      const claims = rows.map((_, i) => { try { return CaseEngine.claim(rows, i); } catch (e) { return { err: String(e.message || e) }; } });
+      /* (v371-Q) an engine the claim consults may REWRITE an analyzer row while the claims are read (DabtEngine.decide, reached through
+         AdadEngine.claim330 → Murib.ruleOf → Murib._decide: al-sira-al-nabawiyya-nadwi 116:s2, «أَبْعَدَ» verb → noun): the claims are read again
+         until the rows stand still, so every claim compared was made on the rows the twin is given (`rw` marks such a sentence) */
+      const sig = () => rows.map(r => [r.kind, r.pk, r.cell ? r.cell.tense : '', r.lemma, !!r.__kindNoun].join('|')).join('\n'); let rw = 0;
+      const read = () => rows.map((_, i) => { try { return CaseEngine.claim(rows, i); } catch (e) { return { err: String(e.message || e) }; } });
+      let s0 = sig(), claims = read(); while (sig() !== s0 && rw < 3) { rw++; s0 = sig(); claims = read(); }
       const T = (f) => { try { return f(); } catch (e) { return { err: String(e && e.message || e).slice(0, 80) }; } };
       const pick = r => ({ w: r.w, kind: r.kind, pk: r.pk, cell: r.cell ? { tense: r.cell.tense, form: r.cell.form, gov: r.cell.gov } : null, lemma: r.lemma, root: r.root, enc: r.enc, seg: r.seg,
         afterJarr: !!r.afterJarr, fusedJarr: !!r.fusedJarr, construct: r.construct ? { letter: r.construct.letter } : null, notes: (r.notes || []).map(z => z.en || ''),
@@ -47,7 +52,7 @@ const SENTENCE = ([fs0, withAr]) => fs0.map(([a, c, d]) => { const st = STORIES[
         const o2 = Object.assign({}, opt, { cell: opt.cell ? { tense: opt.cell.tense } : opt.cell }); for (const k of Object.keys(o2)) if (o2[k] === undefined) delete o2[k];
         return { w, opt: o2, c, mv }; });
       MamnuEngine.verdict = MV0;
-      return JSON.stringify({ id: st.id + ' ' + st.chapters[c].n + ':' + sen.id, rows: R, claims, o: O, g: G, sg: SG }); });
+      return JSON.stringify({ id: st.id + ' ' + st.chapters[c].n + ':' + sen.id, rows: R, claims, o: O, g: G, sg: SG, rw: rw || undefined }); });
 async function dump(page, out, opt = {}) {
   const keys = await page.evaluate(() => { const k = []; STORIES.forEach((st, a) => st.chapters.forEach((ch, c) => ch.sentences.forEach((s, d) => k.push([a, c, d])))); return k; });
   const ks = keys.slice(0, opt.limit || keys.length), fd = fs.openSync(out, 'w');
