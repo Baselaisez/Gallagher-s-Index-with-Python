@@ -9084,6 +9084,17 @@ function sjMajhul0(cell, past){
   // the NAQIS passive ends on an alif maqsura (يُسَمِّي → يُسَمَّى، يَدْعُو → يُدْعَى)
   return M.map(x => x.l + x.m).join("").normalize("NFC").replace(/َ(ّ?)(ي|و)$/, "َ$1ى").replace(/َ(ّ?)(ي|و)([ً-ٰ]*)(نَ|انِ|ونَ)$/, (m0, sh, g, v, t) => "َ" + sh + (t === "ونَ" ? "وْنَ" : t === "انِ" ? "يَانِ" : "يْنَ"));
 }
+/* (v371-E3) the books' spelling of two cells the vowel rule above writes as no book does (research/tasrif-hoca-v371.md, rows 1–2; the twin:
+   qissa_core …/sarf/lamiyya.py PassiveVowelRule.book_form): the passive muḍāriʿ of the hollow — the ʿayn's long vowel becomes the alif of the
+   fatḥa, يَبِيعُ → يُبَاعُ، يَقُولُ → يُقَالُ، يُقِيمُ → يُقَامُ (Maqṣūd L865 «مضارع مجهول؛ يُقَالُ يُقَالَانِ …»; ʿIzzī L134 «وَيُقَالُ») — and the passive
+   māḍī of the nāqiṣ, رَمَى → رُمِيَ، دَعَا → دُعِيَ (Maqṣūd L902 «ماضى مجهول؛ غُزِيَ غُزِيَا …»). What the engines DRAW passes through it
+   (Lamiyya371.majhul, MaqsudEngine.recite's augmented doors); sjMajhul itself is left as it was: it feeds the recognition indexes
+   (paradigmBares136), where v371-S's first change of it gave the noun «بيع» a verb reading. */
+function sjMajhulBook371(v, past){ if (typeof v !== "string") return v;
+  /* the past: only the nāqiṣ «he» — a final alif maqṣūra (رُمِى، أُعْطِى), or the alif of a three-letter cell (دُعِا); a dual's alif (أُكْرَمِا) is no lām */
+  if (past) return (/ِى$/.test(v) || (/ِا$/.test(v) && v.replace(/[^ء-ي]/g, "").length === 3) ? v.replace(/ِ[ىا]$/, "ِيَ") : v).normalize("NFC");
+  return v.replace(/[ُِ][وي]َ(?=[ء-ي][ً-ْ]*(?:[اوي][ً-ْ]*ن[ً-ْ]*)?$)/, "َا").normalize("NFC"); }   /* the present: the «he» and the five verbs (يُقَامَانِ، يُقَامُونَ، تُقَامِينَ) */
+function sjMajhulDraw371(cell, past){ return sjMajhulBook371(sjMajhul(cell, past), past); }
 let _free168 = false;   /* (wave 168) true only inside RootFinder.builtShadow168: the māḍī's last vowel left free, to NAME the cell it refused */
 function findFormInParadigm(morph, surface, exactOnly){
   if (!morph) return null;
@@ -46677,12 +46688,12 @@ class MaqsudEngine {
       const m = w => Array.isArray(w) ? w.map(x => this.idghamTa(x, f)) : typeof w === "string" ? this.idghamTa(w, f) : w;
       const d2 = { ...d }; for (const k of ["mazi", "mudari", "amr", "mansub", "majzum", "majzum2", "fail", "maful", "masdar"]) d2[k] = m(d[k]); d = d2; }
     const J = this.jus14(d); if (!J) return null;
-    const pas = w => { try { return sjMajhul(w, false) || null; } catch (e) { return null; } };
+    const pas = w => { try { return sjMajhulDraw371(w, false) || null; } catch (e) { return null; } };   /* (v371-E3) the books' spelling: يُقَامُ، يُسْتَقَامُ */
     // the passive jussive from the passive muḍāriʿ: يُغْزَى → يُغْزَ، يُمَدُّ → يُمَدَّ، يُقَالُ → يُقَلْ، يُنْصَرُ → يُنْصَرْ
     const jzm = w => { const x = sjN(w || ""); if (!x) return null; if (/[ىا]$/.test(x)) return x.slice(0, -1); if (/ّ$/.test(x)) return x.replace(/ُ(?=ّ$)/, "َ");
       const m = x.match(/^(.*)([َُِ])[اوي]([ء-ي])ُ$/); return m ? m[1] + m[2] + m[3] + "ْ" : x.replace(/ُ$/, "ْ"); };
     // form I: the passive of the class (MaqsudEngine.majhul — the Maqṣūd's own blocks); the augmented doors: sjMajhul cell by cell
-    let muJ = (d.mudari || []).map(pas), mzJ = (d.mazi || []).map(w => { try { return sjMajhul(w, true) || null; } catch (e) { return null; } });
+    let muJ = (d.mudari || []).map(pas), mzJ = (d.mazi || []).map(w => { let v = null; try { v = sjMajhulDraw371(w, true) || null; } catch (e) { return null; } if (!v || /ِا$/.test(v)) return v; try { return Lamiyya371.majhul(w, true) || v; } catch (e) { return v; } });   /* (v371-E3) the past by the Lāmiyya's builder, R4 too — أُقِيمَ، اُسْتُقِيمُوا (lam:L790, p. 158); not on a cell whose last letter is an alif (the dual's, which R4 does not read) */
     if (/^I\d$/.test(key)) { try { const c = nakilClass({ root: L.join(" ") }); const t = c && c.type;
       const cls = t === "naqis" ? "naqis-w" : t === "ajwaf" ? "ajwaf-w" : t === "mithal" ? "mithal-w" : t === "gem" ? "gem" : "sound";
       const M = this.majhul({ root: L.join(" "), cls, bab: +key.slice(1) }, d); if (M && M.md && M.md.length === 14) { muJ = M.md; mzJ = M.mz; } } catch (e) {} }
@@ -56630,6 +56641,7 @@ const Lamiyya371 = {
   mafala(root){
     const R = this.rs(root); if (!R || R.some(c => this.W(c))) return null;
     const [f, a, l] = R; let w = "مَ" + f + "ْ" + a + "َ" + l + "َةٌ";
+    if (a === l) w = "مَ" + f + "َ" + a + "َّ" + "ةٌ";   /* (v371-E3) a doubled root: the idghām of the twin — مَحَبَّة، مَذَمَّة، مَضَنَّة (lam:L1129 «… مذمة منسك مضنة البخلا», p. 204), never مَحْبَبَة */
     try { w = sjSeatHamza(w); } catch (e) {}
     return { out: w.normalize("NFC"), ...this.cite("mafala") };
   },
@@ -56679,7 +56691,7 @@ const Lamiyya371 = {
    NOT wired into sjMajhul itself: sjMajhul feeds the recognition indexes (paradigmBares136 adds every passive's bare letters), and a first cut
    that wrapped it gave the bare «بيع» (the noun bayʿ) a verb reading — the locked vowelling floor of «v369-T roles» fell 3319 → 3316. The rule
    is the engine's builder of the passive for a cell (Lamiyya371.majhul); recognition keeps sjMajhul as it was. */
-Lamiyya371.majhul = function (cell, past) { const v = sjMajhul(cell, past); if (!past || typeof v !== "string" || !/[ُِ]ا/.test(v)) return v;
+Lamiyya371.majhul = function (cell, past) { const v = sjMajhulDraw371(cell, past); if (!past || typeof v !== "string" || !/[ُِ]ا/.test(v)) return v;   /* (v371-E3) the vowel rule in the books' spelling first (يُبَاعُ، رُمِيَ), then R4 */
   return v.replace(/ِا(?![ًٌٍَُِّْ])/g, "ِي").replace(/ُا(?![ًٌٍَُِّْ])/g, "ُو").normalize("NFC"); };
 { const B0 = BabModel.labBadge; BabModel.labBadge = function (rootLetters) { const h = B0.call(this, rootLetters); if (Lamiyya371.off) return h; let x = ""; try { x = Lamiyya371.badgeHtml(rootLetters); } catch (e) {} return h + x; }; }
 { const T0 = IshtiqaqEngine.tendency; IshtiqaqEngine.tendency = function (v, R) { const t = T0.call(this, v, R); if (Lamiyya371.off || !t) return t;

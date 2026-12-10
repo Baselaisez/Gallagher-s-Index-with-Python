@@ -19088,6 +19088,23 @@ if (!CHROME) {
     if (r.y1 !== 'ismInna' || r.y2 !== 'ismKana') bad.push('lā of the genus ' + JSON.stringify([r.y1, r.y2]));
     if (bad.length) throw new Error(bad.join(' · '));
   });
+  await check('v371-E3 — the page builds the books\' passive and maf\'ala (research/tasrif-hoca-v371.md rows 1–3; CLAUDE.md «v371-E3»): the hollow\'s passive muḍāriʿ is يُبَاعُ / يُقَالُ / يُقَامُ (Maqṣūd L865), the nāqiṣ passive māḍī رُمِيَ / دُعِيَ / أُعْطِيَ (Maqṣūd L902), the doubled root\'s مَفْعَلَة مَحَبَّة (Lāmiyya p. 204) — in Lamiyya371 and in the Maqṣūd course\'s augmented doors; recognition\'s vowel rule (sjMajhul) is left as it was', async () => {
+    const r = await page.evaluate(() => { const L = Lamiyya371;
+      const rec = (rs, k) => { const x = MaqsudEngine.recite(rs, k); return x ? [x.maziJ[0], x.maziJ[2], x.mudariJ[0], x.mudariJ[1], x.mudariJ[2], x.maziJ[1]] : null; };
+      return { pres: ['يَبِيعُ', 'يَقُولُ', 'يُقِيمُ', 'يَسْتَقِيمُ', 'يَنْصُرُ', 'يَخْتَارُ', 'يُكْرِمُ'].map(w => L.majhul(w, false)),
+        past: ['رَمَى', 'دَعَا', 'أَعْطَى', 'بَاعَ', 'نَصَرَ', 'قَاتَلَ'].map(w => L.majhul(w, true)),
+        maf: ['حبب', 'ذمم', 'سبع', 'أسد'].map(x => { const o = L.mafala(x); return o && o.out; }),
+        iv: rec(['ق', 'و', 'م'], 'IV'), x: rec(['ق', 'و', 'م'], 'X'), k: rec(['ك', 'ر', 'م'], 'IV'),
+        recog: [sjMajhul('يَبِيعُ', false), sjMajhul('رَمَى', true)] }; });
+    const want = { pres: ['يُبَاعُ', 'يُقَالُ', 'يُقَامُ', 'يُسْتَقَامُ', 'يُنْصَرُ', 'يُخْتَارُ', 'يُكْرَمُ'], past: ['رُمِيَ', 'دُعِيَ', 'أُعْطِيَ', 'بِيعَ', 'نُصِرَ', 'قُوتِلَ'],
+      maf: ['مَحَبَّةٌ', 'مَذَمَّةٌ', 'مَسْبَعَةٌ', 'مَأْسَدَةٌ'], iv: ['أُقِيمَ', 'أُقِيمُوا', 'يُقَامُ', 'يُقَامَانِ', 'يُقَامُونَ', 'أُقَامِا'],
+      x: ['اُسْتُقِيمَ', 'اُسْتُقِيمُوا', 'يُسْتَقَامُ', 'يُسْتَقَامَانِ', 'يُسْتَقَامُونَ', 'اُسْتُقَامِا'], k: ['أُكْرِمَ', 'أُكْرِمُوا', 'يُكْرَمُ', 'يُكْرَمَانِ', 'يُكْرَمُونَ', 'أُكْرَمِا'],
+      recog: ['يُبِيَعُ', 'رُمِى'] };
+    // controls: the sound verb (يُنْصَرُ، نُصِرَ، يُكْرَمُ), R4 on فَاعَلَ (قُوتِلَ), VIII hollow (يُخْتَارُ, already the book's), R4 kept (بِيعَ); the dual's alif is no nāqiṣ lām (أُكْرَمِا: the
+    // course's dual cell as it was — its own spelling is another task); recognition's index keeps sjMajhul's old output (v371-S: «بيع» read a verb)
+    const bad = Object.keys(want).filter(k => JSON.stringify(r[k]) !== JSON.stringify(want[k].map(w => w.normalize('NFC'))));
+    if (bad.length) throw new Error(bad.map(k => k + ' ' + JSON.stringify(r[k])).join(' | '));
+  });
   // <<< v371-E
 
   await check('v345 — the framed clause (Qawāʿid bāb 1 m.49, m.59, m.67, m.124): inside an OPEN condition or a sentence-initial relative whose own verb is written and whose answer / khabar is still owed, the offered naʿt-or-ḥāl stays silent (وَالْعَقْلُ إِذَا لَمْ يَقْبَلْ سَفِينَةً بِلَا مَلَّاحٍ كَانَ …، مَتَى نَعْقِدْ قَرِينَتَنَا بِحَبْلٍ تَجُذَّ …، فَالَّذِي لَا يَعْرِفُ أَمْرَهُ يَحْسَبُ …); a clause tied to its head by a pronoun, written or worn as a plural doer, keeps its offer (… لِحِكْمَةٍ يَعْلَمُهَا، مِنْ أَقْوَامٍ لَيْسُوا لَكَ), and so does a clause after the answer (طَلَبَ سَفِينَةً يَرْجِعُ فِيهَا); the exact rules are unchanged and no agreeing statement is lost', async () => {

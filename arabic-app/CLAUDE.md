@@ -20718,3 +20718,27 @@ TRAIN records for every rule and every look at an error, the 15 TEST records as 
   shipped this round: the confirmation is partial (camel still supplies the root and the past's vowel), and a root list drawn from calima-msa-r13 in the repo is the
   licence question the owner protects; both figures are for his decision. The bāb model stays (a) alone (61.8 / 82.4). Lists in scratch `…/v371/e/bab/lam_*.json`
   (confirmed 726, letters-decided 407, the 13 conflicts for the hoca).
+
+## v371-E3 — the page builds the books' passive and mafʿala (the conjugator twin's findings, research/tasrif-hoca-v371.md rows 1–3; 2026-12-10)
+The OOP agent's twin (v371-P) found three places where the PAGE departs from the ṣarf books. Fixed in what the engines DRAW; recognition kept apart.
+- **The helper** `sjMajhulBook371(v, past)` (beside sjMajhul0) puts the vowel rule's output in the books' spelling: the hollow's passive muḍāriʿ
+  يُبِيَعُ → يُبَاعُ، يُقُوَلُ → يُقَالُ، يُقِيَمُ → يُقَامُ، and the five verbs (يُقَامَانِ، يُقَامُونَ، تُقَامِينَ) — Maqṣūd L865 «مضارع مجهول؛ يُقَالُ
+  يُقَالَانِ …», ʿIzzī L134; the nāqiṣ passive māḍī رُمِى → رُمِيَ، دُعِا → دُعِيَ، أُعْطِى → أُعْطِيَ — Maqṣūd L902 «ماضى مجهول؛ غُزِيَ …» (only the «he»:
+  a final alif maqṣūra, or the alif of a three-letter cell; a dual's alif is no lām). `sjMajhulDraw371(cell, past)` = sjMajhul then that.
+- **Where it is drawn:** `Lamiyya371.majhul` (the builder; R4 after it), `MaqsudEngine.recite`'s augmented doors (the Maqṣūd course: IV / X
+  hollow now يُقَامُ / يُسْتَقَامُ and its past أُقِيمَ / اُسْتُقِيمُوا by R4 — not on a cell ending in an alif). `Lamiyya371.mafala` (R3): a doubled
+  root takes the idghām — مَحَبَّةٌ، مَذَمَّةٌ (Lāmiyya lam:L1129 «… مذمة منسك مضنة البخلا», p. 204), never مَحْبَبَةٌ.
+- **Python twin in step:** `PassiveVowelRule.book_form` (the same two rewrites, the same restriction), `HollowPassive()` now reads the vowel rule
+  with `page_compat=False`, `MafalaBuilder()` defaults to the book (`page_compat=True` = the page before this fix); tools/lamiyya_agree.py's `pv`
+  compares sjMajhul with `PassiveVowelRule()` (page_compat) — recognition's rule as it is. «v371-P — the OOP core's twins agree» and «… the
+  conjugator's twins agree» stay at 0 differences.
+- **Recognition NOT changed (measured):** sjMajhul still writes يُبِيَعُ / رُمِى for the indexes (paradigmBares136) and the derived-passive
+  matcher. A trial (the matcher on the books' form, the index holding both spellings) left the DEV evals identical (eval_typed, eval_typed_ml,
+  eval_roles --split dev: 0 tokens differ) and read «يُسْتَقَامُ» as the passive it is — but the shelf's Dabt audit lost one word: the new bare
+  «تلي» (from تُلِيَ) made «تَالِي الْجَوَابِ» (shudhur-al-dhahab 50:s7) a passive with its nāʾib — the same trap as v371-S's «بيع». Left for a
+  recognition change that keeps a nāqiṣ's bare passive out of the index.
+- **Still wrong in the course (found, not fixed):** `MaqsudEngine.recite`'s past passive of the other persons of an augmented verb is built
+  cell by cell by the vowel rule and is not Arabic: أُكْرَمِا، أُكْرَمِتْ، أُقَامِا، أُقَامِتْ (dual / she), يُقِمَنَ (the women's present) — the
+  14 cells should come from the «he» (as conjMajhul368 does for the sound augmented verb). A task of its own.
+- Check «v371-E3 — the page builds the books' passive and maf'ala …» (controls: the sound verb يُنْصَرُ / نُصِرَ / يُكْرَمُ, VIII hollow يُخْتَارُ,
+  R4's بِيعَ / قُوتِلَ, the dual's alif, sjMajhul unchanged).
