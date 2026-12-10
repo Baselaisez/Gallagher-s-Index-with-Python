@@ -12,17 +12,18 @@ is scratch (`…/scratchpad/v371/p/inventory_gen.py`); re-run it when an engine 
 
 ## Totals
 
-| | before v371-P | after round 1 | after round 2 | after round 3 |
-|---|---:|---:|---:|---:|
-| engines in the page (this list) | 110 | 110 | 110 | 110 |
-| with a Python twin, whole | 1 (`IshtiqaqEngine`) | 5 | **6** (+ `sarfDerive`, the conjugator; `sjSeatHamza` now its own twin, `HamzaSeat`) | 6 |
-| with a Python twin, in part | 1 | 2 | **4** (`IlalEngine`, `RootFinder`, + `MaqsudEngine`'s passive and seat, `HamzaEngine.laterSeat`) | **6** (+ `CaseEngine.claim`, `SignEngine.classify`: the first naḥw twins) |
-| trainers only (a Python / Node script fits the page's model offline, no runtime twin) | 2 | 2 | 2 | 2 |
-| no twin | 106 | 101 | 98 | **96** |
-| twins compared with the page over the shelf, pinned at 0 | 1 check | 2 checks | **3 checks** (+ «v371-P — the conjugator's twins agree»: 31,178 (root, form, bāb) items, 1.77 M cells) | **4 checks** (+ «v371-P — the case engine's twins agree»: 97,170 tokens × claim and sign class) |
-| named by no smoke check | 8 | 8 | 8 | 8 |
+| | before v371-P | after round 1 | after round 2 | after round 3 | after round 4 (v371-Q) |
+|---|---:|---:|---:|---:|---:|
+| engines in the page (this list) | 110 | 110 | 110 | 110 | **112** (+ `Qawaid371`, written after this list was made, and `QawaidAtlas`, which the generator's name filter missed) |
+| with a Python twin, whole | 1 (`IshtiqaqEngine`) | 5 | **6** (+ `sarfDerive`, the conjugator; `sjSeatHamza` now its own twin, `HamzaSeat`) | 6 | **9** (+ `QawaidEngine`, `Qawaid368`, `Qawaid371`: the Qawāʿid checker) |
+| with a Python twin, in part | 1 | 2 | **4** (`IlalEngine`, `RootFinder`, + `MaqsudEngine`'s passive and seat, `HamzaEngine.laterSeat`) | **6** (+ `CaseEngine.claim`, `SignEngine.classify`: the first naḥw twins) | 6 |
+| trainers only (a Python / Node script fits the page's model offline, no runtime twin) | 2 | 2 | 2 | 2 | 2 |
+| no twin | 106 | 101 | 98 | **96** | **95** (− the two checker classes, + `QawaidAtlas`) |
+| twins compared with the page over the shelf, pinned at 0 | 1 check | 2 checks | **3 checks** (+ «v371-P — the conjugator's twins agree»: 31,178 (root, form, bāb) items, 1.77 M cells) | **4 checks** (+ «v371-P — the case engine's twins agree»: 97,170 tokens × claim and sign class) | **5 checks** (+ «v371-Q — the Qawāʿid checker's twins agree»: 10,330 sentences, 51,692 ledger lines; 16,343 sentences and 82,526 lines with every shelf sentence also turned wrong) |
+| named by no smoke check | 8 | 8 | 8 | 8 | 8 |
 
 The naḥw side's first twins landed in round 3 (`qissa_core/core_grammar/nahw/case.py`, `sign.py`) — see «Round 3» below; the plan they followed is kept after it.
+Round 4 (v371-Q) put the Qawāʿid checker on them (`qissa_core/core_grammar/nahw/qawaid/`) — see «Round 4» below.
 
 ## Round 2 — the conjugator's twin (`qissa_core/core_grammar/sarf/tasrif/`)
 
@@ -66,6 +67,85 @@ corrected behind `page_compat=False` (`PassiveVowelRule`, `MafalaBuilder`); list
   a missing oracle shows at once (removing `MaSeat` gives 2 disagreements on the first 400 sentences; dropping the Mamnū oracle 9).
 - The second gauge: the claim against the case the authored line names — 79,016 / 80,181 agree (98.5 %), pinned as a rate; the 1,165 are
   sorted in `research/case-hoca-v371.md` (79 the claim's sign reading, 118 for the hoca, the rest conventions, the reader, the analyzer).
+
+## Round 4 — the Qawāʿid checker (`qissa_core/core_grammar/nahw/qawaid/`, v371-Q, 2026-12-10)
+
+The owner (2026-12-10): «ML, engines and OOP engineering for qawaid automated Arabic grammer rules are much and much prior to the embedded data».
+The page's checker is three classes laid over one another — `QawaidEngine.audit` (the ledger rules read against `CaseEngine`'s claims), `Qawaid368`
+(five extra checks, and a review that withdraws an alarm a cited rule answers: 43 excuses, 8 more from the v370 block) and `Qawaid371` (four checks
+from Mughnī and the Lāmiyya). The twin is one package, one class per rule.
+
+**The class design, in ten lines.**
+1. `model.py` — frozen dataclasses: `Word` (one analyzer row), `Cell`, `Construct`, `Sentence`, `CaseClaim` (`settled`: not silence, not «built»),
+   `Finding` (a ledger line: rule, word, said, want, its place in the page's order), `Verdict` (alarm / kept / excused / silent), `Audit`.
+2. `engines.py` — the ONE door to the other engines: the `Engines` protocol (18 questions, each named after the page function it stands for);
+   `RecordedEngines` (the twins where they exist, the page's recorded answers elsewhere); `GivenEngines` (answers held in memory);
+   `EngineError` (the page's engine threw: caught where the page's `catch` is) apart from `OracleMiss` (a question the page never asked: never caught).
+3. `reading.py` — `Reading`: one sentence as the checker reads it — `ck` (the claim), `fused` (the page's `QawaidEngine.fused0`, ported), `joiner`,
+   the iḍāfa walk shared by two rules; made per audit, thrown away.
+4. `base.py` — the kinds of rule: `Check` (base audit) ← `ExtraCheck` (Qawaid368.EXTRA) ← `FeederCheck` (Qawaid371); `Excuse`; `Citation` (the page's
+   cite, statement, grammar note, gate — copied, never written here); `@clause(rank, alarms…)`.
+5. `checks.py` — the 20 ledger rules. The page's audit is one function of sections; a section writes several rules and a rule is written by several
+   sections, so each line carries its place (`Finding.order`) and the checker sorts: the ledger comes out line for line (the review reads it in order).
+6. `extras.py` — the 5 extra checks; `feeders.py` — the 4 feeder checks (never excused, silent in a sentence that speaks of grammar).
+7. `excuses.py` — the 51 excuses. The page's review is a cascade (first test that holds names the excuse); here every place an excuse stands in it is a
+   method with a rank = the page's order (84 clauses), and an `AlarmView` is what a clause sees. Adding an excuse = writing a class.
+8. `registry.py` — `Registry.default()` builds the checker from the rule objects in the page's order; `problems()` names a rule held on one side only.
+9. `checker.py` — `QawaidChecker(registry, page_compat=True).audit(sentence, engines)`: base → extras → review (only where an alarm stands) → feeders.
+10. `page_tables.py` — GENERATED from the page (`tools/qawaid_agree.py DUMP --write-tables`): the rule tables with every citation, the seeds, the controls,
+    the closed lists. The smoke check compares them with the page's live tables on every run: a rule added in the page fails the check until its twin exists.
+
+**How it is held to the page.** `tools/qawaid_page371.js`: the page analyzes and audits each sentence and records, call by call, what the audit consulted
+(only the checker's own calls) — and its final ledger. `tools/qawaid_agree.py`: the twin audits the same rows and the two ledgers must be the same list
+(the same rules on the same words in the same order, the same verdict, excuse, «said» and «want»). Check «v371-Q — the Qawāʿid checker's twins agree».
+
+| measured 2026-12-10 | sentences | ledger lines | base | extra checks | alarms reviewed | feeder checks | differ |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| the shelf + 52 seeds + 35 controls | 8,215 | 41,693 | 41,672 | 7 | 565 | 14 | **0** |
+| + every shelf sentence turned wrong (one mark turned) | 16,343 | 82,526 | 82,502 | 10 | 2,564 | 14 | **0** |
+| the smoke check's set (+ 83 probes, every 4th sentence turned wrong) | 10,330 | 51,692 | 51,670 | 8 | 1,087 | 14 | **0** |
+
+At the first whole run no ledger line differed; one sentence of 8,215 stopped on a question the page had not asked (the rewritten row, below); 0 since.
+Seeds 52 / 52 caught, controls 35 / 35 silent, on both sides. Excuses used on the shelf, seeds and controls: 488 (48 of the 51 excuses; all 51 with the probes and the wrong sentences). The shelf's
+false alarms: **45 in 43 of 8,128 sentences** (39 of 7,830 this morning; the six new ones in `research/qawaid-hoca-v371.md`). Under the audit the twins
+answered as the page: the claim 0 of 201,093, the sign class 0 of 1,458, the fused jarr letter 0 of 201,093. The comparison has teeth: an excuse left out
+shows in 105 sentences, two clauses out of order in 31, the lexicon's veto taken off `fused` in 5,043, two sections of the ledger swapped in 1,742.
+Unit tests `qissa_core/tests/test_qawaid.py` (27) on the page's own record for the seeds, the controls and the probes, and on typed words with
+`GivenEngines`.
+
+**What is served by a twin, what by the page's record, and why.**
+
+| the checker asks | served by | read by |
+|---|---|---|
+| `CaseEngine.claim(rows, i)` | **twin** `nahw/case.py` (its own token oracle from the record, as in round 3) | every rule that reads a case |
+| `SignEngine.classify` | **twin** `nahw/sign.py` (`MamnuEngine.verdict` from the record) | `mudafIlayh` (the two-word sentence), `mamnuJarr`; the excuses' `mamnu` (`mamnuFatha`, `alamHead`) |
+| `QawaidEngine.fused` / `joiner` / `ck` / `fiveNun`, `Qawaid368.F / E / B / joined / metaTalk / propn / mamnu / lexNoun / verbish` | **ported** (they are the checker's own) | — |
+| `RootFinder.nounFromCorpus`, `nounIndex` — the lexicon | record | `fused` (so `jarr`, `jarrAmil`, `innaIsm`, `kanaIsm`, `fail`, `maful`, `kanaKhabar`, `mamnuJarr`, `mamnuTanwin`, `nunKept`, `laJarr`, `halIjab`), `shart`, `munadaMudaf`, the excuses' `propn` / `lexNoun` / `fusedJarr` |
+| `IdafaEngine.chain`, `notChain334`; `TaalluqEngine.zarfBase328` | record | `mudafIlayh`, `jarrAmil` |
+| `ShartEngine.read`; `Murib._shart` | record | `shart`, `afalKhamsa`; the excuses of a condition frame (`shartFrame`, `jawabRaf`, `jawabFa`, `maqul`, `qasamJawab`) |
+| `TaqdimEngine.read` · `NidaEngine.read` · `NasikhGate.read` · `LazimEngine.lazim` · `Murib.doerSlot334` | record | `laJins` · `munada` · `kanaKhabar`, `maful`, `fail` · `maful` · `khamsa` |
+| `DabtEngine.articleOn` · `DabtEngine.lex` | record | `alTanwin` · `jarrAmil` |
+| `Murib._decidePure` (the decision's rule, the analyzer's private marks) | record | the review: `maziNoIrab`, `verbDoer`, `mabniKasr`, `jawabRaf`, `naatMahki`, `hikVerb` |
+| `SentenceAnalyzer.analyze` of one word (`Qawaid368.aloneVerb`) — and the rows themselves | record | `hikVerb`, `verbDoer` |
+| none — the rows only | — | `mudafHuruf`, `jazm`, `nasbVerb`, `tamyizAdad`, `khamsaSeat`, `jazmNaqis`, `mudariOnly`, `qadFil`, `majhulAlif` (with the claim where they read a case) |
+
+Why a record: none of those engines has a Python twin yet, and each is larger than the checker that asks it one question. The record is strict — the
+twin may only ask what the page asked while it audited that sentence, so a different road through the rules shows as an `OracleMiss`, not as a guess.
+
+**Found in the page while porting (reproduced; `research/qawaid-hoca-v371.md` B).** An engine the audit consults rewrites an analyzer row while the
+audit reads the rows (`DabtEngine.decide` through `CaseEngine.claim` → `AdadEngine.claim330` → `Murib.ruleOf`; nadwi 116:s2) — the ledger is the same
+before and after, pinned; the same rewrite had made round 3's case check fail on the merged tree, and its tool now reads the claims on settled rows.
+Two arms of the review test the heavy nūn on a reading without its shadda (behind `page_compat`; one shelf false alarm hangs on it). A clause that cannot
+be reached, an excuse a condition alarm never reaches, a singular مَفْعُول taken for a plural, the speaker's «قُلْتُ» missing from the verbs of saying.
+
+**The next twins, in order of value** (each removes a record from the checker and from the case twin at once):
+1. **`Murib._decidePure` / `DabtEngine.decide`** — the decision engine: the review reads its rule, the case twin its office; it is also the engine that
+   rewrites rows (B3), so a twin would settle what a pure decision is.
+2. **`IdafaEngine.chain` + `notChain334`** — the most-asked record (70,039 questions on the shelf) and the base of two ledger rules.
+3. **`RootFinder.nounFromCorpus`** — a corpus lookup (data, not logic): 54,323 questions; with `ShelfIndex` (round 1) half of it exists.
+4. **`ShartEngine.read`** — the condition frame: three ledger rules and nine excuses lean on it, and 6 of the shelf's 45 false alarms are its frames.
+5. **`NasikhGate.read`, `NidaEngine.read`, `TaqdimEngine.read`** — small gates, one rule each.
+6. **`SentenceAnalyzer.analyze`** — the rows themselves; with it the checker would read a typed sentence with no page at all.
 
 ## Plan (not code): the first NAḤW twin
 
@@ -167,8 +247,10 @@ Each family lands only at 0 disagreements on the shelf.
 | naḥw | `Nahw368` | the reviewers' most frequent corrections as post-pass rules | — | — | 5 |
 | naḥw | `Nahw369` | two offices the typed path left unsaid | — | — | 7 |
 | naḥw | `NidaEngine` | the vocative: the munādā's kind and case | — | — | 9 |
-| naḥw · checker | `Qawaid368` | the checker reviews its own alarms (43 cited excuses) and adds five checks the audit let pass | — | — | 6 |
-| naḥw · checker | `QawaidEngine` | the Qawāʿid checker: the rules a sentence must keep, read against CaseEngine's claims; seeds and a ledger | — | — | 15 |
+| naḥw · checker | `Qawaid368` | the checker reviews its own alarms (43 cited excuses, 8 more from the v370 block) and adds five checks the audit let pass | **whole** (round 4): nahw/qawaid/excuses.py (51 `Excuse` classes, 84 ranked clauses, `AlarmView`) + extras.py (5 `ExtraCheck`); `aloneVerb` / `_decidePure` / `_shart` answer from the page's record | test_qawaid.py; «v371-Q — the Qawāʿid checker's twins agree» (2,564 alarms reviewed, 0 differ) | 8 |
+| naḥw · checker | `Qawaid371` | four checks from the new feeders: لَمْ / لَنْ / السِّين / سَوْفَ before a māḍī, قَدْ and هَلْ out of their domain, the passive with a moved alif | **whole** (round 4): nahw/qawaid/feeders.py (`MudariOnly`, `QadFil`, `HalIjab`, `MajhulAlif`) | test_qawaid.py; «v371-Q — the Qawāʿid checker's twins agree» | 7 |
+| naḥw · atlas | `QawaidAtlas` | the grammar notes drawn as a sky (a sector per bāb, a ring per level, a star per note) — a view, no rule | — | — | 7 |
+| naḥw · checker | `QawaidEngine` | the Qawāʿid checker: the rules a sentence must keep, read against CaseEngine's claims; seeds and a ledger | **whole** (round 4): nahw/qawaid/ — checks.py (20 `Check` classes = `audit`), reading.py (`fused`, `joiner`, `ck`), checker.py (`QawaidChecker`), page_tables.py (RULES, SEEDS, ZARF — generated); the engines it consults through `Engines` (twins: the claim, the sign class; the rest the page's record) | test_qawaid.py (27); «v371-Q — the Qawāʿid checker's twins agree» (82,526 ledger lines, 0 differ) | 17 |
 | naḥw | `ReadingEngine` | a literal reading (en / tr) composed from the glossary along the syntax | — | — | 6 |
 | naḥw | `RoleEngine` | reads a stored iʿrāb line and names the word's function (the role colours) | — | — | 14 |
 | naḥw · model | `RuleMiner` | mines governor → seat rules from the authored lines and grades DabtEngine | — | — | 11 |
