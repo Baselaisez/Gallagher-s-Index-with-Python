@@ -25494,9 +25494,16 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
         const cdp = await ctx.newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
         await p.goto(url); await p.waitForFunction(() => window.BODY341 && BODY341.ready() && window.__qissaBootedAt, null, { timeout: 180000 }); return { ctx, p, errs }; },
       rep: async ({ p, errs }) => Object.assign(await p.evaluate(async () => { window.__QISSA_QUIET_OFF = true; const o = {}; const best = async (fn) => { let b = Infinity; for (let k = 0; k < 10; k++) { renderLibrary(); await new Promise(r => setTimeout(r, 150)); const t0 = performance.now(); fn(); if (k >= 3) b = Math.min(b, performance.now() - t0); } return Math.round(b); };   /* three warm-up calls, then the best of seven. (v368-S) Why the 150-chapter deep link swung 139–239 ms under «one warm-up, best of five» (it failed 1 of 2 on the base tree too): 60–75 % of the call is scrollIntoView's forced layout, and a CDP trace of ten identical calls in one page shows the SAME work (2,458 of 2,582 layout objects dirty) taking 82–142 ms — the first ~3 calls slower (the text-shaping caches warming; gc() before each call changed nothing), then ±30 % call to call. More warm-ups and more samples, the budget unchanged */
-        const S = STORIES.find(s => s.id === 'al-sira-al-nabawiyya-nadwi'), last = S.chapters[S.chapters.length - 1];
+        /* (v371-N) the TIMED deep link (and its pill) targets the last sentence of chapter 112 — the last chapter BOTH pages hold —
+           so the A/B compares the same action on both: «the story's last sentence» was a different, longer chapter on today's page than
+           on the release's (every instalment moved it: 112 → 120 made the drawn chapter 99 → 133 tokens, the jump ratio 1.29–1.50 under
+           load). R, the budgets and the load rule are unchanged. Today's REAL last sentence is asserted untimed below. */
+        const S = STORIES.find(s => s.id === 'al-sira-al-nabawiyya-nadwi'), last = S.chapters[S.chapters.length - 1], ab112 = S.chapters.find(c => c.n === 112) || last;
         o.open = await best(() => openStory(S)); o.win = WIN362.on;
-        o.jump = await best(() => { jumpTo(S.id, last.sentences[last.sentences.length - 1].id, 0, last.n); closeSheet(); });
+        o.jump = await best(() => { jumpTo(S.id, ab112.sentences[ab112.sentences.length - 1].id, 0, ab112.n); closeSheet(); });
+        { const ls = last.sentences[last.sentences.length - 1]; jumpTo(S.id, ls.id, 0, last.n);   // untimed: the real last sentence draws its chapter and opens its first word
+          const f = SENTENCE_FLAT.find(x => x.sen.id === ls.id && x.ch.n === last.n);
+          o.lastN = last.n; o.lastDrawn = !!(f && f.sec && f.sec.isConnected); o.lastSheet = !!document.querySelector('.sheet.show'); closeSheet(); }
         const chs = []; for (let k = 0; k < 150; k++) { const c = JSON.parse(JSON.stringify(S.chapters[k % S.chapters.length])); c.n = 101 + k; c.sentences.forEach((x, j) => { x.id = 's' + (101 + k) + '_' + j; }); chs.push(c); }
         const syn = Object.assign({}, S, { id: 'synth362', chapters: chs }); STORIES.push(syn); o.synSent = chs.reduce((a, c) => a + c.sentences.length, 0);
         try { o.synOpen = await best(() => openStory(syn)); o.synOpenNodes = document.getElementsByTagName('*').length;
@@ -25507,8 +25514,9 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       close: async ({ ctx }) => ctx.close() };
     const ab = await ab371('v362 the windowed chapter render', spec, { open: OPEN_MS, jump: JUMP_MS, synOpen: SYN_OPEN_MS, synJump: SYN_JUMP_MS }), r = ab.runs.today[0];
     const errs = ab.runs.today.flatMap(x => x.errs); if (errs.length) throw new Error('errors: ' + errs.slice(0, 2).join(' | '));
-    console.log('      at 4×: the Sīra opens in ' + r.open + ' ms, its last sentence ' + r.jump + ' ms; 150 chapters (' + r.synSent + ' sentences): open ' + r.synOpen + ' ms / ' + r.synOpenNodes + ' nodes, deep link ' + r.synJump + ' ms / ' + r.synJumpNodes + ' nodes');
+    console.log('      at 4×: the Sīra opens in ' + r.open + ' ms, the last sentence of ch. 112 ' + r.jump + ' ms (today\'s last, ch. ' + r.lastN + ': drawn, word open); 150 chapters (' + r.synSent + ' sentences): open ' + r.synOpen + ' ms / ' + r.synOpenNodes + ' nodes, deep link ' + r.synJump + ' ms / ' + r.synJumpNodes + ' nodes');
     if (!r.win || r.synPills !== 150 || !/ 150$/.test(r.label || '')) throw new Error('windowed, 150 pills in one scrolling row, the last «… 150»: ' + JSON.stringify(r));
+    if (!r.lastDrawn || !r.lastSheet) throw new Error('a deep link to the Sīra\'s real last sentence (chapter ' + r.lastN + ') draws that chapter and opens the word: ' + JSON.stringify({ drawn: r.lastDrawn, sheet: r.lastSheet }));
     if (r.synOpenNodes > SYN_NODES || r.synJumpNodes > SYN_NODES) throw new Error('the page holds too many nodes: ' + JSON.stringify(r));
     if (ab.bad.length) throw new Error('over budget: ' + ab.bad.join('; '));
   });

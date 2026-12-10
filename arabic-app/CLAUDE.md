@@ -18409,6 +18409,17 @@ holds no copyright.» That statement is recorded, dated and in his words, in all
     ratio measured. On a quiet machine (L = 1) it should land near 1.3 × the base's ≈ 43 ms, under the 65 ms budget; under load the
     jump metric slows more than the median L. NOT re-pinned and the chapter NOT re-cut to suit the metric: left for the orchestrator
     (re-run quiet; or make the jump budget scale with the last chapter's size — every later instalment moves it).
+  - **The v362 jump made like-for-like (the coordinator's decision, 2026-12-10)**: the TIMED deep link now targets the last sentence of
+    chapter 112 — the last chapter BOTH pages hold — because «the story's last sentence» was a different, longer chapter on today's page
+    than on the release's and every instalment moved it; R, the budgets and the load rule unchanged; one UNTIMED assertion keeps today's
+    real last sentence (ch. 120): the deep link draws that chapter and opens the word (it does). Run once (load 6.0 → 7.3, L ×2.14):
+    open 47/107 ×0.50, synOpen ×0.52, synJump ×0.82 — but jump 229/69 **×3.32** (ceiling 139): FAILS on the same target. A real finding,
+    not adjusted further: the deep link re-opens the story at the target chapter (the timing loop calls renderLibrary() before each
+    call), and the windowed open draws the opened chapter WITH the whole chapters after it up to 40 sentences — on the release's page
+    ch. 112 is the last chapter and is drawn alone; on today's it is drawn with 113–117. So the same target is still not the same work:
+    the cost of a deep link into the Sīra grows with the instalments after the target until the 40-sentence fill is reached, then stays.
+    Whether the fill after a deep-link target should be deferred to the background (like the heads near the viewport) is the
+    orchestrator's call (shared story render path).
 
 ## v362-S — speed VIII: the closing optimisation pass, alone on the machine
 
