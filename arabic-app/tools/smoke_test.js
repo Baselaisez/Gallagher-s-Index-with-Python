@@ -19105,11 +19105,11 @@ if (!CHROME) {
         iv: rec(['ق', 'و', 'م'], 'IV'), x: rec(['ق', 'و', 'م'], 'X'), k: rec(['ك', 'ر', 'م'], 'IV'),
         recog: [sjMajhul('يَبِيعُ', false), sjMajhul('رَمَى', true)] }; });
     const want = { pres: ['يُبَاعُ', 'يُقَالُ', 'يُقَامُ', 'يُسْتَقَامُ', 'يُنْصَرُ', 'يُخْتَارُ', 'يُكْرَمُ'], past: ['رُمِيَ', 'دُعِيَ', 'أُعْطِيَ', 'بِيعَ', 'نُصِرَ', 'قُوتِلَ'],
-      maf: ['مَحَبَّةٌ', 'مَذَمَّةٌ', 'مَسْبَعَةٌ', 'مَأْسَدَةٌ'], iv: ['أُقِيمَ', 'أُقِيمُوا', 'يُقَامُ', 'يُقَامَانِ', 'يُقَامُونَ', 'أُقَامِا'],
-      x: ['اُسْتُقِيمَ', 'اُسْتُقِيمُوا', 'يُسْتَقَامُ', 'يُسْتَقَامَانِ', 'يُسْتَقَامُونَ', 'اُسْتُقَامِا'], k: ['أُكْرِمَ', 'أُكْرِمُوا', 'يُكْرَمُ', 'يُكْرَمَانِ', 'يُكْرَمُونَ', 'أُكْرَمِا'],
+      maf: ['مَحَبَّةٌ', 'مَذَمَّةٌ', 'مَسْبَعَةٌ', 'مَأْسَدَةٌ'], iv: ['أُقِيمَ', 'أُقِيمُوا', 'يُقَامُ', 'يُقَامَانِ', 'يُقَامُونَ', 'أُقِيمَا'],
+      x: ['اُسْتُقِيمَ', 'اُسْتُقِيمُوا', 'يُسْتَقَامُ', 'يُسْتَقَامَانِ', 'يُسْتَقَامُونَ', 'اُسْتُقِيمَا'], k: ['أُكْرِمَ', 'أُكْرِمُوا', 'يُكْرَمُ', 'يُكْرَمَانِ', 'يُكْرَمُونَ', 'أُكْرِمَا'],
       recog: ['يُبِيَعُ', 'رُمِى'] };
-    // controls: the sound verb (يُنْصَرُ، نُصِرَ، يُكْرَمُ), R4 on فَاعَلَ (قُوتِلَ), VIII hollow (يُخْتَارُ, already the book's), R4 kept (بِيعَ); the dual's alif is no nāqiṣ lām (أُكْرَمِا: the
-    // course's dual cell as it was — its own spelling is another task); recognition's index keeps sjMajhul's old output (v371-S: «بيع» read a verb)
+    // controls: the sound verb (يُنْصَرُ، نُصِرَ، يُكْرَمُ), R4 on فَاعَلَ (قُوتِلَ), VIII hollow (يُخْتَارُ, already the book's), R4 kept (بِيعَ); the dual cell is the «he»'s stem (أُكْرِمَا، أُقِيمَا — v371-E4,
+    // MaqsudEngine.majhulHe371; it was أُكْرَمِا, built cell by cell); recognition's index keeps sjMajhul's old output (v371-S: «بيع» read a verb)
     const bad = Object.keys(want).filter(k => JSON.stringify(r[k]) !== JSON.stringify(want[k].map(w => w.normalize('NFC'))));
     if (bad.length) throw new Error(bad.map(k => k + ' ' + JSON.stringify(r[k])).join(' | '));
   });
@@ -26153,6 +26153,81 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     const rg = rate371('the claim against the authored lines: disagree', G.disagree, G.judged, [1165, 80181]); if (rg) throw new Error(rg + ' ' + JSON.stringify(G.by_pair));
   });
   // <<< v371-P (the OOP core's twins)
+  // >>> v371-E4 (the owner's fiqh sentences, round 3 — CLAUDE.md «v371-E4»)
+  await check('v371-E4 — a verb the lexicon does not hold is derived and seated (Fil371): «وَقَدْ رَجَّحُوهُ» (after قَدْ, the conjugator\'s فَعَّلَ of ر ج ح, the doers\' wāw before the pronoun), «إِذَا الْتَزَمَ الْمُقَلِّدُ» (the condition\'s seat, اِفْتَعَلَ of ل ز م) — a likely / open reading, never certain; controls: «مَا زَيْدٌ إِلَّا رَسُولٌ» (no زِيدَ), «ظَهَرَ فَسَادُ» (no فَـ + سَادَ), «وَلَوْ خَاتَمًا» (the naṣb\'s alif is no dual), Fil371.off = the page as it was', async () => {
+    const r = await page.evaluate(() => { const reset = () => { DabtEngine._lex24 = null; DabtEngine._pos24 = null; Typed368._k = null; Typed368._v = null; };
+      const an = t => SentenceAnalyzer.analyze(t).map(x => [x.kind, x.root || '', x.cell ? x.cell.tense + ':' + (x.cell.form || '') : '', x.fil371 ? x.fil371.by + '/' + x.fil371.seat : ''].join('|'));
+      const zb = t => { reset(); return (DabtEngine.vowel(t, 'full').words || []).map(x => x.out + '~' + (x.tier || '')); };
+      const o = { a1: an('وقد رجحوه على غيره')[1], a2: an('إذا التزم المقلد مذهبا')[1], z1: zb('وقد رجحوه على غيره')[1], z2: zb('إذا التزم المقلد مذهبا')[1],
+        c1: an('ما زيد إلا رسول')[1], c2: an('ولهذا ظهر فساد جعل الوجه')[2], c3: an('ولو خاتما من حديد')[1], zc: zb('ولهذا ظهر فساد جعل الوجه')[2] };
+      Fil371.off = true; try { o.off = an('وقد رجحوه على غيره')[1]; } finally { Fil371.off = false; } return o; });
+    const bad = [];
+    if (r.a1 !== 'verb|ر ج ح|mazi:رَجَّحُوا|rule/qad') bad.push('a1 ' + r.a1);
+    if (r.a2 !== 'verb|ل ز م|mazi:اِلْتَزَمَ|rule/shart') bad.push('a2 ' + r.a2);
+    if (!/^رَجَّحُوهُ~(likely|open)$/.test(r.z1)) bad.push('z1 ' + r.z1);
+    if (!/^الْتَزَمَ~(likely|open)$/.test(r.z2)) bad.push('z2 ' + r.z2);
+    if (!/^noun\|/.test(r.c1) || !/^noun\|/.test(r.c2) || !/^noun\|/.test(r.c3) || !/^فَسَادُ~/.test(r.zc)) bad.push('controls ' + JSON.stringify([r.c1, r.c2, r.c3, r.zc]));
+    if (!/^noun\|/.test(r.off)) bad.push('off ' + r.off);
+    if (bad.length) throw new Error(bad.join(' · '));
+  });
+  await check('v371-E4 — the passive read from the seat (Majhul371): «اُخْتُلِفَ فِي هٰذِهِ الْمَسْأَلَةِ» (the genre\'s verb with its jarr phrase and no doer — the active offered beside it), control «اِخْتَلَفَ الْعُلَمَاءُ فِي …» stays active; the shelf\'s own «قِيلَ / رُوِيَ عَنْ» untouched', async () => {
+    const r = await page.evaluate(() => { const reset = () => { DabtEngine._lex24 = null; DabtEngine._pos24 = null; Typed368._k = null; Typed368._v = null; };
+      const an = t => SentenceAnalyzer.analyze(t).map(x => [x.kind, x.cell ? x.cell.tense : '', x.voice371 ? x.voice371.rule : ''].join('|'));
+      const zb = t => { reset(); return (DabtEngine.vowel(t, 'full').words || []).map(x => x.out + '~' + (x.tier || '') + '{' + (x.alts || []).map(a => a.out || a).join(',') + '}'); };
+      const o = { p: an('اختلف في هذه المسألة')[0], a: an('اختلف العلماء في هذه المسألة')[0], zp: zb('اختلف في هذه المسألة')[0], za: zb('اختلف العلماء في هذه المسألة')[0], q: an('قيل إنه جائز')[0], rw: an('روى أبو حنيفة هذا الحديث')[0] };
+      Fil371.voiceOff = true; try { o.off = an('اختلف في هذه المسألة')[0]; } finally { Fil371.voiceOff = false; } return o; });
+    const bad = [];
+    if (r.p !== 'verb|majhulMazi|G') bad.push('p ' + r.p);
+    if (r.a !== 'verb|mazi|') bad.push('a ' + r.a);
+    if (!/^اخْتُلِفَ~open\{[^}]*اخْتَلَفَ/.test(r.zp.normalize('NFC').replace(/اِ/g, 'ا'))) bad.push('zp ' + r.zp);
+    if (!/^اخْتَلَفَ~/.test(r.za)) bad.push('za ' + r.za);
+    if (r.q !== 'verb|majhulMazi|' || r.rw !== 'verb|mazi|') bad.push('shelf ' + r.q + ' ' + r.rw);
+    if (r.off !== 'verb|mazi|') bad.push('off ' + r.off);
+    if (bad.length) throw new Error(bad.join(' · '));
+  });
+  await check('v371-E4 — the noun after the verb\'s jarr phrase, the built noun\'s place, the khabar of لَيْسَ (Nahw371): «كَيْفَ جَازَ لِلْمَشَايِخِ الْإِفْتَاءُ» (the doer of an intransitive verb), «إِذِ التَّرْجِيحُ» (the mubtadaʾ after إِذْ), «لَيْسَ … بِمُثْبِتٍ» (majrūr lafẓan, manṣūb maḥallan, khabar laysa), «بَلْ هُوَ / بَلْ هٰذَا» (in a place of rafʿ, mubtadaʾ), «إِذَا» (built, in a place of naṣb); controls: «فِي الْأَحْوَالِ الثَّلَاثِ» keeps its jarr, «تَرَكَ وَرَاءَهُ التَّعْلِيمَ» its naṣb', async () => {
+    const r = await page.evaluate(() => { const reset = () => { DabtEngine._lex24 = null; DabtEngine._pos24 = null; Typed368._k = null; Typed368._v = null; };
+      const zb = t => { reset(); return (DabtEngine.vowel(t, 'full').words || []).map(x => String(x.out || '').normalize('NFC')); };
+      const ln = (t, i) => { const txt = zb(t).join(' '); const rows = SentenceAnalyzer.analyze(txt); const L = Murib.line(rows, i); return String(L && L.ar || ''); };
+      return { f: zb('كيف جاز للمشايخ الإفتاء بغير قول الإمام')[3], m: zb('إذ الترجيح كصريح التصحيح')[1], c1: zb('وإعرابه في الأحوال الثلاث تقديري')[3], c2: zb('وترك وراءه التعليم والجاه')[2],
+        l1: ln('ليس القياس بمثبت بل هو مظهر', 2), l2: ln('ليس القياس بمثبت بل هو مظهر', 4), l3: ln('إذا جاء زيد أكرمته', 0), l4: ln('بل هذا حقيقة التقليد', 1),
+        off: (() => { Nahw371.off = true; try { return zb('إذ الترجيح كصريح التصحيح')[1]; } finally { Nahw371.off = false; } })() }; });
+    const bad = [];
+    if (!/ُ$/.test(r.f)) bad.push('fail ' + r.f);
+    if (r.m !== 'التَّرْجِيحُ'.normalize('NFC')) bad.push('idh ' + r.m);
+    if (!/ِ$/.test(r.c1) || !/َ$/.test(r.c2)) bad.push('controls ' + r.c1 + ' ' + r.c2);
+    if (!/مَجْرُورٌ لَفْظًا بِالْبَاءِ الزَّائِدَةِ، مَنْصُوبٌ مَحَلًّا، خَبَرُ لَيْسَ/.test(r.l1)) bad.push('laysa ' + r.l1);
+    if (!/فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ/.test(r.l2) || !/فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ/.test(r.l4)) bad.push('mahall ' + r.l2 + ' | ' + r.l4);
+    if (!/مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ نَصْبٍ/.test(r.l3)) bad.push('idha ' + r.l3);
+    if (/ُ$/.test(r.off)) bad.push('off ' + r.off);
+    if (bad.length) throw new Error(bad.join(' · '));
+  });
+  await check('v371-E4 — the passive\'s fourteen persons from its «he» (MaqsudEngine.majhulHe371 in the Maqṣūd course\'s augmented doors): أُكْرِمَ أُكْرِمَا أُكْرِمَتْ يُكْرَمْنَ; the hollow أُقِيمَا أُقِمْنَ يُقَمْنَ; the defective أُعْطِيَا أُعْطُوا يُعْطَيْنَ, زُكِّيَ; the doubled أُمِدَّا أُمْدِدْنَ يُمْدَدْنَ — no أُكْرَمِا / يُقِمَنَ; control: form I is the class\'s own block, as it was', async () => {
+    const r = await page.evaluate(() => { const rec = (rs, k) => { const x = MaqsudEngine.recite(rs.split(' '), k); return x ? [x.maziJ[0], x.maziJ[1], x.maziJ[2], x.maziJ[3], x.maziJ[5], x.mudariJ[0], x.mudariJ[5]].join(' ') : null; };
+      const all = []; for (const [rs, k] of [['ك ر م', 'IV'], ['ق و م', 'IV'], ['ع ط و', 'IV'], ['م د د', 'IV'], ['ز ك و', 'II'], ['ق ت ل', 'III'], ['ع ل م', 'V'], ['ق و م', 'X']]) { const x = MaqsudEngine.recite(rs.split(' '), k); if (x) all.push(...x.maziJ, ...x.mudariJ); }
+      return { k: rec('ك ر م', 'IV'), q: rec('ق و م', 'IV'), a: rec('ع ط و', 'IV'), m: rec('م د د', 'IV'), z: rec('ز ك و', 'II'), i: rec('ن ص ر', 'I1'), junk: all.filter(c => !c || /ِا$|ِتْ$|ِتَا$|[^ت][َُِ]نَ$|[َُِ][َُِ]/.test(c.normalize('NFC').replace(/ّ/g, ''))).slice(0, 6) }; });
+    const want = { k: 'أُكْرِمَ أُكْرِمَا أُكْرِمُوا أُكْرِمَتْ أُكْرِمْنَ يُكْرَمُ يُكْرَمْنَ', q: 'أُقِيمَ أُقِيمَا أُقِيمُوا أُقِيمَتْ أُقِمْنَ يُقَامُ يُقَمْنَ', a: 'أُعْطِيَ أُعْطِيَا أُعْطُوا أُعْطِيَتْ أُعْطِينَ يُعْطَى يُعْطَيْنَ',
+      m: 'أُمِدَّ أُمِدَّا أُمِدُّوا أُمِدَّتْ أُمْدِدْنَ يُمَدُّ يُمْدَدْنَ', i: 'نُصِرَ نُصِرَا نُصِرُوا نُصِرَتْ نُصِرْنَ يُنْصَرُ يُنْصَرْنَ' };
+    const bad = Object.keys(want).filter(k => r[k] !== want[k].normalize('NFC')).map(k => k + ' ' + r[k]);
+    if (!/^زُكِّيَ زُكِّيَا زُكُّوا /.test(String(r.z).normalize('NFC'))) bad.push('z ' + r.z);
+    if (r.junk.length) bad.push('junk ' + JSON.stringify(r.junk));
+    if (bad.length) throw new Error(bad.join(' · '));
+  });
+  await check('v371-E4 — «لَيْسَ» in the conjugation lab draws its own past and nothing else (a frozen verb: no muḍāriʿ, no command, no bāb — لَسْتُ، لَسْنَ); the lām an augmented verb does not show is read from the family (Lam371: أَفْتَى / يُفْتِي / فَتْوَى → ف ت ي by the Alfiyya\'s «مِنْ لَامِ فَعْلَى اسْمًا أَتَى الْوَاوُ بَدَلْ يَاءٍ», اِخْتَلَى → خ ل و); controls: «كتب» is the conjugator\'s as before, أَعْطَى keeps ع ط و, رَمَى ر م ي', async () => {
+    const r = await page.evaluate(() => { const lab = w => { const L = RootFinder.lab(w); return L && L.r ? [L.r.root, L.r.form || '', L.r.rootWas371 || ''].join('|') : null; };
+      const keep = { root: conjState.root, form: conjState.form, mulhaq: conjState.mulhaq, lab: conjState.lab };
+      conjState.lab = 'sarf'; openConjugator(); conjState.root = 'ليس'; conjState.form = 'I'; conjState.mulhaq = null; renderConjOut(); const out = document.getElementById('conjOut');
+      const a = out ? out.textContent.normalize('NFC') : ''; conjState.root = 'كتب'; conjAutoPick(); renderConjOut(); const b = out ? out.textContent.normalize('NFC') : '';
+      conjState.root = keep.root; conjState.form = keep.form; conjState.mulhaq = keep.mulhaq; try { renderConjOut(); } catch (e) {}
+      return { a, b: b.slice(0, 4000), lab: ['أفتى', 'يفتي', 'فتوى', 'اختلى', 'أعطى', 'رمى', 'استفتى'].map(lab) }; });
+    const bad = [], N = s => s.normalize('NFC');
+    if (!r.a.includes(N('جَامِدٌ')) || !r.a.includes(N('لَسْتُ')) || !r.a.includes(N('لَسْنَ')) || !r.a.includes(N('لَيْسُوا')) || /يَلِيسُ|لِسْ|الْأَمْرُ/.test(r.a)) bad.push('laysa ' + r.a.slice(0, 200));
+    if (!r.b.includes(N('يَكْتُبُ')) || r.b.includes(N('جَامِدٌ'))) bad.push('control conj ' + r.b.slice(0, 120));
+    const want = ['ف ت ي|IV|ف ت و', 'ف ت ي|IV|ف ت و', 'ف ت ي||ف ت و', 'خ ل و|VIII|خ ل ي', 'ع ط و|IV|', 'ر م ي|I|', 'ف ت ي|X|'];
+    if (JSON.stringify(r.lab) !== JSON.stringify(want)) bad.push('lab ' + JSON.stringify(r.lab));
+    if (bad.length) throw new Error(bad.join(' · '));
+  });
+  // <<< v371-E4
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
   });
