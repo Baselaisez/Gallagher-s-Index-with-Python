@@ -12,17 +12,17 @@ is scratch (`…/scratchpad/v371/p/inventory_gen.py`); re-run it when an engine 
 
 ## Totals
 
-| | before v371-P | after round 1 | after round 2 |
-|---|---:|---:|---:|
-| engines in the page (this list) | 110 | 110 | 110 |
-| with a Python twin, whole | 1 (`IshtiqaqEngine`) | 5 | **6** (+ `sarfDerive`, the conjugator; `sjSeatHamza` now its own twin, `HamzaSeat`) |
-| with a Python twin, in part | 1 | 2 | **4** (`IlalEngine`, `RootFinder`, + `MaqsudEngine`'s passive and seat, `HamzaEngine.laterSeat`) |
-| trainers only (a Python / Node script fits the page's model offline, no runtime twin) | 2 | 2 | 2 |
-| no twin | 106 | 101 | **98** |
-| twins compared with the page over the shelf, pinned at 0 | 1 check | 2 checks | **3 checks** (+ «v371-P — the conjugator's twins agree»: 31,178 (root, form, bāb) items, 1.77 M cells) |
-| named by no smoke check | 8 | 8 | 8 |
+| | before v371-P | after round 1 | after round 2 | after round 3 |
+|---|---:|---:|---:|---:|
+| engines in the page (this list) | 110 | 110 | 110 | 110 |
+| with a Python twin, whole | 1 (`IshtiqaqEngine`) | 5 | **6** (+ `sarfDerive`, the conjugator; `sjSeatHamza` now its own twin, `HamzaSeat`) | 6 |
+| with a Python twin, in part | 1 | 2 | **4** (`IlalEngine`, `RootFinder`, + `MaqsudEngine`'s passive and seat, `HamzaEngine.laterSeat`) | **6** (+ `CaseEngine.claim`, `SignEngine.classify`: the first naḥw twins) |
+| trainers only (a Python / Node script fits the page's model offline, no runtime twin) | 2 | 2 | 2 | 2 |
+| no twin | 106 | 101 | 98 | **96** |
+| twins compared with the page over the shelf, pinned at 0 | 1 check | 2 checks | **3 checks** (+ «v371-P — the conjugator's twins agree»: 31,178 (root, form, bāb) items, 1.77 M cells) | **4 checks** (+ «v371-P — the case engine's twins agree»: 97,170 tokens × claim and sign class) |
+| named by no smoke check | 8 | 8 | 8 | 8 |
 
-The naḥw side has no Python twin yet (`qissa_core/core_grammar/nahw/__init__.py` is reserved) — the plan for the first one is below.
+The naḥw side's first twins landed in round 3 (`qissa_core/core_grammar/nahw/case.py`, `sign.py`) — see «Round 3» below; the plan they followed is kept after it.
 
 ## Round 2 — the conjugator's twin (`qissa_core/core_grammar/sarf/tasrif/`)
 
@@ -42,7 +42,30 @@ corrected behind `page_compat=False` (`PassiveVowelRule`, `MafalaBuilder`); list
 1. **`IlalEngine.derive`** (the step-by-step iʿlāl narration the Sarf ledger shows) — the conjugator now gives the outputs; the steps are next.
 2. **`RootFinder`'s root finding** (a typed form → root / form / bāb): with `Conjugator` and `ShelfIndex` in Python it is a search over built cells.
 3. **`HamzaEngine.analyse`** (the matn's vs the later seat, the verdicts the audit's tolerance reads).
-4. **The first naḥw twin** — the plan below.
+4. ~~The first naḥw twin~~ — done in round 3 (below): `CaseEngine.claim` and `SignEngine.classify`, 0 disagreements on the shelf.
+5. **The claim's oracle engines**, in order of the tokens they decide: `Murib.officeCase` and `_decidePure` (the dual / plural yāʾ, the seat),
+   `RootFinder.nounFromCorpus` (a corpus lookup — data, not logic), `MamnuEngine.verdict` (the diptote), `TaalluqEngine.zarfBase328` /
+   `endVowel328`, `AdadEngine.claim330`, `IsmFilEngine.read`, `DabtEngine.diptote` / `alifSeat`. Each one twinned removes an oracle field.
+6. **`SentenceAnalyzer.analyze`** — the rows themselves; the twin takes them from the page today.
+
+## Round 3: the first NAḤW twin, as built (v371-P, 2026-12-10)
+
+- `qissa_core/core_grammar/nahw/case.py` — `CaseEngine(laws).claim(rows, i, oracle, oracles)`. Porting showed that the page's claim is **not
+  organised by governor families**: it reads the WRITTEN ENDING, guarded by the neighbours and the analyzer's row, and only consults the
+  governor through other engines. So the twin's classes are the claim's own stages in the page's order (`Preamble`, `ClosedClass`,
+  `BuiltNouns`, `Construct`, `Neighbours`, `MoodReader`, `NounEnding`), then the three passes the page lays over `CaseEngine.claim` later in
+  the file (`MaSeat` — Nahw368.maSeat with its v370 extension; `DecadeNasb` — V370; `MaNegation` — v371-E). The governor families of the plan
+  are kept as the **report's** axis: every token is labelled by the rule the page's decision engine (`Murib._decidePure`) names for it.
+- `qissa_core/core_grammar/nahw/sign.py` — `SignClassifier(mabni).classify(word, opt, mamnu)`, the whole of `SignEngine.classify` with
+  `fix345`, `annexedTo`, `ownsTail`, `joinedAlif361`.
+- The other engines the two consult are not twinned; their answers are dumped per token by the page and handed in as an **oracle**
+  (named in each module's docstring). The analyzer's rows are the input, as planned.
+- Agreement (`tools/case_page371.js` → `tools/case_agree.py`, check «v371-P — the case engine's twins agree»): 7,830 sentences, **97,170
+  tokens, 0 disagreements** for the claim (in every stage and every family: jarr & iḍāfa 18,484, inna & kāna 3,462, the moods 7,664, the verb's
+  seats 12,367, the followers 8,531, the nominal clause 6,873, built / no rule 39,789) and **0 of 97,170** for the sign class. A broken pass or
+  a missing oracle shows at once (removing `MaSeat` gives 2 disagreements on the first 400 sentences; dropping the Mamnū oracle 9).
+- The second gauge: the claim against the case the authored line names — 79,016 / 80,181 agree (98.5 %), pinned as a rate; the 1,165 are
+  sorted in `research/case-hoca-v371.md` (79 the claim's sign reading, 118 for the hoca, the rest conventions, the reader, the analyzer).
 
 ## Plan (not code): the first NAḤW twin
 
@@ -115,7 +138,7 @@ Each family lands only at 0 disagreements on the shelf.
 | naḥw | `AlamaEngine` | the signs that realize a case on a word | — | — | 10 |
 | naḥw | `AmilEngine` | ʿāmil / maʿmūl: who governs whom in a sentence | — | — | 0 |
 | naḥw | `AnEngine` | أَنْ the maṣdar particle or the lightened أَنَّ, by what follows | — | — | 1 |
-| naḥw | `CaseEngine` | the case a word's seat settles (rafʿ / naṣb / jarr / jazm / mabnī) or silence | — | — | 67 |
+| naḥw | `CaseEngine` | the case a word's seat settles (rafʿ / naṣb / jarr / jazm / mabnī) or silence | claim → nahw/case.py CaseEngine (Preamble, ClosedClass, BuiltNouns, Construct, Neighbours, MoodReader, NounEnding + the passes MaSeat, DecadeNasb, MaNegation) (round 3); the other engines it consults arrive as an oracle; laMudaf330 / humanCase — none | test_case.py; «v371-P — the case engine's twins agree»: 97,170 tokens, 0 disagreements; the authored lines 79,016 / 80,181 (research/case-hoca-v371.md) | 67 |
 | naḥw | `DabtEngine` | the vowelling engine: decides every ending and the seat of each word (the decision engine) | — | — | 463 |
 | naḥw | `DamirEngine` | the pronouns: kind, person, seat | — | — | 8 |
 | naḥw | `Determ361` | the deterministic post-pass on Murib's line (fixed formulas: سُقْيًا، حَمْدًا …) | — | — | 1 |
@@ -154,7 +177,7 @@ Each family lands only at 0 disagreements on the shelf.
 | naḥw | `Sh336Engine` | the remaining Shudhūr rules (backlog §3 items 1–10) | — | — | 8 |
 | naḥw | `ShartEngine` | the conditional frame: adāt, shart, jawāb, the fāʾ | — | — | 16 |
 | naḥw | `ShartIsmEngine` | the conditional nouns that make two verbs jussive | — | — | 3 |
-| naḥw | `SignEngine` | the iʿrāb sign's taxonomy (ḥaraka / ḥarf / ḥadhf; lafẓī / taqdīrī / maḥallī) | — | — | 35 |
+| naḥw | `SignEngine` | the iʿrāb sign's taxonomy (ḥaraka / ḥarf / ḥadhf; lafẓī / taqdīrī / maḥallī) | classify → nahw/sign.py SignClassifier (fix345, annexed_to, owns_tail, joined_alif361) (round 3); MamnuEngine.verdict an oracle; expect / authored / audit — none | test_case.py (the page's v345 / v361 probes); «v371-P — the case engine's twins agree»: 97,170 classify calls, 0 disagreements | 35 |
 | naḥw | `TaalluqEngine` | taʿalluq: what a jarr phrase / ẓarf attaches to | — | — | 20 |
 | naḥw | `TaqdirEngine` | the words a sentence carries unwritten (the hidden doer, the mutaʿallaq, the omitted) | — | — | 13 |
 | naḥw | `TartibEngine` | the Kāfiya's order: where fāʿil / mafʿūl and mubtadaʾ / khabar must keep their order; tanāzuʿ | — | — | 14 |
