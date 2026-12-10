@@ -20956,3 +20956,17 @@ The OOP agent's twin (v371-P) found three places where the PAGE departs from the
   14 cells should come from the «he» (as conjMajhul368 does for the sound augmented verb). A task of its own.
 - Check «v371-E3 — the page builds the books' passive and maf'ala …» (controls: the sound verb يُنْصَرُ / نُصِرَ / يُكْرَمُ, VIII hollow يُخْتَارُ,
   R4's بِيعَ / قُوتِلَ, the dual's alif, sjMajhul unchanged).
+
+## v371-H — Ḥayāt al-Ṣaḥāba, imported (2026-12-10)
+The owner: «Hayat al-Sahaba also kind of good resource». al-Kāndhlawī's «حياة الصحابة» (d. 1965) is Shamela book 8528 (ed. Bashshār ʿAwwād Maʿrūf,
+Muʾassasat al-Risāla 1999, 5 vols, pages matched to the print; the e-text runs 1:33–4:205, stops inside bāb 12 and has no footnotes); all 1779
+pages were fetched politely and cached in the scratchpad only. **25 story spans** are saved verbatim as `research/sources/hayat-<slug>-src.txt`
+(each ONE contiguous run of whole paragraphs — a narration with the compiler's own «أخرج …» / «كذا في …» line — 74–194 words, at least one from
+every one of the 12 bābs, levels proposed 2 (2) · 3 (8) · 4 (9) · 5 (4) · 6 (2)); the book's table of contents (765 headings + the 12 bābs, with
+vol:page) is `research/sources/hayat-al-sahaba-toc.json`; the manifest `research/story-imports-hayat-2026-12-10.json` / `.md` gives titles
+ar/tr/en, people, every Qurʾān / ḥadīth with its reference, the classical source each narration names copied exactly (al-Bukhārī, Muslim, Aḥmad,
+al-Ṭabarānī, Ibn Saʿd … mostly via al-Bidāya, al-Targhīb, al-Iṣāba, Kanz al-ʿUmmāl), overlaps (none with any imported story or package; three
+khabars also stand in the shelf's whole Ṭabaqāt / Ṣuwar / Nadwī sources and are named), the misprints kept, and a plain rights note (the
+narrations are classical quotations; selection, arrangement and headings are the compiler's; the vowelling is likely the editor's; the owner
+decides). Builder: `tools/authoring/story_imports_hayat_v371.py <cache dir>` (python3 -I; spec `story_imports_hayat_v371.json`). Nothing is
+analysed yet: no iʿrāb, vowelling, glossary or package.
