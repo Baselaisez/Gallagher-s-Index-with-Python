@@ -21053,3 +21053,16 @@ parsed a form, `level371.py` the level index; `audit1.*`, `levels.txt`, `refit.l
   `siyar-ya-abid-al-haramayn` (verse, ḥadīth, Āl ʿImrān 3:169), `tabaqat-said-wa-abd-al-malik`. The kit takes them as they are: a new
   script per span, its rows added to the smoke check's table (the check refuses a shelved import it does not pin). Expect the measure to
   lift their proposed levels too.
+- **The older checks the batch moves (v371-A follow-up, 2026-12-10)** — run on this tree and on the reader of 07b8820 (the dev head before
+  the batch), compared token by token (scratch `older/probe.js`): **taʿalluq** (GrammarAudit339) 1,047 / 240 / 211 (agree / contra / exact) →
+  1,057 / 243 / 214 — the three new are exactly the batch's E records (hammad 1:s7:8 «عِنْدَ», abu-ghadira 1:s4:8 «خَلْفَ», jawhar 1:s13:3 «بَيْنَ»),
+  none gone, no other new. The three count pins on it (v339 exact ≤ 211; v345 «taʿalluq by the books» and v353-I contra ≤ 240 / exact ≤ 211)
+  are now **rate pins** (rate371) at the measured fraction over the judged statements (agree + contra): contra 243 / 1,300, exact 214 / 1,300;
+  the floors (agree ≥ 735, v339's 600) stay. All three PASS; «v333 — the received imports» (its filter) PASS. **v345-D** (DabtEngine.grade
+  'endings', already a rate pin 360 / 96,731): 360 / 96,731 → 360 / 97,480, PASS — but the SET moved: +3 the batch's («وَفَدْنَا»، «لَأَوَّلُ»،
+  «يَوْمٍ», judged E) and −3 older ones the new corpus answered (al-usul-al-munifa 24:s7:11 «بْن», 2:s26:2 «مَيْمُون», talkhis-al-miftah
+  75:s13:9 «رَاجِعُونَا» — the lexicon now holds the batch's مَيْمُون, رَاجَعَ and its many «بْن»); no pin moved for it. **v345 SignEngine (already a
+  rate pin 67 / 39,351) FAILS: 68 / 39,693** — the one new miss is the batch's «تَرُدِّيهِ» (jawhar 1:s5:4, judged E). NOT re-pinned (rate371:
+  never looser). The engine's slip is one character: the five-verbs test `ِي$` in `SignEngine.classify` (and `sign.py`'s twin) does not
+  allow the shadda that NFC puts after the kasra of a doubled stem (تَرُدِّي → «ِّي»); `ِّ?ي$` in both twins would read it — an engine
+  change for the owner / v371-E to take (the page and the Python twin together), or a decision to re-pin.

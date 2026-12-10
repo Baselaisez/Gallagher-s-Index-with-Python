@@ -18084,8 +18084,9 @@ if (!CHROME) {
     // (v352-K) jumla exact 24 → 25 (the same «سُبْحَانَهُ», judged in the khasais delta)
     const C = { jumla: ['exact', 25], sign: ['contra', 141], taalluq: ['exact', 211] /* (v370-Sh) 256 → 267: the same 1,264 → 1,645 statements, exact 16.77 % → 16.23 % — the tokens named in «v345 — taʿalluq by the books»; (v371-E) 267 → 211, measured, the engines' round (CLAUDE.md «v371-E») — below the landing's 256 */, adab: ['contra', 570], inna: ['contra', 27], tartib: ['contra', 2] };
     const F = { jumla: 1905, sign: 34000, taalluq: 600, adab: 45000, inna: 1100, tartib: 1000 };
-    const f = r.filter(s => s.error || !s.shape || s[C[s.id][0]] > C[s.id][1] || s.agree < F[s.id] || !(s.items > 0 || s.contra === 0));
-    if (r.length !== 6 || f.length) throw new Error('the audit: ' + J(f.length ? f : r));
+    // (v371-A, 2026-12-10) the count pins on the taʿalluq audit are RATE pins at the measured fraction (rate371): the judged statements are agree + contra (1,047 + 240 = 1,287 on the shelf before the ten imported stories; 1,057 + 243 = 1,300 with them); the three new contradictions are the batch's own, each judged E in research/story-audit-triage-delta-imports371.json (siyar-hammad-wa-al-wadai 1:s7:8 «عِنْدَ», tabaqat-abu-ghadira-al-dabbi 1:s4:8 «خَلْفَ», tabaqat-jawhar-fatima 1:s13:3 «بَيْنَ»); per-token comparison with the reader of 07b8820: 240 → 243, none gone, no other new
+    const f = r.filter(s => s.error || !s.shape || (s.id === 'taalluq' ? !!rate371('the taʿalluq audit: exact contradictions', s.exact, s.agree + s.contra, [214, 1300]) : s[C[s.id][0]] > C[s.id][1]) || s.agree < F[s.id] || !(s.items > 0 || s.contra === 0));
+    if (r.length !== 6 || f.length) throw new Error((rate371.last || '') + ' — the audit: ' + J(f.length ? f : r));
   });
 
   // ── v341-S — speed IV: the door before the bodies, the first analysis without a stall, the keystroke, the hub's pools ──
@@ -19052,7 +19053,8 @@ if (!CHROME) {
        لِذٰلِكَ» — a lām with the kasra is no lām of ibtidāʾ —, izhar-al-asrar 16:s2:17, mukhtasar-al-manar 6:s3:10 and 9:s4:8, wasiyyat-abi-hanifa-L4 1:s2:11),
        with NO new contradiction anywhere on the shelf (agree 993 → 1,047). Left of the 58 (Shudhūr): 28:s1:23، 29:s3:25 (offered)، 39:s1:18، 43:s2:4، 45:s6:10،
        57:s3:13، 61:s1:17، 61:s1:19 («ممائل»: the received text unvowelled)، 61:s2:25، 62:s5:2 (the analyzer's noun «وَتُؤَكّدُ»)، 63:s5:7، 65:s2:19، 66:s7:14 (C). */
-    if (A.agree < 735 || A.contra > 240 || A.exact > 211 || A.objects) bad.push('audit ' + JSON.stringify({ agree: A.agree, contra: A.contra, exact: A.exact, objects: A.objects }));
+    /* (v371-A, 2026-12-10) the count pins on the taʿalluq audit are RATE pins at the measured fraction (rate371): the judged statements are agree + contra (1,047 + 240 = 1,287 on the shelf before the ten imported stories; 1,057 + 243 = 1,300 with them); the three new contradictions are the batch's own, each judged E in research/story-audit-triage-delta-imports371.json (siyar-hammad-wa-al-wadai 1:s7:8 «عِنْدَ», tabaqat-abu-ghadira-al-dabbi 1:s4:8 «خَلْفَ», tabaqat-jawhar-fatima 1:s13:3 «بَيْنَ»); per-token comparison with the reader of 07b8820: 240 → 243, none gone, no other new */
+    if (A.agree < 735 || rate371('the taʿalluq audit: contradictions', A.contra, A.agree + A.contra, [243, 1300]) || rate371('the taʿalluq audit: exact contradictions', A.exact, A.agree + A.contra, [214, 1300]) || A.objects) bad.push((rate371.last || '') + ' — audit ' + JSON.stringify({ agree: A.agree, contra: A.contra, exact: A.exact, objects: A.objects }));
     for (const k of ['aqaid-ahl-al-sunna:4:s1:6', 'ayn-jalut:5:s1:7', 'muallaqat-amr-ibn-kulthum:11:s6:3', 'al-bukhari-fi-baghdad:4:s1:12', 'muallaqat-zuhayr:10:s6:9', 'qisas-al-nabiyyin-1:9:s10:2', 'habil-wa-qabil:1:s1:2'])   // the work order's places, no longer contradicted
       if (A.keys.includes(k)) bad.push('still contradicted: ' + k);
     if (bad.length) throw new Error(bad.join(' · '));
@@ -20731,7 +20733,8 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     // before the landing (contra 241 / 1,264 statements = 19.07 % → 296 / 1,645 = 17.99 %; exact 16.77 % → 16.23 %); the 58 Shudhūr tokens left are named in «v345 — taʿalluq by the books»
     // and judged in research/story-audit-triage-delta-alf365.json (CLAUDE.md «v370-Sh»)
     // (v371-E, 2026-12-10) 296 / 267 → 240 / 211, measured — the same audit and the same round as v345's (CLAUDE.md «v371-E»), below the landing's 244 / 215
-    if (!(r.contra <= 240 && r.exact <= 211 && r.agree >= 735 && !r.left.length)) throw new Error('the audit\'s ceilings: ' + JSON.stringify(r));
+    // (v371-A, 2026-12-10) the count pins on the taʿalluq audit are RATE pins at the measured fraction (rate371): the judged statements are agree + contra (1,047 + 240 = 1,287 on the shelf before the ten imported stories; 1,057 + 243 = 1,300 with them); the three new contradictions are the batch's own, each judged E in research/story-audit-triage-delta-imports371.json (siyar-hammad-wa-al-wadai 1:s7:8 «عِنْدَ», tabaqat-abu-ghadira-al-dabbi 1:s4:8 «خَلْفَ», tabaqat-jawhar-fatima 1:s13:3 «بَيْنَ»); per-token comparison with the reader of 07b8820: 240 → 243, none gone, no other new
+    if (rate371('the taʿalluq audit: contradictions', r.contra, r.agree + r.contra, [243, 1300]) || rate371('the taʿalluq audit: exact contradictions', r.exact, r.agree + r.contra, [214, 1300]) || !(r.agree >= 735 && !r.left.length)) throw new Error((rate371.last || '') + ' — the audit\'s ceilings: ' + JSON.stringify(r));
   });
   await check('v353-I — the «Anlamı / Meaning» card leads a unit (a jarr letter, a nāsikh, a maʿmūl) at 390 px in tr and en: the translation\'s Turkish (EN: our line marked pending review, the Turkish under it), its source line; the suʾāl–cevap with holes collapsed; the book\'s example marked; no overflow; text ≥ 4.5 contrast in three themes', async () => {
     await page.setViewportSize({ width: 390, height: 844 });
