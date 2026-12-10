@@ -959,3 +959,142 @@ Pages run 47385588029 succeeded: v370 is live. CI is green on `0d33210` and `108
 - **Where they disagree:** a main source (book, story, ledger) wins. Every disagreement is listed for the hoca, never applied.
 - **Speed:** the list is loaded lazily, outside the core slice, within the size budget. All speed checks green.
 - **Licence:** calima-msa-r13 is GPL v2. Whether a list derived from it may ship in the app is the owner's decision. Until then it is used only at build time and for training.
+
+## 2026-12-10 06:22 UTC — week 1 started: three agents (testing, engines, sources); scheduled trace back on
+
+**Owner, 2026-12-04 (after the last entry):**
+- «Feeding from Camel words vocabulary and taking verbs into our tasrif/conjugator engines can be also a task for the next week I think» — planned.
+- «No more check needed. It is ok for this week» — I stopped watching PR #1's checks.
+
+**Owner, 2026-12-10:** «Go on».
+- The week's plan has started. The scheduled trace is enabled again.
+- Old worktrees cleaned: qissa-audit, qissa-feed2, qissa-why and `v369/only` removed, all merged and clean. Disk free 3.3 → 4.4 GB.
+- Asked the owner for:
+  - the sentences due on the 10th;
+  - the two blocked hosts, al-maktaba.org and shamela.org. This session is on «Default», and the environment saved for the repository cannot be switched to while the session runs. The owner may add the hosts in Settings, or ask me to propose them for «Default».
+
+**Running** (all three local, nothing pushed):
+- **v371-T, testing** (`/home/user/qissa-speed`, tmp/t371, scratch `v371/t/`):
+  - `6524aef`: the ṣarf agreement check. The JS and Python analyzers were compared over 30,658 words. The first measure gave 21 root and 1 wazn disagreements, 512 JS-only and 19 Python-only. After porting the missing twin rules: **0 disagreements**, both read 10,281.
+  - `79356ee`: eleven error counts turned into rate pins at the measured fraction (rate371).
+  - The shard runner is written; its proof and the speed A/B are still to do.
+- **v371-E, engines** (`/home/user/qissa-feed1`, tmp/e371, scratch `v371/e/`), in trial, not committed:
+  - taʿalluq contradictions / exact 294 / 265 → **240 / 211**, agreements 993 → 1,047, no new contradiction. This is now under the pre-Shudhūr pins 244 / 215.
+  - litMd 56 → **44**, under the old 45.
+  - «مَا» wrong 59 → **55**, under the old 58; none lost.
+  - bāb: +70 roots attested in our own books and on the vowelled shelf (no camel data) → gate's shuffle **62.15**, three-shuffle mean **62.72**. The pin of 62.8 is not yet reached.
+- **v371-S, sources** (`/home/user/qissa-sarf`, tmp/s371, scratch `v371/s/`):
+  - `005f701`: Lāmiyyat al-Afʿāl (Baḥraq's al-Sharḥ al-Kabīr, Shamela 133416). The source text, a ledger of 116 anchors (applied 63, ⚠ 2, open 29) and rules R1–R4.
+  - The Ḥurūf al-Maʿānī course has started: 37 en / tr texts drafted.
+
+**Found wrong, plainly:**
+- v371-S's rule R4, a global passive wrapper, lowered the locked vowelling floor in «v369-T roles» (3316 < 3319). It was rescoped to Lāmiyya only.
+- But v371-S ran the locked-set checks during development. Its brief said not to read the locked sets, but did not name the two checks.
+- I told it to stop and to prove R4 on the DEV evals. The locked checks run once, in the whole suite.
+
+## 2026-12-10 07:45 UTC — owner's 100 sentences arrived; sources agent reported; explanations agent started; two hosts allowed
+
+**Owner since 06:22 (quoted):**
+- «Add thoose two to the environments I approve. Also try to do fine-tuning of ML and engines with the new given stories. I'll give you the revisions and sentence tonight. Before adding stories try the sentences with models and engines look where the errors occuring fix the engines ML's and start the fine-tuning in this way.»
+  - al-maktaba.org and shamela.org were added to the «Default» environment's allowed hosts.
+  - The order is fixed: the sentences → the error picture → engine / ML fixes → fine-tuning → then the stories.
+- The owner sent **`ibare_cumleleri_100`** (JSONL + CSV):
+  - 100 fiqh ibāre records, 2,049 words, all unvowelled. Sources named in Turkish: Ibn ʿĀbidīn, Ibn Nujaym, al-Hidāya, al-Ashbāh, al-Mabsūṭ, al-Muwāfaqāt…
+  - The split is the OWNER's own: **85 train / 15 test**. It is kept exactly.
+  - Copied to scratch `v371/owner-in/`.
+- «Also Turkish/English explanatories for Huruf al-Ma'ni and Alfiyyah and others has to be added to thoose current tasks. Last weeks plan and what has left has to go on. Fable 5.2 as orchestrator as you know the rules before.»
+  - The session's model was switched by the owner. The commit trailer's first line is now «Claude Fable 5.2» for new commits; the agents were told.
+
+**v371-S REPORTED «READY FOR MERGE»** (`/home/user/qissa-sarf`, tmp/s371: `005f701`, `dd72824`, `9d7a657`; not merged, not pushed).
+- **Lāmiyyat al-Afʿāl** (Baḥraq, Shamela 133416):
+  - The whole book is a source (199 pages).
+  - Ledger: 116 entries — applied 63, ⚠ 2, open 29, not automatable 22.
+  - Hand probes: 174 — 164 pass, 8 silent, 2 contra.
+  - Rules R1–R4:
+    - R1, the muḍāriʿ's ʿayn by class: the shelf agrees on 824 / 835 Form I verbs = 98.7 %.
+    - R2, the qiyās maṣdar: 364 / 758 = 48 %.
+    - R3: مَفْعَلَة.
+    - R4: the hollow past passive.
+  - The hoca list: 11 verbs and five questions.
+- **Ḥurūf al-Maʿānī:**
+  - 37 lessons from 60,918 particle tokens.
+  - 254 senses: the engine reads 83, only the meaning decides 99, not told apart 72.
+  - 210 story examples; 134 questions in 17 lessons.
+  - 64 Mughnī entries are left.
+- **Failures, plainly:**
+  - R4's first version wrapped sjMajhul globally and gave the noun «بيع» a verb reading. v326 failed.
+  - The locked check «v369-T roles» was run ONCE by accident (the subset pattern «conjugation» matched its name) and showed 3316 < 3319.
+  - R4 is now a separate builder. v326 passes. The DEV evals are identical to base.
+  - The locked check is excluded from every subset from now on.
+- **Speed:**
+  - The core slice is byte-identical. The late slice grows by 95 KB gz.
+  - The six speed / door checks fail on base AND on its page at load ≈ 10 on 4 cores, so they are not judged. They need the quiet whole-suite run.
+- **The owner's two links:**
+  - shamela.org PDF = **«الفوائد الضيائية شرح كافية ابن الحاجب»** (Jāmī, 248 pp.). Its download answered 522 twice; not saved.
+  - al-maktaba.org answers 403 with a browser challenge. Not identified.
+  - Both were reported to the owner.
+
+**Running:**
+- **v371-T, testing** (`qissa-speed`): shard proof and speed A/B.
+- **v371-E, engines** (`qissa-feed1`): named words and the bāb model.
+- **v371-O, owner sentences** (`/home/user/qissa-own`, tmp/o371, scratch `v371/o/`):
+  - The analyse → review sheet → score loop works end to end on 15 battery sentences (3.7 s).
+  - It now has the 100 records and makes the owner's review sheet at `/home/user/Gallagher-s-Index-with-Python/qissa-owner-review/` (not committed), plus a first error picture without gold.
+  - The 15 test records' gold never feeds a rule or training.
+- **v371-X, explanations** (`qissa-sarf`, on top of v371-S; scratch `v371/x/`), started 07:4x:
+  - an audit of the tr / en explanations;
+  - Alfiyya units: explanations, the 44 story links, role questions;
+  - the remaining 64 Ḥurūf lessons;
+  - the «Neden?» steps, the notes and the kit wording.
+
+## 2026-12-10 08:19 UTC — both owner sets scored; second check running; repo found PUBLIC; Fawāʾid in hand
+
+**Correction:** the previous entry's header says 07:45 UTC; it was written at 07:25 UTC.
+
+**Owner since then (quoted):**
+- On the process: «Sentences-Engines and ML-Your and my check of engines and ML's wovelling tasrif and nahw explanations about the sentences-error fixes-fine tuning-then stories. Isn't it better?» — adopted.
+- «Speed optimisation and design also matters. You can also increase stories from already given resources.»
+- «For Camel (our engines and own feeders stories are prior to it) do with GPL what you recommend but I do not want this app to be stealed this is of a huge labour of mine.»
+- «You have Tabaqat of Ibn al-Sa'd and Zahabi you can feed stories and engines from there also. Fawaid al-Diyaiyyah is also important feeder of engines and grammar resources OOP and ML».
+- «Your revision also matters that has to be with own LLM-Fine Tuned-ML Arabic teaching app.»
+
+**Reports since the last entry:**
+- **v371-T** («READY FOR MERGE», merged locally):
+  - The suite runs in 4 shards plus a speed pass. Proved against a serial run: 692 checks have the same verdict. Wall time 57.2 → 34.6 min under load.
+  - Speed A/B for v358, v362 and v367 against the release 1267701.
+  - 12 rate pins (rate371).
+  - The ṣarf twins: 22 disagreements, 512 JS-only → 0 disagreements over 30,658 words.
+  - **Real slowdowns found:** v367's first reading has a worst task ×2.48 (496 vs 233 ms); the v358 unit is at 132 ms against a 125 ms budget; the typed sentence is ×1.15–1.45. The same agent is now fixing them, with the engines' output to stay byte-identical.
+- **v371-O** («READY», merged locally: `bd785c3`, `0eb31a0`): the analyse → review sheet → score loop, with the test firewall.
+
+**The owner's sentences — scores on the dev head, before any fix:**
+
+| Field | ibare-100 | kanal-100 (unseen baseline) |
+|---|---|---|
+| Vowels (whole word) | 90.3 % | 85.6 % |
+| Endings | 93.9 % | 91.0 % |
+| Role | 85.9 % | 84.9 % |
+| Case | 84.6 % | 81.6 % |
+| Root | 87.2 % | 86.7 % |
+| Form | 85.2 % | 80.9 % |
+| Bāb | 88.6 % | 88.6 % |
+| Voice | 77.6 % | 76.8 % |
+| Ṣīgha | 79.1 % | 77.0 % |
+| CERTAIN and wrong | 18 of 2,506 | 33 of 2,476 (form 18, root 7, bāb 6) |
+
+- Both sets keep the owner's split, 85 train / 15 test each.
+- The gold and the scores are committed locally: `89bd92a`, `92d6d2d`, `168a1cf`.
+- **Caution, written plainly:** the owner filled 1,398 cells within about half an hour. An empty cell counts as «engine right», so these accuracies are upper bounds until the second check is done.
+
+**Running:**
+- **v371-E** (engines): first-set clusters from the TRAIN records only. The kanal set is kept unseen for a before / after measure.
+- **v371-R** (second check, scratch `v371/r/`): every word of the first set, then the kanal set. It compares the engine, the owner and its own reading. The disagreements go to the owner for his ruling.
+- **v371-T** (speed fixes).
+- **v371-X** (tr / en explanations; Alfiyya; the Ḥurūf lessons left).
+- **v371-S**, resumed as the Fawāʾid feeder (new worktree `/home/user/qissa-fawaid`, tmp/f371): «الفوائد الضيائية» (Jāmī on the Kāfiya). The EPUB (909 KB) was fetched from shamela.org; the PDF link still fails.
+
+**Found, for the owner's decision:**
+- The repository is **PUBLIC** and carries **no licence file**. Everything pushed (engines, content, trace) is readable by anyone, and the Pages site serves the whole app.
+- No licence means all rights reserved in law, but nothing technical stops copying.
+- Reported to the owner with a recommendation: make the repository private (his own action in GitHub Settings), add a copyright notice, and ship nothing derived from the GPL database.
+- Until he answers, nothing new is pushed except this trace.
