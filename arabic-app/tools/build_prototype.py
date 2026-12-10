@@ -497,6 +497,17 @@ def load_alfcourse():
     return json.dumps({k: c[k] for k in ("babs", "verses", "units", "counts")}, ensure_ascii=False, separators=(",", ":"))
 
 
+def load_alftext():
+    """(v371-X) content/rules/alfiyya_course_text.json (tools/alfiyya_text.py) — the Alfiyya course's en / tr explanations (a summary per unit,
+    what each run of verses says), ONE JSON string of its own: tools/pubsplit.py moves it into the LAST body slice; AlfText371 parses it when a
+    unit of the course is first opened (the course page itself does not read it)."""
+    p = ROOT / "content/rules/alfiyya_course_text.json"
+    if not p.exists():
+        return None
+    c = json.loads(p.read_text(encoding="utf-8"))
+    return json.dumps({"units": c["units"]}, ensure_ascii=False, separators=(",", ":"))
+
+
 def load_huruf():
     """(v371-S) content/rules/huruf_course.json (tools/huruf_course.py) — the Ḥurūf al-Maʿānī course, cut to what Huruf371 reads, as ONE JSON
     string: tools/pubsplit.py moves it into the LAST body slice, the reader parses it on the course's first open."""
@@ -649,6 +660,8 @@ def main():
         js("ALFIYYA_JSON", json.dumps(load_alfiyya(), ensure_ascii=False, separators=(",", ":"))),
         # (v358-A) the Alfiyya course — one lazy string (the last body slice on the hosted copy), parsed on the course's first open
         js("ALFCOURSE358", load_alfcourse()),
+        # (v371-X) the Alfiyya course's explanations (en / tr) — one lazy string of their own (the last body slice on the hosted copy)
+        js("ALFTEXT371", load_alftext()),
         js("AMTHAL", load_amthal()),
         # (v365-M) set expressions + the verb's preposition — two lazy strings (the last body slice on the hosted copy)
         js("IBARI365", load_sila365("ibari.json")),
