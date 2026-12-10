@@ -265,3 +265,4 @@ def KUNNA(cl=("", "", ""), p=None, pre=()):
         pa + "فِعْلٌ مَاضٍ نَاقِصٌ مَبْنِيٌّ عَلَى السُّكُونِ لِاتِّصَالِهِ بِـ«نَا»، وَنَا ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ اسْمُ كَانَ" + cl[0] + ".",
         _lc(pe, "A defective past verb built on sukūn because «nā» is attached; «nā» («we») is its noun, in the seat of raf'" + cl[1] + "."),
         pt + "«nâ» bitiştiği için sükûn üzere mebnî nâkıs mâzî; «nâ» (biz) ismi, mahallen merfû" + cl[2] + ".", p=p, pre=_pf(pre), enc="نَا")
+ROLE["mustathna"] = ("مُسْتَثْنًى", "The excepted term", "Müstesnâ", ["istithna"], "nasb")
