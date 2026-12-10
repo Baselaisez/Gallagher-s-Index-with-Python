@@ -20116,3 +20116,93 @@ pages in v369's own A/B too — noise at that budget.
 **Subsets on the final tree:** engine (the 25 patterns + v357 + the 18) all PASS but v368-ML, v368-V; Shudhūr 31 / 31; door rows and list 70 PASS + the three
 subset-only failures; `inventory.py --check` OK (hashes changed 0; added MudmaraEngine.L.awJawaz) → `--write`. DEV: eval_typed / typed_ml full vowels 2,150 → 2,151
 words (verse 65.32 → 66.13 %), roles DEV unchanged (the one row). Locked (not read): the vowel set may move up with the typed set; roles as before.
+
+## v371-S — Lāmiyyat al-Afʿāl as a ṣarf feeder; the Ḥurūf al-Maʿānī course begins (tag `s371`)
+
+The owner (2026-12-10): Baḥraq's «فتح الأقفال وحل الإشكال بشرح لامية الأفعال» (al-Sharḥ al-Kabīr on Ibn Mālik's Lāmiyya, Shamela 133416) as a ṣarf
+source with a ledger, and a lesson per particle from Mughnī al-labīb's first part. Worktree `qissa-sarf` (tmp/s371), scratch `…/scratchpad/v371/s/`
+(PROGRESS.md is the trace).
+- **Source.** `tools/authoring/lamiyya_src.py` (a wrapper of `shamela_src.py`) → `research/sources/lamiyyat-al-afal-bahraq-src.txt` (199 Shamela
+  pages = printed pp. 23–221, the whole book; README entry; Shamela edition — its rights to be checked by the owner). Mostly unvowelled; the matn
+  in «( … ... … )», sometimes a dotted hemistich, sometimes without parentheses; the commentator's own lines («نظمت ذلك فقلت») kept apart (`by: nazm`).
+- **The ledger.** `tools/ledger/lamiyya_common.py` (the cut: one ANCHOR per quote of the matn in book order — a bayt or hemistich in the ـلا rhyme, a
+  shāhid of another poet left out — its bāb, its page, the commentary span to the next anchor and the RULING = its first sentence, all verbatim) +
+  `lamiyya_ledger.py` → `content/rules/coverage_lamiyya.json` and `research/book-coverage-2026-12-10.lamiyya.md`. Probes are hand data
+  (`tools/ledger/lamiyya_probes.json`, 174, the book's own examples typed with OUR vowels, never shown) run in the page by `lamiyya_prove.js` /
+  `lamiyya_probe_eval.js` (kinds: the shelf's own bāb `IlalEngine.babOf`, a `sarfDerive` cell via sarf_probe_eval, `IsmEngine.zamanMakan`, the heard
+  tool nouns, `MaqsudEngine.reciteCells`, the 35-door table, `IshtiqaqEngine.read0`, and the new rules); a probe answers pass / contra / silent (the
+  shelf does not recite the root — never a ⚠). **116 entries (108 matn, 8 nazm): applied 63 (7 only by a v371 rule) · ⚠ 2 · open 29 · not
+  automatable 22** (the khuṭba / khātima; the mughālaba, a voice / illness / flight / craft maṣdar, a dialect, ishmām — the meaning or the ear
+  decides). By bāb (applied / ⚠ / open / n-a): the bare verb 22 / 0 / 8 / 3 (the open are the commentator's own heard lists), the augmented
+  12 / 1 / 2 / 2, the participles 7 / 0 / 2 / 0, the maṣādir 10 / 1 / 10 / 7, مَفْعَل and the tool 12 / 0 / 7 / 5, the khuṭba / khātima 5 n-a.
+- **Rules added (block «v371-S BEGIN/END» before «v366-D BEGIN»; `Lamiyya371.off = true` switches the two display wrappers off):**
+  R1 `Lamiyya371.qiyas(root, {mazi, lazim})` — the muḍāriʿ's ʿayn by class: فَعُلَ → يَفْعُلُ, فَعِلَ → يَفْعَلُ (lam:L178), the heard فَعِلَ with both / with
+  kasr alone (lam:L183, lam:L189), kasr for the wāw fāʾ, the yāʾ ʿayn, the yāʾ lām (the lafīf too) and the doubled lāzim (lam:L211), ḍamm for the doubled
+  transitive (lam:L270) and the wāw ʿayn / lām (lam:L388), fatḥ for a throat ʿayn / lām (lam:L426, conditions lam:L453), else kasr or ḍamm (lam:L488);
+  the mughālaba (lam:L417) named in `unless`, never applied. The shelf: **824 of 835** Form I verbs agree (98.68 %). Shown under the learning lab's
+  bāb badge (`BabModel.labBadge` wrapped). R2 `Lamiyya371.masdar({mazi, lazim})` — فَعْل of the transitive, فُعُول of the lāzim فَعَلَ, فَعَل of the lāzim
+  فَعِلَ, فَعَالَة / فُعُولَة of فَعُلَ (lam:L959, L977, L983), the meanings that move it named; the shelf 364 of 758 (48 %: heard, or the transitivity read from
+  the entry's ism mafʿūl); shown beside the maṣdar row's tendency (`IshtiqaqEngine.tendency` wrapped, one in-place edit in the family table). R3
+  `Lamiyya371.mafala(root)` — مَفْعَلَة of abundance from a three-letter noun (مَسْبَعَة, lam:L1186), none from more (lam:L1194). R4 `Lamiyya371.majhul(cell, past)` —
+  the past passive of the hollow verb and of فَاعَلَ (lam:L790, lam:L776): the vowel rule (sjMajhul0) leaves a kasra / ḍamma before a madd alif (بِاعَ،
+  اُخْتِارَ، قُاتِلَ — never written); the book's form is built instead: بِيعَ، قِيلَ، اُخْتِيرَ، اُنْقِيدَ، أُقِيمَ، اُسْتُقِيمَ، قُوتِلَ. **Not wired into sjMajhul**: a first
+  cut wrapped it, and sjMajhul feeds the RECOGNITION indexes (paradigmBares136 adds every passive's bare letters) — the bare «بيع» (the noun bayʿ)
+  gained a verb reading; «v326» failed and the locked vowelling floor of «v369-T roles» fell (first choice 3316 < 3319, right-or-offered 3933 < 3936)
+  — that locked check ran ONCE during development, by accident (my subset pattern «conjugation» matched its name), which it must not; every later
+  subset excludes «v369-T roles» / «v369-vowel». Lesson: a builder that recognition also reads is not a display function — add the book's form beside
+  it, never inside it.
+- **For the hoca (Lāmiyya).** (1) The shelf against R1, 11 verbs: مَرَّ، هَبَّ، كَرَّ، خَبَّ يَفْعُلُ (the Lāmiyya's own heard ḍamm list of the doubled lāzim,
+  lam:L285–L289 — the table R1 does not hold), حَجَّ / حَلَّ يَحُلُّ (transitive, or heard; the shelf names no ism mafʿūl), أَبَى يَأْبَى، وَذَرَ يَذَرُ (heard),
+  خَالَ يَخَالُ، عَافَ يَعَافُ، كَادَ يَكَادُ (the shelf files them under فَعَلَ; the book's naql of the ʿayn's vowel makes them فَعِلَ: خِلْتُ، عِفْتُ، كِدْتُ).
+  (2) The commentator's additions from al-Qāmūs (lam:L205–L206, L331–L333, L372–L373) — add them to the heard tables? (3) جَلَّ in lam:L285 is «جلا»
+  (to leave), the shelf's جَلَّ يَجِلُّ «to be great»: a homonym, no probe. (4) The mithāl with a throat letter: R1 gives kasr first, fatḥ allowed (وَعَدَ يَعِدُ
+  / وَضَعَ يَضَعُ) — which first? (5) IsmEngine's eleven heard مَفْعِل (another book's list) against the Lāmiyya's longer list with «كل ذا وجهاه»
+  (lam:L1129–L1132, L1147, L1150): which list decides. (6) The ⚠: sarfDerive builds no فِعَال for فَاعَلَ (قِتَال; the 35-door table names it,
+  lam:L1072); MaqsudEngine's XII does not recite اِحْلَوْلَى (lam:L625). (7) Found on the way, not fixed: sjMajhul's muḍāriʿ of the hollow (يَبِيعُ →
+  يُبِيَعُ) and the nāqiṣ past (رَمَى → رُمِى). (8) The 174 test vowellings.
+- **Left (Lāmiyya).** 29 open anchors (the commentator's heard lists, the maṣdar inventory's rarer shapes, مَفْعُلَة, أَفْعَلَتْ of abundance, the
+  tool nouns with ḍamm); the commentary's sentences inside a span are not ledgered one by one (one row per anchor); no note quotes the book yet.
+- **The Ḥurūf al-Maʿānī course (`Huruf371`, block «v371-S BEGIN/END (huruf371)» after «v365-A END»; lab tool «huruf» «دُرُوسُ حُرُوفِ الْمَعَانِي»,
+  Naḥw, `LabFrame.SRC`, one line in `renderLabBody0`).** Built by script: `tools/huruf_course.py` + its page half `tools/huruf_course_probe.js`
+  (build time only: every story token that IS the particle — a whole word, the word with a pronoun, or a clitic letter the AUTHORED line names —
+  with the engine's line on the sentence as the story writes it (SentenceAnalyzer + Murib.line) and WujuhEngine's face (the typed path, WawEngine,
+  for the wāw; a host word's face never counts for a clitic); 60,918 tokens, ~50 min under a loaded machine — the raw run stays in scratch) →
+  `content/rules/huruf_course.json`. A lesson: Mughnī's entry head and its sense lines with page and shāhid (toc_mughni.json; the e-text's
+  mechanical vowels, declared), al-Janā's sense lines where Mughnī lists none (toc_jana.json), our en / tr explanation
+  (`content/rules/huruf_course_text.json`, pending review), per sense (a concept of harf_concepts.json; `LOCAL` adds نهي and جزم; `ALIAS` lets a line's
+  «عاطفة» / «نافية» count) the engine column — «reads» (the engine's line or face and the author's name it on the same token), «only the meaning
+  decides» (the table's s = 1), «not told apart» — with the counts (author / engine / both), up to 3 story sentences per read sense (distinct
+  stories, ≤ 22 words, «Hikâyede aç»), the particle's own numbers (tokens; the engine names a sense; agrees; names ANOTHER sense than the author), and
+  «Kendini dene» only where the engine proves the answer (the engine and the author name the same single sense; the options are senses the engine
+  also reads). The lesson set (OURS): the 28 entries Mughnī opens with that the owner named (أ، أل، إلى، إنْ / أنْ / إنّ / أنّ، إذ، إذا، بل، ثم، حتى،
+  الفاء، في، قد، كي، لا، اللام، لكنّ / لكنْ، لم، لن، ما، مِن، مَن، هل، الواو، يا) and the nine next most frequent (ب، على، أو، ك، عن، إلّا، لمّا، أمّا، لو),
+  ordered by their count on the shelf (tokens: أل 16,958 · الواو 14,169 · الفاء 3,331 · في 2,958 · اللام 2,800 · مِنْ 2,410 · لا 1,824 …). **37 lessons; 254 senses: the engine
+  reads 83, only the meaning 99, not told apart 72; 210 examples; 134 questions in 17 lessons.** Honest gaps: أل — the engine's line never speaks of
+  the article (0 read); the prepositions' senses (ابتداء الغاية، التبعيض، الظرفية …) are all «only the meaning» — the engine names «حرف جر» and, for
+  مِنْ … إِلَى, the two ends; لَمْ / لَنْ / ثُمَّ / هَلْ / يَا / إِلَّا / أَمَّا have one readable sense, so no question; the hamza is read as a question
+  on 16 of 192 tokens. Data: `HURUF371`, one lazy string (`build_prototype.load_huruf`; `tools/pubsplit.py` moves it into the LAST body slice;
+  ~0.4 MB raw), parsed on the course's first open; nothing in the core. Progress `qissa-huruf371`.
+- **Checks** (appended after «v367-S»): «v371-S — the ledger of the Lāmiyya …» (source pages and header, every anchor and ruling verbatim at its
+  line, statuses from the probes, every probe re-run with its verdict unchanged, pins applied ≥ 63 / ⚠ ≤ 2 / open ≤ 29), «v371-S — the Lāmiyya's rules
+  in the engines …» (R1 on 15 book examples + 4 controls, the shelf ≥ 98.6 %, R2 / R3 / R4 with controls, sjMajhul untouched, the badge, every
+  cited verse verbatim at its page), «v371-S — the Ḥurūf al-Maʿānī course …» (Mughnī / al-Janā lines verbatim, en + tr, every example and question
+  re-proved in the page, the other options not named, the page at 390 px, one right option, the story tap, HURUF371 in the late slice; pins
+  lessons ≥ 37, named 28, reads ≥ 83, examples ≥ 210, questions ≥ 134 in ≥ 17 lessons). **Older checks changed:** v317 (43 → 44 tools, Naḥw 19 → 20)
+  and v321 (44 heads; «huruf» reads «from the book») — the new tool, nothing else.
+- **For the hoca (particles).** The lesson set and order; the face → concept table (`FACE` in huruf_course.py); the 37 en / tr explanations; the
+  sense names (harf_concepts.json, pending since v368-M).
+- **Left (particles).** The other 64 Mughnī entries (kept for next week: كم، كيف، أيّ، ربّ، منذ، لولا، لعلّ، ليت، نعم، بلى، كلّا …); أل needs an engine
+  that names the article's kind; the prepositions' senses need a meaning reader; the wāw's istiʾnāf / ḥāl against the author (2,021 tokens the
+  engine names another sense) is the WawEngine's work order.
+- **Speed.** The core slice d1 is byte-identical (hash f7c411212d, 515,677 B gzip before and after); app.js 2,050,683 → 2,060,492 B gzip (+9.8 KB,
+  the two blocks); the last body slice +95 KB gzip (HURUF371). On a machine at load ≈ 10 (three agents, 4 cores) six checks failed in the subset —
+  «sarf tab shows conjugation table» and «premium L4 sibling» (subset-only, as in v369 / v370) and the speed checks v341 door, v358 Alfiyya, v362
+  window, v367 speed IX — and the SAME six fail on the base page run in the same minutes (door best-of-3 3,891 ms base / 4,189 ms ours, budget 1,800):
+  the load, not this wave. To be confirmed on a quiet machine by the coordinator's whole suite.
+- **The owner's two other links (2026-12-10).** al-maktaba.org/book/31618/34757: the site answers 403 with its own browser challenge («Just a
+  moment…») — not identified, nothing saved. shamela.org/pdf/c46eab84ad8645b3be7355aca1c1c729: the viewer page names it «الفوائد الضيائية شرح
+  كافية ابن الحاجب» — Jāmī's commentary on the Kāfiya (Molla Câmî, a madrasa book: MAIN), 248 pages, a user's BOK → PDF conversion (2022-04-04);
+  the PDF and the site's EPUB answered 522 (twice) — not saved. Plan once it downloads: `research/sources/fawaid-diyaiyya-jami-src.txt` (text out of
+  the PDF, verbatim, page-marked), a toc by script on the Kāfiya's own sections, a ledger joined to `coverage_kafiya.json` and
+  `coverage_molla-cami-sual-cevap.json` (the Molla Câmî question sheet already on the shelf) the way v352-A joined Ibn ʿAqīl to the four naḥw
+  ledgers, then rules where the engines lack one; later a Kāfiya course on the Alfiyya / Iẓhār pattern.

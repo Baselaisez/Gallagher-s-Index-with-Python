@@ -24,8 +24,7 @@ OUT = os.path.join(ROOT, "content/rules/coverage_lamiyya.json")
 MD = os.path.join(ROOT, "research/book-coverage-2026-12-10.lamiyya.md")
 CACHE = os.path.join(HERE, ".lamiyya-proof-cache.json")
 PROBES = os.path.join(HERE, "lamiyya_probes.json")
-NEW = {"q", "ms", "mf"}   # probe kinds that run a rule v371-S added (Lamiyya371) — and cells of the R4 passive
-R4 = {"lam:L776", "lam:L790"}
+NEW = {"q", "ms", "mf", "mj"}   # probe kinds that run a rule v371-S added (Lamiyya371) — and cells of the R4 passive
 NA = {   # (ours) why the letters cannot decide the ruling
     "lam:L263": "a report of rarity (the doubled transitive with kasr, the lāzim with ḍamm) — what is heard is the shelf's, not a rule's",
     "lam:L416": "the mughālaba (فَاعَلَنِي فَفَعَلْتُهُ أَفْعُلُهُ) — the MEANING decides; Lamiyya371.qiyas names it in `unless`",
@@ -56,7 +55,7 @@ def main():
         pr = res.get(a["id"], [])
         for x in pr:
             c = {"probe": x["id"], "t": x["t"], "v": x["v"]}
-            if x["t"] in NEW or (a["id"] in R4 and x["t"] == "cells" and re.search(r'^(بِيعَ|اُخْتِيرَ|اُنْقِيدَ|قُوتِلَ)$', x.get("w", ""))): c["rule"] = "v371"
+            if x["t"] in NEW: c["rule"] = "v371"
             if x["v"] != "pass": c["got"] = x.get("got")
             e["carried_by"].append(c)
         V = [x["v"] for x in pr]

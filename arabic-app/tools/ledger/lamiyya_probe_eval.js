@@ -10,6 +10,7 @@
 //   alat  {root, w}                   IsmEngine's heard tool nouns (SEMAI_ALAT) give it
 //   q     {root, mazi, lazim, bab}    the Lāmiyya's own qiyās of the muḍāriʿ (Lamiyya371.qiyas, v371-S) gives the bāb first
 //   ms    {mazi, lazim, shape}        the Lāmiyya's maṣdar qiyās (Lamiyya371.masdar, v371-S) gives the shape
+//   mj    {cell, w}                   Lamiyya371.majhul builds the past passive of the māḍī cell (R4, v371-S)
 //   mf    {root, w}                   Lamiyya371.mafala builds the مَفْعَلَة of abundance
 //   isht  {w, root, pat}              IshtiqaqEngine.read0 reads the word on that root and pattern
 module.exports = (sarf) => `(() => {
@@ -27,6 +28,7 @@ module.exports = (sarf) => `(() => {
     if (p.t === 'alat') { const h = IsmEngine.SEMAI_ALAT[p.root.replace(/\\s+/g, '')]; return { v: !h ? 'silent' : F(h) === F(p.w) ? 'pass' : 'contra', got: h || null }; }
     if (p.t === 'q') { const q = Lamiyya371.qiyas(p.root, { mazi: p.mazi, lazim: p.lazim }); return { v: q && q.babs.includes(p.bab) ? 'pass' : 'contra', got: q ? q.babs.join(',') + (q.also.length ? '/' + q.also.join(',') : '') + ' ' + q.rule : null }; }
     if (p.t === 'ms') { const q = Lamiyya371.masdar({ mazi: p.mazi, lazim: p.lazim }); return { v: q && q.shapes.some(x => F(x) === F(p.shape)) ? 'pass' : 'contra', got: q ? q.shapes.join('/') : null }; }
+    if (p.t === 'mj') { const o = Lamiyya371.majhul(p.cell, true); return { v: o && F(o) === F(p.w) ? 'pass' : 'contra', got: o }; }
     if (p.t === 'mf') { const d = Lamiyya371.mafala(p.root); if (p.w === null) return { v: d ? 'contra' : 'pass', got: d ? d.out : null }; return { v: d && F(d.out) === F(p.w) ? 'pass' : 'contra', got: d ? d.out : null }; }
     if (p.t === 'isht') { const r = SP.run({ t: 'isht', w: p.w, root: p.root, pat: p.pat }); return { v: r.ok ? 'pass' : 'contra', got: r.got }; }
     return { v: 'contra', got: 'unknown probe ' + p.t };
