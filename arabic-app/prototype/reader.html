@@ -22504,6 +22504,10 @@ const Alfiyya358 = {
   css(){ if (document.getElementById("alf358css")) return; Izhar351.css(); const s = document.createElement("style"); s.id = "alf358css";
     s.textContent = `.alf358 .alf-v { white-space: pre-line; font-family: var(--ar-font); font-size: var(--t-md); line-height: 2; direction: rtl; text-align: right; margin: 0; }
 .alf358 .alf-n { font-size: var(--t-xs); color: var(--ink-soft); }
+/* (v371-T) a unit is ~8,000 px tall at 390 px and the screen shows its head: its verse groups and the sections under them are laid out only
+   near the screen (the Harfler / Jumla-row pattern, v367-S) — the unit's 32 «Dinle» buttons (v368-V) and its guide made the open 1.1–1.4× the
+   release's. The same nodes, the same text; what is off screen is drawn when it is scrolled to. */
+.alf358 .alf-verses > .alf-g, .alf358 .alf-rul, .alf358 .alf-ex, .alf358 .alf-corp, .alf358 .alf-check { content-visibility: auto; contain-intrinsic-size: auto 320px; }
 .alf358 .alf-r { font-family: var(--ar-font); line-height: 1.9; direction: rtl; text-align: right; margin: var(--s1) 0; color: var(--ink); }
 .alf358 .alf-g + .alf-g { border-top: 1px dashed var(--line); margin-top: var(--s2); padding-top: var(--s2); }
 .alf358 .alf-ok { color: var(--ok); font-weight: 600; font-size: var(--t-xs); }
@@ -56130,6 +56134,19 @@ Object.assign(L.tr, {
   view368: "Kütüphane görünümü", view368Rows: "Satırlar", view368List: "Liste", tc368More: "Dersin adımlarını göster", tc368Less: "Dersin adımlarını gizle",
 });
 // ── v368-D END
+// ── v371-T · the stored line's ghost and its unsaid seat, remembered by the line. A story's render reads every token's iʿrāb line twice
+// over (TaqdirEngine.fromLine → HadhfEngine.authored, ~30 regular expressions a line and more each round): 28 % of an open of al-Nadwī's
+// Sīra at 4× CPU, the chief share of its ×1.2–1.4 against the release (v362's A/B). Both read the LINE's text and nothing else, so the
+// answer is kept by the text (a bounded Map, emptied when full) and handed out as a fresh copy — a caller that adds to what it got
+// (H.authored's own ikhtiṣāṣ push) changes nothing kept. The same answer for every line of the shelf (proved: tools/smoke_test.js «v371-T —
+// the remembered line readers»).
+{ const AU371 = new Map(), FL371 = new Map(), cap = 6000, H = HadhfEngine, T = TaqdirEngine, au0 = H.authored, fl0 = T.fromLine;
+  const cpA = a => a ? Object.assign({}, a, { seats: a.seats.slice() }) : a, cpF = g => g ? Object.assign({}, g) : g;
+  H.authored = function (irabAr) { if (typeof irabAr !== "string" || this !== H) return au0.apply(this, arguments);
+    let a = AU371.get(irabAr); if (a === undefined) { if (AU371.size >= cap) AU371.clear(); a = au0.call(this, irabAr) || null; AU371.set(irabAr, cpA(a)); } return cpA(a); };
+  T.fromLine = function (tok) { const ar = tok && tok.irab && tok.irab.ar; if (typeof ar !== "string" || this !== T) return fl0.apply(this, arguments);
+    let g = FL371.get(ar); if (g === undefined) { if (FL371.size >= cap) FL371.clear(); g = fl0.call(this, tok) || null; FL371.set(ar, cpF(g)); } return cpF(g); };
+  H.authored0371 = au0; T.fromLine0371 = fl0; }
 // The manifest shortcut lands on #deck; honour it, and any later hash change.
 function openFromHash(){
   if (location.hash === "#deck") openDeck();
