@@ -529,3 +529,12 @@ this file by script and proved a substring of it by the smoke check «v365 — �
   «( … ... … )» — a whole bayt, or a hemistich with the other half dotted out where the commentary takes the verse in pieces; some hemistichs stand
   without parentheses. The commentator quotes his own lines too («وقد نظمت ذلك فقلت»). Never corrected. Ledger: `content/rules/coverage_lamiyya.json`
   (v371-S). Rights of the Shamela edition: to be checked by the owner.
+
+### v371-I — 29 story spans imported verbatim from the Ṭabaqāt and the Siyar (2026-12-10; not yet analysed)
+
+- The owner (2026-12-10): «You have Tabaqat of Ibn al-Sa'd and Zahabi you can feed stories and engines from there also». 17 `tabaqat-<slug>-src.txt`
+  (each ONE khabar whole with its isnād, cut from `tabaqat-ibn-sad-src.txt`, matn only, unvowelled as the e-text is) and 12 `siyar-<slug>-src.txt`
+  (each ONE contiguous run of lines of «سير أعلام النبلاء» ط الرسالة, Shamela 10906, entries Abū Ḥanīfa 6:397–403 and Ibn al-Mubārak 8:382–420, kept as
+  printed with the edition's partial vowelling and footnote marks; the footnotes not copied), each with a `-witness.txt` (the same span in «ط الحديث»,
+  Shamela 22669). No line is shared with the earlier tabaqat-/siyar- files. Written by `tools/authoring/story_imports_v371.py`; the list, levels
+  proposed, people, Qurʾān / ḥadīth and rights notes are in `research/story-imports-2026-12-10.json` and `.md`. No package exists yet for any of them.
