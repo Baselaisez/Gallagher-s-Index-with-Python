@@ -79,6 +79,37 @@ budgets unchanged.
   150-chapter open), the proof run ×1.43 and ×1.00 — inconclusive at three pairs; A/A ×0.80–1.10. The owner decides, or the next
   release stamp (sw.js) moves the base.
 
+**The slowdowns the A/B found, chased (v371-T, round 2, 2026-12-10).** Paired A/B of whole builds (scratch `ab.js`: two revisions' hosted
+copies, fresh profiles, the converted checks' own measures) and DevTools traces of the long tasks (`tr.js`: RunTask durations with the CPU
+samples inside each) — not a bisect: each cause showed in the trace.
+- **v367, the first reading's worst task ×2.48 — a measuring fault, not a slowdown.** The long-task entries reach a PerformanceObserver
+  AFTER their task; the check read `__lt367` the moment the reading was done, so the LAST task never counted. In the release that last
+  task was the whole render (`renderJumlaOut`, 860–976 ms at 4×, one task); its «233 ms» was its second-largest task. Read once the
+  observer has delivered (250 ms later, up to the done time): today 388–409 against the release's 790–860 ms — ×0.45–0.47; the typed
+  sentence's worst task ×0.31–0.43. Today's longest first-reading tasks are DabtEngine.decide's first call (the compile of its
+  1.2-MB body: 329–499 ms at 4×, the release 262–365 — the same function) and the warm-up's first sentence vowelled (≈ 416 ms).
+- **v358, the unit ×1.14–1.28.** Not the code (its JS 17 / 15 ms): the unit's sheet grew from 447 to 565 nodes — the 32 «Dinle» buttons
+  with their icons (v368-V) and the course guide (v365-A) — and the 2-frame measure lays out and paints an 8,000-px sheet. The verse groups
+  and the sections under them now take `content-visibility: auto` (laid out near the screen only; the same nodes and text): unit ×0.84
+  against the unfixed page, ×0.87 against the release. The course page (×1.03–1.24) is the v366-D course map (one SVG, 72 nodes) and the
+  guide on screen — feature cost, within R and its budget; not changed.
+- **v362, settled: real, ×1.2–1.4 (deep link ×1.28–2.31 by the order the pages opened; A/A ×0.78–1.11).** The trace of al-Nadwī's Sīra
+  opening: no new step — every token's stored line read twice over at render (TaqdirEngine.fromLine → HadhfEngine.authored, ~30 regular
+  expressions a line, more each round), 28 % of the open. Both read the line's text only, so they are now kept by the text (a bounded Map,
+  a fresh copy handed out); proved equal for all 97,170 lines of the shelf, first and remembered call («v371-T — the remembered line
+  readers»). Against the unfixed page: open ×0.71, deep link ×0.86, the 150-chapter open ×0.65; against the release ×0.88 / ×0.93 / ×0.59.
+- **The typed sentence ×1.05–1.58 (most runs 1.4–1.6) — new work; the check's relative bound (1.5) fails on it about one run in two: for the owner.** Typed368 vowels a bare typed sentence
+  before reading it (DabtEngine.vowel(s, "full"), with Tashkil369's trained prior inside: ≈ 210 ms at 4×, one task), and each word's card
+  now carries Yaqin369's certainty and Nahw369's office (inside the stepped render, a word a task). The skeleton is already painted before
+  the vowelling (≈ 400 ms with the 140-ms debounce); the reading reads the vowelled words, so painting a reading of the bare letters first
+  would show a reading the engine is about to revise — confidently wrong first, which the owner's rule forbids. Its worst task is half
+  the release's. What COULD move is the certainty tier (Yaqin369's card) — paint each word's card, then mark it — a visible change of
+  the reading's sequence, so the owner's to choose; or the release stamp moves (sw.js) and the new work becomes the base.
+- **Identical output:** `tools/jumla_equal.js` over 200 sentences (bare and vowelled, stepped and one-shot): 0 differ, the same hash
+  (242b0e63…) on both pages; `tools/eval_typed.js` (the held-out typed sentences, bare and as held): every count equal — only its timing
+  fields differ; `tools/eval_roles.js --split dev`: all 1,640 rows equal outside their per-row ms; «v371-T — the remembered line readers»:
+  the 97,170 lines of the shelf, first and remembered call. No rule dropped, no budget raised; the locked sets were not read.
+
 **Rate pins (`rate371`) — the helper for any agent that converts or lowers a pin.** In `tools/smoke_test.js`, next to `check`:
 `rate371(label, num, den, [pinNum, pinDen])` is null while num / den ≤ pinNum / pinDen (integer arithmetic: num·pinDen ≤ pinNum·den),
 else the failure text naming both rates (also in `rate371.last`). Use it as `if (rate371('what', errs, judged, [N, D]) || floor < F)
@@ -20450,6 +20481,203 @@ The owner (2026-12-10): «Turkish/English explanatories for Huruf al-Ma'ni and A
   Alfiyya texts ≈ 206 KB raw, the 64 lessons, the story links and questions, the Iẓhār texts); app.js 7,052,108 → 7,059,163 B raw, 2,054,141 → 2,056,102 B
   gzip (+2.0 KB). «v358 — speed: the Alfiyya course» passed here under load 5–7 (course page 58 ms / 132, unit 108 ms / 125): the unit now parses
   ALFTEXT371 on its first open and adds one block per run — to be read again on a quiet machine.
+
+## v371-F — al-Jāmī's al-Fawāʾid al-Ḍiyāʾiyya as a naḥw feeder: the source, a ledger joined to the Kāfiya, two rules (tag `f371`)
+
+The owner (2026-12-10): «Fawaid al-Diyaiyyah is also important feeder of engines and grammar resources OOP and ML». Jāmī's commentary on the Kāfiya
+(Molla Câmî), from the owner's shamela.org EPUB (Shamela 11370, ed. al-Rifāʿī). Worktree `qissa-fawaid` (tmp/f371, on top of tmp/s371 with v371-X),
+scratch `…/scratchpad/v371/f/` (PROGRESS.md is the trace). All new data is `pending-scholarly-review`; no received text, vowel, authored iʿrāb or gloss changed.
+- **Source.** `tools/authoring/fawaid_src.py` (the EPUB unpacked in its own folder, read with `python -I`) → `research/sources/fawaid-diyaiyya-jami-src.txt`
+  (851 e-text pages, house format `=== p. N (vol:page) [] ===`; README entry; the EPUB declares CC BY-NC-SA 3.0, the edition's rights to be checked
+  by the owner). The edited text begins at 1:163 (the editor's study before it). MAMZŪJ: the matn in “ … ”, the quotes not reliable.
+- **The toc** `content/rules/toc_fawaid.json`: 84 sections — the standalone “ X ” heads, verbatim at their page.
+- **The ledger** (`tools/ledger/fawaid_common.py`, `fawaid_ledger.py` → `content/rules/coverage_fawaid.json`, `research/book-coverage-2026-12-10.fawaid.md`).
+  One row per rule row of `coverage_kafiya.json` (131), the Kāfiya line located in Jāmī's TEXT (not only between the quotes): anchored on its longest
+  word, the line cut at «نحو» and to 14 words, kept only at score ≥ 0.85 with its head at the start and a span ≤ 10 × its length — **41 located**
+  (90 not: the shelf's Kāfiya lines are Ziya Sungur-oğlu's notebook wording, not the matn). A located row carries Jāmī's ruling sentence, his
+  parenthesized examples (terms and section names filtered), his reasons («لأن / لئلا / إذ …») and any khilāf sentence, all verbatim with the page;
+  the role our keyword table reads from the line; the Molla Câmî questions on that page. Probes: Jāmī's printed examples (unvowelled) and 21 hand
+  probes (`fawaid_hand_probes.json`, OUR vowels, never shown), run in the page by `fawaid_prove.js` / `fawaid_probe_eval.js` (the cache
+  `.fawaid-proof-cache.json`; `--no-prove` reuses it). Status: a probe that passes → applied; a hand probe that fails → ⚠; else the Kāfiya ledger's.
+  **All 131: applied 63 · noted 46 · not automatable 20 · open 2 · ⚠ 0** (the Kāfiya ledger had applied 56 / noted 53: seven rows now proved by
+  Jāmī's examples or the hand probes). Located 41: applied 18 · noted 21 · n-a 2. Jāmī's printed examples: 6 of 20 named (3 rows applied by them
+  alone); hand probes 20 of 21 — the miss **F:D88#h17 «خَيْرَ مَقْدَمٍ»** (the deputy of the mafʿūl muṭlaq, its verb dropped for a clue, Jāmī 1:310:
+  the engine says nothing of the dropped verb) stays a hand miss for the hoca and the engine.
+- **The Molla Câmî sheet** (`content/catechism/jami.json`, 80 Ottoman questions) joined to Jāmī's page by each question's Arabic quotes (exact letters
+  in a row, or locate ≥ 0.85), the sheet's order kept (−10 … +40 pages of the previous question): **44 of 80 placed**; rows on that page or the next
+  carry the question's number (`molla_cami`).
+- **Khilāf, named, never resolved.** 33 sentences where Jāmī names a school or a grammarian (عند البصريين / الكوفيين / سيبويه / المبرد / الأخفش …,
+  خلافا لـ …) over the whole book, 12 of them beside the Inṣāf masʾala on the same question (hand map `fawaid_khilaf_insaf.json`: masāʾil 4, 5, 13,
+  23, 39, 55, 72, 89, 91). Between the books (`fawaid_khilaf_books.json`, both sides verbatim): **FK1** what raises the khabar — Jāmī 1:279 «فمعنى
+  الابتداء عامل في المبتدأ والخبر، رافع لهما عند البصريين.» against Ibn ʿAqīl 1:200 «مذهب سيبويه وجمهور البصريين أن المبتدأ مرفوع بالابتداء وأن
+  الخبر مرفوع بالمبتدأ.» (the attribution differs; Inṣāf 5).
+- **Rules added** (block «v371-F BEGIN/END» after «v371-S END»; `Fawaid371.off = true` switches both off; a post-pass of `Murib.line`, `inner369` kept):
+  F1 `faKhabar` — the fāʾ in the khabar of a mubtadaʾ carrying a condition's sense (the Kāfiya «وقد يتضمن المبتدأ معنى الشرط فيصح دخول الفاء في
+  الخبر»; Jāmī 1:288–289: the الذي-family relative with a verb or a ẓarf ṣila, or كل + an indefinite with a verb): the line on «فَلَهُ» now opens
+  «الْفَاءُ زَائِدَةٌ فِي خَبَرِ الْمُبْتَدَإِ لِتَضَمُّنِهِ مَعْنَى الشَّرْطِ، وَ…». Controls silent: «زيد فله درهم», «الذي يأتيني له درهم», «جاء الذي أكرمني
+  فشكرته», «فيه / فيها» (في and فان / فلا / فما / فلم / فلن / فهل / فاذا / فاما excluded). On the shelf: 301 candidate sentences, 1 fire —
+  qisas-al-nabiyyin-1:4:s10 «الَّذِي خَلَقَنِي فَهُوَ يَهْدِينِ», which its author reads the same way. F2 `masdarSamai` — the seven heard maṣdars
+  (Jāmī 1:310–311 «ووجوبا سماعا نحو: سقيا ورعيا وخيبة وجدعا وحمدا وشكرا وعجبا»): a bare accusative one of them, no verb before it, reads
+  «مَفْعُولٌ مُطْلَقٌ لِفِعْلٍ مَحْذُوفٍ وُجُوبًا سَمَاعًا»; controls «حَمِدْتُ اللَّهَ حَمْدًا», «رَأَيْتُ عَجَبًا», «صَبْرًا جَمِيلًا» silent; the shelf: 10
+  sentences, 0 fires.
+- **«Neden?» proposals** `content/rules/fawaid_ilal.json`: 15 of Jāmī's reasons, verbatim with page and the Kāfiya row, status `proposed` —
+  nothing overwritten; the hoca chooses where one is clearer than ours.
+- **ML** `content/eval/fawaid_typed.jsonl`: 36 rows in the typed-corpus format (`by: "fawaid"`, `source.ledger: coverage_fawaid.json`, page,
+  `ruling` verbatim, `engine_ok`), Jāmī's own printed examples (unvowelled, `vowelled: false`); 16 carry only the generic «a case is named»
+  expectation. Not wired into any eval (the hoca first).
+- **A Kāfiya course — the plan only (not built).** The Alfiyya / Iẓhār pattern (`alfiyya_course.json`: units of verses, the commentator's line
+  `r`/`rp`, rulings, examples, shawāhid, story links, questions): (1) one unit per toc section (84 → about 60 units, the small ḥurūf sections
+  merged), the Kāfiya matn line as the «verse» (from Jāmī's “ … ”, located as in the ledger; the notebook's wording kept for the Ottoman reader
+  where the shelf has it); (2) Jāmī's ruling sentence as `r` with its page, his reason as the «Neden?» line (the 15 proposals first), the Molla
+  Câmî question (44 placed) as the Turkish question of the unit; (3) examples: Jāmī's printed examples, the corpus sentences the engines read with
+  the unit's role (the probe machinery of this ledger); (4) khilāf as the app's khilāf link (Inṣāf where mapped); (5) en + tr explanations per unit
+  by the v371-X pattern; levels 5–6 (after the Alfiyya course). The order and the merges for the hoca.
+- **Checks** (after «<<< v371-X (alf371)»): «v371-F — al-Jāmī's Fawāʾid joined to the Kāfiya …» — the source's 851 pages and header; every toc head,
+  located row's ruling / examples / reasons / khilāf, the 33 khilāf sentences, the between-the-books rows (both books) and the 15 proposals verbatim
+  at their page; the Kāfiya statuses inherited; pins (located ≥ 41, applied ≥ 18 of them, ⚠ ≤ 0, khilāf ≥ 33, ML ≥ 36, proposals ≥ 15, Molla
+  Câmî ≥ 44 of 80); every probe re-run with its verdict unchanged; F1 / F2 on Jāmī's examples, the controls, the off switch; F1 / F2 on the
+  shelf ≤ 1 line.
+- **Proved on** the naḥw subset (19 checks: the Kāfiya / Shudhūr / Qaṭr / Mughnī / al-Janā / Ibn ʿAqīl ledgers, Nahw342Engine, the roles against the
+  authored lines, v357, v368-ML / N, v371-S, v371-F; the locked v369 checks excluded) — all PASS; the DEV evals A/B against 08cf971 (`eval_typed.js`,
+  `eval_typed_ml.js --json`, `eval_roles.js --split dev`): every accuracy number identical (F1 / F2 touch none of their sentences).
+- **For the hoca.** (1) F1's span (the relative with a verb or a ẓarf ṣila, كل + indefinite + verb; Jāmī 1:288 also counts «النكرة الموصوفة
+  بهما» alone and the noun described by the relative — not taken: a bare indefinite + verb + fāʾ is too often something else) and its wording;
+  (2) F2's list is exactly Jāmī's seven; whether more heard maṣdars belong there (the Kāfiya's «نحو» leaves the list open); (3) «خَيْرَ مَقْدَمٍ» (F:D88#h17); (4) FK1 and the 33 khilāf sentences — which to show in the app; (5) the 15 «Neden?»
+  proposals; (6) the 36 ML rows (their roles are our keyword table's); (7) the 90 Kāfiya rows not located (the notebook's wording) — a matn
+  edition of the Kāfiya would join them.
+- **Engine gaps seen, not mended.** The engine reads «فَلَهُ دِرْهَمٌ» into the ṣila of الذي («وجملة يأتيني فله درهم صلة») — F1 names the fāʾ but the
+  clause line stays; «خَيْرَ مَقْدَمٍ»; the ṣifa mushabbaha (حَسَنُ الْوَجْهِ) not named as such on its line (the probe reads the fāʿil وجهه).
+
+## v371-D — design pass: the Ḥurūf course laid out, the explanation blocks read well, «About» in Settings (2026-12-10)
+
+The owner (2026-12-10): «Speed optimisation and design also matters» · «Design (with canva and figma)»; the standing rule «speed has to be most
+consumer friendly». Worktree `qissa-design` (tmp/d371), scratch `…/scratchpad/v371/d/`. The audit (ten screens at 390×844, tr light and en dark;
+findings, not images): `research/design-audit-2026-12-10.md`. Every screen looked at already met v351's rule (controls ≥ 44 px, nothing wider
+than the screen); the weaknesses were hierarchy, reading and RTL/LTR mixing — mostly in the pages content agents built (v371-S, v371-X).
+- **Code.** One JS block «v371-D BEGIN … END» right after «v371-S END (huruf371)»: `D371` (helpers + its CSS, injected on first use —
+  nothing added to the door's paint), `Huruf371.home` / `Huruf371.unit` REPLACED there (same data, strings, ids and data-* hooks as v371-S's;
+  if v371-S changes what a lesson shows, change it in the v371-D block), wrappers on `Alfiyya358.unit` and `Izhar351.unit` (after v371-X's),
+  `About371D` + strings `d371*` (en + tr). One CSS block «v371-D» after `/* v369-P end */`. One in-place token in `openDoorSettings340`
+  (`${About371D.html()}`, marked). Engines, data, received text untouched (`inventory.py --check`: 0 changed).
+- **The Ḥurūf course page.** The seven-line intro folded under the Alfiyya's «Bu ders nasıl çalışılır»; a legend «Motor neyi kontrol
+  edebilir» with the three states in three colours and their counts over the course (131 / 122 / 136); every particle a tile: its form
+  (larger), a 5 px bar of its senses by state (green = the engine tells it apart · gold = only the meaning decides · grey = not told apart),
+  «n mânâ / rafta 16.958» (thousands separated) — the four-line sentence of numbers moved into the tile's aria-label, whole; ✓ in the corner
+  when learned, the current lesson outlined.
+- **A lesson.** The form in a tile with Mughnī's pages, the shelf count, the bar and «n mânâ · motor … okuyor»; the title is shown only where
+  it differs from the form (أل was printed twice); our explanation with its tag on its own line; Mughnī's (and al-Janā's) lines as quotes with
+  a rule on their right and their page UNDER THEIR OWN RIGHT EDGE; the shelf in four numbers (rafta · mânâ söyledi · yazarla aynı · başka mânâ;
+  the full sentence is the list's label); every sense a fold (dot in its state's colour, the sense, the state in words, «hikâyelerden n»),
+  the first sense with a story sentence open — في's 11 senses no longer a 4,000 px wall; the examples on a tinted card; the check unchanged.
+- **The explanation blocks everywhere (v371-X).** (1) «açıklama bizimdir · hoca onayı bekliyor» trailed the text and its dashed frame broke
+  across two lines → its own line under the text (`.iz-mean > .iz-pend`, also the older «çeviri · …» tags). (2) Arabic inside a Turkish /
+  English explanation → `<span class="d371-a" lang="ar" dir="rtl">` (isolated, the Arabic face, 1.12em): only direct text nodes are wrapped,
+  textContent is identical; the Iẓhār card's STRING is left as v371-X builds it (its check compares the string) and wrapped once on the page.
+  (3) The Alfiyya's page captions under a verse / a ruling stand under the line's right edge. (4) The courses' folding summaries (flex boxes,
+  no browser triangle) got a turning chevron. (5) The story header's summary `text-wrap: balance` (no word alone on its second line).
+- **Copyright in the app** (the owner's instruction): Settings → «Hakkında / About»: «Qissa © 2026 Mehmet Beyazıt Mete (baselaisez). Tüm
+  hakları saklıdır. / All rights reserved.» and «the classical texts belong to their authors; the editions quoted as sources remain their
+  publishers'» (COPYRIGHT.md).
+- **Sizes (pubsplit of the tree, gzip -9):** core slice `d1-…` byte-identical (1,683,145 B / 508,817 gz — the same hash); every body slice
+  identical; `app.js` 7,095,695 → 7,113,352 B (2,067,438 → 2,071,554 gz: +4.1 KB, the block and its strings); hosted `reader.html` 421,012 →
+  422,391 B (94,586 → 95,019 gz: +0.4 KB, the CSS block). No font, no image, nothing at the door's first paint (the door's CSS gains one
+  `text-wrap` rule on a header hidden at the door; no layout shift).
+- **Speed (load 13–20 on 4 cores; report sizes and counts, not ms).** «v358 — speed» A/B against the tree before (SMOKE_AB_BASE=HEAD, 21
+  pairs): course page ×1.01, unit ×0.80 — PASS (against the release 1267701: ×1.10 / ×1.30, PASS). The Ḥurūf pages (scratch `hspeed*.js`,
+  split copies interleaved, 4× CPU, medians of 4): the course page's build 44 → 75 ms of script (101 tiles with a bar and a label; the number
+  formatter cached), its re-render to the frame 318 → 243 ms, the open to the frame 436 → 489 ms (another run 249 → 497: noise of the same
+  size); long tasks 4 → 5; a lesson (فِي) 289 → 261 / 345 → 376 ms with 288 → 370 nodes (the folds are in the DOM, laid out closed).
+  «v368-D», «v340 — the sheet frame», «v351 — the guided tour»: PASS on this tree (they failed once in a mixed subset at load 20 and passed on
+  both trees when run alone).
+- **Figma.** https://www.figma.com/design/bRTgThHCwin42bY8Pg0zUE — colour variables (Kâğıt), three components (particle tile, stat box, sense
+  row) and a first draft of the lesson; the Starter plan's MCP call limit ended the session before the draft's two collapsed instance heights
+  and the explanation's direction were fixed. Canva: not needed (no screen needed an illustration).
+- **Check.** «v371-D — the design pass» (after «<<< v371-X (alf371)»): the course page and a lesson in tr and en at 390 px (≥ 44 px,
+  nothing wide), legend 3 states summing ≥ 389, a bar and a full label on every tile, folds = senses, one open, examples = the lesson's, the
+  tag on its own line, the citation under the quote's right edge, the explanation's text unchanged; the Alfiyya U10's Arabic runs isolated with
+  the text unchanged; About in tr and en.
+- **Left for the owner:** Today's lesson collapsed row cuts its title in English and the goal line in both languages — the fix is a layout
+  choice (drop the goal line's «%0», which repeats the ring, or two-line head; the v340 pin on the first card's height then re-measured).
+
+## v371-P — the OOP core in step with the engines, the Qawāʿid checker from the new feeders, the Lāmiyya's notes (tag `p371`)
+
+The owner's list (2026-12-10): «OOP's and qawaid engines», «Grammar notes». Worktree `qissa-oop` (tmp/p371), scratch `…/scratchpad/v371/p/`
+(PROGRESS.md is the trace).
+
+**A · the OOP core.** (1) `research/oop-core-inventory-2026-12-10.md`: 110 page engines, each with what it does, its Python twin and how the
+twin is held to it. Before: one whole twin (`IshtiqaqEngine`), one in part (`IlalEngine`'s noun rules); after: 5 whole, 2 in part, 2 trainers
+only, 101 none (the naḥw side has none — `core_grammar/nahw` is still reserved). (2) **The Lāmiyya's four rules in Python**
+(`qissa_core/core_grammar/sarf/lamiyya.py`): `MudariQiyas` (R1), `MasdarQiyas` (R2), `MafalaBuilder` (R3), `HollowPassive` (R4) on
+`PassiveVowelRule` (the twin of `sjMajhul0`), each answer carrying its ledger anchor and page (`CITES` = `Lamiyya371.CITE`); `Lamiyya` puts
+them behind one object and counts the shelf against R1 (`shelf_r1`). (3) **The bāb lookup** (`sarf/bab.py`, the next twin by the inventory —
+every Form I rule and any future conjugator twin needs the shelf's recited bāb): `ShelfIndex` = `RootFinder.corpusIndex` (the build order,
+first lexicon key wins), `attested()` = `sjAttested` (the model verb named, else the wave-129 two vowels), `BabLookup` = `IlalEngine.babOf`
+(a paradigm stored in the passive names no bāb). No global state: an index is built from a content directory and handed in.
+- **Tests** (`qissa_core/tests/test_lamiyya.py`, 16): every probe of the ledger of kinds q / ms / mj / mf / bab (77) gives the verdict the ledger
+  stores; the page check's book examples and controls answer for answer; the shelf ≥ 98.6 %.
+- **The twins compared** — «v371-P — the OOP core's twins agree» (block «>>> v371-P» before «no JS errors on page»): the page enumerates
+  the shelf's inputs and answers, `tools/lamiyya_agree.py` (sibling of sarf_agree.py) answers the same inputs: R1 10,656 (every three-letter
+  root × the māḍī vowel × lāzim true / false / unknown), R2 9, R3 1,205 roots, R4 26,407 past cells, the vowel rule 21,961 present cells, the
+  bāb lookup 1,205 roots — **0 disagreements in every one at the first run** (pinned at 0, with floors); the shelf against R1 824 / 835 on both
+  sides, the same 11 roots. A rule added to `Lamiyya371`, `sjMajhul` or `IlalEngine.babOf` gets its Python twin the same day.
+- Found, not changed (page behaviour stays): R3 builds مَفْعَلَة of a doubled root without idghām (حبب → مَحْبَبَةٌ; the books: مَحَبَّة) — the twin
+  agrees with the page, for the hoca.
+
+**B · the Qawāʿid checker from the new feeders.** Measured on the dev head first (scratch `qw.js`: the page's own audit): seeded wrong sentences
+38 / 38 caught, the 18 book controls silent, the five grammar texts 21 alarms on 2,018 sentences (the v368-N ceiling is 22), the four negative
+texts of «the Qawaid engine» 0 on 1,166, the whole shelf 39 on 7,830. The audit let pass every one of the wrong sentences below — and the analyzer
+READS «بِاعَ» as a passive (sjMajhul builds it for recognition). `Qawaid371` (block «v371-P BEGIN/END (qawaid371)» right after «v368-N END»; a
+wrapper of `QawaidEngine.audit` after Qawaid368's, so the review never excuses these; `Qawaid371.off` switches it off) adds four CHECKS, each a
+ruling the book states without khilāf, cited verbatim at its printed page (the Ḥurūf course's convention), each with its own RULES entry and note:
+- `mudariOnly` — Mughnī: لَمْ «حرف جزم لنفي الْمُضَارع» (p. 365), لَنْ «حرف نصب وَنفي واستقبال» (p. 373), the sīn «يخْتَص بالمضارع» (p. 184), سَوْفَ
+  «مرادفة للسين» (p. 185): لَمْ / لَنْ / سَوْفَ ذَهَبَ ✗, سَذَهَبَ ✗ (only a word that is exactly سَ + the matched māḍī cell, no pronoun, a lemma not on سـ).
+- `qadFil` — Mughnī قد (p. 227) «فمختصة بِالْفِعْلِ الْمُتَصَرف الخبري الْمُثبت الْمُجَرّد من جازم وناصب وحرف تَنْفِيس»: قَدْ لَمْ / لَنْ / لَا / سَوْفَ / سَـ /
+  لَيْسَ / نِعْمَ / بِئْسَ ✗; the word right after قَدْ only, so the oath between them (قَدْ وَاللهِ أَوْطَأْتَ, Mughnī's shāhid) is silent.
+- `halIjab` — Mughnī هل (p. 456–458) «فَيمْتَنع نَحْو هَل زيدا ضربت», «وَيمْتَنع هَل لم يقم», «لَا تدخل على الشَّرْط وَلَا على إِن وَلَا على اسْم بعده فعل فِي
+  الِاخْتِيَار»: هَلْ لَمْ يَقُمْ ✗، هَلْ إِنَّ زَيْدًا قَائِمٌ ✗، هَلْ زَيْدًا ضَرَبْتَ ✗ — in prose; a verb carrying a pronoun is the ishtighāl the Talkhīṣ
+  allows (24:s5 «هَلْ زَيْدًا ضَرَبْتَهُ», now a control).
+- `majhulAlif` — the Lāmiyya «ولا يكون الألف إلا ساكناً» (p. 131) and lam:L790 (p. 158): a past passive written with a kasra / ḍamma before its alif
+  (بِاعَ، قُاتِلَ، اُخْتِارَ ✗); every dialect the commentary names turns the alif (بِيعَ، بُوعَ، the ishmām) — «لَيْتَ شَبَابًا بُوعَ» is a silent control.
+- **Measured after:** seeds 52 / 52 caught (+14), controls 18 + 17 silent, the grammar texts 21 / 2,018 (the ceiling not touched), the four negative
+  texts 0 / 1,166, the whole shelf 39 / 7,830 — **not one new alarm**. A first cut raised 5 on the shelf (the Talkhīṣ's ishtighāl; فَسَدَتْ / وَسَقَتْ, whose
+  fāʾ / wāw are their own; سَبَقُونَا read as سَـ + بَقُوا; a muʿallaqa's تُبْلِغَنِّي read as a noun) — the gates were narrowed until 0. Not added: the
+  Lāmiyya's R1–R3 (heard exceptions in the book: no «لا يجوز»), لَنْ's jazm and لَمْ's rafʿ (khilāf named by Mughnī itself), «قَدْ» before a noun (the ismiyya).
+- Check: «v371-P — the Qawāʿid checker from the new feeders» (cites verbatim at their pages, seeds, controls, and the shelf's 1,000+ sentences that hold a
+  trigger read by the new checks alone: 0 alarms, pinned). The v368-N ceiling (22) and «the Qawaid engine»'s zero on the negative texts stand as they were.
+
+**C · grammar notes from the Lāmiyya.** Searched first (content/grammar, 354): the hollow / فَاعَلَ passive (R4) is taught by `al-majhul-fil-kafiya`
+and `hollow-verbs`; مَفْعَلَة of abundance (R3) by `ism-al-zaman-wal-makan`; the tool noun by `ism-al-ala` — no note for those. Three notes added
+(`review: "pending-scholarly-review"`, explanation «ours — awaiting the hoca's review», every Lāmiyya quote verbatim at its line and printed page,
+story examples as the stories write them, en + tr in the notes' Turkish):
+- `lamiyya-mudari-ayn-qiyas` — the present's ʿayn by class (R1). Missing because `thulathi-mujarrad-babs` says the bāb «cannot be derived from the
+  letters» and names only bāb 3's throat condition; the Lāmiyya's qiyās (wāw fāʾ / yāʾ ʿayn / yāʾ lām / doubled lāzim → kasr; doubled transitive, wāw
+  ʿayn / lām → ḍamm; throat letter → fatḥ with its conditions; else either) was nowhere.
+- `lamiyya-masdar-qiyas` — the six qiyās maṣdar shapes and the meanings that move them (R2), with the khilāf (al-Farrāʾ against Sībawayh / al-Akhfash)
+  and Baḥraq's فَعَالَة-only view. Missing because `masdar` says the bare verb's maṣdar has «no rule to apply».
+- `lamiyya-fail-by-bab` — the doer's noun by the bāb (فَاعِل not from فَعُلَ; فَعْل / فَعِيل from فَعُلَ; فَعِل / أَفْعَل / فَعْلَان from the lāzim فَعِلَ; فَاعِل from
+  any verb when ḥudūth is meant; فَعِيل for مَفْعُول heard). Missing because `ism-fail` gives فَاعِل for every bare verb and the ṣifa notes call the
+  shapes heard.
+- Linked from 8 story tokens where the books state the same ruling (ʿIzzī 2:s2 يَسْأَلُ / يَمْنَعُ, 2:s4 يَفْعَلُ / حَسِبَ, 2:s5 يَفْعُلُ, 11:s5 وَفَعِيلٌ; Marāḥ
+  6:s1 وَمَصْدَرُ, 37:s1 الْفَعِيلِ — only their `grammar` lists, no text / vowel / iʿrāb touched) and from `relatedNotes` of thulathi-mujarrad-babs,
+  masdar, ism-fail, sifa-mushabbaha. Check «v371-P — the Lāmiyya's grammar notes». Inventory: 3 notes added, 0 irab / gloss hashes changed.
+- **For the hoca.** The three notes' wording; whether the qiyās of R1 should also be shown on the ʿIzzī's bāb lines in the reader; R3's doubled root
+  (مَحْبَبَة) above; the khilāf on «قَدْ لَا» (Mughnī's «الْمُثبت» is applied as categorical).
+
+**Round 2 · the conjugator's twin (v371-P, 2026-12-10).** `qissa_core/core_grammar/sarf/tasrif/` is the Python twin of `sarfDerive` (with
+`sarfDerive0/1/X`, `sjGemJazm334`, `sjLafifMafruq`, `sjSeatHamza` + `HamzaEngine.laterSeat`, `sjQalbTwo`, `nakilClass` / `sarfClassX`) and of what
+the Sarf lab draws for the passive (`conjMajhul368` → `MaqsudEngine.majhul` / `.seat` for Form I; the vowel rule over the sound augmented forms).
+One responsibility per class (`Endings`, `RootClassifier`, `FormIConjugator`, `AugmentedConjugator`, `NunOfVII`, `DoubledJussive`, `LafifMafruq`,
+`HamzatedAndLafif`, `HamzaSeat`, `TwoHamzas`, `MaqsudSeat`, `LabPassive`, behind `Conjugator`); the heard forms are `tasrif/heard.py` (generated once
+from `SJ_HEARD_X` — keep the two in step). Check «v371-P — the conjugator's twins agree» (`tools/tasrif_agree.py`): every root of the shelf
+`sarfClassX` classifies (2,348) × Form I's six bābs and II–X = 31,178 items (28,962 built, 20,706 with the lab's passive, 1.77 M cells), every key
+compared — **0 disagreements at the first run**, pinned at 0 (a deliberate break of one builder showed 3,542). Unit tests `test_tasrif.py` (12):
+the books' model verbs class by class, and the shelf's 2,025 stored paradigms rebuilt — 1,968 equal cell for cell, 56 by the seat / final-alif
+spellings the page's audit tolerates, 1 by اِدَّخَرَ / اِذَّخَرَ (both in Marāḥ L549). **The page's departures from the books are not copied silently:**
+`research/tasrif-hoca-v371.md` — the vowel rule's passive muḍāriʿ of the hollow (يُبِيَعُ; book يُبَاعُ, Maqṣūd L865), its passive māḍī of the nāqiṣ
+(رُمِى; book رُمِيَ, Maqṣūd L902), R3's مَحْبَبَة (book مَحَبَّة, Lāmiyya lam:L1129 p. 204); `PassiveVowelRule(page_compat=False)` and
+`MafalaBuilder(page_compat=False)` write the book's form, the default reproduces the page (the engines agent fixes the page). The inventory
+(`research/oop-core-inventory-2026-12-10.md`) is updated (whole twins 6, partial 4, none 98) and carries the plan for the first naḥw twin:
+`CaseEngine.claim` with `SignEngine.classify`, on the page's own rows, measured per token by rate371 and against the authored iʿrāb lines.
 
 ## v371-E2 — the owner's first set, round 2: what the gold showed, fixed by rule (2026-12-10)
 Measured on the owner's CHECKED gold of set 1 (content/eval/owner_sentences.jsonl, ibare-*, v371-R's second check applied; ibare-059#7 left out), the 85

@@ -25506,7 +25506,9 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
         let t0 = performance.now(); document.querySelector('.labrail [data-lab="jumla"]').click(); o.busy = !!document.querySelector('#jumlaOut .warm341');
         const done = () => { const x = document.getElementById('jumlaOut'); return x && x.querySelector('.vrow') && !x.querySelector('.warm341'); };
         while (!done() && performance.now() - t0 < 120000) await W(20);
-        o.first = Math.round(performance.now() - t0); o.firstWorst = worst(t0, performance.now());
+        /* (v371-T) the long-task entries reach the observer AFTER their task: the last task of the reading (the release's whole render, ~1 s at 4×)
+           was never in __lt367 when it was read at once, so «worst» missed it on both pages — read it once the observer has delivered */
+        const tDone = performance.now(); o.first = Math.round(tDone - t0); await W(250); o.firstWorst = worst(t0, tDone);
         o.scoreAfter = (document.getElementById('jumlaScore') || {}).textContent === '…'; o.scoreQueued = typeof Jumla367 !== 'undefined' && Jumla367.after === null;
         await W(1500);
         // 2 · a typed 12-word sentence: the skeleton, then the whole reading
@@ -25514,7 +25516,8 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
         let skel = 0, sawSkel = false; const mo = new MutationObserver(() => { if (!skel && out.querySelector('.w367')) { skel = performance.now(); sawSkel = true; } }); mo.observe(out, { childList: true, subtree: true });
         inp.value = S; t0 = performance.now(); inp.dispatchEvent(new Event('input'));
         while (!(out.querySelectorAll('.vrow').length === 12 && !out.querySelector('.warm341') && out.textContent.replace(/[\u064B-\u0652]/g, '').includes('التاريخ')) && performance.now() - t0 < 60000) await W(5);   /* (v368-N) the lab vowels a sentence typed bare before it reads it (Typed368), so the page shows «التَّارِيخِ»: the wait reads the letters */
-        const t1 = performance.now(); mo.disconnect(); o.skel = skel ? Math.round(skel - t0) : null; o.sawSkel = sawSkel; o.typedDone = t1 - t0 < 60000; o.typed = o.typedDone ? Math.round(t1 - t0) : null; o.typedWorst = o.typedDone ? worst(t0, t1) : null;
+        const t1 = performance.now(); mo.disconnect(); await W(250);   /* (v371-T) the last task's long-task entry, delivered after it */
+        o.skel = skel ? Math.round(skel - t0) : null; o.sawSkel = sawSkel; o.typedDone = t1 - t0 < 60000; o.typed = o.typedDone ? Math.round(t1 - t0) : null; o.typedWorst = o.typedDone ? worst(t0, t1) : null;
         const stepped = out.innerHTML; window.__QISSA_RENDER_SYNC = true; renderJumlaOut(); o.same = out.innerHTML === stepped; window.__QISSA_RENDER_SYNC = false;
         // 3 · the Harfler page
         conjState.lab = 'home'; renderLabBody(); await W(600); if (typeof Jana365 !== 'undefined') { t0 = performance.now(); Jana365.open(); const tj = await paint(); o.jana = Math.round(tj - t0); } else o.jana = null;
@@ -25551,6 +25554,16 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     const PIN = { root: 0, wazn: 0, jsOnly: 0, pyOnly: 0 };
     const over = Object.keys(PIN).filter(k => n(k) > PIN[k]);
     if (js.words.length < 30000 || cls.same < 10000 || over.length) throw new Error(sum + ' — over the pin: ' + JSON.stringify(over.map(k => [k, n(k), PIN[k], cls[k].slice(0, 4)])));
+  });
+  await check('v371-T — the remembered line readers: TaqdirEngine.fromLine and HadhfEngine.authored kept by the line\'s text give, for every token of the shelf, the answer the plain readers give — on the first call and on the remembered one — and a caller that adds to its copy changes nothing kept', async () => {
+    const r = await page.evaluate(() => { const H = HadhfEngine, T = TaqdirEngine, J = JSON.stringify, o = { n: 0, ghosts: 0, seats: 0, bad: [] };
+      for (const st of STORIES) for (const ch of st.chapters) for (const sen of ch.sentences) for (const t of sen.tokens) { const ar = t.irab && t.irab.ar; if (typeof ar !== 'string') continue; o.n++;
+        const a0 = J(H.authored0371.call(H, ar)), f0 = J(T.fromLine0371.call(T, t)), a1 = J(H.authored(ar)), a2 = H.authored(ar), f1 = J(T.fromLine(t)), f2 = T.fromLine(t);
+        if (a2) { o.seats++; a2.seats.push('x371'); } if (f2) { o.ghosts++; f2.text = 'x371'; }
+        if (a0 !== a1 || a0 !== J(H.authored(ar)) || f0 !== f1 || f0 !== J(T.fromLine(t))) { if (o.bad.length < 5) o.bad.push([st.id, ch.n, sen.id, ar.slice(0, 60)]); } }
+      return o; });
+    console.log('      ' + r.n + ' lines, ' + r.seats + ' with an unsaid seat, ' + r.ghosts + ' with a ghost');
+    if (r.bad.length || r.n < 90000 || r.ghosts < 1000) throw new Error(JSON.stringify(r));
   });
   // <<< v371-T
   // >>> v371-S (Lāmiyyat al-Afʿāl)
@@ -25743,6 +25756,210 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     console.log('      ' + need.length + ' units explained (ours), ' + (T.units.length - need.length) + ' keep the tercüme');
   });
   // <<< v371-X (alf371)
+  // >>> v371-F (Fawāʾid)
+  await check('v371-F — al-Jāmī\'s Fawāʾid joined to the Kāfiya: the source (851 pages, its header), the toc and every located row\'s ruling, examples, reasons and khilāf verbatim at their page, the Kāfiya statuses inherited, the counts pinned (located ≥ 41, applied ≥ 18 of them, ⚠ rows ≤ 0), every probe re-run here with its verdict unchanged; the Inṣāf map\'s mas\'alas exist; the «Neden?» proposals and the ML rows well-formed and marked; F1 (the fāʾ in the khabar of a conditional mubtadaʾ) and F2 (the seven heard maṣdars) on Jāmī\'s examples with their controls and the off switch; F1 / F2 change at most one story line', async () => {
+    const fsx = require('fs'), R = p => path.join(__dirname, '..', p), J = p => JSON.parse(fsx.readFileSync(R(p), 'utf8'));
+    const src = fsx.readFileSync(R('research/sources/fawaid-diyaiyya-jami-src.txt'), 'utf8'), bad = [];
+    if ((src.match(/^=== p\. \d+ /mg) || []).length !== 851 || !/^# الفوائد الضيائية شرح كافية ابن الحاجب .*\(كتاب 11370\).*كما هو$/.test(src.split('\n')[0])) throw new Error('the source: pages / header');
+    const pageText = {}; let cur = null; for (const l of src.split('\n')) { const m = /^=== p\. \d+ \((\d+:\d+)\) \[\] ===$/.exec(l); if (m) { cur = m[1]; pageText[cur] = ''; continue; } if (cur) pageText[cur] += l + '\n'; }
+    const at = (s, pg) => !!pageText[pg] && pageText[pg].includes(s);
+    const toc = J('content/rules/toc_fawaid.json'); for (const h of toc.sections) if (!at(h.line, h.page)) bad.push('toc ' + h.n);
+    const D = J('content/rules/coverage_fawaid.json'), K = new Map(J('content/rules/coverage_kafiya.json').entries.map(e => [e.id, e]));
+    if (D.review !== 'pending-scholarly-review' || !/11370/.test(D.edition) || !/owner/.test(D.edition)) bad.push('edition / review');
+    const C = {}; let loc = 0;
+    for (const r of D.rows) { const k = K.get(r.kafiya); if (!k || k.ar !== r.kafiya_ar || k.status !== r.kafiya_status) bad.push(r.id + ' kafiya'); if (!r.located) { if (r.status !== r.kafiya_status) bad.push(r.id + ' inherit'); continue; }
+      loc++; C[r.status] = (C[r.status] || 0) + 1; if (!at(r.rule, r.page)) bad.push(r.id + ' rule');
+      for (const x of r.examples) if (!at('(' + x.s + ')', x.page)) bad.push(r.id + ' ex'); for (const x of r.reasons.concat(r.khilaf)) if (!at(x.ar, x.page)) bad.push(r.id + ' reason'); }
+    for (const k of D.khilaf) { if (!at(k.ar, k.page)) bad.push('khilaf ' + k.page); }
+    for (const k of (D.khilaf_books || [])) { const o = {}; let c = null; for (const l of fsx.readFileSync(R(k.other.file), 'utf8').split('\n')) { const m = /^=== p\. \d+ \((\d+:\d+)\)/.exec(l); if (m) { c = m[1]; o[c] = ''; continue; } if (c) o[c] += l + '\n'; }
+      if (!at(k.jami.ar, k.jami.page) || !(o[k.other.page] || '').includes(k.other.ar)) bad.push('between the books ' + k.id); }
+    if ((D.khilaf_books || []).length < 1) bad.push('between the books: none');
+    // the Molla Câmî sheet placed at Jāmī's page by its Arabic quotes (measured 2026-12-10: 44 of 80; the sheet's order kept)
+    const mc = D.molla_cami || [], mcJ = mc.filter(m => m.page); if (mc.length !== 80 || mcJ.length < 44 || mcJ.some(m => !(m.page in pageText) || !m.quotes.some(q => q.pages.includes(m.page)))) bad.push('the Molla Câmî join');
+    const ins = new Set(J('content/rules/insaf_masail.json').masail.map(m => m.n)); for (const n of Object.values(J('tools/ledger/fawaid_khilaf_insaf.json').map)) if (!ins.has(n)) bad.push('insaf ' + n);
+    const il = J('content/rules/fawaid_ilal.json'); if (il.review !== 'pending-scholarly-review') bad.push('ilal review'); for (const x of il.rows) if (!at(x.ar, x.page) || x.status !== 'proposed') bad.push('ilal ' + x.id);
+    const ml = fsx.readFileSync(R('content/eval/fawaid_typed.jsonl'), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l));
+    for (const x of ml) if (x.by !== 'fawaid' || x.source.ledger !== 'coverage_fawaid.json' || x.review !== 'pending-scholarly-review' || !at('(' + x.text + ')', x.source.page)) bad.push('ml ' + x.id);
+    if (bad.length) throw new Error(bad.slice(0, 6).join(' | '));
+    // measured 2026-12-10 (v371-F): 131 rows, 41 located — applied 18 · noted 21 · not automatable 2 · ⚠ 0 (one hand probe misses: «خَيْرَ مَقْدَمٍ», for the hoca); 33 khilāf, 12 beside an Inṣāf mas'ala
+    if (loc < 41 || (C.applied || 0) < 18 || (C.warn || 0) > 0 || D.khilaf.length < 33 || ml.length < 36 || il.rows.length < 15) throw new Error('pins: ' + JSON.stringify([loc, C, D.khilaf.length, ml.length, il.rows.length]));
+    // every probe re-run: its verdict must be the stored one
+    const cache = J('tools/ledger/.fawaid-proof-cache.json'), hand = J('tools/ledger/fawaid_hand_probes.json').probes, srcE = require('./ledger/fawaid_probe_eval.js');
+    const ps = []; for (const r of D.rows) (r.examples || []).forEach((x, k) => { if (r.role) ps.push({ id: r.id + '#' + (k + 1), s: x.s, re: r.role }); });
+    const res = await page.evaluate(([s, ps, hand]) => { const Q = (0, eval)(s); const o = {}; for (const p of ps.concat(hand)) o[p.id] = Q.run(p).ok; return o; }, [srcE, ps, hand]);
+    const moved = Object.keys(res).filter(id => !!(cache.probes[id] || cache.hand[id] || {}).ok !== res[id]); if (moved.length) throw new Error('probe verdicts moved: ' + moved.slice(0, 6).join(' | '));
+    // the two rules on Jāmī's examples, their controls, the off switch, and the shelf
+    const r = await page.evaluate(() => { const L = (s, w) => { const rows = SentenceAnalyzer.analyze(s); const i = rows.findIndex(x => stripAr(x.w).replace(/[^ء-ي]/g, '') === w); return i < 0 ? 'NO ' + w : (Murib.line(rows, i) || {}).ar; };
+      const o = { f1: [L('الَّذِي يَأْتِينِي فَلَهُ دِرْهَمٌ', 'فله'), L('الَّذِي فِي الدَّارِ فَلَهُ دِرْهَمٌ', 'فله'), L('كُلُّ رَجُلٍ يَأْتِينِي فَلَهُ دِرْهَمٌ', 'فله')],
+        f1c: [L('زَيْدٌ فَلَهُ دِرْهَمٌ', 'فله'), L('جَاءَ الَّذِي أَكْرَمَنِي فَشَكَرْتُهُ', 'فشكرته'), L('الَّذِي تَجَلَّى فِيهِ عَجْزُهُ', 'فيه')],
+        f2: [L('حَمْدًا وَشُكْرًا', 'حمدا'), L('عَجَبًا', 'عجبا'), L('خَيْبَةً لَهُ', 'خيبة')], f2c: [L('حَمِدْتُ اللَّهَ حَمْدًا', 'حمدا'), L('رَأَيْتُ عَجَبًا', 'عجبا')] };
+      Fawaid371.off = true; o.off = [L('الَّذِي يَأْتِينِي فَلَهُ دِرْهَمٌ', 'فله'), L('عَجَبًا', 'عجبا')]; Fawaid371.off = false;
+      let n = 0; const H = x => stripAr(String(x || '')).replace(/[^ء-ي]/g, '');
+      for (const st of STORIES) { let chs; try { chs = st.chapters; } catch (e) { continue; } if (!Array.isArray(chs)) continue; for (const ch of chs) for (const sen of (ch.sentences || [])) { const t = sen.tokens || [];
+        const bs = t.map(x => H(x.s && x.s.full)); if (!(bs.some(b => /^(و)?(الذي|التي|الذين|اللذان|اللتان|كل)$/.test(b)) && bs.some(b => /^ف/.test(b))) && !bs.some(b => /^[وف]?(سقيا|رعيا|خيبة|جدعا|حمدا|شكرا|عجبا)$/.test(b))) continue;
+        let rows; try { rows = SentenceAnalyzer.analyze(t.map(x => x.s.full + (x.punctAfter || '')).join(' ')); } catch (e) { continue; } if (rows.length !== t.length) continue;
+        rows.forEach((x, i) => { let l = null; try { l = Murib.line(rows, i); } catch (e) {} if (l && l.f371) n++; }); } }
+      o.shelf = n; return o; });
+    const fa = /الْفَاءُ زَائِدَةٌ فِي خَبَرِ الْمُبْتَدَإِ لِتَضَمُّنِهِ مَعْنَى الشَّرْطِ/, ms = /^مَفْعُولٌ مُطْلَقٌ لِفِعْلٍ مَحْذُوفٍ وُجُوبًا/;
+    if (!r.f1.every(x => fa.test(x)) || r.f1c.some(x => fa.test(x)) || !r.f2.every(x => ms.test(x)) || r.f2c.some(x => /مَحْذُوفٍ وُجُوبًا سَمَاعًا/.test(x)) || fa.test(r.off[0]) || /سَمَاعًا/.test(r.off[1]))
+      throw new Error('the rules: ' + JSON.stringify(r).slice(0, 600));
+    // measured 2026-12-10: F1 changes one story line (qisas-al-nabiyyin-1:4:s10 «فَهُوَ», which its author reads the same way), F2 none
+    if (r.shelf > 1) throw new Error('the rules reach more story lines than measured: ' + r.shelf);
+    console.log(`      ${loc} of ${D.rows.length} rows located: applied ${C.applied} · noted ${C.noted || 0} · n/a ${C['not-automatable'] || 0}; ${D.khilaf.length} khilāf; ${Object.keys(res).length} probes re-run; F1/F2 on the shelf: ${r.shelf}`);
+  });
+  // <<< v371-F (Fawāʾid)
+  // >>> v371-D — the design pass
+  await check('v371-D — the design pass: the Ḥurūf course page (the guide folded, a legend of the three states with their counts, every particle a tile with a bar of its senses by state and a full label) and a lesson (the form\'s tile, our explanation tagged on its own line, Mughnī\'s lines with their page under their own right edge, the shelf in four numbers, every sense a fold with its state\'s dot — the same senses, examples and check) at 390 px in tr and en with every control ≥ 44 px and nothing wider than the screen; the Alfiyya unit\'s Arabic inside our explanation isolated with the text unchanged; Settings → About carries the copyright in tr and en', async () => {
+    await page.waitForFunction(() => typeof BODY341 === 'undefined' || BODY341.ready(), null, { timeout: 300000 });
+    const vp0 = page.viewportSize(); await page.setViewportSize({ width: 390, height: 844 });
+    const r = await page.evaluate(async () => { const o = { bad: [] }, w = ms => new Promise(f => setTimeout(f, ms)), keepL = state.uiLang, keepLab = conjState.lab;
+      const meas = name => { const vw = document.documentElement.clientWidth; if (document.documentElement.scrollWidth > vw + 1) o.bad.push(name + ': page wide');
+        (document.getElementById('h371') || sheetInner).querySelectorAll('button, summary, [role=button]').forEach(el => { const q = el.getBoundingClientRect(); if (!q.width || !q.height || el.closest('details:not([open]) > :not(summary)')) return;
+          if (q.height < 43.5) o.bad.push(name + ': small ' + (el.id || el.className || el.tagName) + ' ' + Math.round(q.height)); if (q.right > vw + 1) o.bad.push(name + ': wide ' + (el.className || el.tagName)); }); };
+      const D = Huruf371.data();
+      for (const l of ['tr', 'en']) { state.uiLang = l; closeSheet(); Huruf371.open(); await w(300); const h = document.getElementById('h371'); meas('course-' + l);
+        const tiles = [...h.querySelectorAll('.iz-units [data-h371]')];
+        o['course_' + l] = { guide: !!h.querySelector('details.d371-guide:not([open])'), leg: h.querySelectorAll('.d371-leg li').length, legN: [...h.querySelectorAll('.d371-leg b')].map(b => +b.textContent.replace(/\D/g, '')),
+          tiles: tiles.length, bars: tiles.filter(b => b.querySelector('.d371-mix i')).length, withS: tiles.filter(b => D.byId.get(b.dataset.h371).senses.length).length, labels: tiles.filter(b => (b.getAttribute('aria-label') || '').includes(D.byId.get(b.dataset.h371).form)).length };
+        const x = D.units.find(u => u.senses.length >= 8 && u.senses.some(s => s.ex.length)); Huruf371.unitId = x.id; renderLabBody(); await w(250); const un = document.querySelector('#h371.iz-unit'); meas('lesson-' + l);
+        const pend = un.querySelector(':scope > .iz-mean > .iz-pend'), mean = un.querySelector(':scope > .iz-mean');
+        const q = un.querySelector('.d371-q'), qa = q && q.querySelector('.h371-ar').getBoundingClientRect(), qs = q && q.querySelector('.d371-src').getBoundingClientRect();
+        o['lesson_' + l] = { tile: !!un.querySelector('.d371-tile.h371-big'), folds: un.querySelectorAll('details.h371-s.d371-s').length, senses: x.senses.length, open: un.querySelectorAll('details.h371-s[open]').length,
+          ex: un.querySelectorAll('[data-h371-open]').length, exN: x.senses.reduce((a, s) => a + s.ex.length, 0), stats: un.querySelectorAll('.d371-stats li').length,
+          dots: [...un.querySelectorAll('details.d371-s > summary > i')].filter(i => getComputedStyle(i).backgroundColor !== 'rgba(0, 0, 0, 0)').length,
+          pendOwnLine: !!pend && getComputedStyle(pend).display === 'block' && pend.getBoundingClientRect().top >= mean.getBoundingClientRect().top + 10,
+          srcRight: q ? Math.abs(qa.right - qs.right) <= 2 : false, text: mean.firstChild && mean.textContent.startsWith(x[l]) };
+        Huruf371.unitId = null; }
+      // the Alfiyya unit: our explanation's Arabic isolated, the text unchanged
+      state.uiLang = 'tr'; closeSheet(); Alfiyya358.open('U10'); await w(400); const au = document.querySelector('#alf358.iz-unit'), t = AlfText371.data().units[au.dataset.unit];
+      const sum = au.querySelector('.alf371-sum'); o.alf = { iso: au.querySelectorAll('.alf371-sum .d371-a, .alf371-x .iz-mean .d371-a').length, same: !!sum && sum.textContent.startsWith(t.sum.tr),
+        bidi: [...au.querySelectorAll('.d371-a')].every(s => getComputedStyle(s).unicodeBidi === 'isolate' && s.lang === 'ar') };
+      // Settings → About
+      o.about = {}; for (const l of ['tr', 'en']) { state.uiLang = l; closeSheet(); openDoorSettings340(); await w(100); const a = document.getElementById('about371'); o.about[l] = a ? a.textContent.replace(/\s+/g, ' ').trim() : ''; }
+      state.uiLang = keepL; conjState.lab = keepLab; closeSheet(); return o; });
+    if (vp0) await page.setViewportSize(vp0);
+    const J = JSON.stringify, D = r.course_tr;
+    if (r.bad.length) throw new Error('layout: ' + r.bad.slice(0, 6).join(' | '));
+    for (const l of ['tr', 'en']) { const c = r['course_' + l], u = r['lesson_' + l];
+      if (!c.guide || c.leg !== 3 || c.legN.reduce((a, b) => a + b, 0) < 389 || c.tiles < 101 || c.bars !== c.withS || c.withS < 90 || c.labels !== c.tiles) throw new Error('the course page ' + l + ': ' + J(c));
+      if (!u.tile || u.folds !== u.senses || u.open !== 1 || u.ex !== u.exN || u.stats !== 4 || u.dots !== u.senses || !u.pendOwnLine || !u.srcRight || !u.text) throw new Error('the lesson ' + l + ': ' + J(u)); }
+    if (!(r.alf.iso >= 1) || !r.alf.same || !r.alf.bidi) throw new Error('the Alfiyya explanation: ' + J(r.alf));
+    if (!/Qissa © 2026 Mehmet Beyazıt Mete \(baselaisez\)\. Tüm hakları saklıdır\./.test(r.about.tr) || !/müelliflerinindir/.test(r.about.tr) || !/^About ?Qissa © 2026 Mehmet Beyazıt Mete \(baselaisez\)\. All rights reserved\./.test(r.about.en) || !/publishers/.test(r.about.en)) throw new Error('About: ' + J(r.about));
+    console.log(`      course: ${D.tiles} tiles, legend ${D.legN.join(' / ')}; lesson: ${r.lesson_tr.folds} folds, ${r.lesson_tr.ex} examples; Alfiyya U10: ${r.alf.iso} Arabic runs isolated`);
+  });
+  // <<< v371-D — the design pass
+  // >>> v371-P (the OOP core's twins)
+  await check('v371-P — the OOP core\'s twins agree: the Lāmiyya\'s R1–R4 (Lamiyya371), the passive vowel rule (sjMajhul) and the bāb lookup (IlalEngine.babOf) against qissa_core/core_grammar/sarf/lamiyya.py and bab.py (tools/lamiyya_agree.py) on the shelf\'s own inputs — every root × māḍī vowel × lāzim, every root, every stored past and present cell — and the shelf against R1 counted the same on both sides', async () => {
+    const js = await page.evaluate(() => { const L = Lamiyya371, roots = new Map(), past = new Set(), pres = new Set();
+      for (const v of RootFinder.corpusIndex()) { if (!v.root) continue; roots.set(IlalEngine.rootKey(v.root), v.root); const m = v.m || {};
+        for (const c of (Array.isArray(m.mazi) ? m.mazi : [])) if (c) past.add(c); for (const c of (Array.isArray(m.mudari) ? m.mudari : [])) if (c) pres.add(c); }
+      const R = [...roots.values()].sort(), inp = { r1: [], r2: [], r3: R, r4: [...past].sort(), pv: [...pres].sort(), bab: R };
+      for (const r of R.filter(r => L.rs(r))) for (const m of ['a', 'i', 'u']) for (const lz of [true, false, null]) inp.r1.push([r, m, lz]);
+      for (const m of ['a', 'i', 'u']) for (const lz of [true, false, null]) inp.r2.push([m, lz]);
+      const q1 = a => a ? a.babs.join(',') + '|' + a.also.join(',') + '|' + a.id + '|' + a.rule + '|' + a.unless.join(',') : null;
+      const q2 = a => a ? a.shapes.join('/') + '|' + a.id + '|' + a.unless.join(',') : null;
+      const got = { r1: inp.r1.map(([r, m, lz]) => q1(L.qiyas(r, { mazi: m, lazim: lz }))), r2: inp.r2.map(([m, lz]) => q2(L.masdar({ mazi: m, lazim: lz }))),
+        r3: inp.r3.map(r => { const d = L.mafala(r); return d ? d.out : null; }), r4: inp.r4.map(c => L.majhul(c, true)), pv: inp.pv.map(c => sjMajhul(c, false)),
+        bab: inp.bab.map(r => (IlalEngine.babOf(r) || []).map(x => [x.bab, x.mazi, x.mudari])) };
+      const S = L.shelf(); return { inp, got, shelf: { n: S.r1.n, agree: S.r1.agree, contra: S.r1.contra.map(c => c.root + '|' + c.bab).sort() } }; });
+    const py = require('node:child_process').spawnSync('python3', ['tools/lamiyya_agree.py'], { cwd: path.resolve(__dirname, '..'), input: JSON.stringify(js.inp), encoding: 'utf8', maxBuffer: 1 << 28 });
+    if (py.status !== 0) throw new Error('tools/lamiyya_agree.py: ' + (py.stderr || '').slice(-400));
+    const P = JSON.parse(py.stdout), res = {};
+    for (const k of ['r1', 'r2', 'r3', 'r4', 'pv', 'bab']) { const d = []; js.got[k].forEach((a, i) => { if (JSON.stringify(a) !== JSON.stringify(P[k][i])) d.push([js.inp[k][i], a, P[k][i]]); }); res[k] = { n: js.got[k].length, diff: d }; }
+    const sum = Object.entries(res).map(([k, v]) => k + ' ' + v.n + (v.diff.length ? ' (' + v.diff.length + ' differ)' : '')).join(', ') + '; the shelf against R1: page ' + js.shelf.agree + '/' + js.shelf.n + ', Python ' + P.shelf.agree + '/' + P.shelf.n;
+    console.log('      ' + sum);
+    // measured 2026-12-10 (v371-P): r1 10,656 · r2 9 · r3 1,205 · r4 26,407 · pv 21,961 · bab 1,205 inputs — 0 disagreements in each; the shelf 824 / 835 on both sides, the same 11 roots
+    const PIN = { r1: 0, r2: 0, r3: 0, r4: 0, pv: 0, bab: 0 }, FLOOR = { r1: 10000, r2: 9, r3: 1200, r4: 26000, pv: 21000, bab: 1200 };
+    const over = Object.keys(PIN).filter(k => res[k].diff.length > PIN[k] || res[k].n < FLOOR[k]);
+    if (over.length) throw new Error(sum + ' — over the pin / under the floor: ' + JSON.stringify(over.map(k => [k, res[k].n, res[k].diff.slice(0, 3)])));
+    if (js.shelf.n !== P.shelf.n || js.shelf.agree !== P.shelf.agree || JSON.stringify(js.shelf.contra) !== JSON.stringify(P.shelf.contra) || js.shelf.n < 835) throw new Error('the shelf against R1: ' + JSON.stringify([js.shelf, P.shelf]));
+  });
+  await check('v371-P — the conjugator\'s twins agree: every root of the shelf that sarfClassX classifies, through Form I\'s six bābs and Forms II–X, built by sarfDerive (every key: the fourteen ṣīghas, the governed cells, the participles, the maṣdar, the wazn, the note, the alternatives) and the passive the Sarf lab draws (conjMajhul368\'s two lists), against qissa_core/core_grammar/sarf/tasrif (tools/tasrif_agree.py)', async () => {
+    const os = require('node:os'), tmp = path.join(process.env.SMOKE_TRACE_DIR || os.tmpdir(), 'tasrif371-' + process.pid + '.jsonl');
+    const roots = await page.evaluate(() => { const s = new Set(); for (const st of STORIES) for (const e of Object.values(st.glossary || {})) if (e && typeof e.root === 'string' && e.root.trim()) s.add(e.root.trim()); return [...s].sort(); });
+    const fd = fs.openSync(tmp, 'w'); let n = 0;
+    for (let i = 0; i < roots.length; i += 150) {
+      const lines = await page.evaluate(rs => { const out = [], FORMS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'X'];
+        const lab = (cls, form, r) => { let pm = null, pu = null;   // conjMajhul368's two lists, without the HTML
+          try { if (!cls || !cls.rs || !r || !Array.isArray(r.mazi) || !Array.isArray(r.mudari)) return null;
+            if (form === 'I') { const pj = MaqsudEngine.majhul({ root: cls.rs.join(' '), cls: cls.type || 'sound' }, r); pm = pj && pj.mz; pu = pj && pj.md; }
+            else if (cls.type === 'sound' && !cls.x) { const hm = sjMajhul(r.mazi[0], true), hu = sjMajhul(r.mudari[0], false);
+              if (hm && hu && /َ$/.test(hm) && /^ي[ً-ْ]*ُ/.test(hu.normalize('NFC')) && /ُ$/.test(hu)) { pm = sjMazi14(hm.replace(/َ$/, '')); pu = sjMudari14('ُ', hu.normalize('NFC').replace(/^يُ/, '').replace(/ُ$/, '')); } }
+            if (!Array.isArray(pm) || !Array.isArray(pu) || pm.length !== 14 || pu.length !== 14 || pm.some(x => !x) || pu.some(x => !x)) return null;
+            return [pm, pu]; } catch (e) { return null; } };
+        for (const root of rs) { let cls = null; try { cls = sarfClassX({ root }); } catch (e) { cls = null; } if (!cls) continue;
+          for (const form of FORMS) for (const bab of (form === 'I' ? [1, 2, 3, 4, 5, 6] : [1])) { let d; try { d = sarfDerive(cls, form, bab); } catch (e) { d = { ok: false, reason: 'THROW ' + e.message }; }
+            out.push(JSON.stringify({ root, form, bab, d, p: d && d.ok ? lab(cls, form, d) : null })); } }
+        return out; }, roots.slice(i, i + 150));
+      fs.writeSync(fd, lines.join('\n') + '\n'); n += lines.length; }
+    fs.closeSync(fd);
+    const py = require('node:child_process').spawnSync('python3', ['tools/tasrif_agree.py', tmp], { cwd: path.resolve(__dirname, '..'), encoding: 'utf8', maxBuffer: 1 << 26 });
+    try { if (!process.env.SMOKE_TRACE) fs.unlinkSync(tmp); } catch (e) {}
+    if (py.status !== 0) throw new Error('tools/tasrif_agree.py: ' + (py.stderr || '').slice(-400));
+    const R = JSON.parse(py.stdout);
+    console.log(`      ${roots.length} roots, ${R.n} (root, form, bāb) items: the same ${R.same}, differ ${R.differ}`);
+    // measured 2026-12-10 (v371-P, round 2): 2,348 roots, 31,178 items (28,962 built, 20,706 with the lab's passive; 1.77 M cells) — 0 disagreements at the
+    // first run; pinned at 0. Where the page departs from the books the twin reproduces it (page_compat) and research/tasrif-hoca-v371.md names the book's form.
+    if (R.differ > 0 || R.n < 31000) throw new Error('differ ' + R.differ + ' of ' + R.n + ': ' + JSON.stringify(R.by_key) + ' ' + JSON.stringify(R.first.slice(0, 3)));
+  });
+  await check('v371-P — the Qawāʿid checker from the new feeders: Mughnī\'s لَمْ / لَنْ / السِّين / سَوْفَ before a māḍī, قَدْ and هَلْ out of their domain, the Lāmiyya\'s past passive written with a vowel before its alif — every cite verbatim at its printed page, every seeded wrong sentence caught, every book control silent, and no alarm of the new checks on any authored sentence of the shelf', async () => {
+    const fsx = require('fs'), R = p => path.join(__dirname, '..', p);
+    const SRC = { mughni: fsx.readFileSync(R('research/sources/mughni-al-labib-src.txt'), 'utf8').split('\n'), lamiyya: fsx.readFileSync(R('research/sources/lamiyyat-al-afal-bahraq-src.txt'), 'utf8').split('\n') };
+    const printedAt = (L, k) => { for (let j = k; j >= 0; j--) { const m = /^=== p\. \d+ \((\d+)\)/.exec(L[j]); if (m) return +m[1]; } return null; };
+    const r = await page.evaluate(() => {
+      const run = s => { let rows = []; try { rows = SentenceAnalyzer.analyze(s); } catch (e) {} let a = { violations: [], checks: [] }; try { a = QawaidEngine.audit(rows); } catch (e) {} return a; };
+      const o = { checks: Object.entries(Qawaid371.CHECKS).map(([k, c]) => { const R = QawaidEngine.RULES[c.rule] || {}; return { k, cite: c.cite, gate: !!c.gate, rule: !!(R.ar && R.en && R.tr), note: !!GRAMMAR[R.note] }; }) };
+      o.seeds = Qawaid371.SEEDS.map(s => { const a = run(s.ar); return [s.ar, s.rule, a.violations.some(v => v.rule === s.rule)]; });
+      o.inSeeds = Qawaid371.SEEDS.every(s => QawaidEngine.SEEDS.some(x => x.ar === s.ar && x.rule === s.rule));
+      o.ctrl = Qawaid371.CONTROLS.map(s => [s, run(s).violations.map(v => v.rule + ':' + v.w)]);
+      // the shelf: every authored sentence that holds a trigger (the particle, a vowel before an alif, a سَـ on a word whose lemma lacks it), read
+      // by the analyzer and handed to the new checks alone — the whole audit's ceilings stay with «v368-N» and «the Qawaid engine»
+      const T = /(^| )[وف]?(لم|لن|سوف|قد|هل)( |$)/, bare = w => stripAr(String(w || '')).replace(/[^ء-ي ]/g, '');
+      let n = 0, cand = 0; const fa = [];
+      for (const st of STORIES) st.chapters.forEach(ch => ch.sentences.forEach(sen => { n++; const full = sen.tokens.map(t => t.s.full).join(' '), b = bare(full);
+        const sin = sen.tokens.some(t => /^[وف]?سَ/.test(String(t.s.full || '').normalize('NFC')) && (st.glossary[t.lex] || {}).pos === 'verb');
+        if (!T.test(b) && !/[ُِ]ا(?![ًٌٍَُِّْ])/.test(full.normalize('NFC')) && !sin) return; cand++;
+        let rows; try { rows = SentenceAnalyzer.analyze(full); } catch (e) { return; }
+        const a = Qawaid371.extra(rows, { checks: [], violations: [], passed: 0, rules: [] }); (a.violations || []).forEach(v => fa.push(st.id + ' ' + ch.n + ':' + sen.id + ' ' + v.rule + ' ' + v.w)); }));
+      o.n = n; o.cand = cand; o.fa = fa; return o; });
+    const bad = [];
+    for (const c of r.checks) { if (!c.gate || !c.rule || !c.note || !c.cite.length) bad.push(c.k + ' gate / rule / note');
+      for (const [book, text, pg] of c.cite) { const L = SRC[book], k = L ? L.findIndex(l => l.includes(text)) : -1; if (k < 0) bad.push(c.k + ' cite not verbatim: ' + text.slice(0, 30)); else if (printedAt(L, k) !== pg) bad.push(c.k + ' cite page ' + pg + ' ≠ ' + printedAt(L, k)); } }
+    const missed = r.seeds.filter(s => !s[2]), loud = r.ctrl.filter(c => c[1].length);
+    if (missed.length || !r.inSeeds) bad.push('seeds not caught: ' + JSON.stringify(missed));
+    if (loud.length) bad.push('book controls raise an alarm: ' + JSON.stringify(loud));
+    console.log(`      ${r.checks.length} checks; seeds ${r.seeds.length - missed.length}/${r.seeds.length} caught; controls ${r.ctrl.length - loud.length}/${r.ctrl.length} silent; the shelf: ${r.cand} of ${r.n} sentences hold a trigger, alarms ${r.fa.length}`);
+    // measured 2026-12-10 (v371-P): 4 checks, 14 seeds caught, 17 controls silent; the shelf's sentences with a trigger raise 0 alarms of the new checks (a first
+    // cut raised 5 — the Talkhīṣ's «هَلْ زَيْدًا ضَرَبْتَهُ» (ishtighāl), فَسَدَتْ / وَسَقَتْ (their own fāʾ / wāw), سَبَقُونَا read as سَـ + بَقُوا, a muʿallaqa's تُبْلِغَنِّي read as a noun — the gates were narrowed, the pin is 0)
+    if (r.checks.length < 4 || r.seeds.length < 14 || r.ctrl.length < 17 || r.cand < 1000 || r.fa.length > 0) bad.push('pins: ' + JSON.stringify({ checks: r.checks.length, seeds: r.seeds.length, ctrl: r.ctrl.length, cand: r.cand, fa: r.fa.slice(0, 6) }));
+    if (bad.length) throw new Error(bad.slice(0, 6).join(' | '));
+  });
+  await check('v371-P — the Lāmiyya\'s grammar notes: the present\'s middle vowel by qiyās, the bare verb\'s maṣdar by qiyās, the doer\'s noun by the bāb — every quote verbatim at its line and printed page, every story example the sentence as the story writes it, en + tr, pending review, linked from the stories\' tokens and from the neighbouring notes', async () => {
+    const fsx = require('fs'), R = p => path.join(__dirname, '..', p), J = p => JSON.parse(fsx.readFileSync(R(p), 'utf8'));
+    const L = fsx.readFileSync(R('research/sources/lamiyyat-al-afal-bahraq-src.txt'), 'utf8').split('\n');
+    const printedAt = k => { for (let j = k; j >= 0; j--) { const m = /^=== p\. \d+ \((\d+)\)/.exec(L[j]); if (m) return +m[1]; } return null; };
+    const IDS = { 'lamiyya-mudari-ayn-qiyas': ['thulathi-mujarrad-babs'], 'lamiyya-masdar-qiyas': ['masdar'], 'lamiyya-fail-by-bab': ['ism-fail', 'sifa-mushabbaha'] }, bad = [], linked = {};
+    for (const dir of ['content/samples']) for (const pkg of fsx.readdirSync(R(dir))) { const cd = R(dir + '/' + pkg + '/chapters'); if (!fsx.existsSync(cd)) continue;
+      for (const f of fsx.readdirSync(cd)) { const ch = JSON.parse(fsx.readFileSync(path.join(cd, f), 'utf8')); for (const s of ch.sentences) for (const t of s.tokens) for (const g of (t.grammar || [])) if (IDS[g]) linked[g] = (linked[g] || 0) + 1; } }
+    for (const [id, from] of Object.entries(IDS)) { const n = J('content/grammar/' + id + '.json');
+      if (n.review !== 'pending-scholarly-review' || n.group !== 'sarf' || !n.title.ar || !n.title.en || !n.title.tr || !n.explanation.en || !n.explanation.tr || !/hoca/.test(n.explanation.en + n.explanation.tr)) bad.push(id + ' fields / review');
+      let lam = 0, sto = 0;
+      for (const x of n.examples) { if (!x.en || !x.tr) bad.push(id + ' example en/tr');
+        const m = /^lamiyyat-al-afal-bahraq-src\.txt:(\d+) \(ص (\d+)\)$/.exec(x.source || '');
+        if (m) { lam++; if (!L[+m[1] - 1].includes(x.ar)) bad.push(id + ' quote not at line ' + m[1]); if (printedAt(+m[1] - 1) !== +m[2]) bad.push(id + ' page ' + m[2] + ' ≠ ' + printedAt(+m[1] - 1)); }
+        else if (x.sourceStory) { sto++; const ch = J('content/samples/' + x.sourceStory + '/chapters/' + x.chapter + '.json'), s = ch.sentences.find(y => y.id === x.sentence); if (!s || s.tokens.map(t => t.surface.full).join(' ') !== x.ar) bad.push(id + ' story example ' + x.sourceStory + ' ' + x.chapter + ':' + x.sentence); }
+        else bad.push(id + ' example without a source'); }
+      if (lam < 5 || sto < 1) bad.push(id + ' quotes ' + lam + ' / story examples ' + sto);
+      if (!linked[id]) bad.push(id + ' linked from no token');
+      for (const f of from) if (!(J('content/grammar/' + f + '.json').relatedNotes || []).includes(id)) bad.push(f + ' does not point to ' + id); }
+    const pg = await page.evaluate(ids => ids.map(id => !!(GRAMMAR[id] && GRAMMAR[id].title && GRAMMAR[id].title.ar)), Object.keys(IDS));
+    if (pg.some(x => !x)) bad.push('the page lacks a note: ' + JSON.stringify(pg));
+    // measured 2026-12-10 (v371-P): 3 notes, 26 examples (21 quotes of the Lāmiyya, 5 story sentences), linked from 8 tokens (ʿIzzī 2:s2, 2:s4, 2:s5, 11:s5; Marāḥ 6:s1, 37:s1)
+    if (Object.values(linked).reduce((a, b) => a + b, 0) < 8) bad.push('tokens linked: ' + JSON.stringify(linked));
+    if (bad.length) throw new Error(bad.slice(0, 6).join(' | '));
+    console.log('      3 notes; tokens linked ' + JSON.stringify(linked));
+  });
+  // <<< v371-P (the OOP core's twins)
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
   });
