@@ -20481,3 +20481,27 @@ The owner (2026-12-10): «Turkish/English explanatories for Huruf al-Ma'ni and A
   Alfiyya texts ≈ 206 KB raw, the 64 lessons, the story links and questions, the Iẓhār texts); app.js 7,052,108 → 7,059,163 B raw, 2,054,141 → 2,056,102 B
   gzip (+2.0 KB). «v358 — speed: the Alfiyya course» passed here under load 5–7 (course page 58 ms / 132, unit 108 ms / 125): the unit now parses
   ALFTEXT371 on its first open and adds one block per run — to be read again on a quiet machine.
+
+## v371-P — the OOP core in step with the engines, the Qawāʿid checker from the new feeders, the Lāmiyya's notes (tag `p371`)
+
+The owner's list (2026-12-10): «OOP's and qawaid engines», «Grammar notes». Worktree `qissa-oop` (tmp/p371), scratch `…/scratchpad/v371/p/`
+(PROGRESS.md is the trace).
+
+**A · the OOP core.** (1) `research/oop-core-inventory-2026-12-10.md`: 110 page engines, each with what it does, its Python twin and how the
+twin is held to it. Before: one whole twin (`IshtiqaqEngine`), one in part (`IlalEngine`'s noun rules); after: 5 whole, 2 in part, 2 trainers
+only, 101 none (the naḥw side has none — `core_grammar/nahw` is still reserved). (2) **The Lāmiyya's four rules in Python**
+(`qissa_core/core_grammar/sarf/lamiyya.py`): `MudariQiyas` (R1), `MasdarQiyas` (R2), `MafalaBuilder` (R3), `HollowPassive` (R4) on
+`PassiveVowelRule` (the twin of `sjMajhul0`), each answer carrying its ledger anchor and page (`CITES` = `Lamiyya371.CITE`); `Lamiyya` puts
+them behind one object and counts the shelf against R1 (`shelf_r1`). (3) **The bāb lookup** (`sarf/bab.py`, the next twin by the inventory —
+every Form I rule and any future conjugator twin needs the shelf's recited bāb): `ShelfIndex` = `RootFinder.corpusIndex` (the build order,
+first lexicon key wins), `attested()` = `sjAttested` (the model verb named, else the wave-129 two vowels), `BabLookup` = `IlalEngine.babOf`
+(a paradigm stored in the passive names no bāb). No global state: an index is built from a content directory and handed in.
+- **Tests** (`qissa_core/tests/test_lamiyya.py`, 16): every probe of the ledger of kinds q / ms / mj / mf / bab (77) gives the verdict the ledger
+  stores; the page check's book examples and controls answer for answer; the shelf ≥ 98.6 %.
+- **The twins compared** — «v371-P — the OOP core's twins agree» (block «>>> v371-P» before «no JS errors on page»): the page enumerates
+  the shelf's inputs and answers, `tools/lamiyya_agree.py` (sibling of sarf_agree.py) answers the same inputs: R1 10,656 (every three-letter
+  root × the māḍī vowel × lāzim true / false / unknown), R2 9, R3 1,205 roots, R4 26,407 past cells, the vowel rule 21,961 present cells, the
+  bāb lookup 1,205 roots — **0 disagreements in every one at the first run** (pinned at 0, with floors); the shelf against R1 824 / 835 on both
+  sides, the same 11 roots. A rule added to `Lamiyya371`, `sjMajhul` or `IlalEngine.babOf` gets its Python twin the same day.
+- Found, not changed (page behaviour stays): R3 builds مَفْعَلَة of a doubled root without idghām (حبب → مَحْبَبَةٌ; the books: مَحَبَّة) — the twin
+  agrees with the page, for the hoca.

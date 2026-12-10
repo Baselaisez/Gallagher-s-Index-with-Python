@@ -25743,6 +25743,33 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     console.log('      ' + need.length + ' units explained (ours), ' + (T.units.length - need.length) + ' keep the tercüme');
   });
   // <<< v371-X (alf371)
+  // >>> v371-P (the OOP core's twins)
+  await check('v371-P — the OOP core\'s twins agree: the Lāmiyya\'s R1–R4 (Lamiyya371), the passive vowel rule (sjMajhul) and the bāb lookup (IlalEngine.babOf) against qissa_core/core_grammar/sarf/lamiyya.py and bab.py (tools/lamiyya_agree.py) on the shelf\'s own inputs — every root × māḍī vowel × lāzim, every root, every stored past and present cell — and the shelf against R1 counted the same on both sides', async () => {
+    const js = await page.evaluate(() => { const L = Lamiyya371, roots = new Map(), past = new Set(), pres = new Set();
+      for (const v of RootFinder.corpusIndex()) { if (!v.root) continue; roots.set(IlalEngine.rootKey(v.root), v.root); const m = v.m || {};
+        for (const c of (Array.isArray(m.mazi) ? m.mazi : [])) if (c) past.add(c); for (const c of (Array.isArray(m.mudari) ? m.mudari : [])) if (c) pres.add(c); }
+      const R = [...roots.values()].sort(), inp = { r1: [], r2: [], r3: R, r4: [...past].sort(), pv: [...pres].sort(), bab: R };
+      for (const r of R.filter(r => L.rs(r))) for (const m of ['a', 'i', 'u']) for (const lz of [true, false, null]) inp.r1.push([r, m, lz]);
+      for (const m of ['a', 'i', 'u']) for (const lz of [true, false, null]) inp.r2.push([m, lz]);
+      const q1 = a => a ? a.babs.join(',') + '|' + a.also.join(',') + '|' + a.id + '|' + a.rule + '|' + a.unless.join(',') : null;
+      const q2 = a => a ? a.shapes.join('/') + '|' + a.id + '|' + a.unless.join(',') : null;
+      const got = { r1: inp.r1.map(([r, m, lz]) => q1(L.qiyas(r, { mazi: m, lazim: lz }))), r2: inp.r2.map(([m, lz]) => q2(L.masdar({ mazi: m, lazim: lz }))),
+        r3: inp.r3.map(r => { const d = L.mafala(r); return d ? d.out : null; }), r4: inp.r4.map(c => L.majhul(c, true)), pv: inp.pv.map(c => sjMajhul(c, false)),
+        bab: inp.bab.map(r => (IlalEngine.babOf(r) || []).map(x => [x.bab, x.mazi, x.mudari])) };
+      const S = L.shelf(); return { inp, got, shelf: { n: S.r1.n, agree: S.r1.agree, contra: S.r1.contra.map(c => c.root + '|' + c.bab).sort() } }; });
+    const py = require('node:child_process').spawnSync('python3', ['tools/lamiyya_agree.py'], { cwd: path.resolve(__dirname, '..'), input: JSON.stringify(js.inp), encoding: 'utf8', maxBuffer: 1 << 28 });
+    if (py.status !== 0) throw new Error('tools/lamiyya_agree.py: ' + (py.stderr || '').slice(-400));
+    const P = JSON.parse(py.stdout), res = {};
+    for (const k of ['r1', 'r2', 'r3', 'r4', 'pv', 'bab']) { const d = []; js.got[k].forEach((a, i) => { if (JSON.stringify(a) !== JSON.stringify(P[k][i])) d.push([js.inp[k][i], a, P[k][i]]); }); res[k] = { n: js.got[k].length, diff: d }; }
+    const sum = Object.entries(res).map(([k, v]) => k + ' ' + v.n + (v.diff.length ? ' (' + v.diff.length + ' differ)' : '')).join(', ') + '; the shelf against R1: page ' + js.shelf.agree + '/' + js.shelf.n + ', Python ' + P.shelf.agree + '/' + P.shelf.n;
+    console.log('      ' + sum);
+    // measured 2026-12-10 (v371-P): r1 10,656 · r2 9 · r3 1,205 · r4 26,407 · pv 21,961 · bab 1,205 inputs — 0 disagreements in each; the shelf 824 / 835 on both sides, the same 11 roots
+    const PIN = { r1: 0, r2: 0, r3: 0, r4: 0, pv: 0, bab: 0 }, FLOOR = { r1: 10000, r2: 9, r3: 1200, r4: 26000, pv: 21000, bab: 1200 };
+    const over = Object.keys(PIN).filter(k => res[k].diff.length > PIN[k] || res[k].n < FLOOR[k]);
+    if (over.length) throw new Error(sum + ' — over the pin / under the floor: ' + JSON.stringify(over.map(k => [k, res[k].n, res[k].diff.slice(0, 3)])));
+    if (js.shelf.n !== P.shelf.n || js.shelf.agree !== P.shelf.agree || JSON.stringify(js.shelf.contra) !== JSON.stringify(P.shelf.contra) || js.shelf.n < 835) throw new Error('the shelf against R1: ' + JSON.stringify([js.shelf, P.shelf]));
+  });
+  // <<< v371-P (the OOP core's twins)
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
   });
