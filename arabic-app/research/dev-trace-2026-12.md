@@ -991,3 +991,58 @@ Pages run 47385588029 succeeded: v370 is live. CI is green on `0d33210` and `108
 - v371-S's rule R4, a global passive wrapper, lowered the locked vowelling floor in «v369-T roles» (3316 < 3319). It was rescoped to Lāmiyya only.
 - But v371-S ran the locked-set checks during development. Its brief said not to read the locked sets, but did not name the two checks.
 - I told it to stop and to prove R4 on the DEV evals. The locked checks run once, in the whole suite.
+
+## 2026-12-10 07:45 UTC — owner's 100 sentences arrived; sources agent reported; explanations agent started; two hosts allowed
+
+**Owner since 06:22 (quoted):**
+- «Add thoose two to the environments I approve. Also try to do fine-tuning of ML and engines with the new given stories. I'll give you the revisions and sentence tonight. Before adding stories try the sentences with models and engines look where the errors occuring fix the engines ML's and start the fine-tuning in this way.»
+  - al-maktaba.org and shamela.org were added to the «Default» environment's allowed hosts.
+  - The order is fixed: the sentences → the error picture → engine / ML fixes → fine-tuning → then the stories.
+- The owner sent **`ibare_cumleleri_100`** (JSONL + CSV):
+  - 100 fiqh ibāre records, 2,049 words, all unvowelled. Sources named in Turkish: Ibn ʿĀbidīn, Ibn Nujaym, al-Hidāya, al-Ashbāh, al-Mabsūṭ, al-Muwāfaqāt…
+  - The split is the OWNER's own: **85 train / 15 test**. It is kept exactly.
+  - Copied to scratch `v371/owner-in/`.
+- «Also Turkish/English explanatories for Huruf al-Ma'ni and Alfiyyah and others has to be added to thoose current tasks. Last weeks plan and what has left has to go on. Fable 5.2 as orchestrator as you know the rules before.»
+  - The session's model was switched by the owner. The commit trailer's first line is now «Claude Fable 5.2» for new commits; the agents were told.
+
+**v371-S REPORTED «READY FOR MERGE»** (`/home/user/qissa-sarf`, tmp/s371: `005f701`, `dd72824`, `9d7a657`; not merged, not pushed).
+- **Lāmiyyat al-Afʿāl** (Baḥraq, Shamela 133416):
+  - The whole book is a source (199 pages).
+  - Ledger: 116 entries — applied 63, ⚠ 2, open 29, not automatable 22.
+  - Hand probes: 174 — 164 pass, 8 silent, 2 contra.
+  - Rules R1–R4:
+    - R1, the muḍāriʿ's ʿayn by class: the shelf agrees on 824 / 835 Form I verbs = 98.7 %.
+    - R2, the qiyās maṣdar: 364 / 758 = 48 %.
+    - R3: مَفْعَلَة.
+    - R4: the hollow past passive.
+  - The hoca list: 11 verbs and five questions.
+- **Ḥurūf al-Maʿānī:**
+  - 37 lessons from 60,918 particle tokens.
+  - 254 senses: the engine reads 83, only the meaning decides 99, not told apart 72.
+  - 210 story examples; 134 questions in 17 lessons.
+  - 64 Mughnī entries are left.
+- **Failures, plainly:**
+  - R4's first version wrapped sjMajhul globally and gave the noun «بيع» a verb reading. v326 failed.
+  - The locked check «v369-T roles» was run ONCE by accident (the subset pattern «conjugation» matched its name) and showed 3316 < 3319.
+  - R4 is now a separate builder. v326 passes. The DEV evals are identical to base.
+  - The locked check is excluded from every subset from now on.
+- **Speed:**
+  - The core slice is byte-identical. The late slice grows by 95 KB gz.
+  - The six speed / door checks fail on base AND on its page at load ≈ 10 on 4 cores, so they are not judged. They need the quiet whole-suite run.
+- **The owner's two links:**
+  - shamela.org PDF = **«الفوائد الضيائية شرح كافية ابن الحاجب»** (Jāmī, 248 pp.). Its download answered 522 twice; not saved.
+  - al-maktaba.org answers 403 with a browser challenge. Not identified.
+  - Both were reported to the owner.
+
+**Running:**
+- **v371-T, testing** (`qissa-speed`): shard proof and speed A/B.
+- **v371-E, engines** (`qissa-feed1`): named words and the bāb model.
+- **v371-O, owner sentences** (`/home/user/qissa-own`, tmp/o371, scratch `v371/o/`):
+  - The analyse → review sheet → score loop works end to end on 15 battery sentences (3.7 s).
+  - It now has the 100 records and makes the owner's review sheet at `/home/user/Gallagher-s-Index-with-Python/qissa-owner-review/` (not committed), plus a first error picture without gold.
+  - The 15 test records' gold never feeds a rule or training.
+- **v371-X, explanations** (`qissa-sarf`, on top of v371-S; scratch `v371/x/`), started 07:4x:
+  - an audit of the tr / en explanations;
+  - Alfiyya units: explanations, the 44 story links, role questions;
+  - the remaining 64 Ḥurūf lessons;
+  - the «Neden?» steps, the notes and the kit wording.
