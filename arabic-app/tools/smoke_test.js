@@ -25560,6 +25560,21 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (!r.lazy || r.keys.length || !ok(r.page.tr) || !ok(r.page.en)) throw new Error('the page: ' + JSON.stringify(r));
     console.log(`      ${Object.keys(X.units).length} summaries, ${runs} runs over ${verses} verses; story links ${C.units.reduce((a, u) => a + u.corpus.length, 0)} in ${C.units.filter(u => u.corpus.length).length} units (${xl.length} second pass); ${cq.length} story questions re-proved`);
   });
+  await check('v371-X — the Iẓhār course\'s 25 units without a tercüme line carry our explanation: content/rules/izhar_course_text.json holds exactly the units izhar_tercume.json has no meaning for, en + tr, pending review; such a unit\'s card shows it marked «our explanation» in tr and en, a unit with the tercüme keeps the tercüme\'s card; IZTEXT371 is that file, lazy, in the last body slice', async () => {
+    const fsx = require('fs'), pathx = require('path'), R = f => pathx.join(__dirname, '..', f), J = f => JSON.parse(fsx.readFileSync(R(f), 'utf8'));
+    const X = J('content/rules/izhar_course_text.json'), T = J('content/rules/izhar_tercume.json'), need = T.units.filter(u => !u.meaning_tr).map(u => u.id);
+    if (X.review !== 'pending-scholarly-review' || JSON.stringify(Object.keys(X.units)) !== JSON.stringify(need) || need.length < 25) throw new Error('the units: ' + need.length + ' / ' + Object.keys(X.units).length);
+    const bad = Object.entries(X.units).filter(([k, t]) => !t.en || !t.tr || t.en === t.tr).map(([k]) => k); if (bad.length) throw new Error('not bilingual: ' + bad.join(' '));
+    if (!fsx.readFileSync(R('tools/pubsplit.py'), 'utf8').includes('"IZTEXT371"')) throw new Error('IZTEXT371 must ride in the last body slice');
+    const withT = T.units.find(u => u.meaning_tr).id;
+    const r = await page.evaluate(async ([XU, id, withT]) => { const o = {}, lang0 = state.uiLang, keep = conjState.lab;
+      o.lazy = typeof IZTEXT371 === 'string' && IZTEXT371 === JSON.stringify(XU);
+      const d = Izhar351.data ? Izhar351.data() : null, units = d && (d.items || d.units || []), x = units.find(u => u.id === id), y = units.find(u => u.id === withT);
+      for (const lang of ['tr', 'en']) { state.uiLang = lang; const h = x ? Izhar351.card(x) : ''; o[lang] = /data-tc="x371"/.test(h) && h.includes(escapeAttr(XU[id][lang])) && h.includes(escapeAttr(L[lang].alf371Pend)); }
+      state.uiLang = lang0; o.kept = y ? /data-tc="1"/.test(Izhar351.card(y)) : false; conjState.lab = keep; return o; }, [X.units, need[0], withT]);
+    if (!r.lazy || !r.tr || !r.en || !r.kept) throw new Error('the card: ' + JSON.stringify(r));
+    console.log('      ' + need.length + ' units explained (ours), ' + (T.units.length - need.length) + ' keep the tercüme');
+  });
   // <<< v371-X (alf371)
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
