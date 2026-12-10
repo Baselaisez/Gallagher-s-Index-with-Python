@@ -42,6 +42,27 @@ gate's shuffle 60.7). Tried on 819 roots (scratch v370/sh/bx*.py, means of seeds
 61.25 / 61.34 — and TRAINING TO CONVERGENCE: 400 passes at 0.15 stopped short (the loss still falling); 1200 passes at 0.45 (SHIPS)
 61.54 / 82.13 (61.42, 61.05, 62.15 — no shuffle lower than before), 1600 → 61.46, 2000 → 61.42. Still inside one shuffle's error:
 «not lower», as above. The gate's 62.8 was the 807-root shuffle (62.83); on 819 roots no honest change found here reaches it.
+
+(v371-E, 2026-12-10) MORE TRAINING DATA, the one idea not tried. The held-out folds stay the 819 package roots (the same shuffles), the extra roots
+go to TRAINING only, and the source rule decides what may be added (CLAUDE.md «Which source decides»). Measured with a numpy twin of train()
+(scratch v371/e/bab/bx.py — the same full-batch updates; it reproduces 61.42 / 61.54 exactly), first guess / top-2:
+                                                          gate's shuffle (7)   three shuffles (7 / 11 / 23)
+    the 819 package roots alone (v370)                    61.42 / 82.05        61.54 / 82.13   (61.42, 61.05, 62.15)
+    (a) + 88 roots the shelf attests (SHIPS)              61.78 / 82.42        62.27 / 82.54   (61.78, 61.90, 63.13)
+    (a) + (b) camel's calima-msa-r13 Form-I verbs         62.52 / 83.88        61.87 / 83.88   (62.52, 61.66, 61.42)   — 1,300 more roots
+(a) is tools/ml/bab_attest.py → content/models/bab_attested.json: the books' cited past–present pairs («نَصَرَ يَنْصُرُ» in Marāḥ, the Emālī
+sheets, the Shāfiya …), the packages' Form-I tokens, and the SURE past and present forms of the shelf's running text (a past with its verbal
+suffix «فَعَلْتُ / فَعِلُوا / فَعُلَتْ», a present «يَفْعُلُ / تَفْعِلُونَ» — never «أَفْعَلُ», Form IV's past) — both tenses vowelled for the same root,
+one vowel on each side (or four in five of at least three votes). On the 315 package roots the same roads also reach they agree 307 times
+(97.5 %; sound 222 / 229, defective 58 / 59, hamzated 21 / 21, assimilated 6 / 6); the 8 that differ (نَصَبَ يَنْصِبُ، غَدَرَ يَغْدِرُ … — two
+main sources) are listed for the hoca, the package's bāb kept. A 70-root first cut (no defective roots) measured 62.15 / 62.72: the 18 added
+since are right on their own evidence and the difference is the shuffle's noise (one shuffle's error ≈ 1.7 points) — nothing was chosen on the
+score. Weighting the attested rows ×2 (61.90 / 61.58) was tried and dropped.
+(b) is tools/ml/camel_verbs.py (build-time only, writes to scratch): calima-msa-r13 is GPL v2 and the owner has not decided whether anything
+derived from it may ship — so the shipped model is (a) alone. camel helps the second guess (top-2 +1.3) more than the first; where its bāb
+differs from a package paradigm (32 roots) or an attested one (7) the main source stands and the root is on the hoca's list
+(research/bab-camel-hoca-v371.md), never applied. `train()` is unchanged; `--no-attested` measures without (a). The refit re-reads the shelf's
+attestations first (bab_attest.main_quiet), so bab_attested.json never lags the corpus; `--sig` folds its rows into the corpus signature.
 """
 import hashlib, json, math, pathlib, random, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
@@ -69,8 +90,23 @@ def bare(s): return DIA.sub("", s or "").replace("ـ", "")
 # bābs, hashed. `--sig` prints the corpus's signature without training (under a second) — the smoke suite compares it with the
 # signature the shipped model carries, so a model left behind by a content wave fails by name instead of by seven speed checks.
 REFIT = "python3 tools/build_prototype.py && node tools/gen_irab_model.js && python3 tools/build_prototype.py && node tools/gen_drills.js && python3 -m qissa_core.ml_engine && python3 tools/ml/train_bab.py && node tools/ml/figure_feats.js > content/models/figure_feats.json && python3 tools/ml/train_figures.py && python3 tools/build_prototype.py"
-def corpus_sig(data):
-    return hashlib.sha1("|".join(sorted("".join(r[0]) + ":" + r[1] for r in data)).encode("utf-8")).hexdigest()[:12]
+def corpus_sig(data, att=()):
+    s = "|".join(sorted("".join(r[0]) + ":" + r[1] for r in data))
+    if att: s += "#att:" + "|".join(sorted("".join(r[0]) + ":" + r[1] for r in att))   # (v371-E) the attested training rows are part of what the model was fitted on
+    return hashlib.sha1(s.encode("utf-8")).hexdigest()[:12]
+
+# (v371-E) MORE TRAINING DATA from the MAIN sources only: the Form-I bābs the shelf attests (tools/ml/bab_attest.py → content/models/
+# bab_attested.json — the stories' tokens and the books' cited past–present pairs), for roots no package paradigm labels. They are added
+# to TRAINING only; the held-out folds stay the package roots, so the figure is comparable with every earlier one. «--no-attested» measures
+# without them. No outside library's data is read here (the source rule; camel's calima-msa-r13 is GPL v2 and not shipped).
+ATTESTED = ROOT / "content/models/bab_attested.json"
+def load_attested(data, fresh=False):
+    if "--no-attested" in sys.argv: return []
+    if fresh:
+        import bab_attest; bab_attest.main_quiet()
+    if not ATTESTED.exists(): return []
+    known = {r[0] for r in data}
+    return [(tuple(r["root"].split()), r["bab"]) for r in json.loads(ATTESTED.read_text(encoding="utf-8"))["rows"] if tuple(r["root"].split()) not in known]
 
 def load():
     rows = []
@@ -161,14 +197,17 @@ def predict(W, root):
 def main():
     data = load()
     if "--sig" in sys.argv:
-        print(json.dumps({"roots": len(data), "sig": corpus_sig(data)})); return
-    sig = {"roots": len(data), "sig": corpus_sig(data)}
+        att = load_attested(data)
+        print(json.dumps({"roots": len(data), "sig": corpus_sig(data, att)})); return
+    sys.path.insert(0, str(ROOT / "tools/ml"))
+    att = load_attested(data, fresh=not (TRIPLE or CW or "--check" in sys.argv))   # the refit re-reads the shelf's attestations first (bab_attest.py), so the file never lags the corpus
+    sig = {"roots": len(data), "sig": corpus_sig(data, att)}
     random.seed(7); random.shuffle(data)
     pairs = [(r[0], r[1]) for r in data]
     K = 5; folds = [pairs[i::K] for i in range(K)]
     hit = 0; n = 0; conf = {b: {c: 0 for c in BABS} for b in BABS}; top2 = 0
     for k in range(K):
-        test = folds[k]; tr = [p for j in range(K) if j != k for p in folds[j]]
+        test = folds[k]; tr = [p for j in range(K) if j != k for p in folds[j]] + att
         W = train(tr)
         for root, bab in test:
             pr = predict(W, root); best = max(pr, key=pr.get); n += 1
@@ -177,10 +216,10 @@ def main():
             conf[bab][best] += 1
     counts = {b: sum(1 for _, x in pairs if x == b) for b in BABS}
     majority = max(counts.values()) / len(pairs)
-    W = train(pairs)
+    W = train(pairs + att)
     model = {"babs": BABS, "features": sorted({k for b in BABS for k in W[b]}), "weights": {b: {k: round(v, 4) for k, v in W[b].items() if abs(v) > 1e-4} for b in BABS},
-             "trainedOn": len(pairs), "corpus": sig, "counts": counts, "heldOut": {"folds": K, "n": n, "acc": round(100 * hit / n, 1), "top2": round(100 * top2 / n, 1), "majority": round(100 * majority, 1), "confusion": conf},
-             "note": "multinomial logistic regression over radical one-hots and radical classes (no class weights); 5-fold held-out; evidence, not a rule"}
+             "trainedOn": len(pairs) + len(att), "attested": len(att), "corpus": sig, "counts": counts, "heldOut": {"folds": K, "n": n, "acc": round(100 * hit / n, 1), "top2": round(100 * top2 / n, 1), "majority": round(100 * majority, 1), "confusion": conf},
+             "note": "multinomial logistic regression over radical one-hots and radical classes (no class weights); 5-fold held-out on the package roots; trained also on the Form-I bābs the shelf attests (bab_attested.json); evidence, not a rule"}
     text = json.dumps(model, ensure_ascii=False, indent=1)
     out = ROOT / "content/models/bab_model.json"
     if TRIPLE or CW:
@@ -193,7 +232,7 @@ def main():
         print(f"bab model unchanged — {len(pairs)} roots, held-out {model['heldOut']['acc']}% (top-2 {model['heldOut']['top2']}%)")
         return
     out.write_text(text, encoding="utf-8")
-    print(f"bab model: {len(pairs)} roots, held-out acc {model['heldOut']['acc']}% (top-2 {model['heldOut']['top2']}%, majority {model['heldOut']['majority']}%)")
+    print(f"bab model: {len(pairs)} roots (+{len(att)} attested, training only), held-out acc {model['heldOut']['acc']}% (top-2 {model['heldOut']['top2']}%, majority {model['heldOut']['majority']}%)")
     print("counts", counts)
     for b in BABS: print(" ", b, conf[b])
 
