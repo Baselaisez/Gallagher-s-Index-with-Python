@@ -136,7 +136,7 @@ HOCA = [("«مِثْلَهُمْ» vowelled as the tamyīz of «مِلْءِ» (
         ("«فَقَالَ لَهُ لَمَّا رَجَعَ إِلَى أَهْلِهِ» — the speaker taken to be the son; «لَمَّا»'s answer left out, the «قَالَ» before it showing it", "«fe-kâle lehû lemmâ race'a ilâ ehlihî» — söyleyen oğul alındı; «lemmâ»nın cevabı mahzûf, öndeki «kâle» delâlet eder"),
         ("«أَنَّ الْقَضَاءَ عَلَيْكَ» — in nasb with «بِ» dropped (أَخْبَرَهُ بِكَذَا); the second object of «أُخْبِرَ» is the other reading", "«enne'l-kadâe aleyke» — «bi» hazfiyle mansûb; «uhbira»nın ikinci mef'ûlü de olabilir"),
         ("«لِيَ الْحَقُّ» — the ya of «لِي» opened before the article (لِيَ)", "«liye'l-hakku» — «lî»nin yâsı harf-i târiften önce fethalı okundu")]
-MANIFEST = manifest_tabaqat(SLUG, 3, {"ar": "شُرَيْحٌ يَقْضِي عَلَى ابْنِهِ", "en": "Shurayḥ Rules Against His Son", "tr": "Şüreyh Oğlunun Aleyhine Hükmeder"},
+MANIFEST = manifest_tabaqat(SLUG, 4, {"ar": "شُرَيْحٌ يَقْضِي عَلَى ابْنِهِ", "en": "Shurayḥ Rules Against His Son", "tr": "Şüreyh Oğlunun Aleyhine Hükmeder"},
   {"ar": "الْقَاضِي وَابْنُهُ وَالْحَقُّ", "en": "The judge, his son, and the right", "tr": "Kadı, oğlu ve hak"}, "tabiun",
   "Shurayḥ's entry, vol. 6, printed pp. 184–185 (Shamela pp. 2116–2117)", "Şüreyh maddesi, cilt 6, matbû s. 184–185 (Şâmile s. 2116–2117)", "تَرْجَمَةُ شُرَيْحٍ، الْجُزْءُ ٦، ص ١٨٤–١٨٥ (الشَّامِلَةُ ص ٢١١٦–٢١١٧)",
   "ʿĀmir al-Shaʿbī's khabar whole, from «أخبرنا موسى بن إسماعيل» to «فتذهب ببعض حقهم.»", "Âmir eş-Şa'bî'nin haberinin tamamı, «أخبرنا موسى بن إسماعيل»den «فتذهب ببعض حقهم.»a kadar",

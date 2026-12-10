@@ -120,7 +120,7 @@ HOCA = [("«لَأَنَا أَعْلَمُ بِهِ مِنْهُ» — read wit
         ("«كَأَنِّي لَمْ أَسْمَعْهُ» parsed as a ḥāl after «أُرِيهِ»; a second object of «أُرِي» is also said", "«keennî lem esma'hu» «urîhi»den sonra hâl olarak i'râb edildi; «urî»nin ikinci mef'ûlü de denir"),
         ("the e-text opens with «أخبرنا» with no «قال» before it: kept so", "e-metin önünde «قال» olmadan «أخبرنا» ile başlar: öyle bırakıldı"),
         ("«ما هذه الأخلاق.» — the e-text's full stop set as a question mark", "«ما هذه الأخلاق.» — e-metnin noktası soru işareti yapıldı")]
-MANIFEST = manifest_tabaqat(SLUG, 3, {"ar": "كَأَنِّي لَمْ أَسْمَعْهُ", "en": "As If I Had Never Heard It", "tr": "Sanki Hiç Duymamışım Gibi"},
+MANIFEST = manifest_tabaqat(SLUG, 4, {"ar": "كَأَنِّي لَمْ أَسْمَعْهُ", "en": "As If I Had Never Heard It", "tr": "Sanki Hiç Duymamışım Gibi"},
   {"ar": "عَطَاءٌ يُنْصِتُ لِلْمُحَدِّثِ", "en": "ʿAṭāʾ listens to the one relating", "tr": "Atâ anlatanı dinler"}, "tabiun",
   "ʿAṭāʾ ibn Abī Rabāḥ's entry, vol. 6, printed p. 21 (Shamela p. 1953)", "Atâ b. Ebî Rebâh maddesi, cilt 6, matbû s. 21 (Şâmile s. 1953)", "تَرْجَمَةُ عَطَاءِ بْنِ أَبِي رَبَاحٍ، الْجُزْءُ ٦، ص ٢١ (الشَّامِلَةُ ص ١٩٥٣)",
   "Muʿādh ibn Saʿīd's khabar whole with ʿAmr ibn ʿĀṣim's coda, from «أخبرنا عمرو بن عاصم الكلابي» to «فأسمعه منه.»", "Muâz b. Saîd'in haberinin tamamı ve Amr b. Âsım'ın eki, «أخبرنا عمرو بن عاصم الكلابي»den «فأسمعه منه.»ya kadar",

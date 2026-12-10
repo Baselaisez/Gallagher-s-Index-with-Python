@@ -153,7 +153,7 @@ HOCA = [("«عرفة» — so the e-text writes the last-but-one word, with the 
          "«kemâ ehazte» mahzûf mef'ûlden hâle bağlandı; mahzûf masdarın na'tı da olabilir"),
         ("«شُرَيْحٌ» (the man's answer) parsed as the khabar of an omitted mubtadaʾ («the arbiter is Shurayḥ»)", "«Şüreyhun» (adamın cevabı) mahzûf mübtedânın haberi olarak i'râb edildi"),
         ("the e-text's full stops around «يعني الشيباني» are set as dashes (a parenthesis), and its «قال وإنه» given a colon", "e-metnin «يعني الشيباني» etrafındaki noktaları çizgi (ara söz) yapıldı; «قال وإنه»ye iki nokta konuldu")]
-MANIFEST = manifest_tabaqat(SLUG, 2, {"ar": "فَرَسُ عُمَرَ", "en": "ʿUmar's Horse", "tr": "Ömer'in Atı"},
+MANIFEST = manifest_tabaqat(SLUG, 3, {"ar": "فَرَسُ عُمَرَ", "en": "ʿUmar's Horse", "tr": "Ömer'in Atı"},
   {"ar": "عُمَرُ يَتَحَاكَمُ إِلَى شُرَيْحٍ", "en": "ʿUmar takes his case to Shurayḥ", "tr": "Ömer davasını Şüreyh'e götürür"}, "tabiun",
   "Shurayḥ's entry, vol. 6, printed p. 183 (Shamela p. 2115)", "Şüreyh maddesi, cilt 6, matbû s. 183 (Şâmile s. 2115)", "تَرْجَمَةُ شُرَيْحٍ، الْجُزْءُ ٦، ص ١٨٣ (الشَّامِلَةُ ص ٢١١٥)",
   "al-Shaʿbī's khabar whole, from «قال: أخبرنا جرير بن عبد الحميد» to «وإنه لأول يوم عرفة فيه.»", "Şa'bî'nin haberinin tamamı, «قال: أخبرنا جرير بن عبد الحميد»den «وإنه لأول يوم عرفة فيه.»a kadar",

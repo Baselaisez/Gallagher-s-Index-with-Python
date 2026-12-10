@@ -115,7 +115,7 @@ HOCA = [("«الْحَاكِم» and «الْقَاضِي» read as the same man
         ("«بَلْ» at the head of the magistrate's reply turns away from Ḥammād's unspoken request («I will not take them»)", "hâkimin cevabının başındaki «bel», Hammâd'ın söylenmemiş isteğinden döner"),
         ("«حَتَّى أَوْدَعَهَا» — «حَتَّى» a particle of beginning before a past verb (no seat for its clause)", "«hattâ evdeahâ» — mâzîden önce ibtidâ harfi «hattâ» (cümlesinin mahalli yok)"),
         ("«ذِمَّةُ الْوَالِدِ» — «the father's charge», i.e. Ḥammād's father; the article stands for the pronoun", "«zimmetü'l-vâlid» — babanın zimmeti, yani Hammâd'ın babası; harf-i târif zamir yerinde")]
-MANIFEST = manifest_siyar(SLUG, 3, {"ar": "وَدَائِعُ أَبِي حَنِيفَةَ", "en": "Abū Ḥanīfa's Deposits", "tr": "Ebû Hanîfe'nin Emanetleri"},
+MANIFEST = manifest_siyar(SLUG, 4, {"ar": "وَدَائِعُ أَبِي حَنِيفَةَ", "en": "Abū Ḥanīfa's Deposits", "tr": "Ebû Hanîfe'nin Emanetleri"},
   {"ar": "حَمَّادٌ يَرُدُّ الْأَمَانَاتِ", "en": "Ḥammād returns the trusts", "tr": "Hammâd emanetleri teslim eder"},
   "the entry on Abū Ḥanīfa al-Nuʿmān ibn Thābit (no. 163)", "Ebû Hanîfe en-Nu'mân b. Sâbit maddesi (no. 163)", "تَرْجَمَةُ أَبِي حَنِيفَةَ النُّعْمَانِ بْنِ ثَابِتٍ (رَقْمُ ١٦٣)", 6, "403", "vol. 6, pp. 460–461",
   "from «وَابْنُهُ الفَقِيْهُ حَمَّادُ بنُ أَبِي حَنِيْفَةَ» to «عِنْدَ أَمِيْنٍ» — al-Dhahabī's own words on Ḥammād and his father's deposits",

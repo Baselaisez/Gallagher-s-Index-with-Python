@@ -126,7 +126,7 @@ HOCA = [("«فَاسْتُؤْذِنَ لِعَبْدِ اللهِ» — the dep
         ("«بِلِصْقِهِ» — the lām's kasra is ours; لِصْق «the place right next to»", "«bi-lisqıhî» — lâmın kesresi bizimdir; لِصْق «bitişik yer»"),
         ("«أَوْ» between Mālik's two questions read as the narrator's doubt", "Mâlik'in iki sorusu arasındaki «ev» râvînin şüphesi olarak okundu"),
         ("«فَقِيهُ خُرَاسَانَ» a badal of «ابْنُ الْمُبَارَكِ» (a second khabar is also said)", "«fakîhu Horâsân» «İbnü'l-Mübârek»ten bedel (ikinci haber de denir)")]
-MANIFEST = manifest_siyar(SLUG, 3, {"ar": "ابْنُ الْمُبَارَكِ فِي مَجْلِسِ مَالِكٍ", "en": "Ibn al-Mubārak in Mālik's Circle", "tr": "Mâlik'in Meclisinde İbnü'l-Mübârek"},
+MANIFEST = manifest_siyar(SLUG, 4, {"ar": "ابْنُ الْمُبَارَكِ فِي مَجْلِسِ مَالِكٍ", "en": "Ibn al-Mubārak in Mālik's Circle", "tr": "Mâlik'in Meclisinde İbnü'l-Mübârek"},
   {"ar": "مَالِكٌ يُوَسِّعُ لِضَيْفِهِ", "en": "Mālik makes room for his guest", "tr": "Mâlik misafirine yer açar"},
   "the entry on ʿAbd Allāh ibn al-Mubārak (no. 112)", "Abdullah b. el-Mübârek maddesi (no. 112)", "تَرْجَمَةُ عَبْدِ اللهِ بْنِ الْمُبَارَكِ (رَقْمُ ١١٢)", 8, "420", "vol. 7, pp. 391–392",
   "from «مِنْ (تَارِيْخِ أَبِي عُمَرَ أَحْمَدَ بنِ سَعِيْدٍ الصَّدَفِيِّ)» to «فَقِيْهُ خُرَاسَانَ» — Yaḥyā ibn Yaḥyā's report, whole",

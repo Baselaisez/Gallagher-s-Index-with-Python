@@ -137,7 +137,7 @@ HOCA = [("«كَمِ الدَّيْنُ» — «كَمْ» taken as the fronted 
         ("«سَبْعُ مِائَةِ دِرْهَمٍ» parsed as the khabar of an omitted mubtadaʾ; the print writes «مائة» with its alif, kept", "«seb'u mieti dirhemin» mahzûf mübtedânın haberi; baskı «مائة»yı elifle yazar, korundu"),
         ("«فَأَجِزْ لَهُ» read from أَجَازَ «to pass, pay out (a sum)»; the shared entry «ajaza-permit» glosses «to permit»", "«fe-ecez lehû» أَجَازَ «(bir parayı) onaylayıp vermek»ten okundu; ortak kayıt «ajaza-permit» «izin vermek» der"),
         ("«إِنْ كَانَتِ … فَإِنَّ الْعُمْرَ أَيْضًا قَدْ فَنِيَ» — the answer's fa before إِنَّ, the clause in the seat of jazm", "«in kâneti … fe-inne'l-umra eydan kad feniye» — cevap fâsı «inne»den önce, cümle mahallen meczûm")]
-MANIFEST = manifest_siyar(SLUG, 3, {"ar": "سَبْعَةُ آلَافِ دِرْهَمٍ", "en": "Seven Thousand Dirhams", "tr": "Yedi Bin Dirhem"},
+MANIFEST = manifest_siyar(SLUG, 4, {"ar": "سَبْعَةُ آلَافِ دِرْهَمٍ", "en": "Seven Thousand Dirhams", "tr": "Yedi Bin Dirhem"},
   {"ar": "ابْنُ الْمُبَارَكِ يَقْضِي دَيْنَ رَجُلٍ", "en": "Ibn al-Mubārak pays a man's debt", "tr": "İbnü'l-Mübârek bir adamın borcunu öder"},
   "the entry on ʿAbd Allāh ibn al-Mubārak (no. 112)", "Abdullah b. el-Mübârek maddesi (no. 112)", "تَرْجَمَةُ عَبْدِ اللهِ بْنِ الْمُبَارَكِ (رَقْمُ ١١٢)", 8, "386", "vol. 7, p. 369",
   "from «عَلِيُّ بنُ خَشْرَمٍ: حَدَّثَنِي سَلَمَةُ بنُ سُلَيْمَانَ» to «مَا سَبَقَ بِهِ قَلمِي» — Salama ibn Sulaymān's report, whole",

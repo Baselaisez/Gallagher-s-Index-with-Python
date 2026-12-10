@@ -126,7 +126,7 @@ HOCA = [("«خُطْبَةً» parsed as an absolute object telling the kind (it
         ("«وَمَا عَلَيَّ مِنْ ذٰلِكَ» read with «مَا» a question meaning denial (the mubtadaʾ); «مِنْ ذٰلِكَ» hangs with the khabar", "«ve mâ aleyye min zâlike»de «mâ» nefy anlamında soru (mübtedâ) okundu"),
         ("«هَاتِ» taken as a rigid imperative VERB with Shudhūr (it takes «هَاتِي»); the shared glossary entry «hati» calls it a verb-noun (ism fiʿl) — listed, not changed", "«hâti» Şüzûr'a göre câmid emir FİİL alındı (هَاتِي alır); ortak sözlük kaydı «hati» onu isim fiil sayar — not edildi, değiştirilmedi"),
         ("«قَالَ» after «سَمِعْتُ ابْنَ الْمُبَارَكِ» parsed as a fresh clause (a past-tense ḥāl with «قَدْ» understood is also said)", "«semi'tu İbne'l-Mübârek»ten sonraki «kâle» müste'nefe sayıldı (takdirî «kad» ile hâl de denir)")]
-MANIFEST = manifest_siyar(SLUG, 2, {"ar": "فِي الْكُتَّابِ", "en": "At the Qurʾān School", "tr": "Mektepte"},
+MANIFEST = manifest_siyar(SLUG, 3, {"ar": "فِي الْكُتَّابِ", "en": "At the Qurʾān School", "tr": "Mektepte"},
   {"ar": "ابْنُ الْمُبَارَكِ صَبِيًّا يَحْفَظُ الْخُطْبَةَ", "en": "Ibn al-Mubārak as a boy learns a sermon by heart", "tr": "Çocuk İbnü'l-Mübârek bir hutbeyi ezberler"},
   "the entry on ʿAbd Allāh ibn al-Mubārak (no. 112)", "Abdullah b. el-Mübârek maddesi (no. 112)", "تَرْجَمَةُ عَبْدِ اللهِ بْنِ الْمُبَارَكِ (رَقْمُ ١١٢)", 8, "393", "vol. 7, p. 373",
   "from «قَالَ الحَسَنُ بنُ عِيْسَى» to «وَهِيَ فِي صَدْرِي» — al-Ḥasan ibn ʿĪsā's report from Ṣakhr and Nuʿaym ibn Ḥammād's, as al-Dhahabī sets them one after the other",

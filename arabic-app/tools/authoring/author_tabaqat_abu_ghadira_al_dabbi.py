@@ -116,7 +116,7 @@ HOCA = [("«غُدَيْرَة» and «خَصَفَة» — the names' vowels ar
         ("«ضَبِّيٌّ» and «خَشِنٌ» parsed as khabars of omitted mubtadaʾs", "«Dabbiyyun» ve «haşinun» mahzûf mübtedâların haberi olarak i'râb edildi"),
         ("«هَاتِ» a rigid imperative VERB with Shudhūr; the shared glossary entry «hati» calls it a verb-noun — listed, not changed", "«hâti» Şüzûr'a göre câmid emir FİİL; ortak sözlük kaydı «hati» isim fiil der — not edildi, değiştirilmedi"),
         ("the e-text's «قال فقضوا / قال فمر / قال فقال / قال فقضى» given a colon after «قال»", "e-metnin «قال فقضوا / قال فمر / قال فقال / قال فقضى» kalıplarında «قال»den sonra iki nokta konuldu")]
-MANIFEST = manifest_tabaqat(SLUG, 2, {"ar": "ضَبِّيٌّ خَشِنٌ", "en": "A Rough Man of Ḍabba", "tr": "Kaba Bir Dabbalı"},
+MANIFEST = manifest_tabaqat(SLUG, 3, {"ar": "ضَبِّيٌّ خَشِنٌ", "en": "A Rough Man of Ḍabba", "tr": "Kaba Bir Dabbalı"},
   {"ar": "أَبُو غُدَيْرَةَ رَدِيفُ عُمَرَ", "en": "Abū Ghudayra rides behind ʿUmar", "tr": "Ebû Gudeyre Ömer'in terkisinde"}, "tabiun",
   "Abū Ghudayra ʿAbd al-Raḥmān ibn Khaṣafa's entry, vol. 6, printed p. 207 (Shamela p. 2139)", "Ebû Gudeyre Abdurrahman b. Hasafe maddesi, cilt 6, matbû s. 207 (Şâmile s. 2139)",
   "تَرْجَمَةُ أَبِي غُدَيْرَةَ، الْجُزْءُ ٦، ص ٢٠٧ (الشَّامِلَةُ ص ٢١٣٩)",
