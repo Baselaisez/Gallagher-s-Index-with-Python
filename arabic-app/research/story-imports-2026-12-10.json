@@ -1,0 +1,1050 @@
+{
+ "wave": "v371-I",
+ "date": "2026-12-10",
+ "owner": [
+  "2026-12-10: «You have Tabaqat of Ibn al-Sa'd and Zahabi you can feed stories and engines from there also»",
+  "2026-12-10: «You can also increase stories from already given resources»",
+  "2026-11-19: imports are wanted VERBATIM from reliable books"
+ ],
+ "rule": "each story is ONE contiguous span of the book (a whole khabar with its isnād for Ibn Saʿd; one unbroken run of al-Dhahabī's lines for the Siyar), nothing joined, abridged or corrected; 60–250 words counted with the isnād",
+ "not_imported_twice": "checked line by line against every tabaqat-*-src.txt and siyar-*-src.txt already on the shelf: no line shared",
+ "count": 29,
+ "stories": [
+  {
+   "slug": "tabaqat-ghulam-muallam",
+   "title": {
+    "ar": "إِنَّكَ غُلَامٌ مُعَلَّمٌ",
+    "tr": "Sen öğretilmiş bir çocuksun",
+    "en": "You are a boy who has been taught"
+   },
+   "book": "Ibn Saʿd (d. 230 AH), «الطبقات الكبرى»",
+   "author": "Muḥammad ibn Saʿd",
+   "shamela_book": 1686,
+   "edition": "تحقيق محمد عبد القادر عطا، دار الكتب العلمية، بيروت ١٩٩٠ (ed. ʿAṭā, Dār al-Kutub al-ʿIlmiyya 1990)",
+   "vol_page": "3:111",
+   "shamela_pages": [
+    789
+   ],
+   "source_file": "research/sources/tabaqat-ghulam-muallam-src.txt",
+   "witness_file": null,
+   "witness_edition": null,
+   "span": "tabaqat-ibn-sad-src.txt lines 9628–9630",
+   "words": 128,
+   "level_proposed": 4,
+   "level_why": "128 words, vivid first-person narration with pastoral vocabulary (جذعة، اعتقلها، حفل الضرع، اقلص)",
+   "people": [
+    "ʿAbd Allāh ibn Masʿūd",
+    "the Prophet ﷺ",
+    "Abū Bakr",
+    "ʿUqba ibn Abī Muʿayṭ (owner of the flock)",
+    "isnād: ʿAffān ibn Muslim ← Ḥammād ibn Salama ← ʿĀṣim ibn Abī al-Nujūd ← Zirr ibn Ḥubaysh ← Ibn Masʿūd"
+   ],
+   "quran_hadith": [
+    {
+     "kind": "hadith",
+     "text": "هل عندك من جذعة لم ينز عليها الفحل؟ … إنك غلام معلم",
+     "ref": "the Prophet's words inside the khabar; the report (ʿĀṣim ← Zirr ← Ibn Masʿūd) is also in Aḥmad's Musnad (musnad Ibn Masʿūd) — reference to be checked by the hoca"
+    }
+   ],
+   "isnad": "kept whole as the book gives it",
+   "rights": "Text: Ibn Saʿd (d. 230 AH) — public domain. Edition: ʿAṭā, Dār al-Kutub al-ʿIlmiyya 1990 — its apparatus (ḥāshiya, the editor's tarjama numbers and bracketed headings) is the editor's and is NOT imported; the matn letters only, unvowelled as the e-text gives them.",
+   "status": "imported verbatim (كما هو) — not analysed; no iʿrāb, vowelling, glossary or package yet"
+  },
+  {
+   "slug": "tabaqat-umar-wa-jariya-hazila",
+   "title": {
+    "ar": "جَارِيَةٌ تَطِيشُ هُزَالًا",
+    "tr": "Zayıf kız",
+    "en": "The thin girl"
+   },
+   "book": "Ibn Saʿd (d. 230 AH), «الطبقات الكبرى»",
+   "author": "Muḥammad ibn Saʿd",
+   "shamela_book": 1686,
+   "edition": "تحقيق محمد عبد القادر عطا، دار الكتب العلمية، بيروت ١٩٩٠ (ed. ʿAṭā, Dār al-Kutub al-ʿIlmiyya 1990)",
+   "vol_page": "3:210",
+   "shamela_pages": [
+    888
+   ],
+   "source_file": "research/sources/tabaqat-umar-wa-jariya-hazila-src.txt",
+   "witness_file": null,
+   "witness_edition": null,
+   "span": "tabaqat-ibn-sad-src.txt lines 10778–10780",
+   "words": 61,
+   "level_proposed": 2,
+   "level_why": "61 words, short question-and-answer turns; one gharīb phrase (تطيش هزالا)",
+   "people": [
+    "ʿUmar ibn al-Khaṭṭāb",
+    "ʿAbd Allāh ibn ʿUmar (his son)",
+    "his daughter (unnamed)",
+    "isnād: ʿĀrim ibn al-Faḍl ← Ḥammād ibn Salama ← Ḥumayd ← al-Ḥasan"
+   ],
+   "quran_hadith": [],
+   "isnad": "kept whole as the book gives it",
+   "rights": "Text: Ibn Saʿd (d. 230 AH) — public domain. Edition: ʿAṭā, Dār al-Kutub al-ʿIlmiyya 1990 — its apparatus (ḥāshiya, the editor's tarjama numbers and bracketed headings) is the editor's and is NOT imported; the matn letters only, unvowelled as the e-text gives them.",
+   "status": "imported verbatim (كما هو) — not analysed; no iʿrāb, vowelling, glossary or package yet"
+  },
+  {
+   "slug": "tabaqat-taam-umar",
+   "title": {
+    "ar": "طَعَامُ عُمَرَ",
+    "tr": "Ömer'in yemeği",
+    "en": "ʿUmar's food"
+   },
+   "book": "Ibn Saʿd (d. 230 AH), «الطبقات الكبرى»",
+   "author": "Muḥammad ibn Saʿd",
+   "shamela_book": 1686,
+   "edition": "تحقيق محمد عبد القادر عطا، دار الكتب العلمية، بيروت ١٩٩٠ (ed. ʿAṭā, Dār al-Kutub al-ʿIlmiyya 1990)",
+   "vol_page": "3:212",
+   "shamela_pages": [
+    890
+   ],
+   "source_file": "research/sources/tabaqat-taam-umar-src.txt",
+   "witness_file": null,
+   "witness_edition": null,
+   "span": "tabaqat-ibn-sad-src.txt lines 10808–10808",
+   "words": 105,
+   "level_proposed": 5,
+   "level_why": "105 words but dense: gharīb food words (جشب، سعن، دم غزال), a long rhetorical question in a row of آمر clauses, an oath with لولا",
+   "people": [
+    "ʿUmar ibn al-Khaṭṭāb",
+    "Ḥafṣ ibn Abī al-ʿĀṣ",
+    "isnād: Ismāʿīl ibn Ibrāhīm al-Asadī ← Yūnus ← Ḥumayd ibn Hilāl"
+   ],
+   "quran_hadith": [],
+   "isnad": "kept whole as the book gives it",
+   "rights": "Text: Ibn Saʿd (d. 230 AH) — public domain. Edition: ʿAṭā, Dār al-Kutub al-ʿIlmiyya 1990 — its apparatus (ḥāshiya, the editor's tarjama numbers and bracketed headings) is the editor's and is NOT imported; the matn letters only, unvowelled as the e-text gives them.",
+   "status": "imported verbatim (كما هو) — not analysed; no iʿrāb, vowelling, glossary or package yet"
+  },
+  {
+   "slug": "tabaqat-umar-wa-al-fitam",
+   "title": {
+    "ar": "لَا تُعْجِلُوا صِبْيَانَكُمْ عَنِ الْفِطَامِ",
+    "tr": "Çocuklarınızı sütten kesmekte acele etmeyin",
+    "en": "Do not hurry your children's weaning"
+   },
+   "book": "Ibn Saʿd (d. 230 AH), «الطبقات الكبرى»",
+   "author": "Muḥammad ibn Saʿd",
+   "shamela_book": 1686,
+   "edition": "تحقيق محمد عبد القادر عطا، دار الكتب العلمية، بيروت ١٩٩٠ (ed. ʿAṭā, Dār al-Kutub al-ʿIlmiyya 1990)",
+   "vol_page": "3:228–229",
+   "shamela_pages": [
+    906,
+    907
+   ],
+   "source_file": "research/sources/tabaqat-umar-wa-al-fitam-src.txt",
+   "witness_file": null,
+   "witness_edition": null,
+   "span": "tabaqat-ibn-sad-src.txt lines 10969–10975",
+   "words": 182,
+   "level_proposed": 4,
+   "level_why": "182 words, a night-watch story in three returns, then a public proclamation; ويحك / يا بؤسا لعمر",
+   "people": [
+    "ʿUmar ibn al-Khaṭṭāb",
+    "ʿAbd al-Raḥmān ibn ʿAwf",
+    "a mother and her infant (unnamed)",
+    "isnād: Yazīd ibn Hārūn ← Abū ʿAqīl Yaḥyā ibn al-Mutawakkil ← ʿAbd Allāh ibn Nāfiʿ ← Nāfiʿ ← Ibn ʿUmar"
+   ],
+   "quran_hadith": [],
+   "isnad": "kept whole as the book gives it",
+   "rights": "Text: Ibn Saʿd (d. 230 AH) — public domain. Edition: ʿAṭā, Dār al-Kutub al-ʿIlmiyya 1990 — its apparatus (ḥāshiya, the editor's tarjama numbers and bracketed headings) is the editor's and is NOT imported; the matn letters only, unvowelled as the e-text gives them.",
+   "status": "imported verbatim (كما هو) — not analysed; no iʿrāb, vowelling, glossary or package yet"
+  },
+  {
+   "slug": "tabaqat-umar-wa-mutammim",
+   "title": {
+    "ar": "عُمَرُ وَمُتَمِّمُ بْنُ نُوَيْرَةَ",
+    "tr": "Ömer ve Mütemmim b. Nüveyre",
+    "en": "ʿUmar and Mutammim ibn Nuwayra"
+   },
+   "book": "Ibn Saʿd (d. 230 AH), «الطبقات الكبرى»",
+   "author": "Muḥammad ibn Saʿd",
+   "shamela_book": 1686,
+   "edition": "تحقيق محمد عبد القادر عطا، دار الكتب العلمية، بيروت ١٩٩٠ (ed. ʿAṭā, Dār al-Kutub al-ʿIlmiyya 1990)",
+   "vol_page": "3:289",
+   "shamela_pages": [
+    967
+   ],
+   "source_file": "research/sources/tabaqat-umar-wa-mutammim-src.txt",
+   "witness_file": null,
+   "witness_edition": null,
+   "span": "tabaqat-ibn-sad-src.txt lines 11616–11618",
+   "words": 145,
+   "level_proposed": 5,
+   "level_why": "145 words, grief told through the blind eye that 'helped' the seeing one; لو-conditionals, a closing exchange about poetry",
+   "people": [
+    "ʿUmar ibn al-Khaṭṭāb",
+    "Mutammim ibn Nuwayra",
+    "his brother (Mālik ibn Nuwayra, not named)",
+    "Zayd ibn al-Khaṭṭāb",
+    "Ibn Jaʿfar (ʿAbd Allāh ibn Jaʿfar)",
+    "Ibn Abī ʿAwn",
+    "ʿAbd al-ʿAzīz ibn Yaʿqūb al-Mājishūn",
+    "isnād: Muḥammad ibn ʿUmar (al-Wāqidī)"
+   ],
+   "quran_hadith": [],
+   "isnad": "kept whole as the book gives it",
+   "rights": "Text: Ibn Saʿd (d. 230 AH) — public domain. Edition: ʿAṭā, Dār al-Kutub al-ʿIlmiyya 1990 — its apparatus (ḥāshiya, the editor's tarjama numbers and bracketed headings) is the editor's and is NOT imported; the matn letters only, unvowelled as the e-text gives them.",
+   "status": "imported verbatim (كما هو) — not analysed; no iʿrāb, vowelling, glossary or package yet"
+  },
+  {
+   "slug": "tabaqat-umm-sulaym-wa-abu-talha",
+   "title": {
+    "ar": "عَارِيَةٌ مِنَ اللهِ",
+    "tr": "Allah'ın emaneti",
+    "en": "A loan from God"
+   },
+   "book": "Ibn Saʿd (d. 230 AH), «الطبقات الكبرى»",
+   "author": "Muḥammad ibn Saʿd",
+   "shamela_book": 1686,
+   "edition": "تحقيق محمد عبد القادر عطا، دار الكتب العلمية، بيروت ١٩٩٠ (ed. ʿAṭā, Dār al-Kutub al-ʿIlmiyya 1990)",
+   "vol_page": "5:56",
+   "shamela_pages": [
+    1484
+   ],
+   "source_file": "research/sources/tabaqat-umm-sulaym-wa-abu-talha-src.txt",
+   "witness_file": null,
+   "witness_edition": null,
+   "span": "tabaqat-ibn-sad-src.txt lines 18072–18074",
+   "words": 223,
+   "level_proposed": 5,
+   "level_why": "223 words, the longest family story: a death concealed, a parable (العارية), the Prophet's blessing and the taḥnīk; ḥadīth words inside",
+   "people": [
+    "Umm Sulaym",
+    "Abū Ṭalḥa",
+    "their son (who died)",
+    "ʿAbd Allāh ibn Abī Ṭalḥa",
+    "Anas ibn Mālik (narrator)",
+    "the Prophet ﷺ",
+    "isnād: Muḥammad ibn ʿAbd Allāh al-Anṣārī and ʿAbd Allāh ibn Bakr al-Sahmī ← Ḥumayd al-Ṭawīl ← Anas"
+   ],
+   "quran_hadith": [
+    {
+     "kind": "hadith",
+     "text": "بارك الله لكما في ليلتكما … أمعك شيء؟ … حب الأنصار التمر … هو عبد الله",
+     "ref": "the Prophet's words; the story of Umm Sulaym's son and the taḥnīk is in al-Bukhārī and Muslim (taḥnīk / faḍāʾil Abī Ṭalḥa) — exact numbers to be checked by the hoca"
+    }
+   ],
+   "isnad": "kept whole as the book gives it",
+   "rights": "Text: Ibn Saʿd (d. 230 AH) — public domain. Edition: ʿAṭā, Dār al-Kutub al-ʿIlmiyya 1990 — its apparatus (ḥāshiya, the editor's tarjama numbers and bracketed headings) is the editor's and is NOT imported; the matn letters only, unvowelled as the e-text gives them.",
+   "status": "imported verbatim (كما هو) — not analysed; no iʿrāb, vowelling, glossary or package yet"
+  },
+  {
+   "slug": "tabaqat-said-wa-abd-al-malik",
+   "title": {
+    "ar": "سَعِيدٌ وَالْخَلِيفَتَانِ",
+    "tr": "Saîd ve iki halife",
+    "en": "Saʿīd and the two caliphs"
+   },
+   "book": "Ibn Saʿd (d. 230 AH), «الطبقات الكبرى»",
+   "author": "Muḥammad ibn Saʿd",
+   "shamela_book": 1686,
+   "edition": "تحقيق محمد عبد القادر عطا، دار الكتب العلمية، بيروت ١٩٩٠ (ed. ʿAṭā, Dār al-Kutub al-ʿIlmiyya 1990)",
+   "vol_page": "5:97–98",
+   "shamela_pages": [
+    1525,
+    1526
+   ],
+   "source_file": "research/sources/tabaqat-said-wa-abd-al-malik-src.txt",
+   "witness_file": null,
+   "witness_edition": null,
+   "span": "tabaqat-ibn-sad-src.txt lines 18532–18538",
+   "words": 248,
+   "level_proposed": 6,
+   "level_why": "248 words, two caliphs' summons in one khabar, the messenger's threat (لولا أنه تقدم إلي فيك …), a conditional pair (إن كان يريد … وإن كان يريد …), حبوة; a second isnād remark inside",
+   "people": [
+    "Saʿīd ibn al-Musayyib",
+    "ʿAbd al-Malik ibn Marwān",
+    "al-Walīd ibn ʿAbd al-Malik",
+    "the caliph's messenger",
+    "Saʿīd's companions in the mosque",
+    "isnād: Sulaymān ibn Ḥarb and ʿAmr ibn ʿĀṣim al-Kilābī ← Sallām ibn Miskīn ← ʿImrān ibn ʿAbd Allāh ibn Ṭalḥa al-Khuzāʿī"
+   ],
+   "quran_hadith": [],
+   "isnad": "kept whole as the book gives it",
+   "rights": "Text: Ibn Saʿd (d. 230 AH) — public domain. Edition: ʿAṭā, Dār al-Kutub al-ʿIlmiyya 1990 — its apparatus (ḥāshiya, the editor's tarjama numbers and bracketed headings) is the editor's and is NOT imported; the matn letters only, unvowelled as the e-text gives them.",
+   "status": "imported verbatim (كما هو) — not analysed; no iʿrāb, vowelling, glossary or package yet"
+  },
+  {
+   "slug": "tabaqat-said-wa-al-sakran",
+   "title": {
+    "ar": "اسْتُرْهُ بِثَوْبِكَ",
+    "tr": "Onu elbisenle ört",
+    "en": "Cover him with your garment"
+   },
+   "book": "Ibn Saʿd (d. 230 AH), «الطبقات الكبرى»",
+   "author": "Muḥammad ibn Saʿd",
+   "shamela_book": 1686,
+   "edition": "تحقيق محمد عبد القادر عطا، دار الكتب العلمية، بيروت ١٩٩٠ (ed. ʿAṭā, Dār al-Kutub al-ʿIlmiyya 1990)",
+   "vol_page": "5:104",
+   "shamela_pages": [
+    1532
+   ],
+   "source_file": "research/sources/tabaqat-said-wa-al-sakran-src.txt",
+   "witness_file": null,
+   "witness_edition": null,
+   "span": "tabaqat-ibn-sad-src.txt lines 18615–18617",
+   "words": 101,
+   "level_proposed": 3,
+   "level_why": "101 words, first-person narration; a لو-question and one counterfactual (لو أخذت … لحددت)",
+   "people": [
+    "Saʿīd ibn al-Musayyib",
+    "(ʿAbd al-Raḥmān) Ibn Ḥarmala, the narrator",
+    "a drunk man (unnamed)",
+    "isnād: Ibn Saʿd ← Aḥmad ibn Muḥammad ibn al-Walīd al-Azraqī ← ʿAṭṭāf ibn Khālid ← Ibn Ḥarmala"
+   ],
+   "quran_hadith": [],
+   "isnad": "kept whole as the book gives it",
+   "rights": "Text: Ibn Saʿd (d. 230 AH) — public domain. Edition: ʿAṭā, Dār al-Kutub al-ʿIlmiyya 1990 — its apparatus (ḥāshiya, the editor's tarjama numbers and bracketed headings) is the editor's and is NOT imported; the matn letters only, unvowelled as the e-text gives them.",
+   "status": "imported verbatim (كما هو) — not analysed; no iʿrāb, vowelling, glossary or package yet"
+  },
+  {
+   "slug": "tabaqat-said-yuzawwiju-ibnatahu",
+   "title": {
+    "ar": "ابْنَةُ سَعِيدِ بْنِ الْمُسَيَّبِ",
+    "tr": "Saîd b. el-Müseyyeb'in kızı",
+    "en": "The daughter of Saʿīd ibn al-Musayyib"
+   },
+   "book": "Ibn Saʿd (d. 230 AH), «الطبقات الكبرى»",
+   "author": "Muḥammad ibn Saʿd",
+   "shamela_book": 1686,
+   "edition": "تحقيق محمد عبد القادر عطا، دار الكتب العلمية، بيروت ١٩٩٠ (ed. ʿAṭā, Dār al-Kutub al-ʿIlmiyya 1990)",
+   "vol_page": "5:104–105",
+   "shamela_pages": [
+    1532,
+    1533
+   ],
+   "source_file": "research/sources/tabaqat-said-yuzawwiju-ibnatahu-src.txt",
+   "witness_file": null,
+   "witness_edition": null,
+   "span": "tabaqat-ibn-sad-src.txt lines 18619–18622",
+   "words": 109,
+   "level_proposed": 4,
+   "level_why": "109 words, a wedding night told with imperatives and a mother's oath-formula (فإن وجهي من وجهك حرام إن …)",
+   "people": [
+    "Saʿīd ibn al-Musayyib",
+    "his daughter",
+    "a young man of Quraysh (her husband)",
+    "the husband's mother",
+    "isnād: Ibn Saʿd ← ʿAmr ibn ʿĀṣim ← Sallām ibn Miskīn ← ʿImrān ibn ʿAbd Allāh al-Khuzāʿī"
+   ],
+   "quran_hadith": [],
+   "isnad": "kept whole as the book gives it",
+   "rights": "Text: Ibn Saʿd (d. 230 AH) — public domain. Edition: ʿAṭā, Dār al-Kutub al-ʿIlmiyya 1990 — its apparatus (ḥāshiya, the editor's tarjama numbers and bracketed headings) is the editor's and is NOT imported; the matn letters only, unvowelled as the e-text gives them.",
+   "status": "imported verbatim (كما هو) — not analysed; no iʿrāb, vowelling, glossary or package yet"
+  },
+  {
+   "slug": "tabaqat-dar-al-taam",
+   "title": {
+    "ar": "دَارُ الطَّعَامِ",
+    "tr": "Aşevi",
+    "en": "The house of food"
+   },
+   "book": "Ibn Saʿd (d. 230 AH), «الطبقات الكبرى»",
+   "author": "Muḥammad ibn Saʿd",
+   "shamela_book": 1686,
+   "edition": "تحقيق محمد عبد القادر عطا، دار الكتب العلمية، بيروت ١٩٩٠ (ed. ʿAṭā, Dār al-Kutub al-ʿIlmiyya 1990)",
+   "vol_page": "5:294–295",
+   "shamela_pages": [
+    1722,
+    1723
+   ],
+   "source_file": "research/sources/tabaqat-dar-al-taam-src.txt",
+   "witness_file": null,
+   "witness_edition": null,
+   "span": "tabaqat-ibn-sad-src.txt lines 21180–21184",
+   "words": 155,
+   "level_proposed": 4,
+   "level_why": "155 words, a household scene with a reported plea and ʿUmar's raised voice; one conditional curse (إن لم يمسك … فلا أمسكه الله)",
+   "people": [
+    "ʿUmar ibn ʿAbd al-ʿAzīz",
+    "his wife (فلانة, unnamed)",
+    "a freedwoman of his household",
+    "isnād: Muḥammad ibn Yazīd ibn Khunays al-Makkī ← Wuhayb ibn al-Ward"
+   ],
+   "quran_hadith": [],
+   "isnad": "kept whole as the book gives it",
+   "rights": "Text: Ibn Saʿd (d. 230 AH) — public domain. Edition: ʿAṭā, Dār al-Kutub al-ʿIlmiyya 1990 — its apparatus (ḥāshiya, the editor's tarjama numbers and bracketed headings) is the editor's and is NOT imported; the matn letters only, unvowelled as the e-text gives them.",
+   "status": "imported verbatim (كما هو) — not analysed; no iʿrāb, vowelling, glossary or package yet"
+  },
+  {
+   "slug": "tabaqat-jawhar-fatima",
+   "title": {
+    "ar": "جَوْهَرُ فَاطِمَةَ",
+    "tr": "Fâtıma'nın mücevheri",
+    "en": "Fāṭima's jewels"
+   },
+   "book": "Ibn Saʿd (d. 230 AH), «الطبقات الكبرى»",
+   "author": "Muḥammad ibn Saʿd",
+   "shamela_book": 1686,
+   "edition": "تحقيق محمد عبد القادر عطا، دار الكتب العلمية، بيروت ١٩٩٠ (ed. ʿAṭā, Dār al-Kutub al-ʿIlmiyya 1990)",
+   "vol_page": "5:307",
+   "shamela_pages": [
+    1735
+   ],
+   "source_file": "research/sources/tabaqat-jawhar-fatima-src.txt",
+   "witness_file": null,
+   "witness_edition": null,
+   "span": "tabaqat-ibn-sad-src.txt lines 21303–21304",
+   "words": 100,
+   "level_proposed": 3,
+   "level_why": "100 words, a choice put to a wife and her answer; إمّا … وإمّا and the oath-free short replies",
+   "people": [
+    "ʿUmar ibn ʿAbd al-ʿAzīz",
+    "Fāṭima bint ʿAbd al-Malik (his wife)",
+    "«أمير المؤمنين» who gave her the jewels (her father ʿAbd al-Malik ibn Marwān — by inference, not named)",
+    "Yazīd ibn ʿAbd al-Malik",
+    "isnād: ʿAlī ibn Muḥammad ← Abū Ayyūb ← Khulayd ibn ʿAjlān"
+   ],
+   "quran_hadith": [],
+   "isnad": "kept whole as the book gives it",
+   "rights": "Text: Ibn Saʿd (d. 230 AH) — public domain. Edition: ʿAṭā, Dār al-Kutub al-ʿIlmiyya 1990 — its apparatus (ḥāshiya, the editor's tarjama numbers and bracketed headings) is the editor's and is NOT imported; the matn letters only, unvowelled as the e-text gives them.",
+   "status": "imported verbatim (كما هو) — not analysed; no iʿrāb, vowelling, glossary or package yet"
+  },
+  {
+   "slug": "tabaqat-ata-yunsitu",
+   "title": {
+    "ar": "كَأَنِّي لَمْ أَسْمَعْهُ",
+    "tr": "Hiç duymamışım gibi",
+    "en": "As if I had never heard it"
+   },
+   "book": "Ibn Saʿd (d. 230 AH), «الطبقات الكبرى»",
+   "author": "Muḥammad ibn Saʿd",
+   "shamela_book": 1686,
+   "edition": "تحقيق محمد عبد القادر عطا، دار الكتب العلمية، بيروت ١٩٩٠ (ed. ʿAṭā, Dār al-Kutub al-ʿIlmiyya 1990)",
+   "vol_page": "6:21",
+   "shamela_pages": [
+    1953
+   ],
+   "source_file": "research/sources/tabaqat-ata-yunsitu-src.txt",
+   "witness_file": null,
+   "witness_edition": null,
+   "span": "tabaqat-ibn-sad-src.txt lines 24690–24691",
+   "words": 77,
+   "level_proposed": 3,
+   "level_why": "77 words, one scene of adab in the circle; لعسى and كأنّي are the only harder turns",
+   "people": [
+    "ʿAṭāʾ ibn Abī Rabāḥ",
+    "ʿAbd Allāh ibn al-Mubārak",
+    "Mahdī ibn Maymūn",
+    "isnād: ʿAmr ibn ʿĀṣim al-Kilābī ← Mahdī ibn Maymūn ← Muʿādh ibn Saʿīd al-Aʿwar"
+   ],
+   "quran_hadith": [],
+   "isnad": "kept whole as the book gives it",
+   "rights": "Text: Ibn Saʿd (d. 230 AH) — public domain. Edition: ʿAṭā, Dār al-Kutub al-ʿIlmiyya 1990 — its apparatus (ḥāshiya, the editor's tarjama numbers and bracketed headings) is the editor's and is NOT imported; the matn letters only, unvowelled as the e-text gives them.",
+   "status": "imported verbatim (كما هو) — not analysed; no iʿrāb, vowelling, glossary or package yet"
+  },
+  {
+   "slug": "tabaqat-shurayh-wa-faras-umar",
+   "title": {
+    "ar": "فَرَسُ عُمَرَ",
+    "tr": "Ömer'in atı",
+    "en": "ʿUmar's horse"
+   },
+   "book": "Ibn Saʿd (d. 230 AH), «الطبقات الكبرى»",
+   "author": "Muḥammad ibn Saʿd",
+   "shamela_book": 1686,
+   "edition": "تحقيق محمد عبد القادر عطا، دار الكتب العلمية، بيروت ١٩٩٠ (ed. ʿAṭā, Dār al-Kutub al-ʿIlmiyya 1990)",
+   "vol_page": "6:183",
+   "shamela_pages": [
+    2115
+   ],
+   "source_file": "research/sources/tabaqat-shurayh-wa-faras-umar-src.txt",
+   "witness_file": null,
+   "witness_edition": null,
+   "span": "tabaqat-ibn-sad-src.txt lines 27433–27434",
+   "words": 69,
+   "level_proposed": 2,
+   "level_why": "69 words, one plain scene and a two-line ruling; imperative حز / رد the only knot",
+   "people": [
+    "ʿUmar ibn al-Khaṭṭāb",
+    "Shurayḥ (al-Qāḍī)",
+    "a horse-seller (unnamed)",
+    "isnād: Jarīr ibn ʿAbd al-Ḥamīd ← Abū Isḥāq al-Shaybānī ← al-Shaʿbī"
+   ],
+   "quran_hadith": [],
+   "isnad": "kept whole as the book gives it",
+   "rights": "Text: Ibn Saʿd (d. 230 AH) — public domain. Edition: ʿAṭā, Dār al-Kutub al-ʿIlmiyya 1990 — its apparatus (ḥāshiya, the editor's tarjama numbers and bracketed headings) is the editor's and is NOT imported; the matn letters only, unvowelled as the e-text gives them.",
+   "status": "imported verbatim (كما هو) — not analysed; no iʿrāb, vowelling, glossary or package yet"
+  },
+  {
+   "slug": "tabaqat-shurayh-yaqdi-ala-ibnih",
+   "title": {
+    "ar": "شُرَيْحٌ يَقْضِي عَلَى ابْنِهِ",
+    "tr": "Şüreyh oğlunun aleyhine hükmeder",
+    "en": "Shurayḥ rules against his son"
+   },
+   "book": "Ibn Saʿd (d. 230 AH), «الطبقات الكبرى»",
+   "author": "Muḥammad ibn Saʿd",
+   "shamela_book": 1686,
+   "edition": "تحقيق محمد عبد القادر عطا، دار الكتب العلمية، بيروت ١٩٩٠ (ed. ʿAṭā, Dār al-Kutub al-ʿIlmiyya 1990)",
+   "vol_page": "6:184–185",
+   "shamela_pages": [
+    2116,
+    2117
+   ],
+   "source_file": "research/sources/tabaqat-shurayh-yaqdi-ala-ibnih-src.txt",
+   "witness_file": null,
+   "witness_edition": null,
+   "span": "tabaqat-ibn-sad-src.txt lines 27450–27453",
+   "words": 87,
+   "level_proposed": 3,
+   "level_why": "87 words, father-and-son dialogue; one لو-conditional and a comparative (أحب إلي من ملء الأرض)",
+   "people": [
+    "Shurayḥ al-Qāḍī",
+    "his son (unnamed)",
+    "isnād: Mūsā ibn Ismāʿīl ← Wuhayb ← Dāwūd ← ʿĀmir (al-Shaʿbī)"
+   ],
+   "quran_hadith": [],
+   "isnad": "kept whole as the book gives it",
+   "rights": "Text: Ibn Saʿd (d. 230 AH) — public domain. Edition: ʿAṭā, Dār al-Kutub al-ʿIlmiyya 1990 — its apparatus (ḥāshiya, the editor's tarjama numbers and bracketed headings) is the editor's and is NOT imported; the matn letters only, unvowelled as the e-text gives them.",
+   "status": "imported verbatim (كما هو) — not analysed; no iʿrāb, vowelling, glossary or package yet"
+  },
+  {
+   "slug": "tabaqat-uways-ala-shatt-al-furat",
+   "title": {
+    "ar": "أُوَيْسٌ عَلَى شَطِّ الْفُرَاتِ",
+    "tr": "Üveys Fırat kıyısında",
+    "en": "Uways on the bank of the Euphrates"
+   },
+   "book": "Ibn Saʿd (d. 230 AH), «الطبقات الكبرى»",
+   "author": "Muḥammad ibn Saʿd",
+   "shamela_book": 1686,
+   "edition": "تحقيق محمد عبد القادر عطا، دار الكتب العلمية، بيروت ١٩٩٠ (ed. ʿAṭā, Dār al-Kutub al-ʿIlmiyya 1990)",
+   "vol_page": "6:207",
+   "shamela_pages": [
+    2139
+   ],
+   "source_file": "research/sources/tabaqat-uways-ala-shatt-al-furat-src.txt",
+   "witness_file": null,
+   "witness_edition": null,
+   "span": "tabaqat-ibn-sad-src.txt lines 27840–27842",
+   "words": 131,
+   "level_proposed": 5,
+   "level_why": "131 words, a long isnād with an unnamed link, a meeting, a recited Qurʾān passage and a swoon",
+   "people": [
+    "Uways al-Qaranī",
+    "Harim ibn Ḥayyān al-ʿAbdī (narrator)",
+    "isnād: al-Faḍl ibn Dukayn ← Sayf ibn Hārūn al-Burjumī ← Manṣūr ← Muslim ibn Sābūr ← a shaykh of Banū Ḥarām ← Harim"
+   ],
+   "quran_hadith": [
+    {
+     "kind": "quran",
+     "text": "حم وَالْكِتابِ الْمُبِينِ إِنَّا أَنْزَلْناهُ فِي لَيْلَةٍ مُبارَكَةٍ إِنَّا كُنَّا مُنْذِرِينَ",
+     "ref": "al-Dukhān 44:1–3 (the e-text prints «الدخان: ١ - ٣»)"
+    },
+    {
+     "kind": "quran",
+     "text": "السَّمِيعُ الْعَلِيمُ",
+     "ref": "al-Dukhān 44:6 (printed «الدخان: ٦»)"
+    },
+    {
+     "kind": "istiadha",
+     "text": "أعوذ بالله السميع العليم من الشيطان الرجيم",
+     "ref": "the istiʿādha formula"
+    }
+   ],
+   "isnad": "kept whole as the book gives it",
+   "rights": "Text: Ibn Saʿd (d. 230 AH) — public domain. Edition: ʿAṭā, Dār al-Kutub al-ʿIlmiyya 1990 — its apparatus (ḥāshiya, the editor's tarjama numbers and bracketed headings) is the editor's and is NOT imported; the matn letters only, unvowelled as the e-text gives them.",
+   "status": "imported verbatim (كما هو) — not analysed; no iʿrāb, vowelling, glossary or package yet"
+  },
+  {
+   "slug": "tabaqat-abu-ghadira-al-dabbi",
+   "title": {
+    "ar": "ضَبِّيٌّ خَشِنٌ",
+    "tr": "Sert bir Dabbeli",
+    "en": "A rough man of Ḍabba"
+   },
+   "book": "Ibn Saʿd (d. 230 AH), «الطبقات الكبرى»",
+   "author": "Muḥammad ibn Saʿd",
+   "shamela_book": 1686,
+   "edition": "تحقيق محمد عبد القادر عطا، دار الكتب العلمية، بيروت ١٩٩٠ (ed. ʿAṭā, Dār al-Kutub al-ʿIlmiyya 1990)",
+   "vol_page": "6:207",
+   "shamela_pages": [
+    2139
+   ],
+   "source_file": "research/sources/tabaqat-abu-ghadira-al-dabbi-src.txt",
+   "witness_file": null,
+   "witness_edition": null,
+   "span": "tabaqat-ibn-sad-src.txt lines 27846–27848",
+   "words": 73,
+   "level_proposed": 2,
+   "level_why": "73 words, a lively dialogue of one-word answers (ضبي — خشن — على العدو — وعلى الصديق)",
+   "people": [
+    "ʿUmar ibn al-Khaṭṭāb",
+    "Abū Ghadīra ʿAbd al-Raḥmān ibn Khaṣafa al-Ḍabbī",
+    "the delegation of Banū Ḍabba",
+    "isnād: Abū Khaythama Zuhayr ibn Ḥarb ← Jarīr ← Mughīra"
+   ],
+   "quran_hadith": [],
+   "isnad": "kept whole as the book gives it",
+   "rights": "Text: Ibn Saʿd (d. 230 AH) — public domain. Edition: ʿAṭā, Dār al-Kutub al-ʿIlmiyya 1990 — its apparatus (ḥāshiya, the editor's tarjama numbers and bracketed headings) is the editor's and is NOT imported; the matn letters only, unvowelled as the e-text gives them.",
+   "status": "imported verbatim (كما هو) — not analysed; no iʿrāb, vowelling, glossary or package yet"
+  },
+  {
+   "slug": "tabaqat-ibrahim-al-taymi-fi-al-sijn",
+   "title": {
+    "ar": "إِبْرَاهِيمُ التَّيْمِيُّ فِي السِّجْنِ",
+    "tr": "İbrâhim et-Teymî zindanda",
+    "en": "Ibrāhīm al-Taymī in prison"
+   },
+   "book": "Ibn Saʿd (d. 230 AH), «الطبقات الكبرى»",
+   "author": "Muḥammad ibn Saʿd",
+   "shamela_book": 1686,
+   "edition": "تحقيق محمد عبد القادر عطا، دار الكتب العلمية، بيروت ١٩٩٠ (ed. ʿAṭā, Dār al-Kutub al-ʿIlmiyya 1990)",
+   "vol_page": "6:291",
+   "shamela_pages": [
+    2223
+   ],
+   "source_file": "research/sources/tabaqat-ibrahim-al-taymi-fi-al-sijn-src.txt",
+   "witness_file": null,
+   "witness_edition": null,
+   "span": "tabaqat-ibn-sad-src.txt lines 29368–29370",
+   "words": 115,
+   "level_proposed": 4,
+   "level_why": "115 words, a story with a twist (the two Ibrāhīms), prison detail and a dream; نزغة من نزغات الشيطان",
+   "people": [
+    "Ibrāhīm al-Taymī",
+    "Ibrāhīm al-Nakhaʿī",
+    "al-Ḥajjāj ibn Yūsuf",
+    "Ibrāhīm al-Taymī's mother",
+    "isnād: ʿAlī ibn Muḥammad (al-Madāʾinī)"
+   ],
+   "quran_hadith": [],
+   "isnad": "kept whole as the book gives it",
+   "rights": "Text: Ibn Saʿd (d. 230 AH) — public domain. Edition: ʿAṭā, Dār al-Kutub al-ʿIlmiyya 1990 — its apparatus (ḥāshiya, the editor's tarjama numbers and bracketed headings) is the editor's and is NOT imported; the matn letters only, unvowelled as the e-text gives them.",
+   "status": "imported verbatim (كما هو) — not analysed; no iʿrāb, vowelling, glossary or package yet"
+  },
+  {
+   "slug": "siyar-abu-hanifa-yatruku-al-kalam",
+   "title": {
+    "ar": "مِنَ الْكَلَامِ إِلَى حَلْقَةِ حَمَّادٍ",
+    "tr": "Kelâmdan Hammâd'ın halkasına",
+    "en": "From kalām to Ḥammād's circle"
+   },
+   "book": "al-Dhahabī (d. 748 AH), «سير أعلام النبلاء»",
+   "author": "Shams al-Dīn Muḥammad ibn Aḥmad al-Dhahabī",
+   "shamela_book": 10906,
+   "edition": "ط الرسالة — Muʾassasat al-Risāla, ed. a group under Shuʿayb al-Arnaʾūṭ (as Shamela names it «ط الرسالة»)",
+   "vol_page": "6:397–398",
+   "shamela_pages": [
+    4647,
+    4648
+   ],
+   "source_file": "research/sources/siyar-abu-hanifa-yatruku-al-kalam-src.txt",
+   "witness_file": "research/sources/siyar-abu-hanifa-yatruku-al-kalam-witness.txt",
+   "witness_edition": "Dār al-Ḥadīth print («ط الحديث», Shamela 22669)",
+   "span": "one contiguous span of the Risāla page(s)",
+   "words": 234,
+   "level_proposed": 5,
+   "level_why": "234 words, Abū Ḥanīfa in the first person: a fiqh question on ṭalāq al-sunna, ten years with Ḥammād, sixty questions; al-Dhahabī's doubt about its soundness closes the span",
+   "people": [
+    "Abū Ḥanīfa",
+    "Ḥammād ibn Abī Sulaymān",
+    "a woman who asked about divorce",
+    "Zufar ibn al-Hudhayl",
+    "al-Ḥasan ibn Ziyād",
+    "al-Walīd ibn Ḥammād",
+    "Jaʿfar ibn Muḥammad ibn Khāzim",
+    "Ibn Kās (ʿAlī ibn Muḥammad al-Nakhaʿī)"
+   ],
+   "quran_hadith": [],
+   "isnad": "kept whole as the book gives it",
+   "rights": "Text: al-Dhahabī (d. 748 AH) — public domain. Edition: Muʾassasat al-Risāla — the editors' footnotes are NOT imported; the page's text is kept as printed, with its partial vowelling and its footnote marks «(١)» (the v333 house precedent); the vowelling is the edition's, so a package will mark every vowel it relies on as checked, not received.",
+   "status": "imported verbatim (كما هو) — not analysed; no iʿrāb, vowelling, glossary or package yet"
+  },
+  {
+   "slug": "siyar-kisa-abi-hanifa",
+   "title": {
+    "ar": "كِسَاءُ أَبِي حَنِيفَةَ",
+    "tr": "Ebû Hanîfe'nin abası",
+    "en": "Abū Ḥanīfa's cloak"
+   },
+   "book": "al-Dhahabī (d. 748 AH), «سير أعلام النبلاء»",
+   "author": "Shams al-Dīn Muḥammad ibn Aḥmad al-Dhahabī",
+   "shamela_book": 10906,
+   "edition": "ط الرسالة — Muʾassasat al-Risāla, ed. a group under Shuʿayb al-Arnaʾūṭ (as Shamela names it «ط الرسالة»)",
+   "vol_page": "6:399–400",
+   "shamela_pages": [
+    4649,
+    4650
+   ],
+   "source_file": "research/sources/siyar-kisa-abi-hanifa-src.txt",
+   "witness_file": "research/sources/siyar-kisa-abi-hanifa-witness.txt",
+   "witness_edition": "Dār al-Ḥadīth print («ط الحديث», Shamela 22669)",
+   "span": "one contiguous span of the Risāla page(s)",
+   "words": 115,
+   "level_proposed": 4,
+   "level_why": "115 words: a cloak anecdote, then four short portraits — many descriptive adjectives and elatives (أحسن، أبلغ، أعذب، أبين)",
+   "people": [
+    "Abū Ḥanīfa",
+    "al-Naḍr ibn Muḥammad",
+    "Abū Yūsuf",
+    "Ḥammād ibn Abī Ḥanīfa",
+    "ʿAbd Allāh ibn al-Mubārak"
+   ],
+   "quran_hadith": [],
+   "isnad": "kept whole as the book gives it",
+   "rights": "Text: al-Dhahabī (d. 748 AH) — public domain. Edition: Muʾassasat al-Risāla — the editors' footnotes are NOT imported; the page's text is kept as printed, with its partial vowelling and its footnote marks «(١)» (the v333 house precedent); the vowelling is the edition's, so a package will mark every vowel it relies on as checked, not received.",
+   "status": "imported verbatim (كما هو) — not analysed; no iʿrāb, vowelling, glossary or package yet"
+  },
+  {
+   "slug": "siyar-abu-hanifa-wa-al-mansur",
+   "title": {
+    "ar": "أَبُو حَنِيفَةَ وَالْمَنْصُورُ",
+    "tr": "Ebû Hanîfe ve Mansûr",
+    "en": "Abū Ḥanīfa and al-Manṣūr"
+   },
+   "book": "al-Dhahabī (d. 748 AH), «سير أعلام النبلاء»",
+   "author": "Shams al-Dīn Muḥammad ibn Aḥmad al-Dhahabī",
+   "shamela_book": 10906,
+   "edition": "ط الرسالة — Muʾassasat al-Risāla, ed. a group under Shuʿayb al-Arnaʾūṭ (as Shamela names it «ط الرسالة»)",
+   "vol_page": "6:401–402",
+   "shamela_pages": [
+    4651,
+    4652
+   ],
+   "source_file": "research/sources/siyar-abu-hanifa-wa-al-mansur-src.txt",
+   "witness_file": "research/sources/siyar-abu-hanifa-wa-al-mansur-witness.txt",
+   "witness_edition": "Dār al-Ḥadīth print («ط الحديث», Shamela 22669)",
+   "span": "one contiguous span of the Risāla page(s)",
+   "words": 133,
+   "level_proposed": 4,
+   "level_why": "133 words, three linked reports; Abū Ḥanīfa's two-horned argument (فإن كنت كاذبا … وإن كنت صادقا) and the rhetorical كيف يحل",
+   "people": [
+    "Abū Ḥanīfa",
+    "Abū Jaʿfar al-Manṣūr",
+    "Ḥumayd al-Ṭūsī (his police chief)",
+    "Mughīth ibn Budayl",
+    "Ismāʿīl ibn Abī Uways",
+    "al-Rabīʿ al-Ḥājib"
+   ],
+   "quran_hadith": [],
+   "isnad": "kept whole as the book gives it",
+   "rights": "Text: al-Dhahabī (d. 748 AH) — public domain. Edition: Muʾassasat al-Risāla — the editors' footnotes are NOT imported; the page's text is kept as printed, with its partial vowelling and its footnote marks «(١)» (the v333 house precedent); the vowelling is the edition's, so a package will mark every vowel it relies on as checked, not received.",
+   "status": "imported verbatim (كما هو) — not analysed; no iʿrāb, vowelling, glossary or package yet"
+  },
+  {
+   "slug": "siyar-hammad-wa-al-wadai",
+   "title": {
+    "ar": "وَدَائِعُ أَبِي حَنِيفَةَ",
+    "tr": "Ebû Hanîfe'nin emanetleri",
+    "en": "Abū Ḥanīfa's deposits"
+   },
+   "book": "al-Dhahabī (d. 748 AH), «سير أعلام النبلاء»",
+   "author": "Shams al-Dīn Muḥammad ibn Aḥmad al-Dhahabī",
+   "shamela_book": 10906,
+   "edition": "ط الرسالة — Muʾassasat al-Risāla, ed. a group under Shuʿayb al-Arnaʾūṭ (as Shamela names it «ط الرسالة»)",
+   "vol_page": "6:403",
+   "shamela_pages": [
+    4653
+   ],
+   "source_file": "research/sources/siyar-hammad-wa-al-wadai-src.txt",
+   "witness_file": "research/sources/siyar-hammad-wa-al-wadai-witness.txt",
+   "witness_edition": "Dār al-Ḥadīth print («ط الحديث», Shamela 22669)",
+   "span": "one contiguous span of the Risāla page(s)",
+   "words": 62,
+   "level_proposed": 3,
+   "level_why": "62 words but al-Dhahabī's own prose: a string of attributes, then a compact dialogue with imperatives (زنها، واقبضها)",
+   "people": [
+    "Ḥammād ibn Abī Ḥanīfa",
+    "Abū Ḥanīfa (his father, deceased)",
+    "the qāḍī (unnamed)",
+    "Ismāʿīl ibn Ḥammād (named in the next line, outside the span)"
+   ],
+   "quran_hadith": [],
+   "isnad": "kept whole as the book gives it",
+   "rights": "Text: al-Dhahabī (d. 748 AH) — public domain. Edition: Muʾassasat al-Risāla — the editors' footnotes are NOT imported; the page's text is kept as printed, with its partial vowelling and its footnote marks «(١)» (the v333 house precedent); the vowelling is the edition's, so a package will mark every vowel it relies on as checked, not received.",
+   "status": "imported verbatim (كما هو) — not analysed; no iʿrāb, vowelling, glossary or package yet"
+  },
+  {
+   "slug": "siyar-ibn-al-mubarak-inda-hammad-ibn-zayd",
+   "title": {
+    "ar": "هُوَ الَّذِي يُخَاطِبُكَ",
+    "tr": "Seninle konuşan odur",
+    "en": "He is the one speaking to you"
+   },
+   "book": "al-Dhahabī (d. 748 AH), «سير أعلام النبلاء»",
+   "author": "Shams al-Dīn Muḥammad ibn Aḥmad al-Dhahabī",
+   "shamela_book": 10906,
+   "edition": "ط الرسالة — Muʾassasat al-Risāla, ed. a group under Shuʿayb al-Arnaʾūṭ (as Shamela names it «ط الرسالة»)",
+   "vol_page": "8:382–383",
+   "shamela_pages": [
+    5508,
+    5509
+   ],
+   "source_file": "research/sources/siyar-ibn-al-mubarak-inda-hammad-ibn-zayd-src.txt",
+   "witness_file": "research/sources/siyar-ibn-al-mubarak-inda-hammad-ibn-zayd-witness.txt",
+   "witness_edition": "Dār al-Ḥadīth print («ط الحديث», Shamela 22669)",
+   "span": "one contiguous span of the Risāla page(s)",
+   "words": 111,
+   "level_proposed": 3,
+   "level_why": "111 words, two short reports of quick dialogue (the oath لتفعلنّ the only harder form)",
+   "people": [
+    "ʿAbd Allāh ibn al-Mubārak",
+    "Ḥammād ibn Zayd (Abū Ismāʿīl)",
+    "Aḥmad ibn Sinān al-Qaṭṭān",
+    "Ismāʿīl al-Khuṭabī",
+    "the aṣḥāb al-ḥadīth"
+   ],
+   "quran_hadith": [],
+   "isnad": "kept whole as the book gives it",
+   "rights": "Text: al-Dhahabī (d. 748 AH) — public domain. Edition: Muʾassasat al-Risāla — the editors' footnotes are NOT imported; the page's text is kept as printed, with its partial vowelling and its footnote marks «(١)» (the v333 house precedent); the vowelling is the edition's, so a package will mark every vowel it relies on as checked, not received.",
+   "status": "imported verbatim (كما هو) — not analysed; no iʿrāb, vowelling, glossary or package yet"
+  },
+  {
+   "slug": "siyar-ibn-al-mubarak-wa-al-sufiyya",
+   "title": {
+    "ar": "الطَّسْتُ وَالْمِنْدِيلُ",
+    "tr": "Leğen ve mendil",
+    "en": "The basin and the cloth"
+   },
+   "book": "al-Dhahabī (d. 748 AH), «سير أعلام النبلاء»",
+   "author": "Shams al-Dīn Muḥammad ibn Aḥmad al-Dhahabī",
+   "shamela_book": 10906,
+   "edition": "ط الرسالة — Muʾassasat al-Risāla, ed. a group under Shuʿayb al-Arnaʾūṭ (as Shamela names it «ط الرسالة»)",
+   "vol_page": "8:385",
+   "shamela_pages": [
+    5511
+   ],
+   "source_file": "research/sources/siyar-ibn-al-mubarak-wa-al-sufiyya-src.txt",
+   "witness_file": "research/sources/siyar-ibn-al-mubarak-wa-al-sufiyya-witness.txt",
+   "witness_edition": "Dār al-Ḥadīth print («ط الحديث», Shamela 22669)",
+   "span": "one contiguous span of the Risāla page(s)",
+   "words": 104,
+   "level_proposed": 4,
+   "level_why": "104 words, a five-link isnād line, then a journey told in a row of فَ-clauses; dirham/dinar wordplay at the end",
+   "people": [
+    "ʿAbd Allāh ibn al-Mubārak",
+    "the Ṣūfīs who travelled with him",
+    "his servant (يا غلام)",
+    "isnād: al-Ḥākim ← Muḥammad ibn Aḥmad ibn ʿUmar ← Muḥammad ibn al-Mundhir ← ʿUmar ibn Saʿīd al-Ṭāʾī ← ʿUmar ibn Ḥafṣ al-Ṣūfī"
+   ],
+   "quran_hadith": [],
+   "isnad": "kept whole as the book gives it",
+   "rights": "Text: al-Dhahabī (d. 748 AH) — public domain. Edition: Muʾassasat al-Risāla — the editors' footnotes are NOT imported; the page's text is kept as printed, with its partial vowelling and its footnote marks «(١)» (the v333 house precedent); the vowelling is the edition's, so a package will mark every vowel it relies on as checked, not received.",
+   "status": "imported verbatim (كما هو) — not analysed; no iʿrāb, vowelling, glossary or package yet"
+  },
+  {
+   "slug": "siyar-sabat-alaf-dirham",
+   "title": {
+    "ar": "سَبْعَةُ آلَافِ دِرْهَمٍ",
+    "tr": "Yedi bin dirhem",
+    "en": "Seven thousand dirhams"
+   },
+   "book": "al-Dhahabī (d. 748 AH), «سير أعلام النبلاء»",
+   "author": "Shams al-Dīn Muḥammad ibn Aḥmad al-Dhahabī",
+   "shamela_book": 10906,
+   "edition": "ط الرسالة — Muʾassasat al-Risāla, ed. a group under Shuʿayb al-Arnaʾūṭ (as Shamela names it «ط الرسالة»)",
+   "vol_page": "8:386",
+   "shamela_pages": [
+    5512
+   ],
+   "source_file": "research/sources/siyar-sabat-alaf-dirham-src.txt",
+   "witness_file": "research/sources/siyar-sabat-alaf-dirham-witness.txt",
+   "witness_edition": "Dār al-Ḥadīth print («ط الحديث», Shamela 22669)",
+   "span": "one contiguous span of the Risāla page(s)",
+   "words": 79,
+   "level_proposed": 3,
+   "level_why": "79 words, a letter and a reply; numbers (سبع مائة / سبعة آلاف) and one conditional with إنْ كانت",
+   "people": [
+    "ʿAbd Allāh ibn al-Mubārak",
+    "a debtor (unnamed)",
+    "his agent (wakīl)",
+    "ʿAlī ibn Khashram",
+    "Salama ibn Sulaymān"
+   ],
+   "quran_hadith": [],
+   "isnad": "kept whole as the book gives it",
+   "rights": "Text: al-Dhahabī (d. 748 AH) — public domain. Edition: Muʾassasat al-Risāla — the editors' footnotes are NOT imported; the page's text is kept as printed, with its partial vowelling and its footnote marks «(١)» (the v333 house precedent); the vowelling is the edition's, so a package will mark every vowel it relies on as checked, not received.",
+   "status": "imported verbatim (كما هو) — not analysed; no iʿrāb, vowelling, glossary or package yet"
+  },
+  {
+   "slug": "siyar-ibn-al-mubarak-fi-al-kuttab",
+   "title": {
+    "ar": "فِي الْكُتَّابِ",
+    "tr": "Mektepte",
+    "en": "At the Qurʾān school"
+   },
+   "book": "al-Dhahabī (d. 748 AH), «سير أعلام النبلاء»",
+   "author": "Shams al-Dīn Muḥammad ibn Aḥmad al-Dhahabī",
+   "shamela_book": 10906,
+   "edition": "ط الرسالة — Muʾassasat al-Risāla, ed. a group under Shuʿayb al-Arnaʾūṭ (as Shamela names it «ط الرسالة»)",
+   "vol_page": "8:393",
+   "shamela_pages": [
+    5519
+   ],
+   "source_file": "research/sources/siyar-ibn-al-mubarak-fi-al-kuttab-src.txt",
+   "witness_file": "research/sources/siyar-ibn-al-mubarak-fi-al-kuttab-witness.txt",
+   "witness_edition": "Dār al-Ḥadīth print («ط الحديث», Shamela 22669)",
+   "span": "one contiguous span of the Risāla page(s)",
+   "words": 68,
+   "level_proposed": 2,
+   "level_why": "68 words, two very short childhood reports in simple narration",
+   "people": [
+    "ʿAbd Allāh ibn al-Mubārak",
+    "Ṣakhr (his childhood friend)",
+    "his father al-Mubārak",
+    "al-Ḥasan ibn ʿĪsā",
+    "Nuʿaym ibn Ḥammād"
+   ],
+   "quran_hadith": [],
+   "isnad": "kept whole as the book gives it",
+   "rights": "Text: al-Dhahabī (d. 748 AH) — public domain. Edition: Muʾassasat al-Risāla — the editors' footnotes are NOT imported; the page's text is kept as printed, with its partial vowelling and its footnote marks «(١)» (the v333 house precedent); the vowelling is the edition's, so a package will mark every vowel it relies on as checked, not received.",
+   "status": "imported verbatim (كما هو) — not analysed; no iʿrāb, vowelling, glossary or package yet"
+  },
+  {
+   "slug": "siyar-mafawiz-al-isnad",
+   "title": {
+    "ar": "مَفَاوِزُ تَنْقَطِعُ فِيهَا أَعْنَاقُ الْإِبِلِ",
+    "tr": "Develerin boyunlarının kesildiği çöller",
+    "en": "Deserts where camels' necks give out"
+   },
+   "book": "al-Dhahabī (d. 748 AH), «سير أعلام النبلاء»",
+   "author": "Shams al-Dīn Muḥammad ibn Aḥmad al-Dhahabī",
+   "shamela_book": 10906,
+   "edition": "ط الرسالة — Muʾassasat al-Risāla, ed. a group under Shuʿayb al-Arnaʾūṭ (as Shamela names it «ط الرسالة»)",
+   "vol_page": "8:400",
+   "shamela_pages": [
+    5526
+   ],
+   "source_file": "research/sources/siyar-mafawiz-al-isnad-src.txt",
+   "witness_file": "research/sources/siyar-mafawiz-al-isnad-witness.txt",
+   "witness_edition": "Dār al-Ḥadīth print («ط الحديث», Shamela 22669)",
+   "span": "one contiguous span of the Risāla page(s)",
+   "words": 86,
+   "level_proposed": 4,
+   "level_why": "86 words but half is al-Dhahabī's own long isnād; the dialogue itself is simple — the level is for the isnād and the ḥadīth-science idea",
+   "people": [
+    "ʿAbd Allāh ibn al-Mubārak",
+    "Abū Isḥāq al-Ṭālaqānī",
+    "Shihāb ibn Khirāsh",
+    "al-Ḥajjāj ibn Dīnār",
+    "isnād: Aḥmad ibn Salāma ← ʿAbd al-Raḥīm ibn Muḥammad al-Kāghidī ← Abū ʿAlī al-Ḥaddād ← Abū Nuʿaym al-Ḥāfiẓ ← Ibrāhīm ibn ʿAbd Allāh ← Muḥammad ibn Isḥāq ← Aḥmad ibn Saʿīd al-Dārimī ← Abū Isḥāq al-Ṭālaqānī"
+   ],
+   "quran_hadith": [
+    {
+     "kind": "athar",
+     "text": "بَيْنَهُ وَبَيْنَ النَّبِيِّ … مَفَاوِزُ تَنْقَطِعُ فِيْهَا أَعْنَاقُ الإِبِلِ",
+     "ref": "Ibn al-Mubārak's saying; the same exchange is in the Muqaddima of Ṣaḥīḥ Muslim (bāb al-isnād min al-dīn) — to be checked by the hoca"
+    }
+   ],
+   "isnad": "kept whole as the book gives it",
+   "rights": "Text: al-Dhahabī (d. 748 AH) — public domain. Edition: Muʾassasat al-Risāla — the editors' footnotes are NOT imported; the page's text is kept as printed, with its partial vowelling and its footnote marks «(١)» (the v333 house precedent); the vowelling is the edition's, so a package will mark every vowel it relies on as checked, not received.",
+   "status": "imported verbatim (كما هو) — not analysed; no iʿrāb, vowelling, glossary or package yet"
+  },
+  {
+   "slug": "siyar-al-mubariz-bi-tarasus",
+   "title": {
+    "ar": "فَارِسٌ بِطَرَسُوسَ",
+    "tr": "Tarsus'ta bir süvari",
+    "en": "A horseman at Ṭarsūs"
+   },
+   "book": "al-Dhahabī (d. 748 AH), «سير أعلام النبلاء»",
+   "author": "Shams al-Dīn Muḥammad ibn Aḥmad al-Dhahabī",
+   "shamela_book": 10906,
+   "edition": "ط الرسالة — Muʾassasat al-Risāla, ed. a group under Shuʿayb al-Arnaʾūṭ (as Shamela names it «ط الرسالة»)",
+   "vol_page": "8:408–409",
+   "shamela_pages": [
+    5534,
+    5535
+   ],
+   "source_file": "research/sources/siyar-al-mubariz-bi-tarasus-src.txt",
+   "witness_file": "research/sources/siyar-al-mubariz-bi-tarasus-witness.txt",
+   "witness_edition": "Dār al-Ḥadīth print («ط الحديث», Shamela 22669)",
+   "span": "one contiguous span of the Risāla page(s)",
+   "words": 133,
+   "level_proposed": 4,
+   "level_why": "133 words, battle narration in long فَ-chains; al-Dhahabī's one-line lead (قد أسلفنا …) opens it",
+   "people": [
+    "ʿAbd Allāh ibn al-Mubārak",
+    "Muʿtamir ibn Sulaymān",
+    "ʿAbd Allāh ibn Sinān (narrator)",
+    "a Byzantine champion (رومي / علج)",
+    "Muḥammad ibn al-Muthannā"
+   ],
+   "quran_hadith": [],
+   "isnad": "kept whole as the book gives it",
+   "rights": "Text: al-Dhahabī (d. 748 AH) — public domain. Edition: Muʾassasat al-Risāla — the editors' footnotes are NOT imported; the page's text is kept as printed, with its partial vowelling and its footnote marks «(١)» (the v333 house precedent); the vowelling is the edition's, so a package will mark every vowel it relies on as checked, not received.",
+   "status": "imported verbatim (كما هو) — not analysed; no iʿrāb, vowelling, glossary or package yet"
+  },
+  {
+   "slug": "siyar-ya-abid-al-haramayn",
+   "title": {
+    "ar": "يَا عَابِدَ الْحَرَمَيْنِ",
+    "tr": "Ey Haremeyn'in âbidi",
+    "en": "O worshipper of the two sanctuaries"
+   },
+   "book": "al-Dhahabī (d. 748 AH), «سير أعلام النبلاء»",
+   "author": "Shams al-Dīn Muḥammad ibn Aḥmad al-Dhahabī",
+   "shamela_book": 10906,
+   "edition": "ط الرسالة — Muʾassasat al-Risāla, ed. a group under Shuʿayb al-Arnaʾūṭ (as Shamela names it «ط الرسالة»)",
+   "vol_page": "8:412–413",
+   "shamela_pages": [
+    5538,
+    5539
+   ],
+   "source_file": "research/sources/siyar-ya-abid-al-haramayn-src.txt",
+   "witness_file": "research/sources/siyar-ya-abid-al-haramayn-witness.txt",
+   "witness_edition": "Dār al-Ḥadīth print («ط الحديث», Shamela 22669)",
+   "span": "one contiguous span of the Risāla page(s)",
+   "words": 122,
+   "level_proposed": 6,
+   "level_why": "122 words, seven verses (kāmil) of Ibn al-Mubārak's letter from Ṭarsūs to al-Fuḍayl, framed by the carrier's report — poetry with imagery and ḥadīth/Qurʾān allusion",
+   "people": [
+    "ʿAbd Allāh ibn al-Mubārak",
+    "al-Fuḍayl ibn ʿIyāḍ",
+    "Muḥammad ibn Ibrāhīm ibn Abī Sukayna (the carrier)",
+    "ʿAbd Allāh ibn Muḥammad, qāḍī of Naṣībīn"
+   ],
+   "quran_hadith": [
+    {
+     "kind": "hadith-allusion",
+     "text": "لا يستوي وغبار خيل الله في أنف امرئ ودخان نار تلهب",
+     "ref": "versifies the ḥadīth «لا يجتمع غبار في سبيل الله ودخان جهنم» (al-Tirmidhī, Faḍāʾil al-jihād; al-Nasāʾī) — reference to be checked"
+    },
+    {
+     "kind": "quran-allusion",
+     "text": "ليس الشهيد بميت",
+     "ref": "alludes to Āl ʿImrān 3:169 (and al-Baqara 2:154)"
+    }
+   ],
+   "isnad": "kept whole as the book gives it",
+   "rights": "Text: al-Dhahabī (d. 748 AH) — public domain. Edition: Muʾassasat al-Risāla — the editors' footnotes are NOT imported; the page's text is kept as printed, with its partial vowelling and its footnote marks «(١)» (the v333 house precedent); the vowelling is the edition's, so a package will mark every vowel it relies on as checked, not received.",
+   "status": "imported verbatim (كما هو) — not analysed; no iʿrāb, vowelling, glossary or package yet"
+  },
+  {
+   "slug": "siyar-ibn-al-mubarak-inda-malik",
+   "title": {
+    "ar": "ابْنُ الْمُبَارَكِ فِي مَجْلِسِ مَالِكٍ",
+    "tr": "İbnü'l-Mübârek Mâlik'in meclisinde",
+    "en": "Ibn al-Mubārak in Mālik's circle"
+   },
+   "book": "al-Dhahabī (d. 748 AH), «سير أعلام النبلاء»",
+   "author": "Shams al-Dīn Muḥammad ibn Aḥmad al-Dhahabī",
+   "shamela_book": 10906,
+   "edition": "ط الرسالة — Muʾassasat al-Risāla, ed. a group under Shuʿayb al-Arnaʾūṭ (as Shamela names it «ط الرسالة»)",
+   "vol_page": "8:420",
+   "shamela_pages": [
+    5546
+   ],
+   "source_file": "research/sources/siyar-ibn-al-mubarak-inda-malik-src.txt",
+   "witness_file": "research/sources/siyar-ibn-al-mubarak-inda-malik-witness.txt",
+   "witness_edition": "Dār al-Ḥadīth print («ط الحديث», Shamela 22669)",
+   "span": "one contiguous span of the Risāla page(s)",
+   "words": 84,
+   "level_proposed": 3,
+   "level_why": "84 words, one scene in the dars; the passive استؤذن and تزحزح are the only knots",
+   "people": [
+    "Mālik ibn Anas",
+    "ʿAbd Allāh ibn al-Mubārak",
+    "Yaḥyā ibn Yaḥyā al-Laythī",
+    "Muḥammad ibn Waḍḍāḥ",
+    "Abū ʿUmar Aḥmad ibn Saʿīd al-Ṣadafī (his Taʾrīkh)"
+   ],
+   "quran_hadith": [],
+   "isnad": "kept whole as the book gives it",
+   "rights": "Text: al-Dhahabī (d. 748 AH) — public domain. Edition: Muʾassasat al-Risāla — the editors' footnotes are NOT imported; the page's text is kept as printed, with its partial vowelling and its footnote marks «(١)» (the v333 house precedent); the vowelling is the edition's, so a package will mark every vowel it relies on as checked, not received.",
+   "status": "imported verbatim (كما هو) — not analysed; no iʿrāb, vowelling, glossary or package yet"
+  }
+ ]
+}
