@@ -1098,3 +1098,55 @@ Pages run 47385588029 succeeded: v370 is live. CI is green on `0d33210` and `108
 - No licence means all rights reserved in law, but nothing technical stops copying.
 - Reported to the owner with a recommendation: make the repository private (his own action in GitHub Settings), add a copyright notice, and ship nothing derived from the GPL database.
 - Until he answers, nothing new is pushed except this trace.
+
+## 2026-12-10 08:28 UTC — owner's decisions (public repo, copyright, camel); engines round 1, explanations and second check reported; merged tree at 69e86c6
+
+**Owner since the last entry (quoted):**
+- «No need for private repository. Copyright add is a need Mehmet Beyazıt Mete (baselaisez) name. Camel has to be a feeder (and what you recommend to do with it) in this enviroment for engines and fine-tune».
+- **Done / decided:**
+  - **Copyright:** `COPYRIGHT.md` at the root and in `arabic-app/` — © 2026 Mehmet Beyazıt Mete (baselaisez), all rights reserved, no licence granted. The classical texts and the editions are not claimed. Pushed as `18fb88f`. The in-app notice goes with the design pass.
+  - **Camel policy:** camel proposes freely in this environment (verbs, bābs, fiqh vocabulary, rows for experiments). What ships must be confirmed by one of our own sources and is recorded under that source. What only camel says stays a candidate list for the hoca.
+
+**Reported and merged locally** (not pushed; whole suite not yet run):
+- **v371-E round 1** (`23701db`, `e8b1d66`, `7c67036`):
+  - **Taʿalluq:** contra / exact 294 / 265 → **240 / 211** (pre-landing pins 244 / 215), agreements 993 → 1,047. No new contradiction.
+  - **litMd:** 56 → **44** (pre-landing 45).
+  - **«مَا»:** wrong 59 → **55** (pre-landing 58).
+  - The pins are lowered to these figures.
+  - **Left:** 13 Shudhūr taʿalluq tokens and the two «مَا» citations (24:s3:8, 26:s3:5).
+  - **Bāb:** 61.42 → **61.8** / 82.4 with 88 shelf-attested roots (three-shuffle mean 62.27). The pin moves 61.4 → 61.8. **62.8 is NOT reached.**
+  - With 1,300 camel roots (experiment, not shipped): gate 62.52, mean 61.87.
+  - **Camel:** 8,082 verb lexes over 3,115 roots; 1,986 roots the Sarf lab lacks. Its bāb agrees with the package paradigms 617 / 649.
+  - The hoca list has 47 rows (`research/bab-camel-hoca-v371.md`).
+- **v371-X explanations** (`ac13169` … `875837c`, on tmp/s371):
+  - **Alfiyya:** unit summaries 0 → 72; verses explained 50 → 1,006; story links 84 → 104 (units with a link 30 → 37); role questions 19 → 47.
+  - **Ḥurūf lessons:** 37 → **101 of 101** (389 senses: the engine reads 131, only the meaning decides 122, not told apart 136; 317 examples; 149 questions).
+  - **Iẓhār:** unit meanings 75 → 100.
+  - **Audit:** places with both languages 326 → 1,443 of 2,255. The 812 left are the 806 Alfiyya rulings and 6 ʿilal reasons.
+  - The core slice is byte-identical. The last slice grows by 134 KB gz.
+  - **Found wrong and mended:** v371-S's probe counted إِنَّ under إِنْ (336 of 881 tokens), أَنَّ under أَنْ (252 of 905) and لٰكِنَّ under لٰكِنْ (65 of 154). Four لٰكِنْ questions were built on لٰكِنَّ tokens and were removed.
+  - **Not done:** the 806 rulings one by one; 35 Alfiyya units without a story link; the kit wording (authored iʿrāb lines — a proposal is in the audit for the hoca); the texts are spot-checked, not verified line by line.
+- **Merge** `69e86c6` (tmp/s371 onto the tree with T, O and E):
+  - Three append-append conflicts (CLAUDE.md, reader.html, smoke_test.js) were resolved by keeping both sides.
+  - Page rebuilt; quick gate OK; `train_bab --check` unchanged; inventory --check OK (0 iʿrāb, 0 translation / glossary hashes changed).
+- **v371-R second check of ibare-100** (`v371/r/summary.txt`):
+  - 7,642 word-field cells: A 6,418 · B 1,133 (owner fixes confirmed) · C 60 (errors he missed) · D 5 (doubtful: «يحرما» ×4 fields, 1 test root) · E 26 (two readings).
+  - 114 unread cells were interpreted. Two sheet defects were found: the role reader misses the sheet's own «fiil / harf / isim» values (53 cells), and the «hal» cell of a verb with an attached subject pronoun shows the pronoun's maḥall.
+  - So the first gold is about 99 % right per field.
+  - The owner's ruling sheet (91 rows) was sent to him.
+
+**Running:**
+- **v371-E round 2** (`qissa-feed1`): the gold clusters of ibare-train, the second check's train list, and camel proposals confirmed through the Lāmiyya rule.
+- **v371-R:** the second check of kanal-100, kept unseen by the others.
+- **v371-T:** the speed fixes (v367 ×2.48, v358, v362).
+- **v371-O:** the two sheet-reader fixes, a `--second-check` / `--rulings` scorer, and a re-score of both sets.
+- **v371-S as the Fawāʾid feeder** (`/home/user/qissa-fawaid`, tmp/f371, scratch `v371/f/`).
+- **v371-M, the app's own model** (`/home/user/qissa-sarf`, tmp/m371, scratch `v371/m/`):
+  - the data builder with a leakage check; the training script; a CPU pilot on endings;
+  - one read of the owner's 30 TEST records at the end;
+  - GPU instructions for the owner.
+
+**Waiting on people:**
+- the owner's rulings on the 91 rows;
+- the al-maktaba.org book's title;
+- the hoca's lists: the Lāmiyya's 11 verbs, bāb-camel's 47 rows, the kit wording.
