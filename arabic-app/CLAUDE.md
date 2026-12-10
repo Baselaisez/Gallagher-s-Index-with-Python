@@ -18366,6 +18366,39 @@ holds no copyright.» That statement is recorded, dated and in his words, in all
   unchanged. The windowed chapter render is the orchestrator's final pass (story render path untouched here).
 - Subset (the brief's): 73 pass, 4 fail before the re-measures (the four above); after them all pass (v359 and the four re-run alone).
   Scripts: scratchpad `sira359/` (`bin/matn.py`, `bin/lk.py`, `bin/kc.py`, `speed359.js`, `smoke359.js`, `audit*`, `PROGRESS.md`).
+- **Round 3 (v371-N, 2026-12-10)** — the owner: «new stories important with speed. You have to keep on Siyar of Nadwi also it is
+  crucial». Two instalments, chapters 113–120, printed pp. 166–172 (Shamela 158–164), 57 sentences, 976 tokens; package now 20 chapters /
+  128 sentences / 2,103 tokens. 113–119 «مثال غريب من التعصّب الدينيّ والإمعان في الافتراض والتخمين» (1)–(7) — al-Nadwī's whole section:
+  the Orientalists and Carra de Vaux (113, 76 t); ONE long paragraph, cut at its own commas (114, 192 t); al-Rūm 30:1–7 as the print
+  vowels it, and Quraysh's wager (115, 128 t); Gibbon (116, 124 t); the other prophecies and why the story is told at all (117, 116 t);
+  the two paragraphs under the editor's bracketed «[التربية الإلهية:]» — the heading not shown, the text al-Nadwī's and kept in his
+  section (118, 82 t); al-Fijār and the shepherd's work, «وأنا» (119, 125 t). 120 «زواجه صلى الله عليه وسلم من خديجة» (1) (133 t) — the
+  marriage, up to the editor's «[قصة بنيان الكعبة …]»; the section continues (next: the Kaʿba, حلف الفضول, then «قلق غامض …»; next
+  chapter 121). Commits: 58e2a47 (113–116), the next (117–120).
+  - **The kit (appended only)**: ALLAH_J, ATF (a noun conjoined by a fused وَ/فَ with any case sign), NA2, SIGN_AR/EN/TR (the plural and
+    diptote signs). **finish()** — the driver FAILED at HEAD: v365-S2's ʿIqd had reused the Sīra's key «kinana» for the same lemma and
+    the proverbs' finish refuses any other holder. A NEW key whose every other holder has the same lemma is now passed as an old key
+    and the Sīra's own entry written back: chapters 101–112 and every old glossary / paradigm entry rebuild byte-identical (checked).
+  - **New in the text**: Latin names and figures ride as punctuation (`p=" (Carra De vaux)"`, `": (Edward Gibbon)"`, `" (٦٠٣- ٦١٦)"`,
+    `" ٦٢٥ م"`); the edition's square-bracketed Qurʾān references «[الروم: ١- ٧]» left out like its headings; Qurʾān verse numbers ride as
+    printed; round brackets round Arabic words not kept (the words are tokens); the muqaṭṭaʿa «الٓمٓ» with the muṣḥaf's madda; «اللَّهِ»
+    in the quoted verses keeps the print's shadda. A wrong key the pos check caught: the shelf's «rajaha» is the verb رَجَحَ — the noun
+    رَجَاحَة is «rajaha-mind». MJ's default sign is the kasra: a sound plural after a jarr letter needs its own line (117:s2:10 — the
+    audit caught it; corrected).
+  - **For the hoca (the manifest lists each)**: «وَأَغْرَبُ مِنْ هٰذَا أَنَّ …» (أَغْرَبُ the fronted predicate); «تَلْفِظُ نَفَسَهَا الْأَخِيرَ»
+    (نَفَس, hence the masculine adjective); «إِلَّا مَا يَسْتَغْرِقُهُ» (مَا for the time, in place of the ẓarf); «وَالْمُصْلِحِينَ … وَكِبَارُ» (jarr,
+    then rafʿ); «وَالتَّمْيِيزَ … وَتَعَرُّضَ» (nasb on «الْمَسَائِلَ»; jarr on «نَقْدِ» possible); the foreign words' vowels (بُرُوتِسْتَانْتِيّ،
+    إِمْبَرَاطُورِيَّة، بِيزَنْطِيّ، سَاسَانِيّ، هِرَقْل); al-Rūm 30:1–7 kept with the print's vowels; «وَهُمْ … هُمْ غَافِلُونَ» (a second mubtadaʾ);
+    «نُبُوَّة» = prophecy (own key); «جبون / جيبون» both as printed; «كَمَا أَنَّ … كَذٰلِكَ تَحَوَّلَ … فَارِسًا» (one comparison; «فَارِسًا» the
+    predicate of a صَارَ-like «تَحَوَّلَ»); «الْوَهَّاجِ» an adjective of «نُورِ»; «مُبِينًا / مُبَيَّنًا»; «يَتْلُوهُ وَيَحْفَظُهُ أَكْبَرُ» (tanāzuʿ);
+    «أَرْبَعَ أَوْ خَمْسَ عَشْرَةَ» (fourteen or fifteen); the print's kasr «إِنَّهُ» after «وَفَوْقَ ذٰلِكَ كُلِّهِ»; «مَا مِنْ نَبِيٍّ إِلَّا وَقَدْ رَعَى»
+    (the waw of the hal); «وَبَلَغَهَا مِنْ كِبَرِ شَأْنِهِ» (the doer left out; al-Akhfash's added مِنْ); «رَجَاحَةَ عَقْلٍ …» (tamyīz).
+  - **Audit** (`tools/grammar_audit.js`, two runs): 7 new records on 113–116 (5 E; 2 C with book lines — «الٓمٓ» by Ibn ʿAqīl l. 322 on
+    the opening letters, «بَيْنَ» two taʿalluqs) and 7 on 117–120 (one the author's, corrected; 6 E: two answers of «لَمَّا» read as
+    adjectives of «سَنَةً», «أَرْبَعَ» read alone, «كُلَّهُمْ» read as a doer, «حِينَ» hung on the nearest masdar, «طَالِبٍ» of Abū Ṭālib read as a
+    participle) — all in `research/story-audit-triage-delta-sira.json`; undecided still 2.
+  - **Not run here (the brief's subset)**: the older checks that pin Sīra-moved counts (v345 Sign / taʿalluq / إِنَّ / order, v345-D,
+    v353-I, v342 triage) — the new E records are judged, but a pinned count may move and is the merge's re-measure, as in round 2.
 
 ## v362-S — speed VIII: the closing optimisation pass, alone on the machine
 
