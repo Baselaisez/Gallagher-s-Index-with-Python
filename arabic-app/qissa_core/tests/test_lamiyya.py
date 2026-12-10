@@ -165,9 +165,16 @@ class R4HollowPassive(unittest.TestCase):
         self.assertEqual(V.build("كَتَبْتُ", True), "كُتِبْتُ")
         self.assertEqual(V.build("يُسَمِّي", False), "يُسَمَّى")
 
-    def test_the_present_is_untouched(self) -> None:
-        # the page's known slip (CLAUDE.md «v371-S» for the hoca (7)): the muḍāriʿ of the hollow is not R4's
-        self.assertEqual(HollowPassive().build("يَبِيعُ", False), PassiveVowelRule().build("يَبِيعُ", False))
+    def test_the_present_in_the_books_spelling(self) -> None:
+        # (v371-E3) R4 leaves the present alone; the builder writes the vowel rule in the books' spelling (Maqṣūd L865, L902),
+        # while the vowel rule as recognition reads it keeps the page's old form
+        H = HollowPassive()
+        self.assertEqual([H.build("يَبِيعُ", False), H.build("يَقُولُ", False), H.build("يُقِيمُ", False), H.build("يَنْصُرُ", False), H.build("رَمَى", True)],
+                         ["يُبَاعُ", "يُقَالُ", "يُقَامُ", "يُنْصَرُ", "رُمِيَ"])
+        self.assertEqual(PassiveVowelRule().build("يَبِيعُ", False), "يُبِيَعُ")
+
+    def test_mafala_of_a_doubled_root(self) -> None:   # (v371-E3) lam:L1129 مَذَمَّة، مَضَنَّة (p. 204)
+        self.assertEqual([MafalaBuilder().build(r).out for r in ["حبب", "ذمم", "ضنن"]], ["مَحَبَّةٌ", "مَذَمَّةٌ", "مَضَنَّةٌ"])
 
 
 class BabLookupTests(unittest.TestCase):

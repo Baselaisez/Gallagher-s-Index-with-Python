@@ -21,7 +21,7 @@ APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, APP)
 from pathlib import Path  # noqa: E402
 from qissa_core.core_grammar.sarf.bab import BabLookup, ShelfIndex  # noqa: E402
-from qissa_core.core_grammar.sarf.lamiyya import Lamiyya  # noqa: E402
+from qissa_core.core_grammar.sarf.lamiyya import Lamiyya, PassiveVowelRule  # noqa: E402
 
 
 def q1(a):
@@ -40,7 +40,7 @@ def answer(inp):
         "r2": [q2(L.masdar.answer(m or "a", lz)) for m, lz in inp.get("r2", [])],
         "r3": [(lambda b: b.out if b else None)(L.mafala.build(r)) for r in inp.get("r3", [])],
         "r4": [L.majhul.build(c, True) for c in inp.get("r4", [])],
-        "pv": [L.majhul.vowel_rule.build(c, False) for c in inp.get("pv", [])],
+        "pv": [PassiveVowelRule().build(c, False) for c in inp.get("pv", [])],   # the page's sjMajhul as it is (recognition), not the builder's spelling
         "bab": [[[e.bab, e.mazi, e.mudari] for e in B.of(r)] for r in inp.get("bab", [])],
     }
     s = L.shelf_r1()

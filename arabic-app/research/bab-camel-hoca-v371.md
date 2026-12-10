@@ -67,3 +67,23 @@ Licence: the camel column comes from calima-msa-r13 (GPL v2); the owner has not 
 | ل م س | daraba | hasiba | qisas-al-nabiyyin-2:4:s2 وَيَلْمِسُونَهَا; izhar-full-corrected.txt لَمِسْتُ |
 | ن ب ذ | daraba | nasara | suwar-min-hayat-al-sahaba-src.txt وَنَبَذْتُ; suwar-min-hayat-al-sahaba-src.txt وَنَبَذْتُ; suwar-min-hayat-al-sahaba-src.txt نَبَذْتُ |
 | ن ص ب | nasara | daraba | al-kafiya:18:s4 نَصَبْتَهُ; al-kafiya:21:s3 تَنْصِبُ; al-kafiya:21:s6 تَنْصِبُ |
+
+## camel ≠ the Lāmiyya's qiyās (R1) (13) — v371-E2
+
+A ḥalqī-less or doubled root camel gives «fataḥa» (or a wāw-ʿayn «ḍaraba») where the rule of Lāmiyyat al-Afʿāl gives another bāb; the rule stands, nothing applied (a doubled verb's fatḥ is heard in some: the hoca rules).
+
+| root | Lāmiyya (rule) | camel |
+|---|---|---|
+| أ ج ل | nasara, daraba (either) | fataha |
+| ب ش ش | nasara, daraba (gemMuta) | fataha |
+| ح ظ ظ | nasara, daraba (gemMuta) | fataha |
+| خ ض ض | nasara, daraba (gemMuta) | fataha |
+| د ع ع | nasara, daraba (gemMuta) | fataha |
+| د ف س | nasara, daraba (either) | fataha |
+| د و ش | nasara (damm) | daraba |
+| ز ك م | nasara, daraba (either) | fataha |
+| ز ل ج | nasara, daraba (either) | fataha |
+| س ر ج | nasara, daraba (either) | fataha |
+| ع ص ص | nasara, daraba (gemMuta) | fataha |
+| ل ح ح | nasara, daraba (gemMuta) | fataha |
+| ه ر ق | nasara, daraba (either) | fataha |

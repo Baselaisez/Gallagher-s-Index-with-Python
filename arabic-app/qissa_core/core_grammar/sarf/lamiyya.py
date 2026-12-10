@@ -181,9 +181,10 @@ class MafalaBuilder:
     letters (lam:L1194, p. 217).  A root with a weak letter is left to the books (``None``).  The hamza takes its seat as the
     page's ``sjSeatHamza`` gives it (the shared spelling rules, :func:`qissa_core.orthography.seat`)."""
 
-    #: ``page_compat=False``: a doubled root takes the idghām the books write — مَحَبَّة، مَذَمَّة، مَضَنَّة (Lāmiyya lam:L1129 «… مذمة منسك
-    #: مضنة البخلا», p. 204); the page builds مَحْبَبَة (research/tasrif-hoca-v371.md)
-    def __init__(self, page_compat: bool = True) -> None:
+    #: A doubled root takes the idghām the books write — مَحَبَّة، مَذَمَّة، مَضَنَّة (Lāmiyya lam:L1129 «… مذمة منسك مضنة البخلا», p. 204);
+    #: the page builds it so since v371-E3 (``Lamiyya371.mafala``).  ``page_compat=True`` gives the page's form before that fix, مَحْبَبَة
+    #: (research/tasrif-hoca-v371.md row 3).
+    def __init__(self, page_compat: bool = False) -> None:
         self.page_compat = page_compat
 
     def build(self, root: RootLike) -> Optional[Built]:
@@ -238,8 +239,9 @@ class PassiveVowelRule:
     المضارع «ضُمَّ أَوَّلُهُ وَفُتِحَ مَا قَبْلَ آخِرِهِ» — يُنْصَرُ.  The person suffixes are stepped over; a madd alif carries no vowel of its own,
     so the vowel goes on the letter before it (which is why the hollow past needs R4).  The naqis passive ends on an alif maqṣūra.
 
-    ``page_compat`` (default True) reproduces the page, which feeds this builder to its recognition indexes.  Two of its outputs are not
-    the books' (research/tasrif-hoca-v371.md, for the engines agent to fix in the page); ``page_compat=False`` writes the books' form:
+    ``page_compat`` (default True) reproduces the page's ``sjMajhul``, which feeds its recognition indexes and is left as it is.  Two of its
+    outputs are not the books' (research/tasrif-hoca-v371.md); ``page_compat=False`` writes the books' form — the page's
+    ``sjMajhulBook371`` (v371-E3), which what the page DRAWS passes through (``Lamiyya371.majhul``, ``MaqsudEngine.recite``):
     * the passive muḍāriʿ of the hollow (and of IV / X hollow): يَبِيعُ → page يُبِيَعُ, book يُبَاعُ — the ʿayn's long vowel after naql becomes the
       alif of the fatḥa (Maqṣūd L865 «مضارع مجهول؛ يُقَالُ يُقَالَانِ …»; ʿIzzī L134 «وَيُقَالُ لَهُ الْأَصَمُّ»);
     * the passive māḍī of the nāqiṣ: رَمَى → page رُمِى, book رُمِيَ (Maqṣūd L902 «ماضى مجهول؛ غُزِيَ غُزِيَا …»).
@@ -257,9 +259,12 @@ class PassiveVowelRule:
     @staticmethod
     def book_form(v: str, past: bool) -> str:
         """The books' spelling of what the vowel rule built (see the class doc)."""
-        if past:
-            return nfc(re.sub("\u0650[\u0649\u0627]\Z", "\u0650\u064a\u064e", v))   # رُمِى، دُعِا → رُمِيَ، دُعِيَ
-        return nfc(re.sub("[\u064f\u0650][\u0648\u064a]\u064e(?=[\u0621-\u064a][\u064b-\u0652]*\Z)", "\u064e\u0627", v))   # يُبِيَعُ → يُبَاعُ
+        if past:   # only the nāqiṣ «he»: a final alif maqṣūra, or the alif of a three-letter cell (دُعِا) — a dual's alif (أُكْرَمِا) is no lām
+            if re.search("\u0650\u0649\Z", v) or (re.search("\u0650\u0627\Z", v) and len(re.sub("[^\u0621-\u064a]", "", v)) == 3):
+                return nfc(re.sub("\u0650[\u0649\u0627]\Z", "\u0650\u064a\u064e", v))   # رُمِى، دُعِا → رُمِيَ، دُعِيَ
+            return nfc(v)
+        # يُبِيَعُ → يُبَاعُ, and the five verbs: يُقِيَمَانِ → يُقَامَانِ، يُقِيَمُونَ → يُقَامُونَ (v371-E3)
+        return nfc(re.sub("[\u064f\u0650][\u0648\u064a]\u064e(?=[\u0621-\u064a][\u064b-\u0652]*(?:[\u0627\u0648\u064a][\u064b-\u0652]*\u0646[\u064b-\u0652]*)?\Z)", "\u064e\u0627", v))
 
     def _build(self, cell: str, past: bool) -> Optional[str]:
         M = _marks(cell)
@@ -301,7 +306,9 @@ class HollowPassive:
     (بِاعَ، اُخْتِارَ، قُاتِلَ — never written); the book's form is built instead: the kasra brings its yāʾ (بِيعَ، قِيلَ، اُخْتِيرَ، اُنْقِيدَ),
     the ḍamma its wāw (قُوتِلَ).  Only those two impossible pairs are rewritten; any other cell is the vowel rule's own output.
 
-    The page keeps this beside its recognition (sjMajhul feeds the recognition indexes and is untouched); so does this twin.
+    The page keeps this beside its recognition (sjMajhul feeds the recognition indexes and is untouched); so does this twin.  Before R4
+    the vowel rule's output is put in the books' spelling (``PassiveVowelRule(page_compat=False)``, v371-E3): the nāqiṣ past رُمِيَ, and in
+    the present the hollow's يُبَاعُ.
     """
 
     _NEEDS = re.compile("[ُِ]ا")
@@ -312,7 +319,8 @@ class HollowPassive:
     CITE_FAAL = Cite("lam:L776", 157)
 
     def __init__(self, vowel_rule: Optional[PassiveVowelRule] = None) -> None:
-        self.vowel_rule = vowel_rule or PassiveVowelRule()
+        # (v371-E3) the page's builder (Lamiyya371.majhul) reads the vowel rule in the books' spelling: يُبَاعُ، رُمِيَ
+        self.vowel_rule = vowel_rule or PassiveVowelRule(page_compat=False)
 
     def build(self, cell: str, past: bool = True) -> Optional[str]:
         v = self.vowel_rule.build(cell, past)

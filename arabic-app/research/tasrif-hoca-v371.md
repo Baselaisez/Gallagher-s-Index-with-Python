@@ -15,6 +15,12 @@ the book's form when asked (`page_compat=False`). Each place is listed below wit
 | 2 | `sjMajhul0`, the passive māḍī of a nāqiṣ | رَمَى → رُمِى · دَعَا → دُعِا | رُمِيَ · دُعِيَ | Maqṣūd L902 «ماضى مجهول؛ غُزِيَ غُزِيَا غُزُوا …» | `PassiveVowelRule(page_compat=False)` |
 | 3 | `Lamiyya371.mafala` (R3) of a doubled root | حبب → مَحْبَبَةٌ | مَحَبَّةٌ (the idghām of the twin) | Lāmiyya lam:L1129 «مظلمة مطلع المجمع محمدة ... مذمة منسك مضنة البخلا» (مَذَمَّة، مَضَنَّة), printed p. 204 | `MafalaBuilder(page_compat=False)` |
 
+**Status (v371-E3, 2026-12-10): rows 1–3 fixed in what the page draws** — `sjMajhulBook371` / `sjMajhulDraw371` in `Lamiyya371.majhul` and
+`MaqsudEngine.recite` (augmented doors), the idghām in `Lamiyya371.mafala`; the Python twin in step (`HollowPassive` reads
+`PassiveVowelRule(page_compat=False)`, `MafalaBuilder()` defaults to the book). Recognition (`sjMajhul` → `paradigmBares136` and the
+derived-passive matcher) is unchanged: a trial left DEV identical but cost the shelf's Dabt audit one word (the bare «تلي» of تُلِيَ read
+«تَالِي الْجَوَابِ» as a passive) — CLAUDE.md «v371-E3».
+
 Rows 1 and 2 are not what the Sarf lab draws. For Form I the lab draws the Maqṣūd's own recitation (`MaqsudEngine.majhul`: قِيلَ يُقَالُ،
 رُمِيَ يُرْمَى). Both rows come from the vowel rule that recognition and `Lamiyya371.majhul` use, so the wrong form reaches the recognition
 indexes (a learner who types «يُبِيَعُ» is read as if it were a word). When fixing the page: keep recognition's index unchanged first (CLAUDE.md

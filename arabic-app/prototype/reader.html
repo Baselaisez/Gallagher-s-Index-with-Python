@@ -9084,6 +9084,17 @@ function sjMajhul0(cell, past){
   // the NAQIS passive ends on an alif maqsura (يُسَمِّي → يُسَمَّى، يَدْعُو → يُدْعَى)
   return M.map(x => x.l + x.m).join("").normalize("NFC").replace(/َ(ّ?)(ي|و)$/, "َ$1ى").replace(/َ(ّ?)(ي|و)([ً-ٰ]*)(نَ|انِ|ونَ)$/, (m0, sh, g, v, t) => "َ" + sh + (t === "ونَ" ? "وْنَ" : t === "انِ" ? "يَانِ" : "يْنَ"));
 }
+/* (v371-E3) the books' spelling of two cells the vowel rule above writes as no book does (research/tasrif-hoca-v371.md, rows 1–2; the twin:
+   qissa_core …/sarf/lamiyya.py PassiveVowelRule.book_form): the passive muḍāriʿ of the hollow — the ʿayn's long vowel becomes the alif of the
+   fatḥa, يَبِيعُ → يُبَاعُ، يَقُولُ → يُقَالُ، يُقِيمُ → يُقَامُ (Maqṣūd L865 «مضارع مجهول؛ يُقَالُ يُقَالَانِ …»; ʿIzzī L134 «وَيُقَالُ») — and the passive
+   māḍī of the nāqiṣ, رَمَى → رُمِيَ، دَعَا → دُعِيَ (Maqṣūd L902 «ماضى مجهول؛ غُزِيَ غُزِيَا …»). What the engines DRAW passes through it
+   (Lamiyya371.majhul, MaqsudEngine.recite's augmented doors); sjMajhul itself is left as it was: it feeds the recognition indexes
+   (paradigmBares136), where v371-S's first change of it gave the noun «بيع» a verb reading. */
+function sjMajhulBook371(v, past){ if (typeof v !== "string") return v;
+  /* the past: only the nāqiṣ «he» — a final alif maqṣūra (رُمِى، أُعْطِى), or the alif of a three-letter cell (دُعِا); a dual's alif (أُكْرَمِا) is no lām */
+  if (past) return (/ِى$/.test(v) || (/ِا$/.test(v) && v.replace(/[^ء-ي]/g, "").length === 3) ? v.replace(/ِ[ىا]$/, "ِيَ") : v).normalize("NFC");
+  return v.replace(/[ُِ][وي]َ(?=[ء-ي][ً-ْ]*(?:[اوي][ً-ْ]*ن[ً-ْ]*)?$)/, "َا").normalize("NFC"); }   /* the present: the «he» and the five verbs (يُقَامَانِ، يُقَامُونَ، تُقَامِينَ) */
+function sjMajhulDraw371(cell, past){ return sjMajhulBook371(sjMajhul(cell, past), past); }
 let _free168 = false;   /* (wave 168) true only inside RootFinder.builtShadow168: the māḍī's last vowel left free, to NAME the cell it refused */
 function findFormInParadigm(morph, surface, exactOnly){
   if (!morph) return null;
@@ -46691,12 +46702,12 @@ class MaqsudEngine {
       const m = w => Array.isArray(w) ? w.map(x => this.idghamTa(x, f)) : typeof w === "string" ? this.idghamTa(w, f) : w;
       const d2 = { ...d }; for (const k of ["mazi", "mudari", "amr", "mansub", "majzum", "majzum2", "fail", "maful", "masdar"]) d2[k] = m(d[k]); d = d2; }
     const J = this.jus14(d); if (!J) return null;
-    const pas = w => { try { return sjMajhul(w, false) || null; } catch (e) { return null; } };
+    const pas = w => { try { return sjMajhulDraw371(w, false) || null; } catch (e) { return null; } };   /* (v371-E3) the books' spelling: يُقَامُ، يُسْتَقَامُ */
     // the passive jussive from the passive muḍāriʿ: يُغْزَى → يُغْزَ، يُمَدُّ → يُمَدَّ، يُقَالُ → يُقَلْ، يُنْصَرُ → يُنْصَرْ
     const jzm = w => { const x = sjN(w || ""); if (!x) return null; if (/[ىا]$/.test(x)) return x.slice(0, -1); if (/ّ$/.test(x)) return x.replace(/ُ(?=ّ$)/, "َ");
       const m = x.match(/^(.*)([َُِ])[اوي]([ء-ي])ُ$/); return m ? m[1] + m[2] + m[3] + "ْ" : x.replace(/ُ$/, "ْ"); };
     // form I: the passive of the class (MaqsudEngine.majhul — the Maqṣūd's own blocks); the augmented doors: sjMajhul cell by cell
-    let muJ = (d.mudari || []).map(pas), mzJ = (d.mazi || []).map(w => { try { return sjMajhul(w, true) || null; } catch (e) { return null; } });
+    let muJ = (d.mudari || []).map(pas), mzJ = (d.mazi || []).map(w => { let v = null; try { v = sjMajhulDraw371(w, true) || null; } catch (e) { return null; } if (!v || /ِا$/.test(v)) return v; try { return Lamiyya371.majhul(w, true) || v; } catch (e) { return v; } });   /* (v371-E3) the past by the Lāmiyya's builder, R4 too — أُقِيمَ، اُسْتُقِيمُوا (lam:L790, p. 158); not on a cell whose last letter is an alif (the dual's, which R4 does not read) */
     if (/^I\d$/.test(key)) { try { const c = nakilClass({ root: L.join(" ") }); const t = c && c.type;
       const cls = t === "naqis" ? "naqis-w" : t === "ajwaf" ? "ajwaf-w" : t === "mithal" ? "mithal-w" : t === "gem" ? "gem" : "sound";
       const M = this.majhul({ root: L.join(" "), cls, bab: +key.slice(1) }, d); if (M && M.md && M.md.length === 14) { muJ = M.md; mzJ = M.mz; } } catch (e) {} }
@@ -56503,6 +56514,83 @@ I.read = function (lineAr, w0) { const out = r0.apply(this, arguments);
     return c; };
 })();
 /* ==== v371-E END ==== */
+/* ==== v371-E2 BEGIN · the owner's sentences (round 2, CLAUDE.md «v371-E2»): what the 85 TRAIN records of his first set showed the engines
+   cannot do, fixed by the books' rules — each with its control, measured on his gold AND on the shelf. No rule reads his gold. ==== */
+/* ── SentenceAnalyzer · the opener «وَاعْلَمْ أَنَّ» (owner sentences, v371-E round 2) ───────────────────────────────────────────────────────
+   The commentators' formula: a clause opened by «اِعْلَمْ» (with «وَ / فَ») and followed by «أَنَّ» is the IMPERATIVE «know that …» — its alif is the
+   hamzat al-waṣl, not the first person's «أَ» (Marāḥ: the amr of فَعِلَ يَفْعَلُ is «اِفْعَلْ»; the opener of every sharḥ). Bare text writes both alike;
+   the following «أَنَّ» settles it for the formula. The word is read as written «وَاعْلَمْ», then given back its typed letters. */
+const Open371 = (() => { const { N, B } = V370;
+  const OPEN = { "اعلم": "اِعْلَمْ", "واعلم": "وَاعْلَمْ", "فاعلم": "فَاعْلَمْ", "اعلموا": "اِعْلَمُوا", "واعلموا": "وَاعْلَمُوا", "فاعلموا": "فَاعْلَمُوا" };
+  const ANNA = /^(ان|أن|انه|أنه|انها|أنها|انهم|أنهم|انك|أنك|انما|أنما)$/;
+  /* the text with the formula written out, or null */
+  const write = text => { if (typeof text !== "string" || !/علم/.test(text)) return null;
+    const ws = text.split(/(\s+)/); let hit = false, first = true;
+    for (let k = 0; k < ws.length; k++) { const w = ws[k]; if (/^\s+$/.test(w) || !w) continue; const b = B(w);
+      if (first && OPEN[b] && !/[ًٌٍَُِْ]/.test(N(w))) { let n = k + 1; while (n < ws.length && /^\s*$/.test(ws[n])) n++; if (n < ws.length && ANNA.test(B(ws[n]))) { ws[k] = OPEN[b]; hit = true; } }
+      first = /[.:!؟؛،]$/.test(w); }
+    return hit ? ws.join("") : null; };
+  const A0 = SentenceAnalyzer.analyze;
+  SentenceAnalyzer.analyze = function (text) { const t = write(text); if (t === null) return A0.apply(this, arguments);
+    const rows = A0.call(this, t, ...Array.prototype.slice.call(arguments, 1));
+    try { const was = text.split(/\s+/).filter(x => stripAr(x).length); if (Array.isArray(rows) && rows.length === was.length) rows.forEach((r, i) => { if (r && OPEN[B(was[i])] && r.w !== was[i] && B(r.w) === B(was[i])) { r.typed371 = was[i]; r.w = was[i]; } }); } catch (e) {}
+    return rows; };
+  /* the Zabt lab (bare → full) keeps a word the text already vowels: the formula is handed to it written out */
+  const V0 = DabtEngine.vowel;
+  DabtEngine.vowel = function (text, mode) { if (mode !== "full") return V0.apply(this, arguments); const t = write(text); return t === null ? V0.apply(this, arguments) : V0.call(this, t, ...Array.prototype.slice.call(arguments, 1)); };
+  return { write, OPEN };
+})();
+/* ── Murib.line · a BUILT noun names its place (owner sentences, v371-E round 2) ─────────────────────────────────────────────────────────
+   «وَالْمَبْنِيُّ لَا يَظْهَرُ فِيهِ أَثَرُ الْعَامِلِ، وَيَكُونُ فِي مَحَلِّ رَفْعٍ أَوْ نَصْبٍ أَوْ جَرٍّ» (Shudhūr ch. 2; Qatr): where the line says the word is built and
+   the office it names fixes the case — after a jarr letter, fused («فِيمَا»، «مِمَّا»، «عَمَّا»، «بِمَا»، «لِهٰذَا»، «وَكَالَّذِي») or written apart, or as a muḍāf
+   ilayh — the line now states the place: «فِي مَحَلِّ جَرٍّ». A fused «فِيمَا / بِمَا …» the engine read as the letter alone is read as the letter and its
+   «مَا» in that place (the maṣdariyya's «مَا» with its verb make the maṣdar that stands there). «لِمَا» and «كَمَا» are left alone (لَمَّا، كَمَا). */
+(() => { const { N, B } = V370; const L0 = Murib.line;
+  const FUSED = /^[وف]?(?:(ب|ل|ك|في|عن|من)(ما|من|هذا|هذه|ذلك|ذا|تلك|الذي|التي|الذين|هؤلاء)|(مم|عم|فيم|بم)(ا|ن))$/;
+  const BUILT = /^[وف]?(ما|من|هذا|هذه|ذلك|ذا|تلك|الذي|التي|الذين|هؤلاء|هو|هي|هم|هما|هن|انا|أنا|نحن|انت|أنت|انتم|أنتم)$/;
+  const MAH = { ar: "فِي مَحَلِّ جَرٍّ", en: "in the place of jarr", tr: "mahallen mecrûr" };
+  const put = (L, why) => { const ar = String(L.ar || ""); if (/مَحَلِّ/.test(ar) || !/مَبْنِيٌّ/.test(ar)) return null;
+    const ar2 = ar.replace(/(مَبْنِيٌّ (?:عَلَى [^،.]+|لَا يَتَغَيَّرُ آخِرُهُ))/, "$1، " + MAH.ar); if (ar2 === ar) return null;
+    const o = Object.assign({}, L, { ar: ar2, mahall371: why }); if (L.tr) o.tr = String(L.tr).replace(/\s*$/, "") + " — " + MAH.tr; if (L.en) o.en = String(L.en).replace(/\s*$/, "") + " — " + MAH.en; return o; };
+  Murib.line = function (rows, i) { const L = L0.apply(this, arguments);
+    try { const r = rows && rows[i]; if (!L || !r) return L; const b = B(String(r.w || "")), ar = String(L.ar || ""), p = rows[i - 1];
+      if (b !== "لما" && b !== "كما" && b !== "كذلك" && b !== "كذا" && FUSED.test(b)) {
+        if (/^حَرْفٌ لَا مَحَلَّ لَهُ/.test(ar)) { const m = FUSED.exec(b), x = m[2] || ("م" + m[4]);
+          return Object.assign({}, L, { ar: "حَرْفُ جَرٍّ، وَ«" + (x === "ما" || x === "ما" ? "مَا" : x === "من" ? "مَنْ" : x) + "» مَبْنِيٌّ عَلَى السُّكُونِ " + MAH.ar + " بِهِ", tr: "cer harfi; «" + x + "» mebnîdir, mahallen mecrûr", en: "a jarr letter; «" + x + "» is built, in the place of jarr", mahall371: "fused" }); }
+        return put(L, "fused") || L; }
+      const prevJarr = p && p.kind === "particle" && TaalluqEngine.JARR.has(B(String(p.w || "")).replace(/^[وف](?=..)/, ""));
+      if (BUILT.test(b) && (prevJarr || /^[^،]*،[^،]*مُضَافٌ إِلَيْهِ|مَبْنِيٌّ [^،]+، مُضَافٌ إِلَيْهِ/.test(ar))) return put(L, prevJarr ? "afterJarr" : "mudafIlayh") || L;
+    } catch (e) {}
+    return L; };
+  Murib.line.inner369 = L0;
+})();
+/* ── DabtEngine (bare → full) · two sākins meet across a word: the first takes the kasra (owner sentences, v371-E round 2) ─────────────────
+   «إِذَا الْتَقَى سَاكِنَانِ … حُرِّكَ الْأَوَّلُ بِالْكَسْرِ» (Marāḥ; Shudhūr): a word that ends in a sukūn before a word that opens on the hamzat al-waṣl — «وَقَدِ
+   اسْتَشْكَلَ»، «فَحُرِّمَتِ الْخَمْرُ»، «قَدِ اسْتُعْمِلَ»; «مِنَ» takes the fatḥa before the article, the plural «ـهُمُ / ـكُمُ / ـتُمُ» the ḍamma. The engine did it for some
+   words («فَلَوِ الْتَزَمَ»); now for all, in the bare → full mode only (the shelf's endings keep the page's own). */
+(() => { const { N } = V370; const V0 = DabtEngine.vowel;
+  const WASL = w => /^(?:ٱ|ا)(?:[ء-ي]ْ|[ء-ي][َُِ]?ّ|ل[ء-ي]ّ|لْ)/.test(N(w || ""));   /* the alif of waṣl shows itself: the letter after it is quiescent (اسْتَـ، الْـ) or doubled (اتَّـ، الشَّـ); a bare alif before a voweled letter («اوزان»، «اطاع») is an unwritten hamza of qaṭʿ */
+  DabtEngine.vowel = function (text, mode) { const res = V0.apply(this, arguments); if (mode !== "full" || !res || !Array.isArray(res.words)) return res;
+    try { const W = res.words; for (let i = 0; i + 1 < W.length; i++) { const x = W[i], y = W[i + 1]; if (!x || !y || typeof x.out !== "string" || typeof y.out !== "string") continue;
+        const o = N(x.out); if (!/[ء-ي]ْ$/.test(o) || /(?:ِيْ|ُوْ|َيْ|[اى]ْ)$/.test(o) || !WASL(y.out)) continue;   /* a long vowel is no sākin that takes a vowel («ضَرْبِي الْعَبْدَ»); the «ـَيْ» of a dual or plural annexed is left as the engine reads it (its kasra waits on that reading) */
+        let z; if (/^(?:[وف]َ)?مِنْ$/.test(o) && /^ال/.test(N(y.out))) z = o.replace(/ْ$/, "َ"); else if (/(?:هُ|كُ|تُ)مْ$/.test(o) || /^(?:[وف]َ)?مُذْ$/.test(o)) z = o.replace(/ْ$/, "ُ"); else z = o.replace(/ْ$/, "ِ");
+        x.sakin371 = x.out; x.out = z.normalize("NFC"); x.wasl371 = true; } } catch (e) {}
+    return res; };
+  /* the Jumla lab reads a typed bare sentence through its vowelling (Typed368.pre): the analyzer is handed the words as the engine vowelled them
+     BEFORE the vowel of the meeting, «وَخَشَعَتْ الْأَصْوَاتُ» not «وَخَشَعَتِ …» — a verb's kasra of iltiqāʾ would read to the analyzer as a noun's jarr
+     (dev verse 86:20:108 lost its lā of the genus that way). The Zabt lab shows the vowel of the meeting; the iʿrāb reads the word's own ending. */
+  if (typeof Typed368 === "object" && Typed368 && typeof Typed368.pre === "function") { const P0 = Typed368.pre;
+    Typed368.pre = function (raw) { const v = P0.apply(this, arguments);
+      try { if (!v || !Array.isArray(v.w) || !v.w.some(x => x && x.sakin371)) return v;
+        const w = v.w.map(x => x && x.sakin371 ? Object.assign({}, x, { out: x.sakin371 }) : x);
+        return Object.assign({}, v, { text: w.map(x => (x && (x.out || x.w)) || "").join(" ").trim(), w }); } catch (e) { return v; } }; }
+})();
+/* ── Yaqin369.read · «اسْمُ لَا النَّافِيَةِ لِلْجِنْسِ» is inna's family, not kāna's (v371-R's finding): the kāna-sisters' pattern listed «لَا» (the lā that works as
+   laysa) and matched first, so the engine's right line was labelled ismKana. The lā of the genus is inna's sister (Shudhūr ch. 31; Alfiyya «عَمَلَ إِنَّ اجْعَلْ لِلَا
+   فِي نَكِرَهْ») — its ism goes to ismInna. */
+(() => { try { const R = Yaqin369.ROLE, k = R.findIndex(x => x[0] === "ismKana"); if (k >= 0) R[k] = ["ismKana", new RegExp(R[k][1].source.replace("»?(?![ا-ي])", "»?(?![ا-ي])(?!»? النافي[هة] للجنس)"))];
+    const j = R.findIndex(x => x[0] === "ismInna"); if (j >= 0) R[j] = ["ismInna", new RegExp(R[j][1].source.replace("النافيه للجنس", "النافي[هة] للجنس"))]; } catch (e) {} })();   /* the reader keeps the tāʾ marbūṭa: «النَّافِيَةِ» */
+/* ==== v371-E2 END ==== */
 /* ==== v371-S BEGIN · Lāmiyyat al-Afʿāl — Ibn Mālik's matn with Baḥraq's «فتح الأقفال» (al-Sharḥ al-Kabīr, Shamela 133416; CLAUDE.md
    «v371-S»). The rules the matn states that the ṣarf engines lacked, each citing its anchor (an id of content/rules/coverage_lamiyya.json
    = the line of research/sources/lamiyyat-al-afal-bahraq-src.txt that quotes the verse) and the printed page; the check «v371-S — the
@@ -56567,6 +56655,7 @@ const Lamiyya371 = {
   mafala(root){
     const R = this.rs(root); if (!R || R.some(c => this.W(c))) return null;
     const [f, a, l] = R; let w = "مَ" + f + "ْ" + a + "َ" + l + "َةٌ";
+    if (a === l) w = "مَ" + f + "َ" + a + "َّ" + "ةٌ";   /* (v371-E3) a doubled root: the idghām of the twin — مَحَبَّة، مَذَمَّة، مَضَنَّة (lam:L1129 «… مذمة منسك مضنة البخلا», p. 204), never مَحْبَبَة */
     try { w = sjSeatHamza(w); } catch (e) {}
     return { out: w.normalize("NFC"), ...this.cite("mafala") };
   },
@@ -56616,7 +56705,7 @@ const Lamiyya371 = {
    NOT wired into sjMajhul itself: sjMajhul feeds the recognition indexes (paradigmBares136 adds every passive's bare letters), and a first cut
    that wrapped it gave the bare «بيع» (the noun bayʿ) a verb reading — the locked vowelling floor of «v369-T roles» fell 3319 → 3316. The rule
    is the engine's builder of the passive for a cell (Lamiyya371.majhul); recognition keeps sjMajhul as it was. */
-Lamiyya371.majhul = function (cell, past) { const v = sjMajhul(cell, past); if (!past || typeof v !== "string" || !/[ُِ]ا/.test(v)) return v;
+Lamiyya371.majhul = function (cell, past) { const v = sjMajhulDraw371(cell, past); if (!past || typeof v !== "string" || !/[ُِ]ا/.test(v)) return v;   /* (v371-E3) the vowel rule in the books' spelling first (يُبَاعُ، رُمِيَ), then R4 */
   return v.replace(/ِا(?![ًٌٍَُِّْ])/g, "ِي").replace(/ُا(?![ًٌٍَُِّْ])/g, "ُو").normalize("NFC"); };
 { const B0 = BabModel.labBadge; BabModel.labBadge = function (rootLetters) { const h = B0.call(this, rootLetters); if (Lamiyya371.off) return h; let x = ""; try { x = Lamiyya371.badgeHtml(rootLetters); } catch (e) {} return h + x; }; }
 { const T0 = IshtiqaqEngine.tendency; IshtiqaqEngine.tendency = function (v, R) { const t = T0.call(this, v, R); if (Lamiyya371.off || !t) return t;

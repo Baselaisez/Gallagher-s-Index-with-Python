@@ -20854,3 +20854,67 @@ the engines' to raise; the model cannot. (5) More owner-checked sentences are wo
 a pass and the owner slice gained most.
 **Not done / not verified:** the GPU run; the per-letter vowelling head; taṣrīf (root / form / bāb) heads; a second seed; kanal's second
 check; a phone; the role comparison with the book's alternatives; a TAU for roles; the locked sets (untouched by design). New checks / pins: none.
+
+## v371-E2 — the owner's first set, round 2: what the gold showed, fixed by rule (2026-12-10)
+Measured on the owner's CHECKED gold of set 1 (content/eval/owner_sentences.jsonl, ibare-*, v371-R's second check applied; ibare-059#7 left out), the 85
+TRAIN records for every rule and every look at an error, the 15 TEST records as totals only; the kanal set never opened. Scratch `…/v371/e/r2/`
+(`gscore.py` = the engines' fresh analysis against that gold, per field; `base/` before, `t3/` after). One block «v371-E2» after «v371-E END».
+- **The opener «وَاعْلَمْ أَنَّ»** (SentenceAnalyzer and the Zabt lab's bare → full): a clause opened by «اعلم / واعلم / فاعلم (وا)» and followed by «أَنَّ» is the
+  imperative — the commentators' formula; bare text writes its waṣl alif like the speaker's «أَ». Control: «واعلم الرجل» stays the muḍāriʿ.
+- **A built noun states its place** (Murib.line post-pass, `.inner369` kept): after a jarr letter, fused («فِيمَا، مِمَّا، عَمَّا، بِمَا، لِهٰذَا، وَكَالَّذِي») or apart, or as a
+  muḍāf ilayh, the line adds «فِي مَحَلِّ جَرٍّ» (Shudhūr ch. 2: the built noun is in a place of rafʿ, naṣb or jarr); a fused «فِيمَا» read as the bare letter is read as the
+  letter + «مَا» in that place. «لِمَا» and «كَمَا» are left alone.
+- **Two sākins across words** (Zabt, bare → full only): a word ending in a sukūn before the hamzat al-waṣl takes the kasra («وَقَدِ اسْتَشْكَلَ»، «فَحُرِّمَتِ الْ…»), «مِنَ»
+  the fatḥa before the article, «ـهُمُ / ـكُمُ / ـتُمُ» and «مُذُ» the ḍamma (Marāḥ; Shudhūr). Control: «قَدْ قَامَتْ». A long vowel («ضَرْبِي الْعَبْدَ») and the
+  «ـَيْ» of an annexed dual are left; a bare alif before a vowelled letter («اوزان») is a hamzat qaṭʿ, not a waṣl. The Jumla lab's analyzer is
+  handed the words BEFORE this vowel (Typed368.pre, `sakin371`): a verb's kasra of the meeting reads to it as a noun's jarr — dev verse
+  86:20:108 «وَخَشَعَتِ الْأَصْوَاتُ» lost its lā of the genus that way (caught by eval_roles --split dev, fixed before landing).
+- **Yaqin369.read** (v371-R's finding): «اسْمُ لَا النَّافِيَةِ لِلْجِنْسِ» is read ismInna — the kāna-sisters' pattern listed «لَا» first, and the ismInna pattern
+  never matched the written «النَّافِيَةِ» (tāʾ marbūṭa).
+- **The owner tool reads what the page says** (tools/owner_sentences.js): the word's own place after «مَبْنِيٌّ» outranks an earlier case word that describes it
+  (إِذَا «… مَنْصُوبٌ بِجَوَابِهِ، مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ نَصْبٍ»), never the attached pronoun's place; «مَبْنِيٌّ لِلْمَجْهُولِ» is the voice, not a binā; a FROZEN verb
+  (the finder says «جَامِدٌ»: لَيْسَ، عَسَى، نِعْمَ، بِئْسَ) gets no bāb from the conjugation lab or the model; kāna and its sisters, which the Jumla row gives no cell, take the
+  root finder's own cell for the word (tense, voice, ṣīgha).
+- **Figures (train, the checked gold; before → after):** vowel 1,564 → 1,568 / 1,738 (certain-wrong 3 → 1), ending 1,627 → 1,631 (cw 2 → 0), role 1,484 → 1,491 / 1,745,
+  case 1,150 → 1,169 / 1,372, tense 235 → 243 / 274, voice 214 → 216 / 270, ṣīgha 222 → 229 / 273; root, form, bāb unchanged. TEST totals: vowel 245 → 247 / 273,
+  ending 251 → 253, role 242 → 245, case 180 → 186 / 219, tense 32 → 33, ṣīgha 31 → 32. Shelf audits (taʿalluq, Wujuh, Hadhf, Jumla, Sign, Dabt, Illa, litMd, «مَا»,
+  v332 natMis): identical with and without the block. DEV (eval_roles --split dev, bare first choice) 2,988 → 3,011 of 4,426 (majrūr 1,154 → 1,177;
+  56 tokens gained, 0 lost over both modes); eval_typed / eval_typed_ml bare → full: words 2,160 → 2,163, endings 1,798 → 1,802, certain 534 → 535 right of 550.
+- **Not done (they need more than a rule this round):** the verbs the lexicon does not hold read as nouns (رَجَّحُوهُ، صَحَّحُوهُ، الْتَزَمَ، تَسَامَحُوا، دَاوَاهَا، يُنَافِي …) — a
+  verb-by-seat rule after «قَدْ / إِذَا / لَوْ / لَا» and in a relative's ṣila was written and DROPPED: the analyzer cannot read those words as verbs even after «قَدْ», and
+  the root finder misreads them too (الْتَزَمَ → زَمَّ، أَقَّتَهُ → ق ت ه): it is ṣarf-engine work (IshtiqaqEngine + its Python twin); the fiqh passives (ذُكِرَ، قُلِّدَ، رُوِيَ،
+  سُئِلَ — no letter shows the voice; a rule would need the doer's absence, which a fragment hides); majrūr → marfūʿ after a jarr phrase («جَازَ لِلْمَشَايِخِ الْإِفْتَاءُ»);
+  the root ف ت ي / ف ت و (the shelf's own glossaries disagree: أَفْتَى is ف ت و in four packages, اِسْتَفْتَى ف ت ي — two main sources, for the owner).
+- **camel × the Lāmiyya (the owner's decision: camel is a feeder, what ships is confirmed by our sources):** camel's 1,481 Form-I roots with a bāb (not in a package
+  paradigm or the attested list): 184 carry two bābs in camel; of the 1,297 with one, Lamiyya371.qiyas (v371-S, R1) DECIDES the same bāb for 726 (rule i 255, gutt
+  213, kasr 111, damm 82, u 64, iKasr 1 — the rule is given camel's past vowel and decides the present's), ALLOWS it for 558 (either / also), CONFLICTS for 13 (to the
+  hoca list). With the 726 confirmed rows the bāb model FALLS (gate 61.8 → 56.2; three shuffles 56.13) — the confirmed set is skewed to samiʿa and karuma (the
+  rule decides those classes, it leaves naṣara / ḍaraba open), and the held-out package roots pay for it. The 407 where the rule decides from the LETTERS (kasr / damm / gutt / iKasr — a past in «a», its present fixed by the
+  weak or throat letter) measure 62.15 / 82.30 on the gate's shuffle and 62.56 / 82.38 over three (shipped (a): 61.78 / 62.27) — inside one shuffle's error. NOT
+  shipped this round: the confirmation is partial (camel still supplies the root and the past's vowel), and a root list drawn from calima-msa-r13 in the repo is the
+  licence question the owner protects; both figures are for his decision. The bāb model stays (a) alone (61.8 / 82.4). Lists in scratch `…/v371/e/bab/lam_*.json`
+  (confirmed 726, letters-decided 407, the 13 conflicts for the hoca).
+
+## v371-E3 — the page builds the books' passive and mafʿala (the conjugator twin's findings, research/tasrif-hoca-v371.md rows 1–3; 2026-12-10)
+The OOP agent's twin (v371-P) found three places where the PAGE departs from the ṣarf books. Fixed in what the engines DRAW; recognition kept apart.
+- **The helper** `sjMajhulBook371(v, past)` (beside sjMajhul0) puts the vowel rule's output in the books' spelling: the hollow's passive muḍāriʿ
+  يُبِيَعُ → يُبَاعُ، يُقُوَلُ → يُقَالُ، يُقِيَمُ → يُقَامُ، and the five verbs (يُقَامَانِ، يُقَامُونَ، تُقَامِينَ) — Maqṣūd L865 «مضارع مجهول؛ يُقَالُ
+  يُقَالَانِ …», ʿIzzī L134; the nāqiṣ passive māḍī رُمِى → رُمِيَ، دُعِا → دُعِيَ، أُعْطِى → أُعْطِيَ — Maqṣūd L902 «ماضى مجهول؛ غُزِيَ …» (only the «he»:
+  a final alif maqṣūra, or the alif of a three-letter cell; a dual's alif is no lām). `sjMajhulDraw371(cell, past)` = sjMajhul then that.
+- **Where it is drawn:** `Lamiyya371.majhul` (the builder; R4 after it), `MaqsudEngine.recite`'s augmented doors (the Maqṣūd course: IV / X
+  hollow now يُقَامُ / يُسْتَقَامُ and its past أُقِيمَ / اُسْتُقِيمُوا by R4 — not on a cell ending in an alif). `Lamiyya371.mafala` (R3): a doubled
+  root takes the idghām — مَحَبَّةٌ، مَذَمَّةٌ (Lāmiyya lam:L1129 «… مذمة منسك مضنة البخلا», p. 204), never مَحْبَبَةٌ.
+- **Python twin in step:** `PassiveVowelRule.book_form` (the same two rewrites, the same restriction), `HollowPassive()` now reads the vowel rule
+  with `page_compat=False`, `MafalaBuilder()` defaults to the book (`page_compat=True` = the page before this fix); tools/lamiyya_agree.py's `pv`
+  compares sjMajhul with `PassiveVowelRule()` (page_compat) — recognition's rule as it is. «v371-P — the OOP core's twins agree» and «… the
+  conjugator's twins agree» stay at 0 differences.
+- **Recognition NOT changed (measured):** sjMajhul still writes يُبِيَعُ / رُمِى for the indexes (paradigmBares136) and the derived-passive
+  matcher. A trial (the matcher on the books' form, the index holding both spellings) left the DEV evals identical (eval_typed, eval_typed_ml,
+  eval_roles --split dev: 0 tokens differ) and read «يُسْتَقَامُ» as the passive it is — but the shelf's Dabt audit lost one word: the new bare
+  «تلي» (from تُلِيَ) made «تَالِي الْجَوَابِ» (shudhur-al-dhahab 50:s7) a passive with its nāʾib — the same trap as v371-S's «بيع». Left for a
+  recognition change that keeps a nāqiṣ's bare passive out of the index.
+- **Still wrong in the course (found, not fixed):** `MaqsudEngine.recite`'s past passive of the other persons of an augmented verb is built
+  cell by cell by the vowel rule and is not Arabic: أُكْرَمِا، أُكْرَمِتْ، أُقَامِا، أُقَامِتْ (dual / she), يُقِمَنَ (the women's present) — the
+  14 cells should come from the «he» (as conjMajhul368 does for the sound augmented verb). A task of its own.
+- Check «v371-E3 — the page builds the books' passive and maf'ala …» (controls: the sound verb يُنْصَرُ / نُصِرَ / يُكْرَمُ, VIII hollow يُخْتَارُ,
+  R4's بِيعَ / قُوتِلَ, the dual's alif, sjMajhul unchanged).

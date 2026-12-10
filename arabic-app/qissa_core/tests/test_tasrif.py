@@ -98,7 +98,7 @@ class Passive(unittest.TestCase):
         self.assertEqual((page.build("يَبِيعُ", False), book.build("يَبِيعُ", False)), ("يُبِيَعُ", "يُبَاعُ"))
         self.assertEqual((page.build("رَمَى", True), book.build("رَمَى", True)), ("رُمِى", "رُمِيَ"))
         self.assertEqual(book.build("يَنْصُرُ", False), "يُنْصَرُ")   # a sound verb: the flag changes nothing
-        self.assertEqual((MafalaBuilder().build("حبب").out, MafalaBuilder(page_compat=False).build("حبب").out), ("مَحْبَبَةٌ", "مَحَبَّةٌ"))
+        self.assertEqual((MafalaBuilder(page_compat=True).build("حبب").out, MafalaBuilder().build("حبب").out), ("مَحْبَبَةٌ", "مَحَبَّةٌ"))   # (v371-E3) the page now builds the book's
 
 
 class Shelf(unittest.TestCase):
