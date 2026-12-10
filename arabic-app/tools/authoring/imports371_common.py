@@ -295,3 +295,4 @@ def BI_HADHA(seat_ar, seat_en, seat_tr, p=None):
     return PART("بِهٰذَا", "bi", "الْبَاءُ حَرْفُ جَرٍّ، وَهٰذَا اسْمُ إِشَارَةٍ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ جَرٍّ" + seat_ar + ".",
         "The ba is a jarr letter; «this», a demonstrative, built, in the seat of jarr" + seat_en + ".", "Bâ cer harfi; «hâzâ» işaret ismi, mebnî, mahallen mecrûr" + seat_tr + ".",
         ["huruf-jarr", "asma-al-ishara-wa-sighuha"], pre=("bi",), s="hadha", spos="pron", p=p)
+PRON.update({"يَ": "pron-1s"}); PRON_AR.update({"يَ": "الْيَاءُ"})
