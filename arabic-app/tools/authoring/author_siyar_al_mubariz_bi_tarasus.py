@@ -185,6 +185,7 @@ V_NEW = {
                               "مِنْ بَابِ الِافْتِعَالِ، مُضَاعَفٌ: اصْطَفَّ الْقَوْمُ: قَامُوا صَفًّا؛ تُبْدَلُ تَاءُ الِافْتِعَالِ طَاءً بَعْدَ الصَّادِ، وَيُفَكُّ الْإِدْغَامُ عِنْدَ السُّكُونِ: اصْطَفَفْنَا."),
  "kaa": SG.hollow1("daraba", "أَجْوَفُ يَائِيٌّ", "كَاع", "كِع", "كِيع", "كِع", "كِيع", "كِع", "كَيْع", "كَائِع", None, None, None, "كَاعَ يَكِيعُ كَيْعًا: جَبُنَ وَنَكَصَ."),
 }
+V_NEW["istaffa"]["amr"][0] = "اِصْطَفَّ"   # the shelf's doubled imperative is the merged form (فِرَّ، أَحِلَّ), as the conjugator builds it
 GLOSS_HERE = {"muhammad": ("Muḥammad — here Muḥammad ibn al-Muthannā, the Baṣran master", "Muhammed — burada Basralı hadis hocası Muhammed b. el-Müsennâ"),
               "sinan-name": ("Sinān — here the father of ʿAbd Allāh ibn Sinān", "Sinân — burada Abdullah b. Sinân'ın babası"),
               "sulayman": ("Sulaymān — here the father of Muʿtamir (Sulaymān al-Taymī)", "Süleymân — burada Mu'temir'in babası (Süleymân et-Teymî)"),
