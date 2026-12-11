@@ -21730,3 +21730,38 @@ The locked sets were not opened: the two locked checks were not run, their CODE 
 - **A rule for the next agent.** A post-pass that makes the engine SAY MORE (a role where it was silent) changes what the certainty table's cells hold: measure
   «certain and wrong» on `roles_dev` bare before and after (it is a standing check now), and read `cells.py` — one impure cell names the rule. And a check that
   asserts «this word is in no story» must find its word, not assume it: the shelf grows.
+- **Round 2 (2026-12-11, after the whole suite on 6f58232: 722 of 724; «v369-vowel» and the nine pass; «v368-ML» as left; «v369-T roles» locked bare 623 / 627 and 996 / 1,001 —
+  one wrong «certain» too many).** The measure round 1 had not run was run: the SHELF's authored sentences typed bare through the locked check's own path (`eval_roles.js`
+  `pageRun`: the Jumla lab, the same reader of a line, the same verdicts; the gold = each word's authored line read by that reader), the page of 243132f against today's —
+  scratch `shelf/shelf_roles.js`, `shelf/sdiff.py` (8,003 sentences of 2–40 words, 88,872 graded words; the older shelf compared, today's content apart). The absolute figures
+  are not the locked ones (the shelf is in the lexicon and the prior: older shelf certain roles 4,974 / 5,273 this morning); the DIFFERENCE is the instrument. On the older
+  stories today's page showed 17 words certain and wrong that this morning's did not; on today's content 30. By family, with what was done:
+  1. **A separate pronoun called «مُبْتَدَأٌ» where the line says emphasis or separation — 2 older + 1 of today's, fixed by rule.** «أَنَّا نَحْنُ السَّابِقُونَ» (Qiṣaṣ 2, 9:s3 — the nūn of «نَا» written
+     into the particle: seat (t) did not know «إِنَّا / أَنَّا / لٰكِنَّا / كَأَنَّا»; now also behind a jarr letter or the question's hamza, «بِأَنَّهُمْ هُمُ»); «مَا لَمْ تَطَّلِعْ عَلَيْهِ أَنْتَ
+     وَلَا جُنُودُكَ» (Qiṣaṣ 4, 9:s3 — seat (a) asked for a noun before the pronoun; a jarr phrase with its pronoun is the same seat); «كَانَ الْبَاعِثُ الْقَوِيُّ هُوَ الْقَلَقَ»
+     (al-Nadwī 126:s2, today's — a new seat (k): between kāna's WRITTEN ism and its definite khabar the pronoun is the pronoun of separation, no office stated, the card
+     «open»). With them a wrong «certain» older than today: «وَكُنَّا نَحْنُ الْوَارِثِينَ» (roles TRAIN 28:58) — the rule of ikhtiṣāṣ read «نَحْنُ + a definite manṣūb»; right
+     after a nāsikh of the same person seat (t) overrules it.
+  2. **A tense homograph today's content made — 1, fixed by rule and capped.** al-Nadwī's ch. 116 brought «تَبَدَّدَ» (V) to the lexicon; «الْكَلِمَاتِ الَّتِي تُبَدِّدُ الظُّلُمَاتِ»
+     (Qiṣaṣ 4, 19:s10) typed bare was then read as that past, certain (this morning: «تُبَدِّدُ», likely). After a FEMININE relative the letters are the present with the
+     «she» prefix — a past would wear the tāʾ (`fil371.seat = "silaFem"`); and anywhere a bare verb the lexicon reads as a past AND as a present is not certain
+     (`cap371 = "tenseHomograph"`).
+  3. **«مِنْ فِيهِ» — 1 (today's content), capped.** «from his mouth» read as the jarr word «فِيهِ», certain: a jarr word right upon a bare jarr word is not certain
+     (`cap371 = "jarrOnJarr"`; the reading itself — the five nouns' «فُو» typed bare — is left for the engine round).
+  4. **Cited words and cited sentences in the grammar books — 10 (older), NOT changed.** «نَحْوُ هُوَ ظَالِمٌ إِنْ فَعَلَ» and its like ×5 (Shudhūr: the authored line gives the cited sentence's seat, the
+     engine the pronoun's office inside it — both true), «وَالتَّقْدِيرُ هُوَ زَيْدٌ», «وَاوُ هُوَ», «تَحْتَهُ نَحْنُ مُضْمَرٌ» (the WORD is meant: the engine is wrong there), «قِيلَ» as a word ×2
+     (al-Kāfiya). A reader's sentence does not hold them; no rule was written for a book's metalanguage.
+  5. **Conventions of wording — 4 older + 28 of today's, NOT errors.** «لَهُ / لَهُمْ / لِأَمْرٍ / بِحَرْفٍ» after a verb, 4 older + 27 of today's: the kit's line opens «حَرْفُ جَرٍّ، وَ… ضَمِيرٌ» (read as a particle), the
+     engine's «اللَّامُ حَرْفُ جَرٍّ، وَالْهَاءُ ضَمِيرٌ … فِي مَحَلِّ جَرٍّ» (read as a majrūr) — one analysis, and the role book grades it right; «تِسْعَ سَنَوَاتٍ» (the counted noun: the
+     line «تَمْيِيزٌ», the engine «مُضَافٌ إِلَيْهِ» — it is both).
+  **Tried and dropped:** capping every word whose «certain» is the calibration cell «after a verb» when that verb is a guess — DEV lost 1 right answer bare and 6 vowelled, no
+  wrong one, and no shelf family stood behind it (the coordinator's rule: no cap to get under a number).
+  **Measured (6f58232 → now):** shelf, older stories, new wrong-certain words against this morning 17 → 14 (the ten of family 4 and the four of family 5), today's content 30 → 28 (family 5);
+  roles DEV bare 598 / 603, 966 / 971, vowelled 871 / 877 — word for word equal; roles TRAIN bare 2,097 / 2,104 → 2,097 / 2,103 (the one gone is «وَكُنَّا نَحْنُ»), vowelled 3,079 / 3,101 =;
+  the owner's ibare TRAIN every figure equal; DEV `eval_typed` and `eval_typed_ml` equal. No refit was needed: every `--check` gate (iʿrāb model, drill bank, bāb, figures,
+  closed-class) finds the shipped files equal to a fresh fit on the changed page; unit tests, voice sample, i18n, canon, `inventory.py --write` + `--check`, the quick gate OK.
+  Smoke subset (the same pattern, 111 checks): 110 PASS, 1 FAIL («v368-ML», the bāb floor, the owner's), 02:34–02:56 UTC, nothing else running; the five twins at 0 (the case gauge 1,212 / 83,257, the Qawāʿid checker 45 / 8,139); the locked checks not run. «v371-L — what is shown as certain is right» now holds the round-2 seats with their controls.
+  **Honest expectation for the locked check:** NOT known. On TRAIN + DEV (TRAIN and DEV together) these rules move ONE certain role, and it was wrong this morning too; if the locked
+  sūras hold a verse of that kind («كُنَّا نَحْنُ الْ…ِينَ»), the count returns to 3 wrong of 626 and both floors pass (99.5 %, 99.6 %); if the one wrong role there is of a
+  kind neither the role sets nor the shelf show, it stands, and the remaining difference is not something the sets that may be read can explain — the owner's to weigh
+  (the pin was measured on a table and an engine that named no pronoun's office; today 115 pronoun offices are shown certain on TRAIN + DEV, all right).
