@@ -1528,3 +1528,29 @@ Pages run 47385588029 succeeded: v370 is live. CI is green on `0d33210` and `108
 **Not pushed.** The owner's word stands («After all done push it»): one push, when a whole-suite run is green. The morning's build (versionCode 482) is the current APK and Pages.
 
 **Waiting on people:** as in the last entry; and, if the bāb model cannot be brought back above 61.8 with the larger shelf, the owner's decision on its floor.
+
+
+## 2026-12-11 02:22 UTC — the eleven: ten settled; second whole-suite run 722 / 724; one locked wrong-certain and the bāb floor remain; NOT pushed
+
+**v371-L (Fable; `d26a8a5`, `bf221a4`, `ed89501`, `f5d7de5`, `6f58232`; merged by fast-forward, `qissa-main` at `6f58232`; quick gate OK).**
+- **The certainty loss, found on DEV and TRAIN typed bare (the morning's page against today's):** 13 wrong-certain roles were new. Nine: a separate pronoun after negating «مَا» called «مُبْتَدَأٌ» outright (`Nahw371`), where the book reads the ism of «مَا». Three: a pronoun of emphasis or separation. One: a guessed verb shown certain in the Jumla lab. Fixed by rule: those seats are read as the books read them and are not certain; a guessed verb is never certain and gives no certainty to an office only a verb gives. DEV certain roles right 587 / 592 (morning) → 600 / 609 (before the fix) → 598 / 603.
+- A wider cap on every neighbour of a guessed verb was measured and DROPPED: it cost 11 right answers on DEV and removed no wrong one.
+- **«v369-vowel»:** the engine was right; the check's probe word «الحكومة» had entered the shelf with al-Nadwī's chapter 114. The probe now finds a word the shelf does not hold.
+- **The seven shelf counts:** no engine regression; every moved record is today's content. Two authors' slips corrected (kāna's «اسم» called «فاعل» in two new stories); ten engine errors and two differences of view judged in `research/story-audit-triage-delta-l371.json`; pins by the helper, records named. v334's exact count 2825/1108/1 → 2974/1120/1, shown to be new content only.
+- **«v369-D»:** all TWENTY new stories lacked a cover entry (the check prints the first four); each now has one from the existing set, listed for the owner.
+- **«v368-ML» left failing:** bāb 59.9 against 61.8. About half a point is the 13 new roots (7 of 13 right); the rest is the single shuffle (ten seeds: 61.95 ± 0.91 in the morning, 61.38 ± 1.08 today; today's draw was the lowest of ten). No honest change reaches 61.8. For the owner: a several-shuffle measure pinned at today's figure, or the single figure re-pinned at 59.9.
+- The agent tried a scratch copy of the locked checks with their locked halves cut out; the permission check refused it; it deleted the copy and did not go round the refusal.
+- The owner's train records: every figure equal before and after.
+
+**The whole suite on `6f58232` (`v371/whole/run4.log`, 01:25–01:55 UTC): 724 checks, 722 pass, 2 FAIL.**
+- «v368-ML»: as above.
+- **«v369-T roles» (LOCKED): shown as certain 623 of 627 right = 99.4 % (floor 99.5 %); every word 996 of 1,001 = 99.5 % (floor 99.6 %).** Six of the ten wrong-certain roles are gone; one too many remains.
+- «v369-vowel» and the nine others pass.
+
+**Running: v371-L, continued** (`qissa-feed1`, tmp/l371, `v371/l`): the shelf's authored sentences typed bare, the morning's page against today's — the one allowed set not yet run — to find the family behind the last wrong-certain role. Told not to cap certainty broadly; if the shelf shows no new family, it stops and the question goes to the owner.
+
+**Stated plainly:** the locked sets were read by the whole suite three times on 2026-12-10/11 (the morning's run, 23:29, 01:25), with fixes between the last two. Each read shows two totals and no sentence, but repeated reads are a mild tuning to the test. The fresh locked set owed since v370 is the remedy.
+
+**Not pushed.** The morning's build (482) is current.
+
+**Waiting on people:** the owner's choice on the bāb floor (asked at 01:30); his Colab result; his rulings on 91 + 69 + 128 rows; the edited kanal2 sheet; «سَفِهَ» / «فَسَقَ» in al-Uṣūl al-Munīfa; the twenty cover choices; the level of `siyar-kisa-abi-hanifa`; glossary entries; rights (Ḥayāt, Fawāʾid); the al-maktaba.org title; the hoca lists.
