@@ -22582,7 +22582,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       if (IrabModel.features('الدَّرْسَ', 1, 2, 'verb', { prevFull: 'كَتَبَ' }).includes('prev-bare')) bad.push('prev-bare after a verb');
       if (!IrabModel.features('الدَّرْسِ', 1, 2, 'noun', { prevFull: 'كِتَابُ' }).includes('prev-bare')) bad.push('prev-bare after an iḍāfa head is gone');
       { const f = Object.keys(BabModel.feats(['و', 'ه', 'ب'])).sort().join(' '); if (f !== 'L0:و L1:ه L2:ب bias c23:GL gutt2 gutt23 lab3 w1 w1_gutt weak1') bad.push('BabModel.feats(وهب) → ' + f);
-        const m = BabModel.model(); o.bab = { acc: m.heldOut.acc, top2: m.heldOut.top2, n: m.trainedOn, hasClass: m.features.includes('gutt23') && m.features.some(k => k.startsWith('c23:')), triple: m.features.some(k => k.startsWith('cls:')), best: ['وقي', 'طوي', 'قرأ'].map(x => BabModel.predict(x).best).join(' ') }; }
+        const m = BabModel.model(), sh = m.heldOut.shuffles || {}; o.bab = { acc: m.heldOut.acc, top2: m.heldOut.top2, mean: sh.meanAcc, meanTop2: sh.meanTop2, shuffles: (sh.seeds || []).length, n: m.trainedOn, hasClass: m.features.includes('gutt23') && m.features.some(k => k.startsWith('c23:')), triple: m.features.some(k => k.startsWith('cls:')), best: ['وقي', 'طوي', 'قرأ'].map(x => BabModel.predict(x).best).join(' ') }; }
       // 4 · a typed sentence
       const F = t => E(t, 'full');
       for (const [t, w] of [['وهو الاسم نحو زيد', 'وَهُوَ الِاسْمُ نَحْوُ زَيْدٍ'], ['ذلك الكتاب وهذا من الرجل', 'ذٰلِكَ الْكِتَابُ وَهٰذَا مِنَ الرَّجُلِ'], ['غير زيد وجمع المذكر', 'غَيْرُ زَيْدٍ وَجَمْعُ الْمُذَكَّرِ'], ['من قام فله درهم', null], ['سار الرجل نحو المدينة', null]]) { const g = F(t); if (w && g !== N(w)) bad.push('typed «' + t + '» → ' + g); }
@@ -22630,7 +22630,14 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
        package roots the same roads agree 307 times in 315), added to TRAINING only: the held-out folds are still the 819 package roots (the gate's shuffle
        61.42 → 61.78; the three-shuffle mean 61.54 → 62.27, top-2 82.13 → 82.54). camel's calima-msa-r13 (GPL v2, the owner's decision pending) is measured,
        not shipped: with its 1,300 more roots 62.52 on the gate's shuffle but 61.87 over three (tools/ml/train_bab.py's note). 62.8 is still not reached. */
-    if (!r.bab.hasClass || r.bab.triple || r.bab.acc < 61.8 || r.bab.top2 < 82.4 || r.bab.best !== 'daraba daraba fataha') throw new Error('bāb model (61.8 / 82.4 at v371-E, 819 roots + 88 attested in training — was 62.8 at v368 on 807; وَقَى طَوَى → ḍaraba, قَرَأَ → fataḥa): ' + J(r.bab));
+    /* (v371-B, 2026-12-11, the owner's decision approving v371-L's recommendation: «measure the gate over several shuffles and pin the mean at today's
+       measured figure») The pin was ONE shuffle (seed 7) of the 5 folds, and one shuffle's standard error is about 1.7 points: when the shelf grew from
+       819 to 832 package roots (v371-L) the gate's shuffle fell 61.8 → 59.9 while the mean over ten shuffles moved only 61.95 → 61.38. tools/ml/train_bab.py
+       now measures TEN fixed shuffles (seeds 7, 11, 23, 1, 2, 3, 5, 13, 17, 19 — the same folds, features, attested training rows, held-out folds the package
+       roots only) and ships them in heldOut.shuffles; heldOut.acc / top2 stay seed 7's (59.9 / 81.9 today, comparable with every earlier figure). The pin is
+       the ten-shuffle MEAN as measured on 832 roots + 86 attested: 61.38 ± 1.08, top-2 82.13 ± 0.61 (819 roots: 61.95 ± 0.91 / 82.54 ± 0.57). The model that
+       ships (its weights) is unchanged; the other conditions are unchanged. */
+    if (!r.bab.hasClass || r.bab.triple || r.bab.shuffles !== 10 || !(r.bab.mean >= 61.38) || !(r.bab.meanTop2 >= 82.13) || r.bab.best !== 'daraba daraba fataha') throw new Error('bāb model (the mean of ten shuffles 61.38 / 82.13 at v371-B, 832 roots + 86 attested in training — seed 7 alone 59.9 / 81.9, was 61.8 / 82.4 at v371-E on 819 and 62.8 at v368 on 807; وَقَى طَوَى → ḍaraba, قَرَأَ → fataḥa): ' + J(r.bab));
     if (r.closed.forms < 240 || r.closed.bad.length) throw new Error('Closed368.T is the shelf\'s majority spelling, entry by entry (247 forms at v368; python3 tools/ml/gen_closed_spell.py --write): ' + J(r.closed));
     /* the arbiter on the Kāfiya's first 120 sentences: the analyzer alone 92 of 195, overruled where the model is sure 175 (measured 2026-12-02); held out by story over the shelf 54.15 → 88.96 % */
     /* (v368 merge, 2026-12-03) floors re-measured on the merged tree: the arbiter 176 of 195 (175 on the branch; the analyzer alone 92), learner mode Talkhīṣ full 386 (385) — the others as the branch measured them */

@@ -21985,3 +21985,28 @@ Frozen on DEV for Run G: **TAU open 0.0, likely 0.7; THETA 0.80** (Run F on the 
   TEST records were read once before (Run F, old page, old gold: 529 of 552); this read uses the work2 gold (kanal's second check applied,
   275 words with an ending instead of 279), so the two are not the same measure.
 **Not done:** a second Colab seed; the per-letter head; a phone; Run F on TEST (by design). New checks / pins: none.
+
+## v371-B — the bāb gate over ten shuffles (2026-12-11)
+
+**The owner's decision (2026-12-11, approving v371-L's recommendation B):** measure the bāb model's held-out figure over several shuffles and pin
+the MEAN at today's measured figure. Why: the gate read ONE shuffle (seed 7) of the 5 folds, and one shuffle's standard error is about 1.7 points —
+when the shelf grew 819 → 832 package roots, seed 7 fell 61.8 → 59.9 while the ten-shuffle mean moved only 61.95 → 61.38 (v371-L). The model that
+ships (its weights, trained on all roots in the seed-7 order) is unchanged; only how its held-out figure is measured and pinned.
+- **`tools/ml/train_bab.py`:** the cross-validation runs ten fixed shuffles, `SEEDS = [7, 11, 23, 1, 2, 3, 5, 13, 17, 19]` (seed 7 first — the old
+  gate's; the other nine are v371-L's), with the same 5 folds, features, attested training rows and package-root-only held-out folds. In the model
+  file `heldOut.acc / top2 / confusion / n` keep their meaning (seed 7's, so every earlier figure stays comparable; `heldOut.seed: 7`) and
+  `heldOut.shuffles` = `{seeds, acc[], top2[], meanAcc, meanTop2, sdAcc, sdTop2}` (sample sd). Readers of `heldOut.acc / top2`: the Learning lab's
+  stats and the bāb badge in the page, the smoke checks «the learned layer says what it is…» (acc > majority, ≥ 50) and «v368-ML» — none needed a
+  change of meaning; only «v368-ML» now reads `shuffles`. `--check` still compares a fresh fit with the shipped file byte for byte. The 50 fold
+  fits run on up to 4 processes (`BAB_JOBS=1` → serially; the same numbers): a refit / `--check` takes 4.1–4.7 min on 4 cores (was 1.8 min
+  for one shuffle; about 15 min serially).
+- **Measured (pure-Python trainer; v371-L's numpy twin to the hundredth):** 832 roots + 86 attested, first guess / top-2 by seed: 7 59.86 / 81.85,
+  11 61.54 / 82.45, 23 62.62 / 82.81, 1 61.66 / 82.57, 2 62.02 / 82.21, 3 60.82 / 81.25, 5 60.22 / 81.25, 13 63.10 / 83.05, 17 60.22 / 81.97,
+  19 61.78 / 81.85 — **mean 61.38 ± 1.08, top-2 82.13 ± 0.61.** This morning's shelf (819 roots, v371-L's copy, the same trainer): 61.95 ± 0.91 /
+  82.54 ± 0.57 (seed 7 61.8 / 82.4).
+- **The check «v368-ML»:** the bāb condition is now `shuffles === 10 && mean ≥ 61.38 && meanTop2 ≥ 82.13` (was seed 7 ≥ 61.8 / 82.4); hasClass,
+  no triple and the best guesses (وَقَى طَوَى → ḍaraba, قَرَأَ → fataḥa) untouched; the decision, the date and the figures are in its comment.
+- **Gates:** `train_bab.py` (write) and `--check` OK (unchanged); figures, closed-class, qissa_core tests, build_prototype, irab model, drill bank,
+  voice sample, i18n, canon, inventory `--files-only` — all rc 0; `local_gate.sh --quick` OK. Smoke subset (`SMOKE_ONLY`, the five checks that
+  read `BabModel` / `BAB_MODEL`: «the learned layer…», «the badiʿ panels in the sheet…», «v334-C — Learning lab», «v368-ML», «v371-S — the
+  Lāmiyya's rules»): 5 / 5 PASS (95 s); the locked checks not run, never in the pattern.

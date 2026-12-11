@@ -1184,7 +1184,50 @@
     "karuma": 0,
     "hasiba": 0
    }
+  },
+  "seed": 7,
+  "shuffles": {
+   "seeds": [
+    7,
+    11,
+    23,
+    1,
+    2,
+    3,
+    5,
+    13,
+    17,
+    19
+   ],
+   "acc": [
+    59.86,
+    61.54,
+    62.62,
+    61.66,
+    62.02,
+    60.82,
+    60.22,
+    63.1,
+    60.22,
+    61.78
+   ],
+   "top2": [
+    81.85,
+    82.45,
+    82.81,
+    82.57,
+    82.21,
+    81.25,
+    81.25,
+    83.05,
+    81.97,
+    81.85
+   ],
+   "meanAcc": 61.38,
+   "meanTop2": 82.13,
+   "sdAcc": 1.08,
+   "sdTop2": 0.61
   }
  },
- "note": "multinomial logistic regression over radical one-hots and radical classes (no class weights); 5-fold held-out on the package roots; trained also on the Form-I bābs the shelf attests (bab_attested.json); evidence, not a rule"
+ "note": "multinomial logistic regression over radical one-hots and radical classes (no class weights); 5-fold held-out on the package roots (acc / top2 / confusion: the seed-7 shuffle; shuffles: ten fixed shuffles, their mean and sd); trained also on the Form-I bābs the shelf attests (bab_attested.json); evidence, not a rule"
 }

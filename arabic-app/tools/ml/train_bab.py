@@ -63,6 +63,16 @@ derived from it may ship — so the shipped model is (a) alone. camel helps the 
 differs from a package paradigm (32 roots) or an attested one (7) the main source stands and the root is on the hoca's list
 (research/bab-camel-hoca-v371.md), never applied. `train()` is unchanged; `--no-attested` measures without (a). The refit re-reads the shelf's
 attestations first (bab_attest.main_quiet), so bab_attested.json never lags the corpus; `--sig` folds its rows into the corpus signature.
+
+(v371-B, 2026-12-11, the owner's decision) TEN SHUFFLES, THE MEAN PINNED. The gate read one shuffle (seed 7), and one shuffle's standard error is
+about 1.7 points: the shelf grew 819 → 832 package roots and seed 7 fell 61.8 → 59.9 while the ten-shuffle mean moved 61.95 → 61.38 (v371-L's numpy
+twin). The cross-validation now runs ten fixed shuffles, SEEDS below (7 first, then 11, 23, 1, 2, 3, 5, 13, 17, 19 — v371-L's) with the same 5 folds,
+features, attested training rows and package-root held-out folds; heldOut.acc / top2 / confusion stay seed 7's (every earlier figure comparable) and
+heldOut.shuffles carries each shuffle, the mean and the sd. On 832 roots + 86 attested, first guess / top-2 per seed: 59.86/81.85, 61.54/82.45,
+62.62/82.81, 61.66/82.57, 62.02/82.21, 60.82/81.25, 60.22/81.25, 63.10/83.05, 60.22/81.97, 61.78/81.85 — mean 61.38 ± 1.08 / 82.13 ± 0.61 (the twin's
+figures exactly; 819 roots: 61.95 ± 0.91 / 82.54 ± 0.57). The smoke check «v368-ML» pins the mean. The weights that ship are unchanged (the final fit
+still trains on the seed-7 order). The 50 fold fits run on up to 4 processes (BAB_JOBS=1 → serially; the same numbers): a refit or `--check` takes
+about 4.7 minutes on 4 cores (was 1.8 for one shuffle), about 15 minutes serially.
 """
 import hashlib, json, math, pathlib, random, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
@@ -194,6 +204,33 @@ def predict(W, root):
     m = max(scores.values()); ex = {b: math.exp(scores[b] - m) for b in BABS}; z = sum(ex.values())
     return {b: ex[b] / z for b in BABS}
 
+# (v371-B, 2026-12-11, the owner's decision) the held-out figure over TEN fixed shuffles of the same 5 folds: seed 7 first (the old
+# gate's, still reported as heldOut.acc / top2 / confusion, so every earlier number stays comparable), then the nine v371-L measured
+# with its numpy twin. The gate pins the MEAN (heldOut.shuffles.meanAcc / meanTop2): one shuffle's standard error is about 1.7 points.
+SEEDS = [7, 11, 23, 1, 2, 3, 5, 13, 17, 19]
+
+def _fold_job(job):
+    """one training of the cross-validation: (training rows, held-out rows) → for each held-out row (true bāb, best, second)"""
+    tr, test = job
+    W = train(tr); out = []
+    for root, bab in test:
+        pr = predict(W, root); o = sorted(pr, key=pr.get, reverse=True)
+        out.append((bab, o[0], o[1]))
+    return out
+
+def _run_jobs(jobs):
+    """the 50 fold fits are independent and deterministic: run them on up to 4 processes (BAB_JOBS=1 → serially);
+    the result is the same number for number either way"""
+    import os
+    nj = int(os.environ.get("BAB_JOBS", "0") or 0) or min(4, os.cpu_count() or 1)
+    if nj > 1:
+        try:
+            import multiprocessing as mp
+            with mp.get_context("fork").Pool(nj) as pool: return pool.map(_fold_job, jobs, chunksize=1)
+        except (ImportError, OSError, ValueError):
+            pass
+    return [_fold_job(j) for j in jobs]
+
 def main():
     data = load()
     if "--sig" in sys.argv:
@@ -202,37 +239,47 @@ def main():
     sys.path.insert(0, str(ROOT / "tools/ml"))
     att = load_attested(data, fresh=not (TRIPLE or CW or "--check" in sys.argv))   # the refit re-reads the shelf's attestations first (bab_attest.py), so the file never lags the corpus
     sig = {"roots": len(data), "sig": corpus_sig(data, att)}
-    random.seed(7); random.shuffle(data)
-    pairs = [(r[0], r[1]) for r in data]
-    K = 5; folds = [pairs[i::K] for i in range(K)]
-    hit = 0; n = 0; conf = {b: {c: 0 for c in BABS} for b in BABS}; top2 = 0
-    for k in range(K):
-        test = folds[k]; tr = [p for j in range(K) if j != k for p in folds[j]] + att
-        W = train(tr)
-        for root, bab in test:
-            pr = predict(W, root); best = max(pr, key=pr.get); n += 1
-            if best == bab: hit += 1
-            if bab in sorted(pr, key=pr.get, reverse=True)[:2]: top2 += 1
-            conf[bab][best] += 1
+    K = 5; base = [(r[0], r[1]) for r in data]; order = {}; jobs = []
+    for s in SEEDS:
+        p = list(base); random.seed(s); random.shuffle(p); order[s] = p
+        folds = [p[i::K] for i in range(K)]
+        for k in range(K): jobs.append(([q for j in range(K) if j != k for q in folds[j]] + att, folds[k]))
+    pairs = order[SEEDS[0]]                     # the seed-7 order: the final fit trains on it exactly as before
+    res = _run_jobs(jobs)
+    each = []; conf = {b: {c: 0 for c in BABS} for b in BABS}
+    for si, s in enumerate(SEEDS):
+        rows = [x for k in range(K) for x in res[si * K + k]]
+        hit = sum(1 for y, b1, b2 in rows if y == b1); t2 = sum(1 for y, b1, b2 in rows if y in (b1, b2)); n = len(rows)
+        each.append((s, hit, t2, n))
+        if s == SEEDS[0]:
+            for y, b1, b2 in rows: conf[y][b1] += 1
+    s0, hit, top2, n = each[0]
+    accs = [round(100 * h / m, 2) for _, h, _, m in each]; t2s = [round(100 * t / m, 2) for _, _, t, m in each]
+    import statistics
+    shuffles = {"seeds": SEEDS, "acc": accs, "top2": t2s,
+                "meanAcc": round(statistics.mean(100 * h / m for _, h, _, m in each), 2), "meanTop2": round(statistics.mean(100 * t / m for _, _, t, m in each), 2),
+                "sdAcc": round(statistics.stdev(100 * h / m for _, h, _, m in each), 2), "sdTop2": round(statistics.stdev(100 * t / m for _, _, t, m in each), 2)}
     counts = {b: sum(1 for _, x in pairs if x == b) for b in BABS}
     majority = max(counts.values()) / len(pairs)
     W = train(pairs + att)
     model = {"babs": BABS, "features": sorted({k for b in BABS for k in W[b]}), "weights": {b: {k: round(v, 4) for k, v in W[b].items() if abs(v) > 1e-4} for b in BABS},
-             "trainedOn": len(pairs) + len(att), "attested": len(att), "corpus": sig, "counts": counts, "heldOut": {"folds": K, "n": n, "acc": round(100 * hit / n, 1), "top2": round(100 * top2 / n, 1), "majority": round(100 * majority, 1), "confusion": conf},
-             "note": "multinomial logistic regression over radical one-hots and radical classes (no class weights); 5-fold held-out on the package roots; trained also on the Form-I bābs the shelf attests (bab_attested.json); evidence, not a rule"}
+             "trainedOn": len(pairs) + len(att), "attested": len(att), "corpus": sig, "counts": counts, "heldOut": {"folds": K, "n": n, "acc": round(100 * hit / n, 1), "top2": round(100 * top2 / n, 1), "majority": round(100 * majority, 1), "confusion": conf, "seed": SEEDS[0], "shuffles": shuffles},
+             "note": "multinomial logistic regression over radical one-hots and radical classes (no class weights); 5-fold held-out on the package roots (acc / top2 / confusion: the seed-7 shuffle; shuffles: ten fixed shuffles, their mean and sd); trained also on the Form-I bābs the shelf attests (bab_attested.json); evidence, not a rule"}
     text = json.dumps(model, ensure_ascii=False, indent=1)
     out = ROOT / "content/models/bab_model.json"
+    ten = f"ten shuffles {shuffles['meanAcc']} ± {shuffles['sdAcc']} (top-2 {shuffles['meanTop2']} ± {shuffles['sdTop2']}); seed 7 {model['heldOut']['acc']}% (top-2 {model['heldOut']['top2']}%)"
     if TRIPLE or CW:
-        print(f"measured only, nothing written: {len(pairs)} roots, held-out {model['heldOut']['acc']}% (top-2 {model['heldOut']['top2']}%)" + (" · class triple" if TRIPLE else "") + (" · class weights 0.45, L2 0.008" if CW else "")); return
+        print(f"measured only, nothing written: {len(pairs)} roots, held-out {ten}" + (" · class triple" if TRIPLE else "") + (" · class weights 0.45, L2 0.008" if CW else "")); return
     if "--check" in sys.argv:
         was = out.read_text(encoding="utf-8") if out.exists() else ""
         if was != text:
-            print(f"DRIFT: the shipped bab model no longer matches a fresh fit (fresh: {len(pairs)} roots, held-out {model['heldOut']['acc']}%). The corpus or the trainer changed — run the refit chain:\n  {REFIT}")
+            print(f"DRIFT: the shipped bab model no longer matches a fresh fit (fresh: {len(pairs)} roots, held-out {ten}). The corpus or the trainer changed — run the refit chain:\n  {REFIT}")
             sys.exit(1)
-        print(f"bab model unchanged — {len(pairs)} roots, held-out {model['heldOut']['acc']}% (top-2 {model['heldOut']['top2']}%)")
+        print(f"bab model unchanged — {len(pairs)} roots, held-out {ten}")
         return
     out.write_text(text, encoding="utf-8")
-    print(f"bab model: {len(pairs)} roots (+{len(att)} attested, training only), held-out acc {model['heldOut']['acc']}% (top-2 {model['heldOut']['top2']}%, majority {model['heldOut']['majority']}%)")
+    print(f"bab model: {len(pairs)} roots (+{len(att)} attested, training only), held-out {ten}, majority {model['heldOut']['majority']}%")
+    print("each shuffle (seed: acc / top-2):", "  ".join(f"{s}: {a} / {t}" for s, a, t in zip(SEEDS, accs, t2s)))
     print("counts", counts)
     for b in BABS: print(" ", b, conf[b])
 
