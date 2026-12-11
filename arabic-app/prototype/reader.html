@@ -57305,13 +57305,25 @@ const Fil371 = (() => {
   const A0 = SentenceAnalyzer.analyze;
   SentenceAnalyzer.analyze = function (text) { const rows = A0.apply(this, arguments); if (Fil371.off) return rows; try { pass(rows); } catch (e) { Fil371.err = String(e && e.message); } try { if (!Fil371.voiceOff) voicePass(rows); } catch (e) { Fil371.err = String(e && e.message); } return rows; };
   /* ---- the certainty: a verb the lexicon does not hold is never «certain» (the owner's rule: confidently wrong is worse than undecided) ------- */
-  try { const C0 = Yaqin369.card; Yaqin369.card = function (rows, i) { const y = C0.apply(this, arguments); try { const r = rows && rows[i]; if (y && r && r.fil371 && r.fil371.by === "rule" && y.tier === "certain" && !Fil371.off) y.tier = "likely"; } catch (e) {} return y; }; } catch (e) {}
-  try { const V0 = DabtEngine.vowel; DabtEngine.vowel = function (text, mode) { const v = V0.apply(this, arguments); try { if (!Fil371.off && v && Array.isArray(v.words) && Array.isArray(v.rows) && v.rows.length === v.words.length) v.words.forEach((x, k) => { const r = v.rows[k]; if (x && r && r.fil371 && r.fil371.by === "rule" && x.tier === "certain") x.tier = "likely";
+  try { const C0 = Yaqin369.card; Yaqin369.card = function (rows, i, mb, tv) { const y = C0.apply(this, arguments); try { const r = rows && rows[i]; if (y && r && r.fil371 && r.fil371.by === "rule" && y.tier === "certain" && !Fil371.off) y.tier = "likely";
+        /* (v371-L) the Jumla lab vowels a bare sentence and reads the VOWELLED text again: there the derived verb's row carries no mark (the analyzer types it by its
+           shape, with no cell — its line is «فِعْلٌ» and no more), so the cap above never met it and the calibration cell of a lexicon verb in that seat called it
+           certain («الَّذِينَ جَابُوا الصَّخْرَ», roles TRAIN 89:9). Three rules, each only LOWERS a tier: (1) the mark rides on the vowelled word (words[k].fil371, set
+           below) and caps the card; (2) a verb whose line names no tense is never certain; (3) a guessed verb never makes certain an office that only a VERB gives — the doer, the
+           deputy doer, the objects, the ḥāl, the tamyīz of the word after it (a jarr phrase, a particle, «كَانَ» are read on their own letters and keep their
+           tier: capping those too cost 11 right answers on DEV and removed no wrong one). Fil371.noL = true is the page as v371-K left it. */
+        if (y && y.tier === "certain" && !Fil371.off && !Fil371.noL) { const W = tv && Array.isArray(tv.w) && rows && tv.w.length === rows.length ? tv.w : null;
+          const guessed = k => { const x = rows && rows[k]; return !!(x && (x.fil371 && x.fil371.by === "rule" || W && W[k] && W[k].fil371 === "rule")); };
+          if (guessed(i)) { y.tier = "likely"; y.cap371 = "derived"; }
+          else if (r && isV(r) && mb && typeof mb.ar === "string" && !/ماض|مضارع|[أا]مر/.test(stripAr(mb.ar))) { y.tier = "likely"; y.cap371 = "noTense"; }
+          else if (i > 0 && guessed(i - 1) && /^(fail|naib|maful|mutlaq|lah|maah|hal|tamyiz)$/.test(String(y.role || ""))) { y.tier = "likely"; y.cap371 = "afterGuess"; } }
+      } catch (e) {} return y; }; } catch (e) {}
+  try { const V0 = DabtEngine.vowel; DabtEngine.vowel = function (text, mode) { const v = V0.apply(this, arguments); try { if (!Fil371.off && v && Array.isArray(v.words) && Array.isArray(v.rows) && v.rows.length === v.words.length) v.words.forEach((x, k) => { const r = v.rows[k]; if (x && r && r.fil371 && r.fil371.by === "rule" && x.tier === "certain") x.tier = "likely"; if (x && r && r.fil371 && r.fil371.by === "rule") x.fil371 = "rule";   /* (v371-L) the mark rides with the word: the lab reads the vowelled text again */
         if (x && r && r.voice371) { if (x.tier === "certain" || !x.tier) x.tier = "likely"; const pre0 = (N(x.out || "").match(/^[وف]َ/) || [""])[0]; const alt = pre0 + r.voice371.active; if (typeof x.was369 === "string" && B(x.was369) === B(x.out || "") && x.was369 !== x.out) { x.out = x.was369; x.src369 = undefined; }   /* the seat read the voice: Tashkil369's frame (the commoner active) rides as the alternative */
           x.alts = [alt].concat(Array.isArray(x.alts) ? x.alts.filter(a => a !== alt) : []).slice(0, 3); x.voice371 = r.voice371.rule; }
         /* «الْفَاعِلُ مَرْفُوعٌ»: in the lexicographers' formula (مَجَنَ الشَّيْءُ يَمْجُنُ) the noun between the past and its present is the doer: the engine's ending stands */
         const pr = v.rows[k - 1]; if (x && pr && pr.fil371 && pr.fil371.seat === "lugha" && x.rule === "fail" && typeof x.was369 === "string" && /ُ$/.test(N(x.was369)) && !/ُ$/.test(N(x.out || ""))) { x.out = x.was369; x.src369 = undefined; x.tier = "open"; } }); } catch (e) {} return v; }; } catch (e) {}
-  return { off: false, noK: false, derive, rank, seat, pass, par, stemProps, agree, shapeOnly, rootKnown, labRead, verbLike, pre, frames, ownsAs, nounLex, voicePass, passiveOf, GENRE, voiceOff: false, B, N };
+  return { off: false, noK: false, noL: false, derive, rank, seat, pass, par, stemProps, agree, shapeOnly, rootKnown, labRead, verbLike, pre, frames, ownsAs, nounLex, voicePass, passiveOf, GENRE, voiceOff: false, B, N };
 })();
 /* ── Nahw371 · the noun after a jarr phrase, the built noun's place of rafʿ, the khabar of «لَيْسَ» under the bāʾ (owner sentences, v371-E4
    clusters 3–4). Each a rule of the books, each with its control; Nahw371.off = true switches all of it off.
@@ -57377,11 +57389,44 @@ const Nahw371 = (() => {
       if (p && !joined && HZ(core(p)) === b) return withPlace(L, "خَبَرٌ", "the khabar", "haber", "pronKhabar");   /* «مِنْ حَيْثُ هِيَ هِيَ» */
       if (!nx || (p && joined && PRON.test(HZ(core(p))))) return null;   /* the last word has no khabar to open; «أَنَا وَأَنْتَ ذَهَبْنَا»: the pronoun joined to a pronoun is its maʿṭūf (v368-N's pins) */
       if (p && isV(p) && !/^(قال|قالت|قالوا|يقول|قلت|قيل)$/.test(HZ(core(p)))) return withPlace(L, "", "", "", "pron");
+      if (!Nahw371.noL && p && !joined) { const s = seatL(rows, i, b); if (s) return s(L); }   /* (v371-L) the seats where «مُبْتَدَأٌ» is not the only reading */
       return withPlace(L, "مُبْتَدَأٌ", "the mubtadaʾ", "mübtedâ", "pron"); }
     if (ISH.test(b) && clauseHead(rows, i) && nx && (isN(nx) || isV(nx)) && !(p && (isV(p) && !/^(قال|قالت|قالوا|يقول|قلت|قيل)$/.test(HZ(core(p))) || (p.pk || "") === "jarr" || /^(inna|an-amb|kana)$/.test(p.pk || "")))) return withPlace(L, "مُبْتَدَأٌ", "the mubtadaʾ", "mübtedâ", "ishara");
     if (b === "ما" && (r.pk || "") === "ma" && p) { const pb = HZ(core(p)); if ((p.pk || "") === "amma" || /^[وف]?اما$/.test(B(p.w || ""))) return withPlace(L, "مُبْتَدَأٌ", "the mubtadaʾ", "mübtedâ", "maAmma");
       /* the sentence's fronted jarr phrase, then «مَا»: وَمِنَ الْعَجَبِ مَا سَمِعْتُ */
       const f = rows[0]; if (f && ((f.pk || "") === "jarr" || f.fusedJarr) && i >= 2 && i <= 4 && rows.slice(1, i).every(x => isN(x) && !x.pk)) return withPlace(L, "مُبْتَدَأٌ مُؤَخَّرٌ", "the delayed mubtadaʾ", "muahhar mübtedâ", "maFronted"); }
+    return null; }
+  /* ---- (v371-L) a separate pronoun that does NOT plainly open its clause. Rule (c) called every such pronoun «مُبْتَدَأٌ» outright, and the certainty table
+     — calibrated when the line named a mubtadaʾ only in the plain seats — showed it as certain: on the role corpus (TRAIN + DEV, typed bare) 13 of 131 such
+     «certain» answers were against the book, all in three seats. Each is now read as the books read it, and none of them is stated as the only reading:
+     (m) after the negating «مَا»: the people of the Ḥijāz give it the work of «لَيْسَ» — the pronoun is its ISM — while Tamīm leave it idle and the pronoun is a
+         mubtadaʾ (Alfiyya: «إِعْمَالَ لَيْسَ أُعْمِلَتْ مَا دُونَ إِنْ * مَعَ بَقَا النَّفْيِ وَتَرْتِيبٍ زُكِنْ»; the Qurʾān's «مَا هٰذَا بَشَرًا»). The shelf's own lines write «فِي مَحَلِّ رَفْعٍ
+         اسْمُ «مَا»» (muʿallaqāt, Talkhīṣ). The sign that the «مَا» negates is the extra bāʾ on its khabar («وَمَا هُوَ بِمَيِّتٍ»; Alfiyya: «وَبَعْدَ مَا وَلَيْسَ جَرَّ الْبَا
+         الْخَبَرْ»): there the ism is named first and the mubtadaʾ offered. Where «إِلَّا» follows, the negation is broken and «مَا» does no work for anyone
+         («وَمَا مُحَمَّدٌ إِلَّا رَسُولٌ»: «مَعَ بَقَا النَّفْيِ»): the pronoun is the mubtadaʾ, as before. With neither sign the «مَا» may be the relative one («مَا أَنْتُمْ
+         مُلْقُونَ») or the negating one: the mubtadaʾ is said with reserve and the ism offered. «إِنَّمَا / أَنَّمَا» are not this «مَا» (kāffa): untouched.
+     (t) right after a nāsikh that carries the SAME person as an attached pronoun («إِنَّهُ هُوَ السَّمِيعُ»، «إِنَّكَ أَنْتَ الْأَعْلَى»، «وَكُنَّا نَحْنُ الْوَارِثِينَ»): the books
+         give three readings — the pronoun of separation (no place), an emphasis of the attached pronoun (Alfiyya, al-tawkīd: «وَمُضْمَرُ الرَّفْعِ الَّذِي قَدِ انْفَصَلْ *
+         أَكِّدْ بِهِ كُلَّ ضَمِيرٍ اتَّصَلْ»), or a second mubtadaʾ (the shelf: «ضَمِيرُ فَصْلٍ لَا مَحَلَّ لَهُ مِنَ الْإِعْرَابِ — أَوْ مُبْتَدَأٌ ثَانٍ»). All three are named, none as certain.
+     (a) between a word and a noun joined to it by «وَ» («سَمَّيْتُمُوهَا أَنْتُمْ وَآبَاؤُكُمْ»، «مَا كُنْتَ تَعْلَمُهَا أَنْتَ وَلَا قَوْمُكَ»): a noun is joined to an attached pronoun of
+         rafʿ only after the separate pronoun (Alfiyya, ʿaṭf al-nasaq: «وَإِنْ عَلَى ضَمِيرِ رَفْعٍ مُتَّصِلْ * عَطَفْتَ فَافْصِلْ بِالضَّمِيرِ الْمُنْفَصِلْ») — the pronoun is that
+         emphasis, said with reserve, the mubtadaʾ offered.
+     Controls: «وَهُوَ / فَهُمْ» (joined: they open their clause), the first word, «مَا أَنْتَ إِلَّا بَشَرٌ», «إِنَّمَا أَنَا بَشَرٌ», «بَلْ هُوَ قُرْآنٌ» keep «مُبْتَدَأٌ». */
+  const ATT = { "هو": "ه", "هي": "ها", "هم": "هم", "هما": "هما", "هن": "هن", "انا": "ي|ني", "نحن": "نا", "انت": "ك", "انتم": "كم", "انتما": "كما", "انتن": "كن" };
+  const KANA = { "انا": "كنت", "انت": "كنت", "نحن": "كنا", "انتم": "كنتم", "هم": "كانوا", "هما": "كانا", "انتما": "كنتما", "انتن": "كنتن", "هن": "كن" };
+  function reserve(L, text, en, tr, why){ const ar = String(L.ar || ""); if (!/مَبْنِيٌّ/.test(ar) || /فِي مَحَلِّ/.test(ar.split("وَالْجُمْلَةُ")[0])) return null;
+    const ar2 = ar.replace(/(مَبْنِيٌّ (?:عَلَى [^،.]+|لَا يَتَغَيَّرُ آخِرُهُ))/, "$1، " + text); if (ar2 === ar) return null;
+    const o = Object.assign({}, L, { ar: ar2.replace(/، مَعْطُوفٌ(?=[،.]|$)/, ""), mahall371: why, sure: false }); if (L.tr) o.tr = String(L.tr).replace(/\s*$/, "") + " — " + tr; if (L.en) o.en = String(L.en).replace(/\s*$/, "") + " — " + en; return o; }
+  function seatL(rows, i, b){ const p = rows[i - 1], nx = rows[i + 1], pw = HZ(B(p.w || "")), pc = HZ(core(p));
+    if (/^[وف]?ما$/.test(pw)) { let ba = false, illa = false, d = null; try { d = Murib._decide(rows); } catch (e) { d = null; }
+      for (let k = i + 1; k < rows.length && k <= i + 4; k++) { const x = rows[k], xb = HZ(B(x.w || "")); if (/^[وف]?الا$/.test(xb)) { illa = true; break; } if (k > i + 1 && /^[وف]/.test(B(x.w || "")) && B(x.w || "").length > 3 && !isN(x)) break;
+        const dk = d && d.out && d.out[k]; if (isN(x) && /^ب/.test(xb) && !x.afterJarr && (rows[k - 1].pk || "") !== "jarr" && (x.fusedJarr || (dk && dk.k === "jarr" && dk.rule === "jarr"))) { ba = true; break; } }   /* the bāʾ fused to the word itself (no jarr word before it) */
+      if (illa) return null;   /* «مَا أَنْتَ إِلَّا بَشَرٌ»: the negation is broken — the mubtadaʾ, as before */
+      if (ba) return L => withPlace(L, "اسْمُ «مَا» الْحِجَازِيَّةِ، أَوْ مُبْتَدَأٌ فِي لُغَةِ تَمِيمٍ", "the ism of the Ḥijāzī «مَا» (it works as لَيْسَ; its khabar wears the extra bāʾ) — or a mubtadaʾ in the usage of Tamīm", "Hicâz lügatinde «مَا»nın ismi (leyse gibi amel eder; haberinde zâid bâ) — Temîm lügatinde mübtedâ", "maHijaz");
+      return L => reserve(L, "وَالظَّاهِرُ أَنَّهُ مُبْتَدَأٌ فِي مَحَلِّ رَفْعٍ، أَوِ اسْمُ «مَا» إِنْ كَانَتْ نَافِيَةً حِجَازِيَّةً", "likely the mubtadaʾ, in the place of rafʿ — or the ism of «مَا» if it is the negating one of the Ḥijāz", "muhtemelen mübtedâ, mahallen merfû — «مَا» Hicâz lügatindeki nâfiye ise onun ismi", "maOpen"); }
+    const att = ATT[b]; const same = !!att && (new RegExp("^[وف]?(?:ان|لكن|كان|ليت|لعل)(?:" + att + ")$").test(pw) || (KANA[b] && new RegExp("^[وف]?" + KANA[b] + "$").test(pw)));
+    if (same) return L => reserve(L, "وَالظَّاهِرُ أَنَّهُ مُبْتَدَأٌ ثَانٍ فِي مَحَلِّ رَفْعٍ، أَوْ تَوْكِيدٌ لِلضَّمِيرِ الْمُتَّصِلِ قَبْلَهُ، أَوْ ضَمِيرُ فَصْلٍ لَا مَحَلَّ لَهُ مِنَ الْإِعْرَابِ", "three readings in the books: a second mubtadaʾ (in the place of rafʿ), an emphasis of the attached pronoun before it, or the pronoun of separation (no place)", "kitaplarda üç okuyuş: ikinci mübtedâ (mahallen merfû), önceki muttasıl zamirin te'kîdi veya zamîr-i fasl (mahalsiz)", "pronFasl");
+    if (isN(p) && nx && (/^و(?=...)/.test(B(nx.w || "")) || HZ(B(nx.w || "")) === "ولا") && !PRON.test(HZ(core(nx))) && !clauseHead(rows, i)) return L => reserve(L, "وَالظَّاهِرُ أَنَّهُ تَوْكِيدٌ لِلضَّمِيرِ الْمُتَّصِلِ قَبْلَهُ فِي مَحَلِّ رَفْعٍ لِيُعْطَفَ عَلَيْهِ مَا بَعْدَهُ، أَوْ مُبْتَدَأٌ", "likely an emphasis of the attached pronoun before it, so that what follows may be joined to it (Alfiyya: «فَافْصِلْ بِالضَّمِيرِ الْمُنْفَصِلْ») — or a mubtadaʾ", "muhtemelen önceki muttasıl zamirin te'kîdi (sonrasının ona atfı için; Elfiyye) — veya mübtedâ", "pronAtf");
     return null; }
   const L0 = Murib.line;
   Murib.line = function (rows, i) { const L = L0.apply(this, arguments); if (Nahw371.off) return L; let v = null; try { v = post(rows, i, L); } catch (e) { v = null; } return v || L; };
@@ -57392,7 +57437,7 @@ const Nahw371 = (() => {
   const V0 = DabtEngine.vowel;
   DabtEngine.vowel = function (text, mode) { const v = V0.apply(this, arguments); try { if (!Nahw371.off && mode === "full" && v && Array.isArray(v.words) && Array.isArray(v.rows) && v.rows.length === v.words.length) v.words.forEach((x, k) => { const r = v.rows[k], p = v.rows[k - 1]; if (!x || !r || !p || typeof x.was369 !== "string") return;
         const was = N(x.was369), out = N(x.out || ""); if (/^(fail|mubtada|khabar)$/.test(String(x.rule || "")) && /ُ$/.test(was) && /ِ$/.test(out) && isN(p) && hasAl(p) && /^ال/.test(B(r.w || "")) && B(was) === B(out)) { x.out = was; x.src369 = undefined; x.tier = "open"; x.n371 = "alNoIdafa"; } }); } catch (e) {} return v; };
-  return { off: false, post, decide, phraseHead };
+  return { off: false, noL: false, post, decide, phraseHead, seatL };
 })();
 /* ---- (cluster 8) the passive's fourteen persons from its «he» ----------------------------------------------------------------------------------
    The rule gives the «he» of each tense (the past: its first letter and every moving letter before the one before the last take ḍamma, the one before the last

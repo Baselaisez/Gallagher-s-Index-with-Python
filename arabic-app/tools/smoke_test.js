@@ -23313,6 +23313,15 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
   // ── v369-vowel checks BEGIN (tag typed369-ml) — the sentence that is in no story: a trained prior under the vowelling engine, a certainty
   // tier on every typed word, and the LOCKED test as a floor (CLAUDE.md «v369-vowel»). The locked set is never displayed: this check
   // names aggregate figures only.
+  /* (v371-L) the probe of «a word the shelf does not hold»: runs in the page (injected once); shared by «v369-vowel» and «v371-L — OFF switches the trained pass off» */
+  await page.evaluate(() => { window.Probe369 = () => { const C = ['الوزارة', 'الاقتصاد', 'السيارة', 'القطار', 'الحكومة', 'الجامعة', 'الشركة', 'المحكمة'], V = /[\u064B-\u0650\u0652]/; const stem = w => String(w || '').normalize('NFC').replace(/^ال/, '').replace(/[\u064B-\u0652]+$/, '');
+      const o = { word: null, tried: C.slice() };
+      for (const c of C) { const T = 'ان ' + c + ' اعلنت عن خطتها الجديدة'; Tashkil369.OFF = true; let off; try { off = DabtEngine.vowel(T, 'full'); } finally { Tashkil369.OFF = false; }
+        const x = off.words[1]; if (V.test(stem(String(x.out).normalize('NFC').replace(/^ا?لْ?/, 'ال')))) continue;   /* the engine alone vowels its stem: the word is on the shelf now */
+        const on = DabtEngine.vowel(T, 'full'), y = on.words[1];
+        o.word = c; o.off = x.out; o.on = y.out; o.onStem = V.test(stem(String(y.out).normalize('NFC').replace(/^ا?لْ?/, 'ال'))); o.onTier = y.tier || null;
+        o.offTier = typeof x.tier; o.offMarks = off.words.some(w => w.tier !== undefined || w.why369 !== undefined || w.was369 !== undefined || w.alts !== undefined) || off.tier369 !== undefined; break; }
+      return o; }; });
   await check('v369-vowel — the trained prior rides in four lazy strings and parses nothing; a word the shelf does not hold gets its stem; every typed word carries tier / alts / p; «certain» offers no alternative and an alternative never repeats the answer; an author-hinted call and endings mode are left alone; the locked vowelling test (every 8th sentence, typed bare) and the dev-side twin hold their pinned floors — whole word, ending, the first choice or one offered, the precision and the coverage of «certain»; crashes 0, empty answers 0', async () => {
     const fsx = require('fs'), pathx = require('path');
     const LV = require('./eval_locked_vowel.js');
@@ -23338,10 +23347,12 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       for (const s of o.sent) { if (!s.tier369) bad.push('no tier369 on the result');
         for (const w of s.w) { if (!/^(certain|likely|open)$/.test(w.tier || '')) bad.push('no tier on «' + w.out + '»'); if (!Array.isArray(w.alts)) bad.push('alts on «' + w.out + '»'); else { if (w.tier === 'certain' && w.alts.length) bad.push('a certain word offers alternatives: «' + w.out + '»'); if (w.alts.some(a => Tashkil369.eq(a) === Tashkil369.eq(w.out))) bad.push('an alternative repeats the answer: «' + w.out + '»'); if (w.alts.length > 3) bad.push('more than three alternatives'); }
           if (typeof w.p !== 'number' || w.p < 0 || w.p > 1) bad.push('p on «' + w.out + '»'); } }
-      // «الحكومة» is in no story: its stem comes from the table (the engine alone leaves it bare)
-      const hk = o.sent[0].w[1]; if (!/ح[ُ]ك[ُ]وم/.test(String(hk.out).normalize('NFC'))) bad.push('«الحكومة» kept a bare stem: ' + hk.out);
-      Tashkil369.OFF = true; let off; try { off = DabtEngine.vowel(T[0], 'full'); } finally { Tashkil369.OFF = false; }
-      if (off.words[1].tier !== undefined || /ح[ُ]ك/.test(String(off.words[1].out).normalize('NFC'))) bad.push('OFF does not switch the pass off');
+      // a word that is in NO story gets its stem from the table (the engine alone leaves it bare), and OFF switches the pass off. (v371-L) The probe is FOUND, not assumed:
+      // «الحكومة» was the probe until al-Nadwī's Sīra ch. 114 brought it to the shelf (2026-12-10) — the engine alone then wrote «الْحُكُومَةَ» and this line read «OFF does not
+      // switch the pass off» of a pass that was off. Probe369 takes the first of its candidates the engine alone still leaves bare; when every one has joined the shelf it says so by name.
+      { const P = Probe369(); o.probe = P;
+        if (!P.word) bad.push('every probe word has joined the shelf (' + P.tried.join('، ') + '): name new ones in Probe369');
+        else { if (!P.onStem) bad.push('«' + P.word + '» kept a bare stem: ' + P.on); if (P.offTier !== 'undefined' || P.offMarks) bad.push('OFF does not switch the pass off: ' + JSON.stringify(P)); } }
       // endings mode and an author-hinted call are not touched
       const e = DabtEngine.vowel('ذَهَبَ الْوَلَد إِلَى الْمَدْرَسَة', 'endings'); if (e.words.some(x => x.tier !== undefined)) bad.push('endings mode carries a tier (only full mode is judged)');
       const pg = DabtEngine._pos24G; let h; DabtEngine._pos24G = ['verb', 'noun', 'particle', 'noun']; try { h = DabtEngine.vowel('ذهب الولد الى المدرسة', 'full'); } finally { DabtEngine._pos24G = pg; } if (h.words.some(x => x.tier !== undefined)) bad.push('an author-hinted call was judged');
@@ -26370,6 +26381,53 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (bad.length) throw new Error(bad.join(' · '));
   });
   // <<< v371-G
+  // >>> v371-L — the whole suite's eleven (CLAUDE.md «v371-L»): what is shown as certain is right, measured where it may be read; the switch that turns the trained pass off
+  await check('v371-L — what is shown as certain is right: a separate pronoun is «مُبْتَدَأٌ» outright only where it opens its clause — after the negating «مَا» whose khabar wears the bāʾ it is the ISM of «مَا» with the mubtadaʾ of Tamīm offered («وَمَا هُوَ بِمَيِّتٍ»; Alfiyya «إِعْمَالَ لَيْسَ أُعْمِلَتْ مَا»), after «مَا» with no sign it is said with reserve, after a nāsikh that carries the same person («إِنَّهُ هُوَ السَّمِيعُ») the three readings of the books are named, before a noun joined by «وَ» it is the emphasis that lets the ʿaṭf stand («سَمَّيْتُمُوهَا أَنْتُمْ وَآبَاؤُكُمْ») — none of them certain; controls keep «مُبْتَدَأٌ»: «مَا أَنْتَ إِلَّا بَشَرٌ», «إِنَّمَا أَنَا بَشَرٌ», «بَلْ هُوَ قُرْآنٌ», «وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ»; a verb the lexicon does not hold is not certain in the Jumla lab either (the vowelled text is read again), nor a verb whose line names no tense, nor an office only a verb gives after a guessed verb; and the DEV-side twin of the locked role test (roles_dev, typed bare — never the locked file) holds its measure: no more «certain» roles wrong than the pinned rate', async () => {
+    const J = JSON.stringify; const bad = [];
+    const r = await page.evaluate(() => { const strip = x => String(x || '').normalize('NFC').replace(/[ً-ْٰ]/g, '');
+      const lab = t => { conjState.jumla = t; const h = Gen334.drain(null, null, () => jumlaGen367()); const d = new DOMParser().parseFromString('<div>' + h + '</div>', 'text/html'); return [...d.querySelectorAll('li')].filter(li => li.querySelector('.vw')).map(li => ({ w: strip(li.querySelector('.vw').textContent), tier: li.getAttribute('data-tier'), alts: li.getAttribute('data-alts') || '', line: (li.querySelector('.murib') || {}).textContent || '' })); };
+      const keep = conjState.jumla; const o = {}; const pick = (t, w) => lab(t).find(c => c.w === w) || null;
+      const both = (t, w) => { const on = pick(t, w); Nahw371.noL = true; let off; try { Typed368._k = null; off = pick(t, w); } finally { Nahw371.noL = false; Typed368._k = null; } return [on, off]; };
+      o.ma = both('ويأتيه الموت من كل مكان وما هو بميت', 'هو'); o.ma2 = both('وما أنتم بمعجزين في الأرض', 'أنتم'); o.maOpen = both('من نسائهم ما هن أمهاتهم', 'هن');
+      o.illa = both('ما أنت إلا بشر مثلنا', 'أنت'); o.innama = both('قل إنما أنا بشر مثلكم', 'أنا');
+      o.fasl = both('فاستعذ بالله إنه هو السميع العليم', 'هو'); o.fasl2 = both('لا تخف إنك أنت الأعلى', 'أنت'); o.atf = both('إلا أسماء سميتموها أنتم وآباؤكم', 'أنتم');
+      o.bal = both('بل هو قرآن مجيد', 'هو'); o.waw = both('وهو على كل شيء قدير', 'وهو'); o.inna = both('إن ربك هو أعلم بمن ضل', 'هو');
+      /* the derived verb in the lab: the first of these the lexicon does not hold (found, not assumed) */
+      o.verb = null; for (const [t, k] of [['وثمود الذين جابوا الصخر بالواد', 2], ['والقوم الذين جاسوا خلال الديار', 2], ['والذين ساموا القوم سوء العذاب', 1]]) { const v = DabtEngine.vowel(t, 'full'); if (!(v.words[k] && v.words[k].fil371 === 'rule')) continue;
+        const w = strip(v.words[k].out); Typed368._k = null; const on = lab(t)[k]; Fil371.noL = true; let off; try { Typed368._k = null; off = lab(t)[k]; } finally { Fil371.noL = false; Typed368._k = null; } o.verb = { t, w, on, off, vt: v.words[k].tier }; break; }
+      /* the cap's three rules on the card itself */
+      { const rows = SentenceAnalyzer.analyze('وَقَدْ كَتَبَ الرَّجُلُ الدَّرْسَ'); o.capCtl = Yaqin369.card(rows, 1, Murib.line(rows, 1), null).cap371 || ''; }
+      conjState.jumla = keep; Typed368._k = null; return o; });
+    const ar = c => c ? String(c.line) : '';
+    const isIsm = c => c && /اسْمُ «مَا» الْحِجَازِيَّةِ، أَوْ مُبْتَدَأٌ/.test(ar(c)) && c.tier !== 'certain' && /mubtada/.test(c.alts);
+    if (!isIsm(r.ma[0]) || !isIsm(r.ma2[0])) bad.push('«وَمَا هُوَ بِمَيِّتٍ»: ' + J([r.ma[0], r.ma2[0]]));
+    if (!r.ma[1] || !/فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ/.test(ar(r.ma[1])) || /اسْمُ «مَا»/.test(ar(r.ma[1]))) bad.push('noL is not the page as v371-K left it: ' + J(r.ma[1]));
+    if (!r.maOpen[0] || !/وَالظَّاهِرُ أَنَّهُ مُبْتَدَأٌ فِي مَحَلِّ رَفْعٍ، أَوِ اسْمُ «مَا»/.test(ar(r.maOpen[0])) || r.maOpen[0].tier === 'certain' || !/ismKana/.test(r.maOpen[0].alts)) bad.push('«مَا هُنَّ أُمَّهَاتِهِمْ»: ' + J(r.maOpen[0]));
+    for (const k of ['illa', 'innama', 'bal', 'waw', 'inna']) if (!r[k][0] || !/فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ/.test(ar(r[k][0])) || /الظَّاهِرُ|اسْمُ «مَا»|تَوْكِيدٌ/.test(ar(r[k][0])) || ar(r[k][0]) !== ar(r[k][1])) bad.push('control ' + k + ': ' + J(r[k]));
+    for (const k of ['fasl', 'fasl2']) if (!r[k][0] || !/وَالظَّاهِرُ أَنَّهُ مُبْتَدَأٌ ثَانٍ فِي مَحَلِّ رَفْعٍ، أَوْ تَوْكِيدٌ لِلضَّمِيرِ الْمُتَّصِلِ قَبْلَهُ، أَوْ ضَمِيرُ فَصْلٍ/.test(ar(r[k][0])) || r[k][0].tier === 'certain' || !/tawkid/.test(r[k][0].alts)) bad.push(k + ': ' + J(r[k][0]));
+    if (!r.atf[0] || !/وَالظَّاهِرُ أَنَّهُ تَوْكِيدٌ لِلضَّمِيرِ الْمُتَّصِلِ قَبْلَهُ/.test(ar(r.atf[0])) || r.atf[0].tier === 'certain' || !/mubtada/.test(r.atf[0].alts)) bad.push('«سَمَّيْتُمُوهَا أَنْتُمْ وَآبَاؤُكُمْ»: ' + J(r.atf[0]));
+    if (!r.verb) bad.push('every probe verb has joined the lexicon: name new ones (the derived verb in the lab)');
+    else if (!r.verb.on || r.verb.on.tier === 'certain') bad.push('a derived verb is shown as certain in the lab: ' + J(r.verb));
+    if (r.capCtl) bad.push('a lexicon verb was capped: ' + r.capCtl);
+    /* the DEV-side twin of the locked role test, typed bare: sums only are asserted, the rows are DEV's (readable) */
+    { const ER = require('./eval_roles.js'); const recs = ER.load('dev'); const all = []; for (let i = 0; i < recs.length; i += 40) all.push(...await page.evaluate(ER.pageRun, { recs: recs.slice(i, i + 40), modes: ['bare'] }));
+      const S = ER.summarize(all, ['bare']).bare.four;
+      console.log('      DEV roles typed bare (' + recs.length + ' verses): shown as certain ' + S.certainRight + ' of ' + S.certainN + ' right, every word ' + S.certWordRight + ' of ' + S.certWordN + '; first ' + S.first + ', right or offered ' + S.rightOrOffered + ' of ' + S.n);
+      if (S.crash || S.empty) bad.push('DEV bare: crashes ' + S.crash + ', empty answers ' + S.empty);
+      /* pinned 2026-12-11 (v371-L): 598 of 603 roles, 966 of 971 words — the five are the morning's (243132f) five; before the round's rules 600 of 609 / 968 of 977 (nine wrong) */
+      if (rate371('DEV bare: a role shown as certain that is wrong', S.certainN - S.certainRight, S.certainN, [5, 603]) || S.certainN < 590) bad.push((rate371.last || '') + ' — DEV bare: shown as certain ' + S.certainRight + ' of ' + S.certainN + ' (at least 590 shown)');
+      if (rate371('DEV bare: a word shown as certain that is wrong', S.certWordN - S.certWordRight, S.certWordN, [5, 971])) bad.push(rate371.last + ' — DEV bare: every word shown as certain ' + S.certWordRight + ' of ' + S.certWordN);
+      if (S.first < 3040 || S.rightOrOffered < 3750) bad.push('DEV bare: first choice ' + S.first + ' (floor 3040), right or offered ' + S.rightOrOffered + ' (floor 3750) of ' + S.n); }
+    if (bad.length) throw new Error(bad.join(' | '));
+  });
+  await check('v371-L — OFF switches the trained pass off (the assertion of «v369-vowel», on no locked file): with Tashkil369.OFF a typed sentence carries no tier, no alternative and no «why», and a word the shelf does not hold keeps the bare stem the engine alone leaves it; with the pass on the same word gets its stem from the table and a tier — the probe word is found among candidates (a word that joins the shelf stops being a probe, by name)', async () => {
+    const P = await page.evaluate(() => Probe369());
+    if (!P.word) throw new Error('every probe word has joined the shelf (' + P.tried.join('، ') + '): name new ones in Probe369');
+    if (P.offTier !== 'undefined' || P.offMarks) throw new Error('OFF does not switch the pass off: ' + JSON.stringify(P));
+    if (!P.onStem || !/^(certain|likely|open)$/.test(P.onTier || '')) throw new Error('with the pass on «' + P.word + '» has no stem or no tier: ' + JSON.stringify(P));
+    console.log('      probe «' + P.word + '»: off «' + P.off + '», on «' + P.on + '» (' + P.onTier + ')');
+  });
+  // <<< v371-L
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
   });
