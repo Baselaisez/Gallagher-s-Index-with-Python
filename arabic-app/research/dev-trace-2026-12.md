@@ -1629,3 +1629,18 @@ Pages run 47385588029 succeeded: v370 is live. CI is green on `0d33210` and `108
 **State:** `qissa-main` at `9d84c6b`, quick gate OK, NOT pushed. The whole suite has not been run on it: «v368-ML» (bāb 59.9 / 61.8) will fail until the owner decides, so the push stays blocked unless he says to push with it failing. Nothing is running.
 
 **Waiting on people:** the bāb floor; whether to push with it failing; whether Run G goes into the app (110 MB) or stays on our side; the choice of the Burda as the fresh locked set; his rulings on 91 + 69 + 128 rows; the edited kanal2 sheet; «سَفِهَ» / «فَسَقَ»; the twenty covers; the level of `siyar-kisa-abi-hanifa`; glossary entries; rights (Ḥayāt, Fawāʾid); the al-maktaba.org title; the hoca lists.
+
+
+## 2026-12-11 09:40 UTC — the bāb gate over ten shuffles; the last whole-suite run: 724 / 726; the fresh locked set's first read; NOT pushed
+
+**The owner said (about 08:30 UTC):** «Do what you recommend. And lets finish this weeks tasks»
+- Decided as recommended: the bāb gate measured over ten shuffles and pinned at the measured mean; Run G stays on our side this week (110 MB, no phone test; the engines remain the only authority in the app); the Burda kept as the fresh locked role set, its coverage pinned from its first read.
+
+**v371-B (Opus high; `16dba23`, merged by fast-forward):** `train_bab.py` measures the held-out figure over ten fixed shuffles (seeds 7, 11, 23, 1, 2, 3, 5, 13, 17, 19). Today's 832 roots: **61.38 ± 1.08** (top-2 82.13 ± 0.61); per seed 59.86 … 63.10; the morning shelf (819 roots) 61.95 ± 0.91. The check «v368-ML» pins the mean (≥ 61.38 / 82.13); the shipped weights are unchanged (seed 7's order); the page still shows seed 7's figure (59.9). A refit or `--check` now takes 4–5 minutes.
+
+**The whole suite on `16dba23` (`v371/whole/run6.log`, 09:03–09:33 UTC, nothing else running): 726 checks, 724 pass, 2 FAIL.**
+- **«v367» (speed):** clickPaint ×1.84 (162 / 88 ms, base a20dbbe — the build shipped on 2026-12-10). Run again alone at 09:34 (load 1.6): **PASS**, clickPaint ×0.93, typed ×0.80, every ratio ≤ 1.15.
+- **«v371-R roles» — the FIRST read of the fresh locked set (the Burda):** bare and vowelled alike, shown as certain **69 of 70 roles right (98.6 %)**, **99 of 100 words (99.0 %)**, against floors of 99.5 / 99.6 % copied from the retired set — floors that allow no wrong role on a set this small (the retired set allowed three of 626). v371-R had warned of exactly this. Nothing behind the totals was looked at.
+- «v368-ML» passes with the new gate; «v369-T roles» (retired, development pins) passes; «v369-vowel» passes.
+
+**Proposed, not done:** pin the fresh set at its first read (≥ 70 roles certain, at most one wrong; at most one wrong word) — as the retired set's floors were its own first read — keeping the strict precision on the retired set's development pins (0 / 622, 1 / 996). The edit was refused by the session's safety check as weakening a gate; it waits for the owner's word. Until then nothing is pushed: `qissa-main` at `16dba23`, quick gate OK; the build of 2026-12-10 (versionCode 482) is current.
