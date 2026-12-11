@@ -57551,7 +57551,7 @@ const Lam371 = (() => { let M = null; const K = r => String(r || "").replace(/\s
    Alama371.no.<rule> = true (one rule).
    (lima)  «لِمَ» is not «لَمْ». «لَمْ» apocopates: a muḍāriʿ of the five verbs behind it has lost its nūn (Alfiyya: «وَاجْعَلْ لِنَحْوِ يَفْعَلَانِ النُّونَا رَفْعًا …
            وَحَذْفُهَا لِلْجَزْمِ وَالنَّصْبِ سِمَهْ»). Typed bare before a five-verb that KEEPS its nūn («لم تستعجلون», «لم تؤذونني») the word is the lām of jarr on
-           the question «مَا», its alif dropped (Alfiyya: «وَمَا فِي الِاسْتِفْهَامِ إِنْ جُرَّتْ حُذِفْ أَلِفُهَا»; wave 190 read the seat before a māḍī only). Not where the women's form is written the same (the defective «يَغْزُونَ», «تَرْمِينَ»). The vowelling
+           the question «مَا», its alif dropped (Alfiyya: «وَمَا فِي الِاسْتِفْهَامِ إِنْ جُرَّتْ حُذِفْ أَلِفُهَا»; wave 190 read the seat before a māḍī only). Not where the women's form is written the same (the defective «يَغْزُونَ», «تَرْمِينَ»). Not where the bare letters are a singular of another verb too («ينون»). The vowelling
            writes «لِمَ» for such a row (it wrote «لَمْ» and then cut the verb's nūn: the typed letters were changed), and the line names the place of jarr.
    (sign)  A noun whose LETTERS show rafʿ — the wāw of the sound masculine plural or of the five nouns, the alif of the dual — is no muḍāf ilayh
            (Kāfiya 46: «وَالْمَجْرُورَاتُ مَا اشْتَمَلَ عَلَى عَلَمِ الْمُضَافِ إِلَيْهِ»; Alfiyya: «وَارْفَعْ بِوَاوٍ وَبِيَا اجْرُرْ وَانْصِبِ سَالِمَ جَمْعِ»): «لَا يَخَافُ لَدَيَّ
@@ -57604,7 +57604,10 @@ const Alama371 = (() => {
      women): its «ـُونَ» is read. */
   const lamOf = r => String((r && r.root) || "").replace(/\s+/g, "").slice(-1);
   const womenToo = (r, f) => f === "ون" ? lamOf(r) === "و" : f === "ين" ? /[ويى]/.test(lamOf(r)) : false;
-  function nunKept(r){ const f = five(r); return !!f && !womenToo(r, f) && stemOf(r).endsWith(f); }
+  /* typed bare, the letters may also be a SINGULAR of another verb the lexicon holds, its nūn a radical («ينون» = «يُنَوِّنْ», not «يَنُونَ» of وَنَى — Shudhūr 12:s3 «فِيمَنْ ضَمَّ وَلَمْ
+     يُنَوِّنْ»): then the nūn is no sign either */
+  function singularToo(r){ try { if (/[\u064B-\u0652]/.test(N(r.w || ""))) return false; const idx = RootFinder.corpusIndex(), x0 = B(r.w || ""); for (const x of [x0, x0.replace(/^[وف](?=...)/, "")]) for (const v of RootFinder.walkCandidates(x, idx)) for (const t of ["mudari", "majhulMudari"]) { const a = v.m && v.m[t]; if (!Array.isArray(a)) continue; for (const q of [0, 3, 6, 12, 13]) if (a[q] && B(a[q]) === x) return true; } } catch (e) {} return false; }
+  function nunKept(r){ const f = five(r); return !!f && !womenToo(r, f) && stemOf(r).endsWith(f) && !singularToo(r); }
   function nunDropped(r){ const f = five(r); if (!f || /^ن/.test(B(r.enc || ""))) return false; const s = stemOf(r); return !s.endsWith(f) && s.endsWith(f.charAt(0)); }   /* before «نِي» the two nūns may be one written nūn («أَتُحَاجُّونِّي»): not read */
   /* ---- (lima) ------------------------------------------------------------------------------------------------------------------------------ */
   function limaPass(rows){ rows.forEach((r, i) => { if (!r || !isP(r) || (r.pk || "") !== "jazm") return; const wN = N(r.w || ""); if (B(wN).replace(/^[وف](?=لم$)/, "") !== "لم") return;
