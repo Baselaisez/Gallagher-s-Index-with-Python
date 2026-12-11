@@ -1598,3 +1598,34 @@ Pages run 47385588029 succeeded: v370 is live. CI is green on `0d33210` and `108
 **State of the tree:** `qissa-main` at `ba2401f`, not pushed. The morning build of 2026-12-10 (versionCode 482) is the current APK and Pages.
 
 **Waiting on people:** the owner's word on the bāb floor; his Colab result; his rulings on 91 + 69 + 128 rows; the edited kanal2 sheet; «سَفِهَ» / «فَسَقَ» in al-Uṣūl al-Munīfa; the twenty cover choices; the level of `siyar-kisa-abi-hanifa`; glossary entries; rights (Ḥayāt, Fawāʾid); the al-maktaba.org title; the hoca lists.
+
+
+## 2026-12-11 08:22 UTC — the locked role set replaced; the owner's Colab model trained and read once on his 60 test records; the Fable limit reached; NOT pushed
+
+**v371-R (Fable; 5549655 … ce3cd9f; merged by fast-forward):**
+- The locked role set of v369-T retired to `content/eval/roles_retired369.jsonl`. Its 17 sūras stay out of the model's training (the wall is unchanged: 36 sūras excluded by number).
+- Twelve wrong-certain words found on it, one new since the morning of 2026-12-10 («أَمْ هُوَ»). `Alama371`: nine rules, each with its book line and controls. On the retired set, bare: 622 / 626 → 622 / 622 certain right. DEV vowelled 871 / 877 → 869 / 874 (two words moved to «likely», none lost). The owner's train records, `eval_typed`, `eval_typed_ml` and the shelf typed bare: unchanged or better.
+- Two cells where the iʿrāb book itself looks wrong (6:160 «فَلَهُ», 29:68 «لِلْكَافِرِينَ») are listed, not changed; nine similar on TRAIN / DEV.
+- **The fresh locked role set:** `content/eval/locked_roles371.jsonl` — al-Būṣīrī's Burda with the iʿrāb of Muḥammad Yaḥyā Ḥulw («البردة شرحا وإعرابا وبلاغة», Shamela 9779); loci and labels only. Draw by seed 371 from the table of contents, committed before any page was fetched. 106 bayts, 778 graded words. Overlap checked by machine; nothing run on it. Check «v371-R roles», floors 99.5 / 99.6 %, coverage unset until its first read.
+- **Two limits, plainly:** it is VERSE, not prose (the only complete ḥadīth iʿrāb could not be shown to be outside the Tashkeela training books); and it is SMALL — its open twin shows about 15 certain roles per 47 bayts, so the locked half will show about 35, and one wrong word fails it.
+- **A side effect:** the 17 retired sūras are also 600 of the 4,350 sentences of `locked_vowel.jsonl`; those verses are no longer unseen by engine work. Recorded as `vowel_locked` in `roles_split.json`. A fresh vowelling set is owed.
+- Found in passing, not fixed: the vowelling cuts the women's nūn («النساء لم يغزون» → «يَغْزُوا»); «فليتوكل» read as a noun.
+- Its subset: 113 checks, 112 pass; «v368-ML» (bāb) fails as before.
+
+**Run G — the owner's Colab run (T4, about 9 minutes, 1,492 steps, the kanal3 bundle 48b8a703…).**
+- The owner uploaded `qissa_run_main.zip` (217 MB) at 07:50.
+- **The model agent (Fable) was stopped by the account's Fable usage limit, until 2026-12-17 03:00 UTC**, after writing the pre-registration and starting the engine dumps; its background dump ran on. An Opus agent finished the same plan from its notes (`9d84c6b`, merged).
+- DEV, endings (engine first on today's page → + Run G / + Run F): owner slice 91.45 → 97.01 / 97.12; roles 88.59 → 95.06 / 94.95; dev-side 89.65 → 95.38 / 95.32; typed 79.56 → 86.91 / 86.98. **G and F tie**; kanal3's 151 train records did not add measurably. Today's page added only +0.3 to +0.5 over the old one.
+- **The ONE read of the 60 TEST records (1,178 words):** engine first 91.43 % (1,077) → engine + ranking 97.79 % (1,152), 81 righted, 6 wronged; model alone 1,154; ceiling 98.64 %. By set: ibare 249 → 266 of 273; kanal 243 → 267 of 275; kanal3 585 → 619 of 630. Tiers: certain 305 → 305 of 307; likely 548 → 551 of 556; open 224 → 296 of 315. Whole word 1,034 → 1,106. Role: engine 1,027, ranking the engine's offers 1,084, model alone 1,130 of 1,184. The checker at θ 0.80 on «likely» words: 13 flags, 8 right.
+- Not the same measure as Run F's read (529 / 552): old page, old gold, 30 records.
+- Export: int8 per-channel 109.8 MB, 11.8 ms a sentence, 99.44 % the same endings as fp32.
+- The 60 TEST records are now read once with this model; a next model needs new test records.
+
+**The owner said:**
+- «Locked role test do the first recommended. Do nothing for bāb model I'll think about it. We'll continue with fine-tuning after I work on CoLab»
+- «While continuing your current tasks. I am now in computer what to do on CoLab guide me» — guided step by step; the run succeeded at the first attempt.
+- The session's model was switched to Opus 5.5 by the owner (07:2x UTC). Until 2026-12-17, the Fable tier is unavailable; all work runs on Opus 5.5 high.
+
+**State:** `qissa-main` at `9d84c6b`, quick gate OK, NOT pushed. The whole suite has not been run on it: «v368-ML» (bāb 59.9 / 61.8) will fail until the owner decides, so the push stays blocked unless he says to push with it failing. Nothing is running.
+
+**Waiting on people:** the bāb floor; whether to push with it failing; whether Run G goes into the app (110 MB) or stays on our side; the choice of the Burda as the fresh locked set; his rulings on 91 + 69 + 128 rows; the edited kanal2 sheet; «سَفِهَ» / «فَسَقَ»; the twenty covers; the level of `siyar-kisa-abi-hanifa`; glossary entries; rights (Ḥayāt, Fawāʾid); the al-maktaba.org title; the hoca lists.
