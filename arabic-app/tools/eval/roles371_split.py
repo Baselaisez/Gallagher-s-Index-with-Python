@@ -21,7 +21,7 @@ SEEN = list(range(1, 12))          # bayts 1–11: their words were printed from
 s = open(sys.argv[1], encoding='utf-8').read()
 toc = re.findall(r'<a href="https://shamela.ws/book/%d/(\d+)[^"]*"[^>]*>(.*?)</a>' % BOOK, s, re.S)
 AD = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
-rows = {}; loose = []
+rows = {}; loose = []; UNNUM = []
 for p, t in toc:
     t = html.unescape(re.sub(r'<[^>]+>', '', t)).strip(); m = re.match(r'([٠-٩]+)\s*-\s*\S', t)
     if m: rows.setdefault(int(m.group(1).translate(AD)), int(p))
@@ -29,14 +29,14 @@ for p, t in toc:
 # one entry of the table of contents lost its number (bayt 141): an un-numbered entry whose page lies between bayt n−1 and bayt n+1 is bayt n
 for n in range(2, max(rows)):
     if n not in rows and n - 1 in rows and n + 1 in rows:
-        c = [p for p in loose if rows[n - 1] <= p <= rows[n + 1]]; assert len(c) == 1, (n, c); rows[n] = c[0]
+        c = [p for p in loose if rows[n - 1] <= p <= rows[n + 1]]; assert len(c) == 1, (n, c); rows[n] = c[0]; UNNUM.append(n)
 nums = sorted(rows); assert nums == list(range(1, len(nums) + 1)) and len(nums) >= 150, (len(nums), nums[:5])
 pool = [n for n in nums if n not in SEEN]; rng = random.Random(SEED); rng.shuffle(pool)
 k = round(SHARE * len(pool)); locked = sorted(pool[:k]); opn = sorted(pool[k:] + SEEN)
 doc = {'_': 'v371-R — the fresh locked role set\'s draw by bayt (seed 371; the bayts displayed during the survey are OPEN by rule, 75 % of the others LOCKED). '
             'Text: al-Būṣīrī\'s Burda. Source of the role gold: «البردة شرحا وإعرابا وبلاغة لطلاب المعاهد والجامعات», Muḥammad Yaḥyā Ḥulw, Dār al-Bayrūtī, Damascus 1426/2005 '
             '(Shamela book 9779) — loci only, the book\'s text is not in the repository. LOCKED bayts are never read; nothing is fitted to them.',
-       'seed': SEED, 'book': {'shamela': BOOK, 'bayts': len(nums)}, 'seen': SEEN,
+       'seed': SEED, 'book': {'shamela': BOOK, 'bayts': len(nums)}, 'seen': SEEN, 'unnumbered': UNNUM,
        'split': {'locked': locked, 'open': opn},
        'bayts': {str(n): {'page': rows[n], 'split': 'locked' if n in set(locked) else 'open'} for n in nums}}
 (ROOT / 'content/eval/roles371_split.json').write_text(json.dumps(doc, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
