@@ -57556,7 +57556,8 @@ const Lam371 = (() => { let M = null; const K = r => String(r || "").replace(/\s
    (sign)  A noun whose LETTERS show rafʿ — the wāw of the sound masculine plural or of the five nouns, the alif of the dual — is no muḍāf ilayh
            (Kāfiya 46: «وَالْمَجْرُورَاتُ مَا اشْتَمَلَ عَلَى عَلَمِ الْمُضَافِ إِلَيْهِ»; Alfiyya: «وَارْفَعْ بِوَاوٍ وَبِيَا اجْرُرْ وَانْصِبِ سَالِمَ جَمْعِ»): «لَا يَخَافُ لَدَيَّ
            الْمُرْسَلُونَ» was «مَرْفُوعٌ … بِالْوَاوِ، مُضَافٌ إِلَيْهِ». The office is taken back; where a third-person verb that has no doer yet stands before it,
-           with only its ẓarf or jarr phrase between, the noun is that doer, said with reserve (Shudhūr / Qaṭr, bāb al-fāʿil: «لَا بُدَّ لِلْفِعْلِ مِنْ فَاعِلٍ»).
+           with only its ẓarf or jarr phrase between, the noun is that doer, said with reserve (Shudhūr / Qaṭr, bāb al-fāʿil: «لَا بُدَّ لِلْفِعْلِ مِنْ فَاعِلٍ»);
+           elsewhere no office is stated and the offices of rafʿ are offered (the fāʿil, the mubtadaʾ, the khabar).
    (ghaya) «قَبْلُ / بَعْدُ» WRITTEN with the ḍamma are cut from annexation and built (Alfiyya: «وَاضْمُمْ بِنَاءً غَيْرًا انْ عَدِمْتَ مَا لَهُ أُضِيفَ نَاوِيًا مَا
            عُدِمَا * قَبْلُ كَغَيْرُ بَعْدُ …»): the word is no muḍāf and the noun after it is not its muḍāf ilayh («مِنْ قَبْلُ إِبْرَاهِيمَ وَإِسْحَاقَ», «ثُمَّ أَغْرَقْنَا
            بَعْدُ الْبَاقِينَ»). No office is stated for that noun (it belongs to what stands before the ẓarf): the card is «open».
@@ -57650,7 +57651,7 @@ const Alama371 = (() => {
       if (on("sign")) { const m = /(مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ (?:الْوَاوُ|الْأَلِفُ)[^،.]*)، مُضَافٌ إِلَيْهِ(?=[،.]|$)/.exec(ar);
         if (m) { const o = Object.assign({}, L, { ar: ar.replace(m[0], m[1]), n371r: "sign", cap371r: "sign", sure: false }), f = doerSeat(rows, i);
           if (f) { o.ar = o.ar.replace(/\.\s*$/, "") + "، وَالظَّاهِرُ أَنَّهُ " + f.ar + "."; o.en = (L.en || "") + " — its letters show rafʿ, so it is no muḍāf ilayh; by its seat, likely " + f.en + " of the verb before the phrase"; o.tr = (L.tr || "") + " — harfi ref' gösteriyor, muzâfun ileyh olamaz; makamınca muhtemelen öndeki fiilin " + f.tr + "'i"; }
-          else { o.en = (L.en || "") + " — its letters show rafʿ, so it is no muḍāf ilayh"; o.tr = (L.tr || "") + " — harfi ref' gösteriyor, muzâfun ileyh olamaz"; }
+          else { o.ar = o.ar.replace(/\.\s*$/, "") + "، وَيَحْتَمِلُ أَنَّهُ فَاعِلٌ أَوْ مُبْتَدَأٌ أَوْ خَبَرٌ — مِنَ الْمَرْفُوعَاتِ."; o.en = (L.en || "") + " — its letters show rafʿ, so it is no muḍāf ilayh: one of the offices of rafʿ (the fāʿil, the mubtadaʾ, the khabar) by its place"; o.tr = (L.tr || "") + " — harfi ref' gösteriyor, muzâfun ileyh olamaz: yerine göre merfûâttan biri (fâil, mübtedâ, haber)"; }   /* no office is STATED (the card is «open»); the offices of rafʿ are offered (Kāfiya, al-marfūʿāt) */
           return o; } }
       /* (ghaya) the cut ẓarf and the noun after it */
       if (on("ghaya")) {

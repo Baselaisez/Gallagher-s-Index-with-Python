@@ -23391,7 +23391,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
   // ── v369-vowel checks END
 
   // v369-T roles check BEGIN
-  await check('v369-T roles — the sentence that is in no story is marked for certainty: every word of a typed sentence carries a tier (certain / likely / open) with the other readings, drawn by ONE helper in the Jumla lab, the vowelling lab, the root finder and the conjugation lab (dotted = likely, dashed + «?» = open, one summary line, English and Turkish, paper and gece, no layout shift, nothing in a story\'s reader); the roles the engines left unsaid are named by cited rules (the muḍāf ilayh, the majrūr, the sound feminine plural in naṣb, the doer after an object pronoun, a built word\'s office by its seat); and the LOCKED role test — sūras no one has read, an iʿrāb book\'s word-by-word roles — keeps its floors: no crash, no empty answer, what is shown as certain is right', async () => {
+  await check('v369-T roles — the sentence that is in no story is marked for certainty: every word of a typed sentence carries a tier (certain / likely / open) with the other readings, drawn by ONE helper in the Jumla lab, the vowelling lab, the root finder and the conjugation lab (dotted = likely, dashed + «?» = open, one summary line, English and Turkish, paper and gece, no layout shift, nothing in a story\'s reader); the roles the engines left unsaid are named by cited rules (the muḍāf ilayh, the majrūr, the sound feminine plural in naṣb, the doer after an object pronoun, a built word\'s office by its seat); and the role set that was LOCKED until 2026-12-11 — 17 sūras, an iʿrāb book\'s word-by-word roles; RETIRED to a development set that day (v371-R) — keeps its measured pins: no crash, no empty answer, what is shown as certain is right (the fresh locked role test is the check «v371-R roles»)', async () => {
     const J = JSON.stringify; const bad = [];
     const ER = require('./eval_roles.js');
     // 1 · the cited rules and the tiers, on sentences typed here (none in a story; the app's own vowels)
@@ -23462,15 +23462,23 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
         if (R.conjKnown[0] !== 'certain' || R.conjKnown[1]) bad.push(lang + ': a verb of the shelf is not certain: ' + J(R.conjKnown));
         if (R.conjOpen[3] === false && (R.conjOpen[0] !== 'open' || R.conjOpen[1] !== 1)) bad.push(lang + ': a root on no shelf is not open: ' + J(R.conjOpen)); }
       if (d.outside) bad.push(d.outside + ' certainty marks stand outside the labs'); if (d.css !== 1) bad.push('the display\'s style sheet: ' + d.css); }
-    // 3 · the LOCKED role test (content/eval/locked_roles.jsonl: 17 sūras drawn by seed before any page was parsed; never displayed — sums only). FLOOR pins = the figures measured 2026-12-03 (node tools/eval_roles.js --split locked)
-    { const recs = ER.load('retired'); const all = [];   /* (v371-R, step 1) the set is RETIRED: content/eval/roles_retired369.jsonl — its pins are re-measured in step 4 */ for (let i = 0; i < recs.length; i += 40) all.push(...await page.evaluate(ER.pageRun, { recs: recs.slice(i, i + 40), modes: ['bare', 'vowelled'] }));
-      const M = ER.summarize(all, ['bare', 'vowelled']); const F = /*PINS369*/{ verses: 780, bare: { first: 3062, rightOrOffered: 3774, certainPct: 99.5, certainN: 617, wordPct: 99.6 }, vowelled: { first: 3319, rightOrOffered: 3936, certainPct: 99.3, certainN: 881, wordPct: 99.5 } }/*END369*/;   // RE-PINNED 2026-12-03 ~19:00 UTC by the owner's decision («Use measured figures»), after the v369 merge's ONE final read (efa77b2, final_lockedroles.log): bare (d) 3,062 = 70.2 % (c) 3,774 = 86.6 % certain 614/617 = 99.5 % at 14.2 % (words 979/983); vowelled (d) 3,319 = 76.1 % (c) 3,936 = 90.3 % certain 875/881 = 99.3 % at 20.2 % (words 1,534/1,542). The earlier 100 % / 99.4 % pins came from a set read seven times; first / offered floors are raised, certain % lowered with coverage ×2.7 (bare). A fresh locked set is owed in v370. Earlier note:   // measured 2026-12-03 11:18 UTC (roles-locked-after7, the last of seven reads of the sums): of 4,359 roles — bare (d) 2,998 = 68.8 % (c) 3,702 = 84.9 % (b) 231/231 = 100 % at 5.3 % of the roles; vowelled (d) 3,319 = 76.1 % (c) 3,913 = 89.8 % (b) 795/800 = 99.4 % at 18.4 %; every word shown certain (a verb with its tense, voice and mood) 253/253 and 1,454/1,461. Before this round (a77f5ec, the same gold): bare 2,759 / 2,807, vowelled 3,053 / 3,108, nothing marked certain.
-      if (recs.length !== F.verses) bad.push('the locked set changed: ' + recs.length + ' verses (' + F.verses + ')');
-      for (const mode of ['bare', 'vowelled']) { const S = M[mode].four, P = F[mode] || {}; const pc = (a, n) => n ? Math.round(1000 * a / n) / 10 : 0;
-        if (S.crash || S.empty) bad.push('locked ' + mode + ': crashes ' + S.crash + ', empty answers ' + S.empty);
-        if (S.first < P.first || S.rightOrOffered < P.rightOrOffered) bad.push('locked ' + mode + ': first choice ' + S.first + ' (floor ' + P.first + '), right or offered ' + S.rightOrOffered + ' (floor ' + P.rightOrOffered + ') of ' + S.n);
-        if (pc(S.certainRight, S.certainN) < P.certainPct || S.certainN < P.certainN) bad.push('locked ' + mode + ': shown as certain ' + S.certainRight + ' of ' + S.certainN + ' right = ' + pc(S.certainRight, S.certainN) + ' % (floors: ' + P.certainPct + ' % of at least ' + P.certainN + ')');
-        if (pc(S.certWordRight, S.certWordN) < P.wordPct) bad.push('locked ' + mode + ': every word shown as certain ' + S.certWordRight + ' of ' + S.certWordN + ' = ' + pc(S.certWordRight, S.certWordN) + ' % (floor ' + P.wordPct + ' %)'); } }
+    // 3 · the RETIRED role set (content/eval/roles_retired369.jsonl — the locked set of v369-T: 17 sūras drawn by seed 369 before any page was parsed). RETIRED 2026-12-11 by the owner's decision:
+    //     the whole suite had read it four times in 24 hours with engine fixes in between (certain roles 626 of 636 → 623 of 627 → 622 of 626 against a floor of 99.5 %), so it was no longer a clean test.
+    //     It is a DEVELOPMENT set now — `node tools/eval_roles.js --split retired --rows F` shows every row — and its figures are development-side pins at what was MEASURED after v371-R's rules
+    //     (Alama371; CLAUDE.md «v371-R»), named as retired: a wrong role / word shown as certain as a RATE pin (rate371), the right ones and the two «first / offered» counts as measured floors.
+    //     It is NOT a floor nobody may look behind any more; that test is the check «v371-R roles» (content/eval/locked_roles371.jsonl).
+    //     Before the rules (ba2401f, the same gold): bare 622 of 626 roles · 995 of 1,000 words · first 3,135 · right or offered 3,782; vowelled 877 of 883 · 1,543 of 1,551 · 3,397 · 3,954.
+    //     What is left wrong and certain: bare one WORD — 6:160 «فَلَهُ», the gold's slip (it calls the jarr-majrūr a particle); vowelled two roles — 12:66 «قَالَ اللهُ عَلَى مَا نَقُولُ وَكِيلٌ» (the doer of «قَالَ» or the
+    //     first word of what is said: left, no rule) and 29:68 «مَثْوًى لِلْكَافِرِينَ» (the gold's slip: the majrūr word labelled with the phrase's naʿt).
+    { const recs = ER.load('retired'); const all = []; for (let i = 0; i < recs.length; i += 40) all.push(...await page.evaluate(ER.pageRun, { recs: recs.slice(i, i + 40), modes: ['bare', 'vowelled'] }));
+      const M = ER.summarize(all, ['bare', 'vowelled']); const F = /*PINS371R*/{ verses: 780, bare: {wrongRoles: [0, 622], wrongWords: [1, 996], certainRight: 622, first: 3144, rightOrOffered: 3790}, vowelled: {wrongRoles: [2, 879], wrongWords: [2, 1545], certainRight: 877, first: 3403, rightOrOffered: 3961} }/*END371R*/;   // RETIRED 2026-12-11 · measured 2026-12-11 (v371-R, scratch retired_r5.log)
+      if (recs.length !== F.verses) bad.push('the retired set changed: ' + recs.length + ' verses (' + F.verses + ')');
+      for (const mode of ['bare', 'vowelled']) { const S = M[mode].four, P = F[mode] || {};
+        if (process.env.SMOKE_TRACE) console.log('      RETIRED roles ' + mode + ': shown as certain ' + S.certainRight + ' of ' + S.certainN + ', every word ' + S.certWordRight + ' of ' + S.certWordN + '; first ' + S.first + ', right or offered ' + S.rightOrOffered + ' of ' + S.n);
+        if (S.crash || S.empty) bad.push('retired ' + mode + ': crashes ' + S.crash + ', empty answers ' + S.empty);
+        if (S.first < P.first || S.rightOrOffered < P.rightOrOffered) bad.push('retired ' + mode + ': first choice ' + S.first + ' (measured ' + P.first + '), right or offered ' + S.rightOrOffered + ' (measured ' + P.rightOrOffered + ') of ' + S.n);
+        if (rate371('retired ' + mode + ': a role shown as certain that is wrong', S.certainN - S.certainRight, S.certainN, P.wrongRoles) || S.certainRight < P.certainRight) bad.push((rate371.last || '') + ' — retired ' + mode + ': shown as certain ' + S.certainRight + ' of ' + S.certainN + ' right (pin: ' + P.wrongRoles[0] + ' wrong of ' + P.wrongRoles[1] + ', at least ' + P.certainRight + ' right)');
+        if (rate371('retired ' + mode + ': a word shown as certain that is wrong', S.certWordN - S.certWordRight, S.certWordN, P.wrongWords)) bad.push(rate371.last + ' — retired ' + mode + ': every word shown as certain ' + S.certWordRight + ' of ' + S.certWordN); } }
     if (bad.length) throw new Error(bad.join(' | '));
   });
   // v369-T roles check END
@@ -26454,9 +26462,9 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       const S = ER.summarize(all, ['bare']).bare.four;
       console.log('      DEV roles typed bare (' + recs.length + ' verses): shown as certain ' + S.certainRight + ' of ' + S.certainN + ' right, every word ' + S.certWordRight + ' of ' + S.certWordN + '; first ' + S.first + ', right or offered ' + S.rightOrOffered + ' of ' + S.n);
       if (S.crash || S.empty) bad.push('DEV bare: crashes ' + S.crash + ', empty answers ' + S.empty);
-      /* pinned 2026-12-11 (v371-L): 598 of 603 roles, 966 of 971 words — the five are the morning's (243132f) five; before the round's rules 600 of 609 / 968 of 977 (nine wrong) */
-      if (rate371('DEV bare: a role shown as certain that is wrong', S.certainN - S.certainRight, S.certainN, [5, 603]) || S.certainN < 590) bad.push((rate371.last || '') + ' — DEV bare: shown as certain ' + S.certainRight + ' of ' + S.certainN + ' (at least 590 shown)');
-      if (rate371('DEV bare: a word shown as certain that is wrong', S.certWordN - S.certWordRight, S.certWordN, [5, 971])) bad.push(rate371.last + ' — DEV bare: every word shown as certain ' + S.certWordRight + ' of ' + S.certWordN);
+      /* pinned 2026-12-11 (v371-L): 598 of 603 roles, 966 of 971 words — the five are the morning's (243132f) five; before the round's rules 600 of 609 / 968 of 977 (nine wrong). LOWERED the same day (v371-R, Alama371): 598 of 601 roles, 966 of 969 words — «لِمَ» ×2 (20:125, 61:5) are read now; the three left: 14:30 «وَجَعَلُوا لِلَّهِ أَنْدَادًا» (the book: the second object; the engine: the majrūr word), 26:155 «يَوْمٍ مَعْلُومٍ» (a naʿt read as a muḍāf ilayh), 33:59 «ذَٰلِكَ أَدْنَى» (the elative read as the past verb) */
+      if (rate371('DEV bare: a role shown as certain that is wrong', S.certainN - S.certainRight, S.certainN, [3, 601]) || S.certainN < 590) bad.push((rate371.last || '') + ' — DEV bare: shown as certain ' + S.certainRight + ' of ' + S.certainN + ' (at least 590 shown)');
+      if (rate371('DEV bare: a word shown as certain that is wrong', S.certWordN - S.certWordRight, S.certWordN, [3, 969])) bad.push(rate371.last + ' — DEV bare: every word shown as certain ' + S.certWordRight + ' of ' + S.certWordN);
       if (S.first < 3040 || S.rightOrOffered < 3750) bad.push('DEV bare: first choice ' + S.first + ' (floor 3040), right or offered ' + S.rightOrOffered + ' (floor 3750) of ' + S.n); }
     if (bad.length) throw new Error(bad.join(' | '));
   });
@@ -26468,6 +26476,105 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     console.log('      probe «' + P.word + '»: off «' + P.off + '», on «' + P.on + '» (' + P.onTier + ')');
   });
   // <<< v371-L
+  // >>> v371-R
+  await check('v371-R — the sign is heard before an office is stated: nine rules for the words the retired role set showed as certain and wrong (Alama371) — «لم» before a five-verb that keeps its nūn is «لِمَ» and the typed letters stay; a noun whose letters show rafʿ is no muḍāf ilayh; «قَبْلُ / بَعْدُ» written with the ḍamma annex nothing; the pronoun after «أَمْ» with no khabar behind it is joined, not a mubtadaʾ; the khabar of «لَيْسَ» behind the hamza and of «مَا» under the extra bāʾ; a five-verb without its nūn is not marfūʿ; a command has no written doer; a vowelled lām is not the article\'s; a noun joined to a jarr word and showing rafʿ unsettles the jarr — each with its controls and its switch', async () => {
+    const J = JSON.stringify; const bad = [];
+    const r = await page.evaluate(() => {
+      const strip = x => String(x || '').normalize('NFC').replace(/[ً-ْٰـۖ-ۭ]/g, ''); const keep = conjState.jumla;
+      const lab = t => { conjState.jumla = t; const h = Gen334.drain(null, null, () => jumlaGen367()); const d = new DOMParser().parseFromString('<div>' + h + '</div>', 'text/html'); return [...d.querySelectorAll('li')].filter(li => li.querySelector('.vw')).map(li => ({ w: li.querySelector('.vw').textContent, tier: li.getAttribute('data-tier') || '', ar: (li.querySelector('.murib') || {}).textContent || '', alts: li.getAttribute('data-alts') || '' })); };
+      const at = (t, i) => { const c = lab(t)[i] || {}; return [c.w || '', c.tier || '', c.ar || '', c.alts || '']; };
+      const off = (k, f) => { Alama371.no[k] = true; let v; try { v = f(); } finally { delete Alama371.no[k]; } return v; };
+      const o = {};
+      // (lima)
+      o.lima1 = at('لم تقولون ما لا تفعلون', 0); o.lima1v = at('لم تقولون ما لا تفعلون', 1); o.lima2 = at('يا قوم لم تؤذونني', 2); o.lima3 = at('رب لم حشرتني أعمى', 1); o.lima4 = at('يا أهل الكتاب لم تكفرون بآيات الله', 4);
+      o.limaC1 = at('لم يذهبوا إلى المدرسة', 0); o.limaC2 = at('يا ليتني لم أشرك بربي أحدا', 2); o.limaC3 = at('لَمْ تَقُولُوا الْحَقَّ', 0); o.limaOff = off('lima', () => at('لم تقولون ما لا تفعلون', 0));
+      // (sign)
+      o.sign1 = at('لا يخاف لدي المرسلون', 3); o.sign2 = at('فليتوكل المؤمنون', 1); o.signC = at('ذهبت عند المعلمين', 2); o.signOff = off('sign', () => at('لا يخاف لدي المرسلون', 3));
+      // (ghaya)
+      o.gh1 = at('ثُمَّ أَغْرَقْنَا بَعْدُ الْبَاقِينَ', 3); o.gh1z = at('ثُمَّ أَغْرَقْنَا بَعْدُ الْبَاقِينَ', 2); o.gh2 = at('كَمَا أَتَمَّهَا عَلَى أَبَوَيْكَ مِنْ قَبْلُ إِبْرَاهِيمَ', 6); o.ghC = at('جِئْتُ مِنْ قَبْلِ الْفَجْرِ', 3); o.ghOff = off('ghaya', () => at('ثُمَّ أَغْرَقْنَا بَعْدُ الْبَاقِينَ', 3));
+      // (am)
+      o.am1 = at('أآلهتنا خير أم هو', 3); o.am2 = at('وقالوا أآلهتنا خير أم هو ما ضربوه لك إلا جدلا', 4); o.amC1 = at('أفسحر هذا أم أنتم لا تبصرون', 3); o.amC2 = at('أأنتم أنزلتموه من المزن أم نحن المنزلون', 5); o.amOff = off('am', () => at('وقالوا أآلهتنا خير أم هو ما ضربوه لك إلا جدلا', 4));
+      // (ba)
+      o.ba1 = at('أَلَيْسَ اللهُ بِأَعْلَمَ بِالشَّاكِرِينَ', 2); o.ba2 = at('وَمَا أَنَا بِظَلَّامٍ لِلْعَبِيدِ', 2); o.ba3 = at('وَمَا رَبُّكَ بِغَافِلٍ', 2); o.baC1 = at('وَمَا نَحْنُ بِتَأْوِيلِ الْأَحْلَامِ بِعَالِمِينَ', 2); o.baC1off = off('ba', () => at('وَمَا نَحْنُ بِتَأْوِيلِ الْأَحْلَامِ بِعَالِمِينَ', 2)); o.baC2 = at('مَرَرْتُ بِزَيْدٍ', 1); o.baOff = off('ba', () => at('أَلَيْسَ اللهُ بِأَعْلَمَ بِالشَّاكِرِينَ', 2));
+      // (nun)
+      o.nun1 = at('يَأْتُوكَ بِكُلِّ سَاحِرٍ عَلِيمٍ', 0); o.nun2 = at('لِيُثْبِتُوكَ أَوْ يَقْتُلُوكَ', 2); o.nunC = at('يَأْتُونَكَ بِكُلِّ سَاحِرٍ عَلِيمٍ', 0); o.nunOff = off('nun', () => at('يَأْتُوكَ بِكُلِّ سَاحِرٍ عَلِيمٍ', 0));
+      // (amr)
+      o.amr1 = at('وَحَاجَّهُ قَوْمُهُ', 0); o.amr2 = at('إِذَا مَسَّكُمُ الضُّرُّ', 1); o.amrC = at('حَاجَّ زَيْدًا', 0); o.amrCoff = off('amr', () => at('حَاجَّ زَيْدًا', 0)); o.amrOff = off('amr', () => at('وَحَاجَّهُ قَوْمُهُ', 0));
+      // (lam)
+      o.lam1 = at("هُمْ بالِغُوهُ", 1); o.lam2 = at("وَأَصْلَحَ بالَهُمْ", 1); o.lam3 = at("لَمْ تَكُونُوا بالِغِيهِ", 2); o.lam4 = at("هُمْ بَالِغُوهُ", 1); o.lamC1 = at('آمَنْتُ بِالِاسْمِ الْأَعْظَمِ', 1); o.lamC2 = at('مَرَرْتُ بِالْكِتَابِ', 1); o.lamOff = off("lam", () => at("هُمْ بالِغُوهُ", 1));
+      // (atf)
+      o.atf1 = at('قالوا ليوسف وأخوه أحب إلى أبينا منا', 1); o.atf2 = at('قلت لزيد وأبوه حاضر', 1); o.atfC1 = at('قال لأبيه وقومه ماذا تعبدون', 1); o.atfC2 = at('قُلْتُ لِزَيْدٍ وَأَبُوهُ حَاضِرٌ', 1); o.atfOff = off('atf', () => at('قالوا ليوسف وأخوه أحب إلى أبينا منا', 1));
+      // all off = the page as it was
+      Alama371.off = true; try { o.allOff = [at('لم تقولون ما لا تفعلون', 0), at('لا يخاف لدي المرسلون', 3), at('أآلهتنا خير أم هو', 3)]; } finally { Alama371.off = false; }
+      o.sw = ['lima', 'sign', 'ghaya', 'am', 'ba', 'nun', 'amr', 'lam', 'atf'].every(k => !(k in Alama371.no)) && Alama371.off === false; o.err = Alama371.err; o.wrap = (f => { for (let k = 0; f && k < 12; k++, f = f.inner369) if (/Qatr368\.post/.test(String(f))) return true; return false; })(Murib.line);
+      conjState.jumla = keep; return o;
+    });
+    const st = x => String(x || '').normalize('NFC').replace(/[ً-ْٰـۖ-ۭ]/g, ''); const T = x => x[1], A = x => x[2];
+    // (lima)
+    if (r.lima1[0] !== 'لِمَ' || !/اسْمُ اسْتِفْهَامٍ/.test(A(r.lima1)) || !/فِي مَحَلِّ جَرٍّ/.test(A(r.lima1))) bad.push('«لم تقولون»: ' + J(r.lima1));
+    if (st(r.lima1v[0]) !== 'تقولون' || !/^فِعْلٌ مُضَارِعٌ، مَرْفُوعٌ/.test(A(r.lima1v))) bad.push('the verb after «لِمَ» lost its typed letters or its rafʿ: ' + J(r.lima1v));
+    if (r.lima2[0] !== 'لِمَ' || r.lima3[0] !== 'لِمَ') bad.push('«لم تؤذونني» / «لم حشرتني»: ' + J([r.lima2, r.lima3]));
+    if (r.lima4[0] !== 'تَكْفُرُونَ' || !/^فِعْلٌ مُضَارِعٌ، مَرْفُوعٌ/.test(A(r.lima4))) bad.push('the trained prior replaced the engine\'s «تَكْفُرُونَ» behind «لِمَ»: ' + J(r.lima4));
+    if (r.limaC1[0] !== 'لَمْ' || !/جَزْمٍ/.test(A(r.limaC1)) || r.limaC2[0] !== 'لَمْ' || r.limaC3[0] !== 'لَمْ') bad.push('a control «لَمْ» was turned: ' + J([r.limaC1, r.limaC2, r.limaC3]));
+    if (r.limaOff[0] !== 'لَمْ') bad.push('Alama371.no.lima does not switch the rule off: ' + J(r.limaOff));
+    // (sign)
+    if (/مُضَافٌ إِلَيْهِ/.test(A(r.sign1)) || !/الظَّاهِرُ أَنَّهُ فَاعِلٌ/.test(A(r.sign1)) || T(r.sign1) === 'certain') bad.push('«لا يخاف لدي المرسلون»: ' + J(r.sign1));
+    if (/مُضَافٌ إِلَيْهِ/.test(A(r.sign2)) || T(r.sign2) === 'certain') bad.push('«فليتوكل المؤمنون»: ' + J(r.sign2));
+    if (!/مُضَافٌ إِلَيْهِ/.test(A(r.signC)) || !/مُضَافٌ إِلَيْهِ/.test(A(r.signOff))) bad.push('the control «عند المعلمين» / the switch: ' + J([r.signC, r.signOff]));
+    // (ghaya)
+    if (!/لَيْسَ مُضَافًا إِلَيْهِ/.test(A(r.gh1)) || T(r.gh1) !== 'open' || !/لَيْسَ مُضَافًا إِلَيْهِ/.test(A(r.gh2)) || T(r.gh2) !== 'open') bad.push('the noun after «بَعْدُ / قَبْلُ»: ' + J([r.gh1, r.gh2]));
+    if (/وَهُوَ مُضَافٌ/.test(A(r.gh1z))) bad.push('«بَعْدُ» is still called a muḍāf: ' + J(r.gh1z));
+    if (!/، مُضَافٌ إِلَيْهِ/.test(A(r.ghC)) || !/، مُضَافٌ إِلَيْهِ/.test(A(r.ghOff))) bad.push('the control «مِنْ قَبْلِ الْفَجْرِ» / the switch: ' + J([r.ghC, r.ghOff]));
+    // (am)
+    if (!/مَعْطُوفٌ عَلَى مَا قَبْلَ «أَمْ»/.test(A(r.am2)) || !/أَوْ مُبْتَدَأٌ/.test(A(r.am2)) || T(r.am2) === 'certain' || T(r.am1) === 'certain') bad.push('«أَمْ هُوَ»: ' + J([r.am1, r.am2]));
+    if (!/فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ/.test(A(r.amC1)) || /مَعْطُوفٌ/.test(A(r.amC1)) || !/فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ/.test(A(r.amC2)) || /مَعْطُوفٌ/.test(A(r.amC2))) bad.push('a pronoun with its khabar behind «أَمْ» was turned: ' + J([r.amC1, r.amC2]));
+    if (!/فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ/.test(A(r.amOff))) bad.push('Alama371.no.am: ' + J(r.amOff));
+    // (ba)
+    if (!/الْبَاءِ الزَّائِدَةِ/.test(A(r.ba1)) || !/خَبَرُ لَيْسَ/.test(A(r.ba1)) || T(r.ba1) === 'certain') bad.push('«أَلَيْسَ اللهُ بِأَعْلَمَ»: ' + J(r.ba1));
+    if (!/خَبَرُ «مَا»/.test(A(r.ba2)) || !/خَبَرُ «مَا» الْحِجَازِيَّةِ/.test(A(r.ba3)) || T(r.ba3) === 'certain') bad.push('the khabar of «مَا» under the bāʾ: ' + J([r.ba2, r.ba3]));
+    if (A(r.baC1) !== A(r.baC1off) || !/^اسْمٌ، مَجْرُورٌ/.test(A(r.baC2)) || /خَبَرُ/.test(A(r.baC2)) || /خَبَرُ/.test(A(r.baOff))) bad.push('a control of the bāʾ / the switch: ' + J([r.baC1, r.baC2, r.baOff]));
+    // (nun)
+    if (!/مَجْزُومٌ وَعَلَامَةُ جَزْمِهِ حَذْفُ النُّونِ/.test(A(r.nun1)) || /مَرْفُوعٌ/.test(A(r.nun1)) || T(r.nun1) === 'certain') bad.push('«يَأْتُوكَ»: ' + J(r.nun1));
+    if (/مَرْفُوعٌ/.test(A(r.nun2)) || !/مَرْفُوعٌ/.test(A(r.nunC)) || !/مَرْفُوعٌ/.test(A(r.nunOff))) bad.push('the controls of the dropped nūn / the switch: ' + J([r.nun2, r.nunC, r.nunOff]));
+    // (amr)
+    if (!/^فِعْلٌ مَاضٍ/.test(A(r.amr1)) || T(r.amr1) === 'certain' || !/^فِعْلٌ مَاضٍ/.test(A(r.amr2))) bad.push('a command with a written doer: ' + J([r.amr1, r.amr2]));
+    if (A(r.amrC) !== A(r.amrCoff) || !/^فِعْلُ أَمْرٍ/.test(A(r.amrOff))) bad.push('the control / the switch of the command: ' + J([r.amrC, r.amrOff]));
+    // (lam)
+    if (/مَجْرُورٌ/.test(A(r.lam1)) || !/وَعَلَامَةُ رَفْعِهِ الْوَاوُ/.test(A(r.lam1)) || !/فَلَيْسَتْ لَامَ التَّعْرِيفِ/.test(A(r.lam1)) || T(r.lam1) !== 'open') bad.push('«بالِغُوهُ»: ' + J(r.lam1));
+    if (/مَجْرُورٌ/.test(A(r.lam2)) || !/مَنْصُوبٌ/.test(A(r.lam2)) || /مَجْرُورٌ/.test(A(r.lam3)) || /مَجْرُورٌ/.test(A(r.lam4))) bad.push('«بالَهُمْ» / «بالِغِيهِ»: ' + J([r.lam2, r.lam3, r.lam4]));
+    if (!/^اسْمٌ، مَجْرُورٌ/.test(A(r.lamC1)) || !/^اسْمٌ، مَجْرُورٌ/.test(A(r.lamC2)) || !/مَجْرُورٌ/.test(A(r.lamOff))) bad.push('«بِالِاسْمِ» / «بِالْكِتَابِ» / the switch: ' + J([r.lamC1, r.lamC2, r.lamOff]));
+    // (atf)
+    for (const k of ['atf1', 'atf2']) if (!/مَجْرُورٌ/.test(A(r[k])) || !/وَيَحْتَمِلُ أَنَّهُ مُبْتَدَأٌ/.test(A(r[k])) || T(r[k]) === 'certain' || !/mubtada/.test(r[k][3])) bad.push('«لِـ … وَ + a noun in rafʿ by its letters» (' + k + '): ' + J(r[k]));
+    if (/يَحْتَمِلُ/.test(A(r.atfC1)) || T(r.atfC1) !== 'certain' || /يَحْتَمِلُ/.test(A(r.atfC2)) || /يَحْتَمِلُ/.test(A(r.atfOff))) bad.push('the controls of the joined noun / the switch: ' + J([r.atfC1, r.atfC2, r.atfOff]));
+    // all off = the page as it was; the wrapper chain; no error
+    if (r.allOff[0][0] !== 'لَمْ' || !/مُضَافٌ إِلَيْهِ/.test(r.allOff[1][2])) bad.push('Alama371.off does not give the page as it was: ' + J(r.allOff));
+    if (!r.sw || r.err || !r.wrap) bad.push('the switches / an error inside the block / the wrapper chain: ' + J([r.sw, r.err, r.wrap]));
+    if (bad.length) throw new Error(bad.join(' | '));
+  });
+  await check('v371-R roles — the fresh locked role test: bayts no one has read (al-Būṣīrī\'s Burda — the bayts drawn by seed 371 before a page of the iʿrāb book was fetched; the book\'s word-by-word roles, Shamela 9779, loci and labels only), typed bare and as the edition prints them: no crash, no empty answer, and what is shown as certain is right — 99.5 % of the roles, 99.6 % of the words, the floors of the set it replaces', async () => {
+    // THE LOCKED FILE IS READ BY THE WHOLE SUITE ONLY. content/eval/locked_roles371.jsonl (written ONCE on 2026-12-11 by tools/eval/roles371_build.py, counts only printed; sha256 1337c1a7df453683…) is never
+    // opened, printed or run by an agent or a script outside the whole-suite run. This check prints sums only. A named subset that matches it by accident does NOT read the file: it fails here, unread
+    // (`SMOKE_LOCKED=1` is the coordinator's own switch for a gate run of this check alone). KEEP «v371-R roles» OUT OF EVERY SMOKE_ONLY PATTERN (a pattern «v371» or «roles» matches it).
+    if (process.env.SMOKE_ONLY && process.env.SMOKE_LOCKED !== '1') throw new Error('NOT READ — the locked role set is read by the whole suite only; this check was selected by SMOKE_ONLY (keep «v371-R roles» out of every subset pattern)');
+    const ER = require('./eval_roles.js'); const bad = []; const recs = ER.load('locked'); const all = [];
+    for (let i = 0; i < recs.length; i += 40) all.push(...await page.evaluate(ER.pageRun, { recs: recs.slice(i, i + 40), modes: ['bare', 'vowelled'] }));   // «vowelled» = as the edition prints the bayt (the shadda and the few vowels it writes)
+    const M = ER.summarize(all, ['bare', 'vowelled']);
+    // The floors are the OLD set's precision floors, unchanged: of the roles shown as certain ≥ 99.5 % right, of the words shown as certain ≥ 99.6 %.
+    // THE COVERAGE FLOOR («of at least N» roles shown as certain) IS NOT SET: it cannot be known without a read, and nobody has read this set. The coordinator's FIRST whole-suite run is the first read;
+    // the coordinator pins `certainN` (both modes) from that ONE read and writes the date here. Until then `certainN: null` = no coverage floor.
+    // What a reader of a failure must know: the set is small (106 test bayts, 1,156 words, 778 graded, 486 noun roles) and it is VERSE: if the page shows as certain the share of roles it showed on the
+    // retired set (14–20 %), that is some 70–100 roles, and ONE wrong role among them is below 99.5 % — the old set allowed three of 626.
+    const F = /*PINS371*/{ bayts: 106, bare: { certainPct: 99.5, wordPct: 99.6, certainN: null }, vowelled: { certainPct: 99.5, wordPct: 99.6, certainN: null } }/*END371*/;
+    if (recs.length !== F.bayts) bad.push('the locked set changed: ' + recs.length + ' bayts (' + F.bayts + ')');
+    for (const mode of ['bare', 'vowelled']) { const S = M[mode].four, P = F[mode] || {}; const pc = (a, n) => n ? Math.round(1000 * a / n) / 10 : 0;
+      console.log('      LOCKED roles (fresh, ' + recs.length + ' bayts) ' + mode + ': shown as certain ' + S.certainRight + ' of ' + S.certainN + ' right, every word ' + S.certWordRight + ' of ' + S.certWordN + '; first choice ' + S.first + ', right or offered ' + S.rightOrOffered + ' of ' + S.n + ' roles');
+      if (S.crash || S.empty) bad.push('locked ' + mode + ': crashes ' + S.crash + ', empty answers ' + S.empty);
+      if (S.certainN && pc(S.certainRight, S.certainN) < P.certainPct) bad.push('locked ' + mode + ': shown as certain ' + S.certainRight + ' of ' + S.certainN + ' right = ' + pc(S.certainRight, S.certainN) + ' % (floor ' + P.certainPct + ' %)');
+      if (P.certainN != null && S.certainN < P.certainN) bad.push('locked ' + mode + ': only ' + S.certainN + ' roles shown as certain (floor ' + P.certainN + ')');
+      if (S.certWordN && pc(S.certWordRight, S.certWordN) < P.wordPct) bad.push('locked ' + mode + ': every word shown as certain ' + S.certWordRight + ' of ' + S.certWordN + ' = ' + pc(S.certWordRight, S.certWordN) + ' % (floor ' + P.wordPct + ' %)'); }
+    if (bad.length) throw new Error(bad.join(' | '));
+  });
+  // <<< v371-R
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
   });

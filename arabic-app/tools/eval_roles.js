@@ -6,8 +6,9 @@
 // book states it («إعراب القرآن الكريم», Dār al-Ṣaḥāba 2006, Shamela 86), parsed into the app's own role classes by tools/eval/roles_parse.py and
 // split BY SŪRA by tools/eval/roles_split.py (seed 369). The third tier was LOCKED until 2026-12-11 (locked_roles.jsonl); the owner retired it to a
 // development set that day (v371-R: read four times by the whole suite in 24 hours with fixes in between) — `--split retired`, rows allowed.
-// The FRESH locked role set is content/eval/locked_roles371.jsonl (v371-R; another book, no Qurʾān verse; built by tools/eval/roles371_build.py) —
-// `--split locked`: the same record shape, sums only. Each verse of 4–25 words is typed into the Jumla lab the way a user's input goes
+// The FRESH locked role set is content/eval/locked_roles371.jsonl (v371-R: al-Būṣīrī's Burda, the bayts drawn by seed 371 — tools/eval/roles371_split.py —
+// with the roles of «البردة شرحا وإعرابا وبلاغة», Shamela 9779, built once by tools/eval/roles371_build.py): `--split locked`, the same record shape, sums only —
+// and only the whole-suite run reads it (the check «v371-R roles»); its open twin is content/eval/roles371_open.jsonl, `--split open371` (a development set). Each verse of 4–25 words is typed into the Jumla lab the way a user's input goes
 // (conjState.jumla = text; Gen334.drain(null, null, () => jumlaGen367()) — what renderJumlaOut() calls), BARE of vowels and AS VOWELLED by the
 // edition, and every word's printed «.murib» line is read with the reader the story-corpus measure uses.
 //
@@ -20,13 +21,13 @@
 //
 // THE LOCKED SPLIT IS NEVER DISPLAYED: with --split locked this prints aggregate numbers only (no word, no verse, no id), and --rows is refused.
 //
-// usage: node tools/eval_roles.js --split dev|retired|train|locked [--reader FILE] [--json OUT] [--rows OUT.jsonl] [--keys] [--with-inapp] [--max N] [--min 4] [--maxw 25] [--modes bare,vowelled]
+// usage: node tools/eval_roles.js --split dev|retired|train|open371|locked [--reader FILE] [--json OUT] [--rows OUT.jsonl] [--keys] [--with-inapp] [--max N] [--min 4] [--maxw 25] [--modes bare,vowelled]
 const fs = require('node:fs'), path = require('node:path');
 let chromium = null; try { chromium = require('playwright-core').chromium; } catch (e) {}
 const ROOT = path.resolve(__dirname, '..');
 const arg = k => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null; };
-const FILES = { train: 'roles_train.jsonl', dev: 'roles_dev.jsonl', retired: 'roles_retired369.jsonl', locked: 'locked_roles371.jsonl' };
-const SOURCE = { locked: 'the fresh locked set (v371-R), built by tools/eval/roles371_build.py' };   // every other split: Shamela 86
+const FILES = { train: 'roles_train.jsonl', dev: 'roles_dev.jsonl', retired: 'roles_retired369.jsonl', locked: 'locked_roles371.jsonl', open371: 'roles371_open.jsonl' };
+const SOURCE = { locked: 'the Burda — Shamela 9779, built by tools/eval/roles371_build.py (LOCKED: sums only)', open371: 'the Burda — Shamela 9779, built by tools/eval/roles371_build.py (the open bayts)' };   // every other split: Shamela 86
 // a verse the app already holds (a story, a grammar book's example, the DEV set) is no «sentence in no story»: tools/eval/roles_dedupe.py marks it `inapp`
 function load(split, o = {}) { const min = o.min || 4, maxw = o.maxw || 25;
   let recs = fs.readFileSync(path.join(ROOT, 'content', 'eval', FILES[split]), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)).filter(r => r.n >= min && r.n <= maxw && (!r.inapp || o.withInapp));
@@ -34,7 +35,7 @@ function load(split, o = {}) { const min = o.min || 4, maxw = o.maxw || 25;
   return recs; }
 const MAIN = require.main === module;
 const SPLIT = MAIN ? (arg('--split') || 'dev') : 'dev';
-if (MAIN && !FILES[SPLIT]) { console.error('--split train|dev|retired|locked'); process.exit(2); }
+if (MAIN && !FILES[SPLIT]) { console.error('--split train|dev|retired|open371|locked'); process.exit(2); }
 if (MAIN && SPLIT === 'locked' && (arg('--rows') || process.argv.includes('--keys'))) { console.error('the locked split is never displayed: --rows / --keys are refused'); process.exit(2); }
 const READER = path.resolve((MAIN && arg('--reader')) || path.join(ROOT, 'prototype', 'reader.html'));
 const MIN = +((MAIN && arg('--min')) || 4), MAXW = +((MAIN && arg('--maxw')) || 25);
