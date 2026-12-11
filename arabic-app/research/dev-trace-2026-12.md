@@ -1579,3 +1579,22 @@ Pages run 47385588029 succeeded: v370 is live. CI is green on `0d33210` and `108
 **State:** nothing is running. Today's work is committed locally at `ba2401f` (137 stories; al-Nadwī 113–128; v371-E4, G, J, K, L; the Qawāʿid checker in the OOP core) and is NOT on the server. The morning's build (versionCode 482) is the current APK and Pages. The machine restarted twice on 2026-12-10; the disk survived both.
 
 **Waiting on people:** the two decisions above; the owner's Colab result; his rulings on 91 + 69 + 128 rows; the edited kanal2 sheet; «سَفِهَ» / «فَسَقَ» in al-Uṣūl al-Munīfa; the twenty cover choices; the level of `siyar-kisa-abi-hanifa`; glossary entries; rights (Ḥayāt, Fawāʾid); the al-maktaba.org title; the hoca lists.
+
+
+## 2026-12-11 06:22 UTC — the owner's decision: the locked role set is retired and replaced; the bāb model untouched; one agent running; NOT pushed
+
+**The owner said (about 04:40 UTC):** «Locked role test do the first recommended. Do nothing for bāb model I'll think about it. We'll continue with fine-tuning after I work on CoLab»
+- Decided: the locked role set of v369-T is retired to a development set; its wrong-certain words are found directly and fixed by rule; the gate moves to a fresh locked set.
+- The bāb model and its check «v368-ML» (59.9 against 61.8) are left exactly as they are. **While that check fails the whole suite is not green, so the push stays blocked** unless the owner says to push with it failing. He was told.
+- The fine-tuning waits for his Colab result.
+
+**Running: v371-R** (Fable; `qissa-feed1`, tmp/r371, `v371/rr`), started 04:50:
+- `5549655`: the locked role set retired (`content/eval/roles_retired369.jsonl`); its 17 sūras stay out of the model's training.
+- `2793682`, `73e914d`: the fresh locked role set — al-Būṣīrī's Burda, 111 bayts of a seeded draw (seed 371), roles from an iʿrāb of the poem. (All 114 sūras of the iʿrāb book were already split, so the fresh set had to come from another text.)
+- `4394c64`: `Alama371` — nine rules for the retired set's wrong-certain words («the sign is heard before an office is stated»).
+- Further rule rounds (r4, r5) are being measured on the retired, dev, train and owner-train sets; uncommitted edits in the page, `eval_roles.js` and the smoke file.
+- The machine's uptime shows a restart at about 05:20 UTC (the third since yesterday); the agent's log runs on across it.
+
+**State of the tree:** `qissa-main` at `ba2401f`, not pushed. The morning build of 2026-12-10 (versionCode 482) is the current APK and Pages.
+
+**Waiting on people:** the owner's word on the bāb floor; his Colab result; his rulings on 91 + 69 + 128 rows; the edited kanal2 sheet; «سَفِهَ» / «فَسَقَ» in al-Uṣūl al-Munīfa; the twenty cover choices; the level of `siyar-kisa-abi-hanifa`; glossary entries; rights (Ḥayāt, Fawāʾid); the al-maktaba.org title; the hoca lists.
