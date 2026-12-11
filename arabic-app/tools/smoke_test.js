@@ -26415,6 +26415,13 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       o.ma = both('ويأتيه الموت من كل مكان وما هو بميت', 'هو'); o.ma2 = both('وما أنتم بمعجزين في الأرض', 'أنتم'); o.maOpen = both('من نسائهم ما هن أمهاتهم', 'هن');
       o.illa = both('ما أنت إلا بشر مثلنا', 'أنت'); o.innama = both('قل إنما أنا بشر مثلكم', 'أنا');
       o.fasl = both('فاستعذ بالله إنه هو السميع العليم', 'هو'); o.fasl2 = both('لا تخف إنك أنت الأعلى', 'أنت'); o.atf = both('إلا أسماء سميتموها أنتم وآباؤكم', 'أنتم');
+      /* (round 2) the families the shelf's authored sentences typed bare showed: the contracted «أَنَّا نَحْنُ», the emphasis after a jarr phrase, «كُنَّا نَحْنُ» against the rule of ikhtiṣāṣ, the pronoun between
+         kāna's written ism and its khabar, a tense homograph and its seat after a feminine relative, a jarr word upon a jarr word */
+      o.anna = both('لأنا جربنا أنا نحن السابقون في كل خير', 'نحن'); o.atfJarr = both('اطلعت على ما لم تطلع عليه أنت ولا جنودك', 'أنت'); o.kunna = both('لم تسكن من بعدهم إلا قليلا وكنا نحن الوارثين', 'نحن');
+      o.kanaFasl = both('بل كان الباعث القوي هو القلق من حالة الفوضى', 'هو'); o.ikh = both('نحن العرب أقرى الناس للضيف', 'نحن');
+      { const one = (t, w) => { Typed368._k = null; const on = pick(t, w) || lab(t).find(c => strip(c.w).replace(/^[وف]/, '') === w) || null; Fil371.noL = true; let off; try { Typed368._k = null; off = lab(t).find(c => (on && c.w === on.w) || c.w === w) || null; } finally { Fil371.noL = false; Typed368._k = null; } return [on, off]; };
+        o.silaFem = one('ثم ألهمه الله الكلمات التي تبدد الظلمات', 'تبدد'); o.fihi = one('فأخذت من فيه سبعين سورة', 'فيه'); o.fihiCtl = one('ذلك الكتاب لا ريب فيه', 'فيه'); o.qala = one('قال الرجل الحق', 'قال');
+        o.homograph = (() => { const v = DabtEngine.vowel('الكلمات التي تبدد الظلمات', 'full'); return (v.rows[2] && v.rows[2].fil371 || {}).seat || ''; })(); }
       o.bal = both('بل هو قرآن مجيد', 'هو'); o.waw = both('وهو على كل شيء قدير', 'وهو'); o.inna = both('إن ربك هو أعلم بمن ضل', 'هو');
       /* the derived verb in the lab: the first of these the lexicon does not hold (found, not assumed) */
       o.verb = null; for (const [t, k] of [['وثمود الذين جابوا الصخر بالواد', 2], ['والقوم الذين جاسوا خلال الديار', 2], ['والذين ساموا القوم سوء العذاب', 1]]) { const v = DabtEngine.vowel(t, 'full'); if (!(v.words[k] && v.words[k].fil371 === 'rule')) continue;
@@ -26430,6 +26437,15 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     for (const k of ['illa', 'innama', 'bal', 'waw', 'inna']) if (!r[k][0] || !/فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ/.test(ar(r[k][0])) || /الظَّاهِرُ|اسْمُ «مَا»|تَوْكِيدٌ/.test(ar(r[k][0])) || ar(r[k][0]) !== ar(r[k][1])) bad.push('control ' + k + ': ' + J(r[k]));
     for (const k of ['fasl', 'fasl2']) if (!r[k][0] || !/وَالظَّاهِرُ أَنَّهُ مُبْتَدَأٌ ثَانٍ فِي مَحَلِّ رَفْعٍ، أَوْ تَوْكِيدٌ لِلضَّمِيرِ الْمُتَّصِلِ قَبْلَهُ، أَوْ ضَمِيرُ فَصْلٍ/.test(ar(r[k][0])) || r[k][0].tier === 'certain' || !/tawkid/.test(r[k][0].alts)) bad.push(k + ': ' + J(r[k][0]));
     if (!r.atf[0] || !/وَالظَّاهِرُ أَنَّهُ تَوْكِيدٌ لِلضَّمِيرِ الْمُتَّصِلِ قَبْلَهُ/.test(ar(r.atf[0])) || r.atf[0].tier === 'certain' || !/mubtada/.test(r.atf[0].alts)) bad.push('«سَمَّيْتُمُوهَا أَنْتُمْ وَآبَاؤُكُمْ»: ' + J(r.atf[0]));
+    /* round 2 */
+    for (const k of ['anna', 'kunna']) if (!r[k][0] || !/وَالظَّاهِرُ أَنَّهُ مُبْتَدَأٌ ثَانٍ فِي مَحَلِّ رَفْعٍ، أَوْ تَوْكِيدٌ لِلضَّمِيرِ الْمُتَّصِلِ قَبْلَهُ، أَوْ ضَمِيرُ فَصْلٍ/.test(ar(r[k][0])) || /الِاخْتِصَاصِ/.test(ar(r[k][0])) || r[k][0].tier === 'certain') bad.push(k + ': ' + J(r[k][0]));
+    if (!r.atfJarr[0] || !/وَالظَّاهِرُ أَنَّهُ تَوْكِيدٌ لِلضَّمِيرِ الْمُتَّصِلِ قَبْلَهُ/.test(ar(r.atfJarr[0])) || r.atfJarr[0].tier === 'certain') bad.push('«عَلَيْهِ أَنْتَ وَلَا جُنُودُكَ»: ' + J(r.atfJarr[0]));
+    if (!r.kanaFasl[0] || !/ضَمِيرُ فَصْلٍ لَا مَحَلَّ لَهُ مِنَ الْإِعْرَابِ/.test(ar(r.kanaFasl[0])) || /مُبْتَدَأٌ/.test(ar(r.kanaFasl[0])) || r.kanaFasl[0].tier === 'certain') bad.push('«كَانَ الْبَاعِثُ الْقَوِيُّ هُوَ الْقَلَقَ»: ' + J(r.kanaFasl[0]));
+    if (!r.ikh[0] || !/مُبْتَدَأٌ/.test(ar(r.ikh[0])) || /الظَّاهِرُ/.test(ar(r.ikh[0])) || ar(r.ikh[0]) !== ar(r.ikh[1])) bad.push('control «نَحْنُ الْعَرَبَ»: ' + J(r.ikh));
+    if (r.homograph === 'silaFem') { if (!r.silaFem[0] || !/فِعْلٌ مُضَارِعٌ/.test(ar(r.silaFem[0])) || r.silaFem[0].tier === 'certain') bad.push('«الَّتِي تُبَدِّدُ»: ' + J(r.silaFem[0])); if (!r.silaFem[1] || !/فِعْلٌ مَاضٍ/.test(ar(r.silaFem[1]))) bad.push('«الَّتِي تبدد» with noL is not the page as before: ' + J(r.silaFem[1])); }
+    else if (r.silaFem[0] && r.silaFem[0].tier === 'certain' && /فِعْلٌ مَاضٍ/.test(ar(r.silaFem[0]))) bad.push('«الَّتِي تبدد»: a past, shown as certain: ' + J(r.silaFem[0]));   /* the homograph left the lexicon: only the certainty is asserted */
+    if (!r.fihi[0] || r.fihi[0].tier === 'certain') bad.push('«مِنْ فِيهِ»: a jarr word upon a jarr word is shown as certain: ' + J(r.fihi[0]));
+    if (!r.fihiCtl[0] || !r.fihiCtl[1] || r.fihiCtl[0].tier !== r.fihiCtl[1].tier || !r.qala[0] || r.qala[0].tier !== 'certain') bad.push('controls «لَا رَيْبَ فِيهِ» / «قَالَ الرَّجُلُ»: ' + J([r.fihiCtl, r.qala]));
     if (!r.verb) bad.push('every probe verb has joined the lexicon: name new ones (the derived verb in the lab)');
     else if (!r.verb.on || r.verb.on.tier === 'certain') bad.push('a derived verb is shown as certain in the lab: ' + J(r.verb));
     if (r.capCtl) bad.push('a lexicon verb was capped: ' + r.capCtl);
