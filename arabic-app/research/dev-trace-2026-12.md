@@ -1554,3 +1554,28 @@ Pages run 47385588029 succeeded: v370 is live. CI is green on `0d33210` and `108
 **Not pushed.** The morning's build (482) is current.
 
 **Waiting on people:** the owner's choice on the bāb floor (asked at 01:30); his Colab result; his rulings on 91 + 69 + 128 rows; the edited kanal2 sheet; «سَفِهَ» / «فَسَقَ» in al-Uṣūl al-Munīfa; the twenty cover choices; the level of `siyar-kisa-abi-hanifa`; glossary entries; rights (Ḥayāt, Fawāʾid); the al-maktaba.org title; the hoca lists.
+
+
+## 2026-12-11 04:22 UTC — third whole-suite run: 722 / 724 again; work STOPPED on the locked check; two decisions wait for the owner; NOT pushed
+
+**v371-L round 2 (Fable; `c26adaf`, `af7609f`, `ba2401f`; `qissa-main` at `ba2401f`, clean; quick gate OK).**
+- The shelf measure was built and run: every authored sentence typed bare through the locked check's own path, the morning's page (`243132f`) against today's — 8,003 sentences, 88,872 graded words (`v371/l/shelf/`).
+- On the older stories today's page showed 17 words certain and wrong that the morning's did not; on today's content 30.
+- Fixed by rule: three separate-pronoun seats («إِنَّا / أَنَّا نَحْنُ»; the emphasis before a joined noun; the pronoun between kāna's ism and its definite khabar), none certain now; a tense homograph made by today's content (the Sīra's new «تَبَدَّدَ» against «الَّتِي تُبَدِّدُ الظُّلُمَاتِ»): a bare verb the lexicon reads as both a past and a present is not certain; «وَكُنَّا نَحْنُ الْوَارِثِينَ», wrong and certain in the morning too, now read rightly.
+- Left: ten words cited as words in the grammar books («نَحْوُ هُوَ ظَالِمٌ»), no rule written; four conventions of wording.
+- Tried and dropped: a cap behind a guessed verb (cost 1 right bare and 6 vowelled on DEV, removed no wrong one).
+- Older stories' new wrong-certain 17 → 14; DEV unchanged word for word; the owner's train records unchanged.
+
+**The whole suite on `ba2401f` (`v371/whole/run5.log`, 02:55–03:24 UTC): 724 checks, 722 pass, 2 FAIL.**
+- **«v369-T roles» (LOCKED): shown as certain 622 of 626 right = 99.4 % (floor 99.5 %); every word 995 of 1,000 = 99.5 % (floor 99.6 %).** Round 2 moved one RIGHT answer out of «certain» and none of the four wrong ones. The floor allows three. The word over the limit is of a kind that DEV, TRAIN and the whole shelf do not show.
+- **«v368-ML»:** bāb 59.9 against 61.8, as left.
+
+**Stopped, as told to the owner before the run:** no further run against the locked sets. They were read four times in 24 hours (the morning's run, 23:29, 01:25, 02:55), with fixes between the last three.
+
+**Asked of the owner at 03:30, no answer yet:**
+1. The locked role test: retire this set to a development set, find the four words, fix by rule, and gate on the fresh locked set owed since v370 (recommended); or hold; or lower the floor (advised against).
+2. The bāb floor: a several-shuffle measure pinned at today's 61.4 % (recommended), or the single figure re-pinned at 59.9 %.
+
+**State:** nothing is running. Today's work is committed locally at `ba2401f` (137 stories; al-Nadwī 113–128; v371-E4, G, J, K, L; the Qawāʿid checker in the OOP core) and is NOT on the server. The morning's build (versionCode 482) is the current APK and Pages. The machine restarted twice on 2026-12-10; the disk survived both.
+
+**Waiting on people:** the two decisions above; the owner's Colab result; his rulings on 91 + 69 + 128 rows; the edited kanal2 sheet; «سَفِهَ» / «فَسَقَ» in al-Uṣūl al-Munīfa; the twenty cover choices; the level of `siyar-kisa-abi-hanifa`; glossary entries; rights (Ḥayāt, Fawāʾid); the al-maktaba.org title; the hoca lists.
