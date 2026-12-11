@@ -1672,3 +1672,9 @@ Pages run 47385588029 succeeded: v370 is live. CI is green on `0d33210` and `108
 7. The Fable tier is unavailable until 2026-12-17 03:00 UTC.
 
 **State:** nothing is running. The server holds the whole week (`d5e6b94`). The scheduled trace stays on; only the owner stops it.
+
+
+## 2026-12-11 16:30 UTC — the scheduled trace switched off for the week, by the owner
+
+**The owner said:** «Stop checking this week is ok»
+- The scheduled trace (trig_01D7fvjYBGFo7NTv9eqvcRX1) is disabled, not deleted; it is switched on again when work resumes. Nothing has changed since the closing entry of 12:10; nothing is running.
