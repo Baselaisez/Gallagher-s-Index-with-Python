@@ -1644,3 +1644,31 @@ Pages run 47385588029 succeeded: v370 is live. CI is green on `0d33210` and `108
 - «v368-ML» passes with the new gate; «v369-T roles» (retired, development pins) passes; «v369-vowel» passes.
 
 **Proposed, not done:** pin the fresh set at its first read (≥ 70 roles certain, at most one wrong; at most one wrong word) — as the retired set's floors were its own first read — keeping the strict precision on the retired set's development pins (0 / 622, 1 / 996). The edit was refused by the session's safety check as weakening a gate; it waits for the owner's word. Until then nothing is pushed: `qissa-main` at `16dba23`, quick gate OK; the build of 2026-12-10 (versionCode 482) is current.
+
+
+## 2026-12-11 12:10 UTC — CLOSING for the week: v483 pushed, CI green, APK and Pages building; the carry-over list
+
+**The owner said:** (10:5x) permission for the pin of the fresh locked role set at its first read; (12:0x) «No need for check just push. And summarise me what we did this week for fine-tune». Decided: no further build checks from this session; the closing entry written now.
+
+**Landed since 09:40:**
+- `e6dd40c`: «v371-R roles» pinned at its FIRST read, by the owner's explicit permission — at least 70 roles shown as certain, at most one wrong (98.6 %); at most one wrong word (99.0 %); bare and vowelled alike. Nothing behind the totals was looked at. The strict precision stays on the retired set's development pins (0 / 622 roles, 1 / 996 words).
+- `83abe63`: the release stamp, sw.js qissa-v483.
+- **Pushed: `d5e6b94`** (merge with the server's trace) at about 10:57 UTC.
+- **CI on `d5e6b94`: both runs green** (48768516741, 48768513517) — the whole suite on a clean runner, the fresh locked set and «v367» included.
+- Android build 48779007598 (dev ref) and Pages 48779011271 (ref main) dispatched at 12:05 UTC; not watched further, by the owner's word.
+
+**The week in fine-tuning (owner's sentences → engines and model → both checks → fixes → training):**
+- Owner's gold: ibare 100, kanal 100, kanal3 200 (kanal2 came back unedited and was not used); each second-checked (rows for his ruling: 91 + 69 + 128, not yet ruled). 400 records; his split keeps 60 as TEST.
+- Engines, measured on the unseen kanal sets (rules written from ibare only): tense / voice / ṣīgha +7 to +11 points, case / root / form about +3, role +1.2 to +1.4, endings about 0; certain-and-wrong did not fall on unseen sentences.
+- Model (CAMeLBERT-CA, ranks the engines' candidates; the engines stay the authority): pilot Run M (CPU) → Run F (all layers, CPU, 2 h) → **Run G (the owner's Colab T4, 9 minutes, with kanal3)**. The ONE read of the 60 TEST records: endings 91.43 → 97.79 % (81 righted, 6 wronged); certain words untouched (305 / 307); whole word 87.8 → 93.9 %; role, model alone 1,130 / 1,184 against the engines' 1,027. int8 per-channel: 110 MB, 12 ms a sentence. **It stays on our side**; nothing of it is in the app.
+
+**Carried over to next week:**
+1. The model: a smaller variant or download-on-demand, and the decision whether it enters the app; new TEST records from the owner (the 60 are spent on Run G); his rulings on 288 rows; kanal2 edited; retraining after the rulings.
+2. A fresh locked VOWELLING set (600 of `locked_vowel.jsonl`'s sentences are the retired sūras); a larger prose locked role set if a source can be had (Ibn Farḥūn needs the Tashkeela corpus on the machine).
+3. The bāb model back towards 62.8 (ten-shuffle mean 61.38 today).
+4. Engines: the ten E records of v371-L (five «مَا», four complete verbs called deficient, «هَاتِهَا»); the vowelling cutting the women's nūn; «فليتوكل» read as a noun; the 79 sign readings of the case twin (v371-E4 cluster 7); the review note's jump drawing its full window.
+5. Content: al-Nadwī from chapter 129 (Faṣl 3); the nine imported spans left; Ḥayāt al-Ṣaḥāba's 25 spans (rights); the Shudhūr package's 25 validator errors (release.py's first step).
+6. For the owner: «سَفِهَ» / «فَسَقَ» in al-Uṣūl al-Munīfa; the twenty covers; the level of `siyar-kisa-abi-hanifa`; glossary entries (هَاتِ, أَجَازَ, «Hirash», حَدَّ); rights (Ḥayāt, Fawāʾid); the al-maktaba.org title; a matn edition of the Kāfiya; the hoca lists (now with `research/qawaid-hoca-v371.md`).
+7. The Fable tier is unavailable until 2026-12-17 03:00 UTC.
+
+**State:** nothing is running. The server holds the whole week (`d5e6b94`). The scheduled trace stays on; only the owner stops it.
