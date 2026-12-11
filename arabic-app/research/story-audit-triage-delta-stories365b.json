@@ -1,0 +1,213 @@
+{
+ "tag": "stories365b",
+ "wave": "v365-S2",
+ "note": "The three v365-S2 packages (iqd-al-arabi-wa-al-amir L4, iqd-ismun-mushtaqqun-min-ismik L5, kamil-abu-bakr-fi-illatihi L6): every contradiction tools/grammar_audit.js listed on them, judged by the line. The first run listed 24; ten were the author's and were corrected (under «corrected»): passive present verbs named their hidden pronoun «the doer» (now «the deputy doer», verb kind «pu» in stories365b_common.py), two weak-final jussives said «by the sukūn» (now «by the dropped weak letter»), and the إِذًا line named «a present verb» with no doer (reworded). The 14 left are judged here, all E — the engine is wrong by the books.",
+ "corrected": [
+  {
+   "engine": "adab",
+   "key": "iqd-al-arabi-wa-al-amir:1:s8:3",
+   "word": "إِذًا"
+  },
+  {
+   "engine": "adab",
+   "key": "iqd-al-arabi-wa-al-amir:1:s12:3",
+   "word": "إِذًا"
+  },
+  {
+   "engine": "adab",
+   "key": "iqd-al-arabi-wa-al-amir:1:s16:3",
+   "word": "إِذًا"
+  },
+  {
+   "engine": "adab",
+   "key": "kamil-abu-bakr-fi-illatihi:1:s1:5",
+   "word": "يُؤْثَرُ"
+  },
+  {
+   "engine": "adab",
+   "key": "kamil-abu-bakr-fi-illatihi:3:s14:9",
+   "word": "يُنْضَدُ"
+  },
+  {
+   "engine": "adab",
+   "key": "kamil-abu-bakr-fi-illatihi:3:s16:16",
+   "word": "يُوجَدُ"
+  },
+  {
+   "engine": "adab",
+   "key": "kamil-abu-bakr-fi-illatihi:3:s18:3",
+   "word": "يُسْتَعْمَلُ"
+  },
+  {
+   "engine": "adab",
+   "key": "kamil-abu-bakr-fi-illatihi:3:s20:2",
+   "word": "يُشْتَقُّ"
+  },
+  {
+   "engine": "sign",
+   "key": "iqd-ismun-mushtaqqun-min-ismik:2:s19:3",
+   "word": "أَرْضَ"
+  },
+  {
+   "engine": "sign",
+   "key": "kamil-abu-bakr-fi-illatihi:2:s12:7",
+   "word": "تَأْسَ"
+  }
+ ],
+ "records": [
+  {
+   "engine": "jumla",
+   "key": "iqd-al-arabi-wa-al-amir:2:s22:7",
+   "pkg": "iqd-al-arabi-wa-al-amir",
+   "ch": "2",
+   "sen": "s22",
+   "word": "حَيَّاهُ",
+   "verdict": "E",
+   "why": "«لَا حَيَّاهُ اللهُ» is a clause of prayer (دُعَائِيَّةٌ) after the two predicates «غَشُومٌ ظَلُومٌ!» — an independent exclamation with no seat, not a naʿt of «ظَلُومٌ» nor a further khabar of the understood «هُوَ».",
+   "wave": "v365-S2"
+  },
+  {
+   "engine": "jumla",
+   "key": "iqd-ismun-mushtaqqun-min-ismik:1:s3:8",
+   "pkg": "iqd-ismun-mushtaqqun-min-ismik",
+   "ch": "1",
+   "sen": "s3",
+   "word": "أَكْثَرَ",
+   "verdict": "E",
+   "why": "«إِنَّ بِالْبَابِ رَجُلًا قَدْ أَكْثَرَ …»: the predicate of إِنَّ is the fronted jārr «بِالْبَابِ» (the indefinite noun of inna follows its fronted jārr predicate); the clause after the indefinite «رَجُلًا» is its naʿt.",
+   "wave": "v365-S2"
+  },
+  {
+   "engine": "jumla",
+   "key": "iqd-ismun-mushtaqqun-min-ismik:1:s3:16",
+   "pkg": "iqd-ismun-mushtaqqun-min-ismik",
+   "ch": "1",
+   "sen": "s3",
+   "word": "يَمُتُّ",
+   "verdict": "E",
+   "why": "«أَنَّ لَهُ يَدًا يَمُتُّ بِهَا»: the predicate of أَنَّ is the fronted «لَهُ»; «يَمُتُّ بِهَا» describes the indefinite «يَدًا» (naʿt).",
+   "wave": "v365-S2"
+  },
+  {
+   "engine": "jumla",
+   "key": "iqd-ismun-mushtaqqun-min-ismik:1:s7:5",
+   "pkg": "iqd-ismun-mushtaqqun-min-ismik",
+   "ch": "1",
+   "sen": "s7",
+   "word": "انْطَلَقَ",
+   "verdict": "E",
+   "why": "«فَلَمَّا عَلِمَ أَنَّهُ قَدِ انْطَلَقَ … قَالَ لَهُ»: the answer of لَمَّا is «قَالَ»; «انْطَلَقَ» is the predicate of أَنَّ inside the object of «عَلِمَ».",
+   "wave": "v365-S2"
+  },
+  {
+   "engine": "jumla",
+   "key": "iqd-ismun-mushtaqqun-min-ismik:2:s12:4",
+   "pkg": "iqd-ismun-mushtaqqun-min-ismik",
+   "ch": "2",
+   "sen": "s12",
+   "word": "أَنَّهَا",
+   "verdict": "E",
+   "why": "«أَعْلَمَتْنِي أُمِّي أَنَّهَا لَمَّا وَضَعَتْنِي قِيلَ …»: أَنَّهَا stands BEFORE لَمَّا and opens the object of «أَعْلَمَتْنِي»; the answer of لَمَّا is «قِيلَ».",
+   "wave": "v365-S2"
+  },
+  {
+   "engine": "jumla",
+   "key": "kamil-abu-bakr-fi-illatihi:2:s11:1",
+   "pkg": "kamil-abu-bakr-fi-illatihi",
+   "ch": "2",
+   "sen": "s11",
+   "word": "فَقُلْتُ",
+   "verdict": "E",
+   "why": "«فَقُلْتُ: خَفِّضْ عَلَيْكَ …» opens a new narrative sentence; the engine offers the verb as the naʿt or khabar of itself.",
+   "wave": "v365-S2"
+  },
+  {
+   "engine": "sign",
+   "key": "iqd-ismun-mushtaqqun-min-ismik:2:s12:11",
+   "pkg": "iqd-ismun-mushtaqqun-min-ismik",
+   "ch": "2",
+   "sen": "s12",
+   "word": "لِيَحْيَى",
+   "verdict": "E",
+   "why": "يَحْيَى is a proper name on a verb's pattern, barred from tanwīn; in jarr a diptote takes the fatḥa for the kasra, here estimated on the alif. The engine gives the plain maqṣūr sign, ignoring the diptosis.",
+   "wave": "v365-S2"
+  },
+  {
+   "engine": "sign",
+   "key": "iqd-ismun-mushtaqqun-min-ismik:2:s20:9",
+   "pkg": "iqd-ismun-mushtaqqun-min-ismik",
+   "ch": "2",
+   "sen": "s20",
+   "word": "سِنِيهِ",
+   "verdict": "E",
+   "why": "سِنُونَ is joined to the sound masculine plural (مُلْحَقٌ بِجَمْعِ الْمُذَكَّرِ السَّالِمِ, the Alfiyya's bāb of the sound plural); in «مِنْ سِنِيهِ» its nūn falls for the iḍāfa and it is in jarr by the yāʾ.",
+   "wave": "v365-S2"
+  },
+  {
+   "engine": "case",
+   "key": "iqd-ismun-mushtaqqun-min-ismik:2:s12:10",
+   "pkg": "iqd-ismun-mushtaqqun-min-ismik",
+   "ch": "2",
+   "sen": "s12",
+   "word": "اللَّيْلَةَ",
+   "verdict": "E",
+   "why": "«وُلِدَ اللَّيْلَةَ لِيَحْيَى بْنِ خَالِدٍ غُلَامٌ»: the deputy doer of «وُلِدَ» is the delayed «غُلَامٌ»; «اللَّيْلَةَ» is an adverb of time in nasb.",
+   "wave": "v365-S2"
+  },
+  {
+   "engine": "case",
+   "key": "kamil-abu-bakr-fi-illatihi:2:s7:1",
+   "pkg": "kamil-abu-bakr-fi-illatihi",
+   "ch": "2",
+   "sen": "s7",
+   "word": "فَكُلُّكُمْ",
+   "verdict": "E",
+   "why": "«فَكُلُّكُمْ وَرِمَ أَنْفُهُ»: كُلُّ is the mubtadaʾ in raf', its khabar the verbal clause bound by «أَنْفُهُ»; nothing governs the engine's «فَكُلَّكُمْ».",
+   "wave": "v365-S2"
+  },
+  {
+   "engine": "case",
+   "key": "kamil-abu-bakr-fi-illatihi:3:s21:2",
+   "pkg": "kamil-abu-bakr-fi-illatihi",
+   "ch": "3",
+   "sen": "s21",
+   "word": "فَكُلُّكُمْ",
+   "verdict": "E",
+   "why": "The same words quoted by al-Mubarrad («وَقَوْلُهُ: فَكُلُّكُمْ وَرِمَ أَنْفُهُ») keep their case by ḥikāya: كُلُّ in raf'.",
+   "wave": "v365-S2"
+  },
+  {
+   "engine": "case",
+   "key": "kamil-abu-bakr-fi-illatihi:2:s9:11",
+   "pkg": "kamil-abu-bakr-fi-illatihi",
+   "ch": "2",
+   "sen": "s9",
+   "word": "حَدٍّ",
+   "verdict": "E",
+   "why": "«فِي غَيْرِ حَدٍّ»: حَدٍّ is the second term of «غَيْرِ», in jarr, not a khabar in raf'.",
+   "wave": "v365-S2"
+  },
+  {
+   "engine": "case",
+   "key": "kamil-abu-bakr-fi-illatihi:3:s18:6",
+   "pkg": "kamil-abu-bakr-fi-illatihi",
+   "ch": "3",
+   "sen": "s18",
+   "word": "ثَانِيَةً",
+   "verdict": "E",
+   "why": "«وَأَكْثَرُ مَا يُسْتَعْمَلُ فِي كَسْرِهِ ثَانِيَةً»: the deputy doer of «يُسْتَعْمَلُ» is its hidden pronoun (the word); ثَانِيَةً is the adjective of an understood maṣdar (كَسْرَةً ثَانِيَةً) standing for the absolute object, as in «فَكَسَرَهُ ثَانِيَةً» just before.",
+   "wave": "v365-S2"
+  },
+  {
+   "engine": "mansub",
+   "key": "iqd-ismun-mushtaqqun-min-ismik:1:s1:3",
+   "pkg": "iqd-ismun-mushtaqqun-min-ismik",
+   "ch": "1",
+   "sen": "s1",
+   "word": "بْنُ",
+   "verdict": "E",
+   "why": "«عَبْدُ اللهِ بْنُ مَنْصُورٍ»: ibn between two names is a naʿt of the first, its alif dropped in writing (the Siyar's and the Ṭabaqāt's line); the engine withdrew the record itself.",
+   "wave": "v365-S2"
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+{
+  "_doc": "Builds that were shipped (APK and Pages) WITHOUT tools/release.py bumping prototype/sw.js. The speed A/B (ab371 in tools/smoke_test.js) takes its base from the last release: the last commit that bumped sw.js, or the last build listed here when that build is later. Found 2026-12-10 (v371-T round 4): v368, v369 and v370 shipped with sw.js still at qissa-v481. Add nothing here for a build that release.py stamped.",
+  "shipped": [
+    { "name": "v370", "rev": "0d33210", "date": "2026-12-04", "note": "APK and Pages of 2026-12-04; sw.js qissa-v481 (unstamped)" }
+  ]
+}

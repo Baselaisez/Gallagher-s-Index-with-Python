@@ -1,0 +1,43 @@
+{
+ "args": {
+  "cmd": "train",
+  "work": "work",
+  "base": "base/camelbert-ca",
+  "out": "runF",
+  "run": null,
+  "rows": null,
+  "sources": "shelf,quran-roles,owner",
+  "tasks": "end,role",
+  "freeze": 0,
+  "epochs": 4.0,
+  "max_steps": 0,
+  "bs": 32,
+  "lr": 3e-05,
+  "lr_head": 0.001,
+  "max_len": 128,
+  "role_sources": "shelf,owner",
+  "repeat": "owner=3",
+  "cap": "",
+  "role_weight": 0.5,
+  "save_every": 100,
+  "eval_every": 180,
+  "dev_cap": 150,
+  "seed": 371,
+  "threads": 2,
+  "device": "auto",
+  "half": false
+ },
+ "train_rows": 11465,
+ "windows": 11471,
+ "by_source": {
+  "owner": 138,
+  "quran-roles": 3499,
+  "shelf": 7552
+ },
+ "steps_per_epoch": 359,
+ "total_steps": 1436,
+ "trainable_params": 108516898,
+ "torch": "2.15.0+cpu",
+ "device": "cpu",
+ "note": "threads 2 until step 800, then 1 (machine under load); killed once by the kernel for memory near step 1225 and resumed from the step-1200 checkpoint"
+}

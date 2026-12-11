@@ -1,0 +1,853 @@
+{
+ "_": "v369-T — the role corpus' split by sūra (seed 369, tiers by length, 15 % locked / 15 % dev / 70 % train of each tier's pages). Source of the role gold: «إعراب القرآن الكريم», Dār al-Ṣaḥāba li-l-Turāth, Ṭanṭā 2006 (Shamela book 86) — loci only, the book's text is not in the repository. The third tier was LOCKED until 2026-12-11 and is RETIRED since (see «notes»): a development set now; nothing is calibrated on it. The same split binds the vowelling half (case endings, Qurʾān verses).",
+ "seed": 369,
+ "book": {
+  "shamela": 86,
+  "pages": 2716
+ },
+ "split": {
+  "train": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   8,
+   9,
+   10,
+   11,
+   13,
+   15,
+   16,
+   19,
+   21,
+   22,
+   23,
+   28,
+   31,
+   32,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   45,
+   46,
+   47,
+   48,
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   58,
+   59,
+   60,
+   62,
+   65,
+   66,
+   70,
+   71,
+   72,
+   73,
+   74,
+   76,
+   78,
+   79,
+   80,
+   82,
+   85,
+   86,
+   87,
+   89,
+   90,
+   91,
+   92,
+   93,
+   95,
+   97,
+   98,
+   99,
+   100,
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107,
+   109,
+   111,
+   112,
+   113
+  ],
+  "dev": [
+   14,
+   17,
+   18,
+   20,
+   25,
+   26,
+   30,
+   33,
+   42,
+   49,
+   57,
+   61,
+   67,
+   69,
+   81,
+   83,
+   94,
+   96,
+   114
+  ],
+  "retired": [
+   6,
+   7,
+   12,
+   24,
+   27,
+   29,
+   43,
+   44,
+   63,
+   64,
+   68,
+   75,
+   77,
+   84,
+   88,
+   108,
+   110
+  ]
+ },
+ "pages": {
+  "train": 1781,
+  "dev": 428,
+  "retired": 490
+ },
+ "suras": {
+  "4": {
+   "name": "سورة النساء",
+   "from": 357,
+   "to": 480,
+   "split": "train"
+  },
+  "28": {
+   "name": "سورة القصص",
+   "from": 1684,
+   "to": 1727,
+   "split": "train"
+  },
+  "21": {
+   "name": "سورة الأنبياء",
+   "from": 1414,
+   "to": 1455,
+   "split": "train"
+  },
+  "10": {
+   "name": "سورة يونس",
+   "from": 919,
+   "to": 980,
+   "split": "train"
+  },
+  "5": {
+   "name": "سورة المائدة",
+   "from": 481,
+   "to": 570,
+   "split": "train"
+  },
+  "8": {
+   "name": "سورة الأنفال",
+   "from": 792,
+   "to": 834,
+   "split": "train"
+  },
+  "2": {
+   "name": "سورة البقرة",
+   "from": 21,
+   "to": 233,
+   "split": "train"
+  },
+  "3": {
+   "name": "سورة آل عمران",
+   "from": 234,
+   "to": 356,
+   "split": "train"
+  },
+  "9": {
+   "name": "سورة التوبة",
+   "from": 835,
+   "to": 918,
+   "split": "train"
+  },
+  "11": {
+   "name": "سورة هود",
+   "from": 981,
+   "to": 1044,
+   "split": "train"
+  },
+  "16": {
+   "name": "سورة النحل",
+   "from": 1179,
+   "to": 1234,
+   "split": "train"
+  },
+  "40": {
+   "name": "سورة غافر",
+   "from": 2049,
+   "to": 2087,
+   "split": "train"
+  },
+  "39": {
+   "name": "سورة الزمر",
+   "from": 2011,
+   "to": 2048,
+   "split": "train"
+  },
+  "22": {
+   "name": "سورة الحج",
+   "from": 1456,
+   "to": 1492,
+   "split": "train"
+  },
+  "38": {
+   "name": "سورة ص",
+   "from": 1983,
+   "to": 2010,
+   "split": "train"
+  },
+  "58": {
+   "name": "سورة المجادلة",
+   "from": 2385,
+   "to": 2399,
+   "split": "train"
+  },
+  "45": {
+   "name": "سورة الجاثية",
+   "from": 2183,
+   "to": 2198,
+   "split": "train"
+  },
+  "34": {
+   "name": "سورة سبأ",
+   "from": 1858,
+   "to": 1887,
+   "split": "train"
+  },
+  "76": {
+   "name": "سورة الإنسان",
+   "from": 2570,
+   "to": 2579,
+   "split": "train"
+  },
+  "54": {
+   "name": "سورة القمر",
+   "from": 2322,
+   "to": 2334,
+   "split": "train"
+  },
+  "66": {
+   "name": "سورة التحريم",
+   "from": 2465,
+   "to": 2472,
+   "split": "train"
+  },
+  "60": {
+   "name": "سورة الممتحنة",
+   "from": 2414,
+   "to": 2425,
+   "split": "train"
+  },
+  "31": {
+   "name": "سورة لقمان",
+   "from": 1787,
+   "to": 1803,
+   "split": "train"
+  },
+  "80": {
+   "name": "سورة عبس",
+   "from": 2608,
+   "to": 2615,
+   "split": "train"
+  },
+  "53": {
+   "name": "سورة النجم",
+   "from": 2306,
+   "to": 2321,
+   "split": "train"
+  },
+  "37": {
+   "name": "سورة الصافات",
+   "from": 1943,
+   "to": 1982,
+   "split": "train"
+  },
+  "47": {
+   "name": "سورة محمد",
+   "from": 2219,
+   "to": 2236,
+   "split": "train"
+  },
+  "32": {
+   "name": "سورة السجدة",
+   "from": 1804,
+   "to": 1816,
+   "split": "train"
+  },
+  "50": {
+   "name": "سورة ق",
+   "from": 2265,
+   "to": 2277,
+   "split": "train"
+  },
+  "51": {
+   "name": "سورة الذاريات",
+   "from": 2278,
+   "to": 2292,
+   "split": "train"
+  },
+  "59": {
+   "name": "سورة الحشر",
+   "from": 2400,
+   "to": 2413,
+   "split": "train"
+  },
+  "46": {
+   "name": "سورة الأحقاف",
+   "from": 2199,
+   "to": 2218,
+   "split": "train"
+  },
+  "72": {
+   "name": "سورة الجن",
+   "from": 2530,
+   "to": 2540,
+   "split": "train"
+  },
+  "35": {
+   "name": "سورة فاطر",
+   "from": 1888,
+   "to": 1913,
+   "split": "train"
+  },
+  "71": {
+   "name": "سورة نوح",
+   "from": 2521,
+   "to": 2529,
+   "split": "train"
+  },
+  "36": {
+   "name": "سورة يس",
+   "from": 1914,
+   "to": 1942,
+   "split": "train"
+  },
+  "23": {
+   "name": "سورة المؤمنون",
+   "from": 1493,
+   "to": 1530,
+   "split": "train"
+  },
+  "52": {
+   "name": "سورة الطور",
+   "from": 2293,
+   "to": 2305,
+   "split": "train"
+  },
+  "73": {
+   "name": "سورة المزمل",
+   "from": 2541,
+   "to": 2548,
+   "split": "train"
+  },
+  "15": {
+   "name": "سورة الحجر",
+   "from": 1153,
+   "to": 1178,
+   "split": "train"
+  },
+  "55": {
+   "name": "سورة الرحمن",
+   "from": 2335,
+   "to": 2348,
+   "split": "train"
+  },
+  "41": {
+   "name": "سورة فصلت",
+   "from": 2088,
+   "to": 2113,
+   "split": "train"
+  },
+  "74": {
+   "name": "سورة المدثر",
+   "from": 2549,
+   "to": 2560,
+   "split": "train"
+  },
+  "65": {
+   "name": "سورة الطلاق",
+   "from": 2455,
+   "to": 2464,
+   "split": "train"
+  },
+  "79": {
+   "name": "سورة النازعات",
+   "from": 2598,
+   "to": 2607,
+   "split": "train"
+  },
+  "56": {
+   "name": "سورة الواقعة",
+   "from": 2349,
+   "to": 2366,
+   "split": "train"
+  },
+  "48": {
+   "name": "سورة الفتح",
+   "from": 2237,
+   "to": 2253,
+   "split": "train"
+  },
+  "19": {
+   "name": "سورة مريم",
+   "from": 1333,
+   "to": 1365,
+   "split": "train"
+  },
+  "70": {
+   "name": "سورة المعارج",
+   "from": 2511,
+   "to": 2520,
+   "split": "train"
+  },
+  "78": {
+   "name": "سورة النبأ",
+   "from": 2589,
+   "to": 2597,
+   "split": "train"
+  },
+  "13": {
+   "name": "سورة الرعد",
+   "from": 1103,
+   "to": 1126,
+   "split": "train"
+  },
+  "82": {
+   "name": "سورة الانفطار",
+   "from": 2622,
+   "to": 2625,
+   "split": "train"
+  },
+  "103": {
+   "name": "سورة العصر",
+   "from": 2700,
+   "to": 2699,
+   "split": "train"
+  },
+  "105": {
+   "name": "سورة الفيل",
+   "from": 2702,
+   "to": 2703,
+   "split": "train"
+  },
+  "107": {
+   "name": "سورة الماعون",
+   "from": 2705,
+   "to": 2705,
+   "split": "train"
+  },
+  "109": {
+   "name": "سورة الكافرون",
+   "from": 2707,
+   "to": 2708,
+   "split": "train"
+  },
+  "92": {
+   "name": "سورة الليل",
+   "from": 2672,
+   "to": 2676,
+   "split": "train"
+  },
+  "99": {
+   "name": "سورة الزلزلة",
+   "from": 2691,
+   "to": 2692,
+   "split": "train"
+  },
+  "89": {
+   "name": "سورة الفجر",
+   "from": 2658,
+   "to": 2664,
+   "split": "train"
+  },
+  "91": {
+   "name": "سورة الشمس",
+   "from": 2669,
+   "to": 2671,
+   "split": "train"
+  },
+  "93": {
+   "name": "سورة الضحى",
+   "from": 2677,
+   "to": 2678,
+   "split": "train"
+  },
+  "101": {
+   "name": "سورة القارعة",
+   "from": 2696,
+   "to": 2697,
+   "split": "train"
+  },
+  "90": {
+   "name": "سورة البلد",
+   "from": 2665,
+   "to": 2668,
+   "split": "train"
+  },
+  "106": {
+   "name": "سورة قريش",
+   "from": 2704,
+   "to": 2704,
+   "split": "train"
+  },
+  "100": {
+   "name": "سورة العاديات",
+   "from": 2693,
+   "to": 2695,
+   "split": "train"
+  },
+  "95": {
+   "name": "سورة التين",
+   "from": 2681,
+   "to": 2682,
+   "split": "train"
+  },
+  "104": {
+   "name": "سورة الهمزة",
+   "from": 2700,
+   "to": 2701,
+   "split": "train"
+  },
+  "86": {
+   "name": "سورة الطارق",
+   "from": 2645,
+   "to": 2648,
+   "split": "train"
+  },
+  "85": {
+   "name": "سورة البروج",
+   "from": 2640,
+   "to": 2644,
+   "split": "train"
+  },
+  "98": {
+   "name": "سورة البينة",
+   "from": 2688,
+   "to": 2690,
+   "split": "train"
+  },
+  "112": {
+   "name": "سورة الإخلاص",
+   "from": 2711,
+   "to": 2711,
+   "split": "train"
+  },
+  "87": {
+   "name": "سورة الأعلى",
+   "from": 2649,
+   "to": 2652,
+   "split": "train"
+  },
+  "97": {
+   "name": "سورة القدر",
+   "from": 2687,
+   "to": 2687,
+   "split": "train"
+  },
+  "113": {
+   "name": "سورة الفلق",
+   "from": 2712,
+   "to": 2712,
+   "split": "train"
+  },
+  "62": {
+   "name": "سورة الجمعة",
+   "from": 2433,
+   "to": 2438,
+   "split": "train"
+  },
+  "111": {
+   "name": "سورة المسد",
+   "from": 2710,
+   "to": 2710,
+   "split": "train"
+  },
+  "102": {
+   "name": "سورة التكاثر",
+   "from": 2698,
+   "to": 2699,
+   "split": "train"
+  },
+  "1": {
+   "name": "سورة الفاتحة",
+   "from": 19,
+   "to": 20,
+   "split": "train"
+  },
+  "17": {
+   "name": "سورة الإسراء",
+   "from": 1235,
+   "to": 1282,
+   "split": "dev"
+  },
+  "33": {
+   "name": "سورة الأحزاب",
+   "from": 1817,
+   "to": 1857,
+   "split": "dev"
+  },
+  "20": {
+   "name": "سورة طه",
+   "from": 1366,
+   "to": 1413,
+   "split": "dev"
+  },
+  "18": {
+   "name": "سورة الكهف",
+   "from": 1283,
+   "to": 1332,
+   "split": "dev"
+  },
+  "26": {
+   "name": "سورة الشعراء",
+   "from": 1599,
+   "to": 1646,
+   "split": "dev"
+  },
+  "42": {
+   "name": "سورة الشورى",
+   "from": 2114,
+   "to": 2139,
+   "split": "dev"
+  },
+  "67": {
+   "name": "سورة الملك",
+   "from": 2473,
+   "to": 2484,
+   "split": "dev"
+  },
+  "49": {
+   "name": "سورة الحجرات",
+   "from": 2254,
+   "to": 2264,
+   "split": "dev"
+  },
+  "30": {
+   "name": "سورة الروم",
+   "from": 1760,
+   "to": 1786,
+   "split": "dev"
+  },
+  "69": {
+   "name": "سورة الحاقة",
+   "from": 2499,
+   "to": 2510,
+   "split": "dev"
+  },
+  "83": {
+   "name": "سورة المطففين",
+   "from": 2626,
+   "to": 2633,
+   "split": "dev"
+  },
+  "25": {
+   "name": "سورة الفرقان",
+   "from": 1569,
+   "to": 1598,
+   "split": "dev"
+  },
+  "14": {
+   "name": "سورة إبراهيم",
+   "from": 1127,
+   "to": 1152,
+   "split": "dev"
+  },
+  "57": {
+   "name": "سورة الحديد",
+   "from": 2367,
+   "to": 2384,
+   "split": "dev"
+  },
+  "81": {
+   "name": "سورة التكوير",
+   "from": 2616,
+   "to": 2621,
+   "split": "dev"
+  },
+  "114": {
+   "name": "سورة الناس",
+   "from": 2713,
+   "to": 2716,
+   "split": "dev"
+  },
+  "94": {
+   "name": "سورة الشرح",
+   "from": 2679,
+   "to": 2680,
+   "split": "dev"
+  },
+  "96": {
+   "name": "سورة العلق",
+   "from": 2683,
+   "to": 2686,
+   "split": "dev"
+  },
+  "61": {
+   "name": "سورة الصف",
+   "from": 2426,
+   "to": 2432,
+   "split": "dev"
+  },
+  "6": {
+   "name": "سورة الأنعام",
+   "from": 571,
+   "to": 671,
+   "split": "retired"
+  },
+  "12": {
+   "name": "سورة يوسف",
+   "from": 1045,
+   "to": 1102,
+   "split": "retired"
+  },
+  "7": {
+   "name": "سورة الأعراف",
+   "from": 672,
+   "to": 791,
+   "split": "retired"
+  },
+  "29": {
+   "name": "سورة العنكبوت",
+   "from": 1728,
+   "to": 1759,
+   "split": "retired"
+  },
+  "44": {
+   "name": "سورة الدخان",
+   "from": 2169,
+   "to": 2182,
+   "split": "retired"
+  },
+  "24": {
+   "name": "سورة النور",
+   "from": 1531,
+   "to": 1568,
+   "split": "retired"
+  },
+  "64": {
+   "name": "سورة التغابن",
+   "from": 2446,
+   "to": 2454,
+   "split": "retired"
+  },
+  "75": {
+   "name": "سورة القيامة",
+   "from": 2561,
+   "to": 2569,
+   "split": "retired"
+  },
+  "77": {
+   "name": "سورة المرسلات",
+   "from": 2580,
+   "to": 2588,
+   "split": "retired"
+  },
+  "43": {
+   "name": "سورة الزخرف",
+   "from": 2140,
+   "to": 2168,
+   "split": "retired"
+  },
+  "68": {
+   "name": "سورة القلم",
+   "from": 2485,
+   "to": 2498,
+   "split": "retired"
+  },
+  "27": {
+   "name": "سورة النمل",
+   "from": 1647,
+   "to": 1683,
+   "split": "retired"
+  },
+  "110": {
+   "name": "سورة النصر",
+   "from": 2709,
+   "to": 2709,
+   "split": "retired"
+  },
+  "63": {
+   "name": "سورة المنافقون",
+   "from": 2439,
+   "to": 2445,
+   "split": "retired"
+  },
+  "88": {
+   "name": "سورة الغاشية",
+   "from": 2653,
+   "to": 2657,
+   "split": "retired"
+  },
+  "108": {
+   "name": "سورة الكوثر",
+   "from": 2706,
+   "to": 2706,
+   "split": "retired"
+  },
+  "84": {
+   "name": "سورة الانشقاق",
+   "from": 2634,
+   "to": 2639,
+   "split": "retired"
+  }
+ },
+ "files": {
+  "train": "content/eval/roles_train.jsonl",
+  "dev": "content/eval/roles_dev.jsonl",
+  "retired": "content/eval/roles_retired369.jsonl"
+ },
+ "vowel_locked": [
+  6,
+  7,
+  12,
+  24,
+  27,
+  29,
+  43,
+  44,
+  63,
+  64,
+  68,
+  75,
+  77,
+  84,
+  88,
+  108,
+  110
+ ],
+ "notes": [
+  {
+   "date": "2026-12-11",
+   "by": "the owner",
+   "what": "v371-R — the locked role set retired",
+   "text": "The 17 sūras drawn as LOCKED on 2026-12-03 (seed 369) were read by the whole suite four times in 24 hours with engine fixes in between (2026-12-10/11: certain roles 626 of 636, 623 of 627, 622 of 626), so they are no longer a clean test. The owner's decision of 2026-12-11: retire this role set to a development set (a third development tier, «retired»: content/eval/roles_retired369.jsonl, the former locked_roles.jsonl — it may be read row by row), find its wrong words directly, fix them by rule, and gate on a FRESH locked role set (content/eval/locked_roles371.jsonl, another book, another text). What does NOT change: (1) «vowel_locked» — the same 17 sūras are the Qurʾān part of the locked VOWELLING set (content/eval/locked_vowel.jsonl, built once on 2026-12-03), which stays locked: their verses are not to be used to fit or calibrate the vowelling engine, a prior or a model; (2) the fine-tuned model's wall (tools/ml/ft_data.py) still excludes every sūra that is not TRAIN from training, by number — the retired tier with the dev tier; (3) the certainty table and the seat table are calibrated on the TRAIN sūras only (tools/eval/roles_calibrate.py refuses a retired row)."
+  }
+ ]
+}

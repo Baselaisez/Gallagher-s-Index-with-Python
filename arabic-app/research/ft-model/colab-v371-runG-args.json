@@ -1,0 +1,42 @@
+{
+ "args": {
+  "cmd": "train",
+  "work": "work",
+  "base": "CAMeL-Lab/bert-base-arabic-camelbert-ca",
+  "out": "/content/drive/MyDrive/qissa_ft/run_main",
+  "run": null,
+  "rows": null,
+  "sources": "shelf,quran-roles,owner",
+  "tasks": "end,role",
+  "freeze": 0,
+  "epochs": 4.0,
+  "max_steps": 0,
+  "bs": 32,
+  "lr": 3e-05,
+  "lr_head": 0.001,
+  "max_len": 128,
+  "role_sources": "shelf,owner",
+  "repeat": "owner=3",
+  "cap": "",
+  "role_weight": 0.5,
+  "save_every": 200,
+  "eval_every": 0,
+  "dev_cap": 0,
+  "seed": 371,
+  "threads": 0,
+  "device": "auto",
+  "half": true
+ },
+ "train_rows": 11916,
+ "windows": 11922,
+ "by_source": {
+  "owner": 289,
+  "quran-roles": 3497,
+  "shelf": 7552
+ },
+ "steps_per_epoch": 373,
+ "total_steps": 1492,
+ "trainable_params": 108516898,
+ "torch": "2.14.1+cu130",
+ "device": "cuda"
+}

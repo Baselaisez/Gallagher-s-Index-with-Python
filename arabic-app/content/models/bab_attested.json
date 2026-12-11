@@ -1,0 +1,2050 @@
+{
+ "note": "Form-I bābs the shelf attests (the stories' tokens and the books' cited past–present pairs) for roots no package paradigm labels — MAIN-source training rows for the bāb model (tools/ml/bab_attest.py; the source rule: no outside library)",
+ "roots": 86,
+ "bySrc": {
+  "text": 54,
+  "pairs+text": 31,
+  "majority+text": 1
+ },
+ "byBab": {
+  "nasara": 22,
+  "samia": 15,
+  "fataha": 25,
+  "daraba": 19,
+  "karuma": 2,
+  "hasiba": 3
+ },
+ "precisionOnPackageRoots": {
+  "agree": 309,
+  "disagree": 8,
+  "agreeByMajority": 36,
+  "disagreeByMajority": 1,
+  "byClass": {
+   "assimilated": {
+    "agree": 6,
+    "disagree": 0
+   },
+   "defective": {
+    "agree": 58,
+    "disagree": 1
+   },
+   "hamzated": {
+    "agree": 21,
+    "disagree": 0
+   },
+   "sound": {
+    "agree": 224,
+    "disagree": 7
+   }
+  }
+ },
+ "rows": [
+  {
+   "root": "أ ت و",
+   "bab": "nasara",
+   "src": [
+    "text"
+   ],
+   "n": 7,
+   "at": [
+    "muhammad-ibn-zayd-wa-al-umawi:6:s7 وَيَأْتُوهُ",
+    "qisas-al-nabiyyin-4:11:s1 يَأْتُوهُ",
+    "qisas-al-nabiyyin-4:15:s2 يَأْتُونِي"
+   ]
+  },
+  {
+   "root": "أ ن ف",
+   "bab": "samia",
+   "src": [
+    "text"
+   ],
+   "n": 2,
+   "at": [
+    "insaf-ibn-al-anbari-src.txt أَنِفْتُ",
+    "suwar-min-hayat-al-sahaba-src.txt وَيَأْنَفَ"
+   ]
+  },
+  {
+   "root": "أ ه ب",
+   "bab": "fataha",
+   "src": [
+    "pairs",
+    "text"
+   ],
+   "n": 4,
+   "at": [
+    "marah-al-arwah:61:s1 أَهَبَ يَأْهَبُ",
+    "marah-al-arwah-src.txt أَهَبَ يَأْهَبُ",
+    "marah-al-arwah:61:s1 يَأْهَبُ"
+   ]
+  },
+  {
+   "root": "ب أ س",
+   "bab": "samia",
+   "src": [
+    "pairs",
+    "text"
+   ],
+   "n": 2,
+   "at": [
+    "emali-qasida-ottoman.txt بَأِسَ يَبْأَسُ",
+    "emali-qasida-ottoman.txt يَبْأَسُ"
+   ]
+  },
+  {
+   "root": "ب د ع",
+   "bab": "fataha",
+   "src": [
+    "pairs",
+    "text"
+   ],
+   "n": 2,
+   "at": [
+    "emali-qasida-ottoman.txt بَدَعَ يَبْدَعُ",
+    "emali-qasida-ottoman.txt يَبْدَعُ"
+   ]
+  },
+  {
+   "root": "ب ه ل",
+   "bab": "fataha",
+   "src": [
+    "pairs",
+    "text"
+   ],
+   "n": 2,
+   "at": [
+    "emali-qasida-ottoman.txt بَهَلَ يَبْهَلُ",
+    "emali-qasida-ottoman.txt يَبْهَلُ"
+   ]
+  },
+  {
+   "root": "ت ر ي",
+   "bab": "fataha",
+   "src": [
+    "text"
+   ],
+   "n": 24,
+   "at": [
+    "al-kafiya:45:s7 تَرَيْنَ",
+    "marah-al-arwah:57:s4 تَرَيْنَ",
+    "marah-al-arwah:57:s4 تَرَيْنَ"
+   ]
+  },
+  {
+   "root": "ت ف ل",
+   "bab": "nasara",
+   "src": [
+    "majority",
+    "text"
+   ],
+   "n": 10,
+   "at": [
+    "muallaqat-imri-al-qays-src.txt تَتْفُلِ",
+    "muallaqat-imri-al-qays-src.txt تَتْفُلِ",
+    "muallaqat-imri-al-qays-src.txt تَتْفُل"
+   ]
+  },
+  {
+   "root": "ت ق ي",
+   "bab": "daraba",
+   "src": [
+    "text"
+   ],
+   "n": 2,
+   "at": [
+    "sharh-al-shafiya-radi-src.txt تَقَيْتُ",
+    "sharh-al-shafiya-radi-src.txt يَتْقِي"
+   ]
+  },
+  {
+   "root": "ث ن ي",
+   "bab": "daraba",
+   "src": [
+    "text"
+   ],
+   "n": 2,
+   "at": [
+    "insaf-ibn-al-anbari-src.txt يَثْنِي",
+    "sharh-al-shafiya-radi-src.txt ثَنَيْتَه"
+   ]
+  },
+  {
+   "root": "ج د ع",
+   "bab": "fataha",
+   "src": [
+    "text"
+   ],
+   "n": 6,
+   "at": [
+    "insaf-ibn-al-anbari-src.txt يَجْدَعُ",
+    "insaf-ibn-al-anbari-src.txt يَجْدَعُ",
+    "suwar-min-hayat-al-sahaba-src.txt فَيَجْدَعُ"
+   ]
+  },
+  {
+   "root": "ج ذ ب",
+   "bab": "daraba",
+   "src": [
+    "text"
+   ],
+   "n": 4,
+   "at": [
+    "suwar-min-hayat-al-sahaba-src.txt يَجْذِبُهُمْ",
+    "suwar-min-hayat-al-sahaba-src.txt فَجَذَبْنَاهُمَا",
+    "suwar-min-hayat-al-sahaba-src.txt وَيَجْذِبُهُ"
+   ]
+  },
+  {
+   "root": "ج ذ ل",
+   "bab": "samia",
+   "src": [
+    "pairs",
+    "text"
+   ],
+   "n": 3,
+   "at": [
+    "emali-qasida-ottoman.txt جَذِلَ يَجْذَلُ",
+    "emali-qasida-ottoman.txt يَجْذَلُ",
+    "sharh-al-shafiya-radi-src.txt وَيَجْذَل"
+   ]
+  },
+  {
+   "root": "ج ز أ",
+   "bab": "fataha",
+   "src": [
+    "pairs",
+    "text"
+   ],
+   "n": 2,
+   "at": [
+    "emali-qasida-ottoman.txt جَزَأَ يَجْزَأُ",
+    "emali-qasida-ottoman.txt يَجْزَأُ"
+   ]
+  },
+  {
+   "root": "ج م د",
+   "bab": "nasara",
+   "src": [
+    "text"
+   ],
+   "n": 7,
+   "at": [
+    "suwar-min-hayat-al-sahaba-src.txt وَجَمَدُوا",
+    "suwar-min-hayat-al-sahaba-src.txt جَمَدَتْ",
+    "talkhis-al-miftah-balagha.txt لِتَجْمُدَا"
+   ]
+  },
+  {
+   "root": "ج م ل",
+   "bab": "karuma",
+   "src": [
+    "pairs",
+    "text"
+   ],
+   "n": 2,
+   "at": [
+    "emali-qasida-ottoman.txt جَمُلَ يَجْمُلُ",
+    "emali-qasida-ottoman.txt يَجْمُلُ"
+   ]
+  },
+  {
+   "root": "ح ر ز",
+   "bab": "nasara",
+   "src": [
+    "pairs",
+    "text"
+   ],
+   "n": 2,
+   "at": [
+    "emali-qasida-ottoman.txt حَرَزَ يَحْرُزُ",
+    "emali-qasida-ottoman.txt يَحْرُزُ"
+   ]
+  },
+  {
+   "root": "ح ر ش",
+   "bab": "daraba",
+   "src": [
+    "text"
+   ],
+   "n": 3,
+   "at": [
+    "sharh-al-shafiya-radi-src.txt حَرَشْتِ",
+    "sharh-al-shafiya-radi-src.txt حَرَشْتِ",
+    "sharh-al-shafiya-radi-src.txt يَحْرِشه"
+   ]
+  },
+  {
+   "root": "ح س م",
+   "bab": "daraba",
+   "src": [
+    "text"
+   ],
+   "n": 2,
+   "at": [
+    "suwar-min-hayat-al-sahaba-src.txt وَحَسَمْتُ",
+    "suwar-min-hayat-al-sahaba-src.txt يَحْسِمْ"
+   ]
+  },
+  {
+   "root": "ح ش د",
+   "bab": "daraba",
+   "src": [
+    "text"
+   ],
+   "n": 2,
+   "at": [
+    "suwar-min-hayat-al-sahaba-src.txt لِيَحْشِدَ",
+    "suwar-min-hayat-al-sahaba-src.txt حَشَدَتْهُ"
+   ]
+  },
+  {
+   "root": "ح ص ي",
+   "bab": "hasiba",
+   "src": [
+    "text"
+   ],
+   "n": 2,
+   "at": [
+    "marah-al-arwah-src.txt حَصِينًا",
+    "suwar-min-hayat-al-sahaba-src.txt تَحْصِينًا"
+   ]
+  },
+  {
+   "root": "ح ظ ي",
+   "bab": "samia",
+   "src": [
+    "text"
+   ],
+   "n": 9,
+   "at": [
+    "suwar-min-hayat-al-sahaba-src.txt وَيَحْظَى",
+    "suwar-min-hayat-al-sahaba-src.txt يَحْظَى",
+    "suwar-min-hayat-al-sahaba-src.txt يَحْظَى"
+   ]
+  },
+  {
+   "root": "خ ب ط",
+   "bab": "daraba",
+   "src": [
+    "text"
+   ],
+   "n": 8,
+   "at": [
+    "insaf-ibn-al-anbari-src.txt يَخْبِطْنَ",
+    "sharh-al-shafiya-radi-src.txt خَبَطْتُ",
+    "sharh-al-shafiya-radi-src.txt يَخْبِطْنَ"
+   ]
+  },
+  {
+   "root": "خ ب ل",
+   "bab": "samia",
+   "src": [
+    "pairs",
+    "text"
+   ],
+   "n": 2,
+   "at": [
+    "emali-qasida-ottoman.txt خَبِلَ يَخْبَلُ",
+    "emali-qasida-ottoman.txt يَخْبَلُ"
+   ]
+  },
+  {
+   "root": "خ س ر",
+   "bab": "samia",
+   "src": [
+    "pairs",
+    "text"
+   ],
+   "n": 3,
+   "at": [
+    "emali-qasida-ottoman.txt خَسِرَ يَخْسَرُ",
+    "emali-qasida-ottoman.txt يَخْسَرُ",
+    "sharh-al-kafiya-al-shafiya-ibn-malik-src.txt خَسِرُوا"
+   ]
+  },
+  {
+   "root": "د م ي",
+   "bab": "samia",
+   "src": [
+    "text"
+   ],
+   "n": 4,
+   "at": [
+    "sharh-al-shafiya-radi-src.txt تَدْمَى",
+    "sharh-al-shafiya-radi-src.txt تَدْمَى",
+    "sharh-al-shafiya-radi-src.txt دَمِيت"
+   ]
+  },
+  {
+   "root": "د ه ن",
+   "bab": "fataha",
+   "src": [
+    "text"
+   ],
+   "n": 3,
+   "at": [
+    "sharh-al-shafiya-radi-src.txt وَدَهَنْتُهُ",
+    "sharh-al-shafiya-radi-src.txt تَدْهَنَ",
+    "suwar-min-hayat-al-sahaba-src.txt وَدَهَنَتْهُمْ"
+   ]
+  },
+  {
+   "root": "ذ ن ب",
+   "bab": "nasara",
+   "src": [
+    "pairs",
+    "text"
+   ],
+   "n": 2,
+   "at": [
+    "emali-qasida-ottoman.txt ذَنَبَ يَذْنُبُ",
+    "emali-qasida-ottoman.txt يَذْنُبُ"
+   ]
+  },
+  {
+   "root": "ر ف أ",
+   "bab": "fataha",
+   "src": [
+    "text"
+   ],
+   "n": 9,
+   "at": [
+    "sharh-al-shafiya-radi-src.txt رَفَأْت",
+    "suwar-min-hayat-al-sahaba-src.txt يَرْفَأَ",
+    "suwar-min-hayat-al-sahaba-src.txt يَرْفَأُ"
+   ]
+  },
+  {
+   "root": "ر ك ل",
+   "bab": "nasara",
+   "src": [
+    "pairs",
+    "text"
+   ],
+   "n": 4,
+   "at": [
+    "muallaqat-antara-src.txt رَكَلَ يَرْكُل",
+    "muallaqat-antara-src.txt يَرْكُل",
+    "sharh-al-shafiya-radi-src.txt تَرْكُلُ"
+   ]
+  },
+  {
+   "root": "ر م و",
+   "bab": "nasara",
+   "src": [
+    "text"
+   ],
+   "n": 2,
+   "at": [
+    "suwar-min-hayat-al-sahaba-src.txt وَرَمَوْنِي",
+    "suwar-min-hayat-al-sahaba-src.txt لِيَرْمُوهُ"
+   ]
+  },
+  {
+   "root": "ز ه ر",
+   "bab": "fataha",
+   "src": [
+    "pairs",
+    "text"
+   ],
+   "n": 2,
+   "at": [
+    "emali-qasida-ottoman.txt زَهَرَ يَزْهَرُ",
+    "emali-qasida-ottoman.txt يَزْهَرُ"
+   ]
+  },
+  {
+   "root": "س ب أ",
+   "bab": "fataha",
+   "src": [
+    "pairs",
+    "text"
+   ],
+   "n": 4,
+   "at": [
+    "marah-al-arwah:61:s3 سَبَأَ يَسْبَأُ",
+    "marah-al-arwah-src.txt سَبَأَ يَسْبَأُ",
+    "marah-al-arwah:61:s3 يَسْبَأُ"
+   ]
+  },
+  {
+   "root": "س ب ح",
+   "bab": "fataha",
+   "src": [
+    "text"
+   ],
+   "n": 4,
+   "at": [
+    "al-khasais-ibn-jinni-src.txt يَسْبَح",
+    "suwar-min-hayat-al-sahaba-src.txt يَسْبَحُ",
+    "suwar-min-hayat-al-sahaba-src.txt وَسَبَحَتْ"
+   ]
+  },
+  {
+   "root": "س ح ت",
+   "bab": "fataha",
+   "src": [
+    "pairs",
+    "text"
+   ],
+   "n": 2,
+   "at": [
+    "emali-qasida-ottoman.txt سَحَتَ يَسْحَتُ",
+    "emali-qasida-ottoman.txt يَسْحَتُ"
+   ]
+  },
+  {
+   "root": "س ح ر",
+   "bab": "fataha",
+   "src": [
+    "pairs",
+    "text"
+   ],
+   "n": 3,
+   "at": [
+    "emali-qasida-ottoman.txt سَحَرَ يَسْحَرُ",
+    "emali-qasida-ottoman.txt يَسْحَرُ",
+    "sharh-ibn-aqil-src.txt لِتَسْحَرَنَا"
+   ]
+  },
+  {
+   "root": "س ر ح",
+   "bab": "fataha",
+   "src": [
+    "text"
+   ],
+   "n": 4,
+   "at": [
+    "al-khasais-ibn-jinni-src.txt تَسْرَحُونَ",
+    "sharh-al-shafiya-radi-src.txt سَرَحَتْ",
+    "suwar-min-hayat-al-sahaba-src.txt يَسْرَحُ"
+   ]
+  },
+  {
+   "root": "س ط ع",
+   "bab": "fataha",
+   "src": [
+    "text"
+   ],
+   "n": 2,
+   "at": [
+    "suwar-min-hayat-al-sahaba-src.txt وَسَطَعَتْ",
+    "suwar-min-hayat-al-sahaba-src.txt يَسْطَعُ"
+   ]
+  },
+  {
+   "root": "س ف ل",
+   "bab": "nasara",
+   "src": [
+    "pairs",
+    "text"
+   ],
+   "n": 2,
+   "at": [
+    "emali-qasida-ottoman.txt سَفَلَ يَسْفُلُ",
+    "emali-qasida-ottoman.txt يَسْفُلُ"
+   ]
+  },
+  {
+   "root": "س ف ي",
+   "bab": "hasiba",
+   "src": [
+    "text"
+   ],
+   "n": 10,
+   "at": [
+    "muallaqat-amr-ibn-kulthum-zawzani.txt سَفِينا",
+    "muallaqat-tarafa-src.txt سَفِينِ",
+    "muallaqat-tarafa-tibrizi.txt سَفِينٍ"
+   ]
+  },
+  {
+   "root": "س ل ي",
+   "bab": "samia",
+   "src": [
+    "text"
+   ],
+   "n": 2,
+   "at": [
+    "izhar-full-corrected.txt سَلِينَ",
+    "sharh-al-shafiya-radi-src.txt يَسْلَى"
+   ]
+  },
+  {
+   "root": "س م ل",
+   "bab": "nasara",
+   "src": [
+    "text"
+   ],
+   "n": 2,
+   "at": [
+    "suwar-min-hayat-al-sahaba-src.txt وَسَمَلْنَ",
+    "suwar-min-hayat-al-sahaba-src.txt وَتَسْمُل"
+   ]
+  },
+  {
+   "root": "ش ج ب",
+   "bab": "nasara",
+   "src": [
+    "pairs",
+    "text"
+   ],
+   "n": 2,
+   "at": [
+    "sharh-al-shafiya-radi-src.txt شَجَبَ يَشْجُب",
+    "sharh-al-shafiya-radi-src.txt يَشْجُب"
+   ]
+  },
+  {
+   "root": "ش ر ق",
+   "bab": "samia",
+   "src": [
+    "text"
+   ],
+   "n": 2,
+   "at": [
+    "sharh-al-shafiya-radi-src.txt شَرِقْتُ",
+    "sharh-al-shafiya-radi-src.txt يَشْرَقُ"
+   ]
+  },
+  {
+   "root": "ش ر ي",
+   "bab": "daraba",
+   "src": [
+    "text"
+   ],
+   "n": 6,
+   "at": [
+    "insaf-ibn-al-anbari-src.txt يَشْرِي",
+    "insaf-ibn-al-anbari-src.txt يَشْرِي",
+    "sharh-al-shafiya-radi-src.txt شَرَيْنَا"
+   ]
+  },
+  {
+   "root": "ش ع ل",
+   "bab": "nasara",
+   "src": [
+    "pairs",
+    "text"
+   ],
+   "n": 2,
+   "at": [
+    "emali-qasida-ottoman.txt شَعَلَ يَشْعُلُ",
+    "emali-qasida-ottoman.txt يَشْعُلُ"
+   ]
+  },
+  {
+   "root": "ص ب أ",
+   "bab": "fataha",
+   "src": [
+    "text"
+   ],
+   "n": 6,
+   "at": [
+    "sharh-al-shafiya-radi-src.txt صَبَأْتُ",
+    "sharh-al-shafiya-radi-src.txt صَبَأْت",
+    "suwar-min-hayat-al-sahaba-src.txt صَبَؤُوا"
+   ]
+  },
+  {
+   "root": "ص د ف",
+   "bab": "daraba",
+   "src": [
+    "text"
+   ],
+   "n": 2,
+   "at": [
+    "talkhis-al-miftah-balagha.txt صَدَفْتُ",
+    "talkhis-al-miftah-balagha.txt تَصْدِفْ"
+   ]
+  },
+  {
+   "root": "ص ل م",
+   "bab": "daraba",
+   "src": [
+    "text"
+   ],
+   "n": 3,
+   "at": [
+    "suwar-min-hayat-al-sahaba-src.txt وَتَصْلِمُ",
+    "suwar-min-hayat-al-sahaba-src.txt وَصَلَمْنَ",
+    "suwar-min-hayat-al-sahaba-src.txt وَتَصْلِمُ"
+   ]
+  },
+  {
+   "root": "ص ل ي",
+   "bab": "samia",
+   "src": [
+    "text"
+   ],
+   "n": 2,
+   "at": [
+    "suwar-min-hayat-al-sahaba-src.txt سَيَصْلَى",
+    "suwar-min-hayat-al-sahaba-src.txt صَلِيتِ"
+   ]
+  },
+  {
+   "root": "ط ر ف",
+   "bab": "daraba",
+   "src": [
+    "text"
+   ],
+   "n": 2,
+   "at": [
+    "sharh-al-shafiya-radi-src.txt طَرَفْتُ",
+    "suwar-min-hayat-al-sahaba-src.txt تَطْرِف"
+   ]
+  },
+  {
+   "root": "ط ع م",
+   "bab": "samia",
+   "src": [
+    "text"
+   ],
+   "n": 3,
+   "at": [
+    "suwar-min-hayat-al-sahaba-src.txt تَطْعَمْ",
+    "tabaqat-ibn-sad-src.txt طَعِمْتُمْ",
+    "tabaqat-ibn-sad-src.txt طَعِمْتُمْ"
+   ]
+  },
+  {
+   "root": "ط م ح",
+   "bab": "fataha",
+   "src": [
+    "text"
+   ],
+   "n": 5,
+   "at": [
+    "suwar-min-hayat-al-sahaba-src.txt طَمَحَتْ",
+    "suwar-min-hayat-al-sahaba-src.txt يَطْمَحُونَ",
+    "suwar-min-hayat-al-sahaba-src.txt تَطْمَحُ"
+   ]
+  },
+  {
+   "root": "ع ب أ",
+   "bab": "fataha",
+   "src": [
+    "text"
+   ],
+   "n": 2,
+   "at": [
+    "insaf-ibn-al-anbari-src.txt تَعْبَأْ",
+    "insaf-ibn-al-anbari-src.txt عَبَأْتُ"
+   ]
+  },
+  {
+   "root": "ع ت ل",
+   "bab": "nasara",
+   "src": [
+    "text"
+   ],
+   "n": 2,
+   "at": [
+    "lamiyyat-al-afal-bahraq-src.txt يَعْتُله",
+    "sharh-al-shafiya-radi-src.txt عَتَلْتُه"
+   ]
+  },
+  {
+   "root": "ع ث ر",
+   "bab": "nasara",
+   "src": [
+    "text"
+   ],
+   "n": 5,
+   "at": [
+    "suwar-min-hayat-al-sahaba-src.txt عَثَرَتْ",
+    "suwar-min-hayat-al-sahaba-src.txt عَثَرَتْ",
+    "suwar-min-hayat-al-sahaba-src.txt عَثَرَتْ"
+   ]
+  },
+  {
+   "root": "ع ر ج",
+   "bab": "nasara",
+   "src": [
+    "pairs",
+    "text"
+   ],
+   "n": 3,
+   "at": [
+    "emali-qasida-ottoman.txt عَرَجَ يَعْرُجُ",
+    "emali-qasida-ottoman.txt يَعْرُجُ",
+    "sharh-al-shafiya-radi-src.txt يَعْرُجْ"
+   ]
+  },
+  {
+   "root": "ع ز ل",
+   "bab": "daraba",
+   "src": [
+    "pairs",
+    "text"
+   ],
+   "n": 8,
+   "at": [
+    "emali-qasida-ottoman.txt عَزَلَ يَعْزِلُ",
+    "emali-qasida-ottoman.txt عَزَلَ يَعْزِلُ",
+    "emali-qasida-ottoman.txt يَعْزِلُ"
+   ]
+  },
+  {
+   "root": "ع ل ي",
+   "bab": "fataha",
+   "src": [
+    "text"
+   ],
+   "n": 97,
+   "at": [
+    "al-usul-al-munifa:2:s9 عَلَيْنَا",
+    "al-usul-al-munifa:22:s11 عَلَيْنَا",
+    "al-usul-al-munifa:3:s1 عَلَيْنَا"
+   ]
+  },
+  {
+   "root": "ع ه ر",
+   "bab": "fataha",
+   "src": [
+    "pairs",
+    "text"
+   ],
+   "n": 2,
+   "at": [
+    "emali-qasida-ottoman.txt عَهَرَ يَعْهَرُ",
+    "emali-qasida-ottoman.txt يَعْهَرُ"
+   ]
+  },
+  {
+   "root": "غ ز ي",
+   "bab": "daraba",
+   "src": [
+    "text"
+   ],
+   "n": 4,
+   "at": [
+    "tasrif-al-izzi:15:s15 تَغْزِي",
+    "sharh-al-shafiya-radi-src.txt تَغْزِي",
+    "sharh-al-shafiya-radi-src.txt غَزَيْتُ"
+   ]
+  },
+  {
+   "root": "غ م ر",
+   "bab": "nasara",
+   "src": [
+    "text"
+   ],
+   "n": 4,
+   "at": [
+    "suwar-min-hayat-al-sahaba-src.txt غَمَرْتَنِي",
+    "suwar-min-hayat-al-sahaba-src.txt تَغْمُرُهَا",
+    "suwar-min-hayat-al-sahaba-src.txt تَغْمُرَهُ"
+   ]
+  },
+  {
+   "root": "ف ت ك",
+   "bab": "daraba",
+   "src": [
+    "text"
+   ],
+   "n": 3,
+   "at": [
+    "suwar-min-hayat-al-sahaba-src.txt يَفْتِكَ",
+    "suwar-min-hayat-al-sahaba-src.txt فَتَكَتْ",
+    "suwar-min-hayat-al-sahaba-src.txt يَفْتِكُ"
+   ]
+  },
+  {
+   "root": "ف ر د",
+   "bab": "nasara",
+   "src": [
+    "pairs",
+    "text"
+   ],
+   "n": 2,
+   "at": [
+    "emali-qasida-ottoman.txt فَرَدَ يَفْرُدُ",
+    "emali-qasida-ottoman.txt يَفْرُدُ"
+   ]
+  },
+  {
+   "root": "ف ز ع",
+   "bab": "samia",
+   "src": [
+    "text"
+   ],
+   "n": 4,
+   "at": [
+    "sharh-al-shafiya-radi-src.txt وَفَزِعْتُهُ",
+    "sharh-al-shafiya-radi-src.txt فَزِعْتُ",
+    "sharh-al-shafiya-radi-src.txt وَتَفْزَعُ"
+   ]
+  },
+  {
+   "root": "ف ش ل",
+   "bab": "samia",
+   "src": [
+    "text"
+   ],
+   "n": 4,
+   "at": [
+    "al-sira-al-nabawiyya-nadwi-src.txt فَشِلْتُمْ",
+    "al-sira-al-nabawiyya-nadwi-src.txt تَفْشَلا",
+    "al-sira-al-nabawiyya-nadwi-src.txt تَفْشَلا"
+   ]
+  },
+  {
+   "root": "ق ل د",
+   "bab": "daraba",
+   "src": [
+    "pairs",
+    "text"
+   ],
+   "n": 2,
+   "at": [
+    "emali-qasida-ottoman.txt قَلَدَ يَقْلِدُ",
+    "emali-qasida-ottoman.txt يَقْلِدُ"
+   ]
+  },
+  {
+   "root": "ك ح ل",
+   "bab": "nasara",
+   "src": [
+    "pairs",
+    "text"
+   ],
+   "n": 2,
+   "at": [
+    "emali-qasida-ottoman.txt كَحَلَ يَكْحُلُ",
+    "emali-qasida-ottoman.txt يَكْحُلُ"
+   ]
+  },
+  {
+   "root": "ك ر ه",
+   "bab": "samia",
+   "src": [
+    "pairs",
+    "text"
+   ],
+   "n": 32,
+   "at": [
+    "emali-qasida-ottoman.txt كَرِهَ يَكْرَهُ",
+    "al-abras-wa-al-aqra-wa-al-ama:3:s5 يَكْرَهُكَ",
+    "al-usul-al-munifa:18:s18 وَتَكْرَهُهُ"
+   ]
+  },
+  {
+   "root": "ك ع ع",
+   "bab": "fataha",
+   "src": [
+    "text"
+   ],
+   "n": 3,
+   "at": [
+    "sharh-al-shafiya-radi-src.txt كَعَعْتَ",
+    "sharh-al-shafiya-radi-src.txt يَكْعَعْ",
+    "sharh-al-shafiya-radi-src.txt يَكْعَعْنَ"
+   ]
+  },
+  {
+   "root": "ل ح ن",
+   "bab": "fataha",
+   "src": [
+    "text"
+   ],
+   "n": 7,
+   "at": [
+    "sharh-al-shafiya-radi-src.txt لَحَنْتُ",
+    "sharh-al-shafiya-radi-src.txt تَلْحَنَ",
+    "sharh-al-shafiya-radi-src.txt لَحَنْتُ"
+   ]
+  },
+  {
+   "root": "م ح ك",
+   "bab": "fataha",
+   "src": [
+    "pairs",
+    "text"
+   ],
+   "n": 2,
+   "at": [
+    "sharh-al-shafiya-radi-src.txt مَحَكَ يَمْحَك",
+    "sharh-al-shafiya-radi-src.txt يَمْحَك"
+   ]
+  },
+  {
+   "root": "م ر د",
+   "bab": "nasara",
+   "src": [
+    "pairs",
+    "text"
+   ],
+   "n": 3,
+   "at": [
+    "sharh-al-shafiya-radi-src.txt مَرَدَ يَمْرُد",
+    "al-sira-al-nabawiyya-nadwi-src.txt مَرَدُوا",
+    "sharh-al-shafiya-radi-src.txt يَمْرُد"
+   ]
+  },
+  {
+   "root": "م ك ن",
+   "bab": "karuma",
+   "src": [
+    "pairs",
+    "text"
+   ],
+   "n": 2,
+   "at": [
+    "emali-qasida-ottoman.txt مَكُنَ يَمْكُنُ",
+    "emali-qasida-ottoman.txt يَمْكُنُ"
+   ]
+  },
+  {
+   "root": "ن ب أ",
+   "bab": "fataha",
+   "src": [
+    "pairs",
+    "text"
+   ],
+   "n": 2,
+   "at": [
+    "emali-qasida-ottoman.txt نَبَأَ يَنْبَأُ",
+    "emali-qasida-ottoman.txt يَنْبَأُ"
+   ]
+  },
+  {
+   "root": "ن ب ي",
+   "bab": "hasiba",
+   "src": [
+    "text"
+   ],
+   "n": 82,
+   "at": [
+    "mughni-al-labib-src.txt تَنْبِيها",
+    "mughni-al-labib-src.txt تَنْبِيها",
+    "mughni-al-labib-src.txt تَنْبِيه"
+   ]
+  },
+  {
+   "root": "ن ح ل",
+   "bab": "nasara",
+   "src": [
+    "pairs",
+    "text"
+   ],
+   "n": 2,
+   "at": [
+    "emali-qasida-ottoman.txt نَحَلَ يَنْحُلُ",
+    "emali-qasida-ottoman.txt يَنْحُلُ"
+   ]
+  },
+  {
+   "root": "ن ش ط",
+   "bab": "samia",
+   "src": [
+    "text"
+   ],
+   "n": 2,
+   "at": [
+    "suwar-min-hayat-al-sahaba-src.txt لِيَنْشَطَ",
+    "suwar-min-hayat-al-sahaba-src.txt وَنَشِطَتْ"
+   ]
+  },
+  {
+   "root": "ن ف ح",
+   "bab": "nasara",
+   "src": [
+    "text"
+   ],
+   "n": 3,
+   "at": [
+    "sharh-al-shafiya-radi-src.txt يَنْفُحْنَ",
+    "sharh-al-shafiya-radi-src.txt يَنْفُحْنَ",
+    "sharh-al-shafiya-radi-src.txt وَنَفَحْتُه"
+   ]
+  },
+  {
+   "root": "ن ف ذ",
+   "bab": "nasara",
+   "src": [
+    "text"
+   ],
+   "n": 7,
+   "at": [
+    "suwar-min-hayat-al-sahaba-src.txt تَنْفُذُونَ",
+    "suwar-min-hayat-al-sahaba-src.txt تَنْفُذُونَ",
+    "suwar-min-hayat-al-sahaba-src.txt يَنْفُذُ"
+   ]
+  },
+  {
+   "root": "ه ت ف",
+   "bab": "daraba",
+   "src": [
+    "text"
+   ],
+   "n": 8,
+   "at": [
+    "al-khasais-ibn-jinni-src.txt هَتَفَتْ",
+    "suwar-min-hayat-al-sahaba-src.txt فَيَهْتِفُ",
+    "suwar-min-hayat-al-sahaba-src.txt يَهْتِفُونَ"
+   ]
+  },
+  {
+   "root": "ه ت ن",
+   "bab": "daraba",
+   "src": [
+    "text"
+   ],
+   "n": 2,
+   "at": [
+    "sharh-al-shafiya-radi-src.txt هَتَنَتْ",
+    "sharh-al-shafiya-radi-src.txt تَهْتِن"
+   ]
+  },
+  {
+   "root": "ه ج و",
+   "bab": "nasara",
+   "src": [
+    "text"
+   ],
+   "n": 10,
+   "at": [
+    "insaf-ibn-al-anbari-src.txt تَهْجُو",
+    "insaf-ibn-al-anbari-src.txt تَهْجُونَا",
+    "insaf-ibn-al-anbari-src.txt هَجَوْنِي"
+   ]
+  },
+  {
+   "root": "ه د أ",
+   "bab": "fataha",
+   "src": [
+    "text"
+   ],
+   "n": 4,
+   "at": [
+    "sharh-al-shafiya-radi-src.txt هَدَأَتْ",
+    "suwar-min-hayat-al-sahaba-src.txt هَدَأَتْ",
+    "suwar-min-hayat-al-sahaba-src.txt تَهْدَأُ"
+   ]
+  },
+  {
+   "root": "ه د ر",
+   "bab": "daraba",
+   "src": [
+    "text"
+   ],
+   "n": 2,
+   "at": [
+    "insaf-ibn-al-anbari-src.txt هَدَرَتْ",
+    "suwar-min-hayat-al-sahaba-src.txt يَهْدِرُ"
+   ]
+  },
+  {
+   "root": "ه ذ ي",
+   "bab": "daraba",
+   "src": [
+    "text"
+   ],
+   "n": 4,
+   "at": [
+    "bad-al-amali:10:s47 يَهْذِي",
+    "izhar-full-corrected.txt هَذَيْنِ",
+    "sharh-al-shafiya-radi-src.txt هَذَيْنِ"
+   ]
+  }
+ ],
+ "ambiguous": [
+  {
+   "root": "أ د ب",
+   "past": {
+    "a": 2
+   },
+   "pres": {
+    "i": 4,
+    "u": 2
+   },
+   "at": [
+    "marah-al-arwah:61:s1 أَدَبَ يَأْدِبُ",
+    "marah-al-arwah-src.txt أَدَبَ يَأْدِبُ",
+    "marah-al-arwah:61:s1 يَأْدِبُ",
+    "tasrif-al-izzi:17:s8 يَأْدُبُ",
+    "marah-al-arwah-src.txt يَأْدِبُ",
+    "tasrif-al-izzi-src.txt يَأْدُبُ"
+   ]
+  },
+  {
+   "root": "أ س ل",
+   "past": {
+    "u": 2,
+    "a": 1
+   },
+   "pres": {
+    "u": 4,
+    "a": 1
+   },
+   "at": [
+    "marah-al-arwah:61:s1 أَسُلَ يَأْسُلُ",
+    "marah-al-arwah-src.txt أَسُلَ يَأْسُلُ",
+    "marah-al-arwah:61:s1 يَأْسُلُ",
+    "qisas-al-nabiyyin-4:7:s10 وَأَسَلْنَا",
+    "marah-al-arwah-src.txt يَأْسُلُ",
+    "sharh-al-shafiya-radi-src.txt يَأْسَلُونَ"
+   ]
+  },
+  {
+   "root": "ب ر أ",
+   "past": {
+    "a": 2
+   },
+   "pres": {
+    "a": 2,
+    "u": 4
+   },
+   "at": [
+    "siyar-hammad-wa-al-wadai:1:s5:5 تَبْرَأَ",
+    "sharh-al-shafiya-radi-src.txt بَرَأَ يَبْرُؤُ",
+    "sharh-al-shafiya-radi-src.txt بَرَأَ يَبْرُؤُ",
+    "siyar-hammad-wa-al-wadai:1:s5 تَبْرَأَ",
+    "sharh-al-shafiya-radi-src.txt يَبْرُؤُ",
+    "sharh-al-shafiya-radi-src.txt يَبْرُؤُ"
+   ]
+  },
+  {
+   "root": "ب ع د",
+   "past": {
+    "u": 1
+   },
+   "pres": {
+    "u": 9,
+    "a": 3
+   },
+   "at": [
+    "muallaqat-tarafa:12:s1:12 وَيَبْعُدِ",
+    "muallaqat-tarafa:12:s1 وَيَبْعُدِ",
+    "qisas-al-nabiyyin-1:16:s7 يَبْعُدَ",
+    "qisas-al-nabiyyin-1:17:s9 يَبْعُدَ",
+    "qisas-al-nabiyyin-1:9:s12 يَبْعُدَ",
+    "talkhis-al-miftah:74:s8 فَيَبْعُدَ"
+   ]
+  },
+  {
+   "root": "ب ق ر",
+   "past": {
+    "a": 1
+   },
+   "pres": {
+    "a": 1,
+    "u": 1
+   },
+   "at": [
+    "suwar-min-hayat-al-sahaba-src.txt فَتَبْقَرُ",
+    "suwar-min-hayat-al-sahaba-src.txt فَبَقَرْنَ",
+    "suwar-min-hayat-al-sahaba-src.txt فَتَبْقُرُ"
+   ]
+  },
+  {
+   "root": "ب ك ي",
+   "past": {
+    "a": 14
+   },
+   "pres": {
+    "u": 7,
+    "i": 24
+   },
+   "at": [
+    "al-maqamat-birgivi:2:s40:9 وَبَكَى",
+    "al-usul-al-munifa:31:s12:57 فَبَكَى",
+    "alb-arslan-wa-malazgird:3:s1:8 وَبَكَى",
+    "alb-arslan-wa-malazgird:3:s1:9 فَبَكَى",
+    "ashab-al-ghar:2:s4:10 يَبْكُونَ",
+    "ibn-battuta-yakhruju-min-tanja:3:s3:4 بَكَى"
+   ]
+  },
+  {
+   "root": "ج ز ع",
+   "past": {
+    "i": 3,
+    "a": 2
+   },
+   "pres": {
+    "a": 3
+   },
+   "at": [
+    "muallaqat-al-harith:10:s4 جَزِعْنَا",
+    "muallaqat-zuhayr:3:s8 جَزَعْنَهُ",
+    "talkhis-al-miftah:67:s7 تَجْزَعْ",
+    "muallaqat-al-harith-src.txt جَزِعْنَا",
+    "muallaqat-zuhayr-src.txt جَزَعْنَهُ",
+    "sharh-al-shafiya-radi-src.txt وَتَجْزَعُ"
+   ]
+  },
+  {
+   "root": "ج ف ل",
+   "past": {
+    "a": 2
+   },
+   "pres": {
+    "a": 1,
+    "u": 1
+   },
+   "at": [
+    "suwar-min-hayat-al-sahaba-src.txt فَتَجْفَلُ",
+    "suwar-min-hayat-al-sahaba-src.txt يَجْفُل",
+    "suwar-min-hayat-al-sahaba-src.txt جَفَلَتْ",
+    "suwar-min-hayat-al-sahaba-src.txt جَفَلَتْ"
+   ]
+  },
+  {
+   "root": "ح ر ص",
+   "past": {
+    "a": 1
+   },
+   "pres": {
+    "i": 2,
+    "a": 1
+   },
+   "at": [
+    "suwar-min-hayat-al-sahaba-src.txt يَحْرِصُ",
+    "suwar-min-hayat-al-sahaba-src.txt حَرَصْتَ",
+    "suwar-min-hayat-al-sahaba-src.txt يَحْرَصُ",
+    "suwar-min-hayat-al-sahaba-src.txt يَحْرِصُ"
+   ]
+  },
+  {
+   "root": "ح ر م",
+   "past": {
+    "u": 2,
+    "a": 2
+   },
+   "pres": {
+    "u": 3,
+    "i": 4
+   },
+   "at": [
+    "muallaqat-antara:10:s5 حَرُمَتْ",
+    "muallaqat-antara:10:s5 تَحْرُمِ",
+    "muallaqat-antara-src.txt حَرُمَتْ",
+    "muallaqat-antara-src.txt تَحْرُمِ",
+    "sharh-al-shafiya-radi-src.txt تَحْرِمَنِّي",
+    "suwar-min-hayat-al-sahaba-src.txt حَرَمْتَنِي"
+   ]
+  },
+  {
+   "root": "ح ز ن",
+   "past": {
+    "i": 13,
+    "a": 2
+   },
+   "pres": {
+    "a": 20,
+    "u": 10
+   },
+   "at": [
+    "al-ghurab-wa-al-thalab:4:s1:1 حَزِنَ",
+    "habil-wa-qabil:4:s3:1 فَحَزِنَ",
+    "ibn-battuta-yakhruju-min-tanja:1:s4:4 فَحَزِنَ",
+    "ibn-battuta-yakhruju-min-tanja:1:s4:6 وَحَزِنَا",
+    "ibn-battuta-yakhruju-min-tanja:3:s3:1 فَحَزِنَ",
+    "ibn-sina-yatallam:3:s5:1 فَحَزِنَ"
+   ]
+  },
+  {
+   "root": "ح س ب",
+   "past": {
+    "i": 41,
+    "a": 1
+   },
+   "pres": {
+    "u": 6,
+    "a": 27,
+    "i": 25
+   },
+   "at": [
+    "al-kafiya:21:s4:22 وَحَسِبُوا",
+    "al-kafiya:24:s6:4 وَحَسِبْتُ",
+    "al-usul-al-munifa:26:s2:26 يَحْسُبَ",
+    "al-usul-al-munifa:3:s1:39 نَحْسَبُهُ",
+    "izhar-al-asrar:9:s3:26 وَحَسِبْتُ",
+    "izhar-al-asrar:9:s3:29 أَحْسَبُ"
+   ]
+  },
+  {
+   "root": "خ ت م",
+   "past": {
+    "a": 1
+   },
+   "pres": {
+    "i": 3,
+    "u": 1
+   },
+   "at": [
+    "al-sira-al-nabawiyya-nadwi:112:s1:1 وَنَخْتِمُ",
+    "emali-qasida-ottoman.txt خَتَمَ يَخْتِمُ",
+    "emali-qasida-ottoman.txt يَخْتِمُ",
+    "suwar-min-hayat-al-sahaba-src.txt وَيَخْتُمُهَا"
+   ]
+  },
+  {
+   "root": "خ د م",
+   "past": {
+    "a": 3
+   },
+   "pres": {
+    "u": 2,
+    "i": 4
+   },
+   "at": [
+    "al-asad-wa-al-far:2:s2 خَدَمْتُكَ",
+    "al-asad-wa-al-far:2:s3 تَخْدُمُنِي",
+    "luqman-wa-ibnuh:2:s2 وَخَدَمَتْكَ",
+    "qisas-al-nabiyyin-4:17:s4 تَخْدُمُ",
+    "zakariyya-wa-yahya:1:s1 يَخْدِمُ",
+    "suwar-min-hayat-al-sahaba-src.txt خَدَمْتُهُ"
+   ]
+  },
+  {
+   "root": "ر ج ح",
+   "past": {
+    "a": 1
+   },
+   "pres": {
+    "a": 3,
+    "u": 1,
+    "i": 1
+   },
+   "at": [
+    "al-usul-al-munifa:29:s2 فَيَرْجَحُ",
+    "sharh-al-kafiya-al-shafiya-ibn-malik-src.txt يَرْجَح",
+    "sharh-al-kafiya-al-shafiya-ibn-malik-src.txt يَرْجُح",
+    "sharh-al-kafiya-al-shafiya-ibn-malik-src.txt يَرْجِح",
+    "suwar-min-hayat-al-sahaba-src.txt رَجَحَتْ",
+    "usul-al-munifa-src.txt فَيَرْجَحُ"
+   ]
+  },
+  {
+   "root": "ر ج ل",
+   "past": {
+    "a": 1
+   },
+   "pres": {
+    "u": 2,
+    "a": 1
+   },
+   "at": [
+    "emali-qasida-ottoman.txt رَجَلَ يَرْجُلُ",
+    "emali-qasida-ottoman.txt يَرْجُلُ",
+    "muallaqat-imri-al-qays-src.txt يَرْجَل"
+   ]
+  },
+  {
+   "root": "ش ت م",
+   "past": {
+    "a": 4
+   },
+   "pres": {
+    "u": 12,
+    "i": 8
+   },
+   "at": [
+    "al-kafiya:21:s9:16 تَشْتُمْنِي",
+    "al-kafiya:21:s10:34 وَتَشْتُمَ",
+    "al-kafiya:21:s11:15 تَشْتُمَ",
+    "muallaqat-amr-ibn-kulthum:6:s3:8 تَشْتِمُونَا",
+    "muallaqat-antara:12:s6:4 أَشْتِمْهُمَا",
+    "talkhis-al-miftah:29:s5:2 تَشْتِمْ"
+   ]
+  },
+  {
+   "root": "ص ب غ",
+   "past": {
+    "a": 1
+   },
+   "pres": {
+    "a": 1,
+    "u": 1,
+    "i": 2
+   },
+   "at": [
+    "qisas-al-nabiyyin-1:9:s32:4 وَصَبَغُوهُ",
+    "sharh-al-kafiya-al-shafiya-ibn-malik-src.txt يَصْبَغ",
+    "sharh-al-kafiya-al-shafiya-ibn-malik-src.txt يَصْبُغ",
+    "sharh-al-kafiya-al-shafiya-ibn-malik-src.txt يَصْبِغ",
+    "suwar-min-hayat-al-sahaba-src.txt يَصْبِغُ"
+   ]
+  },
+  {
+   "root": "ص ر خ",
+   "past": {
+    "a": 1
+   },
+   "pres": {
+    "u": 2,
+    "a": 1
+   },
+   "at": [
+    "insaf-ibn-al-anbari-src.txt تَصْرُخُ",
+    "kafiya-ibn-hajib-sual-cevap.txt يَصْرَخُ",
+    "sharh-al-shafiya-radi-src.txt تَصْرُخْ",
+    "suwar-min-hayat-al-sahaba-src.txt صَرَخَتْ"
+   ]
+  },
+  {
+   "root": "ص ع د",
+   "past": {
+    "a": 2,
+    "i": 1
+   },
+   "pres": {
+    "a": 7
+   },
+   "at": [
+    "qisas-al-nabiyyin-2:11:s11 تَصْعَدُ",
+    "talkhis-al-miftah:53:s21 وَيَصْعَدُ",
+    "muallaqat-tarafa-tibrizi.txt صَعَدَتْ",
+    "sharh-al-shafiya-radi-src.txt صَعِدْته",
+    "suwar-min-hayat-al-sahaba-src.txt تَصْعَدُ",
+    "suwar-min-hayat-al-sahaba-src.txt يَصْعَدَ"
+   ]
+  },
+  {
+   "root": "ع ظ م",
+   "past": {
+    "a": 1,
+    "u": 1
+   },
+   "pres": {
+    "u": 1
+   },
+   "at": [
+    "muallaqat-zuhayr:4:s6 يَعْظُمِ",
+    "izhar-full-corrected.txt عَظَمَتْ",
+    "suwar-min-hayat-al-sahaba-src.txt عَظُمَتْ"
+   ]
+  },
+  {
+   "root": "ع م ر",
+   "past": {
+    "a": 3,
+    "i": 1
+   },
+   "pres": {
+    "a": 2,
+    "u": 3
+   },
+   "at": [
+    "emali-qasida-ottoman.txt عَمَرْتَهَا",
+    "emali-qasida-ottoman.txt عَمَرْتَهَا",
+    "sharh-al-shafiya-radi-src.txt عَمِرَتْ",
+    "sharh-al-shafiya-radi-src.txt يَعْمَرَ",
+    "sharh-al-shafiya-radi-src.txt عَمَرْتَهُ",
+    "suwar-min-hayat-al-sahaba-src.txt تَعْمُرُ"
+   ]
+  },
+  {
+   "root": "ف ت ر",
+   "past": {
+    "a": 2
+   },
+   "pres": {
+    "a": 2,
+    "u": 2
+   },
+   "at": [
+    "sharh-al-kafiya-al-shafiya-ibn-malik-src.txt تَفْتَرُونَ",
+    "sharh-al-shafiya-radi-src.txt فَتَرْتَ",
+    "suwar-min-hayat-al-sahaba-src.txt فَتَرَتْ",
+    "suwar-min-hayat-al-sahaba-src.txt تَفْتُرْ",
+    "suwar-min-hayat-al-sahaba-src.txt يَفْتُرُ",
+    "talkhis-al-miftah-balagha.txt يَفْتَرِ"
+   ]
+  },
+  {
+   "root": "ف د ي",
+   "past": {
+    "a": 3,
+    "i": 1
+   },
+   "pres": {
+    "i": 7
+   },
+   "at": [
+    "muallaqat-tarafa:8:s1:9 أَفْدِيكَ",
+    "suwar-bal-uqimu-maak:2:s5:11 يَفْدِي",
+    "suwar-bal-uqimu-maak:2:s5 يَفْدِي",
+    "al-sira-al-nabawiyya-nadwi-src.txt وَفَدَيْناهُ",
+    "insaf-ibn-al-anbari-src.txt فَدَيْتُكَ",
+    "sharh-al-shafiya-radi-src.txt فَدَيْت"
+   ]
+  },
+  {
+   "root": "ف ر ق",
+   "past": {
+    "a": 2,
+    "i": 1
+   },
+   "pres": {
+    "i": 1
+   },
+   "at": [
+    "lamiyyat-al-afal-bahraq-src.txt فَرَقْنَاهُ",
+    "sharh-al-shafiya-radi-src.txt فَرِقْتُهُ",
+    "sharh-al-shafiya-radi-src.txt تَفْرِقان",
+    "tabaqat-ibn-sad-src.txt فَرَقْناهُ"
+   ]
+  },
+  {
+   "root": "ف ض ل",
+   "past": {
+    "a": 2,
+    "i": 3
+   },
+   "pres": {
+    "u": 21,
+    "a": 4
+   },
+   "at": [
+    "bad-al-amali:7:s33:2 يَفْضُلْ",
+    "marah-al-arwah:7:s9:14 يَفْضُلُ",
+    "qisas-al-nabiyyin-4:2:s10:3 يَفْضُلُ",
+    "emali-qasida-ottoman.txt فَضَلَ يَفْضُلُ",
+    "sharh-al-shafiya-radi-src.txt فَضِلَ يَفْضُلُ",
+    "sharh-al-shafiya-radi-src.txt فَضَل يَفْضَل"
+   ]
+  },
+  {
+   "root": "ف ع ل",
+   "past": {
+    "u": 14,
+    "i": 15,
+    "a": 115
+   },
+   "pres": {
+    "u": 63,
+    "i": 54,
+    "a": 241
+   },
+   "at": [
+    "marah-al-arwah:43:s4 فَعُلَ يَفْعُلُ",
+    "marah-al-arwah:44:s4 فَعُلَ يَفْعُلُ",
+    "marah-al-arwah:44:s5 فَعِلَ يَفْعِلُ",
+    "marah-al-arwah:44:s6 فَعَلَ يَفْعَلُ",
+    "marah-al-arwah:63:s4 فَعَلَ يَفْعُلُ",
+    "marah-al-arwah:7:s9 فَعُلَ يَفْعَلُ"
+   ]
+  },
+  {
+   "root": "ق ب ح",
+   "past": {
+    "u": 2,
+    "a": 2
+   },
+   "pres": {
+    "u": 3
+   },
+   "at": [
+    "emali-qasida-ottoman.txt قَبُحَ يَقْبُحُ",
+    "talkhis-al-miftah:75:s24 قَبُحَتْ",
+    "emali-qasida-ottoman.txt يَقْبُحُ",
+    "sharh-al-shafiya-radi-src.txt قَبَحْنَ",
+    "sharh-al-shafiya-radi-src.txt وَتَقْبُحُ",
+    "sharh-al-shafiya-radi-src.txt قَبَحْنَ"
+   ]
+  },
+  {
+   "root": "ق د م",
+   "past": {
+    "i": 38,
+    "u": 3
+   },
+   "pres": {
+    "u": 6,
+    "a": 2
+   },
+   "at": [
+    "al-amana-wa-al-khashaba:3:s4:2 قَدِمَ",
+    "al-kafiya:37:s7:36 قَدِمَ",
+    "al-sira-al-nabawiyya-nadwi:106:s3:1 وَقَدِمَتْ",
+    "al-sira-al-nabawiyya-nadwi:124:s2:7 قَدِمَ",
+    "al-usul-al-munifa:20:s5:9 قَدِمَ",
+    "al-usul-al-munifa:24:s7:15 قَدِمَ"
+   ]
+  },
+  {
+   "root": "ق ر ب",
+   "past": {
+    "i": 1
+   },
+   "pres": {
+    "u": 2,
+    "a": 2
+   },
+   "at": [
+    "iqd-ismun-mushtaqqun-min-ismik:2:s10 تَقْرُبُ",
+    "talkhis-al-miftah:76:s16 يَقْرُبُ",
+    "insaf-ibn-al-anbari-src.txt قَرِبْتَ",
+    "insaf-ibn-al-anbari-src.txt تَقْرَبَنَّهَا",
+    "suwar-min-hayat-al-sahaba-src.txt تَقْرَبُنَّهُ"
+   ]
+  },
+  {
+   "root": "ق ر ي",
+   "past": {
+    "a": 1,
+    "i": 3
+   },
+   "pres": {
+    "i": 1
+   },
+   "at": [
+    "talkhis-al-miftah:53:s10:5 نَقْرِيهِمْ",
+    "muallaqat-amr-ibn-kulthum:6:s4 قَرَيْنَاكُمْ",
+    "insaf-ibn-al-anbari-src.txt قَرِينَهَا",
+    "sharh-al-shafiya-radi-src.txt قَرِينِي",
+    "sharh-al-shafiya-radi-src.txt قَرِينَهَا"
+   ]
+  },
+  {
+   "root": "ق س م",
+   "past": {
+    "u": 1,
+    "a": 1
+   },
+   "pres": {
+    "u": 2,
+    "i": 5
+   },
+   "at": [
+    "muallaqat-antara-src.txt قَسُم يَقْسُمُ",
+    "muallaqat-labid-zawzani.txt قَسَم يَقْسِم",
+    "mathal-asmin-kalbaka-yakulka:1:s8 يَقْسِمْ",
+    "muallaqat-antara-src.txt يَقْسُمُ",
+    "muallaqat-labid-zawzani.txt يَقْسِم",
+    "suwar-min-hayat-al-sahaba-src.txt وَتَقْسِمَ"
+   ]
+  },
+  {
+   "root": "ق ص ر",
+   "past": {
+    "a": 1
+   },
+   "pres": {
+    "u": 2,
+    "a": 1
+   },
+   "at": [
+    "muallaqat-imri-al-qays:12:s5 يَقْصُرُ",
+    "muallaqat-imri-al-qays-src.txt يَقْصَرُ",
+    "sharh-al-shafiya-radi-src.txt يَقْصُرُهُ",
+    "sharh-al-shafiya-radi-src.txt قَصَرْت"
+   ]
+  },
+  {
+   "root": "ك ن ي",
+   "past": {
+    "a": 1,
+    "i": 2
+   },
+   "pres": {
+    "i": 1
+   },
+   "at": [
+    "shudhur-al-dhahab:52:s2:14 وَكَنَى",
+    "insaf-ibn-al-anbari-src.txt تَكْنِي",
+    "sharh-al-shafiya-radi-src.txt كَنِينُ",
+    "sharh-al-shafiya-radi-src.txt كَنِينُ"
+   ]
+  },
+  {
+   "root": "م ث ل",
+   "past": {
+    "a": 1,
+    "u": 1
+   },
+   "pres": {
+    "u": 3
+   },
+   "at": [
+    "emali-qasida-ottoman.txt مَثَلَ يَمْثُلُ",
+    "emali-qasida-ottoman.txt يَمْثُلُ",
+    "suwar-min-hayat-al-sahaba-src.txt وَيَمْثُلُ",
+    "suwar-min-hayat-al-sahaba-src.txt مَثُلْتُ"
+   ]
+  },
+  {
+   "root": "م ن ح",
+   "past": {
+    "a": 2
+   },
+   "pres": {
+    "i": 1,
+    "a": 1
+   },
+   "at": [
+    "sharh-al-kafiya-al-shafiya-ibn-malik-src.txt يَمْنِح",
+    "sharh-al-shafiya-radi-src.txt تَمْنَحُهُ",
+    "suwar-min-hayat-al-sahaba-src.txt وَمَنَحَتْ",
+    "suwar-min-hayat-al-sahaba-src.txt وَمَنَحُوا"
+   ]
+  },
+  {
+   "root": "ن ج د",
+   "past": {
+    "i": 1
+   },
+   "pres": {
+    "u": 2,
+    "a": 1
+   },
+   "at": [
+    "sharh-al-shafiya-radi-src.txt نَجِدَ يَنْجُد",
+    "sharh-al-shafiya-radi-src.txt يَنْجُد",
+    "sharh-al-shafiya-radi-src.txt يَنْجَد"
+   ]
+  },
+  {
+   "root": "ن ز ع",
+   "past": {
+    "a": 13
+   },
+   "pres": {
+    "i": 7,
+    "a": 5
+   },
+   "at": [
+    "al-usul-al-munifa:2:s16:24 تَنْزِعُ",
+    "qisas-al-nabiyyin-1:11:s5:1 وَنَزَعَ",
+    "tabaqat-ata-yunsitu:1:s8:3 أَنْزِعُ",
+    "al-usul-al-munifa:2:s16 تَنْزِعُ",
+    "sharh-al-kafiya-al-shafiya-ibn-malik-src.txt وَنَزَعْنَا",
+    "sharh-al-shafiya-radi-src.txt فَنَزَعْتُهُ"
+   ]
+  },
+  {
+   "root": "ن ع م",
+   "past": {
+    "i": 1
+   },
+   "pres": {
+    "u": 6,
+    "a": 5,
+    "i": 2
+   },
+   "at": [
+    "sharh-al-shafiya-radi-src.txt نَعِمَ يَنْعُم",
+    "al-sira-al-nabawiyya-nadwi:108:s5 يَنْعَمْ",
+    "qisas-al-nabiyyin-4:36:s3 وَيَنْعَمُونَ",
+    "sharh-al-shafiya-radi-src.txt يَنْعُمُ",
+    "sharh-al-shafiya-radi-src.txt يَنْعِمُ",
+    "sharh-al-shafiya-radi-src.txt يَنْعَم"
+   ]
+  },
+  {
+   "root": "ن ف ض",
+   "past": {
+    "a": 2
+   },
+   "pres": {
+    "u": 6,
+    "a": 2
+   },
+   "at": [
+    "muallaqat-tarafa:2:s6:4 يَنْفُضُ",
+    "muallaqat-tarafa:2:s6 يَنْفُضُ",
+    "muallaqat-tarafa-tibrizi.txt يَنْفُضُ",
+    "suwar-min-hayat-al-sahaba-src.txt يَنْفُضُونَ",
+    "suwar-min-hayat-al-sahaba-src.txt يَنْفَضون",
+    "suwar-min-hayat-al-sahaba-src.txt تَنْفُضْ"
+   ]
+  },
+  {
+   "root": "ن ق ل",
+   "past": {
+    "a": 3
+   },
+   "pres": {
+    "u": 4,
+    "a": 6
+   },
+   "at": [
+    "emali-qasida-ottoman.txt نَقَلَ يَنْقُلُ",
+    "emali-qasida-ottoman.txt يَنْقُلُ",
+    "maksut-sarf-ottoman.txt يَنْقَلْ",
+    "maksut-sarf-ottoman.txt يَنْقَلْ",
+    "maksut-sarf-ottoman.txt لِيَنْقَلْ",
+    "maqsud-sarf.txt يَنْقَلْ"
+   ]
+  },
+  {
+   "root": "ه ب ل",
+   "past": {
+    "a": 1,
+    "i": 1
+   },
+   "pres": {
+    "u": 2
+   },
+   "at": [
+    "emali-qasida-ottoman.txt هَبَلَ يَهْبُلُ",
+    "emali-qasida-ottoman.txt يَهْبُلُ",
+    "sharh-al-shafiya-radi-src.txt هَبِلَتْهُ"
+   ]
+  },
+  {
+   "root": "ه ل ك",
+   "past": {
+    "a": 14
+   },
+   "pres": {
+    "i": 13,
+    "u": 2,
+    "a": 3
+   },
+   "at": [
+    "al-asad-wa-al-arnab:4:s2:10 وَهَلَكَ",
+    "al-usul-al-munifa:2:s23:29 هَلَكَ",
+    "ashab-al-fil:1:s8:1 فَهَلَكَ",
+    "habil-wa-qabil:4:s4:13 هَلَكَ",
+    "hud-wa-aad:3:s10:1 فَهَلَكَ",
+    "hud-wa-aad:4:s8:3 هَلَكَ"
+   ]
+  }
+ ],
+ "unknownPair": [
+  {
+   "root": "ك ب ر",
+   "past": {
+    "i": 4,
+    "u": 1
+   },
+   "pres": {
+    "u": 1
+   },
+   "at": [
+    "musa-fi-madyan:1:s2:1 وَكَبِرَ",
+    "musa-wa-firawn:2:s11:1 وَكَبِرَ",
+    "zakariyya-wa-yahya:2:s3:5 كَبِرْتُ",
+    "qisas-al-nabiyyin-4:4:s3 كَبُرَتْ"
+   ]
+  },
+  {
+   "root": "ن ض ج",
+   "past": {
+    "i": 1
+   },
+   "pres": {
+    "u": 1
+   },
+   "at": [
+    "mughni-al-labib-src.txt نَضِجَتْ",
+    "suwar-min-hayat-al-sahaba-src.txt يَنْضُجُ"
+   ]
+  },
+  {
+   "root": "ن ك ل",
+   "past": {
+    "i": 1
+   },
+   "pres": {
+    "u": 3
+   },
+   "at": [
+    "sharh-al-shafiya-radi-src.txt نَكِلَ يَنْكُل",
+    "sharh-al-shafiya-radi-src.txt يَنْكُل",
+    "sharh-al-shafiya-radi-src.txt يَنْكُلُ"
+   ]
+  }
+ ],
+ "disagreeWithPackage": [
+  {
+   "root": "ر ق ي",
+   "package": "samia",
+   "attested": "fataha",
+   "majority": false,
+   "at": [
+    "muallaqat-labid:11:s8 تَرْقَى",
+    "talkhis-al-miftah:65:s12 تَرْقَا",
+    "muallaqat-imri-al-qays-src.txt يَرْقَى",
+    "suwar-min-hayat-al-sahaba-src.txt فَرَقَيْتُ"
+   ]
+  },
+  {
+   "root": "ر ك ن",
+   "package": "nasara",
+   "attested": "fataha",
+   "majority": true,
+   "at": [
+    "marah-al-arwah:7:s5 رَكَنَ يَرْكَنُ",
+    "marah-al-arwah-matn.txt رَكَنَ يَرْكَنُ",
+    "marah-al-arwah-src.txt رَكَنَ يَرْكَنُ",
+    "sharh-al-shafiya-radi-src.txt رَكَنَ يَرْكَنُ"
+   ]
+  },
+  {
+   "root": "ع ب ث",
+   "package": "samia",
+   "attested": "fataha",
+   "majority": false,
+   "at": [
+    "qisas-al-nabiyyin-4:2:s12:16 وَعَبَثَ",
+    "talkhis-al-miftah:50:s24:2 تَعْبَثُ",
+    "talkhis-al-miftah:50:s24 تَعْبَثُ",
+    "talkhis-al-miftah-balagha.txt تَعْبَثُ"
+   ]
+  },
+  {
+   "root": "غ د ر",
+   "package": "daraba",
+   "attested": "nasara",
+   "majority": false,
+   "at": [
+    "muallaqat-al-harith:12:s3:8 غَدَرْتُمْ",
+    "muallaqat-al-harith:12:s3 غَدَرْتُمْ",
+    "muallaqat-al-harith-src.txt غَدَرْتُمْ",
+    "suwar-min-hayat-al-sahaba-src.txt يَغْدُرَ"
+   ]
+  },
+  {
+   "root": "ف ر غ",
+   "package": "nasara",
+   "attested": "fataha",
+   "majority": false,
+   "at": [
+    "al-bukhari-fi-baghdad:2:s4:14 فَرَغَ",
+    "al-bukhari-fi-baghdad:2:s5:7 فَرَغَ",
+    "al-bukhari-fi-baghdad:3:s1:6 فَرَغُوا",
+    "al-bukhari-fi-baghdad:3:s3:8 فَرَغَ"
+   ]
+  },
+  {
+   "root": "ل م س",
+   "package": "daraba",
+   "attested": "hasiba",
+   "majority": false,
+   "at": [
+    "qisas-al-nabiyyin-2:4:s2 وَيَلْمِسُونَهَا",
+    "izhar-full-corrected.txt لَمِسْتُ"
+   ]
+  },
+  {
+   "root": "ن ب ذ",
+   "package": "daraba",
+   "attested": "nasara",
+   "majority": false,
+   "at": [
+    "suwar-min-hayat-al-sahaba-src.txt وَنَبَذْتُ",
+    "suwar-min-hayat-al-sahaba-src.txt وَنَبَذْتُ",
+    "suwar-min-hayat-al-sahaba-src.txt نَبَذْتُ",
+    "suwar-min-hayat-al-sahaba-src.txt تَنْبُذَ"
+   ]
+  },
+  {
+   "root": "ن ص ب",
+   "package": "nasara",
+   "attested": "daraba",
+   "majority": false,
+   "at": [
+    "al-kafiya:18:s4 نَصَبْتَهُ",
+    "al-kafiya:21:s3 تَنْصِبُ",
+    "al-kafiya:21:s6 تَنْصِبُ",
+    "al-kafiya:21:s7 تَنْصِبُ"
+   ]
+  }
+ ]
+}

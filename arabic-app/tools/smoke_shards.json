@@ -1,0 +1,51 @@
+{
+ "_doc": "(v371-T) tools/smoke_shards.py: cuts = the first check of blocks 2..n (a name prefix; the suite's own order); speed = the checks that time the page (run alone after the shards, never inside them); every = the checks every process runs (merged: they pass only where they pass in every process). Re-balance with --cuts-from <a SMOKE_TIMES=1 serial log>, then prove the cuts (CLAUDE.md «v371-T — the suite in shards»).",
+ "cuts": [
+  "v344 — the teacher's review: off by default; a Settings switch asks the reviewer's name on",
+  "v368-S — speed X: what the speed pass changed answers as before — a bare typed sentence is",
+  "v328 — a ẓarf with an attached pronoun is a ẓarf (Shudhūr R104; triage I-11, Murib.zarfPro"
+ ],
+ "speed": [
+  "the model is graded held-out, and the honest number is the one shown",
+  "the Ism tagger is distilled from the noun patterns and graded on unseen roots",
+  "the Sarf tagger is distilled from the rules and graded on unseen roots",
+  "wave 127 — SPEED: the shell is two scripts (code, then data), the CATALOG paints",
+  "wave 130 — SPEED II: the perceptron pre-warms in slices to the SAME weights as t",
+  "wave 136 — SPEED III: the corpus walk reads the inverted index of every spelling",
+  "wave 138 — the typed sentence read blind: the ledger of transitivity built from ",
+  "wave 140 — SPEED IV, the game starts: GamePool samples a round's items at the ta",
+  "wave 152 — SPEED IX: the sarf lab's attested-verb map is built a story a slice u",
+  "wave 145 — the typed sentence read faster: the engine's string helpers (bare, co",
+  "wave 144 — SPEED VI: the search index is built a story a slice and each row carr",
+  "wave 69 — the Android shell: NATIVE_SHELL is false in a browser, and a fresh pro",
+  "wave 158 — IshtiqaqEngine: the shared fixtures built and read back (root, wazn, ",
+  "v334-S — the naive-Bayes taggers score a word from one table per model and retur",
+  "v334-S — the five corpus walks the games and labs read (the ʿalāma audit, the ad",
+  "v334-S — a story with no sentence read adds nothing to the cloze walk (no senten",
+  "v334-S — a search typed before the index is built paints «…» at once and the hit",
+  "v334-S — the parsed bodies' repeated strings are pointed at one copy under Quiet",
+  "v340 — covers: every story's generated SVG is deterministic (the same story twic",
+  "v341 — speed: the door before the bodies — the hosted copy ships the stories' ca",
+  "v341 — speed: the first Jumla analysis — straight from the door to the Atölye (Q",
+  "v341 — speed: a search keystroke — typing on narrows the last hits (the same row",
+  "v341 — speed: the games hub's pool-backed counts (ṣarf, ḥarakāt, iʿrāb, roles, n",
+  "v343 — speed: first use without a freeze — a fresh reader at 4× CPU (Quiet and t",
+  "v343 — speed: the root lab answers from the library — straight from the door to ",
+  "v343 — speed: a fresh two-letter query — the keystroke that makes a two-letter q",
+  "v350 — speed: a sheet paints first, the blocks below land a task each (Late350) ",
+  "v350 — speed: the Inna and Hamza labs' corpus audits are stepped inside the engi",
+  "v354 — speed: the iʿrāb shop's and the jinās pool's background drips wait for th",
+  "v349 — the app's own voice: a device with NO Arabic voice still hears the story ",
+  "v349 — the app's voice costs the door nothing: A/B at 4× CPU, fresh profiles, th",
+  "v358 — speed: the Alfiyya course — its table rides in the last body slice (never",
+  "v368-ML — the models match the corpus (IrabModel, bāb, figure: a stale one names",
+  "v368-Q — class Qatr368: 17 rules, each citing its rule of the map on its page, f",
+  "v368-M — Mughnī al-labīb: the source (906 Shamela pages) and the map of the whol",
+  "v368-D — levels down, stories across: on a phone the door is one section per lev",
+  "v362 — speed: the windowed chapter render within budget at 4× CPU — al-Nadwī's S",
+  "v367 — speed IX: the typed sentence answers at once, then fills in — at 4× CPU o"
+ ],
+ "every": [
+  "no JS errors on page"
+ ]
+}
