@@ -64,7 +64,7 @@ S1 = [
   NOUN("غَيْرِهِ", "ghayr", "naat", "jarr", enc="هِ", ref=IM, of=("أَحَدٍ", "anyone", "kimse"), p=".")]),
  SEN(5, "The reader would read to Mālik, and often he came upon something,",
      "Okuyan, Mâlik'e okurdu; çoğu kez bir meseleye gelirdi,",
- [VERB("فَكَانَ", "kana", "m", form="kana-wa-akhawatuha", g=["hollow-verbs"], doer_after=True, pre=("fa-isti",), note=(" — نَاقِصٌ", " — defective", " — nâkıs")),
+ [VERB("فَكَانَ", "kana", "m", form="kana-wa-akhawatuha", g=["hollow-verbs"], pre=("fa-isti",), note=("، وَاسْمُهُ بَعْدَهُ — نَاقِصٌ", "; its noun (ism) follows — defective", "; ismi sonra gelir — nâkıs")),   # (v371-L) a nāqiṣ verb raises an ISM, not a doer (Shudhūr, kāna and her sisters): the kit's «وَالْفَاعِلُ بَعْدَهُ» was the slip
   NOUN("الْقَارِئُ", "qari-reader", "ismk", g=["ism-fail"]),
   VERB("يَقْرَأُ", "qaraa", "u", g=["mahmuz-verbs"], hid="هُوَ", ref=QR, cl=KH_KANA),
   PREPT("عَلَى", "ala", H("بِـ«يَقْرَأُ»", "«read»", "«yakra'u»ya")), NAME("مَالِكٍ", "malik-name", "majr", by="عَلَى", p="،"),

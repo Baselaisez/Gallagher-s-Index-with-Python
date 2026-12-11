@@ -15511,7 +15511,13 @@ if (!CHROME) {
     /* (v371-E, 2026-12-10) ceiling 59 → 55, measured 970 right / 55 wrong (no «مَا» read right before is lost): the negation that answers «لَوْ» / «لَئِنْ» / an oath
        (Mughnī) — umar-wa-al-qidr 2:s4 «لَوْ كَانَ عِنْدِي طَعَامٌ مَا تَرَكْتُهُمْ»، talkhis-al-miftah 75:s11 «لَئِنْ أَخْطَأْتُ … مَا أَخْطَأْتَ»، 71:s12 «وَالنَّجْمِ إِذَا هَوَى مَا ضَلَّ
        صَاحِبُكُمْ وَمَا غَوَى» (×2). The two Shudhūr citations named above stay: their lines read the quotation's seat, the face inside is the letter the engine names */
-    if (m.right < 660 || m.wrong > 55) throw new Error('the «مَا» measure fell: ' + J(m) + ' (floors: right ≥ 660, wrong ≤ 55)');
+    /* (v371-L, 2026-12-11) the count «wrong ≤ 55» → a RATE pin at the measured fraction, 60 / 1,057 (right 997 + wrong 60), rate371. Measured record by record on the page of 243132f
+       (970 right / 55 wrong) and on today's: the older shelf's 55 are the same 55, none gone; the five added are today's content, each judged E (the engine's; the line right) in
+       research/story-audit-triage-delta-l371.json — al-Nadwī 117:s3:11 «بَعْدَ مَا كَانَ الْمُسْلِمُونَ» (the maṣdarī ḥarf; a built noun claimed — as «بَعْدَ مَا طُعِنَ»), siyar-hammad-wa-al-wadai
+       1:s7:3 «فَمَا ظَهَرَ» (the negation; a noun claimed), siyar-ibn-al-mubarak-fi-al-kuttab 1:s10:2 «وَمَا عَلَيَّ مِنْ ذٰلِكَ» (the question; a ḥarf claimed), siyar-ibn-al-mubarak-inda-malik
+       1:s6:3 «مَا مَذْهَبُكُمْ» (the question after the verb of asking; a ḥarf claimed), siyar-ibn-al-mubarak-wa-al-sufiyya 1:s4:12 «تَحْتَ الْمِنْدِيلِ مَا مَعَهُ» (the relative; a ḥarf
+       claimed) — listed for the next engine round */
+    if (rate371('«مَا» read against its authored line', m.wrong, m.right + m.wrong, [60, 1057]) || m.right < 660) throw new Error((rate371.last || '') + ' — the «مَا» measure fell: ' + J(m) + ' (floor: right ≥ 660)');
   });
 
   await check('wave 185 — Marāḥ al-Arwāḥ part five is on the shelf (the sixty pronouns and how they are counted; the origin of هُوَ and the mīm of هُمَا and أَنْتُمَا), its lines say what the words wear (the decade follows the sound plural, اثْنَيْنِ the dual, the imperative on a sukūn takes its kasra only before a sākin, أُدْخِلَ is the passive); the rules it called for hold with their controls (after a nāṣib «أُفْعِلَ» is the muḍāriʿ; a jarr letter alone is the letter; the muḍāriʿ of ṣāra opens kāna\'s clause; a yāʾ-form seated as kāna\'s khabar is no naʿt of the majrūr before it); and across every text a passive verb\'s line names the DEPUTY doer in all three languages, and no word is left at the bare line «اسْمٌ.»', async () => {
@@ -17120,7 +17126,10 @@ if (!CHROME) {
     /* (v369 landing of v368-Sh, 2026-12-03) 2784/1044/1 → 2825/1108/1: Shudhūr chapters 20–69 (202 sentences, 3,401 tokens) add 41 clauses and 64 isnāds
        the audit reads and no violation — the shelf without them (this page with HEAD 1e4d094's 19-chapter Shudhūr) still passes at 2784/1044/1, and the one
        violation is still al-Nadwī's Sīra 109:s4 «شَأْنٌ» (mk3, judged C), measured by tools/grammar_audit.js on the landed page */
-    if (r.audit !== '2825/1108/1') bad.push('the corpus audit moved: ' + r.audit);
+    /* (v371-L, 2026-12-11) 2825/1108/1 → 2974/1120/1, re-measured after showing that every unit of the change is new content: today's page with today's twenty imported stories and al-Nadwī's
+       chapters 113–128 taken out of its own list audits 2825/1108/1 — this morning's figure on this morning's page (243132f), unit for unit. The twenty stories and the sixteen chapters add 149 clauses
+       and 12 isnāds the audit reads and NO violation: the one is still al-Nadwī 109:s4 «شَأْنٌ» (mk3, judged C). Scratch v371/l/p6.js; research/story-audit-triage-delta-l371.json «measured.tartib334» */
+    if (r.audit !== '2974/1120/1') bad.push('the corpus audit moved: ' + r.audit);
     if (bad.length) throw new Error(bad.join(' | '));
   });
   await check('v334 — Pause, Kernel and Dabt: the pause hides a case only on a word declined by a vowel (ضَرَبَ، بِهِ، هُوَ، يَعْلَمُونَ، مُسْلِمُونَ — B39; Iẓhār L183), the maqṣūr\'s tanwīn is no tanwīn of naṣb and all its states are estimated (B40); the Kernel reads single verbs as verbs (قُلْ is قَالَ, built; مَدَّ, اِتَّقَى built; يَرْمِي, يَكْتُبُونَ by their class; قَاضٍ the manqūṣ — B31), does not crash on مَا أَحْسَنَ زَيْدًا (B32), sends no noun to the thirty-five doors (B33), and shows the stored lines of the typed words only (B48); Dabt writes مَا أَحْسَنَ السَّمَاءَ (B06)', async () => {
@@ -22936,7 +22945,9 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       /* (v370-Sh, 2026-12-04, the owner's approval «Ok») diff counts lines the Qurʾānic-spelling clean-up CHANGES on purpose; every one must be explained
          (odd = 0 is the error guard and stands). Shudhūr chapters 20–69 bring muṣḥaf-spelled lines (ٱ ۥ ۦ ٓ): diff 4 → 18, 14 of them from those
          chapters, odd 0. The ceiling 12 → 18 follows the content, not an error count. */
-      if (!r.sent.sens || r.sent.diff > 18 || r.sent.odd || r.sent.wbad || r.sent.wsame > r.sent.wq * 0.5) throw new Error('the sentence path: ' + JSON.stringify(r.sent));
+      /* (v371-L, 2026-12-11) the intended differences 18 → 19: the eighteen of this morning's page (243132f: Shudhūr's verses, …) are the same eighteen; the one added is al-Nadwī 115:s1, the verse
+         «الٓمٓ ۝ غُلِبَتِ الرُّومُ» — the Qurʾānic madda over the opening letters, which Say368 spells out for the voice (the class this count exists for: `odd` stays 0) */
+      if (!r.sent.sens || r.sent.diff > 19 || r.sent.odd || r.sent.wbad || r.sent.wsame > r.sent.wq * 0.5) throw new Error('the sentence path: ' + JSON.stringify(r.sent));
       if (r.waqf.join('|') !== 'ذَهَبَ الطَّالِبُ إِلَى الْمَدْرَسَة. وَرَأَى مُعَلِّمًا كَبِيرَا|جَاءَ زَيْدْ؟ نَعَمْ، جَاءَ زَيْدْ|رَأَيْتُ سَمَاءَا|ذهب الطالب' || r.noWaqf !== 'جَاءَ زَيْدٌ.') throw new Error('vakıf: ' + JSON.stringify([r.waqf, r.noWaqf]));
       if (!r.alf.lines || r.alf.btns !== r.alf.lines || r.alf.first !== Math.min(r.alf.lines, r.alf.slice) || !r.alf.v || !r.alf.r || r.alf.tap < 43.5 || r.alf.wide) throw new Error('the Alfiyya unit: every line a 44 px button, no sideways scroll: ' + JSON.stringify(r.alf));
       if (r.line.spoke !== 1 || !r.line.same || !r.line.pause || !r.line.lit || r.line.on !== 'true' || !r.line.words || r.line.word !== 2 || !r.line.restored || !r.line.stop) throw new Error('a pressed line: ' + JSON.stringify(r.line));
@@ -23313,15 +23324,16 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
   // ── v369-vowel checks BEGIN (tag typed369-ml) — the sentence that is in no story: a trained prior under the vowelling engine, a certainty
   // tier on every typed word, and the LOCKED test as a floor (CLAUDE.md «v369-vowel»). The locked set is never displayed: this check
   // names aggregate figures only.
-  /* (v371-L) the probe of «a word the shelf does not hold»: runs in the page (injected once); shared by «v369-vowel» and «v371-L — OFF switches the trained pass off» */
-  await page.evaluate(() => { window.Probe369 = () => { const C = ['الوزارة', 'الاقتصاد', 'السيارة', 'القطار', 'الحكومة', 'الجامعة', 'الشركة', 'المحكمة'], V = /[\u064B-\u0650\u0652]/; const stem = w => String(w || '').normalize('NFC').replace(/^ال/, '').replace(/[\u064B-\u0652]+$/, '');
+  /* (v371-L) the probe of «a word the shelf does not hold»: a function run IN the page by each check that needs it (nothing is left on the page: a check in between may reload it); shared by
+     «v369-vowel» and «v371-L — OFF switches the trained pass off» */
+  const PROBE369 = () => { const C = ['الوزارة', 'الاقتصاد', 'السيارة', 'القطار', 'الحكومة', 'الجامعة', 'الشركة', 'المحكمة'], V = /[\u064B-\u0650\u0652]/; const stem = w => String(w || '').normalize('NFC').replace(/^ال/, '').replace(/[\u064B-\u0652]+$/, '');
       const o = { word: null, tried: C.slice() };
       for (const c of C) { const T = 'ان ' + c + ' اعلنت عن خطتها الجديدة'; Tashkil369.OFF = true; let off; try { off = DabtEngine.vowel(T, 'full'); } finally { Tashkil369.OFF = false; }
         const x = off.words[1]; if (V.test(stem(String(x.out).normalize('NFC').replace(/^ا?لْ?/, 'ال')))) continue;   /* the engine alone vowels its stem: the word is on the shelf now */
         const on = DabtEngine.vowel(T, 'full'), y = on.words[1];
         o.word = c; o.off = x.out; o.on = y.out; o.onStem = V.test(stem(String(y.out).normalize('NFC').replace(/^ا?لْ?/, 'ال'))); o.onTier = y.tier || null;
         o.offTier = typeof x.tier; o.offMarks = off.words.some(w => w.tier !== undefined || w.why369 !== undefined || w.was369 !== undefined || w.alts !== undefined) || off.tier369 !== undefined; break; }
-      return o; }; });
+      return o; };
   await check('v369-vowel — the trained prior rides in four lazy strings and parses nothing; a word the shelf does not hold gets its stem; every typed word carries tier / alts / p; «certain» offers no alternative and an alternative never repeats the answer; an author-hinted call and endings mode are left alone; the locked vowelling test (every 8th sentence, typed bare) and the dev-side twin hold their pinned floors — whole word, ending, the first choice or one offered, the precision and the coverage of «certain»; crashes 0, empty answers 0', async () => {
     const fsx = require('fs'), pathx = require('path');
     const LV = require('./eval_locked_vowel.js');
@@ -23349,10 +23361,8 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
           if (typeof w.p !== 'number' || w.p < 0 || w.p > 1) bad.push('p on «' + w.out + '»'); } }
       // a word that is in NO story gets its stem from the table (the engine alone leaves it bare), and OFF switches the pass off. (v371-L) The probe is FOUND, not assumed:
       // «الحكومة» was the probe until al-Nadwī's Sīra ch. 114 brought it to the shelf (2026-12-10) — the engine alone then wrote «الْحُكُومَةَ» and this line read «OFF does not
-      // switch the pass off» of a pass that was off. Probe369 takes the first of its candidates the engine alone still leaves bare; when every one has joined the shelf it says so by name.
-      { const P = Probe369(); o.probe = P;
-        if (!P.word) bad.push('every probe word has joined the shelf (' + P.tried.join('، ') + '): name new ones in Probe369');
-        else { if (!P.onStem) bad.push('«' + P.word + '» kept a bare stem: ' + P.on); if (P.offTier !== 'undefined' || P.offMarks) bad.push('OFF does not switch the pass off: ' + JSON.stringify(P)); } }
+      // switch the pass off» of a pass that was off. PROBE369 takes the first of its candidates the engine alone still leaves bare; when every one has joined the shelf it says so by name.
+      // (the probe itself runs right after this evaluate: PROBE369)
       // endings mode and an author-hinted call are not touched
       const e = DabtEngine.vowel('ذَهَبَ الْوَلَد إِلَى الْمَدْرَسَة', 'endings'); if (e.words.some(x => x.tier !== undefined)) bad.push('endings mode carries a tier (only full mode is judged)');
       const pg = DabtEngine._pos24G; let h; DabtEngine._pos24G = ['verb', 'noun', 'particle', 'noun']; try { h = DabtEngine.vowel('ذهب الولد الى المدرسة', 'full'); } finally { DabtEngine._pos24G = pg; } if (h.words.some(x => x.tier !== undefined)) bad.push('an author-hinted call was judged');
@@ -23361,6 +23371,9 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       e.words.forEach((x, i) => { const a = String(x.out).normalize('NFC'), b = String(e0.words[i].out).normalize('NFC'); if (a.replace(/[ً-ْ]ّ?[اى]?$/, '') !== b.replace(/[ً-ْ]ّ?[اى]?$/, '')) bad.push('endings mode changed more than an ending: ' + b + ' → ' + a); });
       return { bad, o };
     });
+    { const P = await page.evaluate(PROBE369);
+      if (!P.word) r.bad.push('every probe word has joined the shelf (' + P.tried.join('، ') + '): name new ones in PROBE369');
+      else { if (!P.onStem) r.bad.push('«' + P.word + '» kept a bare stem: ' + P.on); if (P.offTier !== 'undefined' || P.offMarks) r.bad.push('OFF does not switch the pass off: ' + JSON.stringify(P)); } }
     if (r.bad.length) throw new Error(r.bad.slice(0, 6).join(' · '));
     // the floors: measured figures, pinned (content/eval/locked_vowel_floor.json names the run that measured them)
     const fail = [];
@@ -24460,7 +24473,12 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     /* (v359-S) dis 54 → 55, measured the v333 way: the one new is al-sira-al-nabawiyya-nadwi:111:s4:10 «وَإِنْ كَانَ» — the authored line reads the complete kāna («وُجِدَ», its doer hidden),
        the class this check's name allows; the engine names an ism */
     // (v371-T, 2026-12-10) the count pin «≤ 55» is a RATE pin at the measured fraction (rate371): a book that lands raises the count, not the rate
-    if (rate371('kāna and its sisters against the authored lines', r.dis, r.agree + r.dis, [55, 1138]) || r.agree < 880 || r.hid < 200) throw new Error((rate371.last || '') + ' — against the authored lines: ' + J({ agree: r.agree, dis: r.dis, hid: r.hid, hidAuth: r.hidAuth, list: r.list }));
+    /* (v371-L, 2026-12-11) 55 / 1,138 → 60 / 1,189 (agree 1,129 + dis 60), rate371 at the measured fraction. Record by record against the page of 243132f: the older shelf's 55 are the same 55;
+       today's content added six. One was the author's slip, corrected in its package — siyar-ibn-al-mubarak-inda-malik 1:s5:1 «فَكَانَ الْقَارِئُ يَقْرَأُ» said «وَالْفَاعِلُ بَعْدَهُ — نَاقِصٌ» (now «وَاسْمُهُ
+       بَعْدَهُ»). Five are judged in research/story-audit-triage-delta-l371.json: E, the complete verb the engine calls deficient — al-Nadwī 120:s8:9 «فَكَانَ الزَّوَاجُ», tabaqat-ibrahim-al-taymi-fi-al-sijn
+       1:s12:2 «فَلَمَّا أَصْبَحَ», tabaqat-said-yuzawwiju-ibnatahu 1:s3:2 «فَلَمَّا أَمْسَتْ», tabaqat-jawhar-fatima 1:s3:6 «مِنْ أَيْنَ صَارَ هٰذَا إِلَيْكِ» (Ibn ʿAqīl l. 2690–2692: «مَا يَكْتَفِي بِمَرْفُوعِهِ»,
+       «حِينَ تُمْسُونَ وَحِينَ تُصْبِحُونَ»); C — siyar-al-mubariz-bi-tarasus 1:s10:10 «الْمَوْضِعِ الَّذِي كَانَ» (complete, or deficient with the same dropped «فِيهِ») */
+    if (rate371('kāna and its sisters against the authored lines', r.dis, r.agree + r.dis, [60, 1189]) || r.agree < 880 || r.hid < 200) throw new Error((rate371.last || '') + ' — against the authored lines: ' + J({ agree: r.agree, dis: r.dis, hid: r.hid, hidAuth: r.hidAuth, list: r.list }));
   });
   await check('v328 — taʿalluq bi-maḥdhūf where the letters decide it (Qawāʿid al-Iʿrāb bāb 2; Shudhūr R104): a jarr phrase or ẓarf that is the khabar of a deficient kāna (وَكَانَ عِنْدَ عُمَرَ سِرَاجٌ — fronted; كَانَ ابْنُ بَطُّوطَةَ مِنْ أَهْلِ طَنْجَةَ), of لَا of the genus (لَا رَيْبَ فِيهِ), of إِنَّ (inna\'s clause is a wall: قَالُوا إِنَّا مَعَكُمْ), a ṣila (بِمَنْ مَعَهُ) or a fronted khabar (وَمَعَهُ خَادِمُهُ) hangs on an OMITTED كَائِنٌ / اسْتَقَرَّ and says which seat; after a nakira the found governor keeps its claim and the naʿt is offered beside it (wave 70), except حَدِيثٍ بَعْدَ حَدِيثٍ; the controls keep their verb; the older shelf ≥ 55.5%, the new histories ≥ 29 of 55, and no more than 42 written-word targets answered «maḥdhūf» on the older shelf', async () => {
     const J = JSON.stringify;
@@ -24552,7 +24570,10 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     /* (v365 merge, second, 2026-11-30) extra 7 → 9, measured: suwar-bal-uqimu-maak 2:s15 «بَيْنِي وَبَيْنَكُمْ» — the same as iqd's: the line names وَبَيْنَكُمْ by its
        seat (maʿṭūf), the engine by its kind (ẓarf), both right; Shudhūr 9:s5 «لَقَدْ تَقَطَّعَ بَيْنَكُمْ» — the line, with the sharḥ, makes «بَيْنَكُمْ» the FĀʿIL built on
        the fatḥa (vague and annexed to a built word: the bāb's own example), the engine a ẓarf — the line is the book's */
-    if (r.both < 400 || r.extra > 9) throw new Error('against the authored lines: ' + J({ auth: r.auth, both: r.both, extra: r.extra, list: r.list }));
+    /* (v371-L, 2026-12-11) the count «extra ≤ 9» → a RATE pin at the measured fraction, 10 / 518 (both 508 + extra 10), rate371. Against the page of 243132f the older nine are the same nine; the one
+       added is today's — tabaqat-shurayh-wa-faras-umar 1:s6 «اجْعَلْ بَيْنِي وَبَيْنَكَ حَكَمًا»: the line names «وَبَيْنَكَ» by its seat (maʿṭūf … مُضَافٌ), the engine by its kind (ظَرْفُ مَكَانٍ) — both right, the
+       same as iqd's and suwar's «بَيْنِي وَبَيْنَكَ / وَبَيْنَكُمْ» above; judged C in research/story-audit-triage-delta-l371.json */
+    if (rate371('a ẓarf + pronoun named a ẓarf where the line names its seat', r.extra, r.both + r.extra, [10, 518]) || r.both < 400) throw new Error((rate371.last || '') + ' — against the authored lines: ' + J({ auth: r.auth, both: r.both, extra: r.extra, list: r.list }));
   });
   await check('v329 — the sound feminine plural is manṣūb by the kasra (Shudhūr R12; triage I-10, JamEngine.salimFem329): السَّمَاوَاتِ and مُسْلِمَاتٍ in naṣb are «مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْكَسْرَةُ نِيَابَةً عَنِ الْفَتْحَةِ لِأَنَّهُ جَمْعُ مُؤَنَّثٍ سَالِمٌ»; after لَا of the genus مُسْلِمَاتِ is «مَبْنِيٌّ عَلَى الْكَسْرِ فِي مَحَلِّ نَصْبٍ» and مُسْلِمَاتَ «مَبْنِيٌّ عَلَى الْفَتْحِ»; أَبْيَاتًا، الْأَمْوَاتَ (a radical tāʾ) and زَكَاتَهُ (a singular) keep the fatḥa, and أَبْيَاتًا is no five-noun; against the authored lines ≥ 47 «منصوب … بالكسرة» plurals agree, and the kasra is never named where the authors write the fatḥa', async () => {
     const J = JSON.stringify;
@@ -25368,7 +25389,10 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     // (v352-K) bad 0 → ≤ 1, measured: the shelf without the readings holds 0; the one is «وَإِيهٍ» (khasais-al-kalam-wal-qawl s5, Ibn Jinnī's «مِنْ نَحْوِ صَهٍ وَإِيهٍ»), authored an ism fiʿl built on kasra with the tanwin of indefiniteness — the case engine, which does not know إِيهٍ, claims it as a ḥarf / majrūr after «نَحْوِ»: the engine's
     // (v365 merge, second, 2026-11-30) bad ≤ 1 → ≤ 2: Shudhūr 11:s2 «كَنَزَالِ» — authored «الْكَافُ حَرْفُ جَرٍّ لِلتَّمْثِيلِ، وَمَا بَعْدَهَا لَفْظٌ مَحْكِيٌّ فِي مَحَلِّ جَرٍّ — وَ«نَزَالِ» فِي نَفْسِهِ اسْمُ فِعْلِ أَمْرٍ … مَبْنِيٌّ», the case engine claims the token as majrūr after the kāf: like «وَإِيهٍ», the engine's
     // (v371-T, 2026-12-10) the count pin «≤ 2» is a RATE pin at the measured fraction (rate371): a book that lands raises the count, not the rate
-    if (rate371('the ism fiʿl claimed as a ḥarf / majrūr', r.bad, r.named + r.bad, [2, 45]) || r.named < 29) throw new Error((rate371.last || '') + ' — against the authored lines: ' + J({ auth: r.auth, named: r.named, bad: r.bad, list: r.list }));
+    /* (v371-L, 2026-12-11) 2 / 45 → 3 / 46, rate371 at the measured fraction. Against the page of 243132f the older two are the same two; the one added is today's — siyar-ibn-al-mubarak-fi-al-kuttab
+       1:s6:6 «فَقَالَ: هَاتِهَا»: the line is right («هَاتِ» a frozen command verb, NOT an ism fiʿl — Shudhūr, against al-Zamakhsharī: it takes the yāʾ, «هَاتِي» — and «هَا» its object) and is counted here
+       because it names «اسْمُ فِعْلٍ» to deny it; the engine does not peel the pronoun off «هَاتِ» and claims a noun in jarr. Judged E in research/story-audit-triage-delta-l371.json — for the next engine round */
+    if (rate371('the ism fiʿl claimed as a ḥarf / majrūr', r.bad, r.named + r.bad, [3, 46]) || r.named < 29) throw new Error((rate371.last || '') + ' — against the authored lines: ' + J({ auth: r.auth, named: r.named, bad: r.bad, list: r.list }));
   });
   await check('v330 — the fāʿil and the mubtadaʾ keep their office beside their pronoun (the v327 note; Murib.encSeat330, DabtEngine.diptoteObj330): جَاءَ صَاحِبُهُ — «فَاعِلٌ، وَالضَّمِيرُ مُضَافٌ إِلَيْهِ»; كِتَابُهُ جَمِيلٌ — «مُبْتَدَأٌ، وَالضَّمِيرُ مُضَافٌ إِلَيْهِ»; وَإِذِ ابْتَلَى إِبْرَاهِيمَ رَبُّهُ — رَبُّهُ the doer, إِبْرَاهِيمَ the object; سَمِعَ الْمَلِكُ سُؤَالَهُ keeps v327\'s object; against the authored lines ≥ 230 fāʿils, ≥ 250 mubtadaʾs and ≥ 75 kāna-isms with a pronoun named so, and no more than 200 such lines left with only «وَالضَّمِيرُ مُضَافٌ إِلَيْهِ»', async () => {
     const J = JSON.stringify;
@@ -26421,8 +26445,8 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (bad.length) throw new Error(bad.join(' | '));
   });
   await check('v371-L — OFF switches the trained pass off (the assertion of «v369-vowel», on no locked file): with Tashkil369.OFF a typed sentence carries no tier, no alternative and no «why», and a word the shelf does not hold keeps the bare stem the engine alone leaves it; with the pass on the same word gets its stem from the table and a tier — the probe word is found among candidates (a word that joins the shelf stops being a probe, by name)', async () => {
-    const P = await page.evaluate(() => Probe369());
-    if (!P.word) throw new Error('every probe word has joined the shelf (' + P.tried.join('، ') + '): name new ones in Probe369');
+    const P = await page.evaluate(PROBE369);
+    if (!P.word) throw new Error('every probe word has joined the shelf (' + P.tried.join('، ') + '): name new ones in PROBE369');
     if (P.offTier !== 'undefined' || P.offMarks) throw new Error('OFF does not switch the pass off: ' + JSON.stringify(P));
     if (!P.onStem || !/^(certain|likely|open)$/.test(P.onTier || '')) throw new Error('with the pass on «' + P.word + '» has no stem or no tier: ' + JSON.stringify(P));
     console.log('      probe «' + P.word + '»: off «' + P.off + '», on «' + P.on + '» (' + P.onTier + ')');

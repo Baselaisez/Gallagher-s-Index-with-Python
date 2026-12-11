@@ -27,6 +27,7 @@ def JAALA(ism_ar, ism_en, ism_tr, hidden=True):
         "Fâ atıf; «ceale» burada şurû' fiili (nâkıs): «…maya koyuldu», fetha üzere mebnî; " + tail[2] + "; haberi sonraki muzâri cümlesi.",
         segments=[seg("فَ", "fa", "conj"), seg("جَعَلَ", "jaala", "verb")])
 KH_JAALA = (" — وَالْجُمْلَةُ فِي مَحَلِّ نَصْبٍ خَبَرُ «جَعَلَ»", "; the clause is the predicate of «set about», in the seat of nasb", "; cümle «ceale»nin haberi, mahallen mansûb")
+ROLE["ismjaala"] = ("اسْمُ «جَعَلَ»", "The noun (ism) of «set about»", "«Ceale»nin ismi", ["afal-al-muqaraba", "kana-wa-akhawatuha"], "raf")   # (v371-L)
 TITLES = [{"ar": "الطَّسْتُ وَالْمِنْدِيلُ", "en": "The basin and the cloth", "tr": "Leğen ve mendil"}]
 S1 = [
  SEN(1, "Al-Ḥākim said: Muḥammad ibn Aḥmad ibn ʿUmar told me; Muḥammad ibn al-Mundhir related to us; ʿUmar ibn Saʿīd al-Ṭāʾī related to me; ʿUmar ibn Ḥafṣ al-Ṣūfī related to us at Manbij; he said:",
@@ -94,7 +95,7 @@ S1 = [
        note=(" — ظَرْفٌ مُتَعَلِّقٌ بِمَحْذُوفٍ صِلَةٍ: مَا اسْتَقَرَّ مَعَهُ", " — an adverb hanging on an omitted relative clause: «what is with him»", " — mahzûf sılaya müteallik zarf: «yanında bulunan»"), p=".")]),
  SEN(5, "And a man would put in ten dirhams, and another twenty,",
      "Biri on dirhem atmaya başladı, öteki yirmi;",
- [JAALA("", "", "", hidden=False), NOUN("الرَّجُلُ", "rajul", "fail", note=(" — وَهُوَ اسْمُ «جَعَلَ» مَرْفُوعٌ", " — that is, the noun of «set about», in raf'", " — yani «ceale»nin ismi, merfû")),
+ [JAALA("", "", "", hidden=False), NOUN("الرَّجُلُ", "rajul", "ismjaala"),   # (v371-L) the noun after a verb of beginning is its ISM, not a doer (Shudhūr, afʿāl al-muqāraba): the line said «فَاعِلٌ … وَهُوَ اسْمُ جَعَلَ»
   VERB("يُلْقِي", "alqa", "uy", form="form-iv-verbs", g=["naqis-verbs"], hid="هُوَ", ref=RJ, cl=KH_JAALA),
   NOUN("عَشْرَةَ", "ashara", "maful", mudaf=True, g=["asma-al-adad-fil-kafiya"],
        note=(" — كَذَا ضُبِطَتْ فِي الطَّبْعَةِ بِسُكُونِ الشِّينِ فَأُبْقِيَتْ، وَهِيَ لُغَةٌ، وَالْمَشْهُورُ «عَشَرَةَ» بِفَتْحِهَا", " — so the print vowels it, with sukūn on the shīn, and it is kept: a dialect form; the common one is «ʿasharata»",

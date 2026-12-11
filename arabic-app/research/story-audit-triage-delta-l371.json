@@ -1,0 +1,333 @@
+{
+ "tag": "l371",
+ "wave": "v371-L",
+ "date": "2026-12-11",
+ "note": "The whole suite's run on the merged tree f23502e failed seven shelf measures (wave 184 «مَا», v327 kāna, v328 the ẓarf with a pronoun, v330 the verbs of approach, v330 the ism fiʿl, v334's corpus audit, v368-V's sentence path). Each was measured on the page of 243132f (this morning's pushed tree) and on today's page, record by record (scratch v371/l: c7.sh, c7diff.py): NO record on an older story moved — every added record is in today's content (the twenty imported stories, al-Nadwī's chapters 113–128), none is gone. Today's engine on the older shelf alone (today's stories taken out of the page's list) gives the morning's figures (v334: 2825/1108/1). The added records are judged here. Two were the author's slips, corrected in today's packages through their authoring scripts (`corrected`). The other twelve: E = the engine is wrong by the books (ten), C = a difference of view (two). v334 (+149 clauses, +12 isnāds, no new violation) and v368-V (al-Nadwī 115:s1, the verse «الٓمٓ ۝ غُلِبَتِ الرُّومُ»: the Qurʾānic madda the voice path spells out — an intended difference) carry no judgment: they are counts of content.",
+ "legend": {
+  "verdict": "L = the line, E = the engine, C = contested (the house's vocabulary, v342)",
+  "engine": "ma184 = wave 184's «مَا» measure (CaseEngine.claim), kana327 = v327's kāna audit (Murib.line), zarf328 = v328's ẓarf + pronoun audit, ismfil330 / muqaraba330 = v330's audits — none of them is one of GrammarAudit339's six live engines",
+  "key": "as each check prints it: story:chapter:sentence:word (1-based; zarf328 prints the 0-based row)"
+ },
+ "measured": {
+  "ma184": {
+   "morning_243132f": {
+    "right": 970,
+    "wrong": 55,
+    "silent": 173
+   },
+   "today": {
+    "right": 997,
+    "wrong": 60,
+    "silent": 177
+   },
+   "pin": [
+    60,
+    1057
+   ]
+  },
+  "kana327": {
+   "morning_243132f": {
+    "agree": 1083,
+    "dis": 55
+   },
+   "today_before_correction": {
+    "agree": 1128,
+    "dis": 61
+   },
+   "today": {
+    "agree": 1129,
+    "dis": 60
+   },
+   "pin": [
+    60,
+    1189
+   ]
+  },
+  "zarf328": {
+   "morning_243132f": {
+    "both": 494,
+    "extra": 9
+   },
+   "today": {
+    "both": 508,
+    "extra": 10
+   },
+   "pin": [
+    10,
+    518
+   ]
+  },
+  "muqaraba330": {
+   "morning_243132f": {
+    "fail": 5
+   },
+   "today_before_correction": {
+    "fail": 6
+   },
+   "today": {
+    "fail": 5
+   }
+  },
+  "ismfil330": {
+   "morning_243132f": {
+    "named": 43,
+    "bad": 2
+   },
+   "today": {
+    "named": 43,
+    "bad": 3
+   },
+   "pin": [
+    3,
+    46
+   ]
+  },
+  "tartib334": {
+   "morning_243132f": "2825/1108/1",
+   "today_engine_on_the_older_shelf": "2825/1108/1",
+   "today": "2974/1120/1"
+  },
+  "voice368": {
+   "morning_243132f": {
+    "sens": 7830,
+    "diff": 18
+   },
+   "today": {
+    "sens": 8139,
+    "diff": 19
+   },
+   "new": [
+    "al-sira-al-nabawiyya-nadwi:115:s1"
+   ]
+  }
+ },
+ "corrected": [
+  {
+   "engine": "kana327",
+   "key": "siyar-ibn-al-mubarak-inda-malik:1:s5:1",
+   "word": "فَكَانَ",
+   "was": "… وَالْفَاعِلُ بَعْدَهُ — نَاقِصٌ.",
+   "now": "… وَاسْمُهُ بَعْدَهُ — نَاقِصٌ.",
+   "why": "the author's slip (the kit's «doer_after» on a deficient verb): the line itself calls the verb nāqiṣ and the next token «الْقَارِئُ» «اسْمُ كَانَ» — a nāqiṣ verb raises an ISM, not a doer. Corrected in tools/authoring/author_siyar_ibn_al_mubarak_inda_malik.py.",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 2690,
+    "ar": "والمراد بالتام: ما يكتفي بمرفوعه وبالناقص: ما لا يكتفي بمرفوعه بل يحتاج معه إلى منصوب"
+   }
+  },
+  {
+   "engine": "muqaraba330",
+   "key": "siyar-ibn-al-mubarak-wa-al-sufiyya:1:s5:2",
+   "word": "الرَّجُلُ",
+   "was": "فَاعِلٌ مَرْفُوعٌ بِالضَّمَّةِ — وَهُوَ اسْمُ «جَعَلَ» مَرْفُوعٌ.",
+   "now": "اسْمُ «جَعَلَ» مَرْفُوعٌ بِالضَّمَّةِ.",
+   "why": "the author's slip: the line called the noun a doer and then the ism of «جَعَلَ»; with the verb of beginning (the verb's own line: «نَاقِصٌ مِنْ أَفْعَالِ الشُّرُوعِ … وَاسْمُهُ بَعْدَهُ») it is the ism only. Corrected in tools/authoring/author_siyar_ibn_al_mubarak_wa_al_sufiyya.py (ROLE «ismjaala»)."
+  }
+ ],
+ "records": [
+  {
+   "engine": "ma184",
+   "key": "al-sira-al-nabawiyya-nadwi:117:s3:11",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "117",
+   "sen": "s3",
+   "word": "مَا",
+   "verdict": "E",
+   "why": "«بَعْدَ مَا كَانَ الْمُسْلِمُونَ مُسْتَضْعَفِينَ»: the line reads the maṣdarī ḥarf after «بَعْدَ» (the books' reading); the engine claims a built noun in the muḍāf ilayh's place — the same miss as «بَعْدَ مَا طُعِنَ» (tabaqat-hawl-al-muttala 1:s2:6, v358-T). For the next engine round.",
+   "cite": {
+    "file": "research/sources/mughni-al-labib-src.txt",
+    "line": 3391,
+    "ar": "وَالثَّانِي أَن تكون مَصْدَرِيَّة وَهِي نَوْعَانِ زمانية وَغَيرهَا"
+   },
+   "authored": "harf",
+   "engineClaim": "mabni"
+  },
+  {
+   "engine": "ma184",
+   "key": "siyar-hammad-wa-al-wadai:1:s7:3",
+   "pkg": "siyar-hammad-wa-al-wadai",
+   "ch": "1",
+   "sen": "s7",
+   "word": "فَمَا",
+   "verdict": "E",
+   "why": "«وَاسْتَتَرَ حَمَّادٌ فَمَا ظَهَرَ حَتَّى أَوْدَعَهَا الْقَاضِي»: the negation before a past verb whose doer is hidden (the clause is whole: «فَمَا ظَهَرَ»); the engine claims a built noun (a relative with no ʿāʾid and no seat).",
+   "cite": {
+    "file": "research/sources/mughni-al-labib-src.txt",
+    "line": 3388,
+    "ar": "أَحدهَا أَن تكون نَافِيَة"
+   },
+   "authored": "harf",
+   "engineClaim": "mabni"
+  },
+  {
+   "engine": "ma184",
+   "key": "siyar-ibn-al-mubarak-fi-al-kuttab:1:s10:2",
+   "pkg": "siyar-ibn-al-mubarak-fi-al-kuttab",
+   "ch": "1",
+   "sen": "s10",
+   "word": "وَمَا",
+   "verdict": "E",
+   "why": "«قُلْتُ: وَمَا عَلَيَّ مِنْ ذٰلِكَ»: the question noun, a mubtadaʾ whose khabar is the jarr phrase «عَلَيَّ» (a question in the sense of a denial); the engine claims a ḥarf.",
+   "cite": {
+    "file": "research/sources/mughni-al-labib-src.txt",
+    "line": 3335,
+    "ar": "أَحدهمَا الاستفهامية وَمَعْنَاهَا أَي شَيْء"
+   },
+   "authored": "mabni",
+   "engineClaim": "harf"
+  },
+  {
+   "engine": "ma184",
+   "key": "siyar-ibn-al-mubarak-inda-malik:1:s6:3",
+   "pkg": "siyar-ibn-al-mubarak-inda-malik",
+   "ch": "1",
+   "sen": "s6",
+   "word": "مَا",
+   "verdict": "E",
+   "why": "«فَيَسْأَلُهُ مَالِكٌ: مَا مَذْهَبُكُمْ فِي هٰذَا»: the question before an annexed rafʿ noun — the engine's own rule reads it at a sentence's head, not after the verb of asking and its doer; it claims a ḥarf.",
+   "cite": {
+    "file": "research/sources/mughni-al-labib-src.txt",
+    "line": 3335,
+    "ar": "أَحدهمَا الاستفهامية وَمَعْنَاهَا أَي شَيْء"
+   },
+   "authored": "mabni",
+   "engineClaim": "harf"
+  },
+  {
+   "engine": "ma184",
+   "key": "siyar-ibn-al-mubarak-wa-al-sufiyya:1:s4:12",
+   "pkg": "siyar-ibn-al-mubarak-wa-al-sufiyya",
+   "ch": "1",
+   "sen": "s4",
+   "word": "مَا",
+   "verdict": "E",
+   "why": "«يُلْقِي كُلُّ رَجُلٍ مِنْكُمْ تَحْتَ الْمِنْدِيلِ مَا مَعَهُ»: the relative, the object of «يُلْقِي», its ṣila the ẓarf «مَعَهُ» — the engine's rule «before a ẓarf that can only be a ṣila» does not reach it across the ẓarf phrase «تَحْتَ الْمِنْدِيلِ»; it claims a ḥarf.",
+   "cite": {
+    "file": "research/sources/mughni-al-labib-src.txt",
+    "line": 3313,
+    "ar": "نَاقِصَة وَهِي الموصولة نَحْو {مَا عنْدكُمْ ينْفد وَمَا عِنْد الله بَاقٍ}"
+   },
+   "authored": "mabni",
+   "engineClaim": "harf"
+  },
+  {
+   "engine": "kana327",
+   "key": "al-sira-al-nabawiyya-nadwi:120:s8:9",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "120",
+   "sen": "s8",
+   "word": "فَكَانَ",
+   "verdict": "E",
+   "why": "«وَخَطَبَ أَبُو طَالِبٍ الْخُطْبَةَ فَكَانَ الزَّوَاجُ»: the sentence ends on the rafʿ noun — kāna is complete («وَقَعَ») and «الزَّوَاجُ» its doer, as the line says; the engine names an ism with no khabar in sight.",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 2690,
+    "ar": "والمراد بالتام: ما يكتفي بمرفوعه وبالناقص: ما لا يكتفي بمرفوعه بل يحتاج معه إلى منصوب"
+   },
+   "authored": "تَامٌّ، وَفَاعِلُهُ بَعْدَهُ",
+   "engineLine": "نَاقِصٌ، وَاسْمُهَا «الزَّوَاجُ»"
+  },
+  {
+   "engine": "kana327",
+   "key": "siyar-al-mubariz-bi-tarasus:1:s10:10",
+   "pkg": "siyar-al-mubariz-bi-tarasus",
+   "ch": "1",
+   "sen": "s10",
+   "word": "كَانَ",
+   "verdict": "C",
+   "why": "«فِي الْمَوْضِعِ الَّذِي كَانَ»: the line reads the complete kāna («وُجِدَ») with the ʿāʾid dropped («كَانَ فِيهِ»); the engine reads the deficient one with its hidden ism — whose khabar would be that same dropped «فِيهِ». Two readings of one ellipsis; the books' test (does it rest on its rafʿ?) allows either here.",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 2690,
+    "ar": "والمراد بالتام: ما يكتفي بمرفوعه وبالناقص: ما لا يكتفي بمرفوعه بل يحتاج معه إلى منصوب"
+   },
+   "authored": "تَامٌّ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ",
+   "engineLine": "نَاقِصٌ، وَاسْمُهَا ضَمِيرٌ مُسْتَتِرٌ"
+  },
+  {
+   "engine": "kana327",
+   "key": "tabaqat-ibrahim-al-taymi-fi-al-sijn:1:s12:2",
+   "pkg": "tabaqat-ibrahim-al-taymi-fi-al-sijn",
+   "ch": "1",
+   "sen": "s12",
+   "word": "أَصْبَحَ",
+   "verdict": "E",
+   "why": "«فَلَمَّا أَصْبَحَ قَالَ»: «he entered upon the morning» — complete, as the line says and as Ibn ʿAqīl's own example reads («حِينَ تُصْبِحُونَ»); nothing follows it but the answer of «لَمَّا». The engine names a deficient verb with a hidden ism.",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 2692,
+    "ar": "{فَسُبْحَانَ اللهِ حِينَ تُمْسُونَ وَحِينَ تُصْبِحُونَ}"
+   },
+   "authored": "تَامٌّ بِمَعْنَى دَخَلَ فِي الصَّبَاحِ",
+   "engineLine": "نَاقِصٌ، وَاسْمُهَا ضَمِيرٌ مُسْتَتِرٌ"
+  },
+  {
+   "engine": "kana327",
+   "key": "tabaqat-said-yuzawwiju-ibnatahu:1:s3:2",
+   "pkg": "tabaqat-said-yuzawwiju-ibnatahu",
+   "ch": "1",
+   "sen": "s3",
+   "word": "أَمْسَتْ",
+   "verdict": "E",
+   "why": "«فَلَمَّا أَمْسَتْ قَالَ لَهَا»: «she entered upon the evening» — complete («حِينَ تُمْسُونَ»); the same miss as «فَلَمَّا أَصْبَحَ».",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 2692,
+    "ar": "{فَسُبْحَانَ اللهِ حِينَ تُمْسُونَ وَحِينَ تُصْبِحُونَ}"
+   },
+   "authored": "تَامٌّ بِمَعْنَى دَخَلَتْ فِي الْمَسَاءِ",
+   "engineLine": "نَاقِصٌ، وَاسْمُهَا ضَمِيرٌ مُسْتَتِرٌ"
+  },
+  {
+   "engine": "kana327",
+   "key": "tabaqat-jawhar-fatima:1:s3:6",
+   "pkg": "tabaqat-jawhar-fatima",
+   "ch": "1",
+   "sen": "s3",
+   "word": "صَارَ",
+   "verdict": "E",
+   "why": "«مِنْ أَيْنَ صَارَ هٰذَا إِلَيْكِ»: ṣāra with «إِلَى» is «came / passed to» — complete, resting on its rafʿ «هٰذَا» (its doer), as the line says; the engine names «هٰذَا» its ism with no khabar.",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 2690,
+    "ar": "والمراد بالتام: ما يكتفي بمرفوعه وبالناقص: ما لا يكتفي بمرفوعه بل يحتاج معه إلى منصوب"
+   },
+   "authored": "تَامٌّ بِمَعْنَى انْتَقَلَ، وَالْفَاعِلُ بَعْدَهُ",
+   "engineLine": "نَاقِصٌ، وَاسْمُهَا «هٰذَا»"
+  },
+  {
+   "engine": "zarf328",
+   "key": "tabaqat-shurayh-wa-faras-umar:1:s6:3",
+   "pkg": "tabaqat-shurayh-wa-faras-umar",
+   "ch": "1",
+   "sen": "s6",
+   "word": "وَبَيْنَكَ",
+   "verdict": "C",
+   "why": "«اجْعَلْ بَيْنِي وَبَيْنَكَ حَكَمًا»: the line names «وَبَيْنَكَ» by its seat (a maʿṭūf on «بَيْنِي», manṣūb, annexed), the engine by its kind (ẓarf makān, annexed) — the follower takes the iʿrāb of what it follows and is itself the same ẓarf; both right, as iqd-al-arabi-wa-al-amir 2:s31 and suwar-bal-uqimu-maak 2:s15 (v365).",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 7762,
+    "ar": "يتبع في الإعراب الأسماء الأول ... نعت وتوكيد وعطف وبدل"
+   },
+   "authored": "مَعْطُوفٌ مَنْصُوبٌ، مُضَافٌ",
+   "engineLine": "ظَرْفُ مَكَانٍ مَنْصُوبٌ، مُضَافٌ"
+  },
+  {
+   "engine": "ismfil330",
+   "key": "siyar-ibn-al-mubarak-fi-al-kuttab:1:s6:6",
+   "pkg": "siyar-ibn-al-mubarak-fi-al-kuttab",
+   "ch": "1",
+   "sen": "s6",
+   "word": "هَاتِهَا",
+   "verdict": "E",
+   "why": "«فَقَالَ: هَاتِهَا»: the line is right and says why — «هَاتِ» is a frozen command VERB, not an ism fiʿl, because it takes the yāʾ of the addressed woman (Shudhūr, against al-Zamakhsharī) — and «هَا» its object. The engine does not peel the pronoun off «هَاتِ» and claims a noun in jarr. The audit counts the line because it names «اسْمُ فِعْلٍ» (to deny it). For the next engine round: «هَاتِ / تَعَالَ» + an attached pronoun.",
+   "cite": {
+    "file": "research/sources/sharh-shudhur-al-dhahab-src.txt",
+    "line": 70,
+    "ar": "خلافًا للزمخشري فِي زَعمه أَنَّهُمَا من أَسمَاء الْأَفْعَال وَلنَا أَنَّهُمَا يدلان على الطّلب ويقبلان الْيَاء"
+   },
+   "authored": "فِعْلُ أَمْرٍ جَامِدٌ",
+   "engineClaim": "jarr"
+  }
+ ]
+}
