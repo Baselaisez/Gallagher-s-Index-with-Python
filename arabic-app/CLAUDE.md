@@ -29,6 +29,20 @@ local whole-suite run did not include.)
 The full gate runs the smoke suite as `python3 tools/smoke_shards.py` (v371-T): four parallel shards, then the speed checks alone —
 proven equal to a serial run check for check (below). CI still runs `node tools/smoke_test.js` serially; the two are the same suite.
 
+## The locked sets (owner, 2026-12-03; the role set replaced 2026-12-11)
+
+Two files are LOCKED: **`content/eval/locked_vowel.jsonl`** (v369-vowel) and **`content/eval/locked_roles371.jsonl`** (v371-R — the FRESH locked role
+set; it replaced `locked_roles.jsonl`, which the owner retired on 2026-12-11 to the development set `content/eval/roles_retired369.jsonl`).
+They are the only honest measure of what a learner sees on a sentence that is in no story. **Nobody opens them** — no agent, no script outside the
+whole-suite run: not `cat`, not `grep`, not a row count by hand, not a parser run that prints a word. Only the two checks «v369-vowel» and «v371-R
+roles» read them, and only inside the whole suite; they print sums. Nothing is fitted, calibrated or debugged on them; a failure there is read through
+the sets that may be read (`roles_dev`, `roles_train`, `roles_retired369`, `roles371_open`, `devside_vowel`, the shelf typed bare).
+**Keep both checks out of every `SMOKE_ONLY` pattern** — a bare «conjugation», «roles» or «v371-» matches one by accident (it happened on 2026-12-10);
+«v371-R roles» refuses to read its file under `SMOKE_ONLY` and fails unread. The 17 sūras of the retired role set are still the Qurʾān part of the
+locked VOWELLING set (`roles_split.json` → `vowel_locked`): their verses are not material for the vowelling engine, a prior or a model.
+When a locked set has been read by the whole suite with engine fixes in between, it is no longer clean: say so, and the owner decides (retire it,
+build a fresh one — «v371-R» is how).
+
 ## v371-T — the suite in shards, the speed checks A/B, rate pins, the ṣarf twins (2026-12-10)
 
 Why (2026-12-04): agents ran subsets and 18 whole-suite failures surfaced late; count pins («≤ 58 wrong») broke whenever a book
@@ -19950,7 +19964,7 @@ train+dev rows: 0 of 200 (one-sided 95 % bound ≤ 1.5 %). Split BY SŪRA with s
 in the app (dev 820, locked 780). Only word → class / role labels, the verse and its locus are kept; the book's wording is NOT in the repository,
 in the app or here. **Rights: a 2006 commercial edition, in copyright; Shamela states no licence.** Used only to measure; nothing ships. The
 owner decides whether the derived labels may stay in the repository.
-**LOCKED is never read row by row**: `node tools/eval_roles.js --split locked` prints sums only and refuses `--rows`. It was read three times
+**LOCKED is never read row by row**: `node tools/eval_roles.js --split locked` prints sums only and refuses `--rows`. *(2026-12-11, v371-R: this set was RETIRED by the owner — it is `content/eval/roles_retired369.jsonl` now, `--split retired`, rows allowed; the locked role set is `content/eval/locked_roles371.jsonl`, see «v371-R» and «The locked sets» at the top.)* It was read three times
 in this round (after1 … after7 — the final), each time only its sums; no threshold or rule was chosen on it (the thresholds were set on
 DEV; every change between reads came from the shelf, from DEV typed or from a failing story-corpus check).
 
@@ -21765,3 +21779,159 @@ The locked sets were not opened: the two locked checks were not run, their CODE 
   sūras hold a verse of that kind («كُنَّا نَحْنُ الْ…ِينَ»), the count returns to 3 wrong of 626 and both floors pass (99.5 %, 99.6 %); if the one wrong role there is of a
   kind neither the role sets nor the shelf show, it stands, and the remaining difference is not something the sets that may be read can explain — the owner's to weigh
   (the pin was measured on a table and an engine that named no pronoun's office; today 115 pronoun offices are shown certain on TRAIN + DEV, all right).
+
+## v371-R — the locked role set retired and replaced (2026-12-11)
+The owner's decision (2026-12-11): the locked ROLE set of v369-T had been read by the whole suite four times in 24 hours with engine fixes in between (certain roles 626 of
+636, 623 of 627, 622 of 626 against a floor of 99.5 %), so it was no longer a clean test — retire it to a development set, find its wrong words directly, fix them by rule,
+and gate on a FRESH locked set. The locked VOWEL set is not part of the decision: it stays locked and was not opened. Worktree `tmp/r371`, scratch `…/scratchpad/v371/rr/`
+(PROGRESS.md; `ret.sh <tag> <reader> <split>` = `eval_roles --rows --keys`; `wrongs.py` = every word certain and wrong on two pages; `vdiff.py` = every verdict that moved;
+`cellctx.py` = a cell's precision by the word before; `probe.js` / `dbg.js` = the lab's cards and the analyzer's rows; `blkR.js` + `patch_engine.py` = the block).
+
+**Part 1 — the retirement.** `content/eval/locked_roles.jsonl` → **`content/eval/roles_retired369.jsonl`** (`git mv`; its rows say `"split": "retired"`). `roles_split.json`: the
+tier is `retired` (`split.retired`, `suras[n].split`), a dated note records the decision, and **`vowel_locked`** names the same 17 sūras for the vowelling half, where they stay
+locked. Tools: `eval_roles.js --split retired` (rows allowed; `--split locked` is the fresh file, sums only), `roles_parse.py`, `roles_dedupe.py`, `roles_calibrate.py`
+(a retired row is refused: the tables are TRAIN's), `build_locked_vowel.py` (reads `vowel_locked`). **`ft_data.py` — the wall is unchanged:** it stands on «every sūra that is
+not TRAIN» (an assertion that all 114 carry a tier and that no vowel-locked sūra is TRAIN); the walled sūras before and after are the same 36; the retired set is no source of
+the model. **For the owner — one consequence that cannot be undone:** the retired sūras' verses are the Qurʾān part of the locked vowelling set (its quota: 600 of 4,350
+sentences); reading the retired role set row by row means those verses are no longer unseen by engine work. Of this round's rules only «لِمَ» writes vowels (below).
+
+**The diagnosis** (`ret.sh`, the check's own path, bare and vowelled; 243132f against ba2401f, the same gold):
+
+| retired set | certain roles 243132f → today | every certain word | new since 243132f |
+|---|---|---|---|
+| bare | 614 / 617 → 622 / 626 | 979 / 983 → 995 / 1,000 | ONE: 43:58 «أَمْ هُوَ» |
+| vowelled | 875 / 881 → 877 / 883 | 1,534 / 1,542 → 1,543 / 1,551 | none |
+
+Twelve words were certain and wrong on either page (five bare, eight vowelled, «الْمُرْسَلُونَ» in both). Each against the book:
+1. 43:58 «أَآلِهَتُنَا خَيْرٌ **أَمْ هُوَ**» (bare; NEW) — shown «مُبْتَدَأٌ»; the book: maʿṭūf. v371-E4's rule (c) called every separate pronoun a mubtadaʾ and round 2 of v371-L did
+   not know the seat after «أَمْ»; neither DEV nor TRAIN nor the shelf holds a pronoun after «أَمْ» with no khabar behind it — which is why two rounds could not find it. → (am)
+2. 12:8 «قَالُوا **لَيُوسُفُ** وَأَخُوهُ أَحَبُّ» (bare) — shown majrūr by «لِـ»; the book: the lām of the beginning, a mubtadaʾ. After a verb of saying the jarr reading is right 22 times
+   of 24 on the three sets (no cap); the sign here is the noun joined to it, «وَأَخُوهُ», in rafʿ by its wāw. → (atf)
+3. 27:10 «لَا يَخَافُ لَدَيَّ **الْمُرْسَلُونَ**» (bare and vowelled) — the line said «مَرْفُوعٌ … بِالْوَاوِ، مُضَافٌ إِلَيْهِ»: an office of jarr on a word whose letters show rafʿ. → (sign)
+4. 27:46 «يَا قَوْمِ **لِمَ** تَسْتَعْجِلُونَ» (bare) — read «لَمْ», and the vowelling then CUT THE VERB'S NŪN («تَسْتَعْجِلُوا»: the typed letters changed). DEV had the family twice
+   (20:125, 61:5) among yesterday's «five left». → (lima)
+5. 6:53 «أَلَيْسَ اللهُ **بِأَعْلَمَ**» (vowelled) — majrūr; the book: the khabar of «لَيْسَ» under the extra bāʾ. Rule (d) of v371-E4 did not see «لَيْسَ» behind the hamza. → (ba)
+6. 6:80 «**وَحَاجَّهُ** قَوْمُهُ» (vowelled) — «فِعْلُ أَمْرٍ … وَفَاعِلُهُ «قَوْمُهُ»»: a command with a written doer; the past of the doubled فَاعَلَ is written the same. → (amr)
+7. 7:112 «**يَأْتُوكَ** بِكُلِّ سَاحِرٍ» (vowelled; DEV 26:37 the same) — «مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ» on a five-verb written without its nūn. → (nun)
+8. 7:135 «هُمْ **بَالِغُوهُ**» (vowelled; TRAIN 16:7 «بَالِغِيهِ», 47:2 «بَالَهُمْ») — read «بِـ + الْـ», majrūr, though the lām wears a vowel (the edition writes «بالِغُوهُ»). → (lam)
+9. 12:6 «مِنْ قَبْلُ **إِبْرَاهِيمَ**» (vowelled; DEV 26:120 «بَعْدُ الْبَاقِينَ», TRAIN 3:4 «مِنْ قَبْلُ هُدًى») — muḍāf ilayh of a «قَبْلُ» written with the ḍamma. → (ghaya)
+10. 12:66 «قَالَ **اللهُ** عَلَى مَا نَقُولُ وَكِيلٌ» (vowelled) — the doer of «قَالَ»; the book: the first word of what is said. **LEFT**: after a verb of saying the cell is right 18 times of
+    19 on the three sets; no rule tells the two apart without the sense, and a cap would only be a cap to get under a number.
+11. 6:160 «**فَلَهُ** عَشْرُ أَمْثَالِهَا» (bare) and 12. 29:68 «مَثْوًى **لِلْكَافِرِينَ**» (vowelled) — **the GOLD looks wrong, the engine right; listed for the owner, not fixed**: the gold calls
+    «فَلَهُ» a particle (everywhere else it labels a jarr letter with its pronoun a majrūr, `jm`) and gives «لِلْكَافِرِينَ» the office of the phrase («نَعْتٌ») where the word is a majrūr.
+    The same kind on TRAIN / DEV, seen in passing (not fixed): 39:44 «قُلْ لِلَّهِ», 3:145 «بِإِذْنِ», 30:53 «بِهَادِ», 39:9 / 67:20 «أَمَّنْ» (labelled particles); 22:56 «جَنَّاتِ النَّعِيمِ»
+    (the muḍāf ilayh labelled naʿt); 2:211, 3:62, 3:122 «اللهَ / اللهِ» (a label of another word of the verse). Whether these are the book's slips or the parser's cannot be told without
+    the book's pages (not in the repository).
+
+**The rules — block «v371-R» of `prototype/reader.html`, `Alama371`** («the sign is heard before an office is stated»; post-passes on `SentenceAnalyzer.analyze`,
+`DabtEngine.vowel`, `Murib.line` and `Yaqin369.card`; nothing at load; `Alama371.off`, `Alama371.no.<rule>`). Each corrects a line that the word's own letters or the words
+beside it refute, or lowers its tier; none is certain where two readings stand.
+- **(lima)** «لم» typed bare before a muḍāriʿ of the five verbs that KEEPS its nūn is «لِمَ» (Alfiyya: «وَحَذْفُهَا لِلْجَزْمِ وَالنَّصْبِ سِمَهْ»; «وَمَا فِي الِاسْتِفْهَامِ إِنْ جُرَّتْ حُذِفْ
+  أَلِفُهَا»); the vowelling writes «لِمَ», the verb keeps its letters, and the trained prior's other ending («تَكْفُرُونِ») does not replace the engine's «تَكْفُرُونَ» there. Wave 190's
+  seat («before a verb that can only be a māḍī») is acted on only where it is sure — the word written «لِمَ», or the verb's first letter no muḍāriʿ letter («لم حشرتني»): typed
+  bare, «لم أشرك» is «لَمْ أُشْرِكْ» (DEV 18:42, 69:25: a first draft turned both; caught on DEV). Two limits the SHELF typed bare taught (yesterday's instrument,
+  `l/shelf/shelf_roles.js`): the nūn is not read where the women's form is written the same — the defective «لَمْ يَغْزُونَ», «لَمْ تَرْمِينَ» (al-ʿIzzī 15:s15; a yāʾ-final verb parts
+  them: «تُؤْذُونَ / تُؤْذِينَ») — nor where the bare letters are another verb's singular, the nūn a radical («وَلَمْ يُنَوِّنْ», Shudhūr 12:s3, which the analyzer had read «يَنُونَ» of وَنَى).
+  Controls: «لم يذهبوا», «يا ليتني لم أشرك», «لَمْ تَقُولُوا», «لم يغزون», «لم ترمين», «ضم ولم ينون».
+- **(sign)** a noun whose letters show rafʿ (the wāw of the sound plural or of the five nouns, the dual's alif) is no muḍāf ilayh (Kāfiya 46; Alfiyya «وَارْفَعْ بِوَاوٍ»). The office
+  is taken back; behind a third-person verb that has no doer yet, with only its ẓarf or jarr phrase between, it is that doer, with reserve; elsewhere no office is stated and the
+  offices of rafʿ are offered. Control: «عِنْدَ الْمُعَلِّمِينَ».
+- **(ghaya)** «قَبْلُ / بَعْدُ» written with the ḍamma annex nothing (Alfiyya «قَبْلُ كَغَيْرُ بَعْدُ …»): the word is no muḍāf, the noun after it no muḍāf ilayh — no office is stated
+  for it (open). Control: «مِنْ قَبْلِ الْفَجْرِ».
+- **(am)** a separate pronoun after «أَمْ» that nothing follows as its khabar (a noun, a jarr phrase, a verb agreeing with it) is the maʿṭūf of the muttaṣila, with reserve, the
+  mubtadaʾ of the munqaṭiʿa offered (Alfiyya «وَأَمْ بِهَا اعْطِفْ إِثْرَ هَمْزِ التَّسْوِيَهْ»). Controls: «أَمْ أَنْتُمْ لَا تُبْصِرُونَ», «أَمْ نَحْنُ الْمُنْزِلُونَ» (7 such on the three sets: all right, their tiers as before).
+- **(ba)** the khabar of «لَيْسَ» behind the hamza and of the negating «مَا» with its ism, under the extra bāʾ (Alfiyya «وَبَعْدَ مَا وَلَيْسَ جَرَّ الْبَا الْخَبَرْ»); of two bāʾ phrases the first is the
+  khabar only where it is an adjective («بِأَعْلَمَ بِالشَّاكِرِينَ», not «بِتَأْوِيلِ الْأَحْلَامِ بِعَالِمِينَ»); and «مَا» + a noun + «بِـ» is also the QUESTION («فَمَا ظَنُّكُمْ بِرَبِّ الْعَالَمِينَ», TRAIN 37:87 — a
+  first draft called it the khabar): the negating «مَا» is read only where its ism is a separate pronoun or the word under the bāʾ is an adjective. TRAIN: «وَمَا أَنْتُمْ بِمُعْجِزِينَ» ×4, «وَمَا أَنَا بِظَلَّامٍ», «أَلَيْسَ هٰذَا بِالْحَقِّ» now right.
+- **(nun)** a five-verb written without its nūn is not marfūʿ: majzūm (the answer of a request, a jāzim), or manṣūb where it is joined to a manṣūb verb; two moods named, never
+  certain. Control: «يَأْتُونَكَ». (Before «نِي» the nūn is not read: «أَتُحَاجُّونِّي».)
+- **(amr)** a command has no written doer (Alfiyya «وَمِنْ ضَمِيرِ الرَّفْعِ مَا يَسْتَتِرُ كَافْعَلْ»): a line «فِعْلُ أَمْرٍ … وَفَاعِلُهُ «…»» is the past of the same letters where the verb's own past
+  is written so («حَاجَّهُ قَوْمُهُ», «مَسَّكُمُ الضُّرُّ»); never certain.
+- **(lam)** a vowel on the «article's» lām with no waṣl behind it («بالِغُوهُ», «بالَهُمْ») refutes «بِـ + الْـ»: the jarr is taken back and the word's own sign read. Controls: «بِالِاسْمِ», «بِالْكِتَابِ».
+- **(atf)** typed bare, «لِـ» + a noun whose maʿṭūf shows rafʿ by its letters: the jarr stays first, the mubtadaʾ behind the lām of the beginning is offered, the card is not certain
+  (Alfiyya «تَالٍ بِحَرْفٍ مُتْبِعٍ عَطْفُ النَّسَقْ»). Controls: «قَالَ لِأَبِيهِ وَقَوْمِهِ» (certain), a sentence typed with its vowels.
+The engine reads the verse right now in 1, 3 (the doer), 4, 5, 6, 7 (the mood); in 2 the book's reading is offered; in 8 and 9 no office is claimed.
+
+**Measured — before (ba2401f) → after, the same gold** (`ret.sh base|r9`):
+
+| set | bare: certain roles · words · first · right or offered | vowelled: certain roles · words · first · right or offered |
+|---|---|---|
+| RETIRED (4,359 roles) | 622 / 626 → **622 / 622** · 995 / 1,000 → **995 / 996** · 3,135 → 3,144 · 3,782 → 3,790 | 877 / 883 → **877 / 879** · 1,543 / 1,551 → **1,543 / 1,545** · 3,397 → 3,403 · 3,954 → 3,961 |
+| DEV (4,426) | 598 / 603 → 598 / 601 · 966 / 971 → 966 / 969 · 3,049 → 3,054 · 3,756 → 3,762 | 871 / 877 → 869 / 874 · 1,531 / 1,541 → 1,529 / 1,536 · 3,334 → 3,338 · 3,958 → 3,965 |
+| TRAIN (15,707) | 2,097 / 2,103 = · 3,130 / 3,139 = · 11,145 → 11,153 · 14,010 → 14,016 | 3,079 / 3,101 → 3,079 / 3,097 · 5,100 / 5,130 → 5,100 / 5,126 · 12,079 → 12,083 · 14,481 → 14,487 |
+
+No crash, no empty answer anywhere. DEV vowelled «871 → 869 right»: «وَمَا هُوَ بِمَيِّتٍ» (14:17) and «بِقَوْلِ شَاعِرٍ» (69:41) were certain by the book's SECOND label (majrūr) and are the
+book's first now (the khabar), «likely» — no right answer was lost. What is left wrong and certain on the retired set: one WORD bare (11) and two roles vowelled (10, 12).
+The owner's ibare TRAIN (85 records, `v371/e4/own.sh` + `gs.py`): vowel 1,597 / 1,738, ending 1,651, role 1,555 / 1,745, case 1,234 / 1,372, root 276 / 290, form 282, bāb 176 / 186,
+tense 271 / 274, voice 253 / 270, ṣīgha 259 / 273, certain-and-wrong 2 + 9 + 5 — every figure EQUAL before and after. DEV `eval_typed`: bare 427 / 28 / 125 / 28, as held 350 / 32 / 19 / 11,
+certain 16 and 19 — equal; `eval_typed_ml`: words 2,170 / 3,144, endings 1,806 / 2,286, certain 537 / 552, right or offered 2,568 — equal.
+The SHELF's authored sentences typed bare through the check's own path (yesterday's instrument, 88,872 graded words, the gold = each word's authored line): certain roles on
+the older stories 5,017 / 5,323 → 5,017 / 5,321 — the two gone are Marāḥ's «فَإِنْ قِيلَ لِمَ زِيدَتِ التَّاءُ / النُّونُ», read now —, every certain word 11,033 / 11,545 → 11,032 / 11,542
+(«فَلِمَ لُمْتَنِي» is «لِمَ» and «likely» now); **no new wrong-certain word**; of the verdicts that moved 2 wrong → right, 2 silent → right, 8 wrong → offered, 8 wrong → silent
+(a «مُضَافٌ إِلَيْهِ» taken back from a word in «ـُونَ»), 1 offered → silent, none from right to wrong.
+
+**The check «v369-T roles».** Its third part reads the RETIRED file as a development-side pin, named so, at the measured figures (`/*PINS371R*/`): a wrong role / word shown as
+certain as rate pins — bare 0 / 622 and 1 / 996, vowelled 2 / 879 and 2 / 1,545 —, the right ones (622, 877) and first / right-or-offered (3,144 / 3,790; 3,403 / 3,961) as measured
+floors. It is no longer a floor nobody may look behind and may be run in a subset. «v371-L»'s DEV pins are lowered to 3 / 601 roles and 3 / 969 words (the three left are named
+in its comment). New: «v371-R — the sign is heard before an office is stated» (the nine rules, their controls, each switch, `Alama371.off` = the page as it was).
+
+**Part 2 — the fresh locked role set: `content/eval/locked_roles371.jsonl`.**
+- **Why not the iʿrāb book of the Qurʾān:** its 114 sūras are all split (78 / 19 / 17) and DEV and TRAIN have been read by engine work.
+- **The source chosen:** al-Būṣīrī's «الْبُرْدَة» (d. 696 H) with the word-by-word iʿrāb of **«البردة شرحا وإعرابا وبلاغة لطلاب المعاهد والجامعات»**, Muḥammad Yaḥyā Ḥulw, Dār al-Bayrūtī,
+  Damascus, 3rd ed. 1426 / 2005 = **Shamela book 9779** — a BOOK (a main source for the gold; no engine's or model's output). Loci and labels only: the book is in copyright, its
+  analysis prose is not in the repository; the poem's words are, as the edition prints them. **Why a poem:** prose and ḥadīth were preferred and looked for (Shamela's 40
+  categories, 8,598 titles: the only complete iʿrāb of a ḥadīth text is Ibn Farḥūn's «العدة في إعراب العمدة», Shamela 150600). But the Tashkeela TRAIN split is 58 fiqh books,
+  Musnad Aḥmad, al-Sunan al-Kubrā, the Muwaṭṭaʾ, Ṭarḥ al-Tathrīb, Nayl al-Awṭār …: the ḥadīths of ʿUmdat al-Aḥkām stand in them many times over, the corpus is not on this
+  machine (its host is not among those allowed), so no ḥadīth sentence can be shown to be outside the vowelling prior's training text. A poem of the 7th century is by its
+  nature outside those books — and that can be checked (below). It is a poem every madrasa knows (Kaside-i Bürde), not rare verse — but it is VERSE: say so with every figure.
+- **The draw** (`tools/eval/roles371_split.py`, `content/eval/roles371_split.json`, committed 2793682 BEFORE any page of the book was fetched): from the book's table of contents
+  alone (bayt → page); the bayts whose words had been printed during the survey (1–11, the first lines of that table) are OPEN by rule; the other 149 shuffled with
+  `random.Random(371)`, the first 75 % LOCKED: **112 locked / 48 open**.
+- **The build** (`tools/eval/roles371_build.py`; pages cached in the scratch, read with `python3 -I`): the parser was written on the OPEN bayts only and hand-checked there —
+  about 300 labelled rows read; 6 wrong labels in two families found and fixed before the locked file existed (a jarr letter with its pronoun labelled a particle ×5 — now a
+  majrūr, `jm`, as in the v369 sets; a «حَرْفُ جَرٍّ» read as a noun ×1) and a footnote number taken for a word. A word with two readings in the book («وَيَجُوزُ …») is not graded.
+  The Shamela text lacks the entries of many words: about a third of the words carry no label (typed, not graded). Bayt 77's line is not recognised (its analysis is dropped,
+  not given to its neighbour); bayt 141 (open) likewise.
+- **Size:** 111 bayts in the file; **106 test bayts** (4–25 words, not held) = 1,156 words, **778 graded** (486 noun roles, 292 verbs and particles). The open twin
+  `content/eval/roles371_open.jsonl` (`--split open371`): 47 bayts, 46 test, 500 words, 380 graded.
+- **Overlap, checked before the file was written, by machine, nothing printed:** (1) the shelf, the ledgers, `research/sources` and the sets `typed_sentences`, `owner_sentences`
+  (the whole file, TEST and kanal records included — compared by the machine only), `roles_train / dev / retired`, `devside_vowel`, `fawaid_typed` — the comparison of
+  `roles_dedupe.py` on the bayt and on each half: **1 locked bayt is held by the app** (left out, `inapp`); (2) the fine-tuned model's train and dev rows and its Tashkeela sample
+  (scratch `v371/m/work*`; 443,984 six-word windows): **0**; (3) the Tashkeela TRAIN / DEV books — a PROXY, since the corpus is not here: each bayt's first half searched as a
+  phrase in the Shamela library (`wall_search.py`, 158 polite requests) and the books that hold it compared by title with `tools/ml/corpus_split.json`: **1 locked bayt** stands in
+  a TRAIN book (Ḥāshiyat al-Ṣāwī) and 3 more filled their first page of answers (ten books or more: a Tashkeela book may be among the rest) — the **4 are left out**
+  (`content/eval/roles371_wall.json`, bayt numbers only; one open bayt too, in «الآداب الشرعية»). **Not proven:** the second halves, and a Tashkeela book that Shamela spells
+  otherwise; `locked_vowel.jsonl` was not opened (two locked sets may share a line: harmless). No Qurʾān verse, so no sūra of `roles_split.json`.
+- **The proof that nothing was run on it:** the file was written once by the builder, which prints counts only (`sha256 1337c1a7df453683…`, commit 73e914d); no engine, model
+  or script of this round took it as input — every run on the fresh material was on the OPEN file; `eval_roles.js --split locked` was not called; the check was not run.
+- **The check «v371-R roles — the fresh locked role test»:** bare and «as printed», the old set's precision floors (99.5 % of the roles shown as certain, 99.6 % of the words),
+  no crash, no empty answer. **Its coverage floor is NOT set** (`certainN: null`): it cannot be known without a read — the coordinator's first whole-suite run is the first
+  read and pins it. Under `SMOKE_ONLY` the check does not read the file and fails unread (`SMOKE_LOCKED=1` is the coordinator's switch).
+- **What to expect, said from the OPEN twin (the locked set was not read):** open bare — certain roles **15 / 15** (6.4 % of 236 roles: verse is shown certain half as often as the
+  Qurʾān), every certain word **26 / 27** (the one: bayt 48 «فَلَيْسَ يُرَى», where the book calls «لَيْسَ» a particle before a verb and the engine the nāqiṣ verb — a difference
+  of view), first choice 147 = 62.3 %, right or offered 180 = 76.3 %. **The edition writes only the shadda, so «as printed» reads exactly like bare** (the same figures): the
+  set has in effect ONE mode; a vowelled half needs a vowelled edition of the poem («العمدة في إعراب البردة», Shamela 23652, may carry one — not fetched). At twice the open
+  set's size the locked set will show some 35 roles and 60 words as certain: **one wrong word is below the 99.6 % floor**. If the first read fails on one word, that is this
+  arithmetic and perhaps the book's «لَيْسَ»; the set cannot be read to tell. For the owner to weigh: keep the floors as they are on a set this small, or gate on the count.
+- **Candidates not taken, and what each needs:** Ibn Farḥūn's «العدة في إعراب العمدة» (Shamela 150600; ḥadīth prose, 1,800 pages, the author d. 769 H) — the Tashkeela corpus
+  on the machine (its host allowed) to drop every sentence that shares six words with a TRAIN book, and a parser for running prose; «العمدة في إعراب البردة» (Shamela 23652,
+  anonymous, 9th c.) — a second witness for this same set (labels kept only where two books agree) and perhaps its vowelled text; M. ʿA. Ṭāhā al-Durra's «فتح الكبير المتعال»
+  (Shamela 151017) — three muʿallaqāt the shelf does not hold (al-Aʿshā, al-Nābigha, ʿAbīd): archaic verse, weighed and left; al-Rājiḥī's «التطبيق النحوي» (Shamela 9976) —
+  modern prose with model iʿrāb, but its sentences are the book's own text (in copyright): the owner's word.
+- **The owner's TEST records as a gate (weighed, not opened — counted from the `split` field):** 60 of the 400 records (ibare 15, kanal 15, kanal3 30). They are fiqh prose with
+  his own gold in every field — the closest there is to what a learner types, and no engine agent has seen them. They could serve as an ADDITIONAL locked gate beside the
+  Burda (prose beside verse). The cost: they are the fine-tuned model's only TEST. A gate reads them at every whole-suite run and engine fixes follow a failure — the way
+  the old locked role set was spent in a day; from then on the model is compared with an engine steered by that very set, and the model's test is no longer a test of
+  either. If the owner wants them as a gate: split them (the 30 the model was read on stay the model's; the other 30 gate the engines) or read them ONCE, as a measure, not a
+  standing gate. His word.
+
+**Gates, subset, what was not run.** After the last engine edit (2fa6de3), `rr/gates.sh`: the unit tests, then every `--check` gate of release.py's list — bāb (59.9 / 81.9), figures (23.3), closed class (302), the
+iʿrāb model (2,503 w / 84,475 rows, 65.52 / 80.64), drills (9,217), voice, i18n, canon — **each reports the shipped file equal to a fresh fit: no drift, so the refit chain was not
+run**; `inventory.py --write` (the page's code size; committed e982f90) + `--check` «nothing is lost»; `bash tools/local_gate.sh --quick` green. The smoke subset on e982f90
+(`rr/subset_rx.txt`, 113 checks: «v369-T roles», every v371-* check but the locked one — «v371-L» ×2, «v371-R — the sign…», the five «twins agree» —, v339, the v345 family,
+v353-I, v342 triage, v327, v328, both v330, wave 184, the typed battery, the drills): **112 PASS, 1 FAIL — «v368-ML»**, the bāb floor (59.9 against 61.8), the same failure
+as before this round, the owner's to settle (no model moved here). **Not run:** the whole suite; «v369-vowel»; «v371-R roles» (so its `SMOKE_ONLY` guard was written but never
+exercised either); `eval_roles.js --split locked`. `locked_vowel.jsonl` and `locked_roles371.jsonl` were not opened, printed or given to any engine or model.
+**Found in passing, not fixed (outside this round):** the vowelling of a typed sentence may CHANGE TYPED LETTERS — after «لَمْ» it cuts a nūn the learner typed. Where (lima)
+reads the question the letters stay now («لم يذهبون» → «لِمَ يَذْهَبُونَ»; with `Alama371.off` «لَمْ يَذْهَبُوا» as before); where it stands down the old page answers still: «النساء لم يغزون»
+→ «لَمْ» (certain) «يَغْزُوا», «لم ترمين الحجر» → «تَرْمِي» — the women's nūn, which no jāzim removes, is cut. «لن / أن يذهبون» keep their letters. The analyzer reads «فَلْيَتَوَكَّلِ» as a noun and «بِظَلَّامٍ» as «ظَلَام» (TRAIN 41:46 stays «offered» for that).
