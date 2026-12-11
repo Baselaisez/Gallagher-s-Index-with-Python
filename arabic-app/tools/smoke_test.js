@@ -26487,7 +26487,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       const o = {};
       // (lima)
       o.lima1 = at('لم تقولون ما لا تفعلون', 0); o.lima1v = at('لم تقولون ما لا تفعلون', 1); o.lima2 = at('يا قوم لم تؤذونني', 2); o.lima3 = at('رب لم حشرتني أعمى', 1); o.lima4 = at('يا أهل الكتاب لم تكفرون بآيات الله', 4);
-      o.limaC1 = at('لم يذهبوا إلى المدرسة', 0); o.limaC2 = at('يا ليتني لم أشرك بربي أحدا', 2); o.limaC3 = at('لَمْ تَقُولُوا الْحَقَّ', 0); o.limaOff = off('lima', () => at('لم تقولون ما لا تفعلون', 0));
+      o.limaC1 = at('لم يذهبوا إلى المدرسة', 0); o.limaC2 = at('يا ليتني لم أشرك بربي أحدا', 2); o.limaC3 = at('لَمْ تَقُولُوا الْحَقَّ', 0); o.limaC4 = at('لم يغزون', 0); o.limaC5 = at('لم ترمين الحجر', 0); o.limaOff = off('lima', () => at('لم تقولون ما لا تفعلون', 0));
       // (sign)
       o.sign1 = at('لا يخاف لدي المرسلون', 3); o.sign2 = at('فليتوكل المؤمنون', 1); o.signC = at('ذهبت عند المعلمين', 2); o.signOff = off('sign', () => at('لا يخاف لدي المرسلون', 3));
       // (ghaya)
@@ -26516,6 +26516,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (r.lima2[0] !== 'لِمَ' || r.lima3[0] !== 'لِمَ') bad.push('«لم تؤذونني» / «لم حشرتني»: ' + J([r.lima2, r.lima3]));
     if (r.lima4[0] !== 'تَكْفُرُونَ' || !/^فِعْلٌ مُضَارِعٌ، مَرْفُوعٌ/.test(A(r.lima4))) bad.push('the trained prior replaced the engine\'s «تَكْفُرُونَ» behind «لِمَ»: ' + J(r.lima4));
     if (r.limaC1[0] !== 'لَمْ' || !/جَزْمٍ/.test(A(r.limaC1)) || r.limaC2[0] !== 'لَمْ' || r.limaC3[0] !== 'لَمْ') bad.push('a control «لَمْ» was turned: ' + J([r.limaC1, r.limaC2, r.limaC3]));
+    if (r.limaC4[0] !== 'لَمْ' || r.limaC5[0] !== 'لَمْ') bad.push('the women\'s nūn of a defective verb («لَمْ يَغْزُونَ», «لَمْ تَرْمِينَ») was read as the five verbs\' nūn: ' + J([r.limaC4, r.limaC5]));
     if (r.limaOff[0] !== 'لَمْ') bad.push('Alama371.no.lima does not switch the rule off: ' + J(r.limaOff));
     // (sign)
     if (/مُضَافٌ إِلَيْهِ/.test(A(r.sign1)) || !/الظَّاهِرُ أَنَّهُ فَاعِلٌ/.test(A(r.sign1)) || T(r.sign1) === 'certain') bad.push('«لا يخاف لدي المرسلون»: ' + J(r.sign1));

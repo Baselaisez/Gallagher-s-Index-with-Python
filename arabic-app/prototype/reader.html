@@ -57551,7 +57551,7 @@ const Lam371 = (() => { let M = null; const K = r => String(r || "").replace(/\s
    Alama371.no.<rule> = true (one rule).
    (lima)  «لِمَ» is not «لَمْ». «لَمْ» apocopates: a muḍāriʿ of the five verbs behind it has lost its nūn (Alfiyya: «وَاجْعَلْ لِنَحْوِ يَفْعَلَانِ النُّونَا رَفْعًا …
            وَحَذْفُهَا لِلْجَزْمِ وَالنَّصْبِ سِمَهْ»). Typed bare before a five-verb that KEEPS its nūn («لم تستعجلون», «لم تؤذونني») the word is the lām of jarr on
-           the question «مَا», its alif dropped (Alfiyya: «وَمَا فِي الِاسْتِفْهَامِ إِنْ جُرَّتْ حُذِفْ أَلِفُهَا»; wave 190 read the seat before a māḍī only). The vowelling
+           the question «مَا», its alif dropped (Alfiyya: «وَمَا فِي الِاسْتِفْهَامِ إِنْ جُرَّتْ حُذِفْ أَلِفُهَا»; wave 190 read the seat before a māḍī only). Not where the women's form is written the same (the defective «يَغْزُونَ», «تَرْمِينَ»). The vowelling
            writes «لِمَ» for such a row (it wrote «لَمْ» and then cut the verb's nūn: the typed letters were changed), and the line names the place of jarr.
    (sign)  A noun whose LETTERS show rafʿ — the wāw of the sound masculine plural or of the five nouns, the alif of the dual — is no muḍāf ilayh
            (Kāfiya 46: «وَالْمَجْرُورَاتُ مَا اشْتَمَلَ عَلَى عَلَمِ الْمُضَافِ إِلَيْهِ»; Alfiyya: «وَارْفَعْ بِوَاوٍ وَبِيَا اجْرُرْ وَانْصِبِ سَالِمَ جَمْعِ»): «لَا يَخَافُ لَدَيَّ
@@ -57599,7 +57599,12 @@ const Alama371 = (() => {
   const FIVE = { 1: "ان", 4: "ان", 7: "ان", 10: "ان", 2: "ون", 8: "ون", 9: "ين" };
   function stemOf(r){ let b = B(r.w || ""); const e = B(r.enc || ""); if (e && b.length > e.length + 1 && b.endsWith(e)) b = b.slice(0, -e.length); return b; }
   function five(r){ return isV(r) && !!r.cell && /mudari/i.test(String(r.cell.tense || "")) ? FIVE[per(r.cell)] || "" : ""; }
-  function nunKept(r){ const f = five(r); return !!f && stemOf(r).endsWith(f); }
+  /* a defective verb's «يَغْزُونَ / يَعْفُونَ» (the lām a wāw) and «تَرْمِينَ / تُعْطِينَ» are also the forms of the women's nūn — built, the same after a jāzim («لَمْ يَغْزُونَ», al-ʿIzzī
+     15:s15; «إِلَّا أَنْ يَعْفُونَ»): there the nūn is no sign of rafʿ and nothing is read from it. A defective verb whose lām is a yāʾ parts the two («تُؤْذُونَ» the men, «تُؤْذِينَ» the
+     women): its «ـُونَ» is read. */
+  const lamOf = r => String((r && r.root) || "").replace(/\s+/g, "").slice(-1);
+  const womenToo = (r, f) => f === "ون" ? lamOf(r) === "و" : f === "ين" ? /[ويى]/.test(lamOf(r)) : false;
+  function nunKept(r){ const f = five(r); return !!f && !womenToo(r, f) && stemOf(r).endsWith(f); }
   function nunDropped(r){ const f = five(r); if (!f || /^ن/.test(B(r.enc || ""))) return false; const s = stemOf(r); return !s.endsWith(f) && s.endsWith(f.charAt(0)); }   /* before «نِي» the two nūns may be one written nūn («أَتُحَاجُّونِّي»): not read */
   /* ---- (lima) ------------------------------------------------------------------------------------------------------------------------------ */
   function limaPass(rows){ rows.forEach((r, i) => { if (!r || !isP(r) || (r.pk || "") !== "jazm") return; const wN = N(r.w || ""); if (B(wN).replace(/^[وف](?=لم$)/, "") !== "لم") return;
