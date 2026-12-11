@@ -1502,3 +1502,29 @@ Pages run 47385588029 succeeded: v370 is live. CI is green on `0d33210` and `108
 - «سَفِهَ» and «فَسَقَ» in al-Uṣūl al-Munīfa; the level of `siyar-kisa-abi-hanifa`; glossary entries (هَاتِ, أَجَازَ, «Hirash», حَدَّ);
 - rights: Ḥayāt al-Ṣaḥāba's edition, the Fawāʾid edition;
 - the al-maktaba.org book's title; a matn edition of the Kāfiya; the hoca lists.
+
+
+## 2026-12-11 00:22 UTC — the whole suite on the final tree: 711 / 722; NOT pushed; a fix round is running
+
+**The final pass landed (v371-K, Fable; `3f113e2`, `c82a245`, `53298c8`, `7a63ab3`, `b69ab28`, `f23502e`; merged by fast-forward, `qissa-main` at `f23502e`).**
+- The six `Fil371` regressions closed by guards that state rules; the owner's train records unchanged word for word; the case gauge 1,218 → 1,212 / 83,257.
+- The Qawāʿid checker's five new false alarms were one regression of v371-G (`mamnuJarr` on «لِلَّهِ» in five older stories: a supposed fatḥa taken for a written one); fixed; 45 of 8,139, the pinned 45 word for word; twins 0 of 52,189 lines.
+- Pins for v371-N2's three records, each named. Inventory written: 137 stories, 8,139 sentences, 100,630 tokens. Refit: iʿrāb 65.53 / 80.64; bāb 59.9 / 81.9. Its subset: 84 / 84. Quick gate OK.
+
+**The whole suite on `f23502e`, in shards, nothing else running (`v371/whole/run3.log`, 23:29–23:56 UTC): 722 checks, 711 pass, 11 FAIL.** No crash, no memory kill: these are real.
+- **«v369-T roles» (LOCKED):** on the locked bare sentences, shown as certain 626 of 636 right = 98.4 % (floor 99.5 %); every word shown as certain 999 of 1,010 = 98.9 % (floor 99.6 %). The tree pushed in the morning (`243132f`) passed. Today's engine rounds or lexicon made about ten wrong roles certain on unseen sentences.
+- **«v369-vowel» (LOCKED):** «OFF does not switch the pass off» — a structural assertion.
+- **«v368-ML»:** the bāb model 59.9 % against the check's floor 61.8.
+- **«wave 184 — مَا»:** wrong 60 (floor ≤ 55). **«v327 — kāna»**, **«v328 — a ẓarf with a pronoun»** (extra 10, floor ≤ 6), **«v330 — the verbs of approach»** (6, floor 5), **«v330 — the ism fiʿl»** (3 / 46 against 2 / 45), **«v334 — Order lab»** (the corpus audit moved: 2974 / 1120 / 1), **«v368-V — voice»** (diff 19, ceiling 18). Several lists name OLDER stories, not only today's.
+- **«v369-D»:** four of today's stories have no cover entry.
+
+**Found wrong, mine:**
+- I told the owner «no floor was touched» on the bāb model, repeating two agents' reports. Wrong: `train_bab.py --check` only compares the stored model with a fresh fit; the floor (61.8) is in the smoke check «v368-ML», which no agent's subset ran. The model was already under it at 61.2 after the stories.
+- The agents' subsets did not include wave 184, v327, v328, v330, v334, v368-V, v369-D. The whole suite found what the subsets could not — as on 2026-12-04.
+- The unseen kanal measure of 18:22 had already shown certain-and-wrong not improving (31 → 31, 56 → 56). The locked test now says the same thing more strictly.
+
+**Running: v371-L** (Fable; `qissa-feed1`, tmp/l371, `v371/l`), started 00:05: the eleven, one by one. The locked sets stay unread; the cause of the certainty loss is to be found on the dev-side twins and the shelf typed bare, the morning's page against today's. It may not lower the bāb floor.
+
+**Not pushed.** The owner's word stands («After all done push it»): one push, when a whole-suite run is green. The morning's build (versionCode 482) is the current APK and Pages.
+
+**Waiting on people:** as in the last entry; and, if the bāb model cannot be brought back above 61.8 with the larger shelf, the owner's decision on its floor.
