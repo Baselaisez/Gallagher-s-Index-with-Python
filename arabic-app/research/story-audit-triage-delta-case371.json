@@ -1,0 +1,1965 @@
+{
+ "tag": "case371",
+ "wave": "v371-J",
+ "date": "2026-12-10",
+ "gauge": "v371-P — the case engine's twins agree, its SECOND gauge: CaseEngine.claim against the case the AUTHORED iʿrāb line names (CaseEngine.humanCase, aligned as engineCheck aligns it); tools/case_page371.js → tools/case_agree.py --hoca",
+ "legend": {
+  "judged": "A = the author's slip (the authored line or vowel is wrong; corrected in today's package through its authoring kit), E = the engine's error (the authored line is right; the claim — or the page's reader of the line — errs), K = a real difference of view, with the book line that names it",
+  "verdict": "the house's vocabulary for every delta file (v342): L = the line (A), E = the engine, C = contested (K)",
+  "tok": "the token's 0-based index in its sentence (= the analyzer row the gauge aligns)",
+  "engine": "«case371» — the gauge's records, apart from GrammarAudit339's «case» (DabtEngine) records"
+ },
+ "measured": {
+  "before": {
+   "all": [
+    1227,
+    83062
+   ],
+   "older": [
+    1169,
+    80209
+   ],
+   "imports": [
+    39,
+    1632
+   ],
+   "nadwi113_125": [
+    19,
+    1221
+   ],
+   "today": [
+    58,
+    2853
+   ]
+  },
+  "after_corrections": {
+   "all": [
+    1216,
+    83064
+   ],
+   "older": [
+    1169,
+    80209
+   ],
+   "today": [
+    47,
+    2855
+   ]
+  },
+  "pin_before": [
+   1165,
+   80181
+  ],
+  "after_v371K": {
+   "all": [
+    1212,
+    83257
+   ],
+   "note": "the merged shelf with al-Nadwī 126–128 (ef1041a: 1,218 / 83,257 — the chapters add 193 judged tokens and 2 disagreements, both judged E above: 128:s2:1 أَبْعَدَ, 128:s3:15 إِذًا) and the six Fil371 regressions closed (older.closed_v371K)"
+  }
+ },
+ "note": "Today's 58 disagreements (the twenty imports 39, al-Nadwī 113–125 19), each read against its sentence. 17 were the author's: one slip of the import kit used twice — the kit opens a line for a fused وَ / فَ with the letter's function and the stem («الْوَاوُ عَاطِفَةٌ، وَلَا …») and the author wrote the letter (or the stem) into the line again, so one letter was named twice, often with two functions («الْوَاوُ عَاطِفَةٌ، وَلَا الْوَاوُ حَالِيَّةٌ»), or the stem twice («وَقَدْ قَدْ حَرْفُ تَحْقِيقٍ»). The same slip stood on 43 lines of the twenty imports in all; every one is corrected by imports371_common.own_letter() (the author's own opening kept, the kit's dropped; a doubled stem written once) — ar / en / tr together, nothing else in any token moved. After the correction 13 of the 17 agree; 4 still differ and are judged K («لَمَّا» ẓarf or letter, «إِذَا» of surprise ×2, «وَمَا عَلَيَّ» question or negation), and two corrected lines that had agreed only by the accident of the doubled opening now differ (mubariz 1:s10 «وَإِذَا» K; hammad 1:s7 «فَمَا» E). The other 41: 37 E, 4 K. Final: 47 on today's content, 38 E and 9 K, none undecided. The older shelf moved 1,165 / 80,181 → 1,169 / 80,209 between the pin (4a35f67) and the merged tree: see «older». No older story was edited.",
+ "records": [
+  {
+   "engine": "case371",
+   "key": "al-sira-al-nabawiyya-nadwi:114:s5:17",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "114",
+   "sen": "s5",
+   "tok": 17,
+   "word": "حِينَ",
+   "engineClaim": "nasb",
+   "authored": "mabni",
+   "judged": "K",
+   "verdict": "C",
+   "why": "ḥīna annexed to a clause opened by a built past verb: the Alfiyya allows binā and iʿrāb and prefers binā («وَاخْتَرْ بِنَا مَتْلُوِّ فِعْلٍ بُنِيَا»); the line names both («مَنْصُوبٌ … أَوْ مَبْنِيٌّ عَلَى الْفَتْحِ»), the claim takes the iʿrāb",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 7062,
+    "ar": "وابن أو أعرب ما كإذ قد أجريا ... واختر بنا متلو فعل بنيا"
+   }
+  },
+  {
+   "engine": "case371",
+   "key": "al-sira-al-nabawiyya-nadwi:115:s5:3",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "115",
+   "sen": "s5",
+   "tok": 3,
+   "word": "أَغْرَبَ",
+   "engineClaim": "mabni",
+   "authored": "nasb",
+   "judged": "E",
+   "verdict": "E",
+   "why": "an elative (أَفْعَل, a diptote by the waṣf and the verb's weight) in naṣb read by the engine as a past verb of Form IV (built on the fatḥa); the line is right",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 8481,
+    "ar": "ووصف أصلى ووزن أفعلا ... ممنوع تأنيث بتا كأشهلا"
+   }
+  },
+  {
+   "engine": "case371",
+   "key": "al-sira-al-nabawiyya-nadwi:115:s5:5",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "115",
+   "sen": "s5",
+   "tok": 5,
+   "word": "وَأَبْعَدَ",
+   "engineClaim": "mabni",
+   "authored": "nasb",
+   "judged": "E",
+   "verdict": "E",
+   "why": "an elative (أَفْعَل, a diptote by the waṣf and the verb's weight) in naṣb read by the engine as a past verb of Form IV (built on the fatḥa); the line is right",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 8481,
+    "ar": "ووصف أصلى ووزن أفعلا ... ممنوع تأنيث بتا كأشهلا"
+   }
+  },
+  {
+   "engine": "case371",
+   "key": "al-sira-al-nabawiyya-nadwi:116:s1:7",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "116",
+   "sen": "s1",
+   "tok": 7,
+   "word": "حِينَ",
+   "engineClaim": "nasb",
+   "authored": "mabni",
+   "judged": "K",
+   "verdict": "C",
+   "why": "ḥīna annexed to a clause opened by a built past verb: the Alfiyya allows binā and iʿrāb and prefers binā («وَاخْتَرْ بِنَا مَتْلُوِّ فِعْلٍ بُنِيَا»); the line names both («مَنْصُوبٌ … أَوْ مَبْنِيٌّ عَلَى الْفَتْحِ»), the claim takes the iʿrāb",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 7062,
+    "ar": "وابن أو أعرب ما كإذ قد أجريا ... واختر بنا متلو فعل بنيا"
+   }
+  },
+  {
+   "engine": "case371",
+   "key": "al-sira-al-nabawiyya-nadwi:116:s6:4",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "116",
+   "sen": "s6",
+   "tok": 4,
+   "word": "وَرُومَا",
+   "engineClaim": "mabni",
+   "authored": "jarr",
+   "judged": "E",
+   "verdict": "E",
+   "why": "a diptote in jarr wears the fatḥa (or its estimate); the claim reads the fatḥa as naṣb / the name as built; the line is right",
+   "cite": {
+    "file": "research/sources/shudhur-al-dhahab-src.txt",
+    "line": 30,
+    "ar": "أَحَدُهَا: مَا لَا يَنْصَرِفُ، فَإِنَّهُ يُجَرُّ بِالْفَتْحَةِ، نَحْوُ «بِأَفْضَلَ مِنْهُ» إِلَّا إِنْ أُضِيفَ أَوْ دَخَلَتْهُ أَلْ، نَحْوُ «بِأَفْضَلِكُمْ» «وَبِالْأَفْضَلِ»."
+   }
+  },
+  {
+   "engine": "case371",
+   "key": "al-sira-al-nabawiyya-nadwi:117:s3:10",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "117",
+   "sen": "s3",
+   "tok": 10,
+   "word": "مَا",
+   "engineClaim": "mabni",
+   "authored": "harf",
+   "judged": "K",
+   "verdict": "C",
+   "why": "«مَا» maṣdariyya: a letter for Sībawayh and the majority, a noun for al-Akhfash and Ibn al-Sarrāj (Mughnī names the khilāf); the line takes the letter, the claim the built noun",
+   "cite": {
+    "file": "research/sources/mughni-al-labib-src.txt",
+    "line": 3411,
+    "ar": "وَزعم ابْن خروف أَن مَا المصدرية حرف بِاتِّفَاق ورد على من نقل فِيهَا خلافًا وَالصَّوَاب مَعَ ناقل الْخلاف فقد صرح الْأَخْفَش وَأَبُو بكر باسميتها ويرجحه أَن فِيهِ تخلصا من دَعْوَى اشْتِرَاك لَا دَاعِي إِلَيْهِ فَإِن مَا الموصولة الاسمية ثَ"
+   }
+  },
+  {
+   "engine": "case371",
+   "key": "al-sira-al-nabawiyya-nadwi:117:s3:18",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "117",
+   "sen": "s3",
+   "tok": 18,
+   "word": "يَتَخَطَّفَهُمُ",
+   "engineClaim": "raf",
+   "authored": "nasb",
+   "judged": "E",
+   "verdict": "E",
+   "why": "a muḍāriʿ after أَنْ is in naṣb (the written fatḥa); the claim reads rafʿ / a built past",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 8590,
+    "ar": "وبلن انصبه وكى كذا بأن ... لا بعد علم والتي من بعد ظن"
+   }
+  },
+  {
+   "engine": "case371",
+   "key": "al-sira-al-nabawiyya-nadwi:118:s2:4",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "118",
+   "sen": "s2",
+   "tok": 4,
+   "word": "وَأَحْسَنَهُمْ",
+   "engineClaim": "mabni",
+   "authored": "nasb",
+   "judged": "E",
+   "verdict": "E",
+   "why": "an elative (أَفْعَل, a diptote by the waṣf and the verb's weight) in naṣb read by the engine as a past verb of Form IV (built on the fatḥa); the line is right",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 8481,
+    "ar": "ووصف أصلى ووزن أفعلا ... ممنوع تأنيث بتا كأشهلا"
+   }
+  },
+  {
+   "engine": "case371",
+   "key": "al-sira-al-nabawiyya-nadwi:118:s2:6",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "118",
+   "sen": "s2",
+   "tok": 6,
+   "word": "وَأَشَدَّهُمْ",
+   "engineClaim": "mabni",
+   "authored": "nasb",
+   "judged": "E",
+   "verdict": "E",
+   "why": "an elative (أَفْعَل, a diptote by the waṣf and the verb's weight) in naṣb read by the engine as a past verb of Form IV (built on the fatḥa); the line is right",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 8481,
+    "ar": "ووصف أصلى ووزن أفعلا ... ممنوع تأنيث بتا كأشهلا"
+   }
+  },
+  {
+   "engine": "case371",
+   "key": "al-sira-al-nabawiyya-nadwi:118:s2:12",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "118",
+   "sen": "s2",
+   "tok": 12,
+   "word": "وَأَبْعَدَهُمْ",
+   "engineClaim": "mabni",
+   "authored": "nasb",
+   "judged": "E",
+   "verdict": "E",
+   "why": "an elative (أَفْعَل, a diptote by the waṣf and the verb's weight) in naṣb read by the engine as a past verb of Form IV (built on the fatḥa); the line is right",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 8481,
+    "ar": "ووصف أصلى ووزن أفعلا ... ممنوع تأنيث بتا كأشهلا"
+   }
+  },
+  {
+   "engine": "case371",
+   "key": "al-sira-al-nabawiyya-nadwi:120:s6:14",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "120",
+   "sen": "s6",
+   "tok": 14,
+   "word": "حِينَ",
+   "engineClaim": "nasb",
+   "authored": "mabni",
+   "judged": "K",
+   "verdict": "C",
+   "why": "ḥīna annexed to a clause opened by a built past verb: the Alfiyya allows binā and iʿrāb and prefers binā («وَاخْتَرْ بِنَا مَتْلُوِّ فِعْلٍ بُنِيَا»); the line names both («مَنْصُوبٌ … أَوْ مَبْنِيٌّ عَلَى الْفَتْحِ»), the claim takes the iʿrāb",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 7062,
+    "ar": "وابن أو أعرب ما كإذ قد أجريا ... واختر بنا متلو فعل بنيا"
+   }
+  },
+  {
+   "engine": "case371",
+   "key": "al-sira-al-nabawiyya-nadwi:120:s9:12",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "120",
+   "sen": "s9",
+   "tok": 12,
+   "word": "وَلَدَهُ",
+   "engineClaim": "mabni",
+   "authored": "nasb",
+   "judged": "E",
+   "verdict": "E",
+   "why": "a noun written like a past verb (the claim reads the past verb, built); the line, a noun in its case, is right by the sentence",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 340,
+    "ar": "وفعل أمر ومضي بنيا ... وأعربوا مضارعا إن عريا (٢)"
+   }
+  },
+  {
+   "engine": "case371",
+   "key": "al-sira-al-nabawiyya-nadwi:122:s4:9",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "122",
+   "sen": "s4",
+   "tok": 9,
+   "word": "أَوَّلَ",
+   "engineClaim": "mabni",
+   "authored": "nasb",
+   "judged": "E",
+   "verdict": "E",
+   "why": "a noun written like a past verb (the claim reads the past verb, built); the line, a noun in its case, is right by the sentence",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 340,
+    "ar": "وفعل أمر ومضي بنيا ... وأعربوا مضارعا إن عريا (٢)"
+   }
+  },
+  {
+   "engine": "case371",
+   "key": "al-sira-al-nabawiyya-nadwi:123:s6:10",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "123",
+   "sen": "s6",
+   "tok": 10,
+   "word": "بُسَطَاءَ",
+   "engineClaim": "nasb",
+   "authored": "jarr",
+   "judged": "E",
+   "verdict": "E",
+   "why": "a diptote in jarr wears the fatḥa (or its estimate); the claim reads the fatḥa as naṣb / the name as built; the line is right",
+   "cite": {
+    "file": "research/sources/shudhur-al-dhahab-src.txt",
+    "line": 30,
+    "ar": "أَحَدُهَا: مَا لَا يَنْصَرِفُ، فَإِنَّهُ يُجَرُّ بِالْفَتْحَةِ، نَحْوُ «بِأَفْضَلَ مِنْهُ» إِلَّا إِنْ أُضِيفَ أَوْ دَخَلَتْهُ أَلْ، نَحْوُ «بِأَفْضَلِكُمْ» «وَبِالْأَفْضَلِ»."
+   }
+  },
+  {
+   "engine": "case371",
+   "key": "al-sira-al-nabawiyya-nadwi:124:s1:14",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "124",
+   "sen": "s1",
+   "tok": 14,
+   "word": "وَأَشْرَفَهُ",
+   "engineClaim": "mabni",
+   "authored": "nasb",
+   "judged": "E",
+   "verdict": "E",
+   "why": "an elative (أَفْعَل, a diptote by the waṣf and the verb's weight) in naṣb read by the engine as a past verb of Form IV (built on the fatḥa); the line is right",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 8481,
+    "ar": "ووصف أصلى ووزن أفعلا ... ممنوع تأنيث بتا كأشهلا"
+   }
+  },
+  {
+   "engine": "case371",
+   "key": "al-sira-al-nabawiyya-nadwi:124:s2:11",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "124",
+   "sen": "s2",
+   "tok": 11,
+   "word": "الْعَاصِ",
+   "engineClaim": "jarr",
+   "authored": "raf",
+   "judged": "E",
+   "verdict": "E",
+   "why": "the manqūṣ written without its yāʾ («الْعَاصِ», the line says so): its kasra is the stem's, the rafʿ estimated; the claim reads the kasra as jarr",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 760,
+    "ar": "فالمنقوص هو: الاسم المعرب الذي آخره ياء لازمة قبلها كسرة نحو المرتقي فاحترز بالاسم عن الفعل نحو يرمي وبالمعرب عن المبني نحو الذي وبقولنا \"قبلها"
+   }
+  },
+  {
+   "engine": "case371",
+   "key": "al-sira-al-nabawiyya-nadwi:124:s2:19",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "124",
+   "sen": "s2",
+   "tok": 19,
+   "word": "حَقَّهُ",
+   "engineClaim": "mabni",
+   "authored": "nasb",
+   "judged": "E",
+   "verdict": "E",
+   "why": "a noun written like a past verb (the claim reads the past verb, built); the line, a noun in its case, is right by the sentence",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 340,
+    "ar": "وفعل أمر ومضي بنيا ... وأعربوا مضارعا إن عريا (٢)"
+   }
+  },
+  {
+   "engine": "case371",
+   "key": "al-sira-al-nabawiyya-nadwi:124:s6:13",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "124",
+   "sen": "s6",
+   "tok": 13,
+   "word": "حَقَّهُ",
+   "engineClaim": "mabni",
+   "authored": "nasb",
+   "judged": "E",
+   "verdict": "E",
+   "why": "a noun written like a past verb (the claim reads the past verb, built); the line, a noun in its case, is right by the sentence",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 340,
+    "ar": "وفعل أمر ومضي بنيا ... وأعربوا مضارعا إن عريا (٢)"
+   }
+  },
+  {
+   "engine": "case371",
+   "key": "al-sira-al-nabawiyya-nadwi:125:s1:13",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "125",
+   "sen": "s1",
+   "tok": 13,
+   "word": "بَعْدَ",
+   "engineClaim": "jarr",
+   "authored": "nasb",
+   "judged": "E",
+   "verdict": "E",
+   "why": "«بَعْدَ» is a ẓarf written with its fatḥa after «حَتَّى»; the claim gives it the jarr of a governed noun; the line (ẓarf manṣūb) follows the written vowel",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 7133,
+    "ar": "هذه الأسماء المذكورة وهي غير وقبل وبعد وحسب وأول ودون والجهات الست وهي أمامك وخلفك وفوقك وتحتك وبمينك وشمالك وعل لها أربعة أحوال تبنى في حالة منها وتعرب في بقيتها."
+   }
+  },
+  {
+   "engine": "case371",
+   "key": "siyar-abu-hanifa-wa-al-mansur:1:s2:13",
+   "pkg": "siyar-abu-hanifa-wa-al-mansur",
+   "ch": "1",
+   "sen": "s2",
+   "tok": 13,
+   "word": "وَلَا",
+   "engineClaim": "harf",
+   "authored": "mabni",
+   "judged": "A",
+   "verdict": "L",
+   "why": "the author's slip: «الْوَاوُ عَاطِفَةٌ، وَلَا الْوَاوُ حَالِيَّةٌ، وَلَا حَرْفُ …» — the line named its fused letter twice; corrected to «الْوَاوُ حَالِيَّةٌ، وَلَا حَرْفُ نَفْيٍ مَبْنِيٌّ عَلَى الس…»",
+   "corrected": {
+    "old": "الْوَاوُ عَاطِفَةٌ، وَلَا الْوَاوُ حَالِيَّةٌ، وَلَا حَرْفُ نَفْيٍ مَبْنِيٌّ عَلَى السُّكُونِ لَا عَمَلَ لَهُ.",
+    "new": "الْوَاوُ حَالِيَّةٌ، وَلَا حَرْفُ نَفْيٍ مَبْنِيٌّ عَلَى السُّكُونِ لَا عَمَلَ لَهُ.",
+    "en_old": "The waw conjoins; the waw of the ḥāl; لَا negates the verb, governing nothing.",
+    "en_new": "The waw of the ḥāl; لَا negates the verb, governing nothing."
+   },
+   "rule": "one letter, one function in one place: the kit opened the line with the fused letter's function and the stem, and the author wrote the letter (or the stem) again — the line named one وَ / فَ twice, often as two functions the books keep apart (Mughnī's chapters on the wāw and the fāʾ: «الْوَاوُ الْعَاطِفَةُ» / «وَاوُ الْحَالِ» / «وَاوُ الِاسْتِئْنَافِ»; «الْفَاءُ الْعَاطِفَةُ» / «الرَّابِطَةُ لِلْجَوَابِ»); corrected in imports371_common.own_letter()",
+   "after": "agrees",
+   "cite": {
+    "file": "research/sources/mughni-al-labib-src.txt",
+    "line": 3940,
+    "ar": "الْوَاو المفردة انْتهى مَجْمُوع مَا ذكر من أقسامها إِلَى خَمْسَة عشر"
+   },
+   "cite_note": "Mughnī counts the single wāw's (fāʾ's) kinds apart — one letter in one place is one of them; the line named it twice"
+  },
+  {
+   "engine": "case371",
+   "key": "siyar-abu-hanifa-wa-al-mansur:1:s3:4",
+   "pkg": "siyar-abu-hanifa-wa-al-mansur",
+   "ch": "1",
+   "sen": "s3",
+   "tok": 4,
+   "word": "الْمُؤْمِنِينَ",
+   "engineClaim": "nasb",
+   "authored": "jarr",
+   "judged": "E",
+   "verdict": "E",
+   "why": "the sound masculine plural in jarr by the yāʾ (muḍāf ilayh of أَمِير); the claim reads the yāʾ as naṣb",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 554,
+    "ar": "وارفع بواو وبيا اجرر وانصب ... سالم جمع عامر ومذنب (١)"
+   }
+  },
+  {
+   "engine": "case371",
+   "key": "siyar-abu-hanifa-wa-al-mansur:1:s7:2",
+   "pkg": "siyar-abu-hanifa-wa-al-mansur",
+   "ch": "1",
+   "sen": "s7",
+   "tok": 2,
+   "word": "عَمَّا",
+   "engineClaim": "mabni",
+   "authored": "harf",
+   "judged": "E",
+   "verdict": "E",
+   "why": "one token holds the jarr letter and «مَا» (عَنْ + مَا); the line names both, its head the letter that carries the token (the house's convention), the claim the fused «مَا»",
+   "cite": {
+    "file": "research/sources/mughni-al-labib-src.txt",
+    "line": 3310,
+    "ar": "مَا تَأتي على وَجْهَيْن اسمية وحرفية وكل مِنْهُمَا ثَلَاثَة أَقسَام"
+   }
+  },
+  {
+   "engine": "case371",
+   "key": "siyar-abu-hanifa-wa-al-mansur:1:s10:1",
+   "pkg": "siyar-abu-hanifa-wa-al-mansur",
+   "ch": "1",
+   "sen": "s10",
+   "tok": 1,
+   "word": "فَقَدْ",
+   "engineClaim": "harf",
+   "authored": "mabni",
+   "judged": "A",
+   "verdict": "L",
+   "why": "the author's slip: «الْفَاءُ اسْتِئْنَافِيَّةٌ، وَقَدْ قَدْ حَرْفُ تَحْقِيقٍ مَب…» — the line named its fused letter twice; corrected to «الْفَاءُ اسْتِئْنَافِيَّةٌ، وَقَدْ حَرْفُ تَحْقِيقٍ مَبْنِيٌ…»",
+   "corrected": {
+    "old": "الْفَاءُ اسْتِئْنَافِيَّةٌ، وَقَدْ قَدْ حَرْفُ تَحْقِيقٍ مَبْنِيٌّ عَلَى السُّكُونِ.",
+    "new": "الْفَاءُ اسْتِئْنَافِيَّةٌ، وَقَدْ حَرْفُ تَحْقِيقٍ مَبْنِيٌّ عَلَى السُّكُونِ.",
+    "en_old": "The fa resumes; قَدْ, the particle of assurance.",
+    "en_new": "The fa resumes; قَدْ, the particle of assurance."
+   },
+   "rule": "one letter, one function in one place: the kit opened the line with the fused letter's function and the stem, and the author wrote the letter (or the stem) again — the line named one وَ / فَ twice, often as two functions the books keep apart (Mughnī's chapters on the wāw and the fāʾ: «الْوَاوُ الْعَاطِفَةُ» / «وَاوُ الْحَالِ» / «وَاوُ الِاسْتِئْنَافِ»; «الْفَاءُ الْعَاطِفَةُ» / «الرَّابِطَةُ لِلْجَوَابِ»); corrected in imports371_common.own_letter()",
+   "after": "agrees",
+   "cite": {
+    "file": "research/sources/mughni-al-labib-src.txt",
+    "line": 1740,
+    "ar": "الْفَاء المفردة حرف مهمل خلافًا لبَعض الْكُوفِيّين فِي قَوْلهم إِنَّهَا ناصبة فِي نَحْو مَا تَأْتِينَا فتحدثنا وللمبرد فِي قَوْله إِنَّهَا خافضة فِي نَحْو"
+   },
+   "cite_note": "Mughnī counts the single wāw's (fāʾ's) kinds apart — one letter in one place is one of them; the line named it twice"
+  },
+  {
+   "engine": "case371",
+   "key": "siyar-abu-hanifa-wa-al-mansur:1:s10:4",
+   "pkg": "siyar-abu-hanifa-wa-al-mansur",
+   "ch": "1",
+   "sen": "s10",
+   "tok": 4,
+   "word": "الْمُؤْمِنِينَ",
+   "engineClaim": "nasb",
+   "authored": "jarr",
+   "judged": "E",
+   "verdict": "E",
+   "why": "the sound masculine plural in jarr by the yāʾ (muḍāf ilayh of أَمِير); the claim reads the yāʾ as naṣb",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 554,
+    "ar": "وارفع بواو وبيا اجرر وانصب ... سالم جمع عامر ومذنب (١)"
+   }
+  },
+  {
+   "engine": "case371",
+   "key": "siyar-abu-hanifa-wa-al-mansur:1:s11:0",
+   "pkg": "siyar-abu-hanifa-wa-al-mansur",
+   "ch": "1",
+   "sen": "s11",
+   "tok": 0,
+   "word": "فَإِنْ",
+   "engineClaim": "harf",
+   "authored": "mabni",
+   "judged": "A",
+   "verdict": "L",
+   "why": "the author's slip: «الْفَاءُ عَاطِفَةٌ، وَإِنْ الْفَاءُ تَفْصِيلِيَّةٌ، وَإِنْ ح…» — the line named its fused letter twice; corrected to «الْفَاءُ تَفْصِيلِيَّةٌ، وَإِنْ حَرْفُ شَرْطٍ جَازِمٌ مَبْنِ…»",
+   "corrected": {
+    "old": "الْفَاءُ عَاطِفَةٌ، وَإِنْ الْفَاءُ تَفْصِيلِيَّةٌ، وَإِنْ حَرْفُ شَرْطٍ جَازِمٌ مَبْنِيٌّ عَلَى السُّكُونِ.",
+    "new": "الْفَاءُ تَفْصِيلِيَّةٌ، وَإِنْ حَرْفُ شَرْطٍ جَازِمٌ مَبْنِيٌّ عَلَى السُّكُونِ.",
+    "en_old": "The fa conjoins; the fa sets out the cases; إِنْ «if», the conditional particle that puts verbs in jazm.",
+    "en_new": "The fa sets out the cases; إِنْ «if», the conditional particle that puts verbs in jazm."
+   },
+   "rule": "one letter, one function in one place: the kit opened the line with the fused letter's function and the stem, and the author wrote the letter (or the stem) again — the line named one وَ / فَ twice, often as two functions the books keep apart (Mughnī's chapters on the wāw and the fāʾ: «الْوَاوُ الْعَاطِفَةُ» / «وَاوُ الْحَالِ» / «وَاوُ الِاسْتِئْنَافِ»; «الْفَاءُ الْعَاطِفَةُ» / «الرَّابِطَةُ لِلْجَوَابِ»); corrected in imports371_common.own_letter()",
+   "after": "agrees",
+   "cite": {
+    "file": "research/sources/mughni-al-labib-src.txt",
+    "line": 1740,
+    "ar": "الْفَاء المفردة حرف مهمل خلافًا لبَعض الْكُوفِيّين فِي قَوْلهم إِنَّهَا ناصبة فِي نَحْو مَا تَأْتِينَا فتحدثنا وللمبرد فِي قَوْله إِنَّهَا خافضة فِي نَحْو"
+   },
+   "cite_note": "Mughnī counts the single wāw's (fāʾ's) kinds apart — one letter in one place is one of them; the line named it twice"
+  },
+  {
+   "engine": "case371",
+   "key": "siyar-abu-hanifa-wa-al-mansur:1:s11:5",
+   "pkg": "siyar-abu-hanifa-wa-al-mansur",
+   "ch": "1",
+   "sen": "s11",
+   "tok": 5,
+   "word": "وَإِنْ",
+   "engineClaim": "harf",
+   "authored": "mabni",
+   "judged": "A",
+   "verdict": "L",
+   "why": "the author's slip: «الْوَاوُ عَاطِفَةٌ، وَإِنْ الْوَاوُ عَاطِفَةٌ، وَإِنْ حَرْفُ…» — the line named its fused letter twice; corrected to «الْوَاوُ عَاطِفَةٌ، وَإِنْ حَرْفُ شَرْطٍ جَازِمٌ مَبْنِيٌّ ع…»",
+   "corrected": {
+    "old": "الْوَاوُ عَاطِفَةٌ، وَإِنْ الْوَاوُ عَاطِفَةٌ، وَإِنْ حَرْفُ شَرْطٍ جَازِمٌ مَبْنِيٌّ عَلَى السُّكُونِ.",
+    "new": "الْوَاوُ عَاطِفَةٌ، وَإِنْ حَرْفُ شَرْطٍ جَازِمٌ مَبْنِيٌّ عَلَى السُّكُونِ.",
+    "en_old": "The waw conjoins; the waw conjoins; إِنْ «if», the conditional particle that puts verbs in jazm.",
+    "en_new": "The waw conjoins; إِنْ «if», the conditional particle that puts verbs in jazm."
+   },
+   "rule": "one letter, one function in one place: the kit opened the line with the fused letter's function and the stem, and the author wrote the letter (or the stem) again — the line named one وَ / فَ twice, often as two functions the books keep apart (Mughnī's chapters on the wāw and the fāʾ: «الْوَاوُ الْعَاطِفَةُ» / «وَاوُ الْحَالِ» / «وَاوُ الِاسْتِئْنَافِ»; «الْفَاءُ الْعَاطِفَةُ» / «الرَّابِطَةُ لِلْجَوَابِ»); corrected in imports371_common.own_letter()",
+   "after": "agrees",
+   "cite": {
+    "file": "research/sources/mughni-al-labib-src.txt",
+    "line": 3940,
+    "ar": "الْوَاو المفردة انْتهى مَجْمُوع مَا ذكر من أقسامها إِلَى خَمْسَة عشر"
+   },
+   "cite_note": "Mughnī counts the single wāw's (fāʾ's) kinds apart — one letter in one place is one of them; the line named it twice"
+  },
+  {
+   "engine": "case371",
+   "key": "siyar-abu-hanifa-wa-al-mansur:1:s14:10",
+   "pkg": "siyar-abu-hanifa-wa-al-mansur",
+   "ch": "1",
+   "sen": "s14",
+   "tok": 10,
+   "word": "مَأْمُونَ",
+   "engineClaim": "raf",
+   "authored": "nasb",
+   "judged": "E",
+   "verdict": "E",
+   "why": "kāna's khabar in naṣb («أَكُونُ مَأْمُونَ الْغَضَبِ», muḍāf); the claim reads rafʿ (a singular taken for the sound plural that keeps its nūn)",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 2491,
+    "ar": "ترفع كان المبتدا اسما والخبر ... تنصبه ككان سيدا عمر (١)"
+   }
+  },
+  {
+   "engine": "case371",
+   "key": "siyar-al-mubariz-bi-tarasus:1:s5:6",
+   "pkg": "siyar-al-mubariz-bi-tarasus",
+   "ch": "1",
+   "sen": "s5",
+   "tok": 6,
+   "word": "وَلَا",
+   "engineClaim": "harf",
+   "authored": "mabni",
+   "judged": "A",
+   "verdict": "L",
+   "why": "the author's slip: «الْوَاوُ عَاطِفَةٌ، وَلَا الْوَاوُ حَالِيَّةٌ، وَلَا حَرْفُ …» — the line named its fused letter twice; corrected to «الْوَاوُ حَالِيَّةٌ، وَلَا حَرْفُ نَفْيٍ مَبْنِيٌّ عَلَى الس…»",
+   "corrected": {
+    "old": "الْوَاوُ عَاطِفَةٌ، وَلَا الْوَاوُ حَالِيَّةٌ، وَلَا حَرْفُ نَفْيٍ مَبْنِيٌّ عَلَى السُّكُونِ لَا عَمَلَ لَهُ.",
+    "new": "الْوَاوُ حَالِيَّةٌ، وَلَا حَرْفُ نَفْيٍ مَبْنِيٌّ عَلَى السُّكُونِ لَا عَمَلَ لَهُ.",
+    "en_old": "The waw conjoins; the waw of the ḥāl; لَا negates the verb, governing nothing.",
+    "en_new": "The waw of the ḥāl; لَا negates the verb, governing nothing."
+   },
+   "rule": "one letter, one function in one place: the kit opened the line with the fused letter's function and the stem, and the author wrote the letter (or the stem) again — the line named one وَ / فَ twice, often as two functions the books keep apart (Mughnī's chapters on the wāw and the fāʾ: «الْوَاوُ الْعَاطِفَةُ» / «وَاوُ الْحَالِ» / «وَاوُ الِاسْتِئْنَافِ»; «الْفَاءُ الْعَاطِفَةُ» / «الرَّابِطَةُ لِلْجَوَابِ»); corrected in imports371_common.own_letter()",
+   "after": "agrees",
+   "cite": {
+    "file": "research/sources/mughni-al-labib-src.txt",
+    "line": 3940,
+    "ar": "الْوَاو المفردة انْتهى مَجْمُوع مَا ذكر من أقسامها إِلَى خَمْسَة عشر"
+   },
+   "cite_note": "Mughnī counts the single wāw's (fāʾ's) kinds apart — one letter in one place is one of them; the line named it twice"
+  },
+  {
+   "engine": "case371",
+   "key": "siyar-al-mubariz-bi-tarasus:1:s7:1",
+   "pkg": "siyar-al-mubariz-bi-tarasus",
+   "ch": "1",
+   "sen": "s7",
+   "tok": 1,
+   "word": "حَرَّكَ",
+   "engineClaim": "nasb",
+   "authored": "mabni",
+   "judged": "E",
+   "verdict": "E",
+   "why": "a past verb, built («وفعل أمر ومضي بنيا»); the claim reads a noun in a case",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 340,
+    "ar": "وفعل أمر ومضي بنيا ... وأعربوا مضارعا إن عريا (٢)"
+   }
+  },
+  {
+   "engine": "case371",
+   "key": "siyar-ibn-al-mubarak-fi-al-kuttab:1:s6:5",
+   "pkg": "siyar-ibn-al-mubarak-fi-al-kuttab",
+   "ch": "1",
+   "sen": "s6",
+   "tok": 5,
+   "word": "هَاتِهَا",
+   "engineClaim": "jarr",
+   "authored": "mabni",
+   "judged": "E",
+   "verdict": "E",
+   "why": "«هَاتِ» a rigid imperative verb by the Shudhūr matn («وَمِنْهُ هَاتِ وَتَعَالَ»); the claim reads a noun in jarr",
+   "cite": {
+    "file": "research/sources/shudhur-al-dhahab-src.txt",
+    "line": 11,
+    "ar": "أَوْ أَمْرٌ، وَهُوَ مَا دَلَّ عَلَى الطَّلَبِ مَعَ قَبُولِ يَاءِ الْمُخَاطَبَةِ كَقُومِي، وَمِنْهُ هَاتِ وَتَعَالَ."
+   }
+  },
+  {
+   "engine": "case371",
+   "key": "siyar-ibn-al-mubarak-fi-al-kuttab:1:s10:1",
+   "pkg": "siyar-ibn-al-mubarak-fi-al-kuttab",
+   "ch": "1",
+   "sen": "s10",
+   "tok": 1,
+   "word": "وَمَا",
+   "engineClaim": "harf",
+   "authored": "mabni",
+   "judged": "A",
+   "verdict": "L",
+   "why": "the author's slip: «الْوَاوُ عَاطِفَةٌ، وَمَا الْوَاوُ اسْتِئْنَافِيَّةٌ، وَمَا …» — the line named its fused letter twice; corrected to «الْوَاوُ اسْتِئْنَافِيَّةٌ، وَمَا اسْمُ اسْتِفْهَامٍ مَبْنِي…»",
+   "corrected": {
+    "old": "الْوَاوُ عَاطِفَةٌ، وَمَا الْوَاوُ اسْتِئْنَافِيَّةٌ، وَمَا اسْمُ اسْتِفْهَامٍ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ — وَالِاسْتِفْهَامُ بِمَعْنَى النَّفْيِ: لَا شَيْءَ عَلَيَّ.",
+    "new": "الْوَاوُ اسْتِئْنَافِيَّةٌ، وَمَا اسْمُ اسْتِفْهَامٍ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ — وَالِاسْتِفْهَامُ بِمَعْنَى النَّفْيِ: لَا شَيْءَ عَلَيَّ.",
+    "en_old": "The waw conjoins; the waw resumes; مَا «what?», a question noun built on sukūn, the mubtadaʾ in the seat of raf' — the question means denial: «nothing is on me».",
+    "en_new": "The waw resumes; مَا «what?», a question noun built on sukūn, the mubtadaʾ in the seat of raf' — the question means denial: «nothing is on me»."
+   },
+   "rule": "one letter, one function in one place: the kit opened the line with the fused letter's function and the stem, and the author wrote the letter (or the stem) again — the line named one وَ / فَ twice, often as two functions the books keep apart (Mughnī's chapters on the wāw and the fāʾ: «الْوَاوُ الْعَاطِفَةُ» / «وَاوُ الْحَالِ» / «وَاوُ الِاسْتِئْنَافِ»; «الْفَاءُ الْعَاطِفَةُ» / «الرَّابِطَةُ لِلْجَوَابِ»); corrected in imports371_common.own_letter()",
+   "after": {
+    "engineClaim": "harf",
+    "authored": "mabni",
+    "judged": "K",
+    "verdict": "C",
+    "why": "«وَمَا عَلَيَّ مِنْ ذٰلِكَ»: «مَا» an interrogative of denial (a noun, the mubtadaʾ — the line, on the hoca list) or «مَا» of negation (a letter — the claim): both readings stand",
+    "cite": {
+     "file": "research/sources/mughni-al-labib-src.txt",
+     "line": 3335,
+     "ar": "أَحدهمَا الاستفهامية وَمَعْنَاهَا أَي شَيْء نَحْو {مَا هِيَ} {مَا لَوْنهَا} {وَمَا تِلْكَ بيمينك} {قَالَ مُوسَى مَا جئْتُمْ بِهِ السحر} وَذَلِكَ على قِرَاءَة أبي عَمْرو {السحر} بِمد الْألف فَمَا مُبْتَدأ وَالْجُمْلَة بعْدهَا خبر وآلسحر إِمَ"
+    }
+   },
+   "cite": {
+    "file": "research/sources/mughni-al-labib-src.txt",
+    "line": 3940,
+    "ar": "الْوَاو المفردة انْتهى مَجْمُوع مَا ذكر من أقسامها إِلَى خَمْسَة عشر"
+   },
+   "cite_note": "Mughnī counts the single wāw's (fāʾ's) kinds apart — one letter in one place is one of them; the line named it twice"
+  },
+  {
+   "engine": "case371",
+   "key": "siyar-ibn-al-mubarak-inda-hammad-ibn-zayd:1:s2:5",
+   "pkg": "siyar-ibn-al-mubarak-inda-hammad-ibn-zayd",
+   "ch": "1",
+   "sen": "s2",
+   "tok": 5,
+   "word": "مَنْ",
+   "engineClaim": "mabni",
+   "authored": "harf",
+   "judged": "E",
+   "verdict": "E",
+   "why": "the Risāla print writes «مَنْ» with a fatḥa where the sense wants the jarr letter «مِنْ»; the print's vowel is kept by the import rule and the line names the letter (on the hoca list); the claim reads the written fatḥa as the built noun «مَنْ»"
+  },
+  {
+   "engine": "case371",
+   "key": "siyar-ibn-al-mubarak-inda-hammad-ibn-zayd:1:s3:1",
+   "pkg": "siyar-ibn-al-mubarak-inda-hammad-ibn-zayd",
+   "ch": "1",
+   "sen": "s3",
+   "tok": 1,
+   "word": "مَنْ",
+   "engineClaim": "mabni",
+   "authored": "harf",
+   "judged": "E",
+   "verdict": "E",
+   "why": "the Risāla print writes «مَنْ» with a fatḥa where the sense wants the jarr letter «مِنْ»; the print's vowel is kept by the import rule and the line names the letter (on the hoca list); the claim reads the written fatḥa as the built noun «مَنْ»"
+  },
+  {
+   "engine": "case371",
+   "key": "siyar-ibn-al-mubarak-inda-hammad-ibn-zayd:1:s11:2",
+   "pkg": "siyar-ibn-al-mubarak-inda-hammad-ibn-zayd",
+   "ch": "1",
+   "sen": "s11",
+   "tok": 2,
+   "word": "أَبَا",
+   "engineClaim": "mabni",
+   "authored": "nasb",
+   "judged": "E",
+   "verdict": "E",
+   "why": "the munādā muḍāf is in naṣb (أَبَا of the five nouns); the claim reads it as built",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 8134,
+    "ar": "والمفرد المنكور والمضافا ... وشبهه انصب عادما خلافا"
+   }
+  },
+  {
+   "engine": "case371",
+   "key": "siyar-ibn-al-mubarak-inda-hammad-ibn-zayd:1:s12:4",
+   "pkg": "siyar-ibn-al-mubarak-inda-hammad-ibn-zayd",
+   "ch": "1",
+   "sen": "s12",
+   "tok": 4,
+   "word": "أَبَا",
+   "engineClaim": "mabni",
+   "authored": "nasb",
+   "judged": "E",
+   "verdict": "E",
+   "why": "the munādā muḍāf is in naṣb (أَبَا of the five nouns); the claim reads it as built",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 8134,
+    "ar": "والمفرد المنكور والمضافا ... وشبهه انصب عادما خلافا"
+   }
+  },
+  {
+   "engine": "case371",
+   "key": "siyar-ibn-al-mubarak-inda-hammad-ibn-zayd:1:s14:8",
+   "pkg": "siyar-ibn-al-mubarak-inda-hammad-ibn-zayd",
+   "ch": "1",
+   "sen": "s14",
+   "tok": 8,
+   "word": "فَمَا",
+   "engineClaim": "harf",
+   "authored": "mabni",
+   "judged": "A",
+   "verdict": "L",
+   "why": "the author's slip: «الْفَاءُ عَاطِفَةٌ، وَمَا الْفَاءُ عَاطِفَةٌ، وَمَا حَرْفُ ن…» — the line named its fused letter twice; corrected to «الْفَاءُ عَاطِفَةٌ، وَمَا حَرْفُ نَفْيٍ مَبْنِيٌّ عَلَى السُ…»",
+   "corrected": {
+    "old": "الْفَاءُ عَاطِفَةٌ، وَمَا الْفَاءُ عَاطِفَةٌ، وَمَا حَرْفُ نَفْيٍ مَبْنِيٌّ عَلَى السُّكُونِ لَا عَمَلَ لَهُ.",
+    "new": "الْفَاءُ عَاطِفَةٌ، وَمَا حَرْفُ نَفْيٍ مَبْنِيٌّ عَلَى السُّكُونِ لَا عَمَلَ لَهُ.",
+    "en_old": "The fa conjoins; the fa conjoins; مَا negates, governing nothing.",
+    "en_new": "The fa conjoins; مَا negates, governing nothing."
+   },
+   "rule": "one letter, one function in one place: the kit opened the line with the fused letter's function and the stem, and the author wrote the letter (or the stem) again — the line named one وَ / فَ twice, often as two functions the books keep apart (Mughnī's chapters on the wāw and the fāʾ: «الْوَاوُ الْعَاطِفَةُ» / «وَاوُ الْحَالِ» / «وَاوُ الِاسْتِئْنَافِ»; «الْفَاءُ الْعَاطِفَةُ» / «الرَّابِطَةُ لِلْجَوَابِ»); corrected in imports371_common.own_letter()",
+   "after": "agrees",
+   "cite": {
+    "file": "research/sources/mughni-al-labib-src.txt",
+    "line": 1740,
+    "ar": "الْفَاء المفردة حرف مهمل خلافًا لبَعض الْكُوفِيّين فِي قَوْلهم إِنَّهَا ناصبة فِي نَحْو مَا تَأْتِينَا فتحدثنا وللمبرد فِي قَوْله إِنَّهَا خافضة فِي نَحْو"
+   },
+   "cite_note": "Mughnī counts the single wāw's (fāʾ's) kinds apart — one letter in one place is one of them; the line named it twice"
+  },
+  {
+   "engine": "case371",
+   "key": "siyar-ibn-al-mubarak-inda-hammad-ibn-zayd:1:s14:10",
+   "pkg": "siyar-ibn-al-mubarak-inda-hammad-ibn-zayd",
+   "ch": "1",
+   "sen": "s14",
+   "tok": 10,
+   "word": "بِحَرْفٍ",
+   "engineClaim": "jarr",
+   "authored": "harf",
+   "judged": "E",
+   "verdict": "E",
+   "why": "the page's reader of the line (CaseEngine.humanCase) takes the noun «حَرْف» («a letter»: «وَحَرْفٍ مَجْرُورٌ») for a particle's name; the line is right, the claim (jarr) is right — the gauge's reader errs"
+  },
+  {
+   "engine": "case371",
+   "key": "siyar-ibn-al-mubarak-inda-malik:1:s4:0",
+   "pkg": "siyar-ibn-al-mubarak-inda-malik",
+   "ch": "1",
+   "sen": "s4",
+   "tok": 0,
+   "word": "وَمَا",
+   "engineClaim": "harf",
+   "authored": "mabni",
+   "judged": "A",
+   "verdict": "L",
+   "why": "the author's slip: «الْوَاوُ عَاطِفَةٌ، وَمَا الْوَاوُ عَاطِفَةٌ، وَمَا حَرْفُ ن…» — the line named its fused letter twice; corrected to «الْوَاوُ عَاطِفَةٌ، وَمَا حَرْفُ نَفْيٍ مَبْنِيٌّ عَلَى السُ…»",
+   "corrected": {
+    "old": "الْوَاوُ عَاطِفَةٌ، وَمَا الْوَاوُ عَاطِفَةٌ، وَمَا حَرْفُ نَفْيٍ مَبْنِيٌّ عَلَى السُّكُونِ لَا عَمَلَ لَهُ.",
+    "new": "الْوَاوُ عَاطِفَةٌ، وَمَا حَرْفُ نَفْيٍ مَبْنِيٌّ عَلَى السُّكُونِ لَا عَمَلَ لَهُ.",
+    "en_old": "The waw conjoins; the waw conjoins; مَا negates, governing nothing.",
+    "en_new": "The waw conjoins; مَا negates, governing nothing."
+   },
+   "rule": "one letter, one function in one place: the kit opened the line with the fused letter's function and the stem, and the author wrote the letter (or the stem) again — the line named one وَ / فَ twice, often as two functions the books keep apart (Mughnī's chapters on the wāw and the fāʾ: «الْوَاوُ الْعَاطِفَةُ» / «وَاوُ الْحَالِ» / «وَاوُ الِاسْتِئْنَافِ»; «الْفَاءُ الْعَاطِفَةُ» / «الرَّابِطَةُ لِلْجَوَابِ»); corrected in imports371_common.own_letter()",
+   "after": "agrees",
+   "cite": {
+    "file": "research/sources/mughni-al-labib-src.txt",
+    "line": 3940,
+    "ar": "الْوَاو المفردة انْتهى مَجْمُوع مَا ذكر من أقسامها إِلَى خَمْسَة عشر"
+   },
+   "cite_note": "Mughnī counts the single wāw's (fāʾ's) kinds apart — one letter in one place is one of them; the line named it twice"
+  },
+  {
+   "engine": "case371",
+   "key": "siyar-ibn-al-mubarak-inda-malik:1:s6:2",
+   "pkg": "siyar-ibn-al-mubarak-inda-malik",
+   "ch": "1",
+   "sen": "s6",
+   "tok": 2,
+   "word": "مَا",
+   "engineClaim": "harf",
+   "authored": "mabni",
+   "judged": "E",
+   "verdict": "E",
+   "why": "«مَا» interrogative is a noun (Mughnī: «الاستفهامية وَمَعْنَاهَا أَي شَيْء»), built, in a seat; the claim reads a particle",
+   "cite": {
+    "file": "research/sources/mughni-al-labib-src.txt",
+    "line": 3335,
+    "ar": "أَحدهمَا الاستفهامية وَمَعْنَاهَا أَي شَيْء نَحْو {مَا هِيَ} {مَا لَوْنهَا} {وَمَا تِلْكَ بيمينك} {قَالَ مُوسَى مَا جئْتُمْ بِهِ السحر} وَذَلِكَ على قِرَاءَة أبي عَمْرو {السحر} بِمد الْألف فَمَا مُبْتَدأ وَالْجُمْلَة بعْدهَا خبر وآلسحر إِمَ"
+   }
+  },
+  {
+   "engine": "case371",
+   "key": "siyar-ibn-al-mubarak-wa-al-sufiyya:1:s4:11",
+   "pkg": "siyar-ibn-al-mubarak-wa-al-sufiyya",
+   "ch": "1",
+   "sen": "s4",
+   "tok": 11,
+   "word": "مَا",
+   "engineClaim": "harf",
+   "authored": "mabni",
+   "judged": "E",
+   "verdict": "E",
+   "why": "«مَا» the relative is a noun (Mughnī: مَا اسمية … موصولة), built, the object; the claim reads a particle",
+   "cite": {
+    "file": "research/sources/mughni-al-labib-src.txt",
+    "line": 3310,
+    "ar": "مَا تَأتي على وَجْهَيْن اسمية وحرفية وكل مِنْهُمَا ثَلَاثَة أَقسَام"
+   }
+  },
+  {
+   "engine": "case371",
+   "key": "siyar-ibn-al-mubarak-wa-al-sufiyya:1:s5:4",
+   "pkg": "siyar-ibn-al-mubarak-wa-al-sufiyya",
+   "ch": "1",
+   "sen": "s5",
+   "tok": 4,
+   "word": "دَرَاهِمَ",
+   "engineClaim": "nasb",
+   "authored": "jarr",
+   "judged": "E",
+   "verdict": "E",
+   "why": "a diptote in jarr wears the fatḥa (or its estimate); the claim reads the fatḥa as naṣb / the name as built; the line is right",
+   "cite": {
+    "file": "research/sources/shudhur-al-dhahab-src.txt",
+    "line": 30,
+    "ar": "أَحَدُهَا: مَا لَا يَنْصَرِفُ، فَإِنَّهُ يُجَرُّ بِالْفَتْحَةِ، نَحْوُ «بِأَفْضَلَ مِنْهُ» إِلَّا إِنْ أُضِيفَ أَوْ دَخَلَتْهُ أَلْ، نَحْوُ «بِأَفْضَلِكُمْ» «وَبِالْأَفْضَلِ»."
+   }
+  },
+  {
+   "engine": "case371",
+   "key": "siyar-ibn-al-mubarak-wa-al-sufiyya:1:s7:7",
+   "pkg": "siyar-ibn-al-mubarak-wa-al-sufiyya",
+   "ch": "1",
+   "sen": "s7",
+   "tok": 7,
+   "word": "أَبَا",
+   "engineClaim": "mabni",
+   "authored": "nasb",
+   "judged": "E",
+   "verdict": "E",
+   "why": "the munādā muḍāf is in naṣb (أَبَا of the five nouns); the claim reads it as built",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 8134,
+    "ar": "والمفرد المنكور والمضافا ... وشبهه انصب عادما خلافا"
+   }
+  },
+  {
+   "engine": "case371",
+   "key": "siyar-kisa-abi-hanifa:1:s8:11",
+   "pkg": "siyar-kisa-abi-hanifa",
+   "ch": "1",
+   "sen": "s8",
+   "tok": 11,
+   "word": "أَحْسَنَ",
+   "engineClaim": "mabni",
+   "authored": "nasb",
+   "judged": "E",
+   "verdict": "E",
+   "why": "an elative (أَفْعَل, a diptote by the waṣf and the verb's weight) in naṣb read by the engine as a past verb of Form IV (built on the fatḥa); the line is right",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 8481,
+    "ar": "ووصف أصلى ووزن أفعلا ... ممنوع تأنيث بتا كأشهلا"
+   }
+  },
+  {
+   "engine": "case371",
+   "key": "siyar-sabat-alaf-dirham:1:s6:0",
+   "pkg": "siyar-sabat-alaf-dirham",
+   "ch": "1",
+   "sen": "s6",
+   "tok": 0,
+   "word": "وَإِذَا",
+   "engineClaim": "mabni",
+   "authored": "harf",
+   "judged": "A",
+   "verdict": "L",
+   "why": "the author's slip: «الْوَاوُ عَاطِفَةٌ، وَإِذَا الْوَاوُ اسْتِئْنَافِيَّةٌ، وَإِ…» — the line named its fused letter twice; corrected to «الْوَاوُ اسْتِئْنَافِيَّةٌ، وَإِذَا لِلْمُفَاجَأَةِ — ظَرْفُ…»",
+   "corrected": {
+    "old": "الْوَاوُ عَاطِفَةٌ، وَإِذَا الْوَاوُ اسْتِئْنَافِيَّةٌ، وَإِذَا لِلْمُفَاجَأَةِ — ظَرْفُ مَكَانٍ عِنْدَ قَوْمٍ، حَرْفٌ عِنْدَ آخَرِينَ.",
+    "new": "الْوَاوُ اسْتِئْنَافِيَّةٌ، وَإِذَا لِلْمُفَاجَأَةِ — ظَرْفُ مَكَانٍ عِنْدَ قَوْمٍ، حَرْفٌ عِنْدَ آخَرِينَ.",
+    "en_old": "The waw conjoins; the waw resumes; إِذَا of surprise — «and behold» (an adverb of place for some grammarians, a particle for others).",
+    "en_new": "The waw resumes; إِذَا of surprise — «and behold» (an adverb of place for some grammarians, a particle for others)."
+   },
+   "rule": "one letter, one function in one place: the kit opened the line with the fused letter's function and the stem, and the author wrote the letter (or the stem) again — the line named one وَ / فَ twice, often as two functions the books keep apart (Mughnī's chapters on the wāw and the fāʾ: «الْوَاوُ الْعَاطِفَةُ» / «وَاوُ الْحَالِ» / «وَاوُ الِاسْتِئْنَافِ»; «الْفَاءُ الْعَاطِفَةُ» / «الرَّابِطَةُ لِلْجَوَابِ»); corrected in imports371_common.own_letter()",
+   "after": {
+    "engineClaim": "mabni",
+    "authored": "harf",
+    "judged": "K",
+    "verdict": "C",
+    "why": "«إِذَا» of surprise: a letter for al-Akhfash, a ẓarf of place for al-Mubarrad, of time for al-Zajjāj (Mughnī); the line names the letter (or both), the claim the built ẓarf",
+    "cite": {
+     "file": "research/sources/mughni-al-labib-src.txt",
+     "line": 898,
+     "ar": "وَهِي حرف عِنْد الْأَخْفَش ويرجحه قَوْلهم خرجت فَإِذا إِن زيدا بِالْبَابِ كسر إِن لِأَن إِن لَا يعْمل مَا بعْدهَا فِيمَا قبلهَا وظرف مَكَان عِنْد الْمبرد وظرف زمَان عِنْد الزّجاج وَاخْتَارَ الأول ابْن مَالك وَالثَّانِي ابْن عُصْفُور وَالثَّ"
+    }
+   },
+   "cite": {
+    "file": "research/sources/mughni-al-labib-src.txt",
+    "line": 3940,
+    "ar": "الْوَاو المفردة انْتهى مَجْمُوع مَا ذكر من أقسامها إِلَى خَمْسَة عشر"
+   },
+   "cite_note": "Mughnī counts the single wāw's (fāʾ's) kinds apart — one letter in one place is one of them; the line named it twice"
+  },
+  {
+   "engine": "case371",
+   "key": "siyar-sabat-alaf-dirham:1:s8:4",
+   "pkg": "siyar-sabat-alaf-dirham",
+   "ch": "1",
+   "sen": "s8",
+   "tok": 4,
+   "word": "إِنْ",
+   "engineClaim": "harf",
+   "authored": "mabni",
+   "judged": "E",
+   "verdict": "E",
+   "why": "the page's reader of the line takes «وَالْجُمْلَةُ فِي مَحَلِّ نَصْبٍ» (the clause's seat after a dash) for the word's own; the line names «إِنْ» a particle, which the claim also says"
+  },
+  {
+   "engine": "case371",
+   "key": "tabaqat-abu-ghadira-al-dabbi:1:s4:5",
+   "pkg": "tabaqat-abu-ghadira-al-dabbi",
+   "ch": "1",
+   "sen": "s4",
+   "tok": 5,
+   "word": "فَإِذَا",
+   "engineClaim": "mabni",
+   "authored": "harf",
+   "judged": "A",
+   "verdict": "L",
+   "why": "the author's slip: «الْفَاءُ عَاطِفَةٌ، وَإِذَا الْفَاءُ عَاطِفَةٌ، وَإِذَا لِلْ…» — the line named its fused letter twice; corrected to «الْفَاءُ عَاطِفَةٌ، وَإِذَا لِلْمُفَاجَأَةِ — ظَرْفُ مَكَانٍ…»",
+   "corrected": {
+    "old": "الْفَاءُ عَاطِفَةٌ، وَإِذَا الْفَاءُ عَاطِفَةٌ، وَإِذَا لِلْمُفَاجَأَةِ — ظَرْفُ مَكَانٍ عِنْدَ قَوْمٍ، حَرْفٌ عِنْدَ آخَرِينَ.",
+    "new": "الْفَاءُ عَاطِفَةٌ، وَإِذَا لِلْمُفَاجَأَةِ — ظَرْفُ مَكَانٍ عِنْدَ قَوْمٍ، حَرْفٌ عِنْدَ آخَرِينَ.",
+    "en_old": "The fa conjoins; the fa conjoins; إِذَا of surprise — «and there!» (an adverb of place for some grammarians, a particle for others).",
+    "en_new": "The fa conjoins; إِذَا of surprise — «and there!» (an adverb of place for some grammarians, a particle for others)."
+   },
+   "rule": "one letter, one function in one place: the kit opened the line with the fused letter's function and the stem, and the author wrote the letter (or the stem) again — the line named one وَ / فَ twice, often as two functions the books keep apart (Mughnī's chapters on the wāw and the fāʾ: «الْوَاوُ الْعَاطِفَةُ» / «وَاوُ الْحَالِ» / «وَاوُ الِاسْتِئْنَافِ»; «الْفَاءُ الْعَاطِفَةُ» / «الرَّابِطَةُ لِلْجَوَابِ»); corrected in imports371_common.own_letter()",
+   "after": {
+    "engineClaim": "mabni",
+    "authored": "harf",
+    "judged": "K",
+    "verdict": "C",
+    "why": "«إِذَا» of surprise: a letter for al-Akhfash, a ẓarf of place for al-Mubarrad, of time for al-Zajjāj (Mughnī); the line names the letter (or both), the claim the built ẓarf",
+    "cite": {
+     "file": "research/sources/mughni-al-labib-src.txt",
+     "line": 898,
+     "ar": "وَهِي حرف عِنْد الْأَخْفَش ويرجحه قَوْلهم خرجت فَإِذا إِن زيدا بِالْبَابِ كسر إِن لِأَن إِن لَا يعْمل مَا بعْدهَا فِيمَا قبلهَا وظرف مَكَان عِنْد الْمبرد وظرف زمَان عِنْد الزّجاج وَاخْتَارَ الأول ابْن مَالك وَالثَّانِي ابْن عُصْفُور وَالثَّ"
+    }
+   },
+   "cite": {
+    "file": "research/sources/mughni-al-labib-src.txt",
+    "line": 1740,
+    "ar": "الْفَاء المفردة حرف مهمل خلافًا لبَعض الْكُوفِيّين فِي قَوْلهم إِنَّهَا ناصبة فِي نَحْو مَا تَأْتِينَا فتحدثنا وللمبرد فِي قَوْله إِنَّهَا خافضة فِي نَحْو"
+   },
+   "cite_note": "Mughnī counts the single wāw's (fāʾ's) kinds apart — one letter in one place is one of them; the line named it twice"
+  },
+  {
+   "engine": "case371",
+   "key": "tabaqat-ata-yunsitu:1:s8:8",
+   "pkg": "tabaqat-ata-yunsitu",
+   "ch": "1",
+   "sen": "s8",
+   "tok": 8,
+   "word": "فَأَسْمَعَهُ",
+   "engineClaim": "mabni",
+   "authored": "nasb",
+   "judged": "E",
+   "verdict": "E",
+   "why": "a muḍāriʿ joined by the fāʾ to «أَذْهَبَ» after «حَتَّى» (أَنْ understood) is in naṣb; the claim reads the Form IV past «أَسْمَعَ»",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 8630,
+    "ar": "وبعد حتى هكذا إضمار أن ... حتم ك جد حتى تسر ذا حزن"
+   }
+  },
+  {
+   "engine": "case371",
+   "key": "tabaqat-ghulam-muallam:1:s3:8",
+   "pkg": "tabaqat-ghulam-muallam",
+   "ch": "1",
+   "sen": "s3",
+   "tok": 8,
+   "word": "وَقَدْ",
+   "engineClaim": "harf",
+   "authored": "mabni",
+   "judged": "A",
+   "verdict": "L",
+   "why": "the author's slip: «الْوَاوُ حَالِيَّةٌ، وَقَدْ قَدْ حَرْفُ تَحْقِيقٍ مَبْنِيٌّ …» — the line named its fused letter twice; corrected to «الْوَاوُ حَالِيَّةٌ، وَقَدْ حَرْفُ تَحْقِيقٍ مَبْنِيٌّ عَلَى…»",
+   "corrected": {
+    "old": "الْوَاوُ حَالِيَّةٌ، وَقَدْ قَدْ حَرْفُ تَحْقِيقٍ مَبْنِيٌّ عَلَى السُّكُونِ.",
+    "new": "الْوَاوُ حَالِيَّةٌ، وَقَدْ حَرْفُ تَحْقِيقٍ مَبْنِيٌّ عَلَى السُّكُونِ.",
+    "en_old": "The waw of the ḥāl; قَدْ, the particle of assurance («having …»).",
+    "en_new": "The waw of the ḥāl; قَدْ, the particle of assurance («having …»)."
+   },
+   "rule": "one letter, one function in one place: the kit opened the line with the fused letter's function and the stem, and the author wrote the letter (or the stem) again — the line named one وَ / فَ twice, often as two functions the books keep apart (Mughnī's chapters on the wāw and the fāʾ: «الْوَاوُ الْعَاطِفَةُ» / «وَاوُ الْحَالِ» / «وَاوُ الِاسْتِئْنَافِ»; «الْفَاءُ الْعَاطِفَةُ» / «الرَّابِطَةُ لِلْجَوَابِ»); corrected in imports371_common.own_letter()",
+   "after": "agrees",
+   "cite": {
+    "file": "research/sources/mughni-al-labib-src.txt",
+    "line": 3940,
+    "ar": "الْوَاو المفردة انْتهى مَجْمُوع مَا ذكر من أقسامها إِلَى خَمْسَة عشر"
+   },
+   "cite_note": "Mughnī counts the single wāw's (fāʾ's) kinds apart — one letter in one place is one of them; the line named it twice"
+  },
+  {
+   "engine": "case371",
+   "key": "tabaqat-ibrahim-al-taymi-fi-al-sijn:1:s8:2",
+   "pkg": "tabaqat-ibrahim-al-taymi-fi-al-sijn",
+   "ch": "1",
+   "sen": "s8",
+   "tok": 2,
+   "word": "اثْنَيْنِ",
+   "engineClaim": "nasb",
+   "authored": "jarr",
+   "judged": "E",
+   "verdict": "E",
+   "why": "«اثْنَيْنِ» (attached to the dual) muḍāf ilayh of «كُلُّ», jarr by the yāʾ; the claim reads naṣb",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 518,
+    "ar": "بالألف ارفع المثنى وكلا ... إذا بمضمر مضافا وصلا (١)"
+   }
+  },
+  {
+   "engine": "case371",
+   "key": "tabaqat-ibrahim-al-taymi-fi-al-sijn:1:s12:1",
+   "pkg": "tabaqat-ibrahim-al-taymi-fi-al-sijn",
+   "ch": "1",
+   "sen": "s12",
+   "tok": 1,
+   "word": "أَصْبَحَ",
+   "engineClaim": "nasb",
+   "authored": "mabni",
+   "judged": "E",
+   "verdict": "E",
+   "why": "a past verb, built («وفعل أمر ومضي بنيا»); the claim reads a noun in a case",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 340,
+    "ar": "وفعل أمر ومضي بنيا ... وأعربوا مضارعا إن عريا (٢)"
+   }
+  },
+  {
+   "engine": "case371",
+   "key": "tabaqat-jawhar-fatima:1:s4:3",
+   "pkg": "tabaqat-jawhar-fatima",
+   "ch": "1",
+   "sen": "s4",
+   "tok": 3,
+   "word": "الْمُؤْمِنِينَ",
+   "engineClaim": "nasb",
+   "authored": "jarr",
+   "judged": "E",
+   "verdict": "E",
+   "why": "the sound masculine plural in jarr by the yāʾ (muḍāf ilayh of أَمِير); the claim reads the yāʾ as naṣb",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 554,
+    "ar": "وارفع بواو وبيا اجرر وانصب ... سالم جمع عامر ومذنب (١)"
+   }
+  },
+  {
+   "engine": "case371",
+   "key": "tabaqat-jawhar-fatima:1:s9:0",
+   "pkg": "tabaqat-jawhar-fatima",
+   "ch": "1",
+   "sen": "s9",
+   "tok": 0,
+   "word": "فَلَمَّا",
+   "engineClaim": "harf",
+   "authored": "mabni",
+   "judged": "A",
+   "verdict": "L",
+   "why": "the author's slip: «الْفَاءُ عَاطِفَةٌ، وَلَمَّا الْفَاءُ عَاطِفَةٌ، وَلَمَّا ظَ…» — the line named its fused letter twice; corrected to «الْفَاءُ عَاطِفَةٌ، وَلَمَّا ظَرْفٌ بِمَعْنَى «حِينَ» مَبْنِ…»",
+   "corrected": {
+    "old": "الْفَاءُ عَاطِفَةٌ، وَلَمَّا الْفَاءُ عَاطِفَةٌ، وَلَمَّا ظَرْفٌ بِمَعْنَى «حِينَ» مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ نَصْبٍ مُتَعَلِّقٌ بِجَوَابِهِ، مُضَافٌ إِلَى الْجُمْلَةِ بَعْدَهُ.",
+    "new": "الْفَاءُ عَاطِفَةٌ، وَلَمَّا ظَرْفٌ بِمَعْنَى «حِينَ» مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ نَصْبٍ مُتَعَلِّقٌ بِجَوَابِهِ، مُضَافٌ إِلَى الْجُمْلَةِ بَعْدَهُ.",
+    "en_old": "The fa conjoins; the fa conjoins; لَمَّا «when», an adverb built on sukūn in the seat of nasb, hanging on its answer, annexed to the clause after it.",
+    "en_new": "The fa conjoins; لَمَّا «when», an adverb built on sukūn in the seat of nasb, hanging on its answer, annexed to the clause after it."
+   },
+   "rule": "one letter, one function in one place: the kit opened the line with the fused letter's function and the stem, and the author wrote the letter (or the stem) again — the line named one وَ / فَ twice, often as two functions the books keep apart (Mughnī's chapters on the wāw and the fāʾ: «الْوَاوُ الْعَاطِفَةُ» / «وَاوُ الْحَالِ» / «وَاوُ الِاسْتِئْنَافِ»; «الْفَاءُ الْعَاطِفَةُ» / «الرَّابِطَةُ لِلْجَوَابِ»); corrected in imports371_common.own_letter()",
+   "after": {
+    "engineClaim": "harf",
+    "authored": "mabni",
+    "judged": "K",
+    "verdict": "C",
+    "why": "«لَمَّا» of the past: «حرف وجود لوجود» for Sībawayh, a ẓarf «بِمَعْنَى حِين» for Ibn al-Sarrāj, al-Fārisī and Ibn Jinnī (Mughnī); the line takes the ẓarf, the claim the letter",
+    "cite": {
+     "file": "research/sources/mughni-al-labib-src.txt",
+     "line": 3110,
+     "ar": "٢ - الثَّانِي من أوجه لما أَن تخْتَص بالماضي فتقتضي جملتين وجدت ثانيتهما عِنْد وجود أولاهما نَحْو لما جَاءَنِي أكرمته وَيُقَال فِيهَا حرف وجود لوُجُود وَبَعْضهمْ يَقُول حرف وجوب لوُجُوب وَزعم ابْن السراج وَتَبعهُ الْفَارِسِي وتبعهما ابْن جن"
+    }
+   },
+   "cite": {
+    "file": "research/sources/mughni-al-labib-src.txt",
+    "line": 1740,
+    "ar": "الْفَاء المفردة حرف مهمل خلافًا لبَعض الْكُوفِيّين فِي قَوْلهم إِنَّهَا ناصبة فِي نَحْو مَا تَأْتِينَا فتحدثنا وللمبرد فِي قَوْله إِنَّهَا خافضة فِي نَحْو"
+   },
+   "cite_note": "Mughnī counts the single wāw's (fāʾ's) kinds apart — one letter in one place is one of them; the line named it twice"
+  },
+  {
+   "engine": "case371",
+   "key": "tabaqat-said-wa-al-sakran:1:s6:4",
+   "pkg": "tabaqat-said-wa-al-sakran",
+   "ch": "1",
+   "sen": "s6",
+   "tok": 4,
+   "word": "فَإِذَا",
+   "engineClaim": "harf",
+   "authored": "mabni",
+   "judged": "A",
+   "verdict": "L",
+   "why": "the author's slip: «الْفَاءُ عَاطِفَةٌ، وَإِذَا إِذَا حَرْفُ مُفَاجَأَةٍ مَبْنِي…» — the line named its fused letter twice; corrected to «الْفَاءُ عَاطِفَةٌ، وَإِذَا حَرْفُ مُفَاجَأَةٍ مَبْنِيٌّ عَل…»",
+   "corrected": {
+    "old": "الْفَاءُ عَاطِفَةٌ، وَإِذَا إِذَا حَرْفُ مُفَاجَأَةٍ مَبْنِيٌّ عَلَى السُّكُونِ لَا مَحَلَّ لَهُ.",
+    "new": "الْفَاءُ عَاطِفَةٌ، وَإِذَا حَرْفُ مُفَاجَأَةٍ مَبْنِيٌّ عَلَى السُّكُونِ لَا مَحَلَّ لَهُ.",
+    "en_old": "The fa conjoins; إِذَا, the particle of surprise («and there was …»), with no seat.",
+    "en_new": "The fa conjoins; إِذَا, the particle of surprise («and there was …»), with no seat."
+   },
+   "rule": "one letter, one function in one place: the kit opened the line with the fused letter's function and the stem, and the author wrote the letter (or the stem) again — the line named one وَ / فَ twice, often as two functions the books keep apart (Mughnī's chapters on the wāw and the fāʾ: «الْوَاوُ الْعَاطِفَةُ» / «وَاوُ الْحَالِ» / «وَاوُ الِاسْتِئْنَافِ»; «الْفَاءُ الْعَاطِفَةُ» / «الرَّابِطَةُ لِلْجَوَابِ»); corrected in imports371_common.own_letter()",
+   "after": "agrees",
+   "cite": {
+    "file": "research/sources/mughni-al-labib-src.txt",
+    "line": 1740,
+    "ar": "الْفَاء المفردة حرف مهمل خلافًا لبَعض الْكُوفِيّين فِي قَوْلهم إِنَّهَا ناصبة فِي نَحْو مَا تَأْتِينَا فتحدثنا وللمبرد فِي قَوْله إِنَّهَا خافضة فِي نَحْو"
+   },
+   "cite_note": "Mughnī counts the single wāw's (fāʾ's) kinds apart — one letter in one place is one of them; the line named it twice"
+  },
+  {
+   "engine": "case371",
+   "key": "tabaqat-said-yuzawwiju-ibnatahu:1:s9:1",
+   "pkg": "tabaqat-said-yuzawwiju-ibnatahu",
+   "ch": "1",
+   "sen": "s9",
+   "tok": 1,
+   "word": "فَإِنَّ",
+   "engineClaim": "harf",
+   "authored": "mabni",
+   "judged": "A",
+   "verdict": "L",
+   "why": "the author's slip: «الْفَاءُ اسْتِئْنَافِيَّةٌ، وَإِنَّ إِنَّ حَرْفُ تَوْكِيدٍ و…» — the line named its fused letter twice; corrected to «الْفَاءُ اسْتِئْنَافِيَّةٌ، وَإِنَّ حَرْفُ تَوْكِيدٍ وَنَصْب…»",
+   "corrected": {
+    "old": "الْفَاءُ اسْتِئْنَافِيَّةٌ، وَإِنَّ إِنَّ حَرْفُ تَوْكِيدٍ وَنَصْبٍ مُشَبَّهٌ بِالْفِعْلِ مَبْنِيٌّ عَلَى الْفَتْحِ — وَالْجُمْلَةُ مَقُولُ الْقَوْلِ.",
+    "new": "الْفَاءُ اسْتِئْنَافِيَّةٌ، وَإِنَّ حَرْفُ تَوْكِيدٍ وَنَصْبٍ مُشَبَّهٌ بِالْفِعْلِ مَبْنِيٌّ عَلَى الْفَتْحِ — وَالْجُمْلَةُ مَقُولُ الْقَوْلِ.",
+    "en_old": "The fa resumes; إِنَّ «indeed», which puts its noun in nasb — the sentence is what is said.",
+    "en_new": "The fa resumes; إِنَّ «indeed», which puts its noun in nasb — the sentence is what is said."
+   },
+   "rule": "one letter, one function in one place: the kit opened the line with the fused letter's function and the stem, and the author wrote the letter (or the stem) again — the line named one وَ / فَ twice, often as two functions the books keep apart (Mughnī's chapters on the wāw and the fāʾ: «الْوَاوُ الْعَاطِفَةُ» / «وَاوُ الْحَالِ» / «وَاوُ الِاسْتِئْنَافِ»; «الْفَاءُ الْعَاطِفَةُ» / «الرَّابِطَةُ لِلْجَوَابِ»); corrected in imports371_common.own_letter()",
+   "after": "agrees",
+   "cite": {
+    "file": "research/sources/mughni-al-labib-src.txt",
+    "line": 1740,
+    "ar": "الْفَاء المفردة حرف مهمل خلافًا لبَعض الْكُوفِيّين فِي قَوْلهم إِنَّهَا ناصبة فِي نَحْو مَا تَأْتِينَا فتحدثنا وللمبرد فِي قَوْله إِنَّهَا خافضة فِي نَحْو"
+   },
+   "cite_note": "Mughnī counts the single wāw's (fāʾ's) kinds apart — one letter in one place is one of them; the line named it twice"
+  },
+  {
+   "engine": "case371",
+   "key": "tabaqat-shurayh-wa-faras-umar:1:s10:2",
+   "pkg": "tabaqat-shurayh-wa-faras-umar",
+   "ch": "1",
+   "sen": "s10",
+   "tok": 2,
+   "word": "وَهَلِ",
+   "engineClaim": "harf",
+   "authored": "mabni",
+   "judged": "A",
+   "verdict": "L",
+   "why": "the author's slip: «الْوَاوُ عَاطِفَةٌ، وَهَلِ الْوَاوُ اسْتِئْنَافِيَّةٌ، وَهَل…» — the line named its fused letter twice; corrected to «الْوَاوُ اسْتِئْنَافِيَّةٌ، وَهَلْ حَرْفُ اسْتِفْهَامٍ مَبْن…»",
+   "corrected": {
+    "old": "الْوَاوُ عَاطِفَةٌ، وَهَلِ الْوَاوُ اسْتِئْنَافِيَّةٌ، وَهَلْ حَرْفُ اسْتِفْهَامٍ مَبْنِيٌّ عَلَى السُّكُونِ، وَحُرِّكَ بِالْكَسْرِ لِالْتِقَاءِ السَّاكِنَيْنِ — وَالِاسْتِفْهَامُ بِمَعْنَى النَّفْيِ، وَلِذٰلِكَ جَاءَ بَعْدَهُ «إِلَّا».",
+    "new": "الْوَاوُ اسْتِئْنَافِيَّةٌ، وَهَلْ حَرْفُ اسْتِفْهَامٍ مَبْنِيٌّ عَلَى السُّكُونِ، وَحُرِّكَ بِالْكَسْرِ لِالْتِقَاءِ السَّاكِنَيْنِ — وَالِاسْتِفْهَامُ بِمَعْنَى النَّفْيِ، وَلِذٰلِكَ جَاءَ بَعْدَهُ «إِلَّا».",
+    "en_old": "The waw conjoins; the waw resumes; هَلْ asks a question, voweled with kasra before the following sukūn — the question means denial, so «except» follows it.",
+    "en_new": "The waw resumes; هَلْ asks a question, voweled with kasra before the following sukūn — the question means denial, so «except» follows it."
+   },
+   "rule": "one letter, one function in one place: the kit opened the line with the fused letter's function and the stem, and the author wrote the letter (or the stem) again — the line named one وَ / فَ twice, often as two functions the books keep apart (Mughnī's chapters on the wāw and the fāʾ: «الْوَاوُ الْعَاطِفَةُ» / «وَاوُ الْحَالِ» / «وَاوُ الِاسْتِئْنَافِ»; «الْفَاءُ الْعَاطِفَةُ» / «الرَّابِطَةُ لِلْجَوَابِ»); corrected in imports371_common.own_letter()",
+   "after": "agrees",
+   "cite": {
+    "file": "research/sources/mughni-al-labib-src.txt",
+    "line": 3940,
+    "ar": "الْوَاو المفردة انْتهى مَجْمُوع مَا ذكر من أقسامها إِلَى خَمْسَة عشر"
+   },
+   "cite_note": "Mughnī counts the single wāw's (fāʾ's) kinds apart — one letter in one place is one of them; the line named it twice"
+  },
+  {
+   "engine": "case371",
+   "key": "tabaqat-shurayh-yaqdi-ala-ibnih:1:s3:0",
+   "pkg": "tabaqat-shurayh-yaqdi-ala-ibnih",
+   "ch": "1",
+   "sen": "s3",
+   "tok": 0,
+   "word": "فَإِنْ",
+   "engineClaim": "harf",
+   "authored": "mabni",
+   "judged": "A",
+   "verdict": "L",
+   "why": "the author's slip: «الْفَاءُ عَاطِفَةٌ، وَإِنْ الْفَاءُ تَفْصِيلِيَّةٌ، وَإِنْ ح…» — the line named its fused letter twice; corrected to «الْفَاءُ تَفْصِيلِيَّةٌ، وَإِنْ حَرْفُ شَرْطٍ جَازِمٌ مَبْنِ…»",
+   "corrected": {
+    "old": "الْفَاءُ عَاطِفَةٌ، وَإِنْ الْفَاءُ تَفْصِيلِيَّةٌ، وَإِنْ حَرْفُ شَرْطٍ جَازِمٌ مَبْنِيٌّ عَلَى السُّكُونِ.",
+    "new": "الْفَاءُ تَفْصِيلِيَّةٌ، وَإِنْ حَرْفُ شَرْطٍ جَازِمٌ مَبْنِيٌّ عَلَى السُّكُونِ.",
+    "en_old": "The fa conjoins; the fa sets out the cases; إِنْ «if», the conditional particle that puts verbs in jazm.",
+    "en_new": "The fa sets out the cases; إِنْ «if», the conditional particle that puts verbs in jazm."
+   },
+   "rule": "one letter, one function in one place: the kit opened the line with the fused letter's function and the stem, and the author wrote the letter (or the stem) again — the line named one وَ / فَ twice, often as two functions the books keep apart (Mughnī's chapters on the wāw and the fāʾ: «الْوَاوُ الْعَاطِفَةُ» / «وَاوُ الْحَالِ» / «وَاوُ الِاسْتِئْنَافِ»; «الْفَاءُ الْعَاطِفَةُ» / «الرَّابِطَةُ لِلْجَوَابِ»); corrected in imports371_common.own_letter()",
+   "after": "agrees",
+   "cite": {
+    "file": "research/sources/mughni-al-labib-src.txt",
+    "line": 1740,
+    "ar": "الْفَاء المفردة حرف مهمل خلافًا لبَعض الْكُوفِيّين فِي قَوْلهم إِنَّهَا ناصبة فِي نَحْو مَا تَأْتِينَا فتحدثنا وللمبرد فِي قَوْله إِنَّهَا خافضة فِي نَحْو"
+   },
+   "cite_note": "Mughnī counts the single wāw's (fāʾ's) kinds apart — one letter in one place is one of them; the line named it twice"
+  },
+  {
+   "engine": "case371",
+   "key": "tabaqat-shurayh-yaqdi-ala-ibnih:1:s3:5",
+   "pkg": "tabaqat-shurayh-yaqdi-ala-ibnih",
+   "ch": "1",
+   "sen": "s3",
+   "tok": 5,
+   "word": "وَإِنْ",
+   "engineClaim": "harf",
+   "authored": "mabni",
+   "judged": "A",
+   "verdict": "L",
+   "why": "the author's slip: «الْوَاوُ عَاطِفَةٌ، وَإِنْ الْوَاوُ عَاطِفَةٌ، وَإِنْ حَرْفُ…» — the line named its fused letter twice; corrected to «الْوَاوُ عَاطِفَةٌ، وَإِنْ حَرْفُ شَرْطٍ جَازِمٌ مَبْنِيٌّ ع…»",
+   "corrected": {
+    "old": "الْوَاوُ عَاطِفَةٌ، وَإِنْ الْوَاوُ عَاطِفَةٌ، وَإِنْ حَرْفُ شَرْطٍ جَازِمٌ مَبْنِيٌّ عَلَى السُّكُونِ.",
+    "new": "الْوَاوُ عَاطِفَةٌ، وَإِنْ حَرْفُ شَرْطٍ جَازِمٌ مَبْنِيٌّ عَلَى السُّكُونِ.",
+    "en_old": "The waw conjoins; the waw conjoins; إِنْ «if», the conditional particle that puts verbs in jazm.",
+    "en_new": "The waw conjoins; إِنْ «if», the conditional particle that puts verbs in jazm."
+   },
+   "rule": "one letter, one function in one place: the kit opened the line with the fused letter's function and the stem, and the author wrote the letter (or the stem) again — the line named one وَ / فَ twice, often as two functions the books keep apart (Mughnī's chapters on the wāw and the fāʾ: «الْوَاوُ الْعَاطِفَةُ» / «وَاوُ الْحَالِ» / «وَاوُ الِاسْتِئْنَافِ»; «الْفَاءُ الْعَاطِفَةُ» / «الرَّابِطَةُ لِلْجَوَابِ»); corrected in imports371_common.own_letter()",
+   "after": "agrees",
+   "cite": {
+    "file": "research/sources/mughni-al-labib-src.txt",
+    "line": 3940,
+    "ar": "الْوَاو المفردة انْتهى مَجْمُوع مَا ذكر من أقسامها إِلَى خَمْسَة عشر"
+   },
+   "cite_note": "Mughnī counts the single wāw's (fāʾ's) kinds apart — one letter in one place is one of them; the line named it twice"
+  },
+  {
+   "engine": "case371",
+   "key": "tabaqat-shurayh-yaqdi-ala-ibnih:1:s10:2",
+   "pkg": "tabaqat-shurayh-yaqdi-ala-ibnih",
+   "ch": "1",
+   "sen": "s10",
+   "tok": 2,
+   "word": "أُخْبِرَكَ",
+   "engineClaim": "mabni",
+   "authored": "nasb",
+   "judged": "E",
+   "verdict": "E",
+   "why": "a muḍāriʿ after أَنْ is in naṣb (the written fatḥa); the claim reads rafʿ / a built past",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 8590,
+    "ar": "وبلن انصبه وكى كذا بأن ... لا بعد علم والتي من بعد ظن"
+   }
+  },
+  {
+   "engine": "case371",
+   "key": "siyar-al-mubariz-bi-tarasus:1:s10:3",
+   "pkg": "siyar-al-mubariz-bi-tarasus",
+   "ch": "1",
+   "sen": "s10",
+   "tok": 3,
+   "word": "وَإِذَا",
+   "engineClaim": "mabni",
+   "authored": "harf",
+   "judged": "K",
+   "verdict": "C",
+   "why": "«إِذَا» of surprise: a letter for al-Akhfash, a ẓarf of place for al-Mubarrad, of time for al-Zajjāj (Mughnī); the line names the letter (or both), the claim the built ẓarf",
+   "cite": {
+    "file": "research/sources/mughni-al-labib-src.txt",
+    "line": 898,
+    "ar": "وَهِي حرف عِنْد الْأَخْفَش ويرجحه قَوْلهم خرجت فَإِذا إِن زيدا بِالْبَابِ كسر إِن لِأَن إِن لَا يعْمل مَا بعْدهَا فِيمَا قبلهَا وظرف مَكَان عِنْد الْمبرد وظرف زمَان عِنْد الزّجاج وَاخْتَارَ الأول ابْن مَالك وَالثَّانِي ابْن عُصْفُور وَالثَّ"
+   },
+   "surfaced": "after the A correction of its line (it had agreed by the accident of the doubled opening)",
+   "corrected": {
+    "old": "الْوَاوُ عَاطِفَةٌ، وَإِذَا الْوَاوُ عَاطِفَةٌ، وَإِذَا حَرْفُ مُفَاجَأَةٍ مَبْنِيٌّ عَلَى السُّكُونِ لَا مَحَلَّ لَهُ.",
+    "new": "الْوَاوُ عَاطِفَةٌ، وَإِذَا حَرْفُ مُفَاجَأَةٍ مَبْنِيٌّ عَلَى السُّكُونِ لَا مَحَلَّ لَهُ."
+   }
+  },
+  {
+   "engine": "case371",
+   "key": "siyar-hammad-wa-al-wadai:1:s7:2",
+   "pkg": "siyar-hammad-wa-al-wadai",
+   "ch": "1",
+   "sen": "s7",
+   "tok": 2,
+   "word": "فَمَا",
+   "engineClaim": "mabni",
+   "authored": "harf",
+   "judged": "E",
+   "verdict": "E",
+   "why": "«مَا» of negation is a letter (Mughnī: مَا حرفية … نافية); the claim reads a built noun",
+   "cite": {
+    "file": "research/sources/mughni-al-labib-src.txt",
+    "line": 3310,
+    "ar": "مَا تَأتي على وَجْهَيْن اسمية وحرفية وكل مِنْهُمَا ثَلَاثَة أَقسَام"
+   },
+   "surfaced": "after the A correction of its line (it had agreed by the accident of the doubled opening)",
+   "corrected": {
+    "old": "الْفَاءُ عَاطِفَةٌ، وَمَا الْفَاءُ عَاطِفَةٌ، وَمَا حَرْفُ نَفْيٍ مَبْنِيٌّ عَلَى السُّكُونِ لَا عَمَلَ لَهُ.",
+    "new": "الْفَاءُ عَاطِفَةٌ، وَمَا حَرْفُ نَفْيٍ مَبْنِيٌّ عَلَى السُّكُونِ لَا عَمَلَ لَهُ."
+   }
+  },
+  {
+   "engine": "case371",
+   "key": "al-sira-al-nabawiyya-nadwi:128:s2:1",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "128",
+   "sen": "s2",
+   "tok": 1,
+   "word": "أَبْعَدَ",
+   "engineClaim": "mabni",
+   "authored": "nasb",
+   "judged": "E",
+   "verdict": "E",
+   "why": "«فَكَانَ أَبْعَدَ عَنْ تُهْمَةِ الْأَعْدَاءِ»: the khabar of «كَانَ», an elative (أَفْعَل, a diptote by the waṣf and the verb's weight) in naṣb, read by the engine as a past verb of Form IV (built on the fatḥa); the line is right — the same class as the seven elatives of al-Nadwī 113–125 above",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 8481,
+    "ar": "ووصف أصلى ووزن أفعلا ... ممنوع تأنيث بتا كأشهلا"
+   },
+   "wave": "v371-K (al-Nadwī 126–128, v371-N2 round 4)"
+  },
+  {
+   "engine": "case371",
+   "key": "al-sira-al-nabawiyya-nadwi:128:s3:15",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "128",
+   "sen": "s3",
+   "tok": 15,
+   "word": "إِذًا",
+   "engineClaim": "mabni",
+   "authored": "harf",
+   "judged": "E",
+   "verdict": "E",
+   "why": "«وَلَا تَخُطُّهُ بِيَمِينِكَ إِذًا لَارْتَابَ الْمُبْطِلُونَ» (al-ʿAnkabūt 29:48): «إِذًا» written with tanwīn is the particle of answer and requital, here before a past verb and governing nothing (the line: «حَرْفُ جَوَابٍ وَجَزَاءٍ مُهْمَلٌ»); the engine reads it as the adverb «إِذَا», a built NOUN — the same misreading as the clause record 128:s3:17 in research/story-audit-triage-delta-sira.json; the line is right",
+   "cite": {
+    "file": "research/sources/shudhur-al-dhahab-src.txt",
+    "line": 256,
+    "ar": "و«إِذَنْ» إِنْ صُدِّرَتْ وَكانَ الْفِعْلُ مُسْتَقْبَلًا"
+   },
+   "wave": "v371-K (al-Nadwī 126–128, v371-N2 round 4)"
+  }
+ ],
+ "corrected_other": [
+  {
+   "pkg": "siyar-abu-hanifa-wa-al-mansur",
+   "sen": "s11",
+   "tok": 3,
+   "word": "فَلَا",
+   "old": "الْفَاءُ عَاطِفَةٌ، وَلَا الْفَاءُ رَابِطَةٌ لِجَوَابِ الشَّرْطِ، وَلَا حَرْفُ نَفْيٍ لَا عَمَلَ لَهُ.",
+   "new": "الْفَاءُ رَابِطَةٌ لِجَوَابِ الشَّرْطِ، وَلَا حَرْفُ نَفْيٍ لَا عَمَلَ لَهُ."
+  },
+  {
+   "pkg": "siyar-abu-hanifa-wa-al-mansur",
+   "sen": "s11",
+   "tok": 8,
+   "word": "فَقَدْ",
+   "old": "الْفَاءُ عَاطِفَةٌ، وَقَدْ الْفَاءُ رَابِطَةٌ لِجَوَابِ الشَّرْطِ، وَقَدْ حَرْفُ تَحْقِيقٍ.",
+   "new": "الْفَاءُ رَابِطَةٌ لِجَوَابِ الشَّرْطِ، وَقَدْ حَرْفُ تَحْقِيقٍ."
+  },
+  {
+   "pkg": "siyar-abu-hanifa-wa-al-mansur",
+   "sen": "s14",
+   "tok": 12,
+   "word": "فَلَا",
+   "old": "الْفَاءُ عَاطِفَةٌ، وَلَا الْفَاءُ عَاطِفَةٌ لِلنَّتِيجَةِ، وَلَا حَرْفُ نَفْيٍ لَا عَمَلَ لَهُ.",
+   "new": "الْفَاءُ عَاطِفَةٌ لِلنَّتِيجَةِ، وَلَا حَرْفُ نَفْيٍ لَا عَمَلَ لَهُ."
+  },
+  {
+   "pkg": "siyar-al-mubariz-bi-tarasus",
+   "sen": "s6",
+   "tok": 11,
+   "word": "وَكَذَا",
+   "old": "الْوَاوُ عَاطِفَةٌ، وَكَذَا الْوَاوُ عَاطِفَةٌ، وَكَذَا كِنَايَةٌ مَبْنِيَّةٌ عَلَى السُّكُونِ فِي مَحَلِّ نَصْبٍ مَعْطُوفَةٌ عَلَى الْأُولَى.",
+   "new": "الْوَاوُ عَاطِفَةٌ، وَكَذَا كِنَايَةٌ مَبْنِيَّةٌ عَلَى السُّكُونِ فِي مَحَلِّ نَصْبٍ مَعْطُوفَةٌ عَلَى الْأُولَى."
+  },
+  {
+   "pkg": "siyar-al-mubariz-bi-tarasus",
+   "sen": "s9",
+   "tok": 2,
+   "word": "فَكَأَنَّهُمْ",
+   "old": "الْفَاءُ عَاطِفَةٌ، وَكَأَنَّ الْفَاءُ عَاطِفَةٌ، وَكَأَنَّ حَرْفُ تَشْبِيهٍ وَنَصْبٍ — وَهُوَ هُنَا لِلظَّنِّ — وَهُمْ ضَمِيرٌ مُتَّصِلٌ فِي مَحَلِّ نَصْبٍ اسْمُهَا، يَعُودُ عَلَى الرُّومِ.",
+   "new": "الْفَاءُ عَاطِفَةٌ، وَكَأَنَّ حَرْفُ تَشْبِيهٍ وَنَصْبٍ — وَهُوَ هُنَا لِلظَّنِّ — وَهُمْ ضَمِيرٌ مُتَّصِلٌ فِي مَحَلِّ نَصْبٍ اسْمُهَا، يَعُودُ عَلَى الرُّومِ."
+  },
+  {
+   "pkg": "siyar-hammad-wa-al-wadai",
+   "sen": "s4",
+   "tok": 4,
+   "word": "فَإِنَّكَ",
+   "old": "الْفَاءُ عَاطِفَةٌ، وَإِنَّ الْفَاءُ لِلتَّعْلِيلِ، وَإِنَّ حَرْفُ تَوْكِيدٍ وَنَصْبٍ، وَالْكَافُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ نَصْبٍ اسْمُ إِنَّ، يَعُودُ عَلَى حَمَّادٍ.",
+   "new": "الْفَاءُ لِلتَّعْلِيلِ، وَإِنَّ حَرْفُ تَوْكِيدٍ وَنَصْبٍ، وَالْكَافُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ نَصْبٍ اسْمُ إِنَّ، يَعُودُ عَلَى حَمَّادٍ."
+  },
+  {
+   "pkg": "siyar-ibn-al-mubarak-fi-al-kuttab",
+   "sen": "s10",
+   "tok": 5,
+   "word": "وَهِيَ",
+   "old": "الْوَاوُ عَاطِفَةٌ، وَهِيَ الْوَاوُ حَالِيَّةٌ، وَهِيَ ضَمِيرٌ مُنْفَصِلٌ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ، يَعُودُ عَلَى الْكُتُبِ.",
+   "new": "الْوَاوُ حَالِيَّةٌ، وَهِيَ ضَمِيرٌ مُنْفَصِلٌ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ، يَعُودُ عَلَى الْكُتُبِ."
+  },
+  {
+   "pkg": "siyar-ibn-al-mubarak-fi-al-kuttab",
+   "sen": "s5",
+   "tok": 0,
+   "word": "فَلَمَّا",
+   "old": "الْفَاءُ عَاطِفَةٌ، وَلَمَّا الْفَاءُ عَاطِفَةٌ، وَلَمَّا ظَرْفٌ بِمَعْنَى «حِينَ» مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ نَصْبٍ مُتَعَلِّقٌ بِجَوَابِهِ، مُضَافٌ إِلَى الْجُمْلَةِ بَعْدَهُ.",
+   "new": "الْفَاءُ عَاطِفَةٌ، وَلَمَّا ظَرْفٌ بِمَعْنَى «حِينَ» مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ نَصْبٍ مُتَعَلِّقٌ بِجَوَابِهِ، مُضَافٌ إِلَى الْجُمْلَةِ بَعْدَهُ."
+  },
+  {
+   "pkg": "siyar-ibn-al-mubarak-fi-al-kuttab",
+   "sen": "s7",
+   "tok": 1,
+   "word": "وَقَدْ",
+   "old": "الْوَاوُ عَاطِفَةٌ، وَقَدْ الْوَاوُ حَالِيَّةٌ، وَقَدْ حَرْفُ تَحْقِيقٍ.",
+   "new": "الْوَاوُ حَالِيَّةٌ، وَقَدْ حَرْفُ تَحْقِيقٍ."
+  },
+  {
+   "pkg": "siyar-ibn-al-mubarak-inda-hammad-ibn-zayd",
+   "sen": "s11",
+   "tok": 6,
+   "word": "فَإِنَّهُمْ",
+   "old": "الْفَاءُ عَاطِفَةٌ، وَإِنَّ الْفَاءُ لِلتَّعْلِيلِ، وَإِنَّ حَرْفُ تَوْكِيدٍ وَنَصْبٍ، وَهُمْ ضَمِيرٌ مُتَّصِلٌ فِي مَحَلِّ نَصْبٍ اسْمُ إِنَّ.",
+   "new": "الْفَاءُ لِلتَّعْلِيلِ، وَإِنَّ حَرْفُ تَوْكِيدٍ وَنَصْبٍ، وَهُمْ ضَمِيرٌ مُتَّصِلٌ فِي مَحَلِّ نَصْبٍ اسْمُ إِنَّ."
+  },
+  {
+   "pkg": "siyar-ibn-al-mubarak-inda-hammad-ibn-zayd",
+   "sen": "s12",
+   "tok": 7,
+   "word": "وَأَنْتَ",
+   "old": "الْوَاوُ عَاطِفَةٌ، وَأَنْتَ الْوَاوُ حَالِيَّةٌ، وَأَنْتَ ضَمِيرٌ مُنْفَصِلٌ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ.",
+   "new": "الْوَاوُ حَالِيَّةٌ، وَأَنْتَ ضَمِيرٌ مُنْفَصِلٌ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ."
+  },
+  {
+   "pkg": "siyar-ibn-al-mubarak-inda-malik",
+   "sen": "s5",
+   "tok": 5,
+   "word": "فَرُبَّمَا",
+   "old": "الْفَاءُ عَاطِفَةٌ، وَرُبَّمَا الْفَاءُ عَاطِفَةٌ، وَرُبَّ حَرْفُ جَرٍّ شَبِيهٌ بِالزَّائِدِ لِلتَّكْثِيرِ هُنَا، كَفَّتْهُ «مَا» عَنِ الْعَمَلِ فَدَخَلَ عَلَى الْفِعْلِ.",
+   "new": "الْفَاءُ عَاطِفَةٌ، وَرُبَّ حَرْفُ جَرٍّ شَبِيهٌ بِالزَّائِدِ لِلتَّكْثِيرِ هُنَا، كَفَّتْهُ «مَا» عَنِ الْعَمَلِ فَدَخَلَ عَلَى الْفِعْلِ."
+  },
+  {
+   "pkg": "siyar-ibn-al-mubarak-wa-al-sufiyya",
+   "sen": "s8",
+   "tok": 1,
+   "word": "وَمَا",
+   "old": "الْوَاوُ عَاطِفَةٌ، وَمَا الْوَاوُ اسْتِئْنَافِيَّةٌ، وَمَا اسْمُ اسْتِفْهَامٍ إِنْكَارِيٌّ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ مُقَدَّمٌ لِـ«تُنْكِرُ».",
+   "new": "الْوَاوُ اسْتِئْنَافِيَّةٌ، وَمَا اسْمُ اسْتِفْهَامٍ إِنْكَارِيٌّ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ مُقَدَّمٌ لِـ«تُنْكِرُ»."
+  },
+  {
+   "pkg": "siyar-kisa-abi-hanifa",
+   "sen": "s8",
+   "tok": 10,
+   "word": "وَلَا",
+   "old": "الْوَاوُ عَاطِفَةٌ، وَلَا الْوَاوُ عَاطِفَةٌ، وَلَا زَائِدَةٌ لِتَأْكِيدِ النَّفْيِ لَا عَمَلَ لَهَا.",
+   "new": "الْوَاوُ عَاطِفَةٌ، وَلَا زَائِدَةٌ لِتَأْكِيدِ النَّفْيِ لَا عَمَلَ لَهَا."
+  },
+  {
+   "pkg": "siyar-sabat-alaf-dirham",
+   "sen": "s4",
+   "tok": 0,
+   "word": "فَلَمَّا",
+   "old": "الْفَاءُ عَاطِفَةٌ، وَلَمَّا الْفَاءُ عَاطِفَةٌ، وَلَمَّا ظَرْفٌ بِمَعْنَى «حِينَ» مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ نَصْبٍ مُتَعَلِّقٌ بِجَوَابِهِ، مُضَافٌ إِلَى الْجُمْلَةِ بَعْدَهُ.",
+   "new": "الْفَاءُ عَاطِفَةٌ، وَلَمَّا ظَرْفٌ بِمَعْنَى «حِينَ» مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ نَصْبٍ مُتَعَلِّقٌ بِجَوَابِهِ، مُضَافٌ إِلَى الْجُمْلَةِ بَعْدَهُ."
+  },
+  {
+   "pkg": "siyar-sabat-alaf-dirham",
+   "sen": "s8",
+   "tok": 9,
+   "word": "فَإِنَّ",
+   "old": "الْفَاءُ عَاطِفَةٌ، وَإِنَّ الْفَاءُ رَابِطَةٌ لِجَوَابِ الشَّرْطِ، وَإِنَّ حَرْفُ تَوْكِيدٍ وَنَصْبٍ — وَالْجُمْلَةُ فِي مَحَلِّ جَزْمٍ جَوَابُ الشَّرْطِ.",
+   "new": "الْفَاءُ رَابِطَةٌ لِجَوَابِ الشَّرْطِ، وَإِنَّ حَرْفُ تَوْكِيدٍ وَنَصْبٍ — وَالْجُمْلَةُ فِي مَحَلِّ جَزْمٍ جَوَابُ الشَّرْطِ."
+  },
+  {
+   "pkg": "tabaqat-ibrahim-al-taymi-fi-al-sijn",
+   "sen": "s7",
+   "tok": 6,
+   "word": "وَلَا",
+   "old": "الْوَاوُ عَاطِفَةٌ، وَلَا الْوَاوُ عَاطِفَةٌ، وَلَا زَائِدَةٌ لِتَأْكِيدِ النَّفْيِ لَا عَمَلَ لَهَا.",
+   "new": "الْوَاوُ عَاطِفَةٌ، وَلَا زَائِدَةٌ لِتَأْكِيدِ النَّفْيِ لَا عَمَلَ لَهَا."
+  },
+  {
+   "pkg": "tabaqat-jawhar-fatima",
+   "sen": "s5",
+   "tok": 7,
+   "word": "وَإِمَّا",
+   "old": "الْوَاوُ عَاطِفَةٌ، وَإِمَّا الْوَاوُ عَاطِفَةٌ، وَإِمَّا حَرْفُ تَفْصِيلٍ وَتَخْيِيرٍ مُكَرَّرٌ.",
+   "new": "الْوَاوُ عَاطِفَةٌ، وَإِمَّا حَرْفُ تَفْصِيلٍ وَتَخْيِيرٍ مُكَرَّرٌ."
+  },
+  {
+   "pkg": "tabaqat-jawhar-fatima",
+   "sen": "s6",
+   "tok": 0,
+   "word": "فَإِنِّي",
+   "old": "الْفَاءُ عَاطِفَةٌ، وَإِنِّ الْفَاءُ لِلتَّعْلِيلِ، وَإِنَّ حَرْفُ تَوْكِيدٍ وَنَصْبٍ، وَالْيَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ نَصْبٍ اسْمُهَا.",
+   "new": "الْفَاءُ لِلتَّعْلِيلِ، وَإِنَّ حَرْفُ تَوْكِيدٍ وَنَصْبٍ، وَالْيَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ نَصْبٍ اسْمُهَا."
+  },
+  {
+   "pkg": "tabaqat-jawhar-fatima",
+   "sen": "s6",
+   "tok": 5,
+   "word": "وَأَنْتِ",
+   "old": "الْوَاوُ عَاطِفَةٌ، وَأَنْتِ الْوَاوُ عَاطِفَةٌ، وَأَنْتِ ضَمِيرٌ مُنْفَصِلٌ مَبْنِيٌّ عَلَى الْكَسْرِ فِي مَحَلِّ رَفْعٍ مَعْطُوفٌ عَلَى اسْمِ «أَكُونَ».",
+   "new": "الْوَاوُ عَاطِفَةٌ، وَأَنْتِ ضَمِيرٌ مُنْفَصِلٌ مَبْنِيٌّ عَلَى الْكَسْرِ فِي مَحَلِّ رَفْعٍ مَعْطُوفٌ عَلَى اسْمِ «أَكُونَ»."
+  },
+  {
+   "pkg": "tabaqat-jawhar-fatima",
+   "sen": "s6",
+   "tok": 6,
+   "word": "وَهُوَ",
+   "old": "الْوَاوُ عَاطِفَةٌ، وَهُوَ الْوَاوُ عَاطِفَةٌ، وَهُوَ ضَمِيرٌ مُنْفَصِلٌ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ رَفْعٍ مَعْطُوفٌ أَيْضًا، يَعُودُ عَلَى الْجَوْهَرِ.",
+   "new": "الْوَاوُ عَاطِفَةٌ، وَهُوَ ضَمِيرٌ مُنْفَصِلٌ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ رَفْعٍ مَعْطُوفٌ أَيْضًا، يَعُودُ عَلَى الْجَوْهَرِ."
+  },
+  {
+   "pkg": "tabaqat-shurayh-wa-faras-umar",
+   "sen": "s13",
+   "tok": 1,
+   "word": "وَإِنَّهُ",
+   "old": "الْوَاوُ عَاطِفَةٌ، وَإِنَّ الْوَاوُ اسْتِئْنَافِيَّةٌ، وَإِنَّ حَرْفُ تَوْكِيدٍ وَنَصْبٍ، وَالْهَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى الضَّمِّ فِي مَحَلِّ نَصْبٍ اسْمُ إِنَّ، يَعُودُ عَلَى ذٰلِكَ الْيَوْمِ.",
+   "new": "الْوَاوُ اسْتِئْنَافِيَّةٌ، وَإِنَّ حَرْفُ تَوْكِيدٍ وَنَصْبٍ، وَالْهَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى الضَّمِّ فِي مَحَلِّ نَصْبٍ اسْمُ إِنَّ، يَعُودُ عَلَى ذٰلِكَ الْيَوْمِ."
+  },
+  {
+   "pkg": "tabaqat-shurayh-yaqdi-ala-ibnih",
+   "sen": "s9",
+   "tok": 0,
+   "word": "وَلٰكِنَّ",
+   "old": "الْوَاوُ عَاطِفَةٌ، وَلٰكِنَّ الْوَاوُ عَاطِفَةٌ، وَلٰكِنَّ حَرْفُ اسْتِدْرَاكٍ وَنَصْبٍ مُشَبَّهٌ بِالْفِعْلِ.",
+   "new": "الْوَاوُ عَاطِفَةٌ، وَلٰكِنَّ حَرْفُ اسْتِدْرَاكٍ وَنَصْبٍ مُشَبَّهٌ بِالْفِعْلِ."
+  },
+  {
+   "pkg": "tabaqat-umar-wa-jariya-hazila",
+   "sen": "s5",
+   "tok": 1,
+   "word": "وَأَيُّ",
+   "old": "الْوَاوُ عَاطِفَةٌ، وَأَيُّ الْوَاوُ اسْتِئْنَافِيَّةٌ، وَأَيُّ اسْمُ اسْتِفْهَامٍ مُعْرَبٌ، مُبْتَدَأٌ مَرْفُوعٌ بِالضَّمَّةِ، مُضَافٌ — أَيٌّ وَحْدَهَا بَيْنَ أَسْمَاءِ الِاسْتِفْهَامِ تُعْرَبُ، لِلُزُومِهَا الْإِضَافَةَ.",
+   "new": "الْوَاوُ اسْتِئْنَافِيَّةٌ، وَأَيُّ اسْمُ اسْتِفْهَامٍ مُعْرَبٌ، مُبْتَدَأٌ مَرْفُوعٌ بِالضَّمَّةِ، مُضَافٌ — أَيٌّ وَحْدَهَا بَيْنَ أَسْمَاءِ الِاسْتِفْهَامِ تُعْرَبُ، لِلُزُومِهَا الْإِضَافَةَ."
+  }
+ ],
+ "older": {
+  "note": "Measured on the readers of every merge since the pin (scratch dumps of tools/case_page371.js on each commit's reader.html, the page's own claims): 4a35f67 = 1350063 = ca26046 = 243132f: 1,165 / 80,181 (the pin); 16625f4 (w371: al-Nadwī 113–125, v371-W) 1,171 / 80,184 — six older tokens moved by the Sīra's new lexicon keys (homographs), no engine change; 1c941c5 (a371: the twenty imports) 1,172 / 80,185 — one, by the import's key «haza»; 321aab5 (v371-E4) 1,169 / 80,209 — 8 new, 11 gone (Fil371's verbs read right: ضَحِكَ، وَقَعَ، أَلَسْتَ …), 26 tokens judged that had no claim and 2 that lost theirs (+24); 328e026 (v371-Q) and f41d0ca (v371-G) unchanged. Net +4 = +6 +1 +8 −11; the denominator +28 = +3 +1 +24. Of the 8 E4 brought: 2 are the engine now RIGHT and the older line wrong (سَفِهَ، فَسَقَ — for the owner), 6 are a REGRESSION of v371-E4's Fil371 («a verb by its SEAT and its SHAPE: the lexicon does not hold it, the conjugator builds …»), the line right: تَعَاوَرُهُ and عِمْرَانَ agreed before; عَارُوهَا، أَيَّمَا، وَرَبَّكُمْ ×2 had no claim before. Reported for the engines agent / the owner — not fixed here, and named in the check's comment, not hidden in its pin.",
+  "gone_by_E4": [
+   "al-ghurab-wa-al-thalab 3:s3 ضَحِكَ",
+   "al-kafiya 32:s5 تَوَسَّطَ",
+   "al-kafiya 3:s1 وَقَعَ",
+   "iqd-al-arabi-wa-al-amir 2:s32 فَضَحِكَ",
+   "mathal-ati-al-qaws-bariha 1:s11 أَعْطَيْتُمُ",
+   "muallaqat-tarafa 12:s6 أُدْعَ",
+   "muallaqat-tarafa 15:s4 أَلَسْتَ",
+   "qisas-al-nabiyyin-1 13:s19 وَاتَّبَعْتُ",
+   "qisas-al-nabiyyin-4 21:s5 وَعَلَاهُ",
+   "qisas-al-nabiyyin-4 9:s3 اطَّلَعْتُ",
+   "tasrif-al-izzi 15:s15 نَغْزُ"
+  ],
+  "records": [
+   {
+    "engine": "case371",
+    "key": "al-abras-wa-al-aqra-wa-al-ama:1:s1:8",
+    "pkg": "al-abras-wa-al-aqra-wa-al-ama",
+    "ch": "1",
+    "sen": "s1",
+    "tok": 8,
+    "word": "وَأَعْمَى",
+    "engineClaim": "mabni",
+    "authored": "raf",
+    "cause": "content",
+    "judged": "E",
+    "verdict": "E",
+    "why": "w371 merge (16625f4): the Sīra's new key «ama-v» (أَعْمَى, the verb «to blind», ch. 113–125) — the adjective أَعْمَى of the ḥadīth is now read as that past verb",
+    "cite": {
+     "file": "research/sources/sharh-ibn-aqil-src.txt",
+     "line": 8481,
+     "ar": "ووصف أصلى ووزن أفعلا ... ممنوع تأنيث بتا كأشهلا"
+    }
+   },
+   {
+    "engine": "case371",
+    "key": "al-abras-wa-al-aqra-wa-al-ama:4:s2:3",
+    "pkg": "al-abras-wa-al-aqra-wa-al-ama",
+    "ch": "4",
+    "sen": "s2",
+    "tok": 3,
+    "word": "أَعْمَى",
+    "engineClaim": "mabni",
+    "authored": "nasb",
+    "cause": "content",
+    "judged": "E",
+    "verdict": "E",
+    "why": "the same key «ama-v»: kāna's khabar أَعْمَى read as the past verb",
+    "cite": {
+     "file": "research/sources/sharh-ibn-aqil-src.txt",
+     "line": 8481,
+     "ar": "ووصف أصلى ووزن أفعلا ... ممنوع تأنيث بتا كأشهلا"
+    }
+   },
+   {
+    "engine": "case371",
+    "key": "izhar-al-asrar:14:s3:12",
+    "pkg": "izhar-al-asrar",
+    "ch": "14",
+    "sen": "s3",
+    "tok": 12,
+    "word": "وَضَارِبِ",
+    "engineClaim": "mabni",
+    "authored": "jarr",
+    "cause": "content",
+    "judged": "E",
+    "verdict": "E",
+    "why": "w371 merge: the Sīra's new key «daraba-partner» (ضَارَبَ) — the cited participle «وَضَارِبِ عَمْرٍو» read as its imperative"
+   },
+   {
+    "engine": "case371",
+    "key": "al-sira-al-nabawiyya-nadwi:103:s4:15",
+    "pkg": "al-sira-al-nabawiyya-nadwi",
+    "ch": "103",
+    "sen": "s4",
+    "tok": 15,
+    "word": "فَارِسَ",
+    "engineClaim": "nasb",
+    "authored": "jarr",
+    "cause": "content",
+    "judged": "E",
+    "verdict": "E",
+    "why": "w371 merge: «فَارِس» «horseman» (faris-ant) now held by the Sīra too; the lexicon answers the common noun, not the name Persia, so the diptote's fatḥa in jarr is read as naṣb",
+    "cite": {
+     "file": "research/sources/shudhur-al-dhahab-src.txt",
+     "line": 30,
+     "ar": "أَحَدُهَا: مَا لَا يَنْصَرِفُ، فَإِنَّهُ يُجَرُّ بِالْفَتْحَةِ، نَحْوُ «بِأَفْضَلَ مِنْهُ» إِلَّا إِنْ أُضِيفَ أَوْ دَخَلَتْهُ أَلْ، نَحْوُ «بِأَفْضَلِكُمْ» «وَبِالْأَفْضَلِ»."
+    }
+   },
+   {
+    "engine": "case371",
+    "key": "wasiyyat-abi-hanifa-samti:3:s20:4",
+    "pkg": "wasiyyat-abi-hanifa-samti",
+    "ch": "3",
+    "sen": "s20",
+    "tok": 4,
+    "word": "الْفُجَّارَ",
+    "engineClaim": "jarr",
+    "authored": "nasb",
+    "cause": "content",
+    "judged": "E",
+    "verdict": "E",
+    "why": "w371 merge: the Sīra's new key «fijar» (الْفِجَار, the war of al-Fijār, a name) answers the same bare letters; the object «الْفُجَّارَ» (pl. of فَاجِر) is read as the name, jarr by office"
+   },
+   {
+    "engine": "case371",
+    "key": "muhammad-ibn-zayd-wa-al-umawi:6:s1:12",
+    "pkg": "muhammad-ibn-zayd-wa-al-umawi",
+    "ch": "6",
+    "sen": "s1",
+    "tok": 12,
+    "word": "وَأُمِّي",
+    "engineClaim": "mabni",
+    "authored": "jarr",
+    "cause": "content",
+    "judged": "E",
+    "verdict": "E",
+    "why": "w371 merge: the analyzer now reads «أُمِّي» as the imperative of أَمَّ (talkhis amma-verb) + the speaker's yāʾ; no key of the Sīra spells it — the reading moved with the merged corpus's priors (not pinned to one key)"
+   },
+   {
+    "engine": "case371",
+    "key": "qisas-al-nabiyyin-1:21:s4:5",
+    "pkg": "qisas-al-nabiyyin-1",
+    "ch": "21",
+    "sen": "s4",
+    "tok": 5,
+    "word": "وَحُزْنِي",
+    "engineClaim": "mabni",
+    "authored": "nasb",
+    "cause": "content",
+    "judged": "E",
+    "verdict": "E",
+    "why": "a371 merge (1c941c5): the import's new key «haza» (حَازَ, tabaqat-shurayh-wa-faras-umar) — «حُزْنِي» read as its imperative حُزْ + نِي"
+   },
+   {
+    "engine": "case371",
+    "key": "al-usul-al-munifa:20:s12:49",
+    "pkg": "al-usul-al-munifa",
+    "ch": "20",
+    "sen": "s12",
+    "tok": 49,
+    "word": "سَفِهَ",
+    "engineClaim": "mabni",
+    "authored": "nasb",
+    "cause": "engine-E4-right",
+    "judged": "L",
+    "verdict": "L",
+    "why": "v371-E4 Fil371 («a verb by its SEAT and its SHAPE») now reads «إِلَّا مَنْ سَفِهَ نَفْسَهُ» right: a past verb. The OLDER LINE is wrong — it says «مَفْعُولٌ بِهِ مَنْصُوبٌ بِالْفَتْحَةِ، مُضَافٌ» (the words of «نَفْسَهُ») — for the owner (an older story, not edited here)",
+    "cite": {
+     "file": "research/sources/sharh-ibn-aqil-src.txt",
+     "line": 340,
+     "ar": "وفعل أمر ومضي بنيا ... وأعربوا مضارعا إن عريا (٢)"
+    },
+    "note": "L here = the OLDER authored line is wrong; not corrected (an older story is the owner's)"
+   },
+   {
+    "engine": "case371",
+    "key": "al-usul-al-munifa:25:s13:25",
+    "pkg": "al-usul-al-munifa",
+    "ch": "25",
+    "sen": "s13",
+    "tok": 25,
+    "word": "فَسَقَ",
+    "engineClaim": "mabni",
+    "authored": "nasb",
+    "cause": "engine-E4-right",
+    "judged": "L",
+    "verdict": "L",
+    "why": "Fil371 reads «أَوْ فَجَرَ أَوْ فَسَقَ أَوْ زَنَى» right: a past verb in a row of past verbs. The OLDER LINE «مَعْطُوفٌ مَنْصُوبٌ بِالْفَتْحَةِ» is wrong — for the owner",
+    "cite": {
+     "file": "research/sources/sharh-ibn-aqil-src.txt",
+     "line": 340,
+     "ar": "وفعل أمر ومضي بنيا ... وأعربوا مضارعا إن عريا (٢)"
+    },
+    "note": "L here = the OLDER authored line is wrong; not corrected (an older story is the owner's)"
+   },
+   {
+    "engine": "case371",
+    "key": "muallaqat-antara:8:s4:7",
+    "pkg": "muallaqat-antara",
+    "ch": "8",
+    "sen": "s4",
+    "tok": 7,
+    "word": "تَعَاوَرُهُ",
+    "engineClaim": "mabni",
+    "authored": "raf",
+    "cause": "regression-E4",
+    "judged": "E",
+    "verdict": "E",
+    "why": "REGRESSION (agreed before, raf): Fil371 builds the Form VI past «تَعَاوَرَ» for «تَعَاوَرُهُ» — the muḍāriʿ with one of its two tāʾs dropped (تَتَعَاوَرُهُ), its ḍamma written; the line is right",
+    "cite": {
+     "file": "research/sources/sharh-ibn-aqil-src.txt",
+     "line": 10103,
+     "ar": "وأشار بقوله كذلك نحو تتجلى واستتر إلى أن الفعل المبتدأ بتاءين مثل تتجلى يجوز فيه الفك والإدغام فمن فك وهو القياس نظر إلى أن المثلين مصدران ومن أدغم أراد التخفيف فيقول أتجلى فيدغم أحد المثلين في الآخر فتسكن إحدى التاءين فيؤتى بهمزة الوصل توص"
+    },
+    "closed": {
+     "wave": "v371-K",
+     "date": "2026-12-10",
+     "guard": "the seam: a built past keeps its fatḥa before a pronoun (ضَرَبَهُ) — a written ḍamma there is another word's; Fil371.agree let any vowel stand on the letter before the pronoun",
+     "now": "agrees again (raf)"
+    }
+   },
+   {
+    "engine": "case371",
+    "key": "zakariyya-wa-yahya:1:s2:3",
+    "pkg": "zakariyya-wa-yahya",
+    "ch": "1",
+    "sen": "s2",
+    "tok": 3,
+    "word": "عِمْرَانَ",
+    "engineClaim": "nasb",
+    "authored": "jarr",
+    "cause": "regression-E4",
+    "judged": "E",
+    "verdict": "E",
+    "why": "REGRESSION (agreed before, jarr): Fil371 reads «بِنْتُ» of «مَرْيَمُ بِنْتُ عِمْرَانَ» as the hollow past بِنْتُ («I parted»), so «عِمْرَانَ» becomes its object; the line (muḍāf ilayh, a diptote in jarr by the fatḥa) is right",
+    "cite": {
+     "file": "research/sources/shudhur-al-dhahab-src.txt",
+     "line": 30,
+     "ar": "أَحَدُهَا: مَا لَا يَنْصَرِفُ، فَإِنَّهُ يُجَرُّ بِالْفَتْحَةِ، نَحْوُ «بِأَفْضَلَ مِنْهُ» إِلَّا إِنْ أُضِيفَ أَوْ دَخَلَتْهُ أَلْ، نَحْوُ «بِأَفْضَلِكُمْ» «وَبِالْأَفْضَلِ»."
+    },
+    "closed": {
+     "wave": "v371-K",
+     "date": "2026-12-10",
+     "guard": "the doer's tāʾ: «بِنْتُ» was made a sure verb by the sign «تَاءُ الْفَاعِلِ» though the word is, letter for letter and vowel for vowel, the lexicon's noun بِنْت — the sign is not shown there and the engine's own reading decides",
+     "now": "agrees again (jarr)"
+    }
+   },
+   {
+    "engine": "case371",
+    "key": "marah-al-arwah:1:s3:15",
+    "pkg": "marah-al-arwah",
+    "ch": "1",
+    "sen": "s3",
+    "tok": 15,
+    "word": "عَارُوهَا",
+    "engineClaim": "mabni",
+    "authored": "raf",
+    "cause": "regression-E4",
+    "judged": "E",
+    "verdict": "E",
+    "why": "newly judged and wrong: Fil371 builds the past «عَارُوا» (ع و ر) for «عَارُوهَا», the sound plural in rafʿ that lost its nūn to the annexation (the line); was not judged before (no claim)",
+    "cite": {
+     "file": "research/sources/sharh-ibn-aqil-src.txt",
+     "line": 6972,
+     "ar": "نونا تلي الإعراب أو تنوينا ... مما تضيف أحذف كطور سينا"
+    },
+    "closed": {
+     "wave": "v371-K",
+     "date": "2026-12-10",
+     "guard": "the shape «ـُوهَا» spoke alone in a NOUN's seat: after a third-person verb and its jarr phrase closed by a definite noun, with no joining وَ / فَ, the word is the doer the verb still owes — the sound plural, its nūn dropped in annexation",
+     "now": "a noun again; no claim, as before v371-E4"
+    }
+   },
+   {
+    "engine": "case371",
+    "key": "muallaqat-al-harith:6:s1:0",
+    "pkg": "muallaqat-al-harith",
+    "ch": "6",
+    "sen": "s1",
+    "tok": 0,
+    "word": "أَيَّمَا",
+    "engineClaim": "mabni",
+    "authored": "nasb",
+    "cause": "regression-E4",
+    "judged": "E",
+    "verdict": "E",
+    "why": "newly judged and wrong: Fil371 builds the Form II past «أَيَّمَ» for «أَيَّمَا خُطَّةٍ» — أَيَّ (a conditional noun, the fronted object) + the extra «مَا»; was not judged before",
+    "closed": {
+     "wave": "v371-K",
+     "date": "2026-12-10",
+     "guard": "no seat and a root the shelf never met (ء ي م): the analyzer's verb-by-shape row took the conjugator's cell on the derivation alone — with no seat a vowelled word of a never-met root is now read only where it wears a sign of the verb (a verb-only or distinct augmented shape, the sīn, the doer's tāʾ / nā, the still tāʾ of the feminine — the last added after DEV eval_roles lost «سَوَّلَتْ», 20:96, without it)",
+     "now": "no cell and no claim, as before v371-E4"
+    }
+   },
+   {
+    "engine": "case371",
+    "key": "qisas-al-nabiyyin-4:43:s6:18",
+    "pkg": "qisas-al-nabiyyin-4",
+    "ch": "43",
+    "sen": "s6",
+    "tok": 18,
+    "word": "وَرَبَّكُمْ",
+    "engineClaim": "mabni",
+    "authored": "nasb",
+    "cause": "regression-E4",
+    "judged": "E",
+    "verdict": "E",
+    "why": "newly judged and wrong: Fil371 builds the past «رَبَّ» for «رَبِّي وَرَبَّكُمْ» — the noun رَبّ joined to «رَبِّي»; was not judged before",
+    "closed": {
+     "wave": "v371-K",
+     "date": "2026-12-10",
+     "guard": "a noun the lexicon holds stays a noun before a guess: outside a verb-only seat the conjugator's cell is not put on a lexicon noun behind its attached pronoun whose vowels the written ones do not refute (رَبّ + كُمْ)",
+     "now": "no cell and no claim, as before v371-E4"
+    }
+   },
+   {
+    "engine": "case371",
+    "key": "qisas-al-nabiyyin-4:44:s7:11",
+    "pkg": "qisas-al-nabiyyin-4",
+    "ch": "44",
+    "sen": "s7",
+    "tok": 11,
+    "word": "وَرَبَّكُمْ",
+    "engineClaim": "mabni",
+    "authored": "nasb",
+    "cause": "regression-E4",
+    "judged": "E",
+    "verdict": "E",
+    "why": "the same, the second «اعْبُدُوا اللهَ رَبِّي وَرَبَّكُمْ»",
+    "closed": {
+     "wave": "v371-K",
+     "date": "2026-12-10",
+     "guard": "the same guard (رَبّ + كُمْ)",
+     "now": "no cell and no claim, as before v371-E4"
+    }
+   }
+  ],
+  "closed_v371K": {
+   "note": "v371-K (2026-12-10): the six regressions of v371-E4's Fil371 are CLOSED by five guards that state rules (the smoke check «v371-K — the verb rule's guards» holds each with its controls and the switch Fil371.noK); the records stay here as the history of the judgment, each with `closed`. Measured on the merged tree ef1041a → with the guards: 1,218 / 83,257 → 1,212 / 83,257 — the six gone (two agree again, four have no claim, as before v371-E4), no new disagreement, four tokens newly agree (الِاثْنَيْنِ al-kafiya 2:s21; فَضَحِكَ ×3 — the seam's rule refuses «فَضَحَ + كَ», leaving the one reading ضَحِكَ), none lost. The owner's ibare TRAIN: every word of the 85 records equal before and after. سَفِهَ and فَسَقَ (al-usul-al-munifa 20:s12, 25:s13) stay as they are: the engine right, the older line wrong — the owner's.",
+   "gauge": {
+    "before": [
+     1218,
+     83257
+    ],
+    "after": [
+     1212,
+     83257
+    ]
+   },
+   "new_agreements": [
+    "al-kafiya 2:s21:5 الِاثْنَيْنِ",
+    "juha-wa-al-himar 3:s1:0 فَضَحِكَ",
+    "nuh-wa-al-safina 1:s5:0 فَضَحِكَ",
+    "salih-wa-al-naqa 3:s8:0 فَضَحِكَ"
+   ]
+  }
+ }
+}

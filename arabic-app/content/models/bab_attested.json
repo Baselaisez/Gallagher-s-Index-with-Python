@@ -1,21 +1,21 @@
 {
  "note": "Form-I bābs the shelf attests (the stories' tokens and the books' cited past–present pairs) for roots no package paradigm labels — MAIN-source training rows for the bāb model (tools/ml/bab_attest.py; the source rule: no outside library)",
- "roots": 88,
+ "roots": 86,
  "bySrc": {
-  "text": 55,
-  "pairs+text": 32,
+  "text": 54,
+  "pairs+text": 31,
   "majority+text": 1
  },
  "byBab": {
-  "nasara": 23,
-  "samia": 16,
+  "nasara": 22,
+  "samia": 15,
   "fataha": 25,
   "daraba": 19,
   "karuma": 2,
   "hasiba": 3
  },
  "precisionOnPackageRoots": {
-  "agree": 307,
+  "agree": 309,
   "disagree": 8,
   "agreeByMajority": 36,
   "disagreeByMajority": 1,
@@ -33,7 +33,7 @@
     "disagree": 0
    },
    "sound": {
-    "agree": 222,
+    "agree": 224,
     "disagree": 7
    }
   }
@@ -102,20 +102,6 @@
    "at": [
     "emali-qasida-ottoman.txt بَدَعَ يَبْدَعُ",
     "emali-qasida-ottoman.txt يَبْدَعُ"
-   ]
-  },
-  {
-   "root": "ب ر أ",
-   "bab": "nasara",
-   "src": [
-    "pairs",
-    "text"
-   ],
-   "n": 4,
-   "at": [
-    "sharh-al-shafiya-radi-src.txt بَرَأَ يَبْرُؤُ",
-    "sharh-al-shafiya-radi-src.txt بَرَأَ يَبْرُؤُ",
-    "sharh-al-shafiya-radi-src.txt يَبْرُؤُ"
    ]
   },
   {
@@ -426,19 +412,6 @@
     "sharh-al-shafiya-radi-src.txt رَفَأْت",
     "suwar-min-hayat-al-sahaba-src.txt يَرْفَأَ",
     "suwar-min-hayat-al-sahaba-src.txt يَرْفَأُ"
-   ]
-  },
-  {
-   "root": "ر ف ض",
-   "bab": "nasara",
-   "src": [
-    "text"
-   ],
-   "n": 4,
-   "at": [
-    "insaf-ibn-al-anbari-src.txt رَفَضُوا",
-    "sharh-al-shafiya-radi-src.txt وَرَفَضُوا",
-    "suwar-min-hayat-al-sahaba-src.txt رَفَضْتُ"
    ]
   },
   {
@@ -761,6 +734,18 @@
    ]
   },
   {
+   "root": "ع ت ل",
+   "bab": "nasara",
+   "src": [
+    "text"
+   ],
+   "n": 2,
+   "at": [
+    "lamiyyat-al-afal-bahraq-src.txt يَعْتُله",
+    "sharh-al-shafiya-radi-src.txt عَتَلْتُه"
+   ]
+  },
+  {
    "root": "ع ث ر",
    "bab": "nasara",
    "src": [
@@ -1051,19 +1036,6 @@
    ]
   },
   {
-   "root": "ن ش ب",
-   "bab": "samia",
-   "src": [
-    "text"
-   ],
-   "n": 15,
-   "at": [
-    "alaka-ilm-bayan.txt نَشِبَتْ",
-    "alaka-ilm-bayan.txt نَشِبَتْ",
-    "alaka-ilm-bayan.txt نَشِبَتْ"
-   ]
-  },
-  {
    "root": "ن ش ط",
    "bab": "samia",
    "src": [
@@ -1214,6 +1186,24 @@
     "qisas-al-nabiyyin-4:7:s10 وَأَسَلْنَا",
     "marah-al-arwah-src.txt يَأْسُلُ",
     "sharh-al-shafiya-radi-src.txt يَأْسَلُونَ"
+   ]
+  },
+  {
+   "root": "ب ر أ",
+   "past": {
+    "a": 2
+   },
+   "pres": {
+    "a": 2,
+    "u": 4
+   },
+   "at": [
+    "siyar-hammad-wa-al-wadai:1:s5:5 تَبْرَأَ",
+    "sharh-al-shafiya-radi-src.txt بَرَأَ يَبْرُؤُ",
+    "sharh-al-shafiya-radi-src.txt بَرَأَ يَبْرُؤُ",
+    "siyar-hammad-wa-al-wadai:1:s5 تَبْرَأَ",
+    "sharh-al-shafiya-radi-src.txt يَبْرُؤُ",
+    "sharh-al-shafiya-radi-src.txt يَبْرُؤُ"
    ]
   },
   {
@@ -1586,13 +1576,14 @@
   {
    "root": "ف ر ق",
    "past": {
-    "i": 1,
-    "a": 1
+    "a": 2,
+    "i": 1
    },
    "pres": {
     "i": 1
    },
    "at": [
+    "lamiyyat-al-afal-bahraq-src.txt فَرَقْنَاهُ",
     "sharh-al-shafiya-radi-src.txt فَرِقْتُهُ",
     "sharh-al-shafiya-radi-src.txt تَفْرِقان",
     "tabaqat-ibn-sad-src.txt فَرَقْناهُ"
@@ -1622,12 +1613,12 @@
    "past": {
     "u": 14,
     "i": 15,
-    "a": 113
+    "a": 115
    },
    "pres": {
     "u": 63,
     "i": 54,
-    "a": 239
+    "a": 241
    },
    "at": [
     "marah-al-arwah:43:s4 فَعُلَ يَفْعُلُ",
@@ -1659,7 +1650,7 @@
   {
    "root": "ق د م",
    "past": {
-    "i": 37,
+    "i": 38,
     "u": 3
    },
    "pres": {
@@ -1670,9 +1661,9 @@
     "al-amana-wa-al-khashaba:3:s4:2 قَدِمَ",
     "al-kafiya:37:s7:36 قَدِمَ",
     "al-sira-al-nabawiyya-nadwi:106:s3:1 وَقَدِمَتْ",
+    "al-sira-al-nabawiyya-nadwi:124:s2:7 قَدِمَ",
     "al-usul-al-munifa:20:s5:9 قَدِمَ",
-    "al-usul-al-munifa:24:s7:15 قَدِمَ",
-    "ibn-sina-yatallam:1:s5:2 قَدِمَ"
+    "al-usul-al-munifa:24:s7:15 قَدِمَ"
    ]
   },
   {
@@ -1813,16 +1804,16 @@
     "a": 13
    },
    "pres": {
-    "i": 6,
+    "i": 7,
     "a": 5
    },
    "at": [
     "al-usul-al-munifa:2:s16:24 تَنْزِعُ",
     "qisas-al-nabiyyin-1:11:s5:1 وَنَزَعَ",
+    "tabaqat-ata-yunsitu:1:s8:3 أَنْزِعُ",
     "al-usul-al-munifa:2:s16 تَنْزِعُ",
     "sharh-al-kafiya-al-shafiya-ibn-malik-src.txt وَنَزَعْنَا",
-    "sharh-al-shafiya-radi-src.txt فَنَزَعْتُهُ",
-    "sharh-al-shafiya-radi-src.txt تَنْزَعُ"
+    "sharh-al-shafiya-radi-src.txt فَنَزَعْتُهُ"
    ]
   },
   {

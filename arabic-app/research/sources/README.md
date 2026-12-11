@@ -550,3 +550,16 @@ this file by script and proved a substring of it by the smoke check «v365 — �
   the quotes are not reliable (a gloss sometimes inside, a matn word outside); the manuscript's folio marks («/١٤٦/أ/») stay where the e-text has
   them; the editor's notes follow the page. Mostly unvowelled. Never corrected. Ledger: `content/rules/coverage_fawaid.json` (v371-F).
 
+
+### v371-H — 25 story spans imported verbatim from al-Kāndhlawī's «حياة الصحابة» (2026-12-10; not yet analysed)
+
+- The owner (2026-12-10): «Hayat al-Sahaba also kind of good resource». Muḥammad Yūsuf al-Kāndhlawī (1335–1384 AH / 1917–1965), «حياة الصحابة»;
+  the edition as Shamela names it: ed. Bashshār ʿAwwād Maʿrūf («حققه، وضبط نصه، وعلق عليه»), Muʾassasat al-Risāla, Beirut, 1st ed. 1420/1999,
+  5 vols, «ترقيم الكتاب موافق للمطبوع». Shamela book 8528, https://shamela.ws/book/8528/1 to /1779 (printed 1:33 to 4:205 — the e-text stops
+  inside bāb 12 and has no footnotes), fetched 2026-12-10 one page at a time with pauses; the cache stays in the scratchpad, the whole book is
+  NOT copied into the shelf. 25 `hayat-<slug>-src.txt` — each ONE contiguous run of whole paragraphs (a narration with the compiler's own
+  source line «أخرج …» / «كذا في …»), copied as the e-text gives it (partial vowelling, inline verse references); `hayat-al-sahaba-toc.json` —
+  765 headings of Shamela's menu and the 12 bābs of the text, with Shamela page and vol:page. Written by `tools/authoring/story_imports_hayat_v371.py`
+  (spec: `story_imports_hayat_v371.json`); list, levels proposed, people, Qurʾān / ḥadīth, the classical source each narration names, overlaps
+  and the rights note in `research/story-imports-hayat-2026-12-10.json` and `.md`. Rights of the edition: to be decided by the owner. No package
+  exists yet for any of them.

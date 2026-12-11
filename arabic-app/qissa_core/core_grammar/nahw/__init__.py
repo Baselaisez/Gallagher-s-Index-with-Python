@@ -8,4 +8,11 @@ held to the page token by token, as ``sarf`` was for derivation. The first two (
 
 The engines they consult that are not twinned yet answer through an oracle (see each module). The check «v371-P — the case engine's twins
 agree» (tools/case_agree.py) compares both with the page on every token of the shelf.
+
+The third (v371-Q):
+
+* :mod:`.qawaid` — the Qawāʿid checker: ``QawaidEngine.audit`` with ``Qawaid368`` (the extra checks, the review's excuses) and
+  ``Qawaid371`` (the checks from the new feeders), one class per rule behind ``QawaidChecker``; it reads the case twin's claims and the
+  sign twin's classes, and the engines with no twin through one interface (``qawaid.engines.Engines``). The check «v371-Q — the Qawāʿid
+  checker's twins agree» (tools/qawaid_agree.py) compares the two ledgers line for line on every sentence of the shelf.
 """

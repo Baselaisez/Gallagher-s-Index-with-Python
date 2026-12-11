@@ -13,6 +13,7 @@
   python3 -I tools/ml/ft_eval.py dev  --work WORK --run RUN [--out DIR]    # every DEV part; chooses TAU and THETA on DEV → RUN/frozen.json
   python3 -I tools/ml/ft_eval.py dev  --work WORK --run RUN --pred-name pred_dev.int8.jsonl --use-frozen   # a quantised reader of the same run, DEV only
   python3 -I tools/ml/ft_eval.py test --work WORK --run RUN --final        # the owner's TEST records with the frozen choices — sums only
+  python3 -I tools/ml/ft_eval.py engine --work WORK --split dev|test [--out F.txt]   # the ENGINE alone from a dump (no model): two pages side by side
 
 Needs: WORK/{dev,test}.jsonl + hosts.json (tools/ml/ft_data.py build), WORK/engine_{dev,test}.jsonl (ft_engine.js --run: the page of the
 commit it was run on), RUN/pred_{dev,test}.jsonl (tools/ml/ft_train.py predict). No torch here.
@@ -148,6 +149,27 @@ def cmd_records(A):
     print("records written: WORK/engine_in_dev.jsonl, WORK/engine_in_test.jsonl")
 
 
+def cmd_engine(A):
+    """the ENGINE alone on a split, from an engine dump (no model, no row shown): to set two pages side by side. Rows the dump lacks are counted, not judged."""
+    rows, eng, _, hosts = load(A.work, None, A.split); W, skip = words_of(rows, eng, {}, hosts); G = collections.defaultdict(list)
+    for r in rows:
+        if r["id"] in eng: G[r["source"] if A.split == "dev" else (r.get("genre") or r["source"])].append(r)
+    L = ["v371-M — the ENGINE ALONE on «%s» of %s, dump %s (%s)" % (A.split, os.path.basename(os.path.normpath(A.work)), "engine_%s.jsonl" % A.split, time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime())),
+         "rows %d, in the dump %d, words judged %d, %s" % (len(rows), sum(len(v) for v in G.values()), len(W), dict(skip) or "every row of the dump aligned"), ""]
+    res = {}
+    for name, rs in [("ALL of the split", [r for v in G.values() for r in v])] + sorted(G.items()):
+        ws, _ = words_of(rs, eng, {}, hosts); s = score(ws, NEVER, 1.0); res[name] = dict(s)
+        L.append("%s — %d records, %d words with a written ending" % (name, len(rs), s["n"]))
+        if not s["n"]: continue
+        L.append("   ending: engine first %s · right or offered %s" % (pct(s["eng"], s["n"]), pct(s["offered"], s["n"])))
+        for t in ("certain", "likely", "open", "none"):
+            if s["n:" + t]: L.append("     tier %-8s %6d   engine first %s · offered %s" % (t, s["n:" + t], pct(s["eng:" + t], s["n:" + t]), pct(s["offered:" + t], s["n:" + t])))
+        if s["word n"]: L.append("   whole word: engine first %s · right or offered %s" % (pct(s["word eng"], s["word n"]), pct(s["word offered"], s["word n"])))
+        if s["role n"]: L.append("   role: engine first %s (silent %d) · right or offered %s" % (pct(s["role eng"], s["role n"]), s["role eng silent"], pct(sum(1 for w in ws if w["grole"] in ROLE and w["grole"] in [w["erole"]] + list(w["eralts"])), s["role n"])))
+    if A.out: pathlib.Path(A.out).write_text("\n".join(L) + "\n", encoding="utf-8"); pathlib.Path(A.out).with_suffix(".json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
+    print("\n".join(L))
+
+
 def by_part(W):
     P = collections.defaultdict(list)
     for w in W: P[w["part"]].append(w)
@@ -220,10 +242,10 @@ def cmd_test(A):
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["records", "dev", "test"]); ap.add_argument("--work", required=True); ap.add_argument("--run"); ap.add_argument("--out")
+    ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["records", "dev", "test", "engine"]); ap.add_argument("--work", required=True); ap.add_argument("--run"); ap.add_argument("--out"); ap.add_argument("--split", choices=["dev", "test"], default="dev")
     ap.add_argument("--rows", help="dev only: one line per judged word (for reading the DEV errors)"); ap.add_argument("--final", action="store_true")
     ap.add_argument("--pred-name", help="dev only: another prediction file of the run (RUN/pred_dev.<variant>.jsonl from ft_export.py --pred-dev)"); ap.add_argument("--use-frozen", action="store_true", help="dev only: score with RUN/frozen.json as it stands")
     A = ap.parse_args()
     if A.cmd == "test" and (A.rows or A.pred_name or A.use_frozen): print("the test takes no option but --final: its rows are never written and it is read with the run's own predictions"); sys.exit(2)
     if A.pred_name and not A.use_frozen: print("--pred-name goes with --use-frozen (the run's choices are made once, on its own predictions)"); sys.exit(2)
-    {"records": cmd_records, "dev": cmd_dev, "test": cmd_test}[A.cmd](A)
+    {"records": cmd_records, "dev": cmd_dev, "test": cmd_test, "engine": cmd_engine}[A.cmd](A)

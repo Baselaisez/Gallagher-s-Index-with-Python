@@ -26,12 +26,16 @@ THE SPLIT (nothing is invented here — every cut is one the project already mad
           owner-dev       a slice of the owner's TRAIN records: the first 15 of each batch (set) by sha1("v371-M|" + id)
   TEST    owner-test      the owner's TEST records of every set (HIS split). Read by tools/ml/ft_eval.py only, at the end.
   The LOCKED sets (content/eval/locked_*.jsonl) are NOT opened by this tool. What protects them: their sūras are excluded by NUMBER
-  (roles_split.json; the verses' letters come from Tanzil, not from the locked file) and their Tashkeela books by TITLE
-  (corpus_split.json: locked and dev books are never opened).
+  (roles_split.json: every sūra that is not a TRAIN sūra — the dev tier and the tier that was «locked» until 2026-12-11 and is
+  «retired» since (v371-R); the same 17 sūras are still the Qurʾān part of the locked VOWELLING set, `vowel_locked`. The verses'
+  letters come from Tanzil, not from a locked file) and their Tashkeela books by TITLE (corpus_split.json: locked and dev books are
+  never opened). The retired role set (content/eval/roles_retired369.jsonl) is NOT a training or dev source of the model: retiring
+  it changed the wording here, not the wall. The fresh locked role set (content/eval/locked_roles371.jsonl, v371-R) is another
+  text altogether (no Qurʾān verse) and is not opened here either.
 
 THE FIREWALL (applied to every training source, then proved on the written file): a training item is DROPPED when it
   · shares six consecutive words (letters only, hamza seats folded) with a TEST record, any of the 200 owner records it is not itself,
-    a DEV item, or a verse of a DEV / LOCKED sūra;  · or holds a whole TEST / DEV item of 4–5 words;  · or has the same bare text.
+    a DEV item, or a verse of a DEV / RETIRED (formerly LOCKED) sūra;  · or holds a whole TEST / DEV item of 4–5 words;  · or has the same bare text.
 The report lists counts and the ids of dropped TRAINING items only — never a test word; where the collision is with a TEST record
 even the training item's id is withheld (it would point at the test's text).
 
@@ -172,12 +176,16 @@ def apply_checks(R, second_files, artefact_files, rep):
 
 
 def quran_side():
-    sp = json.loads((ROOT / "content/eval/roles_split.json").read_text(encoding="utf-8"))["split"]
-    return {int(s): k for k, v in sp.items() for s in v}
+    d = json.loads((ROOT / "content/eval/roles_split.json").read_text(encoding="utf-8")); sp = d["split"]
+    side = {int(s): k for k, v in sp.items() for s in v}
+    # (v371-R) the wall is «every sūra that is not TRAIN»: all 114 sūras carry a tier, and the vowelling half's locked sūras are behind it
+    assert sorted(side) == list(range(1, 115)), "roles_split.json: a sūra without a tier"
+    assert all(side[int(s)] != "train" for s in d.get("vowel_locked", [])), "roles_split.json: a vowel-locked sūra in TRAIN"
+    return side
 
 
 def build_wall(work, with_owner_all=True):
-    """→ (wall, counts). Sides: TEST, OWNER (the other owner records — for the Tashkeela filter: all 200), DEV, QURAN-DEV, QURAN-LOCKED"""
+    """→ (wall, counts). Sides: TEST, OWNER (the other owner records — for the Tashkeela filter: all 200), DEV, QURAN-DEV, QURAN-RETIRED (the tier called LOCKED until 2026-12-11: the same 17 sūras, the same wall)"""
     W = Wall(); n = collections.Counter(); R, devids = owner_records()
     for r in R:
         if r.get("split") == "test": W.add([x["typed"] for x in r["expect"]["words"]], "TEST (owner)", r["id"]); n["owner test records"] += 1
@@ -192,7 +200,7 @@ def build_wall(work, with_owner_all=True):
         side = quran_side()
         for r in read_jsonl(qf):
             k = side.get(r["s"])
-            if k in ("dev", "locked"): W.add(r["t"].split(), "QURAN-%s sūra" % k.upper(), "q%d:%d" % (r["s"], r["a"])); n["verses of %s sūras (Tanzil)" % k] += 1
+            if k != "train": W.add(r["t"].split(), "QURAN-%s sūra" % k.upper(), "q%d:%d" % (r["s"], r["a"])); n["verses of %s sūras (Tanzil)" % k] += 1
     else: n["!! quran_bare.jsonl missing — the sūra wall is NOT up"] += 1
     if with_owner_all:
         for r in R:
@@ -390,7 +398,7 @@ def cmd_build(A):
         for r in rows:
             if r["source"].startswith("owner"): sets[r["id"].split("-")[0]][name + " records"] += 1; sets[r["id"].split("-")[0]][name + " words"] += len(r["words"]); sets[r["id"].split("-")[0]][name + " endings"] += sum(1 for e in r["end"] if e)
     rep["owner_sets"] = {k: dict(v) for k, v in sorted(sets.items())}; rep["guards"] = dict(guard)
-    man = {"_": "v371-M — the split of the app's own fine-tuned model (tools/ml/ft_data.py build). TRAIN: the shelf, the role corpus' TRAIN sūras (roles_split.json), the owner's TRAIN records less the DEV slice, a Tashkeela sample of the TRAIN books (corpus_split.json). DEV: typed_sentences (vowelled gold), devside_vowel, roles_dev (graded verses), the owner DEV slice. TEST: the owner's TEST records. The locked sets are not opened.",
+    man = {"_": "v371-M — the split of the app's own fine-tuned model (tools/ml/ft_data.py build). TRAIN: the shelf, the role corpus' TRAIN sūras (roles_split.json), the owner's TRAIN records less the DEV slice, a Tashkeela sample of the TRAIN books (corpus_split.json). DEV: typed_sentences (vowelled gold), devside_vowel, roles_dev (graded verses), the owner DEV slice. TEST: the owner's TEST records. The locked sets are not opened; the retired role set (v371-R) is no source.",
            "seed": SEED, "commit_page_bytes": (ROOT / "prototype/reader.html").stat().st_size, "end_classes": END_CLASSES, "roles": ROLES,
            "owner_dev_slice": sorted(devids), "owner_test": sorted(r["id"] for r in test), "owner_sets": rep["owner_sets"], "second_check": rep.get("second_check"), "files": files, "train_end_classes": dict(endc.most_common()), "train_roles": dict(rolc.most_common()),
            "hosts": len(hosts), "licenses": LICENSE, "tashkeela_sample": json.loads((work / "tashkeela_sample.json").read_text(encoding="utf-8")) if (work / "tashkeela_sample.json").exists() and not A.no_tashkeela else None}
@@ -407,7 +415,7 @@ def cmd_build(A):
     if guard: L += [""] + ["  %-62s %7d" % kv for kv in sorted(guard.items())]
     L += ["", "Proof pass on the written train.jsonl:"] + ["  %-62s %s" % (k, v) for k, v in rep["proof"].items()]
     L += ["", "Files:"] + ["  %-6s %6d rows  %s" % (n, f["rows"], "  ".join("%s %d rows / %d words / %d endings / %d roles" % (s, x["rows"], x["words"], x["endings"], x["roles"]) for s, x in f["by_source"].items())) for n, f in files.items()]
-    L += ["", "RESULT: " + ("CLEAN — no training row shares six words, a whole short item or its bare text with a TEST or DEV item or a DEV / LOCKED sūra." if ok else "NOT CLEAN — see «collisions left».")]
+    L += ["", "RESULT: " + ("CLEAN — no training row shares six words, a whole short item or its bare text with a TEST or DEV item or a DEV / RETIRED (formerly LOCKED) sūra." if ok else "NOT CLEAN — see «collisions left».")]
     if not A.dry: (rd_ / "leakage-v371.txt").write_text("\n".join(L) + "\n", encoding="utf-8")
     print("\n".join(L))
     if not ok: sys.exit(1)

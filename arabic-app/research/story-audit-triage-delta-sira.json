@@ -1,7 +1,7 @@
 {
  "tag": "sira",
  "wave": "v359-S",
- "note": "al-Nadwī's Sīra (al-sira-al-nabawiyya-nadwi, chapters 101–106): every contradiction tools/grammar_audit.js listed on the new package, judged by the line. The first run listed 15; five were the author's (the clause line of «وَسَلَّمَ» in the prayer after the Prophet's name said «conjoined to صَلَّى» where Qawāʿid al-Iʿrāb names a clause conjoined to a muʿtariḍa as part of the muʿtariḍa with no seat) and the kit's line was corrected (listed under «corrected»). Second run: 10 records, all judged here: E = the engine is wrong by the books. One record is an older line (talkhis-al-miftah 14:s4:2) that the case engine reads differently once the Sīra is on the shelf; judged E, the authored line unchanged. Instalment 2 (chapters 107–112): the audit listed 18 new records on the package, judged here (15 E, 2 C, 1 undecided — «وأنّه», listed for the hoca); none was the author's.",
+ "note": "al-Nadwī's Sīra (al-sira-al-nabawiyya-nadwi, chapters 101–106): every contradiction tools/grammar_audit.js listed on the new package, judged by the line. The first run listed 15; five were the author's (the clause line of «وَسَلَّمَ» in the prayer after the Prophet's name said «conjoined to صَلَّى» where Qawāʿid al-Iʿrāb names a clause conjoined to a muʿtariḍa as part of the muʿtariḍa with no seat) and the kit's line was corrected (listed under «corrected»). Second run: 10 records, all judged here: E = the engine is wrong by the books. One record is an older line (talkhis-al-miftah 14:s4:2) that the case engine reads differently once the Sīra is on the shelf; judged E, the authored line unchanged. Instalment 2 (chapters 107–112): the audit listed 18 new records on the package, judged here (15 E, 2 C, 1 undecided — «وأنّه», listed for the hoca); none was the author's. Instalment 3 (v371-N, chapters 113–116): the audit listed 7 new records on the package, judged here (5 E, 2 C with book lines — «الٓمٓ» by Ibn ʿAqīl l. 322 on the opening letters, «بَيْنَ» two taʿalluqs); none was the author's. Instalment 4 (v371-N, chapters 117–120): the audit listed 7 new records; one was the author's (117:s2:10 «الْمُسْلِمِينَ» after «مِنْ» given the kasra by the kit's MJ helper — corrected to the yāʾ of the sound plural; listed under «corrected»), the other 6 judged E here. Instalments 5–6 (v371-N, chapters 121–125): ONE audit after both listed 11 new records, judged here (7 E; 4 C with book lines — the name «الْعَاصِ» written without its yāʾ, Ibn ʿAqīl l. 760 on the manqūṣ; three ẓurūf with two taʿalluqs); none the author's. Round 4 (v371-N2, chapters 126–128): ONE audit listed 3 new records on the package (and none gone elsewhere), judged here (2 E; 1 C with a book line — «بَعْدَ» with two taʿalluqs); none the author's.",
  "corrected": [
   {
    "engine": "jumla",
@@ -27,6 +27,11 @@
    "engine": "jumla",
    "key": "al-sira-al-nabawiyya-nadwi:106:s5:7",
    "word": "وَسَلَّمَ"
+  },
+  {
+   "engine": "sign",
+   "key": "al-sira-al-nabawiyya-nadwi:117:s2:10",
+   "word": "الْمُسْلِمِينَ"
   }
  ],
  "records": [
@@ -349,6 +354,345 @@
     "ar": "الرابع: أن توصف (١) نحو رجل من الكرام عندنا."
    },
    "cluster": "nakira-mawsufa"
+  },
+  {
+   "engine": "jumla",
+   "key": "al-sira-al-nabawiyya-nadwi:114:s2:6",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "114",
+   "sen": "s2",
+   "word": "يُجَاوِزُ",
+   "verdict": "E",
+   "why": "«أَنَّ غُلَامًا لَا يُجَاوِزُ عُمْرُهُ … تَلَقَّى مِنْ شَيْخٍ»: the clause after the nakira «غُلَامًا» describes it (a clause after a nakira is its naʿt); the predicate of «أَنَّ» is «تَلَقَّى», which comes after the two parenthetical «عَلَى الْأَصَحِّ / عَلَى الْأَكْثَرِ». The engine takes the first clause after the noun of «أَنَّ» for its predicate.",
+   "wave": "v371-N instalment 3"
+  },
+  {
+   "engine": "case",
+   "key": "al-sira-al-nabawiyya-nadwi:115:s1:1",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "115",
+   "sen": "s1",
+   "word": "الٓمٓ",
+   "verdict": "C",
+   "why": "«الٓمٓ» (al-Rūm 30:1): the line follows the view that the opening letters of the sūras have no place in the iʿrāb; Ibn ʿAqīl names the others — a mubtadaʾ with its predicate left out, a predicate, a nasb by «اقرأ», a jarr by the oath — so the engine's mubtadaʾ is one of the named readings, not the line's.",
+   "wave": "v371-N instalment 3",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 322,
+    "ar": "وهذا جار على القول بأن فواتح السور لا محل لها من الاعراب"
+   },
+   "cluster": "fawatih-al-suwar"
+  },
+  {
+   "engine": "case",
+   "key": "al-sira-al-nabawiyya-nadwi:116:s1:4",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "116",
+   "sen": "s1",
+   "word": "جِبُونُ",
+   "verdict": "E",
+   "why": "«جِبُونُ» is a foreign proper name of more than three letters (Gibbon), barred from tanwīn for ʿalamiyya with ʿujma (the Alfiyya's «كذا ذو عجمة»); the engine gives it tanwīn as a declinable noun.",
+   "wave": "v371-N instalment 3"
+  },
+  {
+   "engine": "case",
+   "key": "al-sira-al-nabawiyya-nadwi:116:s1:10",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "116",
+   "sen": "s1",
+   "word": "فُتُوحُ",
+   "verdict": "E",
+   "why": "«حِينَ بَلَغَتْ فُتُوحُ الْإِيرَانِيِّينَ أَوْجَهَا»: «فُتُوحُ» (plural of فَتْح) is the doer of «بَلَغَتْ», in rafʿ, annexed; the case layer reads it as the cell «فَتُوح» in jazm/jarr — a misreading of the word, not of the sentence.",
+   "wave": "v371-N instalment 3"
+  },
+  {
+   "engine": "case",
+   "key": "al-sira-al-nabawiyya-nadwi:116:s4:2",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "116",
+   "sen": "s4",
+   "word": "جِيبُونُ",
+   "verdict": "E",
+   "why": "«يَقُولُ «جِيبُونُ» فِي أُسْلُوبِهِ»: the name is the doer, in rafʿ by the ḍamma, a diptote (ʿalamiyya and ʿujma); the engine takes its «ـُونَ» for the ending of a sound masculine plural and writes «جِيبُونَ».",
+   "wave": "v371-N instalment 3"
+  },
+  {
+   "engine": "taalluq",
+   "key": "al-sira-al-nabawiyya-nadwi:114:s5:3",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "114",
+   "sen": "s5",
+   "word": "بَيْنَ",
+   "verdict": "C",
+   "why": "«وَالتَّمْيِيزَ الدَّقِيقَ بَيْنَ عَقَائِدِ الْفِرَقِ»: the ẓarf may hang on the masdar «التَّمْيِيزَ» (as the line says — distinguishing between) or on the adjective «الدَّقِيقَ» (fine between); the sense is the same.",
+   "wave": "v371-N instalment 3",
+   "cite": {
+    "file": "research/sources/muallaqat-imri-al-qays-src.txt",
+    "line": 768,
+    "ar": "كدأبك: جار ومجرور، قيل: متعلقان بقوله (قفا نبك) وقيل: الكاف اسم بمعنى "
+   },
+   "cluster": "taalluq-two-readings"
+  },
+  {
+   "engine": "taalluq",
+   "key": "al-sira-al-nabawiyya-nadwi:114:s5:18",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "114",
+   "sen": "s5",
+   "word": "حِينَ",
+   "verdict": "E",
+   "why": "«لِحَوَادِثَ لَمْ تَحْدُثْ إِلَّا بَعْدَ ثَلَاثِينَ وَأَرْبَعِينَ سَنَةً، حِينَ أَصْبَحَتْ عِظَامُ بَحِيرَى نَخِرَةً»: «حِينَ» times the happening of the events (it hangs on «تَحْدُثْ»); a number is not described by a time, and «وَأَرْبَعِينَ» is conjoined in an idafa — the engine hangs the ẓarf on the nearest noun.",
+   "wave": "v371-N instalment 3"
+  },
+  {
+   "engine": "jumla",
+   "key": "al-sira-al-nabawiyya-nadwi:119:s1:14",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "119",
+   "sen": "s1",
+   "word": "هَاجَتْ",
+   "verdict": "E",
+   "why": "«وَلَمَّا بَلَغَ … أَرْبَعَ أَوْ خَمْسَ عَشْرَةَ سَنَةً، هَاجَتْ حَرْبُ الْفِجَارِ»: «هَاجَتْ» opens the answer of the ḥīniyya «لَمَّا» (a clause with no seat); the engine takes it for an adjective of the specifier «سَنَةً» that closes the condition.",
+   "wave": "v371-N instalment 4"
+  },
+  {
+   "engine": "jumla",
+   "key": "al-sira-al-nabawiyya-nadwi:120:s1:12",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "120",
+   "sen": "s1",
+   "word": "تَزَوَّجَ",
+   "verdict": "E",
+   "why": "«وَلَمَّا بَلَغَ … خَمْسًا وَعِشْرِينَ سَنَةً، تَزَوَّجَ خَدِيجَةَ»: the answer of «لَمَّا», with no seat; the engine reads it as an adjective of «سَنَةً».",
+   "wave": "v371-N instalment 4"
+  },
+  {
+   "engine": "case",
+   "key": "al-sira-al-nabawiyya-nadwi:119:s1:9",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "119",
+   "sen": "s1",
+   "word": "أَرْبَعَ",
+   "verdict": "E",
+   "why": "«أَرْبَعَ أَوْ خَمْسَ عَشْرَةَ سَنَةً»: fourteen or fifteen (Ibn Hishām: the Fijār when he was fourteen or fifteen) — «أَرْبَعَ» is the first part of «أَرْبَعَ عَشْرَةَ», its «عَشْرَةَ» left out because the second compound shows it, so it is built on fatḥa; the engine reads a lone «أَرْبَعًا» (four), which the report does not allow. Listed for the hoca as a reading.",
+   "wave": "v371-N instalment 4"
+  },
+  {
+   "engine": "case",
+   "key": "al-sira-al-nabawiyya-nadwi:120:s9:14",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "120",
+   "sen": "s9",
+   "word": "كُلَّهُمْ",
+   "verdict": "E",
+   "why": "«وَوَلَدَتْ لَهُ وَلَدَهُ كُلَّهُمْ»: «كُلَّهُمْ» emphasises the object «وَلَدَهُ» and follows it in naṣb; the engine takes it for the doer.",
+   "wave": "v371-N instalment 4"
+  },
+  {
+   "engine": "taalluq",
+   "key": "al-sira-al-nabawiyya-nadwi:120:s6:15",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "120",
+   "sen": "s6",
+   "word": "حِينَ",
+   "verdict": "E",
+   "why": "«وَقَدْ كَانَتِ اخْتَبَرَتْ صِدْقَ حَدِيثِ … وَنَصِيحَتَهُ، حِينَ خَرَجَ فِي مَالٍ لَهَا»: the ẓarf times the trying (she tried him when he went out with her goods); the engine hangs it on the nearest masdar «نَصِيحَتَهُ».",
+   "wave": "v371-N instalment 4"
+  },
+  {
+   "engine": "sh336",
+   "key": "al-sira-al-nabawiyya-nadwi:120:s8:8",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "120",
+   "sen": "s8",
+   "word": "الْخُطْبَةَ",
+   "verdict": "E",
+   "why": "«وَخَطَبَ أَبُو طَالِبٍ الْخُطْبَةَ»: «طَالِبٍ» is part of a proper name (Abū Ṭālib), not an active participle, so it governs nothing; «الْخُطْبَةَ» is the object (or absolute object) of «خَطَبَ».",
+   "wave": "v371-N instalment 4"
+  },
+  {
+   "engine": "jumla",
+   "key": "al-sira-al-nabawiyya-nadwi:121:s1:12",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "121",
+   "sen": "s1",
+   "word": "اجْتَمَعَتْ",
+   "verdict": "E",
+   "why": "«وَلَمَّا بَلَغَ … خَمْسًا وَثَلَاثِينَ سَنَةً، اجْتَمَعَتْ قُرَيْشٌ»: the answer of the ḥīniyya «لَمَّا», with no seat; the engine reads it as an adjective of «سَنَةً» (as at 119:s1 and 120:s1).",
+   "wave": "v371-N instalments 5–6"
+  },
+  {
+   "engine": "jumla",
+   "key": "al-sira-al-nabawiyya-nadwi:122:s4:16",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "122",
+   "sen": "s4",
+   "word": "يَقْضِي",
+   "verdict": "E",
+   "why": "«عَلَى أَنَّ أَوَّلَ مَنْ يَدْخُلُ مِنْ بَابِ الْمَسْجِدِ يَقْضِي بَيْنَهُمْ»: «يَقْضِي» is the predicate «أَنَّ» needs (its noun «أَوَّلَ»); as a hal of «الْمَسْجِدِ» it would leave «أَنَّ» without a predicate.",
+   "wave": "v371-N instalments 5–6"
+  },
+  {
+   "engine": "jumla",
+   "key": "al-sira-al-nabawiyya-nadwi:124:s2:7",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "124",
+   "sen": "s2",
+   "word": "قَدِمَ",
+   "verdict": "E",
+   "why": "«أَنَّ رَجُلًا مِنْ زُبَيْدٍ قَدِمَ مَكَّةَ»: «مِنْ زُبَيْدٍ» describes «رَجُلًا» and «قَدِمَ» is the predicate of «أَنَّ»; read as an adjective of «زُبَيْدٍ» it would leave «أَنَّ» without a predicate.",
+   "wave": "v371-N instalments 5–6"
+  },
+  {
+   "engine": "case",
+   "key": "al-sira-al-nabawiyya-nadwi:122:s1:4",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "122",
+   "sen": "s1",
+   "word": "بَنُو",
+   "verdict": "E",
+   "why": "«وَقَرَّبَتْ بَنُو عَبْدِ الدَّارِ»: the doer, in rafʿ by the waw (joined to the sound masculine plural, its nun dropped for the idafa); the case layer writes an impossible «بَنُوُ».",
+   "wave": "v371-N instalments 5–6"
+  },
+  {
+   "engine": "case",
+   "key": "al-sira-al-nabawiyya-nadwi:122:s2:3",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "122",
+   "sen": "s2",
+   "word": "وَبَنُو",
+   "verdict": "E",
+   "why": "«وَتَعَاقَدُوا، هُمْ وَبَنُو عَدِيٍّ»: conjoined to the waw of the group (the detached «هُمْ» makes the conjunction to the attached pronoun sound), so in rafʿ by the waw; the engine takes it for an object.",
+   "wave": "v371-N instalments 5–6"
+  },
+  {
+   "engine": "case",
+   "key": "al-sira-al-nabawiyya-nadwi:124:s2:12",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "124",
+   "sen": "s2",
+   "word": "الْعَاصِ",
+   "verdict": "C",
+   "why": "«فَاشْتَرَاهَا مِنْهُ الْعَاصِ بْنُ وَائِلٍ»: the print writes the name without its final yāʾ; the line reads the manqūṣ «الْعَاصِي» (a declined noun ending in a yāʾ after a kasra) with the yāʾ dropped and its ḍamma estimated on it; the engine reads «الْعَاصُ» as a sound noun with a visible ḍamma. Both vowellings are heard; listed for the hoca.",
+   "wave": "v371-N instalments 5–6",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 760,
+    "ar": "فالمنقوص هو: الاسم المعرب الذي آخره ياء لازمة قبلها كسرة نحو المرتقي"
+   },
+   "cluster": "manqus-name"
+  },
+  {
+   "engine": "case",
+   "key": "al-sira-al-nabawiyya-nadwi:125:s1:14",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "125",
+   "sen": "s1",
+   "word": "بَعْدَ",
+   "verdict": "E",
+   "why": "«مُتَمَسِّكًا بِهِ حَتَّى بَعْدَ الْبِعْثَةِ»: «حَتَّى» here is the particle of «even» before a ẓarf; «بَعْدَ» keeps its naṣb as a ẓarf (it is put in jarr only by «مِنْ»); the engine reads «حَتَّى» as a jarr letter governing it.",
+   "wave": "v371-N instalments 5–6"
+  },
+  {
+   "engine": "taalluq",
+   "key": "al-sira-al-nabawiyya-nadwi:121:s6:8",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "121",
+   "sen": "s6",
+   "word": "دُونَ",
+   "verdict": "C",
+   "why": "«تُرِيدُ أَنْ تَرْفَعَهُ إِلَى مَوْضِعِهِ دُونَ الْأُخْرَى»: the ẓarf may hang on «تَرْفَعَهُ» (as the engine says) or, as the line says, on an omitted hal of its doer; the sense is the same.",
+   "wave": "v371-N instalments 5–6",
+   "cite": {
+    "file": "research/sources/muallaqat-imri-al-qays-src.txt",
+    "line": 768,
+    "ar": "كدأبك: جار ومجرور، قيل: متعلقان بقوله (قفا نبك) وقيل: الكاف اسم بمعنى "
+   },
+   "cluster": "taalluq-two-readings"
+  },
+  {
+   "engine": "taalluq",
+   "key": "al-sira-al-nabawiyya-nadwi:123:s5:9",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "123",
+   "sen": "s5",
+   "word": "بَعْدَ",
+   "verdict": "C",
+   "why": "«مُقَدِّمَةَ دَرْئِهِ لِلْحُرُوبِ … بَعْدَ النُّبُوَّةِ»: the ẓarf may hang on the masdar «دَرْئِهِ» (the line) or on «مُقَدِّمَةَ»; the sense is the same.",
+   "wave": "v371-N instalments 5–6",
+   "cite": {
+    "file": "research/sources/muallaqat-imri-al-qays-src.txt",
+    "line": 768,
+    "ar": "كدأبك: جار ومجرور، قيل: متعلقان بقوله (قفا نبك) وقيل: الكاف اسم بمعنى "
+   },
+   "cluster": "taalluq-two-readings"
+  },
+  {
+   "engine": "taalluq",
+   "key": "al-sira-al-nabawiyya-nadwi:124:s6:7",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "124",
+   "sen": "s6",
+   "word": "مَعَ",
+   "verdict": "C",
+   "why": "«لَيَكُونُنَّ يَدًا وَاحِدَةً مَعَ الْمَظْلُومِ»: «مَعَ» may hang on an omitted second adjective of «يَدًا» (the line) or on «وَاحِدَةً»; the sense is the same.",
+   "wave": "v371-N instalments 5–6",
+   "cite": {
+    "file": "research/sources/muallaqat-imri-al-qays-src.txt",
+    "line": 768,
+    "ar": "كدأبك: جار ومجرور، قيل: متعلقان بقوله (قفا نبك) وقيل: الكاف اسم بمعنى "
+   },
+   "cluster": "taalluq-two-readings"
+  },
+  {
+   "engine": "mansub",
+   "key": "al-sira-al-nabawiyya-nadwi:124:s2:13",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "124",
+   "sen": "s2",
+   "word": "بْنُ",
+   "verdict": "E",
+   "why": "«الْعَاصِ بْنُ وَائِلٍ»: «بْنُ» describes «الْعَاصِ», which is in rafʿ by a ḍamma estimated on its dropped yāʾ (the doer of «اشْتَرَاهَا»); the engine sees the kasra-looking ending of the head and withdraws the naʿt.",
+   "wave": "v371-N instalments 5–6"
+  },
+  {
+   "engine": "jumla",
+   "key": "al-sira-al-nabawiyya-nadwi:128:s3:17",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "128",
+   "sen": "s3",
+   "word": "لَارْتَابَ",
+   "verdict": "E",
+   "why": "«وَلَا تَخُطُّهُ بِيَمِينِكَ إِذًا لَارْتَابَ الْمُبْطِلُونَ» (al-ʿAnkabūt 29:48): «إِذًا» with tanwīn is the particle of answer and requital (Shudhūr: «و«إِذَنْ» إِنْ صُدِّرَتْ وَكَانَ الْفِعْلُ مُسْتَقْبَلًا …» — a particle, governing nothing before a past verb), not the adverb «إِذَا» that is annexed to its clause; «لَارْتَابَ» is the answer of an understood «لَوْ» with no seat. The engine reads «إِذًا» as «إِذَا» and wants the clause in jarr.",
+   "wave": "v371-N2 round 4"
+  },
+  {
+   "engine": "case",
+   "key": "al-sira-al-nabawiyya-nadwi:127:s3:27",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "127",
+   "sen": "s3",
+   "word": "لَتَهْدِي",
+   "verdict": "E",
+   "why": "«وَإِنَّكَ لَتَهْدِي إِلَى صِرَاطٍ مُسْتَقِيمٍ» (al-Shūrā 42:52): the lām with fatḥa after «إِنَّ» and its noun is the lām of ibtidāʾ slid onto the predicate (Ibn ʿAqīl l. 3524 «وبعد ذات الكسر تصحب الخبر … لام ابتداء»), and «تَهْدِي» stays in rafʿ (its ḍamma estimated on the yāʾ); the case layer takes it for the lām of command and writes the jussive «لِتَهْدِ».",
+   "wave": "v371-N2 round 4"
+  },
+  {
+   "engine": "taalluq",
+   "key": "al-sira-al-nabawiyya-nadwi:126:s3:7",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "126",
+   "sen": "s3",
+   "word": "بَعْدَ",
+   "verdict": "C",
+   "why": "«بِالْحَاجَةِ إِلَى الْأَمْنِ وَالِاسْتِقْرَارِ — خُصُوصًا بَعْدَ حَرْبِ الْفِجَارِ —»: the ẓarf may hang on the masdar «الْحَاجَةِ» (the line: the need felt especially after the war) or on the nearer masdar «الِاسْتِقْرَارِ» (the engine's first offer); the sense is near the same. Its second offer, an adjective of «خُصُوصًا», is not a reading: «خُصُوصًا» is a masdar standing for its omitted verb.",
+   "wave": "v371-N2 round 4",
+   "cite": {
+    "file": "research/sources/muallaqat-imri-al-qays-src.txt",
+    "line": 768,
+    "ar": "كدأبك: جار ومجرور، قيل: متعلقان بقوله (قفا نبك) وقيل: الكاف اسم بمعنى "
+   },
+   "cluster": "taalluq-two-readings"
   }
  ]
 }
