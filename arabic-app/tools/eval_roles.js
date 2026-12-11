@@ -2,9 +2,12 @@
 // tools/eval_roles.js — the ROLE test of the typed sentence on text that is in no story (v369-T; the owner, 2026-12-03: «our success rate in
 // random sentences that can be given in the future by users has to be %100 … Do not sabotage the trace»).
 //
-// Gold: content/eval/roles_{train,dev}.jsonl and content/eval/locked_roles.jsonl — verses of the Qurʾān with the role of each word as an iʿrāb
+// Gold: content/eval/roles_{train,dev}.jsonl and content/eval/roles_retired369.jsonl — verses of the Qurʾān with the role of each word as an iʿrāb
 // book states it («إعراب القرآن الكريم», Dār al-Ṣaḥāba 2006, Shamela 86), parsed into the app's own role classes by tools/eval/roles_parse.py and
-// split BY SŪRA by tools/eval/roles_split.py (seed 369). Each verse of 4–25 words is typed into the Jumla lab the way a user's input goes
+// split BY SŪRA by tools/eval/roles_split.py (seed 369). The third tier was LOCKED until 2026-12-11 (locked_roles.jsonl); the owner retired it to a
+// development set that day (v371-R: read four times by the whole suite in 24 hours with fixes in between) — `--split retired`, rows allowed.
+// The FRESH locked role set is content/eval/locked_roles371.jsonl (v371-R; another book, no Qurʾān verse; built by tools/eval/roles371_build.py) —
+// `--split locked`: the same record shape, sums only. Each verse of 4–25 words is typed into the Jumla lab the way a user's input goes
 // (conjState.jumla = text; Gen334.drain(null, null, () => jumlaGen367()) — what renderJumlaOut() calls), BARE of vowels and AS VOWELLED by the
 // edition, and every word's printed «.murib» line is read with the reader the story-corpus measure uses.
 //
@@ -17,12 +20,13 @@
 //
 // THE LOCKED SPLIT IS NEVER DISPLAYED: with --split locked this prints aggregate numbers only (no word, no verse, no id), and --rows is refused.
 //
-// usage: node tools/eval_roles.js --split dev|locked|train [--reader FILE] [--json OUT] [--rows OUT.jsonl] [--keys] [--with-inapp] [--max N] [--min 4] [--maxw 25] [--modes bare,vowelled]
+// usage: node tools/eval_roles.js --split dev|retired|train|locked [--reader FILE] [--json OUT] [--rows OUT.jsonl] [--keys] [--with-inapp] [--max N] [--min 4] [--maxw 25] [--modes bare,vowelled]
 const fs = require('node:fs'), path = require('node:path');
 let chromium = null; try { chromium = require('playwright-core').chromium; } catch (e) {}
 const ROOT = path.resolve(__dirname, '..');
 const arg = k => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null; };
-const FILES = { train: 'roles_train.jsonl', dev: 'roles_dev.jsonl', locked: 'locked_roles.jsonl' };
+const FILES = { train: 'roles_train.jsonl', dev: 'roles_dev.jsonl', retired: 'roles_retired369.jsonl', locked: 'locked_roles371.jsonl' };
+const SOURCE = { locked: 'the fresh locked set (v371-R), built by tools/eval/roles371_build.py' };   // every other split: Shamela 86
 // a verse the app already holds (a story, a grammar book's example, the DEV set) is no «sentence in no story»: tools/eval/roles_dedupe.py marks it `inapp`
 function load(split, o = {}) { const min = o.min || 4, maxw = o.maxw || 25;
   let recs = fs.readFileSync(path.join(ROOT, 'content', 'eval', FILES[split]), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)).filter(r => r.n >= min && r.n <= maxw && (!r.inapp || o.withInapp));
@@ -30,7 +34,7 @@ function load(split, o = {}) { const min = o.min || 4, maxw = o.maxw || 25;
   return recs; }
 const MAIN = require.main === module;
 const SPLIT = MAIN ? (arg('--split') || 'dev') : 'dev';
-if (MAIN && !FILES[SPLIT]) { console.error('--split train|dev|locked'); process.exit(2); }
+if (MAIN && !FILES[SPLIT]) { console.error('--split train|dev|retired|locked'); process.exit(2); }
 if (MAIN && SPLIT === 'locked' && (arg('--rows') || process.argv.includes('--keys'))) { console.error('the locked split is never displayed: --rows / --keys are refused'); process.exit(2); }
 const READER = path.resolve((MAIN && arg('--reader')) || path.join(ROOT, 'prototype', 'reader.html'));
 const MIN = +((MAIN && arg('--min')) || 4), MAXW = +((MAIN && arg('--maxw')) || 25);
@@ -133,7 +137,7 @@ if (MAIN) (async () => {
   const pct = (a, n) => n ? (Math.round(1000 * a / n) / 10).toFixed(1) + ' %' : '—';
   const R = { split: SPLIT, verses: recs.length, words: recs.reduce((s, r) => s + r.n, 0), modes: summarize(all, MODES) };
 
-  console.log('roles · split ' + SPLIT + ' · ' + R.verses + ' verses of ' + MIN + '–' + MAXW + ' words (' + R.words + ' words) · source: Shamela 86, parsed by tools/eval/roles_parse.py');
+  console.log('roles · split ' + SPLIT + ' · ' + R.verses + ' verses of ' + MIN + '–' + MAXW + ' words (' + R.words + ' words) · source: ' + (SOURCE[SPLIT] || 'Shamela 86, parsed by tools/eval/roles_parse.py'));
   for (const [mode, S] of Object.entries(R.modes)) { const N = S.noun, V = S.verb;
     console.log('  [' + mode + '] (a) crashes ' + S.crash + ' · empty ' + S.empty + ' · ' + S.msPer + ' ms / verse (worst ' + S.worst + ') · gold words not found in the answer ' + S.unaligned);
     console.log('    roles (nouns with a stated office) n ' + N.n + ' · (d) first choice right ' + N.right + ' = ' + pct(N.right, N.n) + ' (+ the book\'s own alternative ' + N.bookalt + ' → ' + pct(N.right + N.bookalt, N.n) + ') · (c) right or offered ' + (N.right + N.bookalt + N.offered) + ' = ' + pct(N.right + N.bookalt + N.offered, N.n) + ' · wrong ' + N.wrong + ' · silent ' + N.silent);

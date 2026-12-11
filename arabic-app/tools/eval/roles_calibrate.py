@@ -2,8 +2,8 @@
 """tools/eval/roles_calibrate.py seat|cal <rows.jsonl …> [--apply] [--out FILE] — v369-T: the two small tables of the block «v369-roles».
 
 Input: the per-word rows that `node tools/eval_roles.js --split train --keys --rows OUT.jsonl` writes (TRAIN sūras only — the script
-refuses a rows file that holds a dev or locked verse unless --allow-dev is given for the dev side; a locked row can never be in such a
-file, the runner refuses to write one).
+refuses a rows file that holds a dev or retired verse unless --allow-dev is given for the dev side; a row of the retired tier — the
+17 sūras that were LOCKED until 2026-12-11, v371-R — is always refused: the tables are calibrated on TRAIN only).
 
   seat  →  Nahw369.SEAT: for a built word whose line names no office — «kind of word | what stands before | what stands after» → the offices
            the iʿrāb book gives a word in that seat, with their shares («mubtada:91,khabar:6»). Cells of ≥ 12 words; a back-off «kind | before».

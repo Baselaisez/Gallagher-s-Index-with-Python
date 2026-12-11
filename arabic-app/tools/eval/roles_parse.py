@@ -5,7 +5,8 @@ Source of the role gold: «إعراب القرآن الكريم», a team of tea
 The book prints each verse, then every word of it in «{…}» followed by its analysis; a sub-part of a word in «(…)»; an alternative
 analysis in «[أو …]». This script reads the cached Shamela pages (downloaded data: run with `python3 -I`) and writes, per split of
 content/eval/roles_split.json:
-    content/eval/roles_train.jsonl, content/eval/roles_dev.jsonl, content/eval/locked_roles.jsonl
+    content/eval/roles_train.jsonl, content/eval/roles_dev.jsonl, content/eval/roles_retired369.jsonl (the tier that was LOCKED until
+    2026-12-11 — v371-R: retired to a development set by the owner's decision; it may be read row by row now)
 one verse per line:  { id: "86:<sūra>:<āya>", sura, aya, split, page, n, text: "<the verse as the edition vowels it>",
                        words: [ { i, w, cls: noun|verb|particle, role?, alt?: [..], sub?, mood?, voice?, waw?, case? } ] }
 — the verse's words and LABELS only: the book's own analysis prose is not written to the repository (with --debug it goes to a scratch
@@ -14,13 +15,14 @@ with the verse but not graded): a noisy gold is worse than a small one.
 
 The role classes are the app's own (the reader the story-corpus measure uses — CLAUDE.md «v368-N»): naib, mutlaq, lah, maah, maful, zarf,
 ismKana, ismInna, khabarKana, khabarInna, mubtada, khabar, fail, mudafIlayh, nat, atf, badal, hal, tamyiz, tawkid, munada, mustathna, majrur.
-LOCKED rows are written and never displayed: this script prints only counts."""
+(Until 2026-12-11 the third tier was locked and this script printed only counts for it; the fresh locked role set, v371-R, is
+built by tools/eval/roles371_build.py from another book and is never displayed.)"""
 import sys, re, html, json, os, pathlib, collections
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 D = sys.argv[1]
 arg = lambda k: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else None
 SPLIT = json.loads((ROOT / 'content/eval/roles_split.json').read_text(encoding='utf-8'))
-ONLY = set((arg('--only') or 'train,dev,locked').split(','))
+ONLY = set((arg('--only') or 'train,dev,retired').split(','))
 AD = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
 MARKS = re.compile('[ً-ْٰـۖ-ۭٓ-ٕ]')
 def bare(x): return MARKS.sub('', x)
@@ -230,11 +232,11 @@ for k, x in stream:
     if cur is not None: cur['toks'].append((k, x))
 
 # ── 4. entries aligned to the verse's words
-stats = collections.Counter(); out = {'train': [], 'dev': [], 'locked': []}; dbg = []
+stats = collections.Counter(); out = {'train': [], 'dev': [], 'retired': []}; dbg = []
 for v in verses:
     sp = SPLIT['suras'].get(str(v['sura']), {}).get('split')
     if sp not in ONLY or v['aya'] is None or len(v['ayas']) != 1: stats['verse-skipped'] += 1; continue
-    if '--dump' in sys.argv and '%d:%d' % (v['sura'], v['aya']) == arg('--dump') and sp != 'locked': print(v['text']); print(v['toks'])
+    if '--dump' in sys.argv and '%d:%d' % (v['sura'], v['aya']) == arg('--dump'): print(v['text']); print(v['toks'])
     W = v['text'].split(); LW = [letters(w) for w in W]; lab = [None] * len(W); ptr = 0
     T = v['toks']; heads = []; weak = set()
     for j, (k, x) in enumerate(T):
@@ -265,7 +267,7 @@ for v in verses:
                     if LW[s].endswith(hw[0]) and len(LW[s]) - len(hw[0]) <= 2 and lab[s] is None: at = -2 - s; break
             if at == -1:
                 stats['head-unaligned'] += 1
-                if sp != 'locked' and '--trace' in sys.argv and stats['head-unaligned'] % 23 == 0: print('UNALIGNED', v['sura'], v['aya'], inner, '| ptr', ptr, W[ptr:ptr + 5], '| prev:', (T[j - 1][1][-40:] if j else ''))
+                if '--trace' in sys.argv and stats['head-unaligned'] % 23 == 0: print('UNALIGNED', v['sura'], v['aya'], inner, '| ptr', ptr, W[ptr:ptr + 5], '| prev:', (T[j - 1][1][-40:] if j else ''))
                 continue
         end = heads[hi + 1] if hi + 1 < len(heads) else len(T)
         if at <= -2:
@@ -284,14 +286,14 @@ for v in verses:
                 if L.get(f) is not None: o[f] = L[f]
             stats['labelled'] += 1; stats['cls:' + str(L.get('cls'))] += 1
             if L.get('cls') == 'noun': stats['noun-role' if L.get('role') else 'noun-norole'] += 1
-            if sp != 'locked' and arg('--debug'): dbg.append({'id': '86:%d:%d' % (v['sura'], v['aya']), 'i': i, 'w': w, 'split': sp, 'cls': L.get('cls'), 'role': L.get('role'), 'alt': L.get('alt'), 'sub': L.get('sub'), 'mood': L.get('mood'), 'waw': L.get('waw'), 'src': L.get('src'), 'alts_src': L.get('alts_src'), 'text': v['text']})
+            if arg('--debug'): dbg.append({'id': '86:%d:%d' % (v['sura'], v['aya']), 'i': i, 'w': w, 'split': sp, 'cls': L.get('cls'), 'role': L.get('role'), 'alt': L.get('alt'), 'sub': L.get('sub'), 'mood': L.get('mood'), 'waw': L.get('waw'), 'src': L.get('src'), 'alts_src': L.get('alts_src'), 'text': v['text']})
         else:
             stats['unlabelled'] += 1
-            if sp != 'locked' and '--trace' in sys.argv and stats['unlabelled'] % 47 == 0: print('UNLABELLED', v['sura'], v['aya'], i, w, '| around:', ' '.join(W[max(0, i - 2):i + 3]))
+            if '--trace' in sys.argv and stats['unlabelled'] % 47 == 0: print('UNLABELLED', v['sura'], v['aya'], i, w, '| around:', ' '.join(W[max(0, i - 2):i + 3]))
         words.append(o)
     out[sp].append({'id': '86:%d:%d' % (v['sura'], v['aya']), 'sura': v['sura'], 'aya': v['aya'], 'split': sp, 'page': v['page'], 'n': len(W), 'text': v['text'], 'words': words})
     stats['verses:' + sp] += 1; stats['words:' + sp] += len(W)
-NAMES = {'train': 'roles_train.jsonl', 'dev': 'roles_dev.jsonl', 'locked': 'locked_roles.jsonl'}
+NAMES = {'train': 'roles_train.jsonl', 'dev': 'roles_dev.jsonl', 'retired': 'roles_retired369.jsonl'}
 if '--write' in sys.argv:
     for k, rows in out.items():
         if k in ONLY: (ROOT / 'content/eval' / NAMES[k]).write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in rows), encoding='utf-8')

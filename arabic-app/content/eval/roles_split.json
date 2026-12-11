@@ -1,5 +1,5 @@
 {
- "_": "v369-T — the role corpus' split by sūra (seed 369, tiers by length, 15 % locked / 15 % dev / 70 % train of each tier's pages). Source of the role gold: «إعراب القرآن الكريم», Dār al-Ṣaḥāba li-l-Turāth, Ṭanṭā 2006 (Shamela book 86) — loci only, the book's text is not in the repository. LOCKED sūras are never read; nothing is fitted to them. The same split binds the vowelling half (case endings, Qurʾān verses).",
+ "_": "v369-T — the role corpus' split by sūra (seed 369, tiers by length, 15 % locked / 15 % dev / 70 % train of each tier's pages). Source of the role gold: «إعراب القرآن الكريم», Dār al-Ṣaḥāba li-l-Turāth, Ṭanṭā 2006 (Shamela book 86) — loci only, the book's text is not in the repository. The third tier was LOCKED until 2026-12-11 and is RETIRED since (see «notes»): a development set now; nothing is calibrated on it. The same split binds the vowelling half (case endings, Qurʾān verses).",
  "seed": 369,
  "book": {
   "shamela": 86,
@@ -107,7 +107,7 @@
    96,
    114
   ],
-  "locked": [
+  "retired": [
    6,
    7,
    12,
@@ -130,7 +130,7 @@
  "pages": {
   "train": 1781,
   "dev": 428,
-  "locked": 490
+  "retired": 490
  },
  "suras": {
   "4": {
@@ -719,103 +719,135 @@
    "name": "سورة الأنعام",
    "from": 571,
    "to": 671,
-   "split": "locked"
+   "split": "retired"
   },
   "12": {
    "name": "سورة يوسف",
    "from": 1045,
    "to": 1102,
-   "split": "locked"
+   "split": "retired"
   },
   "7": {
    "name": "سورة الأعراف",
    "from": 672,
    "to": 791,
-   "split": "locked"
+   "split": "retired"
   },
   "29": {
    "name": "سورة العنكبوت",
    "from": 1728,
    "to": 1759,
-   "split": "locked"
+   "split": "retired"
   },
   "44": {
    "name": "سورة الدخان",
    "from": 2169,
    "to": 2182,
-   "split": "locked"
+   "split": "retired"
   },
   "24": {
    "name": "سورة النور",
    "from": 1531,
    "to": 1568,
-   "split": "locked"
+   "split": "retired"
   },
   "64": {
    "name": "سورة التغابن",
    "from": 2446,
    "to": 2454,
-   "split": "locked"
+   "split": "retired"
   },
   "75": {
    "name": "سورة القيامة",
    "from": 2561,
    "to": 2569,
-   "split": "locked"
+   "split": "retired"
   },
   "77": {
    "name": "سورة المرسلات",
    "from": 2580,
    "to": 2588,
-   "split": "locked"
+   "split": "retired"
   },
   "43": {
    "name": "سورة الزخرف",
    "from": 2140,
    "to": 2168,
-   "split": "locked"
+   "split": "retired"
   },
   "68": {
    "name": "سورة القلم",
    "from": 2485,
    "to": 2498,
-   "split": "locked"
+   "split": "retired"
   },
   "27": {
    "name": "سورة النمل",
    "from": 1647,
    "to": 1683,
-   "split": "locked"
+   "split": "retired"
   },
   "110": {
    "name": "سورة النصر",
    "from": 2709,
    "to": 2709,
-   "split": "locked"
+   "split": "retired"
   },
   "63": {
    "name": "سورة المنافقون",
    "from": 2439,
    "to": 2445,
-   "split": "locked"
+   "split": "retired"
   },
   "88": {
    "name": "سورة الغاشية",
    "from": 2653,
    "to": 2657,
-   "split": "locked"
+   "split": "retired"
   },
   "108": {
    "name": "سورة الكوثر",
    "from": 2706,
    "to": 2706,
-   "split": "locked"
+   "split": "retired"
   },
   "84": {
    "name": "سورة الانشقاق",
    "from": 2634,
    "to": 2639,
-   "split": "locked"
+   "split": "retired"
   }
- }
+ },
+ "files": {
+  "train": "content/eval/roles_train.jsonl",
+  "dev": "content/eval/roles_dev.jsonl",
+  "retired": "content/eval/roles_retired369.jsonl"
+ },
+ "vowel_locked": [
+  6,
+  7,
+  12,
+  24,
+  27,
+  29,
+  43,
+  44,
+  63,
+  64,
+  68,
+  75,
+  77,
+  84,
+  88,
+  108,
+  110
+ ],
+ "notes": [
+  {
+   "date": "2026-12-11",
+   "by": "the owner",
+   "what": "v371-R — the locked role set retired",
+   "text": "The 17 sūras drawn as LOCKED on 2026-12-03 (seed 369) were read by the whole suite four times in 24 hours with engine fixes in between (2026-12-10/11: certain roles 626 of 636, 623 of 627, 622 of 626), so they are no longer a clean test. The owner's decision of 2026-12-11: retire this role set to a development set (a third development tier, «retired»: content/eval/roles_retired369.jsonl, the former locked_roles.jsonl — it may be read row by row), find its wrong words directly, fix them by rule, and gate on a FRESH locked role set (content/eval/locked_roles371.jsonl, another book, another text). What does NOT change: (1) «vowel_locked» — the same 17 sūras are the Qurʾān part of the locked VOWELLING set (content/eval/locked_vowel.jsonl, built once on 2026-12-03), which stays locked: their verses are not to be used to fit or calibrate the vowelling engine, a prior or a model; (2) the fine-tuned model's wall (tools/ml/ft_data.py) still excludes every sūra that is not TRAIN from training, by number — the retired tier with the dev tier; (3) the certainty table and the seat table are calibrated on the TRAIN sūras only (tools/eval/roles_calibrate.py refuses a retired row)."
+  }
+ ]
 }

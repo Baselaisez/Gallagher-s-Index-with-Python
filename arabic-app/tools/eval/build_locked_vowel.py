@@ -11,7 +11,8 @@ are in no training split and that no feeder of the app used.
   tools/ml/corpus_split.json        every Tashkeela book's genre and split (train / dev / locked), drawn by tools/ml/tk369.split_books.
 
 Genres and sources (gold = the source's own vowels; `code` says per word what the source wrote: 2 whole word, 1 the stem only, 0 partly):
-  quran    whole sūras — the LOCKED sūras of content/eval/roles_split.json (the split both v369-T agents share), the Tanzil «simple»
+  quran    whole sūras — the LOCKED sūras of content/eval/roles_split.json (`vowel_locked`: the tier both v369-T agents shared; the
+           role half retired it on 2026-12-11, v371-R — for this set the sūras stay locked), the Tanzil «simple»
            text (tanzil.net, CC BY 3.0, via huggingface.co/datasets/nazimali/quran); a verse of 4–25 words, or a longer verse's
            stretches between two pause marks
   hadith · adab · usul · fiqh   LOCKED books of Tashkeela (GPL-2.0; huggingface.co/datasets/community-datasets/tashkeela)
@@ -201,7 +202,7 @@ def main():
     sp = ROOT / "tools/ml/corpus_split.json"
     if A.write: sp.write_text(json.dumps({"seed": T.SEED, "source": "huggingface.co/datasets/community-datasets/tashkeela (GPL-2.0)", "books": split}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     rs = json.loads(pathlib.Path(A.roles_split or (ROOT / "content/eval/roles_split.json")).read_text(encoding="utf-8"))
-    roles = {k: [int(x) for x in rs["split"][k]] for k in ("train", "dev", "locked")}
+    roles = {k: [int(x) for x in rs["split"][k]] for k in ("train", "dev")}; roles["locked"] = [int(x) for x in rs["vowel_locked"]]   # (v371-R) the role half retired these 17 sūras on 2026-12-11; for the vowelling set they are locked as before
     print("split:", {k: sum(1 for v in split.values() if v["split"] == k) for k in ("train", "dev", "locked")})
     for k in ("locked", "dev"):
         print(" ", k, "books:", "; ".join("%s (%s, %d)" % (n, v["genre"], v["chars"]) for n, v in sorted(split.items()) if v["split"] == k))
