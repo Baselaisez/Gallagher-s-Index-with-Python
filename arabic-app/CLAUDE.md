@@ -21641,3 +21641,92 @@ The machine restarted once more (≈ 22:21 UTC, during a smoke subset); every st
   vowelled AND bare), the gauge's token diff (`pgdiff.py`), the TRAIN word diff (`traindiff.py`) and DEV `eval_roles` row for row. Each of the three guards that were
   narrowed here looked right on the six and cost elsewhere (a loose «the lexicon holds a noun» took 64 sure verbs' sign; the participle's stem took twelve bare
   verbs; the never-met root took «سَوَّلَتْ» on DEV and one ḍabṭ record). And an engine that asks another engine a supposition must say so (`supposed371`).
+
+## v371-L — the whole suite's eleven (2026-12-11)
+The whole suite on the merged tree f23502e: 711 of 722 PASS. Each of the eleven read to its cause; nothing pinned without its reason. Scratch `…/scratchpad/v371/l/`
+(PROGRESS.md; `c7.sh` / `c7diff.py` — the seven shelf measures with their lists on any reader; `rowdiff.py`, `ctx.py`, `cells.py` — the role corpus row for row and cell by cell).
+The locked sets were not opened: the two locked checks were not run, their CODE was read, and the measure was rebuilt on `roles_dev` / `roles_train`.
+- **A1 · «v369-T roles» — a wrong role shown as CERTAIN (locked bare 626 / 636, floor 99.5 %).** Found on DEV and TRAIN typed bare, the page of 243132f against today's
+  (`eval_roles --rows --keys`, `rowdiff.py`): DEV «certain» roles 587 / 592 → 600 / 609 (5 wrong → 9), TRAIN 2,039 / 2,046 → 2,098 / 2,113 (7 → 15); every certain reading
+  that changed was listed (DEV 25, TRAIN 94) and judged. `cells.py` (precision of every certain cell of `Yaqin369.CAL` on today's page) names ONE impure cell:
+  `b|mubtada|mabni|pron|c` — 95 / 104 on TRAIN, 23 / 27 on DEV. Cause: v371-E4's Nahw371 (c) «the built noun states its place» writes «مُبْتَدَأٌ» outright for every separate
+  pronoun, and the certainty table (not re-fitted since v369) had calibrated that cell when only the plain seats named a mubtadaʾ. The wrong ones stand in three seats, now
+  read as the books read them (`Nahw371.seatL`, switch `Nahw371.noL`):
+  (m) after the negating «مَا»: the ISM of «مَا» where the khabar wears the extra bāʾ («وَمَا هُوَ بِمَيِّتٍ» — the Ḥijāzī «مَا», Alfiyya «إِعْمَالَ لَيْسَ أُعْمِلَتْ مَا دُونَ إِنْ»; Mughnī l. 3388
+  «أعملها الحجازيون … عمل ليس»; Sharḥ Shudhūr l. 1075 «ولا يعملها بنو تميم»; the shelf's own lines write «فِي مَحَلِّ رَفْعٍ اسْمُ «مَا»»), the mubtadaʾ of Tamīm offered; «مَا» with no
+  sign: the mubtadaʾ said with reserve, the ism offered; «إِلَّا» after it: the mubtadaʾ as before («مَعَ بَقَا النَّفْيِ»); «إِنَّمَا» untouched.
+  (t) right after a nāsikh that carries the same person («إِنَّهُ هُوَ السَّمِيعُ», «وَكُنَّا نَحْنُ»): the three readings named — a second mubtadaʾ, the emphasis of the attached
+  pronoun (Alfiyya «وَمُضْمَرُ الرَّفْعِ الَّذِي قَدِ انْفَصَلْ أَكِّدْ بِهِ كُلَّ ضَمِيرٍ اتَّصَلْ»), the pronoun of separation (the shelf's «ضَمِيرُ فَصْلٍ … أَوْ مُبْتَدَأٌ ثَانٍ»). The role book
+  itself gives «إِنَّهُ هُوَ» as tawkīd in 41:36 and as mubtadaʾ in 17:1.
+  (a) before a noun joined by «وَ» («سَمَّيْتُمُوهَا أَنْتُمْ وَآبَاؤُكُمْ»): the emphasis that lets the ʿaṭf stand (Alfiyya «وَإِنْ عَلَى ضَمِيرِ رَفْعٍ مُتَّصِلْ عَطَفْتَ فَافْصِلْ بِالضَّمِيرِ
+  الْمُنْفَصِلْ»), with reserve, the mubtadaʾ offered. None of the three is «certain» (a line that offers another reading never is).
+  The second cause: Fil371's rule «a derived verb is never certain» did not reach the Jumla lab — the lab vowels a bare sentence and reads the VOWELLED text again, where
+  the derived verb's row has no mark and no cell (its line is «فِعْلٌ.»), and a lexicon verb's cell called it certain («الَّذِينَ جَابُوا الصَّخْرَ», TRAIN 89:9). Now the mark
+  rides on the vowelled word (`words[k].fil371`), a verb whose line names no tense is not certain, and a guessed verb does not make certain an office only a verb gives
+  (`Fil371.noL`). A wider cap — every neighbour of a guessed verb — was measured and dropped: it cost 11 right answers on DEV and removed no wrong one.
+  **Measured (243132f → f23502e → now), typed bare:** DEV certain roles 587 / 592 → 600 / 609 → **598 / 603** (the five left are this morning's five, word for word),
+  every word 949 / 954 → 968 / 977 → 966 / 971; first choice 3,011 → 3,045 → 3,049, right or offered 3,757 → 3,750 → 3,756; TRAIN certain roles 2,039 / 2,046 → 2,098 / 2,113 → 2,097 / 2,104 (the seven left are this morning's seven; first choice 10,994 → 11,134 → 11,145, right or offered 14,014 → 13,991 → 14,009).
+  Vowelled: DEV certain 869 / 875 → 872 / 878 → 871 / 877 (TRAIN 3,067 / 3,090 → 3,080 / 3,103 → 3,079 / 3,101). **Expectation for the locked check — which only the whole-suite run can confirm:** the wrong
+  «certain» roles go back to this morning's count (which passed) with MORE right ones beside them, so both rates rise above this morning's; the first-choice and
+  right-or-offered floors can only gain (the pronouns after «مَا … بِـ» are right now: first choice +11 on TRAIN, +4 on DEV; right or offered +18 and +6). Not proven: the locked set was not read.
+  One older wrong «certain» is left and named: «وَكُنَّا نَحْنُ الْوَارِثِينَ» (TRAIN 28:58) is read by the ikhtiṣāṣ rule («نَحْنُ + a definite manṣūb») — wrong this morning too.
+- **A2 · «v369-vowel» — «OFF does not switch the pass off».** The pass WAS off. The assertion's probe word «الحكومة» («in no story») joined the shelf today (al-Nadwī's
+  Sīra ch. 114), so the engine alone now writes «الْحُكُومَةَ». The probe is found, not assumed: `PROBE369` (smoke_test.js) takes the first candidate the engine alone
+  still leaves bare (today «الوزارة») and says by name when none is left. The same assertion stands in a check that needs no locked file.
+- **B · «v368-ML» — the bāb model 59.9 % under its floor 61.8: LEFT FAILING, for the owner.** Why (numpy twin of the trainer, scratch `bab/bx2.py`, `bx3.py`; it
+  reproduces 61.78 and 59.86): the shelf went from 819 to 832 package roots. (1) The 13 new roots are learnt badly — 7 of 13 right under a growth-stable split
+  (غرز، رفض، سقف، نشب، برأ، عطب miss: samiʿa, and the naṣara / ḍaraba coin). (2) On a split that does not move when the shelf grows (a root's fold = a hash of its
+  letters) the 819 older roots go 61.54 → 61.17 (9 lost, 6 won) and the whole 61.54 → 61.06: the content's real cost is about half a point. (3) The rest is the SHUFFLE:
+  the gate reshuffles all roots with one seed whenever a root is added. Ten shuffles: this morning's shelf 61.95 ± 0.91 (59.95 … 63.13), today's 61.38 ± 1.08
+  (59.86 … 63.10) — the gate's seed drew near the mean this morning (61.78) and the lowest of ten today (59.86). (4) Small: three attested rows left training because
+  their roots are package roots now (برأ، رفض، نشب — برأ had been attested naṣara where the package says samiʿa), one came (عتل); «حلم» changed label (karuma → naṣara)
+  because a package that sorts earlier now holds «حَلَمَ» — «one vote per root» takes the first package. No honest gain was found that reaches 61.8 (the stable split
+  gives 61.1, the ten-shuffle mean 61.4), so nothing was changed in the trainer and the floor was NOT touched. **What the owner decides:** the floor is one shuffle's
+  figure pinned at about the mean of the distribution it is drawn from, so any wave that adds a root has near an even chance of failing it by the shuffle alone —
+  (i) re-pin at the measured figure, as before («Use measured figures»); (ii) change the gate's measure to a growth-stable one (hash folds, or the mean of several
+  shuffles) and pin that; (iii) camel's verbs (GPL, not shipped) are no way back: at v371-E they gave 62.5 against 61.8 on the gate's shuffle and 61.9 against 62.3 over three.
+- **C · seven shelf measures — every moved record is today's content.** Each measure was run with its list on the page of 243132f and on today's (`c7.sh`): on
+  the OLDER stories not one record was added and none is gone; today's engine on the older shelf alone gives this morning's figures. So no engine regression
+  stands behind these seven. The added records, judged (`research/story-audit-triage-delta-l371.json`, each with its book line):
+  two the AUTHOR's slips, corrected in today's packages through their authoring scripts — siyar-ibn-al-mubarak-inda-malik 1:s5 «فَكَانَ الْقَارِئُ يَقْرَأُ» («وَالْفَاعِلُ بَعْدَهُ
+  — نَاقِصٌ» → «وَاسْمُهُ بَعْدَهُ — نَاقِصٌ»), siyar-ibn-al-mubarak-wa-al-sufiyya 1:s5 «فَجَعَلَ الرَّجُلُ» («فَاعِلٌ … وَهُوَ اسْمُ جَعَلَ» → «اسْمُ «جَعَلَ»»); ten the ENGINE's (E) —
+  five «مَا» (the maṣdarī after «بَعْدَ», a negation, two questions, a relative), four complete verbs called deficient («فَكَانَ الزَّوَاجُ», «فَلَمَّا أَصْبَحَ / أَمْسَتْ»,
+  «صَارَ هٰذَا إِلَيْكِ»; Ibn ʿAqīl l. 2690–2692), «هَاتِهَا» claimed a noun in jarr (Shudhūr: a frozen command verb); two differences of view (C) — «الْمَوْضِعِ الَّذِي
+  كَانَ», «بَيْنِي وَبَيْنَكَ». Pins, by rate371 at the measured fraction, the records named in each check's comment: «مَا» wrong ≤ 55 → **60 / 1,057**; kāna 55 / 1,138 →
+  **60 / 1,189**; the ẓarf with a pronoun extra ≤ 9 → **10 / 518**; the ism fiʿl 2 / 45 → **3 / 46**; the verbs of approach back at 5 by the correction (pin unchanged);
+  v334's exact count 2825/1108/1 → **2974/1120/1** (today's page with today's twenty stories and the Sīra's chapters 113–128 taken out audits 2825/1108/1: +149
+  clauses, +12 isnāds, no violation — all new content); v368-V's intended differences 18 → **19** (al-Nadwī 115:s1 «الٓمٓ»: the Qurʾānic madda).
+  The ten E records are the next engine round's list.
+- **D · «v369-D» — TWENTY stories had no picture, not four** (the check prints the first four of its list): all of today's imports. Each has an entry now, from the
+  existing set (no new file), chosen by the story's content, no two of one level sharing one — for the owner's eye: the thin girl → dates; the Qurʾān school → the
+  writing board; at Ḥammād ibn Zayd's → the book on its stand; the deserts of the isnād → dunes and camels; behind ʿUmar on his camel → the running camel; Fāṭima's
+  jewels → the jewel; ʿUmar's horse → the horse; Abū Ḥanīfa and al-Manṣūr → the ruler's seat; the horseman at Ṭarsūs → the horse with bow and banner; the deposits →
+  the scales; in Mālik's circle → the teacher's chair; the basin and the cloth → sword and purse; seven thousand dirhams → the list and the purse; ʿAṭāʾ listens →
+  two speech bubbles; the shepherd boy → the bowl of milk; Ibrāhīm al-Taymī in prison → the closed door; «cover him with your garment» → the minaret at dawn; the
+  daughter of Saʿīd → the prayer niche; Shurayḥ rules against his son → the scales between two documents; Abū Ḥanīfa's cloak → the bolt of silk.
+- **New checks:** «v371-L — what is shown as certain is right» (the seats with their controls and switches; the DEV-side twin of the locked role test as a
+  STANDING measure — a certain role that is wrong, as a rate pin, on `roles_dev` typed bare: today's failure would have been caught in development) and «v371-L —
+  OFF switches the trained pass off».
+- **TRAIN and DEV, before (f23502e) → after — nothing today's rounds gained was undone.** The owner's ibare TRAIN (85 records, fresh runs, `v371/e4/own.sh` +
+  `gs.py`): vowel 1,597 / 1,738, ending 1,651, role 1,555 / 1,745, case 1,234 / 1,372, root 276 / 290, form 282, bāb 176 / 186, tense 271 / 274, voice 253 / 270, ṣīgha
+  259 / 273, certain-and-wrong 2 (case) + 9 (root) + 5 (form) — every figure EQUAL before and after. (The scratch gold still reads ف ت ي for أَفْتَى's family, which the
+  owner has ruled ف ت و: seven of the nine «root» misses are that gold, not the engine.) DEV `eval_typed`: bare right 427 / offered 28 / wrong 125 / silent 28 =, as
+  held 350 / 32 / 19 / 11 =; the stated word shown certain bare 16 =, as held 20 → 19 (all right both times: one right answer is «likely» now). `eval_typed_ml`: words
+  2,170 / 3,144, endings 1,806 / 2,286, certain 537 / 552, right or offered 2,568, partial endings 1,678 — all =. `eval_roles` DEV and TRAIN: the table in A1 (first
+  choice and right-or-offered rise; no role falls).
+- **Refit and gates.** The refit chain once after the last edit (19 min, exit 0): iʿrāb model 2,503 weights over 84,475 rows, held-out 65.52 / 80.64 (the two corrected
+  lines); bāb 832 roots + 86 attested, 59.9 / 81.9 =; figures top-3 23.3 =; drills 9,217 rows =; closed-class spellings =. Every `--check` gate of release.py OK (unit
+  tests, bāb, figures, closed-class, iʿrāb model, drill bank, the voice sample, i18n, canon audit). `inventory.py --write`, then `--check` OK: two iʿrāb hashes moved,
+  both today's packages (the two corrected lines); nothing on an older story. `local_gate.sh --quick` OK. The twins: nothing of `CaseEngine.claim`,
+  `SignEngine.classify` or the Qawāʿid rules was touched (the rules live in `Murib.line`'s post-pass and `Yaqin369.card`) — the five twin checks at 0.
+- **Smoke subset** (`SMOKE_ONLY`, pattern in scratch `subset_rx.txt`, opening with the negative look-ahead on «v369-T roles» / «v369-vowel»; 111 checks, one process,
+  nothing else running, 01:01–01:22 UTC): **110 PASS, 1 FAIL — «v368-ML», the bāb floor, left for the owner (B).** The nine: wave 184 «مَا» (60 / 1,057), v327 (60 /
+  1,189), v328 (10 / 518), v330 ×2 (approach 5; ism fiʿl 3 / 46), v334 (2974/1120/1), v368-V, v369-D PASS; v368-ML fails on «acc 59.9» alone. The two v371-L checks; the
+  five twins (ṣarf analyzer, OOP core, conjugator, case: claim and sign 0 / 100,630, the gauge 1,212 / 83,257 every disagreement judged; Qawāʿid 0, 45 false alarms in
+  43 of 8,139); v371-E / E2 / E3 / E4 ×5 / K / G ×2 / A / D / F / P / Q / S / T / X, v339 ×5, the v345 family with v345-D and v345-Q, v353-I ×3, v342's triage, v332 ×5,
+  v336-Sh ×9, v333 ×12, v356, v358 ×4, v359 ×2, v362 ×4, wave 180, the drill checks, the Sarf lab checks. **Not run: the whole suite, and the two locked checks** —
+  not even their non-locked halves from a scratch copy (the permission check refused the names; the rule binds): the edit inside «v369-vowel» (the probe) was read,
+  `node --check`ed, and its function is the one «v371-L — OFF …» runs.
+- **A rule for the next agent.** A post-pass that makes the engine SAY MORE (a role where it was silent) changes what the certainty table's cells hold: measure
+  «certain and wrong» on `roles_dev` bare before and after (it is a standing check now), and read `cells.py` — one impure cell names the rule. And a check that
+  asserts «this word is in no story» must find its word, not assume it: the shelf grows.
