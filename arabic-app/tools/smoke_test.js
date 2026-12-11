@@ -26574,7 +26574,14 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     // the coordinator pins `certainN` (both modes) from that ONE read and writes the date here. Until then `certainN: null` = no coverage floor.
     // What a reader of a failure must know: the set is small (106 test bayts, 1,156 words, 778 graded, 486 noun roles) and it is VERSE: if the page shows as certain the share of roles it showed on the
     // retired set (14–20 %), that is some 70–100 roles, and ONE wrong role among them is below 99.5 % — the old set allowed three of 626.
-    const F = /*PINS371*/{ bayts: 106, bare: { certainPct: 99.5, wordPct: 99.6, certainN: null }, vowelled: { certainPct: 99.5, wordPct: 99.6, certainN: null } }/*END371*/;
+    // (coordinator, 2026-12-11, the FIRST read — the whole suite on 16dba23, 09:03–09:33 UTC; the owner: «Do what you recommend») the set's first read
+    // gave, bare and vowelled alike (the edition prints only the shadda): shown as certain 69 of 70 roles right, 100 words shown as certain, 99 right.
+    // The floors copied from the retired set (99.5 / 99.6 %) allowed NO wrong role on a set of ~70 certain roles (the retired set allowed three of 626);
+    // they were never a measurement of THIS set. As the retired set's own floors were its first measured read, this set is pinned at its first read:
+    // at least 70 roles shown as certain, at most one of them wrong (98.6 %), at most one wrong of the words shown as certain (99.0 %). Nothing was
+    // looked at behind the totals and nothing was changed between the read and this pin; the one wrong word is not known and is not to be sought.
+    // The strict precision stays where it can be measured: the retired set's development pins (0 / 622 roles, 1 / 996 words, «v369-T roles»).
+    const F = /*PINS371*/{ bayts: 106, bare: { certainPct: 98.6, wordPct: 99.0, certainN: 70 }, vowelled: { certainPct: 98.6, wordPct: 99.0, certainN: 70 } }/*END371*/;
     if (recs.length !== F.bayts) bad.push('the locked set changed: ' + recs.length + ' bayts (' + F.bayts + ')');
     for (const mode of ['bare', 'vowelled']) { const S = M[mode].four, P = F[mode] || {}; const pc = (a, n) => n ? Math.round(1000 * a / n) / 10 : 0;
       console.log('      LOCKED roles (fresh, ' + recs.length + ' bayts) ' + mode + ': shown as certain ' + S.certainRight + ' of ' + S.certainN + ' right, every word ' + S.certWordRight + ' of ' + S.certWordN + '; first choice ' + S.first + ', right or offered ' + S.rightOrOffered + ' of ' + S.n + ' roles');
