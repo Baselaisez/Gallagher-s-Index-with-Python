@@ -26,9 +26,17 @@ if [ -f prototype/welcome.html ]; then cp prototype/welcome.html "$OUT/index.htm
 if [ "$VOICE" != "--app-voice" ]; then rm -rf "$OUT"/narration/*/app "$OUT/narration/app-voice.json"; fi
 # (v372-SEC) only the app: no source map, no dev file (tools, research, tests, eval data, notes) — the site is listed and checked here
 find "$OUT" -depth -type d -empty -delete; mkdir -p "$OUT"
-bad="$(cd "$OUT" && find . -type f ! -regex '\./\(index\|reader\|privacy\)\.html' ! -regex '\./\(sw\.js\|manifest\.webmanifest\)' \
-  ! -regex '\./app-[0-9a-f]\{10\}\.js' ! -regex '\./app\.js' ! -regex '\./data/[a-z][0-9]*-[0-9a-f]\{10\}\.js' ! -regex '\./icons/[a-z0-9-]*\.png' \
-  ! -regex '\./narration/.*\.\(m4a\|aac\|mp3\|ogg\|opus\|json\)' | head -20)"
-[ -z "$bad" ] || { echo "build_site.sh: files that are not the app's in $OUT:"; echo "$bad"; exit 3; }
-if [ "$QISSA_MINIFY" = "1" ]; then head -c 3 "$OUT"/app-*.js | grep -q '/\*!' || { echo "build_site.sh: app-*.js is not the minified code"; exit 3; }; fi
+bad="$(python3 - "$OUT" <<'PY'
+import os, re, sys
+ok = re.compile(r"(index|reader|privacy)\.html|sw\.js|manifest\.webmanifest|app(-[0-9a-f]{10})?\.js|data/[a-z][0-9]*-[0-9a-f]{10}\.js"
+                r"|icons/[a-z0-9-]+\.png|narration/.+\.(m4a|aac|mp3|ogg|opus|json)")
+for d, _, fs in os.walk(sys.argv[1]):
+    for f in fs:
+        rel = os.path.relpath(os.path.join(d, f), sys.argv[1]).replace(os.sep, "/")
+        if not ok.fullmatch(rel): print(rel)
+PY
+)"
+# (a file the app needs and this list lacks: add its pattern here, never a folder of tools, notes, tests, eval data or maps)
+[ -z "$bad" ] || { echo "build_site.sh: files that are not the app's in $OUT:" >&2; echo "$bad" >&2; exit 3; }
+if [ "$QISSA_MINIFY" = "1" ]; then head -c 3 "$OUT"/app-*.js | grep -q '/\*!' || { echo "build_site.sh: app-*.js is not the minified code" >&2; exit 3; }; fi
 echo "site: $OUT ($(find "$OUT" -type f | wc -l) files, $(du -sh "$OUT" | cut -f1))"

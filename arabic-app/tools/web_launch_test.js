@@ -21,7 +21,7 @@ const http = require('http'), fs = require('fs'), path = require('path'), os = r
 
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const DIST = path.resolve(__dirname, '..', 'dist');
-const newest = () => fs.readdirSync(DIST).filter(f => /^qissa-web-v\d+$/.test(f)).sort((a, b) => +b.slice(11) - +a.slice(11))[0];
+const newest = () => !fs.existsSync(DIST) ? null : fs.readdirSync(DIST).filter(f => /^qissa-web-v\d+$/.test(f)).sort((a, b) => +b.slice(11) - +a.slice(11))[0];
 const SITE = path.resolve(arg('--site', newest() ? path.join(DIST, newest()) : ''));
 if (!SITE || !fs.existsSync(path.join(SITE, 'reader.html'))) { console.error('no bundle: run python3 tools/web_release.py first'); process.exit(2); }
 const RULES = JSON.parse(fs.readFileSync(SITE + '.headers.json', 'utf8'));
