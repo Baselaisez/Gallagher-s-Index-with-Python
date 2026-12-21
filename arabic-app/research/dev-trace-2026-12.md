@@ -1743,3 +1743,23 @@ Pages run 47385588029 succeeded: v370 is live. CI is green on `0d33210` and `108
 - «I want not to disclose details of our code and development-improvement. Stealing of our development and idea has to be avoided.» — Advised: make the repository private (only he can do this). Code shipped to devices cannot be hidden, but it can be minified, with dev files kept off the site and an all-rights-reserved notice added. He was asked whether to do these three before the first upload. Note: this reverses the earlier «the repository stays public»; it is his to decide.
 
 **Waiting on people:** a new API key; the GitHub secrets (and whether the plan has SSH); the minify / notice answer; the earlier list (kanal sheets, the irab-300 focused sheet, 059#7, Colab results).
+## 2026-12-21 16:22 UTC — scheduled trace: five agents running, each with new commits; SEC started; nothing merged or pushed since 14:22
+
+**Running (all Opus high; nothing reported yet):**
+- **ENG** (/home/user/q-eng, tmp/eng372): `74e6f908` the twin inventory's round 5 (the decision's contract and kāna's gate; one reading's body not ported); `6b4c836a` the refit chain after the last engine edit (figure_feats.json moved 8 rows; every other model unchanged).
+- **STO** (/home/user/q-sto, tmp/sto372): `df7a484d` the refit chain over the new corpus — irab_model 2,515 weights over 85,811 rows, 145 texts, held-out 65.534 / 80.704; bāb 843 roots, ten shuffles 61.92 ± 0.66, top-2 83.05; figure top-3 20.4 %; the Lāmiyya probe lam:L286#3 (ه م م) went from silent to pass.
+- **OOP** (/home/user/q-oop, tmp/oop372): still at `b15ff087` (round 5 of twins); no new commit since 14:22.
+- **QWD** (/home/user/q-qwd, tmp/qwd372): `f9b9a0f5` the grammarians' vocabulary as a lexicon class (Istilah372) and two rules from the classical statements (Qawaid372); `358daf81` the page's record for the two twins.
+- **SEC** (/home/user/q-sec, tmp/sec372; started about 15:00 at the owner's «do it as how you recommend»): `53660d32` the hosted code ships minified (terser before the content hash, on by default in build_site.sh, site checked for dev files); `7d540ca5` the rights notice (LICENSE all rights reserved, third-party parts named, package.json UNLICENSED, About and privacy page in tr and en). The minified/unminified parity proof is still to come.
+
+**Landed / failed:** nothing merged or pushed since 14:22. No failure reported. The API key is still refused (401) as of the last check; no LLM call was made.
+
+**The owner said (since 14:22):**
+- On privacy: he switched the repository to private and back to public, «It is ok because downloading the app is itself reversable … After we have finished and we can tell that "This is the Qissa! No further development needed" than we can change to public.» He says he set all the GitHub secrets.
+- He has SSH; he will add `qissa-deploy.yml` to the main branch himself («I'll do it by mywself»). Advised: FTPS with the restricted account; dry run first.
+- «Tamam, ajanlar bitince haber ver and do it as how you recommend» — SEC was started for the minify and the rights notice; he is told when all agents are done and pushed.
+
+**Checked:** the repository reads as PUBLIC; `gh api` cannot read Actions secrets through the proxy (403), and a dispatch returns 404 because the deploy workflow is on no server branch yet.
+
+**Plan:** as each agent reports, merge it in /home/user/Gallagher-s-Index-with-Python; then the whole suite on the merged tree (the first read of «v372-H roles» pins its coverage), fixes, push, and tell the owner.
+**Waiting on people:** a working API key (the env var takes effect only after a session restart); Colab results; the kanal sheets; the irab-300 focused sheet; 059#7.
