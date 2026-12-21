@@ -57,6 +57,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      # (v372-SEC) the code ships minified (tools/build_site.sh → pubsplit.py → tools/minify_app.js); terser is a build tool only
+      # (BSD-2-Clause, pinned, installed outside the repository) — without it the build fails rather than upload the readable code
+      - name: terser (the minifier; build tool only)
+        run: |
+          npm i --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/terser" terser@5.51.4
+          echo "QISSA_TERSER=$RUNNER_TEMP/terser" >> "$GITHUB_ENV"
       - name: The secrets are there (names only, never values)
         env:
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
