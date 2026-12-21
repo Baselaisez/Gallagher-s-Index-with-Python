@@ -38,16 +38,12 @@ jobs:
       - name: Build the hosted copy
         env:
           PYTHONUTF8: '1'
+        # (v372-OPS) the site's assembly lives in ONE script (tools/build_site.sh): the split page + app-<hash>.js + data/*.js, the PWA
+        # shell, the privacy page, recorded narration (narration/<story>/audio/, fetched only on a story's first listen) and the
+        # entrance page as index.html — the same script builds the owner's-host bundle (tools/web_release.py, qissa-deploy.yml)
         run: |
-          cd arabic-app
-          python tools/pubsplit.py prototype/reader.html ../site
-          cp prototype/manifest.webmanifest prototype/sw.js prototype/privacy.html ../site/
-          cp -r prototype/icons ../site/icons
-          # (v349) recorded narration (narration/<story>/audio/): plain files beside the page, fetched only on a story's first listen
-          if [ -d prototype/narration ]; then cp -r prototype/narration ../site/narration; fi
-          # the front door is the entrance page (it warms the offline cache); without it, the app itself
-          if [ -f prototype/welcome.html ]; then cp prototype/welcome.html ../site/index.html; else cp ../site/reader.html ../site/index.html; fi
-          ls -la ../site ../site/data
+          bash arabic-app/tools/build_site.sh site ${{ inputs.app_voice == 'true' && '--app-voice' || '' }}
+          ls -la site site/data
       # (v349) the app's own voice: rendered HERE, at deploy time — a build product, never in git (tools/voice_app.py: the app's
       # reading of every vowel spoken by eSpeak NG, run as a tool; only the AAC audio reaches the site). Cached between runs on a
       # hash of every sent text + the tool + the pinned eSpeak; within a restored cache an unchanged chapter is not re-rendered.

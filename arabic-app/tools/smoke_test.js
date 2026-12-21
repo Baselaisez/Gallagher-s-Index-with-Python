@@ -10881,12 +10881,13 @@ if (!CHROME) {
     const cp = require('child_process'), os = require('os'), fsx = require('fs'), pathx = require('path');
     const dir = fsx.mkdtempSync(pathx.join(os.tmpdir(), 'qissa-split-'));
     const out = cp.execSync(`python3 tools/pubsplit.py prototype/reader.html "${dir}"`, { encoding: 'utf8' });
-    const page = fsx.readFileSync(pathx.join(dir, 'reader.html'), 'utf8'); const app = fsx.readFileSync(pathx.join(dir, 'app.js'), 'utf8');
+    const page = fsx.readFileSync(pathx.join(dir, 'reader.html'), 'utf8'), appName = (fsx.readdirSync(dir).find(f => /^app-[0-9a-f]{10}\.js$/.test(f)) || 'app.js'), app = fsx.readFileSync(pathx.join(dir, appName), 'utf8');   /* (v372-OPS) the code is named by its content hash */
     const files = fsx.readdirSync(pathx.join(dir, 'data')).filter(f => /^d\d+-[0-9a-f]{10}\.js$/.test(f)).sort();   /* (v341-S) the core slice; the bodies ride in b<k>-<hash>.js */
-    if (!/files=\{"app\.js": "app\.js"/.test(out)) throw new Error('the publish map starts with app.js: ' + out.split('\n').pop());
+    if (!/files=\{"app-[0-9a-f]{10}\.js": "app-[0-9a-f]{10}\.js"/.test(out)) throw new Error('the publish map starts with app-<hash>.js: ' + out.split('\n').pop());
+    if (appName !== 'app-' + require('crypto').createHash('sha256').update(app, 'utf8').digest('hex').slice(0, 10) + '.js') throw new Error('(v372-OPS) the code is named by the hash of its content: ' + appName);
     if (app.length < 3e6 || page.length > 600e3) throw new Error('the code is in app.js, the page is small: ' + app.length + ' / ' + page.length);
     if (!/__CATALOG_START__/.test(page) || /__CATALOG_START__/.test(app)) throw new Error('the catalog stays inline, out of app.js');
-    if (!/<script src="app\.js"><\/script>/.test(page)) throw new Error('the page loads app.js');
+    if (!page.includes('<script src="' + appName + '"></script>') || /src="app\.js"/.test(page)) throw new Error('the page loads its own app-<hash>.js');
     if (/<script src="data\//.test(page)) throw new Error('no data <script src> tag: the loader inserts them');
     const m = page.match(/var L=(\[[^\]]*\]);(?:window\.__qissaSlices341=.*?;)?function go\(\)/); if (!m) throw new Error('the loader list is missing');
     const L = JSON.parse(m[1]); if (JSON.stringify(L) !== JSON.stringify(files.map(f => 'data/' + f))) throw new Error('the loader lists the core data file: ' + m[1] + ' vs ' + files.join(','));
@@ -10898,7 +10899,7 @@ if (!CHROME) {
     const ids = B.flatMap(x => x[1]); if (new Set(ids).size !== ids.length || ids.length < 50) throw new Error('each story in one body slice: ' + ids.length);
     if (!/async=false/.test(page) || !/requestAnimationFrame/.test(page)) throw new Error('the loader keeps order and waits a frame');
     if (!/window\.__qissaDataReady === "function"\) window\.__qissaDataReady\(\)/.test(fsx.readFileSync(pathx.join(dir, 'data', files[files.length - 1]), 'utf8'))) throw new Error('the last data file hands off to the shell');
-    cp.execSync(`node --check "${pathx.join(dir, 'app.js')}"`);
+    cp.execSync(`node --check "${pathx.join(dir, appName)}"`);
     fsx.rmSync(dir, { recursive: true, force: true });
   });
 
@@ -19301,7 +19302,7 @@ if (!CHROME) {
       if (!/nothing stamped/.test(out)) throw new Error('the scratch build stamps nothing: ' + out.slice(-200));
       const page = fsx.readFileSync(pathx.join(www, 'index.html'), 'utf8'), named = [...new Set(page.match(/data\/[\w.-]+\.js/g) || [])], onDisk = fsx.readdirSync(pathx.join(www, 'data')).map(f => 'data/' + f);
       const missing = named.filter(n => !fsx.existsSync(pathx.join(www, n))), unnamed = onDisk.filter(n => !named.includes(n));
-      if (missing.length || unnamed.length || onDisk.length < 10 || !fsx.existsSync(pathx.join(www, 'app.js')) || !fsx.existsSync(pathx.join(www, 'icons/icon-512.png')) || fsx.existsSync(pathx.join(www, 'sw.js')))
+      if (missing.length || unnamed.length || onDisk.length < 10 || !fsx.readdirSync(www).some(f => /^app-[0-9a-f]{10}\.js$/.test(f) && page.includes('<script src="' + f + '"></script>')) || !fsx.existsSync(pathx.join(www, 'icons/icon-512.png')) || fsx.existsSync(pathx.join(www, 'sw.js')))
         throw new Error('the web assets are whole and named: ' + JSON.stringify({ missing, unnamed, n: onDisk.length }));
       const T = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.svg': 'image/svg+xml' };
       ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' }); const served = [], refused = [];
@@ -20049,7 +20050,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     const cp = require('child_process'), os = require('os'), fsx = require('fs'), pathx = require('path'), http = require('http');
     const dir = fsx.mkdtempSync(pathx.join(os.tmpdir(), 'qissa-v349-')), narr = pathx.resolve('prototype/narration');
     cp.execSync(`python3 tools/pubsplit.py prototype/reader.html "${dir}"`, { encoding: 'utf8' });
-    if (strip) { const f = pathx.join(dir, 'app.js'), js = fsx.readFileSync(f, 'utf8'), a = js.indexOf('// ================= v349'), b = js.indexOf('\nclass Listen347 {', a);
+    if (strip) { const f = pathx.join(dir, fsx.readdirSync(dir).find(n => /^app(-[0-9a-f]{10})?\.js$/.test(n))), js = fsx.readFileSync(f, 'utf8'), a = js.indexOf('// ================= v349'), b = js.indexOf('\nclass Listen347 {', a);
       if (a < 0 || b < 0) throw new Error('the v349 block is not in app.js'); fsx.writeFileSync(f, js.slice(0, a) + js.slice(b)); }   // the A side: the page without the voice
     const st = { log: [], hold: false, held: [] };
     const srv = http.createServer((q, r) => { const p = decodeURIComponent(q.url.split('?')[0]).replace(/^\/+/, '') || 'reader.html'; st.log.push(p);
@@ -20177,7 +20178,8 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (!/voice_app\.py", "--verify"/.test(rel)) throw new Error('release.py gates the app voice sample (current for its text)');
     if (!/QISSA_VOICE_BASE/.test(and) || !/copytree\(PROTO \/ "narration"/.test(and)) throw new Error('build_android.py carries narration and fetches the app voice from the hosted copy');
     const wf = ['../.github/workflows/qissa-pages.yml'].find(f => fsx.existsSync(f));
-    if (wf && (!/cp -r prototype\/narration \.\.\/site\/narration/.test(fsx.readFileSync(wf, 'utf8')) || !/voice_app\.py --out \.\.\/voice-cache/.test(fsx.readFileSync(wf, 'utf8')))) throw new Error('the Pages workflow copies prototype/narration and renders the app voice into the site');
+    const bs = fsx.existsSync('tools/build_site.sh') ? fsx.readFileSync('tools/build_site.sh', 'utf8') : '';   /* (v372-OPS) the site's assembly is one script, called by the workflow */
+    if (wf && (!/cp -r prototype\/narration "\$OUT\/narration"/.test(bs) || !/bash arabic-app\/tools\/build_site\.sh site/.test(fsx.readFileSync(wf, 'utf8')) || !/voice_app\.py --out \.\.\/voice-cache/.test(fsx.readFileSync(wf, 'utf8')))) throw new Error('the Pages workflow builds the site with tools/build_site.sh (which copies prototype/narration) and renders the app voice into the site');
     const page = fsx.readFileSync('prototype/reader.html', 'utf8'), a = page.indexOf('// ================= v349'), b = page.indexOf('\nclass Listen347 {', a);
     const kb = (b - a) / 1024;
     if (a < 0 || kb > 14) throw new Error('the v349 voice code is ' + kb.toFixed(1) + ' KB (budget 14 KB of app.js)');
@@ -21344,7 +21346,9 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
         if (!f.startsWith(dir) || !fsx.existsSync(f) || fsx.statSync(f).isDirectory()) { r.writeHead(404); r.end(); return; }
         r.writeHead(200, { 'content-type': f.endsWith('.html') ? 'text/html' : 'text/javascript', 'cache-control': 'no-store' }); fsx.createReadStream(f).pipe(r); });
       await new Promise(res => srv.listen(0, res)); srv.unref(); return { dir, srv, url: 'http://127.0.0.1:' + srv.address().port + '/reader.html' }; };
-    let rev = process.env.SMOKE_AB_BASE || cp.execSync('git log -1 --format=%H -- prototype/sw.js', { cwd: app, encoding: 'utf8' }).trim(), bReader, bTool = pathx.join(app, 'tools/pubsplit.py');
+    let rev = process.env.SMOKE_AB_BASE || cp.execSync('git log -1 --format=%H -G "const CACHE = .qissa-v" -- prototype/sw.js', { cwd: app, encoding: 'utf8' }).trim(), bReader, bTool = pathx.join(app, 'tools/pubsplit.py');
+    // (v372-OPS) the last commit that CHANGED THE STAMP (-G on the CACHE line), not the last that touched sw.js: v372-OPS edited the
+    // worker's install without a bump, and a plain `-- prototype/sw.js` would have made today's tree its own base.
     // (v371-T round 4) a build shipped without its stamp is still the release users have: tools/shipped.json lists such builds, and the
     // last of them is the base when it is LATER than the last sw.js bump (v368–v370 shipped at qissa-v481). In a shallow clone the
     // listed revision is not there and the base stays as it was.

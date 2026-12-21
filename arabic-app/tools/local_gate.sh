@@ -7,10 +7,16 @@
 # Keep it in step with qissa-ci.yml: a step added there is added here.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-echo "== validate_content (the three CI packages)"
-python3 tools/validate_content.py content/samples/wasiyyat-abi-hanifa
-python3 tools/validate_content.py content/samples/yunus-wa-al-hut
-python3 tools/validate_content.py content/user-uploads/deeds-are-by-intentions
+echo "== validate_content (EVERY package: content/samples/* and content/user-uploads/*, as tools/release.py does)"
+# (v372-OPS) CI validated 3 of 136 packages, so the Shudhūr package's 25 errors passed for weeks. Now every package; one line each,
+# the full report of a package that fails, and the gate fails after all of them have been read.
+vfail=0; vn=0
+for p in content/samples/*/ content/user-uploads/*/; do
+  vn=$((vn+1))
+  if out=$(python3 tools/validate_content.py "${p%/}" 2>&1); then :; else echo "$out"; echo "FAIL ${p%/}"; vfail=$((vfail+1)); fi
+done
+echo "validated $vn packages, $vfail failed"
+[ "$vfail" -eq 0 ]
 echo "== Python unit tests (qissa_core)"
 python3 -m unittest discover -s qissa_core/tests -t .
 echo "== build_prototype + no drift in reader.html / catalog.json"

@@ -272,7 +272,7 @@ def hosted_side(text, page_stories, tables, feats, engines):
                     ct["notes"][k] = len(h["examples"])
         lt = page_tables("\n" + late)
         consts = set(ct["consts"]) | set(lt["consts"])
-        app = (out / "app.js").read_text(encoding="utf-8")
+        app = next(iter(sorted(out.glob("app-*.js"))), out / "app.js").read_text(encoding="utf-8")   # (v372-OPS) the code is named by its hash
         asc = code_scan(app)
         miss = []
         for sid, s in page_stories.items():
