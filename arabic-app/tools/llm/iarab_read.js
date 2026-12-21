@@ -132,5 +132,11 @@ function shelfItems(limit) {
     const res = items.map(it => M.readLine(it.line || '', it.sentence || null, it.sentence ? it.i : -1));
     fs.writeFileSync(arg('--out'), JSON.stringify(res)); console.log(`read ${res.length} lines → ${arg('--out')}`); return;
   }
-  console.error('usage: iarab_read.js --extract | --parity [--limit n] [--out F] | --read IN.json --out OUT.json'); process.exit(2);
+  if (arg('--read-sentences')) {   // IN.jsonl: {id, sentence: [{full, ar}]} → OUT.jsonl: {id, claims: [readLine of every token's own line]}
+    const M = require(MOD); const out = []; let n = 0;
+    for (const l of fs.readFileSync(arg('--read-sentences'), 'utf8').split('\n')) { if (!l.trim()) continue; const d = JSON.parse(l);
+      out.push(JSON.stringify({ id: d.id, claims: d.sentence.map((t, i) => t.ar ? M.readLine(t.ar, d.sentence, i) : null) })); n++; }
+    fs.writeFileSync(arg('--out'), out.join('\n') + '\n'); console.log(`read ${n} sentences → ${arg('--out')}`); return;
+  }
+  console.error('usage: iarab_read.js --extract | --parity [--limit n] [--out F] | --read IN.json --out OUT.json | --read-sentences IN.jsonl --out OUT.jsonl'); process.exit(2);
 })().catch(e => { console.error('FAIL', e); process.exit(2); });
