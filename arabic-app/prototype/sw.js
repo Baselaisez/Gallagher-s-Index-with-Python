@@ -19,7 +19,10 @@ const CACHE = 'qissa-v483';
 // refresh — so an update re-downloads only the slices whose stories changed. The page prunes the names its build no longer
 // lists once every body is in.
 const DATA = 'qissa-data';
-const HASHED = /\/data\/[a-z]\d+-[0-9a-f]{10}\.js$/;
+// (v372-OPS) the code too: pubsplit names it by its hash (app-<10 hex>.js), so it is one of these — answered from DATA, never refreshed
+const HASHED = /\/(?:data\/[a-z]\d+|app)-[0-9a-f]{10}\.js$/;
+// the hashed files a page names (its <script src="app-…">, the loader's data/… list)
+const named = html => [...new Set([...html.matchAll(/["']((?:data\/[a-z]\d+|app)-[0-9a-f]{10}\.js)["']/g)].map(m => m[1]))];
 // (v347) a narration file heard once stays offline: the page keeps it in qissa-narration (Narr347.prime) and plays it from
 // a blob; a version bump must not delete that cache, and the worker leaves /narration/ requests to the page.
 const NARR = 'qissa-narration';
@@ -34,11 +37,20 @@ const ASSETS = [
 
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(CACHE)
-      // addAll is atomic: one 404 and nothing is cached, which is the behaviour
-      // we want — a half-cached app is worse than none.
-      .then(c => c.addAll(ASSETS))
-      .then(() => self.skipWaiting())
+    caches.keys().then(keys => {
+      // (v372-OPS) AN UPDATE IS INSTALLED WHOLE. Activating deletes the old versioned cache, and with it what the old worker had
+      // fetched there; a new page whose code was not yet stored then opened offline as a broken page (tools/web_launch_test.js:
+      // «Refused to execute script … its MIME type ('text/html')»). So when an older build is cached (an update — a first visit
+      // is warmed by the page and the entrance page as before), every hashed file the new page names (its app-<hash>.js, its
+      // data slices) is stored before this worker may take over; most are in DATA already, only the changed ones download.
+      const update = keys.some(k => /^qissa-v\d+$/.test(k) && k !== CACHE);
+      return caches.open(CACHE)
+        // addAll is atomic: one 404 and nothing is cached, which is the behaviour
+        // we want — a half-cached app is worse than none.
+        .then(c => c.addAll(ASSETS).then(() => update ? c.match('./reader.html') : null))
+        .then(r => r ? r.text() : '')
+        .then(html => caches.open(DATA).then(d => Promise.all(named(html).map(n => d.match(n).then(hit => hit || d.add(n))))));
+    }).then(() => self.skipWaiting())
   );
 });
 
@@ -46,6 +58,10 @@ self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
       .then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== DATA && k !== NARR).map(k => caches.delete(k))))
+      // (v372-OPS) the code files of older builds leave DATA (the page prunes old data slices itself, not the code)
+      .then(() => caches.open(CACHE).then(c => c.match('./reader.html')).then(r => r ? r.text() : ''))
+      .then(html => { const keep = named(html).filter(n => /^app-/.test(n)); if (!keep.length) return;
+        return caches.open(DATA).then(d => d.keys().then(ks => Promise.all(ks.filter(q => /\/app-[0-9a-f]{10}\.js$/.test(q.url) && !keep.some(n => q.url.endsWith('/' + n))).map(q => d.delete(q))))); })
       .then(() => self.clients.claim())
   );
 });
