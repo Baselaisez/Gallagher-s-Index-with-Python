@@ -15,4 +15,12 @@ The third (v371-Q):
   ``Qawaid371`` (the checks from the new feeders), one class per rule behind ``QawaidChecker``; it reads the case twin's claims and the
   sign twin's classes, and the engines with no twin through one interface (``qawaid.engines.Engines``). The check «v371-Q — the Qawāʿid
   checker's twins agree» (tools/qawaid_agree.py) compares the two ledgers line for line on every sentence of the shelf.
+
+The fourth (v372-ENG):
+
+* :mod:`.decision` — the vowelling decision's CONTRACT («one sentence, one decision»: ``DecisionKeeper``) and its typed answer; one
+  reading of a sentence — the body of ``DabtEngine.decide`` — is not ported, the page's own readings are replayed;
+* :mod:`.nasikh` — ``NasikhGate``: kāna's family, deficient or complete — the first judge inside the reading, whole, with no oracle.
+
+The check «v372-ENG — the decision's twins agree» (tools/decide_agree.py) compares both with the page.
 """
