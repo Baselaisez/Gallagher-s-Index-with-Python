@@ -35780,7 +35780,7 @@ class DabtEngine {
           /* (v372-ENG) …but never the WOMEN's nūn: the verb whose cell is «هُنَّ / أَنْتُنَّ» is built on the sukūn and keeps its nūn under every governor —
              «إذا أسند المضارع إلى نون النسوة: فإن كانت لامه واوا أو ياء سلمتا، تقول: النسوة يسرون، ويدعون، ويغزون» (Ibn ʿAqīl l. 10467); «وَأما إِلَّا أَن يعفون
              فالواو …» (Sharḥ Shudhūr l. 269). «النِّسَاءُ لَمْ يَغْزُونَ» had its nūn cut («يَغْزُوا»), «لَمْ يَرْمِينَ» came out «يَرْمِيَ». Switch: DabtEngine.niswaOff372. */
-          const niswa372 = !this.niswaOff372 && [5, 11].includes(Number((r.cell || {}).i));
+          const niswa372 = !this.niswaOff372 && !!r.niswa372 && [5, 11].includes(Number((r.cell || {}).i));   /* the mark is Analyze372's: a feminine plural stands before the verb. The letters alone do not show it — «عَسَى أَنْ يَهْدِيَنِ رَبِّي» is the nūn of wiqāya */
           if (dec.k !== "raf" && /ن$/.test(bh) && !niswa372) host = host.replace(/ُ?(ّ?)ون[ً-ٰ]*$/, "ُ$1وا").replace(/َ?(ّ?)ان[ً-ٰ]*$/, "َ$1ا").replace(/ِ?(ّ?)ين[ً-ٰ]*$/, "ِ$1ي");
         }
         else if (/[اى]$/.test(bh)) mark = "";
@@ -58045,12 +58045,12 @@ const Analyze372 = { off: false, noNiswa: false, noLam: false, noHati: false,
   NOTFEM: /^(?:ال)?(?:اموات|اوقات|اصوات|ابيات|اقوات|اثبات|نبات|ممات|ثبات|شتات|رفات|فتات|سبات|حياه|حياة|صلاه|صلاة|زكاه|زكاة|نجاه|نجاة|وفاه|وفاة|ذات|مرات|فرات|اشتات|التفات|اثبات|بيات|مات|بات|فات|هيهات|ميقات|اوقات)$/,
   femPlural(x){ if (!x) return false; const b = this.B(x.w).replace(/[أإآ]/g, "ا").replace(/^[وف](?=...)/, ""); if (this.FEMPRON.test(b)) return true; if (!(x.kind || "").startsWith("noun")) return false;
     if (this.FEM.test(b)) return true; return /ات$/.test(b) && b.replace(/^ال/, "").length >= 5 && !this.NOTFEM.test(b) && !x.enc; },
-  niswa(rows){ for (let i = 1; i < rows.length; i++) { const r = rows[i], c = r && r.cell; if (!c || !(r.kind || "").startsWith("verb") || !Array.isArray(c.also) || !/mudari|majzum|mansub/.test(String(c.tense || ""))) continue;
-      const fem = c.also.find(k => k === 5 || k === 11); if (fem === undefined || c.i === 5 || c.i === 11) continue;
+  niswa(rows){ for (let i = 1; i < rows.length; i++) { const r = rows[i], c = r && r.cell; if (!c || !(r.kind || "").startsWith("verb") || !/mudari|majzum|mansub/.test(String(c.tense || "")) || !/(ون|ين)$/.test(this.B(r.w))) continue;
+      const own = c.i === 5 || c.i === 11, fem = own ? c.i : (Array.isArray(c.also) ? c.also.find(k => k === 5 || k === 11) : undefined); if (fem === undefined) continue;
       let j = i - 1, n = 0; while (j >= 0 && n < 3 && rows[j] && (rows[j].kind || "") === "particle" && !this.FEMPRON.test(this.B(rows[j].w).replace(/[أإآ]/g, "ا"))) { j--; n++; }
       if (j < 0 || !this.femPlural(rows[j])) continue;
       if (fem === 11 && !/^(?:انتن)$/.test(this.B(rows[j].w).replace(/[أإآ]/g, "ا").replace(/^[وف]/, ""))) continue;   /* «تَرْمِينَ»: the addressed women are named by «أَنْتُنَّ» */
-      r.cell = Object.assign({}, c, { i: fem, also: [c.i].concat(c.also.filter(k => k !== fem)) }); r.niswa372 = { was: c.i, by: j }; } },
+      if (!own) r.cell = Object.assign({}, c, { i: fem, also: [c.i].concat(c.also.filter(k => k !== fem)) }); r.niswa372 = { was: c.i, by: j }; } },
   lam(rows, A0){ rows.forEach((r, i) => { if (!r || (r.kind || "") !== "noun" || r.sure || r.lemma || r.cell || r.enc) return; const w = String(r.w || "").normalize("NFC"); if (/[ً-ْ]/.test(w)) return;
       const b = this.B(w), m = b.match(/^([وف])(ل[يتنأ][ء-ي]{2,})$/); if (!m) return;
       let x = null; try { const a = A0.call(SentenceAnalyzer, m[2]); x = a && a.length === 1 ? a[0] : null; } catch (e) { x = null; }

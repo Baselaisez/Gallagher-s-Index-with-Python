@@ -25864,6 +25864,19 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (r.hati[0] !== 'verb' || r.hati[1] !== 'amr' || r.hati[2] !== 'mabni' || !/فِعْلُ أَمْرٍ/.test(r.hati[3]) || /مُضَافٌ إِلَيْهِ|مَجْرُورٌ/.test(r.hati[3]) || N(r.hati[4]) !== N('فَقَالَ هَاتِهَا') || r.hatiC.join() !== 'noun,noun') throw new Error('«هَاتِهَا»: ' + J([r.hati, r.hatiC]));
     if (r.off[0] !== 'noun|mawsula|mabni' || r.off[1] !== 'nasikh' || r.off[2] !== 'noun') throw new Error('the switches (MaEngine.off372, NasikhGate.off372, Analyze372.noHati) do not give the old page back: ' + J(r.off));
   });
+  await check('v372-ENG — the decision\'s twins agree: (1) the contract «one sentence, one decision» — the page\'s DabtEngine.decide asked, asked again, asked on a copy, asked after another engine\'s note and asked once more, on every 8th sentence of the shelf (bare and vowelled in turn), against qissa_core/core_grammar/nahw/decision.py replaying the page\'s own readings: the five answers, the rows it leaves and its counts; (2) NasikhGate.read (kāna\'s family: deficient or complete) on every row of every authored sentence, against nahw/nasikh.py with no oracle (tools/decide_page372.js → tools/decide_agree.py). ONE READING of a sentence — the body of the decision — is not twinned: it is replayed', async () => {
+    const os = require('node:os'), tmp = path.join(process.env.SMOKE_TRACE_DIR || os.tmpdir(), 'decide372-' + process.pid + '.jsonl');
+    const n = await require('./decide_page372.js').dump(page, tmp, { step: process.env.SMOKE_D372_FULL ? 1 : 8 });
+    const py = require('node:child_process').spawnSync('python3', ['tools/decide_agree.py', tmp], { cwd: path.resolve(__dirname, '..'), encoding: 'utf8', maxBuffer: 1 << 26 });
+    try { if (!process.env.SMOKE_TRACE) fs.unlinkSync(tmp); } catch (e) {}
+    if (py.status !== 0 && !(py.stdout || '').trim().startsWith('{')) throw new Error('tools/decide_agree.py: ' + (py.stderr || '').slice(-400));
+    const R = JSON.parse(py.stdout);
+    console.log(`      ${R.sentences} sentences, ${R.gate_rows} rows: the gate named ${R.gates} verbs of kāna's family, differ ${R.gate_differ} ${JSON.stringify(R.by)}; the decision: ${R.decisions} sentences (${JSON.stringify(R.modes)}), ${R.calls} calls, ${R.passes} readings replayed ${JSON.stringify(R.pass_hist)}, differ ${R.decide_differ}, states the page never read ${R.never_read}`);
+    // measured 2026-12-21 (v372-ENG): 8,139 sentences, 100,630 rows, 2,370 gates — 0 disagreements; 1,018 sentences (509 bare, 509 vowelled), 5,090 calls, 3,110 readings — 0. Pinned at 0.
+    if (R.gate_differ > 0 || R.page_err > 0 || R.sentences < 8000 || R.gates < 2300) throw new Error('the gate: differ ' + R.gate_differ + ' of ' + R.gate_rows + ' ' + JSON.stringify(R.first.slice(0, 3)));
+    if (R.decide_differ > 0 || R.never_read > 0 || R.decisions < 900) throw new Error('the decision: differ ' + R.decide_differ + ', never read ' + R.never_read + ' of ' + R.decisions + ' ' + JSON.stringify(R.first.slice(0, 3)));
+    for (const k of ['noKhabarAfter', 'lammaJawab', 'saraIla']) if (!R.by[k]) throw new Error('the shelf no longer holds a verb complete by «' + k + '»: ' + JSON.stringify(R.by));
+  });
   // <<< v372-ENG
   // >>> v371-S (Lāmiyyat al-Afʿāl)
   await check('v371-S — the ledger of the Lāmiyya: the source (199 Shamela pages, printed 23–221, its header), every anchor and ruling verbatim at its line, the statuses from the probes (every probe re-run here, its verdict unchanged), the counts pinned (applied ≥ 63, ⚠ ≤ 2, open ≤ 29), the edition and the review mark', async () => {
