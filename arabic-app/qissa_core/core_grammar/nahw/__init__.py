@@ -15,4 +15,18 @@ The third (v371-Q):
   ``Qawaid371`` (the checks from the new feeders), one class per rule behind ``QawaidChecker``; it reads the case twin's claims and the
   sign twin's classes, and the engines with no twin through one interface (``qawaid.engines.Engines``). The check «v371-Q — the Qawāʿid
   checker's twins agree» (tools/qawaid_agree.py) compares the two ledgers line for line on every sentence of the shelf.
+
+The fourth round (v372-OOP) — the reading gates the checker and the case twin consult, and the transitivity ledger:
+
+* :mod:`.idafa`   ``IdafaEngine.chain`` / ``notChain334`` / ``hasAl`` / ``isDefinite`` — the iḍāfa chain read off the rows;
+* :mod:`.shart`   ``ShartEngine.read`` and ``Murib._shart`` — the conditional frame;
+* :mod:`.taqdim`  ``TaqdimEngine.read`` — the fronting at the head of a sentence;
+* :mod:`.nasikh`  ``NasikhGate`` — kāna and her sisters, and whether the sister works;
+* :mod:`.nida`    ``NidaEngine`` — the vocative, tarkhīm and nudba;
+* :mod:`.zarf`    ``TaalluqEngine``'s ẓarf reading (``zarfBase328``, ``endVowel328``, ``timeZarf328``);
+* :mod:`.lazim`   ``LazimEngine`` — transitivity mined from the shelf's own iʿrāb lines, and the lāzim patterns.
+
+They consult the engines with no twin through :mod:`.oracle` (five questions); their tables are :mod:`.gate_tables`, generated from the
+page; :mod:`.text` holds the page's string idioms. ``qawaid.GateEngines`` serves the checker's questions from them. The check «v372-OOP —
+the reading gates' twins agree» (tools/gates_agree372.py) compares every answer on every sentence of the shelf.
 """

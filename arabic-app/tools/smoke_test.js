@@ -26282,6 +26282,27 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     const rq = rate371('the Qawāʿid checker\'s false alarms on the shelf', R.shelf_alarms, R.shelf, [45, 8139]); if (rq) throw new Error(rq + ' ' + JSON.stringify(R.shelf_by_rule));
   });
   // <<< v371-Q (the Qawāʿid checker's twins)
+  // >>> v372-OOP (the reading gates' twins)
+  await check('v372-OOP — the reading gates\' twins agree: IdafaEngine.chain / notChain334 / hasAl / isDefinite, ShartEngine.read and Murib._shart, TaqdimEngine.read, NasikhGate.family / read, NidaEngine.read / ending / tarkhim / nadb, TaalluqEngine.zarfBase328 / endVowel328 / timeZarf328 and LazimEngine (the ledger of transitivity mined from the shelf and its verdicts) against qissa_core/core_grammar/nahw/{idafa,shart,taqdim,nasikh,nida,zarf,lazim}.py (tools/gates_page372.js → tools/gates_agree372.py), answer for answer, on every authored sentence of the shelf, the checker\'s seeds and controls, the probes and wrong sentences made from the shelf', async () => {
+    const os = require('node:os'), tmp = path.join(process.env.SMOKE_TRACE_DIR || os.tmpdir(), 'gates372-' + process.pid + '.jsonl'), GP = require('./gates_page372.js');
+    await GP.dump(page, tmp, { probes: GP.PROBES(), perturb: process.env.SMOKE_G372_FULL ? 1 : 4 });
+    const py = require('node:child_process').spawnSync('python3', ['tools/gates_agree372.py', tmp], { cwd: path.resolve(__dirname, '..'), encoding: 'utf8', maxBuffer: 1 << 26 });
+    try { if (!process.env.SMOKE_TRACE) fs.unlinkSync(tmp); } catch (e) {}
+    if (py.status !== 0) throw new Error('tools/gates_agree372.py: ' + (py.stderr || '').slice(-400));
+    const R = JSON.parse(py.stdout), G = R.gate, Z = R.lazim || {}, gs = Object.keys(G).map(k => k + ' ' + G[k].n + (G[k].differ ? ' (' + G[k].differ + ' differ)' : '')).join(', ');
+    console.log(`      ${R.sentences} sentences ${JSON.stringify(R.by_kind)}, ${R.answers} answers: differ ${R.differ} (questions the page never asked ${R.oracle_miss}, page errors ${R.page_err}, rows that moved ${R.unsettled}); ${gs}`);
+    console.log(`      LazimEngine: the ledger ${Z.keys} verbs, ${Z.uses} uses; ${Z.why} lāzim verdicts ${JSON.stringify(Z.by)}, ${Z.verdicts} lemmas' counts and verdicts, ${Z.held} with the sentence held out; the gates consulted ${JSON.stringify(R.asked)}`);
+    // measured 2026-12-21 (v372-OOP): this set (every 4th shelf sentence turned wrong) 10,346 sentences, 1,518,337 answers, 0 differ. With SMOKE_G372_FULL
+    // (every shelf sentence turned wrong): the shelf 8,139 + 52 seeds + 37 controls + 83 probes + 8,139 = 16,450 sentences, 2,428,510 answers, 0 differ in every gate (chain 16,450 · notChain 201,843 · shart 16,450 · taqdim 16,450 · nasikh 201,843 · nida 315,595 · zarf
+    // 201,843 …); LazimEngine's ledger 1,972 verbs / 21,126 uses, 2,105 lāzim verdicts, 0 differ — pinned at 0 from the first run. A deliberate break
+    // shows (no step back from a rafʿ host 825, notChain without the teens 114, the surprise idha 104, the fāʾ test 374, the object's adjacency 863,
+    // kun fa-yakūn 14, the joined hamza of calling 197, the clipped name 7, a ẓarf in jarr 229, the deleted verb's object 37, the praise parenthesis 17).
+    if (R.tables.length) throw new Error('the page\'s tables and qissa_core/core_grammar/nahw/gate_tables.py part — regenerate (python3 tools/gates_agree372.py DUMP --write-tables) and port what changed: ' + R.tables.join(' | '));
+    if (R.differ > 0 || R.oracle_miss > 0 || R.page_err > 0 || R.unsettled > 0) throw new Error('the gates\' twins and the page part: ' + JSON.stringify([R.first, Z.first]).slice(0, 1400));
+    if (R.by_kind.shelf < 8000 || R.by_kind.perturbed < 2000 || R.answers < 1200000 || G.chain.nonempty < 4500 || G.shart.nonempty < 900 || G.taqdim.nonempty < 180 || G.nasikh.nonempty < 2300 || G.zarf.nonempty < 1700 || (Z.keys || 0) < 1900 || (Z.uses || 0) < 20000 || (Z.why || 0) < 1500)
+      throw new Error('under the floors: ' + JSON.stringify([R.by_kind, R.answers, G.chain.nonempty, G.shart.nonempty, G.taqdim.nonempty, G.nasikh.nonempty, G.zarf.nonempty, Z.keys, Z.uses, Z.why]));
+  });
+  // <<< v372-OOP (the reading gates' twins)
   // >>> v371-E4 (the owner's fiqh sentences, round 3 — CLAUDE.md «v371-E4»)
   await check('v371-E4 — a verb the lexicon does not hold is derived and seated (Fil371): «وَقَدْ رَجَّحُوهُ» (after قَدْ, the conjugator\'s فَعَّلَ of ر ج ح, the doers\' wāw before the pronoun), «إِذَا الْتَزَمَ الْمُقَلِّدُ» (the condition\'s seat, اِفْتَعَلَ of ل ز م) — a likely / open reading, never certain; controls: «مَا زَيْدٌ إِلَّا رَسُولٌ» (no زِيدَ), «ظَهَرَ فَسَادُ» (no فَـ + سَادَ), «وَلَوْ خَاتَمًا» (the naṣb\'s alif is no dual), Fil371.off = the page as it was', async () => {
     const r = await page.evaluate(() => { const reset = () => { DabtEngine._lex24 = null; DabtEngine._pos24 = null; Typed368._k = null; Typed368._v = null; };

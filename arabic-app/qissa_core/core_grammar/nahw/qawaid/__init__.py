@@ -18,12 +18,12 @@ sentence of the shelf, every seed and every control, ledger line for ledger line
 
 from .base import Check, Citation, Clause, Excuse, ExtraCheck, FeederCheck, Rule, clause
 from .checker import QawaidChecker
-from .engines import (Decision, EngineError, Engines, Frame, Fronting, GivenEngines, LexEntry, NidaVerdict, OracleMiss, RecordedEngines, SignClass,
+from .engines import (Decision, EngineError, Engines, Frame, Fronting, GateEngines, GivenEngines, LexEntry, NidaVerdict, OracleMiss, RecordedEngines, SignClass,
                       ZarfBase, sentence_of)
 from .model import Audit, CaseClaim, Cell, Construct, Finding, RuleVerdict, Sentence, Verdict, Word
 from .reading import Reading
 from .registry import Registry
 
 __all__ = ["Audit", "CaseClaim", "Cell", "Check", "Citation", "Clause", "Construct", "Decision", "EngineError", "Engines", "Excuse", "ExtraCheck",
-           "FeederCheck", "Finding", "Frame", "Fronting", "GivenEngines", "LexEntry", "NidaVerdict", "OracleMiss", "QawaidChecker", "Reading", "RecordedEngines",
+           "FeederCheck", "Finding", "Frame", "Fronting", "GateEngines", "GivenEngines", "LexEntry", "NidaVerdict", "OracleMiss", "QawaidChecker", "Reading", "RecordedEngines",
            "Registry", "Rule", "RuleVerdict", "Sentence", "SignClass", "Verdict", "Word", "ZarfBase", "clause", "sentence_of"]
