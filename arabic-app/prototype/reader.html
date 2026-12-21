@@ -10949,7 +10949,7 @@ class AdadEngine {
     if (!m.conj && /^(الا|إلا)$/.test(B(pv))) return { k: m.ithna ? (m.ya ? "nasb" : "raf") : null, office: m.ya ? "mustathna" : null };
     if (!m.conj && (pv.kind || "").startsWith("noun") && !pv.enc && !pv.alam && !/^(pron|ishara|mawsul|ma|man|istif-ism|shart-jazim)$/.test(pv.pk || "") && !/^[وف]?(ال|لل)/.test(B(pv)) && !/[ًٌٍ]/.test(String(pv.w || "")) && /[َُِ]$/.test(String(pv.w || "").normalize("NFC").replace(/[«»"،؛.:!؟]/g, "").replace(/ّ/g, "")) && !this._teenAt330(rows, h - 2))
       return { k: "jarr", office: "mudafIlayh" };
-    if (m.conj !== "و" && (pv.kind || "").startsWith("noun") && Murib.ruleOf(rows, h - 1) === "mubtada") return { k: "raf", office: "khabar" };
+    if (m.conj !== "و" && (pv.kind || "").startsWith("noun") && (((Murib._decidePure(rows) || {}).out || [])[h - 1] || {}).rule === "mubtada") return { k: "raf", office: "khabar" };   /* (v372-ENG) asked WITHOUT rewriting the rows: this seat is read by CaseEngine.claim (claim330), and the plain decision retyped a row under the claims (al-Nadwī 116:s2 «أَبْعَدَ»: a verb at claim 3, a noun after claim 14). One sentence's decision is one answer now (DabtEngine.decide, v372), so the copy's decision is the rows' own */
     if (m.conj) return null;
     // walk back over fronted jarr phrases (لَهُ، لَكَ، لِلْمَفْعِلِ) to the governor
     let q = h - 1, skipped = false;
@@ -15110,6 +15110,26 @@ class MaEngine {
         const LAB4 = { "النافيه": "nafiya", "النافية": "nafiya", "التميميه": "nafiya", "التميمية": "nafiya", "الكافه": "kaffa", "الكافة": "kaffa", "المصدريه": "masdariyya", "المصدرية": "masdariyya",
                        "الزائده": "zaida", "الزائدة": "zaida", "الحجازيه": "hijaziyya", "الحجازية": "hijaziyya", "الموصوله": "mawsula", "الموصولة": "mawsula", "الاستفهاميه": "istifham", "الاستفهامية": "istifham", "الشرطيه": "shartiyya", "الشرطية": "shartiyya" };
         if (LAB4[nB]) { top4(LAB4[nB], "the next word names it: the matn is speaking OF this ma, and says which one", "sonraki kelime onun adını koyuyor: metin bu mâdan SÖZ ediyor ve hangisi olduğunu söylüyor", true); fired4 = true; }
+        /* (v372-ENG) —— five frames the stories of 2026-12-10 showed (research/story-audit-triage-delta-l371.json, verdict E), each read off the
+           words around the «مَا» and leading the shortlist. Switch: MaEngine.off372.
+           (1) «بَعْدَ مَا كَانَ الْمُسْلِمُونَ …»، «بَعْدَ مَا طُعِنَ»: after the ẓarf «بَعْدَ / قَبْلَ» and before a verb it is the maṣdar-making letter — the
+               maṣdar it makes with its verb is the muḍāf ilayh (Mughnī l. 3391 «وَالثَّانِي أَن تكون مَصْدَرِيَّة وَهِي نَوْعَانِ زمانية وَغَيرهَا»);
+           (2) «فَمَا ظَهَرَ حَتَّى أَوْدَعَهَا …»: joined on, before a past verb, with «حَتَّى» + a verb closing the clause — the frame «مَا فَعَلَ حَتَّى
+               فَعَلَ»: the negation (Mughnī l. 3388 «أَحدهَا أَن تكون نَافِيَة»);
+           (3) «وَمَا عَلَيَّ مِنْ ذٰلِكَ»: «عَلَى» + a pronoun, then «مِنْ» + a demonstrative, and the clause ends — nothing is left to be a mubtadaʾ
+               but the «مَا»: the question, «what is that to me?» (Mughnī l. 3335 «أَحدهمَا الاستفهامية وَمَعْنَاهَا أَي شَيْء»);
+           (4) «فَيَسْأَلُهُ مَالِكٌ مَا مَذْهَبُكُمْ فِي هٰذَا»: after a verb of ASKING (its doer may stand between), before a noun in rafʿ annexed to a
+               pronoun — the question asked (the same line of the Mughnī);
+           (5) «يُلْقِي كُلُّ رَجُلٍ … تَحْتَ الْمِنْدِيلِ مَا مَعَهُ»: «مَعَ / عِنْدَ / لَدَى» + a pronoun after it and the clause ends there — the ẓarf can
+               only be its ṣila, and nothing stands for a negation to deny (Mughnī l. 3313 «نَاقِصَة وَهِي الموصولة نَحْو {مَا عنْدكُمْ ينْفد وَمَا عِنْد الله بَاقٍ}»). */
+        if (!fired4 && !MaEngine.off372) {
+          const ASK372 = /^[وف]?[يتنا]?سال(?:ت|وا|نا|تم)?(?:ه|ها|هم|هما|ك|كم|ني|نا)?$/, DEM372 = /^(ذلك|هذا|هذه|ذاك|تلك|ذلكم)$/;
+          if (plain4 && i > 0 && /^(بعد|قبل)$/.test(pB) && !/[ًٌٍ]/.test(pF) && strictV(i + 1)) { top4("masdariyya", "the ẓarf «بَعْدَ / قَبْلَ» stands before it and a verb after it — «after the Muslims had been …»: the maṣdar-making ma, a letter; the maṣdar it makes with its verb is the muḍāf ilayh", "önünde «بَعْدَ / قَبْلَ» zarfı, ardında fiil var — masdariyye mâ, harftir; fiiliyle te'vil edilen masdar muzâfun ileyhtir", true); fired4 = true; }
+          if (!fired4 && joined4 && strictV(i + 1) && !/^[يتنأا]/.test(nB)) { for (let k = i + 2; k <= i + 4 && k + 1 < W4; k++) { if (strictV(k)) break; if (B4(k) === "حتى" && strictV(k + 1)) { top4("nafiya", "it is joined on before a past verb, and «حَتَّى» with its verb closes the clause — «he did NOT appear until …»: the negation", "atıfla bağlanmış, ardında mâzî fiil var ve cümleyi «حَتَّى» fiiliyle kapatıyor — «… ıncaya kadar görünMEdi»: nefiy", true); fired4 = true; break; } } }
+          if (!fired4 && (joined4 || i === 0 || QAWL4.test(pB)) && /^علي(?:ه|ها|هم|هما|هن|ك|كم|كما|كن|نا)?$/.test(nB) && B4(i + 2) === "من" && DEM372.test(B4(i + 3)) && (i + 4 >= W4 || /^[وف]/.test(B4(i + 4)))) { top4("istifham", "«عَلَى» with its pronoun follows, then «مِنْ» and a demonstrative, and the clause ends — no noun is left to be the mubtadaʾ but this ma: the question, «what is that to me?»", "ardından zamiriyle «عَلَى», sonra «مِنْ» ve ism-i işâret geliyor, cümle bitiyor — mübtedâ olacak başka isim yok: istifham, «bundan bana ne?»", true); fired4 = true; }
+          if (!fired4 && plain4 && i > 0 && /ُ(هُ|هَا|كَ|كِ|كُمْ|هُمْ|نَا)$/.test(nF) && !strictV(i + 1) && (ASK372.test(pB) || (i > 1 && raf4(i - 1) && !strictV(i - 1) && ASK372.test(B4(i - 2))))) { top4("istifham", "a verb of ASKING stands before it (its doer may come between) and a noun in rafʿ annexed to a pronoun after it — the question asked: «… asks him: WHAT is your view?»", "önünde bir SORMA fiili (fâili arada olabilir), ardında zamire muzâf merfû bir isim var — sorulan soru: «… ona sorar: görüşünüz NEDİR?»", true); fired4 = true; }
+          if (!fired4 && plain4 && i > 0 && new RegExp("^(عند|مع|لدي)" + ENC4 + "$").test(nB) && i + 2 >= W4) { top4("mawsula", "a ẓarf with its pronoun follows and the clause ends there — «WHAT he has with him»: the ẓarf can only be its ṣila; nothing stands for a negation to deny", "ardından zamirli bir zarf geliyor ve cümle orada bitiyor — «yanında OLAN»: zarf ancak sıla olabilir; nefyin inkâr edeceği bir şey yok"); fired4 = true; }
+        }
         /* (v335) —— between the two terms of an annexation: «يَا شَاةَ مَا قَنَصٍ» — a muḍāf with no tanwīn before it and an indefinite in jarr
            after it: the jarr is the muḍāf's, and the ma between is the extra one (Mughnī: «مَا» الزَّائِدَةُ بَيْنَ الْمُتَضَايِفَيْنِ) */
         /* (v337) …and a DEFINITE noun in jarr after it as well: «قَبْلَ مَا الْيَوْمِ» (al-Ḥārith; al-Zawzanī «صِلَةٌ زَائِدَةٌ») — no ma gives a jarr, so the kasra is the muḍāf's */
@@ -24291,13 +24311,13 @@ class CaseEngine {
       // the indefinite manqus is SPELLED like any majrur (جَارٍ، سَاعٍ raf'
       // with an estimated damma) — where the lexicon owns the word and its
       // lemma ends in the manqus's own kasratan, the claim stands down.
-      if (/ٍ$/.test(w) && !(r.afterJarr && !(i > 0 && rows[i - 1] && /^[وف]?رب$/.test(stripAr(rows[i - 1].w || "").replace(/[^ء-ي]/g, "")))) /* (wave 174) فِي دَارٍ: behind a jarr letter the kasratān is jarr on the sound noun and on the manqūṣ alike — but رُبَّ's majrūr holds a rafʿ place (وَرُبَّ بَاقٍ) */) {
+      if (/ٍّ?$/.test(w) /* (v372-ENG) مُتَعَدٍّ: NFC writes the kasratān BEFORE the shadda, so the manqūṣ whose last letter is doubled never reached this rule (izhar-al-asrar 8:s2, 9:s1, 9:s2, 10:s1 — a khabar in rafʿ claimed jarr) */ && !(r.afterJarr && !(i > 0 && rows[i - 1] && /^[وف]?رب$/.test(stripAr(rows[i - 1].w || "").replace(/[^ء-ي]/g, "")))) /* (wave 174) فِي دَارٍ: behind a jarr letter the kasratān is jarr on the sound noun and on the manqūṣ alike — but رُبَّ's majrūr holds a rafʿ place (وَرُبَّ بَاقٍ) */) {
         // the LEXICON's citation form knows the manqus (خَالٍ، مُسْتَغْنٍ) even
         // where the rules already guessed a hollow lemma for it — ask it
         let nn = null;
         try { nn = typeof RootFinder !== "undefined" ? RootFinder.nounFromCorpus(w) : null; } catch (e) {}
         const lms = [r.lemma || "", (nn && nn.lemma) || ""].map(x => x.normalize("NFC").split(/[\s(]/)[0]);
-        if (lms.some(x => /ٍ$|ِي$/.test(x))) return null;
+        if (lms.some(x => /ٍّ?$|ِي$/.test(x))) return null;
         if (!r.lemma && !nn && /^.ا.$/.test(stripAr(w).replace(/[^ء-ي]/g, ""))) return null;
       }
       // a pronoun-tailed noun reads its case at the SEAM — matched on the
@@ -24464,7 +24484,7 @@ class CaseEngine {
       // jarr ends in the same written ـَانِ (الْإِنْسَانِ beside كِتَابَانِ), so
       // the raf'-by-alif claim is honest only where context settles it.
       if (rz.by === "huruf" && /َ[ً-ٰ]*انِ$/.test(w))
-        return r.afterJarr ? { k: "jarr" } : null;
+        return r.afterJarr && !(i > 0 && rows[i - 1] && /^[وف]?(مذ|منذ)$/.test(stripAr(rows[i - 1].w || "").replace(/[^ء-ي]/g, ""))) /* (v372-ENG) «مُنْذُ يَوْمَانِ»: after مُذْ / مُنْذُ the time may stand in rafʿ («فَيَلِيهِمَا … زَمَانٌ مُقَدَّرٌ بِالْعَدَدِ», al-Kāfiya 7:s16) — the dual's alif there is no jarr */ ? { k: "jarr" } : null;
       // …and the letters-shapes mismatched: a bare under five letters ending
       // ُونَ is no sound plural (دُونَ the zarf), and a نِ with no alif before
       // it is no dual (الْيَمَنِ) — the written last mark is the ending.
@@ -25039,6 +25059,30 @@ class NasikhGate {
     if (/^(كان|كانت|كانا|كانتا|كانوا|كن|كنت|كنا|كنتم|كنتما|كنتن|يكون|تكون|اكون|نكون|يكن|تكن|اكن|نكن|يك|تك|اك|نك)$/.test(w)) return "kana";
     return null;
   }
+  /* (v372-ENG) COMPLETE BY WHAT STANDS AFTER IT. «وَالْمُرَادُ بِالتَّامِّ: مَا يَكْتَفِي بِمَرْفُوعِهِ» (Ibn ʿAqīl l. 2690), and every one of these verbs may be complete but
+     فَتِئَ، زَالَ and لَيْسَ (l. 2691). Three frames where the letters show that nothing is left to be a khabar (the khabar of kāna is not dropped):
+       noKhabarAfter — «فَكَانَ الزَّوَاجُ»: kāna opens its clause, ONE noun in rafʿ follows (its muḍāf ilayh may follow it) and the sentence ends: «وَقَعَ», the noun its doer;
+       lammaJawab    — «فَلَمَّا أَصْبَحَ قَالَ»، «فَلَمَّا أَمْسَتْ قَالَ»: أَصْبَحَ / أَمْسَى / أَضْحَى right after «لَمَّا» and right before the PAST verb that answers it —
+                       «he entered upon the morning» (l. 2692 «{فَسُبْحَانَ اللهِ حِينَ تُمْسُونَ وَحِينَ تُصْبِحُونَ}»);
+       saraIla       — «صَارَ هٰذَا إِلَيْكِ»: ṣāra and then «إِلَى» (its marfūʿ may stand between, no manṣūb) — «passed to, came to», resting on its marfūʿ.
+     Switch: NasikhGate.off372. */
+  static tamm372(rows, i, fam){
+    if (NasikhGate.off372) return null;
+    const r = rows[i], n = rows[i + 1]; if (!r || !n) return null;
+    const F = x => String((x && x.w) || "").normalize("NFC").replace(/[«»"،؛.:!؟]/g, ""), E = x => F(x).replace(/ّ/g, "");
+    const isV = x => !!x && (x.kind || "").startsWith("verb") && !x.__kindNoun, isN = x => !!x && (x.kind || "").startsWith("noun");
+    const me = this.b(r), core = me.replace(/^[وف](?=..)/, ""), vow = x => /[ً-ْ]/.test(F(x));
+    const al = x => /^[وفبكل]?(ال|لل)/.test(this.b(x));
+    if (fam === "kana" && /^(كان|كانت)$/.test(core) && (i === 0 || core !== me) && isN(n) && !n.afterJarr && !n.enc && !/^(ma|man|mawsul|ishara|pron)$/.test(n.pk || "")) {
+      const raf = /[ٌُ]$/.test(E(n)) || (!vow(n) && al(n)); let end = i + 2;
+      while (end < rows.length && end <= i + 3 && isN(rows[end]) && !rows[end].afterJarr && /[ٍِ]$/.test(E(rows[end])) && !/^[وف]/.test(this.b(rows[end]))) end++;   /* its muḍāf ilayh */
+      if (raf && end >= rows.length) return "noKhabarAfter"; }
+    if (/^(اصبح|اصبحت|امسى|امست|اضحى|اضحت)$/.test(me) && i > 0 && /^[وف]?لما$/.test(this.b(rows[i - 1])) && isV(n) && String((n.cell || {}).tense || "") === "mazi" && !this.family(n)) return "lammaJawab";
+    if (fam === "sara" && /^(صار|صارت|يصير|تصير)$/.test(core)) { const ila = x => !!x && (x.kind || "") === "particle" && /^(الى|الي)(ه|ها|هم|هما|هن|ك|كم|كما|كن|نا)?$/.test(this.b(x));
+      const n2 = rows[i + 2];
+      if (ila(n) || (ila(n2) && isN(n) && !n.afterJarr && !/(?:ً|ًا|[ء-ي]َ)$/.test(E(n)))) return "saraIla"; }
+    return null;
+  }
   static read(rows, i){
     const r = rows[i], fam = this.family(r); if (!fam) return null;
     // a kāna-sister with nothing after it in its clause has no khabar to take — and the khabar of kāna is not dropped: it is complete (كُنْ فَيَكُونُ، ذٰلِكَ لَا يَكُونُ)
@@ -25046,6 +25090,7 @@ class NasikhGate {
     if (!n || /[.؟!؛]$/.test(String(r.w || "")) || /[.؟!؛]/.test(String(r.punct || ""))) return { fam, nasikh: false, by: "noKhabar" };
     { const me = this.b(r).replace(/^[وف]/, ""), pv = this.b(rows[i - 1]), nx = this.b(n);   /* كُنْ فَيَكُونُ: the command of creation and its answer are the complete «be», «and it is» */
       if (fam === "kana" && ((me === "يكون" && /^[وف]?كن$/.test(pv)) || (me === "كن" && /^فيكون$/.test(nx)))) return { fam, nasikh: false, by: "kunFaYakun" }; }
+    { let t372 = null; try { t372 = this.tamm372(rows, i, fam); } catch (e) { t372 = null; } if (t372) return { fam, nasikh: false, by: t372 }; }
     const cond = this.COND[fam]; if (!cond) return { fam, nasikh: true, by: "always" };
     const p = rows[i - 1], pb = this.b(p);
     if (cond === "nafy") { const ok = !!p && (p.kind || "") === "particle" && /^[وف]?(لا|ما|لم|لن|الا)$/.test(pb) && !(/^(infakka|bariha)$/.test(fam) && /^(عن|من)/.test(this.b(n)));   // انْفَكَّ عَنْ، بَرِحَ مِنْ: «parted from», complete
@@ -27128,7 +27173,9 @@ class Murib {
         "a corpus verb — " + lbl.en + (r.lemma ? " of «" + r.lemma + "»" : ""),
         "külliyat fiili — " + lbl.tr + (r.lemma ? " («" + r.lemma + "»)" : ""));
     } else if (kind.startsWith("verb") && this.kanaMadi334(r)) {   // (v334 · audit B02) أَصْبَحَ، لَيْسَ: a deficient māḍī, not «a verb, manṣūb»
-      push("فِعْلٌ مَاضٍ نَاقِصٌ", "a deficient past verb of kāna's family", "kâne ailesinden nâkıs mâzî fiil");
+      let g372 = null; try { g372 = NasikhGate.read(rows, i); } catch (e) { g372 = null; }   /* (v372-ENG) complete by what stands after it (NasikhGate.tamm372): the line says so */
+      if (g372 && g372.nasikh === false && /^(noKhabarAfter|lammaJawab|saraIla)$/.test(g372.by || "")) push("فِعْلٌ مَاضٍ تَامٌّ", "a past verb of kāna's family, COMPLETE here — it rests on its marfūʿ, its doer", "kâne ailesinden mâzî fiil, burada TÂM — merfûuyla (fâiliyle) yetinir");
+      else push("فِعْلٌ مَاضٍ نَاقِصٌ", "a deficient past verb of kāna's family", "kâne ailesinden nâkıs mâzî fiil");
     } else if (kind.startsWith("verb")) {
       push("فِعْلٌ", "a verb (by its prefix shape)", "fiil (önek şeklinden)");
     } else if (kind === "particle") {
@@ -34095,7 +34142,7 @@ class DabtEngine {
         const faSabab = (faClitic || faClitic35) && st.talab && !/^(يكون|تكون|يكن|نكون|اكون|أكون)$/.test(cw) && !(i >= 2 && out[i - 1] && out[i - 1].rule === "khabar" && /^[وف](انت|انا|هو|هي|نحن|انتم|هم|هما|انتما|انتن|هن)$/.test(bareOf(rows[i - 2]).replace(/[أإآ]/g, "ا"))) /* (wave 111) وَأَنْتَ صَحِيحٌ، فَتُكَلِّمُهُمْ: the nominal clause between the request and the fāʾ closes the request — the fāʾ joins, it does not cause */;
         const lamClitic = /^ل[يتنأآ]/.test(cw) && r.cell && !/^ل/.test(this.bare(r.cell.form || "")) /* (wave 118) لِآتِيَكَ */ && ((r.seg || []).length === 1 || ((r.seg || []).length === 2 && !!encOf(r)));   // (wave 20) لَتَخَافُكَ: verb + pronoun, the lam still a clitic
         const innaCtx = st.innaOpen || /^[وف]?(ان|إن|انه|إنه|انها|إنها|انهم|إنهم|انا|إنا|اني|إني)$/.test(pb) || ((out[i - 1] || {}).rule || "") === "innaIsm";   // (wave 20)
-        const lamAmr = lamClitic && !innaCtx && (i === 0 || st.join === i - 1 || ((rows[i - 1] || {}).kind === "particle" && !this.FUSED_PRON.test(bareOf(rows[i - 1]).replace(/[أإآ]/g, "ا")) && ((rows[i - 1] || {}).pk || "") !== "jarr" && !fused(rows[i - 1]) /* (wave 35f) مِنْكُمْ لِيُنْذِرَكُمْ: the lām of purpose */) || /^[وف][ً-ٰ]*ل[ً-ٰ]*ْ/.test(w));   // فَلْيَدْعُ: the lam of command is SAKIN after فَ/وَ; a lam of purpose never is
+        const lamAmr = lamClitic && !innaCtx && (i === 0 || st.join === i - 1 || ((rows[i - 1] || {}).kind === "particle" && !this.FUSED_PRON.test(bareOf(rows[i - 1]).replace(/[أإآ]/g, "ا")) && ((rows[i - 1] || {}).pk || "") !== "jarr" && !fused(rows[i - 1]) /* (wave 35f) مِنْكُمْ لِيُنْذِرَكُمْ: the lām of purpose */) || /^[وف][ً-ٰ]*ل[ً-ٰ]*ْ/.test(w) || !!r.lamAmr372 /* (v372-ENG) «فليتوكل» typed bare: behind the fāʾ the lām on a muḍāriʿ is the lām of command (Analyze372) */);   // فَلْيَدْعُ: the lam of command is SAKIN after فَ/وَ; a lam of purpose never is
         const softShart = /^[وف]?(لو|لولا|اذا|إذا|كلما|لما|اما|أما|لئن)$/.test(pb);
         // a five-verbs cell written WITHOUT its nun after a talab is the jawab of the request (تَقَصَّيَا نَظَرَيْكُمَا تَرَيَا): jazm by the fallen nun
         const nunDropped = /mudari/.test(t) && /(انِ|ونَ|ينَ)$/.test(String((cell || {}).form || "").normalize("NFC")) && !/ن$/.test(encOf(r) ? bw.slice(0, Math.max(0, bw.length - this.bare(encOf(r)).length)) : bw);   /* (wave 26e) the host, not the pronoun */
@@ -35730,7 +35777,11 @@ class DabtEngine {
           // no mark is written, and a raf' verdict is withdrawn as undecided rather than dressed with a nun the text does not carry
           if (cf && !/ن$/.test(bh)) { mark = ""; if (dec.k === "raf") { const h3 = this.setEnding(host, ""); res.out = h3 + (pron ? this.pron(pron, h3) : ""); res.k = "nasb"; res.src = "nahw"; res.rule = "nunDropped"; return res; } }   /* (wave 133) the dropped nūn is the ending of naṣb and of jazm alike — one written form, stated */
           // the five verbs' nasb and jazm is the nun's DELETION — the letters change, not a mark
-          if (dec.k !== "raf" && /ن$/.test(bh)) host = host.replace(/ُ?(ّ?)ون[ً-ٰ]*$/, "ُ$1وا").replace(/َ?(ّ?)ان[ً-ٰ]*$/, "َ$1ا").replace(/ِ?(ّ?)ين[ً-ٰ]*$/, "ِ$1ي");
+          /* (v372-ENG) …but never the WOMEN's nūn: the verb whose cell is «هُنَّ / أَنْتُنَّ» is built on the sukūn and keeps its nūn under every governor —
+             «إذا أسند المضارع إلى نون النسوة: فإن كانت لامه واوا أو ياء سلمتا، تقول: النسوة يسرون، ويدعون، ويغزون» (Ibn ʿAqīl l. 10467); «وَأما إِلَّا أَن يعفون
+             فالواو …» (Sharḥ Shudhūr l. 269). «النِّسَاءُ لَمْ يَغْزُونَ» had its nūn cut («يَغْزُوا»), «لَمْ يَرْمِينَ» came out «يَرْمِيَ». Switch: DabtEngine.niswaOff372. */
+          const niswa372 = !this.niswaOff372 && !!r.niswa372 && [5, 11].includes(Number((r.cell || {}).i));   /* the mark is Analyze372's: a feminine plural stands before the verb. The letters alone do not show it — «عَسَى أَنْ يَهْدِيَنِ رَبِّي» is the nūn of wiqāya */
+          if (dec.k !== "raf" && /ن$/.test(bh) && !niswa372) host = host.replace(/ُ?(ّ?)ون[ً-ٰ]*$/, "ُ$1وا").replace(/َ?(ّ?)ان[ً-ٰ]*$/, "َ$1ا").replace(/ِ?(ّ?)ين[ً-ٰ]*$/, "ِ$1ي");
         }
         else if (/[اى]$/.test(bh)) mark = "";
         else if (/و$/.test(bh)) mark = dec.k === "nasb" && cf && /و$/.test(this.bare(cf)) && !/وا$/.test(this.bare(cf)) ? "َ" : "";   /* (wave 26e) أَنْ يَدْعُوَ: the nāqiṣ wāw takes its naṣb fatḥa */
@@ -35747,6 +35798,7 @@ class DabtEngine {
         const h2 = this.setEnding(host, mark);
         res.out = h2 + (pron ? this.pron(pron, h2) : "");
         if (dec.lamFath) res.out = res.out.replace(/^([وف][ً-ٰ]*)?ل[ً-ٰ]*/, (m0, pre) => (pre || "") + "لَ");   // لَتَخَافُكَ (wave 20)
+        else if (r.fa372 && dec.k === "jazm" && !this.lamOff372) res.out = res.out.replace(/^([وف][ً-ٰ]*)ل[ً-ٰ]*/, (m0, pre) => pre + "لْ");   /* (v372-ENG) فَلْيَتَوَكَّلْ، وَلْيَكْتُبْ: typed bare behind the fāʾ / wāw, the lām that gives the jazm is the lām of command, still after them (Mughnī l. 2470 «وإسكانها بعد الْفَاء وَالْوَاو أَكثر من تحريكها») */
         res.src = res.src === "none" ? "nahw" : res.src;
         return res;
       }
@@ -57972,25 +58024,96 @@ Object.assign(L.tr, {
   T.fromLine = function (tok) { const ar = tok && tok.irab && tok.irab.ar; if (typeof ar !== "string" || this !== T) return fl0.apply(this, arguments);
     let g = FL371.get(ar); if (g === undefined) { if (FL371.size >= cap) FL371.clear(); g = fl0.call(this, tok) || null; FL371.set(ar, cpF(g)); } return cpF(g); };
   H.authored0371 = au0; T.fromLine0371 = fl0; }
-// ── v371-T · one sentence's decision, made once it is settled. The Jumla lab's reading asks DabtEngine.decide for the same rows four times
-// (Murib's line, MajazEngine and TashbihEngine under the ghosts, TartibEngine's ledger): 200–300 ms of a typed sentence's reading at 4×.
-// decide is NOT idempotent: its first call on fresh rows writes its working notes into them (__kindNoun, __mabni25, a verb re-read as a
-// noun …) and a second call reads those notes — on some sentences it answers otherwise (CLAUDE.md «v371-T, round 4»). So an answer is kept
-// only when the call left the rows exactly as it found it (every own field of every row, before and after), and handed back only while
-// the rows still are in that state: a kept answer is the answer the call would give, and skipping it skips nothing. Top-level calls only
-// (inside vowel() the sentence's context is live). A copy two levels deep is handed out. The same answer: «v371-T — one sentence's
-// decision», tools/jumla_equal.js, eval_typed and eval_roles DEV equal.
-{ const D0371 = DabtEngine.decide, KEEP = new WeakMap(); let depth = 0;
+/* ==== v372-ENG BEGIN ==== the analyzer's three late readings (each a wrapper on SentenceAnalyzer.analyze; nothing runs at load). Switches:
+   Analyze372.off (all), .noNiswa, .noLam, .noHati.
+   · THE WOMEN'S NŪN (the owner's bug «النساء لم يغزون» → «يَغْزُوا»). A defective verb writes «هُمْ» and «هُنَّ» with the same letters (يَغْزُونَ، يَدْعُونَ، يَعْفُونَ;
+     تَرْمِينَ for «أَنْتِ» and «أَنْتُنَّ»): the analyzer gives the five-verbs cell and lists the other in `cell.also`. Where the word a verb reports of — the
+     nearest noun or pronoun before it, behind its particles — is a FEMININE PLURAL (النِّسَاءُ، النِّسْوَةُ، a sound feminine plural, هُنَّ، أَنْتُنَّ، اللَّاتِي), the cell
+     is the women's: the wāw / yāʾ is the verb's own last letter and the nūn the pronoun — «إذا أسند المضارع إلى نون النسوة: فإن كانت لامه واوا أو ياء سلمتا،
+     تقول: النسوة يسرون، ويدعون، ويغزون» (Ibn ʿAqīl l. 10467); built on the sukūn (Qaṭr l. 114 «بِنَاؤُه على السّكُون … بِأَن يتَّصل بِهِ نون الْإِنَاث»). The vowelling
+     then keeps the nūn under «لَمْ / لَنْ / أَنْ» (DabtEngine.vowel, v372); after a masculine or with nothing before it the five verbs lose theirs as before.
+   · THE LĀM OF COMMAND BEHIND «فَ / وَ», TYPED BARE (the owner's bug «فليتوكل» read as a noun). The analyzer peels one «ل» off a muḍāriʿ («ليكتب») but not
+     «فل / ول»: the word is given the reading its «ل…» half has (the lexicon's own cell), and behind the FĀʾ the lām is marked the lām of command — «وَأما
+     اللَّام العاملة للجزم فَهِيَ اللَّام الْمَوْضُوعَة للطلب … وإسكانها بعد الْفَاء وَالْوَاو أَكثر من تحريكها نَحْو {فليستجيبوا لي وليؤمنوا بِي}» (Mughnī l. 2470). Behind
+     the wāw the engine's own rule decides between the command and «كَيْ» («وَلِيَعْلَمَ اللهُ»). Not touched: a word written with its vowels, a word a lexicon
+     noun owns, the women's / the emphatic nūn («ولينصرن»).
+   · «هَاتِ» WITH ITS OBJECT («فَقَالَ: هَاتِهَا» — claimed a noun in jarr). «هَاتِ» is a command VERB, not an ism fiʿl: «خلافًا للزمخشري فِي زَعمه أَنَّهُمَا من أَسمَاء
+     الْأَفْعَال وَلنَا أَنَّهُمَا يدلان على الطّلب ويقبلان الْيَاء» (Sharḥ Shudhūr l. 70). With an object pronoun on it the word is that verb and its object. */
+const Analyze372 = { off: false, noNiswa: false, noLam: false, noHati: false,
+  B: w => stripAr(String(w || "").normalize("NFC")).replace(/[^ء-ي]/g, ""),
+  FEM: /^(?:ال)?(?:نساء|نسوه|نسوة|بنات|امهات|اخوات|زوجات)$/, FEMPRON: /^(?:هن|انتن|اللاتي|اللواتي|اللائي|اللاتى|اولات)$/,
+  NOTFEM: /^(?:ال)?(?:اموات|اوقات|اصوات|ابيات|اقوات|اثبات|نبات|ممات|ثبات|شتات|رفات|فتات|سبات|حياه|حياة|صلاه|صلاة|زكاه|زكاة|نجاه|نجاة|وفاه|وفاة|ذات|مرات|فرات|اشتات|التفات|اثبات|بيات|مات|بات|فات|هيهات|ميقات|اوقات)$/,
+  femPlural(x){ if (!x) return false; const b = this.B(x.w).replace(/[أإآ]/g, "ا").replace(/^[وف](?=...)/, ""); if (this.FEMPRON.test(b)) return true; if (!(x.kind || "").startsWith("noun")) return false;
+    if (this.FEM.test(b)) return true; return /ات$/.test(b) && b.replace(/^ال/, "").length >= 5 && !this.NOTFEM.test(b) && !x.enc; },
+  niswa(rows){ for (let i = 1; i < rows.length; i++) { const r = rows[i], c = r && r.cell; if (!c || !(r.kind || "").startsWith("verb") || !/mudari|majzum|mansub/.test(String(c.tense || "")) || !/(ون|ين)$/.test(this.B(r.w))) continue;
+      const own = c.i === 5 || c.i === 11, fem = own ? c.i : (Array.isArray(c.also) ? c.also.find(k => k === 5 || k === 11) : undefined); if (fem === undefined) continue;
+      let j = i - 1, n = 0; while (j >= 0 && n < 3 && rows[j] && (rows[j].kind || "") === "particle" && !this.FEMPRON.test(this.B(rows[j].w).replace(/[أإآ]/g, "ا"))) { j--; n++; }
+      if (j < 0 || !this.femPlural(rows[j])) continue;
+      if (fem === 11 && !/^(?:انتن)$/.test(this.B(rows[j].w).replace(/[أإآ]/g, "ا").replace(/^[وف]/, ""))) continue;   /* «تَرْمِينَ»: the addressed women are named by «أَنْتُنَّ» */
+      if (!own) r.cell = Object.assign({}, c, { i: fem, also: [c.i].concat(c.also.filter(k => k !== fem)) }); r.niswa372 = { was: c.i, by: j }; } },
+  lam(rows, A0){ rows.forEach((r, i) => { if (!r || (r.kind || "") !== "noun" || r.sure || r.lemma || r.cell || r.enc) return; const w = String(r.w || "").normalize("NFC"); if (/[ً-ْ]/.test(w)) return;
+      const b = this.B(w), m = b.match(/^([وف])(ل[يتنأ][ء-ي]{2,})$/); if (!m) return;
+      let x = null; try { const a = A0.call(SentenceAnalyzer, m[2]); x = a && a.length === 1 ? a[0] : null; } catch (e) { x = null; }
+      if (!x || !(x.kind || "").startsWith("verb") || !x.cell || !x.sure || x.enc || !/^(mudari|majzum)$/.test(String(x.cell.tense || "")) || [5, 11].includes(Number(x.cell.i)) || !x.lemma) return;
+      const cf = this.B(x.cell.form), body = m[2].slice(1); if (cf !== body && cf.replace(/ن$/, "") !== body.replace(/ا$/, "") && cf.replace(/[وي]$/, "") !== body) return;   /* the letters are that cell's: whole, the five verbs' without the nūn (يقضوا), or the weak verb's cut (يدع) */
+      r.kind = "verb"; r.root = x.root; r.lemma = x.lemma; r.cell = Object.assign({}, x.cell); if (x.wazn) r.wazn = x.wazn; r.sure = true; r.fa372 = m[1]; if (m[1] === "ف") r.lamAmr372 = true; r.was372 = "noun";
+      /* what the noun reading left behind: the «muḍāf» it was called, and the «muḍāf ilayh» it made of the noun after it — that noun is the first noun after a verb */
+      r.notes = Array.isArray(x.notes) ? x.notes.map(z => Object.assign({}, z)) : [];
+      const nx = rows[i + 1]; if (nx && (nx.kind || "").startsWith("noun") && Array.isArray(nx.notes)) nx.notes = nx.notes.map(z => /^MUDAF ILAYH — in jarr/.test(String((z && z.en) || "")) ? { en: "first noun after the verb — likely the fa'il, marfu'", tr: "fiilden sonraki ilk isim — muhtemelen fâil, merfû" } : z); }); },
+  HATI: /^([وف]?)(هات|هاتي|هاتوا|هاتيا|هاتين)(ها|هم|هما|هن|ني|نا|ه)$/,
+  hati(rows){ rows.forEach((r, i) => { if (!r || (r.kind || "").startsWith("verb")) return; const b = this.B(r.w), m = b.match(this.HATI); if (!m) return;
+      if (m[3] === "ه" && rows[i + 1] && /^(ال|لل)/.test(this.B(rows[i + 1].w))) return;   /* «هَاتِهِ الْمَسْأَلَةُ»: the demonstrative of the West */
+      const form = { "هات": ["هَاتِ", 0], "هاتي": ["هَاتِي", 3], "هاتوا": ["هَاتُوا", 2], "هاتيا": ["هَاتِيَا", 1], "هاتين": ["هَاتِينَ", 5] }[m[2]];
+      r.kind = "verb"; r.lemma = "هَاتِ"; r.root = "ه ت ي"; r.cell = { tense: "amr", i: form[1], form: form[0] }; r.seg = [this.B(r.w)]; delete r.enc; delete r.wazn; if (Array.isArray(r.notes)) r.notes = r.notes.filter(z => !/mudaf ilayh/i.test(String((z && z.en) || ""))); r.sure = true; r.jamid372 = true; r.__verbSure = true; r.was372 = "noun"; }); },
+};
+{ const A0372 = SentenceAnalyzer.analyze;
+  SentenceAnalyzer.analyze = function (text) { const rows = A0372.apply(this, arguments); if (Analyze372.off || !Array.isArray(rows)) return rows;
+    try { if (!Analyze372.noHati) Analyze372.hati(rows); } catch (e) { Analyze372.err = String(e && e.message); }
+    try { if (!Analyze372.noLam) Analyze372.lam(rows, A0372); } catch (e) { Analyze372.err = String(e && e.message); }
+    try { if (!Analyze372.noNiswa) Analyze372.niswa(rows); } catch (e) { Analyze372.err = String(e && e.message); }
+    return rows; }; }
+/* ==== v372-ENG END ==== */
+// ── v372-ENG · one sentence, one decision. DabtEngine.decide writes its working notes into the rows it reads (__kindNoun, __mabni25, a verb
+// re-read as a noun with its cell moved to __vcell … — some 250 fields), and a later call READ them: on about 2 % of the shelf's sentences
+// a second call answered otherwise than the first, while Murib's line, MajazEngine, TashbihEngine and TartibEngine's ledger each ask for the
+// same sentence (CLAUDE.md «v371-T, round 4»). The ANSWER is now one:
+//   · a sentence's decision is its first reading; asked again — on the same rows or on a `{ ...row }` copy of them (the record rides on
+//     each row under a symbol key, unseen by Object.keys / JSON) — decide hands back THAT answer (a copy two levels deep): the second
+//     answer is the first, by design;
+//   · the ROWS go on as they always did: until they stand still, each later call still reads the sentence once (its notes settle, a verb
+//     is re-read as the noun it is) and throws that reading's answer away — every engine that reads a row finds it in the state it found
+//     before (the lab's later callers on the same rows, the audits' on their copies); once a reading changes no field of any row, nothing
+//     more is read;
+//   · where another engine has changed a row since (the arkān reader gives each row the word after it), the sentence is decided once
+//     more from the rows as they are, and that answer serves every caller after it.
+// Top-level calls only: inside vowel() the sentence's context is live and its own calls are its own. `DabtEngine.decide0371` is the plain
+// single reading (the checks' twin); `DabtEngine.decide.stat372()` counts kept / fresh / redone calls and readings. Switch:
+// `DabtEngine.decide.off372 = true` (the plain decide).
+// Measured and NOT taken (CLAUDE.md «v372-ENG»): one reading with decide's notes taken back before each call (the fastest: the typed
+// reading ×0.80) moves 8 of 44,400 shelf words typed bare, 4 of them to a worse class («يا ملك الغابة» a verb); the rows read at once
+// until they stand still turn one clause-maḥall verdict of the shelf's audit (its callers read COPIES and never saw the later readings);
+// the LAST reading as the answer moves 76 words.
+{ const D0372 = DabtEngine.decide, S = Symbol.for("qissa.decide372"); let depth = 0; const st = { kept: 0, fresh: 0, redo: 0, passes: 0, unsettled: 0, noRec: 0, foreign: {} };
   const val = v => v === null || typeof v !== "object" ? typeof v + ":" + String(v) : JSON.stringify(v);
-  const sig = rows => { try { return rows.map(r => r && typeof r === "object" ? Object.keys(r).map(k => k + "=" + val(r[k])).join("\u0001") : val(r)).join("\u0002"); } catch (e) { return null; } };
+  const snap = r => { const o = {}; for (const k of Object.keys(r)) o[k] = val(r[k]); return o; };
+  const same = (a, b) => { let n = 0; for (const k in a) { if (a[k] !== b[k]) return false; n++; } for (const k in b) n--; return n === 0; };
   const cp = d => { if (!d || typeof d !== "object") return d; const o = Object.assign({}, d); if (Array.isArray(d.out)) o.out = d.out.map(x => x && typeof x === "object" ? Object.assign({}, x) : x); return o; };
   DabtEngine.decide = function (rows) {
-    if (depth > 0 || this._depth361 > 0 || arguments.length !== 1 || !Array.isArray(rows) || !rows.length) { depth++; try { return D0371.apply(this, arguments); } finally { depth--; } }
-    const k = sig(rows), e = KEEP.get(rows); if (k !== null && e && e.k === k) { KEEP.hits = (KEEP.hits || 0) + 1; return cp(e.d); }
-    let d; depth++; try { d = D0371.call(this, rows); } finally { depth--; }
-    if (k !== null && sig(rows) === k) KEEP.set(rows, { k, d: cp(d) }); else KEEP.delete(rows);
-    return d; };
-  DabtEngine.decide.kept371 = () => KEEP.hits || 0; DabtEngine.decide0371 = D0371; }
+    if (depth > 0 || this._depth361 > 0 || arguments.length !== 1 || !Array.isArray(rows) || !rows.length || DabtEngine.decide.off372 || rows.some(r => !r || typeof r !== "object")) { depth++; try { return D0372.apply(this, arguments); } finally { depth--; } }
+    if (DabtEngine.decide.next372) rows.forEach((r, i) => { if (r.__next === undefined) r.__next = rows[i + 1] ? rows[i + 1].w : ""; });   /* OFF. The vowelling path gives every row the word after it (`__next`); a decision asked on its own (Murib's line) has none until the arkān reader adds it, and is then made once more. Giving it to every caller from the start was measured on the shelf (10,053 readings, one each): 11 sentences move, by the authored case 8 words better and 3 worse («يَا هَادِيَ الطَّرِيقِ») — left off until that rule is narrowed */
+    let prev = null, g = null;
+    try { prev = rows.map(snap); const recs = rows.map(r => r[S] || null), g0 = recs[0] && recs[0].g;
+      if (g0 && g0.n === rows.length && recs.every((c, i) => c && c.g === g0 && c.i === i && same(prev[i], c.post))) { if (recs[0].still) { st.kept++; return cp(g0.d); } g = g0; }
+      else if (recs.some(Boolean)) { st.redo++; if (st.trace) recs.forEach((c, i) => { if (c) for (const f of new Set([...Object.keys(prev[i]), ...Object.keys(c.post)])) if (prev[i][f] !== c.post[f]) st.foreign[f] = (st.foreign[f] || 0) + 1; }); } else st.fresh++;
+    } catch (e) { prev = null; g = null; st.noRec++; }
+    let d; depth++; try { d = D0372.call(this, rows); } finally { depth--; } st.passes++;
+    let now = null; try { now = prev && rows.every(r => r && typeof r === "object") && rows.length === prev.length ? rows.map(snap) : null; } catch (e) { now = null; }
+    if (!now) { st.unsettled++; rows.forEach(r => { if (r && typeof r === "object") delete r[S]; }); return g ? cp(g.d) : d; }
+    const still = now.every((s, i) => same(s, prev[i]));
+    if (g) st.kept++; else g = { d: cp(d), n: rows.length };   /* a later call on the same decision: the reading only moved the rows on; its answer is not used */
+    rows.forEach((r, i) => { r[S] = { g, i, post: now[i], still }; });
+    return cp(g.d); };
+  DabtEngine.decide.stat372 = () => st; DabtEngine.decide.kept371 = () => st.kept; DabtEngine.decide0371 = D0372; DabtEngine.decide.KEY372 = S; }
 // The manifest shortcut lands on #deck; honour it, and any later hash change.
 function openFromHash(){
   if (location.hash === "#deck") openDeck();

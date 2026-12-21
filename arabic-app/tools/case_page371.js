@@ -7,12 +7,13 @@
 const fs = require('fs'), path = require('path');
 const SENTENCE = ([fs0, withAr]) => fs0.map(([a, c, d]) => { const st = STORIES[a], sen = st.chapters[c].sentences[d], text = sen.tokens.map(t => t.s.full).join(' ');
       let rows = []; try { rows = SentenceAnalyzer.analyze(text); } catch (e) { return JSON.stringify({ id: st.id + ' ' + st.chapters[c].n + ':' + sen.id, err: String(e.message || e) }); }
-      /* (v371-Q) an engine the claim consults may REWRITE an analyzer row while the claims are read (DabtEngine.decide, reached through
-         AdadEngine.claim330 → Murib.ruleOf → Murib._decide: al-sira-al-nabawiyya-nadwi 116:s2, «أَبْعَدَ» verb → noun): the claims are read again
-         until the rows stand still, so every claim compared was made on the rows the twin is given (`rw` marks such a sentence) */
-      const sig = () => rows.map(r => [r.kind, r.pk, r.cell ? r.cell.tense : '', r.lemma, !!r.__kindNoun].join('|')).join('\n'); let rw = 0;
+      /* (v372-ENG) the claims are read ONCE: CaseEngine.claim rewrites no row. Until v372 an engine the claim consults did (DabtEngine.decide,
+         reached through AdadEngine.claim330 → Murib.ruleOf → Murib._decide: al-sira-al-nabawiyya-nadwi 116:s2, «أَبْعَدَ» verb → noun) and this
+         tool read the claims again until the rows stood still (v371-Q); the number's seat now asks the decision on a copy. `rw` marks a
+         sentence whose rows moved under the one read — the check fails on any. */
+      const sig = () => rows.map(r => [r.kind, r.pk, r.cell ? r.cell.tense : '', r.lemma, !!r.__kindNoun].join('|')).join('\n');
       const read = () => rows.map((_, i) => { try { return CaseEngine.claim(rows, i); } catch (e) { return { err: String(e.message || e) }; } });
-      let s0 = sig(), claims = read(); while (sig() !== s0 && rw < 3) { rw++; s0 = sig(); claims = read(); }
+      const s0 = sig(), claims = read(), rw = sig() !== s0 ? 1 : 0;
       const T = (f) => { try { return f(); } catch (e) { return { err: String(e && e.message || e).slice(0, 80) }; } };
       const pick = r => ({ w: r.w, kind: r.kind, pk: r.pk, cell: r.cell ? { tense: r.cell.tense, form: r.cell.form, gov: r.cell.gov } : null, lemma: r.lemma, root: r.root, enc: r.enc, seg: r.seg,
         afterJarr: !!r.afterJarr, fusedJarr: !!r.fusedJarr, construct: r.construct ? { letter: r.construct.letter } : null, notes: (r.notes || []).map(z => z.en || ''),

@@ -305,3 +305,29 @@ Each family lands only at 0 disagreements on the shelf.
 | teaching | `DistractorEngine` | wrong options that cannot be guessed by shape | — | — | 1 |
 | learning | `EloModel` | the learner's rating per skill (Elo / IRT-lite) and the item difficulty | — | — | 19 |
 | teaching | `Khilaf344` | the schools' disagreements shown as such | — | — | 3 |
+
+## Round 5 — the vowelling decision: its contract and its first judge (v372-ENG, 2026-12-21)
+
+The next twin named above was `Murib._decidePure` / `DabtEngine.decide`. What was built, said plainly:
+
+- **The contract, whole** — `qissa_core/core_grammar/nahw/decision.py`. The page's decision was not a function: a second call read the first
+  call's notes and could answer otherwise. v372 fixed what a decision IS (the first reading's answer; the rows go on until they stand still;
+  a row another engine changed is decided once more) and `DecisionKeeper` is that contract in Python, with `Decision` / `DecidedWord` as the
+  typed answer. Held to the page on every 8th sentence of the shelf, bare and vowelled in turn: 1,018 sentences, 6,108 calls, 3,202 readings
+  replayed — 0 disagreements in answers, rows and counts (`tools/decide_page372.js` → `tools/decide_agree.py`).
+- **One reading of a sentence is NOT ported.** The body of `DabtEngine.decide` is ~4,400 lines (1.4 MB) that write some 250 working notes into
+  the rows and consult the lexicon and about forty engines. It enters the twin as a `Reading` (the page's own readings, replayed strictly:
+  `RecordedReading`). A port is a project of its own; the order that removes recorded answers soonest is below.
+- **The first judge inside the reading, whole, no oracle** — `nahw/nasikh.py`: `NasikhGate.family` / `read` / `tamm` (kāna's family: deficient
+  or complete, with v372's three frames «complete by what stands after it»). 100,630 rows, 2,370 verbs of the family — 0 disagreements. It
+  could replace the checker's recorded `NasikhGate.read` (Round 4's table) — not wired in this round.
+- Tests: `qissa_core/tests/test_decision.py` (12). Check: «v372-ENG — the decision's twins agree», pinned at 0.
+
+Whole twins 9 → 10 (`NasikhGate`), in part 6 → 7 (`DabtEngine.decide`: the contract), none 95 → 93 of 112; six checks pinned at 0.
+
+**The next twins inside the decision, in order** (each is a pass laid over the reading or a judge it asks, small enough to port whole):
+1. `DabtEngine.kanaGate327` (the ism and the khabar by the gate — it stands on `NasikhGate`, twinned now);
+2. `DabtEngine.relabel170` (the label pass: a rule of the books restated on what the loop settled — reads `out` and the rows only);
+3. the v371 post-passes on `decide` (`Nahw371`'s seats, `Fil371`'s voice) and `Murib.officeCase` (the case twin's largest oracle);
+4. `IdafaEngine.chain` + `notChain334`, then the loop itself, family by family (the jarr letters and the iḍāfa first: 18,484 tokens).
+

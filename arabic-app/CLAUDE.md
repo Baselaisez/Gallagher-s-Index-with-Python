@@ -22323,3 +22323,115 @@ development file only — no model source. Rule recall is low by design (about o
 **Gates.** `bash tools/local_gate.sh --quick` green. Smoke subset: «v369-T roles» (it requires `eval_roles.js`, which gained three splits). **Not run:** the whole suite;
 «v372-H roles», «v371-R roles», «v369-vowel»; `eval_roles.js --split hadith372` / `locked`. `locked_vowel.jsonl`, `locked_roles371.jsonl` and the owner's TEST records were not
 opened (the owner's records and passages: by machine only, nothing printed).
+
+## v372-ENG — decide made idempotent; the women's nūn; the ten; the sign readings (2026-12-21)
+Worktree `tmp/eng372`, scratch `…/scratchpad/eng/` (PROGRESS.md; `meas.sh <tag> <reader> [o,t,m,r,s]` = the owner's ibare TRAIN through the labs + `gs.py` (the
+gold as it stands in the worktree: `content/eval/owner_sentences.jsonl`, ibare + train only — the rulings another agent is writing this week are not in it), DEV `eval_typed`,
+`eval_typed_ml`, `eval_roles --split dev --rows`, the shelf typed bare through the role check's own path (`shelf_roles.js`, `sdiff.py` = every word whose verdict, reading
+or tier moved, and every word newly certain-and-wrong); `ab.sh` = the typed reading in alternated pairs; `p9.js` = the clause audit's list). The firewall held: rules from
+the books and the ibare TRAIN records only; no `kanal` record, no TEST record, no `locked_*` file opened; «v369-vowel» and «v371-R roles» not run.
+
+**1 · `DabtEngine.decide` asked twice gives one answer.** Block «v372-ENG · one sentence, one decision» (the outermost wrapper; it replaces v371-T's memo). What the
+old page showed was a mixture: Murib keeps the FIRST answer, while every later call re-read the rows with the earlier calls' notes in them (2.2 % of 3,104 shelf
+readings answer otherwise the second time) and the rows themselves moved on under each call — on the same array in the lab, on copies in the audits. Four designs were
+built and measured against the base page with this round's rules switched off; each is exact about what it changes:
+- *one reading, decide's notes taken back before each call* (the notes «kept out of the rows» in effect; commit 165eb87f): the fastest — the typed reading ×0.80 — but
+  Murib then reads rows no later call has settled: 8 of 44,400 shelf words typed bare move, 4 to a worse class («يَا مَلِكَ الْغَابَةِ», «إِلَّا مَلَكٌ كَرِيمٌ», «وَمِلْكُ مَا يَقِفُهُ»
+  read as verbs), 2 lab readings of 600. Not taken.
+- *the LAST reading as the answer* (rows read until they stand still): 76 words move (11 right, 14 wrong) — Murib's offices have always been the first reading's. Not taken.
+- *the first reading as the answer, the rows settled at once*: the lab equal, but the audits' callers read COPIES and had never seen the later readings: one clause-maḥall
+  verdict of the shelf turns (Shudhūr 61:s2 «أَبَشَرًا مِنَّا وَاحِدًا نَتَّبِعُهُ»: the settled row is a verb, the tafsīr rule wants the fronted noun). Not taken.
+- **taken: the ANSWER is one, the rows go on as before.** A sentence's decision is its first reading; asked again — the same rows or a `{ ...row }` copy (the record
+  rides on each row under a symbol key) — decide hands back that answer. Until the rows stand still, each later call still reads the sentence once and throws that
+  reading's answer away, so every engine that reads a ROW finds it exactly as it found it before; where another engine has changed a row since (the arkān reader's
+  `__next`), the sentence is decided once more and that answer serves every caller after it. Switch `DabtEngine.decide.off372`.
+  **Proved:** «v372-ENG — one sentence, one decision» (400 sentences, six calls each against the plain decide on twin rows: the answers one, the rows equal reading by
+  reading); against the base page, rules off: the clause audit's list identical (136 of 2,623, no record in or out), `tools/jumla_equal.js` 600 lab readings — 1 differs
+  and it is better (the order panel «وَالِاسْمُ مُسْتَغْنٍ عَنِ الْفِعْلِ» the old fourth call hid), half the shelf typed bare (44,400 words) — no word moves by the decision.
+- **`tools/jumla_equal.js` had been proving nothing**: a token's `s` is an object now and the tool typed «[object Object]» 200 times (v371-T's «0 differ, the same
+  hash» was that string against itself). It reads the words again and refuses an empty sample. With real sentences its own assertion fails on the BASE page too:
+  the stepped reading and the one-shot render differ on 299 of 600 — on this round's page the same 299. Whether that is the tool's wait or the page was not established here: **for the speed agent**.
+- **Speed (measured, not what v371-T hoped):** the typed reading (200 shelf sentences through the lab's own generator, the two pages alternated, six pairs, unthrottled, load 1.1–1.5) ×0.96 ×0.81 ×0.98 ×0.96 ×0.89 ×0.93 — median **×0.94**; decide's own share ×0.92 (593 readings where the old page ran its body on 757 calls less the fourth it kept). The ×0.62 belonged to a memo keyed on the words — a design that changes what is shown. With one answer
+  and the rows as before, decide reads as often as the old page did (its fourth call was already kept); the one-reading design is the faster one (×0.80), at the price above.
+- **Workarounds removed.** The compound number's seat (`AdadEngine.seat330`, reached from `CaseEngine.claim`) asked `Murib.ruleOf` → the plain decision on the
+  analyzer's own rows — the rewrite of al-Nadwī 116:s2 «أَبْعَدَ». It asks `Murib._decidePure` (a copy) now: no claim rewrites a row. `tools/case_page371.js` reads the
+  claims ONCE (its settling pass is gone; `rw` marks a sentence whose rows moved and the check fails on any), `tools/qawaid_page371.js` audits once, and both smoke checks
+  assert it (`R.rewritten` 0 — it was 1 on the base page). The token itself now disagrees with its line as every elative the analyzer types a verb does (judged E, below).
+- **The Python twin — said plainly: the contract and one judge, not the body.** One reading of a sentence is ~4,400 lines (1.4 MB) that consult the lexicon and forty
+  engines; it is not ported. `qissa_core/core_grammar/nahw/decision.py`: `Decision` / `DecidedWord` (the typed answer), `DecisionKeeper` (the contract above, whole),
+  `Reading` (one reading, handed in), `RecordedReading` (the page's own readings replayed; a state the page never read is a `ReadingMiss`, never a guess).
+  `nahw/nasikh.py`: `NasikhGate` whole — `family`, `read`, `tamm` (kāna's family: deficient or complete) — with no oracle: the first judge inside the reading to be
+  twinned. Held to the page by `tools/decide_page372.js` → `tools/decide_agree.py`, check «v372-ENG — the decision's twins agree»: the gate on every row of every authored sentence — 100,630 rows, 2,370 verbs of the family, **0 disagreements**; the contract on every 8th sentence (509 bare, 509 vowelled), six calls each (asked, again, on a copy, a third time, after a foreign note, once more) — 6,108 calls, 3,202 readings replayed, answers, rows and counts **0 disagreements**, no state the page never read. Unit tests
+  `qissa_core/tests/test_decision.py` (12; `fixtures/decide_page.jsonl` — remake with `decide_agree.py DUMP --fixture … --every 85`). Next in the inventory, each
+  removing a recorded answer: the passes laid over the reading (`kanaGate327`, `relabel170`, the E4 / Nahw371 post-passes), then `IdafaEngine.chain`.
+
+**2 · The two bugs.** Block `/* ==== v372-ENG BEGIN … END ==== */` (`Analyze372`, three wrappers on `SentenceAnalyzer.analyze`; switches `.off`, `.noNiswa`, `.noLam`, `.noHati`).
+- **The women's nūn.** «النساء لم يغزون» came out «يَغْزُوا», «إن النساء لم يرمين» «يَرْمِيَ»: `DabtEngine.vowel` cut every final nūn of a «ـون / ـين / ـان» verb in naṣb and
+  jazm. A defective verb writes «هُمْ» and «هُنَّ» alike (the analyzer gives the five-verbs cell and lists the other in `cell.also`): where the nearest noun or pronoun
+  before the verb, behind its particles, is a FEMININE PLURAL (النِّسَاء، النِّسْوَة، a sound feminine plural, هُنَّ، أَنْتُنَّ، اللَّاتِي), the cell is the women's and the vowelling keeps
+  the nūn — «إذا أسند المضارع إلى نون النسوة: فإن كانت لامه واوا أو ياء سلمتا، تقول: النسوة يسرون، ويدعون، ويغزون» (Ibn ʿAqīl l. 10467), «وَأما إِلَّا أَن يعفون فالواو …»
+  (Sharḥ Shudhūr l. 269), built on the sukūn (Qaṭr l. 114). Controls: «الرجال لم يغزون» → «يَغْزُوا», «لم يغزون», «أنت لم ترمين» → «تَرْمِي», «هم لم يرموا»; and DEV taught one
+  more — the letters alone do not show it: «عَسَى أَنْ يَهْدِيَنِ رَبِّي» typed bare is the nūn of wiqāya (roles DEV 18:24 lost «رَبِّي» the doer until the mark asked for a
+  feminine plural). Not touched: «هن لن يدعون» → «يَدَّعُونَ» (the vowelling picks Form VIII — the base page does the same), «الرجال لن يذهبون» keeps its nūn (older).
+- **«فليتوكل» a noun.** The analyzer peels one «ل» off a muḍāriʿ but not «فل / ول»: the word is given the reading its «ل…» half has, and behind the FĀʾ the lām is the
+  lām of command, still: «وَأما اللَّام العاملة للجزم فَهِيَ اللَّام الْمَوْضُوعَة للطلب … وإسكانها بعد الْفَاء وَالْوَاو أَكثر من تحريكها نَحْو {فليستجيبوا لي وليؤمنوا بِي}» (Mughnī l.
+  2470). «وعلى الله فليتوكل المؤمنون» → «فَلْيَتَوَكَّلِ الْمُؤْمِنُونَ», jussive, «المؤمنون» its doer (it was «اسْمٌ، نَعْتٌ» and a muḍāf ilayh). Behind the wāw the engine's own rule
+  chooses between the command and «كَيْ». The noun reading's leftovers are cleared (the «muḍāf» note, the «muḍāf ilayh» of the next noun). Controls: فلسطين، فلنا،
+  فليس, a vowelled word, the emphatic nūn («ولينصرن», left as it was). Left: «فليكتب الطالب الدرس» is «فَلْيَكْتُبِ … الدَّرْسَ» with «الطالب» the doer by rule, but the trained
+  prior (Tashkil369) still writes «الطَّالِبِ» over the engine's «الطَّالِبُ» in the open tier — the arbitration's, not this rule's.
+
+**3 · The ten judged E on 2026-12-11** (`research/story-audit-triage-delta-l371.json`), each at its rule:
+- **Five «مَا»** — `MaEngine.read`, five frames leading the wave-184 cascade (switch `MaEngine.off372`): the maṣdarī after «بَعْدَ / قَبْلَ» + a verb (al-Nadwī 117:s3; and
+  tabaqat-hawl-al-muttala 1:s2 «بَعْدَ مَا طُعِنَ» with it — Mughnī l. 3391); the negation in «فَمَا ظَهَرَ حَتَّى أَوْدَعَهَا» (joined, a past verb, «حَتَّى» + a verb — l. 3388);
+  the question «وَمَا عَلَيَّ مِنْ ذٰلِكَ» («عَلَى» + a pronoun, «مِنْ» + a demonstrative, the clause ends — l. 3335; «مَا عَلَيْكَ مِنْ حِسَابِهِمْ مِنْ شَيْءٍ» stays the negation); the
+  question after a verb of ASKING («فَيَسْأَلُهُ مَالِكٌ مَا مَذْهَبُكُمْ» — l. 3335); the relative closed by its ẓarf («… مَا مَعَهُ», the clause ends — l. 3313; «مَا مَعَهُ شَيْءٌ»
+  stays the negation).
+- **Four complete verbs** — `NasikhGate.tamm372` (switch `NasikhGate.off372`), «وَالْمُرَادُ بِالتَّامِّ: مَا يَكْتَفِي بِمَرْفُوعِهِ» (Ibn ʿAqīl l. 2690; l. 2691 «وكل هذه الأفعال يجوز أن
+  تستعمل تامة إلا فتىء وزال … وليس»; l. 2692 «حِينَ تُمْسُونَ وَحِينَ تُصْبِحُونَ»): `noKhabarAfter` «فَكَانَ الزَّوَاجُ» (kāna opens its clause, one noun in rafʿ, the sentence
+  ends); `lammaJawab` «فَلَمَّا أَصْبَحَ / أَمْسَتْ قَالَ» (right after «لَمَّا», right before the past verb that answers it); `saraIla` «صَارَ هٰذَا إِلَيْكِ» (ṣāra then «إِلَى»).
+  The line says «فِعْلٌ مَاضٍ تَامٌّ … وَفَاعِلُهُ» (it said «نَاقِصٌ» for every cell-less sister). Controls: a khabar in sight («فَكَانَ الزَّوَاجُ سَعِيدًا», «أَصْبَحَ الْبَرْدُ
+  شَدِيدًا», «صَارَ الطِّينُ خَزَفًا»), a fronted khabar («أَيْنَ كَانَ الزَّوَاجُ»).
+- **«هَاتِهَا»** — `Analyze372.hati`: «هَاتِ» with an object pronoun is the command verb and its object («ويقبلان الْيَاء», Sharḥ Shudhūr l. 70), no noun in jarr.
+  «هَاتِهِ الْمَسْأَلَةُ» (the demonstrative) and bare «هَاتِ» are left.
+- **Counts (rate371 at the measured fraction):** «مَا» 60 / 1,057 → **55 / 1,057**; kāna 60 / 1,189 → **56 / 1,185** (a complete verb names no ism and leaves the measure); the ism fiʿl 3 / 46 → **2 / 45**; the other shelf audits unchanged (Sign
+  63 / 41,174, إِنَّ 19 / 1,318, Dabt endings 373 / 100,187, taʿalluq 253 / 222 / 1,351, clause maḥall 136 / 2,624 exact 23 — one more agreeing statement, the maqūl «هَاتِهَا»).
+
+**4 · The case twin's 79 sign readings — six closed, the rest sorted by their real cause.** All 79 still stood. Closed, page and `nahw/case.py` together (the claim's
+twins 0 / 100,630, the sign's 0): the manqūṣ whose kasratān stands BEFORE its shadda («مُتَعَدٍّ» ×5 — NFC order, the rule never met it; the claim stands down, as on
+«قَاضٍ»), and the dual's alif after «مُذْ / مُنْذُ» («مُنْذُ يَوْمَانِ», al-Kāfiya 7:s16 — no jarr). Not closed, because they are not the sign's: S2's other 15 are jarr
+in the letters and rafʿ / naṣb in the place (wāw rubba, the extra bāʾ and مِنْ — the claim and the line are both right: a convention of the gauge); S4's eight
+«أَمِيرُ الْمُؤْمِنِينَ» are the ANALYZER («أَمِيرُ» typed a verb, so the office is an object); the rest of S4 and S3 are the decision's office; S1 is the diptote whose
+row carries a bogus pronoun (بِدَرَاهِمَ → «هم») or no lemma (شُبْرُمَةَ، وَإِسْحٰقَ) or is typed a verb (يَزِيدَ، يَشْكُرَ، أَشْغَلَ). «فَانٍ» is typed «فَ + إِنْ».
+**The gauge:** 1,212 / 83,257 → **1,201 / 83,248** — gone 13 (the six above, the five «مَا», «بَعْدَ مَا طُعِنَ», «هَاتِهَا»), new 2, both judged E in
+`research/story-audit-triage-delta-case371.json` (`v372`): 116:s2 «أَبْعَدَ» (above) and 110:s4 «مَا» — the engine now says «حَرْفٌ مَصْدَرِيٌّ» as the line does, and the
+page's line reader takes the particle's own «مَبْنِيٌّ عَلَى السُّكُونِ» for a built noun. Four «مُتَعَدٍّ» that had agreed in jarr are silent now.
+
+**Before / after** (base = 3b46d603's page): the owner's ibare TRAIN — every figure equal (vowel 1,598 / 1,739, ending 1,632 / 1,718, role 1,556 / 1,746, case 1,217 /
+1,373, root 284 / 291, form 282 / 290, bāb 176 / 195, tense 272 / 275, voice 253 / 270, ṣīgha 259 / 274; certain-and-wrong case 2, root 2, form 5 — `gs.py`, the scorer's
+own readers on today's gold; v371-L's figures were counted on an older gold). DEV `eval_typed`: bare right 427 / offered 28 / wrong 125 / silent 28 =, as held 350 / 32 / 19 / 11 =,
+the stated word shown certain 16 (14 right) and 19 (19 right) =. `eval_typed_ml`: words 2,170 → 2,171 / 3,144, endings 1,806 → 1,807 / 2,286, certain 537 / 552 =, right or
+offered 2,568 → 2,569, partial endings 1,678 =. `eval_roles --split dev`: bare first choice 3,054 → 3,055, right or offered 3,762 =, certain roles 598 / 601 =, every certain
+word 966 / 969 =; vowelled 3,338 / 3,965 =, certain roles 869 / 874 =, every certain word 1,529 / 1,536 → 1,528 / 1,535 (one right verb is «likely» now); row for row
+(15,514 graded words) 9 move — 7 become right, none stops being right, **no word newly certain-and-wrong**. The shelf typed bare (every 4th sentence, 22,015 words): 7 move —
+5 become right, 1 stops («وَغَيْرُهَا» after «وَلِيُدَحْرِجْ» in the ʿIzzī's list of cited verbs: the noun joined to a verb is read its object — the engine's own rule, E4's known
+side effect), **no word newly certain-and-wrong**; first choice 9,630 → 9,632. «v371-L — what is shown as certain is right» passes.
+
+**Left, and why.** The decision's body is not twinned (above). The stepped / one-shot difference `jumla_equal` shows (for the owner). The typed reading is not faster.
+«يَا هَادِيَ الطَّرِيقِ» stops `__next` from being given to every caller (+8 / −3 words on the shelf). 73 of the 79 sign readings. «فليكتب الطالب» ends on the prior's
+kasra. `CaseEngine.humanCase` reads a particle's «مَبْنِيٌّ عَلَى السُّكُونِ» as a built noun (the family R2, 151 records).
+
+**Refit and gates.** `gen_irab_model.js --check` and `gen_drills.js --check` found the shipped files equal to a fresh fit, but `figure_feats.json` had moved (8 rows — the
+sentences this round's rules re-read; `train_figures.py --check` reads the stored features and cannot see that), so the refit chain was run once after the last engine
+edit (12 min under the lock, exit 0): iʿrāb model 2,503 weights over 84,475 rows, held-out 65.52 / 80.64 =; bāb 832 roots (+86 attested), ten shuffles 61.38 ± 1.08, seed 7
+59.9 / 81.9 =; figures top-3 23.3 % =; drills 9,217 rows =; only `figure_feats.json` changed. Then every `--check` gate one by one: unit tests (109), bāb, figures, closed-class
+spellings, the build (no drift), iʿrāb model, drill bank, the voice sample, i18n, canon, `inventory.py --check --files-only` — OK; `local_gate.sh --quick` OK.
+**`release.py --check` itself stops at «validate shudhur-al-dhahab» (25 errors: the Qurʾānic marks of chapters 14–45 — «ٱبتلىٓ», «يٓأيها», a segment with no form) — the
+content is as this branch found it (no file under `content/samples` was touched): for the owner of that package.**
+**The sharded suite** (`SMOKE_ONLY='^(?!v369-vowel|v371-R roles)' python3 tools/smoke_shards.py`, one hold of the lock, 16:51–17:14 UTC, load 1.3–2.8; shards 865 s, the speed
+pass 494 s): **728 of 728 checks that ran PASS**; the script's two «ran in no process» are the two locked checks the pattern leaves out (neither name is in the log) — its
+exit 1 is that. The five v372 checks pass; the twins: ṣarf analyzer, OOP core, conjugator, case (claim 0 / 100,630 read once, sign 0, the gauge 1,201 / 83,248 every
+disagreement judged), Qawāʿid (0 rewritten), and the decision's. The speed checks on a quiet machine (A/B load ×1.00, base 83abe63e): v367 the typed sentence ×1.01 (753 /
+821 ms at 4×), first reading ×0.91, clickPaint ×0.84; v358 home ×1.00, unit ×1.02; v362 open ×0.95, jump ×0.90. The locked sets were not read; the coordinator measures them.
+- **A rule for the next agent.** Before changing WHEN an engine reads the rows, ask who reads them between: the lab's callers share one array, the audits' read copies —
+  a design that is exact in one flow moved words in the other three times here. Measure both: `jumla_equal` (now on real sentences) and the audits' own lists.
+  And a `--check` gate that reads a stored intermediate (`figure_feats.json`) is not a check of the engines: regenerate it and compare.
