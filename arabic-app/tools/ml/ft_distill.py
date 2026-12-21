@@ -10,7 +10,8 @@ the gold labels the rows may teach.
 
 THE STUDENTS (pre-registered, v372 R5):
   s4  4 layers = the teacher's layers 2, 5, 8, 11 (0-based); feed-forward 1,536 of 3,072 neurons; word-piece table of rank 128
-  s6  6 layers = the teacher's layers 1, 3, 5, 7, 9, 11; feed-forward 1,024; rank 128
+  s6  6 layers = the teacher's layers 1, 3, 5, 7, 9, 11; feed-forward 896; rank 128 (amended from 1,024 before any trained student
+      existed: that file measured 30.23 MB in 8 bits, over the 30 MB target; 896 → 28.9 MB)
   (custom: --layers L --ffn F --emb-rank R --keep i,j,…). INITIALISED FROM THE TEACHER: each kept layer copied (attention whole; the
   feed-forward neurons with the largest |w_in|·|w_out| kept), the word-piece table by its truncated SVD, the position / type embeddings,
   the norms and all four heads copied.
@@ -26,7 +27,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import ft_train as F
 
 STUDENTS = {"s4": {"layers": 4, "ffn": 1536, "emb_rank": 128, "keep": [2, 5, 8, 11]},
-            "s6": {"layers": 6, "ffn": 1024, "emb_rank": 128, "keep": [1, 3, 5, 7, 9, 11]}}
+            "s6": {"layers": 6, "ffn": 896, "emb_rank": 128, "keep": [1, 3, 5, 7, 9, 11]}}
 
 
 def arch_of(A):
