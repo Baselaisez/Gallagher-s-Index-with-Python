@@ -97,7 +97,7 @@ def compare(gold_rows, preds, gold_claims=None):
                 if pv is not None: unsup[k] += 1
                 continue
             tot[k] += 1
-            if pv is None: miss[k] += 1
+            if pv is None or (k == "clause" and not set(gv) & set(pv)): miss[k] += 1   # a clause field with no subject in common says nothing
             elif same(k, gv, pv): agree[k] += 1; br[k] += 1
             else: contra[k] += 1; bad.append(k)
             if k in ("role", "case"): br[k + "_n"] += 1
