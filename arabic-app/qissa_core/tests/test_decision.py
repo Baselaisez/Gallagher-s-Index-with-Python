@@ -13,7 +13,6 @@ import unittest
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))
 import decide_agree  # noqa: E402
 
-from qissa_core.core_grammar.nahw.case import Row  # noqa: E402
 from qissa_core.core_grammar.nahw.decision import Decision, DecisionKeeper, DecisionRow, ReadingMiss, RecordedReading  # noqa: E402
 from qissa_core.core_grammar.nahw.nasikh import NasikhGate  # noqa: E402
 
@@ -36,7 +35,7 @@ def P(w, **k):
 
 
 def gate(rows, i):
-    g = GATE.read([Row(r) for r in rows], i)
+    g = GATE.read(rows, i)
     return (("nasikh" if g.nasikh else "tamm:" + g.by) if g else None)
 
 
@@ -136,7 +135,7 @@ class TestAgainstThePage(unittest.TestCase):
         for d in LINES:
             if not d.get("g"):
                 continue
-            rows = [Row(r) for r in d["rows"]]
+            rows = d["rows"]
             for i, pg in enumerate(d["gate"]):
                 mine = GATE.read(rows, i)
                 self.assertEqual(mine.as_page() if mine else None, pg, d["id"] + " #" + str(i))
@@ -169,7 +168,7 @@ class TestNasikhGate(unittest.TestCase):
 
     def test_the_switch(self):
         off = NasikhGate(frozenset(HEAD["KANA"]), tamm=False)
-        g = off.read([Row(V("فَكَانَ", pk="kana")), Row(N("الزَّوَاجُ"))], 0)
+        g = off.read([V("فَكَانَ", pk="kana"), N("الزَّوَاجُ")], 0)
         self.assertTrue(g.nasikh)
 
 

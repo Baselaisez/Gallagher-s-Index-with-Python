@@ -16,13 +16,12 @@ import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-from qissa_core.core_grammar.nahw.case import Row  # noqa: E402
 from qissa_core.core_grammar.nahw.decision import DecisionKeeper, DecisionRow, ReadingMiss, RecordedReading  # noqa: E402
 from qissa_core.core_grammar.nahw.nasikh import NasikhGate  # noqa: E402
 
 
 def gate_line(gate, d, out):
-    rows = [Row(r) for r in d["rows"]]
+    rows = d["rows"]
     for i, pg in enumerate(d["gate"]):
         out["gate_rows"] += 1
         if isinstance(pg, dict) and "err" in pg:

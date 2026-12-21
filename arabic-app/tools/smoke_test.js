@@ -25551,7 +25551,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
   });
   // >>> v362-S (speed VIII): the windowed chapter render, the chapter's display ordinal
   await check('v362 — speed: the windowed chapter render — a text of more than 80 sentences, or of 10 chapters or more, draws every chapter\'s HEAD, the opened chapter (whole chapters after it to 40 sentences) and the rest ON DEMAND; for EVERY such story: the opened chapter is node-for-node the full render\'s, the flushed page equals the full render (innerHTML and SENTENCE_FLAT\'s order), a deep link to its last sentence (jumpTo — search hits, the sentence sheet, the courses\' corpus links) draws that chapter only and opens the word; (v371-W) a deep link that opens the text in a middle chapter (and in the one before the last) draws THAT chapter alone in its task, the word open, and the whole chapters after it to 40 sentences a frame later — once they are in, the page (innerHTML, SENTENCE_FLAT\'s order) and the scroll equal the same jump with the window drawn in the task (__QISSA_JUMP371 = false, the code before v371-W); a pill draws its chapter, «continue reading» lands on the first unread sentence, a review note finds its sentence, «learn N new words» lists the same words, «Dinle» queues the whole text; a word in a chapter drawn late opens its sheet; a head scrolled near the viewport draws its chapter; the background work is not held by the chapters kept for later', async () => {
-    const J = JSON.stringify;
+    const J = JSON.stringify, REV372_ALONE = 46;   // (v372-OOP) measured 2026-12-21: 46 of 46 review notes drew their chapter alone in the task
     const r = await page.evaluate(async () => {
       const out = { stories: 0, bad: [], ids: [] }; const prem = state.premium; state.premium = true;
       const frag = (n) => { const h = storyEl.querySelector('.chapter-head[data-ch="' + n + '"]'); if (!h) return null; let s = h.outerHTML, e = h.nextElementSibling;
@@ -25625,6 +25625,25 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
         // a review note
         renderLibrary(); ReviewNotes.goto({ story: st.id, ch: last.n, sid: lastSen.id });
         if (!storyEl.querySelector('.sentence[data-id="' + lastSen.id + '"]')) bad('a review note did not find its sentence');
+        // (v372-OOP) a review note that OPENS the text draws its chapter alone in its task, as a deep link does (v371-W); once the window is in
+        // and the smooth scroll has stopped, the page (innerHTML, SENTENCE_FLAT's order) and the scroll equal the same note drawn the old way
+        // (__QISSA_REVIEW372 = false: the window drawn in the note's task)
+        for (const mc of [...new Set([st.chapters[Math.floor(st.chapters.length / 2)], st.chapters[st.chapters.length - 2]])]) {
+          const ms = mc.sentences[mc.sentences.length - 1], res = {}, seN = h => h.replace(/<span class="se-n">[^<]*<\/span>/g, '');
+          const sentOf = () => [...storyEl.querySelectorAll('.sentence')].map(e => { let h = e.previousElementSibling; while (h && !h.classList.contains('chapter-head')) h = h.previousElementSibling; return (h ? h.dataset.ch : '?') + ':' + e.dataset.id; });
+          const still = async () => { let same = 0, y = -1; for (let i = 0; i < 900 && same < 10; i++) { await new Promise(r => requestAnimationFrame(r)); const k = window.scrollY; if (k === y && !(WIN362.on && !WIN362.settled)) same++; else same = 0; y = k; } };
+          for (const off of [true, false]) {
+            window.__QISSA_REVIEW372 = off ? false : undefined; renderLibrary(); window.scrollTo(0, 0);
+            ReviewNotes.goto({ story: st.id, ch: mc.n, sid: ms.id }); const o = res[off ? 'off' : 'on'] = { task: sentOf() };
+            await still(); Object.assign(o, { y: window.scrollY, html: seN(storyEl.innerHTML), flat: flatIds(), later: sentOf() }); }
+          delete window.__QISSA_REVIEW372; const { on, off } = res, tag = ' (review note, ch ' + mc.n + ')';
+          const alone = !on.task.some(k => k.split(':')[0] !== String(mc.n)); out.revAlone = (out.revAlone || 0) + (alone ? 1 : 0); out.revN = (out.revN || 0) + 1;
+          if (!alone && JSON.stringify(on.task) !== JSON.stringify(off.task)) bad('the review note drew more than its chapter in its task, and not the window the page needs below it: ' + on.task.length + tag);
+          if (JSON.stringify(on.later) !== JSON.stringify(off.later)) bad('the window after the review note did not arrive as drawn at once: ' + on.later.length + ' vs ' + off.later.length + tag);
+          if (on.html !== off.html) bad('the page after the review note\'s window differs' + tag);
+          if (on.flat !== off.flat) bad('SENTENCE_FLAT after the review note differs' + tag);
+          if (on.y !== off.y) bad('the review note scrolled elsewhere: ' + JSON.stringify([on.y, off.y]) + tag);
+        }
         // «Dinle» queues the whole text
         renderLibrary(); openStory(st); try { startPlayAll(0); } catch (e) {} if (SENTENCE_FLAT.length !== total(st)) bad('Dinle queue ' + SENTENCE_FLAT.length + ' of ' + total(st)); stopPlayAll();
       }
@@ -25646,6 +25665,8 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (r.bad.length) throw new Error(r.bad.length + ' problems: ' + J(r.bad.slice(0, 8)));
     if (!r.settled || r.quietHeld) throw new Error('the window settles and does not hold the background work: ' + J(r));
     if (r.ioDrew !== true) throw new Error('a head near the viewport draws its chapter: ' + J(r));
+    if (!(r.revAlone >= REV372_ALONE)) throw new Error('(v372-OOP) a review note opening the text draws its chapter alone in its task: ' + r.revAlone + ' of ' + r.revN + ' notes (floor ' + REV372_ALONE + ')');
+    console.log('      (v372-OOP) review notes opening the text: ' + r.revAlone + ' of ' + r.revN + ' drew their chapter alone in the task (the rest needed the window below them at once), every one equal to the old shape once in');
   });
   await check('v362 — a chapter\'s display ordinal: ONE helper (chOrd362) prints the chapter at the pills, the heads, the player, search hits and review notes (and the courses\' cites, the recording studio); al-Nadwī\'s Sīra, numbered from 101, shows «Chapter 1 … n» (its place in the published run, = n − 100 with no gap); for EVERY other story the helper returns ch.n — what was shown before; ch.n, data-ch and every stored key unchanged', async () => {
     const J = JSON.stringify;
@@ -26379,6 +26400,27 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     const rq = rate371('the Qawāʿid checker\'s false alarms on the shelf', R.shelf_alarms, R.shelf, [45, 8139]); if (rq) throw new Error(rq + ' ' + JSON.stringify(R.shelf_by_rule));
   });
   // <<< v371-Q (the Qawāʿid checker's twins)
+  // >>> v372-OOP (the reading gates' twins)
+  await check('v372-OOP — the reading gates\' twins agree: IdafaEngine.chain / notChain334 / hasAl / isDefinite, ShartEngine.read and Murib._shart, TaqdimEngine.read, NasikhGate.family / read, NidaEngine.read / ending / tarkhim / nadb, TaalluqEngine.zarfBase328 / endVowel328 / timeZarf328 and LazimEngine (the ledger of transitivity mined from the shelf and its verdicts) against qissa_core/core_grammar/nahw/{idafa,shart,taqdim,nasikh,nida,zarf,lazim}.py (tools/gates_page372.js → tools/gates_agree372.py), answer for answer, on every authored sentence of the shelf, the checker\'s seeds and controls, the probes and wrong sentences made from the shelf', async () => {
+    const os = require('node:os'), tmp = path.join(process.env.SMOKE_TRACE_DIR || os.tmpdir(), 'gates372-' + process.pid + '.jsonl'), GP = require('./gates_page372.js');
+    await GP.dump(page, tmp, { probes: GP.PROBES(), perturb: process.env.SMOKE_G372_FULL ? 1 : 4 });
+    const py = require('node:child_process').spawnSync('python3', ['tools/gates_agree372.py', tmp], { cwd: path.resolve(__dirname, '..'), encoding: 'utf8', maxBuffer: 1 << 26 });
+    try { if (!process.env.SMOKE_TRACE) fs.unlinkSync(tmp); } catch (e) {}
+    if (py.status !== 0) throw new Error('tools/gates_agree372.py: ' + (py.stderr || '').slice(-400));
+    const R = JSON.parse(py.stdout), G = R.gate, Z = R.lazim || {}, gs = Object.keys(G).map(k => k + ' ' + G[k].n + (G[k].differ ? ' (' + G[k].differ + ' differ)' : '')).join(', ');
+    console.log(`      ${R.sentences} sentences ${JSON.stringify(R.by_kind)}, ${R.answers} answers: differ ${R.differ} (questions the page never asked ${R.oracle_miss}, page errors ${R.page_err}, rows that moved ${R.unsettled}); ${gs}`);
+    console.log(`      LazimEngine: the ledger ${Z.keys} verbs, ${Z.uses} uses; ${Z.why} lāzim verdicts ${JSON.stringify(Z.by)}, ${Z.verdicts} lemmas' counts and verdicts, ${Z.held} with the sentence held out; the gates consulted ${JSON.stringify(R.asked)}`);
+    // measured 2026-12-21 (v372-OOP): this set (every 4th shelf sentence turned wrong) 10,346 sentences, 1,518,337 answers, 0 differ. With SMOKE_G372_FULL
+    // (every shelf sentence turned wrong): the shelf 8,139 + 52 seeds + 37 controls + 83 probes + 8,139 = 16,450 sentences, 2,428,510 answers, 0 differ in every gate (chain 16,450 · notChain 201,843 · shart 16,450 · taqdim 16,450 · nasikh 201,843 · nida 315,595 · zarf
+    // 201,843 …); LazimEngine's ledger 1,972 verbs / 21,126 uses, 2,105 lāzim verdicts, 0 differ — pinned at 0 from the first run. A deliberate break
+    // shows (no step back from a rafʿ host 825, notChain without the teens 114, the surprise idha 104, the fāʾ test 374, the object's adjacency 863,
+    // kun fa-yakūn 14, the joined hamza of calling 197, the clipped name 7, a ẓarf in jarr 229, the deleted verb's object 37, the praise parenthesis 17).
+    if (R.tables.length) throw new Error('the page\'s tables and qissa_core/core_grammar/nahw/gate_tables.py part — regenerate (python3 tools/gates_agree372.py DUMP --write-tables) and port what changed: ' + R.tables.join(' | '));
+    if (R.differ > 0 || R.oracle_miss > 0 || R.page_err > 0 || R.unsettled > 0) throw new Error('the gates\' twins and the page part: ' + JSON.stringify([R.first, Z.first]).slice(0, 1400));
+    if (R.by_kind.shelf < 8000 || R.by_kind.perturbed < 2000 || R.answers < 1200000 || G.chain.nonempty < 4500 || G.shart.nonempty < 900 || G.taqdim.nonempty < 180 || G.nasikh.nonempty < 2300 || G.zarf.nonempty < 1700 || (Z.keys || 0) < 1900 || (Z.uses || 0) < 20000 || (Z.why || 0) < 1500)
+      throw new Error('under the floors: ' + JSON.stringify([R.by_kind, R.answers, G.chain.nonempty, G.shart.nonempty, G.taqdim.nonempty, G.nasikh.nonempty, G.zarf.nonempty, Z.keys, Z.uses, Z.why]));
+  });
+  // <<< v372-OOP (the reading gates' twins)
   // >>> v371-E4 (the owner's fiqh sentences, round 3 — CLAUDE.md «v371-E4»)
   await check('v371-E4 — a verb the lexicon does not hold is derived and seated (Fil371): «وَقَدْ رَجَّحُوهُ» (after قَدْ, the conjugator\'s فَعَّلَ of ر ج ح, the doers\' wāw before the pronoun), «إِذَا الْتَزَمَ الْمُقَلِّدُ» (the condition\'s seat, اِفْتَعَلَ of ل ز م) — a likely / open reading, never certain; controls: «مَا زَيْدٌ إِلَّا رَسُولٌ» (no زِيدَ), «ظَهَرَ فَسَادُ» (no فَـ + سَادَ), «وَلَوْ خَاتَمًا» (the naṣb\'s alif is no dual), Fil371.off = the page as it was', async () => {
     const r = await page.evaluate(() => { const reset = () => { DabtEngine._lex24 = null; DabtEngine._pos24 = null; Typed368._k = null; Typed368._v = null; };

@@ -22698,3 +22698,88 @@ the shelf's keys and forms, `ex.py` how the shelf wrote a form, `spanlk.py` a sp
 - **What is left**: the 29 imported spans are done (28 shelved, one left out pending the owner); al-Nadwī from chapter 132 «مبعثه» (the first
   revelation, al-ʿAlaq 96:1–5, then Khadīja and Waraqa); the engine faults above for ENG; the owner's word on the left-out span, the three
   flagged stories and the levels that moved by two (said-wa-abd-al-malik 6 → 4).
+
+## v372-OOP — the reading gates and the transitivity ledger in the OOP core; a review note's jump draws its chapter alone (2026-12-21)
+
+Why: the owner's priority (2026-12-10, again 2026-12-21) — «ML, engines and OOP engineering of the qawāʿid matter much more than embedded data»; and last
+week's carry-over: the review note's jump still drew its full window (v371-W fixed the deep link only), the v362 jump at 64 ms against its ceiling 65,
+the door's budget once failed under load. Worktree `q-oop` (tmp/oop372), scratch `…/scratchpad/v372oop/`. The engine classes another branch is changing
+this week (`DabtEngine.decide`, the women's nūn, «فليتوكل», the case twin's sign readings and its tools) were not touched; no story content was changed
+(inventory guard: 0 changed text hashes).
+
+**Part 1 — round 5 of the OOP core** (`research/oop-core-inventory-2026-12-10.md` «Round 5»; inventory: no twin 95 → **89** of 113, whole 9 → 14,
+in part 6 → 8). Chosen by weight: the next twins round 4 named, the decision engine left to its branch. Seven page engines, one class each, in
+`qissa_core/core_grammar/nahw/`:
+- `idafa.py` `IdafaReader` — `IdafaEngine.chain` / `notChain334` / `hasAl` / `isDefinite` (the iḍāfa chain; → `Chain`);
+- `shart.py` `ShartReader` — `ShartEngine.read` and `Murib._shart` (the conditional frame; → `ShartFrame`);
+- `taqdim.py` `TaqdimReader` — `TaqdimEngine.read` (→ `Fronting`); `nasikh.py` `NasikhGate` — `family` / `read` (→ `NasikhRead`);
+- `nida.py` `NidaReader` — `NidaEngine.read` / `ending` / `flat` / `tarkhim` / `nadb`; `zarf.py` `ZarfReader` — `TaalluqEngine.zarfBase328` /
+  `endVowel328` / `timeZarf328` (→ `ZarfBase`);
+- `lazim.py` `TransitivityLedger` — `LazimEngine`: the ledger MINED by the twin itself from the stories as `tools/build_prototype.py` builds them (the same
+  iʿrāb lines, not the page's ledger), `of` (a sentence held out), `transitive` / `takes_object` / `seats_object` / `ditransitive`, the lāzim patterns
+  (v326) and `lazim_why`.
+- `oracle.py` is the ONE door to engines with no twin: `GateOracle` (five questions — `RootFinder.nounFromCorpus`, the tense of `RootFinder.fromCorpus`,
+  `DabtEngine.sifaShape`, `InshaEngine.lawTamanni`, `SentenceAnalyzer.fusedJarr`), `RecordedOracle` (strict: a question the page did not ask is an
+  `OracleMiss`), `GivenOracle`; `EngineError` / `OracleMiss` are now shared with the Qawāʿid twin. `text.py`: the page's string idioms (JavaScript's `\s`,
+  `.trim()`). `gate_tables.py` is GENERATED from the page (`python3 tools/gates_agree372.py DUMP --write-tables`). `qawaid.GateEngines`: the checker's
+  `Engines` with these gates answered by the twins (the rest by any other `Engines`).
+- **Held to the page** — `tools/gates_page372.js` asks EVERY gate question on every row of every sentence (not only those the checker asks: the chain,
+  `notChain334` / `family` / `read` / the ẓarf reading at every row, the vocative on every 3-word window and on «يَا» + every noun, `tarkhim` / `nadb` of
+  every noun) and records the gates' own outside calls; `tools/gates_agree372.py` asks the twins. Check **«v372-OOP — the reading gates' twins agree»**
+  (block «>>> v372-OOP» after «<<< v371-Q»; ≈ 1 min): the shelf 8,139 + 52 seeds + 37 controls + 83 probes + every 4th shelf sentence turned wrong =
+  10,346 sentences, **1,518,337 answers, 0 differ**; `SMOKE_G372_FULL=1` (every sentence turned wrong) 16,450 sentences, 2,428,510 answers, 0;
+  LazimEngine's ledger 1,972 verbs / 21,126 uses entry for entry, 2,094 lāzim verdicts, 2,089 held-out counts, 0 differ. 0 at the first whole run;
+  pinned at 0 (0 page errors, 0 questions never asked, the tables equal, floors). Every census branch reached. A deliberate break shows (no step back
+  from a rafʿ host 825, the teens 114, the surprise idhā 104, the fāʾ 374, the object's adjacency 863, kun fa-yakūn 14, the joined hamza of calling 197,
+  the clipped name 7, a ẓarf in jarr 229, the deleted verb's object 37, the praise parenthesis 17). Unit tests `qissa_core/tests/test_gates.py` (12;
+  `fixtures/gates_page.jsonl` — remake: `node tools/gates_page372.js F --perturb && python3 tools/gates_agree372.py F --fixture qissa_core/tests/fixtures/gates_page.jsonl`).
+- Found, reproduced (not changed): `ShartEngine.read` gives a verb with no segment list the lām of the answer (`/^لَ?$/` on an empty first segment).
+- **Next** (the Round 5 list): `Murib._decidePure` / `DabtEngine.decide` once its branch lands; `RootFinder.nounFromCorpus` / `fromCorpus` (the gates'
+  most-asked outside question); `Murib.doerSlot334`; the case twin's remaining oracle fields; swapping `GateEngines` into the checker's own agreement run
+  needs `tools/qawaid_page371.js` (another branch this week) to record the gates' five oracle answers.
+
+**Part 2 — speed, the same output** (reader.html: rendering code only; scratch `…/v372oop/speed/`: `speed.js` the timings, `equal.js` the
+proof, `prof.js` / `trace.js` / `doorprof.js` the profiles).
+- **A review note's jump draws its chapter alone** (`ReviewNotes.goto`, the shape v371-W left): a note that OPENS the text sets `WIN362.alone` as
+  a deep link does — its chapter in the note's task, the chapters after it in the window's `more` frames; were the page then too short to centre
+  the sentence (the smooth scroll would stop at the bottom), the rest of the window is drawn first (`WIN362.fill`, measured before the scroll).
+  `__QISSA_REVIEW372 === false` keeps the old shape. At 4× (best of 7 per page, 6 fresh pages a side, 1-min load 1.0–1.1): **103–115 ms → 36–42 ms**
+  (median 113.5 → 37, ×0.33).
+- **The deep link's own work trimmed** (the v362 jump): a word's role colour and ghost pill are kept by its iʿrāb line (`role372` / `ghost372`:
+  `RoleEngine.of` and `TaqdirEngine.fromLine` read that one string; the engines untouched), the header's word count by the body it was counted
+  from (`VOCAB372`). Same pages: **44–57 → 42–54 ms** (median 50 → 46.5); by the check's own A/B (base 83abe63e, 3 pairs, load ×1.00) **jump 40 / 45
+  ×0.89 ≤ 65** (last week 64 against 65). What remains is the forced layout of the 128 heads and the pill row in `scrollIntoView` (style 9 + layout
+  31 ms of 64 in a trace) and `closeSheet`'s read of the sheet's scroll (4 + 4 ms) — both part of what the page draws or remembers; left.
+- **Proof of sameness** (`equal.js`: HEAD's page, the new page with the switch off, the new page; every windowed story — every chapter of the
+  Sīra, seven spread chapters of the rest — first and last sentence; waited until the window, the observer and the smooth scroll were still):
+  innerHTML, SENTENCE_FLAT's order, scrollY, the target's top, the review form, the focused element, the word sheet's innerHTML — review notes
+  182 links (review mode on, 162 drew fewer sentences in the task) **0 differ**; review mode off 120, 0; at a 2,400-px viewport 60 (the fill path
+  4 times), 0; deep links (jumpTo, the word sheet open) 182 and 60 at 2,400 px, 0. Smoke: «v362 — the windowed chapter render» now also opens a
+  review note in a middle chapter and the one before the last of every windowed story — its chapter alone in the task (46 of 46), and once the
+  window is in and the scroll still, the page, the order and the scroll = the same note with `__QISSA_REVIEW372 = false` (pinned: ≥ 46 alone).
+- **The door** (v341, budget 1,800 ms): alone at 4× it is 610–907 ms (profile 878 / 907; A/B 610–693) — the JavaScript is 23 % of it (the
+  rest: parsing and compiling the code, layout, paint); the failure last week was the machine (v362-S: one run read 2.6–3.3 s with five browser
+  jobs). A kept sort of the shelf by level (the door sorts the catalog, then the shelf, then the rows) was tried and dropped: not measurable
+  within the noise (±50 ms over 3 pairs). Nothing of the door changed; the budget is unchanged.
+
+**Gate (2026-12-21, this tree).** Unit tests 109 OK (`test_gates.py` 12 new); the inventory guard: 0 text hashes changed, nothing removed. The whole
+suite by shards with the locked sets left out (`SMOKE_ONLY='^(?!v369-vowel|v371-R roles|v372-H roles)'`, 17:26–17:49 UTC, the lock held, load 1.6–2.7):
+**725 checks, 724 pass, 1 FAIL** — «v365-A — Shudhūr chapters 8–69 … appended» («chapter 16 / 20 / 34 / 45 changed»): the v372-OPS re-derivation of
+that package's bare forms and segments (ffcf5473, before this branch) against the check's byte-for-byte snapshot; not this work — and the two
+«ran in no process» lines are the two locked checks the filter leaves out (630 «v369-vowel», 725 «v371-R roles»). The suite ran on the page with
+the dropped sort still in it; the page committed is byte-for-byte the one the proofs and the timings above were made on. The speed checks
+PASS in the speed pass: v341's door 546 ms (budget 1,800), v362's A/B jump 41 / 46 ×0.96 ≤ 65 (open 19 / 24, synJump 89 / 100); the subset run
+before it: door 758 ms, jump 40 / 45 ×0.89.
+
+**Merged with v372-ENG (2026-12-21).** Both branches had written `nahw/nasikh.py`; it is now ONE `NasikhGate` for both families of callers, and it
+twins the merged page, `tamm372` included (`noKhabarAfter`, `lammaJawab`, `saraIla`; `tamm=False` is the page's `NasikhGate.off372`). It reads
+plain row mappings (the decision's callers — tools/decide_agree.py, test_decision.py — hand it `d["rows"]` now, not `case.Row`), takes
+`NasikhGate(kana_forms=None, *, lemma=None, cond=None, tamm=True)` (the tables default to `gate_tables.py`; the decision's dump hands in the
+page's `KANA_FORMS`), and answers `NasikhRead`, whose `as_page()` is the page's object as JSON writes it — an unset `at` left out. So
+tools/gates_page372.js now writes `at` only when the page sets it (no `'-'`), and `qissa_core/tests/fixtures/gates_page.jsonl` was remade from
+the merged page; `gate_tables.py` did not change (the page's tables are the same). The fourth round of the naḥw package is v372-ENG's, this
+one the fifth. Proofs on the merged tree: «v372-ENG — the decision's twins agree» 8,139 sentences, 100,630 rows, 2,370 gates (noKhabarAfter 1,
+lammaJawab 2, saraIla 2), 0 differ; 1,018 decisions, 6,108 calls, 0 differ; «v372-OOP — the reading gates' twins agree» with every shelf
+sentence turned wrong: 16,450 sentences, 2,428,498 answers, 0 differ (nasikh 201,843), tables equal, LazimEngine 0 differ. One check fails
+on this branch's own head as on the merge, the same way: «v362 — speed: the windowed chapter render …» — marah-al-arwah's review note to
+ch. 39 (v372-OOP's sub-check): the window after it 366 sentences against 100 the old way; not the merge.

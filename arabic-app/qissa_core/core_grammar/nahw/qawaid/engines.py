@@ -26,12 +26,8 @@ from ..sign import SignClassifier
 from .model import CaseClaim, Sentence
 
 
-class EngineError(Exception):
-    """An engine of the page threw while answering (the page's ``catch`` sees it)."""
-
-
-class OracleMiss(Exception):
-    """The record holds no answer for this question: the twin asked what the page did not."""
+# (v372-OOP) one pair of failures for every naḥw twin: the reading gates (nahw/oracle.py) raise the same two
+from ..oracle import EngineError, GateOracle, OracleMiss  # noqa: F401
 
 
 @dataclass(frozen=True)
@@ -306,3 +302,60 @@ class GivenEngines:
 def sentence_of(record: Mapping[str, Any]) -> Sentence:
     """The typed sentence of a dump line."""
     return Sentence.from_rows(record.get("rows") or [], str(record.get("text") or ""))
+
+
+class GateEngines:
+    """(v372-OOP) :class:`Engines` with the reading gates answered by their Python twins instead of the record: ``IdafaEngine.chain`` /
+    ``notChain334`` (nahw/idafa.py), ``ShartEngine.read`` and ``Murib._shart`` (nahw/shart.py), ``TaqdimEngine.read`` (nahw/taqdim.py),
+    ``NidaEngine.read`` (nahw/nida.py), ``NasikhGate.read`` (nahw/nasikh.py), ``TaalluqEngine.zarfBase328`` (nahw/zarf.py) and
+    ``LazimEngine.lazim`` (nahw/lazim.py, given a mined ``TransitivityLedger``). Everything else is asked of ``base``.
+
+    The twins read the sentence's ``rows`` and put their own five outside questions (the lexicon, a corpus cell's tense, the adjective's
+    shape, the wish of لَوْ, the fused jarr letter) to ``oracle`` — a :class:`~..oracle.GateOracle`.
+    """
+
+    def __init__(self, base: Engines, rows: Sequence[Mapping[str, Any]], oracle: GateOracle, ledger: Optional[Any] = None) -> None:
+        from ..idafa import IdafaReader
+        from ..nasikh import NasikhGate
+        from ..nida import NidaReader
+        from ..shart import ShartReader
+        from ..taqdim import TaqdimReader
+        from ..zarf import ZarfReader
+        self._base, self._rows, self._oracle, self._ledger = base, list(rows), oracle, ledger
+        self._idafa, self._shart, self._taqdim = IdafaReader(), ShartReader(), TaqdimReader()
+        self._nasikh, self._nida, self._zarf = NasikhGate(), NidaReader(), ZarfReader()
+
+    def __getattr__(self, name: str) -> Any:   # the questions with no twin here go to the base
+        return getattr(self._base, name)
+
+    def idafa_chains(self) -> List[Tuple[int, int]]:
+        return [(c.from_, c.to) for c in self._idafa.chain(self._rows, self._oracle)]
+
+    def not_chain(self, i: int) -> bool:
+        return self._idafa.not_chain(self._rows, i)
+
+    def shart_frames(self) -> List[Frame]:
+        return [Frame(f.key, f.shart, f.jawab) for f in self._shart.read(self._rows, self._oracle)]
+
+    def murib_shart(self) -> List[Frame]:
+        return [Frame(f.key, f.shart, f.jawab) for f in self._shart.murib_shart(self._rows, self._oracle)]
+
+    def taqdim(self) -> List[Fronting]:
+        return [Fronting(f.kind, f.ism) for f in self._taqdim.read(self._rows, self._oracle)]
+
+    def nida(self, text: str) -> Optional[NidaVerdict]:
+        v = self._nida.read(text, self._oracle)
+        return NidaVerdict(bool(v.get("ok")), v.get("reason"), v.get("ruling")) if v else None
+
+    def nasikh(self, i: int) -> bool:
+        g = self._nasikh.read(self._rows, i)
+        return bool(g and g.nasikh)
+
+    def zarf_base(self, i: int) -> Optional[ZarfBase]:
+        z = self._zarf.base(self._rows[i] if 0 <= i < len(self._rows) else None)
+        return ZarfBase(z.has_pron, bool(z.time)) if z else None
+
+    def lazim(self, lemma: str, root: str) -> bool:
+        if self._ledger is None:
+            return self._base.lazim(lemma, root)
+        return self._ledger.lazim(lemma, None, root)

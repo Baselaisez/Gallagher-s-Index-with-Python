@@ -5265,6 +5265,14 @@ const WIN362 = { on: false, settled: true, io: null, ensure: null, fill: null, a
 const WIN362_CH = 10;   // (v362-S) a text is windowed above RENDER_SYNC_MAX sentences, or from this many chapters (the Sīra: 12 today, ~150 whole)
 let STORY_JOBS362 = [];   // [{sen, ch, si}] of the text being read, in reading order — SENTENCE_FLAT's order once everything is in
 function ensureChapter362(n){ if (WIN362.on && WIN362.ensure) WIN362.ensure(n); }
+/* (v372-OOP) a word's role colour and its ghost pill are read off its stored iʿrāb line — RoleEngine.of and TaqdirEngine.fromLine read that one
+   string and nothing else — so a line read once is not read again each time a text is drawn (a deep link, a review note, the window's chapters).
+   The engines are untouched; the answers are theirs, kept by the line. The header's word count is kept with the body it was counted from. */
+const VOCAB372 = new WeakMap(), ROLE372 = new Map(), GHOST372 = new Map();
+function role372(tok){ const k = tok && tok.irab && tok.irab.ar; if (typeof k !== "string" || !k) return RoleEngine.of(tok);
+  let v = ROLE372.get(k); if (v === undefined) { v = RoleEngine.of(tok); if (ROLE372.size > 60000) ROLE372.clear(); ROLE372.set(k, v); } return v; }
+function ghost372(tok){ const k = String(((tok || {}).irab || {}).ar || ""); if (!k) { try { return TaqdirEngine.fromLine(tok); } catch (e) { return null; } }
+  let v = GHOST372.get(k); if (v === undefined) { try { v = TaqdirEngine.fromLine(tok); } catch (e) { v = null; } if (v === undefined) v = null; if (GHOST372.size > 60000) GHOST372.clear(); GHOST372.set(k, v); } return v; }
 window.ensureChapter362 = ensureChapter362;
 /* (v362-S) the chapter a «continue reading» lands in: the first unread sentence's (the same walk resumeScroll makes) */
 function resumeCh362(st){ const prog = state.progress[st.id] || {}; for (const ch of st.chapters || []) for (const s of ch.sentences || []) if (!senRead(prog, s, ch, st)) return ch.n; return null; }
@@ -5353,8 +5361,14 @@ const ReviewNotes = {
     const d = this.load(); const seen = new Set(d.imported.map(n => n.story + "/" + n.ch + ":" + n.sid + "|" + (n.by || "") + "|" + (n.at || "")));
     let n = 0; j.notes.forEach(x => { const k = x.story + "/" + x.ch + ":" + x.sid + "|" + (x.by || j.by || "") + "|" + (x.at || ""); if (seen.has(k)) return; seen.add(k); d.imported.push({ ...x, by: x.by || j.by || "" }); n++; });
     this.save(d); return { n, by: j.by || "?" }; },
-  goto(n){ const st = STORIES.find(x => x.id === n.story); if (!st) return; if (!CUR || CUR.id !== st.id) { WIN362.at = n.ch; openStory(st); } closeSheet(); ensureChapter362(n.ch);   /* (v362-S) */
+  /* (v372-OOP) a note that OPENS the text draws its chapter alone in this task, as a deep link does (v371-W: WIN362.alone); the chapters after
+     it in the window follow in the frames below. Were the page then too short to centre the sentence (the scroll would stop at the bottom),
+     the rest of the window is drawn first (WIN362.fill), so the smooth scroll ends where it did. __QISSA_REVIEW372 === false keeps the old shape. */
+  goto(n){ const st = STORIES.find(x => x.id === n.story); if (!st) return; let alone372 = false;
+    if (!CUR || CUR.id !== st.id) { WIN362.at = n.ch; WIN362.alone = alone372 = window.__QISSA_REVIEW372 !== false; openStory(st); } closeSheet(); ensureChapter362(n.ch);   /* (v362-S) */
     const sec = [...document.querySelectorAll("#story .chapter-head")].filter(h => String(h.dataset.ch) === String(n.ch)).map(h => { let e = h.nextElementSibling; while (e && !e.classList.contains("chapter-head")) { if (e.classList.contains("sentence") && e.dataset.id === n.sid) return e; e = e.nextElementSibling; } return null; })[0];
+    if (sec && alone372 && WIN362.on && WIN362.fill) { const se = document.scrollingElement || document.documentElement, r = sec.getBoundingClientRect();
+      if (se.scrollTop + r.top + r.height / 2 - se.clientHeight / 2 > se.scrollHeight - se.clientHeight - 1) WIN362.fill(); }
     if (sec) { sec.scrollIntoView({ behavior: "smooth", block: "center" }); const b = sec.querySelector(".rev-btn"); if (b && !sec.querySelector(".rev-form")) b.click(); } },
   // the Progress section
   statsHtml(){ const E = escapeAttr, d = this.load(), notes = this.all();
@@ -5444,7 +5458,7 @@ function renderStory(open362){
         w.textContent = tok.s[state.layer];
       }
       if (entry && entry.level > 0) w.dataset.lvl = levelBucket(entry.level);
-      const role = RoleEngine.of(tok);
+      const role = role372(tok);   // (v372-OOP) RoleEngine.of, kept by the line
       if (role) w.dataset.role = role;
       w.dataset.lex = tok.lex;
       if (deckLex.has(tok.lex)) w.classList.add("in-deck");
@@ -5452,7 +5466,7 @@ function renderStory(open362){
       w.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); markRead(sen, ch); openWord(tok, w, null, {sen, ti}); } });
       line.appendChild(w);
       // the ghost pill: the word the stored i'rab restores (wave 18) — dashed, shown under the taqdir toggle
-      { let gh = null; try { gh = TaqdirEngine.fromLine(tok); } catch (e) {}
+      { const gh = ghost372(tok);   // (v372-OOP) TaqdirEngine.fromLine, kept by the line
         if (gh) { const g = document.createElement("span"); g.className = "ghost g-" + gh.kind; g.lang = "ar"; g.dir = "rtl"; g.textContent = gh.text;
           g.title = (TaqdirEngine.LBL[gh.kind] || {})[state.uiLang === "tr" ? "tr" : "en"] || ""; g.setAttribute("aria-hidden", "true");
           if (gh.after) line.appendChild(g); else line.insertBefore(g, w); } }
@@ -6504,12 +6518,15 @@ function openStory(st, resume){
   back.textContent = ui().backLib;
   const siblings = STORIES.filter(s => s.group === st.group && s.id !== st.id);
   // Every teachable word of this story, counted once \u2014 the chip opens the list.
+  // (v372-OOP) counted once per body: the count is kept with the story's chapters and glossary it was read from (a new body, a new count)
   const vocabCount = (() => {
+    const m = VOCAB372.get(st); if (m && m.chapters === st.chapters && m.glossary === st.glossary) return m.n;
     const s = new Set();
     st.chapters.forEach(c => c.sentences.forEach(x => x.tokens.forEach(t => {
       const e = st.glossary[t.lex];
       if (e && e.level >= 1) s.add(t.lex);
     })));
+    VOCAB372.set(st, { chapters: st.chapters, glossary: st.glossary, n: s.size });
     return s.size;
   })();
   setHeader(st.title.ar, T(st.subtitle) || T(st.title) || "",

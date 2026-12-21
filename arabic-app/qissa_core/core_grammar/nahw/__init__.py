@@ -20,7 +20,22 @@ The fourth (v372-ENG):
 
 * :mod:`.decision` — the vowelling decision's CONTRACT («one sentence, one decision»: ``DecisionKeeper``) and its typed answer; one
   reading of a sentence — the body of ``DabtEngine.decide`` — is not ported, the page's own readings are replayed;
-* :mod:`.nasikh` — ``NasikhGate``: kāna's family, deficient or complete — the first judge inside the reading, whole, with no oracle.
+* :mod:`.nasikh` — ``NasikhGate``: kāna's family, deficient or complete — the first judge inside the reading, whole, with no oracle (the
+  same class the fifth round's reading gates use, with the three complete frames of ``NasikhGate.tamm372``).
 
 The check «v372-ENG — the decision's twins agree» (tools/decide_agree.py) compares both with the page.
+
+The fifth (v372-OOP) — the reading gates the checker and the case twin consult, and the transitivity ledger:
+
+* :mod:`.idafa`   ``IdafaEngine.chain`` / ``notChain334`` / ``hasAl`` / ``isDefinite`` — the iḍāfa chain read off the rows;
+* :mod:`.shart`   ``ShartEngine.read`` and ``Murib._shart`` — the conditional frame;
+* :mod:`.taqdim`  ``TaqdimEngine.read`` — the fronting at the head of a sentence;
+* :mod:`.nasikh`  ``NasikhGate`` — kāna and her sisters, and whether the sister works (the decision's gate above);
+* :mod:`.nida`    ``NidaEngine`` — the vocative, tarkhīm and nudba;
+* :mod:`.zarf`    ``TaalluqEngine``'s ẓarf reading (``zarfBase328``, ``endVowel328``, ``timeZarf328``);
+* :mod:`.lazim`   ``LazimEngine`` — transitivity mined from the shelf's own iʿrāb lines, and the lāzim patterns.
+
+They consult the engines with no twin through :mod:`.oracle` (five questions); their tables are :mod:`.gate_tables`, generated from the
+page; :mod:`.text` holds the page's string idioms. ``qawaid.GateEngines`` serves the checker's questions from them. The check «v372-OOP —
+the reading gates' twins agree» (tools/gates_agree372.py) compares every answer on every sentence of the shelf.
 """
