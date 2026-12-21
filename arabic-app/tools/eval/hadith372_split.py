@@ -21,6 +21,10 @@ THE UNIT is the ḥadīth; the draw is made on the GROUP the books' own lists gi
     the draw does not list is dealt by the fixed rule `hash_tier("musnad|" + key)`.
   · Ibn Mālik's book is arranged by grammatical question (71 mabāḥith, each with its ḥadīths from al-Bukhārī): the 71 are shuffled with the
     same generator after the musnads and dealt 15 % LOCKED / 15 % DEV / 70 % TRAIN by count.
+  · (added before any page of it was fetched) Ibn Farḥūn (d. 769 H), «العدة في إعراب العمدة», Dār al-Imām al-Bukhārī, Doha = Shamela 150600 —
+    the word-by-word iʿrāb of the ḥadīths of ʿUmdat al-Aḥkām. Its table of contents names only the sixteen kutub, so there is no list to
+    shuffle: the k-th ḥadīth heading of the book («الحديث الأول», «الحديث الثاني» …, counted through the whole book) is dealt by the fixed
+    rule `hash_tier("udda|" + str(k))` — 15 % locked / 15 % dev / 70 % train by sha1, decided here, before its content is read.
 What a draw by group cannot prevent — one ḥadīth quoted under two Companions, or in Ibn Mālik's book and in a musnad — is settled after
 parsing by the WALL of tools/eval/hadith372_build.py (five consecutive words; the held-out item moves out), never by re-drawing.
 LOCKED ḥadīths are never read by anyone: the builder writes them once and prints only counts.
@@ -83,7 +87,8 @@ if __name__ == '__main__':
                 '(Shawāhid al-Tawḍīḥ, Ibn Mālik) before any page was parsed. By Companion (musnad) for 14299 and for al-ʿUkbarī\'s book (Shamela 7001), tiers by '
                 'length, 15 % locked / 15 % dev / 70 % train of each tier\'s pages; by mabḥath for 98123. A Companion not listed: hash_tier("musnad|" + key). '
                 'LOCKED ḥadīths are never read; nothing is fitted to them. See tools/eval/hadith372_split.py.',
-           'seed': SEED, 'books': {'uqud': {'shamela': 14299, 'last_page': LAST}, 'ukbari': {'shamela': 7001}, 'shawahid': {'shamela': 98123}},
+           'seed': SEED, 'books': {'uqud': {'shamela': 14299, 'last_page': LAST}, 'ukbari': {'shamela': 7001}, 'shawahid': {'shamela': 98123},
+                     'udda': {'shamela': 150600, 'rule': 'the k-th ḥadīth heading of the book: hash_tier("udda|" + str(k))'}},
            'pages': pages, 'counts': {'musnads': {k: cnt(rows, k) for k in ('train', 'dev', 'locked')}, 'mabahith': {k: cnt(mab, k) for k in ('train', 'dev', 'locked')}},
            'musnads': rows, 'mabahith': mab}
     (ROOT / 'content/eval/hadith372_split.json').write_text(json.dumps(doc, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
