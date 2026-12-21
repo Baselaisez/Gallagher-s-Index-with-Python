@@ -66,29 +66,35 @@ function writeModule(body, sha) {
 `;
   const tail = `
 const PAGE_SHA256 = ${JSON.stringify(sha)};
-// one line → the claims the app's readers make of it; sen = [{full, ar}] (the sentence, with this line at i) for the governor
-function readLine(ar, sen, i) {
-  const y = Yaqin369.read(ar), s = SignEngine.authored(ar);
-  let gov = null;
-  if (sen && i >= 0) { const toks = sen.map((t, j) => ({ s: { full: t.full }, irab: { ar: j === i ? ar : t.ar } })); try { gov = AmilEngine.word({ tokens: toks }, i); } catch (e) { gov = { kind: 'err' }; } }
-  return { cls: y.cls, role: y.cls === 'noun' ? (y.role || '') : y.cls, hedged: !!y.hedged, offered: y.offered || [], case: CaseEngine.humanCase(ar) || '',
-    sign: s ? { kase: s.kase || '', sign: s.sign || '', manner: s.manner || '', niyaba: !!s.niyaba } : null,
-    gov: gov ? { kind: gov.kind, amil: gov.amil === undefined ? null : gov.amil } : null };
-}
+// one line → the claims the app's readers make of it (the composition below is the SAME function the page runs in --parity)
+const compose = ${compose.toString()};
+function readLine(ar, sen, i) { return compose(ar, sen, i, Yaqin369, CaseEngine, SignEngine, AmilEngine); }
 module.exports = { readLine, Yaqin369, CaseEngine, SignEngine, AmilEngine, stripAr, PAGE_SHA256 };
 `;
   fs.writeFileSync(MOD, head + body + tail);
 }
 
-// runs IN the page: the same readings by the page's own objects
-function pageReadAll(items) {
-  return items.map(({ line, sentence, i }) => {
-    const y = Yaqin369.read(line), s = SignEngine.authored(line); let gov = null;
-    if (sentence && i >= 0) { const toks = sentence.map((t, j) => ({ s: { full: t.full }, irab: { ar: j === i ? line : t.ar } })); try { gov = AmilEngine.word({ tokens: toks }, i); } catch (e) { gov = { kind: 'err' }; } }
-    return { cls: y.cls, role: y.cls === 'noun' ? (y.role || '') : y.cls, hedged: !!y.hedged, offered: y.offered || [], case: CaseEngine.humanCase(line) || '',
-      sign: s ? { kase: s.kase || '', sign: s.sign || '', manner: s.manner || '', niyaba: !!s.niyaba } : null,
-      gov: gov ? { kind: gov.kind, amil: gov.amil === undefined ? null : gov.amil } : null };
-  });
+// THE composition of the four readers (no reading of its own): the word's class, office, case, sign and governor, and the same readers
+// applied to each of the line's clauses («وَالْوَاوُ ضَمِيرٌ … فَاعِلٌ», «وَالْجُمْلَةُ فِي مَحَلِّ رَفْعٍ نَعْتٌ»), keyed by the clause's subject.
+// Runs in Node (line_readers.js) and in the page (--parity), from this one source text.
+function compose(ar, sen, i, Y, CE, SE, AE) {
+  const y = Y.read(ar), s = SE.authored(ar); let gov = null;
+  if (sen && i >= 0) { const toks = sen.map((t, j) => ({ s: { full: t.full }, irab: { ar: j === i ? ar : t.ar } })); try { gov = AE.word({ tokens: toks }, i); } catch (e) { gov = { kind: 'err' }; } }
+  const K = w => String(w || '').normalize('NFC').replace(/[\u064B-\u065F\u0670«»]/g, '').replace(/^و/, '').replace(/^ال/, '');
+  /* the place of a built word, «فِي مَحَلِّ رَفْعٍ …» — read as tools/ml/ft_engine.js (and tools/owner_sentences.js) read it: the first such phrase */
+  const M = t => { const m = String(t || '').normalize('NFC').replace(/[\u064B-\u0652\u0670]/g, '').match(/في محل (رفع|نصب|جر|جزم)/); return m ? { 'رفع': 'raf', 'نصب': 'nasb', 'جر': 'jarr', 'جزم': 'jazm' }[m[1]] : ''; };
+  const cl = String(ar || '').normalize('NFC').split(/[،؛]|—/).map(x => x.trim()).filter(Boolean).map(c => {
+    const yc = Y.read(c), sc = SE.authored(c); return { k: K(c.split(' ')[0]), role: (yc.cls === 'noun' ? yc.role : '') || yc.cls || '', case: CE.humanCase(c) || '', mahall: M(c), sign: sc ? sc.sign || '' : '' }; });
+  const hc = CE.humanCase(ar) || '';
+  return { cls: y.cls, role: y.cls === 'noun' ? (y.role || '') : y.cls, hedged: !!y.hedged, offered: y.offered || [], case: hc, mahall: hc === 'mabni' ? M(ar) : '',
+    sign: s ? { kase: s.kase || '', sign: s.sign || '', manner: s.manner || '', niyaba: !!s.niyaba } : null,
+    gov: gov ? { kind: gov.kind, amil: gov.amil === undefined ? null : gov.amil } : null, clauses: cl };
+}
+
+// runs IN the page: the same composition over the page's own objects
+function pageReadAll(items, csrc) {
+  const compose = (new Function('return (' + csrc + ')'))();
+  return items.map(({ line, sentence, i }) => compose(line, sentence, i, Yaqin369, CaseEngine, SignEngine, AmilEngine));
 }
 
 // every authored token of the shelf (content/samples), with its sentence
@@ -116,7 +122,7 @@ function shelfItems(limit) {
     const M = require(MOD); const items = shelfItems(+(arg('--limit') || 0)); const { browser, page } = await openPage(); const P = [];
     for (let k = 0; k < items.length; k += 4000) {
       // the sentence travels once per item: chunks keep the evaluate payload small
-      P.push(...await page.evaluate(([its, fsrc]) => (new Function('return (' + fsrc + ')')())(its), [items.slice(k, k + 4000), pageReadAll.toString()]));
+      P.push(...await page.evaluate(([its, fsrc, csrc]) => (new Function('return (' + fsrc + ')')())(its, csrc), [items.slice(k, k + 4000), pageReadAll.toString(), compose.toString()]));
     }
     await browser.close();
     let same = 0, diff = 0; const first = [], byField = {};
