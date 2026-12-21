@@ -5363,13 +5363,17 @@ const ReviewNotes = {
     this.save(d); return { n, by: j.by || "?" }; },
   /* (v372-OOP) a note that OPENS the text draws its chapter alone in this task, as a deep link does (v371-W: WIN362.alone); the chapters after
      it in the window follow in the frames below. Were the page then too short to centre the sentence (the scroll would stop at the bottom),
-     the rest of the window is drawn first (WIN362.fill), so the smooth scroll ends where it did. __QISSA_REVIEW372 === false keeps the old shape. */
-  goto(n){ const st = STORIES.find(x => x.id === n.story); if (!st) return; let alone372 = false;
-    if (!CUR || CUR.id !== st.id) { WIN362.at = n.ch; WIN362.alone = alone372 = window.__QISSA_REVIEW372 !== false; openStory(st); } closeSheet(); ensureChapter362(n.ch);   /* (v362-S) */
+     the rest of the window is drawn first (WIN362.fill), so the smooth scroll ends where it did. __QISSA_REVIEW372 === false keeps the old shape.
+     (v372-INT) a note that OPENS a windowed text scrolls there at once, as jumpTo does: a smooth scroll from the top of the text let the
+     window's observer draw the chapters near the top while the scroll was under way, the page grew above the sentence, and the scroll
+     ended on its stale offset — the sentence 6,689 px below the screen at 390×844 (14,493 at 1280×720), and how much more was drawn
+     depended on the frame the observer fired in (366 or 100 sentences). A note in the text already open still scrolls smoothly. */
+  goto(n){ const st = STORIES.find(x => x.id === n.story); if (!st) return; let alone372 = false, opened = false;
+    if (!CUR || CUR.id !== st.id) { opened = true; WIN362.at = n.ch; WIN362.alone = alone372 = window.__QISSA_REVIEW372 !== false; openStory(st); } closeSheet(); ensureChapter362(n.ch);   /* (v362-S) */
     const sec = [...document.querySelectorAll("#story .chapter-head")].filter(h => String(h.dataset.ch) === String(n.ch)).map(h => { let e = h.nextElementSibling; while (e && !e.classList.contains("chapter-head")) { if (e.classList.contains("sentence") && e.dataset.id === n.sid) return e; e = e.nextElementSibling; } return null; })[0];
     if (sec && alone372 && WIN362.on && WIN362.fill) { const se = document.scrollingElement || document.documentElement, r = sec.getBoundingClientRect();
       if (se.scrollTop + r.top + r.height / 2 - se.clientHeight / 2 > se.scrollHeight - se.clientHeight - 1) WIN362.fill(); }
-    if (sec) { sec.scrollIntoView({ behavior: "smooth", block: "center" }); const b = sec.querySelector(".rev-btn"); if (b && !sec.querySelector(".rev-form")) b.click(); } },
+    if (sec) { sec.scrollIntoView({ behavior: opened && WIN362.on ? "auto" : "smooth", block: "center" }); const b = sec.querySelector(".rev-btn"); if (b && !sec.querySelector(".rev-form")) b.click(); } },
   // the Progress section
   statsHtml(){ const E = escapeAttr, d = this.load(), notes = this.all();
     const row = n => `<div class="rev-note"><span class="ar" lang="ar">${E(n.ar || "")}</span><span class="kind ${n.kind === "ok" ? "ok" : ""}">${E(this.kindLbl(n.kind))}</span>${n.word ? `<b lang="ar">${E(n.word)}</b> ` : ""}${n.problem ? E(n.problem) : ""}${n.fix ? ` → <i>${E(n.fix)}</i>` : ""}
