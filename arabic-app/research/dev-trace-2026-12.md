@@ -1698,3 +1698,13 @@ Pages run 47385588029 succeeded: v370 is live. CI is green on `0d33210` and `108
 - **LLM** (Opus high): the iʿrāb-line LLM track — a licence survey of open Arabic models, an SFT dataset from the 100,000 authored iʿrāb lines split by story, an evaluator built on the app's own line readers, a QLoRA Colab notebook; generation at authoring time with the hoca's review only.
 
 **Waiting on people:** the rulings on kanal (69), kanal3 (128) and kanal2's sheet; confirmation of the five blank general groups and 059#7; fresh test records from the owner; the host type and SFTP details (as repository secrets); «سَفِهَ» / «فَسَقَ»; the twenty covers; `siyar-kisa-abi-hanifa`'s level; glossary entries; rights (Ḥayāt, Fawāʾid); the al-maktaba.org title; the hoca lists.
+## 2026-12-21 12:15 UTC — round-2 Colab project sent; two more agents for last week's leftovers
+
+**The owner said:** «Ok you can keep on for what story and resource and OOP building and speed optimisation left from last week. After thoose done you can stop until I sent you the CoLab results»
+
+- Sent to the owner: `train_v2.ipynb`, `distill.ipynb`, `export_onnx.ipynb`, the README (TR / EN) and `qissa_ft_bundle_v372.zip` (2.9 MB, sha256 f55492b6…; shelf 7,837, quran-roles 3,497, owner 289; dev rows 4,187; no test). It carries the ibare rulings. It does not carry the kanal3 second check (that file was lost with the old container) or the classical-book data (DATA is still running).
+- `44d322cd` (local): the rebuilt split and leakage report. The record split is unchanged; ibare train endings 1,447 → 1,460; the second-check section is gone from `ft_split.json` until the kanal3 sheet is re-ruled.
+- Started **v372-STO** (Opus high; `/home/user/q-sto`, tmp/sto372): the nine imported spans left of v371-A's 29, then al-Nadwī chapters 129–131 (Faṣl 3).
+- Started **v372-OOP** (Opus high; `/home/user/q-oop`, tmp/oop372): the next batch of Python twins (DabtEngine and ENG's files excluded), then speed with identical output: the review note's jump, the v362 jump's margin (64 / 65), the door timings. No budget is raised.
+- Still running: DATA and ENG.
+- Plan: merge the four, run the whole suite, push. Then stop until the owner sends the Colab results.
