@@ -244,8 +244,9 @@ Result = Dict[str, Any]
 class SignClassifier:
     """The page's ``SignEngine.classify``: the lexicon's letter-signs first (``fix345``), then the written word."""
 
-    def __init__(self, mabni: FrozenSet[str]) -> None:
+    def __init__(self, mabni: FrozenSet[str], off_int372: bool = False) -> None:
         self.mabni = mabni
+        self.off_int372 = off_int372   # the page's SignEngine.offInt372
 
     @staticmethod
     def _R(f0: str) -> Callable[..., Result]:
@@ -421,9 +422,13 @@ class SignClassifier:
         if (_t("[ء-ي]َيْ?ِ?$", f) and not TANWIN.search(f) and not _t("^(?:[وف]َ)?(?:[بلك]ِ)?ال", f) and len(bare(f)) >= 4
                 and o.next and _t("^(noun|propn|pron|part)$", o.next_pos or "noun") and "ّ" not in f[-3:]):
             return R("muthanna", "a dual annexed: its nūn dropped, the yāʾ after a fatḥa")
-        annexed5 = annexed or bool(o.next and _t("^(noun|propn)$", o.next_pos) and not _t("^[وف]َ", nxw)
+        # (v372-INT) the yāʾ-form before a word whose written ending is a fatḥa or a ḍamma: no muḍāf ilayh (a muḍāf ilayh is in jarr) —
+        # «قُتِلَ أَخِي يَوْمَ الْيَمَامَةِ», «يَا أَخِي كَيْفَ أَنْتَ»: the speaker's yāʾ (the page's SignEngine.classify, yaNotJarr372)
+        ya_not_jarr = (not self.off_int372 and any_("^(ابي|اخي|حمي)$")
+                       and _t("[ًٌَُ]ا?$", re.sub("[«»\"،؛.:!؟]", "", nfc(nxw or "")).replace("ّ", "")))
+        annexed5 = annexed or bool(not ya_not_jarr and o.next and _t("^(noun|propn)$", o.next_pos) and not _t("^[وف]َ", nxw)
                                    and (propn or (not TANWIN.search(nxw) and not has_al(nxw))))
-        annex363 = bool(o.next and o.next_pos == "noun" and not _t("^[وف]َ", nxw) and has_al(nxw) and not TANWIN.search(nxw))
+        annex363 = bool(not ya_not_jarr and o.next and o.next_pos == "noun" and not _t("^[وف]َ", nxw) and has_al(nxw) and not TANWIN.search(nxw))
         if any_("^(ابي|اخي|حمي)$") and not enc and not annexed5 and not annex363 and not tanwin:
             return R("mudafYa", "five nouns annexed to the speaker's ya")
         if (any_("^(ابو|اخو|حمو|ذو|ابا|اخا|حما|ذا|ابي|اخي|حمي|ذي)$") and not tanwin

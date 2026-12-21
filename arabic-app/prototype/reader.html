@@ -15129,7 +15129,11 @@ class MaEngine {
       const kana4 = /^(كان|كانت|كانوا|كنا|كنت|كنتم|يكون|تكون)$/;
       const raf4 = k => /[ٌُ]$/.test(E4(k)) && !part4(k);
       const governed4 = i > 0 && strictV(i - 1) && !QAWL4.test(pB) && !STAY4.test(pB);
-      const annexed4 = i > 0 && !part4(i - 1) && !al4(i - 1) && !/[ًٌٍ]/.test(pF) && /[َُِ]$/.test(pF) && !strictV(i - 1) && pB.length >= 3 && !new RegExp(ENC4 + "$").test(pB.slice(2));
+      /* (v372-INT) «نَحْوُ» is the grammarians' formula that cites an example («… نَحْوُ مَا رَأَيْتُهُ مُذْ يَوْمُ الْجُمُعَةِ», al-Kāfiya 7:s16; Iẓhār 5:s4, 13:s3;
+         Talkhīṣ 59:s2 «نَحْوَ فَمَا كَانَ اللهُ لِيَظْلِمَهُمْ»): the example is cited WHOLE (مَحْكِيّ), so its «مَا» opens the example's own sentence and is read
+         inside it — the formula is no muḍāf that the «مَا» would fill. Switch MaEngine.offInt372 */
+      const cite372 = !MaEngine.offInt372 && i > 0 && /^[وف]?نحو$/.test(pB);
+      const annexed4 = !cite372 && i > 0 && !part4(i - 1) && !al4(i - 1) && !/[ًٌٍ]/.test(pF) && /[َُِ]$/.test(pF) && !strictV(i - 1) && pB.length >= 3 && !new RegExp(ENC4 + "$").test(pB.slice(2));
       let fired4 = false;
       if (plain4 || joined4) {
         /* —— named by its own label */
@@ -15155,6 +15159,37 @@ class MaEngine {
           if (!fired4 && (joined4 || i === 0 || QAWL4.test(pB)) && /^علي(?:ه|ها|هم|هما|هن|ك|كم|كما|كن|نا)?$/.test(nB) && B4(i + 2) === "من" && DEM372.test(B4(i + 3)) && (i + 4 >= W4 || /^[وف]/.test(B4(i + 4)))) { top4("istifham", "«عَلَى» with its pronoun follows, then «مِنْ» and a demonstrative, and the clause ends — no noun is left to be the mubtadaʾ but this ma: the question, «what is that to me?»", "ardından zamiriyle «عَلَى», sonra «مِنْ» ve ism-i işâret geliyor, cümle bitiyor — mübtedâ olacak başka isim yok: istifham, «bundan bana ne?»", true); fired4 = true; }
           if (!fired4 && plain4 && i > 0 && /ُ(هُ|هَا|كَ|كِ|كُمْ|هُمْ|نَا)$/.test(nF) && !strictV(i + 1) && (ASK372.test(pB) || (i > 1 && raf4(i - 1) && !strictV(i - 1) && ASK372.test(B4(i - 2))))) { top4("istifham", "a verb of ASKING stands before it (its doer may come between) and a noun in rafʿ annexed to a pronoun after it — the question asked: «… asks him: WHAT is your view?»", "önünde bir SORMA fiili (fâili arada olabilir), ardında zamire muzâf merfû bir isim var — sorulan soru: «… ona sorar: görüşünüz NEDİR?»", true); fired4 = true; }
           if (!fired4 && plain4 && i > 0 && new RegExp("^(عند|مع|لدي)" + ENC4 + "$").test(nB) && i + 2 >= W4) { top4("mawsula", "a ẓarf with its pronoun follows and the clause ends there — «WHAT he has with him»: the ẓarf can only be its ṣila; nothing stands for a negation to deny", "ardından zamirli bir zarf geliyor ve cümle orada bitiyor — «yanında OLAN»: zarf ancak sıla olabilir; nefyin inkâr edeceği bir şey yok"); fired4 = true; }
+        }
+        /* (v372-INT) —— four more frames the imported stories of v372-STO showed (each read off the words around the «مَا», leading the shortlist;
+           switch MaEngine.offInt372):
+           (a) «فَقَالَ مَا لِأَمِيرِ الْمُؤْمِنِينَ إِلَيَّ حَاجَةٌ وَمَا لِي إِلَيْهِ حَاجَةٌ» (tabaqat-said-wa-abd-al-malik 1:s4): opening its clause, a jarr phrase after it and
+               then an INDEFINITE in rafʿ — the jarr phrase is the fronted khabar of that indefinite (Ibn ʿAqīl: the khabar comes first when the
+               mubtadaʾ is indefinite and the khabar a jarr phrase, «عِنْدَكَ رَجُلٌ»); the clause is whole, the «مَا» has no seat in it: the
+               negation (Mughnī l. 3388 «أَحدهَا أَن تكون نَافِيَة»). «مَا لَكَ؟» alone, or with a verb after it, stays the question;
+           (b) «مَا لِي أَرَى ابْنَكِ لَا يَقَرُّ» (tabaqat-umar-wa-al-fitam 1:s11): opening its clause, «لِ» + a pronoun and then a verb (or «لَا» + a
+               verb) — «what is it to me that I see …»: the question, a mubtadaʾ, the jarr phrase its khabar and the verb's clause a ḥāl
+               ({مَا لِيَ لَا أَرَى الْهُدْهُدَ} al-Naml 27:20, read so in the Talkhīṣ 27:s2; Mughnī l. 3335 «الاستفهامية وَمَعْنَاهَا أَي شَيْء»);
+           (c) «مَا يَمْنَعُكَ مِنْ طَعَامِنَا» (tabaqat-taam-umar 1:s3): «مَنَعَ» with the one addressed as its object and no doer written — the
+               reproach's question {مَا مَنَعَكَ أَلَّا تَسْجُدَ} (al-Aʿrāf 7:12, Ṣād 38:75): the «مَا» is the asking mubtadaʾ, the verb's hidden doer
+               returns to it (the same line of the Mughnī);
+           (d) «لَمْ يُمْسِكْ مَا فِي بَطْنِهَا إِلَّا طَعَامُ الْمَسَاكِينِ» (tabaqat-dar-al-taam 1:s9, s11): the verb before it is already negated (لَمْ / لَا /
+               لَنْ) and owes its object; a jarr phrase follows the «مَا» — the negation that the «إِلَّا» answers is the one before the verb, and
+               the «مَا» in the object's seat is the relative with that phrase its ṣila (Mughnī l. 3313 «نَاقِصَة وَهِي الموصولة»). */
+        if (!fired4 && !MaEngine.offInt372) {
+          /* opening its clause: the first word, joined on, or right after a verb of saying — its jarr phrase and its doer may stand between
+             («فَقَالَ لَهُ عُمَرُ مَا …») */
+          let open372 = i === 0 || joined4 || QAWL4.test(pB) || cite372;
+          for (let k = i - 1, n = 0; !open372 && k > 0 && n < 2; k--, n++) { const b = B4(k); if (!(FJ4.test(b) || /^(لي|له|لها|لهم|لك|لكم|لنا)$/.test(b) || (raf4(k) && !strictV(k)))) break; if (QAWL4.test(B4(k - 1))) open372 = true; }
+          const LIP372 = /^(لي|له|لها|لهم|لهما|لهن|لك|لكم|لكما|لكن|لنا)$/;
+          const jarrW372 = k => { const b = B4(k), f = F4(k); return LIP372.test(b) || FJ4.test(b) || /^(الي|علي|بي|مني|عني|معي|عندي|لدي)$/.test(b)
+            || (/^[لب]ِ/.test(f) && !/^لِ[يتن]/.test(f) && b.length >= 3 && /(ِ|ٍ|ِينَ|َيْنِ)$/.test(E4(k))); };   /* a jarr letter on a noun in jarr («لِأَمِيرِ»: the letters
+               alone also spell a verb, but no verb ends on a kasra that the lām of command could carry — its own letters are لِيَـ / لِتَـ / لِنَـ) */
+          if (open372 && jarrW372(i + 1)) { let k = i + 2, n = 0;
+            while (k < W4 && n < 3 && (jarrW372(k) || (al4(k) && /(ِ|ِينَ|َيْنِ)$/.test(E4(k)) && !strictV(k) && !part4(k)))) { k++; n++; }
+            if (k < W4 && /ٌ$/.test(E4(k)) && !al4(k) && !part4(k) && !strictV(k)) { top4("nafiya", "a jarr phrase follows it and then an indefinite in rafʿ — the phrase is that indefinite's fronted khabar («إِلَيَّ حَاجَةٌ»): the clause is whole and the ma has no seat in it — the negation", "ardından bir câr-mecrûr, sonra merfû bir nekre geliyor — câr-mecrûr o nekrenin öne alınmış haberi («إِلَيَّ حَاجَةٌ»): cümle tam, mânın içinde yeri yok — nefiy", true); fired4 = true; } }
+          if (!fired4 && open372 && LIP372.test(nB) && (strictV(i + 2) || (B4(i + 2) === "لا" && strictV(i + 3)))) { top4("istifham", "«لِ» with a pronoun follows and then a verb — «what is it to me that I see …»: the asking ma, a mubtadaʾ; the jarr phrase is its khabar and the verb's clause a ḥāl", "ardından zamirli «لِ», sonra bir fiil geliyor — «bana ne oluyor ki görüyorum …»: soru mâsı, mübtedâ; câr-mecrûr haberi, fiil cümlesi hâl", true); fired4 = true; }
+          if (!fired4 && open372 && /^[يتن]?منع(ك|كم|كما|كن)$|^منع(ك|كم|كما|كن)$/.test(nB) && strictV(i + 1) && !(i + 2 < W4 && raf4(i + 2) && !al4(i + 2) && !FJ4.test(B4(i + 2)) && !/^من$/.test(B4(i + 2)))) { top4("istifham", "«مَنَعَ» follows with the one addressed as its object and no doer written — the reproach «what kept you from …?»: the asking ma, the verb's hidden doer returns to it", "ardından muhatabı mef'ûl alan «مَنَعَ» geliyor, fâili yazılmamış — sitem sorusu «seni … dan ne alıkoydu?»: soru mâsı, fiilin gizli fâili ona döner", true); fired4 = true; }
+          if (!fired4 && plain4 && governed4 && i > 1 && NEG4.test(B4(i - 2)) && (FJ4.test(nB) || /^(في|على|عن|الى)$/.test(nB) || (/^[لب]ِ/.test(nF) && nB.length >= 3 && !strictV(i + 1)))) { top4("mawsula", "the verb before it is already negated and owes its object; a jarr phrase follows — the ma in the object's seat, the phrase its ṣila: «he holds back nothing of WHAT is in her womb but …»", "önündeki fiil zaten olumsuz ve mef'ûlünü bekliyor; ardından câr-mecrûr geliyor — mef'ûl yerinde mevsûl mâ, câr-mecrûr sılası", true); fired4 = true; }
         }
         /* (v335) —— between the two terms of an annexation: «يَا شَاةَ مَا قَنَصٍ» — a muḍāf with no tanwīn before it and an indefinite in jarr
            after it: the jarr is the muḍāf's, and the ma between is the extra one (Mughnī: «مَا» الزَّائِدَةُ بَيْنَ الْمُتَضَايِفَيْنِ) */
@@ -15274,7 +15309,7 @@ class MaEngine {
           if (edge && (st > 0 || hasPron)) { top4("istifham", "an annexed noun in rafʿ follows and the clause ends on it — nothing is left to be a negation's predicate: the QUESTION, «what are the laws of Islam?»", "ardından merfû bir muzâf geliyor ve cümle onunla bitiyor — nefyin haberi olacak bir şey kalmıyor: SORU, «İslâm'ın şerîatleri nedir?»"); fired4 = true; }
         }
         /* —— the negation's own later marks, where no seat claimed the word: قَطُّ، بَلْ، وَلٰكِنْ، مُذْ، مُنْذُ */
-        if (!fired4 && !annexed4 && !governed4 && verbAt(i + 1) && !/^(من|في|ب|ل|ك|على|عن|الى)$/.test(pB) && !this.ALWAYS_MUDAF.has(this.naked(bare(i - 1)))) {
+        if (!fired4 && !annexed4 && !governed4 && verbAt(i + 1) && !/^(من|في|ب|ل|ك|على|عن|الى)$/.test(pB) && (cite372 || !this.ALWAYS_MUDAF.has(this.naked(bare(i - 1))))) {   /* (v372-INT) the citing «نَحْوُ» is no muḍāf here */
           for (let k = i + 2; k <= i + 7 && k < W4; k++) { const b = B4(k), f = F4(k);
             if (b === "ما" || /^[وف]ما$/.test(b) || (/^ف(قد|ان|هو|هي)/.test(b) && /^فَ/.test(f)) || (k > i + 2 && /ٌ$/.test(E4(k)))) break;   /* a rafʿ indefinite further on is a khabar: the clause has closed */
             if (/^(قط|مذ|منذ|بل)$/.test(b) || (/^[وف]لكن$/.test(b) && !/ّ/.test(f)) || (b === "ولا" && k + 1 < W4 && !verbAt(k + 1))) {   /* (v335) «فَمَا حَضَرْتَ أَنْتَ وَلَا أَبُوكَ»: a noun denied after it with «وَلَا» */ top4("nafiya", `«${bare(k)}» stands later in its clause — a word that keeps company with a denial (never / since / rather / but): the ma before the verb is the negation`, `cümlesinin ilerisinde «${bare(k)}» duruyor — nefiyle birlikte gelen bir kelime (asla / -den beri / bilakis / fakat): fiilin önündeki mâ nefiy mâsıdır`, true); fired4 = true; break; } }
@@ -21737,6 +21772,11 @@ const Illa346 = {
   read(lineAr, w0){
     const orig = String(lineAr || "").normalize("NFC"); let s = this.S(orig); if (!s) return null; const full = s;
     s = s.split(/ — |؛/)[0].trim();
+    /* (v372-INT) the author's correction after the dash restates THIS word's sign as estimated — «نَعْتٌ … مَرْفُوعٌ بِالضَّمَّةِ، مُضَافٌ — بِالضَّمَّةِ الْمُقَدَّرَةِ
+       عَلَى الْيَاءِ لِلثِّقَلِ» (siyar-ya-abid-al-haramayn 1:s1), «… وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ … — بِالْفَتْحَةِ الْمُقَدَّرَةِ عَلَى الْأَلِفِ لِلتَّعَذُّرِ» (tabaqat-taam-umar
+       1:s5): a sign phrase with no subject of its own is the word's, so that one clause is read with the word's own (six lines on the shelf);
+       every other dash tail stays aside, as before */
+    { const t372 = (full.split(/ — /)[1] || "").split(/؛/)[0].split(/،/)[0].trim(); if (/^ب(ال)?(ضمة|فتحة|كسرة) (ال)?مقدرة/.test(t372)) s = s + "، " + t372; }
     const cl = s.split(/،/).map(x => x.trim()).filter(Boolean); if (!cl.length) return null;
     const own = [], aside = []; let i = 0, procl = null, host = null;
     if (cl.length > 1 && /^(«?[وفبلكت]»?|الواو|الفاء|الباء|اللام|الكاف|التاء|السين|الهمزة|همزة)\s/.test(cl[0]) && !/(مرفوع|منصوب|مجرور|مجزوم|في محل)/.test(cl[0])) {
@@ -24774,7 +24814,9 @@ class CaseEngine {
       else if (/اسم (إشارة|اشارة|موصول|استفهام|شرط)|ضمير/.test(s0)) return "mabni";
       else own = cls0[0] || "";
     }
-    if (/^\s*و?\s*[^\s]*\s*(حرف|أداة|اداة)\s/.test(own) && !/في محل/.test(own)) return "harf";
+    /* (v372-INT) «وَمَا حَرْفُ نَفْيٍ مَبْنِيٌّ عَلَى السُّكُونِ لَا عَمَلَ لَهُ — وَالْجُمْلَةُ بَعْدَهُ فِي مَحَلِّ نَصْبٍ حَالٌ», «حَرْفٌ مَصْدَرِيٌّ … — وَالْمَصْدَرُ الْمُؤَوَّلُ فِي مَحَلِّ
+       جَرٍّ»: the place after the dash is the CLAUSE's (or the maṣdar's) the particle opens, not the particle's — the particle's own clause is read without it */
+    if (/^\s*و?\s*[^\s]*\s*(حرف|أداة|اداة)\s/.test(own) && !/في محل/.test(own.split(/ — /)[0])) return "harf";
     if (/^\s*و?\s*(لا|ما|ان|أن|إن|لو|لن|لم|لما|قد|ليت|لعل|كأن|كان)?\s*(ال)?(نافية|ناهية|زائدة|عاطفة|مصدرية|استفهامية|جازمة|ناصبة|تفسيرية|حالية|استئنافية|كافة|مزحلقة|موطئة|مؤكدة|معترضة|وصلية|امتناعية)/.test(own.replace(/[«»]/g, "")) && !/اسم/.test(own)) return "harf";
     if (/^\s*و?\s*(ان|أن|إن|كأن|لكن)\s+(ال)?مخففة/.test(own.replace(/[«»]/g, ""))) return "harf";   /* (wave 161) أَنْ الْمُخَفَّفَةُ مِنَ الثَّقِيلَةِ */   /* (wave 157) the class may stand without its article: «لَا» زَائِدَةٌ، «لَا» نَافِيَةٌ */
     if (/مبني/.test(s)) return "mabni";
@@ -26386,8 +26428,12 @@ class MansubEngine {
       return this.O("I-18", "مَفْعُولٌ لِأَجْلِهِ إِنْ كَانَ عِلَّةَ الْفِعْلِ، أَوْ مَفْعُولٌ بِهِ إِنْ وَقَعَ الْفِعْلُ عَلَيْهِ، أَوْ حَالٌ — مَصْدَرٌ قَلْبِيٌّ نَكِرَةٌ مَنْصُوبٌ لَيْسَ مِنْ لَفْظِ الْفِعْلِ، وَلَمْ يُذْكَرْ لِلْفِعْلِ «" + G.V.w + "» مَفْعُولٌ", "the MAFʿŪL LI-AJLIH if it gives the verb's reason, or the MAFʿŪL BIHI if the verb falls on it, or a ḤĀL (shortlist: an indefinite manṣūb maṣdar of a heart-act, not of the verb's root; no object of «" + G.V.w + "» is written)", "fiilin illeti ise MEF'ÛLÜN LİECLİH, fiil ona vâki ise MEF'ÛLÜN BİH, ya da HÂL (kısa liste: kalbî, nekre, mansûb bir masdar, fiilin lafzından değil; «" + G.V.w + "» fiilinin mef'ûlü yazılmamış)", { rule: "mafulLah", shortlist: true, tier3: true });
     if (!G || !G.why || joined) return this.veto(rows, i, S, rule, k, w, al);
     const s = this.sig(rows, G), soft = G.why.soft ? { ar: "؛ وَيُحْتَمَلُ: مَفْعُولٌ بِهِ", en: "; or the MAFʿŪL BIHI", tr: "; ya da MEF'ÛLÜN BİH" } : { ar: "", en: "", tr: "" };
-    /* ── I-18 · the maṣdar of a heart-act, not of the verb's root, after a complete clause */
-    if (!der && !al && !this.isElative(r, w) && !this.sameRoot(G.V, r) && (tn || (!r.enc && /[ء-ي]َ$/.test(w.replace(/ّ/g, "")) && nx && (this.isN(nx) || /^(ان|أن)$/.test(DabtEngine.bare(nx.w || "")))))) {
+    /* ── I-18 · the maṣdar of a heart-act, not of the verb's root, after a complete clause
+       (v372-INT) …but not as the first word after a verb of SAYING: «فَقَالَ حُبَّ الْأَنْصَارِ التَّمْرَ» (tabaqat-umm-sulaym-wa-abu-talha 1:s20) — what follows «قَالَ»
+       is the quoted speech, its own sentence (مَقُولُ الْقَوْلِ, a clause in the place of naṣb); a maṣdar that opens it belongs to the quotation, not to «قَالَ».
+       Switch MansubEngine.offInt372 */
+    const qawl372 = !MansubEngine.offInt372 && G.v === i - 1 && /^[وف]?(قال|قالت|قالوا|قلت|قلنا|قلن|يقول|تقول|نقول|اقول|أقول|يقولون|تقولون|قيل|يقال)$/.test(this.B(G.V.w));
+    if (!qawl372 && !der && !al && !this.isElative(r, w) && !this.sameRoot(G.V, r) && (tn || (!r.enc && /[ء-ي]َ$/.test(w.replace(/ّ/g, "")) && nx && (this.isN(nx) || /^(ان|أن)$/.test(DabtEngine.bare(nx.w || "")))))) {
       const heart = this.HEART.has(this.K(r.root)) && !(/^حي[يو]$/.test(this.K(r.root)) && !/^حياء/.test(b0)), ms = this.masdar(r, w);   // حَيَاءً, not حَيًّا «alive»
       const jarrNext = !!nx && ((this.isP(nx) && (nx.pk === "jarr" || this.PREP_PRON.test(this.B(nx.w)))) || (this.isN(nx) && /^[بل]ِ/.test(this.W(nx)) && S.ck(i + 1) === "jarr"));
       if (heart && (ms === "lex" || ms === "shape" || this.HEART_WORDS.test(b0.replace(/ا$/, ""))))
@@ -26467,6 +26513,10 @@ class MansubEngine {
       if (/^(mawsul|ishara|pron|ma|man)$/.test(x.pk || "")) break;
       if (S.res[q] && S.res[q].veto && !(S.res[q].shortlist && (S.out[q] || {}).rule === "nat" && (S.out[q + 1] || {}).rule === "mudafIlayh")) break;   /* (v333) a muḍāf of the chain left «خَبَرٌ أَوْ نَعْتٌ» on the shortlist still stands in it (عَبْدُ اللهِ بْنُ الْمُبَارَكِ … الْحَنْظَلِيُّ) */
       const xb = this.B(this.W(x)).replace(/^[وف](?=...)/, ""), noHead = this.KULL.test(xb) || ((/^(ثلاث|ثلاثة|اربع|اربعة|خمس|خمسة|ست|ستة|سبع|سبعة|ثمان|ثماني|ثمانية|تسع|تسعة|عشر|عشرة)$/.test(xb) || this.DECADE.test(xb)) && this.feats(this.W(r), false).n === "s") || ru === "zarf";   // ثَلَاثَةُ رِجَالٍ أَبْرَصُ …: a singular is no naʿt of a number (أَلِفُ the letter is no «أَلْف»)
+      /* (v372-INT) …but not a farther head across its muḍāf ilayh for a noun that is no adjective: «لا ينعت إلا بمشتق لفظا أو تأويلا» (Ibn ʿAqīl l. 7788) —
+         «حُبَّ الْأَنْصَارِ التَّمْرَ» (tabaqat-umm-sulaym-wa-abu-talha 1:s20): «التَّمْرَ» is a genus noun, the maṣdar's object, not a naʿt of «حُبَّ». Switch MansubEngine.offInt372 */
+      if (!MansubEngine.offInt372 && q < i - 1 && (S.out[q + 1] || {}).rule === "mudafIlayh" && this.hasAl(r) && !r.pk && !this.derived(r, w) && !/يّ[َُِ]?$|ِيَّةَ?$/.test(w)
+          && (() => { const l = this.lx(w); return !!l && l.pos === "noun"; })()) break;   // a known common noun (a laqab — الصِّدِّيقُ, propn — stays its head's naʿt)
       if (S.ck(q) === k && !noHead) { const hw = this.WR(this.W(x), this.hasAl(x)); if ((!hw || hw.includes(k)) && this.definite(rows, q, S) === def && (q === i - 1 || rows.slice(q + 1, i).every((y, j) => (this.isP(y) && y.pk === "jarr") || (this.isN(y) && /^(mudafIlayh|nat|jarr)$/.test((S.out[q + 1 + j] || {}).rule || ""))))) {
           if (ru !== "mubtada") return null;
           /* the head is a mubtadaʾ: the word is its naʿt where its khabar stands elsewhere (جَمْعُ الْمُذَكَّرِ السَّالِمُ يُرْفَعُ …), else it may be the khabar itself (حُرُوفُ الْعَطْفِ الْوَاوُ …) — both are named */
@@ -29429,13 +29479,19 @@ class QawaidEngine {
     rows.forEach((r, i) => {
       const pk = r.pk || "";
       if (pk === "jazm" || pk === "nasb-verb" || (pk === "an-amb" && this.isVerb(rows[i + 1]))) {
+        /* (v372-INT) «نَحْوُ أَنَّ يَئِنُّ» (marah-al-arwah 61:s4): the shadda is written — the heavy «أَنَّ» (here the cited verb أَنَّ يَئِنُّ), never the nāṣiba «أَنْ».
+           Switch QawaidEngine.offInt372 */
+        if (pk === "an-amb" && !QawaidEngine.offInt372 && /ّ/.test(String(r.w || "").normalize("NFC"))) return;
         const j = [i + 1, i + 2].find(x => this.isVerb(rows[x]));
         if (j === undefined) return;
         const want = pk === "jazm" ? "jazm" : "nasb";
         const k = ck(j);
         const v = rows[j];
         if (want === "nasb" && /^[وف]?س/.test(this.core(v.w || "")) && /^[وف]?س[ً-ٰ]*[يتنأ]/.test((v.w || "").normalize("NFC"))) return;   /* (wave 24m) أَنْ سَتُمَارُ: the lightened أَنْ before the sīn of the future */
-        const isMazi = v.cell && /mazi/.test(v.cell.tense || "");
+        const isMazi = (v.cell && /mazi/.test(v.cell.tense || ""))
+          /* (v372-INT) kāna's sisters carry no cell: «فَلَمَّا أَصْبَحَ غَدَا …» (tabaqat-umm-sulaym 1:s13) — a past form of the family is a past verb too, and «لَمَّا»
+             before a past verb is the ẓarf of time, no jāzim (Mughnī, «لَمَّا» — the one that takes the māḍī and asks for two clauses) */
+          || (!QawaidEngine.offInt372 && !v.cell && /^(كان|كانت|كانوا|كانا|صار|صارت|صاروا|اصبح|أصبح|اصبحت|أصبحت|اصبحوا|أصبحوا|امسى|أمسى|امست|أمست|اضحى|أضحى|ظل|ظلت|ظلوا|بات|باتت|ليس|ليست|دام|دامت)$/.test(this.core(v.w || "")));
         if (isMazi) return;                               // لَمَّا + mazi, أَنْ + mazi: no i'rab to keep
         const nunKept = this.fiveNun(v.w) && k === "raf";
         const ok = !(settled(k) && k !== want);
@@ -29554,6 +29610,9 @@ class QawaidEngine {
         if (p.pk) continue;                                    // a closed-class noun (كَيْفٍ) proves nothing by itself; look past it
         // a bare head the chain missed, directly before
         if (j === i - 1 && !/[ًٌٍ]/.test((p.w || "").normalize("NFC")) && !/^ال/.test(this.core(p.w))) { governed = true; break; }
+        /* (v372-INT) a maqṣūr behind its own jarr letter, directly before: «بِخُطًى سَرِيعَةٍ» (al-Nadwī 129:s2) — the maqṣūr's case is estimated on its alif and its
+           tanwīn is written as «ًى»: that is no naṣb, and the letter on it governs the jarr its naʿt follows. Switch QawaidEngine.offInt372 */
+        if (!QawaidEngine.offInt372 && j === i - 1 && /^(?:[وف]َ)?(?:بِ|لِ|كَ)[ء-ي]/.test((p.w || "").normalize("NFC")) && /ًى$/.test((p.w || "").normalize("NFC"))) { governed = true; break; }
       }
       put("jarrAmil", i, governed, k, "governor");
     });
@@ -35537,6 +35596,11 @@ class DabtEngine {
       const h = host(i); if (!/[ء-ي]َ$/.test(h)) return;   // the written fatḥa on the host, not a tanwīn
       if (r.enc === "ي") return;   /* (v336) the speaker's yāʾ takes a kasra before it (Shudhūr): after a fatḥa the «ي» is the yāʾ of a dual in iḍāfa — Ṭarafa v. 33 «كَمَكْحُولَتَيْ مَذْعُورَةٍ» */
       const hb = this.bare(h).replace(/[أإآ]/g, "ا");
+      /* (v372-INT) «وَيْحَكَ / وَيْلَكَ / وَيْسَكَ», the fatḥa on its last root letter: the maṣdar of a verb never said, its mafʿūl muṭlaq — as سُبْحَانَكَ
+         (wave 32e); the shelf's own lines say so each time it stands (suwar-bal-uqimu-maak, tabaqat-dar-al-taam 1:s13, tabaqat-umar-wa-al-fitam 1:s9,
+         1:s16: «مَفْعُولٌ مُطْلَقٌ لِفِعْلٍ مَحْذُوفٍ وُجُوبًا»). It was read as the object of the «قَالَ» before it. Written vowels only (bare «ويحكم» is also
+         «وَيَحْكُمُ»; a وَيْلٌ in rafʿ is a mubtadaʾ). Switch DabtEngine.offInt372 */
+      if (!DabtEngine.offInt372 && /^(ويح|ويل|ويس)$/.test(hb) && /^وَيْ[حلس]َ$/.test(h)) { o.rule = "mafulMutlaq"; o.k = "nasb"; delete o.head; return; }   // the fatḥa is written: no rafʿ office (mubtadaʾ, doer) either
       if (/^(مكان|دون|رويد|وراء|امام|عند)$/.test(hb) && /^(ك|كم|كما|كن)$/.test(r.enc || "")) return;   /* (v370-Sh) «مَكَانَكِ تُحْمَدِي» (Shudhūr 50:s3): a verb-noun with the addressee's kāf («stay in your place!»), no object */
       if (this.ZARF_WORDS.test(hb) || /^(يوم|ليلة|ساعة|حين|وقت|زمان|سنة|شهر|عام|صباح|مساء|غداة|عشية|نحو|تلقاء|وحد|مثل|غير|سوى|اثر|إثر|طول|طوال|مدة)$/.test(hb)) return;
       if (/^(كل|نفس|عين|جميع|كلا|كلتا|عامة)$/.test(hb) && (isN(rows[i - 1]) || (isV(rows[i - 1]) && rows[i - 1].enc && !/^(ت|تم|تن|تما|نا)$/.test(rows[i - 1].enc)))) return;   // after a noun or an object pronoun: its tawkīd (رَأَيْتُ زَيْدًا نَفْسَهُ، فَأَخَذَهَا كُلَّهَا)
@@ -46129,7 +46193,10 @@ class HadhfEngine {
         R(i, "qasamMuqaddar", "وَاللهِ", "wajib", { before: true, explained: fp || "" }); continue;
       }
       // 13 · the explicit oath as mubtadaʾ
-      if (/^(لعمرك|لعمري|لعمرو|لعمر|وعمرك|وعمري)$/.test(b) || (/^لَعَمْرُ/.test(f))) { R(i, "khabarQasam", "قَسَمِي", "wajib", { before: false }); continue; }
+      /* (v372-INT) …but not where the written vowels say otherwise: «يَا بُؤْسًا لِعُمَرَ» (tabaqat-umar-wa-al-fitam 1:s18) is the lām of jarr on the name ʿUmar
+         — the oath is «لَعَمْرُ» (the lām and the ʿayn with the fatḥa, the mīm with the sukūn). Switch HadhfEngine.offInt372 */
+      const notOath372 = !HadhfEngine.offInt372 && /[ًٌٍَُِْ]/.test(f) && !/^(?:[وف]َ)?لَ?عَمْر/.test(f);
+      if (!notOath372 && (/^(لعمرك|لعمري|لعمرو|لعمر|وعمرك|وعمري)$/.test(b) || (/^لَعَمْرُ/.test(f)))) { R(i, "khabarQasam", "قَسَمِي", "wajib", { before: false }); continue; }
       // 14 · the wāw of accompaniment after كُلُّ
       if (/^(كل)$/.test(c) && /^(?:[وف]َ?)?كُلُّ$/.test(f) && nx && nx2 && this.prefix(nx2) === "و" && !this.isVerb(nx2) && this.enc(nx2) && this.pageCase(nx2) === "raf" && !(rows[i + 3] && (this.isVerb(rows[i + 3]) || this.pageCase(rows[i + 3]) === "raf"))) { R(i + 2, "khabarMaiyya", "مَقْرُونَانِ", "wajib", { before: false }); i += 2; continue; }
       // 15 · the maṣdar mubtadaʾ whose ḥāl stands for its khabar: ضَرْبِي زَيْدًا قَائِمًا
@@ -46681,10 +46748,14 @@ class SignEngine {
        a noun whose last letter is a yāʾ after a fatḥa, with no nūn, before the noun it is annexed to («نَعْتَيِ الْإِشَارَةِ»، «مَعْمُولَيْ لَا» — 20:s4, 28:s3) is a dual */
     if (/^(ابا|أبا|اخا|أخا|حما)$/.test(this.bare(this.stripProclitic(f))) && !this.TANWIN.test(f) && /^لَ?[َُِ]?(هُ|هَا|هُمْ|كَ|كِ|كُمْ|نَا|ي)$|^لَ(هُ|هَا|كَ)/.test(nxw)) return R("khamsa", "the five nouns: «lā abā lahu», annexed across the lām");
     if (/[ء-ي]َيْ?ِ?$/.test(f) && !this.TANWIN.test(f) && !/^(?:[وف]َ)?(?:[بلك]ِ)?ال/.test(f) && this.bare(f).length >= 4 && !!opt.next && /^(noun|propn|pron|part)$/.test(opt.next.pos || "noun") && !/ّ/.test(f.slice(-3))) return R("muthanna", "a dual annexed: its nūn dropped, the yāʾ after a fatḥa");
-    const annexed5 = annexed || (!!opt.next && /^(noun|propn)$/.test(opt.next.pos || "") && !/^[وف]َ/.test(nxw) && (propn || (!this.TANWIN.test(nxw) && !this.hasAl(nxw))));
+    /* (v372-INT) the yāʾ-form (أَبِي، أَخِي، حَمِي) before a word whose own written ending is a fatḥa or a ḍamma: that word is no muḍāf ilayh (a muḍāf ilayh
+       is in jarr) — «لَوْ قُتِلَ أَخِي يَوْمَ الْيَمَامَةِ» (tabaqat-umar-wa-mutammim 1:s8, a ẓarf), «يَا أَخِي كَيْفَ أَنْتَ» (tabaqat-uways 1:s3): the yāʾ is the
+       speaker's, and the five nouns annexed to it take the estimated vowels, not the letters («وشرط ذا الإعراب أن يضفن لا لليا», Ibn ʿAqīl). Switch SignEngine.offInt372 */
+    const yaNotJarr372 = !SignEngine.offInt372 && any(/^(ابي|اخي|حمي)$/) && /[ًٌَُ]ا?$/.test(nxw.replace(/[«»"،؛.:!؟]/g, "").replace(/ّ/g, ""));
+    const annexed5 = annexed || (!yaNotJarr372 && !!opt.next && /^(noun|propn)$/.test(opt.next.pos || "") && !/^[وف]َ/.test(nxw) && (propn || (!this.TANWIN.test(nxw) && !this.hasAl(nxw))));
     /* (v363-E) «مِنْ أَبِي الصَّبِيِّ»: أَبِي before a NOUN with the article (not an adjective, which would be «my father»'s naʿt) is annexed to it —
        one of the five nouns in jarr by the yāʾ (al-Ājurrūmiyya, the signs of jarr) */
-    const annex363 = !!opt.next && opt.next.pos === "noun" && !/^[وف]َ/.test(nxw) && this.hasAl(nxw) && !this.TANWIN.test(nxw);
+    const annex363 = !yaNotJarr372 && !!opt.next && opt.next.pos === "noun" && !/^[وف]َ/.test(nxw) && this.hasAl(nxw) && !this.TANWIN.test(nxw);
     if (any(/^(ابي|اخي|حمي)$/) && !enc && !annexed5 && !annex363 && !tanwin) return R("mudafYa", "five nouns annexed to the speaker's ya");
     if (any(/^(ابو|اخو|حمو|ذو|ابا|اخا|حما|ذا|ابي|اخي|حمي|ذي)$/) && !tanwin && (enc || any(/^(ذو|ذا|ذي)$/) || annexed5 || annex363 || !opt.next)) return R("khamsa", "five nouns");
     // كِلَا / كِلْتَا: dual signs only with a pronoun, otherwise a maqṣūr
@@ -47661,8 +47732,11 @@ class InnaEngine {
   /* (v363-E) does the sentence before this one (same chapter) end on «عَنْ + a name / أَبِيهِ» inside a chain (a حَدَّثَنَا / أَخْبَرَنَا or a second عَنْ in it)? */
   static isnadTail363(ch, sen){ const ss = ch.sentences || [], ix = ss.indexOf(sen); if (ix < 1) return false; const tk = ss[ix - 1].tokens || []; if (tk.length < 3) return false;
     const b = q => this.bare((tk[q] || { s: {} }).s.full); const last = tk.length - 1;
-    if (b(last - 1) !== "عن" || /[.:!؟؛]$/.test(String(tk[last - 1].s.full))) return false;
-    return tk.slice(0, last - 1).some(t => /^(حدثنا|حدثني|اخبرنا|أخبرنا|اخبرني|أخبرني|عن)$/.test(this.bare(t.s.full))); }
+    /* (v372-INT) the name after «عَنْ» may be a chain — «عَنْ حُمَيْدِ بْنِ هِلَالٍ» (tabaqat-taam-umar 1:s1, whose next sentence opens «أَنَّ حَفْصَ …»): step back
+       over each «بْنِ / ابْنِ / بِنْتِ + a name» to the «عَنْ». Switch InnaEngine.offInt372 */
+    let j = last; if (!InnaEngine.offInt372) while (j - 2 >= 1 && /^(بن|ابن|بنت)$/.test(b(j - 1)) && !/[.:!؟؛]$/.test(String(tk[j - 2].s.full))) j -= 2;
+    if (b(j - 1) !== "عن" || /[.:!؟؛]$/.test(String(tk[j - 1].s.full))) return false;
+    return tk.slice(0, j - 1).some(t => /^(حدثنا|حدثني|اخبرنا|أخبرنا|اخبرني|أخبرني|عن)$/.test(this.bare(t.s.full))); }
   static *auditGen350(limit = 0){
     if (this._audit && this._audit.limit === limit) return this._audit;
     const out = { n: 0, decided: 0, hit: 0, miss: 0, both: 0, quoted: 0, bySeat: {}, misses: [], limit };
@@ -54475,6 +54549,32 @@ class Arb368 {
     try { if (v && Array.isArray(v.words) && v.words.length === F.parts.length) v.words.forEach((x, i) => { const P = F.parts[i]; if (P && x && typeof x.out === "string") { x.rasm368 = x.out; x.out = Rasm368.restore(x.out, P); } }); } catch (e) {}
     return v;
   };
+  /* (v372-INT) four endings the imported stories (and one Shudhūr line) showed, read off the words after every other pass (switch DabtEngine.offInt372):
+     (1) the DISJOINED LETTERS of the sūras' openings — «حمٓ» (tabaqat-uways 1:s8, al-Dukhān 44:1), «الٓمٓ» (al-Nadwī 115:s1): the letters are recited by
+         their names and carry no iʿrāb sign of their own — the word is left as written, its madda included (the engine wrote «حمٌٓ», «الٓمُٓ»);
+     (2) a noun whose final NŪN is its root's last letter («الْمَسَاكِين» of مِسْكِين, س ك ن): the «ـِينَ» is not the sound plural's — the nūn is the word's own and
+         takes the case: in jarr with the article (or annexed) the kasra, «لِلْمَسَاكِينِ» (tabaqat-dar-al-taam 1:s2; «وجر بالفتحة ما لا ينصرف ما لم يضف أو
+         يك بعد أل ردف», the Alfiyya). A sound plural whose stem ends in nūn (الْمُؤْمِنِينَ) keeps its plural nūn: the root's nūn stands before the «ين». */
+  { const MUQ372 = /^(ا?ل?م?ر?|ص|ق|ن|طه|طس|طسم|يس|حم|عسق|كهيعص|المص|المر|الر|الم|ص|ن)$/;
+    const vowel372 = DabtEngine.vowel;
+    DabtEngine.vowel = function(text, mode, ...rest){ const v = vowel372.call(this, text, mode, ...rest);
+      if (DabtEngine.offInt372 || typeof text !== "string" || !v || !Array.isArray(v.words) || !/ٓ|ين|حين|وقت|زمان|زمن|يوم|ساع|بن/.test(text.replace(/[ً-ْ]/g, ""))) return v;
+      try { const W = text.normalize("NFC").replace(/[.!؟]+\s*$/, "").replace(/[«»،.:!؟؛]/g, " ").trim().split(/\s+/).filter(Boolean);
+        if (W.length !== v.words.length) return v;
+        v.words.forEach((x, i) => { if (!x || typeof x.out !== "string") return; const w = W[i], b = DabtEngine.bare(w);
+          if (/ٓ/.test(w) && MUQ372.test(b) && b.length <= 5) { if (x.out !== w) { x.was372 = x.out; x.out = w; x.k = "none"; x.rule = "muqattaa"; } return; }
+          if (x.k === "jarr" && /ِينَ$/.test(x.out.normalize("NFC")) && /^(?:[وف]?[بلك]?ال|[وف]?لل)/.test(b)) { let lx = null; try { lx = RootFinder.nounFromCorpus(w); } catch (e) {}
+            const rt = String((lx && lx.root) || "").replace(/\s+/g, ""), stem = b.replace(/^[وف]?(?:[بلك]?ال|لل)/, "");
+            if (rt.length >= 3 && rt.slice(-1) === "ن" && /ين$/.test(stem) && !/ن$/.test(stem.slice(0, -2))) { x.was372 = x.out; x.out = x.out.normalize("NFC").replace(/َ$/, "ِ"); } }
+          /* (3) the vague TIME noun annexed to a clause that opens on a BUILT verb is built on the fatḥa, by preference — «وَالزَّمَنُ الْمُبْهَمُ الْمُضَافُ لِجُمْلَةٍ،
+                 وَإِعْرَابُهُ مَرْجُوحٌ قَبْلَ الْفِعْلِ الْمَبْنِيِّ نَحْوُ عَلَى حِينَ عَاتَبْتُ الْمَشِيبَ» (the Shudhūr matn, 9:s4): after a jarr letter, before a past verb.
+                 «حِين» only, the matn's own word: the declined reading is allowed too, and the shelf's authors take it for «يَوْم» («مِنْ يَوْمِ وُلِدَ», al-Nadwī 107:s6) */
+          if (x.k === "jarr" && i > 0 && i + 1 < v.words.length && /^حين$/.test(b) && /ِ$/.test(x.out.normalize("NFC")) && !/[ًٌٍ]/.test(x.out)
+              && /^(?:[وف]?(على|في|من|الى|إلى|عن|حتى|منذ|مذ))$/.test(DabtEngine.bare(W[i - 1])) && ((v.words[i + 1] || {}).rule === "mazi")) { x.was372 = x.out; x.out = x.out.normalize("NFC").replace(/ِ$/, "َ"); x.rule = "mabniFath372"; }
+          /* (4) the name after «بْن / ابْن / بِنْت» in a chain of descent is that word's muḍāf ilayh, in jarr: «بْنِ طَلْحَةَ بْنِ خَلَفٍ» (tabaqat-said-wa-abd-al-malik 1:s1)
+                 — the engine wrote the ẓarf's «خَلَفًا». Only a declinable word (its tanwīn written): a diptote name keeps its own ending */
+          if (x.k === "nasb" && i > 0 && /^(بن|ابن|بنت)$/.test(DabtEngine.bare(W[i - 1])) && /ًا?$/.test(x.out.normalize("NFC")) && /^[^ال]/.test(b)) { x.was372 = x.out; x.out = x.out.normalize("NFC").replace(/ًا?$/, "ٍ"); x.k = "jarr"; x.rule = "mudafIlayh"; } }); } catch (e) {}
+      return v; }; }
   const analyze368 = SentenceAnalyzer.analyze;
   const arb368 = rows => { try { Arb368.pass(rows); } catch (e) {} return rows; };
   SentenceAnalyzer.analyze = function(text){

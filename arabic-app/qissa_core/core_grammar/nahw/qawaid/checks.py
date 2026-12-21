@@ -145,6 +145,10 @@ class MudafHuruf(Check):
         return out
 
 
+# (v372-INT) the page's switch QawaidEngine.offInt372 (False on the page), and kāna's past forms (the rows carry no cell for the family)
+OFF_INT372 = False
+_KANA_PAST372 = "^(كان|كانت|كانوا|كانا|صار|صارت|صاروا|اصبح|أصبح|اصبحت|أصبحت|اصبحوا|أصبحوا|امسى|أمسى|امست|أمست|اضحى|أضحى|ظل|ظلت|ظلوا|بات|باتت|ليس|ليست|دام|دامت)$"
+
 def _mood_sites(s: Reading) -> List[Finding]:
     """§ 5 — the verb after a jāzim or a nāṣib: one scan, three ledger rules (jazm, nasbVerb, afalKhamsa)."""
 
@@ -154,6 +158,8 @@ def _mood_sites(s: Reading) -> List[Finding]:
             nx = s.at(i + 1)
             if not (r.pk == "jazm" or r.pk == "nasb-verb" or (r.pk == "an-amb" and nx is not None and nx.is_verb)):
                 continue
+            if r.pk == "an-amb" and not OFF_INT372 and "ّ" in nfc(r.w):   # (v372-INT) the shadda written: the heavy أَنَّ, not the nāṣiba
+                continue
             j = next((x for x in (i + 1, i + 2) if s.at(x) is not None and s.words[x].is_verb), None)
             if j is None:
                 continue
@@ -162,6 +168,8 @@ def _mood_sites(s: Reading) -> List[Finding]:
             if want == "nasb" and t("^[وف]?س", core(v.w)) and t("^[وف]?س[ً-ٰ]*[يتنأ]", nfc(v.w)):   # أَنْ سَتُمَارُ: the lightened أَنْ
                 continue
             if v.cell and v.cell.mazi:                    # لَمَّا + māḍī, أَنْ + māḍī: no iʿrāb to keep
+                continue
+            if not OFF_INT372 and not v.cell and t(_KANA_PAST372, core(v.w)):   # (v372-INT) kāna's sisters carry no cell: a past form is a past verb
                 continue
             nun_kept = five_nun(v.w) and k == "raf"
             rule = "afalKhamsa" if nun_kept else ("jazm" if want == "jazm" else "nasbVerb")
@@ -528,6 +536,9 @@ class JarrAmil(Check):
                     j, steps = j - 1, steps + 1
                     continue
                 if j == i - 1 and not t("[ًٌٍ]", nfc(p.w)) and not t("^ال", core(p.w)):   # a bare head the chain missed, directly before
+                    governed = True
+                    break
+                if not OFF_INT372 and j == i - 1 and t("^(?:[وف]َ)?(?:بِ|لِ|كَ)[ء-ي]", nfc(p.w)) and t("ًى$", nfc(p.w)):   # (v372-INT) بِخُطًى سَرِيعَةٍ
                     governed = True
                     break
                 j, steps = j - 1, steps + 1
