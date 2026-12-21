@@ -21346,7 +21346,9 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
         if (!f.startsWith(dir) || !fsx.existsSync(f) || fsx.statSync(f).isDirectory()) { r.writeHead(404); r.end(); return; }
         r.writeHead(200, { 'content-type': f.endsWith('.html') ? 'text/html' : 'text/javascript', 'cache-control': 'no-store' }); fsx.createReadStream(f).pipe(r); });
       await new Promise(res => srv.listen(0, res)); srv.unref(); return { dir, srv, url: 'http://127.0.0.1:' + srv.address().port + '/reader.html' }; };
-    let rev = process.env.SMOKE_AB_BASE || cp.execSync('git log -1 --format=%H -- prototype/sw.js', { cwd: app, encoding: 'utf8' }).trim(), bReader, bTool = pathx.join(app, 'tools/pubsplit.py');
+    let rev = process.env.SMOKE_AB_BASE || cp.execSync('git log -1 --format=%H -G "const CACHE = .qissa-v" -- prototype/sw.js', { cwd: app, encoding: 'utf8' }).trim(), bReader, bTool = pathx.join(app, 'tools/pubsplit.py');
+    // (v372-OPS) the last commit that CHANGED THE STAMP (-G on the CACHE line), not the last that touched sw.js: v372-OPS edited the
+    // worker's install without a bump, and a plain `-- prototype/sw.js` would have made today's tree its own base.
     // (v371-T round 4) a build shipped without its stamp is still the release users have: tools/shipped.json lists such builds, and the
     // last of them is the base when it is LATER than the last sw.js bump (v368–v370 shipped at qissa-v481). In a shallow clone the
     // listed revision is not there and the base stays as it was.
