@@ -172,7 +172,8 @@
     "file": "research/sources/mughni-al-labib-src.txt",
     "line": 3411,
     "ar": "وَزعم ابْن خروف أَن مَا المصدرية حرف بِاتِّفَاق ورد على من نقل فِيهَا خلافًا وَالصَّوَاب مَعَ ناقل الْخلاف فقد صرح الْأَخْفَش وَأَبُو بكر باسميتها ويرجحه أَن فِيهِ تخلصا من دَعْوَى اشْتِرَاك لَا دَاعِي إِلَيْهِ فَإِن مَا الموصولة الاسمية ثَ"
-   }
+   },
+   "closed": "v372-ENG: the claim agrees with the line now (MaEngine's five frames; «هَاتِ» a verb with its object)"
   },
   {
    "engine": "case371",
@@ -673,7 +674,8 @@
     "file": "research/sources/shudhur-al-dhahab-src.txt",
     "line": 11,
     "ar": "أَوْ أَمْرٌ، وَهُوَ مَا دَلَّ عَلَى الطَّلَبِ مَعَ قَبُولِ يَاءِ الْمُخَاطَبَةِ كَقُومِي، وَمِنْهُ هَاتِ وَتَعَالَ."
-   }
+   },
+   "closed": "v372-ENG: the claim agrees with the line now (MaEngine's five frames; «هَاتِ» a verb with its object)"
   },
   {
    "engine": "case371",
@@ -712,7 +714,8 @@
     "line": 3940,
     "ar": "الْوَاو المفردة انْتهى مَجْمُوع مَا ذكر من أقسامها إِلَى خَمْسَة عشر"
    },
-   "cite_note": "Mughnī counts the single wāw's (fāʾ's) kinds apart — one letter in one place is one of them; the line named it twice"
+   "cite_note": "Mughnī counts the single wāw's (fāʾ's) kinds apart — one letter in one place is one of them; the line named it twice",
+   "closed": "v372-ENG: the claim agrees with the line now (MaEngine's five frames; «هَاتِ» a verb with its object)"
   },
   {
    "engine": "case371",
@@ -867,7 +870,8 @@
     "file": "research/sources/mughni-al-labib-src.txt",
     "line": 3335,
     "ar": "أَحدهمَا الاستفهامية وَمَعْنَاهَا أَي شَيْء نَحْو {مَا هِيَ} {مَا لَوْنهَا} {وَمَا تِلْكَ بيمينك} {قَالَ مُوسَى مَا جئْتُمْ بِهِ السحر} وَذَلِكَ على قِرَاءَة أبي عَمْرو {السحر} بِمد الْألف فَمَا مُبْتَدأ وَالْجُمْلَة بعْدهَا خبر وآلسحر إِمَ"
-   }
+   },
+   "closed": "v372-ENG: the claim agrees with the line now (MaEngine's five frames; «هَاتِ» a verb with its object)"
   },
   {
    "engine": "case371",
@@ -886,7 +890,8 @@
     "file": "research/sources/mughni-al-labib-src.txt",
     "line": 3310,
     "ar": "مَا تَأتي على وَجْهَيْن اسمية وحرفية وكل مِنْهُمَا ثَلَاثَة أَقسَام"
-   }
+   },
+   "closed": "v372-ENG: the claim agrees with the line now (MaEngine's five frames; «هَاتِ» a verb with its object)"
   },
   {
    "engine": "case371",
@@ -1385,7 +1390,8 @@
    "corrected": {
     "old": "الْفَاءُ عَاطِفَةٌ، وَمَا الْفَاءُ عَاطِفَةٌ، وَمَا حَرْفُ نَفْيٍ مَبْنِيٌّ عَلَى السُّكُونِ لَا عَمَلَ لَهُ.",
     "new": "الْفَاءُ عَاطِفَةٌ، وَمَا حَرْفُ نَفْيٍ مَبْنِيٌّ عَلَى السُّكُونِ لَا عَمَلَ لَهُ."
-   }
+   },
+   "closed": "v372-ENG: the claim agrees with the line now (MaEngine's five frames; «هَاتِ» a verb with its object)"
   },
   {
    "engine": "case371",
@@ -1426,6 +1432,46 @@
     "ar": "و«إِذَنْ» إِنْ صُدِّرَتْ وَكانَ الْفِعْلُ مُسْتَقْبَلًا"
    },
    "wave": "v371-K (al-Nadwī 126–128, v371-N2 round 4)"
+  },
+  {
+   "engine": "case371",
+   "key": "al-sira-al-nabawiyya-nadwi:116:s2:3",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "116",
+   "sen": "s2",
+   "tok": 3,
+   "word": "أَبْعَدَ",
+   "engineClaim": "mabni",
+   "authored": "nasb",
+   "judged": "E",
+   "verdict": "E",
+   "why": "«لَمْ يَكُنْ أَبْعَدَ …»: the khabar of «يَكُنْ», an elative in naṣb, typed by the analyzer a past verb of Form IV (built) — the same class as 128:s2:1. Until v372 this token AGREED by an accident of order: a later claim in the sentence (a compound number's seat, AdadEngine.claim330 → Murib.ruleOf) ran the vowelling decision on the analyzer's own rows, which retyped the word a noun, and the twin tool read the claims again on the rewritten rows (v371-G / v371-Q). v372-ENG: no claim rewrites a row (the seat asks the decision on a copy; tools/case_page371.js reads once), so the claim says of this word what it says of every elative the analyzer types a verb. The line is right.",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 8481,
+    "ar": "ووصف أصلى ووزن أفعلا ... ممنوع تأنيث بتا كأشهلا"
+   },
+   "wave": "v372-ENG (the claim reads once)"
+  },
+  {
+   "engine": "case371",
+   "key": "al-sira-al-nabawiyya-nadwi:110:s4:4",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "110",
+   "sen": "s4",
+   "tok": 4,
+   "word": "مَا",
+   "engineClaim": "harf",
+   "authored": "mabni",
+   "judged": "E",
+   "verdict": "E",
+   "why": "«بَعْدَ مَا رَوَى …»: the line says «حَرْفٌ مَصْدَرِيٌّ مَبْنِيٌّ عَلَى السُّكُونِ» and the engine now says the same — the maṣdar-making letter after «بَعْدَ» (v372-ENG, MaEngine; before it claimed a built NOUN and agreed with the reader by accident). The disagreement is the page's LINE READER (CaseEngine.humanCase): it reads the particle's own «مَبْنِيٌّ عَلَى السُّكُونِ» as the case «mabni», where the same wording without those words («حَرْفٌ مَصْدَرِيٌّ — وَالْمَصْدَرُ الْمُؤَوَّلُ …», 117:s3) is read «harf». The line and the engine are both right; the reader is the engine's fault (the family R2 of research/case-hoca-v371.md).",
+   "cite": {
+    "file": "research/sources/mughni-al-labib-src.txt",
+    "line": 3391,
+    "ar": "وَالثَّانِي أَن تكون مَصْدَرِيَّة وَهِي نَوْعَانِ زمانية وَغَيرهَا"
+   },
+   "wave": "v372-ENG (the maṣdarī «مَا» after «بَعْدَ»)"
   }
  ],
  "corrected_other": [
@@ -1961,5 +2007,10 @@
     "salih-wa-al-naqa 3:s8:0 فَضَحِكَ"
    ]
   }
+ },
+ "v372": {
+  "date": "2026-12-21",
+  "note": "v372-ENG. Measured on the page's own claims, read ONCE (tools/case_page371.js no longer settles the rows): 1,212 / 83,257 (the base, with its one rewritten sentence) → 1,201 / 83,248. Gone 13: the five «مَا» and «هَاتِهَا» of the ten judged E on 2026-12-11, «بَعْدَ مَا طُعِنَ» (tabaqat-hawl-al-muttala 1:s2:6, the same rule), five «مُتَعَدٍّ» (the manqūṣ whose kasratān stands before its shadda: izhar-al-asrar 8:s2:18, 9:s1:15, 9:s2:1, 10:s1:1, tasrif-al-izzi 4:s1:2) and «مُنْذُ يَوْمَانِ» (al-kafiya 7:s16:29). New 2, both judged E above (116:s2:3 «أَبْعَدَ», 110:s4:4 «مَا»). Four «مُتَعَدٍّ» that had agreed in jarr are silent now (the sign does not tell rafʿ from jarr on a manqūṣ): the judged tokens 83,257 → 83,248.",
+  "closed": 6
  }
 }

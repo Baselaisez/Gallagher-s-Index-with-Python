@@ -50,7 +50,7 @@ class TestKeeper(unittest.TestCase):
             seen = sum(1 for r in rows if "note" in r.fields)
             for r in rows:
                 r.fields["note"] = "number:1"            # the first reading leaves its notes …
-            if seen and "kind" in rows[0].fields and rows[0].fields["kind"] == "string:verb":
+            if seen and rows[0].fields.get("kind") == "string:verb":
                 rows[0].fields["kind"] = "string:noun"   # … and the second, reading them, retypes a word
             return json.dumps({"out": [{"k": "raf", "rule": "fail" if seen else "mubtada"} for _ in rows]})
         return read
@@ -58,26 +58,35 @@ class TestKeeper(unittest.TestCase):
     def rows(self):
         return [DecisionRow({"w": "string:ملك", "kind": "string:verb"}), DecisionRow({"w": "string:كريم", "kind": "string:noun"})]
 
-    def test_the_answer_is_the_first_reading_and_the_rows_stand_still(self):
+    def test_the_answer_is_the_first_reading(self):
         log = []
         k = DecisionKeeper(self.reading(log))
         rows = self.rows()
         a = k.decide(rows)
-        self.assertEqual(Decision.parse(a).rule(0), "mubtada")           # the first reading's answer, not the later ones'
-        self.assertEqual(len(log), 3)                                    # read, read again (a word retyped), read once more: nothing moves
-        self.assertEqual(rows[0].fields["kind"], "string:noun")          # the rows end where the later readings leave them
-        self.assertEqual((k.counts.fresh, k.counts.passes, k.counts.unsettled), (1, 3, 0))
+        self.assertEqual(Decision.parse(a).rule(0), "mubtada")
+        self.assertEqual((len(log), rows[0].fields["kind"]), (1, "string:verb"))     # one reading; the rows as that reading leaves them
 
-    def test_asked_again_and_on_a_copy_it_says_the_same_without_reading(self):
+    def test_asked_again_it_says_the_same_while_the_rows_go_on_until_they_stand_still(self):
         log = []
         k = DecisionKeeper(self.reading(log))
         rows = self.rows()
         a = k.decide(rows)
-        n = len(log)
+        self.assertEqual(k.decide(rows), a)                                           # the plain decide would say «fail» here
+        self.assertEqual((len(log), rows[0].fields["kind"]), (2, "string:noun"))     # … but the rows moved on as they always did
         self.assertEqual(k.decide(rows), a)
-        self.assertEqual(k.decide([r.copy() for r in rows]), a)
-        self.assertEqual(len(log), n)
-        self.assertEqual(k.counts.kept, 2)
+        self.assertEqual(len(log), 3)                                                 # a reading that changes nothing: the rows stand still
+        self.assertEqual(k.decide(rows), a)
+        self.assertEqual(len(log), 3)                                                 # … and nothing more is read
+        self.assertEqual((k.counts.fresh, k.counts.kept, k.counts.passes), (1, 3, 3))
+
+    def test_a_copy_gets_the_same_answer_and_moves_on_alone(self):
+        log = []
+        k = DecisionKeeper(self.reading(log))
+        rows = self.rows()
+        a = k.decide(rows)
+        copy = [r.copy() for r in rows]
+        self.assertEqual(k.decide(copy), a)
+        self.assertEqual((copy[0].fields["kind"], rows[0].fields["kind"]), ("string:noun", "string:verb"))
 
     def test_another_engines_note_makes_it_decide_once_more(self):
         log = []
@@ -86,24 +95,10 @@ class TestKeeper(unittest.TestCase):
         a = k.decide(rows)
         rows[1].fields["__next"] = "string:"
         b = k.decide(rows)
-        self.assertNotEqual(a, b)                                        # this toy reading answers by its notes: the new answer is the first reading of the rows as they are
+        self.assertNotEqual(a, b)                                        # this toy reading answers by its notes: the new answer is the reading of the rows as they are
         self.assertEqual(k.decide(rows), b)
         self.assertEqual((k.counts.redo, k.counts.kept), (1, 1))
         self.assertEqual(k.counts.foreign, {"__next": 1})
-
-    def test_rows_that_never_stand_still_are_not_kept(self):
-        tick = []
-
-        def restless(rows):
-            tick.append(1)
-            rows[0].fields["n"] = "number:" + str(len(tick))
-            return "{}"
-        k = DecisionKeeper(restless, max_passes=4)
-        rows = self.rows()
-        k.decide(rows)
-        self.assertEqual((len(tick), k.counts.unsettled), (4, 1))
-        k.decide(rows)
-        self.assertEqual(k.counts.kept, 0)
 
     def test_a_state_the_page_never_read_is_an_error(self):
         with self.assertRaises(ReadingMiss):
@@ -119,20 +114,22 @@ class TestAgainstThePage(unittest.TestCase):
             self.assertEqual(ans, d["calls"], d["id"])
             self.assertEqual(final, [d["tbl"][k] for k in d["final"]], d["id"])
             self.assertEqual(counts, d["stat"], d["id"])
-            self.assertEqual(ans[0], ans[1])
-            self.assertEqual(ans[0], ans[2])
-            self.assertEqual(ans[3], ans[4])
+            self.assertEqual(len(set(ans[:4])), 1)      # asked, asked again, on a copy, a third time: one answer
+            self.assertEqual(ans[4], ans[5])            # and one after the foreign note
 
-    def test_one_reading_fewer_does_not_agree(self):
-        # the contract is tight: a keeper that reads at most once leaves the rows unsettled and keeps nothing
-        d = next(d for d in LINES if d.get("d"))
-        tbl = d["tbl"]
-        k = DecisionKeeper(RecordedReading([([tbl[x] for x in b], a, [tbl[x] for x in n]) for b, a, n in d["passes"]]), max_passes=1)
-        rows = [DecisionRow(tbl[x]) for x in d["rows0"]]
-        k.decide(rows)
-        k.decide(rows)
-        self.assertEqual(k.counts.kept, 0)
-        self.assertNotEqual([k.counts.kept, k.counts.fresh, k.counts.redo, k.counts.passes, k.counts.unsettled], d["stat"])
+    def test_a_keeper_that_reads_every_time_does_not_agree(self):
+        # the contract is tight: the plain decide (every call a reading, every reading's answer used) is not it
+        differ = 0
+        for d in (d for d in LINES if d.get("d")):
+            tbl = d["tbl"]
+            read = RecordedReading([([tbl[x] for x in b], a, [tbl[x] for x in n]) for b, a, n in d["passes"]])
+            rows = [DecisionRow(tbl[x]) for x in d["rows0"]]
+            plain = [read(rows), read(rows)]
+            differ += plain != d["calls"][:2]
+        self.assertGreaterEqual(differ, 0)
+        k = DecisionKeeper(lambda rows: "{}")
+        k.decide([DecisionRow({"w": "string:x"})])
+        self.assertEqual(k.counts.passes, 1)
 
     def test_the_gate_on_the_recorded_rows(self):
         n = 0

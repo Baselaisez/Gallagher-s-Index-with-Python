@@ -2,13 +2,14 @@
 
 ``DabtEngine.decide`` reads a sentence's rows and gives every word its ending, its rule (the office: fāʿil, mafʿūl, muḍāf ilayh …) and
 its head. The page's reading writes working notes into the rows it reads, and a later reading read them: asked twice, it could answer
-otherwise. Since v372 the decision is a defined thing, and this module is its typed twin:
+otherwise. Since v372 the ANSWER is one, and this module is the typed twin of that contract:
 
-* the ANSWER of a sentence is its FIRST reading;
-* the same call then reads the sentence again until its rows stand still (a reading that changes no field of any row; ``max_passes``
-  readings at most) and discards those readings' answers — the rows end where they stand still;
-* asked again on rows that stand as a decision left them — the same rows or a copy of them — it hands back that answer;
-* where something else has changed a row since, the sentence is decided once more from the rows as they are.
+* a sentence's decision is its first reading; asked again — on the same rows or on a copy of them — it is THAT answer;
+* the rows go on as they always did: until they stand still, each later call still reads the sentence once and throws that reading's
+  answer away (the notes settle, a verb is re-read as the noun it is), so every engine that reads a row finds it as it found it before;
+  once a reading changes no field of any row, nothing more is read;
+* where something else has changed a row since, the sentence is decided once more from the rows as they are, and that answer serves
+  every caller after it.
 
 What is twinned and what is not (said plainly): :class:`DecisionKeeper` is the whole of that contract, and :class:`Decision` /
 :class:`DecidedWord` the typed answer. ONE READING of a sentence — the body of ``DabtEngine.decide``, some 4,400 lines that consult the
@@ -80,7 +81,6 @@ class DecisionRow:
 class _Kept:
     answer: str
     n: int
-    passes: int
 
 
 @dataclass
@@ -88,6 +88,7 @@ class _Record:
     kept: _Kept
     i: int
     post: Snapshot
+    still: bool
 
 
 class Reading(Protocol):
@@ -128,16 +129,14 @@ class Counts:
     fresh: int = 0
     redo: int = 0
     passes: int = 0
-    unsettled: int = 0
     foreign: Dict[str, int] = field(default_factory=dict)
 
 
 class DecisionKeeper:
     """One sentence, one decision — the contract of the page's outermost ``DabtEngine.decide``."""
 
-    def __init__(self, reading: Callable[[List[DecisionRow]], str], max_passes: int = 4) -> None:
+    def __init__(self, reading: Callable[[List[DecisionRow]], str]) -> None:
         self.reading = reading
-        self.max_passes = max(1, int(max_passes))
         self.counts = Counts()
 
     def decide(self, rows: List[DecisionRow]) -> str:
@@ -145,11 +144,14 @@ class DecisionKeeper:
         c = self.counts
         prev = [dict(r.fields) for r in rows]
         recs = [r.record for r in rows]
-        kept = recs[0].kept if recs and recs[0] is not None else None
-        if kept is not None and kept.n == len(rows) and all(x is not None and x.kept is kept and x.i == i and x.post == prev[i] for i, x in enumerate(recs)):
-            c.kept += 1
-            return kept.answer
-        if any(x is not None for x in recs):
+        k0 = recs[0].kept if recs and recs[0] is not None else None
+        kept: Optional[_Kept] = None
+        if k0 is not None and k0.n == len(rows) and all(x is not None and x.kept is k0 and x.i == i and x.post == prev[i] for i, x in enumerate(recs)):
+            if recs[0].still:           # the rows stand as the decision left them, and they stand still: nothing is read
+                c.kept += 1
+                return k0.answer
+            kept = k0                   # the same decision, its rows not yet still: read once more, for the rows alone
+        elif any(x is not None for x in recs):
             c.redo += 1
             for i, x in enumerate(recs):
                 if x is not None:
@@ -158,31 +160,17 @@ class DecisionKeeper:
                             c.foreign[f] = c.foreign.get(f, 0) + 1
         else:
             c.fresh += 1
-        first: Optional[str] = None
-        n, settled = 0, False
-        while True:
-            answer = self.reading(rows)
-            n += 1
-            c.passes += 1
-            if n == 1:
-                first = answer
-            now = [dict(r.fields) for r in rows]
-            if now == prev:
-                settled = True
-                break
-            prev = now
-            if n >= self.max_passes:
-                break
-        assert first is not None
-        if settled:
-            k = _Kept(first, len(rows), n)
-            for i, r in enumerate(rows):
-                r.record = _Record(k, i, prev[i])
+        answer = self.reading(rows)
+        c.passes += 1
+        now = [dict(r.fields) for r in rows]
+        still = now == prev
+        if kept is not None:
+            c.kept += 1                 # that reading's answer is thrown away
         else:
-            c.unsettled += 1
-            for r in rows:
-                r.record = None
-        return first
+            kept = _Kept(answer, len(rows))
+        for i, r in enumerate(rows):
+            r.record = _Record(kept, i, now[i], still)
+        return kept.answer
 
     def decision(self, rows: List[DecisionRow]) -> Decision:
         return Decision.parse(self.decide(rows))

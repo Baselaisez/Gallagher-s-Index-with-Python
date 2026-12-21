@@ -463,10 +463,10 @@ class NounEnding:
             return Claim(oc, "office") if oc == "jarr" else None
         if w.endswith("ِي") and not re.match("^[وفبكل]?ال", bw):
             return None
-        if w.endswith("\u064d") and not (r.afterJarr and not (i > 0 and pv is not None and re.match("^[وف]?رب$", bare(pv.w or "")))):
+        if re.search("\u064d\u0651?$", w) and not (r.afterJarr and not (i > 0 and pv is not None and re.match("^[وف]?رب$", bare(pv.w or "")))):   # (v372-ENG) مُتَعَدٍّ: the kasratān stands before the shadda
             nn = c.noun(w)
             lms = [re.split("[\\s(]", nfc(x))[0] for x in (str(r.lemma or ""), str((nn or {}).get("lemma") or ""))]
-            if any(re.search("\u064d$|ِي$", x) for x in lms):
+            if any(re.search("\u064d\u0651?$|ِي$", x) for x in lms):
                 return None
             if not r.lemma and not nn and re.match("^.ا.$", bw):
                 return None
@@ -602,7 +602,8 @@ class NounEnding:
         if rz.get("manner") in ("taqdiri", "mahalli"):
             return None
         if rz.get("by") == "huruf" and _t("\u064e[\u064b-\u0670]*انِ$", w):
-            return Claim("jarr") if r.afterJarr else None
+            after_mundhu = i > 0 and pv is not None and re.match("^[وف]?(مذ|منذ)$", bare(pv.w or "")) is not None   # (v372-ENG) «مُنْذُ يَوْمَانِ»
+            return Claim("jarr") if (r.afterJarr and not after_mundhu) else None
         if rz.get("by") == "huruf":
             if ((w.endswith("ُونَ") and len(bw) < 5 and not re.match("^[\u0621-\u064a][\u064e\u0650]", w))
                     or (w.endswith("نِ") and not _t("\u064e[\u064b-\u0670]*انِ$", w) and not _t("\u0650ينَ?$", w)

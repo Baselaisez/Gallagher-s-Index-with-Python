@@ -5,8 +5,8 @@
 
 * ``g`` lines — ``NasikhGate.read`` on every row of every authored sentence, against qissa_core/core_grammar/nahw/nasikh.py (no oracle);
 * ``d`` lines — the decision's contract (qissa_core/core_grammar/nahw/decision.py ``DecisionKeeper``) replaying the page's own readings:
-  the five answers (asked, asked again, asked on a copy, asked after a foreign note, asked once more), the rows it leaves, and its counts
-  (kept / fresh / redone / passes / unsettled) must be the page's.
+  the six answers (asked, asked again, asked on a copy, asked a third time, asked after a foreign note, asked once more), the rows it
+  leaves, and its counts (kept / fresh / redone / readings) must be the page's.
 
 Prints one JSON object (the smoke check reads it); exit 1 on a disagreement. ``--fixture`` writes a small record for the unit tests
 (every N-th ``d`` line and the ``g`` lines that hold a verb of kāna's family).
@@ -46,12 +46,12 @@ def replay(d):
     st = lambda ix: [tbl[k] for k in ix]  # noqa: E731
     keeper = DecisionKeeper(RecordedReading([(st(b), a, st(n)) for b, a, n in d["passes"]]))
     rows = [DecisionRow(s) for s in st(d["rows0"])]
-    ans = [keeper.decide(rows), keeper.decide(rows), keeper.decide([r.copy() for r in rows])]
+    ans = [keeper.decide(rows), keeper.decide(rows), keeper.decide([r.copy() for r in rows]), keeper.decide(rows)]
     note = next(t["__foreign372"] for t in tbl if "__foreign372" in t)   # the foreign note, as the page recorded it
     rows[0].fields["__foreign372"] = note
     ans += [keeper.decide(rows), keeper.decide(rows)]
     c = keeper.counts
-    return ans, [r.fields for r in rows], [c.kept, c.fresh, c.redo, c.passes, c.unsettled]
+    return ans, [r.fields for r in rows], [c.kept, c.fresh, c.redo, c.passes]
 
 
 def decision_line(d, out):

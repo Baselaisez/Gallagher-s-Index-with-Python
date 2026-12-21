@@ -24311,13 +24311,13 @@ class CaseEngine {
       // the indefinite manqus is SPELLED like any majrur (جَارٍ، سَاعٍ raf'
       // with an estimated damma) — where the lexicon owns the word and its
       // lemma ends in the manqus's own kasratan, the claim stands down.
-      if (/ٍ$/.test(w) && !(r.afterJarr && !(i > 0 && rows[i - 1] && /^[وف]?رب$/.test(stripAr(rows[i - 1].w || "").replace(/[^ء-ي]/g, "")))) /* (wave 174) فِي دَارٍ: behind a jarr letter the kasratān is jarr on the sound noun and on the manqūṣ alike — but رُبَّ's majrūr holds a rafʿ place (وَرُبَّ بَاقٍ) */) {
+      if (/ٍّ?$/.test(w) /* (v372-ENG) مُتَعَدٍّ: NFC writes the kasratān BEFORE the shadda, so the manqūṣ whose last letter is doubled never reached this rule (izhar-al-asrar 8:s2, 9:s1, 9:s2, 10:s1 — a khabar in rafʿ claimed jarr) */ && !(r.afterJarr && !(i > 0 && rows[i - 1] && /^[وف]?رب$/.test(stripAr(rows[i - 1].w || "").replace(/[^ء-ي]/g, "")))) /* (wave 174) فِي دَارٍ: behind a jarr letter the kasratān is jarr on the sound noun and on the manqūṣ alike — but رُبَّ's majrūr holds a rafʿ place (وَرُبَّ بَاقٍ) */) {
         // the LEXICON's citation form knows the manqus (خَالٍ، مُسْتَغْنٍ) even
         // where the rules already guessed a hollow lemma for it — ask it
         let nn = null;
         try { nn = typeof RootFinder !== "undefined" ? RootFinder.nounFromCorpus(w) : null; } catch (e) {}
         const lms = [r.lemma || "", (nn && nn.lemma) || ""].map(x => x.normalize("NFC").split(/[\s(]/)[0]);
-        if (lms.some(x => /ٍ$|ِي$/.test(x))) return null;
+        if (lms.some(x => /ٍّ?$|ِي$/.test(x))) return null;
         if (!r.lemma && !nn && /^.ا.$/.test(stripAr(w).replace(/[^ء-ي]/g, ""))) return null;
       }
       // a pronoun-tailed noun reads its case at the SEAM — matched on the
@@ -24484,7 +24484,7 @@ class CaseEngine {
       // jarr ends in the same written ـَانِ (الْإِنْسَانِ beside كِتَابَانِ), so
       // the raf'-by-alif claim is honest only where context settles it.
       if (rz.by === "huruf" && /َ[ً-ٰ]*انِ$/.test(w))
-        return r.afterJarr ? { k: "jarr" } : null;
+        return r.afterJarr && !(i > 0 && rows[i - 1] && /^[وف]?(مذ|منذ)$/.test(stripAr(rows[i - 1].w || "").replace(/[^ء-ي]/g, ""))) /* (v372-ENG) «مُنْذُ يَوْمَانِ»: after مُذْ / مُنْذُ the time may stand in rafʿ («فَيَلِيهِمَا … زَمَانٌ مُقَدَّرٌ بِالْعَدَدِ», al-Kāfiya 7:s16) — the dual's alif there is no jarr */ ? { k: "jarr" } : null;
       // …and the letters-shapes mismatched: a bare under five letters ending
       // ُونَ is no sound plural (دُونَ the zarf), and a نِ with no alif before
       // it is no dual (الْيَمَنِ) — the written last mark is the ending.
@@ -58076,21 +58076,23 @@ const Analyze372 = { off: false, noNiswa: false, noLam: false, noHati: false,
 // ── v372-ENG · one sentence, one decision. DabtEngine.decide writes its working notes into the rows it reads (__kindNoun, __mabni25, a verb
 // re-read as a noun with its cell moved to __vcell … — some 250 fields), and a later call READ them: on about 2 % of the shelf's sentences
 // a second call answered otherwise than the first, while Murib's line, MajazEngine, TashbihEngine and TartibEngine's ledger each ask for the
-// same sentence (CLAUDE.md «v371-T, round 4»). What a reader saw was a mixture: the offices of the FIRST answer (Murib keeps it) on the rows
-// as the later calls had left them. That mixture is what every gauge was tuned on, so it is kept — made one decision:
-//   · the ANSWER of a sentence is its first reading (what Murib's line always had);
-//   · the same call then reads the sentence again until its rows stand still (a pass that changes no field of any row; four passes at
-//     most — on the shelf 88 % of the sentences stand after the first, 9 % need one more) and throws those passes' answers away: the rows
-//     end where the later callers used to leave them;
-//   · asked again on rows that stand as a decision left them — the same array or a `{ ...row }` copy (the record rides on each row under a
-//     symbol key, unseen by Object.keys / JSON) — it hands back that one answer (a copy two levels deep): the second answer IS the first;
-//   · where another engine has changed a row since (the arkān reader gives each row the word after it), the sentence is decided once more
-//     from the rows as they are, and that answer serves every caller after it.
+// same sentence (CLAUDE.md «v371-T, round 4»). The ANSWER is now one:
+//   · a sentence's decision is its first reading; asked again — on the same rows or on a `{ ...row }` copy of them (the record rides on
+//     each row under a symbol key, unseen by Object.keys / JSON) — decide hands back THAT answer (a copy two levels deep): the second
+//     answer is the first, by design;
+//   · the ROWS go on as they always did: until they stand still, each later call still reads the sentence once (its notes settle, a verb
+//     is re-read as the noun it is) and throws that reading's answer away — every engine that reads a row finds it in the state it found
+//     before (the lab's later callers on the same rows, the audits' on their copies); once a reading changes no field of any row, nothing
+//     more is read;
+//   · where another engine has changed a row since (the arkān reader gives each row the word after it), the sentence is decided once
+//     more from the rows as they are, and that answer serves every caller after it.
 // Top-level calls only: inside vowel() the sentence's context is live and its own calls are its own. `DabtEngine.decide0371` is the plain
-// single pass (the checks' twin); `DabtEngine.decide.stat372()` counts kept / fresh / redone calls and passes. Switches:
-// `DabtEngine.decide.off372 = true` (the plain decide), `DabtEngine.decide.max372` (the most passes, 4).
-// Measured and NOT taken (CLAUDE.md «v372-ENG»): one pass with decide's notes taken back before each call (the fastest: the reading ×0.80)
-// moves 8 of 44,400 shelf words typed bare, 4 of them to a worse class («يا ملك الغابة» a verb); the LAST pass as the answer moves 76.
+// single reading (the checks' twin); `DabtEngine.decide.stat372()` counts kept / fresh / redone calls and readings. Switch:
+// `DabtEngine.decide.off372 = true` (the plain decide).
+// Measured and NOT taken (CLAUDE.md «v372-ENG»): one reading with decide's notes taken back before each call (the fastest: the typed
+// reading ×0.80) moves 8 of 44,400 shelf words typed bare, 4 of them to a worse class («يا ملك الغابة» a verb); the rows read at once
+// until they stand still turn one clause-maḥall verdict of the shelf's audit (its callers read COPIES and never saw the later readings);
+// the LAST reading as the answer moves 76 words.
 { const D0372 = DabtEngine.decide, S = Symbol.for("qissa.decide372"); let depth = 0; const st = { kept: 0, fresh: 0, redo: 0, passes: 0, unsettled: 0, noRec: 0, foreign: {} };
   const val = v => v === null || typeof v !== "object" ? typeof v + ":" + String(v) : JSON.stringify(v);
   const snap = r => { const o = {}; for (const k of Object.keys(r)) o[k] = val(r[k]); return o; };
@@ -58098,21 +58100,19 @@ const Analyze372 = { off: false, noNiswa: false, noLam: false, noHati: false,
   const cp = d => { if (!d || typeof d !== "object") return d; const o = Object.assign({}, d); if (Array.isArray(d.out)) o.out = d.out.map(x => x && typeof x === "object" ? Object.assign({}, x) : x); return o; };
   DabtEngine.decide = function (rows) {
     if (depth > 0 || this._depth361 > 0 || arguments.length !== 1 || !Array.isArray(rows) || !rows.length || DabtEngine.decide.off372 || rows.some(r => !r || typeof r !== "object")) { depth++; try { return D0372.apply(this, arguments); } finally { depth--; } }
-    if (DabtEngine.decide.next372) rows.forEach((r, i) => { if (r.__next === undefined) r.__next = rows[i + 1] ? rows[i + 1].w : ""; });   /* OFF. The vowelling path gives every row the word after it (`__next`); a decision asked on its own (Murib's line) has none until the arkān reader adds it, and is then read again. Giving it to every caller from the start was measured on the shelf (10,053 readings, one pass): 11 sentences move, by the authored case 8 words better and 3 worse («يَا هَادِيَ الطَّرِيقِ») — left off until that rule is narrowed */
-    let prev = null;
-    try { prev = rows.map(snap); const recs = rows.map(r => r[S] || null), g = recs[0] && recs[0].g;
-      if (g && g.n === rows.length && recs.every((c, i) => c && c.g === g && c.i === i && same(prev[i], c.post))) { st.kept++; return cp(g.d); }
-      if (recs.some(Boolean)) { st.redo++; if (st.trace) recs.forEach((c, i) => { if (c) for (const f of new Set([...Object.keys(prev[i]), ...Object.keys(c.post)])) if (prev[i][f] !== c.post[f]) st.foreign[f] = (st.foreign[f] || 0) + 1; }); } else st.fresh++;
-    } catch (e) { prev = null; st.noRec++; }
-    const max = Math.max(1, Number(DabtEngine.decide.max372) || 4); let d, first, n = 0, settled = false;
-    for (;;) { depth++; try { d = D0372.call(this, rows); } finally { depth--; } n++; st.passes++; if (n === 1) first = d;
-      let now = null; try { now = rows.every(r => r && typeof r === "object") ? rows.map(snap) : null; } catch (e) { now = null; }
-      if (!now || !prev) { prev = null; break; }
-      if (now.length === prev.length && now.every((s, i) => same(s, prev[i]))) { settled = true; break; }
-      prev = now; if (n >= max) break; }
-    if (settled) { const g = { d: cp(first), n: rows.length, passes: n }; rows.forEach((r, i) => { r[S] = { g, i, post: prev[i] }; }); }
-    else { st.unsettled++; rows.forEach(r => { if (r && typeof r === "object") delete r[S]; }); }
-    return first; };
+    if (DabtEngine.decide.next372) rows.forEach((r, i) => { if (r.__next === undefined) r.__next = rows[i + 1] ? rows[i + 1].w : ""; });   /* OFF. The vowelling path gives every row the word after it (`__next`); a decision asked on its own (Murib's line) has none until the arkān reader adds it, and is then made once more. Giving it to every caller from the start was measured on the shelf (10,053 readings, one each): 11 sentences move, by the authored case 8 words better and 3 worse («يَا هَادِيَ الطَّرِيقِ») — left off until that rule is narrowed */
+    let prev = null, g = null;
+    try { prev = rows.map(snap); const recs = rows.map(r => r[S] || null), g0 = recs[0] && recs[0].g;
+      if (g0 && g0.n === rows.length && recs.every((c, i) => c && c.g === g0 && c.i === i && same(prev[i], c.post))) { if (recs[0].still) { st.kept++; return cp(g0.d); } g = g0; }
+      else if (recs.some(Boolean)) { st.redo++; if (st.trace) recs.forEach((c, i) => { if (c) for (const f of new Set([...Object.keys(prev[i]), ...Object.keys(c.post)])) if (prev[i][f] !== c.post[f]) st.foreign[f] = (st.foreign[f] || 0) + 1; }); } else st.fresh++;
+    } catch (e) { prev = null; g = null; st.noRec++; }
+    let d; depth++; try { d = D0372.call(this, rows); } finally { depth--; } st.passes++;
+    let now = null; try { now = prev && rows.every(r => r && typeof r === "object") && rows.length === prev.length ? rows.map(snap) : null; } catch (e) { now = null; }
+    if (!now) { st.unsettled++; rows.forEach(r => { if (r && typeof r === "object") delete r[S]; }); return g ? cp(g.d) : d; }
+    const still = now.every((s, i) => same(s, prev[i]));
+    if (g) st.kept++; else g = { d: cp(d), n: rows.length };   /* a later call on the same decision: the reading only moved the rows on; its answer is not used */
+    rows.forEach((r, i) => { r[S] = { g, i, post: now[i], still }; });
+    return cp(g.d); };
   DabtEngine.decide.stat372 = () => st; DabtEngine.decide.kept371 = () => st.kept; DabtEngine.decide0371 = D0372; DabtEngine.decide.KEY372 = S; }
 // The manifest shortcut lands on #deck; honour it, and any later hash change.
 function openFromHash(){

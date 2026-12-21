@@ -3,8 +3,8 @@
 //   {g: 1, id, rows, gate}       — every authored sentence of the shelf: the analyzer's rows (the fields NasikhGate reads) and NasikhGate.read on every row;
 //   {d: 1, id, mode, tbl, rows0, passes, calls, final, stat}
 //                                 — every STEP-th sentence (default 8; bare and vowelled in turn): the plain decide's readings on a twin set of rows
-//                                   (rows before → answer → rows after, until they stand still; then again after a foreign note), and what the page's
-//                                   DabtEngine.decide answers when asked, asked again, asked on a copy, asked after the note, asked once more — with the
+//                                   (rows before → answer → rows after: three readings, then two more after a foreign note), and what the page's
+//                                   DabtEngine.decide answers when asked, asked again, asked on a copy, asked a third time, asked after the note, asked once more — with the
 //                                   rows it leaves and its counts. A row is recorded as the page compares it (field → a hash of «typeof:value» / its JSON).
 //   dump(page, outPath, {step, limit}) — used by the smoke check;   node tools/decide_page372.js OUT.jsonl  (STEP=n LIMIT=n) — standalone.
 const fs = require('fs'), path = require('path');
@@ -20,11 +20,11 @@ const SENT = ([keys, step]) => { const D = DabtEngine, J = JSON.stringify, out =
     const mode = (n / step) % 2 ? 'bare' : 'vowelled', tx = mode === 'bare' ? text.replace(/[ً-ْ]/g, '') : text;
     let A, B; try { A = SentenceAnalyzer.analyze(tx); B = SentenceAnalyzer.analyze(tx); } catch (e) { continue; } if (!A || !A.length || A === B || A.some(r => !r || typeof r !== 'object')) continue;
     const tbl = [], ix = new Map(), snapRow = r => { const o = {}; for (const k of Object.keys(r)) o[k] = h32(val(r[k])); const s = J(o); let i = ix.get(s); if (i === undefined) { i = tbl.length; tbl.push(o); ix.set(s, i); } return i; }, snap = R => R.map(snapRow);
-    const passes = [], settle = () => { let prev = snap(B); for (let k = 0; k < 4; k++) { const ans = J(D.decide0371.call(D, B)), now = snap(B); passes.push([prev, ans, now]); if (J(now) === J(prev)) return; prev = now; } };
-    const rows0 = snap(B); settle(); B[0].__foreign372 = 1; settle();
-    const s0 = D.decide.stat372(), c0 = [s0.kept, s0.fresh, s0.redo, s0.passes, s0.unsettled], calls = [];
-    calls.push(J(D.decide(A))); calls.push(J(D.decide(A))); calls.push(J(D.decide(A.map(r => ({ ...r }))))); A[0].__foreign372 = 1; calls.push(J(D.decide(A))); calls.push(J(D.decide(A)));
-    const s1 = D.decide.stat372(), stat = [s1.kept, s1.fresh, s1.redo, s1.passes, s1.unsettled].map((x, i) => x - c0[i]);
+    const passes = [], read = k => { for (let q = 0; q < k; q++) { const prev = snap(B), ans = J(D.decide0371.call(D, B)); passes.push([prev, ans, snap(B)]); } };
+    const rows0 = snap(B); read(3); B[0].__foreign372 = 1; read(2);   /* the plain decide on the twin: three readings, the foreign note, two more */
+    const s0 = D.decide.stat372(), c0 = [s0.kept, s0.fresh, s0.redo, s0.passes], calls = [];
+    calls.push(J(D.decide(A))); calls.push(J(D.decide(A))); calls.push(J(D.decide(A.map(r => ({ ...r }))))); calls.push(J(D.decide(A))); A[0].__foreign372 = 1; calls.push(J(D.decide(A))); calls.push(J(D.decide(A)));
+    const s1 = D.decide.stat372(), stat = [s1.kept, s1.fresh, s1.redo, s1.passes].map((x, i) => x - c0[i]);
     out.push(J({ d: 1, id, mode, tbl, rows0, passes, calls, final: snap(A), stat })); }
   return out; };
 async function dump(page, out, opt = {}) {
