@@ -1763,3 +1763,20 @@ Pages run 47385588029 succeeded: v370 is live. CI is green on `0d33210` and `108
 
 **Plan:** as each agent reports, merge it in /home/user/Gallagher-s-Index-with-Python; then the whole suite on the merged tree (the first read of «v372-H roles» pins its coverage), fixes, push, and tell the owner.
 **Waiting on people:** a working API key (the env var takes effect only after a session restart); Colab results; the kanal sheets; the irab-300 focused sheet; 059#7.
+## 2026-12-21 18:22 UTC — scheduled trace: ENG merged; OOP reported and its merge clashed (two NasikhGate twins), reconciliation started; SEC's proof committed
+
+**Landed (local, NOT pushed):**
+- `24b30646` — merge of tmp/eng372 (ENG reported). `DabtEngine.decide` gives one answer per sentence (its first reading; rows advance as before; switch `off372`). The typed sentence is ×0.94 faster (median of six pairs), not the ×0.62 hoped for: that figure belonged to a memo that changes what is shown. Also: the women's nūn kept in naṣb/jazm; «فليتوكل» read as the lām of command; five «مَا» rules, four complete kāna; «هَاتِهَا». Pins: «مَا» 60 → 55 / 1,057; kāna 60 / 1,189 → 56 / 1,185; ism fiʿl 3 / 46 → 2 / 45. Sign readings: 6 of 79 closed; ENG judged 73 not to be sign errors. Python twin: the decision's contract and NasikhGate (1,018 sentences, 6,108 calls, 0 disagreements); the body of one reading is not ported. ENG's sharded suite: 728 of 728 checks that ran pass. The quick gate on the merged tree: OK.
+- **Found by ENG:** `tools/jumla_equal.js` had been comparing «[object Object]» strings, so v371-T's «0 differ» proved nothing. With real comparison, 299 of 600 differ between stepped and one-shot on the base page too. Not yet known whether that is the tool's wait or the page.
+- **Open failure:** `release.py --check` stops at «validate shudhur-al-dhahab» (25 errors). OOP's suite shows the matching failure «v365-A — Shudhūr chapters 8–69 … chapter 16 / 20 / 34 / 45 changed (4)». Both come from the earlier re-derivation `ffcf5473`, not from this round. To be settled before the push.
+
+**OOP reported (tmp/oop372; `b15ff087`, `adbffcc8`):** seven reading gates twinned; on 16,450 sentences 2,428,510 answers differ 0 times. LazimEngine's ledger matches: 1,972 verbs. Classes with no twin: 95 → 89 of 113. Speed: the review note's jump 113.5 → 37 ms (median); the v362 jump 50 → 46.5 ms (ceiling 65); the door unchanged. OOP's suite: 725 checks ran, 724 pass; the one failure is the Shudhūr one above. **Merge into main clashed:** ENG and OOP each wrote `nahw/nasikh.py` with different APIs, and only ENG's has the new tamm372 rule. The merge was aborted. An Opus agent is reconciling them in /home/user/q-oop (merging main into tmp/oop372, one class, both parity tools at 0, the touched smoke checks).
+
+**Running:**
+- **STO** (/home/user/q-sto): at `df7a484d` (refit chain over the new corpus); no new commit since 16:22.
+- **QWD** (/home/user/q-qwd): at `358daf81`; no new commit since 16:22.
+- **SEC** (/home/user/q-sec): `1cb23a65` the proof — minify_parity.js (plain vs minified site, with a control load), a smoke check, the site check made portable. Not reported yet.
+- **NasikhGate reconciliation** (/home/user/q-oop).
+
+**The owner said:** «How many tasks has left?» — answered: five agents, then merge, suite and push. «Ok do not add any other tasks you can do all of them with opus 5.5» — decided: no new tasks; all remaining work (merges, fixes, the suite, the push) on Opus 5.5, none on Fable.
+**Waiting on people:** a working API key; Colab results; the kanal sheets; the irab-300 focused sheet; 059#7.
