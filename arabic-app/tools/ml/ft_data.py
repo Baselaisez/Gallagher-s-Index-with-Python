@@ -18,7 +18,8 @@ THE SPLIT (nothing is invented here — every cut is one the project already mad
           quran-roles     content/eval/roles_train.jsonl — the TRAIN sūras of content/eval/roles_split.json (v369-T, seed 369); the
                           verse's own vowels give the ending, the iʿrāb book's labels the role (rights: see CLAUDE.md «v369-T roles»)
           owner           the owner's TRAIN records of content/eval/owner_sentences.jsonl (HIS split) less the DEV slice; a field he or
-                          the second check holds as doubtful is absent from the gold and stays unlabelled
+                          the second check holds as doubtful is absent from the gold and stays unlabelled; (v372-RUL) so does a field his
+                          rulings call a misprint or «owner to clarify», and a blank C row of a second check («unruled (second check C)»)
           tashkeela       a sample of the TRAIN books of tools/ml/corpus_split.json (v369-vowel, seed 369) — endings only, GPL-2.0
   DEV     dev-typed       content/eval/typed_sentences.jsonl (v368/v369's DEV) — the records that carry a vowelled gold
           dev-roles       content/eval/roles_dev.jsonl — the DEV sūras, the graded verses (4–25 words, not held by the app)
@@ -343,13 +344,19 @@ def cmd_build(A):
         return row(r["id"], source, split, "sura %d" % r["sura"], ws, vs, ro, ca)
     take([role_row(r, "quran-roles", "train") for r in read_jsonl(ROOT / "content/eval/roles_train.jsonl")], "quran-roles", W)
     # ── the owner's records
+    sys.path.insert(0, str(ROOT / "tools")); import owner_sentences_sheet as SH
+    def lab(x, k):   # (v372-RUL) no label from a misprint, a ruling the owner is asked to clarify, or a blank C row of a second check
+        if SH.not_a_label((x.get("status") or {}).get(k)):
+            if x.get(k): guard["owner: «%s» not taken (%s)" % (k, (x.get("status") or {}).get(k).split(" (")[0])] += 1
+            return None
+        return x.get(k)
     def owner_row(r, source, split):
-        X = r["expect"]["words"]; ws = [bare(x["typed"]) for x in X]; vs = [x.get("vowelled") for x in X]; en = [E(v) for v in vs]
+        X = r["expect"]["words"]; ws = [bare(x["typed"]) for x in X]; vs = [lab(x, "vowelled") for x in X]; en = [E(v) for v in vs]
         for i, x in enumerate(X):   # a typed word that carries (the source's) vowels but not every mark stands in the gold as it was typed: an ending it
             # does NOT write must not become the label «-» (no mark) just because its last letter is ا و ي ى; a mark it does write stays a label
             if en[i] == "-" and (x.get("status") or {}).get("vowelled") == "typed by the owner" and T.wcode(clean(vs[i])) < 2:
                 en[i] = None; guard[source + ": «no mark» not taken from a half-vowelled typed word"] += 1
-        return dict(row(r["id"], source, split, r["id"].split("-")[0], ws, vs, [x.get("role") or None for x in X], [x.get("case") or None for x in X], end=en), text=r["text"])
+        return dict(row(r["id"], source, split, r["id"].split("-")[0], ws, vs, [lab(x, "role") or None for x in X], [lab(x, "case") or None for x in X], end=en), text=r["text"])
     take([owner_row(r, "owner", "train") for r in R if r.get("split") == "train" and r["id"] not in devids], "owner", W, own_of=lambda r: r["id"])
     # ── TRAIN · Tashkeela sample (support; endings only)
     tk = work / "tashkeela_sample.jsonl"

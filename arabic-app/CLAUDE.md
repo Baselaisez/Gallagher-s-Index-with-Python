@@ -22010,3 +22010,42 @@ ships (its weights, trained on all roots in the seed-7 order) is unchanged; only
   voice sample, i18n, canon, inventory `--files-only` — all rc 0; `local_gate.sh --quick` OK. Smoke subset (`SMOKE_ONLY`, the five checks that
   read `BabModel` / `BAB_MODEL`: «the learned layer…», «the badiʿ panels in the sheet…», «v334-C — Learning lab», «v368-ML», «v371-S — the
   Lāmiyya's rules»): 5 / 5 PASS (95 s); the locked checks not run, never in the pattern.
+
+## v372-RUL — the owner's rulings applied (2026-12-21)
+
+The owner returned the ibare-100 second-check sheet (91 places in 53 rows: C 60 · D 5 · E 26; 31 rows filled in free Turkish), then ruled the
+five blank GENERAL rows through the coordinator («Yes, take K for all five groups»). His rulings are a MAIN source («Which source decides»).
+
+```sh
+python3 tools/owner_rulings_apply.py extract SHEET.xlsx --set kanal3 --out research/owner-sentences/kanal3-200-rulings-DATE.json   # rows → draft
+#   READ every row with «kind»: null (blank → unruled, «M/S/K», a ticked True → K «auto» are filled for you) and write its decision
+python3 tools/owner_rulings_apply.py apply research/owner-sentences/kanal3-200-rulings-DATE.json [--dry-run]   # → content/eval/owner_sentences.jsonl
+python3 tools/owner_sentences_score.py --gold content/eval/owner_sentences.jsonl --analysis DIR/owner_analysis.json --set kanal3 --out DIR
+```
+- **The decision file is the input** (ibare: `research/owner-sentences/ibare-100-rulings-2026-12-21.json`), so a human can correct how a Turkish
+  ruling was read before it is applied: `kind` M / S / K / written / either / misprint / clarify / unruled, `set` (the gold's own codes: vowelled,
+  role, case, root, form, bab, tense, mood, voice, sigha — the row's field AND what follows from it: a vowel ruled manṣūb makes the case
+  «mansub»), `alts` (with either; «∅» = no value allowed), `reading` (misprint), `follows` (a blank row carried by the row it depends on —
+  «13. kelimeye bağlı», «diğerleri de aynı şekilde»), `note`. A general row's places may carry their own `set`. Apply is idempotent.
+- **Statuses** (per field): «ruled (owner DATE): KIND» (+ « (general)» for a GENEL row, « · follows ROW» for a carried row), «either (owner DATE)»
+  (gold = his preferred reading, the word's `alts` the others), «misprint (owner DATE)» (no value; `misprint.reading` = the right word),
+  «owner to clarify» (no value; `pending` keeps the candidates), «unruled (second check C|D|E)» (C keeps the value the gold has — the checker's;
+  D / E stay held). Each touched word: `rulings[field]` = {ruledAt, kind, row, ruling (his text), note}; each touched record: `ruledAt`.
+- **Readers taught:** `owner_sentences_sheet.py` (`answer_of` writes a gold code as the sheet's answer — round-trip proven in the selftest;
+  `unscored`, `not_a_label`); the scorer (`--gold`: a fresh analysis against the gold, no sheet; an allowed alternative is right; misprint /
+  to clarify / blank D–E not scored; blank C scored as before; `--rulings` also takes the READ .json); `tools/ml/ft_data.py` takes no label
+  from a misprint, a to-clarify field or a blank C row (blank D / E were already held).
+- **ibare applied:** K 47 places (39 of them general: لَيْسَ no bāb 12; and the five groups 27 — the māḍī's maḥall 5, «ليس بـ…» 7, فيما/عمّا/بما 4,
+  إذا maḥallan manṣūb 7, kasra before hamzat al-waṣl 4) + 2 carried · M 9 (the root ف ت و, 6 general) + 1 carried · S 1 · written 7 + 4 carried ·
+  either 5 · misprint 2 (016#15 «المرجوع» → الرُّجُوعِ, 031#24 «حمل» → حِلَّ) · owner to clarify 4 (059#7 يحرما: vowel «lem yuhrimâ, meçhul», bāb 5,
+  form «also II» disagree — back to him) · unruled 9 (per-sentence blank rows: C 5 fields in 3 words, D 1, E 3). 12 of the places are on TEST
+  records (counted, never listed). Readings beyond the bare cell, each in its note: 082#2 the case M makes the vowel «وَحَقُّ» (his text writes it);
+  027#8 «ذَاكَ» maḥallan marfūʿ; 045#8 «وَحِفْظَ» maʿṭūf on the ism of أَنَّ; 007#2 the maṣdariyya «مَا» kept as an alternative (his «ikinci ihtimal»);
+  023#13 «öncelikle» read as his answer (passive), not as a mere preference.
+- **Re-score** (`research/owner-sentences/ibare-100-score-ruled-2026-12-21.txt`; the 12-10 analysis was lost, regenerated on today's page, 15.8 s):
+  TRAIN vowel 1,597/1,738 → 1,608/1,753 · ending 1,064/1,150 → 1,074/1,162 · role 1,556/1,746 → 1,557/1,748 · case 1,217/1,373 → 1,216/1,374 ·
+  bāb 176/195 → 176/196 (077#18 bāb 1 — the engine's certain 5) · conj 248/260 → 250/262; root, form, tense, voice, ṣīgha unchanged. Certain and
+  wrong 28 → 29 of 2,222. TEST totals: vowel 246/273 → 246/276, case 184/219 → 184/221.
+- **Training rows** (ibare TRAIN less the DEV slice): no record dropped; vowel labels 1,448 → 1,461 (+15 ruled from held, −2 blank C), role 1,457
+  (+1 −1, 1 changed), case 1,159 (+1 −1, 3 changed); the DEV slice +1 role +1 case.
+- No smoke check reads the owner's gold (`owner_sentences` does not occur in tools/smoke_test.js); «v371-E2» (his sentences' rules) PASS.
