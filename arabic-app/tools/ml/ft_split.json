@@ -1,7 +1,7 @@
 {
  "_": "v371-M — the split of the app's own fine-tuned model (tools/ml/ft_data.py build). TRAIN: the shelf, the role corpus' TRAIN sūras (roles_split.json), the owner's TRAIN records less the DEV slice, a Tashkeela sample of the TRAIN books (corpus_split.json). DEV: typed_sentences (vowelled gold), devside_vowel, roles_dev (graded verses), the owner DEV slice. TEST: the owner's TEST records. The locked sets are not opened; the retired role set (v371-R) is no source.",
  "seed": "v371-M",
- "commit_page_bytes": 97282783,
+ "commit_page_bytes": 97282664,
  "end_classes": [
   "a",
   "u",
@@ -153,13 +153,13 @@
   "ibare": {
    "train records": 70,
    "train words": 1471,
-   "train endings": 1460,
+   "train endings": 1447,
    "dev records": 15,
    "dev words": 292,
    "dev endings": 291,
    "test records": 15,
    "test words": 276,
-   "test endings": 276
+   "test endings": 273
   },
   "kanal": {
    "train records": 68,
@@ -187,13 +187,25 @@
  "second_check": null,
  "files": {
   "train": {
-   "sha256": "9faa48ba1ccedb6981b006c1b84835ae7d6ab788cc1a6ce7a47c923df26d40be",
-   "rows": 11623,
+   "sha256": "769da9db5774890727d87fc8dc7d3864222da5d5d31405150c2920d084d72bd9",
+   "rows": 12592,
    "by_source": {
+    "iarab-hadith": {
+     "rows": 454,
+     "words": 5888,
+     "endings": 381,
+     "roles": 591
+    },
+    "iarab-quran": {
+     "rows": 515,
+     "words": 7278,
+     "endings": 0,
+     "roles": 756
+    },
     "owner": {
      "rows": 289,
      "words": 6091,
-     "endings": 6020,
+     "endings": 6007,
      "roles": 6054
     },
     "quran-roles": {
@@ -211,9 +223,21 @@
    }
   },
   "dev": {
-   "sha256": "007b91971258c5ec28ae4e682a132ffdde42c6fe64f504300c8dbd99f4b67cdf",
-   "rows": 4187,
+   "sha256": "e337375532f7d971e497c1c93d307e2234d539e653b994de361cb6681c9694a6",
+   "rows": 4327,
    "by_source": {
+    "dev-iarab-hadith": {
+     "rows": 44,
+     "words": 572,
+     "endings": 47,
+     "roles": 51
+    },
+    "dev-iarab-quran": {
+     "rows": 96,
+     "words": 1115,
+     "endings": 0,
+     "roles": 113
+    },
     "dev-roles": {
      "rows": 820,
      "words": 9179,
@@ -236,51 +260,59 @@
      "rows": 45,
      "words": 980,
      "endings": 969,
-     "roles": 973
+     "roles": 972
     }
    }
   },
   "test": {
+   "sha256": "c03ed49d1557f786642fb617384bd8877070f9178dc7efc6924212ddca6cff50",
    "rows": 60,
-   "written": false
+   "by_source": {
+    "owner-test": {
+     "rows": 60,
+     "words": 1191,
+     "endings": 1178,
+     "roles": 1184
+    }
+   }
   }
  },
  "train_end_classes": {
-  "a": 33935,
-  "-": 27005,
-  "i": 26020,
-  "u": 21888,
-  "o": 14272,
-  "an": 6244,
-  "in": 5364,
-  "un": 5276
+  "a": 34032,
+  "-": 27053,
+  "i": 26042,
+  "u": 21938,
+  "o": 14291,
+  "an": 6336,
+  "in": 5373,
+  "un": 5307
  },
  "train_roles": {
-  "verb": 27566,
-  "particle": 25065,
-  "majrur": 17751,
-  "mudafIlayh": 11180,
-  "atf": 6845,
-  "maful": 6801,
-  "mubtada": 6764,
-  "fail": 5475,
-  "khabar": 5462,
-  "nat": 4377,
-  "zarf": 3843,
-  "ismKana": 1391,
-  "ismInna": 1352,
-  "khabarKana": 1324,
-  "hal": 1108,
-  "naib": 954,
-  "badal": 943,
-  "khabarInna": 844,
-  "mutlaq": 709,
-  "tamyiz": 388,
-  "munada": 338,
-  "tawkid": 225,
-  "lah": 148,
-  "mustathna": 120,
-  "maah": 6,
+  "verb": 27713,
+  "particle": 25199,
+  "majrur": 17806,
+  "mudafIlayh": 11232,
+  "maful": 6975,
+  "mubtada": 6944,
+  "atf": 6896,
+  "fail": 5522,
+  "khabar": 5498,
+  "nat": 4471,
+  "zarf": 3945,
+  "ismKana": 1409,
+  "ismInna": 1367,
+  "khabarKana": 1344,
+  "hal": 1195,
+  "badal": 973,
+  "naib": 964,
+  "khabarInna": 854,
+  "mutlaq": 728,
+  "tamyiz": 425,
+  "munada": 342,
+  "tawkid": 228,
+  "lah": 165,
+  "mustathna": 124,
+  "maah": 7,
   "noun": 5
  },
  "hosts": 30553,
@@ -291,7 +323,11 @@
   "tashkeela": "GPL-2.0 (experiments only; nothing derived from it ships)",
   "dev-typed": "own",
   "dev-roles": "as quran-roles",
-  "dev-side": "Tashkeela GPL-2.0 / Tanzil CC BY 3.0 (measure only)"
+  "dev-side": "Tashkeela GPL-2.0 / Tanzil CC BY 3.0 (measure only)",
+  "iarab-quran": "text: the Qurʾān; labels: classical iʿrāb books (authors d. 338–756 H) — public domain",
+  "iarab-hadith": "ḥadīth text and labels as quoted and stated by classical authors (d. 616–911 H) — public domain; the editions' notes are not used",
+  "dev-iarab-quran": "as iarab-quran",
+  "dev-iarab-hadith": "as iarab-hadith"
  },
  "tashkeela_sample": null
 }

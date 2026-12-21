@@ -26596,6 +26596,33 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (bad.length) throw new Error(bad.join(' | '));
   });
   // <<< v371-R
+  // >>> v372-H (v372-DATA: the locked ḥadīth role test — appended block)
+  await check('v372-H roles — the locked ḥadīth role test: stretches of ḥadīth no one has read (as four classical iʿrāb books quote them — al-ʿUkbarī, al-Suyūṭī\'s ʿUqūd al-Zabarjad, Ibn Mālik\'s Shawāhid al-Tawḍīḥ, Ibn Farḥūn\'s ʿUdda; drawn by Companion / mabḥath / ḥadīth with seed 372 before a page was parsed), the office of the words those authors analyse, typed bare and as the edition prints them: no crash, no empty answer, and what is shown as certain is right', async () => {
+    // THE LOCKED FILE IS READ BY THE WHOLE SUITE ONLY. content/eval/locked_hadith372.jsonl (written ONCE by tools/eval/hadith372_build.py, counts only printed; its sha256 is in content/eval/hadith372_wall.json)
+    // is never opened, printed or run by an agent or a script outside the whole-suite run. This check prints sums only. A named subset that matches it by accident does NOT read the file: it fails here,
+    // unread (`SMOKE_LOCKED=1` is the coordinator's own switch). KEEP «v372-H roles» OUT OF EVERY SMOKE_ONLY PATTERN (a pattern «v372», «roles» or «hadith» matches it).
+    if (process.env.SMOKE_ONLY && process.env.SMOKE_LOCKED !== '1') throw new Error('NOT READ — the locked ḥadīth role set is read by the whole suite only; this check was selected by SMOKE_ONLY (keep «v372-H roles» out of every subset pattern)');
+    const ER = require('./eval_roles.js'); const bad = []; const recs = ER.load('hadith372'); const all = [];
+    for (let i = 0; i < recs.length; i += 40) all.push(...await page.evaluate(ER.pageRun, { recs: recs.slice(i, i + 40), modes: ['bare', 'vowelled'] }));   // «vowelled» = as the edition prints the ḥadīth (the vowels it writes; ʿUqūd and the ʿUdda vowel fully or nearly, the other two lightly)
+    const M = ER.summarize(all, ['bare', 'vowelled']);
+    // WHAT THIS GOLD IS — read before reading a failure. The labels are PARTIAL (only the words the author analyses: the «mushkil» words, the hard ones) and were READ BY A RULE PARSER from the books'
+    // running prose (tools/eval/iarab372_hadith.py); the parser's error rate, hand-checked on the open tiers, is in CLAUDE.md «v372-DATA» and research/ft-model/data-v372.md. No engine and no model was
+    // run on these items before this check; nobody has looked at them. So a wrong word «shown as certain» here may be the engine's error OR a label the parser misread — the set cannot be read to tell.
+    // The floors are the standing precision floors of the locked role tests (of the roles shown as certain ≥ 99.5 % right, of the words ≥ 99.6 %). On a set this small ONE wrong word is below them:
+    // the coordinator weighs that at the first read (as was done for «v371-R roles» on 2026-12-11).
+    // THE COVERAGE FLOOR (`certainN`) IS NOT SET: it cannot be known without a read. The coordinator's FIRST whole-suite run is the first read; the coordinator pins `certainN` (both modes) from that
+    // ONE read and writes the date here. Until then `certainN: null` = no coverage floor.
+    const F = /*PINS372H*/{ items: 66, bare: { certainPct: 99.5, wordPct: 99.6, certainN: null }, vowelled: { certainPct: 99.5, wordPct: 99.6, certainN: null } }/*END372H*/;
+    if (recs.length !== F.items) bad.push('the locked ḥadīth set changed: ' + recs.length + ' items (' + F.items + ')');
+    for (const mode of ['bare', 'vowelled']) { const S = M[mode].four, P = F[mode] || {}; const pc = (a, n) => n ? Math.round(1000 * a / n) / 10 : 0;
+      console.log('      LOCKED ḥadīth roles (' + recs.length + ' items) ' + mode + ': shown as certain ' + S.certainRight + ' of ' + S.certainN + ' right, every word ' + S.certWordRight + ' of ' + S.certWordN + '; first choice ' + S.first + ', right or offered ' + S.rightOrOffered + ' of ' + S.n + ' roles');
+      if (S.crash || S.empty) bad.push('locked ḥadīth ' + mode + ': crashes ' + S.crash + ', empty answers ' + S.empty);
+      if (S.certainN && pc(S.certainRight, S.certainN) < P.certainPct) bad.push('locked ḥadīth ' + mode + ': shown as certain ' + S.certainRight + ' of ' + S.certainN + ' right = ' + pc(S.certainRight, S.certainN) + ' % (floor ' + P.certainPct + ' %)');
+      if (P.certainN != null && S.certainN < P.certainN) bad.push('locked ḥadīth ' + mode + ': only ' + S.certainN + ' roles shown as certain (floor ' + P.certainN + ')');
+      if (S.certWordN && pc(S.certWordRight, S.certWordN) < P.wordPct) bad.push('locked ḥadīth ' + mode + ': every word shown as certain ' + S.certWordRight + ' of ' + S.certWordN + ' = ' + pc(S.certWordRight, S.certWordN) + ' % (floor ' + P.wordPct + ' %)'); }
+    if (bad.length) throw new Error(bad.join(' | '));
+  });
+  // <<< v372-H
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
   });

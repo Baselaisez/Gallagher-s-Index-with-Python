@@ -22238,3 +22238,88 @@ writes no test.jsonl); the locked sets were not opened.
   the JavaScript tokenizer against Python's) is now a step of `tools/local_gate.sh` and of CI.
 - **Only Colab can settle:** the heads' accuracy (above all the whole-word vowelling), seed spread, calibration of a trained model,
   τ_role / τ_word, the students' agreement and accuracy, int8pc against w4 on a trained model; then ONE read of fresh TEST records.
+
+## v372-DATA — the classical iʿrāb corpora (2026-12-21)
+
+The owner (2026-12-21): «Take more sentences from classical books — Mushkil al-Iʿrāb, Iʿrāb al-Qurʾān, Iʿrāb Thalāthīn Sūra of Ibn Khālawayh — or the detailed iʿrāb analysis
+in the sharḥs and ḥāshiyas of fiqh, kalām, tafsīr and ḥadīth books; create more training and test data.» Worktree `tmp/data372`; scratch `…/scratchpad/data/` (PROGRESS.md
+is the trace; the fetched pages stay there). The card with every table: **`research/ft-model/data-v372.md`**. Nothing here touches an engine, a story or the page.
+
+**What exists now.**
+- `content/eval/iarab372_quran_{train,dev,retired}.jsonl` — 1,195 Qurʾān words with the office a CLASSICAL book states (Ibn Khālawayh, Makkī, al-ʿUkbarī's Tibyān,
+  al-Naḥḥās — Shamela 13237 / 5538 / 22928 / 23587), on the role corpus' own verse text, split by sūra as `roles_split.json` says (895 / 147 / 153). One verse a line; each
+  labelled word keeps every statement (`src`: book, Shamela page, printed page, the VERBATIM phrase). A word's label is set only where the books' unhedged statements agree.
+- `content/eval/iarab372_hadith_{train,dev}.jsonl` and **`content/eval/locked_hadith372.jsonl` — the NEW LOCKED PROSE TEST** — stretches of ḥadīth (≤ 25 words, cut at the
+  book's own stops) as four classical books quote and analyse them: al-ʿUkbarī «إعراب ما يشكل من ألفاظ الحديث» (7001), al-Suyūṭī «عقود الزبرجد» (14299), Ibn Mālik «شواهد
+  التوضيح» (98123) and — added, because the three «mushkil» books leave few words with one analysis — Ibn Farḥūn «العدة في إعراب العمدة» (150600), the only word-by-word
+  iʿrāb of a ḥadīth text. Train 454 items / 591 labelled words · dev 45 / 52 · **locked 67 items (66 of 4–25 words), 85 graded words, 58 noun offices**.
+- `content/rules/iarab_terms.json` — 218 terms of the grammarians' own vocabulary (term → category, meaning, the app's label where it names one; the Kufan and older
+  wordings marked). The engines' lexicon does not know these words (667 of the 9,038 words of the owner's iʿrāb passages): this file is for it.
+- `research/sources/` — nine source files (README «v372-DATA»); the four ḥadīth books are written unit by unit WITHOUT the units of the locked draw.
+
+**The locked ḥadīth set — `locked_hadith372.jsonl` is LOCKED like the two sets at the top of this file.** Nobody opens it: not `cat`, not `grep`, not a count by hand. Only the
+check **«v372-H roles — the locked ḥadīth role test»** reads it, inside the whole suite, and prints sums. **Keep «v372-H roles» out of every `SMOKE_ONLY` pattern** («v372»,
+«roles», «hadith» match it); under `SMOKE_ONLY` it fails unread (`SMOKE_LOCKED=1` is the coordinator's switch). `node tools/eval_roles.js --split hadith372` prints sums only
+and refuses `--rows`; `--split hadith372dev` / `hadith372train` are the open twins.
+- **The draw** (`tools/eval/hadith372_split.py` → `content/eval/hadith372_split.json`, committed 42ee570 before any page of the books was parsed; the rule for the ʿUdda
+  b0cf543, before any page of it was fetched), seed 372: by COMPANION (musnad) for ʿUqūd and al-ʿUkbarī — al-Suyūṭī copies al-ʿUkbarī, so a draw ḥadīth by ḥadīth would put one
+  ḥadīth on two sides —, tiers by length, 15 % locked / 15 % dev / 70 % train of each tier's pages; by mabḥath for Ibn Mālik; the ʿUdda by the fixed hash rule on its ḥadīth
+  headings (the edition leaves many headings bare, so the rule dealt GROUPS of 1–14 ḥadīths, each whole in one tier).
+- **Written once** (`tools/eval/hadith372_build.py --write-locked`, commit 68acf66, sha256 `2be83745fa4158ec…` in `hadith372_wall.json`): the builder prints counts only; no
+  engine, no model and no person read an item. Every run of the engines was on the DEV twin.
+- **What is graded there:** in the DEV and LOCKED tiers only a STRONG label — the word's own written vowel agrees with the office (`iarab372_common.strong`: an object in
+  naṣb, a doer in rafʿ, a follower in the case of the word it follows; a verb the author calls «فعل ماض / مضارع / أمر»; a particle of the closed list). The other words are
+  typed, not graded.
+- **The wall** (five consecutive words; `content/eval/hadith372_wall.json`): an item that shares them with one of the owner's TEST records or TEST iʿrāb passages (every record
+  compared by machine, nothing printed) or with a held-out set is dropped; a locked / dev item that shares them with the training side — the shelf, the owner's TRAIN records,
+  `roles_train`, a TRAIN item — moved out (15 locked, 8 dev → train). The owner's 45 TEST iʿrāb passages also wall the Qurʾān corpus (85 statements, 1 verse). **Not covered:**
+  Tashkeela (not on the machine — «v371-R»'s caveat stands for every ḥadīth), the two locked files this round was forbidden to open. `tools/ml/ft_iarab372.py locked_hit` walls
+  every later training source by the hashed five-word windows of the locked items.
+- **What to expect, said from the DEV twin** (`eval_roles --split hadith372dev`, 44 items, 43 noun offices): no crash, no empty answer; first choice 62.8 %, right or offered
+  76.7 %, bare and as printed alike; shown as certain 1 of 1 (bare) and 2 of 2 (as printed) — these are the «mushkil» words, the engines mark almost none of them certain. The
+  locked set is twice that: expect a handful of certain roles. The check's floors are the standing 99.5 / 99.6 %; **its coverage floor is unset** (`certainN: null`) — the
+  coordinator pins it from the first whole-suite read. Its gold was read by a parser (about 2 % wrong on this kind of label, below): one wrong word is below the floor.
+
+**The readers** (`tools/eval/`; downloaded pages are data: `python3 -I`). `iarab372_common.py` — the Shamela page reader (footnotes cut, the editor's brackets and headings
+kept apart), the statement reader for the older wording («رفع بالابتداء», «نصب على الحال», «جرّ بالإضافة», «نسق على …», «اسم ما لم يسمّ فاعله», «خفض», «تفسير»), the
+extractor (a word of the locus NAMED — quoted or joined to «و» — with its office in the very next words; the word must stand once in the locus), and **the gates from the
+base text itself**: another case than the word shows (another qirāʾa / riwāya), a phrase's office on a word under a jarr letter, a noun's office on a word that shows a verb,
+a particle class on a word outside the closed list, «على أنه …» with no vowel to confirm it, a statement beside «يجوز / قيل / وجهان / قرئ» (`alt`: kept, never a label).
+`iarab372_quran.py` (Ibn Khālawayh's «• "كلمة": …»; the prose books by «قوله تعالى (…)»; al-Naḥḥās by the verse's vowelled words inside his text) → `iarab372_build.py`
+(merge, the owner's TEST wall, a CLASS gate: a statement whose class — noun / verb / particle — differs from the role corpus' class for the word is dropped; only the class is
+compared). `iarab372_hadith.py` (units; the ḥadīth wording = the unit's opening line, a quotation brought in by «قوله / حديث / رواية», the ʿUdda's printed matn) →
+`hadith372_build.py`. `iarab372_src.py`, `iarab372_card.py`.
+
+**Measured.** Statements read by rule: Ibn Khālawayh 528 (242 pages), Makkī 235 (795), Tibyān 756 (1,313), al-Naḥḥās 623 (1,417); al-ʿUkbarī 23 (199 pages, 419 units),
+ʿUqūd 285 (1,224; 1,279 units), Shawāhid 7 (217), the ʿUdda 659 (1,785; 417 ḥadīths). Where two classical books label one Qurʾān word: **79 agree, 4 differ** (all al-Naḥḥās /
+al-ʿUkbarī; listed for the hoca in the card; none carries a label). With the role corpus in use (Shamela 86): 985 of 1,070 = 92.1 % — what differs is mostly a difference of
+view (نعت / بدل after «هذا», حال / مفعول). **Hand check (the agent; 100 labels): 8 wrong** — Qurʾān 2 of 40 (5 %), ḥadīth open tiers 6 of 60 (10 %; four of the six were families
+closed afterwards; what remains is a statement about another narration's wording set on the quoted one, ≈ 3 %). The graded («strong») DEV ḥadīth labels, all read: 1 wrong
+of 55. Two earlier ḥadīth samples (12 and 5 wrong of 60) drove the gates; the samples are not one population.
+**The rare offices in the model's training rows, before → after:** maʿah 6 → 7 · mustathnā 118 → 124 · mafʿūl lahu 147 → 165 · tawkīd 216 → 228 · munādā 324 → 342 ·
+tamyīz 362 → 425 · ḥāl 1,095 → 1,195 (the last two columns of the ft manifest include the shelf's growth since «data 2»: the new sources alone give maʿah +1, mustathnā +4,
+lah +17, tawkīd +3, munādā +4, tamyīz +37, ḥāl +87).
+
+**Into the model's data** (`tools/ml/ft_iarab372.py`, hooked into `ft_data.py build`): TRAIN `iarab-quran` (515 rows kept of 605, 756 role labels; the ENDING is masked on
+every word — the verse is already a `quran-roles` row) and `iarab-hadith` (454 rows, 591 role labels; the ending only on a labelled word whose vowel confirms the office —
+the editions' vowelling of the rest is the modern editor's); DEV `dev-iarab-quran` (96 rows), `dev-iarab-hadith` (44). Licence tags: public domain (the classical authors).
+The build was re-run here WITHOUT Tashkeela (the sample is not on this machine): `tools/ml/ft_split.json` and `research/ft-model/leakage-v371.*` (= `leakage-v372.*`) are that
+build — 12,592 training rows re-checked, 0 collisions, 0 test ids in train / dev; the «data 2» manifest and report are kept as `ft_split-v371data2.json`,
+`leakage-v371-data2.*`. No bundle was built (the fine-tuning agent builds it; it must pass `--sources` to take the new ones).
+
+**The sharḥ / ḥāshiya pilot** (al-Samīn's whole Fātiḥa; the 90 pages of al-Samīn, Abū Ḥayyān, al-Shihāb, al-Qasṭallānī, ʿAlī al-Qārī, al-Kirmānī, Ibn ʿĀbidīn, Ibn Nujaym that
+the owner's 255 TRAIN iʿrāb passages point to and that touch none of his TEST passages): under 0.1 usable label a page (12 statements on a named word in 160 pages, 6 of them with
+one analysis, one of those wrong). Their iʿrāb is woven into argument; the rule reader is not the tool. They need the LLM path or the owner's own gold.
+
+**LLM-assisted extraction: NOT RUN.** `tools/eval/iarab372_llm.py` is ready (batches, structured output, cached instructions, deterministic checks, cost log; the client pins
+`base_url` because the session's environment carries an `ANTHROPIC_BASE_URL` that must never receive the owner's key). `api.anthropic.com` answered 401 «invalid x-api-key»
+for `QISSA_ANTHROPIC_API_KEY` twice on 2026-12-21; no `.env.local` exists. 0 USD spent. The rule-vs-LLM agreement on 150 labels was therefore not measured. With a working key:
+`iarab372_hadith.py <book> … --units U.jsonl --only train,dev` → `iarab372_llm.py submit / collect` → `check` (to be wired: `check_labels` is written, its CLI is not) →
+`hadith372_build.py --llm`. The locked file is not rebuilt for it.
+
+**Known limits.** In the LOCKED file the vowel check of a word with a joined pronoun read the pronoun's vowel (fixed in the commit after it was written): such a word is
+graded there only when that vowel happened to agree. A diptote's fatḥa in jarr reads as naṣb. The ʿUdda's groups (above). Qurʾān labels on the RETIRED sūras are a role
+development file only — no model source. Rule recall is low by design (about one statement in three to five that a reader sees): precision was bought with it.
+**Gates.** `bash tools/local_gate.sh --quick` green. Smoke subset: «v369-T roles» (it requires `eval_roles.js`, which gained three splits). **Not run:** the whole suite;
+«v372-H roles», «v371-R roles», «v369-vowel»; `eval_roles.js --split hadith372` / `locked`. `locked_vowel.jsonl`, `locked_roles371.jsonl` and the owner's TEST records were not
+opened (the owner's records and passages: by machine only, nothing printed).
