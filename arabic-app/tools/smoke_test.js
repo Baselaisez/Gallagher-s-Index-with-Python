@@ -26596,6 +26596,45 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (bad.length) throw new Error(bad.join(' | '));
   });
   // <<< v371-R
+  // >>> v372-QWD (the grammarians' vocabulary; the classical statements' rules — appended block)
+  await check('v372-QWD — the grammarians\' vocabulary as a lexicon class (Istilah372: the heads no glossary owns, their wazn by rule, their forms, the analyzer\'s last pass, the Jumla card\'s term line) and the classical statements\' two rules (Qawaid372: «مَنْ» before its verb the mubtadaʾ, «مَنْ» not «مِنْ» before a māḍī), with their Python twins', async () => {
+    const r = await page.evaluate(() => { const o = {}; const I = Istilah372; RootFinder.nounIndex();
+      o.heads = I.entries().length; o.fed = I.fed; o.terms = (I.data().terms || []).length;
+      o.shadow = I.entries().filter(e => e.forms.some(f => f[1] === 'masc' && (() => { const x = RootFinder.nounIndex().get(f[0]); return !!x && x.via !== 'istilah372' && !e.noIndex && !e.hold; })())).map(e => e.cit);
+      o.book = I.entries().filter(e => e.waznBy === 'book' && e.computed).map(e => e.cit);
+      const L = w => { const h = I.lookup(w); return h ? h.e.cit + ':' + h.form : ''; };
+      o.look = ['محذوفة', 'للمبتدأ', 'منصوبا', 'ثانية', 'فالمستأنفة', 'كتاب'].map(L);
+      const rows = SentenceAnalyzer.analyze('وما زائدة ومنصوبا خبر كان والجملة مستأنفة');
+      o.lem = rows.map(x => (x.lemma || '') + '|' + (x.lex372 || ''));
+      o.vow = (() => { conjState.lab = 'dabt'; if (!document.getElementById('dabtOut')) openConjugator(); conjState.dabt = 'متعلق بمحذوف تقديره كائن'; conjState.dabtMode = 'full'; conjState.dabtPick = -1; const el = document.getElementById('dabtOut'); el.__v = null; renderDabtOut(); const v = el.__v; return v && v.words ? v.words.map(x => x.out).join(' ') : ''; })();
+      const card = t => { conjState.jumla = t; return Gen334.drain(null, null, () => jumlaGen367()) || ''; };
+      const lang0 = state.uiLang; state.uiLang = 'tr'; o.cardTr = (card('والجملة مستأنفة وما زائدة').match(/class="vterm"/g) || []).length; o.cardStory = (card('جاء الخبر إلى المدينة').match(/class="vterm"/g) || []).length;
+      state.uiLang = 'en'; o.cardEn = /the grammarians' term/.test(card('والجملة مستأنفة وما زائدة')); state.uiLang = lang0;
+      const Q = t => { const rs = SentenceAnalyzer.analyze(t); const d = Murib._decide(rs); return d.out.map(x => (x && x.rule) || '').join(','); };
+      o.q2 = Q('ومن يغفر الذنوب إلا الله'); o.q2c = Q('يسجد له من في السماوات');
+      { const a = SentenceAnalyzer.analyze('من جاء بالحسنة فله عشر أمثالها'), b = SentenceAnalyzer.analyze('خرج من بيته'); o.q3 = [a[0].pk, a[0].q372 || '', a[1].kind, Q('من جاء بالحسنة فله عشر أمثالها').split(',')[0], b[1].pk, b[1].q372 || ''].join(','); }
+      return o; });
+    const bad = [];
+    if (r.heads !== 30 || r.fed < 20 || r.terms !== 218) bad.push('the table: ' + r.heads + ' heads, ' + r.fed + ' keys fed, ' + r.terms + ' terms (30 / ≥ 20 / 218)');
+    if (r.shadow.length) bad.push('a head shadows a glossary entry: ' + r.shadow.join(' '));
+    if (r.book.length) bad.push('the books\' scale written where the rule computes one: ' + r.book.join(' '));
+    if (r.look.join(' ') !== 'مَحْذُوف:fem مُبْتَدَأ:masc مَنْصُوب:masc ثَانٍ:fem مُسْتَأْنَف:fem ') bad.push('the peel: ' + JSON.stringify(r.look));
+    if (r.lem[1] !== 'زَائِد|lexicon' || r.lem[2] !== 'مَنْصُوب|istilah372' || !/^مُسْتَأْنَف\|/.test(r.lem[6] || '')) bad.push('the analyzer\'s last pass: ' + JSON.stringify(r.lem));
+    if (!/بِمَحْذُوفٍ تَقْدِيرُهُ/.test(r.vow)) bad.push('a held head reaches the vowelling (the formula «بِمَحْذُوفٍ تَقْدِيرُهُ»): ' + r.vow);
+    if (r.cardTr !== 2 || r.cardStory !== 0 || !r.cardEn) bad.push('the Jumla card\'s term line: ' + JSON.stringify([r.cardTr, r.cardStory, r.cardEn]) + ' (2 in the grammarians\' prose, 0 in a story\'s sentence)');
+    if (r.q2.split(',')[0] !== 'mubtada') bad.push('Q1 «وَمَنْ يَغْفِرُ الذُّنُوبَ»: ' + r.q2);
+    if (r.q2c.split(',')[2] === 'mubtada') bad.push('Q1 control «يَسْجُدُ لَهُ مَنْ فِي السَّمَاوَاتِ» (after its verb): ' + r.q2c);
+    if (r.q3 !== 'man,Q2,verb,mubtada,jarr,') bad.push('Q2 «مَنْ جَاءَ بِالْحَسَنَةِ» (and the control «خَرَجَ مِنْ بَيْتِهِ»): ' + r.q3);
+    // the twins: the page's record against qissa_core (tools/istilah_page372.js writes the fixtures the unit tests read; here the live page, once more)
+    const os = require('node:os'), t1 = path.join(process.env.SMOKE_TRACE_DIR || os.tmpdir(), 'istilah372-' + process.pid + '.json'), t2 = t1.replace(/\.json$/, '-q.json');
+    let dump = null; try { dump = await require('./istilah_page372.js').dumpOn(page, t1, t2); } catch (e) { bad.push('tools/istilah_page372.js: ' + String(e && e.message).slice(0, 300)); }
+    if (dump) { const py = require('node:child_process').spawnSync('python3', ['-c', 'import sys,json,unittest\nimport qissa_core.tests.test_istilah as A, qissa_core.tests.test_qawaid372 as B\nA.FIXTURE=sys.argv[1]; B.FIXTURE=sys.argv[2]\ns=unittest.TestSuite([unittest.defaultTestLoader.loadTestsFromModule(A), unittest.defaultTestLoader.loadTestsFromModule(B)])\nr=unittest.TextTestRunner(verbosity=0).run(s)\nsys.exit(0 if r.wasSuccessful() else 1)', t1, t2], { cwd: path.resolve(__dirname, '..'), encoding: 'utf8' });
+      if (py.status !== 0) bad.push('the twins differ: ' + (py.stderr || '').slice(-500)); }
+    try { if (!process.env.SMOKE_TRACE) { fs.unlinkSync(t1); fs.unlinkSync(t2); } } catch (e) {}
+    console.log('      ' + r.heads + ' heads, ' + r.fed + ' keys in the noun index, ' + r.terms + ' terms; ' + (dump ? dump.line : '—'));
+    if (bad.length) throw new Error(bad.join(' | '));
+  });
+  // <<< v372-QWD
   // >>> v372-H (v372-DATA: the locked ḥadīth role test — appended block)
   await check('v372-H roles — the locked ḥadīth role test: stretches of ḥadīth no one has read (as four classical iʿrāb books quote them — al-ʿUkbarī, al-Suyūṭī\'s ʿUqūd al-Zabarjad, Ibn Mālik\'s Shawāhid al-Tawḍīḥ, Ibn Farḥūn\'s ʿUdda; drawn by Companion / mabḥath / ḥadīth with seed 372 before a page was parsed), the office of the words those authors analyse, typed bare and as the edition prints them: no crash, no empty answer, and what is shown as certain is right', async () => {
     // THE LOCKED FILE IS READ BY THE WHOLE SUITE ONLY. content/eval/locked_hadith372.jsonl (written ONCE by tools/eval/hadith372_build.py, counts only printed; its sha256 is in content/eval/hadith372_wall.json)

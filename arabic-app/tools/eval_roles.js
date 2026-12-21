@@ -29,17 +29,23 @@ const arg = k => { const i = process.argv.indexOf(k); return i > 0 ? process.arg
 const FILES = { train: 'roles_train.jsonl', dev: 'roles_dev.jsonl', retired: 'roles_retired369.jsonl', locked: 'locked_roles371.jsonl', open371: 'roles371_open.jsonl',
   // (v372-DATA) the ḥadīth iʿrāb corpus — four classical books, tools/eval/hadith372_build.py: PARTIAL gold (only the words the author analyses carry a label; the others are typed, not graded).
   // `hadith372` is the LOCKED PROSE TEST (content/eval/locked_hadith372.jsonl): sums only, like `locked`. `hadith372dev` / `hadith372train` may be read.
-  hadith372: 'locked_hadith372.jsonl', hadith372dev: 'iarab372_hadith_dev.jsonl', hadith372train: 'iarab372_hadith_train.jsonl' };
+  hadith372: 'locked_hadith372.jsonl', hadith372dev: 'iarab372_hadith_dev.jsonl', hadith372train: 'iarab372_hadith_train.jsonl',
+  // (v372-QWD) the Qurʾān iʿrāb corpus of the same round — the office four classical books state (Ibn Khālawayh, Makkī, the Tibyān, al-Naḥḥās), on the role corpus' verse text:
+  // the file lists only the words a book labels; load() spreads each verse to all its words, the unlabelled ones typed, not graded.
+  iarab372q: 'iarab372_quran_train.jsonl', iarab372qdev: 'iarab372_quran_dev.jsonl' };
 const LOCKED_SPLITS = new Set(['locked', 'hadith372']);
-const SOURCE = { hadith372: 'ḥadīth as four classical iʿrāb books quote and analyse it — tools/eval/hadith372_build.py (LOCKED: sums only)', hadith372dev: 'ḥadīth iʿrāb, the DEV draw — tools/eval/hadith372_build.py', hadith372train: 'ḥadīth iʿrāb, the TRAIN draw — tools/eval/hadith372_build.py', locked: 'the Burda — Shamela 9779, built by tools/eval/roles371_build.py (LOCKED: sums only)', open371: 'the Burda — Shamela 9779, built by tools/eval/roles371_build.py (the open bayts)' };   // every other split: Shamela 86
+const SOURCE = { hadith372: 'ḥadīth as four classical iʿrāb books quote and analyse it — tools/eval/hadith372_build.py (LOCKED: sums only)', hadith372dev: 'ḥadīth iʿrāb, the DEV draw — tools/eval/hadith372_build.py', hadith372train: 'ḥadīth iʿrāb, the TRAIN draw — tools/eval/hadith372_build.py', iarab372q: 'the Qurʾān as four classical iʿrāb books state the offices — the TRAIN sūras (v372-DATA)', iarab372qdev: 'the Qurʾān as four classical iʿrāb books state the offices — the DEV sūras (v372-DATA)', locked: 'the Burda — Shamela 9779, built by tools/eval/roles371_build.py (LOCKED: sums only)', open371: 'the Burda — Shamela 9779, built by tools/eval/roles371_build.py (the open bayts)' };   // every other split: Shamela 86
 // a verse the app already holds (a story, a grammar book's example, the DEV set) is no «sentence in no story»: tools/eval/roles_dedupe.py marks it `inapp`
 function load(split, o = {}) { const min = o.min || 4, maxw = o.maxw || 25;
-  let recs = fs.readFileSync(path.join(ROOT, 'content', 'eval', FILES[split]), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)).filter(r => r.n >= min && r.n <= maxw && (!r.inapp || o.withInapp));
+  let recs = fs.readFileSync(path.join(ROOT, 'content', 'eval', FILES[split]), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)).map(r => /^iarab372q/.test(split) ? spread372(r) : r).filter(r => r.n >= min && r.n <= maxw && (!r.inapp || o.withInapp));
   if (o.max && recs.length > o.max) { const step = recs.length / o.max; recs = Array.from({ length: o.max }, (_, i) => recs[Math.floor(i * step)]); }   // an even draw, in the file's order
   return recs; }
+/* (v372-QWD) a Qurʾān record of iarab372 lists its labelled words only: every word of the verse gets its place (i = its index in the text), the label where one is stated */
+function spread372(r) { const toks = String(r.text || '').split(/\s+/).filter(Boolean); const by = new Map((r.words || []).map(w => [w.i, w]));
+  return Object.assign({}, r, { n: toks.length, words: toks.map((t, i) => { const g = by.get(i); return g && g.role ? { i, w: t, cls: g.cls, role: g.role, case: g.case, alt: g.alt } : g && g.cls && g.cls !== 'noun' ? { i, w: t, cls: g.cls } : { i, w: t }; }) }); }
 const MAIN = require.main === module;
 const SPLIT = MAIN ? (arg('--split') || 'dev') : 'dev';
-if (MAIN && !FILES[SPLIT]) { console.error('--split train|dev|retired|open371|locked|hadith372dev|hadith372train|hadith372'); process.exit(2); }
+if (MAIN && !FILES[SPLIT]) { console.error('--split train|dev|retired|open371|locked|hadith372dev|hadith372train|hadith372|iarab372q|iarab372qdev'); process.exit(2); }
 if (MAIN && LOCKED_SPLITS.has(SPLIT) && (arg('--rows') || process.argv.includes('--keys'))) { console.error('the locked split is never displayed: --rows / --keys are refused'); process.exit(2); }
 const READER = path.resolve((MAIN && arg('--reader')) || path.join(ROOT, 'prototype', 'reader.html'));
 const MIN = +((MAIN && arg('--min')) || 4), MAXW = +((MAIN && arg('--maxw')) || 25);

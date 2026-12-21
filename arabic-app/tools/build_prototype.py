@@ -571,6 +571,15 @@ def load_amthal():
     p = ROOT / "content/rules/amthal_index.json"
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
+def load_istilah372():
+    """(v372-QWD) the grammarians' vocabulary for the Istilah372 lexicon class: content/rules/istilah372.json (the heads no glossary owns: root,
+    pos, kind, gloss) and content/rules/iarab_terms.json (v372-DATA's 218 terms: category, meaning, label) — one lazy string, parsed on first use."""
+    hp, tp = ROOT / "content/rules/istilah372.json", ROOT / "content/rules/iarab_terms.json"
+    heads = json.loads(hp.read_text(encoding="utf-8"))["heads"] if hp.exists() else []
+    terms = json.loads(tp.read_text(encoding="utf-8"))["terms"] if tp.exists() else []
+    return json.dumps({"heads": heads, "terms": terms}, ensure_ascii=False, separators=(",", ":"))
+
+
 def load_usul():
     """(v352-U) the uṣūl feeders, shipped small (≈ 12 KB): the kinds of ʿilla as al-Iqtirāḥ reports them + the {ilal id → kind} side table
     (content/rules/ilal_kinds.json), and the «İki yöntem» cards of the khilaf lab (content/rules/usul_methods.json). Every `*ar` is a
@@ -673,6 +682,8 @@ def main():
         js("ALFTEXT371", load_alftext()),
         js("IZTEXT371", load_iztext()),
         js("AMTHAL", load_amthal()),
+        # (v372-QWD) the grammarians' vocabulary — Istilah372's heads and the 218 terms, one lazy string
+        js("ISTILAH372", load_istilah372()),
         # (v365-M) set expressions + the verb's preposition — two lazy strings (the last body slice on the hosted copy)
         js("IBARI365", load_sila365("ibari.json")),
         js("SILA365", load_sila365("sila.json")),
