@@ -43,6 +43,7 @@ The INPUT is always the BARE sentence (no vowels) — what a user types. A row l
 word is taken from the window where it stands deepest. TEST rows: `train` refuses them; `predict` reads them only with --final-test.
 """
 import argparse, collections, hashlib, json, math, os, pathlib, random, sys, time
+os.environ.setdefault("HF_HUB_DISABLE_XET", "1")   # the hub's plain download (the Xet store is not reachable from every network); before any hub import
 
 END = ["a", "u", "i", "an", "un", "in", "o", "-"]
 ROLE = ["mubtada", "khabar", "fail", "naib", "maful", "mutlaq", "lah", "maah", "zarf", "ismKana", "khabarKana", "ismInna", "khabarInna",
@@ -68,7 +69,6 @@ def ensure_base(base):
     import torch
     if not os.path.isdir(base):
         from huggingface_hub import snapshot_download
-        os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
         local = "base_" + base.replace("/", "_")
         base = snapshot_download(base, local_dir=local, allow_patterns=["config.json", "vocab.txt", "tokenizer_config.json", "special_tokens_map.json", "*.safetensors", "pytorch_model.bin"])
     if not os.path.exists(os.path.join(base, "model.safetensors")):
