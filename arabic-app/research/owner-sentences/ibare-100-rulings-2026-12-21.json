@@ -181,46 +181,62 @@
    "owner": "(boş)",
    "second": "fiil cümlesinin mahalli",
    "reason": "Tablodaki «hal» hücresi burada fiilin değil, fiile bitişen fâil zamirinin mahallini («…ضمير متصل في محل رفع فاعل») gösteriyor; motorun Arapça i'rab satırı doğru. Benzer 16 yerde bunu «mebnî» diye düzelttiniz; burada boş kalmış, altında fiil için «mahallen merfû» duruyor.\nYerler: 009#17 قلنا → mebnî; cümle mahallen mansûb (يعلم'nin mef'ûlü) · 010#4 سمعت → mebnî (sıla cümlesi, mahalsiz) · 010#10 تكلمت → mebnî; cümle mahallen mecrûr (حين'e muzâfun ileyh) · 010#20 علمنا → mebnî (cevâb-ı لمّا, mahalsiz) · 014#11 أفتوا → mebnî (لو'in şart cümlesi, mahalsiz)",
-   "ruling": "",
+   "ruling": "«Yes, take K for all five groups (do what you recommend)» (the owner, 2026-12-21, given to the coordinator after the sheet: the five blank general rows)",
    "places": [
     {
      "i": 17,
      "word": "قلنا",
      "value": "mebnî; cümle mahallen mansûb (يعلم'nin mef'ûlü)",
      "id": "ibare-009",
-     "split": "train"
+     "split": "train",
+     "set": {
+      "case": "mabni"
+     }
     },
     {
      "i": 4,
      "word": "سمعت",
      "value": "mebnî (sıla cümlesi, mahalsiz)",
      "id": "ibare-010",
-     "split": "train"
+     "split": "train",
+     "set": {
+      "case": "mabni:-"
+     }
     },
     {
      "i": 10,
      "word": "تكلمت",
      "value": "mebnî; cümle mahallen mecrûr (حين'e muzâfun ileyh)",
      "id": "ibare-010",
-     "split": "train"
+     "split": "train",
+     "set": {
+      "case": "mabni"
+     }
     },
     {
      "i": 20,
      "word": "علمنا",
      "value": "mebnî (cevâb-ı لمّا, mahalsiz)",
      "id": "ibare-010",
-     "split": "train"
+     "split": "train",
+     "set": {
+      "case": "mabni:-"
+     }
     },
     {
      "i": 11,
      "word": "أفتوا",
      "value": "mebnî (لو'in şart cümlesi, mahalsiz)",
      "id": "ibare-014",
-     "split": "train"
+     "split": "train",
+     "set": {
+      "case": "mabni:-"
+     }
     }
    ],
-   "kind": "unruled",
-   "note": "Left blank: the current gold stays (the sheet's rule) — a C row keeps the value it has (the second checker's), a D / E row stays held. One of the five blank general rows: the second check cites his own consistent answers elsewhere; to be confirmed with him."
+   "kind": "K",
+   "set": {},
+   "note": "K for the whole group: the second check is right at every listed place (it cites his own consistent answers elsewhere); each place keeps the value the gold already holds — the second checker's answer, written in on 2026-12-10."
   },
   {
    "n": 8,
@@ -233,60 +249,82 @@
    "owner": "(boş)",
    "second": "ليس'nin haberi (bâ zâide; lafzan mecrûr, mahallen mansûb)",
    "reason": "«ليس بـ…»: bâ zâidedir; kelime lafzan mecrûr, mahallen mansûb olarak ليس'nin haberidir — sıradan «harf-i cerle mecrûr» değil.\nYerler: 012#3 بأهل · 021#24 بعربي · 048#4 بمثبت · 081#8 بيمين · 086#13 بحلي · 090#21 بقضاء · 100#19 بمال",
-   "ruling": "",
+   "ruling": "«Yes, take K for all five groups (do what you recommend)» (the owner, 2026-12-21, given to the coordinator after the sheet: the five blank general rows)",
    "places": [
     {
      "i": 3,
      "word": "بأهل",
      "value": "",
      "id": "ibare-012",
-     "split": "train"
+     "split": "train",
+     "set": {
+      "role": "khabarKana"
+     }
     },
     {
      "i": 24,
      "word": "بعربي",
      "value": "",
      "id": "ibare-021",
-     "split": "train"
+     "split": "train",
+     "set": {
+      "role": "khabarKana"
+     }
     },
     {
      "i": 4,
      "word": "بمثبت",
      "value": "",
      "id": "ibare-048",
-     "split": "train"
+     "split": "train",
+     "set": {
+      "role": "khabarKana"
+     }
     },
     {
      "i": 8,
      "word": "بيمين",
      "value": "",
      "id": "ibare-081",
-     "split": "train"
+     "split": "train",
+     "set": {
+      "role": "khabarKana"
+     }
     },
     {
      "i": 13,
      "word": "بحلي",
      "value": "",
      "id": "ibare-086",
-     "split": "train"
+     "split": "train",
+     "set": {
+      "role": "khabarKana"
+     }
     },
     {
      "i": 21,
      "word": "بقضاء",
      "value": "",
      "id": "ibare-090",
-     "split": "train"
+     "split": "train",
+     "set": {
+      "role": "khabarKana"
+     }
     },
     {
      "i": 19,
      "word": "بمال",
      "value": "",
      "id": "ibare-100",
-     "split": "train"
+     "split": "train",
+     "set": {
+      "role": "khabarKana"
+     }
     }
    ],
-   "kind": "unruled",
-   "note": "Left blank: the current gold stays (the sheet's rule) — a C row keeps the value it has (the second checker's), a D / E row stays held. One of the five blank general rows: the second check cites his own consistent answers elsewhere; to be confirmed with him."
+   "kind": "K",
+   "set": {},
+   "note": "K for the whole group: the second check is right at every listed place (it cites his own consistent answers elsewhere); each place keeps the value the gold already holds — the second checker's answer, written in on 2026-12-10."
   },
   {
    "n": 9,
@@ -299,39 +337,52 @@
    "owner": "(boş)",
    "second": "mahallen mecrûr (ما mevsûl)",
    "reason": "Harf-i cer + «ما» (فيما، عمّا، ممّا، بما…): «ما» ism-i mevsûldür, harf-i cerle mahallen mecrûr. Motor kelimeye yalnız «harf» diyor, hal hücresi boş. 11. kayıtta (عمّا) ve 38. kayıtta (ممّا) bunu «mahallen mecrûr» diye düzelttiniz; burada boş kalmış.\nYerler: 016#16 فيما · 032#8 فيما · 044#8 عما · 083#5 بما",
-   "ruling": "",
+   "ruling": "«Yes, take K for all five groups (do what you recommend)» (the owner, 2026-12-21, given to the coordinator after the sheet: the five blank general rows)",
    "places": [
     {
      "i": 16,
      "word": "فيما",
      "value": "",
      "id": "ibare-016",
-     "split": "train"
+     "split": "train",
+     "set": {
+      "case": "mabni:majrur"
+     }
     },
     {
      "i": 8,
      "word": "فيما",
      "value": "",
      "id": "ibare-032",
-     "split": "test"
+     "split": "test",
+     "set": {
+      "case": "mabni:majrur"
+     }
     },
     {
      "i": 8,
      "word": "عما",
      "value": "",
      "id": "ibare-044",
-     "split": "test"
+     "split": "test",
+     "set": {
+      "case": "mabni:majrur"
+     }
     },
     {
      "i": 5,
      "word": "بما",
      "value": "",
      "id": "ibare-083",
-     "split": "train"
+     "split": "train",
+     "set": {
+      "case": "mabni:majrur"
+     }
     }
    ],
-   "kind": "unruled",
-   "note": "Left blank: the current gold stays (the sheet's rule) — a C row keeps the value it has (the second checker's), a D / E row stays held. One of the five blank general rows: the second check cites his own consistent answers elsewhere; to be confirmed with him."
+   "kind": "K",
+   "set": {},
+   "note": "K for the whole group: the second check is right at every listed place (it cites his own consistent answers elsewhere); each place keeps the value the gold already holds — the second checker's answer, written in on 2026-12-10."
   },
   {
    "n": 10,
@@ -344,60 +395,82 @@
    "owner": "(boş)",
    "second": "mahallen mansûb",
    "reason": "«إذا» mebnî zarftır; hali «mahallen mansûb» olmalı (motor: mu'rab gibi «mansûb»). Başka kayıtlarda bunu hep böyle düzelttiniz; burada hücre boş kalmış.\nYerler: 021#10 إذا · 024#5 إذا · 030#11 إذا · 032#9 إذا · 058#18 إذا · 074#1 وإذا · 077#15 إذا",
-   "ruling": "",
+   "ruling": "«Yes, take K for all five groups (do what you recommend)» (the owner, 2026-12-21, given to the coordinator after the sheet: the five blank general rows)",
    "places": [
     {
      "i": 10,
      "word": "إذا",
      "value": "",
      "id": "ibare-021",
-     "split": "train"
+     "split": "train",
+     "set": {
+      "case": "mabni:mansub"
+     }
     },
     {
      "i": 5,
      "word": "إذا",
      "value": "",
      "id": "ibare-024",
-     "split": "train"
+     "split": "train",
+     "set": {
+      "case": "mabni:mansub"
+     }
     },
     {
      "i": 11,
      "word": "إذا",
      "value": "",
      "id": "ibare-030",
-     "split": "train"
+     "split": "train",
+     "set": {
+      "case": "mabni:mansub"
+     }
     },
     {
      "i": 9,
      "word": "إذا",
      "value": "",
      "id": "ibare-032",
-     "split": "test"
+     "split": "test",
+     "set": {
+      "case": "mabni:mansub"
+     }
     },
     {
      "i": 18,
      "word": "إذا",
      "value": "",
      "id": "ibare-058",
-     "split": "train"
+     "split": "train",
+     "set": {
+      "case": "mabni:mansub"
+     }
     },
     {
      "i": 1,
      "word": "وإذا",
      "value": "",
      "id": "ibare-074",
-     "split": "train"
+     "split": "train",
+     "set": {
+      "case": "mabni:mansub"
+     }
     },
     {
      "i": 15,
      "word": "إذا",
      "value": "",
      "id": "ibare-077",
-     "split": "train"
+     "split": "train",
+     "set": {
+      "case": "mabni:mansub"
+     }
     }
    ],
-   "kind": "unruled",
-   "note": "Left blank: the current gold stays (the sheet's rule) — a C row keeps the value it has (the second checker's), a D / E row stays held. One of the five blank general rows: the second check cites his own consistent answers elsewhere; to be confirmed with him."
+   "kind": "K",
+   "set": {},
+   "note": "K for the whole group: the second check is right at every listed place (it cites his own consistent answers elsewhere); each place keeps the value the gold already holds — the second checker's answer, written in on 2026-12-10."
   },
   {
    "n": 11,
@@ -410,39 +483,52 @@
    "owner": "(boş)",
    "second": "kesre ile",
    "reason": "İltikâ-i sâkineyn: vasl hemzesinden önceki sâkin harf harekelenir (قَدِ اسْتشكل، مِنَ الْ…، عَنِ الْ…). Motor bunu başka yerlerde yapıyor (فَلَوِ الْتزم، أَوِ المراد، إِذِ الترجيح); burada sükûnla bırakmış.\nYerler: 030#1 وقد → وَقَدِ · 045#11 فحرمت → فَحُرِّمَتِ · 046#9 فلو → فَلَوِ · 078#10 قد → قَدِ",
-   "ruling": "",
+   "ruling": "«Yes, take K for all five groups (do what you recommend)» (the owner, 2026-12-21, given to the coordinator after the sheet: the five blank general rows)",
    "places": [
     {
      "i": 1,
      "word": "وقد",
      "value": "وَقَدِ",
      "id": "ibare-030",
-     "split": "train"
+     "split": "train",
+     "set": {
+      "vowelled": "وَقَدِ"
+     }
     },
     {
      "i": 11,
      "word": "فحرمت",
      "value": "فَحُرِّمَتِ",
      "id": "ibare-045",
-     "split": "train"
+     "split": "train",
+     "set": {
+      "vowelled": "فَحُرِّمَتِ"
+     }
     },
     {
      "i": 9,
      "word": "فلو",
      "value": "فَلَوِ",
      "id": "ibare-046",
-     "split": "test"
+     "split": "test",
+     "set": {
+      "vowelled": "فَلَوِ"
+     }
     },
     {
      "i": 10,
      "word": "قد",
      "value": "قَدِ",
      "id": "ibare-078",
-     "split": "train"
+     "split": "train",
+     "set": {
+      "vowelled": "قَدِ"
+     }
     }
    ],
-   "kind": "unruled",
-   "note": "Left blank: the current gold stays (the sheet's rule) — a C row keeps the value it has (the second checker's), a D / E row stays held. One of the five blank general rows: the second check cites his own consistent answers elsewhere; to be confirmed with him."
+   "kind": "K",
+   "set": {},
+   "note": "K for the whole group: the second check is right at every listed place (it cites his own consistent answers elsewhere); each place keeps the value the gold already holds — the second checker's answer, written in on 2026-12-10."
   },
   {
    "n": 14,

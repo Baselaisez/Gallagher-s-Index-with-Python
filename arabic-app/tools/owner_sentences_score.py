@@ -35,7 +35,8 @@ from collections import Counter, defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import owner_sentences_sheet as SH  # noqa: E402
 from owner_sentences_sheet import (nfc, bare, judge, units, ending, read_role, read_case, same_case, read_bab, read_form, read_tense,  # noqa: E402
-                                   read_voice, read_sigha, root_key, COARSE, ROLE_LBL, CASE_LBL, COLS, LISTS, VOID, is_dash, case_of_line, latin)
+                                   read_voice, read_sigha, root_key, COARSE, ROLE_LBL, CASE_LBL, COLS, LISTS, VOID, is_dash, case_of_line, latin,
+                                   GOLD_KEY, NO_VALUE, gold_get, unscored, answer_of)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ENGINE = {
@@ -154,7 +155,15 @@ def load_second_check(path):
 def load_rulings(path, second, order):
     """the owner's «✎ Karar» on the second-check sheet: M = the engine is right · S = his own answer is right · K = the second check is
     right · anything else = his answer itself. The «GENEL KARARLAR» rows rule a whole group (in the sheet's order of the groups); the
-    record rows («005 · #10») one word-field."""
+    record rows («005 · #10») one word-field. (v372-RUL) A .json is the rulings as READ by tools/owner_rulings_apply.py: each place gets
+    its row's decision (kind / set / alts), which effective_row applies."""
+    if path.endswith('.json'):
+        rul = {}
+        for row in json.load(open(path, encoding='utf-8'))['rows']:
+            for p in row['places']:
+                d = {k: row.get(k) for k in ('kind', 'set', 'alts', 'reading', 'follows')}; d['set'] = dict(row.get('set') or {}, **(p.get('set') or {}))
+                rul[(p['id'], int(p['i']), row['field'])] = d
+        return rul
     from openpyxl import load_workbook
     ws = load_workbook(path, data_only=True).worksheets[0]
     hdr_row = next(i for i, r in enumerate(ws.iter_rows(values_only=True), 1) if r and r[0] == 'Kayıt · #')
@@ -188,6 +197,17 @@ def effective_row(row, sc, rulings, rid, i, tally, warnings):
         col = SC_COL.get(r['field']); cls = r['class']
         if not col or cls == 'U': continue
         k = (rulings or {}).get((rid, i, r['field']), '')
+        if isinstance(k, dict):   # (v372-RUL) a READ ruling: unruled → as before · misprint / to clarify → not scored · else its values
+            kind = k.get('kind'); tally['ruling ' + str(kind)] += 1
+            if kind in ('misprint', 'clarify'): row[col] = '?'; continue
+            if kind != 'unruled':
+                inv = {v: c for c, v in GOLD_KEY.items()}
+                for gk, v in (k.get('set') or {}).items():
+                    if gk in inv: row[inv[gk]] = answer_of(gk, v, (k.get('set') or {}).get('mood'))
+                for gk, alts in (k.get('alts') or {}).items():
+                    if gk in inv: row.setdefault('_alts', {})[inv[gk]] = [a if a == NO_VALUE else answer_of(gk, a) for a in alts]
+                continue
+            k = ''
         K = k.strip().upper()
         if K in ('M', 'S', 'K'):
             tally['ruling ' + K] += 1
@@ -200,6 +220,51 @@ def effective_row(row, sc, rulings, rid, i, tally, warnings):
             else: tally['C not readable — not applied'] += 1; warnings.append(f"second check {rid}#{i} {r['field']}: «{r.get('mine', '')}» not readable — not applied")
         else: row[col] = '?'; tally[cls + ' held'] += 1; row.setdefault('_held', []).append((col, cls))
     return row
+
+def take_alt(row, w):
+    """(v372-RUL) an engine answer the owner allows («either»: the gold word's «alts») is right — the alternative it matches becomes the
+    row's answer; «∅» = the field may have no value: where the engine gives none, the field is not scored"""
+    z = w.get('zabt') or {}; ir = w.get('irab') or {}; V = w.get('verb') or {}
+    eng = {'v_gold': z.get('out', ''), 'role_gold': engine_role(ir) if ir else None,
+           'case_gold': (case_of_line(ir['ar'], ir.get('cls', '')) if ir.get('ar') else ir.get('case', '')) if ir else '',
+           'root_gold': root_key(V.get('root')), 'form_gold': V.get('form'), 'bab_gold': V.get('babNo'), 'tense_gold': V.get('tense'),
+           'voice_gold': V.get('voice'), 'sigha_gold': V.get('sigha')}
+    same = {'v_gold': judge, 'role_gold': lambda a, e: read_role(a) == e, 'case_gold': lambda a, e: bool(same_case(e, read_case(a))),
+            'root_gold': lambda a, e: root_key(a) == e, 'form_gold': lambda a, e: read_form(a) == e, 'bab_gold': lambda a, e: read_bab(a) == e,
+            'tense_gold': lambda a, e: read_tense(a)[0] == e, 'voice_gold': lambda a, e: read_voice(a) == e, 'sigha_gold': lambda a, e: read_sigha(a) == e}
+    row = dict(row)
+    for col, alts in (row.get('_alts') or {}).items():
+        e = eng.get(col); none = e in (None, '', 0)
+        for a in alts:
+            if a == NO_VALUE:
+                if none: row[col] = '?'; break
+            elif not none and same[col](a, e): row[col] = a; break
+    return row
+
+def rows_from_gold(doc, gold, prefix=None):
+    """(v372-RUL) the gold records (content/eval/owner_sentences.jsonl) as the sheet rows score() reads, so a fresh analysis is scored
+    against the gold with no sheet: every field written out as the owner's sheet writes it; «?» where the field is in no figure (held,
+    misprint, owner to clarify, a blank D / E row) or where the gold has no value (a field the engine was silent on and the owner left);
+    a blank C row is scored as before; the word's «alts» ride as «_alts». A record whose words differ from the analysis' is skipped."""
+    rows, done, skipped = {}, set(), []
+    for s in doc['sentences']:
+        g = gold.get(s.get('id'))
+        if not g or (prefix and not s.get('id', '').startswith(prefix + '-')): continue
+        W = g['expect']['words']
+        if [bare(w['typed']) for w in s['words']] != [bare(x['typed']) for x in W]: skipped.append(s.get('id')); continue
+        done.add(s['n'])
+        for w, x in zip(s['words'], W):
+            st = x.get('status') or {}; row = {}; mood = (x.get('verb') or {}).get('mood')
+            for col, k in GOLD_KEY.items():
+                v = gold_get(x, k)
+                row[col] = '?' if unscored(st.get(k)) or v in (None, '') else answer_of(k, v, mood)
+            if str(st.get('vowelled', '')).startswith('abbreviation'): row['v_gold'] = 'اهـ'
+            if x.get('role') == 'notVerb': row['role_gold'] = ''; row['tense_gold'] = VOID
+            if x.get('alts'):
+                inv = {v: c for c, v in GOLD_KEY.items()}
+                row['_alts'] = {inv[k]: [a if a == NO_VALUE else answer_of(k, a) for a in v] for k, v in x['alts'].items() if k in inv}
+            rows[(s['n'], w['i'])] = row
+    return rows, done, skipped
 
 def engine_role(ir):
     """the role the engine's line names. The page's reader (Yaqin369.read) lists «لا» among kāna's sisters before «اسْمُ لَا النَّافِيَةِ
@@ -233,6 +298,7 @@ def score(doc, rows, done, seen, source, second=None, rulings=None):
         for w in s['words']:
             row = rows.get((s['n'], w['i']), {})
             if second: row = effective_row(row, second.get((s.get('id'), w['i']), []), rulings, s.get('id'), w['i'], tally, warnings if s.get('split') != 'test' else [])
+            if row.get('_alts'): row = take_alt(row, w); tally['fields with an accepted alternative (either)'] += 1
             z = w.get('zabt') or {}; ir = w.get('irab') or {}; V = w.get('verb'); ml = w.get('ml') or {}
             gw = {'i': w['i'], 'word': w['bare'], 'typed': w['typed'], 'status': {}}
             for col, cls in row.get('_held', []):   # held until the owner rules: in no figure and in no gold
@@ -559,6 +625,22 @@ def selftest():
     e = effective_row(r0, sc, {}, 'x', 1, T, Wn); assert e['root_gold'] == 'ف ت ي' and e['v_gold'] == '?' and e['role_gold'] == '?'
     e = effective_row(r0, sc, {('x', 1, 'kök'): 'M', ('x', 1, 'hareke'): 's', ('x', 1, 'görev'): 'fâil'}, 'x', 1, T, Wn)
     assert e['root_gold'] == '' and e['v_gold'] == 'يُحَرَّمَا' and e['role_gold'] == 'fâil'
+    # (v372-RUL) a READ ruling: misprint / to clarify not scored, its values written in, an accepted alternative right
+    e = effective_row(r0, sc, {('x', 1, 'kök'): {'kind': 'misprint', 'set': {}}, ('x', 1, 'hareke'): {'kind': 'either', 'set': {'vowelled': 'يُحَرَّمَا'}, 'alts': {'vowelled': ['يَحْرُمَا']}},
+                               ('x', 1, 'görev'): {'kind': 'unruled', 'set': {}}}, 'x', 1, T, Wn)
+    assert e['root_gold'] == '?' and e['v_gold'] == 'يُحَرَّمَا' and e['_alts'] == {'v_gold': ['يَحْرُمَا']} and e['role_gold'] == '?'
+    wz = {'zabt': {'out': 'يَحْرُمَا'}, 'irab': {'role': 'particle', 'ar': 'حَرْفٌ'}}
+    assert take_alt(e, wz)['v_gold'] == 'يَحْرُمَا' and take_alt(dict(e, _alts={'v_gold': ['يَكْتُبُ']}), wz)['v_gold'] == 'يُحَرَّمَا'
+    assert take_alt({'case_gold': 'mahallen mecrûr', '_alts': {'case_gold': [NO_VALUE]}}, {'irab': {}})['case_gold'] == '?'
+    assert take_alt({'role_gold': "na't", '_alts': {'role_gold': ["kâne'nin haberi"]}}, {'irab': {'role': 'khabarKana', 'ar': 'خَبَرُ يَكُونَ'}})['role_gold'] == "kâne'nin haberi"
+    doc = {'sentences': [{'n': 1, 'id': 'x-1', 'words': [{'i': 1, 'typed': 'وحفظ'}, {'i': 2, 'typed': 'المرجوع'}, {'i': 3, 'typed': 'ليس'}]}]}
+    gw = {'x-1': {'expect': {'words': [{'typed': 'وحفظ', 'vowelled': 'وَحِفْظَ', 'role': 'atf', 'case': 'mabni:mansub', 'status': {'vowelled': 'ruled (owner 2026-12-21): written', 'role': 'unruled (second check C)', 'case': 'confirmed'}},
+                                        {'typed': 'المرجوع', 'role': 'mudafIlayh', 'status': {'vowelled': 'misprint (owner 2026-12-21)', 'role': 'owner to clarify'}, 'alts': {'case': [NO_VALUE]}},
+                                        {'typed': 'ليس', 'verb': {'root': 'ليس', 'form': 'I', 'bab': VOID, 'tense': 'mudari', 'mood': 'majzum'}, 'status': {}}]}}}
+    rows, done, sk = rows_from_gold(doc, gw)
+    assert done == {1} and not sk and rows[(1, 1)]['v_gold'] == 'وَحِفْظَ' and read_role(rows[(1, 1)]['role_gold']) == 'atf' and read_case(rows[(1, 1)]['case_gold']) == 'mabni:mansub'
+    assert rows[(1, 2)]['v_gold'] == '?' and rows[(1, 2)]['role_gold'] == '?' and rows[(1, 2)]['case_gold'] == '?' and rows[(1, 2)]['_alts'] == {'case_gold': [NO_VALUE]}
+    assert is_dash(rows[(1, 3)]['bab_gold']) and read_tense(rows[(1, 3)]['tense_gold'])[:2] == ('mudari', 'majzum') and rows[(1, 3)]['voice_gold'] == '?'
     print('selftest OK')
 
 def main():
@@ -569,8 +651,19 @@ def main():
     ap.add_argument('--fill-from'); ap.add_argument('--selftest', action='store_true'); ap.add_argument('--picture', action='store_true')
     ap.add_argument('--second-check', help='second_check.jsonl: C rows count as engine errors (gold = the checker\'s answer), D held, E not counted')
     ap.add_argument('--rulings', help='the second-check sheet with the owner\'s «✎ Karar» column (M / S / K / his answer); needs --second-check')
+    ap.add_argument('--gold', help='(v372-RUL) score --analysis A.json against this gold jsonl (no sheet): the owner\'s rulings as the gold holds them')
+    ap.add_argument('--set', help='with --gold: only the records of this set (ibare, kanal, kanal3, …)')
     a = ap.parse_args()
     if a.selftest: return selftest()
+    if a.gold:
+        if not a.analysis: ap.error('--gold needs --analysis DIR/owner_analysis.json')
+        doc = json.load(open(a.analysis, encoding='utf-8'))
+        gold = {json.loads(l)['id']: json.loads(l) for l in open(a.gold, encoding='utf-8') if l.strip()}
+        rows, done, skipped = rows_from_gold(doc, gold, a.set)
+        if skipped: print(f'  records whose words differ from the analysis — not scored: {len(skipped)}')
+        R = score(doc, rows, done, set(), 'gold ' + os.path.basename(a.gold))
+        out = a.out or os.path.join(os.path.dirname(os.path.abspath(a.analysis)), 'owner_score')
+        print(report(R, 'gold ' + os.path.basename(a.gold) + (' · set ' + a.set if a.set else ''), out)); print(f"\n  → {os.path.join(out, 'owner_score.txt')} · owner_score.json"); return
     if a.picture:   # SHEET may be the .xlsx or the owner_analysis.json
         doc = json.load(open(a.sheet, encoding='utf-8')) if a.sheet.endswith('.json') else load_sheet(a.sheet)[0]
         out = a.out or os.path.join(os.path.dirname(os.path.abspath(a.sheet)), 'owner_score')

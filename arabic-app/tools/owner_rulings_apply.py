@@ -189,7 +189,7 @@ def apply(doc, gold, today=None):
                         if not valid(k, x, w): sys.exit(f"{row['row']} {p['id']}#{p['i']}: alternative «{k}» = «{x}» is not a gold value")
                 for k, v in sset.items():
                     put(w, k, v)
-                    head = f'either (owner {date})' if k in (row.get('alts') or {}) else f'ruled (owner {date}): {kind}'
+                    head = f'either (owner {date})' if k in (row.get('alts') or {}) else f"ruled (owner {date}): {kind}{' (general)' if row['general'] else ''}"
                     if gov: head += f" · follows {row['follows'].replace(' · ', '')}"
                     elif k != fk: head += f" · follows the ruling on the {fk}"
                     st[k] = head
