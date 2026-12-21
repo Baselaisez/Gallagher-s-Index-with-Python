@@ -22499,3 +22499,81 @@ notice, and a site that carries nothing but the app. No engine, no story content
 - **For the owner:** minifying slows a copier, it does not stop one — anything the browser runs can be read; the rights notice and
   the repository being private until release are what protect the work legally. A local `web_release.py` now needs node + terser
   (`research/web-launch.md` §4 says how). The FSRS licence (MIT) is as recalled, not re-read online this round.
+
+## v372-QWD — the grammarians' vocabulary in the engines; two rules from the classical statements; the term on the Jumla card (2026-12-21)
+
+The owner (2026-12-21): «extracting qawaid rules and models from sources», «games and atölye improvements», OOP optimisation. Worktree `tmp/qwd372`; scratch
+`…/scratchpad/qwd/`. Everything measured on the owner's iʿrāb passages was measured on his **TRAIN** rows only (`irab-300-2026-12-21.csv`, split «train», 255 of
+300 — the 45 «test» rows were filtered out by machine and never printed or run).
+
+**1. The grammarians' vocabulary — `Istilah372` (reader.html, before SentenceAnalyzer) · twin `qissa_core/core_grammar/nahw/istilah.py`.**
+- The seed is v372-DATA's `content/rules/iarab_terms.json` (218 terms). Of the words in those terms the shelf's glossaries already own 147 (خَبَر، فَاعِل، مَجْرُور…);
+  **`content/rules/istilah372.json` holds the 30 they do not** (مُبْتَدَأ، مَحْذُوف، مَنْصُوب، ثَانٍ، مَاضٍ، مَعْمُول، مُسْتَأْنَف، مُعْتَرِض، مُلْغًى، مُسْتَثْنًى، تَبْرِئَة،
+  تَحْذِير، مُزَحْلَق، the nisbas فِعْلِيّ / وَصْفِيّ / تَفْسِيرِيّ / اعْتِرَاضِيّ / اسْتِئْنَافِيّ…): vowelled head, root, pos, kind, gloss en / tr. Every word of every term is
+  owned by the shelf or the table (checked: 0 unowned).
+- **By rule, not written:** the wazn (the root's letters seated in ف ع ل, hamza seats folded, every other letter an augment of سألتمونيها — 25 heads; the 5 whose
+  weak radical turned or fell carry the books' scale, فَاعٍ / مُسْتَفْعَل / مُفْعَل / مَفْعَل, and the check is that the rule is silent there); the forms (feminine ـَة, a
+  manqūṣ ـِيَة, a maqṣūr ـَاة, a nisba ـِيَّة; the sound feminine plural; the recited plural; the definite twin); the peel that reaches a written word (one joiner, one
+  jarr letter or «لل», the article, then the seat alif or an attached pronoun with its tāʾ given back as ة).
+- **How the engines reach it:** `RootFinder.nounGen341` hands the heads in AFTER the shelf, into keys the shelf left empty (21 keys) — the noun index is what the
+  vowelling (`DabtEngine.lex`), the root finder and the analyzer read; `SentenceAnalyzer.analyze` ends with `Istilah372.fill(rows)`: a noun row the walk left with no
+  lemma gets one from the lexicon's own reach (`DabtEngine.lex` — the feminine, the seat alif: زَائِدَة → زَائِد, مُتَعَدِّيَة → مُتَعَدٍّ) or from this table, with its
+  root and its wazn (`r.wazn372`, not `r.wazn`: the case layer reads `r.wazn`). The reach is taken for the grammarians' words only (a word of the 218 terms or a head
+  of the table) and never across an attached pronoun — the table's answer too («وَثَانِيَتُهُمَا», tasrif-al-izzi 17:s2:13, reached ثَانِيَة through its tail and
+  moved the story's ending; the smoke check «v345-D» named it): filled for every noun row, it moved a story's رَبُّكُمْ / أَعْمَالُهُمْ / لَدُنَّا (the role sets) and the shelf's
+  endings (v345-D 373 → 379 contradicted) — measured in the whole suite and narrowed. `noIndex` = a head whose bare letters are also a verb the shelf conjugates — جحد، تنازع، بدلي (بَدِّلِي)، ضمني، قسمي (the twin test asserts the set is exactly those);
+  **`hold` = five heads kept out of the noun index for a measured reason**: with مُبْتَدَأ / مَحْذُوف / مَنْصُوب known, `DabtEngine.decide` misreads the grammarians'
+  formulas — «خَبَرُ مُبْتَدَإٍ مَحْذُوفٍ» became خَبَرٌ مُبْتَدَأٌ مَحْذُوفٌ (two rafʿs), «بِمَحْذُوفٍ تَقْدِيرُهُ» became بِمَحْذُوفِ تَقْدِيرِهِ (an annexation), «… مَنْصُوبٌ عَلَى»
+  lost its tanwīn (19 vowellings lost, 4 gained, on the TRAIN passages; with the three held: 1 lost — الثَّانِيَ, item (c) below — and 2 gained). Decide is ENG's (tmp/eng372); the two defects are named for it below. The analyzer still
+  knows the three words (fill). ثَانٍ and مَاضٍ are held too: the shelf owns them in their yāʾ spelling (ثَانِي، الْمَاضِي), and fed as «ثان» the vowelling's manqūṣ
+  reading changed one of a story's endings (tasrif-al-izzi 17:s2:13 «وَثَانِيَتُهُمَا» — the smoke check «v345-D» named it) and «فَإِنَّ الثَّانِيَ» on the passages.
+- **Measured, TRAIN passages, the engines bare (`node tools/owner_sentences.js` on a train-only copy):** words no lexicon knows **559 → 394 of 7,634 (7.32 % →
+  5.16 %)**; the vowelling against the vowels the passages write (3,756 words that carry a mark; per letter every written mark must be the engine's): whole word
+  **84.93 → 84.93 %**, all but the ending **92.52 → 92.52 %** — unchanged by design: the vowelling sees only the 20 safe keys. The way there, measured: every head
+  fed and every noun row filled gave 327 unknown and 84.53 / 92.57 (the formulas above); the five held, 84.96 / 92.57 — but the broad fill moved the role pins
+  («v369-T roles», retired bare right-or-offered 3790 → 3789) and the shelf's endings («v345-D»), so it was narrowed to the grammarians' words without a pronoun.
+  What is still unknown is names (الزمخشري، كيسان), fiqh and Qurʾān words (الاستحاضة، ميقاتهم، معرضون), shelf words the walk leaves bare that are not terms
+  (وَاحِدَة، دَاخِلَة، مَكْسُورَة — a list of the grammarians' common adjectives is the next step) and words with a pronoun (صِلَتُهُ).
+
+**2. Rules from the classical statements — `Qawaid372` (reader.html) · twin `qissa_core/core_grammar/nahw/qawaid372.py`.** Mined on the TRAIN files of v372-DATA
+(`eval_roles.js --split iarab372q` is new: the Qurʾān corpus spread to every word of its verse; `iarab372qdev` its DEV twin). On the TRAIN Qurʾān (582 verses, bare)
+the engines' first choice was 50.4 %; the confusions are mostly ḥāl / mafʿūl and naʿt / badal after هذا — differences of view between the books, not rules. What the
+books state again and again and the engines missed was «مَنْ»: 57 TRAIN statements on «من», 25 of them «في موضع رفع بالابتداء» — and in bare text the analyzer read
+that مَنْ as مِنْ the jarr letter, with the verb after it as its majrūr noun («مِنْ جَاءَ»).
+- **Q1 «مَنْ» opening its clause before a verb that has its object** (a pronoun on it, a noun decide reads as its mafʿūl) or reaches its complement by a jarr letter —
+  the mubtadaʾ (Ibn Hishām, Qawāʿid al-Iʿrāb; Shudhūr on the conditional nouns: إِنْ وَقَعَ بَعْدَهَا فِعْلٌ لَازِمٌ أَوْ مُتَعَدٍّ اسْتَوْفَى مَفْعُولَهُ فَهِيَ مُبْتَدَأٌ).
+  «Opening» = فَمَنْ; a وَمَنْ with nothing before it that it could be joined to; or only a fronted jarr phrase / ẓarf before it. It runs on decide's `out` where the
+  card reads it (`Murib._decide` / `_decidePure`) and only on a word decide left with no office («mabni» or empty) — the card's line takes the office from the rule
+  only where the analyzer's notes name none. The first version (any وَمَنْ; «a noun after the verb» as its object) made 3 words wrong on `roles_retired369` —
+  «تَهْدِي الْعُمْيَ وَمَنْ كَانَ» and «فَذَرْنِي وَمَنْ يُكَذِّبُ» (maʿṭūf), «مَنْ يُضْلِلِ اللهُ» (the noun after the verb is its doer; مَنْ is the mafʿūl) — and was narrowed.
+- **Q2 «مَنْ» not «مِنْ»** — a jarr letter never enters a verb (لَا يَدْخُلُ حَرْفُ الْجَرِّ عَلَى الْفِعْلِ): a bare «من» the analyzer read as the jarr letter, before a
+  bare word the shelf owns ONLY as a māḍī (no noun of those letters), is the noun; `SentenceAnalyzer.analyze` reads the sentence once more with «مَنْ» written
+  (`Qawaid372.manMin`, after `Istilah372.fill`): «مَنْ جَاءَ بِالْحَسَنَةِ» → اسْمُ شَرْطٍ … مُبْتَدَأٌ; «فَمَنْ حَجَّ» is left (حَجّ is a noun too); «خَرَجَ مِنْ بَيْتِهِ» untouched.
+- **Tried and dropped:** «سُبْحَانَ» as the mafʿūl muṭlaq (3 of 3 TRAIN statements) — decide already reads it so wherever the office is open; the fronted khabar
+  «سَلَامٌ هِيَ» (6 TRAIN statements «خبر مقدم») — the card's office there comes from the analyzer's notes, so renaming decide's rule shows nothing; it needs the
+  analyzer's own mubtadaʾ / khabar pairing.
+- **Measured** (`eval_roles.js`, bare and vowelled; HEAD → this branch; first choice right · right or offered · wrong · silent · shown as certain right/n):
+  `roles_dev` vowelled 3338 → **3339** (Q1, «فَمَنْ يُجِيرُ الْكَافِرِينَ»), every other number equal; `roles_dev` bare, `roles_retired369`, `roles371_open`,
+  `hadith372dev`, `iarab372qdev`: equal in every number. **Nothing shown as certain changed anywhere; no certain-and-wrong added.** The rules are rare in these
+  sets (Q2 changes none of their verses); the classical DEV files do not move. Honest size: one word.
+
+**3. The Jumla card names the term.** A word that is one of the 218 terms gets a line under its lexicon line — «nahiv terimi · i'râb görevi · mübtedâ — …» / «the
+grammarians' term · an iʿrāb office · the mubtadaʾ — the subject a nominal sentence opens on» (`.vterm`, the design tokens of `.vlex`; the meaning in English from
+iarab_terms.json, in Turkish from the table's gloss). It is drawn only in the grammarians' own prose — the word is a table head, or the sentence holds two terms —
+so خَبَر «news» in a story's sentence gets none. No new atölye, no new game.
+
+**Tools and checks.** `node tools/istilah_page372.js` writes the page's record for both twins (`qissa_core/tests/fixtures/istilah_page.json`, `qawaid372_page.json`);
+`qissa_core/tests/test_istilah.py` (the heads, forms, index, peel and answers alike; no head shadows a glossary; noIndex = exactly the shelf's verbs; a held head says
+why; the books' scale only where the rule is silent; every term word owned) and `test_qawaid372.py` (every sentence's out alike). Smoke: **«v372-QWD — the
+grammarians' vocabulary …»** (the table, the peel, the analyzer's pass, the held formula's vowels, the card line in prose and not in a story, Q1, Q2 and its
+control, and both twins on the live page). Its name holds neither «roles» nor «conjugation».
+
+**For ENG (DabtEngine.decide), found here:** (a) «خَبَرُ مُبْتَدَإٍ مَحْذُوفٍ» with مُبْتَدَأ a known noun → decide reads it as khabar (raf) instead of the muḍāf ilayh;
+(b) «بِمَحْذُوفٍ تَقْدِيرُهُ» → تَقْدِيرُهُ is decided muḍāf ilayh of مَحْذُوف (both with and without the lexicon; unknown, the writer happened to keep the tanwīn);
+(c) «فَإِنَّ الثَّانِيَ» → with ثَانٍ known the manqūṣ is written الثَّانِي (its naṣb fatḥa lost). When these are fixed, drop the three `hold`s and re-measure.
+
+**Gates.** `bash tools/local_gate.sh --quick` OK (qissa_core 110 tests, 13 of them this branch's twins). Whole suite, sharded, the three locked checks left out
+(`SMOKE_ONLY='^(?!v369-vowel|v371-R roles|v372-H roles)'`): **725 checks, 723 pass, 2 fail** — «v365-A» (Shudhūr chapters 16, 20, 34, 45 differ from their pins:
+changed at HEAD by ffcf5473, the v372-OPS validator fix; this branch touches no story file) and «v317 — the library shelves …» (the shelf choice after a reload: mutūn 11 → 4 in the shard; run alone on this tree it PASSES — the shard's state,
+not this branch, which touches no library code); the speed pass green, no budget touched. Not run: «v369-vowel», «v371-R roles», «v372-H roles» (locked; nobody here opened them).
+Inventory: no file under content/samples or content/user-uploads changed.
