@@ -26600,7 +26600,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
   await check('v372-QWD — the grammarians\' vocabulary as a lexicon class (Istilah372: the heads no glossary owns, their wazn by rule, their forms, the analyzer\'s last pass, the Jumla card\'s term line) and the classical statements\' two rules (Qawaid372: «مَنْ» before its verb the mubtadaʾ, «مَنْ» not «مِنْ» before a māḍī), with their Python twins', async () => {
     const r = await page.evaluate(() => { const o = {}; const I = Istilah372; RootFinder.nounIndex();
       o.heads = I.entries().length; o.fed = I.fed; o.terms = (I.data().terms || []).length;
-      o.shadow = I.entries().filter(e => e.forms.some(f => f[1] === 'masc' && (() => { const x = RootFinder.nounIndex().get(f[0]); return !!x && x.via !== 'istilah372' && !e.noIndex && !e.hold; })())).map(e => e.cit);
+      o.shadow = I.entries().filter(e => (() => { const x = RootFinder.nounIndex().get(I.bare(e.cit)); return !!x && x.via !== 'istilah372'; })()).map(e => e.cit);   // the head itself is never a glossary's word
       o.book = I.entries().filter(e => e.waznBy === 'book' && e.computed).map(e => e.cit);
       const L = w => { const h = I.lookup(w); return h ? h.e.cit + ':' + h.form : ''; };
       o.look = ['محذوفة', 'للمبتدأ', 'منصوبا', 'ثانية', 'فالمستأنفة', 'كتاب'].map(L);
@@ -26621,7 +26621,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (r.look.join(' ') !== 'مَحْذُوف:fem مُبْتَدَأ:masc مَنْصُوب:masc ثَانٍ:fem مُسْتَأْنَف:fem ') bad.push('the peel: ' + JSON.stringify(r.look));
     if (r.lem[1] !== 'زَائِد|lexicon' || r.lem[2] !== 'مَنْصُوب|istilah372' || !/^مُسْتَأْنَف\|/.test(r.lem[6] || '')) bad.push('the analyzer\'s last pass: ' + JSON.stringify(r.lem));
     if (!/بِمَحْذُوفٍ تَقْدِيرُهُ/.test(r.vow)) bad.push('a held head reaches the vowelling (the formula «بِمَحْذُوفٍ تَقْدِيرُهُ»): ' + r.vow);
-    if (r.cardTr !== 2 || r.cardStory !== 0 || !r.cardEn) bad.push('the Jumla card\'s term line: ' + JSON.stringify([r.cardTr, r.cardStory, r.cardEn]) + ' (2 in the grammarians\' prose, 0 in a story\'s sentence)');
+    if (r.cardTr !== 3 || r.cardStory !== 0 || !r.cardEn) bad.push('the Jumla card\'s term line: ' + JSON.stringify([r.cardTr, r.cardStory, r.cardEn]) + ' (3 in the grammarians\' prose — جُمْلَة، مُسْتَأْنَفَة، زَائِدَة —, 0 in a story\'s sentence)');
     if (r.q2.split(',')[0] !== 'mubtada') bad.push('Q1 «وَمَنْ يَغْفِرُ الذُّنُوبَ»: ' + r.q2);
     if (r.q2c.split(',')[2] === 'mubtada') bad.push('Q1 control «يَسْجُدُ لَهُ مَنْ فِي السَّمَاوَاتِ» (after its verb): ' + r.q2c);
     if (r.q3 !== 'man,Q2,verb,mubtada,jarr,') bad.push('Q2 «مَنْ جَاءَ بِالْحَسَنَةِ» (and the control «خَرَجَ مِنْ بَيْتِهِ»): ' + r.q3);
