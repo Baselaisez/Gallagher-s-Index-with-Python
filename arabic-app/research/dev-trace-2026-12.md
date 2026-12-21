@@ -1719,3 +1719,27 @@ Pages run 47385588029 succeeded: v370 is live. CI is green on `0d33210` and `108
 **Landed / failed:** nothing merged or pushed since 12:15. No failure reported.
 **Owner:** nothing new since the 12:15 entry.
 **Waiting on people:** as listed in the 10:50 and 12:15 entries.
+## 2026-12-21 14:22 UTC — scheduled trace: DATA merged; API key refused; QWD started; hosting bought; owner wants the code kept private
+
+**Landed (local, NOT pushed):**
+- `96cf4d1d` — merge of tmp/data372 (DATA, Fable). Classical iʿrāb corpora: Qurʾān 895 / 147 / 153 labelled words (train / dev / retired) from four books; ḥadīth train 454 items / 591 words, dev 45 / 52; the new locked ḥadīth test `locked_hadith372.jsonl` (67 items, written once, never read; check «v372-H roles», coverage still to be pinned at its first read); `content/rules/iarab_terms.json` (218 terms). DATA's hand check: 8 wrong of 100 labels. One conflict in `ft_data.py`, resolved: the two new sources go through the strict wall, and the locked-window test is kept.
+- `ab6d500c` — the model data rebuilt on the merged tree: 12,592 training rows (iarab-quran 515, iarab-hadith 454), RESULT CLEAN. A re-run Colab bundle (3.0 MB) was built at `<scratchpad>/send/ft2b/`. Not sent yet, so as not to disturb a run the owner may have started.
+- `a0edc0cd` — CI no longer runs the whole suite on pushes that touch only `arabic-app/research/**` or `*.md`.
+- Quick gate on the merged tree: OK.
+
+**FAILED / refused:**
+- **The owner's API key (`QISSA_ANTHROPIC_API_KEY`) is refused**: 401 «invalid x-api-key», on DATA's two tries and on my own GET /v1/models. The key is well formed (length and prefix; not printed). DATA's LLM extraction did not run; 0 USD spent; every label is rule-read. The owner has been told to issue a new key.
+- DATA's rule reader on the owner's sharḥ / ḥāshiya pointer pages found only 12 statements in 160 pages (at least one wrong). Those books need the LLM path or his gold.
+
+**Running:**
+- **ENG** (/home/user/q-eng): `71559c4b` (in progress) — DabtEngine.decide gives one answer and leaves the rows as before; six sign readings; the twin on the final contract.
+- **STO** (/home/user/q-sto): al-Nadwī chapters 129–131 at `80787cef`; author records fixed `67cd4b15`; audit deltas judged `19f70770` (imports +19: 17 E, 2 L).
+- **OOP** (/home/user/q-oop): round 5 of twins — the reading gates and the transitivity ledger (`b15ff087`).
+- **QWD** (Opus high; /home/user/q-qwd, tmp/qwd372, from `96cf4d1d`, started about 13:00): the grammarians' terms into the engines; rules from the classical statements; Atölye and game surfaces for them. No commit yet.
+
+**The owner said:**
+- «Ok keep going, push when all done. New stories making app faster, games and atölye improvements, extracting qawaid rules and models from sources and OOP optimisation. Thoose can go on.» — QWD was started.
+- He bought cPanel hosting at Turhost; qissapp.com is registered there with the right NS. Advised: «NS Güncelle ve Kullan», no transfer, and no Acronis backup (the repository is the backup). He was given the FTP-account and GitHub-secret steps in Turkish. The Sectigo SSL is being installed; cPanel shows a self-signed placeholder for now.
+- «I want not to disclose details of our code and development-improvement. Stealing of our development and idea has to be avoided.» — Advised: make the repository private (only he can do this). Code shipped to devices cannot be hidden, but it can be minified, with dev files kept off the site and an all-rights-reserved notice added. He was asked whether to do these three before the first upload. Note: this reverses the earlier «the repository stays public»; it is his to decide.
+
+**Waiting on people:** a new API key; the GitHub secrets (and whether the plan has SSH); the minify / notice answer; the earlier list (kanal sheets, the irab-300 focused sheet, 059#7, Colab results).
