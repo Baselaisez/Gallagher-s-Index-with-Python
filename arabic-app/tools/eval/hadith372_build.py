@@ -8,7 +8,8 @@ reads them; the draw is content/eval/hadith372_split.json, committed before any 
     content/eval/locked_hadith372.jsonl                                       (--write-locked: written ONCE — refused if the file exists)
     content/eval/hadith372_wall.json                                          (what the wall moved or dropped; hashed 5-grams of the locked items)
 one ITEM per line — a stretch of at most 25 words of a ḥadīth as the book quotes it, cut at the book's own stops, that holds at least
-one clean label — in the shape tools/eval_roles.js reads:
+one clean label — in the shape tools/eval_roles.js reads (in the DEV and LOCKED tiers a label is graded only where it is STRONG —
+tools/eval/iarab372_common.py `strong`: the word's own written vowel agrees with the office; a weaker one is kept as `weak`, ungraded):
     { id: "ih:<book>:<n>:<fragment>.<piece>", book, shamela, hadith, musnad?, page, ppage, split, n, text,
       words: [ { i, w, cls?, role?, case?, phrase?, how? } ] }      (a word with no clean statement carries only i and w)
 The ḥadīth text and the authors' statements are public domain (authors d. 616–911 H); the editors' notes are never read.
@@ -84,6 +85,11 @@ def main():
                             for k in ('role', 'case', 'phrase', 'how'):
                                 if o.get(k): w[k] = o[k]
                         words.append(w)
+                    # the held-out tiers grade only STRONG labels (the word's own vowels confirm the office); a weaker one stays beside the word as `weak`, ungraded
+                    if u['split'] != 'train':
+                        for w in words:
+                            if 'cls' in w and not C.strong(w, [x['w'] for x in words], w['i']):
+                                w['weak'] = {k: w.pop(k) for k in ('cls', 'role', 'case') if k in w}
                     if not any('cls' in w for w in words) or (e - s) < 3: continue
                     items.append({'id': 'ih:%s:%s:%d.%d' % (book, u['id'].split(':', 1)[1], fi, pi), 'book': book, 'shamela': HD.BOOKS[book], 'hadith': u['n'], 'musnad': u.get('musnad'), 'page': u['page'], 'ppage': u['ppage'],
                                   'split': u['split'], 'n': e - s, 'text': ' '.join(ws[s:e]), 'words': words})

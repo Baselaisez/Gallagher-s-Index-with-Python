@@ -26608,7 +26608,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     // the coordinator weighs that at the first read (as was done for «v371-R roles» on 2026-12-11).
     // THE COVERAGE FLOOR (`certainN`) IS NOT SET: it cannot be known without a read. The coordinator's FIRST whole-suite run is the first read; the coordinator pins `certainN` (both modes) from that
     // ONE read and writes the date here. Until then `certainN: null` = no coverage floor.
-    const F = /*PINS372H*/{ items: 0, bare: { certainPct: 99.5, wordPct: 99.6, certainN: null }, vowelled: { certainPct: 99.5, wordPct: 99.6, certainN: null } }/*END372H*/;
+    const F = /*PINS372H*/{ items: 66, bare: { certainPct: 99.5, wordPct: 99.6, certainN: null }, vowelled: { certainPct: 99.5, wordPct: 99.6, certainN: null } }/*END372H*/;
     if (recs.length !== F.items) bad.push('the locked ḥadīth set changed: ' + recs.length + ' items (' + F.items + ')');
     for (const mode of ['bare', 'vowelled']) { const S = M[mode].four, P = F[mode] || {}; const pc = (a, n) => n ? Math.round(1000 * a / n) / 10 : 0;
       console.log('      LOCKED ḥadīth roles (' + recs.length + ' items) ' + mode + ': shown as certain ' + S.certainRight + ' of ' + S.certainN + ' right, every word ' + S.certWordRight + ' of ' + S.certWordN + '; first choice ' + S.first + ', right or offered ' + S.rightOrOffered + ' of ' + S.n + ' roles');

@@ -139,6 +139,7 @@ def units_udda(D, index, split):
     return units, st
 
 PROPHET = re.compile(r'(?:رسول الله|النبي|صلي الله عليه وسلم|عليه السلام|عليه الصلاه والسلام)[^«»]{0,45}$')
+EXAMPLE = re.compile(r'(?:نحو|مثل|كقولك|كقولهم|كقول الشاعر|تقول|يقال|تقديره|التقدير|اي|والاصل|اصله|الاصل|معناه|والمعني|المعني|كما تقول|قولك|قولهم|ومثله|ونظيره)\s*[:،]?\s*$')
 INTRO = re.compile(r'(?:قوله|قولها|قولهم|قول [ء-ي]+|حديث[ء-ي]*|روايه[ء-ي]*|لفظ[ء-ي]*|الحديث|يقول|قال|فقال|قالت|قلت)\s*(?:في [ء-ي ]{0,30})?[:،]?\s*$')
 SAID = re.compile(r'(?:قال|وقال|قلت|انتهي|ذكر|وذكر|قاله|اجاب|واجاب|زاد|وزاد)\s+(?:[ء-ي]+\s+){0,6}[:،]?\s*$')
 def unit_view(u):
@@ -154,6 +155,7 @@ def unit_view(u):
                 q = re.sub(r'\[[^\]]*\]', ' ', x).strip(' "«»(){}'); q = re.sub(r'\s+', ' ', q); nw = len(q.split()); before = C.H(s)[-60:]
                 if not q: s += ' '
                 elif k == 'c3' or re.match(r'^\{.*\}$', x.strip()): s += ' ﴿' + q + '﴾ '      # a verse the author cites: not ḥadīth text
+                elif nw >= 3 and EXAMPLE.search(before): s += ' ' + q + ' '      # «نحو: …», «تقديره: …», «كقولك: …»: an example or a restored wording, not the ḥadīth
                 elif nw <= 2 or (nw <= 40 and INTRO.search(before) and not SAID.search(before)) or (pi == 0 and nw >= 3 and '«' not in s) or (nw <= 150 and PROPHET.search(C.H(s)[-90:])): s += ' «' + q + '» '
                 elif nw <= 6 and not SAID.search(before): s += ' «' + q + '» '
                 else: s += ' ' + re.sub(r'\(([^()]{1,30})\)', r' «\1» ', q) + ' '      # a scholar's words: plain text, the words he names in «…»
@@ -232,6 +234,8 @@ def rule_labels(u, text=None):
             t = para
             for i, cl, a in C.extract_claims(t, L):
                 if fo <= off + a < fo + len('«' + ' '.join(ws) + '»') + 4: continue
+                far = (off + a) - (fo + len(' '.join(ws)))
+                if far > 900 or (far > 300 and (L[i] in C.PARTW or L[i] in C.FUNC or len(L[i]) <= 2)): continue      # a statement far below the quotation: it may speak of another wording
                 if any(o['frag'] == fi and o['i'] == i for o in out): continue
                 g, why = C.gate(cl, ws[i], ws[i - 1] if i else None)
                 if g is None: continue
