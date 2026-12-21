@@ -26,26 +26,20 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Validate wasiyyat-abi-hanifa package
+      # (v372-OPS) EVERY package, as tools/release.py does (it was 3 of 136: the Shudhūr package's 25 errors passed for weeks).
+      # tools/local_gate.sh runs the same loop.
+      - name: Validate every content package
         env:
           PYTHONUTF8: '1'
         run: |
           cd arabic-app
-          python tools/validate_content.py content/samples/wasiyyat-abi-hanifa
-
-      - name: Validate yunus-wa-al-hut package
-        env:
-          PYTHONUTF8: '1'
-        run: |
-          cd arabic-app
-          python tools/validate_content.py content/samples/yunus-wa-al-hut
-
-      - name: Validate deeds-are-by-intentions package
-        env:
-          PYTHONUTF8: '1'
-        run: |
-          cd arabic-app
-          python tools/validate_content.py content/user-uploads/deeds-are-by-intentions
+          vfail=0; vn=0
+          for p in content/samples/*/ content/user-uploads/*/; do
+            vn=$((vn+1))
+            if out=$(python tools/validate_content.py "${p%/}" 2>&1); then :; else echo "$out"; echo "::error::validate_content failed: ${p%/}"; vfail=$((vfail+1)); fi
+          done
+          echo "validated $vn packages, $vfail failed"
+          [ "$vfail" -eq 0 ]
 
       - name: qissa_core unit tests (the typed interpreter of the law tables)
         working-directory: arabic-app
