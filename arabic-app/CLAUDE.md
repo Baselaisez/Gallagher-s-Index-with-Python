@@ -22010,3 +22010,78 @@ ships (its weights, trained on all roots in the seed-7 order) is unchanged; only
   voice sample, i18n, canon, inventory `--files-only` — all rc 0; `local_gate.sh --quick` OK. Smoke subset (`SMOKE_ONLY`, the five checks that
   read `BabModel` / `BAB_MODEL`: «the learned layer…», «the badiʿ panels in the sheet…», «v334-C — Learning lab», «v368-ML», «v371-S — the
   Lāmiyya's rules»): 5 / 5 PASS (95 s); the locked checks not run, never in the pattern.
+
+## v372-OPS — every package validated; the web launch kit (2026-12-21)
+
+Why: CI validated 3 of 136 packages, so the Shudhūr package's 25 validator errors passed for weeks; the owner (2026-12-21) «I am buying a
+website host for Qissa, I want to launch it as a web app» — host kind not said yet. No engine and no story content was changed except the
+Shudhūr package's DERIVED layers.
+
+**Part 1 — the release gate made whole.**
+- **Every package** (`content/samples/*/` and `content/user-uploads/*/`, 137 today) is validated by CI (`qissa-ci.yml`, one step) and by
+  `tools/local_gate.sh` (the same loop): each is read, a failing one prints its report, the step fails at the end. Proved: an old copy of
+  the Shudhūr package dropped beside the others → «validated 138 packages, 1 failed», exit 1.
+- **Shudhūr al-Dhahab, 25 errors → 0** (`tools/authoring/shudhur/fix_derived372.py`; merge_bina.py runs it on every chapter it appends):
+  `surface.bare := strip_diacritics(surface.full)` — the validator's own function, imported — on 8 Qurʾān tokens (16:s2:12, 16:s3:9, 20:s4:8,
+  34:s2:12, 45:s2:5/10/26, 45:s6:18; the builder `pkg_from_engine.py` strips another mark set: it keeps the maddah U+0653 / hamza U+0654
+  and drops the tatweel, the validator the reverse); the segment chain of 16:s2:20 «نَفْسِهِۦ» = نَفْسِ + هِۦ (its pronoun had no form;
+  recorded in `segfix_bina.json`); the glossary entry `pron-2fs` (the shelf's, from al-kafiya) for the segment key 14:s2:9 uses —
+  merge_bina counted token keys only, now segment keys too. full/smart, the iʿrāb and the translations untouched. **Inventory:** text hash
+  unchanged, iʿrāb hashes 0 changed, translation/glossary 1 changed (this package), nothing lost; the line is in `inventory-accepted.jsonl`.
+- `qissa_core/core_grammar/sarf/lamiyya.py`: the `\Z` patterns are raw strings (no SyntaxWarning on 3.12); unit tests OK, «v371-P — the
+  OOP core's twins agree» PASS (the shelf against R1: 839 / 850, the same 11 on both sides).
+- **Into the repository:** `tools/trace_push.sh` (the scratch push_trace.sh, behaviour kept; QISSA_REPO / TRACE_BRANCH / TRACE_TRAILER
+  overridable; proved against a local bare remote) and `tools/merge_branch.sh BRANCH [--theirs] [--no-rebuild] [--no-commit]` (CLAUDE.md,
+  research/*.md, *.jsonl conflicts: both sides kept, `git merge-file --union`; generated files — reader.html, catalog.json,
+  content/models/*, masdar_tendencies.json, the hadith reader — taken from one side, then rebuilt; any other conflict stops the merge,
+  named, `--continue` after; prints release.py's REFIT chain when a model, a fitted table or the corpus moved on a side). Proved on
+  throw-away branches: union + generated + rebuild + commit; a code conflict stops, `--continue` completes, the refit chain is printed.
+- `tools/release.py --check` with `QISSA_SKIP=smoke,dart`: ALL GATES GREEN (7.5 min under load). It rebuilt the hadith package's
+  reader, stale since 1267701 (2026-11-27) and never committed after: committed.
+- **The code by its hash.** `pubsplit.py` writes `app-<sha256[:10]>.js` (QISSA_APP_PLAIN=1: the old `app.js`); the page names exactly the
+  code it was built with. Changed with it: `inventory.py`, `build_android.py` (the voice-base injection and the check), the smoke checks
+  wave 150 / v343 / v349. **And the worker** (`prototype/sw.js`): `tools/web_launch_test.js` found, ON TODAY'S RELEASE LAYOUT (app.js, the
+  old worker), that after a stamp bump (1) the new page ran the OLD code (the HTTP cache answered the fixed name) and (2) the first offline
+  launch of the new build was broken — activate deleted the old versioned cache and the code with it («Refused to execute script … MIME
+  type text/html»). Now `HASHED` includes `app-<hash>.js` (it lives in `qissa-data`, never refreshed); on an UPDATE (an older qissa-v…
+  cache exists) the installing worker stores every hashed file the new page names before it may take over (most are there; only changed
+  ones download); activate drops older builds' code from qissa-data. A first visit is unchanged (warmed by the page / the entrance page).
+  The sw.js edit carries NO stamp bump, so ab371's base is now the last commit that CHANGED the stamp (`git log -G` on the CACHE line;
+  still 83abe63e). Proof: pwa_test 9 / 9; the split-copy and sw.js smoke checks (wave 150, v339, v341, v343, v344, v345-D, v346, v348-F,
+  v349 ×2, v350, v351-I ×2, v354 ×2, v355-T ×2, v356, v358, v365, v365-N, v368-Q ×2, v371-S, v371-X ×2, v333 ×10) PASS.
+
+**Part 2 — the web launch kit** (`research/web-launch.md`, Turkish and English, is the owner's guide).
+- `tools/build_site.sh OUTDIR [--app-voice]` — the site, ONE definition: the Pages workflow's build step now calls it, and so do
+  `tools/web_release.py` and the deploy workflow. `python3 tools/web_release.py` → `dist/qissa-web-v<N>/` (N = sw.js stamp) + `.zip`
+  + `.nginx.conf` + `.headers.json` (dist/ is git-ignored). Build qissa-v483: **42 files, 97.9 MB** (largest slice 9.5 MB); with the
+  precompressed copies 117 files, 129 MB on the server; the zip 49.8 MB; **a first visit downloads 12.7 MB (Brotli) / 18.4 MB (gzip)**; 19 s.
+- **Headers** (`.htaccess` for Apache / cPanel, the Nginx snippet, the same rules as data): MIME incl. .webmanifest .wasm .onnx .json
+  woff2 .m4a; precompressed `.br` → `.gz` (Apache rewrite + forced type with charset; Nginx `brotli_static` / `gzip_static`), mod_brotli
+  / mod_deflate / gzip on the fly for the rest; Cache-Control `public, max-age=31536000, immutable` for app-<hash>.js and data/*-<hash>.js,
+  `no-cache` for sw.js, every .html and the manifest, a week for icons and narration, an hour otherwise; http → https (localhost exempt)
+  + HSTS; no listing; dot-files denied; no Service-Worker-Allowed (the scope is the app's folder). Nginx: a `types {}` block replaces the
+  server's whole list, so the snippet includes /etc/nginx/mime.types first; a regex with `{10}` must be quoted.
+- **CSP:** `default-src 'self'; script-src 'self'` + the build's inline scripts by sha256 (5; no unsafe-inline, no eval — the code has none);
+  `style-src 'self' 'unsafe-inline'` (the markup carries style="" attributes); img/media `'self' data: blob:` (narration blobs, data-URI
+  pictures); `connect-src 'self'` (the worker's fetches obey it too); `object-src 'none'; base-uri 'self'; form-action 'self';
+  frame-ancestors 'none'`; nosniff, Referrer-Policy, Permissions-Policy (microphone for the page only: the recording studio st347),
+  X-Frame-Options, COOP. Re-made per bundle — never reuse an older bundle's .htaccess.
+- **The proof** (`node tools/web_launch_test.js [--site DIR] [--base URL --switch CMD]`): its own server applying `.headers.json`, then a
+  real **Apache 2.4.58** with the generated `.htaccess` (AllowOverride All) and a real **Nginx 1.24** with the snippet (both installed
+  locally for this, run as scratch processes): each 14 / 14 PASS — entrance page with the headers, worker installed and controlling (scope =
+  the app's folder), offline cache warmed, shelf, a story; offline: reader reload, a story, the entrance page; a NEW build (new code name,
+  next stamp) switched in on the server (`ln -sfn`, the deploy's atomic switch) — the new code runs, the old cache is gone, the new build
+  works offline; no CSP violation, no console error, no failed request. Timings on localhost, unthrottled (ms, Apache): entrance 29, worker
+  351, cache warmed 1,438, shelf 308, story 273, offline reload 133, offline story 101, update runs 1,068, old cache dropped 6,115.
+  curl: br/gz bodies byte-equal to the files, identity served raw, `/data/` 403, `/.htaccess` 403, http + another Host → 301 https.
+- **Deploy:** `.github/workflows/qissa-deploy.yml` (workflow_dispatch only; inputs source_ref, protocol sftp|ftps, switch ordered|symlink,
+  keep_releases, dry_run; secrets DEPLOY_HOST, DEPLOY_PORT, DEPLOY_USER, DEPLOY_KEY or DEPLOY_PASSWORD, DEPLOY_PATH, optional
+  DEPLOY_KNOWN_HOSTS; optional variable QISSA_SITE_URL for a post-deploy stamp check) → `tools/deploy_upload.sh` (lftp; secrets only
+  in env and mode-600 files). **ordered** (shared hosting, fixed docroot, no shell): hashed files first, then the rest, then the entry files,
+  sw.js last; then older builds' hashed files removed. **symlink** (VPS): the live release copied on the server, `mirror --delete` into
+  releases/<time>-<bundle>/, `current` renamed over in one step, the oldest pruned by name (never the live one). Not run (no secrets);
+  actionlint (with shellcheck) clean on the three workflows; shellcheck clean on the scripts; both modes proved against a local OpenSSH
+  sftp server (dry run, upload, re-upload, removal of old files, three symlink releases with keep 2, `current` == the bundle).
+- **For the owner** (the guide, §7): the host kind (shared/cPanel or VPS), SFTP/SSH or FTP/FTPS only, the docroot path, the domain —
+  and the connection details into GitHub Secrets, never chat. His decisions: the privacy page's wording for the web app's microphone
+  (the recording studio) and a contact e-mail (it points at a store listing today).
