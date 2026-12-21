@@ -205,7 +205,7 @@ def rule_labels(u, text=None):
                 q = [letters(w) for w in clean_frag(m.group(1))[0]]
                 if len(q) >= 2:
                     at = next((i for i in range(len(L) - len(q) + 1) if L[i:i + len(q)] == q), -1)
-                    if at >= 0: segs.append((span, para[pos:m.start()])); span = (at, at + len(q)); pos = m.end()
+                    if at >= 0: segs.append((span, para[pos:m.start()])); span = (at, at + len(q)); pos = m.start()
             segs.append((span, para[pos:]))
             for (a0, a1), seg in segs:
                 for i, cl, a in C.extract_claims(seg, L[a0:a1]):

@@ -98,14 +98,14 @@ CLAIMS = [
     ('lah',        A + r'مفعول (?:له|لاجله|من اجله)' + B + r'|' + NSB + r' علي (?:انه )?(?:ال)?مفعول (?:له|لاجله|من اجله)'),
     ('maah',       A + r'مفعول معه' + B),
     ('zarf',       A + r'مفعول فيه|' + NSB + r' علي (?:ال)?ظرف(?:يه)?' + B + r'|' + A + r'ظرف (?:زمان|مكان|ل|لما|ملغي|متعلق)|^ظرف' + B),
-    ('maful',      A + r'مفعول (?:به|اول|ثان|ثاني|ثالث)' + B + r'|' + A + r'(?:ال)?مفعول(?:ه)?' + B + r'(?! (?:مطلق|له|لاجله|من اجله|معه|فيه|ما لم|لم يسم))'),
+    ('maful',      A + r'مفعول (?:به|اول|ثان|ثاني|ثالث)' + B + r'|' + r'(?<!اسم )(?<!اسم ال)' + A + r'(?:ال)?مفعول(?:ه)?' + B + r'(?! (?:في المعني|مطلق|له|لاجله|من اجله|معه|فيه|ما لم|لم يسم))'),
     ('ismKana',    A + r'اسم «?' + KANA + r'»?' + B + r'|' + A + r'اسم ما (?:الحجازيه|النافيه)|(?:رفع|مرفوع[هة]?) ب«?' + KANA + r'»?' + B),
     ('khabarKana', A + r'خبر «?' + KANA + r'»?' + B + r'|' + A + r'خبر ما (?:الحجازيه|النافيه)'),
     ('ismInna',    A + r'اسم «?' + INNA + r'»?' + B + r'|(?:نصب|منصوب[هة]?) ب«?' + INNA + r'»?' + B + r'|' + A + r'اسم لا (?:النافيه للجنس|التبرئه)|(?:نصب|منصوب[هة]?) ب(?:لا )?التبرئه'),
     ('khabarInna', A + r'خبر «?' + INNA + r'»?' + B),
     ('mubtada',    A + r'مبتدا' + B + r'|(?:رفع|مرفوع[هة]?|ارتفع|يرتفع) (?:ب|علي )الابتداء|' + A + r'ابتداء' + B + r'(?! الغايه| غايه)'),
     ('khabar',     A + r'خبر(?: ال)?(?:ابتداء|مبتدا)|' + A + r'(?:ال)?خبر(?:ه|ها)?' + B + r'(?! (?:«?' + KANA + r'|«?' + INNA + r'|ما' + B + r'|لا' + B + r'))'),
-    ('fail',       A + r'فاعل(?:ه)?' + B + r'|(?:رفع|مرفوع[هة]?|ارتفع) بفعله(?:م|ا|ما)?' + B),
+    ('fail',       r'(?<!اسم )(?<!اسم ال)(?<!نائب )(?<!نائب ال)' + A + r'فاعل(?:ه)?' + B + r'(?! في المعني)' + r'|(?:رفع|مرفوع[هة]?|ارتفع) بفعله(?:م|ا|ما)?' + B),
     ('mudafIlayh', A + r'مضاف اليه|(?:جر|خفض|مجرور[هة]?|مخفوض[هة]?) ب(?:ال)?اضافه'),
     ('nat',        A + r'(?:نعت|صفه)' + B + r'(?! مشبهه)|' + A + r'(?:ال)?نعت' + B + r'|' + A + r'وصف ل'),
     ('atf',        A + r'(?:معطوف[هة]?|عطف|نسق|منسوق) علي|' + A + r'عطف بيان|' + A + r'(?:جر|رفع|نصب|خفض) (?:ب|علي )?(?:ال)?نسق|^(?:معطوف|عطف|نسق)' + B + r'(?! و)'),
@@ -255,7 +255,7 @@ def gate(claim, w, prev=None):
     if imp and sc and sc != imp and inplace: return None, 'in-place office on a word that shows another case (a jarr phrase)'
     BUILT = {'الذي', 'التي', 'الذين', 'اللذان', 'اللتان', 'اللاتي', 'اللائي', 'من', 'ما', 'هذا', 'هذه', 'ذلك', 'تلك', 'هؤلاء', 'اولئك', 'هو', 'هي', 'هم', 'هما', 'هن', 'انت', 'انتم', 'انا', 'نحن', 'ذا', 'هذان', 'هاتان'}
     if inplace and not nounish(w) and re.sub('^[وف]', '', b) not in BUILT and b not in BUILT and not sc: return None, 'an in-place office on a word that is no built noun (a clause, a verb, a particle)'
-    if role in SOFT and not nounish(w) and not cl.get('case') and not (sc in ('raf', 'jarr') and re.search('[ٌٍُِ]$', re.sub('[ۖ-ۭ]', '', w)) and False):
+    if role in SOFT and not nounish(w) and not cl.get('muDaf') and not cl.get('case') and not (sc in ('raf', 'jarr') and re.search('[ٌٍُِ]$', re.sub('[ۖ-ۭ]', '', w)) and False):
         return None, 'a follower / predicate office on a word that does not show a noun (no case stated)'
     return cl, None
 
@@ -297,6 +297,14 @@ def extract_claims(text, base_l, strict_plain=True):
                     if len(at2) == 1:
                         cl2['named'] = 'quoted'; cl2['phrase'] = '«%s» %s' % (x, re.sub(r'\s+', ' ', rest2[:len(m2.group(0)) + 8]).strip(' :،.')); out.append((at2[0], cl2, a))
                         out.append((at2[0] + 1, {'cls': 'noun', 'role': 'mudafIlayh', 'at': 0, 'pre': '', 'named': 'quoted', 'phrase': cl2['phrase']}, a))
+                    continue
+                # «مستقبلَ الشام» حالٌ ثانية: an annexation named whole — the office is its first word's (never where two offices are dealt out: «مبتدأ وخبر», «فعل وفاعل»)
+                cl3 = read_claim(rest2, whole=re.split(r'[.؛]', rest2)[0][:200], maxw=8, before=text[max(0, a - 200):a]); L2 = [letters(w) for w in ws]
+                if cl3 and cl3['cls'] == 'noun' and not cl3['pre'].strip() and len(L2[0]) >= 3 and L2[0] not in FUNC and not prep_prefixed(ws[0]) \
+                        and not re.search(r'^\s*:?\s*\S+(?:\s+\S+)?\s+و(?:ال)?(?:خبر|فاعل|مفعول|مجرور|مبتدا|مضاف)', H(rest2)):
+                    at2 = [i for i in range(len(base_l) - 1) if base_l[i] == L2[0] and base_l[i + 1] == L2[1]]
+                    if len(at2) == 1 and (at2[0], cl3.get('role')) not in used:
+                        used.add((at2[0], cl3.get('role'))); cl3['named'] = 'quoted'; cl3['muDaf'] = True; cl3['phrase'] = '«%s» %s' % (x, cl3['phrase']); out.append((at2[0], cl3, a))
                 continue
             if len(ws) != 1: continue
             sub = ws[0]

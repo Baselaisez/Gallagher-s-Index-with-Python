@@ -25,6 +25,10 @@ THE SPLIT (nothing is invented here — every cut is one the project already mad
           dev-side        content/eval/devside_vowel.jsonl — the DEV-side books / sūras of v369-vowel
           owner-dev       a slice of the owner's TRAIN records: the first 15 of each batch (set) by sha1("v371-M|" + id)
   TEST    owner-test      the owner's TEST records of every set (HIS split). Read by tools/ml/ft_eval.py only, at the end.
+          iarab-quran     (v372-DATA) content/eval/iarab372_quran_train.jsonl — classical iʿrāb books' ROLE labels on TRAIN-sūra verses (partial;
+                          the ending is masked: the verse is already a `quran-roles` row)   ·   iarab-hadith — iarab372_hadith_train.jsonl
+                          (ḥadīth stretches with the roles four classical books state; partial). DEV: dev-iarab-quran, dev-iarab-hadith.
+                          The locked ḥadīth test (locked_hadith372.jsonl) is not opened: its hashed five-word windows wall every source.
   The LOCKED sets (content/eval/locked_*.jsonl) are NOT opened by this tool. What protects them: their sūras are excluded by NUMBER
   (roles_split.json: every sūra that is not a TRAIN sūra — the dev tier and the tier that was «locked» until 2026-12-11 and is
   «retired» since (v371-R); the same 17 sūras are still the Qurʾān part of the locked VOWELLING set, `vowel_locked`. The verses'
@@ -51,6 +55,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools" / "ml"))
 import tk369 as T
 import tashkil_common as C
+import ft_iarab372 as I372   # (v372-DATA) the classical iʿrāb corpora: sources, licences, the hashed wall of the locked ḥadīth test
 
 SEED = "v371-M"
 END_CLASSES = ["a", "u", "i", "an", "un", "in", "o", "-"]
@@ -58,6 +63,7 @@ ROLES = ["mubtada", "khabar", "fail", "naib", "maful", "mutlaq", "lah", "maah", 
          "mudafIlayh", "majrur", "nat", "atf", "badal", "hal", "tamyiz", "tawkid", "munada", "mustathna", "noun", "verb", "particle"]
 LICENSE = {"shelf": "own (the stories' authored analysis)", "owner": "own (the owner's gold)", "quran-roles": "text: the Qurʾān; role labels: «إعراب القرآن الكريم» Dār al-Ṣaḥāba 2006, in copyright — the owner decides",
            "tashkeela": "GPL-2.0 (experiments only; nothing derived from it ships)", "dev-typed": "own", "dev-roles": "as quran-roles", "dev-side": "Tashkeela GPL-2.0 / Tanzil CC BY 3.0 (measure only)"}
+LICENSE.update(I372.LICENSE)
 _SMALL = re.compile("[ۖ-ۭؐ-ًؚـ-ٰٓ-ٟ‌-‏]")
 _NONAR = re.compile("[^ء-غف-يً-ْٰٱ]")
 DEMO = {"ذلك", "تلك", "اولئك", "هنالك", "هناك", "ذاك", "كذلك", "لذلك", "فذلك", "وذلك", "وتلك", "فتلك", "واولئك", "فاولئك", "بذلك", "وكذلك", "فكذلك", "ولذلك", "فلذلك", "ذلكم", "تلكم", "اولئكم"}
@@ -202,6 +208,8 @@ def build_wall(work, with_owner_all=True):
             k = side.get(r["s"])
             if k != "train": W.add(r["t"].split(), "QURAN-%s sūra" % k.upper(), "q%d:%d" % (r["s"], r["a"])); n["verses of %s sūras (Tanzil)" % k] += 1
     else: n["!! quran_bare.jsonl missing — the sūra wall is NOT up"] += 1
+    for i, ws in I372.wall_items(): W.add(ws, "DEV (iarab372_hadith_dev)", i); n["DEV ḥadīth iʿrāb items (v372)"] += 1
+    n["LOCKED ḥadīth test: hashed five-word windows (hadith372_wall.json; the file is not opened)"] = len(I372.locked_grams())
     if with_owner_all:
         for r in R:
             if r.get("split") == "train" and r["id"] not in devids: W.add([x["typed"] for x in r["expect"]["words"]], "OWNER (train record)", r["id"]); n["owner train records (wall for outside corpora)"] += 1
@@ -243,7 +251,7 @@ def cmd_tashkeela(A):
                     if int(sha("%s|%s|%d" % (SEED, name, k))[:8], 16) / 0xffffffff >= rate: continue
                     ws = [T.clean_tok(t) for t in p]
                     if sum(1 for w in ws if T.wcode(w) == 2) < 0.8 * len(ws): st["pieces passed over (under 80 % of words fully vowelled)"] += 1; continue
-                    h = W.hit(ws)
+                    h = W.hit(ws) or I372.locked_hit(ws)
                     if h: st["pieces dropped: " + h] += 1; continue
                     o.write(json.dumps({"book": name, "genre": train[name]["genre"], "k": k, "words": ws}, ensure_ascii=False) + "\n"); kept += 1
             st["books sampled"] += 1; st["pieces"] += kept; print("  %-56s %6d of %8d pieces  %5.0f s" % (name[:56], kept, k, time.time() - t0), flush=True)
@@ -312,7 +320,7 @@ def cmd_build(A):
             seen[r["id"]] += 1
             if seen[r["id"]] > 1: r["id"] += "#%d" % seen[r["id"]]; c["ids the source repeats (numbered)"] += 1
             if not r["words"]: c["empty"] += 1; continue
-            h = wall.hit(r["words"], own_of(r))
+            h = wall.hit(r["words"], own_of(r)) or I372.locked_hit(r["words"])
             if h: c["dropped: " + h] += 1; drop.append(r["id"] if not h.startswith("TEST") else "(a TEST collision: id withheld)"); continue
             train.append(r); c["kept"] += 1; c["words"] += len(r["words"]); c["words with an ending"] += sum(1 for e in r["end"] if e); c["words with a role"] += sum(1 for e in r["role"] if e)
         rep["sources"][source] = dict(c); rep["dropped_train_ids"][source] = drop if source != "tashkeela" else len(drop)
@@ -351,6 +359,9 @@ def cmd_build(A):
                 en[i] = None; guard[source + ": «no mark» not taken from a half-vowelled typed word"] += 1
         return dict(row(r["id"], source, split, r["id"].split("-")[0], ws, vs, [x.get("role") or None for x in X], [x.get("case") or None for x in X], end=en), text=r["text"])
     take([owner_row(r, "owner", "train") for r in R if r.get("split") == "train" and r["id"] not in devids], "owner", W, own_of=lambda r: r["id"])
+    # ── TRAIN · (v372-DATA) the classical iʿrāb corpora: partial ROLE labels (a word the books do not speak of is masked)
+    iq, ih = I372.train_rows(row, clean, bare, C.MARK)
+    take(iq, "iarab-quran", W); take(ih, "iarab-hadith", W)
     # ── TRAIN · Tashkeela sample (support; endings only)
     tk = work / "tashkeela_sample.jsonl"
     if tk.exists() and not A.no_tashkeela:
@@ -373,13 +384,14 @@ def cmd_build(A):
     for r in read_jsonl(ROOT / "content/eval/roles_dev.jsonl"):
         if r.get("inapp") or not (4 <= r.get("n", 0) <= 25): continue
         dev.append(dict(role_row(r, "dev-roles", "dev"), genre="quran"))
+    dev += I372.dev_rows(row, clean, bare, C.MARK)
     for r in R:
         if r["id"] in devids: dev.append(dict(owner_row(r, "owner-dev", "dev"), genre="owner " + r["id"].split("-")[0]))
         elif r.get("split") == "test": test.append(dict(owner_row(r, "owner-test", "test"), genre="owner " + r["id"].split("-")[0]))
     # ── the proof pass on what is written: no training row collides with TEST / DEV / the sūras; no outside-corpus row with any owner record
     bad = collections.Counter()
     for r in train:
-        h = (Wout if r["source"] == "tashkeela" else W).hit(r["words"], r["id"] if r["source"] == "owner" else None)
+        h = (Wout if r["source"] == "tashkeela" else W).hit(r["words"], r["id"] if r["source"] == "owner" else None) or I372.locked_hit(r["words"])
         if h: bad[r["source"] + " → " + h] += 1
     ids = collections.Counter(r["id"] for r in train + dev + test); dup = [i for i, c in ids.items() if c > 1]
     rep["proof"] = {"training rows re-checked": len(train), "collisions left": dict(bad), "ids in two splits or twice": len(dup),
