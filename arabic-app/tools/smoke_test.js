@@ -25532,7 +25532,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
   });
   // >>> v362-S (speed VIII): the windowed chapter render, the chapter's display ordinal
   await check('v362 — speed: the windowed chapter render — a text of more than 80 sentences, or of 10 chapters or more, draws every chapter\'s HEAD, the opened chapter (whole chapters after it to 40 sentences) and the rest ON DEMAND; for EVERY such story: the opened chapter is node-for-node the full render\'s, the flushed page equals the full render (innerHTML and SENTENCE_FLAT\'s order), a deep link to its last sentence (jumpTo — search hits, the sentence sheet, the courses\' corpus links) draws that chapter only and opens the word; (v371-W) a deep link that opens the text in a middle chapter (and in the one before the last) draws THAT chapter alone in its task, the word open, and the whole chapters after it to 40 sentences a frame later — once they are in, the page (innerHTML, SENTENCE_FLAT\'s order) and the scroll equal the same jump with the window drawn in the task (__QISSA_JUMP371 = false, the code before v371-W); a pill draws its chapter, «continue reading» lands on the first unread sentence, a review note finds its sentence, «learn N new words» lists the same words, «Dinle» queues the whole text; a word in a chapter drawn late opens its sheet; a head scrolled near the viewport draws its chapter; the background work is not held by the chapters kept for later', async () => {
-    const J = JSON.stringify;
+    const J = JSON.stringify, REV372_ALONE = 46;   // (v372-OOP) measured 2026-12-21: 46 of 46 review notes drew their chapter alone in the task
     const r = await page.evaluate(async () => {
       const out = { stories: 0, bad: [], ids: [] }; const prem = state.premium; state.premium = true;
       const frag = (n) => { const h = storyEl.querySelector('.chapter-head[data-ch="' + n + '"]'); if (!h) return null; let s = h.outerHTML, e = h.nextElementSibling;
@@ -25606,6 +25606,25 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
         // a review note
         renderLibrary(); ReviewNotes.goto({ story: st.id, ch: last.n, sid: lastSen.id });
         if (!storyEl.querySelector('.sentence[data-id="' + lastSen.id + '"]')) bad('a review note did not find its sentence');
+        // (v372-OOP) a review note that OPENS the text draws its chapter alone in its task, as a deep link does (v371-W); once the window is in
+        // and the smooth scroll has stopped, the page (innerHTML, SENTENCE_FLAT's order) and the scroll equal the same note drawn the old way
+        // (__QISSA_REVIEW372 = false: the window drawn in the note's task)
+        for (const mc of [...new Set([st.chapters[Math.floor(st.chapters.length / 2)], st.chapters[st.chapters.length - 2]])]) {
+          const ms = mc.sentences[mc.sentences.length - 1], res = {}, seN = h => h.replace(/<span class="se-n">[^<]*<\/span>/g, '');
+          const sentOf = () => [...storyEl.querySelectorAll('.sentence')].map(e => { let h = e.previousElementSibling; while (h && !h.classList.contains('chapter-head')) h = h.previousElementSibling; return (h ? h.dataset.ch : '?') + ':' + e.dataset.id; });
+          const still = async () => { let same = 0, y = -1; for (let i = 0; i < 900 && same < 10; i++) { await new Promise(r => requestAnimationFrame(r)); const k = window.scrollY; if (k === y && !(WIN362.on && !WIN362.settled)) same++; else same = 0; y = k; } };
+          for (const off of [true, false]) {
+            window.__QISSA_REVIEW372 = off ? false : undefined; renderLibrary(); window.scrollTo(0, 0);
+            ReviewNotes.goto({ story: st.id, ch: mc.n, sid: ms.id }); const o = res[off ? 'off' : 'on'] = { task: sentOf() };
+            await still(); Object.assign(o, { y: window.scrollY, html: seN(storyEl.innerHTML), flat: flatIds(), later: sentOf() }); }
+          delete window.__QISSA_REVIEW372; const { on, off } = res, tag = ' (review note, ch ' + mc.n + ')';
+          const alone = !on.task.some(k => k.split(':')[0] !== String(mc.n)); out.revAlone = (out.revAlone || 0) + (alone ? 1 : 0); out.revN = (out.revN || 0) + 1;
+          if (!alone && JSON.stringify(on.task) !== JSON.stringify(off.task)) bad('the review note drew more than its chapter in its task, and not the window the page needs below it: ' + on.task.length + tag);
+          if (JSON.stringify(on.later) !== JSON.stringify(off.later)) bad('the window after the review note did not arrive as drawn at once: ' + on.later.length + ' vs ' + off.later.length + tag);
+          if (on.html !== off.html) bad('the page after the review note\'s window differs' + tag);
+          if (on.flat !== off.flat) bad('SENTENCE_FLAT after the review note differs' + tag);
+          if (on.y !== off.y) bad('the review note scrolled elsewhere: ' + JSON.stringify([on.y, off.y]) + tag);
+        }
         // «Dinle» queues the whole text
         renderLibrary(); openStory(st); try { startPlayAll(0); } catch (e) {} if (SENTENCE_FLAT.length !== total(st)) bad('Dinle queue ' + SENTENCE_FLAT.length + ' of ' + total(st)); stopPlayAll();
       }
@@ -25627,6 +25646,8 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (r.bad.length) throw new Error(r.bad.length + ' problems: ' + J(r.bad.slice(0, 8)));
     if (!r.settled || r.quietHeld) throw new Error('the window settles and does not hold the background work: ' + J(r));
     if (r.ioDrew !== true) throw new Error('a head near the viewport draws its chapter: ' + J(r));
+    if (!(r.revAlone >= REV372_ALONE)) throw new Error('(v372-OOP) a review note opening the text draws its chapter alone in its task: ' + r.revAlone + ' of ' + r.revN + ' notes (floor ' + REV372_ALONE + ')');
+    console.log('      (v372-OOP) review notes opening the text: ' + r.revAlone + ' of ' + r.revN + ' drew their chapter alone in the task (the rest needed the window below them at once), every one equal to the old shape once in');
   });
   await check('v362 — a chapter\'s display ordinal: ONE helper (chOrd362) prints the chapter at the pills, the heads, the player, search hits and review notes (and the courses\' cites, the recording studio); al-Nadwī\'s Sīra, numbered from 101, shows «Chapter 1 … n» (its place in the published run, = n − 100 with no gap); for EVERY other story the helper returns ch.n — what was shown before; ch.n, data-ch and every stored key unchanged', async () => {
     const J = JSON.stringify;
