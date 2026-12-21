@@ -1708,3 +1708,14 @@ Pages run 47385588029 succeeded: v370 is live. CI is green on `0d33210` and `108
 - Started **v372-OOP** (Opus high; `/home/user/q-oop`, tmp/oop372): the next batch of Python twins (DabtEngine and ENG's files excluded), then speed with identical output: the review note's jump, the v362 jump's margin (64 / 65), the door timings. No budget is raised.
 - Still running: DATA and ENG.
 - Plan: merge the four, run the whole suite, push. Then stop until the owner sends the Colab results.
+## 2026-12-21 12:22 UTC — scheduled trace: DATA one commit further; STO and OOP just started
+
+**Running:**
+- **DATA** (/home/user/q-data, tmp/data372). New commit `5a4b827a`: «v372-DATA: open hadith files rebuilt with the final reader (0 windows shared with the locked set), Makki and Tibyan sources, the Quran builder's class gate».
+- **ENG** (/home/user/q-eng, tmp/eng372). Still at `165eb87f` (in progress); no new commit since 12:15.
+- **STO** (/home/user/q-sto, tmp/sto372). Started at 12:15; no commit yet.
+- **OOP** (/home/user/q-oop, tmp/oop372). Started at 12:15; no commit yet.
+
+**Landed / failed:** nothing merged or pushed since 12:15. No failure reported.
+**Owner:** nothing new since the 12:15 entry.
+**Waiting on people:** as listed in the 10:50 and 12:15 entries.
