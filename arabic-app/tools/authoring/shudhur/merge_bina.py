@@ -98,6 +98,7 @@ for n in ns:
 W(f"{PKG}/manifest.json", man)
 g, bg = J(f"{PKG}/glossary.json"), J(f"{src}/glossary.json")
 used = {t.get("lex") for n in ns for s in J(f"{PKG}/chapters/{n}.json")["sentences"] for t in s["tokens"]}
+used |= {sg.get("lex") for n in ns for s in J(f"{PKG}/chapters/{n}.json")["sentences"] for t in s["tokens"] for sg in (t.get("segments") or [])}   # (v372-OPS) a segment's key too: segfix_bina set pron-2fs on 14:s2:9 and the glossary never got it
 add = [k for k in bg["entries"] if k not in g["entries"] and k in used]
 GL = J(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gloss_bina.json")) if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gloss_bina.json")) else {}
 for k in add: g["entries"][k] = dict(bg["entries"][k], **GL.get(k, {}))
@@ -118,3 +119,7 @@ addv = [k for k in bm["verbs"] if k not in m["verbs"] and k in used]
 for k in addv: m["verbs"][k] = bm["verbs"][k]
 W(f"{PKG}/morphology.json", m)
 print("glossary +", add, "| paradigms +", addv)
+# (v372-OPS) the derived layers of what was appended, by the validator's own rules (bare = strip_diacritics(full); a segment
+# without a form takes its segfix_bina chain) — tools/authoring/shudhur/fix_derived372.py; existing chapters are not touched
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import fix_derived372
+for line in fix_derived372.fix([n for n in ns]): print("derived:", line)
