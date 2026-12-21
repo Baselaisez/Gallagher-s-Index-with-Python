@@ -254,6 +254,44 @@ def root_key(r):
     b = re.sub('[^ء-ي]', '', bare(r or '')).replace('ى', 'ي')
     return re.sub('[أإآؤئ]', 'ء', b) or None
 
+# ---- (v372-RUL) the gold's own codes and the statuses that say how a field was decided ---------------------------------------------
+# A gold word (content/eval/owner_sentences.jsonl) keeps vowelled / role / case on the word and root / form / bab / tense / mood / voice /
+# sigha under «verb»; «status» names, per field, how its value was decided. The owner's rulings on a second check (tools/owner_rulings_apply.py)
+# add: «ruled (owner DATE): M|S|K|written» (· follows ROW, where a blank row is carried by the ruling of the row it depends on), «either
+# (owner DATE)» (the gold is his preferred reading; the word's «alts» holds the others he allows), «misprint (owner DATE)» (the source's word
+# is a misprint: the word's «misprint» holds the right reading; the field is no label), «owner to clarify» (his rulings disagree: held),
+# «unruled (second check C|D|E)» (a row he left blank: C keeps the value it has, D / E stay held).
+FIELD_TR = {'hareke': 'vowelled', 'görev': 'role', 'hal': 'case', 'kök': 'root', 'bâb': 'bab', 'form': 'form', 'zaman': 'tense',
+            "ma'lûm-meçhûl": 'voice', 'voice': 'voice', 'sîga': 'sigha'}
+VERB_KEYS = ('root', 'form', 'bab', 'tense', 'mood', 'voice', 'sigha')
+GOLD_KEY = {'v_gold': 'vowelled', 'role_gold': 'role', 'case_gold': 'case', 'root_gold': 'root', 'bab_gold': 'bab', 'form_gold': 'form',
+            'tense_gold': 'tense', 'voice_gold': 'voice', 'sigha_gold': 'sigha'}
+NO_VALUE = '∅'   # in «alts»: the field may have no value at all (a particle reading of a word the gold gives a case)
+def gold_get(w, k): return (w.get('verb') or {}).get(k) if k in VERB_KEYS else w.get(k)
+def unscored(status):
+    """a field that is in no figure: held for a ruling, a misprint of the source, a ruling the owner is asked to clarify, a blank D / E row"""
+    s = str(status or '')
+    return s.startswith(('held', 'misprint', 'owner to clarify', 'unruled (second check D', 'unruled (second check E'))
+def not_a_label(status):
+    """a field no training row may take a label from: every unscored field, and a blank C row (the second checker's answer the owner has
+    not confirmed — scored as before, never learned from)"""
+    return unscored(status) or str(status or '').startswith('unruled (second check C')
+def answer_of(k, v, mood=None):
+    """a gold code written as the owner's sheet writes it — what the readers above read back to the same code (the selftest proves it)"""
+    if v in (None, ''): return ''
+    if k == 'vowelled' or k == 'root': return str(v)
+    if k == 'role': return ROLE_LBL[v][2] if v in ROLE_LBL else str(v)
+    if k == 'case':
+        if v == 'mabni:-': return 'mahalsiz'
+        if v.startswith('mabni:'): return 'mahallen ' + MOOD_LBL.get(v[6:], CASE_LBL.get(v[6:], ('', v[6:]))[1])
+        return CASE_LBL[v][1] if v in CASE_LBL else str(v)
+    if k == 'bab': return VOID if v == VOID else str(v)
+    if k == 'form': return str(v)
+    if k == 'tense': return TENSE_LBL.get(v, str(v)) + (' · ' + MOOD_LBL[mood] if mood in MOOD_LBL and v == 'mudari' else '')
+    if k == 'voice': return VOICE_LBL.get(v, str(v))
+    if k == 'sigha': return str(v)
+    return str(v)
+
 # ---- the columns -------------------------------------------------------------------------------------------------------------------
 # key, header (Turkish · English), width, kind: id / eng / tier / gold / info / note
 COLS = [

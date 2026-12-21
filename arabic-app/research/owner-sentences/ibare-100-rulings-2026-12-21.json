@@ -1,0 +1,1665 @@
+{
+ "_": "The owner's rulings of 2026-12-21 on the ibare-100 second check (91 places, 53 rows), READ into decisions by the RUL agent: «kind», «set» (gold codes), «alts», «reading», «follows», «note». A human may correct any decision here, then: python3 tools/owner_rulings_apply.py apply THIS.json",
+ "sheet": "ibare-rulings.xlsx",
+ "set": "ibare",
+ "ruledAt": "2026-12-21",
+ "rows": [
+  {
+   "n": 5,
+   "row": "6 yer",
+   "general": true,
+   "class": "C",
+   "field": "kök",
+   "word": "يفتي / أفتى …",
+   "engine": "ف ت و (kesin)",
+   "owner": "(boş)",
+   "second": "ف ت ي",
+   "reason": "Kök: «ف ت ي» (yâî). «الفتوى»daki vav, fa'lâ vezninde isimde yâ'dan kalbdir (تَقْوَى، بَقْوَى gibi; aslı فُتْيَا). Motor aynı maddeyi bir yerde «ف ت و», başka yerde (يستفتون) «ف ت ي» veriyor; altın tek köke bağlanmalı. Lügatlerde madde iki şekilde de geçer (فتو / فتي); sarf kaidesi yâ'yı destekler.\nYerler: 001#11 يفتي · 009#11 يفتي · 010#17 أفتى · 013#13 يفتي · 014#11 أفتوا · 022#6 يفتي",
+   "ruling": "Kök feteve doğru.",
+   "places": [
+    {
+     "i": 11,
+     "word": "يفتي",
+     "value": "",
+     "id": "ibare-001",
+     "split": "train"
+    },
+    {
+     "i": 11,
+     "word": "يفتي",
+     "value": "",
+     "id": "ibare-009",
+     "split": "train"
+    },
+    {
+     "i": 17,
+     "word": "أفتى",
+     "value": "",
+     "id": "ibare-010",
+     "split": "train"
+    },
+    {
+     "i": 13,
+     "word": "يفتي",
+     "value": "",
+     "id": "ibare-013",
+     "split": "train"
+    },
+    {
+     "i": 11,
+     "word": "أفتوا",
+     "value": "",
+     "id": "ibare-014",
+     "split": "train"
+    },
+    {
+     "i": 6,
+     "word": "يفتي",
+     "value": "",
+     "id": "ibare-022",
+     "split": "train"
+    }
+   ],
+   "kind": "M",
+   "set": {
+    "root": "فتو"
+   },
+   "note": "«Kök feteve doğru» — the engine's root ف ت و stands (his ruling of 2026-12-10 too; already in the gold)."
+  },
+  {
+   "n": 6,
+   "row": "12 yer",
+   "general": true,
+   "class": "C",
+   "field": "bâb",
+   "word": "ليس",
+   "engine": "2 · daraba · ضَرَبَ يَضْرِبُ",
+   "owner": "(boş)",
+   "second": "— (câmid)",
+   "reason": "«ليس» câmid fiildir (aslı لَيِسَ), muzârii ve masdarı yok; altı bâbdan birine (motor: 2 · daraba) konamaz. Bâb hücresi boş/«—» olmalı.\nYerler: 006#5 ليس · 012#2 ليس · 021#23 وليس · 034#31 فليس · 048#3 ليس · 055#1 وليس · 080#6 ليس · 081#7 ليس · 086#12 ليس · 090#20 وليس · 097#1 وليس · 100#18 ليس",
+   "ruling": "True",
+   "places": [
+    {
+     "i": 5,
+     "word": "ليس",
+     "value": "",
+     "id": "ibare-006",
+     "split": "train"
+    },
+    {
+     "i": 2,
+     "word": "ليس",
+     "value": "",
+     "id": "ibare-012",
+     "split": "train"
+    },
+    {
+     "i": 23,
+     "word": "وليس",
+     "value": "",
+     "id": "ibare-021",
+     "split": "train"
+    },
+    {
+     "i": 31,
+     "word": "فليس",
+     "value": "",
+     "id": "ibare-034",
+     "split": "test"
+    },
+    {
+     "i": 3,
+     "word": "ليس",
+     "value": "",
+     "id": "ibare-048",
+     "split": "train"
+    },
+    {
+     "i": 1,
+     "word": "وليس",
+     "value": "",
+     "id": "ibare-055",
+     "split": "test"
+    },
+    {
+     "i": 6,
+     "word": "ليس",
+     "value": "",
+     "id": "ibare-080",
+     "split": "train"
+    },
+    {
+     "i": 7,
+     "word": "ليس",
+     "value": "",
+     "id": "ibare-081",
+     "split": "train"
+    },
+    {
+     "i": 12,
+     "word": "ليس",
+     "value": "",
+     "id": "ibare-086",
+     "split": "train"
+    },
+    {
+     "i": 20,
+     "word": "وليس",
+     "value": "",
+     "id": "ibare-090",
+     "split": "train"
+    },
+    {
+     "i": 1,
+     "word": "وليس",
+     "value": "",
+     "id": "ibare-097",
+     "split": "test"
+    },
+    {
+     "i": 18,
+     "word": "ليس",
+     "value": "",
+     "id": "ibare-100",
+     "split": "train"
+    }
+   ],
+   "kind": "K",
+   "set": {
+    "bab": "—"
+   },
+   "note": "«True» = the second check is right: لَيْسَ is jāmid, it has no bāb."
+  },
+  {
+   "n": 7,
+   "row": "5 yer",
+   "general": true,
+   "class": "C",
+   "field": "hal",
+   "word": "(fâil zamirli mâzî)",
+   "engine": "mebnî · mahallen merfû",
+   "owner": "(boş)",
+   "second": "fiil cümlesinin mahalli",
+   "reason": "Tablodaki «hal» hücresi burada fiilin değil, fiile bitişen fâil zamirinin mahallini («…ضمير متصل في محل رفع فاعل») gösteriyor; motorun Arapça i'rab satırı doğru. Benzer 16 yerde bunu «mebnî» diye düzelttiniz; burada boş kalmış, altında fiil için «mahallen merfû» duruyor.\nYerler: 009#17 قلنا → mebnî; cümle mahallen mansûb (يعلم'nin mef'ûlü) · 010#4 سمعت → mebnî (sıla cümlesi, mahalsiz) · 010#10 تكلمت → mebnî; cümle mahallen mecrûr (حين'e muzâfun ileyh) · 010#20 علمنا → mebnî (cevâb-ı لمّا, mahalsiz) · 014#11 أفتوا → mebnî (لو'in şart cümlesi, mahalsiz)",
+   "ruling": "",
+   "places": [
+    {
+     "i": 17,
+     "word": "قلنا",
+     "value": "mebnî; cümle mahallen mansûb (يعلم'nin mef'ûlü)",
+     "id": "ibare-009",
+     "split": "train"
+    },
+    {
+     "i": 4,
+     "word": "سمعت",
+     "value": "mebnî (sıla cümlesi, mahalsiz)",
+     "id": "ibare-010",
+     "split": "train"
+    },
+    {
+     "i": 10,
+     "word": "تكلمت",
+     "value": "mebnî; cümle mahallen mecrûr (حين'e muzâfun ileyh)",
+     "id": "ibare-010",
+     "split": "train"
+    },
+    {
+     "i": 20,
+     "word": "علمنا",
+     "value": "mebnî (cevâb-ı لمّا, mahalsiz)",
+     "id": "ibare-010",
+     "split": "train"
+    },
+    {
+     "i": 11,
+     "word": "أفتوا",
+     "value": "mebnî (لو'in şart cümlesi, mahalsiz)",
+     "id": "ibare-014",
+     "split": "train"
+    }
+   ],
+   "kind": "unruled",
+   "note": "Left blank: the current gold stays (the sheet's rule) — a C row keeps the value it has (the second checker's), a D / E row stays held. One of the five blank general rows: the second check cites his own consistent answers elsewhere; to be confirmed with him."
+  },
+  {
+   "n": 8,
+   "row": "7 yer",
+   "general": true,
+   "class": "C",
+   "field": "görev",
+   "word": "ليس بـ…",
+   "engine": "مَجْرُورٌ بِحَرْفِ الْجَرِّ · harf-i cerle mecrûr",
+   "owner": "(boş)",
+   "second": "ليس'nin haberi (bâ zâide; lafzan mecrûr, mahallen mansûb)",
+   "reason": "«ليس بـ…»: bâ zâidedir; kelime lafzan mecrûr, mahallen mansûb olarak ليس'nin haberidir — sıradan «harf-i cerle mecrûr» değil.\nYerler: 012#3 بأهل · 021#24 بعربي · 048#4 بمثبت · 081#8 بيمين · 086#13 بحلي · 090#21 بقضاء · 100#19 بمال",
+   "ruling": "",
+   "places": [
+    {
+     "i": 3,
+     "word": "بأهل",
+     "value": "",
+     "id": "ibare-012",
+     "split": "train"
+    },
+    {
+     "i": 24,
+     "word": "بعربي",
+     "value": "",
+     "id": "ibare-021",
+     "split": "train"
+    },
+    {
+     "i": 4,
+     "word": "بمثبت",
+     "value": "",
+     "id": "ibare-048",
+     "split": "train"
+    },
+    {
+     "i": 8,
+     "word": "بيمين",
+     "value": "",
+     "id": "ibare-081",
+     "split": "train"
+    },
+    {
+     "i": 13,
+     "word": "بحلي",
+     "value": "",
+     "id": "ibare-086",
+     "split": "train"
+    },
+    {
+     "i": 21,
+     "word": "بقضاء",
+     "value": "",
+     "id": "ibare-090",
+     "split": "train"
+    },
+    {
+     "i": 19,
+     "word": "بمال",
+     "value": "",
+     "id": "ibare-100",
+     "split": "train"
+    }
+   ],
+   "kind": "unruled",
+   "note": "Left blank: the current gold stays (the sheet's rule) — a C row keeps the value it has (the second checker's), a D / E row stays held. One of the five blank general rows: the second check cites his own consistent answers elsewhere; to be confirmed with him."
+  },
+  {
+   "n": 9,
+   "row": "4 yer",
+   "general": true,
+   "class": "C",
+   "field": "hal",
+   "word": "فيما / عمّا / بما",
+   "engine": "(yok)",
+   "owner": "(boş)",
+   "second": "mahallen mecrûr (ما mevsûl)",
+   "reason": "Harf-i cer + «ما» (فيما، عمّا، ممّا، بما…): «ما» ism-i mevsûldür, harf-i cerle mahallen mecrûr. Motor kelimeye yalnız «harf» diyor, hal hücresi boş. 11. kayıtta (عمّا) ve 38. kayıtta (ممّا) bunu «mahallen mecrûr» diye düzelttiniz; burada boş kalmış.\nYerler: 016#16 فيما · 032#8 فيما · 044#8 عما · 083#5 بما",
+   "ruling": "",
+   "places": [
+    {
+     "i": 16,
+     "word": "فيما",
+     "value": "",
+     "id": "ibare-016",
+     "split": "train"
+    },
+    {
+     "i": 8,
+     "word": "فيما",
+     "value": "",
+     "id": "ibare-032",
+     "split": "test"
+    },
+    {
+     "i": 8,
+     "word": "عما",
+     "value": "",
+     "id": "ibare-044",
+     "split": "test"
+    },
+    {
+     "i": 5,
+     "word": "بما",
+     "value": "",
+     "id": "ibare-083",
+     "split": "train"
+    }
+   ],
+   "kind": "unruled",
+   "note": "Left blank: the current gold stays (the sheet's rule) — a C row keeps the value it has (the second checker's), a D / E row stays held. One of the five blank general rows: the second check cites his own consistent answers elsewhere; to be confirmed with him."
+  },
+  {
+   "n": 10,
+   "row": "7 yer",
+   "general": true,
+   "class": "C",
+   "field": "hal",
+   "word": "إذا",
+   "engine": "mansûb",
+   "owner": "(boş)",
+   "second": "mahallen mansûb",
+   "reason": "«إذا» mebnî zarftır; hali «mahallen mansûb» olmalı (motor: mu'rab gibi «mansûb»). Başka kayıtlarda bunu hep böyle düzelttiniz; burada hücre boş kalmış.\nYerler: 021#10 إذا · 024#5 إذا · 030#11 إذا · 032#9 إذا · 058#18 إذا · 074#1 وإذا · 077#15 إذا",
+   "ruling": "",
+   "places": [
+    {
+     "i": 10,
+     "word": "إذا",
+     "value": "",
+     "id": "ibare-021",
+     "split": "train"
+    },
+    {
+     "i": 5,
+     "word": "إذا",
+     "value": "",
+     "id": "ibare-024",
+     "split": "train"
+    },
+    {
+     "i": 11,
+     "word": "إذا",
+     "value": "",
+     "id": "ibare-030",
+     "split": "train"
+    },
+    {
+     "i": 9,
+     "word": "إذا",
+     "value": "",
+     "id": "ibare-032",
+     "split": "test"
+    },
+    {
+     "i": 18,
+     "word": "إذا",
+     "value": "",
+     "id": "ibare-058",
+     "split": "train"
+    },
+    {
+     "i": 1,
+     "word": "وإذا",
+     "value": "",
+     "id": "ibare-074",
+     "split": "train"
+    },
+    {
+     "i": 15,
+     "word": "إذا",
+     "value": "",
+     "id": "ibare-077",
+     "split": "train"
+    }
+   ],
+   "kind": "unruled",
+   "note": "Left blank: the current gold stays (the sheet's rule) — a C row keeps the value it has (the second checker's), a D / E row stays held. One of the five blank general rows: the second check cites his own consistent answers elsewhere; to be confirmed with him."
+  },
+  {
+   "n": 11,
+   "row": "4 yer",
+   "general": true,
+   "class": "C",
+   "field": "hareke",
+   "word": "(sâkin + vasl)",
+   "engine": "sükûn",
+   "owner": "(boş)",
+   "second": "kesre ile",
+   "reason": "İltikâ-i sâkineyn: vasl hemzesinden önceki sâkin harf harekelenir (قَدِ اسْتشكل، مِنَ الْ…، عَنِ الْ…). Motor bunu başka yerlerde yapıyor (فَلَوِ الْتزم، أَوِ المراد، إِذِ الترجيح); burada sükûnla bırakmış.\nYerler: 030#1 وقد → وَقَدِ · 045#11 فحرمت → فَحُرِّمَتِ · 046#9 فلو → فَلَوِ · 078#10 قد → قَدِ",
+   "ruling": "",
+   "places": [
+    {
+     "i": 1,
+     "word": "وقد",
+     "value": "وَقَدِ",
+     "id": "ibare-030",
+     "split": "train"
+    },
+    {
+     "i": 11,
+     "word": "فحرمت",
+     "value": "فَحُرِّمَتِ",
+     "id": "ibare-045",
+     "split": "train"
+    },
+    {
+     "i": 9,
+     "word": "فلو",
+     "value": "فَلَوِ",
+     "id": "ibare-046",
+     "split": "test"
+    },
+    {
+     "i": 10,
+     "word": "قد",
+     "value": "قَدِ",
+     "id": "ibare-078",
+     "split": "train"
+    }
+   ],
+   "kind": "unruled",
+   "note": "Left blank: the current gold stays (the sheet's rule) — a C row keeps the value it has (the second checker's), a D / E row stays held. One of the five blank general rows: the second check cites his own consistent answers elsewhere; to be confirmed with him."
+  },
+  {
+   "n": 14,
+   "row": "005 · #10",
+   "general": false,
+   "class": "E",
+   "field": "hareke",
+   "word": "قلد",
+   "engine": "قُلِّدَ",
+   "owner": "قَلَّدَ",
+   "second": "قَلَّدَ / قُلِّدَ",
+   "reason": "İki okuyuş: ma'lûm «قَلَّدَ فيه وعَمِلَ به» (fâil: mukallid, mukadder) veya meçhûl «قُلِّدَ فيه وعُمِلَ به»; öncesinde fâil zikredilmediği için meçhûl de kuvvetli. Hangisi seçilirse 12. kelime (عمل) ona paralel olmalı.",
+   "ruling": "",
+   "places": [
+    {
+     "id": "ibare-005",
+     "i": 10,
+     "word": "قلد",
+     "split": "train"
+    }
+   ],
+   "kind": "unruled",
+   "note": "Left blank: the current gold stays (the sheet's rule) — a C row keeps the value it has (the second checker's), a D / E row stays held."
+  },
+  {
+   "n": 15,
+   "row": "005 · #12",
+   "general": false,
+   "class": "E",
+   "field": "hareke",
+   "word": "وعمل",
+   "engine": "وَعَمِلَ",
+   "owner": "(boş)",
+   "second": "وَعَمِلَ / وَعُمِلَ",
+   "reason": "10. kelimeye (قلد) bağlı: o ma'lûm okunursa وَعَمِلَ, meçhûl okunursa وَعُمِلَ.",
+   "ruling": "",
+   "places": [
+    {
+     "id": "ibare-005",
+     "i": 12,
+     "word": "وعمل",
+     "split": "train"
+    }
+   ],
+   "kind": "unruled",
+   "note": "Left blank: the current gold stays (the sheet's rule) — a C row keeps the value it has (the second checker's), a D / E row stays held."
+  },
+  {
+   "n": 18,
+   "row": "006 · #14",
+   "general": false,
+   "class": "E",
+   "field": "hareke",
+   "word": "وعد",
+   "engine": "وَعَدَ",
+   "owner": "وَعْدٍ",
+   "second": "وَعْدٍ / وَعْدٌ",
+   "reason": "«تعليق»e atıfla mecrûr (حقيقةُ تعليقٍ أو وعدٍ) veya «حقيقةُ»ya atıfla merfû (وَعْدٌ); notunuzda da belirtilmiş. Paralellik (حقيقة التقليد ↔ حقيقة تعليق…أو وعد) cerri destekler.",
+   "ruling": "",
+   "places": [
+    {
+     "id": "ibare-006",
+     "i": 14,
+     "word": "وعد",
+     "split": "train"
+    }
+   ],
+   "kind": "unruled",
+   "note": "Left blank: the current gold stays (the sheet's rule) — a C row keeps the value it has (the second checker's), a D / E row stays held."
+  },
+  {
+   "n": 21,
+   "row": "007 · #2",
+   "general": false,
+   "class": "E",
+   "field": "görev",
+   "word": "ما",
+   "engine": "حَرْفٌ · harf",
+   "owner": "(boş)",
+   "second": "ism-i mevsûl, harf-i cerle mahallen mecrûr",
+   "reason": "«على ما قال»: ما mevsûle (âid mahzûf: قاله) ise isimdir, mahallen mecrûr; masdariyye sayılırsa harftir (motorun dediği). Mevsûle daha yaygın.",
+   "ruling": "İ\nsm-i Mevsûle Olması (Tercih Edilen Görüş)\n\n• Anlam: \"...Bezzâziyye'de söylediği şeye (hükme/rivayete) binaen...\"\n• İrabı: \"مَا\" ism-i mevsûldür ve \"alâ\" harf-i cerri ile mecrurdur. Kendisinden sonra gelen \"قَالَ\" (kâle) fiili sıla cümlesidir. Bu cümledeki hazfedilmiş (gizli) âid zamiri (قَالَهُ - kâlehû) \"mâ\"ya döner.\n\n2. Masdariyye Olması (İkinci İhtimal)",
+   "places": [
+    {
+     "id": "ibare-007",
+     "i": 2,
+     "word": "ما",
+     "split": "train"
+    }
+   ],
+   "kind": "K",
+   "set": {
+    "role": "majrur",
+    "case": "mabni:majrur"
+   },
+   "alts": {
+    "role": [
+     "particle"
+    ],
+    "case": [
+     "∅"
+    ]
+   },
+   "note": "K: «مَا» an ism mawṣūl, maḥallan majrūr by «عَلَى» (his preferred view, «tercih edilen görüş»); he names the maṣdariyya «مَا» (a particle, the engine's) the second possibility (ikinci ihtimal): kept as an accepted alternative."
+  },
+  {
+   "n": 24,
+   "row": "010 · #14",
+   "general": false,
+   "class": "E",
+   "field": "hareke",
+   "word": "إن",
+   "engine": "إِنْ",
+   "owner": "(boş)",
+   "second": "أَنْ (metin: إن)",
+   "reason": "Burada şart yok: «ما سمعتُ … أَنْ قال» = «onun şöyle demesi»; أنْ masdariyye, müevvel masdar «ما»dan bedel. Metindeki «إن» hemze yeri hatası olmalı (el-Bahr: أن قال). Yazıma bağlı kalınırsa إِنْ okunur ama şartiyye değildir.",
+   "ruling": "Baştaki \"مَا\" (mâ) ism-i mevsulü (\"şaşılacak şeylerden biri de işittiğim şeydir\" anlamında) zaten mübteda-i muahhar olduğu için, \"أَنْ قَالَ\" (en kâle) ifadesi \"قَوْلُهُ\" (onun şöyle demesi) şeklinde mastara te'vil edilerek bu \"مَا\" ism-i mevsulünden bedel (veya atf-ı beyan) olur; çünkü \"işittiğim şey\" ile \"onun şöyle demesi\" aynı anlama gelip birbirini açıklamaktadır.",
+   "places": [
+    {
+     "id": "ibare-010",
+     "i": 14,
+     "word": "إن",
+     "split": "train"
+    }
+   ],
+   "kind": "K",
+   "set": {
+    "vowelled": "أَنْ"
+   },
+   "note": "K: «أَنْ» maṣdariyya — «أَنْ قَالَ» read as «قَوْلُهُ», a badal (or ʿaṭf bayān) of the mawṣūl «مَا», the postponed mubtadaʾ. The typed «إن» is the source's hamza seat (the second check: el-Bahr has أن)."
+  },
+  {
+   "n": 25,
+   "row": "010 · #15",
+   "general": false,
+   "class": "C",
+   "field": "hal",
+   "word": "قال",
+   "engine": "mebnî · mahallen meczûm",
+   "owner": "(boş)",
+   "second": "mebnî (mahalsiz; أنْ masdariyyenin sılası)",
+   "reason": "«إن» şartiyye olmadığından «قال» mahallen meczûm değildir (şartın cevabı da yok).",
+   "ruling": "",
+   "places": [
+    {
+     "id": "ibare-010",
+     "i": 15,
+     "word": "قال",
+     "split": "train"
+    }
+   ],
+   "kind": "K",
+   "follows": "010 · #14",
+   "set": {
+    "case": "mabni:-"
+   },
+   "note": "«قال» after «أَنْ» maṣdariyya: built, no seat of its own (no condition) — carried by his ruling on 010#14."
+  },
+  {
+   "n": 28,
+   "row": "012 · #16",
+   "general": false,
+   "class": "E",
+   "field": "görev",
+   "word": "مميزا",
+   "engine": "نَعْتٌ · na't",
+   "owner": "(boş)",
+   "second": "kâne'nin haberi (ikinci haber) / na't",
+   "reason": "«أن يكون عارفًا مميزًا بين الأقاويل»: مميزًا ikinci haberdir (na't da denebilir). Aynı yapıyı 13. (عارفًا، حافظًا), 29. (مأجورًا) ve 94. (نافذٌ) kayıtlarda «ikinci haber» diye düzelttiniz; burada motorun «na't»ı kalmış — tutarlılık için karar gerekir.",
+   "ruling": "Burada Ârifen'e sıfattır demek de caizdir. Kâne'nin ikinci haberidir demek de caizdir. Mümeyyiz bir Arif kimse olması gerekir demekle Arif (ve) Mümeyyiz bir kimse olması gerekir demek arasında biçimce fark olsa da manaca fark olmayacağı için burada vecih var. İ'rab bazen vecihli olur tek olmaz. Bir kaç vecih caiz olur birisi racih olur. Kâne'nin vâv atıf harfi olmaksızın ta'ddüd-i haberi caizdir.",
+   "places": [
+    {
+     "id": "ibare-012",
+     "i": 16,
+     "word": "مميزا",
+     "split": "train"
+    }
+   ],
+   "kind": "either",
+   "set": {
+    "role": "nat"
+   },
+   "alts": {
+    "role": [
+     "khabarKana"
+    ]
+   },
+   "note": "Both allowed: a naʿt of «عَارِفًا» (the engine's) or a second khabar of «يَكُونَ» (taʿaddud al-khabar without the wāw). He names no preferred one; the gold keeps the engine's naʿt."
+  },
+  {
+   "n": 31,
+   "row": "016 · #15",
+   "general": false,
+   "class": "E",
+   "field": "hareke",
+   "word": "المرجوع",
+   "engine": "الْمَرْجُوعِ",
+   "owner": "(boş)",
+   "second": "الرُّجُوعِ (metin: المرجوع)",
+   "reason": "Metin «بمنع المرجوع» yazıyor; siyak (… الرجوعُ في خصوص العين) ve et-Tahrîr'deki «لا يرجع المقلد فيما قلد فيه» ibaresi «بمنع الرُّجُوعِ» olmasını gerektirir; «المرجوع» dizgi hatası görünüyor. Yazıldığı gibi kalırsa الْمَرْجُوعِ.",
+   "ruling": "Mercu' değil rücû' olacak dizgi hatası.",
+   "places": [
+    {
+     "id": "ibare-016",
+     "i": 15,
+     "word": "المرجوع",
+     "split": "train"
+    }
+   ],
+   "kind": "misprint",
+   "reading": "الرُّجُوعِ",
+   "note": "A misprint of the source: «المرجوع» should be «الرُّجُوعِ». Its vowelling is not scored; role and case (muḍāf ilayh, majrūr) hold for the right word."
+  },
+  {
+   "n": 34,
+   "row": "019 · #3",
+   "general": false,
+   "class": "D",
+   "field": "kök",
+   "word": "تشه",
+   "engine": "ش و ه (kesin)",
+   "owner": "ش ه ي",
+   "second": "ش ه و",
+   "reason": "«تَشَهٍّ» تَشَهَّى'nın masdarı; madde «ش ه و»dur (الشَّهْوَة). شَهِيَ'deki yâ, kesreden dolayı vavdan kalbdir (رَضِيَ gibi). «ش ه ي» değil.",
+   "ruling": "",
+   "places": [
+    {
+     "id": "ibare-019",
+     "i": 3,
+     "word": "تشه",
+     "split": "test"
+    }
+   ],
+   "kind": "unruled",
+   "note": "Left blank: the current gold stays (the sheet's rule) — a C row keeps the value it has (the second checker's), a D / E row stays held."
+  },
+  {
+   "n": 37,
+   "row": "020 · #8",
+   "general": false,
+   "class": "C",
+   "field": "görev",
+   "word": "واختلاف",
+   "engine": "مَعْطُوفٌ · ma'tûf",
+   "owner": "(boş)",
+   "second": "mübtedâ (istînâf)",
+   "reason": "«واختلافُ المفتين كالمجتهدين» yeni cümledir: mübtedâ + haber (كالمجتهدين). «مفسدة»ye atıf yapılırsa «كالمجتهدين» açıkta kalır. Notunuzda iki ihtimal de var; altında görev «ma'tûf» kalmış.",
+   "ruling": "Evet doğru. Orada vâv. Vâv-ı ibtidâ yoksa ke'l-müctehidîn anlamsız kalıyor.",
+   "places": [
+    {
+     "id": "ibare-020",
+     "i": 8,
+     "word": "واختلاف",
+     "split": "test"
+    }
+   ],
+   "kind": "K",
+   "set": {
+    "role": "mubtada"
+   },
+   "note": "«Evet doğru»: K — a mubtadaʾ after the wāw of istiʾnāf."
+  },
+  {
+   "n": 38,
+   "row": "020 · #10",
+   "general": false,
+   "class": "E",
+   "field": "hareke",
+   "word": "كالمجتهدين",
+   "engine": "كَالْمُجْتَهِدَيْنِ",
+   "owner": "كَالْمُجْتَهِدِينَ",
+   "second": "كَالْمُجْتَهِدِينَ / كَالْمُجْتَهِدَيْنِ",
+   "reason": "Yazılan «المفتين» cemi olduğuna göre cemi (sizin cevabınız) tutarlı. Kaynakta (er-Ravd) ibare «المفتيَيْن … كالمجتهدَيْن» (tesniye) ise motorun tesniyesi doğru olur; aslına bakılmalı — emin değilim.",
+   "ruling": "Ke'l-müctehidîne şeklinde.",
+   "places": [
+    {
+     "id": "ibare-020",
+     "i": 10,
+     "word": "كالمجتهدين",
+     "split": "test"
+    }
+   ],
+   "kind": "S",
+   "set": {
+    "vowelled": "كَالْمُجْتَهِدِينَ"
+   },
+   "note": "His own answer: the sound plural «كَالْمُجْتَهِدِينَ»."
+  },
+  {
+   "n": 41,
+   "row": "022 · #8",
+   "general": false,
+   "class": "C",
+   "field": "hareke",
+   "word": "جهل",
+   "engine": "جَهْلِ",
+   "owner": "(boş)",
+   "second": "جَهْلٍ",
+   "reason": "Nekre, muzâf değil (ardından gelen «شرنبلالية» ayrı bir kaynak atfı): tenvinli «جَهْلٍ». Motor tenvinsiz kesre vermiş (izâfet sanmış).",
+   "ruling": "Tenvinli olan doğru",
+   "places": [
+    {
+     "id": "ibare-022",
+     "i": 8,
+     "word": "جهل",
+     "split": "train"
+    }
+   ],
+   "kind": "K",
+   "set": {
+    "vowelled": "جَهْلٍ"
+   },
+   "note": "«Tenvinli olan doğru»: K."
+  },
+  {
+   "n": 42,
+   "row": "022 · #9",
+   "general": false,
+   "class": "E",
+   "field": "hareke",
+   "word": "شرنبلالية",
+   "engine": "شُرُنْبُلَالِيَّةٌ",
+   "owner": "(boş)",
+   "second": "شُرُنْبُلَالِيَّةٌ / شُرُنْبُلَالِيَّةُ",
+   "reason": "Kitap adı (alem) olarak «ال»sız kullanılmış; alem + te'nîs sayılırsa gayr-i munsarif (ـةُ, tenvinsiz), nisbet sıfatı sayılırsa tenvinli (ـةٌ). Zabt: شُرُنْبُلَالِيّ (şîn ve râ zammeli) — yerleşik okuyuş. Son hareke için emin değilim.",
+   "ruling": "Gayr-ı munsarıf te'nîs ve alamiyyet olduğu için, bazı görüşlere 'ucmelik de vardır.",
+   "places": [
+    {
+     "id": "ibare-022",
+     "i": 9,
+     "word": "شرنبلالية",
+     "split": "train"
+    }
+   ],
+   "kind": "written",
+   "set": {
+    "vowelled": "شُرُنْبُلَالِيَّةُ"
+   },
+   "note": "Written: a diptote (taʾnīth + ʿalamiyya; some add ʿujma) — «شُرُنْبُلَالِيَّةُ» without tanwīn."
+  },
+  {
+   "n": 45,
+   "row": "023 · #11",
+   "general": false,
+   "class": "E",
+   "field": "hareke",
+   "word": "يكسبه",
+   "engine": "يَكْسِبُهُ",
+   "owner": "(boş)",
+   "second": "يَكْسِبُهُ / يُكْسِبُهُ",
+   "reason": "İki mef'ûl alıyor (ـه + قوةً). Sülâsî «كَسَبَ» iki mef'ûle geçer (كَسَبْتُهُ مالًا — fasih olan budur), «أَكْسَبَ» (if'âl) da kullanılır. İkisi de savunulur; motorun sülâsîsi lügatlere göre fasih olan.",
+   "ruling": "True",
+   "places": [
+    {
+     "id": "ibare-023",
+     "i": 11,
+     "word": "يكسبه",
+     "split": "train"
+    }
+   ],
+   "kind": "either",
+   "set": {
+    "vowelled": "يَكْسِبُهُ"
+   },
+   "alts": {
+    "vowelled": [
+     "يُكْسِبُهُ"
+    ],
+    "form": [
+     "IV"
+    ]
+   },
+   "note": "«True» = the second check: both readings are sound — «يَكْسِبُهُ» (Form I, the engine's, the more fasīḥ) and «يُكْسِبُهُ» (Form IV)."
+  },
+  {
+   "n": 46,
+   "row": "023 · #13",
+   "general": false,
+   "class": "E",
+   "field": "hareke",
+   "word": "يفهم",
+   "engine": "يُفْهَمُ",
+   "owner": "(boş)",
+   "second": "يُفْهَمُ … مُرَادُ / يَفْهَمُ … مُرَادَ",
+   "reason": "Meçhûl «يُفْهَمُ منها مرادُ الشرع» (altındaki) veya ma'lûm «يَفْهَمُ منها مرادَ الشرع» (fâil: önceki «له/يكسبه»deki şahıs). İkisi de doğru; siyak şahıstan bahsettiği için ma'lûm da kuvvetli. Seçilen okuyuşa göre 15. kelime (مراد) nâib-i fâil/merfû ya da mef'ûl/mansûb olur.",
+   "ruling": "Meçhul ve naib-i fail öncelikle burada",
+   "places": [
+    {
+     "id": "ibare-023",
+     "i": 13,
+     "word": "يفهم",
+     "split": "train"
+    }
+   ],
+   "kind": "M",
+   "set": {
+    "vowelled": "يُفْهَمُ",
+    "voice": "majhul"
+   },
+   "note": "M: passive with a nāʾib fāʿil «öncelikle burada» — the engine's «يُفْهَمُ … مُرَادُ». («öncelikle» may mean only a preference; read here as his answer.)"
+  },
+  {
+   "n": 47,
+   "row": "023 · #15",
+   "general": false,
+   "class": "E",
+   "field": "hareke",
+   "word": "مراد",
+   "engine": "مُرَادُ",
+   "owner": "(boş)",
+   "second": "مُرَادُ / مُرَادَ",
+   "reason": "13. kelimeye (يفهم) bağlı: meçhûl okunursa nâib-i fâil مُرَادُ, ma'lûm okunursa mef'ûl مُرَادَ.",
+   "ruling": "",
+   "places": [
+    {
+     "id": "ibare-023",
+     "i": 15,
+     "word": "مراد",
+     "split": "train"
+    }
+   ],
+   "kind": "M",
+   "follows": "023 · #13",
+   "set": {
+    "vowelled": "مُرَادُ",
+    "role": "naib",
+    "case": "marfu"
+   },
+   "note": "«مُرَادُ» the nāʾib fāʿil — carried by his ruling on 023#13."
+  },
+  {
+   "n": 50,
+   "row": "027 · #8",
+   "general": false,
+   "class": "C",
+   "field": "görev",
+   "word": "ذاك",
+   "engine": "مُضَافٌ إِلَيْهِ · muzâfun ileyh",
+   "owner": "(boş)",
+   "second": "mübtedâ (haberi mahzûf); cümle mahallen mecrûr",
+   "reason": "«إذ» yalnız cümleye muzâf olur: «إذ ذاك» = إذ ذاك كائنٌ. «ذاك» mübtedâdır (mahallen merfû), haberi mahzûf; muzâfun ileyh olan cümledir, tek başına «ذاك» değil.",
+   "ruling": "True",
+   "places": [
+    {
+     "id": "ibare-027",
+     "i": 8,
+     "word": "ذاك",
+     "split": "train"
+    }
+   ],
+   "kind": "K",
+   "set": {
+    "role": "mubtada",
+    "case": "mabni:marfu"
+   },
+   "note": "«True» = K: «ذَاكَ» a mubtadaʾ (its khabar omitted), the clause in jarr after «إِذْ». The word itself is maḥallan marfūʿ (the second check's reason); the gold's case «mabni:majrur» was the muḍāf ilayh's."
+  },
+  {
+   "n": 53,
+   "row": "028 · #1",
+   "general": false,
+   "class": "C",
+   "field": "hareke",
+   "word": "ويرفع",
+   "engine": "وَيَرْفَعُ",
+   "owner": "(boş)",
+   "second": "وَيَرْفَعَ",
+   "reason": "Asıl metin (Reddü'l-Muhtâr 4/80, Tatarhâniyye'den): «فأبى إلا أن يتركَ مذهبه فيقرأَ خلف الإمام ويرفعَ يديه…» — «أنْ»in mansûbuna ma'tûf, mansûb. Notunuzdaki ihtimal doğru; hareke hücresi boş kaldığı için altında motorun «وَيَرْفَعُ»su duruyor.",
+   "ruling": "",
+   "places": [
+    {
+     "id": "ibare-028",
+     "i": 1,
+     "word": "ويرفع",
+     "split": "train"
+    }
+   ],
+   "kind": "unruled",
+   "note": "Left blank: the current gold stays (the sheet's rule) — a C row keeps the value it has (the second checker's), a D / E row stays held."
+  },
+  {
+   "n": 54,
+   "row": "028 · #1",
+   "general": false,
+   "class": "C",
+   "field": "hal",
+   "word": "ويرفع",
+   "engine": "merfû",
+   "owner": "?",
+   "second": "mansûb",
+   "reason": "«أن يتركَ … فيقرأَ … ويرفعَ»: mansûba atıf. («?» yazmıştınız.)",
+   "ruling": "",
+   "places": [
+    {
+     "id": "ibare-028",
+     "i": 1,
+     "word": "ويرفع",
+     "split": "train"
+    }
+   ],
+   "kind": "unruled",
+   "note": "Left blank: the current gold stays (the sheet's rule) — a C row keeps the value it has (the second checker's), a D / E row stays held."
+  },
+  {
+   "n": 55,
+   "row": "028 · #1",
+   "general": false,
+   "class": "C",
+   "field": "zaman",
+   "word": "ويرفع",
+   "engine": "muzâri · merfû",
+   "owner": "?",
+   "second": "muzâri · mansûb",
+   "reason": "Aynı gerekçe: «أن يترك»ye ma'tûf.",
+   "ruling": "",
+   "places": [
+    {
+     "id": "ibare-028",
+     "i": 1,
+     "word": "ويرفع",
+     "split": "train"
+    }
+   ],
+   "kind": "unruled",
+   "note": "Left blank: the current gold stays (the sheet's rule) — a C row keeps the value it has (the second checker's), a D / E row stays held."
+  },
+  {
+   "n": 56,
+   "row": "028 · #5",
+   "general": false,
+   "class": "E",
+   "field": "hareke",
+   "word": "ونحو",
+   "engine": "وَنَحْوُ",
+   "owner": "?",
+   "second": "وَنَحْوَ / وَنَحْوِ",
+   "reason": "Merfû (motorun «haber»i) olmaz. «ويفعلَ نحوَ ذلك» takdiriyle mansûb (sayılan fiillere atıf) veya «الانحطاط»a atıfla mecrûr (عند الانحطاطِ ونحوِه). Tercihim nasb; ikisi de savunulur.",
+   "ruling": "Nahve olacak",
+   "places": [
+    {
+     "id": "ibare-028",
+     "i": 5,
+     "word": "ونحو",
+     "split": "train"
+    }
+   ],
+   "kind": "written",
+   "set": {
+    "vowelled": "وَنَحْوَ",
+    "case": "mansub"
+   },
+   "note": "«Nahve olacak»: «وَنَحْوَ», manṣūb."
+  },
+  {
+   "n": 57,
+   "row": "028 · #5",
+   "general": false,
+   "class": "C",
+   "field": "görev",
+   "word": "ونحو",
+   "engine": "خَبَرٌ · haber",
+   "owner": "?",
+   "second": "ma'tûf",
+   "reason": "Haber değil; ma'tûf (notunuzdaki gibi).",
+   "ruling": "",
+   "places": [
+    {
+     "id": "ibare-028",
+     "i": 5,
+     "word": "ونحو",
+     "split": "train"
+    }
+   ],
+   "kind": "unruled",
+   "note": "Left blank: the current gold stays (the sheet's rule) — a C row keeps the value it has (the second checker's), a D / E row stays held."
+  },
+  {
+   "n": 60,
+   "row": "031 · #24",
+   "general": false,
+   "class": "E",
+   "field": "hareke",
+   "word": "حمل",
+   "engine": "حِمْلَ",
+   "owner": "حَمْلَ",
+   "second": "حَمْلَ (metne göre) / حِلَّ (asıl metin?)",
+   "reason": "Yazılan «حمل» için sizin «حَمْلَ» doğru (motorun «حِمْلَ»ı değil); Şâmile'deki Reddü'l-Muhtâr (1/75) da «حمل» yazıyor. Ancak siyak ve et-Tahrîr/et-Takrîr'deki cevap («النفاذ لا يوجب حِلَّه») asıl kelimenin «حِلَّ الإقدام» olduğunu düşündürüyor; «حمل» baskı hatası olabilir. Aslına bakılmalı — emin değilim.",
+   "ruling": "فَهَذِهِ الْمَسْأَلَةُ تُبْطِلُ دَعْوَى الِاتِّفَاقِ، وَأَجَابَ فِي التَّحْرِيرِ بِأَنَّ قَوْلَ الْإِمَامِ بِالنَّفَاذِ لَا يُوجِبُ حِلَّ الْإِقْدَامِ عَلَى هَذَا الْقَضَاءِ Hıll olacak",
+   "places": [
+    {
+     "id": "ibare-031",
+     "i": 24,
+     "word": "حمل",
+     "split": "train"
+    }
+   ],
+   "kind": "misprint",
+   "reading": "حِلَّ",
+   "note": "A misprint of the source: «حمل» should be «حِلَّ» (he writes the sentence out: «لَا يُوجِبُ حِلَّ الْإِقْدَامِ»). Its vowelling is not scored; role and case (mafʿūl bihi, manṣūb) hold for «حِلَّ»."
+  },
+  {
+   "n": 63,
+   "row": "036 · #16",
+   "general": false,
+   "class": "C",
+   "field": "hareke",
+   "word": "المفتي",
+   "engine": "الْمُفْتِي",
+   "owner": "(boş)",
+   "second": "الْمُفْتِيَ",
+   "reason": "«أنّ»nin ismi, mansûb: mankûs isimde nasb fethası zâhir olur (الْمُفْتِيَ). Hâli «mansûb» diye düzeltmişsiniz ama hareke hücresi boş kalmış; 20. kelimede (وَالْقَاضِيَ) fethayı yazmışsınız.",
+   "ruling": "Fetha olacak",
+   "places": [
+    {
+     "id": "ibare-036",
+     "i": 16,
+     "word": "المفتي",
+     "split": "train"
+    }
+   ],
+   "kind": "K",
+   "set": {
+    "vowelled": "الْمُفْتِيَ"
+   },
+   "note": "«Fetha olacak»: K — the manqūṣ's fatḥa shows."
+  },
+  {
+   "n": 66,
+   "row": "039 · #5",
+   "general": false,
+   "class": "E",
+   "field": "hareke",
+   "word": "وعرا",
+   "engine": "وَعِرًا",
+   "owner": "وَعْرًا",
+   "second": "وَعْرًا / وَعِرًا",
+   "reason": "İki lügat de sahih: «وَعْرٌ» (meşhur olan; sizin cevabınız) ve «وَعِرٌ» (motorun verdiği; Lisân: مكانٌ وَعْرٌ ووَعِرٌ). Motor yanlış sayılmamalı; tercih edilen وَعْرًا.",
+   "ruling": "İkisi de caiz",
+   "places": [
+    {
+     "id": "ibare-039",
+     "i": 5,
+     "word": "وعرا",
+     "split": "train"
+    }
+   ],
+   "kind": "either",
+   "set": {
+    "vowelled": "وَعْرًا"
+   },
+   "alts": {
+    "vowelled": [
+     "وَعِرًا"
+    ]
+   },
+   "note": "«İkisi de caiz»: his «وَعْرًا» kept, the engine's «وَعِرًا» accepted."
+  },
+  {
+   "n": 69,
+   "row": "045 · #8",
+   "general": false,
+   "class": "E",
+   "field": "hareke",
+   "word": "وحفظ",
+   "engine": "وَحِفْظُ",
+   "owner": "(boş)",
+   "second": "وَحِفْظَ / وَحِفْظُ",
+   "reason": "«أنّ»nin ismine atıfla mansûb (وحفظَ المروءات مستحسنٌ: iki ma'mûlün atfı) veya istînâf/mahalle atıfla merfû (motorunki). 36. kayıttaki aynı yapıda («أنّ المفتيَ مخبرٌ … والقاضيَ ملزمٌ») nasbı seçmiştiniz; tutarlılık için burada da karar gerekir.",
+   "ruling": "Hıfza şeklinde olacak",
+   "places": [
+    {
+     "id": "ibare-045",
+     "i": 8,
+     "word": "وحفظ",
+     "split": "train"
+    }
+   ],
+   "kind": "written",
+   "set": {
+    "vowelled": "وَحِفْظَ",
+    "role": "atf",
+    "case": "mansub"
+   },
+   "note": "«Hıfza şeklinde olacak»: «وَحِفْظَ», manṣūb — maʿṭūf on the ism of «أَنَّ» (the second check's reason; so the role and case follow)."
+  },
+  {
+   "n": 72,
+   "row": "059 · #7",
+   "general": false,
+   "class": "D",
+   "field": "hareke",
+   "word": "يحرما",
+   "engine": "يحرما",
+   "owner": "يُحَرَّمَا",
+   "second": "يَحْرُمَا",
+   "reason": "Siyak sülâsîyi destekler: hemen ardından «فجعل الإباحةَ أصلًا والحرمةَ بعارض النهي» deniyor — «الحرمة» حَرُمَ'nin masdarıdır (التحريم değil); «لم يَحْرُما إلا بالنهي» = «ancak nehiy ile haram oldular». «لم يُحَرَّما إلا بالنهي» de dilce mümkün ama «nehiyle yasaklanma» totolojiye yakın ve «الحرمة» ile örtüşmüyor. İmam Muhammed'in sözü neşirlerde يَحْرُمَا diye zabtedilir. Kesin değil, kuvvetli tercih.",
+   "ruling": "Lem yuhrimâ şeklinde meçhul olması daha doğru",
+   "places": [
+    {
+     "id": "ibare-059",
+     "i": 7,
+     "word": "يحرما",
+     "split": "train"
+    }
+   ],
+   "kind": "clarify",
+   "note": "TO CLARIFY: «lem yuhrimâ, meçhul» (a passive), «5. bab» (حَرُمَ يَحْرُمُ — intransitive, no passive in use) and «also Form II» (يُحَرَّمَا) do not agree with each other. Held until he says which."
+  },
+  {
+   "n": 73,
+   "row": "059 · #7",
+   "general": false,
+   "class": "D",
+   "field": "bâb",
+   "word": "يحرما",
+   "engine": "2 · daraba · ضَرَبَ يَضْرِبُ",
+   "owner": "—",
+   "second": "5 · keruma · كَرُمَ يَكْرُمُ",
+   "reason": "حَرُمَ يَحْرُمُ حُرْمَةً beşinci bâbdandır (lâzım; حَرِمَ 4. bâb da lügattir). Motorun «2 · daraba»sı (حَرَمَ يَحْرِمُ: mahrum etmek) bu mânâya uymaz.",
+   "ruling": "5. bab olacak",
+   "places": [
+    {
+     "id": "ibare-059",
+     "i": 7,
+     "word": "يحرما",
+     "split": "train"
+    }
+   ],
+   "kind": "clarify",
+   "note": "TO CLARIFY: see 059#7 hareke."
+  },
+  {
+   "n": 74,
+   "row": "059 · #7",
+   "general": false,
+   "class": "D",
+   "field": "form",
+   "word": "يحرما",
+   "engine": "I · فَعَلَ",
+   "owner": "II · فَعَّلَ",
+   "second": "I · فَعَلَ",
+   "reason": "Sülâsî mücerred حَرُمَ يَحْرُمُ (motorun formu doğruydu).",
+   "ruling": "Bu şekilde de çekilebilir.",
+   "places": [
+    {
+     "id": "ibare-059",
+     "i": 7,
+     "word": "يحرما",
+     "split": "train"
+    }
+   ],
+   "kind": "clarify",
+   "note": "TO CLARIFY: see 059#7 hareke."
+  },
+  {
+   "n": 75,
+   "row": "059 · #7",
+   "general": false,
+   "class": "D",
+   "field": "ma'lûm-meçhûl",
+   "word": "يحرما",
+   "engine": "ma'lûm",
+   "owner": "meçhûl",
+   "second": "ma'lûm",
+   "reason": "يَحْرُمَا lâzım ve ma'lûmdur (motorun dediği gibi); meçhûl ancak tef'îl (يُحَرَّمَا) okunursa olur.",
+   "ruling": "",
+   "places": [
+    {
+     "id": "ibare-059",
+     "i": 7,
+     "word": "يحرما",
+     "split": "train"
+    }
+   ],
+   "kind": "clarify",
+   "note": "TO CLARIFY (blank, but his vowel ruling says passive and his bāb ruling an intransitive Form I): see 059#7 hareke."
+  },
+  {
+   "n": 76,
+   "row": "059 · #36",
+   "general": false,
+   "class": "C",
+   "field": "hareke",
+   "word": "وصاحب",
+   "engine": "وَصَاحِبِ",
+   "owner": "(boş)",
+   "second": "وَصَاحِبُ",
+   "reason": "«منهم أبو منصور الماتريديُّ وصاحبُ الهداية»: «صاحب» mübtedâ-i muahhar «أبو»ya ma'tûf, merfû. Hemen önündeki الماتريديُّ'yu düzeltmişsiniz; bu boş kalmış (motor: وَصَاحِبِ). Sonraki «وعامةِ أهل الحديث» ise «بعضِ الحنفية»ye ma'tûf, mecrûr kalır (ehl-i hadis Hanefîlerden değil).",
+   "ruling": "Buna muahhar mübtedâ veya mukaddem haber de diyebiliriz. Hallu'l-Meâkıd sahibinin dediği gibi, Min-hum câr mea'l-mecrûr fiil manasını tazammun ettiğinde zarf-ı müstegarr olur (fi'l-beyti zeydün gibi, fi'l-beyti de hasele manası var) ve zarf-ı müstegarr ma'na fiildendir fiil gibi amel eder. Burada minhum fiil gibi amel edip Ebu'yu fail alıp raf' etmiştir ve bunun hâlet-i raf'ı vâv iledir deriz",
+   "places": [
+    {
+     "id": "ibare-059",
+     "i": 36,
+     "word": "وصاحب",
+     "split": "train"
+    }
+   ],
+   "kind": "K",
+   "set": {
+    "vowelled": "وَصَاحِبُ"
+   },
+   "note": "K: «وَصَاحِبُ», marfūʿ — maʿṭūf on «أَبُو», which «مِنْهُمْ» (a ẓarf mustaqarr working as the verb works, after Ḥall al-maʿāqid) raises as its fāʿil; or a postponed mubtadaʾ / a fronted khabar."
+  },
+  {
+   "n": 77,
+   "row": "059 · #36",
+   "general": false,
+   "class": "C",
+   "field": "hal",
+   "word": "وصاحب",
+   "engine": "mecrûr",
+   "owner": "(boş)",
+   "second": "merfû",
+   "reason": "«أبو»ya ma'tûf (mübtedâ-i muahhar).",
+   "ruling": "",
+   "places": [
+    {
+     "id": "ibare-059",
+     "i": 36,
+     "word": "وصاحب",
+     "split": "train"
+    }
+   ],
+   "kind": "K",
+   "follows": "059 · #36",
+   "set": {
+    "case": "marfu"
+   },
+   "note": "marfūʿ — carried by his ruling on the vowel of the same word."
+  },
+  {
+   "n": 80,
+   "row": "061 · #13",
+   "general": false,
+   "class": "E",
+   "field": "hareke",
+   "word": "وأن",
+   "engine": "وَأَنَّ",
+   "owner": "(boş)",
+   "second": "وَأَنَّ / وَإِنْ",
+   "reason": "14. kelimeye bağlı (yukarıdaki iki okuyuş).",
+   "ruling": "Ve enne farda idrarihi daha doğru ve in furiza'ya kıyasla.",
+   "places": [
+    {
+     "id": "ibare-061",
+     "i": 13,
+     "word": "وأن",
+     "split": "train"
+    }
+   ],
+   "kind": "M",
+   "set": {
+    "vowelled": "وَأَنَّ"
+   },
+   "note": "«Ve enne farda idrarihi daha doğru»: M — «وَأَنَّ فَرْضَ إِضْرَارِهِ» (more right than «وَإِنْ فُرِضَ»)."
+  },
+  {
+   "n": 81,
+   "row": "061 · #14",
+   "general": false,
+   "class": "E",
+   "field": "hareke",
+   "word": "فرض",
+   "engine": "فَرْضَ",
+   "owner": "(boş)",
+   "second": "وَأَنَّ فَرْضَ إِضْرَارِهِ / وَإِنْ فُرِضَ إِضْرَارُهُ",
+   "reason": "Yazıma göre (وأن) sizin okuyuşunuz: «أنّ» + masdar «فَرْضَ» (ismi). Ancak öncesinde bu «أنّ»nin atfedileceği bir «أنّ» yok; mânâ ve terkip «وإنْ فُرِضَ إضرارُه للبعض لا يلزم منه…» (şart, fiil meçhûl) okuyuşuna da çok uygun — hemze yeri baskılarda güvenilmez (10. kayıttaki «إن قال» gibi). İki okuyuş; karar 13–15. kelimeleri birlikte etkiler.",
+   "ruling": "",
+   "places": [
+    {
+     "id": "ibare-061",
+     "i": 14,
+     "word": "فرض",
+     "split": "train"
+    }
+   ],
+   "kind": "written",
+   "follows": "061 · #13",
+   "set": {
+    "vowelled": "فَرْضَ"
+   },
+   "note": "«farda» — written in his ruling on 061#13."
+  },
+  {
+   "n": 82,
+   "row": "061 · #15",
+   "general": false,
+   "class": "E",
+   "field": "hareke",
+   "word": "إضراره",
+   "engine": "إِضْرَارِهِ",
+   "owner": "(boş)",
+   "second": "إِضْرَارِهِ / إِضْرَارُهُ",
+   "reason": "14. kelimeye bağlı: «فَرْضَ إضرارِه» (muzâfun ileyh) veya «فُرِضَ إضرارُه» (nâib-i fâil).",
+   "ruling": "",
+   "places": [
+    {
+     "id": "ibare-061",
+     "i": 15,
+     "word": "إضراره",
+     "split": "train"
+    }
+   ],
+   "kind": "written",
+   "follows": "061 · #13",
+   "set": {
+    "vowelled": "إِضْرَارِهِ"
+   },
+   "note": "«idrarihi» — written in his ruling on 061#13."
+  },
+  {
+   "n": 85,
+   "row": "063 · #17",
+   "general": false,
+   "class": "E",
+   "field": "hareke",
+   "word": "علم",
+   "engine": "عَلِمَ",
+   "owner": "(boş)",
+   "second": "عَلِمَ / عُلِمَ",
+   "reason": "Ma'lûm «ولو عَلِمَ أنه وصل» (fâil: tedavi eden kişi; motorunki) veya meçhûl «ولو عُلِمَ أنه وصل» (nâib-i fâil: أنّ cümlesi). İkisi de doğru; fıkıh üslûbunda meçhûl de yaygın.",
+   "ruling": "İki vecih de caizdir fakat ennehu ile bağlandığı için ve zahir isim daha önce zikredilmediği için meçhul diye ulime getirmek önceliklidir.",
+   "places": [
+    {
+     "id": "ibare-063",
+     "i": 17,
+     "word": "علم",
+     "split": "train"
+    }
+   ],
+   "kind": "either",
+   "set": {
+    "vowelled": "عُلِمَ",
+    "voice": "majhul"
+   },
+   "alts": {
+    "vowelled": [
+     "عَلِمَ"
+    ],
+    "voice": [
+     "maruf"
+    ]
+   },
+   "note": "«İki vecih de caizdir», the passive first: «عُلِمَ» (tied by «أَنَّهُ», no doer named before); the engine's «عَلِمَ» accepted."
+  },
+  {
+   "n": 88,
+   "row": "069 · #10",
+   "general": false,
+   "class": "C",
+   "field": "hareke",
+   "word": "بحث",
+   "engine": "بَحْثٍ",
+   "owner": "(boş)",
+   "second": "بَحْثِ",
+   "reason": "Sonraki «ما»yı muzâfun ileyh yaptınız (notunuz: «بحثِ ما…»); o halde «بحث» muzâftır, tenvinsiz «بَحْثِ». Hareke hücresi boş kaldığından altında motorun tenvinli «بَحْثٍ»i duruyor.",
+   "ruling": "İki vecih de caizdir ama fi bahsi mâ diye izâfet yapmak önceliklidir. Tenvin nekrelik ifâde ettiği için izâfet de marife yollarından olduğu için tenvin ve izâfet birleşmez. Fî bahsi mâ tutraku bihi'l-hakîkatu olur. Fi bahsin diyip buradaki tenvini ahd-i zihnî anlamından nekre yapıp \"Usûl'un (müellifin bildiği bir) bahsinde bunu zikretmektedirler\" de ikinci vecih",
+   "places": [
+    {
+     "id": "ibare-069",
+     "i": 10,
+     "word": "بحث",
+     "split": "train"
+    }
+   ],
+   "kind": "either",
+   "set": {
+    "vowelled": "بَحْثِ"
+   },
+   "alts": {
+    "vowelled": [
+     "بَحْثٍ"
+    ]
+   },
+   "note": "«İki vecih de caizdir», the iḍāfa first: «فِي بَحْثِ مَا …»; the engine's «بَحْثٍ» (tanwīn of al-ʿahd al-dhihnī) accepted."
+  },
+  {
+   "n": 91,
+   "row": "077 · #18",
+   "general": false,
+   "class": "E",
+   "field": "bâb",
+   "word": "تصلح",
+   "engine": "5 · keruma · كَرُمَ يَكْرُمُ",
+   "owner": "(boş)",
+   "second": "1 · nasara (صَلَحَ يَصْلُحُ) / 5 · keruma (صَلُحَ)",
+   "reason": "Hareke aynı (تَصْلُحْ). Asıl lügat صَلَحَ يَصْلُحُ'dur (Muhtâr: «دخل» bâbından, yani 1. bâb); صَلُحَ (5. bâb) Ferrâ'nın naklettiği ikinci lügat. Motor 5 demiş; tercih edilen 1.",
+   "ruling": "1. bâb olmalı. Salaha yesluhu",
+   "places": [
+    {
+     "id": "ibare-077",
+     "i": 18,
+     "word": "تصلح",
+     "split": "train"
+    }
+   ],
+   "kind": "written",
+   "set": {
+    "bab": 1
+   },
+   "note": "«1. bâb olmalı. Salaha yesluhu»: bāb 1 (صَلَحَ يَصْلُحُ)."
+  },
+  {
+   "n": 94,
+   "row": "081 · #12",
+   "general": false,
+   "class": "C",
+   "field": "hal",
+   "word": "وحق",
+   "engine": "merfû",
+   "owner": "(boş)",
+   "second": "mecrûr (kasem vâvıyla); mahkî ibare mahallen merfû",
+   "reason": "Harekeyi «وَحَقِّ» diye düzelttiniz ama hal «merfû» kalmış: kelimenin kendisi kasem vâvıyla mecrûrdur; merfû olan, hikâye edilen ibarenin bütününün mahallidir (notunuzdaki gibi). 5. kelimede «mecrûr» yazmışsınız; üçü (81#5, 81#12, 82#2) aynı şekilde işaretlenmeli.",
+   "ruling": "Orası makûlu'l-kavl, mahkî i'rab var ama zaten yemin bahsi olduğu için vâv, vâv-ı kasem dolayısıyla hak mecrûr. Hakki olacak",
+   "places": [
+    {
+     "id": "ibare-081",
+     "i": 12,
+     "word": "وحق",
+     "split": "train"
+    }
+   ],
+   "kind": "K",
+   "set": {
+    "case": "majrur"
+   },
+   "note": "K: «حَقِّ» majrūr by the wāw of the oath (the quoted words' iʿrāb maḥkī; an oath, so the wāw is the qasam's)."
+  },
+  {
+   "n": 97,
+   "row": "082 · #2",
+   "general": false,
+   "class": "C",
+   "field": "hal",
+   "word": "وحق",
+   "engine": "merfû",
+   "owner": "(boş)",
+   "second": "mecrûr (kasem vâvıyla); mahkî ibare mahallen merfû",
+   "reason": "81. kayıt 12. kelimeyle aynı: hareke «وَحَقِّ», hal «merfû» kalmış; kelime mecrûr, ibarenin bütünü mahallen merfû (mübtedâ-i muahhar).",
+   "ruling": "1. Mübteda Olarak (En Yaygın Vecih):\n\t• حَقُّ (Hakku): Mahzuf (gizli) bir haberin mübtedasıdır, lafzen damme ile merfûdur. Aynı zamanda muzâftır.\n\t• Takdiri: وَكَذَا قَوْلُهُ: (وَحَقُّ كَلَامِ اللّٰهِ) جَارٍ هٰذَا الْمَجْرَى (Aynı şekilde onun \"ve hakku kelâmillâhi\" sözü de bu hükme tabidir). Burada parantez içi ifade mübteda (veya hikâye yoluyla mahallen merfû mübteda), كَذَا (câr-mecrûr) ise onun mukaddem (öne geçmiş) haberidir.\n2. Ma'tûf (Atfedilmiş İsim) Olarak:\n\t• Eğer كَذَا ifadesinden önce merfû bir isim (mübteda) geçmişse, حَقُّ kelimesi vav harfiyle o merfû isme atfedilmiş (ma'tûf) olur ve ona tabi olarak damme ile merfû okunur.",
+   "places": [
+    {
+     "id": "ibare-082",
+     "i": 2,
+     "word": "وحق",
+     "split": "train"
+    }
+   ],
+   "kind": "M",
+   "set": {
+    "case": "marfu",
+    "vowelled": "وَحَقُّ"
+   },
+   "alts": {
+    "role": [
+     "atf"
+    ]
+   },
+   "note": "M: «حَقُّ» the mubtadaʾ of an omitted khabar, lafẓan marfūʿ with the ḍamma (the most common view; he writes «حَقُّ» — so the vowel follows); or maʿṭūf on an earlier marfūʿ (accepted for the role)."
+  },
+  {
+   "n": 100,
+   "row": "086 · #5",
+   "general": false,
+   "class": "E",
+   "field": "hareke",
+   "word": "حليا",
+   "engine": "حَلْيًا",
+   "owner": "(boş)",
+   "second": "حَلْيًا / حُلِيًّا",
+   "reason": "Aynı kelime bu kayıtta üç kez geçiyor: 5. «حَلْيًا» (müfred/cins ismi), 13. «بِحُلِيٍّ» ve 31. «حُلِيٌّ» (cemi; 31'i siz böyle yazdınız). İkisi de lügatte var (حَلْيٌ c. حُلِيٌّ), ama üçü aynı siga ile okunmalı: ya حَلْيًا / بِحَلْيٍ / حَلْيٌ, ya حُلِيًّا / بِحُلِيٍّ / حُلِيٌّ. Hangisi tercih edilecek — emin değilim; bâb başlığı «الحُلِيّ» cemiyi destekler.",
+   "ruling": "Hulî şeklinde zamme ile okunmalı. Huliyyen şeklinde okunmalı diğerleri de aynı şekilde",
+   "places": [
+    {
+     "id": "ibare-086",
+     "i": 5,
+     "word": "حليا",
+     "split": "train"
+    }
+   ],
+   "kind": "written",
+   "set": {
+    "vowelled": "حُلِيًّا"
+   },
+   "note": "«Huliyyen şeklinde okunmalı, diğerleri de aynı şekilde»: «حُلِيًّا» with the ḍamma; the same word in this record (#13, #31) the same. No other place in his sets holds this word (kanal3-114 «الْحِلْيَةِ» is another word)."
+  },
+  {
+   "n": 101,
+   "row": "086 · #13",
+   "general": false,
+   "class": "E",
+   "field": "hareke",
+   "word": "بحلي",
+   "engine": "بِحُلِيٍّ",
+   "owner": "(boş)",
+   "second": "بِحُلِيٍّ / بِحَلْيٍ",
+   "reason": "5. kelimeye bağlı (üçü aynı okunmalı).",
+   "ruling": "",
+   "places": [
+    {
+     "id": "ibare-086",
+     "i": 13,
+     "word": "بحلي",
+     "split": "train"
+    }
+   ],
+   "kind": "written",
+   "follows": "086 · #5",
+   "set": {
+    "vowelled": "بِحُلِيٍّ"
+   },
+   "note": "«diğerleri de aynı şekilde» — carried by his ruling on 086#5."
+  },
+  {
+   "n": 102,
+   "row": "086 · #31",
+   "general": false,
+   "class": "E",
+   "field": "hareke",
+   "word": "حلي",
+   "engine": "حُلِيُّ",
+   "owner": "حُلِيٌّ",
+   "second": "حُلِيٌّ / حَلْيٌ",
+   "reason": "5. kelimeye bağlı (üçü aynı okunmalı).",
+   "ruling": "",
+   "places": [
+    {
+     "id": "ibare-086",
+     "i": 31,
+     "word": "حلي",
+     "split": "train"
+    }
+   ],
+   "kind": "written",
+   "follows": "086 · #5",
+   "set": {
+    "vowelled": "حُلِيٌّ"
+   },
+   "note": "«diğerleri de aynı şekilde» — carried by his ruling on 086#5."
+  },
+  {
+   "n": 105,
+   "row": "092 · #1",
+   "general": false,
+   "class": "E",
+   "field": "hareke",
+   "word": "الحيل",
+   "engine": "الْحِيَلُ",
+   "owner": "(boş)",
+   "second": "الْحِيَلَ (asıl metne göre) / الْحِيَلُ",
+   "reason": "Parça kesik. Asıl ibare (Şerhu Edebi'l-Kâdî): «…المفتي الماجن الذي يعلّم الناسَ الحيلَ والمخارجَ» — mef'ûl, mansûb (notunuzdaki ihtimal). Hareke hücresi boş kaldığından altında motorun merfû «الْحِيَلُ»su duruyor. Parça tek başına alınırsa hüküm verilemez; asıl metne göre nasb.",
+   "ruling": "el-Hiyele ve'l-mehârice şeklinde mef'ûl olarak nasb olmalı.",
+   "places": [
+    {
+     "id": "ibare-092",
+     "i": 1,
+     "word": "الحيل",
+     "split": "test"
+    }
+   ],
+   "kind": "written",
+   "set": {
+    "vowelled": "الْحِيَلَ",
+    "role": "maful",
+    "case": "mansub"
+   },
+   "note": "«el-Hiyele ve'l-mehârice … mef'ûl olarak nasb»: «الْحِيَلَ», the mafʿūl bihi."
+  },
+  {
+   "n": 106,
+   "row": "092 · #2",
+   "general": false,
+   "class": "E",
+   "field": "hareke",
+   "word": "والمخارج",
+   "engine": "وَالْمَخَارِجُ",
+   "owner": "(boş)",
+   "second": "وَالْمَخَارِجَ / وَالْمَخَارِجُ",
+   "reason": "«الحيل»e tâbi: o mansûbsa bu da mansûb.",
+   "ruling": "Aynı şekilde.",
+   "places": [
+    {
+     "id": "ibare-092",
+     "i": 2,
+     "word": "والمخارج",
+     "split": "test"
+    }
+   ],
+   "kind": "written",
+   "set": {
+    "vowelled": "وَالْمَخَارِجَ",
+    "case": "mansub"
+   },
+   "note": "«Aynı şekilde»: «وَالْمَخَارِجَ», manṣūb (maʿṭūf on «الْحِيَلَ»)."
+  },
+  {
+   "n": 109,
+   "row": "099 · #16",
+   "general": false,
+   "class": "C",
+   "field": "hareke",
+   "word": "القنية",
+   "engine": "الْقِنْيَةِ",
+   "owner": "(boş)",
+   "second": "الْقُنْيَةِ",
+   "reason": "Aynı kitap adını 37. kayıtta «الْقُنْيَةِ» (kâf zammeli; قنية المنية) diye düzelttiniz; burada hücre boş kalmış, altında motorun «الْقِنْيَةِ»si duruyor. (Lügatte iki şekil de var; kitap adında yerleşik okuyuş zamme.)",
+   "ruling": "",
+   "places": [
+    {
+     "id": "ibare-099",
+     "i": 16,
+     "word": "القنية",
+     "split": "train"
+    }
+   ],
+   "kind": "unruled",
+   "note": "Left blank: the current gold stays (the sheet's rule) — a C row keeps the value it has (the second checker's), a D / E row stays held."
+  }
+ ]
+}
