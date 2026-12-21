@@ -128,9 +128,11 @@ def units_udda(D, index, split):
         for para in paras:
             flat = C.bare(''.join(x for k, x in para if k not in ('e', 'c4', 'n'))).strip(' :.[]')
             if re.match(r'^الحديث ال[ء-ي]+(?: (?:عشر|والعشرون|والثلاثون|والاربعون|والأربعون|والخمسون|والستون|والسبعون|والثمانون|والتسعون|بعد المائة|والمائة))*$', flat) and len(flat) < 45:
-                k = len(units) + 1; cur = {'book': 'udda', 'n': k, 'musnad': None, 'page': p, 'ppage': ppage, 'paras': [], 'id': 'udda:%d' % k, 'split': SP.hash_tier('udda|%d' % k), 'how': 'the hash rule'}; units.append(cur); continue
+                k = len({u['n'] for u in units}) + 1; cur = {'book': 'udda', 'n': k, 'musnad': None, 'page': p, 'ppage': ppage, 'paras': [], 'id': 'udda:%d' % k, 'split': SP.hash_tier('udda|%d' % k), 'how': 'the hash rule'}; units.append(cur); continue
             if cur is not None:
-                if para and para[0][0] == 'c4' and re.match(r'^\s*\[\s*[٠-٩]+\s*\]\s*$', para[0][1]) and 'matn' not in cur:      # «[٢]: عن أبي هريرة …»: the ḥadīth itself
+                if para and para[0][0] == 'c4' and re.match(r'^\s*\[\s*[٠-٩]+\s*\]\s*$', para[0][1]):      # «[٢]: عن أبي هريرة …»: the ḥadīth itself
+                    if 'matn' in cur:      # a second ḥadīth before the next heading the reader recognises (the edition leaves some headings bare): its own unit, in the SAME tier — the draw is not touched
+                        j = cur.get('sub', 1) + 1; cur = {'book': 'udda', 'n': cur['n'], 'sub': j, 'musnad': None, 'page': p, 'ppage': ppage, 'paras': [], 'id': 'udda:%d.%d' % (cur['n'], j), 'split': cur['split'], 'how': cur['how']}; units.append(cur)
                     cur['matn'] = re.sub(r'^\s*(?:قوله\s*:?)?\s*', '', re.sub(r'\s+', ' ', ''.join(x for k, x in para[1:] if k not in ('e', 'c4', 'n')).replace('"', ' ')).strip(' :.')); cur['umda'] = int(re.sub(r'\D', '', para[0][1].translate(C.AD)))
                     continue
                 cur['paras'].append(para)
@@ -208,9 +210,11 @@ def rule_labels(u, text=None):
                     if at >= 0: segs.append((span, para[pos:m.start()])); span = (at, at + len(q)); pos = m.start()
             segs.append((span, para[pos:]))
             for (a0, a1), seg in segs:
-                for i, cl, a in C.extract_claims(seg, L[a0:a1]):
-                    i += a0
+                found = [(i + a0, cl, a) for i, cl, a in C.extract_claims(seg, L[a0:a1])]
+                if (a0, a1) != (0, len(L)): found += [x for x in C.extract_claims(seg, L) if not any(x[2] == y[2] for y in found)]      # a word outside the quotation: it must stand once in the whole ḥadīth
+                for i, cl, a in found:
                     if any(o['i'] == i for o in out): continue
+                    if L.count(L[i]) > 1 and (a > 260 or (a0, a1) == (0, len(L))): continue      # a word the ḥadīth holds twice: only right after the quotation that singles it out
                     g, why = C.gate(cl, ws[i], ws[i - 1] if i else None)
                     if g is None: continue
                     o = {'unit': u['id'], 'frag': 0, 'i': i, 'w': ws[i], 'cls': g['cls'], 'phrase': g['phrase'], 'how': 'rule', 'page': u['page'], 'ppage': u['ppage']}

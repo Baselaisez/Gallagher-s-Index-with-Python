@@ -119,7 +119,7 @@ CLAIMS = [
 ]
 CLAIMS = [(k, re.compile(p)) for k, p in CLAIMS]
 VERB = re.compile(A + r'فعل(?: (?:ماض|مضارع|مستقبل|امر|مستانف))?' + B + r'(?! (?:الشرط|مضمر|محذوف|مقدر))')
-PART = re.compile(r'^(?:حرف|اداه)' + B + r'|^(?:نافيه|ناهيه|عاطفه|مصدريه|شرطيه|جازمه|ناصبه|استفهاميه|زائده|كافه|تفسيريه|استئنافيه|حرف)' + B + r'(?! (?:او|و))' + r'|^(?:و)?(?:لام|واو|فاء|الف|همزه|باء) (?:ال)?(?:تاكيد|توكيد|قسم|عطف|نسق|استفهام|امر|كي|جحود|تعليل|ابتداء|حال|جر)')
+PART = re.compile(r'^(?:حرف|اداه)' + B + r'|^(?:نافيه|ناهيه|عاطفه|مصدريه|جازمه|ناصبه|زائده|كافه|تفسيريه)' + B + r'(?! (?:او|و))' + r'|^(?:و)?(?:لام|واو|فاء|الف|همزه|باء) (?:ال)?(?:تاكيد|توكيد|قسم|عطف|نسق|استفهام|امر|كي|جحود|تعليل|ابتداء|حال|جر)')
 # a hedge, a second analysis, another reading: the statement is NOT a clean label
 ALT = re.compile(A + r'(?:يجوز|ويجوز|وجوز|اجاز|جائز|جاز|وقيل|قيل|ويحتمل|يحتمل|محتمل|وجهان|وجهين|قولان|قولين|اوجه|وجوه|ان شئت|شئت جعلت|ويقرا|يقرا|قرئ|وقرئ|قرا|وقرا|قراءه|قراه|من قرا|من رفع|من نصب|من جر|من خفض|من جعل|فمن|ومن جعله|علي قول|علي مذهب|عند (?:سيبويه|الاخفش|الكوفيين|البصريين|الفراء|الكسائي|المبرد|الخليل)|وقال (?:الاخفش|الفراء|الكسائي|المبرد|الزجاج|سيبويه|الكوفيون|ابو)|او (?:علي|بدل|نعت|صفه|حال|خبر|مبتدا|عطف|مفعول|ظرف|بالابتداء|نصب|رفع|جر)|وان (?:شئت|جعلت)|والاخر|والثاني|احدهما|الاول ان|ضعيف|لا يجوز|ليس ب|وليس|غلط|خطا)' + B)
 NEG = re.compile(A + r'(?:لا يكون|ليس|غير|لا يجوز ان يكون|ولا|لم يكن|ممتنع|يمتنع)' + B)
@@ -231,6 +231,8 @@ def gate(claim, w, prev=None):
     cl = dict(claim); ph = H(cl.get('phrase', '')); sc = shown_case(w); b = letters(w)
     inplace = bool(re.search('موضع|محل', ph))
     if cl['cls'] == 'particle':
+        if re.sub('^[وف]', '', b) in ('كان', 'كانت', 'يكون') : return None, 'a verb the book calls «زائدة»'
+        cl.pop('case', None)                                       # «حرف جزم», «حرف نصب»: the particle's work, not its case
         if b in ZARFW or re.sub('^[وف]', '', b) in ZARFW: return None, 'a ẓarf the book calls a ḥarf'
         if nounish(w): return None, 'particle label on a noun'
         return cl, None
@@ -255,7 +257,7 @@ def gate(claim, w, prev=None):
     if imp and sc and sc != imp and inplace: return None, 'in-place office on a word that shows another case (a jarr phrase)'
     BUILT = {'الذي', 'التي', 'الذين', 'اللذان', 'اللتان', 'اللاتي', 'اللائي', 'من', 'ما', 'هذا', 'هذه', 'ذلك', 'تلك', 'هؤلاء', 'اولئك', 'هو', 'هي', 'هم', 'هما', 'هن', 'انت', 'انتم', 'انا', 'نحن', 'ذا', 'هذان', 'هاتان'}
     if inplace and not nounish(w) and re.sub('^[وف]', '', b) not in BUILT and b not in BUILT and not sc: return None, 'an in-place office on a word that is no built noun (a clause, a verb, a particle)'
-    if role in SOFT and not nounish(w) and not cl.get('muDaf') and not cl.get('case') and not (sc in ('raf', 'jarr') and re.search('[ٌٍُِ]$', re.sub('[ۖ-ۭ]', '', w)) and False):
+    if role in SOFT and not nounish(w) and not cl.get('muDaf') and not cl.get('case') and not (sc == 'jarr' and cl.get('named') == 'quoted' and role in ('nat', 'badal', 'atf', 'tawkid')) and not (sc in ('raf', 'jarr') and re.search('[ٌٍُِ]$', re.sub('[ۖ-ۭ]', '', w)) and False):
         return None, 'a follower / predicate office on a word that does not show a noun (no case stated)'
     return cl, None
 
@@ -300,7 +302,7 @@ def extract_claims(text, base_l, strict_plain=True):
                     continue
                 # «مستقبلَ الشام» حالٌ ثانية: an annexation named whole — the office is its first word's (never where two offices are dealt out: «مبتدأ وخبر», «فعل وفاعل»)
                 cl3 = read_claim(rest2, whole=re.split(r'[.؛]', rest2)[0][:200], maxw=8, before=text[max(0, a - 200):a]); L2 = [letters(w) for w in ws]
-                if cl3 and cl3['cls'] == 'noun' and not cl3['pre'].strip() and len(L2[0]) >= 3 and L2[0] not in FUNC and not prep_prefixed(ws[0]) \
+                if cl3 and cl3['cls'] == 'noun' and not cl3['pre'].strip() and len(L2[0]) >= 3 and L2[0] not in FUNC and strip_cl(ws[0]) not in FUNC and (L2[1].startswith('ال') or L2[1] == 'الله' or cl3.get('role') in ('maful', 'mubtada', 'fail', 'naib', 'zarf', 'ismKana', 'ismInna', 'mutlaq', 'lah', 'tamyiz', 'munada')) and not prep_prefixed(ws[0]) \
                         and not re.search(r'^\s*:?\s*\S+(?:\s+\S+)?\s+و(?:ال)?(?:خبر|فاعل|مفعول|مجرور|مبتدا|مضاف)', H(rest2)):
                     at2 = [i for i in range(len(base_l) - 1) if base_l[i] == L2[0] and base_l[i + 1] == L2[1]]
                     if len(at2) == 1 and (at2[0], cl3.get('role')) not in used:
