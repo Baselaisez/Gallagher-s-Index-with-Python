@@ -6,12 +6,16 @@
 #   --app-voice   keep the app's own generated voice (narration/*/app, narration/app-voice.json); without it they are removed, as the
 #                 Pages workflow does when its app_voice input is not 'true' (the voice is rendered at deploy time, never in git)
 # Run from anywhere; OUTDIR is created (it must not exist or must be empty).
+# (v372-SEC) the code (app-<hash>.js) is minified by default: QISSA_MINIFY=1 unless the caller set it (QISSA_MINIFY=0 for a readable
+# debugging build). It needs node and terser 5 (found through QISSA_TERSER, arabic-app/node_modules or NODE_PATH — tools/minify_app.js);
+# without them the build FAILS. The data files, the page's inline scripts, sw.js and the repository reader are never minified.
 set -euo pipefail
 OUT="${1:?usage: build_site.sh OUTDIR [--app-voice]}"; VOICE="${2:-}"
 APP="$(cd "$(dirname "$0")/.." && pwd)"
 mkdir -p "$OUT"; OUT="$(cd "$OUT" && pwd)"
 [ -z "$(ls -A "$OUT")" ] || { echo "build_site.sh: $OUT is not empty"; exit 2; }
 cd "$APP"
+export QISSA_MINIFY="${QISSA_MINIFY:-1}"
 python3 tools/pubsplit.py prototype/reader.html "$OUT" >/dev/null
 cp prototype/manifest.webmanifest prototype/sw.js prototype/privacy.html "$OUT/"
 cp -r prototype/icons "$OUT/icons"
@@ -20,4 +24,19 @@ if [ -d prototype/narration ]; then cp -r prototype/narration "$OUT/narration"; 
 # the front door is the entrance page (it warms the offline cache); without it, the app itself
 if [ -f prototype/welcome.html ]; then cp prototype/welcome.html "$OUT/index.html"; else cp "$OUT/reader.html" "$OUT/index.html"; fi
 if [ "$VOICE" != "--app-voice" ]; then rm -rf "$OUT"/narration/*/app "$OUT/narration/app-voice.json"; fi
+# (v372-SEC) only the app: no source map, no dev file (tools, research, tests, eval data, notes) — the site is listed and checked here
+find "$OUT" -depth -type d -empty -delete; mkdir -p "$OUT"
+bad="$(python3 - "$OUT" <<'PY'
+import os, re, sys
+ok = re.compile(r"(index|reader|privacy)\.html|sw\.js|manifest\.webmanifest|app(-[0-9a-f]{10})?\.js|data/[a-z][0-9]*-[0-9a-f]{10}\.js"
+                r"|icons/[a-z0-9-]+\.png|narration/.+\.(m4a|aac|mp3|ogg|opus|json)")
+for d, _, fs in os.walk(sys.argv[1]):
+    for f in fs:
+        rel = os.path.relpath(os.path.join(d, f), sys.argv[1]).replace(os.sep, "/")
+        if not ok.fullmatch(rel): print(rel)
+PY
+)"
+# (a file the app needs and this list lacks: add its pattern here, never a folder of tools, notes, tests, eval data or maps)
+[ -z "$bad" ] || { echo "build_site.sh: files that are not the app's in $OUT:" >&2; echo "$bad" >&2; exit 3; }
+if [ "$QISSA_MINIFY" = "1" ]; then head -c 3 "$OUT"/app-*.js | grep -q '/\*!' || { echo "build_site.sh: app-*.js is not the minified code" >&2; exit 3; }; fi
 echo "site: $OUT ($(find "$OUT" -type f | wc -l) files, $(du -sh "$OUT" | cut -f1))"

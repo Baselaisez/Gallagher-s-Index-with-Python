@@ -35,6 +35,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.x'
+      # (v372-SEC) the code ships minified (tools/build_site.sh → pubsplit.py → tools/minify_app.js): node + terser, a build tool only
+      # (BSD-2-Clause, pinned; installed outside the repository); without it the build fails rather than publish the readable code
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: terser (the minifier; build tool only)
+        run: |
+          npm i --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/terser" terser@5.51.4
+          echo "QISSA_TERSER=$RUNNER_TEMP/terser" >> "$GITHUB_ENV"
       - name: Build the hosted copy
         env:
           PYTHONUTF8: '1'
@@ -47,10 +56,6 @@ jobs:
       # (v349) the app's own voice: rendered HERE, at deploy time — a build product, never in git (tools/voice_app.py: the app's
       # reading of every vowel spoken by eSpeak NG, run as a tool; only the AAC audio reaches the site). Cached between runs on a
       # hash of every sent text + the tool + the pinned eSpeak; within a restored cache an unchanged chapter is not re-rendered.
-      - uses: actions/setup-node@v4
-        if: ${{ inputs.app_voice == 'true' }}
-        with:
-          node-version: '22'
       - name: The app voice's cache key
         if: ${{ inputs.app_voice == 'true' }}
         id: vkey

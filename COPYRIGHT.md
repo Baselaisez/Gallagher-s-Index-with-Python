@@ -2,7 +2,7 @@
 
 **Qissa** — the Arabic graded reader in `arabic-app/` — © 2026 Mehmet Beyazıt Mete (baselaisez). All rights reserved.
 
-This repository is published so that the work can be followed and reviewed. It is **not** open source: no licence is granted.
+This repository is published so that the work can be followed and reviewed. It is **not** open source: no licence is granted (see `LICENSE`).
 
 ## What is covered
 
@@ -22,7 +22,7 @@ You may not copy, modify, redistribute, publish, sell, or use any part of the ab
 
 - The classical Arabic texts themselves are the heritage of their authors and are in the public domain.
 - Printed and digital editions quoted as sources (for example Shamela editions) remain under their own publishers' terms.
-- Third-party libraries and data keep their own licences.
+- Third-party libraries and data keep their own licences (listed in `LICENSE`: the FSRS-4.5 weights, MIT; the Android shell's Capacitor, MIT; the build and test tools, which are not shipped).
 
 ## Contact
 

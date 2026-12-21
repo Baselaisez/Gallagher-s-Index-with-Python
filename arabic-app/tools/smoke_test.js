@@ -26706,6 +26706,35 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (bad.length) throw new Error(bad.join(' | '));
   });
   // <<< v372-H
+  // >>> v372-SEC
+  await check('v372-SEC — the hosted code ships minified and the rights are stated: build_site.sh minifies by default (QISSA_MINIFY=1 unless set), pubsplit stops BEFORE writing anything when terser is missing, minify_app.js keeps every top-level name (no top-level mangle, class and function names kept, no unsafe option, no source map) and a /*! rights line; LICENSE at the root and in arabic-app, package.json UNLICENSED; Settings → About shows the rights line in tr and en', async () => {
+    const cp = require('child_process'), os = require('os'), fsx = require('fs'), pathx = require('path'), R = f => pathx.join(__dirname, '..', f), bad = [];
+    if (!/export QISSA_MINIFY="\$\{QISSA_MINIFY:-1\}"/.test(fsx.readFileSync(R('tools/build_site.sh'), 'utf8'))) bad.push('build_site.sh does not minify by default');
+    const M = require(R('tools/minify_app.js')), O = M.OPTIONS;
+    if (O.toplevel !== false || O.module !== false || O.mangle.toplevel !== false || !O.keep_classnames || !O.keep_fnames || !O.mangle.keep_classnames || !O.mangle.keep_fnames || O.mangle.properties !== false || O.sourceMap !== false
+      || O.compress.toplevel !== false || !O.compress.keep_fargs || Object.keys(O.compress).some(k => /^unsafe/.test(k) && O.compress[k]) || O.format.comments !== false || !/^\/\*! Qissa — Copyright © 2026 Mehmet Beyazıt Mete\. All rights reserved\./.test(O.format.preamble)) bad.push('minify options: ' + JSON.stringify(O).slice(0, 300));
+    const dir = fsx.mkdtempSync(pathx.join(os.tmpdir(), 'qissa-sec372-'));
+    try { const r = cp.spawnSync('python3', [R('tools/pubsplit.py'), R('prototype/reader.html'), dir], { encoding: 'utf8', env: { ...process.env, QISSA_MINIFY: '1', QISSA_TERSER: pathx.join(dir, 'none'), NODE_PATH: '' }, cwd: dir });
+      const files = fsx.readdirSync(dir).filter(f => f !== 'data').concat(fsx.existsSync(pathx.join(dir, 'data')) ? fsx.readdirSync(pathx.join(dir, 'data')) : []);
+      if (r.status === 0 || !/terser is not available/.test(r.stderr) || files.length) bad.push('pubsplit without terser: exit ' + r.status + ', wrote ' + files.length + ' files: ' + (r.stderr || '').slice(-200));
+    } finally { fsx.rmSync(dir, { recursive: true, force: true }); }
+    // with terser at hand (QISSA_TERSER, arabic-app/node_modules, NODE_PATH), a snippet in the page's shape keeps its globals
+    const chk = cp.spawnSync('node', [R('tools/minify_app.js'), '--check'], { encoding: 'utf8' });
+    if (chk.status === 0) { const d2 = fsx.mkdtempSync(pathx.join(os.tmpdir(), 'qissa-sec372b-'));
+      try { fsx.writeFileSync(pathx.join(d2, 'a.js'), 'class DabtEngine { static K = 24; static run(longName){ const inner = longName + DabtEngine.K; return inner; } }\nfunction openStory(story, resume){ const shown = story + 1; return shown; }\nconst L = { en: { x: "ا" } };\n');
+        const m = cp.spawnSync('node', [R('tools/minify_app.js'), pathx.join(d2, 'a.js'), pathx.join(d2, 'b.js')], { encoding: 'utf8' }); const b = m.status === 0 ? fsx.readFileSync(pathx.join(d2, 'b.js'), 'utf8') : '';
+        const v = b ? require('vm').runInNewContext(b + '\n[DabtEngine.name, DabtEngine.run(1), openStory.name, openStory.length, openStory(1), L.en.x];') : null;   /* our own snippet, run in a fresh context */
+        if (!v || JSON.stringify(v) !== JSON.stringify(['DabtEngine', 25, 'openStory', 2, 2, 'ا']) || /longName|inner|shown/.test(b) || !b.startsWith('/*! Qissa')) bad.push('the snippet: ' + JSON.stringify(v) + ' ' + b.slice(0, 200) + (m.stderr || ''));
+      } finally { fsx.rmSync(d2, { recursive: true, force: true }); } }
+    else console.log('      (terser not at hand here: the snippet round is skipped; the failure path above is proved)');
+    for (const f of ['../LICENSE', 'LICENSE']) { const t = fsx.existsSync(R(f)) ? fsx.readFileSync(R(f), 'utf8') : '';
+      if (!/Copyright © 2026 Mehmet Beyazıt Mete\. All rights reserved\./.test(t) || !/No licence is granted/.test(t) || !/public-domain/.test(t) || !/FSRS-4\.5[\s\S]*MIT/.test(t)) bad.push(f + ' is missing or incomplete'); }
+    const pj = JSON.parse(fsx.readFileSync(R('package.json'), 'utf8')); if (pj.license !== 'UNLICENSED' || pj.private !== true) bad.push('package.json claims licence ' + pj.license);
+    const ab = await page.evaluate(async () => { const keep = state.uiLang, o = {}; try { for (const l of ['tr', 'en']) { state.uiLang = l; closeSheet(); openDoorSettings340(); await new Promise(r => setTimeout(r, 100)); const a = document.getElementById('about371'); o[l] = a ? a.textContent.replace(/\s+/g, ' ') : ''; } } finally { state.uiLang = keep; closeSheet(); } return o; });
+    if (!/hiçbir lisans verilmemiştir/.test(ab.tr) || !/kamu malıdır/.test(ab.tr) || !/No licence is granted/.test(ab.en) || !/public-domain/.test(ab.en)) bad.push('About: ' + JSON.stringify(ab).slice(0, 300));
+    if (bad.length) throw new Error(bad.join(' | '));
+  });
+  // <<< v372-SEC
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
   });

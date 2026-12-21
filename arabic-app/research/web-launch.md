@@ -34,6 +34,9 @@ Measured on build qissa-v483 (2026-12-21).
 cPanel → Dosya Yöneticisi → `public_html` → Yükle → zip'i seçin → zip'e sağ tık → **Extract**. Gizli dosyaları göster
 (Ayarlar → «Show Hidden Files») ile `.htaccess`'in geldiğini görün. Eski bir sürümün üstüne açmak güvenlidir; eski `app-*.js` ve
 `data/*-*.js` dosyaları zararsızdır (sonra silinebilir).
+*(v372-SEC)* Kod (`app-*.js`) küçültülmüş (minified) olarak paketlenir; bunun için bilgisayarda **node** ve **terser** gerekir:
+bir kez `npm i --prefix ~/qissa-tools terser@5.51.4`, sonra `QISSA_TERSER=~/qissa-tools python3 tools/web_release.py`. terser yoksa
+paket kurulmaz (okunur kod sessizce yayına çıkmaz). GitHub'daki yayın iş akışları terser'i kendileri kurar.
 
 **b) SFTP programı (FileZilla, WinSCP).** `dist/qissa-web-v<N>/` klasörünün **içindekileri** sunucudaki kök klasöre (`public_html`)
 yükleyin. Sıra önemli: önce `app-*.js` ve `data/`, en son `sw.js`.
@@ -106,6 +109,10 @@ once HTTPS works.
   right-click → **Extract** (turn on «Show Hidden Files» to see `.htaccess`).
 - **An SFTP program** (FileZilla, WinSCP): upload the **contents** of `dist/qissa-web-v<N>/` to the web root — `app-*.js` and
   `data/` first, `sw.js` last.
+- *(v372-SEC)* The code (`app-*.js`) ships minified, so a local build needs **node** and **terser**: once
+  `npm i --prefix ~/qissa-tools terser@5.51.4`, then `QISSA_TERSER=~/qissa-tools python3 tools/web_release.py`. Without terser the
+  build stops (the readable code is never shipped silently); `QISSA_MINIFY=0` builds a readable copy on purpose, for debugging only.
+  The GitHub workflows install terser themselves.
 - **One click from GitHub** (recommended for every update): once, add the **repository secrets** — GitHub → the repository →
   **Settings → Secrets and variables → Actions → New repository secret**: `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_PATH` (e.g.
   `/home/<user>/public_html`), `DEPLOY_KEY` (an SSH private key, preferred) **or** `DEPLOY_PASSWORD`; optional `DEPLOY_PORT`,

@@ -5,8 +5,15 @@ into outdir/data/d1.js (const STORIES = first packages), d2.js… (STORIES.push(
 ready call); each file < 15 MB; the page keeps everything else. The repository reader stays self-contained.
 (wave 127) reads either a literal or a JSON.parse("…") embedding and writes literals; the data scripts follow the code script,
 so the page's skeleton library paints before they parse. Publish with root=<outdir>, files={"data/d1.js": "data/d1.js", …}."""
-import json,sys,os
+import json,sys,os,subprocess,shutil
 src,out=sys.argv[1],sys.argv[2]
+# (v372-SEC) QISSA_MINIFY=1 asks for the minified code (below): node and terser are checked FIRST, so a missing tool stops the build
+# before anything is written
+MINIFY=os.environ.get("QISSA_MINIFY")=="1"
+MINJS=os.path.join(os.path.dirname(os.path.abspath(__file__)),"minify_app.js")
+if MINIFY:
+    if not shutil.which("node"): sys.exit("pubsplit: QISSA_MINIFY=1 needs node (and terser 5: see tools/minify_app.js), or QISSA_MINIFY=0")
+    if subprocess.run(["node",MINJS,"--check"],stdout=subprocess.DEVNULL).returncode!=0: sys.exit("pubsplit: QISSA_MINIFY=1 but terser is not available — nothing written")
 os.makedirs(os.path.join(out,"data"),exist_ok=True)
 t=open(src,encoding="utf-8").read()
 i=t.find("// __DATA_START__"); j=t.find("// __DATA_END__")
@@ -119,6 +126,17 @@ app=code[:cat_i]+code[cat_j+len("// __CATALOG_END__"):]
 # «app.js» the worker refreshed the page and the code separately, so a launch that refreshed the 0.4-MB page but not the 6-MB code
 # before it closed started the next one with the new page and the OLD code (v371-T round 4). A page now names exactly the code it
 # was built with; a host may cache it for a year (immutable). QISSA_APP_PLAIN=1 writes the old fixed name.
+# (v372-SEC) QISSA_MINIFY=1: the code is minified by terser (tools/minify_app.js) BEFORE its hash is taken, so the name still names
+# exactly this content. Off by default here (the smoke suite, inventory.py and the APK build split the readable code); on by default in
+# tools/build_site.sh (the Pages site, the own-host bundle). A missing terser or node is a failed build, never a silent readable ship.
+if MINIFY:
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        a_in,a_out=os.path.join(td,"app.js"),os.path.join(td,"app.min.js")
+        open(a_in,"w",encoding="utf-8").write(app)
+        r=subprocess.run(["node",MINJS,a_in,a_out])
+        if r.returncode!=0 or not os.path.exists(a_out): sys.exit("pubsplit: the minify failed (QISSA_MINIFY=1) — nothing written for the code")
+        app=open(a_out,encoding="utf-8").read()
 appname="app.js" if os.environ.get("QISSA_APP_PLAIN")=="1" else "app-"+hashlib.sha256(app.encode()).hexdigest()[:10]+".js"
 open(os.path.join(out,appname),"w",encoding="utf-8").write(app)
 data_names=list(names)
