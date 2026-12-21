@@ -351,3 +351,15 @@ def QH(slug, i=0):
              "وَفِي الْخَبَرِ " + k[0] + ": «" + e["text"] + "»، أُبْقِيَ لَفْظُهُ كَمَا وَرَدَ حَرْفًا حَرْفًا، وَمَرْجِعُهُ مَذْكُورٌ فِي الْإِنْكِلِيزِيَّةِ. ")
     hoca = ("«" + e["text"] + "» — TO BE CHECKED: " + e["ref"], "«" + e["text"] + "» — KONTROL EDİLECEK: " + e["ref"])
     return note, extra, hoca
+
+# ---- v372-STO: the last spans (Qurʾān quoted with the edition's references, the istiʿādha, allusions) -----------------------------
+QH_KIND.update({"istiadha": ("الِاسْتِعَاذَةُ", "the formula of seeking refuge (istiʿādha)", "istiâze"),
+                "hadith-allusion": ("إِشَارَةٌ إِلَى حَدِيثٍ", "an allusion to a ḥadīth", "bir hadise işaret"),
+                "quran-allusion": ("إِشَارَةٌ إِلَى آيَةٍ", "an allusion to a Qurʾān verse", "bir âyete işaret")})
+# The edition's Qurʾān references printed inside a Ṭabaqāt span («… مُنْذِرِينَ» الدخان: ١ - ٣.) are the editor's, not Ibn Saʿd's: a
+# package that declares its pattern here leaves them out, and the span guard compares the span WITHOUT them (the smoke check the same).
+EDITOR_REFS = {"tabaqat-uways-ala-shatt-al-furat": r"(?<=»)\s*الدخان:\s*[٠-٩]+(?:\s*-\s*[٠-٩]+)?\s*\.?"}
+_span_text0 = span_text
+def span_text(slug):
+    t = _span_text0(slug)
+    return re.sub(EDITOR_REFS[slug], " ", t) if slug in EDITOR_REFS else t
