@@ -48,7 +48,7 @@ S1 = [
   NOUN("الْمَكِّيُّ", "makki", "naat", "raf", of=("مُحَمَّدُ", "Muḥammad", "Muhammed"), note=(" — نِسْبَةٌ إِلَى مَكَّةَ", " — the nisba of Mecca", " — Mekke'ye nisbet")),
   QALA_HID(("مُحَمَّدِ بْنِ يَزِيدَ", "Muḥammad ibn Yazīd", "Muhammed b. Yezîd")),
   VERB("سَمِعْتُ", "samia", "mtu", cl=(" — وَالْجُمْلَةُ مَقُولُ الْقَوْلِ", "; the clause is what is said", "; cümle mekūlü'l-kavl")),
-  NAME("وُهَيْبَ", "wuhayb", "maful", note=NT), BN("nasb", ("وُهَيْبَ", "Wuhayb", "Vüheyb")), NAME("الْوَرْدِ", "ward-name", "mi"),
+  NAME("وُهَيْبَ", "wuhayb", "maful", note=NT), BN("nasb", ("وُهَيْبَ", "Wuhayb", "Vüheyb")), NAME("الْوَرْدِ", "ward", "mi"),
   VERB("قَالَ", "qala", "m", g=["hollow-verbs"], hid="هُوَ", ref=WH,
        cl=(" — وَالْجُمْلَةُ فِي مَحَلِّ نَصْبٍ حَالٌ مِنْ «وُهَيْبَ» (سَمِعْتُهُ قَائِلًا)، وَمَا بَعْدَهَا مَقُولُ الْقَوْلِ", "; the clause is a ḥāl of «Wuhayb» («I heard him saying»), and what follows is what he said", "; cümle «Vüheyb»den hâl («derken işittim»), sonrası mekūlü'l-kavl"), p=":")]),
  SEN(2, "It reached us that ʿUmar ibn ʿAbd al-ʿAzīz set up a house of food for the destitute, the poor and the wayfarer.",
@@ -239,7 +239,6 @@ CHAPS = [S1]
 NEW_GLOSS = {
  "khunays": NP("خُنَيْس", "Khunays — a man's name (here the grandfather of Muḥammad ibn Yazīd al-Makkī)", "Huneys — erkek adı (burada Muhammed b. Yezîd el-Mekkî'nin dedesi)", level=5),
  "makki": NN("مَكِّيّ", "م ك ك", "Meccan, of Mecca (the nisba of مَكَّة)", "Mekkeli, Mekke'ye nisbet", level=3),
- "ward-name": NP("الْوَرْد", "al-Ward — in the name Wuhayb ibn al-Ward, the Meccan ascetic (d. 153 AH)", "el-Verd — Mekkeli zâhid Vüheyb b. el-Verd'in (ö. 153) adında", level=5),
  "mawlat": NN("مَوْلَاة", "و ل ي", "a freedwoman, a client woman of a household (fem. of مَوْلًى)", "âzatlı kadın, bir aileye bağlı kadın («mevlâ»nın müennesi)", level=4),
  "sahfa": NN("صَحْفَة", "ص ح ف", "a wide shallow bowl, a dish", "geniş ve sığ kap, tabak", level=5),
  "fulana": NN("فُلَانَة", "ف ل ن", "so-and-so (fem.) — stands in for a woman's name", "falanca (kadın) — bir kadın adı yerine", level=3),
@@ -252,6 +251,7 @@ V_NEW = {
 GLOSS_HERE = {
               "yazid": ("Yazīd — here the father of Muḥammad ibn Yazīd ibn Khunays al-Makkī", "Yezîd — burada Muhammed b. Yezîd b. Huneys el-Mekkî'nin babası"),
               "wuhayb": ("Wuhayb — here Wuhayb ibn al-Ward of Mecca, the ascetic", "Vüheyb — burada Mekkeli zâhid Vüheyb b. el-Verd"),
+              "ward": ("rose(s) — here al-Ward, «the Rose», the name of Wuhayb's father (Wuhayb ibn al-Ward of Mecca, d. 153 AH)", "gül — burada el-Verd («Gül»), Vüheyb'in babasının adı (Mekkeli Vüheyb b. el-Verd, ö. 153)"),   # the shelf's «وَرْد», not a second key: a name entry «الْوَرْد» made the likening «كَالْوَرْدِ» read as a name (v372-STO)
               "muhammad": ("Muḥammad — here Muḥammad ibn Yazīd ibn Khunays al-Makkī", "Muhammed — burada Muhammed b. Yezîd b. Huneys el-Mekkî"),
               "hamil": ("with child, pregnant (حَامِل, said only of a woman, without the ta)", "hamile (yalnız kadın için, tâsız)"),
               "taqaddama": ("to charge beforehand, to give an order in advance (تَقَدَّمَ إِلَيْهِ فِي)", "önceden tembih etmek, emir vermek («tekaddeme ileyhi»)"),

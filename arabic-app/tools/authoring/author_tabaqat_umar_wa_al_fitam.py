@@ -286,7 +286,7 @@ HOCA = [("«رُفْقَةٌ» — written with ḍamma; «رِفْقَةٌ» wi
         ("«يَا بُؤْسًا لِعُمَرَ» — a call of lament, «بُؤْسًا» an indefinite not singled out, in nasb", "«yâ bü'sen li-Ömer» — tevecccu' nidâsı; «bü'sen» nekre-i gayr-i maksûde, mansûb"),
         ("«أَنَّا نَفْرِضُ» (s20) — read أَنَّا, a substitute for «ذٰلِكَ»; «إِنَّا» opening the quoted letter is also possible", "«ennâ nefridu» (s20) — «zâlike»den bedel olarak «ennâ» okundu; mektubun başı olarak «innâ» da mümkündür"),
         ("«كَذَا وَكَذَا شَهْرًا» — «كَذَا» the mubtadaʾ of an omitted khabar («لَهُ»)", "«kezâ ve kezâ şehren» — «kezâ» mahzûf haberin («lehû») mübtedâsı")]
-MANIFEST = manifest_tabaqat(SLUG, 4, {"ar": "لَا تُعَجِّلُوا صِبْيَانَكُمْ عَنِ الْفِطَامِ", "en": "Do Not Hurry Your Children from Weaning", "tr": "Çocuklarınızı Sütten Kesmeye Acele Ettirmeyin"},
+MANIFEST = manifest_tabaqat(SLUG, 4, {"ar": "عُمَرُ وَالْفِطَامُ", "en": "ʿUmar and the Weaning", "tr": "Ömer ve Sütten Kesme"},   # short for the card (v369-D: no cut title); the chapter keeps ʿUmar's words
   {"ar": "عُمَرُ يَحْرُسُ الرُّفْقَةَ لَيْلًا", "en": "ʿUmar keeps watch over the caravan by night", "tr": "Ömer gece kafileyi bekler"}, "sahaba",
   "ʿUmar ibn al-Khaṭṭāb's entry, vol. 3, printed pp. 228–229 (Shamela pp. 906–907)", "Ömer b. el-Hattâb maddesi, cilt 3, matbû s. 228–229 (Şâmile s. 906–907)",
   "تَرْجَمَةُ عُمَرَ بْنِ الْخَطَّابِ، الْجُزْءُ ٣، ص ٢٢٨–٢٢٩ (الشَّامِلَةُ ص ٩٠٦–٩٠٧)",
