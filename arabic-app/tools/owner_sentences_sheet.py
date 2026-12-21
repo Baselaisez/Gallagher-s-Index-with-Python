@@ -9,6 +9,7 @@ itself rides along in a hidden sheet («_veri») so the corrected file alone is 
 The column table, the role / case / bāb / form / tense / voice / ṣīgha vocabularies and the readers of the owner's answers live here and
 are shared with the scorer.
 """
+import hashlib
 import json
 import re
 import sys
@@ -271,7 +272,7 @@ def gold_get(w, k): return (w.get('verb') or {}).get(k) if k in VERB_KEYS else w
 def unscored(status):
     """a field that is in no figure: held for a ruling, a misprint of the source, a ruling the owner is asked to clarify, a blank D / E row"""
     s = str(status or '')
-    return s.startswith(('held', 'misprint', 'owner to clarify', 'unruled (second check D', 'unruled (second check E'))
+    return s.startswith(('held', 'misprint', 'owner to clarify', 'unruled (second check D', 'unruled (second check E', 'unreviewed'))
 def not_a_label(status):
     """a field no training row may take a label from: every unscored field, and a blank C row (the second checker's answer the owner has
     not confirmed — scored as before, never learned from)"""
@@ -363,6 +364,59 @@ def word_cells(s, w, mode):
         if cj: c['conj_eng'] = {'exact': 'çizdi ✓', 'mood': 'çizdi (başka kip) ✓', 'no': 'çizmedi ✗'}.get(cj.get('drawn'), '') + f" · bâb {TIER_TR.get(cj.get('tier', ''), cj.get('tier', ''))}"
     return c, {'v_tier': z.get('tier', ''), 'role_tier': (ir or {}).get('tier', '')}
 
+# ---- (v372-RUL) the FOCUSED sheet: only what needs his eye, the certain rest one grey line a sentence ----------------------------
+FOCUS_SEED = 'v372-focus'
+FOCUS_MODES = ('tiers', 'open')
+def focus_plan(doc, mode='tiers', seed=FOCUS_SEED, rate=0.08):
+    """marks every word w['shown'] = True / False and w['focusWhy'] = [reasons]; doc['focus'] = the plan. A word is SHOWN when
+      · its role tier — or its vowelling tier, unless he typed the word with its ending (his own vowels are his answer) — is not certain
+        (mode «tiers»: likely or open; mode «open»: open only — «likely» is about 3 % wrong on set 1, «open» about a third);
+      · the engines' role and the role model's top choice disagree (IrabModel's coarse class);
+      · it is a verb whose root finder is not certain (its root / bāb / form / tense / voice / ṣīgha rows with it);
+      · it falls in the seeded SAMPLE of the rest (sha1(seed|record|word) < rate; at least one a sentence where it has any), so the
+        precision of what is not shown is still measured on his gold.
+    The rest is one grey line a sentence («kesin — değiştirmezseniz kabul»): editable, but NOT gold unless he writes there — the scorer
+    counts such a word as unreviewed, never as confirmed."""
+    assert mode in FOCUS_MODES, mode
+    bad = ('likely', 'open') if mode == 'tiers' else ('open',)
+    n = {'shown': 0, 'hidden': 0, 'sample': 0}
+    for s in doc['sentences']:
+        rest = []
+        for w in s['words']:
+            z = w.get('zabt') or {}; ir = w.get('irab') or {}; V = w.get('verb'); ml = (w.get('ml') or {}).get('irab'); why = []
+            rt = ir.get('tier') or 'open'; vt = z.get('tier') or 'open'
+            if not ir or rt in bad: why.append('role ' + rt)
+            if not (MARKS.search(w['typed']) and ending(w['typed'])) and vt in bad: why.append('vowel ' + vt)
+            if ml and COARSE.get(ir.get('role')) and COARSE[ir['role']] != ml['top'][0]['r']: why.append('model disagrees')
+            if V and ((V.get('finder') or {}).get('tier') or 'open') != 'certain': why.append('verb finder ' + ((V.get('finder') or {}).get('tier') or 'none'))
+            w['focusWhy'] = why; w['shown'] = bool(why)
+            if not why: rest.append((int(hashlib.sha1(f"{seed}|{s.get('id') or s['n']}|{w['i']}".encode()).hexdigest(), 16) / 16 ** 40, w))
+        pick = [w for h, w in rest if h < rate] or ([min(rest, key=lambda x: x[0])[1]] if rest else [])
+        for w in pick: w['shown'] = True; w['focusWhy'] = ['sample']; n['sample'] += 1
+        for w in s['words']: n['shown' if w['shown'] else 'hidden'] += 1
+    doc['focus'] = {'mode': mode, 'seed': seed, 'rate': rate, **n}
+    return n
+COLLAPSED = 'kesin — değiştirmezseniz kabul'
+def collapsed_words(s): return [w for w in s['words'] if w.get('shown') is False]
+def read_collapsed(s, vals, warn):
+    """his writing on a sentence's grey «certain» line → {word no: {column: answer}}. In any ✎ column: «#7 = answer» items separated by «;»
+    (or one per line); in the vowel column a vowelled word alone is matched to the hidden word with the same letters"""
+    hid = collapsed_words(s); out = {}
+    for col, v in vals.items():
+        if col not in GOLD_OF or not str(v or '').strip(): continue
+        for item in re.split('[;؛\n]+', str(v)):
+            item = item.strip()
+            if not item: continue
+            m = re.match(r'^#?\s*([0-9]+)\s*[=:]\s*(.+)$', item)
+            if m: i, ans = int(m.group(1)), m.group(2).strip()
+            else:
+                hits = [w['i'] for w in hid if col == 'v_gold' and fold(w['typed']) == fold(item)]
+                if len(hits) != 1: warn(f"{s['n']}: «{item}» on the certain line names no single hidden word — not read"); continue
+                i, ans = hits[0], item
+            if i not in {w['i'] for w in hid}: warn(f"{s['n']}: #{i} on the certain line is not one of its hidden words — not read"); continue
+            out.setdefault(i, {})[col] = ans
+    return out
+
 INSTR = ("Bu tabloda gönderdiğiniz cümleler, uygulamanın kendi motorlarıyla (Zabt: harekeleme, Cümle: i'rab, Sarf: kök-bâb-sîga) "
          "harekesiz olarak okundu; her satır bir kelimedir, gri satır cümlenin kendisidir. Sizden istenen: motorun yanlış dediği yerde, "
          "yanındaki sarı «✎ Doğru …» sütununa doğrusunu yazmanız — kelimenin tamamını harekesiyle (sonu dahil), görevi Arapça ya da "
@@ -375,7 +429,12 @@ INSTR = ("Bu tabloda gönderdiğiniz cümleler, uygulamanın kendi motorlarıyla
          "Uzun ibareler motorlara noktalama yerlerinden parça parça verildi; tabloda kelimeler yine ibarenin sırasıyla, kendi kimliği "
          "(«Kayıt») ve sizin ayırdığınız bölümüyle («train / test») durur. Dosyayı Excel'de, Google E-Tablolar'da ya da telefonda düzenleyip aynı adla geri gönderin.")
 
-def build(doc, out_path):
+INSTR_FOCUS = ("ODAKLI TABLO: yalnız motorun emin olmadığı kelimeler, fiil bilgisi kesin olmayan fiiller ve kesin kelimelerden küçük bir "
+               "örneklem (yaklaşık %8) ayrı satır olarak gösterildi. Her cümlenin altındaki gri «kesin — değiştirmezseniz kabul» satırı geri kalan "
+               "kesin kelimeleri (numarasıyla) toplar: doğruysa dokunmayın. Yanlış bir kelime görürseniz o satırın sarı sütununa «#7 = doğrusu» "
+               "yazın (birden çoksa «;» ile ayırın); hareke sütununa harekeli kelimeyi yazmanız da yeter.")
+
+def build(doc, out_path, focus=None):
     from openpyxl import Workbook
     from openpyxl.styles import Alignment, Font, PatternFill, Border, Side
     from openpyxl.worksheet.datavalidation import DataValidation
@@ -388,6 +447,10 @@ def build(doc, out_path):
     ins['A5'] = f"{n_s} cümle · {n_w} kelime · motorlar harekesiz metinle çalıştı ({doc.get('mode')}) · {doc.get('made', '')[:16]} UTC"
     ins['A6'] = 'English: one row per word; write the correct value in the yellow «✎» column only where the engine is wrong (empty = right, «?» = unsure); mark «x» in «✎ Bitti» when a sentence is done.'
     ins['A6'].alignment = Alignment(wrap_text=True); ins.row_dimensions[6].height = 45
+    if focus:
+        F = focus_plan(doc, **focus)
+        ins['A8'] = INSTR_FOCUS + f" ({F['shown']} kelime gösterildi, {F['hidden']} kelime gri satırlarda; örneklem {F['sample']}.)"
+        ins['A8'].alignment = Alignment(wrap_text=True, vertical='top'); ins.row_dimensions[8].height = 120
     ws = wb.create_sheet('Kelimeler'); wb.active = 1
     # one or two lines a row, whatever the cell holds (a tall row is a scroll on a phone): only the iʿrāb line wraps; a long cell reads on tap
     RTL = Alignment(horizontal='right', vertical='top', readingOrder=2, wrap_text=False); RTLW = Alignment(horizontal='right', vertical='top', readingOrder=2, wrap_text=True)
@@ -415,6 +478,7 @@ def build(doc, out_path):
             if k == 'typed': c.font = Font(bold=True)
         ws.row_dimensions[r].height = max(30, 24 * (len(raw) // 38 + 1)); r += 1
         for w in s['words']:
+            if w.get('shown') is False: continue   # (focus) one grey line below holds it
             vals, tiers = word_cells(s, w, doc.get('mode'))
             isverb = bool(w.get('verb'))
             for k, j in col.items():
@@ -427,6 +491,16 @@ def build(doc, out_path):
                 if k in tiers and tiers[k] in fills: c.fill = fills[tiers[k]]
             ws.row_dimensions[r].height = 40
             r += 1
+        hid = collapsed_words(s)
+        if hid:   # (focus) the certain rest: one grey line, its ✎ cells still open
+            vals = {'sn': s['n'], 'typed': COLLAPSED, 'irab_ar': ' · '.join(f"#{w['i']} {(w.get('zabt') or {}).get('out') or w['typed']}" for w in hid),
+                    'irab_tr': f'{len(hid)} kesin kelime — yanlış varsa sarı hücreye «#n = doğrusu»', 'key': f"{s['n']}:c", 'rid': s.get('id', ''), 'split': s.get('split', '')}
+            for k, j in col.items():
+                kind = COLS[j - 1][3]; c = ws.cell(row=r, column=j, value=vals.get(k)); c.border = thin
+                c.fill = fills['gold'] if kind.startswith('gold') or kind == 'note' else fills['none']
+                c.alignment = RTLW if k == 'irab_ar' else LTR
+                if k == 'irab_ar': c.font = AR
+            ws.row_dimensions[r].height = max(30, 24 * (len(vals['irab_ar']) // 60 + 1)); r += 1
     last = r - 1
     ws.freeze_panes = 'E2'
     ws.column_dimensions[get_column_letter(col['key'])].hidden = True
@@ -448,7 +522,16 @@ def build(doc, out_path):
     return n_s, n_w
 
 if __name__ == '__main__':
-    if len(sys.argv) < 3: sys.exit(__doc__)
-    doc = json.load(open(sys.argv[1], encoding='utf-8'))
-    n_s, n_w = build(doc, sys.argv[2])
-    print(f'  review sheet: {n_s} sentences, {n_w} word rows → {sys.argv[2]}')
+    # python3 tools/owner_sentences_sheet.py A.json OUT.xlsx [--focus [tiers|open]] [--rate 0.08] [--seed S]
+    args = [a for a in sys.argv[1:]]
+    if len(args) < 2: sys.exit(__doc__)
+    focus = None
+    if '--focus' in args:
+        k = args.index('--focus'); m = args[k + 1] if k + 1 < len(args) and args[k + 1] in FOCUS_MODES else 'tiers'
+        focus = {'mode': m}
+        if '--rate' in args: focus['rate'] = float(args[args.index('--rate') + 1])
+        if '--seed' in args: focus['seed'] = args[args.index('--seed') + 1]
+    doc = json.load(open(args[0], encoding='utf-8'))
+    n_s, n_w = build(doc, args[1], focus)
+    F = doc.get('focus')
+    print(f'  review sheet: {n_s} sentences, {n_w} words → {args[1]}' + (f" · FOCUS ({F['mode']}): {F['shown']} word rows shown ({F['sample']} of them the sample of the certain), {F['hidden']} words on {sum(1 for s in doc['sentences'] if collapsed_words(s))} grey «certain» lines" if F else ''))

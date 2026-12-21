@@ -22049,3 +22049,14 @@ python3 tools/owner_sentences_score.py --gold content/eval/owner_sentences.jsonl
 - **Training rows** (ibare TRAIN less the DEV slice): no record dropped; vowel labels 1,448 → 1,461 (+15 ruled from held, −2 blank C), role 1,457
   (+1 −1, 1 changed), case 1,159 (+1 −1, 3 changed); the DEV slice +1 role +1 case.
 - No smoke check reads the owner's gold (`owner_sentences` does not occur in tools/smoke_test.js); «v371-E2» (his sentences' rules) PASS.
+- **The FOCUSED sheet (2026-12-21, for the irab-300 set: 9,038 words).** `node tools/owner_sentences.js REC.csv --out DIR --focus [tiers|open]`, or from an
+  existing analysis `python3 tools/owner_sentences_sheet.py DIR/owner_analysis.json OUT.xlsx --focus [tiers|open] [--rate 0.08] [--seed v372-focus]`. Same
+  layout and reader; a word row is SHOWN when its role tier — or its vowelling tier, unless he typed the word with its ending — is not certain
+  (`tiers`: likely or open; `open`: open only), when the engines' role and IrabModel's top class disagree, when it is a verb whose root finder is not
+  certain, or when it falls in the seeded sample of the rest (sha1(seed|record|word) < 8 %, at least one a sentence). The rest is ONE grey line a
+  sentence (key `N:c`, «kesin — değiştirmezseniz kabul»), editable: «#7 = answer» items (or a vowelled word alone in the vowel column). The plan rides in
+  `_veri` (`w.shown`, `w.focusWhy`, `doc.focus`); the scorer scores a hidden word on nothing but what he wrote on its line (and his own typed vowels),
+  writes `shown` into the gold and «unreviewed (focus: not shown)» for its other fields — `unscored`, so never confirmed, never a training label.
+  irab-300: the full sheet 9,338 rows; `tiers` 9,089 (8,605 words shown, 260 of them the sample; 433 words on 184 grey lines) — the tiers call most
+  words «likely», so it cuts 3 %; `open` 5,556 (4,957 shown, 478 the sample; 4,081 hidden on 299 lines) — 40 % fewer rows. On set 1 «likely» is ~3 %
+  wrong (role 39 / 1,132, vowel 23 / 949), «open» ~a third, «certain» 0: the sample measures what is hidden.

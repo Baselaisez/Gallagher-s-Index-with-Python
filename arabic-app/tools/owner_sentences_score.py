@@ -68,7 +68,7 @@ def load_sheet(path, analysis=None):
         else:   # a header the owner retyped: its Turkish half
             for k, hh, *_ in COLS:
                 if h and h.split('·')[0].strip() == hh.split('·')[0].strip(): colk[j] = k
-    rows = {}
+    rows = {}; collapsed = {}
     done = set(); seen_sent = set()
     for row in ws.iter_rows(min_row=2, values_only=True):
         v = {colk[j]: row[j] for j in range(len(row)) if j in colk}
@@ -77,12 +77,19 @@ def load_sheet(path, analysis=None):
             sn, wi = v.get('sn'), v.get('wi')
             if sn in (None, ''): continue
             key = f'{int(sn)}:{int(wi) if wi not in (None, "") else 0}'
+        if key.endswith(':c'):   # (v372-RUL, focus) a sentence's grey «certain» line: his writing there is read word by word below
+            collapsed[int(key.split(':')[0])] = {k: ('' if x is None else str(x).strip()) for k, x in v.items()}; continue
         sn, wi = (int(x) for x in key.split(':'))
         if wi == 0:
             seen_sent.add(sn)
             if str(v.get('done') or '').strip(): done.add(sn)
             continue
         rows[(sn, wi)] = {k: ('' if x is None else str(x).strip()) for k, x in v.items()}
+    doc['_certainLineWarnings'] = []
+    for s in doc['sentences']:
+        if s['n'] in collapsed:
+            for i, cells in SH.read_collapsed(s, collapsed[s['n']], doc['_certainLineWarnings'].append).items():
+                rows[(s['n'], i)] = dict(cells, _certainLine='x')
     return doc, rows, done, seen_sent
 
 # ---- scoring -------------------------------------------------------------------------------------------------------------------------
@@ -299,6 +306,11 @@ def score(doc, rows, done, seen, source, second=None, rulings=None):
             row = rows.get((s['n'], w['i']), {})
             if second: row = effective_row(row, second.get((s.get('id'), w['i']), []), rulings, s.get('id'), w['i'], tally, warnings if s.get('split') != 'test' else [])
             if row.get('_alts'): row = take_alt(row, w); tally['fields with an accepted alternative (either)'] += 1
+            hidden = w.get('shown') is False   # (v372-RUL, focus) not shown to him: no field is gold unless he wrote it on the certain line
+            if hidden:
+                row = {c: (row.get(c) or ('' if c == 'v_gold' and re.search('[\u064b-\u0652]', w['typed']) and ending(w['typed']) else '?')) for c in GOLD_KEY} | {k: v for k, v in row.items() if k not in GOLD_KEY}
+                tally['words not shown (focus) — unreviewed unless written on the certain line'] += 1
+                if any(row.get(c) not in ('', '?') for c in GOLD_KEY): tally['hidden words he corrected on the certain line'] += 1
             z = w.get('zabt') or {}; ir = w.get('irab') or {}; V = w.get('verb'); ml = w.get('ml') or {}
             gw = {'i': w['i'], 'word': w['bare'], 'typed': w['typed'], 'status': {}}
             for col, cls in row.get('_held', []):   # held until the owner rules: in no figure and in no gold
@@ -407,6 +419,11 @@ def score(doc, rows, done, seen, source, second=None, rulings=None):
             if ml.get('bab') and isinstance(gb, int):
                 top = ml['bab']['top'][0]['no']; put('ml_bab', top, gb, top == gb, '')
             if row.get('note'): gw['note'] = row['note']
+            if 'shown' in w:
+                gw['shown'] = bool(w['shown'])
+                if hidden:
+                    for f in ('vowelled', 'role', 'case') + (('root', 'form', 'bab', 'tense', 'voice', 'sigha') if w.get('verb') else ()):
+                        gw['status'].setdefault(f, 'unreviewed (focus: not shown)')
             rec_words.append(gw)
         for f, okk in sent_ok.items(): sstat[f]['n'] += 1; sstat[f]['right'] += okk
         gold_sent = ' '.join(x.get('vowelled') or x['typed'] for x in rec_words)
@@ -417,7 +434,7 @@ def score(doc, rows, done, seen, source, second=None, rulings=None):
                         'source': src, 'verse': False, 'kind': 'sentence', 'by': 'owner', 'split': s.get('split', ''),   # the owner's split, kept exactly; empty = not decided
                         'expect': {'vowelled': gold_sent, 'words': rec_words},
                         'engine': {'vowelled': s.get('vowelled', ''), 'mode': mode, 'made': doc.get('made', '')}})
-    return {'reviewed': len(reviewed), 'sentences': len(sents), 'allMarked': all_marked, 'stat': stat, 'sstat': sstat, 'errors': errors, 'records': records, 'warnings': warnings, 'tally': tally}
+    return {'reviewed': len(reviewed), 'sentences': len(sents), 'allMarked': all_marked, 'certainLine': doc.get('_certainLineWarnings') or [], 'stat': stat, 'sstat': sstat, 'errors': errors, 'records': records, 'warnings': warnings, 'tally': tally}
 
 def pct(a, b): return f'{100 * a / b:5.1f} %' if b else '   — '
 
@@ -470,6 +487,7 @@ def report(R, source, out_dir):
     for (eng, p), es in sorted(phen.items(), key=lambda x: (-len(x[1]), x[0]))[:60]:
         nt = sum(e.get('split') == 'test' for e in es)
         L.append(f"  {len(es):4}  [{eng}] {p}  — {', '.join(sorted(set(e.get('rid') or e['id'] for e in es if e.get('split') != 'test'))[:12])}{f' (+{nt} test)' if nt else ''}")
+    if R.get('certainLine'): L.append('  the grey «certain» lines: ' + ' | '.join(R['certainLine'][:20]))
     if R['warnings']:
         L.append(''); L.append(f"answers not read ({len(R['warnings'])}): " + ' | '.join(R['warnings'][:20]))
     txt = '\n'.join(L)
@@ -641,6 +659,29 @@ def selftest():
     assert done == {1} and not sk and rows[(1, 1)]['v_gold'] == 'وَحِفْظَ' and read_role(rows[(1, 1)]['role_gold']) == 'atf' and read_case(rows[(1, 1)]['case_gold']) == 'mabni:mansub'
     assert rows[(1, 2)]['v_gold'] == '?' and rows[(1, 2)]['role_gold'] == '?' and rows[(1, 2)]['case_gold'] == '?' and rows[(1, 2)]['_alts'] == {'case_gold': [NO_VALUE]}
     assert is_dash(rows[(1, 3)]['bab_gold']) and read_tense(rows[(1, 3)]['tense_gold'])[:2] == ('mudari', 'majzum') and rows[(1, 3)]['voice_gold'] == '?'
+    # (v372-RUL) the FOCUSED sheet: a hidden certain word is unreviewed (never confirmed) unless he writes it on the grey line
+    import tempfile
+    from openpyxl import load_workbook
+    def word(i, t, out, zt, rt, role='fail', cls='noun', ml=None):
+        return {'i': i, 'typed': t, 'bare': t, 'zabt': {'out': out, 'tier': zt}, 'irab': {'role': role, 'cls': cls, 'tier': rt, 'ar': 'فَاعِلٌ مَرْفُوعٌ'}, **({'ml': ml} if ml else {})}
+    fd = {'mode': 'bare', 'sentences': [{'n': 1, 'id': 'f-001', 'split': 'train', 'raw': 'a b c d', 'words': [
+        word(1, 'جاء', 'جَاءَ', 'certain', 'certain', 'verb', 'verb'), word(2, 'زيد', 'زَيْدٌ', 'likely', 'certain'),
+        word(3, 'اليوم', 'الْيَوْمَ', 'certain', 'certain', 'zarf'), word(4, 'مسرعا', 'مُسْرِعًا', 'certain', 'certain', 'hal', ml={'irab': {'top': [{'r': 'maful', 'pct': 60}]}})]}]}
+    pl = SH.focus_plan(fd, rate=0.0)
+    W = fd['sentences'][0]['words']
+    assert W[1]['shown'] and W[1]['focusWhy'] == ['vowel likely'] and W[3]['focusWhy'] == ['model disagrees'] and pl['sample'] == 1   # one sampled a sentence at least
+    hid = [w for w in W if w['shown'] is False]; assert len(hid) == 1 and pl['hidden'] == 1
+    tmp = tempfile.mkdtemp(); xf = os.path.join(tmp, 'f.xlsx'); SH.build(json.loads(json.dumps(fd)), xf, {'rate': 0.0})
+    wb = load_workbook(xf); ws = wb['Kelimeler']; hdr = [c.value for c in ws[1]]; keys = [ws.cell(row=r, column=hdr.index('_key') + 1).value for r in range(2, ws.max_row + 1)]
+    assert keys.count('1:c') == 1 and len(keys) == 1 + 3 + 1   # the grey sentence row, three word rows, one certain line
+    d0, rows0, _, _ = load_sheet(xf); R0 = score(d0, rows0, set(), set(), 'selftest')
+    g0 = {w['i']: w for w in R0['records'][0]['expect']['words']}; h = hid[0]['i']
+    assert g0[h]['shown'] is False and g0[h]['status']['role'] == 'unreviewed (focus: not shown)' and 'role' not in g0[h] and SH.unscored(g0[h]['status']['role'])
+    assert all(g0[w['i']]['shown'] for w in W if w['shown']) and R0['tally']['words not shown (focus) — unreviewed unless written on the certain line'] == 1
+    r_c = keys.index('1:c') + 2; ws.cell(row=r_c, column=hdr.index('✎ Doğru görev · correct role') + 1, value=f'#{h} = mef\'ûlün bih'); wb.save(xf)
+    d1, rows1, _, _ = load_sheet(xf); R1 = score(d1, rows1, set(), set(), 'selftest')
+    g1 = {w['i']: w for w in R1['records'][0]['expect']['words']}
+    assert g1[h]['role'] == 'maful' and g1[h]['status']['role'] == 'corrected' and g1[h]['status']['case'] == 'unreviewed (focus: not shown)' and R1['stat']['role']['n'] == R0['stat']['role']['n'] + 1
     print('selftest OK')
 
 def main():

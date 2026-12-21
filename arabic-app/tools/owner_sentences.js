@@ -8,6 +8,9 @@
 //        [--as-given]   run the labs on the text as typed (default: every sentence BARE of vowels — the hardest case, and the owner's own
 //                       vowels, where he wrote them, are kept as his answer for the vowelling)
 //        [--limit n] [--pages k (parallel pages, default 1)] [--no-sheet] [--reader FILE]
+//        [--focus [tiers|open]]  (v372-RUL) the FOCUSED sheet: only the words the engines are unsure of, the verbs the finder is unsure of and a
+//                       seeded ~8 % sample of the certain; the rest one grey «certain» line a sentence (not gold unless he writes there).
+//                       From an existing analysis: python3 tools/owner_sentences_sheet.py A.json OUT.xlsx --focus [tiers|open]
 //
 // Input: a plain text file, one sentence per line, bare or vowelled; numbering («12.», «(3)», «١٢ -»), punctuation, tatweel, Qurʾānic
 // marks and Latin are tolerated (stripped for the run, the line kept as received). Blank lines and lines starting with # are skipped.
@@ -237,6 +240,8 @@ if (require.main === module) (async () => {
   console.log(`  ${words} words, ${verbs} verbs, ${pieces.length} pieces cut at the punctuation, in ${A.seconds} s (${(A.seconds / Math.max(1, sents.length)).toFixed(2)} s / record; ${doc.msPerPiece} ms / piece in the labs, worst ${doc.msWorstPiece}) · lab errors ${errs.length}${errs.length ? ': ' + errs.slice(0, 5).join(' | ') : ''} · sentences the labs split differently ${unal.length}${unal.length ? ' (' + unal.slice(0, 10).join(', ') + ')' : ''} · page errors ${A.pageErrors.length}`);
   console.log('  → ' + jf);
   if (!process.argv.includes('--no-sheet')) { const xf = path.resolve(arg('--sheet') || path.join(outDir, 'owner_review.xlsx'));
-    const p = spawnSync('python3', [path.join(__dirname, 'owner_sentences_sheet.py'), jf, xf], { stdio: 'inherit' }); if (p.status) process.exit(p.status || 1); }
+    // (v372-RUL) --focus [tiers|open]: the FOCUSED sheet — only what needs his eye; the certain rest one grey line a sentence (tools/owner_sentences_sheet.py focus_plan)
+    const fi = process.argv.indexOf('--focus'), fm = fi > 0 && ['tiers', 'open'].includes(process.argv[fi + 1]) ? process.argv[fi + 1] : 'tiers';
+    const p = spawnSync('python3', [path.join(__dirname, 'owner_sentences_sheet.py'), jf, xf].concat(fi > 0 ? ['--focus', fm] : []), { stdio: 'inherit' }); if (p.status) process.exit(p.status || 1); }
   process.exit(errs.length ? 1 : 0);
 })().catch(e => { console.error('FAIL', e); process.exit(2); });
