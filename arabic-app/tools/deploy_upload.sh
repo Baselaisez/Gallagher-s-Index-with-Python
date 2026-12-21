@@ -1,0 +1,94 @@
+#!/usr/bin/env bash
+# deploy_upload.sh BUNDLE_DIR — upload a web bundle (tools/web_release.py) to the owner's host over SFTP or FTPS (v372-OPS).
+# Run by .github/workflows/qissa-deploy.yml; runs the same from a terminal. Everything comes from the environment (the workflow
+# fills it from repository secrets — never put these in a file or in chat):
+#   DEPLOY_HOST, DEPLOY_PORT (default 22 for sftp, 21 for ftps), DEPLOY_USER, DEPLOY_PATH (the folder the domain serves, or for
+#   the symlink switch the folder that holds releases/ and current), and DEPLOY_KEY (an SSH private key, sftp) or DEPLOY_PASSWORD
+#   DEPLOY_KNOWN_HOSTS  optional: the host's `ssh-keyscan` line(s); without it the host key is taken on first use and printed
+#   DEPLOY_PROTOCOL     sftp (default) | ftps (explicit TLS on 21; plain FTP is refused)
+#   DEPLOY_SWITCH       ordered (default) | symlink
+#     ordered  — for shared hosting (a fixed document root, no shell): the files go straight into DEPLOY_PATH in an order that keeps
+#                the site whole at every moment: first the content-hashed files (app-<hash>.js, data/*-<hash>.js and their .br/.gz
+#                — new names, nothing live is touched), then the rest, then the entry files (index.html, reader.html, the manifest,
+#                .htaccess) and LAST sw.js — the stamp that tells browsers to update; finally the hashed files of older builds are
+#                deleted (a reader still on the old page has its files in its offline cache)
+#     symlink  — for a VPS with SSH: the bundle goes to DEPLOY_PATH/releases/<name>/, then DEPLOY_PATH/current is switched to it
+#                in one atomic rename (the web server's root must be DEPLOY_PATH/current); DEPLOY_KEEP (default 3) releases kept
+#   DEPLOY_DRY_RUN=1    connect and list, change nothing
+set -euo pipefail
+B="${1:?usage: deploy_upload.sh BUNDLE_DIR}"; B="$(cd "$B" && pwd)"
+[ -f "$B/reader.html" ] && [ -f "$B/sw.js" ] || { echo "not a web bundle: $B"; exit 2; }
+: "${DEPLOY_HOST:?DEPLOY_HOST is not set}" "${DEPLOY_USER:?DEPLOY_USER is not set}" "${DEPLOY_PATH:?DEPLOY_PATH is not set}"
+PROTO="${DEPLOY_PROTOCOL:-sftp}"; SWITCH="${DEPLOY_SWITCH:-ordered}"; KEEP="${DEPLOY_KEEP:-3}"
+case "$PROTO" in sftp) PORT="${DEPLOY_PORT:-22}";; ftps) PORT="${DEPLOY_PORT:-21}";; *) echo "DEPLOY_PROTOCOL must be sftp or ftps"; exit 2;; esac
+[ "$SWITCH" = ordered ] || [ "$SWITCH" = symlink ] || { echo "DEPLOY_SWITCH must be ordered or symlink"; exit 2; }
+[ "$SWITCH" = ordered ] || [ "$PROTO" = sftp ] || { echo "the symlink switch needs SSH (sftp)"; exit 2; }
+command -v lftp >/dev/null || { echo "lftp is needed (apt-get install lftp)"; exit 2; }
+NAME="$(date -u +%Y%m%d-%H%M%S)-$(basename "$B")"   # the time first: the releases sort by name, oldest first
+W="$(mktemp -d)"; trap 'rm -rf "$W"' EXIT; chmod 700 "$W"
+
+# ---- the connection (the secrets go to files with mode 600 and to lftp's environment, never onto a command line)
+SSH_OPTS="-o BatchMode=yes -o ConnectTimeout=30"
+if [ "$PROTO" = sftp ]; then
+  if [ -n "${DEPLOY_KNOWN_HOSTS:-}" ]; then printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$W/known_hosts"
+  else ssh-keyscan -p "$PORT" -T 20 "$DEPLOY_HOST" > "$W/known_hosts" 2>/dev/null || true
+       echo "host key taken on first use (set DEPLOY_KNOWN_HOSTS to pin it):"; ssh-keygen -lf "$W/known_hosts" || true; fi
+  SSH_OPTS="$SSH_OPTS -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$W/known_hosts -p $PORT"
+  if [ -n "${DEPLOY_KEY:-}" ]; then printf '%s\n' "$DEPLOY_KEY" > "$W/key"; chmod 600 "$W/key"; SSH_OPTS="$SSH_OPTS -i $W/key -o IdentitiesOnly=yes"
+  elif [ -z "${DEPLOY_PASSWORD:-}" ]; then echo "set DEPLOY_KEY (preferred) or DEPLOY_PASSWORD"; exit 2; fi
+fi
+[ "$PROTO" = sftp ] || [ -n "${DEPLOY_PASSWORD:-}" ] || { echo "ftps needs DEPLOY_PASSWORD"; exit 2; }
+export LFTP_PASSWORD="${DEPLOY_PASSWORD:-}"
+lf() {   # run an lftp script on the host
+  { echo "set cmd:fail-exit yes; set net:max-retries 3; set net:timeout 30; set xfer:clobber yes"
+    if [ "$PROTO" = sftp ]; then echo "set sftp:auto-confirm no; set sftp:connect-program 'ssh -a -x $SSH_OPTS'"
+         if [ -n "${DEPLOY_PASSWORD:-}" ] && [ -z "${DEPLOY_KEY:-}" ]; then echo "open --env-password -u $DEPLOY_USER sftp://$DEPLOY_HOST:$PORT"
+         else echo "open -u $DEPLOY_USER, sftp://$DEPLOY_HOST:$PORT"; fi
+    else echo "set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate yes"
+         echo "open --env-password -u $DEPLOY_USER ftp://$DEPLOY_HOST:$PORT"; fi
+    cat; } > "$W/script.lftp"
+  lftp -f "$W/script.lftp"
+}
+HASHED_GLOBS="--include-glob app-*.js --include-glob app-*.js.br --include-glob app-*.js.gz --include-glob data/*-*.js --include-glob data/*-*.js.br --include-glob data/*-*.js.gz"
+ENTRY_GLOBS="--exclude-glob index.html* --exclude-glob reader.html* --exclude-glob manifest.webmanifest* --exclude-glob .htaccess --exclude-glob sw.js*"
+PAR="--parallel=4"
+
+echo "== $PROTO://$DEPLOY_USER@$DEPLOY_HOST:$PORT $DEPLOY_PATH ($SWITCH switch) — bundle $(basename "$B"): $(find "$B" -type f | wc -l) files, $(du -sh "$B" | cut -f1)"
+if [ "${DEPLOY_DRY_RUN:-0}" = 1 ]; then printf 'cd "%s"\ncls -la\n' "$DEPLOY_PATH" | lf; echo "== dry run: nothing changed"; exit 0; fi
+
+if [ "$SWITCH" = symlink ]; then
+  R="$DEPLOY_PATH/releases/$NAME"
+  # the live release copied on the server first, so the upload sends only what changed; --delete makes the copy exact
+  ssh $SSH_OPTS "$DEPLOY_USER@$DEPLOY_HOST" bash -s -- "$DEPLOY_PATH" "$NAME" <<'COPY'
+set -e; mkdir -p "$1/releases/$2"; if [ -d "$1/current/" ]; then cp -a "$1/current/." "$1/releases/$2/"; fi
+COPY
+  printf 'mirror -R %s --no-perms --delete "%s" "%s"\n' "$PAR" "$B" "$R" | lf
+  # one atomic step: a new link, renamed over the old one (mv -T is rename(2))
+  ssh $SSH_OPTS "$DEPLOY_USER@$DEPLOY_HOST" bash -s -- "$DEPLOY_PATH" "$NAME" "$KEEP" <<'SWITCH'
+set -e; cd "$1"
+ln -sfn "releases/$2" current.new && mv -Tf current.new current && readlink current
+# the oldest go, by name (the time is first in it; cp -a carried the old mtime), never the live one
+ls -1d releases/*/ | sed 's#/$##' | sort | grep -vxF "releases/$2" | head -n -$(($3 - 1)) | xargs -r rm -rf
+SWITCH
+  echo "== live: $DEPLOY_PATH/current -> releases/$NAME"
+else
+  printf 'mkdir -p -f "%s/data"\n' "$DEPLOY_PATH" > "$W/a.lftp"
+  # 1. the content-hashed files (new names; nothing live changes)
+  printf 'mirror -R %s --no-perms %s "%s" "%s"\n' "$PAR" "$HASHED_GLOBS" "$B" "$DEPLOY_PATH" >> "$W/a.lftp"
+  # 2. everything else but the entry files (icons, the privacy page, narration)
+  printf 'mirror -R %s --no-perms %s "%s" "%s"\n' "$PAR" "$ENTRY_GLOBS --exclude-glob app-*.js* --exclude-glob data/" "$B" "$DEPLOY_PATH" >> "$W/a.lftp"
+  # 3. the entry files, sw.js last of all
+  for f in .htaccess manifest.webmanifest manifest.webmanifest.br manifest.webmanifest.gz reader.html.br reader.html.gz reader.html index.html.br index.html.gz index.html sw.js.br sw.js.gz sw.js; do
+    [ -f "$B/$f" ] && printf 'put "%s" -o "%s/%s"\n' "$B/$f" "$DEPLOY_PATH" "$f" >> "$W/a.lftp"; done
+  [ "${DEPLOY_SHOW_PLAN:-0}" = 1 ] && sed "s#$B#<bundle>#g" "$W/a.lftp"
+  lf < "$W/a.lftp"
+  # 4. the hashed files no longer named by this build (older builds' app-<hash>.js and data slices)
+  printf 'cls -1 "%s/"\n' "$DEPLOY_PATH" | lf > "$W/root.txt"; printf 'cls -1 "%s/data/"\n' "$DEPLOY_PATH" | lf > "$W/data.txt"
+  : > "$W/del.lftp"
+  while IFS= read -r f; do f="${f%/}"; f="${f##*/}"
+    [[ "$f" =~ ^app-[0-9a-f]{10}\.js(\.br|\.gz)?$ ]] && [ ! -f "$B/$f" ] && echo "rm \"$DEPLOY_PATH/$f\"" >> "$W/del.lftp"; done < "$W/root.txt"
+  while IFS= read -r f; do f="${f%/}"; f="${f##*/}"
+    [[ "$f" =~ ^[a-z][0-9]+-[0-9a-f]{10}\.js(\.br|\.gz)?$ ]] && [ ! -f "$B/data/$f" ] && echo "rm \"$DEPLOY_PATH/data/$f\"" >> "$W/del.lftp"; done < "$W/data.txt"
+  if [ -s "$W/del.lftp" ]; then echo "== removing $(wc -l < "$W/del.lftp") file(s) of older builds"; lf < "$W/del.lftp"; fi
+  echo "== live: $DEPLOY_PATH (sw.js stamp $(grep -o "qissa-v[0-9]*" "$B/sw.js" | head -1))"
+fi
