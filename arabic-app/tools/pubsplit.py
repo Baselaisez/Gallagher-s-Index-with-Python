@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""pubsplit.py <reader.html> <outdir> — the artifact copy of the reader: app.js (the code, wave 150) + data/d1–dN.js, the page keeps
+"""pubsplit.py <reader.html> <outdir> — the artifact copy of the reader: app-<hash>.js (the code, wave 150; named by its hash, v372-OPS) + data/d1–dN.js, the page keeps
 the catalog and the skeleton and a loader that inserts the data scripts after one frame. Its __DATA_START__…__DATA_END__ block moved
 into outdir/data/d1.js (const STORIES = first packages), d2.js… (STORIES.push(...)), dN.js (GRAMMAR, models, REF_GROUPS, the
 ready call); each file < 15 MB; the page keeps everything else. The repository reader stays self-contained.
@@ -115,14 +115,19 @@ cat_i=code.find("// __CATALOG_START__"); cat_j=code.find("// __CATALOG_END__")
 assert cat_i>=0 and cat_j>cat_i, "catalog markers"
 catalog=code[cat_i:cat_j+len("// __CATALOG_END__")]
 app=code[:cat_i]+code[cat_j+len("// __CATALOG_END__"):]
-open(os.path.join(out,"app.js"),"w",encoding="utf-8").write(app)
+# (v372-OPS) the code is named by its content hash (app-<10 hex>.js), as the data slices are: one name, one content. With a fixed
+# «app.js» the worker refreshed the page and the code separately, so a launch that refreshed the 0.4-MB page but not the 6-MB code
+# before it closed started the next one with the new page and the OLD code (v371-T round 4). A page now names exactly the code it
+# was built with; a host may cache it for a year (immutable). QISSA_APP_PLAIN=1 writes the old fixed name.
+appname="app.js" if os.environ.get("QISSA_APP_PLAIN")=="1" else "app-"+hashlib.sha256(app.encode()).hexdigest()[:10]+".js"
+open(os.path.join(out,appname),"w",encoding="utf-8").write(app)
 data_names=list(names)
 loader=("<script>(function(){var L="+json.dumps([core])+";window.__qissaSlices341={core:L,"+("grammar:"+json.dumps(gsplit)+"," if gsplit else "")+"bodies:"+json.dumps(body_list,ensure_ascii=False)+"};"
         "function go(){L.forEach(function(n){var s=document.createElement('script');s.src=n;s.async=false;document.body.appendChild(s);});}"
         "if(window.requestAnimationFrame)requestAnimationFrame(function(){setTimeout(go,0);});else go();})();</script>")
-page=page[:cs]+"<script>\n"+catalog+"\n</script><script src=\"app.js\"></script>"+loader+page[ce+len("</script>"):]
+page=page[:cs]+"<script>\n"+catalog+"\n</script><script src=\""+appname+"\"></script>"+loader+page[ce+len("</script>"):]
 page=page.replace(tags,"<!-- data/*.js are loaded by the loader above: "+" ".join(data_names)+" -->")
-names.insert(0,"app.js")
+names.insert(0,appname)
 name=os.path.basename(src)
 open(os.path.join(out,name),"w",encoding="utf-8").write(page)
 for n in names: print(n, os.path.getsize(os.path.join(out,n)))

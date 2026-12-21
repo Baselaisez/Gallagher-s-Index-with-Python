@@ -68,7 +68,7 @@ def write_www(WWW=WWW):
         shutil.copytree(PROTO / "narration", WWW / "narration", ignore=(lambda d, names: [n for n in names if n == "app" or n == "app-voice.json"]) if base else None)
     page_html = (WWW / "index.html").read_text(encoding="utf-8")
     if base:
-        page_html = page_html.replace('<script src="app.js"></script>', f'<script>window.QISSA_VOICE_BASE={json.dumps(base)};</script><script src="app.js"></script>', 1)
+        page_html = re.sub(r'<script src="(app(?:-[0-9a-f]{10})?\.js)"></script>', lambda m: f'<script>window.QISSA_VOICE_BASE={json.dumps(base)};</script>' + m.group(0), page_html, count=1)   # (v372-OPS) app-<hash>.js
         (WWW / "index.html").write_text(page_html, encoding="utf-8")
         print(f"app voice: fetched from {base} on first listen (not in the APK)")
     else:
@@ -87,7 +87,8 @@ def write_www(WWW=WWW):
     # yesterday's `data/d1.js` — would open an empty shelf on the phone)
     for n in sorted(set(re.findall(r'data/[\w.-]+\.js', page))):
         if not (WWW / n).exists(): sys.exit(f"split page names {n}, which is not in the web assets")
-    if '<script src="app.js"></script>' not in page or not (WWW / "app.js").exists(): sys.exit("split page does not load app.js")
+    m_app = re.search(r'<script src="(app(?:-[0-9a-f]{10})?\.js)"></script>', page)   # (v372-OPS) the code is named by its hash
+    if not m_app or not (WWW / m_app.group(1)).exists(): sys.exit("split page does not load its app-<hash>.js")
     return WWW
 
 def stamp_version(v):
