@@ -77,6 +77,8 @@ def emit(out, st, book, page, ppage, S, idx, claim, how='rule'):
         v1 = re.match('^[وف]?[َُِ]?[ء-ي]([َُِ])', re.sub('[ۖ-ۭ]', '', sj) if letters(sj) == letters(w) else re.sub('^[وف][َُِ]?', '', re.sub('[ۖ-ۭ]', '', sj)))
         v2 = re.match('^[ء-ي]([َُِ])', re.sub('^[وف][َُِ]?', '', re.sub('[ۖ-ۭ]', '', w)) if letters(sj) != letters(w) else re.sub('[ۖ-ۭ]', '', w))
         if v1 and v2 and v1.group(1) != v2.group(1): st['gate: the named word is vowelled otherwise than the verse\'s word'] += 1; return
+    if sj and (letters(sj) == letters(w) or letters(w)[1:] == letters(sj)) and C.shown_case(sj) and C.shown_case(w) and C.shown_case(sj) != C.shown_case(w):
+        st['gate: the book writes the word in another case than the verse (another reading, another word)'] += 1; return
     cl, why = C.gate(claim, w, prev)
     if cl is None: st['gate: ' + why] += 1; return
     r = {'book': book, 'shamela': BOOKS[book], 'page': page, 'ppage': ppage, 'sura': S.n, 'aya': a, 'i': i, 'w': w, 'cls': cl['cls']}
@@ -265,7 +267,7 @@ def parse_nahhas(D, index, V, tier, names, trace=False, pages_only=None):
                 if marks[i]:
                     j = i
                     while j < len(toks) and marks[j]: j += 1
-                    run = toks[i:j]; o.append('«' + run[0] + '»' if len(run) == 1 else '﴿' + ' '.join(run) + '﴾'); i = j
+                    run = toks[i:j]; o.append('«' + ' '.join(run) + '»' if len(run) <= 2 else '﴿' + ' '.join(run) + '﴾'); i = j
                 else: o.append(toks[i]); i += 1
             cur['text'] += ' '.join(o) + '\n'
     for e in entries:

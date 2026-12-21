@@ -160,6 +160,7 @@ def read_claim(text, whole=None, maxw=9, start_only=True, before=None):
         out = {'cls': 'noun', 'role': best[0], 'at': best[1]}
         if re.match(r'\s*(?:«?[ء-ي]+»?\s+)?(?:ال)?(?:ضمير|مضمر|مستتر|محذوف|مقدر)', b[best[2]:]): return None      # «اسم كان ضمير …», «فاعله مضمر»: not this word's office
         if best[0] == 'maful' and re.match(r'\s*(?:ال|لل|بال)?قول' + B, b[best[2]:]): return None      # «مفعول القول»: a clause that is said
+        if best[0] == 'mubtada' and re.match(r'\s*وخبر' + B, b[best[2]:]): return None      # «ابتداء وخبر»: said of two words together
         if best[0] == 'khabar' and re.match(r'(?:ال)?خبر(?:ه|ها|هما)?' + B, b[best[1]:]) and not re.match(r'خبر(?: ال)?(?:ابتداء|مبتدا)', b[best[1]:]):
             # «خبره», «خبرها», «الخبر»: whose khabar — the word before decides (اسم كان … / اسم إن … / مبتدأ …); unknown → not read
             bf = H(before or '')[-160:]; hits = [(m.end(), k) for k, rx in (('khabarKana', ANTE_KANA), ('khabarInna', ANTE_INNA), ('khabar', ANTE_MUB)) for m in rx.finditer(bf)]
@@ -256,6 +257,7 @@ def gate(claim, w, prev=None):
         if nounish(w): return None, 'particle label on a noun'
         return cl, None
     if cl['cls'] == 'verb':
+        if cl.get('case') and not re.search(A + r'فعل (?:[ء-ي]+ ){0,2}(?:مجزوم|منصوب|مرفوع)', ph): cl.pop('case', None)      # a case word further on belongs to the next word
         if nounish(w): return None, 'verb label on a noun (another reading)'
         if re.search('ماض', ph) and re.search('[ء-ي]ُ$', re.sub('[ۖ-ّۭ]', '', w)): return None, 'a māḍī that ends in ḍamma (another reading)'
         return cl, None
@@ -315,6 +317,7 @@ def extract_claims(text, base_l, strict_plain=True):
     """→ [(index in the locus, claim dict, offset in text)]. A claim is taken where the author names a word of the locus — quoted
     «كلمة», or bare «وكلمة» — and states its office in the very next words. The word must stand ONCE in the locus."""
     T = tokens(text); out = []; used = set()
+    inq = [(m.start(), m.end()) for m in re.finditer(r'﴿[^﴿﴾]*﴾', text)]      # a quotation of several words: none of its words is «named»
     OPEN = {'و', 'ف', 'ان', 'فان', 'وان', 'قوله', 'وقوله', 'اما', 'واما', 'فاما', 'ترفع', 'تنصب', 'رفع', 'نصب', 'ورفع', 'ونصب', 'يكون', 'تكون', 'جعل', 'تجعل', 'وجعل', 'فيكون', 'في'}
     for j, (k, x, a, b) in enumerate(T):
         if k == 'q':
@@ -339,6 +342,7 @@ def extract_claims(text, base_l, strict_plain=True):
             if len(ws) != 1: continue
             sub = ws[0]
         else:
+            if '﴿' in x or '﴾' in x or any(s0 <= a < e0 for s0, e0 in inq): continue
             sub = x.strip('،.؛:()[]"\'')
             sl = strip_cl(sub)
             if len(sl) < 3 or sl in FUNC or letters(sub) in FUNC: continue

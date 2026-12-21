@@ -1,7 +1,7 @@
 {
- "_": "v371-M — the split of the app's own fine-tuned model (tools/ml/ft_data.py build). TRAIN: the shelf, the role corpus' TRAIN sūras (roles_split.json), the owner's TRAIN records less the DEV slice, a Tashkeela sample of the TRAIN books (corpus_split.json). DEV: typed_sentences (vowelled gold), devside_vowel, roles_dev (graded verses), the owner DEV slice. TEST: the owner's TEST records. The locked sets are not opened.",
+ "_": "v371-M — the split of the app's own fine-tuned model (tools/ml/ft_data.py build). TRAIN: the shelf, the role corpus' TRAIN sūras (roles_split.json), the owner's TRAIN records less the DEV slice, a Tashkeela sample of the TRAIN books (corpus_split.json). DEV: typed_sentences (vowelled gold), devside_vowel, roles_dev (graded verses), the owner DEV slice. TEST: the owner's TEST records. The locked sets are not opened; the retired role set (v371-R) is no source.",
  "seed": "v371-M",
- "commit_page_bytes": 93688473,
+ "commit_page_bytes": 97282664,
  "end_classes": [
   "a",
   "u",
@@ -175,43 +175,38 @@
   "kanal3": {
    "train records": 151,
    "train words": 3094,
-   "train endings": 3067,
+   "train endings": 3059,
    "dev records": 15,
    "dev words": 343,
-   "dev endings": 340,
+   "dev endings": 338,
    "test records": 30,
    "test words": 634,
    "test endings": 630
   }
  },
- "second_check": {
-  "files": {
-   "kanal3-second_check_train.jsonl": "949dfcb31bbffcf0",
-   "kanal3-source-vowel-artefacts.json": "66a40fdce0f4806e"
-  },
-  "counts": {
-   "vowelled C applied": 28,
-   "case C applied": 22,
-   "role E held": 16,
-   "vowelled D held": 5,
-   "role C applied": 7,
-   "vowelled E held": 15,
-   "case E held": 5,
-   "vowelled C not readable — held": 1,
-   "artefact words given their confirmed full form": 26,
-   "rows of a record that is not TRAIN — not read": 3
-  }
- },
+ "second_check": null,
  "files": {
   "train": {
-   "sha256": "4aa2ef6ea5d6d69d96526ab1f7d579a940249ddc2c42afab9e3efde49148310b",
-   "rows": 45787,
+   "sha256": "769da9db5774890727d87fc8dc7d3864222da5d5d31405150c2920d084d72bd9",
+   "rows": 12592,
    "by_source": {
+    "iarab-hadith": {
+     "rows": 454,
+     "words": 5888,
+     "endings": 381,
+     "roles": 591
+    },
+    "iarab-quran": {
+     "rows": 515,
+     "words": 7278,
+     "endings": 0,
+     "roles": 756
+    },
     "owner": {
      "rows": 289,
      "words": 6091,
-     "endings": 6015,
-     "roles": 6038
+     "endings": 6007,
+     "roles": 6054
     },
     "quran-roles": {
      "rows": 3497,
@@ -220,23 +215,29 @@
      "roles": 34824
     },
     "shelf": {
-     "rows": 7552,
-     "words": 91382,
-     "endings": 91324,
-     "roles": 87131
-    },
-    "tashkeela": {
-     "rows": 34449,
-     "words": 501773,
-     "endings": 495914,
-     "roles": 0
+     "rows": 7837,
+     "words": 94390,
+     "endings": 94331,
+     "roles": 90106
     }
    }
   },
   "dev": {
-   "sha256": "0ad0c66dcbae6b8e99de627f936d2e8b557e4aa02c89f98e33e58c8f1e25e8ef",
-   "rows": 4187,
+   "sha256": "e337375532f7d971e497c1c93d307e2234d539e653b994de361cb6681c9694a6",
+   "rows": 4327,
    "by_source": {
+    "dev-iarab-hadith": {
+     "rows": 44,
+     "words": 572,
+     "endings": 47,
+     "roles": 51
+    },
+    "dev-iarab-quran": {
+     "rows": 96,
+     "words": 1115,
+     "endings": 0,
+     "roles": 113
+    },
     "dev-roles": {
      "rows": 820,
      "words": 9179,
@@ -258,7 +259,7 @@
     "owner-dev": {
      "rows": 45,
      "words": 980,
-     "endings": 971,
+     "endings": 969,
      "roles": 972
     }
    }
@@ -277,44 +278,44 @@
   }
  },
  "train_end_classes": {
-  "a": 139276,
-  "i": 137898,
-  "-": 119982,
-  "u": 100697,
-  "o": 71506,
-  "in": 23515,
-  "an": 21229,
-  "un": 18803
+  "a": 34032,
+  "-": 27053,
+  "i": 26042,
+  "u": 21938,
+  "o": 14291,
+  "an": 6336,
+  "in": 5373,
+  "un": 5307
  },
  "train_roles": {
-  "verb": 26814,
-  "particle": 24454,
-  "majrur": 17435,
-  "mudafIlayh": 10854,
-  "atf": 6734,
-  "mubtada": 6700,
-  "maful": 6671,
-  "khabar": 5414,
-  "fail": 5303,
-  "nat": 4184,
-  "zarf": 3772,
-  "ismKana": 1369,
-  "ismInna": 1327,
-  "khabarKana": 1292,
-  "hal": 1095,
-  "naib": 948,
-  "badal": 908,
-  "khabarInna": 838,
-  "mutlaq": 703,
-  "tamyiz": 362,
-  "munada": 324,
-  "tawkid": 216,
-  "lah": 147,
-  "mustathna": 118,
-  "maah": 6,
+  "verb": 27713,
+  "particle": 25199,
+  "majrur": 17806,
+  "mudafIlayh": 11232,
+  "maful": 6975,
+  "mubtada": 6944,
+  "atf": 6896,
+  "fail": 5522,
+  "khabar": 5498,
+  "nat": 4471,
+  "zarf": 3945,
+  "ismKana": 1409,
+  "ismInna": 1367,
+  "khabarKana": 1344,
+  "hal": 1195,
+  "badal": 973,
+  "naib": 964,
+  "khabarInna": 854,
+  "mutlaq": 728,
+  "tamyiz": 425,
+  "munada": 342,
+  "tawkid": 228,
+  "lah": 165,
+  "mustathna": 124,
+  "maah": 7,
   "noun": 5
  },
- "hosts": 30011,
+ "hosts": 30553,
  "licenses": {
   "shelf": "own (the stories' authored analysis)",
   "owner": "own (the owner's gold)",
@@ -322,37 +323,11 @@
   "tashkeela": "GPL-2.0 (experiments only; nothing derived from it ships)",
   "dev-typed": "own",
   "dev-roles": "as quran-roles",
-  "dev-side": "Tashkeela GPL-2.0 / Tanzil CC BY 3.0 (measure only)"
+  "dev-side": "Tashkeela GPL-2.0 / Tanzil CC BY 3.0 (measure only)",
+  "iarab-quran": "text: the Qurʾān; labels: classical iʿrāb books (authors d. 338–756 H) — public domain",
+  "iarab-hadith": "ḥadīth text and labels as quoted and stated by classical authors (d. 616–911 H) — public domain; the editions' notes are not used",
+  "dev-iarab-quran": "as iarab-quran",
+  "dev-iarab-hadith": "as iarab-hadith"
  },
- "tashkeela_sample": {
-  "source": "huggingface.co/datasets/community-datasets/tashkeela (GPL-2.0)",
-  "split": "tools/ml/corpus_split.json — TRAIN books only",
-  "seed": "v371-M",
-  "target": 60000,
-  "parts": 3,
-  "pieces": 34465,
-  "words": 502069,
-  "books": 85,
-  "counts": {
-   "pieces dropped: DEV (typed_sentences) · holds a whole short item": 6,
-   "pieces passed over (under 80 % of words fully vowelled)": 1277,
-   "pieces dropped: DEV (devside_vowel) · six words": 131,
-   "pieces dropped: DEV (roles_dev) · six words": 24,
-   "pieces dropped: TEST (owner) · six words": 594,
-   "pieces dropped: OWNER (train record) · six words": 58,
-   "pieces dropped: QURAN-LOCKED sūra · same text": 7,
-   "pieces dropped: QURAN-LOCKED sūra · six words": 37,
-   "pieces dropped: QURAN-DEV sūra · six words": 1,
-   "books sampled": 85,
-   "pieces": 34465,
-   "pieces dropped: DEV (roles_dev) · same text": 8,
-   "pieces dropped: DEV (devside_vowel) · same text": 13,
-   "pieces dropped: DEV (typed_sentences) · same text": 10,
-   "pieces dropped: DEV (typed_sentences) · six words": 10,
-   "books not opened (dev / locked / unknown)": 12,
-   "pieces dropped: DEV (devside_vowel) · holds a whole short item": 2,
-   "pieces dropped: QURAN-LOCKED sūra · holds a whole short item": 1,
-   "pieces dropped: DEV (owner slice) · six words": 2
-  }
- }
+ "tashkeela_sample": null
 }
