@@ -12,7 +12,7 @@ The older grammarians do not write «مبتدأ مرفوع وعلامة رفعه
 «اسم ما لم يسمّ فاعله». CLAIMS below is that vocabulary. A statement is read ONLY at its head (the first words after the word it speaks
 of); a statement that offers two analyses, a reading other than the base text's, or a hedge is marked `alt` and is no training label.
 Downloaded pages are data: run the parsers with `python3 -I`."""
-import re, html, json, pathlib
+import re, html, json, pathlib, collections
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 AD = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
 MARKS = re.compile('[ً-ْٰـۖ-ۭٓ-ٕ]')
@@ -29,7 +29,7 @@ CASE_OF = dict(naib='raf', mubtada='raf', khabar='raf', fail='raf', ismKana='raf
 # ── the Shamela page ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 def load_page(path):
     """→ (print page number | None, [paragraph: [(kind, text)]]) — kinds: the span classes 'c1'…'c5', 't' plain text, 'e' the editor's
-    square brackets. Footnotes (under the rule) are cut."""
+    square brackets, 'n' a bracketed number (a ḥadīth's number in some books, a footnote call in others). Footnotes (under the rule) are cut."""
     s = open(path, encoding='utf-8', errors='replace').read()
     m = re.search(r'<div class="nass[^"]*" data-page-id="(\d+)" data-page-num="(\d+)">(.*?)</div>\s*<div id="appended_pages">', s, re.S)
     if not m: return None, []
@@ -54,6 +54,7 @@ def load_page(path):
                     if b.start() > p2: out.append(('t', x[p2:b.start()]))
                     out.append(('e', b.group(0))); p2 = b.end()
                 if p2 < len(x): out.append(('t', x[p2:]))
+            elif k == 'c2' and re.match(r'^\s*\(\s*[٠-٩]+\s*\)\s*$', x): out.append(('n', x))      # a number in brackets: a ḥadīth's number or a footnote call
             else: out.append((k, x))
         merged = []
         for k, x in out:
@@ -88,14 +89,15 @@ KANA = r'(?:كان|كانت|كانوا|كنتم|كنا|كنت|يكون|تكون|
 INNA = r'(?:ان|لكن|كان|لعل|ليت)'
 B = r'(?![ء-ي])'       # a word's end
 A = r'(?<![ء-ي])'      # a word's beginning
+NSB = r'(?:نصب|منصوب[هة]?|انتصب|انتصابه|انتصابها|بالنصب|النصب|ينتصب|تنصب|نصبه|نصبها)'
 CS = r'(?:رفع|نصب|جر|خفض|مرفوع[هة]?|منصوب[هة]?|مجرور[هة]?|مخفوض[هة]?|في موضع رفع|في موضع نصب|في موضع جر|في موضع خفض|في محل رفع|في محل نصب|في محل جر|موضعه رفع|موضعه نصب|موضعه جر|موضعها رفع|موضعها نصب|موضعها جر)'
 # (role, pattern) — read on H(text) (marks off, hamza seats folded, ى → ي, ة → ه); the EARLIEST match wins
 CLAIMS = [
     ('naib',       A + r'(?:اسم|مفعول) ما لم يسم فاعله|' + A + r'نائب (?:عن )?(?:ال)?فاعل|' + A + r'(?:قام|يقوم|قائم|اقيم) مقام الفاعل|' + A + r'لما لم يسم فاعله|' + A + r'مفعول لم يسم فاعله'),
-    ('mutlaq',     A + r'مفعول مطلق|(?:نصب|منصوب[هة]?|انتصب|انتصابه) علي (?:انه )?(?:ال)?مصدر' + B + r'|' + A + r'مصدر مؤكد|' + A + r'نائب عن المصدر'),
-    ('lah',        A + r'مفعول (?:له|لاجله|من اجله)' + B),
+    ('mutlaq',     A + r'مفعول مطلق|' + NSB + r' علي (?:انه )?(?:ال)?مصدر' + B + r'|' + A + r'مصدر مؤكد|' + A + r'نائب عن المصدر'),
+    ('lah',        A + r'مفعول (?:له|لاجله|من اجله)' + B + r'|' + NSB + r' علي (?:انه )?(?:ال)?مفعول (?:له|لاجله|من اجله)'),
     ('maah',       A + r'مفعول معه' + B),
-    ('zarf',       A + r'مفعول فيه|(?:نصب|منصوب[هة]?|انتصب) علي (?:ال)?ظرف(?:يه)?' + B + r'|' + A + r'ظرف (?:زمان|مكان|ل|لما|ملغي|متعلق)|^ظرف' + B),
+    ('zarf',       A + r'مفعول فيه|' + NSB + r' علي (?:ال)?ظرف(?:يه)?' + B + r'|' + A + r'ظرف (?:زمان|مكان|ل|لما|ملغي|متعلق)|^ظرف' + B),
     ('maful',      A + r'مفعول (?:به|اول|ثان|ثاني|ثالث)' + B + r'|' + A + r'(?:ال)?مفعول(?:ه)?' + B + r'(?! (?:مطلق|له|لاجله|من اجله|معه|فيه|ما لم|لم يسم))'),
     ('ismKana',    A + r'اسم «?' + KANA + r'»?' + B + r'|' + A + r'اسم ما (?:الحجازيه|النافيه)|(?:رفع|مرفوع[هة]?) ب«?' + KANA + r'»?' + B),
     ('khabarKana', A + r'خبر «?' + KANA + r'»?' + B + r'|' + A + r'خبر ما (?:الحجازيه|النافيه)'),
@@ -107,17 +109,17 @@ CLAIMS = [
     ('mudafIlayh', A + r'مضاف اليه|(?:جر|خفض|مجرور[هة]?|مخفوض[هة]?) ب(?:ال)?اضافه'),
     ('nat',        A + r'(?:نعت|صفه)' + B + r'(?! مشبهه)|' + A + r'(?:ال)?نعت' + B + r'|' + A + r'وصف ل'),
     ('atf',        A + r'(?:معطوف[هة]?|عطف|نسق|منسوق) علي|' + A + r'عطف بيان|' + A + r'(?:جر|رفع|نصب|خفض) (?:ب|علي )?(?:ال)?نسق|^(?:معطوف|عطف|نسق)' + B + r'(?! و)'),
-    ('badal',      A + r'بدل(?:ا)?' + B + r'(?! اشتمال من| عن)|' + A + r'البدل' + B + r'|' + A + r'(?:نصب|رفع|جر|خفض) علي البدل'),
-    ('hal',        A + r'حال(?:ا)?' + B + r'|(?:نصب|منصوب[هة]?|انتصب) علي (?:ال)?حال|في موضع (?:ال)?حال|' + A + r'الحال' + B),
-    ('tamyiz',     A + r'تمييز(?:ا)?' + B + r'|(?:نصب|منصوب[هة]?|انتصب) علي (?:ال)?(?:تمييز|تفسير|بيان)' + B + r'|' + A + r'التمييز' + B),
-    ('tawkid',     A + r'(?:توكيد|تاكيد|توكيدا|تاكيدا) ل|' + A + r'(?:نصب|رفع|جر) علي (?:ال)?(?:توكيد|تاكيد)'),
-    ('munada',     A + r'منادي' + B + r'|' + A + r'نداء (?:مضاف|مفرد|ثان|مرخم)|(?:نصب|منصوب[هة]?|انتصب) (?:علي|ب)(?:انه )?(?:ال)?نداء|مضموم(?:ه)? (?:علي|ب)النداء'),
-    ('mustathna',  A + r'مستثني' + B + r'(?! منه)|(?:نصب|منصوب[هة]?|انتصب) علي (?:ال)?استثناء|' + A + r'استثناء (?:منقطع|متصل|ليس من الاول|من غير الجنس)'),
+    ('badal',      A + r'بدل(?:ا)?' + B + r'(?! عن| من (?:ال)?(?:واو|ياء|همزه|الف|تاء|نون|ميم|هاء|لام|حرف|ها' + B + r'))|' + A + r'البدل' + B + r'|' + A + r'(?:نصب|رفع|جر|خفض) علي البدل'),
+    ('hal',        A + r'حال(?:ا)?' + B + r'|' + NSB + r' علي (?:ال)?حال|في موضع (?:ال)?حال|' + A + r'الحال' + B),
+    ('tamyiz',     A + r'تمييز(?:ا)?' + B + r'|' + NSB + r' علي (?:ال)?(?:تمييز|تفسير)' + B + r'|' + A + r'التمييز' + B),
+    ('tawkid',     A + r'(?:توكيد|تاكيد) ل|' + A + r'(?:نصب|رفع|جر) علي (?:ال)?(?:توكيد|تاكيد)'),
+    ('munada',     A + r'منادي' + B + r'|' + A + r'نداء (?:مضاف|مفرد|ثان|مرخم)|' + NSB + r' (?:علي|ب)(?:انه )?(?:ال)?نداء|مضموم(?:ه)? (?:علي|ب)النداء'),
+    ('mustathna',  A + r'مستثني' + B + r'(?! منه)|' + NSB + r' علي (?:ال)?استثناء|' + A + r'استثناء (?:منقطع|متصل|ليس من الاول|من غير الجنس)'),
     ('majrur',     r'(?:جر|خفض|مجرور[هة]?|مخفوض[هة]?) ب(?!الاضافه|اضافه)(?:«|"|\()?[ء-ي]'),
 ]
 CLAIMS = [(k, re.compile(p)) for k, p in CLAIMS]
-VERB = re.compile(A + r'فعل(?: (?:ماض|مضارع|مستقبل|امر|مستانف))?' + B + r'(?! (?:الشرط|مضمر|محذوف|مقدر))|^(?:ماض|مضارع|امر)' + B)
-PART = re.compile(r'^(?:ال)?(?:حرف|اداه|حروف)' + B + r'|^(?:و)?(?:لام|واو|فاء|الف|همزه|باء) (?:ال)?(?:تاكيد|توكيد|قسم|عطف|نسق|استفهام|امر|كي|جحود|تعليل|ابتداء|حال|جر)')
+VERB = re.compile(A + r'فعل(?: (?:ماض|مضارع|مستقبل|امر|مستانف))?' + B + r'(?! (?:الشرط|مضمر|محذوف|مقدر))')
+PART = re.compile(r'^(?:حرف|اداه)' + B + r'|^(?:نافيه|ناهيه|عاطفه|مصدريه|شرطيه|جازمه|ناصبه|استفهاميه|زائده|كافه|تفسيريه|استئنافيه|حرف)' + B + r'(?! (?:او|و))' + r'|^(?:و)?(?:لام|واو|فاء|الف|همزه|باء) (?:ال)?(?:تاكيد|توكيد|قسم|عطف|نسق|استفهام|امر|كي|جحود|تعليل|ابتداء|حال|جر)')
 # a hedge, a second analysis, another reading: the statement is NOT a clean label
 ALT = re.compile(A + r'(?:يجوز|ويجوز|وجوز|اجاز|جائز|جاز|وقيل|قيل|ويحتمل|يحتمل|محتمل|وجهان|وجهين|قولان|قولين|اوجه|وجوه|ان شئت|شئت جعلت|ويقرا|يقرا|قرئ|وقرئ|قرا|وقرا|قراءه|قراه|من قرا|من رفع|من نصب|من جر|من خفض|من جعل|فمن|ومن جعله|علي قول|علي مذهب|عند (?:سيبويه|الاخفش|الكوفيين|البصريين|الفراء|الكسائي|المبرد|الخليل)|وقال (?:الاخفش|الفراء|الكسائي|المبرد|الزجاج|سيبويه|الكوفيون|ابو)|او (?:علي|بدل|نعت|صفه|حال|خبر|مبتدا|عطف|مفعول|ظرف|بالابتداء|نصب|رفع|جر)|وان (?:شئت|جعلت)|والاخر|والثاني|احدهما|الاول ان|ضعيف|لا يجوز|ليس ب|وليس|غلط|خطا)' + B)
 NEG = re.compile(A + r'(?:لا يكون|ليس|غير|لا يجوز ان يكون|ولا|لم يكن|ممتنع|يمتنع)' + B)
@@ -131,12 +133,15 @@ def head_clause(text, maxw=9):
     t = re.split(r'[،,]?\s+و?(?:ال)?(?:هاء|كاف|ياء|واو|الف|نون|تاء|ميم|لام|فاء|باء|همزه|همزة|ألف)(?:ان)?\s', t)[0] if not re.match(r'^\s*و?(?:ال)?(?:هاء|كاف|ياء|واو|الف|ألف|نون|تاء|ميم|لام|فاء|باء|همزه|همزة)\s', t) else ''
     return ' '.join(t.split()[:maxw])
 
-def read_claim(text, whole=None, maxw=9, start_only=True):
+ANTE_KANA = re.compile(A + r'اسم «?' + KANA + r'|' + A + r'اسمها' + B + r'|(?:رفع|مرفوع[هة]?) ب«?' + KANA)
+ANTE_INNA = re.compile(A + r'اسم «?' + INNA + r'»?' + B + r'|(?:نصب|منصوب[هة]?) ب«?' + INNA + r'»?' + B)
+ANTE_MUB = re.compile(A + r'مبتدا' + B + r'|بالابتداء|' + A + r'ابتداء' + B)
+def read_claim(text, whole=None, maxw=9, start_only=True, before=None):
     """a classical statement → {'cls', 'role'?, 'case'?, 'alt'?: True, 'at': offset} or None.
     `text` = what follows the word; `whole` = the statement up to the next word's entry (searched for hedges)."""
     hc = head_clause(text, maxw); b = re.sub(r'\s+', ' ', H(hc)).strip()
     if not b: return None
-    b = re.sub(r'^(?:ف|و)?(?:هو|هي|انه|انها|انما هو)\s+', '', b)
+    b0 = b; b = re.sub(r'^(?:ف|و)?(?:هو|هي|انه|انها|انما هو)\s+', '', b); lead = b0[:len(b0) - len(b)]
     best = None
     for k, rx in CLAIMS:
         m = rx.search(b)
@@ -153,6 +158,12 @@ def read_claim(text, whole=None, maxw=9, start_only=True):
         pre = b[:best[1]]
         if NEG.search(pre): return None
         out = {'cls': 'noun', 'role': best[0], 'at': best[1]}
+        if best[0] == 'khabar' and re.match(r'(?:ال)?خبر(?:ه|ها|هما)?' + B, b[best[1]:]) and not re.match(r'خبر(?: ال)?(?:ابتداء|مبتدا)', b[best[1]:]):
+            # «خبره», «خبرها», «الخبر»: whose khabar — the word before decides (اسم كان … / اسم إن … / مبتدأ …); unknown → not read
+            bf = H(before or '')[-160:]; hits = [(m.end(), k) for k, rx in (('khabarKana', ANTE_KANA), ('khabarInna', ANTE_INNA), ('khabar', ANTE_MUB)) for m in rx.finditer(bf)]
+            if before is not None:
+                if not hits: return None
+                out['role'] = max(hits)[1]
         # a second, different office in the same head clause → two analyses («خبر أو بدل»); «مفعول … والفاعل …» of another word is not read here
         for k, rx in CLAIMS:
             if k != best[0]:
@@ -166,7 +177,14 @@ def read_claim(text, whole=None, maxw=9, start_only=True):
         if m and len(b[:m.start()].split()) <= 4: out['case'] = c; break
     if out['cls'] == 'noun' and 'case' not in out and CASE_OF.get(out['role']) and False: out['case'] = CASE_OF[out['role']]
     if ALT.search(H(whole if whole is not None else hc)): out['alt'] = True
-    out['phrase'] = hc
+    # the verbatim phrase: the head clause up to the comma that follows the office
+    end = best[2] if (best and out.get('cls') == 'noun') else 0; acc = 0; keep = []
+    for seg in re.split(r'(?<=[،,])', hc):
+        keep.append(seg); acc += len(re.sub(r'\s+', ' ', H(seg)))
+        if acc >= end and end: break
+        if not end and len(keep) >= 1: break
+    out['phrase'] = re.sub(r'\s+', ' ', ''.join(keep).replace('«', ' ').replace('»', ' ')).strip(' ،,:')
+    out['pre'] = lead + (b[:best[1]] if (best and out.get('cls') == 'noun') else '')
     return out
 
 # ── gates from the base text itself (never from another book's labels) ──────────────────────────────────────────────────────────
@@ -181,6 +199,13 @@ def prep_pron(w):
     for h in ('ل', 'ب', 'في', 'علي', 'الي', 'عن', 'من', 'ك', 'لدي'):
         for s in PRONSUF:
             if x2 == h + s or (h in ('من', 'عن') and x2 == h + 'ن' + s) or (h == 'ل' and x2 == 'ل' + s): return True
+    return False
+def prep_prefixed(w):
+    """«بِمكة», «لِلناس», «بالحق», «كالجبال»: a word under a joined jarr letter (by its written kasra, or by the article behind the letter)"""
+    v = re.sub('[ۖ-ۭ]', '', w); b = letters(w)
+    if b in ('لله', 'بالله', 'تالله', 'والله', 'فلله', 'ولله'): return True
+    if re.match(r'^[وف]?[َ]?[بل]ِ[ء-ي]', v) and len(b) > 3: return True
+    if re.match(r'^[وف]?(?:بال|لل|كال)', b) and len(b) > 4: return True
     return False
 def nounish(w):
     """the word's own letters and vowels show a noun: tanwīn, the article, or tāʾ marbūṭa"""
@@ -223,10 +248,97 @@ def gate(claim, w, prev=None):
         elif prev is not None and x0 and same_word(prev, x0): pass
         else: return None, '«جر ب…»: the governor is not read'
     if prep_pron(w) and role != 'majrur': return None, 'a jarr letter with its pronoun: the phrase\'s office'
+    if prep_prefixed(w) and role not in ('majrur',): return None, 'a word under a joined jarr letter: the phrase\'s office'
     if cl.get('case') and sc and sc != cl['case'] and not inplace: return None, 'case-clash (another reading)'
     imp = CASE_OF.get(role)
     if imp and sc and sc != imp and not inplace and not cl.get('case'): return None, 'the office\'s case is not the word\'s (a phrase\'s office, another reading)'
     if imp and sc and sc != imp and inplace: return None, 'in-place office on a word that shows another case (a jarr phrase)'
+    BUILT = {'الذي', 'التي', 'الذين', 'اللذان', 'اللتان', 'اللاتي', 'اللائي', 'من', 'ما', 'هذا', 'هذه', 'ذلك', 'تلك', 'هؤلاء', 'اولئك', 'هو', 'هي', 'هم', 'هما', 'هن', 'انت', 'انتم', 'انا', 'نحن', 'ذا', 'هذان', 'هاتان'}
+    if inplace and not nounish(w) and re.sub('^[وف]', '', b) not in BUILT and b not in BUILT and not sc: return None, 'an in-place office on a word that is no built noun (a clause, a verb, a particle)'
     if role in SOFT and not nounish(w) and not cl.get('case') and not (sc in ('raf', 'jarr') and re.search('[ٌٍُِ]$', re.sub('[ۖ-ۭ]', '', w)) and False):
         return None, 'a follower / predicate office on a word that does not show a noun (no case stated)'
     return cl, None
+
+# ── the generic extractor: the author's running text → claims anchored on the words of the locus it speaks of ───────────────────
+FUNC = {'هو', 'هي', 'هم', 'هما', 'هن', 'انت', 'انا', 'نحن', 'هذا', 'هذه', 'ذلك', 'تلك', 'ما', 'من', 'الذي', 'التي', 'الذين', 'في', 'علي', 'الي', 'عن', 'لا', 'ان', 'او', 'ثم', 'بل', 'قد', 'لم', 'لن', 'كل', 'بعض', 'غير',
+        'مثل', 'اي', 'كان', 'ليس', 'قال', 'قوله', 'اذا', 'اذ', 'لو', 'حتي', 'هل', 'الا', 'انما', 'له', 'به', 'فيه', 'عليه', 'منه', 'الله', 'ذا', 'كما', 'هنا', 'هاهنا', 'ههنا', 'يكون', 'تكون', 'الاول', 'الثاني', 'الاخر', 'واحد',
+        'الخبر', 'المبتدا', 'الفاعل', 'المفعول', 'الحال', 'الجمله', 'الفعل', 'الاسم', 'الحرف', 'الضمير', 'الهاء', 'الكاف', 'الياء', 'الواو', 'الالف', 'اللام', 'الباء', 'التاء', 'النون', 'الميم', 'الفاء', 'الهمزه', 'الظرف', 'المصدر',
+        'اسم', 'فعل', 'حرف', 'جمله', 'كلمه', 'لفظ', 'قول', 'معني', 'معناه', 'معناها', 'تقديره', 'نحو', 'مثله', 'وجه', 'الجار', 'المجرور', 'العامل', 'التقدير', 'المعني', 'الكلام', 'اللفظ', 'الموضع', 'الصله', 'الموصول', 'العائد', 'المضاف', 'الصفه', 'النعت', 'البدل', 'الجواب', 'الشرط', 'القول', 'الوجه', 'الرفع', 'النصب', 'الجر', 'هاء'}
+LEADOK = {'في', 'موضع', 'موضعه', 'موضعها', 'محل', 'هو', 'هي', 'هنا', 'ههنا', 'هاهنا', 'ايضا', 'بالرفع', 'بالنصب', 'بالجر', 'بالخفض', 'مرفوع', 'منصوب', 'مجرور', 'مرفوعه', 'منصوبه', 'رفع', 'نصب', 'جر', 'خفض', 'علي', 'انه', 'انها',
+          'لانه', 'لانها', 'يكون', 'تكون', 'ان', 'وهو', 'وهي', 'فهو', 'فهي', 'ف', 'اسم', 'هذا', 'ايضا'}
+QTOK = re.compile(r'«([^«»]*)»|([^\s«»]+)')
+def tokens(text):
+    """→ [(kind 'q' | 'w', text, start, end)] — a quote «…» is one token"""
+    return [('q' if m.group(1) is not None else 'w', m.group(1) if m.group(1) is not None else m.group(2), m.start(), m.end()) for m in QTOK.finditer(text)]
+def strip_cl(x):
+    """a word without the conjunction it is joined to in the author's prose («وموسى» → موسى)"""
+    b = letters(x)
+    return b[1:] if len(b) > 3 and b[0] in 'وف' else b
+EXACT = [False]      # the ḥadīth parsers set this: outside the muṣḥaf a word is compared by its letters, not by its skeleton
+def find_in(base_l, sub, also_prefix=True):
+    """the places a named word stands in the locus (letters; without the alif the muṣḥaf drops; without the word's own prefix)"""
+    s = letters(sub); hits = [i for i, x in enumerate(base_l) if (x == s if EXACT[0] else same_word(x, s))]
+    if not hits and also_prefix and len(s) >= 3:
+        hits = [i for i, x in enumerate(base_l) if x.endswith(s) and x[:len(x) - len(s)] in ('و', 'ف', 'ب', 'ل', 'ك', 'ال', 'وال', 'فال', 'بال', 'لل', 'ول', 'فل', 'وب', 'فب', 'ولل', 'كال')]
+    return hits
+def extract_claims(text, base_l, strict_plain=True):
+    """→ [(index in the locus, claim dict, offset in text)]. A claim is taken where the author names a word of the locus — quoted
+    «كلمة», or bare «وكلمة» — and states its office in the very next words. The word must stand ONCE in the locus."""
+    T = tokens(text); out = []; used = set()
+    OPEN = {'و', 'ف', 'ان', 'فان', 'وان', 'قوله', 'وقوله', 'اما', 'واما', 'فاما', 'ترفع', 'تنصب', 'رفع', 'نصب', 'ورفع', 'ونصب', 'يكون', 'تكون', 'جعل', 'تجعل', 'وجعل', 'فيكون', 'في'}
+    for j, (k, x, a, b) in enumerate(T):
+        if k == 'q':
+            ws = x.split()
+            if len(ws) == 2:                                        # «صلاةَ أحدكم» مفعول ومضاف إليه: the first word's office, the second its muḍāf ilayh
+                rest2 = text[b:b + 120]; m2 = re.match(r'^\s*:?\s*(.{2,40}?)\s+و(?:ال)?مضاف (?:اليه|إليه)', bare(rest2))
+                cl2 = read_claim(m2.group(1), whole=m2.group(0), maxw=6) if m2 else None
+                if cl2 and cl2['cls'] == 'noun' and cl2['at'] == 0:
+                    L2 = [letters(w) for w in ws]; at2 = [i for i in range(len(base_l) - 1) if base_l[i] == L2[0] and base_l[i + 1] == L2[1]]
+                    if len(at2) == 1:
+                        cl2['named'] = 'quoted'; cl2['phrase'] = '«%s» %s' % (x, re.sub(r'\s+', ' ', rest2[:len(m2.group(0)) + 8]).strip(' :،.')); out.append((at2[0], cl2, a))
+                        out.append((at2[0] + 1, {'cls': 'noun', 'role': 'mudafIlayh', 'at': 0, 'pre': '', 'named': 'quoted', 'phrase': cl2['phrase']}, a))
+                continue
+            if len(ws) != 1: continue
+            sub = ws[0]
+        else:
+            sub = x.strip('،.؛:()[]"\'')
+            sl = strip_cl(sub)
+            if len(sl) < 3 or sl in FUNC or letters(sub) in FUNC: continue
+            # a bare word is the subject of a statement only where a statement can begin: joined to «و / ف», after a stop, a quotation or an opener
+            pk, px = (T[j - 1][0], T[j - 1][1]) if j else ('q', '')
+            if not (letters(sub)[:1] in 'وف' and letters(sub) != sl or j == 0 or pk == 'q' or re.search(r'[.،:؛]$', px) or letters(px) in OPEN): continue
+        rest = text[b:b + 220]
+        # the statement runs to the next sentence end; the head must be at the very start (a few carrier words allowed)
+        rb = re.sub(r'\s+', ' ', H(rest)).strip(' :،')
+        if not rb: continue
+        cl = read_claim(rest, whole=re.split(r'[.؛]', rest)[0][:200], maxw=10, before=text[max(0, a - 200):a])
+        if not cl: continue
+        if re.search('[،,]', cl['pre']): continue                   # the office belongs to what stands after the comma, not to this word
+        pre = [w for w in re.sub('[^ء-ي ]', ' ', cl['pre']).split()]
+        if any(w not in LEADOK for w in pre) or len(pre) > 4: continue
+        if cl.get('role') == 'tawkid':                             # «توكيد لـ…»: the word it emphasises must itself stand in the locus (not «تأكيد للنفي», «للشمول»)
+            m = re.search(r'(?:توكيد|تاكيد) ل(?:ل)?«?\s*([ء-ي]+)', H(cl['phrase']))
+            if not (m and (find_in(base_l, m.group(1)) or find_in(base_l, 'ال' + m.group(1)))) and not re.search('علي (?:ال)?(?:توكيد|تاكيد)', H(cl['phrase'])): continue
+        if k == 'w' and strict_plain and len(pre) > 1: continue
+        hits = find_in(base_l, sub if k == 'q' else (sub if find_in(base_l, sub, False) else strip_cl(sub)))
+        if k == 'w' and not hits: hits = find_in(base_l, strip_cl(sub))
+        if len(hits) != 1: continue
+        if (hits[0], cl.get('role') or cl['cls']) in used: continue
+        used.add((hits[0], cl.get('role') or cl['cls']))
+        cl['named'] = 'quoted' if k == 'q' else 'bare'; cl['phrase'] = (('«%s» ' % x) if k == 'q' else x + ' ') + cl['phrase']
+        out.append((hits[0], cl, a))
+    # one word, two different offices in one locus text → the book gives two analyses: both marked alt
+    by = collections.defaultdict(set)
+    for i, cl, a in out: by[i].add(cl.get('role') or cl['cls'])
+    for i, cl, a in out:
+        if len(by[i]) > 1: cl['alt'] = True
+    return out
+
+def gate_llm(claim, w, prev=None):
+    """the gate for a label the LLM read: as `gate`, but «جر ب…» need not name its governor in the phrase (the model read the sentence)"""
+    cl = dict(claim)
+    if cl['cls'] == 'noun' and cl.get('role') == 'majrur':
+        if prep_pron(w) or prep_prefixed(w) or (prev is not None and letters(prev) in ('من', 'في', 'عن', 'علي', 'الي', 'حتي', 'رب', 'مذ', 'منذ')) or re.match(r'^[وف]?[بلك]', letters(w)): 
+            return cl, None
+        return None, 'majrur on a word with no jarr letter before it'
+    return gate(cl, w, prev)

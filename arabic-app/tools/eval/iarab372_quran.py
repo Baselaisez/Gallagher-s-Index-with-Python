@@ -165,6 +165,71 @@ def parse_khalawayh(D, index, V, tier, names, trace=False):
                 if q >= 0: take(q, text, head_whole(text))
     st['pages'] = len(pages)
     return out, st
+# ── the prose books (Makkī, al-ʿUkbarī, al-Naḥḥās, al-Samīn): «قوله تعالى (…)» opens a passage on some words of a verse; the statements
+#    name the verse's words — quoted or bare — and state their office in the next words ────────────────────────────────────────────────
+QAWL = re.compile(r'(?:قوله|وقوله|فقوله|قال|وقال|قول الله)\s*(?:تعالي|عز وجل|سبحانه|جل وعز|جل ذكره|تبارك وتعالي|عز اسمه|جل ثناؤه)?\s*[:،]?\s*$')
+def parse_prose(book, D, index, V, tier, names, trace=False, pages_only=None):
+    out = []; st = collections.Counter(); shamela = BOOKS[book]
+    toc = {}
+    for p, n, t in toc_suras(index, shamela, names):
+        if n and n not in toc.values(): toc.setdefault(p, []).append(n)
+    pages = sorted(int(m.group(1)) for f in os.listdir(D) for m in [re.match(r'p(\d+)\.html$', f)] if m)
+    if pages_only: pages = [p for p in pages if p in pages_only]
+    S = None; entry = None; entries = []
+    def close():
+        nonlocal entry
+        if entry and entry['text'].strip(): entries.append(entry)
+        entry = None
+    for p in pages:
+        ppage, paras = C.load_page(os.path.join(D, 'p%d.html' % p))
+        due = list(toc.get(p, []))
+        if due and not any('سور' in H(''.join(x for k, x in para)) and len(''.join(x for k, x in para)) < 90 for para in paras):
+            close(); S = Sura(due[-1], V); due = []; st['sūras opened at a page top'] += 1
+        for para in paras:
+            flat = ''.join(x for k, x in para)
+            if due and len(flat) < 90 and 'سور' in H(flat):
+                close(); S = Sura(due.pop(0), V); st['sūra headings in the text'] += 1; continue
+            if S is None: continue
+            acc = ''
+            for k, x in para:
+                if k in ('e', 'c4', 'n'): continue
+                if k in ('c1', 'c2', 'c3'):
+                    q = re.sub(r'\[[^\]]*\]|\([٠-٩]+\)', ' ', x).strip(' "«»(){}:'); hw = C.lw(q)
+                    if not hw: continue
+                    is_head = bool(QAWL.search(H(acc)[-40:])) or (not acc.strip() and len(hw) >= 2)
+                    if is_head:
+                        at = S.find(hw, ahead=700 if len(hw) >= 3 else 250 if len(hw) == 2 else 60, back=30 if len(hw) >= 2 else 6)
+                        if at < 0 and len(hw) > 4: at = S.find(hw[:4], ahead=700, back=30)      # a long quotation with a word the edition writes otherwise
+                        if at >= 0:
+                            close(); S.ptr = at; a0 = S.W[at][0]
+                            entry = {'page': p, 'ppage': ppage, 'sura': S.n, 'ayas': sorted({S.W[at + j][0] for j in range(min(len(hw), len(S.W) - at))}), 'text': '', 'S': S}
+                            st['heads aligned'] += 1; acc += ' «' + q + '» '
+                            if len(hw) == 1: entry['text'] += ' «' + q + '» '
+                            continue
+                        st['heads not aligned'] += 1
+                        if trace and st['heads not aligned'] % 9 == 0: print('UNALIGNED', S.n, p, q[:50], '| ptr', [w[2] for w in S.W[S.ptr:S.ptr + 4]])
+                    piece = (' ﴿' + q + '﴾ ') if (len(hw) > 3) else (' «' + q + '» ')
+                    acc += piece
+                    if entry is not None: entry['text'] += piece
+                else:
+                    acc += x
+                    if entry is not None: entry['text'] += x
+            if entry is not None: entry['text'] += '\n'
+    close()
+    for e in entries:
+        S = e['S']; idx = [j for j, w in enumerate(S.W) if w[0] in e['ayas']]
+        if not idx: continue
+        base_l = [S.W[j][3] for j in idx]; st['passages'] += 1
+        for i, cl, a in C.extract_claims(e['text'][:6000], base_l):
+            st['statements read'] += 1
+            emit(out, st, book, e['page'], e['ppage'], S, idx[i], cl)
+    st['pages'] = len(pages)
+    return out, st
+def parse_makki(*a, **k): return parse_prose('makki', *a, **k)
+def parse_tibyan(*a, **k): return parse_prose('tibyan', *a, **k)
+def parse_nahhas(*a, **k): return parse_prose('nahhas', *a, **k)
+def parse_durr(*a, **k): return parse_prose('durr', *a, **k)
+
 def head_whole(text):
     """what is searched for a hedge: the statement's first two sentences (later sentences are lexicon and readings of other things)"""
     return ' '.join(re.split(r'[.؛]', text)[:2])[:300]
