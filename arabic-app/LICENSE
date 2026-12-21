@@ -1,0 +1,35 @@
+Qissa — the Arabic graded reader (arabic-app/)
+
+Copyright © 2026 Mehmet Beyazıt Mete. All rights reserved.
+
+No licence is granted. You may not copy, modify, distribute, publish, sell or
+otherwise use the code, the data or the content of this repository, in whole or
+in part — including to build another product or to train a model — except as
+the owner permits in writing.
+
+This covers the application and its build tools; the grammar, ṣarf, vowelling
+and other engines and their rules; the trained models; the word-by-word
+analysis of the texts (iʿrāb, vowelling, glossaries, reason chains); the
+courses, lessons, explanations and translations in Turkish and English; the
+illustrations; and the selection and arrangement of the content. Reading the
+repository, or running the published app as a learner, grants no right beyond
+that.
+
+The classical Arabic source texts are public-domain works of their authors;
+their selection, vowelling, analysis, engines and translations here are the
+owner's. Printed and digital editions quoted as sources remain under their
+publishers' terms.
+
+Not claimed — third-party work keeps its own licence:
+  - FSRS-4.5 default weights (the flashcard review schedule), from the
+    open-spaced-repetition project, MIT licence.
+  - The Android app's shell: Capacitor and @capacitor-community/text-to-speech
+    (MIT licence) and the Android / AndroidX libraries they bring (Apache-2.0).
+  - Build and test tools that are not shipped in the app (for example terser,
+    BSD-2-Clause; playwright-core, Apache-2.0; eSpeak NG, GPL-3.0-or-later,
+    run as a separate program when the app's voice is rendered): their own
+    licences, as listed in package.json / package-lock.json.
+  - Anything else in this repository that names its own licence or source.
+
+See also COPYRIGHT.md. Permission requests: through the repository owner's
+GitHub account, baselaisez.
