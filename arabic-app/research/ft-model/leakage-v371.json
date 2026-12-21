@@ -1,5 +1,5 @@
 {
- "made": "2026-12-21T12:41:53Z",
+ "made": "2026-12-21T13:12:52Z",
  "wall": {
   "owner test records": 60,
   "owner dev-slice records": 45,
@@ -18,6 +18,8 @@
    "words": 94390,
    "words with an ending": 94331,
    "words with a role": 90106,
+   "words with a case": 76414,
+   "words with letter marks (diac)": 94379,
    "dropped: DEV (typed_sentences) · six words": 24,
    "dropped: DEV (roles_dev) · six words": 50,
    "dropped: QURAN-RETIRED sūra · six words": 77,
@@ -38,6 +40,8 @@
    "words": 41339,
    "words with an ending": 39653,
    "words with a role": 34824,
+   "words with a case": 23313,
+   "words with letter marks (diac)": 40041,
    "dropped: DEV (roles_dev) · same text": 12,
    "dropped: QURAN-RETIRED sūra · six words": 144,
    "dropped: DEV (typed_sentences) · holds a whole short item": 42,
@@ -57,8 +61,10 @@
    "items": 295,
    "kept": 289,
    "words": 6091,
-   "words with an ending": 6007,
+   "words with an ending": 6020,
    "words with a role": 6054,
+   "words with a case": 4738,
+   "words with letter marks (diac)": 6056,
    "dropped: DEV (devside_vowel) · same text": 1,
    "dropped: TEST (owner) · six words": 1,
    "dropped: DEV (devside_vowel) · six words": 1,
@@ -72,6 +78,8 @@
    "words": 7278,
    "words with an ending": 0,
    "words with a role": 756,
+   "words with a case": 233,
+   "words with letter marks (diac)": 0,
    "dropped: DEV (typed_sentences) · six words": 9,
    "dropped: QURAN-RETIRED sūra · six words": 38,
    "dropped: DEV (roles_dev) · six words": 14,
@@ -86,7 +94,9 @@
    "kept": 454,
    "words": 5888,
    "words with an ending": 381,
-   "words with a role": 591
+   "words with a role": 591,
+   "words with a case": 55,
+   "words with letter marks (diac)": 382
   },
   "tashkeela": {
    "items": 0,
@@ -1026,13 +1036,13 @@
   "ibare": {
    "train records": 70,
    "train words": 1471,
-   "train endings": 1447,
+   "train endings": 1460,
    "dev records": 15,
    "dev words": 292,
    "dev endings": 291,
    "test records": 15,
    "test words": 276,
-   "test endings": 273
+   "test endings": 276
   },
   "kanal": {
    "train records": 68,
@@ -1058,6 +1068,9 @@
   }
  },
  "guards": {
+  "owner: «vowelled» not taken (unruled)": 2,
+  "owner: «role» not taken (unruled)": 1,
+  "owner: «case» not taken (unruled)": 1,
   "owner: «no mark» not taken from a half-vowelled typed word": 7,
   "owner-dev: «no mark» not taken from a half-vowelled typed word": 1
  }

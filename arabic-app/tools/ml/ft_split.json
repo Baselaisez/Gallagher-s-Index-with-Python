@@ -1,7 +1,7 @@
 {
  "_": "v371-M — the split of the app's own fine-tuned model (tools/ml/ft_data.py build). TRAIN: the shelf, the role corpus' TRAIN sūras (roles_split.json), the owner's TRAIN records less the DEV slice, a Tashkeela sample of the TRAIN books (corpus_split.json). DEV: typed_sentences (vowelled gold), devside_vowel, roles_dev (graded verses), the owner DEV slice. TEST: the owner's TEST records. The locked sets are not opened; the retired role set (v371-R) is no source.",
  "seed": "v371-M",
- "commit_page_bytes": 97282664,
+ "commit_page_bytes": 97282783,
  "end_classes": [
   "a",
   "u",
@@ -153,13 +153,13 @@
   "ibare": {
    "train records": 70,
    "train words": 1471,
-   "train endings": 1447,
+   "train endings": 1460,
    "dev records": 15,
    "dev words": 292,
    "dev endings": 291,
    "test records": 15,
    "test words": 276,
-   "test endings": 273
+   "test endings": 276
   },
   "kanal": {
    "train records": 68,
@@ -187,7 +187,7 @@
  "second_check": null,
  "files": {
   "train": {
-   "sha256": "769da9db5774890727d87fc8dc7d3864222da5d5d31405150c2920d084d72bd9",
+   "sha256": "0dc2fa6dfe75b7e2dc5263d1f331c794422ca1310db0bf94dfba1ed2e049c9b2",
    "rows": 12592,
    "by_source": {
     "iarab-hadith": {
@@ -205,7 +205,7 @@
     "owner": {
      "rows": 289,
      "words": 6091,
-     "endings": 6007,
+     "endings": 6020,
      "roles": 6054
     },
     "quran-roles": {
@@ -223,7 +223,7 @@
    }
   },
   "dev": {
-   "sha256": "e337375532f7d971e497c1c93d307e2234d539e653b994de361cb6681c9694a6",
+   "sha256": "3a6ed664d6b7f4c512fd552151428c15d7116c442f2a5e4cc02b8735f6cdcceb",
    "rows": 4327,
    "by_source": {
     "dev-iarab-hadith": {
@@ -260,32 +260,32 @@
      "rows": 45,
      "words": 980,
      "endings": 969,
-     "roles": 972
+     "roles": 973
     }
    }
   },
   "test": {
-   "sha256": "c03ed49d1557f786642fb617384bd8877070f9178dc7efc6924212ddca6cff50",
+   "sha256": "f6c9db08dec7a13a64e6aaf186cdeb0957373f526400963772a357e28438e1d0",
    "rows": 60,
    "by_source": {
     "owner-test": {
      "rows": 60,
      "words": 1191,
-     "endings": 1178,
-     "roles": 1184
+     "endings": 1181,
+     "roles": 1185
     }
    }
   }
  },
  "train_end_classes": {
-  "a": 34032,
+  "a": 34036,
   "-": 27053,
-  "i": 26042,
-  "u": 21938,
-  "o": 14291,
-  "an": 6336,
-  "in": 5373,
-  "un": 5307
+  "i": 26041,
+  "u": 21943,
+  "o": 14292,
+  "an": 6338,
+  "in": 5374,
+  "un": 5308
  },
  "train_roles": {
   "verb": 27713,
@@ -293,11 +293,11 @@
   "majrur": 17806,
   "mudafIlayh": 11232,
   "maful": 6975,
-  "mubtada": 6944,
+  "mubtada": 6943,
   "atf": 6896,
   "fail": 5522,
   "khabar": 5498,
-  "nat": 4471,
+  "nat": 4472,
   "zarf": 3945,
   "ismKana": 1409,
   "ismInna": 1367,
