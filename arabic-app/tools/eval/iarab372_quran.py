@@ -72,6 +72,11 @@ class Sura:
 
 def emit(out, st, book, page, ppage, S, idx, claim, how='rule'):
     a, i, w, _ = S.W[idx]; prev = S.W[idx - 1][2] if idx > 0 and S.W[idx - 1][0] == a else None
+    sj = claim.get('subj') or ''
+    if sj and len(letters(sj)) <= 3:                              # «مَنْ» is not the verse's «مِنْ»: where both write the first vowel, it must be the same
+        v1 = re.match('^[وف]?[َُِ]?[ء-ي]([َُِ])', re.sub('[ۖ-ۭ]', '', sj) if letters(sj) == letters(w) else re.sub('^[وف][َُِ]?', '', re.sub('[ۖ-ۭ]', '', sj)))
+        v2 = re.match('^[ء-ي]([َُِ])', re.sub('^[وف][َُِ]?', '', re.sub('[ۖ-ۭ]', '', w)) if letters(sj) != letters(w) else re.sub('[ۖ-ۭ]', '', w))
+        if v1 and v2 and v1.group(1) != v2.group(1): st['gate: the named word is vowelled otherwise than the verse\'s word'] += 1; return
     cl, why = C.gate(claim, w, prev)
     if cl is None: st['gate: ' + why] += 1; return
     r = {'book': book, 'shamela': BOOKS[book], 'page': page, 'ppage': ppage, 'sura': S.n, 'aya': a, 'i': i, 'w': w, 'cls': cl['cls']}
@@ -227,7 +232,50 @@ def parse_prose(book, D, index, V, tier, names, trace=False, pages_only=None):
     return out, st
 def parse_makki(*a, **k): return parse_prose('makki', *a, **k)
 def parse_tibyan(*a, **k): return parse_prose('tibyan', *a, **k)
-def parse_nahhas(*a, **k): return parse_prose('nahhas', *a, **k)
+HARAKA = re.compile('[ً-ْٰ]')
+def vowelled(tok):
+    """a token the edition prints with its vowels (the verse's own words inside al-Naḥḥās's running text)"""
+    b = letters(tok); h = len(HARAKA.findall(tok))
+    return len(b) >= 1 and h >= max(1, (len(b) + 1) // 3) and (h >= 2 or len(b) <= 2)
+def parse_nahhas(D, index, V, tier, names, trace=False, pages_only=None):
+    """al-Naḥḥās (the DKI edition): the editor's locator «[[سورة البقرة (٢) : آية ٤]]» names the verse (a locus only), the verse is printed,
+    then the author's text runs with the verse's words inline, VOWELLED, each followed by what he says of it («الصَّلاةَ منصوبة بيقيمون»).
+    A single vowelled word of the verse is the subject of the statement that follows it; a run of several is a quotation."""
+    out = []; st = collections.Counter(); pages = sorted(int(m.group(1)) for f in os.listdir(D) for m in [re.match(r'p(\d+)\.html$', f)] if m)
+    if pages_only: pages = [p for p in pages if p in pages_only]
+    S = {}; loc = None; entries = []; cur = None
+    for p in pages:
+        ppage, paras = C.load_page(os.path.join(D, 'p%d.html' % p))
+        for para in paras:
+            flat = ''.join(x for k, x in para); hb = H(flat).translate(C.AD)
+            m = re.search(r'سوره [ء-ي ]+?\(?\s*(\d+)\s*\)?\s*:\s*(?:ايه|الايات)\s*(\d+)(?:\s*(?:الي|-)\s*(\d+))?', hb)
+            if m and flat.strip().startswith('[['):
+                s_, a0, a1 = int(m.group(1)), int(m.group(2)), int(m.group(3) or m.group(2))
+                ayas = [a for a in range(a0, a1 + 1) if (s_, a) in V]
+                loc = (s_, ayas) if ayas and s_ in tier else None; cur = None; st['locators'] += 1
+                if loc: cur = {'page': p, 'ppage': ppage, 'sura': s_, 'ayas': ayas, 'text': ''}; entries.append(cur)
+                continue
+            if cur is None: continue
+            base = [w for a in cur['ayas'] for w in V[(cur['sura'], a)]['l']]
+            text = ''.join(x if k in ('t', 'c5') else (' «' + x.strip(' «»"()') + '» ' if (k in ('c1', 'c2') and len(x.split()) <= 2 and not re.match(r'^[«(]?\s*[٠-٩]+', x)) else ' ') for k, x in para if k not in ('e', 'c4', 'n'))
+            toks = text.split(); marks = [vowelled(t) and any(C.same_word(letters(t), b) for b in base) for t in toks]
+            if sum(marks) >= max(4, 0.8 * len(toks)): continue        # the verse itself, printed before the commentary
+            o = []; i = 0
+            while i < len(toks):
+                if marks[i]:
+                    j = i
+                    while j < len(toks) and marks[j]: j += 1
+                    run = toks[i:j]; o.append('«' + run[0] + '»' if len(run) == 1 else '﴿' + ' '.join(run) + '﴾'); i = j
+                else: o.append(toks[i]); i += 1
+            cur['text'] += ' '.join(o) + '\n'
+    for e in entries:
+        Sx = S.setdefault(e['sura'], Sura(e['sura'], V)); idx = [j for j, w in enumerate(Sx.W) if w[0] in e['ayas']]
+        if not idx or not e['text'].strip(): continue
+        base_l = [Sx.W[j][3] for j in idx]; st['passages'] += 1
+        for i, cl, a in C.extract_claims(e['text'][:8000], base_l):
+            st['statements read'] += 1; emit(out, st, 'nahhas', e['page'], e['ppage'], Sx, idx[i], cl)
+    st['pages'] = len(pages)
+    return out, st
 def parse_durr(*a, **k): return parse_prose('durr', *a, **k)
 
 def head_whole(text):

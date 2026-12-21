@@ -12,6 +12,9 @@ A word's LABEL (cls / role / case) is set only where the books' clean statements
 same office. Where two books name different offices the word carries NO label — both statements stay in `src` and the word is listed
 for the teacher. A statement marked `alt` (two analyses, another reading, a hedge) is kept in `src` and never makes a label.
 An unlabelled word is simply absent from `words`: partial labels, never a guess.
+The CLASS gate: a statement is dropped where its class (noun / verb / particle) differs from the class the role corpus in use gives
+the word — a noun's office said of a verb is a clause's office, and a mismatch mostly means a statement set on the wrong word. Only the
+class is compared; no label comes from that book.
 The RETIRED sūras are the Qurʾān part of the locked VOWELLING set (roles_split.json → vowel_locked): their file is a development set
 for ROLES only; it is no source of the model (tools/ml/ft_data.py leaves it out).
 The owner's own iʿrāb passages (research/owner-sentences): his TEST passages wall this corpus BY MACHINE — a statement read from the
@@ -36,6 +39,15 @@ def main():
     for r in rows:
         if (r['shamela'], r['page']) in near or (r['shamela'], r['sura'], r['aya']) in hit_verse: st['dropped: the owner\'s TEST passage is on this page / verse of this book'] += 1; continue
         keep.append(r)
+    # the CLASS gate: where the role corpus in use (Shamela 86) calls the word a verb or a particle and the classical statement gives it a
+    # noun's office (or the reverse), the statement speaks of a clause or stands on the wrong word — dropped. Only the CLASS is compared;
+    # no label is taken from that book, and a word it does not label is not gated.
+    keep2 = []
+    for r in keep:
+        g = V[(r['sura'], r['aya'])]['g86'][r['i']]
+        if g.get('cls') and g['cls'] != r['cls'] and not ('--no-class-gate' in a): st['dropped by the class gate (noun / verb / particle differs from the role corpus)'] += 1; continue
+        keep2.append(r)
+    keep = keep2
     by = collections.defaultdict(list)
     for r in keep: by[(r['sura'], r['aya'], r['i'])].append(r)
     verses = collections.defaultdict(dict); dis = []; pair = collections.Counter(); agree86 = collections.Counter()
