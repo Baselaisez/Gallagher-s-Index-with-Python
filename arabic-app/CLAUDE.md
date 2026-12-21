@@ -22010,3 +22010,42 @@ ships (its weights, trained on all roots in the seed-7 order) is unchanged; only
   voice sample, i18n, canon, inventory `--files-only` — all rc 0; `local_gate.sh --quick` OK. Smoke subset (`SMOKE_ONLY`, the five checks that
   read `BabModel` / `BAB_MODEL`: «the learned layer…», «the badiʿ panels in the sheet…», «v334-C — Learning lab», «v368-ML», «v371-S — the
   Lāmiyya's rules»): 5 / 5 PASS (95 s); the locked checks not run, never in the pattern.
+
+## v372-FT — the model's round 2 (2026-12-21)
+
+Code for the owner's next Colab run, proven here on a CPU with TOY models only (a few steps): no figure below is a trained model's
+accuracy. Report `research/ft-model/v372-ft-round2.txt` (the rules, every proof, the sizes); scratch `…/scratchpad/ft/PROGRESS.md` is the
+trace. Nothing is wired into the app; no weight file is in the repository; the owner's TEST records were not read (`build --no-test-out`
+writes no test.jsonl); the locked sets were not opened.
+- **Fixes in `ft_train.py`:** model.pt names the base it was trained from (was fixed text); the checkpoint keeps the GradScaler, the
+  python / numpy / torch / CUDA RNG states and the position in the epoch (proof: stop after 4 steps + the same line = 8 steps straight,
+  every weight equal); a window with no label is left out and a label-less batch makes no optimizer or scheduler step; the step kept is
+  chosen by a pre-registered weighted macro over every trained head (R1: end 1 · role 0.5 · case 0.25 · diac 0.5, written in args.json).
+  `ensure_base`: a hub name works (the hub's pre-zip weights are re-saved as safetensors; Xet disabled — its host is blocked here).
+- **New heads, masked multi-task:** CASE (9: marfu … mabni:<place>) and DIAC — one class per letter (18: the ḥarakāt, sukūn, shadda +
+  ḥaraka, tanwīn, the dagger alif) from the letters, the sub-token holding each, and the word vector (three residual 1-D convolutions).
+  `ft_data.py` writes `case`, `diac` (per letter; an unwritten mark is null, «-» only in a word whose every needed mark is written),
+  `ship` and `teach`: the Qurʾān verses teach end + diac only (their roles / cases are a book in copyright — what --role-sources did).
+  `ft_eval.py` scores the whole word by the diac head (ranking the engine's candidates, and alone) and the case; with the gold letters as
+  «predictions» the ranking reaches the offered ceiling — the scoring is aligned with the whole-word comparison.
+- **Calibration** (`ft_calib.py`, no torch): one temperature per head on DEV half A, ECE before / after on half B; `ft_eval.py` reads
+  calibrated probabilities and freezes τ, θ, **τ_role** (the model may overrule a non-certain engine role) and **τ_word** in frozen.json.
+- **Seeds:** `ft_train.py seeds` → mean ± sd per DEV source and head, the kept run (R2), the curves.
+- **Students** (`ft_distill.py`; logits at T 2 + hidden states + gold): s4 (layers 2,5,8,11; FFN 1,536; word-piece rank 128; 23.9 M)
+  and s6 (layers 1,3,5,7,9,11; FFN 896 — amended from 1,024, whose file was 30.23 MB; 27.5 M). int8 per channel: **s4 25.35 MB, 4.0 ms a
+  sentence; s6 29.05 MB, 6.9 ms** (one native thread; the teacher 109.8 MB, 11.8 ms). `ft_export.py` exports all four heads, adds
+  weight-only `w4` / `w8` (MatMulNBits) and writes the web trial folder.
+- **Web trial** (`tools/ml/web/`: index.html, ft_web.js, web_trial.js; NOT the app's page; **onnxruntime-web 1.31.1 pinned**, WASM, one
+  thread, loaded on demand), 200 DEV rows in headless Chromium: the JavaScript windows = Python's 200 / 200. s4 int8pc: top class equal on
+  99.71 % (end) · 99.24 (role) · 100 (case) · 99.77 (diac letters), max |Δp| 0.020 — the 8-bit kernels round activations a little
+  differently in WASM; 22 ms a sentence; load 0.6 s; 44 MB to download (27 MB gzip); renderer 201 → 421 MB. s4 **w4 is EQUAL** on every
+  word, head and letter (max |Δp| 1.2e-6), 16.3 MB, but 76 ms a sentence. Which file ships waits for a trained model's fidelity figures.
+- **Plug sources** (`build --plug F.jsonl`: a `_meta` line — source, licence, ship, teach, split — then records with partial labels):
+  no other file changes; a non-shippable plug stays out of the main bundle, and a main bundle refuses any GPL row (`--experiment` allows).
+- **The Colab project** (`tools/ml/colab/`: train_v2 · distill · export_onnx · README in Turkish and English): Drive persistence, resume,
+  a GPU check first, a TEST guard in every notebook (proven to refuse a planted TEST row). The owner uploads `qissa_ft_bundle_v372.zip`
+  (2.92 MB, built here, in scratch) and sends back three zips. `tools/ml/ft_colab.ipynb` (round 1) is kept as it was.
+- **Gate:** `python3 -m unittest discover -s tools/ml/tests` (11 torch-free tests: the diac labels, plugs, calibration, the diac ranking,
+  the JavaScript tokenizer against Python's) is now a step of `tools/local_gate.sh` and of CI.
+- **Only Colab can settle:** the heads' accuracy (above all the whole-word vowelling), seed spread, calibration of a trained model,
+  τ_role / τ_word, the students' agreement and accuracy, int8pc against w4 on a trained model; then ONE read of fresh TEST records.

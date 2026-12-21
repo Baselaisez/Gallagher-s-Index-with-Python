@@ -1,0 +1,82 @@
+{
+ "exporter": "torch.onnx.export (TorchScript exporter), opset 17",
+ "onnxruntime": "1.32.0",
+ "torch": "2.16.0+cpu",
+ "threads": 1,
+ "sentences": 300,
+ "load_1min_start": 1.9,
+ "arch": {
+  "layers": 6,
+  "ffn": 1024,
+  "emb_rank": 128,
+  "keep": [
+   1,
+   3,
+   5,
+   7,
+   9,
+   11
+  ],
+  "name": "s6"
+ },
+ "params": 28650877,
+ "tasks": [
+  "end",
+  "role",
+  "case",
+  "diac"
+ ],
+ "words_per_sentence": 13.8,
+ "subtokens_per_sentence": 19.6,
+ "matmul_kept_float_in_head_variants": 14,
+ "matmul_in_graph": 55,
+ "variants": {
+  "float32": {
+   "file_MB": 114.77,
+   "gzip_MB": 106.39,
+   "ms_per_sentence_median": 15.69,
+   "ms_p90": 20.27,
+   "same_top_as_torch_pct": {
+    "end": 100.0,
+    "role": 100.0,
+    "case": 100.0,
+    "diac": 100.0
+   },
+   "ending_accuracy": 25.77,
+   "seconds_to_make": 0.2,
+   "load_1min": 1.6
+  },
+  "int8pc": {
+   "file_MB": 30.23,
+   "gzip_MB": 26.58,
+   "ms_per_sentence_median": 4.45,
+   "ms_p90": 6.49,
+   "same_top_as_torch_pct": {
+    "end": 95.534,
+    "role": 96.765,
+    "case": 96.789,
+    "diac": 98.859
+   },
+   "ending_accuracy": 25.52,
+   "seconds_to_make": 1.7,
+   "load_1min": 1.5
+  },
+  "w4": {
+   "file_MB": 19.37,
+   "gzip_MB": 17.97,
+   "ms_per_sentence_median": 14.15,
+   "ms_p90": 18.82,
+   "same_top_as_torch_pct": {
+    "end": 91.357,
+    "role": 92.033,
+    "case": 91.96,
+    "diac": 95.466
+   },
+   "ending_accuracy": 25.62,
+   "seconds_to_make": 0.3,
+   "load_1min": 1.5
+  }
+ },
+ "words_with_gold": 3997,
+ "torch_ending_accuracy": 25.77
+}

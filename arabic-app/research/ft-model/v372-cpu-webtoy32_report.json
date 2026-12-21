@@ -1,0 +1,117 @@
+{
+ "when": "2026-12-21T11:38:17.679Z",
+ "chromium": "158.0.8127.88",
+ "page_error": null,
+ "errors": [
+  "Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ],
+ "load": {
+  "ms_total": 844,
+  "ms_runtime_and_vocab": 22,
+  "ms_model_fetch": 228,
+  "ms_session_create": 595,
+  "model_bytes": 95796502,
+  "downloaded": [
+   {
+    "name": "ft_web.js",
+    "bytes": 6355
+   },
+   {
+    "name": "ort.wasm.min.js",
+    "bytes": 53796
+   },
+   {
+    "name": "vocab.txt",
+    "bytes": 304561
+   },
+   {
+    "name": "meta.json",
+    "bytes": 1280
+   },
+   {
+    "name": "model.onnx",
+    "bytes": 95796502
+   },
+   {
+    "name": "ort-wasm-simd-threaded.mjs",
+    "bytes": 24738
+   },
+   {
+    "name": "ort-wasm-simd-threaded.wasm",
+    "bytes": 14848852
+   }
+  ],
+  "ort_version": "1.31.1",
+  "heap_bytes": 100594397
+ },
+ "compare": {
+  "rows": 20,
+  "words": 223,
+  "windows_same": 20,
+  "windows": 20,
+  "top_same": {
+   "end": 223,
+   "role": 223,
+   "case": 223,
+   "diac": 950
+  },
+  "top_n": {
+   "end": 223,
+   "role": 223,
+   "case": 223,
+   "diac": 950
+  },
+  "max_abs_prob_diff": 8.873439273360262e-7,
+  "ms_per_sentence_median": 36.5,
+  "ms_p90": 88.2,
+  "equal": true,
+  "heap_bytes_after": 102686151
+ },
+ "download": {
+  "files": [
+   {
+    "url": "/ort/ort.wasm.min.js",
+    "bytes": 53796,
+    "gzip": 17171
+   },
+   {
+    "url": "/trial/vocab.txt",
+    "bytes": 304561,
+    "gzip": 110729
+   },
+   {
+    "url": "/trial/meta.json",
+    "bytes": 1280,
+    "gzip": 606
+   },
+   {
+    "url": "/trial/model.onnx",
+    "bytes": 95796502,
+    "gzip": 88729169
+   },
+   {
+    "url": "/ort/ort-wasm-simd-threaded.mjs",
+    "bytes": 24738,
+    "gzip": 9223
+   },
+   {
+    "url": "/ort/ort-wasm-simd-threaded.wasm",
+    "bytes": 14848852,
+    "gzip": 3836894
+   },
+   {
+    "url": "/trial/vectors.json",
+    "bytes": 293189,
+    "gzip": 90587
+   }
+  ],
+  "bytes": 111322918,
+  "gzip": 92794379,
+  "before_load_bytes": 0
+ },
+ "memory": {
+  "renderer_rss_before_load": 200843264,
+  "renderer_rss_after_200": 617537536,
+  "js_heap_after": 102686151
+ }
+}
