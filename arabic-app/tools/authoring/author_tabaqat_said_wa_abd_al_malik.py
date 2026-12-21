@@ -160,7 +160,7 @@ S1 = [
  [VERB("فَأَتَاهُ", "ata", "ma", g=["naqis-verbs", "mahmuz-verbs"], hid="هُوَ", ref=RS, enc="هُ", encref=AM, pre=("fa",)),
   VERB("فَأَخْبَرَهُ", "akhbara", "m", form="form-iv-verbs", hid="هُوَ", ref=RS, enc="هُ", encref=AM, pre=("fa",), p="،"),
   QALA_HID(AM, pre=("fa",)),
-  VERB("رَحِمَ", "rahima", "m", doer_after=True, note=(" — وَالْجُمْلَةُ خَبَرِيَّةٌ لَفْظًا دُعَائِيَّةٌ مَعْنًى، فِي مَحَلِّ نَصْبٍ مَقُولُ الْقَوْلِ", " — a statement in form, a prayer in sense; the clause is what is said, in the seat of nasb", " — lafzen haber, manen dua; cümle mekūlü'l-kavl, mahallen mansûb")),
+  VERB("رَحِمَ", "rahima", "m", doer_after=True, note=(" — وَالْجُمْلَةُ فِي مَحَلِّ نَصْبٍ مَقُولُ الْقَوْلِ، وَهِيَ دُعَاءٌ فِي صُورَةِ الْإِخْبَارِ", " — the clause is what is said, in the seat of nasb: a prayer in the form of a statement", " — cümle mekūlü'l-kavl, mahallen mansûb: haber kalıbında dua")),
   ALLAH_FAIL(), NOUN("أَبَا", "ab", "maful", sign="5", mudaf=True), NAME("مُحَمَّدٍ", "muhammad", "mi", note=(" — وَأَبُو مُحَمَّدٍ كُنْيَةُ سَعِيدٍ", " — Abū Muḥammad is Saʿīd's kunya", " — Ebû Muhammed, Saîd'in künyesidir"), p="،"),
   VERB("أَبَى", "aba", "ma", g=["naqis-verbs", "mahmuz-verbs"], hid="هُوَ", ref=SD),
   PART("إِلَّا", "illa", "أَدَاةُ حَصْرٍ لَا عَمَلَ لَهَا — وَالِاسْتِثْنَاءُ مُفَرَّغٌ لِأَنَّ «أَبَى» فِي مَعْنَى النَّفْيِ: لَمْ يُرِدْ إِلَّا صَلَابَةً.", "إِلَّا «but», governing nothing: the exception is emptied because «refused» has the sense of a negation («he would have only firmness»).",

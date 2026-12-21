@@ -82,7 +82,7 @@ S1 = [
   NOUN("هَالِكِهِ", "halik-perishing", "majr", by="عَلَى", enc="هِ", ref=("أَحَدٍ", "anyone", "kimse"), g=["ism-fail"], p=".")]),
  SEN(6, "Then ʿUmar said: May God have mercy on Zayd ibn al-Khaṭṭāb!", "Sonra Ömer dedi ki: Allah Zeyd b. el-Hattâb'a rahmet etsin!",
  [THUMMA(), QALA_AFTER(), NAME("عُمَرُ", "umar", "fail", dipt="adl", p=":"),
-  VERB("يَرْحَمُ", "rahima", "u", doer_after=True, note=(" — وَالْجُمْلَةُ خَبَرِيَّةٌ لَفْظًا دُعَائِيَّةٌ مَعْنًى، فِي مَحَلِّ نَصْبٍ مَقُولُ الْقَوْلِ", " — a statement in form, a prayer in sense; the clause is what is said, in the seat of nasb", " — lafzen haber, manen dua; cümle mekūlü'l-kavl, mahallen mansûb")),
+  VERB("يَرْحَمُ", "rahima", "u", doer_after=True, note=(" — وَالْجُمْلَةُ فِي مَحَلِّ نَصْبٍ مَقُولُ الْقَوْلِ، وَهِيَ دُعَاءٌ فِي صُورَةِ الْإِخْبَارِ", " — the clause is what is said, in the seat of nasb: a prayer in the form of a statement", " — cümle mekūlü'l-kavl, mahallen mansûb: haber kalıbında dua")),
   ALLAH_FAIL(), NAME("زَيْدَ", "zayd", "maful", note=NT), BN("nasb", ("زَيْدَ", "Zayd", "Zeyd")), KHATTAB(p="!")]),
  SEN(7, "I think that if I were able to make poetry, I would weep for him as you have wept for your brother.", "Sanırım şiir söyleyebilseydim, senin kardeşine ağladığın gibi ben de ona ağlardım.",
  [INNI(),
