@@ -1,0 +1,82 @@
+v372-LLM — the iʿrāb-line model's data (tools/llm/iarab_sft.py build), seed «v372-LLM» 
+THE SHELF: 136 packages, 130 story groups, 8138 sentences, 100624 words (content/samples; content/user-uploads not read)
+  review status of the packages: {'pending-scholarly-review': 136}
+ WALL 1 — the eval firewall (ft_data.build_wall of v371-M + fawaid_typed + roles371_open):
+  owner test records                                                         60
+  owner dev-slice records                                                    45
+  DEV typed records                                                        1245
+  DEV-side records                                                         2750
+  DEV role verses                                                          1136
+  verses of retired sūras (Tanzil)                                         1084
+  verses of dev sūras (Tanzil)                                             1139
+  owner train records (wall for outside corpora)                            295
+  fawaid_typed records                                                       36
+  roles371_open records                                                      47
+  dropped dev    DEV (roles_dev) · holds a whole short item               1
+  dropped dev    DEV (roles_dev) · six words                              4
+  dropped dev    QURAN-RETIRED sūra · six words                           1
+  dropped test   DEV (typed_sentences) · same text                        1
+  dropped test   DEV (typed_sentences) · six words                        2
+  dropped test   TEST (owner) · six words                                 2
+  dropped train  DEV (devside_vowel) · six words                          4
+  dropped train  DEV (fawaid_typed) · holds a whole short item            4
+  dropped train  DEV (owner slice) · six words                            1
+  dropped train  DEV (roles_dev) · holds a whole short item               6
+  dropped train  DEV (roles_dev) · same text                             14
+  dropped train  DEV (roles_dev) · six words                             46
+  dropped train  DEV (typed_sentences) · holds a whole short item        18
+  dropped train  DEV (typed_sentences) · six words                       22
+  dropped train  OWNER (train record) · six words                        10
+  dropped train  QURAN-DEV sūra · six words                               2
+  dropped train  QURAN-RETIRED sūra · holds a whole short item            1
+  dropped train  QURAN-RETIRED sūra · same text                          44
+  dropped train  QURAN-RETIRED sūra · six words                          76
+  dropped train  TEST (owner) · six words                                51
+ WALL 2 — five consecutive words shared between the sides (whole text for a sentence under five words):
+  dropped from dev   (shares with test)      9 sentences
+  dropped from train (shares with dev)     46 sentences
+  dropped from train (shares with test)      8 sentences
+ ROWS (one per word with an authored line):   sentences aligned with the engines' analysis: {"sentences with the engines' analysis aligned": 7765}
+  TRAIN thinned: a (word, line) pair kept at most 40 times — 76044 → 69064 rows
+ PROOF on the rows written: 5-grams train∩test 0 · train∩dev 0 · dev∩test 0; story groups shared between sides: 0
+ SIZES (task A — iʿrāb lines):
+  train  69064 rows · 5978 sentences ·  68 story groups · with engine analysis 100.0 %
+  dev     5853 rows ·  667 sentences ·  20 story groups · with engine analysis 100.0 %
+  test   10422 rows · 1120 sentences ·  42 story groups · with engine analysis 100.0 %
+  TEST story groups: al-abras-wa-al-aqra-wa-al-ama, al-amana-wa-al-khashaba, al-bukhari-fi-baghdad, al-ghazali-wa-al-uzla, al-rahma-bil-hayawan, bina-baghdad, fath-al-qustantiniyya, habil-wa-qabil, juha-wa-al-himar, jurayj-al-abid, khasais-al-irab, khasais-al-kalam-wal-qawl, khasais-al-lugha, khasais-al-nahw, khasais-asl-al-lugha, khasais-iradat-al-arab, mathal-arafatni-nasaaha-allah, mathal-asa-al-ghuwayr-abusan, mathal-bi-khuffay-hunayn, min-muqaddimat-al-maqsud, muallaqat-amr-ibn-kulthum, muallaqat-labid, muallaqat-tarafa, muhammad-ibn-zayd-wa-al-umawi, musa-wa-firawn, nuh-wa-al-safina, salah-al-din-wa-al-quds, salih-wa-al-naqa, siyar-abi-hanifa, siyar-al-mubariz-bi-tarasus, siyar-al-shaykh-al-mufid, siyar-mafawiz-al-isnad, siyar-sabat-alaf-dirham, tabaqat-ahad-ahad, tabaqat-dhat-al-nitaqayn, tabaqat-innama-ana-habashi, tabaqat-jawhar-fatima, tabaqat-lastu-bi-khalifat-allah, tabaqat-said-ibn-al-musayyib, tabaqat-sakrat-al-mawt, tabaqat-umar-wa-jariya-hazila, umar-wa-al-qidr
+  DEV story groups: abu-hanifa-wa-al-safina, al-asad-wa-al-far, al-maqamat-birgivi, aqaid-ahl-al-sunna, ayyub-wa-al-sabr, iqd-al-arabi-wa-al-amir, iqd-ismun-mushtaqqun-min-ismik, jumal-al-tadrib, khasais-shajaat-al-arabiyya, marj-dabiq, mathal-istanwaqa-al-jamal, mathal-kilahuma-wa-tamran, sibawayh-fi-al-basra, siyar-kisa-abi-hanifa, suwar-ma-bika-ya-umayr, tabaqat-abu-ghadira-al-dabbi, tabaqat-said-wa-al-sakran, umar-ibn-abd-al-aziz-wa-al-siraj, wasiyyat-abi-yusuf, yunus-wa-al-hut
+ THE ROLE each authored line names (Yaqin369.read — the app's reader; share of rows):
+  role            train      dev     test
+  verb           20.06%   20.14%   24.51%
+  majrur         12.93%   12.39%   10.34%
+  particle       11.86%   19.65%   17.77%
+  mudafIlayh     10.09%    8.34%    9.24%
+  atf             7.13%    4.92%    2.94%
+  mubtada         5.53%    6.05%    3.03%
+  (none)          4.94%    4.02%    1.86%
+  khabar          4.48%    4.10%    1.88%
+  maful           4.37%    4.22%    6.14%
+  fail            4.10%    4.07%    6.43%
+  nat             3.41%    2.94%    5.05%
+  zarf            3.11%    2.15%    3.63%
+  ismKana         1.23%    1.14%    1.68%
+  khabarKana      1.13%    0.97%    1.07%
+  naib            0.99%    0.38%    0.43%
+  ismInna         0.90%    1.18%    0.58%
+  hal             0.87%    0.51%    0.71%
+  badal           0.79%    0.63%    0.80%
+  khabarInna      0.56%    0.56%    0.32%
+  mutlaq          0.52%    0.44%    0.54%
+  tamyiz          0.34%    0.38%    0.25%
+  munada          0.29%    0.48%    0.46%
+  tawkid          0.19%    0.19%    0.23%
+  lah             0.12%    0.10%    0.11%
+  mustathna       0.06%    0.05%    0.03%
+  maah            0.01%    0.00%    0.00%
+ WHAT THE READERS READ in the authored lines (share of rows, all sides): case 94.4 % · sign statement 43.4 % · governor 69.0 %
+ SIZES (task B — the course explanations): train 794 · dev 96 · test 66 — by source: {'alfiyya': 704, 'izhar': 50, 'huruf': 202}
+ TOKEN LENGTHS (tokenizer tok-qwen3-4b-2507; prompt = system + user text, no chat-template tokens; output = the line):
+  A plain    (4063 sampled) prompt median 148 · p95 232 · max 308 | output median 58 · p95 159 · max 432 | ≈ 15.5 M tokens a pass
+  A + engine (4063 sampled) prompt median 184 · p95 268 · max 364 | output median 58 · p95 159 · max 432 | ≈ 18.0 M tokens a pass
+  A dev      (5853 sampled) prompt median 120 · p95 198 · max 259 | output median 65 · p95 172 · max 340 | ≈ 1.2 M tokens a pass
+  B rules    (794 sampled) prompt median 139 · p95 242 · max 342 | output median 76 · p95 139 · max 197 | ≈ 0.2 M tokens a pass

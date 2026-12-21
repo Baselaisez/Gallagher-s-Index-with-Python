@@ -1,0 +1,29 @@
+v372-LLM — the CPU smoke proof (this machine: 4 cores shared, no GPU; every model run under the heavy lock)
+
+Base: Qwen/Qwen3-0.6B (Apache-2.0, 0.75 B; the same architecture and tokenizer as the recommended Qwen3-4B-Instruct-2507 and Qwen3-1.7B).
+LoRA r 16 on q/k/v/o/gate/up/down (10.1 M trainable), float32, no 4-bit (bitsandbytes needs a GPU), loss on the line only.
+
+1. The pipeline (tools/llm/iarab_train.py train → generate → iarab_eval.py score):
+   6 steps (48 TRAIN rows + the 794 rule rows, batch 2 × 2), checkpoints at 3 and 6; the same line again with --max-steps 8 RESUMED from
+   checkpoint-6 and ran steps 7–8; generate on 4 DEV rows; score: 4 rows read by the app's readers. ≈ 11.6 s a step, 83 tokens a second.
+2. 80 steps (1,200 TRAIN rows, batch 2 × 2, lr 3e-4, ≤ 320 tokens; 15 min): training loss by 5 steps:
+   2.00 → 1.49 → 1.23 → 1.06 → 0.86 → 0.84 → 0.82 → 0.82 → 0.76 → 0.81 → 0.84 → 0.76 → 0.90 → 0.75 → 0.77 → 0.75
+   24 DEV rows generated (greedy). The model has learned the FORM of a line and not yet the grammar — the evaluator says so:
+   exact 0.0 % · class 70.83 % · role 0.0 % · case 37.5 % · sign 33.33 % · hallucination 95.83 % (23 of 24 rows contradict the authored line).
+   This is the point of the evaluator: a fluent line in the house style that names the wrong office is counted, not trusted. Examples:
+     يَذْكُرُ   authored: فِعْلٌ مُضَارِعٌ مَرْفُوعٌ بِالضَّمَّةِ، وَالْفَاعِلُ بَعْدَهُ.
+                generated: مَعْطُوفٌ مَجْرُورٌ بِالْكَسْرَةِ.
+     أَصْحَابُ   authored: فَاعِلٌ مَرْفُوعٌ بِالضَّمَّةِ، مُضَافٌ — جَمْعُ صَاحِبٍ.
+                 generated: الْأَوَاوُ عَاطِفَةٌ، وَالْمَنَاقِبِ مَجْرُورٌ بِالْكَسْرَةِ.
+     الْمَنَاقِبِ   authored: مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْكَسْرَةِ — جَمْعُ مَنْقَبَةٍ عَلَى صِيغَةِ مُنْت
+                    generated: مَجْرُورٌ بِالْكَسْرَةِ.
+     خَبَرًا   authored: مَفْعُولٌ بِهِ مَنْصُوبٌ بِالْفَتْحَةِ.
+               generated: مَجْرُورٌ بِالْكَسْرَةِ.
+     عَنِ   authored: حَرْفُ جَرٍّ، وَحُرِّكَ بِالْكَسْرِ لِالْتِقَاءِ السَّاكِنَيْنِ.
+            generated: الْجَرٍّ مَجْرُورٌ بِالْكَسْرَةِ، وَالْفَاعِلُ مُضَافٌ.
+
+3. The notebook's own commands, from the UNZIPPED BUNDLE (qissa_iarab_bundle.zip, 5.1 MB) in a fresh folder: train 2 steps with --rules,
+   generate DEV (3), the rules DEV (2), the TEST inputs with --with-engine (2), iarab_eval.py score and rules, export (adapter zip 39.0 MB):
+   all ran; the TEST inputs file holds no «output». NOT run here: the 4-bit / fp16 GPU path (bitsandbytes, paged_adamw_8bit) — the
+   notebook's cell 5 is that path; its first lines print the measured speed.
+
