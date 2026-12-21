@@ -1,33 +1,36 @@
 {
- "made": "2026-12-10T13:11:13Z",
+ "made": "2026-12-21T12:02:32Z",
  "wall": {
   "owner test records": 60,
   "owner dev-slice records": 45,
   "DEV typed records": 1245,
   "DEV-side records": 2750,
   "DEV role verses": 1136,
-  "verses of locked sūras (Tanzil)": 1084,
+  "verses of retired sūras (Tanzil)": 1084,
   "verses of dev sūras (Tanzil)": 1139
  },
  "sources": {
   "shelf": {
-   "items": 7830,
-   "kept": 7552,
-   "words": 91382,
-   "words with an ending": 91324,
-   "words with a role": 87131,
+   "items": 8139,
+   "kept": 7837,
+   "words": 94390,
+   "words with an ending": 94331,
+   "words with a role": 90106,
+   "words with a case": 76414,
+   "words with letter marks (diac)": 94379,
    "dropped: DEV (typed_sentences) · six words": 24,
-   "dropped: DEV (roles_dev) · six words": 48,
-   "dropped: QURAN-LOCKED sūra · six words": 75,
+   "dropped: DEV (roles_dev) · six words": 50,
+   "dropped: QURAN-RETIRED sūra · six words": 77,
    "dropped: DEV (roles_dev) · holds a whole short item": 7,
-   "dropped: TEST (owner) · six words": 43,
+   "dropped: TEST (owner) · six words": 59,
+   "dropped: DEV (devside_vowel) · six words": 4,
    "dropped: QURAN-DEV sūra · six words": 2,
    "dropped: DEV (owner slice) · six words": 1,
    "dropped: DEV (typed_sentences) · holds a whole short item": 18,
    "dropped: DEV (typed_sentences) · same text": 1,
    "dropped: DEV (roles_dev) · same text": 14,
-   "dropped: QURAN-LOCKED sūra · same text": 44,
-   "dropped: QURAN-LOCKED sūra · holds a whole short item": 1
+   "dropped: QURAN-RETIRED sūra · same text": 44,
+   "dropped: QURAN-RETIRED sūra · holds a whole short item": 1
   },
   "quran-roles": {
    "items": 4011,
@@ -35,42 +38,41 @@
    "words": 41339,
    "words with an ending": 39653,
    "words with a role": 34824,
+   "words with a case": 23313,
+   "words with letter marks (diac)": 40041,
    "dropped: DEV (roles_dev) · same text": 12,
-   "dropped: QURAN-LOCKED sūra · six words": 144,
+   "dropped: QURAN-RETIRED sūra · six words": 144,
    "dropped: DEV (typed_sentences) · holds a whole short item": 42,
    "dropped: DEV (typed_sentences) · six words": 50,
    "dropped: DEV (roles_dev) · six words": 76,
    "dropped: DEV (devside_vowel) · six words": 107,
    "dropped: DEV (devside_vowel) · holds a whole short item": 28,
    "dropped: TEST (owner) · six words": 2,
-   "dropped: QURAN-LOCKED sūra · same text": 13,
+   "dropped: QURAN-RETIRED sūra · same text": 13,
    "dropped: DEV (devside_vowel) · same text": 18,
    "dropped: DEV (typed_sentences) · same text": 20,
    "dropped: DEV (roles_dev) · holds a whole short item": 1,
    "ids the source repeats (numbered)": 1,
-   "dropped: QURAN-LOCKED sūra · holds a whole short item": 1
+   "dropped: QURAN-RETIRED sūra · holds a whole short item": 1
   },
   "owner": {
    "items": 295,
    "kept": 289,
    "words": 6091,
-   "words with an ending": 6015,
-   "words with a role": 6038,
+   "words with an ending": 6020,
+   "words with a role": 6054,
+   "words with a case": 4738,
+   "words with letter marks (diac)": 6056,
    "dropped: DEV (devside_vowel) · same text": 1,
    "dropped: TEST (owner) · six words": 1,
    "dropped: DEV (devside_vowel) · six words": 1,
    "dropped: DEV (typed_sentences) · holds a whole short item": 1,
    "dropped: DEV (roles_dev) · six words": 1,
-   "dropped: QURAN-LOCKED sūra · six words": 1
+   "dropped: QURAN-RETIRED sūra · six words": 1
   },
   "tashkeela": {
-   "items": 34465,
-   "kept": 34449,
-   "words": 501773,
-   "words with an ending": 495914,
-   "words with a role": 0,
-   "dropped: TEST (owner) · six words": 1,
-   "dropped: OWNER (train record) · six words": 15
+   "items": 0,
+   "note": "not built (no WORK/tashkeela_sample.jsonl, or --no-tashkeela)"
   }
  },
  "dropped_train_ids": {
@@ -106,6 +108,29 @@
    "(a TEST collision: id withheld)",
    "(a TEST collision: id withheld)",
    "(a TEST collision: id withheld)",
+   "(a TEST collision: id withheld)",
+   "(a TEST collision: id withheld)",
+   "al-sira-al-nabawiyya-nadwi:115:s1",
+   "al-sira-al-nabawiyya-nadwi:115:s2",
+   "al-sira-al-nabawiyya-nadwi:115:s3",
+   "al-sira-al-nabawiyya-nadwi:115:s4",
+   "(a TEST collision: id withheld)",
+   "(a TEST collision: id withheld)",
+   "(a TEST collision: id withheld)",
+   "(a TEST collision: id withheld)",
+   "(a TEST collision: id withheld)",
+   "(a TEST collision: id withheld)",
+   "(a TEST collision: id withheld)",
+   "(a TEST collision: id withheld)",
+   "(a TEST collision: id withheld)",
+   "(a TEST collision: id withheld)",
+   "(a TEST collision: id withheld)",
+   "(a TEST collision: id withheld)",
+   "(a TEST collision: id withheld)",
+   "al-sira-al-nabawiyya-nadwi:127:s3",
+   "(a TEST collision: id withheld)",
+   "al-sira-al-nabawiyya-nadwi:128:s3",
+   "al-sira-al-nabawiyya-nadwi:128:s4",
    "al-usul-al-munifa:1:s7",
    "(a TEST collision: id withheld)",
    "(a TEST collision: id withheld)",
@@ -322,6 +347,7 @@
    "shudhur-al-dhahab:61:s2",
    "shudhur-al-dhahab:61:s6",
    "shudhur-al-dhahab:64:s1",
+   "tabaqat-ghulam-muallam:1:s1",
    "(a TEST collision: id withheld)",
    "talkhis-al-miftah:8:s2",
    "talkhis-al-miftah:8:s3",
@@ -877,29 +903,10 @@
    "kanal3-078",
    "kanal3-169",
    "kanal3-170"
-  ],
-  "tashkeela": 16
- },
- "second_check": {
-  "files": {
-   "kanal3-second_check_train.jsonl": "949dfcb31bbffcf0",
-   "kanal3-source-vowel-artefacts.json": "66a40fdce0f4806e"
-  },
-  "counts": {
-   "vowelled C applied": 28,
-   "case C applied": 22,
-   "role E held": 16,
-   "vowelled D held": 5,
-   "role C applied": 7,
-   "vowelled E held": 15,
-   "case E held": 5,
-   "vowelled C not readable — held": 1,
-   "artefact words given their confirmed full form": 26,
-   "rows of a record that is not TRAIN — not read": 3
-  }
+  ]
  },
  "proof": {
-  "training rows re-checked": 45787,
+  "training rows re-checked": 11623,
   "collisions left": {},
   "ids in two splits or twice": 0,
   "owner test ids in train / dev": 0
@@ -908,13 +915,13 @@
   "ibare": {
    "train records": 70,
    "train words": 1471,
-   "train endings": 1447,
+   "train endings": 1460,
    "dev records": 15,
    "dev words": 292,
    "dev endings": 291,
    "test records": 15,
    "test words": 276,
-   "test endings": 273
+   "test endings": 276
   },
   "kanal": {
    "train records": 68,
@@ -930,17 +937,20 @@
   "kanal3": {
    "train records": 151,
    "train words": 3094,
-   "train endings": 3067,
+   "train endings": 3059,
    "dev records": 15,
    "dev words": 343,
-   "dev endings": 340,
+   "dev endings": 338,
    "test records": 30,
    "test words": 634,
    "test endings": 630
   }
  },
  "guards": {
-  "owner: «no mark» not taken from a half-vowelled typed word": 4,
+  "owner: «vowelled» not taken (unruled)": 2,
+  "owner: «role» not taken (unruled)": 1,
+  "owner: «case» not taken (unruled)": 1,
+  "owner: «no mark» not taken from a half-vowelled typed word": 7,
   "owner-dev: «no mark» not taken from a half-vowelled typed word": 1
  }
 }
