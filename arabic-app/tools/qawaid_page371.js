@@ -103,6 +103,8 @@ const BATCH = (items) => {
       const fused = rows.map(r => T(() => !!Q.fused0(r))), fusedPage = rows.map(r => T(() => !!Q.fused(r)));
       let a = null, aerr = null; try { a = Q.audit(rows); } catch (e) { aerr = String(e && e.message || e).slice(0, 120); }
       LOG = null; return { before, log, fused, fusedPage, audit: ledger(a), aerr, still: before === JSON.stringify(rows.map(pick)) }; };
+    /* (v372-ENG) ONE pass: the audit rewrites no row (the number's seat asks the decision on a copy now). Should a row still move under an
+       audit, the rows are audited again as before and `rewritten` records it — the check fails on any such sentence. */
     let P = pass(), first = null, passes = 1;
     if (!P.still) { first = P; while (!P.still && passes < 4) { P = pass(); passes++; } }
     const nidx = {}; rows.forEach(r => { const b9 = Q.core(String(r.w || '').normalize('NFC')); if (!(b9 in nidx)) nidx[b9] = T(() => !!RootFinder.nounIndex().has(b9)); });

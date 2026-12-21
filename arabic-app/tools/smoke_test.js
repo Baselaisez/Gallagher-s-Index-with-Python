@@ -25799,15 +25799,23 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     console.log('      ' + r.n + ' lines, ' + r.seats + ' with an unsaid seat, ' + r.ghosts + ' with a ghost');
     if (r.bad.length || r.n < 90000 || r.ghosts < 1000) throw new Error(JSON.stringify(r));
   });
-  await check('v371-T — one sentence\'s decision, kept once settled: for 400 sentences of the shelf read as a user types them (bare and vowelled), four calls of DabtEngine.decide on one set of rows give, call by call, what four calls of the plain decide give on a twin set (decide writes notes into its rows, so a second call may answer otherwise — the kept answer must follow that), and a caller that changes its copy changes nothing kept', async () => {
-    const r = await page.evaluate(() => { const D = DabtEngine, J = JSON.stringify, o = { n: 0, hits0: D.decide.kept371(), bad: [], moved: 0 }, strip = t => t.replace(/[ً-ْ]/g, '');
+  await check('v372-ENG — one sentence, one decision (it was «v371-T — one sentence\'s decision, kept once settled»): for 400 sentences of the shelf read as a user types them (bare and vowelled), DabtEngine.decide asked twice, asked on a copy of its rows, asked again after another engine left a note, and asked once more, gives every time the answer the plain decide gives ONCE on a twin set of fresh rows — and leaves the rows as that one call leaves them; a caller that changes its copy changes nothing kept; with the switch off the old page shows (a second call that answers otherwise)', async () => {
+    const r = await page.evaluate(() => { const D = DabtEngine, J = JSON.stringify, st = D.decide.stat372(), o = { n: 0, kept0: st.kept, redo0: st.redo, bad: [], rowsDiffer: 0, movedOff: 0, nextSet: 0 }, strip = t => t.replace(/[ً-ْ]/g, '');
       const sens = []; let k = 0; for (const st of STORIES) for (const ch of st.chapters) for (const sen of ch.sentences) { if (k++ % 23) continue; const t = sen.tokens.map(x => x.s.full).join(' '); if (t.split(' ').length >= 3 && t.split(' ').length <= 16) sens.push(t); }
-      for (const t of sens.slice(0, 200)) for (const text of [t, strip(t)]) { let A, B; try { A = SentenceAnalyzer.analyze(text); B = SentenceAnalyzer.analyze(text); } catch (e) { continue; } if (!A || !A.length || A === B) continue; o.n++;
-        const pa = [], pb = []; for (let c = 0; c < 4; c++) { pa.push(J(D.decide0371.call(D, A))); const x = D.decide(B); pb.push(J(x)); if (x && Array.isArray(x.out) && x.out[0]) x.out[0].k = 'x371'; }
-        if (pa[0] !== pa[1]) o.moved++; if (J(pa) !== J(pb)) { if (o.bad.length < 5) o.bad.push(text.slice(0, 60)); } }
-      o.hits = D.decide.kept371() - o.hits0; return o; });
-    console.log('      ' + r.n + ' sentences, ' + r.hits + ' calls answered from a kept decision; on ' + r.moved + ' the second call answers otherwise than the first (decide\'s notes in its rows)');
-    if (r.bad.length || r.n < 300 || r.hits < r.n) throw new Error(JSON.stringify(r));
+      const next = rows => rows.forEach((r, i) => { if (r && r.__next === undefined) r.__next = rows[i + 1] ? rows[i + 1].w : ''; });
+      for (const t of sens.slice(0, 200)) for (const text of [t, strip(t)]) { let A, B, C; try { A = SentenceAnalyzer.analyze(text); B = SentenceAnalyzer.analyze(text); C = SentenceAnalyzer.analyze(text); } catch (e) { continue; } if (!A || !A.length || A === B) continue; o.n++;
+        if (D.decide.next372) next(B);   /* (a switch, off: every caller given the word after each word, as the vowelling path has it) */
+        const a1 = J(D.decide0371.call(D, B)), xs = [];
+        const x1 = D.decide(A); xs.push(J(x1)); if (x1 && Array.isArray(x1.out) && x1.out[0]) x1.out[0].k = 'x372';   /* the caller spoils its copy */
+        xs.push(J(D.decide(A))); xs.push(J(D.decide(A.map(r => ({ ...r })))));
+        A[0].__foreign372 = 1; xs.push(J(D.decide(A))); xs.push(J(D.decide(A))); delete A[0].__foreign372;
+        if (xs.some(x => x !== a1)) { if (o.bad.length < 5) o.bad.push([text.slice(0, 60), xs.map(x => x === a1 ? 1 : 0).join('')]); }
+        if (J(A) !== J(B)) o.rowsDiffer++; if (A.some(r => r.__next !== undefined)) o.nextSet++;
+        /* the old page, by the switch: two plain calls on one set of rows */
+        const p1 = J(D.decide0371.call(D, C)), p2 = J(D.decide0371.call(D, C)); if (p1 !== p2) o.movedOff++; }
+      o.kept = st.kept - o.kept0; o.redo = st.redo - o.redo0; return o; });
+    console.log('      ' + r.n + ' sentences: ' + r.kept + ' calls answered from the one decision, ' + r.redo + ' decided afresh after another engine\'s note; rows unlike the twin\'s ' + r.rowsDiffer + '; (the plain decide asked twice answers otherwise on ' + r.movedOff + ')');
+    if (r.bad.length || r.rowsDiffer || r.n < 300 || r.kept < 3 * r.n || r.redo < r.n || r.movedOff < 3) throw new Error(JSON.stringify(r));
   });
   // <<< v371-T
   // >>> v371-S (Lāmiyyat al-Afʿāl)
@@ -26222,6 +26230,8 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     // The judgments of the disagreements above that pin: research/story-audit-triage-delta-case371.json (v371-J, below).
     if (R.differ > 0 || R.page_err > 0 || R.tokens < 97000) throw new Error('claim: differ ' + R.differ + ' of ' + R.tokens + ' ' + JSON.stringify(R.differ_by_family) + ' ' + JSON.stringify(R.first.slice(0, 3)));
     if (S.differ > 0 || S.page_err > 0 || S.n < 97000) throw new Error('sign: differ ' + S.differ + ' of ' + S.n + ' ' + JSON.stringify(S.first.slice(0, 3)));
+    /* (v372-ENG) the claims are read ONCE now (tools/case_page371.js no longer settles the rows first): no claim may rewrite a row it reads */
+    if (R.rewritten) throw new Error('CaseEngine.claim rewrote an analyzer row on ' + R.rewritten + ' sentence(s): a claim must leave the rows as it found them (v372-ENG)');
     if (G.judged < 80000) throw new Error('the second gauge judged only ' + G.judged);
     // (v371-J, 2026-12-10) re-pinned on the merged shelf after the 58 disagreements of the day's content were JUDGED, record by record, in
     // research/story-audit-triage-delta-case371.json (A the author's slip — 17, corrected in the import kit: 43 lines named their fused وَ / فَ twice;
@@ -26271,6 +26281,8 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (R.tables.length) throw new Error('the page\'s tables and qissa_core/core_grammar/nahw/qawaid/page_tables.py part — a rule added to QawaidEngine / Qawaid368 / Qawaid371 gets its Python twin the same day: ' + R.tables.join(' | ').slice(0, 600));
     if (R.differ > 0 || R.page_err > 0 || R.oracle_miss > 0) throw new Error('ledgers differ in ' + R.differ + ' of ' + R.sentences + ' sentences (' + fam + '): ' + JSON.stringify(R.first.slice(0, 3)).slice(0, 1200));
     if (R.claims.differ > 0 || R.sign.differ > 0 || R.fused.differ > 0) throw new Error('the twins under the audit: ' + JSON.stringify([R.claims.first, R.sign.first, R.fused.first]).slice(0, 900));
+    /* (v372-ENG) no row moves under the audit any more (the number's seat asks the decision on a copy): the recorded rewrite of «أَبْعَدَ» is gone, and any new one fails */
+    if (R.rewritten > 0) throw new Error('an engine rewrote a row while the audit read it (v372-ENG: none may): ' + JSON.stringify(R.rewritten_list).slice(0, 600));
     if (R.rewritten_changed > 0) throw new Error('an engine rewrote a row while the audit read it and the first ledger is not the settled one — the page\'s verdict depends on the moment: ' + JSON.stringify(R.rewritten_list).slice(0, 600));
     if (R.shelf < 8000 || R.lines < 45000 || F.review.n < 900 || R.probes < 80 || R.perturbed < 2000) throw new Error('under the floors: ' + JSON.stringify([R.shelf, R.lines, F.review.n, R.probes, R.perturbed]));
     if (R.seeds < 52 || R.seeds_caught !== R.seeds) throw new Error('seeds caught ' + R.seeds_caught + ' of ' + R.seeds + ': ' + JSON.stringify(R.seeds_missed));
