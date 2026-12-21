@@ -204,10 +204,10 @@ class MafalaBuilder:
 _LETTER = re.compile("[ء-يٱ]")
 _MARK = re.compile("[ً-ٰٕ]")
 _VOWELS_SUKUN = re.compile("[ً-ُِْ]")   # the page's /[ًٌٍَُِْ]/: tanwīn, the short vowels, sukūn (not the shadda)
-_SUFFIX = re.compile("ْ(نَ|تُ|تَ|تِ|نَا|تُمْ|تُمَا|تُنَّ)\\Z")
+_SUFFIX = re.compile(r"ْ(نَ|تُ|تَ|تِ|نَا|تُمْ|تُمَا|تُنَّ)\Z")
 _ANY_MARK = re.compile("[ً-ٰ]")
-_END_WEAK = re.compile("َ(ّ?)(ي|و)\\Z")
-_END_WEAK5 = re.compile("َ(ّ?)(ي|و)([ً-ٰ]*)(نَ|انِ|ونَ)\\Z")
+_END_WEAK = re.compile(r"َ(ّ?)(ي|و)\Z")
+_END_WEAK5 = re.compile(r"َ(ّ?)(ي|و)([ً-ٰ]*)(نَ|انِ|ونَ)\Z")
 
 
 @dataclass
@@ -260,11 +260,11 @@ class PassiveVowelRule:
     def book_form(v: str, past: bool) -> str:
         """The books' spelling of what the vowel rule built (see the class doc)."""
         if past:   # only the nāqiṣ «he»: a final alif maqṣūra, or the alif of a three-letter cell (دُعِا) — a dual's alif (أُكْرَمِا) is no lām
-            if re.search("\u0650\u0649\Z", v) or (re.search("\u0650\u0627\Z", v) and len(re.sub("[^\u0621-\u064a]", "", v)) == 3):
-                return nfc(re.sub("\u0650[\u0649\u0627]\Z", "\u0650\u064a\u064e", v))   # رُمِى، دُعِا → رُمِيَ، دُعِيَ
+            if re.search(r"\u0650\u0649\Z", v) or (re.search(r"\u0650\u0627\Z", v) and len(re.sub("[^\u0621-\u064a]", "", v)) == 3):
+                return nfc(re.sub(r"\u0650[\u0649\u0627]\Z", "\u0650\u064a\u064e", v))   # رُمِى، دُعِا → رُمِيَ، دُعِيَ
             return nfc(v)
         # يُبِيَعُ → يُبَاعُ, and the five verbs: يُقِيَمَانِ → يُقَامَانِ، يُقِيَمُونَ → يُقَامُونَ (v371-E3)
-        return nfc(re.sub("[\u064f\u0650][\u0648\u064a]\u064e(?=[\u0621-\u064a][\u064b-\u0652]*(?:[\u0627\u0648\u064a][\u064b-\u0652]*\u0646[\u064b-\u0652]*)?\Z)", "\u064e\u0627", v))
+        return nfc(re.sub(r"[\u064f\u0650][\u0648\u064a]\u064e(?=[\u0621-\u064a][\u064b-\u0652]*(?:[\u0627\u0648\u064a][\u064b-\u0652]*\u0646[\u064b-\u0652]*)?\Z)", "\u064e\u0627", v))
 
     def _build(self, cell: str, past: bool) -> Optional[str]:
         M = _marks(cell)
