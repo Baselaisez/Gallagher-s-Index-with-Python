@@ -64,7 +64,7 @@ S1 = [
   VERB("أَسْعَدَتْهَا", "asada", "mt", form="form-iv-verbs", enc="هَا", encref=("الصَّحِيحَةِ", "the sound eye", "sağlam göz"), doer_after=True,
        note=(" — أَسْعَدَهُ: أَعَانَهُ، وَأَكْثَرُ مَا يُقَالُ فِي الْبُكَاءِ", " — «to help», said above all of helping in weeping", " — «yardım etmek», en çok ağlamada yardım için söylenir")),
   NOUN("الْعَيْنُ", "ayn-eye", "fail"), NOUN("الذَّاهِبَةُ", "dhahib", "naat", "raf", of=("الْعَيْنُ", "the eye", "göz"), g=["ism-fail"]),
-  VERB("وَجَرَتْ", "jara", "mt", g=["naqis-verbs"], hid="هِيَ", ref=("الْعَيْنِ الذَّاهِبَةِ", "the gone eye", "giden göz"), pre=("wa",)),
+  VERB("وَجَرَتْ", "jara", "mtd", g=["naqis-verbs"], hid="هِيَ", ref=("الْعَيْنِ الذَّاهِبَةِ", "the gone eye", "giden göz"), pre=("wa",)),
   NOUN("بِالدَّمْعِ", "dam-tear", "majr", pre=("bi",), note=("، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«جَرَتْ»", " — the phrase hangs on «ran»", " — câr-mecrûr «cerat»a müteallik"), p=".")]),
  SEN(5, "ʿUmar said: This is a grief indeed; no one grieves like this over his dead.", "Ömer dedi ki: Bu gerçekten ağır bir keder; kimse ölüsüne böyle üzülmez.",
  [QALA_AFTER(pre=("fa",)), NAME("عُمَرُ", "umar", "fail", dipt="adl", p=":"),

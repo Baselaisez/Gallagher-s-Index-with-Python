@@ -363,3 +363,6 @@ _span_text0 = span_text
 def span_text(slug):
     t = _span_text0(slug)
     return re.sub(EDITOR_REFS[slug], " ", t) if slug in EDITOR_REFS else t
+VK["mtd"] = ("فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ الْمُقَدَّرِ عَلَى الْأَلِفِ الْمَحْذُوفَةِ لِالْتِقَاءِ السَّاكِنَيْنِ، وَالتَّاءُ تَاءُ التَّأْنِيثِ السَّاكِنَةُ",
+             "A past verb built on a fatḥa estimated on the alif, dropped where two quiescent letters met; the ta marks the feminine",
+             "İki sâkin karşılaştığı için düşen elif üzerinde takdîrî fetha üzere mebnî mâzî; tâ te'nîs tâsıdır")
