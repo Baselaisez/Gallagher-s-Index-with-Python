@@ -23,7 +23,7 @@ Sonra ana koşu: `BASE = 'Qwen/Qwen3-4B-Instruct-2507'`, `RUN_NAME = 'r2-qwen3-4
 `hours_left` satırlarına bakın. DEV ölçümü (2.000 satır) ≈ 10–20 dk, TEST (10.422 satır) ≈ 30–60 dk.
 
 **Ne geri gönderilecek?** `Drive'ım/qissa_llm/out/<RUN_NAME>_return.zip` (9. hücre indirir): LoRA adaptörü, kayıtlar, DEV tahminleri ve
-puanı, (yaptıysanız) TEST tahminleri. Model ağırlığının kendisi gönderilmez — adaptör birkaç on MB'tır.
+puanı, (yaptıysanız) TEST tahminleri. Model ağırlığının kendisi gönderilmez — adaptör tahminen 1.7B için ≈ 70 MB, 4B için ≈ 130 MB'tır (0.6B'de ölçülen: 39 MB).
 
 ## English
 

@@ -22010,3 +22010,67 @@ ships (its weights, trained on all roots in the seed-7 order) is unchanged; only
   voice sample, i18n, canon, inventory `--files-only` — all rc 0; `local_gate.sh --quick` OK. Smoke subset (`SMOKE_ONLY`, the five checks that
   read `BabModel` / `BAB_MODEL`: «the learned layer…», «the badiʿ panels in the sheet…», «v334-C — Learning lab», «v368-ML», «v371-S — the
   Lāmiyya's rules»): 5 / 5 PASS (95 s); the locked checks not run, never in the pattern.
+
+## v372-LLM — the iʿrāb-line LLM track (2026-12-21)
+
+The owner: «our own Arabic teaching and qawāʿid engines and LLMs». The first model's job is narrow and checkable: **write the iʿrāb line of a
+marked word in a sentence, in the house style, as the authors do** — a draft at AUTHORING time, read by the hoca; never a live chatbot, not
+wired into the app, no weights in the repository. Worktree `q-llm` (tmp/llm372); scratch `…/scratchpad/llm/` (PROGRESS.md, venv, cards,
+models, work, runs). Design note `research/llm-track.md` (EN + TR summary); licence survey `research/llm-licences-v372.md`.
+
+**The base (licences read on huggingface.co, cards in scratch `cards/`).** Apache-2.0 / MIT only. Recommended **Qwen/Qwen3-4B-Instruct-2507**
+(Apache-2.0, 4.0 B, plain causal LM, text only); the ≤ 2B option **Qwen/Qwen3-1.7B** (Apache-2.0) as the first Colab run; the smoke model
+Qwen3-0.6B (same architecture and tokenizer). ALLaM-7B-Instruct-preview (humain-ai) is the Arabic specialist: Apache-2.0 in its metadata but
+its card points to a LICENSE file the repository does not have — a comparison run only after the owner confirms. **Excluded:** Qwen2.5-3B
+(qwen-research), Gemma 2 / 3 and SILMA (Gemma terms), Fanar-1-9B (card Apache, but a continued pre-training of gemma-2-9b), AceGPT-v2
+(card Apache, but built on Meta-Llama-3-8B), Llama 3.x (Meta's licence), Aya / Command-R7B-Arabic (CC-BY-NC), Falcon (TII licence). Jais-3
+(Apache) needs `trust_remote_code`; Gemma 4's card says Apache-2.0 (its licence page could not be opened from here); Qwen3.5 is a
+vision-language architecture — all three are later comparisons, not the first runs.
+
+**The readers — copied, not re-written.** `tools/llm/iarab_read.js --extract` takes `Yaqin369.read`, `CaseEngine.humanCase`,
+`SignEngine.authored`, `AmilEngine.word` (+ the patch's two closure helpers, from the page's text) out of `prototype/reader.html` by their
+source text into **`tools/llm/line_readers.js`** (generated; the page's sha256 inside), so the evaluator runs in plain Node here and on Colab.
+One composition (`compose` in iarab_read.js, the same source text in Node and in the page) adds the built word's place «فِي مَحَلِّ …» (read as
+ft_engine.js reads it) and every clause read by its subject. **`--parity`: module = page on all 100,624 authored lines (0 differ).** Re-extract
+and re-prove whenever the page changes (the module refuses nothing by itself: `--parity` exits 1 on a different page sha).
+
+**The data** (`tools/llm/iarab_sft.py build --work W --engine W/engine_shelf.jsonl [--tokenizer DIR]`; inputs: `ft_data.py quran` for the
+sūra wall, `node tools/llm/iarab_engine.js --out W/engine_shelf.jsonl` for the engines' analysis per word — SentenceAnalyzer row, case claim,
+decision rule; the muʿrib's composed line is deliberately NOT given). Source: content/samples only (user-uploads not read); every row carries
+`review` (all 136 packages are `pending-scholarly-review`). **Split by story group**, seed «v372-LLM» (sha1 order): groups of ≥ 3,000 words
+are TRAIN by rule (the long matns, Qiṣaṣ), then TEST to ≥ 10 % and DEV to ≥ 6 % of the shelf's words → TEST 42 groups (stories, three
+Muʿallaqāt, the Khaṣāʾiṣ readings, Ṭabaqāt, Siyar), DEV 20. **Walls:** (1) the v371-M firewall reused as it stands (`ft_data.build_wall`:
+six words against all 200 owner records — by machine only, nothing printed —, typed_sentences, devside_vowel, roles_dev, the dev / retired
+sūras from Tanzil) + fawaid_typed and roles371_open: 310 sentences dropped (53 for six words shared with an owner TEST record); (2) 5-grams between the sides:
+63 dropped; proved on the written rows: 0 shared 5-grams, 0 shared groups. TRAIN thinned to ≤ 40 copies of one (word, line) pair
+(76,044 → 69,064). **Sizes:** TRAIN 69,064 · DEV 5,853 · TEST 10,422 rows; the rule task (course id + matn → the EN / TR explanation of the
+Alfiyya runs, the Iẓhār's own units, the Ḥurūf lessons; split by unit) 794 / 96 / 66. Tokens (Qwen3): prompt median 148 (184 with the
+engine JSON), line median 58, p95 159; ≈ 15.5 M tokens a pass. Report `research/llm/iarab-data-v372.txt` (role shares per side, wall
+counts); manifest `tools/llm/iarab_split.json`. The prompt is defined once, `tools/llm/iarab_prompt.py` (a bare 22-token system line: the
+vowelled one cost 142 tokens on every row; the sentence cut to ±12 words).
+
+**The evaluator** `tools/llm/iarab_eval.py score --gold W/iarab_dev.jsonl --pred PRED.jsonl`: exact, exact without vowels, and per field
+(class, role, case + place, sign, governor, clause) agree / missing / contradicts / unsupported over the rows where the AUTHORED line makes
+the claim; **hallucination** = a row where some field is claimed by both lines and differs. A `*_test.jsonl` gold is read only with
+`--final`, logged in `test_reads.log`. **Proof (`selftest`, `research/llm/iarab-eval-proof-v372.txt`):** the authored lines against
+themselves 100 % on every measure, 0 hallucination (DEV and TRAIN); one claim word swapped (the earliest of its kind) — caught on DEV: case
+100 %, class 100 %, role 98.5 %, sign 96.4 % (TRAIN 99.9 / 99.9 / 97.5 / 98.5); the same claims rephrased («مَرْفُوعٌ بِالضَّمَّةِ» →
+«مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ»): 0 false alarms of 1,995 (TRAIN 0 of 22,167). Not visible to the readers (exact still
+fails on them): a verb's office «مَعْطُوفٌ عَلَى …», and a sign statement more than 12 letters after its case word.
+
+**Training** `tools/llm/iarab_train.py train | generate | export` (LoRA r 16 on all linear layers, loss on the line only, text = chat prompt
++ line + eos; `--qlora` = nf4 + fp16 + paged AdamW 8-bit on the GPU; resumable from RUN/checkpoint-*; a Speed callback prints the measured
+tokens a second and the hours left). **CPU smoke (`research/llm/iarab-smoke-v372.txt`):** Qwen3-0.6B, 6 steps + resume to 8 from checkpoint-6,
+generate, score — end to end; 80 steps (15 min, 83 tokens/s): loss 2.00 → 0.75; 24 DEV lines in the house FORM and wrong in grammar — the
+evaluator: exact 0, role 0, case 37.5 %, **hallucination 95.8 %** — the fluent-wrong line is counted, not trusted. The notebook's commands
+were run from the unzipped bundle (train, generate DEV / rules / TEST inputs with the engine JSON, score, rules, export: adapter 39 MB).
+**Not run here: the 4-bit / fp16 GPU path** (bitsandbytes) — cell 5 of the notebook is that path.
+
+**For the owner — Colab** (`tools/llm/colab/finetune_iarab.ipynb`, README TR + EN): upload ONE file `qissa_iarab_bundle.zip` (5.1 MB; TRAIN,
+DEV, the TEST inputs WITHOUT their lines, the scripts; `iarab_sft.py bundle`) to `MyDrive/qissa_llm/`, T4 runtime, cells 1–5 (train), 6 (DEV
+score with the app's readers), 9 (export); 7 the rule task, 8 the TEST predictions. Run 1 Qwen3-1.7B, Run 2 Qwen3-4B-Instruct-2507. Time on a
+T4 is an ESTIMATE (1.7B ≈ 1.5–3 h, 4B ≈ 3.5–7 h a pass); cell 5 prints the measured speed. Send back `out/<RUN_NAME>_return.zip`; the TEST
+predictions are scored here once with `--final`.
+**Not done:** a GPU run; the engine cross-check that refuses a line contradicting a certain engine reading at authoring time (designed in
+the note, not built); retraining on hoca-approved rows only (none are approved yet); the `--with-engine` comparison; ALLaM; a second seed.
+Nothing of the app, the engines or the stories was changed. New checks / pins: none.
