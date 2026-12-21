@@ -22577,3 +22577,124 @@ control, and both twins on the live page). Its name holds neither «roles» nor 
 changed at HEAD by ffcf5473, the v372-OPS validator fix; this branch touches no story file) and «v317 — the library shelves …» (the shelf choice after a reload: mutūn 11 → 4 in the shard; run alone on this tree it PASSES — the shard's state,
 not this branch, which touches no library code); the speed pass green, no budget touched. Not run: «v369-vowel», «v371-R roles», «v372-H roles» (locked; nobody here opened them).
 Inventory: no file under content/samples or content/user-uploads changed.
+
+## v372-STO — the imported stories, batch 3, and al-Nadwī's Faṣl 3 (2026-12-21)
+
+The owner (2026-12-21): «keep on for what story and resource … left from last week» — the carry-over list of 2026-12-11, item 5: the nine
+imported spans left of v371-A's 29, and al-Nadwī from chapter 129. Worktree `tmp/sto372` (from 44d322cd), scratch `sto/` (`idx.py` / `lk.py`
+the shelf's keys and forms, `ex.py` how the shelf wrote a form, `spanlk.py` a span's words against the shelf, `level.py` the level index,
+`audit-new.*` / `audit-base.*` the two audits, `refit.log`, `gate.log`).
+
+- **Eight of the nine left are packages; one is LEFT OUT.** `siyar-abu-hanifa-yatruku-al-kalam` (Siyar 6:397–398, Abū Ḥanīfa leaves kalām for
+  Ḥammād's circle) turns on a woman's fiqh question — divorcing a slave wife «لِلسُّنَّةِ», «وَهِيَ طَاهِرٌ مِنَ الْحَيْضِ وَالْجِمَاعِ … حَتَّى تَحِيضَ
+  حَيْضَتَيْنِ، فَإِذَا اغْتَسَلَتْ فَقَدْ حَلَّتْ لِلْأَزْوَاجِ» — not for a children's reader, and the span may not be cut (one unbroken run, the v333
+  rule). Its source and witness stay in `research/sources/`; the smoke check now refuses to see it shelved (the owner may decide otherwise).
+- **The kit** (`tools/authoring/imports371_common.py`, appended only; the twenty older import packages rebuild byte-identical, checked):
+  `QH_KIND` knows `istiadha`, `hadith-allusion`, `quran-allusion` (the manifest's kinds); `EDITOR_REFS` — the edition's printed Qurʾān references
+  inside a Ṭabaqāt span («… مُنْذِرِينَ» الدخان: ١ - ٣.) are the editor's, so a package that declares the pattern leaves them out and the span
+  guard compares the span without them (the smoke check the same; only uways declares one); `VK["mtd"]` — a defective past with the feminine
+  ta, its alif dropped (اشْتَهَتْ، جَرَتْ). Verse: one bayt = one sentence, the hemistich break as «•» (tabaqat-sakrat-al-mawt's mark).
+- **The eight packages** (1,296 tokens, 118 sentences, 72 new keys of which 24 verbs; each `tools/authoring/author_<slug with _>.py`; one chapter
+  each; every khabar whole with its isnād; NO correction; all `pending-scholarly-review`, published 2026-12-10 as the import):
+
+  | slug | book · vol:page | level (proposed → measured) | sentences / tokens |
+  |---|---|---|---|
+  | `tabaqat-dar-al-taam` | Ibn Saʿd 5:294–295 (ʿUmar II) | 4 → **4** (3.42) | 15 / 155 |
+  | `tabaqat-umar-wa-al-fitam` | Ibn Saʿd 3:228–229 | 4 → **4** (3.73) | 20 / 182 |
+  | `tabaqat-taam-umar` | Ibn Saʿd 3:212 | 5 → **6** (6.30) | 7 / 105 |
+  | `tabaqat-uways-ala-shatt-al-furat` | Ibn Saʿd 6:207 | 5 → **6** (6.04) | 12 / 125 |
+  | `tabaqat-umar-wa-mutammim` | Ibn Saʿd 3:289 | 5 → **4** (4.05) | 13 / 145 |
+  | `tabaqat-umm-sulaym-wa-abu-talha` | Ibn Saʿd 5:56 | 5 → **4** (3.65) | 22 / 223 |
+  | `tabaqat-said-wa-abd-al-malik` | Ibn Saʿd 5:97–98 | 6 → **4** (3.76) | 19 / 248 |
+  | `siyar-ya-abid-al-haramayn` | Siyar 8:412–413 | 6 → **6** (11.62) | 10 / 113 |
+
+- **Card titles**: umar-wa-al-fitam's card reads «عُمَرُ وَالْفِطَامُ» («ʿUmar and the Weaning»; the chapter keeps ʿUmar's words «لَا تُعَجِّلُوا
+  صِبْيَانَكُمْ عَنِ الْفِطَامِ» as its title) — the quotation was the tenth title cut with «…» at 360 px («v369-D» pins ≤ 9). Covers: the eight
+  have entries in `content/covers.json` from the existing pictures (bowls, camels, waterskin, kitab, adwind, camelbrand, masjid, mare), for the
+  owner's eye.
+- **Levels**: the scratch `level371.py` of v371-A was not kept; `sto/level.py` re-implements the v358-T index (mean glossary level of the matn
+  + 4 × the share at level ≥ 5 + ½ × hard constructions per sentence + mean sentence length / 10 + one per Qurʾān quotation + one per verse).
+  It reproduces all 20 levels v371-A published (2.44 … 6.31; hazila 2.44 against 2.39, kisa 6.31 against 6.40) and 6 of v358's 8. By it three
+  move down (mutammim, umm-sulaym, said-wa-abd-al-malik: plain narrative, short sentences once the isnād is out) and two up (taam-umar: one
+  52-token question kept whole, ʿUmar's recipe; uways: the Qurʾān and the long isnād's vocabulary).
+- **Qurʾān / ḥadīth inside** (QH, the manifest's reference verbatim in the about note, the hoca list «TO BE CHECKED» and the first token's
+  iʿrāb): uways — the istiʿādha, al-Dukhān 44:1–3 and 44:6; the e-text prints the two quotations vowelled, and those marks are kept and
+  completed in the house way (the fatḥa before a long alif, «حمٓ» with the muṣḥaf's madda; the attribution says so beside «every vowel is
+  ours»); umm-sulaym — the Prophet's words (al-Bukhārī / Muslim); ya-abid — the verses' allusions to the ḥadīth «لا يجتمع غبار في سبيل الله
+  ودخان جهنم» and to Āl ʿImrān 3:169.
+- **The Siyar span** (ya-abid): every printed vowel kept (siyar_layers), three words vowelled by us («وَمِائَةٍ» مِ، «وَأَنْفَذَهَا» نْ، «تَلْهَبُ» لْ هَ),
+  the footnote marks «(١)» «(٢)» dropped; the witness differs once — «الفضل بن عياض» for the Risāla's first «الفُضَيْلِ» (recorded, the Risāla
+  kept); the print's kasra in «الحَرَمِيْنِ» (the dual wants «الْحَرَمَيْنِ», as the title writes it) kept by the rule and put to the hoca.
+- **For the hoca** (each manifest lists its own, en + tr; the main ones): dar — «إِيَّاكُمْ أَنْ تُصِيبُوا» (the waw-less warning), «فُلَانَةُ» a diptote
+  badal, «أَنْ يَسْقُطَ» badal ishtimāl or mafʿūl li-ajlih, «هُوَ عَالِي الصَّوْتِ» a waw-less nominal ḥāl, «وَيْحَكِ» to the freedwoman; fitam —
+  «رُفْقَةٌ / رِفْقَةٌ», «لَا يَقَرُّ» (the shelf's يَقَرُّ; يَقِرُّ heard), «أُرِيغُهُ عَنِ الْفِطَامِ», «لَا تُعَجِّلِيهِ» Form II written (IV equally possible), «يَا بُؤْسًا
+  لِعُمَرَ», «أَنَّا نَفْرِضُ» (or «إِنَّا»); taam — «أَتَرَانِي» active (the passive «أَتُرَانِي» equally), «فَيُخْبَزَ خُبْزًا» ḥāl, «سُعْن», «مِنَ الْمَاءِ» the
+  deputy doer; uways — «أَنَّهُ» kept as the e-text writes it (the verse reads «إِنَّهُ»), «يَعْنِي عَلَى نَفْسِي»; mutammim — «فَأَبْصَرَ عُمَرُ», «الْمَاجِشُون»;
+  umm-sulaym — «خَيْرُ مَا كَانَ», «حُبَّ الْأَنْصَارِ التَّمْرَ» (al-Nawawī's three readings), «يَهْنِئُ»; said — «الْمُسَيّبِ» (the ya left, as the shelf's
+  other Saʿīd packages), «فِي حَدِيثِهِ هٰذَا الْإِسْنَادَ» (read «بِهٰذَا الْإِسْنَادِ», nasb), the question hamza left out in s9; ya-abid — «لَا يَسْتَوِي
+  وَغُبَارُ» (the waw extra for the metre), «نَصِيبِينَ» (the print's fatḥa: a diptote, or the mulḥaq plural).
+- **For the owner**: umm-sulaym tells of a child's death and has one veiled phrase about husband and wife («فَأَصَابَ مِنْ أَهْلِهِ», translated «he
+  was with his wife»); dar-al-taam has ʿUmar's «فَلَا أَمْسَكَهُ اللهُ» over an unborn child (a refusal of the poor's food, not a wish for harm);
+  ya-abid praises fighting and martyrdom (Ibn al-Mubārak at the frontier). Kept whole by the rule; listed in case he prefers them off the
+  children's shelf. Glossary entries reused with this story's own sense (GLOSS_HERE, the entries NOT changed): `waqif` (the founder of a waqf)
+  as «standing», `khirqa` (the Sufi cloak) as «a rag», `hamil` («carrier») as «pregnant», `salla` as «to pray», `farada` as «to assign a
+  stipend», `fadl-alam` / `sayf-name-amr` / `harim` / `uways` / `yazid` / `muhammad` for other men of the same name. `ward` (the shelf's «وَرْد», «rose») for the name in «وُهَيْبُ بْنُ الْوَرْدِ» — a name entry «الْوَرْد» of its own made the
+  page's analyser read the likening «خَدُّهُ كَالْوَرْدِ» as a kaf before a name (the two Tashbih checks and Talkhīṣ ch. 46 failed by it); the
+  token keeps its name tag. A new key for a new
+  sense: `ghurfa-scoop`, `hidhaa-shoe`, `tib-goodness`, `sabiha-raid`, `abir-perfume`, `halla-untie`, `ataba-tire`, `salaba-firm`.
+- **al-Nadwī, chapters 129–131** (v371-N2's method; the ledger appended, chapters 101–128 and every older glossary and paradigm entry
+  byte-identical, checked): Faṣl 3 «العهد المكّيّ من البعثة إلى الهجرة», printed pp. 179–180 (Shamela 170–171), al-Nadwī's own first section up
+  to his next heading «مبعثه»: 129 the forty years, the world on «شَفَا حُفْرَةٍ مِنَ النَّارِ» (Āl ʿImrān 3:103 woven in) and the first signs of dawn
+  (4 s, 41 t); 130 the unease at its height, solitude made dear (ʿĀʾisha's words woven in), the stones and trees greeting him (5 s, 86 t);
+  131 the true dream «مِثْلَ فَلَقِ الصُّبْحِ» and Ḥirāʾ, under the editor's bracketed «[في غار حراء:]» (not shown; the text his) (4 s, 42 t).
+  Shamela p. 169 (printed 177) — the Faṣl's title page listing its sections — is a contents page and is NOT shown (recorded in LEFT); the editor's
+  «[تباشير الصبح وطلائع السعادة:]» likewise. Package now 31 chapters / 182 sentences / 2,879 tokens. 20 new keys (7 verbs: خَطَا، آنَ يَئِينُ،
+  حَبَّبَ، بَعُدَ، حَسَرَ، تَزَوَّدَ، تَعَبَّدَ — آنَ's paradigm is ours, hollow with its first radical a hamza). For the hoca: «شَفَا» (estimated kasra),
+  the two ḥāl clauses of 129, «آنَ», «مِنْ فَاطِرِ الْكَوْنِ» hung on the guidance, «حَتَّى تَحْسِرَ عَنْهُ الْبُيُوتُ» (nasb; يَحْسُرُ heard), «إِلَّا قَالَ» (the
+  exception of states), «بُدِىءَ» (the print's old spelling of بُدِئَ, letters kept), «غَالِبًا», «حِرَاءٍ» (with tanwīn; «حِرَاءَ» heard). Next: chapter
+  132 «مبعثه» — the angel, «اقرأ» and al-ʿAlaq 96:1–5 (p. 171).
+- **The audit** (`tools/grammar_audit.js`, one run after everything, against a run on the reader of 44d322cd): 23 new records on the new
+  content, none gone anywhere, and ONE on an older package. Two were the author's and were corrected: «رَحِمَ اللهُ أَبَا مُحَمَّدٍ» after «فَقَالَ:»
+  named no seat and its «خَبَرِيَّةٌ لَفْظًا» read as a khabar (now «فِي مَحَلِّ نَصْبٍ مَقُولُ الْقَوْلِ، وَهِيَ دُعَاءٌ فِي صُورَةِ الْإِخْبَارِ», and the same
+  in umar-wa-mutammim's «يَرْحَمُ اللهُ»); «نَصِيبِينَ» said «by the kasra» under the print's fatḥa (now the diptote reading, the mulḥaq named).
+  Judged: `research/story-audit-triage-delta-imports371.json` +19 (17 E, 2 L — «الْحَرَمِينِ», the print's vowel), `…-sira.json` +2 E (130:s3
+  the case layer on «وَبُطُونِهَا، وَأَوْدِيَتِهَا»), and the new `…-sto372.json` 1 E: Taṣrīf al-ʿIzzī 16:s4:9 «حَيَّانِ» (the dual of حَيٌّ) — the case
+  layer now finds the batch's proper name «حَيَّان» (Harim ibn Ḥayyān) and asks for «حَيَّانُ». **Engine faults, NOT changed** (ENG owns the
+  engines): JumlaMahallEngine takes a mubtadaʾ's khabar clause for a ḥāl of the nearest definite noun (ya-abid 5:10, said 9:6) and an object
+  for a mubtadaʾ (mutammim 7:11, 8:14); SignEngine wants the five nouns' letters on «أَخِي» annexed to the speaker's yāʾ (×2); the case layer
+  gives a plural on the furthest pattern with «أَلْ» the diptote's fatḥa («لِلْمَسَاكِينِ»), writes the active «تُؤْتِ» for the passive, reads the
+  name «خَلَف» as the adverb, «لَأَحْسِبُ» as a noun, «حمٓ» as a doer, the foreign «سَابُورَ» as declined, and drops or garbles conjoined endings;
+  TaalluqEngine hangs «يَوْمَ» across a hemistich and the answer's fa, and «مَعَهَا» on the verb before «فَإِذَا»; the manṣūbāt scan offers «حُبَّ»
+  (after «قَالَ:») as an object of purpose; InnaEngine wants the kasra for an «أَنَّ» that opens a sentence right after the isnād (taam s2 — our
+  sentence division; v363 B reads only within one sentence).
+- **The audit's totals** (base 44d322cd → now): jumla contra 136 / 2,623 → 140 / 2,730, exact 23 → 23; sign 63 → 66; case 373 → 384 (of
+  100,187 → 101,653 judged); taʿalluq 253 / 1,351 → 255 / 1,367, exact 222 → 224; إِنَّ / أَنَّ 19 / 1,318 → 20 / 1,339; manṣūbāt 20 → 21;
+  adab 569, Shudhūr 24, order 1 unchanged.
+- **Refit** (`release.py` REFIT, 25 min, exit 0; run again after the name fix — every model byte-identical, the drills' one row): irab_model 2,515 weights over 85,811 rows, 145 texts, held-out 65.534 / 80.704 (65.535 /
+  80.638 at v371-N2); **bāb model 843 roots, ten shuffles 61.92 ± 0.66 (top-2 83.05 ± 0.64)** — above the «v368-ML» pin 61.38 / 82.13, which is
+  NOT changed; seed 7 61.9 % (the page's figure); figure model top-3 20.4 % (23.3 % at v371-N2), F1 9.8. The Lāmiyya ledger re-proved
+  (`tools/ledger/lamiyya_ledger.py`): probe lam:L286#3 (root ه م م, bāb 1) silent → pass, answered by the new هَمَّ يَهُمُّ — probes 164 → 165 pass,
+  8 → 7 silent; the shelf's R1 861 / 850 (835 / 824), R2 781 / 378; no status count moved.
+- **Gate**: validators 0 errors on all nine packages; `check_i18n.py` clean; `inventory.py --check` «nothing is lost» (one accepted line: the
+  Sīra's text hash, chapters 129–131 appended; the only changed story hashes are the Sīra's and Shudhūr's gloss hash, which predates this wave);
+  `local_gate.sh --quick` OK (145 packages validated, 0 failed; 97 + 11 unit tests; no drift), and `inventory.py --check` again after the
+  last commit: OK, nothing lost.
+- **The suite** (`SMOKE_ONLY='^(?!v369-vowel|v371-R roles|v372-H roles)' … tools/smoke_shards.py`): the shards' run (724 checks; the two «ran in no process» ERRORS are the
+  locked checks the pattern leaves out) failed 21; the three Tashbih checks (the name entry above) and «v369-D» (covers, the cut title) are
+  fixed, the failing set re-run after the second refit: **17 FAIL**, every pin left as it was (rate371: never looser). On the reader of
+  44d322cd the same checks PASS except «v365-A» (Shudhūr chapters 16, 20, 34, 45 changed — before this wave), so the other 16 are this
+  content's effect on the engines and models, for ENG / the owner:
+  figure model held-out top-3 **20.4 %** (floor 26.6 measured at v174; 23.3 at v371-N2 — the refit over the new corpus; the name fix did not
+  move it); wave 184 «مَا» **69 / 1,077** = 6.407 % > 60 / 1,057; v316 the audits [[2, 85.4], [99.7]]; v334 the Tartīb corpus audit moved to
+  3,026 / 1,131 / 1; v345 SignEngine **66 / 41,874** > 63 / 41,042; v345 إِنَّ / أَنَّ **20 / 1,339** > 19 / 1,316; v345-D DabtEngine **384 / 101,653**
+  > 373 / 100,187; v361 the reasons' second pass — al-usul-al-munifa s3:48 «الْمِسْكِينَ», whose authored line says «بِالْيَاءِ لِأَنَّهُ جَمْعُ مُذَكَّرٍ
+  سَالِمٌ» of a singular, now read with the fatḥa (the older line's slip, exposed — NOT edited); v368-V the voice's sentence path diff 20 of
+  8,270; v327 the object + pronoun **10 / 486** > 7 / 457 (dar 1:s13:4, fitam 1:s9:11, 1:s16:2); v327 kāna **68 / 1,217** > 60 / 1,189 (said
+  1:s10:3, 1:s10:12, taam 1:s2:10, mutammim 1:s12:9, umm-sulaym 1:s13:2, uways 1:s12:1, ya-abid 1:s5:2); v332 naʿt natMis 21 (≤ 20);
+  v332 the mafʿūl muṭlaq probe «بَكَى … كَثِيرًا» keeps «مَفْعُولٌ بِهِ» in its shortlist — the shelf now holds the received «لَبَكَيْتُهُ»,
+  «بَكَيْتُهُ» (mutammim: بَكَاهُ «to weep for him»), so بَكَى is no longer only intransitive; v332 mafʿūl lahu i18 20 (umm-sulaym 1:s20:2
+  «حُبَّ»); v371-P the claim against the lines **1,236 / 84,514** > 1,212 / 83,257; v371-Q the Qawāʿid false alarms **48 / 8,270** > 45 /
+  8,139.
+- **What is left**: the 29 imported spans are done (28 shelved, one left out pending the owner); al-Nadwī from chapter 132 «مبعثه» (the first
+  revelation, al-ʿAlaq 96:1–5, then Khadīja and Waraqa); the engine faults above for ENG; the owner's word on the left-out span, the three
+  flagged stories and the levels that moved by two (said-wa-abd-al-malik 6 → 4).

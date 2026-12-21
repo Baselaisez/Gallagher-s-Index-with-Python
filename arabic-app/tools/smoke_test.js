@@ -21535,7 +21535,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
   });
 
   // >>> v371-A — the imported stories, first and second batches (research/story-imports-2026-12-10.json → packages; CLAUDE.md «v371-A»)
-  await check('v371-A — the imported stories, first and second batches: twenty of the 29 spans v371-I imported verbatim (Ibn Saʿd\'s Ṭabaqāt on «مِنَ الطَّبَقَاتِ الْكُبْرَى», al-Dhahabī\'s Siyar on «الْأَخْبَار وَالتَّرَاجِم») are packages — each package\'s letters EQUAL its imported span\'s (no word moved, added or dropped), every vowel a Siyar print writes kept (only the shelf\'s declared spellings touch one) and the vowels we add named in the about note, the Siyar witness compared, the isnād kept, no correction, a list for the hoca, every key an older package holds reused with its lemma, every audit record on them judged, all awaiting review', async () => {
+  await check('v371-A — the imported stories, all three batches: twenty-eight of the 29 spans v371-I imported verbatim (the 29th, siyar-abu-hanifa-yatruku-al-kalam, left out as unsuitable for children — v372-STO) (Ibn Saʿd\'s Ṭabaqāt on «مِنَ الطَّبَقَاتِ الْكُبْرَى», al-Dhahabī\'s Siyar on «الْأَخْبَار وَالتَّرَاجِم») are packages — each package\'s letters EQUAL its imported span\'s (no word moved, added or dropped), every vowel a Siyar print writes kept (only the shelf\'s declared spellings touch one) and the vowels we add named in the about note, the Siyar witness compared, the isnād kept, no correction, a list for the hoca, every key an older package holds reused with its lemma, every audit record on them judged, all awaiting review', async () => {
     const fs = require('fs'), path = require('path'), J = JSON.stringify, ROOT = path.join(__dirname, '..');
     // [chapters, sentences, tokens, level, shelf] — the level from the v358-T index (scratch v371/a/level371.py, recorded in CLAUDE.md «v371-A»)
     const IDS = {
@@ -21547,7 +21547,17 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       'siyar-ibn-al-mubarak-inda-hammad-ibn-zayd': [1, 14, 109, 3, 'akhbar'], 'tabaqat-said-wa-al-sakran': [1, 10, 101, 4, 'tabaqat'], 'siyar-mafawiz-al-isnad': [1, 8, 84, 3, 'akhbar'],
       'siyar-ibn-al-mubarak-wa-al-sufiyya': [1, 8, 102, 4, 'akhbar'], 'tabaqat-said-yuzawwiju-ibnatahu': [1, 10, 109, 4, 'tabaqat'], 'tabaqat-ibrahim-al-taymi-fi-al-sijn': [1, 15, 115, 4, 'tabaqat'],
       'siyar-kisa-abi-hanifa': [1, 8, 115, 6, 'akhbar'], 'tabaqat-ghulam-muallam': [1, 12, 128, 4, 'tabaqat'], 'siyar-abu-hanifa-wa-al-mansur': [1, 16, 133, 4, 'akhbar'],
-      'siyar-al-mubariz-bi-tarasus': [1, 11, 130, 4, 'akhbar'] };
+      'siyar-al-mubariz-bi-tarasus': [1, 11, 130, 4, 'akhbar'],
+      // batch 3 (v372-STO): the last eight; uways quotes al-Dukhān (the edition's printed references left out), ya-abid is seven verses
+      'tabaqat-dar-al-taam': [1, 15, 155, 4, 'tabaqat'], 'tabaqat-umar-wa-al-fitam': [1, 20, 182, 4, 'tabaqat'], 'tabaqat-taam-umar': [1, 7, 105, 6, 'tabaqat'],
+      'tabaqat-uways-ala-shatt-al-furat': [1, 12, 125, 6, 'tabaqat'], 'tabaqat-umar-wa-mutammim': [1, 13, 145, 4, 'tabaqat'], 'tabaqat-umm-sulaym-wa-abu-talha': [1, 22, 223, 4, 'tabaqat'],
+      'tabaqat-said-wa-abd-al-malik': [1, 19, 248, 4, 'tabaqat'], 'siyar-ya-abid-al-haramayn': [1, 10, 113, 6, 'akhbar'] };
+    // (v372-STO) the one span left out (its fiqh question on divorce, menses and intercourse is not for a children's reader): never shelved
+    const LEFT_OUT = ['siyar-abu-hanifa-yatruku-al-kalam'];
+    // (v372-STO) a span of verse carries one «•» per bayt (the house's hemistich mark); the others none
+    const VERSE = { 'siyar-ya-abid-al-haramayn': 7 };
+    // (v372-STO) the edition's printed Qurʾān references inside a Ṭabaqāt span are the editor's, left out of the package (imports371_common.EDITOR_REFS)
+    const REFS = { 'tabaqat-uways-ala-shatt-al-furat': /(?<=»)\s*الدخان:\s*[٠-٩]+(?:\s*-\s*[٠-٩]+)?\s*\.?/g };
     const IMP = JSON.parse(fs.readFileSync(path.join(ROOT, 'research/story-imports-2026-12-10.json'), 'utf8')).stories, IMPS = new Set(IMP.map(s => s.slug));
     const r = await page.evaluate(ids => {
       const out = {}; for (const id of ids) { const st = STORIES.find(s => s.id === id); if (!st) { out[id] = null; continue; } const S = st.chapters.flatMap(c => c.sentences);
@@ -21558,11 +21568,12 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     const bad = [];
     // a shelved import must be pinned here (a later batch adds its own ids to this table)
     for (const id of r.shelved) if (IMPS.has(id) && !(id in IDS)) bad.push(id + ' is shelved but not pinned by this check');
+    for (const id of LEFT_OUT) if (r.shelved.includes(id)) bad.push(id + ' was left out (unsuitable for children) but is shelved');
     const DIA = /[ً-ْٰ]/, fold = w => w.normalize('NFC').replace(/[ً-ْٰـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/[^ء-ي]/g, '');
     const words = txt => txt.normalize('NFC').replace(/\([٠-٩0-9]+\)/g, ' ').split(/\s+/).map(w => w.replace(/^[^ء-ي]+|[^ء-يً-ْٰ]+$/g, '')).filter(w => fold(w));
     // (batch 2) the witness's taṣliya / taraḥḥum signs «ﷺ» «﵀» are read as their words, as the authoring kit reads them
     const span = (id, kind) => fs.readFileSync(path.join(ROOT, 'research/sources', id + '-' + kind + '.txt'), 'utf8').split('\n').filter(l => l.trim() && !l.startsWith('#') && !l.startsWith('--- span') && l.trim() !== '[…]').join('\n')
-      .replace(/ﷺ/g, ' صلى الله عليه وسلم ').replace(/﵀/g, ' رحمه الله ');
+      .replace(/ﷺ/g, ' صلى الله عليه وسلم ').replace(/﵀/g, ' رحمه الله ').replace(kind === 'src' && REFS[id] ? REFS[id] : /(?!)/g, ' ');
     const split = w => { const o = []; for (const ch of w.normalize('NFC')) { if (DIA.test(ch) && o.length) o[o.length - 1][1] += ch; else if (!DIA.test(ch)) o.push([ch, '']); } return o.map(([l, m]) => [l, [...m].sort().join('')]); };
     const sub = (a, b) => [...a].every(c => b.includes(c));
     const G = {}; for (const d of fs.readdirSync(path.join(ROOT, 'content/samples'))) { const f = path.join(ROOT, 'content/samples', d, 'glossary.json'); if (!IDS[d] && fs.existsSync(f)) G[d] = JSON.parse(fs.readFileSync(f, 'utf8')).entries; }
@@ -21571,7 +21582,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     for (const [id, want] of Object.entries(IDS)) {
       const p = r.out[id]; if (!p) { bad.push(id + ' missing'); continue; } tokens += p.n[2];
       if (J(p.n) !== J(want.slice(0, 3)) || p.level !== want[3] || p.shelf !== want[4]) bad.push(id + ' ' + J([p.n, p.level, p.shelf]) + ' ≠ ' + J(want));
-      if (p.dots) bad.push(id + ' carries a verse mark');
+      if (p.dots !== (VERSE[id] || 0)) bad.push(id + ' carries ' + p.dots + ' verse mark(s), not ' + (VERSE[id] || 0));
       // the span guard: the package's words ARE the span's words, letter for letter once the vowels are stripped
       const src = words(span(id, 'src')); if (J(src.map(fold)) !== J(p.words.map(fold))) bad.push(id + ' — its letters are not its imported span\'s');
       const m = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/samples', id, 'manifest.json'), 'utf8')), a = m.attribution || {};
@@ -21608,8 +21619,9 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     }
     // every audit record on the batches judged by the line (tools/grammar_audit.js, 2026-12-10: batch 1, 9 → 1 the author's wording, corrected; 8 E;
     // batch 2, one audit at the end of the batch: 16 new, all on its ten packages → 15 E, 1 L (the print's «يَأْمُرُكُ», kept by the Siyar rule))
+    // (v372-STO) batch 3, one audit at the end: 21 new on the eight packages → 2 the author's (corrected), 17 E, 2 L (the print's kasra in «الْحَرَمِينِ»)
     const D = JSON.parse(fs.readFileSync(path.join(ROOT, 'research/story-audit-triage-delta-imports371.json'), 'utf8'));
-    if (D.tag !== 'imports371' || D.records.length !== 24 || D.records.some(x => !(x.pkg in IDS) || !['E', 'C', 'L'].includes(x.verdict) || !x.why)) bad.push('the triage delta: ' + J(D.records.map(x => [x.key, x.verdict])));
+    if (D.tag !== 'imports371' || D.records.length !== 43 || D.records.some(x => !(x.pkg in IDS) || !['E', 'C', 'L'].includes(x.verdict) || !x.why)) bad.push('the triage delta: ' + J(D.records.map(x => [x.key, x.verdict])));
     if (bad.length) throw new Error(bad.slice(0, 8).join(' | ') + (bad.length > 8 ? ' … +' + (bad.length - 8) : ''));
     console.log('      ' + Object.keys(IDS).length + ' of the ' + IMP.length + ' imported spans shelved, ' + Object.values(IDS).reduce((a, x) => a + x[1], 0) + ' sentences, ' + tokens + ' tokens, Levels ' + [...new Set(Object.values(IDS).map(x => x[3]))].sort().join('/') + '; ' + added + ' glossary keys the batches coined; ' + qhN + ' Qurʾān / ḥadīth quotation(s) marked with their reference');
   });
@@ -21883,8 +21895,10 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       [125, 'زواجه صلى الله عليه وسلم من خديجة', 'وكانرسولاللهصلياللهعليهوسلممغتبط'],
       // (v371-N2, round 4) appended:
       [126, 'زواجه صلى الله عليه وسلم من خديجة', 'ويريالمتتبع'], [127, 'قلق غامض وعدم ترقب لنبوة أو رسالة', 'وكانرسولاللهصلياللهعليهوسلميجد'],
-      [128, 'قلق غامض وعدم ترقب لنبوة أو رسالة', 'وكانمنحكمهالله']];
-    const COUNTS = [28, 169, 2710], LEVEL = 5;
+      [128, 'قلق غامض وعدم ترقب لنبوة أو رسالة', 'وكانمنحكمهالله'],
+      // (v372-STO, round 5) appended — Faṣl 3 begins (its contents page, Shamela p. 169, is not shown):
+      [129, 'العهد المكي من البعثة إلى الهجرة', 'اتمرسولالله'], [130, 'العهد المكي من البعثة إلى الهجرة', 'وبلغقلقرسول'], [131, 'العهد المكي من البعثة إلى الهجرة', 'وكاناولما']];
+    const COUNTS = [31, 182, 2879], LEVEL = 5;
     const PERMISSION = '«I do have the permission of al-Nadwī. And al-Nadwī bestowed all his Arabic teaching materials of this kind on the whole Islamic world; his family holds no copyright.»';
     const raw = fs.readFileSync(path.join(ROOT, 'research/sources/al-sira-al-nabawiyya-nadwi-src.txt'), 'utf8').normalize('NFC');
     let matn = [], keep = false;   // al-Nadwī's matn only: the hashiya (the editor's notes) is never read

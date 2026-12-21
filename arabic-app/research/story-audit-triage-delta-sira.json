@@ -1,7 +1,7 @@
 {
  "tag": "sira",
  "wave": "v359-S",
- "note": "al-Nadwī's Sīra (al-sira-al-nabawiyya-nadwi, chapters 101–106): every contradiction tools/grammar_audit.js listed on the new package, judged by the line. The first run listed 15; five were the author's (the clause line of «وَسَلَّمَ» in the prayer after the Prophet's name said «conjoined to صَلَّى» where Qawāʿid al-Iʿrāb names a clause conjoined to a muʿtariḍa as part of the muʿtariḍa with no seat) and the kit's line was corrected (listed under «corrected»). Second run: 10 records, all judged here: E = the engine is wrong by the books. One record is an older line (talkhis-al-miftah 14:s4:2) that the case engine reads differently once the Sīra is on the shelf; judged E, the authored line unchanged. Instalment 2 (chapters 107–112): the audit listed 18 new records on the package, judged here (15 E, 2 C, 1 undecided — «وأنّه», listed for the hoca); none was the author's. Instalment 3 (v371-N, chapters 113–116): the audit listed 7 new records on the package, judged here (5 E, 2 C with book lines — «الٓمٓ» by Ibn ʿAqīl l. 322 on the opening letters, «بَيْنَ» two taʿalluqs); none was the author's. Instalment 4 (v371-N, chapters 117–120): the audit listed 7 new records; one was the author's (117:s2:10 «الْمُسْلِمِينَ» after «مِنْ» given the kasra by the kit's MJ helper — corrected to the yāʾ of the sound plural; listed under «corrected»), the other 6 judged E here. Instalments 5–6 (v371-N, chapters 121–125): ONE audit after both listed 11 new records, judged here (7 E; 4 C with book lines — the name «الْعَاصِ» written without its yāʾ, Ibn ʿAqīl l. 760 on the manqūṣ; three ẓurūf with two taʿalluqs); none the author's. Round 4 (v371-N2, chapters 126–128): ONE audit listed 3 new records on the package (and none gone elsewhere), judged here (2 E; 1 C with a book line — «بَعْدَ» with two taʿalluqs); none the author's.",
+ "note": "al-Nadwī's Sīra (al-sira-al-nabawiyya-nadwi, chapters 101–106): every contradiction tools/grammar_audit.js listed on the new package, judged by the line. The first run listed 15; five were the author's (the clause line of «وَسَلَّمَ» in the prayer after the Prophet's name said «conjoined to صَلَّى» where Qawāʿid al-Iʿrāb names a clause conjoined to a muʿtariḍa as part of the muʿtariḍa with no seat) and the kit's line was corrected (listed under «corrected»). Second run: 10 records, all judged here: E = the engine is wrong by the books. One record is an older line (talkhis-al-miftah 14:s4:2) that the case engine reads differently once the Sīra is on the shelf; judged E, the authored line unchanged. Instalment 2 (chapters 107–112): the audit listed 18 new records on the package, judged here (15 E, 2 C, 1 undecided — «وأنّه», listed for the hoca); none was the author's. Instalment 3 (v371-N, chapters 113–116): the audit listed 7 new records on the package, judged here (5 E, 2 C with book lines — «الٓمٓ» by Ibn ʿAqīl l. 322 on the opening letters, «بَيْنَ» two taʿalluqs); none was the author's. Instalment 4 (v371-N, chapters 117–120): the audit listed 7 new records; one was the author's (117:s2:10 «الْمُسْلِمِينَ» after «مِنْ» given the kasra by the kit's MJ helper — corrected to the yāʾ of the sound plural; listed under «corrected»), the other 6 judged E here. Instalments 5–6 (v371-N, chapters 121–125): ONE audit after both listed 11 new records, judged here (7 E; 4 C with book lines — the name «الْعَاصِ» written without its yāʾ, Ibn ʿAqīl l. 760 on the manqūṣ; three ẓurūf with two taʿalluqs); none the author's. Round 4 (v371-N2, chapters 126–128): ONE audit listed 3 new records on the package (and none gone elsewhere), judged here (2 E; 1 C with a book line — «بَعْدَ» with two taʿalluqs); none the author's. ROUND 5 (v372-STO, chapters 129–131): one audit after the three; 2 new records, both the case layer on 130:s3 (E), none the author's, none gone.",
  "corrected": [
   {
    "engine": "jumla",
@@ -693,6 +693,28 @@
     "ar": "كدأبك: جار ومجرور، قيل: متعلقان بقوله (قفا نبك) وقيل: الكاف اسم بمعنى "
    },
    "cluster": "taalluq-two-readings"
+  },
+  {
+   "engine": "case",
+   "key": "al-sira-al-nabawiyya-nadwi:130:s3:14",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "130",
+   "sen": "s3",
+   "word": "وَبُطُونِهَا",
+   "verdict": "E",
+   "why": "«وَيُفْضِيَ إِلَى شِعَابِ مَكَّةَ وَبُطُونِهَا وَأَوْدِيَتِهَا» — «بُطُونِهَا» is conjoined to «شِعَابِ» after «إِلَى», in jarr by the kasra, annexed to «هَا»; the engine's output drops the ending of the conjoined noun («وَبُطُونهَا»).",
+   "round": "v372-STO"
+  },
+  {
+   "engine": "case",
+   "key": "al-sira-al-nabawiyya-nadwi:130:s3:15",
+   "pkg": "al-sira-al-nabawiyya-nadwi",
+   "ch": "130",
+   "sen": "s3",
+   "word": "وَأَوْدِيَتِهَا",
+   "verdict": "E",
+   "why": "«وَأَوْدِيَتِهَا» is the third of «شِعَابِ … وَبُطُونِهَا وَأَوْدِيَتِهَا» after «إِلَى», in jarr; the engine reads it as an object in nasb and writes the impossible «وَأَوْدِيَتِيَهَا».",
+   "round": "v372-STO"
   }
  ]
 }
