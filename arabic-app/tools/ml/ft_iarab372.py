@@ -8,7 +8,8 @@
                         verse must not weigh twice in the ending head.
          iarab-hadith   content/eval/iarab372_hadith_train.jsonl — stretches of ḥadīth as four classical books quote them (al-ʿUkbarī,
                         al-Suyūṭī, Ibn Mālik, Ibn Farḥūn; public domain), the role of the words the author analyses; the ending only
-                        where the edition writes the mark. PARTIAL in the same way.
+                        on such a word, where the edition's vowel agrees with the office he states (the rest of the edition's
+                        vowelling is the modern editor's and is masked). PARTIAL in the same way.
   DEV    dev-iarab-quran   iarab372_quran_dev.jsonl (DEV sūras)      dev-iarab-hadith   iarab372_hadith_dev.jsonl (the DEV draw)
   The RETIRED sūras' file (iarab372_quran_retired.jsonl) is NO source: those verses are the Qurʾān part of the locked vowelling set.
   The LOCKED ḥadīth test (content/eval/locked_hadith372.jsonl) is NOT opened here. What protects it: content/eval/hadith372_wall.json
@@ -48,7 +49,10 @@ def _rows(recs, source, split, row, clean, bare, MARK, with_vowels, group):
             v = clean(t); b = bare(v)
             if not b: continue
             w = lab.get(i) or {}
-            ws.append(b); vs.append(v if (with_vowels and MARK.search(v)) else None)
+            # the ending is a label only on a word whose office the author states AND whose written vowel agrees with it (the editions' vowelling of
+            # the other words is the modern editor's: not a label)
+            ok = with_vowels and MARK.search(v) and w.get("cls") and IC.strong(w, toks, i)
+            ws.append(b); vs.append(v if ok else None)
             ro.append((w.get("role") if w.get("cls") == "noun" else w.get("cls")) if w.get("cls") else None)
             ca.append(CASE.get(w.get("case") or "") if w.get("cls") == "noun" else None)
         if not any(ro): continue

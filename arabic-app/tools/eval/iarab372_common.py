@@ -82,7 +82,7 @@ def skel(x):
 def same_word(a, b):
     """two spellings of one Qurʾān word (letters; then without alif / hamza seats)"""
     a1, b1 = letters(a), letters(b)
-    return bool(a1) and (a1 == b1 or (len(a1) > 1 and skel(a) == skel(b) and skel(a) != ''))
+    return bool(a1) and (a1 == b1 or (len(a1) > 1 and skel(a) == skel(b) and len(skel(a)) >= 3))
 
 # ── the statement reader ────────────────────────────────────────────────────────────────────────────────────────────────────────
 KANA = r'(?:كان|كانت|كانوا|كنتم|كنا|كنت|يكون|تكون|يكن|تكن|نكن|اكن|اكون|نكون|يكونوا|تكونوا|كونوا|كن|ليس|ليست|ليسوا|لستم|لست|لسنا|صار|اصبح|اصبحوا|اصبحتم|يصبح|تصبح|امسي|اضحي|ظل|ظلت|يظل|بات|زال|يزال|تزال|يزالون|زالت|دام|دمت|دمتم|كاد|يكاد|تكاد|كادوا|عسي|ما زال|لا يزال|ما دام)'
@@ -98,7 +98,7 @@ CLAIMS = [
     ('lah',        A + r'مفعول (?:له|لاجله|من اجله)' + B + r'|' + NSB + r' علي (?:انه )?(?:ال)?مفعول (?:له|لاجله|من اجله)'),
     ('maah',       A + r'مفعول معه' + B),
     ('zarf',       A + r'مفعول فيه|' + NSB + r' علي (?:ال)?ظرف(?:يه)?' + B + r'|' + A + r'ظرف (?:زمان|مكان|ل|لما|ملغي|متعلق)|^ظرف' + B),
-    ('maful',      A + r'مفعول (?:به|اول|ثان|ثاني|ثالث)' + B + r'|' + r'(?<!اسم )(?<!اسم ال)' + A + r'(?:ال)?مفعول(?:ه)?' + B + r'(?! (?:في المعني|مطلق|له|لاجله|من اجله|معه|فيه|ما لم|لم يسم))'),
+    ('maful',      A + r'مفعول (?:به|اول|ثان|ثاني|ثالث)' + B + r'|' + r'(?<!اسم )(?<!اسم ال)' + A + r'(?:ال)?مفعول(?:ه)?' + B + r'(?! (?:من' + B + r'|بمعني|في المعني|مطلق|له|لاجله|من اجله|معه|فيه|ما لم|لم يسم))'),
     ('ismKana',    A + r'اسم «?' + KANA + r'»?' + B + r'|' + A + r'اسم ما (?:الحجازيه|النافيه)|(?:رفع|مرفوع[هة]?) ب«?' + KANA + r'»?' + B),
     ('khabarKana', A + r'خبر «?' + KANA + r'»?' + B + r'|' + A + r'خبر ما (?:الحجازيه|النافيه)'),
     ('ismInna',    A + r'اسم «?' + INNA + r'»?' + B + r'|(?:نصب|منصوب[هة]?) ب«?' + INNA + r'»?' + B + r'|' + A + r'اسم لا (?:النافيه للجنس|التبرئه)|(?:نصب|منصوب[هة]?) ب(?:لا )?التبرئه'),
@@ -107,8 +107,8 @@ CLAIMS = [
     ('khabar',     A + r'خبر(?: ال)?(?:ابتداء|مبتدا)|' + A + r'(?:ال)?خبر(?:ه|ها)?' + B + r'(?! (?:«?' + KANA + r'|«?' + INNA + r'|ما' + B + r'|لا' + B + r'))'),
     ('fail',       r'(?<!اسم )(?<!اسم ال)(?<!نائب )(?<!نائب ال)' + A + r'فاعل(?:ه)?' + B + r'(?! في المعني)' + r'|(?:رفع|مرفوع[هة]?|ارتفع) بفعله(?:م|ا|ما)?' + B),
     ('mudafIlayh', A + r'مضاف اليه|(?:جر|خفض|مجرور[هة]?|مخفوض[هة]?) ب(?:ال)?اضافه'),
-    ('nat',        A + r'(?:نعت|صفه)' + B + r'(?! مشبهه)|' + A + r'(?:ال)?نعت' + B + r'|' + A + r'وصف ل'),
-    ('atf',        A + r'(?:معطوف[هة]?|عطف|نسق|منسوق) علي|' + A + r'عطف بيان|' + A + r'(?:جر|رفع|نصب|خفض) (?:ب|علي )?(?:ال)?نسق|^(?:معطوف|عطف|نسق)' + B + r'(?! و)'),
+    ('nat',        A + r'(?:نعت|صفه)' + B + r'(?! مشبهه| غالبه| مدح| ذم| الله| من صفات)|' + A + r'(?:ال)?نعت' + B + r'|' + A + r'وصف ل'),
+    ('atf',        A + r'(?:معطوف[هة]?|عطف|نسق|منسوق) علي|' + A + r'عطف بيان|' + A + r'(?:جر|رفع|نصب|خفض) (?:ب|علي )?(?:ال)?نسق|^(?:معطوف|عطف|نسق)' + B + r'(?= (?:عليه|عليها|عليهما|عليهم)|$)'),
     ('badal',      A + r'بدل(?:ا)?' + B + r'(?! عن| من (?:ال)?(?:واو|ياء|همزه|الف|تاء|نون|ميم|هاء|لام|حرف|ها' + B + r'))|' + A + r'البدل' + B + r'|' + A + r'(?:نصب|رفع|جر|خفض) علي البدل'),
     ('hal',        A + r'حال(?:ا)?' + B + r'|' + NSB + r' علي (?:ال)?حال|في موضع (?:ال)?حال|' + A + r'الحال' + B),
     ('tamyiz',     A + r'تمييز(?:ا)?' + B + r'|' + NSB + r' علي (?:ال)?(?:تمييز|تفسير)' + B + r'|' + A + r'التمييز' + B),
@@ -168,10 +168,7 @@ def read_claim(text, whole=None, maxw=9, start_only=True, before=None):
                 if not hits: return None
                 out['role'] = max(hits)[1]
         # a second, different office in the same head clause → two analyses («خبر أو بدل»); «مفعول … والفاعل …» of another word is not read here
-        for k, rx in CLAIMS:
-            if k != best[0]:
-                m = rx.search(b, best[2])
-                if m and re.search(A + r'او' + B, b[best[2]:m.start()]): out['alt'] = True
+        if re.search(A + r'او' + B, b[best[2]:best[2] + 60]): out['alt'] = True      # «حال أو بيان», «بدل من ذا أو عطف بيان»: two analyses
     elif re.match(r'(?:هو )?فعل' + B, b) and VERB.search(' '.join(b.split()[:3])): out = {'cls': 'verb', 'at': 0}
     elif PART.search(b): out = {'cls': 'particle', 'at': 0}
     if out is None: return None
@@ -210,6 +207,14 @@ def prep_prefixed(w):
     if re.match(r'^[وف]?[َ]?[بل]ِ[ء-ي]', v) and len(b) > 3: return True
     if re.match(r'^[وف]?(?:بال|لل|كال)', b) and len(b) > 4: return True
     return False
+def verbish(w):
+    """the word's letters and vowels show a VERB (a plural in «ـوا / ـون», a muḍāriʿ by its first letter and its ending): a noun office
+    said of it is a clause's office (the maṣdar of «أن …», a ḥāl clause) — no label"""
+    v = re.sub('[ۖ-ۭ]', '', w); b = letters(w); b1 = re.sub('^[وفل]', '', b) if len(b) > 3 else b
+    if nounish(w) or re.search('[ًٌٍ]', v): return False
+    if b1.endswith('وا') and len(b1) >= 4: return True
+    if re.match('^[يت]', b1) and len(b1) >= 4 and (b1.endswith('ون') or re.search('[ُْ]$', v)): return True
+    return False
 def nounish(w):
     """the word's own letters and vowels show a noun: tanwīn, the article, or tāʾ marbūṭa"""
     v = re.sub('[ۖ-ۭ]', '', w); b = letters(w)
@@ -223,6 +228,10 @@ def shown_case(w):
     """the case a noun's own final vowel shows (None where it cannot be told: no mark, a long vowel, a joined pronoun)"""
     w = re.sub('[ۖ-ۭ]', '', w)
     if re.search('ً[اى]?$', w): return 'nasb'
+    mp = re.match('^(.*[ء-ي])([ً-ْ]*)(هُ|هِ|هَا|ها|هُمْ|هِمْ|هُمُ|هِمُ|هُمَا|هِمَا|هُما|هِما|هُنَّ|هِنَّ|كَ|كِ|كُمْ|كُمُ|كُمَا|كُما|كُنَّ|نَا|نا)$', w)
+    if mp and len(letters(mp.group(1))) >= 2 and not letters(w).endswith(('الله', 'لله', 'اله')):                       # (after the locked ḥadīth set was written, 68acf66) a joined pronoun: the case is the HOST's last vowel
+        marks = mp.group(2).replace('ّ', '')                        # («صُدُورُهُمْ» → rafʿ, «كِتابَهُ» → naṣb); a host that ends in a long vowel or a sukūn tells nothing
+        return ('raf' if marks == 'ُ' else 'nasb' if marks == 'َ' else 'jarr' if marks == 'ِ' else None) if len(marks) == 1 else None
     m = re.search('([ء-ي])([ً-ْ]*)$', w)
     if not m: return None
     marks = m.group(2).replace('ّ', '')
@@ -250,6 +259,10 @@ def gate(claim, w, prev=None):
         if re.search('ماض', ph) and re.search('[ء-ي]ُ$', re.sub('[ۖ-ّۭ]', '', w)): return None, 'a māḍī that ends in ḍamma (another reading)'
         return cl, None
     role = cl['role']
+    if verbish(w): return None, 'a noun office on a word that shows a verb (a clause\'s office)'
+    if re.match(r'^[وفبل]?ان(?:ه|ها|هم|هما|هن|ك|كم|ي|نا|ني|كما)?$', b): return None, '«أنّ / إنّ» with its pronoun: the office is the clause\'s'
+    if role == 'atf' and not nounish(w) and sc != 'jarr': return None, 'a conjoined word that does not show a noun (a verb joined to a verb)'
+    if cl.get('pair') and not (nounish(w) or (sc and sc == CASE_OF.get(role))): return None, 'two words named together: the first does not show the office\'s case'
     if (b1 in ZARFW or b in ZARFW) and role != 'zarf': return None, 'a ẓarf given a phrase\'s office'
     if prev is not None and letters(prev) in ('من', 'في', 'عن', 'علي', 'الي', 'حتي', 'ومن', 'وفي', 'وعن', 'وعلي', 'والي', 'فمن', 'ففي') and role != 'majrur' and not inplace: return None, 'an office other than majrūr on the word a jarr letter governs (another wording)'
     if b1 in KANAW and role in ('ismKana', 'khabarKana', 'ismInna', 'khabarInna', 'fail', 'mubtada', 'khabar'): return None, 'an office said beside a nāsikh verb (its hidden pronoun)'
@@ -320,7 +333,7 @@ def extract_claims(text, base_l, strict_plain=True):
                         and not re.search(r'^\s*:?\s*\S+(?:\s+\S+)?\s+و(?:ال)?(?:خبر|فاعل|مفعول|مجرور|مبتدا|مضاف)', H(rest2)):
                     at2 = [i for i in range(len(base_l) - 1) if base_l[i] == L2[0] and base_l[i + 1] == L2[1]]
                     if len(at2) == 1 and (at2[0], cl3.get('role')) not in used:
-                        used.add((at2[0], cl3.get('role'))); cl3['named'] = 'quoted'; cl3['muDaf'] = True; cl3['phrase'] = '«%s» %s' % (x, cl3['phrase']); out.append((at2[0], cl3, a))
+                        used.add((at2[0], cl3.get('role'))); cl3['named'] = 'quoted'; cl3['muDaf'] = True; cl3['pair'] = True; cl3['phrase'] = '«%s» %s' % (x, cl3['phrase']); out.append((at2[0], cl3, a))
                 continue
             if len(ws) != 1: continue
             sub = ws[0]
