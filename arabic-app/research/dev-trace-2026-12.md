@@ -1798,3 +1798,28 @@ Pages run 47385588029 succeeded: v370 is live. CI is green on `0d33210` and `108
 
 **The owner said:** nothing new since 18:22.
 **Waiting on people:** for the owner, STO's content questions: the left-out span; three stories flagged (a child's death, a curse over an unborn child, praise of martyrdom); five levels moved; the al-usul-al-munifa «الْمِسْكِينَ» line; the covers. Also a working API key; Colab results; the kanal sheets; the irab-300 focused sheet; 059#7.
+## 2026-12-21 22:22 UTC — scheduled trace: the integration agent's first suite run and an engine round
+
+**Running:** **v372-INT** (/home/user/q-int, tmp/int372, scratch `<scratchpad>/int/`). Nothing is pushed.
+- **Suite run 1 on the merged tree** (near-whole, the three locked checks left out): 714 PASS, 17 FAIL — STO's 16 content-driven pins plus OOP's v362 review-note sub-check. The speed pass is green.
+- `acc3e8c7` — v362 fixed: a review note that opens a windowed text now scrolls there at once.
+- **Engine round** (uncommitted at the time of writing; open-set measures running):
+  - «مَا» 64 → 52 / 1,082
+  - object carrying its pronoun 10 → 7 / 483
+  - naʿt natMis 21 → 20
+  - mafʿūl lahu i18 other 2 → 1
+  - SignEngine 66 → 64 (and its twin)
+  - إِنَّ / أَنَّ 20 → 19
+  - DabtEngine endings 383 → 378
+  - Qawāʿid false alarms 48 → 43 (and its twin)
+  - Hadhf false 2 → 1
+  - v371-P 1,203 / 84,514, with 20 records judged
+  - v361 review 146 → 141 (Illa346 reads the dash-tail estimated sign)
+- **v334 re-pinned** at 3026 / 1131 / 1, with proof: without the new content it is 2974 / 1120 / 1, with the same single violation.
+
+**Found / failing:**
+- The figure model's held-out top-3 measures 21 / 103 on the merged shelf, against 24 / 103 on the pre-STO 8,139 sentences with the same features. The agent reads this as the seed-11 negative draw over the grown shelf, not the engines. It is left failing for now and is not loosened.
+- kāna: 7 new disagreements are authored slips in the new stories' lines («الفاعل … ناقص»). They are for the owner; no authored line is edited.
+
+**The owner said:** nothing new since 18:22.
+**Waiting on people:** STO's content questions (listed at 20:22) and the seven kāna slips; a working API key; Colab results; the kanal sheets; the irab-300 focused sheet; 059#7.
