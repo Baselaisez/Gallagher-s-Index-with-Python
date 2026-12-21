@@ -1,0 +1,65 @@
+v372-FT — the model's round 2: what was built, the rules written before any figure they decide, and what the CPU proofs showed
+(2026-12-21; worktree tmp/ft372; scratch …/scratchpad/ft/PROGRESS.md is the trace with times)
+
+NOTHING HERE IS A MEASURE OF A TRAINED MODEL. Every model on this machine is a TOY: a few CPU steps from the base, to prove that each
+part runs, resumes, exports and agrees with itself. Sizes and speeds of the students are real (they depend on the architecture only);
+accuracies are not. The owner's TEST records were not read (the builder wrote no test.jsonl: --no-test-out); the locked sets were not opened.
+
+PRE-REGISTERED (PROGRESS.md, before any figure they decide)
+R1  the step kept (ft_train.py, ft_distill.py): key = Σ_h w_h·macro_h / Σ_h w_h over the trained heads with DEV labels; macro_h = mean over
+    the DEV sources holding labels of h of the model's accuracy alone (end / role / case: the top class; diac: the whole word, every
+    labelled letter right, sukūn = no mark, dagger alif = fatḥa); w = end 1, role 0.5, case 0.25, diac 0.5; a tie keeps the earlier step.
+R2  seeds 371, 372, 373 × 6 epochs; mean ± sd (sample) per DEV source and head at each seed's kept step; the kept seed = the best R1 key.
+R3  one temperature per head (NLL) fitted on DEV half A (sha1("v372-cal|"+id) first hex < 8), grid 0.25–5.00 step 0.05 + golden
+    refine; ECE (15 equal bins of the top probability) before / after on half B and on all DEV; T then applied to every reader of the run.
+R4  on CALIBRATED probabilities, frozen on DEV before any TEST: TAU / THETA as v371; TAU_ROLE (the model's role replaces a non-certain
+    engine role when p(top) − p(engine) ≥ τr; grid 0 .1 .2 .3 .5 .7 .9 never; best macro role accuracy; ties → larger); TAU_WORD per
+    tier (the diac head ranks the engine's whole candidates by the softmax of Σ log p(letter class); grid 0 .1 .2 .3 .5 .7 never; best
+    macro whole-word accuracy; ties → larger). Certain words never touched.
+R5  students: s4 = teacher layers 2,5,8,11, FFN 1,536, word-piece rank 128; s6 = layers 1,3,5,7,9,11, FFN 1,024 → AMENDED to 896 (its
+    8-bit file measured 30.23 MB, over the 30 MB target — a size, read before any trained student existed); int8 per-channel; ≤ 30 MB;
+    agreement = the student's top class = the teacher's, per head, on DEV words (diac: letters).
+R6  web equality: the first 200 DEV rows of 4–40 words by sha1(id); the same windows and the same top class per head and word
+    (diac: letter) as Python onnxruntime on the SAME file; the largest probability gap reported.
+
+THE DATA (ft_data.py build --no-tashkeela --no-test-out, the tree of this branch; ft_split-v372.json, leakage-v372.txt): TRAIN 11,623
+rows — shelf 7,837 (it grew from 7,552), Qurʾān verses 3,497 (teach end + diac only), owner 289; DEV 4,187 rows (as data 2). Leakage
+CLEAN. New labels: case (shelf 76,414 words, owner 4,738; DEV owner slice 762, dev-roles 5,166 — measure only) and per-letter marks
+(diac: shelf 94,379 words / 394,130 letters, Qurʾān 40,041 / 166,711, owner 6,043 / 25,252). The main bundle qissa_ft_bundle_v372.zip
+(2.92 MB, shelf + Qurʾān verses + owner TRAIN, the four trainers, manifest.json; no GPL row, no TEST row) is in scratch.
+
+CPU PROOFS (toy models; tools and figures in scratch)
+- every head trains (8 steps, 72 rows, top 2 layers): loss 5.56 → 4.81; R1 key logged per evaluation.
+- resume: «stop after 4» + the same line again = 8 steps straight, every weight equal (max |Δw| = 0.0, 54 tensors; the distiller: 0.0
+  over 92 tensors) — the GradScaler, the RNG states and the position in the epoch are in the checkpoint now.
+- a window with no label is left out (6 of 12,201 windows on the full main data); a label-less batch makes no step.
+- calibration fits and scales (v372-cpu-calib-toy.txt); ft_eval chooses τ, θ, τ_role, τ_word on calibrated probabilities.
+- the diac head's candidate scoring is aligned with the whole-word comparison: with the gold letters as «predictions», the ranking reaches
+  the offered ceiling (dev-roles 116 / 116, dev-side 85 / 85, owner slice 147 / 147; typed 49 of 50).
+- tokenizer: the pure-Python WordPiece = transformers' BertTokenizer on all 37,444 distinct words of TRAIN + DEV; the JavaScript port
+  (tools/ml/web/ft_web.js) = Python Pieces on a fixture vocabulary (unit test, in the gate and CI) and on 200 real DEV rows (windows
+  200 / 200 identical in the browser).
+- plug source: 2 demo records through build (one unknown role → null), ship false → 0 rows in the main bundle; tagged GPL with ship true →
+  the main bundle refuses (rc 1), --experiment accepts and names itself an experiment.
+- the Colab path: the bundle extracted, the notebook's TEST guard cell passes and refuses a planted TEST row; --base by hub name downloads
+  and converts the hub's pre-zip weights; 2 steps on the full main data.
+
+STUDENTS — size and speed (real architectures, toy weights; 300 DEV sentences of 13.8 words, onnxruntime 1.32 native, ONE thread)
+  teacher (Run G, v371)  109 M weights   int8pc 109.8 MB   11.8 ms
+  s4                      23.9 M          fp32 95.8 MB 15.6 ms · int8pc 25.35 MB (gzip 22.1) 4.0 ms · w4 16.3 MB (gzip 15.1) 12.7 ms
+  s6 (FFN 896)            27.5 M          fp32 110.1 MB 15.1 ms · int8pc 29.05 MB (gzip 25.5) 6.9 ms
+  int8pc's top class = PyTorch's on 94.7–99.6 % (head by head) of these words for a TOY model (flat outputs, small margins); a trained
+  model's figure is Colab's to give (the teacher's own int8pc kept 99.44 % of endings in v371).
+
+WEB TRIAL (tools/ml/web/index.html, onnxruntime-web 1.31.1 PINNED, WASM one thread, headless Chromium 158; 200 DEV rows = 2,752 words,
+11,002 letters; v372-cpu-web_*.json)
+  s4 int8pc: windows 200 / 200; top class end 2,744 · role 2,731 · case 2,752 of 2,752, diac 10,977 of 11,002; max |Δp| 0.020 — NOT
+     equal: the 8-bit kernels round the activations, and the WASM and native kernels round a few differently; 22.1 ms a sentence;
+     load 623 ms (session 514); download 44.0 MB (gzip 27.1: model 25.3 / 22.0, WASM 14.8 / 3.8); renderer memory 201 → 421 MB.
+  s4 w4 (weight-only 4-bit, float arithmetic): EQUAL on every word, head and letter, max |Δp| 1.2e-6; 75.8 ms a sentence; 16.3 MB;
+     load 600 ms; download 35.0 MB (gzip 20.2); memory 202 → 367 MB.
+  s4 float32 (20 rows): EQUAL, max |Δp| 8.9e-7 — the JavaScript input is exact; only 8-bit activation rounding differs.
+
+ONLY A COLAB RUN CAN SETTLE: the four heads' accuracy (above all whole-word vowelling, the round-1 gap), seed spread, calibration on a
+trained model, τ_role / τ_word, the students' agreement with a trained teacher and their accuracy, int8pc vs w4 fidelity on a trained
+model, and then — on fresh TEST records the owner writes — one read. A phone was not measured.

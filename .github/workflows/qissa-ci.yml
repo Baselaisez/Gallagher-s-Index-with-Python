@@ -46,6 +46,13 @@ jobs:
         run: |
           python -m unittest discover -s qissa_core/tests -t .
 
+      - name: ft tools unit tests (tools/ml/tests — no torch; the web tokenizer against Python's)
+        working-directory: arabic-app
+        env:
+          PYTHONUTF8: '1'
+        run: |
+          python -m unittest discover -s tools/ml/tests
+
       - name: Rebuild prototype with build_prototype.py
         env:
           PYTHONUTF8: '1'

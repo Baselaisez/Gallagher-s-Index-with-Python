@@ -15,20 +15,35 @@
   python3 -I tools/ml/ft_eval.py test --work WORK --run RUN --final        # the owner's TEST records with the frozen choices — sums only
   python3 -I tools/ml/ft_eval.py engine --work WORK --split dev|test [--out F.txt]   # the ENGINE alone from a dump (no model): two pages side by side
 
+(v372-FT) Round 2 adds, every choice on DEV and frozen in RUN/frozen.json before any TEST read (pre-registered R4, PROGRESS.md):
+  · CALIBRATED probabilities: RUN/calib.json (tools/ml/ft_calib.py fit) scales each head's probabilities (--no-calib: the raw ones);
+  · TAU_ROLE — the model's top role replaces the engine's on a word whose engine role is not «certain» when p(top) − p(engine's role)
+    ≥ tau_role (p = 0 for a silent engine); grid 0 .1 .2 .3 .5 .7 .9 never; the best macro role accuracy over the DEV sources with
+    gold roles; a tie → the larger tau;
+  · TAU_WORD — the per-letter DIACRITIC head ranks the engine's WHOLE candidates (per tier open / likely): a candidate's posterior =
+    softmax over the candidates of Σ_letters log p(its class, in the key space sukūn = no mark, dagger = fatḥa); the first choice is left
+    when post(best) − post(first) ≥ tau_w; grid 0 .1 .2 .3 .5 .7 never; the best macro whole-word accuracy over the DEV sources; a tie →
+    the larger tau. «Model alone (diac)» = each letter's best class, the word built from them;
+  · CASE: the engine's case and the model alone, against the gold case;
+  certain words are never touched — ending, whole word or role.
 Needs: WORK/{dev,test}.jsonl + hosts.json (tools/ml/ft_data.py build), WORK/engine_{dev,test}.jsonl (ft_engine.js --run: the page of the
 commit it was run on), RUN/pred_{dev,test}.jsonl (tools/ml/ft_train.py predict). No torch here.
 THE TEST FIREWALL: `test` prints and writes aggregates only — no id, no word; it reads RUN/frozen.json (it refuses to choose
 anything) and appends a line to RUN/test_reads.log each time it is run: the count of reads is part of the report.
 """
-import argparse, collections, json, os, pathlib, sys, time
+import argparse, collections, json, math, os, pathlib, sys, time
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools" / "ml"))
 import tashkil_common as C
 import ft_data as D
+import ft_calib as K
 
 END = D.END_CLASSES; ROLE = D.ROLES
 TAUS = [0.0, 0.1, 0.2, 0.3, 0.5, 0.7]; THETAS = [0.0, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.98]
+TAUS_ROLE = [0.0, 0.1, 0.2, 0.3, 0.5, 0.7, 0.9]; TAUS_WORD = [0.0, 0.1, 0.2, 0.3, 0.5, 0.7]
+DIAC = D.DIAC; DKEY = {"o": "-", "e": "a", "ae": "a", "Sae": "Sa"}; DKEYI = [DIAC.index(DKEY.get(c, c)) for c in DIAC]
+_DMARKS = {v: "".join(sorted(k)) for k, v in D._DMAP.items()}
 
 
 def normv(w):
@@ -44,7 +59,48 @@ def load(work, run, split, pred_name=None):
     eng = {r["id"]: r for r in D.read_jsonl(work / ("engine_%s.jsonl" % split))}
     pf = pathlib.Path(run) / (pred_name or "pred_%s.jsonl" % split) if run else None
     pred = {r["id"]: r for r in D.read_jsonl(pf)} if pf and pf.exists() else {}
+    T = {} if (not run or getattr(load, "no_calib", False)) else K.load_T(run)
+    if T: pred = {k: K.calibrate_row(v, T) for k, v in pred.items()}
+    load.T = T
     return rows, eng, pred, hosts
+
+
+def diac_classes(v):
+    """a vowelled word → its letters and the KEY class index of each (None where the marks are no class), in the app's dress"""
+    v = D.clean(v)
+    try: cv = C.canon(v)
+    except Exception: return None, None
+    L = C.per_letter(cv); out = []
+    for c, m in L:
+        k = D._DMAP.get(frozenset(m)) if len(set(m)) == len(m) else None
+        out.append(DKEYI[DIAC.index(k)] if k else None)
+    return "".join(c for c, _ in L), out
+
+
+def cand_logp(w, c):
+    """Σ_letters log p(the candidate's key class) under the diac head, or None (the candidate's letters are not the word's)"""
+    pd = w["pd"]; letters, ks = diac_classes(c)
+    if not pd or letters != w["bare"]: return None
+    s = 0.0
+    for j, k in enumerate(ks):
+        if j >= len(pd) or not pd[j]: continue
+        if k is None: return None
+        s += math.log(max(1e-9, sum(p for i, p in enumerate(pd[j]) if DKEYI[i] == k)))
+    return s
+
+
+def diac_alone(w):
+    """the word the diac head writes alone: each letter's best key class"""
+    pd = w["pd"]
+    if not pd: return None
+    out = []
+    for j, ch in enumerate(w["bare"]):
+        if j < len(pd) and pd[j]:
+            ks = [0.0] * len(DIAC)
+            for i, p in enumerate(pd[j]): ks[DKEYI[i]] += p
+            out.append(ch + _DMARKS[DIAC[max(range(len(ks)), key=lambda i: ks[i])]])
+        else: out.append(ch)
+    return C.nfc("".join(out))
 
 
 def words_of(rows, eng, pred, hosts):
@@ -59,7 +115,9 @@ def words_of(rows, eng, pred, hosts):
             ce = [D.end_class(c, hosts) for c in cands]
             out.append({"part": r["source"] + ((" · " + r["genre"]) if r.get("genre") and r["source"] in ("dev-side",) else ""), "src": r["source"], "gold": r["end"][i], "vow": r["vow"][i],
                         "cands": cands, "ce": ce, "tier": x.get("tier") or "none", "pe": (p["end"][i] if p and p.get("end") else None), "pr": (p["role"][i] if p and p.get("role") else None),
-                        "grole": r["role"][i], "erole": x.get("role") or "", "eralts": x.get("roleAlts") or [], "rtier": x.get("roleTier") or "none"})
+                        "grole": r["role"][i], "erole": x.get("role") or "", "eralts": x.get("roleAlts") or [], "rtier": x.get("roleTier") or "none",
+                        "bare": D.bare(w), "pd": (p["diac"][i] if p and p.get("diac") else None), "pc": (p["case"][i] if p and p.get("case") else None),
+                        "gcase": (r.get("case") or [None] * len(r["words"]))[i], "ecase": x.get("case") or ""})
     return out, skip
 
 
@@ -81,7 +139,29 @@ def rank(w, tau):
     return ce[best], best
 
 
-def score(W, tau, theta):
+def rank_word(w, tau_w):
+    """the index of the engine's candidate the diac head chooses (0 = the engine's first), tau_w = {"open": t, "likely": t}"""
+    if w["tier"] == "certain" or not w["pd"] or len(w["cands"]) < 2: return 0
+    t = tau_w.get(w["tier"], tau_w.get("open", NEVER)) if isinstance(tau_w, dict) else tau_w
+    if t >= NEVER: return 0
+    lp = [cand_logp(w, c) for c in w["cands"]]
+    if lp[0] is None or all(x is None for x in lp[1:]): return 0
+    m = max(x for x in lp if x is not None); ex = [math.exp(x - m) if x is not None else 0.0 for x in lp]; z = sum(ex); post = [e / z for e in ex]
+    best = max(range(len(post)), key=lambda k: (post[k], -k))
+    return best if best and post[best] - post[0] >= t else 0
+
+
+def role_pick(w, tau_r):
+    """the role the engine + model give: the engine's unless the model's top role is tau_r stronger (never on a certain engine role)"""
+    e = w["erole"]
+    if w["pr"] is None or w["rtier"] == "certain" or tau_r >= NEVER: return e
+    m = ROLE[max(range(len(ROLE)), key=lambda j: w["pr"][j])]
+    if m == e: return e
+    pe = w["pr"][ROLE.index(e)] if e in ROLE else 0.0
+    return m if w["pr"][ROLE.index(m)] - pe >= tau_r else e
+
+
+def score(W, tau, theta, tau_r=NEVER, tau_w=NEVER):
     """sums over a list of words → dict"""
     s = collections.Counter()
     for w in W:
@@ -101,6 +181,10 @@ def score(W, tau, theta):
         if w["vow"] and w["cands"]:
             gv = normv(w["vow"]); s["word n"] += 1; s["word eng"] += normv(w["cands"][0]) == gv; s["word rank"] += normv(w["cands"][max(k, 0)]) == gv
             s["word offered"] += any(normv(c) == gv for c in w["cands"])
+            if w["pd"]:
+                kw = rank_word(w, tau_w); s["word diac n"] += 1; s["word diac rank"] += normv(w["cands"][kw]) == gv; s["word diac moved"] += kw > 0
+                al = diac_alone(w); s["word diac alone"] += bool(al) and normv(al) == gv
+                s["word diac eng"] += normv(w["cands"][0]) == gv
     # ── the role head (a first figure: the engine's first role, the model alone, the model ranking the engine's own roles)
     for w in W:
         g = w["grole"]
@@ -111,6 +195,13 @@ def score(W, tau, theta):
             cs = [c for c in [e] + list(w["eralts"]) if c in ROLE]; pick = e
             if cs and w["rtier"] != "certain": pick = max(cs, key=lambda c: (w["pr"][ROLE.index(c)], -cs.index(c)))
             s["role rank"] += pick == g; s["role offered"] += g in cs
+            s["role overrule"] += role_pick(w, tau_r) == g; s["role overruled"] += role_pick(w, tau_r) != e
+    # ── the case head (v372): the engine's case and the model alone
+    for w in W:
+        g = w["gcase"]
+        if g not in D.CASES: continue
+        s["case n"] += 1; s["case eng"] += w["ecase"] == g
+        if w["pc"] is not None: s["case model alone"] += D.CASES[max(range(len(D.CASES)), key=lambda j: w["pc"][j])] == g
     return s
 
 
@@ -137,6 +228,9 @@ def lines_for(name, s, theta):
     for tt in ("all", "likely", "open", "certain"):
         n = s["chk n:" + tt]
         if n: L.append("   checker θ=%.2f, tier %-7s  engine wrong %d of %d · flags %d · precision %s · recall %s" % (theta, tt, s["chk wrong:" + tt], n, s["chk flag:" + tt], pct(s["chk hit:" + tt], s["chk flag:" + tt]), pct(s["chk hit:" + tt], s["chk wrong:" + tt])))
+    if s["word diac n"]: L.append("   whole word by the DIAC head (%d)   engine first %s · diac ranking the engine's candidates %s (moved %d) · diac alone %s" % (s["word diac n"], pct(s["word diac eng"], s["word diac n"]), pct(s["word diac rank"], s["word diac n"]), s["word diac moved"], pct(s["word diac alone"], s["word diac n"])))
+    if s["role n"] and "role overrule" in s: L.append("   role, the model may overrule (tau_role)   %s (overruled %d)" % (pct(s["role overrule"], s["role n"]), s["role overruled"]))
+    if s["case n"]: L.append("   case (%d words with a gold case)   engine %s · model alone %s" % (s["case n"], pct(s["case eng"], s["case n"]), pct(s["case model alone"], s["case n"])))
     if s["role n"]: L.append("   role (%d words with a gold role)   engine first %s (silent %d) · engine + ranking %s · right or offered %s · model alone %s" % (s["role n"], pct(s["role eng"], s["role n"]), s["role eng silent"], pct(s["role rank"], s["role n"]), pct(s["role offered"], s["role n"]), pct(s["role model alone"], s["role n"])))
     return L
 
@@ -144,6 +238,7 @@ def lines_for(name, s, theta):
 def cmd_records(A):
     work = pathlib.Path(A.work)
     for n in ("dev", "test"):
+        if not (work / (n + ".jsonl")).exists(): print("no WORK/%s.jsonl — skipped" % n); continue
         with open(work / ("engine_in_%s.jsonl" % n), "w", encoding="utf-8") as o:
             for r in D.read_jsonl(work / (n + ".jsonl")): o.write(json.dumps({"id": r["id"], "arabic": r.get("text") or " ".join(r["words"])}, ensure_ascii=False) + "\n")
     print("records written: WORK/engine_in_dev.jsonl, WORK/engine_in_test.jsonl")
@@ -194,26 +289,43 @@ def cmd_dev(A):
     for tier in ("open", "likely"):
         ta[tier] = {t: macro(lambda ws: acc(ws, tier, t)) for t in TAUS + [NEVER]}; tau[tier] = max(TAUS + [NEVER], key=lambda t: (ta[tier][t], t))
     tf = {t: macro(lambda ws: f1(ws, t)) for t in THETAS}; theta = max(THETAS, key=lambda t: (tf[t], t))
-    if A.use_frozen:   # another reader of the same run (a quantised file): scored with the choices already frozen, which stay as they are
-        Fz = json.loads((pathlib.Path(A.run) / "frozen.json").read_text()); tau, theta = Fz["tau"], Fz["theta"]
-        L.append("(scored with the run's FROZEN choices — tau %s, theta %.2f; the lines below show what this reader would have chosen, for information)" % (json.dumps(tau), theta))
+    # (v372 R4) TAU_ROLE over the DEV sources with gold roles; TAU_WORD per tier over the DEV sources with whole words and diac predictions
+    rsrc = {k: ws for k, ws in srcs.items() if any(w["grole"] in ROLE and w["pr"] is not None for w in ws)}
+    def racc(ws, t): s = score(ws, NEVER, 1.0, tau_r=t); return s["role overrule"] / max(1, s["role n"])
+    tr = {t: (sum(racc(ws, t) for ws in rsrc.values()) / len(rsrc) if rsrc else 0.0) for t in TAUS_ROLE + [NEVER]}
+    tau_r = max(TAUS_ROLE + [NEVER], key=lambda t: (tr[t], t)) if rsrc else NEVER
+    wsrc = {k: ws for k, ws in srcs.items() if any(w["pd"] and w["vow"] for w in ws)}
+    def wacc(ws, tier, t): s = score([w for w in ws if w["tier"] == tier], NEVER, 1.0, tau_w={"open": t, "likely": t}); return s["word diac rank"] / max(1, s["word diac n"])
+    tw = {}; tau_w = {}
+    for tier in ("open", "likely"):
+        tw[tier] = {t: (sum(wacc(ws, tier, t) for ws in wsrc.values()) / len(wsrc) if wsrc else 0.0) for t in TAUS_WORD + [NEVER]}
+        tau_w[tier] = max(TAUS_WORD + [NEVER], key=lambda t: (tw[tier][t], t)) if wsrc else NEVER
+    if A.use_frozen:   # another reader of the same run (a quantised file, a student): scored with the choices already frozen, which stay as they are
+        Fz = json.loads((pathlib.Path(A.run) / "frozen.json").read_text()); tau, theta = Fz["tau"], Fz["theta"]; tau_r = Fz.get("tau_role", NEVER); tau_w = Fz.get("tau_word", {"open": NEVER, "likely": NEVER})
+        L.append("(scored with the run's FROZEN choices — tau %s, theta %.2f, tau_role %s, tau_word %s; the lines below show what this reader would have chosen, for information)" % (json.dumps(tau), theta, tau_r, json.dumps(tau_w)))
     L += ["TAU — how much stronger the model's preference must be to leave the engine's first choice (macro ending accuracy of the tier over the DEV sources; «never» = the tier keeps the engine's choice):"]
     for tier in ("open", "likely"): L.append("   %-6s " % tier + "  ".join(("τ=%.1f" % t if t < NEVER else "never") + " %.4f" % ta[tier][t] for t in TAUS + [NEVER]) + "   → chosen " + ("τ = %.1f" % tau[tier] if tau[tier] < NEVER else "NEVER (the model does not re-rank this tier)"))
-    L += ["THETA — the checker's threshold (macro F1 of the flags on LIKELY words):", "   " + "  ".join("θ=%.2f %.3f" % (t, tf[t]) for t in THETAS) + "   → chosen θ = %.2f" % theta, ""]
+    L += ["THETA — the checker's threshold (macro F1 of the flags on LIKELY words):", "   " + "  ".join("θ=%.2f %.3f" % (t, tf[t]) for t in THETAS) + "   → chosen θ = %.2f" % theta]
+    nv = lambda t: ("%.1f" % t) if t < NEVER else "never"
+    L += ["TAU_ROLE — the model's role replaces a non-certain engine role (macro role accuracy over %s):" % ", ".join(sorted(rsrc)) if rsrc else "TAU_ROLE — no DEV source with gold roles and role predictions: never",
+          "   " + "  ".join("τr=%s %.4f" % (nv(t), tr[t]) for t in TAUS_ROLE + [NEVER]) + "   → chosen %s" % nv(tau_r)]
+    for tier in ("open", "likely"):
+        if wsrc: L.append("TAU_WORD %-6s (the diac head ranks the engine's whole candidates; macro whole-word accuracy) " % tier + "  ".join("τw=%s %.4f" % (nv(t), tw[tier][t]) for t in TAUS_WORD + [NEVER]) + "   → chosen %s" % nv(tau_w[tier]))
+    L += ["calibration: %s" % (json.dumps(load.T) if load.T else "none (raw probabilities)"), ""]
     res = {}
-    for name in sorted(srcs): s = score(srcs[name], tau, theta); res[name] = dict(s); L += lines_for(name, s, theta) + [""]
+    for name in sorted(srcs): s = score(srcs[name], tau, theta, tau_r, tau_w); res[name] = dict(s); L += lines_for(name, s, theta) + [""]
     L.append("── dev-side by genre");
     for name in sorted(P):
-        if name.startswith("dev-side ·"): s = score(P[name], tau, theta); res[name] = dict(s); L += lines_for(name, s, theta)[:2]
+        if name.startswith("dev-side ·"): s = score(P[name], tau, theta, tau_r, tau_w); res[name] = dict(s); L += lines_for(name, s, theta)[:2]
     L += ["", "── the checker at every θ, all DEV sources pooled, by the engine's tier (flags · precision = flagged words the engine had wrong · recall = the engine's wrong words flagged)"]
     for tt in ("likely", "open", "certain"):
         for th in THETAS:
             s = score(W, tau, th)
             L.append("   %-7s θ=%.2f  engine wrong %5d of %6d · flags %5d · precision %s · recall %s" % (tt, th, s["chk wrong:" + tt], s["chk n:" + tt], s["chk flag:" + tt], pct(s["chk hit:" + tt], s["chk flag:" + tt]), pct(s["chk hit:" + tt], s["chk wrong:" + tt])))
     out = pathlib.Path(A.out or A.run); out.mkdir(parents=True, exist_ok=True)
-    if pred and not A.use_frozen and not A.pred_name: (pathlib.Path(A.run) / "frozen.json").write_text(json.dumps({"tau": tau, "theta": theta, "chosen_on": "DEV (macro over dev-roles, dev-side, dev-typed, owner-dev)", "made": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}))
+    if pred and not A.use_frozen and not A.pred_name: (pathlib.Path(A.run) / "frozen.json").write_text(json.dumps({"tau": tau, "theta": theta, "tau_role": tau_r, "tau_word": tau_w, "calibration": load.T, "chosen_on": "DEV (macro over the DEV sources; v372 R4)", "made": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}))
     tag = "" if not A.pred_name else "." + A.pred_name.replace("pred_dev.", "").replace(".jsonl", "")
-    (out / ("eval_dev%s.txt" % tag)).write_text("\n".join(L) + "\n", encoding="utf-8"); (out / ("eval_dev%s.json" % tag)).write_text(json.dumps({"tau": tau, "theta": theta, "taus": ta, "thetas": tf, "parts": res}, ensure_ascii=False, indent=1))
+    (out / ("eval_dev%s.txt" % tag)).write_text("\n".join(L) + "\n", encoding="utf-8"); (out / ("eval_dev%s.json" % tag)).write_text(json.dumps({"tau": tau, "theta": theta, "tau_role": tau_r, "tau_word": tau_w, "taus": ta, "thetas": tf, "taus_role": {str(k): v for k, v in tr.items()}, "taus_word": {k: {str(a): b for a, b in v.items()} for k, v in tw.items()}, "calibration": load.T, "parts": res}, ensure_ascii=False, indent=1))
     print("\n".join(L))
     if A.rows:   # DEV rows may be read (never the test's)
         with open(A.rows, "w", encoding="utf-8") as o:
@@ -224,7 +336,8 @@ def cmd_test(A):
     if not A.final: print("the TEST records are read once, at the end: pass --final (and say so in the report)"); sys.exit(2)
     fz = pathlib.Path(A.run) / "frozen.json"
     if not fz.exists(): print("no RUN/frozen.json — run `dev` first: nothing is chosen on the test"); sys.exit(2)
-    F = json.loads(fz.read_text()); tau, theta = F["tau"], F["theta"]
+    F = json.loads(fz.read_text()); tau, theta = F["tau"], F["theta"]; tau_r = F.get("tau_role", NEVER); tau_w = F.get("tau_word", {"open": NEVER, "likely": NEVER})
+    if F.get("calibration") is not None and F.get("calibration") != K.load_T(A.run): print("!! RUN/calib.json changed after the choices were frozen"); sys.exit(2)
     rows, eng, pred, hosts = load(A.work, A.run, "test"); W, skip = words_of(rows, eng, pred, hosts)
     if not pred: print("no RUN/pred_test.jsonl"); sys.exit(2)
     logf = pathlib.Path(A.run) / "test_reads.log"; n = (len(logf.read_text().splitlines()) if logf.exists() else 0) + 1
@@ -232,11 +345,11 @@ def cmd_test(A):
     L = ["v371-M — the owner's TEST records (read %d of this run; τ = %s and θ = %.2f frozen on DEV; sums only)" % (n, json.dumps(tau), theta), "run: %s" % A.run,
          "records %d, words judged %d, not judged: %s" % (len(rows), len(W), dict(skip) or "none"), ""]
     res = {}
-    s = score(W, tau, theta); res["owner-test (both batches)"] = dict(s); L += lines_for("owner-test (both batches)", s, theta) + [""]
+    s = score(W, tau, theta, tau_r, tau_w); res["owner-test (both batches)"] = dict(s); L += lines_for("owner-test (both batches)", s, theta) + [""]
     gs = collections.defaultdict(list)
     for r in rows: gs[r.get("genre") or ""].append(r["id"])
     for g, ids in sorted(gs.items()):
-        ids = set(ids); sub_rows = [r for r in rows if r["id"] in ids]; ws, _ = words_of(sub_rows, eng, pred, hosts); s = score(ws, tau, theta); res[g] = dict(s); L += lines_for(g, s, theta) + [""]
+        ids = set(ids); sub_rows = [r for r in rows if r["id"] in ids]; ws, _ = words_of(sub_rows, eng, pred, hosts); s = score(ws, tau, theta, tau_r, tau_w); res[g] = dict(s); L += lines_for(g, s, theta) + [""]
     out = pathlib.Path(A.out or A.run); (out / "eval_test.txt").write_text("\n".join(L) + "\n", encoding="utf-8"); (out / "eval_test.json").write_text(json.dumps({"tau": tau, "theta": theta, "read": n, "parts": res}, ensure_ascii=False, indent=1))
     print("\n".join(L))
 
@@ -245,7 +358,8 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["records", "dev", "test", "engine"]); ap.add_argument("--work", required=True); ap.add_argument("--run"); ap.add_argument("--out"); ap.add_argument("--split", choices=["dev", "test"], default="dev")
     ap.add_argument("--rows", help="dev only: one line per judged word (for reading the DEV errors)"); ap.add_argument("--final", action="store_true")
     ap.add_argument("--pred-name", help="dev only: another prediction file of the run (RUN/pred_dev.<variant>.jsonl from ft_export.py --pred-dev)"); ap.add_argument("--use-frozen", action="store_true", help="dev only: score with RUN/frozen.json as it stands")
-    A = ap.parse_args()
+    ap.add_argument("--no-calib", action="store_true", help="read the raw probabilities (RUN/calib.json not applied)")
+    A = ap.parse_args(); load.no_calib = A.no_calib
     if A.cmd == "test" and (A.rows or A.pred_name or A.use_frozen): print("the test takes no option but --final: its rows are never written and it is read with the run's own predictions"); sys.exit(2)
     if A.pred_name and not A.use_frozen: print("--pred-name goes with --use-frozen (the run's choices are made once, on its own predictions)"); sys.exit(2)
     {"records": cmd_records, "dev": cmd_dev, "test": cmd_test, "engine": cmd_engine}[A.cmd](A)

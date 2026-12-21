@@ -19,6 +19,8 @@ echo "validated $vn packages, $vfail failed"
 [ "$vfail" -eq 0 ]
 echo "== Python unit tests (qissa_core)"
 python3 -m unittest discover -s qissa_core/tests -t .
+echo "== the model tools' unit tests (tools/ml/tests: no torch; the web tokenizer against Python's)"
+python3 -m unittest discover -s tools/ml/tests
 echo "== build_prototype + no drift in reader.html / catalog.json"
 python3 tools/build_prototype.py
 git diff --exit-code prototype/reader.html content/catalog.json

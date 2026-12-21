@@ -9,8 +9,9 @@ manifest and the leakage report. One command builds it (the two before it prepar
         → WORK/train.jsonl · dev.jsonl · test.jsonl · hosts.json   (scratch: never committed — Tashkeela is GPL-2.0, the test is the owner's)
         → tools/ml/ft_split.json                                   (the manifest: sources, counts, the owner DEV slice's ids, file hashes)
         → research/ft-model/leakage-v371.json + .txt               (what was dropped from training and why; the final proof pass)
-  python3    tools/ml/ft_data.py bundle    --work WORK --out qissa_ft_bundle.zip [--sources shelf,quran-roles,owner[,tashkeela]]
-        → the zip for a GPU notebook (tools/ml/ft_colab.ipynb): ft_train.py + train.jsonl + dev.jsonl. The TEST is never in it.
+  python3    tools/ml/ft_data.py bundle    --work WORK --out qissa_ft_bundle.zip [--sources ship | LIST] [--experiment]
+        → the zip for the GPU notebooks (tools/ml/colab/): the trainers + train.jsonl + dev.jsonl + manifest.json. The TEST is never in
+          it; a main bundle (the default: the shippable sources) refuses GPL rows.
 
 THE SPLIT (nothing is invented here — every cut is one the project already made):
   TRAIN   shelf           every authored sentence of content/samples + content/user-uploads (the stories' own vowels, iʿrāb lines read
@@ -40,11 +41,25 @@ THE FIREWALL (applied to every training source, then proved on the written file)
 The report lists counts and the ids of dropped TRAINING items only — never a test word; where the collision is with a TEST record
 even the training item's id is withheld (it would point at the test's text).
 
-A row:  {"id", "source", "split", "group", "license", "words": [bare …], "vow": [vowelled | null …], "end": [class | null …],
-         "role": [role | null …], "case": [case | null …]}
+A row:  {"id", "source", "split", "group", "license", "ship", "teach", "words": [bare …], "vow": [vowelled | null …],
+         "end": [class | null …], "role": [role | null …], "case": [case | null …], "diac": [[class per letter | null …] | null …]}
   end   = the mark in the case / mood SLOT of the word (tools/ml/tashkil_common.py: the last letter's — or the host's, before a joined
           pronoun): a u i an un in o (sukūn) or «-» (the word ends in a long vowel: no mark); null where the source did not write it.
   role  = the app's role inventory (Yaqin369.ROLE_LBL) — noun offices, «verb», «particle»; null where the source names none.
+  case  = (v372) marfu mansub majrur majzum mabni mabni:<place> — the case / mood the source names; null where it names none.
+  diac  = (v372) one class per LETTER of the bare word (DIAC below: its ḥaraka, sukūn, shadda + ḥaraka, tanwīn, the dagger alif), from the
+          source's own vowels in the app's dress (tashkil_common.canon); a letter whose mark the source does not write is null (masked),
+          except in a word whose every needed mark is written (tk369.wcode = 2), where an unmarked letter is the class «-» (no mark).
+  ship  = (v372) the source's licence lets a model trained on it ship (False: Tashkeela — GPL-2.0; a plug source says so itself).
+  teach = (v372) the heads the source may TEACH (its other labels are kept for measuring only): the role corpus' role / case labels come
+          from a book in copyright, so «quran-roles» teaches end + diac (the Qurʾān's own vowels) — what --role-sources shelf,owner did.
+
+PLUG SOURCES (v372: a new source without a code change anywhere else): `build --plug FILE.jsonl` (repeatable). The file's first line is
+  {"_meta": {"source": NAME, "license": TAG, "ship": true|false, "teach": ["end","role","case","diac"], "split": "train"|"dev",
+             "implicit": false, "note": "…"}}
+  and every other line a record {"id", "group"?, "genre"?, "words": [{"w": the word, vowelled as far as the source vowels it,
+  "role"?: a ROLES name, "case"?: a CASES name, "end"?: an END class}]}. Labels are PARTIAL by design: a missing or unknown one is null
+  (masked in training, counted in the report). A TRAIN plug goes through the same wall; NAME may not be a built-in source's.
 """
 import argparse, collections, glob, hashlib, json, os, pathlib, random, re, subprocess, sys, time
 
@@ -57,6 +72,14 @@ SEED = "v371-M"
 END_CLASSES = ["a", "u", "i", "an", "un", "in", "o", "-"]
 ROLES = ["mubtada", "khabar", "fail", "naib", "maful", "mutlaq", "lah", "maah", "zarf", "ismKana", "khabarKana", "ismInna", "khabarInna",
          "mudafIlayh", "majrur", "nat", "atf", "badal", "hal", "tamyiz", "tawkid", "munada", "mustathna", "noun", "verb", "particle"]
+CASES = ["marfu", "mansub", "majrur", "majzum", "mabni", "mabni:marfu", "mabni:mansub", "mabni:majrur", "mabni:majzum"]
+DIAC = ["-", "a", "u", "i", "o", "an", "un", "in", "S", "Sa", "Su", "Si", "San", "Sun", "Sin", "e", "ae", "Sae"]
+_DMAP = {frozenset(): "-", frozenset([C.FA]): "a", frozenset([C.DA]): "u", frozenset([C.KA]): "i", frozenset([C.SU]): "o", frozenset([C.FN]): "an",
+         frozenset([C.DN]): "un", frozenset([C.KN]): "in", frozenset([C.SH]): "S", frozenset([C.SH, C.FA]): "Sa", frozenset([C.SH, C.DA]): "Su",
+         frozenset([C.SH, C.KA]): "Si", frozenset([C.SH, C.FN]): "San", frozenset([C.SH, C.DN]): "Sun", frozenset([C.SH, C.KN]): "Sin",
+         frozenset([C.DG]): "e", frozenset([C.FA, C.DG]): "ae", frozenset([C.SH, C.FA, C.DG]): "Sae"}
+SHIP = {"shelf": True, "owner": True, "quran-roles": True, "tashkeela": False}
+TEACH = {"shelf": ["end", "role", "case", "diac"], "owner": ["end", "role", "case", "diac"], "quran-roles": ["end", "diac"], "tashkeela": ["end", "diac"]}
 LICENSE = {"shelf": "own (the stories' authored analysis)", "owner": "own (the owner's gold)", "quran-roles": "text: the Qurʾān; role labels: «إعراب القرآن الكريم» Dār al-Ṣaḥāba 2006, in copyright — the owner decides",
            "tashkeela": "GPL-2.0 (experiments only; nothing derived from it ships)", "dev-typed": "own", "dev-roles": "as quran-roles", "dev-side": "Tashkeela GPL-2.0 / Tanzil CC BY 3.0 (measure only)"}
 _SMALL = re.compile("[ۖ-ۭؐ-ًؚـ-ٰٓ-ٟ‌-‏]")
@@ -90,6 +113,62 @@ def end_class(v, hosts, implicit=False):
     if c in (C.ALIF, C.AMAQ, C.WAW, C.YA) and not m: return "-"
     if implicit and not m: return "o"
     return None
+
+
+def diac_of(v, implicit=False):
+    """the per-letter classes of a vowelled word (DIAC), aligned letter by letter with bare(v); None for the word when it carries no mark
+    or its letters change in the app's dress; a letter's None = its mark is not written (masked)"""
+    v = clean(v)
+    if not v or not C.MARK.search(v): return None
+    try: cv = C.canon(v)
+    except Exception: return None
+    L = C.per_letter(cv)
+    if "".join(c for c, _ in L) != bare(v): return None
+    code = T.wcode(cv, implicit); n = len(L); out = []
+    for k, (c, m) in enumerate(L):
+        if m:
+            out.append(_DMAP.get(frozenset(m)) if len(set(m)) == len(m) else None)
+        elif implicit: out.append(None)
+        elif code == 2: out.append("-")
+        elif code == 1 and k < n - 2: out.append("-")
+        else: out.append(None)
+    return out if any(x is not None for x in out) else None
+
+
+def read_plug(path):
+    """a plug source → (meta, records). Raises on a malformed header (the file says what it is, or it is not read)"""
+    L = [json.loads(l) for l in pathlib.Path(path).read_text(encoding="utf-8").splitlines() if l.strip()]
+    if not L or "_meta" not in L[0]: raise ValueError("%s: the first line must be {\"_meta\": {…}}" % path)
+    meta = dict(L[0]["_meta"])
+    for k in ("source", "license", "ship", "teach", "split"):
+        if k not in meta: raise ValueError("%s: _meta lacks «%s»" % (path, k))
+    if meta["source"] in SHIP or meta["source"] in LICENSE: raise ValueError("%s: «%s» is a built-in source's name" % (path, meta["source"]))
+    if meta["split"] not in ("train", "dev"): raise ValueError("%s: split must be train or dev (a plug is never TEST)" % path)
+    bad = [t for t in meta["teach"] if t not in ("end", "role", "case", "diac")]
+    if bad: raise ValueError("%s: unknown heads in teach: %s" % (path, bad))
+    return meta, L[1:]
+
+
+def plug_rows(meta, recs, hosts, stats):
+    """a plug's records → rows; labels the inventories do not hold are null (counted)"""
+    imp = bool(meta.get("implicit")); out = []
+    for r in recs:
+        ws, vs, en, ro, ca = [], [], [], [], []
+        for x in r.get("words") or []:
+            v = clean(x.get("w") or ""); b = bare(v)
+            if not b: stats["words with no Arabic letter (dropped)"] += 1; continue
+            ws.append(b); vs.append(v if C.MARK.search(v) else None)
+            e = x.get("end")
+            if e is not None and e not in END_CLASSES: stats["end labels outside END (null)"] += 1; e = None
+            en.append(e if e is not None else (end_class(v, hosts, imp) if vs[-1] else None))
+            rl = x.get("role")
+            if rl is not None and rl not in ROLES: stats["role labels outside ROLES (null)"] += 1; rl = None
+            cs = x.get("case")
+            if cs is not None and cs not in CASES: stats["case labels outside CASES (null)"] += 1; cs = None
+            ro.append(rl); ca.append(cs)
+        stats["words"] += len(ws); stats["ending labels"] += sum(1 for e in en if e); stats["role labels"] += sum(1 for e in ro if e); stats["case labels"] += sum(1 for e in ca if e)
+        out.append({"id": "%s:%s" % (meta["source"], r.get("id")), "group": r.get("group") or "", "genre": r.get("genre") or "", "words": ws, "vow": vs, "end": en, "role": ro, "case": ca, "implicit": imp})
+    return out
 
 
 def grams(words, n=6):
@@ -302,10 +381,13 @@ def cmd_build(A):
     rep = {"made": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "wall": dict(wn), "sources": {}, "dropped_train_ids": {}}; rep.update(rep0); guard = collections.Counter()
     train, dev, test = [], [], []
 
-    def row(id, source, split, group, words, vow, role=None, case=None, implicit=False, end=None):
+    def row(id, source, split, group, words, vow, role=None, case=None, implicit=False, end=None, license=None, ship=None, teach=None):
         n = len(words); vow = [v or None for v in vow]
-        return {"id": id, "source": source, "split": split, "group": group, "license": LICENSE.get(source, "own"), "words": words, "vow": vow,
-                "end": end or [E(v, implicit) for v in vow], "role": role or [None] * n, "case": case or [None] * n}
+        case = [x if x in CASES else None for x in (case or [None] * n)]
+        return {"id": id, "source": source, "split": split, "group": group, "license": license or LICENSE.get(source, "own"),
+                "ship": SHIP.get(source, True) if ship is None else bool(ship), "teach": list(teach or TEACH.get(source, ["end", "role", "case", "diac"])),
+                "words": words, "vow": vow, "end": end or [E(v, implicit) for v in vow], "role": role or [None] * n, "case": case,
+                "diac": [diac_of(v, implicit) if v else None for v in vow]}
 
     def take(rows, source, wall, own_of=lambda r: None):
         c = collections.Counter(); c["items"] = len(rows); drop = []; seen = collections.Counter()
@@ -316,6 +398,7 @@ def cmd_build(A):
             h = wall.hit(r["words"], own_of(r))
             if h: c["dropped: " + h] += 1; drop.append(r["id"] if not h.startswith("TEST") else "(a TEST collision: id withheld)"); continue
             train.append(r); c["kept"] += 1; c["words"] += len(r["words"]); c["words with an ending"] += sum(1 for e in r["end"] if e); c["words with a role"] += sum(1 for e in r["role"] if e)
+            c["words with a case"] += sum(1 for e in r["case"] if e); c["words with letter marks (diac)"] += sum(1 for e in r["diac"] if e)
         rep["sources"][source] = dict(c); rep["dropped_train_ids"][source] = drop if source != "tashkeela" else len(drop)
 
     # ── TRAIN · shelf
@@ -368,7 +451,17 @@ def cmd_build(A):
             rows.append(row("tk:%s:%d" % (sha(r["book"])[:8], r["k"]), "tashkeela", "train", r["book"], [bare(v) for v in vs], [v if T.wcode(v) >= 1 else None for v in vs]))
         take(rows, "tashkeela", Wout)
     else: rep["sources"]["tashkeela"] = {"items": 0, "note": "not built (no WORK/tashkeela_sample.jsonl, or --no-tashkeela)"}
+    # ── PLUG sources (v372): partial labels, their own licence tag; TRAIN plugs through the wall (an outside corpus: the owner's TRAIN records too)
+    plug_dev = []
+    for f in A.plug or []:
+        meta, recs = read_plug(f); st = collections.Counter(); prs = plug_rows(meta, recs, hosts, st)
+        rows = [dict(row(x["id"], meta["source"], meta["split"], x["group"], x["words"], x["vow"], x["role"], x["case"], x["implicit"], x["end"],
+                         license=meta["license"], ship=meta["ship"], teach=meta["teach"]), **({"genre": x["genre"]} if meta["split"] == "dev" else {})) for x in prs]
+        rep.setdefault("plugs", {})[meta["source"]] = {"file": os.path.basename(str(f)), "sha256": hashlib.sha256(pathlib.Path(f).read_bytes()).hexdigest()[:16], "meta": meta, "labels": dict(st)}
+        if meta["split"] == "train": take(rows, meta["source"], Wout)
+        else: plug_dev += rows
     # ── DEV
+    dev += plug_dev
     for r in read_jsonl(ROOT / "content/eval/typed_sentences.jsonl"):
         v = (r.get("expect") or {}).get("vowelled")
         if not v or r.get("kind") == "verb": continue
@@ -386,7 +479,7 @@ def cmd_build(A):
     # ── the proof pass on what is written: no training row collides with TEST / DEV / the sūras; no outside-corpus row with any owner record
     bad = collections.Counter()
     for r in train:
-        h = (Wout if r["source"] == "tashkeela" else W).hit(r["words"], r["id"] if r["source"] == "owner" else None)
+        h = (W if r["source"] in ("shelf", "quran-roles", "owner") else Wout).hit(r["words"], r["id"] if r["source"] == "owner" else None)
         if h: bad[r["source"] + " → " + h] += 1
     ids = collections.Counter(r["id"] for r in train + dev + test); dup = [i for i, c in ids.items() if c > 1]
     rep["proof"] = {"training rows re-checked": len(train), "collisions left": dict(bad), "ids in two splits or twice": len(dup),
@@ -395,7 +488,11 @@ def cmd_build(A):
     # ── write
     files = {}
     for name, rows in (("train", train), ("dev", dev), ("test", test)):
-        p = work / (name + ".jsonl"); p.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+        p = work / (name + ".jsonl")
+        if name == "test" and A.no_test_out:   # (v372) an agent's build: the TEST records shape the wall but are not written out
+            if p.exists(): p.unlink()
+            files[name] = {"rows": len(rows), "written": False}; continue
+        p.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
         by = collections.Counter(); wd = collections.Counter(); en = collections.Counter(); rl = collections.Counter()
         for r in rows: by[r["source"]] += 1; wd[r["source"]] += len(r["words"]); en[r["source"]] += sum(1 for e in r["end"] if e); rl[r["source"]] += sum(1 for e in r["role"] if e)
         files[name] = {"sha256": hashlib.sha256(p.read_bytes()).hexdigest(), "rows": len(rows), "by_source": {s: {"rows": by[s], "words": wd[s], "endings": en[s], "roles": rl[s]} for s in sorted(by)}}
@@ -421,7 +518,8 @@ def cmd_build(A):
     if rep.get("second_check"): L += ["", "A second check applied here (TRAIN records only; the gold file does not carry it yet): " + ", ".join("%s (sha256 %s…)" % kv for kv in rep["second_check"]["files"].items())] + ["  %-62s %7d" % kv for kv in sorted(rep["second_check"]["counts"].items())]
     if guard: L += [""] + ["  %-62s %7d" % kv for kv in sorted(guard.items())]
     L += ["", "Proof pass on the written train.jsonl:"] + ["  %-62s %s" % (k, v) for k, v in rep["proof"].items()]
-    L += ["", "Files:"] + ["  %-6s %6d rows  %s" % (n, f["rows"], "  ".join("%s %d rows / %d words / %d endings / %d roles" % (s, x["rows"], x["words"], x["endings"], x["roles"]) for s, x in f["by_source"].items())) for n, f in files.items()]
+    if rep.get("plugs"): L += ["", "Plug sources (v372):"] + ["  %-20s %s · licence %s · ship %s · teaches %s · %s" % (k, v["meta"]["split"], v["meta"]["license"], v["meta"]["ship"], ",".join(v["meta"]["teach"]), dict(v["labels"])) for k, v in rep["plugs"].items()]
+    L += ["", "Files:"] + ["  %-6s %6d rows  %s" % (n, f["rows"], "  ".join("%s %d rows / %d words / %d endings / %d roles" % (s, x["rows"], x["words"], x["endings"], x["roles"]) for s, x in f.get("by_source", {}).items()) or "(not written: --no-test-out)") for n, f in files.items()]
     L += ["", "RESULT: " + ("CLEAN — no training row shares six words, a whole short item or its bare text with a TEST or DEV item or a DEV / RETIRED (formerly LOCKED) sūra." if ok else "NOT CLEAN — see «collisions left».")]
     if not A.dry: (rd_ / "leakage-v371.txt").write_text("\n".join(L) + "\n", encoding="utf-8")
     print("\n".join(L))
@@ -429,19 +527,34 @@ def cmd_build(A):
 
 
 def cmd_bundle(A):
-    """the zip the owner uploads to a GPU notebook: the trainer, train.jsonl (the sources asked for) and dev.jsonl — NEVER the test"""
+    """the zip the owner uploads to a GPU notebook (tools/ml/colab/): the trainers, train.jsonl (the sources asked for) and dev.jsonl —
+    NEVER the test. `--sources ship` (the default) = every TRAIN source whose licence lets a model ship (the row's «ship»; a row of the
+    v371 format, without it, by its source's name). A MAIN bundle refuses any row whose licence names the GPL; `--experiment` allows it
+    and names the zip as an experiment in its README and manifest."""
     import zipfile
-    work = pathlib.Path(A.work); srcs = set(A.sources.split(",")); n = collections.Counter()
-    tr = [l for l in (work / "train.jsonl").read_text(encoding="utf-8").splitlines() if l.strip() and json.loads(l)["source"] in srcs]
-    for l in tr: n[json.loads(l)["source"]] += 1
-    dv = (work / "dev.jsonl").read_text(encoding="utf-8")
-    assert not any(json.loads(l)["split"] != "train" for l in tr) and "owner-test" not in dv
-    readme = "Qissa — fine-tuning bundle (tools/ml/ft_data.py bundle, %s)\ntrain.jsonl: %s\ndev.jsonl: the DEV parts (no TEST record is in this file or anywhere in the bundle)\n%s\nRun: see tools/ml/ft_colab.ipynb\n" % (
-        time.strftime("%Y-%m-%d", time.gmtime()), dict(n), "CONTAINS Tashkeela text (GPL-2.0): a model trained on it is an experiment, not a shippable file." if "tashkeela" in n else "Main sources only (the stories, the owner's records, Qurʾān verses).")
+    work = pathlib.Path(A.work); n = collections.Counter(); tr = []; gpl = collections.Counter()
+    srcs = None if A.sources == "ship" else set(A.sources.split(","))
+    for l in (work / "train.jsonl").read_text(encoding="utf-8").splitlines():
+        if not l.strip(): continue
+        r = json.loads(l); ship = r.get("ship", SHIP.get(r["source"], False))
+        if (srcs is None and not ship) or (srcs is not None and r["source"] not in srcs): continue
+        if r["split"] != "train": print("!! a row that is not TRAIN in train.jsonl:", r["id"]); sys.exit(1)
+        if "GPL" in str(r.get("license") or LICENSE.get(r["source"], "")): gpl[r["source"]] += 1
+        tr.append(l); n[r["source"]] += 1
+    if gpl and not A.experiment: print("!! a MAIN bundle may hold no GPL data: %s (pass --experiment for an experiment bundle)" % dict(gpl)); sys.exit(1)
+    dv = [l for l in (work / "dev.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+    if any(json.loads(l)["split"] == "test" or json.loads(l)["source"] == "owner-test" for l in dv): print("!! a TEST row in dev.jsonl"); sys.exit(1)
+    files = ["ft_train.py", "ft_distill.py", "ft_calib.py", "ft_export.py"]
+    man = {"made": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "kind": "EXPERIMENT (holds GPL data: nothing trained on it ships)" if gpl else "main (shippable sources only)",
+           "train_rows_by_source": dict(n), "dev_rows": len(dv), "test_rows": 0, "gpl_rows": dict(gpl),
+           "sha256": {f: hashlib.sha256((ROOT / "tools/ml" / f).read_bytes()).hexdigest() for f in files}}
+    readme = "Qissa — fine-tuning bundle (tools/ml/ft_data.py bundle, %s)\ntrain.jsonl: %s\ndev.jsonl: the DEV parts (no TEST record is in this file or anywhere in the bundle)\n%s\nRun: see tools/ml/colab/README.md\n" % (
+        time.strftime("%Y-%m-%d", time.gmtime()), dict(n), "EXPERIMENT — CONTAINS GPL-2.0 text: a model trained on it is an experiment, not a shippable file." if gpl else "Main sources only (shippable licences).")
     with zipfile.ZipFile(A.out, "w", zipfile.ZIP_DEFLATED) as z:
-        z.writestr("work/train.jsonl", "\n".join(tr) + "\n"); z.writestr("work/dev.jsonl", dv); z.writestr("README.txt", readme)
-        z.write(ROOT / "tools/ml/ft_train.py", "ft_train.py")
-    print("bundle → %s (%.1f MB): %s; dev rows %d; the test is not in it" % (A.out, os.path.getsize(A.out) / 1e6, dict(n), len(dv.splitlines())))
+        z.writestr("work/train.jsonl", "\n".join(tr) + "\n"); z.writestr("work/dev.jsonl", "\n".join(dv) + "\n"); z.writestr("README.txt", readme)
+        z.writestr("manifest.json", json.dumps(man, ensure_ascii=False, indent=1))
+        for f in files: z.write(ROOT / "tools/ml" / f, f)
+    print("bundle → %s (%.1f MB, %s): %s; dev rows %d; the test is not in it" % (A.out, os.path.getsize(A.out) / 1e6, man["kind"], dict(n), len(dv)))
 
 
 if __name__ == "__main__":
@@ -449,6 +562,7 @@ if __name__ == "__main__":
     q = sub.add_parser("quran"); q.add_argument("--raw", required=True); q.add_argument("--work", required=True)
     t = sub.add_parser("tashkeela"); t.add_argument("--raw", required=True); t.add_argument("--work", required=True); t.add_argument("--target", type=int, default=60000); t.add_argument("--done-dir", default="")
     b = sub.add_parser("build"); b.add_argument("--work", required=True); b.add_argument("--no-tashkeela", action="store_true"); b.add_argument("--no-roles", action="store_true"); b.add_argument("--no-quran-wall", action="store_true"); b.add_argument("--dry", action="store_true")
+    b.add_argument("--plug", action="append", help="(v372) a plug source FILE.jsonl (first line {\"_meta\": …}); repeatable"); b.add_argument("--no-test-out", action="store_true", help="(v372) do not write WORK/test.jsonl (the TEST still shapes the wall)")
     b.add_argument("--second-check", action="append", help="a second_check_train.jsonl the gold file does not carry yet (TRAIN rows): C applied, D / E held"); b.add_argument("--artefacts", action="append", help="the list of typed words that carry source vowels but no ending (TRAIN rows are read)")
-    z = sub.add_parser("bundle"); z.add_argument("--work", required=True); z.add_argument("--out", required=True); z.add_argument("--sources", default="shelf,quran-roles,owner")
+    z = sub.add_parser("bundle"); z.add_argument("--work", required=True); z.add_argument("--out", required=True); z.add_argument("--sources", default="ship", help="ship (every shippable TRAIN source) or a list of source names"); z.add_argument("--experiment", action="store_true", help="allow GPL rows (an experiment bundle)")
     A = ap.parse_args(); {"quran": cmd_quran, "tashkeela": cmd_tashkeela, "build": cmd_build, "bundle": cmd_bundle}[A.cmd](A)
