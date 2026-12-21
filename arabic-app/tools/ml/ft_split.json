@@ -187,9 +187,21 @@
  "second_check": null,
  "files": {
   "train": {
-   "sha256": "9faa48ba1ccedb6981b006c1b84835ae7d6ab788cc1a6ce7a47c923df26d40be",
-   "rows": 11623,
+   "sha256": "0dc2fa6dfe75b7e2dc5263d1f331c794422ca1310db0bf94dfba1ed2e049c9b2",
+   "rows": 12592,
    "by_source": {
+    "iarab-hadith": {
+     "rows": 454,
+     "words": 5888,
+     "endings": 381,
+     "roles": 591
+    },
+    "iarab-quran": {
+     "rows": 515,
+     "words": 7278,
+     "endings": 0,
+     "roles": 756
+    },
     "owner": {
      "rows": 289,
      "words": 6091,
@@ -211,9 +223,21 @@
    }
   },
   "dev": {
-   "sha256": "007b91971258c5ec28ae4e682a132ffdde42c6fe64f504300c8dbd99f4b67cdf",
-   "rows": 4187,
+   "sha256": "3a6ed664d6b7f4c512fd552151428c15d7116c442f2a5e4cc02b8735f6cdcceb",
+   "rows": 4327,
    "by_source": {
+    "dev-iarab-hadith": {
+     "rows": 44,
+     "words": 572,
+     "endings": 47,
+     "roles": 51
+    },
+    "dev-iarab-quran": {
+     "rows": 96,
+     "words": 1115,
+     "endings": 0,
+     "roles": 113
+    },
     "dev-roles": {
      "rows": 820,
      "words": 9179,
@@ -241,46 +265,54 @@
    }
   },
   "test": {
+   "sha256": "f6c9db08dec7a13a64e6aaf186cdeb0957373f526400963772a357e28438e1d0",
    "rows": 60,
-   "written": false
+   "by_source": {
+    "owner-test": {
+     "rows": 60,
+     "words": 1191,
+     "endings": 1181,
+     "roles": 1185
+    }
+   }
   }
  },
  "train_end_classes": {
-  "a": 33935,
-  "-": 27005,
-  "i": 26020,
-  "u": 21888,
-  "o": 14272,
-  "an": 6244,
-  "in": 5364,
-  "un": 5276
+  "a": 34036,
+  "-": 27053,
+  "i": 26041,
+  "u": 21943,
+  "o": 14292,
+  "an": 6338,
+  "in": 5374,
+  "un": 5308
  },
  "train_roles": {
-  "verb": 27566,
-  "particle": 25065,
-  "majrur": 17751,
-  "mudafIlayh": 11180,
-  "atf": 6845,
-  "maful": 6801,
-  "mubtada": 6764,
-  "fail": 5475,
-  "khabar": 5462,
-  "nat": 4377,
-  "zarf": 3843,
-  "ismKana": 1391,
-  "ismInna": 1352,
-  "khabarKana": 1324,
-  "hal": 1108,
-  "naib": 954,
-  "badal": 943,
-  "khabarInna": 844,
-  "mutlaq": 709,
-  "tamyiz": 388,
-  "munada": 338,
-  "tawkid": 225,
-  "lah": 148,
-  "mustathna": 120,
-  "maah": 6,
+  "verb": 27713,
+  "particle": 25199,
+  "majrur": 17806,
+  "mudafIlayh": 11232,
+  "maful": 6975,
+  "mubtada": 6943,
+  "atf": 6896,
+  "fail": 5522,
+  "khabar": 5498,
+  "nat": 4472,
+  "zarf": 3945,
+  "ismKana": 1409,
+  "ismInna": 1367,
+  "khabarKana": 1344,
+  "hal": 1195,
+  "badal": 973,
+  "naib": 964,
+  "khabarInna": 854,
+  "mutlaq": 728,
+  "tamyiz": 425,
+  "munada": 342,
+  "tawkid": 228,
+  "lah": 165,
+  "mustathna": 124,
+  "maah": 7,
   "noun": 5
  },
  "hosts": 30553,
@@ -291,7 +323,11 @@
   "tashkeela": "GPL-2.0 (experiments only; nothing derived from it ships)",
   "dev-typed": "own",
   "dev-roles": "as quran-roles",
-  "dev-side": "Tashkeela GPL-2.0 / Tanzil CC BY 3.0 (measure only)"
+  "dev-side": "Tashkeela GPL-2.0 / Tanzil CC BY 3.0 (measure only)",
+  "iarab-quran": "text: the Qurʾān; labels: classical iʿrāb books (authors d. 338–756 H) — public domain",
+  "iarab-hadith": "ḥadīth text and labels as quoted and stated by classical authors (d. 616–911 H) — public domain; the editions' notes are not used",
+  "dev-iarab-quran": "as iarab-quran",
+  "dev-iarab-hadith": "as iarab-hadith"
  },
  "tashkeela_sample": null
 }

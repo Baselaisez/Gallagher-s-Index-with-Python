@@ -108,7 +108,8 @@ class TestTypedExamples(unittest.TestCase):
 
     def test_kana_and_her_sisters(self):
         V = lambda w, **k: dict(w=w, kind="verb", **k)   # noqa: E731
-        self.assertEqual(NS.read([V("كَانَ", lemma="كَانَ"), N("زَيْدٌ")], 0).by, "always")
+        self.assertEqual(NS.read([V("كَانَ", lemma="كَانَ"), N("زَيْدٌ"), N("قَائِمًا")], 0).by, "always")
+        self.assertEqual(NS.read([V("كَانَ", lemma="كَانَ"), N("زَيْدٌ")], 0).by, "noKhabarAfter")   # v372-ENG: one marfūʿ and the end — complete
         self.assertEqual(NS.read([dict(w="مَا", kind="particle"), V("زَالَ", lemma="زَالَ"), N("زَيْدٌ")], 1).by, "nafy")
         self.assertEqual(NS.read([V("زَالَ", lemma="زَالَ"), N("زَيْدٌ")], 0).by, "noNafy")
         self.assertEqual(NS.read([V("كُنْ", pk="kana"), V("فَيَكُونُ", pk="kana")], 0).by, "kunFaYakun")

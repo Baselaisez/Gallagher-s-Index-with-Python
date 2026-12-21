@@ -563,3 +563,32 @@ this file by script and proved a substring of it by the smoke check «v365 — �
   (spec: `story_imports_hayat_v371.json`); list, levels proposed, people, Qurʾān / ḥadīth, the classical source each narration names, overlaps
   and the rights note in `research/story-imports-hayat-2026-12-10.json` and `.md`. Rights of the edition: to be decided by the owner. No package
   exists yet for any of them.
+
+### v372-DATA — the classical iʿrāb books (2026-12-21; sources of the classical iʿrāb corpora, not shelf content)
+
+- The owner (2026-12-21): «Take more sentences from classical books — Mushkil al-Iʿrāb, Iʿrāb al-Qurʾān, Iʿrāb Thalāthīn Sūra … or the detailed
+  iʿrāb analysis in the sharḥs and ḥāshiyas …; create more training and test data.» Nine files, written by `tools/eval/iarab372_src.py` from
+  Shamela pages fetched 2026-12-21 one at a time with pauses (the cache stays in the scratchpad), the house format
+  `=== p. <Shamela page> (<printed page>) ===`. **The author's text only:** the editors' footnotes are cut (everything under the page's rule),
+  footnote calls dropped; what an editor set in square brackets stays in its brackets; never corrected. Authors d. 338–911 AH — public domain;
+  the editions (their notes, headings, brackets and vowelling) are the editors'. The Shamela numbers and editions are the ones the owner's own
+  list of 300 iʿrāb passages links to (`research/owner-sentences/irab-300-2026-12-21.csv`) wherever the book is in his list.
+- Qurʾān: `iarab-thalathin-sura-ibn-khalawayh-src.txt` — Ibn Khālawayh (d. 370), «إعراب ثلاثين سورة من القرآن الكريم», Dār al-Kutub al-Miṣriyya
+  1360 / 1941, Shamela 13237, /1–/242 whole · `mushkil-iarab-al-quran-makki-src.txt` — Makkī b. Abī Ṭālib (d. 437), «مشكل إعراب القرآن», ed. Ḥātim
+  Ṣāliḥ al-Ḍāmin, Muʾassasat al-Risāla, 2nd ed. 1405, Shamela 5538, /1–/795 whole · `al-tibyan-fi-iarab-al-quran-ukbari-src.txt` — Abū al-Baqāʾ
+  al-ʿUkbarī (d. 616), «التبيان في إعراب القرآن», ed. ʿAlī Muḥammad al-Bijāwī, ʿĪsā al-Bābī al-Ḥalabī, Shamela 22928, /1–/1313 whole (fully
+  vowelled e-text) · `iarab-al-quran-nahhas-src.txt` — Abū Jaʿfar al-Naḥḥās (d. 338), «إعراب القرآن», notes by ʿAbd al-Munʿim Khalīl Ibrāhīm, Dār
+  al-Kutub al-ʿIlmiyya, 1st ed. 1421, Shamela 23587, /1–/1417 whole (the editor's verse locators «[[سورة … : آية …]]» stand in the text) ·
+  `al-durr-al-masun-samin-pilot-src.txt` — al-Samīn al-Ḥalabī (d. 756), «الدر المصون», ed. Aḥmad Muḥammad al-Kharrāṭ, Dār al-Qalam, Shamela
+  9057, /2–/71 only (the Fātiḥa: the pilot).
+- Ḥadīth, written UNIT BY UNIT (one ḥadīth with what the author says of it; header `=== <unit id> — p. … — <tier> ===`), **every unit of the
+  LOCKED draw left out** (its place is marked): nobody who mines these files for rules reads the answers of the locked ḥadīth test
+  (`content/eval/locked_hadith372.jsonl`, CLAUDE.md «v372-DATA»). `iarab-ma-yushkil-min-alfaz-al-hadith-ukbari-src.txt` — al-ʿUkbarī (d. 616),
+  «إعراب ما يشكل من ألفاظ الحديث النبوي», ed. ʿAbd al-Ḥamīd Hindāwī, Muʾassasat al-Mukhtār, Cairo 1420 / 1999, Shamela 7001 (350 of 419 units) ·
+  `uqud-al-zabarjad-suyuti-src.txt` — al-Suyūṭī (d. 911), «عقود الزبرجد على مسند الإمام أحمد», ed. Salmān al-Quḍāh, Dār al-Jīl 1414 / 1994, Shamela
+  14299 (1,057 of 1,279) · `shawahid-al-tawdih-ibn-malik-src.txt` — Ibn Mālik (d. 672), «شواهد التوضيح والتصحيح لمشكلات الجامع الصحيح», ed. Ṭāhā
+  Muḥsin, Maktabat Ibn Taymiyya 1405, Shamela 98123 (58 of 67) · `al-udda-fi-iarab-al-umda-ibn-farhun-src.txt` — Badr al-Dīn Ibn Farḥūn (d. 769),
+  «العدة في إعراب العمدة», Maktab al-Hady li-Taḥqīq al-Turāth, Dār al-Imām al-Bukhārī, Doha, Shamela 150600 (325 of 417 ḥadīths of ʿUmdat
+  al-Aḥkām; each with its matn as the edition prints it, vowelled).
+- The retired sūras (`roles_split.json` → `vowel_locked`) are the Qurʾān part of the locked VOWELLING set: the Tibyān's vowelled quotations of
+  their verses are in its file as in the book — reading matter, not material for the vowelling engine, a prior or a model.

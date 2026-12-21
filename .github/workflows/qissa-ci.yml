@@ -4,9 +4,17 @@ on:
   push:
     paths:
       - 'arabic-app/**'
+      # (v372) the trace and the notes do not run the suite: the scheduled trace pushes every two hours, and a private
+      # repository pays for every Actions minute (GitHub Free: 2,000 a month; one whole-suite run is 40–60)
+      - '!arabic-app/research/**'
+      - '!arabic-app/**/*.md'
   pull_request:
     paths:
       - 'arabic-app/**'
+      # (v372) the trace and the notes do not run the suite: the scheduled trace pushes every two hours, and a private
+      # repository pays for every Actions minute (GitHub Free: 2,000 a month; one whole-suite run is 40–60)
+      - '!arabic-app/research/**'
+      - '!arabic-app/**/*.md'
 
 jobs:
   quality-gates:

@@ -1,0 +1,1186 @@
+{
+ "_": "v372-DATA — the grammarians' own vocabulary as the classical iʿrāb books use it (the words the statement reader of tools/eval/iarab372_common.py reads, and the words around them): term → category, a short meaning, and — where the term names one — the app's own label (role list of tools/ml/ft_train.py; case raf / nasb / jarr / jazm; class noun / verb / particle). Written for the engines' lexicon too: these are words of the books, not of the ḥadīth or the Qurʾān. Kufan and older wordings (نسق، خفض، جحد، مكنيّ، عماد، تبرئة، صلة، تفسير) are marked in the meaning. Nothing here is shown in the app as it stands.",
+ "source": "Ibn Khālawayh, Makkī, al-Naḥḥās, al-ʿUkbarī, al-Samīn al-Ḥalabī, al-Suyūṭī, Ibn Mālik, Ibn Farḥūn — their usage as parsed for v372-DATA; meanings as the madrasa books (Shudhūr, Alfiyya with Ibn ʿAqīl, Iẓhār, Kāfiya) define them.",
+ "count": 218,
+ "terms": [
+  {
+   "term": "مُبْتَدَأ",
+   "category": "office",
+   "meaning": "the subject of a nominal sentence",
+   "label": "mubtada"
+  },
+  {
+   "term": "ابْتِدَاء",
+   "category": "office",
+   "meaning": "«رفع بالابتداء»: nominative as mubtadaʾ (older wording)",
+   "label": "mubtada"
+  },
+  {
+   "term": "خَبَر",
+   "category": "office",
+   "meaning": "the predicate of the mubtadaʾ",
+   "label": "khabar"
+  },
+  {
+   "term": "فَاعِل",
+   "category": "office",
+   "meaning": "the doer",
+   "label": "fail"
+  },
+  {
+   "term": "نَائِبُ الْفَاعِل",
+   "category": "office",
+   "meaning": "the deputy doer (passive)",
+   "label": "naib"
+  },
+  {
+   "term": "اسْمُ مَا لَمْ يُسَمَّ فَاعِلُهُ",
+   "category": "office",
+   "meaning": "the deputy doer (older wording)",
+   "label": "naib"
+  },
+  {
+   "term": "مَفْعُولٌ بِهِ",
+   "category": "office",
+   "meaning": "the direct object",
+   "label": "maful"
+  },
+  {
+   "term": "مَفْعُول",
+   "category": "office",
+   "meaning": "an object (bare: the direct object)",
+   "label": "maful"
+  },
+  {
+   "term": "مَفْعُولٌ ثَانٍ",
+   "category": "office",
+   "meaning": "the second object",
+   "label": "maful"
+  },
+  {
+   "term": "مَفْعُولٌ مُطْلَق",
+   "category": "office",
+   "meaning": "the absolute object",
+   "label": "mutlaq"
+  },
+  {
+   "term": "مَصْدَر",
+   "category": "office",
+   "meaning": "verbal noun; «نصب على المصدر» = absolute object",
+   "label": "mutlaq"
+  },
+  {
+   "term": "مَفْعُولٌ لَهُ",
+   "category": "office",
+   "meaning": "the object of reason",
+   "label": "lah"
+  },
+  {
+   "term": "مَفْعُولٌ لِأَجْلِهِ",
+   "category": "office",
+   "meaning": "the object of reason",
+   "label": "lah"
+  },
+  {
+   "term": "مَفْعُولٌ مِنْ أَجْلِهِ",
+   "category": "office",
+   "meaning": "the object of reason",
+   "label": "lah"
+  },
+  {
+   "term": "مَفْعُولٌ مَعَهُ",
+   "category": "office",
+   "meaning": "the object of accompaniment",
+   "label": "maah"
+  },
+  {
+   "term": "مَفْعُولٌ فِيهِ",
+   "category": "office",
+   "meaning": "the adverbial object (ẓarf)",
+   "label": "zarf"
+  },
+  {
+   "term": "ظَرْف",
+   "category": "office",
+   "meaning": "adverb of time or place",
+   "label": "zarf"
+  },
+  {
+   "term": "ظَرْفُ زَمَان",
+   "category": "office",
+   "meaning": "adverb of time",
+   "label": "zarf"
+  },
+  {
+   "term": "ظَرْفُ مَكَان",
+   "category": "office",
+   "meaning": "adverb of place",
+   "label": "zarf"
+  },
+  {
+   "term": "اسْمُ كَانَ",
+   "category": "office",
+   "meaning": "the subject of kāna and its sisters",
+   "label": "ismKana"
+  },
+  {
+   "term": "خَبَرُ كَانَ",
+   "category": "office",
+   "meaning": "the predicate of kāna and its sisters",
+   "label": "khabarKana"
+  },
+  {
+   "term": "اسْمُ إِنَّ",
+   "category": "office",
+   "meaning": "the subject of inna and its sisters",
+   "label": "ismInna"
+  },
+  {
+   "term": "خَبَرُ إِنَّ",
+   "category": "office",
+   "meaning": "the predicate of inna and its sisters",
+   "label": "khabarInna"
+  },
+  {
+   "term": "اسْمُ لَا",
+   "category": "office",
+   "meaning": "the subject of the lā that negates the genus",
+   "label": "ismInna"
+  },
+  {
+   "term": "تَبْرِئَة",
+   "category": "office",
+   "meaning": "«لا التبرئة»: the lā that negates the genus (Kufan wording)",
+   "label": "ismInna"
+  },
+  {
+   "term": "مُضَافٌ إِلَيْهِ",
+   "category": "office",
+   "meaning": "the second term of an annexation",
+   "label": "mudafIlayh"
+  },
+  {
+   "term": "مُضَاف",
+   "category": "office",
+   "meaning": "the first term of an annexation"
+  },
+  {
+   "term": "إِضَافَة",
+   "category": "office",
+   "meaning": "annexation; «جرّ بالإضافة» = muḍāf ilayh",
+   "label": "mudafIlayh"
+  },
+  {
+   "term": "مَجْرُور",
+   "category": "office",
+   "meaning": "in the genitive (by a preposition or by annexation)",
+   "label": "majrur"
+  },
+  {
+   "term": "جَارٌّ وَمَجْرُور",
+   "category": "office",
+   "meaning": "a preposition with its noun",
+   "label": "majrur"
+  },
+  {
+   "term": "نَعْت",
+   "category": "office",
+   "meaning": "adjective / qualifier",
+   "label": "nat"
+  },
+  {
+   "term": "صِفَة",
+   "category": "office",
+   "meaning": "adjective / qualifier (= naʿt)",
+   "label": "nat"
+  },
+  {
+   "term": "وَصْف",
+   "category": "office",
+   "meaning": "qualifier (= naʿt)",
+   "label": "nat"
+  },
+  {
+   "term": "مَنْعُوت",
+   "category": "office",
+   "meaning": "the qualified noun"
+  },
+  {
+   "term": "مَوْصُوف",
+   "category": "office",
+   "meaning": "the qualified noun"
+  },
+  {
+   "term": "مَعْطُوف",
+   "category": "office",
+   "meaning": "joined by a conjunction",
+   "label": "atf"
+  },
+  {
+   "term": "عَطْف",
+   "category": "office",
+   "meaning": "conjunction / being joined",
+   "label": "atf"
+  },
+  {
+   "term": "نَسَق",
+   "category": "office",
+   "meaning": "conjunction (Kufan wording for ʿaṭf)",
+   "label": "atf"
+  },
+  {
+   "term": "مَنْسُوق",
+   "category": "office",
+   "meaning": "joined (Kufan wording for maʿṭūf)",
+   "label": "atf"
+  },
+  {
+   "term": "عَطْفُ بَيَان",
+   "category": "office",
+   "meaning": "explicative apposition",
+   "label": "atf"
+  },
+  {
+   "term": "مَعْطُوفٌ عَلَيْهِ",
+   "category": "office",
+   "meaning": "what a word is joined to"
+  },
+  {
+   "term": "بَدَل",
+   "category": "office",
+   "meaning": "apposition / substitute",
+   "label": "badal"
+  },
+  {
+   "term": "بَدَلُ اشْتِمَال",
+   "category": "office",
+   "meaning": "substitute of inclusion",
+   "label": "badal"
+  },
+  {
+   "term": "بَدَلُ بَعْضٍ مِنْ كُلّ",
+   "category": "office",
+   "meaning": "substitute of the part",
+   "label": "badal"
+  },
+  {
+   "term": "مُبْدَلٌ مِنْهُ",
+   "category": "office",
+   "meaning": "what the badal replaces"
+  },
+  {
+   "term": "حَال",
+   "category": "office",
+   "meaning": "circumstantial accusative",
+   "label": "hal"
+  },
+  {
+   "term": "صَاحِبُ الْحَال",
+   "category": "office",
+   "meaning": "the noun the ḥāl describes"
+  },
+  {
+   "term": "تَمْيِيز",
+   "category": "office",
+   "meaning": "specification",
+   "label": "tamyiz"
+  },
+  {
+   "term": "تَفْسِير",
+   "category": "office",
+   "meaning": "specification (Kufan wording for tamyīz)",
+   "label": "tamyiz"
+  },
+  {
+   "term": "تَوْكِيد",
+   "category": "office",
+   "meaning": "corroboration",
+   "label": "tawkid"
+  },
+  {
+   "term": "تَأْكِيد",
+   "category": "office",
+   "meaning": "corroboration",
+   "label": "tawkid"
+  },
+  {
+   "term": "مُنَادَى",
+   "category": "office",
+   "meaning": "the one called",
+   "label": "munada"
+  },
+  {
+   "term": "نِدَاء",
+   "category": "office",
+   "meaning": "the call; «نصب على النداء»",
+   "label": "munada"
+  },
+  {
+   "term": "مُسْتَثْنَى",
+   "category": "office",
+   "meaning": "the excepted",
+   "label": "mustathna"
+  },
+  {
+   "term": "اسْتِثْنَاء",
+   "category": "office",
+   "meaning": "exception",
+   "label": "mustathna"
+  },
+  {
+   "term": "مُسْتَثْنَى مِنْهُ",
+   "category": "office",
+   "meaning": "what the exception is taken from"
+  },
+  {
+   "term": "اخْتِصَاص",
+   "category": "office",
+   "meaning": "accusative of specification («نصب على الاختصاص»)"
+  },
+  {
+   "term": "إِغْرَاء",
+   "category": "office",
+   "meaning": "accusative of urging"
+  },
+  {
+   "term": "تَحْذِير",
+   "category": "office",
+   "meaning": "accusative of warning"
+  },
+  {
+   "term": "مَدْح",
+   "category": "office",
+   "meaning": "accusative / nominative of praise"
+  },
+  {
+   "term": "ذَمّ",
+   "category": "office",
+   "meaning": "accusative / nominative of blame"
+  },
+  {
+   "term": "قَسَم",
+   "category": "office",
+   "meaning": "oath"
+  },
+  {
+   "term": "جَوَابُ الْقَسَم",
+   "category": "office",
+   "meaning": "the complement of an oath"
+  },
+  {
+   "term": "شَرْط",
+   "category": "office",
+   "meaning": "condition"
+  },
+  {
+   "term": "جَوَابُ الشَّرْط",
+   "category": "office",
+   "meaning": "the answer of the condition"
+  },
+  {
+   "term": "جَزَاء",
+   "category": "office",
+   "meaning": "the answer of the condition (older wording)"
+  },
+  {
+   "term": "صِلَة",
+   "category": "office",
+   "meaning": "the relative clause; also: a redundant particle (Kufan «صلة» = زائدة)"
+  },
+  {
+   "term": "عَائِد",
+   "category": "office",
+   "meaning": "the pronoun that returns to the relative"
+  },
+  {
+   "term": "مَقُولُ الْقَوْل",
+   "category": "office",
+   "meaning": "what is said (object of a verb of saying)"
+  },
+  {
+   "term": "رَفْع",
+   "category": "case",
+   "meaning": "the nominative / indicative",
+   "label": "raf"
+  },
+  {
+   "term": "مَرْفُوع",
+   "category": "case",
+   "meaning": "in the nominative / indicative",
+   "label": "raf"
+  },
+  {
+   "term": "نَصْب",
+   "category": "case",
+   "meaning": "the accusative / subjunctive",
+   "label": "nasb"
+  },
+  {
+   "term": "مَنْصُوب",
+   "category": "case",
+   "meaning": "in the accusative / subjunctive",
+   "label": "nasb"
+  },
+  {
+   "term": "جَرّ",
+   "category": "case",
+   "meaning": "the genitive",
+   "label": "jarr"
+  },
+  {
+   "term": "خَفْض",
+   "category": "case",
+   "meaning": "the genitive (Kufan wording)",
+   "label": "jarr"
+  },
+  {
+   "term": "مَخْفُوض",
+   "category": "case",
+   "meaning": "in the genitive (Kufan wording)",
+   "label": "jarr"
+  },
+  {
+   "term": "جَزْم",
+   "category": "case",
+   "meaning": "the jussive",
+   "label": "jazm"
+  },
+  {
+   "term": "مَجْزُوم",
+   "category": "case",
+   "meaning": "in the jussive",
+   "label": "jazm"
+  },
+  {
+   "term": "مَحَلّ",
+   "category": "case",
+   "meaning": "place: «في محلّ رفع» = holds the place of a nominative"
+  },
+  {
+   "term": "مَوْضِع",
+   "category": "case",
+   "meaning": "place: «في موضع نصب» (= في محلّ)"
+  },
+  {
+   "term": "لَا مَحَلَّ لَهُ مِنَ الْإِعْرَاب",
+   "category": "case",
+   "meaning": "holds no place in the iʿrāb"
+  },
+  {
+   "term": "مَبْنِيّ",
+   "category": "case",
+   "meaning": "built (indeclinable)"
+  },
+  {
+   "term": "مُعْرَب",
+   "category": "case",
+   "meaning": "declinable"
+  },
+  {
+   "term": "بِنَاء",
+   "category": "case",
+   "meaning": "indeclinability"
+  },
+  {
+   "term": "إِعْرَاب",
+   "category": "case",
+   "meaning": "declension; grammatical analysis"
+  },
+  {
+   "term": "عَلَامَة",
+   "category": "case",
+   "meaning": "the sign (of a case)"
+  },
+  {
+   "term": "ضَمَّة",
+   "category": "case",
+   "meaning": "ḍamma"
+  },
+  {
+   "term": "فَتْحَة",
+   "category": "case",
+   "meaning": "fatḥa"
+  },
+  {
+   "term": "كَسْرَة",
+   "category": "case",
+   "meaning": "kasra"
+  },
+  {
+   "term": "سُكُون",
+   "category": "case",
+   "meaning": "sukūn"
+  },
+  {
+   "term": "تَنْوِين",
+   "category": "case",
+   "meaning": "nunation"
+  },
+  {
+   "term": "مَمْنُوعٌ مِنَ الصَّرْف",
+   "category": "case",
+   "meaning": "diptote"
+  },
+  {
+   "term": "لَا يَنْصَرِف",
+   "category": "case",
+   "meaning": "diptote (does not take tanwīn)"
+  },
+  {
+   "term": "مُقَدَّر",
+   "category": "case",
+   "meaning": "implied (of a vowel or a word)"
+  },
+  {
+   "term": "ظَاهِر",
+   "category": "case",
+   "meaning": "apparent, written"
+  },
+  {
+   "term": "اسْم",
+   "category": "word class",
+   "meaning": "noun",
+   "label": "noun"
+  },
+  {
+   "term": "فِعْل",
+   "category": "word class",
+   "meaning": "verb",
+   "label": "verb"
+  },
+  {
+   "term": "حَرْف",
+   "category": "word class",
+   "meaning": "particle",
+   "label": "particle"
+  },
+  {
+   "term": "فِعْلٌ مَاضٍ",
+   "category": "word class",
+   "meaning": "past verb",
+   "label": "verb"
+  },
+  {
+   "term": "مَاضٍ",
+   "category": "word class",
+   "meaning": "past (verb)",
+   "label": "verb"
+  },
+  {
+   "term": "فِعْلٌ مُضَارِع",
+   "category": "word class",
+   "meaning": "imperfect verb",
+   "label": "verb"
+  },
+  {
+   "term": "مُضَارِع",
+   "category": "word class",
+   "meaning": "imperfect (verb)",
+   "label": "verb"
+  },
+  {
+   "term": "مُسْتَقْبَل",
+   "category": "word class",
+   "meaning": "future / imperfect verb (older wording)",
+   "label": "verb"
+  },
+  {
+   "term": "فِعْلُ أَمْر",
+   "category": "word class",
+   "meaning": "imperative",
+   "label": "verb"
+  },
+  {
+   "term": "اسْمُ فِعْل",
+   "category": "word class",
+   "meaning": "verbal noun-interjection (ism fiʿl)"
+  },
+  {
+   "term": "ضَمِير",
+   "category": "word class",
+   "meaning": "pronoun"
+  },
+  {
+   "term": "مُضْمَر",
+   "category": "word class",
+   "meaning": "pronoun; implied"
+  },
+  {
+   "term": "مَكْنِيّ",
+   "category": "word class",
+   "meaning": "pronoun (Kufan wording)"
+  },
+  {
+   "term": "كِنَايَة",
+   "category": "word class",
+   "meaning": "pronoun (Kufan wording)"
+  },
+  {
+   "term": "اسْمُ إِشَارَة",
+   "category": "word class",
+   "meaning": "demonstrative"
+  },
+  {
+   "term": "مُبْهَم",
+   "category": "word class",
+   "meaning": "demonstrative (older wording)"
+  },
+  {
+   "term": "اسْمٌ مَوْصُول",
+   "category": "word class",
+   "meaning": "relative noun"
+  },
+  {
+   "term": "مَوْصُول",
+   "category": "word class",
+   "meaning": "relative"
+  },
+  {
+   "term": "اسْمُ فَاعِل",
+   "category": "word class",
+   "meaning": "active participle"
+  },
+  {
+   "term": "اسْمُ مَفْعُول",
+   "category": "word class",
+   "meaning": "passive participle"
+  },
+  {
+   "term": "صِفَةٌ مُشَبَّهَة",
+   "category": "word class",
+   "meaning": "assimilated adjective"
+  },
+  {
+   "term": "أَفْعَلُ التَّفْضِيل",
+   "category": "word class",
+   "meaning": "elative"
+  },
+  {
+   "term": "نَكِرَة",
+   "category": "word class",
+   "meaning": "indefinite"
+  },
+  {
+   "term": "مَعْرِفَة",
+   "category": "word class",
+   "meaning": "definite"
+  },
+  {
+   "term": "عَلَم",
+   "category": "word class",
+   "meaning": "proper name"
+  },
+  {
+   "term": "جَمْع",
+   "category": "word class",
+   "meaning": "plural"
+  },
+  {
+   "term": "مُثَنَّى",
+   "category": "word class",
+   "meaning": "dual"
+  },
+  {
+   "term": "مُفْرَد",
+   "category": "word class",
+   "meaning": "singular; a single word (not a clause)"
+  },
+  {
+   "term": "مُذَكَّر",
+   "category": "word class",
+   "meaning": "masculine"
+  },
+  {
+   "term": "مُؤَنَّث",
+   "category": "word class",
+   "meaning": "feminine"
+  },
+  {
+   "term": "نَاقِص",
+   "category": "verb",
+   "meaning": "deficient: a verb that needs a khabar (kāna and its sisters); also a verb with a weak third radical"
+  },
+  {
+   "term": "نَاقِصَة",
+   "category": "verb",
+   "meaning": "«كان الناقصة»: the kāna that takes a subject and a predicate"
+  },
+  {
+   "term": "تَامّ",
+   "category": "verb",
+   "meaning": "complete: a verb that is content with its doer"
+  },
+  {
+   "term": "تَامَّة",
+   "category": "verb",
+   "meaning": "«كان التامة»: the kāna that means «occurred», with a doer only"
+  },
+  {
+   "term": "زَائِدَة",
+   "category": "verb",
+   "meaning": "redundant (a particle or kāna added for emphasis, governing nothing)"
+  },
+  {
+   "term": "زَائِد",
+   "category": "verb",
+   "meaning": "redundant"
+  },
+  {
+   "term": "مُتَعَدٍّ",
+   "category": "verb",
+   "meaning": "transitive"
+  },
+  {
+   "term": "لَازِم",
+   "category": "verb",
+   "meaning": "intransitive"
+  },
+  {
+   "term": "مَبْنِيٌّ لِلْمَجْهُول",
+   "category": "verb",
+   "meaning": "passive"
+  },
+  {
+   "term": "مَبْنِيٌّ لِلْمَفْعُول",
+   "category": "verb",
+   "meaning": "passive (older wording)"
+  },
+  {
+   "term": "مَا لَمْ يُسَمَّ فَاعِلُهُ",
+   "category": "verb",
+   "meaning": "the passive (older wording)"
+  },
+  {
+   "term": "مَبْنِيٌّ لِلْمَعْلُوم",
+   "category": "verb",
+   "meaning": "active"
+  },
+  {
+   "term": "مَبْنِيٌّ لِلْفَاعِل",
+   "category": "verb",
+   "meaning": "active (older wording)"
+  },
+  {
+   "term": "أَفْعَالُ الْقُلُوب",
+   "category": "verb",
+   "meaning": "verbs of the heart (ẓanna and its sisters)"
+  },
+  {
+   "term": "مُعَلَّق",
+   "category": "verb",
+   "meaning": "suspended from governing (taʿlīq)"
+  },
+  {
+   "term": "مُلْغًى",
+   "category": "verb",
+   "meaning": "cancelled from governing (ilghāʾ)"
+  },
+  {
+   "term": "مَحْذُوف",
+   "category": "operation",
+   "meaning": "omitted"
+  },
+  {
+   "term": "حَذْف",
+   "category": "operation",
+   "meaning": "omission"
+  },
+  {
+   "term": "بِمَحْذُوف",
+   "category": "operation",
+   "meaning": "«متعلق بمحذوف»: attached to an omitted word"
+  },
+  {
+   "term": "مُتَعَلِّق",
+   "category": "operation",
+   "meaning": "attached to (of a jarr phrase or ẓarf and its governor)"
+  },
+  {
+   "term": "يَتَعَلَّق",
+   "category": "operation",
+   "meaning": "is attached to"
+  },
+  {
+   "term": "تَقْدِير",
+   "category": "operation",
+   "meaning": "the implied full form"
+  },
+  {
+   "term": "تَقْدِيرُهُ",
+   "category": "operation",
+   "meaning": "its implied full form is …"
+  },
+  {
+   "term": "إِضْمَار",
+   "category": "operation",
+   "meaning": "implying (a word not uttered)"
+  },
+  {
+   "term": "عَامِل",
+   "category": "operation",
+   "meaning": "the governor"
+  },
+  {
+   "term": "مَعْمُول",
+   "category": "operation",
+   "meaning": "the governed"
+  },
+  {
+   "term": "عَمَل",
+   "category": "operation",
+   "meaning": "government"
+  },
+  {
+   "term": "مُسْتَأْنَف",
+   "category": "operation",
+   "meaning": "beginning a new sentence"
+  },
+  {
+   "term": "اسْتِئْنَاف",
+   "category": "operation",
+   "meaning": "a new beginning"
+  },
+  {
+   "term": "مُسْتَأْنَفَة",
+   "category": "operation",
+   "meaning": "(a clause) that begins anew"
+  },
+  {
+   "term": "ابْتِدَائِيَّة",
+   "category": "operation",
+   "meaning": "(a clause) that opens the speech"
+  },
+  {
+   "term": "مُعْتَرِضَة",
+   "category": "operation",
+   "meaning": "parenthetical (clause)"
+  },
+  {
+   "term": "جُمْلَة",
+   "category": "operation",
+   "meaning": "clause / sentence"
+  },
+  {
+   "term": "جُمْلَةٌ اسْمِيَّة",
+   "category": "operation",
+   "meaning": "nominal sentence"
+  },
+  {
+   "term": "جُمْلَةٌ فِعْلِيَّة",
+   "category": "operation",
+   "meaning": "verbal sentence"
+  },
+  {
+   "term": "شِبْهُ جُمْلَة",
+   "category": "operation",
+   "meaning": "a jarr phrase or ẓarf (quasi-sentence)"
+  },
+  {
+   "term": "تَقْدِيم",
+   "category": "operation",
+   "meaning": "fronting"
+  },
+  {
+   "term": "تَأْخِير",
+   "category": "operation",
+   "meaning": "postponing"
+  },
+  {
+   "term": "مُقَدَّم",
+   "category": "operation",
+   "meaning": "fronted"
+  },
+  {
+   "term": "مُؤَخَّر",
+   "category": "operation",
+   "meaning": "postponed"
+  },
+  {
+   "term": "فَصْل",
+   "category": "operation",
+   "meaning": "the separating pronoun (ḍamīr al-faṣl)"
+  },
+  {
+   "term": "عِمَاد",
+   "category": "operation",
+   "meaning": "the separating pronoun (Kufan wording)"
+  },
+  {
+   "term": "ضَمِيرُ الشَّأْن",
+   "category": "operation",
+   "meaning": "the pronoun of the matter"
+  },
+  {
+   "term": "الْمَجْهُول",
+   "category": "operation",
+   "meaning": "the pronoun of the matter (Kufan wording)"
+  },
+  {
+   "term": "حِكَايَة",
+   "category": "operation",
+   "meaning": "quoting a word as it was said"
+  },
+  {
+   "term": "قِرَاءَة",
+   "category": "operation",
+   "meaning": "a reading of the Qurʾān"
+  },
+  {
+   "term": "قُرِئَ",
+   "category": "operation",
+   "meaning": "it was read (in another reading)"
+  },
+  {
+   "term": "وَجْه",
+   "category": "operation",
+   "meaning": "an analysis; «فيه وجهان» = two analyses are possible"
+  },
+  {
+   "term": "يَجُوز",
+   "category": "operation",
+   "meaning": "it is allowed (a second analysis follows)"
+  },
+  {
+   "term": "قِيلَ",
+   "category": "operation",
+   "meaning": "it was said (another, weaker view)"
+  },
+  {
+   "term": "الْوَجْه",
+   "category": "operation",
+   "meaning": "the sound analysis"
+  },
+  {
+   "term": "ضَرُورَة",
+   "category": "operation",
+   "meaning": "poetic licence"
+  },
+  {
+   "term": "شَاذّ",
+   "category": "operation",
+   "meaning": "anomalous"
+  },
+  {
+   "term": "حَرْفُ جَرّ",
+   "category": "particle class",
+   "meaning": "preposition",
+   "label": "particle"
+  },
+  {
+   "term": "حَرْفُ عَطْف",
+   "category": "particle class",
+   "meaning": "conjunction",
+   "label": "particle"
+  },
+  {
+   "term": "حَرْفُ نَسَق",
+   "category": "particle class",
+   "meaning": "conjunction (Kufan wording)",
+   "label": "particle"
+  },
+  {
+   "term": "حَرْفُ نَفْي",
+   "category": "particle class",
+   "meaning": "negation",
+   "label": "particle"
+  },
+  {
+   "term": "جَحْد",
+   "category": "particle class",
+   "meaning": "negation (Kufan wording)",
+   "label": "particle"
+  },
+  {
+   "term": "نَافِيَة",
+   "category": "particle class",
+   "meaning": "negating",
+   "label": "particle"
+  },
+  {
+   "term": "نَاهِيَة",
+   "category": "particle class",
+   "meaning": "prohibiting (lā)",
+   "label": "particle"
+  },
+  {
+   "term": "حَرْفُ اسْتِفْهَام",
+   "category": "particle class",
+   "meaning": "interrogative particle",
+   "label": "particle"
+  },
+  {
+   "term": "اسْتِفْهَامِيَّة",
+   "category": "particle class",
+   "meaning": "interrogative"
+  },
+  {
+   "term": "حَرْفُ شَرْط",
+   "category": "particle class",
+   "meaning": "conditional particle",
+   "label": "particle"
+  },
+  {
+   "term": "شَرْطِيَّة",
+   "category": "particle class",
+   "meaning": "conditional"
+  },
+  {
+   "term": "مَصْدَرِيَّة",
+   "category": "particle class",
+   "meaning": "that makes a maṣdar with its verb (an, mā)",
+   "label": "particle"
+  },
+  {
+   "term": "مَوْصُولَة",
+   "category": "particle class",
+   "meaning": "relative (mā, man)"
+  },
+  {
+   "term": "حَرْفُ نِدَاء",
+   "category": "particle class",
+   "meaning": "vocative particle",
+   "label": "particle"
+  },
+  {
+   "term": "حَرْفُ تَحْقِيق",
+   "category": "particle class",
+   "meaning": "particle of affirmation (qad)",
+   "label": "particle"
+  },
+  {
+   "term": "حَرْفُ تَوَقُّع",
+   "category": "particle class",
+   "meaning": "particle of expectation (qad)",
+   "label": "particle"
+  },
+  {
+   "term": "حَرْفُ تَنْبِيه",
+   "category": "particle class",
+   "meaning": "particle of attention",
+   "label": "particle"
+  },
+  {
+   "term": "حَرْفُ اسْتِثْنَاء",
+   "category": "particle class",
+   "meaning": "particle of exception",
+   "label": "particle"
+  },
+  {
+   "term": "حَرْفُ تَحْضِيض",
+   "category": "particle class",
+   "meaning": "particle of urging",
+   "label": "particle"
+  },
+  {
+   "term": "حَرْفُ رَدْع",
+   "category": "particle class",
+   "meaning": "particle of rebuke (kallā)",
+   "label": "particle"
+  },
+  {
+   "term": "حَرْفُ جَزْم",
+   "category": "particle class",
+   "meaning": "jussive particle",
+   "label": "particle"
+  },
+  {
+   "term": "جَازِمَة",
+   "category": "particle class",
+   "meaning": "that puts the verb in the jussive",
+   "label": "particle"
+  },
+  {
+   "term": "حَرْفُ نَصْب",
+   "category": "particle class",
+   "meaning": "subjunctive / accusative particle",
+   "label": "particle"
+  },
+  {
+   "term": "نَاصِبَة",
+   "category": "particle class",
+   "meaning": "that puts the verb in the subjunctive",
+   "label": "particle"
+  },
+  {
+   "term": "كَافَّة",
+   "category": "particle class",
+   "meaning": "the mā that stops inna from governing",
+   "label": "particle"
+  },
+  {
+   "term": "مُخَفَّفَة",
+   "category": "particle class",
+   "meaning": "lightened (an, in, lākin from the heavy form)"
+  },
+  {
+   "term": "لَامُ الِابْتِدَاء",
+   "category": "particle class",
+   "meaning": "the lām of beginning"
+  },
+  {
+   "term": "لَامُ التَّوْكِيد",
+   "category": "particle class",
+   "meaning": "the lām of emphasis"
+  },
+  {
+   "term": "لَامُ الْأَمْر",
+   "category": "particle class",
+   "meaning": "the lām of command"
+  },
+  {
+   "term": "لَامُ كَيْ",
+   "category": "particle class",
+   "meaning": "the lām of purpose"
+  },
+  {
+   "term": "لَامُ الْجُحُود",
+   "category": "particle class",
+   "meaning": "the lām of denial"
+  },
+  {
+   "term": "اللَّامُ الْمُزَحْلَقَة",
+   "category": "particle class",
+   "meaning": "the lām moved to the khabar of inna"
+  },
+  {
+   "term": "وَاوُ الْحَال",
+   "category": "particle class",
+   "meaning": "the wāw of circumstance"
+  },
+  {
+   "term": "وَاوُ الْقَسَم",
+   "category": "particle class",
+   "meaning": "the wāw of oath"
+  },
+  {
+   "term": "وَاوُ الْمَعِيَّة",
+   "category": "particle class",
+   "meaning": "the wāw of accompaniment"
+  },
+  {
+   "term": "فَاءُ السَّبَبِيَّة",
+   "category": "particle class",
+   "meaning": "the fāʾ of cause"
+  },
+  {
+   "term": "فَاءُ الْجَزَاء",
+   "category": "particle class",
+   "meaning": "the fāʾ of the answer"
+  },
+  {
+   "term": "الْفَاءُ الْفَصِيحَة",
+   "category": "particle class",
+   "meaning": "the fāʾ that reveals an omitted condition"
+  },
+  {
+   "term": "هَمْزَةُ الِاسْتِفْهَام",
+   "category": "particle class",
+   "meaning": "the interrogative hamza"
+  },
+  {
+   "term": "الْمُفَاجَأَة",
+   "category": "particle class",
+   "meaning": "«إذا الفجائية»: the idhā of surprise"
+  }
+ ]
+}

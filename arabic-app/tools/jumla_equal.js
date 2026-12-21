@@ -21,8 +21,10 @@ const { chromium } = require('playwright');
   await p.goto('file://' + file, { waitUntil: 'load', timeout: 300000 });
   await p.waitForFunction(() => typeof STORIES !== 'undefined' && STORIES.length > 10 && (!window.BODY341 || BODY341.ready()), null, { timeout: 300000 });
   const r = await p.evaluate(async (N) => {
+    const sample372 = () => { const a = []; for (const st of STORIES) for (const c of (st.chapters || [])) for (const s of (c.sentences || [])) for (const t of (s.tokens || [])) { a.push(t.s && typeof t.s === 'object' ? t.s.full : t.s); if (a.length > 50) return a; } return a; };
+    if (!sample372().some(x => typeof x === 'string' && /[ء-ي]/.test(x))) throw new Error('jumla_equal: the shelf gave no Arabic word — the sample is empty');
     const strip = t => t.replace(/[ً-ْٰـ]/g, '');
-    const all = []; for (const st of STORIES) for (const c of (st.chapters || [])) for (const s of (c.sentences || [])) { const w = (s.tokens || []).map(t => t.s).filter(Boolean); if (w.length >= 3 && w.length <= 16) all.push(w.join(' ')); }
+    const all = []; for (const st of STORIES) for (const c of (st.chapters || [])) for (const s of (c.sentences || [])) { const w = (s.tokens || []).map(t => t.s && typeof t.s === 'object' ? t.s.full : t.s).filter(x => x && typeof x === 'string');   /* (v372-ENG) a token's `s` is an object now: the tool had been typing «[object Object]» */ if (w.length >= 3 && w.length <= 16) all.push(w.join(' ')); }
     const k = Math.max(1, Math.floor(all.length / N)), pick = []; for (let i = 0; i < all.length && pick.length < N; i += k) pick.push(pick.length % 2 ? all[i] : strip(all[i]));
     window.__QISSA_JUMLA367_B = 0.01;   /* every yield its own task: the skeleton paints between every step */
     const host = document.createElement('div'); host.id = 'jumlaOut'; document.body.appendChild(host);

@@ -64,7 +64,7 @@ const BATCH = (items) => {
     out.mshart = gate(() => { if (Murib._sm) Murib._sm.delete(rows); return frames(Murib._shart(rows)); });
     out.taqdim = gate(() => fronts(TaqdimEngine.read(rows)));
     out.fam = rows.map(r => gate(() => NasikhGate.family(r)));
-    out.nasikh = rows.map((_, i) => gate(() => { const g = NasikhGate.read(rows, i); return g ? { fam: g.fam, nasikh: g.nasikh, by: g.by, at: g.at === undefined ? '-' : g.at } : null; }));
+    out.nasikh = rows.map((_, i) => gate(() => { const g = NasikhGate.read(rows, i); return g ? { fam: g.fam, nasikh: g.nasikh, by: g.by, ...(g.at === undefined ? {} : { at: g.at }) } : null; }));   // the page's object as JSON writes it
     const nd = {}, ask = s => { if (!(s in nd)) nd[s] = gate(() => nida(NidaEngine.read(s))); };
     ask(text); rows.forEach((r, i) => { if (rows[i + 1]) ask(r.w + ' ' + rows[i + 1].w + (rows[i + 2] ? ' ' + rows[i + 2].w : ''));
       if ((r.kind || '').startsWith('noun')) ask('يَا ' + words.slice(i, i + 3).join(' ')); });
