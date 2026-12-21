@@ -342,3 +342,25 @@ def gate_llm(claim, w, prev=None):
             return cl, None
         return None, 'majrur on a word with no jarr letter before it'
     return gate(cl, w, prev)
+
+# ── walls ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+def grams5(words, n=5):
+    f = [x for x in (letters(w) for w in words) if x]
+    return {' '.join(f[i:i + n]) for i in range(len(f) - n + 1)}
+def owner_irab(csv_path):
+    """the owner's own iʿrāb passages (research/owner-sentences/irab-300-2026-12-21.csv): → (TEST 5-grams, TEST pages {(shamela, page)},
+    TRAIN 5-grams, counts). His TEST passages are read BY MACHINE ONLY: nothing of them is printed or written."""
+    import csv
+    T, P, TR = set(), set(), set(); n = collections.Counter()
+    if not csv_path or not pathlib.Path(csv_path).exists(): return T, P, TR, n
+    for r in csv.DictReader(open(csv_path, encoding='utf-8-sig')):
+        g = grams5((r.get('arabic') or '').split()); m = re.search(r'shamela\.ws/book/(\d+)/(\d+)', r.get('link') or '')
+        if (r.get('split') or '').strip() == 'test':
+            T |= g; n['test passages'] += 1
+            if m: P.add((int(m.group(1)), int(m.group(2))))
+        else: TR |= g; n['train passages'] += 1
+    return T, P, TR, n
+def owner_irab_path():
+    for p in (ROOT / 'research/owner-sentences/irab-300-2026-12-21.csv', pathlib.Path('/home/user/Gallagher-s-Index-with-Python/arabic-app/research/owner-sentences/irab-300-2026-12-21.csv')):
+        if p.exists(): return str(p)
+    return None
