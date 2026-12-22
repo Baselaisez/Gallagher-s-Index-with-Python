@@ -592,3 +592,24 @@ this file by script and proved a substring of it by the smoke check «v365 — �
   al-Aḥkām; each with its matn as the edition prints it, vowelled).
 - The retired sūras (`roles_split.json` → `vowel_locked`) are the Qurʾān part of the locked VOWELLING set: the Tibyān's vowelled quotations of
   their verses are in its file as in the book — reading matter, not material for the vowelling engine, a prior or a model.
+
+### v373-SRC — the prints fetched to prove the stories that had no source text here (2026-12-22)
+
+Each built by `tools/authoring/shamela_src_v373.py` (`python3 -I`, the cached pages as argument; the house page format of `sira_src.py`:
+`=== p. <shamela page> (<printed page>) [<section>] ===`, the editor's notes under `--- hashiya ---`). They are WITNESSES: nothing in a
+package was changed by them; `tools/authoring/sources_proof_v373.py` proves every received story against its source(s) sentence by sentence and
+lists every divergence for the owner (`research/story-sources-proof-2026-12-22.json`, summary in `research/story-sources-2026-12-22.md`).
+- `al-kafiya-matn-shamela-src.txt` — Ibn al-Ḥājib (d. 646), «الكافية في علم النحو» (with «الشافية»), ed. Ṣāliḥ ʿAbd al-ʿAẓīm al-Shāʿir, Maktabat
+  al-Ādāb, Cairo, 1st ed. 2010 (Shamela book 122234), https://shamela.ws/book/122234/1 to /55 — whole. For `al-kafiya` (its matn was taken from
+  the Ottoman notebook `kafiya-ibn-hajib-sual-cevap.txt`, where the notebook quotes it, and «restored» elsewhere).
+- `shudhur-al-dhahab-matn-shamela-src.txt` — Ibn Hishām (d. 761), «متن شذور الذهب», Muṣṭafā al-Bābī al-Ḥalabī, «الطبعة الأخيرة», vowelled
+  (Shamela book 96770, prepared by Abū Yāsir al-Jazāʾirī), /1 to /34 — whole. A second witness for `shudhur-al-dhahab` (read from the owner's
+  page images of the sharḥ).
+- `khulasat-al-afkar-mukhtasar-al-manar-src.txt` — Ibn Quṭlūbughā (d. 879), «خلاصة الأفكار شرح مختصر المنار», ed. Ḥāfiẓ Thanāʾ Allāh al-Zāhidī,
+  Dār Ibn Ḥazm, 1st ed. 1424/2003 (Shamela book 124365), /1 to /140 — whole; the matn of his «مختصر المنار», which Shamela sets in marked spans,
+  is listed per page under `--- matn (marked) ---`. For `mukhtasar-al-manar`.
+- `mukhtasar-al-quduri-src.txt` — al-Qudūrī (d. 428), «مختصر القدوري في الفقه الحنفي», ed. Kāmil Muḥammad Muḥammad ʿUwayḍa, Dār al-Kutub al-ʿIlmiyya,
+  1st ed. 1418/1997 (Shamela book 124336), /1 to /239 — whole. For `kitab-al-buyu` and `kitab-al-kaffarat` (whose attributions name al-Qudūrī).
+- `ashbah-ibn-nujaym-wasiyya-abi-yusuf-src.txt` — Ibn Nujaym (d. 970), «الأشباه والنظائر على مذهب أبي حنيفة النعمان», notes by Zakariyyā ʿUmayrāt,
+  Dār al-Kutub al-ʿIlmiyya, 1st ed. 1419/1999 (Shamela book 1666), /346 to /361 only — the pages that carry Abū Ḥanīfa's testament to Abū
+  Yūsuf. For `wasiyyat-abi-yusuf-L5` («the genuine classical wording … to be checked against a critical printed edition»).

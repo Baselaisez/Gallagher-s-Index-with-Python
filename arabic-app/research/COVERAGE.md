@@ -55,6 +55,54 @@ teaches and automates. Re-run with the `sources-coverage-audit` workflow
 
 **Tally:** FULL 17 · PARTIAL 18 · UNTOUCHED 4 (of which 1, `alaqat-al-majaz-balagha.txt`, is unrecoverable) · REFERENCE ONLY 1.
 
+## 1b. The story sources — every received story proved against its source text (v373-SRC, 2026-12-22)
+
+`tools/authoring/sources_proof_v373.py` (`python3 -I`, `--json research/story-sources-proof-2026-12-22.json`): each package whose text is
+RECEIVED, sentence by sentence, against the `research/sources` files its attribution names, the files named after it and the witnesses fetched
+in v373-SRC (al-Kāfiya 122234, the Shudhūr matn 96770, Khulāṣat al-afkār 124365 for Mukhtaṣar al-Manār, al-Qudūrī 124336, Ibn Nujaym's
+al-Ashbāh 1666 pp. 346–361). «whole» = the sentence's letters stand in the source; «near» = ≥ 80 % of its words in order in its best window (the
+divergences listed); «not found» otherwise. The report and every divergence: `research/story-sources-2026-12-22.md`. Nothing was edited.
+
+<!-- proof:start -->
+| book / group | packages | sentences | whole | near | not found |
+|---|---|---|---|---|---|
+| al-kafiya | 1 | 442 | 36 | 20 | 386 |
+| al-maqamat-birgivi | 1 | 149 | 149 | 0 | 0 |
+| al-sira-al-nabawiyya-nadwi | 1 | 194 | 194 | 0 | 0 |
+| al-usul-al-munifa | 1 | 350 | 350 | 0 | 0 |
+| aqaid-ahl-al-sunna | 1 | 170 | 138 | 8 | 24 |
+| bad-al-amali | 1 | 67 | 65 | 2 | 0 |
+| al-Kāndhlawī, Ḥayāt al-Ṣaḥāba (8528) | 3 | 21 | 21 | 0 | 0 |
+| Ibn ʿAbd Rabbih, al-ʿIqd (23789) | 2 | 53 | 53 | 0 | 0 |
+| izhar-al-asrar | 1 | 441 | 386 | 52 | 3 |
+| al-Mubarrad, al-Kāmil | 1 | 21 | 21 | 0 | 0 |
+| Ibn Jinnī, al-Khaṣāʾiṣ (9986) | 8 | 76 | 75 | 1 | 0 |
+| kitab-al-buyu | 1 | 15 | 2 | 2 | 11 |
+| kitab-al-kaffarat | 1 | 10 | 1 | 0 | 9 |
+| marah-al-arwah | 1 | 592 | 592 | 0 | 0 |
+| the proverbs (1025; witness 12929) | 11 | 136 | 130 | 6 | 0 |
+| min-muqaddimat-al-maqsud | 1 | 6 | 0 | 0 | 6 |
+| the Muʿallaqāt (151017 / 11253 / 37488 / 23785) | 7 | 648 | 641 | 5 | 2 |
+| muhammad-ibn-zayd-wa-al-umawi | 1 | 46 | 41 | 5 | 0 |
+| mukhtasar-al-manar | 1 | 75 | 1 | 2 | 72 |
+| al-Nadwī, Qiṣaṣ al-Nabiyyīn (the owner's print) | 3 | 1443 | 0 | 0 | 1443 |
+| shudhur-al-dhahab | 1 | 265 | 243 | 22 | 0 |
+| al-Dhahabī, Siyar (10906; witness 22669) | 14 | 197 | 197 | 0 | 0 |
+| Raʾfat al-Bāshā, Ṣuwar (30089) | 3 | 69 | 69 | 0 | 0 |
+| Ibn Saʿd, al-Ṭabaqāt (Shamela 1686) | 25 | 277 | 277 | 0 | 0 |
+| talkhis-al-miftah | 1 | 847 | 307 | 28 | 512 |
+| tasrif-al-izzi | 1 | 278 | 278 | 0 | 0 |
+| wasiyyat-abi-hanifa-L4 | 1 | 6 | 0 | 0 | 6 |
+| wasiyyat-abi-hanifa-samti | 1 | 82 | 81 | 1 | 0 |
+| wasiyyat-abi-hanifa-L2 | 1 | 18 | 0 | 0 | 18 |
+| wasiyyat-abi-yusuf-L5 | 1 | 27 | 25 | 1 | 1 |
+| **all** | **97** | **7021** | **4373** | **155** | **2493** |
+<!-- proof:end -->
+
+The «not found» rows are, in the main: al-Nadwī's Qiṣaṣ al-Nabiyyīn (1,443 — the owner's print, not on Shamela, no text in the tree), the Talkhīṣ
+(512 — its «restored» matn), al-Kāfiya (386 — 249 commentary sentences and 118 «restored» matn sentences whose wording is not the Kāfiya's),
+Mukhtaṣar al-Manār (72 — the tradition's formulas, not Ibn Quṭlūbughā's), al-Uṣūl / Buyūʿ / Kaffārāt lines composed from Turkish definitions.
+
 ---
 
 ## 2. Prioritized TOP-10 Backlog
@@ -3215,4 +3263,4 @@ not a one-line change.
 - **v310 — wave 211: Marāḥ al-Arwāḥ part twenty-five** (pp. 132–137 of the scan): chapters 67–70, 24 sentences / 318 words, two paradigms; the book at 70 chapters / 548 sentences / 6,905 words — the fifth bāb (the ajwaf) opened (scan consumed to p. 137 of 182). Reader rules: the doubled past against a written ḍamma, «نَحْوُ» as a passive's deputy doer, the emptied exception behind a jarr phrase, the compound number in the doer's seat, the passive «أُفْعِلَ» against the speaker's «أُفْعِلُ», the maṣdar behind a verb that owes its doer, the second object behind a passive of turning, «قِيلَ أَصْلُهَا …»; packager: «مَا» named as the noun of «كَانَ» and the doer of a verb of اِنْفَعَلَ (three stored lines corrected). Case layer 60,654 / 61,334 = 98.89 %; label gauge 90.32 % (32,295 / 35,758).
 - **v311 — wave 212: Marāḥ al-Arwāḥ part twenty-six** (pp. 137–140 of the scan): chapters 71–73, 21 sentences / 204 words, three paradigms; the book at 73 chapters / 569 sentences / 7,109 words (scan consumed to p. 140 of 182). Reader rules: «نَحْوُ» as the deputy doer of the passive that opens the sentence, the second object across a jarr phrase, «وَلَا» + a noun on the alif of tanwīn joins, the nakira on that alif behind kāna is its khabar, a word the author set in kasra is the lexicon's noun and not a verb. Case layer 60,815/61,496 = 98.89 %; label gauge 90.32 % (32,379/35,851).
 - **v312 — wave 213: Marāḥ al-Arwāḥ part twenty-seven** (pp. 140–144 of the scan): chapters 74–76, 23 sentences / 249 words, one paradigm; the book at 76 chapters / 592 sentences / 7,358 words (scan consumed to p. 144 of 182). Reader rules: the hollow verb's «صِرْنَ» as the past of the absent women where no one is addressed, the lām written apart as the jarr letter, the object of reason before its lām. Two stored lines of al-Uṣūl al-Munīfa corrected (31:s14 «كُنَّ … بَنَاتِ»). Case layer 61,013/61,699 = 98.89 % (before the rebuild); label gauge 90.31 % (32,470/35,953 — the same number on the v311 code with this data, so the rules move no agreement; 32,471 before the rebuild).
-
+- **v373-SRC — the story sources.** Five prints fetched from Shamela as witnesses (`al-kafiya-matn-shamela-src.txt`, `shudhur-al-dhahab-matn-shamela-src.txt`, `khulasat-al-afkar-mukhtasar-al-manar-src.txt`, `mukhtasar-al-quduri-src.txt`, `ashbah-ibn-nujaym-wasiyya-abi-yusuf-src.txt`) → every received story proved (§ 1b); three Ḥayāt al-Ṣaḥāba spans (`hayat-*-src.txt`, v371-H) → FULL as packages; al-Nadwī's Sīra source consumed through printed p. 181 (chapters 132–133).

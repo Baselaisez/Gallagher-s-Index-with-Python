@@ -69,6 +69,9 @@ CHAPTER_IDS = [
     (129, "العهد المكي من البعثة إلى الهجرة", 170),
     (130, "العهد المكي من البعثة إلى الهجرة", 170),
     (131, "العهد المكي من البعثة إلى الهجرة", 171),
+    # (v373-SRC, round 6) appended:
+    (132, "مبعثه صلى الله عليه وسلم", 171),
+    (133, "في بيت خديجة رضي الله عنها", 172),
 ]
 
 PERMISSION_EN = ("PERMISSION — the project owner's statement, in his words (2026-11-27): «I do have the permission of al-Nadwī. And "
