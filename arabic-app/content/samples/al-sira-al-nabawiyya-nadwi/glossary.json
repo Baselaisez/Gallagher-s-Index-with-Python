@@ -125,6 +125,17 @@
    "level": 2,
    "root": "ع و د"
   },
+  "ada-enemy": {
+   "lemma": "عَادَى",
+   "root": "ع د و",
+   "pos": "verb",
+   "form": "III",
+   "gloss": {
+    "en": "to show enmity to, to be hostile to (عَادَاهُ)",
+    "tr": "düşmanlık etmek"
+   },
+   "level": 4
+  },
   "ada-hostility": {
    "lemma": "عَدَاء",
    "pos": "noun",
@@ -197,6 +208,17 @@
     "tr": "edâ etmek, yerine getirmek"
    },
    "level": 3
+  },
+  "adha-verb": {
+   "lemma": "آذَى",
+   "pos": "verb",
+   "gloss": {
+    "en": "to hurt, harm (Form IV, naqis)",
+    "tr": "eziyet etmek (IV. bâb, nâkıs)"
+   },
+   "level": 3,
+   "root": "أ ذ ي",
+   "form": "IV"
   },
   "adi-name": {
    "lemma": "عَدِيّ",
@@ -467,6 +489,17 @@
    },
    "level": 2,
    "root": "خ ب ر"
+  },
+  "akhbara": {
+   "lemma": "أَخْبَرَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to tell, to inform (أَخْبَرَ فُلَانًا بِـ)",
+    "tr": "haber vermek, bildirmek"
+   },
+   "level": 1,
+   "root": "خ ب ر",
+   "form": "IV"
   },
   "akhdh": {
    "lemma": "أَخْذ",
@@ -2882,6 +2915,17 @@
    "level": 2,
    "root": "ف ت ح"
   },
+  "fatara-pause": {
+   "lemma": "فَتَرَ",
+   "root": "ف ت ر",
+   "pos": "verb",
+   "form": "I",
+   "gloss": {
+    "en": "to pause, to slacken, to abate (فَتَرَ يَفْتُرُ فُتُورًا)",
+    "tr": "kesilmek, gevşemek, durulmak"
+   },
+   "level": 4
+  },
   "fath": {
    "lemma": "فَتْح",
    "pos": "noun",
@@ -3697,6 +3741,15 @@
    "level": 1,
    "root": "ح م ل"
   },
+  "hamza-istifham": {
+   "lemma": "أَ (الِاسْتِفْهَام)",
+   "pos": "part",
+   "gloss": {
+    "en": "the question hamza — what follows it is the thing asked about",
+    "tr": "istifham hemzesi — onu izleyen, sorulan şeydir"
+   },
+   "level": 3
+  },
   "hamza-name": {
    "lemma": "حَمْزَةُ",
    "pos": "propn",
@@ -3746,6 +3799,17 @@
    },
    "level": 1,
    "root": "ح ق ق"
+  },
+  "haraba": {
+   "lemma": "حَارَبَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to make war on, to fight (Form III)",
+    "tr": "harp etmek, savaşmak (III. bâb)"
+   },
+   "level": 4,
+   "root": "ح ر ب",
+   "form": "III"
   },
   "harb": {
    "lemma": "حَرْب",
@@ -5503,6 +5567,17 @@
    },
    "level": 2
   },
+  "kadhdhaba": {
+   "lemma": "كَذَّبَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to call a liar, to deny the truth of",
+    "tr": "yalanlamak, tekzîb etmek"
+   },
+   "level": 3,
+   "root": "ك ذ ب",
+   "form": "II"
+  },
   "kafir": {
    "lemma": "كَافِر",
    "pos": "noun",
@@ -5848,6 +5923,16 @@
     "tr": "adım atmak"
    },
    "level": 5
+  },
+  "khataba": {
+   "lemma": "خَاطَبَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to address (Form III)",
+    "tr": "hitap etmek (mufâale)"
+   },
+   "level": 1,
+   "root": "خ ط ب"
   },
   "khataba-sermon": {
    "lemma": "خَطَبَ",
@@ -6776,6 +6861,16 @@
    },
    "level": 5
   },
+  "manzila": {
+   "lemma": "مَنْزِلَة",
+   "pos": "noun",
+   "gloss": {
+    "en": "place, standing, station",
+    "tr": "menzile, mertebe"
+   },
+   "level": 3,
+   "root": "ن ز ل"
+  },
   "marara": {
    "lemma": "مَرَارَة",
    "root": "م ر ر",
@@ -7123,6 +7218,16 @@
    "level": 4,
    "root": "أ ي د"
   },
+  "muazzar": {
+   "lemma": "مُؤَزَّر",
+   "root": "أ ز ر",
+   "pos": "noun",
+   "gloss": {
+    "en": "strong, mighty (of help) — نَصْرًا مُؤَزَّرًا: with a mighty help (the passive participle of أَزَّرَ «to strengthen»)",
+    "tr": "güçlü, kuvvetli (yardım) — «nasran müezzeran»: güçlü bir yardımla («ezzera»nın ism-i mef'ûlü)"
+   },
+   "level": 6
+  },
   "mubarak": {
    "lemma": "مُبَارَك",
    "pos": "noun",
@@ -7260,6 +7365,16 @@
    "level": 2,
    "root": "ك ر م"
   },
+  "mukhrij": {
+   "lemma": "مُخْرِج",
+   "pos": "noun",
+   "gloss": {
+    "en": "one who brings out, who drives out — the active participle of أَخْرَجَ (pl. مُخْرِجُونَ)",
+    "tr": "çıkaran, süren — «ahrace»nin ism-i fâili (çoğ. muhricûn)"
+   },
+   "level": 4,
+   "root": "خ ر ج"
+  },
   "mukrim": {
    "lemma": "مُكْرِم",
    "pos": "noun",
@@ -7379,6 +7494,15 @@
    "level": 5,
    "root": "م ر أ"
   },
+  "musa": {
+   "lemma": "مُوسَى",
+   "pos": "propn",
+   "gloss": {
+    "en": "Musa (the prophet Moses)",
+    "tr": "Mûsâ (aleyhisselâm)"
+   },
+   "level": 1
+  },
   "mushrik": {
    "lemma": "مُشْرِك",
    "pos": "noun",
@@ -7481,6 +7605,16 @@
     "tr": "müsteşrik, şarkiyatçı"
    },
    "level": 6
+  },
+  "mutaajjib": {
+   "lemma": "مُتَعَجِّب",
+   "root": "ع ج ب",
+   "pos": "noun",
+   "gloss": {
+    "en": "wondering, astonished (the active participle of تَعَجَّبَ)",
+    "tr": "hayret eden, şaşkın («teaccebe»nin ism-i fâili)"
+   },
+   "level": 3
   },
   "mutahaddi": {
    "lemma": "مُتَحَدٍّ",
@@ -7591,6 +7725,15 @@
    "level": 3,
    "root": "و ف ق"
   },
+  "naam": {
+   "lemma": "نَعَمْ",
+   "pos": "part",
+   "gloss": {
+    "en": "yes (the answer particle)",
+    "tr": "evet (cevap harfi)"
+   },
+   "level": 1
+  },
   "naam-camels": {
    "lemma": "نَعَم",
    "root": "ن ع م",
@@ -7642,6 +7785,17 @@
     "tr": "nebî, peygamber"
    },
    "level": 1
+  },
+  "nada": {
+   "lemma": "نَادَى",
+   "root": "ن د و",
+   "pos": "verb",
+   "form": "III",
+   "gloss": {
+    "en": "to call out to",
+    "tr": "seslenmek, nida etmek"
+   },
+   "level": 4
   },
   "nadr": {
    "lemma": "النَّضْر",
@@ -7762,6 +7916,16 @@
     "tr": "çürümüş, ufalanmış (kemik)"
    },
    "level": 6
+  },
+  "namus": {
+   "lemma": "نَامُوس",
+   "pos": "noun",
+   "gloss": {
+    "en": "a law; النَّامُوسُ الْأَكْبَرُ: the great keeper of secrets — Jibrīl",
+    "tr": "kanun; «en-Nâmûsü'l-ekber»: büyük sır sahibi — Cebrâil"
+   },
+   "level": 3,
+   "root": "ن م س"
   },
   "naqd-critique": {
    "lemma": "نَقْد",
@@ -8516,6 +8680,16 @@
    },
    "level": 3,
    "root": "ق ص ص"
+  },
+  "qatala-fight": {
+   "lemma": "قَاتَلَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to fight (Form III)",
+    "tr": "savaşmak (müfâale)"
+   },
+   "level": 1,
+   "root": "ق ت ل"
   },
   "qatl": {
    "lemma": "قَتْل",
@@ -10783,6 +10957,17 @@
    },
    "level": 4
   },
+  "tatabaa": {
+   "lemma": "تَتَابَعَ",
+   "root": "ت ب ع",
+   "pos": "verb",
+   "form": "VI",
+   "gloss": {
+    "en": "to follow one upon another, to come in succession",
+    "tr": "ardı ardına gelmek"
+   },
+   "level": 4
+  },
   "tatalluu": {
    "lemma": "تَطَلُّع",
    "root": "ط ل ع",
@@ -11686,6 +11871,16 @@
    },
    "level": 5,
    "root": "ظ ل ل"
+  },
+  "zaman": {
+   "lemma": "زَمَان",
+   "pos": "noun",
+   "gloss": {
+    "en": "time, age",
+    "tr": "zaman, devir"
+   },
+   "level": 2,
+   "root": "ز م ن"
   },
   "zammala": {
    "lemma": "زَمَّلَ",

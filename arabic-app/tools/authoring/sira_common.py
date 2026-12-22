@@ -76,6 +76,8 @@ CHAPTER_IDS = [
     (134, "في بيت خديجة رضي الله عنها", 172),
     (135, "في بيت خديجة رضي الله عنها", 172),
     (136, "بين يدي ورقة بن نوفل", 173),
+    (137, "بين يدي ورقة بن نوفل", 173),
+    (138, "بين يدي ورقة بن نوفل", 173),
 ]
 
 PERMISSION_EN = ("PERMISSION — the project owner's statement, in his words (2026-11-27): «I do have the permission of al-Nadwī. And "
