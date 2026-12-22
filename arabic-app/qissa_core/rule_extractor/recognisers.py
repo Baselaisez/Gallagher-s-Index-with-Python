@@ -91,7 +91,8 @@ class Examples(Recogniser):
                 i += 1                                                       # «وَالنَّهْيُ مِثْلُ الْأَمْرِ فِي …» likens, it gives no example
                 continue
             if j < n and f.toks[j].n in ("ذلك", "قوله", "قولك", "قولهم", "في", "تعالي", "قول") or j < n and w in ("مثال",):
-                while j < n and f.toks[j].n in ("ذلك", "قوله", "قولك", "قولهم", "تعالي", "عز", "وجل", "في", "قول", "الرفع", "النصب", "الجر"):
+                lead = ("ذلك", "قوله", "قولك", "قولهم", "تعالي", "عز", "وجل", "قول", "الرفع", "النصب", "الجر")
+                while j < n and (f.toks[j].n in lead or f.toks[j].n == "في" and j + 1 < n and f.toks[j + 1].n in lead):      # «نحو في الدار صاحبها»: that «في» is the example's own
                     j += 1
             k = self._run(s, j)
             if k > j:
