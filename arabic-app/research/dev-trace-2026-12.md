@@ -1842,3 +1842,29 @@ Pages run 47385588029 succeeded: v370 is live. CI is green on `0d33210` and `108
 
 **The owner said:** nothing new since 18:22.
 **Waiting on people:** as at 22:22.
+## 2026-12-22 02:22 UTC — scheduled trace: integration merged locally at 727 / 731; the kāna slips fixed; the last three under way
+
+**Landed (local, NOT pushed):**
+- tmp/int372 fast-forwarded into the main checkout (`c97327ab`).
+  - Near-whole suite: 727 of 731 pass; the three locked checks ran nowhere, as intended.
+  - Quick gate OK; no build drift; `inventory --check` «nothing is lost» (the only accepted text-hash line is al-Nadwī 129–131).
+  - Engine round, before → after:
+    - «مَا» 64 → 52 / 1,082
+    - object + pronoun 10 → 7 / 483
+    - SignEngine 66 → 64 / 41,874
+    - إِنَّ / أَنَّ 20 → 19 / 1,339
+    - DabtEngine endings 383 → 378 / 101,653
+    - Qawāʿid false alarms 48 → 43 / 8,270
+    - v371-P 1,225 → 1,203 / 84,514
+    - v361 review 146 → 141
+  - Open sets: no word newly certain-and-wrong; roles DEV vowelled 3,339 → 3,340.
+  - v362: the page was wrong, not the sub-check. Even before OOP, a review note into another windowed text left its sentence 6,689 px off screen at 390×844. It now scrolls there at once.
+- `e9410239` — the seven new kāna lines (v327) named kāna's noun «الْفَاعِلُ» while calling the verb «نَاقِصٌ». They now read «وَاسْمُهَا» / its noun / ismi, in ar, en and tr. These were STO's own unpushed drafts in five new stories; no existing story was touched. The same template phrasing also stands in older, already-shipped imports (qisas-al-nabiyyin-2, sahib-al-jannatayn, earlier Ṭabaqāt / Siyar imports). Those are counted inside the old pin and left untouched; listed for the owner.
+
+**Running:** **v372-INT2** (Opus high; /home/user/q-int, tmp/int372, scratch `<scratchpad>/int2/`) on the last three failures:
+- **«بَكَى كَثِيرًا»** (v332): MansubEngine soft372 — the adjective / adverb frames read as the deputy of the mafʿūl muṭlaq whatever the verb's transitivity (switch `offSoft372`). The probe passes; 5 shelf offices change, all toward the authored reading. Open sets identical; no new certain-and-wrong.
+- **v368-V**: 20 / 8,270 = the same 19 as before STO (same ids, same texts) + uways 1:s8 «حمٓ» (only U+0653 dropped). Without the new content: 19 / 8,139. To be re-pinned with this proof.
+- **The figure model**: the seed-11 shuffle draws 286 of its 309 negatives differently on the grown shelf (21 / 103 against 24 / 103 before STO). Over six other seeds it reads 21–23 / 103. The negatives are now drawn by a hash of each item, independent of the shelf's size: 22 / 103 on both the merged and the pre-STO shelf. Refit r1 chain 1 gave top-3 21.4 %, at the floor of 21 %, which was not lowered. The refit's background job hit its 30-minute limit in chain 2 and is being re-run.
+
+**The owner said:** nothing new since 18:22.
+**Waiting on people:** STO's content questions (20:22), the template «الْفَاعِلُ … نَاقِصٌ» in the older imports, a working API key, Colab results, the kanal sheets, the irab-300 focused sheet, 059#7.
