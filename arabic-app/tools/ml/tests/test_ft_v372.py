@@ -85,6 +85,32 @@ class DiacRanking(unittest.TestCase):
         self.assertEqual(E.rank_word(w, {"open": 0.0, "likely": 0.0}), 0)
 
 
+class SupportOnly(unittest.TestCase):
+    """(v373-ML) the support-only rule: the engine's first stays first; certain words are never touched; the ending / word offer is
+    always one of the ENGINE's candidates; a role is offered only where the engine's role is not certain"""
+    def word(self, **k):
+        pe = [0.0] * len(E.END); pe[E.END.index("u")] = 0.9; pe[E.END.index("a")] = 0.1
+        pr = [0.0] * len(E.ROLE); pr[E.ROLE.index("fail")] = 0.8; pr[E.ROLE.index("mubtada")] = 0.2
+        w = {"tier": "open", "ce": ["a", "u"], "cands": ["زَيْدًا", "زَيْدٌ"], "pe": pe, "pd": None, "bare": "زيد", "pr": pr, "erole": "mubtada", "rtier": "likely"}
+        w.update(k); return w
+
+    def test_offers_only_the_engines_candidates(self):
+        o = E.support(self.word()); self.assertEqual(o["end"], 1); self.assertEqual(o["role"], "fail")
+        self.assertIsNone(E.support(self.word(ce=["a"], cands=["زَيْدًا"]))["end"])          # the model's «u» is not among the engine's offers: nothing
+
+    def test_certain_is_never_touched(self):
+        o = E.support(self.word(tier="certain", rtier="certain")); self.assertEqual(o, {"end": None, "word": None, "role": None})
+
+    def test_silent_engine_role_is_offered(self):
+        self.assertEqual(E.support(self.word(erole="", rtier="none"))["role"], "fail")
+
+    def test_score_keeps_the_first_and_audits(self):
+        w = self.word(); w.update({"gold": "u", "vow": None, "grole": "fail", "gcase": None, "ecase": "", "eralts": []})
+        s = E.score([w, dict(w, tier="certain", rtier="certain")], E.NEVER, 1.0)
+        self.assertEqual(s["eng"], 0); self.assertEqual(s["sup end first or offer"], 1); self.assertEqual(s["sup end offers"], 1)
+        self.assertEqual(s["sup audit certain touched"], 0); self.assertEqual(s["sup audit outside the engine's offers"], 0)
+
+
 class FakeTok:
     """the three things Pieces asks of a tokenizer, from the pure-Python WordPiece"""
     def __init__(self, vocab): self.v = {t: i for i, t in enumerate(vocab)}; self.unk_token_id = self.v["[UNK]"]; self.cls_token_id = self.v["[CLS]"]; self.sep_token_id = self.v["[SEP]"]
@@ -123,3 +149,42 @@ process.stdout.write(JSON.stringify(inp.rows.map(r => P.samples(r).map(s => [s.s
 
 
 if __name__ == "__main__": unittest.main()
+
+
+class FinalTest(unittest.TestCase):
+    """(v373-ML) the final test's discipline, on toy files: no unseal before the freeze, a changed model refused, one read, FORCE_RERUN marked"""
+    def setUp(self):
+        import zipfile, hashlib
+        self.d = pathlib.Path(tempfile.mkdtemp()); self.addCleanup(shutil.rmtree, self.d)
+        root = self.d / "root"; run = root / "seed371"; (root / "seeds").mkdir(parents=True); run.mkdir(); (self.d / "work").mkdir()
+        (root / "seeds" / "seeds.json").write_text(json.dumps({"best": str(run)}))
+        (run / "model.pt").write_bytes(b"weights"); (run / "calib.json").write_text(json.dumps({"T": {}}))
+        row = lambda i, sp: {"id": i, "split": sp, "source": "owner-" + sp, "group": "ibare", "words": ["زيد", "قائم"], "end": ["un", "un"], "role": ["mubtada", "khabar"], "case": ["marfu", "marfu"], "diac": [["a", "o", "un"], ["a", "-", "i", "un"]]}
+        one = lambda k, L: [1.0 if x == k else 0.0 for x in L]
+        pred = lambda i: {"id": i, "end": [one("un", K.LAB["end"])] * 2, "role": [one("mubtada", K.LAB["role"]), one("fail", K.LAB["role"])], "case": [one("marfu", K.LAB["case"])] * 2,
+                          "diac": [[one(c, K.LAB["diac"]) for c in ["a", "o", "un"]], [one(c, K.LAB["diac"]) for c in ["a", "-", "i", "un"]]]}
+        (self.d / "work" / "dev.jsonl").write_text(json.dumps(row("d1", "dev"), ensure_ascii=False) + "\n")
+        (run / "pred_dev.jsonl").write_text(json.dumps(pred("d1")) + "\n")
+        data = (json.dumps(row("mock-t1", "test"), ensure_ascii=False) + "\n").encode("utf-8"); self.tb = self.d / "tb.zip"
+        with zipfile.ZipFile(self.tb, "w") as z:
+            z.writestr("sealed/test.jsonl", data); z.writestr("test_manifest.json", json.dumps({"rows": 1, "kind": "MOCK", "mock": True, "sha256": hashlib.sha256(data).hexdigest()}))
+        self.root, self.run, self.pred = root, run, pred
+
+    def ft(self, *a):
+        return subprocess.run([sys.executable, str(ML / "ft_final_test.py")] + list(a), capture_output=True, text=True)
+
+    def test_the_discipline(self):
+        R = str(self.root); S = str(self.d / "sealed")
+        p = self.ft("unseal", "--root", R, "--bundle", str(self.tb), "--out", S); self.assertNotEqual(p.returncode, 0); self.assertIn("freeze", p.stdout)
+        self.assertEqual(self.ft("freeze", "--root", R, "--work", str(self.d / "work"), "--bundle", str(self.tb), "--readers", "teacher=" + str(self.run)).returncode, 0)
+        self.assertEqual(self.ft("unseal", "--root", R, "--bundle", str(self.tb), "--out", S).returncode, 0)
+        (self.root / "final_test").mkdir(); (self.root / "final_test" / "pred_test_teacher.jsonl").write_text(json.dumps(self.pred("mock-t1")) + "\n")
+        p = self.ft("score", "--root", R, "--rows", S + "/test.jsonl"); self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        res = json.loads((self.root / "final_test" / "final_test.json").read_text()); s = res["readers"]["teacher"]["parts"]["ALL"]
+        self.assertTrue(res["single_read"]); self.assertEqual((s["right:end"], s["n:end"]), (2, 2)); self.assertEqual((s["right:role"], s["n:role"]), (1, 2)); self.assertEqual(s["sentence right:end"], 1)
+        p = self.ft("unseal", "--root", R, "--bundle", str(self.tb), "--out", S); self.assertNotEqual(p.returncode, 0); self.assertIn("already read", p.stdout)
+        self.assertEqual(self.ft("unseal", "--root", R, "--bundle", str(self.tb), "--out", S, "--force-rerun").returncode, 0)
+        self.assertEqual(self.ft("score", "--root", R, "--rows", S + "/test.jsonl", "--force-rerun").returncode, 0)
+        self.assertFalse(json.loads((self.root / "final_test" / "final_test.json").read_text())["single_read"])
+        (self.run / "model.pt").write_bytes(b"changed")
+        p = self.ft("score", "--root", R, "--rows", S + "/test.jsonl", "--force-rerun"); self.assertNotEqual(p.returncode, 0); self.assertIn("changed after the freeze", p.stdout)
