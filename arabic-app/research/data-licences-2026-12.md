@@ -102,3 +102,23 @@ of their edition (class a / b / c / unknown, below) so the owner can rule class 
 3. **For the owner to decide:** (a) the editors' vowelling, class by class (`tools/ml/shamela373_books.json`: a = printed ≤ 1955 or every
    named editor dead by 1955; b = no editor named / Shamela's or Jawāmiʿ al-Kalim's own typing; c = a named editor or a publisher of a print
    after 1955; unknown = the card does not say); (b) MASAQ for the Qurʾān's roles; (c) the LDC treebank for MSA gold (a fee).
+
+## The corpus built this round: `shamela373` (tools/ml/shamela373.py)
+
+| | |
+|---|---|
+| source | the Shamela 4 dump above, pinned at revision 07554bee |
+| books | 236 (of 4,259 classical candidates; 1,062 passed the vowel bar; genre and per-book caps decided the rest) |
+| words · pieces | 14,745,455 · 1,126,382 pieces of 4–25 words |
+| by genre | ḥadīth 2.50 M · fiqh 2.50 M · tārīkh 2.00 M · adab 1.99 M · tafsīr 1.88 M · ʿaqīda 1.50 M · sīra 1.46 M · naḥw 0.96 M · other 0.06 M · shiʿr 0.02 M |
+| by edition class | a 0.55 M (5 books) · b 0.06 M (19) · c 12.13 M (174) · unknown 2.01 M (38) |
+| licence tag of the plug | ship: false · teach end + diac |
+
+**Quality, by hand** (100 random pieces, spread over the genres, read by the agent; the first 50 drawn before the final tidy, the second 50
+after it): **27 carry a wrong or a missing mark; 9 carry a wrong mark** (an ending against the syntax, e.g. «عَبْدُ اللَّهِ بْنِ عِمْرَانَ»,
+«لِحَنْظَلَةُ», «يَحْيَى بْنُ إِسْحَاقِ»; a wrong stem vowel, e.g. «يُوشَكُ»; a misprint, e.g. «الُمُسْلِمِينَ»). 18 only lack a mark, mostly on the
+lightly vowelled verse and lexicon books (masked in training: an unwritten mark is no label). **Tashkeela, read the same way** (100 pieces
+of its six dev-side books in `devside_vowel.jsonl`, filtered by v369 with the same 80 % rule): **15 with a wrong or missing mark, 10 with a
+wrong mark** (a closing sukūn before the waṣl ×4, «وَاَلَّذِي», «الأُُمَرَاءُ», «وَمِنْ يَفْعَلْ» …). So the wrong marks are about the same (9 vs 10
+in 100; the samples are too small to tell them apart), and our corpus misses more marks (18 vs 5). Per word, on 2,000-word samples of each,
+the share of words with every letter labelled is the same (97.2 % against 96.7 %).
