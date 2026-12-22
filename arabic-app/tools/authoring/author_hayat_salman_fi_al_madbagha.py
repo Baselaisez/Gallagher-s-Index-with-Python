@@ -128,7 +128,7 @@ NEW = {
  "muntakhab-kanz": NP("الْمُنْتَخَب", "al-Muntakhab — al-Muttaqī al-Hindī's selection from his «Kanz al-ʿummāl»", "el-Müntehab — el-Müttakî el-Hindî'nin «Kenzü'l-ummâl»inden seçmesi", level=5),
 }
 V = {"taarafa": SG.derived(SG.B6, SG.W6, "َ", "تَعَارَف", "تَعَارَف", "تَعَارَف", "تَعَارُف", "مُتَعَارِف", None, None, None, "تَعَارَفَ الْقَوْمُ: عَرَفَ بَعْضُهُمْ بَعْضًا — لَازِمٌ."),
-     "italafa": SG.derived(SG.B8, SG.W8, "َ", "ائْتَلَف", "أْتَلِف", "ائْتَلِف", "ائْتِلَاف", "مُؤْتَلِف", None, None, None, "ائْتَلَفَ الْقَوْمُ: اجْتَمَعُوا وَتَآلَفُوا — لَازِمٌ، مَهْمُوزُ الْفَاءِ.")}
+     "italafa": SG.derived(SG.B8, SG.W8, "َ", "اِئْتَلَف", "أْتَلِف", "اِئْتَلِف", "اِئْتِلَاف", "مُؤْتَلِف", None, None, None, "ائْتَلَفَ الْقَوْمُ: اجْتَمَعُوا وَتَآلَفُوا — لَازِمٌ، مَهْمُوزُ الْفَاءِ.")}
 GLOSS_HERE = {"marfu-raised": ("raised; (in ḥadīth) al-marfūʿ — a report traced up to the Prophet's own words", "kaldırılmış; (hadiste) merfû — Peygamber'in sözüne ulaştırılan rivayet"),
               "ruh": ("soul, spirit (pl. أَرْوَاح)", "ruh, can (çoğ. ervâh)"),
               "jund": ("a host, troops (pl. جُنُود)", "ordu, asker (çoğ. cünûd)"),
