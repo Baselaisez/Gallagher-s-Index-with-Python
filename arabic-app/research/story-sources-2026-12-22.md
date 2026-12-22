@@ -91,7 +91,7 @@ share of its words found there in order decides **near** (≥ 80 %, the divergen
 
 **Fetched this round** (Shamela answered every request): «الكافية» (122234, whole), «متن شذور الذهب» (96770, whole, vowelled), «خلاصة الأفكار
 شرح مختصر المنار» (124365, whole, the matn spans marked), «مختصر القدوري» (124336, whole), Ibn Nujaym's «الأشباه والنظائر» (1666, pp. 346–361:
-Abū Ḥanīfa's testament to Abū Yūsuf). Each is in `research/sources/` with its provenance header (`research/sources/README.md`, «v373-SRC»).
+Abū Ḥanīfa's testament to Abū Yūsuf), al-Ṣaʿīdī's «بغية الإيضاح لتلخيص المفتاح» (10281, whole, 710 pp.). Each is in `research/sources/` with its provenance header (`research/sources/README.md`, «v373-SRC»).
 
 <!-- proof:start -->
 | story | sentences | whole | near (≥ 80 % of its words in order) | not found | source(s) |
@@ -187,13 +187,13 @@ Abū Ḥanīfa's testament to Abū Yūsuf). Each is in `research/sources/` with 
 | `tabaqat-umar-wa-mutammim` | 13 | 13 | 0 | 0 | `tabaqat-umar-wa-mutammim-src.txt` |
 | `tabaqat-umm-sulaym-wa-abu-talha` | 22 | 22 | 0 | 0 | `tabaqat-umm-sulaym-wa-abu-talha-src.txt` |
 | `tabaqat-uways-ala-shatt-al-furat` | 12 | 12 | 0 | 0 | `tabaqat-uways-ala-shatt-al-furat-src.txt` |
-| `talkhis-al-miftah` | 847 | 307 | 28 | 512 | `talkhis-al-miftah-balagha.txt` |
+| `talkhis-al-miftah` | 847 | 384 | 128 | 335 | `talkhis-al-miftah-balagha.txt`; `bughyat-al-idah-talkhis-src.txt` |
 | `tasrif-al-izzi` | 278 | 278 | 0 | 0 | `tasrif-al-izzi-src.txt` |
 | `wasiyyat-abi-hanifa-L4` | 6 | 0 | 0 | 6 | — none in research/sources |
 | `wasiyyat-abi-hanifa-samti` | 82 | 81 | 1 | 0 | `wasiyya-samti-arabic.txt` |
 | `wasiyyat-abi-hanifa-L2` | 18 | 0 | 0 | 18 | — none in research/sources |
 | `wasiyyat-abi-yusuf-L5` | 27 | 25 | 1 | 1 | `ashbah-ibn-nujaym-wasiyya-abi-yusuf-src.txt` |
-| **all 97** | **7021** | **4373** | **155** | **2493** | |
+| **all 97** | **7021** | **4450** | **255** | **2316** | |
 
 **The divergences, story vs source** (letters only; «story → source»; the story's received wording stands — nothing was edited):
 
@@ -214,7 +214,7 @@ Abū Ḥanīfa's testament to Abū Yūsuf). Each is in `research/sources/` with 
 - `muhammad-ibn-zayd-wa-al-umawi` (5): 1:s7 «فقام» → «مناف فقال» · 2:s2 «فمن» → «نعم قال امن» · 2:s5 «بهذا» → «بهاذ» · 2:s7 «للحسين» → «للحسنين» · 5:s7 «فلما» → «به معه»
 - `mukhtasar-al-manar` (2): 5:s3 «ازداد» → «زاد» · 7:s2 «فعباره» → «الاستدلال بعباره»
 - `shudhur-al-dhahab` (22): 9:s4 «وعلي» → «المايده و علي» · 16:s2 «قدرنه» → «قدرناه»; «ابرهم» → «ابراهيم» · 23:s3 «منها» → «—» · 24:s2 «و» → «—»; «خلق» → «خالق» · 39:s2 «ولامن» → «يترقب لامن»; «و» → «—»; «ضاحكا و» → «ضحكا» · 54:s1 «وهي» → «—» · 54:s2 «ان لا» → «الا» · 58:s2 «الكوفي والبغدادي» → «الكوفيون والبغداديون واما نحو ان مصابك» · 59:s2 «في» → «—» · 60:s2 «غيره» → «غير» · 61:s1 «ممايل» → «مماثل» · 61:s2 «والانعام» → «والانعم» · 62:s2 «جاني» → «جا» · 64:s1 «البيان» → «البيانن»; «مساكين» → «مسكين ويتبعه في اربعه من» · 64:s4 «ابراهيم» → «ابرهيم» · 65:s5 «ولكن» → «وضديهما لكن» · 66:s1 «والمهله» → «—»; «وبثم» → «وثم» · 66:s3 «ومردافه» → «ومرادفه» · 66:s5 «لنفي» → «لنقل» · 66:s7 «بالعين» → «العين» · 68:s7 «واحمر» → «—» · 68:s9 «العجميه» → «العجمه»
-- `talkhis-al-miftah` (28): 1:s4 «والتعقيد» → «ديمكدر تعقيد» · 31:s1 «الوصل» → «وصل وصل» · 32:s6 «بالله» → «باالله» · 38:s1 «الايجاز» → «تيرمكدر ايجاز» · 38:s2 «والاطناب» → «تيرمكدر اطناب» · 43:s1 «التكميل» → «تكميل وهو» · 43:s5 «والتتميم» → «تتميم وهو» · 44:s1 «الاعتراض» → «اعتراض وهو» · 46:s7 «التشبيه» → «اولدي تشبيه» · 48:s9 «رووسنا» → «روسنا» · 48:s13 «التوراه» → «التوريه» · 48:s15 «سالنا» → «سيلنا» · 52:s15 «كقوله» → «اولديغي كبي» · 52:s17 «كقوله» → «اولديغي كبي» · 54:s6 «وكقوله» → «مثلا شاعرك» · 54:s8 «وكقول» → «اولاندر مثلا» · 54:s11 «قال» → «حديث شريف» · 59:s6 «وقوله» → «و الله»; «—» → «نك»; «نفسك» → «نفسكسن بنم نفسمده كني بيليرسك» · 60:s5 «المجرده» → «—» · 61:s8 «كقول» → «ايقلامقدر مثلا»; «المسيح» → «المسيحك شوبيتلرنده اولديغي كبي» · 62:s11 «واما» → «لما يريدواما»; «السماوات» → «السموات» · 63:s11 «كقول» → «اولورمثلا شاعر» · 65:s6 «كقوله» → «اولديغي كبي» · 66:s5 «كقوله» → «و سلمك» · 66:s15 «كقوله» → «المنبتي نك» · 75:s11 «ذي» → «—» · 75:s13 «خفت» → «حفت» · 75:s27 «وكقوله» → «ابوتمامك شو»
+- `talkhis-al-miftah` (128): 1:s2 «ففصاحه» → «بليغه فصاحه» · 1:s3 «وفصاحه» → «بمعناها فصاحه» · 1:s4 «والتعقيد» → «ديمكدر تعقيد» · 2:s2 «وفي» → «وقبولا بلاغه» · 2:s3 «وعلم» → «الاول علم» · 4:s2 «وينزل» → «وكذلك ينزل» · 4:s3 «وينزل» → «وكذلك ينزل» · 6:s2 «بسبب محبتك» → «لمحبتك اي جيتك لمحبتك وانما» · 12:s3 «انت» → «من قولك» · 12:s4 «رجل» → «المستتر في» · 31:s2 «ترك» → «تعريف الوصل والفصل الوصل» · 38:s1 «الايجاز» → «تيرمكدر ايجاز» · 38:s2 «والاطناب» → «تيرمكدر اطناب» · 43:s1 «التكميل» → «تكميل وهو» · 43:s5 «والتتميم» → «تتميم وهو» · 44:s1 «الاعتراض» → «اعتراض وهو» · 45:s10 «وقد» → «انه قد» · 46:s7 «التشبيه» → «اولدي تشبيه» · 47:s6 «وهي» → «اسود فهي» · 47:s12 «صاحبه كمن» → «صاحبها في حكم من» · 48:s9 «رووسنا» → «روسنا» · 48:s15 «سالنا» → «سيلنا» · 48:s19 «والمتعدد» → «باخري المتعدد العقلي المتعدد» · 48:s20 «والمختلف» → «والمتعدد المختلف» · 48:s21 «وقد» → «الشبه قد»; «وجه الشبه» → «—» · 49:s15 «وكتشبيه» → «في تشبيه»; «جمر» → «جمره» · 49:s20 «والثاني» → «المشبه به» · 49:s21 «واذا» → «بالزايد فان» · 50:s20 «تدقق» → «تدقيق نظر» · 51:s2 «والمجاز» → «المفرد فهو» · 51:s17 «وباسم» → «الحال باسم» · 52:s8 «فالتهكم» → «في التشبيه» · 52:s15 «كقوله» → «اولديغي كبي» · 52:s16 «الغرابه» → «—» · 52:s17 «كقوله» → «اولديغي كبي» · 53:s5 «كقولك» → «في قولنا» · 53:s11 «واما» → «او الي» · 53:s15 «كقوله» → «كقول كثير» · 53:s18 «يجتمعان كقول» → «يجتمع التجريد والترشيح كما في قول» · 53:s21 «كقوله» → «ابو تمام» … +88
 - `wasiyyat-abi-hanifa-samti` (1): 10:s65 «يكلفونك» → «يكلفوك وارض لهم ما رضوا»
 - `wasiyyat-abi-yusuf-L5` (1): 1:s3 «اليه» → «—»
 <!-- proof:end -->
@@ -239,8 +239,7 @@ Abū Ḥanīfa's testament to Abū Yūsuf). Each is in `research/sources/` with 
   formulas, not the Mukhtaṣar's wording. For the owner: a decision whether to re-set it from the matn now in the tree.
 - **Kitāb al-Buyūʿ / al-Kaffārāt**: 2 + 2 near of 15 / 1 of 10 found in al-Qudūrī — as their attributions say, most lines are the Hidāya's, the
   Mecelle's or our phrasing of the owner's Turkish definitions. For the owner.
-- **The Talkhīṣ** (847; 307 whole, 28 near, 512 not found in the Ottoman-Turkish file it was read from — its «restored received matn»): the matn
-  inside al-Ṣaʿīdī's «بغية الإيضاح» (Shamela 10281) was being fetched at the time of writing; see § 5.
+- **The Talkhīṣ** (847 sentences): against the Ottoman-Turkish file it was read from alone, 307 whole; with al-Ṣaʿīdī's «بغية الإيضاح» (Shamela 10281, whole, fetched this round — the Talkhīṣ set out with al-Qazwīnī's own Īḍāḥ) **384 whole, 128 near, 335 not found**. Bughya interleaves the matn with the Īḍāḥ, so a «near» or «not found» row is not yet proof of a divergence; the rows are in the JSON for a closer reading (the package's «restored received matn» and its own example sentences are most of the 335).
 - **No source text in the tree**: `qisas-al-nabiyyin-1/2/4` (1,443 sentences — al-Nadwī's «قصص النبيين للأطفال», the owner's Karachi print; the book
   is NOT on Shamela: al-Nadwī's author page there lists six other books) — for the owner: the scans, if he wants it proved; `min-muqaddimat-al-maqsud`
   (two ḥadīths quoted in the owner's Maqṣūd notes); the retellings (`wasiyyat-abi-hanifa-L2/L4`, `ashab-al-fil`, `yunus-wa-al-hut`) are the app's own
@@ -258,7 +257,7 @@ Abū Ḥanīfa's testament to Abū Yūsuf). Each is in `research/sources/` with 
 
 ## 5. Left
 
-- The Talkhīṣ proof against «بغية الإيضاح» (10281): fetched in the background; see CLAUDE.md «v373-SRC» for whether it finished.
+- The Talkhīṣ: a closer reading of its 335 «not found» rows against «بغية الإيضاح» (done above only by letters).
 - al-Nadwī from 133's second paragraph («وسألت خديجة …», p. 172) — the separated «و (الإنجيل)» of the print needs a word token of its own or a
   decision; then Waraqa (p. 173, under the editor's bracketed heading), the first Muslims (pp. 174–).
 - The 22 Ḥayāt spans (above); the rest of Ibn Saʿd.

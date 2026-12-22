@@ -60,7 +60,7 @@ teaches and automates. Re-run with the `sources-coverage-audit` workflow
 `tools/authoring/sources_proof_v373.py` (`python3 -I`, `--json research/story-sources-proof-2026-12-22.json`): each package whose text is
 RECEIVED, sentence by sentence, against the `research/sources` files its attribution names, the files named after it and the witnesses fetched
 in v373-SRC (al-Kāfiya 122234, the Shudhūr matn 96770, Khulāṣat al-afkār 124365 for Mukhtaṣar al-Manār, al-Qudūrī 124336, Ibn Nujaym's
-al-Ashbāh 1666 pp. 346–361). «whole» = the sentence's letters stand in the source; «near» = ≥ 80 % of its words in order in its best window (the
+al-Ashbāh 1666 pp. 346–361, «بغية الإيضاح» 10281 for the Talkhīṣ). «whole» = the sentence's letters stand in the source; «near» = ≥ 80 % of its words in order in its best window (the
 divergences listed); «not found» otherwise. The report and every divergence: `research/story-sources-2026-12-22.md`. Nothing was edited.
 
 <!-- proof:start -->
@@ -90,17 +90,17 @@ divergences listed); «not found» otherwise. The report and every divergence: `
 | al-Dhahabī, Siyar (10906; witness 22669) | 14 | 197 | 197 | 0 | 0 |
 | Raʾfat al-Bāshā, Ṣuwar (30089) | 3 | 69 | 69 | 0 | 0 |
 | Ibn Saʿd, al-Ṭabaqāt (Shamela 1686) | 25 | 277 | 277 | 0 | 0 |
-| talkhis-al-miftah | 1 | 847 | 307 | 28 | 512 |
+| talkhis-al-miftah | 1 | 847 | 384 | 128 | 335 |
 | tasrif-al-izzi | 1 | 278 | 278 | 0 | 0 |
 | wasiyyat-abi-hanifa-L4 | 1 | 6 | 0 | 0 | 6 |
 | wasiyyat-abi-hanifa-samti | 1 | 82 | 81 | 1 | 0 |
 | wasiyyat-abi-hanifa-L2 | 1 | 18 | 0 | 0 | 18 |
 | wasiyyat-abi-yusuf-L5 | 1 | 27 | 25 | 1 | 1 |
-| **all** | **97** | **7021** | **4373** | **155** | **2493** |
+| **all** | **97** | **7021** | **4450** | **255** | **2316** |
 <!-- proof:end -->
 
 The «not found» rows are, in the main: al-Nadwī's Qiṣaṣ al-Nabiyyīn (1,443 — the owner's print, not on Shamela, no text in the tree), the Talkhīṣ
-(512 — its «restored» matn), al-Kāfiya (386 — 249 commentary sentences and 118 «restored» matn sentences whose wording is not the Kāfiya's),
+(335 — its «restored» matn, against «بغية الإيضاح»), al-Kāfiya (386 — 249 commentary sentences and 118 «restored» matn sentences whose wording is not the Kāfiya's),
 Mukhtaṣar al-Manār (72 — the tradition's formulas, not Ibn Quṭlūbughā's), al-Uṣūl / Buyūʿ / Kaffārāt lines composed from Turkish definitions.
 
 ---

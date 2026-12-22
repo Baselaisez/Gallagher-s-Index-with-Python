@@ -23,6 +23,7 @@ WITNESSES = {   # story id → [(file, marked?)] — the prints fetched in v373-
     "kitab-al-buyu": [("mukhtasar-al-quduri-src.txt", False)],
     "kitab-al-kaffarat": [("mukhtasar-al-quduri-src.txt", False)],
     "wasiyyat-abi-yusuf-L5": [("ashbah-ibn-nujaym-wasiyya-abi-yusuf-src.txt", False)],
+    "talkhis-al-miftah": [("bughyat-al-idah-talkhis-src.txt", False)],
 }
 def fold(s):
     s = unicodedata.normalize("NFC", s)

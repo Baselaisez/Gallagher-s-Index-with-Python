@@ -5877,30 +5877,45 @@
  {
   "id": "talkhis-al-miftah",
   "sources": [
-   "talkhis-al-miftah-balagha.txt"
+   "talkhis-al-miftah-balagha.txt",
+   "bughyat-al-idah-talkhis-src.txt"
   ],
   "sentences": 847,
-  "whole": 307,
-  "near": 28,
-  "not_found": 512,
+  "whole": 384,
+  "near": 128,
+  "not_found": 335,
   "rows": [
    {
     "ch": 1,
     "s": "s1",
-    "share": 0.0,
+    "share": 0.333,
     "translation": "Fasaha is predicated of the single word, of the utterance, and of the speaker."
    },
    {
     "ch": 1,
     "s": "s2",
-    "share": 0.0,
-    "translation": "The fasaha of a single word is its being free of harshness between its letters, of strangeness, and of departure from the rule."
+    "share": 0.889,
+    "translation": "The fasaha of a single word is its being free of harshness between its letters, of strangeness, and of departure from the rule.",
+    "story_vs_source": [
+     [
+      "replace",
+      "ففصاحه",
+      "بليغه فصاحه"
+     ]
+    ]
    },
    {
     "ch": 1,
     "s": "s3",
-    "share": 0.182,
-    "translation": "And the fasaha of an utterance is its being free of weak composition, of harshness between its words, and of obscurity — together with their"
+    "share": 0.909,
+    "translation": "And the fasaha of an utterance is its being free of weak composition, of harshness between its words, and of obscurity — together with their",
+    "story_vs_source": [
+     [
+      "replace",
+      "وفصاحه",
+      "بمعناها فصاحه"
+     ]
+    ]
    },
    {
     "ch": 1,
@@ -5924,20 +5939,34 @@
    {
     "ch": 2,
     "s": "s1",
-    "share": 0.25,
+    "share": 0.375,
     "translation": "And balagha in an utterance is its conforming to what the situation calls for, together with its own fasaha."
    },
    {
     "ch": 2,
     "s": "s2",
-    "share": 0.111,
-    "translation": "And in a speaker it is a settled faculty by which he is able to compose an utterance that has balagha."
+    "share": 0.889,
+    "translation": "And in a speaker it is a settled faculty by which he is able to compose an utterance that has balagha.",
+    "story_vs_source": [
+     [
+      "replace",
+      "وفي",
+      "وقبولا بلاغه"
+     ]
+    ]
    },
    {
     "ch": 2,
     "s": "s3",
-    "share": 0.154,
-    "translation": "And the science of maʿani is a science by which the states of Arabic wording are known — those states by which it conforms to what the situa"
+    "share": 0.923,
+    "translation": "And the science of maʿani is a science by which the states of Arabic wording are known — those states by which it conforms to what the situa",
+    "story_vs_source": [
+     [
+      "replace",
+      "وعلم",
+      "الاول علم"
+     ]
+    ]
    },
    {
     "ch": 2,
@@ -5954,50 +5983,64 @@
    {
     "ch": 3,
     "s": "s1",
-    "share": 0.167,
+    "share": 0.25,
     "translation": "The rule for a report is that it be delivered to a mind empty of it, with no emphasis; and this is called ibtidaʾi."
    },
    {
     "ch": 3,
     "s": "s2",
-    "share": 0.091,
+    "share": 0.636,
     "translation": "But if he is hesitating about it and seeking it, it is GOOD to strengthen it with one emphasiser; and this is called talabi."
    },
    {
     "ch": 3,
     "s": "s3",
-    "share": 0.111,
+    "share": 0.667,
     "translation": "And if he is denying it, emphasising it is OBLIGATORY, in proportion to the denial; and this is called inkari."
    },
    {
     "ch": 3,
     "s": "s4",
-    "share": 0.0,
+    "share": 0.4,
     "translation": "And putting speech out along these lines is called putting it out according to what the surface calls for."
    },
    {
     "ch": 3,
     "s": "s5",
-    "share": 0.143,
+    "share": 0.571,
     "translation": "And speech is sometimes put out against what the surface calls for."
    },
    {
     "ch": 4,
     "s": "s1",
-    "share": 0.214,
+    "share": 0.286,
     "translation": "A mind empty of the ruling is put in the place of one who asks, when something has come earlier in the speech that points to the report."
    },
    {
     "ch": 4,
     "s": "s2",
-    "share": 0.167,
-    "translation": "And one who is not denying is put in the place of a denier, when something of the marks of denial has appeared on him."
+    "share": 0.917,
+    "translation": "And one who is not denying is put in the place of a denier, when something of the marks of denial has appeared on him.",
+    "story_vs_source": [
+     [
+      "replace",
+      "وينزل",
+      "وكذلك ينزل"
+     ]
+    ]
    },
    {
     "ch": 4,
     "s": "s3",
-    "share": 0.0,
-    "translation": "And a denier is put in the place of one who is not denying, when he has with him something which, if he considered it, he would desist."
+    "share": 0.917,
+    "translation": "And a denier is put in the place of one who is not denying, when he has with him something which, if he considered it, he would desist.",
+    "story_vs_source": [
+     [
+      "replace",
+      "وينزل",
+      "وكذلك ينزل"
+     ]
+    ]
    },
    {
     "ch": 4,
@@ -6008,32 +6051,39 @@
    {
     "ch": 4,
     "s": "s5",
-    "share": 0.143,
+    "share": 0.571,
     "translation": "Then predication is of two kinds: an intellectual truth, and an intellectual figure."
    },
    {
     "ch": 5,
     "s": "s3",
-    "share": 0.2,
+    "share": 0.4,
     "translation": "«A pleased life» — the man was pleased with his life. «A filled torrent» — the torrent filled the valley."
    },
    {
     "ch": 5,
     "s": "s4",
-    "share": 0.333,
+    "share": 0.556,
     "translation": "«Poetry that composes.» «His daytime is fasting.» «A running river» — the river's water ran."
    },
    {
     "ch": 5,
     "s": "s5",
-    "share": 0.2,
+    "share": 0.3,
     "translation": "«The commander built the city.» «And the earth brought forth its burdens.» «A day that makes children grey-haired.»"
    },
    {
     "ch": 6,
     "s": "s2",
-    "share": 0.3,
-    "translation": "«Your love brought me to you» — my own self brought me to you, because of my love for you."
+    "share": 0.8,
+    "translation": "«Your love brought me to you» — my own self brought me to you, because of my love for you.",
+    "story_vs_source": [
+     [
+      "replace",
+      "بسبب محبتك",
+      "لمحبتك اي جيتك لمحبتك وانما"
+     ]
+    ]
    },
    {
     "ch": 6,
@@ -6044,7 +6094,7 @@
    {
     "ch": 6,
     "s": "s4",
-    "share": 0.2,
+    "share": 0.6,
     "translation": "«So their trade did not profit.» «Seeing you gladdened me.»"
    },
    {
@@ -6080,7 +6130,7 @@
    {
     "ch": 8,
     "s": "s4",
-    "share": 0.222,
+    "share": 0.444,
     "translation": "«Is THIS the one who speaks of your gods?» — THAT is the Book, in which there is no doubt."
    },
    {
@@ -6092,49 +6142,49 @@
    {
     "ch": 9,
     "s": "s1",
-    "share": 0.3,
+    "share": 0.4,
     "translation": "The male is better than the female. — Go into the market. — Truly the human being is in loss."
    },
    {
     "ch": 9,
     "s": "s2",
-    "share": 0.5,
+    "share": 0.667,
     "translation": "Knower of the unseen and the witnessed. — The commander gathered the goldsmiths."
    },
    {
     "ch": 9,
     "s": "s3",
-    "share": 0.375,
+    "share": 0.625,
     "translation": "There is no man at all in the house. — There are no men at all in the house."
    },
    {
     "ch": 9,
     "s": "s4",
-    "share": 0.5,
+    "share": 0.625,
     "translation": "My slave came. — The caliph's slave rode. — The cupper's son is present."
    },
    {
     "ch": 10,
     "s": "s2",
-    "share": 0.444,
+    "share": 0.556,
     "translation": "Zayd the merchant is with us. — Zayd the learned came to me. — Zayd the ignorant came to me."
    },
    {
     "ch": 10,
     "s": "s3",
-    "share": 0.333,
+    "share": 0.417,
     "translation": "Yesterday, the one just gone, was a mighty day. — The commander himself cut the thief. — The people came to me, all of them."
    },
    {
     "ch": 10,
     "s": "s4",
-    "share": 0.25,
+    "share": 0.417,
     "translation": "Your friend Khalid arrived. — Your brother Zayd came to me. — The people came, most of them. — ʿAmr was robbed of his garment."
    },
    {
     "ch": 10,
     "s": "s5",
-    "share": 0.545,
+    "share": 0.636,
     "translation": "Zayd and ʿAmr came to me. — Zayd came to me, not ʿAmr. — Zayd or ʿAmr came to me."
    },
    {
@@ -6152,25 +6202,39 @@
    {
     "ch": 11,
     "s": "s5",
-    "share": 0.4,
+    "share": 0.5,
     "translation": "It was not I who said this. — I — and no other — laboured in your need."
    },
    {
     "ch": 12,
     "s": "s3",
-    "share": 0.333,
-    "translation": "YOU do not lie. — Do not lie, you. (The first is the strongest of the three ways to say it: it carries two ascriptions.)"
+    "share": 0.833,
+    "translation": "YOU do not lie. — Do not lie, you. (The first is the strongest of the three ways to say it: it carries two ascriptions.)",
+    "story_vs_source": [
+     [
+      "replace",
+      "انت",
+      "من قولك"
+     ]
+    ]
    },
    {
     "ch": 12,
     "s": "s4",
-    "share": 0.333,
-    "translation": "A man came to me. — And they whispered — those who do wrong — their secret talk."
+    "share": 0.833,
+    "translation": "A man came to me. — And they whispered — those who do wrong — their secret talk.",
+    "story_vs_source": [
+     [
+      "replace",
+      "رجل",
+      "المستتر في"
+     ]
+    ]
    },
    {
     "ch": 12,
     "s": "s5",
-    "share": 0.286,
+    "share": 0.571,
     "translation": "Evil — and only evil — makes the fanged one snarl. — One like you is not stingy."
    },
    {
@@ -6182,62 +6246,14 @@
    {
     "ch": 13,
     "s": "s3",
-    "share": 0.375,
+    "share": 0.625,
     "translation": "The people did not come to me — not all of them. — I did not take all the dirhams."
-   },
-   {
-    "ch": 15,
-    "s": "s1",
-    "share": 0.667,
-    "translation": "Zayd is setting out — and ʿAmr [is too]. (The musnad of ʿAmr is omitted: the one already said is its qarina.)"
-   },
-   {
-    "ch": 15,
-    "s": "s5",
-    "share": 0.75,
-    "translation": "And if you asked them who created the heavens and the earth, they would surely say: «Allah». (Luqman 31:25 — the answer omits the musnad خَل"
-   },
-   {
-    "ch": 16,
-    "s": "s5",
-    "share": 0.692,
-    "translation": "So when the good came to them, they said: «this is ours» — and if an evil struck them, they took ill omen from Musa and those with him. (al-"
-   },
-   {
-    "ch": 19,
-    "s": "s5",
-    "share": 0.778,
-    "translation": "Three things — through their beauty the world shines: the forenoon sun, Abu Ishaq, and the moon. (Muhammad b. Wuhayb praising al-Mu'tasim — "
    },
    {
     "ch": 20,
     "s": "s2",
-    "share": 0.25,
-    "translation": "And had He willed, He would have guided you all. (al-An'am 6:149 — mashi'a's object dropped for IBHAM then BAYAN: the jawab names what the s"
-   },
-   {
-    "ch": 20,
-    "s": "s3",
-    "share": 0.4,
-    "translation": "And Allah calls to the Abode of Peace. (Yunus 10:25 — the object جَمِيعَ عِبَادِهِ dropped for TA'MIM with brevity: the call is to everyone."
-   },
-   {
-    "ch": 26,
-    "s": "s6",
-    "share": 0.5,
-    "translation": "He asks: when is the Day of Rising? (al-Qiyama 75:6 — ayyan, the future-ask kept for great things.)"
-   },
-   {
-    "ch": 27,
-    "s": "s5",
     "share": 0.75,
-    "translation": "Is Allah not sufficient for His servant? (al-Zumar 39:36 — two negatives birth an affirmation: TAQRIR.)"
-   },
-   {
-    "ch": 28,
-    "s": "s6",
-    "share": 0.25,
-    "translation": "Endure, or do not endure. (al-Tur 52:16 — the deed and its absence offered as equals: TASWIYA.)"
+    "translation": "And had He willed, He would have guided you all. (al-An'am 6:149 — mashi'a's object dropped for IBHAM then BAYAN: the jawab names what the s"
    },
    {
     "ch": 30,
@@ -6247,53 +6263,22 @@
    },
    {
     "ch": 31,
-    "s": "s1",
-    "share": 0.833,
-    "translation": "WASL is the joining of some jumlas onto others.",
+    "s": "s2",
+    "share": 0.857,
+    "translation": "And FASL is the leaving of that joining.",
     "story_vs_source": [
      [
       "replace",
-      "الوصل",
-      "وصل وصل"
+      "ترك",
+      "تعريف الوصل والفصل الوصل"
      ]
     ]
-   },
-   {
-    "ch": 31,
-    "s": "s2",
-    "share": 0.286,
-    "translation": "And FASL is the leaving of that joining."
    },
    {
     "ch": 32,
     "s": "s2",
     "share": 0.667,
     "translation": "Zayd himself came to me. (the mufrad ruler: نَفْسُهُ measures the rank لَا رَيْبَ فِيهِ holds among jumlas.)"
-   },
-   {
-    "ch": 32,
-    "s": "s6",
-    "share": 0.8,
-    "translation": "Abu Hafs — Umar — swore by Allah. (the fifth ruler: عُمَرُ unveils who the kunya named — the atf bayan rank.)",
-    "story_vs_source": [
-     [
-      "replace",
-      "بالله",
-      "باالله"
-     ]
-    ]
-   },
-   {
-    "ch": 36,
-    "s": "s1",
-    "share": 0.25,
-    "translation": "They would deceive Allah — and He is their requiter. (fi'liyya joined to ismiyya: the jiha is the tadayuf of deceit, which is always between"
-   },
-   {
-    "ch": 37,
-    "s": "s2",
-    "share": 0.6,
-    "translation": "— the morning sun, Abu Ishaq, and the moon. (SHIBH TAMATHUL: the wahm presents caliph and luminaries as likes, so gathering them under one w"
    },
    {
     "ch": 37,
@@ -6330,14 +6315,8 @@
    {
     "ch": 38,
     "s": "s3",
-    "share": 0.571,
+    "share": 0.714,
     "translation": "And MUSAWAT is conveying the intended meaning's core by wording EQUAL to it."
-   },
-   {
-    "ch": 39,
-    "s": "s1",
-    "share": 0.0,
-    "translation": "«And ask the town» (12:82) — that is, ask the town's PEOPLE: the mudaf is omitted, and what it leaned on steps into its case."
    },
    {
     "ch": 43,
@@ -6381,7 +6360,7 @@
    {
     "ch": 45,
     "s": "s4",
-    "share": 0.125,
+    "share": 0.375,
     "translation": "And some said: its point may be other than what was mentioned. (Restored from the source's paraphrase.)"
    },
    {
@@ -6399,43 +6378,38 @@
    {
     "ch": 45,
     "s": "s7",
-    "share": 0.0,
+    "share": 0.2,
     "translation": "And some of them allowed the parenthesis with something other than a sentence, so it covers some forms of tatmim and takmil. (Restored.)"
    },
    {
     "ch": 45,
     "s": "s8",
-    "share": 0.25,
+    "share": 0.375,
     "translation": "And itnab may come by causes other than those mentioned — (restored lead-in) — for instance:"
    },
    {
     "ch": 45,
     "s": "s10",
-    "share": 0.111,
-    "translation": "A speech may be described as ijaz and as itnab by the reckoning of the MANY-ness and the FEW-ness of its letters"
-   },
-   {
-    "ch": 45,
-    "s": "s11",
-    "share": 0.333,
-    "translation": "in relation to another speech equal to it in the root of its meaning."
-   },
-   {
-    "ch": 45,
-    "s": "s16",
-    "share": 0.167,
-    "translation": "He is not questioned about what He does, while they are questioned (21:23) — ijaz beside al-Hamasi's bayt; «and near to it», says the musann"
+    "share": 0.889,
+    "translation": "A speech may be described as ijaz and as itnab by the reckoning of the MANY-ness and the FEW-ness of its letters",
+    "story_vs_source": [
+     [
+      "replace",
+      "وقد",
+      "انه قد"
+     ]
+    ]
    },
    {
     "ch": 46,
     "s": "s3",
-    "share": 0.0,
+    "share": 0.75,
     "translation": "And its subject is tashbih, majaz and kinaya. (Restored from the source's question-and-answer.)"
    },
    {
     "ch": 46,
     "s": "s4",
-    "share": 0.067,
+    "share": 0.6,
     "translation": "And a word's indication is either of the whole of what it was coined for, or of a part of it, or of something outside it. (Restored.)"
    },
    {
@@ -6447,7 +6421,7 @@
    {
     "ch": 46,
     "s": "s6",
-    "share": 0.0,
+    "share": 0.429,
     "translation": "And the first is named mutabaqa, the second tadammun, the third iltizam. (Restored.)"
    },
    {
@@ -6466,61 +6440,57 @@
    {
     "ch": 46,
     "s": "s10",
-    "share": 0.111,
+    "share": 0.667,
     "translation": "And its arkan are four: the mushabbah, the mushabbah bihi, the wajh al-shabah and the adat of tashbih. (Restored from the source's question-"
    },
    {
     "ch": 47,
     "s": "s1",
-    "share": 0.5,
+    "share": 0.75,
     "translation": "The wajh al-shabah is what the two share in — really, or by imagination."
    },
    {
     "ch": 47,
     "s": "s2",
-    "share": 0.333,
+    "share": 0.667,
     "translation": "The first is as has passed. (Restored: the source gives the two branches only in Turkish.)"
    },
    {
     "ch": 47,
-    "s": "s3",
-    "share": 0.0,
-    "translation": "And the second is as in his saying: (Restored.)"
-   },
-   {
-    "ch": 47,
-    "s": "s5",
-    "share": 0.133,
-    "translation": "The wajh al-shabah in it is the picture that arises from bright white things appearing on the sides of a dark black thing. (Restored from th"
-   },
-   {
-    "ch": 47,
     "s": "s6",
-    "share": 0.2,
-    "translation": "And it does not exist in the mushabbah bihi except by way of imagination. (Restored.)"
+    "share": 0.9,
+    "translation": "And it does not exist in the mushabbah bihi except by way of imagination. (Restored.)",
+    "story_vs_source": [
+     [
+      "replace",
+      "وهي",
+      "اسود فهي"
+     ]
+    ]
    },
    {
     "ch": 47,
     "s": "s12",
-    "share": 0.154,
-    "translation": "When innovation, and everything that is ignorance, makes its owner like one who walks in darkness — (Restored from the source's Turkish.)"
-   },
-   {
-    "ch": 47,
-    "s": "s13",
-    "share": 0.0,
-    "translation": "it was likened to darkness. (Restored.)"
+    "share": 0.846,
+    "translation": "When innovation, and everything that is ignorance, makes its owner like one who walks in darkness — (Restored from the source's Turkish.)",
+    "story_vs_source": [
+     [
+      "replace",
+      "صاحبه كمن",
+      "صاحبها في حكم من"
+     ]
+    ]
    },
    {
     "ch": 47,
     "s": "s14",
-    "share": 0.0,
+    "share": 0.2,
     "translation": "And by reversal it followed that the sunna, and everything that is knowledge, be likened to light. (Restored.)"
    },
    {
     "ch": 47,
     "s": "s16",
-    "share": 0.0,
+    "share": 0.25,
     "translation": "Hence the corruption of making the wajh al-shabah in it «that a little of it reforms and much of it spoils» is plain. (Restored.)"
    },
    {
@@ -6532,19 +6502,19 @@
    {
     "ch": 47,
     "s": "s18",
-    "share": 0.125,
+    "share": 0.375,
     "translation": "Rather the wajh al-shabah is that its presence is soundness and its absence is corruption. (Restored.)"
    },
    {
     "ch": 47,
     "s": "s19",
-    "share": 0.235,
+    "share": 0.647,
     "translation": "And it is either not outside the essence of the two — as in likening a garment to another in its species, its genus or its differentia —"
    },
    {
     "ch": 47,
     "s": "s20",
-    "share": 0.167,
+    "share": 0.25,
     "translation": "or outside them: a real quality, sensed — like the bodily qualities — or of the mind — like the qualities of the soul —"
    },
    {
@@ -6556,25 +6526,25 @@
    {
     "ch": 47,
     "s": "s22",
-    "share": 0.222,
+    "share": 0.556,
     "translation": "And also: it is either one, or as good as one, or several, or composite."
    },
    {
     "ch": 48,
     "s": "s1",
-    "share": 0.167,
+    "share": 0.333,
     "translation": "And each of them is either sensory or of the mind. (Restored: the source carries this step only in Turkish.)"
    },
    {
     "ch": 48,
     "s": "s2",
-    "share": 0.25,
+    "share": 0.5,
     "translation": "And the several may be mixed. (Restored: the source carries this step only in Turkish.)"
    },
    {
     "ch": 48,
     "s": "s3",
-    "share": 0.0,
+    "share": 0.222,
     "translation": "So the wajh al-shabah is of seven kinds: one and sensory, one and of the mind, composite and sensory, composite and of the mind, several and"
    },
    {
@@ -6586,19 +6556,19 @@
    {
     "ch": 48,
     "s": "s5",
-    "share": 0.0,
+    "share": 0.625,
     "translation": "The one-and-sensory: for instance redness, hiddenness, sweetness of scent, pleasure and softness. (Restored: the source carries this step on"
    },
    {
     "ch": 48,
     "s": "s6",
-    "share": 0.0,
+    "share": 0.538,
     "translation": "The one-and-mental: for instance boldness, in likening the brave man to the lion; and guidance, in likening knowledge to light. (Restored: t"
    },
    {
     "ch": 48,
     "s": "s8",
-    "share": 0.0,
+    "share": 0.455,
     "translation": "The wajh al-shabah in it is the configuration arising from the nearness of small, white, round shapes. (Restored: the source carries this st"
    },
    {
@@ -6616,21 +6586,8 @@
    },
    {
     "ch": 48,
-    "s": "s13",
-    "share": 0.909,
-    "translation": "«The likeness of those who were made to carry the Torah, then did not carry it, is as the likeness of a donkey carrying volumes.» (62:5)",
-    "story_vs_source": [
-     [
-      "replace",
-      "التوراه",
-      "التوريه"
-     ]
-    ]
-   },
-   {
-    "ch": 48,
     "s": "s14",
-    "share": 0.0,
+    "share": 0.286,
     "translation": "So its wajh al-shabah is composite and of the mind, and its two ends are composite and of the mind. (Restored: the source carries this step "
    },
    {
@@ -6649,68 +6606,70 @@
    {
     "ch": 48,
     "s": "s17",
-    "share": 0.143,
+    "share": 0.286,
     "translation": "The error is that the wajh al-shabah be drawn from the first hemistich alone; what is required is to draw it from the whole bayt. (Restored:"
    },
    {
     "ch": 48,
-    "s": "s18",
-    "share": 0.0,
-    "translation": "The several-and-sensory: for instance colour, taste and scent, in likening one fruit to another. (Restored: the source carries this step onl"
-   },
-   {
-    "ch": 48,
     "s": "s19",
-    "share": 0.0,
-    "translation": "The several-and-mental: for instance keenness of sight, perfect wariness and the hiding of mating, in likening a bird to the raven. (Restore"
+    "share": 0.917,
+    "translation": "The several-and-mental: for instance keenness of sight, perfect wariness and the hiding of mating, in likening a bird to the raven. (Restore",
+    "story_vs_source": [
+     [
+      "replace",
+      "والمتعدد",
+      "باخري المتعدد العقلي المتعدد"
+     ]
+    ]
    },
    {
     "ch": 48,
     "s": "s20",
-    "share": 0.0,
-    "translation": "The mixed: for instance beauty of face and eminence of standing, in likening a person to the sun. (Restored: the source carries this step on"
+    "share": 0.889,
+    "translation": "The mixed: for instance beauty of face and eminence of standing, in likening a person to the sun. (Restored: the source carries this step on",
+    "story_vs_source": [
+     [
+      "replace",
+      "والمختلف",
+      "والمتعدد المختلف"
+     ]
+    ]
    },
    {
     "ch": 48,
     "s": "s21",
-    "share": 0.133,
-    "translation": "And the wajh al-shabah may be drawn from opposition itself, and then brought down to the rank of proportion by way of pleasantry or mockery."
-   },
-   {
-    "ch": 48,
-    "s": "s22",
-    "share": 0.0,
-    "translation": "So it is said of the coward: «How like the lion he is!» — and of the miser: «He is Hatim.» (The frame of the sayings is restored; the saying"
+    "share": 0.8,
+    "translation": "And the wajh al-shabah may be drawn from opposition itself, and then brought down to the rank of proportion by way of pleasantry or mockery.",
+    "story_vs_source": [
+     [
+      "replace",
+      "وقد",
+      "الشبه قد"
+     ],
+     [
+      "delete",
+      "وجه الشبه",
+      ""
+     ]
+    ]
    },
    {
     "ch": 49,
     "s": "s1",
-    "share": 0.0,
+    "share": 0.5,
     "translation": "The adat of tashbih is the kaf, كَأَنَّ, مِثْل and the like. (Restored: the source carries this step only in Turkish.)"
    },
    {
     "ch": 49,
     "s": "s2",
-    "share": 0.182,
+    "share": 0.273,
     "translation": "The rule with the kaf and its kin is that the mushabbah bihi follows it — yet sometimes something else does. (Restored: the source carries t"
    },
    {
     "ch": 49,
-    "s": "s3",
-    "share": 0.778,
-    "translation": "«And strike for them the likeness of the life of this world: as water We sent down from the sky.» (18:45)"
-   },
-   {
-    "ch": 49,
     "s": "s4",
-    "share": 0.167,
+    "share": 0.333,
     "translation": "What is meant is the likening of the state of this world, in the speed of its passing, to the state of the plants that arise from the water."
-   },
-   {
-    "ch": 49,
-    "s": "s5",
-    "share": 0.167,
-    "translation": "And sometimes a verb is mentioned that tells of the likening. (Restored: the source carries this step only in Turkish.)"
    },
    {
     "ch": 49,
@@ -6727,7 +6686,7 @@
    {
     "ch": 49,
     "s": "s8",
-    "share": 0.25,
+    "share": 0.375,
     "translation": "The aim of the tashbih, in most cases, returns to the mushabbah. (Restored: the source carries this step only in Turkish.)"
    },
    {
@@ -6739,67 +6698,93 @@
    {
     "ch": 49,
     "s": "s11",
-    "share": 0.182,
+    "share": 0.273,
     "translation": "So the aim is to show the mushabbah possible — that the praised one surpasses mankind while being of them. (Restored: the source carries thi"
    },
    {
     "ch": 49,
     "s": "s12",
-    "share": 0.0,
+    "share": 0.333,
     "translation": "As in likening a garment to another in blackness, to show its state — and likening it to the raven, to show the measure of its blackness. (R"
    },
    {
     "ch": 49,
     "s": "s13",
-    "share": 0.167,
+    "share": 0.333,
     "translation": "And as in likening one who gets nothing from his striving to one who writes on water. (Restored: the source carries this step only in Turkis"
    },
    {
     "ch": 49,
     "s": "s14",
-    "share": 0.167,
+    "share": 0.667,
     "translation": "And as in likening a black face to the eye of the gazelle, to adorn it. (Restored: the source carries this step only in Turkish.)"
    },
    {
     "ch": 49,
     "s": "s15",
-    "share": 0.0,
-    "translation": "And as in likening coal with lit embers in it to a sea of musk whose waves are gold. (Restored: the source carries this step only in Turkish"
+    "share": 0.8,
+    "translation": "And as in likening coal with lit embers in it to a sea of musk whose waves are gold. (Restored: the source carries this step only in Turkish",
+    "story_vs_source": [
+     [
+      "replace",
+      "وكتشبيه",
+      "في تشبيه"
+     ],
+     [
+      "replace",
+      "جمر",
+      "جمره"
+     ]
+    ]
    },
    {
     "ch": 49,
     "s": "s18",
-    "share": 0.0,
+    "share": 0.333,
     "translation": "The aim that returns to the mushabbah bihi is to suggest that it is the more complete — and that is in the reversed tashbih. (Restored: the "
    },
    {
     "ch": 49,
     "s": "s20",
-    "share": 0.222,
-    "translation": "The second is to show one's concern for it — as in the hungry man likening a face like the full moon to a loaf. (Restored: the source carrie"
+    "share": 0.889,
+    "translation": "The second is to show one's concern for it — as in the hungry man likening a face like the full moon to a loaf. (Restored: the source carrie",
+    "story_vs_source": [
+     [
+      "replace",
+      "والثاني",
+      "المشبه به"
+     ]
+    ]
    },
    {
     "ch": 49,
     "s": "s21",
-    "share": 0.154,
-    "translation": "And when the joining of two things in one matter is intended, it is better to leave tashbih for the judgement of tashabuh (mutual likeness)."
+    "share": 0.923,
+    "translation": "And when the joining of two things in one matter is intended, it is better to leave tashbih for the judgement of tashabuh (mutual likeness).",
+    "story_vs_source": [
+     [
+      "replace",
+      "واذا",
+      "بالزايد فان"
+     ]
+    ]
    },
    {
     "ch": 50,
     "s": "s1",
-    "share": 0.0,
+    "share": 0.25,
     "translation": "The tashbih, with regard to its two ends, is either the likening of a single to a single, or a composite to a composite, or a single to a co"
    },
    {
     "ch": 50,
     "s": "s3",
-    "share": 0.111,
+    "share": 0.333,
     "translation": "The likening of a composite to a composite is as in Bashshar's bayt, and of a single to a composite as in the bayt of the anemone. (Restored"
    },
    {
     "ch": 50,
     "s": "s6",
-    "share": 0.0,
+    "share": 0.286,
     "translation": "And with regard to the plurality of the two ends: malfuf (wrapped), mafruq (separated), taswiya (equalising) and jam (gathering). (Restored:"
    },
    {
@@ -6811,25 +6796,19 @@
    {
     "ch": 50,
     "s": "s9",
-    "share": 0.222,
+    "share": 0.333,
     "translation": "The mafruq is that in which each mushabbah is mentioned together with its own mushabbah bihi. (Restored: the source carries this step only i"
    },
    {
     "ch": 50,
     "s": "s11",
-    "share": 0.25,
+    "share": 0.375,
     "translation": "The taswiya is that in which the mushabbah is plural but not the mushabbah bihi. (Restored: the source carries this step only in Turkish.)"
    },
    {
     "ch": 50,
-    "s": "s12",
-    "share": 0.5,
-    "translation": "«The beloved's temple-lock and my state, both of them, are like the nights; • and his teeth, in clearness, and my tears are like the pearls."
-   },
-   {
-    "ch": 50,
     "s": "s13",
-    "share": 0.25,
+    "share": 0.375,
     "translation": "The jam is that in which the mushabbah bihi is plural but not the mushabbah. (Restored: the source carries this step only in Turkish.)"
    },
    {
@@ -6841,7 +6820,7 @@
    {
     "ch": 50,
     "s": "s16",
-    "share": 0.2,
+    "share": 0.3,
     "translation": "The tamthil is that whose wajh is drawn from several things — as in likening the Pleiades to a cluster of white grapes. (Restored: the sourc"
    },
    {
@@ -6859,151 +6838,166 @@
    {
     "ch": 50,
     "s": "s20",
-    "share": 0.0,
-    "translation": "The near-and-hackneyed is that in which one passes from the mushabbah to the mushabbah bihi without scrutiny, because its wajh shows at firs"
+    "share": 0.944,
+    "translation": "The near-and-hackneyed is that in which one passes from the mushabbah to the mushabbah bihi without scrutiny, because its wajh shows at firs",
+    "story_vs_source": [
+     [
+      "replace",
+      "تدقق",
+      "تدقيق نظر"
+     ]
+    ]
    },
    {
     "ch": 50,
     "s": "s21",
-    "share": 0.0,
+    "share": 0.222,
     "translation": "The far-and-rare is the opposite — as in likening the sun to a mirror in the hand of the palsied. (Restored: the source carries this step on"
    },
    {
     "ch": 50,
     "s": "s22",
-    "share": 0.0,
+    "share": 0.167,
     "translation": "And with regard to the adat: either muakkad — that whose adat is dropped — or mursal, which is the opposite. (Restored: the source carries t"
    },
    {
     "ch": 50,
     "s": "s25",
-    "share": 0.05,
+    "share": 0.2,
     "translation": "The highest rank of the tashbih in strength of exaggeration is that in which the adat and the wajh are dropped; then that in which one of th"
    },
    {
     "ch": 51,
-    "s": "s1",
-    "share": 0.0,
-    "translation": "The haqiqa is the word used in what it was coined for, in the convention of the speakers. (Restored: the source carries this step only in Tu"
-   },
-   {
-    "ch": 51,
     "s": "s2",
-    "share": 0.0,
-    "translation": "And the majaz is the word used in other than what it was coined for, in a way that is sound, together with a clue that the literal is not me"
+    "share": 0.933,
+    "translation": "And the majaz is the word used in other than what it was coined for, in a way that is sound, together with a clue that the literal is not me",
+    "story_vs_source": [
+     [
+      "replace",
+      "والمجاز",
+      "المفرد فهو"
+     ]
+    ]
    },
    {
     "ch": 51,
     "s": "s3",
-    "share": 0.0,
+    "share": 0.167,
     "translation": "So the ʿalaqa keeps out the mistake, and the qarina keeps out the kinaya. (Restored: the source carries this step only in Turkish.)"
    },
    {
     "ch": 51,
     "s": "s4",
-    "share": 0.0,
+    "share": 0.3,
     "translation": "And each of the two is linguistic, or legal, or customary — particular or general. (Restored: the source carries this step only in Turkish.)"
    },
    {
     "ch": 51,
     "s": "s5",
-    "share": 0.143,
+    "share": 0.429,
     "translation": "As the lion for the beast and for the brave man; and the salat for supplication and for the worship. (Restored: the source carries this step"
    },
    {
     "ch": 51,
     "s": "s6",
-    "share": 0.0,
+    "share": 0.3,
     "translation": "The single-word majaz: if the relation is other than likeness, it is mursal; otherwise it is an istiʿara. (Restored: the source carries this"
    },
    {
     "ch": 51,
     "s": "s7",
-    "share": 0.111,
+    "share": 0.222,
     "translation": "And the istiʿara may be qualified as tahqiqiyya, because its meaning is realised — by sense or by reason. (Restored: the source carries this"
    },
    {
     "ch": 51,
     "s": "s10",
-    "share": 0.111,
+    "share": 0.222,
     "translation": "The arkan of the istiʿara are four: that from which it is borrowed, that for which it is borrowed, the borrowed word, and the borrower. (Res"
    },
    {
     "ch": 51,
     "s": "s11",
-    "share": 0.0,
+    "share": 0.375,
     "translation": "The mursal is like «hand» for a favour and for power, and «rawiya» for the water-skin. (Restored: the source carries this step only in Turki"
    },
    {
     "ch": 51,
     "s": "s12",
-    "share": 0.0,
+    "share": 0.615,
     "translation": "And of it: naming a thing by the name of its part, like «eye» for the scout; and by the name of its whole, like «fingers» for the fingertips"
    },
    {
     "ch": 51,
     "s": "s13",
-    "share": 0.2,
+    "share": 0.4,
     "translation": "And by the name of its cause, as in their saying: «We grazed the rain.» (Restored: the source carries this step only in Turkish.)"
    },
    {
     "ch": 51,
     "s": "s14",
-    "share": 0.0,
+    "share": 0.167,
     "translation": "And by the name of its effect, as in their saying: «The sky rained plants.» (Restored: the source carries this step only in Turkish.)"
    },
    {
     "ch": 51,
     "s": "s15",
-    "share": 0.222,
+    "share": 0.333,
     "translation": "And by the name of what it was, as in His saying: «And give the orphans their property.» (4:2) (Restored: the source carries this step only "
    },
    {
     "ch": 51,
     "s": "s16",
-    "share": 0.2,
+    "share": 0.4,
     "translation": "And by the name of what it will become, as in His saying: «I see myself pressing wine.» (12:36) (Restored: the source carries this step only"
    },
    {
     "ch": 51,
     "s": "s17",
-    "share": 0.167,
-    "translation": "And by the name of its place, as in His saying: «Then let him call his assembly.» (96:17) (Restored: the source carries this step only in Tu"
+    "share": 0.833,
+    "translation": "And by the name of its place, as in His saying: «Then let him call his assembly.» (96:17) (Restored: the source carries this step only in Tu",
+    "story_vs_source": [
+     [
+      "replace",
+      "وباسم",
+      "الحال باسم"
+     ]
+    ]
    },
    {
     "ch": 51,
     "s": "s18",
-    "share": 0.1,
+    "share": 0.2,
     "translation": "And by the name of what dwells in it, as in His saying: «then in the mercy of God — in it they abide.» (3:107) (Restored: the source carries"
    },
    {
     "ch": 51,
     "s": "s19",
-    "share": 0.0,
+    "share": 0.3,
     "translation": "And by the name of its instrument, as in His saying: «And grant me a tongue of truth among the later ones.» (26:84) (Restored: the source ca"
    },
    {
     "ch": 51,
     "s": "s20",
-    "share": 0.0,
+    "share": 0.667,
     "translation": "And the istiʿara differs from the lie by being built on interpretation, and by the setting-up of a clue that the opposite of the surface is "
    },
    {
     "ch": 51,
     "s": "s21",
-    "share": 0.125,
+    "share": 0.75,
     "translation": "Its clue is either one thing, as in your saying: «I saw a lion shooting.» (Restored: the source carries this step only in Turkish.)"
    },
    {
     "ch": 51,
     "s": "s22",
-    "share": 0.154,
+    "share": 0.615,
     "translation": "Or more than one, as in his saying: «If you shun justice and faith, then indeed in our right hands are fires.» (Restored: the source carries"
    },
    {
     "ch": 52,
     "s": "s1",
-    "share": 0.0,
+    "share": 0.667,
     "translation": "The istiʿara, regarded by its two ends, is of two kinds: the wifaqiyya and the ʿinadiyya. (Restored: the source carries this step only in Tu"
    },
    {
@@ -7014,14 +7008,8 @@
    },
    {
     "ch": 52,
-    "s": "s3",
-    "share": 0.333,
-    "translation": "As in His saying: «Is he who was dead and We gave him life…» (6:122)"
-   },
-   {
-    "ch": 52,
     "s": "s4",
-    "share": 0.286,
+    "share": 0.429,
     "translation": "That is: «We guided him» — and guidance and giving life can be gathered in one person. (Restored: the source carries this step only in Turki"
    },
    {
@@ -7033,55 +7021,62 @@
    {
     "ch": 52,
     "s": "s6",
-    "share": 0.125,
+    "share": 0.5,
     "translation": "Such as borrowing the name of a non-existent for an existent, when there is no gain in it — as in «I saw the ʿanqa» (for a thing that does n"
    },
    {
     "ch": 52,
     "s": "s7",
-    "share": 0.0,
+    "share": 0.615,
     "translation": "Of it are the tahakkumiyya and the tamlihiyya: what is used in its opposite or its contrary, for mockery or for pleasantry. (Restored: the s"
    },
    {
     "ch": 52,
     "s": "s8",
-    "share": 0.0,
-    "translation": "The tahakkum: as in His saying: «So give them tidings of a painful punishment.» (9:34) (Restored: the source carries this step only in Turki"
+    "share": 0.833,
+    "translation": "The tahakkum: as in His saying: «So give them tidings of a painful punishment.» (9:34) (Restored: the source carries this step only in Turki",
+    "story_vs_source": [
+     [
+      "replace",
+      "فالتهكم",
+      "في التشبيه"
+     ]
+    ]
    },
    {
     "ch": 52,
     "s": "s9",
-    "share": 0.0,
+    "share": 0.571,
     "translation": "And the tamlih: as in your saying of a coward, «I saw a lion throwing» — as a pleasantry. (Restored: the source carries this step only in Tu"
    },
    {
     "ch": 52,
     "s": "s10",
-    "share": 0.0,
+    "share": 0.5,
     "translation": "And regarded by the jamiʿ, the istiʿara is either one whose jamiʿ enters the concept of the two ends, or one whose jamiʿ does not. (Restored"
    },
    {
     "ch": 52,
     "s": "s11",
-    "share": 0.0,
+    "share": 0.154,
     "translation": "The first, as in his saying ﷺ: «The best of people is a man holding the rein of his horse; whenever he hears a war-cry he flies to it.» — fl"
    },
    {
     "ch": 52,
     "s": "s12",
-    "share": 0.0,
+    "share": 0.286,
     "translation": "And the second, as courage in the borrowing of the lion for the brave man — courage enters neither the concept of the lion nor that of the m"
    },
    {
     "ch": 52,
     "s": "s13",
-    "share": 0.1,
+    "share": 0.7,
     "translation": "And it is either ʿammiyya — the commonplace, because its jamiʿ is plain, as in «I saw a lion throwing»… (Restored: the source carries this s"
    },
    {
     "ch": 52,
     "s": "s14",
-    "share": 0.133,
+    "share": 0.333,
     "translation": "…or khassiyya — the strange one, which only the few grasp; and the strangeness may lie in the likeness itself. (Restored: the source carries"
    },
    {
@@ -7100,8 +7095,15 @@
    {
     "ch": 52,
     "s": "s16",
-    "share": 0.333,
-    "translation": "And the strangeness may come from a turn worked upon a commonplace one. (Restored: the source carries this step only in Turkish.)"
+    "share": 0.833,
+    "translation": "And the strangeness may come from a turn worked upon a commonplace one. (Restored: the source carries this step only in Turkish.)",
+    "story_vs_source": [
+     [
+      "delete",
+      "الغرابه",
+      ""
+     ]
+    ]
    },
    {
     "ch": 52,
@@ -7119,49 +7121,49 @@
    {
     "ch": 52,
     "s": "s18",
-    "share": 0.25,
+    "share": 0.5,
     "translation": "And regarded by the three — the source, the receiver and the jamiʿ — the istiʿara is of six kinds. (Restored: the source carries this step o"
    },
    {
     "ch": 52,
     "s": "s19",
-    "share": 0.154,
+    "share": 0.385,
     "translation": "The first: that the three be sensory, as in His saying: «So he brought forth for them a calf — a body with a lowing.» (20:88) — the source, "
    },
    {
     "ch": 52,
     "s": "s20",
-    "share": 0.0,
+    "share": 0.231,
     "translation": "The second: the two ends sensory and the jamiʿ mental, as in His saying: «And a sign for them is the night: We strip the day from it.» (36:3"
    },
    {
     "ch": 52,
     "s": "s21",
-    "share": 0.0,
+    "share": 0.125,
     "translation": "The third: the two ends sensory and the jamiʿ of mixed kind, as in your saying «I saw a sun» of a person of radiant face and lofty rank — th"
    },
    {
     "ch": 52,
     "s": "s22",
-    "share": 0.111,
+    "share": 0.222,
     "translation": "The fourth: the three mental, as in His saying: «Who has raised us from our sleeping-place?» (36:52) — sleep, death and the hiddenness of ac"
    },
    {
     "ch": 52,
     "s": "s23",
-    "share": 0.0,
+    "share": 0.273,
     "translation": "The fifth: the source sensory and the other two mental, as in His saying: «So proclaim (shatter forth) what you are commanded.» (15:94) — sh"
    },
    {
     "ch": 52,
     "s": "s24",
-    "share": 0.0,
+    "share": 0.267,
     "translation": "The sixth: the receiver sensory and the other two mental, as in His saying: «When the water overflowed (grew insolent), We carried you in th"
    },
    {
     "ch": 53,
     "s": "s1",
-    "share": 0.167,
+    "share": 0.333,
     "translation": "And regarded by the borrowed WORD it is of two kinds: the asliyya and the tabaʿiyya. (Restored: the source carries this step only in Turkish"
    },
    {
@@ -7173,25 +7175,32 @@
    {
     "ch": 53,
     "s": "s3",
-    "share": 0.222,
+    "share": 0.333,
     "translation": "And the tabaʿiyya is that in which it is something else — as the verb, what is derived from it, and the particle. (Restored: the source carr"
    },
    {
     "ch": 53,
     "s": "s4",
-    "share": 0.083,
+    "share": 0.333,
     "translation": "So the likening, in the verb and what is derived from it, is made for the meaning of the MASDAR; and in the particle, for what its meaning H"
    },
    {
     "ch": 53,
     "s": "s5",
-    "share": 0.5,
-    "translation": "As in your saying: «The state SPOKE of such-and-such», and «the state is SPEAKING» — for «it indicated». (Restored: the source carries this "
+    "share": 0.833,
+    "translation": "As in your saying: «The state SPOKE of such-and-such», and «the state is SPEAKING» — for «it indicated». (Restored: the source carries this ",
+    "story_vs_source": [
+     [
+      "replace",
+      "كقولك",
+      "في قولنا"
+     ]
+    ]
    },
    {
     "ch": 53,
     "s": "s6",
-    "share": 0.222,
+    "share": 0.333,
     "translation": "And as in His saying: «Then the family of Pharaoh picked him up, that he might become for them an enemy and a grief» (28:8)."
    },
    {
@@ -7203,26 +7212,33 @@
    {
     "ch": 53,
     "s": "s8",
-    "share": 0.0,
+    "share": 0.5,
     "translation": "And the clue of the tabaʿiyya in the verb is either the FAʿIL — as in «the state spoke» — (Restored: the source carries this step only in Tu"
    },
    {
     "ch": 53,
     "s": "s9",
-    "share": 0.143,
+    "share": 0.429,
     "translation": "— or the MAFʿUL, as in his saying: «He KILLED miserliness and GAVE LIFE to generosity»."
    },
    {
     "ch": 53,
     "s": "s10",
-    "share": 0.071,
+    "share": 0.286,
     "translation": "— or the SECOND MAFʿUL, as in his saying: «We ENTERTAIN them with sharp spears, with which we cut • whatever every mail-maker had sewn upon "
    },
    {
     "ch": 53,
     "s": "s11",
-    "share": 0.143,
-    "translation": "— or the MAJRUR, as in His saying: «So give them glad tidings of a painful torment» (9:34)."
+    "share": 0.857,
+    "translation": "— or the MAJRUR, as in His saying: «So give them glad tidings of a painful torment» (9:34).",
+    "story_vs_source": [
+     [
+      "replace",
+      "واما",
+      "او الي"
+     ]
+    ]
    },
    {
     "ch": 53,
@@ -7233,7 +7249,7 @@
    {
     "ch": 53,
     "s": "s13",
-    "share": 0.2,
+    "share": 0.3,
     "translation": "The mutlaqa is that which is NOT joined to any quality or any branching — as in your saying: «I have a lion». (Restored: the source carries "
    },
    {
@@ -7245,97 +7261,139 @@
    {
     "ch": 53,
     "s": "s15",
-    "share": 0.0,
-    "translation": "As in his saying: «Abundant of CLOAK — when he smiles, laughing, • the necks of wealth fall forfeit to his laugh»."
+    "share": 0.9,
+    "translation": "As in his saying: «Abundant of CLOAK — when he smiles, laughing, • the necks of wealth fall forfeit to his laugh».",
+    "story_vs_source": [
+     [
+      "replace",
+      "كقوله",
+      "كقول كثير"
+     ]
+    ]
    },
    {
     "ch": 53,
     "s": "s16",
-    "share": 0.143,
+    "share": 0.286,
     "translation": "And the murashshaha is that which is joined to what suits the MUSTAʿAR MINHU. (Restored: the source carries this step only in Turkish.)"
    },
    {
     "ch": 53,
     "s": "s17",
-    "share": 0.2,
+    "share": 0.4,
     "translation": "As in His saying: «Those are they who BOUGHT error with guidance, so their TRADE did not PROFIT» (2:16)."
    },
    {
     "ch": 53,
     "s": "s18",
-    "share": 0.071,
-    "translation": "And the two may come together, as in Zuhayr's saying: «With a lion, bristling with arms, hurled into battle, • who has a mane, whose claws a"
-   },
-   {
-    "ch": 53,
-    "s": "s19",
-    "share": 0.0,
-    "translation": "And the tarshih is MORE ELOQUENT, because it contains the realising of the exaggeration. (Restored: the source carries this step only in Tur"
+    "share": 0.857,
+    "translation": "And the two may come together, as in Zuhayr's saying: «With a lion, bristling with arms, hurled into battle, • who has a mane, whose claws a",
+    "story_vs_source": [
+     [
+      "replace",
+      "يجتمعان كقول",
+      "يجتمع التجريد والترشيح كما في قول"
+     ]
+    ]
    },
    {
     "ch": 53,
     "s": "s20",
-    "share": 0.214,
+    "share": 0.286,
     "translation": "And its foundation is the FORGETTING of the likening — so that upon highness of rank is built what is built upon highness of place. (Restore"
    },
    {
     "ch": 53,
     "s": "s21",
-    "share": 0.0,
-    "translation": "As in his saying: «And he CLIMBS, until the ignorant one thinks • that he has some business in the sky»."
+    "share": 0.9,
+    "translation": "As in his saying: «And he CLIMBS, until the ignorant one thinks • that he has some business in the sky».",
+    "story_vs_source": [
+     [
+      "replace",
+      "كقوله",
+      "ابو تمام"
+     ]
+    ]
    },
    {
     "ch": 53,
     "s": "s22",
-    "share": 0.111,
+    "share": 0.167,
     "translation": "And speech may be built on the BRANCH while the ROOT is acknowledged, as in his saying: «She is the SUN — her dwelling is in the sky; • so c"
    },
    {
     "ch": 53,
     "s": "s23",
-    "share": 0.0,
-    "translation": "And the COMPOUND majaz is the expression used for what has been likened to its original meaning by a likening of TAMTHIL, for exaggeration. "
+    "share": 0.833,
+    "translation": "And the COMPOUND majaz is the expression used for what has been likened to its original meaning by a likening of TAMTHIL, for exaggeration. ",
+    "story_vs_source": [
+     [
+      "replace",
+      "والمجاز",
+      "واما المجاز"
+     ],
+     [
+      "replace",
+      "هو",
+      "فهو"
+     ]
+    ]
    },
    {
     "ch": 53,
     "s": "s24",
-    "share": 0.0,
+    "share": 0.2,
     "translation": "As in your saying to one who hesitates over a matter: «I see you putting one foot forward and drawing the other back». (Restored: the source"
    },
    {
     "ch": 53,
     "s": "s25",
-    "share": 0.111,
+    "share": 0.778,
     "translation": "And when its use becomes widespread it is called a PROVERB — and for that reason proverbs are not altered. (Restored: the source carries thi"
    },
    {
     "ch": 54,
     "s": "s1",
-    "share": 0.167,
-    "translation": "The likening may be HIDDEN in the mind, so that none of its arkan is spoken except the MUSHABBAH. (Restored: the source carries this step on"
-   },
-   {
-    "ch": 54,
-    "s": "s2",
-    "share": 0.111,
-    "translation": "And it is signalled by AFFIRMING for the mushabbah a thing that belongs PROPERLY to the mushabbah bihi. (Restored: the source carries this s"
+    "share": 0.917,
+    "translation": "The likening may be HIDDEN in the mind, so that none of its arkan is spoken except the MUSHABBAH. (Restored: the source carries this step on",
+    "story_vs_source": [
+     [
+      "replace",
+      "النفس",
+      "النفسن"
+     ]
+    ]
    },
    {
     "ch": 54,
     "s": "s3",
-    "share": 0.0,
-    "translation": "So the likening is called an ISTIʿARA BY KINAYA, or one KEPT HIDDEN; and the affirming of that thing, an istiʿara TAKHYILIYYA. (Restored: th"
+    "share": 0.917,
+    "translation": "So the likening is called an ISTIʿARA BY KINAYA, or one KEPT HIDDEN; and the affirming of that thing, an istiʿara TAKHYILIYYA. (Restored: th",
+    "story_vs_source": [
+     [
+      "replace",
+      "عنها",
+      "منها"
+     ]
+    ]
    },
    {
     "ch": 54,
     "s": "s4",
-    "share": 0.0,
-    "translation": "As in the Hudhali's saying: «And when DEATH has fastened its CLAWS, • you find every amulet of no avail»."
+    "share": 0.909,
+    "translation": "As in the Hudhali's saying: «And when DEATH has fastened its CLAWS, • you find every amulet of no avail».",
+    "story_vs_source": [
+     [
+      "replace",
+      "كقول",
+      "ابي ذويب"
+     ]
+    ]
    },
    {
     "ch": 54,
     "s": "s5",
-    "share": 0.154,
+    "share": 0.462,
     "translation": "He likened death to a beast of prey in the snatching of lives, and affirmed for it the CLAWS, by which the beast's preying is complete. (Res"
    },
    {
@@ -7354,8 +7412,15 @@
    {
     "ch": 54,
     "s": "s7",
-    "share": 0.154,
-    "translation": "He likened the state to a speaking human in indicating, and affirmed for it the TONGUE, on which indicating stands. (Restored: the source ca"
+    "share": 0.923,
+    "translation": "He likened the state to a speaking human in indicating, and affirmed for it the TONGUE, on which indicating stands. (Restored: the source ca",
+    "story_vs_source": [
+     [
+      "replace",
+      "واثبت",
+      "فاثبت"
+     ]
+    ]
    },
    {
     "ch": 54,
@@ -7373,13 +7438,13 @@
    {
     "ch": 54,
     "s": "s9",
-    "share": 0.091,
+    "share": 0.545,
     "translation": "He likened youth to one of the directions of travel, as the pilgrimage, and affirmed for it the horses and the riding-camels. (Restored: the"
    },
    {
     "ch": 54,
     "s": "s10",
-    "share": 0.1,
+    "share": 0.2,
     "translation": "And it may be that by the two are meant the POWERS the soul obtains — so that the istiʿara is a TAHQIQIYYA. (Restored: the source carries th"
    },
    {
@@ -7398,31 +7463,31 @@
    {
     "ch": 54,
     "s": "s12",
-    "share": 0.0,
+    "share": 0.125,
     "translation": "And with Sakkaki the istiʿara is DECLARED (musarraha) or HIDDEN (makniyya); and the declared is tahqiqiyya or takhyiliyya. (Restored: the so"
    },
    {
     "ch": 54,
     "s": "s13",
-    "share": 0.0,
+    "share": 0.333,
     "translation": "And he made the tamthil a kind of the tahqiqiyya; and it was answered that the tamthil REQUIRES COMPOSITION. (Restored: the source carries t"
    },
    {
     "ch": 54,
     "s": "s14",
-    "share": 0.0,
+    "share": 0.5,
     "translation": "And he explained the takhyiliyya as that whose meaning has NO REALITY, neither by sense nor by reason — like the word «claws» in the Hudhali"
    },
    {
     "ch": 54,
     "s": "s15",
-    "share": 0.105,
+    "share": 0.316,
     "translation": "And he made the word of the mushabbah, in the makniyya, USED FOR the mushabbah bihi — the clue being the annexing of the claws; and it was a"
    },
    {
     "ch": 54,
     "s": "s16",
-    "share": 0.0,
+    "share": 0.5,
     "translation": "And the BEAUTY of the tahqiqiyya and the tamthiliyya lies in observing the aspects of a good likening, and in that no SCENT of the likening "
    },
    {
@@ -7434,13 +7499,13 @@
    {
     "ch": 54,
     "s": "s18",
-    "share": 0.455,
+    "share": 0.727,
     "translation": "And as in your saying: «I saw a hundred camels, in which you find no one fit to ride» — while you mean PEOPLE. (Restored: the source carries"
    },
    {
     "ch": 54,
     "s": "s19",
-    "share": 0.182,
+    "share": 0.273,
     "translation": "And it is drawn from his ﷺ saying: «People are like a hundred camels: you find among them hardly one fit to ride»."
    },
    {
@@ -7452,13 +7517,13 @@
    {
     "ch": 55,
     "s": "s2",
-    "share": 0.25,
+    "share": 0.75,
     "translation": "As in His saying, exalted is He: «And your Lord CAME» (89:22) — that is, the command of your Lord."
    },
    {
     "ch": 55,
     "s": "s3",
-    "share": 0.25,
+    "share": 0.5,
     "translation": "And His saying: «And ASK THE TOWN» (12:82) — that is, the people of the town."
    },
    {
@@ -7470,199 +7535,234 @@
    {
     "ch": 55,
     "s": "s5",
-    "share": 0.2,
+    "share": 0.4,
     "translation": "And His saying: «There is nothing LIKE HIS LIKE» (42:11) — that is, nothing like Him."
    },
    {
     "ch": 55,
     "s": "s6",
-    "share": 0.0,
+    "share": 0.167,
     "translation": "The KAF was added, so the i'rab of «مِثْل» changed from nasb to jarr; this is called a majaz BY ADDITION. (Restored: the source carries this"
    },
    {
     "ch": 55,
     "s": "s7",
-    "share": 0.1,
-    "translation": "The KINAYA is a word by which the ENTAILMENT of its meaning is intended, while intending the meaning itself along with it remains permitted."
+    "share": 0.8,
+    "translation": "The KINAYA is a word by which the ENTAILMENT of its meaning is intended, while intending the meaning itself along with it remains permitted.",
+    "story_vs_source": [
+     [
+      "replace",
+      "ارادته معه",
+      "اراده معناه حينيذ"
+     ]
+    ]
    },
    {
     "ch": 55,
     "s": "s8",
-    "share": 0.167,
+    "share": 0.25,
     "translation": "So it is plain that it differs from the MAJAZ in that intending the meaning is permitted along with intending its entailment. (Restored: the"
    },
    {
     "ch": 55,
     "s": "s9",
-    "share": 0.0,
+    "share": 0.538,
     "translation": "And SAKKAKI told the two apart by this: in the kinaya the passage is FROM THE ENTAILMENT, and in the majaz FROM THE ENTAILER. (Restored: the"
    },
    {
     "ch": 55,
     "s": "s10",
-    "share": 0.071,
+    "share": 0.286,
     "translation": "And it was answered: as long as the entailment is not itself an entailer, no passage is made from it; so the passage is from the entailer in"
    },
    {
     "ch": 56,
     "s": "s1",
-    "share": 0.2,
-    "translation": "It is of three kinds. The FIRST: that by which something OTHER than a quality or an attribution is sought. (Restored: the source carries thi"
+    "share": 0.8,
+    "translation": "It is of three kinds. The FIRST: that by which something OTHER than a quality or an attribution is sought. (Restored: the source carries thi",
+    "story_vs_source": [
+     [
+      "replace",
+      "وهي",
+      "ثم الكنايه"
+     ],
+     [
+      "replace",
+      "الاولي",
+      "لان"
+     ]
+    ]
    },
    {
     "ch": 56,
     "s": "s2",
-    "share": 0.2,
+    "share": 0.3,
     "translation": "Of it there is what is ONE meaning, as in the saying of ʿAmr b. Maʿdikarib: (Restored: the source carries this step only in Turkish.)"
    },
    {
     "ch": 56,
     "s": "s4",
-    "share": 0.143,
+    "share": 0.214,
     "translation": "And of it there is what is a SUM of meanings, as in our saying, as a kinaya for the human being: «a living thing, upright of stature, broad "
    },
    {
     "ch": 56,
     "s": "s5",
-    "share": 0.0,
+    "share": 0.25,
     "translation": "Its condition is that it be PROPER to the thing hinted at. (Restored: the source carries this step only in Turkish.)"
    },
    {
     "ch": 56,
     "s": "s6",
-    "share": 0.0,
+    "share": 0.75,
     "translation": "The SECOND: that by which a QUALITY is sought. (Restored: the source carries this step only in Turkish.)"
    },
    {
     "ch": 56,
     "s": "s7",
-    "share": 0.1,
+    "share": 0.6,
     "translation": "It is either NEAR, if the passage is without a go-between — and then either PLAIN, as in their saying, as a kinaya for tallness: «long is hi"
    },
    {
     "ch": 56,
     "s": "s8",
-    "share": 0.0,
+    "share": 0.25,
     "translation": "and the second is MORE SPECIFIC, because it contains the pronoun. (Restored: the source carries this step only in Turkish.)"
    },
    {
     "ch": 56,
-    "s": "s9",
-    "share": 0.375,
-    "translation": "Or HIDDEN, as in their saying, as a kinaya for the dull-witted: «broad of nape». (Restored: the source carries this step only in Turkish.)"
-   },
-   {
-    "ch": 56,
     "s": "s10",
-    "share": 0.231,
+    "share": 0.308,
     "translation": "Or it is FAR, if the passage is by a go-between, as in their saying, as a kinaya for the hospitable man: «much of ash». (Restored: the sourc"
    },
    {
     "ch": 56,
     "s": "s11",
-    "share": 0.04,
+    "share": 0.2,
     "translation": "For the mind passes from the abundance of ash to the abundance of burnt firewood, then to the abundance of cooking, then to the abundance of"
    },
    {
     "ch": 56,
-    "s": "s12",
-    "share": 0.0,
-    "translation": "The THIRD: that by which an ATTRIBUTION is sought, as in the saying of Ziyad al-Aʿjam: (Restored: the source carries this step only in Turki"
-   },
-   {
-    "ch": 56,
     "s": "s14",
-    "share": 0.091,
+    "share": 0.318,
     "translation": "For he meant to affirm that these qualities are PROPER to him; so he left the plain statement — «he is proper to them» — for the kinaya, by "
    },
    {
     "ch": 56,
     "s": "s15",
-    "share": 0.125,
-    "translation": "And like it is their saying: «GLORY is between his two garments», and «GENEROSITY is between his two cloaks». (Restored: the source carries "
+    "share": 0.875,
+    "translation": "And like it is their saying: «GLORY is between his two garments», and «GENEROSITY is between his two cloaks». (Restored: the source carries ",
+    "story_vs_source": [
+     [
+      "replace",
+      "ومثله",
+      "الكنايه ونظيره"
+     ]
+    ]
    },
    {
     "ch": 56,
     "s": "s16",
-    "share": 0.167,
+    "share": 0.25,
     "translation": "And in the second and the third kinds the described thing is SOMETIMES NOT MENTIONED — as in his saying ﷺ, as a taʿrid at one who harms the "
    },
    {
     "ch": 56,
     "s": "s18",
-    "share": 0.0,
-    "translation": "Sakkaki divided the kinaya into TAʿRID, TALWIH, RAMZ, IMAʾ and ISHARA. (Restored: the source carries this step only in Turkish.)"
+    "share": 0.889,
+    "translation": "Sakkaki divided the kinaya into TAʿRID, TALWIH, RAMZ, IMAʾ and ISHARA. (Restored: the source carries this step only in Turkish.)",
+    "story_vs_source": [
+     [
+      "replace",
+      "وقسم",
+      "والاشاره وقال"
+     ]
+    ]
    },
    {
     "ch": 56,
     "s": "s19",
-    "share": 0.0,
+    "share": 0.235,
     "translation": "The fitting name for the INCIDENTAL kinaya is taʿrid; for the others — if the go-betweens are many, talwih; if few, with hiddenness, ramz; a"
    },
    {
     "ch": 56,
     "s": "s20",
-    "share": 0.167,
+    "share": 0.5,
     "translation": "The taʿrid may sometimes be a MAJAZ, as in your saying «You have hurt me, so you shall know», meaning a person beside the one addressed, and"
    },
    {
     "ch": 56,
     "s": "s21",
-    "share": 0.2,
+    "share": 0.5,
     "translation": "And if you mean them both, it is a KINAYA; and in both cases a clue is indispensable. (Restored: the source carries this step only in Turkis"
    },
    {
     "ch": 57,
     "s": "s1",
-    "share": 0.182,
+    "share": 0.727,
     "translation": "A section. The masters of eloquence agreed that the MAJAZ and the KINAYA are more eloquent than the plain word and the plain statement. (Res"
    },
    {
     "ch": 57,
     "s": "s2",
-    "share": 0.222,
+    "share": 0.556,
     "translation": "And that the ISTIʿARA is more eloquent than the TASHBIH, because it is a kind of majaz. (Restored: the source carries this step only in Turk"
    },
    {
     "ch": 57,
     "s": "s3",
-    "share": 0.091,
+    "share": 0.727,
     "translation": "Because in both the passage is from the entailer to the entailment, and so it is LIKE CLAIMING A THING WITH ITS PROOF. (Restored: the source"
    },
    {
     "ch": 57,
     "s": "s4",
-    "share": 0.0,
-    "translation": "THE THIRD ART: the science of the BADIʿ. It is a science by which are known the ways of BEAUTIFYING speech, after the fitting of the words t"
+    "share": 0.812,
+    "translation": "THE THIRD ART: the science of the BADIʿ. It is a science by which are known the ways of BEAUTIFYING speech, after the fitting of the words t",
+    "story_vs_source": [
+     [
+      "replace",
+      "المطابقه ووضوح الدلاله",
+      "تطبيقه علي مقتضي"
+     ]
+    ]
    },
    {
     "ch": 57,
     "s": "s5",
-    "share": 0.25,
+    "share": 0.5,
     "translation": "They are of two sorts: of the MEANING and of the WORDING. (Restored: the source carries this step only in Turkish.)"
    },
    {
     "ch": 57,
     "s": "s6",
-    "share": 0.125,
+    "share": 0.75,
     "translation": "As for the meaning-figures, among them is the MUTABAQA: the gathering of two contraries — two opposed meanings — in one sentence; it is also"
    },
    {
     "ch": 57,
     "s": "s7",
-    "share": 0.0,
-    "translation": "It comes with two words of one kind — two nouns, such as: «And you would think them AWAKE, while they are ASLEEP» (18:18). (Restored: the so"
+    "share": 0.909,
+    "translation": "It comes with two words of one kind — two nouns, such as: «And you would think them AWAKE, while they are ASLEEP» (18:18). (Restored: the so",
+    "story_vs_source": [
+     [
+      "replace",
+      "نحو",
+      "كقوله تعالي"
+     ]
+    ]
    },
    {
     "ch": 57,
     "s": "s8",
-    "share": 0.2,
+    "share": 0.4,
     "translation": "Or two verbs, such as: «He GIVES LIFE and CAUSES DEATH» (2:258). (Restored: the source carries this step only in Turkish.)"
    },
    {
     "ch": 57,
     "s": "s9",
-    "share": 0.222,
+    "share": 0.333,
     "translation": "Or two particles, such as: «FOR it is what it earned, and AGAINST it is what it deserved» (2:286). (Restored: the source carries this step o"
    },
    {
@@ -7674,79 +7774,115 @@
    {
     "ch": 57,
     "s": "s11",
-    "share": 0.125,
+    "share": 0.375,
     "translation": "It is of two kinds: the tibaq OF AFFIRMATION, as in what has passed, and the tibaq OF NEGATION. (Restored: the source carries this step only"
    },
    {
     "ch": 57,
     "s": "s12",
-    "share": 0.182,
-    "translation": "Such as: «…but most people DO NOT KNOW. They KNOW an outward part of the life of this world» (30:6-7). (Restored: the source carries this st"
+    "share": 0.909,
+    "translation": "Such as: «…but most people DO NOT KNOW. They KNOW an outward part of the life of this world» (30:6-7). (Restored: the source carries this st",
+    "story_vs_source": [
+     [
+      "replace",
+      "نحو",
+      "كقوله تعالي"
+     ]
+    ]
    },
    {
     "ch": 57,
     "s": "s13",
-    "share": 0.2,
-    "translation": "And such as: «So DO NOT FEAR the people, but FEAR ME» (5:44). (Restored: the source carries this step only in Turkish.)"
+    "share": 0.8,
+    "translation": "And such as: «So DO NOT FEAR the people, but FEAR ME» (5:44). (Restored: the source carries this step only in Turkish.)",
+    "story_vs_source": [
+     [
+      "replace",
+      "ونحو",
+      "الروم وقوله"
+     ]
+    ]
    },
    {
     "ch": 58,
     "s": "s1",
-    "share": 0.0,
+    "share": 0.667,
     "translation": "Among them is the MUQABALA: that two agreeing meanings, or more, are brought, and then what COUNTERS them, IN ORDER. (Restored: the source c"
    },
    {
     "ch": 58,
     "s": "s2",
-    "share": 0.167,
-    "translation": "The example of two: «So let them LAUGH a LITTLE and WEEP MUCH» (9:82). (Restored: the source carries this step only in Turkish.)"
+    "share": 0.833,
+    "translation": "The example of two: «So let them LAUGH a LITTLE and WEEP MUCH» (9:82). (Restored: the source carries this step only in Turkish.)",
+    "story_vs_source": [
+     [
+      "replace",
+      "الاثنين",
+      "مقابله اثنين باثنين قوله تعالي"
+     ]
+    ]
    },
    {
     "ch": 58,
     "s": "s3",
-    "share": 0.067,
-    "translation": "And of three, the verse of Abu Dulama: «How FINE are RELIGION and this WORLD when they are joined — and how UGLY are UNBELIEF and BANKRUPTCY"
+    "share": 0.933,
+    "translation": "And of three, the verse of Abu Dulama: «How FINE are RELIGION and this WORLD when they are joined — and how UGLY are UNBELIEF and BANKRUPTCY",
+    "story_vs_source": [
+     [
+      "replace",
+      "الثلاثه",
+      "مقابله ثلاثه بثلاثه"
+     ]
+    ]
    },
    {
     "ch": 58,
     "s": "s4",
-    "share": 0.0,
-    "translation": "And of four: «As for him who GIVES and is GOD-FEARING and AFFIRMS the best — We shall ease him to EASE; and as for him who WITHHOLDS and thi"
+    "share": 0.944,
+    "translation": "And of four: «As for him who GIVES and is GOD-FEARING and AFFIRMS the best — We shall ease him to EASE; and as for him who WITHHOLDS and thi",
+    "story_vs_source": [
+     [
+      "replace",
+      "الاربعه",
+      "مقابله اربعه باربعه قوله تعالي"
+     ]
+    ]
    },
    {
     "ch": 58,
     "s": "s5",
-    "share": 0.0,
+    "share": 0.273,
     "translation": "Al-Sakkaki ADDED to it: that when a thing is made a CONDITION here, its CONTRARY is made the condition there. (Restored: the source carries "
    },
    {
     "ch": 58,
     "s": "s6",
-    "share": 0.1,
+    "share": 0.15,
     "translation": "As in the aya: since EASING was made shared among GIVING, FEARING and AFFIRMING, its contrary, HARDENING, was made shared among their contra"
    },
    {
     "ch": 58,
     "s": "s7",
-    "share": 0.231,
+    "share": 0.538,
     "translation": "Among them is MURAʿAT AL-NAZIR: the gathering of a thing and what SUITS it — not by contrariety; it is also called the TANASUB and the TAWFI"
    },
    {
     "ch": 58,
-    "s": "s8",
-    "share": 0.25,
-    "translation": "Such as: «The SUN and the MOON are by reckoning» (55:5). (Restored: the source carries this step only in Turkish.)"
-   },
-   {
-    "ch": 58,
     "s": "s9",
-    "share": 0.0,
-    "translation": "And the verse of al-Buhturi: «…like BOWS bent back — nay, like ARROWS trimmed — nay, like BOWSTRINGS». (Restored: the source carries this st"
+    "share": 0.889,
+    "translation": "And the verse of al-Buhturi: «…like BOWS bent back — nay, like ARROWS trimmed — nay, like BOWSTRINGS». (Restored: the source carries this st",
+    "story_vs_source": [
+     [
+      "replace",
+      "الاسهم",
+      "الاس هم"
+     ]
+    ]
    },
    {
     "ch": 58,
     "s": "s10",
-    "share": 0.133,
+    "share": 0.267,
     "translation": "And of it is what some call TASHABUH AL-ATRAF: that speech be CLOSED with what SUITS its OPENING in meaning. (Restored: the source carries t"
    },
    {
@@ -7758,25 +7894,19 @@
    {
     "ch": 58,
     "s": "s12",
-    "share": 0.062,
+    "share": 0.188,
     "translation": "And joined to it is what is called IHAM AL-TANASUB: the gathering of a thing and what suits it in ONE OF ITS TWO SENSES, not the sense that "
    },
    {
     "ch": 58,
-    "s": "s13",
-    "share": 0.286,
-    "translation": "Such as: «The SUN and the MOON are by reckoning, and the HERB and the TREE bow down» (55:5-6) — «the herb» (النَّجْم) suits the sun and the "
-   },
-   {
-    "ch": 58,
     "s": "s14",
-    "share": 0.053,
+    "share": 0.105,
     "translation": "In the first two there is muraʿat al-nazir IN TRUTH; in the third it is JOINED to it — for «the herb» here is the plant, and only in the sen"
    },
    {
     "ch": 59,
     "s": "s1",
-    "share": 0.0,
+    "share": 0.75,
     "translation": "Among them is the IRSAD, which some call the TASHIM: that before the CLOSE of the prose-clause or the verse there be set what POINTS TO IT, "
    },
    {
@@ -7794,8 +7924,15 @@
    {
     "ch": 59,
     "s": "s4",
-    "share": 0.0,
-    "translation": "Among them is the MUSHAKALA: the mention of a thing by the WORD OF ANOTHER, because it falls in that other's COMPANY — in fact, or in estima"
+    "share": 0.923,
+    "translation": "Among them is the MUSHAKALA: the mention of a thing by the WORD OF ANOTHER, because it falls in that other's COMPANY — in fact, or in estima",
+    "story_vs_source": [
+     [
+      "replace",
+      "ومنها",
+      "حرمته بحرام المشاكله ومنه"
+     ]
+    ]
    },
    {
     "ch": 59,
@@ -7829,73 +7966,93 @@
    {
     "ch": 59,
     "s": "s7",
-    "share": 0.091,
+    "share": 0.182,
     "translation": "And the example of the estimated: «the DYE of God» (2:138) — that is, God's PURIFYING; for faith purifies souls. (Restored: the source carri"
    },
    {
     "ch": 59,
     "s": "s8",
-    "share": 0.105,
+    "share": 0.158,
     "translation": "The origin of it: the Christians used to dip their children in a yellow water they called the BAPTISM and say «it is a purification for them"
    },
    {
     "ch": 59,
     "s": "s9",
-    "share": 0.0,
+    "share": 0.529,
     "translation": "Among them is the MUZAWAJA: that in the CONDITION and its ANSWER two meanings be PAIRED — one consequence following each. (Restored: the sou"
    },
    {
     "ch": 59,
     "s": "s10",
-    "share": 0.0,
-    "translation": "As al-Buhturi says: «Whenever the REPROACHER reproached and passion PERSISTED in me, she LISTENED to the SLANDERER and estrangement PERSISTE"
+    "share": 0.933,
+    "translation": "As al-Buhturi says: «Whenever the REPROACHER reproached and passion PERSISTED in me, she LISTENED to the SLANDERER and estrangement PERSISTE",
+    "story_vs_source": [
+     [
+      "replace",
+      "الواشي",
+      "الوشي"
+     ]
+    ]
    },
    {
     "ch": 59,
     "s": "s11",
-    "share": 0.0,
-    "translation": "Among them is the ʿAKS: that a part of the speech be put FIRST, then put LAST; and it falls in several shapes. (Restored: the source carries"
+    "share": 0.923,
+    "translation": "Among them is the ʿAKS: that a part of the speech be put FIRST, then put LAST; and it falls in several shapes. (Restored: the source carries",
+    "story_vs_source": [
+     [
+      "replace",
+      "ومنها",
+      "ففاضت دموعها"
+     ]
+    ]
    },
    {
     "ch": 59,
     "s": "s12",
-    "share": 0.133,
+    "share": 0.2,
     "translation": "One: that it fall between one of a sentence's two ends and what is annexed to it — such as: «the HABITS of the MASTERS are the MASTERS of HA"
    },
    {
     "ch": 59,
     "s": "s13",
-    "share": 0.176,
+    "share": 0.235,
     "translation": "And: that it fall between the two dependents of two verbs in two sentences — such as: «He brings the LIVING out of the DEAD and brings the D"
    },
    {
     "ch": 59,
     "s": "s14",
-    "share": 0.176,
+    "share": 0.235,
     "translation": "And: that it fall between two words at the two ends of two sentences — such as: «THEY (the women) are not lawful for THEM, nor are THEY (the"
    },
    {
     "ch": 60,
     "s": "s1",
-    "share": 0.0,
+    "share": 0.667,
     "translation": "Among them is the RUJUʿ: the RETURN to the preceding speech by RETRACTING it, for a point. (Restored: the source carries this step only in T"
    },
    {
     "ch": 60,
-    "s": "s2",
-    "share": 0.083,
-    "translation": "As Zuhayr says: «Stand by the dwellings that time has NOT EFFACED — YES IT HAS, and the winds and the steady rains have changed them». (Rest"
-   },
-   {
-    "ch": 60,
     "s": "s3",
-    "share": 0.071,
-    "translation": "Among them is the TAWRIYA, also called the IHAM: that a word with TWO SENSES, a NEAR and a FAR, be used, and the FAR one meant. (Restored: t"
+    "share": 0.857,
+    "translation": "Among them is the TAWRIYA, also called the IHAM: that a word with TWO SENSES, a NEAR and a FAR, be used, and the FAR one meant. (Restored: t",
+    "story_vs_source": [
+     [
+      "replace",
+      "ومنها",
+      "الايهام ومنه"
+     ],
+     [
+      "replace",
+      "وهي",
+      "ايضا وهو"
+     ]
+    ]
    },
    {
     "ch": 60,
     "s": "s4",
-    "share": 0.111,
+    "share": 0.556,
     "translation": "It is of two kinds: the BARE (mujarrada), which is joined with nothing that suits the near sense; and the FURNISHED (murashshaha), which is "
    },
    {
@@ -7914,38 +8071,74 @@
    {
     "ch": 60,
     "s": "s6",
-    "share": 0.0,
+    "share": 0.2,
     "translation": "And the example of the furnished: «And the heaven — We BUILT it with HANDS» (51:47) — the near sense of أَيْد «hands», the far sense «streng"
    },
    {
     "ch": 60,
     "s": "s7",
-    "share": 0.0,
-    "translation": "Among them is the ISTIKHDAM: that by a word with two senses ONE be meant, then by its PRONOUN the OTHER; or that by one of its two pronouns "
+    "share": 0.85,
+    "translation": "Among them is the ISTIKHDAM: that by a word with two senses ONE be meant, then by its PRONOUN the OTHER; or that by one of its two pronouns ",
+    "story_vs_source": [
+     [
+      "replace",
+      "ومنها",
+      "من التوريه الاستخدام ومنه"
+     ],
+     [
+      "insert",
+      "",
+      "معناه"
+     ],
+     [
+      "replace",
+      "ثم بالاخر",
+      "وبالاخر"
+     ]
+    ]
    },
    {
     "ch": 60,
     "s": "s8",
-    "share": 0.133,
+    "share": 0.2,
     "translation": "The example of the first, Muʿawiya b. Malik's: «When the SKY comes down on a people's land, we graze IT — even if they are angry»: by «sky» "
    },
    {
     "ch": 60,
     "s": "s9",
-    "share": 0.0,
+    "share": 0.231,
     "translation": "And the example of the second, al-Buhturi's: «May He water the GHADA and those who dwell in IT — though they kindled IT between my ribs»: by"
    },
    {
     "ch": 60,
     "s": "s10",
-    "share": 0.0,
-    "translation": "Among them is the LAFF WA-NASHR: the mention of SEVERAL things, in detail or in sum, then the mention of what belongs to EACH — without spec"
+    "share": 0.955,
+    "translation": "Among them is the LAFF WA-NASHR: the mention of SEVERAL things, in detail or in sum, then the mention of what belongs to EACH — without spec",
+    "story_vs_source": [
+     [
+      "replace",
+      "ومنها",
+      "شبوه الشجر اللف والنشر ومنه"
+     ]
+    ]
    },
    {
     "ch": 60,
     "s": "s11",
-    "share": 0.0,
-    "translation": "The detailed is of two kinds: ORDERED, such as: «Of His mercy He made for you the NIGHT and the DAY, that you may REST in it and SEEK of His"
+    "share": 0.8,
+    "translation": "The detailed is of two kinds: ORDERED, such as: «Of His mercy He made for you the NIGHT and the DAY, that you may REST in it and SEEK of His",
+    "story_vs_source": [
+     [
+      "replace",
+      "مرتب نحو",
+      "لان النشر اما علي ترتيب اللف كقوله تعالي"
+     ],
+     [
+      "delete",
+      "فضله",
+      ""
+     ]
+    ]
    },
    {
     "ch": 60,
@@ -7956,44 +8149,59 @@
    {
     "ch": 60,
     "s": "s13",
-    "share": 0.08,
+    "share": 0.52,
     "translation": "And the summed, such as: «They said: none shall enter the Garden but one who is a JEW or a CHRISTIAN» (2:111) — the Jews said «none but the "
    },
    {
     "ch": 61,
     "s": "s1",
-    "share": 0.0,
+    "share": 0.778,
     "translation": "Among them is the JAMʿ: to GATHER many things under ONE ruling. (Restored: the source carries this step only in Turkish.)"
    },
    {
     "ch": 61,
-    "s": "s2",
-    "share": 0.143,
-    "translation": "As He says, exalted is He: «WEALTH and SONS are the adornment of the life of this world» — two things gathered under one ruling. (Restored: "
-   },
-   {
-    "ch": 61,
     "s": "s3",
-    "share": 0.091,
-    "translation": "And Abu l-ʿAtahiya's verse: «YOUTH, IDLENESS and WEALTH • are a ruin for a man — and what a ruin!» — three things gathered under one ruling."
+    "share": 0.818,
+    "translation": "And Abu l-ʿAtahiya's verse: «YOUTH, IDLENESS and WEALTH • are a ruin for a man — and what a ruin!» — three things gathered under one ruling.",
+    "story_vs_source": [
+     [
+      "replace",
+      "ابي العتاهيه",
+      "الشاعر"
+     ]
+    ]
    },
    {
     "ch": 61,
     "s": "s4",
-    "share": 0.071,
-    "translation": "Among them is the TAFRIQ: to strike a DIFFERENCE between two things of ONE KIND, in praise or otherwise. (Restored: the source carries this "
+    "share": 0.929,
+    "translation": "Among them is the TAFRIQ: to strike a DIFFERENCE between two things of ONE KIND, in praise or otherwise. (Restored: the source carries this ",
+    "story_vs_source": [
+     [
+      "replace",
+      "ومنها",
+      "اسحاق والقمر التفريق ومنه"
+     ]
+    ]
    },
    {
     "ch": 61,
     "s": "s5",
-    "share": 0.0,
+    "share": 0.182,
     "translation": "As Rashid al-Din al-Watwat says: «The bounty of the CLOUD in spring-time • is NOT like the bounty of the PRINCE on a day of giving». (Restor"
    },
    {
     "ch": 61,
     "s": "s7",
-    "share": 0.167,
-    "translation": "Among them is the TAQSIM: to NAME many things, then to ADD to each what belongs to it, one by one. (Restored: the source carries this step o"
+    "share": 0.917,
+    "translation": "Among them is the TAQSIM: to NAME many things, then to ADD to each what belongs to it, one by one. (Restored: the source carries this step o",
+    "story_vs_source": [
+     [
+      "replace",
+      "ومنها",
+      "دامع العين التقسيم ومنه"
+     ]
+    ]
    },
    {
     "ch": 61,
@@ -8016,68 +8224,99 @@
    {
     "ch": 61,
     "s": "s9",
-    "share": 0.111,
+    "share": 0.222,
     "translation": "So in the jamʿ there is a gathering under one ruling; in the tafriq a difference between two of a kind; and in the taqsim the return of each"
    },
    {
     "ch": 62,
     "s": "s1",
-    "share": 0.0,
-    "translation": "Among them is the JAMʿ WITH TAFRIQ: two things are brought into ONE meaning, and then the two SIDES of that entry are set apart. (Restored: "
+    "share": 0.929,
+    "translation": "Among them is the JAMʿ WITH TAFRIQ: two things are brought into ONE meaning, and then the two SIDES of that entry are set apart. (Restored: ",
+    "story_vs_source": [
+     [
+      "replace",
+      "ومنها",
+      "اللف والنشر الجمع مع التفريق ومنه"
+     ]
+    ]
    },
    {
     "ch": 62,
     "s": "s2",
-    "share": 0.0,
+    "share": 0.3,
     "translation": "As al-Watwat says: «Your FACE is like the fire in its LIGHT • and my HEART is like the fire in its HEAT» — two things gathered under one fir"
    },
    {
     "ch": 62,
     "s": "s3",
-    "share": 0.0,
-    "translation": "Among them is the JAMʿ WITH TAQSIM: many things are gathered under one ruling and then divided — or divided first and then gathered. (Restor"
+    "share": 0.933,
+    "translation": "Among them is the JAMʿ WITH TAQSIM: many things are gathered under one ruling and then divided — or divided first and then gathered. (Restor",
+    "story_vs_source": [
+     [
+      "replace",
+      "ومنها",
+      "مبصره الاسرا الجمع مع التقسيم ومنه"
+     ]
+    ]
    },
    {
     "ch": 62,
     "s": "s4",
-    "share": 0.0,
-    "translation": "The first, as al-Mutanabbi says: «…until he camped on the outskirts of KHARSHANA • where the ROMANS, the CROSSES and the CHURCHES are wretch"
+    "share": 0.923,
+    "translation": "The first, as al-Mutanabbi says: «…until he camped on the outskirts of KHARSHANA • where the ROMANS, the CROSSES and the CHURCHES are wretch",
+    "story_vs_source": [
+     [
+      "replace",
+      "المتنبي",
+      "ابي الطيب"
+     ]
+    ]
    },
    {
     "ch": 62,
     "s": "s6",
-    "share": 0.0,
-    "translation": "The second, as Hassan b. Thabit says: «A people who, WHEN they make war, harm their enemy, • OR when they seek the good of their followers, "
+    "share": 0.875,
+    "translation": "The second, as Hassan b. Thabit says: «A people who, WHEN they make war, harm their enemy, • OR when they seek the good of their followers, ",
+    "story_vs_source": [
+     [
+      "delete",
+      "بن ثابت",
+      ""
+     ]
+    ]
    },
    {
     "ch": 62,
     "s": "s8",
-    "share": 0.0,
-    "translation": "And among them is the JAMʿ WITH TAFRIQ AND TAQSIM together. (Restored: the source carries this step only in Turkish.)"
-   },
-   {
-    "ch": 62,
-    "s": "s9",
-    "share": 0.167,
-    "translation": "As He says, exalted is He: «The day it comes, NO SOUL shall speak save by His leave; then of them is the WRETCHED and the BLESSED» — all gat"
+    "share": 0.8,
+    "translation": "And among them is the JAMʿ WITH TAFRIQ AND TAQSIM together. (Restored: the source carries this step only in Turkish.)",
+    "story_vs_source": [
+     [
+      "replace",
+      "ومنها",
+      "اني وانكم"
+     ]
+    ]
    },
    {
     "ch": 62,
     "s": "s10",
-    "share": 0.792,
-    "translation": "«As for those who are WRETCHED, in the FIRE: theirs therein is sighing and sobbing, abiding there as long as the heavens and the earth endur"
+    "share": 0.958,
+    "translation": "«As for those who are WRETCHED, in the FIRE: theirs therein is sighing and sobbing, abiding there as long as the heavens and the earth endur",
+    "story_vs_source": [
+     [
+      "replace",
+      "السماوات",
+      "السموات"
+     ]
+    ]
    },
    {
     "ch": 62,
     "s": "s11",
-    "share": 0.889,
+    "share": 0.944,
     "translation": "«And as for those who are BLESSED, in the GARDEN, abiding there as long as the heavens and the earth endure, save what your Lord wills — a g",
     "story_vs_source": [
-     [
-      "replace",
-      "واما",
-      "لما يريدواما"
-     ],
      [
       "replace",
       "السماوات",
@@ -8088,85 +8327,126 @@
    {
     "ch": 62,
     "s": "s12",
-    "share": 0.125,
-    "translation": "The taqsim is at times applied to two other things: one of them is naming the STATES of a thing, adding to each what befits it. (Restored: t"
+    "share": 0.812,
+    "translation": "The taqsim is at times applied to two other things: one of them is naming the STATES of a thing, adding to each what befits it. (Restored: t",
+    "story_vs_source": [
+     [
+      "delete",
+      "اخرين",
+      ""
+     ],
+     [
+      "replace",
+      "ذكر",
+      "ان يذكر"
+     ],
+     [
+      "insert",
+      "",
+      "حال"
+     ],
+     [
+      "replace",
+      "به",
+      "بها كقول ابي الطيب"
+     ]
+    ]
    },
    {
     "ch": 62,
     "s": "s13",
-    "share": 0.071,
+    "share": 0.429,
     "translation": "As al-Mutanabbi says of them: «HEAVY when they meet the foe, LIGHT when called, • MANY when they charge, FEW when counted» — four states, an"
    },
    {
     "ch": 62,
-    "s": "s14",
-    "share": 0.0,
-    "translation": "And the other is the EXHAUSTING of a thing's divisions — every part named, none left out. (Restored: the source carries this step only in Tu"
-   },
-   {
-    "ch": 62,
     "s": "s15",
-    "share": 0.095,
+    "share": 0.238,
     "translation": "As He says, exalted is He: «He creates what He wills: He grants to whom He wills DAUGHTERS, and grants to whom He wills SONS, or pairs them,"
    },
    {
     "ch": 63,
     "s": "s1",
-    "share": 0.0,
-    "translation": "Among them is the TAJRID: out of a thing that has a quality, ANOTHER thing like it in that quality is drawn — for hyperbole, because the qua"
+    "share": 0.812,
+    "translation": "Among them is the TAJRID: out of a thing that has a quality, ANOTHER thing like it in that quality is drawn — for hyperbole, because the qua",
+    "story_vs_source": [
+     [
+      "replace",
+      "ومنها",
+      "غيبته المقابر التجريد ومنه"
+     ],
+     [
+      "replace",
+      "فيها",
+      "في تلك الصفه"
+     ],
+     [
+      "replace",
+      "لكمالها",
+      "في كمالها"
+     ]
+    ]
    },
    {
     "ch": 63,
     "s": "s2",
-    "share": 0.333,
+    "share": 0.5,
     "translation": "It has kinds. Of it is what comes by MIN. (Restored: the source carries this step only in Turkish.)"
    },
    {
     "ch": 63,
     "s": "s3",
-    "share": 0.667,
-    "translation": "As they say: «I have, OUT OF so-and-so, a warm friend» — his friendship is so complete that another friend, like him, is drawn out of him. ("
+    "share": 0.833,
+    "translation": "As they say: «I have, OUT OF so-and-so, a warm friend» — his friendship is so complete that another friend, like him, is drawn out of him. (",
+    "story_vs_source": [
+     [
+      "replace",
+      "كقولهم",
+      "نحو قولهم"
+     ]
+    ]
    },
    {
     "ch": 63,
     "s": "s4",
-    "share": 0.25,
+    "share": 0.5,
     "translation": "Of it is what comes by the BAʾ. (Restored: the source carries this step only in Turkish.)"
    },
    {
     "ch": 63,
     "s": "s5",
-    "share": 0.429,
-    "translation": "As they say: «If you ask so-and-so, you will surely be asking, BY HIM, the sea» — the sea is drawn out of the giver; the ba carries it. (Res"
+    "share": 0.857,
+    "translation": "As they say: «If you ask so-and-so, you will surely be asking, BY HIM, the sea» — the sea is drawn out of the giver; the ba carries it. (Res",
+    "story_vs_source": [
+     [
+      "replace",
+      "كقولهم",
+      "نحو قولهم"
+     ]
+    ]
    },
    {
     "ch": 63,
     "s": "s6",
-    "share": 0.2,
+    "share": 0.4,
     "translation": "Of it is what comes by the BAʾ OF ACCOMPANIMENT. (Restored: the source carries this step only in Turkish.)"
    },
    {
     "ch": 63,
     "s": "s7",
-    "share": 0.077,
+    "share": 0.231,
     "translation": "As Dhu l-Rumma says: «Many a wide-mouthed mare runs with me toward the crier of battle • WITH A MAILED RIDER like the tar-smeared stallion c"
    },
    {
     "ch": 63,
     "s": "s8",
-    "share": 0.25,
+    "share": 0.5,
     "translation": "Of it is what comes by FI. (Restored: the source carries this step only in Turkish.)"
    },
    {
     "ch": 63,
-    "s": "s9",
-    "share": 0.333,
-    "translation": "As He says, exalted is He: «Theirs, IN IT, is the abode of eternity» — the Fire is the abode of eternity, and yet an abode is drawn out of i"
-   },
-   {
-    "ch": 63,
     "s": "s10",
-    "share": 0.167,
+    "share": 0.333,
     "translation": "Of it is what comes with NO letter between. (Restored: the source carries this step only in Turkish.)"
    },
    {
@@ -8185,43 +8465,55 @@
    {
     "ch": 63,
     "s": "s12",
-    "share": 0.2,
+    "share": 0.4,
     "translation": "Of it is what comes BY WAY OF KINAYA. (Restored: the source carries this step only in Turkish.)"
    },
    {
     "ch": 63,
     "s": "s13",
-    "share": 0.0,
+    "share": 0.231,
     "translation": "As al-Aʿsha says: «O BEST of those who ride the mounts, and who • drinks no cup from the hand of one who is STINGY» — by kinaya he makes of "
    },
    {
     "ch": 63,
     "s": "s14",
-    "share": 0.167,
+    "share": 0.333,
     "translation": "Of it is what comes by a man ADDRESSING HIMSELF. (Restored: the source carries this step only in Turkish.)"
    },
    {
     "ch": 63,
     "s": "s15",
-    "share": 0.071,
+    "share": 0.286,
     "translation": "As al-Mutanabbi says: «No horses have YOU to give, and no wealth; • so let speech help, if fortune does not» — the poet addresses himself as"
    },
    {
     "ch": 64,
     "s": "s1",
-    "share": 0.0,
-    "translation": "Among them is the accepted MUBALAGHA: to claim, for a quality, that it reaches in strength or in weakness a degree that is IMPOSSIBLE or FAR"
+    "share": 0.875,
+    "translation": "Among them is the accepted MUBALAGHA: to claim, for a quality, that it reaches in strength or in weakness a degree that is IMPOSSIBLE or FAR",
+    "story_vs_source": [
+     [
+      "replace",
+      "ومنها",
+      "يسعد الحال"
+     ],
+     [
+      "replace",
+      "وهي",
+      "ومنه المبالغه المقبوله والمبالغه"
+     ]
+    ]
    },
    {
     "ch": 64,
     "s": "s2",
-    "share": 0.167,
+    "share": 0.333,
     "translation": "It is of three kinds: TABLIGH, IGHRAQ and GHULUWW. (Restored: the source carries this step only in Turkish.)"
    },
    {
     "ch": 64,
     "s": "s3",
-    "share": 0.0,
+    "share": 0.214,
     "translation": "The TABLIGH — when the claim is possible both in reason and in custom — as Imru' al-Qays says: «It ran down, in one course, a bull and a doe"
    },
    {
@@ -8239,38 +8531,57 @@
    {
     "ch": 64,
     "s": "s6",
-    "share": 0.222,
+    "share": 0.333,
     "translation": "The GHULUWW — when the claim is possible neither in reason nor in custom. The first two kinds are accepted. (Restored: the source carries th"
    },
    {
     "ch": 64,
     "s": "s7",
-    "share": 0.154,
-    "translation": "As Abu Nuwas says: «You so terrified the people of polytheism • that EVEN THE DROPS not yet created fear you» — possible neither in reason n"
+    "share": 0.846,
+    "translation": "As Abu Nuwas says: «You so terrified the people of polytheism • that EVEN THE DROPS not yet created fear you» — possible neither in reason n",
+    "story_vs_source": [
+     [
+      "replace",
+      "كقول",
+      "الغلو فكقول"
+     ],
+     [
+      "replace",
+      "اخفت",
+      "واخفت"
+     ]
+    ]
    },
    {
     "ch": 64,
     "s": "s8",
-    "share": 0.111,
+    "share": 0.333,
     "translation": "Some ghuluww is accepted: what a word enters that brings it NEAR to the possible. (Restored: the source carries this step only in Turkish.)"
    },
    {
     "ch": 64,
     "s": "s9",
-    "share": 0.111,
+    "share": 0.333,
     "translation": "As He says, exalted is He: «Its oil WELL-NIGH glows, though no fire has touched it» — «its oil glows» would be ghuluww; يَكَادُ brings it ne"
    },
    {
     "ch": 64,
     "s": "s10",
-    "share": 0.286,
+    "share": 0.429,
     "translation": "And of it: what carries a FINE FANCY. (Restored: the source carries this step only in Turkish.)"
    },
    {
     "ch": 64,
     "s": "s11",
-    "share": 0.091,
-    "translation": "As al-Mutanabbi says: «Their hooves knotted a dust above them; • had they sought to pace upon it, they COULD have» — a fine fancy: the ghulu"
+    "share": 0.909,
+    "translation": "As al-Mutanabbi says: «Their hooves knotted a dust above them; • had they sought to pace upon it, they COULD have» — a fine fancy: the ghulu",
+    "story_vs_source": [
+     [
+      "replace",
+      "المتنبي",
+      "ابي الطيب"
+     ]
+    ]
    },
    {
     "ch": 64,
@@ -8281,44 +8592,61 @@
    {
     "ch": 64,
     "s": "s13",
-    "share": 0.0,
+    "share": 0.769,
     "translation": "As al-Arrajani says: «IT SEEMS TO ME the stars are nailed into the dark • and my eyelids bound to them by my lashes» — a fancy, and the word"
    },
    {
     "ch": 64,
     "s": "s14",
-    "share": 0.2,
+    "share": 0.4,
     "translation": "And of it: what comes out in the manner of JEST. (Restored: the source carries this step only in Turkish.)"
    },
    {
     "ch": 64,
     "s": "s15",
-    "share": 0.0,
-    "translation": "As the poet says: «I get drunk YESTERDAY if I resolve to drink TOMORROW — • that, indeed, is a wonder» — said in jest, the mubalagha is acce"
+    "share": 0.846,
+    "translation": "As the poet says: «I get drunk YESTERDAY if I resolve to drink TOMORROW — • that, indeed, is a wonder» — said in jest, the mubalagha is acce",
+    "story_vs_source": [
+     [
+      "replace",
+      "الشاعر",
+      "الاخر"
+     ],
+     [
+      "replace",
+      "الشرب",
+      "ال شرب"
+     ]
+    ]
    },
    {
     "ch": 64,
     "s": "s16",
-    "share": 0.0,
+    "share": 0.636,
     "translation": "Among them is the MADHHAB KALAMI: to bring a proof for the claim, in the manner of the people of kalam. (Restored: the source carries this s"
    },
    {
     "ch": 64,
-    "s": "s17",
-    "share": 0.333,
-    "translation": "As He says, exalted is He: «HAD there been in them gods other than Allah, they would BOTH have gone to ruin» — the two have not gone to ruin"
-   },
-   {
-    "ch": 64,
     "s": "s18",
-    "share": 0.0,
-    "translation": "And al-Nabigha's verses (the oath): «I have SWORN, and left no doubt for your soul; • and beyond Allah a man has no recourse». (Restored: th"
-   },
-   {
-    "ch": 64,
-    "s": "s19",
-    "share": 0.1,
-    "translation": "«IF a treachery of mine has been carried to you, • then the tale-bearer who carried it is the MORE deceitful and the MORE lying». (Restored:"
+    "share": 0.833,
+    "translation": "And al-Nabigha's verses (the oath): «I have SWORN, and left no doubt for your soul; • and beyond Allah a man has no recourse». (Restored: th",
+    "story_vs_source": [
+     [
+      "replace",
+      "وقول",
+      "ومنه قول"
+     ],
+     [
+      "insert",
+      "",
+      "يعتذر الي النعمان"
+     ],
+     [
+      "replace",
+      "مذهب",
+      "مطلب لين كنت"
+     ]
+    ]
    },
    {
     "ch": 64,
@@ -8329,26 +8657,45 @@
    {
     "ch": 65,
     "s": "s1",
-    "share": 0.143,
-    "translation": "Among them is HUSN AL-TAʿLIL: that a cause be claimed for a quality — a cause that suits it by a FINE consideration which is not the real on"
+    "share": 0.929,
+    "translation": "Among them is HUSN AL-TAʿLIL: that a cause be claimed for a quality — a cause that suits it by a FINE consideration which is not the real on",
+    "story_vs_source": [
+     [
+      "replace",
+      "ومنها",
+      "يعد ذنبا حسن التعليل ومنه"
+     ]
+    ]
    },
    {
     "ch": 65,
     "s": "s2",
-    "share": 0.2,
+    "share": 0.6,
     "translation": "It is of four kinds, because the quality is either FIXED, and the showing of its cause is intended; or NOT fixed, and its proving is intende"
    },
    {
     "ch": 65,
     "s": "s3",
-    "share": 0.222,
+    "share": 0.556,
     "translation": "The FIRST: either no cause for it appears in custom. (Restored: the source carries this step only in Turkish.)"
    },
    {
     "ch": 65,
     "s": "s4",
-    "share": 0.083,
-    "translation": "As Abu l-Tayyib says: «The cloud did not rival your bounty — rather • it caught a FEVER from it, and what it pours is the fever's sweat». (R"
+    "share": 0.833,
+    "translation": "As Abu l-Tayyib says: «The cloud did not rival your bounty — rather • it caught a FEVER from it, and what it pours is the fever's sweat». (R",
+    "story_vs_source": [
+     [
+      "replace",
+      "كقول",
+      "الاول فكقول"
+     ],
+     [
+      "replace",
+      "يحك",
+      "تحك"
+     ]
+    ]
    },
    {
     "ch": 65,
@@ -8372,14 +8719,8 @@
    {
     "ch": 65,
     "s": "s7",
-    "share": 0.333,
+    "share": 0.667,
     "translation": "The SECOND: it is either possible. (Restored: the source carries this step only in Turkish.)"
-   },
-   {
-    "ch": 65,
-    "s": "s8",
-    "share": 0.643,
-    "translation": "As Muslim b. al-Walid says: «O slanderer whose ill-doing turned out well for us: • the FEAR of you saved the pupil of my eye from drowning»."
    },
    {
     "ch": 65,
@@ -8390,123 +8731,151 @@
    {
     "ch": 65,
     "s": "s10",
-    "share": 0.0,
+    "share": 0.154,
     "translation": "As in the author's bayt, rendered from Persian: «Were the INTENT of Gemini not to serve him, • you would not see upon it the belt of one gir"
    },
    {
     "ch": 65,
     "s": "s11",
-    "share": 0.333,
+    "share": 0.5,
     "translation": "And what is built on DOUBT is joined to it. (Restored: the source carries this step only in Turkish.)"
    },
    {
     "ch": 65,
     "s": "s12",
-    "share": 0.077,
+    "share": 0.462,
     "translation": "As Abu Tammam says: «AS IF the white clouds had hidden beneath them • a beloved — so their tears never cease». (Restored: the source carries"
    },
    {
     "ch": 65,
     "s": "s13",
-    "share": 0.0,
-    "translation": "Among them is TAFRIʿ: that a ruling be proved for one dependent of a thing after its being proved for another dependent of it. (Restored: th"
-   },
-   {
-    "ch": 65,
-    "s": "s14",
-    "share": 0.0,
-    "translation": "As al-Kumayt says of the Prophet's house: «Your minds are a CURE for the sickness of ignorance, • just as your blood cures rabies». (Restore"
+    "share": 0.923,
+    "translation": "Among them is TAFRIʿ: that a ruling be proved for one dependent of a thing after its being proved for another dependent of it. (Restored: th",
+    "story_vs_source": [
+     [
+      "replace",
+      "ومنها",
+      "لحق الصحبه التفريع ومنه"
+     ]
+    ]
    },
    {
     "ch": 66,
     "s": "s1",
-    "share": 0.125,
-    "translation": "Among them is CONFIRMING PRAISE BY WHAT LOOKS LIKE BLAME, and it is of two kinds. (Restored: the source carries this step only in Turkish.)"
-   },
-   {
-    "ch": 66,
-    "s": "s2",
-    "share": 0.214,
-    "translation": "The finer of the two: that a quality of PRAISE be excepted from a quality of BLAME denied of the thing, on the assumption that it enters it."
-   },
-   {
-    "ch": 66,
-    "s": "s3",
-    "share": 0.0,
-    "translation": "As al-Nabigha says: «There is no fault in them — EXCEPT that their swords • bear notches from clashing with the squadrons». (Restored: the s"
-   },
-   {
-    "ch": 66,
-    "s": "s4",
-    "share": 0.143,
-    "translation": "The second: that a quality of praise be affirmed of a thing, and followed by an adat of exception after which comes ANOTHER quality of prais"
-   },
-   {
-    "ch": 66,
-    "s": "s5",
     "share": 0.875,
-    "translation": "As in his saying ﷺ: «I am the most eloquent of the Arabs — BAYDA (except) that I am of Quraysh». (Restored: the source carries this step onl",
+    "translation": "Among them is CONFIRMING PRAISE BY WHAT LOOKS LIKE BLAME, and it is of two kinds. (Restored: the source carries this step only in Turkish.)",
     "story_vs_source": [
      [
       "replace",
-      "كقوله",
-      "و سلمك"
+      "ومنها",
+      "الذم ومنه"
      ]
     ]
    },
    {
     "ch": 66,
     "s": "s6",
-    "share": 0.133,
-    "translation": "And of it is another kind, as in His saying, exalted is He: «And you resent us for nothing EXCEPT that we believed in the signs of our Lord "
+    "share": 0.8,
+    "translation": "And of it is another kind, as in His saying, exalted is He: «And you resent us for nothing EXCEPT that we believed in the signs of our Lord ",
+    "story_vs_source": [
+     [
+      "replace",
+      "ومنه",
+      "يشبه الذم"
+     ],
+     [
+      "replace",
+      "اخر",
+      "ثالث وهو ان ياتي الاستثنا فيه مفرغا"
+     ],
+     [
+      "delete",
+      "جاتنا",
+      ""
+     ]
+    ]
    },
    {
     "ch": 66,
     "s": "s7",
-    "share": 0.2,
+    "share": 0.6,
     "translation": "And in this chapter the ISTIDRAK is like the exception. (Restored: the source carries this step only in Turkish.)"
    },
    {
     "ch": 66,
     "s": "s8",
-    "share": 0.067,
-    "translation": "As Abu l-Fadl al-Hamadhani says: «He is the full moon — except that he is the sea in flood, • save that he is the lion — BUT he is the downp"
+    "share": 0.933,
+    "translation": "As Abu l-Fadl al-Hamadhani says: «He is the full moon — except that he is the sea in flood, • save that he is the lion — BUT he is the downp",
+    "story_vs_source": [
+     [
+      "replace",
+      "كقول",
+      "في قول"
+     ]
+    ]
    },
    {
     "ch": 66,
     "s": "s9",
-    "share": 0.0,
-    "translation": "And CONFIRMING BLAME BY WHAT LOOKS LIKE PRAISE is of two kinds. (Restored: the source carries this step only in Turkish.)"
+    "share": 0.833,
+    "translation": "And CONFIRMING BLAME BY WHAT LOOKS LIKE PRAISE is of two kinds. (Restored: the source carries this step only in Turkish.)",
+    "story_vs_source": [
+     [
+      "replace",
+      "وتاكيد",
+      "ومنه تاكيد"
+     ]
+    ]
    },
    {
     "ch": 66,
     "s": "s10",
-    "share": 0.136,
+    "share": 0.227,
     "translation": "That a quality of blame be excepted from a quality of praise denied of the thing — as when you say: «So-and-so has no good in him — except t"
    },
    {
     "ch": 66,
     "s": "s11",
-    "share": 0.056,
-    "translation": "And that a quality of blame be affirmed of a thing, then followed by an adat of exception after which comes another quality of blame — as wh"
+    "share": 0.889,
+    "translation": "And that a quality of blame be affirmed of a thing, then followed by an adat of exception after which comes another quality of blame — as wh",
+    "story_vs_source": [
+     [
+      "replace",
+      "وان",
+      "وثانيهما ان"
+     ],
+     [
+      "replace",
+      "لشي",
+      "للشي"
+     ]
+    ]
    },
    {
     "ch": 66,
     "s": "s12",
-    "share": 0.0,
-    "translation": "Among them is ISTITBAʿ: praise for one thing in a manner that DRAWS AFTER IT praise for another. (Restored: the source carries this step onl"
-   },
-   {
-    "ch": 66,
-    "s": "s13",
-    "share": 0.154,
-    "translation": "As Abu l-Tayyib says: «You PLUNDERED so many lives that, had you gathered them, • the world would have been congratulated that you are immor"
+    "share": 0.909,
+    "translation": "Among them is ISTITBAʿ: praise for one thing in a manner that DRAWS AFTER IT praise for another. (Restored: the source carries this step onl",
+    "story_vs_source": [
+     [
+      "replace",
+      "ومنها",
+      "ما تقدم الاستتباع ومنه"
+     ]
+    ]
    },
    {
     "ch": 66,
     "s": "s14",
-    "share": 0.0,
-    "translation": "Among them is IDMAJ: that speech brought for one meaning be made to CARRY another meaning. (Restored: the source carries this step only in T"
+    "share": 0.9,
+    "translation": "Among them is IDMAJ: that speech brought for one meaning be made to CARRY another meaning. (Restored: the source carries this step only in T",
+    "story_vs_source": [
+     [
+      "replace",
+      "ومنها",
+      "مسرورون ببقايه الادماج ومنه"
+     ]
+    ]
    },
    {
     "ch": 66,
@@ -8524,43 +8893,57 @@
    {
     "ch": 67,
     "s": "s1",
-    "share": 0.0,
-    "translation": "Among them is TAWJIH: to bring speech open to TWO different faces. (Restored: the source carries this step only in Turkish.)"
+    "share": 0.875,
+    "translation": "Among them is TAWJIH: to bring speech open to TWO different faces. (Restored: the source carries this step only in Turkish.)",
+    "story_vs_source": [
+     [
+      "replace",
+      "ومنها",
+      "الشكوي اصاب التوجيه ومنه"
+     ]
+    ]
    },
    {
     "ch": 67,
     "s": "s2",
-    "share": 0.286,
+    "share": 0.429,
     "translation": "As in the saying of one who said to a ONE-EYED man: «Would that his two eyes were EQUAL». (Restored: the source carries this step only in Tu"
    },
    {
     "ch": 67,
     "s": "s3",
-    "share": 0.0,
+    "share": 0.5,
     "translation": "And with al-Sakkaki the MUTASHABIHAT of the Qur'an are of it, since they admit two faces. (Restored: the source carries this step only in Tu"
    },
    {
     "ch": 67,
     "s": "s4",
-    "share": 0.0,
-    "translation": "Among them is the JEST by which EARNEST is meant. (Restored: the source carries this step only in Turkish.)"
+    "share": 0.833,
+    "translation": "Among them is the JEST by which EARNEST is meant. (Restored: the source carries this step only in Turkish.)",
+    "story_vs_source": [
+     [
+      "replace",
+      "ومنها",
+      "القران باعتبار"
+     ]
+    ]
    },
    {
     "ch": 67,
     "s": "s5",
-    "share": 0.2,
+    "share": 0.267,
     "translation": "As Abu Nuwas says: «When a Tamimi comes to you boasting, • say: leave that — HOW do you eat lizard?». (Restored: the source carries this ste"
    },
    {
     "ch": 67,
     "s": "s6",
-    "share": 0.053,
+    "share": 0.526,
     "translation": "Among them is TAJAHUL AL-ʿARIF, which al-Sakkaki named «driving the known in the course of the unknown» for a point: as REPROACH, HYPERBOLE "
    },
    {
     "ch": 67,
     "s": "s7",
-    "share": 0.0,
+    "share": 0.2,
     "translation": "For reproach, as the Khariji woman says: «O tree of the Khabur, WHAT is it with you, in leaf — • as if you had not grieved for Ibn Tarif?». "
    },
    {
@@ -8578,110 +8961,102 @@
    {
     "ch": 67,
     "s": "s10",
-    "share": 0.111,
+    "share": 0.167,
     "translation": "For bewilderment in love, as the Majnun of ʿAmir says: «By God, O gazelles of the plain, tell us: • is MY LAYLA one of you, or is Layla of h"
    },
    {
     "ch": 67,
     "s": "s11",
-    "share": 0.4,
-    "translation": "Among them is AL-QAWL BIL-MUJIB, and it is of two kinds. (Restored: the source carries this step only in Turkish.)"
+    "share": 0.8,
+    "translation": "Among them is AL-QAWL BIL-MUJIB, and it is of two kinds. (Restored: the source carries this step only in Turkish.)",
+    "story_vs_source": [
+     [
+      "replace",
+      "ومنها",
+      "فايده عظيمه القول بالموجب ومنه"
+     ]
+    ]
    },
    {
     "ch": 67,
     "s": "s12",
-    "share": 0.16,
+    "share": 0.2,
     "translation": "One: that a quality occur in another's speech as a KINAYA for something a ruling has been affirmed of, and you affirm it of something else —"
    },
    {
     "ch": 67,
-    "s": "s13",
-    "share": 0.067,
-    "translation": "As in His saying, exalted is He: «They say: if we return to Medina, the MIGHTIER will surely drive out the meaner from it — and to God belon"
-   },
-   {
-    "ch": 67,
-    "s": "s14",
-    "share": 0.143,
-    "translation": "The second: carrying a word that occurred in another's speech AGAINST his intent, to a sense it admits, by mentioning what it attaches to. ("
-   },
-   {
-    "ch": 67,
     "s": "s15",
-    "share": 0.167,
+    "share": 0.25,
     "translation": "As Ibn al-Hajjaj says: «I said: I have BURDENED you, coming so often. • He said: you have BURDENED my shoulders — with favours». (Restored: "
    },
    {
     "ch": 67,
     "s": "s16",
-    "share": 0.0,
+    "share": 0.733,
     "translation": "Among them is ITTIRAD: to bring the name of the praised and the names of his FATHERS in the order of birth, with no strain. (Restored: the s"
    },
    {
     "ch": 67,
     "s": "s17",
-    "share": 0.083,
-    "translation": "As Rabiʿa says: «If they kill you, you have already torn down their thrones • with ʿUTAYBA son of AL-HARITH son of SHIHAB». (Restored: the s"
-   },
-   {
-    "ch": 68,
-    "s": "s1",
-    "share": 0.167,
-    "translation": "JINAS between two words is their RESEMBLANCE in utterance. (Restored: the source carries this step only in Turkish.)"
-   },
-   {
-    "ch": 68,
-    "s": "s2",
-    "share": 0.1,
-    "translation": "The COMPLETE (tamm) of it is that the two agree in the KINDS of the letters, their NUMBER, their SHAPES and their ORDER. (Restored: the sour"
-   },
-   {
-    "ch": 68,
-    "s": "s3",
-    "share": 0.125,
-    "translation": "If the two are of ONE kind — as two nouns — it is called MUMATHIL. (Restored: the source carries this step only in Turkish.)"
-   },
-   {
-    "ch": 68,
-    "s": "s5",
-    "share": 0.333,
-    "translation": "And if they are of TWO kinds, it is called MUSTAWFA. (Restored: the source carries this step only in Turkish.)"
+    "share": 0.917,
+    "translation": "As Rabiʿa says: «If they kill you, you have already torn down their thrones • with ʿUTAYBA son of AL-HARITH son of SHIHAB». (Restored: the s",
+    "story_vs_source": [
+     [
+      "replace",
+      "ربيعه",
+      "الشاعر"
+     ]
+    ]
    },
    {
     "ch": 68,
     "s": "s7",
-    "share": 0.2,
+    "share": 0.267,
     "translation": "And if ONE of the two words is COMPOSITE, it is called the jinas of TARKIB; then if they agree in SCRIPT it is singled out by the name MUTAS"
    },
    {
     "ch": 68,
     "s": "s9",
-    "share": 0.25,
+    "share": 0.5,
     "translation": "Otherwise it is singled out by the name MAFRUQ. (Restored: the source carries this step only in Turkish.)"
    },
    {
     "ch": 68,
     "s": "s11",
-    "share": 0.25,
-    "translation": "And if the two differ ONLY in the SHAPES of the letters, it is called MUHARRAF. (Restored: the source carries this step only in Turkish.)"
+    "share": 0.875,
+    "translation": "And if the two differ ONLY in the SHAPES of the letters, it is called MUHARRAF. (Restored: the source carries this step only in Turkish.)",
+    "story_vs_source": [
+     [
+      "delete",
+      "فقط",
+      ""
+     ]
+    ]
    },
    {
     "ch": 68,
     "s": "s15",
-    "share": 0.118,
+    "share": 0.529,
     "translation": "And if they differ in the NUMBER of the letters, it is called NAQIS; that is either at the BEGINNING, or in the MIDDLE, or at the END. (Rest"
    },
    {
     "ch": 68,
     "s": "s19",
-    "share": 0.25,
+    "share": 0.5,
     "translation": "And if the addition is by MORE than one letter, it is called MUDHAYYAL. (Restored: the source carries this step only in Turkish.)"
    },
    {
     "ch": 69,
     "s": "s1",
-    "share": 0.167,
-    "translation": "And if the two differ in the KINDS of the letters, it is stipulated that the difference be by NO MORE than one letter. (Restored: the source"
+    "share": 0.917,
+    "translation": "And if the two differ in the KINDS of the letters, it is stipulated that the difference be by NO MORE than one letter. (Restored: the source",
+    "story_vs_source": [
+     [
+      "replace",
+      "فيشترط",
+      "اشترط"
+     ]
+    ]
    },
    {
     "ch": 69,
@@ -8692,104 +9067,98 @@
    {
     "ch": 69,
     "s": "s6",
-    "share": 0.143,
+    "share": 0.357,
     "translation": "Otherwise it is called LAHIQ; and it too is either at the beginning, or in the middle, or at the end. (Restored: the source carries this ste"
    },
    {
     "ch": 69,
-    "s": "s8",
-    "share": 0.727,
-    "translation": "«That is because you EXULTED (tafrahuna) in the earth without right, and because you were INSOLENT (tamrahuna)» (40:75) — the fa and the mim"
-   },
-   {
-    "ch": 69,
     "s": "s10",
-    "share": 0.286,
+    "share": 0.714,
     "translation": "And if the two differ in the ORDER of the letters, it is called the tajnis of QALB (reversal). (Restored: the source carries this step only "
    },
    {
     "ch": 69,
     "s": "s13",
-    "share": 0.167,
-    "translation": "And when one of the two stands at the beginning of the bayt and the other at its end, it is called MAQLUB MUJANNAH — «winged». (Restored: th"
+    "share": 0.917,
+    "translation": "And when one of the two stands at the beginning of the bayt and the other at its end, it is called MAQLUB MUJANNAH — «winged». (Restored: th",
+    "story_vs_source": [
+     [
+      "replace",
+      "احدهما",
+      "احد المتجانسين جناس القلب"
+     ]
+    ]
    },
    {
     "ch": 69,
     "s": "s15",
-    "share": 0.0,
-    "translation": "And whenever one of the two paired words FOLLOWS the other directly, it is called MUZDAWIJ, MUKARRAR and MURADDAD. (Restored: the source car"
+    "share": 0.889,
+    "translation": "And whenever one of the two paired words FOLLOWS the other directly, it is called MUZDAWIJ, MUKARRAR and MURADDAD. (Restored: the source car",
+    "story_vs_source": [
+     [
+      "replace",
+      "ومتي",
+      "مجنحا واذا"
+     ]
+    ]
    },
    {
     "ch": 69,
     "s": "s17",
-    "share": 0.0,
-    "translation": "Two things are ATTACHED to the jinas: the first is that DERIVATION (ishtiqaq) gathers the two words. (Restored: the source carries this step"
-   },
-   {
-    "ch": 69,
-    "s": "s19",
-    "share": 0.25,
-    "translation": "The second is that RESEMBLANCE gathers them — that which looks like derivation. (Restored: the source carries this step only in Turkish.)"
+    "share": 0.875,
+    "translation": "Two things are ATTACHED to the jinas: the first is that DERIVATION (ishtiqaq) gathers the two words. (Restored: the source carries this step",
+    "story_vs_source": [
+     [
+      "replace",
+      "ويلحق",
+      "ما يلحق بالجناس واعلم انه يلحق"
+     ]
+    ]
    },
    {
     "ch": 70,
     "s": "s1",
-    "share": 0.217,
-    "translation": "RADD AL-ʿAJUZ ʿALA AL-SADR — «bringing the close back upon the head» — is, in PROSE, that one of two words REPEATED, or in JINAS, or ATTACHE"
+    "share": 0.957,
+    "translation": "RADD AL-ʿAJUZ ʿALA AL-SADR — «bringing the close back upon the head» — is, in PROSE, that one of two words REPEATED, or in JINAS, or ATTACHE",
+    "story_vs_source": [
+     [
+      "replace",
+      "هو",
+      "ومنه رد العجز علي الصدر وهو"
+     ]
+    ]
    },
    {
     "ch": 70,
     "s": "s6",
-    "share": 0.1,
-    "translation": "And in VERSE, that one of the two be at the CLOSE of the bayt and the other at the HEAD of the first misraʿ, or in its MIDDLE, or at its END"
-   },
-   {
-    "ch": 70,
-    "s": "s7",
-    "share": 0.182,
-    "translation": "«SWIFT (sariʿ) to strike his cousin's face — and to the caller of bounty not SWIFT (bi-sariʿ).» — the repeated word at the head of the first"
-   },
-   {
-    "ch": 70,
-    "s": "s8",
-    "share": 0.2,
-    "translation": "«Take your fill of the scent of the ʿARAR of Najd — for after this evening there is no ʿARAR.» — the repeated word in the middle of the firs"
-   },
-   {
-    "ch": 70,
-    "s": "s9",
-    "share": 0.1,
-    "translation": "«Whoever is ENAMOURED (mughraman) of the fair full-breasted girls — I am still ENAMOURED (mughrama) of the white cutting blades.» — the repe"
-   },
-   {
-    "ch": 70,
-    "s": "s10",
-    "share": 0.182,
-    "translation": "«And though it be no more than the halting of an hour, a LITTLE (qalilan) — yet its LITTLE (qaliluha) is of profit to me.» — the repeated wo"
-   },
-   {
-    "ch": 70,
-    "s": "s11",
-    "share": 0.125,
-    "translation": "«LEAVE ME (daʿani), you two, from your blame, out of folly — for the caller of longing CALLED ME (daʿani) before you.» — the two in jinas: o"
+    "share": 0.95,
+    "translation": "And in VERSE, that one of the two be at the CLOSE of the bayt and the other at the HEAD of the first misraʿ, or in its MIDDLE, or at its END",
+    "story_vs_source": [
+     [
+      "replace",
+      "النظم",
+      "الشعر"
+     ]
+    ]
    },
    {
     "ch": 70,
     "s": "s12",
-    "share": 0.182,
+    "share": 0.727,
     "translation": "«The white CUTTING blades (bawatir) were cutting in the fray — and now, after him, they are BLUNT (butr).» — one root, ب ت ر: the two attach"
    },
    {
     "ch": 71,
-    "s": "s1",
-    "share": 0.0,
-    "translation": "The SAJʿ is the AGREEMENT of the two fasilas of a prose piece upon ONE letter. (Restored: the source gives this ruling only in Turkish; this"
-   },
-   {
-    "ch": 71,
     "s": "s2",
-    "share": 0.2,
-    "translation": "And that is the meaning of al-Sakkaki's saying: «the asjaʿ in prose are like the qawafi in verse». (Restored: the source gives this ruling o"
+    "share": 0.9,
+    "translation": "And that is the meaning of al-Sakkaki's saying: «the asjaʿ in prose are like the qawafi in verse». (Restored: the source gives this ruling o",
+    "story_vs_source": [
+     [
+      "replace",
+      "وهو",
+      "واحد وهذا"
+     ]
+    ]
    },
    {
     "ch": 71,
@@ -8800,8 +9169,20 @@
    {
     "ch": 71,
     "s": "s5",
-    "share": 0.1,
-    "translation": "Otherwise — if what stands in one of the two qarinas as words, or most of it, is the LIKE of what faces it in the other in wazn and in rhyme"
+    "share": 0.9,
+    "translation": "Otherwise — if what stands in one of the two qarinas as words, or most of it, is the LIKE of what faces it in the other in wazn and in rhyme",
+    "story_vs_source": [
+     [
+      "replace",
+      "اكثره",
+      "اكثر ما فيها"
+     ],
+     [
+      "replace",
+      "فترصيع",
+      "فهو الترصيع كقول"
+     ]
+    ]
    },
    {
     "ch": 71,
@@ -8811,32 +9192,8 @@
    },
    {
     "ch": 71,
-    "s": "s9",
-    "share": 0.0,
-    "translation": "And the FINEST sajʿ is that whose qarinas are EQUAL. (Restored: the source gives this ruling only in Turkish; this is the received matn of t"
-   },
-   {
-    "ch": 71,
-    "s": "s11",
-    "share": 0.2,
-    "translation": "Then that whose SECOND qarina is the LONGER. (Restored: the source gives this ruling only in Turkish; this is the received matn of the Talkh"
-   },
-   {
-    "ch": 71,
-    "s": "s12",
-    "share": 0.625,
-    "translation": "«By the star when it SETS (hawa) — your companion has not strayed, nor has he ERRED (ghawa)» (53:1-2) — the second qarina the longer."
-   },
-   {
-    "ch": 71,
-    "s": "s13",
-    "share": 0.5,
-    "translation": "Or the THIRD. (Restored: the source gives this ruling only in Turkish; this is the received matn of the Talkhis.)"
-   },
-   {
-    "ch": 71,
     "s": "s15",
-    "share": 0.125,
+    "share": 0.75,
     "translation": "And it is not fine that the second be MUCH SHORTER than it. (Restored: the source gives this ruling only in Turkish; this is the received ma"
    },
    {
@@ -8848,7 +9205,7 @@
    {
     "ch": 71,
     "s": "s18",
-    "share": 0.25,
+    "share": 0.375,
     "translation": "And it was said: one does not say «asjaʿ» of the Qurʾan, but FAWASIL. (Restored: the source gives this ruling only in Turkish; this is the r"
    },
    {
@@ -8860,91 +9217,91 @@
    {
     "ch": 71,
     "s": "s21",
-    "share": 0.125,
+    "share": 0.25,
     "translation": "And of it is what is called TASHTIR: making each of the two halves of the bayt rhymed on a sajʿ that differs from the sajʿ of the other. (Re"
    },
    {
     "ch": 72,
     "s": "s1",
-    "share": 0.0,
+    "share": 0.143,
     "translation": "And the MUWAZANA is the equality of the two fasilas in WAZN without the rhyme. (Restored: the source gives this ruling only in Turkish; this"
    },
    {
     "ch": 72,
     "s": "s3",
-    "share": 0.1,
+    "share": 0.3,
     "translation": "So if what is in one of the two qarinas of words, or most of it, is like what faces it in the other in WAZN, it is singled out with the name"
    },
    {
     "ch": 72,
-    "s": "s5",
-    "share": 0.75,
-    "translation": "«Wild oryxes — except that THESE are companionable; * spears of al-Khatt — except that THOSE are withered.» (Abu Tammam) — maha/qana, wahsh/"
-   },
-   {
-    "ch": 72,
     "s": "s6",
-    "share": 0.2,
+    "share": 0.3,
     "translation": "And the QALB is that the wording be read from its end as it is read from its beginning. (Restored: the source gives this ruling only in Turk"
    },
    {
     "ch": 72,
     "s": "s9",
-    "share": 0.083,
-    "translation": "And the TASHRIʿ is the building of the bayt upon two rhymes, the sense being sound at a stop upon either of them. (Restored: the source give"
+    "share": 0.833,
+    "translation": "And the TASHRIʿ is the building of the bayt upon two rhymes, the sense being sound at a stop upon either of them. (Restored: the source give",
+    "story_vs_source": [
+     [
+      "replace",
+      "والتشريع",
+      "التشريع وهو"
+     ],
+     [
+      "replace",
+      "عند",
+      "علي"
+     ]
+    ]
    },
    {
     "ch": 72,
     "s": "s11",
-    "share": 0.2,
+    "share": 0.3,
     "translation": "And LUZUM MA LA YALZAM is that there come, before the rawi letter or what stands in its sense from the fasila, what is not required in the s"
    },
    {
     "ch": 72,
-    "s": "s14",
-    "share": 0.667,
-    "translation": "«A young man whose wealth is not veiled from his friend, * nor does he show complaint when the sandal slips.» (Abu Tammam)"
-   },
-   {
-    "ch": 72,
     "s": "s16",
-    "share": 0.071,
+    "share": 0.643,
     "translation": "And the root of beauty in all of this is that the WORDS be followers of the MEANINGS, not the meanings followers of the words. (Restored: th"
    },
    {
     "ch": 73,
     "s": "s1",
-    "share": 0.143,
+    "share": 0.571,
     "translation": "A CLOSING SECTION — on the poetic takings (sariqat) and what connects to them. (Restored: the source gives this ruling only in Turkish; this"
    },
    {
     "ch": 73,
     "s": "s2",
-    "share": 0.05,
+    "share": 0.6,
     "translation": "The agreement of two poets, if it is in the PURPOSE in general — as describing the brave man as a lion and the generous one as the sea — is "
    },
    {
     "ch": 73,
     "s": "s3",
-    "share": 0.154,
+    "share": 0.308,
     "translation": "And if it is in the WAY OF SIGNIFYING it — then if people share in knowing it, it is like the first. (Restored: the source gives this ruling"
    },
    {
     "ch": 73,
     "s": "s4",
-    "share": 0.143,
+    "share": 0.286,
     "translation": "Otherwise it is allowed that PRECEDENCE and SURPLUS be claimed in it. (Restored: the source gives this ruling only in Turkish; this is the r"
    },
    {
     "ch": 73,
     "s": "s5",
-    "share": 0.167,
+    "share": 0.444,
     "translation": "And it is of two kinds: one RARE in itself, which only the elect know; and one COMMON, in which a working has been done that carries it out "
    },
    {
     "ch": 73,
     "s": "s6",
-    "share": 0.0,
+    "share": 0.4,
     "translation": "And the TAKING is of two kinds: PLAIN and not plain. (Restored: the source gives this ruling only in Turkish; this is the received matn of t"
    },
    {
@@ -8956,80 +9313,83 @@
    {
     "ch": 73,
     "s": "s8",
-    "share": 0.062,
-    "translation": "So if the wording is taken whole with no change to its order, it is BLAMED, for it is pure theft — and it is called NASKH (copying) and INTI"
+    "share": 0.938,
+    "translation": "So if the wording is taken whole with no change to its order, it is BLAMED, for it is pure theft — and it is called NASKH (copying) and INTI",
+    "story_vs_source": [
+     [
+      "replace",
+      "اخذ",
+      "كان الماخوذ"
+     ]
+    ]
    },
    {
     "ch": 73,
     "s": "s9",
-    "share": 0.077,
+    "share": 0.538,
     "translation": "As it is related that ʿAbdallah b. al-Zubayr did that with the two bayts of Maʿn b. Aws:"
    },
    {
     "ch": 73,
     "s": "s12",
-    "share": 0.222,
+    "share": 0.333,
     "translation": "And likewise if his wording, whole or part, is replaced by what is synonymous with it. (Restored: the source gives this ruling only in Turki"
    },
    {
     "ch": 73,
     "s": "s13",
-    "share": 0.167,
+    "share": 0.25,
     "translation": "And if it is with a change of its order, or part of the wording is taken, it is called IGHARA (a raid) and MASKH (a disfiguring). (Restored:"
    },
    {
     "ch": 73,
     "s": "s14",
-    "share": 0.111,
+    "share": 0.444,
     "translation": "Then if the second is more eloquent, by its being marked with some merit, it is PRAISED — as the saying of Bashshar: (Restored: the source g"
    },
    {
     "ch": 73,
     "s": "s16",
-    "share": 0.2,
-    "translation": "And the saying of Salm: «Whoever watches people warily dies of worry, * and the daring man wins pleasure» — taken from Bashshar's bayt, and "
+    "share": 0.9,
+    "translation": "And the saying of Salm: «Whoever watches people warily dies of worry, * and the daring man wins pleasure» — taken from Bashshar's bayt, and ",
+    "story_vs_source": [
+     [
+      "replace",
+      "هما",
+      "غما"
+     ]
+    ]
    },
    {
     "ch": 73,
     "s": "s17",
-    "share": 0.143,
+    "share": 0.429,
     "translation": "And if it is below it, it is BLAMED — as the saying of Abu Tammam: (Restored: the source gives this ruling only in Turkish; this is the rece"
    },
    {
     "ch": 73,
-    "s": "s19",
-    "share": 0.077,
-    "translation": "And the saying of Abu l-Tayyib: «His generosity infected time, so time grew generous through him — * yet time may well be niggardly with him"
-   },
-   {
-    "ch": 73,
     "s": "s20",
-    "share": 0.182,
+    "share": 0.364,
     "translation": "And if it is its equal, it is farther from blame — and the merit is the first's — as the saying of Abu Tammam: (Restored: the source gives t"
-   },
-   {
-    "ch": 73,
-    "s": "s22",
-    "share": 0.154,
-    "translation": "And the saying of Abu l-Tayyib: «Were it not for parting from loved ones, the deaths would find * no roads to our souls» — taken from Abu Ta"
    },
    {
     "ch": 74,
     "s": "s1",
-    "share": 0.091,
-    "translation": "And if the meaning alone is taken, it is called ILMAM (touching) and SALKH (flaying) — and it too is of three kinds. (Restored: the source g"
+    "share": 0.909,
+    "translation": "And if the meaning alone is taken, it is called ILMAM (touching) and SALKH (flaying) — and it too is of three kinds. (Restored: the source g",
+    "story_vs_source": [
+     [
+      "replace",
+      "اخذ",
+      "كان الماخوذ"
+     ]
+    ]
    },
    {
     "ch": 74,
     "s": "s2",
-    "share": 0.222,
+    "share": 0.333,
     "translation": "The first: that the second be more eloquent, and so be praised — as the saying of Abu Tammam: (Restored: the source gives this ruling only i"
-   },
-   {
-    "ch": 74,
-    "s": "s4",
-    "share": 0.077,
-    "translation": "And the saying of Abu l-Tayyib: «And of the good is the slowness of your gift to me: * the swiftest of clouds on their way are the rainless "
    },
    {
     "ch": 74,
@@ -9039,44 +9399,26 @@
    },
    {
     "ch": 74,
-    "s": "s7",
-    "share": 0.143,
-    "translation": "And the saying of Abu l-Tayyib: «As if their tongues in speech had been set * upon their spears in the thrust as spearheads» — the meaning a"
-   },
-   {
-    "ch": 74,
     "s": "s8",
-    "share": 0.167,
+    "share": 0.25,
     "translation": "The third: that it be its equal, and so be far from blame while the merit stays the first's — as the saying of the Bedouin: (Restored: the s"
    },
    {
     "ch": 74,
-    "s": "s10",
-    "share": 0.0,
-    "translation": "And the saying of Ashjaʿ: «He is not the widest of them in wealth, * but his kindness is the widest» — the meaning alone, and its equal: no "
-   },
-   {
-    "ch": 74,
     "s": "s11",
-    "share": 0.125,
+    "share": 0.5,
     "translation": "And the taking that is NOT plain: among it, that the two meanings resemble each other — as the saying of Jarir: (Restored: the source gives "
    },
    {
     "ch": 74,
-    "s": "s13",
-    "share": 0.077,
-    "translation": "And the saying of Abu l-Tayyib: «And whoever of them has a spear in his hand * is like whoever of them has dye in his hand» — the two meanin"
-   },
-   {
-    "ch": 74,
     "s": "s14",
-    "share": 0.222,
+    "share": 0.333,
     "translation": "And among it: that the meaning be MOVED to another place — as the saying of al-Buhturi: (Restored: the source gives this ruling only in Turk"
    },
    {
     "ch": 74,
     "s": "s16",
-    "share": 0.154,
+    "share": 0.308,
     "translation": "And the saying of Abu l-Tayyib: «The blood has dried on it while it is drawn * from its sheath — and so it is as though sheathed» — the mean"
    },
    {
@@ -9088,85 +9430,88 @@
    {
     "ch": 74,
     "s": "s19",
-    "share": 0.167,
-    "translation": "And the saying of Abu Nuwas: «It is not, from God, a thing to be denied * that He gather the world in one man» — the second is wider than th"
+    "share": 0.833,
+    "translation": "And the saying of Abu Nuwas: «It is not, from God, a thing to be denied * that He gather the world in one man» — the second is wider than th",
+    "story_vs_source": [
+     [
+      "replace",
+      "وليس من",
+      "ليس علي"
+     ]
+    ]
    },
    {
     "ch": 74,
     "s": "s20",
-    "share": 0.077,
-    "translation": "And among it the QALB — that the meaning of the second be the contrary of the meaning of the first — as the saying of Abu l-Shis: (Restored:"
-   },
-   {
-    "ch": 74,
-    "s": "s22",
-    "share": 0.167,
-    "translation": "And the saying of Abu l-Tayyib: «Do I love him and love blame on his account? * Blame on his account is one of his enemies» — the contrary o"
+    "share": 0.923,
+    "translation": "And among it the QALB — that the meaning of the second be the contrary of the meaning of the first — as the saying of Abu l-Shis: (Restored:",
+    "story_vs_source": [
+     [
+      "delete",
+      "الشيص",
+      ""
+     ]
+    ]
    },
    {
     "ch": 74,
     "s": "s23",
-    "share": 0.182,
+    "share": 0.273,
     "translation": "And among it: that part of the meaning be taken, and there be added to it what betters it — as the saying of al-Afwah: (Restored: the source"
    },
    {
     "ch": 74,
-    "s": "s25",
-    "share": 0.077,
-    "translation": "And the two sayings of Abu Tammam: «The eagles of his banners were shaded, in the forenoon, * by eagles of birds drinking their fill of the "
-   },
-   {
-    "ch": 74,
     "s": "s27",
-    "share": 0.043,
+    "share": 0.217,
     "translation": "And this and its likes — most of it is accepted; and among it is what fine handling brings out from the rank of following into the domain of"
    },
    {
     "ch": 74,
     "s": "s28",
-    "share": 0.111,
+    "share": 0.444,
     "translation": "And all of this is when it is KNOWN that the second took from the first; otherwise it is said: «so-and-so said such, and so-and-so had prece"
    },
    {
     "ch": 75,
     "s": "s1",
-    "share": 0.091,
-    "translation": "And of what attaches to the takings: the discourse on the IQTIBAS, the TADMIN, the ʿAQD, the HALL and the TALMIH. (Restored: the source give"
+    "share": 0.909,
+    "translation": "And of what attaches to the takings: the discourse on the IQTIBAS, the TADMIN, the ʿAQD, the HALL and the TALMIH. (Restored: the source give",
+    "story_vs_source": [
+     [
+      "replace",
+      "ومما",
+      "الغير ما"
+     ]
+    ]
    },
    {
     "ch": 75,
     "s": "s2",
-    "share": 0.158,
+    "share": 0.263,
     "translation": "The iqtibas: that the speech be made to carry something of the Qurʾan or the hadith, not as being from it — in prose or in verse — as the sa"
    },
    {
     "ch": 75,
     "s": "s4",
-    "share": 0.333,
+    "share": 0.667,
     "translation": "And as the saying of Abu l-Qasim: (Restored: the source gives this ruling only in Turkish; this is the received matn of the Talkhis.)"
    },
    {
     "ch": 75,
     "s": "s7",
-    "share": 0.0,
+    "share": 0.222,
     "translation": "And as al-Hariri's: «We said: may the faces be disfigured, and ugly be the base one and whoever hopes in him» — «may the faces be disfigured"
    },
    {
     "ch": 75,
-    "s": "s8",
-    "share": 0.688,
-    "translation": "And as Ibn ʿAbbad's: «He said to me: my watcher is ill-natured, so humour him. * I said: leave me — your face is the Garden, hedged about wi"
-   },
-   {
-    "ch": 75,
     "s": "s9",
-    "share": 0.154,
+    "share": 0.308,
     "translation": "And it is of two sorts: one in which what is taken is not moved from its original meaning — as has passed; (Restored: the source gives this "
    },
    {
     "ch": 75,
     "s": "s10",
-    "share": 0.0,
+    "share": 0.4,
     "translation": "and the second is its contrary — as the saying of Ibn al-Rumi: (Restored: the source gives this ruling only in Turkish; this is the received"
    },
    {
@@ -9185,21 +9530,8 @@
    {
     "ch": 75,
     "s": "s12",
-    "share": 0.167,
+    "share": 0.667,
     "translation": "And there is no harm in a small change of what is taken, for the metre or for another cause — as the saying of one of the Maghribis: (Restor"
-   },
-   {
-    "ch": 75,
-    "s": "s13",
-    "share": 0.9,
-    "translation": "«What I feared would be has come to be: * to God are we returning» (rajaz) — from the Qurʾan (al-Baqara 156), with a small change.",
-    "story_vs_source": [
-     [
-      "replace",
-      "خفت",
-      "حفت"
-     ]
-    ]
    },
    {
     "ch": 75,
@@ -9216,7 +9548,7 @@
    {
     "ch": 75,
     "s": "s19",
-    "share": 0.062,
+    "share": 0.25,
     "translation": "And a small change does no harm. And the weaving-in of a bayt or more is called ISTIʿANA (seeking aid), and of a hemistich or less IDAʿ (a d"
    },
    {
@@ -9228,14 +9560,8 @@
    {
     "ch": 75,
     "s": "s22",
-    "share": 0.182,
+    "share": 0.273,
     "translation": "And the HALL: that verse be put into prose — as one of the Maghribis put into prose the saying of Abu l-Tayyib: (Restored: the source gives "
-   },
-   {
-    "ch": 75,
-    "s": "s24",
-    "share": 0.067,
-    "translation": "«For when his deeds turned ugly and his palms bore colocynth, ill thought did not cease to lead him, and to confirm the delusion he was used"
    },
    {
     "ch": 75,
@@ -9259,56 +9585,104 @@
    {
     "ch": 76,
     "s": "s1",
-    "share": 0.1,
-    "translation": "A section. The speaker must take care, in three places, that his speech be sweetest in wording, finest in manner and soundest in meaning: th"
+    "share": 0.8,
+    "translation": "A section. The speaker must take care, in three places, that his speech be sweetest in wording, finest in manner and soundest in meaning: th",
+    "story_vs_source": [
+     [
+      "replace",
+      "فصل",
+      "في الكلام"
+     ],
+     [
+      "replace",
+      "ليكون",
+      "حتي تكون"
+     ],
+     [
+      "insert",
+      "",
+      "حسن"
+     ],
+     [
+      "replace",
+      "والتخلص والانتها",
+      "الاول الابتدا لانه اول ما"
+     ]
+    ]
    },
    {
     "ch": 76,
     "s": "s2",
-    "share": 0.2,
-    "translation": "As for the opening — as the saying of Imruʾ al-Qays: (Restored: the source gives this ruling only in Turkish; this is the received matn of t"
+    "share": 0.8,
+    "translation": "As for the opening — as the saying of Imruʾ al-Qays: (Restored: the source gives this ruling only in Turkish; this is the received matn of t",
+    "story_vs_source": [
+     [
+      "replace",
+      "الابتدا",
+      "التبليغ"
+     ]
+    ]
    },
    {
     "ch": 76,
     "s": "s4",
-    "share": 0.0,
-    "translation": "And the saying of Ashjaʿ: «A palace upon which are greeting and peace — * the days have cast upon it their beauty» (kāmil) — a fine opening."
+    "share": 0.9,
+    "translation": "And the saying of Ashjaʿ: «A palace upon which are greeting and peace — * the days have cast upon it their beauty» (kāmil) — a fine opening.",
+    "story_vs_source": [
+     [
+      "replace",
+      "وقول",
+      "مثل قول"
+     ]
+    ]
    },
    {
     "ch": 76,
     "s": "s5",
-    "share": 0.273,
+    "share": 0.364,
     "translation": "And what is taken for an ill omen must be shunned in the opening — as the saying of Ibn Muqatil: (Restored: the source gives this ruling onl"
    },
    {
     "ch": 76,
     "s": "s7",
-    "share": 0.167,
+    "share": 0.25,
     "translation": "And the finest opening is the one fitted to the purpose — and it is called BARAʿAT AL-ISTIHLAL: as the saying of Abu Muhammad in a congratul"
    },
    {
     "ch": 76,
     "s": "s9",
-    "share": 0.133,
+    "share": 0.6,
     "translation": "And the saying of Abu l-Faraj in an elegy: «It is the world that says, with a full mouth: * beware, beware of my violence and my slaughter!»"
    },
    {
     "ch": 76,
     "s": "s10",
-    "share": 0.08,
+    "share": 0.48,
     "translation": "And as for the TRANSITION: it is the passing from what the speech was opened with — description, boast, complaint or the like — to the purpo"
    },
    {
     "ch": 76,
     "s": "s13",
-    "share": 0.182,
+    "share": 0.727,
     "translation": "And sometimes the passing is to what has no fitness with the opening, and that is called IQTIDAB — and it is the way of the Arabs of the Jah"
    },
    {
     "ch": 76,
     "s": "s16",
-    "share": 0.125,
-    "translation": "And of the iqtidab is what is near to the transition — as your saying, after praising God: «Now then» — and this was called FASL AL-KHITAB ("
+    "share": 0.812,
+    "translation": "And of the iqtidab is what is near to the transition — as your saying, after praising God: «Now then» — and this was called FASL AL-KHITAB (",
+    "story_vs_source": [
+     [
+      "replace",
+      "كقولك",
+      "كقول القايل"
+     ],
+     [
+      "replace",
+      "وقد سمي",
+      "قيل وهو"
+     ]
+    ]
    },
    {
     "ch": 76,
@@ -9319,25 +9693,25 @@
    {
     "ch": 76,
     "s": "s18",
-    "share": 0.2,
+    "share": 0.4,
     "translation": "and of it is the saying of the writers: «This is a chapter». (Restored: the source gives this ruling only in Turkish; this is the received m"
    },
    {
     "ch": 76,
     "s": "s19",
-    "share": 0.2,
+    "share": 0.6,
     "translation": "And as for the CLOSE — as the saying of Abu Tammam: (Restored: the source gives this ruling only in Turkish; this is the received matn of th"
    },
    {
     "ch": 76,
     "s": "s22",
-    "share": 0.111,
+    "share": 0.167,
     "translation": "And the finest of it is what tells that the speech has ended — as the saying of Abu Ishaq: «May you last while time lasts, O refuge of its p"
    },
    {
     "ch": 76,
     "s": "s23",
-    "share": 0.1,
+    "share": 0.2,
     "translation": "And the openings and closings of the suras have come upon the finest and most complete faces of eloquence — as becomes plain to one who refl"
    }
   ]

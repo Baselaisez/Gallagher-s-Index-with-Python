@@ -613,3 +613,6 @@ lists every divergence for the owner (`research/story-sources-proof-2026-12-22.j
 - `ashbah-ibn-nujaym-wasiyya-abi-yusuf-src.txt` — Ibn Nujaym (d. 970), «الأشباه والنظائر على مذهب أبي حنيفة النعمان», notes by Zakariyyā ʿUmayrāt,
   Dār al-Kutub al-ʿIlmiyya, 1st ed. 1419/1999 (Shamela book 1666), /346 to /361 only — the pages that carry Abū Ḥanīfa's testament to Abū
   Yūsuf. For `wasiyyat-abi-yusuf-L5` («the genuine classical wording … to be checked against a critical printed edition»).
+- `bughyat-al-idah-talkhis-src.txt` — ʿAbd al-Mutaʿāl al-Ṣaʿīdī (d. 1391), «بغية الإيضاح لتلخيص المفتاح في علوم البلاغة» (al-Qazwīnī's Talkhīṣ
+  set out with his own al-Īḍāḥ), Maktabat al-Ādāb, 17th ed. 1426/2005, 4 vols (Shamela book 10281), /1 to /710 — whole (the last pages are
+  indexes). For `talkhis-al-miftah` (read from the Ottoman-Turkish commentary file, its matn «restored» where the file gave only the Ottoman).

@@ -147,6 +147,8 @@ MANIFEST = manifest_hayat(SLUG, 3, TITLES[0],
     OURS,
     hoca=[("s4: «وَهُوَ يَوْمَئِذٍ عَلَى عِشْرِينَ أَلْفًا» — read as «in command of twenty thousand» (the phrase the predicate of an omitted «أَمِيرٌ»); other tellings give his stipend (عَطَاؤُهُ) — the sense is for the scholar",
            "s4: «ve hüve yevmeizin alâ ışrîne elfen» — «yirmi bin kişinin başında» okundu (câr-mecrûr mahzûf «emîr»e müteallik haber); başka rivayetler maaşını (atâ) anar — anlam hocaya"),
+          ("s3: «أَنْ أَلْقَى سَلْمَانَ … فَأُسَلِّمَ عَلَيْهِ» — «فَأُسَلِّمَ» in naṣb, conjoined to «أَلْقَى» after «أَنْ»; rafʿ («فَأُسَلِّمُ», a new statement) is also read — the e-text leaves it bare",
+           "s3: «en elkā Selmâne … fe-üsellime aleyh» — «fe-üsellime» «en»den sonraki «elkā»ya ma'tûf, mansûb; ref («fe-üsellimu», yeni cümle) de okunur — metin harekesiz bırakır"),
           ("s6: «هٰذَا بْنُ أُخْتٍ لِي» — «بن» written without its alif as the e-text has it (the rule writes «ابن» outside a chain of names); KEPT", "s6: «hâzâ bnü uhtin lî» — «بن» metindeki gibi elifsiz; kural isim zinciri dışında «ابن» yazar; KORUNDU"),
           ("s8: «قُلْتُ يَزْعُمُ» — the e-text sets no colon after «قلت» (kept); «أَحَبَّهُ اللهُ» read as a prayer in the form of a statement", "s8: «kultü yez'umu» — metin «kultü»den sonra iki nokta koymaz (korundu); «ehabbehullâh» haber sûretinde duâ okundu")],
     kept=[("«هذا بن أخت لي» بِلَا أَلِفٍ", "«هذا بن أخت لي» — «بن» without its alif (s6)", "«هذا بن أخت لي» — «بن» elifsiz (s6)")])
