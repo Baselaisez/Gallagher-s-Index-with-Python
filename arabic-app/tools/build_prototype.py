@@ -383,7 +383,11 @@ def tashkil369_js():
     """(v369-vowel) content/models/tashkil369.json (tools/ml/train_tashkil.py) as four string constants: TASHKIL369 (the small meta JSON:
     bits, scales, the corpus named, the calibration table), TASHKIL369_T (bare word → frames, sorted, one line a word: found by bisection),
     TASHKIL369_F / _E (6-bit weights, one character each, read with charCodeAt). tools/pubsplit.py moves all four to the LAST body slice."""
-    p = ROOT / "content/models/tashkil369.json"
+    # (v373-ML) THE BUILD SWITCH. The page ships content/models/tashkil369.json — the CLEAN prior (tools/ml/tashkil_clean.py: the shelf's
+    # vowels and the Qurʾān's, nothing derived from GPL data). The Tashkeela-trained prior (GPL-2.0, v369) is kept, not shipped:
+    # research/ml/tashkil369-gpl-tashkeela.json; an EXPERIMENT build takes it with QISSA_TASHKIL=<that file> — never a build that ships.
+    import os
+    p = Path(os.environ["QISSA_TASHKIL"]) if os.environ.get("QISSA_TASHKIL") else ROOT / "content/models/tashkil369.json"
     if not p.exists():
         return [js(n, None) for n in ("TASHKIL369", "TASHKIL369_T", "TASHKIL369_F", "TASHKIL369_E")]
     m = json.loads(p.read_text(encoding="utf-8"))

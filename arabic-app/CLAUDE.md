@@ -22899,3 +22899,54 @@ kāna lines) left the iʿrāb model stale (rows 85,811 → 85,805: «فاعل» 
   **The near-whole suite** (`SMOKE_ONLY='^(?!v369-vowel|v371-R roles|v372-H roles)' … smoke_shards.py`, one hold of the lock; shards 943 s, speed pass 528 s): **731 checks,
   731 PASS, 0 FAIL**; the three «ran in no process» are the locked checks the pattern leaves out. v327 kāna (e9410239), v332, v368-V and the figure model → PASS; every
   speed check PASS (v367 A/B against 83abe63e: clickPaint ×1.02, first ×1.07, firstWorst ×1.04; v358 unit ×1.10; v362 ×0.67–1.00).
+
+## v373-ML (clean) — the vowelling prior with no GPL data in it (2026-12-22)
+
+The owner's decision (2026-12-22): «Keep the so far developments and improvements saved. But lets keep on with option 1 and open-source … permissive datas».
+Tashkil369's v369 prior (table, two hashed models, calibration) was fitted on Tashkeela, GPL-2.0. **It no longer ships.** It is KEPT, unchanged,
+as `research/ml/tashkil369-gpl-tashkeela.json` (provenance: tools/ml/tashkil_extract.py + train_tashkil.py + calib_tashkil.py, «v369-vowel»).
+An experiment build takes it only when asked: `QISSA_TASHKIL=research/ml/tashkil369-gpl-tashkeela.json python3 tools/build_prototype.py`. A build
+that ships uses `content/models/tashkil369.json`, now the CLEAN prior.
+- **The clean corpus** (`tools/ml/tashkil_clean.py`): the shelf's authored vowels — 6,023 sentences that passed ft_data's wall (a quarter held
+  out by sha1 for measuring) — and the Qurʾān TRAIN sūras' vowels (2,489 verses): 94,334 words. The locked / devside / typed n-gram wall is applied
+  again by machine. **Silver** (`tools/ml/tashkil_silver.py`): 24,000 runs of public-domain matn (Ibn Saʿd 16,485 · Ibn Jinnī 5,601 · al-Bakrī
+  1,914; the editors' hashiya cut), read BARE and vowelled by the owner's own model (run v372: 0 GPL rows; base CAMeLBERT-CA, Apache-2.0). A word
+  is kept when every letter's probability is ≥ 0.93. The bar was chosen on DEV without dev-side: kept words 98.27 % right, 57 % kept. Here
+  91,668 of 254,867 words passed. The run was walled against every shelf sentence and WORK's DEV / TEST rows, by machine.
+- **The teacher's provenance:** its seed and temperatures were chosen on DEV including dev-side (Tashkeela books). Recomputed without dev-side:
+  - the same seed (372; keys 0.8871 / 0.9009 / 0.8975);
+  - the same kept step (the last, 2,496);
+  - temperatures refitted without dev-side (diac 1.540), and those are the ones used here.
+- **The calibration has NO Tashkeela row:** the clean held-out runs, devside's Qurʾān part only (Tanzil), typed DEV and shelf_holdA → 227 keys,
+  endings 120. `train_tashkil.py` and `calib_tashkil.py` defaults are unchanged; there are new options only (`--corpus-name`, `--licence`,
+  `--write-to`, `--min-seen`; `--model`).
+
+| whole word, typed bare (ending · certain right of n, coverage) | off (the engine alone) | clean | **clean + silver (ships)** | v369 GPL (no longer ships) |
+|---|---|---|---|---|
+| typed DEV, 2,833 words (in-sample for the calibration) | 63.29 (73.44) | 70.17 (77.28 · 98.55 % of 413) | **70.00** (77.33 · 98.54 % of 411, 14.5 %) | 69.86 (77.59 · 96.23 % of 504) |
+| owner TRAIN, 5,970 words (in no training, no calibration) | 74.86 (83.42) | 76.31 (82.31) | **76.85** (82.74 · 100 % of 1,108) | 87.76 (89.03 · 100 % of 1,572) |
+| shelf typed bare, the held-out quarter's half B, 11,032 | 77.80 (82.79) | 82.86 (84.60) | **83.32** (85.04 · 99.78 % of 1,820) | 83.67 (85.79 · 99.73 % of 2,568) |
+| devside, 40,774 (measure only) | 73.60 (80.43) | 77.29 (81.18) | **77.86** (81.51 · 99.92 % of 6,030) | 86.40 (88.02 · 99.80 % of 10,260) |
+
+- **Read honestly.**
+  - The clean prior beats no prior on every whole-word measure. It is WORSE than no prior on one: the owner's endings, 82.74 against 83.42.
+  - It ties GPL on typed DEV and is 0.35 behind on the held-out shelf.
+  - It loses 9–11 points on owner TRAIN and devside. The devside books are Tashkeela's own and the GPL calibration was fitted on them. The
+    owner's books are Tashkeela books, so GPL's 87.8 there is partly memory.
+  - Certain-precision is equal or better; certain coverage is lower (14–19 % against 18–26 %).
+  - Total certain-and-wrong falls: typed 19 → 6.
+  - **12 words are newly certain-and-wrong against the GPL page:** typed 5 (عَلَيَّ read عَلَى ×5), shelf 4–5 (لِيَ / لِي ×2, صَهٍ, وَافٍ), devside 2–3.
+- **Rejected, with numbers:**
+  - Demoting the two key families that hold 8 of those 12 (same|lexicon|mabni|11*, same|bina|jarrPron|11*) cut certain coverage
+    14.5 % → 0.7 % on typed DEV: that raises the whole bar, so it is not taken.
+  - Owner TRAIN half A as a calibration source and a 200,000-run silver are queued for the next release.
+- **Licences:** LICENSE and About (en / tr) name the sources and Tanzil (CC BY 3.0, verbatim; the calibration counted its words, no text of it
+  ships). Tashkeela's sentences in the two eval files and the research file are GPL-2.0 material under its terms.
+  - Candidates read and NOT used: the Quranic Arabic Corpus (GPL, «non-commercial» FAQ); SadeedDiac-25 (CC BY-NC-SA); Fadel / «MIT»- or
+    «Apache»-tagged sets (Tashkeela-derived); OpenITI (NC as far as known); Wikipedia / Wikisource (CC BY-SA); the MSA-25k set (CC BY, but
+    GPT-written vowels).
+  - NahwAI's 1,093 crowd sentences (CC BY 4.0) are a candidate for the owner. The cards are in scratch `ml373/cards/`.
+- **Pins this changes** (the owner chose the drop for the licence; each re-pin is the owner's / coordinator's, with this reason):
+  - «v369-vowel»: locked floors and devside8 (measured on the full devside: whole 77.86 against the floor 85.7, coverage 14.8 against 24.0);
+  - possibly «v368-ML» (learner-mode floors and the typed-set floors), «v368-N» (typed roles), «v365» (typed readings).
+  Not measured here: the suite was not run on this tree (by instruction); the coordinator runs it.
