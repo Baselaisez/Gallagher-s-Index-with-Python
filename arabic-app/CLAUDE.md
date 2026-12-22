@@ -23276,3 +23276,63 @@ smoke checks «v373-RULE …» and the two older Ism checks PASS. **NOT yet run:
 (4,873 statements instead of 5,156) — scratch `batch.sh` runs the first three under one hold of the lock.
 - **For the next agent.** An engine that says «our books have no rule for this» should be asked again after each feeding: the refusal was true in v333 and false since Ibn ʿAqīl landed in v352. And a rule whose Arabic says
   more than its code does (`qalb-waw-ya`) is found by the book's example, not by its own tests.
+## v373-CORP — a vowelled classical corpus without Tashkeela; the licence table (2026-12-22)
+
+The owner: training data «as good as Tashkeela or better» that a commercial, all-rights-reserved app may be trained on. Tashkeela (GPL-2.0) and the
+Quranic Arabic Corpus (GPL) are out. Worktree `tmp/corp373`; scratch `…/scratchpad/corp373/` (PROGRESS.md is the trace; `w/` is the work folder,
+the corpus text is there and is never committed). No engine, model, notebook or story was touched; `ft_data.py` needed no change.
+
+**The licence table: `research/data-licences-2026-12.md`.** Every candidate with its licence as written and what the data really is. In short: no clean
+diacritizer exists. CATT, Fine-Tashkeel, Tashkeel-700M / 350M, tashkeel-nano-«commercial», Tashkeel-v2 / 50M and Shakkala all learned from Tashkeela,
+by their own cards or papers. The «25k MSA CC BY 4.0» set was written and vowelled by GPT-4o-mini: 12 of 20 sentences read here carry a wrong mark.
+OpenITI (NC-SA), PADT (NC-SA), PUD (SA) and Wikisource (SA) are out. MASAQ (the Qurʾān's iʿrāb, CC BY 3.0) is the one iʿrāb source worth the owner's word.
+Verify first that it is not built on the QAC. These hosts are blocked in this session, so the claims that rest on them were not verified at the source:
+arxiv, zenodo, mendeley, tanzil.net and camel-lab.
+
+**The corpus: `tools/ml/shamela373.py`** (index · probe · select · extract · classes · plug · export · books · sample · agree; downloads are data, `python3 -I`).
+- **Source:** the Shamela 4 dump on the Hub (`AuthenticIlm/Shamela4_Full_DB`, pinned revision 07554bee). Its tag says MIT; its card says research and personal
+  use, and to respect the editors' rights.
+- **Index:** 4,259 candidate books. Taken: the main author died by 1300 H; type كتاب / رسالة / مخطوطة. Not taken: journals, lessons, theses, tajwīd, catalogues.
+- **Walled by title or id:** the 97 Tashkeela titles (143 Shamela books); the locked vowel set's Shamela prints (`build_locked_vowel.py` SHAMELA: 10018,
+  6987, 6961, 149873, 149871, 149483, 17904, by id and by title); the Burda and its iʿrāb books (9779, 23652); the v372 iʿrāb books.
+- **Probe:** three 60 KB byte ranges of each book. The distribution is bimodal: 1,753 books mark < 5 % of letters and the mass marks > 85 %; few fall between 0.45
+  and 0.75. **The bar, 0.70 of the letters that can carry a mark**, sits in that valley → 1,062 books.
+- **Extract:** the page body without its footnotes, the editor's headings, «[…]», «﴿…﴾» (the Qurʾān) or the page marks «⦗…⦘». A page under an editor's
+  table-of-contents heading (مقدمة التحقيق, دراسة, ترجمة المؤلف, وصف النسخ, فهرس …) is skipped.
+- **Pieces:** a page at the bar → tk369 pieces of 4–25 words, ≥ 80 % of them fully vowelled (the Tashkeela sample's own rule), no piece twice.
+- **Caps:** 250 K words a book; 1.5–2.5 M a genre.
+- **Tidy** (applied to everything served): a piece with a tatweel (a word cut at the page's edge) is out; a closing sukūn before hamzat al-waṣl («مِنْ الْآخِرَةِ»,
+  «لَوْ اشْتَرَى») is removed, so that ending is unwritten (masked), never taught wrong.
+- **By hand:** «رباعيات الخيام» is left out (the Arabic is a modern translation).
+- **The walls** (machine only, counts printed): `ft_data.build_wall` (the owner's TEST and other records, DEV typed, devside, roles_dev, the verses of every
+  non-TRAIN sūra) + `ft_iarab372.locked_hit` + six-word windows and whole short items of `locked_vowel.jsonl`, `devside_vowel.jsonl`,
+  `locked_roles371.jsonl`, `roles371_open.jsonl`, `typed_sentences.jsonl` and the shelf. Those files are read by the machine, as `tashkil_extract.py`
+  reads them; nothing is printed. 46,000 pieces dropped (38,734 six-word, 3,780 short-item, 1,045 sūra, 723 locked ḥadīth, 53 owner TEST …).
+- **Size:** 236 books, **14,745,455 words**, 1,126,382 pieces (Tashkil369 trained on 9 M words of Tashkeela; the clean prior has 94,334 today).
+  ḥadīth 2.50 M (74 books) · fiqh 2.50 M (22) · tārīkh 2.00 M (25) · adab 1.99 M (32) · tafsīr 1.88 M (25) · ʿaqīda 1.50 M (27) · sīra 1.46 M (16) ·
+  naḥw 0.96 M (13) · other 0.06 M · shiʿr 0.02 M. These are the raw counts; tidying takes 0.8 % off.
+- **The edition's rights class** (from the Shamela card only; `edition_class`): a = printed ≤ 1955 or every named editor dead by 1955 — 5 books, 0.55 M words ·
+  b = no editor named / Shamela's or Jawāmiʿ al-Kalim's own typing — 19 books, 0.06 M · c = a named editor or a publisher of a print after 1955 — 174 books,
+  12.13 M · unknown — 38 books, 2.01 M. **The owner rules on the editors' vowelling, class by class**; until then the source is `ship: false`.
+- **Delivered:** `tools/ml/shamela373_books.json` (committed: every book's id, title, author, death, editor, edition, publisher, class, pages kept, words kept —
+  no text); `…/scratchpad/corp373/corpus.jsonl` (one row a piece, with book and class: for the ML agent); `…/scratchpad/corp373/w/shamela373_plug.jsonl`
+  (the `ft_data.py build --plug` source: source `shamela373`, ship false, teach end + diac). A non-shippable plug stays out of the main bundle.
+
+**Quality.**
+- **By hand:** 100 random pieces spread over the genres. **27 carry a wrong or missing mark; 9 a wrong one** (an ending against the syntax:
+  «عَبْدُ اللَّهِ بْنِ عِمْرَانَ», «لِحَنْظَلَةُ», «يَحْيَى بْنُ إِسْحَاقِ»; «يُوشَكُ»; «الُمُسْلِمِينَ»). The other 18 only lack a mark, mostly in the lightly vowelled verse
+  and lexicon books; an unwritten mark is masked, never taught.
+- **Tashkeela, read the same way** (100 pieces of `devside_vowel.jsonl`'s six dev books, the same 80 % rule): **15 / 10** — a closing sukūn before the waṣl ×4,
+  «وَاَلَّذِي», «الأُُمَرَاءُ», «وَمِنْ يَفْعَلْ». **Wrong marks: the same (9 against 10 in 100, too few to tell apart). Missing marks: more here (18 against 5).**
+- **Label density per word** (2,000-word samples of each): every letter labelled on 97.2 % of words here, 96.7 % in Tashkeela.
+- **The MSA-25k set read the same way:** 12 of 20 sentences carry an error.
+- **The machine check** (the owner's v372 model, trained on no Tashkeela; about 2,000 words each; whole word · letters · ending agree): here **84.49 % · 95.20 % ·
+  94.59 %**, Tashkeela's dev side **86.70 % · 95.87 % · 96.15 %**. The genres differ: verse pulls ours down (68.1 % of 69 words). On the three both hold
+  (adab, fiqh, ḥadīth) the whole word agrees on 508 / 584 = 87.0 % here and 1,275 / 1,472 = 86.6 % there. Two limits: dev-side was part of the model's DEV,
+  and its text is not tidied. Agreement is no error rate: a disagreement may be the model's fault.
+- **The verdict, plainly:** the same wrong-mark rate as Tashkeela, more missing marks, 1.6 × its size. It is classical and outside the GPL; the editors'
+  rights in the vowelling are still open.
+
+**Gates.** `bash tools/local_gate.sh --quick` green. `build_prototype.py`: no drift. `inventory.py --check`: «nothing is lost», 0 text hashes changed (its
+irab / glossary lines predate this branch; nothing here touches content). **Not run:** the near-whole suite — queued, then withdrawn for the launch. This round
+changed no file the suite reads (a new script, its book list, a research note). The locked sets were read by the machine only, for n-grams; nothing was printed.
