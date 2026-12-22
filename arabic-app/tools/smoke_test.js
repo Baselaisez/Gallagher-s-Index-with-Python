@@ -21637,6 +21637,64 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
   });
   // <<< v371-A
 
+  // >>> v373-SRC — the Ḥayāt al-Ṣaḥāba spans (research/story-imports-hayat-2026-12-10.json → packages; CLAUDE.md «v373-SRC»)
+  await check('v373-SRC — the Ḥayāt al-Ṣaḥāba spans v371-H imported verbatim, first batch: each package\'s letters EQUAL its imported span\'s (no word moved, added or dropped), every vowel the e-text prints kept (only the shelf\'s declared spellings touch one) and every vowel we add named in the about note, the compiler\'s «أخرج …» and source line kept, no correction, a list for the hoca, on «الْأَخْبَار وَالتَّرَاجِم», every key an older package holds reused with its lemma, every audit record on them judged, all awaiting review', async () => {
+    const fs = require('fs'), path = require('path'), J = JSON.stringify, ROOT = path.join(__dirname, '..');
+    // [chapters, sentences, tokens, level, shelf] — the level from the v358-T index (scratch src373/lk/level.py, recorded in CLAUDE.md «v373-SRC»)
+    // (round 7) hayat-anas-ibn-al-nadr: proposed 3, measured 3.54 → Level 4 (the chain's rare names; level.py)
+    const IDS = { 'hayat-salman-wa-qudama': [1, 8, 76, 3, 'akhbar'], 'hayat-ibn-rawaha-yajlis': [1, 5, 77, 6, 'akhbar'], 'hayat-salman-fi-al-madbagha': [1, 8, 77, 5, 'akhbar'],
+                  'hayat-anas-ibn-al-nadr': [1, 8, 80, 4, 'akhbar'] };
+    const IMP = JSON.parse(fs.readFileSync(path.join(ROOT, 'research/story-imports-hayat-2026-12-10.json'), 'utf8')).stories, IMPS = new Set(IMP.map(s => s.slug));
+    const r = await page.evaluate(ids => {
+      const out = {}; for (const id of ids) { const st = STORIES.find(s => s.id === id); if (!st) { out[id] = null; continue; } const S = st.chapters.flatMap(c => c.sentences);
+        out[id] = { shelf: sourceOf(st), n: [st.chapters.length, S.length, S.reduce((a, s) => a + s.tokens.length, 0)], level: st.level, words: S.flatMap(s => s.tokens.map(t => (t.s || t.surface).full)) }; }
+      return { out, shelved: STORIES.map(s => s.id) };
+    }, Object.keys(IDS));
+    const bad = [];
+    for (const id of r.shelved) if (IMPS.has(id) && !(id in IDS)) bad.push(id + ' is shelved but not pinned by this check');
+    const DIA = /[ً-ْٰ]/, fold = w => w.normalize('NFC').replace(/[ً-ْٰـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/[^ء-ي]/g, '');
+    const words = txt => txt.normalize('NFC').replace(/\([٠-٩0-9]+\)/g, ' ').split(/\s+/).map(w => w.replace(/^[^ء-ي]+|[^ء-يً-ْٰ]+$/g, '')).filter(w => fold(w));
+    const span = id => fs.readFileSync(path.join(ROOT, 'research/sources', id + '-src.txt'), 'utf8').split('\n').filter(l => l.trim() && !l.startsWith('#') && !l.startsWith('--- span') && l.trim() !== '[…]').join('\n');
+    const split = w => { const o = []; for (const ch of w.normalize('NFC')) { if (DIA.test(ch) && o.length) o[o.length - 1][1] += ch; else if (!DIA.test(ch)) o.push([ch, '']); } return o.map(([l, m]) => [l, [...m].sort().join('')]); };
+    const sub = (a, b) => [...a].every(c => b.includes(c));
+    const G = {}; for (const d of fs.readdirSync(path.join(ROOT, 'content/samples'))) { const f = path.join(ROOT, 'content/samples', d, 'glossary.json'); if (!IDS[d] && fs.existsSync(f)) G[d] = JSON.parse(fs.readFileSync(f, 'utf8')).entries; }
+    const lem = e => String((e && e.lemma) || '').normalize('NFC').replace(/[ً-ْٰ]/g, '');
+    let added = 0, tokens = 0;
+    for (const [id, want] of Object.entries(IDS)) {
+      const p = r.out[id]; if (!p) { bad.push(id + ' missing'); continue; } tokens += p.n[2];
+      if (J(p.n) !== J(want.slice(0, 3)) || p.level !== want[3] || p.shelf !== want[4]) bad.push(id + ' ' + J([p.n, p.level, p.shelf]) + ' ≠ ' + J(want));
+      const src = words(span(id)); if (J(src.map(fold)) !== J(p.words.map(fold))) bad.push(id + ' — its letters are not its imported span\'s');
+      const m = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/samples', id, 'manifest.json'), 'utf8')), a = m.attribution || {};
+      if (/\bORIGINAL\b/.test(a.en || '') || a.reviewStatus !== 'pending-scholarly-review' || !/LEFT FOR THE SCHOLAR/.test(a.en || '') || !/HOCAYA BIRAKILANLAR/.test(a.tr || '') || !/v371-H/.test(a.en || '')
+          || !/NO correction was made/.test(a.en || '') || !/THE COMPILER'S OWN LINES are part of the span/.test(a.en || '') || !/Shamela book 8528/.test(a.en || '') || !/al-Kāndhlawī/.test(a.en || '')
+          || !/vol\. \d, printed p\. \d/.test(a.en || '') || m.published !== '2026-12-22') bad.push(id + ': the about note (received, the compiler\'s lines, no correction, hoca list, the import named, pending)');
+      // the e-text's vowels: every mark it writes is kept, but for the shelf's declared spellings; each word whose letters we vowel is named in the note
+      let changed = 0; const ours = [];
+      if (src.length === p.words.length) src.forEach((a0, k) => { const A = split(a0), B = split(p.words[k]); if (A.length !== B.length) { changed++; return; } const ed = [];
+        A.forEach(([la, ma], i) => { const [lb, mb] = B[i]; if (ma === mb) return; const nx = A[i + 1] || ['', ''];
+          if (la === 'ا' && ['َ', 'ً', 'َّ'].includes(ma) && mb === '') return; if (nx[0] === 'ا' && ['َ', 'ً', 'َّ'].includes(nx[1]) && [...(ma + nx[1])].sort().join('') === mb) return;
+          if ('وي'.includes(la) && ma === 'ْ' && mb === '' && i > 0 && /[ُِ]/.test(B[i - 1][1])) return; if (ma === 'َ' && mb === 'ٰ') return; if (/^(ال|ل|وال|فال|بال|تال)له$/.test(fold(a0))) return;
+          if (ma === '' && la === 'ل' && i && A[i - 1][0] === 'ا' && mb === 'ْ') return; if (ma === '' && la === 'ب' && fold(a0) === 'بن' && mb === 'ْ') return;
+          if (sub(ma, mb)) { ed.push(lb); return; } changed++; }); if (ed.length) ours.push(p.words[k]); });
+      if (changed) bad.push(id + ': ' + changed + ' printed vowel(s) changed');
+      const missing = ours.filter(w => !(a.en || '').includes(w.normalize('NFC'))); if (missing.length) bad.push(id + ': vowels of ours not named: ' + missing.slice(0, 3).join(' '));
+      if (!/TWO VOWELLING LAYERS/.test(a.en || '')) bad.push(id + ': the two layers');
+      // a ḥadīth inside the span: marked with the import's reference VERBATIM — in the about note, on the hoca list «TO BE CHECKED», in the iʿrāb of its first token
+      for (const q of (IMP.find(s => s.slug === id) || {}).quran_hadith || []) {
+        const toks = fs.readdirSync(path.join(ROOT, 'content/samples', id, 'chapters')).flatMap(f => JSON.parse(fs.readFileSync(path.join(ROOT, 'content/samples', id, 'chapters', f), 'utf8')).sentences.flatMap(s => s.tokens));
+        if (!(a.en || '').includes('QURʾĀN / ḤADĪTH INSIDE') || !(a.en || '').includes('TO BE CHECKED: ' + q.ref) || !(a.tr || '').includes(q.ref) || !toks.some(t => ((t.irab || {}).en || '').includes('reference: ' + q.ref)))
+          bad.push(id + ': the ' + q.kind + ' «' + q.text.slice(0, 20) + '…» is not marked with its reference'); }
+      const g = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/samples', id, 'glossary.json'), 'utf8')).entries;
+      for (const [k, e] of Object.entries(g)) { const old = Object.values(G).map(x => x[k]).filter(Boolean); if (!old.length) { added++; continue; } if (!old.some(o => lem(o) === lem(e))) bad.push(id + ': key ' + k + ' re-coined (' + lem(e) + ' ≠ ' + lem(old[0]) + ')'); }
+    }
+    // every audit record on the batch judged by the line (tools/grammar_audit.js, one run after the batch, 2026-12-22)
+    const D = JSON.parse(fs.readFileSync(path.join(ROOT, 'research/story-audit-triage-delta-src373.json'), 'utf8'));
+    if (D.tag !== 'src373' || D.records.some(x => !['E', 'C', 'L', 'A'].includes(x.verdict) || !x.why)) bad.push('the triage delta: ' + J(D.records.map(x => [x.key, x.verdict])));
+    if (bad.length) throw new Error(bad.slice(0, 8).join(' | ') + (bad.length > 8 ? ' … +' + (bad.length - 8) : ''));
+    console.log('      ' + Object.keys(IDS).length + ' of the ' + IMP.length + ' Ḥayāt spans shelved, ' + Object.values(IDS).reduce((a, x) => a + x[1], 0) + ' sentences, ' + tokens + ' tokens, Levels ' + [...new Set(Object.values(IDS).map(x => x[3]))].sort().join('/') + '; ' + added + ' glossary keys the batch coined; ' + D.records.length + ' audit records judged');
+  });
+  // <<< v373-SRC
+
   // ── v360-Sh — Sharḥ Shudhūr al-Dhahab whole, from the web text (research/sources/sharh-shudhur-al-dhahab-src.txt, Shamela 6969, ed. al-Daqr;
   // its printed pages are NOT the owner's print's). LETTERS are the witness: harakāt / tatweel / punctuation off, أ إ آ ٱ → ا, ى → ي; the e-text's
   // detached kāf of likeness («ك زيد») may stand apart from its word.
@@ -21907,8 +21965,23 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       [126, 'زواجه صلى الله عليه وسلم من خديجة', 'ويريالمتتبع'], [127, 'قلق غامض وعدم ترقب لنبوة أو رسالة', 'وكانرسولاللهصلياللهعليهوسلميجد'],
       [128, 'قلق غامض وعدم ترقب لنبوة أو رسالة', 'وكانمنحكمهالله'],
       // (v372-STO, round 5) appended — Faṣl 3 begins (its contents page, Shamela p. 169, is not shown):
-      [129, 'العهد المكي من البعثة إلى الهجرة', 'اتمرسولالله'], [130, 'العهد المكي من البعثة إلى الهجرة', 'وبلغقلقرسول'], [131, 'العهد المكي من البعثة إلى الهجرة', 'وكاناولما']];
-    const COUNTS = [31, 182, 2879], LEVEL = 5;
+      [129, 'العهد المكي من البعثة إلى الهجرة', 'اتمرسولالله'], [130, 'العهد المكي من البعثة إلى الهجرة', 'وبلغقلقرسول'], [131, 'العهد المكي من البعثة إلى الهجرة', 'وكاناولما'],
+      // (v373-SRC, round 6) appended — «مبعثه» (the first revelation, al-ʿAlaq 96:1–5) and the first paragraph of «في بيت خديجة»:
+      [132, 'مبعثه صلى الله عليه وسلم', 'وكانفياحدي'], [133, 'في بيت خديجة رضي الله عنها', 'وفزعمنه'],
+      // (v373-SRC, round 7) appended — the rest of «في بيت خديجة»: Khadīja asks, Waraqa named (134); what she knew of him and her «كَلَّا! وَاللهِ مَا يُخْزِيكَ اللهُ أَبَدًا …» (135):
+      [134, 'في بيت خديجة رضي الله عنها', 'وسالتخديجه'], [135, 'في بيت خديجة رضي الله عنها', 'وكانتمناعرف'],
+      // (v373-SRC, round 7) appended — «بين يدي ورقة بن نوفل» (the editor's bracketed heading), its first three paragraphs:
+      [136, 'بين يدي ورقة بن نوفل', 'وقدقالتذلك'],
+      // (v373-SRC, round 7) appended — the rest of «بين يدي ورقة»: Waraqa's words and «أَوَ مُخْرِجِيَّ هُمْ؟!» (137); his answer and the pause of the revelation (138):
+      [137, 'بين يدي ورقة بن نوفل', 'واخبررسول'], [138, 'بين يدي ورقة بن نوفل', 'قالورقه'],
+      // (v373-SRC, round 7) appended — the two short sections after it (the editor's bracketed headings): Khadīja's Islam (139); ʿAlī and Zayd (140):
+      [139, 'إسلام خديجة رضي الله عنها وأخلاقها', 'وامنتبه'], [140, 'إسلام علي بن أبي طالب، وزيد بن حارثة رضي الله عنهما', 'ثماسلمعلي']];
+    // (v373-SRC, round 7) [33, 194, 3025] → [35, 206, 3174]: WITHOUT chapters 134–135 the package is the round-6 one (33 chapters, 194 / 3025);
+    // WITH them +2 chapters, +5 + 7 sentences, +47 + 102 tokens (the two ledger lines above) — no older chapter file changed;
+    // then [35, 206, 3174] → [36, 211, 3233]: chapter 136 (+5 sentences, +59 tokens), the same proof;
+    // then [36, 211, 3233] → [38, 221, 3331]: chapters 137–138 (+7 + 3 sentences, +65 + 33 tokens), the same proof;
+    // then [38, 221, 3331] → [40, 230, 3422]: chapters 139–140 (+2 + 7 sentences, +19 + 72 tokens), the same proof
+    const COUNTS = [40, 230, 3422], LEVEL = 5;
     const PERMISSION = '«I do have the permission of al-Nadwī. And al-Nadwī bestowed all his Arabic teaching materials of this kind on the whole Islamic world; his family holds no copyright.»';
     const raw = fs.readFileSync(path.join(ROOT, 'research/sources/al-sira-al-nabawiyya-nadwi-src.txt'), 'utf8').normalize('NFC');
     let matn = [], keep = false;   // al-Nadwī's matn only: the hashiya (the editor's notes) is never read
