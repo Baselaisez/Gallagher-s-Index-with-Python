@@ -4139,7 +4139,8 @@ if (!CHROME) {
     // affordable: 60.2/74.5 -> 61.2/76.5, stable across three seeds
     // (61.2-61.3 / 75.4-76.5). A fifth pair (governor-key×position) was
     // noise alone and nothing in the ensemble — dropped. Floors raised.
-    if (a.cv1 < 63.0) throw new Error('held-out first-guess regressed to ' + a.cv1 + '%');   // (wave 83) the floor rose with the three neighbourhood features
+    // (v373-ML) Irab373 (the neighbours' ending sign, closed key, two-case sign) + Shape373 measured 65.51 / 80.75 → 65.89 / 81.00 (145 folds): the floors just under it
+    if (a.cv1 < 65.8) throw new Error('held-out first-guess regressed to ' + a.cv1 + '%');   // (wave 83) the floor rose with the three neighbourhood features
     // …and re-pinned at 67 when the corpus reached 3,619 labelled tokens. The
     // measured two-guess moved 68.x -> 67.9 as Talkhis chapters 7 and 8 added
     // ~90 labels and reshaped the seventeen folds. That it was the DATA and not
@@ -4147,7 +4148,7 @@ if (!CHROME) {
     // eight new demonstratives removed from PARTICLES scores 51.0 / 67.9 as
     // well — identical to a tenth. Lower a floor only with a measurement in
     // hand and the measurement written down.
-    if (a.cv2 < 75) throw new Error('held-out two-guess regressed to ' + a.cv2 + '%');
+    if (a.cv2 < 80.9) throw new Error('held-out two-guess regressed to ' + a.cv2 + '%');
     // and it must be an HONEST gap: memorising its own corpus always scores higher
     if (a.res1 <= a.cv1) throw new Error('resubstitution should beat held-out; something is leaking');
     // (wave 112) the ceiling follows the corpus, and every move is a measurement: 4.5 s at 76 chapters (v178, ceiling
@@ -5803,8 +5804,9 @@ if (!CHROME) {
     });
     if (r.examples < 12000) throw new Error('the generated set shrank: ' + r.examples);
     if (r.shapes < 30) throw new Error('too few patterns to be worth training: ' + r.shapes);
-    if (r.top1 < 86) throw new Error('unseen-root wazn accuracy regressed to ' + r.top1 + '%');
-    if (r.top2 < 96) throw new Error('two-guess accuracy regressed to ' + r.top2 + '%');
+    // (v373-ML) Shape373 (the zawāʾid skeleton and the vowel pattern) measured 91.7 / 98.9 → 98.6 / 99.8: the floors just under it
+    if (r.top1 < 98.5) throw new Error('unseen-root wazn accuracy regressed to ' + r.top1 + '%');
+    if (r.top2 < 99.7) throw new Error('two-guess accuracy regressed to ' + r.top2 + '%');
     if (r.ms > 4000) throw new Error('grading took ' + r.ms + 'ms — too slow to run in the panel');
     const want = { qadir: 'فَاعِل', mustaghfir: 'مُسْتَفْعِل', maktub: 'مَفْعُول',
                    muminun: 'مُفْعِل', miftah: 'مِفْعَال', alim: 'فَعِيل',
@@ -5982,9 +5984,10 @@ if (!CHROME) {
     if (r.examples < 18000) throw new Error('the rules generated only ' + r.examples + ' examples');
     if (r.roots < 40) throw new Error('too few roots to fold by: ' + r.roots);
     // held out BY ROOT — memorising a root cannot help here
-    if (r.top1 < 72) throw new Error('unseen-root accuracy regressed to ' + r.top1 + '%');
-    if (r.top2 < 88) throw new Error('unseen-root two-guess regressed to ' + r.top2 + '%');
-    if (r.form < 88) throw new Error('form accuracy regressed to ' + r.form + '%');
+    // (v373-ML) Shape373 (the word's vowel pattern, letters masked) measured 74.4 / 90.6 / 90.8 → 77.7 / 92.7 / 93.9: the floors just under it
+    if (r.top1 < 77.6) throw new Error('unseen-root accuracy regressed to ' + r.top1 + '%');
+    if (r.top2 < 92.6) throw new Error('unseen-root two-guess regressed to ' + r.top2 + '%');
+    if (r.form < 93.8) throw new Error('form accuracy regressed to ' + r.form + '%');
         // the GRADE is expensive (five folds over the whole generated set) and is
     // never on a user path — only training is, and that is one pass.
     if (r.ms > 15000) throw new Error('generate+train+grade took ' + r.ms + 'ms');
