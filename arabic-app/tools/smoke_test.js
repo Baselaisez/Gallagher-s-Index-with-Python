@@ -26849,6 +26849,33 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (bad.length) throw new Error(bad.join(' | '));
   });
   // <<< v372-SEC
+  // >>> v373-HAD
+  await check('v373-HAD — what is shown as certain on a sentence vowelled in part (a reading that contradicts its own case is open; a word typed with no mark, or a muḍāf ilayh whose head shows no ending, is at most likely), the grammarians\' term-noun is no naʿt, the lām of the answer is an added letter, a particle\'s binā read in a later clause, the lām and the sixth bāb the analyzer missed', async () => {
+    const r = await page.evaluate(() => { const o = {}; const tiers = s => { conjState.jumla = s; const h = Gen334.drain(null, null, () => jumlaGen367()); const d = new DOMParser().parseFromString('<div>' + h + '</div>', 'text/html'); const m = {}; d.querySelectorAll('li').forEach(li => { const w = li.querySelector('.vw'); if (w) m[w.textContent] = li.getAttribute('data-tier') || ''; }); return m; };
+      o.zalim = tiers('ليسَ لعرق ظالمٍ حقٌّ')['ظالمٍ']; o.layla = tiers('لأَطُوفَنَّ اللَّيْلَةَ عَلَى سَبْعِينَ امْرَأَةً'); o.nazar = tiers('وَمَنْ ابْتَاعَهَا فَهُوَ بِخَيْرِ النَّظَرَينِ')['النَّظَرَينِ'];
+      Had373.off = true; o.zalimOff = tiers('ليسَ لعرق ظالمٍ حقٌّ')['ظالمٍ']; Had373.off = false;
+      const sh = s => (ShartEngine.read(SentenceAnalyzer.analyze(s)) || []).map(f => f.mark).join(',');
+      o.shart = [sh('لو جاء زيد لقيته'), sh('لو جاء زيد لأكرمته'), sh('لو جاء زيد أكرمته')]; ShartEngine.offRadL373 = true; o.shartOff = sh('لو جاء زيد لقيته'); ShartEngine.offRadL373 = false;
+      o.hc = ['«مَا» الْحِجَازِيَّةُ النَّافِيَةُ تَعْمَلُ عَمَلَ لَيْسَ، حَرْفٌ مَبْنِيٌّ عَلَى السُّكُونِ.', 'الْفَاءُ عَاطِفَةٌ، وَمَا الْفَاءُ عَاطِفَةٌ، وَمَا حَرْفُ نَفْيٍ مَبْنِيٌّ عَلَى السُّكُونِ.', 'الْفَاءُ عَاطِفَةٌ، وَأَنْتَ ضَمِيرٌ مُنْفَصِلٌ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ.', 'اللَّامُ حَرْفُ جَرٍّ، وَالضَّمِيرُ مَبْنِيٌّ فِي مَحَلِّ جَرٍّ.', 'لَفْظٌ مَحْكِيٌّ — حَرْفُ تَوْكِيدٍ وَنَصْبٍ، وَالْكَافُ اسْمُهَا — مَبْنِيٌّ.', 'فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ.'].map(x => CaseEngine.humanCase(x));
+      CaseEngine.offHarf373 = true; o.hcOff = CaseEngine.humanCase('«مَا» الْحِجَازِيَّةُ النَّافِيَةُ تَعْمَلُ عَمَلَ لَيْسَ، حَرْفٌ مَبْنِيٌّ عَلَى السُّكُونِ.'); CaseEngine.offHarf373 = false;
+      const k = s => SentenceAnalyzer.analyze(s).map(x => (x.kind || '').replace(/\?$/, '')).join(',');
+      o.an = [k('لأَطُوفَنَّ اللَّيْلَةَ'), k('وَاللهِ لأَضْرِبَنَّكَ'), k('إِنِّي لَأَحْسِبُ أَنِّي'), k('أَحْسِبُ'), k('لأَكْرَمُ النَّاسِ'), k('لأَهْلِهِ'), k('يَحْسَبُ')];
+      Analyze373.off = true; o.anOff = [k('لأَطُوفَنَّ اللَّيْلَةَ'), k('أَحْسِبُ')]; Analyze373.off = false;
+      o.cut = (() => { const rows = SentenceAnalyzer.analyze('خبر مبتدأ محذوف'); return (DabtEngine.decide(rows).out || []).map(x => x && x.rule).join(','); })();
+      return o; });
+    const bad = [];
+    if (r.zalim === 'certain' || r.zalimOff !== 'certain') bad.push('HEAD: «ظالمٍ» after the bare «لعرق» ' + r.zalim + ' (off: ' + r.zalimOff + ')');
+    if (r.layla['اللَّيْلَةَ'] === 'certain') bad.push('the night: ' + JSON.stringify(r.layla));
+    if (r.nazar !== 'certain') bad.push('control «بِخَيْرِ النَّظَرَينِ» (the head\'s kasra written) is no longer certain: ' + r.nazar);
+    if (r.shart.join('|') !== 'bare|lam|bare' || r.shartOff !== 'lam') bad.push('ShartEngine: ' + JSON.stringify(r.shart) + ' off ' + r.shartOff);
+    if (r.hc.join(',') !== 'harf,harf,mabni,mabni,mabni,mabni' || r.hcOff !== 'mabni') bad.push('humanCase: ' + r.hc + ' off ' + r.hcOff);
+    if (!/^verb,noun$/.test(r.an[0]) || !/,verb$/.test(r.an[1]) || !/^particle,verb,particle$/.test(r.an[2]) || r.an[3] !== 'verb' || !/^noun/.test(r.an[4]) || r.an[5] !== 'noun' || r.an[6] !== 'verb') bad.push('Analyze373: ' + JSON.stringify(r.an));
+    if (!/^noun/.test(r.anOff[0]) || r.anOff[1] !== 'noun') bad.push('Analyze373 off: ' + JSON.stringify(r.anOff));
+    if (!/^mubtada,mudafIlayh,/.test(r.cut)) bad.push('«خبر مبتدأ محذوف»: ' + r.cut);
+    const je = fs.readFileSync(path.resolve(__dirname, 'jumla_equal.js'), 'utf8'); if (!/Jumla367\.after = res/.test(je) || !/never ended/.test(je)) bad.push('tools/jumla_equal.js no longer awaits the stepped reading\'s end');
+    if (bad.length) throw new Error(bad.join(' | '));
+  });
+  // <<< v373-HAD
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
   });

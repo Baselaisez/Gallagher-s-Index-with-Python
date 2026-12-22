@@ -10,8 +10,10 @@ Exact where the surface is exact, silent where it is not: إِذْ narrates and 
 فُجَائِيَّة) opens a nominal sentence; لَوْ of the wish (``InshaEngine.lawTamanni``) is no conditional; لَوْلَا right before a verb is its
 taḥḍīḍ face.
 
-One page reading is reproduced as it stands: a verb with NO segment list passes the lām-of-the-answer test (``/^لَ?$/`` on an empty
-first segment), so its ``mark`` is ``lam`` — the page's own behaviour, kept (see research/qawaid-hoca-v371.md for the checker's note).
+(v373-HAD) The lām of the answer is a letter ADDED to the verb: an answer verb whose own root opens on lām («لَقِيتُهُ», ل ق ي) used to pass
+the second test (``/^ل[^ا]/`` on the bare word) and was marked ``lam``; it is ``bare`` now unless a second lām stands before the radical
+(«لَلَبِسَ»). ``ShartReader(rad_l=False)`` is the page's ``ShartEngine.offRadL373`` (the old reading). (v372-OOP's note here said «a verb
+with no segment list» — measured on the page, an empty first segment does not pass ``/^لَ?$/``; the radical lām was the case.)
 
 ``ShartReader.murib_shart(rows, oracle)`` is ``Murib._shart``: the same frames, and none where the reader throws (the page's catch).
 
@@ -20,6 +22,8 @@ condition verb. ``ShartEngine.ADAT`` / ``DOC`` are tables (``gate_tables.py``, g
 """
 
 from __future__ import annotations
+
+import re
 
 from dataclasses import dataclass
 from typing import Any, List, Mapping, Optional, Sequence
@@ -51,9 +55,10 @@ class ShartFrame:
 
 
 class ShartReader:
-    def __init__(self, adat: Optional[Mapping[str, str]] = None, doc: Optional[Mapping[str, Any]] = None) -> None:
+    def __init__(self, adat: Optional[Mapping[str, str]] = None, doc: Optional[Mapping[str, Any]] = None, *, rad_l: bool = True) -> None:
         self.adat = GT.SHART_ADAT if adat is None else adat
         self.doc = GT.SHART_DOC if doc is None else doc
+        self.rad_l = rad_l   # (v373-HAD) False = the page's ShartEngine.offRadL373
 
     @staticmethod
     def _bare(w: Any) -> str:
@@ -96,7 +101,9 @@ class ShartReader:
             while 0 < j < n:
                 b0 = letters(rows[j].get("w") or "")
                 seg0 = (rows[j].get("seg") or [None])[0] or ""
-                if rows[j].get("kind") == "verb" and (t("^لَ?$", strip_ar(seg0)) or t("^ل[^ا]", b0)):
+                # (v373-HAD) the lām of the answer is ADDED: a root on lām (لَقِيتُهُ) opens on its own radical — the page's ShartEngine.offRadL373
+                rad_l = self.rad_l and t("^ل", re.sub(r"\s+", "", str(rows[j].get("root") or ""))) and not t("^لل", b0)
+                if rows[j].get("kind") == "verb" and (t("^لَ?$", strip_ar(seg0)) or (t("^ل[^ا]", b0) and not rad_l)):
                     jawab, mark = j, "lam"
                     break
                 if t("^فَ?$", strip_ar(seg0)) and seg0:
