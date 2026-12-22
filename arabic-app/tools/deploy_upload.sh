@@ -19,6 +19,11 @@ set -euo pipefail
 B="${1:?usage: deploy_upload.sh BUNDLE_DIR}"; B="$(cd "$B" && pwd)"
 [ -f "$B/reader.html" ] && [ -f "$B/sw.js" ] || { echo "not a web bundle: $B"; exit 2; }
 : "${DEPLOY_HOST:?DEPLOY_HOST is not set}" "${DEPLOY_USER:?DEPLOY_USER is not set}" "${DEPLOY_PATH:?DEPLOY_PATH is not set}"
+# (v373) a secret pasted with a newline or spaces around it («21⏎») broke the URL and lftp retried until it gave up («cd: Fatal error:
+# max-retries exceeded»): the host, port, user and path are trimmed (a password is taken as it is)
+trim() { printf '%s' "$1" | tr -d '\r\n' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//'; }
+DEPLOY_HOST="$(trim "$DEPLOY_HOST")"; DEPLOY_USER="$(trim "$DEPLOY_USER")"; DEPLOY_PATH="$(trim "$DEPLOY_PATH")"; DEPLOY_PORT="$(trim "${DEPLOY_PORT:-}")"
+DEPLOY_HOST="${DEPLOY_HOST#ftp://}"; DEPLOY_HOST="${DEPLOY_HOST#ftps://}"; DEPLOY_HOST="${DEPLOY_HOST#sftp://}"; DEPLOY_HOST="${DEPLOY_HOST%/}"
 PROTO="${DEPLOY_PROTOCOL:-sftp}"; SWITCH="${DEPLOY_SWITCH:-ordered}"; KEEP="${DEPLOY_KEEP:-3}"
 case "$PROTO" in sftp) PORT="${DEPLOY_PORT:-22}";; ftps) PORT="${DEPLOY_PORT:-21}";; *) echo "DEPLOY_PROTOCOL must be sftp or ftps"; exit 2;; esac
 [ "$SWITCH" = ordered ] || [ "$SWITCH" = symlink ] || { echo "DEPLOY_SWITCH must be ordered or symlink"; exit 2; }
@@ -45,9 +50,18 @@ lf() {   # run an lftp script on the host
          if [ -n "${DEPLOY_PASSWORD:-}" ] && [ -z "${DEPLOY_KEY:-}" ]; then echo "open --env-password -u $DEPLOY_USER sftp://$DEPLOY_HOST:$PORT"
          else echo "open -u $DEPLOY_USER, sftp://$DEPLOY_HOST:$PORT"; fi
     else echo "set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate yes"
+         # (v373) shared hosting: the FTP server's certificate names the SERVER (e.g. srvNN.host.com), not ftp.<domain>. Best: DEPLOY_HOST =
+         # the name the certificate carries. Else pin THAT certificate: for ftps, DEPLOY_KNOWN_HOSTS may hold its SHA-1 fingerprint
+         # (AA:BB:…, from the failed run's log) — only that certificate is accepted under another name; a renewed certificate needs a new pin.
+         PIN="$(printf '%s' "${DEPLOY_KNOWN_HOSTS:-}" | tr -d '[:space:]' | tr 'a-f' 'A-F')"
+         if [[ "$PIN" =~ ^([0-9A-F]{2}:){19,31}[0-9A-F]{2}$ ]]; then echo "set ssl:verify-certificate/$PIN no"; fi
          echo "open --env-password -u $DEPLOY_USER ftp://$DEPLOY_HOST:$PORT"; fi
     cat; } > "$W/script.lftp"
-  lftp -f "$W/script.lftp"
+  if lftp -f "$W/script.lftp"; then return 0; fi
+  echo "!! the connection or a command failed — the same script once more with lftp's own log (the password is never printed):" >&2
+  { echo "debug 3"; cat "$W/script.lftp"; } > "$W/script.dbg.lftp"
+  lftp -f "$W/script.dbg.lftp" 2>&1 | grep -viE 'pass|password' | tail -40 >&2 || true
+  return 1
 }
 HASHED_GLOBS="--include-glob app-*.js --include-glob app-*.js.br --include-glob app-*.js.gz --include-glob data/*-*.js --include-glob data/*-*.js.br --include-glob data/*-*.js.gz"
 ENTRY_GLOBS="--exclude-glob index.html* --exclude-glob reader.html* --exclude-glob manifest.webmanifest* --exclude-glob .htaccess --exclude-glob sw.js*"

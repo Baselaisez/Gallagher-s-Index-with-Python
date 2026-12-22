@@ -1925,3 +1925,49 @@ Decided: push as it stands, with the one failing check, «v372-H roles» (the lo
 - **SRC** (/home/user/q-src373): al-Nadwī ch. 132 (9 s / 109 t) and 133 (3 s / 37 t); Ḥayāt al-Ṣaḥāba: salman-wa-qudama (8 s / 76 t), ibn-rawaha-yajlis (5 s / 77 t), salman-fi-al-madbagha (8 s / 77 t); five source witnesses fetched; a proof tool. No commit yet.
 
 **Waiting on people:** the owner's Colab run (bundle and notebooks sent) and his traceback if it stops again; the deploy (the workflow to main, then a dry run); the five exposed test rows; STO's content questions; a working API key; the kanal sheets; the irab-300 focused sheet; 059#7.
+## 2026-12-22 ~09:45 UTC — the owner's Colab round 2 is in: the model beats the engines' first choice on every DEV source; the website dry run is green; Tashkil369's GPL source
+
+**The owner's Colab run (step 1, `qissa_run_v372.zip`, 257 MB), taken in with `ft_intake.py`:** 3 seeds × 6 epochs on a T4; seed 372 kept (key 0.9018; 371: 0.8900, 373: 0.8982). 4,327 DEV rows, support-only audit 0. TEST not read. Students and ONNX not sent yet.
+
+| DEV source | head | n | engines' first | model alone | engines + model offer |
+|---|---|---|---|---|---|
+| owner-dev | ending | 969 | 91.43 | 97.63 | 97.73 |
+| owner-dev | role | 973 | 87.05 | 96.81 | 98.56 |
+| dev-roles (Qurʾān) | ending | 8,852 | 88.61 | 96.81 | 96.07 |
+| dev-roles | role | 7,757 | 74.59 | 90.00 | 92.01 |
+| dev-side | ending | 41,133 | 89.67 | 95.23 | 96.83 |
+| dev-typed | ending | 3,102 | 79.59 | 89.52 | 88.56 |
+| ḥadīth | ending | 47 | 78.72 | 95.74 | 93.62 |
+| ḥadīth | role | 51 | 66.67 | 88.24 | 88.24 |
+
+«Engines + model offer» counts a word right when the engine's first is right or the model's offer is. The engine column still holds Tashkil369. The ḥadīth rows are few.
+
+**The first run had failed** at the first DEV evaluation: owner-dev «المثل» carried 10 marks for 5 letters (`771f985f`, fixed; the bundle re-sent).
+
+**The website (`qissa-deploy.yml`, added to main by the owner):** run 1 failed (a newline in the port secret), run 2 failed (sftp chosen on port 21), run 3 failed (the FTP certificate names the server, not the domain), run 4 — a dry run — is GREEN: logged in, public_html empty. Fixes in `tools/deploy_upload.sh`: trimmed secrets, a certificate pin, a log on failure. Nothing has been uploaded yet.
+
+**Found: Tashkil369 (v369) ships a frame table of 130,000 keys, two weight sets and a calibration table fitted on Tashkeela, which is GPL-2.0.** This breaks the owner's rule «nothing derived from GPL data ships», and has since v369. It was missed when the rule was written.
+- The owner chose the clean retrain: «Keep the so far developments and improvements saved. But lets keep on with option 1 and open-source Quranic Arabic Corpus kind of permissive datas». The Quranic Arabic Corpus is itself GNU GPL, so it is not used.
+- He then asked: «Delete the tashkala name from the repository but words derivations and training that we have used tashkela so far has to be saved … with no-name». Not done: the name is the record of where the weights came from. The v369 weights and their provenance stay in the repository and stop shipping.
+- Found wrong in v373-ML's first plan: the clean prior was to be calibrated on trainside + devside, which are Tashkeela books. Corrected: only clean rows may fit anything that ships.
+- New route: the owner's own model (trained with 0 GPL rows) vowels public-domain text as the teacher for the clean prior.
+
+**The owner also said:** «Why we are not testing our models in Colab just training? Test also has to be included.» `final_test.ipynb` and the sealed test bundle were sent (60 records; this will be their second read — Run G was the first — so round 3 needs new ones).
+
+**Running:** v373 HAD, TWIN, ML, SRC. **Waiting on people:** Colab steps 2, 3 and the final test; the go for the real upload; the five exposed test rows; about 60 new test sentences; the earlier list.
+## 2026-12-22 10:22 UTC — scheduled trace: v373-CORP started and finds 1,062 vowelled classical books; the clean prior is training; the engines read against the owner's model
+
+**The owner said (since 09:45):** «Find open source models that we can use like Tashkela in the same quality or better and keep uptading. For the latest run_zip keep also training and improving of our engines and models. And what we will do with CoLab now?»
+Decided: 616 Hugging Face datasets and models were listed by search (`<scratchpad>/lic/hf.txt`) and the likeliest cards read. Most of the openly licensed diacritizers read are trained on Tashkeela by their own cards (Fine-Tashkeel, Tashkeel-700M, tashkeel-nano-commercial) or on non-commercial data (Tashkeel-v2, Sadeed_Tashkeela). No ready-made model is taken. A clean corpus is built from Shamela directly instead. Colab now: distill, export_onnx, then final_test once; train_v2 is not run again until a new package exists. The pinned distill / export notebooks were sent.
+
+**Running (`<scratchpad>/<name>373/`):**
+- **CORP** (started 09:59; /home/user/q-corp373). From the 8,589-book Shamela dump: 4,264 candidates (author dead by 1300 AH, not hidden; 143 titles walled as Tashkeela's). The bar is 0.70 of letters marked (the pages are bimodal), which gives **1,062 books**; extraction running. No word count or quality figure yet. Nothing ships until the owner decides on the editors'-rights question.
+- **ML** (/home/user/q-ml373). The clean prior: 94,334 words (shelf + Qurʾān TRAIN), and a second one with 254,867 silver words vowelled by the owner's model (kept at p ≥ 0.93: 57.4 % of words, 98.27 % of whole words right on DEV without dev-side). The seed choice recomputed without the Tashkeela dev-side books is the same (372). The calibration no longer holds a Tashkeela row. Results to come. Also adopted, held-out: IrabModel + three features, 65.52 / 80.73 → 65.83 / 81.05; SarfTagger 74.4 → 77.7; IsmTagger 91.7 → 98.6. Rejected: the figure softmax (22 / 103, equal), the bāb's Lāmiyya roots (62.24, equal).
+- **HAD** (/home/user/q-had373), wip `4eeb7e24`, `c0c7e3c1`, `0d7a541c`. `jumla_equal` was the tool's fault (it read the previous sentence's answer): 0 of 600 differ now. Certain words the owner's model contradicts: 20 of 2,928 on DEV, 13 of them the «لَهُ» labelling convention. The five heads QWD held back stay out: letting three or five in lowered the TRAIN passages from 84.93 to 84.74 / 84.77.
+- **TWIN** (/home/user/q-twin373): Qawaid373 A1 (أَمَّا and its relative) in page and Python, 43,703 sentences, 0 differ; on the open sets DEV +5, retired +2, TRAIN-q +4, nothing worse. kanaGate327 and diptoteObj330 twinned, 0 differ.
+- **SRC** (/home/user/q-src373): `d8bdc7e0`, `a2e41bed` — al-Nadwī 132–133, three Ḥayāt al-Ṣaḥāba stories; every received story proved against its source; refit byte-stable. Two unit tests failed and are being fixed: a stale fixture, and «ائْتَلَفَ» written without its waṣl kasra.
+
+**Found wrong:** the 25,000-sentence modern Arabic set (CC BY 4.0) was given to the owner as «possible, quality being checked». CORP hand-read 20 sentences: 12 carry a wrong mark. Not used.
+**Slow:** five agents share one heavy lock on four cores; several full measures were cancelled or cut for it.
+
+**Waiting on people:** Colab steps 2 and 3 and the final test; about 60 new test sentences; the editors'-rights decision; the five exposed test rows; the go for the real website upload (after the clean prior); the earlier list.
