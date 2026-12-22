@@ -668,13 +668,24 @@ class AlifNasb(Qaida):
         v, r, x = s[i - 1], s[i], s[i + 1]
         if (not v or not r or v.stop or not v.verb or v.act != "act" or not v.tr or v.enc or v.raf_pron or not r.tan or r.act or ZAMAN.match(r.b) or "فاعل" not in r.L):
             return None
-        if s.end(i):
+        if s.end(i) or not x.noun and not x.verb and not AlifNasb.free(s, i + 1):
             return "hid"
         if not x.noun or x.fused or x.v and x.v != "raf" or not s.end(i + 1):
             return None
         if GHAIB.match(x.enc) and not x.joined:
             return "juz" if JUZ.match(x.b) and not x.v else "late"
         return "two" if (x.al or x.propn) and not x.enc and not x.act else None
+
+    @staticmethod
+    def free(s, k):
+        """A name that could be the doer further on, before the next verb or stop («ضرب زيدا في الدار عمرو»)."""
+        while s[k] and not s[k].verb:
+            if s[k].noun and (s[k].propn or s[k].al) and not s[k].fused and not s[k].jarr:
+                return True
+            if s[k].stop:
+                return False
+            k += 1
+        return False
 
     def at(self, s, i):
         if self.head(s, i):
@@ -688,12 +699,34 @@ class AlifNasb(Qaida):
         return self.say("failOrBadal", i - 2, i - 1) if g == "late" else None
 
 
+class HalMajrur(Qaida):
+    """«مَرَّ بِزَيْدٍ جَالِسًا»: the ḥāl after an intransitive verb's jarr phrase."""
+
+    id = "hal-majrur"
+    cite = "اعلم أن صاحب الحال قد يكون مجرورا بحرف جر غير زائد، كقولك: مررت بهند جالسة"
+    src = "ibn_aqil:6437"
+
+    @staticmethod
+    def head(s, i):
+        r, p = s[i], s[i - 1]
+        if not r or not p or p.stop or not r.noun or not r.tan or not (r.act or r.adj) or "فاعل" not in r.L or not p.noun or "مجرور بحرف الجر" not in p.L:
+            return -1
+        j = i - 2 if s[i - 2] and s[i - 2].verb else i - 3
+        v, y = s[j], s[j + 1]
+        return j if v and v.verb and v.act == "act" and not v.tr and not v.stop and not v.enc and not (y and y.stop) else -1
+
+    def at(self, s, i):
+        if self.head(s, i) >= 0:
+            return self.say("hal")
+        return self.say("verbHid") if i in (self.head(s, i + 2), self.head(s, i + 3)) else None
+
+
 class ZarfZaman(Qaida):
     id = "zarf-zaman"
     cite = "لاشتراكهما في الزمانية نحوه (صمت دهرا) و (أفطرت اليوم)"
     src = "fawaid:2653"
     #: verbs that take a time as their object («خاف يوما») or make a sentence of it
-    NOT = re.compile("^(خاف|خشي|اتقي|رجا|ذكر|انذر|قضي|انتظر|جعل|كان|صار|وعد|نسي|احب|يوم|راي|شهد|ادرك|عاش|امضي|وصف)$")
+    NOT = re.compile("^(خاف|خشي|اتقي|رجا|ذكر|انذر|قضي|انتظر|جعل|كان|صار|وعد|نسي|احب|يوم|راي|اري|شهد|ادرك|عاش|امضي|وصف)$")
 
     def at(self, s, i):
         r, p, q, x = s[i], s[i - 1], s[i - 2], s[i + 1]
@@ -991,7 +1024,7 @@ class NasbLaIdafa(Qaida):
 
     def at(self, s, i):
         r, x = s[i], s[i + 1]
-        if r.tan and re.search("مضاف اليه|مبتدا|فاعل", r.L.split(" — ")[0]) and not re.search("اسم الفاعل|مفعول|، (حال|تمييز|نعت|ظرف|بدل|توكيد|خبر)", r.L):  # the office, not the «الفاعل» of its explanation
+        if r.tan and not re.match("^[وف]?ا[بخ]انا$", r.b) and re.search("مضاف اليه|مبتدا|فاعل", r.L.split(" — ")[0]) and not re.search("اسم الفاعل|مفعول|، (حال|تمييز|نعت|ظرف|بدل|توكيد|خبر)", r.L):  # the office, not the «الفاعل» of its explanation
             dual = x and not r.stop and x.noun and (x.al or x.propn) and not x.fused and "مضاف اليه" not in r.L      # «غلاما زيد»: the dual less its nūn
             dual = dual or x and not r.stop and x.noun and not r.v and "مضاف اليه" in x.L and not x.tan or r.b.startswith("ف")
             if not dual and not re.search("مؤخر|مقدم", r.L) and not any(z.verb and f"فاعله «{r.b}»" in z.L for z in s.w):
@@ -1075,7 +1108,7 @@ class Nahw374:
 
     RULES = (TamyizMiqdar, Sir, JumlaRabit, BaZaida, HalSadda, JumlaAyn, HalMuqaddam, HalMudafIlayh, KamMumayyiz, KamMaful, FailMuakhkhar, FailBaadDamir, WasfKhabar, WasfBare, Ishtighal, AyyMaful, AlMudaf,
              ZarfDamir, BadalIshtimal, AdadMaful, ManIstifham, ManLi, Tawkid, MafulThani, MafulSarih,
-             AlifNasb, ZarfZaman, MustathnaMuqaddam, BadalIlla, HalNakira, MaHijaziyya, TawkidNafs, BadalBaad, MunadaMudaf,
+             AlifNasb, HalMajrur, ZarfZaman, MustathnaMuqaddam, BadalIlla, HalNakira, MaHijaziyya, TawkidNafs, BadalBaad, MunadaMudaf,
              NaatMunada, AfalMudaf, NaatLa, NaatNisba, WawMaiyya, TamyizNisba, NaatNasb, NaatTa, NasbLaIdafa, ZarfMudaf, AlamMudaf, ZarfHuna, NunIdafa)
 
     def __init__(self) -> None:

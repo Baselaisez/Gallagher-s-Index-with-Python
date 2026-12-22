@@ -137,7 +137,7 @@ class Tanwin(KalimaQaida):
     id, src = "tanwin", "ibn_aqil:9595"
 
     def at(self, x):
-        return {"k": "nounA"} if (x.bare and x.verb and not x.first and not x.enc and re.match("^(?!هات)[^وفيآ].*[^اوي]ا$", x.b) and x.nounA == "noun" and x.cell and x.cell[0] != "mudari"
+        return {"k": "nounA"} if (x.bare and x.verb and not x.first and not x.enc and re.match("^(?!هات|[عم]نا$)[^وفيآ].*[^اوي]ا$", x.b) and x.nounA == "noun" and x.cell and x.cell[0] != "mudari"
                                   and not x.two and not (x.halP and re.match("^[^ا]ا[^اوي][^اوي]ا$", x.b))  # «رجلا صالحا»: the quality is read as one already
                                   and not re.match("^(?:يا|لم|لن|لا|ما|ان|أن|قد|إذا|اذا|الذين|ثم|و)$", x.p1)) else None
 
