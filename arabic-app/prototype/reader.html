@@ -16391,6 +16391,35 @@ class Qawaid372 {
       o.rule = "mubtada"; o.q372 = "Q1"; });
   }
 }
+/* (v373-TWIN) RULES FROM THE BOOKS, round 2 — Qawaid373, the same contract as Qawaid372 (it runs after it, on DabtEngine.decide's out where the iʿrāb card
+   reads it, Murib._decide / _decidePure, and only on a word the reading left WITHOUT an office — its rule «mabni» or empty). Twin:
+   qissa_core/core_grammar/nahw/qawaid373.py. Switch: Qawaid373.on (all), Qawaid373.offA1 (the rule).
+     A1 the relative after «أَمَّا» — «وَهُوَ حرف شَرط وتفصيل وتوكيد … ويفصل بَين أما وَبَين الْفَاء بِوَاحِد من أُمُور سِتَّة أَحدهَا الْمُبْتَدَأ كالآيات السَّابِقَة
+        {فَأَما الَّذين آمنُوا فيعلمون أَنه الْحق من رَبهم}» (Mughnī l. 554, 571); the TRAIN statements «فَأَمَّا مَنْ أَعْطَى» «حرف شرط وهو رفعٌ بالابتداء» (Ibn
+        Khālawayh, Iʿrāb thalāthīn sūra p. 107), «فَأَمَّا مَنْ ثَقُلَتْ مَوَازِينُهُ» «رفع بالابتداء» (ibid. p. 159; al-Naḥḥās p. 1392 «في موضع رفع بالابتداء والجملة
+        الخبر»). A relative or conditional noun (مَنْ، مَا، الَّذِي and its family) right after أَمَّا — the analyzer's «amma», never إِمَّا («imma»), and where the
+        word is vowelled its mīm doubled (أَمَا the opener, «أَمَا إِنَّهُ», is another word) — whose office the reading left open is the mubtadaʾ: of the six
+        that may stand between أَمَّا and its fāʾ, a relative can be no fronted khabar (that is a jarr phrase: أَمَّا فِي الدَّارِ فَزَيْدٌ) and a noun the answer
+        governs is not a relative (فَأَمَّا الْيَتِيمَ فَلَا تَقْهَرْ — not this rule). Controls: «أَمَا الَّذِي …» (no shadda), «إِمَّا الَّذِي …», «فَأَمَّا الْيَتِيمَ».
+   Tried and not built (the readings they need are the analyzer's, not an office left open — named for the engines): «وَمَا أَدْرَاكَ مَا الْقَارِعَةُ»
+   (أَدْرَاكَ is typed a NOUN, so the second مَا's office cannot be told from it), «لَمَثُوبَةٌ / لَمَغْفِرَةٌ / لَمَسْجِدٌ» (the lām of ibtidāʾ: decide reads the
+   noun as an object in naṣb against its written ḍammatān), «بَلَى مَنْ أَسْلَمَ» (أَسْلَمَ typed a noun). */
+class Qawaid373 {
+  static on = true;
+  static offA1 = false;
+  static REL = /^(من|ما|الذي|التي|الذين|اللذان|اللذين|اللتان|اللتين|اللاتي|اللائي|اللواتي)$/;
+  static bare(x){ return stripAr(String((x && x.w) || "")).replace(/[^ء-ي]/g, ""); }
+  static apply(rows, d){ if (!this.on || !d || !Array.isArray(d.out) || !Array.isArray(rows)) return d; if (d.__q373) return d; d.__q373 = true;
+    if (!this.offA1) { try { this.amma(rows, d.out); } catch (e) {} } return d; }
+  static amma(rows, out){
+    rows.forEach((r, i) => { const o = out[i], p = rows[i - 1]; if (!p || !o || !Qawaid372.open(o)) return;
+      if (String(p.kind || "") !== "particle" || String(p.pk || "") !== "amma") return;
+      const pw = String(p.w || "").normalize("NFC"); if (/[ً-ْ]/.test(pw) && !/مّ|مَّ/.test(pw)) return;   // vowelled: the doubled mīm of أَمَّا, not أَمَا
+      if (!String(r.kind || "").startsWith("noun") || r.afterJarr || r.fusedJarr || !/^(man|ma|mawsul)$/.test(String(r.pk || ""))) return;
+      if (!this.REL.test(this.bare(r))) return;
+      o.rule = "mubtada"; o.q373 = "A1"; });
+  }
+}
 /* (v372-QWD) THE GRAMMARIANS' VOCABULARY — a lexicon class. On the owner's 300 classical iʿrāb passages 7.4 % of the words were unknown to the
    lexicon, most of them the books' own terms: مَحْذُوف، مُبْتَدَأ، زَائِدَة، مَنْصُوب، مَاضٍ، ثَانٍ … The terms are content/rules/iarab_terms.json (v372-DATA,
    218 terms: category, meaning, the app's label); the words of those terms that NO glossary of the shelf owns are the heads of
@@ -26965,9 +26994,9 @@ class Murib {
   ];
   // ── (wave 40) the muʿrib learns the fourth chapter's etiquette: the full terms, the doer on every verb line, the khabar on every
   // mubtadaʾ line, the ṣila on every relative, the passive's nāʾib, the jazm sign by what was actually removed
-  static _decide(rows){ if (!this._dm) this._dm = new WeakMap(); let d = this._dm.get(rows); if (!d) { try { d = DabtEngine.decide(rows); } catch (e) { d = { out: [] }; } try { Qawaid372.apply(rows, d); } catch (e) {} /* (v372-QWD) the classical statements' rules */ this._dm.set(rows, d); } return d; }
+  static _decide(rows){ if (!this._dm) this._dm = new WeakMap(); let d = this._dm.get(rows); if (!d) { try { d = DabtEngine.decide(rows); } catch (e) { d = { out: [] }; } try { Qawaid372.apply(rows, d); } catch (e) {} /* (v372-QWD) the classical statements' rules */ try { Qawaid373.apply(rows, d); } catch (e) {} /* (v373-TWIN) */ this._dm.set(rows, d); } return d; }
   /* (wave 164) the case layer asks the vowelling engine WITHOUT letting it rewrite the rows it is asked about: decide() retypes words and stamps flags as it reads, so a claim made after another word's claim used to see different rows than a claim made first — the same word, two answers. The claim's consultation runs on a copy; the rows stay as the analyzer wrote them. */
-  static _decidePure(rows){ if (!this._dmP) this._dmP = new WeakMap(); let d = this._dmP.get(rows); if (!d) { const cp = rows.map(r => ({ ...r, seg: Array.isArray(r.seg) ? r.seg.slice() : r.seg, notes: Array.isArray(r.notes) ? r.notes.slice() : r.notes })); this._inPure164 = (this._inPure164 || 0) + 1; try { d = DabtEngine.decide(cp); } catch (e) { d = { out: [] }; } finally { this._inPure164--; } try { Qawaid372.apply(cp, d); } catch (e) {} /* (v372-QWD) */ d.__rows164 = cp; this._dmP.set(rows, d); this._dmP.set(cp, d); } return d; }
+  static _decidePure(rows){ if (!this._dmP) this._dmP = new WeakMap(); let d = this._dmP.get(rows); if (!d) { const cp = rows.map(r => ({ ...r, seg: Array.isArray(r.seg) ? r.seg.slice() : r.seg, notes: Array.isArray(r.notes) ? r.notes.slice() : r.notes })); this._inPure164 = (this._inPure164 || 0) + 1; try { d = DabtEngine.decide(cp); } catch (e) { d = { out: [] }; } finally { this._inPure164--; } try { Qawaid372.apply(cp, d); } catch (e) {} /* (v372-QWD) */ try { Qawaid373.apply(cp, d); } catch (e) {} /* (v373-TWIN) */ d.__rows164 = cp; this._dmP.set(rows, d); this._dmP.set(cp, d); } return d; }
   static _pureRows(rows){ if (this._inPure164) return null; const d = this._decidePure(rows); return d && d.__rows164 && d.__rows164.length === rows.length ? d.__rows164 : null; }
   static _ghosts(rows, d){ if (!this._gm) this._gm = new WeakMap(); let g = this._gm.get(rows); if (!g) { try { g = TaqdirEngine.ghosts(rows, d); } catch (e) { g = []; } this._gm.set(rows, g); } return g; }
   static _shart(rows){ if (!this._sm) this._sm = new WeakMap(); let f = this._sm.get(rows); if (!f) { try { f = ShartEngine.read(rows) || []; } catch (e) { f = []; } this._sm.set(rows, f); } return f; }

@@ -26881,6 +26881,37 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (R.questions < 1000000 || R.nouns < 380000 || R.index[0] < 7000 || (R.by_via['corpus+dual'] || 0) < 15000 || (R.by_via['corpus+plural'] || 0) < 35000 || (R.by_via.istilah372 || 0) < 350)
       throw new Error('under the floors: ' + JSON.stringify([R.questions, R.nouns, R.index, R.by_via]));
   });
+  await check('v373-TWIN — Qawaid373, the relative after «أَمَّا» the mubtadaʾ (Mughnī l. 554, 571; Ibn Khālawayh, al-Naḥḥās), with its Python twin (tools/qawaid_page373.js → tools/qawaid_agree373.py; qissa_core/core_grammar/nahw/qawaid373.py), word for word, on the open Qurʾān and ḥadīth iʿrāb sets, the shelf and sentences turned from it, and its controls', async () => {
+    const os = require('node:os'), tmp = path.join(process.env.SMOKE_TRACE_DIR || os.tmpdir(), 'q373-' + process.pid + '.jsonl'), QP = require('./qawaid_page373.js');
+    const n = await QP.dump(page, tmp, { shelfEvery: 16, turnEvery: 6, openBare: false });
+    const py = require('node:child_process').spawnSync('python3', ['tools/qawaid_agree373.py', tmp], { cwd: path.resolve(__dirname, '..'), encoding: 'utf8', maxBuffer: 1 << 26 });
+    try { if (!process.env.SMOKE_TRACE) fs.unlinkSync(tmp); } catch (e) {}
+    if (!py.stdout) throw new Error('tools/qawaid_agree373.py: ' + (py.stderr || '').slice(-400));
+    const R = JSON.parse(py.stdout), C = R.controls || {};
+    console.log(`      ${R.sentences} sentences (${n.open} of the open sets, ${n.shelf} of the shelf and turned from it), ${R.words} words: renamed ${JSON.stringify(R.renamed)}, differ ${R.differ}, page errors ${R.page_err}`);
+    // measured 2026-12-22 (v373-TWIN): the whole set (every shelf sentence as written and bare, every turn, the open sets as written and bare) 43,703 sentences,
+    // 441,538 words, A1 3,429, 0 differ; this set (every 16th shelf sentence, every 6th turn, the open sets as written) — pinned at 0.
+    if (R.differ > 0 || R.page_err > 0) throw new Error('Qawaid373 and its twin part: ' + JSON.stringify(R.first.slice(0, 3)).slice(0, 1200));
+    const pos = QP.CONTROLS.slice(0, 3), neg = QP.CONTROLS.slice(3);
+    if (pos.some(t => JSON.stringify(C[t]) !== '[1]') || neg.some(t => JSON.stringify(C[t]) !== '[]')) throw new Error('the controls: ' + JSON.stringify(C));
+    const off = await page.evaluate(() => { Qawaid373.offA1 = true; let r; try { const rows = SentenceAnalyzer.analyze('فَأَمَّا مَنْ أَعْطَى وَاتَّقَى'); r = (Murib._decidePure(rows).out[1] || {}).rule; } finally { Qawaid373.offA1 = false; } return r; });
+    if (off === 'mubtada') throw new Error('Qawaid373.offA1 does not switch the rule off');
+    if (R.sentences < 7000 || (R.renamed.A1 || 0) < 400) throw new Error('under the floors: ' + JSON.stringify([R.sentences, R.renamed]));
+  });
+  await check('v373-TWIN — the decision\'s passes: DabtEngine.kanaGate327 (kāna\'s ism and khabar by the gate) against qissa_core/core_grammar/nahw/kana_gate.py (tools/kana_page373.js → tools/kana_agree373.py), call by call, on the decision\'s own readings of the open Qurʾān and ḥadīth iʿrāb sets and the shelf', async () => {
+    const os = require('node:os'), tmp = path.join(process.env.SMOKE_TRACE_DIR || os.tmpdir(), 'kana373-' + process.pid + '.jsonl'), KP = require('./kana_page373.js');
+    const n = await KP.dump(page, tmp, { step: 16, openBare: false });
+    const py = require('node:child_process').spawnSync('python3', ['tools/kana_agree373.py', tmp], { cwd: path.resolve(__dirname, '..'), encoding: 'utf8', maxBuffer: 1 << 26 });
+    try { if (!process.env.SMOKE_TRACE) fs.unlinkSync(tmp); } catch (e) {}
+    if (!py.stdout) throw new Error('tools/kana_agree373.py: ' + (py.stderr || '').slice(-400));
+    const R = JSON.parse(py.stdout);
+    console.log(`      ${n.sentences} sentences, ${R.calls} calls of the pass, ${R.records} with a sister of kāna: renamed ${JSON.stringify(R.renamed)}, threw ${R.threw}, differ ${R.differ}`);
+    // measured 2026-12-22 (v373-TWIN): every 8th shelf sentence and the open sets, as written and bare — 9,044 sentences, 1,831 calls with a sister, 142 renamings
+    // (kanaIsm 107 · kanaKhabar 33 · fail 2), 0 differ; pinned at 0. A deliberate break shows (the verb's own pronoun as the ism 28, the written ḍamma 27, the
+    // condition of zāla's family 156, the verb that closes the clause 45); the stops (_punctAt) are not reached by these readings.
+    if (R.differ > 0) throw new Error('kanaGate327 and its twin part: ' + JSON.stringify(R.first.slice(0, 2)).slice(0, 1400));
+    if (R.records < 500 || ((R.renamed.kanaIsm || 0) + (R.renamed.kanaKhabar || 0)) < 40) throw new Error('under the floors: ' + JSON.stringify([R.records, R.renamed]));
+  });
   // <<< v373-TWIN
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
