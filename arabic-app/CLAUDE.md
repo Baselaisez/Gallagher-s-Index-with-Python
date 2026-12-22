@@ -22964,3 +22964,89 @@ certainty rule. The rest of v373 (ML's taggers and IrabModel, TWIN, SRC, RULE, C
   3,750 → 3,693; the locked Burda set 70 → 51 roles shown as certain (still one wrong); the vowelling floors (locked and dev-side) in `content/eval/locked_vowel_floor.json`. Lost with the old prior: the
   stems of modern words no story holds («الوزارة، الاقتصاد، السيارة، القطار») and of a few verbs typed bare («رجحوه»): they stay bare and open, never a wrong certain.
 - **«v372-H roles»** weighed as its own note asks: at most one wrong word shown as certain in a mode (the set shows 0–4 such words, its labels are wrong 8 times in 100). Bare: none wrong now; vowelled: one.
+
+## v373-TWIN — the noun lexicon's twin; the checker, the case twin and the gates on the twins; Qawaid373; kanaGate327 (2026-12-22)
+
+Worktree `q-twin373` (tmp/twin373 from cbcafa9b); scratch `…/scratchpad/twin373/` (PROGRESS.md; `py/breaks.py` the lexicon's deliberate breaks, `js/probe.js` /
+`js/lab.js` / `js/notes.js` / `js/shart.js` a sentence's rows, decide's out and the lab's cards on any reader, `meas/amma_ab.js` the A/B of the rule on every
+«أَمَّا» verse). No story, vowel, iʿrāb line or glossary changed (inventory: «nothing is lost»); no locked set, `kanal*` file or owner TEST record opened.
+`DabtEngine.decide`, the certainty tier and the named misses (v373-HAD's) were not edited — kanaGate327 is twinned by WRAPPING it in a dump tool, not changed.
+
+**1 · The noun lexicon — `RootFinder.nounIndex` / `nounFromCorpus` → `qissa_core/core_grammar/nahw/noun_lexicon.py` `NounLexicon`.** The index walked from the
+stories as build_prototype builds them (weak bracketed and plural keys, alternates, the name/common twin, `Istilah372.feed`) and the look-up with every
+written-vowel choice (waves 20r, 54sh, 141, 177, 190, 193, 194, 196, v333 A58, v337, v362, wave 174). Check **«v373-TWIN — the noun lexicon's twin agrees»**
+(tools/noun_page373.js → noun_agree373.py): 1,076,713 questions (every surface, smart and bare form, segment, lemma and plural of the shelf, each word turned 22
+ways), index 7,587 keys both, 391,590 nouns, **0 differ** at the first whole run; breaks show (wave 193 off 1,795, v362 4, v337 8, wave 174 8,475, the table 413,
+A58 6,329). Found, not changed: a bare «وبالكتاب» (two clitics and the article) reaches no noun — only the written article is peeled (v333 A58).
+**Wired in:** `LexiconGateOracle` (nahw/lexicon_oracle.py) — «v372-OOP» runs `gates_agree372.py --twin-nouns`: 1,537,252 answers 0 differ, the record's `nn`
+and `fj` never read (33,908 and 40,680 recorded answers = the twins'); `SentenceAnalyzer.fusedJarr` → `nahw/fused.py` `FusedJarr` (its tables generated into
+gate_tables.py, compared every run). `TwinTokenOracle` (nahw/token_oracle.py) — «v371-P» runs `case_agree.py --twins`: the case twin's `nn` / `zarf` / `endV`
+from the lexicon and ZarfReader, 102,095 tokens the same, 169,151 · 79,701 · 79,701 recorded answers = the twins'.
+**The checker on the twins:** tools/qawaid_page371.js records what the six gates consult while the audit runs them (`log.gate`); `qawaid_agree.py --gates`
+audits with `qawaid.GateEngines` (+ the lexicon): 10,510 sentences, 52,553 lines, **0 differ**, 0 questions never asked — the record read only for `pure` 989,
+`alone` 710, `sign` 804, `lex` 94, `art` 6, `lazim` 2, `doer` 1 and the gates' fc 1,625 · tam 176 · sifa 7. «v371-Q» runs both audits. The unit tests'
+qawaid fixture was stale (two probes: v372's MaEngine frames and Q1) and is remade from the page.
+
+**2 · The decision's first pass — `DabtEngine.kanaGate327` → `nahw/kana_gate.py` `KanaGate`** (NasikhGate twinned; `PassThrew` where the page's pass throws on a
+missing `out` entry). tools/kana_page373.js wraps the pass while decide reads the shelf and the open sets and records every call with a sister (rows, `_orig24`,
+`_punctAt`, out before / after); **«v373-TWIN — the decision's passes: kanaGate327»**: 9,044 sentences, 1,831 calls, 142 renamings (kanaIsm 107 · kanaKhabar 33 ·
+fail 2), **0 differ**; breaks: the verb's pronoun 28, the written ḍamma 27, COND 156, the verb stop 45 (the `_punctAt` stop is not reached by these readings).
+**`DabtEngine.diptoteObj330` → `nahw/diptote_obj.py` `DiptoteObject`** (v330 «ابْتَلَى إِبْرَاهِيمَ رَبُّهُ»; `MamnuEngine.verdict` has no twin — the pass's own
+calls are recorded and handed in): the same wrapper and check; the smoke set 371 calls recorded, 207 verdicts, 6 renamings (the books' example and its turns,
+added as the passes' controls — the shelf sample reaches the verdict but never the renaming), 0 differ; breaks: the written ḍamma 7, the loop's «fail» 1.
+The same wrapper records any other pass call by call (`relabel170`, `encObj327`, `natChain333` next — research/oop-core-inventory «Round 6»).
+
+**3 · Qawāʿid from the books — `Qawaid373` (reader.html, after Qawaid372; hook in `Murib._decide` / `_decidePure`) · twin `nahw/qawaid373.py`.**
+- **A1 the relative after «أَمَّا» is the mubtadaʾ** — Mughnī l. 554 «وَهُوَ حرف شَرط وتفصيل وتوكيد», l. 571 «ويفصل بَين أما وَبَين الْفَاء بِوَاحِد من أُمُور سِتَّة
+  أَحدهَا الْمُبْتَدَأ … {فَأَما الَّذين آمنُوا}»; the TRAIN statements (Ibn Khālawayh p. 107, 159; al-Naḥḥās p. 1392). مَنْ / الَّذِي and its family (pk man / mawsul)
+  right after the analyzer's «amma» (not إِمَّا; vowelled, the mīm doubled — not أَمَا), office open, no conditional noun's frame at it (ShartIsmEngine.frameAt:
+  a twin answer handed in, recorded). Switches `Qawaid373.on` / `offA1`. Controls: أَمَا الَّذِي، إِمَّا الَّذِي، فَأَمَّا الْيَتِيمَ، أَمَّا بَعْدُ، وَأَمَّا مَا، the framed مَنْ.
+- **Measured and narrowed** (base = cbcafa9b's page; every verse with «أَمَّا» of roles DEV / retired / open371 / iarab372q / iarab372qdev / hadith372dev / hadith372train,
+  bare and vowelled, through eval_roles' own pageRun; the rule reads a row whose pk is «amma», so no other sentence can move — typed DEV holds 10 أَمَّا sentences,
+  none with a relative after it; the vowelling does not read Murib's decision): the first version (مَا too, framed مَنْ too) took the ʿUdda TRAIN's offered maful
+  away and moved two words likely → open; narrowed: **roles DEV +5 first choice (offered → right), retired +2, iarab372q TRAIN +4**, ḥadīth DEV / TRAIN and Qurʾān
+  DEV 0, no word worse, no tier moved, nothing certain changed. The shelf: 29 card lines gain «مُبْتَدَأٌ» — 17 where the author names it, 12 where the line leaves
+  the office unstated. Check **«v373-TWIN — Qawaid373 …»**: the whole set 43,705 sentences, A1 1,525, **0 differ**; the smoke set 8,072, A1 270.
+- **Tried and not built, named for the engines (v373-HAD):** «وَمَا أَدْرَاكَ مَا الْقَارِعَةُ» — أَدْرَاكَ is typed a NOUN (the card: «أَدْرَاك … خَبَرٌ» and الْقَارِعَةُ
+  its mubtadaʾ; 4 TRAIN statements say the second مَا is the mubtadaʾ); «لَمَثُوبَةٌ / لَمَغْفِرَةٌ / لَمَسْجِدٌ» — decide reads the noun after the lām of ibtidāʾ as a
+  mafʿūl in naṣb against its written ḍammatān (3 TRAIN statements: مُبْتَدَأ); «بَلَى مَنْ أَسْلَمَ» — أَسْلَمَ typed a noun; «وَاللهُ عِنْدَهُ حُسْنُ الْمَآبِ» — «وَاللهُ»
+  read as the oath's jarr against its written ḍamma; «فَأَمَّا الْيَتِيمَ» — decide reads it mubtadaʾ / raf against its written fatḥa.
+
+**4 · Speed — the hosted first visit over http (the coordinator's measure: what a phone meets).** The site as published (tools/build_site.sh, minified,
+42 files, 93 MB raw / 18.2 MB gzip) served over http with gzip by a static host (scratch `web/serve.js`; `--slow4g` shapes the LINK at the server —
+every request, the service worker's too, which DevTools' page throttling does not reach: Lighthouse's slow 4G as DevTools applies it, each response's
+first byte after 562.5 ms, all bodies sharing one 1,474.56 kbit/s pipe), a fresh mobile profile at 4× CPU, the app page (`web/first.js`: the first card,
+the shelf usable — ≥ 50 cards, no data-pending — a tap on the first card, its first sentence on screen, every body in; the bytes served by then).
+- **Before (cbcafa9b's build + this round's rule), slow 4G, 4× CPU:** first card **14.8–17.5 s** at 2.18 MB on the wire (reader.html 100 KB, app.js
+  1.41 MB gzip — 4.3 MB minified — and the core slice d1 534 KB, which the loader inserts only after app.js has run: the link idles ~2.6 s while the
+  code compiles; and the worker's install — the page again, five icons, the manifest, ~130 KB — lands inside the core's download); the first story's
+  first sentence **32.0–35.2 s** at 4.79 MB — its body (slice b1, 0.3 MB) was in at 23 s, but `BODY341.ready()` waits for the grammar slice g1 (1.1 MB
+  gzip), which shared the link with three body slices and landed at 34 s; every body in at 101–105 s (18.2 MB). Without the link shaped (4× CPU only):
+  first card 1.6–3.7 s, the first sentence 2.3–6.5 s, every body 5.8–14.4 s — the CPU is not the visitor's wait, the link is.
+- **Three changes, the same bytes and the same order of execution:** (1) `tools/pubsplit.py` puts a `<link rel="preload" as="script">` for the core
+  slice in the page (QISSA_NO_PRELOAD373=1 leaves it out); (2) the worker registers once the core is in (`typeof STORIES` — in the one-file reader it is
+  there at load, nothing changes; `window.__QISSA_SW373 = false`: at load); (3) `BODY341.pump` fetches the grammar slice ALONE before the body slices, as
+  v350 meant (a slice a tapped story waits for still goes beside it; `BODY341.par373 = false`: three at once).
+- **After, two alternated pairs:** first card **13.2 / 12.8 s** against 14.8 / 15.0 (×0.87), the first sentence **22.5 / 22.0 s** against 32.0 / 32.0
+  (×0.70, 3.59 MB on the wire against 4.79), every body 101.7 / 100.5 against 101.4 / 101.0 (=). **Sameness** (`web/same.js`, both builds, twice each,
+  Math.random seeded): STORIES, GRAMMAR, CATECHISM (as JSON), the first story's DOM and a word's sheet hash equal; the worker registers; no page error.
+  The shelf's card list differs run to run on BOTH builds (its order is not deterministic across fresh profiles) — not this change.
+- **What could load later (for the owner; not changed):** app.js is 1.41 MB of the 2.05 MB before the first card — the code of every lab, game and
+  engine; the door needs the shelf, the reader and the settings. Splitting the code (the labs' engines behind the first tap of the Atölye, as the bodies
+  are behind the door) is the next large win on a slow link (≈ 6 s of the 13). The grammar slice g1 (1.1 MB) is read by the grammar sheet and the
+  courses — a first story could open before it if `ready()` asked only for the story's own slice (the story's render reads GRAMMAR's light core only;
+  not measured here, so not changed). The lab cold opens, the Alfiyya course page and the story's first open on a fast link were read, not built:
+  railSync's scrollIntoView runs in a rAF before the paint (its layout is the frame's own); setHeader's wrappers and the cover's getComputedStyle
+  (v371-T's tint cache gained ×1.03); wujuh's cold slice is the first sentence's decide compile.
+
+**Tests and checks.** Unit tests 158 (+ test_noun_lexicon 14, test_qawaid373 4, test_kana_gate 6); fixtures noun_page.json, qawaid373_page.json, kana_page.jsonl
+(remake lines in each test's docstring), qawaid_page.jsonl remade. Inventory (research/oop-core-inventory «Round 6»): engines 114, whole twins 15, in part 9,
+no twin 88 (DabtEngine's passes kanaGate327 and diptoteObj330 twinned); the next: `RootFinder.fromCorpus`, the decision's next passes, `MansubEngine`, `Murib.doerSlot334`.
+
+**Gates — said plainly (2026-12-22).** `bash tools/local_gate.sh --quick` OK (158 + the tools' unit tests, no drift); `inventory.py --check --files-only`
+«nothing is lost». Run one by one on this tree and PASS: «v371-P» (with `--twins`), «v371-Q» (both audits), «v372-OOP» (`--twin-nouns`), «v373-TWIN — the noun
+lexicon's twin agrees», the Qawaid373 and kanaGate327 / diptoteObj330 tools at 0 differ, «v341 — speed: the door …» (door 1,621 ms at 4×, budget 1,800),
+«v372-SEC». **NOT run:** the near-whole suite and the refit chain's gates (`gen_irab_model.js --check`, `gen_drills.js --check`, `train_bab`, `train_figures`,
+figure_feats regenerated) — queued under the heavy lock from 09:00, still behind four agents' jobs at 12:00, and cancelled on the launch day at the
+coordinator's word. Qawaid373 changes decide's out (an office, not a case) on sentences with «أَمَّا» + a relative, so the iʿrāb model's rows or
+figure_feats may move: run the gates and, if one moves, the refit chain, before this branch is pushed.

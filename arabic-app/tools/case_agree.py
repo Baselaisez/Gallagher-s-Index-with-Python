@@ -56,7 +56,20 @@ def bump(d, k, n=1):
     d[k] = d.get(k, 0) + n
 
 
-def compare(lines, hoca=None):
+def twins():
+    """(v373-TWIN) the lexicon and the ẓarf reading as twins: the token oracle's nn / zarf / endV fields come from them."""
+    import importlib.util
+    from qissa_core.core_grammar.nahw.istilah import Istilah
+    from qissa_core.core_grammar.nahw.noun_lexicon import NounLexicon
+    from qissa_core.core_grammar.nahw.zarf import ZarfReader
+    spec = importlib.util.spec_from_file_location("build_prototype", os.path.join(APP, "tools", "build_prototype.py"))
+    bp = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bp)
+    tr = bp.load_irab_tr()
+    return NounLexicon.from_stories([bp.build_story(p, tr) for p in bp.discover()], Istilah.load()), ZarfReader()
+
+
+def compare(lines, hoca=None, tw=None):
     eng = sign = None
     out = {"sentences": 0, "tokens": 0, "same": 0, "differ": 0, "page_err": 0, "by_stage": {}, "by_family": {}, "differ_by_family": {}, "first": [],
            "sign": {"n": 0, "same": 0, "differ": 0, "page_err": 0, "by_class": {}, "first": []},
@@ -76,6 +89,19 @@ def compare(lines, hoca=None):
         if d.get("rw"):   # (v372-ENG) a row moved while the page read its claims ONCE — no claim may rewrite a row: the check fails on any
             out["rewritten"] = out.get("rewritten", 0) + 1
         rows = [Row(r) for r in d["rows"]]
+        if tw is not None:
+            from qissa_core.core_grammar.nahw.token_oracle import TwinTokenOracle
+            T = out.setdefault("twins", {"tokens": 0, "nn": 0, "zarf": 0, "endV": 0, "differ": {}, "first": []})
+            d["o"] = [TwinTokenOracle(o or {}, d["rows"][i], tw[0], tw[1]) for i, o in enumerate(d["o"])]
+            for o in d["o"]:
+                T["tokens"] += 1
+                T["nn"] += len(o._o.get("nn") or {})
+                T["zarf"] += "zarf" in o._o
+                T["endV"] += "endV" in o._o
+                for k, xs in o.compare().items():
+                    T["differ"][k] = T["differ"].get(k, 0) + len(xs)
+                    if len(T["first"]) < 12:
+                        T["first"].append({"id": d["id"], "field": k, "x": xs[0]})
         mine = []
         for i, pc in enumerate(d["claims"]):
             out["tokens"] += 1
@@ -146,9 +172,13 @@ def main():
         k = args.index("--hoca")
         hoca_out = args[k + 1]
         del args[k:k + 2]
+    tw = None
+    if "--twins" in args:
+        args.remove("--twins")
+        tw = twins()
     src = open(args[0], encoding="utf-8") if args and args[0] != "-" else sys.stdin
     hoca = [] if hoca_out else None
-    res = compare(src, hoca)
+    res = compare(src, hoca, tw)
     if hoca_out:
         with open(hoca_out, "w", encoding="utf-8") as fh:
             json.dump(hoca, fh, ensure_ascii=False, indent=0)

@@ -52,6 +52,24 @@ const BATCH = (items) => {
   wrap(Murib, '_decidePure', 'pure', mine, d => ({ rule: ROWS.map((_, i) => (d && d.out && d.out[i] ? d.out[i].rule || '' : '')),
     flags: ROWS.map((_, i) => { const x = (d && d.__rows164 && d.__rows164[i]) || ROWS[i] || {}; return FLAGS.filter(f => x[f]); }) }));
   wrap(Qawaid368, 'aloneVerb', 'alone', w => String(w || ''), r => !!r);
+  /* (v373-TWIN) what the READING GATES consult while the audit runs them — the four outside questions their Python twins put (nahw/oracle.py:
+     the tense of a corpus cell, the adjective's shape, the wish of لَوْ, the fused jarr letter; the lexicon has its own twin now), keyed as
+     tools/gates_page372.js keys them, recorded under log.gate. A gate is any of the eight below, at any depth; a question is recorded when a
+     gate asks it directly (not from inside another of the four). qawaid_agree.py --gates audits with qawaid.GateEngines on these answers. */
+  let GATE = 0, GIN = 0;
+  const gmark = (obj, name) => { if (!obj || typeof obj[name] !== 'function') return; const f0 = obj[name], own = Object.prototype.hasOwnProperty.call(obj, name); saved.push([obj, name, f0, own]);
+    obj[name] = function (...a) { GATE++; try { return f0.apply(this, a); } finally { GATE--; } }; };
+  const grec = (obj, name, label, key, val) => { if (!obj || typeof obj[name] !== 'function') return; const f0 = obj[name], own = Object.prototype.hasOwnProperty.call(obj, name); saved.push([obj, name, f0, own]);
+    obj[name] = function (...a) { const top = !!LOG && GATE > 0 && GIN === 0; let k = null; if (top) { try { k = key(...a); } catch (e) { k = null; } }
+      const G = top && k !== null ? ((LOG.gate = LOG.gate || {})[label] = (LOG.gate[label] || {})) : null;
+      GIN++; let r; try { r = f0.apply(this, a); } catch (e) { GIN--; if (G) G[k] = { err: 1 }; throw e; }
+      GIN--; if (G) { let v; try { v = val(r, ...a); } catch (e) { v = null; } G[k] = { v: v === undefined ? null : v }; } return r; }; };
+  const gri = r => { const j = ROWS ? ROWS.indexOf(r) : -1; return j < 0 ? null : String(j); };
+  grec(RootFinder, 'fromCorpus', 'fc', (w, p) => (p == null ? String(w == null ? '' : w) : null), c => (c && c.cell ? { tense: String(c.cell.tense || '') } : (c ? { tense: null } : null)));
+  grec(DabtEngine, 'sifaShape', 'sifa', (r, w) => { const j = gri(r); return j === null ? null : j + '|' + String(w == null ? '' : w); }, v => !!v);
+  if (typeof InshaEngine !== 'undefined') grec(InshaEngine, 'lawTamanni', 'tam', (rs, i) => (rs === ROWS ? String(i) : null), v => !!v);
+  grec(SentenceAnalyzer, 'fusedJarr', 'fj', s => String(s == null ? '' : s), v => !!v);
+  for (const [o9, n9] of [[IdafaEngine, 'chain'], [IdafaEngine, 'notChain334'], [ShartEngine, 'read'], [Murib, '_shart'], [TaqdimEngine, 'read'], [NidaEngine, 'read'], [NasikhGate, 'read'], [TaalluqEngine, 'zarfBase328']]) gmark(o9, n9);
   // the sign class: the page's answer and MamnuEngine.verdict's answers under it (the twin classifies with them)
   { const C0 = SignEngine.classify, MV0 = MamnuEngine.verdict; saved.push([SignEngine, 'classify', C0, Object.prototype.hasOwnProperty.call(SignEngine, 'classify')], [MamnuEngine, 'verdict', MV0, Object.prototype.hasOwnProperty.call(MamnuEngine, 'verdict')]);
     MamnuEngine.verdict = function (g, o) { const v = MV0.apply(this, arguments); if (MV) MV[String(g) + '|' + !!(o && o.propn)] = v ? { sure: !!v.sure, barred: !!v.barred, mabni: !!v.mabni, causes: v.causes || [] } : null; return v; };
