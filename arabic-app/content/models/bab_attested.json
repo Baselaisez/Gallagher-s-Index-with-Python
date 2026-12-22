@@ -1,25 +1,25 @@
 {
  "note": "Form-I bābs the shelf attests (the stories' tokens and the books' cited past–present pairs) for roots no package paradigm labels — MAIN-source training rows for the bāb model (tools/ml/bab_attest.py; the source rule: no outside library)",
- "roots": 125,
+ "roots": 124,
  "bySrc": {
   "text": 78,
   "pairs+text": 42,
-  "majority+text": 4,
+  "majority+text": 3,
   "majority+pairs+text": 1
  },
  "byBab": {
   "nasara": 37,
   "hasiba": 7,
   "samia": 15,
-  "fataha": 35,
+  "fataha": 34,
   "daraba": 27,
   "karuma": 4
  },
  "precisionOnPackageRoots": {
   "agree": 345,
-  "disagree": 13,
+  "disagree": 14,
   "agreeByMajority": 44,
-  "disagreeByMajority": 5,
+  "disagreeByMajority": 6,
   "byClass": {
    "assimilated": {
     "agree": 6,
@@ -35,7 +35,7 @@
    },
    "sound": {
     "agree": 254,
-    "disagree": 9
+    "disagree": 10
    }
   }
  },
@@ -1234,20 +1234,6 @@
    "at": [
     "al-tibyan-fi-iarab-al-quran-ukbari-src.txt غَمِضَ يَغْمِضُ",
     "al-tibyan-fi-iarab-al-quran-ukbari-src.txt يَغْمِضُ"
-   ]
-  },
-  {
-   "root": "ف ت ر",
-   "bab": "fataha",
-   "src": [
-    "majority",
-    "text"
-   ],
-   "n": 54,
-   "at": [
-    "al-tibyan-fi-iarab-al-quran-ukbari-src.txt يَفْتَرُونَ",
-    "al-tibyan-fi-iarab-al-quran-ukbari-src.txt يَفْتَرُونَ",
-    "al-tibyan-fi-iarab-al-quran-ukbari-src.txt يَفْتَرُونَ"
    ]
   },
   {
@@ -2840,6 +2826,18 @@
    ]
   },
   {
+   "root": "ف ت ر",
+   "package": "nasara",
+   "attested": "fataha",
+   "majority": true,
+   "at": [
+    "al-sira-al-nabawiyya-nadwi:138:s3:1 وَفَتَرَ",
+    "al-tibyan-fi-iarab-al-quran-ukbari-src.txt يَفْتَرُونَ",
+    "al-tibyan-fi-iarab-al-quran-ukbari-src.txt يَفْتَرُونَ",
+    "al-tibyan-fi-iarab-al-quran-ukbari-src.txt يَفْتَرُونَ"
+   ]
+  },
+  {
    "root": "ف ر غ",
    "package": "nasara",
    "attested": "fataha",
@@ -2857,10 +2855,10 @@
    "attested": "hasiba",
    "majority": true,
    "at": [
+    "al-sira-al-nabawiyya-nadwi:135:s7:8 وَتَقْرِي",
     "talkhis-al-miftah:53:s10:5 نَقْرِيهِمْ",
-    "muallaqat-amr-ibn-kulthum:6:s4 قَرَيْنَاكُمْ",
-    "al-tibyan-fi-iarab-al-quran-ukbari-src.txt قَرَيْتُ",
-    "al-tibyan-fi-iarab-al-quran-ukbari-src.txt قَرِينًا"
+    "al-sira-al-nabawiyya-nadwi:135:s7 وَتَقْرِي",
+    "muallaqat-amr-ibn-kulthum:6:s4 قَرَيْنَاكُمْ"
    ]
   },
   {
