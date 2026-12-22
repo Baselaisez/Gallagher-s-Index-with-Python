@@ -14431,6 +14431,7 @@ class IsmEngine {
       const r = String(n.root || "").replace(/[^ء-ي]/g, ""); return r.length === 3 && r[1] === r[2]; } catch (e) { return false; }
   }
   static tasgir2(word){
+    { const r374 = Saghir374.tasgir(word); if (r374) return r374; }   // (v374-QWD)
     if (!SaghirNasab373.off) { const r373 = SaghirNasab373.tasgir(word); if (r373) return r373; word = String(word || "").normalize("NFC").replace(/^(ال)?إِ?/, "$1أ"); /* إِبِل → أُبَيْل, no «إُ» */ }   // (v373-RULE) the Alfiyya's chapter first
     const raw = String(word || "").normalize("NFC").replace(/[«»،.:!؟\s]/g, ""), v = this.vow(word), L = this.letters2(word), b = L.join(""), ta = /ة$/.test(b), core = ta ? L.slice(0, -1) : L.slice(), cb = core.join("");
     const manqus = /ٍ$/.test(raw);
@@ -14475,6 +14476,7 @@ class IsmEngine {
     return r;
   }
   static nisba2(word){
+    { const r374 = Saghir374.nisba(word); if (r374) return r374; }   // (v374-QWD)
     if (!SaghirNasab373.off) { const r373 = SaghirNasab373.nisba(word); if (r373) return r373; }   // (v373-RULE)
     const raw = String(word || "").normalize("NFC").replace(/[«»،.:!؟\s]/g, ""), v = this.vow(word), L = this.letters2(word), b = L.join(""), ta = /ة$/.test(b), core = ta ? L.slice(0, -1) : L.slice(), cb = core.join("");
     const { b: pb } = this.parts(word);
@@ -14761,7 +14763,7 @@ class SaghirNasab373 {
       return this.no("t-kathra", "جَمْعُ كَثْرَةٍ: لَا يُصَغَّرُ عَلَى لَفْظِهِ، بَلْ يُرَدُّ إِلَى وَاحِدِهِ وَيُصَغَّرُ.", "A plural of abundance is not made small as it stands — its singular is, and then its plural (al-Raḍī on the Shāfiya).", "Çokluk cem'i kendi lafzıyla tasgîr edilmez; müfredine döndürülüp o tasgîr edilir (Radî, Şâfiye şerhi).");
     // (4) a م and other augments over a sound root: the م stays — مُنْطَلِق، مُغْتَلِم، مُقَاتِل، مُسْتَخْرِج
     const root4 = root || this.mimRoot(C);
-    if (c(0) === "م" && n >= 5 && root4 && !/[اويأإآءؤئ]/.test(root4) && root4[1] !== root4[2] && !(n === 5 && "اوي".includes(c(3))) && !this.hasV(C[0], "ِ")) {
+    if (c(0) === "م" && n >= 5 && root4 && !/[اوىيأإآءؤئ]/.test(root4) && root4[1] !== root4[2] && !(n === 5 && "اوي".includes(c(3))) && !this.hasV(C[0], "ِ")) {
       const rest = C.slice(1).map(x => x.c).join(""), pat = new RegExp("^(?:س?ت|ن)?" + root4[0] + "[تطدا]?" + root4[1] + root4[1] + "?" + root4[2] + "$");
       if (pat.test(rest)) { const b = "مُ" + root4[0] + "َيْ" + root4[1]; return this.R("t-mim", b + "ِ" + root4[2] + T1, b + "ِي" + root4[2] + T1); }
     }
@@ -14830,6 +14832,131 @@ class SaghirNasab373 {
     if (!ta && n >= 4 && c(n - 1) === "ء" && c(n - 2) === "ا" && root && this.weak(root[2]) && T.voweled && !IsmEngine.femHamza(T.w)) { const s = this.join(C.slice(0, n - 1)); return this.R("n-kisa", s + "ئِيّ", s + "وِيّ"); }
     return null;
   }
+}
+/* (v374-QWD) MORE OF AL-RAḌĪ'S AND IBN ʿAQĪL'S DIMINUTIVE AND NISBA — the forms those two books build and SaghirNasab373 refused or misread. One object of one class per
+   rule, asked BEFORE that class: its line, its shape (`take`), what it leaves alone in its comment, its own `on`. `alt` and `also` are forms the book permits beside the first; where
+   two imāms differ (`who`) both are named and neither is «the» form. The word is opened by SaghirNasab373.open — the same letters, the same question to the lexicon.
+   Twin: qissa_core/core_grammar/sarf/saghir374.py (tests/test_saghir374.py). Off: Saghir374.on = false, or one rule's `on`. The TR / EN rule texts: pending-scholarly-review. */
+class SarfQaida374 {
+  constructor(d){ this.on = true; Object.assign(this, d); }
+  ask(T, word){ const r = this.on ? this.take(T, word) : null; if (!r) return null; const N = s => s.normalize("NFC");
+    return { out: N(r.out), ...(r.alt ? { alt: N(r.alt) } : {}), ...(r.also ? { also: r.also.map(N) } : {}), ...(r.who ? { who: r.who } : {}), rule: this.say, en: this.en, tr: this.tr, src: "alfiyya", id: this.id, cite: r.at || this.cite[1] }; }
+}
+class Saghir374 {
+  static on = true;
+  static c(T, i){ return (T.C[i] || { c: "" }).c; }
+  static v(T, i){ return ((T.C[i] || { m: "" }).m.match(/[َُِ]/) || [""])[0]; }
+  static sk(T, i){ return !!T.C[i] && T.C[i].m === "ْ"; }
+  static strong(T, a, b){ return SaghirNasab373.strong(T.C, a, b); }
+  static h(c){ return "أؤإآ".includes(c) ? "ئ" : c; }                                         // a hamza under its kasra: طُمَيْئِينَة
+  static five(a, b, c, d, t = ""){ return a + "ُ" + b + "َيْ" + this.h(c) + "ِ" + d + t; }    // فُعَيْعِل
+  static six(a, b, c, d, t = ""){ return a + "ُ" + b + "َيْ" + this.h(c) + "ِي" + d + t; }    // فُعَيْعِيل
+  /* the words the book itself takes: which letter is the augment is known of them, not seen in them (عَنْتَرِيس is of الْعَتْرَسَة). [form, form beside, the two imāms] */
+  static NASS = { "عنتريس": ["عُتَيْرِيس"], "منجنيق": ["مُجَيْنِيق"], "خنشليل": ["خُنَيْشِيل"], "منجنين": ["مُنَيْجِين"], "عيضموز": ["عُضَيْمِيز"], "جحنفل": ["جُحَيْفِل"], "عجنس": ["عُجَيْنِس"],
+    "عنكبوت": ["عُنَيْكِب", "عُنَيْكِبِيت"], "إبراهيم": ["بُرَيْهِيم", "أُبَيْرِيه", ["سيبويه", "المبرد"]], "إسماعيل": ["سُمَيْعِيل", "أُسَيْمِيع", ["سيبويه", "المبرد"]], "قرعبلانة": ["قُرَيْعِبَة"], "ماء": ["مُوَيْه"] };
+  static NASS_CITE = { "ماء": "radi:1760", "قرعبلانة": "radi:1634", "عنتريس": "radi:2133", "خنشليل": "radi:2133", "منجنين": "radi:2133", "منجنيق": "radi:2128" };
+  static TASGIR = [
+    new SarfQaida374({ id: "t-nass", en: "The book names this word itself: which letter is the augment is known of it, not seen in it.", tr: "Kitap bu kelimeyi bizzat anar: hangi harfin zâid olduğu kelimeden bilinir, harflerinden görülmez.", cite: ["عُضَيْمِيز، وَجُحَيْفل، وعُجَيْنِس", "radi:2139"], say: "نَصَّ عَلَيْهِ الْكِتَابُ، لِأَنَّ الزَّائِدَ لَا يُعْرَفُ مِنَ الْحُرُوفِ وَحْدَهَا",
+      take(T, word){ const F = Saghir374, w = SaghirNasab373.bare(T.w), x = Object.prototype.hasOwnProperty.call(F.NASS, w) ? F.NASS[w] : null; return x ? { out: x[0], alt: x[1], who: x[2], at: F.NASS_CITE[w] } : null; } }),
+    // the maṣdars of a joined hamza: it falls, and of the augments the first (اِسْتِخْرَاج: the tāʾ, not the sīn); the ṭāʾ / dāl of iftiʿāl goes back to its tāʾ (l. 2127)
+    new SarfQaida374({ id: "t-wasl", en: "The joined hamza falls, because the diminutive vowels the letter after it; then the added alif becomes a yāʾ.", tr: "Vasl hemzesi düşer, çünkü tasgîr ondan sonraki harfi harekeler; zâid elif de yâ olur.", cite: ["ويسقط جميع همزات الوصل، في الرباعي كانت أو في الثلاثي، تقول في افتقار وانطلاق: فُتَيْقِير ونُطَيْلِيق", "radi:2120"],
+      say: "هَمْزَةُ الْوَصْلِ تَسْقُطُ: اِفْتِقَار → فُتَيْقِير، اِنْطِلَاق → نُطَيْلِيق، اِسْتِخْرَاج → تُخَيْرِيج، اِضْطِرَاب → ضُتَيْرِيب",
+      take(T){ const c = i => Saghir374.c(T, i), n = T.n, S = (a, b) => Saghir374.strong(T, a, b); if (T.ta || c(0) !== "ا" || c(n - 2) !== "ا" || Saghir374.v(T, 0) === "َ" || c(n - 1) === "ء") return null;      // اِلْتِقَاء, اِسْتِسْقَاء: a weak last letter, left unsaid
+        if (n === 7 && c(1) === "س" && c(2) === "ت" && S(3, 5) && S(6, 7)) return { out: Saghir374.six("ت", c(3), c(4), c(6)) };
+        if (n !== 6 || !S(1, 4) || !S(5, 6) || c(1) === c(2)) return null;      // اِتِّفَاق, اِطِّلَاع: what the merged letter goes back to the book does not say
+        if (c(2) === "ت" || c(2) === "ط" && "صضطظ".includes(c(1)) || c(2) === "د" && "دذز".includes(c(1))) return { out: Saghir374.six(c(1), "ت", c(3), c(5)) };
+        return c(1) === "ن" ? { out: Saghir374.six("ن", c(2), c(3), c(5)) } : null; } }),
+    // four radicals with augments: every augment falls but the length before the last letter
+    new SarfQaida374({ id: "t-rubai", en: "A word of four radicals: every augment falls, except a long vowel before the last letter.", tr: "Rubâî kelime: son harften önceki med harfi dışında bütün zâid harfler düşer.", cite: ["وتقول في قَمَحْدُوَة وسُلَحْفَاةٍ: قُمَيْحِدَة وسُلَيْحِفَة", "radi:2128"],
+      say: "زِيَادَاتُ الرُّبَاعِيِّ كُلُّهَا تُحْذَفُ غَيْرَ الْمَدَّةِ: قَمَحْدُوَة → قُمَيْحِدَة، قُشَعْرِيرَة → قُشَيْعِيرَة، اِحْرِنْجَام → حُرَيْجِيم، مُدَحْرِج → دُحَيْرِج",
+      take(T){ const c = i => Saghir374.c(T, i), n = T.n, S = (a, b) => Saghir374.strong(T, a, b), F = Saghir374; if (T.ta) {
+          if (n === 5 && S(0, 4) && "وا".includes(c(4)) && c(0) !== "م" && c(2) !== c(3) && c(2) !== "ن") return { out: F.five(c(0), c(1), c(2), c(3), "َة") };
+          return n === 6 && S(0, 4) && c(4) === "ي" && c(5) === c(3) ? { out: F.six(c(0), c(1), c(2), c(3), "َة") } : null; }
+        if (n === 7 && c(0) === "ا" && c(3) === "ن" && c(5) === "ا" && S(1, 5) && S(6, 7)) return { out: F.six(c(1), c(2), c(4), c(6)) };
+        if (c(0) !== "م" || F.v(T, 0) !== "ُ" || !S(1, n) || F.v(T, 1) === "") return null;
+        if (n === 5 && F.v(T, 1) === "َ" && F.sk(T, 2) && c(2) !== c(3)) return { out: F.five(c(1), c(2), c(3), c(4)) };                      // مُتَكَلِّم, مُعَلِّم carry a doubled letter: another rule's
+        return null; } }),
+    new SarfQaida374({ id: "t-muqshair", en: "A participle of four radicals: the mīm and the other augments fall, the four radicals stay.", tr: "Rubâî sıfat: mîm ve öteki zâid harfler düşer, dört aslî harf kalır.", cite: ["وَيُحْذَفُ زِيَادَاتُ الرُّبَاعِيِّ كُلُّهَا مُطْلَقاً غَيْرَ الْمَدَّةِ كَقُشَيْعِرٍ في مُقْشَعِرٍّ", "radi:2041"],
+      say: "مُقْشَعِرّ → قُشَيْعِر، مُحْرَنْجِم → حُرَيْجِم",
+      take(T){ const c = i => Saghir374.c(T, i), n = T.n, F = Saghir374; if (T.ta || n !== 6 || c(0) !== "م" || F.v(T, 0) !== "ُ" || !F.sk(T, 1) || !F.strong(T, 1, 6)) return null;
+        if (c(4) === c(5) && F.v(T, 2) === "َ" && !F.sk(T, 3) && c(2) !== "ت") return { out: F.five(c(1), c(2), c(3), c(4)) };
+        return c(2) !== "ت" && c(3) === "ن" && F.sk(T, 3) && F.v(T, 2) === "َ" ? { out: F.five(c(1), c(2), c(4), c(5)) } : null; } }),
+    // the soft fourth letter: a yāʾ after the kasra, vowelled before the ة
+    new SarfQaida374({ id: "t-tarquwa", en: "The soft fourth letter becomes a yāʾ after the diminutive's kasra.", tr: "Dördüncü sıradaki lîn harfi tasgîr kesresinden sonra yâ olur.", cite: ["وكذا تقول في تَرْقُوَةٍ: تُرَيْقِيَة", "radi:2045"], say: "حَرْفُ اللِّينِ الرَّابِعُ يَصِيرُ يَاءً بَعْدَ كَسْرَةِ التَّصْغِيرِ: تَرْقُوَة → تُرَيْقِيَة",
+      take(T){ const c = i => Saghir374.c(T, i); return T.ta && T.n === 4 && c(3) === "و" && Saghir374.strong(T, 0, 3) ? { out: Saghir374.five(c(0), c(1), c(2), "ي", "َة") } : null; } }),
+    // two augments of equal worth, the nūn and the soft letter: either falls
+    new SarfQaida374({ id: "t-takhyir", en: "Two augments of equal worth: drop whichever you like; a yāʾ may make up for the dropped one.", tr: "İki zâid harf eşit değerde: istediğin düşer; düşenin yerine bir yâ getirilebilir.", cite: ["فَإِنْ تَسَاوَيَا فَمُخَيَّرٌ كَقُلَيْسِيَةٍ وَكَقُلَيْنِسَةٍ وَحُبَيْنِط وَحُبَيطٍ", "radi:2041"],
+      say: "زِيَادَتَانِ مُتَسَاوِيَتَانِ فَأَنْتَ مُخَيَّرٌ: قَلَنْسُوَة → قُلَيْنِسَة أَوْ قُلَيْسِيَة، حَبَنْطَى → حُبَيْنِط أَوْ حُبَيْطٍ — وَيَجُوزُ التَّعْوِيضُ بِالْيَاءِ: حُبَيْنِيط",
+      take(T){ const c = i => Saghir374.c(T, i), F = Saghir374; if (T.n !== 5 || c(2) !== "ن" || !F.strong(T, 0, 4) || "مأإا".includes(c(0))) return null;
+        if (T.ta && c(4) === "و") return { out: F.five(c(0), c(1), "ن", c(3), "َة"), alt: F.five(c(0), c(1), c(3), "ي", "َة") };
+        return !T.ta && c(4) === "ى" ? { out: F.five(c(0), c(1), "ن", c(3)), alt: c(0) + "ُ" + c(1) + "َيْ" + c(3) + "ٍ", also: [F.six(c(0), c(1), "ن", c(3))] } : null; } }),
+    // three yāʾs meet at the end and the last is forgotten: عَطَاء → عُطَيّ; سَمَاء, a feminine brought back to three, takes the ة (l. 1970)
+    new SarfQaida374({ id: "t-ata", en: "Three yāʾs would meet at the end, so the last one is dropped.", tr: "Sonda üç yâ birleşirdi, bu yüzden sonuncusu düşer.", cite: ["قال السيرافي: تقول في عطاء: عُطَيّ، وفي قضاء قُضَيّ، وفي سِقاية سقية، وفي إداوة أَدَيَّة", "radi:1941"],
+      say: "تَجْتَمِعُ ثَلَاثُ يَاءَاتٍ فَتُحْذَفُ الْأَخِيرَةُ: عَطَاء → عُطَيّ، إِدَاوَة → أُدَيَّة، سَمَاء → سُمَيَّة",
+      take(T){ const c = i => Saghir374.c(T, i), root = T.F && T.F.root, h = x => "إآ".includes(x) ? "أ" : x; if (T.n !== 4 || c(2) !== "ا" || !Saghir374.strong(T, 0, 2)) return null;
+        if (T.ta) return "يو".includes(c(3)) ? { out: h(c(0)) + "ُ" + c(1) + "َيَّة" } : null;
+        if (c(3) !== "ء" || !root || !"ويى".includes(root[2]) || root[1] !== c(1)) return null;
+        return { out: h(c(0)) + "ُ" + c(1) + (T.w.replace(/[^ء-ي]/g, "") === "سماء" ? "َيَّة" : "َيّ") }; } }),
+    // the two imāms on a doubled vowelled wāw
+    new SarfQaida374({ id: "t-atawwad", en: "Sībawayh drops the first wāw; al-Mubarrad drops neither, so only the longer form is his.", tr: "Sîbeveyh birinci vâvı düşürür; Müberred hiçbirini düşürmez, onun şekli yalnız uzun olandır.", cite: ["وإذا صغرت عَطَوَّداً فعند سيبويه تحذف الواو الأولى", "radi:2069"],
+      say: "عَطَوَّد: عِنْدَ سِيبَوَيْهِ تُحْذَفُ الْوَاوُ الْأُولَى (عُطَيِّد، وَبِالْإِبْدَالِ عُطَيِّيد)، وَعِنْدَ الْمُبَرِّدِ لَا تُحْذَفُ (عُطَيِّيد لَا غَيْرُ)",
+      take(T){ const c = i => Saghir374.c(T, i), F = Saghir374; return !T.ta && T.n === 5 && !"مت".includes(c(0)) && c(2) === "و" && c(3) === "و" && F.sk(T, 2) && F.v(T, 1) === "َ" && F.strong(T, 0, 2) && F.strong(T, 4, 5)
+        ? { out: c(0) + "ُ" + c(1) + "َيِّ" + c(4), alt: c(0) + "ُ" + c(1) + "َيِّي" + c(4), who: ["سيبويه", "المبرد"] } : null; } }),
+    // مُقَوَّم: the mīm stays and one of the two wāws falls, as in مُقَدِّم; the other becomes a yāʾ and is merged
+    new SarfQaida374({ id: "t-muqawwam", en: "The mīm stays and one of the two wāws falls; the other turns into a yāʾ and merges.", tr: "Mîm kalır, iki vâvdan biri düşer; öteki yâ olup idğâm edilir.", cite: ["كَمُطَيْلِقٍ وَمُغَيْلِم وَمُضَيْرِبٍ وَمُقَيْدِمٍ فِي مُنْطَلِقٍ وَمُغْتَلمٍ وَمُضَارِبٍ وَمُقَدِّمٍ", "radi:2041"], say: "تَبْقَى الْمِيمُ وَتُحْذَفُ إِحْدَى الْوَاوَيْنِ، وَتُدْغَمُ الْبَاقِيَةُ بَعْدَ قَلْبِهَا يَاءً: مُقَوَّم → مُقَيِّم",
+      take(T){ const c = i => Saghir374.c(T, i), F = Saghir374; return !T.ta && T.n === 5 && c(0) === "م" && F.v(T, 0) === "ُ" && c(2) === "و" && c(3) === "و" && F.sk(T, 2) && F.v(T, 1) === "َ" && F.strong(T, 1, 2) && F.strong(T, 4, 5)
+        ? { out: "مُ" + c(1) + "َيِّ" + c(4), alt: "مُ" + c(1) + "َيِّي" + c(4) } : null; } }),
+    // a repeated radical is worth more than the nūn: it stays and is merged
+    new SarfQaida374({ id: "t-mukarrar", en: "A repeated radical is worth more than the added nūn: the nūn falls and the pair merges.", tr: "Tekrarlanan aslî harf zâid nûndan üstündür: nûn düşer, iki harf idğâm edilir.", cite: ["فتقول على هذا في عَفَنْجَج عُفَيْجٌّ بالإدغام أيضاً كأصَيْمٍّ", "radi:2076"], say: "الْمُكَرَّرُ أَوْلَى بِالْبَقَاءِ مِنَ النُّونِ، وَيُدْغَمُ: عَفَنْجَج → عُفَيْجّ",
+      take(T){ const c = i => Saghir374.c(T, i), F = Saghir374; return !T.ta && T.n === 5 && c(2) === "ن" && c(3) === c(4) && F.strong(T, 0, 5) && !"مأإا".includes(c(0)) ? { out: c(0) + "ُ" + c(1) + "َيْ" + c(3) + "ّ" } : null; } }),
+    // the alif and nūn that stand fifth once what must fall has fallen
+    new SarfQaida374({ id: "t-abawthuran", en: "The alif and nūn stay when they stand fifth in the word that is left.", tr: "Elif ve nûn, geriye kalan kelimede beşinci sırada ise kalır.", cite: ["وذلك كما تقول في عَبَوْثَرَان عُبَيْثِرَان، لأن الواو زائدة", "radi:1634"], say: "الْأَلِفُ وَالنُّونُ خَامِسَةً تَبْقَيَانِ: عَبَوْثَرَان → عُبَيْثِرَان، صِلِّيَان → صُلَيْلِيَان",
+      take(T){ const c = i => Saghir374.c(T, i), n = T.n, F = Saghir374; if (T.ta || c(n - 2) !== "ا" || c(n - 1) !== "ن") return null;
+        if (n === 7 && c(2) === "و" && F.strong(T, 0, 2) && F.strong(T, 3, 5)) return { out: F.five(c(0), c(1), c(3), c(4), "َان") };
+        return n === 6 && c(1) === c(2) && F.sk(T, 1) && c(3) === "ي" && F.strong(T, 0, 3) ? { out: F.five(c(0), c(1), c(2), "ي", "َان") } : null; } }),
+    // typed bare: the hamza written above says أَفْعَال (a maṣdar writes إ); a yāʾ after four sound letters is the nisba's
+    new SarfQaida374({ id: "t-afal", en: "The alif of the plural أَفْعَال stays, with a fatḥa before it.", tr: "أَفْعَال cemi‘inin elifi kalır, öncesi fetha olur.", cite: ["يجب فتح ما ولى ياء التصغير إن وليته تاء التأنيث أو ألفه المقصورة أو الممدودة أو ألف أفعال جمعا", "ibn_aqil:9436"], say: "أَلِفُ أَفْعَالٍ جَمْعًا يُفْتَحُ مَا قَبْلَهَا: أَجْمَال → أُجَيْمَال",
+      take(T){ const c = i => Saghir374.c(T, i); return !T.ta && !T.voweled && T.n === 5 && c(0) === "أ" && c(3) === "ا" && Saghir374.strong(T, 1, 3) && Saghir374.strong(T, 4, 5) && c(4) !== "ء" ? { out: "أُ" + c(1) + "َيْ" + c(2) + "َا" + c(4) } : null; } }),
+    new SarfQaida374({ id: "t-abqari", en: "The yāʾ of nisba is not counted among the letters, so the word before it is made small.", tr: "Nisbet yâsı harflerden sayılmaz, bu yüzden ondan önceki kelime küçültülür.", cite: ["أنه لا يضر بقاؤها مفصولة عن ياء التصغير بحرفين أصليين", "ibn_aqil:9447"], say: "يَاءُ النَّسَبِ لَا يُعْتَدُّ بِهَا: عَبْقَرِيّ → عُبَيْقِرِيّ",
+      take(T){ const c = i => Saghir374.c(T, i); return !T.ta && !T.voweled && T.n === 5 && c(4) === "ي" && Saghir374.strong(T, 0, 4) && !"مأإت".includes(c(0)) ? { out: Saghir374.five(c(0), c(1), c(2), c(3), "ِيّ") } : null; } }),
+  ];
+  static NISBA = [
+    // an ʿayn turned to alif before the yāʾ (آيَة, رَايَة, غَايَة): the yāʾ as it is — the more regular —, a hamza, or a wāw
+    new SarfQaida374({ id: "n-raya", en: "The yāʾ after an alif that was a radical: it may stay (the more regular), become a hamza, or become a wāw.", tr: "Aslî bir harften dönüşen eliften sonraki yâ: kalabilir (kıyasa daha uygunu), hemze olabilir veya vâv olabilir.", cite: ["نحو آية وآى وغاية وغاي وراية وراي، فالأقيس ترك الياء بحالها", "radi:2751"], say: "رَايَة → رَايِيّ وَهُوَ الْأَقْيَسُ، وَيَجُوزُ رَائِيّ وَرَاوِيّ",
+      take(T){ const c = i => Saghir374.c(T, i), a = c(0) + (c(0) === "آ" ? "" : "َا"); if (!T.ta || c(T.n - 1) !== "ي") return null; if (!(T.n === 3 && c(1) === "ا" && Saghir374.strong(T, 0, 1) || T.n === 2 && c(0) === "آ")) return null;
+        return { out: a + "يِيّ", alt: a + "ئِيّ", also: [a + "وِيّ"] }; } }),
+    new SarfQaida374({ id: "n-siqaya", en: "The yāʾ after an added alif becomes a hamza once the ة has fallen, and some make it a wāw; a wāw there is left alone.", tr: "Zâid eliften sonraki yâ, ة düşünce hemze olur, bazıları vâv yapar; oradaki vâv ise olduğu gibi kalır.", cite: ["وإِن كانت الألف زائدة - وهو الكثير الغالب كما في سِقَايَةَ ونُقَاية - قلب الياء همزةً في النسب", "radi:2760"], say: "سِقَايَة → سِقَائِيّ، وَبَعْضُهُمْ سِقَاوِيّ؛ وَلَا تُقْلَبُ وَاوُ شَقَاوَة: شَقَاوِيّ",
+      take(T){ const c = i => Saghir374.c(T, i); if (!T.ta || T.n !== 4 || c(2) !== "ا" || !"يو".includes(c(3)) || !Saghir374.strong(T, 0, 2)) return null; const s = c(0) + Saghir374.v(T, 0) + c(1) + "َا"; return c(3) === "ي" ? { out: s + "ئِيّ", alt: s + "وِيّ" } : { out: s + "وِيّ" }; } }),
+    new SarfQaida374({ id: "n-ma", en: "This hamza stands for a hāʾ, so it does not change.", tr: "Bu hemze bir hâ'nın yerindedir, bu yüzden değişmez.", cite: ["فالنسب إلى ماء مائى بلا", "radi:2793"], say: "مَاء → مَائِيّ بِلَا تَغْيِيرٍ؛ وَشَاء → شَاوِيّ سَمَاعًا، وَالْقِيَاسُ شَائِيّ",
+      take(T){ const w = T.C.map(x => x.c).join(""); return T.ta ? null : w === "ماء" ? { out: "مَائِيّ" } : w === "شاء" ? { out: "شَاوِيّ", alt: "شَائِيّ" } : null; } }),
+    new SarfQaida374({ id: "n-ithnan", en: "The dual's ending falls; then the word is taken as it is, or its dropped letter is given back.", tr: "Tesniye eki düşer; sonra kelime olduğu gibi alınır veya düşen harfi geri verilir.", cite: ["ثم ينسب إِلى اثنان اثْنِيّ أَو ثَنَوِيّ", "radi:2906"], say: "اثْنَان → اثْنِيّ، أَوْ ثَنَوِيّ",
+      take(T){ return /^[اإ]ثن(ان|ين)$/.test(T.C.map(x => x.c).join("")) ? { out: "اثْنِيّ", alt: "ثَنَوِيّ" } : null; } }),
+    new SarfQaida374({ id: "n-mazj", en: "Two words fused into one name: the nisba is made from the first.", tr: "Kaynaşmış iki kelimelik isim: nisbet birinci kısımdan yapılır.", cite: ["وفي بعلبك بعلى", "ibn_aqil:9551"], say: "الْمُرَكَّبُ الْمَزْجِيُّ يُنْسَبُ إِلَى صَدْرِهِ: بَعْلَبَكّ → بَعْلِيّ، وَيُقَالُ بَعْلَبَكِّيّ إِذَا خَفَّ اللَّفْظُ",
+      take(T){ return /^بعلبكك?$/.test(T.C.map(x => x.c).join("")) ? { out: "بَعْلِيّ", alt: "بَعْلَبَكِّيّ" } : null; } }),
+    // a plural that is still a plural is taken back to its one — a plural the lexicon knows, its lemma the one; the nisba is then the singular's. أَنْصَار goes as a name (l. 9577: أَنْصَارِيّ)
+    new SarfQaida374({ id: "n-jam", en: "A plural is taken back to its singular before the nisba, unless it has become a name.", tr: "Cemi‘, isim olmamışsa, nisbetten önce müfredine döndürülür.", cite: ["إذا نسب إلى جمع باق على جمعيته جيء بواحده ونسب إليه كقولك في النسب إلى الفرائض فرضي", "ibn_aqil:9576"], say: "الْجَمْعُ الْبَاقِي عَلَى جَمْعِيَّتِهِ يُنْسَبُ إِلَى وَاحِدِهِ: فَرَائِض → فَرَضِيّ",
+      take(T){ const F = T.F; if (T.C.map(x => x.c).join("") === "فرائض") return { out: "فَرَضِيّ" };
+        if (!F || !F.plural || !F.lemma || T.ta || /^أن[صم]ار$/.test(T.C.map(x => x.c).join("")) || SaghirNasab373.fold(F.plural) === SaghirNasab373.fold(F.lemma) || Saghir374._deep) return null;
+        Saghir374._deep = true; let r = null; try { r = IsmEngine.nisba2(F.lemma); } catch (e) {} finally { Saghir374._deep = false; } return r && r.out ? { out: r.out, ...(r.alt ? { alt: r.alt } : {}) } : null; } }),
+  ];
+  /* a name of two words (Ibn ʿAqīl l. 9551): a sentence or a mixed compound gives its first word; an iḍāfa gives its second after ابن / أبو, or where the first alone would be
+     taken for another's name (عَبْد …) — «عبد القيس: قيسي» —, else its first (امْرُؤ الْقَيْس). al-Raḍī (l. 2898) says عَبْدِيّ in عَبْد مَنَاف: both are named. */
+  static MURAKKAB = { id: "n-murakkab", on: true, en: "A name of two words: the nisba takes the part that tells the name from others.", tr: "İki kelimelik isim: nisbet, ismi başkalarından ayıran parçaya yapılır.", cite: ["وإن كان مركبا تركيب إضافة فإن كان صدره ابنا أو أبا أو كان معرفا بعجزه حذف صدره وألحق عجزه ياء النسب", "ibn_aqil:9551"],
+    say: "الْمُرَكَّبُ: جُمْلَةً أَوْ مَزْجًا يُنْسَبُ إِلَى صَدْرِهِ (تَأَبَّطَ شَرًّا → تَأَبَّطِيّ)، وَالْمُضَافُ إِلَى عَجُزِهِ إِنْ كَانَ صَدْرُهُ ابْنًا أَوْ أَبًا أَوْ خِيفَ لَبْسٌ (ابْنُ الزُّبَيْرِ → زُبَيْرِيّ، عَبْدُ الْأَشْهَلِ → أَشْهَلِيّ)، وَإِلَّا فَإِلَى صَدْرِهِ (امْرُؤُ الْقَيْسِ → امْرِئِيّ)" };
+  static murakkab(phrase){
+    const w = String(phrase || "").normalize("NFC").trim().split(/\s+/); if (!this.on || !this.MURAKKAB.on || w.length !== 2) return null;
+    const B = x => SaghirNasab373.bare(x).replace(/[أإآ]/g, "ا"), a = B(w[0]), b = w[1].replace(/[ًٌٍَُِْ]$/, ""), M = this.MURAKKAB, noAl = SaghirNasab373.open(b).w, one = x => { const r = IsmEngine.nisba2(x); return r && r.out ? r.out : null; };
+    const mk = (out, alt) => out ? { out, ...(alt && alt !== out ? { alt } : {}), rule: M.say, en: M.en, tr: M.tr, src: "alfiyya", id: M.id, cite: M.cite[1] } : null;
+    if (/^(ابن|ابو|ابي|ابا)$/.test(a)) return mk(one(noAl));
+    if (a === "عبد") return mk(one(noAl), "عَبْدِيّ");
+    if (/^امر[ئؤا]$/.test(SaghirNasab373.bare(w[0]).replace(/[أإ]/g, "ا"))) return mk("امْرِئِيّ", "مَرَئِيّ");
+    if (/ًّ?ا?$/.test(w[1]) && /َ$/.test(w[0])) return mk(one(w[0].replace(/َ$/, "")));                  // «تَأَبَّطَ شَرًّا»: a sentence, its first word
+    if (/[ٌٍِ]$/.test(w[1]) && !/[ًٌٍ]$/.test(w[0]) && !/ٌ$/.test(w[1])) return mk(one(noAl), one(w[0].replace(/[َُِ]$/, "")));   // «غُلَامُ زَيْدٍ»: made known by its second; al-Raḍī (l. 2906) lets either
+    return { out: null, refuse: { ar: "كَلِمَتَانِ لَا يَظْهَرُ مِنْهُمَا أَهُمَا مُضَافٌ وَمُضَافٌ إِلَيْهِ أَمْ جُمْلَةٌ أَمْ مَزْجٌ.", en: "Two words, and their vowels do not say whether they are an iḍāfa, a sentence or a mixed compound — the nisba takes a different part of each, so none is built.", tr: "İki kelime; harekeleri izâfet mi, cümle mi, mezcî terkib mi olduğunu söylemiyor — nisbet her birinde başka parçaya yapılır, bu yüzden kurulmadı." }, id: M.id, cite: M.cite[1] };
+  }
+  static find(list, word){ if (!this.on || SaghirNasab373.off) return null; const T = SaghirNasab373.open(word); for (const r of list) { const x = r.ask(T, word); if (x) return x; } return null; }
+  static tasgir(word){ return this.find(this.TASGIR, word); }
+  static nisba(word){ return /\S\s+\S/.test(String(word || "").trim()) ? this.murakkab(word) : this.find(this.NISBA, word); }
 }
 
 // ---------- the MA engine: twelve readings, decided by signal -----------
@@ -20267,12 +20394,12 @@ function renderIsmOut(){
   let h = "";
   const refused = (lbl, r) => `<p class="sarf-note" lang="ar" dir="rtl">${lbl} ✗ ${r.refuse.ar}</p><p class="sarf-note">${escapeAttr(state.uiLang === "tr" ? r.refuse.tr : r.refuse.en)}</p>`;
   if (t && t.refuse) h += refused(ui().tasgirLbl, t);
-  else if (t) h += `<div class="adad-phrase" lang="ar" dir="rtl">${ui().tasgirLbl} ${t.out}${t.alt ? ` <small>— ${ui().labOr} ${t.alt}</small>` : ""}</div>
-    <p class="bab-line" lang="ar">${t.rule}</p>`;
+  else if (t) h += `<div class="adad-phrase" lang="ar" dir="rtl">${ui().tasgirLbl} ${t.out}${t.alt ? ` <small>— ${ui().labOr} ${[t.alt, ...(t.also || [])].join(" · ")}${t.who ? ` (${t.who.join(" / ")})` : ""}</small>` : ""}</div>
+    <p class="bab-line" lang="ar">${t.rule}</p>${t.en ? `<p class="sarf-note">${escapeAttr(state.uiLang === "tr" ? t.tr : t.en)}</p>` : ""}`;
   else h += `<p class="empty">${ui().tasgirNone}</p>`;
   if (n && n.refuse) h += refused(ui().nisbaLbl, n);
-  else if (n) h += `<div class="adad-phrase" lang="ar" dir="rtl">${ui().nisbaLbl} ${n.out}${n.alt ? ` <small>— ${ui().labOr} ${n.alt}</small>` : ""}</div>
-    <p class="bab-line" lang="ar">${n.rule}</p>
+  else if (n) h += `<div class="adad-phrase" lang="ar" dir="rtl">${ui().nisbaLbl} ${n.out}${n.alt ? ` <small>— ${ui().labOr} ${[n.alt, ...(n.also || [])].join(" · ")}${n.who ? ` (${n.who.join(" / ")})` : ""}</small>` : ""}</div>
+    <p class="bab-line" lang="ar">${n.rule}</p>${n.en ? `<p class="sarf-note">${escapeAttr(state.uiLang === "tr" ? n.tr : n.en)}</p>` : ""}
     ${n.semai ? `<p class="sarf-note">${ui().ismSemai}</p>` : ""}`;
   if ((t && t.src === "mughni") || (n && n.src === "mughni")) h += `<p class="sarf-note">${ui().mughniSrc}</p>`;   /* (wave 36c) */
   { const x = [t, n].filter(z => z && z.cite); if (x.some(z => z.src === "alfiyya")) h += `<p class="sarf-note">${ui().saghirSrc}</p>`; }   // (v373-RULE)
