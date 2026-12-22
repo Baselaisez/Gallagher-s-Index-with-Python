@@ -26466,7 +26466,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     // «مُتَعَدٍّ» — the manqūṣ whose kasratān stands before its shadda —, «مُنْذُ يَوْمَانِ»), new 2, both judged E in the triage file's «v372» (al-Nadwī 116:s2:3 «أَبْعَدَ»: no claim
     // rewrites the row any more; 110:s4:4 «مَا»: the engine and the line agree, the line reader does not); four «مُتَعَدٍّ» that agreed in jarr are silent.
     // (v372-INT, 2026-12-21) 1,201 / 83,248 → 1,203 / 84,514 (1.423 % < 1.443 %): the merged shelf, this round's rules; the twenty new disagreements judged in the triage file («by»: «v372-INT»)
-    const rg = rate371('the claim against the authored lines: disagree', G.disagree, G.judged, [1203, 84514]); if (rg) throw new Error(rg + ' ' + JSON.stringify(G.by_pair));
+    const rg = rate371('the claim against the authored lines: disagree', G.disagree, G.judged, [1198, 85237]);   /* (v373-INT) 1,203 / 84,514 → 1,198 / 85,237, measured on the merged tree; eleven judged in the same delta file */ if (rg) throw new Error(rg + ' ' + JSON.stringify(G.by_pair));
     /* every disagreement is a judged record: the pin's own list (research/case-hoca-v371.json, the 1,165 of 4a35f67) or the v371-J triage (today's records,
        the older shelf's explained ones) — a NEW disagreement fails here even under the rate */
     const RJ = f => JSON.parse(fs.readFileSync(path.join(path.resolve(__dirname, '..'), f), 'utf8')), T371 = RJ('research/story-audit-triage-delta-case371.json');
