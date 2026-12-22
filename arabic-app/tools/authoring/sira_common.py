@@ -75,6 +75,7 @@ CHAPTER_IDS = [
     # (v373-SRC, round 7) appended:
     (134, "في بيت خديجة رضي الله عنها", 172),
     (135, "في بيت خديجة رضي الله عنها", 172),
+    (136, "بين يدي ورقة بن نوفل", 173),
 ]
 
 PERMISSION_EN = ("PERMISSION — the project owner's statement, in his words (2026-11-27): «I do have the permission of al-Nadwī. And "

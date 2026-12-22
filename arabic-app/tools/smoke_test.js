@@ -21966,10 +21966,13 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       // (v373-SRC, round 6) appended — «مبعثه» (the first revelation, al-ʿAlaq 96:1–5) and the first paragraph of «في بيت خديجة»:
       [132, 'مبعثه صلى الله عليه وسلم', 'وكانفياحدي'], [133, 'في بيت خديجة رضي الله عنها', 'وفزعمنه'],
       // (v373-SRC, round 7) appended — the rest of «في بيت خديجة»: Khadīja asks, Waraqa named (134); what she knew of him and her «كَلَّا! وَاللهِ مَا يُخْزِيكَ اللهُ أَبَدًا …» (135):
-      [134, 'في بيت خديجة رضي الله عنها', 'وسالتخديجه'], [135, 'في بيت خديجة رضي الله عنها', 'وكانتمناعرف']];
+      [134, 'في بيت خديجة رضي الله عنها', 'وسالتخديجه'], [135, 'في بيت خديجة رضي الله عنها', 'وكانتمناعرف'],
+      // (v373-SRC, round 7) appended — «بين يدي ورقة بن نوفل» (the editor's bracketed heading), its first three paragraphs:
+      [136, 'بين يدي ورقة بن نوفل', 'وقدقالتذلك']];
     // (v373-SRC, round 7) [33, 194, 3025] → [35, 206, 3174]: WITHOUT chapters 134–135 the package is the round-6 one (33 chapters, 194 / 3025);
-    // WITH them +2 chapters, +5 + 7 sentences, +47 + 102 tokens (the two ledger lines above) — no older chapter file changed
-    const COUNTS = [35, 206, 3174], LEVEL = 5;
+    // WITH them +2 chapters, +5 + 7 sentences, +47 + 102 tokens (the two ledger lines above) — no older chapter file changed;
+    // then [35, 206, 3174] → [36, 211, 3233]: chapter 136 (+5 sentences, +59 tokens), the same proof
+    const COUNTS = [36, 211, 3233], LEVEL = 5;
     const PERMISSION = '«I do have the permission of al-Nadwī. And al-Nadwī bestowed all his Arabic teaching materials of this kind on the whole Islamic world; his family holds no copyright.»';
     const raw = fs.readFileSync(path.join(ROOT, 'research/sources/al-sira-al-nabawiyya-nadwi-src.txt'), 'utf8').normalize('NFC');
     let matn = [], keep = false;   // al-Nadwī's matn only: the hashiya (the editor's notes) is never read
