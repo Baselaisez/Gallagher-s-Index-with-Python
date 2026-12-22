@@ -26964,6 +26964,43 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (bad.length) throw new Error(bad.join(' | '));
   });
   // <<< v372-SEC
+  // >>> v374-WEB
+  await check('v374-WEB — the hosted code in two parts and the first pages: tools/split_code.js moves whole statements (nothing lost, nothing twice; core + late = the reader\'s code), a name the list does not know stays in the core, build_site.sh splits by default and pubsplit alone does not; in the one-file reader Late374 is inert; the first pages: English / Türkçe, the page says its language, the chrome reads Turkish in Turkish, 44 px taps, the close button takes room from one row only, a lab\'s hint unspaced, the levels on the first screen of the onboarding', async () => {
+    const fsx = require('fs'), osx = require('os'), pathx = require('path'), cp = require('child_process'), R = f => pathx.join(__dirname, '..', f), bad = [];
+    if (!/export QISSA_CODESPLIT="\$\{QISSA_CODESPLIT:-1\}"/.test(fsx.readFileSync(R('tools/build_site.sh'), 'utf8'))) bad.push('build_site.sh does not split the code by default');
+    if (!/CODESPLIT\s*=\s*os\.environ\.get\("QISSA_CODESPLIT"\)\s*==\s*"1"/.test(fsx.readFileSync(R('tools/pubsplit.py'), 'utf8'))) bad.push('pubsplit splits the code only when asked (the APK, the suite)');
+    if (!/app-\[0-9a-f\]\{10\}/.test(fsx.readFileSync(R('prototype/welcome.html'), 'utf8'))) bad.push('the entrance warms the late code files too');
+    const C = require(R('tools/split_code.js')); let ac = null; try { ac = C.loadAcorn(); } catch (e) {}
+    if (ac) {
+      const mini = 'const L = { en: { a: "x", b: "y" }, tr: { a: "x", b: "y" } };\nfunction door(){ return L.en.a + (typeof Lab === "undefined" ? "" : Lab.n); }\nclass Lab { static n = 1; }\nfunction labs(){ return Lab.n; }\nLab.m = 2;\nconst fresh = door();\n', r = C.split(mini, { late: ['Lab', 'labs'], strings: ['b'] }, 2);
+      const all = r.late.join('\n'); if (!/function door/.test(r.core) || !/const fresh/.test(r.core) || /class Lab|function labs|Lab\.m/.test(r.core.replace(/^.*\n.*\n/, '')) || !/class Lab/.test(all) || !/function labs/.test(all) || !/Lab\.m = 2/.test(all) || !/Object\.assign\(L\.tr, \{ b: "y" \}\)/.test(all)) bad.push('split of the snippet: ' + JSON.stringify(r).slice(0, 400));
+      const e = C.split('class Lab {}\nconst boot = new Lab();\n', { late: ['Lab'], strings: [] }, 1); if (!/class Lab/.test(e.core) || !e.promoted.includes('Lab')) bad.push('what the core needs while it loads stays in the core');
+      // the reader itself: every top-level statement once, on one side
+      const html = fsx.readFileSync(R('prototype/reader.html'), 'utf8'), b0 = html.indexOf('// __CATALOG_START__'), i = html.lastIndexOf('<script>', b0) + 8, code = html.slice(i, html.indexOf('</script>', i)), a = code.indexOf('// __CATALOG_START__'), z = code.indexOf('// __CATALOG_END__'), src = code.slice(0, a) + code.slice(z + 18);
+      const man = JSON.parse(fsx.readFileSync(R('tools/code_split.json'), 'utf8')), x = C.split(src, man, 3), P = t => ac.parse(t, { ecmaVersion: 'latest', sourceType: 'script' }).body, names = t => P(t).flatMap(n => C.declared(n));
+      const whole = names(src).sort(), cut = [x.core, ...x.late].flatMap(names).sort(); if (whole.join() !== cut.join()) bad.push('the split loses or doubles a name: ' + whole.length + ' / ' + cut.length);
+      if (x.late.length !== 3 || x.core.length > .24 * src.length) bad.push('the core is ' + (100 * x.core.length / src.length).toFixed(1) + ' % of the code (at most 24): measure the list again — node tools/split_measure.js');
+    } else console.log('      (acorn not at hand here: the split itself is proved by tools/web_launch_test.js)');
+    const pg = await browser.newPage({ viewport: { width: 390, height: 844 } }); const errs = []; pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
+    try {
+      for (const lang of ['tr', 'en']) {
+        await pg.addInitScript(l => { try { localStorage.clear(); localStorage.setItem('qissa-entrance-lang', l); } catch (e) {} }, lang); await pg.goto(url); await pg.waitForFunction(() => document.querySelectorAll('.lib-card:not(.skel)').length > 5, null, { timeout: 60000 }); await pg.waitForSelector('#onb .level-pick button', { timeout: 20000 });
+        const r = await pg.evaluate(async () => { const o = {}, W = t => new Promise(r => setTimeout(r, t)), box = e => e.getBoundingClientRect(), H = e => { const b = box(e), x = b.left + b.width / 2, y = b.top + b.height / 2, hit = Y => { const h = document.elementFromPoint(x, Y); return h === e || e.contains(h); }; let n = 1; for (let i = 1; i < 30 && hit(y - i); i++) n++; for (let i = 1; i < 30 && hit(y + i); i++) n++; return n; };
+          await W(500); o.on = Late374.on; o.pill = !!document.getElementById('wait374'); o.ui = state.uiLang; o.lang = document.documentElement.lang; o.seg = [...document.querySelectorAll('#uiLangSeg button')].map(b => b.textContent.trim()).join('/'); o.ul = document.getElementById('ulToggle').textContent;
+          const onb = document.getElementById('onb'), inner = document.getElementById('sheetInner'), lv = [...onb.querySelectorAll('.level-pick button')].pop(); o.levels = box(lv).bottom <= box(document.getElementById('tabbar') || lv).top + 1 || box(lv).bottom <= innerHeight - 70; o.wide = box(onb.querySelector('h3').parentElement).width > .85 * box(inner).width;
+          closeSheet(); await W(450); o.langTap = Math.min(...[...document.querySelectorAll('#uiLangSeg button')].map(H));
+          document.querySelector('.lib-card:not(.skel)').click(); await W(700); o.modeTap = Math.min(...[...document.querySelectorAll('#modeSeg button')].map(H)); const cp = document.querySelector('.ch-pill'); o.chTap = cp ? H(cp) : 44;
+          document.querySelectorAll('#story .word')[1].click(); await W(500); const x = box(document.getElementById('sheetClose')), top = document.querySelector('.ws-top'), main = document.querySelector('.ws-main'); o.head = box(main).right > x.left && box(main).top >= x.bottom - 4 && box(top).right <= x.left + 1; closeSheet(); await W(400);
+          conjState.lab = 'qawaid'; openConjugator(); await W(500); const q = document.getElementById('qawaidIn'); o.ph = q ? getComputedStyle(q, '::placeholder').letterSpacing : 'none'; closeSheet(); return o; });
+        if (r.on || r.pill) bad.push(lang + ': Late374 is not inert in the one-file reader'); if (r.ui !== lang || r.lang !== lang) bad.push(lang + ': the entrance page\'s language is not taken: ' + r.ui + '/' + r.lang);
+        if (r.seg !== 'English/Türkçe' || r.ul !== (lang === 'tr' ? 'Seviye' : 'Levels')) bad.push(lang + ': labels ' + r.seg + ' ' + r.ul); if (!r.levels) bad.push(lang + ': the six levels are not on the first screen'); if (!r.wide || !r.head) bad.push(lang + ': the head stands narrow beside the close button ' + JSON.stringify(r));
+        if (Math.min(r.langTap, r.modeTap, r.chTap) < 43) bad.push(lang + ': taps under 44 px ' + [r.langTap, r.modeTap, r.chTap]); if (!/^(normal|0px)$/.test(r.ph)) bad.push(lang + ': the lab hint is letter-spaced ' + r.ph);
+      }
+      if (errs.length) bad.push(errs.slice(0, 3).join(' | '));
+    } finally { await pg.close(); }
+    if (bad.length) throw new Error(bad.join(' | '));
+  });
+  // <<< v374-WEB
   // >>> v373-HAD
   await check('v373-HAD — what is shown as certain on a sentence vowelled in part (a reading that contradicts its own case is open; a word typed with no mark, or a muḍāf ilayh whose head shows no ending, is at most likely), the grammarians\' term-noun is no naʿt, the lām of the answer is an added letter, a particle\'s binā read in a later clause, the lām and the sixth bāb the analyzer missed', async () => {
     const r = await page.evaluate(() => { const o = {}; const tiers = s => { conjState.jumla = s; const h = Gen334.drain(null, null, () => jumlaGen367()); const d = new DOMParser().parseFromString('<div>' + h + '</div>', 'text/html'); const m = {}; d.querySelectorAll('li').forEach(li => { const w = li.querySelector('.vw'); if (w) m[w.textContent] = li.getAttribute('data-tier') || ''; }); return m; };

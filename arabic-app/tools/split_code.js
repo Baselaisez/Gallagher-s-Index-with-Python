@@ -1,5 +1,19 @@
 #!/usr/bin/env node
-/* split_code.js — see the head comment written at the end of the round */
+/* split_code.js (v374-WEB) — the hosted copy's code in two parts: the CORE (what the door, the onboarding and a story's reading run) and the LATE
+   files (the grammar engines, the labs, the games), which the reader fetches after the first story. Only pubsplit.py calls it, under QISSA_CODESPLIT
+   (build_site.sh sets it); prototype/reader.html stays one file, and the APK is built from the whole code.
+
+     node tools/split_code.js IN.js OUTDIR [tools/code_split.json] [parts=3]      → core.js, late1.js …
+
+   Nothing is rewritten: whole top-level statements are moved, in their order. tools/code_split.json lists the names that may be late — measured, not
+   guessed: tools/split_measure.js runs the first pages under V8's coverage and closes the used set over every name a used function reads. A name the
+   list does not know (code newer than the measurement) stays in the core, so an old list costs bytes, never correctness; what the core needs while it
+   loads is kept there whatever the list says (printed as «kept in the core»). Measure again when the core has grown: tools/web_launch_test.js holds
+   its size to a budget and taps the core's own controls with the late files held back.
+
+   In the core every late name stands on window as a trap: reading it answers undefined and writes the name into __lateMiss374, so a hole is seen by
+   the tests; the late files define the names over the traps, and the last one takes the leftovers away (__lateOpen374).
+   The interface strings no core page shows ride at the top of the first late file. */
 const fs = require('fs'), path = require('path');
 
 /* ---------- a small scope resolver: for one top-level statement, the TOP-LEVEL names it reads or writes, each with its position and whether it runs

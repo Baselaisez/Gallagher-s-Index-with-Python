@@ -134,6 +134,7 @@ if cg and cc and os.environ.get("QISSA_NO_GSPLIT") != "1":
             e=rest.find("\n",k); line=rest[k:e if e>=0 else len(rest)]
             if not line.endswith(";"): continue
             glate+=line+"\n"; rest=rest[:k]+rest[k+len(line):]
+    if glate: glate+="for (const k of "+json.dumps(DATA_LATE)+") delete window[k];\n"   # their traps go: the tables are in
     gtext=glate+"__qissaGrammar350("+jp(dict({"g":gh,"c":ch},**({"n":lexnew} if CODESPLIT else {})))+");\n"
     gsplit=hname("g1",gtext); open(os.path.join(out,gsplit),"w",encoding="utf-8").write(gtext)
 core_text=head+"const STORIES = "+jp(meta)+";\n"+rest
@@ -184,7 +185,6 @@ appname=appfile(minify(app))
 data_names=list(names)
 loader=("<script>(function(){var L="+json.dumps([core])+";window.__qissaSlices341={core:L,"+("grammar:"+json.dumps(gsplit)+"," if gsplit else "")+("code:"+json.dumps(late_names)+"," if late_names else "")+"bodies:"+json.dumps(body_list,ensure_ascii=False)+"};"
         +("("+json.dumps(DATA_LATE)+").forEach(function(k){Object.defineProperty(window,k,{configurable:true,get:function(){window.__lateMiss374.push(k)}})});" if late_names else "")+
-        
         "function go(){L.forEach(function(n){var s=document.createElement('script');s.src=n;s.async=false;document.body.appendChild(s);});}"
         "if(window.requestAnimationFrame)requestAnimationFrame(function(){setTimeout(go,0);});else go();})();</script>")
 page=page[:cs]+"<script>\n"+catalog+"\n</script><script src=\""+appname+"\"></script>"+loader+page[ce+len("</script>"):]
