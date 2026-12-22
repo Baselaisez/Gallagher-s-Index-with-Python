@@ -15465,6 +15465,13 @@ if (!CHROME) {
       ['الْمَفْتُوحِ مَا قَبْلَهَا', 1, 'mawsula/mabni'],
       ['فَقَالَ مَا شَرَائِعُ الْإِسْلَامِ', 1, 'istifham/mabni'],
       ['إِنَّكُمْ وَمَا تَعْبُدُونَ مِنْ دُونِ اللهِ حَصَبُ جَهَنَّمَ', 1, 'mawsula/mabni'],
+      /* (v373-INT) the elative asked for, the extra bāʾ on the diptote elative, the reproach with the one addressed, «أَوَّلَ مَا»; and what they must leave alone */
+      ['فَمَا أَهَمُّ الْفَرِيقَيْنِ عِنْدَكَ وَلَيْسَتَا مُهْتَدِيَتَيْنِ جَمِيعًا فَإِنْ زَعَمْتَ', 0, 'istifham/mabni'],
+      ['فَقَالَ مَا الْمَسْئُولُ عَنْهَا بِأَعْلَمَ مِنَ السَّائِلِ', 1, 'hijaziyya/harf'],
+      ['فَمَا يُجْلِسُكُمْ', 0, 'istifham/mabni'],
+      ['وَكَانَ أَوَّلَ مَا بُدِىءَ بِهِ الرُّؤْيَا الصَّادِقَةُ', 2, 'mawsula/mabni'],
+      ['وَمَا يَعِدُهُمُ الشَّيْطَانُ إِلَّا غُرُورًا', 0, 'nafiya/harf'],
+      ['مَا أَعْرِفُ الرَّجُلَ', 0, 'nafiya/harf'],
     ];
     const got = await rd(cases.map(c => [c[0], c[1]]));
     const bad = cases.map((c, k) => got[k] === c[2] ? null : c[0] + ' [' + c[1] + '] → ' + got[k] + ' (want ' + c[2] + ')').filter(Boolean);
@@ -15524,7 +15531,10 @@ if (!CHROME) {
     /* (v372-ENG, 2026-12-21) 60 / 1,057 → 55 / 1,057, rate371 at the measured fraction: the five «مَا» judged E on 2026-12-11 (research/story-audit-triage-delta-l371.json) are read
        by rule now — MaEngine's five frames (the maṣdarī after «بَعْدَ», the negation before «حَتَّى», the two questions, the relative closed by its ẓarf); no record added */
     /* (v372-INT, 2026-12-21) 55 / 1,057 → 52 / 1,082, measured on the merged tree after the four MaEngine frames, the citing «نَحْوُ» and the line reader's dash (CLAUDE.md «v372-INT»; rate371: never looser) */
-    if (rate371('«مَا» read against its authored line', m.wrong, m.right + m.wrong, [52, 1082]) || m.right < 660) throw new Error((rate371.last || '') + ' — the «مَا» measure fell: ' + J(m) + ' (floor: right ≥ 660)');
+    /* (v373-INT, 2026-12-22) 52 / 1,082 → 52 / 1,097: MaEngine's four frames of v373 (switch offInt373) read al-Nadwī 131:s1 and the new «فَمَا يُجْلِسُكُمْ» (hayat-anas 1:s3); the line reader
+       (CaseEngine.offHarf373 now off) newly judges two of al-Uṣūl al-Munīfa: 3:s9 is read right; 24:s15 «فَمَا أَهَمُّ الْفَرِيقَيْنِ» stays against its line, which writes the negation
+       though its own translation asks («So what is the greater of the two parties») — an authored slip, for the owner */
+    if (rate371('«مَا» read against its authored line', m.wrong, m.right + m.wrong, [52, 1097]) || m.right < 660) throw new Error((rate371.last || '') + ' — the «مَا» measure fell: ' + J(m) + ' (floor: right ≥ 660)');
   });
 
   await check('wave 185 — Marāḥ al-Arwāḥ part five is on the shelf (the sixty pronouns and how they are counted; the origin of هُوَ and the mīm of هُمَا and أَنْتُمَا), its lines say what the words wear (the decade follows the sound plural, اثْنَيْنِ the dual, the imperative on a sukūn takes its kasra only before a sākin, أُدْخِلَ is the passive); the rules it called for hold with their controls (after a nāṣib «أُفْعِلَ» is the muḍāriʿ; a jarr letter alone is the letter; the muḍāriʿ of ṣāra opens kāna\'s clause; a yāʾ-form seated as kāna\'s khabar is no naʿt of the majrūr before it); and across every text a passive verb\'s line names the DEPUTY doer in all three languages, and no word is left at the bare line «اسْمٌ.»', async () => {
@@ -26954,9 +26964,8 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       Had373.off = true; o.zalimOff = tiers('ليسَ لعرق ظالمٍ حقٌّ')['ظالمٍ']; Had373.off = false;
       const sh = s => (ShartEngine.read(SentenceAnalyzer.analyze(s)) || []).map(f => f.mark).join(',');
       o.shart = [sh('لو جاء زيد لقيته'), sh('لو جاء زيد لأكرمته'), sh('لو جاء زيد أكرمته')]; ShartEngine.offRadL373 = true; o.shartOff = sh('لو جاء زيد لقيته'); ShartEngine.offRadL373 = false;
-      CaseEngine.offHarf373 = false;   /* shipped off (v373-REL); the reading is held here */
       o.hc = ['«مَا» الْحِجَازِيَّةُ النَّافِيَةُ تَعْمَلُ عَمَلَ لَيْسَ، حَرْفٌ مَبْنِيٌّ عَلَى السُّكُونِ.', 'الْفَاءُ عَاطِفَةٌ، وَمَا الْفَاءُ عَاطِفَةٌ، وَمَا حَرْفُ نَفْيٍ مَبْنِيٌّ عَلَى السُّكُونِ.', 'الْفَاءُ عَاطِفَةٌ، وَأَنْتَ ضَمِيرٌ مُنْفَصِلٌ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ.', 'اللَّامُ حَرْفُ جَرٍّ، وَالضَّمِيرُ مَبْنِيٌّ فِي مَحَلِّ جَرٍّ.', 'لَفْظٌ مَحْكِيٌّ — حَرْفُ تَوْكِيدٍ وَنَصْبٍ، وَالْكَافُ اسْمُهَا — مَبْنِيٌّ.', 'فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ.'].map(x => CaseEngine.humanCase(x));
-      CaseEngine.offHarf373 = true; o.hcOff = CaseEngine.humanCase('«مَا» الْحِجَازِيَّةُ النَّافِيَةُ تَعْمَلُ عَمَلَ لَيْسَ، حَرْفٌ مَبْنِيٌّ عَلَى السُّكُونِ.'); /* back to the shipped state: on = off */
+      o.hcShipped = CaseEngine.offHarf373; CaseEngine.offHarf373 = true; o.hcOff = CaseEngine.humanCase('«مَا» الْحِجَازِيَّةُ النَّافِيَةُ تَعْمَلُ عَمَلَ لَيْسَ، حَرْفٌ مَبْنِيٌّ عَلَى السُّكُونِ.'); CaseEngine.offHarf373 = false; /* (v373-INT) shipped on */
       const k = s => SentenceAnalyzer.analyze(s).map(x => (x.kind || '').replace(/\?$/, '')).join(',');
       o.an = [k('لأَطُوفَنَّ اللَّيْلَةَ'), k('وَاللهِ لأَضْرِبَنَّكَ'), k('إِنِّي لَأَحْسِبُ أَنِّي'), k('أَحْسِبُ'), k('لأَكْرَمُ النَّاسِ'), k('لأَهْلِهِ'), k('يَحْسَبُ')];
       Analyze373.off = true; o.anOff = [k('لأَطُوفَنَّ اللَّيْلَةَ'), k('أَحْسِبُ')]; Analyze373.off = false;
@@ -26969,7 +26978,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (r.layla['اللَّيْلَةَ'] === 'certain') bad.push('the night: ' + JSON.stringify(r.layla));
     if (r.nazar !== 'certain') bad.push('control «بِخَيْرِ النَّظَرَينِ» (the head\'s kasra written) is no longer certain: ' + r.nazar);
     if (r.shart.join('|') !== 'bare|lam|bare' || r.shartOff !== 'lam') bad.push('ShartEngine: ' + JSON.stringify(r.shart) + ' off ' + r.shartOff);
-    if (r.hc.join(',') !== 'harf,harf,mabni,mabni,mabni,mabni' || r.hcOff !== 'mabni') bad.push('humanCase: ' + r.hc + ' off ' + r.hcOff);
+    if (r.hc.join(',') !== 'harf,harf,mabni,mabni,mabni,mabni' || r.hcOff !== 'mabni' || r.hcShipped !== false) bad.push('humanCase: ' + r.hc + ' off ' + r.hcOff);
     if (!/^verb,noun$/.test(r.an[0]) || !/,verb$/.test(r.an[1]) || !/^particle,verb,particle$/.test(r.an[2]) || r.an[3] !== 'verb' || !/^noun/.test(r.an[4]) || r.an[5] !== 'noun' || r.an[6] !== 'verb') bad.push('Analyze373: ' + JSON.stringify(r.an));
     if (!/^noun/.test(r.anOff[0]) || r.anOff[1] !== 'noun') bad.push('Analyze373 off: ' + JSON.stringify(r.anOff));
     if (!/^mubtada,mudafIlayh,/.test(r.cut)) bad.push('«خبر مبتدأ محذوف»: ' + r.cut);
