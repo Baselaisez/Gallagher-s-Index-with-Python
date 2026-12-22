@@ -3174,6 +3174,19 @@ body.data-pending header.app::after{content:"";position:absolute;left:0;right:0;
 #toast { background: var(--hero); color: var(--hero-ink); border-radius: var(--r-md); padding: var(--s3) var(--s4); font-size: var(--t-sm);
   box-shadow: var(--shadow); transition: transform var(--dur-base) var(--ease); }
 
+/* (v374-WEB) the waiting pill (the hosted copy's late code and data): the toast's own look, but it stays until the thing is there */
+#wait374 { position: fixed; left: 50%; bottom: var(--s5); transform: translate(-50%, 300%); visibility: hidden; z-index: 42; display: flex; align-items: center; gap: var(--s3); width: max-content; max-width: min(calc(100% - 2rem), 28rem);
+  background: var(--hero); color: var(--hero-ink); border-radius: var(--r-md); padding: var(--s2) var(--s4); min-height: var(--tap); box-sizing: border-box; box-shadow: var(--shadow); font: 600 var(--t-sm)/1.45 var(--ui-font); transition: transform var(--dur-base) var(--ease); }
+#wait374.show { transform: translate(-50%, 0); visibility: visible; }
+#wait374 i { flex: none; width: 1rem; height: 1rem; border-radius: 50%; border: 2px solid currentColor; border-inline-end-color: transparent; }
+#wait374.bad i { display: none; }
+#wait374 button { min-height: var(--tap); padding: 0 var(--s3); border: 0; border-radius: var(--r-md); background: var(--hero-ink); color: var(--hero); font: inherit; cursor: pointer; }
+#wait374 button[hidden] { display: none; }
+@media (max-width: 860px) { #wait374 { bottom: calc(var(--tap) + var(--s5) + 14px + env(safe-area-inset-bottom, 0)); } }
+@media (prefers-reduced-motion: no-preference) { #wait374.show i { animation: w374 1s linear infinite; } }
+@media (prefers-reduced-motion: reduce) { #wait374 { transition: none; } }
+@keyframes w374 { to { transform: rotate(1turn); } }
+
 /* 5) COVERS: the generated art (coverArt) under the Arabic title, on the level's tint, the same at every width; the title sits on
    the calm end of the field, the medallion and the level seal on the other */
 .lib-card[data-lvlc="1"], .cov[data-lvlc="1"] { --lvlc: var(--lvl1); }
@@ -4113,7 +4126,7 @@ const L = {
         fahmStruct:"Structure", fahmWords:"Word by word", fahmColWord:"word", fahmColGloss:"lemma · gloss", fahmColSeat:"seat", fahmColSarf:"ṣarf", fahmByShape:"a verb by its vowel-shape (the lexicon lacks it)", fahmMutaaddi:"mutaʿaddī by the shelf: an object after it in {o} of {n} uses", fahmLazim:"lāzim by the shelf: {n} uses, never an object", fahmDitrans:"takes two objects by the shelf ({o} objects / {n} uses)", fahmLedgerMixed:"the shelf: {o} objects, {d} noun doers in {n} uses", fahmFeatures:"Grammar it carries", fahmNear:"Closest analysed sentences", fahmNearNone:"no analysed sentence shares a word with this one yet",
         fahmSure:"{k} of {n} words known to the lexicon · {d} seats decided by rule · {u} read by root only", fahmByRoot:"by root only", fahmByPattern:"read by its pattern {w} on the root", fahmUnknown:"unknown", fahmShared:"shares: {w}", fahmJump:"open in its text", fahmSeeds:"try a sentence",
         fahmNearFeat:"seen in the closest sentences", fahmPast:"past", fahmPresent:"present", fahmAmr:"command", fahmPassive:"passive", fahmVerbal:"verbal sentence", fahmNominal:"nominal sentence", fahmClauses:"{n} clauses",
-        loadingStory:"Loading the stories…", dabtTab:"Dabt", dabtIntro:"Type a sentence WITHOUT its endings — or with them, to be checked. The engine reads the governors (the verb, the jarr letter, inna, kana, the idafa, the shart…) and WRITES every ending itself; in the full mode it also rebuilds the vowels inside each word from the paradigm cells and the lexicon. Tap a word for the rule that decided it.",
+        loadingStory:"Loading the stories…", w374Load:"Loading… {n}%", w374Full:"The full grammar of this word is loading… {n}%", w374Off:"No connection. It continues when the network is back.", w374Retry:"Try again", dabtTab:"Dabt", dabtIntro:"Type a sentence WITHOUT its endings — or with them, to be checked. The engine reads the governors (the verb, the jarr letter, inna, kana, the idafa, the shart…) and WRITES every ending itself; in the full mode it also rebuilds the vowels inside each word from the paradigm cells and the lexicon. Tap a word for the rule that decided it.",
         dabtPh:"e.g. ذهب الطالب الى المدرسة",
         dabtEndings:"endings", dabtFull:"every mark", dabtModeHint:"endings: the inner marks are yours, the last letter's is derived · every mark: the whole word is rebuilt",
         dabtLegendNahw:"nahw — the governors wrote this ending", dabtLegendCell:"sarf — a paradigm cell", dabtLegendLex:"lexicon — the stored head-word",
@@ -4563,7 +4576,7 @@ const L = {
         fahmStruct:"Yapı", fahmWords:"Kelime kelime", fahmColWord:"kelime", fahmColGloss:"kök · karşılık", fahmColSeat:"mahal", fahmColSarf:"sarf", fahmByShape:"harekesinin vezniyle fiil (sözlükte yok)", fahmMutaaddi:"rafa göre müteaddî: {n} kullanımın {o}\'unda ardında mef\'ûl", fahmLazim:"rafa göre lâzım: {n} kullanım, hiç mef\'ûl yok", fahmDitrans:"rafa göre iki mef\'ûl alır ({o} mef\'ûl / {n} kullanım)", fahmLedgerMixed:"raf: {n} kullanımda {o} mef\'ûl, {d} isim fâil", fahmFeatures:"Taşıdığı gramer", fahmNear:"En yakın tahlilli cümleler", fahmNearNone:"henüz bu cümleyle kelime paylaşan tahlilli cümle yok",
         fahmSure:"{n} kelimeden {k}\'ü sözlükte · {d} mahal kuralla kararlaştırıldı · {u} yalnız kökten okundu", fahmByRoot:"yalnız kökten", fahmByPattern:"{w} vezniyle kökünden okundu", fahmUnknown:"bilinmiyor", fahmShared:"ortak: {w}", fahmJump:"metninde aç", fahmSeeds:"bir cümle dene",
         fahmNearFeat:"en yakın cümlelerde görülen", fahmPast:"mazi", fahmPresent:"muzari", fahmAmr:"emir", fahmPassive:"meçhul", fahmVerbal:"fiil cümlesi", fahmNominal:"isim cümlesi", fahmClauses:"{n} cümlecik",
-        loadingStory:"Hikâyeler yükleniyor…", dabtTab:"Zabt", dabtIntro:"Bir cümleyi SONLARI OLMADAN yazın — ya da sonlarıyla, denetlensin diye. Motor âmilleri okur (fiil, cer harfi, inne, kâne, izâfet, şart…) ve her sonu kendisi YAZAR; tam kipte kelimenin içindeki harekeleri de çekim hücrelerinden ve sözlükten yeniden kurar. Kararı veren kaide için kelimeye dokunun.",
+        loadingStory:"Hikâyeler yükleniyor…", w374Load:"Yükleniyor… %{n}", w374Full:"Bu kelimenin tam çözümlemesi yükleniyor… %{n}", w374Off:"Bağlantı yok. İnternet gelince devam eder.", w374Retry:"Tekrar dene", dabtTab:"Zabt", dabtIntro:"Bir cümleyi SONLARI OLMADAN yazın — ya da sonlarıyla, denetlensin diye. Motor âmilleri okur (fiil, cer harfi, inne, kâne, izâfet, şart…) ve her sonu kendisi YAZAR; tam kipte kelimenin içindeki harekeleri de çekim hücrelerinden ve sözlükten yeniden kurar. Kararı veren kaide için kelimeye dokunun.",
         dabtPh:"örn. ذهب الطالب الى المدرسة",
         dabtEndings:"sonlar", dabtFull:"bütün harekeler", dabtModeHint:"sonlar: iç harekeler sizin, son harfinki türetilir · bütün harekeler: kelimenin tamamı yeniden kurulur",
         dabtLegendNahw:"nahiv — sonu âmiller yazdı", dabtLegendCell:"sarf — bir çekim hücresi", dabtLegendLex:"sözlük — kayıtlı madde başı",
@@ -5082,7 +5095,7 @@ const state = {
   mode: localStorage.getItem("qissa-mode") || "easy",
   // Localised by default: a Turkish device opens in Turkish. Only the stored
   // choice overrides it, so switching the language is still sticky.
-  uiLang: localStorage.getItem("qissa-lang") ||
+  uiLang: localStorage.getItem("qissa-lang") || localStorage.getItem("qissa-entrance-lang") ||
     (/^tr\b/i.test(navigator.language || "") ? "tr" : "en"),
   arSize: parseFloat(localStorage.getItem("qissa-arsize")) || 1.7,
   rate: parseFloat(localStorage.getItem("qissa-rate")) || 1,
@@ -5811,7 +5824,7 @@ const BODY341 = {
   /* (v350-S) g350: the grammar tables' bodies (GRAMMAR's texts and examples, CATECHISM's questions — pubsplit keeps only what the door reads
      in the core) — fetched before any story slice, merged into the same objects in their original key order; until then nothing is ready */
   g350: null, gst350: 0,
-  init(){ const S = window.__qissaSlices341; if (S && S.grammar && typeof GRAMMAR !== "undefined") this.g350 = S.grammar;
+  init(){ const S = window.__qissaSlices341; Late374.init(S); if (S && S.grammar && typeof GRAMMAR !== "undefined") this.g350 = S.grammar;
     if (!S || !Array.isArray(S.bodies) || typeof STORIES === "undefined") return;
     const miss = STORIES.filter(st => !Object.prototype.hasOwnProperty.call(st, "chapters")); if (!miss.length) { if (this.g350) this.pump(); return; }
     this.missing = new Set(miss.map(st => st.id)); this.slices = S.bodies; this.of = new Map();
@@ -5819,7 +5832,8 @@ const BODY341 = {
     miss.forEach(st => this.stub(st)); window.__bodiesAt = 0;
     try { addEventListener("online", () => this.pump()); } catch (e) {}
     const go = () => this.pump(); if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 300 }); else setTimeout(go, 0); },
-  ready(id){ if (this.g350) return false; return !this.missing || (id ? !this.missing.has(id) : this.missing.size === 0); },
+  ready(id){ if (Late374.on) { if (!id && Late374.code()) return false; if (this.g350 && !id) return false; } else if (this.g350) return false;   /* (v374-WEB) a story needs its own body only: the core code draws it without the grammar tables */
+    return !this.missing || (id ? !this.missing.has(id) : this.missing.size === 0); },
   stub(st){ for (const k of this.KEYS) Object.defineProperty(st, k, { configurable: true, enumerable: true,
     get(){ (window.__bodyMiss341 = window.__bodyMiss341 || []).push(st.id + ":" + k); return k === "chapters" ? [] : {}; },
     set(v){ Object.defineProperty(st, k, { value: v, writable: true, configurable: true, enumerable: true }); } }); },
@@ -5827,21 +5841,23 @@ const BODY341 = {
       for (const k of this.KEYS) { if (Object.prototype.hasOwnProperty.call(b, k)) Object.defineProperty(st, k, { value: b[k], writable: true, configurable: true, enumerable: true }); else delete st[k]; }
       hydrateStory148(st); this.missing.delete(id); }
     this.settle350(); },
-  settle350(){ for (const [slot, w] of [...this.waiters]) if (this.ready(w.id)) { this.waiters.delete(slot); try { w.fn(); } catch (e) {} }
-    if (this.ready() && !this._all350) { this._all350 = true; window.__bodiesAt = performance.now(); try { Quiet.kick(); } catch (e) {} this.prune(); } },
+  settle350(){ if (Late374.on) Late374.settle(); for (const [slot, w] of [...this.waiters]) if (this.ready(w.id)) { this.waiters.delete(slot); try { w.fn(); } catch (e) {} }
+    if (this.ready() && !this._all350) { this._all350 = true; window.__bodiesAt = performance.now(); try { Quiet.kick(); } catch (e) {} this.prune(); if (Late374.on) Late374.keep(); } },
   arriveG350(m){ if (!this.g350) return;
     const put = (o, h) => { const all = Object.assign({}, o, h), ord = h.__o || Object.keys(all); for (const k of Object.keys(o)) delete o[k]; for (const k of ord) if (k !== "__o" && k in all) o[k] = all[k]; };
     try { for (const id of Object.keys(m.g || {})) if (GRAMMAR[id]) put(GRAMMAR[id], m.g[id]);
       for (const [b, i, h] of m.c || []) { const it = CATECHISM[b] && CATECHISM[b].items && CATECHISM[b].items[i]; if (it) put(it, h); }
-      CatechismEngine._byId = null; } catch (e) {}
+      if (typeof CatechismEngine !== "undefined" && CatechismEngine) CatechismEngine._byId = null; } catch (e) {}
+    if (m.n) Late374.lexIn(m.n);
     this.g350 = null; this.gst350 = 2; this.settle350(); },
   load(i){ if (this.state[i]) return; this.state[i] = 1; this.inflight++; const s = document.createElement("script"); s.src = this.slices[i][0]; s.async = true;
-    s.onload = () => { this.inflight--; this.state[i] = 2; s.remove(); this.pump(); };
-    s.onerror = () => { this.inflight--; this.state[i] = 0; s.remove(); if (navigator.onLine !== false) setTimeout(() => this.pump(), 4000); };
+    s.onload = () => { this.inflight--; this.state[i] = 2; s.remove(); Late374.net(true); this.pump(); };
+    s.onerror = () => { this.inflight--; this.state[i] = 0; s.remove(); Late374.net(false); if (navigator.onLine !== false) setTimeout(() => this.pump(), 4000); };
     document.body.appendChild(s); },
-  pump(){ if (this.g350 && !this.gst350) { this.gst350 = 1; this.inflight++; const s = document.createElement("script"); s.src = this.g350; s.async = true;   /* (v350-S) the grammar tables first */
-      s.onload = () => { this.inflight--; s.remove(); if (this.g350) this.gst350 = 0; this.pump(); };
-      s.onerror = () => { this.inflight--; this.gst350 = 0; s.remove(); if (navigator.onLine !== false) setTimeout(() => this.pump(), 4000); };
+  pump(){ if (Late374.on && Late374.turn()) return;   /* (v374-WEB) the hosted split: the first story, then the rest of the code, then the tables */
+    if (this.g350 && !this.gst350) { this.gst350 = 1; this.inflight++; const s = document.createElement("script"); s.src = this.g350; s.async = true;   /* (v350-S) the grammar tables first */
+      s.onload = () => { this.inflight--; s.remove(); if (this.g350) this.gst350 = 0; Late374.net(true); this.pump(); };
+      s.onerror = () => { this.inflight--; this.gst350 = 0; s.remove(); Late374.net(false); if (navigator.onLine !== false) setTimeout(() => this.pump(), 4000); };
       document.body.appendChild(s); }
     if (!this.slices) return; for (const w of this.waiters.values()) { const i = w.id ? this.of.get(w.id) : undefined; if (i !== undefined && !this.state[i]) this.load(i); }
     /* (v373-TWIN) the grammar slice ALONE first, as v350 meant: ready() waits for it, so a body that shares the link with it only delays the
@@ -5858,7 +5874,84 @@ window.BODY341 = BODY341;
 window.__qissaBodies341 = m => BODY341.arrive(m);
 window.__qissaGrammar350 = m => BODY341.arriveG350(m);
 /* a door that reads the corpus: true (and the call is kept for the moment the bodies are in) while a body is missing */
-function bodyGate341(fn, id){ if (BODY341.ready(id)) return false; BODY341.wait(fn, id); try { showToast(ui().loadingStory); } catch (e) {} return true; }
+function bodyGate341(fn, id){ if (BODY341.ready(id)) return false; BODY341.wait(fn, id); if (Late374.on) { Late374.show(); return true; } try { showToast(ui().loadingStory); } catch (e) {} return true; }
+/* (v374-WEB) THE DOOR BEFORE THE CODE. The hosted copy (tools/split_code.js, with tools/code_split.json) ships the code in two parts too: the CORE —
+   what the door, the onboarding and a story's reading run, measured by tools/split_measure.js — and the LATE files (the grammar engines, the labs, the
+   games), fetched after the first story's text. Late374 is the core's side of it, and does nothing in a copy whose code is whole (window.__lateMiss374,
+   which the split core sets on its first line, is absent):
+   · turn() — the order on the link: a story the reader waits for; the first story; the late code, one file at a time; then BODY341's own order;
+   · gate() — a tap on something whose code is still out is held, the waiting pill says so, and the tap is given again when the code is in. Only
+     what OWN lists passes (the smoke of the split — tools/web_launch_test.js — taps every one of them with the late code held back);
+   · quick() — a word tapped before the whole shelf is in opens at once on what its story itself carries (meaning, root, parts, the authored iʿrāb),
+     and turns into the full sheet when the engines can answer;
+   · the late files run back to back once all are fetched, so no job of one meets a name of the next. A failed file is asked for again after 4 s, when
+     the network returns, or by the pill's button. */
+const Late374 = {
+  on: !!window.__lateMiss374, parts: null, got: 0, busy: false, ran: false, bad: false, want: null, after: [], marks: [], lexN: false,
+  OWN: "#wait374,.lib-card,.bk368,button[data-lvf],button[data-all368],#lb368,#tx368,#todayGo,#uiLangSeg button,#modeSeg button,#backLib,#navLibrary,.ch-pill,#onb button,#onb input,#tour351 button,.h351 button,#sheetClose,#scrim,#readCtrlBtn,#readCtrlChip,[data-theme-pick],[data-rcl],[data-rcr],[data-rct],[data-rch],a[href]",
+  code(){ return this.on && !this.ran; },
+  init(S){ if (!this.on) return; this.parts = S && Array.isArray(S.code) ? S.code : null; try { addEventListener("online", () => { this.bad = false; this.paint(); BODY341.pump(); }); addEventListener("offline", () => this.paint()); } catch (e) {} },
+  when(fn){ if (this.code()) this.after.push(fn); else fn(); },   // a boot job that reads late names
+  need(fn){ if (!this.code()) return fn(); this.want = { fn }; this.show(); BODY341.pump(); },   // the reader's own request
+  // what to fetch next; true = BODY341's own order waits
+  turn(){ const B = BODY341; let hot = false;
+    if (B.slices) { for (const w of B.waiters.values()) { const i = w.id ? B.of.get(w.id) : undefined; if (i === undefined) continue; if (!B.state[i]) B.load(i); if (B.state[i] === 1) hot = true; }
+      if (!this.first && !this.want) { this.first = true; let id = ""; try { const l = lessonStory(); id = l && l.st.id; } catch (e) {} if (!id) { const c = storyEl.querySelector(".lib-card:not(.skel)"); id = c && c.dataset.storyId; }
+        const i = id ? B.of.get(id) : undefined; if (i !== undefined && !B.state[i]) { this.fi = i; B.load(i); } }
+      if (this.fi !== undefined && B.state[this.fi] === 1 && !this.want) hot = true; }
+    if (hot) return true; if (!this.code()) return false; this.fetch(); return true; },
+  fetch(){ if (this.busy || !this.parts) return; if (this.got >= this.parts.length) return this.run(); this.busy = true; const u = this.parts[this.got], l = document.createElement("link");
+    const ok = () => { this.busy = false; this.got++; l.remove(); this.net(true); BODY341.pump(); }, no = () => { this.busy = false; l.remove(); this.again(); };
+    if (l.relList && l.relList.supports && l.relList.supports("preload")) { l.rel = "preload"; l.as = "script"; l.href = u; l.onload = ok; l.onerror = no; document.head.appendChild(l); } else fetch(u).then(r => r.ok ? r.arrayBuffer().then(ok) : no(), no); },
+  again(){ this.net(false); if (navigator.onLine !== false) setTimeout(() => BODY341.pump(), 4000); },
+  run(){ const i = this.at || 0; if (this.busy || this.ran) return; this.busy = true; const s = document.createElement("script"); s.src = this.parts[i]; s.async = false;
+    s.onload = () => { this.busy = false; s.remove(); this.at = i + 1; if (this.at < this.parts.length) this.run(); else this.in(); };
+    s.onerror = () => { this.busy = false; s.remove(); this.again(); }; document.body.appendChild(s); },
+  in(){ this.ran = true; window.__lateAt374 = performance.now();
+    for (const f of this.after.splice(0)) { try { f(); } catch (e) {} }
+    for (const m of this.marks.splice(0)) { try { if (CUR && CUR.id === m.id) markRead(m.sen, m.ch); else { (state.progress[m.id] || (state.progress[m.id] = {}))[m.key] = 1; localStorage.setItem("qissa-progress", JSON.stringify(state.progress)); countActivity("read"); } } catch (e) {} }
+    BODY341.settle350(); BODY341.pump(); },
+  settle(){ const w = this.want; if (w && !this.code() && (!w.word || BODY341.ready())) { this.want = null; if (w.fn) { try { w.fn(); } catch (e) {} } else { const el = w.el.isConnected ? w.el : w.sel && document.querySelector(w.sel); if (el && (!w.word || sheetInner.querySelector(".qw374"))) { this.pass = true; try { el.click(); } finally { this.pass = false; } } } }
+    setTimeout(() => this.paint(), 0); },
+  // the taps
+  gate(e){ if (!Late374.on || Late374.pass || (Late374.ran && BODY341.ready())) return; const k = e.type === "keydown"; if (k && e.key !== "Enter" && e.key !== " ") return;
+    const t = e.target && e.target.closest ? e.target.closest(k ? "[role=button]:not(button)" : "button,a,summary,input,select,label,[role=button],[role=tab],[data-story-id]") : null; if (!t) return; const L = Late374;
+    const stop = () => { e.preventDefault(); e.stopImmediatePropagation(); };
+    if (t.matches("#story .word")) { stop(); L.quick(t); return; }
+    if (!L.code() || t.closest(L.OWN)) { if (L.want && !t.closest("#wait374")) { L.want = null; L.paint(); } return; }
+    stop(); L.want = { el: t, sel: L.sel(t) }; L.show(); BODY341.pump(); },
+  sel(el){ if (el.id) return "#" + CSS.escape(el.id); for (const a of el.attributes) if (/^data-/.test(a.name) && a.value) return `[${a.name}="${CSS.escape(a.value)}"]`; return ""; },
+  quick(el){ const f = SENTENCE_FLAT.find(x => x.sec === el.closest(".sentence")), tok = f && f.sen.tokens[+el.dataset.ti]; if (!tok) return; const { sen, ch } = f, ti = +el.dataset.ti, U = ui();
+    const g1 = state.uiLang === "tr" ? "tr" : "en", g2 = g1 === "tr" ? "en" : "tr", en = GLOSSARY[tok.lex] || { lemma: tok.s.full, gloss: { en: "—", tr: "—" }, pos: "" }, ph = phraseAt(sen, ti), pe = ph && GLOSSARY[ph.lex];
+    if (this.ran) markRead(sen, ch); else this.marks.push({ id: CUR.id, sen, ch, key: progKey(sen, ch, CUR) });
+    if (activeWordEl) activeWordEl.classList.remove("active"); activeWordEl = el; el.classList.add("active");
+    sheetInner.innerHTML = `<header class="ws-head qw374"><div class="ws-top">${en.pos ? `<span class="chip ws-pos">${posLabel(en.pos)}</span>` : ""}</div>
+      <div class="ws-main"><div class="w-head ws-gl"><div class="w-gl"><p class="gloss w-g1">${en.gloss[g1] || en.gloss[g2] || ""}</p><p class="gloss w-g2"><small>${g2.toUpperCase()}</small>${en.gloss[g2] || ""}</p>
+        ${en.lemma && en.lemma !== tok.s.full ? `<p class="ws-dict">${U.wsDict340} <span lang="ar">${en.lemma}</span></p>` : ""}</div></div><p class="lemma ws-ar" lang="ar">${tok.s.full}</p></div></header>
+      ${pe ? `<div class="phrase-banner"><div class="pb-ar" lang="ar">${phraseText(sen, ph)}</div><div class="pb-gloss">${T(pe.gloss)}</div></div>` : ""}
+      <div class="facts">${en.form ? chip(U.formChip + " " + en.form) : ""}${en.root ? chip(U.rootChip + " " + arSpan(en.root)) : ""}${en.plural ? chip(U.pluralChip + " " + arSpan(en.plural)) : ""}${en.level > 0 ? chip(U.level + " " + en.level, "level") : ""}</div>
+      ${tok.segments ? `<div class="segrow">${tok.segments.map(g => { const e = GLOSSARY[g.lex]; return `<span class="seg-item">${g.form}<small>${e ? T(e.gloss) : ""}</small></span>`; }).join("")}</div>` : ""}
+      ${tok.irab ? `<div class="irab-ar" lang="ar">${tok.irab.ar}</div><p class="irab-en">${tok.irab[g1] || tok.irab.en}</p><div class="vm-row">${Review344.markHtml(CUR, tok)}</div>` : ""}
+      <p class="sarf-note" id="qwait374" role="status"></p>`;
+    this.want = { word: true, el }; this.paint(); showSheet(); BODY341.pump(); },
+  lexIn(n){ const re = this.lexN; for (const st of STORIES) if (n[st.id]) st.lexNew = n[st.id]; if (!re) return; this.lexN = false;   // the cards' «new words» against a deck: counted now
+    const have = new Set(state.deck.filter(d => d.type === "word").map(d => d.lex)); storyEl.querySelectorAll(".lib-card:not(.skel):not(.ph368)").forEach(c => { const b = c.querySelector(".newwords"), st = b && STORIES.find(x => x.id === c.dataset.storyId); if (!st) return; const k = storyNewWords(st, have); if (k) b.textContent = ui().newWordsChip.replace("{n}", k); else b.remove(); }); },
+  // everything is in: what came before the worker took over (a first visit straight to the reader: the code, the core slice, the first story) goes to the
+  // offline cache too, so one complete visit is enough to open without a network
+  keep(){ try { if (!window.caches || !navigator.serviceWorker || !/^https?:$/.test(location.protocol)) return; const S = window.__qissaSlices341, own = [...document.scripts].map(s => s.getAttribute("src")).filter(s => /^app-[0-9a-f]+\.js$/.test(s || ""));
+    navigator.serviceWorker.ready.then(() => caches.open("qissa-data")).then(async c => { for (const n of own.concat(S.core || [], S.code || [], S.grammar || [], S.bodies.map(b => b[0]))) if (!(await c.match(n))) await c.add(n); window.__kept374 = true; }).catch(() => {}); } catch (e) {} },
+  // the waiting state: one pill above the thumb bar (a word's own sheet carries it in its last line)
+  net(ok){ this.bad = !ok; this.paint(); },
+  pct(){ const B = BODY341, p = this.parts || [], w = this.want, all = !w || w.word, a = [this.got, p.length]; if (all) { if (window.__qissaSlices341 && __qissaSlices341.grammar) { a[0] += B.g350 ? 0 : 1; a[1]++; } if (B.slices) { a[0] += B.state.filter(x => x === 2).length; a[1] += B.slices.length; } } return a[1] ? Math.min(99, Math.round(100 * a[0] / a[1])) : 0; },
+  line(full){ const U = ui(); return this.bad || navigator.onLine === false ? U.w374Off : (full ? U.w374Full : U.w374Load).replace("{n}", this.pct()); },
+  show(){ if (!this.el) { const d = this.el = document.createElement("div"); d.id = "wait374"; d.setAttribute("role", "status"); d.innerHTML = `<i aria-hidden="true"></i><span></span><button type="button"></button>`; document.body.appendChild(d);
+      d.querySelector("button").addEventListener("click", () => { this.bad = false; this.paint(); BODY341.pump(); }); void d.offsetHeight; } this.paint(); },
+  paint(){ if (!this.on) return; const q = document.getElementById("qwait374"); if (q) q.textContent = BODY341.ready() ? "" : this.line(true); if (!this.el) return;
+    const on = !!(this.want && !this.want.word) || BODY341.waiters.size > 0, bad = this.bad || navigator.onLine === false, story = !this.want && [...BODY341.waiters.values()].some(w => w.id);
+    this.el.classList.toggle("show", on); this.el.classList.toggle("bad", bad); if (!on) return; const t = story && !bad ? ui().loadingStory : this.line(false), sp = this.el.children[1]; if (sp.textContent !== t) sp.textContent = t; const b = this.el.children[2]; b.hidden = !bad; b.textContent = ui().w374Retry; },
+};
+window.Late374 = Late374;
+if (Late374.on) { document.addEventListener("click", Late374.gate, true); document.addEventListener("keydown", Late374.gate, true); }
 function storyParsed148(st, k){ const d = Object.getOwnPropertyDescriptor(st, k || "chapters"); return !(d && d.get); }
 function chapterCount148(st){ return st.stats && typeof st.stats.chapters === "number" ? st.stats.chapters : (st.chapters || []).length; }
 /* design wave D-1 · 02 — story end: read → finish → review */
@@ -6003,6 +6096,7 @@ function storyStats(st){
 // shows it so "what do I read next" can be answered by vocabulary payoff, not
 // only by level. Segments are not counted — the reader meets the whole token.
 function storyNewWords(st, have){
+  if (typeof st.lexNew === "number") { if (have.size) Late374.lexN = true; return st.lexNew; }   /* (v374-WEB) the hosted split: the count first; the list, against a deck, with the grammar slice (Late374.lexIn) */
   if (Array.isArray(st.lexNew)) { let n = 0; for (const k of st.lexNew) if (!have.has(k)) n++; return n; }   /* (wave 148) the build's list, the same walk */
   const seen = new Set();
   st.chapters.forEach(ch => ch.sentences.forEach(sen => sen.tokens.forEach(tok => {
@@ -53285,7 +53379,12 @@ document.querySelectorAll("#tabbar [data-nav]").forEach(b =>
 // hunt every call site, wrap the two functions that DEFINE which view is open
 // and the one that changes the due count — anything else that matters goes
 // through one of these three.
-["renderLibrary", "openStory", "grade"].forEach(fn => {
+["renderLibrary", "openStory"].forEach(fn => {
+  const orig = window[fn];
+  if (typeof orig !== "function") return;
+  window[fn] = function(...a){ const r = orig.apply(this, a); try { syncTabbar(); } catch (e) {} return r; };
+});
+["grade"].forEach(fn => {   /* (v374-WEB) apart: in the hosted split «grade» is late code, the two above are not */
   const orig = window[fn];
   if (typeof orig !== "function") return;
   window[fn] = function(...a){ const r = orig.apply(this, a); try { syncTabbar(); } catch (e) {} return r; };
@@ -53967,7 +54066,8 @@ const RuleDay344 = {
     strong.run = () => { if (this.done() || strong.done) round(); else this.open(p, round); };
     return strong; },
   where(l){ const U = ui(); return l.book + (l.page ? "، ص " + l.page : "") + (l.page ? "" : " · " + U.rd344Line.replace("{n}", l.line)); },
-  open(p, round){ p = p || this.pick(); if (!p) return; const d = this.load(); d.opened = todayKey(); this.save(d);
+  open(p, round){ if (Late374.on && BODY341.g350 && bodyGate341(() => this.open(null, round))) return;   /* (v374-WEB) the door knew the note, not its lines */
+    p = Late374.on ? this.pick() : p || this.pick(); if (!p) return; const d = this.load(); d.opened = todayKey(); this.save(d);
     const U = ui(), E = escapeAttr, g = GRAMMAR[p.id], l = p.line, rz = Ilal348.dayReason(p);   // (v348-F) alternate days: the book's reason too, under the line
 
     sheetInner.innerHTML = `<p class="rd344-k">${E(U.rd344Label)} · ${E(ui().coachAreas[p.area] || p.area)}</p><div class="rd344" id="ruleDay">
@@ -54209,11 +54309,11 @@ function bootWithData(){
   Guide351.boot();   // (v351) one key read: arms the one-time hints after the door
   if (pruneDeck()) persistDeck(); else updateDeckCount();
   try { Relax.sweep(); } catch (e) {}   /* (wave 32p) */
-  openFromHash();
+  Late374.when(openFromHash);
   // (wave 130) the pre-warm, in idle slices: the perceptron first (every analysis asks for it), then the three game
   // pools whose first open used to pay for a sweep. Nothing here blocks a tap; a tap that comes first simply computes.
   try { Early343.start(); } catch (e) {}   /* (v343-S) */
-  setTimeout(() => { try {
+  Late374.when(() => setTimeout(() => { try {
     /* (wave 148) every job here does at most a budget's work per call: the v248 drain held the thread 2.4 s for the shop's
        candidates, 0.6 s for the jinās seeds, 0.3 s each for the Maqṣūd audit and the search fold, 0.2 s for a big story's
        index — a tap during any of them waited. Order: the stories' bodies first (one a slice), the perceptron, the pools
@@ -54237,7 +54337,7 @@ function bootWithData(){
     Quiet.add("audits334", b => { const t0 = performance.now(), left = () => Math.max(2, (b || 20) - (performance.now() - t0));   /* (v334-S) the five corpus walks the games and labs read */
       try { return SignEngine.auditStep334(left()) && AdabEngine.lintStep334(left()) && TartibEngine.auditStep334(left()) && hadhfItemsStep334(left()) && wujuhItemsStep334(left()); } catch (e) { return true; } });
     Quiet.add("stories-dedup334", b => dedupStep334(b));   /* (v334-S) the parsed bodies' repeated strings, one copy each — last: memory waits, readiness does not (≈15 s of idle slices at 4×) */
-  } catch (e) {} }, 1500);
+  } catch (e) {} }, 1500));
 }
 window.__qissaDataReady = bootWithData;
 /* (wave 130) Quiet — pool-building and model-training jobs run only while the reader is idle: no touch, wheel, key or
@@ -58976,7 +59076,7 @@ function openFromHash(){
   if (location.hash === "#deck") openDeck();
   else if (location.hash === "#search") openSearch("");
 }
-window.addEventListener("hashchange", openFromHash);
+window.addEventListener("hashchange", () => Late374.need(openFromHash));
 // (wave 127) the data is either already here (an old single-script layout) or arrives in the next script
 if (typeof STORIES !== "undefined") bootWithData(); else renderLibrarySkeleton();
 </script>
