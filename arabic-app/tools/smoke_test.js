@@ -17149,7 +17149,9 @@ if (!CHROME) {
     /* (v372-INT, 2026-12-21) 2974/1120/1 → 3026/1131/1, measured the v371-L way: the merged page with v372-STO's eight stories and al-Nadwī's chapters
        129–131 taken out of its own list audits 2974/1120/1 — the pinned figure, unit for unit. The new content adds 52 clauses and 11 isnāds the audit reads
        and NO violation: the one is still al-Nadwī 109:s4 «شَأْنٌ» (mk3, judged C). Scratch int/tartib.js */
-    if (r.audit !== '3026/1131/1') bad.push('the corpus audit moved: ' + r.audit);
+    /* (v373-INT, 2026-12-22) 3026/1131/1 → 3065/1134/1, measured the same way: this page with v373-SRC's four Ḥayāt spans and al-Nadwī 132–140 taken out of its own list audits
+       3026/1131/1 — the pinned figure, unit for unit. The new content adds 39 clauses and 3 isnāds the audit reads and NO violation (scratch int373/tart.js) */
+    if (r.audit !== '3065/1134/1') bad.push('the corpus audit moved: ' + r.audit);
     if (bad.length) throw new Error(bad.join(' | '));
   });
   await check('v334 — Pause, Kernel and Dabt: the pause hides a case only on a word declined by a vowel (ضَرَبَ، بِهِ، هُوَ، يَعْلَمُونَ، مُسْلِمُونَ — B39; Iẓhār L183), the maqṣūr\'s tanwīn is no tanwīn of naṣb and all its states are estimated (B40); the Kernel reads single verbs as verbs (قُلْ is قَالَ, built; مَدَّ, اِتَّقَى built; يَرْمِي, يَكْتُبُونَ by their class; قَاضٍ the manqūṣ — B31), does not crash on مَا أَحْسَنَ زَيْدًا (B32), sends no noun to the thirty-five doors (B33), and shows the stored lines of the typed words only (B48); Dabt writes مَا أَحْسَنَ السَّمَاءَ (B06)', async () => {
