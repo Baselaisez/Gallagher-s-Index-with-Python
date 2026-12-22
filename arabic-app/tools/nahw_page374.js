@@ -8,8 +8,8 @@ const RUN = `((PROBES, step) => { const A = SentenceAnalyzer.analyze, list = PRO
   for (const st of STORIES) for (const c of st.chapters || []) for (const s of c.sentences || []) { if (k++ % step) continue; const x = (s.tokens || []).map(t => ((t.s && t.s.full) || '') + (t.p || '')).join(' ').normalize('NFC'); list.push([st.id + ' ' + c.n + ':' + s.id, x]); list.push([st.id + ' ' + c.n + ':' + s.id + ' bare', stripAr(x)]); }
   const lean = o => { const r = {}; for (const f in o) if (o[f] !== false && o[f] !== '' && o[f] !== null) r[f] = o[f]; return r; };
   const out = [], hits = {}, words = {}; let silent = 0;
-  for (const [id, x] of list) { Kalima374.off = true; const raw = A.call(SentenceAnalyzer, x); Kalima374.off = false; const K = [];
-    raw.forEach((r, i) => { if (!r || !r.w || r.kind === 'particle' && !/^[وف]?من$/.test(Kalima374.b(r))) return; const y = Kalima374.fact(raw, i, A), a = Kalima374.decide(y); if (a) { const f = lean(y); if (Kalima374.take(r, a, y, A)) { words[a.rule] = (words[a.rule] || 0) + 1; K.push([f, a]); } } else if (id === 'probe') K.push([lean(y), null]); });
+  for (const [id, x] of list) { Kalima374.off = true; const raw = A.call(SentenceAnalyzer, x), W0 = x.trim().split(/\\s+/), W = W0.length === raw.length ? W0 : null; Kalima374.off = false; const K = [];
+    raw.forEach((r, i) => { if (!r || !r.w || r.kind === 'particle' && !/^[وف]?من$/.test(Kalima374.b(r))) return; const y = Kalima374.fact(raw, i, A, W), a = Kalima374.decide(y); if (a) { const f = lean(y); if (Kalima374.take(r, a, y, A)) { words[a.rule] = (words[a.rule] || 0) + 1; K.push([f, a]); } } else if (id === 'probe') K.push([lean(y), null]); });
     const rows = A.call(SentenceAnalyzer, x), at = []; Nahw374.off = true; const R = Nahw374.facts(rows, j => Murib.line(rows, j)).map(r => Object.assign({}, r)); Nahw374.off = false;
     R.forEach((r, i) => { const a = Nahw374.decide(R, i); if (a) { hits[a.rule] = (hits[a.rule] || 0) + 1; at.push([i, a]); } });
     if (at.length || K.length || id === 'probe' || silent++ < 60) out.push({ id, rows: R.map(lean), at, words: K }); }

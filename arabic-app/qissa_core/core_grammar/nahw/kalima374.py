@@ -34,6 +34,8 @@ class Kalima:
     known: bool = False         # the lexicon explains it as it was read
     two: bool = False           # two people, or two nouns joined, before it in its clause
     nounA: str = ""             # less its alif, a noun of the lexicon: noun | propn
+    maq: bool = False           # typed with «ى»
+    fala: bool = False          # its letters with «ان» for the final alif are a quality of the lexicon
     nounY: bool = False         # less its yāʾ
     verbK: bool = False         # less «ني», a past verb of the lexicon
     verbI: bool = False
@@ -71,6 +73,15 @@ class Jaani(KalimaQaida):
 
     def at(self, x):
         return {"k": "verb", "t": "mazi"} if x.bare and x.noun and not x.known and re.search("[^ن]ني$", x.b) and x.verbK else None
+
+
+class Fala(KalimaQaida):
+    """«سَكْرَان وَسَكْرَى»: the feminine of the quality on faʿlān, not a verb with the speaker's yāʾ."""
+
+    id, src = "fala", "ibn_aqil:570"
+
+    def at(self, x):
+        return {"k": "fala"} if x.bare and x.verb and x.enc == "ي" and x.maq and x.fala else None
 
 
 class Wiqaya(KalimaQaida):
@@ -159,6 +170,8 @@ class Man(KalimaQaida):
     id, src = "man", "kafiya:173"
 
     def at(self, x):
+        if x.first and x.particle and x.bare and re.match("^[وف]?من$", x.b) and re.match("^ل(?:ي|ك|كم|نا)$", x.n1) and not x.last1:
+            return {"k": "man"}  # «من لي منجدا»: no jarr letter stands before a jarr letter
         return {"k": "man"} if (x.first and x.particle and re.match("^[وف]?من$", x.b) and (x.bare or re.match("^(?:[وف]َ)?مَنْ?$", x.w))
                                 and re.match("^(?:أبو|ابو|أخو|اخو|حمو)(?:ك|ه|ها|كم|هم|نا)$", x.n1) and x.last1) else None
 
@@ -172,7 +185,7 @@ class Fard(KalimaQaida):
 
 
 class Kalima374:
-    RULES = (Niswa, Jaani, Wiqaya, Kam, Alam, Adad, Abawa, Sitta, Tanwin, Wahda, Hal, Bihasb, Man, Fard)
+    RULES = (Niswa, Jaani, Fala, Wiqaya, Kam, Alam, Adad, Abawa, Sitta, Tanwin, Wahda, Hal, Bihasb, Man, Fard)
 
     def __init__(self) -> None:
         self.rules: List[KalimaQaida] = [c() for c in self.RULES]

@@ -461,11 +461,15 @@ class Ishtighal(Qaida):
         if (not r or not v or not s.start(i) or r.stop or not r.noun or r.enc or r.fused or r.v and r.v != "nasb" or not v.verb or v.stop):
             return None
         by = x and not x.noun and not v.enc and re.match("^(ب|ل|في|علي|الي|من|عن)(ه|ها|هم)$", x.b)
-        if by and (r.propn and r.b.endswith("ا") and s.end(i + 2) or r.v == "nasb" and r.al and r.b.endswith("ين") and x.b.endswith("هم")):
+
+        def his(e):  # the pronoun is of the noun's own gender
+            return not r.propn or not r.b.endswith("ا") or e == ("ها" if re.match("^(هند|دعد)ا$", r.b) else "ه")
+
+        if by and his(by[2]) and (r.propn and r.b.endswith("ا") and s.end(i + 2) or r.v == "nasb" and r.al and r.b.endswith("ين") and x.b.endswith("هم")):
             return "ishtighal"
         if r.act or not r.propn or not r.b.endswith("ا") or not v.tr:
             return None
-        if GHAIB.match(v.enc) or not v.enc and x and not v.stop and x.noun and GHAIB.match(x.enc) and s.end(i + 2):
+        if GHAIB.match(v.enc) and his(v.enc) or not v.enc and x and not v.stop and x.noun and GHAIB.match(x.enc) and his(x.enc) and s.end(i + 2):
             return "ishtighal"
         return "front" if not v.enc and s.end(i + 1) else None
 
@@ -576,6 +580,23 @@ class ManIstifham(Qaida):
 
     def at(self, s, i):
         return self.say("manMub", i + 1) if self.head(s, i) else self.say("khabar", i - 1) if self.head(s, i - 1) else None
+
+
+class ManLi(Qaida):
+    """«مَنْ لِي مُنْجِدًا»: mubtadaʾ, khabar and ḥāl."""
+
+    id = "man-li"
+    cite = "من لي منجدا فمن مبتدأ ولي خبر ومنجدا حال"
+    src = "ibn_aqil:2270"
+
+    @staticmethod
+    def head(s, i):
+        a, b, c = s[i], s[i + 1], s[i + 2]
+        return bool(a and b and c and re.match("^[وف]?من$", a.b) and a.noun and s.start(i) and not a.stop and not b.noun and re.match("^ل(ي|ك|كم|نا)$", b.b) and not b.stop
+                    and c.tan and (c.act or c.adj) and s.end(i + 2))
+
+    def at(self, s, i):
+        return self.say("manMub", i + 1) if self.head(s, i) else self.say("hal", i - 2) if self.head(s, i - 2) else None
 
 
 class Tawkid(Qaida):
@@ -1053,7 +1074,7 @@ class Nahw374:
     """The rules in the page's order: the first that speaks of a word is its answer."""
 
     RULES = (TamyizMiqdar, Sir, JumlaRabit, BaZaida, HalSadda, JumlaAyn, HalMuqaddam, HalMudafIlayh, KamMumayyiz, KamMaful, FailMuakhkhar, FailBaadDamir, WasfKhabar, WasfBare, Ishtighal, AyyMaful, AlMudaf,
-             ZarfDamir, BadalIshtimal, AdadMaful, ManIstifham, Tawkid, MafulThani, MafulSarih,
+             ZarfDamir, BadalIshtimal, AdadMaful, ManIstifham, ManLi, Tawkid, MafulThani, MafulSarih,
              AlifNasb, ZarfZaman, MustathnaMuqaddam, BadalIlla, HalNakira, MaHijaziyya, TawkidNafs, BadalBaad, MunadaMudaf,
              NaatMunada, AfalMudaf, NaatLa, NaatNisba, WawMaiyya, TamyizNisba, NaatNasb, NaatTa, NasbLaIdafa, ZarfMudaf, AlamMudaf, ZarfHuna, NunIdafa)
 
