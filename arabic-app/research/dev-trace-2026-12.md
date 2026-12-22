@@ -2064,3 +2064,20 @@ Decided: the rest of v373 goes into the next upload, after its gates.
 
 **Housekeeping:** five merged, clean worktrees removed (branches kept).
 **Waiting on people:** the Colab run; the vowels of the 60 sentences; the earlier list.
+## 2026-12-22 20:22 UTC — scheduled trace: v373's second whole suite 739 of 740 with 3 checks that never ran; the split site measured in three pairs; an agent withdrew four counts of its own
+
+**Landed (pushed):** only the trace entry `6196e93c`. No code since `f80ebc20`; the site is still qissa-v485.
+
+**Running:**
+- **v373-INT** (/home/user/q-int373, head `0dcf68b5`, `<scratchpad>/int373/`): suite 2 after the refit: 740 checks, **739 pass, 1 FAIL** (v371-P, the case engine's Python twin), and **3 ERRORS**: checks 631, 730 and 732 «ran in no process». The cause of the three is not known to the coordinator yet, so this suite is NOT counted as green. Two uncommitted one-line edits (tools/case_page371.js, tools/smoke_test.js); the re-run of v371-P, v371-Q and v373-INT (last.sh) waits for the lock. Unit tests 176 + 16 OK. Web launch test on the merged build: every check passed. Final measure on devside (40,774 words, the Qurʾān included): whole word 77.91 %, ending 81.54 %, «certain» 6,025 of 6,030 right; the round before it had 77.90 / 81.54 / the same 5 wrong.
+- **v373/374-ML** (/home/user/q-ml373, head `ce538a36`): rule 5's ONE deciding run has still NOT started; no figure exists. The coordinator's order to wait for v373-INT held it for two hours; at 20:07 it was told to take a turn at the lock instead (`ml373/deciding2.sh`). The sınav60 exam is unread by the agents.
+- **v374-WEB** (/home/user/q-web374, head `609dcba4`, `<scratchpad>/web374/`): the split is committed. THREE alternated pairs, slow 4G at 4× CPU: first card 12.7 → 3.8 s, first sentence 22.0 → 7.0 s, word sheet 95.8 → 7.1 s (the full sheet 98.1). Slower: everything in 95.8 → 98.1 s; the lab's index 95.4 → 97.2 s (2 pairs). Parity and its whole run wait for the lock.
+- **v374-QWD** (/home/user/q-qwd374, head `11720657`, six files uncommitted, `<scratchpad>/qwd374/`): 43 line rules and 14 bare-word rules, twins 0 differences on 544. DEVELOPMENT probes 257 of 473 (197 of 468 at the start; the list grew by 5); Jāmiʿ and Qaṭr 51 of 112 (43 before). Held half not re-run. Extracted: Jāmiʿ 3,928 records / 2,403 rules, Sharḥ al-Qaṭr 1,720 / 1,223.
+
+**Failed or found wrong:**
+- **v374-QWD withdrew four counts** (56/68, 32/68, 33/40, 47/70): it had written them with no verdict per statement behind them. Judged again one by one with the verdicts kept: 55 of 68 state a rule, but the TERM is right in only 37 of 68 (17/34 Jāmiʿ, 20/34 Qaṭr). At that rate the extracted terms are not fit to ship unread.
+- **v374-QWD broke wave 212 and v342:** the naṣb rule for «لا» matched «الفاعل» inside a ḥāl / tamyīz explanation and dropped a right office. Its tables had not shown it, since they never compare with the reading before the rule. An audit of lost offices over the shelf is being written.
+- **v374-WEB used a private lock by mistake** (its S pointed elsewhere): three site builds and about 3 minutes of the parity run were not under the shared lock, and the timing pairs were run beside it on purpose. Other jobs may have run at the same time, so the seconds above are to be repeated under the shared lock before anyone relies on them.
+
+**The owner:** no message since the last entry. He was told of the 739, the one failure and the three that did not run, and asked not to update the site yet.
+**Waiting on people:** Colab round 3; the vowels of the 60 sentences; the earlier list.
