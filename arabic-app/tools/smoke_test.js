@@ -26891,14 +26891,16 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (!py.stdout) throw new Error('tools/qawaid_agree373.py: ' + (py.stderr || '').slice(-400));
     const R = JSON.parse(py.stdout), C = R.controls || {};
     console.log(`      ${R.sentences} sentences (${n.open} of the open sets, ${n.shelf} of the shelf and turned from it), ${R.words} words: renamed ${JSON.stringify(R.renamed)}, differ ${R.differ}, page errors ${R.page_err}`);
-    // measured 2026-12-22 (v373-TWIN): the whole set (every shelf sentence as written and bare, every turn, the open sets as written and bare) 43,703 sentences,
-    // 441,538 words, A1 3,429, 0 differ; this set (every 16th shelf sentence, every 6th turn, the open sets as written) — pinned at 0.
+    // measured 2026-12-22 (v373-TWIN): the whole set (every shelf sentence as written and bare, every turn, the open sets as written and bare) 43,705 sentences,
+    // 441,549 words, A1 1,525, 0 differ; this set (every 16th shelf sentence, every 6th turn, the open sets as written) — pinned at 0. The rule on the open sets
+    // (every verse with «أَمَّا», base page against this one): roles DEV +5 first choice (offered → right), retired +2, iarab372q TRAIN +4, the ḥadīth sets and the
+    // Qurʾān DEV unchanged, no word worse, no tier moved; the shelf 29 card lines gain «مُبْتَدَأٌ» (17 where the author names it, 12 where the line leaves it unstated).
     if (R.differ > 0 || R.page_err > 0) throw new Error('Qawaid373 and its twin part: ' + JSON.stringify(R.first.slice(0, 3)).slice(0, 1200));
     const pos = QP.CONTROLS.slice(0, 3), neg = QP.CONTROLS.slice(3);
     if (pos.some(t => JSON.stringify(C[t]) !== '[1]') || neg.some(t => JSON.stringify(C[t]) !== '[]')) throw new Error('the controls: ' + JSON.stringify(C));
     const off = await page.evaluate(() => { Qawaid373.offA1 = true; let r; try { const rows = SentenceAnalyzer.analyze('فَأَمَّا مَنْ أَعْطَى وَاتَّقَى'); r = (Murib._decidePure(rows).out[1] || {}).rule; } finally { Qawaid373.offA1 = false; } return r; });
     if (off === 'mubtada') throw new Error('Qawaid373.offA1 does not switch the rule off');
-    if (R.sentences < 7000 || (R.renamed.A1 || 0) < 400) throw new Error('under the floors: ' + JSON.stringify([R.sentences, R.renamed]));
+    if (R.sentences < 7000 || (R.renamed.A1 || 0) < 150) throw new Error('under the floors: ' + JSON.stringify([R.sentences, R.renamed]));
   });
   await check('v373-TWIN — the decision\'s passes: DabtEngine.kanaGate327 (kāna\'s ism and khabar by the gate) against qissa_core/core_grammar/nahw/kana_gate.py (tools/kana_page373.js → tools/kana_agree373.py), call by call, on the decision\'s own readings of the open Qurʾān and ḥadīth iʿrāb sets and the shelf', async () => {
     const os = require('node:os'), tmp = path.join(process.env.SMOKE_TRACE_DIR || os.tmpdir(), 'kana373-' + process.pid + '.jsonl'), KP = require('./kana_page373.js');

@@ -9,7 +9,7 @@
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const OPEN = ['iarab372_quran_train.jsonl', 'iarab372_quran_dev.jsonl', 'iarab372_hadith_train.jsonl', 'iarab372_hadith_dev.jsonl', 'roles_dev.jsonl', 'roles_retired369.jsonl', 'roles371_open.jsonl'];
-const CONTROLS = ['فَأَمَّا الَّذِينَ آمَنُوا فَيَعْلَمُونَ أَنَّهُ الْحَقُّ', 'فَأَمَّا مَنْ أَعْطَى وَاتَّقَى', 'وَأَمَّا مَا يَنْفَعُ النَّاسَ فَيَمْكُثُ فِي الْأَرْضِ',
+const CONTROLS = ['فَأَمَّا الَّذِينَ آمَنُوا فَيَعْلَمُونَ أَنَّهُ الْحَقُّ', 'فَأَمَّا مَنْ أَعْطَى وَاتَّقَى', 'وَأَمَّا مَنْ خَافَ مَقَامَ رَبِّهِ', 'وَأَمَّا مَا يَنْفَعُ النَّاسَ فَيَمْكُثُ فِي الْأَرْضِ', 'قَالَ أَمَّا مَنْ ظَلَمَ فَسَوْفَ نُعَذِّبُهُ',
   'أَمَا الَّذِي جَاءَ فَصَادِقٌ', 'إِمَّا الَّذِي جَاءَ وَإِمَّا الَّذِي ذَهَبَ', 'فَأَمَّا الْيَتِيمَ فَلَا تَقْهَرْ', 'أَمَّا بَعْدُ فَإِنَّ الْحَدِيثَ طَوِيلٌ', 'فَأَمَّا مِنْ بَعْدِهِ فَلَا'];
 
 const SHELF = (o) => { const out = []; const strip = x => stripAr(String(x || '')); let n = 0, t = 0;
@@ -24,8 +24,11 @@ const BATCH = (texts) => texts.map(text => { let rows = null; try { rows = Sente
   try { d = Murib._decidePure(rows); } catch (e) { d = null; } finally { Qawaid373.on = on0; }
   if (!d || !Array.isArray(d.out)) return JSON.stringify({ text, err: 'no reading' });
   const cp = d.__rows164 || rows, pick = r => ({ w: r.w, kind: r.kind || null, pk: r.pk || null, afterJarr: !!r.afterJarr, fusedJarr: !!r.fusedJarr });
-  const before = d.out.map(o => (o && o.rule) || null); Qawaid373.apply(cp, d);
-  return JSON.stringify({ text, rows: cp.map(pick), before, after: d.out.map(o => (o && o.q373 ? { rule: o.rule, q373: o.q373 } : ((o && o.rule) || null))) }); });
+  const before = d.out.map(o => (o && o.rule) || null);
+  /* what the rule asks of ShartIsmEngine (no twin): frameAt at every relative right after «amma» */
+  const framed = {}; cp.forEach((r, i) => { const p = cp[i - 1]; if (p && String(p.pk || '') === 'amma' && /^(man|mawsul)$/.test(String(r.pk || ''))) { let f = null; try { f = ShartIsmEngine.frameAt(cp, i); } catch (e) { f = null; } framed[i] = !!f; } });
+  Qawaid373.apply(cp, d);
+  return JSON.stringify({ text, rows: cp.map(pick), before, framed, after: d.out.map(o => (o && o.q373 ? { rule: o.rule, q373: o.q373 } : ((o && o.rule) || null))) }); });
 
 async function dump(page, out, opt = {}) {
   const open = []; for (const f of OPEN) { for (const l of fs.readFileSync(path.join(ROOT, 'content', 'eval', f), 'utf8').split('\n')) { if (!l.trim()) continue; const r = JSON.parse(l); if (r.text) open.push(r.text); } }

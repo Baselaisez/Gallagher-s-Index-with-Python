@@ -16397,17 +16397,21 @@ class Qawaid372 {
      A1 the relative after «أَمَّا» — «وَهُوَ حرف شَرط وتفصيل وتوكيد … ويفصل بَين أما وَبَين الْفَاء بِوَاحِد من أُمُور سِتَّة أَحدهَا الْمُبْتَدَأ كالآيات السَّابِقَة
         {فَأَما الَّذين آمنُوا فيعلمون أَنه الْحق من رَبهم}» (Mughnī l. 554, 571); the TRAIN statements «فَأَمَّا مَنْ أَعْطَى» «حرف شرط وهو رفعٌ بالابتداء» (Ibn
         Khālawayh, Iʿrāb thalāthīn sūra p. 107), «فَأَمَّا مَنْ ثَقُلَتْ مَوَازِينُهُ» «رفع بالابتداء» (ibid. p. 159; al-Naḥḥās p. 1392 «في موضع رفع بالابتداء والجملة
-        الخبر»). A relative or conditional noun (مَنْ، مَا، الَّذِي and its family) right after أَمَّا — the analyzer's «amma», never إِمَّا («imma»), and where the
-        word is vowelled its mīm doubled (أَمَا the opener, «أَمَا إِنَّهُ», is another word) — whose office the reading left open is the mubtadaʾ: of the six
+        الخبر»). A relative or conditional noun (مَنْ، الَّذِي and its family) right after أَمَّا — the analyzer's «amma», never إِمَّا («imma»), and where the
+        word is vowelled its mīm doubled (أَمَا the opener, «أَمَا إِنَّهُ», is another word) — whose office the reading left open, and that no condition frame
+        names (ShartIsmEngine.frameAt: a مَنْ with its answer in sight is already the line's «اسْمُ شَرْطٍ … مُبْتَدَأٌ»), is the mubtadaʾ: of the six
         that may stand between أَمَّا and its fāʾ, a relative can be no fronted khabar (that is a jarr phrase: أَمَّا فِي الدَّارِ فَزَيْدٌ) and a noun the answer
         governs is not a relative (فَأَمَّا الْيَتِيمَ فَلَا تَقْهَرْ — not this rule). Controls: «أَمَا الَّذِي …» (no shadda), «إِمَّا الَّذِي …», «فَأَمَّا الْيَتِيمَ».
+        Measured and narrowed: «مَا» after أَمَّا was dropped (MaEngine's line already names its seat; renaming decide's rule took the line's «فِي مَحَلِّ رَفْعٍ» and
+        its alternatives away and lowered the tier: «أَمَّا مَا ذَكَرْتَ» in the ʿUdda TRAIN, the ʿIzzī's «وَأَمَّا مَا زَادَ»), and so was a مَنْ the condition
+        frame reads («قَالَ أَمَّا مَنْ ظَلَمَ فَسَوْفَ نُعَذِّبُهُ», roles DEV: right already, likely → open).
    Tried and not built (the readings they need are the analyzer's, not an office left open — named for the engines): «وَمَا أَدْرَاكَ مَا الْقَارِعَةُ»
    (أَدْرَاكَ is typed a NOUN, so the second مَا's office cannot be told from it), «لَمَثُوبَةٌ / لَمَغْفِرَةٌ / لَمَسْجِدٌ» (the lām of ibtidāʾ: decide reads the
    noun as an object in naṣb against its written ḍammatān), «بَلَى مَنْ أَسْلَمَ» (أَسْلَمَ typed a noun). */
 class Qawaid373 {
   static on = true;
   static offA1 = false;
-  static REL = /^(من|ما|الذي|التي|الذين|اللذان|اللذين|اللتان|اللتين|اللاتي|اللائي|اللواتي)$/;
+  static REL = /^(من|الذي|التي|الذين|اللذان|اللذين|اللتان|اللتين|اللاتي|اللائي|اللواتي)$/;
   static bare(x){ return stripAr(String((x && x.w) || "")).replace(/[^ء-ي]/g, ""); }
   static apply(rows, d){ if (!this.on || !d || !Array.isArray(d.out) || !Array.isArray(rows)) return d; if (d.__q373) return d; d.__q373 = true;
     if (!this.offA1) { try { this.amma(rows, d.out); } catch (e) {} } return d; }
@@ -16415,8 +16419,9 @@ class Qawaid373 {
     rows.forEach((r, i) => { const o = out[i], p = rows[i - 1]; if (!p || !o || !Qawaid372.open(o)) return;
       if (String(p.kind || "") !== "particle" || String(p.pk || "") !== "amma") return;
       const pw = String(p.w || "").normalize("NFC"); if (/[ً-ْ]/.test(pw) && !/مّ|مَّ/.test(pw)) return;   // vowelled: the doubled mīm of أَمَّا, not أَمَا
-      if (!String(r.kind || "").startsWith("noun") || r.afterJarr || r.fusedJarr || !/^(man|ma|mawsul)$/.test(String(r.pk || ""))) return;
+      if (!String(r.kind || "").startsWith("noun") || r.afterJarr || r.fusedJarr || !/^(man|mawsul)$/.test(String(r.pk || ""))) return;
       if (!this.REL.test(this.bare(r))) return;
+      let fr = null; try { fr = ShartIsmEngine.frameAt(rows, i); } catch (e) { fr = null; } if (fr) return;   // the conditional noun's frame (its answer in sight) already names it — its line is the card's
       o.rule = "mubtada"; o.q373 = "A1"; });
   }
 }

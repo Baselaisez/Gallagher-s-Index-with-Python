@@ -38,17 +38,17 @@ class TestOnThePagesRecord(unittest.TestCase):
         renamed = 0
         for d in F["sentences"]:
             out = [{"rule": b} for b in d["before"]]
-            Qawaid373().apply(d["rows"], out)
+            Qawaid373().apply(d["rows"], out, lambda i, f=d.get("framed") or {}: bool(f[str(i)]))
             mine = [({"rule": o["rule"], "q373": o["q373"]} if o.get("q373") else o.get("rule")) for o in out]
             self.assertEqual(mine, d["after"], d["text"])
             renamed += sum(1 for x in d["after"] if isinstance(x, dict))
-        self.assertGreater(renamed, 100)
+        self.assertGreater(renamed, 60)
         self.assertEqual(len([d for d in F["sentences"] if d["text"] in F["controls"]]), len(F["controls"]))
 
 
 class TestTheRule(unittest.TestCase):
     def test_the_relative_after_amma(self):
-        for rel, pk in (("مَنْ", "man"), ("الَّذِينَ", "mawsul"), ("مَا", "ma"), ("ٱلَّذِي", "mawsul")):
+        for rel, pk in (("مَنْ", "man"), ("الَّذِينَ", "mawsul"), ("ٱلَّذِي", "mawsul")):
             self.assertEqual(run([P("فَأَمَّا", "amma"), N(rel, pk), V("آمَنُوا")], ["mabni", "mabni", "mazi"])[1], "mubtada", rel)
         self.assertEqual(run([P("فاما", "amma"), N("من", "man"), V("اعطى")], ["mabni", "", "mazi"])[1], "mubtada")   # bare: no mark to tell أَمَا
 
@@ -58,6 +58,10 @@ class TestTheRule(unittest.TestCase):
         self.assertEqual(run([P("فَأَمَّا", "amma"), N("الْيَتِيمَ"), P("فَلَا", "nafy")], ["mabni", "mabni", "mabni"])[1], "mabni")  # no relative
         self.assertEqual(run([P("فَأَمَّا", "amma"), N("الَّذِينَ", "mawsul"), V("آمَنُوا")], ["mabni", "khabar", "mazi"])[1], "khabar")  # an office named stays
         self.assertEqual(run([P("فَأَمَّا", "amma"), N("مَنْ", "man", afterJarr=True)], ["mabni", "mabni"])[1], "mabni")
+        self.assertEqual(run([P("وَأَمَّا", "amma"), N("مَا", "ma"), V("زَادَ")], ["mabni", "mabni", "mazi"])[1], "mabni")   # مَا: MaEngine's line names it
+        rows, out = [P("أَمَّا", "amma"), N("مَنْ", "man"), V("ظَلَمَ")], [{"rule": "mabni"}, {"rule": "mabni"}, {"rule": "mazi"}]
+        Qawaid373().apply(rows, out, lambda i: i == 1)                                                                        # the conditional noun's frame
+        self.assertEqual(out[1]["rule"], "mabni")
 
     def test_the_switches(self):
         rows, rules = [P("فَأَمَّا", "amma"), N("مَنْ", "man"), V("أَعْطَى")], ["mabni", "mabni", "mazi"]

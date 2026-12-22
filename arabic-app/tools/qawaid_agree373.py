@@ -37,7 +37,13 @@ def main(argv):
             rows, before, after = d["rows"], d["before"], d["after"]
             out = [{"rule": b} for b in before]
             q = Qawaid373()
-            q.apply(rows, out)
+            fr = d.get("framed") or {}
+
+            def framed(i, fr=fr):
+                if str(i) not in fr:
+                    raise KeyError("framed %d not recorded" % i)
+                return bool(fr[str(i)])
+            q.apply(rows, out, framed)
             mine = [({"rule": o["rule"], "q373": o["q373"]} if o.get("q373") else o.get("rule")) for o in out]
             Z["words"] += len(rows)
             for x in after:
