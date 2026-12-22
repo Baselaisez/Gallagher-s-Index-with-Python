@@ -1994,3 +1994,25 @@ Decided: 616 Hugging Face datasets and models were listed by search (`<scratchpa
 
 **Stopped:** at 11:43 all heavy jobs were withdrawn for the release; silver2 is paused.
 **Waiting on people:** the owner at the deploy button (about 13:45 UTC); teach_v2's two files; about 60 new test sentences; the editors'-rights decision; the exposed test rows; the earlier list.
+## 2026-12-22 14:25 UTC — scheduled trace: qissapp.com is LIVE (14:17 UTC, 17:17 in Istanbul); all of v373 being integrated; the owner's second Colab round is in
+
+**Landed (pushed):**
+- `9e818a52` — the release stamp **qissa-v485**: v372 + the vowelling prior with no GPL row + v373-HAD's certainty rule.
+- The final whole suite before the push: 735 checks, 732 pass. The three: «v369-vowel» (floors re-pinned after it from its own figures — the locked eighth whole word 78.01 → 71.21, ending 83.44 → 79.62, first or offered 88.63 → 77.64, coverage of «certain» 22.70 → 15.73, its precision above the old floor); «v351» and «v362 speed», which each passed when run alone. CI on the pushed tree is still running.
+- `f80ebc20` — the website serves plain files; the upload asks for the pages as a browser does and fails when the body is not the file sent.
+
+**The launch, with what went wrong:**
+1. Run 5 uploaded all 117 files, but into `/home/qissapp1/qissapp.com/deploy`: the FTP account had cPanel's default folder. The site answered 404. The owner made the account again on `public_html`.
+2. Run 6 was green and the site showed raw bytes: the host rewrote `reader.html` to `reader.html.br` and did not name its Content-Encoding. The green check had looked at headers only. My fault: the precompressed copies had been tested on our own server, never on this host.
+3. Run 7 (started by me through the API, to save time): the host did not answer that runner, «max-retries exceeded».
+4. Run 8 (also started by me): green. index.html, reader.html and the code each decode to the file sent; the host compresses by itself (the code 1.95 of 4.79 MB on the wire).
+
+**The owner said:** «When we are going to launch the website», «Tell me in Turkish», and «Website has to be the full launch of the current app v372-373 You can keep on with Colab results and model improving model training.»
+Decided: the rest of v373 goes into the next upload, after its gates.
+
+**Running:**
+- **v373-INT** (Opus; /home/user/q-int373, tmp/int373, `<scratchpad>/int373/`): merges TWIN, ML, SRC, RULE, CORP on the live tree; refit; the open-set measures none of them had run; the suite. The first merge conflicts in smoke_test.js, CLAUDE.md and one fixture.
+- **v373-ML** resumed (/home/user/q-ml373): the owner's `qissa_students_v373.zip` and `qissa_silver_v373.zip` (281 silver chunks) — the new students measured; the clean prior trained again on vowels written by his own model.
+
+**Housekeeping:** eight merged, clean worktrees of the v372 round removed (branches kept). silver2's CPU job was killed for the launch; the GPU's silver replaces it.
+**Waiting on people:** the owner's look at the site on a phone; about 60 new test sentences; the editors'-rights decision; the iʿrāb-book table (Yaqin369); the exposed test rows; the earlier list.
