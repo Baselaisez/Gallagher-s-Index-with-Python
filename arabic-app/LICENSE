@@ -29,6 +29,13 @@ Not claimed — third-party work keeps its own licence:
     BSD-2-Clause; playwright-core, Apache-2.0; eSpeak NG, GPL-3.0-or-later,
     run as a separate program when the app's voice is rendered): their own
     licences, as listed in package.json / package-lock.json.
+  - The Tanzil Qurʾān text (Tanzil Project, tanzil.net, CC BY 3.0, verbatim):
+    the vowelling prior's calibration counted its words (no text of it ships).
+  - Tashkeela (GPL-2.0): NOT shipped. The sentences of it in
+    content/eval/devside_vowel.jsonl and content/eval/locked_vowel.jsonl
+    (test sets), and research/ml/tashkil369-gpl-tashkeela.json (the v369
+    vowelling prior, fitted on it, kept for research and switched off in
+    every build), are GPL-2.0 material under its terms, not the owner's.
   - Anything else in this repository that names its own licence or source.
 
 See also COPYRIGHT.md. Permission requests: through the repository owner's
