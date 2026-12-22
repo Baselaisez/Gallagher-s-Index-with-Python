@@ -27034,6 +27034,61 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (R.records < 500 || ((R.renamed.kanaIsm || 0) + (R.renamed.kanaKhabar || 0)) < 40) throw new Error('under the floors: ' + JSON.stringify([R.records, R.renamed]));
   });
   // <<< v373-TWIN
+  // >>> v373-RULE (the rule extractor's findings closed in the engines; the fed ledgers — appended block)
+  await check('v373-RULE — the diminutive and the nisba by the Alfiyya\'s chapters (SaghirNasab373): the books\' own pairs, what each rule must leave alone, its off-switch, every rule\'s line verbatim in its book, the Python twin\'s record equal to the live page', async () => {
+    const root = path.resolve(__dirname, '..'), fx = JSON.parse(fs.readFileSync(path.join(root, 'qissa_core/tests/fixtures/saghir_page.json'), 'utf8'));
+    const r = await page.evaluate(rows => { const S = SaghirNasab373, f = x => !x ? null : x.refuse ? { refuse: x.id } : { out: x.out, rule: x.id, ...(x.alt ? { alt: x.alt } : {}) };
+      const t = w => { const x = IsmEngine.tasgir2(w); return x ? (x.refuse ? '✗' : [x.out].concat(x.alt || []).join('/')) : '∅'; }, n = w => { const x = IsmEngine.nisba2(w); return x ? (x.refuse ? '✗' : [x.out].concat(x.alt || []).join('/')) : '∅'; };
+      const T = ['مُنْطَلِق', 'مُغْتَلِم', 'مُضَارِب', 'مُقَدِّم', 'مُسْتَخْرِج', 'زَعْفَرَان', 'مُسْلِمَات', 'قَرْقَرَى', 'لُغَّيْزَى', 'حُبَارَى', 'قِيمَة', 'مُوقِن', 'نَاب', 'عِيد', 'صحراء', 'سِنّ', 'مَسَاجِد', 'كِتَاب', 'عُصْفُور', 'دِرْهَم', 'مِفْتَاح'].map(w => w + ' ' + t(w));
+      const N = ['شَجٍ', 'قَاضٍ', 'مُعْتَدٍ', 'مُصْطَفًى', 'مَلْهًى', 'حُبْلَى', 'شَافِعِيّ', 'مَرْمِيّ', 'قُصَيّ', 'أُمَيَّة', 'طَوِيلَة', 'جَلِيلَة', 'حَنِيفَة', 'جُهَيْنَة', 'طَيِّب', 'إِبِل', 'دُئِل', 'كِسَاء', 'بِنْت', 'صِفَة', 'مَكَّة', 'قَبِيلَة', 'صَحْرَاء', 'عَلِيّ'].map(w => w + ' ' + n(w));
+      S.off = true; const off = [t('مُنْطَلِق'), n('طَوِيلَة'), n('مُصْطَفًى')].join(' '); S.off = false;
+      const bad = rows.filter(([w, a, b]) => JSON.stringify(f(S.tasgir(w))) !== JSON.stringify(a) || JSON.stringify(f(S.nisba(w))) !== JSON.stringify(b)).map(x => x[0]);
+      return { T: T.join(' ; '), N: N.join(' ; '), off, bad: bad.length, first: bad.slice(0, 3).join(' '), rules: Object.entries(S.RULES).map(([k, v]) => [k, v.ar, v.cite]) }; }, fx.rows);
+    const want = 'مُنْطَلِق مُطَيْلِق/مُطَيْلِيق ; مُغْتَلِم مُغَيْلِم/مُغَيْلِيم ; مُضَارِب مُضَيْرِب/مُضَيْرِيب ; مُقَدِّم مُقَيْدِم/مُقَيْدِيم ; مُسْتَخْرِج مُخَيْرِج/مُخَيْرِيج ; زَعْفَرَان زُعَيْفِرَان ; مُسْلِمَات مُسَيْلِمَات ; قَرْقَرَى قُرَيْقِر ; لُغَّيْزَى لُغَيْغِيز ; حُبَارَى حُبَيْرَى/حُبَيِّر ; قِيمَة قُوَيْمَة ; مُوقِن مُيَيْقِن ; نَاب نُيَيْب ; عِيد عُيَيْد/عُوَيْد ; صحراء صُحَيْرَاء ; سِنّ سُنَيْنَة ; مَسَاجِد ✗ ; كِتَاب كُتَيِّب ; عُصْفُور عُصَيْفِير ; دِرْهَم دُرَيْهِم ; مِفْتَاح مُفَيْتِيح';
+    const wantN = 'شَجٍ شَجَوِيّ ; قَاضٍ قَاضِيّ/قَاضَوِيّ ; مُعْتَدٍ مُعْتَدِيّ ; مُصْطَفًى مُصْطَفِيّ ; مَلْهًى مَلْهَوِيّ/مَلْهِيّ ; حُبْلَى حُبْلِيّ/حُبْلَوِيّ ; شَافِعِيّ شَافِعِيّ ; مَرْمِيّ مَرْمِيّ ; قُصَيّ قُصَوِيّ ; أُمَيَّة أُمَوِيّ ; طَوِيلَة طَوِيلِيّ ; جَلِيلَة جَلِيلِيّ ; حَنِيفَة حَنَفِيّ ; جُهَيْنَة جُهَنِيّ ; طَيِّب طَيْبِيّ ; إِبِل إِبَلِيّ ; دُئِل دُؤَلِيّ ; كِسَاء كِسَائِيّ/كِسَاوِيّ ; بِنْت بَنَوِيّ/بِنْتِيّ ; صِفَة صِفِيّ ; مَكَّة مَكِّيّ ; قَبِيلَة قَبَلِيّ ; صَحْرَاء صحراوِيّ ; عَلِيّ عَلَوِيّ';
+    const N = x => x.normalize('NFC'), d = (a, b) => a.split(' ; ').filter((x, i) => N(x) !== N(b.split(' ; ')[i] || '')).join(' ; ');
+    if (d(r.T, want)) throw new Error('taṣghīr: ' + d(r.T, want));
+    if (d(r.N, wantN)) throw new Error('nisba: ' + d(r.N, wantN));
+    if (N(r.off) !== N('مُنَيْطِل طَوَلِيّ ✗')) throw new Error('the off-switch gives the older road: ' + r.off);
+    if (r.bad || fx.rows.length < 1000) throw new Error('the twin\'s record: ' + r.bad + ' of ' + fx.rows.length + ' words differ — ' + r.first);
+    const src = { ibn_aqil: 'sharh-ibn-aqil-src.txt', radi: 'sharh-al-shafiya-radi-src.txt' }, L = {}; for (const k in src) L[k] = fs.readFileSync(path.join(root, 'research/sources', src[k]), 'utf8').split('\n');
+    const lost = r.rules.filter(([k, ar, c]) => { const [b, n] = c.split(':'); return !L[b][n - 1].includes(ar); }); if (lost.length || r.rules.length < 24) throw new Error('a rule\'s line is not in its book: ' + lost.map(x => x[0]).join(' '));
+  });
+  await check('v373-RULE — two iʿlāl rules and two iʿrāb rules the books\' own examples asked for: سَيْوِد → سَيِّد (the yāʾ first), أَدْلُوٌ → أَدْلٍ; the waṣf\'s doer after «لَيْسَ» / «غَيْر» / a question noun, the noun after «إِنْ» the doer of a dropped verb; controls, off-switches, the shelf untouched, the twin equal', async () => {
+    const root = path.resolve(__dirname, '..'), np = require('./nahw_page373.js'), fx = JSON.parse(fs.readFileSync(path.join(root, 'qissa_core/tests/fixtures/nahw373_page.json'), 'utf8'));
+    const r = await page.evaluate(([RUN, PROBES]) => { const E = IlalEngine, d = a => (E.derive(a) || {}).out;
+      const il = ['سَيْوِدٌ', 'مَيْوِتٌ', 'دُلَيْوَةٌ', 'أَدْلُوٌ', 'تَرَجُّوٌ', 'إِيْوَاءٌ', 'يَغْزُوُ', 'دَلْوٌ', 'عَدُوٌّ', 'يَوْمٌ', 'مَرْمُويٌ'].map(w => w + ' ' + d(w)).join(' ; '); E.offYw373 = E.offAdl373 = true; const ilOff = d('سَيْوِدٌ') + ' ' + d('أَدْلُوٌ'); E.offYw373 = E.offAdl373 = false;
+      const words = new Set(); for (const st of STORIES) for (const c of st.chapters || []) for (const s of c.sentences || []) for (const t of s.tokens || []) { const w = (t.s && t.s.full) || ''; if (/يْوَ|يْوِ|يْوُ|ُوٌ|ُوٍ/.test(w.normalize('NFC'))) words.add(w); }
+      const moved = [...words].filter(w => { const b = d(w); E.offYw373 = E.offAdl373 = true; const a = d(w); E.offYw373 = E.offAdl373 = false; return a !== b; });
+      const line = (s, k) => { const rows = SentenceAnalyzer.analyze(s); return (Murib.line(rows, k) || {}).ar || ''; };
+      const ih = { laysa: line('لَيْسَ قَائِمٌ الزَّيْدَانِ', 2), ghayr: line('غَيْرُ قَائِمٍ الزَّيْدَانِ', 2), ghayrHead: line('غَيْرُ قَائِمٍ الزَّيْدَانِ', 0), kayfa: line('كَيْفَ جَالِسٌ الْعَمْرَانِ', 2), pass: line('مَتَى مَضْرُوبٌ الزَّيْدُونَ', 2), in: line('وَإِنْ أَحَدٌ مِنَ الْمُشْرِكِينَ اسْتَجَارَكَ', 1), imru: line('إِنِ امْرُؤٌ هَلَكَ لَيْسَ لَهُ وَلَدٌ', 1), c1: line('لَيْسَ قَائِمٌ زَيْدٌ', 2), c2: line('إِنْ زَيْدٌ إِلَّا قَائِمٌ', 1), c3: line('لَيْسَ الزَّيْدَانِ قَائِمَيْنِ', 1) };
+      Nahw373.off = true; const off = line('لَيْسَ قَائِمٌ الزَّيْدَانِ', 2) + line('وَإِنْ أَحَدٌ مِنَ الْمُشْرِكِينَ اسْتَجَارَكَ', 1); Nahw373.off = false;
+      const R = (0, eval)(RUN)(PROBES); return { il, ilOff, moved, ih, off, hits: R.hits, probeHits: R.out.filter(x => x.id === 'probe').reduce((n, x) => n + x.at.length, 0), out: JSON.stringify(R.out), cite: R.cite }; }, [np.RUN, np.PROBES]);
+    const N = x => x.normalize('NFC');
+    if (N(r.il) !== N('سَيْوِدٌ سَيِّدٌ ; مَيْوِتٌ مَيِّتٌ ; دُلَيْوَةٌ دُلَيَّةٌ ; أَدْلُوٌ أَدْلٍ ; تَرَجُّوٌ تَرَجٍّ ; إِيْوَاءٌ إِيْوَاءٌ ; يَغْزُوُ يَغْزُو ; دَلْوٌ دَلْوٌ ; عَدُوٌّ عَدُوٌّ ; يَوْمٌ يَوْمٌ ; مَرْمُويٌ مَرْمِيٌّ')) throw new Error('iʿlāl: ' + r.il);
+    if (N(r.ilOff) !== N('سَيْوِدٌ أَدْلُوٌ')) throw new Error('iʿlāl off: ' + r.ilOff);
+    if (r.moved.length > 3) throw new Error('the shelf\'s own words moved: ' + r.moved.join(' '));   // the books' two origins (كَيْوَنُونَةٌ، أَدْلُوٌ)
+    const sad = /فَاعِلٌ سَدَّ مَسَدَّ الْخَبَرِ/, fail = /فَاعِلٌ لِفِعْلٍ مَحْذُوفٍ وُجُوبًا يُفَسِّرُهُ/;
+    for (const k of ['laysa', 'ghayr', 'kayfa']) if (!sad.test(r.ih[k])) throw new Error(k + ': ' + r.ih[k]);
+    if (!/نَائِبُ فَاعِلٍ سَدَّ مَسَدَّ/.test(r.ih.pass) || /خَبَرُهُ/.test(r.ih.ghayrHead)) throw new Error('pass / غير: ' + r.ih.pass + r.ih.ghayrHead);
+    for (const k of ['in', 'imru']) if (!fail.test(r.ih[k])) throw new Error(k + ': ' + r.ih[k]);
+    for (const k of ['c1', 'c2', 'c3']) if (sad.test(r.ih[k]) || fail.test(r.ih[k])) throw new Error('control ' + k + ': ' + r.ih[k]);
+    if (sad.test(r.off) || fail.test(r.off)) throw new Error('off: ' + r.off);
+    if (r.hits !== r.probeHits) throw new Error('a shelf sentence moved: ' + r.hits + ' hits, ' + r.probeHits + ' on the probes');
+    if (r.hits !== fx.hits || JSON.stringify(r.cite) !== JSON.stringify(fx.cite)) throw new Error('the twin\'s record is stale: node tools/nahw_page373.js');
+  });
+  await check('v373-RULE — the fed ledgers: every rule record of al-Raḍī\'s Sharḥ al-Shāfiya and of the Turkish Kāfiya digest is its source\'s own words at its line, every status has its ground, and every probe marked «ok» passes again on the page', async () => {
+    const root = path.resolve(__dirname, '..'), RUN = require('./ledger/rule_prove.js'), aq0 = fs.readFileSync(path.join(__dirname, 'ledger/aqil_probe.js'), 'utf8'), aq = aq0.slice(aq0.indexOf('(probes)')), sarf = require('./ledger/sarf_probe_eval.js');
+    for (const [b, rules, okMin] of [['radi_shafiya', 4000, 30], ['kafiya_digest_tr', 160, 38]]) {
+      const d = JSON.parse(fs.readFileSync(path.join(root, 'content/rules/coverage_' + b + '.json'), 'utf8')), W = x => x.replace(/[^ء-يa-zA-Zçğıöşü]+/g, ''), raw = fs.readFileSync(path.join(root, d.source_files[0]), 'utf8').split('\n').map(l => l.replace(/\s*\(\s*[٠-٩0-9]{1,3}\s*\)/g, '')), lines = raw.map(W);
+      let own = true; const text = raw.map(l => { if (/^=== p\./.test(l)) { own = true; return ''; } if (/^--- hashiya ---/.test(l)) own = false; return own ? W(l) : ''; }).join('');   // the author's text, the editor's notes and the page heads out
+      const E = d.entries.filter(e => e.status !== 'raw'); if (E.length < rules) throw new Error(b + ': ' + E.length + ' rules');
+      const far = E.filter(e => { const s = W(e.ar); return !lines[e.line - 1].includes(s.slice(0, 2)) || !text.includes(s.slice(0, 160)); }); if (far.length) throw new Error(b + ': ' + far.length + ' not at their line: ' + far[0].id + ' «' + far[0].ar.slice(0, 60) + '»');
+      const bad = E.filter(e => e.status === 'applied' && !(e.probes || []).some(p => p.ok) || e.status === 'open' && !(e.probes || []).some(p => !p.ok) || e.status === 'joined' && !e.joined || e.status === 'unprobed' && e.probes); if (bad.length) throw new Error(b + ': a status without its ground: ' + bad[0].id);
+      const ok = E.flatMap(e => (e.probes || []).filter(p => p.ok).map(({ ok, got, silent, offered, ...p }) => p)); if (ok.length < okMin) throw new Error(b + ': ' + ok.length + ' passing probes');
+      const out = await page.evaluate(([run, a]) => (0, eval)(run)(a), [RUN, [aq, sarf, ok]]), lost = ok.filter((p, i) => !out[i].ok); if (lost.length) throw new Error(b + ': ' + lost.length + ' probes no longer pass: ' + JSON.stringify(lost[0]).slice(0, 200)); }
+  });
+  // <<< v373-RULE
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
   });
