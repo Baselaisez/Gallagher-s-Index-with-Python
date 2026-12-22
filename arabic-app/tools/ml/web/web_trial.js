@@ -3,7 +3,8 @@
 // and reports what the web app would face: equality with Python (windows, top class per head and word, the largest probability gap),
 // load time, download size (and gzip), ms per sentence (WASM, one thread), renderer memory.
 //
-//   node tools/ml/web/web_trial.js --trial DIR --ort DIST [--out report.json]
+//   node tools/ml/web/web_trial.js --trial DIR --ort DIST [--out report.json] [--cpu 4]
+//     --cpu N (v374): the page's main thread slowed N× (CDP Emulation.setCPUThrottlingRate) — the phone figure; the default is this machine's own speed
 //     DIR  = model.onnx, vocab.txt, meta.json, vectors.json      DIST = node_modules/onnxruntime-web/dist of the PINNED version (1.31.1)
 // Everything is served from a local http server (WASM needs http, not file://); nothing leaves the machine.
 // NODE_PATH / CHROMIUM_PATH as for the smoke test.
@@ -33,6 +34,7 @@ server.listen(0, '127.0.0.1', async () => {
     browser = await chromium.launch({ executablePath: exe, args: ['--no-sandbox', '--qissa-trial-tag=' + tag] });
     const bpid = (() => { try { const l = execFileSync('ps', ['-eo', 'pid,args'], { encoding: 'utf8' }).split('\n').find(x => x.includes('--qissa-trial-tag=' + tag) && !/--type=/.test(x)); return l ? l.trim().split(/\s+/)[0] : null; } catch (e) { return null; } })();
     const page = await browser.newPage(); const errs = []; page.on('pageerror', e => errs.push(String(e))); page.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+    const slow = +(arg('--cpu') || 1); if (slow > 1) { const cdp = await page.context().newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: slow }); }
     await page.goto(`http://127.0.0.1:${port}/index.html?model=/trial/&ort=/ort/`); await page.waitForTimeout(300);
     const before = { renderer_rss: bpid ? rendererRss(bpid) : null, served: Object.assign({}, served) };
     await page.evaluate(() => { location.search = '?model=/trial/&ort=/ort/&auto=1'; });
