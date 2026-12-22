@@ -97,6 +97,15 @@ async function visitor(browser, base, sw) {
 }
 const lateIn = p => p.waitForFunction(() => BODY341.ready() && Late374.ran, null, { timeout: 180000 });
 const fullWord = async p => { await p.locator('#story .word').nth(1).click(); await p.waitForFunction(() => document.querySelectorAll('#sheetInner [role=tab]').length >= 3, null, { timeout: 60000 }); };
+async function indexCheck(browser, server, base) {   // the code is in, the shelf is not: the Atölye's index opens, a tool waits and opens by itself
+  server.setRefuse(rel => /^data\/(g1|b\d+)-/.test(rel)); const { c, p } = await visitor(browser, base, false);
+  try {
+    await p.waitForFunction(() => Late374.ran, null, { timeout: 60000 }); await p.locator('#tabbar [data-nav=atolye]').click(); await p.waitForSelector('#labSearch', { timeout: 15000 });
+    await p.evaluate(() => sheetInner.querySelector('#labHits [data-tool=qawaid]').click()); await p.waitForTimeout(400);
+    const r = await p.evaluate(() => ({ early: !!document.getElementById('qawaidIn'), says: document.getElementById('labBody').textContent.trim(), miss: (window.__bodyMiss341 || []).length }));
+    server.setRefuse(null); await p.waitForSelector('#qawaidIn', { timeout: 120000 }); ok('split: the Atölye\'s index opens on the code alone; a tool says it is loading and opens when the shelf is in', !r.early && r.says && !r.miss && !p.errs.length, JSON.stringify(r) + p.errs.slice(0, 3).join(' | '));
+  } finally { server.setRefuse(null); await c.close(); }
+}
 async function splitChecks(browser, server, base, late) {
   const gz = f => require('zlib').gzipSync(fs.readFileSync(path.join(SITE, f)), { level: 6 }).length / 1024, html = fs.readFileSync(path.join(SITE, 'reader.html'), 'utf8');
   const core = html.match(/<script src="(app-[0-9a-f]{10}\.js)"/)[1], slice = fs.readdirSync(path.join(SITE, 'data')).find(f => /^d1-/.test(f)), a = gz(core), b = a + gz('reader.html') + gz('data/' + slice);
@@ -238,7 +247,7 @@ async function prevChecks(browser, server, base, prev) {
     await ctx.setOffline(false);
     csp.push(...await readCsp());
     if (server) server.setRoot(SITE, RULES);
-    if (server && LATE.length) await splitChecks(browser, server, base, LATE);
+    if (server && LATE.length) { await splitChecks(browser, server, base, LATE); await indexCheck(browser, server, base); }
     const prev = arg('--prev', null); if (server && prev) await prevChecks(browser, server, base, path.resolve(prev));
   } catch (e) {
     ok('the launch run completed', false, String(e).slice(0, 500));

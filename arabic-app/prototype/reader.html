@@ -5972,9 +5972,9 @@ const Late374 = {
   line(full){ const U = ui(); return this.bad || navigator.onLine === false ? U.w374Off : (full ? U.w374Full : U.w374Load).replace("{n}", this.pct()); },
   show(){ if (!this.el) { const d = this.el = document.createElement("div"); d.id = "wait374"; d.setAttribute("role", "status"); d.innerHTML = `<i aria-hidden="true"></i><span></span><button type="button"></button>`; document.body.appendChild(d);
       d.querySelector("button").addEventListener("click", () => { this.bad = false; this.paint(); BODY341.pump(); }); void d.offsetHeight; } this.paint(); },
-  paint(){ if (!this.on) return; const q = document.getElementById("qwait374"); if (q) q.textContent = BODY341.ready() ? "" : this.line(true); if (!this.el) return;
-    const on = !!(this.want && !this.want.word) || BODY341.waiters.size > 0, bad = this.bad || navigator.onLine === false, story = !this.want && [...BODY341.waiters.values()].some(w => w.id);
-    this.el.classList.toggle("show", on); this.el.classList.toggle("bad", bad); if (!on) return; const t = story && !bad ? ui().loadingStory : this.line(false), sp = this.el.children[1]; if (sp.textContent !== t) sp.textContent = t; const b = this.el.children[2]; b.hidden = !bad; b.textContent = ui().w374Retry; },
+  paint(){ if (!this.on) return; const q = document.getElementById("qwait374"); if (q) q.textContent = BODY341.ready() ? "" : this.line(!q.dataset.lab); if (!this.el) return;
+    const on = !!(this.want && !this.want.word) || BODY341.waiters.size > 0, bad = this.bad || navigator.onLine === false, said = !!q && !bad, story = !this.want && [...BODY341.waiters.values()].some(w => w.id);
+    this.el.classList.toggle("show", on && !said); this.el.classList.toggle("bad", bad); if (!on) return; const t = story && !bad ? ui().loadingStory : this.line(false), sp = this.el.children[1]; if (sp.textContent !== t) sp.textContent = t; const b = this.el.children[2]; b.hidden = !bad; b.textContent = ui().w374Retry; },
 };
 window.Late374 = Late374;
 if (Late374.on) { document.addEventListener("click", Late374.gate, true); document.addEventListener("keydown", Late374.gate, true); }
@@ -20653,7 +20653,7 @@ const LabFrame = {
     body.insertAdjacentHTML("afterbegin", this.head(t));
     this.foot();
   },
-  foot(){ const body = document.getElementById("labBody"); if (!body || conjState.lab === "home") return;
+  foot(){ const body = document.getElementById("labBody"); if (!body || conjState.lab === "home" || document.getElementById("qwait374")) return;
     const t = LAB_TOOLS.find(x => x.id === conjState.lab); if (!t) return;
     body.querySelectorAll(":scope > .tool-foot").forEach(x => x.remove());
     const foot = this.ref(t.id) + this.next(t.id);
@@ -20668,6 +20668,7 @@ function renderLabBody0(){
   const body = document.getElementById("labBody");
   if (!body) return;
   if (conjState.lab === "home") { body.innerHTML = LabIndex.html(conjState.labQ || ""); bindLabHome(body); return; }
+  if (Late374.on && bodyGate341(() => { if (document.getElementById("labBody")) renderLabBody(); })) { body.innerHTML = `<p class="ref-intro" id="qwait374" data-lab="1" role="status">${Late374.line(false)}</p>`; Late374.paint(); return; }   /* (v374-WEB) */
   if (conjState.lab === "qawaid") {
     body.innerHTML = `<p class="ref-intro">${ui().qawaidIntro}</p>
       <div class="conj-lab">
@@ -21885,7 +21886,8 @@ const LabIndex = {
   },
 };
 function openAtolye(){
-  if (bodyGate341(() => openAtolye())) return;   /* (v341-S) */
+  if (Late374.on && !Late374.code() && !BODY341.ready()) conjState.lab = "home";   /* (v374-WEB) the hosted split: the index lists the tools and reads no story — it opens on the code alone; a tool waits (renderLabBody0) */
+  else if (bodyGate341(() => openAtolye())) return;   /* (v341-S) */
   let seen = true; try { seen = !!localStorage.getItem("qissa-atolye-seen"); localStorage.setItem("qissa-atolye-seen", "1"); } catch (e) {}
   if (!seen) conjState.lab = "home";
   openConjugator();
