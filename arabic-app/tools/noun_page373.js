@@ -14,7 +14,7 @@ const QUESTIONS = (opt) => {
   const S = new Set(), add = x => { if (typeof x === 'string' && x) S.add(x); };
   const W = new Set();
   STORIES.forEach(st => { if (opt.story && st.id !== opt.story) return; if (/^kanal/i.test(st.id)) return;
-    st.chapters.forEach(ch => ch.sentences.forEach(s => (s.tokens || []).forEach(t => { W.add(t.s); (t.segments || []).forEach(g => W.add(g.form)); })));
+    st.chapters.forEach(ch => ch.sentences.forEach(s => (s.tokens || []).forEach(t => { const x = t.s || {}; if (typeof x === 'string') W.add(x); else { W.add(x.full); W.add(x.smart); W.add(x.bare); } (t.segments || []).forEach(g => W.add(g.form)); })));
     const gl = st.glossary || {}; Object.keys(gl).forEach(k => { const e = gl[k]; if (!e) return; add(e.lemma); String(e.lemma || '').split(/[()\s،]+/).forEach(add);
       if (e.plural) String(e.plural).split(/[\/،,]/).forEach(p => add(p.trim())); }); });
   let words = [...W].filter(x => typeof x === 'string' && x); if (opt.limit) words = words.slice(0, opt.limit);

@@ -1,6 +1,6 @@
 """The noun lexicon's twin (v373-TWIN): ``RootFinder.nounIndex`` / ``nounFromCorpus`` of prototype/reader.html.
 
-``fixtures/noun_page.json`` is the page's answer (tools/noun_page373.js → tools/noun_agree373.py --fixture) for every 200th question of the
+``fixtures/noun_page.json`` is the page's answer (tools/noun_page373.js → tools/noun_agree373.py --fixture) for every 600th question of the
 smoke set and the first 150 of each rarer road (a dual, a plural, a twin, an alternate, the grammarians' table); the twin is built here
 from the shelf as tools/build_prototype.py builds it. Remake: ``node tools/noun_page373.js F && python3 tools/noun_agree373.py F --fixture
 qissa_core/tests/fixtures/noun_page.json``. The whole set is compared by the smoke check «v373-TWIN — the noun lexicon's twin agrees».
@@ -15,6 +15,8 @@ from qissa_core.core_grammar.nahw.istilah import Istilah
 from qissa_core.core_grammar.nahw.lexicon_oracle import LexiconGateOracle
 from qissa_core.core_grammar.nahw.noun_lexicon import NounLexicon
 from qissa_core.core_grammar.nahw.oracle import GivenOracle
+from qissa_core.core_grammar.nahw.token_oracle import TwinTokenOracle
+from qissa_core.core_grammar.nahw.zarf import ZarfReader
 
 APP = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 FIX = os.path.join(os.path.dirname(__file__), "fixtures", "noun_page.json")
@@ -60,6 +62,22 @@ class TestOnThePagesRecord(unittest.TestCase):
         self.assertEqual(o.corpus_tense("كَتَبَ"), (True, "mazi"))
         self.assertIsNone(o.noun("قزقزقز"))
         self.assertEqual(o.asked, {"nn": 1})
+
+    def test_the_case_twins_token_oracle(self):
+        row = {"w": "عِنْدَهُ", "kind": "noun", "seg": ["عِنْدَ", "هُ"]}
+        rec = {"zarf": {"base": "WRONG"}, "endV": "WRONG", "office": "raf", "nn": {"عِنْدَهُ": None, "قزقز": None}}
+        o = TwinTokenOracle(rec, row, self.lx, ZarfReader())
+        z = ZarfReader().base(row)
+        self.assertEqual(o.get("zarf"), {"base": z.base, "hasPron": z.has_pron, **({} if z.time is None else {"time": z.time})})
+        self.assertTrue(o.get("zarf")["hasPron"])
+        self.assertEqual(o.get("endV"), ZarfReader().end_vowel(row))
+        self.assertEqual(o.get("office"), "raf")                      # not twinned: the record's
+        self.assertIsNone(o.get("nn").get("قزقز"))
+        self.assertEqual(o.get("nn").get("عِنْدَهُ"), {"pos": self.lx.lookup("عِنْدَهُ").pos, "lemma": self.lx.lookup("عِنْدَهُ").lemma,
+                                                        "gloss": {"en": self.lx.lookup("عِنْدَهُ").gloss["en"], "tr": self.lx.lookup("عِنْدَهُ").gloss["tr"]},
+                                                        "plural": ""} if self.lx.lookup("عِنْدَهُ") else None)
+        self.assertEqual(sorted(o.compare()), sorted(["endV", "zarf"] + (["nn"] if self.lx.lookup("عِنْدَهُ") else [])))
+        self.assertNotIn("zarf", TwinTokenOracle({"office": "raf"}, row, self.lx, ZarfReader()))   # a particle's record holds no ẓarf: none is asked
 
 
 class TestTheIndexRules(unittest.TestCase):

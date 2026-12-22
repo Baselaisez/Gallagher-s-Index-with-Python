@@ -26341,7 +26341,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     const os = require('node:os'), tmp = path.join(process.env.SMOKE_TRACE_DIR || os.tmpdir(), 'case371-' + process.pid + '.jsonl');
     const n = await require('./case_page371.js').dump(page, tmp);
     const tmpH = tmp.replace(/\.jsonl$/, '-hoca.json');   /* (v371-J) the listing of every disagreement of the second gauge, judged below */
-    const py = require('node:child_process').spawnSync('python3', ['tools/case_agree.py', tmp, '--hoca', tmpH], { cwd: path.resolve(__dirname, '..'), encoding: 'utf8', maxBuffer: 1 << 26 });
+    const py = require('node:child_process').spawnSync('python3', ['tools/case_agree.py', tmp, '--hoca', tmpH, '--twins'], { cwd: path.resolve(__dirname, '..'), encoding: 'utf8', maxBuffer: 1 << 26 });   // (v373-TWIN) nn / zarf / endV from their twins
     let HOCA = []; try { HOCA = JSON.parse(fs.readFileSync(tmpH, 'utf8')); } catch (e) {}
     try { if (!process.env.SMOKE_TRACE) { fs.unlinkSync(tmp); fs.unlinkSync(tmpH); } } catch (e) {}
     if (py.status !== 0) throw new Error('tools/case_agree.py: ' + (py.stderr || '').slice(-400));
@@ -26356,6 +26356,9 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (S.differ > 0 || S.page_err > 0 || S.n < 97000) throw new Error('sign: differ ' + S.differ + ' of ' + S.n + ' ' + JSON.stringify(S.first.slice(0, 3)));
     /* (v372-ENG) the claims are read ONCE now (tools/case_page371.js no longer settles the rows first): no claim may rewrite a row it reads */
     if (R.rewritten) throw new Error('CaseEngine.claim rewrote an analyzer row on ' + R.rewritten + ' sentence(s): a claim must leave the rows as it found them (v372-ENG)');
+    /* (v373-TWIN) three fields of the token oracle are answered by twins — the lexicon (nahw/noun_lexicon.py) and the ẓarf reading (nahw/zarf.py) — and
+       every recorded answer of those fields equals the twin's (measured 2026-12-22: 102,095 tokens, nn 169,151 · zarf 79,701 · endV 79,701, 0 differ) */
+    { const T = R.twins || {}; if (!R.twins || Object.keys(T.differ || {}).length || (T.nn || 0) < 150000 || (T.zarf || 0) < 70000 || (T.endV || 0) < 70000) throw new Error('the token oracle\'s twins: ' + JSON.stringify(T).slice(0, 900)); }
     if (G.judged < 80000) throw new Error('the second gauge judged only ' + G.judged);
     // (v371-J, 2026-12-10) re-pinned on the merged shelf after the 58 disagreements of the day's content were JUDGED, record by record, in
     // research/story-audit-triage-delta-case371.json (A the author's slip — 17, corrected in the import kit: 43 lines named their fused وَ / فَ twice;
@@ -26861,12 +26864,12 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (!py.stdout) throw new Error('tools/noun_agree373.py: ' + (py.stderr || '').slice(-400));
     const R = JSON.parse(py.stdout);
     console.log(`      the index ${R.index.join(' / ')} keys (page / twin); ${R.questions} questions: ${R.nouns} nouns ${JSON.stringify(R.by_via)}, ${R.none} none, page errors ${R.page_err}: differ ${R.differ}`);
-    // measured 2026-12-22 (v373-TWIN): the index 7,587 keys on both; 220,937 questions, 108,556 nouns (corpus 89,557 · plural 10,263 · dual 7,863 · plural + dual 786 ·
-    // the grammarians' table 87), 112,381 none, 0 differ — pinned at 0 from the first whole run. A deliberate break shows: the written vowels' second
-    // choice (wave 193) off 579, the name against its inner vowels (v362) 2, the name / common noun in ة (v337) 3, the final shadda (wave 174) 2,658,
-    // the grammarians' table left out 87, the joiner + jarr letter + article (v333 · A58) 1,755.
+    // measured 2026-12-22 (v373-TWIN): the index 7,587 keys on both; 1,076,713 questions, 391,590 nouns (corpus 333,239 · plural 38,476 · dual 17,765 · plural + dual
+    // 1,707 · the grammarians' table 403), 685,123 none, 0 differ — pinned at 0 from the first whole run. A deliberate break shows: the written vowels' second
+    // choice (wave 193) off 1,795, the name against its inner vowels (v362) 4, the name / common noun in ة (v337) 8, the final shadda (wave 174) 8,475,
+    // the grammarians' table left out 413, the joiner + jarr letter + article (v333 · A58) 6,329.
     if (R.differ > 0 || R.page_err > 0 || R.index[0] !== R.index[1]) throw new Error('the lexicon\'s twin and the page part: ' + JSON.stringify(R.first).slice(0, 1400));
-    if (R.questions < 200000 || R.nouns < 100000 || R.index[0] < 7000 || (R.by_via['corpus+dual'] || 0) < 5000 || (R.by_via['corpus+plural'] || 0) < 8000 || (R.by_via.istilah372 || 0) < 50)
+    if (R.questions < 1000000 || R.nouns < 380000 || R.index[0] < 7000 || (R.by_via['corpus+dual'] || 0) < 15000 || (R.by_via['corpus+plural'] || 0) < 35000 || (R.by_via.istilah372 || 0) < 350)
       throw new Error('under the floors: ' + JSON.stringify([R.questions, R.nouns, R.index, R.by_via]));
   });
   // <<< v373-TWIN

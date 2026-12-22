@@ -9,7 +9,7 @@ field for field (lemma, gloss, root, pos, verbal, via, viaPlural, plural, viaDua
     python3 tools/noun_agree373.py FILE.jsonl [--first N] [--fixture OUT.json [--every K]]
       → JSON {index: [page, twin], questions, nouns, none, page_err, differ, by_via, first: [...]}
 
-``--fixture`` writes the unit tests' record (qissa_core/tests/fixtures/noun_page.json): every K-th question, its answer, and every
+``--fixture`` writes the unit tests' record (qissa_core/tests/fixtures/noun_page.json): every K-th question (600), its answer, and every
 the first 150 answers of each rarer road (a dual, a plural, a twin, an alternate, the grammarians' table).
 """
 import json, os, sys, time
@@ -59,7 +59,7 @@ def main(argv):
     t1 = time.time()
     Z = {"index": [head["index"], len(lx.index)], "questions": len(qs), "nouns": 0, "none": 0, "page_err": 0, "differ": 0, "by_via": {}, "first": []}
     fix, roads = [], {}
-    every = int(argv[argv.index("--every") + 1]) if "--every" in argv else 200
+    every = int(argv[argv.index("--every") + 1]) if "--every" in argv else 600
     for i, (q, r) in enumerate(qs):
         if r == "err":
             Z["page_err"] += 1
