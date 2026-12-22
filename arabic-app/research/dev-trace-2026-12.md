@@ -2039,3 +2039,28 @@ Decided: the rest of v373 goes into the next upload, after its gates.
 
 **The owner:** nothing new since «Website has to be the full launch of the current app v372-373…». Asked of him, no hurry: about 60 new, fully vowelled sentences never given to us before, for a test only.
 **Waiting on people:** those sentences; the editors'-rights decision; Yaqin369's table; the exposed test rows; the earlier list.
+## 2026-12-22 18:22 UTC — scheduled trace: v373's first whole suite 726 of 740, mended and queued again; speed / design and qawāʿid agents started; the owner's two new sets in; Colab round 3 sent
+
+**Landed (pushed):** only the trace entry `e6e3fd43`; its CI is green. The site is still qissa-v485.
+
+**The owner:**
+- «Go on also design and speed optimisation. OOPs and engines for qawaid and arabic sarf nahw rules, extractions and better model training» → two new agents and a Colab round.
+- Sent `sinav_60.csv` (sha256 97d9670d…) and `irab2_cumleleri_300.csv` (sha256 c69d194e…).
+
+**Running:**
+- **v373-INT** (/home/user/q-int373, `<scratchpad>/int373/`): suite 1 on the merged tree: 740 checks, 726 pass, **14 FAIL**, 3 of them errors: wave 37, wave 149, wave 101, wave 208, v345-D, v350 speed, v358 speed, v369-T, v369-D, v333 ×2, v328, v367 speed, v371-Q. Engine round 3 (`0dcf68b5`) answers them; not yet proven. Refit, fixtures, suite 2 and the final measures wait for or hold the lock.
+- **v373/374-ML** (/home/user/q-ml373, head `ce538a36`): the prior chosen on calibration rows is **L** (82.33; R1 81.76, S 81.73, F 80.34, RS 80.24). «Certain in both tables» was dropped: with L it would lose 410 of 3,662 certain words (11.2 %). The hybrid was dropped too: 49 of 64,763 words differ. New rule (rule 5): the shipped table alone decides certainty, L fills the rest; certain set identical on 20,605 calibration words. Registered before the run: at least +2.0 points whole word on devside without the Qurʾān, interval above 0, ending ≥ 81.00. The ONE deciding run has NOT started; it waits for the lock.
+- **v374-WEB** (/home/user/q-web374, `<scratchpad>/web374/`): the hosted code split; the first visit's core 357 KB gzip against 2,056. ONE A/B pair, slow 4G at 4× CPU: first card 12.5 → 3.5 s, first sentence 21.8 → 6.6 s; everything in 95.6 → 97.5 s, slightly later. Nothing committed yet.
+- **v374-QWD** (/home/user/q-qwd374, head `986fe2f8`): iʿlāl, diminutive / nisba and line rules as objects. DEVELOPMENT probes 197 → 221 of 468; the held half (156 of 386 at the start) is not re-run. Open-set measures wait for the lock.
+
+**Decided on the owner's two sets:**
+- **sınav60** (519 words) is locked, for one run after the deciding run. Its file says an AI assistant wrote the sentences; the owner has been asked to have the vowels checked. The coordinator HAS read them (they came attached to the message); the agents may not. 12 of 60 share a 4-word run with the training text, 1 at half of its runs. Five second forms were accepted before any measure.
+- **irab2:** its 45 test rows are locked unread; its 255 train rows measure the engines first (by source: half A for development, half B held). 21 source passages stand in both train and test: the split is by text, not by source.
+
+**Sent to the owner:** Colab round 3 (one teacher without the selection set, a 30,000-step student, a 7,000-step control; about 2 h, estimated, never run on a GPU). 105 locked rows walled out: 2 labelled and 125 transfer rows dropped.
+
+**Found wrong in round 2:** the transfer cap read 46 of 236 books; its DEV file held 2,750 devside rows (Tashkeela and Tanzil), used to choose step and seed. Recomputed without them: the same step and the same seed 372.
+**Told the owner as a correction:** v369's figures on these sets are in-sample, so «half of the gap closed» was not a fair comparison.
+
+**Housekeeping:** five merged, clean worktrees removed (branches kept).
+**Waiting on people:** the Colab run; the vowels of the 60 sentences; the earlier list.
