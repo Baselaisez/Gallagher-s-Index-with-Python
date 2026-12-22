@@ -1,0 +1,75 @@
+{
+ "_": "v373-RULE — the books of qissa_core/rule_extractor: their files, the lines read where a file holds more than the author's text, and the hand-built ledger each is measured against. role: tune (the cues were tuned on it), held-out (read once, after the cues were frozen), fed (a new source).",
+ "books": {
+  "shudhur": {
+   "title": "Shudhūr al-Dhahab and its Sharḥ (Ibn Hishām)",
+   "role": "tune",
+   "ledger": "content/rules/coverage_shudhur.json",
+   "files": [
+    {
+     "path": "research/sources/shudhur-al-dhahab-src.txt"
+    },
+    {
+     "path": "research/sources/sharh-shudhur-al-dhahab-src.txt"
+    }
+   ]
+  },
+  "marah": {
+   "title": "Marāḥ al-Arwāḥ (Aḥmad b. ʿAlī b. Masʿūd)",
+   "role": "tune",
+   "ledger": "content/rules/coverage_marah.json",
+   "files": [
+    {
+     "path": "research/sources/marah-al-arwah-src.txt"
+    },
+    {
+     "path": "research/sources/marah-al-arwah-matn.txt",
+     "first": 366
+    }
+   ]
+  },
+  "ibn_aqil": {
+   "title": "Sharḥ Ibn ʿAqīl ʿalā al-Alfiyya",
+   "role": "held-out",
+   "ledger": "content/rules/coverage_ibn_aqil.json",
+   "files": [
+    {
+     "path": "research/sources/sharh-ibn-aqil-src.txt",
+     "skip_sections": [
+      "المجلد الأول",
+      "المجلد الثاني",
+      "المجلد الثالث",
+      "المجلد الرابع",
+      "مقدمة الطبعة الثانية",
+      "مقدمة المحقق",
+      "الفهارس",
+      "فهرس",
+      "تكملة في تصريف الأفعال"
+     ]
+    }
+   ]
+  },
+  "izhar": {
+   "title": "Iẓhār al-Asrār (al-Birgivī)",
+   "role": "held-out",
+   "ledger": "content/rules/coverage_izhar.json",
+   "files": [
+    {
+     "path": "research/sources/izhar-al-asrar-matn-lithograph.txt"
+    }
+   ]
+  },
+  "radi_shafiya": {
+   "title": "Sharḥ Shāfiyat Ibn al-Ḥājib (al-Raḍī al-Astarābādhī)",
+   "role": "fed",
+   "files": [
+    {
+     "path": "research/sources/sharh-al-shafiya-radi-src.txt",
+     "skip_sections": [
+      "الخط"
+     ]
+    }
+   ]
+  }
+ }
+}
