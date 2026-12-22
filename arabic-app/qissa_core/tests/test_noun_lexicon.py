@@ -11,6 +11,7 @@ import json
 import os
 import unittest
 
+from qissa_core.core_grammar.nahw.fused import Fused, FusedJarr
 from qissa_core.core_grammar.nahw.istilah import Istilah
 from qissa_core.core_grammar.nahw.lexicon_oracle import LexiconGateOracle
 from qissa_core.core_grammar.nahw.noun_lexicon import NounLexicon
@@ -101,6 +102,20 @@ class TestOnThePagesRecord(unittest.TestCase):
             n += len(mine)
         self.assertGreaterEqual(n, 200)
         self.assertFalse({"chain", "notChain", "zarf", "shart", "mshart", "taqdim", "nida", "nasikh", "nn", "nidx"} & set(asked), asked)
+
+
+class TestTheFusedJarrLetter(unittest.TestCase):
+    def test_the_heads_and_the_pronouns(self):
+        F = FusedJarr()
+        self.assertEqual(F.read("فيه"), Fused("فِي", "ه", False))
+        self.assertEqual(F.read("عليهم"), Fused("عَلَى", "هم", False))       # the yāʾ read as the maqṣūra
+        self.assertEqual(F.read("معه"), Fused("مَعَ", "ه", True))           # a ẓarf head, not a ḥarf
+        self.assertEqual(F.read("لكما").pron, "كما")
+        self.assertIsNone(F.read("كي"))                                      # a closed-class spelling is one word
+        self.assertIsNone(F.read("كتابه"))
+        o = LexiconGateOracle(GivenOracle(), NounLexicon(), F)
+        self.assertTrue(o.fused_jarr("بها"))
+        self.assertEqual(o.asked, {"fj": 1})
 
 
 class TestTheIndexRules(unittest.TestCase):

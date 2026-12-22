@@ -155,8 +155,9 @@ def compare(lines, compat=True, fa=None, lexicon=None):
             from qissa_core.core_grammar.nahw.lexicon_oracle import LexiconGateOracle
             from qissa_core.core_grammar.nahw.oracle import RecordedOracle
             from qissa_core.core_grammar.nahw.qawaid import GateEngines
+            from qissa_core.core_grammar.nahw.fused import FusedJarr
             gorc = RecordedOracle((d.get("log") or {}).get("gate"))
-            eng = GateEngines(rec_eng, d["rows"], LexiconGateOracle(gorc, lexicon), lexicon=lexicon)
+            eng = GateEngines(rec_eng, d["rows"], LexiconGateOracle(gorc, lexicon, FusedJarr()), lexicon=lexicon)
         # the twins under the audit, on these rows: the claim against the page's own, the checker's word test against the page's
         for i, pc in enumerate(d["claims"]):
             out["claims"]["n"] += 1

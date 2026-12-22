@@ -24,7 +24,8 @@ APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, APP)
 TABLES = os.path.join(APP, "qissa_core", "core_grammar", "nahw", "gate_tables.py")
 TABLE_KEYS = ("IDAFA_FIVE", "FIVE_NOUNS", "SHART_ADAT", "SHART_DOC", "TAQDIM_DOC", "NASIKH_LEMMA", "NASIKH_COND", "KANA_FORMS", "NIDA_PARTICLES",
-              "NIDA_KIND", "NIDA_SIGN", "NIDA_WHY", "NIDA_MARKS", "IRAB_MABNI", "ZARF328", "TAALLUQ_JARR", "PRON328", "TIME328")
+              "NIDA_KIND", "NIDA_SIGN", "NIDA_WHY", "NIDA_MARKS", "IRAB_MABNI", "ZARF328", "TAALLUQ_JARR", "PRON328", "TIME328",
+              "FUSED_PARTICLES", "FUSED_ENCLITICS", "FUSED_JARR_HEAD", "FUSED_ZARF_HEAD")
 GATES = ("chain", "notChain", "hasAl", "isDef", "shart", "mshart", "taqdim", "fam", "nasikh", "nida", "ending", "tarkhim", "nadb", "zarf", "endV", "timeZ")
 
 
@@ -33,7 +34,8 @@ def write_tables(tables):
            "",
            "``python3 tools/gates_agree372.py DUMP.jsonl --write-tables`` rewrites this file from the head line of a dump of tools/gates_page372.js:",
            "IdafaEngine.FIVE and RootFinder.FIVE_NOUNS, ShartEngine.ADAT / DOC, TaqdimEngine.DOC, NasikhGate.LEMMA / COND and DabtEngine.KANA_FORMS,",
-           "NidaEngine.PARTICLES / KIND / SIGN / WHY / MARKS and IrabSign.MABNI, TaalluqEngine.ZARF328 / JARR / PRON328 / TIME328. The doctrines are",
+           "NidaEngine.PARTICLES / KIND / SIGN / WHY / MARKS and IrabSign.MABNI, TaalluqEngine.ZARF328 / JARR / PRON328 / TIME328, SentenceAnalyzer's",
+           "PARTICLES (the keys) / ENCLITICS / JARR_HEAD / ZARF_HEAD (v373-TWIN: fusedJarr). The doctrines are",
            "the page's, character for character. The agreement tool compares this file with the page on every run.",
            '"""', "", "# flake8: noqa", ""]
     for k in TABLE_KEYS:
@@ -64,19 +66,21 @@ def main(argv):
     from qissa_core.core_grammar.nahw.zarf import ZarfReader
 
     tables = [k for k in TABLE_KEYS if json.loads(json.dumps(getattr(GT, k, None), ensure_ascii=False)) != head["tables"].get(k)]
-    # (v373-TWIN) --twin-nouns: the lexicon is the twin's (nahw/noun_lexicon.py), not the record's; every recorded nn answer is also
-    # compared with the twin's directly
+    # (v373-TWIN) --twin-nouns: the lexicon (nahw/noun_lexicon.py) and the fused jarr letter (nahw/fused.py) are the twins', not the
+    # record's; every recorded nn and fj answer is also compared with the twin's directly
     LX = None
     if "--twin-nouns" in argv:
         from qissa_core.core_grammar.nahw.istilah import Istilah
+        from qissa_core.core_grammar.nahw.fused import FusedJarr
         from qissa_core.core_grammar.nahw.lexicon_oracle import LexiconGateOracle
         from qissa_core.core_grammar.nahw.noun_lexicon import NounLexicon
-        LX = NounLexicon.from_stories(stories(), Istilah.load())
+        LX, FJ = NounLexicon.from_stories(stories(), Istilah.load()), FusedJarr()
     ID, SH, TQ, NS, ND, ZR = IdafaReader(), ShartReader(), TaqdimReader(), NasikhGate(), NidaReader(), ZarfReader()
     R = {"sentences": 0, "by_kind": {}, "answers": 0, "differ": 0, "oracle_miss": 0, "page_err": 0, "unsettled": 0, "skipped": 0,
          "gate": {g: {"n": 0, "differ": 0, "nonempty": 0} for g in GATES}, "first": [], "tables": tables, "asked": {}, "census": {}}
     if LX is not None:
         R["nn_twin"] = {"n": 0, "differ": 0, "first": []}
+        R["fj_twin"] = {"n": 0, "differ": 0, "first": []}
 
     def norm(x):
         return json.loads(json.dumps(x, ensure_ascii=False))
@@ -125,7 +129,14 @@ def main(argv):
             rows, out, text = d["rows"], d["out"], d["text"]
             orc = rec = RecordedOracle(d.get("oracle"))
             if LX is not None:
-                orc = LexiconGateOracle(rec, LX)
+                orc = LexiconGateOracle(rec, LX, FJ)
+                for k, e in ((d.get("oracle") or {}).get("fj") or {}).items():
+                    mine_fj = {"v": FJ.read(k) is not None}
+                    R["fj_twin"]["n"] += 1
+                    if e != mine_fj:
+                        R["fj_twin"]["differ"] += 1
+                        if len(R["fj_twin"]["first"]) < first_n:
+                            R["fj_twin"]["first"].append({"q": k, "page": e, "py": mine_fj})
                 for k, e in ((d.get("oracle") or {}).get("nn") or {}).items():
                     h = LX.lookup(k)
                     mine_nn = {"v": {"pos": h.pos or ""} if h is not None else None}
@@ -165,7 +176,7 @@ def main(argv):
         R["differ"] += R["lazim"]["differ"]
         R["oracle_miss"] += R["lazim"]["oracle_miss"]
     if LX is not None:
-        R["differ"] += R["nn_twin"]["differ"]
+        R["differ"] += R["nn_twin"]["differ"] + R["fj_twin"]["differ"]
     print(json.dumps(R, ensure_ascii=False))
 
 

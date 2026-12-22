@@ -25,7 +25,10 @@ const HEAD = () => { const src = x => (x instanceof RegExp ? x.source : x);
     NASIKH_LEMMA: NasikhGate.LEMMA, NASIKH_COND: NasikhGate.COND, KANA_FORMS: [...(DabtEngine.KANA_FORMS || [])],
     NIDA_PARTICLES: NidaEngine.PARTICLES, NIDA_KIND: NidaEngine.KIND, NIDA_SIGN: NidaEngine.SIGN, NIDA_WHY: NidaEngine.WHY, NIDA_MARKS: NidaEngine.MARKS,
     IRAB_MABNI: IrabSign.MABNI,
-    ZARF328: [...TaalluqEngine.ZARF328], TAALLUQ_JARR: [...TaalluqEngine.JARR], PRON328: src(TaalluqEngine.PRON328), TIME328: src(TaalluqEngine.TIME328) } }); };
+    ZARF328: [...TaalluqEngine.ZARF328], TAALLUQ_JARR: [...TaalluqEngine.JARR], PRON328: src(TaalluqEngine.PRON328), TIME328: src(TaalluqEngine.TIME328),
+    /* (v373-TWIN) SentenceAnalyzer.fusedJarr's tables (nahw/fused.py): the closed-class spellings, the enclitics, the jarr heads, the ẓarf heads */
+    FUSED_PARTICLES: Object.keys(SentenceAnalyzer.PARTICLES).filter(k => !!SentenceAnalyzer.PARTICLES[k]).sort(), FUSED_ENCLITICS: [...SentenceAnalyzer.ENCLITICS],
+    FUSED_JARR_HEAD: SentenceAnalyzer.JARR_HEAD, FUSED_ZARF_HEAD: [...SentenceAnalyzer.ZARF_HEAD] } }); };
 
 const KEYS = (story) => { const k = []; STORIES.forEach((st, a) => { if (story && st.id !== story) return; if (/^kanal/i.test(st.id)) return;
   st.chapters.forEach((ch, c) => ch.sentences.forEach((s, d) => k.push([a, c, d]))); }); return k; };

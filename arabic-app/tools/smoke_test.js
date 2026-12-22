@@ -26402,8 +26402,8 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     { const RG = JSON.parse(pyG.stdout), A = RG.asked || {}, read = ['chain', 'notChain', 'zarf', 'shart', 'mshart', 'taqdim', 'nida', 'nasikh', 'nn', 'nidx'].filter(k => A[k]);
       console.log(`      with the gates' and the lexicon's twins (--gates): ${RG.sentences} sentences, ${RG.lines} lines: differ ${RG.differ} (questions the page never asked ${RG.oracle_miss}); still read from the record ${JSON.stringify(A)}`);
       // measured 2026-12-22 (v373-TWIN): 10,510 sentences, 52,553 lines, 0 differ, 0 questions never asked; the record read only for pure 989, alone 710, sign 804,
-      // lex 94, art 6, lazim 2, doer 1 and the gates' four outside answers (fj 61,747 · fc 1,625 · tam 176 · sifa 7)
-      if (RG.differ > 0 || RG.oracle_miss > 0 || RG.page_err > 0 || read.length || RG.lines !== JSON.parse(py.stdout).lines) throw new Error('the checker on the gates\' twins: ' + JSON.stringify([RG.differ, RG.oracle_miss, read, RG.first.slice(0, 2)]).slice(0, 1200)); }
+      // lex 94, art 6, lazim 2, doer 1 and three of the gates' outside answers (fc 1,625 · tam 176 · sifa 7; the fused jarr letter is its twin's)
+      if (RG.differ > 0 || RG.oracle_miss > 0 || RG.page_err > 0 || read.length || A['gate fj'] || RG.lines !== JSON.parse(py.stdout).lines) throw new Error('the checker on the gates\' twins: ' + JSON.stringify([RG.differ, RG.oracle_miss, read, RG.first.slice(0, 2)]).slice(0, 1200)); }
     const R = JSON.parse(py.stdout), F = R.family, fam = Object.keys(F).map(k => k + ' ' + F[k].n + (F[k].differ ? ' (' + F[k].differ + ' differ)' : '')).join(', ');
     console.log(`      ${R.sentences} sentences (shelf ${R.shelf}, seeds ${R.seeds}, controls ${R.controls}, probes ${R.probes}, wrong sentences made from the shelf ${R.perturbed}), ${R.lines} ledger lines: differ ${R.differ} (page errors ${R.page_err}, questions the page never asked ${R.oracle_miss}); by family: ${fam}`);
     console.log(`      alarms ${R.alarms}, excuses used ${R.excused} (${Object.keys(R.excuses_used).length} of 51 excuses); seeds caught ${R.seeds_caught} / ${R.seeds}, controls silent ${R.controls_silent} / ${R.controls}; the shelf's false alarms ${R.shelf_alarms} in ${R.shelf_alarm_sentences} of ${R.shelf} sentences ${JSON.stringify(R.shelf_by_rule)}; the twins under the audit: claim ${R.claims.differ} / ${R.claims.n} differ, sign class ${R.sign.differ} / ${R.sign.n}, the fused jarr letter ${R.fused.differ} / ${R.fused.n}; rows an engine rewrote under the audit: ${R.rewritten} (the first ledger other than the settled one: ${R.rewritten_changed})`);
@@ -26448,9 +26448,11 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     // kun fa-yakūn 14, the joined hamza of calling 197, the clipped name 7, a ẓarf in jarr 229, the deleted verb's object 37, the praise parenthesis 17).
     if (R.tables.length) throw new Error('the page\'s tables and qissa_core/core_grammar/nahw/gate_tables.py part — regenerate (python3 tools/gates_agree372.py DUMP --write-tables) and port what changed: ' + R.tables.join(' | '));
     if (R.differ > 0 || R.oracle_miss > 0 || R.page_err > 0 || R.unsettled > 0) throw new Error('the gates\' twins and the page part: ' + JSON.stringify([R.first, Z.first]).slice(0, 1400));
-    // (v373-TWIN) RootFinder.nounFromCorpus is answered by its twin (nahw/noun_lexicon.py): the record's lexicon is never read, and every answer it
-    // holds equals the twin's (measured 2026-12-22: 36,864 questions answered by the twin, 33,908 recorded answers compared, 0 differ)
-    if ((R.asked || {}).nn || !R.nn_twin || R.nn_twin.differ > 0 || R.nn_twin.n < 30000 || ((R.asked || {})['twin nn'] || 0) < 30000) throw new Error('the lexicon twin: ' + JSON.stringify([R.asked, R.nn_twin]).slice(0, 900));
+    // (v373-TWIN) RootFinder.nounFromCorpus and SentenceAnalyzer.fusedJarr are answered by their twins (nahw/noun_lexicon.py, nahw/fused.py): the record's
+    // lexicon and fused jarr letter are never read, and every answer it holds equals the twin's (measured 2026-12-22: nn 36,864 questions by the twin, 33,908
+    // recorded answers compared; fj 61,747 and 40,680; 0 differ)
+    { const A = R.asked || {}; if (A.nn || A.fj || !R.nn_twin || !R.fj_twin || R.nn_twin.differ > 0 || R.fj_twin.differ > 0 || R.nn_twin.n < 30000 || R.fj_twin.n < 35000 || (A['twin nn'] || 0) < 30000 || (A['twin fj'] || 0) < 50000)
+      throw new Error('the lexicon / fused twins: ' + JSON.stringify([A, R.nn_twin, R.fj_twin]).slice(0, 900)); }
     if (R.by_kind.shelf < 8000 || R.by_kind.perturbed < 2000 || R.answers < 1200000 || G.chain.nonempty < 4500 || G.shart.nonempty < 900 || G.taqdim.nonempty < 180 || G.nasikh.nonempty < 2300 || G.zarf.nonempty < 1700 || (Z.keys || 0) < 1900 || (Z.uses || 0) < 20000 || (Z.why || 0) < 1500)
       throw new Error('under the floors: ' + JSON.stringify([R.by_kind, R.answers, G.chain.nonempty, G.shart.nonempty, G.taqdim.nonempty, G.nasikh.nonempty, G.zarf.nonempty, Z.keys, Z.uses, Z.why]));
   });
