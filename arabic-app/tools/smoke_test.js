@@ -22981,7 +22981,11 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
          chapters, odd 0. The ceiling 12 → 18 follows the content, not an error count. */
       /* (v371-L, 2026-12-11) the intended differences 18 → 19: the eighteen of this morning's page (243132f: Shudhūr's verses, …) are the same eighteen; the one added is al-Nadwī 115:s1, the verse
          «الٓمٓ ۝ غُلِبَتِ الرُّومُ» — the Qurʾānic madda over the opening letters, which Say368 spells out for the voice (the class this count exists for: `odd` stays 0) */
-      if (!r.sent.sens || r.sent.diff > 19 || r.sent.odd || r.sent.wbad || r.sent.wsame > r.sent.wq * 0.5) throw new Error('the sentence path: ' + JSON.stringify(r.sent));
+      /* (v372-INT2, 2026-12-22) 19 → 20, proved by measuring with and without the new content: the pre-STO page (41aa14ba^1) differs on 19 of 8,139 sentences, and the merged
+         page, the 8 new stories and al-Nadwī 129–131 left out, on the same 19 of 8,139 — the same sentences, letter for letter the same texts on both paths; the one added is
+         tabaqat-uways-ala-shatt-al-furat 1:s8, the recited «حمٓ، وَالْكِتَابِ الْمُبِينِ» (al-Dukhān 44:1–3): its two texts differ by the one U+0653 madda over the disjoined
+         letters and nothing else — al-Nadwī 115:s1's class («الٓمٓ»); `odd` stays 0 */
+      if (!r.sent.sens || r.sent.diff > 20 || r.sent.odd || r.sent.wbad || r.sent.wsame > r.sent.wq * 0.5) throw new Error('the sentence path: ' + JSON.stringify(r.sent));
       if (r.waqf.join('|') !== 'ذَهَبَ الطَّالِبُ إِلَى الْمَدْرَسَة. وَرَأَى مُعَلِّمًا كَبِيرَا|جَاءَ زَيْدْ؟ نَعَمْ، جَاءَ زَيْدْ|رَأَيْتُ سَمَاءَا|ذهب الطالب' || r.noWaqf !== 'جَاءَ زَيْدٌ.') throw new Error('vakıf: ' + JSON.stringify([r.waqf, r.noWaqf]));
       if (!r.alf.lines || r.alf.btns !== r.alf.lines || r.alf.first !== Math.min(r.alf.lines, r.alf.slice) || !r.alf.v || !r.alf.r || r.alf.tap < 43.5 || r.alf.wide) throw new Error('the Alfiyya unit: every line a 44 px button, no sideways scroll: ' + JSON.stringify(r.alf));
       if (r.line.spoke !== 1 || !r.line.same || !r.line.pause || !r.line.lit || r.line.on !== 'true' || !r.line.words || r.line.word !== 2 || !r.line.restored || !r.line.stop) throw new Error('a pressed line: ' + JSON.stringify(r.line));
