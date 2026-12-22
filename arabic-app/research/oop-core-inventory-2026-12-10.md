@@ -411,7 +411,6 @@ was the step Round 5 named; the decision's passes were ENG's list (`kanaGate327`
 | `SentenceAnalyzer.fusedJarr` (the closed list and the peel) | `nahw/fused.py` `FusedJarr` → `Fused` (tables in `gate_tables.py`, generated) | «v372-OOP» (`--twin-nouns` answers `fused_jarr` too) | 61,747 questions by the twin; 40,680 recorded answers = the twin's; the record's `fj` never read (the gates and the checker's `--gates` run) |
 | `Qawaid373` (new: A1 the relative after أَمَّا) | `nahw/qawaid373.py` | «v373-TWIN — Qawaid373 …» (qawaid_page373.js → qawaid_agree373.py) | 43,703 sentences (whole set), A1 3,429, **0 differ** |
 | `DabtEngine.kanaGate327` (a pass of the decision; reads `NasikhGate`, twinned) | `nahw/kana_gate.py` `KanaGate` (`PassThrew` where the page's pass throws) | «v373-TWIN — the decision's passes: kanaGate327» (kana_page373.js wraps the pass, kana_agree373.py) | 9,044 sentences, 1,831 calls with a sister, 142 renamings, **0 differ**; breaks: the verb's pronoun 28, the written ḍamma 27, COND 156, the verb stop 45 (the `_punctAt` stop not reached) |
-
 | `DabtEngine.diptoteObj330` (a pass of the decision; asks `MamnuEngine.verdict`) | `nahw/diptote_obj.py` `DiptoteObject` (the verdicts handed in, recorded) | the same check | smoke set 371 calls recorded, 207 verdicts, 6 renamings (the controls), 0 differ |
 
 **What the records still hold** after this round, for the checker: `Murib._decidePure` (the decision), `Qawaid368.aloneVerb` (the analyzer on
