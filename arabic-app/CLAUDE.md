@@ -22866,3 +22866,36 @@ v332 mafʿūl lahu, v362, v371-P, v371-Q → PASS. Every speed check PASS (v367 
 - **For the next agent.** A rule that reads a final vowel must ask who else writes one there: the five nouns' «أَبِي» before a fatḥa looked like the speaker's yāʾ
   until «أَبِي حَنِيفَةَ» (a diptote's jarr) failed v351-I — narrowed to a ẓarf or a question word after. And a gauge that reads the authored line (`humanCase`) is part
   of every pin that uses it: fixing it moved the «مَا» pin, the case gauge (nine gone, two shown) and v342's judged records at once — measure all three.
+
+**The three left failing, settled (v372-INT2, 2026-12-22; worktree `q-int` at e9410239, scratch `…/scratchpad/int2/`: PROGRESS.md, `meas.sh` the open sets, `ofdump.js` /
+`ofdiff.py` MansubEngine's offices over the shelf, `v368.js` the sentence path, `fig/figexp.py` the figure trainer under a given negative draw).** e9410239 (the seven authored
+kāna lines) left the iʿrāb model stale (rows 85,811 → 85,805: «فاعل» −7); the refit below takes it in.
+- **v332 «بَكَى كَثِيرًا» — an engine rule (MansubEngine `soft372`, switch `MansubEngine.offSoft372`).** The ledger is right: «بَكَاهُ» once in 29 uses, so بَكَى is no longer
+  «lāzim» but «lāzim in nearly all its uses» (`gov()`'s softer signal, ≤ 1 object in 20), and the adjective frame treated a soft signal as no signal: «… أَوْ مَفْعُولٌ بِهِ — لَمْ يُذْكَرْ
+  لِلْفِعْلِ مَفْعُولٌ». The adjective of quantity standing alone after its verb is the description of the verb's own omitted maṣdar — «فَلْيَضْحَكُوا قَلِيلًا وَلْيَبْكُوا كَثِيرًا»: «أَيْ ضِحْكًا قَلِيلًا
+  وَبُكَاءً كَثِيرًا» (Mughnī l. 6733; Tibyān l. 6156), whatever the transitivity («وَذَكَرَ اللَّهَ كَثِيرًا»: «نَعْتٌ لِمَصْدَرٍ مَحْذُوفٍ», Tibyān l. 11452); the mafʿūl bihi is a reading only where an
+  object is owed and unwritten. So a soft signal now names the clause complete in that frame (and in the adverb frame: «بَكَى طَوِيلًا» was «مَفْعُولٌ بِهِ» outright): «… أَوْ حَالٌ —
+  الْفِعْلُ «بَكَى» لَازِمٌ فِي غَالِبِ الْمُتُونِ». Why not transitivity-blind: the check's own control «شَرِبَ أَكْثَرُهُمْ كَثِيرًا» (10 objects in 55) keeps the mafʿūl bihi, and the shelf's two
+  authored «مفعول به» in this frame stand after verbs the texts often give an object («نَفْقَهُ كَثِيرًا مِمَّا تَقُولُ», «يُعَظِّمُ»). The probe's regex is unchanged; the check gains «بَكَى طَوِيلًا»
+  and the switch as controls. Shelf: 5 of 473 offices move, all to the authored reading (Talkhīṣ 58:s2:6 «وَلْيَبْكُوا كَثِيرًا», wasiyyat-L2 2:s6:6 «تَتَكَلَّمْ», qiṣaṣ-1 9:s18:3 «وَفَرِحَ»,
+  qiṣaṣ-4 6:s3:4 «تَحَدَّثَ», ashab-al-ghar 2:s7:3 «فَتَحَرَّكَتِ» — every one authored «نائب عن المفعول المطلق / صفة لمصدر محذوف»). Open sets before → after: roles DEV, retired, open371
+  (bare and vowelled), the shelf typed bare (22,548 words) — every row equal (0 moved); devside vowel and eval_typed DEV equal outside their timings; **nothing newly certain-and-wrong**.
+  No Python twin exists for MansubEngine.
+- **v368-V — a content count, re-pinned 19 → 20 with the proof in the check.** `diff` counts the sentences whose voice text Say368 changes on purpose (the Qurʾānic spelling
+  marks; `odd`, the error guard, stays 0). The pre-STO page (41aa14ba^1) differs on 19 of 8,139 sentences; the merged page, the 8 new stories and al-Nadwī 129–131 left out, on
+  the same 19 of 8,139, letter for letter the same texts; the 20th is tabaqat-uways-ala-shatt-al-furat 1:s8, the recited «حمٓ» (al-Dukhān 44:1–3), whose two texts differ by the
+  one U+0653 and nothing else — al-Nadwī 115:s1's class («الٓمٓ»).
+- **The figure model — the negative draw keyed on each sentence, not on its place in the shelf (tools/ml/train_figures.py).** `random.seed(11); shuffle(neg)` re-deals every
+  place when one sentence is added anywhere: STO's 131 sentences (none framed, none in the Talkhīṣ) changed 286 of the 309 negatives and moved the held-out top-3 24 → 21 of
+  103. The negatives are now the unframed sentences first by sha1 of «story:chapter:sentence» — the same uniform sample, the same size (three per positive), the held-out
+  positives untouched; a sentence is in or out by its own key, and a new one enters only by ranking in (6 of 309 for those 131). Measured: 22 / 103 (21.4 %) on the merged shelf
+  and 22 / 103 on the pre-STO 8,139 — the draw no longer moves with content. For the owner, the draw's own noise: the old shuffle with seeds 1–8 gives 22, 23, 23, 23, 22,
+  22, 23, 23 of 103 on the merged shelf (seed 11: 21, the lowest seen) and 21–23 pre-STO; the three-commonest baseline is 20.4 %. The floor (21 %) sits inside the draw's
+  noise and one sentence above the baseline: 103 framed sentences cannot carry more (v368-ML) — more framed sentences are the remedy. The hash is one draw like any seed:
+  it was chosen for stability, measured once, and not compared with others.
+- **Refit** (twice, byte-identical, every `--check` OK): iʿrāb model 2,502 weights over 85,805 rows, held-out 65.51 / 80.75; bāb model unchanged (62.24 ± 0.74); figure model
+  top-3 21.4 % (F1 9.7, majority 20.4); drills 9,217 rows.
+- **Gates (2026-12-22, this tree).** `bash tools/local_gate.sh --quick` OK; `python3 tools/build_prototype.py` no drift; `python3 tools/inventory.py --check` «nothing is lost».
+  **The near-whole suite** (`SMOKE_ONLY='^(?!v369-vowel|v371-R roles|v372-H roles)' … smoke_shards.py`, one hold of the lock; shards 943 s, speed pass 528 s): **731 checks,
+  731 PASS, 0 FAIL**; the three «ran in no process» are the locked checks the pattern leaves out. v327 kāna (e9410239), v332, v368-V and the figure model → PASS; every
+  speed check PASS (v367 A/B against 83abe63e: clickPaint ×1.02, first ×1.07, firstWorst ×1.04; v358 unit ×1.10; v362 ×0.67–1.00).
