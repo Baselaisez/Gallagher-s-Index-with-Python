@@ -79,6 +79,29 @@ class TestOnThePagesRecord(unittest.TestCase):
         self.assertEqual(sorted(o.compare()), sorted(["endV", "zarf"] + (["nn"] if self.lx.lookup("عِنْدَهُ") else [])))
         self.assertNotIn("zarf", TwinTokenOracle({"office": "raf"}, row, self.lx, ZarfReader()))   # a particle's record holds no ẓarf: none is asked
 
+    def test_the_checker_on_the_gates_and_the_lexicons_twins(self):
+        """The Qawāʿid checker's record (fixtures/qawaid_page.jsonl) audited with qawaid.GateEngines: the reading gates and the lexicon answered
+        by their twins — the ledger is the page's, and the record's gate and lexicon answers are never read."""
+        from qissa_core.core_grammar.nahw.case import CaseEngine, Laws
+        from qissa_core.core_grammar.nahw.oracle import RecordedOracle
+        from qissa_core.core_grammar.nahw.qawaid import GateEngines, QawaidChecker, RecordedEngines, sentence_of
+        from qissa_core.core_grammar.nahw.sign import SignClassifier
+        with open(os.path.join(os.path.dirname(__file__), "fixtures", "qawaid_page.jsonl"), encoding="utf-8") as fh:
+            lines = [json.loads(ln) for ln in fh]
+        laws = Laws(frozenset(lines[0]["MABNI"]), frozenset(lines[0]["JARR"]))
+        case, sign, checker, asked, n = CaseEngine(laws), SignClassifier(laws.mabni), QawaidChecker(), {}, 0
+        for r in lines[1:]:
+            rec = RecordedEngines(r, laws, case, sign)
+            eng = GateEngines(rec, r["rows"], LexiconGateOracle(RecordedOracle((r.get("log") or {}).get("gate")), self.lx), lexicon=self.lx)
+            mine = checker.audit(sentence_of(r), eng).as_page()
+            self.assertEqual([(c.get("rule"), c.get("i"), bool(c.get("ok")), c.get("excused")) for c in mine],
+                             [(c.get("rule"), c.get("i"), bool(c.get("ok")), c.get("excused")) for c in r["audit"]["checks"]], r["text"])
+            for k, v in rec.asked.items():
+                asked[k] = asked.get(k, 0) + v
+            n += len(mine)
+        self.assertGreaterEqual(n, 200)
+        self.assertFalse({"chain", "notChain", "zarf", "shart", "mshart", "taqdim", "nida", "nasikh", "nn", "nidx"} & set(asked), asked)
+
 
 class TestTheIndexRules(unittest.TestCase):
     def test_a_verb_answers_from_its_paradigm(self):

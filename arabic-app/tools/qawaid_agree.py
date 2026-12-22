@@ -21,6 +21,9 @@ lines before the review; the extra checks' lines; the review's answer for each a
 ``--write-tables`` rewrites qissa_core/core_grammar/nahw/qawaid/page_tables.py from the dump's head (the page's own tables).
 ``--fixture`` writes the unit tests' record (qissa_core/tests/fixtures/qawaid_page.jsonl) from a dump made with --seeds-only.
 ``--no-compat`` audits with QawaidChecker(page_compat=False) and reports where that changes a verdict (it is expected to differ).
+``--gates`` (v373-TWIN) audits with ``qawaid.GateEngines``: the six reading gates answered by their twins (nahw/idafa, shart, taqdim, nida,
+nasikh, zarf) on the four outside answers the dump records under ``log.gate``, and the lexicon by its twin (nahw/noun_lexicon.py) — the record's
+chain / notChain / zarf / shart / mshart / taqdim / nida / nasikh / nn / nidx answers are then never read (``asked`` shows what was).
 """
 import json, os, pprint, sys
 
@@ -87,7 +90,19 @@ def bump(d, k, n=1):
     d[k] = d.get(k, 0) + n
 
 
-def compare(lines, compat=True, fa=None):
+def gate_twins():
+    """(v373-TWIN) --gates: the reading gates and the lexicon answered by their twins (qawaid.GateEngines over the record)."""
+    import importlib.util
+    from qissa_core.core_grammar.nahw.istilah import Istilah
+    from qissa_core.core_grammar.nahw.noun_lexicon import NounLexicon
+    spec = importlib.util.spec_from_file_location("build_prototype", os.path.join(APP, "tools", "build_prototype.py"))
+    bp = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bp)
+    tr = bp.load_irab_tr()
+    return NounLexicon.from_stories([bp.build_story(p, tr) for p in bp.discover()], Istilah.load())
+
+
+def compare(lines, compat=True, fa=None, lexicon=None):
     from qissa_core.core_grammar.nahw.case import CaseEngine, Laws
     from qissa_core.core_grammar.nahw.sign import SignClassifier
     from qissa_core.core_grammar.nahw.qawaid import OracleMiss, QawaidChecker, RecordedEngines, Registry, sentence_of
@@ -135,6 +150,13 @@ def compare(lines, compat=True, fa=None):
             out["rewritten_list"].append({"id": d["id"], "rows": R.get("rows"), "was": R.get("was"), "now": [{"w": d["rows"][i].get("w"), "kind": d["rows"][i].get("kind")} for i in R.get("rows") or []],
                                           "first_ledger_same": first == page})
         sentence, eng = sentence_of(d), RecordedEngines(d, laws, case, sign)
+        rec_eng, gorc = eng, None
+        if lexicon is not None:
+            from qissa_core.core_grammar.nahw.lexicon_oracle import LexiconGateOracle
+            from qissa_core.core_grammar.nahw.oracle import RecordedOracle
+            from qissa_core.core_grammar.nahw.qawaid import GateEngines
+            gorc = RecordedOracle((d.get("log") or {}).get("gate"))
+            eng = GateEngines(rec_eng, d["rows"], LexiconGateOracle(gorc, lexicon), lexicon=lexicon)
         # the twins under the audit, on these rows: the claim against the page's own, the checker's word test against the page's
         for i, pc in enumerate(d["claims"]):
             out["claims"]["n"] += 1
@@ -166,11 +188,14 @@ def compare(lines, compat=True, fa=None):
                 out["first"].append({"id": d["id"], "text": d.get("text"), "oracle_miss": str(e)})
             continue
         out["swallowed"] += len(checker.swallowed) - n_sw
-        for k, v in eng.asked.items():
+        for k, v in rec_eng.asked.items():
             bump(out["asked"], k, v)
-        out["sign"]["n"] += eng.asked.get("sign", 0)
-        out["sign"]["differ"] += len(eng.sign_differs)
-        out["sign"]["first"].extend(eng.sign_differs[:max(0, 5 - len(out["sign"]["first"]))])
+        if gorc is not None:
+            for k, v in gorc.asked.items():
+                bump(out["asked"], "gate " + k, v)
+        out["sign"]["n"] += rec_eng.asked.get("sign", 0)
+        out["sign"]["differ"] += len(rec_eng.sign_differs)
+        out["sign"]["first"].extend(rec_eng.sign_differs[:max(0, 5 - len(out["sign"]["first"]))])
         out["lines"] += len(page)
         # the families
         F = out["family"]
@@ -251,9 +276,13 @@ def main():
         write_fixture(args[0], args[k + 1])
         print("wrote", args[k + 1])
         return
+    lexicon = None
+    if "--gates" in args:
+        args.remove("--gates")
+        lexicon = gate_twins()
     src = open(args[0], encoding="utf-8") if args and args[0] != "-" else sys.stdin
     fa = [] if fa_out else None
-    res = compare(src, compat, fa)
+    res = compare(src, compat, fa, lexicon)
     if fa_out:
         with open(fa_out, "w", encoding="utf-8") as fh:
             json.dump(fa, fh, ensure_ascii=False, indent=0)

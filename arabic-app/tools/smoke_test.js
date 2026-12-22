@@ -26393,8 +26393,17 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     // every 4th shelf sentence also as a WRONG sentence (one mark turned: the alarms and the excuses at work); SMOKE_Q371_FULL=1 turns every one
     await QP.dump(page, tmp, { probes: QP.PROBES(), perturb: process.env.SMOKE_Q371_FULL ? 1 : 4 });
     const py = require('node:child_process').spawnSync('python3', ['tools/qawaid_agree.py', tmp], { cwd: path.resolve(__dirname, '..'), encoding: 'utf8', maxBuffer: 1 << 26 });
+    /* (v373-TWIN) the same audit once more with qawaid.GateEngines: the six reading gates answered by their twins on the four outside answers the
+       dump records under log.gate, and the lexicon (nounFromCorpus, nounIndex().has) by its twin — the record's gate and lexicon answers never read */
+    const pyG = require('node:child_process').spawnSync('python3', ['tools/qawaid_agree.py', tmp, '--gates'], { cwd: path.resolve(__dirname, '..'), encoding: 'utf8', maxBuffer: 1 << 26 });
     try { if (!process.env.SMOKE_TRACE) fs.unlinkSync(tmp); } catch (e) {}
     if (py.status !== 0) throw new Error('tools/qawaid_agree.py: ' + (py.stderr || '').slice(-400));
+    if (pyG.status !== 0) throw new Error('tools/qawaid_agree.py --gates: ' + (pyG.stderr || '').slice(-400));
+    { const RG = JSON.parse(pyG.stdout), A = RG.asked || {}, read = ['chain', 'notChain', 'zarf', 'shart', 'mshart', 'taqdim', 'nida', 'nasikh', 'nn', 'nidx'].filter(k => A[k]);
+      console.log(`      with the gates' and the lexicon's twins (--gates): ${RG.sentences} sentences, ${RG.lines} lines: differ ${RG.differ} (questions the page never asked ${RG.oracle_miss}); still read from the record ${JSON.stringify(A)}`);
+      // measured 2026-12-22 (v373-TWIN): 10,510 sentences, 52,553 lines, 0 differ, 0 questions never asked; the record read only for pure 989, alone 710, sign 804,
+      // lex 94, art 6, lazim 2, doer 1 and the gates' four outside answers (fj 61,747 · fc 1,625 · tam 176 · sifa 7)
+      if (RG.differ > 0 || RG.oracle_miss > 0 || RG.page_err > 0 || read.length || RG.lines !== JSON.parse(py.stdout).lines) throw new Error('the checker on the gates\' twins: ' + JSON.stringify([RG.differ, RG.oracle_miss, read, RG.first.slice(0, 2)]).slice(0, 1200)); }
     const R = JSON.parse(py.stdout), F = R.family, fam = Object.keys(F).map(k => k + ' ' + F[k].n + (F[k].differ ? ' (' + F[k].differ + ' differ)' : '')).join(', ');
     console.log(`      ${R.sentences} sentences (shelf ${R.shelf}, seeds ${R.seeds}, controls ${R.controls}, probes ${R.probes}, wrong sentences made from the shelf ${R.perturbed}), ${R.lines} ledger lines: differ ${R.differ} (page errors ${R.page_err}, questions the page never asked ${R.oracle_miss}); by family: ${fam}`);
     console.log(`      alarms ${R.alarms}, excuses used ${R.excused} (${Object.keys(R.excuses_used).length} of 51 excuses); seeds caught ${R.seeds_caught} / ${R.seeds}, controls silent ${R.controls_silent} / ${R.controls}; the shelf's false alarms ${R.shelf_alarms} in ${R.shelf_alarm_sentences} of ${R.shelf} sentences ${JSON.stringify(R.shelf_by_rule)}; the twins under the audit: claim ${R.claims.differ} / ${R.claims.n} differ, sign class ${R.sign.differ} / ${R.sign.n}, the fused jarr letter ${R.fused.differ} / ${R.fused.n}; rows an engine rewrote under the audit: ${R.rewritten} (the first ledger other than the settled one: ${R.rewritten_changed})`);
