@@ -1,0 +1,205 @@
+# -*- coding: utf-8 -*-
+"""(v374-ML) THE SENTENCE EXAM: the owner's new, unused sentences (a csv: id, alan, harekeli, harekesiz, …), read once a release candidate.
+They were written by an AI assistant and their vowels are not known to be checked: «new and unused», not «gold».
+This file prints TOTALS ONLY: no word, no id; an error is its type and line. The page tool's outputs hold words, so they stay in --out.
+
+  python3 sinav.py models --csv X.csv --readers NAME=RUN@WORK,… --base BASE --root ROOT [--alternates A.json] [--force-rerun]
+        the models ALONE (the notebook final_test.ipynb and our side): bars chosen before the csv is opened, one read, then totals
+  python3 sinav.py all --csv X.csv --alternates A.json --pages NAME=PAGE[:off],… --readers … --base BASE --root ROOT --log RUNS.log --go
+        our side: every page and every model in ONE pass; refused when the log already names this csv's sha256
+  python3 sinav.py check --rows ROWS.json …     the comparison below against the page tool's own stored verdicts (never on the exam)
+
+COMPARISON = tools/eval_locked_vowel.js (norm, ending, liaison, lightEnd), ported: `check` proves it word by word. An alternate (A.json:
+{id: {word: [second forms]}}; «word» = the vowelled or bare word, or its place, --alt-base 0|1) counts as the gold does. CERTAIN: a page's
+own tier; a model's word whose smallest letter probability reaches its bar (ft_final_test.thresholds: 99.5 % on its selection rows).
+INTERVALS: sentence bootstrap, 10,000 draws, seed 374; the difference to the first page is paired. With ~519 words an interval is about
++-4 points: no conclusion is drawn from less than that.
+"""
+import argparse, collections, csv, hashlib, json, os, pathlib, random, re, subprocess, sys, time, unicodedata
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+PUNCT = "[«»،.:!؟؛\"()\\[\\]{}]"
+nfc = lambda s: unicodedata.normalize("NFC", str(s or ""))
+KNOWN = {"fiqh": "fiqh", "fıkıh": "fiqh", "fikih": "fiqh", "fıkıh metni": "fiqh", "günlük": "everyday", "gunluk": "everyday", "everyday": "everyday"}
+
+
+def norm(w):
+    s = re.sub("[ۖ-ۭٓ]", "", re.sub(PUNCT, "", nfc(w).replace("ـ", "")))
+    s = re.sub("إ(?![ً-ِ])", "إِ", s)
+    s = s.replace("اً", "ًا").replace("ىً", "ًى")
+    s = re.sub("([ء-ي])اَ", "\\1َا", s); s = re.sub("([ء-ي])[ىي]ِ(?![ء-ي])", "\\1ِي", s); s = re.sub("([ء-ي])وُ(?![ء-يً-ّ])", "\\1ُو", s)
+    s = re.sub("([ء-ي])ا", lambda m: m.group(0) if (m.group(1) == "و" and m.start() + 2 == len(m.string)) or m.group(1) == "ا" else m.group(1) + "َا", s)
+    s = re.sub("([ً-ْ])ا[َُِ]", "\\1ا", s); s = re.sub("^ا[َُِ](?=[ء-ي](?:[ً-ِ]?ّ|ْ|(?![ً-ْ])))", "ا", s)
+    s = re.sub("[أإآ]", "ا", s.replace("ٱ", "ا")).replace("ْ", "")
+    s = s.replace("ىٰ", "ى"); s = re.sub("َ?ٰ", "َ", s).replace("ََ", "َ").replace("ى", "ي")
+    return nfc(re.sub("^([ء-ي])([ً-ِ]?)ّ", "\\1\\2", s))
+
+
+def ending(w):
+    n = norm(w); m = re.search("(ً)(ّ?)([اي]?)$", n) or re.search("([ٌ-ِ])(ّ?)$", n)
+    return m.group(1) if m else ""
+
+
+raw = lambda w: re.sub("[«»،.:!؟؛\"()\\[\\]{}ـ]", "", nfc(w))
+no_end = lambda w: bool(re.search("(?:ْ|[ء-ي])$", raw(w)))
+light_end = lambda g: bool(re.search("[ء-هي]ا$", raw(g)))
+bare = lambda t: re.sub("[ً-ْٰـ]", "", nfc(t))
+words = lambda t: re.sub("[«»،.:!؟؛]", " ", nfc(t)).split()
+
+
+def liaison(g, o, nx):
+    if not re.match("[اٱ]", raw(nx)): return False
+    G, O = raw(g), raw(o); v = O if no_end(G) and not no_end(O) else G if no_end(O) and not no_end(G) else ""
+    m = re.search("([َُِ])$", v)
+    if not m: return False
+    bl = re.sub("[ً-ْٰ]", "", v)
+    if m.group(1) == "َ" and not re.match("^[وف]?من$", bl): return False
+    if m.group(1) == "ُ" and not re.search("(?:هم|كم|تم)$", bl): return False
+    return re.sub("[َُِ]$", "", norm(G)) == re.sub("[َُِ]$", "", norm(O))
+
+
+def judge(g, o, nx=None):
+    """→ (whole word right, ending right or None where the gold writes none)"""
+    lia = norm(g) != norm(o) and nx is not None and liaison(g, o, nx); eg = ending(g)
+    return norm(g) == norm(o) or lia, (lia or ending(o) == eg) if eg else None
+
+
+def load(path, alt, base):
+    with open(path, encoding="utf-8-sig", newline="") as f: R = [{"id": r["id"], "g": r["alan"], "w": words(r["harekeli"])} for r in csv.DictReader(f)]
+    A = json.loads(pathlib.Path(alt).read_text(encoding="utf-8")) if alt else {}; ids = {str(r["id"]) for r in R}; lost = sum(len(v) for k, v in A.items() if k not in ids and not k.startswith("_")); n = 0
+    names = {}
+    for r in R:
+        r["alt"] = [[] for _ in r["w"]]; r["g"] = names.setdefault(r["g"], KNOWN.get(str(r["g"]).strip().lower(), "group %d" % (len(names) + 1)))
+        for k, forms in (A.get(str(r["id"])) or {}).items():
+            at = [int(k) - base] if re.fullmatch("[0-9]+", k) else ([i for i, x in enumerate(r["w"]) if norm(x) == norm(k)] or [i for i, x in enumerate(r["w"]) if bare(x) == bare(k)])
+            if not at or not 0 <= at[0] < len(r["w"]): lost += 1; continue
+            for i in at: r["alt"][i] += [forms] if isinstance(forms, str) else list(forms)
+            n += 1
+    if lost: raise SystemExit("REFUSED: %d alternates have no word in the file (check --alt-base); nothing was scored" % lost)
+    print("exam: %d sentences, %d words, %d words with a second accepted form" % (len(R), sum(len(r["w"]) for r in R), n)); return R
+
+
+def table(R, systems):
+    """systems = {name: {id: [(form, certain?)]}} → per sentence counts → totals with intervals; the first system is the paired reference"""
+    cell = {}; missing = {}
+    for name, out in systems.items():
+        for r in R:
+            c = collections.Counter(); o = out.get(str(r["id"])); W = r["w"]
+            if o is None or len(o) != len(W): missing[name] = missing.get(name, 0) + 1; o = [("", False)] * len(W)
+            for i, (form, sure) in enumerate(o):
+                if light_end(W[i]): continue
+                nx = W[i + 1] if i + 1 < len(W) else None; ok, e = judge(W[i], form, nx)
+                for a in r["alt"][i]:
+                    ok2, e2 = judge(a, form, nx)
+                    if ok2: ok = True; e = e if e is None else True
+                c["n"] += 1; c["ok"] += ok; c["c"] += bool(sure); c["cw"] += bool(sure) and not ok
+                if e is not None: c["en"] += 1; c["e"] += e
+            cell[name, str(r["id"])] = c
+    res = {}; first = next(iter(systems))
+    for g in ["all"] + sorted({r["g"] for r in R}):
+        I = [str(r["id"]) for r in R if g in ("all", r["g"])]; rnd = random.Random(374); draws = [rnd.choices(range(len(I)), k=len(I)) for _ in range(10000)]
+        def ci(name, a, b, ref=None):
+            v = [(cell[name, i][a] - (cell[ref, i][a] if ref else 0), cell[name, i][b]) for i in I]; d = []
+            for q in draws: y = sum(v[j][1] for j in q); d.append(100.0 * sum(v[j][0] for j in q) / y if y else 0.0)
+            d.sort(); return [round(d[250], 2), round(d[9749], 2)]
+        for name in systems:
+            s = sum((cell[name, i] for i in I), collections.Counter()); p = lambda a, b: round(100.0 * s[a] / s[b], 2) if s[b] else None
+            res.setdefault(g, {})[name] = {"sentences": len(I), "words": s["n"], "word": p("ok", "n"), "word_ci": ci(name, "ok", "n"), "ending": p("e", "en"), "ending_ci": ci(name, "e", "en"), "endings": s["en"],
+                                           "certain": s["c"], "certain_wrong": s["cw"], "word_minus_first_ci": None if name == first else ci(name, "ok", "n", first)}
+    for g, d in res.items():
+        print("\n%s: %d sentences, %d words" % (g, d[first]["sentences"], d[first]["words"])); print("  %-12s %-24s %-24s %-14s %s" % ("", "whole word", "ending", "certain wrong", "word, difference to %s" % first))
+        for name, x in d.items(): print("  %-12s %6.2f [%5.2f, %5.2f]    %6.2f [%5.2f, %5.2f]    %3d / %-6d  %s" % (name, x["word"], *x["word_ci"], x["ending"] or 0, *x["ending_ci"], x["certain_wrong"], x["certain"],
+            "" if name == first else "%+.2f [%+.2f, %+.2f]" % (x["word"] - d[first]["word"], *x["word_minus_first_ci"])))
+    if missing: print("  sentences with no aligned answer (counted wrong): %s" % missing)
+    print("\nAn interval here is about +-4 points: a smaller difference is no finding."); return {"totals": res, "missing": missing}
+
+
+def model_forms(R, readers, work, base, out, q):
+    """the models alone: bars first (from their selection rows), then the predictions → {name: {id: [(form, certain)]}}"""
+    import ft_final_test as FT, ft_calib as K
+    marks = {"-": "", "a": "َ", "u": "ُ", "i": "ِ", "o": "ْ", "an": "ً", "un": "ٌ", "in": "ٍ", "e": "ٰ", "ae": "َٰ"}
+    def mark(c): return "ّ" + marks[{"": "-"}.get(c[1:], c[1:])] if c[0] == "S" else marks[c]
+    rows = pathlib.Path(out) / "exam_rows.jsonl"; rows.write_text("".join(json.dumps({"id": str(r["id"]), "source": "owner-test", "split": "test", "words": [bare(w) for w in r["w"]]}, ensure_ascii=False) + "\n" for r in R), encoding="utf-8"); res = {}
+    for name, run in readers.items():
+        p = pathlib.Path(out) / ("pred_%s.jsonl" % name)
+        run_quiet([sys.executable, str(HERE / "ft_train.py"), "predict", "--work", work or ".", "--base", base, "--run", run, "--rows", str(rows), "--out", str(p), "--final-test"], p.with_suffix(".log")); T = K.load_T(run); d = {}
+        for x in FT.read_jsonl(p):
+            x = K.calibrate_row(x, T); W = next(r["w"] for r in R if str(r["id"]) == x["id"]); o = []
+            for w, pr in zip(W, x["diac"]):
+                form = ""; lo = 1.0
+                for j, ch in enumerate(bare(w)):
+                    if not pr or j >= len(pr) or not pr[j]: lo = 0.0; form += ch; continue
+                    kp = FT.key_probs(pr[j]); k = FT.argmax(kp); lo = min(lo, kp[k]); form += ch + mark(FT.LAB["diac"][k])
+                o.append((nfc(form), q[name] is not None and lo >= q[name]))
+            d[x["id"]] = o
+        res[name] = d
+    rows.unlink(); return res
+
+
+def run_quiet(cmd, log, env=None):
+    with open(log, "w") as f: p = subprocess.run(cmd, stdout=f, stderr=subprocess.STDOUT, env=env)
+    if p.returncode: raise SystemExit("a step stopped (code %d); its log stays in the exam's own folder" % p.returncode)
+
+
+def readers_of(s, work):
+    """NAME=RUN[@WORK] → runs, and each model's certain bar for a whole word, chosen on WORK/dev.jsonl before the exam is opened"""
+    import ft_final_test as FT, ft_calib as K
+    runs = {}; q = {}
+    for x in (s or "").split(","):
+        if not x: continue
+        k, v = x.split("=", 1); runs[k], _, w = v.partition("@"); q[k] = FT.thresholds(FT.read_jsonl(pathlib.Path(w or work) / "dev.jsonl"), FT.read_jsonl(pathlib.Path(runs[k]) / "pred_dev.jsonl"), K.load_T(runs[k]))["word"]["threshold"]
+    return runs, q
+def sha(p): return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
+
+
+def cmd_models(A):
+    root = pathlib.Path(A.root); root.mkdir(parents=True, exist_ok=True); done = root / "final_test_DONE"; stamp = lambda: time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    if done.exists() and not A.force_rerun: raise SystemExit("REFUSED / REDDEDİLDİ: the exam was already read (final_test_DONE). A second read is not a test.")
+    runs, q = readers_of(A.readers, A.work); fz = {"readers": {k: {"model.pt": sha(pathlib.Path(v) / "model.pt"), "certain_bar": q[k]} for k, v in runs.items()}, "exam_sha256": sha(A.csv), "made": stamp(), "reads_before": 1 if done.exists() else 0}
+    (root / "final_test_freeze.json").write_text(json.dumps(fz, indent=1)); print("frozen before the exam is opened:", {k: v["certain_bar"] for k, v in fz["readers"].items()})
+    R = load(A.csv, A.alternates, A.alt_base); tmp = root / "exam_tmp"; tmp.mkdir(exist_ok=True); res = table(R, model_forms(R, runs, A.work, A.base, tmp, q))
+    for p in tmp.iterdir(): p.unlink()
+    tmp.rmdir(); (root / "final_test.json").write_text(json.dumps(dict(res, freeze=fz), indent=1)); done.write_text(stamp())
+
+
+def cmd_all(A):
+    log = pathlib.Path(A.log); root = pathlib.Path(A.root); h = sha(A.csv)
+    if not A.go: raise SystemExit("REFUSED: --go is given only after the coordinator's word")
+    if log.exists() and h in log.read_text(encoding="utf-8"): raise SystemExit("REFUSED: the log already names this exam: it is read once a release candidate")
+    pages = dict(x.split("=", 1) for x in A.pages.split(",") if x); runs, q = readers_of(A.readers, A.work); root.mkdir(parents=True, exist_ok=True)
+    head = {"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "exam_sha256": h, "scorer": sha(__file__), "pages": {k: sha(v.split(":")[0]) for k, v in pages.items()}, "models": {k: sha(pathlib.Path(v) / "model.pt") for k, v in runs.items()}, "bars": q}
+    with open(log, "a", encoding="utf-8") as f: f.write("START " + json.dumps(head) + "\n")
+    R = load(A.csv, A.alternates, A.alt_base); rows = root / "exam.jsonl"; sysm = {}
+    rows.write_text("".join(json.dumps({"id": str(r["id"]), "genre": r["g"], "text": " ".join(r["w"]), "code": "2" * len(r["w"])}, ensure_ascii=False) + "\n" for r in R), encoding="utf-8")
+    for name, pg in pages.items():
+        file, _, mode = pg.partition(":"); o = root / (name + ".rows.json")
+        run_quiet(["node", str(HERE.parent / "eval_locked_vowel.js"), "--file", str(rows), "--no-jumla", "--rows", str(o), "--json", str(root / (name + ".json"))], root / (name + ".log"), dict(os.environ, READER=file, QISSA_T369=mode or "on"))
+        sysm[name] = {str(r["id"]): [(w["o"], w["t"] == "certain") for w in r["w"]] for r in json.loads(o.read_text(encoding="utf-8"))}
+    sysm.update(model_forms(R, runs, A.work, A.base, root, q)); res = table(R, sysm); (root / "totals.json").write_text(json.dumps(dict(res, head=head), indent=1))
+    with open(log, "a", encoding="utf-8") as f: f.write("DONE " + json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "exam_sha256": h, "totals": res}) + "\n")
+
+
+def cmd_check(A):
+    c = collections.Counter()
+    for f in A.rows:
+        for r in json.loads(pathlib.Path(f).read_text(encoding="utf-8")):
+            W = r["w"]
+            for i, x in enumerate(W):
+                if not x or "g" not in x: continue
+                ok, e = judge(x["g"], x["o"], W[i + 1]["g"] if i + 1 < len(W) and W[i + 1] else None); c["words"] += 1; c["word verdict differs"] += ok != x["ok"]; c["ending verdict differs"] += (-1 if e is None else int(e)) != x["e"]
+    print(dict(c)); sys.exit(1 if c["word verdict differs"] or c["ending verdict differs"] else 0)
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest="cmd", required=True)
+    for n in ("models", "all"):
+        p = sub.add_parser(n); p.add_argument("--csv", required=True); p.add_argument("--readers", default=""); p.add_argument("--base", default=""); p.add_argument("--work", default=""); p.add_argument("--root", required=True)
+        p.add_argument("--alternates", default=""); p.add_argument("--alt-base", type=int, default=0); p.add_argument("--force-rerun", action="store_true"); p.add_argument("--pages", default=""); p.add_argument("--log", default=""); p.add_argument("--go", action="store_true")
+    k = sub.add_parser("check"); k.add_argument("--rows", nargs="+", required=True); A = ap.parse_args()
+    try: {"models": cmd_models, "all": cmd_all, "check": cmd_check}[A.cmd](A)
+    except SystemExit: raise
+    except BaseException as e:   # never a traceback: it could show a sentence
+        t = e.__traceback__
+        while t.tb_next: t = t.tb_next
+        print("stopped: %s at line %d of %s" % (type(e).__name__, t.tb_lineno, os.path.basename(t.tb_frame.f_code.co_filename))); sys.exit(1)

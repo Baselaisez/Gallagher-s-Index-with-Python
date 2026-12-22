@@ -104,3 +104,13 @@ girer. Sonra `ft_eval.py dev` modeli motorlarla karşılaştırır ve yeni TEST 
 
 `teach_v2`'nin harekesiz metni klasik kitaplardır (müellifler h. 1300'den önce vefat etmiş); bütün harekeler silinmiştir. Kitaplar harekeli bir
 Şamile dökümünden seçildi, ama bu dosyada yalnız harfler vardır: hiçbir muhakkikin harekesi taşınmaz.
+
+## Round 3 (v374): `round3.ipynb`
+
+One notebook and one bundle, `qissa_round3_v374.zip` (made by `tools/ml/ft_round3.py build`; its docstring holds the reasons and the rule).
+It trains a teacher that has never seen the selection set, a 6-layer student for 30,000 steps, and the same student for 7,000 steps as the
+control. Estimate from round 2's logs on a T4: teacher about 15 min, long student about 65 min, control about 15 min, the rest about 10–20 min.
+The base model kept in Drive by round 2 is used again. Send back `qissa_round3_students_v374.zip` and `qissa_round3_teacher_v374.zip`.
+
+**Türkçe.** `qissa_round3_v374.zip` dosyasını Drive'da `MyDrive/qissa_ft_v372/` klasörüne koyun, `round3.ipynb` defterini T4 GPU ile açın ve
+Tümünü çalıştır'a basın. Oturum koparsa yine Tümünü çalıştır'a basın. Sonunda yazılan iki zip dosyasını gönderin.
