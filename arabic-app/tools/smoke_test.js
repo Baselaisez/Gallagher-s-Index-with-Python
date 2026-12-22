@@ -24671,7 +24671,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       for (const st of STORIES) for (const ch of st.chapters) for (const sn of ch.sentences || []) { const T = sn.tokens || [];
         if (!T.some(t => t.pos === 'verb')) continue;
         let rows; try { rows = SentenceAnalyzer.analyze(T.map(t => t.s.full).join(' ')); } catch (e) { continue; } if (!rows || rows.length !== T.length) continue;
-        rows.forEach((x, i) => { if (!(x.kind || '').startsWith('verb')) return; const a = S((T[i].irab || {}).ar), am = /بأن مضمرة|بان مضمرة/.test(a);
+        rows.forEach((x, i) => { if (!(x.kind || '').startsWith('verb')) return; const a = S((T[i].irab || {}).ar), am = /ب[أا]ن (?:ال)?مضمرة/.test(a);   /* (v373-INT) «مَنْصُوبٌ بِأَنِ الْمُضْمَرَةِ بَعْدَ «حَتَّى»» names it as well (the Ṭabaqāt's, al-Nadwī's and the Ḥayāt's lines): counted as agreeing, not as an extra */
           let ln = ''; try { ln = (Murib.line(rows, i) || {}).ar || ''; } catch (e) {} const em = /مُضْمَرَةٍ/.test(ln);
           if (am) auth++; if (am && em) { agree++; const ra = rul(a), re = rul(ln); if (ra && ra !== re) { rdis++; list.push(st.id + ':' + ch.n + ':' + sn.id + ':' + i); } } if (em && !am) extra++; }); }
       return { c, auth, agree, extra, rdis, list };
@@ -24682,7 +24682,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (!has(c.juhud, 'وُجُوبًا بَعْدَ لَامِ الْجُحُودِ') || !has(c.juhud2, 'وُجُوبًا بَعْدَ لَامِ الْجُحُودِ')) throw new Error('after the lām of denial: ' + J([c.juhud, c.juhud2]));
     if (!has(c.fa, 'وُجُوبًا بَعْدَ فَاءِ السَّبَبِيَّةِ') || !has(c.waw, 'وُجُوبًا بَعْدَ وَاوِ الْمَعِيَّةِ') || !has(c.aw, 'وُجُوبًا بَعْدَ «أَوْ»')) throw new Error('after the fāʾ, the wāw, أَوْ: ' + J([c.fa, c.waw, c.aw]));
     if (/مُضْمَرَة/.test(c.raf) || !/مَرْفُوعٌ/.test(c.raf) || /مُضْمَرَة/.test(c.atf) || /مُضْمَرَة/.test(c.nahy)) throw new Error('the controls name no hidden أَنْ: ' + J([c.raf, c.atf, c.nahy]));
-    if (r.agree < 129 || r.rdis > 0 || r.extra > 31) throw new Error('against the authored lines: ' + J({ auth: r.auth, agree: r.agree, extra: r.extra, rdis: r.rdis, list: r.list }));
+    if (r.agree < 129 || r.rdis > 0 || r.extra > 27) throw new Error('against the authored lines: ' + J({ auth: r.auth, agree: r.agree, extra: r.extra, rdis: r.rdis, list: r.list }));
   });
   await check('v328 — a ẓarf with an attached pronoun is a ẓarf (Shudhūr R104; triage I-11, Murib.zarfPron328): أَمَامَكَ، بَيْنِي، خَلْفَهُ are «ظَرْفُ مَكَانٍ مَنْصُوبٌ …، وَهُوَ مُضَافٌ، وَ… ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ جَرٍّ مُضَافٌ إِلَيْهِ» with what each hangs on, بَيْنِي by the fatḥa the yāʾ hides; أَمَامُكَ وَاسِعٌ (ḍamma) and مِنْ عِنْدِهِ (majrūr) are not; against the authored lines ≥ 400 of the ẓarf + pronoun tokens the authors call a ẓarf are one, and no more than 6 called something else', async () => {
     const J = JSON.stringify;
@@ -27090,10 +27090,12 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
   });
   await check('v373-RULE — the fed ledgers: every rule record of al-Raḍī\'s Sharḥ al-Shāfiya and of the Turkish Kāfiya digest is its source\'s own words at its line, every status has its ground, and every probe marked «ok» passes again on the page', async () => {
     const root = path.resolve(__dirname, '..'), RUN = require('./ledger/rule_prove.js'), aq0 = fs.readFileSync(path.join(__dirname, 'ledger/aqil_probe.js'), 'utf8'), aq = aq0.slice(aq0.indexOf('(probes)')), sarf = require('./ledger/sarf_probe_eval.js');
-    for (const [b, rules, okMin] of [['radi_shafiya', 4000, 30], ['kafiya_digest_tr', 160, 38]]) {
+    /* (v373-INT) al-Raḍī's ledger fed again with the last cutter (a bare «الأوّل / الثاني» opens no statement): 5,156 statements / 4,166 rules → 4,873 / 3,932, and the rule
+       records hold MORE of his text, 565,570 → 567,249 letters (4,099 of the 4,166 old records open inside a new one): pieces joined, not rules lost. So the floor counts the letters too */
+    for (const [b, rules, okMin, letters] of [['radi_shafiya', 3930, 35, 567000], ['kafiya_digest_tr', 160, 38, 0]]) {
       const d = JSON.parse(fs.readFileSync(path.join(root, 'content/rules/coverage_' + b + '.json'), 'utf8')), W = x => x.replace(/[^ء-يa-zA-Zçğıöşü]+/g, ''), raw = fs.readFileSync(path.join(root, d.source_files[0]), 'utf8').split('\n').map(l => l.replace(/\s*\(\s*[٠-٩0-9]{1,3}\s*\)/g, '')), lines = raw.map(W);
       let own = true; const text = raw.map(l => { if (/^=== p\./.test(l)) { own = true; return ''; } if (/^--- hashiya ---/.test(l)) own = false; return own ? W(l) : ''; }).join('');   // the author's text, the editor's notes and the page heads out
-      const E = d.entries.filter(e => e.status !== 'raw'); if (E.length < rules) throw new Error(b + ': ' + E.length + ' rules');
+      const E = d.entries.filter(e => e.status !== 'raw'); if (E.length < rules) throw new Error(b + ': ' + E.length + ' rules'); { const held = E.reduce((n, e) => n + String(e.ar || '').replace(/[^ء-ي]/g, '').length, 0); if (held < letters) throw new Error(b + ': the rule records hold ' + held + ' letters < ' + letters); }
       const far = E.filter(e => { const s = W(e.ar); return !lines[e.line - 1].includes(s.slice(0, 2)) || !text.includes(s.slice(0, 160)); }); if (far.length) throw new Error(b + ': ' + far.length + ' not at their line: ' + far[0].id + ' «' + far[0].ar.slice(0, 60) + '»');
       const bad = E.filter(e => e.status === 'applied' && !(e.probes || []).some(p => p.ok) || e.status === 'open' && !(e.probes || []).some(p => !p.ok) || e.status === 'joined' && !e.joined || e.status === 'unprobed' && e.probes); if (bad.length) throw new Error(b + ': a status without its ground: ' + bad[0].id);
       const ok = E.flatMap(e => (e.probes || []).filter(p => p.ok).map(({ ok, got, silent, offered, ...p }) => p)); if (ok.length < okMin) throw new Error(b + ': ' + ok.length + ' passing probes');
@@ -27101,7 +27103,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
   });
   // <<< v373-RULE
   // >>> v373-INT (the merge's engine rules, each with its switch and what it must leave alone)
-  await check('v373-INT — the merge\'s engine rules: a feminine ordinal after a masculine verb that has its object stands for the verb\'s maṣdar («فَغَطَّنِي الثَّانِيَةَ», Ibn ʿAqīl l. 5582), the slid lām after every pronoun إِنَّ wears («إِنَّكَ لَتَصِلُ»), a jarr letter alone behind its joiner («وَبِ»), the lexicon\'s noun with the speaker\'s yāʾ after a verb is no command («عَرَفَتْ رُوحِي»), a participle the glossaries hold more often than the name keeps its key («رَافِعًا», page and Python twin), the elative and فَعُول of a root on wāw govern their jarr phrase without a guess, what is confirmed is an object («يُؤَكِّدُ أَنَّهُ»)', async () => {
+  await check('v373-INT — the merge\'s engine rules: a feminine ordinal after a masculine verb that has its object stands for the verb\'s maṣdar («فَغَطَّنِي الثَّانِيَةَ», Ibn ʿAqīl l. 5582), the slid lām after every pronoun إِنَّ wears («إِنَّكَ لَتَصِلُ»), a jarr letter alone behind its joiner («وَبِ»), the lexicon\'s noun with the speaker\'s yāʾ after a verb is no command («عَرَفَتْ رُوحِي»), a participle the glossaries hold more often than the name keeps its key («رَافِعًا», page and Python twin), the elative and فَعُول of a root on wāw govern their jarr phrase without a guess, what is confirmed is an object («يُؤَكِّدُ أَنَّهُ»), a verb whose root ends in nūn takes its vowel on it («أَنْ يَكُونَ» — no «بِالْحُرُوفِ»), the name after «ابْنَ عَمِّهَا» is the son\'s, «كَذَا فِي الْكَنْزِ» leaves its mubtadaʾ unsaid; a name spelt as a verb («مِنْ حَلَبَ»), «عَمُّ» the uncle, two verbs where two āyas meet («خَلَقَ ۝ خَلَقَ»), the doer\'s tāʾ before the taggers\' vote, the naʿt over a jarr phrase', async () => {
     const r = await page.evaluate(() => { const o = {}; const J = DabtEngine, dec = t => { const rows = SentenceAnalyzer.analyze(t); return (J.decide(rows).out || []).map(x => x ? x.rule + '/' + x.k : '-'); };
       const sw = (E, k, f) => { E[k] = true; try { return f(); } finally { E[k] = false; } };
       o.ord = [dec('فَغَطَّنِي الثَّانِيَة')[1], dec('جَاءَتْهُ الثَّانِيَة')[1], dec('ضَرَبَهُ الثَّانِي')[1], sw(J, 'offOrd373', () => dec('فَغَطَّنِي الثَّانِيَة')[1])];
@@ -27112,6 +27114,15 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       const nm = w => { const x = RootFinder.nounFromCorpus(w); return x ? (x.pos || '') + (x.verbal ? '!' : '') : ''; }; o.rafi = [nm('رَافِعًا'), nm('خَالِدٌ'), nm('مُحَمَّدٌ'), nm('سَعِيدٌ')];
       const T = TaalluqEngine, tq = (t, i) => { const v = T.of(SentenceAnalyzer.analyze(t), i); return v ? (v.word || v.kind) : ''; };
       o.taal = [tq('وَالْمُسْلِمُونَ أَقَلُّ عَدَدًا مِنْ عَدُوِّهِمْ', 3), tq('وَيَكُونُونَ لَكَ عَدُوًّا', 1), tq('أَوْ وَصْفًا رَافِعًا لِمُكْتَفًى بِهِ', 3), tq('عَرَفَتْ رُوحِي رُوحَكَ قَبْلَ أَنْ أَعْرِفَكَ', 3)];
+      o.name = [k('فِي مَوْضِعٍ قَرِيبٍ مِنْ حَلَبَ', 4), k('حَلَبَ الرَّاعِي الشَّاةَ', 0), k('وَكَانَ اسْمُ هٰذَا الرَّجُلِ آزَرَ', 4), sw(Analyze373, 'noName', () => k('وَكَانَ اسْمُ هٰذَا الرَّجُلِ آزَرَ', 4))];
+      o.amm = [k('أَنَسٌ عَمُّ زَيْدٍ', 1), k('عَمَّ يَتَسَاءَلُونَ', 0), sw(Analyze373, 'noAmm', () => k('أَنَسٌ عَمُّ زَيْدٍ', 1))];
+      o.two = [k('الَّذِي خَلَقَ خَلَقَ الْإِنْسَانَ مِنْ عَلَقٍ', 2), k('تَمُرُّ مَرَّ السَّحَابِ', 1), sw(SentenceAnalyzer, 'offMasdar373', () => k('الَّذِي خَلَقَ خَلَقَ الْإِنْسَانَ مِنْ عَلَقٍ', 2))];
+      o.ta = [k('إِلَّا مَا عَلِمْتُمْ وَذُقْتُمُ', 3), k('الْخَمْسِ كَلَمَسْتُ', 1), k('هٰذَا الْبَيْتُ', 1), k('لِي أُخْتُ', 1), sw(SentenceAnalyzer, 'offTa373', () => k('إِلَّا مَا عَلِمْتُمْ وَذُقْتُمُ', 3))];
+      o.chain = (() => { const f = () => { const rows = SentenceAnalyzer.analyze('أَنَّهُ الرَّجُلُ الْمُوَفَّقُ وَالْمُؤَيَّدُ مِنَ اللهِ الْمَرْضِيُّ'), x = J.decide(rows).out[6] || {}; return x.rule + '/' + x.k + '@' + x.head; }; return [f(), sw(J, 'offChain373', f)]; })();
+      const ln = (t, i) => (Murib.line(SentenceAnalyzer.analyze(t), i) || {}).ar || '';
+      o.nun = [ln('أَنْ يَكُونَ زَيْدٌ', 1), ln('فَرَأَتْ أَنْ تَسْتَعِينَ فِي ذٰلِكَ', 2), ln('هُمْ يَكُونُونَ', 1), sw(Nahw342Engine, 'offNun373', () => ln('أَنْ يَكُونَ زَيْدٌ', 1))].map(x => /بِالْحُرُوفِ/.test(x) ? 'huruf' : /ثُبُوتُ النُّونِ/.test(x) ? 'thubut' : /نَصْبِهِ الْفَتْحَةُ/.test(x) ? 'fatha' : x);
+      const CO = 'تَزُورُ ابْنَ عَمِّهَا وَرَقَةَ بْنَ نَوْفَلٍ', dc = t => dec(t).slice(-3, -1).join(' '); o.cousin = [dc(CO), dc('جَاءَ ابْنُ عَمِّهَا وَرَقَةُ بْنُ نَوْفَلٍ'), sw(J, 'offCousin373', () => dc(CO))];
+      const HT = t => HadhfEngine.table(t).items.map(x => x.seat).join(','); o.kadha = [HT('كَذَا فِي الْكَنْزِ'), HT('كَذَا فِي الْكِتَابِ جَاءَ زَيْدٌ')];
       const iv = InnaEngine.verdict(InnaEngine.rows('مَا يُؤَكِّدُ أَنَّهُ الرَّجُلُ الْمُوَفَّقُ'), 2); o.inna = iv && iv.hamza + '/' + iv.seat;
       return o; });
     const J = JSON.stringify, N = x => String(x).normalize('NFC'), bad = [];
@@ -27121,6 +27132,14 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (!/^noun/.test(r.ya[0]) || r.ya[1] !== 'verb' || r.ya[2] !== 'verb' || r.ya[3] !== 'verb') bad.push('the speaker\'s yāʾ: ' + J(r.ya));
     if (r.rafi[0] !== 'noun!' || r.rafi[1] !== 'propn' || r.rafi[2] !== 'propn') bad.push('the name and the participle: ' + J(r.rafi));
     if (J(r.taal.map(N)) !== J(['أَقَلُّ', 'عَدُوًّا', 'رَافِعًا', 'عَرَفَتْ'].map(N))) bad.push('taʿalluq: ' + J(r.taal));
+    if (!/^noun/.test(r.name[0]) || r.name[1] !== 'verb' || !/^noun/.test(r.name[2]) || r.name[3] !== 'verb') bad.push('the name spelt as a verb: ' + J(r.name));
+    if (r.amm[0] !== 'noun' || !/\/ma$/.test(r.amm[1]) || !/\/ma$/.test(r.amm[2])) bad.push('«عَمُّ»: ' + J(r.amm));
+    if (r.two[0] !== 'verb' || !/^noun/.test(r.two[1]) || !/^noun/.test(r.two[2])) bad.push('«خَلَقَ خَلَقَ»: ' + J(r.two));
+    if (r.ta[0] !== 'verb' || r.ta[1] !== 'verb' || !/^noun/.test(r.ta[2]) || !/^noun/.test(r.ta[3])) bad.push('the doer\'s tāʾ: ' + J(r.ta));
+    if (r.chain[0] !== 'nat/raf@1' || r.chain[1] === r.chain[0]) bad.push('the naʿt over a jarr phrase: ' + J(r.chain));
+    if (J(r.nun) !== J(['fatha', 'fatha', 'thubut', 'huruf'])) bad.push('the root\'s nūn: ' + J(r.nun));
+    if (r.cousin[0] !== 'badal/nasb nat/nasb' || r.cousin[1] !== 'badal/raf nat/raf' || r.cousin[2] === r.cousin[0]) bad.push('the cousin\'s name: ' + J(r.cousin));
+    if (J(r.kadha) !== J(['mubtadaWasf', ''])) bad.push('«كَذَا فِي»: ' + J(r.kadha));
     if (!/^fath\//.test(r.inna || '')) bad.push('«يُؤَكِّدُ أَنَّهُ»: ' + r.inna);
     if (bad.length) throw new Error(bad.join(' | '));
   });
