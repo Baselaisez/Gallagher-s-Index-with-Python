@@ -26522,7 +26522,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (R.seeds < 52 || R.seeds_caught !== R.seeds) throw new Error('seeds caught ' + R.seeds_caught + ' of ' + R.seeds + ': ' + JSON.stringify(R.seeds_missed));
     if (R.controls < 37 || R.controls_silent !== R.controls) throw new Error('controls silent ' + R.controls_silent + ' of ' + R.controls + ': ' + JSON.stringify(R.controls_loud));
     // (v372-INT, 2026-12-21) 45 / 8,139 → 43 / 8,270: the merged shelf after three rules (the written shadda of أَنَّ, kāna's past forms after لَمَّا, the maqṣūr behind its jarr letter), page and twin
-    const rq = rate371('the Qawāʿid checker\'s false alarms on the shelf', R.shelf_alarms, R.shelf, [43, 8270]); if (rq) throw new Error(rq + ' ' + JSON.stringify(R.shelf_by_rule));
+    const rq = rate371('the Qawāʿid checker\'s false alarms on the shelf', R.shelf_alarms, R.shelf, [43, 8347]); /* (v373-INT) 43 / 8,270 → 43 / 8,347 on the merged shelf: al-Nadwī 136:s4 «أَنْ تَسْتَعِينَ» would have been the 44th (nunRoot373, page and twin) */ if (rq) throw new Error(rq + ' ' + JSON.stringify(R.shelf_by_rule));
   });
   // <<< v371-Q (the Qawāʿid checker's twins)
   // >>> v372-OOP (the reading gates' twins)
