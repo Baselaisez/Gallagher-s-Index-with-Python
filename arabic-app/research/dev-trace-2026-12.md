@@ -1868,3 +1868,22 @@ Pages run 47385588029 succeeded: v370 is live. CI is green on `0d33210` and `108
 
 **The owner said:** nothing new since 18:22.
 **Waiting on people:** STO's content questions (20:22), the template «الْفَاعِلُ … نَاقِصٌ» in the older imports, a working API key, Colab results, the kanal sheets, the irab-300 focused sheet, 059#7.
+## 2026-12-22 ~04:10 UTC — the whole suite on the merged tree: 733 / 734; the locked ḥadīth test FAILS at its first read; push held for the owner
+
+**Landed (local, NOT pushed), main checkout at `8d17ec8e` (93 commits ahead of the server):**
+- v372-INT2 fast-forwarded:
+  - `d27822ec` — v368-V: the sentence-path ceiling 19 → 20. The proof: the same 19 sentences as before STO, plus uways 1:s8 «حمٓ», which differs only by U+0653. Without the new content: 19 / 8,139. For the owner to confirm.
+  - `f7c1ae4f` — MansubEngine soft372: «بَكَى كَثِيرًا» is read as the deputy of the mafʿūl muṭlaq (Mughnī l. 6733; Tibyān l. 6156, 11452). 5 of 473 shelf offices move, all toward the authored reading; the open sets are equal.
+  - `f7c1ae4f` (same commit) — the figure trainer's negatives are now drawn by sha1 key instead of a seed-11 shuffle: top-3 22 / 103 = 21.4 % on both the merged and the pre-STO shelf (floor 21 %, not lowered). The hash was chosen for stability and measured once. Across seeds 1–8 the score is 21–23 / 103, so the floor sits inside the draw's noise. For the owner to confirm.
+  - The refit chain was run twice, byte-identical. iʿrāb 2,502 weights over 85,805 rows; held-out 65.51 / 80.75.
+
+**The whole suite** (`tools/smoke_shards.py`, every check, the locked ones included; shards 948 s + speed pass 503 s): **734 checks, 733 pass, 1 FAIL.**
+- «v369-vowel» PASS; «v371-R roles» PASS.
+- **«v372-H roles» FAIL — its first read.** Locked ḥadīth, shown as certain (strict): bare 0 of 1 right; vowelled 1 of 2. Every word shown as certain: bare 1 of 2, vowelled 3 of 4. Floors 99.5 / 99.6 %. Coverage is tiny: 1–4 words shown as certain in the whole set. Sums only; the file was not opened.
+- Read through the sets that may be read (`eval_roles.js`), on the merged tree:
+  - ḥadīth DEV: certain 1 / 1 bare, 2 / 2 vowelled.
+  - ḥadīth TRAIN: bare strict 1 / 1, every word 7 / 8; vowelled strict 5 / 10 (5 wrong shown as certain), every word 15 / 20.
+- **Not a regression of this round.** The same TRAIN split on the reader the server has now: vowelled strict 5 / 11 (6 wrong as certain), every word 15 / 21; bare equal. The weakness is old: the engines over-claim certainty on classical ḥadīth prose, and v372-H is the first test to measure it.
+- The locked set has now been read once, with no fix before the read. It stays clean until an engine fix lands; after that it is the owner's to retire or keep.
+
+**Decision held for the owner:** the binding rule is «the whole suite green before any push of code». The push of the 93 commits waits for his word. My recommendation: push as it stands, with v372-H's failure recorded; next round, fix the certainty over-claim on the ḥadīth TRAIN / DEV sets only.
