@@ -50,6 +50,11 @@ lf() {   # run an lftp script on the host
          if [ -n "${DEPLOY_PASSWORD:-}" ] && [ -z "${DEPLOY_KEY:-}" ]; then echo "open --env-password -u $DEPLOY_USER sftp://$DEPLOY_HOST:$PORT"
          else echo "open -u $DEPLOY_USER, sftp://$DEPLOY_HOST:$PORT"; fi
     else echo "set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate yes"
+         # (v373) shared hosting: the FTP server's certificate names the SERVER (e.g. srvNN.host.com), not ftp.<domain>. Best: DEPLOY_HOST =
+         # the name the certificate carries. Else pin THAT certificate: for ftps, DEPLOY_KNOWN_HOSTS may hold its SHA-1 fingerprint
+         # (AA:BB:…, from the failed run's log) — only that certificate is accepted under another name; a renewed certificate needs a new pin.
+         PIN="$(printf '%s' "${DEPLOY_KNOWN_HOSTS:-}" | tr -d '[:space:]' | tr 'a-f' 'A-F')"
+         if [[ "$PIN" =~ ^([0-9A-F]{2}:){19,31}[0-9A-F]{2}$ ]]; then echo "set ssl:verify-certificate/$PIN no"; fi
          echo "open --env-password -u $DEPLOY_USER ftp://$DEPLOY_HOST:$PORT"; fi
     cat; } > "$W/script.lftp"
   if lftp -f "$W/script.lftp"; then return 0; fi
