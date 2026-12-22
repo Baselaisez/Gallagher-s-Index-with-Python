@@ -20330,8 +20330,10 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     // and the rest of the reading (never right) shows. Named: A53.2 «جاءني ذو مال» (bare «جاءني» is read as a noun — so «ذو» is «خبر», no sign named), A651.1 «جاء ضاحكا زيد وضربت مجردة
     // هندا» («ضاحكا» read as the doer, no «حال»), A730.3 «كل وبعض وأي» (no «مضاف إليه» once «كل» is no verb), A986.1 «اضربنان بنون مشددة مكسورة قبلها ألف» (the amr with نون النسوة; the
     // nūn of emphasis is not named). They are ⚠ rows now, with the engine's line kept beside the book's — the naḥw engines' next round; the other 391 re-prove.
-    if (E.length < 806 || C['status:applied'] < 391 || (C.warn || 0) > 4 || (C.joined || 0) < 51) throw new Error('the pins: ' + JSON.stringify(C));
-    { const W = led.entries.filter(e => e.warn).map(e => e.id).sort().join(' '); if (W !== 'A53.2 A651.1 A730.3 A986.1') throw new Error('the four ⚠ rows are the named ones: ' + W); }
+    // (v374-QWD) 391 / 4 → 392 / 3: A53.2 «جاءني ذو مال» proves (Kalima374 `jaani`: the nūn of protection makes «جاءني» a verb; `fail-baad-damir`: «ذو» its doer), and eleven rows that
+    // proved only vowelled prove as printed. A60.1 «سكران وسكرى» had been held by a false verb («مبني» of سَكِرَ + ي): its probe names the word now (aqil_overrides_q374.json)
+    if (E.length < 806 || C['status:applied'] < 392 || (C.warn || 0) > 3 || (C.joined || 0) < 51) throw new Error('the pins: ' + JSON.stringify(C));
+    { const W = led.entries.filter(e => e.warn).map(e => e.id).sort().join(' '); if (W !== 'A651.1 A730.3 A986.1') throw new Error('the three ⚠ rows are the named ones: ' + W); }
     // (v355) a probe that proved only vowelled (p.vowelled) is re-proved by its vowelled sentence, and those go FIRST: a page that has read the
     // printed letters first answers the vowelled reading of the same letters differently (v355-N2's finding) — (v361-D) no longer: that state is
     // gone («v361 — one sentence, one answer»); the order is kept, it costs nothing
