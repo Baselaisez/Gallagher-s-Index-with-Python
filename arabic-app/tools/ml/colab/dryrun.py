@@ -18,8 +18,8 @@ out again. At the end the three zips are copied to DIR/return/ — the mock of w
 import argparse, json, os, pathlib, re, shutil, subprocess, sys, textwrap, zipfile
 
 HERE = pathlib.Path(__file__).resolve().parent
-NOTEBOOKS = ["train_v2.ipynb", "distill.ipynb", "export_onnx.ipynb", "final_test.ipynb"]
-ZIPS = ["qissa_run_v372.zip", "qissa_students_v372.zip", "qissa_onnx_v372.zip", "qissa_final_test_v372.zip"]
+NOTEBOOKS = ["train_v2.ipynb", "distill.ipynb", "export_onnx.ipynb", "final_test.ipynb", "teach_v2.ipynb"]
+ZIPS = ["qissa_run_v372.zip", "qissa_students_v372.zip", "qissa_onnx_v372.zip", "qissa_final_test_v372.zip", "qissa_students_v373.zip", "qissa_silver_v373.zip"]
 
 STUB = '''
 import os
@@ -61,10 +61,12 @@ def cells_of(nb, A, root, drive):
             else: lines.append(ln)
         src = "\n".join(lines)
         src = src.replace("if not torch.cuda.is_available() and not ALLOW_CPU:", "if False:").replace("if not torch.cuda.is_available():", "if False:")
-        src = src.replace("ALLOW_CPU = False", "ALLOW_CPU = True")
+        src = src.replace("ALLOW_CPU = False", "ALLOW_CPU = True").replace("print('GPU:', torch.cuda.get_device_name(0), '| torch', torch.__version__)", "print('GPU: none — the dry run is on a CPU', '| torch', torch.__version__)")
         src = src.replace("'/content/drive/MyDrive/qissa_ft_v372'", repr(str(drive / "MyDrive" / "qissa_ft_v372"))).replace("drive.mount('/content/drive')", "drive.mount(%r)" % str(drive))
         src = src.replace("'/content/qissa_ft_v372'", repr(str(root / "qissa_ft_v372")))
         src = src.replace("BASE = 'CAMeL-Lab/bert-base-arabic-camelbert-ca'", "BASE = %r" % str(pathlib.Path(A.base).resolve()))
+        for kv in (A.set or []):   # (v373) a setting cell's value for the dry run: NAME=VALUE
+            k, v = kv.split("=", 1); src = re.sub(r"(?m)^%s = [^#\n]*" % re.escape(k), "%s = %s   " % (k, v), src)
         src = re.sub(r"'--epochs', '\d+'", "'--max-steps', '%d', '--dev-cap', '%d', '--threads', '%d'" % (A.steps, A.dev_cap, A.threads), src)
         if src != s0:
             for a, b in zip(s0.split("\n"), src.split("\n")):
@@ -77,6 +79,8 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--bundle", required=True); ap.add_argument("--python", required=True); ap.add_argument("--base", required=True)
     ap.add_argument("--out", required=True); ap.add_argument("--steps", type=int, default=3); ap.add_argument("--dev-cap", type=int, default=20)
     ap.add_argument("--threads", type=int, default=4); ap.add_argument("--twice", action="store_true"); ap.add_argument("--only", default="", help="notebook names to run (default: all)")
+    ap.add_argument("--set", action="append", help="(v373) NAME=VALUE for a notebook's settings cell (teach_v2: SILVER_MINUTES, TRANSFER_ROWS, STUDENT_STEPS)")
+    ap.add_argument("--teach-bundle", default="", help="(v373) a MOCK teach bundle: runs teach_v2.ipynb")
     ap.add_argument("--test-bundle", default="", help="(v373) a MOCK sealed test bundle (ft_data.py testbundle --mock-from-train N): runs final_test.ipynb too; round 2 must REFUSE the second read")
     A = ap.parse_args()
     out = pathlib.Path(A.out).resolve(); content = out / "content"; drive = out / "drive"; stub = out / "stub" / "google" / "colab"
@@ -87,6 +91,7 @@ def main():
         with zipfile.ZipFile(A.test_bundle) as z:
             if not json.loads(z.read("test_manifest.json")).get("mock"): sys.exit("a dry run takes a MOCK test bundle only (never the owner's sealed TEST rows)")
         shutil.copy(A.test_bundle, drive / "MyDrive" / "qissa_ft_v372" / "qissa_test_bundle_v372.zip")
+    if A.teach_bundle: shutil.copy(A.teach_bundle, drive / "MyDrive" / "qissa_ft_v372" / "qissa_teach_v373.zip")
     (out / "runner.py").write_text(RUNNER)
     env = dict(os.environ, PYTHONPATH=str(out / "stub"), DRYRUN_DRIVE=str(drive), MPLBACKEND="Agg", PYTHONUNBUFFERED="1")
     report = []
@@ -94,6 +99,7 @@ def main():
         for nb in NOTEBOOKS:
             if A.only and nb not in A.only.split(","): continue
             if nb == "final_test.ipynb" and not A.test_bundle: continue
+            if nb == "teach_v2.ipynb" and not A.teach_bundle: continue
             cells, changes = cells_of(nb, A, content, drive)
             if rnd == 1: print("── %s: the dry run's changes\n   " % nb + "\n   ".join(changes), flush=True)
             cf = out / ("cells_%s.json" % nb.replace(".ipynb", "")); cf.write_text(json.dumps(cells, ensure_ascii=False))

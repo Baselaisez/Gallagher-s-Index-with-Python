@@ -24,6 +24,9 @@ ap.add_argument("--work", required=True); ap.add_argument("--pylib", default="")
 ap.add_argument("--tokens", type=int, default=6_000_000); ap.add_argument("--epochs", type=int, default=2)
 ap.add_argument("--fbits", type=int, default=17); ap.add_argument("--ebits", type=int, default=16); ap.add_argument("--write", action="store_true")
 ap.add_argument("--stage", default="all")
+ap.add_argument("--corpus-name", default="Tashkeela (train books of tools/ml/corpus_split.json)"); ap.add_argument("--licence", default="GPL-2.0")
+ap.add_argument("--write-to", default="", help="(v373) write the model here (e.g. research/ml/…); --write = content/models/tashkil369.json")
+ap.add_argument("--min-seen", type=int, default=3, help="a frame is kept at ≥ this many sightings (v369: 3)")
 A = ap.parse_args()
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools" / "ml"))
@@ -59,7 +62,7 @@ def make_table(lex, tot):
         if not n: continue
         out = []
         for pat, (c, sl) in sorted(fr.items(), key=lambda x: -x[1][0])[:4]:
-            if out and (c < 3 or c < 0.02 * n): continue
+            if out and (c < A.min_seen or c < 0.02 * n): continue
             mask = 0
             for s, k in sl.items():
                 if k >= max(2, 0.005 * c) or k == max(sl.values()): mask |= 1 << SLI[s]
@@ -237,11 +240,11 @@ def main():
     fa, ea, held = train(sents, table)
     fs, fscale = q6(fa); es, escale = q6(ea)
     ex = json.load(open(os.path.join(A.work, "extract.json"), encoding="utf-8"))
-    model = {"v": 1, "corpus": {"name": "Tashkeela (train books of tools/ml/corpus_split.json)", "licence": "GPL-2.0", "books": ex.get("books"), "words": ex.get("words"), "trained_words": sum(len(s) for s in sents)},
+    model = {"v": 1, "corpus": {"name": A.corpus_name, "licence": A.licence, "books": ex.get("books"), "words": ex.get("words"), "trained_words": sum(len(s) for s in sents)},
              "slots": SL, "table": tt, "frame": {"bits": A.fbits, "scale": fscale, "w": fs}, "ending": {"bits": A.ebits, "scale": escale, "w": es}, "heldout": held}
     raw = json.dumps(model, ensure_ascii=False, separators=(",", ":"))
     print("model: %d bytes, gzip %d (table %d, frame weights %d, ending weights %d gzip)" % (len(raw.encode()), len(zlib.compress(raw.encode(), 9)), len(zlib.compress(tt.encode(), 9)), len(zlib.compress(fs.encode(), 9)), len(zlib.compress(es.encode(), 9))), flush=True)
-    out = (ROOT / "content/models/tashkil369.json") if A.write else pathlib.Path(A.work) / "tashkil369.json"
+    out = pathlib.Path(A.write_to) if A.write_to else (ROOT / "content/models/tashkil369.json") if A.write else pathlib.Path(A.work) / "tashkil369.json"
     out.write_text(raw, encoding="utf-8"); print("wrote", out)
 
 

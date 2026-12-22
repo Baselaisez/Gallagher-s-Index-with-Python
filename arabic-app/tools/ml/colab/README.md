@@ -59,6 +59,17 @@ the repository. Then `ft_eval.py dev` compares the model with the engines, and t
   DEV'de modeli motorlarla karşılaştırır: motor tek başına, model tek başına ve «yalnız destek» kuralı. Bu kurala göre motorun
   cevabı hep önde kalır; model yalnız karar verilmemiş bir kelimenin yanında kendi okuyuşunu önerir.
 
+
+**Two more notebooks (v373):**
+
+| step | notebook | upload | send back |
+|---|---|---|---|
+| 4 | `final_test.ipynb` — your TEST sentences, read ONCE: the kept model (and the students) alone against your gold; the model is frozen in Drive before the test file is opened, a second run is refused | `qissa_test_bundle_v372.zip` | `qissa_final_test_v372.zip` (small) |
+| 5 | `teach_v2.ipynb` — (a) the students distilled again with a large BARE transfer set (letters only), the step chosen on DEV without the dev-side books; (b) the teacher vowels the bare text for about an hour (silver, for the app's clean vowelling prior) | `qissa_teach_v373.zip` (55 MB) | `qissa_students_v373.zip`, `qissa_silver_v373.zip` |
+
+The bare text of `teach_v2` is classical books (authors died ≤ 1300 H) with every vowel mark stripped: the books were chosen from a vowelled
+Shamela dump, but this file carries letters only, so no editor's vowelling travels in it.
+
 ## Türkçe
 
 **Başlamadan önce (bizim tarafta):** `python3 tools/ml/ft_data.py build --work WORK …`, sonra
@@ -83,3 +94,13 @@ Her defter ne yapar:
 
 Bir hücre hata verip durursa son satırları kopyalayıp gönderin. Gönderdiğiniz dosyalar depoya değil, bizim geçici klasörümüze
 girer. Sonra `ft_eval.py dev` modeli motorlarla karşılaştırır ve yeni TEST kayıtları bir kez okunur.
+
+**İki defter daha (v373):**
+
+| adım | defter | yükleyin | geri gönderin |
+|---|---|---|---|
+| 4 | `final_test.ipynb` — TEST cümleleriniz BİR KEZ okunur: tutulan model (ve öğrenciler) sizin cevaplarınızla karşılaştırılır; test dosyası açılmadan önce model Drive'da dondurulur, ikinci çalıştırma reddedilir | `qissa_test_bundle_v372.zip` | `qissa_final_test_v372.zip` (küçük) |
+| 5 | `teach_v2.ipynb` — (a) öğrenciler büyük bir HAREKESİZ aktarım kümesiyle yeniden damıtılır; adım, dev-side kitapları olmadan DEV'de seçilir; (b) öğretmen harekesiz metni yaklaşık bir saat harekeler (uygulamanın temiz hareke modeli için gümüş veri) | `qissa_teach_v373.zip` (55 MB) | `qissa_students_v373.zip`, `qissa_silver_v373.zip` |
+
+`teach_v2`'nin harekesiz metni klasik kitaplardır (müellifler h. 1300'den önce vefat etmiş); bütün harekeler silinmiştir. Kitaplar harekeli bir
+Şamile dökümünden seçildi, ama bu dosyada yalnız harfler vardır: hiçbir muhakkikin harekesi taşınmaz.

@@ -99,7 +99,10 @@ def main():
     ap.add_argument("--repeat", default="owner=3"); ap.add_argument("--weights", default="end=1,role=0.5,case=0.5,diac=0.5"); ap.add_argument("--select", default=F.SELECT)
     ap.add_argument("--save-every", type=int, default=200); ap.add_argument("--eval-every", type=int, default=0); ap.add_argument("--dev-cap", type=int, default=0)
     ap.add_argument("--seed", type=int, default=371); ap.add_argument("--threads", type=int, default=0); ap.add_argument("--half", action="store_true"); ap.add_argument("--stop-after", type=int, default=0)
-    ap.add_argument("--rows", help="agree: the rows read (default WORK/dev.jsonl)"); A = ap.parse_args()
+    ap.add_argument("--rows", help="agree: the rows read (default WORK/dev.jsonl)")
+    ap.add_argument("--transfer", default="", help="(v373) a BARE transfer set (jsonl or .gz: {id, words}, no label): the teacher alone teaches these windows")
+    ap.add_argument("--transfer-cap", type=int, default=0, help="(v373) at most this many transfer rows (0 = all)")
+    ap.add_argument("--dev-exclude", default="", help="(v373) DEV sources left out of the step choice, e.g. dev-side (Tashkeela books)"); A = ap.parse_args()
     import numpy as np, torch
     from transformers import BertTokenizer
     if A.threads: torch.set_num_threads(A.threads)
@@ -130,7 +133,19 @@ def main():
     dev = F.read_rows(os.path.join(A.work, "dev.jsonl"))
     if A.dev_cap:
         seen = collections.Counter(); dev = [r for r in sorted(dev, key=lambda r: r["id"]) if seen[r["source"]] < A.dev_cap and not seen.update([r["source"]])]
-    S = F.make_samples(rows, P, tasks, train=True); SD = F.make_samples(dev, P, tasks, train=False)
+    if A.dev_exclude: dev = [r for r in dev if r["source"] not in set(A.dev_exclude.split(","))]
+    S = F.make_samples(rows, P, tasks, train=True); SD = F.make_samples(dev, P, tasks, train=False); n_lab = len(S)
+    if A.transfer:   # (v373) the transfer windows: no gold, so every word the window owns is taught by the teacher's probabilities alone
+        import gzip
+        op = gzip.open if A.transfer.endswith(".gz") else open; TR = []
+        with op(A.transfer, "rt", encoding="utf-8") as f:
+            for l in f:
+                if not l.strip(): continue
+                r = json.loads(l); assert r.get("split", "train") == "train" and r.get("source") != "owner-test", "a transfer row that is not TRAIN"
+                TR.append({"id": r["id"], "source": "transfer", "split": "train", "words": r["words"]})
+                if A.transfer_cap and len(TR) >= A.transfer_cap: break
+        S = S + F.make_samples(TR, P, tasks, train=False)
+    print(json.dumps({"labelled_windows": n_lab, "transfer_windows": len(S) - n_lab, "dev_rows": len(dev), "dev_excluded": A.dev_exclude}), flush=True)
     student = F.build_model(A.base, 0, tasks, torch, arch).to(device); init_from_teacher(student, teacher, arch, torch)
     enc = [p for n, p in student.named_parameters() if n.startswith("bert.")]; head = [p for n, p in student.named_parameters() if not n.startswith("bert.")]
     opt = torch.optim.AdamW([{"params": enc, "lr": A.lr}, {"params": head, "lr": A.lr_head}], weight_decay=0.01)

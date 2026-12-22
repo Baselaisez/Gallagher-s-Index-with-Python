@@ -30,6 +30,7 @@ MIN = int(opt("--min", "60")); WEIGHTS = [float(x) for x in opt("--weights", "")
 HOLD = [x for x in opt("--holdout", "").split(",") if x]
 CERT = float(opt("--certain", "0.995")); CERT_N = int(opt("--certain-n", "300")); LIKELY = float(opt("--likely", "0.88"))
 CONS = int(opt("--consensus", "0"))
+MODEL = opt("--model", "")   # (v373-ML) the model file the table is written into (default content/models/tashkil369.json)
 OPTS = ["E", "C", "EM", "CE"]
 
 
@@ -134,7 +135,7 @@ def main():
             print("endings mode, two-fold: %-24s n %6d  engine's ending %.2f %% → policy %.2f %%  (either right %.2f %%)" % (pathlib.Path(files[k]).name[:24], len(R), 100 * sum(r[1] for r in R) / len(R), 100 * sum(r[2] for r in R) / len(R), 100 * sum(1 for r in R if r[6]) / len(R)))
         ET = fit(erows); print("endings table: %d keys — %s" % (len(ET), dict(collections.Counter(v[0] for v in ET.values()))))
     if WRITE:
-        p = ROOT / "content/models/tashkil369.json"; m = json.loads(p.read_text(encoding="utf-8"))
+        p = pathlib.Path(MODEL) if MODEL else ROOT / "content/models/tashkil369.json"; m = json.loads(p.read_text(encoding="utf-8"))
         full = {}
         for key, (o, pr, n) in T.items():
             pr2 = pr if (pr < CERT or n >= CERT_N) else min(pr, CERT - 0.001)   # too few sightings to be called certain
