@@ -22783,3 +22783,86 @@ lammaJawab 2, saraIla 2), 0 differ; 1,018 decisions, 6,108 calls, 0 differ; «v3
 sentence turned wrong: 16,450 sentences, 2,428,498 answers, 0 differ (nasikh 201,843), tables equal, LazimEngine 0 differ. One check fails
 on this branch's own head as on the merge, the same way: «v362 — speed: the windowed chapter render …» — marah-al-arwah's review note to
 ch. 39 (v372-OOP's sub-check): the window after it 366 sentences against 100 the old way; not the merge.
+
+## v372-INT — the six branches merged: fixtures re-recorded, the refit, the new content's engine faults, the residue (2026-12-21)
+
+Worktree `q-int` (tmp/int372, from main's 9452feee: ENG, OOP, SEC, QWD, STO, DATA merged); scratch `…/scratchpad/int/` (PROGRESS.md; `pg.js READER PROBE.js` runs
+a page-side probe — `ma.js`, `objp.js`, `kana.js`, `v332.js`, `sig2.js`, `dabt.js`, `hadhf2.js`, `naw.js` copy the smoke checks' own gauges with their lists; `casedump.js` /
+`qdump.js` the case and Qawāʿid dumps on any reader; `meas.sh` the open sets; `rev362.js` / `revspeed.js` the review note). No story's text, vowels, iʿrāb or glossary
+was edited; no `locked_*` file, `kanal*` file or owner TEST record was opened; «v369-vowel», «v371-R roles», «v372-H roles» were not run.
+
+**1 · Fixtures re-recorded from the merged page** (the shelf grew with v372-STO: the transitivity ledger's جَاءَ 352 → 354 uses): `fixtures/gates_page.jsonl`
+(gates_agree372: 16,712 sentences, 2,463,109 answers, 0 differ), `fixtures/decide_page.jsonl` (decide_agree: 8,270 sentences, 102,095 gate rows, 6,204 calls, 0
+differ), `fixtures/qawaid372_page.json`; `istilah_page.json` came out byte-identical. Unit tests 134 OK.
+
+**2 · The refit chain** (release.py's REFIT, twice after the merge and twice after the last engine edit, each second run byte-identical; every `--check` OK):
+iʿrāb model 2,515 weights over 85,811 rows (145 texts), held-out 65.534 / 80.704; bāb model 843 roots, ten shuffles 62.24 ± 0.74 (top-2 82.99 ± 0.64), seed 7 62.3 %;
+figure model top-3 20.4 % (F1 9.8); drills 9,217 rows. `figure_feats.json` regenerated from the merged page (and again after the engine round: its rules re-read 10
+sentences' features).
+
+**3 · v362's review-note sub-check — the PAGE was wrong (and had been before v372-OOP).** `ReviewNotes.goto` smooth-scrolled from the top of the text it had just
+opened; the window's observer drew the chapters near the top while the scroll was under way, the page grew above the sentence and the scroll ended on its stale
+offset: on the page before v372-OOP too the sentence lay 6,689 px below the screen at 390×844 (14,493 at 1280×720 — the suite's viewport), and how much the observer
+drew depended on the frame it fired in (marah ch. 39: 366 or 100 sentences; izhar ch. 34 252 / 242; shudhur ch. 35 109 / 104 — a different story failed each run).
+A note that OPENS a windowed text now scrolls there at once, as jumpTo does (a note in the open text still scrolls smoothly): both shapes land the sentence centred and
+draw the same chapters. The sub-check unchanged; PASS twice (46 of 46 alone), the unfixed page FAIL twice. goto's task on the Sīra ×1.00 (37 / 37 ms at 4×).
+
+**4 · The new content's failures, re-measured on the merged tree and fixed by rule** (each with its switch `*.offInt372`; the pin rewritten to the measured, lower fraction):
+- **«مَا» (wave 184)** 64 / 1,077 → **52 / 1,082** (pin 55 / 1,057 → 52 / 1,082). MaEngine, four frames leading the cascade: «مَا» opening its clause + a jarr phrase + an
+  indefinite in rafʿ = the negation («مَا لِي إِلَيْهِ حَاجَةٌ»: the phrase is the indefinite's fronted khabar, Ibn ʿAqīl; Mughnī l. 3388); + «لِ» and a pronoun + a verb =
+  the question («مَا لِي أَرَى …», al-Naml 27:20; Mughnī l. 3335); + «مَنَعَكَ» with no doer = the question (al-Aʿrāf 7:12); after a verb already negated and owed its
+  object, + a jarr phrase = the relative (Mughnī l. 3313). The citing «نَحْوُ» is no muḍāf: its example's «مَا» is read inside the example (al-Kāfiya 7:s16, 8:s6, Iẓhār
+  5:s4, 5:s10, 12:s5, 13:s3, Talkhīṣ 59:s2 — seven old misses). `CaseEngine.humanCase` (the gauge's line reader) no longer takes the place after a particle's dash
+  («— وَالْجُمْلَةُ بَعْدَهُ فِي مَحَلِّ نَصْبٍ») for the particle's (nine old disagreements of the case gauge gone; two hidden ones shown — below).
+- **v327 object + pronoun** 10 / 486 → **7 / 483**: «وَيْحَكِ» ×3 (encObj327) — with its fatḥa written the maṣdar of a verb never said, the mafʿūl muṭlaq, as the shelf's
+  four lines say.
+- **v332 naʿt** natMis 21 → **20** (≤ 20) and **mafʿūl lahu** i18 other 2 → **1**: «فَقَالَ حُبَّ الْأَنْصَارِ التَّمْرَ» — no I-18 for the first word after a verb of saying
+  (the quotation is its own clause); a known common noun is no naʿt of a farther head across its muḍāf ilayh («لا ينعت إلا بمشتق», Ibn ʿAqīl l. 7788).
+- **v345 SignEngine** 66 → **64** / 41,874 (pin → 64 / 41,874, «mabni» 6 / 41,874), page and `nahw/sign.py`: «أَبِي / أَخِي / حَمِي» before a ẓarf or a question word
+  with its fatḥa / ḍamma written («قُتِلَ أَخِي يَوْمَ الْيَمَامَةِ», «يَا أَخِي كَيْفَ أَنْتَ») is annexed to the speaker's yāʾ — the estimated vowels, not the letters. (Narrowed
+  after the suite: before a NAME the fatḥa may be the diptote's jarr — «أَبِي حَنِيفَةَ», v351-I.) Twins 0 / 102,095.
+- **v345 إِنَّ / أَنَّ** 20 → **19** / 1,339: `isnadTail363` steps back over «بْنِ + a name» to the «عَنْ» (tabaqat-taam-umar 1:s2 «أَنَّ حَفْصَ …»).
+- **v345-D endings** 383 → **378** / 101,653 (pin → 378 / 101,653): a post-pass on DabtEngine.vowel — the disjoined letters kept as written («حمٓ», «الٓمٓ»); a final nūn
+  that is the ROOT's (مِسْكِين → «لِلْمَسَاكِينِ») takes the kasra in jarr with the article; «حِينَ» before a past verb built on the fatḥa (the Shudhūr matn's own line, 9:s4;
+  «حِين» only — the authors decline «يَوْم» there, which the matn allows); the name after «بْن» in jarr («بْنِ خَلَفٍ»).
+- **v371-Q** false alarms 48 → **43** / 8,270 (pin → 43 / 8,270), page and `qawaid/checks.py`: «أَنَّ» with its shadda written is no nāṣiba («نَحْوُ أَنَّ يَئِنُّ»); kāna's
+  past forms (no cell) are past verbs after «لَمَّا» («فَلَمَّا أَصْبَحَ»); a maqṣūr behind its jarr letter governs its naʿt («بِخُطًى سَرِيعَةٍ»). Twins 0; seeds 52 / 52,
+  controls 37 / 37.
+- **v316** HadhfEngine false omissions 2 → **1**: «يَا بُؤْسًا لِعُمَرَ» is no oath «لَعَمْرُ» (the written vowels decide).
+- **v361** the review count 146 → **141** (≤ 145): Illa346 reads the author's own estimated sign after the dash («مَرْفُوعٌ بِالضَّمَّةِ — بِالضَّمَّةِ الْمُقَدَّرَةِ …»).
+- **v371-P** the claim 1,225 / 84,509 → **1,203 / 84,514** (pin → 1,203 / 84,514); twenty disagreements no delta file judged — seventeen on STO's content, «سَرَقَ»
+  (al-usul-al-munifa 25:s13, moved by STO's noun «سَرَق») and two hidden by the old line reader — judged in `research/story-audit-triage-delta-case371.json` (`by:
+  v372-INT`, the block `v372int`): 18 E (the analyzer: «أَمِيرُ» a verb ×4, «أَوَّلَ», the print's «بُدِىءَ»; the claim: «نَحْرُسَهُمُ», «بُؤْسًا», «أَبَا» …), 2 C with
+  Mughnī l. 6117 («أعجبني ما صنعت»: relative or maṣdariyya). None is the author's slip.
+- **v334** Tartīb 2974/1120/1 → **3026/1131/1**, proved the v371-L way: the page with STO's eight stories and al-Nadwī 129–131 taken out audits 2974/1120/1, the one
+  violation unchanged (109:s4 «شَأْنٌ»).
+
+**Open sets, before → after the engine round** (base = the merged page after the refit): roles DEV vowelled first choice 3,339 → 3,340 (right or offered 3,965 → 3,966),
+every other figure of DEV / retired / open371 (bare and vowelled) and of eval_typed DEV equal; devside vowel: bare and «certain» equal (10,239 / 10,260), the partial
+endings 23,840 → 23,838 of 28,138; the shelf typed bare (every 4th sentence, 22,548 words): 8 words move, 1 becomes right, none stops; **no word newly
+certain-and-wrong anywhere**.
+
+**Left failing — for the owner** (no pin moved):
+- **v327 kāna** 63 / 1,212 > 56 / 1,185: the seven new disagreements are AUTHORED SLIPS — v372-STO's lines call kāna's ism «الْفَاعِلُ» though they mark the verb
+  «نَاقِصٌ» (siyar-ya-abid-al-haramayn 1:s4:2, 1:s5:2; tabaqat-said-wa-abd-al-malik 1:s10:3, 1:s10:12; tabaqat-taam-umar 1:s2:10; tabaqat-umar-wa-mutammim 1:s12:9;
+  tabaqat-uways-ala-shatt-al-furat 1:s12:1); the engine's «وَاسْمُهَا» is Shudhūr R70. Correct the lines in their authoring kits and the check passes.
+- **v332 the mafʿūl muṭlaq probe** «بَكَى كَثِيرًا»: the shelf now holds «بَكَيْتُهُ / بَكَاهُ» (tabaqat-umar-wa-mutammim, «to weep for him»), so the ledger rightly no longer
+  calls بَكَى lāzim and the mafʿūl bihi joins the shortlist. The probe's premise is what moved; changing the probe is the owner's call.
+- **v368-V** the sentence path 20 differing sentences > 19, all by Qurʾānic marks (odd 0): one new sentence with the muṣḥaf's marks (uways, al-Dukhān) — a content
+  count under a ceiling; raising it is not mine.
+- **the figure model** top-3 20.4 % < 21: the trainer draws 309 negatives with seed 11 from the WHOLE shelf; STO's 131 sentences changed the draw. Same features, the
+  8,139 pre-STO sentences: 24 / 103 (23.3 %); the merged shelf: 21 / 103. No engine touches it; choosing another sample to pass would be fitting on the held-out.
+- For the authors (not counted): al-usul-al-munifa's lines of «الْمِسْكِينَ», «دِينَكُمْ», «دِينَهُ», «دُونَهُ» say «بِالْيَاءِ لِأَنَّهُ جَمْعُ مُذَكَّرٍ سَالِمٌ» (already switched off
+  in Naw357); «الْحَرَمِينِ» (ya-abid 1:s3, the print's kasra); kamil 3:s18 and umm-sulaym 1:s6 «مَا» (two readings).
+- Engine misses left: al-Nadwī 131:s1 («أَوَّلَ» typed a verb, «بُدِىءَ» not read); «قَالَ مَا أَنْصَفُوا»; the conjoined «وَبُطُونِهَا، وَأَوْدِيَتِهَا» (130:s3: the case vowel
+  not written before the pronoun, «أَوْدِيَتِيَهَا»); «تُؤْتَ» read active; «لَأَحْسِبُ» typed a noun; «سَابُورَ» / «نَصِيبِينَ» declined.
+
+**Gates (2026-12-22, this tree).** `bash tools/local_gate.sh --quick` OK (145 packages, 134 + the tools' unit tests, no drift); `python3 tools/inventory.py --check`
+«nothing is lost» — the one accepted text-hash line is al-Nadwī's (STO's chapters 129–131); no file under content/samples or content/user-uploads changed in this
+round. **The near-whole suite** (`SMOKE_ONLY='^(?!v369-vowel|v371-R roles|v372-H roles)' … smoke_shards.py`, one hold of the lock; shards 938 s, speed pass 534 s):
+**731 checks, 727 PASS, 4 FAIL** — the four above (figure model, v327 kāna, v332 «بَكَى كَثِيرًا», v368-V); the three «ran in no process» are the locked checks the
+pattern leaves out. Changed state against the merge's first run (714 / 17): wave 184, v316, v334, v345 Sign, v345 إِنَّ, v345-D, v361, v327 object + pronoun, v332 naʿt,
+v332 mafʿūl lahu, v362, v371-P, v371-Q → PASS. Every speed check PASS (v367 A/B ×1.10 / ×1.17 / ×0.97 against 83abe63e, v341, v358, v362).
+- **For the next agent.** A rule that reads a final vowel must ask who else writes one there: the five nouns' «أَبِي» before a fatḥa looked like the speaker's yāʾ
+  until «أَبِي حَنِيفَةَ» (a diptote's jarr) failed v351-I — narrowed to a ẓarf or a question word after. And a gauge that reads the authored line (`humanCase`) is part
+  of every pin that uses it: fixing it moved the «مَا» pin, the case gauge (nine gone, two shown) and v342's judged records at once — measure all three.
