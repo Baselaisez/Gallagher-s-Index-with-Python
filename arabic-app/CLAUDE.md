@@ -22973,3 +22973,18 @@ The owner (2026-12-22): «Extracting the sources implying the stories. Finding n
   Ṣuwar rule wants 180–320 tokens in 2–4 chapters; its next sections carry e-text misprints) — its script `tools/authoring/author_suwar_ghayra_ibni_hadha.py` is parked (it writes only with `--shelve`).
   Round 7 content decisions: nothing left out; flagged and kept — Anas ibn al-Naḍr's death at Uḥud and the men's false report «قُتل رسول الله» (the
   hoca list asks for a reader's note), and al-Nadwī 135's «لمّة من الشيطان / مسّ من الجنّ», named only to be denied.
+- **Gates — the state at hand-back** (the coordinator stopped heavy jobs for the site launch): batch 1 (132–133 and the three Ḥayāt spans) went
+  through the build, the audit (5 records, all on the new lines, all judged E in `research/story-audit-triage-delta-src373.json` /
+  `-sira.json`), a byte-stable refit ×2 (iʿrāb 2,494 weights / 86,149 rows, held-out 65.473 / 80.754; bāb 845 roots 62.75 ± 0.99, top-2
+  83.35 ± 0.70, seed 7 63.0 — above its pin; figure top-3 21.4 %), the validators (148 packages, 0 failed) and `check_i18n.py`; the unit tests
+  found two faults of mine, both fixed (ائْتَلَفَ without the waṣl kasra → اِئْتَلَفَ, commit 9684ff84; the gates fixture `transitivity`
+  {n 93 → 94} is stale only because the shelf grew — to be re-recorded). **Round 7 (134–140, `hayat-anas-ibn-al-nadr`) is committed but NOT
+  gated**: no prototype build, audit, refit, gates fixture, unit run or near-whole suite has run on it. Validators, `check_i18n.py` and
+  `node --check tools/smoke_test.js` pass. The one-hold script that does it all: `scratchpad/src373/final2.sh` (build → `grammar_audit.js` →
+  the REFIT chain → the model `--check`s → the gates fixture re-recorded → unit → the near-whole suite → `inventory.py --check`); after it,
+  judge the audit's new records into the two triage deltas, commit the regenerated files, and fix any suite failure that is a line of mine.
+- **Expected suite failures, for v373-HAD (engine faults on the new lines, NOT pins to loosen)**: the DabtEngine case rate pin [378, 101653]
+  (batch 1 measured 381 / 102,029: «الثَّانِيَةَ / الثَّالِثَةَ» after «غَطَّنِي» taken for the doer, ch. 132 s5–s6; the naṣb of «فَأُسَلِّمَ» not
+  carried through «فَ» across the parenthetical prayer, salman-wa-qudama s3); JumlaMahallEngine (+1: a clause after an indefinite noun read as
+  its naʿt when its doer refers back to another noun by sense, salman-wa-qudama s5 «يَسُفُّ»); TaalluqEngine (+1: «قَبْلَ» hung on a noun,
+  madbagha s5). Round 7's own records are not yet measured.
