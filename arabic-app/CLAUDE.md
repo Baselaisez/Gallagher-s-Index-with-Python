@@ -1796,6 +1796,13 @@ between two equal neighbours, which is what an overfitted hyperparameter looks
 like; cross-validation confirmed it as a real +1.2. Run `tools/cv_eval.js`
 before changing it.
 
+**(v373-ML) More rejected on measurement (held out, the model's own check; scratch `ml373/PROGRESS.md`):**
+- the figure model: softmax LR 22 / 103 (= the shipped LR), nearest centroid 18, z-scored LR 17;
+- the bāb model: + the Lāmiyya's 7 single-bāb roots, ten shuffles 62.24 ± 0.85 / 82.92 against 62.24 ± 0.74 / 82.99;
+- IrabModel: removing any of its 26 feature families (none gains > 0.1 on both measures);
+- SarfTagger: + the zawāʾid skeleton alone (top-2 lower);
+- Tashkil369 clean: demoting the two key families that held 8 new certain-and-wrong words (certain coverage 14.5 → 0.7 %).
+
 **Four ML ideas were tried and REJECTED on measurement.** Write them down so
 nobody spends the afternoon again: (1) a **Viterbi sequence layer** over role
 transitions — catastrophic, 52.9% → 40.6%; the role sequence in this corpus is
@@ -22950,3 +22957,69 @@ that ships uses `content/models/tashkil369.json`, now the CLEAN prior.
   - «v369-vowel»: locked floors and devside8 (measured on the full devside: whole 77.86 against the floor 85.7, coverage 14.8 against 24.0);
   - possibly «v368-ML» (learner-mode floors and the typed-set floors), «v368-N» (typed roles), «v365» (typed readings).
   Not measured here: the suite was not run on this tree (by instruction); the coordinator runs it.
+
+## v373-ML — the models measured again: the taggers' shape, IrabModel's neighbours, the Colab round's other half (2026-12-22)
+
+Worktree `q-ml373` (tmp/ml373, from cbcafa9b; 94b62b2d, 771f985f and tmp/clean373 merged). Scratch `…/scratchpad/ml373/`: PROGRESS.md is the trace,
+every trial PRE-REGISTERED there before it ran. No story text, vowels, iʿrāb or glossary was touched. No locked file, `kanal*` file or owner
+TEST row was opened: TEST rows went into a sealed zip and into n-gram walls by machine only.
+
+**1 · The in-app models, each measured as its own check measures it**
+
+| model | its check's measure | before | after |
+|---|---|---|---|
+| SarfTagger (Shape373 `cv`: the vowel pattern, letters masked) | evalUnseen, 5 folds BY ROOT, 19,924 cells: top-1 / top-2 / form | 74.418 / 90.629 / 90.78 | **77.695 / 92.712 / 93.89** |
+| IsmTagger (Shape373 `sk` + `cv`: the zawāʾid «سألتمونيها» kept) | evalUnseen by root, 17,960 | 91.720 / 98.859 | **98.597 / 99.794** |
+| IrabModel (Irab373: the previous word's sign, the next word's closed key, IrabSign's two-case pair) | crossVal, 145 folds, 85,805 seats | 65.51 / 80.75 | **65.89 / 81.00** (three new seeds: +0.31 / +0.33) |
+| bāb · figure | ten shuffles · top-3 by chapter | 62.24 ± 0.74 · 21.4 % | unchanged (see the rejected list) |
+
+- **The IrabModel ablation.** Each of the 26 shipped families was removed in turn, at three seeds; none was worth removing. The largest losses:
+  −pk −2.02, −tanwin −1.65, −prev-bare −1.63, −waw −1.33, −len −1.25, −irc −1.02.
+- **The additions.** The previous word's sign alone gave +0.13 / +0.20, the only single addition over the bar. Its two partners did not clear
+  top-2 alone; the three together did, on new seeds.
+- **The figure model.** Every authored figure label on the shelf is a Talkhīṣ `badi` frame. The 45 badīʿ cards' 164 examples point at framed
+  sentences or at definitions, so there is no unused labelled sentence for the 32 kinds.
+- **Refit and floors.** The refit ran twice and is byte-stable; every `--check` exits 0. Floors are raised just under the new measures: Sarf
+  77.6 / 92.6 / 93.8, Ism 98.5 / 99.7, IrabModel 65.8 / 80.9.
+- **NOT MEASURED YET: the open sets after this change** (roles DEV / retired / open371 / hadith, typed DEV, devside, the shelf typed bare). The
+  run was stopped for the website release; `meas.sh base` is done. The taggers feed the analyzer, so `meas.sh new` + `cmp.py m_base m_new`
+  must show nothing newly certain-and-wrong before 71894b88 ships.
+
+**2 · The Colab round**
+- **`tools/ml/ft_eval.py`:**
+  - THE SUPPORT-ONLY RULE: the engine's first choice stays first; a certain word is never touched; the model OFFERS one candidate the
+    engine offered, beside a likely / open word or a silent engine.
+  - An audit that must read 0 (exit 3 if not), and «the model against the engines» per DEV source and head.
+- **`ft_intake.py`:** the zips in, the TEST wall, every reader through ft_eval; `--final-test` is our side's one TEST read.
+- **`ft_final_test.py` + `colab/final_test.ipynb`:** the owner's TEST, read once.
+  - The kept run is frozen before unsealing: sha256 of each model / calibration / DEV predictions, and certain thresholds chosen on DEV at
+    99.5 %.
+  - A second read is refused; FORCE_RERUN is marked «not a single read».
+  - `ft_data.py testbundle` writes the sealed zip by machine.
+- **`colab/teach_v2.ipynb` + `ft_teach.py`:**
+  - (a) The students again with a BARE transfer set (`ft_distill.py --transfer`, `--dev-exclude`).
+  - (b) The teacher's silver. The bundle is 14.7 M letters-only words of v373-CORP's books, walled by machine.
+- **`colab/dryrun.py`:** the notebooks run on a CPU under Colab's versions (py3.13, torch 2.14.1, transformers 5.27.1). final_test and
+  teach_v2 passed.
+- **The notebooks:**
+  - The base is downloaded once into Drive; an HF_TOKEN from Secrets is used when present.
+  - The ckpt removal is guarded.
+  - onnx / onnxruntime / onnxscript are pinned.
+  - `_run` is kept.
+- **The teacher's provenance without dev-side:** the same seed (372) and the same step; the temperatures were refitted.
+
+**What round 3 should change:**
+1. Fresh TEST records: these 60 have now been read twice.
+2. A fresh owner DEV slice the engines were never tuned on.
+3. Under the support-only rule the engines' offers are the ceiling: the next gains are the engines'.
+4. Label hygiene by machine plus the dry run before every bundle (the «المثل» crash).
+5. Write the transformers version and the GPU name into args.json.
+6. No GPU for the checker.
+7. Read every figure inside the seeds' spread.
+8. If on-device matters, quantisation-aware distillation of s4.
+
+**3 · The clean vowelling prior:** see «v373-ML (clean)» above. Left for the next release:
+- O: owner TRAIN half A as a calibration source.
+- silver2: 200,000 CORP bare runs, paused in scratch `tsilver2/`.
+- The CORP a+b / all experiment: `tcorp/corp.sh`, not started.
+- Decoding teach_v2's silver: `tashkil_silver.py decode --colab`.
