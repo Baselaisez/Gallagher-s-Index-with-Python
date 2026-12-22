@@ -4035,7 +4035,7 @@ const L = {
         ilalBabShelf:"The ʿayn's vowel is heard, not derived. The shelf recites this root as",
         ilalBabHeard:"The ʿayn's vowel is heard, not derived, and the shelf does not recite this root — so every bab its class can take is shown below as a SHORTLIST, not an answer. Pick one to see its chain.",
         ilalAlso:"Also said (the doubled verb may merge or stay apart here):",
-        ilalGates:"The conditions the books set — what held and what stood in the way", ilalKhilaf:"Two derivations — the books name both, and neither is «the» derivation", ilalKhilafDrops:"drops",
+        ilalGates:"The conditions the books set — what held and what stood in the way", ilalKhilaf:"Two derivations — the books name both, and neither is «the» derivation", ilalKhilafDrops:"drops", ilalJawaz:"Permitted beside it — offered, not derived",
         ilalGate_held:"held", ilalGate_blocked:"blocked — the rule stands down", ilalGate_open:"open — the letters alone cannot say",
         ilalGateRecited:"a word the book names (stored)", ilalGateWazn:"a shape (coded)",
         ilalAslHead:"Or type an origin form yourself — or tap a word the book names",
@@ -4485,7 +4485,7 @@ const L = {
         ilalBabShelf:"Aynın harekesi semâîdir, türetilmez. Raf bu kökü şöyle okur:",
         ilalBabHeard:"Aynın harekesi semâîdir, türetilmez; raf bu kökü okumuyor — bu yüzden sınıfının girebildiği her bâb aşağıda bir cevap olarak değil, KISA LİSTE olarak gösterilir. Zincirini görmek için birini seçin.",
         ilalAlso:"Şu da söylenir (muzâaf burada idgamlı da idgamsız da okunur):",
-        ilalGates:"Kitapların koyduğu şartlar — hangisi bulundu, hangisi engel oldu", ilalKhilafDrops:"düşürür", ilalKhilaf:"İki tahlil — kitaplar ikisini de anar, hiçbiri «tek» tahlil değildir",
+        ilalGates:"Kitapların koyduğu şartlar — hangisi bulundu, hangisi engel oldu", ilalKhilafDrops:"düşürür", ilalJawaz:"Bunun yanında câiz olan — teklif edilir, türetilmez", ilalKhilaf:"İki tahlil — kitaplar ikisini de anar, hiçbiri «tek» tahlil değildir",
         ilalGate_held:"bulundu", ilalGate_blocked:"engel — kaide işlemez", ilalGate_open:"açık — yalnız harfler bunu söyleyemez",
         ilalGateRecited:"kitabın saydığı bir kelime (saklı)", ilalGateWazn:"bir vezin (kodlanmış)",
         ilalAslHead:"Ya da bir asıl şekli kendiniz yazın — veya kitabın saydığı bir kelimeye dokunun",
@@ -11571,6 +11571,7 @@ class IlalEngine {
           if (!E.isSakin(u[i]) || !E.isSakin(u[i + 1])) continue;
           if (u[i].c === "و" && u[i + 1].c === "ا" && i + 1 === u.length - 1 && !u[i + 1].m) continue;   // (v334-N4) the alif after the plural's wāw is written, not said (رَضُوا)
           if (i === 0 && u[0].c === "ا") continue;   // (v334-N4) nor is the joining alif of the article (الْقَوَدُ) one of the two
+          if (E._raw && !E.offUnw374 && [u[i], u[i + 1]].some(z => !z.m && !E.WEAK.includes(z.c))) continue;   // (v374-QWD) in a typed origin a sound letter with no mark is not WRITTEN, not quiescent (مَقْوَل → مَقَال, was مَقُل). Off: IlalEngine.offUnw374
 
           const aW = E.WEAK.includes(u[i].c), bW = E.WEAK.includes(u[i + 1].c);
           if (!aW && !bW) continue;
@@ -12161,12 +12162,15 @@ class IlalEngine {
     const steps = [];
     for (let guard = 0; guard < 12; guard++) {
       let fired = null;
-      for (const r of this.RULES) {
+      const own = at => { const x = this._raw && !fired ? Ilal374.fired(u, at) : null; if (!x) return; fired = { id: x.r.id, ar: x.r.ar, en: x.r.en, tr: x.r.tr, before: this.join(u), after: this.join(x.u), at: x.at }; u = x.u; };   // (v374-QWD) the typed origin's own rules
+      own("pre");
+      if (!fired) for (const r of this.RULES) {
         if (only && !only.includes(r.id)) continue;
         const before = this.join(u);
         const at = r.run(u, this);
         if (at >= 0) { fired = { id: r.id, ar: r.ar, en: r.en, tr: r.tr, before, after: this.join(u), at }; break; }
       }
+      own("post");
       if (!fired) break;
       if (fired.before === fired.after) break;
       steps.push(fired);
@@ -12177,6 +12181,117 @@ class IlalEngine {
     const um = x => masked ? this.unmask(x) : x;
     return { asl: this.parse(asl).map(x => x.c + x.m).join(""), out: um(this.join(u)), steps: masked ? steps.map(x => ({ ...x, before: um(x.before), after: um(x.after) })) : steps,
       gates: gates.map(({ key, ...g }) => masked ? { ...g, word: um(g.word) } : g) };
+  }
+}
+
+// ---------- the hamza's rules and the rest of the typed origin's chapter ----------
+/* (v374-QWD) FOUR RULES THE BOOKS APPLY TO AN ORIGIN AND FIVE THEY PERMIT, each an object of one class with its line, its condition, its exception and its switch.
+   The extractor's probes (qissa_core/rule_extractor) found them unread. IlalEngine asks them on the typed-origin road only (derive() without a lab, a shape or a
+   named list): `pre` rules before its own table, `post` rules when the table has nothing left to do. A rule reads and writes the engine's units {c, m} and nothing else.
+   · REQUIRED (each a step of the derivation):
+     damma-ya    a noun's last yāʾ after a ḍamma: the ḍamma turns to a kasra «لتصح الياء», then the word is like قَاضٍ (أَظْبُيٌ → أَظْبٍ, أَيْدُيٌ → أَيْدٍ; the wāw's side
+                 is IlalEngine's qalb-waw-adl);
+     hamzatayn   two hamzas at a word's head, the second quiescent: it turns to the letter of the first one's vowel (أَأْدَمُ → آدَمُ, أُأْجِرَ → أُوجِرَ);
+     hamzat-afal the hamza of أَفْعَلَ falls in its muḍāriʿ (أُأَكْرِمُ → أُكْرِمُ, يُؤَوْعِدُ → يُوعِدُ — so that wāw does not fall as يَعِدُ's does);
+     hamzat-yara the hamza of رَأَى falls in its muḍāriʿ, its vowel on the rāʾ (يَرْأَى → يَرَى). «واجب في يرى دون أخواته»: يَنْأَى and يَسْأَلُ only MAY.
+   · PERMITTED (never a step: offers(word) names them beside the derivation):
+     takhfif-naql, takhfif-idgham, takhfif-sakin, takhfif-fath — the lightened hamza; idgham-ta — the tāʾ of tafaʿʿul / tafāʿul merged into the fāʾ;
+     idgham-ta-iftial — the tāʾ of iftiʿāl merged into the ʿayn, in the muḍāriʿ (in the māḍī the ṣarfīs differ, L577–L580: not offered).
+   Twin: qissa_core/core_grammar/sarf/ilal374.py, 0 differences (tools/ilal_page374.js). Off: Ilal374.on = false, or one rule's own `on`. */
+class IlalQaida374 {
+  constructor(d){ this.on = true; Object.assign(this, d); }
+  // the units after the rule, with where it acted, or null
+  run(u){ if (!this.on || !Ilal374.on) return null; const v = u.map(x => ({ ...x })), at = this.fire(v, IlalEngine); return at >= 0 ? { u: v, at } : null; }
+}
+class Ilal374 {
+  static on = true;
+  static HAMZA = "ءأإؤئ"; static MUD = "يتنأ";
+  static bareS(x){ return x && x.m === IlalEngine.SUKUN; }                 // a WRITTEN sukūn
+  static isH(x){ return !!x && this.HAMZA.includes(x.c) && !x.m.includes(IlalEngine.SHADDA); }
+  static v(x){ return x ? IlalEngine.vowel(x.m) : ""; }
+  static sound(x){ return !!x && !"وياىآةء".includes(x.c) && !this.HAMZA.includes(x.c); }
+  static give(x, v){ x.m = x.m.replace(/[ْ]/g, "") + v; }
+  static RULES = [
+    new IlalQaida374({ id: "damma-ya", kind: "wajib", at: "pre", cite: ["فقلبت الضمة كسره لتصح الياء فصار أظبي فعومل معاملة قاض", "ibn_aqil:9261"],
+      ar: "فَقُلِبَتِ الضَّمَّةُ كَسْرَةً لِتَصِحَّ الْيَاءُ، فَعُومِلَ مُعَامَلَةَ «قَاضٍ».",
+      en: "A noun ended on a yāʾ after a ḍamma: the ḍamma became a kasra so that the yāʾ stands, and the word is then treated like قَاضٍ (أَظْبُيٌ → أَظْبِيٌ → أَظْبٍ, Ibn ʿAqīl l. 9261).",
+      tr: "İsim, dammeden sonra yâ ile bitti: yâ selâmette kalsın diye damme kesreye çevrildi; kelime artık قَاضٍ gibidir (أَظْبُيٌ → أَظْبِيٌ → أَظْبٍ, İbn Akîl l. 9261).",
+      fire(u, E){ let i = u.length - 1; if (i > 2 && u[i].c === "ا" && !u[i].m && u[i - 1].m === "ً") i--; else if (i < 2 || !/[ٌٍ]/.test(u[i].m)) return -1;
+        if (i < 2 || u[i].c !== "ي" || u[i].m.includes(E.SHADDA) || Ilal374.v(u[i - 1]) !== "ُ") return -1; u[i - 1].m = u[i - 1].m.replace("ُ", "ِ"); return i - 1; } }),
+    new IlalQaida374({ id: "hamzatayn", kind: "wajib", at: "pre", cite: ["وَإِذَا اجْتَمَعَتْ هَمْزَتَانِ وَكَانَتِ الْأُولَى مَفْتُوحَةً وَالثَّانِيَةُ سَاكِنَةً تُقْلَبُ الثَّانِيَةُ أَلِفًا", "marah:616"],
+      ar: "وَإِذَا اجْتَمَعَتْ هَمْزَتَانِ … وَالثَّانِيَةُ سَاكِنَةً تُقْلَبُ الثَّانِيَةُ أَلِفًا [بَعْدَ الْفَتْحَةِ، وَوَاوًا بَعْدَ الضَّمَّةِ، وَيَاءً بَعْدَ الْكَسْرَةِ].",
+      en: "Two hamzas met at the head of the word and the second was quiescent: it became an alif after a fatḥa (آدَمُ), a wāw after a ḍamma (أُوجِرَ), a yāʾ after a kasra (Marāḥ L616–L619).",
+      tr: "Kelime başında iki hemze buluştu, ikincisi sâkindi: fethadan sonra elife (آدَمُ), dammeden sonra vâva (أُوجِرَ), kesreden sonra yâya çevrildi (Merâh L616–L619).",
+      fire(u){ const a = u[0], b = u[1]; if (u.length < 3 || !a || !"أإا".includes(a.c) || !Ilal374.isH(b) || !Ilal374.bareS(b)) return -1; const v = Ilal374.v(a);
+        if (v === "َ") { u.splice(0, 2, { c: "آ", m: "" }); return 0; } if (v !== "ُ" && v !== "ِ") return -1; u[1] = { c: v === "ُ" ? "و" : "ي", m: "" }; return 1; } }),
+    new IlalQaida374({ id: "hamzat-afal", kind: "wajib", at: "pre", cite: ["وَحُذِفَتْ لِاجْتِمَاعِ الْهَمْزَتَيْنِ فِي «أُكْرِمُ»، لِأَنَّ أَصْلَهُ «أُأَكْرِمُ»", "marah:337"],
+      ar: "وَحُذِفَتْ [هَمْزَةُ أَفْعَلَ] لِاجْتِمَاعِ الْهَمْزَتَيْنِ فِي «أُكْرِمُ»، لِأَنَّ أَصْلَهُ «أُأَكْرِمُ».",
+      en: "The hamza of أَفْعَلَ fell in its muḍāriʿ: two hamzas met in أُأَكْرِمُ → أُكْرِمُ, and its sisters follow it (تُؤَكْرِمُ, يُؤَوْعِدُ → يُوعِدُ; Marāḥ L335, L337, L724).",
+      tr: "أَفْعَلَ bâbının hemzesi muzâride düştü: أُأَكْرِمُ'da iki hemze buluştu → أُكْرِمُ; kardeşleri de ona uyar (تُؤَكْرِمُ, يُؤَوْعِدُ → يُوعِدُ; Merâh L335, L337, L724).",
+      fire(u){ if (u.length < 5 || !Ilal374.MUD.includes(u[0].c) || Ilal374.v(u[0]) !== "ُ" || !Ilal374.isH(u[1]) || Ilal374.v(u[1]) !== "َ" || !Ilal374.bareS(u[2]) || !Ilal374.v(u[3]) || u[3].m.includes(IlalEngine.SHADDA)) return -1;
+        u.splice(1, 1); return 1; } }),
+    new IlalQaida374({ id: "hamzat-yara", kind: "wajib", at: "post", cite: ["وَهٰذَا التَّخْفِيفُ وَاجِبٌ فِي «يَرَى» دُونَ أَخَوَاتِهِ لِكَثْرَةِ الِاسْتِعْمَالِ", "marah:633"],
+      ar: "لُيِّنَتِ الْهَمْزَةُ فَحُذِفَتْ وَأُعْطِيَ حَرَكَتُهَا لِلرَّاءِ — وَهٰذَا التَّخْفِيفُ وَاجِبٌ فِي «يَرَى» دُونَ أَخَوَاتِهِ لِكَثْرَةِ الِاسْتِعْمَالِ.",
+      en: "The hamza was softened and dropped, and the rāʾ took its vowel (يَرْأَى → يَرَى). In this verb it is REQUIRED, being so often said; in يَنْأَى and يَسْأَلُ it is only permitted (Marāḥ L631, L633).",
+      tr: "Hemze yumuşatılıp düşürüldü, harekesi râya verildi (يَرْأَى → يَرَى). Çok kullanıldığı için bu fiilde VÂCİBdir; يَنْأَى ve يَسْأَلُ'da yalnız câizdir (Merâh L631, L633).",
+      fire(u){ if (u.length < 4 || !Ilal374.MUD.includes(u[0].c) || !/[َُ]/.test(Ilal374.v(u[0])) || u[1].c !== "ر" || !Ilal374.bareS(u[1]) || !Ilal374.isH(u[2]) || !Ilal374.v(u[2]) || !"ىياو".includes(u[3].c)) return -1;
+        Ilal374.give(u[1], Ilal374.v(u[2])); u.splice(2, 1); return 1; } }),
+    new IlalQaida374({ id: "takhfif-naql", kind: "jaiz", cite: ["نَحْوُ «مَسَلَةٌ»، أَصْلُهُ «مَسْأَلَةٌ»، وَ «مَلَكٌ»، أَصْلُهُ «مَلْأَكٌ»", "marah:606"],
+      ar: "تُلَيَّنُ الْهَمْزَةُ … ثُمَّ يُحْذَفُ … ثُمَّ أُعْطِيَ حَرَكَتُهَا لِمَا قَبْلَهَا.",
+      en: "A vowelled hamza after a quiescent letter may be softened and dropped, the letter before it taking its vowel (مَسْأَلَةٌ → مَسَلَةٌ, مَلْأَكٌ → مَلَكٌ, Marāḥ L604–L606).",
+      tr: "Sâkin bir harften sonraki harekeli hemze yumuşatılıp düşürülebilir; harekesini önceki harf alır (مَسْأَلَةٌ → مَسَلَةٌ, مَلْأَكٌ → مَلَكٌ, Merâh L604–L606).",
+      fire(u){ for (let i = 1; i < u.length - 1; i++) { if (!Ilal374.isH(u[i + 1]) || !Ilal374.v(u[i + 1]) || !Ilal374.bareS(u[i])) continue;
+          if (!Ilal374.sound(u[i]) && !("وي".includes(u[i].c) && Ilal374.v(u[i - 1]) === "َ")) continue;
+          if (i === 2 && u[i].c === "ي" && Ilal374.v(u[0]) === "ُ") continue;                                            // the diminutive's yāʾ takes no vowel (L611): it is merged
+          if (u[i].c === "ل" && ("اٱ".includes(u[i - 1].c) || i === 1 && u[0].c === "ل") && i < 4) continue;                      // the article's lām: a road of its own (لَحْمَرُ, L607)
+          Ilal374.give(u[i], Ilal374.v(u[i + 1])); u.splice(i + 1, 1); return i; } return -1; } }),
+    new IlalQaida374({ id: "takhfif-idgham", kind: "jaiz", cite: ["نَحْوُ «خَطِيَّةٌ» وَ «مَقْرُوَّةٌ» وَ «أُفَيِّسٌ»", "marah:611"],
+      ar: "جُعِلَتْ مِثْلَ مَا قَبْلَهَا ثُمَّ أُدْغِمَ فِي الْآخَرِ.",
+      en: "After an added wāw or yāʾ of length (or the diminutive's yāʾ) the hamza may turn into that letter and be merged with it (خَطِيئَةٌ → خَطِيَّةٌ, مَقْرُوءَةٌ → مَقْرُوَّةٌ, Marāḥ L611).",
+      tr: "Zâid med vâv'ı veya yâsından (yahut tasgîr yâsından) sonra hemze o harfe çevrilip idgâm edilebilir (خَطِيئَةٌ → خَطِيَّةٌ, مَقْرُوءَةٌ → مَقْرُوَّةٌ, Merâh L611).",
+      fire(u, E){ for (let i = 2; i < u.length - 1; i++) { const x = u[i], h = u[i + 1], p = Ilal374.v(u[i - 1]); if (!Ilal374.isH(h) || !/[\u064b-\u0650]/.test(h.m) || !E.isSakin(x)) continue;
+          const madd = x.c === "ي" && p === "ِ" || x.c === "و" && p === "ُ", asli = "ميتنأ".includes(u[i - 2].c) && !!Ilal374.v(u[i - 2]) || u[i - 2].c === "ل" && Ilal374.bareS(u[i - 2]) || u[i - 2].c === "ل" && !u[i - 2].m, tasgir = x.c === "ي" && Ilal374.bareS(x) && p === "َ" && i === 2 && Ilal374.v(u[0]) === "ُ"; if ((!madd || asli) && !tasgir) continue;   // «مزيدا»: the letter of مَجِيءٌ, يَجِيءُ is a radical (asli)
+          u.splice(i, 2, { c: x.c, m: E.SHADDA + h.m }); return i; } return -1; } }),
+    new IlalQaida374({ id: "takhfif-sakin", kind: "jaiz", cite: ["نَحْوُ «رَاسٌ» وَ «لُومٌ» وَ «بِيرٌ»", "marah:597"],
+      ar: "إِذَا كَانَتْ سَاكِنَةً مُتَحَرِّكًا مَا قَبْلَهَا قُلِبَتِ الْهَمْزَةُ بِشَيْءٍ يُوَافِقُ مَا قَبْلَهَا.",
+      en: "A quiescent hamza after a vowel may turn into that vowel's letter (رَأْسٌ → رَاسٌ, لُؤْمٌ → لُومٌ, بِئْرٌ → بِيرٌ, Marāḥ L597).",
+      tr: "Harekeden sonraki sâkin hemze o harekenin harfine çevrilebilir (رَأْسٌ → رَاسٌ, لُؤْمٌ → لُومٌ, بِئْرٌ → بِيرٌ, Merâh L597).",
+      fire(u){ for (let i = 1; i < u.length; i++) { const p = Ilal374.v(u[i - 1]); if (!Ilal374.isH(u[i]) || !Ilal374.bareS(u[i]) || !p || i === 1 && Ilal374.HAMZA.concat("ا").includes(u[0].c)) continue;
+          u[i] = { c: p === "َ" ? "ا" : p === "ُ" ? "و" : "ي", m: "" }; return i; } return -1; } }),
+    new IlalQaida374({ id: "takhfif-fath", kind: "jaiz", cite: ["إِلَّا إِذَا كَانَتْ مَفْتُوحَةً وَمَا قَبْلَهَا مَكْسُورَةً أَوْ مَضْمُومَةً فَتُجْعَلُ يَاءً أَوْ وَاوًا، نَحْوُ «مِيَرٌ» وَ «جُوَنٌ»", "marah:600"],
+      ar: "إِذَا كَانَتْ مَفْتُوحَةً وَمَا قَبْلَهَا مَكْسُورَةً أَوْ مَضْمُومَةً فَتُجْعَلُ يَاءً أَوْ وَاوًا.",
+      en: "A hamza with a fatḥa after a kasra may become a yāʾ, after a ḍamma a wāw (مِئَرٌ → مِيَرٌ, جُؤَنٌ → جُوَنٌ, Marāḥ L600).",
+      tr: "Fethalı hemze kesreden sonra yâya, dammeden sonra vâva çevrilebilir (مِئَرٌ → مِيَرٌ, جُؤَنٌ → جُوَنٌ, Merâh L600).",
+      fire(u){ for (let i = 1; i < u.length; i++) { const p = Ilal374.v(u[i - 1]); if (!"ؤئ".includes(u[i].c) || Ilal374.v(u[i]) !== "َ" || (p !== "ِ" && p !== "ُ")) continue;   // a hamza that opens its word (بِأَنَّ) is not lightened (L628): it keeps its alif
+          u[i].c = p === "ُ" ? "و" : "ي"; return i; } return -1; } }),
+    new IlalQaida374({ id: "idgham-ta", kind: "jaiz", cite: ["وَيُدْغَمُ تَاءُ تَفَعُّلٍ وَتَفَاعُلٍ فِيمَا بَعْدَهَا بِاجْتِلَابِ الْهَمْزَةِ", "marah:587"],
+      ar: "وَيُدْغَمُ تَاءُ تَفَعُّلٍ وَتَفَاعُلٍ فِيمَا بَعْدَهَا بِاجْتِلَابِ الْهَمْزَةِ.",
+      en: "The tāʾ of tafaʿʿul and tafāʿul may be merged into the letter after it, a hamza drawn in to begin with (تَطَهَّرَ → اِطَّهَّرَ, تَثَاقَلَ → اِثَّاقَلَ, Marāḥ L587; the eleven letters: Maqṣūd L424–L428).",
+      tr: "Tefe''ul ve tefâ'ul tâsı kendisinden sonraki harfe idgâm edilebilir; başa bir hemze getirilir (تَطَهَّرَ → اِطَّهَّرَ, تَثَاقَلَ → اِثَّاقَلَ, Merâh L587; on bir harf: Maksûd L424–L428).",
+      fire(u, E){ for (const k of [1, 0]) {
+          if (k && !(Ilal374.MUD.includes(u[0].c) && /[َُ]/.test(Ilal374.v(u[0])) || u[0].c === "م" && Ilal374.v(u[0]) === "ُ")) continue;
+          const t = u[k], f = u[k + 1], a = u[k + 2], z = u[k + 3]; if (!t || !f || !a || !z) continue;
+          if (t.c !== "ت" || Ilal374.v(t) !== "َ" || t.m.includes(E.SHADDA) || !MaqsudEngine.IDGHAM_TA.includes(f.c) || Ilal374.v(f) !== "َ" || f.m.includes(E.SHADDA)) continue;
+          const D = a.m.includes(E.SHADDA), av = Ilal374.v(a), zv = Ilal374.v(z);                                        // the bāb's own shape: the ʿayn doubled, or the alif
+          if (D ? !av || !k && (av === "ِ" || av === "ُ" && z.c === "و") : a.c !== "ا" || a.m || !zv || u.length < k + 5 || !k && zv === "ِ") continue;   // تَظَلُّونَ, تَصَارِيفُ, تَشَاءُ are none
+          f.m = E.SHADDA + Ilal374.v(f); u.splice(k, 1); if (!k) u.unshift({ c: "ا", m: "ِ" }); return k; } return -1; } }),
+    new IlalQaida374({ id: "idgham-ta-iftial", kind: "jaiz", cite: ["وَيَجُوزُ الْإِدْغَامُ إِذَا وَقَعَ بَعْدَ تَاءِ الِافْتِعَالِ مِنْ حُرُوفِ «تدذز سصضطظ»", "marah:574"],
+      ar: "وَيَجُوزُ الْإِدْغَامُ إِذَا وَقَعَ بَعْدَ تَاءِ الِافْتِعَالِ مِنْ حُرُوفِ «تدذز سصضطظ» … وَيَجُوزُ فِي مُسْتَقْبَلِهِ كَسْرُ الْفَاءِ وَفَتْحُهَا.",
+      en: "In the muḍāriʿ of iftiʿāl the tāʾ may be merged into an ʿayn of these letters, the fāʾ with a fatḥa or a kasra (يَقْتَتِلُ → يَقَتِّلُ / يَقِتِّلُ, يَخْتَصِمُ → يَخَصِّمُ, Marāḥ L574, L581).",
+      tr: "İfti'âlin muzâriinde tâ, bu harflerden biri olan ayna idgâm edilebilir; fâ fethalı veya kesreli okunur (يَقْتَتِلُ → يَقَتِّلُ / يَقِتِّلُ, يَخْتَصِمُ → يَخَصِّمُ, Merâh L574, L581).",
+      also: u => { const v = u.map(x => ({ ...x })); v[1].m = v[1].m.replace("َ", "ِ"); return v; },
+      fire(u, E){ if (u.length < 5 || !Ilal374.MUD.includes(u[0].c) || Ilal374.v(u[0]) !== "َ" || !Ilal374.sound(u[1]) || !Ilal374.bareS(u[1]) || u[2].c !== "ت" || Ilal374.v(u[2]) !== "َ" || u[2].m.includes(E.SHADDA) || !"تدذزسصضطظ".includes(u[3].c) || Ilal374.v(u[3]) !== "ِ" || u[3].m.includes(E.SHADDA)
+          || !Ilal374.v(u[4]) || u[4].m.includes(E.SHADDA)) return -1;                                                      // يَسْتَطِيعُ, يَسْتَدِلُّ are istifʿāl: not merged (L589)
+        Ilal374.give(u[1], "َ"); u[3].m = E.SHADDA + u[3].m; u.splice(2, 1); return 1; } }),
+  ];
+  static rule(id){ return this.RULES.find(r => r.id === id); }
+  static fired(u, at){ for (const r of this.RULES) { if (r.kind !== "wajib" || r.at !== at) continue; const x = r.run(u); if (x) return { r, ...x }; } return null; }
+  /* what the books PERMIT on a word (the derivation's last form): [{id, out, also?, cite, ar, en, tr}] — an offer, never the derivation */
+  static offers(w){
+    const u = IlalEngine.parse(w), out = []; if (!this.on || u.length < 3) return out;
+    for (const r of this.RULES) { if (r.kind !== "jaiz") continue; const x = r.run(u); if (!x) continue; const J = z => IlalEngine.join(z);
+      out.push({ id: r.id, out: J(x.u), ...(r.also ? { also: J(r.also(x.u)) } : {}), cite: r.cite, ar: r.ar, en: r.en, tr: r.tr }); }
+    return out;
   }
 }
 
@@ -19991,7 +20106,7 @@ function renderIlalAsl(){
       <div class="if-arrow">→</div>
       <div class="if-end out"><span class="if-lbl">${ui().ilalOutLbl}</span><b lang="ar">${E(IlalEngine.spell(x.out, x.asl))}</b></div></div>
     ${x.steps.length ? `<ol class="ilal-steps">${x.steps.map((s, k) => `<li><div class="is-n">${k + 1}</div><div class="is-body"><div class="is-forms" lang="ar" dir="rtl">${E(s.before)} <span class="is-to">←</span> ${E(s.after)}</div><div class="is-rule" lang="ar">${s.ar}</div><div class="is-gloss">${state.uiLang === "tr" ? s.tr : s.en}</div></div></li>`).join("")}</ol>` : `<p class="ilal-none">${ui().ilalNone}</p>`}
-    ${ilalGatesHtml(x.gates)}${ilalKhilafHtml(x.w)}`).join("");
+    ${ilalGatesHtml(x.gates)}${ilalKhilafHtml(x.w)}${ilalJawazHtml(IlalEngine.spell(x.out, x.asl))}`).join("");
 }
 /* (v345-Q) the two attributed roads of a hollow mafʿūl (IlalEngine.mafulKhilaf, ʿIzzī L212) */
 function ilalKhilafHtml(w){
@@ -19999,6 +20114,12 @@ function ilalKhilafHtml(w){
   const E = escapeAttr, L = state.uiLang === "tr" ? "tr" : "en";
   return `<div class="ilal-khilaf"><div class="ig-head">${ui().ilalKhilaf} · <span class="ig-src">${E(k.src)}</span></div><div class="ig-book" lang="ar" dir="rtl">${E(k.book)}</div>${k.roads.map(r => `<div class="ilal-road"><b lang="ar">${E(r.who.ar)}</b> — ${E(r.who[L])} · ${ui().ilalKhilafDrops} <span lang="ar">${E(r.drops.ar)}</span>
     <ol class="ilal-steps">${r.steps.map((s, i) => `<li><div class="is-n">${i + 1}</div><div class="is-body"><div class="is-forms" lang="ar" dir="rtl">${E(s.before)} <span class="is-to">←</span> ${E(s.after)}</div><div class="is-rule" lang="ar">${E(s.ar)}</div><div class="is-gloss">${E(s[L])}</div></div></li>`).join("")}</ol></div>`).join("")}</div>`;
+}
+/* (v374-QWD) what the books permit beside the derivation (Ilal374.offers): the lightened hamza, the merged tāʾ */
+function ilalJawazHtml(w){
+  let o = []; try { o = Ilal374.offers(w); } catch (e) {} if (!o.length) return "";
+  const E = escapeAttr, L = state.uiLang === "tr" ? "tr" : "en";
+  return `<div class="ilal-khilaf ilal-jawaz"><div class="ig-head">${ui().ilalJawaz}</div>${o.map(x => `<div class="ilal-road" data-offer="${E(x.id)}"><b lang="ar" dir="rtl">${E(x.out)}${x.also ? " / " + E(x.also) : ""}</b> — ${E(x[L])}<div class="ig-book" lang="ar" dir="rtl">${E(x.ar)}</div></div>`).join("")}</div>`;
 }
 // The Nida Lab. Everything on screen is computed by NidaEngine from the call
 // as typed — the panel adds no knowledge of its own, it only lays the verdict out.
