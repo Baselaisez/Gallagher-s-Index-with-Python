@@ -22928,7 +22928,8 @@ when rule records — never raw ones — hold ≥ 60 % of its words in one place
 | Iẓhār | held out | 379 → 329 | **133 / 163 = 81.6 %** | 44.2 % | **94 %** |
 
 - Read it honestly: Ibn ʿAqīl's ledger was itself cut by ruling words, so its entries are easy to find; Marāḥ's holds paradigm lines and arguments that are no rules; Shudhūr's 77 % is the
-  unpunctuated e-text, where the author's iʿrāb of a verse looks like a ruling; the Iẓhār's low «one record» is its long sentences cut into pieces. The TERM of a record is the weakest field (not measured).
+  unpunctuated e-text, where the author's iʿrāb of a verse looks like a ruling; the Iẓhār's low «one record» is its long sentences cut into pieces. The TERM of a record is its weakest field: in al-Raḍī's second hundred about 12 are wrong by a
+  quick pass (a word that is a term elsewhere: «النهي» in the root of نَهُوّ).
   After the freeze only the vocabulary (two misread words), the example cut and the probe filters changed: recall is the same to the entry (`tests/test_rule_extractor.py` holds it as a floor).
 
 **3 · The probes** (`probes.py`, run by `tools/ledger/rule_prove.js` through the old runners' own code): «office» (the book names the word's office), «ilal» (X أصله Y), «tasgir» / «nisba» (a word and its form
@@ -22951,6 +22952,8 @@ part read by hand, fourteen items, and is what the next engine round should take
 the sampling noise of each other, so no gain is claimed; al-Raḍī argues at length, and a reason or an objection standing alone is taken for a ruling: `research/rule-extractor/evaluation-radi.json`) and the Turkish
 Kāfiya digest (`coverage_kafiya_digest_tr.json`: 305 → 171). COVERAGE rows 41 and 30. A raw row keeps its place and its reason; its text is the source's.
 
-@@GATE@@
+**Gates (state at 11:45 UTC; the machine was given to the website's launch).** Done on this tree: `bash tools/local_gate.sh --quick` OK, the inventory guard «nothing is lost», the unit tests, the three new
+smoke checks «v373-RULE …» and the two older Ism checks PASS. **NOT yet run:** the refit chain, the open sets before / after, the near-whole suite, and al-Raḍī's ledger fed again with the last cutter
+(4,873 statements instead of 5,156) — scratch `batch.sh` runs the first three under one hold of the lock.
 - **For the next agent.** An engine that says «our books have no rule for this» should be asked again after each feeding: the refusal was true in v333 and false since Ibn ʿAqīl landed in v352. And a rule whose Arabic says
   more than its code does (`qalb-waw-ya`) is found by the book's example, not by its own tests.
