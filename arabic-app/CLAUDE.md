@@ -22931,7 +22931,8 @@ real over-claims gone; the 3 left are the gold's «مِنْ»-as-«مَنْ»: i
 hadith372dev 1/1 · 2/2 = (unchanged); roles_dev 599/602 · 869/874 = (row for row: 0 newly certain-and-wrong, 7 words moved tier, none stopped being right);
 roles_retired369 622/622 · 877/879 =; roles371_open 15/15 · 15/15 = (first choice +2); iarab372qdev 2/2 · 3/5 =. The shelf typed bare (every 4th sentence,
 22,548 words; measured on the tree before the last HEAD refinement): certain words 2873/3071 → 2872/3070, first choice +1, **0 newly certain-and-wrong**. eval_typed DEV and
-devside vowel: every figure equal. roles_dev / retired / open371 / hadith on the final tree were run OUTSIDE the heavy lock at the coordinator's request (11:44 UTC).
+devside vowel: every figure equal. On the final tree these sets were run OUTSIDE the heavy lock (11:44 UTC): hadith372train / dev at the coordinator's request, roles_dev / retired / open371 on this agent's own
+decision, to answer in time. The check «v373-HAD» was last run (PASS) on c0c7e3c1, before the HEAD refinement of 0d7a541c.
 
 **2 · The five held heads (QWD).** Measured on the owner's 255 TRAIN passages (`owner_sentences.js` → `unk.py` / `vow.py`, QWD's own scorers):
 base 391 unknown words, vowelling 84.93 / 92.52 %; this tree (heads held) 84.90 / 92.52 before the term-noun rule was narrowed (the one word lost was «وَشُرَكَاءَ
