@@ -75,6 +75,16 @@
    "root": "ع ب د",
    "form": "I"
   },
+  "abadan": {
+   "lemma": "أَبَدًا",
+   "root": "أ ب د",
+   "pos": "noun",
+   "gloss": {
+    "en": "ever, never (with negation)",
+    "tr": "asla, ebediyen"
+   },
+   "level": 2
+  },
   "abd": {
    "lemma": "عَبْد",
    "pos": "noun",
@@ -114,6 +124,17 @@
    },
    "level": 2,
    "root": "ع و د"
+  },
+  "ada-enemy": {
+   "lemma": "عَادَى",
+   "root": "ع د و",
+   "pos": "verb",
+   "form": "III",
+   "gloss": {
+    "en": "to show enmity to, to be hostile to (عَادَاهُ)",
+    "tr": "düşmanlık etmek"
+   },
+   "level": 4
   },
   "ada-hostility": {
    "lemma": "عَدَاء",
@@ -188,6 +209,17 @@
    },
    "level": 3
   },
+  "adha-verb": {
+   "lemma": "آذَى",
+   "pos": "verb",
+   "gloss": {
+    "en": "to hurt, harm (Form IV, naqis)",
+    "tr": "eziyet etmek (IV. bâb, nâkıs)"
+   },
+   "level": 3,
+   "root": "أ ذ ي",
+   "form": "IV"
+  },
   "adi-name": {
    "lemma": "عَدِيّ",
    "pos": "propn",
@@ -224,6 +256,16 @@
    "gloss": {
     "en": "ʿAdnān, forefather of the northern Arabs, of the line of Ismāʿīl",
     "tr": "Adnân, kuzey Araplarının atası, İsmâil soyundan"
+   },
+   "level": 5
+  },
+  "adra": {
+   "lemma": "أَدْرَى",
+   "root": "د ر ي",
+   "pos": "noun",
+   "gloss": {
+    "en": "who knows better, best (the elative of دَرَى)",
+    "tr": "daha iyi bilen («derâ»nın ism-i tafdîli)"
    },
    "level": 5
   },
@@ -319,6 +361,28 @@
    "level": 2,
    "root": "ه و ن",
    "form": "IV"
+  },
+  "ahd": {
+   "lemma": "عَهْد",
+   "pos": "noun",
+   "gloss": {
+    "en": "a time, an era; عَهْدُ الْعَرَبِ بِالنُّبُوَّةِ: the Arabs' time with prophethood",
+    "tr": "zaman, devir; «ahdü'l-Arab bi'n-nübüvve»: Arapların nübüvvetle bağı"
+   },
+   "level": 1,
+   "root": "ع ه د",
+   "plural": "عُهُود"
+  },
+  "ahida-hr": {
+   "lemma": "عَهِدَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to know of before; لَمْ يَعْهَدْهُ: he had never known it",
+    "tr": "önceden bilmek; «lem ya'hedhu»: onu hiç bilmemişti"
+   },
+   "level": 6,
+   "root": "ع ه د",
+   "form": "I"
   },
   "ahl": {
    "lemma": "أَهْل",
@@ -426,6 +490,27 @@
    },
    "level": 1
   },
+  "akhbar": {
+   "lemma": "أَخْبَار",
+   "pos": "noun",
+   "gloss": {
+    "en": "reports, statements of fact (plural of خَبَر)",
+    "tr": "haberler"
+   },
+   "level": 2,
+   "root": "خ ب ر"
+  },
+  "akhbara": {
+   "lemma": "أَخْبَرَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to tell, to inform (أَخْبَرَ فُلَانًا بِـ)",
+    "tr": "haber vermek, bildirmek"
+   },
+   "level": 1,
+   "root": "خ ب ر",
+   "form": "IV"
+  },
   "akhdh": {
    "lemma": "أَخْذ",
    "pos": "noun",
@@ -486,6 +571,28 @@
    },
    "level": 2,
    "root": "خ ر ج"
+  },
+  "akhza": {
+   "lemma": "أَخْزَى",
+   "root": "خ ز ي",
+   "pos": "verb",
+   "form": "IV",
+   "gloss": {
+    "en": "to disgrace, to put to shame (أَخْزَاهُ اللهُ)",
+    "tr": "rezil etmek, utandırmak"
+   },
+   "level": 5
+  },
+  "akkada": {
+   "lemma": "أَكَّدَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to confirm, to emphasize (form II)",
+    "tr": "te'kîd etmek, pekiştirmek (II. bab)"
+   },
+   "level": 3,
+   "root": "أ ك د",
+   "form": "II"
   },
   "akram-amr": {
    "lemma": "أَكْرَم",
@@ -576,6 +683,26 @@
    },
    "level": 2,
    "root": "ع ل ن"
+  },
+  "alaniya": {
+   "lemma": "عَلَانِيَة",
+   "root": "ع ل ن",
+   "pos": "noun",
+   "gloss": {
+    "en": "open, public life",
+    "tr": "alenîlik, açık hâl"
+   },
+   "level": 4
+  },
+  "alaq-clot": {
+   "lemma": "عَلَق",
+   "root": "ع ل ق",
+   "pos": "noun",
+   "gloss": {
+    "en": "clinging clots (of blood) — the plural of عَلَقَة, the clot that clings in the womb",
+    "tr": "alaka, kan pıhtıları («alaka»nın çoğulu)"
+   },
+   "level": 5
   },
   "alaqa-clot": {
    "lemma": "عَلَقَة",
@@ -697,6 +824,17 @@
    },
    "level": 0
   },
+  "allama": {
+   "lemma": "عَلَّمَ",
+   "root": "ع ل م",
+   "pos": "verb",
+   "form": "II",
+   "gloss": {
+    "en": "to teach",
+    "tr": "öğretmek"
+   },
+   "level": 2
+  },
   "allama-mubalagha": {
    "lemma": "عَلَّامَة",
    "pos": "noun",
@@ -767,6 +905,17 @@
    "gloss": {
     "en": "in front of, before",
     "tr": "önünde"
+   },
+   "level": 1
+  },
+  "amana": {
+   "lemma": "آمَنَ",
+   "root": "أ م ن",
+   "pos": "verb",
+   "form": "IV",
+   "gloss": {
+    "en": "to believe (in)",
+    "tr": "iman etmek, inanmak"
    },
    "level": 1
   },
@@ -923,6 +1072,17 @@
    },
    "level": 6
   },
+  "ankara": {
+   "lemma": "أَنْكَرَ",
+   "root": "ن ك ر",
+   "pos": "verb",
+   "form": "IV",
+   "gloss": {
+    "en": "to deny, refuse to acknowledge",
+    "tr": "inkâr etmek"
+   },
+   "level": 3
+  },
   "anna": {
    "lemma": "أَنَّ",
    "pos": "part",
@@ -1034,6 +1194,16 @@
    "level": 3,
    "root": "ع ق ل"
   },
+  "aqrab": {
+   "lemma": "أَقْرَب",
+   "pos": "noun",
+   "gloss": {
+    "en": "nearer (the elative of قَرِيب)",
+    "tr": "daha yakın (karîb'in ism-i tafdîli)"
+   },
+   "level": 3,
+   "root": "ق ر ب"
+  },
   "arab": {
    "lemma": "الْعَرَب",
    "pos": "noun",
@@ -1064,6 +1234,16 @@
     "tr": "(bir şeyi birine — عَلَى) göstermek, arz etmek; عَرَضَ لَهُ: birine ilişmek, sataşmak (darabe bâbı: عَرَضَ يَعْرِضُ)"
    },
    "level": 5
+  },
+  "araf-knowing": {
+   "lemma": "أَعْرَف",
+   "root": "ع ر ف",
+   "pos": "noun",
+   "gloss": {
+    "en": "who knows best, best acquainted with (the elative of عَرَفَ)",
+    "tr": "en iyi bilen, en çok tanıyan («arafe»nin ism-i tafdîli)"
+   },
+   "level": 4
   },
   "arafa": {
    "lemma": "عَرَفَ",
@@ -1328,6 +1508,16 @@
     "tr": "başşehir, başkent"
    },
    "level": 4
+  },
+  "aslama": {
+   "lemma": "أَسْلَمَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to submit, to become Muslim (Form IV)",
+    "tr": "teslim olmak, Müslüman olmak (if'âl)"
+   },
+   "level": 1,
+   "root": "س ل م"
   },
   "asma-name": {
    "lemma": "أَسْمَى",
@@ -1648,6 +1838,17 @@
     "tr": "daha büyük, en büyük (ism-i tafdîl)"
    },
    "level": 3
+  },
+  "azara-iii": {
+   "lemma": "آزَرَ",
+   "root": "أ ز ر",
+   "pos": "verb",
+   "form": "III",
+   "gloss": {
+    "en": "to support, to stand by (someone) (آزَرَهُ يُؤَازِرُهُ)",
+    "tr": "desteklemek, yanında durmak"
+   },
+   "level": 4
   },
   "azara-visit": {
    "lemma": "أَزَارَ",
@@ -2247,6 +2448,16 @@
    "level": 1,
    "root": "ض ع ف"
   },
+  "daiqa": {
+   "lemma": "ضَائِقَة",
+   "root": "ض ي ق",
+   "pos": "noun",
+   "gloss": {
+    "en": "a time of hardship, a straitened time (of want)",
+    "tr": "darlık, sıkıntı (yokluk) zamanı"
+   },
+   "level": 5
+  },
   "daiya": {
    "lemma": "دَاعِيَة",
    "pos": "noun",
@@ -2309,6 +2520,17 @@
     "tr": "vicdan, iç dünya (cemi: damâir)"
    },
    "level": 5
+  },
+  "damma-verb": {
+   "lemma": "ضَمَّ",
+   "root": "ض م م",
+   "pos": "verb",
+   "form": "I",
+   "gloss": {
+    "en": "to gather in, hold together",
+    "tr": "bir araya toplamak"
+   },
+   "level": 4
   },
   "daqiq": {
    "lemma": "دَقِيق",
@@ -2474,6 +2696,17 @@
    "level": 4,
    "root": "ذ ر ر"
   },
+  "dhihn": {
+   "lemma": "ذِهْن",
+   "root": "ذ ه ن",
+   "pos": "noun",
+   "plural": "أَذْهَان",
+   "gloss": {
+    "en": "mind",
+    "tr": "zihin"
+   },
+   "level": 3
+  },
   "dhirwa": {
    "lemma": "ذُرْوَة",
    "pos": "noun",
@@ -2534,6 +2767,16 @@
    "level": 5,
    "root": "د ر ي"
   },
+  "diyana": {
+   "lemma": "دِيَانَة",
+   "pos": "noun",
+   "gloss": {
+    "en": "religion, religious profession",
+    "tr": "diyânet; din"
+   },
+   "level": 3,
+   "root": "د ي ن"
+  },
   "dukhul": {
    "lemma": "دُخُول",
    "root": "د خ ل",
@@ -2582,6 +2825,16 @@
    },
    "level": 1,
    "root": "ف ع ل"
+  },
+  "fadil": {
+   "lemma": "فَاضِل",
+   "pos": "noun",
+   "gloss": {
+    "en": "excellent, virtuous (ism fāʿil of فَضَلَ)",
+    "tr": "fâzıl — erdemli"
+   },
+   "level": 3,
+   "root": "ف ض ل"
   },
   "fadl": {
    "lemma": "فَضْل",
@@ -2674,6 +2927,16 @@
    },
    "level": 4
   },
+  "farisa-ant": {
+   "lemma": "فَرِيصَة",
+   "pos": "noun",
+   "gloss": {
+    "en": "the flesh between flank and shoulder that quivers in fear; تَرْتَعِدُ فَرَائِصُهُ: trembling with fear",
+    "tr": "korkudan titreyen böğürle omuz arası et; «terteıdü ferâisuhû»: korkudan titreyerek"
+   },
+   "level": 6,
+   "root": "ف ر ص"
+  },
   "farq": {
    "lemma": "فَرْق",
    "pos": "noun",
@@ -2725,6 +2988,17 @@
    "level": 2,
    "root": "ف ت ح"
   },
+  "fatara-pause": {
+   "lemma": "فَتَرَ",
+   "root": "ف ت ر",
+   "pos": "verb",
+   "form": "I",
+   "gloss": {
+    "en": "to pause, to slacken, to abate (فَتَرَ يَفْتُرُ فُتُورًا)",
+    "tr": "kesilmek, gevşemek, durulmak"
+   },
+   "level": 4
+  },
   "fath": {
    "lemma": "فَتْح",
    "pos": "noun",
@@ -2744,6 +3018,16 @@
    },
    "level": 3,
    "root": "ف ط ر"
+  },
+  "fatra": {
+   "lemma": "فَتْرَة",
+   "root": "ف ت ر",
+   "pos": "noun",
+   "gloss": {
+    "en": "an interval; الْفَتْرَةُ: the time between two prophets, when no prophet was sent",
+    "tr": "ara dönem; «el-fetra»: iki peygamber arasında peygamber gönderilmeyen dönem, fetret"
+   },
+   "level": 5
   },
   "fawda": {
    "lemma": "فَوْضَى",
@@ -2784,6 +3068,17 @@
     "tr": "gölge (zevalden sonra dönen)"
    },
    "level": 6
+  },
+  "fazia": {
+   "lemma": "فَزِعَ",
+   "root": "ف ز ع",
+   "pos": "verb",
+   "form": "I",
+   "gloss": {
+    "en": "to be frightened, alarmed (فَزِعَ مِنْهُ: frightened by it)",
+    "tr": "korkmak, ürkmek («fezia minhu»: ondan korktu)"
+   },
+   "level": 4
   },
   "fi": {
    "lemma": "فِي",
@@ -3093,6 +3388,17 @@
    "root": "غ س ل",
    "form": "I"
   },
+  "ghatta": {
+   "lemma": "غَطَّ",
+   "root": "غ ط ط",
+   "pos": "verb",
+   "form": "I",
+   "gloss": {
+    "en": "to press hard, to squeeze (doubled: غَطَّ يَغُطُّ)",
+    "tr": "sıkıca sıkmak, bastırmak (muzâaf: gatta yegutt)"
+   },
+   "level": 5
+  },
   "ghaybi": {
    "lemma": "غَيْبِيّ",
    "root": "غ ي ب",
@@ -3304,6 +3610,16 @@
    },
    "level": 3
   },
+  "hadi-ordinal": {
+   "lemma": "حَادِي",
+   "pos": "noun",
+   "gloss": {
+    "en": "first — as the first part of a compound ordinal: الْحَادِيَةُ وَالْأَرْبَعُونَ, the forty-first",
+    "tr": "birinci — bileşik sıra sayısının ilk parçası: el-hâdiye ve'l-erbaûn, kırk birinci"
+   },
+   "level": 4,
+   "root": "ح د و"
+  },
   "hadin-driver": {
    "lemma": "حَادٍ",
    "root": "ح د و",
@@ -3498,6 +3814,15 @@
    "level": 1,
    "root": "ح م ل"
   },
+  "hamza-istifham": {
+   "lemma": "أَ (الِاسْتِفْهَام)",
+   "pos": "part",
+   "gloss": {
+    "en": "the question hamza — what follows it is the thing asked about",
+    "tr": "istifham hemzesi — onu izleyen, sorulan şeydir"
+   },
+   "level": 3
+  },
   "hamza-name": {
    "lemma": "حَمْزَةُ",
    "pos": "propn",
@@ -3548,6 +3873,17 @@
    "level": 1,
    "root": "ح ق ق"
   },
+  "haraba": {
+   "lemma": "حَارَبَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to make war on, to fight (Form III)",
+    "tr": "harp etmek, savaşmak (III. bâb)"
+   },
+   "level": 4,
+   "root": "ح ر ب",
+   "form": "III"
+  },
   "harb": {
    "lemma": "حَرْب",
    "pos": "noun",
@@ -3558,6 +3894,15 @@
    "level": 1,
    "root": "ح ر ب",
    "plural": "حُرُوب"
+  },
+  "haritha-ibn-shurahil": {
+   "lemma": "حَارِثَة",
+   "pos": "propn",
+   "gloss": {
+    "en": "Ḥāritha ibn Shurāḥīl al-Kalbī — the father of Zayd ibn Ḥāritha",
+    "tr": "Hârise b. Şürahîl el-Kelbî — Zeyd b. Hârise'nin babası"
+   },
+   "level": 2
   },
   "hasada": {
    "lemma": "حَسَدَ",
@@ -3660,6 +4005,17 @@
    "level": 1,
    "root": "ح و ل"
   },
+  "hawwana": {
+   "lemma": "هَوَّنَ",
+   "root": "ه و ن",
+   "pos": "verb",
+   "form": "II",
+   "gloss": {
+    "en": "to make light, to make easy (هَوَّنَ عَلَيْهِ الْأَمْرَ)",
+    "tr": "hafifletmek, kolaylaştırmak"
+   },
+   "level": 4
+  },
   "haya-modesty": {
    "lemma": "حَيَاء",
    "pos": "noun",
@@ -3719,6 +4075,16 @@
     "tr": "taşlar (حَجَر kelimesinin çoğulu)"
    },
    "level": 2
+  },
+  "hijr-care": {
+   "lemma": "حِجْر",
+   "root": "ح ج ر",
+   "pos": "noun",
+   "gloss": {
+    "en": "the lap; (in) the care, the guardianship of (فِي حِجْرِهِ)",
+    "tr": "kucak; himaye, bakım («fî hıcrihî»)"
+   },
+   "level": 4
   },
   "hijra": {
    "lemma": "هِجْرَة",
@@ -3934,6 +4300,16 @@
    },
    "level": 6
   },
+  "husn": {
+   "lemma": "حُسْن",
+   "pos": "noun",
+   "gloss": {
+    "en": "beauty, goodness",
+    "tr": "güzellik, hüsün"
+   },
+   "level": 2,
+   "root": "ح س ن"
+  },
   "huwa": {
    "lemma": "هُوَ",
    "pos": "pron",
@@ -4040,6 +4416,16 @@
    },
    "level": 5
   },
+  "ihda": {
+   "lemma": "إِحْدَى",
+   "pos": "noun",
+   "gloss": {
+    "en": "one (feminine) — the feminine of أَحَد, a maqsur",
+    "tr": "biri (müennes) — ehad'ın müennesi, maksûr"
+   },
+   "level": 3,
+   "root": "ء ح د"
+  },
   "ihtada": {
    "lemma": "اِهْتَدَى",
    "pos": "verb",
@@ -4060,6 +4446,16 @@
     "tr": "büyük ilgi ve ikram göstermek"
    },
    "level": 6
+  },
+  "ihtaja": {
+   "lemma": "اِحْتَاجَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to need",
+    "tr": "muhtaç olmak"
+   },
+   "level": 3,
+   "root": "ح و ج"
   },
   "ihtamma": {
    "lemma": "اِهْتَمَّ",
@@ -4092,6 +4488,16 @@
    "level": 3,
    "root": "ج م ع",
    "form": "VIII"
+  },
+  "ikhlas": {
+   "lemma": "إِخْلَاص",
+   "pos": "noun",
+   "gloss": {
+    "en": "sincerity",
+    "tr": "ihlâs, samimiyet"
+   },
+   "level": 4,
+   "root": "خ ل ص"
   },
   "ikhtabara": {
    "lemma": "اِخْتَبَرَ",
@@ -4171,6 +4577,17 @@
     "tr": "-den başka, ancak"
    },
    "level": 3
+  },
+  "ilm": {
+   "lemma": "عِلْم",
+   "pos": "noun",
+   "gloss": {
+    "en": "knowledge",
+    "tr": "ilim, bilgi"
+   },
+   "level": 2,
+   "root": "ع ل م",
+   "plural": "عُلُوم"
   },
   "iltafata": {
    "lemma": "اِلْتَفَتَ",
@@ -4352,6 +4769,16 @@
    "level": 4,
    "root": "ن ص ف"
   },
+  "insan": {
+   "lemma": "إِنْسَان",
+   "pos": "noun",
+   "gloss": {
+    "en": "human being",
+    "tr": "insan"
+   },
+   "level": 1,
+   "root": "أ ن س"
+  },
   "insani": {
    "lemma": "إِنْسَانِيّ",
    "pos": "noun",
@@ -4424,6 +4851,16 @@
     "tr": "(fırsatı) kollayıp yakalamak"
    },
    "level": 6
+  },
+  "intalaqa": {
+   "lemma": "اِنْطَلَقَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to set out, to depart (Form VII)",
+    "tr": "yola çıkmak, gitmek (infiʿâl)"
+   },
+   "level": 3,
+   "root": "ط ل ق"
   },
   "intazaa": {
    "lemma": "انْتَزَعَ",
@@ -4505,6 +4942,17 @@
    },
    "level": 4
   },
+  "irtaada": {
+   "lemma": "اِرْتَعَدَ",
+   "root": "ر ع د",
+   "pos": "verb",
+   "form": "VIII",
+   "gloss": {
+    "en": "to tremble, to shake (with fear or cold)",
+    "tr": "titremek (korkudan ya da soğuktan)"
+   },
+   "level": 5
+  },
   "irtaba": {
    "lemma": "اِرْتَابَ",
    "root": "ر ي ب",
@@ -4536,6 +4984,16 @@
     "tr": "sarsılma"
    },
    "level": 6
+  },
+  "ishra": {
+   "lemma": "عِشْرَة",
+   "root": "ع ش ر",
+   "pos": "noun",
+   "gloss": {
+    "en": "companionship, social dealings",
+    "tr": "geçim, ülfet"
+   },
+   "level": 4
   },
   "ishrun": {
    "lemma": "عِشْرُونَ",
@@ -4597,6 +5055,17 @@
    },
    "level": 1,
    "root": "س ل م"
+  },
+  "ism": {
+   "lemma": "اِسْم",
+   "root": "س م و",
+   "pos": "noun",
+   "plural": "أَسْمَاء",
+   "gloss": {
+    "en": "name, noun",
+    "tr": "isim, ad"
+   },
+   "level": 1
   },
   "ism-name": {
    "lemma": "اسْم",
@@ -4837,6 +5306,16 @@
    },
    "level": 5
   },
+  "itimad": {
+   "lemma": "اِعْتِمَاد",
+   "pos": "noun",
+   "gloss": {
+    "en": "reliance (masdar of اعْتَمَدَ)",
+    "tr": "dayanma, itimat"
+   },
+   "level": 3,
+   "root": "ع م د"
+  },
   "ittabaa": {
    "lemma": "اِتَّبَعَ",
    "pos": "verb",
@@ -4879,6 +5358,16 @@
    },
    "level": 4,
    "root": "ت ب ع"
+  },
+  "ittila": {
+   "lemma": "اِطِّلَاع",
+   "root": "ط ل ع",
+   "pos": "noun",
+   "gloss": {
+    "en": "acquaintance with, knowing the inside of (masdar of اِطَّلَعَ عَلَى)",
+    "tr": "bir şeye vâkıf olma, iç yüzünü bilme («ittalaa alâ»nın masdarı)"
+   },
+   "level": 5
   },
   "ityan": {
    "lemma": "إِتْيَان",
@@ -5075,6 +5564,16 @@
    "level": 1,
    "root": "ج د د"
   },
+  "jinn": {
+   "lemma": "جِنّ",
+   "pos": "noun",
+   "gloss": {
+    "en": "the jinn",
+    "tr": "cin"
+   },
+   "level": 2,
+   "root": "ج ن ن"
+  },
   "jism": {
    "lemma": "جِسْم",
    "root": "ج س م",
@@ -5085,6 +5584,16 @@
    },
    "level": 3
   },
+  "jiwar": {
+   "lemma": "جِوَار",
+   "pos": "noun",
+   "gloss": {
+    "en": "neighbourhood, being next to",
+    "tr": "komşuluk, civar"
+   },
+   "level": 4,
+   "root": "ج و ر"
+  },
   "judan": {
    "lemma": "جُدْعَان",
    "pos": "propn",
@@ -5093,6 +5602,16 @@
     "tr": "Cüd'ân — «Abdullah b. Cüd'ân»da, Mekke'nin Teymî eşrafından"
    },
    "level": 5
+  },
+  "juhd": {
+   "lemma": "جَهْد",
+   "pos": "noun",
+   "gloss": {
+    "en": "hardship, strain; بَلَغَ مِنِّي الْجَهْدُ: the strain reached its utmost in me",
+    "tr": "meşakkat, zorlanma; «beleğa minni'l-cehdu»: zorlanma bende son haddine vardı"
+   },
+   "level": 3,
+   "root": "ج ه د"
   },
   "julus": {
    "lemma": "جُلُوس",
@@ -5181,6 +5700,17 @@
    },
    "level": 2
   },
+  "kadhdhaba": {
+   "lemma": "كَذَّبَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to call a liar, to deny the truth of",
+    "tr": "yalanlamak, tekzîb etmek"
+   },
+   "level": 3,
+   "root": "ك ذ ب",
+   "form": "II"
+  },
   "kafir": {
    "lemma": "كَافِر",
    "pos": "noun",
@@ -5221,6 +5751,25 @@
    "level": 2,
    "root": "ك ل م"
   },
+  "kall-burden": {
+   "lemma": "كَلّ",
+   "root": "ك ل ل",
+   "pos": "noun",
+   "gloss": {
+    "en": "one who is a burden on others — the weak, the orphan, the dependant",
+    "tr": "başkasına yük olan — zayıf, yetim, bakıma muhtaç"
+   },
+   "level": 6
+  },
+  "kalla": {
+   "lemma": "كَلَّا",
+   "pos": "part",
+   "gloss": {
+    "en": "no indeed! (rebuke and deterrence)",
+    "tr": "hayır, asla! (red' ve zecir)"
+   },
+   "level": 4
+  },
   "kama": {
    "lemma": "كَمَا",
    "pos": "part",
@@ -5260,6 +5809,17 @@
     "tr": "şeref, haysiyet"
    },
    "level": 5
+  },
+  "kasaba": {
+   "lemma": "كَسَبَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to earn, acquire (كَسَبَ يَكْسِبُ)",
+    "tr": "kazanmak (كَسَبَ يَكْسِبُ)"
+   },
+   "level": 2,
+   "root": "ك س ب",
+   "form": "I"
   },
   "kasb": {
    "lemma": "كَسْب",
@@ -5341,6 +5901,16 @@
    },
    "level": 1
   },
+  "khaffafa": {
+   "lemma": "خَفَّفَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to lighten, to ease (خَفَّفَ عَنْهُ); (grammar) to drop the shadda of إِنَّ / أَنَّ",
+    "tr": "hafifletmek («haffefe anhu»); (nahiv) inne / enne'nin şeddesini kaldırmak"
+   },
+   "level": 4,
+   "root": "خ ف ف"
+  },
   "khal-uncle": {
    "lemma": "خَال",
    "root": "خ و ل",
@@ -5373,6 +5943,17 @@
    "level": 6,
    "root": "خ ل و"
   },
+  "khalaqa": {
+   "lemma": "خَلَقَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to create",
+    "tr": "yaratmak"
+   },
+   "level": 1,
+   "root": "خ ل ق",
+   "form": "I"
+  },
   "khalf": {
    "lemma": "خَلْفَ",
    "pos": "noun",
@@ -5391,6 +5972,16 @@
     "tr": "yaratıcı; hâlik (ism-i fâil)"
    },
    "level": 3,
+   "root": "خ ل ق"
+  },
+  "khalq": {
+   "lemma": "خَلْق",
+   "pos": "noun",
+   "gloss": {
+    "en": "creation, created beings",
+    "tr": "halk, mahlukat"
+   },
+   "level": 2,
    "root": "خ ل ق"
   },
   "khamada": {
@@ -5454,6 +6045,17 @@
    "level": 4,
    "root": "خ ر ق"
   },
+  "khashiya": {
+   "lemma": "خَشِيَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to fear, dread (naqis: خَشِيَ يَخْشَى)",
+    "tr": "korkmak (nâkıs: خَشِيَ يَخْشَى)"
+   },
+   "level": 3,
+   "root": "خ ش ي",
+   "form": "I"
+  },
   "khata-step": {
    "lemma": "خَطَا",
    "root": "خ ط و",
@@ -5464,6 +6066,16 @@
     "tr": "adım atmak"
    },
    "level": 5
+  },
+  "khataba": {
+   "lemma": "خَاطَبَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to address (Form III)",
+    "tr": "hitap etmek (mufâale)"
+   },
+   "level": 1,
+   "root": "خ ط ب"
   },
   "khataba-sermon": {
    "lemma": "خَطَبَ",
@@ -5527,6 +6139,16 @@
     "tr": "hayır, iyilik"
    },
    "level": 1
+  },
+  "khibra": {
+   "lemma": "خِبْرَة",
+   "root": "خ ب ر",
+   "pos": "noun",
+   "gloss": {
+    "en": "knowledge gained by experience, expertise (بِ: in)",
+    "tr": "tecrübeyle edinilen bilgi, uzmanlık («bi» ile)"
+   },
+   "level": 4
   },
   "khuluq": {
    "lemma": "خُلُق",
@@ -5815,6 +6437,15 @@
    },
    "level": 2
   },
+  "lam-qasam": {
+   "lemma": "لَ (لَامُ الْقَسَمِ)",
+   "pos": "part",
+   "gloss": {
+    "en": "the lam of the oath / its answer",
+    "tr": "kasem lâmı / cevabında düşen lâm"
+   },
+   "level": 4
+  },
   "lamasa": {
    "lemma": "لَمَسَ",
    "pos": "verb",
@@ -5833,6 +6464,16 @@
     "tr": "…-ınca, …-dığı zaman (mâzî ile)"
    },
    "level": 3
+  },
+  "lamma-touch": {
+   "lemma": "لَمَّة",
+   "root": "ل م م",
+   "pos": "noun",
+   "gloss": {
+    "en": "a touch, a passing visitation (of a devil): لَمَّةٌ مِنَ الشَّيْطَانِ",
+    "tr": "ilişme, uğrayış (şeytanın): «lemmetün mine'ş-şeytân»"
+   },
+   "level": 6
   },
   "laqa-befit": {
    "lemma": "لَاقَ",
@@ -5997,6 +6638,15 @@
    "root": "ل غ و",
    "plural": "لُغَات"
   },
+  "ma-hijaziyya": {
+   "lemma": "مَا (الْحِجَازِيَّة)",
+   "pos": "part",
+   "gloss": {
+    "en": "«ma» that governs like laysa",
+    "tr": "«ليس» gibi amel eden «ما»"
+   },
+   "level": 5
+  },
   "ma-istifham": {
    "lemma": "مَا (الاِسْتِفْهَامِيَّة)",
    "pos": "pron",
@@ -6134,6 +6784,16 @@
    },
    "level": 1,
    "root": "ع د د"
+  },
+  "madum": {
+   "lemma": "مَعْدُوم",
+   "root": "ع د م",
+   "pos": "noun",
+   "gloss": {
+    "en": "the non-existent; (here) the destitute, one who has nothing",
+    "tr": "yok olan; (burada) hiçbir şeyi olmayan yoksul"
+   },
+   "level": 4
   },
   "mafsada": {
    "lemma": "مَفْسَدَة",
@@ -6316,6 +6976,15 @@
    },
    "level": 2
   },
+  "man-mawsula": {
+   "lemma": "مَنْ (الْمَوْصُولَة)",
+   "pos": "pron",
+   "gloss": {
+    "en": "the one(s) who (relative man)",
+    "tr": "o kimse(ler) ki (ism-i mevsûl men)"
+   },
+   "level": 3
+  },
   "manaf": {
    "lemma": "مَنَاف",
    "pos": "propn",
@@ -6335,6 +7004,16 @@
    },
    "level": 5
   },
+  "manzila": {
+   "lemma": "مَنْزِلَة",
+   "pos": "noun",
+   "gloss": {
+    "en": "place, standing, station",
+    "tr": "menzile, mertebe"
+   },
+   "level": 3,
+   "root": "ن ز ل"
+  },
   "marara": {
    "lemma": "مَرَارَة",
    "root": "م ر ر",
@@ -6344,6 +7023,16 @@
     "tr": "acılık"
    },
    "level": 5
+  },
+  "mardi": {
+   "lemma": "مَرْضِيّ",
+   "pos": "noun",
+   "gloss": {
+    "en": "pleasing, well-pleasing (a passive participle)",
+    "tr": "hoş, razı olunan (ism-i mef'ûl)"
+   },
+   "level": 3,
+   "root": "ر ض و"
   },
   "marfu-raised": {
    "lemma": "مَرْفُوع",
@@ -6365,6 +7054,16 @@
     "tr": "hastalanmak"
    },
    "level": 2
+  },
+  "marifa": {
+   "lemma": "مَعْرِفَة",
+   "pos": "noun",
+   "gloss": {
+    "en": "knowing, cognition",
+    "tr": "marifet, bilme"
+   },
+   "level": 3,
+   "root": "ع ر ف"
   },
   "markaz": {
    "lemma": "مَرْكَز",
@@ -6500,6 +7199,16 @@
    "level": 1,
    "root": "س ج د"
   },
+  "mass-touch": {
+   "lemma": "مَسّ",
+   "root": "م س س",
+   "pos": "noun",
+   "gloss": {
+    "en": "a touch; مَسٌّ مِنَ الْجِنِّ: a touch of the jinn, madness",
+    "tr": "dokunma; «messün mine'l-cinn»: cin çarpması, delilik"
+   },
+   "level": 5
+  },
   "mata-die": {
    "lemma": "مَاتَ",
    "root": "م و ت",
@@ -6552,6 +7261,16 @@
    "level": 3,
    "root": "و ج د"
   },
+  "mawla": {
+   "lemma": "مَوْلَى",
+   "root": "و ل ي",
+   "pos": "noun",
+   "gloss": {
+    "en": "master, protecting lord",
+    "tr": "mevlâ, efendi"
+   },
+   "level": 3
+  },
   "mawt": {
    "lemma": "مَوْت",
    "root": "م و ت",
@@ -6561,6 +7280,16 @@
     "tr": "ölüm"
    },
    "level": 1
+  },
+  "mawud": {
+   "lemma": "مَوْعُود",
+   "pos": "noun",
+   "gloss": {
+    "en": "promised (ism mafʿūl of وَعَدَ)",
+    "tr": "vaad edilen (وَعَدَ'nin ism-i mef'ûlü)"
+   },
+   "level": 5,
+   "root": "و ع د"
   },
   "mayyit": {
    "lemma": "مَيِّت",
@@ -6581,6 +7310,16 @@
    },
    "level": 3,
    "root": "ظ ل م"
+  },
+  "milad": {
+   "lemma": "مِيلَاد",
+   "root": "و ل د",
+   "pos": "noun",
+   "gloss": {
+    "en": "birth, nativity; لِلْمِيلَادِ: of the Christian era (AD)",
+    "tr": "doğum; li'l-mîlâd: milâdî"
+   },
+   "level": 5
   },
   "min": {
    "lemma": "مِنْ",
@@ -6621,6 +7360,26 @@
     "tr": "tarihçi"
    },
    "level": 5
+  },
+  "muayyad": {
+   "lemma": "مُؤَيَّد",
+   "pos": "noun",
+   "gloss": {
+    "en": "confirmed, supported (ism mafʿūl of Form II)",
+    "tr": "teyit edilmiş, desteklenmiş (tef'îl ism-i mef'ûlü)"
+   },
+   "level": 4,
+   "root": "أ ي د"
+  },
+  "muazzar": {
+   "lemma": "مُؤَزَّر",
+   "root": "أ ز ر",
+   "pos": "noun",
+   "gloss": {
+    "en": "strong, mighty (of help) — نَصْرًا مُؤَزَّرًا: with a mighty help (the passive participle of أَزَّرَ «to strengthen»)",
+    "tr": "güçlü, kuvvetli (yardım) — «nasran müezzeran»: güçlü bir yardımla («ezzera»nın ism-i mef'ûlü)"
+   },
+   "level": 6
   },
   "mubarak": {
    "lemma": "مُبَارَك",
@@ -6759,6 +7518,16 @@
    "level": 2,
    "root": "ك ر م"
   },
+  "mukhrij": {
+   "lemma": "مُخْرِج",
+   "pos": "noun",
+   "gloss": {
+    "en": "one who brings out, who drives out — the active participle of أَخْرَجَ (pl. مُخْرِجُونَ)",
+    "tr": "çıkaran, süren — «ahrace»nin ism-i fâili (çoğ. muhricûn)"
+   },
+   "level": 4,
+   "root": "خ ر ج"
+  },
   "mukrim": {
    "lemma": "مُكْرِم",
    "pos": "noun",
@@ -6878,6 +7647,15 @@
    "level": 5,
    "root": "م ر أ"
   },
+  "musa": {
+   "lemma": "مُوسَى",
+   "pos": "propn",
+   "gloss": {
+    "en": "Musa (the prophet Moses)",
+    "tr": "Mûsâ (aleyhisselâm)"
+   },
+   "level": 1
+  },
   "mushrik": {
    "lemma": "مُشْرِك",
    "pos": "noun",
@@ -6920,6 +7698,16 @@
     "tr": "zayıf, zayıf sayılan (istad'afe'nin ism-i mef'ûlü)"
    },
    "level": 6
+  },
+  "mustafa": {
+   "lemma": "مُصْطَفًى",
+   "pos": "noun",
+   "gloss": {
+    "en": "chosen, elect (passive participle of iṣṭafā, form VIII); plural muṣṭafawna",
+    "tr": "seçkin, mustafâ (ıstafâ'nın ism-i mef'ûlü, VIII. bab); çoğulu mustafevne"
+   },
+   "level": 4,
+   "root": "ص ف و"
   },
   "mustamara": {
    "lemma": "مُسْتَعْمَرَة",
@@ -6970,6 +7758,16 @@
     "tr": "müsteşrik, şarkiyatçı"
    },
    "level": 6
+  },
+  "mutaajjib": {
+   "lemma": "مُتَعَجِّب",
+   "root": "ع ج ب",
+   "pos": "noun",
+   "gloss": {
+    "en": "wondering, astonished (the active participle of تَعَجَّبَ)",
+    "tr": "hayret eden, şaşkın («teaccebe»nin ism-i fâili)"
+   },
+   "level": 3
   },
   "mutahaddi": {
    "lemma": "مُتَحَدٍّ",
@@ -7060,6 +7858,35 @@
    },
    "level": 4
   },
+  "muwaffaq": {
+   "lemma": "مُوَفَّق",
+   "root": "و ف ق",
+   "pos": "noun",
+   "gloss": {
+    "en": "granted success (by Allah) — the passive participle of وَفَّقَ",
+    "tr": "muvaffak, Allah'ın başarı verdiği («vaffaka»nın ism-i mef'ûlü)"
+   },
+   "level": 4
+  },
+  "muwafiq": {
+   "lemma": "مُوَافِق",
+   "pos": "noun",
+   "gloss": {
+    "en": "agreeing, in accordance — the Form III ism fāʿil of وَافَقَ",
+    "tr": "uygun, mutâbık — vâfeka'nın ism-i fâili"
+   },
+   "level": 3,
+   "root": "و ف ق"
+  },
+  "naam": {
+   "lemma": "نَعَمْ",
+   "pos": "part",
+   "gloss": {
+    "en": "yes (the answer particle)",
+    "tr": "evet (cevap harfi)"
+   },
+   "level": 1
+  },
   "naam-camels": {
    "lemma": "نَعَم",
    "root": "ن ع م",
@@ -7111,6 +7938,17 @@
     "tr": "nebî, peygamber"
    },
    "level": 1
+  },
+  "nada": {
+   "lemma": "نَادَى",
+   "root": "ن د و",
+   "pos": "verb",
+   "form": "III",
+   "gloss": {
+    "en": "to call out to",
+    "tr": "seslenmek, nida etmek"
+   },
+   "level": 4
   },
   "nadr": {
    "lemma": "النَّضْر",
@@ -7183,6 +8021,16 @@
    "level": 2,
    "root": "ن ح و"
   },
+  "naiba": {
+   "lemma": "نَائِبَة",
+   "root": "ن و ب",
+   "pos": "noun",
+   "gloss": {
+    "en": "a misfortune, a calamity that befalls one (pl. نَوَائِب)",
+    "tr": "başa gelen musibet, felaket (çoğ. nevâib)"
+   },
+   "level": 5
+  },
   "naima": {
    "lemma": "نَعِمَ",
    "pos": "verb",
@@ -7221,6 +8069,16 @@
     "tr": "çürümüş, ufalanmış (kemik)"
    },
    "level": 6
+  },
+  "namus": {
+   "lemma": "نَامُوس",
+   "pos": "noun",
+   "gloss": {
+    "en": "a law; النَّامُوسُ الْأَكْبَرُ: the great keeper of secrets — Jibrīl",
+    "tr": "kanun; «en-Nâmûsü'l-ekber»: büyük sır sahibi — Cebrâil"
+   },
+   "level": 3,
+   "root": "ن م س"
   },
   "naqd-critique": {
    "lemma": "نَقْد",
@@ -7383,6 +8241,15 @@
    },
    "level": 5
   },
+  "nawfal": {
+   "lemma": "نَوْفَل",
+   "pos": "propn",
+   "gloss": {
+    "en": "Nawfal — here the father of Waraqa ibn Nawfal",
+    "tr": "Nevfel — burada Varaka b. Nevfel'in babası"
+   },
+   "level": 6
+  },
   "nawm": {
    "lemma": "نَوْم",
    "root": "ن و م",
@@ -7534,6 +8401,15 @@
    },
    "level": 4,
    "root": "ن"
+  },
+  "nun-wiqaya": {
+   "lemma": "نِ (نُونُ الْوِقَايَةِ)",
+   "pos": "part",
+   "gloss": {
+    "en": "the nūn of protection before the speaker's yāʾ",
+    "tr": "vikâye nûnu — mütekellim yâsından önce"
+   },
+   "level": 4
   },
   "nuqta": {
    "lemma": "نُقْطَة",
@@ -7800,6 +8676,17 @@
    },
    "level": 1
   },
+  "qalam": {
+   "lemma": "قَلَم",
+   "pos": "noun",
+   "gloss": {
+    "en": "a pen (pl. أَقْلَام)",
+    "tr": "kalem (ç. أَقْلَام)"
+   },
+   "level": 1,
+   "root": "ق ل م",
+   "plural": "أَقْلَام"
+  },
   "qalaq": {
    "lemma": "قَلَق",
    "root": "ق ل ق",
@@ -7853,6 +8740,17 @@
    },
    "level": 6
   },
+  "qara-host": {
+   "lemma": "قَرَى",
+   "pos": "verb",
+   "gloss": {
+    "en": "to entertain a guest, offer hospitality (naqis-ya: قَرَى يَقْرِي)",
+    "tr": "misafiri ağırlamak (nâkıs-yâî: قَرَى يَقْرِي)"
+   },
+   "level": 5,
+   "root": "ق ر ي",
+   "form": "I"
+  },
   "qaraa": {
    "lemma": "قَرَأَ",
    "pos": "verb",
@@ -7862,6 +8760,16 @@
    },
    "level": 1,
    "root": "ق ر أ"
+  },
+  "qari-reader": {
+   "lemma": "قَارِئ",
+   "root": "ق ر أ",
+   "pos": "noun",
+   "gloss": {
+    "en": "one who reads; مَا أَنَا بِقَارِئٍ: I am not one who (can) read",
+    "tr": "okuyan; «mâ ene bi-kâriin»: ben okuma bilen biri değilim"
+   },
+   "level": 3
   },
   "qarib": {
    "lemma": "قَرِيب",
@@ -7915,6 +8823,26 @@
    },
    "level": 1,
    "root": "ق ص ر"
+  },
+  "qassa": {
+   "lemma": "قَصَّ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to relate, narrate",
+    "tr": "anlatmak; kıssa etmek"
+   },
+   "level": 3,
+   "root": "ق ص ص"
+  },
+  "qatala-fight": {
+   "lemma": "قَاتَلَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to fight (Form III)",
+    "tr": "savaşmak (müfâale)"
+   },
+   "level": 1,
+   "root": "ق ت ل"
   },
   "qatl": {
    "lemma": "قَتْل",
@@ -8221,6 +9149,16 @@
    },
    "level": 2
   },
+  "rafa-hr": {
+   "lemma": "رَأْفَة",
+   "pos": "noun",
+   "gloss": {
+    "en": "pity, tender mercy",
+    "tr": "şefkat, merhamet"
+   },
+   "level": 6,
+   "root": "ر أ ف"
+  },
   "rafaa": {
    "lemma": "رَفَعَ",
    "root": "ر ف ع",
@@ -8379,6 +9317,16 @@
    "level": 1,
    "root": "ر ك ب",
    "form": "I"
+  },
+  "ramadan": {
+   "lemma": "رَمَضَان",
+   "root": "ر م ض",
+   "pos": "propn",
+   "gloss": {
+    "en": "Ramadan",
+    "tr": "Ramazan"
+   },
+   "level": 1
   },
   "raqiq-tf": {
    "lemma": "رَقِيق",
@@ -8594,6 +9542,17 @@
    },
    "level": 3,
    "root": "س ع د"
+  },
+  "saala": {
+   "lemma": "سَأَلَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to ask",
+    "tr": "sormak"
+   },
+   "level": 1,
+   "root": "س أ ل",
+   "form": "I"
   },
   "sabab": {
    "lemma": "سَبَب",
@@ -9016,6 +9975,17 @@
    },
    "level": 5
   },
+  "shahada": {
+   "lemma": "شَهَادَة",
+   "pos": "noun",
+   "gloss": {
+    "en": "testimony",
+    "tr": "şehâdet; tanıklık"
+   },
+   "level": 2,
+   "root": "ش ه د",
+   "plural": "شَهَادَات"
+  },
   "shahida": {
    "lemma": "شَهِدَ",
    "pos": "verb",
@@ -9098,6 +10068,16 @@
    },
    "level": 6,
    "root": "ش ي م"
+  },
+  "shamail": {
+   "lemma": "شَمَائِل",
+   "root": "ش م ل",
+   "pos": "noun",
+   "gloss": {
+    "en": "qualities, natural dispositions (the plural of شِمَال)",
+    "tr": "şemâil, tabiî huylar («şimâl»in çoğulu)"
+   },
+   "level": 5
   },
   "shamata": {
    "lemma": "شَمَاتَة",
@@ -9224,6 +10204,17 @@
     "tr": "yaşlı, şeyh"
    },
    "level": 2
+  },
+  "shaytan": {
+   "lemma": "شَيْطَان",
+   "pos": "noun",
+   "gloss": {
+    "en": "satan, devil",
+    "tr": "şeytan"
+   },
+   "level": 2,
+   "root": "ش ط ن",
+   "plural": "شَيَاطِين"
   },
   "shib": {
    "lemma": "شِعْب",
@@ -9477,6 +10468,16 @@
    },
    "level": 2
   },
+  "suluk": {
+   "lemma": "سُلُوك",
+   "pos": "noun",
+   "gloss": {
+    "en": "conduct, behaviour; a way of going",
+    "tr": "gidişat, davranış; yol tutma"
+   },
+   "level": 4,
+   "root": "س ل ك"
+  },
   "sun": {
    "lemma": "صُنْع",
    "pos": "noun",
@@ -9656,6 +10657,16 @@
    },
    "level": 6
   },
+  "tabanna": {
+   "lemma": "تَبَنَّى",
+   "pos": "verb",
+   "gloss": {
+    "en": "to adopt (as a son; a cause) (Form V)",
+    "tr": "evlât edinmek; benimsemek (tefe''ul)"
+   },
+   "level": 2,
+   "root": "ب ن و"
+  },
   "tabashir": {
    "lemma": "تَبَاشِير",
    "root": "ب ش ر",
@@ -9750,6 +10761,17 @@
    "root": "ت ج ر",
    "plural": "تُجَّار"
   },
+  "tajriba": {
+   "lemma": "تَجْرِبَة",
+   "pos": "noun",
+   "gloss": {
+    "en": "an experience, a trial",
+    "tr": "tecrübe"
+   },
+   "level": 2,
+   "root": "ج ر ب",
+   "plural": "تَجَارِب"
+  },
   "tajribi": {
    "lemma": "تَجْرِيبِيّ",
    "root": "ج ر ب",
@@ -9791,6 +10813,16 @@
    },
    "level": 3,
    "root": "خ م ن"
+  },
+  "takid": {
+   "lemma": "تَأْكِيد",
+   "pos": "noun",
+   "gloss": {
+    "en": "emphasis (masdar, Form II)",
+    "tr": "te'kîd; pekiştirme (masdar, tef'îl)"
+   },
+   "level": 3,
+   "root": "أ ك د"
   },
   "tala-long": {
    "lemma": "طَالَ",
@@ -9935,6 +10967,27 @@
    },
    "level": 6
   },
+  "tanafa": {
+   "lemma": "تَنَافَى",
+   "root": "ن ف ي",
+   "pos": "verb",
+   "form": "VI",
+   "gloss": {
+    "en": "to be incompatible (with: مَعَ), to exclude one another",
+    "tr": "bağdaşmamak, birbirini dışlamak («mea» ile)"
+   },
+   "level": 6
+  },
+  "tanassara": {
+   "lemma": "تَنَصَّرَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to become a Christian (Form V)",
+    "tr": "Hıristiyan olmak (tefe''ul)"
+   },
+   "level": 2,
+   "root": "ن ص ر"
+  },
   "taqallus": {
    "lemma": "تَقَلُّص",
    "root": "ق ل ص",
@@ -10027,6 +11080,16 @@
    },
    "level": 4
   },
+  "tarikh": {
+   "lemma": "تَارِيخ",
+   "pos": "noun",
+   "gloss": {
+    "en": "history",
+    "tr": "tarih"
+   },
+   "level": 1,
+   "root": "أ ر خ"
+  },
   "tariq": {
    "lemma": "طَرِيق",
    "pos": "noun",
@@ -10065,6 +11128,17 @@
    "gloss": {
     "en": "to conceive, form a notion of",
     "tr": "tasavvur etmek"
+   },
+   "level": 4
+  },
+  "tatabaa": {
+   "lemma": "تَتَابَعَ",
+   "root": "ت ب ع",
+   "pos": "verb",
+   "form": "VI",
+   "gloss": {
+    "en": "to follow one upon another, to come in succession",
+    "tr": "ardı ardına gelmek"
    },
    "level": 4
   },
@@ -10190,12 +11264,33 @@
    "level": 2,
    "root": "ث ب ت"
   },
+  "thabbata": {
+   "lemma": "ثَبَّتَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to make firm (Form II)",
+    "tr": "sağlamlaştırmak, sâbit kılmak"
+   },
+   "level": 4,
+   "root": "ث ب ت",
+   "bab": "II"
+  },
   "thalathun": {
    "lemma": "ثَلَاثُونَ",
    "pos": "noun",
    "gloss": {
     "en": "thirty",
     "tr": "otuz"
+   },
+   "level": 2,
+   "root": "ث ل ث"
+  },
+  "thalitha": {
+   "lemma": "الثَّالِثَة",
+   "pos": "noun",
+   "gloss": {
+    "en": "the third (feminine)",
+    "tr": "üçüncüsü (müennes)"
    },
    "level": 2,
    "root": "ث ل ث"
@@ -10328,6 +11423,15 @@
    "root": "و ه م",
    "plural": "تُهَم"
   },
+  "ughustus": {
+   "lemma": "أُغُسْطُس",
+   "pos": "propn",
+   "gloss": {
+    "en": "August — the eighth month of the Roman (Julian / Gregorian) year",
+    "tr": "Ağustos — Rûmî (Julyen / Gregoryen) yılın sekizinci ayı"
+   },
+   "level": 4
+  },
   "ukhra": {
    "lemma": "أُخْرَى",
    "root": "أ خ ر",
@@ -10428,6 +11532,15 @@
     "tr": "ve"
    },
    "level": 1
+  },
+  "wa-qasam": {
+   "lemma": "وَ (الْقَسَم)",
+   "pos": "part",
+   "gloss": {
+    "en": "the waw of the oath — وَاللهِ: by God",
+    "tr": "kasem vâvı — vallâhi"
+   },
+   "level": 3
   },
   "wad": {
    "lemma": "وَعْد",
@@ -10549,6 +11662,16 @@
    "level": 2,
    "root": "و ح ي"
   },
+  "wai-awareness": {
+   "lemma": "وَعْي",
+   "root": "و ع ي",
+   "pos": "noun",
+   "gloss": {
+    "en": "awareness, full consciousness (the maṣdar of وَعَى)",
+    "tr": "şuur, idrak («vaâ»nın masdarı)"
+   },
+   "level": 5
+  },
   "wail-name": {
    "lemma": "وَائِل",
    "pos": "propn",
@@ -10652,6 +11775,15 @@
    },
    "level": 1
   },
+  "waraqa-name": {
+   "lemma": "وَرَقَة",
+   "pos": "propn",
+   "gloss": {
+    "en": "Waraqa ibn Nawfal — Khadīja's cousin, who had become a Christian and read the scriptures",
+    "tr": "Varaka b. Nevfel — Hz. Hatice'nin amcasının oğlu, Hristiyan olmuş ve kitapları okumuş"
+   },
+   "level": 4
+  },
   "wasala": {
    "lemma": "وَصَلَ",
    "root": "و ص ل",
@@ -10753,6 +11885,16 @@
    },
    "level": 3,
    "root": "ي م ن"
+  },
+  "yaqaza": {
+   "lemma": "يَقَظَة",
+   "pos": "noun",
+   "gloss": {
+    "en": "wakefulness",
+    "tr": "uyanıklık"
+   },
+   "level": 4,
+   "root": "ي ق ظ"
   },
   "yathrib": {
    "lemma": "يَثْرِب",
@@ -10915,6 +12057,27 @@
    "level": 5,
    "root": "ظ ل ل"
   },
+  "zaman": {
+   "lemma": "زَمَان",
+   "pos": "noun",
+   "gloss": {
+    "en": "time, age",
+    "tr": "zaman, devir"
+   },
+   "level": 2,
+   "root": "ز م ن"
+  },
+  "zammala": {
+   "lemma": "زَمَّلَ",
+   "root": "ز م ل",
+   "pos": "verb",
+   "form": "II",
+   "gloss": {
+    "en": "to wrap up (in a garment)",
+    "tr": "(elbiseye) sarmak, örtmek"
+   },
+   "level": 5
+  },
   "zara": {
    "lemma": "زَارَ",
    "root": "ز و ر",
@@ -10968,6 +12131,15 @@
    "level": 4,
    "root": "ز و ج",
    "form": "II"
+  },
+  "zayd-ibn-haritha": {
+   "lemma": "زَيْد",
+   "pos": "propn",
+   "gloss": {
+    "en": "Zayd ibn Ḥāritha al-Kalbī, the Companion — the Prophet's freedman, for a time called Zayd ibn Muḥammad",
+    "tr": "Zeyd b. Hârise el-Kelbî, sahâbî — Peygamber'in âzatlısı; bir süre «Zeyd b. Muhammed» diye çağrıldı"
+   },
+   "level": 2
   },
   "zill": {
    "lemma": "ظِلّ",

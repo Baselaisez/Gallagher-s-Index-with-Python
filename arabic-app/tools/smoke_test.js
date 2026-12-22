@@ -4139,7 +4139,8 @@ if (!CHROME) {
     // affordable: 60.2/74.5 -> 61.2/76.5, stable across three seeds
     // (61.2-61.3 / 75.4-76.5). A fifth pair (governor-key×position) was
     // noise alone and nothing in the ensemble — dropped. Floors raised.
-    if (a.cv1 < 63.0) throw new Error('held-out first-guess regressed to ' + a.cv1 + '%');   // (wave 83) the floor rose with the three neighbourhood features
+    // (v373-ML) Irab373 (the neighbours' ending sign, closed key, two-case sign) + Shape373 measured 65.51 / 80.75 → 65.89 / 81.00 (145 folds): the floors just under it
+    if (a.cv1 < 65.8) throw new Error('held-out first-guess regressed to ' + a.cv1 + '%');   // (wave 83) the floor rose with the three neighbourhood features
     // …and re-pinned at 67 when the corpus reached 3,619 labelled tokens. The
     // measured two-guess moved 68.x -> 67.9 as Talkhis chapters 7 and 8 added
     // ~90 labels and reshaped the seventeen folds. That it was the DATA and not
@@ -4147,7 +4148,7 @@ if (!CHROME) {
     // eight new demonstratives removed from PARTICLES scores 51.0 / 67.9 as
     // well — identical to a tenth. Lower a floor only with a measurement in
     // hand and the measurement written down.
-    if (a.cv2 < 75) throw new Error('held-out two-guess regressed to ' + a.cv2 + '%');
+    if (a.cv2 < 80.9) throw new Error('held-out two-guess regressed to ' + a.cv2 + '%');
     // and it must be an HONEST gap: memorising its own corpus always scores higher
     if (a.res1 <= a.cv1) throw new Error('resubstitution should beat held-out; something is leaking');
     // (wave 112) the ceiling follows the corpus, and every move is a measurement: 4.5 s at 76 chapters (v178, ceiling
@@ -5803,8 +5804,9 @@ if (!CHROME) {
     });
     if (r.examples < 12000) throw new Error('the generated set shrank: ' + r.examples);
     if (r.shapes < 30) throw new Error('too few patterns to be worth training: ' + r.shapes);
-    if (r.top1 < 86) throw new Error('unseen-root wazn accuracy regressed to ' + r.top1 + '%');
-    if (r.top2 < 96) throw new Error('two-guess accuracy regressed to ' + r.top2 + '%');
+    // (v373-ML) Shape373 (the zawāʾid skeleton and the vowel pattern) measured 91.7 / 98.9 → 98.6 / 99.8: the floors just under it
+    if (r.top1 < 98.5) throw new Error('unseen-root wazn accuracy regressed to ' + r.top1 + '%');
+    if (r.top2 < 99.7) throw new Error('two-guess accuracy regressed to ' + r.top2 + '%');
     if (r.ms > 4000) throw new Error('grading took ' + r.ms + 'ms — too slow to run in the panel');
     const want = { qadir: 'فَاعِل', mustaghfir: 'مُسْتَفْعِل', maktub: 'مَفْعُول',
                    muminun: 'مُفْعِل', miftah: 'مِفْعَال', alim: 'فَعِيل',
@@ -5982,9 +5984,10 @@ if (!CHROME) {
     if (r.examples < 18000) throw new Error('the rules generated only ' + r.examples + ' examples');
     if (r.roots < 40) throw new Error('too few roots to fold by: ' + r.roots);
     // held out BY ROOT — memorising a root cannot help here
-    if (r.top1 < 72) throw new Error('unseen-root accuracy regressed to ' + r.top1 + '%');
-    if (r.top2 < 88) throw new Error('unseen-root two-guess regressed to ' + r.top2 + '%');
-    if (r.form < 88) throw new Error('form accuracy regressed to ' + r.form + '%');
+    // (v373-ML) Shape373 (the word's vowel pattern, letters masked) measured 74.4 / 90.6 / 90.8 → 77.7 / 92.7 / 93.9: the floors just under it
+    if (r.top1 < 77.6) throw new Error('unseen-root accuracy regressed to ' + r.top1 + '%');
+    if (r.top2 < 92.6) throw new Error('unseen-root two-guess regressed to ' + r.top2 + '%');
+    if (r.form < 93.8) throw new Error('form accuracy regressed to ' + r.form + '%');
         // the GRADE is expensive (five folds over the whole generated set) and is
     // never on a user path — only training is, and that is one pass.
     if (r.ms > 15000) throw new Error('generate+train+grade took ' + r.ms + 'ms');
@@ -13477,8 +13480,9 @@ if (!CHROME) {
     if (p.shaytan !== 'free' || p.arkan !== 'free' || p.yaqzan !== 'barred') throw new Error('فَعْلَان is barred only on evidence of adjectivity: ' + JSON.stringify(p));
     if (p.filastin !== 'barred' || p.abras !== 'barred' || p.tamim !== 'unsure') throw new Error('the foreign name and the أَفْعَل adjective are barred, the rootless تَمِيم is left unsure: ' + JSON.stringify(p));
     // (v348-A) 8 → 9, measured the v333 way: the older shelf still gives 8 (the rows unchanged); the one new row is «الْأَغْلَب» (al-Aghlab al-ʿIjlī, mathal-inda-al-sabah / the proverbs' shelf) — an أَفْعَل proper name, barred by ʿalamiyya + wazn al-fiʿl as MamnuEngine says, the same family as الْأَخْفَش / الْأَعْرَج already listed; the ḍabṭ engine's article-borne name is the gap, not the line
+    // (v373-INT) 9 / 6,320 → 3 / 6,591: the names the lexicon keeps WITH their article (الْمَدَائِن، الْأَغْلَب، الْأَخْفَش …) now reach MamnuEngine — DabtEngine.diptote, switch offAlName373; left: «ثُلَاثَ», and الْأَوْلَى / الْأَقْصَى, whose alif shows no case
     // (v371-T, 2026-12-10) the count pin «≤ 9» is a RATE pin at the measured fraction (rate371): a book that lands raises the count, not the rate
-    if (rate371('MamnuEngine against the ḍabṭ engine on the lexicon', r.dis, r.n, [9, 6320]) || r.n < 3000) throw new Error((rate371.last || '') + ' — the ḍabṭ engine and MamnuEngine should agree on the lexicon: ' + JSON.stringify(r));
+    if (rate371('MamnuEngine against the ḍabṭ engine on the lexicon', r.dis, r.n, [3, 6591]) || r.n < 3000) throw new Error((rate371.last || '') + ' — the ḍabṭ engine and MamnuEngine should agree on the lexicon: ' + JSON.stringify(r));
   });
   await check('wave 100 — «Luqman and His Son», the twelfth original story and the fourth at Level 2: four chapters, sixteen sentences, every token with trilingual i\'rab, free, pending review; the diptote name behind its lam, the vocative بُنَيَّ, the imperatives and prohibitions of defective and hollow verbs, إِذَا with its clause, the dual وَالِدَيْكَ, the five-noun أَبِيهِ, the lam of purpose and the ultimate plural وَصَايَا are tagged; the ḍabṭ engine re-derives its endings', async () => {
     const r = await page.evaluate(() => {
@@ -15462,6 +15466,13 @@ if (!CHROME) {
       ['الْمَفْتُوحِ مَا قَبْلَهَا', 1, 'mawsula/mabni'],
       ['فَقَالَ مَا شَرَائِعُ الْإِسْلَامِ', 1, 'istifham/mabni'],
       ['إِنَّكُمْ وَمَا تَعْبُدُونَ مِنْ دُونِ اللهِ حَصَبُ جَهَنَّمَ', 1, 'mawsula/mabni'],
+      /* (v373-INT) the elative asked for, the extra bāʾ on the diptote elative, the reproach with the one addressed, «أَوَّلَ مَا»; and what they must leave alone */
+      ['فَمَا أَهَمُّ الْفَرِيقَيْنِ عِنْدَكَ وَلَيْسَتَا مُهْتَدِيَتَيْنِ جَمِيعًا فَإِنْ زَعَمْتَ', 0, 'istifham/mabni'],
+      ['فَقَالَ مَا الْمَسْئُولُ عَنْهَا بِأَعْلَمَ مِنَ السَّائِلِ', 1, 'hijaziyya/harf'],
+      ['فَمَا يُجْلِسُكُمْ', 0, 'istifham/mabni'],
+      ['وَكَانَ أَوَّلَ مَا بُدِىءَ بِهِ الرُّؤْيَا الصَّادِقَةُ', 2, 'mawsula/mabni'],
+      ['وَمَا يَعِدُهُمُ الشَّيْطَانُ إِلَّا غُرُورًا', 0, 'nafiya/harf'],
+      ['مَا أَعْرِفُ الرَّجُلَ', 0, 'nafiya/harf'],
     ];
     const got = await rd(cases.map(c => [c[0], c[1]]));
     const bad = cases.map((c, k) => got[k] === c[2] ? null : c[0] + ' [' + c[1] + '] → ' + got[k] + ' (want ' + c[2] + ')').filter(Boolean);
@@ -15521,7 +15532,10 @@ if (!CHROME) {
     /* (v372-ENG, 2026-12-21) 60 / 1,057 → 55 / 1,057, rate371 at the measured fraction: the five «مَا» judged E on 2026-12-11 (research/story-audit-triage-delta-l371.json) are read
        by rule now — MaEngine's five frames (the maṣdarī after «بَعْدَ», the negation before «حَتَّى», the two questions, the relative closed by its ẓarf); no record added */
     /* (v372-INT, 2026-12-21) 55 / 1,057 → 52 / 1,082, measured on the merged tree after the four MaEngine frames, the citing «نَحْوُ» and the line reader's dash (CLAUDE.md «v372-INT»; rate371: never looser) */
-    if (rate371('«مَا» read against its authored line', m.wrong, m.right + m.wrong, [52, 1082]) || m.right < 660) throw new Error((rate371.last || '') + ' — the «مَا» measure fell: ' + J(m) + ' (floor: right ≥ 660)');
+    /* (v373-INT, 2026-12-22) 52 / 1,082 → 52 / 1,097: MaEngine's four frames of v373 (switch offInt373) read al-Nadwī 131:s1 and the new «فَمَا يُجْلِسُكُمْ» (hayat-anas 1:s3); the line reader
+       (CaseEngine.offHarf373 now off) newly judges two of al-Uṣūl al-Munīfa: 3:s9 is read right; 24:s15 «فَمَا أَهَمُّ الْفَرِيقَيْنِ» stays against its line, which writes the negation
+       though its own translation asks («So what is the greater of the two parties») — an authored slip, for the owner */
+    if (rate371('«مَا» read against its authored line', m.wrong, m.right + m.wrong, [52, 1097]) || m.right < 660) throw new Error((rate371.last || '') + ' — the «مَا» measure fell: ' + J(m) + ' (floor: right ≥ 660)');
   });
 
   await check('wave 185 — Marāḥ al-Arwāḥ part five is on the shelf (the sixty pronouns and how they are counted; the origin of هُوَ and the mīm of هُمَا and أَنْتُمَا), its lines say what the words wear (the decade follows the sound plural, اثْنَيْنِ the dual, the imperative on a sukūn takes its kasra only before a sākin, أُدْخِلَ is the passive); the rules it called for hold with their controls (after a nāṣib «أُفْعِلَ» is the muḍāriʿ; a jarr letter alone is the letter; the muḍāriʿ of ṣāra opens kāna\'s clause; a yāʾ-form seated as kāna\'s khabar is no naʿt of the majrūr before it); and across every text a passive verb\'s line names the DEPUTY doer in all three languages, and no word is left at the bare line «اسْمٌ.»', async () => {
@@ -16410,7 +16424,7 @@ if (!CHROME) {
        (mathal-al-maru-yajizu s6, «كَانَ سَيِّءَ الْخُلُقِ») — the received print writes the hamza on the line after the doubled yāʾ, and a received text is
        not corrected without a witness (none found); the rules would seat it on the yāʾ (سَيِّئَ) — for the hoca. Pinned by word, so a second stays a failure. */
     // (v371-T, 2026-12-10) the count pin «≤ 40» is a RATE pin at the measured fraction (rate371): a book that lands raises the count, not the rate
-    if (A.total < 15000 || A.matn + A.later + A.other + A.unknown !== A.total || A.other !== 1 || J(A.otherEx) !== J(['سَيِّءَ']) || rate371('HamzaEngine: the shelf\'s hamzas no rule seats', A.unknown, A.total, [36, 20114]) || A.matn / A.total < 0.96 || A.later < 400 || A.pool.some(n => n < 20)) throw new Error('the shelf\'s hamzas by the five rules: ' + J(A));
+    if (A.total < 15000 || A.matn + A.later + A.other + A.unknown !== A.total || A.other !== 1 || J(A.otherEx) !== J(['سَيِّءَ']) || rate371('HamzaEngine: the shelf\'s hamzas no rule seats', A.unknown, A.total, [3, 21247]) || A.matn / A.total < 0.96 || A.later < 400 || A.pool.some(n => n < 20)) throw new Error('the shelf\'s hamzas by the five rules: ' + J(A));
     if (r.rules.some(x => x.len < 30 || !x.hz || x.en < 30 || x.tr < 30) || J(r.rules.map(x => x.sen)) !== J(['s1', 's2', 's3', 's4', 's5'])) throw new Error('each rule must stand beside its sentence of chapter 62: ' + J(r.rules));
     if (!r.maq.startsWith('وَرِضَائِهِ|'.normalize('NFC')) || !r.maq.includes('مَعْطُوفٌ مَجْرُورٌ بِالْكَسْرَةِ'.normalize('NFC'))) throw new Error('the Maqāmāt\'s corrected word (10:s7 #3): ' + r.maq);
     if (r.ids !== r.uniq || !r.old || !r.neu || !r.oldStr[0] || !r.oldStr[1] || r.oldStr[0] === r.oldStr[1]) throw new Error('the game catalogue: every id once, gHamza (the hamza of the question) and gKursi (the seat) side by side: ' + J([r.ids, r.uniq, r.old, r.neu, r.oldStr]));
@@ -17136,7 +17150,9 @@ if (!CHROME) {
     /* (v372-INT, 2026-12-21) 2974/1120/1 → 3026/1131/1, measured the v371-L way: the merged page with v372-STO's eight stories and al-Nadwī's chapters
        129–131 taken out of its own list audits 2974/1120/1 — the pinned figure, unit for unit. The new content adds 52 clauses and 11 isnāds the audit reads
        and NO violation: the one is still al-Nadwī 109:s4 «شَأْنٌ» (mk3, judged C). Scratch int/tartib.js */
-    if (r.audit !== '3026/1131/1') bad.push('the corpus audit moved: ' + r.audit);
+    /* (v373-INT, 2026-12-22) 3026/1131/1 → 3065/1134/1, measured the same way: this page with v373-SRC's four Ḥayāt spans and al-Nadwī 132–140 taken out of its own list audits
+       3026/1131/1 — the pinned figure, unit for unit. The new content adds 39 clauses and 3 isnāds the audit reads and NO violation (scratch int373/tart.js) */
+    if (r.audit !== '3065/1134/1') bad.push('the corpus audit moved: ' + r.audit);
     if (bad.length) throw new Error(bad.join(' | '));
   });
   await check('v334 — Pause, Kernel and Dabt: the pause hides a case only on a word declined by a vowel (ضَرَبَ، بِهِ، هُوَ، يَعْلَمُونَ، مُسْلِمُونَ — B39; Iẓhār L183), the maqṣūr\'s tanwīn is no tanwīn of naṣb and all its states are estimated (B40); the Kernel reads single verbs as verbs (قُلْ is قَالَ, built; مَدَّ, اِتَّقَى built; يَرْمِي, يَكْتُبُونَ by their class; قَاضٍ the manqūṣ — B31), does not crash on مَا أَحْسَنَ زَيْدًا (B32), sends no noun to the thirty-five doors (B33), and shows the stored lines of the typed words only (B48); Dabt writes مَا أَحْسَنَ السَّمَاءَ (B06)', async () => {
@@ -21634,6 +21650,64 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
   });
   // <<< v371-A
 
+  // >>> v373-SRC — the Ḥayāt al-Ṣaḥāba spans (research/story-imports-hayat-2026-12-10.json → packages; CLAUDE.md «v373-SRC»)
+  await check('v373-SRC — the Ḥayāt al-Ṣaḥāba spans v371-H imported verbatim, first batch: each package\'s letters EQUAL its imported span\'s (no word moved, added or dropped), every vowel the e-text prints kept (only the shelf\'s declared spellings touch one) and every vowel we add named in the about note, the compiler\'s «أخرج …» and source line kept, no correction, a list for the hoca, on «الْأَخْبَار وَالتَّرَاجِم», every key an older package holds reused with its lemma, every audit record on them judged, all awaiting review', async () => {
+    const fs = require('fs'), path = require('path'), J = JSON.stringify, ROOT = path.join(__dirname, '..');
+    // [chapters, sentences, tokens, level, shelf] — the level from the v358-T index (scratch src373/lk/level.py, recorded in CLAUDE.md «v373-SRC»)
+    // (round 7) hayat-anas-ibn-al-nadr: proposed 3, measured 3.54 → Level 4 (the chain's rare names; level.py)
+    const IDS = { 'hayat-salman-wa-qudama': [1, 8, 76, 3, 'akhbar'], 'hayat-ibn-rawaha-yajlis': [1, 5, 77, 6, 'akhbar'], 'hayat-salman-fi-al-madbagha': [1, 8, 77, 5, 'akhbar'],
+                  'hayat-anas-ibn-al-nadr': [1, 8, 80, 4, 'akhbar'] };
+    const IMP = JSON.parse(fs.readFileSync(path.join(ROOT, 'research/story-imports-hayat-2026-12-10.json'), 'utf8')).stories, IMPS = new Set(IMP.map(s => s.slug));
+    const r = await page.evaluate(ids => {
+      const out = {}; for (const id of ids) { const st = STORIES.find(s => s.id === id); if (!st) { out[id] = null; continue; } const S = st.chapters.flatMap(c => c.sentences);
+        out[id] = { shelf: sourceOf(st), n: [st.chapters.length, S.length, S.reduce((a, s) => a + s.tokens.length, 0)], level: st.level, words: S.flatMap(s => s.tokens.map(t => (t.s || t.surface).full)) }; }
+      return { out, shelved: STORIES.map(s => s.id) };
+    }, Object.keys(IDS));
+    const bad = [];
+    for (const id of r.shelved) if (IMPS.has(id) && !(id in IDS)) bad.push(id + ' is shelved but not pinned by this check');
+    const DIA = /[ً-ْٰ]/, fold = w => w.normalize('NFC').replace(/[ً-ْٰـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/[^ء-ي]/g, '');
+    const words = txt => txt.normalize('NFC').replace(/\([٠-٩0-9]+\)/g, ' ').split(/\s+/).map(w => w.replace(/^[^ء-ي]+|[^ء-يً-ْٰ]+$/g, '')).filter(w => fold(w));
+    const span = id => fs.readFileSync(path.join(ROOT, 'research/sources', id + '-src.txt'), 'utf8').split('\n').filter(l => l.trim() && !l.startsWith('#') && !l.startsWith('--- span') && l.trim() !== '[…]').join('\n');
+    const split = w => { const o = []; for (const ch of w.normalize('NFC')) { if (DIA.test(ch) && o.length) o[o.length - 1][1] += ch; else if (!DIA.test(ch)) o.push([ch, '']); } return o.map(([l, m]) => [l, [...m].sort().join('')]); };
+    const sub = (a, b) => [...a].every(c => b.includes(c));
+    const G = {}; for (const d of fs.readdirSync(path.join(ROOT, 'content/samples'))) { const f = path.join(ROOT, 'content/samples', d, 'glossary.json'); if (!IDS[d] && fs.existsSync(f)) G[d] = JSON.parse(fs.readFileSync(f, 'utf8')).entries; }
+    const lem = e => String((e && e.lemma) || '').normalize('NFC').replace(/[ً-ْٰ]/g, '');
+    let added = 0, tokens = 0;
+    for (const [id, want] of Object.entries(IDS)) {
+      const p = r.out[id]; if (!p) { bad.push(id + ' missing'); continue; } tokens += p.n[2];
+      if (J(p.n) !== J(want.slice(0, 3)) || p.level !== want[3] || p.shelf !== want[4]) bad.push(id + ' ' + J([p.n, p.level, p.shelf]) + ' ≠ ' + J(want));
+      const src = words(span(id)); if (J(src.map(fold)) !== J(p.words.map(fold))) bad.push(id + ' — its letters are not its imported span\'s');
+      const m = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/samples', id, 'manifest.json'), 'utf8')), a = m.attribution || {};
+      if (/\bORIGINAL\b/.test(a.en || '') || a.reviewStatus !== 'pending-scholarly-review' || !/LEFT FOR THE SCHOLAR/.test(a.en || '') || !/HOCAYA BIRAKILANLAR/.test(a.tr || '') || !/v371-H/.test(a.en || '')
+          || !/NO correction was made/.test(a.en || '') || !/THE COMPILER'S OWN LINES are part of the span/.test(a.en || '') || !/Shamela book 8528/.test(a.en || '') || !/al-Kāndhlawī/.test(a.en || '')
+          || !/vol\. \d, printed p\. \d/.test(a.en || '') || m.published !== '2026-12-22') bad.push(id + ': the about note (received, the compiler\'s lines, no correction, hoca list, the import named, pending)');
+      // the e-text's vowels: every mark it writes is kept, but for the shelf's declared spellings; each word whose letters we vowel is named in the note
+      let changed = 0; const ours = [];
+      if (src.length === p.words.length) src.forEach((a0, k) => { const A = split(a0), B = split(p.words[k]); if (A.length !== B.length) { changed++; return; } const ed = [];
+        A.forEach(([la, ma], i) => { const [lb, mb] = B[i]; if (ma === mb) return; const nx = A[i + 1] || ['', ''];
+          if (la === 'ا' && ['َ', 'ً', 'َّ'].includes(ma) && mb === '') return; if (nx[0] === 'ا' && ['َ', 'ً', 'َّ'].includes(nx[1]) && [...(ma + nx[1])].sort().join('') === mb) return;
+          if ('وي'.includes(la) && ma === 'ْ' && mb === '' && i > 0 && /[ُِ]/.test(B[i - 1][1])) return; if (ma === 'َ' && mb === 'ٰ') return; if (/^(ال|ل|وال|فال|بال|تال)له$/.test(fold(a0))) return;
+          if (ma === '' && la === 'ل' && i && A[i - 1][0] === 'ا' && mb === 'ْ') return; if (ma === '' && la === 'ب' && fold(a0) === 'بن' && mb === 'ْ') return;
+          if (sub(ma, mb)) { ed.push(lb); return; } changed++; }); if (ed.length) ours.push(p.words[k]); });
+      if (changed) bad.push(id + ': ' + changed + ' printed vowel(s) changed');
+      const missing = ours.filter(w => !(a.en || '').includes(w.normalize('NFC'))); if (missing.length) bad.push(id + ': vowels of ours not named: ' + missing.slice(0, 3).join(' '));
+      if (!/TWO VOWELLING LAYERS/.test(a.en || '')) bad.push(id + ': the two layers');
+      // a ḥadīth inside the span: marked with the import's reference VERBATIM — in the about note, on the hoca list «TO BE CHECKED», in the iʿrāb of its first token
+      for (const q of (IMP.find(s => s.slug === id) || {}).quran_hadith || []) {
+        const toks = fs.readdirSync(path.join(ROOT, 'content/samples', id, 'chapters')).flatMap(f => JSON.parse(fs.readFileSync(path.join(ROOT, 'content/samples', id, 'chapters', f), 'utf8')).sentences.flatMap(s => s.tokens));
+        if (!(a.en || '').includes('QURʾĀN / ḤADĪTH INSIDE') || !(a.en || '').includes('TO BE CHECKED: ' + q.ref) || !(a.tr || '').includes(q.ref) || !toks.some(t => ((t.irab || {}).en || '').includes('reference: ' + q.ref)))
+          bad.push(id + ': the ' + q.kind + ' «' + q.text.slice(0, 20) + '…» is not marked with its reference'); }
+      const g = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/samples', id, 'glossary.json'), 'utf8')).entries;
+      for (const [k, e] of Object.entries(g)) { const old = Object.values(G).map(x => x[k]).filter(Boolean); if (!old.length) { added++; continue; } if (!old.some(o => lem(o) === lem(e))) bad.push(id + ': key ' + k + ' re-coined (' + lem(e) + ' ≠ ' + lem(old[0]) + ')'); }
+    }
+    // every audit record on the batch judged by the line (tools/grammar_audit.js, one run after the batch, 2026-12-22)
+    const D = JSON.parse(fs.readFileSync(path.join(ROOT, 'research/story-audit-triage-delta-src373.json'), 'utf8'));
+    if (D.tag !== 'src373' || D.records.some(x => !['E', 'C', 'L', 'A'].includes(x.verdict) || !x.why)) bad.push('the triage delta: ' + J(D.records.map(x => [x.key, x.verdict])));
+    if (bad.length) throw new Error(bad.slice(0, 8).join(' | ') + (bad.length > 8 ? ' … +' + (bad.length - 8) : ''));
+    console.log('      ' + Object.keys(IDS).length + ' of the ' + IMP.length + ' Ḥayāt spans shelved, ' + Object.values(IDS).reduce((a, x) => a + x[1], 0) + ' sentences, ' + tokens + ' tokens, Levels ' + [...new Set(Object.values(IDS).map(x => x[3]))].sort().join('/') + '; ' + added + ' glossary keys the batch coined; ' + D.records.length + ' audit records judged');
+  });
+  // <<< v373-SRC
+
   // ── v360-Sh — Sharḥ Shudhūr al-Dhahab whole, from the web text (research/sources/sharh-shudhur-al-dhahab-src.txt, Shamela 6969, ed. al-Daqr;
   // its printed pages are NOT the owner's print's). LETTERS are the witness: harakāt / tatweel / punctuation off, أ إ آ ٱ → ا, ى → ي; the e-text's
   // detached kāf of likeness («ك زيد») may stand apart from its word.
@@ -21904,8 +21978,23 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       [126, 'زواجه صلى الله عليه وسلم من خديجة', 'ويريالمتتبع'], [127, 'قلق غامض وعدم ترقب لنبوة أو رسالة', 'وكانرسولاللهصلياللهعليهوسلميجد'],
       [128, 'قلق غامض وعدم ترقب لنبوة أو رسالة', 'وكانمنحكمهالله'],
       // (v372-STO, round 5) appended — Faṣl 3 begins (its contents page, Shamela p. 169, is not shown):
-      [129, 'العهد المكي من البعثة إلى الهجرة', 'اتمرسولالله'], [130, 'العهد المكي من البعثة إلى الهجرة', 'وبلغقلقرسول'], [131, 'العهد المكي من البعثة إلى الهجرة', 'وكاناولما']];
-    const COUNTS = [31, 182, 2879], LEVEL = 5;
+      [129, 'العهد المكي من البعثة إلى الهجرة', 'اتمرسولالله'], [130, 'العهد المكي من البعثة إلى الهجرة', 'وبلغقلقرسول'], [131, 'العهد المكي من البعثة إلى الهجرة', 'وكاناولما'],
+      // (v373-SRC, round 6) appended — «مبعثه» (the first revelation, al-ʿAlaq 96:1–5) and the first paragraph of «في بيت خديجة»:
+      [132, 'مبعثه صلى الله عليه وسلم', 'وكانفياحدي'], [133, 'في بيت خديجة رضي الله عنها', 'وفزعمنه'],
+      // (v373-SRC, round 7) appended — the rest of «في بيت خديجة»: Khadīja asks, Waraqa named (134); what she knew of him and her «كَلَّا! وَاللهِ مَا يُخْزِيكَ اللهُ أَبَدًا …» (135):
+      [134, 'في بيت خديجة رضي الله عنها', 'وسالتخديجه'], [135, 'في بيت خديجة رضي الله عنها', 'وكانتمناعرف'],
+      // (v373-SRC, round 7) appended — «بين يدي ورقة بن نوفل» (the editor's bracketed heading), its first three paragraphs:
+      [136, 'بين يدي ورقة بن نوفل', 'وقدقالتذلك'],
+      // (v373-SRC, round 7) appended — the rest of «بين يدي ورقة»: Waraqa's words and «أَوَ مُخْرِجِيَّ هُمْ؟!» (137); his answer and the pause of the revelation (138):
+      [137, 'بين يدي ورقة بن نوفل', 'واخبررسول'], [138, 'بين يدي ورقة بن نوفل', 'قالورقه'],
+      // (v373-SRC, round 7) appended — the two short sections after it (the editor's bracketed headings): Khadīja's Islam (139); ʿAlī and Zayd (140):
+      [139, 'إسلام خديجة رضي الله عنها وأخلاقها', 'وامنتبه'], [140, 'إسلام علي بن أبي طالب، وزيد بن حارثة رضي الله عنهما', 'ثماسلمعلي']];
+    // (v373-SRC, round 7) [33, 194, 3025] → [35, 206, 3174]: WITHOUT chapters 134–135 the package is the round-6 one (33 chapters, 194 / 3025);
+    // WITH them +2 chapters, +5 + 7 sentences, +47 + 102 tokens (the two ledger lines above) — no older chapter file changed;
+    // then [35, 206, 3174] → [36, 211, 3233]: chapter 136 (+5 sentences, +59 tokens), the same proof;
+    // then [36, 211, 3233] → [38, 221, 3331]: chapters 137–138 (+7 + 3 sentences, +65 + 33 tokens), the same proof;
+    // then [38, 221, 3331] → [40, 230, 3422]: chapters 139–140 (+2 + 7 sentences, +19 + 72 tokens), the same proof
+    const COUNTS = [40, 230, 3422], LEVEL = 5;
     const PERMISSION = '«I do have the permission of al-Nadwī. And al-Nadwī bestowed all his Arabic teaching materials of this kind on the whole Islamic world; his family holds no copyright.»';
     const raw = fs.readFileSync(path.join(ROOT, 'research/sources/al-sira-al-nabawiyya-nadwi-src.txt'), 'utf8').normalize('NFC');
     let matn = [], keep = false;   // al-Nadwī's matn only: the hashiya (the editor's notes) is never read
@@ -23782,6 +23871,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
         samai: (() => { try { return (sarfAudit().samai || []).slice().sort(); } catch (e) { return 'ERR ' + e.message; } })() }; });
     const J = JSON.stringify;
     // (v371-A) the imported Siyar spans made into packages (siyar-* of research/story-imports-2026-12-10.json) shelve here too, pinned by «v371-A — …»; this check keeps its four
+    /* (v373-INT) and v373-SRC's four from Ḥayāt al-Ṣaḥāba (hayat-*), pinned by «v373-SRC — …» */ r.akhbar = r.akhbar.filter(id => !/^hayat-/.test(id));
     { const IMP371 = new Set(JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'research', 'story-imports-2026-12-10.json'), 'utf8')).stories.map(s => s.slug)); r.akhbar = r.akhbar.filter(id => !IMP371.has(id)); }
     if (J(r.akhbar) !== J(['muhammad-ibn-zayd-wa-al-umawi', 'siyar-abi-hanifa', 'siyar-al-shaykh-al-mufid', 'siyar-ibn-al-mubarak']) || J(r.shir) !== J(['muallaqat-al-harith', 'muallaqat-amr-ibn-kulthum', 'muallaqat-antara', 'muallaqat-imri-al-qays', 'muallaqat-labid', 'muallaqat-tarafa', 'muallaqat-zuhayr']) || !r.labels) throw new Error('the shelves: ' + J(r));
     if (r.miq[0] !== 81 || r.miq[1] || r.zuh[0] !== 62 || r.zuh[1] || r.ant[0] !== 75 || r.ant[1] || r.lab[0] !== 88 || r.lab[1] || r.tf[0] !== 103 || r.tf[1] || r.amr[0] !== 103 || r.amr[1] || r.har[0] !== 82 || r.har[1]) throw new Error('the poems are not whole or a verse lacks its one hemistich mark: ' + J([r.miq, r.zuh, r.ant, r.lab, r.tf, r.amr, r.har]));   // (v335) ʿAntara's, whole: 75 verses; Labīd's, whole: 88; (v336) Ṭarafa's, whole: 103; (v337) ʿAmr ibn Kulthūm's, whole: 103; al-Ḥārith's, whole: 82
@@ -24007,11 +24097,12 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       o.a25 = map(T, ['دُنْيَا', 'عَصًا', 'سَمَاء', 'كِسَاء', 'قَاضٍ']);
       // A26
       o.a26t = T('كُرْسِيّ'); o.a26n = map(S, ['قَاضِي', 'كُرْسِيّ', 'شَيْء']);
+      { const w0 = SaghirNasab373.off; SaghirNasab373.off = true; try { o.a26off = map(S, ['قَاضِي', 'كُرْسِيّ', 'شَيْء']); o.a33off = map(S, ['مُصْطَفَى', 'طَيّ', 'حَيّ', 'نَبِيّ']); } finally { SaghirNasab373.off = w0; } }
       // A07 — سَنَوِيّ، لُغَوِيّ، شَفَهِيّ (the sources write «لُغَوِيَّه», alaka-ilm-bayan.txt L339); a word the lexicon does not know is refused
       o.a07 = map(S, ['سَنَة', 'لُغَة', 'شَفَة']); o.a07x = S('زُكَة');
       // A33
       o.a33t = map(T, ['سُلْطَان', 'قُرَيْش', 'مُصْطَفَى', 'سَلْمَان', 'سَكْرَان']); o.a33n = map(S, ['مُصْطَفَى', 'طَيّ', 'حَيّ', 'نَبِيّ']);
-      o.nullOnRefusal = IsmEngine.tasgir('اِبْن') === null && IsmEngine.nisba('قَاضٍ') === null;
+      o.nullOnRefusal = IsmEngine.tasgir('اِبْن') === null && IsmEngine.nisba('زُكَة') === null && (() => { const w0 = SaghirNasab373.off; SaghirNasab373.off = true; try { return IsmEngine.nisba('قَاضٍ') === null; } finally { SaghirNasab373.off = w0; } })();   /* (v373-INT) قَاضٍ is answered now (A26 above) */
       o.mughni = IsmEngine.mughniAudit();
       // A27 — the dual and the plurals
       const D = w => { const d = IsmEngine.dual(w); return d ? N(d.raf) : null; }, F = w => { const j = IsmEngine.jamSalim(w); return j ? (j.fem.refuse ? 'REFUSE' : N(j.fem.raf)) : null; }, M = w => { const j = IsmEngine.jamSalim(w); return j && j.masc ? N(j.masc.raf) : 'REFUSE'; };
@@ -24026,7 +24117,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       o.bad = ['صَحْرَاء', 'حَمْرَاء', 'بِنْت', 'أَب', 'دَلْو', 'ظَبْي', 'كُبْرَى', 'كِتَاب', 'رَجُل', 'قَاضٍ', 'عَصًا', 'سجد', 'حمر', 'عور', 'اِبْن', 'مَاء', 'ء', 'x'].filter(w => BAD.test(P(w)));
       const pk = P('كِتَاب'); o.kitab = [/recites it: كُتُب/.test(pk), /✗/.test(pk)].join(' ');
       const ph = P('حمر'); o.hamra = [/Quality: أَحْمَرُ/.test(ph), /Superlative/.test(ph), /حَمْرَاءُ/.test(ph)].join(' ');
-      const pq = P('قَاضٍ'); o.qadi = [/قُوَيْضٍ/.test(pq), /أَقْضَى/.test(pq), /✗ مَنْقُوصٌ/.test(pq)].join(' ');
+      const pq = P('قَاضٍ'); o.qadi = [/قُوَيْضٍ/.test(pq), /أَقْضَى/.test(pq), /قَاضَوِيّ/.test(pq.normalize('NFC')) && !/✗ مَنْقُوصٌ/.test(pq)].join(' ');   /* (v373-INT) the manqūṣ is answered, both ways (A26) */
       const ps = P('سجد'); o.sajada = /time\/place: مَسْجِد/.test(ps);
       conjState.ism = 'كِتَاب'; conjState.lab = 'sarf'; document.getElementById('scrim').click();
       return o;
@@ -24035,9 +24126,11 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     T(J(r.a09) === J({ 'دَار': 'دُوَيْرَة', 'نَار': 'نُوَيْرَة', 'يَد': 'يُدَيَّة', 'حَرْب': 'حُرَيْب', 'شَمْس': 'شُمَيْسَة', 'عَيْن': 'عُيَيْنَة' }), 'A09: ' + J(r.a09));
     T(J(r.a08) === J({ 'مِيزَان': 'مُوَيْزِين', 'دِينَار': 'REFUSE', 'مَاء': 'REFUSE', 'اِبْن': 'REFUSE', 'اِسْم': 'REFUSE', 'أُخْت': 'REFUSE', 'بِنْت': 'REFUSE' }), 'A08: ' + J(r.a08));
     T(J(r.a25) === J({ 'دُنْيَا': 'دُنَيَّا', 'عَصًا': 'عُصَيَّة', 'سَمَاء': 'REFUSE', 'كِسَاء': 'REFUSE', 'قَاضٍ': 'قُوَيْضٍ' }), 'A25: ' + J(r.a25));
-    T(r.a26t === 'REFUSE' && J(r.a26n) === J({ 'قَاضِي': 'REFUSE', 'كُرْسِيّ': 'REFUSE', 'شَيْء': 'شيئِيّ' }), 'A26: ' + r.a26t + ' ' + J(r.a26n));
+    /* (v373-INT) v333 refused the two because the shelf's book gave no rule; Ibn ʿAqīl's chapter does (l. 9506: the manqūṣ's fourth yāʾ dropped «قاضي» or turned to wāw «قاضوى»; l. 9491 «كياء الكرسى … وجب حذفها»: a yāʾ
+       doubled after more than two letters gives way to the nisba's own — كُرْسِيّ → كُرْسِيّ), and v373-RULE's SaghirNasab373 builds them; with it switched off IsmEngine still refuses, as before */
+    T(r.a26t === 'REFUSE' && J(r.a26off) === J({ 'قَاضِي': 'REFUSE', 'كُرْسِيّ': 'REFUSE', 'شَيْء': 'شيئِيّ' }) && J(r.a26n) === J({ 'قَاضِي': 'قَاضِيّ|قَاضَوِيّ', 'كُرْسِيّ': 'كُرْسِيّ', 'شَيْء': 'شيئِيّ' }), 'A26: ' + r.a26t + ' ' + J(r.a26n) + ' off ' + J(r.a26off));
     T(J(r.a07) === J({ 'سَنَة': 'سَنَوِيّ', 'لُغَة': 'لُغَوِيّ', 'شَفَة': 'شَفَهِيّ' }) && r.a07x === 'REFUSE', 'A07: ' + J(r.a07) + ' ' + r.a07x);
-    T(J(r.a33t) === J({ 'سُلْطَان': 'سُلَيْطِين', 'قُرَيْش': 'REFUSE', 'مُصْطَفَى': 'REFUSE', 'سَلْمَان': 'سُلَيْمَان', 'سَكْرَان': 'سُكَيْرَان' }) && J(r.a33n) === J({ 'مُصْطَفَى': 'REFUSE', 'طَيّ': 'طَيَوِيّ|طَوَوِيّ', 'حَيّ': 'حَيَوِيّ', 'نَبِيّ': 'نَبَوِيّ' }), 'A33: ' + J(r.a33t) + ' ' + J(r.a33n));
+    T(J(r.a33t) === J({ 'سُلْطَان': 'سُلَيْطِين', 'قُرَيْش': 'REFUSE', 'مُصْطَفَى': 'REFUSE', 'سَلْمَان': 'سُلَيْمَان', 'سَكْرَان': 'سُكَيْرَان' }) && J(r.a33off) === J({ 'مُصْطَفَى': 'REFUSE', 'طَيّ': 'طَيَوِيّ|طَوَوِيّ', 'حَيّ': 'حَيَوِيّ', 'نَبِيّ': 'نَبَوِيّ' }) && J(r.a33n) === J({ 'مُصْطَفَى': 'مُصْطَفِيّ', 'طَيّ': 'طَوَوِيّ', 'حَيّ': 'حَيَوِيّ', 'نَبِيّ': 'نَبَوِيّ' }), 'A33: ' + J(r.a33t) + ' ' + J(r.a33n) + ' off ' + J(r.a33off));   /* (v373-INT) as A26: SaghirNasab373 has the chapter's rule — «وَالْأَلِفَ الْجَائِزَ أَرْبَعًا أَزِلْ» (the alif past the fourth letter falls), «وَنَحْوُ حَيٍّ فَتْحُ ثَانِيهِ يَجِبْ، وَارْدُدْهُ وَاوًا إِنْ يَكُنْ عَنْهُ قُلِبْ» (طَيّ, from ط و ي) — Ibn ʿAqīl p. 1161, 1164 */
     T(r.nullOnRefusal && r.mughni.n === 53 && !r.mughni.bad.length, 'the notes\' 53 examples stand: ' + J(r.mughni.bad));
     T(J(r.dual) === J({ 'أَب': 'أَبَوَانِ', 'أَخ': 'أَخَوَانِ', 'صَحْرَاء': 'صَحْرَاوَانِ', 'يَد': 'يَدَانِ' }) && J(r.fem) === J({ 'صَحْرَاء': 'صَحْرَاوَاتٌ', 'حَمْرَاء': 'حَمْرَاوَاتٌ', 'بِنْت': 'REFUSE', 'أَب': 'REFUSE', 'رَجُل': 'REFUSE', 'كِتَاب': 'REFUSE', 'مَدْرَسَة': 'مَدْرَسَاتٌ' }) && J(r.masc) === J({ 'مَسْجِد': 'REFUSE', 'مُعَلِّم': 'مُعَلِّمُونَ' }), 'A27: ' + J(r.dual) + J(r.fem) + J(r.masc));
     T(r.zm === 'مَسْجِد مَطْلِع مَشْرِق مَكْتَب' && r.zmWhy, 'A28: ' + r.zm);
@@ -24583,7 +24676,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       for (const st of STORIES) for (const ch of st.chapters) for (const sn of ch.sentences || []) { const T = sn.tokens || [];
         if (!T.some(t => t.pos === 'verb')) continue;
         let rows; try { rows = SentenceAnalyzer.analyze(T.map(t => t.s.full).join(' ')); } catch (e) { continue; } if (!rows || rows.length !== T.length) continue;
-        rows.forEach((x, i) => { if (!(x.kind || '').startsWith('verb')) return; const a = S((T[i].irab || {}).ar), am = /بأن مضمرة|بان مضمرة/.test(a);
+        rows.forEach((x, i) => { if (!(x.kind || '').startsWith('verb')) return; const a = S((T[i].irab || {}).ar), am = /ب[أا]ن (?:ال)?مضمرة/.test(a);   /* (v373-INT) «مَنْصُوبٌ بِأَنِ الْمُضْمَرَةِ بَعْدَ «حَتَّى»» names it as well (the Ṭabaqāt's, al-Nadwī's and the Ḥayāt's lines): counted as agreeing, not as an extra */
           let ln = ''; try { ln = (Murib.line(rows, i) || {}).ar || ''; } catch (e) {} const em = /مُضْمَرَةٍ/.test(ln);
           if (am) auth++; if (am && em) { agree++; const ra = rul(a), re = rul(ln); if (ra && ra !== re) { rdis++; list.push(st.id + ':' + ch.n + ':' + sn.id + ':' + i); } } if (em && !am) extra++; }); }
       return { c, auth, agree, extra, rdis, list };
@@ -24594,7 +24687,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (!has(c.juhud, 'وُجُوبًا بَعْدَ لَامِ الْجُحُودِ') || !has(c.juhud2, 'وُجُوبًا بَعْدَ لَامِ الْجُحُودِ')) throw new Error('after the lām of denial: ' + J([c.juhud, c.juhud2]));
     if (!has(c.fa, 'وُجُوبًا بَعْدَ فَاءِ السَّبَبِيَّةِ') || !has(c.waw, 'وُجُوبًا بَعْدَ وَاوِ الْمَعِيَّةِ') || !has(c.aw, 'وُجُوبًا بَعْدَ «أَوْ»')) throw new Error('after the fāʾ, the wāw, أَوْ: ' + J([c.fa, c.waw, c.aw]));
     if (/مُضْمَرَة/.test(c.raf) || !/مَرْفُوعٌ/.test(c.raf) || /مُضْمَرَة/.test(c.atf) || /مُضْمَرَة/.test(c.nahy)) throw new Error('the controls name no hidden أَنْ: ' + J([c.raf, c.atf, c.nahy]));
-    if (r.agree < 129 || r.rdis > 0 || r.extra > 31) throw new Error('against the authored lines: ' + J({ auth: r.auth, agree: r.agree, extra: r.extra, rdis: r.rdis, list: r.list }));
+    if (r.agree < 129 || r.rdis > 0 || r.extra > 27) throw new Error('against the authored lines: ' + J({ auth: r.auth, agree: r.agree, extra: r.extra, rdis: r.rdis, list: r.list }));
   });
   await check('v328 — a ẓarf with an attached pronoun is a ẓarf (Shudhūr R104; triage I-11, Murib.zarfPron328): أَمَامَكَ، بَيْنِي، خَلْفَهُ are «ظَرْفُ مَكَانٍ مَنْصُوبٌ …، وَهُوَ مُضَافٌ، وَ… ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ جَرٍّ مُضَافٌ إِلَيْهِ» with what each hangs on, بَيْنِي by the fatḥa the yāʾ hides; أَمَامُكَ وَاسِعٌ (ḍamma) and مِنْ عِنْدِهِ (majrūr) are not; against the authored lines ≥ 400 of the ẓarf + pronoun tokens the authors call a ẓarf are one, and no more than 6 called something else', async () => {
     const J = JSON.stringify;
@@ -26342,7 +26435,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     const os = require('node:os'), tmp = path.join(process.env.SMOKE_TRACE_DIR || os.tmpdir(), 'case371-' + process.pid + '.jsonl');
     const n = await require('./case_page371.js').dump(page, tmp);
     const tmpH = tmp.replace(/\.jsonl$/, '-hoca.json');   /* (v371-J) the listing of every disagreement of the second gauge, judged below */
-    const py = require('node:child_process').spawnSync('python3', ['tools/case_agree.py', tmp, '--hoca', tmpH], { cwd: path.resolve(__dirname, '..'), encoding: 'utf8', maxBuffer: 1 << 26 });
+    const py = require('node:child_process').spawnSync('python3', ['tools/case_agree.py', tmp, '--hoca', tmpH, '--twins'], { cwd: path.resolve(__dirname, '..'), encoding: 'utf8', maxBuffer: 1 << 26 });   // (v373-TWIN) nn / zarf / endV from their twins
     let HOCA = []; try { HOCA = JSON.parse(fs.readFileSync(tmpH, 'utf8')); } catch (e) {}
     try { if (!process.env.SMOKE_TRACE) { fs.unlinkSync(tmp); fs.unlinkSync(tmpH); } } catch (e) {}
     if (py.status !== 0) throw new Error('tools/case_agree.py: ' + (py.stderr || '').slice(-400));
@@ -26357,6 +26450,9 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (S.differ > 0 || S.page_err > 0 || S.n < 97000) throw new Error('sign: differ ' + S.differ + ' of ' + S.n + ' ' + JSON.stringify(S.first.slice(0, 3)));
     /* (v372-ENG) the claims are read ONCE now (tools/case_page371.js no longer settles the rows first): no claim may rewrite a row it reads */
     if (R.rewritten) throw new Error('CaseEngine.claim rewrote an analyzer row on ' + R.rewritten + ' sentence(s): a claim must leave the rows as it found them (v372-ENG)');
+    /* (v373-TWIN) three fields of the token oracle are answered by twins — the lexicon (nahw/noun_lexicon.py) and the ẓarf reading (nahw/zarf.py) — and
+       every recorded answer of those fields equals the twin's (measured 2026-12-22: 102,095 tokens, nn 169,151 · zarf 79,701 · endV 79,701, 0 differ) */
+    { const T = R.twins || {}; if (!R.twins || Object.keys(T.differ || {}).length || (T.nn || 0) < 150000 || (T.zarf || 0) < 70000 || (T.endV || 0) < 70000) throw new Error('the token oracle\'s twins: ' + JSON.stringify(T).slice(0, 900)); }
     if (G.judged < 80000) throw new Error('the second gauge judged only ' + G.judged);
     // (v371-J, 2026-12-10) re-pinned on the merged shelf after the 58 disagreements of the day's content were JUDGED, record by record, in
     // research/story-audit-triage-delta-case371.json (A the author's slip — 17, corrected in the import kit: 43 lines named their fused وَ / فَ twice;
@@ -26375,7 +26471,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     // «مُتَعَدٍّ» — the manqūṣ whose kasratān stands before its shadda —, «مُنْذُ يَوْمَانِ»), new 2, both judged E in the triage file's «v372» (al-Nadwī 116:s2:3 «أَبْعَدَ»: no claim
     // rewrites the row any more; 110:s4:4 «مَا»: the engine and the line agree, the line reader does not); four «مُتَعَدٍّ» that agreed in jarr are silent.
     // (v372-INT, 2026-12-21) 1,201 / 83,248 → 1,203 / 84,514 (1.423 % < 1.443 %): the merged shelf, this round's rules; the twenty new disagreements judged in the triage file («by»: «v372-INT»)
-    const rg = rate371('the claim against the authored lines: disagree', G.disagree, G.judged, [1203, 84514]); if (rg) throw new Error(rg + ' ' + JSON.stringify(G.by_pair));
+    const rg = rate371('the claim against the authored lines: disagree', G.disagree, G.judged, [1198, 85237]);   /* (v373-INT) 1,203 / 84,514 → 1,198 / 85,237, measured on the merged tree; eleven judged in the same delta file */ if (rg) throw new Error(rg + ' ' + JSON.stringify(G.by_pair));
     /* every disagreement is a judged record: the pin's own list (research/case-hoca-v371.json, the 1,165 of 4a35f67) or the v371-J triage (today's records,
        the older shelf's explained ones) — a NEW disagreement fails here even under the rate */
     const RJ = f => JSON.parse(fs.readFileSync(path.join(path.resolve(__dirname, '..'), f), 'utf8')), T371 = RJ('research/story-audit-triage-delta-case371.json');
@@ -26391,8 +26487,17 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     // every 4th shelf sentence also as a WRONG sentence (one mark turned: the alarms and the excuses at work); SMOKE_Q371_FULL=1 turns every one
     await QP.dump(page, tmp, { probes: QP.PROBES(), perturb: process.env.SMOKE_Q371_FULL ? 1 : 4 });
     const py = require('node:child_process').spawnSync('python3', ['tools/qawaid_agree.py', tmp], { cwd: path.resolve(__dirname, '..'), encoding: 'utf8', maxBuffer: 1 << 26 });
+    /* (v373-TWIN) the same audit once more with qawaid.GateEngines: the six reading gates answered by their twins on the four outside answers the
+       dump records under log.gate, and the lexicon (nounFromCorpus, nounIndex().has) by its twin — the record's gate and lexicon answers never read */
+    const pyG = require('node:child_process').spawnSync('python3', ['tools/qawaid_agree.py', tmp, '--gates'], { cwd: path.resolve(__dirname, '..'), encoding: 'utf8', maxBuffer: 1 << 26 });
     try { if (!process.env.SMOKE_TRACE) fs.unlinkSync(tmp); } catch (e) {}
     if (py.status !== 0) throw new Error('tools/qawaid_agree.py: ' + (py.stderr || '').slice(-400));
+    if (pyG.status !== 0) throw new Error('tools/qawaid_agree.py --gates: ' + (pyG.stderr || '').slice(-400));
+    { const RG = JSON.parse(pyG.stdout), A = RG.asked || {}, read = ['chain', 'notChain', 'zarf', 'shart', 'mshart', 'taqdim', 'nida', 'nasikh', 'nn', 'nidx'].filter(k => A[k]);
+      console.log(`      with the gates' and the lexicon's twins (--gates): ${RG.sentences} sentences, ${RG.lines} lines: differ ${RG.differ} (questions the page never asked ${RG.oracle_miss}); still read from the record ${JSON.stringify(A)}`);
+      // measured 2026-12-22 (v373-TWIN): 10,510 sentences, 52,553 lines, 0 differ, 0 questions never asked; the record read only for pure 989, alone 710, sign 804,
+      // lex 94, art 6, lazim 2, doer 1 and three of the gates' outside answers (fc 1,625 · tam 176 · sifa 7; the fused jarr letter is its twin's)
+      if (RG.differ > 0 || RG.oracle_miss > 0 || RG.page_err > 0 || read.length || A['gate fj'] || RG.lines !== JSON.parse(py.stdout).lines) throw new Error('the checker on the gates\' twins: ' + JSON.stringify([RG.differ, RG.oracle_miss, read, RG.first.slice(0, 2)]).slice(0, 1200)); }
     const R = JSON.parse(py.stdout), F = R.family, fam = Object.keys(F).map(k => k + ' ' + F[k].n + (F[k].differ ? ' (' + F[k].differ + ' differ)' : '')).join(', ');
     console.log(`      ${R.sentences} sentences (shelf ${R.shelf}, seeds ${R.seeds}, controls ${R.controls}, probes ${R.probes}, wrong sentences made from the shelf ${R.perturbed}), ${R.lines} ledger lines: differ ${R.differ} (page errors ${R.page_err}, questions the page never asked ${R.oracle_miss}); by family: ${fam}`);
     console.log(`      alarms ${R.alarms}, excuses used ${R.excused} (${Object.keys(R.excuses_used).length} of 51 excuses); seeds caught ${R.seeds_caught} / ${R.seeds}, controls silent ${R.controls_silent} / ${R.controls}; the shelf's false alarms ${R.shelf_alarms} in ${R.shelf_alarm_sentences} of ${R.shelf} sentences ${JSON.stringify(R.shelf_by_rule)}; the twins under the audit: claim ${R.claims.differ} / ${R.claims.n} differ, sign class ${R.sign.differ} / ${R.sign.n}, the fused jarr letter ${R.fused.differ} / ${R.fused.n}; rows an engine rewrote under the audit: ${R.rewritten} (the first ledger other than the settled one: ${R.rewritten_changed})`);
@@ -26417,14 +26522,14 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (R.seeds < 52 || R.seeds_caught !== R.seeds) throw new Error('seeds caught ' + R.seeds_caught + ' of ' + R.seeds + ': ' + JSON.stringify(R.seeds_missed));
     if (R.controls < 37 || R.controls_silent !== R.controls) throw new Error('controls silent ' + R.controls_silent + ' of ' + R.controls + ': ' + JSON.stringify(R.controls_loud));
     // (v372-INT, 2026-12-21) 45 / 8,139 → 43 / 8,270: the merged shelf after three rules (the written shadda of أَنَّ, kāna's past forms after لَمَّا, the maqṣūr behind its jarr letter), page and twin
-    const rq = rate371('the Qawāʿid checker\'s false alarms on the shelf', R.shelf_alarms, R.shelf, [43, 8270]); if (rq) throw new Error(rq + ' ' + JSON.stringify(R.shelf_by_rule));
+    const rq = rate371('the Qawāʿid checker\'s false alarms on the shelf', R.shelf_alarms, R.shelf, [43, 8347]); /* (v373-INT) 43 / 8,270 → 43 / 8,347 on the merged shelf: al-Nadwī 136:s4 «أَنْ تَسْتَعِينَ» would have been the 44th (nunRoot373, page and twin) */ if (rq) throw new Error(rq + ' ' + JSON.stringify(R.shelf_by_rule));
   });
   // <<< v371-Q (the Qawāʿid checker's twins)
   // >>> v372-OOP (the reading gates' twins)
   await check('v372-OOP — the reading gates\' twins agree: IdafaEngine.chain / notChain334 / hasAl / isDefinite, ShartEngine.read and Murib._shart, TaqdimEngine.read, NasikhGate.family / read, NidaEngine.read / ending / tarkhim / nadb, TaalluqEngine.zarfBase328 / endVowel328 / timeZarf328 and LazimEngine (the ledger of transitivity mined from the shelf and its verdicts) against qissa_core/core_grammar/nahw/{idafa,shart,taqdim,nasikh,nida,zarf,lazim}.py (tools/gates_page372.js → tools/gates_agree372.py), answer for answer, on every authored sentence of the shelf, the checker\'s seeds and controls, the probes and wrong sentences made from the shelf', async () => {
     const os = require('node:os'), tmp = path.join(process.env.SMOKE_TRACE_DIR || os.tmpdir(), 'gates372-' + process.pid + '.jsonl'), GP = require('./gates_page372.js');
     await GP.dump(page, tmp, { probes: GP.PROBES(), perturb: process.env.SMOKE_G372_FULL ? 1 : 4 });
-    const py = require('node:child_process').spawnSync('python3', ['tools/gates_agree372.py', tmp], { cwd: path.resolve(__dirname, '..'), encoding: 'utf8', maxBuffer: 1 << 26 });
+    const py = require('node:child_process').spawnSync('python3', ['tools/gates_agree372.py', tmp, '--twin-nouns'], { cwd: path.resolve(__dirname, '..'), encoding: 'utf8', maxBuffer: 1 << 26 });   // (v373-TWIN) the lexicon answered by its twin
     try { if (!process.env.SMOKE_TRACE) fs.unlinkSync(tmp); } catch (e) {}
     if (py.status !== 0) throw new Error('tools/gates_agree372.py: ' + (py.stderr || '').slice(-400));
     const R = JSON.parse(py.stdout), G = R.gate, Z = R.lazim || {}, gs = Object.keys(G).map(k => k + ' ' + G[k].n + (G[k].differ ? ' (' + G[k].differ + ' differ)' : '')).join(', ');
@@ -26437,6 +26542,11 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     // kun fa-yakūn 14, the joined hamza of calling 197, the clipped name 7, a ẓarf in jarr 229, the deleted verb's object 37, the praise parenthesis 17).
     if (R.tables.length) throw new Error('the page\'s tables and qissa_core/core_grammar/nahw/gate_tables.py part — regenerate (python3 tools/gates_agree372.py DUMP --write-tables) and port what changed: ' + R.tables.join(' | '));
     if (R.differ > 0 || R.oracle_miss > 0 || R.page_err > 0 || R.unsettled > 0) throw new Error('the gates\' twins and the page part: ' + JSON.stringify([R.first, Z.first]).slice(0, 1400));
+    // (v373-TWIN) RootFinder.nounFromCorpus and SentenceAnalyzer.fusedJarr are answered by their twins (nahw/noun_lexicon.py, nahw/fused.py): the record's
+    // lexicon and fused jarr letter are never read, and every answer it holds equals the twin's (measured 2026-12-22: nn 36,864 questions by the twin, 33,908
+    // recorded answers compared; fj 61,747 and 40,680; 0 differ)
+    { const A = R.asked || {}; if (A.nn || A.fj || !R.nn_twin || !R.fj_twin || R.nn_twin.differ > 0 || R.fj_twin.differ > 0 || R.nn_twin.n < 30000 || R.fj_twin.n < 35000 || (A['twin nn'] || 0) < 30000 || (A['twin fj'] || 0) < 50000)
+      throw new Error('the lexicon / fused twins: ' + JSON.stringify([A, R.nn_twin, R.fj_twin]).slice(0, 900)); }
     if (R.by_kind.shelf < 8000 || R.by_kind.perturbed < 2000 || R.answers < 1200000 || G.chain.nonempty < 4500 || G.shart.nonempty < 900 || G.taqdim.nonempty < 180 || G.nasikh.nonempty < 2300 || G.zarf.nonempty < 1700 || (Z.keys || 0) < 1900 || (Z.uses || 0) < 20000 || (Z.why || 0) < 1500)
       throw new Error('under the floors: ' + JSON.stringify([R.by_kind, R.answers, G.chain.nonempty, G.shart.nonempty, G.taqdim.nonempty, G.nasikh.nonempty, G.zarf.nonempty, Z.keys, Z.uses, Z.why]));
   });
@@ -26861,9 +26971,8 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       Had373.off = true; o.zalimOff = tiers('ليسَ لعرق ظالمٍ حقٌّ')['ظالمٍ']; Had373.off = false;
       const sh = s => (ShartEngine.read(SentenceAnalyzer.analyze(s)) || []).map(f => f.mark).join(',');
       o.shart = [sh('لو جاء زيد لقيته'), sh('لو جاء زيد لأكرمته'), sh('لو جاء زيد أكرمته')]; ShartEngine.offRadL373 = true; o.shartOff = sh('لو جاء زيد لقيته'); ShartEngine.offRadL373 = false;
-      CaseEngine.offHarf373 = false;   /* shipped off (v373-REL); the reading is held here */
       o.hc = ['«مَا» الْحِجَازِيَّةُ النَّافِيَةُ تَعْمَلُ عَمَلَ لَيْسَ، حَرْفٌ مَبْنِيٌّ عَلَى السُّكُونِ.', 'الْفَاءُ عَاطِفَةٌ، وَمَا الْفَاءُ عَاطِفَةٌ، وَمَا حَرْفُ نَفْيٍ مَبْنِيٌّ عَلَى السُّكُونِ.', 'الْفَاءُ عَاطِفَةٌ، وَأَنْتَ ضَمِيرٌ مُنْفَصِلٌ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ.', 'اللَّامُ حَرْفُ جَرٍّ، وَالضَّمِيرُ مَبْنِيٌّ فِي مَحَلِّ جَرٍّ.', 'لَفْظٌ مَحْكِيٌّ — حَرْفُ تَوْكِيدٍ وَنَصْبٍ، وَالْكَافُ اسْمُهَا — مَبْنِيٌّ.', 'فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ.'].map(x => CaseEngine.humanCase(x));
-      CaseEngine.offHarf373 = true; o.hcOff = CaseEngine.humanCase('«مَا» الْحِجَازِيَّةُ النَّافِيَةُ تَعْمَلُ عَمَلَ لَيْسَ، حَرْفٌ مَبْنِيٌّ عَلَى السُّكُونِ.'); /* back to the shipped state: on = off */
+      o.hcShipped = CaseEngine.offHarf373; CaseEngine.offHarf373 = true; o.hcOff = CaseEngine.humanCase('«مَا» الْحِجَازِيَّةُ النَّافِيَةُ تَعْمَلُ عَمَلَ لَيْسَ، حَرْفٌ مَبْنِيٌّ عَلَى السُّكُونِ.'); CaseEngine.offHarf373 = false; /* (v373-INT) shipped on */
       const k = s => SentenceAnalyzer.analyze(s).map(x => (x.kind || '').replace(/\?$/, '')).join(',');
       o.an = [k('لأَطُوفَنَّ اللَّيْلَةَ'), k('وَاللهِ لأَضْرِبَنَّكَ'), k('إِنِّي لَأَحْسِبُ أَنِّي'), k('أَحْسِبُ'), k('لأَكْرَمُ النَّاسِ'), k('لأَهْلِهِ'), k('يَحْسَبُ')];
       Analyze373.off = true; o.anOff = [k('لأَطُوفَنَّ اللَّيْلَةَ'), k('أَحْسِبُ')]; Analyze373.off = false;
@@ -26876,7 +26985,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (r.layla['اللَّيْلَةَ'] === 'certain') bad.push('the night: ' + JSON.stringify(r.layla));
     if (r.nazar !== 'certain') bad.push('control «بِخَيْرِ النَّظَرَينِ» (the head\'s kasra written) is no longer certain: ' + r.nazar);
     if (r.shart.join('|') !== 'bare|lam|bare' || r.shartOff !== 'lam') bad.push('ShartEngine: ' + JSON.stringify(r.shart) + ' off ' + r.shartOff);
-    if (r.hc.join(',') !== 'harf,harf,mabni,mabni,mabni,mabni' || r.hcOff !== 'mabni') bad.push('humanCase: ' + r.hc + ' off ' + r.hcOff);
+    if (r.hc.join(',') !== 'harf,harf,mabni,mabni,mabni,mabni' || r.hcOff !== 'mabni' || r.hcShipped !== false) bad.push('humanCase: ' + r.hc + ' off ' + r.hcOff);
     if (!/^verb,noun$/.test(r.an[0]) || !/,verb$/.test(r.an[1]) || !/^particle,verb,particle$/.test(r.an[2]) || r.an[3] !== 'verb' || !/^noun/.test(r.an[4]) || r.an[5] !== 'noun' || r.an[6] !== 'verb') bad.push('Analyze373: ' + JSON.stringify(r.an));
     if (!/^noun/.test(r.anOff[0]) || r.anOff[1] !== 'noun') bad.push('Analyze373 off: ' + JSON.stringify(r.anOff));
     if (!/^mubtada,mudafIlayh,/.test(r.cut)) bad.push('«خبر مبتدأ محذوف»: ' + r.cut);
@@ -26886,6 +26995,176 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (bad.length) throw new Error(bad.join(' | '));
   });
   // <<< v373-HAD
+  // >>> v373-TWIN (the noun lexicon's twin; the checker's run on the gates' twins; the ẓarf reading in the case twin)
+  await check('v373-TWIN — the noun lexicon\'s twin agrees: RootFinder.nounIndex / nounFromCorpus against qissa_core/core_grammar/nahw/noun_lexicon.py (tools/noun_page373.js → tools/noun_agree373.py), answer for answer and field for field, on every written word of the shelf, the forms of its segments, every glossary lemma and plural, and every word turned (bare, the ending dropped, a joiner or jarr letter in front, a pronoun behind, the article, the dual\'s and plural\'s tails)', async () => {
+    const os = require('node:os'), tmp = path.join(process.env.SMOKE_TRACE_DIR || os.tmpdir(), 'noun373-' + process.pid + '.jsonl'), NP = require('./noun_page373.js');
+    const n = await NP.dump(page, tmp, { turn: 1 });
+    const py = require('node:child_process').spawnSync('python3', ['tools/noun_agree373.py', tmp], { cwd: path.resolve(__dirname, '..'), encoding: 'utf8', maxBuffer: 1 << 26 });
+    try { if (!process.env.SMOKE_TRACE) fs.unlinkSync(tmp); } catch (e) {}
+    if (!py.stdout) throw new Error('tools/noun_agree373.py: ' + (py.stderr || '').slice(-400));
+    const R = JSON.parse(py.stdout);
+    console.log(`      the index ${R.index.join(' / ')} keys (page / twin); ${R.questions} questions: ${R.nouns} nouns ${JSON.stringify(R.by_via)}, ${R.none} none, page errors ${R.page_err}: differ ${R.differ}`);
+    // measured 2026-12-22 (v373-TWIN): the index 7,587 keys on both; 1,076,713 questions, 391,590 nouns (corpus 333,239 · plural 38,476 · dual 17,765 · plural + dual
+    // 1,707 · the grammarians' table 403), 685,123 none, 0 differ — pinned at 0 from the first whole run. A deliberate break shows: the written vowels' second
+    // choice (wave 193) off 1,795, the name against its inner vowels (v362) 4, the name / common noun in ة (v337) 8, the final shadda (wave 174) 8,475,
+    // the grammarians' table left out 413, the joiner + jarr letter + article (v333 · A58) 6,329.
+    if (R.differ > 0 || R.page_err > 0 || R.index[0] !== R.index[1]) throw new Error('the lexicon\'s twin and the page part: ' + JSON.stringify(R.first).slice(0, 1400));
+    if (R.questions < 1000000 || R.nouns < 380000 || R.index[0] < 7000 || (R.by_via['corpus+dual'] || 0) < 15000 || (R.by_via['corpus+plural'] || 0) < 35000 || (R.by_via.istilah372 || 0) < 350)
+      throw new Error('under the floors: ' + JSON.stringify([R.questions, R.nouns, R.index, R.by_via]));
+  });
+  await check('v373-TWIN — Qawaid373, the relative after «أَمَّا» the mubtadaʾ (Mughnī l. 554, 571; Ibn Khālawayh, al-Naḥḥās), with its Python twin (tools/qawaid_page373.js → tools/qawaid_agree373.py; qissa_core/core_grammar/nahw/qawaid373.py), word for word, on the open Qurʾān and ḥadīth iʿrāb sets, the shelf and sentences turned from it, and its controls', async () => {
+    const os = require('node:os'), tmp = path.join(process.env.SMOKE_TRACE_DIR || os.tmpdir(), 'q373-' + process.pid + '.jsonl'), QP = require('./qawaid_page373.js');
+    const n = await QP.dump(page, tmp, { shelfEvery: 16, turnEvery: 6, openBare: false });
+    const py = require('node:child_process').spawnSync('python3', ['tools/qawaid_agree373.py', tmp], { cwd: path.resolve(__dirname, '..'), encoding: 'utf8', maxBuffer: 1 << 26 });
+    try { if (!process.env.SMOKE_TRACE) fs.unlinkSync(tmp); } catch (e) {}
+    if (!py.stdout) throw new Error('tools/qawaid_agree373.py: ' + (py.stderr || '').slice(-400));
+    const R = JSON.parse(py.stdout), C = R.controls || {};
+    console.log(`      ${R.sentences} sentences (${n.open} of the open sets, ${n.shelf} of the shelf and turned from it), ${R.words} words: renamed ${JSON.stringify(R.renamed)}, differ ${R.differ}, page errors ${R.page_err}`);
+    // measured 2026-12-22 (v373-TWIN): the whole set (every shelf sentence as written and bare, every turn, the open sets as written and bare) 43,705 sentences,
+    // 441,549 words, A1 1,525, 0 differ; this set (every 16th shelf sentence, every 6th turn, the open sets as written) — pinned at 0. The rule on the open sets
+    // (every verse with «أَمَّا», base page against this one): roles DEV +5 first choice (offered → right), retired +2, iarab372q TRAIN +4, the ḥadīth sets and the
+    // Qurʾān DEV unchanged, no word worse, no tier moved; the shelf 29 card lines gain «مُبْتَدَأٌ» (17 where the author names it, 12 where the line leaves it unstated).
+    if (R.differ > 0 || R.page_err > 0) throw new Error('Qawaid373 and its twin part: ' + JSON.stringify(R.first.slice(0, 3)).slice(0, 1200));
+    const pos = QP.CONTROLS.slice(0, 3), neg = QP.CONTROLS.slice(3);
+    if (pos.some(t => JSON.stringify(C[t]) !== '[1]') || neg.some(t => JSON.stringify(C[t]) !== '[]')) throw new Error('the controls: ' + JSON.stringify(C));
+    const off = await page.evaluate(() => { Qawaid373.offA1 = true; let r; try { const rows = SentenceAnalyzer.analyze('فَأَمَّا مَنْ أَعْطَى وَاتَّقَى'); r = (Murib._decidePure(rows).out[1] || {}).rule; } finally { Qawaid373.offA1 = false; } return r; });
+    if (off === 'mubtada') throw new Error('Qawaid373.offA1 does not switch the rule off');
+    if (R.sentences < 7000 || (R.renamed.A1 || 0) < 150) throw new Error('under the floors: ' + JSON.stringify([R.sentences, R.renamed]));
+  });
+  await check('v373-TWIN — the decision\'s passes: DabtEngine.kanaGate327 (kāna\'s ism and khabar by the gate) and diptoteObj330 (the diptote object before its doer) against qissa_core/core_grammar/nahw/kana_gate.py and diptote_obj.py (tools/kana_page373.js → tools/kana_agree373.py), call by call, on the decision\'s own readings of the open Qurʾān and ḥadīth iʿrāb sets, the shelf and the passes\' controls', async () => {
+    const os = require('node:os'), tmp = path.join(process.env.SMOKE_TRACE_DIR || os.tmpdir(), 'kana373-' + process.pid + '.jsonl'), KP = require('./kana_page373.js');
+    const n = await KP.dump(page, tmp, { step: 16, openBare: false });
+    const py = require('node:child_process').spawnSync('python3', ['tools/kana_agree373.py', tmp], { cwd: path.resolve(__dirname, '..'), encoding: 'utf8', maxBuffer: 1 << 26 });
+    try { if (!process.env.SMOKE_TRACE) fs.unlinkSync(tmp); } catch (e) {}
+    if (!py.stdout) throw new Error('tools/kana_agree373.py: ' + (py.stderr || '').slice(-400));
+    const R = JSON.parse(py.stdout);
+    const Y = R.dip330 || {};
+    console.log(`      ${n.sentences} sentences, ${R.calls} calls of kanaGate327, ${R.records} with a sister of kāna: renamed ${JSON.stringify(R.renamed)}, threw ${R.threw}, differ ${R.differ}; diptoteObj330: ${Y.calls} calls, ${Y.records} recorded, MamnuEngine asked ${Y.asked}, renamed ${Y.renamed}, differ ${Y.differ}`);
+    // measured 2026-12-22 (v373-TWIN): every 8th shelf sentence and the open sets, as written and bare — 9,044 sentences, 1,831 calls with a sister, 142 renamings
+    // (kanaIsm 107 · kanaKhabar 33 · fail 2), 0 differ; pinned at 0. A deliberate break shows (the verb's own pronoun as the ism 28, the written ḍamma 27, the
+    // condition of zāla's family 156, the verb that closes the clause 45); the stops (_punctAt) are not reached by these readings.
+    // diptoteObj330 (2026-12-22, this set): 4,574 sentences, 371 calls recorded, MamnuEngine.verdict asked 207 times (its answers handed to the twin), 6 renamings
+    // (the controls «ابْتَلَى إِبْرَاهِيمَ رَبُّهُ» and its turns), 0 differ; breaks show (the written ḍamma of the doer 7, the loop's own «fail» 1).
+    if (R.differ > 0 || (Y.differ || 0) > 0) throw new Error('the passes and their twins part: ' + JSON.stringify([R.first.slice(0, 2), (Y.first || []).slice(0, 2)]).slice(0, 1400));
+    if ((Y.records || 0) < 200 || (Y.renamed || 0) < 4 || (Y.asked || 0) < 100) throw new Error('diptoteObj330 under the floors: ' + JSON.stringify(Y));
+    if (R.records < 500 || ((R.renamed.kanaIsm || 0) + (R.renamed.kanaKhabar || 0)) < 40) throw new Error('under the floors: ' + JSON.stringify([R.records, R.renamed]));
+  });
+  // <<< v373-TWIN
+  // >>> v373-RULE (the rule extractor's findings closed in the engines; the fed ledgers — appended block)
+  await check('v373-RULE — the diminutive and the nisba by the Alfiyya\'s chapters (SaghirNasab373): the books\' own pairs, what each rule must leave alone, its off-switch, every rule\'s line verbatim in its book, the Python twin\'s record equal to the live page', async () => {
+    const root = path.resolve(__dirname, '..'), fx = JSON.parse(fs.readFileSync(path.join(root, 'qissa_core/tests/fixtures/saghir_page.json'), 'utf8'));
+    const r = await page.evaluate(rows => { const S = SaghirNasab373, f = x => !x ? null : x.refuse ? { refuse: x.id } : { out: x.out, rule: x.id, ...(x.alt ? { alt: x.alt } : {}) };
+      const t = w => { const x = IsmEngine.tasgir2(w); return x ? (x.refuse ? '✗' : [x.out].concat(x.alt || []).join('/')) : '∅'; }, n = w => { const x = IsmEngine.nisba2(w); return x ? (x.refuse ? '✗' : [x.out].concat(x.alt || []).join('/')) : '∅'; };
+      const T = ['مُنْطَلِق', 'مُغْتَلِم', 'مُضَارِب', 'مُقَدِّم', 'مُسْتَخْرِج', 'زَعْفَرَان', 'مُسْلِمَات', 'قَرْقَرَى', 'لُغَّيْزَى', 'حُبَارَى', 'قِيمَة', 'مُوقِن', 'نَاب', 'عِيد', 'صحراء', 'سِنّ', 'مَسَاجِد', 'كِتَاب', 'عُصْفُور', 'دِرْهَم', 'مِفْتَاح'].map(w => w + ' ' + t(w));
+      const N = ['شَجٍ', 'قَاضٍ', 'مُعْتَدٍ', 'مُصْطَفًى', 'مَلْهًى', 'حُبْلَى', 'شَافِعِيّ', 'مَرْمِيّ', 'قُصَيّ', 'أُمَيَّة', 'طَوِيلَة', 'جَلِيلَة', 'حَنِيفَة', 'جُهَيْنَة', 'طَيِّب', 'إِبِل', 'دُئِل', 'كِسَاء', 'بِنْت', 'صِفَة', 'مَكَّة', 'قَبِيلَة', 'صَحْرَاء', 'عَلِيّ'].map(w => w + ' ' + n(w));
+      S.off = true; const off = [t('مُنْطَلِق'), n('طَوِيلَة'), n('مُصْطَفًى')].join(' '); S.off = false;
+      const bad = rows.filter(([w, a, b]) => JSON.stringify(f(S.tasgir(w))) !== JSON.stringify(a) || JSON.stringify(f(S.nisba(w))) !== JSON.stringify(b)).map(x => x[0]);
+      return { T: T.join(' ; '), N: N.join(' ; '), off, bad: bad.length, first: bad.slice(0, 3).join(' '), rules: Object.entries(S.RULES).map(([k, v]) => [k, v.ar, v.cite]) }; }, fx.rows);
+    const want = 'مُنْطَلِق مُطَيْلِق/مُطَيْلِيق ; مُغْتَلِم مُغَيْلِم/مُغَيْلِيم ; مُضَارِب مُضَيْرِب/مُضَيْرِيب ; مُقَدِّم مُقَيْدِم/مُقَيْدِيم ; مُسْتَخْرِج مُخَيْرِج/مُخَيْرِيج ; زَعْفَرَان زُعَيْفِرَان ; مُسْلِمَات مُسَيْلِمَات ; قَرْقَرَى قُرَيْقِر ; لُغَّيْزَى لُغَيْغِيز ; حُبَارَى حُبَيْرَى/حُبَيِّر ; قِيمَة قُوَيْمَة ; مُوقِن مُيَيْقِن ; نَاب نُيَيْب ; عِيد عُيَيْد/عُوَيْد ; صحراء صُحَيْرَاء ; سِنّ سُنَيْنَة ; مَسَاجِد ✗ ; كِتَاب كُتَيِّب ; عُصْفُور عُصَيْفِير ; دِرْهَم دُرَيْهِم ; مِفْتَاح مُفَيْتِيح';
+    const wantN = 'شَجٍ شَجَوِيّ ; قَاضٍ قَاضِيّ/قَاضَوِيّ ; مُعْتَدٍ مُعْتَدِيّ ; مُصْطَفًى مُصْطَفِيّ ; مَلْهًى مَلْهَوِيّ/مَلْهِيّ ; حُبْلَى حُبْلِيّ/حُبْلَوِيّ ; شَافِعِيّ شَافِعِيّ ; مَرْمِيّ مَرْمِيّ ; قُصَيّ قُصَوِيّ ; أُمَيَّة أُمَوِيّ ; طَوِيلَة طَوِيلِيّ ; جَلِيلَة جَلِيلِيّ ; حَنِيفَة حَنَفِيّ ; جُهَيْنَة جُهَنِيّ ; طَيِّب طَيْبِيّ ; إِبِل إِبَلِيّ ; دُئِل دُؤَلِيّ ; كِسَاء كِسَائِيّ/كِسَاوِيّ ; بِنْت بَنَوِيّ/بِنْتِيّ ; صِفَة صِفِيّ ; مَكَّة مَكِّيّ ; قَبِيلَة قَبَلِيّ ; صَحْرَاء صحراوِيّ ; عَلِيّ عَلَوِيّ';
+    const N = x => x.normalize('NFC'), d = (a, b) => a.split(' ; ').filter((x, i) => N(x) !== N(b.split(' ; ')[i] || '')).join(' ; ');
+    if (d(r.T, want)) throw new Error('taṣghīr: ' + d(r.T, want));
+    if (d(r.N, wantN)) throw new Error('nisba: ' + d(r.N, wantN));
+    if (N(r.off) !== N('مُنَيْطِل طَوَلِيّ ✗')) throw new Error('the off-switch gives the older road: ' + r.off);
+    if (r.bad || fx.rows.length < 1000) throw new Error('the twin\'s record: ' + r.bad + ' of ' + fx.rows.length + ' words differ — ' + r.first);
+    const src = { ibn_aqil: 'sharh-ibn-aqil-src.txt', radi: 'sharh-al-shafiya-radi-src.txt' }, L = {}; for (const k in src) L[k] = fs.readFileSync(path.join(root, 'research/sources', src[k]), 'utf8').split('\n');
+    const lost = r.rules.filter(([k, ar, c]) => { const [b, n] = c.split(':'); return !L[b][n - 1].includes(ar); }); if (lost.length || r.rules.length < 24) throw new Error('a rule\'s line is not in its book: ' + lost.map(x => x[0]).join(' '));
+  });
+  await check('v373-RULE — two iʿlāl rules and two iʿrāb rules the books\' own examples asked for: سَيْوِد → سَيِّد (the yāʾ first), أَدْلُوٌ → أَدْلٍ; the waṣf\'s doer after «لَيْسَ» / «غَيْر» / a question noun, the noun after «إِنْ» the doer of a dropped verb; controls, off-switches, the shelf untouched, the twin equal', async () => {
+    const root = path.resolve(__dirname, '..'), np = require('./nahw_page373.js'), fx = JSON.parse(fs.readFileSync(path.join(root, 'qissa_core/tests/fixtures/nahw373_page.json'), 'utf8'));
+    const r = await page.evaluate(([RUN, PROBES]) => { const E = IlalEngine, d = a => (E.derive(a) || {}).out;
+      const il = ['سَيْوِدٌ', 'مَيْوِتٌ', 'دُلَيْوَةٌ', 'أَدْلُوٌ', 'تَرَجُّوٌ', 'إِيْوَاءٌ', 'يَغْزُوُ', 'دَلْوٌ', 'عَدُوٌّ', 'يَوْمٌ', 'مَرْمُويٌ'].map(w => w + ' ' + d(w)).join(' ; '); E.offYw373 = E.offAdl373 = true; const ilOff = d('سَيْوِدٌ') + ' ' + d('أَدْلُوٌ'); E.offYw373 = E.offAdl373 = false;
+      const words = new Set(); for (const st of STORIES) for (const c of st.chapters || []) for (const s of c.sentences || []) for (const t of s.tokens || []) { const w = (t.s && t.s.full) || ''; if (/يْوَ|يْوِ|يْوُ|ُوٌ|ُوٍ/.test(w.normalize('NFC'))) words.add(w); }
+      const moved = [...words].filter(w => { const b = d(w); E.offYw373 = E.offAdl373 = true; const a = d(w); E.offYw373 = E.offAdl373 = false; return a !== b; });
+      const line = (s, k) => { const rows = SentenceAnalyzer.analyze(s); return (Murib.line(rows, k) || {}).ar || ''; };
+      const ih = { laysa: line('لَيْسَ قَائِمٌ الزَّيْدَانِ', 2), ghayr: line('غَيْرُ قَائِمٍ الزَّيْدَانِ', 2), ghayrHead: line('غَيْرُ قَائِمٍ الزَّيْدَانِ', 0), kayfa: line('كَيْفَ جَالِسٌ الْعَمْرَانِ', 2), pass: line('مَتَى مَضْرُوبٌ الزَّيْدُونَ', 2), in: line('وَإِنْ أَحَدٌ مِنَ الْمُشْرِكِينَ اسْتَجَارَكَ', 1), imru: line('إِنِ امْرُؤٌ هَلَكَ لَيْسَ لَهُ وَلَدٌ', 1), c1: line('لَيْسَ قَائِمٌ زَيْدٌ', 2), c2: line('إِنْ زَيْدٌ إِلَّا قَائِمٌ', 1), c3: line('لَيْسَ الزَّيْدَانِ قَائِمَيْنِ', 1) };
+      Nahw373.off = true; const off = line('لَيْسَ قَائِمٌ الزَّيْدَانِ', 2) + line('وَإِنْ أَحَدٌ مِنَ الْمُشْرِكِينَ اسْتَجَارَكَ', 1); Nahw373.off = false;
+      const R = (0, eval)(RUN)(PROBES); return { il, ilOff, moved, ih, off, hits: R.hits, probeHits: R.out.filter(x => x.id === 'probe').reduce((n, x) => n + x.at.length, 0), out: JSON.stringify(R.out), cite: R.cite }; }, [np.RUN, np.PROBES]);
+    const N = x => x.normalize('NFC');
+    if (N(r.il) !== N('سَيْوِدٌ سَيِّدٌ ; مَيْوِتٌ مَيِّتٌ ; دُلَيْوَةٌ دُلَيَّةٌ ; أَدْلُوٌ أَدْلٍ ; تَرَجُّوٌ تَرَجٍّ ; إِيْوَاءٌ إِيْوَاءٌ ; يَغْزُوُ يَغْزُو ; دَلْوٌ دَلْوٌ ; عَدُوٌّ عَدُوٌّ ; يَوْمٌ يَوْمٌ ; مَرْمُويٌ مَرْمِيٌّ')) throw new Error('iʿlāl: ' + r.il);
+    if (N(r.ilOff) !== N('سَيْوِدٌ أَدْلُوٌ')) throw new Error('iʿlāl off: ' + r.ilOff);
+    if (r.moved.length > 3) throw new Error('the shelf\'s own words moved: ' + r.moved.join(' '));   // the books' two origins (كَيْوَنُونَةٌ، أَدْلُوٌ)
+    const sad = /فَاعِلٌ سَدَّ مَسَدَّ الْخَبَرِ/, fail = /فَاعِلٌ لِفِعْلٍ مَحْذُوفٍ وُجُوبًا يُفَسِّرُهُ/;
+    for (const k of ['laysa', 'ghayr', 'kayfa']) if (!sad.test(r.ih[k])) throw new Error(k + ': ' + r.ih[k]);
+    if (!/نَائِبُ فَاعِلٍ سَدَّ مَسَدَّ/.test(r.ih.pass) || /خَبَرُهُ/.test(r.ih.ghayrHead)) throw new Error('pass / غير: ' + r.ih.pass + r.ih.ghayrHead);
+    for (const k of ['in', 'imru']) if (!fail.test(r.ih[k])) throw new Error(k + ': ' + r.ih[k]);
+    for (const k of ['c1', 'c2', 'c3']) if (sad.test(r.ih[k]) || fail.test(r.ih[k])) throw new Error('control ' + k + ': ' + r.ih[k]);
+    if (sad.test(r.off) || fail.test(r.off)) throw new Error('off: ' + r.off);
+    if (r.hits !== r.probeHits) throw new Error('a shelf sentence moved: ' + r.hits + ' hits, ' + r.probeHits + ' on the probes');
+    if (r.hits !== fx.hits || JSON.stringify(r.cite) !== JSON.stringify(fx.cite)) throw new Error('the twin\'s record is stale: node tools/nahw_page373.js');
+  });
+  await check('v373-RULE — the fed ledgers: every rule record of al-Raḍī\'s Sharḥ al-Shāfiya and of the Turkish Kāfiya digest is its source\'s own words at its line, every status has its ground, and every probe marked «ok» passes again on the page', async () => {
+    const root = path.resolve(__dirname, '..'), RUN = require('./ledger/rule_prove.js'), aq0 = fs.readFileSync(path.join(__dirname, 'ledger/aqil_probe.js'), 'utf8'), aq = aq0.slice(aq0.indexOf('(probes)')), sarf = require('./ledger/sarf_probe_eval.js');
+    /* (v373-INT) al-Raḍī's ledger fed again with the last cutter (a bare «الأوّل / الثاني» opens no statement): 5,156 statements / 4,166 rules → 4,873 / 3,932, and the rule
+       records hold MORE of his text, 565,570 → 567,249 letters (4,099 of the 4,166 old records open inside a new one): pieces joined, not rules lost. So the floor counts the letters too */
+    for (const [b, rules, okMin, letters] of [['radi_shafiya', 3930, 35, 567000], ['kafiya_digest_tr', 160, 38, 0]]) {
+      const d = JSON.parse(fs.readFileSync(path.join(root, 'content/rules/coverage_' + b + '.json'), 'utf8')), W = x => x.replace(/[^ء-يa-zA-Zçğıöşü]+/g, ''), raw = fs.readFileSync(path.join(root, d.source_files[0]), 'utf8').split('\n').map(l => l.replace(/\s*\(\s*[٠-٩0-9]{1,3}\s*\)/g, '')), lines = raw.map(W);
+      let own = true; const text = raw.map(l => { if (/^=== p\./.test(l)) { own = true; return ''; } if (/^--- hashiya ---/.test(l)) own = false; return own ? W(l) : ''; }).join('');   // the author's text, the editor's notes and the page heads out
+      const E = d.entries.filter(e => e.status !== 'raw'); if (E.length < rules) throw new Error(b + ': ' + E.length + ' rules'); { const held = E.reduce((n, e) => n + String(e.ar || '').replace(/[^ء-ي]/g, '').length, 0); if (held < letters) throw new Error(b + ': the rule records hold ' + held + ' letters < ' + letters); }
+      const far = E.filter(e => { const s = W(e.ar); return !lines[e.line - 1].includes(s.slice(0, 2)) || !text.includes(s.slice(0, 160)); }); if (far.length) throw new Error(b + ': ' + far.length + ' not at their line: ' + far[0].id + ' «' + far[0].ar.slice(0, 60) + '»');
+      const bad = E.filter(e => e.status === 'applied' && !(e.probes || []).some(p => p.ok) || e.status === 'open' && !(e.probes || []).some(p => !p.ok) || e.status === 'joined' && !e.joined || e.status === 'unprobed' && e.probes); if (bad.length) throw new Error(b + ': a status without its ground: ' + bad[0].id);
+      const ok = E.flatMap(e => (e.probes || []).filter(p => p.ok).map(({ ok, got, silent, offered, ...p }) => p)); if (ok.length < okMin) throw new Error(b + ': ' + ok.length + ' passing probes');
+      const out = await page.evaluate(([run, a]) => (0, eval)(run)(a), [RUN, [aq, sarf, ok]]), lost = ok.filter((p, i) => !out[i].ok); if (lost.length) throw new Error(b + ': ' + lost.length + ' probes no longer pass: ' + JSON.stringify(lost[0]).slice(0, 200)); }
+  });
+  // <<< v373-RULE
+  // >>> v373-INT (the merge's engine rules, each with its switch and what it must leave alone)
+  await check('v373-INT — the merge\'s engine rules: a feminine ordinal after a masculine verb that has its object stands for the verb\'s maṣdar («فَغَطَّنِي الثَّانِيَةَ», Ibn ʿAqīl l. 5582), the slid lām after every pronoun إِنَّ wears («إِنَّكَ لَتَصِلُ»), a jarr letter alone behind its joiner («وَبِ»), the lexicon\'s noun with the speaker\'s yāʾ after a verb is no command («عَرَفَتْ رُوحِي»), a participle the glossaries hold more often than the name keeps its key («رَافِعًا», page and Python twin), the elative and فَعُول of a root on wāw govern their jarr phrase without a guess, what is confirmed is an object («يُؤَكِّدُ أَنَّهُ»), a verb whose root ends in nūn takes its vowel on it («أَنْ يَكُونَ» — no «بِالْحُرُوفِ»), the name after «ابْنَ عَمِّهَا» is the son\'s, «كَذَا فِي الْكَنْزِ» leaves its mubtadaʾ unsaid; a name spelt as a verb («مِنْ حَلَبَ»), «عَمُّ» the uncle, two verbs where two āyas meet («خَلَقَ ۝ خَلَقَ»), the doer\'s tāʾ before the taggers\' vote, the naʿt over a jarr phrase', async () => {
+    const r = await page.evaluate(() => { const o = {}; const J = DabtEngine, dec = t => { const rows = SentenceAnalyzer.analyze(t); return (J.decide(rows).out || []).map(x => x ? x.rule + '/' + x.k : '-'); };
+      const sw = (E, k, f) => { E[k] = true; try { return f(); } finally { E[k] = false; } };
+      o.ord = [dec('فَغَطَّنِي الثَّانِيَة')[1], dec('جَاءَتْهُ الثَّانِيَة')[1], dec('ضَرَبَهُ الثَّانِي')[1], sw(J, 'offOrd373', () => dec('فَغَطَّنِي الثَّانِيَة')[1])];
+      o.lam = [dec('إِنَّكَ لَتَصِل الرَّحِم')[1], dec('إِنَّهُ لَيَعْلَم')[1], dec('لِتَصِل الرَّحِم')[0], sw(J, 'offInna373', () => dec('إِنَّكَ لَتَصِل الرَّحِم')[1])];
+      const k = (t, i) => { const x = SentenceAnalyzer.analyze(t)[i]; return (x.kind || '') + (x.pk ? '/' + x.pk : '') + (x.enc ? '+' + x.enc : ''); };
+      o.wabi = k('إِلَّا بِ الصَّادِقِ وَبِ الْأَمِينِ', 3);
+      o.ya = [k('قَدْ عَرَفَتْ رُوحِي رُوحَكَ', 2), k('قَالَ ارْجِعِي إِلَى رَبِّكِ', 1), k('فَكُلِي وَاشْرَبِي', 1), sw(Analyze373, 'noYa', () => k('قَدْ عَرَفَتْ رُوحِي رُوحَكَ', 2))];
+      const nm = w => { const x = RootFinder.nounFromCorpus(w); return x ? (x.pos || '') + (x.verbal ? '!' : '') : ''; }; o.rafi = [nm('رَافِعًا'), nm('خَالِدٌ'), nm('مُحَمَّدٌ'), nm('سَعِيدٌ')];
+      const T = TaalluqEngine, tq = (t, i) => { const v = T.of(SentenceAnalyzer.analyze(t), i); return v ? (v.word || v.kind) : ''; };
+      o.taal = [tq('وَالْمُسْلِمُونَ أَقَلُّ عَدَدًا مِنْ عَدُوِّهِمْ', 3), tq('وَيَكُونُونَ لَكَ عَدُوًّا', 1), tq('أَوْ وَصْفًا رَافِعًا لِمُكْتَفًى بِهِ', 3), tq('عَرَفَتْ رُوحِي رُوحَكَ قَبْلَ أَنْ أَعْرِفَكَ', 3)];
+      o.name = [k('فِي مَوْضِعٍ قَرِيبٍ مِنْ حَلَبَ', 4), k('حَلَبَ الرَّاعِي الشَّاةَ', 0), k('وَكَانَ اسْمُ هٰذَا الرَّجُلِ آزَرَ', 4), sw(Analyze373, 'noName', () => k('وَكَانَ اسْمُ هٰذَا الرَّجُلِ آزَرَ', 4))];
+      o.amm = [k('أَنَسٌ عَمُّ زَيْدٍ', 1), k('عَمَّ يَتَسَاءَلُونَ', 0), sw(Analyze373, 'noAmm', () => k('أَنَسٌ عَمُّ زَيْدٍ', 1))];
+      o.two = [k('الَّذِي خَلَقَ خَلَقَ الْإِنْسَانَ مِنْ عَلَقٍ', 2), k('تَمُرُّ مَرَّ السَّحَابِ', 1), sw(SentenceAnalyzer, 'offMasdar373', () => k('الَّذِي خَلَقَ خَلَقَ الْإِنْسَانَ مِنْ عَلَقٍ', 2))];
+      o.ta = [k('إِلَّا مَا عَلِمْتُمْ وَذُقْتُمُ', 3), k('الْخَمْسِ كَلَمَسْتُ', 1), k('هٰذَا الْبَيْتُ', 1), k('لِي أُخْتُ', 1), sw(SentenceAnalyzer, 'offTa373', () => k('إِلَّا مَا عَلِمْتُمْ وَذُقْتُمُ', 3))];
+      o.chain = (() => { const f = () => { const rows = SentenceAnalyzer.analyze('أَنَّهُ الرَّجُلُ الْمُوَفَّقُ وَالْمُؤَيَّدُ مِنَ اللهِ الْمَرْضِيُّ'), x = J.decide(rows).out[6] || {}; return x.rule + '/' + x.k + '@' + x.head; }; return [f(), sw(J, 'offChain373', f)]; })();
+      const ln = (t, i) => (Murib.line(SentenceAnalyzer.analyze(t), i) || {}).ar || '';
+      o.nun = [ln('أَنْ يَكُونَ زَيْدٌ', 1), ln('فَرَأَتْ أَنْ تَسْتَعِينَ فِي ذٰلِكَ', 2), ln('هُمْ يَكُونُونَ', 1), sw(Nahw342Engine, 'offNun373', () => ln('أَنْ يَكُونَ زَيْدٌ', 1))].map(x => /بِالْحُرُوفِ/.test(x) ? 'huruf' : /ثُبُوتُ النُّونِ/.test(x) ? 'thubut' : /نَصْبِهِ الْفَتْحَةُ/.test(x) ? 'fatha' : x);
+      const CO = 'تَزُورُ ابْنَ عَمِّهَا وَرَقَةَ بْنَ نَوْفَلٍ', dc = t => dec(t).slice(-3, -1).join(' '); o.cousin = [dc(CO), dc('جَاءَ ابْنُ عَمِّهَا وَرَقَةُ بْنُ نَوْفَلٍ'), sw(J, 'offCousin373', () => dc(CO))];
+      const HT = t => HadhfEngine.table(t).items.map(x => x.seat).join(','); o.kadha = [HT('كَذَا فِي الْكَنْزِ'), HT('كَذَا فِي الْكِتَابِ جَاءَ زَيْدٌ')];
+      const cl = (s, i) => { const c = CaseEngine.claim(SentenceAnalyzer.analyze(s), i); return c ? c.k : ''; };   // the third round
+      o.nr = [cl('أَنْ تَسْتَعِينَ فِي ذٰلِكَ', 1), cl('أَنْتِ تَسْتَعِينِينَ بِزَيْدٍ', 1), sw(CaseEngine, 'offNun373', () => cl('أَنْ تَسْتَعِينَ فِي ذٰلِكَ', 1))];
+      o.ikh = [dec('إِنَّا أَهْل الْبَيْتِ لَا نَقْبَل')[1], dec('نَحْنُ مَعَاشِر الْأَنْبِيَاءِ لَا نُورَث')[1], dec('نَحْنُ أَهْل الْبَيْتِ')[1], dec('نَحْنُ أَهْلُ الْبَيْتِ لَا نَقْبَل')[1], sw(J, 'offIkhtisas373', () => dec('نَحْنُ مَعَاشِر الْأَنْبِيَاءِ لَا نُورَث')[1])];
+      o.ma = [['كَلَّا وَاللهِ مَا يُخْزِيكَ اللهُ أَبَدًا', 2], ['عَلَّمَ الْإِنْسَانَ مَا لَمْ يَعْلَمْ', 2], ['فَمَا يُجْلِسُكُمْ؟', 0], ['فَمَا يَجْلِسُ زَيْدٌ.', 0]].map(([s, i]) => { const f = () => (WujuhEngine.read(WujuhEngine.rows(s), i) || {}).face; return f() + '|' + sw(WujuhEngine, 'offInt373', f); });
+      const dp = (w, r, p) => !!J.diptote(w, w, r, p); o.dip = [dp('الْمَدَائِن', 'م د ن', true), dp('الْكِتَاب', 'ك ت ب', false), sw(J, 'offAlName373', () => dp('الْمَدَائِن', 'م د ن', true))]; o.ak = [dec('وَأَكْرَمَهُ اللهُ')[0], sw(J, 'offAkram373', () => dec('وَأَكْرَمَهُ اللهُ')[0])];
+      const hz = w => ((HamzaEngine.analyse(w, {}) || {}).hamzas || []).map(x => x.verdict).join(','); o.hz = [hz('ائْتَلَفَ'), hz('هٰؤُلَاءِ'), sw(HamzaEngine, 'off373', () => hz('ائْتَلَفَ'))];
+      o.mud = [ln('نَحْوُ يَزِيدَ وَيَشْكُرَ', 2), ln('لَا تَأْكُلِ السَّمَكَ وَتَشْرَبَ اللَّبَنَ', 3)].map(x => /مُضْمَرَةٍ/.test(x));
+      const vw = s => J.vowel(s).words.map(w => w.out || w.w).join(' '); o.dbl = [vw('ذلك وبلوناهم'), vw('حضر معلموهم'), sw(SentenceAnalyzer, 'offTwo373', () => vw('ذلك وبلوناهم'))].map(x => x.normalize('NFC'));
+      const iv = InnaEngine.verdict(InnaEngine.rows('مَا يُؤَكِّدُ أَنَّهُ الرَّجُلُ الْمُوَفَّقُ'), 2); o.inna = iv && iv.hamza + '/' + iv.seat;
+      return o; });
+    const J = JSON.stringify, N = x => String(x).normalize('NFC'), bad = [];
+    if (J(r.ord) !== J(['mafulMutlaq/nasb', 'fail/raf', 'fail/raf', 'fail/raf'])) bad.push('the ordinal: ' + J(r.ord));
+    if (J(r.lam) !== J(['raf/raf', 'raf/raf', 'jazm/jazm', 'jazm/jazm'])) bad.push('the slid lām: ' + J(r.lam));
+    if (r.wabi !== 'particle/jarr') bad.push('«وَبِ»: ' + r.wabi);
+    if (!/^noun/.test(r.ya[0]) || r.ya[1] !== 'verb' || r.ya[2] !== 'verb' || r.ya[3] !== 'verb') bad.push('the speaker\'s yāʾ: ' + J(r.ya));
+    if (r.rafi[0] !== 'noun!' || r.rafi[1] !== 'propn' || r.rafi[2] !== 'propn') bad.push('the name and the participle: ' + J(r.rafi));
+    if (J(r.taal.map(N)) !== J(['أَقَلُّ', 'عَدُوًّا', 'رَافِعًا', 'عَرَفَتْ'].map(N))) bad.push('taʿalluq: ' + J(r.taal));
+    if (!/^noun/.test(r.name[0]) || r.name[1] !== 'verb' || !/^noun/.test(r.name[2]) || r.name[3] !== 'verb') bad.push('the name spelt as a verb: ' + J(r.name));
+    if (r.amm[0] !== 'noun' || !/\/ma$/.test(r.amm[1]) || !/\/ma$/.test(r.amm[2])) bad.push('«عَمُّ»: ' + J(r.amm));
+    if (r.two[0] !== 'verb' || !/^noun/.test(r.two[1]) || !/^noun/.test(r.two[2])) bad.push('«خَلَقَ خَلَقَ»: ' + J(r.two));
+    if (r.ta[0] !== 'verb' || r.ta[1] !== 'verb' || !/^noun/.test(r.ta[2]) || !/^noun/.test(r.ta[3])) bad.push('the doer\'s tāʾ: ' + J(r.ta));
+    if (r.chain[0] !== 'nat/raf@1' || r.chain[1] === r.chain[0]) bad.push('the naʿt over a jarr phrase: ' + J(r.chain));
+    if (J(r.nun) !== J(['fatha', 'fatha', 'thubut', 'huruf'])) bad.push('the root\'s nūn: ' + J(r.nun));
+    if (r.cousin[0] !== 'badal/nasb nat/nasb' || r.cousin[1] !== 'badal/raf nat/raf' || r.cousin[2] === r.cousin[0]) bad.push('the cousin\'s name: ' + J(r.cousin));
+    if (J(r.kadha) !== J(['mubtadaWasf', ''])) bad.push('«كَذَا فِي»: ' + J(r.kadha));
+    if (J(r.nr) !== J(['nasb', 'raf', 'raf'])) bad.push('«تَسْتَعِينَ» after أَنْ (its nūn is the root\'s): ' + J(r.nr));
+    if (J(r.ikh) !== J(['maful/nasb', 'maful/nasb', 'khabar/raf', 'khabar/raf', 'khabar/raf'])) bad.push('al-ikhtiṣāṣ (Ibn ʿAqīl l. 8340): ' + J(r.ikh));
+    if (J(r.ma) !== J(['nafiya|mawsula', 'mawsula|zarfiyya', 'istifham|nafiya', 'nafiya|nafiya'])) bad.push('three frames of «مَا»: ' + J(r.ma));
+    if (J(r.dip) !== J([true, false, false])) bad.push('the name kept with its article: ' + J(r.dip));
+    if (r.ak[0] !== 'mazi/cell' || r.ak[1] === r.ak[0]) bad.push('«وَأَكْرَمَهُ اللهُ»: ' + J(r.ak));
+    if (J(r.hz) !== J(['matn', 'matn,matn', 'unknown'])) bad.push('the hamza after the waṣl and after the dagger alif: ' + J(r.hz));
+    if (!/ وَبَلَوْنَاهُمْ$/.test(r.dbl[0]) || !/مُوهُمْ$/.test(r.dbl[1]) || r.dbl[2] === r.dbl[0]) bad.push('two pronouns in a row are a verb\'s («وَبَلَوْنَاهُمْ»), a noun is annexed once: ' + J(r.dbl));
+    if (J(r.mud) !== J([false, true])) bad.push('«نَحْوُ يَزِيدَ وَيَشْكُرَ» is no maʿiyya: ' + J(r.mud));
+    if (!/^fath\//.test(r.inna || '')) bad.push('«يُؤَكِّدُ أَنَّهُ»: ' + r.inna);
+    if (bad.length) throw new Error(bad.join(' | '));
+  });
+  // <<< v373-INT
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
   });

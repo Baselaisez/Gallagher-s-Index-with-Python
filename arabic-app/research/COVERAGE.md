@@ -41,7 +41,7 @@ teaches and automates. Re-run with the `sources-coverage-audit` workflow
 | 27 | `research/sources/irab-taksimat-tablolari-turkce.txt` | **FULL** (v203) | The iʿrāb taxonomy (ḥareke/ḥarf/ḥadhf; lafẓī/taqdīrī/maḥallî) and the class × case table are the `SignEngine` (wave 41): thirteen classes, eleven signs, every authored sign statement re-derived from the written word (99.9% of 8,859), the Signs lab, the word-card row and gSign. |
 | 28 | `research/sources/irab-taksimat-turkish.txt` | **FULL of what survives** (v203) | ~95% OLE binary noise; the surviving fragments (the noun table's rows, the verb table's three rows: sound / weak-final / five verbs) are the `SignEngine`'s `CLASSES` rows 10–12 and their reasons. A clean .docx would add nothing the engine does not already encode. |
 | 29 | `research/sources/kafiya-ibn-hajib-sual-cevap.txt` | **FULL** (v216; PARTIAL since v179) | 554KB Ottoman-script lesson notebook on al-Kāfiya (Ziya Sungur-oğlu). The Kāfiya run (lines ~60–405) is authored to its end as `content/samples/al-kafiya` ch1–46 (495 sentences, 8,157 tokens): the matn's definitions, the mabnī and the pronouns, the marfūʿāt/manṣūbāt/majrūrāt/tawābiʿ, the verb and its sisters, every ḥarf family through the nūn of emphasis, and the notebook's definitions sheet (p. 96). Still on the page: the question index (lines 447–562, ~115 review questions keyed to the notebook's pages — a catechism-quiz bank for a later wave), the hadith and the personal notes (359–363). | — |
-| 30 | `research/sources/kafiya-internet-digest.txt` | **PARTIAL** | Closed the canon audit (supplied the last 2 of 81 amils); the fāʿil/mafʿūl order rules are `TartibEngine` (v205); poetic-license diptote exceptions remain, and only the head was sampled. |
+| 30 | `research/sources/kafiya-internet-digest.txt` | **PARTIAL** | Closed the canon audit (supplied the last 2 of 81 amils); the fāʿil/mafʿūl order rules are `TartibEngine` (v205); poetic-license diptote exceptions remain, and only the head was sampled. **v373: read line by line by the rule extractor** (Turkish reader): 305 statements → 171 rule records, 77 of its examples asked of the engines (41 answered) — `content/rules/coverage_kafiya_digest_tr.json`; the failures are in `research/rule-extractor/work-order.md`. Stays PARTIAL: its rules are ledgered, 89 of them have no example to ask and none is in a note yet. |
 | 31 | `research/sources/kafiya-turkce-sual-cevap.txt` | **FULL** (v217) | the 58 Q&A are `content/catechism/kafiya-turkce.json` (gCatechism, Sual-Cevap lab), nine of them anchored to the chapter of the matn that carries their Arabic; before that, nearly all matched by notes; v201 closes the ʿāmil-elision constructions (Q44–48: the four wujūb deletions of the mafʿūl bih's governor, the munādā, taḥdhīr إِيَّاكَ وَالْأَسَدَ / الطَّرِيقَ الطَّرِيقَ, the khabar deleted after لَوْلَا / under the oath / before the wāw of maʿiyya / before the ḥāl) and iḍmār ʿalā sharīṭat al-tafsīr as `HadhfEngine` seats; the fāʿil-order conditions are `TartibEngine` (v205); still open: tarkhīm grading, iḍāfa maʿnawiyya's three senses. |
 | 32 | `research/sources/molla-cami-sual-cevap.txt` | **FULL** (v219) | The 80 Ottoman sual on Jāmī's sharḥ (the word/sentence/iʿrāb 29, the diptote 26, the marfūʿāt 25) are `content/catechism/jami.json`, anchored to the Kāfiya chapters that carry the definitions; it was not redundant — nine questions overlap #31, the rest are the sharḥ's why-questions and its disputes. |
 | 33 | `research/sources/qatr-al-nada-turkish-cicek.txt` | **FULL** (v219) | Heavily consumed (afʿāl khamsa, أَنْ, hamzat inna rule); v201 closes ishtighāl (with its four rulings) and nudba / istighātha as `HadhfEngine` seats, lab, game and ghost layer; v219 closes the waqf: `WaqfEngine` (the pausal form by rule, with the Iẓhār's note on the case the pause hides), the Waqf lab and gWaqf over every sentence-final word of the corpus. |
@@ -52,8 +52,57 @@ teaches and automates. Re-run with the `sources-coverage-audit` workflow
 | 38 | `research/sources/izhar-al-asrar-matn-lithograph.txt` | **FULL** (v220; matn complete since v214) | The clean Arabic matn of the Iẓhār (printed pp. ٨٤–١٦٠), transcribed from the lithograph — authored in full as `izhar-al-asrar` (66 chapters, 441 sentences, 7,977 tokens, 100.0 on every chapter at v214) and the verification text behind #11/#13 and the Q&A banks (#12). Nothing left to transcribe or author. |
 | 39 | `research/sources/nahiv-kafiye-ozeti-turkce.txt` | **FULL** (landed in v180; deletions v201; the sixteen obligatory orders and tanāzuʿ as `TartibEngine` v205) | 14-page Kâfiye summary keyed to the matn by page/line: the nine diptote causes with conditions, the precedence rules, tanāzuʿ, the mafʿūl muṭlaq's seven qiyāsī deletions and its samāʿī list (now `HadhfEngine.QIYASI7` / `MASDAR`, read and graded), the four wujūb places of the mafʿūl bih's governor (samāʿ, munādā, iḍmār ʿalā sharīṭat al-tafsīr, taḥdhīr — all read), the mustathnā seats, the pronoun sets, the derived nouns' ʿamal conditions, the hidden أن/إن seats, inna's seats, tanwīn's five kinds. |
 | 40 | `research/sources/qisas-al-nabiyyin-nadwi-leveling-notes.txt` | **PARTIAL (story; v225: the method is also the model for the project's own `musa-wa-firawn`, the Level-1 bridge over the missing volume 3)** | Nadwī's graded reader (rights: the manifests say «in copyright»; the owner states (v215) that Nadwī released the printing rights to all Muslims and any publisher may print the book — web search could not confirm a waiver, so the copyright page of a current edition must be read and quoted in the three manifests before any store upload; the RIGHTS lines stay until then): prefaces paraphrased and two measured opening specimens (6.2 tokens/sentence, كان-framed 17/20) as the level-ramp calibration — and from v181 the user's two scans of vol. 1 are a STORY: `qisas-al-nabiyyin-1`, **twenty-three chapters — VOLUME 1 COMPLETE** (§1–16 of «من كسر الأصنام؟» and §1–25 of «أحسن القصص», print pp. 1–68, v189), in copyright and flagged so in the manifest; the story closes on Yūsuf's prayer (12:101) and his death. From v194 the owner's scan of **vol. 4** (Karachi 2008) is the story `qisas-al-nabiyyin-4`, **forty-five chapters — VOLUME 4 COMPLETE** (Shuʿayb §1–13, Dāwūd and Sulaymān §1–15, Ayyūb and Yūnus §1–7, Zakariyyā §1–8, ʿĪsā §1–42; print pp. 1–70; 401 sentences / 6789 tokens, Level 3), and the scan of **vol. 2** is the story `qisas-al-nabiyyin-2`, **thirty-nine chapters — VOLUME 2 COMPLETE** («سفينة نوح» §1–22, «العاصفة» §1–11, «ناقة ثمود» §1–13; print pp. 8–68; 445 sentences / 4335 tokens / 804 glossary entries, Level 1; v195 added §9–14, v196 §15–18, v197 the rest of the volume). All three in copyright and flagged so. |
+| 41 | `research/sources/sharh-al-shafiya-radi-src.txt` | **PARTIAL** (v373-RULE; UNTOUCHED as a rule source before — only its table of contents and the reasons of v348-F were read) | al-Raḍī al-Astarābādhī's commentary on Ibn al-Ḥājib's Shāfiya, the ṣarf reference of the shelf (3 volumes; al-Baghdādī's commentary on its verses, from l. 7529, is another book and is left out). Fed whole by `python3 -m qissa_core.rule_extractor feed --book radi_shafiya`: 4,873 statements → 3,932 rule records (v373-INT, with the last cutter; first fed as 5,156 → 4,166) with line, page, term, ruling, condition, exception, reason and examples (`content/rules/coverage_radi_shafiya.json`); 81 of them another ledger already holds. Consumed in engines: the augmented noun's diminutive (l. 2041), the plural of abundance (l. 2172). Left: 3,728 rules no probe can ask (their examples are forms the engines are not asked for yet — the broken plurals 320, idghām 278, hamza 219), the open ones in the work order. |
 
-**Tally:** FULL 17 · PARTIAL 18 · UNTOUCHED 4 (of which 1, `alaqat-al-majaz-balagha.txt`, is unrecoverable) · REFERENCE ONLY 1.
+**Tally:** FULL 17 · PARTIAL 19 · UNTOUCHED 4 (of which 1, `alaqat-al-majaz-balagha.txt`, is unrecoverable) · REFERENCE ONLY 1.
+
+## 1b. The story sources — every received story proved against its source text (v373-SRC, 2026-12-22)
+
+`tools/authoring/sources_proof_v373.py` (`python3 -I`, `--json research/story-sources-proof-2026-12-22.json`): each package whose text is
+RECEIVED, sentence by sentence, against the `research/sources` files its attribution names, the files named after it and the witnesses fetched
+in v373-SRC (al-Kāfiya 122234, the Shudhūr matn 96770, Khulāṣat al-afkār 124365 for Mukhtaṣar al-Manār, al-Qudūrī 124336, Ibn Nujaym's
+al-Ashbāh 1666 pp. 346–361, «بغية الإيضاح» 10281 for the Talkhīṣ). «whole» = the sentence's letters stand in the source; «near» = ≥ 80 % of its words in order in its best window (the
+divergences listed); «not found» otherwise. The report and every divergence: `research/story-sources-2026-12-22.md`. Nothing was edited.
+
+<!-- proof:start -->
+| book / group | packages | sentences | whole | near | not found |
+|---|---|---|---|---|---|
+| al-kafiya | 1 | 442 | 36 | 20 | 386 |
+| al-maqamat-birgivi | 1 | 149 | 149 | 0 | 0 |
+| al-sira-al-nabawiyya-nadwi | 1 | 230 | 230 | 0 | 0 |
+| al-usul-al-munifa | 1 | 350 | 350 | 0 | 0 |
+| aqaid-ahl-al-sunna | 1 | 170 | 138 | 8 | 24 |
+| bad-al-amali | 1 | 67 | 65 | 2 | 0 |
+| al-Kāndhlawī, Ḥayāt al-Ṣaḥāba (8528) | 4 | 29 | 29 | 0 | 0 |
+| Ibn ʿAbd Rabbih, al-ʿIqd (23789) | 2 | 53 | 53 | 0 | 0 |
+| izhar-al-asrar | 1 | 441 | 386 | 52 | 3 |
+| al-Mubarrad, al-Kāmil | 1 | 21 | 21 | 0 | 0 |
+| Ibn Jinnī, al-Khaṣāʾiṣ (9986) | 8 | 76 | 75 | 1 | 0 |
+| kitab-al-buyu | 1 | 15 | 2 | 2 | 11 |
+| kitab-al-kaffarat | 1 | 10 | 1 | 0 | 9 |
+| marah-al-arwah | 1 | 592 | 592 | 0 | 0 |
+| the proverbs (1025; witness 12929) | 11 | 136 | 130 | 6 | 0 |
+| min-muqaddimat-al-maqsud | 1 | 6 | 0 | 0 | 6 |
+| the Muʿallaqāt (151017 / 11253 / 37488 / 23785) | 7 | 648 | 641 | 5 | 2 |
+| muhammad-ibn-zayd-wa-al-umawi | 1 | 46 | 41 | 5 | 0 |
+| mukhtasar-al-manar | 1 | 75 | 1 | 2 | 72 |
+| al-Nadwī, Qiṣaṣ al-Nabiyyīn (the owner's print) | 3 | 1443 | 0 | 0 | 1443 |
+| shudhur-al-dhahab | 1 | 265 | 243 | 22 | 0 |
+| al-Dhahabī, Siyar (10906; witness 22669) | 14 | 197 | 197 | 0 | 0 |
+| Raʾfat al-Bāshā, Ṣuwar (30089) | 3 | 69 | 69 | 0 | 0 |
+| Ibn Saʿd, al-Ṭabaqāt (Shamela 1686) | 25 | 277 | 277 | 0 | 0 |
+| talkhis-al-miftah | 1 | 847 | 384 | 128 | 335 |
+| tasrif-al-izzi | 1 | 278 | 278 | 0 | 0 |
+| wasiyyat-abi-hanifa-L4 | 1 | 6 | 0 | 0 | 6 |
+| wasiyyat-abi-hanifa-samti | 1 | 82 | 81 | 1 | 0 |
+| wasiyyat-abi-hanifa-L2 | 1 | 18 | 0 | 0 | 18 |
+| wasiyyat-abi-yusuf-L5 | 1 | 27 | 25 | 1 | 1 |
+| **all** | **98** | **7065** | **4494** | **255** | **2316** |
+<!-- proof:end -->
+
+The «not found» rows are, in the main: al-Nadwī's Qiṣaṣ al-Nabiyyīn (1,443 — the owner's print, not on Shamela, no text in the tree), the Talkhīṣ
+(335 — its «restored» matn, against «بغية الإيضاح»), al-Kāfiya (386 — 249 commentary sentences and 118 «restored» matn sentences whose wording is not the Kāfiya's),
+Mukhtaṣar al-Manār (72 — the tradition's formulas, not Ibn Quṭlūbughā's), al-Uṣūl / Buyūʿ / Kaffārāt lines composed from Turkish definitions.
 
 ---
 
@@ -3215,4 +3264,6 @@ not a one-line change.
 - **v310 — wave 211: Marāḥ al-Arwāḥ part twenty-five** (pp. 132–137 of the scan): chapters 67–70, 24 sentences / 318 words, two paradigms; the book at 70 chapters / 548 sentences / 6,905 words — the fifth bāb (the ajwaf) opened (scan consumed to p. 137 of 182). Reader rules: the doubled past against a written ḍamma, «نَحْوُ» as a passive's deputy doer, the emptied exception behind a jarr phrase, the compound number in the doer's seat, the passive «أُفْعِلَ» against the speaker's «أُفْعِلُ», the maṣdar behind a verb that owes its doer, the second object behind a passive of turning, «قِيلَ أَصْلُهَا …»; packager: «مَا» named as the noun of «كَانَ» and the doer of a verb of اِنْفَعَلَ (three stored lines corrected). Case layer 60,654 / 61,334 = 98.89 %; label gauge 90.32 % (32,295 / 35,758).
 - **v311 — wave 212: Marāḥ al-Arwāḥ part twenty-six** (pp. 137–140 of the scan): chapters 71–73, 21 sentences / 204 words, three paradigms; the book at 73 chapters / 569 sentences / 7,109 words (scan consumed to p. 140 of 182). Reader rules: «نَحْوُ» as the deputy doer of the passive that opens the sentence, the second object across a jarr phrase, «وَلَا» + a noun on the alif of tanwīn joins, the nakira on that alif behind kāna is its khabar, a word the author set in kasra is the lexicon's noun and not a verb. Case layer 60,815/61,496 = 98.89 %; label gauge 90.32 % (32,379/35,851).
 - **v312 — wave 213: Marāḥ al-Arwāḥ part twenty-seven** (pp. 140–144 of the scan): chapters 74–76, 23 sentences / 249 words, one paradigm; the book at 76 chapters / 592 sentences / 7,358 words (scan consumed to p. 144 of 182). Reader rules: the hollow verb's «صِرْنَ» as the past of the absent women where no one is addressed, the lām written apart as the jarr letter, the object of reason before its lām. Two stored lines of al-Uṣūl al-Munīfa corrected (31:s14 «كُنَّ … بَنَاتِ»). Case layer 61,013/61,699 = 98.89 % (before the rebuild); label gauge 90.31 % (32,470/35,953 — the same number on the v311 code with this data, so the rules move no agreement; 32,471 before the rebuild).
-
+- **v373-SRC — the story sources.** Five prints fetched from Shamela as witnesses (`al-kafiya-matn-shamela-src.txt`, `shudhur-al-dhahab-matn-shamela-src.txt`, `khulasat-al-afkar-mukhtasar-al-manar-src.txt`, `mukhtasar-al-quduri-src.txt`, `ashbah-ibn-nujaym-wasiyya-abi-yusuf-src.txt`) → every received story proved (§ 1b); three Ḥayāt al-Ṣaḥāba spans (`hayat-*-src.txt`, v371-H) → FULL as packages; al-Nadwī's Sīra source consumed through printed p. 181 (chapters 132–133).
+- **v373-SRC, round 7.** `hayat-anas-ibn-al-nadr-src.txt` (v371-H) → FULL as a package (four Ḥayāt spans shelved, 21 left); al-Nadwī's Sīra source consumed through printed p. 182 (chapters 134–135, the end of «في بيت خديجة»; 136–138, the whole of «بين يدي ورقة بن نوفل»; 139–140, Khadīja's Islam, ʿAlī and Zayd — through printed p. 183); the shelf proof re-run: 98 stories, 7,065 sentences, 4,494 whole (§ 1b).
+- **v373-RULE** — the rule extractor (`qissa_core/rule_extractor`): any grammar or ṣarf text → structured rule records with one command. Row 41 (al-Raḍī on the Shāfiya) new, PARTIAL; row 30 (the Turkish Kāfiya digest) read line by line, stays PARTIAL. Work order: `research/rule-extractor/work-order.md`.

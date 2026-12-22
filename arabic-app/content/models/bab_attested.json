@@ -1,25 +1,25 @@
 {
  "note": "Form-I bābs the shelf attests (the stories' tokens and the books' cited past–present pairs) for roots no package paradigm labels — MAIN-source training rows for the bāb model (tools/ml/bab_attest.py; the source rule: no outside library)",
- "roots": 123,
+ "roots": 124,
  "bySrc": {
-  "text": 75,
+  "text": 78,
   "pairs+text": 42,
-  "majority+text": 5,
+  "majority+text": 3,
   "majority+pairs+text": 1
  },
  "byBab": {
   "nasara": 37,
   "hasiba": 7,
-  "samia": 16,
-  "fataha": 33,
-  "daraba": 26,
+  "samia": 15,
+  "fataha": 34,
+  "daraba": 27,
   "karuma": 4
  },
  "precisionOnPackageRoots": {
-  "agree": 341,
-  "disagree": 12,
-  "agreeByMajority": 43,
-  "disagreeByMajority": 4,
+  "agree": 345,
+  "disagree": 14,
+  "agreeByMajority": 44,
+  "disagreeByMajority": 6,
   "byClass": {
    "assimilated": {
     "agree": 6,
@@ -34,8 +34,8 @@
     "disagree": 0
    },
    "sound": {
-    "agree": 250,
-    "disagree": 8
+    "agree": 254,
+    "disagree": 10
    }
   }
  },
@@ -175,7 +175,7 @@
    "src": [
     "text"
    ],
-   "n": 28,
+   "n": 29,
    "at": [
     "al-kafiya:45:s7 تَرَيْنَ",
     "marah-al-arwah:57:s4 تَرَيْنَ",
@@ -345,11 +345,11 @@
    "src": [
     "text"
    ],
-   "n": 3,
+   "n": 4,
    "at": [
+    "bughyat-al-idah-talkhis-src.txt حَرَشْتُه",
     "sharh-al-shafiya-radi-src.txt حَرَشْتِ",
-    "sharh-al-shafiya-radi-src.txt حَرَشْتِ",
-    "sharh-al-shafiya-radi-src.txt يَحْرِشه"
+    "sharh-al-shafiya-radi-src.txt حَرَشْتِ"
    ]
   },
   {
@@ -480,6 +480,19 @@
    ]
   },
   {
+   "root": "خ د ع",
+   "bab": "fataha",
+   "src": [
+    "text"
+   ],
+   "n": 9,
+   "at": [
+    "al-tibyan-fi-iarab-al-quran-ukbari-src.txt يَخْدَعُونَ",
+    "al-tibyan-fi-iarab-al-quran-ukbari-src.txt يَخْدَعُونَ",
+    "al-tibyan-fi-iarab-al-quran-ukbari-src.txt تَخْدَعُهُمْ"
+   ]
+  },
+  {
    "root": "خ س ر",
    "bab": "samia",
    "src": [
@@ -551,7 +564,7 @@
    "src": [
     "text"
    ],
-   "n": 9,
+   "n": 13,
    "at": [
     "al-tibyan-fi-iarab-al-quran-ukbari-src.txt يَذْرَؤُكُمْ",
     "al-tibyan-fi-iarab-al-quran-ukbari-src.txt يَذْرَؤُكُمْ",
@@ -651,6 +664,18 @@
    ]
   },
   {
+   "root": "ر ه ن",
+   "bab": "fataha",
+   "src": [
+    "text"
+   ],
+   "n": 2,
+   "at": [
+    "ashbah-ibn-nujaym-wasiyya-abi-yusuf-src.txt يَرْهَنَهُ",
+    "talkhis-al-miftah-balagha.txt وَرَهَنْتُ"
+   ]
+  },
+  {
    "root": "ز ه ر",
    "bab": "fataha",
    "src": [
@@ -683,7 +708,7 @@
    "src": [
     "text"
    ],
-   "n": 14,
+   "n": 15,
    "at": [
     "al-khasais-ibn-jinni-src.txt يَسْبَح",
     "al-tibyan-fi-iarab-al-quran-ukbari-src.txt يَسْبَحُونَ",
@@ -738,7 +763,7 @@
     "pairs",
     "text"
    ],
-   "n": 20,
+   "n": 21,
    "at": [
     "al-udda-fi-iarab-al-umda-ibn-farhun-src.txt سَفَكَ يَسْفُك",
     "al-sira-al-nabawiyya-nadwi-src.txt تَسْفِكُونَ",
@@ -900,6 +925,18 @@
    ]
   },
   {
+   "root": "ص ف د",
+   "bab": "daraba",
+   "src": [
+    "text"
+   ],
+   "n": 2,
+   "at": [
+    "bughyat-al-idah-talkhis-src.txt يَصْفِد",
+    "muallaqat-amr-ibn-kulthum-zawzani.txt صَفَدْته"
+   ]
+  },
+  {
    "root": "ص ف ف",
    "bab": "nasara",
    "src": [
@@ -945,11 +982,11 @@
    "src": [
     "text"
    ],
-   "n": 4,
+   "n": 5,
    "at": [
     "al-udda-fi-iarab-al-umda-ibn-farhun-src.txt طَرِبْتُ",
-    "qawaid-al-irab-ibn-hisham-matn.txt وَيَطْرَبُ",
-    "sharh-al-shafiya-radi-src.txt يَطْرَبْ"
+    "bughyat-al-idah-talkhis-src.txt يَطْرَب",
+    "qawaid-al-irab-ibn-hisham-matn.txt وَيَطْرَبُ"
    ]
   },
   {
@@ -975,6 +1012,19 @@
    "at": [
     "al-tibyan-fi-iarab-al-quran-ukbari-src.txt يَطْغُو",
     "al-tibyan-fi-iarab-al-quran-ukbari-src.txt طَغَوْتُ"
+   ]
+  },
+  {
+   "root": "ط ل ق",
+   "bab": "nasara",
+   "src": [
+    "text"
+   ],
+   "n": 4,
+   "at": [
+    "ashbah-ibn-nujaym-wasiyya-abi-yusuf-src.txt تَطْلُقُ",
+    "insaf-ibn-al-anbari-src.txt طَلَقَتْ",
+    "mensubat.txt طَلَقْتُ"
    ]
   },
   {
@@ -1060,7 +1110,7 @@
     "pairs",
     "text"
    ],
-   "n": 14,
+   "n": 15,
    "at": [
     "emali-qasida-ottoman.txt عَرَجَ يَعْرُجُ",
     "al-tibyan-fi-iarab-al-quran-ukbari-src.txt يَعْرُجُونَ",
@@ -1074,7 +1124,7 @@
     "pairs",
     "text"
    ],
-   "n": 12,
+   "n": 13,
    "at": [
     "emali-qasida-ottoman.txt عَزَلَ يَعْزِلُ",
     "emali-qasida-ottoman.txt عَزَلَ يَعْزِلُ",
@@ -1114,7 +1164,7 @@
    "src": [
     "text"
    ],
-   "n": 213,
+   "n": 217,
    "at": [
     "al-usul-al-munifa:2:s9 عَلَيْنَا",
     "al-usul-al-munifa:22:s11 عَلَيْنَا",
@@ -1187,20 +1237,6 @@
    ]
   },
   {
-   "root": "ف ت ر",
-   "bab": "fataha",
-   "src": [
-    "majority",
-    "text"
-   ],
-   "n": 54,
-   "at": [
-    "al-tibyan-fi-iarab-al-quran-ukbari-src.txt يَفْتَرُونَ",
-    "al-tibyan-fi-iarab-al-quran-ukbari-src.txt يَفْتَرُونَ",
-    "al-tibyan-fi-iarab-al-quran-ukbari-src.txt يَفْتَرُونَ"
-   ]
-  },
-  {
    "root": "ف ت ك",
    "bab": "daraba",
    "src": [
@@ -1238,33 +1274,6 @@
     "al-tibyan-fi-iarab-al-quran-ukbari-src.txt فَرَقْنَا",
     "al-tibyan-fi-iarab-al-quran-ukbari-src.txt فَرَقْنَا",
     "al-tibyan-fi-iarab-al-quran-ukbari-src.txt فَرَقْنَا"
-   ]
-  },
-  {
-   "root": "ف ز ع",
-   "bab": "samia",
-   "src": [
-    "text"
-   ],
-   "n": 9,
-   "at": [
-    "al-tibyan-fi-iarab-al-quran-ukbari-src.txt فَيَفْزَعُ",
-    "al-tibyan-fi-iarab-al-quran-ukbari-src.txt فَزِعُوا",
-    "iarab-al-quran-nahhas-src.txt فَزِعُوا"
-   ]
-  },
-  {
-   "root": "ف س ق",
-   "bab": "nasara",
-   "src": [
-    "majority",
-    "text"
-   ],
-   "n": 27,
-   "at": [
-    "al-tibyan-fi-iarab-al-quran-ukbari-src.txt يَفْسُقُونَ",
-    "al-tibyan-fi-iarab-al-quran-ukbari-src.txt يَفْسُقُونَ",
-    "al-tibyan-fi-iarab-al-quran-ukbari-src.txt يَفْسُقُونَ"
    ]
   },
   {
@@ -1393,7 +1402,7 @@
     "pairs",
     "text"
    ],
-   "n": 14,
+   "n": 15,
    "at": [
     "sharh-al-shafiya-radi-src.txt مَرَدَ يَمْرُد",
     "al-sira-al-nabawiyya-nadwi-src.txt مَرَدُوا",
@@ -1522,7 +1531,7 @@
    "src": [
     "text"
    ],
-   "n": 10,
+   "n": 11,
    "at": [
     "al-tibyan-fi-iarab-al-quran-ukbari-src.txt يَنْكُثُونَ",
     "al-tibyan-fi-iarab-al-quran-ukbari-src.txt يَنْكُثُونَ",
@@ -1668,7 +1677,7 @@
    "root": "أ س ل",
    "past": {
     "u": 2,
-    "a": 5
+    "a": 6
    },
    "pres": {
     "u": 4,
@@ -1721,7 +1730,7 @@
     "i": 1
    },
    "pres": {
-    "a": 2,
+    "a": 3,
     "u": 4
    },
    "at": [
@@ -1788,8 +1797,8 @@
   {
    "root": "ب ن ي",
    "past": {
-    "a": 38,
-    "i": 18
+    "a": 39,
+    "i": 21
    },
    "pres": {
     "i": 18,
@@ -1882,7 +1891,7 @@
     "a": 3
    },
    "pres": {
-    "a": 75,
+    "a": 76,
     "u": 39
    },
    "at": [
@@ -1897,12 +1906,12 @@
   {
    "root": "ح س ب",
    "past": {
-    "i": 71,
+    "i": 73,
     "a": 1
    },
    "pres": {
     "u": 6,
-    "a": 128,
+    "a": 130,
     "i": 28
    },
    "at": [
@@ -2152,7 +2161,7 @@
     "u": 1
    },
    "pres": {
-    "u": 47
+    "u": 51
    },
    "at": [
     "al-kafiya:34:s5:15 تَصْلُحُ",
@@ -2268,6 +2277,24 @@
    ]
   },
   {
+   "root": "ف س ق",
+   "past": {
+    "a": 8,
+    "u": 4
+   },
+   "pres": {
+    "u": 16
+   },
+   "at": [
+    "al-tibyan-fi-iarab-al-quran-ukbari-src.txt يَفْسُقُونَ",
+    "al-tibyan-fi-iarab-al-quran-ukbari-src.txt يَفْسُقُونَ",
+    "al-tibyan-fi-iarab-al-quran-ukbari-src.txt يَفْسُقُونَ",
+    "al-tibyan-fi-iarab-al-quran-ukbari-src.txt يَفْسُقُونَ",
+    "al-tibyan-fi-iarab-al-quran-ukbari-src.txt يَفْسُقُونَ",
+    "al-tibyan-fi-iarab-al-quran-ukbari-src.txt فَسَقُوا"
+   ]
+  },
+  {
    "root": "ف ض ل",
    "past": {
     "a": 2,
@@ -2291,12 +2318,12 @@
    "past": {
     "u": 14,
     "i": 15,
-    "a": 179
+    "a": 189
    },
    "pres": {
     "u": 64,
     "i": 54,
-    "a": 375
+    "a": 388
    },
    "at": [
     "marah-al-arwah:43:s4 فَعُلَ يَفْعُلُ",
@@ -2332,7 +2359,7 @@
    },
    "pres": {
     "u": 2,
-    "a": 5,
+    "a": 8,
     "i": 1
    },
    "at": [
@@ -2347,7 +2374,7 @@
   {
    "root": "ق د م",
    "past": {
-    "i": 49,
+    "i": 52,
     "u": 3
    },
    "pres": {
@@ -2371,7 +2398,7 @@
    },
    "pres": {
     "u": 9,
-    "a": 24
+    "a": 25
    },
    "at": [
     "iqd-ismun-mushtaqqun-min-ismik:2:s10 تَقْرُبُ",
@@ -2407,15 +2434,15 @@
    },
    "pres": {
     "u": 2,
-    "i": 8
+    "i": 9
    },
    "at": [
     "muallaqat-antara-src.txt قَسُم يَقْسُمُ",
     "muallaqat-labid-zawzani.txt قَسَم يَقْسِم",
     "mathal-asmin-kalbaka-yakulka:1:s8 يَقْسِمْ",
     "al-udda-fi-iarab-al-umda-ibn-farhun-src.txt يَقْسِمُونَ",
-    "iarab-al-quran-nahhas-src.txt يَقْسِمُونَ",
-    "iarab-al-quran-nahhas-src.txt قَسَمْنا"
+    "bughyat-al-idah-talkhis-src.txt يَقْسِمُونَ",
+    "iarab-al-quran-nahhas-src.txt يَقْسِمُونَ"
    ]
   },
   {
@@ -2443,7 +2470,7 @@
     "a": 2
    },
    "pres": {
-    "a": 31,
+    "a": 33,
     "i": 1
    },
    "at": [
@@ -2496,7 +2523,7 @@
     "a": 2
    },
    "pres": {
-    "a": 38,
+    "a": 39,
     "i": 14
    },
    "at": [
@@ -2585,24 +2612,6 @@
     "sharh-al-shafiya-radi-src.txt نَجِدَ يَنْجُد",
     "sharh-al-shafiya-radi-src.txt يَنْجُد",
     "sharh-al-shafiya-radi-src.txt يَنْجَد"
-   ]
-  },
-  {
-   "root": "ن ز ع",
-   "past": {
-    "a": 24
-   },
-   "pres": {
-    "i": 19,
-    "a": 5
-   },
-   "at": [
-    "al-usul-al-munifa:2:s16:24 تَنْزِعُ",
-    "qisas-al-nabiyyin-1:11:s5:1 وَنَزَعَ",
-    "tabaqat-ata-yunsitu:1:s8:3 أَنْزِعُ",
-    "al-usul-al-munifa:2:s16 تَنْزِعُ",
-    "al-tibyan-fi-iarab-al-quran-ukbari-src.txt وَتَنْزِعُ",
-    "al-tibyan-fi-iarab-al-quran-ukbari-src.txt يَنْزِعُ"
    ]
   },
   {
@@ -2817,6 +2826,18 @@
    ]
   },
   {
+   "root": "ف ت ر",
+   "package": "nasara",
+   "attested": "fataha",
+   "majority": true,
+   "at": [
+    "al-sira-al-nabawiyya-nadwi:138:s3:1 وَفَتَرَ",
+    "al-tibyan-fi-iarab-al-quran-ukbari-src.txt يَفْتَرُونَ",
+    "al-tibyan-fi-iarab-al-quran-ukbari-src.txt يَفْتَرُونَ",
+    "al-tibyan-fi-iarab-al-quran-ukbari-src.txt يَفْتَرُونَ"
+   ]
+  },
+  {
    "root": "ف ر غ",
    "package": "nasara",
    "attested": "fataha",
@@ -2834,10 +2855,10 @@
    "attested": "hasiba",
    "majority": true,
    "at": [
+    "al-sira-al-nabawiyya-nadwi:135:s7:8 وَتَقْرِي",
     "talkhis-al-miftah:53:s10:5 نَقْرِيهِمْ",
-    "muallaqat-amr-ibn-kulthum:6:s4 قَرَيْنَاكُمْ",
-    "al-tibyan-fi-iarab-al-quran-ukbari-src.txt قَرَيْتُ",
-    "al-tibyan-fi-iarab-al-quran-ukbari-src.txt قَرِينًا"
+    "al-sira-al-nabawiyya-nadwi:135:s7 وَتَقْرِي",
+    "muallaqat-amr-ibn-kulthum:6:s4 قَرَيْنَاكُمْ"
    ]
   },
   {
@@ -2862,6 +2883,18 @@
     "iarab-al-quran-nahhas-src.txt فَنَبَذْتُها",
     "iarab-al-quran-nahhas-src.txt فَنَبَذْناهُ",
     "iarab-al-quran-nahhas-src.txt فَنَبَذْناهُ"
+   ]
+  },
+  {
+   "root": "ن ز ع",
+   "package": "fataha",
+   "attested": "daraba",
+   "majority": true,
+   "at": [
+    "al-usul-al-munifa:2:s16:24 تَنْزِعُ",
+    "qisas-al-nabiyyin-1:11:s5:1 وَنَزَعَ",
+    "tabaqat-ata-yunsitu:1:s8:3 أَنْزِعُ",
+    "al-usul-al-munifa:2:s16 تَنْزِعُ"
    ]
   },
   {

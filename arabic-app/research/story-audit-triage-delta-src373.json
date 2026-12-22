@@ -1,0 +1,37 @@
+{
+ "tag": "src373",
+ "wave": "v373-SRC",
+ "note": "Records the v373-SRC content created (tools/grammar_audit.js, one run after the round, against a run on the reader of cbcafa9b): the three Ḥayāt al-Ṣaḥāba packages' own records, and any record the round's content created on OLDER packages. al-Nadwī 132–133's records are in research/story-audit-triage-delta-sira.json.",
+ "records": [
+  {
+   "engine": "jumla",
+   "key": "hayat-salman-wa-qudama:1:s5:4",
+   "pkg": "hayat-salman-wa-qudama",
+   "ch": "1",
+   "sen": "s5",
+   "word": "يَسُفُّ",
+   "verdict": "E",
+   "why": "«وَوَجَدْنَاهُ عَلَى سَرِيرٍ يَسُفُّ خُوصًا» — the one who weaves is Salmān (the «هُ» of «وَجَدْنَاهُ»), so the clause is a second ḥāl of that pronoun, as the authored line says; the engine takes the clause after the indefinite «سَرِيرٍ» for its naʿt (a couch that weaves). A naʿt clause needs a pronoun returning to the noun it describes; the hidden «هُوَ» here returns to Salmān by the sense (Ibn Hishām, Qawāʿid al-iʿrāb bāb 1 — the clause after a nakira is a naʿt only where it describes it)."
+  },
+  {
+   "engine": "case",
+   "key": "hayat-salman-wa-qudama:1:s3:12",
+   "pkg": "hayat-salman-wa-qudama",
+   "ch": "1",
+   "sen": "s3",
+   "word": "فَأُسَلِّمَ",
+   "verdict": "E",
+   "why": "«أُحِبُّ أَنْ أَلْقَى سَلْمَانَ … فَأُسَلِّمَ عَلَيْهِ» — the fa conjoins the second verb to the one in naṣb after «أَنْ» (I would love to meet him and greet him), so «فَأُسَلِّمَ» in naṣb, as authored; the engine does not carry the naṣb across the parenthetical prayer «رَضِيَ اللهُ تَعَالَى عَنْهُ» and asks for rafʿ. Rafʿ («فَأُسَلِّمُ», a new statement) is also possible; the e-text leaves the word bare and the point is on the package's hoca list."
+  },
+  {
+   "engine": "taalluq",
+   "key": "hayat-salman-fi-al-madbagha:1:s5:7",
+   "pkg": "hayat-salman-fi-al-madbagha",
+   "ch": "1",
+   "sen": "s5",
+   "word": "قَبْلَ",
+   "verdict": "E",
+   "why": "«قَدْ عَرَفَتْ رُوحِي رُوحَكَ قَبْلَ أَنْ أَعْرِفَكَ» — the adverb of time hangs on the verb «عَرَفَتْ» (my soul knew yours before I knew you), as authored; the engine hangs it on the noun «رُوحِي», which carries no verbal sense to govern a ẓarf of time (Qawāʿid bāb 2: the ẓarf hangs on the verb or what is like it)."
+  }
+ ]
+}

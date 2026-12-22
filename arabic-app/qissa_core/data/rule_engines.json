@@ -1,0 +1,11 @@
+{"_": "v373-RULE — which engine of the app answers for a concept (qissa_core/rule_extractor/match.py). A concept with no line has no engine: its rules are for the notes.",
+ "engines": {
+  "tasghir": "IsmEngine.tasgir2", "nasab": "IsmEngine.nisba2", "taksir": "sarfDerive / the glossary's plurals", "ilal": "IlalEngine.RULES", "qalb": "IlalEngine.RULES", "ibdal": "IlalEngine.RULES", "hadhf": "IlalEngine.RULES",
+  "ajwaf": "IlalEngine.RULES", "naqis": "IlalEngine.RULES", "mithal": "IlalEngine.RULES", "lafif": "IlalEngine.RULES", "idgham": "IdghamRuleEngine", "mudaaf": "IdghamRuleEngine", "hamza": "IlalEngine.RULES",
+  "waqf": "WaqfEngine", "nun-tawkid": "TawkidEngine", "masdar": "sarfDerive · masdar_tendencies", "ism-fail": "IshtiqaqEngine", "ism-maful": "IshtiqaqEngine", "ala": "IsmEngine", "zaman-makan": "IsmEngine.zamanMakan",
+  "mamnu": "MamnuEngine", "mudari": "sarfDerive", "madi": "sarfDerive", "amr": "sarfDerive", "majhul": "sjMajhul", "sakinayn": "IlalEngine.RULES", "bab": "Bab35Engine", "maani": "Bab35Engine.meanings", "tafdil": "IsmEngine", "sifa-mushabbaha": "IshtiqaqEngine",
+  "mubtada": "SentenceAnalyzer · Murib.line", "khabar": "SentenceAnalyzer · Murib.line", "fail": "Murib.doerSlot334", "naib-fail": "Murib.doerSlot334", "maful-bih": "MansubEngine", "maful-mutlaq": "MansubEngine", "maful-lah": "MansubEngine",
+  "maful-fih": "TaalluqEngine", "maful-maah": "MansubEngine", "hal": "MansubEngine", "tamyiz": "MansubEngine", "istithna": "MansubEngine", "badal": "Murib.line", "naat": "Murib.line", "tawkid": "Murib.line", "atf": "Murib.line", "tabi": "Murib.line",
+  "idafa": "IdafaEngine", "jarr": "TaalluqEngine", "nida": "NidaEngine", "kana": "NasikhGate", "inna": "NasikhGate", "la-jins": "SentenceAnalyzer", "ma-laysa": "MaEngine", "muqaraba": "NasikhGate", "zann": "LazimEngine", "tajjub": "Murib.line", "madh": "Murib.line",
+  "jazm-shart": "ShartEngine", "irab-fil": "CaseEngine", "qasam": "Nahw342Engine", "mawsul": "Murib.line", "ishara": "Murib.line", "mudmar": "Murib.line", "asma-afal": "Murib.line", "ishtighal": "HadhfEngine", "ikhtisas": "HadhfEngine", "tanazu": "Murib.line",
+  "adad": "AdadEngine", "jumla": "JumlaMahallEngine", "five-verbs": "SignEngine", "five-nouns": "SignEngine", "muthanna": "SignEngine", "jam-salim": "SignEngine", "muqaddar": "SignEngine"}}

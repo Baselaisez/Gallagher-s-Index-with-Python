@@ -2,7 +2,7 @@
  "version": 1,
  "status": "induced",
  "note": "Tendencies of the Form I maṣdar, induced from the verbs the corpus recites and promoted through a gate (support, confidence, gain over the rule refined). A teacher may show them; the builder never applies them — a Form I maṣdar is recited.",
- "trained_on": 760,
+ "trained_on": 762,
  "gate": {
   "min_support": 12,
   "min_confidence": 0.6,
@@ -12,8 +12,8 @@
   "plurality_support": 24
  },
  "default": "فَعْل",
- "cv_accuracy": 0.5513,
- "cv_baseline": 0.4868,
+ "cv_accuracy": 0.5472,
+ "cv_baseline": 0.4856,
  "rules": [
   {
    "if": {
@@ -55,9 +55,9 @@
     "transitive": "no"
    },
    "then": "فَعَل",
-   "support": 54,
-   "confidence": 0.593,
-   "kind": "plurality"
+   "support": 55,
+   "confidence": 0.6,
+   "kind": "majority"
   },
   {
    "if": {
@@ -66,8 +66,8 @@
     "transitive": "no"
    },
    "then": "فُعُول",
-   "support": 75,
-   "confidence": 0.493,
+   "support": 76,
+   "confidence": 0.5,
    "kind": "plurality"
   },
   {
@@ -77,8 +77,8 @@
     "transitive": "no"
    },
    "then": "فَعَل",
-   "support": 71,
-   "confidence": 0.451,
+   "support": 72,
+   "confidence": 0.458,
    "kind": "plurality"
   },
   {
@@ -88,8 +88,8 @@
     "transitive": "no"
    },
    "then": "فُعُول",
-   "support": 59,
-   "confidence": 0.424,
+   "support": 60,
+   "confidence": 0.433,
    "kind": "plurality"
   },
   {
@@ -148,8 +148,8 @@
     "mazi": "a"
    },
    "then": "فَعْل",
-   "support": 309,
-   "confidence": 0.654,
+   "support": 310,
+   "confidence": 0.652,
    "kind": "majority"
   },
   {
@@ -158,8 +158,8 @@
     "transitive": "no"
    },
    "then": "فَعَل",
-   "support": 82,
-   "confidence": 0.451,
+   "support": 83,
+   "confidence": 0.458,
    "kind": "plurality"
   },
   {
@@ -168,8 +168,8 @@
     "mazi": "i"
    },
    "then": "فَعَل",
-   "support": 90,
-   "confidence": 0.444,
+   "support": 91,
+   "confidence": 0.451,
    "kind": "plurality"
   },
   {
@@ -178,8 +178,8 @@
     "transitive": "no"
    },
    "then": "فَعَل",
-   "support": 111,
-   "confidence": 0.333,
+   "support": 112,
+   "confidence": 0.339,
    "kind": "plurality"
   },
   {
@@ -223,8 +223,8 @@
     "mazi": "i"
    },
    "then": "فَعَل",
-   "support": 136,
-   "confidence": 0.353,
+   "support": 137,
+   "confidence": 0.358,
    "kind": "plurality"
   }
  ]

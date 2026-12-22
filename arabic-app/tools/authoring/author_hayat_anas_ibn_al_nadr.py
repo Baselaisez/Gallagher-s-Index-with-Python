@@ -1,0 +1,145 @@
+"""Author content/samples/hayat-anas-ibn-al-nadr — «فَمَا تَصْنَعُونَ بِالْحَيَاةِ بَعْدَهُ؟», on the shelf «الْأَخْبَار وَالتَّرَاجِم» (v373-SRC, round 7).
+
+RECEIVED TEXT, VERBATIM: al-Kāndhlawī, Ḥayāt al-Ṣaḥāba (ed. Bashshār ʿAwwād Maʿrūf, al-Risāla 1999; Shamela 8528), vol. 2 p. 126 (Shamela p. 572),
+«باب الجهاد», after the heading «قصة أنس بن النضر»: ONE paragraph, the compiler's «وأخرج ابن إسحاق عن القاسم بن عبد الرحمن بن رافع …» to his
+«كذا في البداية.» — Anas ibn al-Naḍr at Uḥud. Imported verbatim in v371-H: research/sources/hayat-anas-ibn-al-nadr-src.txt.
+The e-text's vowels are kept (hayat373_common.finish proves it and lists the vowels we add). Its two dashes round «وقد ألقَوا بأيديهم» ride as punctuation.
+Run: python3 tools/authoring/author_hayat_anas_ibn_al_nadr.py
+"""
+import pathlib, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from hayat373_common import *
+
+SLUG = "hayat-anas-ibn-al-nadr"
+QSM = ("الْقَاسِمِ", "al-Qāsim", "Kāsım")
+ANS = ("أَنَسِ بْنِ النَّضْرِ", "Anas ibn al-Naḍr", "Enes b. Nadr")
+GRP = ("الرِّجَالِ (عُمَرَ وَطَلْحَةَ وَمَنْ مَعَهُمَا)", "the men (ʿUmar, Ṭalḥa and those with them)", "adamlar (Ömer, Talha ve yanlarındakiler)")
+RS = ("رَسُولِ اللهِ", "the Messenger of Allah", "Resûlullah")
+NT_ = (" — وَلَمْ يُنَوَّنْ لِأَنَّهُ عَلَمٌ مَوْصُوفٌ بِـ«ابْن» مُضَافًا إِلَى عَلَمٍ", " — no tanwin: a name described by «ibn» annexed to a name", " — tenvin almaz: aleme muzâf «ibn» ile vasfedilmiş alem")
+MAQ = (" — وَالْجُمْلَةُ فِي مَحَلِّ نَصْبٍ مَقُولُ الْقَوْلِ", "; the clause is what is said, in the seat of nasb", "; cümle mekūlü'l-kavl, mahallen mansûb")
+TITLES = [{"ar": "فَمَا تَصْنَعُونَ بِالْحَيَاةِ بَعْدَهُ؟", "en": "What Will You Do with Life after Him?", "tr": "Ondan Sonra Hayatı Ne Yapacaksınız?"}]
+S1 = [
+ SEN(1, "Ibn Isḥāq reported from al-Qāsim ibn ʿAbd al-Raḥmān ibn Rāfiʿ, of the Banū ʿAdī ibn al-Najjār; he said:", "İbn İshâk, Benû Adî b. Neccâr'dan Kāsım b. Abdurrahman b. Râfi'den rivayet etti; dedi ki:",
+ [AKHRAJA(),
+  NOUN("ابْنُ", "ibn", "fail", mudaf=True),
+  NAME("إِسْحَاقَ", "ishaq", "mi", dipt="ujma"),
+  AN("عَنِ", hang=H("بِـ«أَخْرَجَ»", "«reported»", "«ahrace»ye")),
+  NAME("الْقَاسِمِ", "qasim", "majr", by="عَنْ"),
+  BN("jarr", QSM),
+  NOUN("عَبْدِ", "abd", "mi", mudaf=True),
+  NAME("الرَّحْمٰنِ", "rahman", "mi"),
+  BN("jarr", ("عَبْدِ الرَّحْمٰنِ", "ʿAbd al-Raḥmān", "Abdurrahman")),
+  NAME("رَافِعٍ", "rafi-name", "mi"),
+  NOUN("أَخِي", "akh", "naat", "jarr", sign="5", mudaf=True, of=QSM, note=(" — وَ«أَخُو بَنِي فُلَانٍ»: وَاحِدٌ مِنْهُمْ", " — «the brother of the Banū so-and-so»: one of them", " — «filan oğullarının kardeşi»: onlardan biri")),
+  NOUN("بَنِي", "banu", "mi", sign="bn", mudaf=True, note=(" — وَحُذِفَتْ نُونُهُ لِلْإِضَافَةِ", " — its nūn dropped for the annexation", " — izâfet için nûnu düştü")),
+  NAME("عَدِيِّ", "adi-name", "mi", note=NT_),
+  BN("jarr", ("عَدِيِّ", "ʿAdī", "Adî")),
+  NAME("النَّجَّارِ", "najjar-name", "mi"),
+  QALA_HID(QSM)]),
+ SEN(2, "Anas ibn al-Naḍr, the uncle of Anas ibn Mālik, came up to ʿUmar ibn al-Khaṭṭāb and Ṭalḥa ibn ʿUbayd Allāh among men of the Muhājirūn and the Anṣār (may Allah be pleased with them) — they had given up —",
+     "Enes b. Mâlik'in amcası Enes b. Nadr, Muhâcir ve Ensâr'dan (Allah onlardan razı olsun) birtakım adamlar arasında bulunan Ömer b. Hattâb ile Talha b. Ubeydullah'ın yanına vardı — elleri yanlarına düşmüştü —",
+ [VERB("انْتَهَى", "intaha", "ma", form="form-viii-verbs", g=["naqis-verbs"], doer_after=True,
+       note=(" — وَ«انْتَهَى إِلَيْهِ»: بَلَغَهُ وَوَصَلَ إِلَيْهِ", " — «intahā ilayhi»: came up to him, reached him", " — «intehâ ileyhi»: ona vardı, ulaştı")),
+  NAME("أَنَسُ", "anas", "fail", note=NT_),
+  BN("raf", ("أَنَسُ", "Anas", "Enes")),
+  NAME("النَّضْرِ", "nadr", "mi"),
+  NOUN("عَمُّ", "amm-uncle", "badal", "raf", mudaf=True, of=("أَنَسُ بْنُ النَّضْرِ", "Anas ibn al-Naḍr", "Enes b. Nadr")),
+  NAME("أَنَسِ", "anas", "mi", note=NT_),
+  BN("jarr", ("أَنَسِ", "Anas", "Enes")),
+  NAME("مَالِكٍ", "malik-name", "mi"),
+  PREPT("إِلَى", "ila", H("بِـ«انْتَهَى»", "«came up»", "«intehâ»ya")),
+  NAME("عُمَرَ", "umar", "majr", by="إِلَى", dipt="adl"),
+  BN("jarr", ("عُمَرَ", "ʿUmar", "Ömer")),
+  NAME("الْخَطَّابِ", "khattab", "mi", p="،"),
+  NAME("وَطَلْحَةَ", "talha", "atf", "jarr", dipt="tanith", pre=("wa",), of=("عُمَرَ", "ʿUmar", "Ömer")),
+  BN("jarr", ("طَلْحَةَ", "Ṭalḥa", "Talha")),
+  NOUN("عُبَيْدِ", "ubayd-name", "mi", pos="propn", mudaf=True),
+  ALLAH_MI(),
+  PREPT("فِي", "fi", H("بِمَحْذُوفٍ حَالٍ مِنْ «عُمَرَ» وَ«طَلْحَةَ»", "an omitted ḥāl of ʿUmar and Ṭalḥa («being among»)", "Ömer ve Talha'dan mahzûf hâle")),
+  NOUN("رِجَالٍ", "rijal", "majr", by="فِي"),
+  PREPT("مِنَ", "min", H("بِمَحْذُوفٍ نَعْتٍ لِـ«رِجَالٍ»", "an omitted adjective of «men»", "«ricâl»in mahzûf na'tına")),
+  NOUN("الْمُهَاجِرِينَ", "muhajir", "majr", by="مِنْ", sign="smp", p="،"),
+  NOUN("وَالْأَنْصَارِ", "ansar", "atf", "jarr", pre=("wa",), of=("الْمُهَاجِرِينَ", "the Muhājirūn", "Muhâcirler")),
+  *RADI("هُ")[:2],
+  PRON_J("عَنْهُمْ", "an", "هُمْ", H("بِـ«رَضِيَ»", "«be pleased»", "«radıye»ye"), ref=GRP, p=" -"),
+  PART("وَقَدْ", "qad", "حَرْفُ تَحْقِيقٍ مَبْنِيٌّ عَلَى السُّكُونِ.", "قَدْ, the particle of assurance (with the past: «had already»).", "«Kad» tahkîk harfi (mâzî ile: «-mişti»).", ["qad-harf", "al-hal-jumla-wa-rabituha"], pre=("wa-hal",)),
+  VERB("أَلْقَوْا", "alqa", "mwa", form="form-iv-verbs", g=["naqis-verbs"],
+       note=(" — وَحُذِفَتْ أَلِفُهُ (أَلْقَى) لِالْتِقَاءِ السَّاكِنَيْنِ، وَبَقِيَتِ الْفَتْحَةُ قَبْلَ الْوَاوِ دَلِيلًا عَلَيْهَا، وَالْوَاوُ تَعُودُ عَلَى الرِّجَالِ", " — its alif (أَلْقَى) dropped before the waw, the fatḥa left to show it; the waw names the men",
+             " — elifi (elkā) iki sâkin yüzünden düştü, öncesindeki fetha ona delil kaldı; vâv adamlara döner"),
+       cl=(" — وَالْجُمْلَةُ فِي مَحَلِّ نَصْبٍ حَالٌ، وَهِيَ مُعْتَرِضَةٌ بَيْنَ الشَّرْطَتَيْنِ", "; the clause is a ḥāl, set off between the two dashes", "; cümle hâl, iki çizgi arasında")),
+  tok("بِأَيْدِيهِمْ", "yad", "noun", ["huruf-jarr", "ism-maqsur-manqus", "al-bariz-al-muttasil"],
+      "الْبَاءُ حَرْفُ جَرٍّ زَائِدٌ، وَأَيْدِي جَمْعُ يَدٍ مَجْرُورٌ لَفْظًا بِالْكَسْرَةِ الْمُقَدَّرَةِ عَلَى الْيَاءِ لِلثِّقَلِ، مَنْصُوبٌ مَحَلًّا مَفْعُولٌ بِهِ لِـ«أَلْقَوْا»، مُضَافٌ، وَهُمْ ضَمِيرٌ مُتَّصِلٌ فِي مَحَلِّ جَرٍّ مُضَافٌ إِلَيْهِ — وَ«أَلْقَى بِيَدِهِ»: اسْتَسْلَمَ وَتَرَكَ الْقِتَالَ.",
+      "The ba is extra; أَيْدِي, the plural of «hand», is in jarr by a kasra estimated on the ya (too heavy to show), and in the seat of nasb as the object of «they cast»; annexed to «them» — «to cast down one's hands»: to give up, to stop fighting.",
+      "Bâ zâid cer harfi; «eydî» («el»in çoğulu) ağırlık yüzünden yâ üzerinde takdîrî kesreyle lafzen mecrûr, «elkav»ın mef'ûlü olarak mahallen mansûb; «hüm»e muzâf — «elkā bi-yedihî»: teslim oldu, savaşı bıraktı.",
+      punct=" -", segments=[seg("بِ", "bi", "prep"), seg("أَيْدِي", "yad", "noun"), seg("هِمْ", "pron-3mp", "pron")]),
+  QALA_HID(ANS, pre=("fa",))]),
+ SEN(3, "So what keeps you sitting?", "Sizi oturtan nedir?",
+ [PART("فَمَا", "ma-istifham", "الْفَاءُ زَائِدَةٌ لِلرَّبْطِ، وَمَا اسْمُ اسْتِفْهَامٍ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ — وَالْجُمْلَةُ فِي مَحَلِّ نَصْبٍ مَقُولُ الْقَوْلِ.",
+       "The fa links; مَا «what?», an interrogative noun, built, in the seat of raf' as the mubtadaʾ — the clause is what is said.", "Fâ bağlayıcı; «mâ» soru ismi, mebnî, mahallen merfû mübtedâ — cümle mekūlü'l-kavl.",
+       ["al-istifham", "mubtada-khabar"], pos="pron", s="ma-istifham", spos="pron", pre=("fa",)),
+  VERB("يُجْلِسُكُمْ", "ajlasa", "u", form="form-iv-verbs", hid="هُوَ", ref=("«مَا»", "«what»", "«mâ»"), enc="كُمْ", encref=GRP,
+       cl=(" — وَالْجُمْلَةُ فِي مَحَلِّ رَفْعٍ خَبَرُ الْمُبْتَدَإِ", "; the clause is the predicate", "; cümle haber, mahallen merfû"), p="؟")]),
+ SEN(4, "They said: The Messenger of Allah (peace and blessings be upon him) has been killed.", "Dediler: Resûlullah (sallallâhu aleyhi ve sellem) öldürüldü.",
+ [QALU(GRP),
+  VERB("قُتِلَ", "qatala", "p", doer_after=True, cl=MAQ),
+  NOUN("رَسُولُ", "rasul", "naib", mudaf=True),
+  ALLAH_MI(),
+  *SALLA()]),
+ SEN(5, "He said: Then what will you do with life after him?", "Dedi: Öyleyse ondan sonra hayatı ne yapacaksınız?",
+ [QALA_HID(ANS),
+  PART("فَمَا", "ma-istifham", "الْفَاءُ رَابِطَةٌ لِجَوَابِ شَرْطٍ مُقَدَّرٍ (إِنْ كَانَ قُتِلَ)، وَمَا اسْمُ اسْتِفْهَامٍ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ مُقَدَّمٌ لِـ«تَصْنَعُونَ».",
+       "The fa answers an understood condition («if he has been killed, then …»); مَا «what?», an interrogative noun, built, in the seat of nasb as the object of «you will do», put first.",
+       "Fâ takdîrî bir şartın cevabına bağlar («öldürüldüyse …»); «mâ» soru ismi, mebnî, «tasneûne»nin öne alınmış mef'ûlü, mahallen mansûb.",
+       ["al-istifham", "maful-bihi", "al-fa-fi-jawab-al-shart"], pos="pron", s="ma-istifham", spos="pron", pre=("fa",)),
+  VERB("تَصْنَعُونَ", "sanaa", "u5", cl=MAQ),
+  NOUN("بِالْحَيَاةِ", "hayat", "majr", pre=("bi",), note=(" — وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«تَصْنَعُونَ»", " — the phrase hangs on «you will do»", " — câr-mecrûr «tasneûne»ye müteallik")),
+  NOUN("بَعْدَهُ", "bada", "zarf", enc="هُ", ref=RS, note=(" — لِلزَّمَانِ، مُتَعَلِّقٌ بِـ«تَصْنَعُونَ»", " — of time; it hangs on «you will do»", " — zaman için; «tasneûne»ye müteallik"), p="،")]),
+ SEN(6, "Stand up, and die for what the Messenger of Allah (peace and blessings be upon him) died for.", "Kalkın da Resûlullah'ın (sallallâhu aleyhi ve sellem) uğrunda öldüğü şey uğrunda ölün.",
+ [VERB("قُومُوا", "qama", "amrw", g=["hollow-verbs", "imperative-amr"], cl=(" — وَالْجُمْلَةُ مُسْتَأْنَفَةٌ مِنْ مَقُولِ الْقَوْلِ", "; a fresh clause, still of what he said", "; müste'nef cümle, sözün devamı"), p="،"),
+  VERB("فَمُوتُوا", "mata-die", "amrw", g=["hollow-verbs", "imperative-amr"], pre=("fa",)),
+  PREPT("عَلَى", "ala", H("بِـ«مُوتُوا»", "«die»", "«mûtû»ya")),
+  PART("مَا", "ma-mawsula", "اسْمٌ مَوْصُولٌ بِمَعْنَى «الَّذِي» مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ جَرٍّ بِـ«عَلَى».", "«what» (= that which), a relative noun, built, in the seat of jarr after «for».", "«Mâ» («ellezî» anlamında) ism-i mevsûl, mebnî, «alâ» ile mahallen mecrûr.", ["ism-mawsul"], pos="pron"),
+  VERB("مَاتَ", "mata-die", "m", g=["hollow-verbs"], doer_after=True, cl=(" — وَالْجُمْلَةُ صِلَةُ «مَا» لَا مَحَلَّ لَهَا", "; the ṣila of «mā», with no seat", "; «mâ»nın sılası, mahalli yoktur")),
+  PRON_J("عَلَيْهِ", "ala", "هِ", H("بِـ«مَاتَ»", "«died»", "«mâte»ye"), ref=("«مَا» — وَهُوَ الْعَائِدُ", "«what» — the returning pronoun", "«mâ» — âid zamir")),
+  NOUN("رَسُولُ", "rasul", "fail", mudaf=True),
+  ALLAH_MI(),
+  *SALLA()]),
+ SEN(7, "Then he faced the enemy and fought until he was killed.", "Sonra düşmana yöneldi ve öldürülünceye kadar savaştı.",
+ [PART("ثُمَّ", "thumma", "حَرْفُ عَطْفٍ لِلتَّرْتِيبِ وَالتَّرَاخِي مَبْنِيٌّ عَلَى الْفَتْحِ.", "ثُمَّ «then», a conjunction of order after an interval.", "«Sümme» terâhî ile tertîb bildiren atıf harfi.", ["atf-nasaq"]),
+  VERB("اسْتَقْبَلَ", "istaqbala", "m", form="form-x-verbs", hid="هُوَ", ref=ANS,
+       note=(" — وَ«اسْتَقْبَلَ الْقَوْمَ» هُنَا: أَقْبَلَ عَلَى الْعَدُوِّ بِوَجْهِهِ", " — «istaqbala l-qawm» here: turned his face to the enemy", " — «istakbele'l-kavm» burada: yüzünü düşmana çevirdi")),
+  NOUN("الْقَوْمَ", "qawm", "maful", p="،"),
+  VERB("فَقَاتَلَ", "qatala-fight", "m", form="form-iii-verbs", hid="هُوَ", ref=ANS, pre=("fa",)),
+  PART("حَتَّى", "hatta", "حَرْفُ غَايَةٍ وَابْتِدَاءٍ مَبْنِيٌّ عَلَى السُّكُونِ.", "حَتَّى «until», a particle of the limit opening a clause.", "«Hattâ» — gâye ve ibtidâ harfi.", ["ila-hatta-fi-wal-ba-fil-kafiya"]),
+  VERB("قُتِلَ", "qatala", "p", hid="هُوَ", ref=ANS, cl=(" — وَالْجُمْلَةُ بَعْدَ «حَتَّى» ابْتِدَائِيَّةٌ لَا مَحَلَّ لَهَا", "; the clause after ḥattā opens anew and has no seat", "; «hattâ»dan sonraki cümle ibtidâiyye, mahalli yoktur"), p=".")]),
+ SEN(8, "So it is in the Bidāya.", "el-Bidâye'de böyledir.",
+ KADHA_FI("الْبِدَايَةِ", "bidaya-book", "Ibn Kathīr's «al-Bidāya wa-l-nihāya»", "İbn Kesîr'in «el-Bidâye ve'n-nihâye»si")),
+]
+NEW = {
+ "bidaya-book": NP("الْبِدَايَة", "al-Bidāya — Ibn Kathīr's history «al-Bidāya wa-l-nihāya» («The Beginning and the End»)", "el-Bidâye — İbn Kesîr'in «el-Bidâye ve'n-nihâye» adlı tarihi", level=5),
+}
+GLOSS_HERE = {"anas": ("Anas — a man's name; here Anas ibn al-Naḍr (killed at Uḥud) and his nephew Anas ibn Mālik", "Enes — bir erkek adı; burada Uhud'da şehid düşen Enes b. Nadr ile yeğeni Enes b. Mâlik"),
+              "nadr": ("al-Naḍr — a man's name; here the father of Anas ibn al-Naḍr", "en-Nadr — bir erkek adı; burada Enes b. Nadr'ın babası"),
+              "malik-name": ("Mālik — a man's name; here the father of Anas ibn Mālik", "Mâlik — bir erkek adı; burada Enes b. Mâlik'in babası"),
+              "qasim": ("al-Qāsim — a man's name; here al-Qāsim ibn ʿAbd al-Raḥmān ibn Rāfiʿ, the narrator", "el-Kāsım — bir erkek adı; burada râvi Kāsım b. Abdurrahman b. Râfi'"),
+              "rafi-name": ("Rāfiʿ — a man's name, fully declined; here the narrator's grandfather", "Râfi' — munsarif bir erkek adı; burada râvinin dedesi"),
+              "ishaq": ("Isḥāq — a name; ابْنُ إِسْحَاقَ: Muḥammad ibn Isḥāq (d. 151 AH), the author of the Sīra", "İshâk — bir isim; «İbn İshâk»: Muhammed b. İshâk (ö. 151), Sîret'in müellifi"),
+              "talha": ("Ṭalḥa — here Ṭalḥa ibn ʿUbayd Allāh, a Companion (a name ending in the tāʾ: a diptote)", "Talha — burada sahâbî Talha b. Ubeydullah (tâ ile biten isim: gayr-i munsarif)"),
+              "alqa": ("to cast, to throw; أَلْقَى بِيَدِهِ: to give oneself up, to stop resisting", "atmak; «elkā bi-yedihî»: teslim olmak, direnmeyi bırakmak")}
+CHAPS = [S1]
+OURS = layers(SLUG, CHAPS)
+MANIFEST = manifest_hayat(SLUG, 4, TITLES[0],
+    {"ar": "أَنَسُ بْنُ النَّضْرِ يَوْمَ أُحُدٍ", "en": "Anas ibn al-Naḍr on the day of Uḥud", "tr": "Uhud günü Enes b. Nadr"},
+    "the compiler's «وأخرج ابن إسحاق عن القاسم بن عبد الرحمن بن رافع …» to his «كذا في البداية.» — Anas ibn al-Naḍr finds men sitting idle at Uḥud on the rumour of the Prophet's death",
+    "derleyicinin «وأخرج ابن إسحاق عن القاسم بن عبد الرحمن بن رافع …» sözünden «كذا في البداية.» sözüne kadar — Enes b. Nadr, Uhud'da Peygamber'in öldüğü haberiyle oturup kalmış adamları bulur",
+    "مِنْ قَوْلِهِ «وَأَخْرَجَ ابْنُ إِسْحَاقَ عَنِ الْقَاسِمِ بْنِ عَبْدِ الرَّحْمٰنِ بْنِ رَافِعٍ» إِلَى قَوْلِهِ «كَذَا فِي الْبِدَايَةِ»",
+    OURS,
+    hoca=[("s2: «بِأَيْدِيهِمْ» after «أَلْقَوْا» — the bāʾ read as extra (the hands the object, «they had cast down their hands»: given up); the bāʾ of the instrument with an object left out is also read",
+           "s2: «elkav»dan sonra «bi-eydîhim» — bâ zâid okundu (eller mef'ûl: «ellerini bırakmışlardı», teslim olmuşlardı); mef'ûlü hazfedilmiş âlet bâsı da okunur"),
+          ("s2: «أَخِي بَنِي عَدِيِّ بْنِ النَّجَّارِ» — read as an adjective of al-Qāsim (Ibn Hishām: «أخو بني عدي بن النجار»), not of Rāfiʿ",
+           "s2: «ahî benî Adiyyi'bni'n-Neccâr» — Rāfi' değil, Kāsım'ın na'tı okundu (İbn Hişâm: «أخو بني عدي بن النجار»)"),
+          ("s5: «فَمَا تَصْنَعُونَ» — the fāʾ read as answering an understood condition; Ibn Hishām's wording is «فما تصنعون بالحياة بعده؟»",
+           "s5: «fe-mâ tasneûne» — fâ takdîrî şartın cevabı okundu; İbn Hişâm'ın lafzı «فما تصنعون بالحياة بعده؟»"),
+          ("s4: «قُتل رسول الله» is the men's report of the rumour at Uḥud; the reader's note should say it was false (he lived), as the chapter itself does not",
+           "s4: «kutile Resûlullah» adamların Uhud'daki söylentiyi aktarmasıdır; okuyucu notu bunun asılsız olduğunu (Peygamber yaşıyordu) söylemelidir, metnin kendisi söylemez")])
+finish(SLUG, TITLES, CHAPS, NEW, MANIFEST, GLOSS_HERE=GLOSS_HERE, OURS=OURS)
