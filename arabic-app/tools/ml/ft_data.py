@@ -569,6 +569,41 @@ def cmd_bundle(A):
     print("bundle → %s (%.1f MB, %s): %s; dev rows %d; the test is not in it" % (A.out, os.path.getsize(A.out) / 1e6, man["kind"], dict(n), len(dv)))
 
 
+def cmd_testbundle(A):
+    """(v373-ML) THE SEALED TEST BUNDLE for tools/ml/colab/final_test.ipynb: WORK/test.jsonl copied BY MACHINE into a zip, never shown —
+    this prints counts and a hash only. In the zip: sealed/test.jsonl, test_manifest.json (rows, words, the rows' sha256, made, kind),
+    ft_final_test.py and ft_calib.py (the scorer and its calibration reader; no torch). The notebook freezes the kept run (its model.pt,
+    calibration and DEV thresholds) BEFORE the rows are unsealed, and refuses a second read. `--mock-from-train N`: a CHECK bundle of the
+    first N TRAIN rows renamed as test (ids «mock-…», split «test») — for proving the notebook here; never a real test row in a check."""
+    import zipfile
+    work = pathlib.Path(A.work)
+    if A.mock_from_train:
+        rows = []
+        for l in (work / "train.jsonl").read_text(encoding="utf-8").splitlines():
+            if not l.strip(): continue
+            r = json.loads(l)
+            if r.get("source") not in ("shelf", "owner") or r["split"] != "train": continue
+            r = dict(r, id="mock-" + str(r["id"]), split="test", group=r.get("group") or r["source"]); rows.append(json.dumps(r, ensure_ascii=False))
+            if len(rows) >= A.mock_from_train: break
+        data = ("\n".join(rows) + "\n").encode("utf-8"); kind = "MOCK (TRAIN rows renamed as test — a check of the notebook, not a test)"
+    else:
+        f = work / "test.jsonl"
+        if not f.exists(): print("!! no WORK/test.jsonl (ft_data.py build writes it unless --no-test-out)"); sys.exit(1)
+        data = f.read_bytes(); kind = "SEALED TEST — the owner's TEST records, read once in final_test.ipynb"
+    n = 0; words = 0
+    for l in data.decode("utf-8").splitlines():
+        if not l.strip(): continue
+        r = json.loads(l); n += 1; words += len(r.get("words") or [])
+        if r.get("split") != "test": print("!! a row that is not TEST in the test file (not bundled)"); sys.exit(1)
+    man = {"made": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "kind": kind, "mock": bool(A.mock_from_train), "rows": n, "words": words,
+           "sha256": hashlib.sha256(data).hexdigest(), "from_work": str(work.resolve()),
+           "scripts": {f: hashlib.sha256((ROOT / "tools/ml" / f).read_bytes()).hexdigest() for f in ("ft_final_test.py", "ft_calib.py")}}
+    with zipfile.ZipFile(A.out, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("sealed/test.jsonl", data); z.writestr("test_manifest.json", json.dumps(man, ensure_ascii=False, indent=1))
+        for f in ("ft_final_test.py", "ft_calib.py"): z.write(ROOT / "tools/ml" / f, f)
+    print("test bundle → %s (%.2f MB; %s): %d rows, %d words, rows sha256 %s" % (A.out, os.path.getsize(A.out) / 1e6, kind, n, words, man["sha256"][:16] + "…"))
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest="cmd", required=True)
     q = sub.add_parser("quran"); q.add_argument("--raw", required=True); q.add_argument("--work", required=True)
@@ -577,4 +612,5 @@ if __name__ == "__main__":
     b.add_argument("--plug", action="append", help="(v372) a plug source FILE.jsonl (first line {\"_meta\": …}); repeatable"); b.add_argument("--no-test-out", action="store_true", help="(v372) do not write WORK/test.jsonl (the TEST still shapes the wall)")
     b.add_argument("--second-check", action="append", help="a second_check_train.jsonl the gold file does not carry yet (TRAIN rows): C applied, D / E held"); b.add_argument("--artefacts", action="append", help="the list of typed words that carry source vowels but no ending (TRAIN rows are read)")
     z = sub.add_parser("bundle"); z.add_argument("--work", required=True); z.add_argument("--out", required=True); z.add_argument("--sources", default="ship", help="ship (every shippable TRAIN source) or a list of source names"); z.add_argument("--experiment", action="store_true", help="allow GPL rows (an experiment bundle)")
-    A = ap.parse_args(); {"quran": cmd_quran, "tashkeela": cmd_tashkeela, "build": cmd_build, "bundle": cmd_bundle}[A.cmd](A)
+    tb = sub.add_parser("testbundle"); tb.add_argument("--work", required=True); tb.add_argument("--out", required=True); tb.add_argument("--mock-from-train", type=int, default=0)
+    A = ap.parse_args(); {"quran": cmd_quran, "tashkeela": cmd_tashkeela, "build": cmd_build, "bundle": cmd_bundle, "testbundle": cmd_testbundle}[A.cmd](A)

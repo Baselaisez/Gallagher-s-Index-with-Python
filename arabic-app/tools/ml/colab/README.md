@@ -28,6 +28,37 @@ What each one does:
 If a cell stops with an error, copy the last lines and send them. The files you send back go into our scratch folder, never into
 the repository. Then `ft_eval.py dev` compares the model with the engines, and the new TEST records are read once.
 
+**If something stops (v373):**
+- Every step now prints its own lines in the notebook. If a cell stops, copy the last 30 lines **above** the red «stopped» line —
+  they hold the reason.
+- **The base model** is downloaded from Hugging Face once, into `MyDrive/qissa_ft_v372/base_camelbert_ca/`. Every later step reads
+  that copy. If the download is refused (Hugging Face limits downloads from Colab's shared addresses), make a free Hugging Face
+  account → Settings → Access Tokens → a «read» token. Then, in Colab, click the key icon (Secrets) → add `HF_TOKEN` with the token
+  and turn on «Notebook access». Run all again.
+- **A cut session** (the browser closed, the 12-hour limit): open the notebook again and press Run all. Finished seeds say
+  «already done», and the running seed continues from its last checkpoint in Drive.
+- **Which bundle:** cell 2 prints the bundle's `manifest.json`. Its `made` date and `dev_rows` must be the ones we sent with it.
+  If they are not, the bundle in Drive is an older one: replace it and run all again.
+- **What we do with the three files:** `python3 -I tools/ml/ft_intake.py --work WORK --zips FOLDER --out OUT` unpacks and checks
+  them (nothing outside DEV may come back). It then prints the model against the engines on DEV: the engine alone, the model
+  alone, and the support-only rule — the engine's answer stays first, and the model only offers its reading beside an
+  undecided word. A dry run of the three notebooks on a CPU (`tools/ml/colab/dryrun.py`) proves that path before you start.
+
+**Bir şey durursa (v373):**
+- Her adım artık kendi satırlarını defterde yazar. Bir hücre durursa, kırmızı «stopped» satırının **üstündeki** son 30 satırı
+  kopyalayıp gönderin; sebep oradadır.
+- **Taban model** Hugging Face'ten bir kez indirilir: `MyDrive/qissa_ft_v372/base_camelbert_ca/`. Sonraki her adım bu kopyayı okur.
+  İndirme reddedilirse (Hugging Face, Colab'ın ortak adreslerinden yapılan indirmeleri sınırlar), ücretsiz bir Hugging Face hesabı
+  açın → Settings → Access Tokens → «read» yetkili bir anahtar alın. Sonra Colab'da anahtar simgesine (Secrets) tıklayın →
+  `HF_TOKEN` adıyla ekleyin ve «Notebook access»i açın. Sonra Tümünü çalıştır.
+- **Oturum kesilirse:** defteri yeniden açıp Tümünü çalıştır'a basın. Biten tohumlar «already done» der; yarım kalan tohum, Drive'daki
+  son kontrol noktasından devam eder.
+- **Hangi paket:** 2. hücre paketin `manifest.json` dosyasını yazar. Oradaki `made` tarihi ve `dev_rows` sayısı, paketle birlikte
+  gönderdiğimiz değerlerle aynı olmalı. Değilse Drive'daki paket eskidir: değiştirip Tümünü çalıştır.
+- **Gönderdiğiniz üç dosyayla ne yaparız:** `ft_intake.py` dosyaları açar ve denetler (DEV dışında hiçbir satır gelmemeli). Sonra
+  DEV'de modeli motorlarla karşılaştırır: motor tek başına, model tek başına ve «yalnız destek» kuralı. Bu kurala göre motorun
+  cevabı hep önde kalır; model yalnız karar verilmemiş bir kelimenin yanında kendi okuyuşunu önerir.
+
 ## Türkçe
 
 **Başlamadan önce (bizim tarafta):** `python3 tools/ml/ft_data.py build --work WORK …`, sonra
