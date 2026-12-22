@@ -1903,3 +1903,25 @@ Decided: push as it stands, with the one failing check, «v372-H roles» (the lo
 - **SRC** (/home/user/q-src373) — the owner's Shamela links listed (what is imported, what is left), the next stories from them, al-Nadwī from chapter 132, and the received sources of stories not yet in research/sources.
 
 **Waiting on people:** the owner's Colab round 2 (bundle sent); STO's content questions; the template «الْفَاعِلُ … نَاقِصٌ» in older imports; a working API key; the kanal sheets; the irab-300 focused sheet; 059#7.
+## 2026-12-22 08:22 UTC — scheduled trace: the release stamp pushed; the website and Colab guides; the four v373 agents' first commits
+
+**Landed (pushed):**
+- `94b62b2d` — the three Colab notebooks show every step's output (a `_run` helper). The owner's first run of train_v2 stopped with «seed 371 stopped (code 1)» and no traceback, because Colab hides a child process's output.
+- `dadd7b7a` (merge; the stamp commit is under it) — the release stamp: sw.js **qissa-v484**. `release.py` passed every gate (smoke skipped, having run whole before the push; dart is not installed here).
+
+**FAILED / found:**
+- **The owner's Colab run used the OLD bundle** (made 2026-12-21 12:02; shelf 7,837; no iarab sources). The notebook prefers the copy already in Drive; the new bundle was uploaded as `…_1.zip` to the Drive root. He has been told how to replace it.
+- v373-ML ran the notebook's exact training command for one step under Colab's versions (Python 3.13, torch 2.14.1, transformers 5.27.1): it PASSES. The likeliest cause is that Hugging Face throttled the anonymous download of the base model; the advice given is an `HF_TOKEN` secret in Colab. To be confirmed by his traceback.
+- **A test-record exposure, written plainly:** v373-SRC's repo-wide `git grep` for Shamela ids printed about 100 characters of each of 5 irab-300 csv rows marked TEST (irab-151, 153, 233, 254, 278). SRC is the content agent; it used nothing from them and has excluded the csv from every later search. The rows were not fed to any rule, lexicon, model or training set. For the owner: those five test rows were seen by an agent; he decides whether they stay in the test.
+
+**The owner said:**
+- «Why we are not testing our models in Colab just training? Test also has to be included.» Decided: a fourth notebook, `final_test.ipynb`, with a separate sealed test bundle. It runs once, after the kept model's identity is frozen in Drive; it scores the model alone against his gold (with certain-precision); nothing it computes feeds back. The engines-vs-model comparison on TEST stays on our side, once. Being built by v373-ML.
+- «write me the Turkish guide for website launch» — sent: `Qissa-web-sitesi-yayin-rehberi.md` (the secrets, the variable, the `qissa-web` environment, adding the workflow to main, dry run and then the real upload with ftps / ordered, updates, the error table, security).
+
+**Running (v373, Opus high):**
+- **HAD** (/home/user/q-had373): Had373, a certainty guard (clash / bare / head) — baseline and w1 measures running; termNext373 (a term-noun takes no naʿt) cut into decide's chain; ShartEngine's radical lām (with its twin shart.py); humanCase's later-clause ḥarf. No commit yet.
+- **TWIN** (/home/user/q-twin373): `6ac6610c` the noun lexicon's twin (RootFinder.nounIndex / nounFromCorpus): 220,937 questions, 0 differ. `4cbf1640` the case twin's token oracle (nn, zarf, endV from their twins): 102,095, 0 differ. `79812cda` the Qawāʿid checker audited on the gates' and the lexicon's twins: 10,510 sentences, 52,553 lines, 0 differ.
+- **ML** (/home/user/q-ml373): pre-registered trials (taggers by root; bāb + the Lāmiyya's Form-I examples). IrabModel ablation over 3 seeds: no family's removal helps by more than 0.10, so nothing is dropped; the largest losses come from removing pk (−2.02 / −1.44) and tanwin (−1.65).
+- **SRC** (/home/user/q-src373): al-Nadwī ch. 132 (9 s / 109 t) and 133 (3 s / 37 t); Ḥayāt al-Ṣaḥāba: salman-wa-qudama (8 s / 76 t), ibn-rawaha-yajlis (5 s / 77 t), salman-fi-al-madbagha (8 s / 77 t); five source witnesses fetched; a proof tool. No commit yet.
+
+**Waiting on people:** the owner's Colab run (bundle and notebooks sent) and his traceback if it stops again; the deploy (the workflow to main, then a dry run); the five exposed test rows; STO's content questions; a working API key; the kanal sheets; the irab-300 focused sheet; 059#7.
