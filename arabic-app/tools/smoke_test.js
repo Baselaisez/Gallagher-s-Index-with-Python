@@ -24124,7 +24124,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     });
     const J = JSON.stringify, T = (c, m) => { if (!c) throw new Error(m); };
     T(J(r.a09) === J({ 'دَار': 'دُوَيْرَة', 'نَار': 'نُوَيْرَة', 'يَد': 'يُدَيَّة', 'حَرْب': 'حُرَيْب', 'شَمْس': 'شُمَيْسَة', 'عَيْن': 'عُيَيْنَة' }), 'A09: ' + J(r.a09));
-    T(J(r.a08) === J({ 'مِيزَان': 'مُوَيْزِين', 'دِينَار': 'REFUSE', 'مَاء': 'REFUSE', 'اِبْن': 'REFUSE', 'اِسْم': 'REFUSE', 'أُخْت': 'REFUSE', 'بِنْت': 'REFUSE' }), 'A08: ' + J(r.a08));
+    T(J(r.a08) === J({ 'مِيزَان': 'مُوَيْزِين', 'دِينَار': 'REFUSE', 'مَاء': 'مُوَيْه', 'اِبْن': 'REFUSE', 'اِسْم': 'REFUSE', 'أُخْت': 'REFUSE', 'بِنْت': 'REFUSE' }), 'A08: ' + J(r.a08));   /* (v374-QWD) مَاء was refused because no book of the shelf's lab gave it; al-Raḍī does: «كما تقول في ماء: مُوَيْه» (Sharḥ al-Shāfiya l. 1760). With Saghir374 off it is refused still («v374-QWD — more of the diminutive …») */
     T(J(r.a25) === J({ 'دُنْيَا': 'دُنَيَّا', 'عَصًا': 'عُصَيَّة', 'سَمَاء': 'REFUSE', 'كِسَاء': 'REFUSE', 'قَاضٍ': 'قُوَيْضٍ' }), 'A25: ' + J(r.a25));
     /* (v373-INT) v333 refused the two because the shelf's book gave no rule; Ibn ʿAqīl's chapter does (l. 9506: the manqūṣ's fourth yāʾ dropped «قاضي» or turned to wāw «قاضوى»; l. 9491 «كياء الكرسى … وجب حذفها»: a yāʾ
        doubled after more than two letters gives way to the nisba's own — كُرْسِيّ → كُرْسِيّ), and v373-RULE's SaghirNasab373 builds them; with it switched off IsmEngine still refuses, as before */
@@ -27165,6 +27165,71 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (bad.length) throw new Error(bad.join(' | '));
   });
   // <<< v373-INT
+  // >>> v374-QWD (the ṣarf, naḥw and word rules as objects, each with its book's line, its switch and its Python twin — appended block)
+  await check('v374-QWD — iʿlāl by the typed origin (Ilal374): the books\' own forms, what is only permitted is OFFERED and never derived, one switch for each rule, each rule\'s line verbatim in its book, the live page equal to the twin\'s record', async () => {
+    const root = path.resolve(__dirname, '..'), T = require('./ilal_page374.js'), fx = JSON.parse(fs.readFileSync(path.join(root, 'qissa_core/tests/fixtures/ilal374_page.json'), 'utf8'));
+    const WORDS = { 'damma-ya': 'أَظْبُيٌ', hamzatayn: 'أَأْدَمُ', 'hamzat-afal': 'أُأَكْرِمُ', 'hamzat-yara': 'يَرْأَى', 'takhfif-naql': 'مَسْأَلَةٌ', 'takhfif-idgham': 'خَطِيئَةٌ', 'takhfif-sakin': 'رَأْسٌ', 'takhfif-fath': 'مِئَرٌ', 'idgham-ta': 'تَطَهَّرَ', 'idgham-ta-iftial': 'يَخْتَصِمُ' };
+    const r = await page.evaluate(([RUN, list, WORDS]) => { const E = IlalEngine, d = w => (E.derive(w) || {}).out;
+      const says = w => ['pre', 'post'].map(a => Ilal374.fired(E.parse(w), a)).filter(Boolean).map(x => x.r.id).concat(Ilal374.offers(w).map(o => o.id));
+      const sw = Object.entries(WORDS).filter(([id, w]) => { const q = Ilal374.RULES.find(x => x.id === id); if (!q || !says(w).includes(id)) return true; q.on = false; try { return says(w).includes(id); } finally { q.on = true; } }).map(x => x[0]);
+      const book = ['أَيْدُيٌ', 'أَظْبُيٌ', 'يَرْأَى', 'يُؤَوْعِدُ', 'أُأَكْرِمُ', 'اِئْتَكَلَ', 'اِوْتَعَدَ'].map(w => w + ' ' + d(w)).join(' ; '), keep = ['مَسْأَلَةٌ', 'يَسْأَلُ', 'يَنْأَى', 'تَطَهَّرَ', 'يُؤْمِنُ'].filter(w => says(w).some(id => ['damma-ya', 'hamzatayn', 'hamzat-afal', 'hamzat-yara'].includes(id)) || !Ilal374.offers(w).length);
+      Ilal374.on = false; const off = d('أَيْدُيٌ') + ' ' + d('يَرْأَى') + ' ' + Ilal374.offers('تَطَهَّرَ').length; Ilal374.on = true;
+      const R = (0, eval)(RUN)([list, 1e9]); return { book, keep, off, sw, rows: R.rows, cites: R.cites, ids: Ilal374.RULES.map(x => x.id) }; }, [T.RUN, fx.rows.map(x => x[0]), WORDS]);
+    const N = x => x.normalize('NFC'), at = {}; for (const x of r.rows) at[x[0]] = JSON.stringify(x);
+    if (N(r.book) !== N('أَيْدُيٌ أَيْدٍ ; أَظْبُيٌ أَظْبٍ ; يَرْأَى يَرَى ; يُؤَوْعِدُ يُوْعِدُ ; أُأَكْرِمُ أُكْرِمُ ; اِئْتَكَلَ اِيتَكَلَ ; اِوْتَعَدَ اِتَّعَدَ'))   /* the engine writes the wāw's sukūn */ throw new Error('the books\' forms: ' + r.book);
+    if (r.keep.length) throw new Error('permitted only, yet derived (or not offered): ' + r.keep.join(' '));
+    if (r.sw.length || r.ids.length !== 10) throw new Error('a rule without its switch: ' + r.sw.join(' ') + ' of ' + r.ids.length);
+    if (/أَيْدٍ|يَرَى/.test(r.off) || !/ 0$/.test(r.off)) throw new Error('off: ' + r.off);
+    const bad = fx.rows.filter(x => at[x[0]] !== JSON.stringify(x)); if (bad.length || fx.rows.length < 500 || JSON.stringify(r.cites) !== JSON.stringify(fx.cites)) throw new Error('the twin\'s record: ' + bad.length + ' of ' + fx.rows.length + ' differ — ' + JSON.stringify(bad[0]) + ' / ' + at[(bad[0] || [])[0]]);
+    const src = { ibn_aqil: 'sharh-ibn-aqil-src.txt', marah: 'marah-al-arwah-src.txt' }, L = {}; for (const k in src) L[k] = fs.readFileSync(path.join(root, 'research/sources', src[k]), 'utf8').split('\n');
+    const lost = Object.entries(r.cites).filter(([, [ar, c]]) => { const [b, n] = c.split(':'); return !L[b][n - 1].includes(ar); }); if (lost.length) throw new Error('a line not in its book: ' + lost.map(x => x[0]).join(' '));
+  });
+  await check('v374-QWD — more of the diminutive and the nisba (Saghir374): the forms of al-Raḍī and Ibn ʿAqīl, two scholars named where the books differ, what the older engine keeps, the switches, the lines verbatim, the live page equal to the twin\'s record', async () => {
+    const root = path.resolve(__dirname, '..'), fx = JSON.parse(fs.readFileSync(path.join(root, 'qissa_core/tests/fixtures/saghir374_page.json'), 'utf8'));
+    const r = await page.evaluate(rows => { const S = Saghir374, f = r => !r ? null : r.refuse ? { refuse: r.id } : { out: r.out, rule: r.id, cite: r.cite, ...(r.alt ? { alt: r.alt } : {}), ...(r.also ? { also: r.also } : {}), ...(r.who ? { who: r.who } : {}) };
+      const t = w => { const x = IsmEngine.tasgir2(w); return x && x.out || '∅'; }, BOOK = ['صِلِّيَان', 'عَبَوْثَرَان', 'تَرْقُوَة', 'اِفْتِقَار', 'اِضْطِرَاب', 'مُقْشَعِرّ', 'سُلَحْفَاة', 'سِقَايَة', 'عَنْتَرِيس'], ask = () => BOOK.map(t).join(' ');
+      const book = ask(), two = S.tasgir('عَطَوَّد'), raya = S.nisba('رَايَة'), keep = ['مُسْتَنْكَر', 'اِتِّفَاق', 'مُعَلِّم', 'مُنْطَلِق', 'كِتَاب', 'عُصْفُور'].filter(w => S.tasgir(w)).concat(['كِتَاب', 'قِرَاءَة', 'مَدِينَة'].filter(w => S.nisba(w)));
+      S.on = false; const off = ask(), silent = [S.tasgir('صِلِّيَان'), S.nisba('رَايَة'), IsmEngine.tasgir('مَاء')]; S.on = true;
+      const acted = {}; for (const [w, a, b] of rows) { if (a && a.rule) acted[a.rule] = acted[a.rule] || ['tasgir', w]; if (b && b.rule) acted[b.rule] = acted[b.rule] || ['nisba', w]; }
+      const sw = [...S.TASGIR, ...S.NISBA, S.MURAKKAB].filter(q => { const x = acted[q.id]; if (!x) return false; q.on = false; try { const y = S[x[0]](x[1]); return y && y.id === q.id; } finally { q.on = true; } }).map(q => q.id);
+      const bad = rows.filter(([w, a, b]) => JSON.stringify(f(S.tasgir(w))) !== JSON.stringify(a) || JSON.stringify(f(S.nisba(w))) !== JSON.stringify(b)).map(x => x[0]);
+      return { book, off, silent, keep, sw, acted: Object.keys(acted).length, two: [two.out, two.alt, two.who], raya: [raya.out, raya.alt, raya.also], bad: bad.length, first: bad.slice(0, 4).join(' '), cites: Object.fromEntries([...S.TASGIR, ...S.NISBA, S.MURAKKAB].map(q => [q.id, q.cite])) }; }, fx.rows);
+    const N = x => String(JSON.stringify(x)).normalize('NFC');
+    if (N(r.book) !== N('صُلَيْلِيَان عُبَيْثِرَان تُرَيْقِيَة فُتَيْقِير ضُتَيْرِيب قُشَيْعِر سُلَيْحِفَة سُقَيَّة عُتَيْرِيس')) throw new Error('the books\' forms: ' + r.book);
+    if (N(r.two) !== N(['عُطَيِّد', 'عُطَيِّيد', ['سيبويه', 'المبرد']]) || N(r.raya) !== N(['رَايِيّ', 'رَائِيّ', ['رَاوِيّ']])) throw new Error('both views: ' + N(r.two) + N(r.raya));
+    if (r.keep.length) throw new Error('left to the older engine: ' + r.keep.join(' '));
+    if (r.off === r.book || r.silent.some(Boolean) || r.sw.length || r.acted < 15) throw new Error('switches: ' + r.sw.join(' ') + ' acted ' + r.acted + ' off ' + r.off);
+    if (r.bad || fx.rows.length < 1000 || JSON.stringify(r.cites) !== JSON.stringify(fx.cites)) throw new Error('the twin\'s record: ' + r.bad + ' of ' + fx.rows.length + ' differ — ' + r.first);
+    const src = { ibn_aqil: 'sharh-ibn-aqil-src.txt', radi: 'sharh-al-shafiya-radi-src.txt' }, L = {}; for (const k in src) L[k] = fs.readFileSync(path.join(root, 'research/sources', src[k]), 'utf8').split('\n');
+    const lost = Object.entries(r.cites).filter(([, [ar, c]]) => { const [b, n] = c.split(':'); return !L[b].slice(n - 1, +n + 1).join(' ').replace(/\s*\([٠-٩]+\)/g, '').includes(ar); }); if (lost.length) throw new Error('a line not in its book: ' + lost.map(x => x[0]).join(' '));
+  });
+  await check('v374-QWD — the rules of the finished line (Nahw374) and of the bare word (Kalima374): the books\' sentences, controls, one switch for each rule, the lines in their books, the rule\'s text under the line it made, the live page equal to the twin\'s record on every probe and every fortieth shelf sentence', async () => {
+    const root = path.resolve(__dirname, '..'), T = require('./nahw_page374.js'), fx = JSON.parse(fs.readFileSync(path.join(root, 'qissa_core/tests/fixtures/nahw374_page.json'), 'utf8'));
+    const REC = {}; for (const x of fx.out) for (const [, a] of x.at) if (!REC[a.rule]) REC[a.rule] = x.rows;
+    const r = await page.evaluate(([RUN, PROBES, REC]) => { const line = (s, k, o = {}) => { const rows = SentenceAnalyzer.analyze(s); return Murib.line(rows, k) || {}; }, ar = (s, k) => String(line(s, k).ar || '');
+      const B = { manawan: ar('السَّمْنُ مَنَوَانِ بِدِرْهَمٍ', 1), bihasb: ar('بحسبك درهم', 0), hal: ar('ضَرْبِي الْعَبْدَ مُسِيئًا', 2), nutqi: ar('نطقي الله حسبي', 1), kam: ar('كم عبدا ملكت', 0), khafa: ar('خاف ربه عمر', 1), ishtighal: ar('زيدا مررت به', 0), min: ar('ما جاءني من أحد إلا زيد', 5), hijaz: ar('ما هذا بشرا', 2), naat: ar('مررت برجل تميمي', 2), huna: ar('امكث هنا أزمنا', 1) };
+      const all = Object.values(B).join(' | '); Nahw374.off = Kalima374.off = true; const off = [ar('السَّمْنُ مَنَوَانِ بِدِرْهَمٍ', 1), ar('بحسبك درهم', 0), ar('ما هذا بشرا', 2)]; Nahw374.off = Kalima374.off = false;
+      const C = ['قَائِمًا كَانَ زَيْدٌ', 'يَا طَالِعًا جَبَلًا', 'جَاءَ الْقَوْمُ كُلُّهُمْ', 'جَاءَ زَيْدٌ نَفْسُهُ', 'ذَهَبَ الْوَلَدُ إِلَى الْمَدْرَسَةِ', 'كَتَبَ الطَّالِبُ الدَّرْسَ', 'زَيْدٌ قَائِمٌ', 'إِنَّ اللهَ غَفُورٌ رَحِيمٌ', 'كَانَ الرَّجُلُ صَالِحًا'], ctl = [];
+      for (const s of C) { const n = SentenceAnalyzer.analyze(s).length; for (let k = 0; k < n; k++) { const a = ar(s, k); Nahw374.off = Kalima374.off = true; const b = ar(s, k); Nahw374.off = Kalima374.off = false; if (a !== b) ctl.push(s + ' ' + k + ': ' + a); } }
+      const rows = SentenceAnalyzer.analyze('السَّمْنُ مَنَوَانِ بِدِرْهَمٍ'), card = ['tr', 'en'].map(l => [0, 1, 2].map(k => Nahw374.cardHtml(Murib.line(rows, k), l, rows, k)).join(''));
+      const R = (0, eval)(RUN)(PROBES, 40), sw = [], says = (rows, id) => rows.some((_, i) => (Nahw374.decide(rows, i) || {}).rule === id);
+      for (const q of Nahw374.RULES) { const x = REC[q.id] && REC[q.id].map(w => Object.assign({}, w)); if (!x || !says(x, q.id)) { sw.push(q.id + ' does not speak in its recorded sentence'); continue; } q.on = false; try { if (says(x, q.id)) sw.push(q.id); } finally { q.on = true; } }
+      return { B, off, ctl, card, sw, n: [Nahw374.RULES.length, Kalima374.RULES.length], out: R.out.map(x => [x.id + ' ' + x.rows.map(w => w.w).join(' '), JSON.stringify(x)]), err: R.err, cite: R.cite }; }, [T.RUN, T.PROBES, REC]);
+    const bad = [], need = (k, re) => { if (!re.test(r.B[k])) bad.push(k + ': ' + r.B[k]); };
+    if (/مُضَافٌ/.test(r.B.manawan)) bad.push('a dual with its nūn is no muḍāf: ' + r.B.manawan);
+    need('manawan', /مُبْتَدَأٌ/); need('bihasb', /مُبْتَدَأٌ/); need('hal', /حَالٌ/); need('nutqi', /مُبْتَدَأٌ/); need('kam', /مَفْعُولٌ بِهِ/); need('khafa', /مَفْعُولٌ بِهِ/); need('ishtighal', /مَحْذُوفٍ/); need('min', /بَدَلٌ/); need('hijaz', /خَبَرُ «مَا»|خَبَرُ مَا/); need('naat', /نَعْتٌ|صِفَةٌ/); need('huna', /ظَرْفُ مَكَانٍ/);
+    if (bad.length) throw new Error(bad.join(' | '));
+    if (r.off[0] === r.B.manawan || r.off[1] === r.B.bihasb || r.off[2] === r.B.hijaz) throw new Error('off: ' + r.off.join(' | '));
+    if (r.ctl.length) throw new Error('an ordinary line moved: ' + r.ctl.join(' | '));
+    if (!/data-q374=/.test(r.card[0]) || !/data-q374=/.test(r.card[1]) || r.card[0] === r.card[1]) throw new Error('the rule under its line: ' + r.card[0].slice(0, 200));
+    if (r.sw.length || r.n[0] < 43 || r.n[1] < 14 || r.err) throw new Error('switches: ' + r.sw.join(', ') + ' · ' + r.n + ' ' + r.err);
+    const F = new Map(fx.out.map(x => [x.id + ' ' + x.rows.map(w => w.w).join(' '), JSON.stringify(x)])), G = r.out.filter(x => F.has(x[0])), df = G.filter(x => F.get(x[0]) !== x[1]);   // a silent sentence is kept in the record only among the first 60
+    if (df.length || G.length < 150 || JSON.stringify(r.cite) !== JSON.stringify(fx.cite)) throw new Error('the twin\'s record: ' + df.length + ' of ' + G.length + ' differ — ' + (df[0] || [''])[0] + ' (node tools/nahw_page374.js)');
+    const spoke = r.out.filter(x => !F.has(x[0]) && JSON.parse(x[1]).at.length); if (spoke.length) throw new Error('a rule speaks in a sentence the record does not hold: ' + spoke[0][0]);
+    const src = { ibn_aqil: 'sharh-ibn-aqil-src.txt', shudhur: 'sharh-shudhur-al-dhahab-src.txt', fawaid: 'fawaid-diyaiyya-jami-src.txt', kafiya: 'al-kafiya-matn-shamela-src.txt', radi_shafiya: 'sharh-al-shafiya-radi-src.txt' }, L = {}; for (const k in src) L[k] = fs.readFileSync(path.join(root, 'research/sources', src[k]), 'utf8').split('\n');
+    const P = x => x.replace(/[\u0610-\u061a\u064b-\u0652\u0670\u0640]/g, '').replace(/\([٠-٩0-9]+\)/g, '').replace(/[^ء-ي ]/g, ' ').replace(/\s+/g, ' ').trim(), lost = Object.entries(r.cite).filter(([, [ar, c]]) => { const [b, n] = c.split(':'); return !P(L[b][n - 1]).includes(P(ar)); }); if (lost.length) throw new Error('a line not in its book: ' + lost.map(x => x[0]).join(' '));
+  });
+  // <<< v374-QWD
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
   });

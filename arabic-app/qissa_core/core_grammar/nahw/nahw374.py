@@ -237,7 +237,7 @@ class HalMuqaddam(Qaida):
 
     def head(self, s, i):
         r, v = s[i], s[i + 1]
-        if not r or not v or not v.verb or r.stop or not s.start(i) or not r.noun or r.al or r.enc or r.fused or not r.b.endswith("ا") or r.v and r.v != "nasb":
+        if not r or not v or not v.verb or r.stop or not s.start(i) or not r.noun or r.al or r.enc or r.fused or not r.b.endswith("ا") or r.v and r.v != "nasb" or "ناقص" in (v.L or ""):  # before kāna it is the khabar put first
             return None
         if (r.act or r.b in ("فردا", "وحيدا", "جميعا")) and not (v.tr and not v.enc and r.act == "") or r.b == "فردا":
             return self.say("halFront", i + 1)
@@ -484,7 +484,7 @@ class BadalIshtimal(Qaida):
 
     def at(self, s, i):
         r, p = s[i], s[i - 1]
-        if not p or p.stop or not r.noun or r.fused or r.act or not GHAIB.match(r.enc) or not s.end(i) or re.search("بدل|نعت|خبر|فاعل|مبتدا|مفعول", r.L):
+        if not p or p.stop or not r.noun or r.fused or r.act or not GHAIB.match(r.enc) or not s.end(i) or re.search("بدل|نعت|خبر|فاعل|مبتدا|مفعول|توكيد", r.L):
             return None
         if p.verb and p.enc and r.v == "nasb" and not p.dit and s.start(i - 1) and p.enc == r.enc:
             return self.say("badalPron", i - 1)
@@ -913,7 +913,7 @@ class NasbLaIdafa(Qaida):
 
     def at(self, s, i):
         r, x = s[i], s[i + 1]
-        if r.tan and re.search("مضاف اليه|مبتدا|فاعل", r.L):
+        if r.tan and re.search("مضاف اليه|مبتدا|فاعل", r.L) and not re.search("اسم الفاعل|مفعول", r.L):
             dual = x and not r.stop and x.noun and (x.al or x.propn) and not x.fused and "مضاف اليه" not in r.L      # «غلاما زيد»: the dual less its nūn
             dual = dual or x and not r.stop and x.noun and not r.v and "مضاف اليه" in x.L and not x.tan or r.b.startswith("ف")
             if not dual and not re.search("مؤخر|مقدم", r.L) and not any(z.verb and f"فاعله «{r.b}»" in z.L for z in s.w):

@@ -92,6 +92,11 @@ class Nahw374Test(unittest.TestCase):
             got = {i: a["k"] for i, a in e.read([Word.of(w) for w in by[text]["rows"]])}
             self.assertEqual({i: got.get(i) for i in want}, want, text)
 
+    def test_the_khabar_before_kana(self):
+        """«قَائِمًا كَانَ زَيْدٌ» (Iẓhār l. 33) is kāna's khabar put first, no ḥāl of it."""
+        s = next(s for s in self.d["out"] if s["id"] == "probe" and " ".join(w["w"] for w in s["rows"]) == "قَائِمًا كَانَ زَيْدٌ")
+        self.assertEqual(Nahw374().read([Word.of(w) for w in s["rows"]]), [])
+
     def test_each_switch(self):
         """A rule that is off says nothing, and no other rule is changed by it on the words it did not speak of."""
         spoke = {a["rule"] for s in self.d["out"] for _, a in s["at"]}

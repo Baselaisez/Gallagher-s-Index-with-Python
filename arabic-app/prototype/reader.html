@@ -11317,7 +11317,7 @@ class IlalEngine {
         const pre = (p.c === "ا" && E.vowel(p.m) === "ِ") || ("يتنأ".includes(p.c) && /[َُ]/.test(E.vowel(p.m))) || (p.c === "م" && E.vowel(p.m) === "ُ");
         if (!pre || u.length < 5) return -1;
         const k = 1, x = u[k], ta = u[k + 1];
-        if (!x || !"وي".includes(x.c) || !E.isSakin(x) || x.m.includes(E.SHADDA) || !ta || ta.c !== "ت" || !E.vowel(ta.m) || ta.m.includes(E.SHADDA)) return -1;
+        if (!x || x.hz /* (v374-QWD) a yāʾ that was a hamza is not merged: «ثم تبدل الهمزة ياء … ولا يجوز إبدال الياء تاء» (Ibn ʿAqīl 10057) */ || !"وي".includes(x.c) || !E.isSakin(x) || x.m.includes(E.SHADDA) || !ta || ta.c !== "ت" || !E.vowel(ta.m) || ta.m.includes(E.SHADDA)) return -1;
         const g = E.GATES.find(z => z.id === "ghayr-lazima"), hit = g.test(u, k, E);
         if (hit === true) { E.note("ibdal-ta", k, u, "blocked", g); return -1; }
         if (hit && hit.open) E.note("ibdal-ta", k, u, "open", g);
@@ -12223,7 +12223,7 @@ class Ilal374 {
       en: "Two hamzas met at the head of the word and the second was quiescent: it became an alif after a fatḥa (آدَمُ), a wāw after a ḍamma (أُوجِرَ), a yāʾ after a kasra (Marāḥ L616–L619).",
       tr: "Kelime başında iki hemze buluştu, ikincisi sâkindi: fethadan sonra elife (آدَمُ), dammeden sonra vâva (أُوجِرَ), kesreden sonra yâya çevrildi (Merâh L616–L619).",
       fire(u){ const a = u[0], b = u[1]; if (u.length < 3 || !a || !"أإا".includes(a.c) || !Ilal374.isH(b) || !Ilal374.bareS(b)) return -1; const v = Ilal374.v(a);
-        if (v === "َ") { u.splice(0, 2, { c: "آ", m: "" }); return 0; } if (v !== "ُ" && v !== "ِ") return -1; u[1] = { c: v === "ُ" ? "و" : "ي", m: "" }; return 1; } }),
+        if (v === "َ") { u.splice(0, 2, { c: "آ", m: "" }); return 0; } if (v !== "ُ" && v !== "ِ") return -1; u[1] = { c: v === "ُ" ? "و" : "ي", m: "", hz: 1 }; return 1; } }),
     new IlalQaida374({ id: "hamzat-afal", kind: "wajib", at: "pre", cite: ["وَحُذِفَتْ لِاجْتِمَاعِ الْهَمْزَتَيْنِ فِي «أُكْرِمُ»، لِأَنَّ أَصْلَهُ «أُأَكْرِمُ»", "marah:337"],
       ar: "وَحُذِفَتْ [هَمْزَةُ أَفْعَلَ] لِاجْتِمَاعِ الْهَمْزَتَيْنِ فِي «أُكْرِمُ»، لِأَنَّ أَصْلَهُ «أُأَكْرِمُ».",
       en: "The hamza of أَفْعَلَ fell in its muḍāriʿ: two hamzas met in أُأَكْرِمُ → أُكْرِمُ, and its sisters follow it (تُؤَكْرِمُ, يُؤَوْعِدُ → يُوعِدُ; Marāḥ L335, L337, L724).",
@@ -59383,7 +59383,7 @@ class Nahw374 {
     new NahwQaida374({ id: "hal-muqaddam", cite: "الوصف الفضلة المنتصب للدلالة على هيئة نحو: فردا أذهب ف فردا حال", src: "ibn_aqil:6235",
       en: "An indefinite quality in naṣb that opens the clause before its verb tells in what state the doer acts: a ḥāl put first.", tr: "Fiilinden önce cümleyi açan nekre mansûb vasıf, fâilin hâlini bildirir: takdîm edilmiş hâl.",
       at(R, i){ const a = this.head(R, i); return a || (R[i].verb && this.head(R, i - 1) && /والجملة في محل رفع/.test(R[i].L) ? { k: "notKhabar", o: [i - 1] } : null); },
-      head(R, i){ const r = R[i], v = R[i + 1], N = Nahw374; if (!r || !v || !v.verb || r.stop || !N.start(R, i) || !r.noun || r.al || r.enc || r.fused || !/ا$/.test(r.b) || r.v && r.v !== "nasb") return null;
+      head(R, i){ const r = R[i], v = R[i + 1], N = Nahw374; if (!r || !v || !v.verb || r.stop || !N.start(R, i) || !r.noun || r.al || r.enc || r.fused || !/ا$/.test(r.b) || r.v && r.v !== "nasb" || /ناقص/.test(v.L)) return null;   // «قائما كان زيد»: before kāna it is the khabar put first
         return (r.act || /^(فردا|وحيدا|جميعا)$/.test(r.b)) && !(v.tr && !v.enc && r.act === "") ? { k: "halFront", o: [i + 1] } : /^فردا$/.test(r.b) ? { k: "halFront", o: [i + 1] } : null; } }),
     new NahwQaida374({ id: "hal-mudaf-ilayh", cite: "وكذلك يجوز مجيء الحال من المضاف إليه إذا كان المضاف جزءا من المضاف إليه أو مثل جزئه", src: "ibn_aqil:6476",
       en: "A ḥāl may belong to a muḍāf ilayh when the muḍāf is a part of it, or like a part.", tr: "Muzâf, muzâfun ileyhin bir parçası (ya da parçası gibi) ise hâl muzâfun ileyhten gelebilir.",
@@ -59445,7 +59445,7 @@ class Nahw374 {
       at(R, i){ const r = R[i], p = R[i - 1]; return p && !p.stop && Nahw374.start(R, i - 1) && p.noun && /^[وف]?(عند|لدي|مع|امام|خلف|فوق|تحت|وراء|حول|بين)(ك|ه|ها|هم|هما|هن|كم|كما|كن|ي|نا)$/.test(p.b) && r.noun && !r.al && !r.enc && !r.fused && !Nahw374.marked(r) && !/ا$/.test(r.b) && /مضاف اليه/.test(r.L) ? { k: "mubLate", o: [i - 1] } : null; } }),
     new NahwQaida374({ id: "badal-ishtimal", cite: "بدل الاشتمال: وهو الدال على معنى في متبوعه نحو أعجبني زيد علمه واعرفه حقه", src: "ibn_aqil:8078",
       en: "A noun in the case of the one before it, with a pronoun that goes back to it, after a verb that has all it needs: a badal of a part or of what belongs to it.", tr: "Fiil muktezâsını aldıktan sonra, önceki ismin i‘râbında ve ona dönen zamirli isim: bedel-i ba‘z ya da bedel-i iştimâl.",
-      at(R, i){ const r = R[i], p = R[i - 1], N = Nahw374; if (!p || p.stop || !r.noun || r.fused || r.act || !/^(ه|ها|هم)$/.test(r.enc) || !N.end(R, i) || /بدل|نعت|خبر|فاعل|مبتدا|مفعول/.test(r.L)) return null;
+      at(R, i){ const r = R[i], p = R[i - 1], N = Nahw374; if (!p || p.stop || !r.noun || r.fused || r.act || !/^(ه|ها|هم)$/.test(r.enc) || !N.end(R, i) || /بدل|نعت|خبر|فاعل|مبتدا|مفعول|توكيد/.test(r.L)) return null;
         if (p.verb && p.enc && r.v === "nasb" && !p.dit && N.start(R, i - 1) && (p.enc === r.enc)) return { k: "badalPron", o: [i - 1] };
         if (!p.noun || p.enc || !N.def(p) || !r.v || r.v !== p.v || !/فاعل|مفعول به/.test(p.L)) return null;
         const v = R[i - 2]; return v && v.verb && !v.stop && !v.dit && (r.v === "raf" || r.v === "nasb") ? { k: "badal", o: [i - 1] } : null; } }),
@@ -59549,7 +59549,7 @@ class Nahw374 {
       at(R, i){ return this.head(R, i) ? { k: "naatOrMudaf", o: [i - 1] } : this.head(R, i + 1) ? { k: "notMudaf", o: [] } : null; } }),
     new NahwQaida374({ id: "nasb-la-idafa", cite: "إذا أريد إضافة اسم إلى آخر حذف ما في المضاف من نون تلي الإعراب وهي نون التثنية أو نون الجمع وكذا ما ألحق بهما أو تنوين وجر المضاف إليه", src: "ibn_aqil:6977",
       en: "A muḍāf ilayh stands in jarr: a word that ends in the alif of naṣb is none, and the word before it is no muḍāf to it.", tr: "Muzâfun ileyh mecrûrdur: nasb elifiyle biten kelime muzâfun ileyh olamaz, öncesindeki de ona muzâf değildir.",
-      at(R, i){ const r = R[i], x = R[i + 1], N = Nahw374; if (N.tan(r) && /مضاف اليه|مبتدا|فاعل/.test(r.L) && !(x && !r.stop && x.noun && (x.al || x.propn) && !x.fused && !/مضاف اليه/.test(r.L)) && !(x && !r.stop && x.noun && !r.v && /مضاف اليه/.test(x.L) && !N.tan(x)) && !/^ف/.test(r.b) && !/مؤخر|مقدم/.test(r.L) && !R.some(z => z.verb && z.L.includes("فاعله «" + r.b + "»"))) return { k: "mansub", o: [] }; return r.noun && /وهو مضاف/.test(r.L) && !r.stop && N.tan(x) && /مضاف اليه/.test(x.L) ? { k: "notMudaf", o: [] } : null; } }),
+      at(R, i){ const r = R[i], x = R[i + 1], N = Nahw374; if (N.tan(r) && /مضاف اليه|مبتدا|فاعل/.test(r.L) && !/اسم الفاعل|مفعول/.test(r.L) && !(x && !r.stop && x.noun && (x.al || x.propn) && !x.fused && !/مضاف اليه/.test(r.L)) && !(x && !r.stop && x.noun && !r.v && /مضاف اليه/.test(x.L) && !N.tan(x)) && !/^ف/.test(r.b) && !/مؤخر|مقدم/.test(r.L) && !R.some(z => z.verb && z.L.includes("فاعله «" + r.b + "»"))) return { k: "mansub", o: [] }; return r.noun && /وهو مضاف/.test(r.L) && !r.stop && N.tan(x) && /مضاف اليه/.test(x.L) ? { k: "notMudaf", o: [] } : null; } }),
     new NahwQaida374({ id: "zarf-mudaf", cite: "نحو سرت يوم الجمعة أو بوصف نحو سرت يوما طويلا أو بعدد نحو سرت يومين", src: "ibn_aqil:5804",
       en: "The noun with «الـ» after a bare word of time («يَوْمَ الْجُمُعَةِ») is its muḍāf ilayh.", tr: "Yalın zaman isminden sonraki «الـ»lı isim («يَوْمَ الْجُمُعَةِ») onun muzâfun ileyhidir.",
       at(R, i){ const r = R[i], p = R[i - 1]; return p && !p.stop && p.noun && !p.enc && !p.al && /^[وف]?(يوم|ليله|شهر|عام|سنه|وقت|ساعه|صباح|مساء)$/.test(p.b) && /ظرف|مفعول فيه/.test(p.L) && r.noun && r.al && !r.fused && !r.v && !/مضاف اليه|نعت/.test(r.L) && /فاعل|مفعول به/.test(r.L) ? { k: "mudafIlayh", o: [i - 1] } : null; } }),
