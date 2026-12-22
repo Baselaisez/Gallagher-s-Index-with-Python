@@ -21,6 +21,11 @@ UQUD = re.compile("^[وف]?(عشر|ثلاث|اربع|خمس|ست|سبع|ثمان
 BAD = re.compile("^(صدور|قلوب|وجوه|ايدي|رؤوس|بطون|ظهور|اعناق|عيون|السنه)(هم|كم|نا)$")
 ADAD = re.compile("^(اثنين|اثنتين|ثلاثه|ثلاثا|اربعه|اربعا|خمسه|خمسا)$")
 GHAIB = re.compile("^(ه|ها|هم)$")
+ZAMAN = re.compile("^(دهرا|حينا|زمنا|زمانا|شهرا|يوما|ليلا|نهارا|عاما|اسبوعا|صباحا|مساء|غدا|شهرين|يومين|عامين|اليوم|الليله)$")
+JUZ = re.compile("^(ثلث|نصف|ربع|خمس|سدس|بعض|اكثر|راس|يد|رجل|وجه|بطن|ظهر)(ه|ها|هم)$")
+NEG = re.compile("^[وف]?(ما|لم|لن|لا|هل|ليس)$")
+#: words whose alif is their own, or the sign of the six names
+ALIF = re.compile("^[وف]?(هذا|هنا|انا|كذا|ذا|كلا|هما|متا|اذا|لما|مهما|ابا|اخا|حما|فا|ما|انما|كلما|حيثما|اينما|جدا|ايضا)$")
 
 
 @dataclass(frozen=True)
@@ -47,6 +52,11 @@ class Word:
     lem: str = ""
     root: str = ""
     dual: bool = False
+    adj: bool = False        # the lexicon calls it a quality, or it is a participle
+    fayl: bool = False       # of the measure faʿīl
+    nis: bool = False        # a nisba
+    elat: bool = False       # an elative
+    nt: bool = False         # read as a verb, and a noun of the lexicon less its alif
     L: str = ""
 
     @classmethod
@@ -70,6 +80,25 @@ class Word:
     def raf(self) -> bool:
         seat = not self.v and (not self.marked or self.enc == "ي" or bool(re.search("^الل[ءا-ي]*ه?$", self.b)) and "مرفوع" in self.L)
         return self.noun and (self.v == "raf" or seat) and not self.jarr
+
+    @property
+    def tan(self) -> bool:
+        """The alif the tanwīn of naṣb leaves in the writing («رأيت زيدا»): the word is in naṣb, so it is no doer and no muḍāf ilayh."""
+        b = self.b
+        if not self.noun or self.al or self.fused or not re.search("..ا$", b) or b.endswith("وا") or not re.search("[ًء-ي]ا$|اً$", re.sub("[.:!؟؛،]+$", "", self.w)) or b.endswith("نا") and not self.lem.endswith("ن"):
+            return False
+        if self.v not in (None, "nasb") or ALIF.match(b) or re.match("اسم (اشار|موصول|استفهام|شرط)|ضمير", self.L):
+            return False
+        return self.lem == b[:-1] or not self.enc and not re.search("[اي]$", self.lem) and (not self.propn or bool(re.match("^(زيد|عمر|بكر|خالد)ا$", b)))
+
+    @property
+    def raf_pron(self) -> bool:
+        """The verb has its doer in a pronoun written with it."""
+        return bool(re.search("(التاء|و«?نا»?|الواو|والنون|والالف) ضمير", self.L))
+
+    @property
+    def quality(self) -> bool:
+        return bool(self.act) or self.adj or self.fayl
 
     @property
     def nasb(self) -> bool:
@@ -374,8 +403,12 @@ class Ishtighal(Qaida):
     @staticmethod
     def head(s, i):
         r, v, x = s[i], s[i + 1], s[i + 2]
-        if (not r or not v or not s.start(i) or r.stop or not r.noun or r.enc or r.fused or r.act or not r.propn or not r.b.endswith("ا")
-                or r.v and r.v != "nasb" or not v.verb or not v.tr):
+        if (not r or not v or not s.start(i) or r.stop or not r.noun or r.enc or r.fused or r.v and r.v != "nasb" or not v.verb or v.stop):
+            return None
+        by = x and not x.noun and not v.enc and re.match("^(ب|ل|في|علي|الي|من|عن)(ه|ها|هم)$", x.b)
+        if by and (r.propn and r.b.endswith("ا") and s.end(i + 2) or r.v == "nasb" and r.al and r.b.endswith("ين") and x.b.endswith("هم")):
+            return "ishtighal"
+        if r.act or not r.propn or not r.b.endswith("ا") or not v.tr:
             return None
         if GHAIB.match(v.enc) or not v.enc and x and not v.stop and x.noun and GHAIB.match(x.enc) and s.end(i + 2):
             return "ishtighal"
@@ -549,6 +582,385 @@ class MafulSarih(Qaida):
         return None
 
 
+class AlifNasb(Qaida):
+    id = "alif-nasb"
+    cite = "إذا وقف على الاسم المنون فإن كان التنوين واقعا بعد فتحه أبدل ألفا ويشمل ذلك ما فتحته للإعراب نحو رأيت زيدا"
+    src = "ibn_aqil:9595"
+
+    @staticmethod
+    def head(s, i):
+        v, r, x = s[i - 1], s[i], s[i + 1]
+        if (not v or not r or v.stop or not v.verb or v.act != "act" or not v.tr or v.enc or v.raf_pron or not r.tan or r.act or ZAMAN.match(r.b) or "فاعل" not in r.L):
+            return None
+        if s.end(i):
+            return "hid"
+        if not x.noun or x.fused or x.v and x.v != "raf" or not s.end(i + 1):
+            return None
+        if GHAIB.match(x.enc) and not x.joined:
+            return "juz" if JUZ.match(x.b) and not x.v else "late"
+        return "two" if (x.al or x.propn) and not x.enc and not x.act else None
+
+    def at(self, s, i):
+        if self.head(s, i):
+            return self.say("maful", i - 1)
+        h = self.head(s, i + 1)
+        if h:
+            return self.say("verbFail", i + 2) if h in ("late", "two") else self.say("verbHid")
+        g = self.head(s, i - 1)
+        if g == "two" or g == "late" and s[i].v:
+            return self.say("failLate", i - 2, i - 1)
+        return self.say("failOrBadal", i - 2, i - 1) if g == "late" else None
+
+
+class ZarfZaman(Qaida):
+    id = "zarf-zaman"
+    cite = "لاشتراكهما في الزمانية نحوه (صمت دهرا) و (أفطرت اليوم)"
+    src = "fawaid:2653"
+    #: verbs that take a time as their object («خاف يوما») or make a sentence of it
+    NOT = re.compile("^(خاف|خشي|اتقي|رجا|ذكر|انذر|قضي|انتظر|جعل|كان|صار|وعد|نسي|احب|يوم|راي|شهد|ادرك|عاش|امضي|وصف)$")
+
+    def at(self, s, i):
+        r, p, q, x = s[i], s[i - 1], s[i - 2], s[i + 1]
+        if (not p or p.stop or not r.noun or r.fused or r.jarr or not ZAMAN.match(r.b) or r.v and r.v != "nasb" or not re.search("فاعل|مفعول به|مضاف اليه", r.L)
+                or re.search("ظرف|مفعول فيه", r.L)):
+            return None
+        j = i - 1 if p.verb else i - 2 if (p.pron or p.noun and "فاعل" in p.L) and q and q.verb and not q.stop else -1
+        if j < 0 or self.NOT.match(s[j].lem) or x and not r.stop and x.verb:
+            return None
+        return None if r.al and (s[j].enc or x and not r.stop and x.noun and x.al) else self.say("zarf", j)
+
+
+class MustathnaMuqaddam(Qaida):
+    id = "mustathna-muqaddam"
+    cite = "فإن كان موجبا وجب نصب المستثنى نحو قام إلا زيدا القوم وإن كان غير موجب فالمختار نصبه فتقول ما قام إلا زيدا القوم"
+    src = "ibn_aqil:5987"
+
+    @staticmethod
+    def head(s, i):
+        v, e, r, x = s[i - 2], s[i - 1], s[i], s[i + 1]
+        return bool(v and e and r and x and v.verb and not v.raf_pron and not v.stop and e.b == "الا" and not e.noun and not e.stop and not r.stop and (r.tan or r.noun and r.v == "nasb")
+                    and x.noun and x.al and not x.fused and x.v in (None, "raf") and s.end(i + 1))
+
+    def at(self, s, i):
+        if self.head(s, i):
+            return self.say("mustathna", i + 1)
+        return self.say("fail", i - 3) if self.head(s, i - 1) else self.say("verbFail", i + 3) if self.head(s, i + 2) else None
+
+
+class BadalIlla(Qaida):
+    id = "badal-illa"
+    cite = "(ما جاءني من أحد إلا زيد) فزيد بدل مرفوع محمول على موضع (أحد) لا مجرور محمول على لفظه"
+    src = "fawaid:3026"
+
+    @staticmethod
+    def head(s, i):
+        r, e, a, v = s[i], s[i - 1], s[i - 2], s[i - 3]
+        if (not r or not e or not a or not r.noun or r.fused or r.v == "nasb" or r.tan or e.b != "الا" or e.noun or e.stop or not re.match("^[بل]?احد$", a.b) or a.stop or not s.end(i)):
+            return None
+        neg = False
+        for j in range(i - 3, -1, -1):
+            if s[j].stop:
+                break
+            neg = neg or bool(NEG.match(s[j].b))
+        if not neg:
+            return None
+        if a.b != "احد":
+            return "b"
+        if v and v.b == "من" and s[i - 4] and s[i - 4].verb:
+            return "min"
+        return "fail" if v and v.verb and not v.raf_pron else None
+
+    def at(self, s, i):
+        if self.head(s, i):
+            return self.say("badalIlla", i - 2)
+        h = self.head(s, i + 2)
+        if h in ("fail", "min"):
+            return self.say("fail", i - 1) if h == "fail" else self.say("failMin", i - 2)
+        h = self.head(s, i + 3)
+        if h == "min":
+            return self.say("minZaida")
+        return self.say("verbFail", i + 1) if h == "fail" else self.say("verbFail", i + 2) if self.head(s, i + 4) == "min" else None
+
+
+class HalNakira(Qaida):
+    id = "hal-nakira"
+    cite = "منها: أن يتقدم الحال على النكرة نحو فيها قائما رجل"
+    src = "ibn_aqil:6345"
+
+    @staticmethod
+    def head(s, i):
+        """Where the jarr phrase that is the khabar begins; -1: this is no such sentence."""
+        r, x, p, q = s[i], s[i + 1], s[i - 1], s[i - 2]
+        if (not r or not x or not p or p.stop or r.stop or not r.tan or not r.act or not x.noun or x.al or x.enc or x.fused or x.joined or x.b.endswith("ا")
+                or x.v and x.v != "raf" or not s.end(i + 1)):
+            return -1
+        if (p.pron or p.fused) and s.start(i - 1):
+            return i - 1
+        return i - 2 if p.noun and not p.fused and q and "حرف جر" in q.L and s.start(i - 2) else -1
+
+    def at(self, s, i):
+        if self.head(s, i) >= 0:
+            return self.say("halNakira", i + 1)
+        h = self.head(s, i - 1)
+        return None if h < 0 else self.say("mubLateJ", h) if h == i - 2 else self.say("mubLateJ", h, h + 1)
+
+
+class MaHijaziyya(Qaida):
+    id = "ma-hijaziyya"
+    cite = "فيرفعون بها الاسم وينصبون بها الخبر نحو ما زيد قائما قال الله تعالى: {مَا هَذَا بَشَراً}"
+    src = "ibn_aqil:2919"
+    BUILT = re.compile("اشار[هة]|ضمير منفصل")
+
+    def head(self, s, i):
+        m, a, b = s[i], s[i + 1], s[i + 2]
+        if not (m and a and b and re.match("^[وف]?ما$", m.b) and s.start(i) and not m.stop and not a.stop and a.noun and not a.fused and not a.tan and a.v in (None, "raf") and s.end(i + 2)):
+            return False
+        built = bool(self.BUILT.search(a.L))
+        return (built or a.definite and not a.act) and (b.tan or b.nt and built)
+
+    def at(self, s, i):
+        if self.head(s, i):
+            return self.say("maHijaz", i + 1, i + 2)
+        if self.head(s, i - 1):
+            return self.say("ismMaMahall" if self.BUILT.search(s[i].L) else "ismMa", i - 1)
+        return self.say("khabarMa", i - 2) if self.head(s, i - 2) else None
+
+
+class TawkidNafs(Qaida):
+    id = "tawkid-nafs"
+    cite = "فتقول جاء الزيدان أنفسهما أو أعينهما والهندان أنفسهما أو أعينهما والزيدون أنفسهم أو أعينهم"
+    src = "ibn_aqil:7857"
+
+    def at(self, s, i):
+        r, p, v = s[i], s[i - 1], s[i - 2]
+        m = re.match("^(نفس|عين|انفس|اعين)(ه|ها|هما|هم|هن|ك|كما|كم|ي|نا)$", r.b)
+        if not m or not p or p.stop or not v or v.stop or not v.verb or not r.noun or re.search("توكيد|بدل|مبتدا|خبر", r.L):
+            return None
+        e = m[2]
+        if p.pron:
+            return self.say("tawkid", i - 1) if v.raf_pron and p.b.endswith(e) and r.v in (None, "jarr") else None
+        if not (p.noun and not p.enc and not p.fused and p.definite and "فاعل" in p.L and not v.tr and not v.enc and r.v in (None, "raf")):
+            return None
+        return self.say("tawkid", i - 1) if (p.b.endswith("ان") if e == "هما" else p.b.endswith("ون") if e == "هم" else e in ("ه", "ها")) else None
+
+
+class BadalBaad(Qaida):
+    id = "badal-baad"
+    cite = "بدل البعض من الكل: نحو أكلت الرغيف ثلثه وقبله اليد"
+    src = "ibn_aqil:8077"
+
+    @staticmethod
+    def head(s, i):
+        r, p, v = s[i], s[i - 1], s[i - 2]
+        if (not r or not p or not v or p.stop or v.stop or not v.verb or v.enc or v.act != "act" or not r.noun or r.fused or not JUZ.match(r.b) or r.v and r.v != "nasb"
+                or re.search("بدل|توكيد|خبر|مفعول", r.L) or not s.end(i) or not p.noun or p.fused or p.enc):
+            return None
+        if p.tan and not v.raf_pron:
+            return "hid" if v.tr and not ZAMAN.match(p.b) else None
+        return "pron" if v.raf_pron and not re.match("^(ال)?(ليل|نهار|يوم|شهر|عام|سنه)", p.b) and (p.al or p.tan) and p.v in (None, "nasb") else None
+
+    def at(self, s, i):
+        if self.head(s, i):
+            return self.say("badal", i - 1)
+        if self.head(s, i + 1):
+            return None if "مفعول" in s[i].L else self.say("maful", i - 1)
+        return self.say("verbHid") if self.head(s, i + 2) == "hid" else None
+
+
+class MunadaMudaf(Qaida):
+    id = "munada-mudaf"
+    cite = "فالمضاف كقولك يا عبد الله ويا رسول الله"
+    src = "shudhur:580"
+
+    @staticmethod
+    def head(s, i):
+        p, r, x = s[i - 1], s[i], s[i + 1]
+        return bool(p and r and x and p.b == "يا" and not p.noun and not r.stop and r.noun and re.match("^(عبد|امه|ابن|بنت|رسول|نبي|اهل|صاحب|رب|خادم)$", r.b) and r.v in (None, "nasb")
+                    and "مناد" in r.L and "مضاف" not in r.L and x.noun and x.al and not x.fused and x.v in (None, "jarr"))
+
+    def at(self, s, i):
+        if self.head(s, i):
+            return self.say("munadaMudaf", i + 1)
+        return self.say("mudafIlayh", i - 1) if self.head(s, i - 1) and "مضاف اليه" not in s[i].L else None
+
+
+class NaatMunada(Qaida):
+    id = "naat-munada"
+    cite = "فتقول يا زيد الكريم الأب برفع الكريم ونصبه ويا زيد الظريف برفع الظريف ونصبه"
+    src = "ibn_aqil:8176"
+
+    def at(self, s, i):
+        r, p, q = s[i], s[i - 1], s[i - 2]
+        return self.say("naatMunada", i - 1) if (p and q and q.b == "يا" and not q.noun and not p.stop and p.noun and p.propn and not p.al and not p.enc and r.noun and r.al and not r.enc
+                                                 and not r.fused and r.quality and r.v != "jarr" and "نعت" not in r.L) else None
+
+
+class AfalMudaf(Qaida):
+    id = "afal-mudaf"
+    cite = "إذا أضيف أفعل إلى غيره فإنه ينصب حينئذ نحو أنت أفضل الناس رجلا"
+    src = "ibn_aqil:6705"
+
+    @staticmethod
+    def head(s, i):
+        a, r, x = s[i - 1], s[i], s[i + 1]
+        return bool(a and r and x and s.start(i - 1) and not a.stop and not r.stop and a.noun and not a.fused and (a.definite or re.search("ضمير منفصل|اشار[هة]", a.L))
+                    and r.noun and not r.al and not r.enc and not r.fused and re.match("^(ا[^اوي][^اوي][^اوي]|خير|شر)$", r.b) and r.elat and "خبر" in r.L and r.v in (None, "raf")
+                    and x.noun and x.al and not x.enc and not x.fused and x.v in (None, "jarr"))
+
+    def at(self, s, i):
+        r = s[i]
+        if self.head(s, i):
+            return None if "مضاف" in r.L else self.say("khabarMudaf", i - 1)
+        if self.head(s, i - 1):
+            return None if "مضاف اليه" in r.L else self.say("mudafIlayh", i - 1)
+        return self.say("tamyizAfal", i - 2) if self.head(s, i - 2) and r.tan and not r.act and s.end(i) and "تمييز" not in r.L else None
+
+
+class NaatLa(Qaida):
+    id = "naat-la"
+    cite = "إن كان النعت مفردا والمنعوت مفردا ولم يفصل بينهما جاز في النعت ثلاثة أوجه نحو لا رجل ظريف وظريفا وظريف"
+    src = "ibn_aqil:3968"
+
+    @staticmethod
+    def head(s, i):
+        p, r, q = s[i - 1], s[i], s[i - 2]
+        return bool(p and q and r and re.match("^[وف]?لا$", q.b) and not p.stop and p.noun and not p.al and not p.enc and not p.act and not p.tan and re.search("اسم لا النافي[هة] للجنس", p.L)
+                    and r.noun and not r.al and not r.enc and not r.fused and not r.joined and r.v != "jarr" and (r.adj or r.fayl) and "مضاف اليه" in r.L)
+
+    def at(self, s, i):
+        if self.head(s, i):
+            return self.say("naatLa" if s[i].adj or s[i].tan else "naatOrMudaf", i - 1)
+        return self.say("notMudaf") if self.head(s, i + 1) and "وهو مضاف" in s[i].L else None
+
+
+class NaatNisba(Qaida):
+    id = "naat-nisba"
+    cite = "فيحتاج إلى موصوف يخصص تلك الذات، إما هو أو متعلقه نحو: مررت برجل تميمي"
+    src = "radi_shafiya:2476"
+
+    @staticmethod
+    def head(s, i):
+        p, r = s[i - 1], s[i]
+        return bool(p and r and not p.stop and p.noun and not p.al and not p.enc and not p.act and "وهو مضاف" in p.L and r.noun and not r.al and not r.enc and not r.fused and not r.v
+                    and r.nis and "مضاف اليه" in r.L and not re.search("ه$|^فقط$", p.b))
+
+    def at(self, s, i):
+        return self.say("naatOrMudaf", i - 1) if self.head(s, i) else self.say("notMudaf") if self.head(s, i + 1) else None
+
+
+class WawMaiyya(Qaida):
+    id = "waw-maiyya"
+    cite = "أن يقع بعد المبتدأ واو هي نص في المعية نحو كل رجل وضيعته فكل مبتدأ وقوله وضيعته معطوف على كل والخبر محذوف"
+    src = "ibn_aqil:2414"
+
+    @staticmethod
+    def head(s, i):
+        a, b, c = s[i], s[i + 1], s[i + 2]
+        return bool(a and b and c and a.b == "كل" and s.start(i) and not a.stop and not b.stop and b.noun and not b.al and not b.enc and not b.fused and re.match("^و..+(ه|ها)$", c.b)
+                    and s.end(i + 2) and a.v in (None, "raf"))
+
+    def at(self, s, i):
+        return self.say("mubMaiyya", i + 2) if self.head(s, i) else self.say("atfMaiyya", i - 2) if self.head(s, i - 2) else None
+
+
+class TamyizNisba(Qaida):
+    id = "tamyiz-nisba"
+    cite = "والمبين إجمال النسبة: هو المسوق لبيان ما تعلق به العامل من فاعل أو مفعول نحو طاب زيد نفسا"
+    src = "ibn_aqil:6674"
+    VERBS = re.compile("^(طاب|اشتعل|تفقا|تصبب|حسن|كرم|ضاق|ازداد|امتلا)$")
+
+    def at(self, s, i):
+        r, p, v = s[i], s[i - 1], s[i - 2]
+        return self.say("tamyizNisba", i - 1) if (p and v and not p.stop and not v.stop and v.verb and not v.enc and self.VERBS.match(v.lem) and p.noun and "فاعل" in p.L and r.tan
+                                                  and not r.act and not ZAMAN.match(r.b) and re.search("مفعول به|حال", r.L)) else None
+
+
+class NaatNasb(Qaida):
+    id = "naat-nasb"
+    cite = "النعت يجب فيه أن يتبع ما قبله في إعرابه وتعريفه أو تنكيره"
+    src = "ibn_aqil:7776"
+
+    TERM = re.compile("^(فاعل|مفعول|مضاف|منصوب|مرفوع|مجرور)ا$")
+
+    def head(self, s, i):
+        r, p = s[i], s[i - 1]
+        return bool(r and p and not p.stop and p.tan and (r.tan or re.search("[^ا]ه$", r.b) and not r.al and not r.enc and not r.fused and r.v in (None, "nasb"))
+                    and not r.joined and not self.TERM.match(r.b) and (r.adj or r.fayl) and "مضاف اليه" in r.L)
+
+    def at(self, s, i):
+        return self.say("naat", i - 1) if self.head(s, i) else self.say("notMudaf") if self.head(s, i + 1) and "وهو مضاف" in s[i].L else None
+
+
+class NaatTa(Qaida):
+    id = "naat-ta"
+    cite = "فيطابق في التذكير والتأنيث والإفراد والتثنية والجمع"
+    src = "ibn_aqil:7780"
+
+    @staticmethod
+    def head(s, i):
+        p, r = s[i - 1], s[i]
+        ta = lambda x: x.noun and re.search("[^ا]ه$", x.b) and not x.al and not x.enc and not x.fused
+        return bool(p and r and not p.stop and ta(p) and ta(r) and not re.match("مع|ل?كل", p.b) and not re.match("^(ساعه|ليله|سنه|مره|برهه|مده)$", r.b) and not r.v and not r.joined and (r.adj or r.fayl) and "وهو مضاف" in p.L and "مضاف اليه" in r.L)
+
+    def at(self, s, i):
+        return self.say("naatOrMudaf", i - 1) if self.head(s, i) else self.say("notMudaf") if self.head(s, i + 1) else None
+
+
+class NasbLaIdafa(Qaida):
+    id = "nasb-la-idafa"
+    cite = "إذا أريد إضافة اسم إلى آخر حذف ما في المضاف من نون تلي الإعراب وهي نون التثنية أو نون الجمع وكذا ما ألحق بهما أو تنوين وجر المضاف إليه"
+    src = "ibn_aqil:6977"
+
+    def at(self, s, i):
+        r, x = s[i], s[i + 1]
+        if r.tan and re.search("مضاف اليه|مبتدا|فاعل", r.L):
+            dual = x and not r.stop and x.noun and (x.al or x.propn) and not x.fused and "مضاف اليه" not in r.L      # «غلاما زيد»: the dual less its nūn
+            dual = dual or x and not r.stop and x.noun and not r.v and "مضاف اليه" in x.L and not x.tan or r.b.startswith("ف")
+            if not dual and not re.search("مؤخر|مقدم", r.L) and not any(z.verb and f"فاعله «{r.b}»" in z.L for z in s.w):
+                return self.say("mansub")
+        return self.say("notMudaf") if r.noun and "وهو مضاف" in r.L and not r.stop and x and x.tan and "مضاف اليه" in x.L else None
+
+
+class ZarfMudaf(Qaida):
+    id = "zarf-mudaf"
+    cite = "نحو سرت يوم الجمعة أو بوصف نحو سرت يوما طويلا أو بعدد نحو سرت يومين"
+    src = "ibn_aqil:5804"
+
+    def at(self, s, i):
+        r, p = s[i], s[i - 1]
+        return self.say("mudafIlayh", i - 1) if (p and not p.stop and p.noun and not p.enc and not p.al and re.match("^[وف]?(يوم|ليله|شهر|عام|سنه|وقت|ساعه|صباح|مساء)$", p.b)
+                                                 and re.search("ظرف|مفعول فيه", p.L) and r.noun and r.al and not r.fused and not r.v and not re.search("مضاف اليه|نعت", r.L)
+                                                 and re.search("فاعل|مفعول به", r.L)) else None
+
+
+class ZarfHuna(Qaida):
+    id = "zarf-huna"
+    cite = "أمكث هنا أزمنا فهنا ظرف مكان وأزمنا ظرف زمان"
+    src = "ibn_aqil:5765"
+    KANA = re.compile("^[وف]?(كان|يكون|كانت|تكون|ليس|ليست)$")
+
+    @staticmethod
+    def huna(r):
+        return bool(r and re.match("^[وف]?(هنا|ههنا|هناك|هنالك)$", r.b) and not re.match("^[وف]?َ?هَن", r.w) and not r.verb and "ظرف" not in r.L)
+
+    def head(self, s, i):
+        x = s[i + 1]
+        return bool(self.huna(s[i]) and s.start(i) and not s[i].stop and x and x.noun and not x.fused and x.v not in ("jarr", "nasb") and not x.tan)
+
+    def at(self, s, i):
+        r, h, y, q = s[i], s[i + 1], s[i + 2], s[i - 2]
+        late = lambda z: z.noun and not z.fused and z.v != "nasb" and not z.tan
+        if h and y and self.KANA.match(r.b) and self.huna(h) and not h.stop and late(y) and "واسمها «" + h.b in r.L:
+            return self.say("kanaIsm", i + 2)
+        if q and self.huna(s[i - 1]) and self.KANA.match(q.b) and not q.stop and not s[i - 1].stop and late(r) and "اسم كان" not in r.L:
+            return self.say("ismKana", i - 2)
+        if self.head(s, i):
+            return self.say("hunaKhabar", i + 1)
+        if self.huna(r):
+            return self.say("huna")
+        return self.say("mubLate", i - 1) if i and self.head(s, i - 1) and re.search("خبر|بدل|نعت|مضاف اليه|فاعل|اسم كان", r.L) else None
+
+
 class NunIdafa(Qaida):
     id = "nun-idafa"
     cite = "إذا أريد إضافة اسم إلى آخر حذف ما في المضاف من نون تلي الإعراب وهي نون التثنية أو نون الجمع"
@@ -570,7 +982,9 @@ class Nahw374:
     """The rules in the page's order: the first that speaks of a word is its answer."""
 
     RULES = (TamyizMiqdar, Sir, BaZaida, HalSadda, JumlaAyn, HalMuqaddam, HalMudafIlayh, KamMumayyiz, KamMaful, FailMuakhkhar, WasfKhabar, WasfBare, Ishtighal, AyyMaful, AlMudaf,
-             ZarfDamir, BadalIshtimal, AdadMaful, ManIstifham, Tawkid, MafulThani, MafulSarih, NunIdafa)
+             ZarfDamir, BadalIshtimal, AdadMaful, ManIstifham, Tawkid, MafulThani, MafulSarih,
+             AlifNasb, ZarfZaman, MustathnaMuqaddam, BadalIlla, HalNakira, MaHijaziyya, TawkidNafs, BadalBaad, MunadaMudaf,
+             NaatMunada, AfalMudaf, NaatLa, NaatNisba, WawMaiyya, TamyizNisba, NaatNasb, NaatTa, NasbLaIdafa, ZarfMudaf, ZarfHuna, NunIdafa)
 
     def __init__(self) -> None:
         self.rules: List[Qaida] = [c() for c in self.RULES]

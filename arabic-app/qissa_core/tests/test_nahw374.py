@@ -10,7 +10,8 @@ from qissa_core.core_grammar.nahw.nahw374 import Nahw374, Word
 
 HERE = Path(__file__).parent
 SRC = HERE.parents[1] / "research/sources"
-BOOKS = {"ibn_aqil": "sharh-ibn-aqil-src.txt", "shudhur": "sharh-shudhur-al-dhahab-src.txt", "fawaid": "fawaid-diyaiyya-jami-src.txt", "kafiya": "al-kafiya-matn-shamela-src.txt"}
+BOOKS = {"ibn_aqil": "sharh-ibn-aqil-src.txt", "shudhur": "sharh-shudhur-al-dhahab-src.txt", "fawaid": "fawaid-diyaiyya-jami-src.txt", "kafiya": "al-kafiya-matn-shamela-src.txt",
+         "radi_shafiya": "sharh-al-shafiya-radi-src.txt"}
 
 #: the book's sentence → the offices the book gives, by the place of the word
 BOOK = {
@@ -30,6 +31,26 @@ BOOK = {
     "قفزان برا": {1: "tamyiz"},
     "كَمْ ضَرْبَةً ضَرَبْتَ": {0: "kamMutlaq"},
     "كم يوما سرت": {0: "kamZarf"},
+    "ضرب زيدا غلامه": {1: "maful", 2: "failOrBadal"},
+    "صمت دهرا": {1: "zarf"},
+    "أفطرت اليوم": {1: "zarf"},
+    "قام إلا زيدا القوم": {2: "mustathna", 3: "fail"},
+    "ما جاءني من أحد إلا زيد": {2: "minZaida", 3: "failMin", 5: "badalIlla"},
+    "فيها قائما رجل": {1: "halNakira", 2: "mubLateJ"},
+    "ما هذا بشرا": {0: "maHijaz", 1: "ismMaMahall", 2: "khabarMa"},
+    "ما زيد قائما": {0: "maHijaz", 1: "ismMa", 2: "khabarMa"},
+    "جاء الزيدان أنفسهما": {2: "tawkid"},
+    "أكلت الرغيف ثلثه": {1: "maful", 2: "badal"},
+    "يا عبد الله": {1: "munadaMudaf", 2: "mudafIlayh"},
+    "يا زيد الكريم": {2: "naatMunada"},
+    "أنت أفضل الناس رجلا": {1: "khabarMudaf", 2: "mudafIlayh", 3: "tamyizAfal"},
+    "لا رجل ظريف": {2: "naatOrMudaf"},
+    "مررت برجل تميمي": {2: "naatOrMudaf"},
+    "كل رجل وضيعته": {0: "mubMaiyya", 2: "atfMaiyya"},
+    "طاب زيد نفسا": {2: "tamyizNisba"},
+    "ضرب زيدا عمرو": {1: "maful", 2: "failLate"},
+    "زيدا مررت به": {0: "ishtighal"},
+    "امكث هنا أزمنا": {1: "huna"},
 }
 
 

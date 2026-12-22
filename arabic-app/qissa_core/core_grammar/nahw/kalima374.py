@@ -32,6 +32,7 @@ class Kalima:
     n1: str = ""
     nextNoun: bool = False
     known: bool = False         # the lexicon explains it as it was read
+    two: bool = False           # two people, or two nouns joined, before it in its clause
     nounA: str = ""             # less its alif, a noun of the lexicon: noun | propn
     nounY: bool = False         # less its yāʾ
     verbK: bool = False         # less «ني», a past verb of the lexicon
@@ -110,6 +111,35 @@ class Abawa(KalimaQaida):
         return {"k": "dualAb"} if x.bare and x.verb and re.match("^[أا](?:ب|خ)وا(?:ه|ها|ك|هم)$", x.b) else None
 
 
+class Sitta(KalimaQaida):
+    """«أبوك»: the wāw is the rafʿ of the six names, not a verb with an object."""
+
+    id, src = "sitta", "ibn_aqil:417"
+
+    def at(self, x):
+        return {"k": "ab"} if x.bare and x.verb and re.match("^[وف]?[أا](?:ب|خ)و(?:ه|ها|ك|هم|كم|نا)$", x.b) else None
+
+
+class Tanwin(KalimaQaida):
+    """«بنى بيتا»: inside its clause, with no two people before it, the alif is what the tanwīn of naṣb leaves, not the pronoun of two."""
+
+    id, src = "tanwin", "ibn_aqil:9595"
+
+    def at(self, x):
+        return {"k": "nounA"} if (x.bare and x.verb and not x.first and not x.enc and re.match("^[^وفيآ].*[^اوي]ا$", x.b) and x.nounA == "noun" and x.cell and x.cell[0] != "mudari"
+                                  and not x.two and not re.match("^(?:يا|لم|لن|لا|ما|ان|أن|قد|إذا|اذا|الذين|ثم|و)$", x.p1)) else None
+
+
+class Wahda(KalimaQaida):
+    """«اجتهد وحدك»: after its clause has begun, «وحد» with a pronoun is the ḥāl «alone», not «he made one»."""
+
+    id, src = "wahda", "ibn_aqil:6301"
+
+    def at(self, x):
+        return {"k": "wahda"} if (x.bare and not x.first and (x.verb or x.noun) and re.match("^وحد(?:ه|ها|هم|هما|ك|كم|كما|ي|نا)$", x.b)
+                                  and not re.match("^(?:قد|لقد|لم|لن|لا|ما|الذي|من|ثم|ان|أن|نسيج|جحيش|عيير)$", x.p1)) else None
+
+
 class Hal(KalimaQaida):
     id, src = "hal", "ibn_aqil:6235"
 
@@ -141,7 +171,7 @@ class Fard(KalimaQaida):
 
 
 class Kalima374:
-    RULES = (Niswa, Jaani, Wiqaya, Kam, Alam, Adad, Abawa, Hal, Bihasb, Man, Fard)
+    RULES = (Niswa, Jaani, Wiqaya, Kam, Alam, Adad, Abawa, Sitta, Tanwin, Wahda, Hal, Bihasb, Man, Fard)
 
     def __init__(self) -> None:
         self.rules: List[KalimaQaida] = [c() for c in self.RULES]
