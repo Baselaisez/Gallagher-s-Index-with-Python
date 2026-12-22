@@ -22899,3 +22899,57 @@ kāna lines) left the iʿrāb model stale (rows 85,811 → 85,805: «فاعل» 
   **The near-whole suite** (`SMOKE_ONLY='^(?!v369-vowel|v371-R roles|v372-H roles)' … smoke_shards.py`, one hold of the lock; shards 943 s, speed pass 528 s): **731 checks,
   731 PASS, 0 FAIL**; the three «ran in no process» are the locked checks the pattern leaves out. v327 kāna (e9410239), v332, v368-V and the figure model → PASS; every
   speed check PASS (v367 A/B against 83abe63e: clickPaint ×1.02, first ×1.07, firstWorst ×1.04; v358 unit ×1.10; v362 ×0.67–1.00).
+
+## v373-RULE — one extractor for every grammar book; what its probes found, closed in the engines (2026-12-22)
+
+The owner (2026-12-22): «qawaid and grammar, rules extractor from sources. Feedings go on.» Until now each book had its own hand-built ledger tool. Worktree `q-rule373`
+(tmp/rule373), scratch `…/scratchpad/rule373/`. By rule only, no model anywhere; no locked file opened (the locked ḥadīth test is asked by hash).
+
+**1 · `qissa_core/rule_extractor/`** — a source → structured rule records → the shelf's ledgers → the engines' answers to the book's own examples → a ledger and a work order.
+- **One command for a new source:** `python3 -m qissa_core.rule_extractor feed --book ID --source research/sources/X.txt --title "…" --write` (NODE_PATH / CHROMIUM_PATH for the page).
+  `records` = the records alone (no browser); `evaluate` = recall against the hand ledgers; `order --book A --book B` = `research/rule-extractor/work-order.md`. A line in
+  `qissa_core/data/rule_feeds.json` is needed only where a file holds more than the author's text, or to measure against a ledger.
+- **The parts, one class each:** `sources.py` (a `Reader` per file shape: Shamela pages, our paged lines, bracket pages, plain; editors' notes left out, a sentence joined over a page),
+  `statements.py` (`StatementCutter`: the author's stops, and in an e-text that writes none the words that open a statement), `recognisers.py` (Examples, Shawahid, Origins «أصله»,
+  Rulings, Conditions, Exceptions, Schools, Reasons, Definitions, Lists, Named «فزيد مبتدأ», Term, Judge — asked in that order; a new finding is a new class), `cues.py` (the words, tables
+  only), `vocabulary.py` (`qissa_core/data/rule_vocab.json`, 114 concepts, + the 218 terms and `istilah372.json`), `shawahid.py` (the Qurʾān by `iarab372_common.quran`), `turkish.py`,
+  `match.py`, `probes.py`, `feed.py`. Every Arabic field is CUT from the received text through `text.Folded`, never retyped. What no recogniser takes apart is `raw` with `why_raw`.
+- **The record:** line, page, section, `ar`, kind + kinds, term (and how it was found: subject · first · section), topics, rulings (with a denial), conditions, exceptions, `only` («لا … إلا» is a
+  restriction, not an exception), reasons, schools, items, examples, shawahid (with sūra:āya), origins, named.
+
+**2 · Measured against the hand ledgers** (`research/rule-extractor/evaluation-frozen.json`; tuned on Shudhūr and Marāḥ, the cues frozen at 18a024d8, the other two then read once). An entry is FOUND
+when rule records — never raw ones — hold ≥ 60 % of its words in one place. Precision: 100 random records a book, read by me, not by a teacher.
+
+| book | role | statements → rules | recall | in ONE record | precision |
+|---|---|---|---|---|---|
+| Shudhūr + its Sharḥ | tuned | 2,264 → 1,538 | 200 / 234 = 85.5 % | 73.5 % | 77 % |
+| Marāḥ al-Arwāḥ | tuned | 691 → 510 | 510 / 664 = 76.8 % | 73.2 % | 95 % |
+| Sharḥ Ibn ʿAqīl | held out | 3,444 → 2,680 | **744 / 806 = 92.3 %** | 66.7 % | **92 %** |
+| Iẓhār | held out | 379 → 329 | **133 / 163 = 81.6 %** | 44.2 % | **94 %** |
+
+- Read it honestly: Ibn ʿAqīl's ledger was itself cut by ruling words, so its entries are easy to find; Marāḥ's holds paradigm lines and arguments that are no rules; Shudhūr's 77 % is the
+  unpunctuated e-text, where the author's iʿrāb of a verse looks like a ruling; the Iẓhār's low «one record» is its long sentences cut into pieces. The TERM of a record is the weakest field (not measured).
+  After the freeze only the vocabulary (two misread words), the example cut and the probe filters changed: recall is the same to the entry (`tests/test_rule_extractor.py` holds it as a floor).
+
+**3 · The probes** (`probes.py`, run by `tools/ledger/rule_prove.js` through the old runners' own code): «office» (the book names the word's office), «ilal» (X أصله Y), «tasgir» / «nisba» (a word and its form
+side by side in those chapters), «bab» (a ruling's example, weak). A verse is never a probe; nor an āya of a dev, retired or vowel-locked sūra. On the first 795 probes of five books the page answered 304,
+after this round 321 (taṣghīr 16 → 29 of 60, nisba 23 → 24 of 43, iʿlāl 12 → 15 of 59, the iʿrāb ones unchanged: the books' text is typed bare, and the two iʿrāb rules need the vowels). About half of the failing «bab» probes are the example's fault, not the engine's: `order-head.md` is the
+part read by hand, fourteen items, and is what the next engine round should take.
+
+**4 · Closed in the engines** (each with its book line, controls, an off-switch):
+- **`SaghirNasab373`** (reader.html after IsmEngine; twin `core_grammar/sarf/saghir_nasab.py`) — 25 rule rows of Ibn ʿAqīl's two chapters (l. 9410–9590) and al-Raḍī. IsmEngine knew the Muġnī notes' few
+  rules, refused elsewhere saying «the shelf's book gives no rule» — the shelf holds both chapters — and past four letters wrote words no one says: مُنْطَلِق → «مُنَيْطِل», مُقَاتِل → «مُقَيْاِت», bare صحراء →
+  «صُحَيْرِيء», طَوِيلَة → «طَوَلِيّ», إِكْرَام → «إُكَيْرِيم». Now مُطَيْلِق, مُقَيْتِل, صُحَيْرَاء, طَوِيلِيّ, أُكَيْرِيم; the manqūṣ, the long maqṣūr, شَافِعِيّ, بِنْت, صِفَة get their nisba; where the letters do not
+  settle which augment falls it REFUSES and says why. Over the glossaries' 5,919 nouns and 5,538 bare spellings (scratch `lemdiff.txt`, read by sample): 286 + 260 diminutives re-made by «the mīm stays», 1,304
+  impossible or unsettled forms now refused, 403 nisbas given that were refused. The word card, the Ism lab and gTasgir read it. Twin: 11,512 words × 2, 0 differ.
+- **`IlalEngine`** (typed origins): سَيْوِدٌ → سَيِّدٌ — `qalb-waw-ya` stated «one of the two quiescent» and did only the wāw-first half (page and `rules.QalbWawYa`; `offYw373`); أَدْلُوٌ → أَدْلٍ (`qalb-waw-adl`,
+  Marāḥ L137; `offAdl373`). Of the shelf's 31,272 words two change, the books' own أَدْلُوٌ and كَيْوَنُونَةٌ; sarfAudit 0 bad; 20,000 read0 answers equal.
+- **`Nahw373`** (twin `core_grammar/nahw/nahw373.py`): «لَيْسَ قَائِمٌ الزَّيْدَانِ», «غَيْرُ قَائِمٍ الزَّيْدَانِ», «كَيْفَ جَالِسٌ الْعَمْرَانِ» — the waṣf's doer in the khabar's place (l. 1787), was khabar; «وَإِنْ أَحَدٌ … اسْتَجَارَكَ» — the
+  doer of a dropped verb (l. 4684), was mubtadaʾ. Rare: no shelf sentence of the 794 with such an opener moves.
+
+**5 · Fed:** al-Raḍī's Sharḥ al-Shāfiya (`coverage_radi_shafiya.json`: 5,156 statements, 4,166 rules, 4,081 in no other ledger — «new» means unmatched, not missing; 50 records read, 45 rules) and the Turkish
+Kāfiya digest (`coverage_kafiya_digest_tr.json`: 305 → 171). COVERAGE rows 41 and 30. A raw row keeps its place and its reason; its text is the source's.
+
+@@GATE@@
+- **For the next agent.** An engine that says «our books have no rule for this» should be asked again after each feeding: the refusal was true in v333 and false since Ibn ʿAqīl landed in v352. And a rule whose Arabic says
+  more than its code does (`qalb-waw-ya`) is found by the book's example, not by its own tests.

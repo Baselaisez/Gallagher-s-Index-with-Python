@@ -141,6 +141,9 @@ def work_order_md(feeds: List[SourceFeed], top: int = 6) -> str:
     """The ranked list as a page to read."""
     out = ["# The engines' work order — from the books' own examples (v373-RULE)", "",
            "Written by `python3 -m qissa_core.rule_extractor order`. Every line is a rule family (a concept of the books × a kind of question): the engine that answers for it, how many of the books' own examples it answers and how many it fails, and the failures with the source line. ṣarf first, then iʿrāb; inside a science by weight (3 a probe where the book itself names the word's office, the origin or the form · 1 a pair read off its shape · ½ a ruling's example with no word named: read those before believing them — the example may illustrate something else).", ""]
+    head = ROOT / "research/rule-extractor/order-head.md"      # the failures read by hand, kept when the list is made again
+    if head.exists():
+        out += [head.read_text(encoding="utf-8").rstrip(), "", "## The machine's list", ""]
     fams: Dict[Tuple[str, str], Dict[str, Any]] = {}
     for f in feeds:
         for x in f.work_order():
