@@ -19,7 +19,7 @@ the exact reading stays BadiEngine's. More framed sentences are the remedy, not 
 three sentences out of two hundred was learned as «never» (recall 2.6%); the square root and the cap keep the rare kinds from
 being inflated into false alarms.
 """
-import hashlib, json, math, pathlib, random, sys
+import hashlib, json, math, pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
 SRC = pathlib.Path(ARGS[0]) if ARGS else ROOT / "content/models/figure_feats.json"
@@ -62,7 +62,12 @@ def main():
     if "--sig" in sys.argv:
         print(json.dumps(sig)); return
     pos = [r for r in rows if r["labels"]]; neg = [r for r in rows if not r["labels"]]
-    random.seed(11); random.shuffle(neg); neg = neg[: max(len(pos) * 3, 60)]
+    # (v372-INT2) the negatives are the unframed sentences FIRST by the hash of their own key (story:chapter:sentence), not the first of a seeded
+    # shuffle of the shelf's list: a shuffle re-deals every place when one sentence is added anywhere (131 sentences of eight new stories changed
+    # 286 of the 309), so a content wave with no figure in it moved the held-out score (24 → 21 of 103). Keyed on its own identity a sentence
+    # stays in or out whatever else the shelf holds; a new sentence enters only by ranking in (6 of 309 for those 131). The same uniform
+    # sample, the same size (three per positive); the held-out positives are not touched.
+    neg = sorted(neg, key=lambda r: hashlib.sha1(f"{r['story']}:{r['ch']}:{r['sen']}".encode("utf-8")).hexdigest())[: max(len(pos) * 3, 60)]
     data = pos + neg
     chapters = sorted({(r["story"], r["ch"]) for r in pos})
     hit3 = 0; n3 = 0; tp = fp = fn = 0; base3 = 0
@@ -90,7 +95,7 @@ def main():
              "weights": {k: {a: round(v, 4) for a, v in W[k].items() if abs(v) > 1e-4} for k in kinds},
              "trainedOn": len(data), "corpus": sig, "positives": len(pos), "negatives": len(neg), "counts": counts,
              "heldOut": {"byChapter": len(chapters), "n": n3, "top3": round(100 * hit3 / n3, 1) if n3 else 0.0, "majorityTop3": round(100 * base3 / n3, 1) if n3 else 0.0, "precision": round(100 * prec, 1), "recall": round(100 * rec, 1), "f1": round(100 * f1, 1)},
-             "note": "one-vs-rest logistic regression over surface features, positives weighted sqrt(neg/pos) capped at 6; held out by chapter; a shortlist, never a rule"}
+             "note": "one-vs-rest logistic regression over surface features, positives weighted sqrt(neg/pos) capped at 6; negatives three per positive, first by the hash of their key; held out by chapter; a shortlist, never a rule"}
     text = json.dumps(model, ensure_ascii=False, indent=1); out = ROOT / "content/models/figure_model.json"
     if "--check" in sys.argv:
         was = out.read_text(encoding="utf-8") if out.exists() else ""
