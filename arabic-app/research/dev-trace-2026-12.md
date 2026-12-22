@@ -1678,3 +1678,212 @@ Pages run 47385588029 succeeded: v370 is live. CI is green on `0d33210` and `108
 
 **The owner said:** «Stop checking this week is ok»
 - The scheduled trace (trig_01D7fvjYBGFo7NTv9eqvcRX1) is disabled, not deleted; it is switched on again when work resumes. Nothing has changed since the closing entry of 12:10; nothing is running.
+
+## 2026-12-21 10:50 UTC — the week of 21 December starts: the owner's ibare rulings in; six agents started; the trace switched back on
+
+**The owner said (2026-12-17, about the other assistant's analysis):** «What we have this week? Analyse this prompt of mine and tell what worthy to apply. Do not start developing untill I tell this week». Answered: each code claim checked on the server (CI checks 3 of 136 packages; `ft_train.py`'s fixed base name, missing scaler / RNG state, scheduler step on an empty batch; `lamiyya.py`'s `\Z`; uncalibrated checker; case labels unused; whole-word vowelling about 70 % on typed sentences — all true); overstated: long sentences are already windowed; reader.html's 97 MB is the source, users load a 0.5 MB core; the «tutor LLM» deferred.
+**(2026-12-17)** «Brainstorm for better and what to do what to improve. And look whether Fable 5.2 is sufficient as orchestrator or Opus 5.5 is sufficient for all developing.» Answered: Opus 5.5 high as the default for agents; Fable for at most 2–3 of the hardest a week; the orchestrator on Fable while its budget allows, Opus as the fallback.
+**(2026-12-21, with the ibare ruling sheet)** «Ok keep on where you left and what you recommend with what I gave you above. Also keep developing fine-tune and our own Arabic Teaching and qawaid engines and LLMs. Take more sentences from classical books Mushkil al-I'rab I'rab al-Qur'an I'rab Salasin Sure min Al-Qur'an (of Ibn Khaluyah) or detailed I'rab analysis of Sharhs and Hasiyahs of Fiqh Kalam and Tafsir books Hadith books create more training and test data and give me codes and projects for Colab and keep on for better fine-tuning. Also the others tasks and optimisation. Also let you know I am buying a website host for Qissa I want to launch it as web app»
+
+**The machine changed** (2026-12-17): a new container. Everything pushed is here (`3b46d60`); the scratch folders, the old worktrees, the owner-review folder, the CPU model weights and the trace script were lost. The owner holds his sheets and his Colab model in Drive. The trace script was rewritten (`<scratchpad>/trace/push_trace.sh`); it goes into the repository this week. The session runs on Opus 5.5 since 2026-12-11.
+
+**The owner's ibare rulings:** 31 of 91 rows filled, in Turkish. Blank = the current gold stays (the sheet's own rule). Five general groups were left blank. One ruling set conflicts with itself (059#7 «يحرما»: vowel, bāb and form) and goes back to him.
+
+**Started (worktrees /home/user/q-*, branches tmp/*372, scratch <scratchpad>/<name>/; heavy runs serialised by one lock):**
+- **RUL** (Opus high): the rulings into the gold with a reusable tool (`tools/owner_rulings_apply.py`); statuses either / misprint / to clarify / unruled; set ibare re-scored.
+- **DATA** (Fable): training, dev and a NEW LOCKED ḥadīth test set from the classical iʿrāb books — Ibn Khālawayh, Makkī, al-Naḥḥās, al-ʿUkbarī (Tibyān; Iʿrāb al-ḥadīth), al-Suyūṭī (ʿUqūd al-zabarjad), Ibn Mālik (Shawāhid al-tawḍīḥ); a ḥāshiya pilot. LLM-assisted extraction allowed through the API with the owner's key, capped at 40 USD, every label carrying the book's phrase.
+- **FT** (Opus high): the model's round 2 — the four bugs, case and internal-vowel heads, calibration, a role threshold, 3 seeds × 6 epochs, distillation to a ≤ 30 MB student, an onnxruntime-web trial outside the app, the Colab project for the owner.
+- **ENG** (Fable): `DabtEngine.decide` made idempotent (one decision per sentence) and its Python twin; the women's nūn; «فليتوكل»; the ten judged engine errors; the case twin's 79 sign readings; the sharded suite minus the locked checks before reporting.
+- **OPS** (Opus high): CI validates every package; the Shudhūr package's 25 errors (derived layer only); `lamiyya.py`; trace and merge tools into the repository; the web launch kit (bundle, Apache / Nginx config, CSP, an SFTP deploy workflow with secrets, an offline proof, a guide in Turkish and English).
+- **LLM** (Opus high): the iʿrāb-line LLM track — a licence survey of open Arabic models, an SFT dataset from the 100,000 authored iʿrāb lines split by story, an evaluator built on the app's own line readers, a QLoRA Colab notebook; generation at authoring time with the hoca's review only.
+
+**Waiting on people:** the rulings on kanal (69), kanal3 (128) and kanal2's sheet; confirmation of the five blank general groups and 059#7; fresh test records from the owner; the host type and SFTP details (as repository secrets); «سَفِهَ» / «فَسَقَ»; the twenty covers; `siyar-kisa-abi-hanifa`'s level; glossary entries; rights (Ḥayāt, Fawāʾid); the al-maktaba.org title; the hoca lists.
+## 2026-12-21 12:15 UTC — round-2 Colab project sent; two more agents for last week's leftovers
+
+**The owner said:** «Ok you can keep on for what story and resource and OOP building and speed optimisation left from last week. After thoose done you can stop until I sent you the CoLab results»
+
+- Sent to the owner: `train_v2.ipynb`, `distill.ipynb`, `export_onnx.ipynb`, the README (TR / EN) and `qissa_ft_bundle_v372.zip` (2.9 MB, sha256 f55492b6…; shelf 7,837, quran-roles 3,497, owner 289; dev rows 4,187; no test). It carries the ibare rulings. It does not carry the kanal3 second check (that file was lost with the old container) or the classical-book data (DATA is still running).
+- `44d322cd` (local): the rebuilt split and leakage report. The record split is unchanged; ibare train endings 1,447 → 1,460; the second-check section is gone from `ft_split.json` until the kanal3 sheet is re-ruled.
+- Started **v372-STO** (Opus high; `/home/user/q-sto`, tmp/sto372): the nine imported spans left of v371-A's 29, then al-Nadwī chapters 129–131 (Faṣl 3).
+- Started **v372-OOP** (Opus high; `/home/user/q-oop`, tmp/oop372): the next batch of Python twins (DabtEngine and ENG's files excluded), then speed with identical output: the review note's jump, the v362 jump's margin (64 / 65), the door timings. No budget is raised.
+- Still running: DATA and ENG.
+- Plan: merge the four, run the whole suite, push. Then stop until the owner sends the Colab results.
+## 2026-12-21 12:22 UTC — scheduled trace: DATA one commit further; STO and OOP just started
+
+**Running:**
+- **DATA** (/home/user/q-data, tmp/data372). New commit `5a4b827a`: «v372-DATA: open hadith files rebuilt with the final reader (0 windows shared with the locked set), Makki and Tibyan sources, the Quran builder's class gate».
+- **ENG** (/home/user/q-eng, tmp/eng372). Still at `165eb87f` (in progress); no new commit since 12:15.
+- **STO** (/home/user/q-sto, tmp/sto372). Started at 12:15; no commit yet.
+- **OOP** (/home/user/q-oop, tmp/oop372). Started at 12:15; no commit yet.
+
+**Landed / failed:** nothing merged or pushed since 12:15. No failure reported.
+**Owner:** nothing new since the 12:15 entry.
+**Waiting on people:** as listed in the 10:50 and 12:15 entries.
+## 2026-12-21 14:22 UTC — scheduled trace: DATA merged; API key refused; QWD started; hosting bought; owner wants the code kept private
+
+**Landed (local, NOT pushed):**
+- `96cf4d1d` — merge of tmp/data372 (DATA, Fable). Classical iʿrāb corpora: Qurʾān 895 / 147 / 153 labelled words (train / dev / retired) from four books; ḥadīth train 454 items / 591 words, dev 45 / 52; the new locked ḥadīth test `locked_hadith372.jsonl` (67 items, written once, never read; check «v372-H roles», coverage still to be pinned at its first read); `content/rules/iarab_terms.json` (218 terms). DATA's hand check: 8 wrong of 100 labels. One conflict in `ft_data.py`, resolved: the two new sources go through the strict wall, and the locked-window test is kept.
+- `ab6d500c` — the model data rebuilt on the merged tree: 12,592 training rows (iarab-quran 515, iarab-hadith 454), RESULT CLEAN. A re-run Colab bundle (3.0 MB) was built at `<scratchpad>/send/ft2b/`. Not sent yet, so as not to disturb a run the owner may have started.
+- `a0edc0cd` — CI no longer runs the whole suite on pushes that touch only `arabic-app/research/**` or `*.md`.
+- Quick gate on the merged tree: OK.
+
+**FAILED / refused:**
+- **The owner's API key (`QISSA_ANTHROPIC_API_KEY`) is refused**: 401 «invalid x-api-key», on DATA's two tries and on my own GET /v1/models. The key is well formed (length and prefix; not printed). DATA's LLM extraction did not run; 0 USD spent; every label is rule-read. The owner has been told to issue a new key.
+- DATA's rule reader on the owner's sharḥ / ḥāshiya pointer pages found only 12 statements in 160 pages (at least one wrong). Those books need the LLM path or his gold.
+
+**Running:**
+- **ENG** (/home/user/q-eng): `71559c4b` (in progress) — DabtEngine.decide gives one answer and leaves the rows as before; six sign readings; the twin on the final contract.
+- **STO** (/home/user/q-sto): al-Nadwī chapters 129–131 at `80787cef`; author records fixed `67cd4b15`; audit deltas judged `19f70770` (imports +19: 17 E, 2 L).
+- **OOP** (/home/user/q-oop): round 5 of twins — the reading gates and the transitivity ledger (`b15ff087`).
+- **QWD** (Opus high; /home/user/q-qwd, tmp/qwd372, from `96cf4d1d`, started about 13:00): the grammarians' terms into the engines; rules from the classical statements; Atölye and game surfaces for them. No commit yet.
+
+**The owner said:**
+- «Ok keep going, push when all done. New stories making app faster, games and atölye improvements, extracting qawaid rules and models from sources and OOP optimisation. Thoose can go on.» — QWD was started.
+- He bought cPanel hosting at Turhost; qissapp.com is registered there with the right NS. Advised: «NS Güncelle ve Kullan», no transfer, and no Acronis backup (the repository is the backup). He was given the FTP-account and GitHub-secret steps in Turkish. The Sectigo SSL is being installed; cPanel shows a self-signed placeholder for now.
+- «I want not to disclose details of our code and development-improvement. Stealing of our development and idea has to be avoided.» — Advised: make the repository private (only he can do this). Code shipped to devices cannot be hidden, but it can be minified, with dev files kept off the site and an all-rights-reserved notice added. He was asked whether to do these three before the first upload. Note: this reverses the earlier «the repository stays public»; it is his to decide.
+
+**Waiting on people:** a new API key; the GitHub secrets (and whether the plan has SSH); the minify / notice answer; the earlier list (kanal sheets, the irab-300 focused sheet, 059#7, Colab results).
+## 2026-12-21 16:22 UTC — scheduled trace: five agents running, each with new commits; SEC started; nothing merged or pushed since 14:22
+
+**Running (all Opus high; nothing reported yet):**
+- **ENG** (/home/user/q-eng, tmp/eng372): `74e6f908` the twin inventory's round 5 (the decision's contract and kāna's gate; one reading's body not ported); `6b4c836a` the refit chain after the last engine edit (figure_feats.json moved 8 rows; every other model unchanged).
+- **STO** (/home/user/q-sto, tmp/sto372): `df7a484d` the refit chain over the new corpus — irab_model 2,515 weights over 85,811 rows, 145 texts, held-out 65.534 / 80.704; bāb 843 roots, ten shuffles 61.92 ± 0.66, top-2 83.05; figure top-3 20.4 %; the Lāmiyya probe lam:L286#3 (ه م م) went from silent to pass.
+- **OOP** (/home/user/q-oop, tmp/oop372): still at `b15ff087` (round 5 of twins); no new commit since 14:22.
+- **QWD** (/home/user/q-qwd, tmp/qwd372): `f9b9a0f5` the grammarians' vocabulary as a lexicon class (Istilah372) and two rules from the classical statements (Qawaid372); `358daf81` the page's record for the two twins.
+- **SEC** (/home/user/q-sec, tmp/sec372; started about 15:00 at the owner's «do it as how you recommend»): `53660d32` the hosted code ships minified (terser before the content hash, on by default in build_site.sh, site checked for dev files); `7d540ca5` the rights notice (LICENSE all rights reserved, third-party parts named, package.json UNLICENSED, About and privacy page in tr and en). The minified/unminified parity proof is still to come.
+
+**Landed / failed:** nothing merged or pushed since 14:22. No failure reported. The API key is still refused (401) as of the last check; no LLM call was made.
+
+**The owner said (since 14:22):**
+- On privacy: he switched the repository to private and back to public, «It is ok because downloading the app is itself reversable … After we have finished and we can tell that "This is the Qissa! No further development needed" than we can change to public.» He says he set all the GitHub secrets.
+- He has SSH; he will add `qissa-deploy.yml` to the main branch himself («I'll do it by mywself»). Advised: FTPS with the restricted account; dry run first.
+- «Tamam, ajanlar bitince haber ver and do it as how you recommend» — SEC was started for the minify and the rights notice; he is told when all agents are done and pushed.
+
+**Checked:** the repository reads as PUBLIC; `gh api` cannot read Actions secrets through the proxy (403), and a dispatch returns 404 because the deploy workflow is on no server branch yet.
+
+**Plan:** as each agent reports, merge it in /home/user/Gallagher-s-Index-with-Python; then the whole suite on the merged tree (the first read of «v372-H roles» pins its coverage), fixes, push, and tell the owner.
+**Waiting on people:** a working API key (the env var takes effect only after a session restart); Colab results; the kanal sheets; the irab-300 focused sheet; 059#7.
+## 2026-12-21 18:22 UTC — scheduled trace: ENG merged; OOP reported and its merge clashed (two NasikhGate twins), reconciliation started; SEC's proof committed
+
+**Landed (local, NOT pushed):**
+- `24b30646` — merge of tmp/eng372 (ENG reported). `DabtEngine.decide` gives one answer per sentence (its first reading; rows advance as before; switch `off372`). The typed sentence is ×0.94 faster (median of six pairs), not the ×0.62 hoped for: that figure belonged to a memo that changes what is shown. Also: the women's nūn kept in naṣb/jazm; «فليتوكل» read as the lām of command; five «مَا» rules, four complete kāna; «هَاتِهَا». Pins: «مَا» 60 → 55 / 1,057; kāna 60 / 1,189 → 56 / 1,185; ism fiʿl 3 / 46 → 2 / 45. Sign readings: 6 of 79 closed; ENG judged 73 not to be sign errors. Python twin: the decision's contract and NasikhGate (1,018 sentences, 6,108 calls, 0 disagreements); the body of one reading is not ported. ENG's sharded suite: 728 of 728 checks that ran pass. The quick gate on the merged tree: OK.
+- **Found by ENG:** `tools/jumla_equal.js` had been comparing «[object Object]» strings, so v371-T's «0 differ» proved nothing. With real comparison, 299 of 600 differ between stepped and one-shot on the base page too. Not yet known whether that is the tool's wait or the page.
+- **Open failure:** `release.py --check` stops at «validate shudhur-al-dhahab» (25 errors). OOP's suite shows the matching failure «v365-A — Shudhūr chapters 8–69 … chapter 16 / 20 / 34 / 45 changed (4)». Both come from the earlier re-derivation `ffcf5473`, not from this round. To be settled before the push.
+
+**OOP reported (tmp/oop372; `b15ff087`, `adbffcc8`):** seven reading gates twinned; on 16,450 sentences 2,428,510 answers differ 0 times. LazimEngine's ledger matches: 1,972 verbs. Classes with no twin: 95 → 89 of 113. Speed: the review note's jump 113.5 → 37 ms (median); the v362 jump 50 → 46.5 ms (ceiling 65); the door unchanged. OOP's suite: 725 checks ran, 724 pass; the one failure is the Shudhūr one above. **Merge into main clashed:** ENG and OOP each wrote `nahw/nasikh.py` with different APIs, and only ENG's has the new tamm372 rule. The merge was aborted. An Opus agent is reconciling them in /home/user/q-oop (merging main into tmp/oop372, one class, both parity tools at 0, the touched smoke checks).
+
+**Running:**
+- **STO** (/home/user/q-sto): at `df7a484d` (refit chain over the new corpus); no new commit since 16:22.
+- **QWD** (/home/user/q-qwd): at `358daf81`; no new commit since 16:22.
+- **SEC** (/home/user/q-sec): `1cb23a65` the proof — minify_parity.js (plain vs minified site, with a control load), a smoke check, the site check made portable. Not reported yet.
+- **NasikhGate reconciliation** (/home/user/q-oop).
+
+**The owner said:** «How many tasks has left?» — answered: five agents, then merge, suite and push. «Ok do not add any other tasks you can do all of them with opus 5.5» — decided: no new tasks; all remaining work (merges, fixes, the suite, the push) on Opus 5.5, none on Fable.
+**Waiting on people:** a working API key; Colab results; the kanal sheets; the irab-300 focused sheet; 059#7.
+## 2026-12-21 20:22 UTC — scheduled trace: every agent has reported and all are merged locally; the integration agent is on the near-whole suite
+
+**Landed (local, NOT pushed), in the main checkout:**
+- `afddc848` — merge of tmp/sec372 (SEC reported). The hosted `app-<hash>.js` ships minified (terser 5.51.4, no top-level mangling, class and function names kept): 7,313,441 → 4,751,102 B (−35 %; Brotli 1.70 → 1.13 MB). Parity, plain against minified site: 696 of 696 outputs equal, 0 page errors; web_launch_test 14 of 14 on the minified site. LICENSE (all rights reserved) at the root and in arabic-app/; package.json UNLICENSED; the rights line in About and the privacy page, in tr and en. The site holds 42 files, all the app's own; the build fails on anything else. The APK path is still unminified; it would need the terser step in qissa-android.yml.
+- `816c788d` — merge of tmp/qwd372 (QWD reported). Istilah372: 30 term words added in `content/rules/istilah372.json`; 20 safe keys enter the noun index. On the owner's 255 TRAIN passages, words no lexicon knows went 559 → 394 of 7,634 (7.32 → 5.16 %); vowelling is unchanged at 84.93 / 92.52 %, deliberately. Feeding every head brought unknowns to 327 but vowelling fell to 84.53 % and moved two pins, so the pass was narrowed. Five heads are held out because of decide defects (مُبْتَدَأ، مَحْذُوف، مَنْصُوب، ثَانٍ، مَاضٍ). Qawaid372 adds two «مَنْ» rules from the classical statements: roles_dev vowelled 3,338 → 3,339; every other open-set number is unchanged; nothing newly certain-and-wrong.
+- `9e7222b3` — «v365-A» re-pinned for Shudhūr chapters 16, 20, 34 and 45 to ffcf5473's re-derived bare layer. Each old pin was the file's hash just before ffcf5473; text, vowels and iʿrāb are unchanged.
+- `41aa14ba` — merge of tmp/sto372 (STO reported). Eight Ṭabaqāt / Siyar stories: 118 sentences, 1,296 tokens, 72 new keys. Al-Nadwī chapters 129–131 add 13 sentences and 169 tokens; the Sīra package is now 31 chapters, 182 sentences, 2,879 tokens. `siyar-abu-hanifa-yatruku-al-kalam` is left out (divorce and intimacy fiqh; the span cannot be cut). STO's suite on its own base, without ENG's fixes: 703 of 724 pass. 16 rate pins were pushed past their limits by the new content (e.g. «مَا» 69 / 1,077 against 60 / 1,057; DabtEngine endings 384 / 101,653 against 373 / 100,187; the figure model's held-out top-3 20.4 % under its floor). STO loosened no pin.
+- `9452feee` — merge of tmp/oop372, first reconciled with ENG by a separate Opus agent (`c2fa3e9d`): one `NasikhGate` with ENG's tamm372 frames; ENG's callers moved to plain rows. `decide_agree`: 8,139 sentences, 0 differ. `gates_agree372`: 16,450 sentences, 2,428,498 answers, 0 differ. 121 unit tests OK.
+
+**FAILED / open:**
+- OOP's new review-note sub-check in «v362 — the windowed chapter render» fails on marah-al-arwah, the review note to ch. 39: 366 sentences drawn after the window settles, against 100 before. It fails on OOP's own head too, so OOP's «46 of 46» claim was wrong.
+- After the last merge the quick gate failed one unit test (TestTransitivity: جَاءَ 352 → 354), because STO's new stories grew the shelf's ledger. The integration agent has since re-recorded the fixture.
+- SEC confirmed ENG's finding that `jumla_equal.js` had compared «[object Object]» strings. It is already fixed in ENG's merge.
+
+**Running:** **v372-INT** (Opus high; /home/user/q-int, tmp/int372, scratch `<scratchpad>/int/`). `47fa2954` the page fixtures re-recorded (134 unit tests OK); `8ca4ab5a` the refit chain on the merged corpus: irab 2,515 weights over 85,811 rows, held-out 65.534 / 80.704; bāb 843 roots 62.24 ± 0.74; figures top-3 20.4 %; drills 9,217 rows. A second refit pass was byte-identical and every `--check` passed. The near-whole suite started at 20:22. The rule: failing pins are fixed by engine fixes or left failing and reported, never loosened.
+
+**The owner said:** nothing new since 18:22.
+**Waiting on people:** for the owner, STO's content questions: the left-out span; three stories flagged (a child's death, a curse over an unborn child, praise of martyrdom); five levels moved; the al-usul-al-munifa «الْمِسْكِينَ» line; the covers. Also a working API key; Colab results; the kanal sheets; the irab-300 focused sheet; 059#7.
+## 2026-12-21 22:22 UTC — scheduled trace: the integration agent's first suite run and an engine round
+
+**Running:** **v372-INT** (/home/user/q-int, tmp/int372, scratch `<scratchpad>/int/`). Nothing is pushed.
+- **Suite run 1 on the merged tree** (near-whole, the three locked checks left out): 714 PASS, 17 FAIL — STO's 16 content-driven pins plus OOP's v362 review-note sub-check. The speed pass is green.
+- `acc3e8c7` — v362 fixed: a review note that opens a windowed text now scrolls there at once.
+- **Engine round** (uncommitted at the time of writing; open-set measures running):
+  - «مَا» 64 → 52 / 1,082
+  - object carrying its pronoun 10 → 7 / 483
+  - naʿt natMis 21 → 20
+  - mafʿūl lahu i18 other 2 → 1
+  - SignEngine 66 → 64 (and its twin)
+  - إِنَّ / أَنَّ 20 → 19
+  - DabtEngine endings 383 → 378
+  - Qawāʿid false alarms 48 → 43 (and its twin)
+  - Hadhf false 2 → 1
+  - v371-P 1,203 / 84,514, with 20 records judged
+  - v361 review 146 → 141 (Illa346 reads the dash-tail estimated sign)
+- **v334 re-pinned** at 3026 / 1131 / 1, with proof: without the new content it is 2974 / 1120 / 1, with the same single violation.
+
+**Found / failing:**
+- The figure model's held-out top-3 measures 21 / 103 on the merged shelf, against 24 / 103 on the pre-STO 8,139 sentences with the same features. The agent reads this as the seed-11 negative draw over the grown shelf, not the engines. It is left failing for now and is not loosened.
+- kāna: 7 new disagreements are authored slips in the new stories' lines («الفاعل … ناقص»). They are for the owner; no authored line is edited.
+
+**The owner said:** nothing new since 18:22.
+**Waiting on people:** STO's content questions (listed at 20:22) and the seven kāna slips; a working API key; Colab results; the kanal sheets; the irab-300 focused sheet; 059#7.
+## 2026-12-22 00:22 UTC — scheduled trace: integration at 725 / 731 on suite run 2; run 3 under way
+
+**Running:** **v372-INT** (/home/user/q-int, tmp/int372, scratch `<scratchpad>/int/`). Nothing pushed.
+- `2b8db42d` — the engine round for the merged shelf: «مَا» 64 → 52 / 1,082; the object carrying its pronoun 10 → 7; SignEngine 66 → 64 and its twin; DabtEngine 383 → 378; Qawāʿid false alarms 48 → 43 and its twin; the case gauge's twenty judged; v334 re-pinned with its proof. Open-set measures against the base: no new certain-and-wrong.
+- `c7c24811` — refit after the engine round. Passes 3 and 4 were byte-identical and every `--check` passed.
+- **Suite run 2:** 725 / 731. 6 failed:
+  - fixed after the run: v342 (a citation) and v351-I (abī ḥanīfa; the five nouns' yāʾ rule narrowed);
+  - still failing: the figure model's top-3, v368-V, v327 kāna and v332 «بَكَى كَثِيرًا».
+- `40c26925` — the five nouns' rule narrowed, the C judgments cited, the rate pins re-written at the new measured fractions (each equal or better, per the rule). Refit 5 left the models unchanged.
+- Suite run 3 started at 00:00.
+
+**Still failing at run 2:**
+- the figure model's held-out top-3 (21 / 103; read as the seed draw over the grown shelf);
+- v327 kāna (7 authored slips in the new stories, for the owner);
+- v332 mafʿūl muṭlaq probe «بَكَى كَثِيرًا» (the received transitive «بَكَيْتُهُ» in umar-wa-mutammim);
+- v368-V the voice sentence path.
+
+**The owner said:** nothing new since 18:22.
+**Waiting on people:** as at 22:22.
+## 2026-12-22 02:22 UTC — scheduled trace: integration merged locally at 727 / 731; the kāna slips fixed; the last three under way
+
+**Landed (local, NOT pushed):**
+- tmp/int372 fast-forwarded into the main checkout (`c97327ab`).
+  - Near-whole suite: 727 of 731 pass; the three locked checks ran nowhere, as intended.
+  - Quick gate OK; no build drift; `inventory --check` «nothing is lost» (the only accepted text-hash line is al-Nadwī 129–131).
+  - Engine round, before → after:
+    - «مَا» 64 → 52 / 1,082
+    - object + pronoun 10 → 7 / 483
+    - SignEngine 66 → 64 / 41,874
+    - إِنَّ / أَنَّ 20 → 19 / 1,339
+    - DabtEngine endings 383 → 378 / 101,653
+    - Qawāʿid false alarms 48 → 43 / 8,270
+    - v371-P 1,225 → 1,203 / 84,514
+    - v361 review 146 → 141
+  - Open sets: no word newly certain-and-wrong; roles DEV vowelled 3,339 → 3,340.
+  - v362: the page was wrong, not the sub-check. Even before OOP, a review note into another windowed text left its sentence 6,689 px off screen at 390×844. It now scrolls there at once.
+- `e9410239` — the seven new kāna lines (v327) named kāna's noun «الْفَاعِلُ» while calling the verb «نَاقِصٌ». They now read «وَاسْمُهَا» / its noun / ismi, in ar, en and tr. These were STO's own unpushed drafts in five new stories; no existing story was touched. The same template phrasing also stands in older, already-shipped imports (qisas-al-nabiyyin-2, sahib-al-jannatayn, earlier Ṭabaqāt / Siyar imports). Those are counted inside the old pin and left untouched; listed for the owner.
+
+**Running:** **v372-INT2** (Opus high; /home/user/q-int, tmp/int372, scratch `<scratchpad>/int2/`) on the last three failures:
+- **«بَكَى كَثِيرًا»** (v332): MansubEngine soft372 — the adjective / adverb frames read as the deputy of the mafʿūl muṭlaq whatever the verb's transitivity (switch `offSoft372`). The probe passes; 5 shelf offices change, all toward the authored reading. Open sets identical; no new certain-and-wrong.
+- **v368-V**: 20 / 8,270 = the same 19 as before STO (same ids, same texts) + uways 1:s8 «حمٓ» (only U+0653 dropped). Without the new content: 19 / 8,139. To be re-pinned with this proof.
+- **The figure model**: the seed-11 shuffle draws 286 of its 309 negatives differently on the grown shelf (21 / 103 against 24 / 103 before STO). Over six other seeds it reads 21–23 / 103. The negatives are now drawn by a hash of each item, independent of the shelf's size: 22 / 103 on both the merged and the pre-STO shelf. Refit r1 chain 1 gave top-3 21.4 %, at the floor of 21 %, which was not lowered. The refit's background job hit its 30-minute limit in chain 2 and is being re-run.
+
+**The owner said:** nothing new since 18:22.
+**Waiting on people:** STO's content questions (20:22), the template «الْفَاعِلُ … نَاقِصٌ» in the older imports, a working API key, Colab results, the kanal sheets, the irab-300 focused sheet, 059#7.
+## 2026-12-22 ~04:10 UTC — the whole suite on the merged tree: 733 / 734; the locked ḥadīth test FAILS at its first read; push held for the owner
+
+**Landed (local, NOT pushed), main checkout at `8d17ec8e` (93 commits ahead of the server):**
+- v372-INT2 fast-forwarded:
+  - `d27822ec` — v368-V: the sentence-path ceiling 19 → 20. The proof: the same 19 sentences as before STO, plus uways 1:s8 «حمٓ», which differs only by U+0653. Without the new content: 19 / 8,139. For the owner to confirm.
+  - `f7c1ae4f` — MansubEngine soft372: «بَكَى كَثِيرًا» is read as the deputy of the mafʿūl muṭlaq (Mughnī l. 6733; Tibyān l. 6156, 11452). 5 of 473 shelf offices move, all toward the authored reading; the open sets are equal.
+  - `f7c1ae4f` (same commit) — the figure trainer's negatives are now drawn by sha1 key instead of a seed-11 shuffle: top-3 22 / 103 = 21.4 % on both the merged and the pre-STO shelf (floor 21 %, not lowered). The hash was chosen for stability and measured once. Across seeds 1–8 the score is 21–23 / 103, so the floor sits inside the draw's noise. For the owner to confirm.
+  - The refit chain was run twice, byte-identical. iʿrāb 2,502 weights over 85,805 rows; held-out 65.51 / 80.75.
+
+**The whole suite** (`tools/smoke_shards.py`, every check, the locked ones included; shards 948 s + speed pass 503 s): **734 checks, 733 pass, 1 FAIL.**
+- «v369-vowel» PASS; «v371-R roles» PASS.
+- **«v372-H roles» FAIL — its first read.** Locked ḥadīth, shown as certain (strict): bare 0 of 1 right; vowelled 1 of 2. Every word shown as certain: bare 1 of 2, vowelled 3 of 4. Floors 99.5 / 99.6 %. Coverage is tiny: 1–4 words shown as certain in the whole set. Sums only; the file was not opened.
+- Read through the sets that may be read (`eval_roles.js`), on the merged tree:
+  - ḥadīth DEV: certain 1 / 1 bare, 2 / 2 vowelled.
+  - ḥadīth TRAIN: bare strict 1 / 1, every word 7 / 8; vowelled strict 5 / 10 (5 wrong shown as certain), every word 15 / 20.
+- **Not a regression of this round.** The same TRAIN split on the reader the server has now: vowelled strict 5 / 11 (6 wrong as certain), every word 15 / 21; bare equal. The weakness is old: the engines over-claim certainty on classical ḥadīth prose, and v372-H is the first test to measure it.
+- The locked set has now been read once, with no fix before the read. It stays clean until an engine fix lands; after that it is the owner's to retire or keep.
+
+**Decision held for the owner:** the binding rule is «the whole suite green before any push of code». The push of the 93 commits waits for his word. My recommendation: push as it stands, with v372-H's failure recorded; next round, fix the certainty over-claim on the ḥadīth TRAIN / DEV sets only.
