@@ -68,11 +68,11 @@ divergences listed); «not found» otherwise. The report and every divergence: `
 |---|---|---|---|---|---|
 | al-kafiya | 1 | 442 | 36 | 20 | 386 |
 | al-maqamat-birgivi | 1 | 149 | 149 | 0 | 0 |
-| al-sira-al-nabawiyya-nadwi | 1 | 194 | 194 | 0 | 0 |
+| al-sira-al-nabawiyya-nadwi | 1 | 206 | 206 | 0 | 0 |
 | al-usul-al-munifa | 1 | 350 | 350 | 0 | 0 |
 | aqaid-ahl-al-sunna | 1 | 170 | 138 | 8 | 24 |
 | bad-al-amali | 1 | 67 | 65 | 2 | 0 |
-| al-Kāndhlawī, Ḥayāt al-Ṣaḥāba (8528) | 3 | 21 | 21 | 0 | 0 |
+| al-Kāndhlawī, Ḥayāt al-Ṣaḥāba (8528) | 4 | 29 | 29 | 0 | 0 |
 | Ibn ʿAbd Rabbih, al-ʿIqd (23789) | 2 | 53 | 53 | 0 | 0 |
 | izhar-al-asrar | 1 | 441 | 386 | 52 | 3 |
 | al-Mubarrad, al-Kāmil | 1 | 21 | 21 | 0 | 0 |
@@ -96,7 +96,7 @@ divergences listed); «not found» otherwise. The report and every divergence: `
 | wasiyyat-abi-hanifa-samti | 1 | 82 | 81 | 1 | 0 |
 | wasiyyat-abi-hanifa-L2 | 1 | 18 | 0 | 0 | 18 |
 | wasiyyat-abi-yusuf-L5 | 1 | 27 | 25 | 1 | 1 |
-| **all** | **97** | **7021** | **4450** | **255** | **2316** |
+| **all** | **98** | **7041** | **4470** | **255** | **2316** |
 <!-- proof:end -->
 
 The «not found» rows are, in the main: al-Nadwī's Qiṣaṣ al-Nabiyyīn (1,443 — the owner's print, not on Shamela, no text in the tree), the Talkhīṣ
@@ -3264,3 +3264,4 @@ not a one-line change.
 - **v311 — wave 212: Marāḥ al-Arwāḥ part twenty-six** (pp. 137–140 of the scan): chapters 71–73, 21 sentences / 204 words, three paradigms; the book at 73 chapters / 569 sentences / 7,109 words (scan consumed to p. 140 of 182). Reader rules: «نَحْوُ» as the deputy doer of the passive that opens the sentence, the second object across a jarr phrase, «وَلَا» + a noun on the alif of tanwīn joins, the nakira on that alif behind kāna is its khabar, a word the author set in kasra is the lexicon's noun and not a verb. Case layer 60,815/61,496 = 98.89 %; label gauge 90.32 % (32,379/35,851).
 - **v312 — wave 213: Marāḥ al-Arwāḥ part twenty-seven** (pp. 140–144 of the scan): chapters 74–76, 23 sentences / 249 words, one paradigm; the book at 76 chapters / 592 sentences / 7,358 words (scan consumed to p. 144 of 182). Reader rules: the hollow verb's «صِرْنَ» as the past of the absent women where no one is addressed, the lām written apart as the jarr letter, the object of reason before its lām. Two stored lines of al-Uṣūl al-Munīfa corrected (31:s14 «كُنَّ … بَنَاتِ»). Case layer 61,013/61,699 = 98.89 % (before the rebuild); label gauge 90.31 % (32,470/35,953 — the same number on the v311 code with this data, so the rules move no agreement; 32,471 before the rebuild).
 - **v373-SRC — the story sources.** Five prints fetched from Shamela as witnesses (`al-kafiya-matn-shamela-src.txt`, `shudhur-al-dhahab-matn-shamela-src.txt`, `khulasat-al-afkar-mukhtasar-al-manar-src.txt`, `mukhtasar-al-quduri-src.txt`, `ashbah-ibn-nujaym-wasiyya-abi-yusuf-src.txt`) → every received story proved (§ 1b); three Ḥayāt al-Ṣaḥāba spans (`hayat-*-src.txt`, v371-H) → FULL as packages; al-Nadwī's Sīra source consumed through printed p. 181 (chapters 132–133).
+- **v373-SRC, round 7.** `hayat-anas-ibn-al-nadr-src.txt` (v371-H) → FULL as a package (four Ḥayāt spans shelved, 21 left); al-Nadwī's Sīra source consumed through printed p. 182 (chapters 134–135, the end of «في بيت خديجة»); the shelf proof re-run: 98 stories, 7,041 sentences, 4,470 whole (§ 1b).

@@ -21638,7 +21638,9 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
   await check('v373-SRC — the Ḥayāt al-Ṣaḥāba spans v371-H imported verbatim, first batch: each package\'s letters EQUAL its imported span\'s (no word moved, added or dropped), every vowel the e-text prints kept (only the shelf\'s declared spellings touch one) and every vowel we add named in the about note, the compiler\'s «أخرج …» and source line kept, no correction, a list for the hoca, on «الْأَخْبَار وَالتَّرَاجِم», every key an older package holds reused with its lemma, every audit record on them judged, all awaiting review', async () => {
     const fs = require('fs'), path = require('path'), J = JSON.stringify, ROOT = path.join(__dirname, '..');
     // [chapters, sentences, tokens, level, shelf] — the level from the v358-T index (scratch src373/lk/level.py, recorded in CLAUDE.md «v373-SRC»)
-    const IDS = { 'hayat-salman-wa-qudama': [1, 8, 76, 3, 'akhbar'], 'hayat-ibn-rawaha-yajlis': [1, 5, 77, 6, 'akhbar'], 'hayat-salman-fi-al-madbagha': [1, 8, 77, 5, 'akhbar'] };
+    // (round 7) hayat-anas-ibn-al-nadr: proposed 3, measured 3.54 → Level 4 (the chain's rare names; level.py)
+    const IDS = { 'hayat-salman-wa-qudama': [1, 8, 76, 3, 'akhbar'], 'hayat-ibn-rawaha-yajlis': [1, 5, 77, 6, 'akhbar'], 'hayat-salman-fi-al-madbagha': [1, 8, 77, 5, 'akhbar'],
+                  'hayat-anas-ibn-al-nadr': [1, 8, 80, 4, 'akhbar'] };
     const IMP = JSON.parse(fs.readFileSync(path.join(ROOT, 'research/story-imports-hayat-2026-12-10.json'), 'utf8')).stories, IMPS = new Set(IMP.map(s => s.slug));
     const r = await page.evaluate(ids => {
       const out = {}; for (const id of ids) { const st = STORIES.find(s => s.id === id); if (!st) { out[id] = null; continue; } const S = st.chapters.flatMap(c => c.sentences);
@@ -21962,8 +21964,12 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       // (v372-STO, round 5) appended — Faṣl 3 begins (its contents page, Shamela p. 169, is not shown):
       [129, 'العهد المكي من البعثة إلى الهجرة', 'اتمرسولالله'], [130, 'العهد المكي من البعثة إلى الهجرة', 'وبلغقلقرسول'], [131, 'العهد المكي من البعثة إلى الهجرة', 'وكاناولما'],
       // (v373-SRC, round 6) appended — «مبعثه» (the first revelation, al-ʿAlaq 96:1–5) and the first paragraph of «في بيت خديجة»:
-      [132, 'مبعثه صلى الله عليه وسلم', 'وكانفياحدي'], [133, 'في بيت خديجة رضي الله عنها', 'وفزعمنه']];
-    const COUNTS = [33, 194, 3025], LEVEL = 5;
+      [132, 'مبعثه صلى الله عليه وسلم', 'وكانفياحدي'], [133, 'في بيت خديجة رضي الله عنها', 'وفزعمنه'],
+      // (v373-SRC, round 7) appended — the rest of «في بيت خديجة»: Khadīja asks, Waraqa named (134); what she knew of him and her «كَلَّا! وَاللهِ مَا يُخْزِيكَ اللهُ أَبَدًا …» (135):
+      [134, 'في بيت خديجة رضي الله عنها', 'وسالتخديجه'], [135, 'في بيت خديجة رضي الله عنها', 'وكانتمناعرف']];
+    // (v373-SRC, round 7) [33, 194, 3025] → [35, 206, 3174]: WITHOUT chapters 134–135 the package is the round-6 one (33 chapters, 194 / 3025);
+    // WITH them +2 chapters, +5 + 7 sentences, +47 + 102 tokens (the two ledger lines above) — no older chapter file changed
+    const COUNTS = [35, 206, 3174], LEVEL = 5;
     const PERMISSION = '«I do have the permission of al-Nadwī. And al-Nadwī bestowed all his Arabic teaching materials of this kind on the whole Islamic world; his family holds no copyright.»';
     const raw = fs.readFileSync(path.join(ROOT, 'research/sources/al-sira-al-nabawiyya-nadwi-src.txt'), 'utf8').normalize('NFC');
     let matn = [], keep = false;   // al-Nadwī's matn only: the hashiya (the editor's notes) is never read

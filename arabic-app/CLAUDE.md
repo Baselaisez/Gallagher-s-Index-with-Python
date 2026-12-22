@@ -22899,3 +22899,73 @@ kāna lines) left the iʿrāb model stale (rows 85,811 → 85,805: «فاعل» 
   **The near-whole suite** (`SMOKE_ONLY='^(?!v369-vowel|v371-R roles|v372-H roles)' … smoke_shards.py`, one hold of the lock; shards 943 s, speed pass 528 s): **731 checks,
   731 PASS, 0 FAIL**; the three «ran in no process» are the locked checks the pattern leaves out. v327 kāna (e9410239), v332, v368-V and the figure model → PASS; every
   speed check PASS (v367 A/B against 83abe63e: clickPaint ×1.02, first ×1.07, firstWorst ×1.04; v358 unit ×1.10; v362 ×0.67–1.00).
+
+## v373-SRC — the next stories from the owner's Shamela links, and the sources the shelf rests on (2026-12-22)
+
+The owner (2026-12-22): «Extracting the sources implying the stories. Finding new stories and texts from given shamel links.» Worktree `q-src373`
+(tmp/src373, from cbcafa9b); scratch `…/scratchpad/src373/` (PROGRESS.md; `lk/` = STO's lookups re-pointed: `idx.py` / `lk.py` / `ex.py` /
+`spanlk.py` / `level.py`; `dl/` the cached Shamela pages; `bin/` the first proof scripts; `gen/regen.sh` refreshes the proof tables; `audit-new.*` /
+`audit-base.*` the two audits; `refit.log`, `suite.log`). The full report: `research/story-sources-2026-12-22.md`.
+
+- **The owner's links, listed** (research/story-sources-2026-12-22.md § 1): where each was given (the traces' lines), what is in `research/sources`,
+  what is shelved, what is left. Story books: Ibn Saʿd 1686 (25 packages; the rest of the book unread), al-Nadwī 9914 (chapters 101–133 now),
+  Ḥayāt al-Ṣaḥāba 8528 (25 spans imported, 3 shelved now, 22 left — listed with each span's e-text misprints), and ours (Siyar 10906 / 22669, Ṣuwar
+  30089, ʿIqd 23789, al-Bakrī 1025 / al-Maydānī 12929, the Muʿallaqāt's four books, al-Tanūkhī 12828). The twelve links of the owner's iʿrāb sheet
+  (5538, 13237, 22928, 23587, 9057, 23591, 1535, 21716, 21613, 8176, 13605, 12227 — read from its TRAIN rows) are iʿrāb and commentary books, not
+  story sources: DATA's and ML's, nothing to shelve. (A repo-wide `git grep` for the ids, early in the round, printed the first ~100 characters of
+  five TEST rows of that csv on the screen — irab-151, 153, 233, 254, 278; nothing was read from them or used; the csv was excluded from every later
+  search. Recorded for the owner.)
+- **al-Nadwī, chapters 132–133** (round 6; the ledger appended in `sira_common.CHAPTER_IDS` and the smoke check «v359»; 101–131 and every older
+  glossary and paradigm entry byte-identical, checked): 132 «مَبْعَثُهُ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ», printed pp. 180–181 (Shamela 171–172), al-Nadwī's whole
+  section — the promised day, his own date gloss «(١٧ من رمضان، في السنة الحادية والأربعين من ميلاده، الموافق ٦ أغسطس ٦١٠ م)» (the numerals and «م»
+  ride as printed, the v359 rule; «أُغُسْطُسَ» a diptote, vowelled by us), the angel at Ḥirāʾ, «اقرأ» three times in the Prophet's words (the print's
+  opening «… «فأخذني» kept, no closing mark added), **al-ʿAlaq 96:1–5 with the print's vowels** completed only in the house way (the fatḥa before a long
+  alif: «الْإِنْسَانَ»); its iʿrāb from the main books — «بِاسْمِ رَبِّكَ» an omitted ḥāl, the extra bāʾ the other reading (al-ʿUkbarī, Tibyān), «الَّذِي
+  خَلَقَ» / «الَّذِي عَلَّمَ» adjectives (al-Naḥḥās), «وَرَبُّكَ الْأَكْرَمُ» a nominal ḥāl (Makkī), «الْإِنْسَانَ مَا لَمْ يَعْلَمْ» two objects (al-Naḥḥās); the editor's
+  «[العلق: ١- ٥]» not shown (9 s, 109 t). 133 «فِي بَيْتِ خَدِيجَةَ رَضِيَ اللهُ عَنْهَا (١)», p. 181: the section's first paragraph, «زمّلوني، زمّلوني» (3 s, 37 t).
+  Package 33 chapters / 194 sentences / 3,025 tokens. 10 new keys (4 verbs: غَطَّ from مَدَّ's stored paradigm radical by radical, فَزِعَ, اِرْتَعَدَ,
+  زَمَّلَ; وَعْي, أُغُسْطُس, عَلَق, فَتْرَة …). For the hoca (the manifest's list): «كَانَ … إِذْ» (defective / complete; إِذْ of surprise), the date gloss's
+  case, «بِقَارِىءٍ» the print's old spelling (as «بُدِىءَ»), «الْجَهْدُ / الْجَهْدَ», the verses' readings, «فَإِنَّهُ لَمْ يَعْهَدْهُ» the reason. Next: 133's
+  second paragraph «وسألت خديجة …» — the print's separated «و (الإنجيل)» wants a decision (a lone «وَ» token or not).
+- **Ḥayāt al-Ṣaḥāba, the first three spans** — the kit `tools/authoring/hayat373_common.py` (imports371_common re-exported; `finish()` with the 25
+  Ḥayāt slugs as the sibling set; the span guard — the package's words EQUAL the span's; `siyar_layers()` — every vowel the e-text prints kept, every
+  vowel of ours listed in the attribution and asserted against it; `manifest_hayat()`; `AKHRAJA` / `RADI` / `KADHA_FI` for the compiler's «وأخرج …»,
+  «رضي الله عنه», «كذا في …»; `HQH` / `mark_qh` the import's ḥadīth references, the v371-A way). On «الْأَخْبَار وَالتَّرَاجِم» (the reader's `akhbar`
+  test gains `hayat-` — one regex, no other code changed). Published 2026-12-22, pending review, NO correction (the three chosen because their e-text
+  has no misprint to keep):
+
+  | slug | Ḥayāt vol:page | level (proposed → measured) | sentences / tokens |
+  |---|---|---|---|
+  | `hayat-salman-wa-qudama` | 3:346 (Abū Nuʿaym via the Ḥilya) | 2 → **3** (3.37) | 8 / 76 |
+  | `hayat-ibn-rawaha-yajlis` | 3:66–67 (Ibn ʿAsākir; al-Bayhaqī) | 3 → **6** (6.52) | 5 / 77 |
+  | `hayat-salman-fi-al-madbagha` | 3:346 (Ibn ʿAsākir; the ḥadīth of the souls) | 3 → **5** (5.34) | 8 / 77 |
+
+  rawaha's 6 is the index (one 27-token first sentence, two quoted words of the Prophet each +1): for the owner, like v372-STO's level moves.
+  20 new keys (3 verbs: سَفَّ «to weave» — a new key beside the shelf's سَفَّ «to take into the mouth», from مَدَّ; تَعَارَفَ; ائْتَلَفَ). Smoke «v373-SRC — the
+  Ḥayāt al-Ṣaḥāba spans …» (a marked block after v371-A): counts, levels, shelf, the span guard, the printed vowels kept and ours named, the about note,
+  the ḥadīth references, keys, the triage delta.
+- **The sources the stories rest on** — `tools/authoring/sources_proof_v373.py` (`python3 -I`; `--json research/story-sources-proof-2026-12-22.json`)
+  proves every RECEIVED story sentence by sentence against its `research/sources` files (whole / near ≥ 80 % in order / not found; the divergences
+  listed word by word). Fetched as witnesses (`tools/authoring/shamela_src_v373.py`, the sira_src format; README «v373-SRC»): al-Kāfiya 122234,
+  the vowelled Shudhūr matn 96770, Khulāṣat al-afkār 124365 (the Mukhtaṣar al-Manār's matn marked), al-Qudūrī 124336, al-Ashbāh 1666 pp. 346–361,
+  Bughyat al-īḍāḥ 10281 (710 pp.). Shelf-wide (after round 7): 98 stories, 7,041 sentences — whole 4,470, near 255, not found 2,316 (COVERAGE § 1b). What it found,
+  for the owner (nothing was edited): every Ṭabaqāt / Siyar / Ṣuwar / ʿIqd / Kāmil / Khaṣāʾiṣ / Muʿallaqāt / Sīra / Ḥayāt package proves whole but for
+  its declared corrections; **the Waṣiyya to Abū Yūsuf 25 of 27 whole** against Ibn Nujaym; **Shudhūr 243 + 22 near of 265** (66:s5 «لِنَفْيِ» where
+  96770 has «لنقل», 64:s1 «مَسَاكِين» / «مسكين» and seven more word differences listed); **al-Kāfiya's 193 «matn» sentences: 34 whole — 118 of the
+  143 not found are the «Restored» ones, not Ibn al-Ḥājib's words**; Mukhtaṣar al-Manār 1 of 75 (the tradition's formulas, not Ibn Quṭlūbughā's);
+  Buyūʿ / Kaffārāt mostly not al-Qudūrī's (as their attributions say); the Talkhīṣ 384 + 128 near of 847 with Bughya. **No source in the tree**:
+  Qiṣaṣ al-Nabiyyīn 1/2/4 (1,443 sentences, the owner's Karachi print — NOT on Shamela) and the two Maqṣūd ḥadīths.
+- **Content decisions**: nothing left out this round (no intimate fiqh, nothing harsh); flagged for the owner, kept by the rule: the angel's pressing
+  and the Prophet's fear (132–133), Salmān's words made marfūʿ by the compiler (madbagha). Of the 22 Ḥayāt spans left, five want an owner's note when
+  they come (a mother's insult before her Islam, death in battle ×2, a whip, the Fire).
+- **Round 7 (the coordinator's second batch: «al-Nadwī 134 onward, … preferring Levels 1–3 … the core engines (iʿlāl, kāna and inna, shart)»)**:
+  al-Nadwī **134** «فِي بَيْتِ خَدِيجَةَ … (٢)» (p. 181: Khadīja asks, Waraqa named; the print's separated «و (الإنجيل)» kept as a lone «وَ» token
+  before the bracketed name; 5 s / 47 t) and **135** «… (٣)» (pp. 181–182: what she knew of him; «كلّا! والله ما يخزيك الله أبدا، إنّك لتصل الرّحم …»,
+  ʿĀʾisha's ḥadīth, al-Bukhārī no. 3, on the hoca list «TO BE CHECKED»; 7 s / 102 t — kāna ×3, anna ×3, inna with the slid lām, the oath, a passive,
+  يُخَافُ / تُعِينُ / يَتَنَافَى / يُخْزِي / تَقْرِي); package 35 chapters / 206 s / 3,174 t, ledger + COUNTS in «v359» (the with/without proof in the
+  comment); 18 new keys (تَنَافَى، أَخْزَى cell by cell from the stored تَعَالَى، أَلْقَى; every older entry byte-identical — two GLOSS_HERE that would
+  have touched old Sīra entries were dropped). `hayat-anas-ibn-al-nadr` (2:126, Anas ibn al-Naḍr at Uḥud; 8 s / 80 t; proposed 3, measured
+  **3.54 → Level 4**; cover `tentsword`; one new key الْبِدَايَة). Not shelved: the Ṣuwar Anas ibn Mālik section (72 t, Level 2 by its words — the
+  Ṣuwar rule wants 180–320 tokens in 2–4 chapters; its next sections carry e-text misprints) — its script `tools/authoring/author_suwar_ghayra_ibni_hadha.py` is parked (it writes only with `--shelve`).
+  Round 7 content decisions: nothing left out; flagged and kept — Anas ibn al-Naḍr's death at Uḥud and the men's false report «قُتل رسول الله» (the
+  hoca list asks for a reader's note), and al-Nadwī 135's «لمّة من الشيطان / مسّ من الجنّ», named only to be denied.

@@ -20,10 +20,10 @@ column `link`) carries twelve more — read here from its TRAIN rows only (the 4
 | Shamela | book | came from | in `research/sources` | shelved | left |
 |---|---|---|---|---|---|
 | 1686 | Ibn Saʿd, «الطبقات الكبرى» (ed. ʿAṭā) | the owner, 2026-11-27 | the whole e-text `tabaqat-ibn-sad-src.txt` + 25 span files | 25 `tabaqat-*` packages (all 17 spans v371-I imported, and v358's) | the rest of the book: no further span imported yet |
-| 9914 | al-Nadwī, «السيرة النبوية» | the owner, 2026-11-27 (with al-Nadwī's permission in his words) | the whole e-text (743 Shamela pp.) | ONE story, chapters 101–133 (33 chapters, 194 sentences, 3,025 tokens), printed pp. 157–181 | chapters 1–100 reserved (preface, Faṣl 1); from p. 172 «وسألت خديجة …» (printed 181) to the end — about 590 printed pages |
-| 8528 | al-Kāndhlawī, «حياة الصحابة» (ed. Maʿrūf) | the owner, 2026-12-10 | 25 spans verbatim (v371-H) + the table of contents | **3 this round** (`hayat-salman-wa-qudama`, `hayat-ibn-rawaha-yajlis`, `hayat-salman-fi-al-madbagha`) | 22 spans (§ 2) |
+| 9914 | al-Nadwī, «السيرة النبوية» | the owner, 2026-11-27 (with al-Nadwī's permission in his words) | the whole e-text (743 Shamela pp.) | ONE story, chapters 101–135 (35 chapters, 206 sentences, 3,174 tokens), printed pp. 157–182 (134–135 in round 7) | chapters 1–100 reserved (preface, Faṣl 1); from p. 173 «[بين يدي ورقة بن نوفل:]» (printed 182) to the end — about 588 printed pages |
+| 8528 | al-Kāndhlawī, «حياة الصحابة» (ed. Maʿrūf) | the owner, 2026-12-10 | 25 spans verbatim (v371-H) + the table of contents | **4 this round** (`hayat-salman-wa-qudama`, `hayat-ibn-rawaha-yajlis`, `hayat-salman-fi-al-madbagha`; round 7 `hayat-anas-ibn-al-nadr`) | 21 spans (§ 2) |
 | 10906 / 22669 | al-Dhahabī, «سير أعلام النبلاء» (Risāla; Dār al-Ḥadīth the witness) | ours (v333 / v358 / v371-I) | span + witness files | 14 `siyar-*` | `siyar-abu-hanifa-yatruku-al-kalam` LEFT OUT (v372-STO: a fiqh question on divorce and menses) |
-| 30089 | Raʾfat al-Bāshā, «صور من حياة الصحابة» | ours (v365-S1) | pp. 1–700 | 3 `suwar-*` | the rest of vol. 1–2 |
+| 30089 | Raʾfat al-Bāshā, «صور من حياة الصحابة» | ours (v365-S1) | pp. 1–700 | 3 `suwar-*` | the rest of vol. 1–2 (round 7: the Anas ibn Mālik section authored, not shelved — § 2) |
 | 23789 | Ibn ʿAbd Rabbih, «العقد الفريد» | ours (v365-S2) | the pages used | 2 `iqd-*` | — |
 | 1025 · 12929 | al-Bakrī, «فصل المقال في شرح كتاب الأمثال» · al-Maydānī, «مجمع الأمثال» (the witness) | ours (v348-A) | span + witness files | 11 `mathal-*` | — |
 | 9986 | Ibn Jinnī, «الخصائص» | the owner, 2026-11-26 («both feeder and text») | the whole book | 8 `khasais-*` readings | — |
@@ -53,14 +53,32 @@ they are DATA's and ML's (the sheet's test rows are locked and were not used).
   quoted words of the Prophet), `hayat-salman-fi-al-madbagha` 3 → **5** (8 s / 77 t; the ḥadīth of the souls). Chosen because their e-text is clean
   (no misprint to keep), they are short and plain, and nothing in them is unsuitable.
 
-**The 22 spans left** (for the next rounds; the misprints are the e-text's, and by the rule (no correction without a witness) they would stand
+- **Round 7 (the coordinator's second batch: al-Nadwī 134 onward, beginners preferred, the core engines exercised)**:
+  - **al-Nadwī 134–135** — 134 «فِي بَيْتِ خَدِيجَةَ … (٢)», p. 181: Khadīja asks, he tells her; who she was; Waraqa ibn Nawfal named; the print's
+    separated «و (الإنجيل)» kept as a lone «وَ» token with the bracketed name after it (5 s / 47 t; kāna ×4). 135 «… (٣)», pp. 181–182: what she
+    knew of his character, why no devil or jinn could touch such a man, and her words «كلّا! والله ما يخزيك الله أبدا، إنّك لتصل الرّحم …» (ʿĀʾisha's
+    ḥadīth, al-Bukhārī no. 3 — on the hoca list «TO BE CHECKED»; the print's footnote sends to its takhrīj on p. 180) — 7 s / 102 t: kāna ×3, anna
+    ×3 (one with a relative noun whose ṣila is a kāna clause), inna with the slid lām, the oath and its negated answer, a passive with its deputy
+    doer, the hollow and defective verbs (يُخَافُ، تُعِينُ، يَتَنَافَى، يُخْزِي، تَقْرِي). Package 35 chapters / 206 sentences / 3,174 tokens; 18 new keys
+    (verbs تَنَافَى and أَخْزَى built cell by cell from the stored تَعَالَى and أَلْقَى). Level 5 (the package's).
+  - `hayat-anas-ibn-al-nadr` — «فَمَا تَصْنَعُونَ بِالْحَيَاةِ بَعْدَهُ؟», 2:126: Ibn Isḥāq's report of Anas ibn al-Naḍr at Uḥud (8 s / 80 t; proposed 3,
+    **measured 3.54 → Level 4** — the chain's rare names); its two dashes kept as punctuation; one new key (الْبِدَايَة). The e-text's few vowels
+    («عديِّ», «ألقَوا», «قُتل») kept, ours listed in the attribution.
+  - **Not shelved, for the owner**: the first Level-2 candidate, Raʾfat al-Bāshā's Anas ibn Mālik section «مَا كَادَ الرَّسُولُ الْكَرِيمُ ﷺ يَسْتَقِرُّ
+    بِالْمَدِينَةِ …» (Ṣuwar 30089, printed p. 15; 8 s / 72 t; kāda, lam jazm, lam amr, inna, hollow and doubled verbs) was authored and passes its
+    guard (no vowel of ours), but the Ṣuwar series' rule (one or two whole sections, 180–320 tokens in 2–4 chapters, smoke «v365-S1») does not
+    take a 72-token section, and the sections after it carry e-text misprints («لَمْ يَعْرِفُهُ», «فَلْنَتْرُكُ», «مَالِكِ») — parked in
+    `tools/authoring/author_suwar_ghayra_ibni_hadha.py` (it writes only with `--shelve`) for a decision. The Ḥayāt Level-2/3 spans without misprints were weighed: `hayat-hijrat-suhayb`
+    prints «فخلُّوا» (a wrong ḍamma the rule would keep), `hayat-haritha-wa-al-miskin` wants a decision on its two chains («كان حارثة … - وفي رواية
+    له: عن حارثة -»).
+
+**The 21 spans left** (for the next rounds; the misprints are the e-text's, and by the rule (no correction without a witness) they would stand
 in the package — the spans with none are the easier next steps):
 
 | slug | vol:page | words | level proposed | the e-text's misprints (kept by the rule; a witness would be needed to mend them) |
 |---|---|---|---|---|
 | `hayat-anta-maa-man-ahbabta` — You are with those you love | 3:15 | 74 | 2 | «وروسله»، «أحبب» |
 | `hayat-taam-al-jumua` — The Friday meal | 1:389–390 | 74 | 3 | «أُليها» |
-| `hayat-anas-ibn-al-nadr` — What will you do with life after him? | 2:126 | 82 | 3 | — |
 | `hayat-hijrat-suhayb` — Ṣuhayb has profited | 1:438 | 90 | 3 | — |
 | `hayat-haritha-wa-al-miskin` — Ḥāritha's thread | 2:430–431 | 92 | 3 | — |
 | `hayat-juu-abi-hurayra` — The bowl of the Ṣuffa | 1:379–380 | 103 | 3 | «فجعلت سقط» |
@@ -98,10 +116,11 @@ Abū Ḥanīfa's testament to Abū Yūsuf), al-Ṣaʿīdī's «بغية الإي
 |---|---|---|---|---|---|
 | `al-kafiya` | 442 | 36 | 20 | 386 | `al-kafiya-matn-shamela-src.txt`; `kafiya-ibn-hajib-sual-cevap.txt`; `al-kafiya-matn-shamela-src.txt` |
 | `al-maqamat-birgivi` | 149 | 149 | 0 | 0 | `maqamat-birgivi-src.txt` |
-| `al-sira-al-nabawiyya-nadwi` | 194 | 194 | 0 | 0 | `al-sira-al-nabawiyya-nadwi-src.txt` |
+| `al-sira-al-nabawiyya-nadwi` | 206 | 206 | 0 | 0 | `al-sira-al-nabawiyya-nadwi-src.txt` |
 | `al-usul-al-munifa` | 350 | 350 | 0 | 0 | `usul-al-munifa-src.txt` |
 | `aqaid-ahl-al-sunna` | 170 | 138 | 8 | 24 | `aqaid-nasafi-matn-full.txt` |
 | `bad-al-amali` | 67 | 65 | 2 | 0 | `emali-qasida-ottoman.txt` |
+| `hayat-anas-ibn-al-nadr` | 8 | 8 | 0 | 0 | `hayat-anas-ibn-al-nadr-src.txt` |
 | `hayat-ibn-rawaha-yajlis` | 5 | 5 | 0 | 0 | `hayat-ibn-rawaha-yajlis-src.txt` |
 | `hayat-salman-fi-al-madbagha` | 8 | 8 | 0 | 0 | `hayat-salman-fi-al-madbagha-src.txt` |
 | `hayat-salman-wa-qudama` | 8 | 8 | 0 | 0 | `hayat-salman-wa-qudama-src.txt` |
@@ -193,7 +212,7 @@ Abū Ḥanīfa's testament to Abū Yūsuf), al-Ṣaʿīdī's «بغية الإي
 | `wasiyyat-abi-hanifa-samti` | 82 | 81 | 1 | 0 | `wasiyya-samti-arabic.txt` |
 | `wasiyyat-abi-hanifa-L2` | 18 | 0 | 0 | 18 | — none in research/sources |
 | `wasiyyat-abi-yusuf-L5` | 27 | 25 | 1 | 1 | `ashbah-ibn-nujaym-wasiyya-abi-yusuf-src.txt` |
-| **all 97** | **7021** | **4450** | **255** | **2316** | |
+| **all 98** | **7041** | **4470** | **255** | **2316** | |
 
 **The divergences, story vs source** (letters only; «story → source»; the story's received wording stands — nothing was edited):
 
@@ -247,17 +266,17 @@ Abū Ḥanīfa's testament to Abū Yūsuf), al-Ṣaʿīdī's «بغية الإي
 
 ## 4. Content decisions (the house's calls, and v372-STO's)
 
-- Nothing was left out of the spans shelved this round: the three Ḥayāt spans and al-Nadwī 132–133 hold no intimate fiqh and nothing harsh.
+- Nothing was left out of the spans shelved this round: the four Ḥayāt spans and al-Nadwī 132–135 hold no intimate fiqh and nothing harsh.
+- **Round 7, flagged and kept**: `hayat-anas-ibn-al-nadr` is a death in battle at Uḥud and repeats the men's false report «قُتل رسول الله» — the hoca
+  list asks for a reader's note that the report was false; al-Nadwī 135 names «لمّة من الشيطان» and «مسّ من الجنّ» only to deny them.
 - **Flagged for the owner, kept by the rule**: al-Nadwī 132 tells the angel pressing the Prophet «حتى بلغ منّي الجهد» three times and his fear, and 133
   his trembling and «لقد خشيت على نفسي» — the received sīra, told as al-Nadwī tells it; `hayat-salman-fi-al-madbagha` makes Salmān's words a marfūʿ
   ḥadīth by the compiler's note (the import's reference is on the hoca list «TO BE CHECKED»).
-- **For the next rounds** (from the 22 left): `hayat-umm-abi-hurayra` (a mother's insult to the Prophet before her Islam), `hayat-al-usayrim` and
-  `hayat-anas-ibn-al-nadr` (death in battle), `hayat-thawban-wa-al-sawt` (a whip), `hayat-al-habashi-yabki` (the Fire) — fit for the shelf in the
+- **For the next rounds** (from the 21 left): `hayat-umm-abi-hurayra` (a mother's insult to the Prophet before her Islam), `hayat-al-usayrim` (death in battle), `hayat-thawban-wa-al-sawt` (a whip), `hayat-al-habashi-yabki` (the Fire) — fit for the shelf in the
   house's judgement, but each should carry a note for the owner like v372-STO's.
 
 ## 5. Left
 
 - The Talkhīṣ: a closer reading of its 335 «not found» rows against «بغية الإيضاح» (done above only by letters).
-- al-Nadwī from 133's second paragraph («وسألت خديجة …», p. 172) — the separated «و (الإنجيل)» of the print needs a word token of its own or a
-  decision; then Waraqa (p. 173, under the editor's bracketed heading), the first Muslims (pp. 174–).
-- The 22 Ḥayāt spans (above); the rest of Ibn Saʿd.
+- al-Nadwī from 136: Waraqa (p. 182, under the editor's bracketed heading «[بين يدي ورقة بن نوفل:]»), the first Muslims (pp. 183–).
+- The 21 Ḥayāt spans (above); the rest of Ibn Saʿd; the Ṣuwar Anas section (above) once the owner decides on the series' length rule.

@@ -72,6 +72,9 @@ CHAPTER_IDS = [
     # (v373-SRC, round 6) appended:
     (132, "مبعثه صلى الله عليه وسلم", 171),
     (133, "في بيت خديجة رضي الله عنها", 172),
+    # (v373-SRC, round 7) appended:
+    (134, "في بيت خديجة رضي الله عنها", 172),
+    (135, "في بيت خديجة رضي الله عنها", 172),
 ]
 
 PERMISSION_EN = ("PERMISSION — the project owner's statement, in his words (2026-11-27): «I do have the permission of al-Nadwī. And "
