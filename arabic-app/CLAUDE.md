@@ -22948,7 +22948,7 @@ The owner (2026-12-22): «Extracting the sources implying the stories. Finding n
   proves every RECEIVED story sentence by sentence against its `research/sources` files (whole / near ≥ 80 % in order / not found; the divergences
   listed word by word). Fetched as witnesses (`tools/authoring/shamela_src_v373.py`, the sira_src format; README «v373-SRC»): al-Kāfiya 122234,
   the vowelled Shudhūr matn 96770, Khulāṣat al-afkār 124365 (the Mukhtaṣar al-Manār's matn marked), al-Qudūrī 124336, al-Ashbāh 1666 pp. 346–361,
-  Bughyat al-īḍāḥ 10281 (710 pp.). Shelf-wide (after round 7): 98 stories, 7,056 sentences — whole 4,485, near 255, not found 2,316 (COVERAGE § 1b). What it found,
+  Bughyat al-īḍāḥ 10281 (710 pp.). Shelf-wide (after round 7): 98 stories, 7,065 sentences — whole 4,494, near 255, not found 2,316 (COVERAGE § 1b). What it found,
   for the owner (nothing was edited): every Ṭabaqāt / Siyar / Ṣuwar / ʿIqd / Kāmil / Khaṣāʾiṣ / Muʿallaqāt / Sīra / Ḥayāt package proves whole but for
   its declared corrections; **the Waṣiyya to Abū Yūsuf 25 of 27 whole** against Ibn Nujaym; **Shudhūr 243 + 22 near of 265** (66:s5 «لِنَفْيِ» where
   96770 has «لنقل», 64:s1 «مَسَاكِين» / «مسكين» and seven more word differences listed); **al-Kāfiya's 193 «matn» sentences: 34 whole — 118 of the
@@ -22967,7 +22967,8 @@ The owner (2026-12-22): «Extracting the sources implying the stories. Finding n
   have touched old Sīra entries were dropped); then **136** «بَيْنَ يَدَيْ وَرَقَةَ بْنِ نَوْفَلٍ (١)» (p. 182, the editor's bracketed heading not shown; 5 s / 59 t;
   lākinna + a kāna clause, an + تَسْتَعِينَ; one new key خِبْرَة); **137–138** «… (٢)/(٣)» (pp. 182–183: Waraqa's oath and his «… نصرتك نصرا مؤزّرا» — a
   condition with two past verbs — «أو مخرجيّ هم؟!», the print's detached «ب «الصّادق» وب «الأمين»» as lone bāʾ tokens, «وبدأ القرآن ينزل»; 10 s / 98 t;
-  verbs عَادَى «to show enmity» (new key beside the hunting sense, its stored cells), فَتَرَ، تَتَابَعَ) — package **38 / 221 / 3,331**, COUNTS [38, 221, 3331]. `hayat-anas-ibn-al-nadr` (2:126, Anas ibn al-Naḍr at Uḥud; 8 s / 80 t; proposed 3, measured
+  verbs عَادَى «to show enmity» (new key beside the hunting sense, its stored cells), فَتَرَ، تَتَابَعَ); **139** Khadīja's Islam and **140** ʿAlī and Zayd (the next two
+  bracketed sections; 9 s / 91 t; verbs آزَرَ from the stored آخَذَ cells, هَوَّنَ) — package **40 / 230 / 3,422**, COUNTS [40, 230, 3422]. `hayat-anas-ibn-al-nadr` (2:126, Anas ibn al-Naḍr at Uḥud; 8 s / 80 t; proposed 3, measured
   **3.54 → Level 4**; cover `tentsword`; one new key الْبِدَايَة). Not shelved: the Ṣuwar Anas ibn Mālik section (72 t, Level 2 by its words — the
   Ṣuwar rule wants 180–320 tokens in 2–4 chapters; its next sections carry e-text misprints) — its script `tools/authoring/author_suwar_ghayra_ibni_hadha.py` is parked (it writes only with `--shelve`).
   Round 7 content decisions: nothing left out; flagged and kept — Anas ibn al-Naḍr's death at Uḥud and the men's false report «قُتل رسول الله» (the

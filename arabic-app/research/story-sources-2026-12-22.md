@@ -20,7 +20,7 @@ column `link`) carries twelve more — read here from its TRAIN rows only (the 4
 | Shamela | book | came from | in `research/sources` | shelved | left |
 |---|---|---|---|---|---|
 | 1686 | Ibn Saʿd, «الطبقات الكبرى» (ed. ʿAṭā) | the owner, 2026-11-27 | the whole e-text `tabaqat-ibn-sad-src.txt` + 25 span files | 25 `tabaqat-*` packages (all 17 spans v371-I imported, and v358's) | the rest of the book: no further span imported yet |
-| 9914 | al-Nadwī, «السيرة النبوية» | the owner, 2026-11-27 (with al-Nadwī's permission in his words) | the whole e-text (743 Shamela pp.) | ONE story, chapters 101–138 (38 chapters, 221 sentences, 3,331 tokens), printed pp. 157–183 (134–138 in round 7) | chapters 1–100 reserved (preface, Faṣl 1); from p. 174 «[إسلام خديجة رضي الله عنها وأخلاقها:]» (printed 183) to the end — about 587 printed pages |
+| 9914 | al-Nadwī, «السيرة النبوية» | the owner, 2026-11-27 (with al-Nadwī's permission in his words) | the whole e-text (743 Shamela pp.) | ONE story, chapters 101–140 (40 chapters, 230 sentences, 3,422 tokens), printed pp. 157–183 (134–140 in round 7) | chapters 1–100 reserved (preface, Faṣl 1); from p. 174 «[إسلام أبي بكر بن أبي قحافة …:]» (printed 183) to the end — about 587 printed pages |
 | 8528 | al-Kāndhlawī, «حياة الصحابة» (ed. Maʿrūf) | the owner, 2026-12-10 | 25 spans verbatim (v371-H) + the table of contents | **4 this round** (`hayat-salman-wa-qudama`, `hayat-ibn-rawaha-yajlis`, `hayat-salman-fi-al-madbagha`; round 7 `hayat-anas-ibn-al-nadr`) | 21 spans (§ 2) |
 | 10906 / 22669 | al-Dhahabī, «سير أعلام النبلاء» (Risāla; Dār al-Ḥadīth the witness) | ours (v333 / v358 / v371-I) | span + witness files | 14 `siyar-*` | `siyar-abu-hanifa-yatruku-al-kalam` LEFT OUT (v372-STO: a fiqh question on divorce and menses) |
 | 30089 | Raʾfat al-Bāshā, «صور من حياة الصحابة» | ours (v365-S1) | pp. 1–700 | 3 `suwar-*` | the rest of vol. 1–2 (round 7: the Anas ibn Mālik section authored, not shelved — § 2) |
@@ -68,7 +68,10 @@ they are DATA's and ML's (the sheet's test rows are locked and were not used).
     the ya, the predicate put first), the print's detached «ب «الصّادق» وب «الأمين»» kept as lone bāʾ tokens, Waraqa's answer — «لم يأت … إلا
     عاداه النّاس» (an emptied exception) and **«وإن أدركت ذلك اليوم … نصرتك نصرا مؤزّرا» (a condition with two past verbs in the seat of jazm)** — and
     «وبدأ القرآن ينزل» (a verb of beginning); 7 + 3 s / 65 + 33 t; 4 new keys (verbs عَادَى «to show enmity» from the stored عَادَى cells, فَتَرَ،
-    تَتَابَعَ). Package **38 chapters / 221 sentences / 3,331 tokens**. Level 5 (the package's).
+    تَتَابَعَ); **139** «إِسْلَامُ خَدِيجَةَ … وَأَخْلَاقُهَا» (2 s / 19 t; kāna ×2, four presents in raf' as its predicates) and **140** «إِسْلَامُ عَلِيِّ بْنِ أَبِي
+    طَالِبٍ، وَزَيْدِ بْنِ حَارِثَةَ …» (7 s / 72 t; a nominal ḥāl with «يَوْمَئِذٍ», kāna ×3, the five nouns, «سِنِينَ» attached to the sound plural, the
+    saying «وأهل البيت أدرى بما فيه»), the two short sections under the editor's next bracketed headings; 5 new keys (verbs آزَرَ from the stored
+    آخَذَ cells, هَوَّنَ). Package **40 chapters / 230 sentences / 3,422 tokens**. Level 5 (the package's).
   - `hayat-anas-ibn-al-nadr` — «فَمَا تَصْنَعُونَ بِالْحَيَاةِ بَعْدَهُ؟», 2:126: Ibn Isḥāq's report of Anas ibn al-Naḍr at Uḥud (8 s / 80 t; proposed 3,
     **measured 3.54 → Level 4** — the chain's rare names); its two dashes kept as punctuation; one new key (الْبِدَايَة). The e-text's few vowels
     («عديِّ», «ألقَوا», «قُتل») kept, ours listed in the attribution.
@@ -124,7 +127,7 @@ Abū Ḥanīfa's testament to Abū Yūsuf), al-Ṣaʿīdī's «بغية الإي
 |---|---|---|---|---|---|
 | `al-kafiya` | 442 | 36 | 20 | 386 | `al-kafiya-matn-shamela-src.txt`; `kafiya-ibn-hajib-sual-cevap.txt`; `al-kafiya-matn-shamela-src.txt` |
 | `al-maqamat-birgivi` | 149 | 149 | 0 | 0 | `maqamat-birgivi-src.txt` |
-| `al-sira-al-nabawiyya-nadwi` | 221 | 221 | 0 | 0 | `al-sira-al-nabawiyya-nadwi-src.txt` |
+| `al-sira-al-nabawiyya-nadwi` | 230 | 230 | 0 | 0 | `al-sira-al-nabawiyya-nadwi-src.txt` |
 | `al-usul-al-munifa` | 350 | 350 | 0 | 0 | `usul-al-munifa-src.txt` |
 | `aqaid-ahl-al-sunna` | 170 | 138 | 8 | 24 | `aqaid-nasafi-matn-full.txt` |
 | `bad-al-amali` | 67 | 65 | 2 | 0 | `emali-qasida-ottoman.txt` |
@@ -220,7 +223,7 @@ Abū Ḥanīfa's testament to Abū Yūsuf), al-Ṣaʿīdī's «بغية الإي
 | `wasiyyat-abi-hanifa-samti` | 82 | 81 | 1 | 0 | `wasiyya-samti-arabic.txt` |
 | `wasiyyat-abi-hanifa-L2` | 18 | 0 | 0 | 18 | — none in research/sources |
 | `wasiyyat-abi-yusuf-L5` | 27 | 25 | 1 | 1 | `ashbah-ibn-nujaym-wasiyya-abi-yusuf-src.txt` |
-| **all 98** | **7056** | **4485** | **255** | **2316** | |
+| **all 98** | **7065** | **4494** | **255** | **2316** | |
 
 **The divergences, story vs source** (letters only; «story → source»; the story's received wording stands — nothing was edited):
 
@@ -286,5 +289,5 @@ Abū Ḥanīfa's testament to Abū Yūsuf), al-Ṣaʿīdī's «بغية الإي
 ## 5. Left
 
 - The Talkhīṣ: a closer reading of its 335 «not found» rows against «بغية الإيضاح» (done above only by letters).
-- al-Nadwī from 139: «[إسلام خديجة رضي الله عنها وأخلاقها:]» (p. 183), ʿAlī and Zayd, Abū Bakr and the first Muslims (pp. 183–).
+- al-Nadwī from 141: «[إسلام أبي بكر بن أبي قحافة وفضله في الدعوة إلى الإسلام:]» (p. 183) and the first Muslims (pp. 183–).
 - The 21 Ḥayāt spans (above); the rest of Ibn Saʿd; the Ṣuwar Anas section (above) once the owner decides on the series' length rule.

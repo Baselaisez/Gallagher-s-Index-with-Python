@@ -21970,12 +21970,15 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       // (v373-SRC, round 7) appended — «بين يدي ورقة بن نوفل» (the editor's bracketed heading), its first three paragraphs:
       [136, 'بين يدي ورقة بن نوفل', 'وقدقالتذلك'],
       // (v373-SRC, round 7) appended — the rest of «بين يدي ورقة»: Waraqa's words and «أَوَ مُخْرِجِيَّ هُمْ؟!» (137); his answer and the pause of the revelation (138):
-      [137, 'بين يدي ورقة بن نوفل', 'واخبررسول'], [138, 'بين يدي ورقة بن نوفل', 'قالورقه']];
+      [137, 'بين يدي ورقة بن نوفل', 'واخبررسول'], [138, 'بين يدي ورقة بن نوفل', 'قالورقه'],
+      // (v373-SRC, round 7) appended — the two short sections after it (the editor's bracketed headings): Khadīja's Islam (139); ʿAlī and Zayd (140):
+      [139, 'إسلام خديجة رضي الله عنها وأخلاقها', 'وامنتبه'], [140, 'إسلام علي بن أبي طالب، وزيد بن حارثة رضي الله عنهما', 'ثماسلمعلي']];
     // (v373-SRC, round 7) [33, 194, 3025] → [35, 206, 3174]: WITHOUT chapters 134–135 the package is the round-6 one (33 chapters, 194 / 3025);
     // WITH them +2 chapters, +5 + 7 sentences, +47 + 102 tokens (the two ledger lines above) — no older chapter file changed;
     // then [35, 206, 3174] → [36, 211, 3233]: chapter 136 (+5 sentences, +59 tokens), the same proof;
-    // then [36, 211, 3233] → [38, 221, 3331]: chapters 137–138 (+7 + 3 sentences, +65 + 33 tokens), the same proof
-    const COUNTS = [38, 221, 3331], LEVEL = 5;
+    // then [36, 211, 3233] → [38, 221, 3331]: chapters 137–138 (+7 + 3 sentences, +65 + 33 tokens), the same proof;
+    // then [38, 221, 3331] → [40, 230, 3422]: chapters 139–140 (+2 + 7 sentences, +19 + 72 tokens), the same proof
+    const COUNTS = [40, 230, 3422], LEVEL = 5;
     const PERMISSION = '«I do have the permission of al-Nadwī. And al-Nadwī bestowed all his Arabic teaching materials of this kind on the whole Islamic world; his family holds no copyright.»';
     const raw = fs.readFileSync(path.join(ROOT, 'research/sources/al-sira-al-nabawiyya-nadwi-src.txt'), 'utf8').normalize('NFC');
     let matn = [], keep = false;   // al-Nadwī's matn only: the hashiya (the editor's notes) is never read
