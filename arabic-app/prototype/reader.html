@@ -28940,6 +28940,61 @@ class Nahw342Engine {
 Object.assign(Nahw342Engine.RULES, Nahw342Engine.RULES355N1);   // v355-N1: the rule rows of the block above
 Object.assign(Nahw342Engine.RULES, Nahw342Engine.RULES360SH);   // v360-Sh: the rule rows of the block above
 { const L0 = Murib.line; Murib.line = function (rows, i) { const L = L0.call(this, rows, i); let v = null; try { v = Nahw342Engine.post(rows, i, L); } catch (e) { v = null; } return v || L; }; }
+/* (v373-RULE) TWO RULES OF THE ALFIYYA'S SHARḤ the rule extractor's probes found unread, on the finished line (after Nahw342Engine's). Exact, each with its line:
+   · wasf373 — the waṣf raises its doer in the khabar's place after «لَيْسَ», «غَيْر» and a question noun too, not after the hamza / «مَا» / «هَلْ» alone: «وكذلك لا فرق
+     بين أن يكون النفي بالحرف كما مثل أو بالفعل كقولك ليس قائم الزيدان … وتقول غير قائم الزيدان» (Ibn ʿAqīl l. 1787). The waṣf singular, the noun a definite dual or sound
+     plural — nothing else fits (a khabar would agree). With a singular noun nothing is said here.
+   · inFail373 — «وكذلك كل اسم مرفوع وقع بعد إن أو إذا فإنه مرفوع بفعل محذوف وجوبا» (l. 4684): a noun in written rafʿ right after «إِنْ», a verb after it in its clause whose
+     doer is hidden — the doer of the dropped verb, no mubtadaʾ (إِذَا is Nahw342's idhaFail). Silent on the denying «إِنْ … إِلَّا» and where no verb follows.
+   Twin: qissa_core/core_grammar/nahw/nahw373.py. Off: Nahw373.off = true. */
+class Nahw373 {
+  static off = false; static _busy = false;
+  static CITE = { wasf373: ["بين أن يكون النفي بالحرف كما مثل أو بالفعل كقولك ليس قائم الزيدان", "ibn_aqil:1787"], inFail373: ["وكذلك كل اسم مرفوع وقع بعد إن أو إذا فإنه مرفوع بفعل محذوف وجوبا", "ibn_aqil:4684"] };
+  // the plain facts of a word the rules read: what the twin is given
+  static row(r){ const N = Nahw342Engine; return { w: N.nf(r), noun: N.isNoun(r), verb: N.isVerb(r), jarr: !!(r.afterJarr || r.fusedJarr), part: N.partOf({ w: N.nf(r).replace(/[ًٌٍ]$/, "ٌ") }) || "", stop: /[.:!؟؛]\s*$/.test(String(r.w || "") + String(r.punct || "")) }; }
+  static flat(w){ return Nahw342Engine.flat({ w }); }
+  // → null | {rule, kind: act | pass, at: the word the line is of, head: true (the waṣf's or غير's own line loses its khabar), verb}
+  static wasfAt(R, i){
+    const r = R[i], p = R[i - 1], q = R[i - 2]; if (!r || !p || !q || !r.noun || r.jarr || !p.noun || !p.part) return null;
+    if (!/^ال/.test(this.flat(r.w)) || !/(?:انِ?|ونَ?)$/.test(r.w)) return null;
+    const qf = this.flat(q.w).replace(/^[وف](?=ليس|غير|كيف|متي|اين)/, ""), ghayr = qf === "غير";
+    if (ghayr ? !/ٍ$/.test(p.w) || !/ُ$/.test(q.w) : !/^(ليس|كيف|متي|اين)$/.test(qf) || !/ٌ$/.test(p.w)) return null;
+    if (/(?:ان|ون|ين|ات|ه)$/.test(this.flat(p.w)) || i >= 3 && !R[i - 3].stop && this.flat(q.w) === qf && this.flat(R[i - 3].w) !== "نحو") return null;
+    return { rule: "wasf373", kind: p.part };
+  }
+  static inAt(R, i, hidden){
+    const r = R[i], p = R[i - 1]; if (!r || !p || !r.noun || r.jarr || !/^[وف]?َ?إِ?(?:نْ|نِ|ن)$/.test(p.w) || !(i === 1 || /^[وف]/.test(p.w) || R[i - 2].stop)) return null;   // it opens its clause: «بَعْدَ إِنْ …» cites the letter
+    if (!/(?:ُ|ٌ|انِ|ونَ)$/.test(r.w)) return null;
+    for (let j = i + 1; j < R.length && j <= i + 6; j++) {
+      const b = this.flat(R[j].w); if (/^(الا|لما)$/.test(b)) return null;
+      if (R[j].verb) return hidden(j) ? { rule: "inFail373", verb: j } : null;
+      if (R[j].stop || R[j].noun && !R[j].jarr && !/ِ$|ٍ$|ينَ$|هِ$|هَا$/.test(R[j].w)) return null;
+    }
+    return null;
+  }
+  static post(rows, i, L){
+    if (this.off || this._busy || !L || !L.ar || !rows[i]) return null;
+    const r = rows[i], f = this.flat(Nahw342Engine.nf(r)), near = k => rows[k] ? this.flat(Nahw342Engine.nf(rows[k])) : "";
+    const Q = /^[وف]?(ليس|غير|كيف|متي|اين)$/;
+    const cand = Q.test(near(i - 2)) || Q.test(near(i - 1)) || Q.test(f), inn = /^[وف]?ان$/.test(near(i - 1));
+    if (!cand && !inn) return null;
+    const R = rows.map(x => this.row(x)), base = () => (L.ar.match(/^[^،]*(?:، مَرْفُوعٌ(?: وَعَلَامَةُ رَفْعِهِ [^،.]+)?)?/) || ["اسْمٌ"])[0];
+    if (cand) {
+      const v = this.wasfAt(R, i);
+      if (v) { const b = base(), pas = v.kind === "pass"; return Object.assign({}, L, { ar: b + (/مَرْفُوعٌ/.test(b) ? "" : "، مَرْفُوعٌ") + "، " + (pas ? "نَائِبُ فَاعِلٍ" : "فَاعِلٌ") + " سَدَّ مَسَدَّ الْخَبَرِ.",
+        en: "the " + (pas ? "deputy doer" : "doer") + " of the waṣf, standing in the khabar's place", tr: "vasfın " + (pas ? "nâib-i fâili" : "fâili") + "; haberin yerini tutar", n373: v.rule }); }
+      for (const d of [1, 2]) if (/، وَخَبَرُهُ «[^»]+»/.test(L.ar) && this.wasfAt(R, i + d))
+        return Object.assign({}, L, { ar: L.ar.replace(/، وَخَبَرُهُ «[^»]+»/, ""), en: String(L.en || "").replace(/ — and its khabar is «[^»]+»/, ""), tr: String(L.tr || "").replace(/ — ve haberi «[^»]+»/, ""), n373: "wasf373Head" });
+    }
+    if (inn) {
+      this._busy = true; let v = null; try { v = this.inAt(R, i, j => { const vl = Nahw342Engine.lineOf(rows, j); return /ضمير مستتر|مستتر جوازا|الفاعل ضمير/.test(vl) && !/وفاعله «|ونائب فاعله «/.test(vl); }); } finally { this._busy = false; }
+      if (v) { const vl = Nahw342Engine.lineOf(rows, v.verb), pas = /مبني للمجهول|نائب الفاعل/.test(vl), b = base(), vw = Nahw342Engine.nf(rows[v.verb]); return Object.assign({}, L, { ar: b + (/مَرْفُوعٌ/.test(b) ? "" : "، مَرْفُوعٌ") + "، " + (pas ? "نَائِبُ فَاعِلٍ" : "فَاعِلٌ") + " لِفِعْلٍ مَحْذُوفٍ وُجُوبًا يُفَسِّرُهُ الْمَذْكُورُ «" + vw + "».",
+        en: "the " + (pas ? "deputy doer" : "doer") + " of a verb dropped of necessity, which the written «" + vw + "» explains («إِنْ» takes only a verb)", tr: "mahzûf bir fiilin " + (pas ? "nâib-i fâili" : "fâili") + " — onu zikredilen «" + vw + "» tefsir eder («in» yalnız fiile girer)", n373: v.rule }); }
+    }
+    return null;
+  }
+}
+{ const L0 = Murib.line; Murib.line = function (rows, i) { const L = L0.call(this, rows, i); let v = null; try { v = Nahw373.post(rows, i, L); } catch (e) { v = null; } return v || L; }; }
 // ── v342-N END
 // ── v345-R BEGIN · the roles Murib did not name (research/engine-gaps-2026-11-27.md items 1–7; source: scratchpad roles345/eng345.js)
 /* One hook, after the v342-N one: post(rows, i, L) reads the line Murib (and Nahw342Engine) composed and rewrites only the role a rule's
