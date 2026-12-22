@@ -105,13 +105,16 @@ class Examples(Recogniser):
         r.examples = list(dict.fromkeys(x.strip(" ،,.:") for x in r.examples if x.strip(" ،,.:")))
 
     def _run(self, s: Statement, j: int) -> int:
-        f, k = s.f, j
+        f, k, seen = s.f, j, set()
         while k < len(f.toks) and k - j < self.longest:
             w = f.toks[k].n
             if s.in_quote[k] and k == j:
                 return j
             if k > j and (s.in_quote[k] or w in C.EX_STOP or strip_wf(w) in C.EX_STOP and w[:1] in "وف" or w in C.FORMS and len(w) > 4 and k - j >= 2):
                 break
+            if k > j and w[:1] == "ف" and w[1:] in seen:
+                break                                                        # «زيدٌ قائمٌ فزيدٌ مبتدأٌ»: the author takes his example apart
+            seen.add(w)
             if k == j and w in C.EX_STOP and w not in ("كان", "ان", "لا", "ما", "من", "مع", "عند", "علي", "في", "الي"):
                 break
             k += 1
