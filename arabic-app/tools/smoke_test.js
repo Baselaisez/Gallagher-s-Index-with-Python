@@ -15520,7 +15520,8 @@ if (!CHROME) {
        claimed) — listed for the next engine round */
     /* (v372-ENG, 2026-12-21) 60 / 1,057 → 55 / 1,057, rate371 at the measured fraction: the five «مَا» judged E on 2026-12-11 (research/story-audit-triage-delta-l371.json) are read
        by rule now — MaEngine's five frames (the maṣdarī after «بَعْدَ», the negation before «حَتَّى», the two questions, the relative closed by its ẓarf); no record added */
-    if (rate371('«مَا» read against its authored line', m.wrong, m.right + m.wrong, [55, 1057]) || m.right < 660) throw new Error((rate371.last || '') + ' — the «مَا» measure fell: ' + J(m) + ' (floor: right ≥ 660)');
+    /* (v372-INT, 2026-12-21) 55 / 1,057 → 52 / 1,082, measured on the merged tree after the four MaEngine frames, the citing «نَحْوُ» and the line reader's dash (CLAUDE.md «v372-INT»; rate371: never looser) */
+    if (rate371('«مَا» read against its authored line', m.wrong, m.right + m.wrong, [52, 1082]) || m.right < 660) throw new Error((rate371.last || '') + ' — the «مَا» measure fell: ' + J(m) + ' (floor: right ≥ 660)');
   });
 
   await check('wave 185 — Marāḥ al-Arwāḥ part five is on the shelf (the sixty pronouns and how they are counted; the origin of هُوَ and the mīm of هُمَا and أَنْتُمَا), its lines say what the words wear (the decade follows the sound plural, اثْنَيْنِ the dual, the imperative on a sukūn takes its kasra only before a sākin, أُدْخِلَ is the passive); the rules it called for hold with their controls (after a nāṣib «أُفْعِلَ» is the muḍāriʿ; a jarr letter alone is the letter; the muḍāriʿ of ṣāra opens kāna\'s clause; a yāʾ-form seated as kāna\'s khabar is no naʿt of the majrūr before it); and across every text a passive verb\'s line names the DEPUTY doer in all three languages, and no word is left at the bare line «اسْمٌ.»', async () => {
@@ -19012,7 +19013,8 @@ if (!CHROME) {
     // (v365 merge, second, 2026-11-30) miss 65 → 67, measured on the new sets alone (suwar-* 232 read, 5 missed; Shudhūr ch. 8–11 none; the older shelf 62): the five are the engine's — «حِمْصَ» ×3 (suwar-amirukum-faqir s1, suwar-ma-bika-ya-umayr s18, s20) and «شُرَاحِيلَ» (suwar-bal-uqimu-maak s19), diptotes in jarr read as sound (the lines' «بِالْفَتْحَةِ نِيَابَةً عَنِ الْكَسْرَةِ» are right: feminine + foreign, the Alfiyya's «كَجُورَ»), «أَبِي» (suwar-bal-uqimu-maak s19, raf' by the ḍamma estimated before the speaker's yāʾ) read by the wāw
     // (v371-T, 2026-12-10) the count pin «misses ≤ 67, «mabni» ≤ 6» is a RATE pin at the measured fraction (rate371): a book that lands raises the count, not the rate
     // (v371-G) 72 / 41,042 on the merged shelf → 63 / 41,042: the five misses of the new stories fixed at their rule (تَرُدِّيهِ، بِطَرَسُوسَ، بِمَنْبِجَ، لِعُقْبَةَ، فِيهِ) and four older ones by the same rule (حِمْصَ ×3, شُرَاحِيلَ — a name in jarr wearing its fatḥa); the new measured fraction is the pin; «mabni» 6 / 41,042
-    if (rate371('SignEngine: the audit\'s misses', r.n - r.hit, r.n, [63, 41042]) || rate371('SignEngine: «mabni» on a case line', r.mabni, r.n, [6, 41042]) || r.hit < 34327) throw new Error((rate371.last || '') + ' — the audit: ' + J({ n: r.n, hit: r.hit, miss: r.n - r.hit, mabni: r.mabni }));
+    /* (v372-INT, 2026-12-21) 63 / 41,042 → 64 / 41,874 and 6 / 41,042 → 6 / 41,874 (the merged shelf, the five nouns on the speaker's yāʾ before a ẓarf or a question word; both rates lower) */
+    if (rate371('SignEngine: the audit\'s misses', r.n - r.hit, r.n, [64, 41874]) || rate371('SignEngine: «mabni» on a case line', r.mabni, r.n, [6, 41874]) || r.hit < 34327) throw new Error((rate371.last || '') + ' — the audit: ' + J({ n: r.n, hit: r.hit, miss: r.n - r.hit, mabni: r.mabni }));
   });
   await check('v345 — the naḥw ledgers\' own examples the notes carried and the engines misread (Shudhūr R13, R17, R21, R23, R72–R81, R85, R88, R97, R106, R126, R137–R150, R154, R161, R173, R205, R210; Qawāʿid m.98, m.415, m.439–453; Iẓhār l. 26, 33, 110, 113, 122, 131; Kāfiya 4:s5, 16:s14, 28:s10 and the digest) — and the singles: AdabEngine naibNotFail, the manṣūbāt naʿt veto', async () => {
     const r = await page.evaluate(() => { const H = x => String(x || '').normalize('NFC').replace(/[ً-ْٰـ]/g, ''); const L = (s, w) => { const rows = SentenceAnalyzer.analyze(s); const i = typeof w === 'number' ? w : rows.findIndex(x => H(x.w) === w); return i < 0 ? '(no ' + w + ')' : H((Murib.line(rows, i) || {}).ar); };
@@ -19181,7 +19183,8 @@ if (!CHROME) {
     // (merged shelf: the Ṭabaqāt's 2 and the Sīra's 3 together — re-measured on the merged tree)
     // (v371-T, 2026-12-10) the count pin «≤ 22» is a RATE pin at the measured fraction (rate371): a book that lands raises the count, not the rate
     // (v371-G) 22 / 1,313 on the merged shelf → 19 / 1,316: the three أَنَّ of the new stories (after لَوْ, kāna\'s khabar, the doer of بَلَغَنِي) fixed at their seat; the new measured fraction is the pin
-    if (r.hit < 1179 || rate371('InnaEngine: the seats missed', r.miss, r.hit + r.miss, [19, 1316]) || (r.seat.ibtida || {}).hit < 186 || (r.seat.atf || {}).hit < 70) bad.push(JSON.stringify({ hit: r.hit, miss: r.miss, ibtida: r.seat.ibtida, atf: r.seat.atf }));
+    /* (v372-INT, 2026-12-21) 19 / 1,316 → 19 / 1,339 (the merged shelf; the isnād tail through a name chain) */
+    if (r.hit < 1179 || rate371('InnaEngine: the seats missed', r.miss, r.hit + r.miss, [19, 1339]) || (r.seat.ibtida || {}).hit < 186 || (r.seat.atf || {}).hit < 70) bad.push(JSON.stringify({ hit: r.hit, miss: r.miss, ibtida: r.seat.ibtida, atf: r.seat.atf }));
     if (bad.length) throw new Error(bad.join(' · '));
   });
 
@@ -19261,7 +19264,8 @@ if (!CHROME) {
        v371-G stood at 372 / 99,971 and passed the old pin; the one record that put it over is al-Nadwī 127:s3:27 «لَتَهْدِي» (written «لِتَهْدِي»: the lām of ibtidāʾ slid
        onto the predicate of «إِنَّ» taken for the lām of command — Ibn ʿAqīl l. 3524), judged E in research/story-audit-triage-delta-sira.json (v371-N2); per-record
        comparison with v371-G's list: that record alone is new, none gone. v371-K's guards on Fil371 move no record (one undecided ending became a hit). */
-    if (rate371('DabtEngine: the case endings contradicted', contra, C.hit + contra, [373, 100187]) || C.hit < 87169) throw new Error((rate371.last || '') + ' — corpus (2026-11-27: agree 86,893, contra 663 → agree 87,169, contra 303): ' + J({ hit: C.hit, contra, und: C.und }));
+    /* (v372-INT, 2026-12-21) 373 / 100,187 → 378 / 101,653 (0.3719 % < 0.3723 %): the merged shelf after the vowelling post-pass (the disjoined letters, the root nūn, حِينَ before a past verb, the name after «بْن») */
+    if (rate371('DabtEngine: the case endings contradicted', contra, C.hit + contra, [378, 101653]) || C.hit < 87169) throw new Error((rate371.last || '') + ' — corpus (2026-11-27: agree 86,893, contra 663 → agree 87,169, contra 303): ' + J({ hit: C.hit, contra, und: C.und }));
     const FL = { maful: 3534, mudafIlayh: 6918, nat: 2522, atf: 3932, badal: 519, tawkid: 80, fail: 3565, mubtada: 3382, khabar: 3071, jarr: 9370, raf: 5170, nasbVerb: 831, jazm: 611, shart: 165, mazi: 9231, amr: 718, hal: 736, zarf: 1612, kanaIsm: 968, naib: 560, jarrPron: 2006, mabni: 23619 };
     const low = Object.entries(FL).filter(([k, v]) => (C.hitBy[k] || 0) < v); if (low.length) throw new Error('an agreeing rule fell below its 2026-11-27 count: ' + J(low.map(([k, v]) => [k, C.hitBy[k] || 0, v])));
     const rd = f => JSON.parse(fsx.readFileSync(pathx.join(__dirname, '..', 'research', f), 'utf8'));
@@ -24464,7 +24468,8 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     // (v348-A) 5 → 6, measured: the shelf without the proverbs' shelf holds 5; the one new, «أَقَامَ مَكَانَهُ» (mathal-ati-al-qaws-bariha 1:s4:8), is authored a ẓarf of place — he stayed where he was — and the engine names an object (the engine's)
     // (v352-K) 6 → 7: «وَكُلَفَهُ» (khasais-iradat-al-arab s4), authored «مَعْطُوفٌ عَلَى مَشَاقَّهُ» — conjoined to the object, as the line says, where the engine names the conjunct itself an object (both are naṣb; the line is the parse); the shelf without the readings holds 6
     // (v371-T, 2026-12-10) the count pin «≤ 7» is a RATE pin at the measured fraction (rate371): a book that lands raises the count, not the rate
-    if (rate371('the object carrying its pronoun: named where the lines do not', r.fp, r.both + r.fp, [7, 457]) || r.both < 335) throw new Error((rate371.last || '') + ' — against the authored lines: ' + J({ both: r.both, auth: r.auth, fp: r.fp, list: r.list }));   // (v336-Sh) 3 → 4: al-usul-al-munifa:23:s7:34 مَرْضَاتَهُ is now «مَفْعُولٌ بِهِ لِاسْمِ الْفَاعِلِ «طَالِبًا»» (Shudhūr R92) where the line says «خبر كان … بالكسرة» — the v329 corpus slip
+    /* (v372-INT, 2026-12-21) 7 / 457 → 7 / 483 (the merged shelf; «وَيْحَكِ» the mafʿūl muṭlaq) */
+    if (rate371('the object carrying its pronoun: named where the lines do not', r.fp, r.both + r.fp, [7, 483]) || r.both < 335) throw new Error((rate371.last || '') + ' — against the authored lines: ' + J({ both: r.both, auth: r.auth, fp: r.fp, list: r.list }));   // (v336-Sh) 3 → 4: al-usul-al-munifa:23:s7:34 مَرْضَاتَهُ is now «مَفْعُولٌ بِهِ لِاسْمِ الْفَاعِلِ «طَالِبًا»» (Shudhūr R92) where the line says «خبر كان … بالكسرة» — the v329 corpus slip
   });
   await check('v327 — kāna and its sisters raise an ISM, never a doer (Shudhūr R70, R71, R200; triage I-2, NasikhGate): the concealed and the attached ism are «اسْمُهَا» (كَانَ أَبْعَدَ، فَصَارَ بَشَرًا، كُنْتُ نَائِمًا، لَا يَزَالُونَ مُخْتَلِفِينَ); دَامَ is a nāsikh only after مَا (مَا دُمْتُ حَيًّا: the tāʾ its ism, حَيًّا its khabar) and زَالَ only after a negation — زَالَ الْخَطَرُ and دَامَ الْمَطَرُ are complete, their noun the doer; a sister with nothing after it names both readings; against the authored lines ≥ 880 agree and no more than 38 differ (complete kāna by meaning, and authored slips)', async () => {
     const J = JSON.stringify;
@@ -26359,7 +26364,8 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     // (v372-ENG, 2026-12-21) 1,212 / 83,257 → 1,201 / 83,248, the claims read ONCE: gone 13 (five «مَا» and «هَاتِهَا» of the ten judged E on 2026-12-11, «بَعْدَ مَا طُعِنَ», five
     // «مُتَعَدٍّ» — the manqūṣ whose kasratān stands before its shadda —, «مُنْذُ يَوْمَانِ»), new 2, both judged E in the triage file's «v372» (al-Nadwī 116:s2:3 «أَبْعَدَ»: no claim
     // rewrites the row any more; 110:s4:4 «مَا»: the engine and the line agree, the line reader does not); four «مُتَعَدٍّ» that agreed in jarr are silent.
-    const rg = rate371('the claim against the authored lines: disagree', G.disagree, G.judged, [1201, 83248]); if (rg) throw new Error(rg + ' ' + JSON.stringify(G.by_pair));
+    // (v372-INT, 2026-12-21) 1,201 / 83,248 → 1,203 / 84,514 (1.423 % < 1.443 %): the merged shelf, this round's rules; the twenty new disagreements judged in the triage file («by»: «v372-INT»)
+    const rg = rate371('the claim against the authored lines: disagree', G.disagree, G.judged, [1203, 84514]); if (rg) throw new Error(rg + ' ' + JSON.stringify(G.by_pair));
     /* every disagreement is a judged record: the pin's own list (research/case-hoca-v371.json, the 1,165 of 4a35f67) or the v371-J triage (today's records,
        the older shelf's explained ones) — a NEW disagreement fails here even under the rate */
     const RJ = f => JSON.parse(fs.readFileSync(path.join(path.resolve(__dirname, '..'), f), 'utf8')), T371 = RJ('research/story-audit-triage-delta-case371.json');
@@ -26400,7 +26406,8 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (R.shelf < 8000 || R.lines < 45000 || F.review.n < 900 || R.probes < 80 || R.perturbed < 2000) throw new Error('under the floors: ' + JSON.stringify([R.shelf, R.lines, F.review.n, R.probes, R.perturbed]));
     if (R.seeds < 52 || R.seeds_caught !== R.seeds) throw new Error('seeds caught ' + R.seeds_caught + ' of ' + R.seeds + ': ' + JSON.stringify(R.seeds_missed));
     if (R.controls < 37 || R.controls_silent !== R.controls) throw new Error('controls silent ' + R.controls_silent + ' of ' + R.controls + ': ' + JSON.stringify(R.controls_loud));
-    const rq = rate371('the Qawāʿid checker\'s false alarms on the shelf', R.shelf_alarms, R.shelf, [45, 8139]); if (rq) throw new Error(rq + ' ' + JSON.stringify(R.shelf_by_rule));
+    // (v372-INT, 2026-12-21) 45 / 8,139 → 43 / 8,270: the merged shelf after three rules (the written shadda of أَنَّ, kāna's past forms after لَمَّا, the maqṣūr behind its jarr letter), page and twin
+    const rq = rate371('the Qawāʿid checker\'s false alarms on the shelf', R.shelf_alarms, R.shelf, [43, 8270]); if (rq) throw new Error(rq + ' ' + JSON.stringify(R.shelf_by_rule));
   });
   // <<< v371-Q (the Qawāʿid checker's twins)
   // >>> v372-OOP (the reading gates' twins)

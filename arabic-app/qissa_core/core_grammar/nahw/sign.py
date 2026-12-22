@@ -424,8 +424,9 @@ class SignClassifier:
             return R("muthanna", "a dual annexed: its nūn dropped, the yāʾ after a fatḥa")
         # (v372-INT) the yāʾ-form before a word whose written ending is a fatḥa or a ḍamma: no muḍāf ilayh (a muḍāf ilayh is in jarr) —
         # «قُتِلَ أَخِي يَوْمَ الْيَمَامَةِ», «يَا أَخِي كَيْفَ أَنْتَ»: the speaker's yāʾ (the page's SignEngine.classify, yaNotJarr372)
-        ya_not_jarr = (not self.off_int372 and any_("^(ابي|اخي|حمي)$")
-                       and _t("[ًٌَُ]ا?$", re.sub("[«»\"،؛.:!؟]", "", nfc(nxw or "")).replace("ّ", "")))
+        ya_not_jarr = (not self.off_int372 and any_("^(ابي|اخي|حمي)$") and bool(o.next)   # before a ẓarf or a question word (never a name: أَبِي حَنِيفَةَ)
+                       and _t("[َُ]$", re.sub("[«»\"،؛.:!؟]", "", nfc(nxw or "")).replace("ّ", ""))
+                       and _t("^(يوم|ليلة|ساعة|حين|وقت|عام|شهر|غداة|عشية|صباح|مساء|كيف|اين|متى|انى)$", bare(nxw or "").translate(_ALEF)))
         annexed5 = annexed or bool(not ya_not_jarr and o.next and _t("^(noun|propn)$", o.next_pos) and not _t("^[وف]َ", nxw)
                                    and (propn or (not TANWIN.search(nxw) and not has_al(nxw))))
         annex363 = bool(not ya_not_jarr and o.next and o.next_pos == "noun" and not _t("^[وف]َ", nxw) and has_al(nxw) and not TANWIN.search(nxw))
