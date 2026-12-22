@@ -1887,3 +1887,19 @@ Pages run 47385588029 succeeded: v370 is live. CI is green on `0d33210` and `108
 - The locked set has now been read once, with no fix before the read. It stays clean until an engine fix lands; after that it is the owner's to retire or keep.
 
 **Decision held for the owner:** the binding rule is «the whole suite green before any push of code». The push of the 93 commits waits for his word. My recommendation: push as it stands, with v372-H's failure recorded; next round, fix the certainty over-claim on the ḥadīth TRAIN / DEV sets only.
+## 2026-12-22 07:45 UTC — pushed on the owner's word; the Colab bundle rebuilt; v373 started (four agents)
+
+**The owner said:** «Go on. Also teach me how to do this weeks training on CoLab keep developing for better. Fix the failures and create more successful sarf nahw OOPs and qawaid engines in Python improve the model. Extracting the sources implying the stories. Finding new stories and texts from given shamel links. Optimisation and speed».
+Decided: push as it stands, with the one failing check, «v372-H roles» (the locked ḥadīth test, failing at its first read; an old weakness; see the ~04:10 entry). The two confirmations he was asked for (the v368-V ceiling 19 → 20; the figure trainer's hash-keyed draw) are taken as accepted by «Go on».
+
+**Landed:**
+- **Pushed** `cbcafa9b` — the 93 commits of v372: ENG, OOP, SEC, QWD, STO, DATA and RUL merges, INT, INT2, the kāna lines. The whole suite before the push: 733 of 734; the one failure is v372-H.
+- `366a9ea0` — the v372 Colab bundle rebuilt on the pushed tree. Train 12,715 rows (shelf 7,960, quran-roles 3,497, owner 289, iarab-quran 515, iarab-hadith 454); dev 4,327; 0 TEST rows in the bundle; RESULT CLEAN. 3.0 MB, sent to the owner with the three notebooks.
+
+**Started v373** (all Opus high; worktrees from `cbcafa9b`; shared rules in `<scratchpad>/rules373.md`):
+- **HAD** (/home/user/q-had373) — the certainty over-claim on ḥadīth: on hadith372train, vowelled strict, 5 of 10 words shown as certain are wrong. Also the five heads QWD held back, the named engine misses, and jumla_equal's 299 / 600.
+- **TWIN** (/home/user/q-twin373) — more Python twins (RootFinder, doerSlot334, MansubEngine, the decision's judges), qawāʿid rules mined from the classical TRAIN statements (Python and page), and speed: the door, the first open of a story, cold lab opens, the Alfiyya course page.
+- **ML** (/home/user/q-ml373) — the in-app models measured held-out (IrabModel, figure, bāb, Tashkil prior, taggers), and readiness for the owner's round-2 Colab results (`ft_eval.py` on a mock).
+- **SRC** (/home/user/q-src373) — the owner's Shamela links listed (what is imported, what is left), the next stories from them, al-Nadwī from chapter 132, and the received sources of stories not yet in research/sources.
+
+**Waiting on people:** the owner's Colab round 2 (bundle sent); STO's content questions; the template «الْفَاعِلُ … نَاقِصٌ» in older imports; a working API key; the kanal sheets; the irab-300 focused sheet; 059#7.
