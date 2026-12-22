@@ -1,4 +1,4 @@
-v371-M — LEAKAGE REPORT of the fine-tuning data (tools/ml/ft_data.py build, 2026-12-21T13:12:52Z)
+v371-M — LEAKAGE REPORT of the fine-tuning data (tools/ml/ft_data.py build, 2026-12-22T07:31:31Z)
 
 The wall (what a training item must not touch):
   owner test records                                                  60
@@ -13,19 +13,19 @@ The wall (what a training item must not touch):
 
 Training sources (items in → dropped by reason → kept):
   shelf
-    items                                                          8139
-    kept                                                           7837
-    words                                                         94390
-    words with an ending                                          94331
-    words with a role                                             90106
-    words with a case                                             76414
-    words with letter marks (diac)                                94379
+    items                                                          8270
+    kept                                                           7960
+    words                                                         95707
+    words with an ending                                          95648
+    words with a role                                             91401
+    words with a case                                             77667
+    words with letter marks (diac)                                95696
     dropped: DEV (typed_sentences) · six words                       24
     dropped: DEV (roles_dev) · six words                             50
-    dropped: QURAN-RETIRED sūra · six words                          77
-    dropped: DEV (roles_dev) · holds a whole short item               7
-    dropped: TEST (owner) · six words                                59
-    dropped: DEV (devside_vowel) · six words                          4
+    dropped: QURAN-RETIRED sūra · six words                          78
+    dropped: DEV (roles_dev) · holds a whole short item               8
+    dropped: TEST (owner) · six words                                64
+    dropped: DEV (devside_vowel) · six words                          5
     dropped: QURAN-DEV sūra · six words                               2
     dropped: DEV (owner slice) · six words                            1
     dropped: DEV (typed_sentences) · holds a whole short item        18
@@ -109,13 +109,13 @@ The owner's records by set (records / words / words with an ending label):
   owner: «vowelled» not taken (unruled)                                2
 
 Proof pass on the written train.jsonl:
-  training rows re-checked                                       12592
+  training rows re-checked                                       12715
   collisions left                                                {}
   ids in two splits or twice                                     0
   owner test ids in train / dev                                  0
 
 Files:
-  train   12592 rows  iarab-hadith 454 rows / 5888 words / 381 endings / 591 roles  iarab-quran 515 rows / 7278 words / 0 endings / 756 roles  owner 289 rows / 6091 words / 6020 endings / 6054 roles  quran-roles 3497 rows / 41339 words / 39653 endings / 34824 roles  shelf 7837 rows / 94390 words / 94331 endings / 90106 roles
+  train   12715 rows  iarab-hadith 454 rows / 5888 words / 381 endings / 591 roles  iarab-quran 515 rows / 7278 words / 0 endings / 756 roles  owner 289 rows / 6091 words / 6020 endings / 6054 roles  quran-roles 3497 rows / 41339 words / 39653 endings / 34824 roles  shelf 7960 rows / 95707 words / 95648 endings / 91401 roles
   dev      4327 rows  dev-iarab-hadith 44 rows / 572 words / 47 endings / 51 roles  dev-iarab-quran 96 rows / 1115 words / 0 endings / 113 roles  dev-roles 820 rows / 9179 words / 8852 endings / 7757 roles  dev-side 2750 rows / 42591 words / 41133 endings / 0 roles  dev-typed 572 rows / 3134 words / 3102 endings / 0 roles  owner-dev 45 rows / 980 words / 969 endings / 973 roles
   test       60 rows  owner-test 60 rows / 1191 words / 1181 endings / 1185 roles
 

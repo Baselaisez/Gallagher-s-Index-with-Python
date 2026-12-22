@@ -1,7 +1,7 @@
 {
  "_": "v371-M — the split of the app's own fine-tuned model (tools/ml/ft_data.py build). TRAIN: the shelf, the role corpus' TRAIN sūras (roles_split.json), the owner's TRAIN records less the DEV slice, a Tashkeela sample of the TRAIN books (corpus_split.json). DEV: typed_sentences (vowelled gold), devside_vowel, roles_dev (graded verses), the owner DEV slice. TEST: the owner's TEST records. The locked sets are not opened; the retired role set (v371-R) is no source.",
  "seed": "v371-M",
- "commit_page_bytes": 97282783,
+ "commit_page_bytes": 98933044,
  "end_classes": [
   "a",
   "u",
@@ -187,8 +187,8 @@
  "second_check": null,
  "files": {
   "train": {
-   "sha256": "0dc2fa6dfe75b7e2dc5263d1f331c794422ca1310db0bf94dfba1ed2e049c9b2",
-   "rows": 12592,
+   "sha256": "4639b0c69ead8f49ea8b6aded18d0a665fb1e816c8d08ceafa8130192c83e6af",
+   "rows": 12715,
    "by_source": {
     "iarab-hadith": {
      "rows": 454,
@@ -215,15 +215,15 @@
      "roles": 34824
     },
     "shelf": {
-     "rows": 7837,
-     "words": 94390,
-     "endings": 94331,
-     "roles": 90106
+     "rows": 7960,
+     "words": 95707,
+     "endings": 95648,
+     "roles": 91401
     }
    }
   },
   "dev": {
-   "sha256": "3a6ed664d6b7f4c512fd552151428c15d7116c442f2a5e4cc02b8735f6cdcceb",
+   "sha256": "354a036a91f6edcee19cd5d32ff8d3093a8229a5c1c13a2cb372218855a2448b",
    "rows": 4327,
    "by_source": {
     "dev-iarab-hadith": {
@@ -278,44 +278,44 @@
   }
  },
  "train_end_classes": {
-  "a": 34036,
-  "-": 27053,
-  "i": 26041,
-  "u": 21943,
-  "o": 14292,
-  "an": 6338,
-  "in": 5374,
-  "un": 5308
+  "a": 34445,
+  "-": 27293,
+  "i": 26259,
+  "u": 22157,
+  "o": 14408,
+  "an": 6371,
+  "in": 5433,
+  "un": 5336
  },
  "train_roles": {
-  "verb": 27713,
-  "particle": 25199,
-  "majrur": 17806,
-  "mudafIlayh": 11232,
-  "maful": 6975,
-  "mubtada": 6943,
-  "atf": 6896,
-  "fail": 5522,
-  "khabar": 5498,
-  "nat": 4472,
-  "zarf": 3945,
-  "ismKana": 1409,
-  "ismInna": 1367,
-  "khabarKana": 1344,
-  "hal": 1195,
-  "badal": 973,
-  "naib": 964,
-  "khabarInna": 854,
-  "mutlaq": 728,
-  "tamyiz": 425,
-  "munada": 342,
-  "tawkid": 228,
+  "verb": 28102,
+  "particle": 25470,
+  "majrur": 17923,
+  "mudafIlayh": 11370,
+  "maful": 7040,
+  "mubtada": 6983,
+  "atf": 6920,
+  "fail": 5592,
+  "khabar": 5519,
+  "nat": 4539,
+  "zarf": 3976,
+  "ismKana": 1416,
+  "ismInna": 1375,
+  "khabarKana": 1351,
+  "hal": 1198,
+  "badal": 982,
+  "naib": 970,
+  "khabarInna": 858,
+  "mutlaq": 732,
+  "tamyiz": 426,
+  "munada": 353,
+  "tawkid": 230,
   "lah": 165,
   "mustathna": 124,
   "maah": 7,
   "noun": 5
  },
- "hosts": 30553,
+ "hosts": 30741,
  "licenses": {
   "shelf": "own (the stories' authored analysis)",
   "owner": "own (the owner's gold)",
