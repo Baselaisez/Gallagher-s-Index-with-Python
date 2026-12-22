@@ -22899,3 +22899,94 @@ kāna lines) left the iʿrāb model stale (rows 85,811 → 85,805: «فاعل» 
   **The near-whole suite** (`SMOKE_ONLY='^(?!v369-vowel|v371-R roles|v372-H roles)' … smoke_shards.py`, one hold of the lock; shards 943 s, speed pass 528 s): **731 checks,
   731 PASS, 0 FAIL**; the three «ran in no process» are the locked checks the pattern leaves out. v327 kāna (e9410239), v332, v368-V and the figure model → PASS; every
   speed check PASS (v367 A/B against 83abe63e: clickPaint ×1.02, first ×1.07, firstWorst ×1.04; v358 unit ×1.10; v362 ×0.67–1.00).
+
+## v373-HAD — the certainty over-claim on partly vowelled text; the term-noun; four engine misses; jumla_equal's wait (2026-12-22)
+
+Worktree `q-had373` (tmp/had373, from cbcafa9b); scratch `…/scratchpad/had373/` (PROGRESS.md; `meas.sh TAG READER` = the open sets — roles dev / retired /
+open371, hadith372train / hadith372dev / iarab372qdev, eval_typed DEV, devside vowel, the shelf typed bare every 4th sentence; `sdiff.py` = what moved and every
+word NEWLY certain-and-wrong; `pg.js READER PROBE.js` a page probe; `clus.py` / `clus2.py` the model-pointer clusters). No `locked_*` file, `kanal*` file or owner
+TEST record was opened; «v369-vowel», «v371-R roles», «v372-H roles» were not run. The owner's iʿrāb passages were read from the TRAIN-only copy
+(`irab300_train.csv`, 255 rows, split «train» only).
+
+**1 · Why the ḥadīth test failed: what the engines marked certain, read through the open TRAIN twin.** On `hadith372train` (vowelled) the merged tree showed
+5 of 10 certain roles wrong. Read word by word (`--keys`): **three of the five are gold errors** of one family — the parser set a statement about «مَنْ» on a
+word the text writes «مِنْ» (ih:udda:6.3, 68, 129.2: «مِنْ آثَارِ الْوُضُوءِ», «رِجَالًا مِنْ أَصْحَابِ», «نَفَرًا مِنْ أَصْحَابِ» gold «mubtada»), and the bare
+every-word miss is a fourth («وَهُوَ» gold «فعل ماض»). **Two are real over-claims, both from one cause:** Yaqin369's calibration cells were counted on verses
+vowelled WHOLE (the role corpus), and a ḥadīth edition vowels in part — «لَيْسَ لعرق ظالمٍ حقٌّ» (cell `v|mudafIlayh|mudafIlayh||e|Njarr`: «the word before is a
+noun in jarr, this word's ending is written» — in the verses that meant the head's tanwīn was visibly absent; here the head is simply bare, and «ظالمٍ» is its
+naʿt), and «لأَطُوفَنَّ اللَّيْلَةَ» (the lām of the oath written without its vowel: the verb fell to a noun, «اللَّيْلَةَ» became a muḍāf ilayh whose own line says
+«مَنْصُوبٌ»). Block «v373-HAD» (reader.html, after v372-ENG; switches `Had373.off`, `.noClash`, `.noBare`, `.noHead`), a wrapper on `Yaqin369.card` that only
+LOWERS a tier:
+- **CLASH** — the line states a case its own office cannot have (a muḍāf ilayh in naṣb, a fāʿil in naṣb …; «في محل»/«لفظا»/«محلا» lines are not read): open.
+  «وَالْمُضَافُ إِلَيْهِ مَجْرُورٌ أَبَدًا» (al-Ājurrūmiyya, al-makhfūḍāt); the fāʿil «مَرْفُوعٌ», the mafʿūl «مَنْصُوبٌ» (Ibn ʿAqīl).
+- **BARE** — in a sentence typed with vowels, a word typed with no mark at all is at most likely (typed bare, the vowelling engine's own tiers govern, as before).
+- **HEAD** — a muḍāf ilayh whose noun head shows no ending (its last letter unmarked, not a long-vowel letter after its vowel — «لِبَنِي، ذِي، لِأُولِي» count as
+  written: the dropped nūn is visible) is at most likely; after a head with a WRITTEN tanwīn it is a clash (open); after a ẓarf the rule is silent. «نُونًا تَلِي
+  الْإِعْرَابَ أَوْ تَنْوِينَا * مِمَّا تُضِيفُ احْذِفْ» (Alfiyya, al-iḍāfa); «النَّعْتُ تَابِعٌ … فِي التَّعْرِيفِ وَالتَّنْكِيرِ».
+- the cause of the second over-claim is fixed in the analyzer too (`Analyze373.lam`, below).
+
+**Measured, base cbcafa9b → this tree 0d7a541c** (eval_roles; certain strict right / shown, bare · vowelled): hadith372train 1/1 · 5/10 → **1/1 · 5/8** (the two
+real over-claims gone; the 3 left are the gold's «مِنْ»-as-«مَنْ»: ih:udda:6.3:0.1 #7 «مِنْ آثَارِ الْوُضُوءِ», ih:udda:68:0.1 #2 «رِجَالًا مِنْ أَصْحَابِ», ih:udda:129.2:0.0 #6
+«نَفَرًا مِنْ أَصْحَابِ»; the every-word bare miss ih:udda:133:0.0 #9 «وَهُوَ» gold «فعل ماض» is the fourth gold error; first choice 463 → 464 words);
+hadith372dev 1/1 · 2/2 = (unchanged); roles_dev 599/602 · 869/874 = (row for row: 0 newly certain-and-wrong, 7 words moved tier, none stopped being right);
+roles_retired369 622/622 · 877/879 =; roles371_open 15/15 · 15/15 = (first choice +2); iarab372qdev 2/2 · 3/5 =. The shelf typed bare (every 4th sentence,
+22,548 words; measured on the tree before the last HEAD refinement): certain words 2873/3071 → 2872/3070, first choice +1, **0 newly certain-and-wrong**. eval_typed DEV and
+devside vowel: every figure equal. roles_dev / retired / open371 / hadith on the final tree were run OUTSIDE the heavy lock at the coordinator's request (11:44 UTC).
+
+**2 · The five held heads (QWD).** Measured on the owner's 255 TRAIN passages (`owner_sentences.js` → `unk.py` / `vow.py`, QWD's own scorers):
+base 391 unknown words, vowelling 84.93 / 92.52 %; this tree (heads held) 84.90 / 92.52 before the term-noun rule was narrowed (the one word lost was «وَشُرَكَاءَ
+مَفْعُولٌ», which the narrowing restores — not re-measured on the passages); with مُبْتَدَأ / مَحْذُوف / مَنْصُوب let in 84.74 / 92.49, all five 84.77 / 92.55, unknown
+390. **The holds stay** (worse than held). What the passages still lose with the heads in: «بِمَحْذُوفٍ تَقْدِيرُهُ / صِفَةٌ» read as an annexation (the ism mafʿūl
+annexes only its raised al-noun — «زيد مضروب عبده → زيد مضروب العبد», Ibn ʿAqīl on Alfiyya l. 445 — the rule for the next round), «مَنْصُوبٌ» losing its tanwīn
+before «عَلَى / عَطْفًا», «خَبَرٌ لِمُبْتَدَإٍ مَحْذُوفٍ» (محذوف taken for the term-khabar), «الْقَوْلَ الثَّانِيَ» (the manqūṣ's naṣb). Formula (a) of QWD,
+«خَبَرُ مُبْتَدَإٍ مَحْذُوفٍ», is fixed (termNext373).
+
+**3 · Engine misses (each with its switch and controls in the check «v373-HAD — …»).**
+- **«لأَطُوفَنَّ», «لأَضْرِبَنَّكَ», «لأُعْطِيَنَّ»** — `Analyze373.lam` (switch `.noLam`): a bare «ل» before a muḍāriʿ prefix whose mark is written, the word ending on the
+  emphatic nūn (with or without an object pronoun) or on the ḍamma of rafʿ, is the lām of the oath's answer / of the beginning, «لَـ»: the sentence is read once
+  more with «لَـ» written (as Qawaid372.manMin does), taken only when the word is then a verb the lexicon knows. «… جَوَابَ قَسَمٍ مُثْبَتًا مُسْتَقْبَلًا» (Ibn ʿAqīl,
+  nūn al-tawkīd); «وَبَعْدَ ذَاتِ الْكَسْرِ تَصْحَبُ الْخَبَرْ لَامُ ابْتِدَاءٍ» (Alfiyya, inna). Controls: «لأَكْرَمُ النَّاسِ» (the elative), «لأَهْلِهِ» stay nouns.
+- **«لَأَحْسِبُ» / «أَحْسِبُ»** — `Analyze373.bab` (switch `.noBab`): حَسِبَ's entry reads يَحْسَبُ and its own note says «وَبَابُهُ أَيْضًا حَسِبَ يَحْسِبُ» — the sixth bāb,
+  named after this verb. A muḍāriʿ with the kasra on its ʿayn whose fatḥa twin is that entry's cell is that verb; only an entry whose note states the other bāb.
+- **«فليكتب الطالب»** — Tashkil369's guard (3) («a noun right after the engine's verb is not majrūr», al-Ājurrūmiyya) now also covers a verb the engine read by the lām
+  of command behind «فَ / وَ» (src «nahw»), for the doer / deputy only: «فَلْيَكْتُبِ الطَّالِبُ الدَّرْسَ». Switch `Tashkil369.offVerb373`. (A Python twin of
+  Tashkil369 does not exist.)
+- **`ShartEngine.read` + twin `nahw/shart.py`** — the second lām test (`/^ل[^ا]/` on the bare word) took a verb whose ROOT opens on lām for the lām of the answer:
+  al-Kāfiya 22:s7 «… لَزِمَتِ الْفَاءُ» was «lam». The lām is an added letter: a root on ل keeps the mark only with a second ل («لَلَبِسَ»). Switch
+  `ShartEngine.offRadL373` / `ShartReader(rad_l=False)`. (v372-OOP's note «a verb with no segment list» did not reproduce: an empty first segment does not pass
+  `/^لَ?$/`; the radical lām was the case.) Fixture `gates_page.jsonl` re-recorded.
+- **`CaseEngine.humanCase`** — a particle whose class stands in a LATER clause («"مَا" الْحِجَازِيَّةُ النَّافِيَةُ تَعْمَلُ عَمَلَ لَيْسَ، حَرْفٌ مَبْنِيٌّ عَلَى السُّكُونِ»,
+  «… وَلَمْ حَرْفُ نَفْيٍ … مَبْنِيٌّ») read «mabni» (a built noun): it reads «harf» where a non-letter clause names a particle, none names a noun / pronoun / ẓarf / verb,
+  no case is named and nothing is cited (لَفْظٌ مَحْكِيٌّ). «وَالْحُرُوفُ كُلُّهَا مَبْنِيَّةٌ» (Ibn ʿAqīl, al-muʿrab wa-l-mabnī). Shelf: particles read «mabni» 1,288 → 1,282.
+  Switch `CaseEngine.offHarf373`. No twin (the line reader is the gauge's, page-only).
+- **`DabtEngine.decide`, the chain cut** — `termNext373` (switch `DabtEngine.offTerm373`): a term-noun (the lexicon's noun glossed «the …», not an adjective) after a
+  nakira that names an OFFICE (خَبَر، اسْم، فَاعِل، مَفْعُول، جَوَاب …) is that office's owner, its muḍāf ilayh, not its naʿt: «خَبَرُ مُبْتَدَإٍ مَحْذُوفٍ». The first
+  version (any head) annexed «وَشُرَكَاءَ مَفْعُولٌ ثَانٍ» (a cited word and its office) — narrowed, measured.
+- **Not fixed (left, with what was found):** «تُؤْتَ» (the passive jussive of a nāqiṣ: the cell is the active's تُؤْتِ; setting the majhūl cell makes the line say
+  «مَنْصُوبٌ» — the jussive of the passive nāqiṣ needs its own cell); «سَابُورَ / نَصِيبِينَ» (the line ignores the written fatḥa of a name in a jarr seat —
+  Nahw342Engine.mamnuFatha covers only a name in ـَةَ after a kunya); «قَالَ مَا أَنْصَفُوا» (the negation read as the maqūl's object); 130:s3 «وَبُطُونِهَا،
+  وَأَوْدِيَتِهَا» (the vowel before the pronoun unwritten); al-Nadwī 131:s1 «بُدِىءَ» (the old spelling — the lām fix does not reach it).
+
+**4 · `tools/jumla_equal.js` — the TOOL was wrong.** Its poll stopped at the first moment the host held no skeleton: right after `Jumla367.run()`, while the host
+still held the PREVIOUS sentence's finished reading, which it then compared with this sentence's one-shot render (the 299 / 600 on every page). It now awaits the
+stepped reading's own end (`Jumla367.after`, set by `done()`), counts the skeletons seen as before, and fails on a reading that never ends. Measured: the base
+page (cbcafa9b) **0 of 600** differ stepped vs one-shot; this tree 0 of 600; base → this tree 5 of 600 differ (four verses and one grammar line, by this round's rules).
+
+**5 · The fine-tuned model as a pointer (the coordinator's addition).** Run v372 seed 372 `pred_dev.jsonl` against the engines' DEV readings (`ml373/work/engine_dev.jsonl`),
+counts by cluster only: of 2,928 roles the engine shows as CERTAIN, the model (p ≥ 0.9) disagrees on **20** — 14 are «لَهُ / بِهِ» (the engine «majrūr», the model
+«particle»: a labelling convention, the gold agrees with the engine on the 2 labelled), the rest single words. The certain tier on DEV is consistent with the model;
+the over-claim of §1 lives in partly vowelled text, which DEV hardly holds. The largest clusters where the model is confident and the engine's (mostly OPEN)
+reading differs, on labelled DEV words (1,230 in all): no office named where the model says mafʿūl (40, model right 37), fāʿil → mafʿūl (30 + 11), a built word with
+no office → particle / mubtadaʾ / mafʿūl / naʿt (24 / 23 / 18 / 18), «particle» → majrūr / mubtadaʾ (25 / 18), muḍāf ilayh → mafʿūl (15), mubtadaʾ / majrūr → verb
+(14 / 13): the work order for the next round (`model_pointer_clusters.txt`). Nothing here was fixed from DEV rows.
+
+**Left for the coordinator / the owner.** (1) The fixtures were NOT re-recorded on this branch (the lock): `test_gates` fails on 0d7a541c until `node
+tools/gates_page372.js F --perturb && python3 tools/gates_agree372.py F --fixture qissa_core/tests/fixtures/gates_page.jsonl` (the changed answer is al-Kāfiya 22:s7
+«لَزِمَتِ» lam → bare, by design); `decide_page.jsonl` (decide_page372.js → decide_agree.py --fixture … --every 85), `qawaid_page.jsonl` and `istilah_page.json`
+may need the same. (2) Not run on this tree: the refit chain, the near-whole suite. Expected to move: the case gauge (v371-P, humanCase now reads ~6 particles «harf»),
+wave 184 «مَا» and v342 (they read humanCase), v345-D endings and the Qawāʿid checks (Analyze373 re-reads a few words as verbs), v372-OOP / v372-ENG twins
+(the fixtures above). Every rule has its switch (`DabtEngine.offTerm373`, `ShartEngine.offRadL373` + `ShartReader(rad_l=False)`, `CaseEngine.offHarf373`,
+`Analyze373.off`, `Tashkil369.offVerb373`, `Had373.off`). (3) **The locked ḥadīth set is no longer pristine** after this fix is read by the suite. (4) The TRAIN
+labels: correct the four gold errors above in `iarab372_hadith_train.jsonl`, and give `iarab372_common` a gate — a statement on «مَنْ» set on a word the text vowels
+«مِنْ» — the locked file was built by the same reader and may hold the family. (5) `TASHKIL369` (trained on Tashkeela, GPL-2.0, per its own header) ships inside
+reader.html — the rule «nothing derived from GPL data ships» bears on it: for the owner.
