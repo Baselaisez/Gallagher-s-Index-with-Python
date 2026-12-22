@@ -1823,3 +1823,22 @@ Pages run 47385588029 succeeded: v370 is live. CI is green on `0d33210` and `108
 
 **The owner said:** nothing new since 18:22.
 **Waiting on people:** STO's content questions (listed at 20:22) and the seven kāna slips; a working API key; Colab results; the kanal sheets; the irab-300 focused sheet; 059#7.
+## 2026-12-22 00:22 UTC — scheduled trace: integration at 725 / 731 on suite run 2; run 3 under way
+
+**Running:** **v372-INT** (/home/user/q-int, tmp/int372, scratch `<scratchpad>/int/`). Nothing pushed.
+- `2b8db42d` — the engine round for the merged shelf: «مَا» 64 → 52 / 1,082; the object carrying its pronoun 10 → 7; SignEngine 66 → 64 and its twin; DabtEngine 383 → 378; Qawāʿid false alarms 48 → 43 and its twin; the case gauge's twenty judged; v334 re-pinned with its proof. Open-set measures against the base: no new certain-and-wrong.
+- `c7c24811` — refit after the engine round. Passes 3 and 4 were byte-identical and every `--check` passed.
+- **Suite run 2:** 725 / 731. 6 failed:
+  - fixed after the run: v342 (a citation) and v351-I (abī ḥanīfa; the five nouns' yāʾ rule narrowed);
+  - still failing: the figure model's top-3, v368-V, v327 kāna and v332 «بَكَى كَثِيرًا».
+- `40c26925` — the five nouns' rule narrowed, the C judgments cited, the rate pins re-written at the new measured fractions (each equal or better, per the rule). Refit 5 left the models unchanged.
+- Suite run 3 started at 00:00.
+
+**Still failing at run 2:**
+- the figure model's held-out top-3 (21 / 103; read as the seed draw over the grown shelf);
+- v327 kāna (7 authored slips in the new stories, for the owner);
+- v332 mafʿūl muṭlaq probe «بَكَى كَثِيرًا» (the received transitive «بَكَيْتُهُ» in umar-wa-mutammim);
+- v368-V the voice sentence path.
+
+**The owner said:** nothing new since 18:22.
+**Waiting on people:** as at 22:22.
