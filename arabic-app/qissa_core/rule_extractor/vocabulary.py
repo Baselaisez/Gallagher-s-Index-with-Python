@@ -20,6 +20,10 @@ TERMS = ROOT / "content/rules/iarab_terms.json"
 HEADS = ROOT / "content/rules/istilah372.json"
 
 
+#: words that only look like a term once a pronoun or a letter is taken off («التي» → آلة, «امرئ» → أمر, «لعلّه»)
+NO_TERM = frozenset("التي الذي الذين واللات اللات امري وامري امرء لعله ولعله لعلهم ولعلهم حاله حالها بحاله بحالها علمه علمنا علمت علموا كلامهم كلامه امرها".split())
+
+
 @dataclass(frozen=True)
 class Concept:
     id: str
@@ -74,6 +78,9 @@ class Vocabulary:
         out: List[Mention] = []
         i, n = 0, len(f.toks)
         while i < n:
+            if f.toks[i].n in NO_TERM:
+                i += 1
+                continue
             hit = None
             for first in self._shapes(f.toks[i].n, True):
                 for form, c in self._forms.get(first, ()):

@@ -22947,7 +22947,8 @@ part read by hand, fourteen items, and is what the next engine round should take
 - **`Nahw373`** (twin `core_grammar/nahw/nahw373.py`): «لَيْسَ قَائِمٌ الزَّيْدَانِ», «غَيْرُ قَائِمٍ الزَّيْدَانِ», «كَيْفَ جَالِسٌ الْعَمْرَانِ» — the waṣf's doer in the khabar's place (l. 1787), was khabar; «وَإِنْ أَحَدٌ … اسْتَجَارَكَ» — the
   doer of a dropped verb (l. 4684), was mubtadaʾ. Rare: no shelf sentence of the 794 with such an opener moves.
 
-**5 · Fed:** al-Raḍī's Sharḥ al-Shāfiya (`coverage_radi_shafiya.json`: 5,156 statements, 4,166 rules, 4,081 in no other ledger — «new» means unmatched, not missing; 50 records read, 45 rules) and the Turkish
+**5 · Fed:** al-Raḍī's Sharḥ al-Shāfiya (`coverage_radi_shafiya.json`: 5,156 statements, 4,166 rules, 4,081 in no other ledger — «new» means unmatched, not missing; **precision by a reading of 100: 69 %, and 74 % on a second 100** after a bare «الأوّل» stopped opening a statement — within
+the sampling noise of each other, so no gain is claimed; al-Raḍī argues at length, and a reason or an objection standing alone is taken for a ruling: `research/rule-extractor/evaluation-radi.json`) and the Turkish
 Kāfiya digest (`coverage_kafiya_digest_tr.json`: 305 → 171). COVERAGE rows 41 and 30. A raw row keeps its place and its reason; its text is the source's.
 
 @@GATE@@

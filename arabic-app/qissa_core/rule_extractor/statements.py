@@ -58,8 +58,11 @@ class StatementCutter:
             return
         guard = self._guarded(s)
         cuts: List[int] = [0]
+        written = any(c in "،؛:." for c in f.norm[:-1])     # the source writes its stops: a bare «الأوّل» opens nothing without one before it
         for i, tk in enumerate(f.toks):
             if i - cuts[-1] < self.least or len(f.toks) - i < self.least or guard[tk.a]:
+                continue
+            if written and C.BARE_ORDINAL.match(tk.n) and not re.search("[،؛:.]", f.stops_after(i - 1)):
                 continue
             if C.OPENERS.match(tk.n) and not (f.toks[i - 1].n in C.EX_OPEN or f.toks[i - 1].n in ("ان", "او", "قال", "و", "ما")):
                 cuts.append(i)
