@@ -22926,6 +22926,9 @@ qawaid fixture was stale (two probes: v372's MaEngine frames and Q1) and is rema
 missing `out` entry). tools/kana_page373.js wraps the pass while decide reads the shelf and the open sets and records every call with a sister (rows, `_orig24`,
 `_punctAt`, out before / after); **«v373-TWIN — the decision's passes: kanaGate327»**: 9,044 sentences, 1,831 calls, 142 renamings (kanaIsm 107 · kanaKhabar 33 ·
 fail 2), **0 differ**; breaks: the verb's pronoun 28, the written ḍamma 27, COND 156, the verb stop 45 (the `_punctAt` stop is not reached by these readings).
+**`DabtEngine.diptoteObj330` → `nahw/diptote_obj.py` `DiptoteObject`** (v330 «ابْتَلَى إِبْرَاهِيمَ رَبُّهُ»; `MamnuEngine.verdict` has no twin — the pass's own
+calls are recorded and handed in): the same wrapper and check; the smoke set 371 calls recorded, 207 verdicts, 6 renamings (the books' example and its turns,
+added as the passes' controls — the shelf sample reaches the verdict but never the renaming), 0 differ; breaks: the written ḍamma 7, the loop's «fail» 1.
 The same wrapper records any other pass call by call (`relabel170`, `encObj327`, `natChain333` next — research/oop-core-inventory «Round 6»).
 
 **3 · Qawāʿid from the books — `Qawaid373` (reader.html, after Qawaid372; hook in `Murib._decide` / `_decidePure`) · twin `nahw/qawaid373.py`.**
@@ -22950,6 +22953,6 @@ tint cache gained ×1.03 and was dropped — and the scroll listener's scrollY, 
 the first sentence's decide compile (Relax.laterUntil334 already slices it at 24 ms; one step is indivisible). The only page change is Qawaid373 (a loop on
 decide's out, a regex per row only after «amma»). The speed checks run in the suite below.
 
-**Tests and checks.** Unit tests 156 (+ test_noun_lexicon 14, test_qawaid373 4, test_kana_gate 4); fixtures noun_page.json, qawaid373_page.json, kana_page.jsonl
+**Tests and checks.** Unit tests 158 (+ test_noun_lexicon 14, test_qawaid373 4, test_kana_gate 6); fixtures noun_page.json, qawaid373_page.json, kana_page.jsonl
 (remake lines in each test's docstring), qawaid_page.jsonl remade. Inventory (research/oop-core-inventory «Round 6»): engines 114, whole twins 15, in part 9,
-no twin 88; the next: `RootFinder.fromCorpus`, the decision's next passes, `MansubEngine`, `Murib.doerSlot334`.
+no twin 88 (DabtEngine's passes kanaGate327 and diptoteObj330 twinned); the next: `RootFinder.fromCorpus`, the decision's next passes, `MansubEngine`, `Murib.doerSlot334`.
