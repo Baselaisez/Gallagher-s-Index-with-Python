@@ -23023,3 +23023,12 @@ TEST row was opened: TEST rows went into a sealed zip and into n-gram walls by m
 - silver2: 200,000 CORP bare runs, paused in scratch `tsilver2/`.
 - The CORP a+b / all experiment: `tcorp/corp.sh`, not started.
 - Decoding teach_v2's silver: `tashkil_silver.py decode --colab`.
+
+**4 · The owner's ONNX zip: the int8 «disagreement» is Colab's CPU, not the file.**
+- The same int8pc files (web_s4 / web_s6), the 200 vectors.json DEV rows and 2,745 words, against his own torch students:
+  - torch = Colab's int8 run: 73.62 % (s4) and 70.53 % (s6);
+  - torch = the same file on this AVX512-VNNI CPU: **98.62 % / 99.27 %**;
+  - fp32 ONNX = torch: 100 %.
+- Why: onnxruntime's u8×s8 kernel saturates (int16 sums in vpmaddubsw) on an x86 CPU without VNNI. The documented remedy is `reduce_range=True`.
+- His export.json and pred_dev.int8pc.jsonl measure Colab's CPU, so they are redone on our side.
+- Round 3: export_onnx records the CPU flags and tries reduce_range; the web trial is run on the real file before any 8-bit file ships.
