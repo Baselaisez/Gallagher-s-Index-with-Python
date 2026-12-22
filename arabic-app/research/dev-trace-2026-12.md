@@ -2016,3 +2016,26 @@ Decided: the rest of v373 goes into the next upload, after its gates.
 
 **Housekeeping:** eight merged, clean worktrees of the v372 round removed (branches kept). silver2's CPU job was killed for the launch; the GPU's silver replaces it.
 **Waiting on people:** the owner's look at the site on a phone; about 60 new test sentences; the editors'-rights decision; the iʿrāb-book table (Yaqin369); the exposed test rows; the earlier list.
+## 2026-12-22 16:22 UTC — scheduled trace: CI green on the live tree; v373 merged in its worktree, its suite running; the new vowelling prior gains but is not adopted; three provenance errors corrected
+
+**Landed since 14:25:** no code pushed (only the trace entry `dd41a8c4`). CI is GREEN on `79f78820`, `f80ebc20` and `dd41a8c4`, the first green since the red runs of today (`49a53907` and before). The whole suite with the re-pinned «v369-vowel» floors is therefore proven there.
+
+**Running:**
+- **v373-INT** (/home/user/q-int373, tmp/int373, `<scratchpad>/int373/`): TWIN, ML, SRC, RULE and CORP merged; two rounds of engine fixes for what the merge moved; head `098626d7`. Before round 2: 0 newly certain-and-wrong on every open set. `offHarf373` is on in the worktree after a mend on «مَا». The minified web build passes 14 of 14. A first subset showed v334 ×2, v342 ×2, v345-D, v328, v332 and v371-P failing; round 2 is meant to settle them, not yet shown. Refit, fixtures and suite 1 hold the lock. Not pushed, not on the site.
+- **v373-ML** (/home/user/q-ml373, tmp/ml373, head `0932b932`): the owner's second Colab round.
+
+**Measured, the owner's Colab round 2:**
+- Students v373 (model alone, DEV): ending on the owner's sentences s4 91.12 → 93.81, s6 92.36 → 94.22 (teacher 97.63, engines 91.43); typed gains under 1 point; s4 slightly DOWN on typed whole words with the offer (71.82 → 71.63). Both were still improving at the last step.
+- A prior on the GPU silver. On the deciding subset (devside without the Qurʾān, 34,649 words), whole word · certain wrong / certain: off 73.51; shipped 77.37 · 4/5061; the 24k recipe with the sukūn mended (F) 77.87 · 11/5662; R 81.63 · 49/8169; R1 81.63 · 23/6880; v369 87.13 · 12/8932, which is not comparable (its calibration was fitted on that set).
+- R and R1 are REJECTED alone: too many confidently wrong words (all five sets together: shipped 15, R 80, R1 41).
+- «Certain only where the shipped table agrees»: 9,736 ⊂ 9,799 certain words, 63 lost (0.64 %), 0 newly wrong, R1's whole-word gain kept. It MISSED the coordinator's bar as written on devside (5/5,995 = 0.0834 % against 5/6,030 = 0.0829 %). The coordinator then amended the bar for rules that can only remove certainty, AFTER seeing this result.
+- Baking that rule into one table: failed. Not identical (9,549 certain, 2.55 % lost, over the 1 % limit), so it still needs two tables. No size decision yet.
+
+**Found wrong (ours):**
+1. The shipped prior's 24k silver had dropped every word with a written sukūn (about a third of the sure words). No wrong vowel entered; data was wasted.
+2. Owner TRAIN and shelf B were called fair measures; the teacher had been trained on both.
+3. Typed DEV and the owner DEV slice were then called clean; typed DEV is a calibration file and 43 of the 45 owner rows were used for model selection. The owner was given two of these figures as unseen; corrected to him in the next message.
+4. «Certain» at 99.5 % had let in a key at 99.49 % by rounding: 34 of R's wrong words.
+
+**The owner:** nothing new since «Website has to be the full launch of the current app v372-373…». Asked of him, no hurry: about 60 new, fully vowelled sentences never given to us before, for a test only.
+**Waiting on people:** those sentences; the editors'-rights decision; Yaqin369's table; the exposed test rows; the earlier list.
