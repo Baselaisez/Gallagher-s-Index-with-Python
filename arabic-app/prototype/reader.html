@@ -24819,6 +24819,12 @@ class CaseEngine {
     if (/^\s*و?\s*[^\s]*\s*(حرف|أداة|اداة)\s/.test(own) && !/في محل/.test(own.split(/ — /)[0])) return "harf";
     if (/^\s*و?\s*(لا|ما|ان|أن|إن|لو|لن|لم|لما|قد|ليت|لعل|كأن|كان)?\s*(ال)?(نافية|ناهية|زائدة|عاطفة|مصدرية|استفهامية|جازمة|ناصبة|تفسيرية|حالية|استئنافية|كافة|مزحلقة|موطئة|مؤكدة|معترضة|وصلية|امتناعية)/.test(own.replace(/[«»]/g, "")) && !/اسم/.test(own)) return "harf";
     if (/^\s*و?\s*(ان|أن|إن|كأن|لكن)\s+(ال)?مخففة/.test(own.replace(/[«»]/g, ""))) return "harf";   /* (wave 161) أَنْ الْمُخَفَّفَةُ مِنَ الثَّقِيلَةِ */   /* (wave 157) the class may stand without its article: «لَا» زَائِدَةٌ، «لَا» نَافِيَةٌ */
+    /* (v373-HAD) the word's own class may stand in a LATER clause: «"مَا" الْحِجَازِيَّةُ النَّافِيَةُ تَعْمَلُ عَمَلَ لَيْسَ، حَرْفٌ مَبْنِيٌّ عَلَى السُّكُونِ», «وَلَمْ حَرْفُ نَفْيٍ وَجَزْمٍ
+       وَقَلْبٍ مَبْنِيٌّ عَلَى السُّكُونِ» after the joiner's clause — that «مَبْنِيٌّ» is a particle's binā (every ḥarf is built: «وَالْحُرُوفُ كُلُّهَا مَبْنِيَّةٌ», Ibn ʿAqīl, bāb
+       al-muʿrab wa-l-mabnī), not a built noun's. Where a clause that is not a letter's names the word a particle, no clause names it a noun, a pronoun, a ẓarf or a
+       verb, and the line cites nothing (لَفْظٌ مَحْكِيٌّ) and names no case, the line reads «harf». Switch CaseEngine.offHarf373. */
+    if (!CaseEngine.offHarf373 && /مبني/.test(s) && !/محكي|مقصود لفظه/.test(s0) && !/مرفوع|منصوب|مجرور|مجزوم|في محل/.test(s0)) { const own2 = cls0.filter(cl => !isLetter(cl));
+      if (own2.some(cl => /^\s*و?\s*[^\s]*\s*(حرف|أداة|اداة)(\s|$)/.test(cl)) && !own2.some(cl => /(^|\s)(اسم|ضمير|ظرف|فعل)(\s|$)/.test(cl))) return "harf"; }
     if (/مبني/.test(s)) return "mabni";
     const cases = [["raf", /مرفوع/], ["nasb", /منصوب/],
                    ["jarr", /مجرور/], ["jazm", /مجزوم/]];
@@ -32459,12 +32465,16 @@ class DabtEngine {
         const plainNounNext = (/^[^ا][ً-ٰ]*َا[^ا][ً-ٰ]*ِ[^ا]/.test((r.w || "").normalize("NFC").replace(/^[وف][ً-ٰ]*/, "")) || (/^[^ا][ً-ٰ]*َ[^ا][ً-ٰ]*ِي[^ا]/.test((r.w || "").normalize("NFC").replace(/^[وف][ً-ٰ]*/, "")) && rows[j + 2] && isNoun(rows[j + 2]) && !joined(rows[j + 2]) && !rows[j + 2].afterJarr && !fused(rows[j + 2]) && (hasAl(rows[j + 2]) || propn(rows[j + 2]) || !this.sifaShape(rows[j + 2], rows[j + 2].w)) /* (wave 22c) شَمِيمِ عَرَارِ نَجْدٍ: a فَعِيل before a plain noun that itself annexes is the chain's first head */)) && (() => { try { const e1 = this.lex(n.w); return !!e1 && /noun/.test(e1.pos || "") && !/adj|ism fa|ism maf|sifa|participle|mubalagha|manqus/i.test(String((e1.gloss || {}).en || "")) && !/[ًٌٍ]/.test((r.w || "").normalize("NFC")); } catch (e) { return false; } })();   // عَابِرُ سَبِيلٍ: a فَاعِل head, a plain noun after it
         const plainNounHead = (() => { try { const e0 = this.lex(r.w); if (!e0 || !/noun/.test(e0.pos || "") || /adj|ism fa|ism maf|sifa|participle|mubalagha/i.test(String((e0.gloss || {}).en || ""))) return false; return /ة$/.test(rCore) || /^the\b/i.test(String((e0.gloss || {}).en || "")); } catch (e) { return false; } })();   /* (wave 28a) مَجْرُورُ حُرُوفِ الِاسْتِثْنَاءِ: a term-noun glossed «the …» annexes though it wears مَفْعُول */   // قَرِينَة، حَقِيقَة: فَعِيلَة worn by a NOUN
         const cjM = cj.replace(/^[وف]?[بكل](?=..)/, "");   // بِكُلِّ، لِغَيْرِ: the clitic off, the always-mudaf head still rules (wave 18)
+        /* (v373-HAD) «خَبَرُ مُبْتَدَإٍ»: a grammarians' TERM-noun (the lexicon's noun glossed «the …», not an adjective — as plainNounHead reads the head) is the name
+           of a concept, not a description, and after a head that names an OFFICE (خَبَر، اسْم، فَاعِل، مَفْعُول، جَوَاب …: the office OF something — «خَبَرُ الْمُبْتَدَإِ»,
+           «اسْمُ إِنَّ») the term is that office's owner: «النَّعْتُ … لَا يَكُونُ إِلَّا مُشْتَقًّا أَوْ مُؤَوَّلًا بِهِ» — it is no naʿt of the nakira before it, which annexes it. Switch DabtEngine.offTerm373. */
+        const termNext373 = !DabtEngine.offTerm373 && !!n && /^(خبر|اسم|فاعل|نائب|مفعول|جواب|فعل|معمول|عامل|صلة|ضمير|متعلق|حرف|مضاف|صفة|نعت|بدل|تمييز|حال|اداة|أداة)$/.test(String(cjM || "").replace(/^[وف]/, "").replace(/[أإآ]/g, "ا")) && (() => { try { const e1 = this.lex(n.w); return !!e1 && e1.pos === "noun" && /^the\b/i.test(String((e1.gloss || {}).en || "")) && !/adj|ism fa|ism maf|sifa|participle|mubalagha|manqus/i.test(String((e1.gloss || {}).en || "")); } catch (e) { return false; } })();
         const alwaysMudaf = this.MUDAF_WORDS.has(cj) || this.MUDAF_WORDS.has(cjM);
         const ownAnnex32 = !!(rows[j + 2] && isNoun(rows[j + 2]) && !isVerb(rows[j + 2]) && !joined(rows[j + 2]) && !rows[j + 2].afterJarr && (hasAl(rows[j + 2]) || rows[j + 2].alam || propn(rows[j + 2]) || !!encOf(rows[j + 2])));   /* (wave 32a) قِصَّةُ نَبِيِّ اللهِ: the sifa-shaped word with its own definite annex is a head */
         const ghayrMember = j > c.from && /^[وف]?[بكل]?غير$/.test(coreOf(rows[j - 1])) && !hasAl(n) && !encOf(n) && !propn(n) && !n.alam;   // مِنْ غَيْرِ تَعْيِينٍ ثِقَةً (wave 19)
         const cutNext = (this._punctAt && this._punctAt.has(j)) /* (wave 26q2) بِشَيْءٍ، النَّائِمُ */ || (/^[وف]?(ابا|اخا|حما)$/.test(bj.replace(/[أإآ]/g, "ا")) && !hasAl(n) && !propn(n) && !encOf(n) && !n.alam && !mabniWord(n)) /* (wave 26q4) أَبًا شَيْخًا */ || isVerb(n) || this.alifSeat(n) || ghayrMember || (transHead && !masdarHead) || (this.ZARF_WORDS.test(cn) && !(hasAl(n) && /^(اخر|آخر)$/.test(cn.replace(/[أإآ]/g, "ا")) && /خ[ً-ٰ]*َ/.test((n.w || "").normalize("NFC")))) /* (wave 23d) سَجْعَ الْآخَرِ: «the other», no zarf */ || joined(n) || n.afterJarr || fused(n) || this.KANA_FORMS.has(cn) ||
                         (masdarHead && /^(مرة|تارة|طور)$/.test(cn)) ||
-                        (!hasAl(r) && !r.__five /* (wave 24d) */ && !hasAl(n) && !alwaysMudaf && !n.alam && !propn(n) && !encOf(n) && this.sifaShape(n, n.w) && (!masdarHead || diptSifa || /ي[ً-ٰ]*ّ[ً-ٰ]*(ة[ً-ٰ]*)?$/.test((n.w || "").normalize("NFC"))) && !genderBar && !marksSay && !plainNounNext && !ownAnnex32) ||
+                        (!hasAl(r) && !r.__five /* (wave 24d) */ && !hasAl(n) && !alwaysMudaf && !n.alam && !propn(n) && !encOf(n) && this.sifaShape(n, n.w) && (!masdarHead || diptSifa || /ي[ً-ٰ]*ّ[ً-ٰ]*(ة[ً-ٰ]*)?$/.test((n.w || "").normalize("NFC"))) && !genderBar && !marksSay && !plainNounNext && !ownAnnex32 && !termNext373) ||
                         (this.NUMBERS.test(cn) && !/^(ال)/.test(cn) && !/^[وف]?[بكل]?(مميز|تمييز|معدود|عدد)$/.test(cj) /* (wave 50p) مُمَيِّزُ ثَلَاثَةٍ */ && !(alwaysMudaf && /^(احد|أحد)$/.test(cn)) && !(encOf(n) && /^(احد|أحد|احدى|إحدى)/.test(cn)) /* (wave 46m) حَذْفُ أَحَدِهِمَا */) /* (wave 26q) كُلَّ أَحَدٍ */ ||
                         (!hasAl(r) && !hasAl(n) && !alwaysMudaf && !n.alam && !propn(n) && !encOf(n) && !r.__hamzaQ && this.sifaShape(r, r.w) && !marksSay && !tafdilHead && !plainNounHead && !plainNounNext && !(isNoun(n) && (n.pk || "") === "ishara") /* (wave 26q3) صَاحِبُ هٰذَا */);   // wave 21i: أَلَمْعُ بَرْقٍ
         const afterCount = j > c.from && this.NUMBERS.test(coreOf(rows[j - 1]).replace(/^[وف]/, "")) && !hasAl(n) && !encOf(n) && this.sifaShape(n, n.w);
@@ -44050,7 +44060,11 @@ class ShartEngine {
       for (let j = shart + 1; j > 0 && j < rows.length; j++) {
         const b0 = stripAr(rows[j].w || "").replace(/[^ء-ي]/g, "");
         const seg0 = (rows[j].seg || [])[0] || "";
-        if (rows[j].kind === "verb" && (/^لَ?$/.test(stripAr(seg0)) || /^ل[^ا]/.test(b0))) {
+        /* (v373-HAD) the lām of the answer is a letter ADDED to the verb: «لَقِيتُهُ» (root ل ق ي) opens on its own first radical, no «لَـ» — «لَوْ جَاءَ زَيْدٌ لَقِيتُهُ»
+           has a bare answer (the jawāb of لَوْ «يَكْثُرُ اقْتِرَانُهُ بِاللَّامِ» — it may stand without it: Mughnī, the lām of law's answer). A root on lām keeps the mark only where
+           a second lām stands before it («لَلَبِسَ»). Switch ShartEngine.offRadL373. */
+        const radL373 = !ShartEngine.offRadL373 && /^ل/.test(String(rows[j].root || "").replace(/\s+/g, "")) && !/^لل/.test(b0);
+        if (rows[j].kind === "verb" && (/^لَ?$/.test(stripAr(seg0)) || (/^ل[^ا]/.test(b0) && !radL373))) {
           jawab = j; mark = "lam"; break;
         }
         if (/^فَ?$/.test(stripAr(seg0)) && seg0) { jawab = j; mark = "fa"; break; }
@@ -55962,7 +55976,9 @@ class Tashkil369 {
       else if (opt !== "E" && x.rule === "jazm" && this.endOf(E) !== this.endOf(out)) { opt = "E"; out = E; }
       /* (3) a noun right after the engine's verb is not majrūr: «الْمَخْفُوضَاتُ ثَلَاثَةٌ: مَخْفُوضٌ بِالْحَرْفِ، وَمَخْفُوضٌ بِالْإِضَافَةِ، وَتَابِعٌ لِلْمَخْفُوضِ» (al-Ājurrūmiyya) —
              a verb is none of the three, so «خَرَجَ الطُّلَّابُ» does not become «خَرَجَ الطُّلَّابِ»; the corpus's frame keeps the engine's ending (CE) or the engine's word stands. */
-      else if (opt !== "E" && i > 0 && W[i - 1] && W[i - 1].src === "cell" && W[i - 1].src369 === undefined && /^i/.test(this.endOf(out)) && !/^i/.test(this.endOf(E)) && this.endOf(E)) { if (a.CE && this.endOf(a.CE) === this.endOf(E)) { opt = "CE"; out = a.CE; } else { opt = "E"; out = E; } }
+      /*    (v373-HAD) …and the verb is the engine's however it was read — from its cell or by the lām of command behind «فَ / وَ» (Analyze372, src «nahw»): «فَلْيَكْتُبِ
+             الطَّالِبُ الدَّرْسَ» kept «الطَّالِبِ» from the table (the engine: the doer, rafʿ). Switch Tashkil369.offVerb373. */
+      else if (opt !== "E" && i > 0 && W[i - 1] && (W[i - 1].src === "cell" || (!Tashkil369.offVerb373 && R.length === W.length && R[i - 1] && String(R[i - 1].kind || "").startsWith("verb") && !R[i - 1].__kindNoun && /^(fail|naib)$/.test(String(x.rule || "")))) && W[i - 1].src369 === undefined && /^i/.test(this.endOf(out)) && !/^i/.test(this.endOf(E)) && this.endOf(E)) { if (a.CE && this.endOf(a.CE) === this.endOf(E)) { opt = "CE"; out = a.CE; } else { opt = "E"; out = E; } }
       /* (4) «اما» that the engine KEPT unwritten (src kept: «اما هذا واما ذاك» — إِمَّا … وَإِمَّا or أَمَّا … ؟ — the v365 fix list) stays unwritten: an
              uncertain vowel stays unwritten (house rule); the corpus's readings ride as alternatives. (Other kept words are filled where the table
              says so: on devside rows the corpus is right on 149 of 180 kept closed words, the engine's bare word on 6.) (5) «قَبْل / بَعْد»: whether the muḍāf ilayh is meant decides «مِنْ قَبْلُ وَمِنْ بَعْدُ» (built on
@@ -58444,6 +58460,73 @@ const Analyze372 = { off: false, noNiswa: false, noLam: false, noHati: false,
     rows.forEach((r, i) => { r[S] = { g, i, post: now[i], still }; });
     return cp(g.d); };
   DabtEngine.decide.stat372 = () => st; DabtEngine.decide.kept371 = () => st.kept; DabtEngine.decide0371 = D0372; DabtEngine.decide.KEY372 = S; }
+/* ==== v373-HAD BEGIN ==== what is shown as CERTAIN on a sentence typed with SOME of its vowels (CLAUDE.md «v373-HAD»). Yaqin369's calibration
+   cells were counted on verses vowelled WHOLE (the Qurʾān of the role corpus: every word carries its marks); a ḥadīth or a book's sentence is
+   often vowelled in part — «لَيْسَ لعرق ظالمٍ حقٌّ» — and there a cell's evidence («the word before is a noun in jarr, this word's ending is
+   written») no longer says what it said in the verses: the head's tanwīn is simply unwritten. Each rule only LOWERS a tier (switch
+   Had373.off; each rule its own: .noClash, .noBare, .noHead):
+   · CLASH — the line states a case its own office cannot have («مَنْصُوبٌ … مُضَافٌ إِلَيْهِ»): «وَالْمُضَافُ إِلَيْهِ مَجْرُورٌ أَبَدًا» — the muḍāf ilayh
+     is always in jarr (al-Ājurrūmiyya, bāb al-makhfūḍāt: «فَأَمَّا الْمَخْفُوضُ بِالْإِضَافَةِ …»); the fāʿil «مَرْفُوعٌ أَبَدًا», the mafʿūl «مَنْصُوبٌ»
+     (Ibn ʿAqīl, bāb al-fāʿil, bāb al-mafʿūl bihi). A reading that contradicts itself is no reading: open.
+   · BARE — in a sentence typed with vowels, a word typed with NO mark at all was read from its letters alone, and the cell that calls it
+     certain counted words whose marks were written: at most likely (in bare typing the engine's own vowelling tiers govern, as before).
+   · HEAD — a muḍāf ilayh is known by its muḍāf: «نُونًا تَلِي الْإِعْرَابَ أَوْ تَنْوِينَا * مِمَّا تُضِيفُ احْذِفْ» (Alfiyya, bāb al-iḍāfa — the muḍāf
+     drops its tanwīn); where the noun before it is typed without its ending, nothing shows the tanwīn gone, and an adjective after an
+     indefinite noun is as well its naʿt («النَّعْتُ تَابِعٌ لِلْمَنْعُوتِ … فِي التَّعْرِيفِ وَالتَّنْكِيرِ»): at most likely. A muḍāf ilayh after a
+     head WITH its tanwīn written is a clash: open. After a ẓarf (عِنْدَ، بَعْدَ — always annexed) the rule is silent. */
+const Had373 = { off: false, noClash: false, noBare: false, noHead: false, n: { clash: 0, bare: 0, head: 0 },
+  CASE: { mudafIlayh: "jarr", majrur: "jarr", fail: "raf", naib: "raf", mubtada: "raf", khabar: "raf", ismKana: "raf", khabarInna: "raf", maful: "nasb", zarf: "nasb", ismInna: "nasb", khabarKana: "nasb", hal: "nasb", mutlaq: "nasb", lah: "nasb" },
+  W(w){ return String(w || "").normalize("NFC").replace(/[«»"،؛.:!؟,()\[\]]/g, "").trim(); },
+  marked(w){ return /[ً-ْ]/.test(this.W(w)); },
+  endWritten(w){ const x = this.W(w); return /[ء-ي][ً-ْ]*[ً-ِْ][ّ]?$|[ء-ي]ّ[ً-ِ]$/.test(x) || /[ً-ْ][يوا]ْ?$/.test(x); },   /* …or its ending is a LETTER after its vowel (لِبَنِي، ذِي، لِأُولِي، أَبُو): the nūn the iḍāfa drops is visibly gone (Alfiyya «نُونًا تَلِي الْإِعْرَابَ»), the five nouns show their case in the letter */
+  tanwin(w){ return /[ًٌٍ]/.test(this.W(w).slice(-3)); },
+  lineCase(ar){ const s = String(ar || ""); if (/مَحَلًّا|لَفْظًا|فِي مَحَلِّ|تَقْدِيرًا|مُقَدَّرَةٌ|الْمُقَدَّرَةُ/.test(s)) return ""; const hits = [["raf", /مَرْفُوعٌ/], ["nasb", /مَنْصُوبٌ/], ["jarr", /مَجْرُورٌ/]].filter(([, re]) => re.test(s)); return hits.length === 1 ? hits[0][0] : ""; },
+  lower(y, t, why){ if (Yaqin369.ORDER[t] > Yaqin369.ORDER[y.tier]) { y.tier = t; y.cap373 = why; this.n[why]++; } return y; },
+  guard(rows, i, mb, tv, y){ if (this.off || !y || y.tier === "open" || !Array.isArray(rows)) return y; const r = rows[i] || {};
+    if (!this.noClash && y.role && this.CASE[y.role]) { const lc = this.lineCase(mb && mb.ar); if (lc && lc !== this.CASE[y.role]) return this.lower(y, "open", "clash"); }
+    if (tv) return y;   // typed bare: the vowelling engine's own tiers (Yaqin369.card) govern
+    if (!this.noBare && y.tier === "certain" && !this.marked(r.w)) return this.lower(y, "likely", "bare");
+    if (!this.noHead && y.role === "mudafIlayh" && i > 0) { const p = rows[i - 1] || {}; let pc = ""; try { pc = Nahw369.cat(rows, i - 1, Murib._decide(rows)); } catch (e) { pc = ""; }
+      if (/^N/.test(pc) && pc !== "Nzarf" && !(p.kind || "").startsWith("particle")) { if (this.tanwin(p.w)) return this.lower(y, "open", "clash"); if (y.tier === "certain" && !this.endWritten(p.w)) return this.lower(y, "likely", "head"); } }
+    return y; } };
+{ const C0373 = Yaqin369.card; Yaqin369.card = function (rows, i, mb, tv) { const y = C0373.apply(this, arguments); try { return Had373.guard(rows, i, mb, tv, y); } catch (e) { Had373.err = String(e && e.message); return y; } }; }
+/* ── Analyze373 · two verbs the analyzer typed as nouns (switch Analyze373.off; .noLam, .noBab):
+   · THE LĀM BEFORE A MUḌĀRIʿ, WRITTEN WITHOUT ITS VOWEL in a vowelled word («لأَطُوفَنَّ اللَّيْلَةَ», the ḥadīth editions' habit): the analyzer peels «لَـ / لِـ» only
+     with its vowel, so the word fell to a noun («لَأَطُوفَنَّ» with the fatḥa written was a verb). Where the lām is bare, the next letter is the muḍāriʿ's prefix with
+     its mark written, and the word ends on the emphatic nūn («ـَنَّ / ـَنْ») or on the ḍamma of rafʿ, the lām is the lām of the oath's answer / of the beginning,
+     «لَـ»: «… جَوَابَ قَسَمٍ مُثْبَتًا مُسْتَقْبَلًا» (Ibn ʿAqīl, nūn al-tawkīd — the emphatic nūn after the lām of the oath), «وَبَعْدَ ذَاتِ الْكَسْرِ تَصْحَبُ الْخَبَرْ
+     لَامُ ابْتِدَاءٍ» (Alfiyya, bāb inna). The word is read with that lām written; the reading is taken only when it is a verb the lexicon knows.
+   · THE SIXTH BĀB THE LEXICON STATES («إِنِّي لَأَحْسِبُ»): حَسِبَ's entry reads its muḍāriʿ on the fatḥa (يَحْسَبُ) and says «وَبَابُهُ أَيْضًا حَسِبَ يَحْسِبُ» — the
+     sixth bāb, فَعِلَ يَفْعِلُ, is named after this very verb (Marāḥ al-Arwāḥ; al-ʿIzzī). A muḍāriʿ written with the kasra on its ʿayn whose fatḥa twin is that
+     entry's cell is that entry's verb. Only an entry whose own note states the other bāb is read so. */
+const Analyze373 = { off: false, noLam: false, noBab: false, n: { lam: 0, bab: 0 },
+  N(w){ return String(w || "").normalize("NFC").replace(/[«»"،؛.:!؟,()\[\]]/g, ""); },
+  take(r, x, why){ r.kind = x.kind; r.cell = Object.assign({}, x.cell); r.lemma = x.lemma; if (x.root) r.root = x.root; if (x.gloss) r.gloss = x.gloss; if (x.wazn) r.wazn = x.wazn; r.sure = true; r.__kindNoun = false; r.pk = x.pk || null;
+    r.notes = Array.isArray(x.notes) ? x.notes.map(z => Object.assign({}, z)) : []; r.was373 = "noun"; r.by373 = why; this.n[why]++; },
+  /* the words to read again with their lām written: [index, the word with «لَـ»] — the sentence is read once more (as Qawaid372.manMin does), so every pass sees the verb */
+  lamAt(rows, A0){ const at = []; rows.forEach((r, i) => { if (!r || !(r.kind || "").startsWith("noun") || r.lemma || r.cell) return; const w = this.N(r.w);
+      const m = w.match(/^((?:[وف]َ?)?)ل(?=[أإيتن][ً-ْ])(.+)$/); if (!m) return; const rest = m[2];
+      if (!(/َنَّ(?:كَ|كِ|كُمْ|كُمَا|هُ|هِ|هَا|هُمْ|هُمَا|هُنَّ|نِي|نَا)?$|َنْ$/.test(rest) || /[ء-ي]ُ$/.test(rest))) return;
+      let x = null; try { const a = A0.call(SentenceAnalyzer, m[1] + "لَ" + rest); x = a && a.length === 1 ? a[0] : null; } catch (e) { x = null; }
+      if (!x || !(x.kind || "").startsWith("verb") || !x.cell || !x.lemma || !/mudari|mansub|majzum/.test(String(x.cell.tense || ""))) return;
+      at.push([i, m[1] + "لَ" + rest]); }); return at; },
+  lam(rows, A0){ const at = this.lamAt(rows, A0); if (!at.length || this._in) return rows; const words = rows.map(r => String(r.w || ""));
+    at.forEach(([i, w]) => { words[i] = w; }); let r2 = null; this._in = true; try { r2 = SentenceAnalyzer.analyze(words.join(" ")); } catch (e) { r2 = null; } finally { this._in = false; }
+    if (!Array.isArray(r2) || r2.length !== rows.length || at.some(([i]) => !(r2[i].kind || "").startsWith("verb"))) return rows;
+    at.forEach(([i]) => { r2[i].lam373 = rows[i].w; r2[i].by373 = "lam"; this.n.lam++; }); return r2; },
+  bab(rows){ rows.forEach(r => { if (!r || !(r.kind || "").startsWith("noun") || r.lemma || r.cell || r.enc) return; const w = this.N(r.w);
+      const m = w.match(/^((?:[وف]َ?)?(?:لَ)?)([أيتن]َ[ء-ي]ْ[ء-ي])ِ([ء-ي][ُْ]?)$/); if (!m) return;
+      const core = m[2] + "ِ" + m[3], twin = m[2] + "َ" + m[3]; let c = null; try { c = RootFinder.fromCorpus(twin); } catch (e) { c = null; }
+      if (!c || !c.cell || !/^mudari$/.test(String(c.cell.tense || "")) || !c.lemma) return;
+      let e1 = null; try { e1 = RootFinder.corpusIndex().find(e => e.lemma === c.lemma && e.m && /بَابُهُ أَيْضًا حَسِبَ يَحْسِبُ/.test(String(e.m.note || ""))); } catch (e) { e1 = null; }
+      if (!e1) return;
+      this.take(r, { kind: "verb", cell: Object.assign({}, c.cell, { form: core.replace(/[ُْ]$/, "ُ") }), lemma: c.lemma, root: c.root || e1.root, gloss: c.gloss, notes: [{ en: "a corpus verb — present / future — read in its second bāb (حَسِبَ يَحْسِبُ), which the lexicon states", tr: "külliyat fiili — muzâri — sözlüğün bildirdiği ikinci bâbında (حَسِبَ يَحْسِبُ) okundu" }] }, "bab"); }); } };
+{ const A0373 = SentenceAnalyzer.analyze;
+  SentenceAnalyzer.analyze = function (text) { const rows = A0373.apply(this, arguments); if (Analyze373.off || !Array.isArray(rows)) return rows;
+    let out = rows; try { if (!Analyze373.noLam) out = Analyze373.lam(rows, A0373); } catch (e) { Analyze373.err = String(e && e.message); out = rows; }
+    try { if (!Analyze373.noBab) Analyze373.bab(out); } catch (e) { Analyze373.err = String(e && e.message); }
+    return out; }; }
+/* ==== v373-HAD END ==== */
 // The manifest shortcut lands on #deck; honour it, and any later hash change.
 function openFromHash(){
   if (location.hash === "#deck") openDeck();
