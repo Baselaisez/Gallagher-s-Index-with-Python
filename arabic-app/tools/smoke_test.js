@@ -27098,6 +27098,31 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       const out = await page.evaluate(([run, a]) => (0, eval)(run)(a), [RUN, [aq, sarf, ok]]), lost = ok.filter((p, i) => !out[i].ok); if (lost.length) throw new Error(b + ': ' + lost.length + ' probes no longer pass: ' + JSON.stringify(lost[0]).slice(0, 200)); }
   });
   // <<< v373-RULE
+  // >>> v373-INT (the merge's engine rules, each with its switch and what it must leave alone)
+  await check('v373-INT — the merge\'s engine rules: a feminine ordinal after a masculine verb that has its object stands for the verb\'s maṣdar («فَغَطَّنِي الثَّانِيَةَ», Ibn ʿAqīl l. 5582), the slid lām after every pronoun إِنَّ wears («إِنَّكَ لَتَصِلُ»), a jarr letter alone behind its joiner («وَبِ»), the lexicon\'s noun with the speaker\'s yāʾ after a verb is no command («عَرَفَتْ رُوحِي»), a participle the glossaries hold more often than the name keeps its key («رَافِعًا», page and Python twin), the elative and فَعُول of a root on wāw govern their jarr phrase without a guess, what is confirmed is an object («يُؤَكِّدُ أَنَّهُ»)', async () => {
+    const r = await page.evaluate(() => { const o = {}; const J = DabtEngine, dec = t => { const rows = SentenceAnalyzer.analyze(t); return (J.decide(rows).out || []).map(x => x ? x.rule + '/' + x.k : '-'); };
+      const sw = (E, k, f) => { E[k] = true; try { return f(); } finally { E[k] = false; } };
+      o.ord = [dec('فَغَطَّنِي الثَّانِيَة')[1], dec('جَاءَتْهُ الثَّانِيَة')[1], dec('ضَرَبَهُ الثَّانِي')[1], sw(J, 'offOrd373', () => dec('فَغَطَّنِي الثَّانِيَة')[1])];
+      o.lam = [dec('إِنَّكَ لَتَصِل الرَّحِم')[1], dec('إِنَّهُ لَيَعْلَم')[1], dec('لِتَصِل الرَّحِم')[0], sw(J, 'offInna373', () => dec('إِنَّكَ لَتَصِل الرَّحِم')[1])];
+      const k = (t, i) => { const x = SentenceAnalyzer.analyze(t)[i]; return (x.kind || '') + (x.pk ? '/' + x.pk : '') + (x.enc ? '+' + x.enc : ''); };
+      o.wabi = k('إِلَّا بِ الصَّادِقِ وَبِ الْأَمِينِ', 3);
+      o.ya = [k('قَدْ عَرَفَتْ رُوحِي رُوحَكَ', 2), k('قَالَ ارْجِعِي إِلَى رَبِّكِ', 1), k('فَكُلِي وَاشْرَبِي', 1), sw(Analyze373, 'noYa', () => k('قَدْ عَرَفَتْ رُوحِي رُوحَكَ', 2))];
+      const nm = w => { const x = RootFinder.nounFromCorpus(w); return x ? (x.pos || '') + (x.verbal ? '!' : '') : ''; }; o.rafi = [nm('رَافِعًا'), nm('خَالِدٌ'), nm('مُحَمَّدٌ'), nm('سَعِيدٌ')];
+      const T = TaalluqEngine, tq = (t, i) => { const v = T.of(SentenceAnalyzer.analyze(t), i); return v ? (v.word || v.kind) : ''; };
+      o.taal = [tq('وَالْمُسْلِمُونَ أَقَلُّ عَدَدًا مِنْ عَدُوِّهِمْ', 3), tq('وَيَكُونُونَ لَكَ عَدُوًّا', 1), tq('أَوْ وَصْفًا رَافِعًا لِمُكْتَفًى بِهِ', 3), tq('عَرَفَتْ رُوحِي رُوحَكَ قَبْلَ أَنْ أَعْرِفَكَ', 3)];
+      const iv = InnaEngine.verdict(InnaEngine.rows('مَا يُؤَكِّدُ أَنَّهُ الرَّجُلُ الْمُوَفَّقُ'), 2); o.inna = iv && iv.hamza + '/' + iv.seat;
+      return o; });
+    const J = JSON.stringify, N = x => String(x).normalize('NFC'), bad = [];
+    if (J(r.ord) !== J(['mafulMutlaq/nasb', 'fail/raf', 'fail/raf', 'fail/raf'])) bad.push('the ordinal: ' + J(r.ord));
+    if (J(r.lam) !== J(['raf/raf', 'raf/raf', 'jazm/jazm', 'jazm/jazm'])) bad.push('the slid lām: ' + J(r.lam));
+    if (r.wabi !== 'particle/jarr') bad.push('«وَبِ»: ' + r.wabi);
+    if (!/^noun/.test(r.ya[0]) || r.ya[1] !== 'verb' || r.ya[2] !== 'verb' || r.ya[3] !== 'verb') bad.push('the speaker\'s yāʾ: ' + J(r.ya));
+    if (r.rafi[0] !== 'noun!' || r.rafi[1] !== 'propn' || r.rafi[2] !== 'propn') bad.push('the name and the participle: ' + J(r.rafi));
+    if (J(r.taal.map(N)) !== J(['أَقَلُّ', 'عَدُوًّا', 'رَافِعًا', 'عَرَفَتْ'].map(N))) bad.push('taʿalluq: ' + J(r.taal));
+    if (!/^fath\//.test(r.inna || '')) bad.push('«يُؤَكِّدُ أَنَّهُ»: ' + r.inna);
+    if (bad.length) throw new Error(bad.join(' | '));
+  });
+  // <<< v373-INT
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
   });

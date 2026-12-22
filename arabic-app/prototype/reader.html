@@ -13144,8 +13144,11 @@ class RootFinder {
     // the walk (رَاضٍ beside «رَاضٍ (الرَّاضِي)») takes the key over it —
     // the plain entry is the one every older path already answered from
     const weak = new Set();
+    /* (v373-INT) how often the glossaries hold a spelling as a NAME and as a common noun: the first package walked no longer decides alone (below) */
+    const held373 = new Map();
     const put = (k, v, isWeak) => { const b = stripAr(k || "").replace(/[^ء-ي]/g, "");
       if (!b) return;
+      if (!isWeak) { const hk = b + "|" + String(v.lemma || "").normalize("NFC"), hc = held373.get(hk) || [0, 0]; hc[v.pos === "propn" ? 0 : 1]++; held373.set(hk, hc); }
       if (!m.has(b) || (weak.has(b) && !isWeak)) { const old = m.get(b); if (old && old !== v) v.alts = (old.alts || []).concat([old]); m.set(b, v); if (isWeak) weak.add(b); else weak.delete(b); }
       else if (!weak.has(b)) { const old = m.get(b); if (old && old !== v && String(old.lemma || "").normalize("NFC") === String(v.lemma || "").normalize("NFC") && (old.pos === "propn") !== (v.pos === "propn") && !old.twin337) old.twin337 = v;   /* (v337) one spelling, a NAME and a common noun (قَتَادَة the poet, قَتَادَة the thorn tree): the second is kept as a twin for the written ending to choose */
         if (old && old !== v && String(old.lemma || "").normalize("NFC") !== String(v.lemma || "").normalize("NFC") && !(old.alts || []).includes(v)) old.alts = (old.alts || []).concat([v]); } };   /* (wave 54idx) جَارٍ (الْجَارِي) beside جَارّ: the weak homograph stays reachable whatever the walk order */   /* (wave 27j) قَسَم beside قِسْم: a refused homograph stays reachable as an alternate */   // (wave 20r) جَارٍ beside جَار: the manqus stays reachable
@@ -13187,6 +13190,11 @@ class RootFinder {
       });
       yield;
     }
+    /* (v373-INT) «أَوْ وَصْفًا رَافِعًا لِمُكْتَفًى بِهِ» (Shudhūr 24:s1): a story of 2026-12-22 whose name sorts before every book brought رَافِع the MAN, and the participle — four
+       glossaries' word — lost its key to him, with its verb's meaning. A participle or a maṣdar the glossaries hold more often than the name keeps the key; the name
+       is its twin. Python twin: NounLexicon.majority373. Switch RootFinder.offMaj373 (before the index is built) */
+    if (!this.offMaj373) for (const [b, v] of m) { const t = v.twin337; if (!t || v.pos !== "propn" || !t.verbal) continue; const hc = held373.get(b + "|" + String(v.lemma || "").normalize("NFC")) || [0, 0];
+      if (hc[1] > hc[0]) { t.twin337 = v; t.alts = v.alts; delete v.twin337; delete v.alts; m.set(b, t); } }
     // a plural is a WEAK key: أُسُود (the lions) and أَسْوَد (black) bare to the
     // same letters, and the first entry walked was taking the word — so a
     // lemma anywhere in the corpus wins the key over any entry's plural
@@ -19123,8 +19131,8 @@ class SentenceAnalyzer {
         r.cell = { tense: "mudari", i: 12, form: w185.replace(/َ$/, "ُ") }; r.sure = true; if (!r.notes) r.notes = [];
         r.notes.push({ en: "after «" + String(pv185.w) + "», which governs the present verb in naṣb, this is the manṣūb of «" + w185.replace(/َ$/, "ُ") + "» (I …) — a particle of naṣb never enters on a past verb, so the passive māḍī it shares its letters with is ruled out.",
                        tr: "muzâriyi nasbeden «" + String(pv185.w) + "»den sonra bu, «" + w185.replace(/َ$/, "ُ") + "» (ben …) fiilinin mansûb hâlidir — nasb edatı mâzîye girmez; harfleri aynı olan meçhul mâzî ihtimali düşer." }); }
-      if (/^(?:بِ?|كَ)$/.test(w185) && (r.kind || "") !== "particle") {
-        r.kind = "particle"; r.pk = "jarr"; r.sure = true; r.cell = null; r.root = null; r.wazn = null; r.lemma = w185; r.seg = [stripAr(w185)]; r.afterJarr = false; if (out[i + 1] && (out[i + 1].kind || "").startsWith("noun")) out[i + 1].afterJarr = true;
+      if (/^(?:بِ?|كَ|[وف]َ(?:بِ|كَ))$/.test(w185) && (r.kind || "") !== "particle") {   /* (v373-INT) behind its joiner too: «إِلَّا بِ «الصَّادِقِ» وَبِ «الْأَمِينِ»», the print's detached bāʾ (al-Nadwī 137:s6) */
+        r.kind = "particle"; r.pk = "jarr"; r.sure = true; r.cell = null; r.root = null; r.wazn = null; r.lemma = w185.replace(/^[وف]َ/, ""); r.seg = [stripAr(w185)]; r.afterJarr = false; if (out[i + 1] && (out[i + 1].kind || "").startsWith("noun")) out[i + 1].afterJarr = true;
         r.notes = [{ en: "a jarr letter standing alone — the letter itself is cited; with no noun after it there is nothing for it to govern.", tr: "tek başına duran bir cer harfi — harfin kendisi anılmıştır; kendisinden sonra isim olmadığı için amel edeceği bir şey yoktur." }]; }
     });
     /* (v326 · Shudhūr R6, R198; triage T3) THE NŪN OF EMPHASIS, read by TawkidNunEngine. A muḍāriʿ wearing the heavy nūn — with
@@ -34747,7 +34755,7 @@ class DabtEngine {
         const faClitic35 = /^ف/.test(bw) && !!encOf(r) && r.cell && !/^ف/.test(this.bare(r.cell.form || "")) && bw.slice(1, bw.length - this.bare(encOf(r)).length) === this.bare(r.cell.form || "");   /* (wave 35h) فَيَأْخُذَكُمْ */
         const faSabab = (faClitic || faClitic35) && st.talab && !/^(يكون|تكون|يكن|نكون|اكون|أكون)$/.test(cw) && !(i >= 2 && out[i - 1] && out[i - 1].rule === "khabar" && /^[وف](انت|انا|هو|هي|نحن|انتم|هم|هما|انتما|انتن|هن)$/.test(bareOf(rows[i - 2]).replace(/[أإآ]/g, "ا"))) /* (wave 111) وَأَنْتَ صَحِيحٌ، فَتُكَلِّمُهُمْ: the nominal clause between the request and the fāʾ closes the request — the fāʾ joins, it does not cause */;
         const lamClitic = /^ل[يتنأآ]/.test(cw) && r.cell && !/^ل/.test(this.bare(r.cell.form || "")) /* (wave 118) لِآتِيَكَ */ && ((r.seg || []).length === 1 || ((r.seg || []).length === 2 && !!encOf(r)));   // (wave 20) لَتَخَافُكَ: verb + pronoun, the lam still a clitic
-        const innaCtx = st.innaOpen || /^[وف]?(ان|إن|انه|إنه|انها|إنها|انهم|إنهم|انا|إنا|اني|إني)$/.test(pb) || ((out[i - 1] || {}).rule || "") === "innaIsm";   // (wave 20)
+        const innaCtx = st.innaOpen || (DabtEngine.offInna373 ? /^[وف]?(ان|إن|انه|إنه|انها|إنها|انهم|إنهم|انا|إنا|اني|إني)$/ : /^[وف]?[اإ]ن(ه|ها|هم|هما|هن|ك|كم|كما|كن|ا|نا|ي|ني)?$/).test(pb) /* (v373-INT) «إِنَّكَ لَتَصِلُ الرَّحِمَ» (al-Nadwī 135:s7, al-Bukhārī no. 3): every pronoun إِنَّ wears, not the third person's alone; switch offInna373 */ || ((out[i - 1] || {}).rule || "") === "innaIsm";   // (wave 20)
         const lamAmr = lamClitic && !innaCtx && (i === 0 || st.join === i - 1 || ((rows[i - 1] || {}).kind === "particle" && !this.FUSED_PRON.test(bareOf(rows[i - 1]).replace(/[أإآ]/g, "ا")) && ((rows[i - 1] || {}).pk || "") !== "jarr" && !fused(rows[i - 1]) /* (wave 35f) مِنْكُمْ لِيُنْذِرَكُمْ: the lām of purpose */) || /^[وف][ً-ٰ]*ل[ً-ٰ]*ْ/.test(w) || !!r.lamAmr372 /* (v372-ENG) «فليتوكل» typed bare: behind the fāʾ the lām on a muḍāriʿ is the lām of command (Analyze372) */);   // فَلْيَدْعُ: the lam of command is SAKIN after فَ/وَ; a lam of purpose never is
         const softShart = /^[وف]?(لو|لولا|اذا|إذا|كلما|لما|اما|أما|لئن)$/.test(pb);
         // a five-verbs cell written WITHOUT its nun after a talab is the jawab of the request (تَقَصَّيَا نَظَرَيْكُمَا تَرَيَا): jazm by the fallen nun
@@ -35670,6 +35678,7 @@ class DabtEngine {
     try { this.lazimSeat326(rows, out, head); } catch (e) {}
     try { this.encObj327(rows, out); } catch (e) {}
     try { this.diptoteObj330(rows, out); } catch (e) {}   // (v330) ابْتَلَى إِبْرَاهِيمَ رَبُّهُ
+    try { this.ordMasdar373(rows, out); } catch (e) {}   // (v373-INT) غَطَّنِي الثَّانِيَةَ
     try { this.kanaGate327(rows, out); } catch (e) {}
     try { this.natChain333(rows, out); } catch (e) {}   // (v333) the naʿt follows the chain noun whose written case it bears
     try { this.moodByMarks345(rows, out); } catch (e) {}
@@ -35911,6 +35920,19 @@ class DabtEngine {
       out[v + 2] = Object.assign({}, ob, { k: "raf", rule: "fail", head: v, dip330: true });
     }
   }
+  /* (v373-INT) «فَأَخَذَنِي فَغَطَّنِي الثَّانِيَةَ … فَغَطَّنِي الثَّالِثَةَ» (al-Nadwī 132:s5–s6, the ḥadīth of the first revelation): a FEMININE ordinal with the article
+     right after a verb of the absent MASCULINE that already has its object pronoun is no doer — the verb would have to be feminine for it («إِنَّمَا تَلْزَمُ فِعْلَ مُضْمَرِ
+     مُتَّصِلٍ أَوْ مُفْهِمٍ ذَاتَ حِرِ», and a feminine doer right after its verb calls the tāʾ) — it describes the verb's own omitted maṣdar of one time («the second
+     pressing») and stands in its place: «وينوب عن المصدر … وعدده نحو ضربته عشرين ضربة» (Ibn ʿAqīl l. 5582). Only a seat handed the doer's office is reread; a
+     written ḍamma on the ordinal («جَاءَتْهُ الثَّانِيَةُ») is left alone. Switch DabtEngine.offOrd373. */
+  static ordMasdar373(rows, out){ if (DabtEngine.offOrd373) return;
+    for (let i = 1; i < rows.length; i++) { const r = rows[i], v = rows[i - 1], o = out[i]; if (!r || !v || !o || o.rule !== "fail") continue;
+      if (!/^ال(ثانية|ثالثة|رابعة|خامسة|سادسة|سابعة|ثامنة|تاسعة|عاشرة)$/.test(this.bare(r.w || ""))) continue;
+      const w = String((this._orig24 || [])[i] || r.w || "").normalize("NFC"); if (/ُ[^ء-ي]*$/.test(w)) continue;
+      const c = v.cell; if (!(v.kind || "").startsWith("verb") || v.__kindNoun || !c || !c.form || !/^(mazi|mudari)$/.test(c.tense || "")) continue;
+      const vb = this.bare(v.w || ""), h = this.bare(c.form); let rest = null; for (const q of [vb, vb.replace(/^[وف]/, "")]) if (q.startsWith(h)) { rest = q.slice(h.length); break; }
+      if (!rest || !/^(ه|ها|هم|هما|هن|ك|كم|كما|كن|ني|نا)$/.test(rest) || /ت$/.test(h) || (c.tense === "mudari" && /^ت/.test(h))) continue;   // no object pronoun; feminine (or the one addressed): the ordinal may be its doer
+      out[i] = Object.assign({}, o, { k: "nasb", rule: "mafulMutlaq", ord373: true }); delete out[i].head; } }
   static encObj327(rows, out){
     const isV = x => !!x && (x.kind || "").startsWith("verb") && !x.__kindNoun, isN = x => !!x && (x.kind || "").startsWith("noun") && !(x.kind || "").startsWith("verb");
     const W = i => String((this._orig24 || [])[i] || (rows[i] || {}).w || "").normalize("NFC").replace(/[«»"،؛.:!؟]/g, "");
@@ -43621,7 +43643,12 @@ class TaalluqEngine {
     if (row.wazn && this.VERBAL_WAZN.test(row.wazn)) return { how: "wazn", wazn: row.wazn };
     // …then the learned tagger, badged as the guess it is
     try {
-      const g = IsmTagger.tag(row.w, 1)[0];
+      /* (v373-INT) the tagger learned the scales on words in rafʿ, so the word is handed to it with its case ending as learned («عَدُوًّا» as «عَدُوٌّ»): the vowel
+         pattern it reads since Shape373 took the accusative's tail for a letter of the scale (فَعُول 0.36 → 0.26). The doubled elative (أَقَلُّ، أَشَدُّ) names its own
+         scale by its letters, أَفْعَل — «وما كان على وزن أفعل التفضيل» governs the jarr phrase after it (Qawāʿid, bāb 2) — and is no guess. Switch TaalluqEngine.offInt373 */
+      if (!this.offInt373 && !this.nameish345(row) && /^[وف]?أَ[ء-ي]َ[ء-ي](?:ّ|[َُِ]ّ)/.test(String(row.w || "").normalize("NFC")) && this.assim345(row.w)) return { how: "wazn", wazn: "أَفْعَل" };
+      if (!this.offInt373 && !this.nameish345(row) && this.faul373(row.w)) return { how: "wazn", wazn: "فَعُول" };
+      const g = IsmTagger.tag(this.offInt373 ? row.w : String(row.w || "").normalize("NFC").replace(/([ء-ي])(ّ?)ً(ّ?)(ا?)$/, "$1$2$3ٌ").normalize("NFC"), 1)[0];
       // (v345-T) the guess is taken only where the WRITTEN word has the scale's shape (الشَّامِ، النَّاسِ، الْحَالِ are no فَاعِل, مَسَافَةٍ no
       // مُفَاعَل), and never for a name or a pronoun: the tagger reads a scale off the letters, and a name or a primitive noun has one too
       if (g && g.p >= 0.35 && this.VERBAL_WAZN.test(g.wazn) && (this.fitsWazn345(row.w, this.VERBAL_WAZN.exec(g.wazn)[0]) || this.assim345(row.w)) && !this.nameish345(row))
@@ -43651,6 +43678,8 @@ class TaalluqEngine {
     return false;
   }
   // the two shapes a scale cannot show letter for letter: the assimilated iftiʿāl participle (مُتَّصِل، مُطَّلِع) and the doubled elative (أَقَلّ، أَشَدّ)
+  /* (v373-INT) فَعُول of a root on wāw, its long wāw and its lām written as one («عَدُوّ، عَفُوّ»): the scale the tagger cannot see letter for letter */
+  static faul373(w){ return /^[وف]?(?:ال)?[ء-ي]َ[ء-ي]ُو(?:[ً-ْ]?ّ|ّ)[ً-ْ]?ا?$/.test(String(w || "").normalize("NFC").replace(/[«»،.:!؟]/g, "")); }
   static assim345(w){ const k = String(w || "").normalize("NFC").replace(/[^ء-يّ]/g, "").replace(/^[وف]?(ال|لل|بال)?/, ""); return /^م[تطد]ّ[ء-ي][ء-ي]/.test(k) || /^أ[ء-ي][ء-ي]ّ(|ة|ون|ين)$/.test(k); }
   static nameish345(row){ const g = String(((row || {}).gloss || {}).en || ""); return /\bname\b|proper noun|pronoun/i.test(g) || /^[A-ZĀĪŪḤṢḌṬẒʿʾ][a-zāīūḥṣḍṭẓʿʾ-]+( \(|$| —)/.test(g); }
   // The books do not stop at «it attaches to X»; they NAME the two states a
@@ -47854,7 +47883,7 @@ class InnaEngine {
     if (typeof src === "string") return src.replace(/[«»]/g, "").trim().split(/\s+/).filter(Boolean).map(w => { const m = w.match(/^(.*?)([،.:!؟؛]+)$/); return { full: m ? m[1] : w, punct: m ? m[2] : "", lex: "", pos: "", irab: "", seg: [] }; });
     return (src.tokens || []).map(t => ({ full: t.s ? t.s.full : t.full, punct: t.punctAfter || "", lex: t.lex || "", pos: t.pos || "", irab: t.irab && t.irab.ar ? t.irab.ar : "", seg: (t.segments || []).map(x => x.lex) }));
   }
-  static ILM_STEM = /^(علم|عرف|ظن|حسب|زعم|رأ|رء|ري|شهد|يقن|ثبت|بلغ|خبر|نبأ|نبئ|ذكر|سمع|دع|درك|فهم|نكر|قر|حك|رو|بين|ظهر|عتقد|وجد|لاحظ|لحظ|صور|فرض|خال|خيل|عترف|وهم|نس|راد|ريد|كتب|سلم|صدق|كذب|نذر|علن|حقق|عتبر|غفل|جهل|حس|شعر|وثق|ضمن|شك|رجح|قرر|فترض|تبين|تيقن|تذكر|تصور|توهم|تأكد|تحقق|تحقق)/;
+  static ILM_STEM = /^(علم|عرف|ظن|حسب|زعم|رأ|رء|ري|شهد|يقن|ثبت|بلغ|خبر|نبأ|نبئ|ذكر|سمع|دع|درك|فهم|نكر|قر|حك|رو|بين|ظهر|عتقد|وجد|لاحظ|لحظ|صور|فرض|خال|خيل|عترف|وهم|نس|راد|ريد|كتب|سلم|صدق|كذب|نذر|علن|حقق|عتبر|غفل|جهل|حس|شعر|وثق|ضمن|شك|رجح|قرر|فترض|تبين|تيقن|تذكر|تصور|توهم|تأكد|تحقق|تحقق|ؤكد|أكد|وكد)/;   /* (v373-INT) «مَا يُؤَكِّدُ أَنَّهُ الرَّجُلُ الْمُوَفَّقُ … وَأَنَّ …» (al-Nadwī 135:s2–s4): what is confirmed is the object — «وَتُفْتَحُ … مَفْعُولَةً» (Shudhūr, the seats of the fatḥa) */
   static QAWL_STEM = /^(قل|قول|قال|قيل|قائل|ناد|نادى|نود|جب|جاب|جيب|صح|صاح|صيح|خاطب|هتف|نطق|سأل|سئل|سال)$/;
   static stem(b){ let x = this.stripAff(b); x = x.replace(/^(سي|سن|ست|سأ|سا|لي|لت|لن|لأ|فل|ول)(?=.{3})/, "").replace(/^[يتنأا](?=.{3})/, "").replace(/(ون|ان|ين|وا|ن|ت|تم|تما|تن|نا|ا|ي)$/, ""); return x; }
   static knows(r){ const b = this.bare(r.full); const v = this.stripAff(b); return this.ILM.test(v) || this.ILM.test(v.replace(/^[أا](?=[يتن].{2})/, "")) || this.ILM_STEM.test(this.stem(b)) || /مَفْعُولَيْ|سَدَّتْ مَسَدَّ|سَدَّ مَسَدَّ/.test(r.irab); }
@@ -58848,7 +58877,7 @@ CaseEngine.offHarf373 = false;   /* (v373-INT) on: MaEngine reads the two «مَ
    · THE SIXTH BĀB THE LEXICON STATES («إِنِّي لَأَحْسِبُ»): حَسِبَ's entry reads its muḍāriʿ on the fatḥa (يَحْسَبُ) and says «وَبَابُهُ أَيْضًا حَسِبَ يَحْسِبُ» — the
      sixth bāb, فَعِلَ يَفْعِلُ, is named after this very verb (Marāḥ al-Arwāḥ; al-ʿIzzī). A muḍāriʿ written with the kasra on its ʿayn whose fatḥa twin is that
      entry's cell is that entry's verb. Only an entry whose own note states the other bāb is read so. */
-const Analyze373 = { off: false, noLam: false, noBab: false, n: { lam: 0, bab: 0 },
+const Analyze373 = { off: false, noLam: false, noBab: false, noYa: false, n: { lam: 0, bab: 0, ya: 0 },
   N(w){ return String(w || "").normalize("NFC").replace(/[«»"،؛.:!؟,()\[\]]/g, ""); },
   take(r, x, why){ r.kind = x.kind; r.cell = Object.assign({}, x.cell); r.lemma = x.lemma; if (x.root) r.root = x.root; if (x.gloss) r.gloss = x.gloss; if (x.wazn) r.wazn = x.wazn; r.sure = true; r.__kindNoun = false; r.pk = x.pk || null;
     r.notes = Array.isArray(x.notes) ? x.notes.map(z => Object.assign({}, z)) : []; r.was373 = "noun"; r.by373 = why; this.n[why]++; },
@@ -58869,11 +58898,22 @@ const Analyze373 = { off: false, noLam: false, noBab: false, n: { lam: 0, bab: 0
       if (!c || !c.cell || !/^mudari$/.test(String(c.cell.tense || "")) || !c.lemma) return;
       let e1 = null; try { e1 = RootFinder.corpusIndex().find(e => e.lemma === c.lemma && e.m && /بَابُهُ أَيْضًا حَسِبَ يَحْسِبُ/.test(String(e.m.note || ""))); } catch (e) { e1 = null; }
       if (!e1) return;
-      this.take(r, { kind: "verb", cell: Object.assign({}, c.cell, { form: core.replace(/[ُْ]$/, "ُ") }), lemma: c.lemma, root: c.root || e1.root, gloss: c.gloss, notes: [{ en: "a corpus verb — present / future — read in its second bāb (حَسِبَ يَحْسِبُ), which the lexicon states", tr: "külliyat fiili — muzâri — sözlüğün bildirdiği ikinci bâbında (حَسِبَ يَحْسِبُ) okundu" }] }, "bab"); }); } };
+      this.take(r, { kind: "verb", cell: Object.assign({}, c.cell, { form: core.replace(/[ُْ]$/, "ُ") }), lemma: c.lemma, root: c.root || e1.root, gloss: c.gloss, notes: [{ en: "a corpus verb — present / future — read in its second bāb (حَسِبَ يَحْسِبُ), which the lexicon states", tr: "külliyat fiili — muzâri — sözlüğün bildirdiği ikinci bâbında (حَسِبَ يَحْسِبُ) okundu" }] }, "bab"); }); },
+  /* (v373-INT) «قَدْ عَرَفَتْ رُوحِي رُوحَكَ» (hayat-salman-fi-al-madbagha 1:s5): a command to a woman («رُوحِي», go!) right after a verb that is no verb of saying, with no joiner,
+     has no place — a verb does not follow a verb bare; the lexicon's noun with the speaker's yāʾ («my soul») is its doer. The command stays after a saying («قَالَ ارْجِعِي»), a call,
+     or a joiner («فَكُلِي وَاشْرَبِي»). DabtEngine.decide already retypes such a word for itself; here every reader of the rows sees it. */
+  ya(rows){ for (let i = 1; i < rows.length; i++) { const r = rows[i], p = rows[i - 1]; if (!r || !p || !(r.kind || "").startsWith("verb") || !r.cell || r.cell.tense !== "amr" || !(p.kind || "").startsWith("verb") || !p.cell) continue;
+      const w = this.N(r.w); if (!/[ء-ي]ِي$/.test(w) || /^[وف]َ/.test(w)) continue;
+      const pb = stripAr(this.N(p.w)).replace(/[^ء-ي]/g, ""); if (/^[وف]?[أايتن]?(قال|قيل|قول|قل|ناد|نود|امر|أمر|اوح|أوح|كن|كان|كون)/.test(pb)) continue;
+      const stem = w.replace(/ِي$/, ""); let n = null; try { n = RootFinder.nounFromCorpus(stem + "ٌ"); } catch (e) { n = null; }
+      if (!n || n.pos === "propn" || n.viaPlural || stripAr(String(n.lemma || "").split(/[()\s]/)[0]).replace(/[^ء-ي]/g, "") !== stripAr(stem).replace(/[^ء-ي]/g, "")) continue;
+      r.kind = "noun"; r.cell = null; r.pk = null; r.lemma = n.lemma; r.gloss = n.gloss; if (n.root) r.root = n.root; r.enc = "ي"; delete r.wazn; if (n.verbal) r.verbal = true; r.sure = true;
+      r.notes = [{ en: "a noun of the lexicon with the speaker's yāʾ — «my …»: a command cannot follow a verb bare", tr: "sözlükteki bir isim, mütekellim yâsıyla — «benim …»: emir, başka bir fiilin ardından yalın gelmez" }]; r.was373 = "verb"; r.by373 = "ya"; this.n.ya++; } } };
 { const A0373 = SentenceAnalyzer.analyze;
   SentenceAnalyzer.analyze = function (text) { const rows = A0373.apply(this, arguments); if (Analyze373.off || !Array.isArray(rows)) return rows;
     let out = rows; try { if (!Analyze373.noLam) out = Analyze373.lam(rows, A0373); } catch (e) { Analyze373.err = String(e && e.message); out = rows; }
     try { if (!Analyze373.noBab) Analyze373.bab(out); } catch (e) { Analyze373.err = String(e && e.message); }
+    try { if (!Analyze373.noYa) Analyze373.ya(out); } catch (e) { Analyze373.err = String(e && e.message); }
     return out; }; }
 /* ==== v373-HAD END ==== */
 // The manifest shortcut lands on #deck; honour it, and any later hash change.

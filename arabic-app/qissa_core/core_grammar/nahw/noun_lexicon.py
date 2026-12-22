@@ -158,6 +158,7 @@ class NounLexicon:
         self._weak: Set[str] = set()
         self._homo: Dict[str, List[Entry]] = {}
         self._memo: Dict[str, Optional[Entry]] = {}
+        self._held: Dict[str, List[int]] = {}
 
     # ---- the index ------------------------------------------------------------------------------------------------------------
     def put(self, k: Any, v: Entry, is_weak: bool = False) -> None:
@@ -166,6 +167,8 @@ class NounLexicon:
         if not b:
             return
         m, weak = self.index, self._weak
+        if not is_weak:
+            self._held.setdefault(b + "|" + nfc(js_str(v.lemma)), [0, 0])[0 if v.pos == "propn" else 1] += 1
         if b not in m or (b in weak and not is_weak):
             old = m.get(b)
             if old is not None and old is not v:
@@ -182,6 +185,19 @@ class NounLexicon:
                 old.twin = v
             if old is not None and old is not v and nfc(js_str(old.lemma)) != nfc(js_str(v.lemma)) and not any(a is v for a in (old.alts or [])):
                 old.alts = list(old.alts or []) + [v]
+
+    def majority373(self) -> None:
+        """The page's v373-INT pass: a participle or a maṣdar the glossaries hold more often than the NAME of the same spelling keeps the
+        key, whatever package was walked first; the name is its twin."""
+        for b, v in list(self.index.items()):
+            t = v.twin
+            if t is None or v.pos != "propn" or not t.verbal:
+                continue
+            names, commons = self._held.get(b + "|" + nfc(js_str(v.lemma)), [0, 0])
+            if commons > names:
+                t.twin, t.alts = v, v.alts
+                v.twin = v.alts = None
+                self.index[b] = t
 
     def add_story(self, story: Mapping[str, Any]) -> None:
         """One story's glossary into the index (and into the homographs' table), in its own order."""
@@ -244,6 +260,7 @@ class NounLexicon:
         lx = cls()
         for st in stories:
             lx.add_story(st)
+        lx.majority373()
         if istilah is not None:
             lx.feed_istilah(istilah)
         return lx
