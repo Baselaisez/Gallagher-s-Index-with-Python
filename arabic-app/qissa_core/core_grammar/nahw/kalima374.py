@@ -1,0 +1,157 @@
+"""What a word typed with no mark is, where a rule of the books settles it from its letters alone — the twin of reader.html's ``Kalima374``.
+
+One class a rule: its line, its condition, its switch.  It reads what the page's lexicon says of the word (:class:`Kalima`) and answers with
+the kind the word takes: ``verb`` (and its tense), ``nounA`` (a noun with the alif of its tanwīn), ``nounY`` (with the speaker's yāʾ), ``nounB``
+(«بحسبك»), ``dualAb`` («أبواه»), ``man`` (the question noun), ``verbI`` (the first person's muḍāriʿ).  ``tests/test_nahw374.py`` holds the record.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, fields
+from typing import Any, Dict, List, Optional, Sequence
+
+Answer = Optional[Dict[str, Any]]
+
+
+@dataclass(frozen=True)
+class Kalima:
+    w: str
+    b: str = ""                 # its letters
+    bare: bool = False          # typed with no mark
+    noun: bool = False
+    verb: bool = False
+    particle: bool = False
+    enc: str = ""
+    cell: Optional[Sequence[str]] = None   # [tense, "niswa" where the form is the women's plural]
+    first: bool = False         # it opens its clause
+    first1: bool = False        # the word before it does
+    last: bool = False
+    last1: bool = False
+    p1: str = ""                # the letters of the word before, in its clause
+    n1: str = ""
+    nextNoun: bool = False
+    known: bool = False         # the lexicon explains it as it was read
+    nounA: str = ""             # less its alif, a noun of the lexicon: noun | propn
+    nounY: bool = False         # less its yāʾ
+    verbK: bool = False         # less «ني», a past verb of the lexicon
+    verbI: bool = False
+    halP: bool = False          # an indefinite noun in alif before it
+
+    @classmethod
+    def of(cls, d: Dict[str, Any]) -> "Kalima":
+        return cls(**{f.name: d[f.name] for f in fields(cls) if f.name in d and d[f.name] is not None})
+
+
+class KalimaQaida:
+    id = ""
+    src = ""
+
+    def __init__(self) -> None:
+        self.on = True
+
+    def at(self, x: Kalima) -> Answer:
+        raise NotImplementedError
+
+
+class Niswa(KalimaQaida):
+    """«ضربني»: its one nūn is the nūn of protection (Ibn ʿAqīl 1028), so no plural of women."""
+
+    id, src = "niswa", "ibn_aqil:1028"
+
+    def at(self, x):
+        if not x.bare or not x.verb or not re.search("[^ن]ني$", x.b) or not x.cell or x.cell[1] != "niswa" or x.cell[0] not in ("mazi", "amr"):
+            return None
+        return {"k": "verb", "t": "amr" if x.cell[0] == "amr" and not (x.nextNoun and x.b.startswith("أ")) else "mazi"}
+
+
+class Jaani(KalimaQaida):
+    id, src = "jaani", "ibn_aqil:1028"
+
+    def at(self, x):
+        return {"k": "verb", "t": "mazi"} if x.bare and x.noun and not x.known and re.search("[^ن]ني$", x.b) and x.verbK else None
+
+
+class Wiqaya(KalimaQaida):
+    """«ضربي»: no nūn, so no verb with the speaker's yāʾ."""
+
+    id, src = "wiqaya", "ibn_aqil:1028"
+
+    def at(self, x):
+        return {"k": "nounY"} if x.bare and x.verb and x.cell and x.cell[0] == "mazi" and x.enc == "ي" and re.search("[^ن]ي$", x.b) and x.nounY else None
+
+
+class Kam(KalimaQaida):
+    id, src = "kam", "shudhur:1466"
+
+    def at(self, x):
+        return {"k": "nounA"} if x.bare and x.verb and re.search("[^ا]ا$", x.b) and re.match("^[وف]?كم$", x.p1) and x.nounA else None
+
+
+class Alam(KalimaQaida):
+    id, src = "alam", "shudhur:2569"
+
+    def at(self, x):
+        return {"k": "nounA"} if x.bare and x.verb and re.search("[^اوي]ا$", x.b) and x.nounA == "propn" and x.p1 != "يا" else None
+
+
+class Adad(KalimaQaida):
+    id, src = "adad", "ibn_aqil:6763"
+    BEFORE = re.compile("^(?:[وف]?(?:عشر|ثلاث|أربع|اربع|خمس|ست|سبع|ثمان|تسع)(?:ون|ين)|(?:ال)?(?:منو|رطل|قفيز|قفز|شبر|صاع|كر)(?:ان|ين))$")
+
+    def at(self, x):
+        return {"k": "nounA"} if x.bare and re.search("^[^وف].*[^ا]ا$", x.b) and x.nounA and (x.verb or x.enc) and self.BEFORE.match(x.p1) else None
+
+
+class Abawa(KalimaQaida):
+    id, src = "abawa", "shudhur:987"
+
+    def at(self, x):
+        return {"k": "dualAb"} if x.bare and x.verb and re.match("^[أا](?:ب|خ)وا(?:ه|ها|ك|هم)$", x.b) else None
+
+
+class Hal(KalimaQaida):
+    id, src = "hal", "ibn_aqil:6235"
+
+    def at(self, x):
+        return {"k": "nounA"} if x.bare and x.verb and x.first and x.b == "فردا" and not x.last else None
+
+
+class Bihasb(KalimaQaida):
+    id, src = "bihasb", "ibn_aqil:1901"
+
+    def at(self, x):
+        return {"k": "nounB"} if x.bare and x.verb and x.first and re.match("^بحسب(?:ك|كم|كما|كن|ه|هم|ها|ي|نا)$", x.b) else None
+
+
+class Man(KalimaQaida):
+    id, src = "man", "kafiya:173"
+
+    def at(self, x):
+        return {"k": "man"} if (x.first and x.particle and re.match("^[وف]?من$", x.b) and (x.bare or re.match("^(?:[وف]َ)?مَنْ?$", x.w))
+                                and re.match("^(?:أبو|ابو|أخو|اخو|حمو)(?:ك|ه|ها|كم|هم|نا)$", x.n1) and x.last1) else None
+
+
+class Fard(KalimaQaida):
+    id, src = "fard", "ibn_aqil:6235"
+
+    def at(self, x):
+        return {"k": "verbI"} if (x.noun and not x.first and x.first1 and re.match("^أ[^اوي]{3}$", x.b) and (x.bare or re.match("^أَ[ء-ي]ْ[ء-ي][َُِ][ء-ي]ُ$", x.w))
+                                  and x.verbI and x.halP and x.last) else None
+
+
+class Kalima374:
+    RULES = (Niswa, Jaani, Wiqaya, Kam, Alam, Adad, Abawa, Hal, Bihasb, Man, Fard)
+
+    def __init__(self) -> None:
+        self.rules: List[KalimaQaida] = [c() for c in self.RULES]
+
+    def __getitem__(self, rid: str) -> KalimaQaida:
+        return next(q for q in self.rules if q.id == rid)
+
+    def decide(self, x: Kalima) -> Answer:
+        for q in self.rules:
+            a = q.at(x) if q.on else None
+            if a:
+                return {"rule": q.id, **a}
+        return None

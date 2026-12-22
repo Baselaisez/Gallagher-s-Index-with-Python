@@ -1,0 +1,99 @@
+"""Nahw374 and Kalima374 (v374-QWD): the page's record word for word, each rule's line in its book, each switch, and the books' own examples."""
+
+import json
+import re
+import unittest
+from pathlib import Path
+
+from qissa_core.core_grammar.nahw.kalima374 import Kalima, Kalima374
+from qissa_core.core_grammar.nahw.nahw374 import Nahw374, Word
+
+HERE = Path(__file__).parent
+SRC = HERE.parents[1] / "research/sources"
+BOOKS = {"ibn_aqil": "sharh-ibn-aqil-src.txt", "shudhur": "sharh-shudhur-al-dhahab-src.txt", "fawaid": "fawaid-diyaiyya-jami-src.txt", "kafiya": "al-kafiya-matn-shamela-src.txt"}
+
+#: the book's sentence → the offices the book gives, by the place of the word
+BOOK = {
+    "السَّمْنُ مَنَوَانِ بِدِرْهَمٍ": {0: "mub1", 1: "mub2", 2: "khabar2J"},
+    "بحسبك درهم": {0: "mubZaid", 1: "khabar"},
+    "ضَرْبِي الْعَبْدَ مُسِيئًا": {0: "mubHal", 1: "mafulMasdar", 2: "halSadda"},
+    "نطقي الله حسبي": {0: "mub1ayn", 1: "mub2", 2: "khabar2"},
+    "فَرْدًا أَذْهَبُ": {0: "halFront"},
+    "كم عبدا ملكت": {0: "kamMaful"},
+    "خاف ربه عمر": {1: "mafulFirstOff", 2: "failLateOff"},
+    "خَافَ رَبَّهُ عُمَرُ": {0: "verbFail", 2: "failLate"},
+    "أَقَائِمٌ أَبَوَاهُ زَيْدٌ": {0: "khabarFront", 1: "failWasf", 2: "mubLate"},
+    "ليس قائم الزيدان": {2: "failSadda"},
+    "زيدا ضربت غلامه": {0: "ishtighal"},
+    "فَأَيَّ آيَاتِ اللهِ تُنْكِرُونَ": {0: "mafulFront"},
+    "من أبوك": {0: "manMub", 1: "khabar"},
+    "قفزان برا": {1: "tamyiz"},
+    "كَمْ ضَرْبَةً ضَرَبْتَ": {0: "kamMutlaq"},
+    "كم يوما سرت": {0: "kamZarf"},
+}
+
+
+def plain(s):
+    s = re.sub("[\u0610-\u061a\u064b-\u0652\u0670\u0640]", "", s)
+    s = re.sub(r"\([٠-٩0-9]+\)", "", s)
+    return re.sub(r"\s+", " ", re.sub("[^ء-ي ]", " ", s)).strip()
+
+
+class Nahw374Test(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.d = json.loads((HERE / "fixtures/nahw374_page.json").read_text(encoding="utf-8"))
+
+    def test_as_the_page(self):
+        e, k, n, m = Nahw374(), Kalima374(), 0, 0
+        for s in self.d["out"]:
+            self.assertEqual(e.read([Word.of(w) for w in s["rows"]]), s["at"], s["id"])
+            n += len(s["at"])
+            for f, a in s["words"]:
+                self.assertEqual(k.decide(Kalima.of(f)), a, f)
+                m += a is not None
+        self.assertEqual(n, sum(self.d["hits"].values()))
+        self.assertEqual(m, sum(self.d["words"].values()))
+        self.assertEqual(self.d["err"], "")
+
+    def test_the_lines(self):
+        cites = {q.id: [q.cite, q.src] for q in Nahw374().rules}
+        self.assertEqual(self.d["cite"], cites)
+        for rid, (cite, src) in cites.items():
+            book, line = src.split(":")
+            text = (SRC / BOOKS[book]).read_text(encoding="utf-8").split("\n")
+            self.assertIn(plain(cite), plain(text[int(line) - 1]), rid)
+
+    def test_the_books_examples(self):
+        e = Nahw374()
+        by = {" ".join(w["w"] for w in s["rows"]): s for s in self.d["out"] if s["id"] == "probe"}
+        for text, want in BOOK.items():
+            got = {i: a["k"] for i, a in e.read([Word.of(w) for w in by[text]["rows"]])}
+            self.assertEqual({i: got.get(i) for i in want}, want, text)
+
+    def test_each_switch(self):
+        """A rule that is off says nothing, and no other rule is changed by it on the words it did not speak of."""
+        spoke = {a["rule"] for s in self.d["out"] for _, a in s["at"]}
+        self.assertEqual(spoke, {q.id for q in Nahw374().rules})
+        for rid in spoke:
+            e = Nahw374()
+            e[rid].on = False
+            for s in self.d["out"]:
+                if any(a["rule"] == rid for _, a in s["at"]):
+                    got = {i: a for i, a in e.read([Word.of(w) for w in s["rows"]])}
+                    self.assertNotIn(rid, {a["rule"] for a in got.values()})
+                    for i, a in s["at"]:
+                        if a["rule"] != rid:
+                            self.assertEqual(got.get(i), a)
+
+    def test_each_word_switch(self):
+        for s in self.d["out"]:
+            for f, a in s["words"]:
+                if a:
+                    k = Kalima374()
+                    k[a["rule"]].on = False
+                    self.assertNotEqual((k.decide(Kalima.of(f)) or {}).get("rule"), a["rule"])
+
+
+if __name__ == "__main__":
+    unittest.main()
