@@ -26861,6 +26861,8 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       const k = s => SentenceAnalyzer.analyze(s).map(x => (x.kind || '').replace(/\?$/, '')).join(',');
       o.an = [k('لأَطُوفَنَّ اللَّيْلَةَ'), k('وَاللهِ لأَضْرِبَنَّكَ'), k('إِنِّي لَأَحْسِبُ أَنِّي'), k('أَحْسِبُ'), k('لأَكْرَمُ النَّاسِ'), k('لأَهْلِهِ'), k('يَحْسَبُ')];
       Analyze373.off = true; o.anOff = [k('لأَطُوفَنَّ اللَّيْلَةَ'), k('أَحْسِبُ')]; Analyze373.off = false;
+      const v2 = () => ((DabtEngine.vowel('فليكتب الطالب الدرس', 'full') || {}).words || []).map(x => x.out)[1] || ''; o.talib = v2(); Tashkil369.offVerb373 = true; o.talibOff = v2(); Tashkil369.offVerb373 = false;
+      o.shuraka = (() => { const rows = SentenceAnalyzer.analyze('وشركاء مفعول ثان'); return (DabtEngine.decide(rows).out || []).map(x => x && x.rule)[1]; })();
       o.cut = (() => { const rows = SentenceAnalyzer.analyze('خبر مبتدأ محذوف'); return (DabtEngine.decide(rows).out || []).map(x => x && x.rule).join(','); })();
       return o; });
     const bad = [];
@@ -26872,6 +26874,8 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (!/^verb,noun$/.test(r.an[0]) || !/,verb$/.test(r.an[1]) || !/^particle,verb,particle$/.test(r.an[2]) || r.an[3] !== 'verb' || !/^noun/.test(r.an[4]) || r.an[5] !== 'noun' || r.an[6] !== 'verb') bad.push('Analyze373: ' + JSON.stringify(r.an));
     if (!/^noun/.test(r.anOff[0]) || r.anOff[1] !== 'noun') bad.push('Analyze373 off: ' + JSON.stringify(r.anOff));
     if (!/^mubtada,mudafIlayh,/.test(r.cut)) bad.push('«خبر مبتدأ محذوف»: ' + r.cut);
+    if (r.shuraka === 'mudafIlayh') bad.push('«وشركاء مفعول ثان»: the term after a cited word was annexed');
+    if (!/ُ$/.test(r.talib) || r.talib === r.talibOff) bad.push('«فليكتب الطالب»: ' + r.talib + ' (off: ' + r.talibOff + ')');
     const je = fs.readFileSync(path.resolve(__dirname, 'jumla_equal.js'), 'utf8'); if (!/Jumla367\.after = res/.test(je) || !/never ended/.test(je)) bad.push('tools/jumla_equal.js no longer awaits the stepped reading\'s end');
     if (bad.length) throw new Error(bad.join(' | '));
   });
