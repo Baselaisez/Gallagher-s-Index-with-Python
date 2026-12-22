@@ -22947,11 +22947,32 @@ The same wrapper records any other pass call by call (`relabel170`, `encObj327`,
   mafʿūl in naṣb against its written ḍammatān (3 TRAIN statements: مُبْتَدَأ); «بَلَى مَنْ أَسْلَمَ» — أَسْلَمَ typed a noun; «وَاللهُ عِنْدَهُ حُسْنُ الْمَآبِ» — «وَاللهُ»
   read as the oath's jarr against its written ḍamma; «فَأَمَّا الْيَتِيمَ» — decide reads it mubtadaʾ / raf against its written fatḥa.
 
-**4 · Speed — nothing changed, said plainly.** Read, not built: the Alfiyya course page's railSync runs its scrollIntoView inside a rAF before the paint — the
-layout it forces is the frame's own (moving it would only move the cost); the story's first open (setHeader's wrappers, the cover's getComputedStyle — v371-T's
-tint cache gained ×1.03 and was dropped — and the scroll listener's scrollY, which moves the frame's layout into it, not adds one); wujuh's cold slice is
-the first sentence's decide compile (Relax.laterUntil334 already slices it at 24 ms; one step is indivisible). The only page change is Qawaid373 (a loop on
-decide's out, a regex per row only after «amma»). The speed checks run in the suite below.
+**4 · Speed — the hosted first visit over http (the coordinator's measure: what a phone meets).** The site as published (tools/build_site.sh, minified,
+42 files, 93 MB raw / 18.2 MB gzip) served over http with gzip by a static host (scratch `web/serve.js`; `--slow4g` shapes the LINK at the server —
+every request, the service worker's too, which DevTools' page throttling does not reach: Lighthouse's slow 4G as DevTools applies it, each response's
+first byte after 562.5 ms, all bodies sharing one 1,474.56 kbit/s pipe), a fresh mobile profile at 4× CPU, the app page (`web/first.js`: the first card,
+the shelf usable — ≥ 50 cards, no data-pending — a tap on the first card, its first sentence on screen, every body in; the bytes served by then).
+- **Before (cbcafa9b's build + this round's rule), slow 4G, 4× CPU:** first card **14.8–17.5 s** at 2.18 MB on the wire (reader.html 100 KB, app.js
+  1.41 MB gzip — 4.3 MB minified — and the core slice d1 534 KB, which the loader inserts only after app.js has run: the link idles ~2.6 s while the
+  code compiles; and the worker's install — the page again, five icons, the manifest, ~130 KB — lands inside the core's download); the first story's
+  first sentence **32.0–35.2 s** at 4.79 MB — its body (slice b1, 0.3 MB) was in at 23 s, but `BODY341.ready()` waits for the grammar slice g1 (1.1 MB
+  gzip), which shared the link with three body slices and landed at 34 s; every body in at 101–105 s (18.2 MB). Without the link shaped (4× CPU only):
+  first card 1.6–3.7 s, the first sentence 2.3–6.5 s, every body 5.8–14.4 s — the CPU is not the visitor's wait, the link is.
+- **Three changes, the same bytes and the same order of execution:** (1) `tools/pubsplit.py` puts a `<link rel="preload" as="script">` for the core
+  slice in the page (QISSA_NO_PRELOAD373=1 leaves it out); (2) the worker registers once the core is in (`typeof STORIES` — in the one-file reader it is
+  there at load, nothing changes; `window.__QISSA_SW373 = false`: at load); (3) `BODY341.pump` fetches the grammar slice ALONE before the body slices, as
+  v350 meant (a slice a tapped story waits for still goes beside it; `BODY341.par373 = false`: three at once).
+- **After, two alternated pairs:** first card **13.2 / 12.8 s** against 14.8 / 15.0 (×0.87), the first sentence **22.5 / 22.0 s** against 32.0 / 32.0
+  (×0.70, 3.59 MB on the wire against 4.79), every body 101.7 / 100.5 against 101.4 / 101.0 (=). **Sameness** (`web/same.js`, both builds, twice each,
+  Math.random seeded): STORIES, GRAMMAR, CATECHISM (as JSON), the first story's DOM and a word's sheet hash equal; the worker registers; no page error.
+  The shelf's card list differs run to run on BOTH builds (its order is not deterministic across fresh profiles) — not this change.
+- **What could load later (for the owner; not changed):** app.js is 1.41 MB of the 2.05 MB before the first card — the code of every lab, game and
+  engine; the door needs the shelf, the reader and the settings. Splitting the code (the labs' engines behind the first tap of the Atölye, as the bodies
+  are behind the door) is the next large win on a slow link (≈ 6 s of the 13). The grammar slice g1 (1.1 MB) is read by the grammar sheet and the
+  courses — a first story could open before it if `ready()` asked only for the story's own slice (the story's render reads GRAMMAR's light core only;
+  not measured here, so not changed). The lab cold opens, the Alfiyya course page and the story's first open on a fast link were read, not built:
+  railSync's scrollIntoView runs in a rAF before the paint (its layout is the frame's own); setHeader's wrappers and the cover's getComputedStyle
+  (v371-T's tint cache gained ×1.03); wujuh's cold slice is the first sentence's decide compile.
 
 **Tests and checks.** Unit tests 158 (+ test_noun_lexicon 14, test_qawaid373 4, test_kana_gate 6); fixtures noun_page.json, qawaid373_page.json, kana_page.jsonl
 (remake lines in each test's docstring), qawaid_page.jsonl remade. Inventory (research/oop-core-inventory «Round 6»): engines 114, whole twins 15, in part 9,

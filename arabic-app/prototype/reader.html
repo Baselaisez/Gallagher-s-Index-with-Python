@@ -5844,7 +5844,11 @@ const BODY341 = {
       s.onerror = () => { this.inflight--; this.gst350 = 0; s.remove(); if (navigator.onLine !== false) setTimeout(() => this.pump(), 4000); };
       document.body.appendChild(s); }
     if (!this.slices) return; for (const w of this.waiters.values()) { const i = w.id ? this.of.get(w.id) : undefined; if (i !== undefined && !this.state[i]) this.load(i); }
-    for (let i = 0; i < this.slices.length && this.inflight < 3; i++) if (!this.state[i]) this.load(i); },
+    /* (v373-TWIN) the grammar slice ALONE first, as v350 meant: ready() waits for it, so a body that shares the link with it only delays the
+       first story (slow 4G at 4x CPU: the tapped story's slice was in at 23 s and the story waited for the grammar slice until 35 s). A slice
+       a tapped story waits for (above) still goes beside it. BODY341.par373 = false: the old three at once. */
+    const cap = this.gst350 === 1 && this.par373 !== false ? 1 : 3;
+    for (let i = 0; i < this.slices.length && this.inflight < cap; i++) if (!this.state[i]) this.load(i); },
   wait(fn, id, slot){ this.waiters.set(slot || "ui", { fn, id }); this.pump(); },
   // the offline cache keeps only this build's data slices once every body is in (the service worker keeps hashed slices across versions)
   prune(){ try { if (!window.caches || !/^https?:$/.test(location.protocol) || (typeof NATIVE_SHELL !== "undefined" && NATIVE_SHELL)) return; const keep = new Set(this.slices.map(x => new URL(x[0], location.href).href)); if (window.__qissaSlices341.grammar) keep.add(new URL(window.__qissaSlices341.grammar, location.href).href);
@@ -54129,8 +54133,13 @@ if (NATIVE_SHELL) {
   } catch (e) {}
 }
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol) && !NATIVE_SHELL) {
+  /* (v373-TWIN) in the hosted split build the worker's install (it precaches the shell: the page again, the icons, the manifest) shared the
+     link with the core slice the door waits for (slow 4G at 4x CPU: ~130 KB, ~0.7 s, inside the core's download); it registers once the core
+     is in (STORIES defined) — in the one-file reader STORIES is there at load, so nothing changes. window.__QISSA_SW373 === false: at load. */
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("sw.js").catch(() => {});
+    const reg = () => { navigator.serviceWorker.register("sw.js").catch(() => {}); };
+    if (window.__QISSA_SW373 === false || typeof STORIES !== "undefined") { reg(); return; }
+    let n = 0; const tick = () => { if (typeof STORIES !== "undefined" || ++n > 240) reg(); else setTimeout(tick, 250); }; setTimeout(tick, 250);
   });
 }
 // ── v365-N BEGIN · al-Janā al-dānī (al-Murādī, «الجنى الداني في حروف المعاني», Shamela 26099) as a feeder and a teacher (tag jana365).

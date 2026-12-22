@@ -145,6 +145,12 @@ loader=("<script>(function(){var L="+json.dumps([core])+";window.__qissaSlices34
         "if(window.requestAnimationFrame)requestAnimationFrame(function(){setTimeout(go,0);});else go();})();</script>")
 page=page[:cs]+"<script>\n"+catalog+"\n</script><script src=\""+appname+"\"></script>"+loader+page[ce+len("</script>"):]
 page=page.replace(tags,"<!-- data/*.js are loaded by the loader above: "+" ".join(data_names)+" -->")
+# (v373-TWIN) the core slice is fetched beside the code, not after it: the loader inserts it only once app.js has run (a frame later), so on
+# a slow link the core's download waited for the code's parse and compile (slow 4G at 4x CPU: the link idle ~2.6 s before the core). A
+# preload hint starts it with the page; the loader's script element takes the preloaded response (same URL, a script, no CORS). The same
+# bytes, the same order of execution. QISSA_NO_PRELOAD373=1 leaves it out.
+if os.environ.get("QISSA_NO_PRELOAD373") != "1" and '<link rel="manifest"' in page:
+    page=page.replace('<link rel="manifest"','<link rel="preload" as="script" href="'+core+'">\n<link rel="manifest"',1)
 names.insert(0,appname)
 name=os.path.basename(src)
 open(os.path.join(out,name),"w",encoding="utf-8").write(page)
