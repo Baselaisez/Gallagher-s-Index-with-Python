@@ -1086,6 +1086,19 @@ class ZarfHuna(Qaida):
         return self.say("mubLate", i - 1) if i and self.head(s, i - 1) and re.search("خبر|بدل|نعت|مضاف اليه|فاعل|اسم كان", r.L) else None
 
 
+class AlamIbn(Qaida):
+    """«حدثني معاذ بن سعيد»: «ibn» describes the name and is annexed to the next one; the name itself is no muḍāf."""
+
+    id = "alam-ibn"
+    cite = "تنوين العلم الموصوف بابن مضافا إلى علم"
+    src = "radi_shafiya:4156"
+
+    def at(self, s, i):
+        r, x = s[i], s[i + 1]
+        return self.say("notMudaf") if (r.noun and not r.al and not r.enc and not r.stop and "وهو مضاف" in r.L and x and re.match("^(?:بن|ابن|بنت|ابنة)$", x.b)
+                                        and "نعت" in x.L and "مضاف اليه" not in x.L) else None
+
+
 class NunIdafa(Qaida):
     id = "nun-idafa"
     cite = "إذا أريد إضافة اسم إلى آخر حذف ما في المضاف من نون تلي الإعراب وهي نون التثنية أو نون الجمع"
@@ -1109,7 +1122,7 @@ class Nahw374:
     RULES = (TamyizMiqdar, Sir, JumlaRabit, BaZaida, HalSadda, JumlaAyn, HalMuqaddam, HalMudafIlayh, KamMumayyiz, KamMaful, FailMuakhkhar, FailBaadDamir, WasfKhabar, WasfBare, Ishtighal, AyyMaful, AlMudaf,
              ZarfDamir, BadalIshtimal, AdadMaful, ManIstifham, ManLi, Tawkid, MafulThani, MafulSarih,
              AlifNasb, HalMajrur, ZarfZaman, MustathnaMuqaddam, BadalIlla, HalNakira, MaHijaziyya, TawkidNafs, BadalBaad, MunadaMudaf,
-             NaatMunada, AfalMudaf, NaatLa, NaatNisba, WawMaiyya, TamyizNisba, NaatNasb, NaatTa, NasbLaIdafa, ZarfMudaf, AlamMudaf, ZarfHuna, NunIdafa)
+             NaatMunada, AfalMudaf, NaatLa, NaatNisba, WawMaiyya, TamyizNisba, NaatNasb, NaatTa, NasbLaIdafa, ZarfMudaf, AlamMudaf, ZarfHuna, AlamIbn, NunIdafa)
 
     def __init__(self) -> None:
         self.rules: List[Qaida] = [c() for c in self.RULES]

@@ -142,6 +142,19 @@ class Tanwin(KalimaQaida):
                                   and not re.match("^(?:يا|لم|لن|لا|ما|ان|أن|قد|إذا|اذا|الذين|ثم|و|حتى|حتي|في|من|إلى|الى|على|عن)$", x.p1)) else None
 
 
+class Rawi(KalimaQaida):
+    """«أخبرني عبد الله / حدثني معاذ»: the object is the pronoun on the verb, so the doer stands after it («ضربك زيد», Kāfiya 95); a noun in naṣb would show its alif."""
+    id, src = "rawi", "kafiya:95"
+
+    def at(self, x):
+        if not (x.bare and x.noun and not x.enc and not x.particle and re.match("^[وف]?(?:حدث|أخبر|اخبر|أنبأ|انبا)ت?(?:ني|ه|ها|هم)$", x.p1)):
+            return None
+        if x.b == "عبد":
+            return {"k": "name"} if x.n1.startswith("ال") else None
+        return {"k": "name"} if (re.search("[^اوةءىي]$", x.b) and not re.match("^(?:ال|لل)", x.b)
+                                 and (x.last or re.match("^(?:بن|ابن|عن|قال)$", x.n1))) else None
+
+
 class Wahda(KalimaQaida):
     """«اجتهد وحدك»: after its clause has begun, «وحد» with a pronoun is the ḥāl «alone», not «he made one»."""
 
@@ -185,7 +198,7 @@ class Fard(KalimaQaida):
 
 
 class Kalima374:
-    RULES = (Niswa, Jaani, Fala, Wiqaya, Kam, Alam, Adad, Abawa, Sitta, Tanwin, Wahda, Hal, Bihasb, Man, Fard)
+    RULES = (Niswa, Jaani, Fala, Wiqaya, Kam, Alam, Adad, Abawa, Sitta, Tanwin, Rawi, Wahda, Hal, Bihasb, Man, Fard)
 
     def __init__(self) -> None:
         self.rules: List[KalimaQaida] = [c() for c in self.RULES]
