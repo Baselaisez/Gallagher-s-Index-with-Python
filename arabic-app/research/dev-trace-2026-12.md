@@ -1925,3 +1925,33 @@ Decided: push as it stands, with the one failing check, «v372-H roles» (the lo
 - **SRC** (/home/user/q-src373): al-Nadwī ch. 132 (9 s / 109 t) and 133 (3 s / 37 t); Ḥayāt al-Ṣaḥāba: salman-wa-qudama (8 s / 76 t), ibn-rawaha-yajlis (5 s / 77 t), salman-fi-al-madbagha (8 s / 77 t); five source witnesses fetched; a proof tool. No commit yet.
 
 **Waiting on people:** the owner's Colab run (bundle and notebooks sent) and his traceback if it stops again; the deploy (the workflow to main, then a dry run); the five exposed test rows; STO's content questions; a working API key; the kanal sheets; the irab-300 focused sheet; 059#7.
+## 2026-12-22 ~09:45 UTC — the owner's Colab round 2 is in: the model beats the engines' first choice on every DEV source; the website dry run is green; Tashkil369's GPL source
+
+**The owner's Colab run (step 1, `qissa_run_v372.zip`, 257 MB), taken in with `ft_intake.py`:** 3 seeds × 6 epochs on a T4; seed 372 kept (key 0.9018; 371: 0.8900, 373: 0.8982). 4,327 DEV rows, support-only audit 0. TEST not read. Students and ONNX not sent yet.
+
+| DEV source | head | n | engines' first | model alone | engines + model offer |
+|---|---|---|---|---|---|
+| owner-dev | ending | 969 | 91.43 | 97.63 | 97.73 |
+| owner-dev | role | 973 | 87.05 | 96.81 | 98.56 |
+| dev-roles (Qurʾān) | ending | 8,852 | 88.61 | 96.81 | 96.07 |
+| dev-roles | role | 7,757 | 74.59 | 90.00 | 92.01 |
+| dev-side | ending | 41,133 | 89.67 | 95.23 | 96.83 |
+| dev-typed | ending | 3,102 | 79.59 | 89.52 | 88.56 |
+| ḥadīth | ending | 47 | 78.72 | 95.74 | 93.62 |
+| ḥadīth | role | 51 | 66.67 | 88.24 | 88.24 |
+
+«Engines + model offer» counts a word right when the engine's first is right or the model's offer is. The engine column still holds Tashkil369. The ḥadīth rows are few.
+
+**The first run had failed** at the first DEV evaluation: owner-dev «المثل» carried 10 marks for 5 letters (`771f985f`, fixed; the bundle re-sent).
+
+**The website (`qissa-deploy.yml`, added to main by the owner):** run 1 failed (a newline in the port secret), run 2 failed (sftp chosen on port 21), run 3 failed (the FTP certificate names the server, not the domain), run 4 — a dry run — is GREEN: logged in, public_html empty. Fixes in `tools/deploy_upload.sh`: trimmed secrets, a certificate pin, a log on failure. Nothing has been uploaded yet.
+
+**Found: Tashkil369 (v369) ships a frame table of 130,000 keys, two weight sets and a calibration table fitted on Tashkeela, which is GPL-2.0.** This breaks the owner's rule «nothing derived from GPL data ships», and has since v369. It was missed when the rule was written.
+- The owner chose the clean retrain: «Keep the so far developments and improvements saved. But lets keep on with option 1 and open-source Quranic Arabic Corpus kind of permissive datas». The Quranic Arabic Corpus is itself GNU GPL, so it is not used.
+- He then asked: «Delete the tashkala name from the repository but words derivations and training that we have used tashkela so far has to be saved … with no-name». Not done: the name is the record of where the weights came from. The v369 weights and their provenance stay in the repository and stop shipping.
+- Found wrong in v373-ML's first plan: the clean prior was to be calibrated on trainside + devside, which are Tashkeela books. Corrected: only clean rows may fit anything that ships.
+- New route: the owner's own model (trained with 0 GPL rows) vowels public-domain text as the teacher for the clean prior.
+
+**The owner also said:** «Why we are not testing our models in Colab just training? Test also has to be included.» `final_test.ipynb` and the sealed test bundle were sent (60 records; this will be their second read — Run G was the first — so round 3 needs new ones).
+
+**Running:** v373 HAD, TWIN, ML, SRC. **Waiting on people:** Colab steps 2, 3 and the final test; the go for the real upload; the five exposed test rows; about 60 new test sentences; the earlier list.
