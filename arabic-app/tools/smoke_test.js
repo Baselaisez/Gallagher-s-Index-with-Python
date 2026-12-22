@@ -26423,7 +26423,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
   await check('v372-OOP — the reading gates\' twins agree: IdafaEngine.chain / notChain334 / hasAl / isDefinite, ShartEngine.read and Murib._shart, TaqdimEngine.read, NasikhGate.family / read, NidaEngine.read / ending / tarkhim / nadb, TaalluqEngine.zarfBase328 / endVowel328 / timeZarf328 and LazimEngine (the ledger of transitivity mined from the shelf and its verdicts) against qissa_core/core_grammar/nahw/{idafa,shart,taqdim,nasikh,nida,zarf,lazim}.py (tools/gates_page372.js → tools/gates_agree372.py), answer for answer, on every authored sentence of the shelf, the checker\'s seeds and controls, the probes and wrong sentences made from the shelf', async () => {
     const os = require('node:os'), tmp = path.join(process.env.SMOKE_TRACE_DIR || os.tmpdir(), 'gates372-' + process.pid + '.jsonl'), GP = require('./gates_page372.js');
     await GP.dump(page, tmp, { probes: GP.PROBES(), perturb: process.env.SMOKE_G372_FULL ? 1 : 4 });
-    const py = require('node:child_process').spawnSync('python3', ['tools/gates_agree372.py', tmp], { cwd: path.resolve(__dirname, '..'), encoding: 'utf8', maxBuffer: 1 << 26 });
+    const py = require('node:child_process').spawnSync('python3', ['tools/gates_agree372.py', tmp, '--twin-nouns'], { cwd: path.resolve(__dirname, '..'), encoding: 'utf8', maxBuffer: 1 << 26 });   // (v373-TWIN) the lexicon answered by its twin
     try { if (!process.env.SMOKE_TRACE) fs.unlinkSync(tmp); } catch (e) {}
     if (py.status !== 0) throw new Error('tools/gates_agree372.py: ' + (py.stderr || '').slice(-400));
     const R = JSON.parse(py.stdout), G = R.gate, Z = R.lazim || {}, gs = Object.keys(G).map(k => k + ' ' + G[k].n + (G[k].differ ? ' (' + G[k].differ + ' differ)' : '')).join(', ');
@@ -26436,6 +26436,9 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     // kun fa-yakūn 14, the joined hamza of calling 197, the clipped name 7, a ẓarf in jarr 229, the deleted verb's object 37, the praise parenthesis 17).
     if (R.tables.length) throw new Error('the page\'s tables and qissa_core/core_grammar/nahw/gate_tables.py part — regenerate (python3 tools/gates_agree372.py DUMP --write-tables) and port what changed: ' + R.tables.join(' | '));
     if (R.differ > 0 || R.oracle_miss > 0 || R.page_err > 0 || R.unsettled > 0) throw new Error('the gates\' twins and the page part: ' + JSON.stringify([R.first, Z.first]).slice(0, 1400));
+    // (v373-TWIN) RootFinder.nounFromCorpus is answered by its twin (nahw/noun_lexicon.py): the record's lexicon is never read, and every answer it
+    // holds equals the twin's (measured 2026-12-22: 36,864 questions answered by the twin, 33,908 recorded answers compared, 0 differ)
+    if ((R.asked || {}).nn || !R.nn_twin || R.nn_twin.differ > 0 || R.nn_twin.n < 30000 || ((R.asked || {})['twin nn'] || 0) < 30000) throw new Error('the lexicon twin: ' + JSON.stringify([R.asked, R.nn_twin]).slice(0, 900));
     if (R.by_kind.shelf < 8000 || R.by_kind.perturbed < 2000 || R.answers < 1200000 || G.chain.nonempty < 4500 || G.shart.nonempty < 900 || G.taqdim.nonempty < 180 || G.nasikh.nonempty < 2300 || G.zarf.nonempty < 1700 || (Z.keys || 0) < 1900 || (Z.uses || 0) < 20000 || (Z.why || 0) < 1500)
       throw new Error('under the floors: ' + JSON.stringify([R.by_kind, R.answers, G.chain.nonempty, G.shart.nonempty, G.taqdim.nonempty, G.nasikh.nonempty, G.zarf.nonempty, Z.keys, Z.uses, Z.why]));
   });
@@ -26849,6 +26852,24 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (bad.length) throw new Error(bad.join(' | '));
   });
   // <<< v372-SEC
+  // >>> v373-TWIN (the noun lexicon's twin; the checker's run on the gates' twins; the ẓarf reading in the case twin)
+  await check('v373-TWIN — the noun lexicon\'s twin agrees: RootFinder.nounIndex / nounFromCorpus against qissa_core/core_grammar/nahw/noun_lexicon.py (tools/noun_page373.js → tools/noun_agree373.py), answer for answer and field for field, on every written word of the shelf, the forms of its segments, every glossary lemma and plural, and every word turned (bare, the ending dropped, a joiner or jarr letter in front, a pronoun behind, the article, the dual\'s and plural\'s tails)', async () => {
+    const os = require('node:os'), tmp = path.join(process.env.SMOKE_TRACE_DIR || os.tmpdir(), 'noun373-' + process.pid + '.jsonl'), NP = require('./noun_page373.js');
+    const n = await NP.dump(page, tmp, { turn: 1 });
+    const py = require('node:child_process').spawnSync('python3', ['tools/noun_agree373.py', tmp], { cwd: path.resolve(__dirname, '..'), encoding: 'utf8', maxBuffer: 1 << 26 });
+    try { if (!process.env.SMOKE_TRACE) fs.unlinkSync(tmp); } catch (e) {}
+    if (!py.stdout) throw new Error('tools/noun_agree373.py: ' + (py.stderr || '').slice(-400));
+    const R = JSON.parse(py.stdout);
+    console.log(`      the index ${R.index.join(' / ')} keys (page / twin); ${R.questions} questions: ${R.nouns} nouns ${JSON.stringify(R.by_via)}, ${R.none} none, page errors ${R.page_err}: differ ${R.differ}`);
+    // measured 2026-12-22 (v373-TWIN): the index 7,587 keys on both; 220,937 questions, 108,556 nouns (corpus 89,557 · plural 10,263 · dual 7,863 · plural + dual 786 ·
+    // the grammarians' table 87), 112,381 none, 0 differ — pinned at 0 from the first whole run. A deliberate break shows: the written vowels' second
+    // choice (wave 193) off 579, the name against its inner vowels (v362) 2, the name / common noun in ة (v337) 3, the final shadda (wave 174) 2,658,
+    // the grammarians' table left out 87, the joiner + jarr letter + article (v333 · A58) 1,755.
+    if (R.differ > 0 || R.page_err > 0 || R.index[0] !== R.index[1]) throw new Error('the lexicon\'s twin and the page part: ' + JSON.stringify(R.first).slice(0, 1400));
+    if (R.questions < 200000 || R.nouns < 100000 || R.index[0] < 7000 || (R.by_via['corpus+dual'] || 0) < 5000 || (R.by_via['corpus+plural'] || 0) < 8000 || (R.by_via.istilah372 || 0) < 50)
+      throw new Error('under the floors: ' + JSON.stringify([R.questions, R.nouns, R.index, R.by_via]));
+  });
+  // <<< v373-TWIN
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
   });

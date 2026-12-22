@@ -64,9 +64,19 @@ def main(argv):
     from qissa_core.core_grammar.nahw.zarf import ZarfReader
 
     tables = [k for k in TABLE_KEYS if json.loads(json.dumps(getattr(GT, k, None), ensure_ascii=False)) != head["tables"].get(k)]
+    # (v373-TWIN) --twin-nouns: the lexicon is the twin's (nahw/noun_lexicon.py), not the record's; every recorded nn answer is also
+    # compared with the twin's directly
+    LX = None
+    if "--twin-nouns" in argv:
+        from qissa_core.core_grammar.nahw.istilah import Istilah
+        from qissa_core.core_grammar.nahw.lexicon_oracle import LexiconGateOracle
+        from qissa_core.core_grammar.nahw.noun_lexicon import NounLexicon
+        LX = NounLexicon.from_stories(stories(), Istilah.load())
     ID, SH, TQ, NS, ND, ZR = IdafaReader(), ShartReader(), TaqdimReader(), NasikhGate(), NidaReader(), ZarfReader()
     R = {"sentences": 0, "by_kind": {}, "answers": 0, "differ": 0, "oracle_miss": 0, "page_err": 0, "unsettled": 0, "skipped": 0,
          "gate": {g: {"n": 0, "differ": 0, "nonempty": 0} for g in GATES}, "first": [], "tables": tables, "asked": {}, "census": {}}
+    if LX is not None:
+        R["nn_twin"] = {"n": 0, "differ": 0, "first": []}
 
     def norm(x):
         return json.loads(json.dumps(x, ensure_ascii=False))
@@ -113,7 +123,17 @@ def main(argv):
             if not d.get("still", True):
                 R["unsettled"] += 1
             rows, out, text = d["rows"], d["out"], d["text"]
-            orc = RecordedOracle(d.get("oracle"))
+            orc = rec = RecordedOracle(d.get("oracle"))
+            if LX is not None:
+                orc = LexiconGateOracle(rec, LX)
+                for k, e in ((d.get("oracle") or {}).get("nn") or {}).items():
+                    h = LX.lookup(k)
+                    mine_nn = {"v": {"pos": h.pos or ""} if h is not None else None}
+                    R["nn_twin"]["n"] += 1
+                    if e != mine_nn:
+                        R["nn_twin"]["differ"] += 1
+                        if len(R["nn_twin"]["first"]) < first_n:
+                            R["nn_twin"]["first"].append({"q": k, "page": e, "py": mine_nn})
             words = [str(r.get("w") or "") for r in rows]
             cmp(d, "chain", "", out["chain"], lambda: [c.as_page() for c in ID.chain(rows, orc)])
             for i in range(len(rows)):
@@ -135,12 +155,17 @@ def main(argv):
             for s, page in out["nida"].items():
                 cmp(d, "nida", s, page, lambda: ND.read(s, orc))
             census(R["census"], out)
-            for k, v in orc.asked.items():
+            for k, v in rec.asked.items():
                 R["asked"][k] = R["asked"].get(k, 0) + v
+            if LX is not None:
+                for k, v in orc.asked.items():
+                    R["asked"]["twin " + k] = R["asked"].get("twin " + k, 0) + v
     if lazim_line is not None:
         R["lazim"] = lazim_agree(lazim_line, first_n)
         R["differ"] += R["lazim"]["differ"]
         R["oracle_miss"] += R["lazim"]["oracle_miss"]
+    if LX is not None:
+        R["differ"] += R["nn_twin"]["differ"]
     print(json.dumps(R, ensure_ascii=False))
 
 
