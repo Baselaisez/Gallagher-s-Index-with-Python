@@ -23427,3 +23427,84 @@ wave 184 «مَا» and v342 (they read humanCase), v345-D endings and the Qawā
 labels: correct the four gold errors above in `iarab372_hadith_train.jsonl`, and give `iarab372_common` a gate — a statement on «مَنْ» set on a word the text vowels
 «مِنْ» — the locked file was built by the same reader and may hold the family. (5) `TASHKIL369` (trained on Tashkeela, GPL-2.0, per its own header) ships inside
 reader.html — the rule «nothing derived from GPL data ships» bears on it: for the owner.
+
+## v373-INT — the round's branches in one tree: fixtures, the refit, the new content's engine faults, the residue (2026-12-22)
+
+Worktree `q-int373` (tmp/int373, from the live site's f80ebc20: TWIN, ML, SRC, RULE, CORP, HAD merged in that order, each `--no-ff`); scratch `…/scratchpad/int373/`
+(PROGRESS.md; `meas2.sh TAG READER DIR` the open sets, results in `m_*`, `t/sdiff.py` word by word against the base; `refit.sh`, `fx.sh`; `pg.js READER PROBE.js` with
+`sw2.js` — every switch of this round tried on one sentence —, `cnt.js`, `v328.js`, `five.js`). The clean vowelling prior of «v373-REL» stands (tashkil369.json and its
+pins kept). No older story's text, vowels, iʿrāb or glossary was edited; no `locked_*` file, `kanal*` file or owner TEST record was opened; «v369-vowel», «v371-R roles»,
+«v372-H roles» were not run.
+
+**1 · Fixtures** re-recorded from the final page, every twin at 0 differences: gates (138 records), decide (8,347 sentences, 102,948 gate rows, 6,264 calls), kana (9,083
+calls), the noun index (1,082,946 questions), qawaid373 (44,081 sentences), istilah, nahw373, saghir. Unit tests 176 + 16 OK.
+
+**2 · The refit chain** (twice after the last engine edit, byte-identical; every `--check` OK): iʿrāb model 2,816 weights over 86,592 rows, held-out 65.93 / 81.12; bāb model
+846 roots, ten shuffles 63.19 ± 0.73 (top-2 83.31 ± 0.53), seed 7 62.3 %; figure model top-3 21.4 % (F1 9.7); drills 9,217 rows; closed spellings 302 unchanged (5 new
+forms on offer).
+
+**3 · HAD's rule `CaseEngine.offHarf373` is ON** (this supersedes the line `CaseEngine.offHarf373 = true` of «v373-REL»). It made two «مَا» of al-Uṣūl al-Munīfa judged that
+were not before, and MaEngine misread both: 3:s9 «مَا الْمَسْئُولُ عَنْهَا بِأَعْلَمَ …» — the extra bāʾ on the elative, whose jarr is a fatḥa («وَجُرَّ بِالْفَتْحَةِ مَا لَا يَنْصَرِفْ»), so
+a negation; 24:s15 — the question before an annexed elative. Two more frames with them («فَمَا يُجْلِسُكُمْ»، «أَوَّلَ مَا»); switch `MaEngine.offInt373`. Wave 184's gauge 52 / 1,082 →
+**52 / 1,097**. For the hoca: the authored line of 24:s15 writes a negation where its own translation asks (verdict C, Mughnī l. 3335).
+
+**4 · SRC's audit** — 4 new records judged into `story-audit-triage-delta-sira.json` (3 E, 1 C); v371-P's eleven new disagreements judged in the same way. No line of a
+new story had to be corrected.
+
+**5 · Engine faults the new stories showed, fixed by rule** (page; a Python twin where one exists; controls in the check «v373-INT — …»):
+| rule | line it came from | switch |
+|---|---|---|
+| a feminine ordinal after a masculine verb that has its object stands for the maṣdar (Ibn ʿAqīl l. 5582) | al-Nadwī 132:s5–6 «فَغَطَّنِي الثَّانِيَةَ» | `DabtEngine.offOrd373` |
+| the name after «ابْنَ عَمِّهَا» is the son's badal, its «بْن» follows it | 134:s3, 136:s4 «وَرَقَةَ بْنَ نَوْفَلٍ» | `.offCousin373` |
+| al-ikhtiṣāṣ: «we», a group's name annexed, the speakers' verb (Ibn ʿAqīl l. 8340) | muhammad-ibn-zayd 6:s3 «فَإِنَّا أَهْلَ الْبَيْتِ لَا نَقْبَلُ» | `.offIkhtisas373` |
+| a definite naʿt that writes its rafʿ over a jarr phrase | 135:s2 | `.offChain373` |
+| the slid lām after every pronoun of إِنَّ | 135:s7 «إِنَّكَ لَتَصِلُ» | `.offInna373` |
+| «وَأَكْرَمَهُ اللهُ» — the māḍī before a doer in written rafʿ | wave 149 | `.offAkram373` |
+| the lexicon's name kept WITH its article reaches MamnuEngine (الْمَدَائِن) | the Ḥayāt glossaries | `.offAlName373` |
+| the nūn that is the verb's own last root letter («أَنْ تَسْتَعِينَ»، «أَنْ يَكُونَ») is no nūn of the five | 136:s4 | `CaseEngine.offNun373` + twin `_nun_root373`; `Nahw342Engine.offNun373` |
+| a noun is annexed once: two pronouns in a row are a verb's («وَبَلَوْنَاهُمْ» was read «the وَبْل's of us, of them»); the kāf of «ذٰلِكَ» is no pronoun (Ibn ʿAqīl l. 430) | the retired set's 7:168 | `SentenceAnalyzer.offTwo373` |
+| the doer's «ـْتُ / ـتُمَا / ـتُمُ» decide before the taggers; «خَلَقَ ۝ خَلَقَ» | al-ʿAlaq 96:1–2, Marāḥ | `.offTa373`, `.offMasdar373` |
+| «رُوحِي» after a verb is «my soul»; «حَلَبَ / آزَرَ» the names; «عَمُّ» the uncle | hayat-*, al-Nadwī | `Analyze373.noYa / .noName / .noAmm` |
+| a participle the glossaries hold more often than the name keeps its key (رَافِعًا) — page and twin `NounLexicon.majority373` | Shudhūr 24:s1 | `RootFinder.offMaj373` |
+| «مَا»: the oath's answer denies (Mughnī l. 3005), «فَمَا + muḍāriʿ …؟» asks (l. 3335), «عَلَّمَ … مَا لَمْ» is the second object (l. 3313) | 135:s6, 132:s8, hayat-anas 1:s3 | `WujuhEngine.offInt373` |
+| a name after «نَحْوُ يَزِيدَ وَ…» is no wāw of maʿiyya | Iẓhār 55:s1 | `MudmaraEngine.offInt373` |
+| the hamza after a waṣl alif («ائْتَلَفَ», kasra: Marāḥ 26:s2) and after the dagger alif («هٰؤُلَاءِ») | hayat-salman-fi-al-madbagha, 140:s6 | `HamzaEngine.off373` |
+| «كَذَا فِي الْكَنْزِ» — the omitted mubtadaʾ of a compiler's source line; the elative and فَعُول govern; «يُؤَكِّدُ أَنَّ» | the Ḥayāt; 135:s2–4 | `HadhfEngine.offKadha373`, `TaalluqEngine.offInt373` |
+
+**6 · Pins, each moved to a measured equal-or-better fraction or by the without-content proof written in the check:** wave 184 52 / 1,097; Mamnu 9 / 6,320 → **3 / 6,591**;
+the hamzas no rule seats 36 / 20,114 → **3 / 21,247**; v371-P 1,203 / 84,514 → 1,198 / 85,237; v328's extra implied «أَنْ» ≤ 31 → 27 (the check now also counts the
+authors' «بِأَنِ الْمُضْمَرَةِ» as agreeing); the Qawāʿid checker's false alarms 43 / 8,270 → 43 / 8,347; 
+v334's Tartīb count 3026 / 1131 / 1 → 3065 / 1134 / 1 (the page without the new spans still gives the old numbers); al-Raḍī's
+ledger fed again with the last cutter (4,873 statements / 3,932 rules). v333's A26 / A33: SaghirNasab373 now answers قَاضٍ، كُرْسِيّ، مُصْطَفَى from Ibn ʿAqīl's chapter where v333
+refused for want of a book; with it off the old refusals stand (both asserted).
+
+**7 · Pictures.** Two of the four Ḥayāt stories shared «umayr» with a neighbour: `khus.svg` (the palm-leaf basket on its low bed — hayat-salman-wa-qudama) and `ihab.svg` (the
+hide on its frame — hayat-salman-fi-al-madbagha), for the owner's eye.
+
+**8 · The open sets, against the live page (f80ebc20)** — nothing newly certain-and-wrong on any of them:
+| set | before | after |
+|---|---|---|
+| roles DEV (15,514 words, bare + vowelled): first choice / right or offered / certain | 6,436 / 7,659 / 1,301 of 1,307 | 6,444 / 7,658 / 1,300 of 1,306 |
+| retired | 6,620 / 7,719 / 1,330 of 1,332 | 6,625 / 7,719 / 1,330 of 1,332 |
+| open371 | 292 / 358 / 26 of 26 | 296 / 362 / 26 of 26 |
+| hadith372 train · dev | 448 / 568 · 49 / 63 | 449 / 569 · 49 / 63 |
+| iarab372qdev | 75 / 124 | 75 / 123 |
+| the shelf typed bare (22,548 words) | 9,930 / 11,188 / 1,242 of 1,340 | 9,931 / 11,189 / 1,242 of 1,340 |
+| devside vowelling, whole word (certain) | 77.86 % (6,025 of 6,030) | 77.91 % (6,025 of 6,030) |
+| typed DEV, whole word (certain) | 68.61 % (431 of 449) | 68.58 % (431 of 449) |
+| typed role records, right or offered | 75.2 % | 75.0 % |
+| the owner's 255 TRAIN passages: word / stem / unknown | 80.75 % / 89.30 % / 400 | 80.75 % / 89.30 % / 398 |
+The small losses (DEV right or offered −1, iarab372qdev −1, typed DEV −1 word and −1 role record) are single words, none shown as certain.
+
+**9 · The web build.** `tools/web_release.py` makes plain files by default (kept): 42 files, 94.2 MB, app 6.80 → 4.37 M characters minified. TWIN's preload and service-worker changes against
+the minified build: `web_launch_test.js --site …` **14 of 14** on the final page. The service worker still says `qissa-v485`: `tools/release.py` stamps the deploy.
+
+**10 · The suite.** `SMOKE_ONLY='^(?!v369-vowel|v371-R roles|v372-H roles)' python3 tools/smoke_shards.py`: 740 selected checks, **739 PASS, 1 FAIL** (1,652 s + speed 713 s). «ERROR check 631 / 730 / 732 ran in no
+process» are the three LOCKED checks that filter leaves out (631 v369-vowel, 730 v371-R roles, 732 v372-H roles; every other check name of the source is in the merged log): not run
+here by rule. A whole-suite run with no SMOKE_ONLY reads them. The FAIL, «v371-P»: 2 of 102,948 claims (al-Nadwī 136:s4, suwar-amirukum-faqir 1:s11 «تَسْتَعِينَ») — the dump
+`tools/case_page371.js` handed the twin a verb's cell without its person, which the new `_nun_root373` asks for; the dump now carries `cell.i`. The page and the twin did not change.
+After the suite only that tool, the tighter Qawāʿid pin and this section changed.
+
+**Left.** For the owner / the hoca: 24:s15's authored line against its translation (§3); the levels of the four Ḥayāt stories and SRC's hoca lists; the two pictures (§7); CORP's rights
+ruling. For the engines: «وَفَتَرَ», «يَا أَبَا», «حِينَ» (the taggers' faults left as they are). The locked checks, and HAD's note that the locked ḥadīth set is no longer pristine. The
+better vowelling prior comes later as a one-file change (v373-ML).
