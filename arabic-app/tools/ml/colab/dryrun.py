@@ -36,7 +36,7 @@ drive = _Drive(); files = _Files()
 
 RUNNER = '''
 import json, os, sys, traceback
-os.environ.setdefault("MPLBACKEND", "Agg")
+os.environ.setdefault("MPLBACKEND", "Agg"); sys.path.insert(0, os.getcwd())   # a notebook kernel imports from its working folder
 cells = json.load(open(sys.argv[1], encoding="utf-8")); ns = {"__name__": "__main__"}
 for i, src in cells:
     print("\\n[dry run] ── cell %d ──" % i, flush=True)
