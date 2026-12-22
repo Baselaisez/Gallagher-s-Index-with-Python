@@ -395,7 +395,7 @@ def cmd_build(A):
         return {"id": id, "source": source, "split": split, "group": group, "license": license or LICENSE.get(source, "own"),
                 "ship": SHIP.get(source, True) if ship is None else bool(ship), "teach": list(teach or TEACH.get(source, ["end", "role", "case", "diac"])),
                 "words": words, "vow": vow, "end": end or [E(v, implicit) for v in vow], "role": role or [None] * n, "case": case,
-                "diac": [diac_of(v, implicit) if v else None for v in vow]}
+                "diac": [d if d and len(d) == len(w) else None for d, w in zip((diac_of(v, implicit) if v else None for v in vow), words)]}   # (v373) a word whose letter marks do not line up with its letters teaches no marks (owner-dev «المثل»: 10 marks for 5 letters stopped the Colab run)
 
     def take(rows, source, wall, own_of=lambda r: None):
         c = collections.Counter(); c["items"] = len(rows); drop = []; seen = collections.Counter()

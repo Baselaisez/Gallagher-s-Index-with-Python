@@ -184,6 +184,7 @@ def make_samples(rows, P, tasks, train=True, role_sources=None, case_sources=Non
                 lab = labels_of(r, "diac", len(W)); y["diac"] = []
                 for i in range(a, b):
                     d = (lab[i] if "diac" in teach else None) or [None] * len(W[i])
+                    if len(d) != len(W[i]): d = [None] * len(W[i])   # (v373) marks that do not line up with the letters are no label
                     y["diac"].append([IX["diac"].get(x, -100) if x is not None else -100 for x in d[:MAXC]])
             if train:   # a word is trained on once: in the window that owns it
                 for h in y: y[h] = [(v if t else (-100 if h != "diac" else [-100] * len(v))) for v, t in zip(y[h], take)]
@@ -210,7 +211,7 @@ def collate(batch, pad, torch, tasks):
         for h in y:
             if h == "diac":
                 for j, v in enumerate(x["y"]["diac"]):
-                    if v: y["diac"][i, j, :len(v)] = torch.tensor(v)
+                    if v: v = v[:C]; y["diac"][i, j, :len(v)] = torch.tensor(v)
             else: y[h][i, :len(x["y"][h])] = torch.tensor(x["y"][h])
     return ids, att, first, last, chars, ctok, y
 
@@ -333,7 +334,7 @@ def dev_scores(rows, P):
                     g = labels_of(r, h, n)[i]
                     if h in P and g in LABELS[h] and P[h][ri][i] is not None: c[k][h][1] += 1; c[k][h][0] += LABELS[h][argmax(P[h][ri][i])] == g
                 gold = labels_of(r, "diac", n)[i]
-                if "diac" in P and gold and P["diac"][ri][i] is not None:
+                if "diac" in P and gold and len(gold) == len(r["words"][i]) and P["diac"][ri][i] is not None:
                     gold = gold[:MAXC]; pr = P["diac"][ri][i]; ok = True; nl = 0
                     for j, g in enumerate(gold):
                         if g not in DIAC or j >= len(pr): continue
