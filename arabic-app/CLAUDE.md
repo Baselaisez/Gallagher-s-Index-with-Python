@@ -22977,3 +22977,11 @@ the shelf usable — ≥ 50 cards, no data-pending — a tap on the first card, 
 **Tests and checks.** Unit tests 158 (+ test_noun_lexicon 14, test_qawaid373 4, test_kana_gate 6); fixtures noun_page.json, qawaid373_page.json, kana_page.jsonl
 (remake lines in each test's docstring), qawaid_page.jsonl remade. Inventory (research/oop-core-inventory «Round 6»): engines 114, whole twins 15, in part 9,
 no twin 88 (DabtEngine's passes kanaGate327 and diptoteObj330 twinned); the next: `RootFinder.fromCorpus`, the decision's next passes, `MansubEngine`, `Murib.doerSlot334`.
+
+**Gates — said plainly (2026-12-22).** `bash tools/local_gate.sh --quick` OK (158 + the tools' unit tests, no drift); `inventory.py --check --files-only`
+«nothing is lost». Run one by one on this tree and PASS: «v371-P» (with `--twins`), «v371-Q» (both audits), «v372-OOP» (`--twin-nouns`), «v373-TWIN — the noun
+lexicon's twin agrees», the Qawaid373 and kanaGate327 / diptoteObj330 tools at 0 differ, «v341 — speed: the door …» (door 1,621 ms at 4×, budget 1,800),
+«v372-SEC». **NOT run:** the near-whole suite and the refit chain's gates (`gen_irab_model.js --check`, `gen_drills.js --check`, `train_bab`, `train_figures`,
+figure_feats regenerated) — queued under the heavy lock from 09:00, still behind four agents' jobs at 12:00, and cancelled on the launch day at the
+coordinator's word. Qawaid373 changes decide's out (an office, not a case) on sentences with «أَمَّا» + a relative, so the iʿrāb model's rows or
+figure_feats may move: run the gates and, if one moves, the refit chain, before this branch is pushed.
