@@ -23503,7 +23503,8 @@ the minified build: `web_launch_test.js --site …` **14 of 14** on the final pa
 process» are the three LOCKED checks that filter leaves out (631 v369-vowel, 730 v371-R roles, 732 v372-H roles; every other check name of the source is in the merged log): not run
 here by rule. A whole-suite run with no SMOKE_ONLY reads them. The FAIL, «v371-P»: 2 of 102,948 claims (al-Nadwī 136:s4, suwar-amirukum-faqir 1:s11 «تَسْتَعِينَ») — the dump
 `tools/case_page371.js` handed the twin a verb's cell without its person, which the new `_nun_root373` asks for; the dump now carries `cell.i`. The page and the twin did not change.
-After the suite only that tool, the tighter Qawāʿid pin and this section changed.
+After the suite only that tool, the tighter Qawāʿid pin and this section changed; «v371-P» (all five), «v371-Q»
+and «v373-INT» re-run on that tree: PASS. `local_gate.sh --quick` OK, no drift; the inventory guard: nothing lost, no text changed.
 
 **Left.** For the owner / the hoca: 24:s15's authored line against its translation (§3); the levels of the four Ḥayāt stories and SRC's hoca lists; the two pictures (§7); CORP's rights
 ruling. For the engines: «وَفَتَرَ», «يَا أَبَا», «حِينَ» (the taggers' faults left as they are). The locked checks, and HAD's note that the locked ḥadīth set is no longer pristine. The
