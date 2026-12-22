@@ -22950,11 +22950,10 @@ arxiv, zenodo, mendeley, tanzil.net and camel-lab.
   «وَاَلَّذِي», «الأُُمَرَاءُ», «وَمِنْ يَفْعَلْ». **Wrong marks: the same (9 against 10 in 100, too few to tell apart). Missing marks: more here (18 against 5).**
 - **Label density per word** (2,000-word samples of each): every letter labelled on 97.2 % of words here, 96.7 % in Tashkeela.
 - **The MSA-25k set read the same way:** 12 of 20 sentences carry an error.
-- **The machine check is NOT run.** It is the agreement of the owner's v372 model (trained on the shippable sources, no Tashkeela) on 2,000 words of each corpus.
-  The rows are built (`w/agree_rows.jsonl`, `w/agree_tk_rows.jsonl`), but the predict waited on the heavy lock for 90 minutes and was then withdrawn: the
-  coordinator needed the machine for the launch. One line runs it when the machine is free:
-  `flock …/.heavy.lock …/corp373/bin/pred.sh`, then
-  `python3 -I tools/ml/shamela373.py agree --work W --hosts …/ml373/work/hosts.json --name agree --score W/pred_agree.jsonl` (and `--name agree_tk`).
+- **The machine check** (the owner's v372 model, trained on no Tashkeela; about 2,000 words each; whole word · letters · ending agree): here **84.49 % · 95.20 % ·
+  94.59 %**, Tashkeela's dev side **86.70 % · 95.87 % · 96.15 %**. The genres differ: verse pulls ours down (68.1 % of 69 words). On the three both hold
+  (adab, fiqh, ḥadīth) the whole word agrees on 508 / 584 = 87.0 % here and 1,275 / 1,472 = 86.6 % there. Two limits: dev-side was part of the model's DEV,
+  and its text is not tidied. Agreement is no error rate: a disagreement may be the model's fault.
 - **The verdict, plainly:** the same wrong-mark rate as Tashkeela, more missing marks, 1.6 × its size. It is classical and outside the GPL; the editors'
   rights in the vowelling are still open.
 

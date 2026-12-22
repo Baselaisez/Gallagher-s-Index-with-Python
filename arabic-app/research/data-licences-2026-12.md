@@ -122,3 +122,14 @@ of its six dev-side books in `devside_vowel.jsonl`, filtered by v369 with the sa
 wrong mark** (a closing sukūn before the waṣl ×4, «وَاَلَّذِي», «الأُُمَرَاءُ», «وَمِنْ يَفْعَلْ» …). So the wrong marks are about the same (9 vs 10
 in 100; the samples are too small to tell them apart), and our corpus misses more marks (18 vs 5). Per word, on 2,000-word samples of each,
 the share of words with every letter labelled is the same (97.2 % against 96.7 %).
+
+**Quality, by machine** (agreement with the owner's v372 model, which learned from no Tashkeela; about 2,000 words each):
+
+| | whole word | letters | ending |
+|---|---|---|---|
+| shamela373, even over its ten genres | 84.49 % (1,645 / 1,947) | 95.20 % | 94.59 % |
+| Tashkeela's dev side, four genres | 86.70 % (1,688 / 1,947) | 95.87 % | 96.15 % |
+| adab + fiqh + ḥadīth only: shamela373 · Tashkeela | 87.0 % (508 / 584) · 86.6 % (1,275 / 1,472) | | |
+
+Overall ours agrees a little less; on the genres both hold it is equal. Verse is the weakest (68.1 % of 69 words). Dev-side was part of the
+model's DEV set and is not tidied, so this is a rough comparison. A disagreement may also be the model's own fault.
