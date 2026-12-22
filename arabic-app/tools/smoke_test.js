@@ -26902,18 +26902,22 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (off === 'mubtada') throw new Error('Qawaid373.offA1 does not switch the rule off');
     if (R.sentences < 7000 || (R.renamed.A1 || 0) < 150) throw new Error('under the floors: ' + JSON.stringify([R.sentences, R.renamed]));
   });
-  await check('v373-TWIN — the decision\'s passes: DabtEngine.kanaGate327 (kāna\'s ism and khabar by the gate) against qissa_core/core_grammar/nahw/kana_gate.py (tools/kana_page373.js → tools/kana_agree373.py), call by call, on the decision\'s own readings of the open Qurʾān and ḥadīth iʿrāb sets and the shelf', async () => {
+  await check('v373-TWIN — the decision\'s passes: DabtEngine.kanaGate327 (kāna\'s ism and khabar by the gate) and diptoteObj330 (the diptote object before its doer) against qissa_core/core_grammar/nahw/kana_gate.py and diptote_obj.py (tools/kana_page373.js → tools/kana_agree373.py), call by call, on the decision\'s own readings of the open Qurʾān and ḥadīth iʿrāb sets, the shelf and the passes\' controls', async () => {
     const os = require('node:os'), tmp = path.join(process.env.SMOKE_TRACE_DIR || os.tmpdir(), 'kana373-' + process.pid + '.jsonl'), KP = require('./kana_page373.js');
     const n = await KP.dump(page, tmp, { step: 16, openBare: false });
     const py = require('node:child_process').spawnSync('python3', ['tools/kana_agree373.py', tmp], { cwd: path.resolve(__dirname, '..'), encoding: 'utf8', maxBuffer: 1 << 26 });
     try { if (!process.env.SMOKE_TRACE) fs.unlinkSync(tmp); } catch (e) {}
     if (!py.stdout) throw new Error('tools/kana_agree373.py: ' + (py.stderr || '').slice(-400));
     const R = JSON.parse(py.stdout);
-    console.log(`      ${n.sentences} sentences, ${R.calls} calls of the pass, ${R.records} with a sister of kāna: renamed ${JSON.stringify(R.renamed)}, threw ${R.threw}, differ ${R.differ}`);
+    const Y = R.dip330 || {};
+    console.log(`      ${n.sentences} sentences, ${R.calls} calls of kanaGate327, ${R.records} with a sister of kāna: renamed ${JSON.stringify(R.renamed)}, threw ${R.threw}, differ ${R.differ}; diptoteObj330: ${Y.calls} calls, ${Y.records} recorded, MamnuEngine asked ${Y.asked}, renamed ${Y.renamed}, differ ${Y.differ}`);
     // measured 2026-12-22 (v373-TWIN): every 8th shelf sentence and the open sets, as written and bare — 9,044 sentences, 1,831 calls with a sister, 142 renamings
     // (kanaIsm 107 · kanaKhabar 33 · fail 2), 0 differ; pinned at 0. A deliberate break shows (the verb's own pronoun as the ism 28, the written ḍamma 27, the
     // condition of zāla's family 156, the verb that closes the clause 45); the stops (_punctAt) are not reached by these readings.
-    if (R.differ > 0) throw new Error('kanaGate327 and its twin part: ' + JSON.stringify(R.first.slice(0, 2)).slice(0, 1400));
+    // diptoteObj330 (2026-12-22, this set): 4,574 sentences, 371 calls recorded, MamnuEngine.verdict asked 207 times (its answers handed to the twin), 6 renamings
+    // (the controls «ابْتَلَى إِبْرَاهِيمَ رَبُّهُ» and its turns), 0 differ; breaks show (the written ḍamma of the doer 7, the loop's own «fail» 1).
+    if (R.differ > 0 || (Y.differ || 0) > 0) throw new Error('the passes and their twins part: ' + JSON.stringify([R.first.slice(0, 2), (Y.first || []).slice(0, 2)]).slice(0, 1400));
+    if ((Y.records || 0) < 200 || (Y.renamed || 0) < 4 || (Y.asked || 0) < 100) throw new Error('diptoteObj330 under the floors: ' + JSON.stringify(Y));
     if (R.records < 500 || ((R.renamed.kanaIsm || 0) + (R.renamed.kanaKhabar || 0)) < 40) throw new Error('under the floors: ' + JSON.stringify([R.records, R.renamed]));
   });
   // <<< v373-TWIN

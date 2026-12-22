@@ -22899,3 +22899,57 @@ kāna lines) left the iʿrāb model stale (rows 85,811 → 85,805: «فاعل» 
   **The near-whole suite** (`SMOKE_ONLY='^(?!v369-vowel|v371-R roles|v372-H roles)' … smoke_shards.py`, one hold of the lock; shards 943 s, speed pass 528 s): **731 checks,
   731 PASS, 0 FAIL**; the three «ran in no process» are the locked checks the pattern leaves out. v327 kāna (e9410239), v332, v368-V and the figure model → PASS; every
   speed check PASS (v367 A/B against 83abe63e: clickPaint ×1.02, first ×1.07, firstWorst ×1.04; v358 unit ×1.10; v362 ×0.67–1.00).
+
+## v373-TWIN — the noun lexicon's twin; the checker, the case twin and the gates on the twins; Qawaid373; kanaGate327 (2026-12-22)
+
+Worktree `q-twin373` (tmp/twin373 from cbcafa9b); scratch `…/scratchpad/twin373/` (PROGRESS.md; `py/breaks.py` the lexicon's deliberate breaks, `js/probe.js` /
+`js/lab.js` / `js/notes.js` / `js/shart.js` a sentence's rows, decide's out and the lab's cards on any reader, `meas/amma_ab.js` the A/B of the rule on every
+«أَمَّا» verse). No story, vowel, iʿrāb line or glossary changed (inventory: «nothing is lost»); no locked set, `kanal*` file or owner TEST record opened.
+`DabtEngine.decide`, the certainty tier and the named misses (v373-HAD's) were not edited — kanaGate327 is twinned by WRAPPING it in a dump tool, not changed.
+
+**1 · The noun lexicon — `RootFinder.nounIndex` / `nounFromCorpus` → `qissa_core/core_grammar/nahw/noun_lexicon.py` `NounLexicon`.** The index walked from the
+stories as build_prototype builds them (weak bracketed and plural keys, alternates, the name/common twin, `Istilah372.feed`) and the look-up with every
+written-vowel choice (waves 20r, 54sh, 141, 177, 190, 193, 194, 196, v333 A58, v337, v362, wave 174). Check **«v373-TWIN — the noun lexicon's twin agrees»**
+(tools/noun_page373.js → noun_agree373.py): 1,076,713 questions (every surface, smart and bare form, segment, lemma and plural of the shelf, each word turned 22
+ways), index 7,587 keys both, 391,590 nouns, **0 differ** at the first whole run; breaks show (wave 193 off 1,795, v362 4, v337 8, wave 174 8,475, the table 413,
+A58 6,329). Found, not changed: a bare «وبالكتاب» (two clitics and the article) reaches no noun — only the written article is peeled (v333 A58).
+**Wired in:** `LexiconGateOracle` (nahw/lexicon_oracle.py) — «v372-OOP» runs `gates_agree372.py --twin-nouns`: 1,537,252 answers 0 differ, the record's `nn`
+and `fj` never read (33,908 and 40,680 recorded answers = the twins'); `SentenceAnalyzer.fusedJarr` → `nahw/fused.py` `FusedJarr` (its tables generated into
+gate_tables.py, compared every run). `TwinTokenOracle` (nahw/token_oracle.py) — «v371-P» runs `case_agree.py --twins`: the case twin's `nn` / `zarf` / `endV`
+from the lexicon and ZarfReader, 102,095 tokens the same, 169,151 · 79,701 · 79,701 recorded answers = the twins'.
+**The checker on the twins:** tools/qawaid_page371.js records what the six gates consult while the audit runs them (`log.gate`); `qawaid_agree.py --gates`
+audits with `qawaid.GateEngines` (+ the lexicon): 10,510 sentences, 52,553 lines, **0 differ**, 0 questions never asked — the record read only for `pure` 989,
+`alone` 710, `sign` 804, `lex` 94, `art` 6, `lazim` 2, `doer` 1 and the gates' fc 1,625 · tam 176 · sifa 7. «v371-Q» runs both audits. The unit tests'
+qawaid fixture was stale (two probes: v372's MaEngine frames and Q1) and is remade from the page.
+
+**2 · The decision's first pass — `DabtEngine.kanaGate327` → `nahw/kana_gate.py` `KanaGate`** (NasikhGate twinned; `PassThrew` where the page's pass throws on a
+missing `out` entry). tools/kana_page373.js wraps the pass while decide reads the shelf and the open sets and records every call with a sister (rows, `_orig24`,
+`_punctAt`, out before / after); **«v373-TWIN — the decision's passes: kanaGate327»**: 9,044 sentences, 1,831 calls, 142 renamings (kanaIsm 107 · kanaKhabar 33 ·
+fail 2), **0 differ**; breaks: the verb's pronoun 28, the written ḍamma 27, COND 156, the verb stop 45 (the `_punctAt` stop is not reached by these readings).
+The same wrapper records any other pass call by call (`relabel170`, `encObj327`, `natChain333` next — research/oop-core-inventory «Round 6»).
+
+**3 · Qawāʿid from the books — `Qawaid373` (reader.html, after Qawaid372; hook in `Murib._decide` / `_decidePure`) · twin `nahw/qawaid373.py`.**
+- **A1 the relative after «أَمَّا» is the mubtadaʾ** — Mughnī l. 554 «وَهُوَ حرف شَرط وتفصيل وتوكيد», l. 571 «ويفصل بَين أما وَبَين الْفَاء بِوَاحِد من أُمُور سِتَّة
+  أَحدهَا الْمُبْتَدَأ … {فَأَما الَّذين آمنُوا}»; the TRAIN statements (Ibn Khālawayh p. 107, 159; al-Naḥḥās p. 1392). مَنْ / الَّذِي and its family (pk man / mawsul)
+  right after the analyzer's «amma» (not إِمَّا; vowelled, the mīm doubled — not أَمَا), office open, no conditional noun's frame at it (ShartIsmEngine.frameAt:
+  a twin answer handed in, recorded). Switches `Qawaid373.on` / `offA1`. Controls: أَمَا الَّذِي، إِمَّا الَّذِي، فَأَمَّا الْيَتِيمَ، أَمَّا بَعْدُ، وَأَمَّا مَا، the framed مَنْ.
+- **Measured and narrowed** (base = cbcafa9b's page; every verse with «أَمَّا» of roles DEV / retired / open371 / iarab372q / iarab372qdev / hadith372dev / hadith372train,
+  bare and vowelled, through eval_roles' own pageRun; the rule reads a row whose pk is «amma», so no other sentence can move — typed DEV holds 10 أَمَّا sentences,
+  none with a relative after it; the vowelling does not read Murib's decision): the first version (مَا too, framed مَنْ too) took the ʿUdda TRAIN's offered maful
+  away and moved two words likely → open; narrowed: **roles DEV +5 first choice (offered → right), retired +2, iarab372q TRAIN +4**, ḥadīth DEV / TRAIN and Qurʾān
+  DEV 0, no word worse, no tier moved, nothing certain changed. The shelf: 29 card lines gain «مُبْتَدَأٌ» — 17 where the author names it, 12 where the line leaves
+  the office unstated. Check **«v373-TWIN — Qawaid373 …»**: the whole set 43,705 sentences, A1 1,525, **0 differ**; the smoke set 8,072, A1 270.
+- **Tried and not built, named for the engines (v373-HAD):** «وَمَا أَدْرَاكَ مَا الْقَارِعَةُ» — أَدْرَاكَ is typed a NOUN (the card: «أَدْرَاك … خَبَرٌ» and الْقَارِعَةُ
+  its mubtadaʾ; 4 TRAIN statements say the second مَا is the mubtadaʾ); «لَمَثُوبَةٌ / لَمَغْفِرَةٌ / لَمَسْجِدٌ» — decide reads the noun after the lām of ibtidāʾ as a
+  mafʿūl in naṣb against its written ḍammatān (3 TRAIN statements: مُبْتَدَأ); «بَلَى مَنْ أَسْلَمَ» — أَسْلَمَ typed a noun; «وَاللهُ عِنْدَهُ حُسْنُ الْمَآبِ» — «وَاللهُ»
+  read as the oath's jarr against its written ḍamma; «فَأَمَّا الْيَتِيمَ» — decide reads it mubtadaʾ / raf against its written fatḥa.
+
+**4 · Speed — nothing changed, said plainly.** Read, not built: the Alfiyya course page's railSync runs its scrollIntoView inside a rAF before the paint — the
+layout it forces is the frame's own (moving it would only move the cost); the story's first open (setHeader's wrappers, the cover's getComputedStyle — v371-T's
+tint cache gained ×1.03 and was dropped — and the scroll listener's scrollY, which moves the frame's layout into it, not adds one); wujuh's cold slice is
+the first sentence's decide compile (Relax.laterUntil334 already slices it at 24 ms; one step is indivisible). The only page change is Qawaid373 (a loop on
+decide's out, a regex per row only after «amma»). The speed checks run in the suite below.
+
+**Tests and checks.** Unit tests 156 (+ test_noun_lexicon 14, test_qawaid373 4, test_kana_gate 4); fixtures noun_page.json, qawaid373_page.json, kana_page.jsonl
+(remake lines in each test's docstring), qawaid_page.jsonl remade. Inventory (research/oop-core-inventory «Round 6»): engines 114, whole twins 15, in part 9,
+no twin 88; the next: `RootFinder.fromCorpus`, the decision's next passes, `MansubEngine`, `Murib.doerSlot334`.

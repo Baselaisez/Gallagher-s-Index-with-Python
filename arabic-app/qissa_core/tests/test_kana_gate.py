@@ -9,6 +9,7 @@ import json
 import os
 import unittest
 
+from qissa_core.core_grammar.nahw.diptote_obj import DiptoteObject
 from qissa_core.core_grammar.nahw.kana_gate import KanaGate, PassThrew
 
 FIX = os.path.join(os.path.dirname(__file__), "fixtures", "kana_page.jsonl")
@@ -33,6 +34,8 @@ class TestOnThePagesRecord(unittest.TestCase):
         with open(FIX, encoding="utf-8") as fh:
             for ln in fh:
                 d = json.loads(ln)
+                if d.get("pass") == "dip330":
+                    continue
                 out = [dict(o) if o is not None else None for o in d["before"]]
                 try:
                     G.apply(d["rows"], out, d.get("orig"), d.get("punct"))
@@ -43,6 +46,31 @@ class TestOnThePagesRecord(unittest.TestCase):
                 self.assertEqual(threw, bool(d.get("threw")))
                 n += sum(1 for a, b in zip(d["before"], d["after"]) if a != b)
         self.assertGreater(n, 30)
+
+
+class TestTheDiptoteObject(unittest.TestCase):
+    def test_every_call_of_the_record(self):
+        n = 0
+        with open(FIX, encoding="utf-8") as fh:
+            for ln in fh:
+                d = json.loads(ln)
+                if d.get("pass") != "dip330":
+                    continue
+                out = [dict(o) if o is not None else None for o in d["before"]]
+                DiptoteObject().apply(d["rows"], out, lambda w, mv=d.get("mv") or {}: mv[w], d.get("orig"), d.get("punct"))
+                self.assertEqual([None if o is None else {"rule": o.get("rule"), "k": o.get("k"), "head": o.get("head"),
+                                  "dip330": (bool(o["dip330"]) if o.get("dip330") is not None else None)} for o in out], d["after"])
+                n += sum(1 for a, b in zip(d["before"], d["after"]) if a != b)
+        self.assertGreaterEqual(n, 4)
+
+    def test_the_books_example(self):
+        rows = [dict(V("ابْتَلَى", "ابْتَلَى")), N("إِبْرَاهِيمَ"), N("رَبُّهُ", enc="ه")]
+        out = [{"rule": "mazi"}, {"rule": "fail", "k": "raf"}, {"rule": "maful", "k": "nasb"}]
+        DiptoteObject().apply(rows, out, lambda w: {"sure": True, "barred": True, "mabni": False})
+        self.assertEqual([(o["rule"], o["k"]) for o in out[1:]], [("maful", "nasb"), ("fail", "raf")])
+        out = [{"rule": "mazi"}, {"rule": "fail", "k": "raf"}, {"rule": "maful", "k": "nasb"}]
+        DiptoteObject().apply(rows, out, lambda w: {"sure": False, "barred": True, "mabni": False})   # not surely a diptote: left
+        self.assertEqual(out[1]["rule"], "fail")
 
 
 class TestThePass(unittest.TestCase):
