@@ -11447,12 +11447,25 @@ class IlalEngine {
       tr: "Vav ile yâ bir araya geldi ve öncekisi sâkin oldu; vav yâya çevrildi.",
       run(u, E){
         for (let i = 0; i < u.length - 1; i++) {
+          /* (v373-RULE) the rule's other half, which its own words state: the yāʾ first — «سيد وميت والأصل سيود وميوت» (Ibn ʿAqīl l. 9967). A WRITTEN sukūn (one that
+             is the letter's own), after a fatḥa or a ḍamma: after a kasra the yāʾ is no yāʾ by origin (إِيوَاء, دِيوَان). Off: IlalEngine.offYw373. */
+          if (!E.offYw373 && i > 0 && u[i].c === "ي" && u[i].m === E.SUKUN && u[i + 1].c === "و" && E.isShort(u[i + 1].m) && E.vowel(u[i + 1].m) && /[َُ]/.test(E.vowel(u[i - 1].m))) { u[i + 1].c = "ي"; return i + 1; }
           if (u[i].c !== "و" || !E.isSakin(u[i])) continue;
           if (u[i + 1].c !== "ي") continue;
           u[i].c = "ي";
           return i;
         }
         return -1;
+      } },
+    /* (v373-RULE) Marāḥ L137: no noun ends on a wāw after a ḍamma — the wāw turns to yāʾ (and the ḍamma to its kasra), and the tanwīn takes the yāʾ away: أَدْلُوٌ → أَدْلُيٌ → أَدْلٍ.
+       The tanwīn says it is a noun (يَغْزُو keeps its wāw). The typed-origin road only (IshtiqaqEngine.BASE does not name it). Off: IlalEngine.offAdl373. */
+    { id: "qalb-waw-adl",
+      ar: "وَمِنْ ثَمَّ يُقَالُ فِي جَمْعِ دَلْوٍ «أَدْلٍ»، أَصْلُهُ «أَدْلُوٌ» قُلِبَتِ الْوَاوُ يَاءً.",
+      en: "A noun does not end on a wāw after a ḍamma: the wāw became a yāʾ and the ḍamma its kasra (أَدْلُوٌ → أَدْلِيٌ → أَدْلٍ, Marāḥ L137).",
+      tr: "İsim, dammeden sonra vâv ile bitmez: vâv yâya, damme kesreye çevrildi (أَدْلُوٌ → أَدْلِيٌ → أَدْلٍ, Merâh L137).",
+      run(u, E){
+        const i = u.length - 1; if (E.offAdl373 || !E._raw || i < 2 || u[i].c !== "و" || !/[ٌٍ]/.test(u[i].m) || u[i].m.includes(E.SHADDA) || E.vowel(u[i - 1].m) !== "ُ") return -1;
+        u[i].c = "ي"; u[i - 1].m = u[i - 1].m.replace(/ُ/, "ِ"); return i;
       } },
     { id: "qalb-waw-kasra",
       ar: "سَكَنَتِ الْوَاوُ وَانْكَسَرَ مَا قَبْلَهَا فَقُلِبَتْ يَاءً.",
@@ -14579,7 +14592,7 @@ class SaghirNasab373 {
     const al = /^ا[ًٌٍَُْ]*لْ?(?=(?:[ء-ي][ً-ْ]*){2})/;      // the article, and the doubling it lays on a sun letter; الْتِقَاء (ل ق ي) wears none
     if (al.test(w) && !(/^ا[ً-ْ]*لْ?ت/.test(w) && F && F.root && F.root[0] === "ل")) w = this.noAl(w, al);
     // «رَجُلٍ» is no manqūṣ: the kasratān is its jarr — the lexicon's lemma says which
-    const manqus = /ٍ$/.test(w) && !(F && F.lemma && !/(?:ٍ|ِي)$/.test(F.lemma)), had = /[ً-ِّ]/.test(w.replace(/[ً-ْ]$/, ""));
+    const manqus = /ٍ$/.test(w) && !(F && F.lemma && !/(?:\u064d|\u0650ي)$/.test(F.lemma) && this.noAl(F.lemma, al).replace(/[\u064b-\u0650\u0652]$/, "") === w.slice(0, -1)), had = /[ً-ِّ]/.test(w.replace(/[ً-ْ]$/, ""));
     let maq = /ً[اى]$/.test(w); w = w.replace(/ً([اى])$/, "$1");
     let mn = manqus;
     if (!had && F && F.lemma && !F.plural) { const L = this.noAl(F.lemma, al), lm = L.replace(/ٍ$/, "ِي").replace(/ً(?=[اى]$)/, "");
@@ -14620,9 +14633,10 @@ class SaghirNasab373 {
     if (!ta && n >= 5 && c(2) === "ا" && !this.weak(c(3)) && !(n >= 6 && c(n - 1) === "ي" && c(n - 2) === "ي") && (F && F.plural || this.hasV(C[0], "َ") && this.hasV(C[3], "ِ")))
       return this.no("t-kathra", "جَمْعُ كَثْرَةٍ: لَا يُصَغَّرُ عَلَى لَفْظِهِ، بَلْ يُرَدُّ إِلَى وَاحِدِهِ وَيُصَغَّرُ.", "A plural of abundance is not made small as it stands — its singular is, and then its plural (al-Raḍī on the Shāfiya).", "Çokluk cem'i kendi lafzıyla tasgîr edilmez; müfredine döndürülüp o tasgîr edilir (Radî, Şâfiye şerhi).");
     // (4) a م and other augments over a sound root: the م stays — مُنْطَلِق، مُغْتَلِم، مُقَاتِل، مُسْتَخْرِج
-    if (c(0) === "م" && n >= 5 && root && !/[اويأإآءؤئ]/.test(root) && root[1] !== root[2] && !(n === 5 && "اوي".includes(c(3))) && !this.hasV(C[0], "ِ")) {
-      const rest = C.slice(1).map(x => x.c).join(""), pat = new RegExp("^(?:س?ت|ن)?" + root[0] + "[تطدا]?" + root[1] + root[1] + "?" + root[2] + "$");
-      if (pat.test(rest)) { const b = "مُ" + root[0] + "َيْ" + root[1]; return this.R("t-mim", b + "ِ" + root[2] + T1, b + "ِي" + root[2] + T1); }
+    const root4 = root || this.mimRoot(C);
+    if (c(0) === "م" && n >= 5 && root4 && !/[اويأإآءؤئ]/.test(root4) && root4[1] !== root4[2] && !(n === 5 && "اوي".includes(c(3))) && !this.hasV(C[0], "ِ")) {
+      const rest = C.slice(1).map(x => x.c).join(""), pat = new RegExp("^(?:س?ت|ن)?" + root4[0] + "[تطدا]?" + root4[1] + root4[1] + "?" + root4[2] + "$");
+      if (pat.test(rest)) { const b = "مُ" + root4[0] + "َيْ" + root4[1]; return this.R("t-mim", b + "ِ" + root4[2] + T1, b + "ِي" + root4[2] + T1); }
     }
     // (5) the feminine alif, fifth or later
     if (!ta && n >= 5 && "ىا".includes(c(n - 1)) && c(0) !== "م" && c(0) !== "ا" && !(F && F.plural)) {
@@ -14641,10 +14655,20 @@ class SaghirNasab373 {
     if (n === 4 && c(0) === "م" && c(1) === "و" && !this.hasV(C[0], "َ") && this.strong(C, 2, 4) && ((root && root[0] === "ي") || this.YAFA.has(c(2) + c(3)))) return this.R("t-asl", "مُيَيْ" + c(2) + "ِ" + c(3) + T1);
     if (!ta && n === 5 && c(3) === "ا" && c(4) === "ء") return this.no("t-hamza", "آخِرُهُ هَمْزَةٌ بَعْدَ أَلِفٍ وَلَيْسَتْ لِلتَّأْنِيثِ: تُرَدُّ إِلَى أَصْلِهَا وَتَجْتَمِعُ الْيَاءَاتُ — وَحُكْمُهَا هُنَا لَمْ يُبْنَ.", "It ends in a hamza after an alif, not the feminine's: it goes back to its origin and the yāʾs meet (al-Raḍī) — that form is not built here.", "Eliften sonra, te'nîs için olmayan hemze ile bitiyor: aslına döner ve yâlar birleşir (Radî) — bu biçim burada kurulmaz.");
     // (7) more letters than the scale holds, an augment among them, and no rule above: the older rule («what follows the fourth falls») is of five ORIGINAL letters
+    if (n === 6 && this.strong(C, 0, 4) && this.weak(c(4)) && !root && !/^[أإاموتي]/.test(c(0))) return null;   // عَنْدَلِيب: five original letters and a long vowel — «what follows the fourth falls»
     if (n >= 5 && !(n === 5 && "اوي".includes(c(3)) && !this.weak(c(4))) && !(this.strong(C, 0, n) && !this.augmented(C, root)) && !(c(3) === "ا" && "ءن".includes(c(4)) && n === 5))
       return this.no("t-zawaid", "فِيهِ أَكْثَرُ مِنْ أَرْبَعَةِ أَحْرُفٍ وَفِيهَا زَائِدٌ: يُحْذَفُ أَقَلُّ الزَّوَائِدِ فَائِدَةً، وَالْحُرُوفُ وَحْدَهَا لَا تُعَيِّنُهُ.", "It has more than four letters and an augment among them: the least useful augment is dropped (al-Raḍī), and the letters alone do not say which — so no form is built.", "Dört harften fazladır ve içinde zâid harf var: faydası en az olan zâid düşer (Radî); hangisi olduğunu harfler tek başına belirlemez, bu yüzden biçim kurulmadı.");
     return null;
   }
+  // the root a vowelled مُـ participle shows of itself, where the lexicon has none: مُسْتَفْعِل، مُفْتَعِل، مُنْفَعِل، مُفَاعِل، مُتَفَعِّل، مُفَعِّل
+  static mimRoot(C){ if (!C[0] || C[0].c !== "م" || !this.hasV(C[0], "ُ")) return ""; const s = C.map(x => x.c).join(""), sk = i => C[i] && C[i].m === "ْ"; let m;
+    if ((m = s.match(/^مست([^ا])([^ا])([^ا])$/)) && sk(1)) return m[1] + m[2] + m[3];
+    if ((m = s.match(/^م(.)ت([^ا])([^ا])$/)) && sk(1) && this.hasV(C[2], "َ")) return m[1] + m[2] + m[3];
+    if ((m = s.match(/^من([^ا])([^ا])([^ا])$/)) && sk(1) && this.hasV(C[2], "َ")) return m[1] + m[2] + m[3];
+    if ((m = s.match(/^م(.)ا(.)(.)$/))) return m[1] + m[2] + m[3];
+    if ((m = s.match(/^مت(.)(.)\2(.)$/)) && sk(3)) return m[1] + m[2] + m[3];
+    if ((m = s.match(/^م(.)(.)\2(.)$/)) && sk(2)) return m[1] + m[2] + m[3];
+    return ""; }
   static YAFA = new Set(["قن", "سر", "بس", "قظ"]);   // the yāʾī roots of a مُوفِع: ي ق ن، ي س ر، ي ب س، ي ق ظ
   static augmented(C, root){ if (root) return C.length > 3; return /^[أإاموتي]/.test(C[0].c) || C.some((x, i) => i && C[i - 1].c === x.c); }
   static gloss(word){ try { const n = RootFinder.nounFromCorpus(word); return String((n && n.gloss && n.gloss.en) || ""); } catch (e) { return ""; } }

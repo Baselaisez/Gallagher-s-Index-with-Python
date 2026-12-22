@@ -84,7 +84,7 @@ def is_origin(w: str, asl: str) -> bool:
     """A form and its origin are one word: near in length, and of its sound letters at least two (or all) are shared."""
     x, y = letters(w), letters(asl)
     a, b = {c for c in x if c not in "اويءة"}, {c for c in y if c not in "اويءة"}
-    return x != y and abs(len(x) - len(y)) <= 3 and len(a & b) >= min(2, len(a), len(b)) and len(a & b) >= 1
+    return x != y and abs(len(x) - len(y)) <= 3 and (len(a & b) >= 2 or a == b)
 
 
 class ProbeBuilder:
@@ -126,7 +126,7 @@ class ProbeBuilder:
             s = next((s for s in sents if w in words(s)), None)
             if s and c and c.role:
                 out.append(Probe("office", r.id, s=s, w=next(z for z in s.split() if norm(z).strip("،.:؛») ") == w) if any(norm(z).strip("،.:؛») ") == w for z in s.split()) else x["w"], want=c.role, strong=True))
-        if not out and r.is_rule and r.term and r.term["id"] in OFFICES and r.term["via"] != "section" and not any(x.get("neg") for x in r.rulings) and not r.schools and not r.exceptions:
+        if not out and r.is_rule and r.term and r.term["id"] in OFFICES and (r.term["via"] != "section" or r.lang == "tr") and not any(x.get("neg") for x in r.rulings) and not r.schools and not r.exceptions:
             role = self.voc.concepts[r.term["id"]].role
             if role and sents:
                 out.append(Probe("bab", r.id, s=sents[0], want=role))

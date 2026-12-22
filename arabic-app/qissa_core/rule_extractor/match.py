@@ -8,9 +8,10 @@
 from __future__ import annotations
 
 import json
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Dict, List, Mapping, Optional, Sequence, Set, Tuple
+from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from .evaluate import NOT_RULES, LedgerMatcher
 from .record import RuleRecord
@@ -56,7 +57,7 @@ class LedgerIndex:
     def __init__(self, vocabulary: Vocabulary, names: Sequence[str] = LEDGERS) -> None:
         self.voc = vocabulary
         self.entries: List[Entry] = []
-        self.by_topic: Dict[str, List[int]] = {}
+        self.by_word: Dict[str, List[int]] = {}     # a content word or a word of an example → the entries that have it
         for n in names:
             for e in entries_of(n):
                 ar = e.get("ar") or ""
@@ -65,8 +66,9 @@ class LedgerIndex:
                 ex = list(e.get("ex") or []) + [p.get("s", "") for p in e.get("probes") or [] if isinstance(p, dict)] + ([e["probe"]["s"]] if isinstance(e.get("probe"), dict) and e["probe"].get("s") else [])
                 t = frozenset(m.concept.id for m in vocabulary.mentions(Folded(ar)) if m.concept.weight)
                 self.entries.append(Entry(n, str(e["id"]), str(e.get("status")), ar, t, self.content(ar), tuple(" ".join(words(x)) for x in map(said, ex) if len(words(x)) >= 2)))
-                for k in t:
-                    self.by_topic.setdefault(k, []).append(len(self.entries) - 1)
+                last = self.entries[-1]
+                for k in last.content | {w for x in last.examples for w in x.split()}:
+                    self.by_word.setdefault(k, []).append(len(self.entries) - 1)
 
     @staticmethod
     def content(ar: str) -> frozenset:
@@ -76,10 +78,10 @@ class LedgerIndex:
         mine, txt = self.content(r.ar), " " + " ".join(words(r.ar)) + " "
         ex = [" " + " ".join(words(x)) + " " for x in r.examples if len(words(x)) >= 2]
         best: Tuple[float, Optional[Entry]] = (0.0, None)
-        cand: Set[int] = set()
-        for t in r.topics[:4]:
-            cand.update(self.by_topic.get(t, ()))
-        for i in cand:
+        mine_t, shared = set(r.topics[:4]), Counter()
+        for w in mine | set(words(r.ar)):
+            shared.update(self.by_word.get(w, ()))
+        for i in [i for i, n in shared.items() if n >= 2 and mine_t & self.entries[i].topics]:
             e = self.entries[i]
             sh = len(mine & e.content)
             j = sh / max(1, len(mine | e.content))
@@ -87,7 +89,7 @@ class LedgerIndex:
             s = j if sh >= 3 and j >= 0.3 else hold * 0.6 if sh >= 5 and hold >= 0.6 else 0.0
             if any((" " + x + " ") in txt for x in e.examples) or any(x in " " + " ".join(words(e.ar)) + " " for x in ex):
                 s = max(s, 0.5) + 0.1
-            if s > best[0]:
+            if s > best[0] or best[1] and s == best[0] and s and (e.book, e.id) < (best[1].book, best[1].id):
                 best = (s, e)
         if not best[1]:
             return "new", None

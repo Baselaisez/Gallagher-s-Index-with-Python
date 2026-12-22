@@ -180,7 +180,8 @@ class SaghirNasab:
         f = self.lexicon.fact(word)
         if _AL.match(w) and not (re.match("^ا[\u064b-\u0652]*ل\u0652?ت", w) and f and f.root[:1] == "ل"):
             w = without_article(w)
-        manqus = w.endswith("\u064d") and not (f and f.lemma and not re.search("(?:\u064d|\u0650ي)$", f.lemma))
+        manqus = w.endswith("\u064d") and not (f and f.lemma and not re.search("(?:\u064d|\u0650ي)$", f.lemma)
+                                              and re.sub("[\u064b-\u0650\u0652]$", "", without_article(f.lemma)) == w[:-1])
         had = bool(re.search("[\u064b-\u0651]", re.sub("[\u064b-\u0652]$", "", w)))
         w = re.sub("\u064b([اى])$", r"\1", w)
         mn = manqus
@@ -247,12 +248,13 @@ class SaghirNasab:
         if (not ta and n >= 5 and c[2] == "ا" and not weak(c[3]) and not (n >= 6 and c[n - 1] == "ي" and c[n - 2] == "ي")
                 and (f and f.plural or FATHA in C[0].m and KASRA in C[3].m)):
             return Refusal("t-kathra")
-        if (c[0] == "م" and n >= 5 and len(root) == 3 and not re.search("[اويأإآءؤئ]", root) and root[1] != root[2]
+        root4 = root or self._mim_root(C)
+        if (c[0] == "م" and n >= 5 and len(root4) == 3 and not re.search("[اويأإآءؤئ]", root4) and root4[1] != root4[2]
                 and not (n == 5 and c[3] in "اوي") and KASRA not in C[0].m):
             rest = "".join(x.c for x in C[1:])
-            if re.match("^(?:س?ت|ن)?%s[تطدا]?%s%s?%s$" % (root[0], root[1], root[1], root[2]), rest):
-                b = "مُ" + root[0] + "َيْ" + root[1]
-                return self._form("t-mim", b + "ِ" + root[2] + tail, b + "ِي" + root[2] + tail)
+            if re.match("^(?:س?ت|ن)?%s[تطدا]?%s%s?%s$" % (root4[0], root4[1], root4[1], root4[2]), rest):
+                b = "مُ" + root4[0] + "َيْ" + root4[1]
+                return self._form("t-mim", b + "ِ" + root4[2] + tail, b + "ِي" + root4[2] + tail)
         if not ta and n >= 5 and c[n - 1] in "ىا" and c[0] not in "ما" and not (f and f.plural):
             if n == 5 and c[2] == "ا" and DAMMA in C[0].m:
                 return self._form("t-hubara", c[0] + "ُ" + c[1] + "َيْ" + c[3] + "َى", c[0] + "ُ" + c[1] + "َيِّ" + c[3])
@@ -272,10 +274,29 @@ class SaghirNasab:
             return self._form("t-asl", "مُيَيْ" + c[2] + "ِ" + c[3] + tail)
         if not ta and n == 5 and c[3] == "ا" and c[4] == "ء":
             return Refusal("t-hamza")
+        if n == 6 and self._strong(C, 0, 4) and weak(c[4]) and not root and c[0] not in "أإاموتي":
+            return None      # عَنْدَلِيب: five original letters and a long vowel
         if (n >= 5 and not (n == 5 and c[3] in "اوي" and not weak(c[4])) and not (self._strong(C, 0, n) and not self._augmented(C, root))
                 and not (c[3] == "ا" and c[4] in "ءن" and n == 5)):
             return Refusal("t-zawaid")
         return None
+
+    @staticmethod
+    def _mim_root(u: List[Unit]) -> str:
+        """The root a vowelled مُـ participle shows of itself, where the lexicon has none."""
+        if not u or u[0].c != "م" or DAMMA not in u[0].m:
+            return ""
+        s = "".join(x.c for x in u)
+
+        def sk(i: int) -> bool:
+            return i < len(u) and u[i].m == SUKUN
+
+        for pat, ok in (("^مست([^ا])([^ا])([^ا])$", lambda: sk(1)), ("^م(.)ت([^ا])([^ا])$", lambda: sk(1) and FATHA in u[2].m), ("^من([^ا])([^ا])([^ا])$", lambda: sk(1) and FATHA in u[2].m),
+                        ("^م(.)ا(.)(.)$", lambda: True), (r"^مت(.)(.)\2(.)$", lambda: sk(3)), (r"^م(.)(.)\2(.)$", lambda: sk(2))):
+            m = re.match(pat, s)
+            if m and ok():
+                return "".join(m.groups())
+        return ""
 
     @staticmethod
     def _augmented(c: List[Unit], root: str) -> bool:

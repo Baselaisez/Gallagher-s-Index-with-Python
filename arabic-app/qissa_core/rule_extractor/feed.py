@@ -24,6 +24,7 @@ from .extractor import RuleExtractor
 from .match import LedgerIndex, engines
 from .probes import Probe, ProbeBuilder
 from .record import RuleRecord
+from .turkish import TurkishExtractor
 from .vocabulary import Vocabulary
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -42,7 +43,7 @@ class SourceFeed:
         if quran:
             from .shawahid import locked_hit, quran_index
             index, locked = quran_index(), locked_hit
-        self.extractor = RuleExtractor(self.voc, index=index)
+        self.extractor = (TurkishExtractor if book.lang == "tr" else RuleExtractor)(self.voc, index=index)
         self.builder = ProbeBuilder(self.voc, index, locked)
         self.records: List[RuleRecord] = []
         self.probes: List[Probe] = []
@@ -84,6 +85,9 @@ class SourceFeed:
         rows = []
         for r in self.records:
             j = r.as_json()
+            if not r.is_rule:               # a raw statement is named by its place: the text is the source's, the command gives it again
+                rows.append({"id": r.id, "line": r.line, **({"page": r.page} if r.page else {}), "kind": "raw", "status": "raw", "why_raw": r.why_raw})
+                continue
             e: Dict[str, Any] = {"id": r.id, **{k: j[k] for k in KEEP if k in j}}
             state, entry = self.joined.get(r.id, ("new", None))
             if entry:
@@ -93,9 +97,7 @@ class SourceFeed:
             if ps:
                 e["probes"] = ps
             judged = strong or ps or []
-            if not r.is_rule:
-                e["status"] = "raw"
-            elif judged and all(p["ok"] for p in judged):
+            if judged and all(p["ok"] for p in judged):
                 e["status"] = "applied"
                 if any(p.get("offered") for p in judged):
                     e["offered"] = True
@@ -120,7 +122,7 @@ class SourceFeed:
         rec = {r.id: r for r in self.records}
         for p, o in zip(self.probes, self.answers):
             r = rec[p.rec]
-            tid = {"tasgir": "tasghir", "nisba": "nasab"}.get(p.t) or (r.term or {}).get("id") or "?"
+            tid = {"tasgir": "tasghir", "nisba": "nasab", "ilal": "ilal"}.get(p.t) or (r.term or {}).get("id") or "?"
             f = fam.setdefault((tid, p.t), {"concept": tid, "t": p.t, "science": self.voc.concepts[tid].sci if tid in self.voc.concepts else None, "engine": eng.get(tid), "ok": 0, "fail": [], "weight": 0.0})
             if o["ok"]:
                 f["ok"] += 1
@@ -149,7 +151,7 @@ def work_order_md(feeds: List[SourceFeed], top: int = 6) -> str:
         rec = {r.id: r for r in f.records}
         for p, o in zip(f.probes, f.answers):
             if o["ok"]:
-                ok[({"tasgir": "tasghir", "nisba": "nasab"}.get(p.t) or (rec[p.rec].term or {}).get("id") or "?", p.t)] += 1
+                ok[({"tasgir": "tasghir", "nisba": "nasab", "ilal": "ilal"}.get(p.t) or (rec[p.rec].term or {}).get("id") or "?", p.t)] += 1
         for k, n in ok.items():
             if k in fams:
                 fams[k]["ok"] += n
