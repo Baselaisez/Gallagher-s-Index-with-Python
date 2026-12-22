@@ -58478,7 +58478,7 @@ const Had373 = { off: false, noClash: false, noBare: false, noHead: false, n: { 
   CASE: { mudafIlayh: "jarr", majrur: "jarr", fail: "raf", naib: "raf", mubtada: "raf", khabar: "raf", ismKana: "raf", khabarInna: "raf", maful: "nasb", zarf: "nasb", ismInna: "nasb", khabarKana: "nasb", hal: "nasb", mutlaq: "nasb", lah: "nasb" },
   W(w){ return String(w || "").normalize("NFC").replace(/[«»"،؛.:!؟,()\[\]]/g, "").trim(); },
   marked(w){ return /[ً-ْ]/.test(this.W(w)); },
-  endWritten(w){ return /[ء-ي][ً-ْ]*[ً-ِْ][ّ]?$|[ء-ي]ّ[ً-ِ]$/.test(this.W(w)); },
+  endWritten(w){ const x = this.W(w); return /[ء-ي][ً-ْ]*[ً-ِْ][ّ]?$|[ء-ي]ّ[ً-ِ]$/.test(x) || /[ً-ْ][يوا]ْ?$/.test(x); },   /* …or its ending is a LETTER after its vowel (لِبَنِي، ذِي، لِأُولِي، أَبُو): the nūn the iḍāfa drops is visibly gone (Alfiyya «نُونًا تَلِي الْإِعْرَابَ»), the five nouns show their case in the letter */
   tanwin(w){ return /[ًٌٍ]/.test(this.W(w).slice(-3)); },
   lineCase(ar){ const s = String(ar || ""); if (/مَحَلًّا|لَفْظًا|فِي مَحَلِّ|تَقْدِيرًا|مُقَدَّرَةٌ|الْمُقَدَّرَةُ/.test(s)) return ""; const hits = [["raf", /مَرْفُوعٌ/], ["nasb", /مَنْصُوبٌ/], ["jarr", /مَجْرُورٌ/]].filter(([, re]) => re.test(s)); return hits.length === 1 ? hits[0][0] : ""; },
   lower(y, t, why){ if (Yaqin369.ORDER[t] > Yaqin369.ORDER[y.tier]) { y.tier = t; y.cap373 = why; this.n[why]++; } return y; },
