@@ -22950,3 +22950,17 @@ that ships uses `content/models/tashkil369.json`, now the CLEAN prior.
   - «v369-vowel»: locked floors and devside8 (measured on the full devside: whole 77.86 against the floor 85.7, coverage 14.8 against 24.0);
   - possibly «v368-ML» (learner-mode floors and the typed-set floors), «v368-N» (typed roles), «v365» (typed readings).
   Not measured here: the suite was not run on this tree (by instruction); the coordinator runs it.
+
+## v373-REL — the website release without GPL data (2026-12-22)
+
+The owner's decision of 2026-12-22: Tashkil369 no longer ships what was trained on Tashkeela (GPL-2.0); the clean prior of «v373-ML (clean)» does. This release = v372 + that prior + v373-HAD's
+certainty rule. The rest of v373 (ML's taggers and IrabModel, TWIN, SRC, RULE, CORP) was not merged: its gates had not been run.
+- **Found by the first whole suite on the merged tree (735 checks, 15 fail), and mended in the engines:**
+  - bare «ان الحكم الا لله», «وان كل ذلك لما»: the clean prior read «إِنَّ» and the noun was shown as CERTAIN the ism of inna (two wrong on the retired set). `Had373.noIn`: before «إلا / لما» that
+    office is at most likely (Mughnī l. 159, 173). Retired bare: certain 453 of 453 right.
+  - «مُتَعَلِّقٌ بِمَحْذُوفٍ تَقْدِيرُهُ» and «فَلْيَكُنْ» had been mended by the old prior only: `Formula373` says both by rule; `Analyze372.lam` reads «فليكن» as kāna's verb in jazm.
+  - `CaseEngine.offHarf373 = true`: HAD's line-reader rule is held back; with it two «مَا» of al-Uṣūl al-Munīfa (3:s9, 24:s15) are newly judged against the engine, rightly. Mend the engine, then turn it on.
+- **Re-pinned, every one for the licence reason** (old → new): retired roles bare certain 622 → 453 (0 wrong), offered 3,790 → 3,758; DEV bare certain 598 of 601 → 432 of 433, first 3,040 → 3,034, offered
+  3,750 → 3,693; the locked Burda set 70 → 51 roles shown as certain (still one wrong); the vowelling floors (locked and dev-side) in `content/eval/locked_vowel_floor.json`. Lost with the old prior: the
+  stems of modern words no story holds («الوزارة، الاقتصاد، السيارة، القطار») and of a few verbs typed bare («رجحوه»): they stay bare and open, never a wrong certain.
+- **«v372-H roles»** weighed as its own note asks: at most one wrong word shown as certain in a mode (the set shows 0–4 such words, its labels are wrong 8 times in 100). Bare: none wrong now; vowelled: one.
