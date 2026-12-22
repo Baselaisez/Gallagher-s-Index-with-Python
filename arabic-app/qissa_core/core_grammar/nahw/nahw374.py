@@ -1024,7 +1024,7 @@ class NasbLaIdafa(Qaida):
 
     def at(self, s, i):
         r, x = s[i], s[i + 1]
-        if r.tan and not re.match("^[وف]?ا[بخ]انا$", r.b) and re.search("مضاف اليه|مبتدا|فاعل", r.L.split(" — ")[0]) and not re.search("اسم الفاعل|مفعول|، (حال|تمييز|نعت|ظرف|بدل|توكيد|خبر)", r.L):  # the office, not the «الفاعل» of its explanation
+        if r.tan and not re.match("^[وف]?ا[بخ]انا$", r.b) and not r.L.startswith("ظرف") and re.search("مضاف اليه|مبتدا|فاعل", r.L.split(" — ")[0]) and not re.search("اسم الفاعل|مفعول|، (حال|تمييز|نعت|ظرف|بدل|توكيد|خبر)", r.L):  # the office, not the «الفاعل» of its explanation
             dual = x and not r.stop and x.noun and (x.al or x.propn) and not x.fused and "مضاف اليه" not in r.L      # «غلاما زيد»: the dual less its nūn
             dual = dual or x and not r.stop and x.noun and not r.v and "مضاف اليه" in x.L and not x.tan or r.b.startswith("ف")
             if not dual and not re.search("مؤخر|مقدم", r.L) and not any(z.verb and f"فاعله «{r.b}»" in z.L for z in s.w):
