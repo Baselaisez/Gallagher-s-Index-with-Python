@@ -13480,8 +13480,9 @@ if (!CHROME) {
     if (p.shaytan !== 'free' || p.arkan !== 'free' || p.yaqzan !== 'barred') throw new Error('فَعْلَان is barred only on evidence of adjectivity: ' + JSON.stringify(p));
     if (p.filastin !== 'barred' || p.abras !== 'barred' || p.tamim !== 'unsure') throw new Error('the foreign name and the أَفْعَل adjective are barred, the rootless تَمِيم is left unsure: ' + JSON.stringify(p));
     // (v348-A) 8 → 9, measured the v333 way: the older shelf still gives 8 (the rows unchanged); the one new row is «الْأَغْلَب» (al-Aghlab al-ʿIjlī, mathal-inda-al-sabah / the proverbs' shelf) — an أَفْعَل proper name, barred by ʿalamiyya + wazn al-fiʿl as MamnuEngine says, the same family as الْأَخْفَش / الْأَعْرَج already listed; the ḍabṭ engine's article-borne name is the gap, not the line
+    // (v373-INT) 9 / 6,320 → 3 / 6,591: the names the lexicon keeps WITH their article (الْمَدَائِن، الْأَغْلَب، الْأَخْفَش …) now reach MamnuEngine — DabtEngine.diptote, switch offAlName373; left: «ثُلَاثَ», and الْأَوْلَى / الْأَقْصَى, whose alif shows no case
     // (v371-T, 2026-12-10) the count pin «≤ 9» is a RATE pin at the measured fraction (rate371): a book that lands raises the count, not the rate
-    if (rate371('MamnuEngine against the ḍabṭ engine on the lexicon', r.dis, r.n, [9, 6320]) || r.n < 3000) throw new Error((rate371.last || '') + ' — the ḍabṭ engine and MamnuEngine should agree on the lexicon: ' + JSON.stringify(r));
+    if (rate371('MamnuEngine against the ḍabṭ engine on the lexicon', r.dis, r.n, [3, 6591]) || r.n < 3000) throw new Error((rate371.last || '') + ' — the ḍabṭ engine and MamnuEngine should agree on the lexicon: ' + JSON.stringify(r));
   });
   await check('wave 100 — «Luqman and His Son», the twelfth original story and the fourth at Level 2: four chapters, sixteen sentences, every token with trilingual i\'rab, free, pending review; the diptote name behind its lam, the vocative بُنَيَّ, the imperatives and prohibitions of defective and hollow verbs, إِذَا with its clause, the dual وَالِدَيْكَ, the five-noun أَبِيهِ, the lam of purpose and the ultimate plural وَصَايَا are tagged; the ḍabṭ engine re-derives its endings', async () => {
     const r = await page.evaluate(() => {
@@ -16423,7 +16424,7 @@ if (!CHROME) {
        (mathal-al-maru-yajizu s6, «كَانَ سَيِّءَ الْخُلُقِ») — the received print writes the hamza on the line after the doubled yāʾ, and a received text is
        not corrected without a witness (none found); the rules would seat it on the yāʾ (سَيِّئَ) — for the hoca. Pinned by word, so a second stays a failure. */
     // (v371-T, 2026-12-10) the count pin «≤ 40» is a RATE pin at the measured fraction (rate371): a book that lands raises the count, not the rate
-    if (A.total < 15000 || A.matn + A.later + A.other + A.unknown !== A.total || A.other !== 1 || J(A.otherEx) !== J(['سَيِّءَ']) || rate371('HamzaEngine: the shelf\'s hamzas no rule seats', A.unknown, A.total, [36, 20114]) || A.matn / A.total < 0.96 || A.later < 400 || A.pool.some(n => n < 20)) throw new Error('the shelf\'s hamzas by the five rules: ' + J(A));
+    if (A.total < 15000 || A.matn + A.later + A.other + A.unknown !== A.total || A.other !== 1 || J(A.otherEx) !== J(['سَيِّءَ']) || rate371('HamzaEngine: the shelf\'s hamzas no rule seats', A.unknown, A.total, [3, 21247]) || A.matn / A.total < 0.96 || A.later < 400 || A.pool.some(n => n < 20)) throw new Error('the shelf\'s hamzas by the five rules: ' + J(A));
     if (r.rules.some(x => x.len < 30 || !x.hz || x.en < 30 || x.tr < 30) || J(r.rules.map(x => x.sen)) !== J(['s1', 's2', 's3', 's4', 's5'])) throw new Error('each rule must stand beside its sentence of chapter 62: ' + J(r.rules));
     if (!r.maq.startsWith('وَرِضَائِهِ|'.normalize('NFC')) || !r.maq.includes('مَعْطُوفٌ مَجْرُورٌ بِالْكَسْرَةِ'.normalize('NFC'))) throw new Error('the Maqāmāt\'s corrected word (10:s7 #3): ' + r.maq);
     if (r.ids !== r.uniq || !r.old || !r.neu || !r.oldStr[0] || !r.oldStr[1] || r.oldStr[0] === r.oldStr[1]) throw new Error('the game catalogue: every id once, gHamza (the hamza of the question) and gKursi (the seat) side by side: ' + J([r.ids, r.uniq, r.old, r.neu, r.oldStr]));
@@ -23870,6 +23871,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
         samai: (() => { try { return (sarfAudit().samai || []).slice().sort(); } catch (e) { return 'ERR ' + e.message; } })() }; });
     const J = JSON.stringify;
     // (v371-A) the imported Siyar spans made into packages (siyar-* of research/story-imports-2026-12-10.json) shelve here too, pinned by «v371-A — …»; this check keeps its four
+    /* (v373-INT) and v373-SRC's four from Ḥayāt al-Ṣaḥāba (hayat-*), pinned by «v373-SRC — …» */ r.akhbar = r.akhbar.filter(id => !/^hayat-/.test(id));
     { const IMP371 = new Set(JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'research', 'story-imports-2026-12-10.json'), 'utf8')).stories.map(s => s.slug)); r.akhbar = r.akhbar.filter(id => !IMP371.has(id)); }
     if (J(r.akhbar) !== J(['muhammad-ibn-zayd-wa-al-umawi', 'siyar-abi-hanifa', 'siyar-al-shaykh-al-mufid', 'siyar-ibn-al-mubarak']) || J(r.shir) !== J(['muallaqat-al-harith', 'muallaqat-amr-ibn-kulthum', 'muallaqat-antara', 'muallaqat-imri-al-qays', 'muallaqat-labid', 'muallaqat-tarafa', 'muallaqat-zuhayr']) || !r.labels) throw new Error('the shelves: ' + J(r));
     if (r.miq[0] !== 81 || r.miq[1] || r.zuh[0] !== 62 || r.zuh[1] || r.ant[0] !== 75 || r.ant[1] || r.lab[0] !== 88 || r.lab[1] || r.tf[0] !== 103 || r.tf[1] || r.amr[0] !== 103 || r.amr[1] || r.har[0] !== 82 || r.har[1]) throw new Error('the poems are not whole or a verse lacks its one hemistich mark: ' + J([r.miq, r.zuh, r.ant, r.lab, r.tf, r.amr, r.har]));   // (v335) ʿAntara's, whole: 75 verses; Labīd's, whole: 88; (v336) Ṭarafa's, whole: 103; (v337) ʿAmr ibn Kulthūm's, whole: 103; al-Ḥārith's, whole: 82
@@ -24095,11 +24097,12 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       o.a25 = map(T, ['دُنْيَا', 'عَصًا', 'سَمَاء', 'كِسَاء', 'قَاضٍ']);
       // A26
       o.a26t = T('كُرْسِيّ'); o.a26n = map(S, ['قَاضِي', 'كُرْسِيّ', 'شَيْء']);
+      { const w0 = SaghirNasab373.off; SaghirNasab373.off = true; try { o.a26off = map(S, ['قَاضِي', 'كُرْسِيّ', 'شَيْء']); o.a33off = map(S, ['مُصْطَفَى', 'طَيّ', 'حَيّ', 'نَبِيّ']); } finally { SaghirNasab373.off = w0; } }
       // A07 — سَنَوِيّ، لُغَوِيّ، شَفَهِيّ (the sources write «لُغَوِيَّه», alaka-ilm-bayan.txt L339); a word the lexicon does not know is refused
       o.a07 = map(S, ['سَنَة', 'لُغَة', 'شَفَة']); o.a07x = S('زُكَة');
       // A33
       o.a33t = map(T, ['سُلْطَان', 'قُرَيْش', 'مُصْطَفَى', 'سَلْمَان', 'سَكْرَان']); o.a33n = map(S, ['مُصْطَفَى', 'طَيّ', 'حَيّ', 'نَبِيّ']);
-      o.nullOnRefusal = IsmEngine.tasgir('اِبْن') === null && IsmEngine.nisba('قَاضٍ') === null;
+      o.nullOnRefusal = IsmEngine.tasgir('اِبْن') === null && IsmEngine.nisba('زُكَة') === null && (() => { const w0 = SaghirNasab373.off; SaghirNasab373.off = true; try { return IsmEngine.nisba('قَاضٍ') === null; } finally { SaghirNasab373.off = w0; } })();   /* (v373-INT) قَاضٍ is answered now (A26 above) */
       o.mughni = IsmEngine.mughniAudit();
       // A27 — the dual and the plurals
       const D = w => { const d = IsmEngine.dual(w); return d ? N(d.raf) : null; }, F = w => { const j = IsmEngine.jamSalim(w); return j ? (j.fem.refuse ? 'REFUSE' : N(j.fem.raf)) : null; }, M = w => { const j = IsmEngine.jamSalim(w); return j && j.masc ? N(j.masc.raf) : 'REFUSE'; };
@@ -24114,7 +24117,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       o.bad = ['صَحْرَاء', 'حَمْرَاء', 'بِنْت', 'أَب', 'دَلْو', 'ظَبْي', 'كُبْرَى', 'كِتَاب', 'رَجُل', 'قَاضٍ', 'عَصًا', 'سجد', 'حمر', 'عور', 'اِبْن', 'مَاء', 'ء', 'x'].filter(w => BAD.test(P(w)));
       const pk = P('كِتَاب'); o.kitab = [/recites it: كُتُب/.test(pk), /✗/.test(pk)].join(' ');
       const ph = P('حمر'); o.hamra = [/Quality: أَحْمَرُ/.test(ph), /Superlative/.test(ph), /حَمْرَاءُ/.test(ph)].join(' ');
-      const pq = P('قَاضٍ'); o.qadi = [/قُوَيْضٍ/.test(pq), /أَقْضَى/.test(pq), /✗ مَنْقُوصٌ/.test(pq)].join(' ');
+      const pq = P('قَاضٍ'); o.qadi = [/قُوَيْضٍ/.test(pq), /أَقْضَى/.test(pq), /قَاضَوِيّ/.test(pq.normalize('NFC')) && !/✗ مَنْقُوصٌ/.test(pq)].join(' ');   /* (v373-INT) the manqūṣ is answered, both ways (A26) */
       const ps = P('سجد'); o.sajada = /time\/place: مَسْجِد/.test(ps);
       conjState.ism = 'كِتَاب'; conjState.lab = 'sarf'; document.getElementById('scrim').click();
       return o;
@@ -24123,9 +24126,11 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     T(J(r.a09) === J({ 'دَار': 'دُوَيْرَة', 'نَار': 'نُوَيْرَة', 'يَد': 'يُدَيَّة', 'حَرْب': 'حُرَيْب', 'شَمْس': 'شُمَيْسَة', 'عَيْن': 'عُيَيْنَة' }), 'A09: ' + J(r.a09));
     T(J(r.a08) === J({ 'مِيزَان': 'مُوَيْزِين', 'دِينَار': 'REFUSE', 'مَاء': 'REFUSE', 'اِبْن': 'REFUSE', 'اِسْم': 'REFUSE', 'أُخْت': 'REFUSE', 'بِنْت': 'REFUSE' }), 'A08: ' + J(r.a08));
     T(J(r.a25) === J({ 'دُنْيَا': 'دُنَيَّا', 'عَصًا': 'عُصَيَّة', 'سَمَاء': 'REFUSE', 'كِسَاء': 'REFUSE', 'قَاضٍ': 'قُوَيْضٍ' }), 'A25: ' + J(r.a25));
-    T(r.a26t === 'REFUSE' && J(r.a26n) === J({ 'قَاضِي': 'REFUSE', 'كُرْسِيّ': 'REFUSE', 'شَيْء': 'شيئِيّ' }), 'A26: ' + r.a26t + ' ' + J(r.a26n));
+    /* (v373-INT) v333 refused the two because the shelf's book gave no rule; Ibn ʿAqīl's chapter does (l. 9506: the manqūṣ's fourth yāʾ dropped «قاضي» or turned to wāw «قاضوى»; l. 9491 «كياء الكرسى … وجب حذفها»: a yāʾ
+       doubled after more than two letters gives way to the nisba's own — كُرْسِيّ → كُرْسِيّ), and v373-RULE's SaghirNasab373 builds them; with it switched off IsmEngine still refuses, as before */
+    T(r.a26t === 'REFUSE' && J(r.a26off) === J({ 'قَاضِي': 'REFUSE', 'كُرْسِيّ': 'REFUSE', 'شَيْء': 'شيئِيّ' }) && J(r.a26n) === J({ 'قَاضِي': 'قَاضِيّ|قَاضَوِيّ', 'كُرْسِيّ': 'كُرْسِيّ', 'شَيْء': 'شيئِيّ' }), 'A26: ' + r.a26t + ' ' + J(r.a26n) + ' off ' + J(r.a26off));
     T(J(r.a07) === J({ 'سَنَة': 'سَنَوِيّ', 'لُغَة': 'لُغَوِيّ', 'شَفَة': 'شَفَهِيّ' }) && r.a07x === 'REFUSE', 'A07: ' + J(r.a07) + ' ' + r.a07x);
-    T(J(r.a33t) === J({ 'سُلْطَان': 'سُلَيْطِين', 'قُرَيْش': 'REFUSE', 'مُصْطَفَى': 'REFUSE', 'سَلْمَان': 'سُلَيْمَان', 'سَكْرَان': 'سُكَيْرَان' }) && J(r.a33n) === J({ 'مُصْطَفَى': 'REFUSE', 'طَيّ': 'طَيَوِيّ|طَوَوِيّ', 'حَيّ': 'حَيَوِيّ', 'نَبِيّ': 'نَبَوِيّ' }), 'A33: ' + J(r.a33t) + ' ' + J(r.a33n));
+    T(J(r.a33t) === J({ 'سُلْطَان': 'سُلَيْطِين', 'قُرَيْش': 'REFUSE', 'مُصْطَفَى': 'REFUSE', 'سَلْمَان': 'سُلَيْمَان', 'سَكْرَان': 'سُكَيْرَان' }) && J(r.a33off) === J({ 'مُصْطَفَى': 'REFUSE', 'طَيّ': 'طَيَوِيّ|طَوَوِيّ', 'حَيّ': 'حَيَوِيّ', 'نَبِيّ': 'نَبَوِيّ' }) && J(r.a33n) === J({ 'مُصْطَفَى': 'مُصْطَفِيّ', 'طَيّ': 'طَوَوِيّ', 'حَيّ': 'حَيَوِيّ', 'نَبِيّ': 'نَبَوِيّ' }), 'A33: ' + J(r.a33t) + ' ' + J(r.a33n) + ' off ' + J(r.a33off));   /* (v373-INT) as A26: SaghirNasab373 has the chapter's rule — «وَالْأَلِفَ الْجَائِزَ أَرْبَعًا أَزِلْ» (the alif past the fourth letter falls), «وَنَحْوُ حَيٍّ فَتْحُ ثَانِيهِ يَجِبْ، وَارْدُدْهُ وَاوًا إِنْ يَكُنْ عَنْهُ قُلِبْ» (طَيّ, from ط و ي) — Ibn ʿAqīl p. 1161, 1164 */
     T(r.nullOnRefusal && r.mughni.n === 53 && !r.mughni.bad.length, 'the notes\' 53 examples stand: ' + J(r.mughni.bad));
     T(J(r.dual) === J({ 'أَب': 'أَبَوَانِ', 'أَخ': 'أَخَوَانِ', 'صَحْرَاء': 'صَحْرَاوَانِ', 'يَد': 'يَدَانِ' }) && J(r.fem) === J({ 'صَحْرَاء': 'صَحْرَاوَاتٌ', 'حَمْرَاء': 'حَمْرَاوَاتٌ', 'بِنْت': 'REFUSE', 'أَب': 'REFUSE', 'رَجُل': 'REFUSE', 'كِتَاب': 'REFUSE', 'مَدْرَسَة': 'مَدْرَسَاتٌ' }) && J(r.masc) === J({ 'مَسْجِد': 'REFUSE', 'مُعَلِّم': 'مُعَلِّمُونَ' }), 'A27: ' + J(r.dual) + J(r.fem) + J(r.masc));
     T(r.zm === 'مَسْجِد مَطْلِع مَشْرِق مَكْتَب' && r.zmWhy, 'A28: ' + r.zm);
@@ -27123,6 +27128,14 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       o.nun = [ln('أَنْ يَكُونَ زَيْدٌ', 1), ln('فَرَأَتْ أَنْ تَسْتَعِينَ فِي ذٰلِكَ', 2), ln('هُمْ يَكُونُونَ', 1), sw(Nahw342Engine, 'offNun373', () => ln('أَنْ يَكُونَ زَيْدٌ', 1))].map(x => /بِالْحُرُوفِ/.test(x) ? 'huruf' : /ثُبُوتُ النُّونِ/.test(x) ? 'thubut' : /نَصْبِهِ الْفَتْحَةُ/.test(x) ? 'fatha' : x);
       const CO = 'تَزُورُ ابْنَ عَمِّهَا وَرَقَةَ بْنَ نَوْفَلٍ', dc = t => dec(t).slice(-3, -1).join(' '); o.cousin = [dc(CO), dc('جَاءَ ابْنُ عَمِّهَا وَرَقَةُ بْنُ نَوْفَلٍ'), sw(J, 'offCousin373', () => dc(CO))];
       const HT = t => HadhfEngine.table(t).items.map(x => x.seat).join(','); o.kadha = [HT('كَذَا فِي الْكَنْزِ'), HT('كَذَا فِي الْكِتَابِ جَاءَ زَيْدٌ')];
+      const cl = (s, i) => { const c = CaseEngine.claim(SentenceAnalyzer.analyze(s), i); return c ? c.k : ''; };   // the third round
+      o.nr = [cl('أَنْ تَسْتَعِينَ فِي ذٰلِكَ', 1), cl('أَنْتِ تَسْتَعِينِينَ بِزَيْدٍ', 1), sw(CaseEngine, 'offNun373', () => cl('أَنْ تَسْتَعِينَ فِي ذٰلِكَ', 1))];
+      o.ikh = [dec('إِنَّا أَهْل الْبَيْتِ لَا نَقْبَل')[1], dec('نَحْنُ مَعَاشِر الْأَنْبِيَاءِ لَا نُورَث')[1], dec('نَحْنُ أَهْل الْبَيْتِ')[1], dec('نَحْنُ أَهْلُ الْبَيْتِ لَا نَقْبَل')[1], sw(J, 'offIkhtisas373', () => dec('نَحْنُ مَعَاشِر الْأَنْبِيَاءِ لَا نُورَث')[1])];
+      o.ma = [['كَلَّا وَاللهِ مَا يُخْزِيكَ اللهُ أَبَدًا', 2], ['عَلَّمَ الْإِنْسَانَ مَا لَمْ يَعْلَمْ', 2], ['فَمَا يُجْلِسُكُمْ؟', 0], ['فَمَا يَجْلِسُ زَيْدٌ.', 0]].map(([s, i]) => { const f = () => (WujuhEngine.read(WujuhEngine.rows(s), i) || {}).face; return f() + '|' + sw(WujuhEngine, 'offInt373', f); });
+      const dp = (w, r, p) => !!J.diptote(w, w, r, p); o.dip = [dp('الْمَدَائِن', 'م د ن', true), dp('الْكِتَاب', 'ك ت ب', false), sw(J, 'offAlName373', () => dp('الْمَدَائِن', 'م د ن', true))]; o.ak = [dec('وَأَكْرَمَهُ اللهُ')[0], sw(J, 'offAkram373', () => dec('وَأَكْرَمَهُ اللهُ')[0])];
+      const hz = w => ((HamzaEngine.analyse(w, {}) || {}).hamzas || []).map(x => x.verdict).join(','); o.hz = [hz('ائْتَلَفَ'), hz('هٰؤُلَاءِ'), sw(HamzaEngine, 'off373', () => hz('ائْتَلَفَ'))];
+      o.mud = [ln('نَحْوُ يَزِيدَ وَيَشْكُرَ', 2), ln('لَا تَأْكُلِ السَّمَكَ وَتَشْرَبَ اللَّبَنَ', 3)].map(x => /مُضْمَرَةٍ/.test(x));
+      const vw = s => J.vowel(s).words.map(w => w.out || w.w).join(' '); o.dbl = [vw('ذلك وبلوناهم'), vw('حضر معلموهم'), sw(SentenceAnalyzer, 'offTwo373', () => vw('ذلك وبلوناهم'))].map(x => x.normalize('NFC'));
       const iv = InnaEngine.verdict(InnaEngine.rows('مَا يُؤَكِّدُ أَنَّهُ الرَّجُلُ الْمُوَفَّقُ'), 2); o.inna = iv && iv.hamza + '/' + iv.seat;
       return o; });
     const J = JSON.stringify, N = x => String(x).normalize('NFC'), bad = [];
@@ -27140,6 +27153,14 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (J(r.nun) !== J(['fatha', 'fatha', 'thubut', 'huruf'])) bad.push('the root\'s nūn: ' + J(r.nun));
     if (r.cousin[0] !== 'badal/nasb nat/nasb' || r.cousin[1] !== 'badal/raf nat/raf' || r.cousin[2] === r.cousin[0]) bad.push('the cousin\'s name: ' + J(r.cousin));
     if (J(r.kadha) !== J(['mubtadaWasf', ''])) bad.push('«كَذَا فِي»: ' + J(r.kadha));
+    if (J(r.nr) !== J(['nasb', 'raf', 'raf'])) bad.push('«تَسْتَعِينَ» after أَنْ (its nūn is the root\'s): ' + J(r.nr));
+    if (J(r.ikh) !== J(['maful/nasb', 'maful/nasb', 'khabar/raf', 'khabar/raf', 'khabar/raf'])) bad.push('al-ikhtiṣāṣ (Ibn ʿAqīl l. 8340): ' + J(r.ikh));
+    if (J(r.ma) !== J(['nafiya|mawsula', 'mawsula|zarfiyya', 'istifham|nafiya', 'nafiya|nafiya'])) bad.push('three frames of «مَا»: ' + J(r.ma));
+    if (J(r.dip) !== J([true, false, false])) bad.push('the name kept with its article: ' + J(r.dip));
+    if (r.ak[0] !== 'mazi/cell' || r.ak[1] === r.ak[0]) bad.push('«وَأَكْرَمَهُ اللهُ»: ' + J(r.ak));
+    if (J(r.hz) !== J(['matn', 'matn,matn', 'unknown'])) bad.push('the hamza after the waṣl and after the dagger alif: ' + J(r.hz));
+    if (!/ وَبَلَوْنَاهُمْ$/.test(r.dbl[0]) || !/مُوهُمْ$/.test(r.dbl[1]) || r.dbl[2] === r.dbl[0]) bad.push('two pronouns in a row are a verb\'s («وَبَلَوْنَاهُمْ»), a noun is annexed once: ' + J(r.dbl));
+    if (J(r.mud) !== J([false, true])) bad.push('«نَحْوُ يَزِيدَ وَيَشْكُرَ» is no maʿiyya: ' + J(r.mud));
     if (!/^fath\//.test(r.inna || '')) bad.push('«يُؤَكِّدُ أَنَّهُ»: ' + r.inna);
     if (bad.length) throw new Error(bad.join(' | '));
   });
