@@ -3647,7 +3647,8 @@ body:not(.lib-mode) header.app::before { opacity: .22; }
 @media (max-width: 860px) { #story > .chapter-head + .sentence { margin-top: var(--s2); }
   .you368 ~ .lc368 { display: none; }
   #story.rows368 .today-card { margin-top: var(--s2); }
-  #story.rows368 .today-card .tc-hl, #story.rows368 .today-card .tc-goal { white-space: normal; line-height: 1.3; }
+  #story.rows368 .today-card .tc-hl .tc-n { display: none; }   /* the steps themselves show it when the card is opened; the row's height must not depend on the button's words */
+  #story.rows368 .today-card .tc-goal { white-space: normal; line-height: 1.3; min-height: 2.6em; }
   #story.rows368 .today-card .tc-go { padding-inline: var(--s3); } }
 @media (min-width: 861px) { #story > .today-card { margin-top: var(--s3); } }
 
