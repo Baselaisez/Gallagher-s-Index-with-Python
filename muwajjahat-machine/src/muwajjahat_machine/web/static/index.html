@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muwajjahāt / Müveccehât Makinesi v2.0 — Kemâl-i Kalite &amp; Canlı Stüdyo</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-title">
+        <span class="ar-title" dir="rtl">آلة الموجهات والبرهان الكامل</span>
+        <span class="sep">·</span>
+        <span data-i18n="app_title">Müveccehât ve Kıyâs Makinesi v2.0</span>
+      </div>
+      <div class="brand-sub" data-i18n="app_sub">
+        6 Kaynak · Umûr-ı Âmme · Ctrl+K Arama · Yazma/Gece · Muzmar/Temsîl/Hasriyye · Risâle · 43.200 Çevrimdışı Paket
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <div class="lang-switch" role="group" aria-label="Language Switcher">
+        <button class="lang-btn active" id="lang-tr" data-lang="tr">🇹🇷 Türkçe</button>
+        <button class="lang-btn" id="lang-en" data-lang="en">🇬🇧 English</button>
+        <button class="lang-btn" id="cmd-open-btn" title="Ctrl+K">🔍 Ara (Ctrl+K)</button>
+        <button class="lang-btn" id="theme-toggle-btn">📜 Yazma</button>
+        <button class="lang-btn" id="jump-dl-btn" data-i18n="btn_jump_dl">⬇ Makineyi İndir</button>
+      </div>
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="qiyas" data-i18n="tab_qiyas">Kıyâs Kurucu</button>
+        <button class="tab-btn" data-tab="heatmap" data-i18n="tab_heatmap">15×15 Muhtelitât</button>
+        <button class="tab-btn" data-tab="immediate" data-i18n="tab_immediate">Tenâkuz ve Aks</button>
+        <button class="tab-btn" data-tab="shartiyyat" data-i18n="tab_shartiyyat">Şartıyyât ve İstisnâî</button>
+        <button class="tab-btn" data-tab="chain" data-i18n="tab_chain">Kıyâs-ı Mürekkeb</button>
+        <button class="tab-btn" data-tab="schools" data-i18n="tab_schools">Mezhebler &amp; PCA</button>
+        <button class="tab-btn" data-tab="ml" data-i18n="tab_ml">ML &amp; MLP Analizi</button>
+        <button class="tab-btn" data-tab="parser" data-i18n="tab_parser">Metin Çözücü &amp; Burhân</button>
+        <button class="tab-btn" data-tab="lattice" data-i18n="tab_lattice">Cihet İstilsâm Ağı</button>
+        <button class="tab-btn" data-tab="audit" data-i18n="tab_audit">Müstakil Denetim</button>
+        <button class="tab-btn" data-tab="tasavvurat" data-i18n="tab_tasavvurat">Tasavvurât &amp; İmtihân</button>
+        <button class="tab-btn" data-tab="study" data-i18n="tab_study">Ders Yolu</button>
+        <button class="tab-btn" data-tab="critique" data-i18n="tab_critique">Kelâm &amp; Modern Felsefe</button>
+        <button class="tab-btn" data-tab="umur" data-i18n="tab_umur">Umûr-ı Âmme</button>
+        <button class="tab-btn" data-tab="ask" data-i18n="tab_ask">Üç Kitapta Ara</button>
+        <button class="tab-btn" data-tab="munazara" data-i18n="tab_munazara">Münâzara &amp; Kaynak Arama</button>
+        <button class="tab-btn" data-tab="classical" data-i18n="tab_classical">Tehzîb, Mugâlata &amp; Sözlük</button>
+        <button class="tab-btn" data-tab="zabt" data-i18n="tab_zabt">Zabt Vecihleri</button>
+        <button class="tab-btn" data-tab="sahaif" data-i18n="tab_sahaif">Sahâif, Risâleler &amp; İndir</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: QIYAS BUILDER -->
+    <section id="tab-qiyas" class="tab-panel active">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Construct Modal Syllogism <span class="muted">(القياس الاقتراني الحملي)</span></h2>
+
+          <div class="grid-2-tight form-row">
+            <div>
+              <label for="q-school">School <span class="muted">(المذهب / Mezheb)</span></label>
+              <select id="q-school"></select>
+            </div>
+            <div>
+              <label for="q-figure">Figure <span class="muted">(الشكل / Şekl)</span></label>
+              <select id="q-figure"></select>
+            </div>
+          </div>
+
+          <div class="terms-row">
+            <div>
+              <label for="q-subj">Minor Term S <span class="muted">(الأصغر)</span></label>
+              <input id="q-subj" type="text" value="İnsan" />
+            </div>
+            <div>
+              <label for="q-mid">Middle Term M <span class="muted">(الأوسط)</span></label>
+              <input id="q-mid" type="text" value="Kâtib" />
+            </div>
+            <div>
+              <label for="q-pred">Major Term P <span class="muted">(الأكبر)</span></label>
+              <input id="q-pred" type="text" value="Müteharrikü'l-esâbi‘" />
+            </div>
+          </div>
+
+          <div class="premise-box">
+            <h3>Minor Premise <span class="muted">(الصغرى / Suğrâ)</span> <span id="q-minor-order" class="badge"></span></h3>
+            <div class="grid-2-tight">
+              <select id="q-minor-form"></select>
+              <select id="q-minor-mod"></select>
+            </div>
+          </div>
+
+          <div class="premise-box">
+            <h3>Major Premise <span class="muted">(الكبرى / Kübrâ)</span> <span id="q-major-order" class="badge"></span></h3>
+            <div class="grid-2-tight">
+              <select id="q-major-form"></select>
+              <select id="q-major-mod"></select>
+            </div>
+          </div>
+
+          <div class="options-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="q-repairs" checked />
+              Suggest minimal 1-edit repairs if sterile (الإصلاح)
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="q-counterexample" checked />
+              Find semantic countermodel if sterile (التخلف)
+            </label>
+          </div>
+
+          <div class="controls-inline">
+            <button id="q-eval-btn" class="primary-btn" data-i18n="btn_eval">Evaluate Qiyās</button>
+            <button id="q-reduce-btn" class="repair-btn" data-i18n="btn_reduce">Şekl 1'e İrcâ &amp; 3 Mezheb</button>
+            <button id="q-dossier-btn" class="repair-btn" data-i18n="btn_dossier">Akademik Rapor (.html)</button>
+            <button id="q-venn-btn" class="repair-btn" data-i18n="btn_venn">Venn Diyagramı</button>
+            <button id="q-countermodel-btn" class="repair-btn" data-i18n="btn_countermodel">Karşı-Örnek Dünyası (Kripke SVG)</button>
+            <button id="q-ml-explain-btn" class="repair-btn" data-i18n="btn_ml_explain">ML Decision Path</button>
+            <button id="q-bridge-btn" class="repair-btn" data-i18n="btn_bridge">Modern Modal (□/◇)</button>
+            <button id="q-iftirad-btn" class="repair-btn" data-i18n="btn_iftirad">Iftirāḍ (Ecthesis)</button>
+            <button id="q-khulf-btn" class="repair-btn" data-i18n="btn_khulf">Formal Khulf Proof</button>
+            <button id="q-tex-btn" class="repair-btn" data-i18n="btn_tex">Export LaTeX</button>
+            <button id="q-md-btn" class="repair-btn" data-i18n="btn_md">Export Markdown</button>
+          </div>
+        </div>
+
+        <div class="card" id="q-result-card">
+          <h2>Syllogistic Verdict, Repairs &amp; Proof <span class="muted">(النتيجة والبرهان)</span></h2>
+          <div id="q-result-body" class="result-placeholder">
+            Select a school, figure, forms, and modalities, then click <strong>Evaluate Qiyās</strong>.
+          </div>
+          <div id="q-extra-output"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 15x15 HEATMAP -->
+    <section id="tab-heatmap" class="tab-panel">
+      <div class="card">
+        <div class="heatmap-controls">
+          <h2>15×15 Mukhtaliṭāt Matrix <span class="muted">(جدول المختلطات — 225 Modal Pairs)</span></h2>
+          <div class="controls-inline">
+            <select id="hm-school"></select>
+            <select id="hm-figure"></select>
+            <select id="hm-minor-form"></select>
+            <select id="hm-major-form"></select>
+            <button id="hm-load-btn" class="primary-btn">Render 15×15 Matrix</button>
+          </div>
+        </div>
+        <div id="hm-summary" class="hm-summary"></div>
+        <div class="hm-wrap">
+          <div id="hm-grid" class="hm-grid"></div>
+        </div>
+        <div id="hm-inspector" class="hm-inspector">Click any cell in the 15×15 matrix to inspect its exact conclusion, proof method, or fallacy code.</div>
+      </div>
+    </section>
+
+    <!-- TAB 3: IMMEDIATE INFERENCE LAB -->
+    <section id="tab-immediate" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Source Proposition <span class="muted">(القضية الموجهة)</span></h2>
+          <div class="terms-row">
+            <div>
+              <label for="im-subj">Subject S <span class="muted">(الموضوع)</span></label>
+              <input id="im-subj" type="text" value="Kâtib" />
+            </div>
+            <div>
+              <label for="im-pred">Predicate P <span class="muted">(المحمول)</span></label>
+              <input id="im-pred" type="text" value="Müteharrik" />
+            </div>
+          </div>
+          <div class="grid-2-tight" style="margin-top: 12px;">
+            <div>
+              <label for="im-form">Form <span class="muted">(الكم والكيف)</span></label>
+              <select id="im-form"></select>
+            </div>
+            <div>
+              <label for="im-mod">Modality <span class="muted">(الجهة)</span></label>
+              <select id="im-mod"></select>
+            </div>
+          </div>
+          <div id="im-mod-def" class="mod-definition"></div>
+          <button id="im-run-btn" class="primary-btn" style="margin-top: 14px;">Compute Tanāquḍ, ʿAks Mustawī &amp; ʿAks al-Naqīḍ</button>
+        </div>
+
+        <div class="card">
+          <h2>Immediate Inference Outputs <span class="muted">(الأحكام المباشرة للقضايا)</span></h2>
+          <div id="im-result-body" class="result-placeholder">
+            Choose a proposition and click Compute.
+          </div>
+          <div id="im-square-svg" class="art-svg-stage" style="margin-top:14px;"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <h2><span data-i18n="vh_title">Vahdet-i Semâniye (8 Tenâkuz Şartı &amp; Paradoks Çözücü)</span> <span class="muted">(الوحدات الثماني للتناقض)</span></h2>
+        <div class="controls-inline" style="gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <select id="vh-preset" style="flex:1;min-width:260px;"></select>
+          <button id="vh-run-btn" class="primary-btn">8 Vahdeti Denetle</button>
+        </div>
+        <div class="grid-2">
+          <div class="premise-box">
+            <strong>1. Kaziyye</strong>
+            <input id="vh-t1" type="text" style="margin-top:6px;" value="Şarap küp içinde (bil-kuvve) sarhoş edicidir" />
+            <div class="grid-2-tight" style="margin-top:6px;">
+              <div><label>Zamân</label><input id="vh-time1" type="text" value="Şimdi" /></div>
+              <div><label>Mekân</label><input id="vh-place1" type="text" value="Küp" /></div>
+              <div><label>Kuvve/Fiil</label><input id="vh-pot1" type="text" value="Bil-kuvve" /></div>
+              <div><label>Şart</label><input id="vh-cond1" type="text" value="Şartsız" /></div>
+              <div><label>Küll/Cüz’</label><input id="vh-part1" type="text" value="Küll" /></div>
+              <div><label>İzâfet</label><input id="vh-rel1" type="text" value="Mutlak" /></div>
+            </div>
+          </div>
+          <div class="premise-box">
+            <strong>2. Kaziyye</strong>
+            <input id="vh-t2" type="text" style="margin-top:6px;" value="Şarap küp içinde (bil-fiil) sarhoş edici değildir" />
+            <div class="grid-2-tight" style="margin-top:6px;">
+              <div><label>Zamân</label><input id="vh-time2" type="text" value="Şimdi" /></div>
+              <div><label>Mekân</label><input id="vh-place2" type="text" value="Küp" /></div>
+              <div><label>Kuvve/Fiil</label><input id="vh-pot2" type="text" value="Bil-fiil" /></div>
+              <div><label>Şart</label><input id="vh-cond2" type="text" value="Şartsız" /></div>
+              <div><label>Küll/Cüz’</label><input id="vh-part2" type="text" value="Küll" /></div>
+              <div><label>İzâfet</label><input id="vh-rel2" type="text" value="Mutlak" /></div>
+            </div>
+          </div>
+        </div>
+        <div id="vh-out" class="trilingual-box" style="margin-top:10px;">Bir misâl seçin veya vahdet alanlarını düzenleyip 8 Vahdeti Denetle'ye tıklayın.</div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SHARTIYYAT & ISTITHNAI LAB -->
+    <section id="tab-shartiyyat" class="tab-panel">
+      <div class="grid-3">
+        <div class="card">
+          <h2>Qiyās Istithnāʾī <span class="muted">(القياس الاستثنائي)</span></h2>
+          <div class="form-row">
+            <label for="st-mode">Mode</label>
+            <select id="st-mode">
+              <option value="conditional">Conditional (Muttaṣila — MP / MT)</option>
+              <option value="disjunctive">Disjunctive (Munfaṣila — Ḥaqīqiyya / Māniʿat)</option>
+            </select>
+          </div>
+          <div id="st-cond-fields">
+            <label>Antecedent (المقدم)</label>
+            <input id="st-ant" type="text" value="Güneş doğmuştur" />
+            <label style="margin-top:8px;">Consequent (التالي)</label>
+            <input id="st-cons" type="text" value="Gündüz mevcuttur" />
+            <label style="margin-top:8px;">Istithnāʾ Action</label>
+            <select id="st-action">
+              <option value="assert_antecedent">Assert Antecedent (وضع المقدم — MP)</option>
+              <option value="deny_consequent">Deny Consequent (رفع التالي — MT)</option>
+              <option value="assert_consequent">Assert Consequent (وضع التالي — Fallacy)</option>
+              <option value="deny_antecedent">Deny Antecedent (رفع المقدم — Fallacy)</option>
+            </select>
+          </div>
+          <div id="st-disj-fields" style="display:none;">
+            <label>Disjunction Type</label>
+            <select id="st-disj-type">
+              <option value="haqiqiyya">Ḥaqīqiyya (Exclusive &amp; Exhaustive)</option>
+              <option value="maniat_al_jam">Māniʿat al-Jamʿ (Cannot both be true)</option>
+              <option value="maniat_al_khuluww">Māniʿat al-Khuluww (Cannot both be false)</option>
+            </select>
+            <label style="margin-top:8px;">Branches (comma-separated)</label>
+            <input id="st-branches" type="text" value="Cevher, Araz" />
+            <div class="grid-2-tight" style="margin-top:8px;">
+              <div><label>Branch Index (0..n-1)</label><input id="st-bidx" type="text" value="0" /></div>
+              <div>
+                <label>Istithnāʾ</label>
+                <select id="st-bassert"><option value="true">Assert (إثبات العين)</option><option value="false">Deny (رفع العين)</option></select>
+              </div>
+            </div>
+          </div>
+          <button id="st-run-btn" class="primary-btn" style="margin-top:14px;">Evaluate Istithnāʾī</button>
+          <div id="st-result" class="trilingual-box" style="margin-top:12px;">Click Evaluate to see Istithnāʾī result.</div>
+        </div>
+
+        <div class="card">
+          <h2>Iqtirānī Muttaṣilatayn <span class="muted">(الاقترانيات الشرطية)</span></h2>
+          <label>Figure (1–4; Fig. 4 restricted to 5 moods)</label>
+          <select id="iq-fig">
+            <option value="1">Figure 1</option><option value="2">Figure 2</option>
+            <option value="3">Figure 3</option><option value="4">Figure 4</option>
+          </select>
+          <div class="premise-box" style="margin-top:10px;">
+            <strong>Minor Conditional</strong>
+            <div class="grid-2-tight">
+              <select id="iq-mf"><option value="A">A</option><option value="E">E</option><option value="I">I</option><option value="O">O</option></select>
+              <select id="iq-mr"><option value="luzumiyya">Luzūmiyya</option><option value="ittifaqiyya">Ittifāqiyya</option></select>
+            </div>
+            <input id="iq-ma" type="text" value="Güneş doğmuştur" style="margin-top:6px;" />
+            <input id="iq-mc" type="text" value="Gündüz mevcuttur" style="margin-top:6px;" />
+          </div>
+          <div class="premise-box">
+            <strong>Major Conditional</strong>
+            <div class="grid-2-tight">
+              <select id="iq-mjf"><option value="A">A</option><option value="E">E</option><option value="I">I</option><option value="O">O</option></select>
+              <select id="iq-mjr"><option value="luzumiyya">Luzūmiyya</option><option value="ittifaqiyya">Ittifāqiyya</option></select>
+            </div>
+            <input id="iq-mja" type="text" value="Gündüz mevcuttur" style="margin-top:6px;" />
+            <input id="iq-mjc" type="text" value="Yeryüzü aydınlıktır" style="margin-top:6px;" />
+          </div>
+          <button id="iq-run-btn" class="primary-btn">Evaluate Muttaṣilatayn</button>
+          <div id="iq-result" class="trilingual-box" style="margin-top:12px;">Click Evaluate.</div>
+        </div>
+
+        <div class="card">
+          <h2>Kıyâs-ı Mukassem <span class="muted">(قياس المقسم — p. 586)</span></h2>
+          <label>Subject (الموضوع)</label>
+          <input id="mk-subj" type="text" value="Âlem" />
+          <label style="margin-top:8px;">Disjunction Type</label>
+          <select id="mk-type">
+            <option value="maniat_al_khuluww">Māniʿat al-Khuluww</option>
+            <option value="haqiqiyya">Ḥaqīqiyya</option>
+            <option value="maniat_al_jam">Māniʿat al-Jamʿ (Sterile test)</option>
+          </select>
+          <label style="margin-top:8px;">Branches (comma-separated)</label>
+          <input id="mk-branches" type="text" value="Cevher, Araz" />
+          <label style="margin-top:8px;">Branch Modalities (comma-separated IDs)</label>
+          <input id="mk-mods" type="text" value="daruriyya_mutlaqa, mashruta_amma" />
+          <div class="grid-2-tight" style="margin-top:8px;">
+            <div><label>Shared Predicate</label><input id="mk-pred" type="text" value="Hâdis" /></div>
+            <div><label>Universal Form</label><select id="mk-form"><option value="A">A</option><option value="E">E</option></select></div>
+          </div>
+          <button id="mk-run-btn" class="primary-btn" style="margin-top:14px;">Evaluate Kıyâs-ı Mukassem</button>
+          <div id="mk-result" class="trilingual-box" style="margin-top:12px;">Click Evaluate.</div>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top:16px;">
+        <div class="card">
+          <h2>Munfasılateyn İktirânı <span class="muted">(قياس المنفصلتين — s. 575)</span></h2>
+          <label>1. Munfasıla Cüzleri (virgülle)</label>
+          <input id="mf-b1" type="text" value="Sayı Çifttir, Sayı Tektir" />
+          <select id="mf-t1" style="margin-top:6px;">
+            <option value="haqiqiyya">Hakîkıyye</option>
+            <option value="maniat_al_khuluww">Mâni‘atü'l-Hulüv</option>
+            <option value="maniat_al_jam">Mâni‘atü'l-Cem‘</option>
+          </select>
+          <label style="margin-top:8px;">2. Munfasıla Cüzleri (virgülle; menfî için "not ...")</label>
+          <input id="mf-b2" type="text" value="not Sayı Tektir, Sayı Asaldır" />
+          <select id="mf-t2" style="margin-top:6px;">
+            <option value="maniat_al_khuluww">Mâni‘atü'l-Hulüv</option>
+            <option value="haqiqiyya">Hakîkıyye</option>
+            <option value="maniat_al_jam">Mâni‘atü'l-Cem‘</option>
+          </select>
+          <button id="mf-run-btn" class="primary-btn" style="margin-top:12px;">Munfasılateyni Değerlendir</button>
+          <div id="mf-result" class="trilingual-box" style="margin-top:10px;">İki munfasıla cüzünü ortak terimle birleştirin.</div>
+        </div>
+
+        <div class="card">
+          <h2>Muttasıla + Munfaṣıla <span class="muted">(المختلط — s. 582)</span></h2>
+          <label>Muttasıla Mukaddem → Tâlî</label>
+          <div class="grid-2-tight">
+            <input id="mx-ant" type="text" value="Bu Cisim İnsandır" />
+            <input id="mx-cons" type="text" value="Bu Cisim Canlıdır" />
+          </div>
+          <label style="margin-top:8px;">Munfasıla Cüzleri (virgülle)</label>
+          <input id="mx-branches" type="text" value="Bu Cisim Canlıdır, Bu Cisim Taştır" />
+          <select id="mx-type" style="margin-top:6px;">
+            <option value="maniat_al_jam">Mâni‘atü'l-Cem‘</option>
+            <option value="haqiqiyya">Hakîkıyye</option>
+            <option value="maniat_al_khuluww">Mâni‘atü'l-Hulüv</option>
+          </select>
+          <button id="mx-run-btn" class="primary-btn" style="margin-top:12px;">Muhtelit Şartıyyeyi Çöz</button>
+          <div id="mx-result" class="trilingual-box" style="margin-top:10px;">Muttasıla tâlîsini munfasıla cüzüyle birleştirir.</div>
+        </div>
+
+        <div class="card">
+          <h2>Şartıyye Tenâkuz, Aks &amp; Aks-i Nakîz <span class="muted">(s. 435, 551)</span></h2>
+          <div class="grid-2-tight">
+            <input id="si-ant" type="text" value="Güneş doğmuştur" />
+            <input id="si-cons" type="text" value="Gündüz mevcuttur" />
+          </div>
+          <div class="grid-2-tight" style="margin-top:8px;">
+            <select id="si-form"><option value="A">A</option><option value="E">E</option><option value="I">I</option><option value="O">O</option></select>
+            <select id="si-rel"><option value="luzumiyya">Lüzûmiyye</option><option value="ittifaqiyya">İttifâkıyye</option></select>
+          </div>
+          <button id="si-run-btn" class="primary-btn" style="margin-top:12px;">Tenâkuz &amp; Aks-i Nakîz Hesapla</button>
+          <div id="si-result" class="trilingual-box" style="margin-top:10px;">Muttasıla kaziyyenin Tenâkuz, Aks-i Müstevî ve Aks-i Nakîz hükümlerini görün.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: CHAIN PROVER -->
+    <section id="tab-chain" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Qiyās Murakkab Prover <span class="muted">(القياس المركب: موصول ومفصول النتائج)</span></h2>
+          <div class="controls-inline" id="ch-presets" style="margin-bottom:12px;"></div>
+          <div id="ch-premises-list"></div>
+          <button id="ch-add-prem" class="tab-btn" style="margin-bottom:12px;">+ Add Premise</button>
+
+          <div class="premise-box">
+            <h3>Target Goal (المطلوب)</h3>
+            <div class="grid-2-tight">
+              <input id="ch-ts" type="text" value="İnsan" placeholder="Subject" />
+              <input id="ch-tp" type="text" value="Hâdis" placeholder="Predicate" />
+            </div>
+            <div class="grid-2-tight" style="margin-top:8px;">
+              <select id="ch-tf"><option value="A">A</option><option value="E">E</option><option value="I">I</option><option value="O">O</option></select>
+              <select id="ch-tm"></select>
+            </div>
+          </div>
+
+          <button id="ch-run-btn" class="primary-btn">Run Automated Chain Prover</button>
+        </div>
+
+        <div class="card">
+          <h2>Derived Chain Proof <span class="muted">(سلسلة الاستنتاج)</span></h2>
+          <div id="ch-result-body" class="result-placeholder">Select a preset or add premises, then click Run Automated Chain Prover.</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <h2><span data-i18n="th_title">Tahlîl-i Kıyâs (Hedef Netîceden Tersine Öncül Sentezi)</span> <span class="muted">(التحليل: من المطلوب إلى الدليل)</span></h2>
+        <div class="terms-row" style="margin-bottom:8px;">
+          <div><label>Asgar (S)</label><input id="th-s" type="text" value="Âlem" /></div>
+          <div><label>Evsat (M)</label><input id="th-m" type="text" value="Mütegayyir" /></div>
+          <div><label>Ekber (P)</label><input id="th-p" type="text" value="Hâdis" /></div>
+        </div>
+        <div class="controls-inline" style="gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <select id="th-f" style="width:90px;"><option value="A">A</option><option value="E">E</option><option value="I">I</option><option value="O">O</option></select>
+          <select id="th-mod" style="flex:1;min-width:220px;"></select>
+          <label class="checkbox-label"><input type="checkbox" id="th-exact" /> Sadece Birebir Cihet</label>
+          <button id="th-run-btn" class="primary-btn">Geçerli Kıyâsları Sentezle</button>
+        </div>
+        <div id="th-out" class="trilingual-box">Hedef netîceyi seçip Geçerli Kıyâsları Sentezle'ye tıklayın.</div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <h2><span data-i18n="mz_title">Kıyâs-ı Muzmar (Gizli Öncül Bulucu / Enthymeme Solver)</span> <span class="muted">(القياس المضمر والمقدمة المطوية)</span></h2>
+        <div id="mz-presets" class="controls-inline" style="margin-bottom:10px;flex-wrap:wrap;gap:6px;"></div>
+        <div class="grid-2">
+          <div class="premise-box">
+            <strong>Verilen Öncül (Suğrâ veya Kübrâ)</strong>
+            <div class="grid-2-tight" style="margin-top:6px;">
+              <input id="mz-s1" type="text" value="Zeyd" placeholder="Mevzû" />
+              <input id="mz-p1" type="text" value="Mütegayyir" placeholder="Mahmûl" />
+            </div>
+            <div class="grid-2-tight" style="margin-top:6px;">
+              <select id="mz-f1"><option value="A">A</option><option value="E">E</option><option value="I">I</option><option value="O">O</option></select>
+              <select id="mz-m1"></select>
+            </div>
+          </div>
+          <div class="premise-box">
+            <strong>Matlûb (İddia Edilen Netîce)</strong>
+            <div class="grid-2-tight" style="margin-top:6px;">
+              <input id="mz-cs" type="text" value="Zeyd" placeholder="Asgar (S)" />
+              <input id="mz-cp" type="text" value="Hâdis" placeholder="Ekber (P)" />
+            </div>
+            <div class="grid-2-tight" style="margin-top:6px;">
+              <select id="mz-cf"><option value="A">A</option><option value="E">E</option><option value="I">I</option><option value="O">O</option></select>
+              <select id="mz-cm"></select>
+            </div>
+          </div>
+        </div>
+        <div class="controls-inline" style="margin-top:10px;gap:10px;">
+          <label class="checkbox-label"><input type="checkbox" id="mz-exact" /> Sadece Birebir Cihet</label>
+          <button id="mz-run-btn" class="primary-btn">Gizli Öncülü (Matviyye) Bul (+ SVG)</button>
+        </div>
+        <div id="mz-out" style="margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: SCHOOLS & MODALITY SPACE -->
+    <section id="tab-schools" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>3-School 14,400-Mood Comparison <span class="muted">(مقارنة المذاهب)</span></h2>
+          <div id="sc-table-body">Loading cross-school comparison...</div>
+        </div>
+        <div class="card">
+          <h2>Unsupervised Modality Behavioral Space (PCA 2D + Clustering)</h2>
+          <div id="emb-svg-wrap" class="svg-wrap">Loading PCA embedding...</div>
+          <div id="emb-legend" class="muted" style="font-size:0.85rem; margin-top:8px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 7: ML & FALLACY ANALYTICS -->
+    <section id="tab-ml" class="tab-panel">
+      <div class="card">
+        <div class="controls-inline" style="justify-content: space-between;">
+          <h2>14,400-Mood Sweep, DT vs. RF vs. Neural MLP Benchmark &amp; Fallacy Classifier</h2>
+          <button id="ml-load-btn" class="primary-btn">Refresh Analytics &amp; ML Report</button>
+        </div>
+        <div id="ml-overview" class="ml-overview">Loading analytics &amp; ML models...</div>
+        <div id="ml-feature-svg" class="art-svg-stage" style="margin-bottom:14px;"></div>
+        <div id="ml-benchmark" class="trilingual-box"></div>
+        <div id="ml-qanuns" class="trilingual-box" style="margin-top:12px;"></div>
+        <div id="ml-fallacies" class="trilingual-box"></div>
+        <div id="ml-figures" class="ml-figures"></div>
+      </div>
+    </section>
+
+    <!-- TAB 8: NL PARSER & BURHAN / FIVE ARTS -->
+    <section id="tab-parser" class="tab-panel">
+      <div class="grid-3">
+        <div class="card">
+          <h2><span data-i18n="hdr_nl">Türkçe / Arapça / İngilizce Metin Çözücü</span> <span class="muted">(المحلل اللغوي)</span></h2>
+          <div id="nl-samples" class="controls-inline" style="margin-bottom:10px;"></div>
+          <textarea id="nl-text" rows="6" style="width:100%;background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:10px;font-family:inherit;"></textarea>
+          <div class="controls-inline" style="margin-top:10px;gap:8px;flex-wrap:wrap;">
+            <button id="nl-run-btn" class="primary-btn" data-i18n="btn_parse_eval">Çözümle ve Değerlendir</button>
+            <button id="nl-mugalata-btn" class="tab-btn" data-i18n="btn_scan_mugalata">Mugâlata (Safsata) Tara</button>
+          </div>
+          <div id="nl-result" class="trilingual-box" style="margin-top:12px;">1, 2 veya 3+ Türkçe / Arapça / İngilizce müvecceh kaziyye giriniz.</div>
+        </div>
+
+        <div class="card">
+          <h2>Mevâdd-ı Edille &amp; Burhān <span class="muted">(مواد الأدلة والصناعات الخمس)</span></h2>
+          <p class="muted" style="margin-top:0;">Uses the syllogism selected in Qiyās Builder with its epistemic premise matters (Gelenbevî pp. 614–640).</p>
+          <label>Minor Epistemic Matter (مادة الصغرى)</label>
+          <select id="ep-minor-matter"></select>
+          <label style="margin-top:8px;">Major Epistemic Matter (مادة الكبرى)</label>
+          <select id="ep-major-matter"></select>
+          <label style="margin-top:8px;">Middle Term Causal Role (حيثية الأوسط)</label>
+          <select id="ep-causal">
+            <option value="cause_reality_and_mind">Cause in Mind &amp; Reality → Burhān Limmī (لمّي)</option>
+            <option value="sign_mind_only">Sign/Effect in Mind Only → Burhān Innī (إنّي)</option>
+            <option value="unspecified">Unspecified</option>
+          </select>
+          <label class="checkbox-label" style="margin-top:10px;">
+            <input type="checkbox" id="ep-equivocal" />
+            Middle term is equivocal (İştirâk-ı Lafz — Safsata test)
+          </label>
+          <button id="ep-run-btn" class="primary-btn" style="margin-top:12px;">Evaluate Epistemic Art &amp; Burhān</button>
+          <div id="ep-result" class="trilingual-box" style="margin-top:12px;">Click Evaluate.</div>
+        </div>
+
+        <div class="card">
+          <h2>Qiyās al-Musāwāt <span class="muted">(قياس المساواة — p. 472)</span></h2>
+          <div class="terms-row">
+            <div><label>Term A</label><input id="ms-a" type="text" value="Zayd" /></div>
+            <div><label>Term B</label><input id="ms-b" type="text" value="Amr" /></div>
+            <div><label>Term C</label><input id="ms-c" type="text" value="Bakr" /></div>
+          </div>
+          <label>Relational Predicate</label>
+          <select id="ms-rel">
+            <option value="equals">is equal to (مساوٍ لـ) — Transitive</option>
+            <option value="greater_than">is greater than (أعظم من) — Transitive</option>
+            <option value="part_of">is part of (جزء من) — Transitive</option>
+            <option value="cause_of">is cause of (علة لـ) — Transitive</option>
+            <option value="not_equals">is not equal to (مباين) — Non-Transitive</option>
+            <option value="friend_of">is friend of (صديق) — Non-Transitive</option>
+          </select>
+          <button id="ms-run-btn" class="primary-btn" style="margin-top:14px;">Evaluate Musāwāt</button>
+          <div id="ms-result" class="trilingual-box" style="margin-top:12px;">Click Evaluate.</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <h2><span data-i18n="tr_title">Çok-Öncüllü Risâle &amp; Kelâm Argümanı Denetleyicisi (Treatise Auditor)</span> <span class="muted">(تحليل الرسائل الكلامية)</span></h2>
+        <p class="muted" style="margin-top:0;">Türkçe, Arapça veya İngilizce tam bir felsefî/kelâmî paragrafı (ör. 4 öncüllü Hudûs zinciri veya Gazzâlî-Hume metni) girin; makine zinciri kurar, <strong>Modal Taşkınlık (Overclaim)</strong> ve <strong>14 Mugâlata</strong>'yı tarayıp Şecere/Karşı-Örnek SVG'sini çizer.</p>
+        <div id="tr-presets" class="controls-inline" style="margin-bottom:10px;flex-wrap:wrap;gap:6px;"></div>
+        <textarea id="tr-text" rows="6" style="width:100%;background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:10px;font-family:inherit;"></textarea>
+        <div class="controls-inline" style="margin-top:10px;">
+          <button id="tr-run-btn" class="primary-btn" data-i18n="btn_tr_audit">Risâleyi Baştan Sona Denetle (+ SVG)</button>
+        </div>
+        <div id="tr-out" style="margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 9: MODALITY LATTICE HASSE DAG -->
+    <section id="tab-lattice" class="tab-panel">
+      <div class="card">
+        <h2>Interactive Modality Entailment Lattice <span class="muted">(شبكة الاستلزام بين الموجهات — 15 Core + 6 Auxiliary)</span></h2>
+        <p class="muted" style="margin-top:0;">Click any modality node to highlight all modalities it <strong>entails (green)</strong> and all stronger modalities that <strong>entail it (blue)</strong>.</p>
+        <div id="lat-svg-wrap" class="svg-wrap">Loading entailment lattice...</div>
+        <div id="lat-inspector" class="hm-inspector">Click a node in the lattice above to inspect its exact entailment closure.</div>
+      </div>
+    </section>
+
+    <!-- TAB 10: TASAVVURAT & LOGIC EXAM -->
+    <section id="tab-tasavvurat" class="tab-panel">
+      <div class="grid-3">
+        <div class="card">
+          <h2>Nisab-ı Erba‘a <span class="muted">(النسب الأربع بين الكليين)</span></h2>
+          <label>Concept A Name</label>
+          <input id="ts-aname" type="text" value="İnsan" />
+          <label style="margin-top:6px;">Extension A (comma-separated)</label>
+          <input id="ts-aitems" type="text" value="Zayd, Amr" />
+          <label style="margin-top:8px;">Concept B Name</label>
+          <input id="ts-bname" type="text" value="Hayevân" />
+          <label style="margin-top:6px;">Extension B (comma-separated)</label>
+          <input id="ts-bitems" type="text" value="Zayd, Amr, Feres" />
+          <label style="margin-top:8px;">Universe (optional, comma-separated)</label>
+          <input id="ts-univ" type="text" value="Zayd, Amr, Feres, Hacer" />
+          <button id="ts-rel-btn" class="primary-btn" style="margin-top:12px;">Analyze Four Relations</button>
+          <div id="ts-rel-result" class="trilingual-box" style="margin-top:12px;">Click Analyze.</div>
+        </div>
+
+        <div class="card">
+          <h2>Kavl-i Şârih Validator <span class="muted">(القول الشارح: الحد والرسم)</span></h2>
+          <label>Definiendum (المعرَّف)</label>
+          <input id="df-name" type="text" value="İnsan" />
+          <div class="grid-2-tight" style="margin-top:8px;">
+            <div><label>Genus (الجنس)</label><input id="df-genus" type="text" value="Hayevân" /></div>
+            <div><label>Genus Proximity</label><select id="df-prox"><option value="true">Proximate (قريب)</option><option value="false">Remote (بعيد)</option></select></div>
+          </div>
+          <div class="grid-2-tight" style="margin-top:8px;">
+            <div><label>Second Part Term</label><input id="df-second" type="text" value="Nâtık" /></div>
+            <div><label>Predicable Type</label><select id="df-pred"><option value="fasl">Fasıl (Differentia)</option><option value="khassa">Hâssa (Proprium)</option><option value="arad_amm">Araz-ı Âmm</option></select></div>
+          </div>
+          <label class="checkbox-label" style="margin-top:8px;"><input type="checkbox" id="df-coext" checked /> Coextensive (Efrâdını câmi‘, ağyârını mâni‘)</label>
+          <label class="checkbox-label"><input type="checkbox" id="df-obscure" /> More obscure than definiendum (Ahfâ test)</label>
+          <button id="df-run-btn" class="primary-btn" style="margin-top:12px;">Validate Definition</button>
+          <div id="df-result" class="trilingual-box" style="margin-top:12px;">Click Validate.</div>
+        </div>
+
+        <div class="card">
+          <h2>İmtihân-ı Mantık <span class="muted">(اختبار المنطق التفاعلي)</span></h2>
+          <div class="controls-inline">
+            <select id="ex-cat">
+              <option value="mixed">Karışık / Tüm Konular (Mixed)</option>
+              <option value="mukhtalitat">Muhtelitât / 4 Şekil</option>
+              <option value="aks_mustawi">Aks-i Müstevî</option>
+              <option value="tanaqud">Tenâkuz</option>
+              <option value="shartiyyat">Şartıyyât / İstisnâî</option>
+              <option value="madula">Ma‘dûle &amp; Boş Mevzû (Ankâ)</option>
+              <option value="mugalata">Mugâlata / Safsata Teşhîsi</option>
+              <option value="zabt">Zabt Vecihleri (Hasr-ı Aklî)</option>
+              <option value="lawahiq">Lawāḥiq (Muzmar / Temsîl / Hasr)</option>
+            </select>
+            <button id="ex-new-btn" class="primary-btn" data-i18n="btn_new_q">Yeni Soru</button>
+          </div>
+          <div id="ex-score" class="badge" style="margin-top:10px;display:inline-block;">Puan: 0 / 0</div>
+          <div id="ex-box" class="trilingual-box" style="margin-top:10px;">Başlamak için <strong>Yeni Soru</strong>'ya tıklayın!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 11: DEEP MUWAJJAHAT & KALAM CRITIQUE LAB -->
+    <section id="tab-critique" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2><span data-i18n="crit_title">Kelâm, İslâm Felsefesi &amp; Modern Felsefe Laboratuvarı</span> <span class="muted">(مختبر النقد الجهوي الكلامي)</span></h2>
+          <p class="muted" data-i18n="crit_desc">50 Türkçe/İngilizce/Arapça vaka (Kelâm, Felsefe, Modern Analitik &amp; Yapay Zekâ) 7 katmanlı Müveccehât ve Kripke/Prior köprüsüyle tahlîl edilir.</p>
+          <div id="cr-cat-filters" class="controls-inline" style="flex-wrap:wrap;gap:6px;margin-bottom:8px;"></div>
+          <input id="cr-search" type="text" placeholder="50 vaka içinde ara (ör. Nesefî, Kant, Kripke, İbn Sînâ, Tehzîb, Semerkandî)..." style="width:100%;margin-bottom:10px;" />
+          <div id="cr-cases" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;"></div>
+          <div class="grid-2-tight">
+            <div><label data-i18n="lbl_figure">Figure</label><select id="cr-fig"><option value="1">1 — Şekl-i Evvel</option><option value="2">2 — Şekl-i Sânî</option><option value="3">3 — Şekl-i Sâlis</option><option value="4">4 — Şekl-i Râbi‘</option></select></div>
+            <div><label data-i18n="lbl_causal">Causal Role (Limmī/Innī)</label><select id="cr-causal"><option value="cause_reality_and_mind">Burhān Limmī</option><option value="sign_mind_only">Burhān Innī</option><option value="unspecified">Unspecified</option></select></div>
+          </div>
+          <div class="terms-row" style="margin-top:10px;">
+            <div><label>S (Asgar)</label><input id="cr-s" type="text" value="Allah" /></div>
+            <div><label>M (Evsat)</label><input id="cr-m" type="text" value="Mevcut" /></div>
+            <div><label>P (Ekber)</label><input id="cr-p" type="text" value="Mer'î (Görülen)" /></div>
+          </div>
+          <div class="premise-box">
+            <strong data-i18n="lbl_minor">Minor Premise (Suğrâ)</strong>
+            <div class="grid-2-tight" style="margin-top:6px;">
+              <select id="cr-mf"><option value="A">A</option><option value="E">E</option><option value="I">I</option><option value="O">O</option></select>
+              <select id="cr-mm"></select>
+            </div>
+            <label style="margin-top:6px;">Epistemic Matter (Mâdde-i Suğrâ)</label>
+            <select id="cr-mmat"></select>
+          </div>
+          <div class="premise-box">
+            <strong data-i18n="lbl_major">Major Premise (Kübrâ)</strong>
+            <div class="grid-2-tight" style="margin-top:6px;">
+              <select id="cr-mjf"><option value="A">A</option><option value="E">E</option><option value="I">I</option><option value="O">O</option></select>
+              <select id="cr-mjm"></select>
+            </div>
+            <label style="margin-top:6px;">Epistemic Matter (Mâdde-i Kübrâ)</label>
+            <select id="cr-mjmat"></select>
+          </div>
+          <label class="checkbox-label"><input type="checkbox" id="cr-equiv" /> Test Equivocal Middle Term (İştirâk-ı Lafz / Teşkîk)</label>
+          <div class="controls-inline" style="margin-top:12px;flex-wrap:wrap;gap:8px;">
+            <button id="cr-run-btn" class="primary-btn" data-i18n="btn_run_critique">Run 7-Layer Muwajjahāt Critique</button>
+            <button id="cr-open-builder-btn" class="repair-btn">Kıyâs Kurucu / Rapor (.html) →</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2><span data-i18n="crit_out_title">7 Katmanlı Tenkid ve Modern Modal Raporu</span> <span class="muted">(التحليل العميق والاعتراضات)</span></h2>
+          <div id="cr-result-body">Loading al-Nasafī critique...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 12: MUNAZARA, 664-PAGE GELENBEVI SEARCH & COMPENDIUM -->
+    <section id="tab-munazara" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2 data-i18n="mun_title">Âdâbu'l-Bahs ve'l-Münâzara Simulator <span class="muted">(آداب البحث والمناظرة)</span></h2>
+          <label for="mun-case" data-i18n="mun_case_lbl">Select Classical or Modern Case (50 Cases)</label>
+          <select id="mun-case"></select>
+
+          <div class="controls-inline" style="margin-top:12px;">
+            <button id="mun-sim-btn" class="primary-btn" data-i18n="mun_sim_btn">Run Full Disputation</button>
+            <button id="mun-clear-btn" class="repair-btn" data-i18n="mun_clear_btn">Reset Transcript</button>
+          </div>
+
+          <div class="premise-box" style="margin-top:14px;">
+            <strong data-i18n="mun_step_lbl">Interactive Moves (Mu‘allil / Sâ’il / Hakem)</strong>
+            <div class="controls-inline" style="margin-top:8px; flex-wrap:wrap; gap:6px;">
+              <button class="repair-btn mun-move-btn" data-move="MEN" data-target="major">MEN‘ (Kübrâ)</button>
+              <button class="repair-btn mun-move-btn" data-move="MEN" data-target="minor">MEN‘ (Suğrâ)</button>
+              <button class="repair-btn mun-move-btn" data-move="DEF_ISBAT" data-target="major">DEF‘-İ MEN‘</button>
+              <button class="repair-btn mun-move-btn" data-move="NAKZ" data-target="conclusion">NAKZ (Takhalluf)</button>
+              <button class="repair-btn mun-move-btn" data-move="DEF_NAKZ" data-target="whole">DEF‘-İ NAKZ</button>
+              <button class="repair-btn mun-move-btn" data-move="MUARAZA" data-target="conclusion">MU‘ÂRAZA</button>
+              <button class="repair-btn mun-move-btn" data-move="IFHAM" data-target="whole">İFHÂM</button>
+              <button class="repair-btn mun-move-btn" data-move="ILZAM" data-target="whole">İLZÂM</button>
+            </div>
+          </div>
+
+          <div class="premise-box" style="margin-top:14px;">
+            <h3 data-i18n="src_title">664-Page Burhân-ı Gelenbevî Live Search <span class="muted">(برهان الكلنبوي)</span></h3>
+            <div class="grid-2-tight">
+              <input id="src-query" type="text" value="vaktiyye" placeholder="e.g. vaktiyye, tenâkuz, akîm, şekl-i râbi" />
+              <select id="src-book">
+                <option value="all">Tüm 6 Ana Kitap (Gelenbevî + Taḥrīr + Cümel + Tehzîb + Risâleler + Sahâif)</option>
+                <option value="mantik_risaleleri">Mantık Risâleleri — Cürcânî &amp; Hâlis (348 s.)</option>
+                <option value="samarqandi_sahaif">es-Sahâifü'l-İlâhiyye — Semerkandî (520 s.)</option>
+                <option value="gelenbevi">Burhân-ı Gelenbevî (664 s.)</option>
+                <option value="khunaji_jumal">Kitāb al-Jumal (al-Khūnajī — Shamela 719)</option>
+                <option value="taftazani_tahdhib">Tahdhīb al-Manṭiq wa-l-Kalām (al-Taftāzānī)</option>
+                <option value="tahrir">Taḥrīr al-Qawāʿid</option>
+              </select>
+            </div>
+            <button id="src-search-btn" class="primary-btn" style="margin-top:8px;" data-i18n="src_btn">Search Source PDF</button>
+          </div>
+
+          <div class="premise-box" style="margin-top:14px;">
+            <h3 data-i18n="comp_title">Complete Bilingual Compendium <span class="muted">(موسوعة الموجهات)</span></h3>
+            <div class="controls-inline" style="margin-top:6px;">
+              <button id="comp-gen-btn" class="repair-btn" data-i18n="comp_btn">Generate Full Markdown Compendium</button>
+              <a id="comp-dl-link" href="/api/export/compendium?raw=true" download="muwajjahat_compendium.md" class="badge" style="text-decoration:none;">Download .md</a>
+            </div>
+            <div id="comp-status" class="muted" style="margin-top:6px;"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 data-i18n="mun_out_title">Disputation Transcript &amp; Source Excerpts <span class="muted">(محضر المناظرة والنصوص)</span></h2>
+          <div id="mun-transcript">Select a case and click <strong>Run Full Disputation</strong> or apply step-by-step moves.</div>
+          <div id="src-results" style="margin-top:16px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 13: TAHDHIB & AL-JUMAL CLASSICAL LOGIC LAB -->
+    <section id="tab-classical" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2 data-i18n="cls_mad_title">Ma‘dûle vs. Sâlibe &amp; Boş Küme Mevzûu <span class="muted">(المعدولة والموضوع المعدوم)</span></h2>
+          <div class="terms-row">
+            <div><label>Subject S</label><input id="mad-s" type="text" value="Ankâ (Phoenix)" /></div>
+            <div><label>Predicate P</label><input id="mad-p" type="text" value="Basîr (Seeing)" /></div>
+          </div>
+          <div class="grid-2-tight" style="margin-top:8px;">
+            <div>
+              <label>Quality / Term Status</label>
+              <select id="mad-aff">
+                <option value="true_madul">Mûcebe-i Ma‘dûle (S is non-P)</option>
+                <option value="false_muhassal">Sâlibe-i Muhassala (S is not P)</option>
+                <option value="true_muhassal">Mûcebe-i Muhassala (S is P)</option>
+                <option value="false_madul">Sâlibe-i Ma‘dûle (S is not non-P)</option>
+              </select>
+            </div>
+            <div>
+              <label>Existence Domain</label>
+              <select id="mad-dom">
+                <option value="kharijiyya">Khārijiyya (External)</option>
+                <option value="haqiqiyya">Ḥaqīqiyya</option>
+                <option value="dhihniyya">Dhihniyya (Mental)</option>
+              </select>
+            </div>
+          </div>
+          <div class="options-row" style="margin-top:8px;">
+            <label class="checkbox-label"><input type="checkbox" id="mad-exists" /> Subject Exists Externally?</label>
+            <label class="checkbox-label"><input type="checkbox" id="mad-hasp" /> Predicate Holds?</label>
+          </div>
+          <button id="mad-run-btn" class="primary-btn" style="margin-top:8px;">Evaluate Ma‘dûle &amp; Khūnajī Square</button>
+          <div id="mad-out" class="trilingual-box" style="margin-top:10px;">Test empty-subject asymmetry (e.g., ʿAnqāʾ / Present King of France).</div>
+
+          <h3 style="margin-top:18px;">5 Aqsâm al-İmkân &amp; 4 Oppositions <span class="muted">(أقسام الإمكان والتقابل)</span></h3>
+          <div id="cls-imkan-table" class="muted">Open this tab to load al-Khūnajī &amp; al-Taftāzānī taxonomies.</div>
+        </div>
+
+        <div class="card">
+          <h2 data-i18n="cls_sh_title">Al-Khūnajī Sharṭiyyāt Algebra &amp; Dawarān <span class="muted">(استلزامات الشرطية والدوران)</span></h2>
+          <div class="grid-2-tight">
+            <select id="sha-kind">
+              <option value="muttasila">Muttasıla (P → Q)</option>
+              <option value="haqiqiyya">Munfasıla Hakîkiyye (P ⊕ Q)</option>
+              <option value="maniat_al_jam">Mâni‘atü'l-Cem ¬(P ∧ Q)</option>
+              <option value="maniat_al_khuluww">Mâni‘atü'l-Huluv (P ∨ Q)</option>
+            </select>
+            <button id="sha-run-btn" class="primary-btn">Compute Inter-Entailments</button>
+          </div>
+          <div id="sha-out" class="trilingual-box" style="margin-top:10px;">Select a conditional/disjunctive kind to inspect truth table and Kitāb al-Jumal conversions.</div>
+
+          <h3 style="margin-top:18px;">Dawarān Causal Discovery <span class="muted">(الدوران وجوداً وعدماً — تهذيب ص ١٣)</span></h3>
+          <button id="daw-run-btn" class="repair-btn">Ateş-Harâret-Galiyan Deverânını Çalıştır</button>
+          <div id="daw-out" class="trilingual-box" style="margin-top:10px;">Aday illetler arasında vücûden ve ademen beraberlik testi yapar.</div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:16px;">
+        <div class="card">
+          <h2><span data-i18n="cls_mug_title">Mugâlata / Safsata Teşhis Motoru</span> <span class="muted">(المغالطات والسفسطة — 14 Klasik Tür)</span></h2>
+          <p class="muted" data-i18n="cls_mug_desc">Türkçe, Arapça veya İngilizce kıyâslardaki sû-i te’lîf, ihtilâl-i cihet, iştirâk-ı lafzî, boş mevzû ve müsâdere hatalarını tesbit eder.</p>
+          <textarea id="mug-text" rows="4" style="width:100%;background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:10px;font-family:inherit;">Her insan zorunlu olarak canlıdır; her canlı fiilen ama zorunlu değil hareket eder; o halde her insan zorunlu olarak hareket eder</textarea>
+          <div class="controls-inline" style="margin-top:10px;gap:8px;flex-wrap:wrap;">
+            <button id="mug-diagnose-btn" class="primary-btn" data-i18n="btn_mug_scan">Mugâlata Tara</button>
+            <button id="mug-catalog-btn" class="repair-btn" data-i18n="btn_mug_cat">14 Mugâlata Kataloğunu Göster</button>
+          </div>
+          <div id="mug-result" class="trilingual-box" style="margin-top:12px;">Metni tara veya 14 klasik mugâlata türünü listele.</div>
+        </div>
+
+        <div class="card">
+          <h2><span data-i18n="cls_gl_title">Aranabilir Mantık Sözlüğü</span> <span class="muted">(معجم المصطلحات — 37 Terim)</span></h2>
+          <div class="grid-2-tight" style="margin-bottom:10px;">
+            <input id="gl-search" type="text" placeholder="Terim ara (ör. tenakuz, meşruta, burhan, mugalata)..." />
+            <select id="gl-cat">
+              <option value="all">Tüm Kategoriler (37 Terim)</option>
+              <option value="temel">Temel &amp; Delâlet</option>
+              <option value="tasavvurat">Tasavvurât &amp; Tanım</option>
+              <option value="kazaya">Kazâyâ &amp; Ma‘dûle</option>
+              <option value="muwajjahat">Müveccehât (Kipler)</option>
+              <option value="ahkam">Ahkâm (Tenâkuz &amp; Aks)</option>
+              <option value="qiyas">Kıyâs &amp; İftirâz &amp; Hulf</option>
+              <option value="shartiyyat">Şartıyyât</option>
+              <option value="sinaat">Sınâ‘ât-ı Hamse &amp; Burhân</option>
+              <option value="istidlal">Deverân &amp; Sebr ü Taksîm</option>
+              <option value="munazara">Münâzara</option>
+            </select>
+          </div>
+          <div id="gl-list" style="max-height:420px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;">Sözlük yükleniyor...</div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:16px;">
+        <div class="card">
+          <h2>Kıyâs-ı Temsîlî (Usûlî Analoji &amp; 5 Kavâdih) <span class="muted">(التمثيل والقوادح)</span></h2>
+          <div id="tm-presets" class="controls-inline" style="margin-bottom:8px;flex-wrap:wrap;gap:6px;"></div>
+          <div class="grid-2-tight">
+            <div><label>Asl (Kaynak)</label><input id="tm-asl" type="text" value="Hamr (Üzüm Şarabı)" /></div>
+            <div><label>Fer‘ (Hedef)</label><input id="tm-far" type="text" value="Nebîz (Hurma/Arpa İçkisi)" /></div>
+            <div><label>İllet (Ortak Vasıf)</label><input id="tm-illa" type="text" value="Müskir (Sarhoş Edici)" /></div>
+            <div><label>Hüküm</label><input id="tm-hukm" type="text" value="Haram" /></div>
+          </div>
+          <div class="controls-inline" style="margin-top:8px;flex-wrap:wrap;gap:8px;">
+            <select id="tm-proof">
+              <option value="dawaran">Deverân (Zann-ı Gâlip)</option>
+              <option value="sibr_taqsim">Sibr ü Taksîm (Zann-ı Gâlip)</option>
+              <option value="burhan_qati">Burhân-ı Kat‘î (Yakîn)</option>
+            </select>
+            <label class="checkbox-label"><input type="checkbox" class="tm-q" value="naqd" /> Nakz</label>
+            <label class="checkbox-label"><input type="checkbox" class="tm-q" value="farq" /> Fark</label>
+            <label class="checkbox-label"><input type="checkbox" class="tm-q" value="adam_tathir" /> Adem-i Te'sîr</label>
+            <label class="checkbox-label"><input type="checkbox" class="tm-q" value="qalb" /> Kalb</label>
+            <label class="checkbox-label"><input type="checkbox" class="tm-q" value="muarada" /> Mu‘âraza</label>
+          </div>
+          <button id="tm-run-btn" class="primary-btn" style="margin-top:10px;">Temsîl ve Kavâdihi Denetle</button>
+          <div id="tm-out" class="trilingual-box" style="margin-top:10px;">Asl, Fer‘, İllet ve Kavâdih seçerek analojiyi denetleyin.</div>
+        </div>
+
+        <div class="card">
+          <h2>Kaziyye-i Hasriyye ("Yalnızca / İnnemâ / İllâ") <span class="muted">(الحصرية والمفهوم)</span></h2>
+          <div class="grid-2-tight">
+            <div><label>Mevzû (S)</label><input id="hs-s" type="text" value="İnsan" /></div>
+            <div><label>Mahmûl (P)</label><input id="hs-p" type="text" value="Nâtık" /></div>
+            <div>
+              <label>Hasr Türü</label>
+              <select id="hs-kind">
+                <option value="only_subject">Yalnızca S, P'dir (Hasr-ı Mevzû)</option>
+                <option value="only_predicate">S ancak P'dir (Hasr-ı Mahmûl)</option>
+                <option value="biconditional">S ancak ve ancak P'dir (Tam Müsâvât)</option>
+              </select>
+            </div>
+            <div><label>Cihet</label><select id="hs-mod"></select></div>
+          </div>
+          <button id="hs-run-btn" class="primary-btn" style="margin-top:10px;">Mantûk, Mefhûm &amp; Hasrî Aks Hesapla</button>
+          <div id="hs-out" class="trilingual-box" style="margin-top:10px;">Hasr kaydının mantûk, mefhûm-ı muhâlefet ve küllî aksını inceleyin.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 14: ZABT VECIHLERI (HASR-I AKLI) -->
+    <section id="tab-zabt" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2><span data-i18n="zb_tree_title">Zabt Ağacı &amp; Hasr-ı Aklî Görünümü</span> <span class="muted">(وجه الضبط والحصر العقلي)</span></h2>
+          <div class="controls-inline" style="gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <select id="zb-tree-select" style="flex:1;min-width:240px;"></select>
+            <span id="zb-meta" class="badge"></span>
+          </div>
+          <div id="zb-tree-desc" class="muted" style="margin-bottom:10px;"></div>
+          <div id="zb-tree-view" class="trilingual-box" style="max-height:440px;overflow-y:auto;">Zabt ağacı yükleniyor...</div>
+        </div>
+
+        <div class="card">
+          <h2><span data-i18n="zb_wiz_title">İnteraktif Tardîd / Sınıflandırma Sihirbazı</span> <span class="muted">(الترديد بين النفي والإثبات)</span></h2>
+          <p class="muted">Her aşamada nefiy/ispat sorusunu seçerek hedef kavramın aklen hangi kanonik uca yerleştiğini adım adım tesbit edin.</p>
+          <div class="controls-inline" style="margin-bottom:10px;">
+            <button id="zb-wizard-reset" class="repair-btn">Sihirbazı Baştan Başlat</button>
+          </div>
+          <div id="zb-wizard-box" class="trilingual-box">Sihirbaz hazırlanıyor...</div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:16px;">
+        <div class="card">
+          <h2><span data-i18n="zb_mat_title">15 Müveccehât Zabt Koordinat Matrisi</span> <span class="muted">(ضبط الموجهات الـ ١٥)</span></h2>
+          <p class="muted">8 Basîte ve 7 Mürekkebenin 4 bağımsız eksende (Nev‘ · Kuvvet · Vakit/Vasıf · Kayıt) sıfır çakışmayla koordinat ispatı.</p>
+          <div id="zb-mod-matrix" style="max-height:420px;overflow-y:auto;">Matris yükleniyor...</div>
+        </div>
+
+        <div class="card">
+          <h2><span data-i18n="zb_fig_title">Canlı 16-Darb Eleme Tablosu (Eşkâl-i Erba‘a Zabtı)</span> <span class="muted">(ضبط الضروب الـ ١٦)</span></h2>
+          <div class="terms-row" style="margin-bottom:10px;">
+            <div>
+              <label>Şekl (Figure)</label>
+              <select id="zb-fig">
+                <option value="1">1 — Şekl-i Evvel</option>
+                <option value="2">2 — Şekl-i Sânî</option>
+                <option value="3">3 — Şekl-i Sâlis</option>
+                <option value="4">4 — Şekl-i Râbi‘</option>
+              </select>
+            </div>
+            <div>
+              <label>Cihet (Modality)</label>
+              <select id="zb-fig-mod"></select>
+            </div>
+            <div>
+              <label>Mezheb (School)</label>
+              <select id="zb-fig-school"></select>
+            </div>
+          </div>
+          <button id="zb-fig-run" class="primary-btn" style="margin-bottom:10px;">16 Darbı Hesapla ve Ele</button>
+          <div id="zb-fig-summary" class="muted" style="margin-bottom:8px;"></div>
+          <div id="zb-fig-table" style="max-height:340px;overflow-y:auto;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 15: AL-SAHAIF AL-ILAHIYYA, MANTIK RISALELERI & DOWNLOADABLE MACHINE -->
+    <section id="tab-sahaif" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2><span data-i18n="sh_causal_title">Semerkandî Devr, Teselsül &amp; Tercîh Motoru</span> <span class="muted">(الصحائف الإلهية ص ١٣١–١٦٤)</span></h2>
+          <label>İllet Zinciri Kenarları (Her satır: <code>Sebep -> Sonuç</code>)</label>
+          <textarea id="sh-edges" rows="4" style="width:100%;background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px;">A -> B
+B -> C
+C -> A</textarea>
+          <label class="checkbox-label" style="margin-top:8px;"><input type="checkbox" id="sh-inf" /> Sonsuz İllet Zinciri (Teselsül — Burhân-ı Tatbîk &amp; Esedd)</label>
+          <button id="sh-causal-btn" class="primary-btn" style="margin-top:8px;">Devr &amp; Teselsülü Denetle</button>
+          <div id="sh-causal-out" class="trilingual-box" style="margin-top:10px;">Graf denetimini çalıştırın.</div>
+
+          <h3 style="margin-top:16px;">Tercîh Bilâ Müreccih vs. Muhtâr İrâde <span class="muted">(ص ١٥٢)</span></h3>
+          <div class="grid-2-tight">
+            <input id="sh-tarjih-prep" type="text" value="" placeholder="Müreccih (boş bırakılabilir)" />
+            <label class="checkbox-label"><input type="checkbox" id="sh-tarjih-vol" /> Fâ‘il-i Muhtâr (İrâde)</label>
+          </div>
+          <button id="sh-tarjih-btn" class="repair-btn" style="margin-top:8px;">Tercîhi Değerlendir (Varlık vs. Yokluk)</button>
+          <div id="sh-tarjih-out" class="trilingual-box" style="margin-top:8px;"></div>
+        </div>
+
+        <div class="card">
+          <h2><span data-i18n="sh_ont_title">Semerkandî Varlık / Ma‘dûm / Hâl &amp; Umûr-ı Âmme</span> <span class="muted">(ص ٧٣–١٣٠)</span></h2>
+          <div class="options-row" style="margin-bottom:8px;">
+            <label class="checkbox-label"><input type="checkbox" id="sh-ext" /> Hâricî Vücûd</label>
+            <label class="checkbox-label"><input type="checkbox" id="sh-pos" checked /> Sübûtî Mefhûm</label>
+            <label class="checkbox-label"><input type="checkbox" id="sh-ment" checked /> Zihnî / İ‘tibârî</label>
+            <label class="checkbox-label"><input type="checkbox" id="sh-hal" /> Vâsıta (Hâl)</label>
+          </div>
+          <button id="sh-ont-btn" class="primary-btn">Ontolojik Statüyü Belirle</button>
+          <div id="sh-ont-out" class="trilingual-box" style="margin-top:10px;">Mevcûd / Vücûdî / Ma‘dûm / Ademî / Hâl testi.</div>
+          <h3 style="margin-top:16px;">es-Sahâifü'l-İlâhiyye — 6 Umûr-ı Âmme Sahîfesi</h3>
+          <div id="sh-tax-box" style="max-height:260px;overflow-y:auto;">Yükleniyor...</div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:16px;">
+        <div class="card">
+          <h2><span data-i18n="rs_title">Cürcânî &amp; Mîzânü'l-Ezhân: Takrîb &amp; Kaziyye Karesi</span> <span class="muted">(رسائل المنطق ص ٤٤، ٢٧٣)</span></h2>
+          <div class="grid-2-tight">
+            <div><label>İddia Şekli</label><select id="rs-cf"><option value="A">A</option><option value="E">E</option><option value="I">I</option><option value="O">O</option></select></div>
+            <div><label>İddia Ciheti</label><select id="rs-cm"></select></div>
+            <div><label>Delîl Netîce Şekli</label><select id="rs-df"><option value="A">A</option><option value="E">E</option><option value="I">I</option><option value="O">O</option></select></div>
+            <div><label>Delîl Netîce Ciheti</label><select id="rs-dm"></select></div>
+          </div>
+          <div class="controls-inline" style="margin-top:8px;gap:10px;flex-wrap:wrap;">
+            <select id="rs-move"><option value="men">Men‘ (منع)</option><option value="nakz">Nakz (نقض)</option><option value="muaraza">Mu‘âraza (معارضة)</option></select>
+            <label class="checkbox-label"><input type="checkbox" id="rs-sened" /> Senedli Men‘</label>
+            <label class="checkbox-label"><input type="checkbox" id="rs-gasp" /> Delîlden Önce İtirâz (Gasp)</label>
+          </div>
+          <button id="rs-takrib-btn" class="primary-btn" style="margin-top:8px;">Takrîb &amp; Münâzara Denetle</button>
+          <div id="rs-takrib-out" class="trilingual-box" style="margin-top:8px;"></div>
+
+          <h3 style="margin-top:14px;">Mantık Risâleleri (s. 44) Kaziyye Nispeleri</h3>
+          <div class="controls-inline" style="gap:8px;">
+            <select id="rs-sq-a"><option value="A">A</option><option value="E">E</option><option value="I">I</option><option value="O">O</option></select>
+            <select id="rs-sq-b"><option value="O">O</option><option value="A">A</option><option value="E">E</option><option value="I">I</option></select>
+            <button id="rs-sq-btn" class="repair-btn">Nisbeti Göster</button>
+          </div>
+          <div id="rs-sq-out" class="trilingual-box" style="margin-top:8px;"></div>
+        </div>
+
+        <div class="card">
+          <h2><span data-i18n="dl_title">İndirilebilir Mantık Makinesi Merkezi</span> <span class="muted">(Portable Package v2.0)</span></h2>
+          <p class="muted" data-i18n="dl_desc">Müveccehât &amp; Mantık Makinesi'ni tek tıkla taşınabilir Python paketi (Windows/macOS/Linux başlatıcılı) veya 43.200 hükümlü (3 mezheb × 14.400 darb) kurulumsuz çevrimdışı HTML uygulaması olarak indirin.</p>
+          <div style="display:flex;flex-direction:column;gap:12px;margin-top:12px;">
+            <div class="citation-box" style="border-left:4px solid var(--gold);">
+              <strong>1. Taşınabilir Tam Makine (.zip) — Kurulum ve Başlatıcı Dahil</strong>
+              <p class="muted" style="margin:4px 0 8px;">Python kaynak kodu, 19 sekmeli Web Arayüzü, önbelleklenmiş ML/veri dosyaları, <code>Baslat_Mantik_Makinesi.bat</code>, <code>start_machine.sh</code> ve <code>build_exe.bat</code> içerir.</p>
+              <a href="/api/download/portable-zip" download="Muwajjahat-Machine-v2.0-Portable.zip" class="primary-btn" style="display:inline-block;text-decoration:none;">⬇ Muwajjahat-Machine-v2.0-Portable.zip İndir</a>
+            </div>
+            <div class="citation-box" style="border-left:4px solid var(--green);">
+              <strong>2. 43.200-Hükümlü Çevrimdışı Tek-Dosya HTML Uygulaması (.html)</strong>
+              <p class="muted" style="margin:4px 0 8px;">Kurulum/internet gerekmez: Şemsiyye + Kudemâ + Fârâbî 3 mezhebli 43.200-hükümlü Kıyâs Kurucu + Canlı Venn SVG + Çevrimdışı Tahlîl + Yazma/Gece Tema + 15×15 Harita + 60 Tenâkuz/Aks + 8 Vahdet + 7 Zabt + 50 Vaka + 14 Mugâlata + 37 Sözlük.</p>
+              <a href="/api/download/offline-html" download="Muwajjahat_Offline_Machine_v2.0.html" class="primary-btn" style="display:inline-block;text-decoration:none;background:var(--green);color:#091015;">⬇ Muwajjahat_Offline_Machine_v2.0.html İndir</a>
+            </div>
+            <div class="citation-box" style="border-left:4px solid var(--accent);">
+              <strong>3. Eksiksiz Türkçe &amp; İngilizce Külliyât Kitabı (.md)</strong>
+              <p class="muted" style="margin:4px 0 8px;">Tüm ihtilâtât kuralları, 50 vaka analizi, Zabt, Vahdet, Lawāḥiq ve ML Kānûnlarını tek Markdown belgesinde indir.</p>
+              <a href="/api/download/compendium" download="Muwajjahat_Kulliyati_v2.0.md" class="repair-btn" style="display:inline-block;text-decoration:none;">⬇ Muwajjahat_Kulliyati_v2.0.md İndir</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- TAB 16: AL-UMUR AL-AMMA -->
+    <section id="tab-umur" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2><span data-i18n="um_title">Umûr-ı Âmme</span> <span class="muted">(الأمور العامة)</span></h2>
+          <p class="muted" data-i18n="um_desc"></p>
+          <label for="um-school" data-i18n="um_school">Delillerin denetleneceği mezheb</label>
+          <select id="um-school"></select>
+          <div id="um-list" style="margin-top:14px;"></div>
+        </div>
+        <div class="card" id="um-body"></div>
+      </div>
+    </section>
+
+    <!-- TAB 17: SEARCH BY MEANING -->
+    <section id="tab-ask" class="tab-panel">
+      <div class="card">
+        <h2><span data-i18n="ask_title">Üç Kitapta Mânâya Göre Ara</span> <span class="muted">(البحث بالمعنى)</span></h2>
+        <p class="muted" data-i18n="ask_desc"></p>
+        <form id="ask-form" class="controls-inline">
+          <input id="ask-q" type="text" maxlength="400" style="flex:1;min-width:220px;" aria-labelledby="ask-btn" />
+          <button id="ask-btn" type="submit" class="primary-btn" data-i18n="ask_btn">Ara</button>
+        </form>
+        <div id="ask-samples" class="controls-inline" style="margin-top:8px;gap:0;"></div>
+        <div id="ask-info" class="hm-summary"></div>
+      </div>
+      <div id="ask-main" class="grid-3" style="margin-top:16px;"></div>
+      <div id="ask-others" style="margin-top:16px;"></div>
+      <div class="card" style="margin-top:16px;">
+        <h2><span data-i18n="sh_title">Şâmile'de Canlı Ara</span> <span class="muted">(المكتبة الشاملة)</span></h2>
+        <p class="muted" data-i18n="sh_desc"></p>
+        <div class="controls-inline">
+          <select id="sh-scope" aria-label="Kapsam / Scope"></select>
+          <button id="sh-btn" type="button" class="primary-btn" data-i18n="sh_btn">Şâmile'ye gönder</button>
+        </div>
+        <div id="sh-results" aria-live="polite" style="margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 18: STUDY PATH -->
+    <section id="tab-study" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2><span data-i18n="st_title">Ders Yolu</span> <span class="muted">(سلم التعلم)</span></h2>
+          <p class="muted" data-i18n="st_desc"></p>
+          <div id="st-path"></div>
+          <button id="st-reset-btn" class="repair-btn" data-i18n="st_reset">İlerlemeyi sil</button>
+        </div>
+        <div class="card">
+          <div id="st-lesson"></div>
+          <div id="st-question" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 19: INDEPENDENT AUDIT -->
+    <section id="tab-audit" class="tab-panel">
+      <div class="card">
+        <h2><span data-i18n="au_title">Müstakil Denetim</span> <span class="muted">(التحقق المستقل)</span></h2>
+        <p class="muted" data-i18n="au_desc"></p>
+        <div id="au-summary" style="overflow-x:auto;"></div>
+      </div>
+      <div class="card" style="margin-top:16px;">
+        <h2 data-i18n="au_list_title">İhtilâf eden darblar</h2>
+        <div class="controls-inline">
+          <select id="au-school" aria-label="Mezheb / School"></select>
+          <select id="au-kind" aria-label="Tür / Kind"></select>
+          <select id="au-figure" aria-label="Şekil / Figure"></select>
+        </div>
+        <div id="au-list" style="margin-top:12px;overflow-x:auto;"></div>
+      </div>
+      <div class="card" style="margin-top:16px;">
+        <h2><span data-i18n="wt_title">Kâideler ve Şâhidleri</span> <span class="muted">(من قال ماذا)</span></h2>
+        <p class="muted" data-i18n="wt_desc"></p>
+        <div id="wt-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="cmd-backdrop" class="cmd-backdrop" role="dialog" aria-modal="true" aria-label="Global Search">
+    <div class="cmd-modal">
+      <input id="cmd-input" class="cmd-input" type="text" placeholder="Vaka, cihet, mugâlata, sözlük veya Zabt ağacı ara... (Esc ile kapat)" />
+      <div id="cmd-results" class="cmd-results"></div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
