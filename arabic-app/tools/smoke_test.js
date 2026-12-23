@@ -23879,6 +23879,18 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       } catch (e) { o.err = String(e && e.message || e).slice(0, 200); }
       state.uiLang = keep.lang; setTheme(keep.theme); conjState.jumla = keep.jumla; conjState.dabt = keep.dabt; conjState.dabtMode = keep.mode; conjState.jadhr = keep.jadhr; conjState.root = keep.root; conjState.form = keep.form; conjState.lab = keep.lab; try { closeSheet(); } catch (e) {}
       return o; });
+    // the same measurement on a phone, where the summary's legend needs two lines (12.3 px moved there until v488); the page gets its former width back
+    const was = page.viewportSize(); let ph; try { await page.setViewportSize({ width: 390, height: 844 }); ph = await page.evaluate(async () => {
+      const W = ms => new Promise(res => setTimeout(res, ms)), o = {}, keep = { lang: state.uiLang, jumla: conjState.jumla, lab: conjState.lab };
+      try { await document.fonts.ready; document.getElementById('conjOpen').click(); await W(60);
+        for (const lang of ['en', 'tr']) { state.uiLang = lang; const b = document.querySelector('.sheet .tabs button[data-lab="jumla"]'); if (b) b.click(); await W(80);
+          const inp = document.getElementById('jumlaIn'), out = document.getElementById('jumlaOut'), t0 = performance.now(); inp.value = 'ذهب الطالب إلى المدرسة في الصباح'; inp.dispatchEvent(new Event('input'));
+          while (!(out.querySelectorAll('li.vrow[data-tier]').length === 6 && out.querySelector('.yq-sum[data-yq-sum]:not([data-yq-sum=""]) small')) && performance.now() - t0 < 30000) await W(20);
+          const u = out.querySelector('.vlist'), sm = out.querySelector('.yq-sum'), y1 = u.getBoundingClientRect().top, q = [sm.innerHTML, sm.getAttribute('data-yq-sum')]; sm.innerHTML = '…'; sm.setAttribute('data-yq-sum', ''); const y0 = u.getBoundingClientRect().top; sm.innerHTML = q[0]; sm.setAttribute('data-yq-sum', q[1]);
+          o[lang] = [Math.abs(y1 - y0), Math.round(sm.querySelector('small').getBoundingClientRect().height)]; } } catch (e) { o.err = String(e && e.message || e).slice(0, 200); }
+      state.uiLang = keep.lang; conjState.jumla = keep.jumla; conjState.lab = keep.lab; try { closeSheet(); } catch (e) {} return o; }); } finally { if (was) await page.setViewportSize(was); }
+    console.log('      the summary at 390 px (px moved, height of the legend): ' + J(ph));
+    if (ph.err || !ph.en || !ph.tr) bad.push('at 390 px: ' + J(ph)); else for (const lang of ['en', 'tr']) if (ph[lang][0] > 1) bad.push(lang + ': at 390 px the summary line moved the cards by ' + ph[lang][0] + ' px');
     if (d.err) bad.push('the display threw: ' + d.err);
     else { for (const lang of ['en', 'tr']) { const R = d[lang] || {};
         if (!(lang === 'en' ? /\d+ of 6 words certain/.test(R.sum) : /6 kelimeden \d+'[a-zıüö]+ kesin/.test(R.sum))) bad.push(lang + ': the summary line: ' + J(R.sum));
