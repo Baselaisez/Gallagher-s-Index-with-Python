@@ -1,0 +1,163 @@
+{
+ "_": "v373-RULE — precision read by hand: of 100 random rule records per book (evaluate.sample, seed 373, the extractor as frozen at 18a024d8, before the held-out ledgers were read), which do NOT state a rule, a definition, a division, an exception or a school's view of grammar. Read by the agent, not by the owner or a teacher.",
+ "books": {
+  "ibn_aqil": {
+   "role": "held-out",
+   "statements": 3444,
+   "records": 2680,
+   "kinds": {
+    "ruling": 859,
+    "raw": 764,
+    "condition": 632,
+    "list": 471,
+    "definition": 354,
+    "disagreement": 256,
+    "exception": 108
+   },
+   "recall": [
+    744,
+    806
+   ],
+   "recall_one_record": [
+    538,
+    806
+   ],
+   "precision": [
+    92,
+    100
+   ],
+   "not_rules": [
+    "ibn_aqil:1017.2",
+    "ibn_aqil:5500.1",
+    "ibn_aqil:7189.1",
+    "ibn_aqil:6980.3",
+    "ibn_aqil:7332.1",
+    "ibn_aqil:5454.5",
+    "ibn_aqil:8625.1",
+    "ibn_aqil:7223.2"
+   ],
+   "not_rules_are": "fragments of a list or a condition without its answer (19, 20, 45), the analysis or the example of a witness (33, 47, 50, 51, 98)"
+  },
+  "izhar": {
+   "role": "held-out",
+   "statements": 379,
+   "records": 329,
+   "kinds": {
+    "list": 106,
+    "ruling": 81,
+    "definition": 64,
+    "condition": 63,
+    "raw": 50,
+    "exception": 11,
+    "disagreement": 4
+   },
+   "recall": [
+    133,
+    163
+   ],
+   "recall_one_record": [
+    72,
+    163
+   ],
+   "precision": [
+    94,
+    100
+   ],
+   "not_rules": [
+    "izhar:177.4",
+    "izhar:6.1",
+    "izhar:65.2",
+    "izhar:92.3",
+    "izhar:189.5",
+    "izhar:65.3"
+   ],
+   "not_rules_are": "a heading (57), fragments cut inside a sentence (36, 81, 88), the author arguing (68, 92)"
+  },
+  "shudhur": {
+   "role": "tune",
+   "statements": 2264,
+   "records": 1538,
+   "kinds": {
+    "raw": 726,
+    "ruling": 502,
+    "list": 437,
+    "definition": 321,
+    "condition": 145,
+    "disagreement": 68,
+    "exception": 65
+   },
+   "recall": [
+    200,
+    234
+   ],
+   "recall_one_record": [
+    172,
+    234
+   ],
+   "precision": [
+    77,
+    100
+   ],
+   "not_rules": [
+    "shudhur:1381.2",
+    "shudhur:1784.1",
+    "shudhur:430.7",
+    "shudhur:2521.1",
+    "shudhur:568.1",
+    "shudhur:639.1",
+    "shudhur:1031.4",
+    "shudhur:1038.1",
+    "shudhur:1381.1",
+    "shudhur:1328.1",
+    "shudhur:2212.1",
+    "shudhur:226.4",
+    "shudhur:2268.2",
+    "shudhur:1885.1",
+    "shudhur:223.1",
+    "shudhur:360.1",
+    "shudhur:328.3",
+    "shudhur:145.5",
+    "shudhur:2057.4",
+    "shudhur:1474.2",
+    "shudhur:1474.1",
+    "shudhur:127.3",
+    "shudhur:986.4"
+   ],
+   "not_rules_are": "mostly the author analysing or glossing an āya or a verse in an e-text that writes no stops"
+  },
+  "marah": {
+   "role": "tune",
+   "statements": 691,
+   "records": 510,
+   "kinds": {
+    "ruling": 283,
+    "raw": 181,
+    "condition": 64,
+    "list": 55,
+    "disagreement": 39,
+    "exception": 37,
+    "definition": 32
+   },
+   "recall": [
+    510,
+    664
+   ],
+   "recall_one_record": [
+    486,
+    664
+   ],
+   "precision": [
+    95,
+    100
+   ],
+   "not_rules": [
+    "marah:436.4",
+    "marah:17.1",
+    "marah:415.1",
+    "marah:412.1",
+    "marah:390.1"
+   ],
+   "not_rules_are": "an objection or its answer (47, 52, 95), a fragment (16), the book's own order (23)"
+  }
+ }
+}

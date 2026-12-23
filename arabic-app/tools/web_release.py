@@ -3,7 +3,9 @@
 
     python3 tools/web_release.py                 # → dist/qissa-web-v<N>/ + dist/qissa-web-v<N>.zip (+ .nginx.conf, .headers.json)
     python3 tools/web_release.py --no-zip        # the folder only
-    python3 tools/web_release.py --no-precompress   # no .gz / .br beside the text files
+    python3 tools/web_release.py --precompress      # .gz / .br copies beside the text files + the rules that serve them (OFF by default since
+                                                    # 2026-12-22: the owner's host took the rewrite to «reader.html.br» but not the <FilesMatch> that names its
+                                                    # Content-Encoding, and visitors saw raw Brotli bytes; only for a host where that was tried and works)
     python3 tools/web_release.py --app-voice     # keep the app's generated voice (rendered at deploy time; see qissa-pages.yml)
     python3 tools/web_release.py --out DIR       # another dist folder
 
@@ -89,6 +91,9 @@ def headers_common(policy):
     }
 
 
+PRE = "--precompress" in sys.argv   # see the module docstring
+
+
 def write_htaccess(site, policy, version):
     H = headers_common(policy)
     L = [f"# Qissa web app — build qissa-v{version}, written by tools/web_release.py (v372-OPS). Apache 2.4 (shared hosting, cPanel).",
@@ -102,18 +107,23 @@ def write_htaccess(site, policy, version):
           "  # ---- HTTPS: every request on http:// goes to https:// (the service worker and the install need it)",
           "  RewriteCond %{HTTPS} !=on", "  RewriteCond %{HTTP:X-Forwarded-Proto} !=https",
           r"  RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$ [NC]",
-          "  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]",
+          "  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]"]
+    if PRE:
+        L += [
           "  # ---- precompressed copies (written by web_release.py): Brotli, then gzip, when the browser takes it and the file exists",
           r"  RewriteCond %{HTTP:Accept-Encoding} \bbr\b", r"  RewriteCond %{REQUEST_FILENAME}\.br -s",
           r"  RewriteRule ^(.+)\.(" + "|".join(TEXT_EXT) + r")$ $1.$2.br [L]",
           r"  RewriteCond %{HTTP:Accept-Encoding} \bgzip\b", r"  RewriteCond %{REQUEST_FILENAME}\.gz -s",
           r"  RewriteRule ^(.+)\.(" + "|".join(TEXT_EXT) + r")$ $1.$2.gz [L]"]
-    for ext in TEXT_EXT:
-        L.append(f"  RewriteRule \\.{ext}\\.(br|gz)$ - [T={MIME[ext].replace('; ', ';')},E=no-gzip:1,E=no-brotli:1]")
-    L += ["</IfModule>", "<IfModule mod_headers.c>",
+        for ext in TEXT_EXT:
+            L.append(f"  RewriteRule \\.{ext}\\.(br|gz)$ - [T={MIME[ext].replace('; ', ';')},E=no-gzip:1,E=no-brotli:1]")
+    L += ["</IfModule>"]
+    if PRE:
+        L += ["<IfModule mod_headers.c>",
           '  <FilesMatch "\\.br$">', "    Header set Content-Encoding br", "    Header append Vary Accept-Encoding", "  </FilesMatch>",
           '  <FilesMatch "\\.gz$">', "    Header set Content-Encoding gzip", "    Header append Vary Accept-Encoding", "  </FilesMatch>",
-          "</IfModule>", "",
+              "</IfModule>"]
+    L += ["",
           "# ---- compression on the fly, for what has no precompressed copy (the host may have only one of the two)",
           "<IfModule mod_brotli.c>", "  AddOutputFilterByType BROTLI_COMPRESS " + " ".join(sorted({MIME[e].split(';')[0] for e in TEXT_EXT})), "</IfModule>",
           "<IfModule mod_deflate.c>", "  AddOutputFilterByType DEFLATE " + " ".join(sorted({MIME[e].split(';')[0] for e in TEXT_EXT})), "</IfModule>", "",
@@ -185,7 +195,7 @@ location / {{
 
 def write_headers_json(path, policy, version):
     path.write_text(json.dumps({"version": version, "common": headers_common(policy), "mime": MIME, "cache": CACHE,
-                                "precompressed": list(TEXT_EXT)}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+                                "precompressed": list(TEXT_EXT) if PRE else []}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
 def precompress(site):
@@ -218,7 +228,7 @@ def main():
     write_htaccess(site, policy, v)
     write_nginx(out / f"{name}.nginx.conf", policy, v)
     write_headers_json(out / f"{name}.headers.json", policy, v)
-    npc, nbr = (0, 0) if "--no-precompress" in a else precompress(site)
+    npc, nbr = precompress(site) if PRE else (0, 0)
     files = [f for f in site.rglob("*") if f.is_file()]
     total = sum(f.stat().st_size for f in files)
     gz = sum((Path(str(f) + ".gz").stat().st_size if Path(str(f) + ".gz").exists() else f.stat().st_size) for f in raw_files)

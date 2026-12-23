@@ -12,16 +12,18 @@ is scratch (`…/scratchpad/v371/p/inventory_gen.py`); re-run it when an engine 
 
 ## Totals
 
-| | before v371-P | after round 1 | after round 2 | after round 3 | after round 4 (v371-Q) | after round 5 (v372-OOP) |
-|---|---:|---:|---:|---:|---:|---:|
-| engines in the page (this list) | 110 | 110 | 110 | 110 | **112** (+ `Qawaid371`, written after this list was made, and `QawaidAtlas`, which the generator's name filter missed) | **113** (+ `NasikhGate`, which the name filter missed) |
-| with a Python twin, whole | 1 (`IshtiqaqEngine`) | 5 | **6** (+ `sarfDerive`, the conjugator; `sjSeatHamza` now its own twin, `HamzaSeat`) | 6 | **9** (+ `QawaidEngine`, `Qawaid368`, `Qawaid371`: the Qawāʿid checker) | **14** (+ `ShartEngine`, `TaqdimEngine`, `NasikhGate`, `NidaEngine`, `LazimEngine`) |
-| with a Python twin, in part | 1 | 2 | **4** (`IlalEngine`, `RootFinder`, + `MaqsudEngine`'s passive and seat, `HamzaEngine.laterSeat`) | **6** (+ `CaseEngine.claim`, `SignEngine.classify`: the first naḥw twins) | 6 | **8** (+ `IdafaEngine`'s reading: chain, notChain334, hasAl, isDefinite; `TaalluqEngine`'s ẓarf reading: zarfBase328, endVowel328, timeZarf328) |
-| trainers only (a Python / Node script fits the page's model offline, no runtime twin) | 2 | 2 | 2 | 2 | 2 | 2 |
-| no twin | 106 | 101 | 98 | **96** | **95** (− the two checker classes, + `QawaidAtlas`) | **89** (− the six above; `NasikhGate` enters whole) |
-| twins compared with the page over the shelf, pinned at 0 | 1 check | 2 checks | **3 checks** (+ «v371-P — the conjugator's twins agree»: 31,178 (root, form, bāb) items, 1.77 M cells) | **4 checks** (+ «v371-P — the case engine's twins agree»: 97,170 tokens × claim and sign class) | **5 checks** (+ «v371-Q — the Qawāʿid checker's twins agree»: 10,330 sentences, 51,692 ledger lines; 16,343 sentences and 82,526 lines with every shelf sentence also turned wrong) | **6 checks** (+ «v372-OOP — the reading gates' twins agree»: 10,346 sentences, 1,518,337 answers; 16,450 sentences and 2,428,510 answers with every shelf sentence also turned wrong; LazimEngine's ledger 1,972 verbs / 21,126 uses) |
-| named by no smoke check | 8 | 8 | 8 | 8 | 8 | 8 |
+| | before v371-P | after round 1 | after round 2 | after round 3 | after round 4 (v371-Q) | after round 5 (v372-OOP) | after round 6 (v373-TWIN) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| engines in the page (this list) | 110 | 110 | 110 | 110 | **112** (+ `Qawaid371`, written after this list was made, and `QawaidAtlas`, which the generator's name filter missed) | **113** (+ `NasikhGate`, which the name filter missed) | **114** (+ `Qawaid373`, written this round) |
+| with a Python twin, whole | 1 (`IshtiqaqEngine`) | 5 | **6** (+ `sarfDerive`, the conjugator; `sjSeatHamza` now its own twin, `HamzaSeat`) | 6 | **9** (+ `QawaidEngine`, `Qawaid368`, `Qawaid371`: the Qawāʿid checker) | **14** (+ `ShartEngine`, `TaqdimEngine`, `NasikhGate`, `NidaEngine`, `LazimEngine`) | **15** (+ `Qawaid373`) |
+| with a Python twin, in part | 1 | 2 | **4** (`IlalEngine`, `RootFinder`, + `MaqsudEngine`'s passive and seat, `HamzaEngine.laterSeat`) | **6** (+ `CaseEngine.claim`, `SignEngine.classify`: the first naḥw twins) | 6 | **8** (+ `IdafaEngine`'s reading: chain, notChain334, hasAl, isDefinite; `TaalluqEngine`'s ẓarf reading: zarfBase328, endVowel328, timeZarf328) | **9** (+ `SentenceAnalyzer`: `fusedJarr`; `RootFinder` gains its noun lexicon — `nounIndex` / `nounFromCorpus`, its most-asked function; `DabtEngine` gains the pass `kanaGate327`) |
+| trainers only (a Python / Node script fits the page's model offline, no runtime twin) | 2 | 2 | 2 | 2 | 2 | 2 | 2 |
+| no twin | 106 | 101 | 98 | **96** | **95** (− the two checker classes, + `QawaidAtlas`) | **89** (− the six above; `NasikhGate` enters whole) | **88** (− `SentenceAnalyzer`, in part now; `Qawaid373` enters whole; RootFinder and DabtEngine were already «in part») |
+| twins compared with the page over the shelf, pinned at 0 | 1 check | 2 checks | **3 checks** (+ «v371-P — the conjugator's twins agree»: 31,178 (root, form, bāb) items, 1.77 M cells) | **4 checks** (+ «v371-P — the case engine's twins agree»: 97,170 tokens × claim and sign class) | **5 checks** (+ «v371-Q — the Qawāʿid checker's twins agree»: 10,330 sentences, 51,692 ledger lines; 16,343 sentences and 82,526 lines with every shelf sentence also turned wrong) | **6 checks** (+ «v372-OOP — the reading gates' twins agree»: 10,346 sentences, 1,518,337 answers; 16,450 sentences and 2,428,510 answers with every shelf sentence also turned wrong; LazimEngine's ledger 1,972 verbs / 21,126 uses) | **9 checks** (+ «v373-TWIN — the noun lexicon's twin agrees»: 1,076,713 questions; «… Qawaid373»: 12,554 / 43,703 sentences; «… the decision's passes: kanaGate327»: every call; and the checker / case / gates checks now run on the twins' lexicon and ẓarf reading) |
+| named by no smoke check | 8 | 8 | 8 | 8 | 8 | 8 | 8 |
 
+Round 6 (v373-TWIN) twinned the noun lexicon every engine asks, wired it and the ẓarf reading into the case twin, ran the checker on the
+gates' twins, and added the first rule class of round 2 from the books (`Qawaid373`) and the decision's pass `kanaGate327` — see «Round 6» below.
 The naḥw side's first twins landed in round 3 (`qissa_core/core_grammar/nahw/case.py`, `sign.py`) — see «Round 3» below; the plan they followed is kept after it.
 Round 4 (v371-Q) put the Qawāʿid checker on them (`qissa_core/core_grammar/nahw/qawaid/`) — see «Round 4» below. Round 5 (v372-OOP) twinned the
 reading gates the checker consults and the transitivity ledger (`nahw/idafa.py`, `shart.py`, `taqdim.py`, `nasikh.py`, `nida.py`, `zarf.py`, `lazim.py`) — see «Round 5».
@@ -260,7 +262,7 @@ Each family lands only at 0 disagreements on the shelf.
 | ṣarf | `IshtiqaqEngine` | derived nouns: root + wazn → the origin form, the iʿlāl steps, the surface; reads a written noun back (analysis by synthesis); the maṣdar tendency | core_grammar/sarf: Deriver (build), Analyzer (read), SemanticDeducer, LawTable — the same law table | test_sarf.py; «v371-T» sarf_agree.py, 10,281 words, 0 disagreements | 9 |
 | ṣarf | `Lamiyya371` | Lāmiyyat al-Afʿāl R1–R4: the muḍāriʿ's ʿayn by class, the qiyās maṣdar, مَفْعَلَة of abundance, the hollow / فَاعَلَ past passive | sarf/lamiyya.py MudariQiyas, MasdarQiyas, MafalaBuilder, HollowPassive (v371-P) | test_lamiyya.py (the ledger's probes); «v371-P» R1 10,656 / R2 9 / R3 1,205 / R4 26,407 inputs, 0 disagreements; the shelf 824 / 835 both | 16 |
 | ṣarf | `MaqsudEngine` | al-Maqṣūd's model roots recited through the Emsile row, the ten paradigm blocks, the bābs | partly: majhul + seat → sarf/tasrif/passive.py FormIPassive, hamza.py MaqsudSeat (the lab's Form I passive); the recitation blocks — none | through «v371-P — the conjugator's twins agree» (20,706 passives) | 41 |
-| ṣarf | `RootFinder` | a typed form → its root, form and bāb: the corpus's paradigms first (corpusIndex, the inverted bare index), then the rules | corpusIndex only → sarf/bab.py ShelfIndex (v371-P); the root finding — none | through BabLookup / shelf_r1 | 101 |
+| ṣarf | `RootFinder` | a typed form → its root, form and bāb: the corpus's paradigms first (corpusIndex, the inverted bare index), then the rules | corpusIndex only → sarf/bab.py ShelfIndex (v371-P); nounIndex / nounFromCorpus → nahw/noun_lexicon.py NounLexicon (v373-TWIN); the root finding — none | through BabLookup / shelf_r1; «v373-TWIN — the noun lexicon's twin agrees» | 101 |
 | ṣarf | `sarfDerive` | the conjugator: a full paradigm (māḍī, muḍāriʿ, amr, the governed and passive cells) for a root class, form and bāb | sarf/tasrif: Conjugator (FormIConjugator, AugmentedConjugator, NunOfVII, DoubledJussive, HamzatedAndLafif, RootClassifier, Endings) (round 2) | test_tasrif.py; «v371-P — the conjugator's twins agree»: 31,178 (root, form, bāb) items, 1.77 M cells, 0 disagreements; the shelf's 2,025 stored paradigms | 29 |
 | ṣarf | `sjAttested` | which form / bāb a stored paradigm recites (its bāb line, else the two ʿayn vowels of its wazn) | sarf/bab.py attested() (v371-P) | test_lamiyya.py (through BabLookup) | 7 |
 | ṣarf | `sjMajhul` | the passive built by the vowel rule «ضُمَّ أَوَّلُهُ وَكُسِرَ مَا قَبْلَ آخِرِهِ»; recognition reads it | sarf/lamiyya.py PassiveVowelRule (v371-P) | test_lamiyya.py; «v371-P», 21,961 present cells, 0 disagreements | 10 |
@@ -280,7 +282,7 @@ Each family lands only at 0 disagreements on the shelf.
 | naḥw | `AmilEngine` | ʿāmil / maʿmūl: who governs whom in a sentence | — | — | 0 |
 | naḥw | `AnEngine` | أَنْ the maṣdar particle or the lightened أَنَّ, by what follows | — | — | 1 |
 | naḥw | `CaseEngine` | the case a word's seat settles (rafʿ / naṣb / jarr / jazm / mabnī) or silence | claim → nahw/case.py CaseEngine (Preamble, ClosedClass, BuiltNouns, Construct, Neighbours, MoodReader, NounEnding + the passes MaSeat, DecadeNasb, MaNegation) (round 3); the other engines it consults arrive as an oracle; laMudaf330 / humanCase — none | test_case.py; «v371-P — the case engine's twins agree»: 97,170 tokens, 0 disagreements; the authored lines 79,016 / 80,181 (research/case-hoca-v371.md) | 67 |
-| naḥw | `DabtEngine` | the vowelling engine: decides every ending and the seat of each word (the decision engine) | — | — | 463 |
+| naḥw | `DabtEngine` | the vowelling engine: decides every ending and the seat of each word (the decision engine) | the contract → `nahw/decision.py` (v372-ENG); the pass `kanaGate327` → `nahw/kana_gate.py` (v373-TWIN); the body — none | «v372-ENG — the decision's twins agree», «v373-TWIN — the decision's passes: kanaGate327» | 463 |
 | naḥw | `DamirEngine` | the pronouns: kind, person, seat | — | — | 8 |
 | naḥw | `Determ361` | the deterministic post-pass on Murib's line (fixed formulas: سُقْيًا، حَمْدًا …) | — | — | 1 |
 | naḥw | `FahmEngine` | the Muḥallil: a new sentence read by the same rules as the stories | — | — | 8 |
@@ -317,7 +319,7 @@ Each family lands only at 0 disagreements on the shelf.
 | naḥw | `RoleEngine` | reads a stored iʿrāb line and names the word's function (the role colours) | — | — | 14 |
 | naḥw · model | `RuleMiner` | mines governor → seat rules from the authored lines and grades DabtEngine | — | — | 11 |
 | naḥw · model | `SeatModel` | a naive-Bayes seat predictor over RuleMiner's features | — | — | 7 |
-| naḥw | `SentenceAnalyzer` | the analyzer: a sentence → rows (peel, lexicon, paradigm cell, kind, the seats' first reading) | — | — | 358 |
+| naḥw | `SentenceAnalyzer` | the analyzer: a sentence → rows (peel, lexicon, paradigm cell, kind, the seats' first reading) | `fusedJarr` → `nahw/fused.py` `FusedJarr` (v373-TWIN); the walk — none | «v372-OOP» (every recorded answer) | 358 |
 | naḥw | `Sh336Engine` | the remaining Shudhūr rules (backlog §3 items 1–10) | — | — | 8 |
 | naḥw | `ShartEngine` | the conditional frame: adāt, shart, jawāb, the fāʾ | **whole** (round 5): nahw/shart.py `ShartReader.read` (`ShartFrame`), + `Murib._shart` (`murib_shart`); `InshaEngine.lawTamanni`, `RootFinder.fromCorpus`'s tense an oracle | test_gates.py; «v372-OOP — the reading gates' twins agree»: 10,346 sentences × read and _shart, 0 differ | 16 |
 | naḥw | `ShartIsmEngine` | the conditional nouns that make two verbs jussive | — | — | 3 |
@@ -393,3 +395,31 @@ Whole twins 9 → 10 (`NasikhGate`), in part 6 → 7 (`DabtEngine.decide`: the c
 3. the v371 post-passes on `decide` (`Nahw371`'s seats, `Fil371`'s voice) and `Murib.officeCase` (the case twin's largest oracle);
 4. `IdafaEngine.chain` + `notChain334`, then the loop itself, family by family (the jarr letters and the iḍāfa first: 18,484 tokens).
 
+
+## Round 6 — the noun lexicon, the checker on the twins, the first pass of the decision (v373-TWIN, 2026-12-22)
+
+**Chosen by weight** (Round 5's list): `RootFinder.nounFromCorpus` was the gates' most-asked outside question (36,864 on the smoke set) and the
+case twin's (169,151 recorded answers) and the checker's (69,296 `nn` + 141 `nidx`); swapping `qawaid.GateEngines` into the checker's own run
+was the step Round 5 named; the decision's passes were ENG's list (`kanaGate327` first).
+
+| page engine | Python twin | held by | measured 2026-12-22 |
+|---|---|---|---|
+| `RootFinder.nounIndex` (`nounGen341` + `Istilah372.feed`), `nounFromCorpus` (`_nounFromCorpus0` / `00`, `_vowelAlt193`, `_agree193`, `homographs194`, the v362 / v337 / wave-174 choices) | `nahw/noun_lexicon.py` `NounLexicon` → `NounHit` | «v373-TWIN — the noun lexicon's twin agrees» (tools/noun_page373.js → noun_agree373.py) | index 7,587 keys; 1,076,713 questions (every written form of the shelf, its segments, lemmas, plurals, and each word turned 22 ways), 391,590 nouns, **0 differ**; breaks: wave 193 off 1,795, v362 4, v337 8, wave 174 8,475, the grammarians' table 413, v333 A58 6,329 |
+| the gates' lexicon question | `nahw/lexicon_oracle.py` `LexiconGateOracle` | «v372-OOP» (`gates_agree372.py --twin-nouns`) | 1,537,252 answers 0 differ; the record's `nn` never read; 33,908 recorded answers = the twin's |
+| the case twin's token oracle `nn`, `zarf`, `endV` | `nahw/token_oracle.py` `TwinTokenOracle` (NounLexicon, ZarfReader) | «v371-P» (`case_agree.py --twins`) | 102,095 tokens the same; nn 169,151 · zarf 79,701 · endV 79,701 recorded = twin |
+| the checker's gates and lexicon | `qawaid.GateEngines(…, lexicon=)` over the gates' outside answers (`log.gate`, now recorded by tools/qawaid_page371.js) | «v371-Q» (`qawaid_agree.py --gates`) | 10,510 sentences, 52,553 lines, **0 differ**, 0 questions never asked; the record read only for `pure` 989, `alone` 710, `sign` 804, `lex` 94, `art` 6, `lazim` 2, `doer` 1 |
+| `SentenceAnalyzer.fusedJarr` (the closed list and the peel) | `nahw/fused.py` `FusedJarr` → `Fused` (tables in `gate_tables.py`, generated) | «v372-OOP» (`--twin-nouns` answers `fused_jarr` too) | 61,747 questions by the twin; 40,680 recorded answers = the twin's; the record's `fj` never read (the gates and the checker's `--gates` run) |
+| `Qawaid373` (new: A1 the relative after أَمَّا) | `nahw/qawaid373.py` | «v373-TWIN — Qawaid373 …» (qawaid_page373.js → qawaid_agree373.py) | 43,703 sentences (whole set), A1 3,429, **0 differ** |
+| `DabtEngine.kanaGate327` (a pass of the decision; reads `NasikhGate`, twinned) | `nahw/kana_gate.py` `KanaGate` (`PassThrew` where the page's pass throws) | «v373-TWIN — the decision's passes: kanaGate327» (kana_page373.js wraps the pass, kana_agree373.py) | 9,044 sentences, 1,831 calls with a sister, 142 renamings, **0 differ**; breaks: the verb's pronoun 28, the written ḍamma 27, COND 156, the verb stop 45 (the `_punctAt` stop not reached) |
+| `DabtEngine.diptoteObj330` (a pass of the decision; asks `MamnuEngine.verdict`) | `nahw/diptote_obj.py` `DiptoteObject` (the verdicts handed in, recorded) | the same check | smoke set 371 calls recorded, 207 verdicts, 6 renamings (the controls), 0 differ |
+
+**What the records still hold** after this round, for the checker: `Murib._decidePure` (the decision), `Qawaid368.aloneVerb` (the analyzer on
+one word), `SignEngine.classify`'s MamnuEngine answers, `DabtEngine.lex` / `articleOn`, `LazimEngine.lazim` (2 questions; the mined ledger
+needs `RootFinder.fromCorpus(…).root`), `Murib.doerSlot334` (1; it asks `Murib.ruleOf`, the decision); for the gates: `RootFinder.fromCorpus`'s
+tense (1,625 in the checker's run, 3,018 in the gates'), `DabtEngine.sifaShape` (7), `InshaEngine.lawTamanni` (176 / 342).
+
+**The next twins, in order of value:** `RootFinder.fromCorpus` (the corpus index from the paradigms, `walkCandidates`, `_fromCorpusWalk`: ~22 KB — it needs `sjAttested`,
+`paradigmBares136`, `formCandidates` first); the decision's next passes (`relabel170`, `encObj327`, `diptoteObj330`, `natChain333`) on the same
+wrapper (kana_page373.js records a pass call by call without touching the decision); `MansubEngine` (62 KB, 339 lines, a dozen outside
+questions — `DabtEngine.core / articleOn / masdarShape`, `WaznEngine.mizan`, `LazimEngine`: after `fromCorpus`); `Murib.doerSlot334` once the
+decision's rule is a record the checker carries.

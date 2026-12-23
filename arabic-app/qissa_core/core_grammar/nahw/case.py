@@ -336,6 +336,16 @@ class MoodReader:
             return None
         return v
 
+    @staticmethod
+    def _nun_root373(r: Any, host: str) -> bool:
+        """V373-INT: «أَنْ تَسْتَعِينَ» — the nūn is the verb's own last root letter and the person none of the five (the page's CaseEngine.nunRoot373)."""
+        cell = r.cell
+        if not cell:
+            return False
+        form = bare(str(cell.get("form") or ""))
+        person = cell["person"] if isinstance(cell.get("person"), int) else cell.get("i")  # a derived cell's person: «تُفْتَنُونَ» (root ف ت ن) is one of the five
+        return person in (0, 3, 6, 12, 13) and bare(str(r.root or "")).endswith("ن") and bool(re.search("[^ن]ن$", form)) and bare(host).endswith(form)
+
     def decide(self, c: Ctx) -> Any:
         r, w, i, rows = c.r, c.w, c.i, c.rows
         if not r.kind_.startswith("verb"):
@@ -389,7 +399,7 @@ class MoodReader:
             return Claim("raf")
         if host.endswith("ْنَ"):
             return Claim("mabni")
-        if _t("\u064f\u0651?ونَ$|\u064e\u0651?انِ$|\u0650\u0651?ينَ$", host) and len(re.sub("^[وف]?ل(?=[يتنأ])", "", hb, count=1)) >= 5:
+        if _t("\u064f\u0651?ونَ$|\u064e\u0651?انِ$|\u0650\u0651?ينَ$", host) and not self._nun_root373(r, host) and len(re.sub("^[وف]?ل(?=[يتنأ])", "", hb, count=1)) >= 5:
             return Claim("raf")
         marks = [ch for ch in host if ch in "\u064b\u064c\u064d\u064e\u064f\u0650\u0652"]
         last = marks[-1] if marks else None

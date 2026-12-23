@@ -15,7 +15,7 @@ const SENTENCE = ([fs0, withAr]) => fs0.map(([a, c, d]) => { const st = STORIES[
       const read = () => rows.map((_, i) => { try { return CaseEngine.claim(rows, i); } catch (e) { return { err: String(e.message || e) }; } });
       const s0 = sig(), claims = read(), rw = sig() !== s0 ? 1 : 0;
       const T = (f) => { try { return f(); } catch (e) { return { err: String(e && e.message || e).slice(0, 80) }; } };
-      const pick = r => ({ w: r.w, kind: r.kind, pk: r.pk, cell: r.cell ? { tense: r.cell.tense, form: r.cell.form, gov: r.cell.gov } : null, lemma: r.lemma, root: r.root, enc: r.enc, seg: r.seg,
+      const pick = r => ({ w: r.w, kind: r.kind, pk: r.pk, cell: r.cell ? { tense: r.cell.tense, form: r.cell.form, gov: r.cell.gov, i: r.cell.i, person: r.cell.person } : null, lemma: r.lemma, root: r.root, enc: r.enc, seg: r.seg,
         afterJarr: !!r.afterJarr, fusedJarr: !!r.fusedJarr, construct: r.construct ? { letter: r.construct.letter } : null, notes: (r.notes || []).map(z => z.en || ''),
         tawkid326: r.tawkid326 ? { bina: r.tawkid326.bina, gov: r.tawkid326.gov } : null, adad330: r.adad330 ? { part: r.adad330.part } : null, sure: !!r.sure,
         punct: r.punct || null, kindNoun: !!r.__kindNoun, ya163: !!r.__ya163, ya187: !!r.__ya187, nahy: !!r.nahy, wazn: r.wazn, realize: r.realize ? { cases: r.realize.cases, manner: r.realize.manner, by: r.realize.by } : null });

@@ -100,9 +100,20 @@ else
   printf 'cls -1 "%s/"\n' "$DEPLOY_PATH" | lf > "$W/root.txt"; printf 'cls -1 "%s/data/"\n' "$DEPLOY_PATH" | lf > "$W/data.txt"
   : > "$W/del.lftp"
   while IFS= read -r f; do f="${f%/}"; f="${f##*/}"
-    [[ "$f" =~ ^app-[0-9a-f]{10}\.js(\.br|\.gz)?$ ]] && [ ! -f "$B/$f" ] && echo "rm \"$DEPLOY_PATH/$f\"" >> "$W/del.lftp"; done < "$W/root.txt"
+    [[ "$f" =~ ^(app-[0-9a-f]{10}\.js(\.br|\.gz)?|(reader|index|privacy)\.html\.(br|gz)|(sw\.js|manifest\.webmanifest)\.(br|gz))$ ]] && [ ! -f "$B/$f" ] && echo "rm \"$DEPLOY_PATH/$f\"" >> "$W/del.lftp"; done < "$W/root.txt"
   while IFS= read -r f; do f="${f%/}"; f="${f##*/}"
     [[ "$f" =~ ^[a-z][0-9]+-[0-9a-f]{10}\.js(\.br|\.gz)?$ ]] && [ ! -f "$B/data/$f" ] && echo "rm \"$DEPLOY_PATH/data/$f\"" >> "$W/del.lftp"; done < "$W/data.txt"
   if [ -s "$W/del.lftp" ]; then echo "== removing $(wc -l < "$W/del.lftp") file(s) of older builds"; lf < "$W/del.lftp"; fi
   echo "== live: $DEPLOY_PATH (sw.js stamp $(grep -o "qissa-v[0-9]*" "$B/sw.js" | head -1))"
+  # 5. what a BROWSER gets (2026-12-22: the first launch answered 200 with the right type, and the body was raw Brotli bytes): the pages and the
+  # code are asked for as a browser asks, and the decoded body must be the file that was sent
+  SITE="${DEPLOY_SITE_URL:-https://${DEPLOY_USER##*@}}"
+  if [[ "$SITE" =~ ^https?://[^/]+\. ]]; then BADS=0
+    for f in index.html reader.html "$(basename "$(ls "$B"/app-*.js | head -1)")"; do
+      h="$(curl -sS -m 90 -H 'Accept-Encoding: br, gzip, deflate' -D - -o "$W/raw" "$SITE/$f" | tr -d '\r' | grep -iE '^(HTTP/|server:|content-type:|content-encoding:|vary:|cache-control:)' | tr '\n' ' ')" || true
+      curl -sS -m 90 --compressed -o "$W/body" "$SITE/$f" || true
+      if cmp -s "$W/body" "$B/$f"; then r="the file as sent"; else r="NOT THE FILE AS SENT"; BADS=1; fi
+      echo "browser: $f — $r; on the wire $(stat -c %s "$W/raw" 2>/dev/null || echo 0) of $(stat -c %s "$B/$f") bytes; $h"; done
+    [ "$BADS" = 0 ] || { echo "::error::the site is uploaded but a browser does not get the files as they were sent (the lines above)"; exit 1; }
+  fi
 fi

@@ -88,6 +88,11 @@ class QalbWawYa(PhonologicalRule):
 
     def apply(self, u: List[Unit], ctx: Context) -> bool:
         for i in range(len(u) - 1):
+            # (v373-RULE) the yāʾ first: سَيْوِد → سَيِّد (Ibn ʿAqīl l. 9967) — a written sukūn, after a fatḥa or a ḍamma
+            if (i and u[i].c == "ي" and u[i].m == SUKUN and u[i + 1].c == "و" and is_short(u[i + 1].m) and vowel(u[i + 1].m)
+                    and vowel(u[i - 1].m) in (FATHA, DAMMA)):
+                u[i + 1].c = "ي"
+                return True
             if u[i].c == "و" and is_sakin(u[i]) and u[i + 1].c == "ي":
                 u[i].c = "ي"
                 return True

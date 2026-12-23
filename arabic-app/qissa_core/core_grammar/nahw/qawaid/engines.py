@@ -311,17 +311,19 @@ class GateEngines:
     ``LazimEngine.lazim`` (nahw/lazim.py, given a mined ``TransitivityLedger``). Everything else is asked of ``base``.
 
     The twins read the sentence's ``rows`` and put their own five outside questions (the lexicon, a corpus cell's tense, the adjective's
-    shape, the wish of لَوْ, the fused jarr letter) to ``oracle`` — a :class:`~..oracle.GateOracle`.
+    shape, the wish of لَوْ, the fused jarr letter) to ``oracle`` — a :class:`~..oracle.GateOracle`. (v373-TWIN) Given a ``lexicon``
+    (:class:`~..noun_lexicon.NounLexicon`), the checker's own lexicon questions (``noun``, ``noun_index_has``) are the twin's too.
     """
 
-    def __init__(self, base: Engines, rows: Sequence[Mapping[str, Any]], oracle: GateOracle, ledger: Optional[Any] = None) -> None:
+    def __init__(self, base: Engines, rows: Sequence[Mapping[str, Any]], oracle: GateOracle, ledger: Optional[Any] = None,
+                 lexicon: Optional[Any] = None) -> None:
         from ..idafa import IdafaReader
         from ..nasikh import NasikhGate
         from ..nida import NidaReader
         from ..shart import ShartReader
         from ..taqdim import TaqdimReader
         from ..zarf import ZarfReader
-        self._base, self._rows, self._oracle, self._ledger = base, list(rows), oracle, ledger
+        self._base, self._rows, self._oracle, self._ledger, self._lexicon = base, list(rows), oracle, ledger, lexicon
         self._idafa, self._shart, self._taqdim = IdafaReader(), ShartReader(), TaqdimReader()
         self._nasikh, self._nida, self._zarf = NasikhGate(), NidaReader(), ZarfReader()
 
@@ -354,6 +356,18 @@ class GateEngines:
     def zarf_base(self, i: int) -> Optional[ZarfBase]:
         z = self._zarf.base(self._rows[i] if 0 <= i < len(self._rows) else None)
         return ZarfBase(z.has_pron, bool(z.time)) if z else None
+
+    # (v373-TWIN) the lexicon: RootFinder.nounFromCorpus and nounIndex().has answered by nahw/noun_lexicon.py, given a NounLexicon
+    def noun(self, word: str) -> Optional[LexEntry]:
+        if self._lexicon is None:
+            return self._base.noun(word)
+        h = self._lexicon.lookup(word)
+        return LexEntry(h.pos if isinstance(h.pos, str) else "", h.lemma if isinstance(h.lemma, str) else "") if h is not None else None
+
+    def noun_index_has(self, letters: str) -> bool:
+        if self._lexicon is None:
+            return self._base.noun_index_has(letters)
+        return letters in self._lexicon.index
 
     def lazim(self, lemma: str, root: str) -> bool:
         if self._ledger is None:
