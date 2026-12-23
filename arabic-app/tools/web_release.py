@@ -25,7 +25,7 @@ import base64, gzip, hashlib, json, os, re, shutil, subprocess, sys, time, zipfi
 from pathlib import Path
 
 APP = Path(__file__).resolve().parents[1]
-HASHED = r"(?:app|[a-z]\d+)-[0-9a-f]{10}(?:\.b)?\.(?:js|bin)"     # pubsplit's content-named files (app-<h>.js, data/d1-<h>.js; packed (v375-WEB): g1- v1- s1- p<k>- o<k>-<h>.bin)
+HASHED = r"(?:app|[a-z]\d+|second|net|rt|ort|worker)-[0-9a-f]{10}(?:\.b)?\.(?:js|bin)"     # pubsplit's content-named files (app-<h>.js, data/d1-<h>.js; packed (v375-WEB): g1- v1- s1- p<k>- o<k>-<h>.bin); (v377-ML) model/second- net- rt- ort- worker- (tools/ml/web/pack_web.py)
 STORED = r"-[0-9a-f]{10}\.b\.(?:js|bin)$"   # (v375-WEB) the stored form: Brotli 11 bytes under their own name (tools/stored_br.js), in the bundle's sibling folder <name>.b
 TEXT_EXT = ("html", "js", "json", "webmanifest", "css", "svg", "txt", "xml", "map")
 MIME = {  # extension → Content-Type (the host's own list may lack the newer ones: .webmanifest, .wasm, .onnx, woff2)
@@ -44,7 +44,7 @@ CACHE = [
     (r"^sw\.js$", NOCACHE),                                   # the worker: the browser must see a new stamp at once
     (r"^(?:.*/)?[^/]*\.html$|^$", NOCACHE),                    # the entrance page, the reader, the privacy page (revalidated)
     (r"^manifest\.webmanifest$", NOCACHE),
-    (rf"^(?:data/)?{HASHED}$", LONG),                          # one name, one content, forever
+    (rf"^(?:data/|model/)?{HASHED}$", LONG),                          # one name, one content, forever
     (r"^pictures/[a-z0-9-]+-[0-9a-f]{10}\.(?:webp|avif|jpg|png)$", LONG),   # (v375-WEB) named by content (tools/picture.py)
     (r"^narration/.*-[0-9a-f]{10}\.(?:m4a|aac|mp3|ogg|opus)$", LONG),
     (r"^icons/", "public, max-age=604800"),
@@ -208,7 +208,7 @@ location ~ /\\. {{ deny all; }}
 location = /sw.js {{
     add_header Cache-Control "{NOCACHE}" always;
 {add('    ')}}}
-location ~ "^/(?:data/)?{HASHED}$" {{   # quoted: nginx reads a bare {{10}} as a block
+location ~ "^/(?:data/|model/)?{HASHED}$" {{   # quoted: nginx reads a bare {{10}} as a block
     add_header Cache-Control "{LONG}" always;
 {add('    ')}}}
 location ~ \\.(?:html|webmanifest)$ {{

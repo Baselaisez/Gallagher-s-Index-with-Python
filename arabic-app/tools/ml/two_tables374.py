@@ -1,13 +1,12 @@
 # -*- coding: utf-8 -*-
-"""(v374-ML) THE SECOND TABLE ON ANY PAGE: build it, prove it, size it. Nothing here is wired into the site.
+"""(v374-ML) THE SECOND TABLE ON ANY PAGE: build it, prove it, size it. Nothing here changes the site.
 
   python3 tools/ml/two_tables374.py build --page reader.html --model L.json --lists names374.txt --out G.html
         the page with the second table inside (rule 5 + the form filter + the guard); it stops when a hook does not fit the page exactly once
   bash    tools/ml/prove374.sh PAGE OUTDIR SETS_DIR L.json names374.txt
         under the caller's lock: PAGE and its built twin on the three calibration sets, the certain set compared, the guard's firings counted
   python3 tools/ml/two_tables374.py certain --a LIVE_DIR --b TWIN_DIR SET…
-  python3 tools/ml/two_tables374.py late --model L.json --lists names374.txt --out second374.json
-        the one late file (table + lists), to be sized by node (gzip 9, Brotli 11, Brotli 0)
+(v377: the page carries the classes itself; build only hands them the data, as the hosted copy's late file does — tools/ml/web/pack_web.py)
 """
 import argparse, hashlib, json, pathlib, sys
 ML = pathlib.Path(__file__).resolve().parent; rd = lambda p: pathlib.Path(p).read_text(encoding="utf-8")
@@ -37,10 +36,11 @@ def build(page, model, lists, out):
         nonlocal s
         if s.count(a) != 1: sys.exit("!! this hook fits the page %d times, not once: %s" % (s.count(a), a[:90]))
         s = s.replace(a, b)
-    for a, b in HOOKS: r(a, b)
-    r("{ const vowel369 = DabtEngine.vowel;", rd(ML / "second_prior374.js").replace("/*DATA*/", rd(lists)) + "{ const vowel369 = DabtEngine.vowel;")
-    js = json.dumps(data(model), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
-    r("static D = null;", "static D = " + js + ";"); pathlib.Path(out).write_text(s, encoding="utf-8"); print("built", out, hashlib.sha256(s.encode()).hexdigest())
+    N, F = (x.split('"')[1] for x in rd(lists).split("; ")); js = json.dumps(dict(data(model), names=N, fixed=F), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+    if "class New374 " not in s:   # a page from before v377
+        for a, b in HOOKS: r(a, b)
+        r("{ const vowel369 = DabtEngine.vowel;", rd(ML / "second_prior374.js") + "{ const vowel369 = DabtEngine.vowel;")
+    r("{ const vowel369 = DabtEngine.vowel;", "New374.take(" + js + ");\n{ const vowel369 = DabtEngine.vowel;"); pathlib.Path(out).write_text(s, encoding="utf-8"); print("built", out, hashlib.sha256(s.encode()).hexdigest())
 
 
 def certain(a, b, sets):
@@ -60,12 +60,9 @@ def certain(a, b, sets):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(); sub = p.add_subparsers(dest="cmd", required=True)
-    for n in ("build", "late"):
+    for n in ("build",):
         q = sub.add_parser(n); q.add_argument("--model", required=True); q.add_argument("--lists", required=True); q.add_argument("--out", required=True)
-        if n == "build": q.add_argument("--page", required=True)
+        q.add_argument("--page", required=True)
     q = sub.add_parser("certain"); q.add_argument("--a", required=True); q.add_argument("--b", required=True); q.add_argument("sets", nargs="+"); A = p.parse_args()
     if A.cmd == "build": build(A.page, A.model, A.lists, A.out)
-    elif A.cmd == "certain": sys.exit(certain(A.a, A.b, A.sets))
-    else:
-        N, F = (x.split('"')[1] for x in rd(A.lists).split("; ")); d = data(A.model); d["names"] = N; d["fixed"] = F
-        pathlib.Path(A.out).write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"); print(A.out, pathlib.Path(A.out).stat().st_size, "bytes")
+    else: sys.exit(certain(A.a, A.b, A.sets))

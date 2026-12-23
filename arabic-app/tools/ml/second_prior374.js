@@ -18,7 +18,7 @@ class Lafz374 {
    ending (no tanwīn, no kasra without the article); a spelling that is also a common word is a name only in a nasab. */
 class Asma374 {
   static RASM = true; static FIXED = true; static NAMES = true; static fired = [];
-  /*DATA*/
+  static N = ""; static F = "";   /* the lists: New374.take */
   static bare(w){ return String(w || "").normalize("NFC").replace(/[ً-ْٰـ]/g, ""); }
   static norm(w){ let s = String(w || "").normalize("NFC").replace(/[«»،.:!؟؛"()\[\]{}ـ]/g, "").replace(/[ۖ-ۭٓ]/g, "").replace(/إ(?![ً-ِ])/g, "إِ").replace(/اً/g, "ًا").replace(/ىً/g, "ًى");
     s = s.replace(/([ء-ي])اَ/g, "$1َا").replace(/([ء-ي])[ىي]ِ(?![ء-ي])/g, "$1ِي").replace(/([ء-ي])وُ(?![ء-يً-ّ])/g, "$1ُو");
@@ -44,6 +44,7 @@ class Asma374 {
    from the engine's words with pass 1's certain words fixed as context and answers the others. The first table alone says «certain». */
 class New374 extends Tashkil369 {
   static _cache = new Map(); static _cc = new Map(); static _meta = undefined; static SHOW1 = false; static D = null;
+  static take(d){ this.D = d; Asma374.N = d.names; Asma374.F = d.fixed; Asma374._l = null; this._meta = undefined; this._cache.clear(); this._cc.clear(); }   /* the late file: the table and the guard's two lists */
   static ready(){ if (this._meta === undefined) this._meta = this.D ? this.D.meta : null; return !!this._meta; }
   static line(key){ const T = this.D.table; let lo = 0, hi = T.length; while (lo < hi) { const mid = (lo + hi) >> 1, s = T.lastIndexOf("\n", mid - 1) + 1, e = T.indexOf("\t", s), k = T.slice(s, e); if (k === key) { const z = T.indexOf("\n", e); return T.slice(e + 1, z < 0 ? T.length : z); } if (k < key) { const z = T.indexOf("\n", mid); if (z < 0) break; lo = z + 1; } else hi = s; } return null; }
   static rankFrames(F, c){ const M = this._meta, mask = (1 << M.frame.bits) - 1, W = this.D.f; let tot = 0; for (const x of F) tot += Math.pow(2, x.q / 4);

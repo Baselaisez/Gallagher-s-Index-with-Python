@@ -152,8 +152,10 @@ else
   # of the run, so a mirror by time would send them all again with every deploy; the name says what is in them, so the same name and size stay
   for d in pictures narration; do [ -d "$B/$d" ] && [ -n "$(find "$B/$d" -type f -regextype posix-extended -regex ".*-[0-9a-f]{10}\.$MEDIA" | head -1)" ] || continue
     printf 'mirror -R %s --no-perms --no-empty-dirs --ignore-time --include "-[0-9a-f]{10}\\.%s$" "%s" "%s"\n' "$PAR" "$MEDIA" "$B/$d" "$DEPLOY_PATH/$d" >> "$W/a.lftp"; done
+  # 1c. (v377-ML) model/: named by content too (30 MB) — sent when they are new, before the code that names them; an older one stays
+  if [ -d "$B/model" ]; then printf 'mirror -R %s --no-perms --ignore-time "%s" "%s"\n' "$PAR" "$B/model" "$DEPLOY_PATH/model" >> "$W/a.lftp"; fi
   # 2. everything else but the entry files (icons, the privacy page, narration)
-  printf 'mirror -R %s --no-perms %s "%s" "%s"\n' "$PAR" "$ENTRY_GLOBS --exclude-glob app-*.js* --exclude-glob data/ --exclude \"-[0-9a-f]{10}\\.$MEDIA\$\"" "$B" "$DEPLOY_PATH" >> "$W/a.lftp"
+  printf 'mirror -R %s --no-perms %s "%s" "%s"\n' "$PAR" "$ENTRY_GLOBS --exclude-glob app-*.js* --exclude-glob data/ --exclude-glob model/ --exclude \"-[0-9a-f]{10}\\.$MEDIA\$\"" "$B" "$DEPLOY_PATH" >> "$W/a.lftp"
   # 3. the entry files, sw.js last of all
   for f in .htaccess manifest.webmanifest manifest.webmanifest.br manifest.webmanifest.gz reader.html.br reader.html.gz reader.html index.html.br index.html.gz index.html sw.js.br sw.js.gz sw.js; do
     s="$B"; case "$f" in reader.html|index.html) s="$P";; esac

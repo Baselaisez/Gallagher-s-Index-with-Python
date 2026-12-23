@@ -57056,6 +57056,7 @@ class Tashkil369 {
   static under(y, out){ const sp = t => { const r = []; for (const ch of String(t || "").normalize("NFC").replace(/ـ/g, "")) { if (/[ً-ْٰ]/.test(ch)) { if (r.length) r[r.length - 1] += ch; } else r.push(ch); } return r; };
     const A = sp(y), Bo = sp(out); if (A.length !== Bo.length) return false;
     for (let j = 0; j < A.length; j++) { if (A[j][0] !== Bo[j][0]) return false; for (const m of A[j].slice(1)) if (!Bo[j].includes(m)) return false; } return true; }
+  static first = null;   /* the second table's pass (New374): the first pass's words */
   static MODE = "on";   /* "observe": the corpus's reading rides on each word (c369) and nothing is changed — the calibration's tap */
   static puncts(text, n){ const out = [], marked = []; for (const t of String(text || "").normalize("NFC").trim().split(/\s+/)) { const w = this.bw(t); const m = t.match(/([،؛:])[»"”)]*$/);
       if (!w) { if (out.length && m && !out[out.length - 1]) out[out.length - 1] = m[1]; continue; } out.push(m ? m[1] : ""); marked.push(/[ً-ْ]/.test(t)); }
@@ -57069,13 +57070,14 @@ class Tashkil369 {
     const segs = R.length === W.length ? R.map(r => r && Array.isArray(r.seg) ? r.seg.map(s => this.bw(s)) : null) : null;
     const obs = this.MODE === "observe"; let c1 = null, c2 = null, pp = null; const tally = { certain: 0, likely: 0, open: 0 };
     for (let i = 0; i < W.length; i++) { const x = W[i]; if (!x) { c2 = c1; c1 = null; pp = null; continue; }
-      const E = String(x.out || x.w || ""); const skip = x.rasm368 !== undefined;   /* the muṣḥaf's rasm restored letter by letter: not ours to redress. (Full mode vowels from the letters alone — the engine strips what was typed — so a typed vowel is not a constraint here; endings mode keeps every typed vowel.) */
+      const E = String(x.out || x.w || ""), f1 = this.first ? this.first[i] : null, held1 = !!f1 && f1.tier === "certain"; const skip = x.rasm368 !== undefined;   /* the muṣḥaf's rasm restored letter by letter: not ours to redress. (Full mode vowels from the letters alone — the engine strips what was typed — so a typed vowel is not a constraint here; endings mode keeps every typed vowel.) */
       const o = skip ? null : this.readOne(B, P, segs, i, c1, c2, pp);
       if (!o) { const k0 = ["none|" + (x.src || "") + "|" + (x.rule || ""), "none|" + (x.src || ""), "none"]; const d0 = this.policy({ keys: k0 }, T);
-        if (obs) x.c369 = { rel: "none", keys: k0 }; else if (T && !skip) { x.tier = d0.p >= TH[0] ? "certain" : d0.p >= TH[1] ? "likely" : "open"; x.p = Math.round(d0.p * 100) / 100; x.alts = []; x.why369 = /[ً-ْ]/.test(E) ? (x.src === "lexicon" || x.src === "cell" ? "lexicon" : "rule") : "bare"; tally[x.tier]++; }
+        if (obs) x.c369 = { rel: "none", keys: k0 }; else if (T && !skip && !held1) { x.tier = d0.p >= TH[0] && !this.first ? "certain" : d0.p >= TH[1] ? "likely" : "open"; x.p = Math.round(d0.p * 100) / 100; x.alts = []; x.why369 = /[ً-ْ]/.test(E) ? (x.src === "lexicon" || x.src === "cell" ? "lexicon" : "rule") : "bare"; tally[x.tier]++; }
         c2 = c1; const e0 = this.endOf(E); c1 = e0 || null; pp = null; continue; }
       const a = this.atoms(o, x, B[i + 1]);
       if (obs) { a.alts = this.alts(o, 3); x.c369 = a; c2 = c1; c1 = o.cls || "x"; pp = o.pat; continue; }
+      if (held1) { c2 = c1; if (a.ef >= 0) { c1 = a.ecls || "x"; pp = o.fr[a.ef].x.pat; } else { c1 = this.endOf(E) || null; pp = null; } continue; }   /* the first table's certain word: fixed, and what the next word sees */
       const d = this.policy(a, T); let out = E, opt = d.opt;
       if (opt === "C") out = a.C; else if (opt === "EM" && a.EM) out = a.EM; else if (opt === "CE" && a.CE) out = a.CE; else opt = "E";
       if (opt === "E" && a.rel === "same" && !a.lia && /ْا/.test(E)) { opt = "C"; out = a.C; }   /* «رَوْاهُ»: a sukūn before an alif is no reading — the table's dress of the same word */
@@ -57098,12 +57100,13 @@ class Tashkil369 {
              the ḍamma when cut off with its meaning intended — Qaṭr al-Nadā, «قَبْلُ وَبَعْدُ») against «مِنْ بَعْدِ مَا»; the engine's v365 rule reads that, the
              corpus cannot: the engine's word stands («أَمَّا بَعْدُ», and «رَأَيْتُهُ مِنْ بَعْد» is not forced to بَعْدُ). */
       else if (opt !== "E" && ((x.src === "kept" && /^[وف]?[اأإ]ما$/.test(B[i])) || /^[وف]?(قبل|بعد)$/.test(B[i]))) { opt = "E"; out = E; }
+      { const why = !this.first || !f1 ? null : !Lafz374.legal(out) ? "form" : Asma374.refuse(f1.out, out, i ? B[i - 1] : "", B[i + 1] || ""); if (why) { Lafz374.fired.push([out, f1.out, why]); for (const k of Object.keys(x)) delete x[k]; Object.assign(x, f1); const e1 = String(f1.out || ""), a1 = this.atoms(o, f1, B[i + 1]); c2 = c1; if (a1.ef >= 0) { c1 = a1.ecls || "x"; pp = o.fr[a1.ef].x.pat; } else { c1 = this.endOf(e1) || null; pp = null; } tally[x.tier] = (tally[x.tier] || 0) + 1; continue; } }
       if (opt !== "E" && out && out !== E) { x.was369 = x.out; x.out = out; x.src369 = opt; }
       const held = opt0 !== "E" && opt !== opt0;   /* a guard kept the engine against the table: two readings, the corpus's among the alternatives */
-      x.tier = held ? "open" : d.p >= TH[0] ? "certain" : d.p >= TH[1] ? "likely" : "open"; x.p = held ? 0.5 : Math.round(d.p * 100) / 100; tally[x.tier]++;
+      x.tier = held ? "open" : d.p >= TH[0] && !this.first ? "certain" : d.p >= TH[1] ? "likely" : "open"; x.p = held ? 0.5 : Math.round(d.p * 100) / 100; tally[x.tier]++;
       x.why369 = opt === "E" ? (a.rel === "same" ? "agree" : (x.src === "lexicon" || x.src === "cell") && a.rel !== "bare" ? "engine" : "rule") : this.WHY[a.rel] || "model";
       const al = []; const fin = this.eq(x.out); for (const y of [E, a.C, a.EM, a.CE, ...this.alts(o, 3)]) { if (!y || !/[ً-ْ]/.test(y) || /ّْ|ْ[ء-ي]ْ$/.test(y)) continue; const q = this.eq(y);   /* no reading: a sukūn on a shadda (إِنّْ), two sukūns closing the word (أَعْلَنْتْ) */ if (q !== fin && !this.under(y, x.out) && !al.some(z => this.eq(z) === q)) al.push(y); }
-      x.alts = x.tier === "certain" ? [] : al.slice(0, 3);
+      x.alts = x.tier === "certain" ? [] : (this.first ? al.filter(y => Lafz374.legal(y) && !(Asma374.RASM && Asma374.loose(y))) : al).slice(0, 3); if (this.first && x.p > 0.99) x.p = 0.99;
       /* what the next word sees: the frame and slot mark as decided */
       if (opt === "C") { c2 = c1; c1 = o.cls || "x"; pp = o.pat; } else if (opt === "CE") { c2 = c1; c1 = a.ec || "x"; pp = o.pat; }
       else if (opt === "EM") { c2 = c1; c1 = a.emCls || "x"; pp = o.fr[a.ef].x.pat; }
@@ -57141,11 +57144,73 @@ class Tashkil369 {
     }
   }
 }
+// ── v377-ML BEGIN · the second table (CLAUDE.md «v377-ML»; tools/ml/second_prior374.js is this block, word for word)
+/* A FORM NO WORD OF ARABIC HAS (v374): what a table may not put on the screen, whatever its numbers say. Letters and marks only:
+   a vowelless letter may not open a word (but the waṣl alif), two vowelless letters may not meet inside it, a bare opening alif is a waṣl alif
+   and is followed by a sukūn or a shadda (or by the article's lām moved before another waṣl alif: الِاسْم), tanwīn closes the word, and a
+   sukūn does not sit on a shadda. */
+class Lafz374 {
+  static fired = [];
+  static legal(w){ const L = []; for (const ch of String(w || "").normalize("NFC").replace(/ـ/g, "")) { if (/[ً-ْٰ]/.test(ch)) { if (L.length) L[L.length - 1].m += ch; } else if (/[ء-غف-يٱ]/.test(ch)) L.push({ c: ch, m: "" }); }
+    const n = L.length; if (!n || L.every(x => !x.m)) return true; const su = x => x.m.includes("ْ"), sh = x => x.m.includes("ّ"), vo = x => /[ً-ِٰ]/.test(x.m);
+    if (su(L[0]) && !/[اٱ]/.test(L[0].c)) { if (!/^[بم]$/.test(L[0].c) || !/^(?:بن|بنة|مرؤ|مرأ|مرئ)/.test(L.map(x => x.c).join(""))) return false; }   /* بْنُ: the waṣl alif of ابْن is not written between two names */
+    for (let i = 0; i < n; i++) { const x = L[i]; if (su(x) && sh(x)) return false; if (/[ً-ٍ]/.test(x.m) && i < n - 1 && !(i === n - 2 && /[اىو]/.test(L[n - 1].c) && /^ّ?$/.test(L[n - 1].m))) return false;
+      if (su(x) && i + 1 < n - 1 && su(L[i + 1])) return false; }
+    const a = L[0], b = L[1], c = L[2];
+    if (a && a.c === "ا" && !a.m && b && vo(b) && !sh(b) && !(b.c === "ل" && c && /[اٱ]/.test(c.c) && !c.m)) return false;
+    return true; }
+}
+/* WHAT THE SECOND TABLE MAY NOT UNDO (v374), each rule with its own switch. RASM: a shadda with no vowel is refused unless an unmarked alif follows.
+   FIXED: a fixed word keeps the one form the shelf writes. NAMES: a name the shelf or a glossary writes keeps its stem, and a proven diptote its
+   ending (no tanwīn, no kasra without the article); a spelling that is also a common word is a name only in a nasab. */
+class Asma374 {
+  static RASM = true; static FIXED = true; static NAMES = true; static fired = [];
+  static N = ""; static F = "";   /* the lists: New374.take */
+  static bare(w){ return String(w || "").normalize("NFC").replace(/[ً-ْٰـ]/g, ""); }
+  static norm(w){ let s = String(w || "").normalize("NFC").replace(/[«»،.:!؟؛"()\[\]{}ـ]/g, "").replace(/[ۖ-ۭٓ]/g, "").replace(/إ(?![ً-ِ])/g, "إِ").replace(/اً/g, "ًا").replace(/ىً/g, "ًى");
+    s = s.replace(/([ء-ي])اَ/g, "$1َا").replace(/([ء-ي])[ىي]ِ(?![ء-ي])/g, "$1ِي").replace(/([ء-ي])وُ(?![ء-يً-ّ])/g, "$1ُو");
+    s = s.replace(/([ء-ي])ا/g, (m, c, at, all) => (c === "و" && at + 2 === all.length) || c === "ا" ? m : c + "َا").replace(/([ً-ْ])ا[َُِ]/g, "$1ا").replace(/^ا[َُِ](?=[ء-ي](?:[ً-ِ]?ّ|ْ|(?![ً-ْ])))/, "ا");
+    s = s.replace(/ٱ/g, "ا").replace(/[أإآ]/g, "ا").replace(/ْ/g, "").replace(/ىٰ/g, "ى").replace(/َ?ٰ/g, "َ").replace(/ََ/g, "َ").replace(/ى/g, "ي");
+    return s.replace(/^([ء-ي])([ً-ِ]?)ّ/, "$1$2").normalize("NFC"); }
+  static split(w){ let n = this.norm(w), pre = ""; const len = x => x.replace(/[^ء-ي]/g, "").length;
+    for (let r = 0; r < 2; r++) for (const p of ["وَ", "فَ", "بِ", "لِ", "كَ"]) if (n.startsWith(p) && len(n) > 3) { n = n.slice(2); pre += p[0]; break; }
+    const m = /^اَ?ل/.exec(n); if (m && len(n) > 4) { n = n.slice(m[0].length).replace(/^([ء-ي])ّ/, "$1"); pre += "ال"; } return [pre, n]; }
+  static stem(n){ if (this.bare(n) === "عمرو") return n.replace(/ر[ً-ْ]?(و)[ً-ْ]?$/, "ر$1"); let m = /(ً)(ّ?)([اي]?)$/.exec(n); if (m) return n.slice(0, m.index) + m[2] + m[3]; m = /([ٌ-ِ])(ّ?)$/.exec(n); return m ? n.slice(0, m.index) + m[2] : n; }
+  static lists(){ if (this._l) return this._l; const names = new Map(), fixed = new Map(); for (const e of this.N.split("|")) { const [s, f] = e.split(" "); names.set(s, f || ""); } for (const f of this.F.split("|")) fixed.set(this.bare(f), this.norm(f)); return (this._l = { names, fixed }); }
+  static letters(w){ return String(w || "").normalize("NFC").match(/[ء-يٱ][ً-ْٰ]*/g) || []; }
+  static full(w){ return this.letters(w).slice(0, -1).every(c => /[ً-ِْٰ]/.test(c) || /^[اىويآ]/.test(c)); }
+  static loose(w){ const L = this.letters(w); return L.some((c, i) => c.includes("ّ") && !/[ً-ِْٰ]/.test(c) && !(i + 1 < L.length && /^[اٱىوي]$/.test(L[i + 1]))); }
+  static nasab(pv, nx){ return /^(?:ابن|بن|بنت|ام|و?اب[اوي]|وابن)$/.test(this.bare(pv)) || /^(?:بن|ابن|بنت)$/.test(this.bare(nx)); }
+  /* why the first word stands; null: the second may have it */
+  static refuse(p1, out, pv, nx){ const a = this.norm(p1), b = this.norm(out); if (a === b) return null; if (this.RASM && this.loose(out)) return "shadda";
+    const { names, fixed } = this.lists(); if (this.FIXED) { const f = fixed.get(this.bare(out)); if (f && b !== f && a === f) return "fixed"; } if (!this.NAMES) return null;
+    const [q, n1] = this.split(p1), s1 = this.stem(n1), fl = names.get(s1); if (fl === undefined || !this.full(p1) || (fl.includes("a") && !this.nasab(pv, nx))) return null;
+    const [r, n2] = this.split(out); if (this.stem(n2) !== s1 || r !== q) return "stem"; return fl.includes("d") && !q.includes("ال") && /[ًٌٍِ]ّ?ا?$/.test(n2) ? "diptote" : null; }
+}
+/* THE SECOND TABLE (v374): the larger prior, fetched after the first. Pass 1 is today's, whole sentence, first table only; pass 2 starts again
+   from the engine's words with pass 1's certain words fixed as context and answers the others. The first table alone says «certain». */
+class New374 extends Tashkil369 {
+  static _cache = new Map(); static _cc = new Map(); static _meta = undefined; static SHOW1 = false; static D = null;
+  static take(d){ this.D = d; Asma374.N = d.names; Asma374.F = d.fixed; Asma374._l = null; this._meta = undefined; this._cache.clear(); this._cc.clear(); }   /* the late file: the table and the guard's two lists */
+  static ready(){ if (this._meta === undefined) this._meta = this.D ? this.D.meta : null; return !!this._meta; }
+  static line(key){ const T = this.D.table; let lo = 0, hi = T.length; while (lo < hi) { const mid = (lo + hi) >> 1, s = T.lastIndexOf("\n", mid - 1) + 1, e = T.indexOf("\t", s), k = T.slice(s, e); if (k === key) { const z = T.indexOf("\n", e); return T.slice(e + 1, z < 0 ? T.length : z); } if (k < key) { const z = T.indexOf("\n", mid); if (z < 0) break; lo = z + 1; } else hi = s; } return null; }
+  static rankFrames(F, c){ const M = this._meta, mask = (1 << M.frame.bits) - 1, W = this.D.f; let tot = 0; for (const x of F) tot += Math.pow(2, x.q / 4);
+    const out = F.map(x => { let s = 4 * (x.q / 4 - Math.log2(tot)) / M.frame.scale; if (F.length > 1) for (const f of this.frameFeats(c, x.pat)) s += W.charCodeAt(this.crc(f) & mask) - 79; return { x, s }; }); out.sort((a, b) => b.s - a.s); return out; }
+  static rankSlots(c, pat, mk){ const M = this._meta, mask = (1 << M.ending.bits) - 1, W = this.D.e, sc = [0, 0, 0, 0, 0, 0, 0];
+    for (const f of this.endFeats(c, pat)) { const r = (this.crc(f) & mask) * 7; for (let k = 0; k < 7; k++) sc[k] += W.charCodeAt(r + k) - 79; }
+    const out = []; for (let k = 0; k < 7; k++) if (!mk || (mk >> k) & 1) out.push({ cls: this.SL[k], s: sc[k] }); out.sort((a, b) => b.s - a.s); return out; }
+  static both(v, text){ if (Tashkil369.MODE !== "on" || !this.ready()) return Tashkil369.pass(v, text);
+    const W0 = v.words.map(x => x && Object.assign({}, x)); Tashkil369.pass(v, text); if (!v.tier369) return;
+    const one = v.words.map(x => x && Object.assign({}, x)), v2 = Object.assign({}, v, { words: W0.map((x, i) => x && one[i].tier === "certain" ? Object.assign({}, one[i]) : x) });
+    this.first = one; try { this.pass(v2, text); } finally { this.first = null; } if (this.SHOW1) return;
+    const t = { certain: 0, likely: 0, open: 0 }; for (let i = 0; i < v.words.length; i++) { const x = v.words[i], y = v2.words[i]; if (!x) continue; if (x.tier !== "certain" && y && y.tier) { for (const k of Object.keys(x)) delete x[k]; Object.assign(x, y); } if (x.tier) t[x.tier]++; } v.tier369 = t; }
+}
+// ── v377-ML END
 { const vowel369 = DabtEngine.vowel; let depth369 = 0;
   DabtEngine.vowel = function(text, mode, ...rest){
     const typed = !!this._noHints365 || !Array.isArray(this._pos24G);
     depth369++; let v; try { v = vowel369.call(this, text, mode, ...rest); } finally { depth369--; }
-    if (!depth369 && typed && !Tashkil369.OFF && v && Array.isArray(v.words) && v.words.length) { try { if (mode === "full") Tashkil369.pass(v, typeof text === "string" ? text : ""); else Tashkil369.passEnd(v, typeof text === "string" ? text : ""); } catch (e) { if (Tashkil369.THROW) throw e; } }
+    if (!depth369 && typed && !Tashkil369.OFF && v && Array.isArray(v.words) && v.words.length) { try { if (mode === "full") New374.both(v, typeof text === "string" ? text : ""); else Tashkil369.passEnd(v, typeof text === "string" ? text : ""); } catch (e) { if (Tashkil369.THROW) throw e; } }
     return v; };
 }
 /* (v369-vowel) THE EMPHATIC NŪN OF A TYPED ROOT. The conjugation lab drew «نُونُ التَّوْكِيدِ» for a quadriliteral only; the ṣarf books print it
@@ -57379,6 +57444,28 @@ button.dabt-w.yq-likely, button.dabt-w.yq-open { text-decoration-line: underline
 { const J369 = jadhrOne; jadhrOne = function (w) { let h = J369(w); try { h = Yaqin369.root(w, h); } catch (e) {} return h; }; }
 { const C369 = renderConjOut; renderConjOut = function () { C369.apply(this, arguments); try { Yaqin369.conj(); } catch (e) {} }; }
 // ── v369-roles END
+// ── v377-ML BEGIN · the late files and the model on the device (tools/ml/second_page377.js, word for word but the list of files)
+/* (v377-ML) THE LATE FILES OF THE MODELS (tools/ml/web/pack_web.py writes this list; --check proves it). They belong to the hosted copy only: the
+   one-file reader, the APK and the test suite never ask for one. Each is named by its content and kept by the page in the cache «qissa-model»,
+   which no update empties; a file of an older name goes when its successor is in. */
+const MODEL377 = {"second":["model/second-977513ef90.bin",988614]};
+const Files377 = {
+  can(){ return Late374.on && /^https?:$/.test(location.protocol) && typeof DecompressionStream === "function"; },
+  saver(){ const c = navigator.connection; return !!(c && (c.saveData || /(^|-)[23]g$/.test(c.effectiveType || ""))); },
+  async cache(){ try { return window.caches ? await caches.open("qissa-model") : null; } catch (e) { return null; } },
+  async has(...ks){ const c = await this.cache(); if (!c) return false; for (const k of ks) if (!(await c.match(MODEL377[k][0]).catch(() => null))) return false; return true; },
+  // the bytes of one file: from the device, else from the site (told as they come), and then kept
+  async get(k, on, signal){ const [n, size] = MODEL377[k], c = await this.cache(), hit = c && await c.match(n).catch(() => null); if (hit) { const b = await hit.arrayBuffer(); if (b.byteLength === size) { if (on) on(size); return b; } }
+    const r = await fetch(n, { signal }); if (!r.ok || !r.body) throw new Error(n + " " + r.status); const u = new Uint8Array(size), rd = r.body.getReader(); let at = 0;
+    for (;;) { const { done, value } = await rd.read(); if (done) break; if (at + value.length > size) throw new Error("not the file " + n); u.set(value, at); at += value.length; if (on) on(at); } if (at !== size) throw new Error("cut off " + n);
+    if (c) { try { await c.put(n, new Response(u, { headers: { "content-type": /\.js$/.test(n) ? "text/javascript" : "application/octet-stream" } })); const stem = "/model/" + k + "-"; for (const q of await c.keys()) if (q.url.includes(stem) && !q.url.endsWith(n)) await c.delete(q); } catch (e) {} }
+    return u.buffer; },
+};
+/* the second table: asked for once the whole shelf is in, never on data-saver. Until it is there, and wherever it cannot be, the first table answers alone. */
+New374.late = async function(){ if (this.D || this.asked || !MODEL377.second || !Files377.can() || (Files377.saver() && !(await Files377.has("second")))) return; this.asked = true;
+  try { const b = await Files377.get("second"); this.take(JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).text())); window.__second377 = performance.now(); } catch (e) { this.asked = false; addEventListener("online", () => this.late(), { once: true }); } };
+if (Late374.on) { const go = () => setTimeout(() => New374.late(), 1500); if (BODY341.ready()) go(); else BODY341.wait(go, undefined, "count:second377"); }
+// ── v377-ML END
 // ── v369-D BEGIN · compact cards with pictures (CLAUDE.md «v369-D»). The door's card is small — a strip shows three and the edge of a
 // fourth — a square picture, the Arabic title under it, one quiet line. The pictures are flat drawings of a place or a thing (never a
 // person or an animal), files of content/covers/ carried here by the build as CSS-ready data URIs; content/covers.json gives every story
