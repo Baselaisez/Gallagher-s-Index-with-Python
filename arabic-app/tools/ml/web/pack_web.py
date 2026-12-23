@@ -4,9 +4,10 @@
 
   python3 tools/ml/web/pack_web.py table --model L.json --lists tools/ml/names374.txt
         second-<h>.bin   the second table of the vowelling prior (gzip of the JSON New374.D takes; two_tables374.data)
-  VENV/python tools/ml/web/pack_web.py net --trial DIR --ort DIST          (needs onnx; DIR = ft_export.py --web: model.onnx, meta.json, vocab.txt)
+  VENV/python tools/ml/web/pack_web.py net --trial DIR --ort DIST | worker | books --file P.gz          (net needs onnx; DIR = ft_export.py --web: model.onnx, meta.json, vocab.txt)
         net-<h>.bin      the student with its vowel head only: gzip of «Q377», the length of a JSON header, the header, vocab.txt, the ONNX file
         rt-<h>.bin       onnxruntime-web's WebAssembly (MIT), gzip      ort-<h>.js   its module, as published      worker-<h>.js   ft_web.js + harekele_worker.js
+  python3 tools/ml/web/pack_web.py books --file P.gz                     books-<h>.bin   the books' count (tools/ml/books377.py pack)
   python3 tools/ml/web/pack_web.py --check
         the page's line MODEL377 names exactly the files that are there, with their sizes, and every name is its content's
 The files are fetched by the page alone (never by an install, never on data-saver) and kept in the cache «qissa-model». gzip inside, so no host packs
@@ -14,7 +15,7 @@ them again; a browser without DecompressionStream does as today."""
 import argparse, gzip, hashlib, json, pathlib, re, struct, sys
 WEB = pathlib.Path(__file__).resolve().parent; APP = WEB.parents[2]; OUT = APP / "prototype/model"; PAGE = APP / "prototype/reader.html"
 LINE = re.compile(r"^const MODEL377 = (\{.*\});", re.M)
-NAME = re.compile(r"(second|net|rt|ort|worker)-([0-9a-f]{10})\.(bin|js)")
+NAME = re.compile(r"(second|net|rt|ort|worker|books)-([0-9a-f]{10})\.(bin|js)")
 gz = lambda b: gzip.compress(b, 9, mtime=0)
 
 
@@ -31,6 +32,11 @@ def page_line(files=None):
     PAGE.write_text(s[:m.start(1)] + json.dumps(files, separators=(",", ":")) + s[m.end(1):], encoding="utf-8")
 
 
+def worker(files):
+    """the worker is its two sources and the name of the run-time beside it: made again whenever one of the sources changes"""
+    o = files["ort"][0].split("/")[1]; put(files, "worker", "js", ('import * as ort from "./%s";\n' % o + (WEB / "ft_web.js").read_text(encoding="utf-8") + "const FtWeb = self.FtWeb;\n" + (WEB / "harekele_worker.js").read_text(encoding="utf-8")).encode())
+
+
 def net(A, files):
     import onnx, onnx.utils
     T = pathlib.Path(A.trial); meta = json.loads((T / "meta.json").read_text(encoding="utf-8")); D = pathlib.Path(A.ort); tmp = pathlib.Path(A.trial) / "model.diac.onnx"
@@ -42,8 +48,8 @@ def net(A, files):
     keep.update(tasks=["diac"], labels={"diac": meta["labels"]["diac"]}, calibration_T={"diac": meta["calibration_T"]["diac"]})
     h = json.dumps({"meta": keep, "vocab": len(v), "onnx": len(x)}, ensure_ascii=False, separators=(",", ":")).encode()
     print("onnx %d → %d bytes with the vowel head only" % ((T / "model.onnx").stat().st_size, len(x))); put(files, "net", "bin", gz(b"Q377" + struct.pack("<I", len(h)) + h + v + x))
-    put(files, "rt", "bin", gz((D / "ort-wasm-simd-threaded.wasm").read_bytes())); o = put(files, "ort", "js", re.sub(rb"\n//# sourceMappingURL=.*\s*$", b"\n", (D / "ort.wasm.bundle.min.mjs").read_bytes()))
-    put(files, "worker", "js", ('import * as ort from "./%s";\n' % o + (WEB / "ft_web.js").read_text(encoding="utf-8") + "const FtWeb = self.FtWeb;\n" + (WEB / "harekele_worker.js").read_text(encoding="utf-8")).encode())
+    put(files, "rt", "bin", gz((D / "ort-wasm-simd-threaded.wasm").read_bytes())); put(files, "ort", "js", re.sub(rb"\n//# sourceMappingURL=.*\s*$", b"\n", (D / "ort.wasm.bundle.min.mjs").read_bytes()))
+    worker(files)
 
 
 def check():
@@ -63,8 +69,10 @@ def check():
 if __name__ == "__main__":
     if "--check" in sys.argv: sys.exit(check())
     p = argparse.ArgumentParser(); sub = p.add_subparsers(dest="cmd", required=True); a = sub.add_parser("table"); a.add_argument("--model", required=True); a.add_argument("--lists", required=True)
-    a = sub.add_parser("net"); a.add_argument("--trial", required=True); a.add_argument("--ort", required=True); A = p.parse_args(); files = page_line()
+    a = sub.add_parser("net"); a.add_argument("--trial", required=True); a.add_argument("--ort", required=True); sub.add_parser("worker"); a = sub.add_parser("books"); a.add_argument("--file", required=True); A = p.parse_args(); files = page_line()
     if A.cmd == "table":
         sys.path.insert(0, str(WEB.parent)); import two_tables374 as TT; N, F = (x.split('"')[1] for x in TT.rd(A.lists).split("; ")); put(files, "second", "bin", gz(json.dumps(dict(TT.data(A.model), names=N, fixed=F), ensure_ascii=False, separators=(",", ":")).encode()))
+    elif A.cmd == "worker": worker(files)
+    elif A.cmd == "books": put(files, "books", "bin", pathlib.Path(A.file).read_bytes())
     else: net(A, files)
     page_line(files)

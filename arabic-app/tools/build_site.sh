@@ -38,7 +38,7 @@ find "$OUT" -depth -type d -empty -delete; mkdir -p "$OUT"
 bad="$(python3 - "$OUT" <<'PY'
 import os, re, sys
 ok = re.compile(r"(index|reader|privacy)\.html|sw\.js|manifest\.webmanifest|app(-[0-9a-f]{10})?\.js|data/[a-z][0-9]*-[0-9a-f]{10}\.(js|bin)"
-                r"|model/(second|net|rt|ort|worker)-[0-9a-f]{10}\.(js|bin)|icons/[a-z0-9-]+\.png|pictures/[a-z0-9-]+-[0-9a-f]{10}\.(webp|avif|jpg|png)|narration/.+\.(m4a|aac|mp3|ogg|opus|json)")
+                r"|model/(second|net|rt|ort|worker|books)-[0-9a-f]{10}\.(js|bin)|icons/[a-z0-9-]+\.png|pictures/[a-z0-9-]+-[0-9a-f]{10}\.(webp|avif|jpg|png)|narration/.+\.(m4a|aac|mp3|ogg|opus|json)")
 for d, _, fs in os.walk(sys.argv[1]):
     for f in fs:
         rel = os.path.relpath(os.path.join(d, f), sys.argv[1]).replace(os.sep, "/")

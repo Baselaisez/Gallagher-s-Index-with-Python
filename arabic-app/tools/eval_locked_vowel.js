@@ -96,7 +96,7 @@ async function openPage(file) {
   const browser = await chromium.launch({ executablePath: c }); const page = await browser.newPage(); const errs = [];
   page.on('pageerror', e => errs.push(String(e)));
   await page.addInitScript(() => { try { localStorage.setItem('qissa-welcomed', '1'); } catch (e) {} });
-  await page.goto('file://' + file); await page.waitForFunction(() => typeof window.__qissaBootedAt === 'number' && typeof STORIES !== 'undefined' && STORIES.length > 10, null, { timeout: 300000 }); page.setDefaultTimeout(0);
+  await page.goto('file://' + file, { timeout: 300000 }); await page.waitForFunction(() => typeof window.__qissaBootedAt === 'number' && typeof STORIES !== 'undefined' && STORIES.length > 10, null, { timeout: 300000 }); page.setDefaultTimeout(0);
   return { browser, page, errs };
 }
 function loadSet(name, genre, file) { return fs.readFileSync(file || path.join(ROOT, SETS[name]), 'utf8').split('\n').filter(l => l.trim()).map(l => JSON.parse(l)).filter(r => !genre || r.genre === genre); }

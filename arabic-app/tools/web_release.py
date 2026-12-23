@@ -25,7 +25,7 @@ import base64, gzip, hashlib, json, os, re, shutil, subprocess, sys, time, zipfi
 from pathlib import Path
 
 APP = Path(__file__).resolve().parents[1]
-HASHED = r"(?:app|[a-z]\d+|second|net|rt|ort|worker)-[0-9a-f]{10}(?:\.b)?\.(?:js|bin)"     # pubsplit's content-named files (app-<h>.js, data/d1-<h>.js; packed (v375-WEB): g1- v1- s1- p<k>- o<k>-<h>.bin); (v377-ML) model/second- net- rt- ort- worker- (tools/ml/web/pack_web.py)
+HASHED = r"(?:app|[a-z]\d+|second|net|rt|ort|worker|books)-[0-9a-f]{10}(?:\.b)?\.(?:js|bin)"     # pubsplit's content-named files (app-<h>.js, data/d1-<h>.js; packed (v375-WEB): g1- v1- s1- p<k>- o<k>-<h>.bin); (v377-ML) model/second- net- rt- ort- worker- (tools/ml/web/pack_web.py)
 STORED = r"-[0-9a-f]{10}\.b\.(?:js|bin)$"   # (v375-WEB) the stored form: Brotli 11 bytes under their own name (tools/stored_br.js), in the bundle's sibling folder <name>.b
 TEXT_EXT = ("html", "js", "json", "webmanifest", "css", "svg", "txt", "xml", "map")
 MIME = {  # extension → Content-Type (the host's own list may lack the newer ones: .webmanifest, .wasm, .onnx, woff2)
@@ -74,7 +74,7 @@ def inline_script_hashes(site):
 def csp(hashes):
     return "; ".join([
         "default-src 'self'",
-        "script-src 'self' " + " ".join(hashes),                # no 'unsafe-inline', no eval: the app's inline scripts by hash
+        "script-src 'self' " + " ".join(hashes) + " 'wasm-unsafe-eval'",   # (v377-ML) WebAssembly may be compiled (the model's runtime, in its worker); no 'unsafe-inline', no eval: the app's inline scripts by hash
         "style-src 'self' 'unsafe-inline'",                      # the app builds its markup with style="" attributes
         "img-src 'self' data: blob:", "media-src 'self' data: blob:", "font-src 'self' data:",
         "connect-src 'self'", "worker-src 'self'", "manifest-src 'self'",
