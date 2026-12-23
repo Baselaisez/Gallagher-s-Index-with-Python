@@ -267,14 +267,14 @@ EP["rihla-07-al-jalid"] = dict(
   [THUMMA(), V("شَرِبُوا", "shariba", "-", k="mw"), JP("مِنْهُ", "هُ", H("شَرِبُوا", "drank"), ICE), V("طَبَخُوا", "tabakha", "-", k="mw", pre="wa"), JP("بِهِ.", "هِ", H("طَبَخُوا", "cooked"), ICE)]),
  ])
 # ---------------------------------------------------------------------------------------------------------------- 8
-SHIP = ("السَّفِينَةِ", "the ship", "gemi"); SAIL = ("الْبَحَّارِ", "the sailor", "gemici")
+SHIP = ("السَّفِينَةِ", "the ship", "gemi"); SAIL = ("الْمَلَّاحِ", "the sailor", "gemici")
 EP["rihla-08-al-safina"] = dict(
  title={"ar": "الرِّحْلَةُ (٨): السَّفِينَةُ", "en": "Ibn Baṭṭūṭa 8: The Ship", "tr": "İbn Battûta 8: Gemi"},
  sub={"ar": "بُسْتَانٌ فِي الْبَحْرِ", "en": "A garden on the sea", "tr": "Denizde bir bahçe"},
  where=W2("2", "438", "476"), pic=(6, "a great ship with woven sails and a wooden trough of green plants on its deck"),
- changed=("the names of the three kinds of ship, their sails, oars and soldiers are left out; «like a city», his wonder and the sailor who eats from his garden are ours; the thousand men, the rooms with keys, the children and the green things grown in wooden troughs are the book's.",
+ changed=("the names of the three kinds of ship, their sails, oars and soldiers are left out; «like a city», his wonder and the sailor who eats from his garden are ours; the thousand men, the rooms with keys, the sailors' children and the green things grown in wooden troughs are the book's.",
           "üç gemi türünün adları, yelkenleri, kürekleri ve askerleri bırakıldı; «şehir gibi» sözü, hayreti ve bahçesinden yiyen gemici bizimdir; bin adam, anahtarlı odalar, çocuklar ve tahta teknelerde yetiştirilen yeşillikler kitabındır."),
- new={"hind-land": NP("الْهِنْد", "India", "Hindistan", level=2), "bahhar": NN("بَحَّار", "ب ح ر", "a sailor", "gemici, denizci", level=2, plural="بَحَّارَة"), "zanjabil": NN("زَنْجَبِيل", "ز ن ج ب ل", "ginger", "zencefil", level=2)},
+ new={"hind-land": NP("الْهِنْد", "India", "Hindistan", level=2), "zanjabil": NN("زَنْجَبِيل", "ز ن ج ب ل", "ginger", "zencefil", level=2)},
  here={"hawd": ("a trough, a basin", "tekne, havuz")},
  S=[
  ("Ibn Baṭṭūṭa arrived in India, and he saw a ship from China.", "İbn Battûta Hindistan'a ulaştı ve Çin'den bir gemi gördü.",
@@ -284,11 +284,11 @@ EP["rihla-08-al-safina"] = dict(
  ("In it are many houses, and every house has a key.", "İçinde çok ev (oda) var; her evin bir anahtarı var.",
   [JP("فِيهَا", "هَا", HKM, SHIP), ML("بُيُوتٌ", "bayt"), A("كَثِيرَةٌ،", "kathir", "raf", ("بُيُوتٌ", "houses", "evler")), JF(("wa", "li"), "كُلِّ", "kull", HKM, mudaf=True), I("بَيْتٍ", "bayt"), ML("مِفْتَاحٌ.", "miftah")]),
  ("The sailor lives in it with his children.", "Gemici orada çocuklarıyla birlikte oturur.",
-  [V("يَسْكُنُ", "sakana", k="u"), F("الْبَحَّارُ", "bahhar"), JP("فِيهَا", "هَا", H("يَسْكُنُ", "lives"), SHIP), Z("مَعَ", "maa", H("يَسْكُنُ", "lives")), I("أَوْلَادِهِ.", "walad", enc="هِ", ref=SAIL)]),
+  [V("يَسْكُنُ", "sakana", k="u"), F("الْمَلَّاحُ", "mallah"), JP("فِيهَا", "هَا", H("يَسْكُنُ", "lives"), SHIP), Z("مَعَ", "maa", H("يَسْكُنُ", "lives")), I("أَوْلَادِهِ.", "walad", enc="هِ", ref=SAIL)]),
  ("And in the ship is a garden!", "Gemide bir de bahçe var!",
   [J("فِي", "السَّفِينَةِ", "safina", HKM, pre="wa"), ML("بُسْتَانٌ!", "bustan")]),
  ("The sailor plants ginger in a trough of wood.", "Gemici tahtadan bir teknede zencefil yetiştirir.",
-  [V("يَزْرَعُ", "zaraa", k="u"), F("الْبَحَّارُ", "bahhar"), O("الزَّنْجَبِيلَ", "zanjabil"), J("فِي", "حَوْضٍ", "hawd", H("يَزْرَعُ", "plants")), J("مِنْ", "خَشَبٍ.", "khashab", HA("حَوْضٍ"))]),
+  [V("يَزْرَعُ", "zaraa", k="u"), F("الْمَلَّاحُ", "mallah"), O("الزَّنْجَبِيلَ", "zanjabil"), J("فِي", "حَوْضٍ", "hawd", H("يَزْرَعُ", "plants")), J("مِنْ", "خَشَبٍ.", "khashab", HA("حَوْضٍ"))]),
  ("The sea is around him, and his garden is green.", "Çevresi denizdir; bahçesi ise yemyeşildir.",
   [M("الْبَحْرُ", "bahr"), Z("حَوْلَهُ،", "hawla", HK, enc="هُ", ref=SAIL), M("بُسْتَانُهُ", "bustan", pre="wa", enc="هُ", ref=SAIL), K("أَخْضَرُ.", "akhdar", dipt="wasf")]),
  ("He eats from it, and he is on the sea!", "Denizin üstündeyken ondan yer!",
