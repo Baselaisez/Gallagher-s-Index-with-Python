@@ -6530,7 +6530,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
       return {
         level: st.level, access: st.access, chapters: st.chapters.length,
         tokens: st.chapters.reduce((n, c) => n + c.sentences.reduce((m, s) => m + s.tokens.length, 0), 0),
-        games: (GameFactory.audit().find(x => x.id === 'talkhis-al-miftah') || {}).content,
+        games: GameFactory.forStory(st).content,   // (v377-SUI) the same line of GameFactory.audit(), for this story alone: the whole shelf is audited by «the game factory gives every story …»
         // the working masdar, once annexed to its FA'IL and once to its OBJECT
         khulus: tk(1, 's2', 'خلوصه').grammar || [],
         talif:  tk(2, 's2', 'تأليف').grammar || [],
