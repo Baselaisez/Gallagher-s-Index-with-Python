@@ -23872,3 +23872,16 @@ A page «2:250 (الشاملة)» = volume 2, page 250 of the electronic text: o
 - Measure, notes pointed at from level 1–3 (152): neither source nor quotation 85 → 55; no level 1–3 example 125 → 105; first line not plain 17 → 13.
 - Mended: `ism-mansub` named the Kāfiya for the nisba, which stands in the Shāfiya. Open: «البناء» as a source of `ism-mansub`, `jam-taksir`, `jam-mudhakkar-salim` (a book of verb forms; no text of it here to check).
 - All of it is ours and `pending-scholarly-review`; the Arabic of the statements is the books'.
+
+### Stage two, part 2 — the 30 corrected after two readers, a pointer table, and 25 more (2026-12-23)
+
+- **The 30** were read by a teacher (42 findings) and a beginner (56); each finding was checked against the book line. New notes: `damir-mansub-majrur`, `ma-nafiya`. «البناء» left the sources of `ism-mansub`, `jam-taksir`, `jam-mudhakkar-salim`;
+  `ism-tafdil` and `imperative-amr` still cite it — for the owner's teacher.
+- **Five rules for every further note**, `notes379.py --check` holds what a machine can see: the first line is true for EVERY case under the title, else «many», «some»; a cut statement shows «…»; EN and TR carry the same quantity word; the Turkish says
+  «Arapçada» where Turkish does otherwise; the example shows the very thing in the title. Also: no colon between two Arabic words, no two Arabic words with a comma before a gloss (the right-to-left run swallows them); the new first line never stands again in the explanation.
+  A slip of the source file is printed as read elsewhere only with `read: {read, print, why}` and its witness.
+- **Which note a word opens**: `content/rules/note_pointers379.json` (13 rules) + `class NotePoint379` in the page, twin `tools/eval/notepoint379.py`. The stories' own `grammar` arrays are untouched. First rule that fits wins. Read by hand: 60 of the pronoun words (seed 379),
+  and ALL words of the ten small rules (169 + 25 + 227 + 119). «نافية» stands inside «استئنافية»: match it with `(^|[^ئ])`.
+- **Order in `renderNote`**: title, plain line, the book's words. The governor paragraph (English in both languages) and long question lists are in the full explanation; a short governor and questions of at most 40 letters stay above. «476/undefined» (14 rows of Shudhūr) mended in `page()`.
+- **25 more** (`jam-muannath-salim`, `anwa-ma`, `ism-maful`, … `kaanna-lakinna-layta-laalla-fil-kafiya`), same form. The old first line opens the explanation unless it said the same thing. Measure: `python3 tools/eval/notes379.py`.
+- Open: 30 of the 55; the story examples that no longer stand in their story; the governor texts have no Turkish.

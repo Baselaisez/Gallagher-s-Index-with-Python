@@ -71,6 +71,7 @@ def first_line(n):
         if bool(re.search(e, own(en))) != bool(re.search(t, own(tr))): bad.append("EN and TR differ in «%s»" % k)
     if re.search(r"\b(?:sonu\w*|kelimenin içi|eklenir|söylenmeyebilir|yazılma\w*|yazılamaz)\b", own(tr)) and "arapça" not in tr and not re.search("[\u0621-\u064a]", tr): bad.append("a rule of Arabic told as a rule of Turkish")
     return bad
+COLON = re.compile("[\u0621-\u0652\u0670\u0640]»?\\s*[:;]\\s*«?[\u0621-\u0652\u0670\u0640]")   # an Arabic word, a colon, an Arabic word: the colon jumps into the right-to-left run
 PAIR = re.compile("[\u0621-\u0652]\\s*,\\s*[\u0621-\u0652\u0640]+(?:['’]\\w+)?\\s*«")   # two Arabic words with a comma and then a gloss: one right-to-left run, and the gloss lands beside the wrong word
 def check():
     """Every `statement` stands letter for letter at the line and page it names (note marks of the edition apart; «…» where words are left out; `read` where a
@@ -102,9 +103,13 @@ def check():
             D = json.loads((where[e["sourceStory"]] / "chapters" / ("%s.json" % e["chapter"])).read_text(encoding="utf-8")); s = [s for s in D["sentences"] if s["id"] == e["sentence"]]
             if not s or e["ar"] not in " ".join(k["surface"]["full"] for k in s[0]["tokens"]): bad.append((i, "not in the story", e["sourceStory"], e["sentence"]))
             else: low += 1
+            bad += [(i, "a colon between two Arabic words", g, e[g]) for g in ("en", "tr") if e.get("chapter") and COLON.search(e.get(g) or "")]
             bad += [(i, "two Arabic words run together before a gloss", g, e[g]) for g in ("en", "tr") if PAIR.search(e.get(g) or "")]
         if not low: bad.append((i, "no example from a level 1–3 story"))
         for g in ("en", "tr"):
+            h = [q for q in (n.get("explanation") or {}).get(g, "").split("\n\n")[:3]]
+            if n["plain"][g] in h or len(set(h)) < len(h): bad.append((i, "the first line stands again in the explanation", g, h))
+            if COLON.search(n["plain"][g]): bad.append((i, "a colon between two Arabic words", g, n["plain"][g]))
             if len([w for w in n["plain"][g].split() if re.search(r"\w", w)]) > 16: bad.append((i, "first line long", g))
         if [t for t in TERMS.findall(n["plain"]["en"]) if t.lower() != "tanwin"]: bad.append((i, "a term in the first line", n["plain"]["en"]))
         bad += [(i, b, n["plain"]["en"], n["plain"]["tr"]) for b in first_line(n)]
