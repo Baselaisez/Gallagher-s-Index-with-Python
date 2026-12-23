@@ -209,7 +209,7 @@
     // the code is a <script src>; the data files are named in the page's loader list (pubsplit inserts the core after a frame,
     // the shell fetches the body slices after the door — v341-S)
     const srcs = [...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map(m => m[1])
-      .concat([...html.matchAll(/["'](data\/(?!o\d)[\w.-]+\.(?:js|bin)|app-[0-9a-f]{10}\.js)["']/g)].map(m => m[1]))   // (v375-WEB) .bin: the packs (data/o….bin, one story's own file, is the reader's business); (v341-S) the core and the hashed body slices; (v374-WEB) the late code files
+      .concat([...html.matchAll(/["'](data\/(?!o\d)[\w.-]+\.(?:js|bin)|app-[0-9a-f]{10}(?:\.b)?\.js)["']/g)].map(m => m[1]))   // (v375-WEB) .bin: the packs (data/o….bin, one story's own file, is the reader's business); (v341-S) the core and the hashed body slices; (v374-WEB) the late code files
       .filter((s, i, a) => !/^(https?:)?\/\//.test(s) && a.indexOf(s) === i)
       .filter(s => !/(^|\/)narration\//.test(s));   // (v349) never a voice or narration file: those are fetched on a story's first listen
 

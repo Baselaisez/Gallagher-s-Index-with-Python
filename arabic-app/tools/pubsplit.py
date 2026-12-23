@@ -202,8 +202,12 @@ appname=appfile(minify(app))
 data_names=list(names)
 loader=("<script>(function(){var L="+json.dumps([core])+";window.__qissaSlices341={core:L,"+("grammar:"+json.dumps(gsplit)+"," if gsplit else "")+("code:"+json.dumps(late_names)+"," if late_names else "")+("tables:"+json.dumps(tabs)+"," if tabs else "")+("base:"+json.dumps(packs["base"])+",one:"+json.dumps(ones,separators=(",",":"))+"," if PACK else "")+"bodies:"+json.dumps(body_list,ensure_ascii=False)+"};"
         +("("+json.dumps(DATA_LATE)+").forEach(function(k){Object.defineProperty(window,k,{configurable:true,get:function(){window.__lateMiss374.push(k)}})});" if late_names else "")+
-        "function go(){L.forEach(function(n){var s=document.createElement('script');s.src=n;s.async=false;document.body.appendChild(s);});}"
-        "if(window.requestAnimationFrame)requestAnimationFrame(function(){setTimeout(go,0);});else go();})();</script>")
+        ("function go(){L.forEach(function(n){var s=document.createElement('script');s.src=n;s.async=false;document.body.appendChild(s);});}"
+        "if(window.requestAnimationFrame)requestAnimationFrame(function(){setTimeout(go,0);});else go();})();</script>" if not PACK else
+        # (v375-WEB) a .b. file (stored Brotli) that did not run as code — a header lost or doubled on the way — is asked for by its plain name (Pack375.ran)
+        "function add(n,d){var s=document.createElement('script');s.src=n;s.async=false;s.onload=s.onerror=function(){var p=n.replace('.b.','.');if(p!==n&&!(window.__b375||{})[n])add(p,d);else if(d)d();};document.body.appendChild(s);}"
+        "function go(){L.forEach(function(n){add(n);});}function start(){if(window.requestAnimationFrame)requestAnimationFrame(function(){setTimeout(go,0);});else go();}"
+        "var A="+json.dumps(appname)+",P=A.replace('.b.','.');if(P!==A&&!(window.__b375||{})[A])add(P,start);else start();})();</script>"))
 page=page[:cs]+"<script>\n"+catalog+"\n</script><script src=\""+appname+"\"></script>"+loader+page[ce+len("</script>"):]
 page=page.replace(tags,"<!-- data/*.js are loaded by the loader above: "+" ".join(data_names)+" -->")
 # (v373-TWIN) the core slice is fetched beside the code, not after it: the loader inserts it only once app.js has run (a frame later), so on

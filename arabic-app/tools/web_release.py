@@ -25,7 +25,8 @@ import base64, gzip, hashlib, json, os, re, shutil, subprocess, sys, time, zipfi
 from pathlib import Path
 
 APP = Path(__file__).resolve().parents[1]
-HASHED = r"(?:app|[a-z]\d+)-[0-9a-f]{10}\.(?:js|bin)"     # pubsplit's content-named files (app-<h>.js, data/d1-<h>.js; packed (v375-WEB): g1- v1- s1- p<k>- o<k>-<h>.bin)
+HASHED = r"(?:app|[a-z]\d+)-[0-9a-f]{10}(?:\.b)?\.(?:js|bin)"     # pubsplit's content-named files (app-<h>.js, data/d1-<h>.js; packed (v375-WEB): g1- v1- s1- p<k>- o<k>-<h>.bin)
+STORED = r"-[0-9a-f]{10}\.b\.(?:js|bin)$"   # (v375-WEB) the stored form: Brotli 11 bytes under their own name (tools/stored_br.js), in the bundle's sibling folder <name>.b
 TEXT_EXT = ("html", "js", "json", "webmanifest", "css", "svg", "txt", "xml", "map")
 MIME = {  # extension → Content-Type (the host's own list may lack the newer ones: .webmanifest, .wasm, .onnx, woff2)
     "html": "text/html; charset=utf-8", "js": "text/javascript; charset=utf-8", "mjs": "text/javascript; charset=utf-8",
@@ -94,6 +95,26 @@ def headers_common(policy):
 PRE = "--precompress" in sys.argv   # see the module docstring
 
 
+PLAIN_RULE = [r"  RewriteCond %{HTTP:Accept-Encoding} !\bbr\b", r"  RewriteRule ^(.+-[0-9a-f]{10})\.b\.(js|bin)$ $1.$2 [L]"]
+
+
+def stored_rules():
+    """the .htaccess rule of the stored form (v375-WEB): on the file's OWN name — a rewritten name escaped its FilesMatch on 22 Dec and visitors got raw
+    bytes — and with the host's compression off, or it would pack them twice. deploy_upload.sh proves it on the host before any page names such a file."""
+    return ["# ---- (v375-WEB) stored Brotli copies: sent as they are, labelled once",
+            f'<FilesMatch "{STORED}">', "  <IfModule mod_env.c>", "    SetEnv no-gzip 1", "    SetEnv no-brotli 1", "  </IfModule>",
+            "  <IfModule mod_headers.c>", "    Header set Content-Encoding br", "    Header append Vary Accept-Encoding", "  </IfModule>", "</FilesMatch>", ""]
+
+
+def write_probe(stored):
+    """what deploy_upload.sh puts beside two of the files when it asks the host: the site's own rules for a stored name and its plain file, nothing else"""
+    types = sorted({MIME[e].split(';')[0] for e in TEXT_EXT})
+    (stored / "probe.htaccess").write_text("\n".join(["# tools/deploy_upload.sh: the stored form's rules in a folder of their own (tools/web_release.py)", "<IfModule mod_mime.c>",
+        "  AddType text/javascript .js", "  AddType application/octet-stream .bin", "</IfModule>", "<IfModule mod_rewrite.c>", "  RewriteEngine On"] + PLAIN_RULE + ["</IfModule>",
+        "<IfModule mod_brotli.c>", "  AddOutputFilterByType BROTLI_COMPRESS " + " ".join(types), "</IfModule>", "<IfModule mod_deflate.c>", "  AddOutputFilterByType DEFLATE " + " ".join(types), "</IfModule>",
+        "<IfModule mod_env.c>", '  <FilesMatch "\\.bin$">', "    SetEnv no-gzip 1", "    SetEnv no-brotli 1", "  </FilesMatch>", "</IfModule>"] + stored_rules()), encoding="utf-8")
+
+
 def write_htaccess(site, policy, version):
     H = headers_common(policy)
     L = [f"# Qissa web app — build qissa-v{version}, written by tools/web_release.py (v372-OPS). Apache 2.4 (shared hosting, cPanel).",
@@ -117,6 +138,7 @@ def write_htaccess(site, policy, version):
           r"  RewriteRule ^(.+)\.(" + "|".join(TEXT_EXT) + r")$ $1.$2.gz [L]"]
         for ext in TEXT_EXT:
             L.append(f"  RewriteRule \\.{ext}\\.(br|gz)$ - [T={MIME[ext].replace('; ', ';')},E=no-gzip:1,E=no-brotli:1]")
+    L += ["  # ---- (v375-WEB) a stored copy (.b.js, .b.bin: Brotli bytes) for a browser that does not take Brotli: its plain file"] + PLAIN_RULE
     L += ["</IfModule>"]
     if PRE:
         L += ["<IfModule mod_headers.c>",
@@ -129,7 +151,7 @@ def write_htaccess(site, policy, version):
           "<IfModule mod_deflate.c>", "  AddOutputFilterByType DEFLATE " + " ".join(sorted({MIME[e].split(';')[0] for e in TEXT_EXT})), "</IfModule>", "",
           "# ---- (v375-WEB) the packed stories are small already: no compression on top", "<IfModule mod_env.c>",
           '  <FilesMatch "\\.bin$">', "    SetEnv no-gzip 1", "    SetEnv no-brotli 1", "  </FilesMatch>", "</IfModule>", "",
-          "<IfModule mod_headers.c>", "  # ---- security headers, every response"]
+          ] + stored_rules() + ["<IfModule mod_headers.c>", "  # ---- security headers, every response"]
     for k, v in H.items(): L.append(f'  Header always set {k} "{v}"')
     L += ['  Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == \'on\'"',
           "  # ---- cache classes (FilesMatch sees the file's name; .br/.gz copies are the same class as their file)",
@@ -171,6 +193,14 @@ gzip on; gzip_comp_level 6; gzip_min_length 1024; gzip_vary on; gzip_types {gz};
 brotli_static on;
 brotli on; brotli_comp_level 5; brotli_min_length 1024; brotli_types {gz};
 
+# (v375-WEB) stored Brotli copies (.b.js, .b.bin): as they are, labelled once
+location ~ "{STORED}" {{
+    gzip off; brotli off;   # (delete «brotli off;» without the module)
+    default_type application/octet-stream;
+    add_header Content-Encoding br always;
+    add_header Vary Accept-Encoding always;
+    add_header Cache-Control "{LONG}" always;
+{add('    ')}}}
 location ~ /\\. {{ deny all; }}
 location = /sw.js {{
     add_header Cache-Control "{NOCACHE}" always;
@@ -197,7 +227,7 @@ location / {{
 
 def write_headers_json(path, policy, version):
     path.write_text(json.dumps({"version": version, "common": headers_common(policy), "mime": MIME, "cache": CACHE,
-                                "precompressed": list(TEXT_EXT) if PRE else []}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+                                "precompressed": list(TEXT_EXT) if PRE else [], "stored": STORED}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
 def precompress(site):
@@ -221,12 +251,22 @@ def main():
     v = sw_version(); name = f"qissa-web-v{v}"; site = out / name
     t0 = time.time()
     if site.exists(): shutil.rmtree(site)
+    old = out / f"{name}.b"
+    if old.exists(): shutil.rmtree(old)
     out.mkdir(parents=True, exist_ok=True)
     cmd = ["bash", str(APP / "tools/build_site.sh"), str(site)] + (["--app-voice"] if "--app-voice" in a else [])
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL)
     raw_files = [f for f in site.rglob("*") if f.is_file()]
     raw = sum(f.stat().st_size for f in raw_files)
-    hashes = inline_script_hashes(site); policy = csp(hashes)
+    # (v375-WEB) the stored form beside the bundle, for deploy_upload.sh to offer the host: SITE is whole and unchanged without it
+    stored = out / f"{name}.b"
+    if stored.exists(): shutil.rmtree(stored)
+    note = "none"
+    if "--no-stored" not in a and any(site.glob("data/*.bin")):
+        r = subprocess.run(["node", str(APP / "tools/stored_br.js"), str(site), str(stored)], capture_output=True, text=True)
+        if r.returncode: shutil.rmtree(stored, ignore_errors=True); note = "FAILED, the deploy uses the plain form: " + (r.stderr or "")[-200:].strip()
+        else: note = r.stdout.strip(); write_probe(stored)
+    hashes = inline_script_hashes(site) + [h for h in (inline_script_hashes(stored) if stored.exists() else [])]; hashes = list(dict.fromkeys(hashes)); policy = csp(hashes)
     write_htaccess(site, policy, v)
     write_nginx(out / f"{name}.nginx.conf", policy, v)
     write_headers_json(out / f"{name}.headers.json", policy, v)
@@ -247,8 +287,10 @@ def main():
     print(f"bundle   {site}")
     print(f"site     {len(raw_files)} files, {mb(raw)} (what Pages publishes); largest {big.relative_to(site)} {mb(big.stat().st_size)}")
     print(f"on disk  {len(files)} files, {mb(total)} with {npc} .gz and {nbr} .br copies")
-    print(f"transfer a first visit downloads about {mb(br)} with Brotli, {mb(gz)} with gzip (every file once; the service worker keeps them)")
+    sz = subprocess.run(["node", str(APP / "tools/site_size.js"), str(site)], capture_output=True, text=True).stdout.strip() if not PRE else ""
+    print(f"transfer {sz or f'a first visit downloads about {mb(br)} with Brotli, {mb(gz)} with gzip'} (every file once; the service worker keeps them)")
     if z: print(f"zip      {z} {mb(z.stat().st_size)}")
+    print(f"stored   {note}")
     print(f"nginx    {out / (name + '.nginx.conf')}")
     print(f"csp      {len(hashes)} inline script hash(es); {len(policy)} chars")
     print(f"time     {time.time() - t0:.1f} s")

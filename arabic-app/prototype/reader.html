@@ -5895,12 +5895,18 @@ const Pack375 = {
         for (let i = 0; i < hl + hd;) { const s = sym(ct); if (s < 16) l[i++] = s; else { const v = s === 16 ? l[i - 1] : 0; let r = s === 16 ? 3 + bits(2) : s === 17 ? 3 + bits(3) : 11 + bits(7); while (r--) l[i++] = v; } } lt = tree(l.subarray(0, hl)); dt = tree(l.subarray(hl)); }
       for (;;) { const s = sym(lt); if (s < 256) { if (o >= size) throw new Error("size"); out[o++] = s; continue; } if (s === 256) break; const k = LB[s - 257] + bits(LX[s - 257]), d = sym(dt), q = DB[d] + bits(d < 4 ? 0 : (d >> 1) - 1); if (q > o || o + k > size) throw new Error("bad copy"); if (q >= k) out.copyWithin(o, o - q, o - q + k); else for (let i = 0; i < k; i++) out[o + i] = out[o + i - q]; o += k; } }
     if (o !== size) throw new Error("size"); let c = -1; const C = this.crc || (this.crc = Int32Array.from({ length: 256 }, (_, i) => { for (let k = 0; k < 8; k++) i = i & 1 ? i >>> 1 ^ 0xEDB88320 : i >>> 1; return i; })); for (let i = 0; i < size; i++) c = C[(c ^ out[i]) & 255] ^ c >>> 8; if ((c ^ -1) !== (u[e - 8] | u[e - 7] << 8 | u[e - 6] << 16 | u[e - 5] << 24)) throw new Error("crc"); return out; },
+  /* (v375-WEB) THE STORED FORM. On a host that has proved it (tools/deploy_upload.sh asks it first) the page names app-<h>.b.js and data/x-<h>.b.bin:
+     Brotli 11 bytes that travel under their own «Content-Encoding: br». The browser unpacks them, and nothing else changes. Should a host or a proxy
+     lose or double that header, the file reads as noise: a .b. script says when it ran (__b375, its last line), a .b.bin text begins with Q375 —
+     if not, the same name without «.b» is asked for, the plain file every deploy carries too, and this visit stays with the plain names. */
+  plain(u){ return u.replace(".b.", "."); }, pick(u){ return this.noB ? this.plain(u) : u; }, ran(u){ return !u.includes(".b.") || !!(window.__b375 && window.__b375[u]); },
   own: false,   // true: inflate() even where the browser could (the tests)
   async unzip(u){ if (u[0] !== 31 || u[1] !== 139) return new TextDecoder().decode(u);   // (a host that unpacked it on the way, or an error page: whole() tells)
     let D = null; if (!this.own && typeof DecompressionStream === "function") { try { D = new DecompressionStream("gzip"); } catch (e) {} }
     return D ? await new Response(new Blob([u]).stream().pipeThrough(D)).text() : new TextDecoder().decode(this.inflate(u)); },
   // a file that is not whole leaves the offline cache and is asked for once more, past every cache; a network failure is the caller's to repeat
-  async get(u){ for (const again of [false, true]) { const r = await fetch(u, again ? { cache: "reload" } : {}); if (!r.ok) throw new Error(u + " " + r.status); const b = new Uint8Array(await r.arrayBuffer()); let t = null; try { t = await this.unzip(b); } catch (e) {}
+  async get(u){ if (u.includes(".b.")) { if (!this.noB) { try { const r = await fetch(u); if (r.ok) { const t = await r.text(); if (this.whole(t)) return t; } } catch (e) {} } const t = await this.get(this.plain(u)); this.noB = true; return t; }
+    for (const again of [false, true]) { const r = await fetch(u, again ? { cache: "reload" } : {}); if (!r.ok) throw new Error(u + " " + r.status); const b = new Uint8Array(await r.arrayBuffer()); let t = null; try { t = await this.unzip(b); } catch (e) {}
       if (this.whole(t)) return t; (window.__broken375 = window.__broken375 || []).push(u); try { if (window.caches) await (await caches.open("qissa-data")).delete(u); } catch (e) {} }
     throw new Error("not whole " + u); },
   // a file of tables: NAME JSON, one a section, each parsed in a task of its own. NAME «=» is the grammar slice's call, any other a global
@@ -5946,8 +5952,8 @@ const BODY341 = {
   got(p, end){ this.inflight++; p.then(() => { this.inflight--; end(true); Late374.net(true); this.pump(); }, () => { this.inflight--; end(false); Late374.net(false); if (navigator.onLine !== false) setTimeout(() => this.pump(), 4000); }); },
   // the story the reader waits for: true while its file is on the way. Its own small file — unless its pack is in the offline cache already, or the small
   // one has just failed (offline after a full visit only the packs are kept): then the pack, and after a failed pack the small file again
-  hurry(id){ const i = this.of.get(id); if (i === undefined || !this.missing.has(id)) return false; const u = this.one && this.one[id], o = u && (this.ones[id] || (this.ones[id] = { on: false, pack: false })); if (o && o.on) return true;
-    if (!u || o.pack || (this.have && this.have.has(this.slices[i][0].split("/").pop()))) { if (!this.state[i]) this.load(i); return this.state[i] === 1; }
+  hurry(id){ const i = this.of.get(id); if (i === undefined || !this.missing.has(id)) return false; const u = this.one && this.one[id], o = u && (this.ones[id] || (this.ones[id] = { on: false, pack: false })); if (o && o.on) return true; const f = this.slices[i][0].split("/").pop();
+    if (!u || o.pack || (this.have && (this.have.has(f) || this.have.has(Pack375.plain(f))))) { if (!this.state[i]) this.load(i); return this.state[i] === 1; }
     o.on = true; this.got(this.pack(u, null), ok => { o.on = false; if (!ok) { o.pack = true; setTimeout(() => this.pump(), 0); } }); return true; },
   coming(id){ return this.missing.has(id) && (this.state[this.of.get(id)] === 1 || !!(this.ones[id] && this.ones[id].on)); },
   settle350(){ if (Late374.on) Late374.settle(); for (const [slot, w] of [...this.waiters]) if (this.ready(w.id)) { this.waiters.delete(slot); try { w.fn(); } catch (e) {} }
@@ -5978,8 +5984,8 @@ const BODY341 = {
     for (let i = 0; i < this.slices.length && this.inflight < cap; i++) if (!this.state[i]) this.load(i); },
   wait(fn, id, slot){ this.waiters.set(slot || "ui", { fn, id }); this.pump(); },
   // the offline cache keeps only this build's data slices once every body is in (the service worker keeps hashed slices across versions)
-  prune(){ try { if (!window.caches || !/^https?:$/.test(location.protocol) || (typeof NATIVE_SHELL !== "undefined" && NATIVE_SHELL)) return; const keep = new Set(this.slices.map(x => new URL(x[0], location.href).href)); for (const x of [window.__qissaSlices341.grammar, window.__qissaSlices341.tables, window.__qissaSlices341.base]) if (x) keep.add(new URL(x, location.href).href);
-    caches.open("qissa-data").then(c => c.keys().then(ks => ks.forEach(r => { if (/\/data\//.test(r.url) && !keep.has(r.url) && !(window.__qissaSlices341.core || []).some(f => new URL(f, location.href).href === r.url)) c.delete(r); }))).catch(() => {}); } catch (e) {} },
+  prune(){ try { if (!window.caches || !/^https?:$/.test(location.protocol) || (typeof NATIVE_SHELL !== "undefined" && NATIVE_SHELL)) return; const keep = new Set(), S = window.__qissaSlices341; for (const x of this.slices.map(x => x[0]).concat(S.core || [], S.grammar || [], S.tables || [], S.base || [])) for (const n of [x, Pack375.plain(x)]) keep.add(new URL(n, location.href).href);
+    caches.open("qissa-data").then(c => c.keys().then(ks => ks.forEach(r => { if (/\/data\//.test(r.url) && !keep.has(r.url)) c.delete(r); }))).catch(() => {}); } catch (e) {} },
 };
 window.BODY341 = BODY341;
 window.__qissaBodies341 = m => BODY341.arrive(m);
@@ -6012,12 +6018,13 @@ const Late374 = {
       if (this.fi && !this.want && B.coming(this.fi)) hot = true; }
     if (hot) return true; if (!this.code()) return false; this.fetch(); return true; },
   fetch(){ if (this.busy || !this.parts) return; if (this.got >= this.parts.length) return this.run(); this.busy = true; const u = this.parts[this.got], l = document.createElement("link");
-    const ok = () => { this.busy = false; this.got++; l.remove(); this.net(true); BODY341.pump(); }, no = () => { this.busy = false; this.pre = false; l.remove(); this.again(); };   // (a browser answers a second preload of an address that failed with nothing at all: from then on by fetch)
+    const ok = () => { this.busy = false; this.got++; l.remove(); this.net(true); BODY341.pump(); }, no = () => { this.busy = false; this.pre = false; l.remove(); if (this.plainPart(this.got)) BODY341.pump(); else this.again(); };   // (a browser answers a second preload of an address that failed with nothing at all: from then on by fetch)
     if (this.pre !== false && l.relList && l.relList.supports && l.relList.supports("preload")) { l.rel = "preload"; l.as = "script"; l.href = u; l.onload = ok; l.onerror = no; document.head.appendChild(l); } else fetch(u).then(r => r.ok ? r.arrayBuffer().then(ok) : no(), no); },
   again(){ this.net(false); if (navigator.onLine !== false) setTimeout(() => BODY341.pump(), 4000); },
+  plainPart(i){ const u = this.parts[i]; if (!u.includes(".b.")) return false; this.parts[i] = Pack375.plain(u); Pack375.noB = true; return true; },   // (v375-WEB) the stored form did not arrive as code: the plain file
   run(){ const i = this.at || 0; if (this.busy || this.ran) return; this.busy = true; const s = document.createElement("script"); s.src = this.parts[i]; s.async = false;
-    s.onload = () => { this.busy = false; s.remove(); this.at = i + 1; if (this.at < this.parts.length) this.run(); else this.in(); };
-    s.onerror = () => { this.busy = false; s.remove(); this.again(); }; document.body.appendChild(s); },
+    s.onload = () => { this.busy = false; s.remove(); if (!Pack375.ran(this.parts[i])) { this.plainPart(i); return this.run(); } this.at = i + 1; if (this.at < this.parts.length) this.run(); else this.in(); };
+    s.onerror = () => { this.busy = false; s.remove(); if (this.plainPart(i)) this.run(); else this.again(); }; document.body.appendChild(s); },
   in(){ this.ran = true; window.__lateAt374 = performance.now();
     for (const f of this.after.splice(0)) { try { f(); } catch (e) {} }
     for (const m of this.marks.splice(0)) { try { if (CUR && CUR.id === m.id) markRead(m.sen, m.ch); else { (state.progress[m.id] || (state.progress[m.id] = {}))[m.key] = 1; localStorage.setItem("qissa-progress", JSON.stringify(state.progress)); countActivity("read"); } } catch (e) {} }
@@ -6049,8 +6056,8 @@ const Late374 = {
     const have = new Set(state.deck.filter(d => d.type === "word").map(d => d.lex)); storyEl.querySelectorAll(".lib-card:not(.skel):not(.ph368)").forEach(c => { const b = c.querySelector(".newwords"), st = b && STORIES.find(x => x.id === c.dataset.storyId); if (!st) return; const k = storyNewWords(st, have); if (k) b.textContent = ui().newWordsChip.replace("{n}", k); else b.remove(); }); },
   // everything is in: what came before the worker took over (a first visit straight to the reader: the code, the core slice, the first story) goes to the
   // offline cache too, so one complete visit is enough to open without a network
-  keep(){ try { if (!window.caches || !navigator.serviceWorker || !/^https?:$/.test(location.protocol)) return; const S = window.__qissaSlices341, own = [...document.scripts].map(s => s.getAttribute("src")).filter(s => /^app-[0-9a-f]+\.js$/.test(s || ""));
-    navigator.serviceWorker.ready.then(() => caches.open("qissa-data")).then(async c => { for (const n of own.concat(S.core || [], S.code || [], S.grammar || [], S.tables || [], S.base || [], S.bodies.map(b => b[0]))) if (!(await c.match(n))) await c.add(n); window.__kept374 = true; }).catch(() => {}); } catch (e) {} },
+  keep(){ try { if (!window.caches || !navigator.serviceWorker || !/^https?:$/.test(location.protocol)) return; const S = window.__qissaSlices341, own = [...document.scripts].map(s => s.getAttribute("src")).filter(s => /^app-[0-9a-f]+(\.b)?\.js$/.test(s || ""));
+    navigator.serviceWorker.ready.then(() => caches.open("qissa-data")).then(async c => { for (const n of own.concat(S.core || [], S.code || [], S.grammar || [], S.tables || [], S.base || [], S.bodies.map(b => b[0])).map(n => Pack375.pick(n))) if (!(await c.match(n))) await c.add(n); window.__kept374 = true; }).catch(() => {}); } catch (e) {} },
   // the waiting state: one pill above the thumb bar (a word's own sheet carries it in its last line)
   net(ok){ this.bad = !ok; this.paint(); },
   pct(){ const B = BODY341, p = this.parts || [], w = this.want, all = !w || w.word, a = [this.got, p.length]; if (all) { if (window.__qissaSlices341 && __qissaSlices341.grammar) { a[0] += B.g350 ? 0 : 1; a[1]++; } if (B.t375) { a[0] += B.tab375 ? 0 : 1; a[1]++; } if (B.slices) { a[0] += B.state.filter(x => x === 2).length; a[1] += B.slices.length; } } return a[1] ? Math.min(99, Math.round(100 * a[0] / a[1])) : 0; },
