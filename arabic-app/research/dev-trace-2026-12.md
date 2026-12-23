@@ -2354,3 +2354,73 @@ Decided: the rest of v373 goes into the next upload, after its gates.
 **Before the next release:** the gate and the third refit, RUL's fix, the whole equality run, WEB's late-files check on the final bundle, the locked checks inside the whole suite.
 
 **Waiting on people:** the owner: posting the question to the voice's author; vowels of old prints (CORP a/b, al-Tibyān, Ṣuwar) yes or no; pictures of steps 2 and 3. The hoca: 24 beginner tales, 22 fiqh texts (47 points; first whether «Büyû'» and «Keffâret» stay), 38 sentences with verses.
+
+## 2026-12-23 18:22 UTC — v487 ready to deploy (both GitHub runs green, v486→v487 offline check passed twice); gate 1 killed for memory, gate 2 running; FQH and GAM finished; voice check works; LLM kit ready
+
+**The owner said** (16:35) «Go on, show me the 20 images in the app. We can use yhe same books with Tashkeela. Arabic lexicon-corpus does not belong to them. We can use however we want. Keep developing» and (16:48) «Yes, use the new editions' harakat too, keep developing engines oops better for model, design and voice is ok. He approves for business use why we have to take permission while it is already permitted». **Decided:** every edition class of the Shamela dump is open for training and shipping, read from the dump only; Tashkeela's own files and all made from them stay out; modern authors' own works stay out; the walls around evaluation rows stay. tiny-voca sm3 enters the app (Apache-2.0), no letter to its author; verses stay silent; wrong endings are not shipped.
+
+**v487 (e19a16a7):** both GitHub runs green (51377926962 push, 51377963671 pull request). Told the owner «hazır» at 17:20. At 17:49 WEB's late-files rerun failed two steps on its own next bundle, so I asked the owner to hold the deploy; at 17:51 the v486 → v487 update ran twice on a fresh e19a16a7 bundle (reader.html byte-identical to V487's): 3 of 3 passed both times (v487 whole, progress kept, no v486 file left offline, works offline). Owner told he may deploy. Not deployed by 18:22 as far as I know; only his deploy proves it on qissapp.com.
+
+**Failed / stopped:**
+- **Gate 1 (tmp/int377 = 1df4ab96) void after 17:12:58.** The kernel killed its browser pages for memory. The memory was full because of my own 1 GB engine audit run without a lock beside the gate (my fault, the second time today), and two agent jobs of 1.5 GB outside the lock. Every check after the kill in shards 3 and 4 failed with the dead page. I stopped gate 1 at 17:16. New rule (rules377): while a gate holds the heavy lock, nothing above 800 MB runs outside the light lock.
+- **Seven real failures before the kill.** RUL bisected them from v487 to 1df4ab96. Five fail only through records of new stories, and no older record changed: SignEngine +5 (69 of 44,749 against the pin 64 of 41,874), إنّ/أنّ +2, framed clause exact +5, the twenty words +30 (not yet judged), JamEngine +2 pairs and one agreement lost. Two point to an engine change: v352-A (Ibn ʿAqīl's «زيدا ضربت», «زيدا ضربته» no longer prove) and v345-D (stops on the older kitab-al-sulh 6:s32:5). The commits are being traced. Pins are re-measured once, on the final tree.
+- Gate 1's Python twins: 203 of 205. The two failures are the noun list's record, made before the new stories (7,619 against 7,766). It is remade in gate 2.
+- WEB's late-files rerun on its own next bundle: 38 passed, 2 failed. (1) v486's unused code stayed in the offline cache. This costs space only; fix 10fdfaa5. (2) An offline reload after the update never reached «load»; cause not found. NOT GREEN until rerun.
+- The light lock wakes only its oldest waiter, so `first.py` gives no priority. Agents waited up to an hour. Two leaves outside the lock with a 3 GB guard: RUL's bisection and WEB's v487 check.
+- VOI's listening went to 1.2 GB for some minutes, above the 800 MB rule (a cache); corrected.
+
+**Landed:**
+- **Gate 2 on tmp/int378 (d5acbc19 = 1df4ab96 + RUL ddedf5b8 + GAM 39267a7b + WEB's off-switch for the stored form + the refit)**, `$S/int377/g2/`. Refit whole (17:46). **Figures stable 18:08:** two fits give the same figure files. This is the proof owed since the crashed refit. Model checks 0 (18:20). Page gates, twins, inventory and the browser suite are running.
+- **QWD equality run done 17:33:** 14,098 sentences (8,661 shelf + 5,437 open), marked and bare = 28,196 texts; 0 differences, 0 errors; 1,211,428 rule calls; page c3f65309. The registry's release condition is met. It says nothing about QWD's later, uncommitted rules.
+- **FQH finished (e12c7b32, tmp/fqh376):**
+  - eight al-Mukhtār passages: tarāwīḥ, fast, eating, adhān, water, luqaṭa, ʿāriya, wadīʿa; 1,003 tokens, levels 3–5, pending scholarly review;
+  - the 47 hoca points: 27 closed with book and page, 6 information only, 14 open; with 5 new, 19 questions; the new sheet was sent to the owner as PDF;
+  - its order pin needs the final tree;
+  - nine kinds of engine fault went to RUL.
+- **GAM finished (39267a7b, already in int378):**
+  - questions follow the learner's level in 37 games (repeated-sentence rounds 482 → 231 over 40 rounds; the run had an older counter, a clean recount is queued);
+  - placement on simulated learners: too high 15.5 % → 9.8 %, exact 68.1 % → 71.9 %;
+  - the Rihle road, slips that come back, the broken step shown, the masʾala map;
+  - **speed not proven** (the A/B table never ran) and the v366 design check not run.
+  - Four screenshots and five questions went to the owner.
+- **LLM kit ready.** The miniature passed on the final bundle (cells 3–8, peak 1.95 GB). Bundle f5e53d30cd39…, notebook 93f9068fa879…, REHBER.md. The speed question is closed: A B B A in CPU seconds gave 314/296 against 299/318 tokens a second, so the factor of four was machine load. The time stop worked with the real trainer. The real model has never been trained here, and T4 speed is untried; REHBER says so. The kit goes to the owner after 03:00 unless the 0.6B rehearsal finds a fault.
+- **ML:** extraction finished (32.7 M words, 328 books; the 12 measuring works are in none). **Idea W** chooses an open word's stem by the student's probability times the dump's share of each vowelling. Whole word: +3.67 on books C, +3.42 on the owner's DEV, +4.18 on the chains, +0.92 on typed DEV; endings unchanged. These are development figures on sets seen many times. Leak check: without the 1,012 pieces that share words with those sets, the figures are the same. To ship it needs a clean figure on six held-out books, at most 400 KB gzip loaded on demand, and one list with QWD. The 255 irab-300 train rows were written for round 4; none shares a 40-letter run with a test row.
+- **VOI paired test**, rule fixed on 60 planted faults and tried on 60 fresh ones: 58 of 60 caught both times; right endings lost 4 of 114 and 6 of 111. Tanwin's n heard 136 of 138; its vowel moved the right way in 274 of 276 pairs. The check of the 363 level-1 sentences is running. No person has listened yet; an ear check of 20 random sentences goes to the owner before packing.
+- **WEB voice gate f7ad64fc:** a story whose clips no longer match its text is left out alone; 26 of 26 with stand-in clips.
+- **STO:** ten Ibn Baṭṭūṭa episodes (8bd2d4b1, then 4c205a75), 92 sentences, levels 2.06–2.45. Their browser gate has not run; not merged.
+- **ART (7009b22b):** the 20 scenes committed with their records, the four cures written; its browser checks have not run. Two parts were cut away for the picture rule: the towers behind the soup and the village above Ibrahim's fire.
+- Trace 16:22 pushed (2a1d22f8).
+
+**Running:**
+
+| agent | worktree | state |
+|---|---|---|
+| gate 2 | `int377/g2/` | running |
+| RUL | `regr378/` | the remaining commits of the bisection |
+| ML | `ml373/r4/` | G2 role runs; W's clean figure |
+| VOI | `voi377/` | the 363 |
+| WEB | `web375/` | rerun of its own bundle |
+| QWD | — | manqūṣ, ADVERB and decide-once fixes after gate 2 |
+| ART | — | screenshots wait for the light lock |
+| SUI | — | waits for gate 2 |
+| LLM | — | 0.6B rehearsal only with a free heavy lock and 7 GB |
+
+**Not merged:**
+- STO 4c205a75
+- FQH e12c7b32
+- ART 7009b22b
+- WEB covers range and 10fdfaa5
+- QWD's fixes
+- ML's W and round 4
+- VOI's voice
+- LLM's commits 84bc8cf4+
+
+Each needs its own checks, then the final tree, re-pins with record proof, and the whole suite.
+
+**Waiting on people:**
+- The owner:
+  - whether he has deployed v487;
+  - GAM's five questions (sound off by default; slips into the deck by themselves; the numbers of the «one level lower» line; 12 answers or 12 right; the new Turkish wording);
+  - whether the ~250 lines of odd English wording in 61 pushed packages may be corrected;
+  - the ElevenLabs image terms, read at the source.
+- The hoca: the 19-question fiqh sheet, the 24 beginner tales and the 38 verse sentences.
