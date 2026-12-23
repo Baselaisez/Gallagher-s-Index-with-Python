@@ -165,8 +165,8 @@
   "use strict";
   const $ = id => document.getElementById(id);
   const T = {
-    tr: { saving: "Uygulama hazırlanıyor… ", ready: "✓ Hazır — internetsiz de açılır", slow: "Veri tasarrufu açık: uygulamayı önceden indirmek için dokunun", fetch: "Şimdi indir (~17 MB)", fail: "Hazırlık tamamlanamadı; uygulama yine de açılır.", offline: "Çevrimdışısınız." },
-    en: { saving: "Preparing the app… ", ready: "✓ Ready — opens offline too", slow: "Data saver is on: tap to download the app ahead", fetch: "Download now (~17 MB)", fail: "Could not finish preparing; the app still opens.", offline: "You are offline." },
+    tr: { saving: "Uygulama hazırlanıyor… ", ready: "✓ Hazır — internetsiz de açılır", slow: "Veri tasarrufu açık: uygulamayı önceden indirmek için dokunun", fetch: "Şimdi indir (~11 MB)", fail: "Hazırlık tamamlanamadı; uygulama yine de açılır.", offline: "Çevrimdışısınız." },
+    en: { saving: "Preparing the app… ", ready: "✓ Ready — opens offline too", slow: "Data saver is on: tap to download the app ahead", fetch: "Download now (~11 MB)", fail: "Could not finish preparing; the app still opens.", offline: "You are offline." },
   };
   // language: saved choice, else the device's
   let lang = "tr";
@@ -209,7 +209,7 @@
     // the code is a <script src>; the data files are named in the page's loader list (pubsplit inserts the core after a frame,
     // the shell fetches the body slices after the door — v341-S)
     const srcs = [...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map(m => m[1])
-      .concat([...html.matchAll(/["'](data\/[\w.-]+\.js|app-[0-9a-f]{10}\.js)["']/g)].map(m => m[1]))   // (v341-S) the core and the hashed body slices; (v374-WEB) the late code files
+      .concat([...html.matchAll(/["'](data\/(?!o\d)[\w.-]+\.(?:js|bin)|app-[0-9a-f]{10}\.js)["']/g)].map(m => m[1]))   // (v375-WEB) .bin: the packs (data/o….bin, one story's own file, is the reader's business); (v341-S) the core and the hashed body slices; (v374-WEB) the late code files
       .filter((s, i, a) => !/^(https?:)?\/\//.test(s) && a.indexOf(s) === i)
       .filter(s => !/(^|\/)narration\//.test(s));   // (v349) never a voice or narration file: those are fetched on a story's first listen
 

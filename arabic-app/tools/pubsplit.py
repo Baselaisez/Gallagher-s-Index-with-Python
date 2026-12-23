@@ -5,7 +5,7 @@ into outdir/data/d1.js (const STORIES = first packages), d2.js… (STORIES.push(
 ready call); each file < 15 MB; the page keeps everything else. The repository reader stays self-contained.
 (wave 127) reads either a literal or a JSON.parse("…") embedding and writes literals; the data scripts follow the code script,
 so the page's skeleton library paints before they parse. Publish with root=<outdir>, files={"data/d1.js": "data/d1.js", …}."""
-import json,sys,os,subprocess,shutil
+import json,sys,os,subprocess,shutil,re,tempfile
 src,out=sys.argv[1],sys.argv[2]
 # (v372-SEC) QISSA_MINIFY=1 asks for the minified code (below): node and terser are checked FIRST, so a missing tool stops the build
 # before anything is written
@@ -19,6 +19,7 @@ if MINIFY:
 # tools/split_measure.js) and three late files the core fetches after the first story. It also takes out of the core slice what the door does
 # not read (below: DATA_LATE, the notes' examples and sources, the stories' new-word lists). It needs node and terser's acorn, as the minify.
 CODESPLIT=os.environ.get("QISSA_CODESPLIT")=="1"
+PACK=os.environ.get("QISSA_PACK")=="1"   # (v375-WEB) see packjs below; needs node
 SPLITJS=os.path.join(os.path.dirname(os.path.abspath(__file__)),"split_code.js")
 if CODESPLIT and (not shutil.which("node") or subprocess.run(["node",MINJS,"--check"],stdout=subprocess.DEVNULL).returncode!=0): sys.exit("pubsplit: QISSA_CODESPLIT=1 needs node and terser (tools/minify_app.js) — nothing written")
 os.makedirs(os.path.join(out,"data"),exist_ok=True)
@@ -69,8 +70,21 @@ if os.environ.get("QISSA_NO_LATE354") != "1":
         e=rest.find("\n",k+1); line=rest[k+1:e if e>=0 else len(rest)]
         if not line.endswith(";"): continue
         late+="var"+line[len("const"):]+"\n"; rest=rest[:k]+rest[k+1+len(line):]
-body_list=[]
-for k,chunk in enumerate(bodies):
+# (v375-WEB) QISSA_PACK=1 (tools/build_site.sh): the bodies, the grammar slice and the late tables as gzip'd columns (tools/pack_bodies.js; Pack375 in
+# the reader unpacks them) — the .js forms below stay what the suite, inventory.py and the APK build use
+def packjs(cmd,obj,*a):
+    with tempfile.TemporaryDirectory() as td:
+        f=os.path.join(td,"in.json"); open(f,"w",encoding="utf-8").write(json.dumps(obj,ensure_ascii=False))
+        r=subprocess.run(["node",os.path.join(os.path.dirname(os.path.abspath(__file__)),"pack_bodies.js"),cmd,f,out,*a],stdout=subprocess.PIPE)
+        if r.returncode!=0: sys.exit("pubsplit: the packs failed (QISSA_PACK=1)")
+        return json.loads(r.stdout)
+def tablist(text): return [[m[1],json.loads(m[2])] for m in re.finditer(r"^(?:const|var) (\w+) = (.*);$",text,re.M)]   # NAME = JSON;
+packs=None; tabs=None
+if PACK:
+    packs=packjs("build",{i:b for c in bodies for i,b in c})
+    if late: tabs=packjs("vars",tablist(late),"v1")["name"]
+body_list=packs["packs"] if PACK else []
+for k,chunk in enumerate([] if PACK else bodies):
     text=(late if k==len(bodies)-1 else "")+"__qissaBodies341("+jp({i:b for i,b in chunk})+");\n"
     fn=hname(f"b{k+1}",text); open(os.path.join(out,fn),"w",encoding="utf-8").write(text)
     body_list.append([fn,[i for i,_ in chunk]])
@@ -134,12 +148,15 @@ if cg and cc and os.environ.get("QISSA_NO_GSPLIT") != "1":
             e=rest.find("\n",k); line=rest[k:e if e>=0 else len(rest)]
             if not line.endswith(";"): continue
             glate+=line+"\n"; rest=rest[:k]+rest[k+len(line):]
+    gtabs=tablist(glate)
     if glate: glate+="for (const k of "+json.dumps(DATA_LATE)+") delete window[k];\n"   # their traps go: the tables are in
     gtext=glate+"__qissaGrammar350("+jp(dict({"g":gh,"c":ch},**({"n":lexnew} if CODESPLIT else {})))+");\n"
-    gsplit=hname("g1",gtext); open(os.path.join(out,gsplit),"w",encoding="utf-8").write(gtext)
+    if PACK: gsplit=packjs("vars",gtabs+[["=",dict({"g":gh,"c":ch},**({"n":lexnew} if CODESPLIT else {}))]],"g1")["name"]
+    else: gsplit=hname("g1",gtext); open(os.path.join(out,gsplit),"w",encoding="utf-8").write(gtext)
 core_text=head+"const STORIES = "+jp(meta)+";\n"+rest
 core=hname("d1",core_text); open(os.path.join(out,core),"w",encoding="utf-8").write(core_text)
-names=[core]+([gsplit] if gsplit else [])+[b[0] for b in body_list]
+ones=[packs["one"][i] for _,ids in body_list for i in ids] if PACK else []
+names=[core]+([gsplit] if gsplit else [])+([tabs] if tabs else [])+([packs["base"]] if PACK else [])+[b[0] for b in body_list]
 tags="".join(f'<script src="{n}"></script>' for n in [core])
 page=t[:i]+"// data served from data/*.js for the hosted copy — the repository reader keeps it inline\n</script>"+tags+"<script>\n"+t[j:]
 # (wave 150) the CODE leaves the page too: an external classic script is compiled off the main thread as it streams in, and
@@ -183,7 +200,7 @@ if CODESPLIT:
         while os.path.exists(os.path.join(td,f"late{k}.js")): late_names.append(appfile(minify(open(os.path.join(td,f"late{k}.js"),encoding="utf-8").read()))); k+=1
 appname=appfile(minify(app))
 data_names=list(names)
-loader=("<script>(function(){var L="+json.dumps([core])+";window.__qissaSlices341={core:L,"+("grammar:"+json.dumps(gsplit)+"," if gsplit else "")+("code:"+json.dumps(late_names)+"," if late_names else "")+"bodies:"+json.dumps(body_list,ensure_ascii=False)+"};"
+loader=("<script>(function(){var L="+json.dumps([core])+";window.__qissaSlices341={core:L,"+("grammar:"+json.dumps(gsplit)+"," if gsplit else "")+("code:"+json.dumps(late_names)+"," if late_names else "")+("tables:"+json.dumps(tabs)+"," if tabs else "")+("base:"+json.dumps(packs["base"])+",one:"+json.dumps(ones,separators=(",",":"))+"," if PACK else "")+"bodies:"+json.dumps(body_list,ensure_ascii=False)+"};"
         +("("+json.dumps(DATA_LATE)+").forEach(function(k){Object.defineProperty(window,k,{configurable:true,get:function(){window.__lateMiss374.push(k)}})});" if late_names else "")+
         "function go(){L.forEach(function(n){var s=document.createElement('script');s.src=n;s.async=false;document.body.appendChild(s);});}"
         "if(window.requestAnimationFrame)requestAnimationFrame(function(){setTimeout(go,0);});else go();})();</script>")
@@ -202,5 +219,5 @@ if CODESPLIT:
 name=os.path.basename(src)
 open(os.path.join(out,name),"w",encoding="utf-8").write(page)
 for n in names: print(n, os.path.getsize(os.path.join(out,n)))
-print("page", name, os.path.getsize(os.path.join(out,name)), "body slices", len(body_list), "stories per slice", [len(c) for c in bodies])
+print("page", name, os.path.getsize(os.path.join(out,name)), "body slices", len(body_list), "stories per slice", [len(b[1]) for b in body_list])
 print("files=" + json.dumps({n:n for n in names}))

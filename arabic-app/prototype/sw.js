@@ -20,9 +20,11 @@ const CACHE = 'qissa-v486';
 // lists once every body is in.
 const DATA = 'qissa-data';
 // (v372-OPS) the code too: pubsplit names it by its hash (app-<10 hex>.js), so it is one of these — answered from DATA, never refreshed
-const HASHED = /\/(?:data\/[a-z]\d+|app)-[0-9a-f]{10}\.js$/;
+// (v375-WEB) .bin: the packed stories and tables (tools/pack_bodies.js); data/o<k>-….bin is ONE story's own file, for a first tap — kept when fetched,
+// never asked for by an install (the packs carry every story), dropped by the page once every pack is in
+const HASHED = /\/(?:data\/[a-z]\d+|app)-[0-9a-f]{10}\.(?:js|bin)$/;
 // the hashed files a page names (its <script src="app-…">, the loader's data/… list)
-const named = html => [...new Set([...html.matchAll(/["']((?:data\/[a-z]\d+|app)-[0-9a-f]{10}\.js)["']/g)].map(m => m[1]))];
+const named = html => [...new Set([...html.matchAll(/["']((?:data\/[a-np-z]\d+|app)-[0-9a-f]{10}\.(?:js|bin))["']/g)].map(m => m[1]))];
 // (v347) a narration file heard once stays offline: the page keeps it in qissa-narration (Narr347.prime) and plays it from
 // a blob; a version bump must not delete that cache, and the worker leaves /narration/ requests to the page.
 const NARR = 'qissa-narration';

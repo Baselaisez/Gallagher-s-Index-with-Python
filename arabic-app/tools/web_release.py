@@ -25,14 +25,14 @@ import base64, gzip, hashlib, json, os, re, shutil, subprocess, sys, time, zipfi
 from pathlib import Path
 
 APP = Path(__file__).resolve().parents[1]
-HASHED = r"(?:app|[a-z]\d+)-[0-9a-f]{10}\.js"            # pubsplit's content-named files (app-<h>.js, data/d1-<h>.js, b<k>-<h>.js, g1-<h>.js)
+HASHED = r"(?:app|[a-z]\d+)-[0-9a-f]{10}\.(?:js|bin)"     # pubsplit's content-named files (app-<h>.js, data/d1-<h>.js; packed (v375-WEB): g1- v1- s1- p<k>- o<k>-<h>.bin)
 TEXT_EXT = ("html", "js", "json", "webmanifest", "css", "svg", "txt", "xml", "map")
 MIME = {  # extension → Content-Type (the host's own list may lack the newer ones: .webmanifest, .wasm, .onnx, woff2)
     "html": "text/html; charset=utf-8", "js": "text/javascript; charset=utf-8", "mjs": "text/javascript; charset=utf-8",
     "json": "application/json; charset=utf-8", "webmanifest": "application/manifest+json; charset=utf-8",
     "css": "text/css; charset=utf-8", "svg": "image/svg+xml; charset=utf-8", "txt": "text/plain; charset=utf-8",
     "xml": "application/xml; charset=utf-8", "map": "application/json; charset=utf-8",
-    "wasm": "application/wasm", "onnx": "application/octet-stream",
+    "wasm": "application/wasm", "onnx": "application/octet-stream", "bin": "application/octet-stream",   # .bin: the packed stories — gzip inside, never labelled so (the page unpacks them)
     "png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg", "webp": "image/webp", "ico": "image/x-icon", "gif": "image/gif",
     "woff2": "font/woff2", "woff": "font/woff", "ttf": "font/ttf", "otf": "font/otf",
     "m4a": "audio/mp4", "aac": "audio/aac", "mp3": "audio/mpeg", "ogg": "audio/ogg", "opus": "audio/ogg", "wav": "audio/wav",
@@ -127,6 +127,8 @@ def write_htaccess(site, policy, version):
           "# ---- compression on the fly, for what has no precompressed copy (the host may have only one of the two)",
           "<IfModule mod_brotli.c>", "  AddOutputFilterByType BROTLI_COMPRESS " + " ".join(sorted({MIME[e].split(';')[0] for e in TEXT_EXT})), "</IfModule>",
           "<IfModule mod_deflate.c>", "  AddOutputFilterByType DEFLATE " + " ".join(sorted({MIME[e].split(';')[0] for e in TEXT_EXT})), "</IfModule>", "",
+          "# ---- (v375-WEB) the packed stories are small already: no compression on top", "<IfModule mod_env.c>",
+          '  <FilesMatch "\\.bin$">', "    SetEnv no-gzip 1", "    SetEnv no-brotli 1", "  </FilesMatch>", "</IfModule>", "",
           "<IfModule mod_headers.c>", "  # ---- security headers, every response"]
     for k, v in H.items(): L.append(f'  Header always set {k} "{v}"')
     L += ['  Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == \'on\'"',
