@@ -27566,6 +27566,13 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     const bare = x => x.normalize('NFC').replace(/[^ء-ي ]/g, '').replace(/ +/g, ' ').trim(), src = fs.readFileSync(path.join(path.resolve(__dirname, '..'), 'research/sources/al-kafiya-matn-shamela-src.txt'), 'utf8').split('\n'); for (const [ar, n] of r.rules) if (!bare(src[n - 1]).includes(bare(ar))) r.bad.push('not in the source, line ' + n + ': ' + ar);
     if (r.bad.length) throw new Error(r.bad.length + ': ' + r.bad.slice(0, 4).join(' | '));
   });
+  await check('v377-QWD manqus — the yāʾ of a manqūṣ in naṣb is the word\'s own (Ibn ʿAqīl A81.1 «أَجِيبُوا دَاعِيَ اللهِ»): no pronoun is read in it and the noun after it is its muḍāf ilayh; «كِتَابِيَ» and «قَاضِيَّ» keep the speaker\'s yāʾ; the switch gives the old reading back', async () => {
+    const r = await page.evaluate(() => { const bad = [], L = (s, k) => { const rows = SentenceAnalyzer.analyze(s.normalize('NFC')); return String((Murib.line(rows, k) || {}).ar || ''); }, P = /الضَّمِيرُ/, I = /مُضَافٌ إِلَيْهِ/;
+      for (const [s, k] of [['أَجِيبُوا دَاعِيَ اللهِ', 1], ['رَأَيْتُ قَاضِيَ الْمَدِينَةِ', 1], ['يَا رَاعِيَ الْغَنَمِ', 1], ['يَا هَادِيَ الطَّرِيقِ', 1], ['وَلَا يَكُونُ مَاضِيَ الْمَعْنَى', 2], ['كَانَ الرَّجُلُ خَالِيَ الذِّهْنِ', 2]]) { const a = L(s, k), b = L(s, k + 1); if (!a || P.test(a)) bad.push(s + ': ' + a); if (!I.test(b)) bad.push(s + ' → ' + b); }
+      for (const [t, k] of [['قَرَأْتُ كِتَابِيَ الْجَدِيدَ', 1], ['زُرْتُ خَالِيَ الْكَرِيمَ', 1], ['أَخَذْتُ مِنْ صَاحِبِيَ الْكَرِيمِ', 2]]) { const c = L(t, k); if (!P.test(c)) bad.push('control ' + t + ': ' + c); } if (Manqus378.is({ enc: 'ي', kind: 'noun', w: 'قَاضِيَّ', lemma: 'قَاضٍ' })) bad.push('qadiyya');
+      Manqus378.off = true; if (!P.test(L('رَأَيْتُ قَاضِيَ الْمَدِينَةِ', 1))) bad.push('the switch'); Manqus378.off = false; return bad; });
+    if (r.length) throw new Error(r.length + ': ' + r.slice(0, 5).join(' | '));
+  });
   // <<< v377-QWD
 
   // >>> v376-GAM (the answer dock, the end of a round, the labs' first screen, the day's three, the proverb cards, a chapter's end)
