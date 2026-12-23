@@ -18802,7 +18802,7 @@ class SentenceAnalyzer {
       }
       /* (v379-QWD) …and behind the lām of taʿlīl or of command: «لِيَتَمَكَّنَ», «لِيَتَفَقَّهَ», «لِيَسْكُنَ» end in letters of their own roots (م ك ن، ف ق ه، س ك ن), the vowelled cell says so letter for letter;
          read without it the tail came off as a pronoun, and «لِيَتَمَكَّنَ» was «لِيُتْم» + «كُنَّ», a noun. Switch SentenceAnalyzer.offLam379 */
-      if (!enc && !construct && !wholeCell && !SentenceAnalyzer.offLam379 && /^[وف]?ل[يتنأ]/.test(core) && core.length >= 5) {
+      if (!enc && !construct && !wholeCell && !SentenceAnalyzer.offLam379 && /^[وف]?ل[يتنأ].*(?:ه|ها|هم|هن|هما|ك|كم|كن|كما|نا|ني)$/.test(core) && core.length >= 5) {   /* (v380-QWD) only where the tail IS a pronoun's letters: «وَلِيَزِيدَ» the name, «لِأَجْمَعَ», «لِأَعْوَرَ» have none and stay nouns */
         try { const v = w.normalize("NFC").replace(/^[وف][\u064B-\u0652]*(?=ل)/, "").replace(/^ل[\u0650\u0652]/, ""), c = core.replace(/^[وف](?=ل)/, "").slice(1);
           if (/[\u064B-\u0652]/.test(v) && !/[\u064B-\u064D\u0650]\u0651?$/.test(v) && stripAr(v).replace(/[^ء-ي]/g, "") === c) { const x = RootFinder.fromCorpus(v), f = x && x.cell && /^(mudari|mansub|majzum)/.test(String(x.cell.tense || "")) ? String(x.cell.form || "").normalize("NFC") : "";
             if (f && stripAr(f).replace(/[^ء-ي]/g, "") === c) { const a = sjMarks(v), b = sjMarks(f); if (a.length === b.length && a.every((y, q) => q === a.length - 1 || !y.m || !b[q].m || y.m === b[q].m)) wholeCell = row.lamCell379 = true; } } } catch (e) {}
@@ -26486,12 +26486,15 @@ class MudmaraEngine {
   };
   // «لِيَرَى»، «لِيَرْضَاهُ»: the lām of taʿlīl and that of command are one letter with one vowel, but the lām of command takes the alif away (لِيَرَ); where the alif stands, the verb is in naṣb,
   // its fatḥa kept back by the alif (Shudhūr: the muʿtall with alif is in naṣb by a fatḥa one supposes)
+  // behind «حَتَّى» the same verb («حَتَّى يَرَاهُ جَمْعٌ») is named where the line already reads it in naṣb; «حَتَّى أَرْضَانَا», a māḍī, is not
+  static hattaAlif380(rows, i){ const r = rows[i], p = rows[i - 1]; if (!p || this.b(p) !== "حتى" || !r.cell || /^(mazi|amr|majhulMazi)$/.test(r.cell.tense || "") || !/[ىا]$/.test(String(r.cell.form || "").normalize("NFC").replace(/[ً-ْ]+$/, ""))) return false;
+    try { const k = (CaseEngine.claim(rows, i) || {}).k; return !k || k === "nasb"; } catch (e) { return false; } }
   static lamAlif380(r){ const c = r.cell; if (!c || /^(mazi|amr|majhulMazi)$/.test(c.tense || "") || r.tawkid326) return false; const f = String(c.form || "").normalize("NFC").replace(/[ً-ْ]+$/, "");
     return /[ىا]$/.test(f) && /^(وَ|فَ)?لِ[يتنأ][ء-ْٰ]*َ[اى](هُ|هَا|هُمْ|هُمَا|هُنَّ|كَ|كِ|كُمْ|كُمَا|كُنَّ|نَا|نِي)?$/.test(this.nfc(r.w)); }
   // → { gov, at, ar, en, tr } or null
   static read(rows, i){
     const r = rows[i]; if (!this.isVerb(r)) return null;
-    const sg = this.sign(r) || (!MudmaraEngine.offAt380 && this.lamAlif380(r) ? "muqaddar" : null); if (!sg) return null;
+    const sg = this.sign(r) || (!MudmaraEngine.offAt380 && (this.lamAlif380(r) || this.hattaAlif380(rows, i)) ? "muqaddar" : null); if (!sg) return null;
     const W = this.nfc(r.w), p = rows[i - 1], pb = p ? this.b(p) : "", pp = rows[i - 2], ppb = pp ? this.b(pp) : "";
     const out = (gov, at) => ({ gov, at, sign: sg, ...this.L[gov] });
     // a nāṣib written before it is the governor, not an implied one
@@ -27765,7 +27768,7 @@ class MansubEngine {
       /* (v372-INT) …but not a farther head across its muḍāf ilayh for a noun that is no adjective: «لا ينعت إلا بمشتق لفظا أو تأويلا» (Ibn ʿAqīl l. 7788) —
          «حُبَّ الْأَنْصَارِ التَّمْرَ» (tabaqat-umm-sulaym-wa-abu-talha 1:s20): «التَّمْرَ» is a genus noun, the maṣdar's object, not a naʿt of «حُبَّ». Switch MansubEngine.offInt372 */
       /* (v379-QWD) …nor across a jarr phrase, with the article or without it: «قَالَ دِمْنَةُ لِلثَّوْرِ الْأَسَدُ يُرِيدُ …», «بُيُوتٌ كَثِيرَةٌ وَلِكُلِّ بَيْتٍ مِفْتَاحٌ»: the same line of Ibn ʿAqīl. Switch MansubEngine.off379 */
-      if (!MansubEngine.offInt372 && q < i - 1 && ((S.out[q + 1] || {}).rule === "mudafIlayh" && this.hasAl(r) || !MansubEngine.off379 && over379(q)) && !r.pk && !this.derived(r, w) && !/يّ[َُِ]?$|ِيَّةَ?$/.test(w)
+      if (!MansubEngine.offInt372 && q < i - 1 && ((S.out[q + 1] || {}).rule === "mudafIlayh" && this.hasAl(r) || !MansubEngine.off379 && ru !== "mubtada" && over379(q)) && !r.pk && !this.derived(r, w) && !/يّ[َُِ]?$|ِيَّةَ?$/.test(w)
           && (() => { const l = this.lx(w); return !!l && l.pos === "noun"; })()) break;   // a known common noun (a laqab — الصِّدِّيقُ, propn — stays its head's naʿt)
       if (S.ck(q) === k && !noHead) { const hw = this.WR(this.W(x), this.hasAl(x)); if ((!hw || hw.includes(k)) && this.definite(rows, q, S) === def && (q === i - 1 || rows.slice(q + 1, i).every((y, j) => (this.isP(y) && y.pk === "jarr") || (this.isN(y) && /^(mudafIlayh|nat|jarr)$/.test((S.out[q + 1 + j] || {}).rule || ""))))) {
           if (ru !== "mubtada") return null;
