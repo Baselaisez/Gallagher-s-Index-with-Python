@@ -142,6 +142,23 @@ Shamela 21613). Nothing was changed in them. A first comparison without Kanz and
 - **The sense only:** the options of sight and of defect (1.4, 1.5), waḍīʿa (2.3; I 2:28 «والوضيعة بنقيصة»), s7, and s10 (al-Qudūrī says it in other words; the line is built on Qurʾān 2:196).
 - **Not found:** «the kaffāras are five» and their list (s2, s3).
 
+## F. The matn of al-Mukhtār itself — proposed, not authored
+The matn stands at the head of each page of Shamela 1066 and is vowelled; the commentary quotes nearly all of it again in brackets, so the same print is its own second witness. In the candidates read for this
+the two differ only in slips of vowelling («يُفسِدُهُ», «مَرَةً», «بَعْدَ الْعِشَاءَ»). The letters ف ز س م in the matn mark who differs (al-Shāfiʿī, Zufar, Abū Yūsuf, Muḥammad); they are not part of the sentence.
+«Level» is an ESTIMATE: the v358-T index on words looked up in the shelf. On three authored packages it came out 0.2–0.7 too high; the range given has that taken off.
+
+| # | passage | place | words | estimate | note |
+|---|---|---|---|---|---|
+| 69 | The opening of the fast: the kinds, and when to intend | 1:125–127, Sh. 121–123 | 71 | 3.5–4.0, L4 | gives in full the rule whose clause is missing in the e-text of al-Qudūrī; stops before the definition of the fast |
+| 70 | Tarāwīḥ; the prayer at an eclipse (two whole faṣls) | 1:68–70, Sh. 64–66 | 71 + 40 | 3.8–4.4, L4 | the voluntary prayers of Ramaḍān |
+| 71 | On eating: the four degrees | 4:172–174, Sh. 694–696 | 82 | 3.8–4.2, L4 | farḍ, rewarded, mubāḥ, ḥarām; to «لم يأثم»; the table manners after it are harder |
+| 72 | The call to prayer (whole bāb) | 1:42–44, Sh. 38–40 | 103 | 4.5–5.0, L4 or L5 | nothing left out |
+| 73 | Water for purification (whole faṣl) | 1:13–16, Sh. 9–12 | 149 | 5.0–5.5, L5 | |
+| 74 | The hired worker: shared and private | 2:53–54, Sh. 225–226 | 82 | 5.2–5.7, L5 | stops before the hired slave |
+| 75 | Muḍāraba, its opening | 3:19–20, Sh. 362–363 | 101 | 4.6–5.1, L5 | partnership (al-sharika) itself opens with a long division and is harder |
+
+al-Mukhtār has no chapter on the voluntary days of fasting; the matn says only «وما سواه نفل».
+
 ## Recommended next
 al-Ikhtiyār with its reasons: lost property (3:33–34, Sh. 376–377), the loan (3:56–57, Sh. 399–400), the deposit (3:25, Sh. 368) · short whole chapters of al-Mukhtār at Level 4 ·
 Kanz al-daqāʾiq (14262, d. 710) and al-Wiqāya (with Ṣadr al-Sharīʿa's commentary, 1125) for a reader at Level 6 · Multaqā al-abḥur (inside Majmaʿ al-anhur, 6185).
