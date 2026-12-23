@@ -68,7 +68,8 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
   // (wave 127) a long text renders in frames; these checks read a whole text the moment it opens, so every page renders synchronously
   await page.addInitScript(() => { window.__QISSA_RENDER_SYNC = true; window.__QISSA_QUIET_OFF = true; });
   await page.addInitScript(require('./shelf377.js').install, { fresh: !!process.env.SMOKE_FRESH, sample: +process.env.SMOKE_SHELF_SAMPLE || 0 });   // (v377-SUI) the shelf read once for the checks that read it again and again — main page only
-  await page.goto(url);
+  { const t0 = Date.now(); await page.goto(url, { timeout: 180000 }); const ms = Date.now() - t0;   // (v377-SUI) no check's budget: the suite's own first page. At load 25 five of ten blocks died on Playwright's 30 s before their first check
+    if (ms > 30000) console.log('      the suite\'s page took ' + Math.round(ms / 1000) + ' s to open: the machine is overloaded, its timings say nothing'); }
   let checkN = 0;
   // (v371-T) SMOKE_SHARD=i/n runs the i-th of n contiguous blocks of the suite — tools/smoke_shards.json names the first check of each
   // block (cuts), the speed checks (speed: a check that times the page) and the checks every process runs (every); tools/smoke_shards.py
@@ -23770,6 +23771,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
   await check('v369-T roles — the sentence that is in no story is marked for certainty: every word of a typed sentence carries a tier (certain / likely / open) with the other readings, drawn by ONE helper in the Jumla lab, the vowelling lab, the root finder and the conjugation lab (dotted = likely, dashed + «?» = open, one summary line, English and Turkish, paper and gece, no layout shift, nothing in a story\'s reader); the roles the engines left unsaid are named by cited rules (the muḍāf ilayh, the majrūr, the sound feminine plural in naṣb, the doer after an object pronoun, a built word\'s office by its seat); and the role set that was LOCKED until 2026-12-11 — 17 sūras, an iʿrāb book\'s word-by-word roles; RETIRED to a development set that day (v371-R) — keeps its measured pins: no crash, no empty answer, what is shown as certain is right (the fresh locked role test is the check «v371-R roles»)', async () => {
     const J = JSON.stringify; const bad = [];
     const ER = require('./eval_roles.js');
+    await page.setViewportSize({ width: 1280, height: 720 });   // (v377-SUI) the width this check has had in every gate: an earlier check leaves 390 px, and inside the blocks the speed check that set it back is not run
     // 1 · the cited rules and the tiers, on sentences typed here (none in a story; the app's own vowels)
     const r = await page.evaluate(() => {
       const o = {}; const line = (t, k) => { const rows = SentenceAnalyzer.analyze(t); const L = Murib.line(rows, k) || {}; return [L.n369 || '', String(L.ar || '')]; };
