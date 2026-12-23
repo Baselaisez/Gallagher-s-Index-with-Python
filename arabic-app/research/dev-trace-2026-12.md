@@ -2292,3 +2292,65 @@ Decided: the rest of v373 goes into the next upload, after its gates.
 **Running:** v374-ML (q-ml373 `02dcc5c0`, `<scratchpad>/ml373/`: open sets, then rehearsal, then the exam) · v377-QWD (q-qwd374 tmp/qwd377, `qwd377/`: rule registry, spelling rules) · v376-RUL (`rul376/`) · v376-STO (`sto376/`: levels 1–2, a serial) · v376-FQH (`fqh376/`: six worship chapters written, a map of 109 rulings) · v376-GAM (`gam376/`) · v376-LLM (`llm376/`) · v375-WEB (q-web374, `web375/`) · v377-SUI (q-sui377, `sui377/`: the split step 8–12 s → 0.7 s a call) · v377-ART (q-art377, `art377/`) · v377-VOI (q-voi377, `voi377/`).
 
 **Waiting on people:** the owner's ear for the voices; free room on the hosting plan (cPanel, Disk Usage); the educational LLM run on Colab; scholarly review (147 of 149 texts); «أربعين يومًا» tamyīz or ẓarf; the earlier list. «يضرب عليك ليلا طويلا» is settled by the book and off his list.
+
+## 2026-12-23 16:22 UTC — scheduled trace: the exam has been run once; v487 is on the branch without its timing condition; the shared gate runs with a damaged first step; twenty pictures made
+
+**The owner said:**
+- (~14:40, again after 14:20) «You won't use more than 10.000 eleven labs credit you remember that right»
+- (~14:44) «Cities are fine, go on and show me the images go on better in entire. Design optimisation-speed and engines and more stories and feeders important»
+- (~14:51) «Engines and Model improvements are crucial. I'll do the next Colab tomorrow. Fiqh texts has to be the autorihty texts of Classic Hanafi School like al-Hidayah or Mukhtar kind of»
+- (~14:56) «Go on, show me the remaining images in the app. Keep developing»
+- (~16:07) «Go on, generate the 20 images and push v487 choose any male voice it is ok. Is there a problem about our Colab training of our model so far? Go on keep developing deeper»
+
+**Decided:**
+- Fiqh texts come from al-Hidāya, al-Mukhtār/al-Ikhtiyār and their kind; no more from al-Ṣaymarī or Wakīʿ on the fiqh shelf.
+- ElevenLabs: a ceiling on the account's own counter, 20,435 at the start, never above 30,435 through this work. Of the picture plan only step 1 (20 pictures) is agreed.
+- Tomorrow's Colab session goes to the language model's kit; round 4 of the vowelling model waits. The kit sent at 14:22 is not to be used; a repaired one follows.
+- Voice: tiny-voca sm3 (male by its own card, 154 Hz). Nothing of it ships until its author names the teacher model and its licence. No neural male voice was found without an open rights point. Endings are not measured.
+- Letters of a classical text from the Shamela dump, vowelled by our own teacher, are not derived from Tashkeela, so table L stays; the three walled books leave at its next rebuild.
+
+**THE 60-SENTENCE EXAM IS RUN, once** (14:34:11–14:35:32, exit 0; exam sha 4b11196e…, scorer 02dcc5c0; the system was named before the run by the rule of 13:58). Strict, of 519 words / 368 endings / 2,149 letters:
+
+| | words | endings | letters |
+|---|---|---|---|
+| live v486 | 382 (73.60 %) | 293 (79.62) | 1,903 (88.55) |
+| chosen: table L with guard, round 2's student for the open words | 422 (81.31) | 347 (94.29) | 2,020 (94.00) |
+| s6_long alone (reported, decides nothing) | 426 (82.08) | 358 (97.28) | 2,031 (94.51) |
+
+- Live → chosen +7.71 points [3.45, 11.93]; 71 words put right, 31 spoiled. F half 230 → 264 of 317; **G half 152 → 158 of 202, +2.97 [-4.62, 10.53]: no finding on whole words.**
+- Certain and wrong: live 0 of 53, chosen 0 of 53, s6_long 1 of 228 (an accepted second reading). Words wrong only inside the word ROSE 54 → 73; wrong only at the ending fell 38 → 7.
+- Limits: 60 sentences written by an AI assistant and checked by the owner. The page cannot do this today: the student (about 29 MB) would have to run in the browser. The set is spent; nothing is tuned on it.
+
+**On the server:** `e19a16a7` = release qissa-v487 (`033e0cc6`) with the 14:22 entry merged, pushed ~16:08 with the owner's yes. **The condition set at 14:22, three lone green runs of v350, was NOT met**; he was told before he agreed. All v350 runs since then, budgets 600/600 unchanged: 15:17 fail (worst tasks 848 and 1,218 ms); three at raised priority, fail/fail/fail (first paint 1,716 / 756 / 760 ms, worst task 563 / 1,202 / 1,053); then in turns in a processor group of their own, v486 fail/fail/pass (first paint 734 / 954 / 550), v487 fail/pass/pass (795 / 539 / 577). In that comparison v487 is not slower than the live build. CI runs 51377926962 (push) and 51377963671 (pull request) are in progress at the time of writing. The site is untouched, still v486.
+
+**Landed locally, not on the server** — shared merge `/home/user/q-int377` `1df4ab96`, 219 stories:
+- GAM: questions at the learner's level (before: of 240 questions for level 2, 4 were of level 2), placement of 7–10 questions, Rihle with six cities, the masʾala tree, «which step broke». 300 simulated learners through the page: exact level 70 %, within one level 98.7 % (the 75/95 first noted came from an abstract simulation).
+- FQH: six worship chapters, a map of 109 rulings, eight passages (six al-Hidāya, two al-Ikhtiyār, 914 words). STO: 24 beginner retellings (215 sentences; Level 1 15 → 32 texts, Level 2 18 → 25). All pending scholarly review.
+- RUL: LazimEngine keeps the shadda, Hadhf's nisba and answer rules, «ربك» (7 words won, 1 lost against the one-word guard, none certain and wrong). These cure v316 and two v334 checks, which FQH's batch had broken; no limit was raised.
+- WEB: code before the first card 246.6 → 211.6 KB (v487: 199.6). The covers' path data written shorter, 193,911 → 174,336 B, 158 pictures compared, 0 differing.
+- QWD's rule registry came in with GAM's branch; see below.
+
+**On branches, not merged:** GAM `ad147ae6`…`261f97bc` (its checks queued) · ART `1cf79eee` (opening scene in seven still layers, 49 KB; cards) · WEB `8e5afc46` (late covers: 208.8 → 180.7 KB; browser checks and timing not run; `35b1289b` keeps the stored form off by default) · SUI `d6f4da59` · FQH `e94177f0` · ML: G2's certain set identical on the merged page (20,605 words, 3,213 certain, 0 differing), «harekele» written.
+
+**Measured:**
+- ML idea A (an open word takes only a reading the page offers), no training: C 29,898 → 30,607 of 34,649 (+2.05 [1.85, 2.24]; 919 right, 210 spoiled), owner DEV 821 → 844 of 964, typed 2,101 → 2,177 of 2,833, fresh chains 5,686 → 5,807 of 6,549. The four sets chose its one setting for each other and had been used to choose before; no exam figure.
+- Round 4's ceiling by counting: the stem is wrong in 13.3 % of taught forms and 44.9 % of never taught ones; our own sources without CORP add 222 of 1,017 such words. So vocabulary, not epochs.
+- QWD: the registry's equality run now goes over 14,098 sentences; the first 100 gave 0 differences. No gain in speed measured from the registry itself.
+- Pictures: 20 of 20 made (ElevenLabs, about 95 credits each, half the tool's estimate), counter 23,934, so 3,499 of the 10,000 used. Seen one by one: no figure, no text. Two need a lower cut (towers), one has a signature-like mark outside the cut, some houses look Mediterranean. Not in the app; the supplier's terms are still unread (host refused here).
+
+**FAILED, found wrong or stopped:**
+- **Shared gate** (`<scratchpad>/int377/g1/`, started 15:55): refit 1 stopped at 16:14 with «Page crashed» in figure_feats.js. An agent's rehearsal had filled the memory; the coordinator had let it go without the lock. Its later steps did not run, so the check «two refits give the same bytes» is void in this gate. Refit 2 runs; a third refit in a copy is owed as the proof. SUI saw it first.
+- LLM: both rehearsals ended by the kernel (6.2 GB, then 3.7 GB). The new kit's training step has not been rehearsed in full, and nothing of this model has run on a GPU. Three weak points of the kit already sent were found and repaired.
+- **Wall fault:** three corpus books (86, 1446, 5783) are Tashkeela titles that had passed the title wall under other wordings. Their letters were in the letters-only set (38,188 of 1,126,378 rows), round 3's transfer (15,123 of 450,000) and table L's silver (3.6 % of its words). No vowel of theirs was found. They are walled now.
+- The coordinator gave the owner a price of «about 2,900» credits for the pictures; the tool's estimate was 3,808 for 20. Corrected to him before anything was made.
+- QWD's first equality run had compared 0 lines in 45 minutes. A trial rule of the coordinator's for «أعاده» never fired and was taken back; v373-INT is a known failure in the running gate, with RUL.
+- WEB's late-files browser check: 40 passed, 4 failures laid to the test itself. Not a proof; the rerun waits.
+- FQH: sentences of kitab-al-buyu first called «not found» do stand in al-Kanz and Tanwīr al-abṣār.
+- A forgotten shell job of the coordinator's kept half a processor busy for 30 minutes (15:47–16:18), so times taken then are too high.
+- Found, not cured: FahmEngine.word reads `__next` as an object though it is a string, so ADVERB is given only to a sentence's last word; قَاضِيَ الْمَدِينَةِ is read as «my judge».
+
+**Running** (scratch folders under `<scratchpad>/`): v374-ML (q-ml377, `ml373/`) · v377-QWD (q-qwd374, `qwd377/`: equality run) · v376-RUL (q-fix378, `rul376/`: «أعاده») · v376-STO (q-sto376, `sto376/`: ten Ibn Baṭṭūṭa episodes, shelf audit) · v376-FQH (q-fqh376, `fqh376/`: four passages of al-Mukhtār) · v376-GAM (q-gam376, `gam376/`) · v376-LLM (q-llm376, `llm376/`: rehearsal, kit by 05:00) · v375-WEB (q-web374, `web375/`) · v377-SUI (q-sui377, `sui377/`: waits for the gate) · v377-ART (q-art377, `art377/`: cuts the 20 pictures) · v377-VOI (q-voi377, `voi377/`: endings).
+
+**Before the next release:** the gate and the third refit, RUL's fix, the whole equality run, WEB's late-files check on the final bundle, the locked checks inside the whole suite.
+
+**Waiting on people:** the owner: posting the question to the voice's author; vowels of old prints (CORP a/b, al-Tibyān, Ṣuwar) yes or no; pictures of steps 2 and 3. The hoca: 24 beginner tales, 22 fiqh texts (47 points; first whether «Büyû'» and «Keffâret» stay), 38 sentences with verses.
