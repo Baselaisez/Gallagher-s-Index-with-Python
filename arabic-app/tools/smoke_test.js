@@ -3713,6 +3713,7 @@ if (!CHROME) {
   });
 
   await check('the coach reads the whole state and offers one next action', async () => {
+    await page.evaluate(() => { if (EloModel.AREAS.every(a => state.elo[a] === 1200)) state.elo.nahw = 1201; });   // (v376-GAM) the bars are drawn once one has moved; the untouched case has its own check
     await page.locator('#deckOpen').click();
     await page.waitForSelector('.coach', { timeout: 10000 });
     const r = await page.evaluate(() => ({
@@ -17851,14 +17852,17 @@ if (!CHROME) {
       out.fallback = (() => { const st = STORIES[0], k1 = COVERS369.st[st.id], k2 = COVERS369.src; delete COVERS369.st[st.id]; COVERS369.src = {}; let h = ''; try { h = Door369.cover(st, Door369.pick(st, ''), ''); } finally { if (k1) COVERS369.st[st.id] = k1; COVERS369.src = k2; } return !/cv369/.test(h) && h.includes(coverArt(st)); })();
       const st = STORIES.find(s => s.id === 'ashab-al-fil'); openStory(st);
       out.header = /data:image\/svg\+xml/.test(document.querySelector('header.app').style.getPropertyValue('--cover-img'));
-      openChapterEnd(st, CHAPTERS[0]); out.chEnd = !!document.querySelector('.sheet.show #chapterEnd .ce-cover') && /data:image/.test(document.querySelector('#chapterEnd .ce-cover').style.backgroundImage);
+      openChapterEnd(st, CHAPTERS[0]); const ce = document.querySelector('.sheet.show #chapterEnd .ce-cover');
+      /* (v376-GAM) the chapter's end wears the story's picture where one is drawn, by the class a card wears; as with out.card only a COMPUTED picture counts — proved by taking the class's rule away */
+      const drawn = e => !!e && getComputedStyle(e).display !== 'none' && (/data:image/.test(e.style.backgroundImage) || (e.classList.contains('cv369') && /^url\("data:image/.test(getComputedStyle(e).backgroundImage)));
+      out.chEnd = drawn(ce); out.chBare = (() => { if (!ce || !ce.classList.contains('cv369')) return null; const sh = document.getElementById('cv369').sheet, m = [...ce.classList].find(c => /^m-/.test(c)), i = [...sh.cssRules].findIndex(x => x.selectorText === '.cv369.' + m); if (i < 0) return true; const t = sh.cssRules[i].cssText; sh.deleteRule(i); try { return drawn(ce); } finally { sh.insertRule(t, i); } })();
       closeSheet(); toDoor();
       return out;
     });
     if (r.distinct !== r.n || !r.same || !r.rebuilt) throw new Error('deterministic and distinct: ' + JSON.stringify(r));
     if (!r.fam.every(Boolean)) throw new Error('each shelf has its own pattern family: ' + JSON.stringify(r.fam));
     if (!r.themed) throw new Error('the cover takes its colour from the live theme\'s level token');
-    if (!r.card || !r.fallback || !r.header || !r.chEnd) throw new Error('used on the card (the list\'s; the rows\' where a story has no picture), the header and the chapter end: ' + JSON.stringify(r));
+    if (!r.card || !r.fallback || !r.header || !r.chEnd || r.chBare !== false) throw new Error('used on the card (the list\'s; the rows\' where a story has no picture), the header and the chapter end: ' + JSON.stringify(r));
     if (r.cold > 400 || r.warm > 20) throw new Error('covers are cheap: ' + r.cold.toFixed(1) + ' ms for all, ' + r.warm.toFixed(1) + ' ms cached');
     console.log('    v340 covers: ' + r.n + ' built in ' + r.cold.toFixed(1) + ' ms, cached ' + r.warm.toFixed(2) + ' ms');
   });
@@ -27687,7 +27691,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       o.calm = draw('﴿إِنَّا أَعْطَيْنَاكَ﴾'); o.lively = draw('جَاءَ زَيْدٌ'); Fx376.set('fx', false); o.noFx = draw('جَاءَ زَيْدٌ')[1]; Fx376.set('fx', true); Joy376.feel = F; sheetInner.classList.remove('fx376');
       openDoorSettings340(); const s = [...document.querySelectorAll('#set376 [role=switch]')]; o.sw = s.map(b => b.getAttribute('aria-checked')).join(); o.h = Math.min(...s.map(b => Math.round(b.getBoundingClientRect().height))); s[1].click(); o.on = [Fx376.get().snd, s[1].getAttribute('aria-checked')]; s[1].click(); o.off = Fx376.get().snd;
       const css = [...document.styleSheets].flatMap(x => { try { return [...x.cssRules]; } catch (e) { return []; } }); o.free = css.filter(x => x.selectorText && /37[68]/.test(x.selectorText) && /animation/.test(x.cssText)).map(x => x.selectorText); return o; });
-    if (String(r.def) !== 'true,false,false,true,true' || String(r.sac) !== 'true,true,false,true,true,false' || String(r.calm) !== '0,false,false' || String(r.lively) !== '1,true,true' || r.noFx || r.sw !== 'true,false,false,true,true' || r.h < 44 || !r.on[0] || r.on[1] !== 'true' || r.off || r.free.length) throw new Error(JSON.stringify(r));
+    if (String(r.def) !== 'true,false,false,true,true' || String(r.sac) !== 'true,true,false,true,true,false' || String(r.calm) !== '0,false,false' || String(r.lively) !== '1,true,true' || r.noFx || r.sw !== 'true,false,false,true,true,true' || r.h < 44 || !r.on[0] || r.on[1] !== 'true' || r.off || r.free.length) throw new Error(JSON.stringify(r));
   });
   await check('v376-GAM — a lab opens on a result: the five labs that opened empty show an example their own engine has worked, two more a tap away, «your turn» empties the box; the learner\'s own text is never replaced; a long note is folded to two lines and opens', async () => {
     const r = await G376(async () => { const o = {}, w = ms => new Promise(r => setTimeout(r, ms)); state.uiLang = 'tr'; const keep = conjState.lab;
@@ -27798,6 +27802,29 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       o.end = !!sheetInner.querySelector('.story-end') && !Build378.s; o.free = Xp.today() === xp && JSON.stringify(state.elo) === elo; } finally { arVoice = v; Build378.s = null; } return o; });
     if (r.bad.length || r.holy || r.sac || r.many < 60 || !r.mute || !r.voice || !r.moved || !r.end || !r.free) throw new Error(JSON.stringify(r));
   });
+  await check('v376-GAM — praise never meets a mistake: the day\'s task is counted at its twelfth answer and said at the round\'s end; cards that are due come before the deck\'s numbers and settings; a scrolled sheet puts nothing under the close button; the placement gives a tie to the lower level', async () => {
+    const r = await G376(async () => { const o = { bad: [] }; state.uiLang = 'tr'; const D = state.deck, X = JSON.stringify(Xp.load()), T = document.getElementById('toast'); try { if (T) T.classList.remove('show');
+      const l = Xp.load(); l.answers[Xp.day()] = Xp.TASK_N - 1; l.taskDone = null; QUIZ_RESUME = null; runQuiz({ title: 't', ask: 'a', items: [1], area: 'nahw', lvl: () => 1, restart: () => {}, question: () => '<div class="game-q">q</div>', options: () => [{ html: 'a', ok: true }, { html: 'b', ok: false }], why: () => 'w', whyNot: () => 'x' });
+      [...sheetInner.querySelectorAll('[data-o]')].find(b => b.textContent.trim() === 'b').click(); const t = document.getElementById('toast'); o.quiet = !(t && t.classList.contains('show')) && Xp.taskDone() && !sheetInner.querySelector('.e-task378'); document.getElementById('qNext').click(); o.said = (sheetInner.querySelector('.e-task378') || {}).textContent || ''; o.once = Xp.told376() === '';
+      const st = STORIES.find(s => s.id === 'al-asad-wa-al-far'), sen = st.chapters[0].sentences[0]; openStory(st); state.deck = []; sen.tokens.slice(0, 3).forEach((k, ti) => toggleSave(k, { sen, ti })); const y = q => { const e = sheetInner.querySelector(q); return e ? e.getBoundingClientRect().top : -1; }; state.deck.forEach(d => { ensureSrs(d).srs.due = Date.now() - 1e6; }); openDeck(); o.due = y('#reviewCard') > 0 && ['.daily', '.coach', '.deck-stats', '.fsrs-note', '#deckExport'].every(q => y(q) > y('#reviewCard'));
+      state.deck.forEach(d => { d.srs.due = Date.now() + 9e8; }); renderDeck(); o.none = !sheetInner.querySelector('#reviewCard') && y('.fsrs-note') > 0;
+      openGames(); showSheet(); await new Promise(z => setTimeout(z, 400)); const under = () => { const c = document.getElementById('sheetClose').getBoundingClientRect(); return [c.left - 40, c.left - 6].some(x => [c.top + 4, c.bottom - 4].some(v => { const e = document.elementFromPoint(x, v); return e && sheetInner.contains(e); })); }; const h = sheet.scrollHeight; sheet.scrollTop = 200; await new Promise(z => setTimeout(z, 120)); o.clear = !under() && sheet.scrollHeight === h; sheet.scrollTop = 0; await new Promise(z => setTimeout(z, 120)); o.rest = !sheet.classList.contains('under378');
+      const est = Place378.est; o.tie = [1, 1.9, 2, 2.05, 3, 6.4, 7].map(m => { Place378.est = () => ({ m, sd: .5 }); return Place378.level([]); }).join(); Place378.est = est;
+    } finally { state.deck = D; localStorage.setItem('qissa-deck', JSON.stringify(D)); const l = Xp.load(), b = JSON.parse(X); Object.keys(l).forEach(k => { delete l[k]; }); Object.assign(l, b); Xp.save(); } return o; });
+    if (!r.quiet || !/50/.test(r.said) || !r.once || !r.due || !r.none || !r.clear || !r.rest || r.tie !== '1,1,1,2,2,6,6') throw new Error(JSON.stringify(r));
+  });
+  await check('v376-GAM — one level lower: after a placement at level 2 or 3 the first story there is watched; forty words in, ten different ones looked up and one in five so far bring one quiet line, on the word three times at most and at the chapter\'s end; one tap goes a level down; few look-ups, another story or an own choice of level bring none; the deck\'s badge follows; five bars at the start value are not drawn', async () => {
+    const r = await G376(async () => { const o = { bad: [] }; state.uiLang = 'tr'; const D = state.deck, E = JSON.stringify(state.elo), H = state.eloHist, my = state.myLevel, K = localStorage.getItem('qissa-down378'); try {
+      const L = STORIES.filter(s => s.level === 2 && BODY341.ready(s.id) && s.chapters.length > 1 && !storyLocked(s)), st = L[0], other = L[1], line = () => sheetInner.querySelector('[data-down378]'), look = (s, n) => { const seen = new Set(); let k = 0; for (const c of s.chapters) for (const sen of c.sentences) for (let i = 0; i < sen.tokens.length && k < n; i++) { const t = sen.tokens[i]; if (seen.has(t.lex)) continue; seen.add(t.lex); k++; openWord(t, null, null, { sen, ti: i }); if (line()) o.shown = (o.shown || 0) + 1; } };
+      state.myLevel = 2; Down378.put(null); openStory(st); look(st, 14); if (o.shown) o.bad.push('no placement'); Down378.start(1); if (Down378.get()) o.bad.push('level 1'); Down378.start(4); if (Down378.get()) o.bad.push('level 4');
+      Down378.start(2); openStory(st); look(st, 9); if (o.shown) o.bad.push('early'); look(st, 12); if (o.shown || Down378.s.n >= 40) o.bad.push('first lines'); openStory(other); o.shown = 0; look(other, 14); if (o.shown) o.bad.push('other'); openStory(st); look(st, 60); o.three = o.shown === 3; Down378.s = undefined; o.kept = Down378.hard(st);
+      openChapterEnd(st, st.chapters[0]); const b = line(); o.end = !!b && b.getBoundingClientRect().height >= 44 && b.textContent === 'Bir seviye aşağıdan devam et'; state.myLevel = 5; o.own = !Down378.hard(st); state.myLevel = 2; b.click(); o.down = state.myLevel === 1 && CUR.level === 1 && !Down378.get();
+      state.myLevel = 2; Down378.start(2); openStory(st); look(st, 3); openStoryEnd(st); o.over = !line() && !Down378.get();
+      const sen = st.chapters[0].sentences[0]; state.deck = []; toggleSave(sen.tokens[0], { sen, ti: 0 }); state.deck.forEach(d => { ensureSrs(d).srs.due = Date.now() - 1e6; }); openDeck(); const g = document.getElementById('navDeckCount'); o.one = !g.hidden && g.textContent === '1'; sheetInner.querySelector('[data-del]').click(); o.zero = g.hidden;
+      state.eloHist = []; EloModel.AREAS.forEach(a => { state.elo[a] = 1200; }); renderDeck(); o.none = !sheetInner.querySelector('.co-row') && !!document.getElementById('coachGo'); state.elo.nahw = 1212; renderDeck(); o.five = sheetInner.querySelectorAll('.co-row').length === EloModel.AREAS.length;
+    } finally { state.deck = D; localStorage.setItem('qissa-deck', JSON.stringify(D)); Object.assign(state.elo, JSON.parse(E)); state.eloHist = H; state.myLevel = my; if (K) localStorage.setItem('qissa-down378', K); else localStorage.removeItem('qissa-down378'); Down378.s = undefined; } return o; });
+    if (r.bad.length || !['three', 'kept', 'end', 'own', 'down', 'over', 'one', 'zero', 'none', 'five'].every(k => r[k])) throw new Error(JSON.stringify(r));
+  });
   // <<< v376-GAM
   // >>> v378-FIX (v376-RUL's two engine faults from the fiqh texts)
   await check('v378-FIX — «سَارَّ» is not «سَارَ»: the shadda on the last letter stays in LazimEngine\'s key, so a verb with an object does not lend its row to one without; «سِرْتُ وَالنِّيلَ» keeps its mafʿūl maʿah, the praise verbs جَلَّ and عَزَّ are still passed over, and a lemma typed bare reads both rows; the older key (`keep378 = false`) mixes them', async () => {
@@ -27839,6 +27866,17 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       o.n = F.length; o.ch = F.filter((w, i) => a[i] !== b[i]); o.bad = o.ch.filter(w => ![...S[w]].some(p => p === 'noun' || p === 'adj')); return o; });
     const J = JSON.stringify; if (r.rabb !== 'جَاءَ رَبُّكَ' || r.kind !== 'noun:ك' || r.head !== 'وَرَبُّكَ الْغَنِيُّ' || r.six !== 'قَالَ رَبُّكَ لِلْمَلَائِكَةِ · وَاعْبُدْ رَبَّكَ · هٰذَا مِنْ رَبِّكَ · إِنَّ رَبَّكَ كَرِيمٌ' || r.rare !== 'عَمِيَ' || J(r.c) !== J([null, 'رَبَكَ', 'رَبَكَ', 'كَتَبَ']) || J(r.noun) !== J([null, true, 'دُونَكَ']) || r.plural !== 'verb:رَبَكَ' || r.pv !== 'فَارْبُكُوا لَهُ') throw new Error('the word: ' + J(r));
     if (!r.ch.includes('ربك') || r.bad.length || r.ch.length > r.n / 500) throw new Error('the shelf: ' + J([r.n, r.ch, r.bad])); console.log('      v378-FIX: ' + r.ch.length + ' of ' + r.n + ' bare forms: ' + r.ch.join(' '));
+  });
+  await check('v378-FIX — behind the passive of a verb of one object no pronoun of naṣb stands («يَنُوبُ مَفْعُولٌ بِهِ عَنْ فَاعِلِ», Alfiyya): bare «أعاده» is أَعَادَهُ and «لم أعاده» أُعَادِهِ, not أُعَادُهُ of عَادَ «to visit the sick»; a verb of two objects keeps its second («يعطاه الفقير»), the passive alone stays («يعاد المريض»), a vowelled word is not asked, where the passive is refused the lexicon\'s noun comes before a command («سعيه», «بيعها»), and «أعاد» with nothing behind it is the past before it is the speaker\'s passive; the switch gives the older reading', async () => {
+    const r = await page.evaluate(() => { const N = x => String(x).normalize('NFC'), clr = () => { for (const m of ['_fcMemo', '_memo']) RootFinder[m] && RootFinder[m].clear(); }, C = (w, p) => (x => x ? N(x.lemma + '/' + ((x.cell || {}).tense || '')) : null)(RootFinder.find(w, p || null));
+      const W = () => ({ past: ['أعاد', 'أعاده', 'وأعاده', 'أعادهم'].map(w => C(w)), noun: ['سعيه', 'نفيه', 'بيعها'].map(w => C(w)), two: C('يعطاه'), own: C('يعاد'), marked: C('أُعَادُ'), asked: C('أعاد', 'mudari') });
+      const o = { w: W(), s: [['أخرجه البخاري وأعاده في موضع', 2], ['لم أعاده', 1], ['فأعادها إلى أهلها', 0], ['يعطاه الفقير', 0], ['يعاد المريض', 0]].map(([t, i]) => (x => N(x.lemma + '/' + ((x.cell || {}).tense || x.kind)))(SentenceAnalyzer.analyze(t)[i])) };
+      const S = {}; for (const st of STORIES) for (const ch of st.chapters) for (const s of ch.sentences) for (const t of s.tokens) { const k = stripAr(String(t.s.full).normalize('NFC')).replace(/[^ء-ي]/g, ''); if (k.length > 1) S[k] = 1; }
+      const F = Object.keys(S), run = on => { RootFinder.pass378 = on; clr(); return F.map(w => C(w)); }; let a, b; try { a = run(false); o.old = W(); b = run(true); } finally { RootFinder.pass378 = true; clr(); }
+      o.n = F.length; o.ch = F.map((w, i) => [w, a[i], b[i]]).filter(x => x[1] !== x[2]); return o; });
+    const J = JSON.stringify, N = x => x.normalize('NFC'), aada = N('أَعَادَ/mazi'), visit = N('عَادَ/majhulMudari');
+    if (r.w.past[0] !== aada || r.w.past.some(x => /\/majhul/.test(x || '')) || r.w.noun.some(x => /\/(majhul|amr|mudari)/.test(x || '')) || r.w.two !== N('أَعْطَى/majhulMudari') || r.w.own !== visit || r.w.marked !== visit || r.w.asked !== visit) throw new Error('the word: ' + J(r.w)); if (J(r.s) !== J([aada, N('عَادَى/majzum'), aada, N('أَعْطَى/majhulMudari'), visit])) throw new Error('the sentence: ' + J(r.s));
+    if (r.old.past.some(x => x !== visit)) throw new Error('the older reading: ' + J(r.old)); if (r.ch.length > r.n / 500 || r.ch.some(x => !/\/majhul/.test(x[1] || '') || /\/majhul/.test(x[2] || ''))) throw new Error('the shelf: ' + J([r.n, r.ch])); console.log('      v378-FIX: ' + r.ch.length + ' of ' + r.n + ' bare forms: ' + r.ch.map(x => x.join(' ')).join(' · '));
   });
   // <<< v378-FIX
   await check('no JS errors on page', async () => {

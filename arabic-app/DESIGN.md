@@ -1310,4 +1310,6 @@ its size and gets v320's invisible 44 px hit area, a control in a sheet grows; r
 - **A miss is a step, not a verdict**: `.kh378` shows the five steps of the reasoning and marks the one that broke (dark disc), with a sentence and its rule under it.
 - **A slip comes back in another sentence** (`.slip378`), answered by tapping the word. A wrong tap has one button only.
 - **The masʾala map** (`.ms378`) is quiet: lines, no colour code beyond one filled chip for farḍ, no count, no reward; the book's note stands over it.
+- **A reward waits for the round's end** and is one plain line (`.e-task378`); it never lies over an answer or a button.
+- **Nothing runs under the close button**: at rest the sheet's head shares its row, scrolled there is a band. **A due card comes before every number.**
 - Progress in a round and in a story is drawn as plain segments (`.seg376`). Beads were tried and dropped: too near to an object of worship.

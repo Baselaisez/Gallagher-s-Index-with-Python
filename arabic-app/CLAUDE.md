@@ -23703,11 +23703,17 @@ Audit: `research/motivation-audit-2026-12-23.md`; look: DESIGN.md «v376». Code
 - **`Pick376`** (late): every round of 37 games is drawn through `Pick376.round(items, n)`: the learner's level first, a quarter one level up, no sentence twice while others are left, isnād chains and unvowelled lines last. A new game's start must use it.
 - **`Next378`** (core): the share of a story's different words (`st.lexNew`) met in finished stories or answered cards; key `qissa-known378` keeps the last shares for the hosted copy, where `lexNew` arrives late. No history → no chip.
 - **`Place378`** (late): 7–10 questions, a grid posterior over levels (`est`), stop at sd < .6. The pool is an ALLOW-list by story id (`FROM`) and a word filter (`NOT`): **a new tale that should be asked needs its id in `FROM`.** It writes no score, no XP.
-  Simulated through the page itself, 300 learners: exact level 70 %, within one 98.7 %, 7.9 questions.
+  A tie goes to the LOWER level (`ceil(m) - 1`) and near a tie it asks on, up to ten (`tie`). Simulated through the page itself, 2,100 learners: exact 71.9 %, too high 9.8 %, too low 18.3 %, within one 98.8 %
+  (before: 68.1 / 15.5 / 16.4 / 97.9 of 420; a beginner placed too high 33 % → 15 %).
 - **`Rihle378`**, **`Week378`** (late; key `qissa-week378`, five weeks, at most 600 rows). **`Slip378`** (late): card type `slip` in `qissa-deck` {k, lex "slip:<role>", lemma, gloss, last}: at most one card an office; an older build shows it as a plain card.
   A sentence is asked only if every word has an authored line, exactly one bears the office, and no other line names it (except «مُسْتَتِر»).
 - **`Step378`** shows `Khatwa378.check` (v377-QWD) in place of `whyNot`; null leaves `whyNot`. **`Masala378`** reads `MASALA378` (content/masala_map.json through build_prototype.py; last body slice through pubsplit.py); `MASALA_IDS378` (core) must name the same chapters: a check holds the two together.
 - **`Build378`** (late), from the end of a story: put a read sentence's words in the text's order. Another order is never called wrong. «Listen» only when `arVoice` is there.
+- **`Down378`** (late; key `qissa-down378` {lv, id, w, n, seen}): after a placement at level 2–3 the first story there is watched; 40 words in, ≥ 10 looked up and ≥ 1 in 5 → one line «Bir seviye aşağıdan devam et» (word sheet ≤ 3 times, chapter and story end). The three numbers are my judgement, not measured on learners.
+- `coachHtml` draws the five bars only once one has left 1200; `renderDeck` calls `syncTabbar`.
+- **Praise never meets a mistake**: `Xp.answer` only marks the day's task done (`told`); `Xp.told376()` says it at a round's end. No `showToast` from an answer.
+- **`.sheet.under378`**: a scrolled sheet has an opaque band under the close button (one listener, all sheets). `renderDeck`: due cards first, numbers and FSRS settings after (`aux376`).
+- `research/khilaf-unvowelled-2026-12-23.csv`: the 363 lines `gKhilaf` can ask, for a person to confirm; nothing reads it.
 - Checks: `SMOKE_ONLY='^v376-GAM '`.
 
 ## v376-FQH — new Ḥanafī texts on the shelf «الْفِقْه» (2026-12-23)
@@ -23740,8 +23746,8 @@ objects deep-equal to today's (`tools/pack_test.js`, both unpack paths, all stor
 
 **2 · Stored Brotli (step B), only on a host that proves itself.** `tools/stored_br.js` makes `<bundle>.b/` with `*.b.js` / `*.b.bin` (Brotli 11 under a name of its own; the 22 Dec fault was a rewrite whose
 FilesMatch did not see the new name, so visitors got raw bytes). `deploy_upload.sh` first uploads a probe folder and compares bytes and headers as a browser with and without Brotli sees them; only then the stored page goes up, and its
-real files are asked again. Any wrong answer → the plain packed page. The page, the worker and the entrance page fall back from `.b.` to the plain name by themselves. **One switch keeps B at home: `DEPLOY_STORED=0`**
-(default in the line `STORED="${DEPLOY_STORED:-1}"`; the workflow on main is not touched).
+real files are asked again. Any wrong answer → the plain packed page. The page, the worker and the entrance page fall back from `.b.` to the plain name by themselves. **B stays at home until its browser proof is complete: the switch `DEPLOY_STORED` is 0**
+(the line `STORED="${DEPLOY_STORED:-0}"`; 1 offers it to the host; the workflow on main is not touched).
 
 **3 · A lab tool without the whole shelf (`Lab375`, next to `Late374` in reader.html).** The tools whose answer is a table's open on the tables alone; the frames of the others open and only their answer waits, with
 «n / N stories» in its place; `sarf` and `model` wait whole. Which is which was measured by who READS `STORIES`: `node tools/lab_reads.js` (44 tools: no story read before the shelf, the page the same byte for byte after it). **A new
