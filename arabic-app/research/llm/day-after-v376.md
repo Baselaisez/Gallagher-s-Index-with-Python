@@ -13,6 +13,7 @@ The bar does not move: GEÇTİ and KALDI stay as the notebook prints them. This 
 
    So a model can beat the engine in the exam by its STYLE. It is better in grammar only if it also wins here: about 96 % right (18 questions are left in which the engine is not right).
 3. **The gate** over the model's answers: how many refused, of what kind (`edu_gate.py measure --pred`, `edu_ex.py measure --pred`).
+   The strict gate is for CHOOSING training rows, not for showing a line to a student: on the DEV half it was not built on, 9.2 % of what it passes (the same word's line from another story) is still wrong by the exam's count, and it keeps only 18.5 % of the right lines.
 4. **The hoca** reads 60 lines without knowing the writer: 20 of the model, 20 of the engine, 20 authored.
 
 ## KALDI: each condition on its own

@@ -24,7 +24,7 @@ state it names in the corrected sentence.
   text, except inside the book's definition of the engine's own office (DEFS). An office told without its name («fiilin üzerine düştüğü») is not confirmed.
   In an iʿrāb line the second half counts too: what is said of a joined pronoun, of the clause or of «الجار والمجرور» passes only where the form
   settles it (after a jarr letter: «in the place of jarr»; on a noun: «muḍāf ilayh, jarr»). No engine reads the rest, so strict refuses it.
-  A particle's job («nāfiya», «nāhiya», «ʿāṭifa»…), a tie to another word («mutaʿalliq bi-…») and a verb's place pass only where the engine's own line says the same.
+  The sign that is named, a particle's job («nāfiya», «nāhiya», «ʿāṭifa»…), a tie to another word («mutaʿalliq bi-…») and a verb's place pass only where the engine's own line says the same.
 Without --strict a governor that is named must only stand in the sentence; whether it is the right one is not checked there.
 """
 import argparse, collections, json, os, pathlib, re, subprocess, sys, unicodedata
@@ -106,11 +106,15 @@ JOBS = [(k, re.compile(v)) for k, v in JOBS]; plainw = lambda p: re.sub(" +", " 
 TIE2 = re.compile("(?:معطوفه? علي|يعود علي|عائد علي|متعلق(?:ان|ه)? ب|بدل من|نعت ل|صفه ل|باضافه) ?([ء-ي]+)")
 
 
+SIGNED = re.compile("(?:علامه [ء-ي]+ |ب)(?:ال)?(ضمه|فتحه|كسره|سكون|الف|ياء|واو|ثبوت|حذف)(?![ء-ي])")
+
+
 def confirmed(p, line, er):
-    """strict: every job, every tie to another word and every place of a verb that the line names stands in the engine's own line too"""
+    """strict: every sign, every job, every tie to another word and every place of a verb that the line names stands in the engine's own line too"""
     q, e = plainw(p), plainw(line)
     if any(x.search(q) and not x.search(e) for _, x in JOBS): return False
     if set(TIE2.findall(q)) - set(TIE2.findall(e)): return False
+    if set(SIGNED.findall(q)) - set(SIGNED.findall(e)): return False
     return not (er == "verb" and set(re.findall("محل (رفع|نصب|جر|جزم)", q)) - set(re.findall("محل (رفع|نصب|جر|جزم)", e)))
 
 
