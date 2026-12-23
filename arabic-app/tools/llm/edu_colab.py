@@ -53,7 +53,7 @@ def paths(A):
 
 def train_cmd(A, mode, out, rows, steps=0, save=200, log=10):
     c = ["iarab_train.py", "train", "--data", "data", "--train-file", "data/edu_train.jsonl", "--base", A.base, *(["--revision", A.revision] if A.revision else []), "--out", out, "--train-rows", rows, "--bs", 2 if A.cpu else BS, "--accum", ACCUM, "--max-len", 320 if A.cpu else 640, "--save-every", save, "--log-every", log, "--warmup", 5 if steps else 30]
-    return c + (["--max-steps", steps] if steps else []) + MODES[mode] + (["--threads", A.threads] if A.threads else [])
+    return c + (["--max-steps", steps] if steps else ["--max-hours", round(A.hours * 1.15, 2)]) + MODES[mode] + (["--threads", A.threads] if A.threads else [])
 
 
 def gen_cmd(A, mode, out, rows, adapter=None, limit=0, shots=0):
@@ -70,7 +70,9 @@ def panel(A):
 
 def quick(A):
     R = paths(A); pf = R / "plan.json"
-    if pf.exists(): say("HAZIR — hızlı deneme daha önce yapılmış:", pf.read_text()); return
+    if (R / "measured.json").exists():      # measured before: only the plan is made again, with today's SAAT — unless training has begun
+        if pf.exists() and (list(R.glob("checkpoint-*")) or (R / "adapter").exists()): say("HAZIR — eğitim daha önce başlamış; eski planla sürecek (SAAT değişikliği artık etki etmez):", pf.read_text()); return
+        say("Hızlı deneme daha önce yapılmış; plan bugünkü SAAT ile yeniden yazılıyor."); make_plan(A, R, json.loads((R / "measured.json").read_text()), 0); return
     t0 = time.time(); n1, n2 = (3, 5) if A.cpu else (40, 50); found = None
     for mode in (["cpu"] if A.cpu else ["fp16", "fp16-gc", "qlora"]):
         tmp = HERE / ("quick_" + mode); shutil.rmtree(tmp, ignore_errors=True); say("\n1/4 · Deneme eğitimi, yol: %s (%d adım)" % (mode, n1))
@@ -89,18 +91,26 @@ def quick(A):
     secs = time.time() - t1; say("\n4/4 · Sınav kâğıdını okuma denemesi")
     rc, txt = run(["edu_eval.py", "score", "--panel", f, "--pred", g, "--out", tmp / "try.json"], R / "quick_score.log")
     if rc: sys.exit("OLMADI — puanlama çalışmadı. Geri gönderin: %s" % (R / "quick_score.log"))
-    total = sum(1 for _ in open(HERE / "data/edu_train.jsonl", encoding="utf-8")); rows = 24 if A.cpu else min(total, int(tps * A.hours * 3600 * .92 / mean))
-    plan = {"mode": found, "tokens_per_s": tps, "s_per_step": per, "mean_tokens": round(mean), "rows": rows, "of_rows": total, "hours": round(rows * mean / max(tps, 1) / 3600, 2), "save_every": 4 if A.cpu else max(20, int(600 / max(per, .01))), "base": A.base, "revision_asked": A.revision, "revision_used": (re.findall(r"base model revision: (\w{40})", txt0) or [None])[-1], "quick_minutes": round((time.time() - t0) / 60, 1)}
-    exam = secs / k * len(P) / 3600; end6 = exam * 1.5 + plan["hours"] + .1; whole = (time.time() - t0) / 3600 + end6 + exam + .1; mem = re.search(r"most GPU memory used: ([\d.]+) GB of ([\d.]+) GB", txt0)      # × 1.5: the first exam has two worked examples in front of each question; .1 h: loading
-    plan.update(gpu_peak_gb=float(mem.group(1)) if mem else None, gpu_total_gb=float(mem.group(2)) if mem else None, projected_hours=round(whole, 2), safe_hours=SAFE); clock = lambda h: time.strftime("%H:%M", time.gmtime(time.time() + (h + 3) * 3600)); shutil.rmtree(tmp, ignore_errors=True)
-    say("\nGPU belleği: en çok %s GB / %s GB kullanıldı%s" % (mem.group(1), mem.group(2), " — sınıra yakın; yetmezse eğitim kendisi yavaş yola geçer." if float(mem.group(1)) > .9 * float(mem.group(2)) else ".") if mem else "\nGPU belleği: ölçülemedi (GPU yok).")
+    tps2 = [json.loads(l) for l in open(tmp / "speed.jsonl")][-1]["tokens_per_s"]; mem = re.search(r"most GPU memory used: ([\d.]+) GB of ([\d.]+) GB", txt0)
+    M = {"mode": found, "tokens_per_s": tps, "tokens_per_s_resumed": tps2, "s_per_step": per, "mean_tokens": round(mean), "exam_hours": secs / k * len(P) / 3600, "gpu_peak_gb": float(mem.group(1)) if mem else None, "gpu_total_gb": float(mem.group(2)) if mem else None,
+         "base": A.base, "revision_asked": A.revision, "revision_used": (re.findall(r"base model revision: (\w{40})", txt0) or [None])[-1], "quick_minutes": round((time.time() - t0) / 60, 1)}
+    (R / "measured.json").write_text(json.dumps(M, indent=1)); shutil.rmtree(tmp, ignore_errors=True); make_plan(A, R, M, (time.time() - t0) / 3600)
+
+
+def make_plan(A, R, M, spent):
+    """how many rows fit into SAAT, when it will end, and whether that is safe → plan.json, or a refusal"""
+    total = sum(1 for _ in open(HERE / "data/edu_train.jsonl", encoding="utf-8")); tps, mean, exam = M["tokens_per_s"], M["mean_tokens"], M["exam_hours"]; pf = R / "plan.json"; pf.unlink(missing_ok=True)
+    rows = 24 if A.cpu else min(total, int(tps * A.hours * 3600 * .92 / mean)); hours = rows * mean / max(tps, 1) / 3600; end6 = exam * 1.5 + hours + .1; whole = spent + end6 + exam + .1      # × 1.5: the first exam has two worked examples in front of each question; .1 h: loading
+    plan = {**M, "rows": rows, "of_rows": total, "saat": A.hours, "hours": round(hours, 2), "save_every": 4 if A.cpu else max(20, int(600 / max(M["s_per_step"], .01))), "projected_hours": round(whole, 2), "safe_hours": SAFE}
+    clock = lambda h: time.strftime("%H:%M", time.gmtime(time.time() + (h + 3) * 3600)); a, b = M["gpu_peak_gb"], M["gpu_total_gb"]
+    say("\nGPU belleği: en çok %s GB / %s GB kullanıldı%s" % (a, b, " — sınıra yakın; yetmezse eğitim kendisi yavaş yola geçer." if a > .9 * b else ".") if a else "\nGPU belleği: ölçülemedi (GPU yok).")
     say("5. ve 6. hücreyi hemen arka arkaya çalıştırırsanız eğitim yaklaşık %s'de biter (Türkiye saati); her şey yaklaşık %.1f saat sürer." % (clock(end6), whole))
     if whole > SAFE:
-        (R / "plan_refused.json").write_text(json.dumps(plan, indent=1))
-        less = round(A.hours - (whole - SAFE) - .1, 1); long = "OLMADI — bu plan çok uzun: her şey yaklaşık %.1f saat sürer, güvenli sınır %.1f saat; Colab oturumu iş bitmeden kapanabilir.\nNe yapmalı: " % (whole, SAFE)
-        sys.exit(long + ("3. hücrede SAAT = %.1f yazın, sonra 3. ve 4. hücreyi yeniden çalıştırın." % less if less >= .5 else "bugün eğitime başlamayın; bu GPU çok yavaş. Bu yazıyı geri gönderin."))
+        (R / "plan_refused.json").write_text(json.dumps(plan, indent=1)); less = round(A.hours - (whole - SAFE) - .1, 1); long = "OLMADI — bu plan çok uzun: her şey yaklaşık %.1f saat sürer, güvenli sınır %.1f saat; Colab oturumu iş bitmeden kapanabilir.\nNe yapmalı: " % (whole, SAFE)
+        sys.exit(long + ("3. hücrede SAAT = %.1f yazın, sonra 3. ve 4. hücreyi yeniden çalıştırın (deneme tekrarlanmaz)." % less if less >= .5 else "bugün eğitime başlamayın; bu GPU çok yavaş. Bu yazıyı geri gönderin."))
     pf.write_text(json.dumps(plan, indent=1))
-    say("\nHAZIR — kurulum çalışıyor.\n  yol: %s · hız: saniyede %d parça (token)\n  plan: %d satırla eğitim, yaklaşık %.1f saat; her 10 dakikada bir Drive'a kayıt\n  sınav: iki kez, her biri yaklaşık %d dakika" % (found, tps, rows, plan["hours"], max(1, round(secs / k * len(P) / 60))))
+    say("\nHAZIR — kurulum çalışıyor.\n  yol: %s · hız: saniyede %d parça (token); ikinci ölçüm %d\n  plan: %d satırla eğitim (elimizdekinin %%%d'i), yaklaşık %.1f saat; her 10 dakikada bir Drive'a kayıt\n  sınav: iki kez, her biri yaklaşık %d dakika\n  Zamanınız daha azsa: 3. hücrede SAAT sayısını küçültün, 3. ve 4. hücreyi yeniden çalıştırın; deneme tekrarlanmaz."
+        % (M["mode"], tps, M["tokens_per_s_resumed"], rows, round(100 * rows / total), hours, max(1, round(exam * 60))))
 
 
 def the_plan(A):
@@ -137,7 +147,7 @@ def train(A):
         p["mode"] = "fp16-gc"; p["mode_changed"] = "GPU memory ran out"; (R / "plan.json").write_text(json.dumps(p, indent=1)); shutil.copy(R / "train.log", R / "train_memory.log")
         say("GPU belleği yetmedi. Son kayıttan, daha az bellek isteyen (daha yavaş) yolla sürüyor."); rc, txt = run(train_cmd(A, p["mode"], R, p["rows"], 0, p["save_every"], 20), R / "train.log")
     if rc: sys.exit("OLMADI — eğitim durdu: %s.\nNe yapmalı: bu hücreyi bir kez daha çalıştırın; son kayıttan sürer. Yine durursa geri gönderin: %s" % (why(rc, txt), R / "train.log"))
-    say("Eğitim bitti.")
+    m = re.search(r"stopped at step (\d+) of (\d+)", txt); say("Eğitim bitti." + (" Süre dolduğu için %s / %s adımda durdu; model kaydedildi ve sınanabilir." % m.groups() if m else ""))
 
 
 def after(A):
@@ -158,6 +168,10 @@ def pack(A):
         for p in sorted(R.glob("*")):
             if p.is_file(): z.write(p, p.name)
         for p in sorted((R / "adapter").glob("*")): z.write(p, "adapter/" + p.name)
+        C = sorted(R.glob("checkpoint-*"), key=lambda p: int(p.name.split("-")[1]))
+        if C and not (R / "adapter").exists():      # training did not finish: the last saved state goes along, so that the evening is not lost
+            for p in C[-1].glob("adapter_*"): z.write(p, C[-1].name + "/" + p.name)
+            say("Eğitim bitmemiş: son kayıt (%s) da dosyaya kondu." % C[-1].name)
     say("GERİ GÖNDERİLECEK TEK DOSYA:", out, "%.0f MB" % (out.stat().st_size / 1e6))
 
 

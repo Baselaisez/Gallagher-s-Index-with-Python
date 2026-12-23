@@ -14,9 +14,12 @@
 | 3 | Paketi açar | 1 dk | «Hazır: …» |
 | 4 | Hızlı deneme; hızı ve GPU belleğini ölçer, eğitimin biteceği saati yazar | 15 dk | **HAZIR** |
 | 5 | Eğitimden önce sınav | 10 dk | «ÖNCEKİ cevaplar kaydedildi» |
-| 6 | Eğitim; `loss` yavaşça küçülmeli | en çok 2,5 saat | «Eğitim bitti.» |
+| 6 | Eğitim; `loss` yavaşça küçülmeli | yaklaşık 2,5 saat; 2 saat 55 dakikada kendisi durur ve kaydeder | «Eğitim bitti.» |
 | 7 | Eğitimden sonra aynı sınav | 10 dk | **GENEL: GEÇTİ** ya da **KALDI** |
 | 8 | Geri gönderilecek dosyayı hazırlar | 1 dk | `edu1_return.zip` |
+
+**Zamanınız azsa:** 3'üncü hücrede `SAAT = 1.5` yazın (en baştan ya da 4'ten sonra; 4 yeniden denemez, yalnız planı yeniden yazar). Her şey yaklaşık bir
+saat kısalır. Model yine kaydedilir ve sınanır, ama daha az satır gördüğü için daha az öğrenmiş olabilir.
 
 5. **Tek dosyayı geri gönderin:** Drive'da `qissa_edu/out/edu1_return.zip`.
 
@@ -36,5 +39,6 @@
 kural motorundan ve eski satırı kopyalamaktan belirgin biçimde iyi; yanlış satır en çok %20; doğru cümleye «yanlış var» deme en çok %10.
 KALDI da değerli bir cevaptır. GEÇTİ, «öğrenciye gösterilir» demek değildir: satırlar önce kapıdan, sonra hocadan geçer.
 
-**Bilinmesi gereken:** burada GPU yok. Defterin 3–8 numaralı hücreleri işlemcide, daha küçük bir modelle denendi. T4'teki hız ve bellek, 1 ve 2
-numaralı hücreler ve Drive'ın kopması denenmedi; süreler tahmindir.
+**Bilinmesi gereken — denenmeyenler:** burada GPU yok. Defterin 3–8 numaralı hücreleri bu yeni paketle baştan sona yalnız **minyatür** bir modelle,
+işlemcide denendi: bu, adımların çalıştığını gösterir, modelin öğreneceğini göstermez. **Asıl model (Qwen3-1.7B) hiç eğitilmedi.** T4'teki hız ve
+bellek, 1 ve 2 numaralı hücreler ve Drive'ın kopması da denenmedi. 4'üncü hücre, 3 saat harcanmadan önce asıl modeli GPU'da dener. Süreler tahmindir.

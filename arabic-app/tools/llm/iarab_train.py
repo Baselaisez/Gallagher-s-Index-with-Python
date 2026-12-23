@@ -124,6 +124,9 @@ def cmd_train(A):
         def __init__(self): self.t0 = None; self.s0 = 0
         def on_step_begin(self, args, state, control, **kw):
             if self.t0 is None or (A.probe and state.global_step == 1): self.t0 = time.time(); self.s0 = state.global_step
+        def on_step_end(self, args, state, control, **kw):      # a time limit: whatever the speed turns out to be, the run ends with a saved adapter
+            if A.max_hours and time.time() - self.t0 > A.max_hours * 3600 and state.global_step < state.max_steps and not control.should_training_stop:
+                A.stopped_at = [state.global_step, state.max_steps]; control.should_training_stop = True; print("!! time is up: stopped at step %d of %d" % tuple(A.stopped_at), flush=True)
         def on_log(self, args, state, control, logs=None, **kw):
             if logs and "loss" in logs and (not math.isfinite(float(logs["loss"])) or (float(logs["loss"]) == 0.0 and state.global_step > 1)):
                 print("!! the loss is not a number (%s) — the run stops here" % logs["loss"], flush=True); os._exit(3)
@@ -202,7 +205,7 @@ def cmd_export(A):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("train", "generate"):
-        s = sub.add_parser(name); s.add_argument("--data", required=True); s.add_argument("--base", required=True); s.add_argument("--probe", action="store_true", help="pad the first step to --max-len (memory test); that step is not in the speed"); s.add_argument("--revision", help="the exact commit of the base model on the hub"); s.add_argument("--qlora", action="store_true")
+        s = sub.add_parser(name); s.add_argument("--data", required=True); s.add_argument("--base", required=True); s.add_argument("--max-hours", type=float, default=0, help="stop and save after so many hours"); s.add_argument("--probe", action="store_true", help="pad the first step to --max-len (memory test); that step is not in the speed"); s.add_argument("--revision", help="the exact commit of the base model on the hub"); s.add_argument("--qlora", action="store_true")
         s.add_argument("--with-engine", action="store_true"); s.add_argument("--threads", type=int, default=0)
         s.add_argument("--fp16", action="store_true"); s.add_argument("--gc", action="store_true")
     t = sub.choices["train"]; t.add_argument("--train-file"); t.add_argument("--out", required=True); t.add_argument("--rules", action="store_true"); t.add_argument("--train-rows", type=int, default=0)
