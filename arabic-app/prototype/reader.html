@@ -61028,7 +61028,7 @@ const Verse379 = {
 // that cannot be made safe is not asked. No verse, no ḥadīth, no sentence with God's name.
 const Easy379 = {
   on(){ return state.myLevel === 1 || state.myLevel === 2; },
-  NEAR: ["قال صاح نادي سال اجاب تكلم اخبر ذكر دعا حدث شكا", "جاء اتي وصل حضر رجع عاد دخل اقبل نزل", "ذهب مشي سار انطلق خرج رحل هرب جري سافر", "راي نظر وجد شاهد ابصر", "اخذ حمل امسك سرق قبض", "خاف فزع حزن بكي", "كبير عظيم كثير طويل شديد قوي",
+  NEAR: ["خير نفع فضل", "كان صار اصبح امسي ظل بات زال بقي دام عاد", "قال صاح نادي سال اجاب تكلم اخبر ذكر دعا حدث شكا", "جاء اتي وصل حضر رجع عاد دخل اقبل نزل", "ذهب مشي سار انطلق خرج رحل هرب جري سافر", "راي نظر وجد شاهد ابصر", "اخذ حمل امسك سرق قبض", "خاف فزع حزن بكي", "كبير عظيم كثير طويل شديد قوي",
     "رجل ناس قوم شيخ انسان صاحب صديق اخ", "طعام لحم خبز سمك سمكه اكل", "كلام قول صوت حديث خبر كذب صدق", "جلس قعد نام سكن وقف قام", "علم عرف فهم ظن", "قتل ذبح مات هلك ضرب", "عمل فعل صنع جعل خلق بني", "طلب بحث اراد احب سال", "بيت دار قصر باب مسجد", "ماء بحر نهر بير مطر",
     "ارض مكان بلد مدينه قريه غابه جبل", "يوم وقت ساعه ليل ليله نهار صباح مساء سنه", "ملك امير سيد حاكم", "ولد غلام صبي ابن طفل بنت", "ذكي عاقل حكيم عالم", "مال ذهب فضه ثمن", "ترك القي رمي سقط وقع", "اب والد ام والده", "حيوان دابه اسد ثور حمار ذيب ثعلب"].map(x => new Set(x.split(" "))),
   bare(s){ return String(s || "").normalize("NFC").replace(/[\u064B-\u065F\u0670\u0640]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ؤ/g, "و").replace(/ئ/g, "ي").replace(/ة/g, "ه").replace(/[^\u0621-\u064A]/g, ""); },
@@ -61053,7 +61053,7 @@ const Easy379 = {
     const tail = k.startsWith(L) ? k.slice(L.length) : k === L.replace(/ه$/, "ت") ? "" : null; return tail === null || (tail && tail !== "ا") ? null : ["n", pro, al, /ه$/.test(L) ? "f" : "", end].join("|"); },
   words(st){ const c = this._w || (this._w = new Map()); const prog = state.progress[st.id] || {}, n = Object.keys(prog).length, h = c.get(st.id); if (h && h.n === n) return h.v; const v = [];
     (st.chapters || []).forEach(ch => ch.sentences.forEach(sen => { if (!senRead(prog, sen, ch, st)) return; sen.tokens.forEach(t => { const e = st.glossary[t.lex]; if (!e || !e.lemma || !e.gloss || !/^(noun|verb)$/.test(e.pos)) return; const sh = this.shape(t, e); if (sh) v.push({ w: t.s.full, lex: t.lex, e, sh }); }); })); c.set(st.id, { n, v }); return v; },
-  fit(st, ch, sen){ const x = Verse379.ids(st, ch), t = this.text(sen); return !!(x && !x.has(sen.id) && sen.translation && T(sen.translation) && sen.tokens.length >= 3 && sen.tokens.length <= 14 && !Joy376.sacred(t) && !/(^| )[وفبلت]?ا?لله( |$)/.test(sen.tokens.map(k => this.bare(k.s.full)).join(" "))); },
+  fit(st, ch, sen){ const x = Verse379.ids(st, ch), t = this.text(sen); return !!(x && !x.has(sen.id) && sen.translation && T(sen.translation) && sen.tokens.length >= 3 && sen.tokens.length <= 14 && !Joy376.sacred(t) && !/(^| )(?:[وفبلت]?ا?لله|اللهم|[وفبل]?(?:ال)?رب(?:ي|نا|ك|كم|كما|ه|هم|ها|هما)?|[وفبل]?ا?لرحمن)( |$)/.test(sen.tokens.map(k => this.bare(k.s.full)).join(" "))); },
   // the wrong choices of a gap, two or three; null where the gap would not be safe
   gap(st, ch, sen, ti, src){ const t = sen.tokens[ti], e = st.glossary[t.lex]; if (!e || !e.lemma || !e.gloss || !/^(noun|verb)$/.test(e.pos) || !this.fit(st, ch, sen) || phraseAt(sen, ti)) return null; const sh = this.shape(t, e); if (!sh) return null;
     if (sen.tokens.filter(x => x.lex === t.lex).length > 1 || !this.named(e, sen.translation)) return null;   /* the translation must say the answer */
