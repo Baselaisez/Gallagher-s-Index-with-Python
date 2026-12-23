@@ -23595,13 +23595,13 @@ The base is the released page (76f9e981, qissa-v486): its measurement is v373-IN
 
 | set | words | first choice | right or offered | certain | newly certain-and-wrong | became right / stopped |
 |---|---|---|---|---|---|---|
-| roles DEV | 15,514 | 6,442 → 6,477 | 7,659 → 7,673 | 2,326 / 2,338, same | 0 | 35 / 0 |
-| retired | 16,020 | 6,630 → 6,657 | 7,723 → 7,726 | 2,320 / 2,326, same | 0 | 27 / 0 |
+| roles DEV | 15,514 | 6,442 → 6,476 | 7,659 → 7,673 | 2,326 / 2,338, same | 0 | 34 / 0 |
+| retired | 16,020 | 6,630 → 6,656 | 7,723 → 7,726 | 2,320 / 2,326, same | 0 | 26 / 0 |
 | open371 | 760 | 292 → 298 | 358 → 366 | 46 / 46, same | 0 | 10 / 2 |
 | hadith372 train | 1,164 | 449 → 451 | 569 → 570 | 21 / 25, same | 0 | 4 / 2 |
 | hadith372 dev | 102 | 49, same | 63, same | 1 / 1, same | 0 | 0 / 0 |
 | iarab372qdev | 226 | 75 → 77 | 124, same | 11 / 13, same | 0 | 2 / 0 |
-| the shelf typed bare, every 4th | 22,548 | 9,932 → 9,972 | 11,190 → 11,210 | 2,610 / 2,768, same | 0 | 43 / 2 |
+| the shelf typed bare, every 4th | 22,548 | 9,932 → 9,972 | 11,190 → 11,210 | 2,610 / 2,768, same | 0 | 42 / 1 |
 
 | vowelling | base | this tree |
 |---|---|---|
@@ -23614,7 +23614,7 @@ The base is the released page (76f9e981, qissa-v486): its measurement is v373-IN
 | typed role records, first choice, bare · as held | 430 / 608 · 350 / 412 | 431 · 351 |
 
 What stopped being right, by name: «أبطال» in «كأنهم هربا أبطال أبرهة» (open371 9779:70, both ways of typing; the word before it became the noun it is, and its neighbour's first choice moved), «ليلا» in «يضرب عليك ليلا
-طويلا» (hadith372 train, both ways; the owner's question below), «دمه» in «وحملني دمه كبيرا» (the shelf; the right office is still offered), and «هنا» after «من», which is repaired (6).
+طويلا» (hadith372 train, both ways; the owner's question below), «دمه» in «وحملني دمه كبيرا» (the shelf; the right office is still offered).
 **Case by case, every line the rules touch on the whole shelf, vowelled and bare (1,288 lines; the case the author states):** 499 became right, 471 stayed right, 17 stopped, 4 newly state a wrong case (all four are «كم» quoted as a word
 inside a grammar book's sentence).
 The lost-office audit (every 3rd shelf sentence, 5,566, taken before the last two changes, `guess` and `kull`): 290 offices won, 6 lost, 83 the same office in other words, 179 wrong before and after, 124 with no authored office to
@@ -23630,6 +23630,9 @@ The FILING is the weak part, so a record's term is a pointer for a reader, never
 - **The near-whole suite found three faults that every engine measurement had passed**, each now a control: `zarf-huna` called «هنا» a ẓarf behind a jarr letter («من هنا» is فِي مَحَلِّ جَرٍّ); `kull` retyped «كله» where it was
   already read as a noun, and so handed the tawkīd the nearest word as its head («ملكوا ساحل الشام كله» → كُلِّهِ), where the older engine is silent: it now speaks only of a word that was MISREAD or has و / ف in front;
   `nasb-la-idafa` read the alif of «آمنا, كما, مما» as a naṣb. The tool that shows such a thing in four minutes is a case-by-case table of rules on against rules off over the whole shelf; build it first.
+- **A 44 px control can MEASURE under 44.** «v351» and «v352-U» each failed once in a suite on one control. Frame by frame, on the released page and on this one, every such control is laid out at exactly 44 px in every
+  frame; while the sheet slides in, its rect reads 43.9999 (float32 under a fractional translate). Both checks now measure when the sheet's transition has finished; the floor is still 44.
+- **`SMOKE_READER` is not read by every check.** v350's sheet check splits `prototype/reader.html` itself, so running it «on» another page measures the tree's page twice. Read what a check opens before calling two runs an A/B.
 - A better engine can take a question away: the Alfiyya course lost its 28th story question because a newly proved line that offers TWO readings (shown, never asked) took the place of one that could be asked. The picker now
   prefers a line that can be asked (`tools/alfiyya_course_probe.js`).
 - `Kalima374`'s rules had a line number and no quoted words, and one of them pointed into the wrong book until it was read again: the unit test now asks each one's line for its words.

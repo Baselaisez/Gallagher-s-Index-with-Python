@@ -20520,6 +20520,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       const door = await p.evaluate(() => { const b = document.getElementById('doorGuide'), r = b && b.getBoundingClientRect(); return b ? [Math.round(r.width), Math.round(r.height), b.getAttribute('aria-label')] : null; });
       if (!door || door[0] < 44 || door[1] < 44 || door[2] !== 'Kılavuz — Qissa\'yı tanı') throw new Error('the door\'s «?»: ' + J(door));
       await p.locator('#doorGuide').click(); await p.waitForSelector('#g351Page');
+      await p.evaluate(() => Promise.all(document.querySelector('.sheet').getAnimations().map(a => a.finished.catch(() => 0))));   // (v374-QWD) measured at rest, as in v352-U
       const page1 = await p.evaluate(() => ({ steps: document.querySelectorAll('#g351Page [data-g351-show]').length, heads: [...document.querySelectorAll('#g351Page h4')].map(h => h.textContent),
         marks: document.querySelector('#g351Page .g351-marks').textContent, small: [...document.querySelectorAll('#g351Page button')].filter(b => b.getBoundingClientRect().height < 44).length,
         wide: [...document.querySelectorAll('#g351Page *')].some(e => e.getBoundingClientRect().right > innerWidth + 1) }));
@@ -20717,6 +20718,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
           o.verb = m && [...m.querySelectorAll('.usul-q blockquote')].every(b => USUL.methods.some(c => c.quotes.some(x => x.ar === b.textContent)));
           o.head = m && m.querySelector('summary').textContent.trim(); o.before = !!(m && (m.compareDocumentPosition(document.getElementById("khilafOut")) & 4));
           o.links = [...document.querySelectorAll('.usul-ml')].map(b => +b.dataset.khOpen); o.wide = document.documentElement.scrollWidth > 390;
+          await Promise.all(document.querySelector('.sheet').getAnimations().map(a => a.finished.catch(() => 0)));   // (v374-QWD) at rest: while the sheet slides, a 44 px control's rect reads 43.9999 (float32 under a fractional translate)
           o.small = [...document.querySelectorAll('.usul-ml, .usul-methods > summary')].filter(b => b.getBoundingClientRect().height < 44).length;
           const b = document.querySelector('.usul-ml[data-kh-open="109"]'); b.click(); await w(150);
           const d = document.querySelector('#khilafOut details.kh-item[data-n="109"]'); o.opened = !!(d && d.open && d.querySelector('.kh-pane'));
