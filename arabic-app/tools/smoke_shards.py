@@ -50,7 +50,18 @@ def cuts_from(log, n, write):
     """Balanced cuts from a serial SMOKE_TIMES log: equal time of the non-speed checks per block."""
     cfg = json.load(open(CFG, encoding='utf8'))
     names, times, last = [], [], None
-    for ln in open(log, encoding='utf8', errors='replace'):
+    if os.path.isdir(log):   # (v377-SUI) the --logs folder of a sharded SMOKE_TIMES=1 run: its lines put back in the suite's order
+        rows = {}
+        for f in sorted(os.listdir(log)):
+            if not re.match(r'(shard\d+|speed)\.log$', f): continue
+            ln0 = o = None
+            for ln in open(os.path.join(log, f), encoding='utf8', errors='replace'):
+                if ln.startswith(('PASS ', 'FAIL ')): ln0 = ln
+                elif ln.startswith('ORD371 '): o = int(ln.split()[1])
+                elif ln.startswith('TIME ') and ln0: rows[o] = [ln0, ln]; ln0 = None
+        lines = [x for o in sorted(rows) for x in rows[o]]
+    else: lines = open(log, encoding='utf8', errors='replace')
+    for ln in lines:
         if ln.startswith('PASS ') or ln.startswith('FAIL '):
             if last is not None: times.append(0)
             last = ln[5:].rstrip('\n'); names.append(last.split(' — ')[0] if ln.startswith('FAIL ') else last)
@@ -74,32 +85,40 @@ def cuts_from(log, n, write):
         if not s: acc += t
     b.append(acc); print([round(x / 1000) for x in b], 'speed pass', round(sum(t for t, s in zip(times, speed) if s) / 1000))
     if write:
-        cfg['cuts'] = cuts; json.dump(cfg, open(CFG, 'w', encoding='utf8'), ensure_ascii=False, indent=1); print('written', CFG)
+        cfg['cuts'] = cuts; cfg['secs'] = [round(x / 1000) for x in b]; json.dump(cfg, open(CFG, 'w', encoding='utf8'), ensure_ascii=False, indent=1); print('written', CFG)
 
 
 def main():
     a = sys.argv[1:]
     if '--cuts-from' in a:
         cfg = json.load(open(CFG, encoding='utf8'))
-        return cuts_from(a[a.index('--cuts-from') + 1], len(cfg['cuts']) + 1, '--write' in a)
+        return cuts_from(a[a.index('--cuts-from') + 1], int(a[a.index('--blocks') + 1]) if '--blocks' in a else len(cfg['cuts']) + 1, '--write' in a)
     cfg = json.load(open(CFG, encoding='utf8'))
     n = len(cfg['cuts']) + 1
+    # (v377-SUI) more blocks than processes: W run at once, the longest first (cfg «secs»), the next one starts where one ends — a block that is
+    # slower than expected no longer keeps three idle cores waiting. SMOKE_WORKERS / --workers N changes W (default 4, one a core).
+    W = int(a[a.index('--workers') + 1] if '--workers' in a else os.environ.get('SMOKE_WORKERS') or 4)
     logs = a[a.index('--logs') + 1] if '--logs' in a else tempfile.mkdtemp(prefix='smoke-shards-')
     os.makedirs(logs, exist_ok=True)
     tmproot = tempfile.mkdtemp(prefix='qs371-', dir='/tmp' if os.path.isdir('/tmp') else None)   # short: chrome refuses a long socket path
     procs, walls, rc = [], {}, 0
+    split = {'QISSA_SPLIT_CACHE': os.path.join(tmproot, 'split')}   # (v377-SUI) the reader is split once for all processes (tools/pubsplit.py)
     try:
-        t0 = time.time()
+        t0 = time.time(); took, done_at = {}, {}
         if '--speed-only' not in a:
-            for i in range(1, n + 1):
-                tmp = os.path.join(tmproot, 's%d' % i); os.makedirs(tmp)
-                procs.append(('shard %d/%d' % (i, n), os.path.join(logs, 'shard%d.log' % i),
-                              run([], {'SMOKE_SHARD': '%d/%d' % (i, n), 'SMOKE_SPEED': 'skip'}, os.path.join(logs, 'shard%d.log' % i), tmp)))
-            for lbl, log, p in procs: p.wait()
+            secs = cfg.get('secs') or []; todo = sorted(range(1, n + 1), key=lambda i: -(secs[i - 1] if i <= len(secs) else 0)); live = []
+            while todo or live:
+                while todo and len(live) < W:
+                    i = todo.pop(0); tmp = os.path.join(tmproot, 's%d' % i); os.makedirs(tmp); log = os.path.join(logs, 'shard%d.log' % i)
+                    live.append((i, log, tmp, time.time(), run([], {'SMOKE_SHARD': '%d/%d' % (i, n), 'SMOKE_SPEED': 'skip', **split}, log, tmp)))
+                time.sleep(0.2)
+                for x in [x for x in live if x[4].poll() is not None]:
+                    live.remove(x); i, log, tmp, t1, p = x; took[i] = time.time() - t1; done_at[i] = time.time() - t0
+                    procs.append(('shard %d/%d' % (i, n), log, p)); shutil.rmtree(tmp, ignore_errors=True)
             walls['shards'] = time.time() - t0
         if '--no-speed' not in a:
             t1 = time.time(); tmp = os.path.join(tmproot, 'speed'); os.makedirs(tmp)
-            log = os.path.join(logs, 'speed.log'); p = run([], {'SMOKE_SPEED': 'only'}, log, tmp); p.wait()
+            log = os.path.join(logs, 'speed.log'); p = run([], {'SMOKE_SPEED': 'only', **split}, log, tmp); p.wait()
             procs.append(('speed pass', log, p)); walls['speed pass'] = time.time() - t1
     finally:
         shutil.rmtree(tmproot, ignore_errors=True)
@@ -134,6 +153,7 @@ def main():
         print(line); merged.write(line + '\n')
     for e in errs: print('ERROR', e); merged.write('ERROR ' + e + '\n')
     w = ', '.join('%s %.0f s' % kv for kv in walls.items())
+    if took: print('blocks (s, ended at): ' + ', '.join('%d %.0f @%.0f' % (i, took[i], done_at[i]) for i in sorted(took)))
     summary = 'smoke_shards: %d checks — %d pass, %d fail%s · %s · logs %s' % (npass + nfail, npass, nfail, ' · %d ERRORS' % len(errs) if errs else '', w, logs)
     print(summary); merged.write(summary + '\n'); merged.close()
     return 1 if (nfail or errs) else 0

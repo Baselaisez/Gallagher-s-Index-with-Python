@@ -22,6 +22,32 @@ CODESPLIT=os.environ.get("QISSA_CODESPLIT")=="1"
 PACK=os.environ.get("QISSA_PACK")=="1"   # (v375-WEB) see packjs below; needs node
 SPLITJS=os.path.join(os.path.dirname(os.path.abspath(__file__)),"split_code.js")
 if CODESPLIT and (not shutil.which("node") or subprocess.run(["node",MINJS,"--check"],stdout=subprocess.DEVNULL).returncode!=0): sys.exit("pubsplit: QISSA_CODESPLIT=1 needs node and terser (tools/minify_app.js) — nothing written")
+# >>> v377-SUI — QISSA_SPLIT_CACHE=<dir> (only the smoke suite sets it): the same reader split by the same tool under the same options is
+# split ONCE and then handed out. The key is the CONTENT (reader, this file, every QISSA_* option), never a date. The first caller splits and
+# stores; one that comes meanwhile waits for it. A copy's data/ files are hard links (they are read, never edited), everything else is a real
+# copy. A stored file whose size or time moved — somebody wrote through a link — is never handed out: the reader is split again. Not for the
+# minified, code-split or packed forms (they depend on node's tools as well). Unset, this block does nothing.
+CACHE377=os.environ.get("QISSA_SPLIT_CACHE") if not (MINIFY or CODESPLIT or PACK) else None
+if CACHE377:
+    import hashlib,fcntl
+    _h=hashlib.sha256(json.dumps([os.path.basename(src),sorted((k,v) for k,v in os.environ.items() if k.startswith("QISSA_") and k!="QISSA_SPLIT_CACHE")]).encode())
+    for _f in (__file__,src): _h.update(hashlib.sha256(open(_f,"rb").read()).digest())
+    C377=os.path.join(CACHE377,_h.hexdigest()[:20]); os.makedirs(CACHE377,exist_ok=True)
+    _lk=open(C377+".lock","w"); fcntl.flock(_lk,fcntl.LOCK_EX)   # held until this process ends, however it ends
+    def _sig(d): return [[os.path.relpath(os.path.join(r,f),d),os.stat(os.path.join(r,f)).st_size,os.stat(os.path.join(r,f)).st_mtime_ns] for r,_,fs in sorted(os.walk(d)) for f in sorted(fs)]
+    def _hand(a,b):
+        for n,_,_ in _sig(a):
+            to=os.path.join(b,n); os.makedirs(os.path.dirname(to),exist_ok=True)
+            if os.path.lexists(to): os.remove(to)
+            if n.startswith("data"+os.sep):
+                try: os.link(os.path.join(a,n),to); continue
+                except OSError: pass
+            shutil.copyfile(os.path.join(a,n),to)
+    try: _m=json.load(open(C377+".json",encoding="utf-8"))
+    except (OSError,ValueError): _m=None
+    if _m and _m["sig"]==_sig(os.path.join(C377,"out")):
+        _hand(os.path.join(C377,"out"),out); sys.stdout.write(_m["say"]); sys.exit(0)
+# <<< v377-SUI
 os.makedirs(os.path.join(out,"data"),exist_ok=True)
 t=open(src,encoding="utf-8").read()
 i=t.find("// __DATA_START__"); j=t.find("// __DATA_END__")
@@ -222,6 +248,11 @@ if CODESPLIT:
     page=re.sub(r"(<style[^>]*>)(.*?)(</style>)",lambda m: m[1]+re.sub(r"[ \t]*/\*(?:[^*]|\*(?!/))*\*/[ \t]*\n?",lambda c: "\n" if c[0].endswith("\n") else " ",m[2])+m[3],page,flags=re.S)
 name=os.path.basename(src)
 open(os.path.join(out,name),"w",encoding="utf-8").write(page)
-for n in names: print(n, os.path.getsize(os.path.join(out,n)))
-print("page", name, os.path.getsize(os.path.join(out,name)), "body slices", len(body_list), "stories per slice", [len(b[1]) for b in body_list])
-print("files=" + json.dumps({n:n for n in names}))
+say="".join(f"{n} {os.path.getsize(os.path.join(out,n))}\n" for n in names)
+say+=" ".join(map(str,["page", name, os.path.getsize(os.path.join(out,name)), "body slices", len(body_list), "stories per slice", [len(b[1]) for b in body_list]]))+"\n"
+say+="files=" + json.dumps({n:n for n in names})+"\n"
+if CACHE377:   # (v377-SUI) stored from what was just written, by content name; the manifest last, so a stopped run leaves no half copy that counts
+    shutil.rmtree(C377,ignore_errors=True); o377=os.path.join(C377,"out"); os.makedirs(os.path.join(o377,"data"))
+    for n in names+[name]: shutil.copyfile(os.path.join(out,n),os.path.join(o377,n))
+    json.dump({"sig":_sig(o377),"say":say},open(C377+".json","w",encoding="utf-8"))
+sys.stdout.write(say)

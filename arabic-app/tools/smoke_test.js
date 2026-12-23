@@ -40,6 +40,16 @@ if (!CHROME) {
   process.exit(1);
 }
 
+// >>> v377-SUI — the reader is split once a run, not once a check. tools/smoke_shards.py gives its processes one folder (QISSA_SPLIT_CACHE,
+// tools/pubsplit.py); a run on its own makes one and removes it. Only «wave 150» runs the splitter with it off, and compares.
+if (process.env.QISSA_SPLIT_CACHE === undefined) {
+  const d = process.env.QISSA_SPLIT_CACHE = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'qissa-sc377-'));
+  process.on('exit', () => { try { fs.rmSync(d, { recursive: true, force: true }); } catch (e) {} });
+}
+// lazy377(make): an object made on its first use, so a process that runs none of the checks that read it does not pay for it.
+const lazy377 = make => { let o = null; const t = () => o || (o = make());
+  return new Proxy({}, { get: (_, k) => k === 'then' ? undefined : t()[k], set: (_, k, v) => { t()[k] = v; return true; }, has: (_, k) => k in t() }); };
+// <<< v377-SUI
 (async () => {
   const browser = await chromium.launch({ executablePath: CHROME });
   // (v368-D) SMOKE_LIBVIEW=list runs every page of the suite with the library as the one list (Settings → «Library view»); unset, the
@@ -10883,7 +10893,12 @@ if (!CHROME) {
   await check('wave 150 — SPEED VIII, the hosted copy: tools/pubsplit.py writes the code to app.js (compiled off the main thread, code-cached from the second visit), keeps the catalog and the skeleton inline, and inserts the data scripts from a loader after one frame so the skeleton shelf paints before the first data file parses; the single-file reader is untouched', async () => {
     const cp = require('child_process'), os = require('os'), fsx = require('fs'), pathx = require('path');
     const dir = fsx.mkdtempSync(pathx.join(os.tmpdir(), 'qissa-split-'));
-    const out = cp.execSync(`python3 tools/pubsplit.py prototype/reader.html "${dir}"`, { encoding: 'utf8' });
+    const out = cp.execSync(`python3 tools/pubsplit.py prototype/reader.html "${dir}"`, { encoding: 'utf8', env: { ...process.env, QISSA_SPLIT_CACHE: '' } });
+    { /* (v377-SUI) the one split made without the run's stored copy; the copy the other checks are handed is this one, byte for byte */
+      const d2 = fsx.mkdtempSync(pathx.join(os.tmpdir(), 'qissa-split2-')); try { const out2 = cp.execSync(`python3 tools/pubsplit.py prototype/reader.html "${d2}"`, { encoding: 'utf8' });
+        const ls = d => fsx.readdirSync(d).concat(fsx.readdirSync(pathx.join(d, 'data')).map(f => 'data/' + f)).filter(f => f !== 'data').sort();
+        if (out2 !== out || ls(dir).join() !== ls(d2).join() || ls(dir).some(f => !fsx.readFileSync(pathx.join(dir, f)).equals(fsx.readFileSync(pathx.join(d2, f))))) throw new Error('(v377-SUI) the stored split is not the splitter\'s own output');
+      } finally { fsx.rmSync(d2, { recursive: true, force: true }); } }
     const page = fsx.readFileSync(pathx.join(dir, 'reader.html'), 'utf8'), appName = (fsx.readdirSync(dir).find(f => /^app-[0-9a-f]{10}\.js$/.test(f)) || 'app.js'), app = fsx.readFileSync(pathx.join(dir, appName), 'utf8');   /* (v372-OPS) the code is named by its content hash */
     const files = fsx.readdirSync(pathx.join(dir, 'data')).filter(f => /^d\d+-[0-9a-f]{10}\.js$/.test(f)).sort();   /* (v341-S) the core slice; the bodies ride in b<k>-<hash>.js */
     if (!/files=\{"app-[0-9a-f]{10}\.js": "app-[0-9a-f]{10}\.js"/.test(out)) throw new Error('the publish map starts with app-<hash>.js: ' + out.split('\n').pop());
@@ -18133,7 +18148,7 @@ if (!CHROME) {
 
   // ── v341-S — speed IV: the door before the bodies, the first analysis without a stall, the keystroke, the hub's pools ──
   // One split copy serves both fresh-profile checks below (written once, served over http with the body slices held at will).
-  const split341 = await (async () => {
+  const split341 = lazy377(() => {   // (v377-SUI) on first use
     const cp = require('child_process'), os = require('os'), fsx = require('fs'), pathx = require('path'), http = require('http');
     const dir = fsx.mkdtempSync(pathx.join(os.tmpdir(), 'qissa-v341-'));
     cp.execSync(`python3 tools/pubsplit.py prototype/reader.html "${dir}"`, { encoding: 'utf8' });
@@ -18152,7 +18167,7 @@ if (!CHROME) {
       const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
       const c = await ctx.newCDPSession(p); await c.send('Emulation.setCPUThrottlingRate', { rate: cpu || 4 }); return { ctx, p, errs }; };
     return st;
-  })();
+  });
 
   await check('v341 — speed: the door before the bodies — the hosted copy ships the stories\' catalog fields and the tables in its core slice and the bodies (chapters, morph, glossary) in hashed slices the shell fetches after the door; with every body held back the shelf is whole and usable within budget, a tapped story and the corpus-wide doors wait quietly (no body read, no error, Quiet holds), and once the bodies land the last tap opens and every story is whole; the service worker keeps the hashed slices across versions', async () => {
     const fsx = require('fs'), pathx = require('path');
@@ -19298,7 +19313,7 @@ if (!CHROME) {
     if (fresh.length) throw new Error('a case-ending contradiction the 2026-11-27 triage never judged (judge it in a delta file): ' + J(fresh.slice(0, 8)));
   });
   // (v343-S) speed V: a split copy of its own (v341's server closed after its Jumla check), first use measured action by action
-  const split343 = await (async () => {
+  const split343 = lazy377(() => {   // (v377-SUI) on first use
     const cp = require('child_process'), os = require('os'), fsx = require('fs'), pathx = require('path'), http = require('http');
     const dir = fsx.mkdtempSync(pathx.join(os.tmpdir(), 'qissa-v343-'));
     cp.execSync(`python3 tools/pubsplit.py prototype/reader.html "${dir}"`, { encoding: 'utf8' });
@@ -19320,7 +19335,7 @@ if (!CHROME) {
       const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
       const c = await ctx.newCDPSession(p); await c.send('Emulation.setCPUThrottlingRate', { rate: cpu || 4 }); return { ctx, p, errs }; };
     return st;
-  })();
+  });
 
   await check('v343 — the shell copy opens offline from its own assets — tools/build_android.py --no-sync (with --www: into a scratch folder, nothing stamped) writes the Android web assets; every data file the page names is in the folder and every one in the folder is named; served as Capacitor serves them (https://localhost/, index.html, the native bridge present, no service worker) with the network OFF (every request outside the folder refused, none made) at 4× CPU on a phone viewport: the library appears, a story tapped before its slice lands opens when it does, search, games and the Atölye wait and then work, every data file came from the folder, no console error, no body read before it arrived', async () => {
     const cp = require('child_process'), os = require('os'), fsx = require('fs'), pathx = require('path');
@@ -19871,7 +19886,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
   });
 
   /* ---------------- v350-S — speed VI: the whole of today's app, measured; what a phone feels, fixed ---------------- */
-  const split350 = await (async () => {
+  const split350 = lazy377(() => {   // (v377-SUI) on first use
     const cp = require('child_process'), os = require('os'), fsx = require('fs'), pathx = require('path'), http = require('http');
     const dir = fsx.mkdtempSync(pathx.join(os.tmpdir(), 'qissa-v350-'));
     cp.execSync(`python3 tools/pubsplit.py prototype/reader.html "${dir}"`, { encoding: 'utf8' });
@@ -19893,7 +19908,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
       const c = await ctx.newCDPSession(p); if (cpu) await c.send('Emulation.setCPUThrottlingRate', { rate: cpu }); return { ctx, p, errs, c }; };
     return st;
-  })();
+  });
 
   await check('v350 — speed: a sheet paints first, the blocks below land a task each (Late350) — the sentence\'s iʿrāb sheet was ONE task of 1.6 s at 4× (3.8 s cold: the shelf\'s warm-up and the engines\' reading of the sentence for the bayān doors, the tashbīh / majāz / kināya / badīʿ blocks and the taḥqīq table, all below the word table); a word\'s iʿrāb tab tapped right after the bodies trained the noun tagger in the tap (0.6–1.2 s). Now the table (or the tab) paints at once and each block lands where the one-shot render puts it — the sheet then holds exactly the one-shot render\'s markup', async () => {
     const PAINT_MS = 600, WORST_MS = 600;   // v350 at 4×, cold, this check alone (load 1–9): paint 305 / 458 ms, worst task 356 / 402 (iʿrāb tab 175); budget ≈ 1.5 × the worse run (before: one task of 3.8 s cold, 1.6 s warm)
@@ -27452,12 +27467,13 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
   });
 
   // hadith reader quick check
-  const page2 = await browser.newPage();
-  const errors2 = [];
-  page2.on('pageerror', e => errors2.push(e.message));
-  const url2 = pathToFileURL(path.resolve(__dirname, '..', 'content/user-uploads/deeds-are-by-intentions/reader.html')).href;
-  await page2.goto(url2);
   await check('hadith reader: innama opens global note', async () => {
+    // (v377-SUI) the page is opened here, not in every process that skips this check
+    const page2 = await browser.newPage();
+    const errors2 = [];
+    page2.on('pageerror', e => errors2.push(e.message));
+    const url2 = pathToFileURL(path.resolve(__dirname, '..', 'content/user-uploads/deeds-are-by-intentions/reader.html')).href;
+    await page2.goto(url2);
     await page2.locator('.word', { hasText: 'إِنَّمَا' }).first().click();
     await page2.waitForSelector('.sheet.show', { timeout: 10000 });
     await page2.locator('.sheet .tabs button', { hasText: 'Grammar' }).click();
