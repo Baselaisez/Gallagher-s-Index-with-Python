@@ -16145,6 +16145,25 @@ class MaEngine {
           if (!fired4 && open373 && strictV(i + 1) && /^ي[َُ].*ُ(كَ|كِ|كُمْ|كُمَا|كُنَّ)$/.test(nF) && (i + 2 >= W4 || /^وَ/.test(F4(i + 2))) || (!fired4 && open373 && /^يُدْرِي(كَ|كِ|كُمْ)$/.test(nF))) { top4("istifham", "a muḍāriʿ of the absent follows with the one addressed as its object, and the clause ends with no doer written — the hidden doer can return to nothing but this ma: the question, «what makes you …?»", "ardından muhatabı mef'ûl alan gâib bir muzâri geliyor ve fâil yazılmadan cümle bitiyor — gizli fâil ancak bu mâya döner: soru, «sizi … eden nedir?»", true); fired4 = true; }
           if (!fired4 && plain4 && /^[وفلبك]?اول$/.test(pB) && !/[ًٌٍ]/.test(pF) && W4 > i + 1) { top4("mawsula", "«أَوَّل» stands before it without its tanwīn — its muḍāf: «the first of WHAT …»; what a noun is annexed to is a noun, the relative", "önünde tenvinsiz «أَوَّل» var — muzâfı: «… OLANın ilki»; bir ismin muzâfun ileyhi isimdir, mevsûl", true); fired4 = true; }
         }
+        /* (v379-QWD) —— THE CLAUSE IS WHOLE, so the «مَا» has no seat in it and is a letter. A relative's ṣila must keep a place for the pronoun that returns to it; there is none
+           where the verb takes no object and its doer is written («وَمَا نَامَ يُوسُفُ», «فَمَا بَكَتْ عَلَيْهِمُ السَّمَاءُ»), or its object stands behind it («مَا كَانَ الثَّوْرُ عَدُوَّكَ», «فَمَا رَأَى عَظْمًا»).
+           (a) opening its clause it denies (Mughnī l. 3388 «أَحدهَا أَن تكون نَافِيَة»);
+           (b) before «لَمْ» with such a clause it is the letter of time, «as long as … not» («آخِرُ وَقْتِهَا مَا لَمْ تَغْرُبِ الشَّمْسُ», al-Qudūrī; Mughnī l. 3391 «مَصْدَرِيَّة وَهِي نَوْعَانِ زمانية وَغَيرهَا»).
+           «عَلَّمَ الْإِنْسَانَ مَا لَمْ يَعْلَمْ», «مَا رَأَى زَيْدٌ» keep their empty seat and are not touched. Switch MaEngine.off379 */
+        if (!fired4 && !MaEngine.off379 && !annexed4) {
+          const neg = nB === "لم", v = neg ? i + 2 : i + 1, vF = F4(v), RET = /(هُ|هِ|هَا)$/;   /* a singular pronoun may be the one that returns to «مَا» */
+          const ZARF = /^(اليوم|الان|امس|غدا|ليلا|نهارا|صباحا|مساء|ابدا|جدا|عند|بعد|قبل|بين|مع|فوق|تحت|يوم|ليله|حين|وقت|هنا|هناك|قط|معا)/;
+          const lz = () => { try { const c = RootFinder.fromCorpus(vF), L = c && c.lemma ? LazimEngine.of(String(c.lemma)) : null; return !!L && L.n >= 2 && L.obj === 0; } catch (e) { return false; } };
+          const open379 = i === 0 || joined4 || QAWL4.test(pB);
+          if ((open379 || neg) && strictV(v) && !RET.test(vF)) {
+            let k = v + 1, n = 0; const pp = () => { while (k < W4 && n < 3) { if (FJ4.test(B4(k)) && !RET.test(F4(k))) { k++; n++; } else if (/^(في|من|على|عن|الى)$/.test(B4(k)) && k + 1 < W4 && /[ٍِ]$/.test(E4(k + 1))) { k += 2; n++; } else break; } };
+            pp(); const doer = k < W4 && raf4(k) && !strictV(k) && !RET.test(F4(k)); if (doer) { k++; pp(); }
+            const obj = k < W4 && !part4(k) && !strictV(k) && !ZARF.test(B4(k)) && (/(ًا|ةً)$/.test(F4(k)) || (doer && /َ$/.test(F4(k).replace(/(هُمْ|كَ|كُمْ|نَا)$/, "")) && !/^[وف]/.test(B4(k))));
+            const whole = (doer && (obj || (!/[ًا]$/.test(F4(k)) && lz()))) || (!doer && obj && (k + 1 >= W4 || /^[وف]/.test(B4(k + 1))));
+            if (whole && neg && (!governed4 || (doer && lz()))) { top4("zarfiyya", "«لَمْ» follows with a clause already whole — no seat is empty for a pronoun returning to it: the ma of time, a letter, «as long as … not»", "ardından «لَمْ» ve tamamlanmış bir cümle geliyor — kendisine dönecek zamire yer yok: zaman mâsı, harftir, «… medikçe»", true); fired4 = true; }
+            else if (whole && open379) { top4("nafiya", "it opens its clause, and the clause after it is whole — doer and object have their words, no seat is empty for a pronoun returning to it: the negation", "cümlesini açıyor ve ardındaki cümle tam — fâil ve mef'ûl yerinde, kendisine dönecek zamire yer yok: nefiy", true); fired4 = true; }
+          }
+        }
         /* (v335) —— between the two terms of an annexation: «يَا شَاةَ مَا قَنَصٍ» — a muḍāf with no tanwīn before it and an indefinite in jarr
            after it: the jarr is the muḍāf's, and the ma between is the extra one (Mughnī: «مَا» الزَّائِدَةُ بَيْنَ الْمُتَضَايِفَيْنِ) */
         /* (v337) …and a DEFINITE noun in jarr after it as well: «قَبْلَ مَا الْيَوْمِ» (al-Ḥārith; al-Zawzanī «صِلَةٌ زَائِدَةٌ») — no ma gives a jarr, so the kasra is the muḍāf's */

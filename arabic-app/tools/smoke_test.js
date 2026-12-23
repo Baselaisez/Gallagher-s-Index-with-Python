@@ -27660,6 +27660,13 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       SentenceAnalyzer.offLam379 = true; if (/^verb - /.test(row('جَلَسَ لِيَتَمَكَّنَ مِنَ الصَّلَاةِ', 1))) bad.push('the switch of the lām'); SentenceAnalyzer.offLam379 = false; MansubEngine.off379 = true; if (rule('فِيهَا بُيُوتٌ كَثِيرَةٌ وَلِكُلِّ بَيْتٍ مِفْتَاحٌ', 5) === 'mubtada') bad.push('the switch of the clause'); MansubEngine.off379 = false; return bad; });
     if (r.length) throw new Error(r.join(' | '));
   });
+  await check('v379-QWD ma — a «مَا» whose clause is whole is a letter (Mughnī l. 3388, 3391): «وَمَا نَامَ يُوسُفُ» denies, «مَا لَمْ تَغْرُبِ الشَّمْسُ» is «as long as … not»; where a seat is empty it stays the noun («عَلَّمَ الْإِنْسَانَ مَا لَمْ يَعْلَمْ», «رَأَيْتُ مَا لَمْ يَرَ», «مَا رَأَى زَيْدٌ»); the switch gives the old reading back', async () => {
+    const r = await page.evaluate(() => { const bad = [], K = s => { const R = SentenceAnalyzer.analyze(s.normalize('NFC')), i = R.findIndex(x => /^[وف]?ما$/.test(stripAr(x.w))); const c = CaseEngine.claim(R, i); return c && c.k; };
+      const L = ['وَمَا نَامَ يُوسُفُ', 'فَمَا بَكَتْ عَلَيْهِمُ السَّمَاءُ', 'آخِرُ وَقْتِهَا مَا لَمْ تَغْرُبِ الشَّمْسُ', 'لَا تَأْكُلُ مَا لَمْ تَغْرُبِ الشَّمْسُ'], N = ['عَلَّمَ الْإِنْسَانَ مَا لَمْ يَعْلَمْ', 'رَأَيْتُ مَا لَمْ يَرَ', 'أَكَلْتُ مَا طَبَخَتْ أُمِّي'];
+      for (const s of L) if (K(s) !== 'harf') bad.push(s + ': ' + K(s)); for (const s of N) if (K(s) === 'harf') bad.push(s + ': ' + K(s));
+      MaEngine.off379 = true; if (K(L[3]) === 'harf') bad.push('the switch'); MaEngine.off379 = false; return bad; });
+    if (r.length) throw new Error(r.join(' | '));
+  });
   // <<< v379-QWD
 
   // >>> v376-GAM (the answer dock, the end of a round, the labs' first screen, the day's three, the proverb cards, a chapter's end)
