@@ -23855,3 +23855,14 @@ day's work. Eleven from Kalīla wa-Dimna, one from Akhbār al-Ḥamqā; same rul
 - The «feminine = ة» rule of step 3 holds only for the step's own words: a word such as «نَار» or «خَلِيفَة» may not enter `words` before a later step explains it (the check refuses it).
 - «Listen» shows only when `arVoice` is there (`Ilk379.voice` is the one place for recordings). The way in is `#il379Hub` on the practice page, for `state.myLevel` 1 or 2 only.
 - All of `content/first_steps.json` is `pending-scholarly-review`.
+
+## v379-BAL — balāgha: the engines' proofs, the likeness course, the measure
+- **The measure** is `content/eval/balagha379_held.json` (839 items, 32 kinds, from whole books kept apart): NEVER open it to tune. Read it only through `tools/balagha/engines379.js OUT QURAN.jsonl` and `measure379_read.py OUT` in a browser lane, and write every reading down here. Tune on the training part (`--dev`). The labelled examples of the books are `research/balagha/examples379.jsonl` (grades A and B; obscene lines are left out, late anthologies wait for a person).
+- **«Certain» only by a rule a book states; otherwise «possible» or silence.** Every new condition has its off-switch: `TashbihEngine.WEIGH379`, `MajazEngine.WEIGH379`, `JinasEngine` (weigh379), `QasrEngine.QASR379`, `WaslEngine.FASL379`, `KhabarEngine379.ON`.
+  - Tashbīh: a likeness is certain when tool and both sides are read; the kāf of example («كَالتُّرَابِ وَالْحَجَرِ وَالرَّمْلِ») and tool words that are only named are none.
+  - Istiʿāra: an animal, a body or a deed alone is not enough; it wants a proof beside it. The lab says that it still misses most of them.
+  - Jinās: two words of one root in one sense are no jinās (6:103 «تُدْرِكُهُ … يُدْرِكُ»: the old check expected one and was wrong). **Not found, or only listed as «possible»:** the tāmm of one word in two senses with nothing on the page to show it, the murakkab (a word against two words), the ishtiqāq (the lab lists it, no more), the qalb and nāqiṣ inside one root. Many hits of the earlier engine named another pair than the book did.
+  - Qaṣr: «إلا» after a denial, «إنما», «لا / بل»; «غير» only possible; «وإلا» opens no frame.
+  - Faṣl: only «إنّ» after a request and the unjoined «قال». The other reasons for faṣl (kamāl al-ittiṣāl, al-inqiṭāʿ) hang on the sense and are not read. Khabar: emphases are counted (one: ṭalabī, two or more: inkārī); who the hearer is cannot be seen.
+- **The course** `content/likeness_steps.json` (Like379, from level 2 on): four steps on the first steps' screen (v379-BEG); `tools/likeness_steps.py --check` after every edit. Sentences are the stories' own words, Qurʾān only at a step's end and in no question, no score. Step 4 is the likeness without its word: its «no likeness» lines are plain facts built the same way.
+- Everything written here is `pending-scholarly-review`. The figure model of the training did not pass its rule: its shortlist stays off the page.
