@@ -27566,6 +27566,12 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     const bare = x => x.normalize('NFC').replace(/[^ء-ي ]/g, '').replace(/ +/g, ' ').trim(), src = fs.readFileSync(path.join(path.resolve(__dirname, '..'), 'research/sources/al-kafiya-matn-shamela-src.txt'), 'utf8').split('\n'); for (const [ar, n] of r.rules) if (!bare(src[n - 1]).includes(bare(ar))) r.bad.push('not in the source, line ' + n + ': ' + ar);
     if (r.bad.length) throw new Error(r.bad.length + ': ' + r.bad.slice(0, 4).join(' | '));
   });
+  await check('v377-QWD out — a verb is named and glossed by the vowels the page SHOWS, not by the bare letters: «لن يذهب الأولاد» shown «يَذْهَبَ» is «to go», never Form IV «to take away»; «يدخل», «يخرج» are «to enter», «to go out»; the switch gives the old reading back', async () => {
+    const r = await page.evaluate(() => { const bad = [], N = x => String(x || '').normalize('NFC'), G = (s, k) => { const v = DabtEngine.vowel(s, 'full'), q = FahmEngine.word(v.rows[k], v.words[k], k, v.rows); return N(v.words[k].out) + ' ' + N(q.lemma) + ' ' + ((q.gloss || {}).en || ''); };
+      for (const [s, k, out, lem] of [['لن يذهب الاولاد الى السوق غدا', 1, 'يَذْهَبَ', 'ذَهَبَ'], ['يدخل الرجل المسجد', 0, 'يَدْخُلُ', 'دَخَلَ'], ['يخرج الولد من البيت', 0, 'يَخْرُجُ', 'خَرَجَ']]) { const g = G(s, k); if (!g.startsWith(N(out + ' ' + lem + ' '))) bad.push(s + ' → ' + g); }
+      FahmEngine.offOut378 = true; if (G('لن يذهب الاولاد الى السوق غدا', 1).includes(N(' ذَهَبَ '))) bad.push('the switch'); FahmEngine.offOut378 = false; return bad; });
+    if (r.length) throw new Error(r.join(' | '));
+  });
   // <<< v377-QWD
 
   // >>> v379-QWD (the gate's engine failures: a new story's word does not move an older reading)

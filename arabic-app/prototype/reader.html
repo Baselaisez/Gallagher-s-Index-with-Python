@@ -21939,6 +21939,10 @@ class FahmEngine {
     }
     return null;
   }
+  /* (v377-QWD) the verb is the one whose vowels are shown: bare «يذهب» is looked up as «يُذْهِبُ» (Form IV comes first in the table), the ḍabṭ writes «يَذْهَبَ» — then the meaning is «to go», not «to take away» */
+  static offOut378 = false;
+  static ofOut378(r, o){ if (this.offOut378 || o.enc || !/[\u064B-\u0652]/.test(o.out) || String(r.w || "") === o.out) return r; try { const c = RootFinder.fromCorpus(o.out);
+    return c && c.cell && c.lemma && c.gloss && c.lemma !== r.lemma && stripAr(c.cell.form || "") === stripAr(r.cell.form || "") && String(c.cell.tense || "").replace(/^(mansub|majzum).*/, "mudari") === String(r.cell.tense || "").replace(/^(mansub|majzum).*/, "mudari") ? c : r; } catch (e) { return r; } }
   // one word: what it is (lemma, gloss, how we know), what seat it holds (the ḍabṭ decision), its ṣarf facts
   static word(r, x, i){
     const w = r.w || ""; const b = this.bare(w); const o = { i, w, out: (x && x.out) || w, k: x && x.k, rule: x && x.rule, src: x && x.src, head: x && x.head, kind: r.kind || "", enc: r.enc || "", lemma: null, gloss: null, pos: null, how: "", joiner: "", al: !!r.al, tanwin: !!r.tanwin };
@@ -21948,7 +21952,7 @@ class FahmEngine {
     if (!r.cell && /[ؤئ]/.test(w)) { let fc = null; try { fc = RootFinder.fromCorpus(String(w).replace(/[ؤئ]/g, "أ")); } catch (q) { fc = null; } if (fc && fc.cell) { o.lemma = fc.lemma; o.gloss = fc.gloss; o.pos = "verb"; o.cell = fc.cell; o.how = "cell"; o.root = fc.root || null; o.kind = "verb"; if (/^[وف]/.test(b) && core0 !== b && !/^[وف]/.test(this.bare(fc.cell.form || ""))) o.joiner = b[0]; return o; } }
     const adv = this.ADVERB[core0]; if (adv && (!r.__next || (r.__next && (r.__next.kind === "particle" || /^[وف]/.test(this.bare(r.__next.w || "")))))) { o.lemma = adv.ar; o.gloss = { en: adv.en, tr: adv.tr }; o.pos = "adv"; o.how = "lexicon"; o.kind = "adv"; if (/^[وف]/.test(b) && core0 !== b) o.joiner = b[0]; return o; }
     const kin = this.KIN_YA[core0]; if (kin) { let e = null; try { e = DabtEngine.lex(kin, true); } catch (q) { e = null; } if (e && e.lemma) { o.lemma = e.lemma; o.gloss = e.gloss; o.pos = e.pos || "noun"; o.enc = "ي"; o.how = "lexicon"; o.root = e.root || null; if (/^[وف]/.test(b) && core0 !== b) o.joiner = b[0]; return o; } }
-    if (r.kind === "verb" && r.cell) { o.lemma = r.lemma || null; o.gloss = r.gloss || null; o.pos = "verb"; o.cell = r.cell; o.how = "cell"; o.root = r.root || null; }
+    if (r.kind === "verb" && r.cell) { const y = this.ofOut378(r, o); o.lemma = y.lemma || null; o.gloss = y.gloss || null; o.pos = "verb"; o.cell = y.cell; o.how = "cell"; o.root = y.root || null; }
     else if (r.kind === "particle") { const p = this.particle(w); if (p) { o.lemma = p.e ? p.e.lemma : null; o.gloss = p.e ? p.e.gloss : null; o.pos = p.nasikh ? "nasikh" : (p.e ? p.e.pos : "part"); o.pron = p.pron || ""; o.tail = p.tail || null; o.how = p.e ? "lexicon" : ""; if (p.joiner) o.joiner = p.joiner; } }
     else {
       let e = null;
