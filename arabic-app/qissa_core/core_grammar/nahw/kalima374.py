@@ -66,7 +66,7 @@ class Kull(KalimaQaida):
     def at(self, x):
         if re.search("^(?:[وف]َ?)?كُل[ًّ]{1,2}ا[ًّ]?$", x.w):
             return {"k": "kullan"} if x.particle or x.verb else None
-        if x.kull or not re.search("^[وف]?كل(?:ه|ها|هم|هما|هن|كم|كما|كن|نا)$", x.b):
+        if x.kull or x.noun and not re.search("^[وف]", x.b) or not re.search("^[وف]?كل(?:ه|ها|هم|هما|هن|كم|كما|كن|نا)$", x.b):
             return None
         if not x.bare:
             return {"k": "kull"} if re.search("^(?:[وف]َ?)?كُل[َُِ]?ّ", x.w) else None

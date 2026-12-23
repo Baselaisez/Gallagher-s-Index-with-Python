@@ -23547,3 +23547,95 @@ budget»: 3 pairs → 11 (R 1.5 and the budgets as before) — with three pairs 
 **Left.** For the owner / the hoca: 24:s15's authored line against its translation (§3); the levels of the four Ḥayāt stories and SRC's hoca lists; the two pictures (§7); CORP's rights
 ruling. For the engines: «وَفَتَرَ», «يَا أَبَا», «حِينَ» (the taggers' faults left as they are). The locked checks, and HAD's note that the locked ḥadīth set is no longer pristine. The
 better vowelling prior comes later as a one-file change (v373-ML).
+
+
+## v374-QWD — the ṣarf, naḥw and qawāʿid engines: what the books' own examples prove, as rule objects; the extractor on two more books (2026-12-22)
+
+The owner: «OOPs and engines for qawaid and arabic sarf nahw rules, extractions». Worktree `q-qwd374` (tmp/qwd374, from tmp/int373 @8679c6ec, merged again @510c4b14, @faf820a4 and the released 76f9e981), scratch
+`…/scratchpad/qwd374/` (`base.py` the probes by half, `meas.sh` the open sets, `lost.js` the lost-office audit, `cards.py` two pages' cards side by side, `spd.js` speed, `rec.sh` the
+twins' record). No locked file was opened. New rule texts are TR and EN, `pending-scholarly-review`.
+
+**1 · The rule families (one class a family, one object a rule: source line, condition, exception, its own switch; the same in the page and in Python, 0 differences).**
+
+| family | page | twin | switch | rules |
+|---|---|---|---|---|
+| iʿlāl by the typed origin | `Ilal374` | `sarf/ilal374.py` | `Ilal374.on` | أَيْدٍ, أَظْبٍ; يَرَى from يَرْأَى; يُوْعِدُ; اِطَّهَّرَ and اِثَّاقَلَ are OFFERED (permitted, not required) |
+| diminutive and nisba | `Saghir374` | `sarf/saghir374.py` | `Saghir374.on` | the forms of al-Raḍī and Ibn ʿAqīl; two scholars named where they differ |
+| the finished line | `Nahw374` | `nahw/nahw374.py` | `Nahw374.off`, each rule's `on` | 49 |
+| what a bare word is | `Kalima374` | `nahw/kalima374.py` | `Kalima374.off`, each rule's `on` | 17 |
+
+`Nahw374` corrects a line only after every older engine has spoken; it never says «certain». `Kalima374` reads a word typed with NO mark, before any line is composed (`kull` and `man` also read their own written vowels). Record of the
+twins: `tools/nahw_page374.js` over `tools/nahw_probes374.txt` and every fortieth shelf sentence (`tests/fixtures/nahw374_page.json`). The rule and its book stand under the line it made.
+A line read for the facts is handed once to the page (`Nahw374.handed()`): one read a word, as before the rules.
+
+**2 · The fourteen items (they are development, not a test).** 1 أَيْدٍ, أَظْبٍ. 2 يَرَى required; مَلَكٌ, مَسَلَةٌ offered. 3 يُوْعِدُ, أُكْرِمُ. 4 offered. 5 مُوَيْه, سُمَيَّة, كُسَيّ. 6 تُرَيْقِيَة,
+عُفَيْجّ, عُنَيْكِب / عُنَيْكِبِيت, عُطَيِّد (Sībawayh) / عُطَيِّيد (al-Mubarrad). 7 رَايِيّ / رَائِيّ / رَاوِيّ, أَشْهَلِيّ (also عَبْدِيّ), فَرَضِيّ. 8–12 closed («الدار صاحبها فيها» offers both).
+13 closed with its verb and its vowels; the bare fragment stays open. 14 «خاف ربه عمر» offers both.
+**Expectations changed, each on its line:** v333 A08 مَاء was refused, now مُوَيْه (al-Raḍī 1760); A25 سَمَاء now سُمَيَّة and كِسَاء كُسَيّ (al-Raḍī 1941 gives the class, not these two words);
+Ibn ʿAqīl's ledger A60.1 had been held by a false verb reading of «وسكرى» and now asks what the book says (`tools/ledger/aqil_overrides_q374.json`); its pins tighten 391/4 → 392/3.
+
+**2b · «كُلّ» with a pronoun (rule `kull`, Mughnī 2136, 2159).** The live page read «وَكُلُّهُمْ مُؤْمِنُونَ», «وكلكم راع», «وكلها جميلة» as a VERB of و ك ل, «فكلهم» as a noun of ف ك ل and «وَكُلًّا» as the particle كَلَّا.
+All are the noun now, with its pronoun annexed. On the whole shelf, vowelled and bare, the rule speaks of 111 words, every one an authored noun. Left alone bare: «فكله / فكلها / وكله» and «وكلهم» before «بـ / إلى» (eat it; he
+entrusted it). The line of «كُلًّا» does not state its sign of naṣb yet.
+
+**3 · Probes** (the books' own examples; split by sha256 BEFORE any failure was read; the dev half was worked on, the held half run once at the end).
+| | six old books, dev | six old books, HELD | al-Jāmī + Sharḥ Qaṭr, dev | al-Jāmī + Sharḥ Qaṭr, HELD |
+|---|---|---|---|---|
+| untouched tree | 197 / 473 | 156 / 385 | 43 / 112 | 53 / 103 |
+| this tree | 257 / 473 | 162 / 385 | 51 / 112 | 55 / 103 |
+
+By kind, held: iʿlāl 8 → 11 / 30, diminutive 9 → 10 / 19, nisba 13 → 13 / 22, office 12 → 13 / 47, bāb 114 → 115 / 267. **Read this row, not the dev one: sixty dev examples were won and six held ones.** The rules
+close what the examples named and carry little further; the open sets below say the same (tens of words, not hundreds). Much of what fails on both halves is the probe builder's (a «bab» probe that is an example of
+something else), so the next gain is a cleaner probe, then a rule.
+The owner's 255 new iʿrāb passages (irab2, split by hash of source before opening; walls dropped 10 of A's and 1 of B's; B never read): offices the authors state on A, a hand list of 40: vowelled 27 → 30, bare 17 → 22.
+Words agreeing with the edition's vowels: A 1270 → 1270 / 1646, B 1417 → 1418 / 1748.
+
+**4 · Open sets, tmp/int373 → this tree.**
+The base is the released page (76f9e981, qissa-v486): its measurement is v373-INT's `m_r6`, taken on the byte-identical page with the same tools.
+
+| set | words | first choice | right or offered | certain | newly certain-and-wrong | became right / stopped |
+|---|---|---|---|---|---|---|
+| roles DEV | 15,514 | 6,442 → 6,477 | 7,659 → 7,673 | 2,326 / 2,338, same | 0 | 35 / 0 |
+| retired | 16,020 | 6,630 → 6,657 | 7,723 → 7,726 | 2,320 / 2,326, same | 0 | 27 / 0 |
+| open371 | 760 | 292 → 298 | 358 → 366 | 46 / 46, same | 0 | 10 / 2 |
+| hadith372 train | 1,164 | 449 → 451 | 569 → 570 | 21 / 25, same | 0 | 4 / 2 |
+| hadith372 dev | 102 | 49, same | 63, same | 1 / 1, same | 0 | 0 / 0 |
+| iarab372qdev | 226 | 75 → 77 | 124, same | 11 / 13, same | 0 | 2 / 0 |
+| the shelf typed bare, every 4th | 22,548 | 9,932 → 9,972 | 11,190 → 11,210 | 2,610 / 2,768, same | 0 | 43 / 2 |
+
+| vowelling | base | this tree |
+|---|---|---|
+| devside, whole word | 31,768 / 40,774 (77.91 %) | 31,830 (78.06 %) |
+| devside, first choice or offered | 35,176 (86.27 %) | 35,199 (86.33 %) |
+| devside, ending | 22,818 / 27,978 (81.56 %) | 22,858 (81.70 %) |
+| devside, certain | 6,025 / 6,030 | same |
+| typed DEV, whole word · ending | 2,156 / 3,144 · 1,785 / 2,286 | 2,162 · 1,786 (one ending of an āya is lost) |
+| typed DEV, certain | 431 / 449 | same |
+| typed role records, first choice, bare · as held | 430 / 608 · 350 / 412 | 431 · 351 |
+
+What stopped being right, by name: «أبطال» in «كأنهم هربا أبطال أبرهة» (open371 9779:70, both ways of typing; the word before it became the noun it is, and its neighbour's first choice moved), «ليلا» in «يضرب عليك ليلا
+طويلا» (hadith372 train, both ways; the owner's question below), «دمه» in «وحملني دمه كبيرا» (the shelf; the right office is still offered), and «هنا» after «من», which is repaired (6).
+**Case by case, every line the rules touch on the whole shelf, vowelled and bare (1,288 lines; the case the author states):** 499 became right, 471 stayed right, 17 stopped, 4 newly state a wrong case (all four are «كم» quoted as a word
+inside a grammar book's sentence).
+The lost-office audit (every 3rd shelf sentence, 5,566, taken before the last two changes, `guess` and `kull`): 290 offices won, 6 lost, 83 the same office in other words, 179 wrong before and after, 124 with no authored office to
+judge by. The six: زادي, كربي (the audit's own artefact), الزيدان (the doer that stands for the khabar, read by the audit as a khabar), ابنه, فضعيف, يوما (the owner's question below).
+
+**5 · The extractor.** Two books already in `research/sources` were added: al-Jāmī's Fawāʾid (`jami`, a WOVEN commentary: 3,928 records, 2,403 rules, 79 probes) and Sharḥ Qaṭr al-nadā (`qatr_sharh`: 1,720 / 1,223 / 136).
+Precision by hand on 68 statements, one verdict each: states a rule, definition, division or view 55 / 68 (81 %; jami 27 / 34, Qaṭr 28 / 34); the term it is filed under is right 37 / 68 (54 %; 17 / 34, 20 / 34); both 31 / 68.
+The FILING is the weak part, so a record's term is a pointer for a reader, never a proof. Re-fed on the new engines: Sharḥ al-Shāfiya 35 → 50 proving examples, the Kāfiya digest 41 → 50.
+
+**6 · Do not repeat.**
+- A table that compares only old line and new line hides a DROPPED office. `nasb-la-idafa` matched «الفاعل» inside an explanation and dropped right offices; `lost.js` (rules off against rules on, by office) finds that.
+- `Nahw373` is not covered by `Nahw374`: with the older one off all 7 of its sentences change. No older rule was folded.
+- **The near-whole suite found three faults that every engine measurement had passed**, each now a control: `zarf-huna` called «هنا» a ẓarf behind a jarr letter («من هنا» is فِي مَحَلِّ جَرٍّ); `kull` retyped «كله» where it was
+  already read as a noun, and so handed the tawkīd the nearest word as its head («ملكوا ساحل الشام كله» → كُلِّهِ), where the older engine is silent: it now speaks only of a word that was MISREAD or has و / ف in front;
+  `nasb-la-idafa` read the alif of «آمنا, كما, مما» as a naṣb. The tool that shows such a thing in four minutes is a case-by-case table of rules on against rules off over the whole shelf; build it first.
+- A better engine can take a question away: the Alfiyya course lost its 28th story question because a newly proved line that offers TWO readings (shown, never asked) took the place of one that could be asked. The picker now
+  prefers a line that can be asked (`tools/alfiyya_course_probe.js`).
+- `Kalima374`'s rules had a line number and no quoted words, and one of them pointed into the wrong book until it was read again: the unit test now asks each one's line for its words.
+- A ḥāshiya's line in `sharh-al-shafiya-radi-src.txt` is its editors', not al-Raḍī's: look for the block heading before citing. Every line cited here is in the matn.
+- «أخبرنا / حدثنا + a name», bare, is not decided by a rule: «ـنا» may be «we told».
+
+**7 · Left open.** قل ذا مشفقا (Sulaym's use), خير نائل نيل, نعم الرجل رجلا زيد, غلام كم رجل, أول قولي, «ومن عصاني» bare, إن أحد من المشركين, قل اللهم فاطر, ثمانين جلدة, سلام قوم منكرون, bare
+«ضرب زيدا في الدار عمرو», «سافر نهارا» as ẓarf; ṣarf: مُقْعَنْسِس, تِمِلَّاق, لغيزى, رُسَيْئِل as a name (al-Khalīl), حَيّ / طَيّ written with ى, the origin of مَلَك.
+**For the owner:** «يضرب عليك ليلا طويلا»: the hadith gold calls ليلا an object, the engine a ẓarf. «أربعين يوما»: the shelf's authored iʿrāb calls يوما a ẓarf, the book a tamyīz of the number. Which is taught?
