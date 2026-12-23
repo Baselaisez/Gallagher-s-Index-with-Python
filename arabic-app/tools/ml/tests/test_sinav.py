@@ -59,7 +59,8 @@ class Exam(unittest.TestCase):
     def test_one_read(self):
         with tempfile.TemporaryDirectory() as t:
             c, a = write(t, {}); log = pathlib.Path(t) / "RUNS.log"; cmd = [sys.executable, str(ML / "sinav.py"), "all", "--csv", c, "--root", t + "/r", "--log", str(log)]
-            self.assertIn("--go", subprocess.run(cmd, capture_output=True, text=True).stderr); log.write_text("DONE " + X.sha(c))
+            self.assertIn("--go", subprocess.run(cmd, capture_output=True, text=True).stderr); log.write_text("2026-01-01 FORMAT CHECK, no run: " + X.sha(c) + "\n"); self.assertNotIn("read once", subprocess.run(cmd + ["--go"], capture_output=True, text=True).stderr)
+            log.write_text("DONE " + X.sha(c))
             self.assertIn("read once", subprocess.run(cmd + ["--go"], capture_output=True, text=True).stderr)
             (pathlib.Path(t) / "r").mkdir(exist_ok=True); (pathlib.Path(t) / "r/final_test_DONE").write_text("x")
             self.assertIn("already read", subprocess.run([sys.executable, str(ML / "sinav.py"), "models", "--csv", c, "--root", t + "/r"], capture_output=True, text=True).stderr)

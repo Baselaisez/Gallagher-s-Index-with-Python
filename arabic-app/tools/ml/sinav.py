@@ -6,7 +6,7 @@ This file prints TOTALS ONLY: no word, no id; an error is its type and line. The
   python3 sinav.py models --csv X.csv --readers NAME=RUN@WORK,… --base BASE --root ROOT [--alternates A.json] [--force-rerun]
         the models ALONE (the notebook final_test.ipynb and our side): bars chosen before the csv is opened, one read, then totals
   python3 sinav.py all --csv X.csv --alternates A.json --pages NAME=PAGE[:off],… --readers … --base BASE --root ROOT --log RUNS.log --go
-        our side: every page and every model in ONE pass; refused when the log already names this csv's sha256
+        our side: every page and every model in ONE pass; refused when the log holds a START or DONE of this csv's sha256
   python3 sinav.py check --rows ROWS.json …     the comparison below against the page tool's own stored verdicts (never on the exam)
 
 COMPARISON = tools/eval_locked_vowel.js (norm, ending, liaison, lightEnd), ported: `check` proves it word by word. An alternate (A.json:
@@ -228,7 +228,7 @@ def sheet(path, R, systems):
 def cmd_all(A):
     log = pathlib.Path(A.log); root = pathlib.Path(A.root); h = sha(A.csv)
     if not A.go: raise SystemExit("REFUSED: --go is given only after the coordinator's word")
-    if log.exists() and h in log.read_text(encoding="utf-8"): raise SystemExit("REFUSED: the log already names this exam: it is read once a release candidate")
+    if log.exists() and any(h in l and l.startswith(("START", "DONE")) for l in log.read_text(encoding="utf-8").splitlines()): raise SystemExit("REFUSED: the log already names this exam: it is read once a release candidate")
     pages = dict(x.split("=", 1) for x in A.pages.split(",") if x); runs, q = readers_of(A.readers, A.work); root.mkdir(parents=True, exist_ok=True)
     head = {"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "exam_sha256": h, "scorer": sha(__file__), "pages": {k: sha(v.split(":")[0]) for k, v in pages.items()}, "models": {k: sha(pathlib.Path(v) / "model.pt") for k, v in runs.items()}, "bars": q, "alternates_sha256": sha(A.alternates) if A.alternates else None, "command": " ".join(sys.argv)}
     with open(log, "a", encoding="utf-8") as f: f.write("START " + json.dumps(head) + "\n")
