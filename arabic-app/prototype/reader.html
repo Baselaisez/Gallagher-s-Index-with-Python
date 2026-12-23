@@ -3655,8 +3655,8 @@ body:not(.lib-mode) header.app::before { opacity: .22; }
 /* ==== v376-GAM BEGIN · the answer dock, the end of a round, the labs' first screen (DESIGN.md «The answer dock»; CLAUDE.md «v376-GAM»). Tokens only. */
 :root { --bar376: 0px; } @media (max-width: 860px) { :root { --bar376: calc(58px + env(safe-area-inset-bottom, 0px)); } }
 /* a round keeps ONE sheet height: an answer opens its explanation without moving the question or the options under the thumb */
-.sheet-inner:has(> .q-head), .sheet-inner:has(> .end376), .sheet-inner:has(> .match-grid), .sheet-inner:has(> .place378) { display: flex; flex-direction: column; box-sizing: border-box; padding-bottom: var(--s4); }
-@media (max-width: 860px) { .sheet-inner:has(> .q-head), .sheet-inner:has(> .end376), .sheet-inner:has(> .match-grid), .sheet-inner:has(> .place378) { min-height: calc(min(88dvh, 100dvh - var(--s7) - env(safe-area-inset-top, 0px)) - var(--s5)); padding-bottom: calc(var(--bar376) + var(--s2)); } }
+.sheet-inner:has(> .q-head), .sheet-inner:has(> .end376), .sheet-inner:has(> .match-grid), .sheet-inner:has(> .place378), .sheet-inner:has(> .rihle-p378) { display: flex; flex-direction: column; box-sizing: border-box; padding-bottom: var(--s4); }
+@media (max-width: 860px) { .sheet-inner:has(> .q-head), .sheet-inner:has(> .end376), .sheet-inner:has(> .match-grid), .sheet-inner:has(> .place378), .sheet-inner:has(> .rihle-p378) { min-height: calc(min(88dvh, 100dvh - var(--s7) - env(safe-area-inset-top, 0px)) - var(--s5)); padding-bottom: calc(var(--bar376) + var(--s2)); } }
 .sheet-inner > .q-head { width: 100%; box-sizing: border-box; }
 .q-bar.seg376 { display: flex; gap: 3px; height: 8px; background: none; overflow: visible; }
 .q-bar.seg376 > i { display: none; }
@@ -3721,6 +3721,18 @@ body:not(.lib-mode) header.app::before { opacity: .22; }
 .onb-find378 { width: 100%; min-height: 48px; }
 #story.rows368 .cd368 .meta-row:has(.kn378) .len368 { display: none; }   /* a narrow card says one thing: how familiar it is; its length stays in the list and in its name */
 .se-hero .ce-cover.cv369 { width: 132px; height: 132px; background-size: cover; background-position: center; }
+/* the journey: six cities on one road; the mark and the plate stand where v377-ART's tiles leave room for them (centres 112/278, 176 of 390×260) */
+.rihle378 { width: 100%; max-width: 480px; margin: 0 auto; } .rihle-p378 { font-family: var(--ui-font); display: flex; flex-direction: column; flex: 1; } .sheet-inner > .rihle-p378:first-child { max-width: none; }
+.rihle-p378 h3 { font: 700 var(--t-xl)/1.25 var(--ui-font); margin: 0 0 var(--s2); padding-inline-end: 52px; } .rihle-p378 h3:focus { outline: none; } .rh-in { margin: 0 0 var(--s4); font-size: var(--t-sm); line-height: 1.5; color: var(--ink-soft); } .rh-in b { color: var(--ink); }
+.rh-st { position: relative; display: block; width: 100%; aspect-ratio: 3 / 2; margin: 0; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; font-family: var(--ui-font); overflow: hidden; direction: ltr; } .rh-st.bare { aspect-ratio: 390 / 150; }
+.rh-st > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .rh-st:not(.here):not(.past) > img { opacity: .55; }
+.rh-road { position: absolute; inset: 0; width: 100%; height: 100%; } .rh-road path { fill: none; stroke: var(--sf2); stroke-width: 10; vector-effect: non-scaling-stroke; stroke-linecap: round; } .rh-road path.on { stroke: color-mix(in srgb, var(--accent) 55%, var(--sf2)); }
+.rh-mark { position: absolute; left: 28.72%; top: 67.7%; width: 46px; height: 46px; margin: -23px 0 0 -23px; box-sizing: border-box; border-radius: 50%; display: grid; place-items: center; background: var(--panel); border: 3px solid var(--line); font: 700 var(--t-lg)/1 var(--ui-font); color: var(--ink-soft); } .rh-mark svg { width: 24px; height: 24px; }
+.rh-st.even .rh-mark { left: 71.28%; } .rh-st.past .rh-mark { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); } .rh-st.here .rh-mark { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 0 4px var(--panel), 0 0 0 7px var(--gold); }
+.rh-pl { position: absolute; left: 39.5%; top: 67.7%; transform: translateY(-50%); max-width: 56%; box-sizing: border-box; padding: var(--s1) var(--s3); border-radius: var(--r-md); background: var(--panel); text-align: start; } .rh-st.even .rh-pl { left: auto; right: 39.5%; text-align: end; }
+.rh-pl b { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s2); font-size: var(--t-md); } .rh-st.even .rh-pl b { justify-content: flex-end; } .rh-pl [lang="ar"] { font: 400 1.2rem/1.5 var(--ar-font); } .rh-pl small { display: block; font-size: var(--t-xs); color: var(--ink-soft); white-space: nowrap; }
+.rh-foot { align-items: center; } .rh-nx { min-width: 0; font-size: var(--t-sm); line-height: 1.5; } .rh-nx small { display: block; color: var(--ink-soft); } .rh-nx [lang="ar"] { font-family: var(--ar-font); font-size: 1.15rem; } .rh-card .rh-st { border-radius: var(--r-md); }
+.wk378 h5 { margin: var(--s3) 0 var(--s1); font: 600 var(--t-sm) var(--ui-font); } .wk378 ul { list-style: none; margin: 0; padding: 0; } .wk378 li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s2); padding: var(--s1) 0; } .wk378 [lang="ar"] { font: 400 1.25rem/1.6 var(--ar-font); } .wk378 .e-c, .wk-more, .wk-none { font-size: var(--t-sm); color: var(--ink-soft); } .wk-none { margin: 0; line-height: 1.5; }
 /* the labs: the first line of the note, an example already worked by the lab's own engine, and one tap to the learner's own */
 .fold376 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-bottom: 0; }
 .more376 { border: 0; background: none; padding: 0; min-height: var(--tap); font: 600 var(--t-sm) var(--ui-font); color: var(--accent); cursor: pointer; text-align: start; }
@@ -3755,6 +3767,7 @@ body:not(.lib-mode) header.app::before { opacity: .22; }
   .fx376 .opts button.right::before { content: ""; position: absolute; inset: -2px; border-radius: inherit; border: 3px solid var(--ok); pointer-events: none; animation: ring378 .52s var(--ease) both; }
   .fx376 .star378 path.on { transform-box: view-box; transform-origin: 50% 50%; animation: star378 .46s var(--ease) both; animation-delay: calc(80ms + var(--i) * 55ms); }
   .fx376 .star378.all svg { animation: turn378 .9s var(--ease) both; }
+  .fx376 .rh-st.here .rh-mark { animation: here378 1.6s var(--ease) .3s 2; }
   .fx376 .e-miss > li, .fx376 .e-held > li { animation: rise378 var(--dur-slow) var(--ease) both; animation-delay: .24s; }
   .fx376 .match-grid .hit376 { animation: hit376 var(--dur-slow) var(--ease); }
   .fx376 .match-grid .miss376 { animation: miss376 var(--dur-base) var(--ease) 2; }
@@ -3765,6 +3778,7 @@ body:not(.lib-mode) header.app::before { opacity: .22; }
   .ch-end.fresh376 .ch-states { animation: hit376 var(--dur-slow) var(--ease); transform-origin: 0 50%; }
   .fx376 .ch-path376 .seg376 > s.ok, .fx376 .end376 .seg376 > s { animation: seg376 var(--dur-slow) var(--ease) both; animation-delay: calc(var(--i) * 45ms); }
 }
+@keyframes here378 { 50% { transform: scale(1.12); } }
 @keyframes ring378 { from { transform: scale(1); opacity: .9; } to { transform: scale(1.06, 1.35); opacity: 0; } }
 @keyframes star378 { from { transform: scale(.2); opacity: 0; } }
 @keyframes turn378 { from { transform: rotate(-45deg); } }
@@ -6289,7 +6303,7 @@ function markRead(sen, ch){
     // The completion moment: exactly once, on the read that finishes the story.
     const st = storyStats(CUR);
     if (st.total && st.read === st.total) {
-      showToast(ui().storyDone);
+      showToast(ui().storyDone); if (!Late374.code()) Week378.note("s", CUR.id);   /* (v376-GAM) */
       const story = CUR, t0 = Date.now();
       // Polite: only if the reader is still in this story, nothing else is open, and they have not tapped or typed
       // since — a sheet that lands on top of what someone just opened steals their tap. The card at the story's foot
@@ -43374,6 +43388,7 @@ function openStats(){
   sheetInner.innerHTML = `
     <h3 class="welcome-h">${ui().statsTitle}</h3>
     ${ProgressPage.heroHtml()}
+    ${Week378.html() + Rihle378.card() /* (v376-GAM) */}
     <div class="stats-grid">
       ${tile("\u{1F525} " + state.streak.days, ui().dayStreak)}
       ${tile(c.storiesDone + "/" + c.stories, ui().stStories)}
@@ -43394,7 +43409,7 @@ function openStats(){
     ${Backup.html()}
     ${ReviewNotes.statsHtml()}`;
   Backup.bind(sheetInner);
-  Cards376.bind(sheetInner);   /* (v376-GAM) */
+  Cards376.bind(sheetInner); Rihle378.bind();   /* (v376-GAM) */
   ReviewNotes.bind(sheetInner);
   const mg = sheetInner.querySelector("#eloMapGo");
   if (mg) mg.addEventListener("click", () => (COACH_GAME[mg.dataset.area] || COACH_GAME.vocab)());
@@ -59369,7 +59384,7 @@ const Joy376 = {
   // one line of the round's own record, written while the question is still on the page
   mark(cfg, it, opts, G){ const ok = !!opts[G.answered].ok, right = opts.find(o => o.ok) || opts[G.answered]; (G.log = G.log || []).push({ it, ok, right, picked: opts[G.answered], clue: this.clue(right.html), q: G.i });
     G.best = Math.max(G.best || 0, G.combo); G.fresh = true; G.calm = this.sacred(sheetInner.textContent); G.anyCalm = G.anyCalm || G.calm;
-    if (!G.calm) this.feel(ok, null, G.combo); if (cfg.area !== null) Quest376.answer(cfg, right, ok, G.combo); },
+    if (!G.calm) this.feel(ok, null, G.combo); if (cfg.area !== null) { Quest376.answer(cfg, right, ok, G.combo); const g = ok && Quest376.games().get(cfg.restart); if (g) Week378.note("r", g + "|" + this.short(right.html).slice(0, 60)); } },
   segs(log, n, now){ return Array.from({ length: n }, (_, i) => `<s style="--i:${i}" class="${log[i] ? (log[i].ok ? "ok" : "no") + (i === log.length - 1 ? " last" : "") : i === now ? "now" : ""}"></s>`).join(""); },
   ends(cfg){ return Fx376.get().end && !cfg.chq && !cfg.deadline && !cfg.back && !cfg.doneLabel && typeof cfg.restart === "function"; },
   // called at the foot of every draw: the string of answers, the reading direction of the options, the dock
@@ -59399,6 +59414,7 @@ const Joy376 = {
   // the story's own picture, the one its card wears on the door (v369); the drawn pattern only where it has none
   cov(st, cls){ const c = Door369.cls(Door369.pick(st, "")); return `<span class="${cls}${c}" data-lvlc="${Math.min(4, Math.max(1, st.level || 1))}"${c ? "" : ` style="background-image:url('${coverArt(st)}')"`} aria-hidden="true"></span>`; },
   // a picture's fixed place (v377-ART's Scene377): nothing at all where there is no picture to show
+  pic0(name, o){ try { return typeof Scene377 !== "undefined" && Scene377.img ? Scene377.img(name, o) || "" : ""; } catch (e) { return ""; } },
   pic(name, o){ let h = ""; try { h = typeof Scene377 !== "undefined" && Scene377.img ? Scene377.img(name, Object.assign({ w: 120, h: 120, alt: "" }, o)) : ""; } catch (e) {} return h ? `<span class="pic378">${h}</span>` : ""; },
   // numbers that arrive: under half a second, only where motion is on
   count(els){ if (!Fx376.get().fx || !matchMedia("(prefers-reduced-motion: no-preference)").matches) return; const xs = [...els].map(e => [e, +e.textContent]).filter(x => x[1] > 1 && x[1] < 1e5), t0 = performance.now(); if (!xs.length) return;
@@ -59514,6 +59530,54 @@ Object.assign(L.en, { pl378N: "Question {n}, ten at most", pl378Skip: "Skip", pl
   pl378First: "Your first story", pl378Miss: "The ones to learn", pl378Read: "Start reading", pl378Take: "Take Level {l}", pl378Other: "Choose myself" });
 Object.assign(L.tr, { pl378N: "Soru {n}, en çok on", pl378Skip: "Geç", pl378Dk: "Bilmiyorum", pl378Word: "İşaretli kelime ne demek?", pl378Role: "İşaretli kelime bu cümlede nedir?", pl378End: "{l}. seviyeden başla", pl378Got: "{n} sorunun {k} tanesini bildin. Bu seviyede okuduğunu takip edersin, her metinde de yeni bir şey bulursun.", pl378None: "Şu an soru sorulamadı; seviyen olduğu gibi kalıyor.",
   pl378First: "İlk hikâyen", pl378Miss: "Öğrenilecekler", pl378Read: "Okumaya başla", pl378Take: "{l}. seviyeyi al", pl378Other: "Kendim seçeyim" });
+// «Rihle», the journey in search of knowledge: the six levels as six cities of the Arabic sciences on one road. It says where the learner stands, how much
+// of each level's shelf has been read, and ONE next step. Behind = a level below the learner's own; the check mark means one thing, that the whole shelf there is read; nothing is locked, lost or counted down. The pictures
+// are Scene377's; without them the same road is drawn here, and nothing moves either way.
+const Rihle378 = {
+  AT: [{ ar: "الْبَصْرَةُ", en: "Basra", tr: "Basra" }, { ar: "الْكُوفَةُ", en: "Kūfa", tr: "Kûfe" }, { ar: "بَغْدَادُ", en: "Baghdad", tr: "Bağdat" }, { ar: "دِمَشْقُ", en: "Damascus", tr: "Şam" }, { ar: "الْقَاهِرَةُ", en: "Cairo", tr: "Kahire" }, { ar: "إِسْتَانْبُولُ", en: "Istanbul", tr: "İstanbul" }],
+  my(){ return Math.min(6, Math.max(1, state.myLevel || 1)); },
+  shelf(lv){ const xs = STORIES.filter(s => s.level === lv); return { n: xs.length, r: xs.filter(s => Next378.done(s)).length }; },
+  name(lv){ return this.AT[lv - 1][state.uiLang === "tr" ? "tr" : "en"]; },
+  // the one next step: the level after, where fourteen days of answers say so (v344's own measure); else the story in hand; else the next one here
+  next(){ const my = this.my(), U = ui(), L = LevelEv344, x = my < 6 ? L.byLevel()[my + 1] : null; if (x && x.n >= L.MIN_N && x.c / x.n >= L.MIN_P) return { k: "up", lv: my + 1, t: U.rh378Up.replace("{c}", this.name(my + 1)), d: U.jy376LOk.replace("{n}", x.n).replace("{l}", my + 1).replace("{p}", Math.round(100 * x.c / x.n)) };
+    const l = lessonStory(); if (!l) return null; const v = l.cont ? null : Next378.share(l.st), s = storyStats(l.st); return { k: "read", st: l.st, cont: l.cont, t: l.cont ? U.rh378Cont : U.rh378Read, d: `<bdi lang="ar" dir="rtl">${l.st.title.ar}</bdi> <bdi>${l.cont ? s.read + "/" + s.total : v === null ? "" : "· " + U.kn378.replace("{p}", v)}</bdi>` }; },
+  go(x){ if (!x) return; if (x.k === "up") { setMyLevel(x.lv); openRihle378(); return; } closeSheet(); openStory(x.st, x.cont); },
+  road(lv, from, to){ const a = lv % 2 ? 112 : 278, b = lv % 2 ? 250 : 140; return `<svg class="rh-road" viewBox="0 0 390 260" preserveAspectRatio="none" aria-hidden="true">${lv > 1 ? `<path class="${from ? "on" : ""}" d="M195 0C195 60 ${a} 90 ${a} 176"/>` : ""}${lv < 6 ? `<path class="${to ? "on" : ""}" d="M${a} 176C${a} 252 195 212 195 260"/>` : ""}</svg>`; },
+  tile(lv, link){ const U = ui(), my = this.my(), s = this.shelf(lv), P = this.AT[lv - 1], st = lv < my ? "past" : lv === my ? "here" : "", img = Joy376.pic0("rihle-" + lv, { w: 390, h: 260, alt: "" }), lbl = `${this.name(lv)}, ${U.level} ${lv} ${levelLabel(levelNameOf(lv))}. ${U.rh378N.replace("{r}", s.r).replace("{n}", s.n)}. ${lv < my ? U.rh378Past : lv === my ? U.rh378Here : U.rh378Ahead}`;
+    return `<button type="button" class="rh-st ${st}${img ? "" : " bare"}${lv % 2 ? "" : " even"}" data-lv="${lv}" ${link || "data-rh"}="${lv}" aria-label="${escapeAttr(lbl)}"${lv === my ? ' aria-current="step"' : ""}>${img || this.road(lv, lv <= my, lv < my)}
+      <span class="rh-mark">${s.n && s.r === s.n ? IconSet.svg("check", true) : lv}</span><span class="rh-pl"><b><span>${this.name(lv)}</span> <span lang="ar" dir="rtl">${P.ar}</span></b><small>${U.level} ${lv} · ${U.rh378N.replace("{r}", s.r).replace("{n}", s.n)}</small></span></button>`; },
+  html(){ const U = ui(), my = this.my(), x = this.next();
+    return `<section class="rihle-p378" aria-labelledby="rh378T"><h3 id="rh378T" tabindex="-1">${U.rh378T}</h3><p class="rh-in"><b>${U.rh378At.replace("{c}", this.name(my))}</b> ${U["rh378C" + my]}</p>
+      <div class="rihle378">${[1, 2, 3, 4, 5, 6].map(l => this.tile(l)).join("")}</div>
+      ${x ? `<div class="end-foot376 rh-foot"><span class="rh-nx"><small>${U.rh378Next}</small><span>${x.d}</span></span><button class="btn primary" id="rh378Go">${x.t}</button></div>` : ""}</section>`; },
+  // the progress page's own piece of the road: where the learner stands, one tap from the whole of it
+  card(){ return `<div class="pg-sec rh-card" id="pgRihle378"><div class="ps-h">${ui().rh378T}<span>${ui().rh378Six}</span></div><div class="rihle378">${this.tile(this.my(), "data-rh-open")}</div></div>`; },
+  bind(){ const b = sheetInner.querySelector("[data-rh-open]"); if (b) b.addEventListener("click", () => openRihle378()); },
+};
+function openRihle378(){ if (bodyGate341(() => openRihle378())) return; const x = Rihle378.next(); sheetInner.classList.toggle("fx376", Fx376.get().fx); sheetInner.innerHTML = Rihle378.html();
+  sheetInner.querySelectorAll("[data-rh]").forEach(b => b.addEventListener("click", () => { closeSheet(); if (CUR) renderLibrary(); Door368.seeAll("lv", +b.dataset.rh); }));
+  const g = document.getElementById("rh378Go"); if (g) g.addEventListener("click", () => Rihle378.go(x)); showSheet(); sheet.scrollTop = 0;
+  const h = sheetInner.querySelector(".rh-st.here"), f = sheetInner.querySelector(".rh-foot"); if (h) sheet.scrollTop = Math.max(0, h.offsetTop + h.offsetHeight / 2 - (sheet.clientHeight - (f ? f.offsetHeight : 0)) / 2); try { document.getElementById("rh378T").focus({ preventScroll: true }); } catch (e) {} }
+// Seven days, in what was learned and in nothing else: the stories finished, the words that held, the rules answered right. No comparison with another
+// week, no days missed. Words are read off the deck's own memory state; stories and rules are noted from today on (qissa-week378, five weeks at most).
+const Week378 = {
+  KEY: "qissa-week378",
+  log(){ try { const a = JSON.parse(localStorage.getItem(this.KEY) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } },
+  note(k, id){ const d = todayKey(), a = this.log(), old = a.find(e => e[0] === d && e[1] === k && e[2] === id); if (old) old[3] = (old[3] || 1) + 1; else a.push([d, k, id, 1]); const from = dayShift344(d, -34); let b = a.filter(e => e[0] >= from); if (b.length > 600) b = b.slice(-600); try { localStorage.setItem(this.KEY, JSON.stringify(b)); } catch (e) {} },
+  sum(){ const from = dayShift344(todayKey(), -6), rs = new Map(), sts = []; for (const [d, k, id, n] of this.log()) { if (d < from) continue; if (k === "s") { const st = STORIES.find(s => s.id === id); if (st && !sts.includes(st)) sts.push(st); } else if (k === "r") rs.set(id, (rs.get(id) || 0) + (n || 1)); }
+    const t0 = new Date(from + "T00:00:00").getTime(), ws = state.deck.filter(c => c.type === "word" && c.srs && c.srs.reps > 0 && c.srs.seen >= t0).sort((a, b) => b.srs.seen - a.srs.seen); return { sts, ws, rs: [...rs].filter(x => x[1] >= 2).sort((a, b) => b[1] - a[1]) }; },
+  html(){ const U = ui(), s = this.sum(), W = 8, li = (h, c) => `<li><span class="e-a" lang="ar" dir="rtl">${h}</span> <span class="e-c">${c}</span></li>`;
+    const part = (n, one, body) => n ? `<h5>${one.replace("{n}", n)}</h5><ul>${body}</ul>` : "";
+    const body = part(s.sts.length, U.wk378S, s.sts.map(st => li(st.title.ar, escapeAttr(T(st.title)))).join("")) + part(s.ws.length, U.wk378W, s.ws.slice(0, W).map(c => li(escapeAttr(c.lemma || c.bare || ""), escapeAttr(String(T(c.gloss || {}) || "").split(/[;(]/)[0]))).join("") + (s.ws.length > W ? `<li class="wk-more">${U.wk378More.replace("{n}", s.ws.length - W)}</li>` : "")) +
+      part(s.rs.length, U.wk378R, s.rs.slice(0, 6).map(([k, n]) => { const nm = Joy376.short(k.slice(k.indexOf("|") + 1)); return `<li>${Joy376.wrap(nm)} <span class="e-c">${U.wk378X.replace("{n}", n)}</span></li>`; }).join(""));
+    return `<div class="pg-sec wk378" id="pgWeek378"><div class="ps-h">${U.wk378T}<span>${U.wk378D}</span></div>${body || `<p class="wk-none">${U.wk378None}</p>`}</div>`; },
+};
+Object.assign(L.en, { rh378T: "Rihla, the journey for knowledge", rh378Six: "six cities", rh378At: "You are in {c}.", rh378Here: "You are here", rh378Past: "Behind you", rh378Ahead: "Ahead", rh378N: "{r}/{n} stories read", rh378Next: "Next step", rh378Read: "Read", rh378Cont: "Continue", rh378Up: "On to {c}",
+  rh378C1: "One of the two great schools of grammar began here.", rh378C2: "The other great school of grammar began here.", rh378C3: "Here the scholars of Basra and Kūfa met and argued.", rh378C4: "Ibn Mālik, who wrote the Alfiyya, taught here.", rh378C5: "Ibn Hishām, who wrote Qaṭr al-nadā, lived and taught here.", rh378C6: "In its madrasas the course ran from al-Amthila to Iẓhār.",
+  wk378T: "What you learned", wk378D: "last 7 days", wk378S: "Stories finished: {n}", wk378W: "Words you knew when asked: {n}", wk378R: "Rules you answered right: {n}", wk378X: "{n} times", wk378More: "and {n} more in your deck", wk378None: "The stories you finish, the words you know and the rules you answer right will gather here." });
+Object.assign(L.tr, { rh378T: "Rihle, ilim yolculuğu", rh378Six: "altı şehir", rh378At: "Şu an {c} durağındasın.", rh378Here: "Buradasın", rh378Past: "Arkanda", rh378Ahead: "İleride", rh378N: "{r}/{n} hikâye okundu", rh378Next: "Sıradaki adım", rh378Read: "Oku", rh378Cont: "Devam et", rh378Up: "{c} durağına geç",
+  rh378C1: "Nahvin iki büyük mektebinden biri burada doğdu.", rh378C2: "Nahvin öteki büyük mektebi burada doğdu.", rh378C3: "Basra ve Kûfe âlimleri burada buluşup tartıştı.", rh378C4: "Elfiyye'nin sahibi İbn Mâlik burada ders verdi.", rh378C5: "Katru'n-nedâ'nın sahibi İbn Hişâm burada yaşadı ve ders verdi.", rh378C6: "Medreselerinde Emsile'den İzhâr'a sıra kitapları okundu.",
+  wk378T: "Öğrendiklerin", wk378D: "son 7 gün", wk378S: "Bitirdiğin hikâyeler: {n}", wk378W: "Sorulunca bildiğin kelimeler: {n}", wk378R: "Doğru cevapladığın kaideler: {n}", wk378X: "{n} kez", wk378More: "ve destende {n} kelime daha", wk378None: "Bitirdiğin hikâyeler, bildiğin kelimeler ve doğru cevapladığın kaideler burada toplanacak." });
 // The day's three goals. The first comes from the learner's OWN answers: the games whose options are a closed set of rules keep the last
 // eight answers for each rule (this device only), and the rule that slips most is the day's rule. Then an unbroken run (accuracy: no clock),
 // and a chapter read. A goal left undone is simply gone tomorrow; nothing is lost, nothing is counted against anyone.
