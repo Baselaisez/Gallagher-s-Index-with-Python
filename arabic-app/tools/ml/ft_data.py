@@ -78,6 +78,7 @@ END_CLASSES = ["a", "u", "i", "an", "un", "in", "o", "-"]
 ROLES = ["mubtada", "khabar", "fail", "naib", "maful", "mutlaq", "lah", "maah", "zarf", "ismKana", "khabarKana", "ismInna", "khabarInna",
          "mudafIlayh", "majrur", "nat", "atf", "badal", "hal", "tamyiz", "tawkid", "munada", "mustathna", "noun", "verb", "particle"]
 CASES = ["marfu", "mansub", "majrur", "majzum", "mabni", "mabni:marfu", "mabni:mansub", "mabni:majrur", "mabni:majzum"]
+OWNER_CASE = {"mabni:-": "mabni"}   # (v380) the owner's «built, and no seat at all» (mahalsiz): the gold keeps it — the scorer judges by it —, the model's class for it is «mabni»
 DIAC = ["-", "a", "u", "i", "o", "an", "un", "in", "S", "Sa", "Su", "Si", "San", "Sun", "Sin", "e", "ae", "Sae"]
 _DMAP = {frozenset(): "-", frozenset([C.FA]): "a", frozenset([C.DA]): "u", frozenset([C.KA]): "i", frozenset([C.SU]): "o", frozenset([C.FN]): "an",
          frozenset([C.DN]): "un", frozenset([C.KN]): "in", frozenset([C.SH]): "S", frozenset([C.SH, C.FA]): "Sa", frozenset([C.SH, C.DA]): "Su",
@@ -175,6 +176,12 @@ def plug_rows(meta, recs, hosts, stats):
         stats["words"] += len(ws); stats["ending labels"] += sum(1 for e in en if e); stats["role labels"] += sum(1 for e in ro if e); stats["case labels"] += sum(1 for e in ca if e)
         out.append({"id": "%s:%s" % (meta["source"], r.get("id")), "group": r.get("group") or "", "genre": r.get("genre") or "", "words": ws, "vow": vs, "end": en, "role": ro, "case": ca, "implicit": imp})
     return out
+
+
+def owner_case(v, source, guard):
+    """a case value of the owner's gold → the class the model learns (OWNER_CASE, for training only; counted)"""
+    if v in OWNER_CASE: guard["%s: case «%s» taught as «%s»" % (source, v, OWNER_CASE[v])] += 1; return OWNER_CASE[v]
+    return v or None
 
 
 def grams(words, n=6):
@@ -447,7 +454,7 @@ def cmd_build(A):
             # does NOT write must not become the label «-» (no mark) just because its last letter is ا و ي ى; a mark it does write stays a label
             if en[i] == "-" and (x.get("status") or {}).get("vowelled") == "typed by the owner" and T.wcode(clean(vs[i])) < 2:
                 en[i] = None; guard[source + ": «no mark» not taken from a half-vowelled typed word"] += 1
-        return dict(row(r["id"], source, split, r["id"].split("-")[0], ws, vs, [lab(x, "role") or None for x in X], [lab(x, "case") or None for x in X], end=en), text=r["text"])
+        return dict(row(r["id"], source, split, r["id"].split("-")[0], ws, vs, [lab(x, "role") or None for x in X], [owner_case(lab(x, "case"), source, guard) for x in X], end=en), text=r["text"])
     take([owner_row(r, "owner", "train") for r in R if r.get("split") == "train" and r["id"] not in devids], "owner", W, own_of=lambda r: r["id"])
     # ── TRAIN · (v372-DATA) the classical iʿrāb corpora: partial ROLE labels (a word the books do not speak of is masked)
     iq, ih = I372.train_rows(row, clean, bare, C.MARK)
