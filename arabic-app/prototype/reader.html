@@ -13453,7 +13453,9 @@ class RootFinder {
     if (this._index) return this._index;
     this._index = [];
     const seen = new Map();   // the lexeme, and how many stories recite it (v378-FIX)
+    const gl378 = this.gloss378 ? new Map() : null;
     STORIES.forEach(st => Object.entries(st.morph || {}).forEach(([lex, m]) => {
+      if (gl378) this.countGloss378(gl378, lex, st.glossary[lex]);
       if (seen.has(lex)) { seen.set(lex, seen.get(lex) + 1); return; }
       seen.set(lex, 1);
       const e = st.glossary[lex];
@@ -13464,15 +13466,17 @@ class RootFinder {
       this._index.push({ lex, m, root: e.root, lemma: e.lemma, form: form129,
                          bab: m.bab || null, gloss: e.gloss });
     }));
+    if (gl378) for (const x of this._index) x.gloss = this.topGloss378(gl378, x.lex, x.lemma) || x.gloss;
+    this._st378 = { idx: this._index, n: seen };
     if (this.sense378) this.order378(this._index, seen);
     return this._index;
   }
   /* (v378-FIX) TWO SENSES OF ONE VERB. «عَادَ» is «to return» in sixteen stories and «to visit the sick» in six; the shelf's order is the alphabet's, so one new
      tale at its head gave every «عاد» the rarer sense (and with it an object: «عَادَ الْمُدَّعِيَ»). The entries of one lemma, root and form stand in the order of how
-     many stories recite them; equals keep their order, and every other entry keeps its place. `sense378 = false` before the index is built gives the older order. */
+     many stories recite them; of equals the plain name stands before the one made from it (ada, ada-visit), the others keep their order, and every other entry keeps its place. `sense378 = false` before the index is built gives the older order. */
   static sense378 = true;
   static order378(idx, stories){ const at = new Map(); idx.forEach((x, i) => { const k = x.lemma + "|" + x.root + "|" + x.form, a = at.get(k); if (a) a.push(i); else at.set(k, [i]); });
-    for (const a of at.values()) { if (a.length < 2) continue; const e = a.map(i => idx[i]).sort((p, q) => stories.get(q.lex) - stories.get(p.lex)); a.forEach((i, j) => { idx[i] = e[j]; }); } }
+    for (const a of at.values()) { if (a.length < 2) continue; const e = a.map(i => idx[i]).sort((p, q) => stories.get(q.lex) - stories.get(p.lex) || (this.plain378(p.lex, q.lex) ? -1 : this.plain378(q.lex, p.lex) ? 1 : 0)); a.forEach((i, j) => { idx[i] = e[j]; }); } }
   /* (v375-WEB) the index's entries of one lemma, in the index's order: twenty-odd rules asked the whole index for the first one (3,000 entries, 150 times a
      sentence). by375 "nfc": the lemma in NFC; "mazi": the first cell of the past in NFC. Built once an index */
   static _by375 = null;
@@ -13512,6 +13516,14 @@ class RootFinder {
     this._bareIdx = P.M; this._bareIdxFor = idx; this._bareIdxPart148 = null;
     return true;
   }
+  /* (v378-FIX) one lexeme, several glosses: thirty-eight stories write «to make, set» for جَعَلَ and four «to begin», and the reader was shown the gloss of the first story by name. The
+     gloss most stories write is the lexeme's; on equal counts the first one. `gloss378 = false` before the indexes are built: the older one */
+  static gloss378 = true;
+  static countGloss378(G, lex, e){ if (!e || !e.gloss) return; const k = lex + "|" + e.lemma, t = e.gloss.en, g = G.get(k); if (!g) { G.set(k, [t, 1, e.gloss]); return; }
+    for (let i = 0; i < g.length; i += 3) if (g[i] === t) { g[i + 1]++; return; } g.push(t, 1, e.gloss); }
+  static topGloss378(G, lex, lemma){ const g = G.get(lex + "|" + lemma); if (!g) return null; let b = 0; for (let i = 3; i < g.length; i += 3) if (g[i + 1] > g[b + 1]) b = i; return g[b + 2]; }
+  static cells378 = true;
+  static _st378 = null;
   static walkCandidates(word, idx){
     const M = this.bareIndex();
     const w0 = String(word || "").normalize("NFC"), w1 = w0.replace(/^[وف][ً-ٰ]*(?=[^ً-ٰ])/, "");
@@ -13521,7 +13533,15 @@ class RootFinder {
     keys.add(stripAr(w0).replace(/[^ء-يٱ]/g, "")); keys.add(stripAr(w1).replace(/[^ء-يٱ]/g, ""));
     const seen = new Set(), pos = [];
     for (const k of keys) { const a = k && M.get(k); if (a) for (const i of a) if (!seen.has(i)) { seen.add(i); pos.push(i); } }
+    /* (v378-FIX) typed with no mark, a word may be a cell of several VERBS: «يدعون» is دَعَا's يَدْعُونَ (in 38 stories) and وَدَعَ's يَدَعُونَ (in one). The verb most stories
+       recite is asked first, not the one whose story stands first in the alphabet; a word that writes a mark keeps the index's order, and its marks choose. It takes the word only with a cell as plain as the first one's: a
+       past verb («أَدْخَلَ» against «أَدْخُلُ»), then a present in its full form, then a shortened or a dual one («ندم» is not دَامَ's نَدُمْ). `cells378 = false`: the older order */
     pos.sort((a, b) => a - b);
+    const N = this.cells378 && this._st378 && this._st378.idx === idx && !/[\u064B-\u0652\u0670]/.test(w0) ? this._st378.n : null;
+    if (N && pos.length > 1) { const B = f => stripAr(String(f || "")).replace(/[^ء-يٱ]/g, ""), full = (a, q) => Array.isArray(a) && a.some((f, i) => ![1, 4, 7, 10].includes(i) && f && q.has(B(f)));
+      const own = new Set([stripAr(w0).replace(/[^ء-يٱ]/g, ""), stripAr(w1).replace(/[^ء-يٱ]/g, "")]), rank = i => full(idx[i].m.mazi, own) ? 0 : full(idx[i].m.mudari, own) ? 1 : 2;
+      let top = pos[0], n = N.get(idx[top].lex), rk = -1; for (const i of pos) if (N.get(idx[i].lex) > n && rank(i) <= (rk < 0 ? (rk = rank(pos[0])) : rk)) { top = i; n = N.get(idx[i].lex); }
+      if (top !== pos[0]) { pos.splice(pos.indexOf(top), 1); pos.unshift(top); } }
     return pos.map(i => idx[i]);
   }
   /* (wave 168) the māḍī cell a written word shares its letters and inner vowels with, refused only because the built
@@ -13711,12 +13731,14 @@ class RootFinder {
     const weak = new Set();
     /* (v373-INT) how often the glossaries hold a spelling as a NAME and as a common noun: the first package walked no longer decides alone (below) */
     const held373 = new Map();
+    const gl378 = this.gloss378 ? new Map() : null, of378 = [];
+    const use378 = this.noun378 ? new Map() : null;   /* (v378-FIX) key → its lemmas, each { l, n: stories, last, lex: its senses [stories, first record, lexeme] } */
     const put = (k, v, isWeak) => { const b = stripAr(k || "").replace(/[^ء-ي]/g, "");
-      if (!b) return;
+      if (!b) return "";
       if (!isWeak) { const hk = b + "|" + String(v.lemma || "").normalize("NFC"), hc = held373.get(hk) || [0, 0]; hc[v.pos === "propn" ? 0 : 1]++; held373.set(hk, hc); }
       if (!m.has(b) || (weak.has(b) && !isWeak)) { const old = m.get(b); if (old && old !== v) v.alts = (old.alts || []).concat([old]); m.set(b, v); if (isWeak) weak.add(b); else weak.delete(b); }
       else if (!weak.has(b)) { const old = m.get(b); if (old && old !== v && String(old.lemma || "").normalize("NFC") === String(v.lemma || "").normalize("NFC") && (old.pos === "propn") !== (v.pos === "propn") && !old.twin337) old.twin337 = v;   /* (v337) one spelling, a NAME and a common noun (قَتَادَة the poet, قَتَادَة the thorn tree): the second is kept as a twin for the written ending to choose */
-        if (old && old !== v && String(old.lemma || "").normalize("NFC") !== String(v.lemma || "").normalize("NFC") && !(old.alts || []).includes(v)) old.alts = (old.alts || []).concat([v]); } };   /* (wave 54idx) جَارٍ (الْجَارِي) beside جَارّ: the weak homograph stays reachable whatever the walk order */   /* (wave 27j) قَسَم beside قِسْم: a refused homograph stays reachable as an alternate */   // (wave 20r) جَارٍ beside جَار: the manqus stays reachable
+        if (old && old !== v && String(old.lemma || "").normalize("NFC") !== String(v.lemma || "").normalize("NFC") && !(old.alts || []).includes(v)) old.alts = (old.alts || []).concat([v]); } return b; };   /* (wave 54idx) جَارٍ (الْجَارِي) beside جَارّ: the weak homograph stays reachable whatever the walk order */   /* (wave 27j) قَسَم beside قِسْم: a refused homograph stays reachable as an alternate */   // (wave 20r) جَارٍ beside جَار: the manqus stays reachable
     for (const st of (typeof STORIES === "undefined" ? [] : STORIES)) {
       const gl = st.glossary || {};
       Object.keys(gl).forEach(lex => {
@@ -13732,6 +13754,7 @@ class RootFinder {
         const verbal = /masdar|ism fa'il|ism maf'ul|ism-i fâil|ism-i mef'ûl/i.test(gtxt);
         const rec = { lemma: e.lemma, gloss: e.gloss, root: e.root, pos: e.pos,
                       verbal, via: "corpus" };
+        if (gl378) { this.countGloss378(gl378, lex, e); of378.push(lex, rec); }
         // a lemma may carry its definite twin in brackets — «خَالٍ (الْخَالِي)»,
         // «مُسْتَغْنٍ (الْمُسْتَغْنِي)» — and keyed WHOLE the entry answered
         // nobody: index the head word, and the bracketed variant only when
@@ -13744,14 +13767,15 @@ class RootFinder {
         if (!nounish) put(e.lemma, rec);
         else {
           const bracketed = parts.length > 1;
-          put(parts[0] || e.lemma, rec, bracketed);
+          const b378 = put(parts[0] || e.lemma, rec, bracketed);
+          if (use378 && !bracketed && e.pos !== "propn") this.held378(use378, b378, lex, rec, st);
           const hb = stripAr(parts[0] || "").replace(/[^ء-ي]/g, "");
           parts.slice(1).forEach(v => {
             const vb = stripAr(v).replace(/[^ء-ي]/g, "");
             if (/^ال/.test(vb) && hb.length >= 2 && vb.slice(2).startsWith(hb.slice(0, 2))) put(v, rec, true);
           });
         }
-        if (e.plural) String(e.plural).split(/[\/،,]/).forEach(pl => put(pl.trim(), { ...rec, viaPlural: true, plural: pl.trim() }, true)   /* (wave 23b) */);
+        if (e.plural) String(e.plural).split(/[\/،,]/).forEach(pl => { const rp = { ...rec, viaPlural: true, plural: pl.trim() }; if (gl378) of378.push(lex, rp); put(pl.trim(), rp, true); }   /* (wave 23b) */);
       });
       yield;
     }
@@ -13760,6 +13784,8 @@ class RootFinder {
        is its twin. Python twin: NounLexicon.majority373. Switch RootFinder.offMaj373 (before the index is built) */
     if (!this.offMaj373) for (const [b, v] of m) { const t = v.twin337; if (!t || v.pos !== "propn" || !t.verbal) continue; const hc = held373.get(b + "|" + String(v.lemma || "").normalize("NFC")) || [0, 0];
       if (hc[1] > hc[0]) { t.twin337 = v; t.alts = v.alts; delete v.twin337; delete v.alts; m.set(b, t); } }
+    if (use378) this.orderNouns378(m, weak, use378);
+    for (let i = 0; i < of378.length; i += 2) of378[i + 1].gloss = this.topGloss378(gl378, of378[i], of378[i + 1].lemma) || of378[i + 1].gloss;
     // a plural is a WEAK key: أُسُود (the lions) and أَسْوَد (black) bare to the
     // same letters, and the first entry walked was taking the word — so a
     // lemma anywhere in the corpus wins the key over any entry's plural
@@ -13769,6 +13795,22 @@ class RootFinder {
     this._nouns = m;
     return m;
   }
+  /* (v378-FIX) TWO SENSES OF ONE NOUN. The key went to the first story of the alphabet: one tale with a well-digger, and every «حافر» was a digger (and lost its plural
+     حَوَافِر, for a man of that pattern takes none), «عالم» was the world though three times as many stories speak of the scholar. As for the verbs (order378): the sense
+     most stories recite holds the key; on equal counts the sense with the plain name (hafir before hafir-digger), then the older holder. Common nouns and adjectives only: a name, a particle, a plural's or a bracketed
+     (weak) key is left as it was, and so are two spellings of one word (حِينَ / حِين); the word that yields stays the first alternate. Python twin: NounLexicon.order378. `noun378 = false` before the index is built */
+  static noun378 = true;
+  static held378(U, b, lex, rec, st){ if (!b) return; const l = rec.lemma; let K = U.get(b); if (!K) { U.set(b, [{ l, n: 1, last: st, lex: [[1, rec, lex]] }]); return; }
+    let L = null; for (const q of K) if (q.l === l) { L = q; break; } if (!L) { K.push({ l, n: 1, last: st, lex: [[1, rec, lex]] }); return; }
+    if (L.last !== st) { L.n++; L.last = st; } for (const x of L.lex) if (x[2] === lex) { x[0]++; return; } L.lex.push([1, rec, lex]); }
+  /* on equal counts of stories: a lexeme's name with a second part (hafir-digger) was given because the plain one (hafir) was taken — the plain one is the older sense */
+  static plain378(a, b){ return b.startsWith(a + "-"); }
+  static orderNouns378(m, weak, U){ const N = x => String(x || "").normalize("NFC"), C = x => N(x).replace(/[\u064E-\u0650\u0652]$/, "");
+    for (const [b, K] of U) { if (K.length < 2 && K[0].lex.length < 2) continue; const v = m.get(b); if (!v || weak.has(b) || v.pos === "propn") continue;
+      const F = K.find(q => q.l === v.lemma); if (!F) continue; let L = F; for (const q of K) if (q.n > L.n && C(q.l) !== C(F.l)) L = q;
+      let x = null; for (const q of L.lex) if (!x || q[0] > x[0] || q[0] === x[0] && this.plain378(q[2], x[2])) x = q; const t = x[1]; if (L === F && F.lex[0] === x) continue;
+      if (L === F) { t.alts = v.alts; t.twin337 = v.twin337; if (!t.twin337) delete t.twin337; if (!t.alts) delete t.alts; } else t.alts = [v].concat((v.alts || []).filter(a => a !== t && N(a.lemma) !== N(L.l)));
+      delete v.alts; m.set(b, t); } }
   static _nfcMemo136 = new Map();
   static _nfcMemoFor136 = null;
   static nounFromCorpus(word){   /* (wave 136) memoised per written word — the answer depends on the index and the word alone */
@@ -13778,6 +13820,7 @@ class RootFinder {
     const hit = this._nfcMemo136.get(key);
     if (hit !== undefined) return hit && hit.fresh ? { ...hit.val } : (hit ? hit.val : hit);
     let r = this._nounFromCorpus0(word);
+    if (r && this.noun378 && r.alts && !r.viaPlural && /^[وفبك]?ال/.test(stripAr(key)) && String(r.lemma || "").normalize("NFC") === "مِثْل") r = r.alts.find(a => String(a.lemma || "").normalize("NFC") === "مَثَل") || r;   /* (v378-FIX) «الْمَثَلُ» is the proverb: مِثْل stays annexed and takes no article (al-Mufaṣṣal p. 116: «غير ومثل وشبه» are sunk in vagueness and stay annexed) */
     /* (wave 193) the written vowels choose among look-alikes that share no index key (بِنُونِ، فَبِذٰلِكَ، مُشَابِهَةٌ، ثَمَّ) */
     if (r && !r.viaPlural && !r.viaDual) { try { const r193 = this._vowelAlt193(word, r); if (r193) r = r193; } catch (e) {} }
     /* (v362) a whole-word look-alike that the word's own INNER vowels contradict is another word: «مَالُكَ» (مَالٌ + كَ, the lām with its ḍamma) is not the
@@ -31487,7 +31530,10 @@ class LazimEngine {
     return o;
   }
   /* mutaʿaddī: the text seated a direct object after the verb, and at least twice as often as it seated a noun doer there */
-  static transitive(lemma, ex){ const o = this.of(lemma, ex); return o.obj >= 1 && o.obj >= 2 * o.doer; }
+  static transitive(lemma, ex){ const o = this.of(lemma, ex), b = this.both378 ? o.both || 0 : 0; return o.obj >= 1 && o.obj >= 2 * o.doer || o.obj + b >= 2 && o.obj + b >= 2 * (o.doer - b); }
+  /* (v378-FIX) «سَأَلَ الرَّجُلُ الْإِمَامَ»: the object behind the noun doer is as good a witness as one that stands next to the verb. Counted as a doer row it spoke AGAINST the verb: a few new
+     tales with such lines, and سَأَلَ (36 object rows, 21 doer rows, 14 of them with an object) was no longer transitive, «سأل الطالب المعلم» had no object. One such row alone is not enough (اِشْتَمَلَ, فَكَّرَ). false: the older count */
+  static both378 = true;
   /* the verb the text gave an object at least once, and no oftener a noun doer — enough where the doer is already given */
   static takesObject(lemma, ex){ const o = this.of(lemma, ex); return o.obj >= 1 && o.obj >= o.doer; }
   /* (wave 165) where the doer is ALREADY given (carried from the sentence before), the question is only whether the text seats an object with this verb — after it, or after its noun doer (دَخَلَ مُوسَى الْمَدِينَةَ) — at least as often as it leaves the noun doer alone */
