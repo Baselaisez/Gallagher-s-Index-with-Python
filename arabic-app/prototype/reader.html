@@ -39160,6 +39160,14 @@ class MajazEngine {
      (c) a limb given to time, death, night, a virtue or a vice (يد الدهر, عين الشمس is a name and stays out).
      All three are POSSIBLE, never sure: a figure of speech is settled by who speaks and to whom. Off-switch: MajazEngine.WEIGH379 = false. */
   static WEIGH379 = true;
+  /* the books' own mursal examples that PAIRS lacked: [clue, word, how far apart at most, ʿalāqa, meanings]; the word is said only beside its clue. */
+  static MURSAL379 = [
+    [/^(تحرير|اعتاق|اعتق|حرر)$/, /^رقبة$/, 2, "juziyya", { en: "the neck", tr: "boyun" }, { en: "the whole person, the slave set free: a part named for the whole (al-Subkī 2:133)", tr: "insanın tamamı, âzat edilen köle: parça söylenmiş, bütün murat edilmiş (Sübkî 2:133)" }],
+    [/^(انزل|نزل)$/, /^رزق$/, 4, "musabbabiyya", { en: "the provision", tr: "rızık" }, { en: "the rain that brings it: the result named for its cause (al-Sakkākī, Miftāḥ p. 366)", tr: "onu getiren yağmur: netice söylenmiş, sebebi murat edilmiş (Sekkâkî, Miftâh s. 366)" }, /^سماء$/],
+    [/^(اكل|ياكل|ياكلون|تاكلون)$/, /^نارا?$/, 4, "musabbabiyya", { en: "fire", tr: "ateş" }, { en: "the wealth of orphans, which leads to it: the result named for its cause (al-Subkī 2:136)", tr: "ona götüren yetim malı: netice söylenmiş, sebebi murat edilmiş (Sübkî 2:136)" }, /^(بطون|طون|بطن)$/],
+    [/^استعذ$/, /^قرا$/, 3, "musabbabiyya", { en: "you have recited", tr: "okuduğunda" }, { en: "when you WISH to recite: the deed named for the wish that causes it; the proof is the fāʾ of «فاستعذ» (al-Sakkākī, Miftāḥ p. 366)", tr: "okumak İSTEDİĞİNDE: iş söylenmiş, ona sebep olan irâde murat edilmiş; delil «فاستعذ»deki fâ'dır (Sekkâkî, Miftâh s. 366)" }],
+    [/^ابعد$/, /^وجه$/, 2, "juziyya", { en: "the face", tr: "yüz" }, { en: "the whole person: a part named for the whole (Ibn al-Athīr, al-Mathal al-sāʾir 2:73)", tr: "kişinin tamamı: parça söylenmiş, bütün murat edilmiş (İbnü'l-Esîr, el-Meselü's-sâir 2:73)" }, /^الله$/],
+  ];
   static DEED379 = /^(رمى|خطب|كتب|تكلم|ضحك|ابتسم|تبسم|بسم|بكى|سلم|عانق|قبل|زار|كلم|اعطى|جاد|وهب|لبس|قاتل|طعن|غنى|نطق|وعد|قرا|درس|افتى|حارب|بارز|جادل|علم|سقى|مدح|صلى|حكم|نظم)$/;
   static MARK379 = /^(شاكي|شاكى|مقذف|باسم|باسمة|زائر|زائرة|ضاحك|ضاحكة|كاتب|خطيب|كريم|جواد|سخي|عالم|فصيح|راكب|لابس|رامي|رام|مسلح|متكلم|ناطق|عانق|كحيل)$/;
   static HALL379 = /^(حمام|مسجد|مدرسة|مجلس|منبر|سوق|درس|محراب|معركة|قلعة)$/;
@@ -39175,6 +39183,11 @@ class MajazEngine {
     const { rule, isNoun, isVerb, inTashbih } = c, H = w => String(w || "").replace(/[أإآ]/g, "ا"), W = i => (rows[i].w || "").normalize("NFC");
     const names = i => { const a = H(this.lemmaOf(rows[i])), b = H(this.core(W(i))), x = b.replace(/(هما|هم|هن|ها|ه|كم|ك|نا|ي)$/, ""); return [a, b, x, x.replace(/ت$/, "ة")]; }, is = (i, re) => !!rows[i] && names(i).some(n => re.test(n));
     const vl = i => { const a = H(this.bare(rows[i].lemma || "")), b = H(this.bare(W(i))).replace(/^[وف]/, ""); return [a, b.replace(/ت$/, ""), b.replace(/ت$/, "ى"), b.replace(/ا$/, "ى"), b]; }, isV = (i, re) => isVerb(rows[i]) && vl(i).some(n => re.test(n));
+    for (const [clue, word, far, alaqa, haqiqa, murad, also] of this.MURSAL379) rows.forEach((r, i) => {
+      const hit = (j, re) => !!rows[j] && (is(j, re) || vl(j).some(n => re.test(n))); if (!hit(i, word) || frames.some(f => f.word === i)) return;
+      for (let j = Math.max(0, i - far); j <= Math.min(rows.length - 1, i + far); j++) if (j !== i && (word.source === "^قرا$" ? j > i : j < i) && hit(j, clue) && (!also || rows.some((x, k) => k !== i && Math.abs(k - i) <= far && hit(k, also)))) {
+        for (let q = frames.length - 1; q >= 0; q--) if (!frames[q].received && (frames[q].word === j || (frames[q].qarina || []).includes(i))) frames.splice(q, 1);
+        frames.push({ word: i, kind: "mursal", alaqa, qarina: [j], sure: true, received: true, haqiqa, murad }); return; } });
     const beast = rows.some((r, j) => isV(j, /^(قال|سال|اجاب)$/));                        // the animals of a fable talk: a talking lion is the story's own
     /* العنقاء is certain only where it is SEEN (رأيت العنقاء); عنقا (a neck, a pace) is another word, and «by the ʿanqāʾ» may be the bird of the tale itself */
     for (let q = frames.length - 1; q >= 0; q--) { const f = frames[q]; if (f.kind !== "istiara" || !f.sure || !IstiaraEngine.NONEXISTENT.test(this.core(W(f.word))) && !IstiaraEngine.NONEXISTENT.test(this.lemmaOf(rows[f.word]))) continue;
