@@ -3823,7 +3823,7 @@ body:not(.lib-mode) header.app.has377::before { display: none; } header.app.has3
 .chapter-head > span:first-child { flex: none; white-space: nowrap; }   /* «Chapter 1» stays whole beside a long title */
 .ch-nav-row { scrollbar-width: none; } .ch-nav-row::-webkit-scrollbar { display: none; } .ch-pill[aria-current] { border-color: var(--accent); color: var(--accent); }
 /* a row that scrolls cuts what stands out of it: the finger's 44 px and the mark of a chapter that was read stay inside it */
-.ch-nav.ch-nav-row { padding-block: var(--s3); margin-block: 0 var(--s2); } .ch-nav-row .ch-pill { display: inline-flex; align-items: center; gap: .3em; }
+.ch-nav.ch-nav-row { padding-block: var(--s3); margin-block: 0 var(--s2); } .ch-nav-row + .chapter-head { margin-top: calc(1.6rem - var(--s3)); /* the row's foot is part of the gap: the first sentence stands where it stood */ } .ch-nav-row .ch-pill { display: inline-flex; align-items: center; gap: .3em; }
 .ch-nav-row .ch-pill[data-state="read"]::after, .ch-nav-row .ch-pill[data-state="qdone"]::after, .ch-nav-row .ch-pill[data-state="recalled"]::after { content: ""; }
 .ch-nav-row .ch-pill[data-state="read"]::before, .ch-nav-row .ch-pill[data-state="qdone"]::before { content: "\2713"; order: 1; } .ch-nav-row .ch-pill[data-state="recalled"]::before { content: "\2605"; order: 1; color: var(--ok); }
 @media (hover: hover) and (pointer: fine) { .ch-nav.ch-nav-row { scrollbar-width: thin; } .ch-nav-row::-webkit-scrollbar { display: block; height: 6px; } }
@@ -16248,11 +16248,14 @@ class MaEngine {
           const ZARF = /^(اليوم|الان|امس|غدا|ليلا|نهارا|صباحا|مساء|ابدا|جدا|عند|بعد|قبل|بين|مع|فوق|تحت|يوم|ليل[هة]|حين|وقت|هنا|هناك|قط|معا|تار[هة]|مر[هة])/;
           const lz = () => { try { const c = RootFinder.fromCorpus(vF), L = c && c.lemma ? LazimEngine.of(String(c.lemma)) : null; return !!L && L.n >= 2 && L.obj === 0; } catch (e) { return false; } };
           const open379 = i === 0 || joined4 || QAWL4.test(pB);
+          /* …but «مَا أَحْسَنَ زَيْدًا» is the wonder, and it too has its object and no written doer: a form «أَفْعَلَ» closed on its fatḥa (أَجْمَلَ, أَشَدَّ, أَحْلَى, أَكْرَمَكَ) with no word in rafʿ
+             behind it is left to the wonder's own rule; with its doer («مَا أَكْرَمَ زَيْدٌ عَمْرًا») it denies (al-Ājurrūmiyya's readers; Shudhūr's «فِعْلُ التَّعَجُّبِ») */
+          const AFAL = /^[أا]َ?(?:[ء-ي]ْ?[ء-ي]َ?[ء-ي](?:َ|َ?ّ|َّ)|[ء-ي]َ?[ء-ي](?:َّ|َّ)|[ء-ي]ْ?[ء-ي]َ?[ىا])(?:كَ|كِ|كُمْ|كُمَا|كُنَّ|نِي|نَا|هُمْ|هُمَا|هُنَّ)?$/, wonder380 = !neg && AFAL.test(vF) && !/^[أا]َ?[ء-ي]َ?ا/.test(vF);
           if ((open379 || neg) && strictV(v) && !RET.test(vF)) {
             let k = v + 1, n = 0; const pp = () => { while (k < W4 && n < 3) { if (FJ4.test(B4(k)) && !RET.test(F4(k))) { k++; n++; } else if (/^(في|من|على|عن|الى)$/.test(B4(k)) && k + 1 < W4 && /[ٍِ]$/.test(E4(k + 1))) { k += 2; n++; } else break; } };
             pp(); const doer = k < W4 && raf4(k) && !strictV(k) && !RET.test(F4(k)); if (doer) { k++; pp(); } const back = k < W4 && FJ4.test(B4(k)) && RET.test(F4(k));   /* «وَمَا يَصِحُّ الِاعْتِقَادُ عَلَيْهِ»: the pronoun after the doer may be the returning one */
             const obj = k < W4 && !part4(k) && !strictV(k) && !ZARF.test(B4(k)) && (/(ًا|ةً)$/.test(F4(k)) || (doer && /َ$/.test(F4(k).replace(/(هُمْ|كَ|كُمْ|نَا)$/, "")) && !/^[وف]/.test(B4(k))));
-            const whole = !back && ((doer && (obj || (!/[ًا]$/.test(F4(k)) && lz()))) || (!doer && obj && (k + 1 >= W4 || /^[وف]/.test(B4(k + 1)))));
+            const whole = !back && !(wonder380 && !doer) && ((doer && (obj || (!/[ًا]$/.test(F4(k)) && lz()))) || (!doer && obj && (k + 1 >= W4 || /^[وف]/.test(B4(k + 1)))));
             if (whole && neg && (!governed4 || (doer && lz()))) { top4("zarfiyya", "«لَمْ» follows with a clause already whole — no seat is empty for a pronoun returning to it: the ma of time, a letter, «as long as … not»", "ardından «لَمْ» ve tamamlanmış bir cümle geliyor — kendisine dönecek zamire yer yok: zaman mâsı, harftir, «… medikçe»", true); fired4 = true; }
             else if (whole && open379) { top4("nafiya", "it opens its clause, and the clause after it is whole — doer and object have their words, no seat is empty for a pronoun returning to it: the negation", "cümlesini açıyor ve ardındaki cümle tam — fâil ve mef'ûl yerinde, kendisine dönecek zamire yer yok: nefiy", true); fired4 = true; }
           }

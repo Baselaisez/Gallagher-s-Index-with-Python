@@ -27743,6 +27743,9 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     const r = await page.evaluate(() => { const bad = [], K = s => { const R = SentenceAnalyzer.analyze(s.normalize('NFC')), i = R.findIndex(x => /^[وف]?ما$/.test(stripAr(x.w))); const c = CaseEngine.claim(R, i); return c && c.k; };
       const L = ['وَمَا نَامَ يُوسُفُ', 'فَمَا بَكَتْ عَلَيْهِمُ السَّمَاءُ', 'آخِرُ وَقْتِهَا مَا لَمْ تَغْرُبِ الشَّمْسُ', 'لَا تَأْكُلُ مَا لَمْ تَغْرُبِ الشَّمْسُ'], N = ['عَلَّمَ الْإِنْسَانَ مَا لَمْ يَعْلَمْ', 'رَأَيْتُ مَا لَمْ يَرَ', 'أَكَلْتُ مَا طَبَخَتْ أُمِّي'];
       for (const s of L) if (K(s) !== 'harf') bad.push(s + ': ' + K(s)); for (const s of N) if (K(s) === 'harf') bad.push(s + ': ' + K(s));
+      /* «مَا أَحْسَنَ زَيْدًا» has its object too, and it is the wonder; with a doer written it denies */
+      const F = s => { const r = SentenceAnalyzer.analyze(s.normalize('NFC')).find(x => /^[وف]?ما$/.test(stripAr(x.w))); return (r.notes.map(n => n.en).filter(n => /مَا ا?ل/.test(n))[0] || ''); };
+      for (const s of ['مَا أَحْسَنَ زَيْدًا', 'وَمَا أَعْظَمَ دَارًا', 'مَا أَطْوَلَ لَيْلًا']) if (!/wonder/.test(F(s))) bad.push(s + ': ' + F(s)); for (const s of ['مَا أَكْرَمَ زَيْدٌ عَمْرًا', 'مَا أَكَلَ خُبْزًا', 'مَا أَرْسَلَ الْمَلِكُ رَسُولًا']) if (!/negating/.test(F(s))) bad.push(s + ': ' + F(s));
       MaEngine.off379 = true; if (K(L[3]) === 'harf') bad.push('the switch'); MaEngine.off379 = false; return bad; });
     if (r.length) throw new Error(r.join(' | '));
   });
