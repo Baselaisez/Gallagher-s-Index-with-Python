@@ -28,9 +28,9 @@ const DIST = path.resolve(__dirname, '..', 'dist');
 const newest = () => !fs.existsSync(DIST) ? null : fs.readdirSync(DIST).filter(f => /^qissa-web-v\d+$/.test(f)).sort((a, b) => +b.slice(11) - +a.slice(11))[0];
 let SITE = path.resolve(arg('--site', newest() ? path.join(DIST, newest()) : ''));
 if (!SITE || !fs.existsSync(path.join(SITE, 'reader.html'))) { console.error('no bundle: run python3 tools/web_release.py first'); process.exit(2); }
-const RULES = JSON.parse(fs.readFileSync(PLAIN + '.headers.json', 'utf8'));
 // --stored: the bundle in its stored form (v375-WEB, tools/stored_br.js) — a copy with <site>.b laid over it, as deploy_upload.sh leaves it on a host that passed the probe
 const STORED = process.argv.includes('--stored'), PLAIN = SITE; if (STORED) { if (!fs.existsSync(path.join(SITE + '.b', 'reader.html'))) { console.error('no ' + SITE + '.b'); process.exit(2); } SITE = fs.mkdtempSync(path.join(path.dirname(SITE), path.basename(SITE) + '-stored-')); for (const d of [PLAIN, PLAIN + '.b']) cp.execFileSync('cp', ['-a', d + '/.', SITE + '/']); process.on('exit', () => fs.rmSync(SITE, { recursive: true, force: true })); }
+const RULES = JSON.parse(fs.readFileSync(PLAIN + '.headers.json', 'utf8'));
 const isB = n => /\.b\.(js|bin)$/.test(n), zl = require('zlib'), rdf = f => isB(f) ? zl.brotliDecompressSync(fs.readFileSync(f)).toString('utf8') : fs.readFileSync(f, 'utf8'), wrf = (f, t) => fs.writeFileSync(f, isB(f) ? zl.brotliCompressSync(Buffer.from(t, 'utf8'), { params: { [zl.constants.BROTLI_PARAM_QUALITY]: 5 } }) : t);
 const BASE_ARG = arg('--base', null), SWITCH = arg('--switch', null);
 
