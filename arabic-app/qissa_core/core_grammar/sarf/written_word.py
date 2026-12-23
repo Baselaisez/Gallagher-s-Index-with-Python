@@ -276,22 +276,22 @@ def _group_alif_back(out: Spellings) -> Iterator[str]:
 RESPELLINGS: Tuple[Respelling, ...] = (
     Respelling("madda", "وَإِذَا اجْتَمَعَتْ هَمْزَتَانِ وَكَانَتِ الْأُولَى مَفْتُوحَةً وَالثَّانِيَةُ سَاكِنَةً تُقْلَبُ الثَّانِيَةُ أَلِفًا: آخُذُ is أَأْخُذُ, and رَآهُ is رَأَى whose alif met the hamza", "marah:L616 · izzi:L290", _madda),
     Respelling("hamza-seat", "جَاؤُوا is what the print writes, جَاءُوا what the paradigm stores: one word, two seats", "print", _hamza_seat),
-    Respelling("swallowed-ta", "وَيُدْغَمُ تَاءُ تَفَعَّلَ وَتَفَاعَلَ فِيمَا بَعْدَهَا: يَطَّيَّرُ is يَتَطَيَّرُ", "marah:L587", _swallowed_ta),
+    Respelling("swallowed-ta", "وَيُدْغَمُ تَاءُ تَفَعُّلٍ وَتَفَاعُلٍ فِيمَا بَعْدَهَا (the book: اِطَّهَّرَ from تَطَهَّرَ); so يَطَّيَّرُ is يَتَطَيَّرُ", "marah:L587", _swallowed_ta),
     Respelling("group-nun", "وَيُسْقِطُ الْجَازِمُ وَالنَّاصِبُ النُّونَاتِ: يَكْتُبُوا reaches يَكْتُبُونَ", "izzi:L83, L232 · ajurr:L24", _group_nun),
     Respelling("feminine-nun", "the same nūn of «you» (f.): لَا تَعْبُدِي reaches تَعْبُدِينَ", "izzi:L83, L232", _feminine_nun),
     Respelling("naqis-group", "the nāqiṣ keeps a fatḥa before the group's wāw: تَخْشَوْا، تَخْشَوُا reach تَخْشَوْنَ, and وَاخْشَوْنِ, its yāʾ elided, the command اخْشَوْا", "izzi:L232", _naqis_group),
     Respelling("dual-nun", "the nūn of the dual: تُتْعِبَا reaches تُتْعِبَانِ", "izzi:L83 · ajurr:L24", _dual_nun),
     Respelling("light-command", "وَيَجُوزُ بِالتَّخْفِيفِ سَالَ يَسَالُ سَلْ: the command of سَأَلَ without its hamza", "izzi:L301 · maqsud:L775–L779", _light_command),
     Respelling("lam-of-command", "وَأُسْكِنَتْ إِذَا اتَّصَلَتْ بِالْوَاوِ وَالْفَاءِ وَ «ثُمَّ» مِثْلُ «وَلْيَضْرِبْ» وَ «فَلْيَضْرِبْ» وَ «ثُمَّ لْيَضْرِبْ»", "marah:L314", _lam_of_command),
-    Respelling("rhyme-alif", "أَلِفُ الْإِطْلَاقِ: the rhyme prolongs the vowel of the pronoun — أَتَاكَا is أَتَاكَ", "ibn-aqil:L94, L164", _rhyme_alif),
+    Respelling("rhyme-alif", "«وحروفُ الإطلاق: أي الألف والواو والياء … تلحق في الشعر لقصد الإطلاق»: the rhyme prolongs the vowel of the pronoun — أَتَاكَا is أَتَاكَ", "radi:L4696", _rhyme_alif),
     Respelling("command-behind-joiner", "فَإِنْ كَانَتِ الْأُولَى هَمْزَةَ وَصْلٍ تَعُودُ الثَّانِيَةُ هَمْزَةً عِنْدَ الْوَصْلِ: وَأْمُلْ is اُومُلْ; وَأْمُرْ is مُرْ on its origin; and the alif of waṣl, silent behind the "
                "joiner, wears no mark (وَارْفِقْ)", "izzi:L291, L294", _command_behind_joiner),
-    Respelling("proclitics", "the joiner, the lām and the sīn of the future are words of their own before the verb", "qatr:L73", _proclitics),
+    Respelling("proclitics", "the joiner is a word of its own, and so are what is put before the muḍāriʿ: «فَإِذَا أَدْخَلْتَ عَلَيْهِ السِّينَ … وَإِذَا أَدْخَلْتَ عَلَيْهِ اللَّامَ»", "izzi:L65, L66", _proclitics),
     Respelling("heavy-nun", "فَحُذِفَتِ النُّونُ الْأُولَى لِتَوَالِي الْأَمْثَالِ … فَحُذِفَتِ الْوَاوُ لِالْتِقَاءِ السَّاكِنَيْنِ: the vowel left before the nūn of emphasis names what fell (تَضْرِبُنَّ the group's wāw, "
                "تَضْرِبِنَّ the yāʾ)", "ibn-aqil:L367", _heavy_nun),
-    Respelling("pronoun-off", "the attached pronoun is a word of its own; before it the group's wāw loses its written alif (زَادُوا الْأَلِفَ خَطًّا … لِيَفْصِلُوا), the plural's mīm takes back its wāw (ضَرَبْتُمُوهُ، لِأَنَّ "
+    Respelling("pronoun-off", "the attached pronoun is a word of its own; before it the group's wāw loses its written alif (written, as some say, «ليفصلوا بين ضمير المفعول نحو (ضربوهم) وبين ضمير التأكيد نحو (ضربواهم)»), the plural's mīm takes back its wāw (ضَرَبْتُمُوهُ، لِأَنَّ "
                "الْوَاوَ قَدْ خَرَجَ مِنَ الطَّرَفِ بِسَبَبِ الضَّمِيرِ), and the alif maqṣūra is written as an alif (رَوَاهُ)", "radi:L4494 · marah:L140", _pronoun_off),
-    Respelling("sakin-before-sakin", "السَّاكِنُ إِذَا حُرِّكَ حُرِّكَ بِالْكَسْرِ: قَالَتِ الْمَرْأَةُ is قَالَتْ; the group's wāw takes a ḍamma instead", "maqsud:L748", _sakin_before_sakin),
+    Respelling("sakin-before-sakin", "اَلسَّاكِنُ اِذَا حُرِّكَ حُرِّكَ بِالْكَسْرِ: قَالَتِ الْمَرْأَةُ is قَالَتْ; the group's wāw takes a ḍamma instead", "maqsud:L748", _sakin_before_sakin),
     Respelling("group-nun-peeled", "the fallen nūn again, for the verb that stood behind a joiner or a lām (فَلْيَضْحَكُوا) — never the wāw of the five nouns", "izzi:L232", _group_nun_peeled),
     Respelling("group-alif-back", "the alif of the group's wāw, for a word whose pronoun was already taken off (خُذُو)", "marah:L105", _group_alif_back),
     Respelling("hamza-seat-again", "the seat of جَاؤُوا, on every spelling the steps above added", "print", _hamza_seat_all),

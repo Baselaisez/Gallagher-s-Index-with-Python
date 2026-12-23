@@ -82,6 +82,16 @@ class TestOnThePagesRecord(unittest.TestCase):
         self.assertGreater(len(self.fix["answers"]), 500)
         self.assertTrue({"also", "derived", "amrTwin", "twin", "gov", "expected", "pronoun"} <= set(self.fix["roads"]), self.fix["roads"])
 
+    def test_words_of_the_grammar_books(self):
+        """Words of the ʿIzzī, the Marāḥ, the Maqṣūd and the bāb tables, most of them on no page of the shelf, as the pages of 73a92de0 (:class:`ShelfOrder`) and
+        9bf35279 (:class:`MostRecitedFirst`) both answer them: a second, small record that no question of tools/verb_agree380.py made."""
+        with open(os.path.join(os.path.dirname(FIX), "verb_books380.json"), encoding="utf-8") as fh:
+            rows = json.load(fh)["answers"]
+        self.assertGreater(len(rows), 200)
+        for w, page in rows:
+            hit = self.ix.lookup(w)
+            self.assertEqual(None if hit is None else [hit.lemma, hit.cell.as_page()], page, w)
+
     def test_what_other_records_hold_of_the_verb_index(self):
         """The answers of ``fromCorpus`` that three older records of the page carry are the twin's own: they need not be recorded again."""
         asked = {"fc": 0, "fcr": 0}
@@ -233,6 +243,15 @@ class TestTheTies(unittest.TestCase):
         self.assertEqual(index(s1, s2, order=ShelfOrder()).lookup("يدعون").lemma, "وَدَعَ")
         self.assertEqual(index(s1, s2, order=MostRecitedFirst()).lookup("يدعون").lemma, "دَعَا")
         self.assertEqual(index(s1, s2, order=MostRecitedFirst()).lookup("يَدَعُونَ").lemma, "وَدَعَ")   # a written mark chooses
+
+    def test_the_gloss_most_stories_write(self):
+        a, b, m = {"en": "to begin"}, {"en": "to make"}, {"en": "making (masdar)"}
+        most, first = MostRecitedFirst().gloss, ShelfOrder().gloss
+        self.assertIs(most(a, [a, b, b]), b)
+        self.assertIs(most(a, [a, b]), a)
+        self.assertIs(most(a, [a, m, m]), a)                                   # a maṣdar note does not come in by its use
+        self.assertIs(most(m, [m, b, b]), m)
+        self.assertIs(first(a, [a, b, b]), a)
 
 
 class TestTheDoorAndTheRefusals(unittest.TestCase):

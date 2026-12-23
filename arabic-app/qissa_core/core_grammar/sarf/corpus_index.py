@@ -204,17 +204,21 @@ class MostRecitedFirst:
     * a word typed with NO mark asks first the verb most stories recite («يدعون» is دَعَا's, in 38 stories, not وَدَعَ's, in one) — but only with a cell as
       plain as the plainest at hand (a past, then a full present, then a shortened or a dual one), and not when the shelf holds the word as a noun and
       writes that noun more often («للأسد» is no «I block»);
-    * a lexeme's gloss is the one most stories write.
+    * a lexeme's gloss is the one most stories write — of those that call the word a maṣdar or a participle where its first gloss does, or do not where it
+      does not (commit 9501df3a: such a note steers the engines' reading and is no mere wording).
     """
 
     name = "most-recited"
     _DUALS = (1, 4, 7, 10)
+    _DERIVED_NOUN = re.compile("masdar|ism fa'il|ism maf'ul", re.I)
 
     def gloss(self, own: Any, given: Sequence[Any]) -> Any:
         count: Dict[Any, List[Any]] = {}
         for g in given:
             count.setdefault(g.get("en"), [0, g])[0] += 1
-        return max(count.values(), key=lambda x: x[0])[1]      # of equals the first
+        kinds = {en: self._DERIVED_NOUN.search(js_str(en)) is not None for en in count}
+        kind = kinds[next(iter(count))]
+        return max((x for en, x in count.items() if kinds[en] == kind), key=lambda x: x[0])[1]      # of equals the first
 
     def arrange(self, entries: List[VerbEntry]) -> List[VerbEntry]:
         out, places = list(entries), {}                        # type: ignore[var-annotated]
@@ -653,6 +657,11 @@ FAULTS_KEPT: Tuple[PageFault, ...] = (
               "لَمْ أَصُنْ لَمْ نَصُنْ: the page builds «we» with two fatḥas on its nūn, so the sukūn is never matched exactly", "izzi:L192"),
     PageFault("ابْنُ", ("بَنَى", "amr", "اِبْنِ"), "the noun اِبْن",
               "فعل الْأَمر … يبْنى على مَا يجْزم بِهِ مضارعه: the command is built, its end takes no ḍamma; the page asks this of the past alone (طَالِبُ، صَالِحُ too)", "shudhur:L333"),
+    PageFault("خَافُوا", ("خَافَ", "amr", "خَافُوا"), "خَافَ, «they» of the past (as well as «you (pl)» of the command)",
+              "بَاعَتْ بَاعَتَا بِعْنَ … بِيعِي بِيعَا بِعْنَ: one spelling stands in both tables; inside ONE paradigm the page asks the command first, though between two verbs, and for "
+              "a doubled one (وَدُّوا), it lets the past stand (بِعْنَ، قُلْنَ، تَكَلَّمُوا too)", "izzi:L185, L198"),
+    PageFault("اُنْصُرُنَّ", None, "نَصَرَ, «you (pl)» of the command with the heavy nūn",
+              "اُنْصُرَنَّ اُنْصُرَانِّ اُنْصُرُنَّ، اُنْصُرِنَّ: the page gives the fallen wāw or yāʾ back with the nūn of the indicative (اُنْصُرُونَ), which no command has", "izzi:L120"),
     PageFault("سَبَقُونَا", ("بَقِيَ", "mazi", "بَقُوا"), "سَبَقَ, «they» of the past",
               "يَخْتَصُّ «يَضْرِبُ» بِسَوْفَ وَالسِّينِ: the page takes the sīn of the future off a past", "marah:L247 · izzi:L65"),
     PageFault("وَفَتَرَ", ("رَأَى", "majzum2", "تَرَ"), "فَتَرَ, «he» of the past", "two joiners are taken off one word", "print"),
