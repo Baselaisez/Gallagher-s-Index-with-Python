@@ -3859,6 +3859,8 @@ mark.ghost-slot { color: inherit; } .btn.saved { color: var(--accent-ink); }   /
 .lk-did { list-style: none; margin: 0 0 var(--s4); padding: 0; display: grid; gap: var(--s2); font-size: var(--t-md); line-height: 1.5; } .lk-did li { display: flex; align-items: center; gap: var(--s2); } .lk-did svg { flex: none; width: 18px; height: 18px; color: var(--ok); } .lk-hard { list-style: none; margin: 0 0 var(--s4); padding: 0; display: grid; gap: var(--s3); }
 .lk379 .il-st .il-w { font-size: 1.9rem; } .lk-q { border-style: dashed; }
 .lk-tr { display: block; margin-top: var(--s2); font: 400 var(--t-sm)/1.4 var(--ui-font); color: var(--ink-soft); } .lk-src { margin-top: var(--s4); font-size: var(--t-sm); }
+/* the names screen is longer than the phone: it fades out above the button, so one sees that it goes on; at its end the text stands clear of the fade */
+.lk379:has(.lk-bk) .end-foot376::before { content: ""; position: absolute; inset: auto 0 100% 0; height: 44px; margin-bottom: 1px; background: linear-gradient(to bottom, transparent, var(--panel)); pointer-events: none; } .lk379 .lk-bk { margin-bottom: 40px; }
 /* ==== v379-BAL END ==== */
 </style>
 
@@ -39063,9 +39065,11 @@ class TashbihEngine {
                   "النَّحْوُ فِي الْكَلَامِ كَالْمِلْحِ فِي الطَّعَامِ", "كَأَنَّ النُّجُومَ بَيْنَ دُجَاهَا سُنَنٌ لَاحَ بَيْنَهُنَّ ابْتِدَاعٌ", "تَشْبِيهُ الْحُجَّةِ بِالشَّمْسِ", "شُبِّهَتِ السُّنَّةُ بِالنُّورِ"];
 }
 // the diagram: the two ends as boxes, the adat as the arc between them, the wajh beneath
+// (v379-BAL) a kāf written onto the image's word is the TOOL and not part of the image: «كَالْمَدِينَةِ» is shown as «كَ» and «الْمَدِينَةِ», as the course teaches it. The frame's indices stay as they are
+function tashbihWords379(rows, f, idx){ return idx.map(j => { const w = (rows[j] && rows[j].w || "").normalize("NFC"); return j === f.adat && f.adatText === "كَ" ? w.replace(/^(?:[وف][\u064B-\u0652]*)?ك[\u064B-\u0652]*(?=[\u0621-\u064A])/, "") : w; }).join(" "); }
 function tashbihSvg(rows, f, lang){
   const E = escapeAttr, L = TashbihEngine.LBL;
-  const txt = idx => idx.length ? idx.map(j => (rows[j].w || "").normalize("NFC")).join(" ") : "—";
+  const txt = idx => idx.length ? tashbihWords379(rows, f, idx) : "—";
   const mush = txt(f.mushabbah), bihi = txt(f.bihi), wajh = f.wajh.length ? txt(f.wajh) : "";
   const adat = f.adat !== null ? f.adatText : "";
   const W = 560, H = 200;
@@ -39114,7 +39118,7 @@ function tashbihHtml(rows, opts){
   const agree = o.sen ? TashbihEngine.agree(o.sen, frames) : null;
   const rows2 = f => [["mushabbah", f.mushabbah], ["bihi", f.bihi], ["adat", f.adat === null ? [] : [f.adat]], ["wajh", f.wajh]].map(([key, idx]) => `<li class="ts-row ts-${key}">
       <span class="ts-dot" aria-hidden="true"></span>
-      <span class="ts-w" lang="ar" dir="rtl">${idx.length ? E(f.text(idx)) : "<i>—</i>"}</span>
+      <span class="ts-w" lang="ar" dir="rtl">${idx.length ? E(key === "adat" && f.adatText === "كَ" ? "كَ" : tashbihWords379(rows, f, idx)) : "<i>—</i>"}</span>
       <span class="ts-r"><span class="ar" lang="ar">${L[key].ar}</span><span class="x">${E(L[key][lang] || L[key].en)}${key === "adat" && f.adatKind ? ` · <span lang="ar">${L[f.adatKind].ar}</span>` : ""}</span></span>
     </li>`).join("");
   const note = GRAMMAR["arkan-al-tashbih"] ? `<button class="qw-note" data-note="arkan-al-tashbih" title="${E(T(GRAMMAR["arkan-al-tashbih"].title))}">§</button>` : "";
