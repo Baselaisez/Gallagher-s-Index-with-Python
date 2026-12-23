@@ -27792,6 +27792,14 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (r.old.past.some(x => x !== visit)) throw new Error('the older reading: ' + J(r.old)); if (r.ch.length > r.n / 500 || r.ch.some(x => !/\/majhul/.test(x[1] || '') || /\/majhul/.test(x[2] || ''))) throw new Error('the shelf: ' + J([r.n, r.ch])); console.log('      v378-FIX: ' + r.ch.length + ' of ' + r.n + ' bare forms: ' + r.ch.map(x => x.join(' ')).join(' · '));
   });
   // <<< v378-FIX
+  // >>> v378-FIX-B (what new stories did to older readings, found by bisection: a verb's object after its doer, the senses of one verb, two wordings of a line)
+  await check('v378-FIX — a verb whose object stands after its doer («ضَرَبَ الْأَسَدُ الْأَرْضَ») is witnessed as taking one, so «زيدا ضربت» and «زيدا ضربته» keep their readings however many such lines the shelf gains (Shudhūr l. 2569, Ibn ʿAqīl 517.1 and 530.2); a verb without an object changes nothing, and the switch gives the older reading', async () => {
+    const r = await page.evaluate(() => { const L = t => { const R = SentenceAnalyzer.analyze(t); return R.map((x, i) => stripAr((Murib.line(R, i) || {}).ar || '')).join(' | '); }, T = ['زيدا ضربت', 'زيدا ضربته', 'هندا ضربتها', 'زيدا جاء', 'زيدا جلست', 'زيدا خرج'];
+      const on = T.map(L); let off; try { Nahw374.seats378 = false; off = T.map(L); } finally { delete Nahw374.seats378; } const c = LazimEngine.of('ضَرَبَ'); return { on, off, c, went: LazimEngine.seatsObject('خَرَجَ') }; });
+    const J = JSON.stringify; if (!/مفعول به مقدم/.test(r.on[0]) || !/مفعول به لفعل محذوف/.test(r.on[1]) || !/مفعول به لفعل محذوف/.test(r.on[2]) || r.on.slice(0, 3).some(x => /خبر المبتد/.test(x))) throw new Error('the object put first: ' + J(r.on.slice(0, 3)));
+    if (J(r.on.slice(3)) !== J(r.off.slice(3)) || r.went) throw new Error('the verb without an object: ' + J(r)); if (r.c.obj < r.c.doer && r.off[0] === r.on[0]) throw new Error('the switch: ' + J(r.off)); console.log('      v378-FIX: ضَرَبَ on the shelf ' + J(r.c));
+  });
+  // <<< v378-FIX-B
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
   });

@@ -60275,7 +60275,7 @@ class Nahw374 {
       return N.partOf({ w: c + "ٌ" }) || (mk ? (/^مُ.*ِ[ي]?[ء-ي]$/.test(c) ? "act" : "") : this.shapeAct(this.f(c).replace(/ة/g, "ه"), r)); });
     lz("hamza", () => hz && !!o.act && !/^[وف]?أ/.test(lemma()));
     lz("propn", () => { if (!isN) return false; if (/اسم علم/.test(o.L)) return true; if (/^(زيد|عمرو|عمر|بكر|خالد)$/.test(b)) return true; const g = x => { const n = RootFinder.nounFromCorpus(x); return !!n && n.pos === "propn"; }; return g(w) || !mk && /ا$/.test(w) && g(w.slice(0, -1)) || /ًا$/.test(w) && g(w.slice(0, -2) + "ٌ"); });
-    lz("tr", () => isV && (LazimEngine.takesObject(lemma()) || LazimEngine.transitive(lemma())));
+    lz("tr", () => isV && (LazimEngine.takesObject(lemma()) || LazimEngine.transitive(lemma()) || Nahw374.seats378 !== false && LazimEngine.seatsObject(lemma())));   // (v378-FIX) «ضَرَبَ الْأَسَدُ الْأَرْضَ» seats its object after its doer: it is a witness that ضَرَبَ takes one, not a witness against
     lz("dit", () => isV && (LazimEngine.ditransitive(lemma()) || /^(ظن|حسب|علم|راي|جعل|اعطي|كسا|وجد|زعم|خال)$/.test(f(lemma()))));
     lz("vroot", () => isN && !!r.root && !!RootFinder.fromCorpus(String(r.root).replace(/\s+/g, "")));
     lz("lem", () => f(lemma()).replace(/ة/g, "ه"));
