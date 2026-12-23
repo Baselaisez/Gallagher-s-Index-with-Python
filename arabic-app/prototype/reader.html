@@ -3840,6 +3840,21 @@ mark.ghost-slot { color: inherit; } .btn.saved { color: var(--accent-ink); }   /
 .hub-reco.il-hub { margin-bottom: var(--s3); }
 @media (prefers-reduced-motion: no-preference) { .fx376 .il-pics button.right { animation: hit376 var(--dur-slow) var(--ease); } }
 /* ==== v379-BEG END ==== */
+/* ==== v379-BAL BEGIN · the likeness steps: the first steps' screen (v379-BEG), with a sentence's parts marked by colour and by a line of its own shape */
+.lk379 .il-w { font-size: 2.4rem; line-height: 1.75; } .lk379 .il-g { font-size: var(--t-md); }
+.lk-thing, .lk-tool, .lk-image, .lk-point { text-decoration-line: underline; text-decoration-thickness: 3px; text-underline-offset: .34em; text-decoration-skip-ink: none; }
+.lk-thing { text-decoration-color: var(--ok); } .lk-image { text-decoration-color: var(--accent); text-decoration-style: double; } .lk-tool { text-decoration-color: var(--gold); text-decoration-style: wavy; text-decoration-thickness: 2px; } .lk-point { text-decoration-color: var(--ink-soft); text-decoration-style: dashed; }
+.lk-key { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2) var(--s4); margin: var(--s3) 0 0; font-size: var(--t-sm); line-height: 1.5; color: var(--ink-soft); } .lk-key > span { white-space: nowrap; } .lk-key [lang="ar"] { font-size: 1.35em; color: var(--ink); }
+.lk-two { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--s3); width: 100%; max-width: 320px; margin: 0 auto; direction: rtl; } .lk-mid { font: 400 2.2rem/1.5 var(--ar-font); color: var(--ink-soft); }
+.lk-plain { margin: var(--s4) 0 0; padding: var(--s3) var(--s4); border: 1px solid var(--line); border-radius: var(--r-md); font-size: var(--t-md); line-height: 1.5; } .lk-plain b { display: block; font: 600 var(--t-sm)/1.4 var(--ui-font); color: var(--ink-soft); }
+.il379 .opts.lk-ws.lk-tx button { padding: var(--s3) var(--s4); font: 500 var(--t-md)/1.45 var(--ui-font); text-align: start; } .il379 .opts.lk-ws:not(.lk-tx) button { padding-inline: var(--s2); }
+.il379 .opts.lk-four { display: grid; grid-template-columns: repeat(3, 1fr); } .lk-four .lk-long { grid-column: 1 / -1; order: 1; }
+.lk-names { list-style: none; margin: var(--s2) 0 0; padding: 0; } .lk-names li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--s3); min-height: 48px; border-bottom: 1px solid var(--line); } .lk-names li.later { border-bottom-style: dashed; color: var(--ink-soft); }
+.lk379 .lk-names [lang="ar"] { font-size: 1.35rem; line-height: 1.6; } .lk-nt b { font: 600 var(--t-md)/1.4 var(--ui-font); } .lk-nt small { display: block; font-size: var(--t-sm); line-height: 1.4; } .lk379 :is(.il-w:has(~ .lk-names)) { font-size: 1.9rem; }
+.lk-bk { margin: var(--s3) 0; font-size: var(--t-sm); line-height: 1.5; } .lk-bk p { margin: 0; } .lk379 .lk-bk p[lang="ar"] { font: 400 1.3rem/1.65 var(--ar-font); } .lk-bk small { display: block; font-size: var(--t-sm); color: var(--ink-soft); }
+.lk-did { list-style: none; margin: 0 0 var(--s4); padding: 0; display: grid; gap: var(--s2); font-size: var(--t-md); line-height: 1.5; } .lk-did li { display: flex; align-items: center; gap: var(--s2); } .lk-did svg { flex: none; width: 18px; height: 18px; color: var(--ok); } .lk-hard { list-style: none; margin: 0 0 var(--s4); padding: 0; display: grid; gap: var(--s3); }
+.lk379 .il-st .il-w { font-size: 1.9rem; } .lk-q { border-style: dashed; }
+/* ==== v379-BAL END ==== */
 </style>
 
 <div class="readbar" id="readbar" aria-hidden="true"><div></div></div>
@@ -53710,7 +53725,7 @@ function openGames(){
   };
   const gHead = (ar, label) => `<div class="game-group"><span class="ar" lang="ar">${ar}</span>${label}</div>`;
   sheetInner.innerHTML = `<div class="tabs"><button class="on">${ui().games}</button></div>
-    ${gameScopeBanner()}${Ilk379.hubHtml() /* (v379-BEG) */}${hubTaskHtml()}${Quest376.html() /* (v376-GAM) */}<div class="game-pick">
+    ${gameScopeBanner()}${Ilk379.hubHtml() /* (v379-BEG) */}${Like379.hubHtml() /* (v379-BAL) */}${hubTaskHtml()}${Quest376.html() /* (v376-GAM) */}<div class="game-pick">
     ${gHead("مُفْرَدَات", ui().gGroupVocab)}
     ${gCard("gMatch", "🀄", ui().match, ui().matchDesc, fadeLine)}
     ${gCard("gCloze", "✏️", ui().clozeGame, ui().clozeDesc, fadeLine)}
@@ -54626,6 +54641,7 @@ function hubTaskHtml(){
 function bindHubTask(){
   Quest376.bind();   /* (v376-GAM) */
   Ilk379.hubBind();   /* (v379-BEG) */
+  Like379.hubBind();   /* (v379-BAL) */
   const b = document.getElementById("hubReco");
   if (b) b.addEventListener("click", () => { const g = document.getElementById(b.dataset.game); if (g && !g.disabled) g.click(); });
 }
@@ -61234,6 +61250,79 @@ const Ilk379 = {
     this.G = null; return out; },
 };
 /* ==== v379-BEG END ==== */
+/* ==== v379-BAL BEGIN · the likeness steps (content/likeness_steps.json → LIKE379)
+   The balāgha course's first ladder, for a reader of level 2 on. One screen pattern with the first steps (v379-BEG): Ilk379's frame, classes and rules are used as they are; what is new stands
+   here. Each step goes from seeing a likeness in a story line, to naming its parts, to choosing, to the plain sentence and what is lost with it. No score, no clock; one key, `qissa-like379`. */
+Object.assign(L.en, { lk379T: "Likeness", lk379Sub: "How a sentence shows one thing through another. Balāgha, from its first step.", lk379Hub: "Balāgha, step by step", lk379See: "Look and read", lk379Not: "This one is no likeness", lk379Names: "Their names in your books", lk379Tool: "Which word says «like»?", lk379Thing: "What is being described?", lk379Image: "What is it likened to?", lk379Point: "In what are they alike?",
+  lk379Pick: "Which one is a likeness?", lk379Spoken: "Which one says in what the two are alike?", lk379Plain: "Say it plainly: what happened?", lk379PlainS: "Say it plainly", lk379Lost: "What is lost in the plain sentence?", lk379Share: "What do the two share?", lk379KThing: "what is described", lk379KTool: "«like»", lk379KImage: "its picture", lk379KPoint: "what they share",
+  lk379WThing: "{w} is what the sentence describes.", lk379WTool: "{w} only joins the two: it says «like».", lk379WImage: "{w} is the picture, what the thing is likened to.", lk379WPoint: "{w} says in what the two are alike.", lk379WSpoken: "Here the point is left out: finding it is up to you.", lk379PlainL: "Plain", lk379Easy: "First, one with two choices.", lk379Did: "What you did here", lk379D1: "saw a likeness in a story line", lk379D2: "named its parts", lk379D3: "said it plainly, and saw what is lost", lk379Q: "From the Qurʾān ({r}), as the story of Nūḥ tells it", lk379Book: "From the books", lk379Hard: "These were harder. Read them once more:" });
+Object.assign(L.tr, { lk379T: "Benzetme", lk379Sub: "Cümle bir şeyi başka bir şeyle nasıl gösterir? Belâgatın ilk basamağı.", lk379Hub: "Adım adım belâgat", lk379See: "Bak ve oku", lk379Not: "Bu bir benzetme değil", lk379Names: "Kitaplarındaki adları", lk379Tool: "Hangi söz «gibi» diyor?", lk379Thing: "Anlatılan ne?", lk379Image: "Neye benzetiliyor?", lk379Point: "Hangi yönden benziyorlar?",
+  lk379Pick: "Hangisi bir benzetme?", lk379Spoken: "Hangisi benzerliğin yönünü söylüyor?", lk379Plain: "Düz söyle: Ne oldu?", lk379PlainS: "Düz söyle", lk379Lost: "Düz cümlede ne kayboluyor?", lk379Share: "İkisinin ortak yanı ne?", lk379KThing: "anlatılan", lk379KTool: "«gibi»", lk379KImage: "benzetildiği şey", lk379KPoint: "ortak yan",
+  lk379WThing: "{w}: cümlenin anlattığı şey.", lk379WTool: "{w} yalnız ikisini bağlar: «gibi» der.", lk379WImage: "{w}: onun benzetildiği şey.", lk379WPoint: "{w}: hangi yönden benzediklerini söylüyor.", lk379WSpoken: "Burada ortak yan söylenmemiş: bulmak sana kalmış.", lk379PlainL: "Düz", lk379Easy: "Önce iki seçenekli bir soru.", lk379Did: "Bu adımda", lk379D1: "bir hikâye cümlesinde benzetmeyi gördün", lk379D2: "parçalarını ayırdın", lk379D3: "düz söyledin ve neyin kaybolduğunu gördün", lk379Q: "Kur'an'dan ({r}), Nûh kıssasında geçtiği gibi", lk379Book: "Kitaplardan", lk379Hard: "Bunlar daha zordu. Bir kez daha oku:" });
+const Like379 = {
+  KEY: "qissa-like379", _d: undefined, G: null,
+  data(){ if (this._d === undefined) { if (typeof LIKE379 !== "string") return null; try { this._d = JSON.parse(LIKE379); } catch (e) { this._d = null; } } return this._d; },
+  load(){ try { return (JSON.parse(localStorage.getItem(this.KEY) || "{}") || {}).done || {}; } catch (e) { return {}; } },
+  save(id, miss){ const d = this.load(); d[id] = { d: todayKey(), n: ((d[id] || {}).n || 0) + 1, miss }; try { localStorage.setItem(this.KEY, JSON.stringify({ done: d })); } catch (e) {} },
+  lang(){ return state.uiLang === "tr" ? "tr" : "en"; },
+  next(){ const D = this.data(), d = this.load(); return D ? D.steps.find(s => !d[s.id]) || null : null; },
+  sen(k){ return this.data().sentences[k]; },
+  has(k, r){ return this.sen(k).p.some(p => p.r === r); },
+  word(k, r){ return (this.sen(k).p.find(p => p.r === r) || {}).t || ""; },
+  // the sentence with its parts marked: a colour AND a line of its own shape, so the colour is never the only sign
+  line(k, mark, gap){ const s = this.sen(k); return s.p.map((p, i) => { const t = p.r && mark && (mark === true || mark.includes(p.r)) ? `<span class="lk-${p.r}">${p.t}</span>` : p.t; return (i && !s.p[i - 1].j ? " " : "") + t; }).join(""); },
+  key(k, only){ const U = ui(), n = { thing: "lk379KThing", tool: "lk379KTool", image: "lk379KImage", point: "lk379KPoint" }; return `<p class="lk-key">${this.sen(k).p.filter(p => p.r && (!only || only.includes(p.r))).map(p => `<span><span class="lk-${p.r}">${Ilk379.ar(p.t)}</span> ${U[n[p.r]]}</span>`).join("")}</p>`; },
+  stem(k, mark, sub){ return Ilk379.big(this.line(k, mark)) + `<p class="il-g">${escapeAttr(sub || this.sen(k)[this.lang()])}</p>`; },
+  opts(it){ const r = it.k === "part" ? [it.ask, ...it.x].map(x => ({ r: x })) : it.o ? it.o.map(x => Object.assign({}, x)) : [it.s, ...it.x].map(x => ({ s: x })); if (!it.o) r[0].ok = true; return shuffle(r); },
+  why(it, o){ const U = ui(), l = this.lang(); if (it.o) return Ilk379.mix(o.why[l]); if (it.k === "part") return U["lk379W" + o.r[0].toUpperCase() + o.r.slice(1)].replace("{w}", Ilk379.ar(this.word(it.s, o.r))); return it.k === "spoken" ? U.lk379WSpoken : Ilk379.mix(this.sen(o.s).no[l]); },
+  // the easier question of the same kind: two choices only; for a part, the same part in another line of the step where there is one. A question that had two choices already is only asked again later
+  easier(it, o){ const base = { ph: "half", easy: 1 }; if (it.o) return it.o.length < 3 ? null : Object.assign(base, { k: it.k, s: it.s, plain: it.plain, o: it.o.filter(x => x.ok || x.en !== o.en).slice(0, 3).filter((x, i, a) => x.ok || a.findIndex(y => !y.ok) === i) });
+    if (it.k !== "part") return it.x.length < 2 ? null : Object.assign(base, { k: it.k, s: it.s, x: it.x.filter(x => x !== o.s).slice(0, 1) });
+    const s = shuffle([...new Set(this.G.st.items.map(x => x.s))]).find(x => x !== it.s && this.has(x, it.ask) && this.has(x, o.r)); return !s && it.x.length < 2 ? null : Object.assign(base, { k: "part", s: s || it.s, ask: it.ask, x: [o.r] }); },
+  open(){ if (bodyGate341(() => this.open())) return; const D = this.data(); if (!D) return; const U = ui(), l = this.lang(), d = this.load(), nx = this.next(); this.G = null; sheetInner.classList.remove("fx376");
+    sheetInner.innerHTML = `<section class="il379 lk379" aria-labelledby="il379H"><div class="il-top"><button class="btn" type="button" id="il379Back" aria-label="${escapeAttr(U.back2)}">${IconSet.svg("chev", false)}</button></div><h3 id="il379H" tabindex="-1">${U.lk379T}<small>${U.lk379Sub}</small></h3>
+      <ol class="il-path">${D.steps.map((s, i) => `<li class="${d[s.id] ? "done" : s === nx ? "next" : ""}"><button type="button" data-lk="${s.id}"><i aria-hidden="true">${d[s.id] ? IconSet.svg("check", true) : i + 1}</i><span class="il-t"><b>${escapeAttr(s[l])}</b><small>${Ilk379.mix(s.aim[l])}</small></span><em>${d[s.id] ? U.il379Done : U.il379Min.replace("{n}", s.min)}</em></button></li>`).join("")}</ol>
+      <div class="end-foot376 one"><button class="btn primary" type="button" id="il379Go">${U.il379Start.replace("{s}", escapeAttr((nx || D.steps[0])[l]))}</button></div></section>`;
+    document.getElementById("il379Back").addEventListener("click", () => openGames()); document.getElementById("il379Go").addEventListener("click", () => this.play((nx || D.steps[0]).id));
+    sheetInner.querySelectorAll("[data-lk]").forEach(b => b.addEventListener("click", () => this.play(b.dataset.lk))); showSheet(); Ilk379.top("il379H"); },
+  play(id){ const st = this.data().steps.find(s => s.id === id); if (!st) return; const q = st.items.map(x => Object.assign({}, x)); this.G = { st, q, i: 0, n: q.length, at: 0, log: [], hard: new Set(), pick: -1, o: null }; this.draw(); },
+  ask(it){ const U = ui(); return it.k === "part" ? U[{ tool: "lk379Tool", thing: "lk379Thing", image: "lk379Image", point: "lk379Point" }[it.ask]] : U[{ pick: "lk379Pick", spoken: "lk379Spoken", plain: it.s === "zill" || it.s === "sama" ? "lk379PlainS" : "lk379Plain", lost: "lk379Lost", share: "lk379Share" }[it.k]]; },
+  draw(){ const G = this.G, it = G.q[G.i]; if (!it) return this.end(); const U = ui(), l = this.lang(), s = this.sen(it.s), done = G.pick >= 0, frame = (...a) => Ilk379.frame.apply(this, a).replace('class="il379"', 'class="il379 lk379"'); sheetInner.classList.remove("fx376");
+    if (it.k === "see") { const two = it.pics && s.pic ? `<div class="lk-two">${s.pic.map((m, i) => `<span class="il-pic${Door369.cls(m)}" aria-hidden="true"></span>`).join(`<span class="lk-mid" lang="ar" dir="rtl" aria-hidden="true">كَ</span>`)}</div>` : "";
+      sheetInner.innerHTML = frame(`${two}${this.stem(it.s, true)}${s.no ? "" : this.key(it.s)}${Ilk379.voice(this.line(it.s)) ? `<div class="il-v">${Ilk379.voice(this.line(it.s))}</div>` : ""}${it.note ? `<p class="il-n">${Ilk379.mix(it.note[l])}</p>` : ""}`,
+        `<div class="end-foot376 one"><button class="btn primary" type="button" id="il379Next">${U.il379Next}</button></div>`, s.no ? U.lk379Not : U.lk379See); return this.bind(); }
+    if (it.k === "names") { sheetInner.innerHTML = frame(`${this.stem(it.s, true)}<ul class="lk-names">${it.rows.map(r => `<li class="${this.has(it.s, r.r) ? "" : "later"}"><span class="lk-nt"><b>${escapeAttr(r[l])}</b> <span lang="ar" dir="rtl">${r.ar}</span>${this.has(it.s, r.r) ? "" : `<small>${escapeAttr(it.later[l])}</small>`}</span><span class="lk-nw" lang="ar" dir="rtl">${this.has(it.s, r.r) ? `<span class="lk-${r.r}">${this.word(it.s, r.r)}</span>` : "؟"}</span></li>`).join("")}</ul>
+      <div class="lk-bk"><p lang="ar" dir="rtl">${it.book.ar}</p><p>${escapeAttr(it.book[l])}</p><small>${escapeAttr(it.book.from[l])}</small></div>`, `<div class="end-foot376 one"><button class="btn primary" type="button" id="il379Next">${U.il379Next}</button></div>`, U.lk379Names); return this.bind(); }
+    const o = G.o || (G.o = this.opts(it)), right = o.findIndex(y => y.ok), ar = !it.o;
+    const tip = it.easy ? U.lk379Easy : it.again ? U.il379Back : "";
+    const all = it.k === "plain" || it.k === "lost" || it.k === "share", stem = it.k === "pick" || it.k === "spoken" ? "" : this.stem(it.s, all || done) + (it.k === "lost" ? `<p class="lk-plain"><b>${U.lk379PlainL}</b> ${escapeAttr(it.plain[l])}</p>` : "");
+    const cls = i => done ? (i === right ? "right" : i === G.pick ? "wrongpick" : "dim379") : "", mark = i => done && (i === right || i === G.pick) ? ` data-mark="${i === right ? U.il379Yes : U.il379No}"` : "";
+    const tx = y => it.k === "part" ? this.word(it.s, y.r) : it.o ? escapeAttr(y[l]) : this.line(y.s, done);
+    const list = `<div class="opts il-ws lk-ws${ar ? it.k === "part" && o.length < 4 && !o.some(y => this.word(it.s, y.r).length > 22) ? o.length === 3 ? " il-three" : " il-two" : o.length === 4 ? " lk-four" : "" : " lk-tx"}">${o.map((y, i) => `<button type="button"${ar ? ` lang="ar" dir="rtl"` : ""} data-o="${i}" class="${cls(i)}${it.k === "part" && o.length === 4 && this.word(it.s, y.r).length > 16 ? " lk-long" : ""}"${mark(i)}${done ? " disabled" : ""}>${tx(y)}</button>`).join("")}</div>`;
+    const ok = G.pick === right, dock = done ? `<div class="dock376 ${ok ? "ok" : "no"}">${Joy376.icon(ok)}<div class="d-t" role="status"><b>${ok ? U.il379Yes : U.il379No}</b><span>${ok ? this.say(it) : this.why(it, o[G.pick])}</span></div><button class="btn primary" type="button" id="il379Next">${U.il379Next}</button></div>` : "";
+    const y = sheet.scrollTop; sheetInner.innerHTML = frame(stem + list, dock, this.ask(it), tip); sheetInner.classList.toggle("fx376", done && Fx376.get().fx); this.bind(done ? y : -1); },
+  say(it){ const l = this.lang(), s = this.sen(it.s); if (it.k === "part") return this.why(it, { r: it.ask }); if (it.o) return escapeAttr(s[l]); return `${Ilk379.ar(this.line(it.s))} ${escapeAttr(s[l])}`; },
+  bind(y){ const $ = id => document.getElementById(id), G = this.G; $("il379Back").addEventListener("click", () => this.open()); const n = $("il379Next");
+    if (n) n.addEventListener("click", () => { const it = G.q[G.i]; G.i++; if (!it.easy && !it.again) G.at++; G.pick = -1; G.o = null; this.draw(); });
+    sheetInner.querySelectorAll("[data-o]").forEach(b => b.addEventListener("click", () => this.answer(+b.dataset.o)));
+    if (y >= 0) { sheet.scrollTop = y; if (n) n.focus({ preventScroll: true }); } else Ilk379.top("il379H"); },
+  answer(i){ const G = this.G, it = G.q[G.i], o = G.o; if (G.pick >= 0) return; G.pick = i; const ok = !!o[i].ok; G.log.push({ k: it.k, s: it.s, ok }); Joy376.feel(ok, null, 1);
+    if (!ok) { G.hard.add(it.s); if (!it.easy && !it.again) { const e = this.easier(it, o[i]); if (e) G.q.splice(G.i + 1, 0, e); G.q.splice(Math.min(G.i + 4, G.q.length), 0, Object.assign({}, it, { again: 1 })); } }
+    this.draw(); },
+  end(){ const G = this.G, U = ui(), l = this.lang(), st = G.st, e = st.end, s = this.sen(e.s); this.save(st.id, [...G.hard]); const nx = this.next(), hard = [...G.hard].slice(0, 3); Joy376.feel(true, null, 1, true);
+    const quiet = (h, x, sub) => `<div class="il-st lk-q"><h4>${h}</h4>${Ilk379.big(x.ar)}<p class="il-g">${escapeAttr(x[l])}</p>${sub ? `<p>${escapeAttr(sub)}</p>` : ""}</div>`;
+    sheetInner.innerHTML = `<section class="il379 lk379" aria-labelledby="il379H"><div class="il-top"><button class="btn" type="button" id="il379Back" aria-label="${escapeAttr(U.il379Path)}">${IconSet.svg("chev", false)}</button></div><h3 id="il379H" tabindex="-1">${U.il379End.replace("{s}", escapeAttr(st[l]))}<small>${hard.length ? U.lk379Hard : U.lk379Did}</small></h3>
+      ${hard.length ? `<ul class="lk-hard">${hard.map(k => `<li>${this.stem(k, true)}</li>`).join("")}</ul>` : `<ul class="lk-did">${["lk379D1", "lk379D2", "lk379D3"].map(k => `<li>${IconSet.svg("check", true)} ${U[k]}</li>`).join("")}</ul>`}${st.name ? `<p class="il-n">${Ilk379.mix(st.name[l])}</p>` : ""}
+      <div class="il-st"><h4>${U.il379Story}</h4>${this.stem(e.s, true)}<p>${Ilk379.mix(e.say[l])}</p><button class="btn" type="button" id="il379Story">${U.il379Read}</button></div>${e.quran ? quiet(U.lk379Q.replace("{r}", e.quran.ref), e.quran) : ""}${e.book ? quiet(U.lk379Book, e.book, e.book.from[l]) : ""}
+      <div class="dock-pad376"></div><div class="end-foot376${nx ? "" : " one"}"><button class="btn primary" type="button" id="il379Go">${nx ? U.il379NextStep.replace("{s}", escapeAttr(nx[l])) : U.il379Path}</button>${nx ? `<button class="btn" type="button" id="il379Enough">${U.il379Enough}</button>` : ""}</div></section>`;
+    const $ = id => document.getElementById(id); $("il379Back").addEventListener("click", () => this.open()); $("il379Go").addEventListener("click", () => nx ? this.play(nx.id) : this.open()); if (nx) $("il379Enough").addEventListener("click", () => { closeSheet(); });
+    $("il379Story").addEventListener("click", () => jumpTo(s.st, s.sen, null, s.ch)); Ilk379.top("il379H"); },
+  // the card on the practice page, under the first steps': from level 2 on
+  hubHtml(){ const D = this.data(), U = ui(), l = this.lang(); if (!D || !(state.myLevel >= 2)) return ""; const nx = this.next(), n = D.steps.filter(s => this.load()[s.id]).length;
+    return `<button class="hub-reco il-hub" type="button" id="lk379Hub"><span class="hr-i" lang="ar">كَ</span><span class="hr-main"><span class="hr-k">${nx ? U.lk379Hub : U.il379Again} · ${n}/${D.steps.length}</span><span class="hr-t">${U.lk379T}</span><span class="hr-d">${nx ? `${escapeAttr(nx[l])} · ${U.il379Min.replace("{n}", nx.min)}` : U.lk379Sub}</span></span><span class="hr-go">${IconSet.svg("play", true)}</span></button>`; },
+  hubBind(){ const b = document.getElementById("lk379Hub"); if (b) b.addEventListener("click", () => this.open()); },
+};
+/* ==== v379-BAL END ==== */
 // The manifest shortcut lands on #deck; honour it, and any later hash change.
 function openFromHash(){
   if (location.hash === "#deck") openDeck();
