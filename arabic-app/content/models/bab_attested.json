@@ -1,8 +1,8 @@
 {
  "note": "Form-I bābs the shelf attests (the stories' tokens and the books' cited past–present pairs) for roots no package paradigm labels — MAIN-source training rows for the bāb model (tools/ml/bab_attest.py; the source rule: no outside library)",
- "roots": 122,
+ "roots": 121,
  "bySrc": {
-  "text": 76,
+  "text": 75,
   "pairs+text": 42,
   "majority+text": 3,
   "majority+pairs+text": 1
@@ -13,10 +13,10 @@
   "samia": 14,
   "fataha": 34,
   "daraba": 27,
-  "karuma": 4
+  "karuma": 3
  },
  "precisionOnPackageRoots": {
-  "agree": 348,
+  "agree": 350,
   "disagree": 15,
   "agreeByMajority": 45,
   "disagreeByMajority": 7,
@@ -26,7 +26,7 @@
     "disagree": 0
    },
    "defective": {
-    "agree": 64,
+    "agree": 65,
     "disagree": 4
    },
    "hamzated": {
@@ -34,7 +34,7 @@
     "disagree": 0
    },
    "sound": {
-    "agree": 256,
+    "agree": 257,
     "disagree": 11
    }
   }
@@ -1030,19 +1030,6 @@
    ]
   },
   {
-   "root": "ط ه ر",
-   "bab": "karuma",
-   "src": [
-    "text"
-   ],
-   "n": 11,
-   "at": [
-    "al-tibyan-fi-iarab-al-quran-ukbari-src.txt يَطْهُرْنَ",
-    "al-tibyan-fi-iarab-al-quran-ukbari-src.txt يَطْهُرْنَ",
-    "al-tibyan-fi-iarab-al-quran-ukbari-src.txt طَهُرْنَ"
-   ]
-  },
-  {
    "root": "ع ب أ",
    "bab": "fataha",
    "src": [
@@ -1845,7 +1832,7 @@
   {
    "root": "ح ز ن",
    "past": {
-    "i": 14,
+    "i": 19,
     "a": 3
    },
    "pres": {
@@ -2474,7 +2461,7 @@
   {
    "root": "ل ب س",
    "past": {
-    "i": 10,
+    "i": 11,
     "a": 2
    },
    "pres": {
@@ -2487,7 +2474,7 @@
     "qisas-al-nabiyyin-1:15:s21:1 وَتَلْبَسُ",
     "qisas-al-nabiyyin-1:15:s21:7 يَلْبَسُونَ",
     "qisas-al-nabiyyin-2:19:s5:12 وَيَلْبَسُونَ",
-    "siyar-al-shaykh-al-mufid:2:s2:11 يَلْبَسُ"
+    "rihla-07-al-jalid:1:s2:1 لَبِسَ"
    ]
   },
   {
@@ -2643,7 +2630,7 @@
   {
    "root": "ه ل ك",
    "past": {
-    "a": 25
+    "a": 37
    },
    "pres": {
     "i": 19,
@@ -2655,8 +2642,8 @@
     "al-usul-al-munifa:2:s23:29 هَلَكَ",
     "ashab-al-fil:1:s8:1 فَهَلَكَ",
     "fiqh-hidaya-al-wadia:1:s1:8 هَلَكَتْ",
-    "habil-wa-qabil:4:s4:13 هَلَكَ",
-    "hud-wa-aad:3:s10:1 فَهَلَكَ"
+    "fiqh-mukhtar-al-ariya:1:s3:3 فَهَلَكَتْ",
+    "fiqh-mukhtar-al-luqata:3:s7:2 هَلَكَتْ"
    ]
   }
  ],
@@ -2698,12 +2685,13 @@
     "i": 1
    },
    "pres": {
-    "u": 3
+    "u": 5
    },
    "at": [
     "sharh-al-shafiya-radi-src.txt نَكِلَ يَنْكُل",
-    "sharh-al-shafiya-radi-src.txt يَنْكُل",
-    "sharh-al-shafiya-radi-src.txt يَنْكُلُ"
+    "fiqh-mukhtar-al-wadia:3:s1 يَنْكُلَ",
+    "fiqh-mukhtar-al-wadia-src.txt يَنْكُلَ",
+    "sharh-al-shafiya-radi-src.txt يَنْكُل"
    ]
   }
  ],
