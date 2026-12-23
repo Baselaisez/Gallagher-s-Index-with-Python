@@ -23746,8 +23746,8 @@ objects deep-equal to today's (`tools/pack_test.js`, both unpack paths, all stor
 
 **2 · Stored Brotli (step B), only on a host that proves itself.** `tools/stored_br.js` makes `<bundle>.b/` with `*.b.js` / `*.b.bin` (Brotli 11 under a name of its own; the 22 Dec fault was a rewrite whose
 FilesMatch did not see the new name, so visitors got raw bytes). `deploy_upload.sh` first uploads a probe folder and compares bytes and headers as a browser with and without Brotli sees them; only then the stored page goes up, and its
-real files are asked again. Any wrong answer → the plain packed page. The page, the worker and the entrance page fall back from `.b.` to the plain name by themselves. **One switch keeps B at home: `DEPLOY_STORED=0`**
-(default in the line `STORED="${DEPLOY_STORED:-1}"`; the workflow on main is not touched).
+real files are asked again. Any wrong answer → the plain packed page. The page, the worker and the entrance page fall back from `.b.` to the plain name by themselves. **B stays at home until its browser proof is complete: the switch `DEPLOY_STORED` is 0**
+(the line `STORED="${DEPLOY_STORED:-0}"`; 1 offers it to the host; the workflow on main is not touched).
 
 **3 · A lab tool without the whole shelf (`Lab375`, next to `Late374` in reader.html).** The tools whose answer is a table's open on the tables alone; the frames of the others open and only their answer waits, with
 «n / N stories» in its place; `sarf` and `model` wait whole. Which is which was measured by who READS `STORIES`: `node tools/lab_reads.js` (44 tools: no story read before the shelf, the page the same byte for byte after it). **A new
