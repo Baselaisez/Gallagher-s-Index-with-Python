@@ -1326,5 +1326,5 @@ its size and gets v320's invisible 44 px hit area, a control in a sheet grows; r
 
 ## v380 — search and backup
 
-- **A story found by its name stands above the word hits**, in the same row as an in-text hit (`.txt-hit`): three, then one button for all. The words a student looked for must stay on the first screen.
+- **A story found by its name stands above the word hits**, in the same row as an in-text hit (`.txt-hit`): three, then one button for all. A story found only by its subtitle stands there only when no word was found: the words a student looked for come as near to the top as they can.
 - **Before something is replaced, both sides are shown** (date, cards, stories started, sentences read), and a line says so when this device holds more. A failure says first what stayed as it was.
