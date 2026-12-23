@@ -57,16 +57,22 @@ def bump(d, k, n=1):
 
 
 def twins():
-    """(v373-TWIN) the lexicon and the ẓarf reading as twins: the token oracle's nn / zarf / endV fields come from them."""
+    """(v373-TWIN) the lexicon and the ẓarf reading as twins: the token oracle's nn / zarf / endV fields come from them.
+    (v380-OOP) and the diptote's (nahw/mamnu380.py): the oracle's ``mamnu`` field and the sign classifier's question."""
     import importlib.util
     from qissa_core.core_grammar.nahw.istilah import Istilah
+    from qissa_core.core_grammar.nahw.mamnu380 import MamnuEngine
     from qissa_core.core_grammar.nahw.noun_lexicon import NounLexicon
+    from qissa_core.core_grammar.nahw.vouch380 import VerbVouch
     from qissa_core.core_grammar.nahw.zarf import ZarfReader
+    from qissa_core.core_grammar.sarf.corpus_index import VerbIndex
     spec = importlib.util.spec_from_file_location("build_prototype", os.path.join(APP, "tools", "build_prototype.py"))
     bp = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(bp)
     tr = bp.load_irab_tr()
-    return NounLexicon.from_stories([bp.build_story(p, tr) for p in bp.discover()], Istilah.load()), ZarfReader()
+    stories = [bp.build_story(p, tr) for p in bp.discover()]
+    lx = NounLexicon.from_stories(stories, Istilah.load())
+    return lx, ZarfReader(), MamnuEngine(lx, VerbVouch(VerbIndex.from_stories(stories, lx)))
 
 
 def compare(lines, hoca=None, tw=None):
@@ -81,7 +87,7 @@ def compare(lines, hoca=None, tw=None):
         d = json.loads(ln)
         if d.get("head"):
             eng = CaseEngine(Laws(frozenset(d["MABNI"]), frozenset(d["JARR"])))
-            sign = SignClassifier(frozenset(d["MABNI"]))
+            sign = SignClassifier(frozenset(d["MABNI"]), diptotes=tw[2] if tw is not None else None)
             continue
         if "rows" not in d:
             continue
@@ -91,13 +97,14 @@ def compare(lines, hoca=None, tw=None):
         rows = [Row(r) for r in d["rows"]]
         if tw is not None:
             from qissa_core.core_grammar.nahw.token_oracle import TwinTokenOracle
-            T = out.setdefault("twins", {"tokens": 0, "nn": 0, "zarf": 0, "endV": 0, "differ": {}, "first": []})
-            d["o"] = [TwinTokenOracle(o or {}, d["rows"][i], tw[0], tw[1]) for i, o in enumerate(d["o"])]
+            T = out.setdefault("twins", {"tokens": 0, "nn": 0, "zarf": 0, "endV": 0, "mamnu": 0, "differ": {}, "first": []})
+            d["o"] = [TwinTokenOracle(o or {}, d["rows"][i], *tw) for i, o in enumerate(d["o"])]
             for o in d["o"]:
                 T["tokens"] += 1
                 T["nn"] += len(o._o.get("nn") or {})
                 T["zarf"] += "zarf" in o._o
                 T["endV"] += "endV" in o._o
+                T["mamnu"] += "mamnu" in o._o
                 for k, xs in o.compare().items():
                     T["differ"][k] = T["differ"].get(k, 0) + len(xs)
                     if len(T["first"]) < 12:

@@ -1,23 +1,26 @@
-"""The case twin's token oracle with three of its fields answered by twins (v373-TWIN).
+"""The case twin's token oracle with four of its fields answered by twins (v373-TWIN, v380-OOP).
 
 ``CaseEngine.claim`` (nahw/case.py) reads, per token, the answers of the engines it consults (tools/case_page371.js records them as ``o``).
-Three of them have Python twins now:
+These have Python twins:
 
 * ``nn``    ``RootFinder.nounFromCorpus`` of the word, the word without its joiner and the word before — :class:`~.noun_lexicon.NounLexicon`,
   in the record's own shape (``{pos, lemma, gloss: {en, tr} | None, plural}``);
 * ``zarf``  ``TaalluqEngine.zarfBase328`` of the row — :class:`~.zarf.ZarfReader` ``base`` (``{base, hasPron, time?}``);
-* ``endV``  ``TaalluqEngine.endVowel328`` of the row — ``ZarfReader.end_vowel``.
+* ``endV``  ``TaalluqEngine.endVowel328`` of the row — ``ZarfReader.end_vowel``;
+* ``mamnu`` (v380-OOP, given ``diptotes``) ``MamnuEngine.verdict`` of the word without its joiner — :class:`~.mamnu380.MamnuEngine`, as
+  ``{sure, barred, mabni}``.
 
-``TwinTokenOracle(o, row, lexicon, zarf)`` is the record ``o`` with those three answered by the twins (only where the record holds the field:
+``TwinTokenOracle(o, row, lexicon, zarf, diptotes)`` is the record ``o`` with those answered by the twins (only where the record holds the field:
 the page asks the ẓarf of no particle); every other field is the record's. ``compare()`` says where the twins and the record part.
 """
 
 from __future__ import annotations
 
+import re
 from typing import Any, Dict, Iterator, List, Mapping, Optional
 
 from .noun_lexicon import NounLexicon
-from .text import js_str
+from .text import js_str, nfc
 from .zarf import ZarfReader
 
 
@@ -46,11 +49,11 @@ class _Nouns(Mapping):
 
 
 class TwinTokenOracle(Mapping):
-    """One token's oracle: ``nn``, ``zarf`` and ``endV`` from the twins, the rest from the record."""
+    """One token's oracle: ``nn``, ``zarf``, ``endV`` (and ``mamnu``) from the twins, the rest from the record."""
 
-    TWINNED = ("nn", "zarf", "endV")
+    TWINNED = ("nn", "zarf", "endV", "mamnu")
 
-    def __init__(self, o: Mapping[str, Any], row: Mapping[str, Any], lexicon: NounLexicon, zarf: ZarfReader) -> None:
+    def __init__(self, o: Mapping[str, Any], row: Mapping[str, Any], lexicon: NounLexicon, zarf: ZarfReader, diptotes: Optional[Any] = None) -> None:
         self._o, self._row, self._lx, self._zr = o or {}, row, lexicon, zarf
         self._mine: Dict[str, Any] = {}
         if "nn" in self._o:
@@ -60,6 +63,9 @@ class TwinTokenOracle(Mapping):
             self._mine["zarf"] = None if z is None else dict({"base": z.base, "hasPron": z.has_pron}, **({} if z.time is None else {"time": z.time}))
         if "endV" in self._o:
             self._mine["endV"] = zarf.end_vowel(row)
+        if "mamnu" in self._o and diptotes is not None:
+            v = diptotes.verdict(re.sub("^[وف]َ", "", nfc(js_str(row.get("w"))), count=1))
+            self._mine["mamnu"] = None if v is None else {"sure": v.sure, "barred": v.barred, "mabni": v.mabni}
 
     def __getitem__(self, k: str) -> Any:
         return self._mine[k] if k in self._mine else self._o[k]
@@ -76,7 +82,7 @@ class TwinTokenOracle(Mapping):
     def compare(self) -> Dict[str, List[Any]]:
         """Where a twinned field and the record part: {field: [[key, record, twin], …]}."""
         out: Dict[str, List[Any]] = {}
-        for k in ("zarf", "endV"):
+        for k in ("zarf", "endV", "mamnu"):
             if k in self._mine and self._mine[k] != self._o.get(k):
                 out.setdefault(k, []).append([k, self._o.get(k), self._mine[k]])
         if "nn" in self._mine:

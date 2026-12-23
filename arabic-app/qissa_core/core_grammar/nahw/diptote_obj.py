@@ -6,8 +6,9 @@ A pass the vowelling decision lays over its reading (v330, «ابْتَلَى إ
 ḍamma: the loop read the first as the doer, the written vowels say the first is the object, put first, and the second the doer. Not after a
 sister of kāna (``pk`` «kana», ``DabtEngine.KANA_FORMS``), a passive, a stop, a joined second noun, or a noun after a jarr letter.
 
-``apply(rows, out, verdict, orig, punct_at)`` changes ``out`` in place as the page does. ``MamnuEngine.verdict`` has no twin: its answers
-for the words the pass asks are handed in (``verdict(word)`` → ``{sure, barred, mabni}`` or None; recorded by tools/kana_page373.js).
+``apply(rows, out, verdict, orig, punct_at)`` changes ``out`` in place as the page does. (v380-OOP) ``MamnuEngine.verdict`` is asked of its twin:
+``DiptoteObject(diptotes=MamnuEngine(lexicon, vouch))`` (nahw/mamnu380.py) needs no ``verdict``. One handed in (``verdict(word)`` →
+``{sure, barred, mabni}`` or None, the page's answers recorded by tools/kana_page373.js) is asked instead.
 Held to the page by «v373-TWIN — the decision's passes: kanaGate327, diptoteObj330».
 """
 
@@ -31,11 +32,16 @@ def _num(x: Any) -> bool:
 class DiptoteObject:
     """``DabtEngine.diptoteObj330``."""
 
-    def __init__(self, kana_forms: Optional[Iterable[str]] = None) -> None:
+    def __init__(self, kana_forms: Optional[Iterable[str]] = None, diptotes: Optional[Any] = None) -> None:
+        self.diptotes = diptotes
         self.kana_forms = frozenset(GT.KANA_FORMS if kana_forms is None else kana_forms)
 
-    def apply(self, rows: Sequence[Row], out: List[Optional[Dict[str, Any]]], verdict: Callable[[str], Optional[Mapping[str, Any]]],
+    def apply(self, rows: Sequence[Row], out: List[Optional[Dict[str, Any]]], verdict: Optional[Callable[[str], Optional[Mapping[str, Any]]]] = None,
               orig: Optional[Sequence[str]] = None, punct_at: Optional[Iterable[int]] = None) -> None:
+        if verdict is None:
+            if self.diptotes is None:
+                raise ValueError("DiptoteObject asks MamnuEngine.verdict: build it with diptotes=… or hand a verdict in")
+            verdict = self.diptotes.verdict
         orig = list(orig or [])
         stops = set(punct_at) if punct_at is not None else None
 
