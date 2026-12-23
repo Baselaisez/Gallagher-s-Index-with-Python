@@ -3652,6 +3652,103 @@ body:not(.lib-mode) header.app::before { opacity: .22; }
   #story.rows368 .today-card .tc-go { padding-inline: var(--s3); } }
 @media (min-width: 861px) { #story > .today-card { margin-top: var(--s3); } }
 
+/* ==== v376-GAM BEGIN · the answer dock, the end of a round, the labs' first screen (DESIGN.md «The answer dock»; CLAUDE.md «v376-GAM»). Tokens only. */
+:root { --bar376: 0px; } @media (max-width: 860px) { :root { --bar376: calc(58px + env(safe-area-inset-bottom, 0px)); } }
+/* a round keeps ONE sheet height: an answer opens its explanation without moving the question or the options under the thumb */
+.sheet-inner:has(> .q-head), .sheet-inner:has(> .end376), .sheet-inner:has(> .match-grid) { display: flex; flex-direction: column; box-sizing: border-box; padding-bottom: var(--s4); }
+@media (max-width: 860px) { .sheet-inner:has(> .q-head), .sheet-inner:has(> .end376), .sheet-inner:has(> .match-grid) { min-height: calc(min(88dvh, 100dvh - var(--s7) - env(safe-area-inset-top, 0px)) - var(--s5)); padding-bottom: calc(var(--bar376) + var(--s2)); } }
+.sheet-inner > .q-head { width: 100%; box-sizing: border-box; }
+.q-bar.seg376 { display: flex; gap: 3px; height: 8px; background: none; overflow: visible; }
+.q-bar.seg376 > i { display: none; }
+.seg376 > s { flex: 1; border-radius: var(--r-full); background: var(--sf2); text-decoration: none; }
+.seg376 > s.ok { background: var(--ok); }
+.seg376 > s.no { background: transparent; box-shadow: inset 0 0 0 2px var(--danger); }   /* a miss is hollow: told by its shape, not only its colour */
+.seg376 > s.now { background: color-mix(in srgb, var(--accent) 45%, var(--sf2)); }
+/* the options: Turkish and English read left to right in the interface face; the verdict sits on the option's edge and never pushes its words */
+.opts button { border-width: 2px; }
+.opts button:not([lang="ar"]) { unicode-bidi: plaintext; text-align: start; }
+.opts.lat376 { direction: ltr; } .opts.lat376 button:not([lang="ar"]) { unicode-bidi: normal; direction: ltr; font-family: var(--ui-font); font-size: var(--t-md); line-height: 1.45; text-align: start; padding: var(--s3) var(--s4); }
+.opts.lat376 button [lang="ar"] { font-family: var(--ar-font); font-size: 1.35em; }
+.opts button[data-mark]::after { position: absolute; inset-inline-end: var(--s3); top: -11px; margin: 0; line-height: 1.3; }
+.opts button.wrongpick, .opts button.right { overflow: visible; }
+/* the dock: the verdict and the one next step, always in the same place, above the thumb bar */
+.dock376 { position: sticky; bottom: var(--bar376); z-index: 2; margin: auto calc(-1 * var(--s4)) 0; padding: var(--s3) var(--s4); display: flex; align-items: center; gap: var(--s3);
+  background: color-mix(in srgb, var(--ok) 12%, var(--panel)); border-top: 2px solid var(--ok); font-family: var(--ui-font); }
+.dock376.no { background: color-mix(in srgb, var(--danger) 9%, var(--panel)); border-top: 2px dashed var(--danger); }
+.dock376 > svg { flex: none; width: 32px; height: 32px; color: var(--ok); } .dock376.no > svg { color: var(--danger); }
+.dock376 .d-t { flex: 1; min-width: 0; min-height: 48px; display: grid; align-content: center; gap: 2px; border: 0; background: none; padding: 0; text-align: start; cursor: pointer; font: 500 var(--t-sm)/1.35 var(--ui-font); color: var(--ink-soft); }
+.dock376 .d-t > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dock376 .d-t b { font-size: var(--t-md); color: var(--ink); }
+.dock376 .d-t [lang="ar"] { font-family: var(--ar-font); font-size: 1.2rem; line-height: 1.5; color: var(--ink); }
+.dock376 .d-t .d-w { color: color-mix(in srgb, var(--accent) 80%, var(--ink)); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.dock376 .combo { margin: 0; border: 0; padding: 0; background: none; font: 600 var(--t-sm) var(--ui-font); color: color-mix(in srgb, var(--ok) 70%, var(--ink)); }
+.dock376 #qNext { flex: none; min-height: 48px; min-width: 104px; max-width: 46%; }
+.dock-pad376 { flex: none; height: var(--s3); }
+.match-say376 { min-height: 3.2em; margin: var(--s2) 0 0; font: 500 var(--t-sm)/1.5 var(--ui-font); color: var(--ink-soft); } .match-say376 [lang="ar"] { font-family: var(--ar-font); font-size: 1.3rem; color: var(--ink); }
+.match-grid button.miss376 { border: 1px dashed var(--danger); background: color-mix(in srgb, var(--danger) 9%, var(--panel)); }
+.match-grid button.hit376 { opacity: 1; border: 1px solid var(--ok); background: color-mix(in srgb, var(--ok) 14%, var(--panel)); }
+/* the end of a round: what was learned, the missed ones first with their rule, one next step */
+.end376 { font-family: var(--ui-font); display: flex; flex-direction: column; flex: 1; }
+.end376 h3 { font: 700 var(--t-xl)/1.25 var(--ui-font); margin: 0 0 var(--s3); }
+.end376 .seg376 { display: flex; gap: 4px; height: 12px; margin: 0 0 var(--s2); }
+.end376 h3:focus { outline: none; }
+.end376 .e-sub { margin: 0 0 var(--s3); font-size: var(--t-sm); color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 0 var(--s4); }
+.end376 h4 { margin: var(--s4) 0 var(--s1); font: 700 var(--t-md) var(--ui-font); }
+.end376 ul { list-style: none; margin: 0; padding: 0; }
+.end376 li { padding: var(--s3) 0; border-top: 1px solid var(--line); }
+.end376 .e-a, .end376 .e-c { text-align: left; }
+.end376 .e-a { font: 600 var(--t-md)/1.5 var(--ui-font); overflow-wrap: anywhere; } .end376 .e-a [lang="ar"], .end376 .e-a[lang="ar"] { font-family: var(--ar-font); font-size: 1.3rem; line-height: 1.7; }
+.end376 .e-c { color: var(--ink-soft); font-size: var(--t-sm); line-height: 1.6; } .end376 .e-c [lang="ar"] { font-family: var(--ar-font); font-size: 1.2rem; color: var(--ink); }
+.end376 details > summary { min-height: var(--tap); display: flex; align-items: center; cursor: pointer; font-size: var(--t-sm); font-weight: 600; color: var(--accent); }
+.end376 .game-why { margin: 0; padding-inline: var(--s3); }
+.end376 details > div { padding: 0 0 var(--s2); }
+.end-foot376 { position: sticky; bottom: var(--bar376); margin: auto calc(-1 * var(--s4)) 0; padding: var(--s3) var(--s4); background: var(--panel); border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto; gap: var(--s2); }
+.end-foot376 .btn { min-height: 48px; }
+/* the labs: the first line of the note, an example already worked by the lab's own engine, and one tap to the learner's own */
+.fold376 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-bottom: 0; }
+.more376 { border: 0; background: none; padding: 0; min-height: var(--tap); font: 600 var(--t-sm) var(--ui-font); color: var(--accent); cursor: pointer; text-align: start; }
+.ex376 { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; font-family: var(--ui-font); margin: 0 0 var(--s3); }
+.ex376 > span { flex-basis: 100%; font-size: var(--t-sm); color: var(--ink-soft); }
+.ex376 button { min-height: var(--tap); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); color: var(--ink); padding: 0 var(--s3); font: 600 var(--t-sm) var(--ui-font); cursor: pointer; }
+.ex376 button[lang="ar"] { font-family: var(--ar-font); font-size: 1.2rem; font-weight: 400; } .ex376 button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.waqf-table .rule .ar { white-space: normal; }   /* the rule wrapped nowhere and ran out of the sheet */
+@media (max-width: 860px) { #toast { visibility: hidden; transition: transform var(--dur-base) var(--ease), visibility 0s var(--dur-base); } #toast.show { visibility: visible; transition-delay: 0s; } .sheet-open347 #toast { bottom: calc(var(--bar376) + 84px); } }   /* a spent toast stayed over the thumb bar */
+.sheet-inner:has(> #mDone .end376) > :is(.match-grid, .match-say376, .fade-note, .game-meta, .tabs) { display: none; }
+/* the day's three, from the learner's own weak rule; the proverbs read; a chapter's end */
+.quest376 { margin: 0 0 var(--s4); font-family: var(--ui-font); } .quest376 h4 { margin: 0 0 var(--s1); font: 700 var(--t-md) var(--ui-font); }
+.quest376 ul { list-style: none; margin: 0; padding: 0; }
+.quest376 li > * { width: 100%; min-height: 52px; box-sizing: border-box; display: flex; align-items: center; gap: var(--s3); padding: var(--s2) 0; border: 0; border-top: 1px solid var(--line); background: none; color: var(--ink); font: 500 var(--t-sm)/1.45 var(--ui-font); text-align: start; }
+.quest376 li > button { cursor: pointer; } .quest376 li .q-tx { flex: 1; min-width: 0; } .quest376 li [lang="ar"] { font-family: var(--ar-font); font-size: 1.25rem; }
+.quest376 li .q-n { flex: none; font-weight: 600; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.quest376 li .q-o { flex: none; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font: 700 14px/1 var(--ui-font); color: var(--panel); }
+.quest376 li.done .q-o { background: var(--ok); border-color: var(--ok); } .quest376 li.done .q-n { color: color-mix(in srgb, var(--ok) 70%, var(--ink)); }
+.cards376 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); margin: var(--s2) 0 0; }
+.card376 { min-height: 132px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: var(--s2); padding: var(--s3) var(--s2); border-radius: var(--r-md); text-align: center; cursor: pointer; font-family: var(--ui-font); border: 1px dashed var(--line); background: none; color: var(--ink-soft); }
+.card376 [lang="ar"] { font-family: var(--ar-font); font-size: 1.25rem; line-height: 1.6; } .card376 span:last-child { font-size: var(--t-xs); line-height: 1.4; }
+.card376.on { border: 1px solid var(--hero); background: var(--hero); color: var(--hero-ink); box-shadow: inset 0 0 0 4px var(--hero), inset 0 0 0 5px color-mix(in srgb, var(--gold) 70%, var(--hero)); }
+.got376 { display: flex; align-items: center; gap: var(--s3); } .got376 .card376 { flex: 1; min-height: 96px; }
+.sheet-inner > .story-end:first-child { max-width: none; }
+.ch-path376 .seg376 { display: flex; gap: 4px; height: 10px; } .ch-path376 p { margin: var(--s2) 0 0; font-size: var(--t-sm); color: var(--ink-soft); }
+.next376 { margin: var(--s3) 0 0; font-size: var(--t-sm); color: var(--ink); line-height: 1.5; } .next376 .bar376 { height: 8px; border-radius: var(--r-full); background: var(--sf2); overflow: hidden; margin: var(--s2) 0 var(--s1); } .next376 .bar376 i { display: block; height: 100%; background: var(--accent); border-radius: inherit; }
+.opts:not(.lat376) button:not([lang="ar"]):has(> [lang="ar"]) { font-family: var(--ui-font); font-size: var(--t-md); } .opts:not(.lat376) button:not([lang="ar"]) > [lang="ar"] { font-family: var(--ar-font); font-size: 1.35em; }
+.set376 { display: grid; gap: var(--s2); } .set376 button { justify-content: space-between; width: 100%; text-align: start; }
+@media (prefers-reduced-motion: no-preference) {
+  .fx376 .opts button.right { animation: hit376 var(--dur-slow) var(--ease); }
+  .fx376 .match-grid .hit376 { animation: hit376 var(--dur-slow) var(--ease); }
+  .fx376 .match-grid .miss376 { animation: miss376 var(--dur-base) var(--ease) 2; }
+  .fx376 .dock376 { animation: dock376 var(--dur-base) var(--ease); }
+  .fx376 .dock376 .tick376 { stroke-dasharray: 24; animation: tick376 var(--dur-slow) var(--ease) both; }
+  .fx376 .q-head .seg376 > s.last { animation: seg376 var(--dur-slow) var(--ease); }
+  .fx376 .dock376.run376 .combo { animation: hit376 var(--dur-slow) var(--ease) .1s; transform-origin: 0 50%; display: inline-block; }
+  .ch-end.fresh376 .ch-states { animation: hit376 var(--dur-slow) var(--ease); transform-origin: 0 50%; }
+  .fx376 .ch-path376 .seg376 > s.ok, .fx376 .end376 .seg376 > s { animation: seg376 var(--dur-slow) var(--ease) both; animation-delay: calc(var(--i) * 45ms); }
+}
+@keyframes hit376 { 40% { transform: scale(1.035); } }
+@keyframes miss376 { 50% { transform: translateX(3px); } }
+@keyframes dock376 { from { transform: translateY(40%); opacity: 0; } }
+@keyframes tick376 { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+@keyframes seg376 { from { transform: scaleX(.2); } }
+/* ==== v376-GAM END ==== */
 </style>
 
 <div class="readbar" id="readbar" aria-hidden="true"><div></div></div>
@@ -6014,6 +6111,7 @@ function openStoryEnd(st){
       <div><b>${all.length}</b><span>${ui().seWords}</span></div>
       <div><b class="se-ac">${inDeck}</b><span>${ui().seInDeck}</span></div>
     </div>
+    ${Cards376.got(st) /* (v376-GAM) */}
     <div class="se-head"><span>${ui().seWordsHead}</span>
       <button class="se-all" data-se-all>${allIn ? ui().seRemoveAll : ui().seAddAll}</button></div>
     <div class="se-chips">
@@ -6070,6 +6168,11 @@ function openChapterEnd(st, ch){
       <div><b>${all.length}</b><span>${U.ceWords340}</span></div>
       <div><b class="se-ac">+${n * Xp.READ}</b><span>${U.ceXp340}</span></div>
     </div>
+    ${Chap376.path(st, ch)}
+    <div class="se-actions">
+      ${q ? "" : `<button class="btn primary" data-ce-check>${U.chqOffer.replace("{n}", 3)}</button>`}${Chap376.nextHtml(st, ch) /* (v376-GAM) the path, then the actions, above the words */}
+      <button class="btn${q && !Chap376.next(st, ch) ? " primary" : ""}" data-ce-back>${U.ceLater340}</button>
+    </div>
     ${words.length ? `<div class="se-head"><span>${U.ceWordsH340}</span>
       <button class="se-all" data-ce-all>${allIn ? U.seRemoveAll : U.seAddAll}</button></div>
     <div class="se-chips">
@@ -6077,10 +6180,6 @@ function openChapterEnd(st, ch){
         return `<button class="se-chip${on ? " on" : ""}" data-ce-i="${i}" aria-pressed="${on}"><span class="ar" lang="ar">${w.e.lemma}</span><span>${escapeAttr(T(w.e.gloss).split(/[,(;]/)[0])}</span><span class="se-mark" aria-hidden="true">${on ? "✓" : "+"}</span></button>`; }).join("")}
     </div>
     <p class="se-hint">${U.ceHint340}</p>` : ""}
-    <div class="se-actions">
-      ${q ? "" : `<button class="btn primary" data-ce-check>${U.chqOffer.replace("{n}", 3)}</button>`}
-      <button class="btn${q ? " primary" : ""}" data-ce-back>${U.ceLater340}</button>
-    </div>
   </section>`;
   sheetInner.querySelectorAll("[data-ce-i]").forEach(b => b.addEventListener("click", () => {
     const w = words[+b.dataset.ceI];
@@ -6091,6 +6190,7 @@ function openChapterEnd(st, ch){
   if (aa) aa.addEventListener("click", () => { words.forEach(w => { if (cardSaved("word:" + w.tok.lex) === allIn) toggleSave(w.tok, { sen: w.sen, ti: w.ti }); }); openChapterEnd(st, ch); });
   const ck = sheetInner.querySelector("[data-ce-check]"); if (ck) ck.addEventListener("click", () => startChapterCheck(st, ch));
   sheetInner.querySelector("[data-ce-back]").addEventListener("click", () => closeSheet());
+  Chap376.bind(st, ch);   /* (v376-GAM) */
   showSheet();
 }
 
@@ -6158,7 +6258,7 @@ function markRead(sen, ch){
     countActivity("read");
     // (v338) the read that finishes a chapter: counted for the Today card, and the chapter's foot offers its questions
     const chx = ch || (typeof sen === "string" ? null : ((SENTENCE_FLAT.find(f => f.sen === sen) || {}).ch || chapterOf(CUR, sen)));
-    if (chx && chapterRead(CUR, chx)) { const t = rollDay(); t.chDone = (t.chDone || 0) + 1; lessonSave(t); refreshChapterMarks(CUR, chx); }
+    if (chx && chapterRead(CUR, chx)) { const t = rollDay(); t.chDone = (t.chDone || 0) + 1; lessonSave(t); refreshChapterMarks(CUR, chx); if (!Late374.code()) Chap376.fresh(CUR, chx); /* (v376-GAM) */ }
     // The completion moment: exactly once, on the read that finishes the story.
     const st = storyStats(CUR);
     if (st.total && st.read === st.total) {
@@ -6440,7 +6540,7 @@ function openDoorSettings340(){
           <button data-set-ui="en" class="${state.uiLang === "en" ? "on" : ""}">English</button>
           <button data-set-ui="tr" class="${state.uiLang === "tr" ? "on" : ""}">Türkçe</button></div></div>
       <div class="set-group"><span class="ls-lbl">${U.setTheme340}</span>${themeCardsHtml()}</div>
-      ${Door368.settingsHtml()}${LevelEv344.html()}${Review344.settingsHtml()}${Listen347.settingsHtml()}${Studio347.settingsHtml()}${Guide351.settingsHtml()}${About371D.html()}`;   // (v371-D) «About / Hakkında»: the copyright
+      ${Door368.settingsHtml()}${LevelEv344.html()}${Review344.settingsHtml()}${Listen347.settingsHtml()}${Studio347.settingsHtml()}${Guide351.settingsHtml()}${Fx376.settingsHtml()}${About371D.html()}`;   // (v371-D) «About / Hakkında»: the copyright
     sheetInner.querySelectorAll("[data-set-ui]").forEach(b => b.addEventListener("click", () => {
       const t = document.querySelector(`#uiLangSeg [data-ui="${b.dataset.setUi}"]`); if (t) t.click();
       openDoorSettings340();
@@ -6449,6 +6549,7 @@ function openDoorSettings340(){
     LevelEv344.bind(draw); Review344.bindSettings(draw);   // (v344)
     Studio347.bindSettings(draw);   // (v347) the voice sheet and the narration studio
     Guide351.bindSettings();   // (v351) the Guide page
+    Fx376.bindSettings();   // (v376-GAM) motion, sound, vibration, the round's summary
     Door368.bindSettings();   // (v368-D) the library's view: rows / list
   };
   draw();
@@ -6817,7 +6918,7 @@ function gameScopeBanner(){
   </div>`;
 }
 function runQuiz(cfg){
-  // combo counts CONSECUTIVE right answers; it survives a resume because it
+  // combo counts CONSECUTIVE right answers (drawn in the dock since v376-GAM); it survives a resume because it
   // lives in G with the round, and it resets on the first miss — the little
   // 🔥 chip is feedback, not score, so it renders only from 2 up.
   const G = { i: 0, score: 0, combo: 0, answered: null, opts: null, optsFor: -1 };
@@ -6849,7 +6950,6 @@ function runQuiz(cfg){
           done && o.ok ? "right" : (done && oi === G.answered ? "wrongpick" : "")}"${
           done && o.ok ? ` data-mark="✓ ${escapeAttr(ui().qRight340)}"` : done && oi === G.answered ? ` data-mark="✗ ${escapeAttr(ui().qWrong340)}"` : ""}>${o.html}</button>`).join("") + `</div>
       <div class="game-meta"><span>${ui().score}: ${G.score}</span>${
-        G.combo >= 2 ? `<span class="combo">🔥 ×${G.combo}</span>` : ""}${
         cfg.deadline ? `<span class="clock105" id="qClock">⏱ ${Math.max(0, Math.ceil((cfg.deadline - Date.now()) / 1000))} ${ui().hizliClock}</span>` : ""}</div><div id="qWhy"></div>`;
     document.getElementById("gBack").addEventListener("click", () => { QUIZ_RESUME = null; clearInterval(G.tick105); (cfg.back || openGames)(); });
     if (cfg.deadline) {
@@ -6877,8 +6977,10 @@ function runQuiz(cfg){
         // tally lives on this hook. A resume never lands here (same guarantee
         // as the Elo line above), so nothing double-counts.
         if (cfg.onAnswer) try { cfg.onAnswer(it, opts[G.answered].ok); } catch (e) {}
+        try { Joy376.mark(cfg, it, opts, G); } catch (e) {}   /* (v376-GAM) the round's own record, before the page is redrawn */
         draw();
       }));
+      Joy376.dress(cfg, G, opts, false);   /* (v376-GAM) */
       return;
     }
     const picked = opts[G.answered], right = opts.find(o => o.ok);
@@ -6899,8 +7001,9 @@ function runQuiz(cfg){
     extras.forEach((x, k) =>
       document.getElementById("qX" + k).addEventListener("click", () => x.run(it)));
     document.getElementById("qNext").addEventListener("click", () => {
-      if (++G.i < cfg.items.length) draw(); else if (cfg.deadline) draw(); else { QUIZ_RESUME = null; if (lessonRoundEnd(cfg)) return; cfg.restart(); }   /* (v338) a coach round from the Today card ends its step */
+      if (++G.i < cfg.items.length) draw(); else if (cfg.deadline) draw(); else { QUIZ_RESUME = null; if (lessonRoundEnd(cfg)) return; if (Joy376.end(cfg, G)) return; cfg.restart(); }   /* (v338) a coach round from the Today card ends its step; (v376-GAM) then the round's end screen */
     });
+    Joy376.dress(cfg, G, opts, true);   /* (v376-GAM) the dock */
   }
   QUIZ_RESUME = { redraw: draw };
   draw();
@@ -20916,6 +21019,7 @@ const LabFrame = {
     const t = LAB_TOOLS.find(x => x.id === conjState.lab); if (!t) return;
     body.querySelectorAll(":scope > .tool-head").forEach(x => x.remove());
     body.insertAdjacentHTML("afterbegin", this.head(t));
+    Lab376.dress(body);   /* (v376-GAM) */
     this.foot();
   },
   foot(){ const body = document.getElementById("labBody"); if (!body || conjState.lab === "home" || document.getElementById("qwait374")) return;
@@ -20928,7 +21032,7 @@ const LabFrame = {
       body.querySelectorAll(".tool-foot [data-note]").forEach(b => b.addEventListener("click", () => openRef(b.dataset.note))); }
   },
 };
-function renderLabBody(){ renderLabBody0(); try { LabFrame.decorate(); } catch (e) {} }
+function renderLabBody(){ Lab376.prep(); renderLabBody0(); try { LabFrame.decorate(); } catch (e) {} }   /* (v376-GAM) an example worked on an empty lab */
 function renderLabBody0(){
   const body = document.getElementById("labBody");
   if (!body) return;
@@ -43503,10 +43607,12 @@ function openStats(){
     ${eloMapHtml()}
     ${ProgressPage.xpHtml()}
     ${ProgressPage.pathHtml()}
+    ${Cards376.html() /* (v376-GAM) */}
     ${ProgressPage.badgesHtml()}
     ${Backup.html()}
     ${ReviewNotes.statsHtml()}`;
   Backup.bind(sheetInner);
+  Cards376.bind(sheetInner);   /* (v376-GAM) */
   ReviewNotes.bind(sheetInner);
   const mg = sheetInner.querySelector("#eloMapGo");
   if (mg) mg.addEventListener("click", () => (COACH_GAME[mg.dataset.area] || COACH_GAME.vocab)());
@@ -50162,7 +50268,7 @@ class GrammarKernel {
     const wz = WaznEngine.of(w);
     if (wz && wz.root) add("wazn", wz.via === "rules" ? "rule" : "corpus",
       { ar: "الْجَذْرُ وَالْوَزْنُ", en: "Root and measure", tr: "Kök ve vezin" },
-      [[`${wz.root}${wz.wazn ? " — " + wz.wazn : ""}`, wz.weak || ""]]);
+      [[`${wz.root}${wz.wazn ? " — " + wz.wazn : ""}`, typeof wz.weak === "string" ? wz.weak : "" /* (v376-GAM) it printed «true» */]]);
     else miss.push({ ar: "الْجَذْرُ", en: "its root — the letters do not peel to three",
                      tr: "kökü — harfler üçe inmiyor" });
     // (wave 38) a quadriliteral or a late triliteral door: the thirty-five-door table names it
@@ -51659,7 +51765,7 @@ function startTasgir(){
   if (!items.length) { openGames(); return; }
   const E = escapeAttr;
   runQuiz({
-    title: ui().tasgirGame, ask: ui().tasgirAskT, items, restart: startTasgir,
+    title: ui().tasgirGame, ask: ui().jy376Tas /* (v376-GAM) the item names its own question */, items, restart: startTasgir,
     area: "sarf", lvl: it => it.src === "mughni" ? 5 : 4, itemKey: it => "tasgir:" + it.kind + ":" + it.lemma,
     question: it => `<div class="game-q"><span lang="ar" style="font-family:var(--ar-font);font-size:1.6rem">${E(it.lemma)}</span>
       <div class="sigha">${it.kind === "tasgir" ? ui().tasgirAskT : ui().tasgirAskN}${it.gloss ? " · " + E(T(it.gloss)) : ""}</div></div>`,
@@ -53056,7 +53162,7 @@ function openGames(){
   };
   const gHead = (ar, label) => `<div class="game-group"><span class="ar" lang="ar">${ar}</span>${label}</div>`;
   sheetInner.innerHTML = `<div class="tabs"><button class="on">${ui().games}</button></div>
-    ${gameScopeBanner()}${hubTaskHtml()}<div class="game-pick">
+    ${gameScopeBanner()}${hubTaskHtml()}${Quest376.html() /* (v376-GAM) */}<div class="game-pick">
     ${gHead("مُفْرَدَات", ui().gGroupVocab)}
     ${gCard("gMatch", "🀄", ui().match, ui().matchDesc, fadeLine)}
     ${gCard("gCloze", "✏️", ui().clozeGame, ui().clozeDesc, fadeLine)}
@@ -53222,12 +53328,14 @@ function renderMatch(){
   document.getElementById("gBack").addEventListener("click", openGames);
   sheetInner.querySelectorAll(".match-grid [data-i]").forEach(b =>
     b.addEventListener("click", () => pickMatch(+b.dataset.i)));
+  Joy376.matchSay();   /* (v376-GAM) */
   if (M.found === M.total) {
     const secs = Math.round((Date.now() - M.start) / 1000);
     document.getElementById("mDone").innerHTML =
       `<div class="game-why">${ui().matchDone} ${M.moves} ${ui().moves.toLowerCase()}, ${secs}s.</div>
        <div class="sheet-actions"><button class="btn primary" id="replayM">${ui().replay}</button></div>`;
     document.getElementById("replayM").addEventListener("click", startMatch);
+    Joy376.matchEnd();   /* (v376-GAM) the round's words, the ones that slipped first */
   }
 }
 function pickMatch(i){
@@ -53238,6 +53346,7 @@ function pickMatch(i){
   M.moves++;
   const f = M.cards[M.first];
   if (f.pair === c.pair && f.kind !== c.kind) { f.matched = c.matched = true; M.found++; }
+  Joy376.matchTry(f, c);   /* (v376-GAM) */
   M.first = null;
   renderMatch();
 }
@@ -53948,7 +54057,8 @@ function hubRecoPick(){
   const RECO = { vocab: ["gCloze", "✏️"], sarf: ["gSarf", "⚙️"], nahw: ["gTahlil", "🎓"], adad: ["gAdad", "🔢"], balagha: ["gWajh", "🎭"] };
   // the weakest area first; an area whose game this scope cannot feed yields to the next-weakest
   const order = EloModel.AREAS.slice().sort((a, b) => state.elo[a] - state.elo[b]);
-  const weak = order.find(a => { const n = GameFactory.supplyKnown(RECO[a][0]); return n === null || n === undefined || n >= 1; }) || order[0];
+  const fresh376 = !Object.values(state.progress || {}).some(p => Object.keys(p).length >= 4);   /* (v376-GAM) the cloze asks only sentences already read: a new reader was sent to a closed game */
+  const weak = order.find(a => { if (a === "vocab" && fresh376) return false; const n = GameFactory.supplyKnown(RECO[a][0]); return n === null || n === undefined || n >= 1; }) || order[0];
   const [gid, em] = RECO[weak] || RECO.vocab;
   const title = { gCloze: ui().clozeGame, gSarf: ui().sarfGame, gTahlil: ui().tahlil, gAdad: ui().adadGame, gWajh: ui().wajhGame }[gid];
   return { gid, em, weak, title };
@@ -53965,6 +54075,7 @@ function hubTaskHtml(){
       <span class="hr-go">${IconSet.svg("play", true)}</span></button>`;
 }
 function bindHubTask(){
+  Quest376.bind();   /* (v376-GAM) */
   const b = document.getElementById("hubReco");
   if (b) b.addEventListener("click", () => { const g = document.getElementById(b.dataset.game); if (g && !g.disabled) g.click(); });
 }
@@ -54523,7 +54634,7 @@ class ProgressPage {
     const my = state.myLevel || 0;
     const steps = [1, 2, 3, 4, 5, 6].map(n => `<span class="${n <= my ? "done" : ""}${n === my ? " mine" : ""}"><i>${n}</i></span>`).join("");
     return `<div class="pg-sec" id="pgPath"><div class="ps-h">${ui().pgPath}</div><div class="pg-path">${steps}</div>
-      <div class="pg-path-sub">${my ? ui().pgPathSub.replace("{n}", my) : ui().pgPathNone}</div></div>`;
+      <div class="pg-path-sub">${my ? ui().pgPathSub.replace("{n}", my) : ui().pgPathNone}</div>${Path376.html() /* (v376-GAM) */}</div>`;
   }
   static badges(){
     const c = corpusStats(), d = deckStats();
@@ -59919,6 +60030,170 @@ class Nahw374 {
 /* the finished line only: a line another engine asks for on its way (nested) is the one below these rules, as the facts are */
 { const L0 = Murib.line; let d = 0; Murib.line = function (rows, i) { let L = !d && !Nahw374.off && arguments.length === 2 ? Nahw374.handed(rows, i) : null; if (!L) { d++; try { L = L0.apply(this, arguments); } finally { d--; } } if (d || Nahw374.off) return L; let v = null; try { d++; v = Nahw374.post(rows, i, L); } catch (e) { Nahw374.err = String(e && e.stack || e); v = null; } finally { d--; } return v || L; }; Murib.line.inner369 = L0.inner369 || L0; }
 /* ==== v374-QWD naḥw END ==== */
+
+/* ==== v376-GAM BEGIN · an answer to every tap, an end to every round, a lab that opens on a result (CLAUDE.md «v376-GAM»).
+   Fx376 (core, small): the learner's switches — motion on, sound and vibration OFF until asked for; every one in Settings.
+   Joy376 (late): the dock under a question, the round's own record, and the end screen that says what was learned. Nothing here
+   writes a question, a rule or a verdict: the words shown are the ones the game's engine (or the authored iʿrāb) already gave.
+   A sentence of the Qurʾān or the ḥadīth is answered quietly: no motion, no sound, no chain. Rewards never threaten a loss. */
+const Fx376 = {
+  KEY: "qissa-fx376",
+  get(){ let o = {}; try { o = JSON.parse(localStorage.getItem(this.KEY) || "{}") || {}; } catch (e) {} return { fx: o.fx !== 0, snd: o.snd === 1, vib: o.vib === 1, end: o.end !== 0, quest: o.quest !== 0 }; },
+  set(k, on){ const o = this.get(); o[k] = on; try { localStorage.setItem(this.KEY, JSON.stringify({ fx: +o.fx, snd: +o.snd, vib: +o.vib, end: +o.end, quest: +o.quest })); } catch (e) {} },
+  settingsHtml(){ const U = ui(), o = this.get();
+    return `<div class="set-group" id="set376"><span class="ls-lbl">${U.fx376T}</span><div class="set376">${[["fx", U.fx376Fx], ["snd", U.fx376Snd], ["vib", U.fx376Vib], ["end", U.fx376End], ["quest", U.fx376Quest]].map(([k, t]) =>
+      `<button class="tbtn rv344-sw${o[k] ? " on" : ""}" type="button" role="switch" aria-checked="${o[k]}" data-fx376="${k}"><span>${t}</span><b>${o[k] ? U.fx376On : U.fx376Off}</b></button>`).join("")}</div></div>`; },
+  bindSettings(){ sheetInner.querySelectorAll("[data-fx376]").forEach(b => b.addEventListener("click", () => { const k = b.dataset.fx376, on = !this.get()[k]; this.set(k, on);
+    b.classList.toggle("on", on); b.setAttribute("aria-checked", on); b.querySelector("b").textContent = on ? ui().fx376On : ui().fx376Off;
+    if (on && (k === "snd" || k === "vib") && typeof Joy376 !== "undefined" && Joy376) Joy376.feel(true, k); })); },
+};
+const Joy376 = {
+  // what is recited is answered quietly: the verse marks, the blessing on the Prophet, or his words introduced
+  SACRED: /[۝﴾﴿ﷺ]|رسول الله|صلى الله عليه|قال الله|قال تعالى|قوله تعالى|النبي/,
+  bare(s){ return String(s || "").normalize("NFC").replace(/[\u064B-\u065F\u0670\u0640]/g, "").replace(/ٱ/g, "ا").replace(/\s+/g, " "); },
+  sacred(s){ return this.SACRED.test(this.bare(s)); },
+  ar(s){ return (String(s).match(/[\u0621-\u064A]/g) || []).length > (String(s).match(/[A-Za-zÇĞİÖŞÜçğıöşüâîûʿʾ]/g) || []).length; },
+  text(html){ const d = document.createElement("div"); d.innerHTML = html; d.querySelectorAll(".ghost").forEach(x => x.remove()); return d.textContent.replace(/\s+/g, " ").trim(); },
+  wrap(s){ return this.ar(s) ? `<span lang="ar" dir="rtl">${escapeAttr(s)}</span>` : escapeAttr(s); },
+  // the word a question asks about: the marked token; a gap with its neighbours; or the item itself
+  clue(right){ const q = sheetInner.querySelector(".game-q, .cat-q"); if (!q) return "";
+    const ms = [...q.querySelectorAll(".target, .ghost-slot, .mn, mark")]; if (ms.length) return ms.map(m => this.text(m.innerHTML)).join(" ").trim();
+    const src = q.querySelector(".cat-qt, .nida-call, .ib-src") || q, w = this.text(src.innerHTML).split(" "), g = w.findIndex(x => x.includes("«ـ"));
+    if (g >= 0) { const a = this.text(right); return (g > 2 ? "… " : "") + w.slice(Math.max(0, g - 2), g + 3).map(x => x.includes("«ـ") ? x.replace(/«ـ+»/, a) : x).join(" ") + (g + 3 < w.length ? " …" : ""); }
+    let s = ""; for (const x of w) { if ((s + " " + x).length > 72) { s += " …"; break; } s = (s + " " + x).trim(); } return s; },
+  // one line of the round's own record, written while the question is still on the page
+  mark(cfg, it, opts, G){ const ok = !!opts[G.answered].ok, right = opts.find(o => o.ok) || opts[G.answered]; (G.log = G.log || []).push({ it, ok, right, picked: opts[G.answered], clue: this.clue(right.html), q: G.i });
+    G.best = Math.max(G.best || 0, G.combo); G.fresh = true; G.calm = this.sacred(sheetInner.textContent); G.anyCalm = G.anyCalm || G.calm;
+    if (!G.calm) this.feel(ok); if (cfg.area !== null) Quest376.answer(cfg, right, ok, G.combo); },
+  segs(log, n, now){ return Array.from({ length: n }, (_, i) => `<s style="--i:${i}" class="${log[i] ? (log[i].ok ? "ok" : "no") + (i === log.length - 1 ? " last" : "") : i === now ? "now" : ""}"></s>`).join(""); },
+  ends(cfg){ return Fx376.get().end && !cfg.chq && !cfg.deadline && !cfg.back && !cfg.doneLabel && typeof cfg.restart === "function"; },
+  // called at the foot of every draw: the string of answers, the reading direction of the options, the dock
+  dress(cfg, G, opts, done){ const U = ui(), n = cfg.items.length, bar = sheetInner.querySelector(".q-bar"), log = G.log || [];
+    if (bar && n <= 12 && !cfg.deadline) { bar.classList.add("seg376"); bar.insertAdjacentHTML("beforeend", this.segs(log, n, done ? -1 : G.i)); }
+    const box = sheetInner.querySelector(".opts"); if (box && opts.every(o => !o.ar && !/^\s*<span[^>]*lang="ar"/.test(o.html) && /[A-Za-zÇĞİÖŞÜçğıöşü]{2}/.test(this.text(o.html)))) box.classList.add("lat376");
+    const fresh = done && G.fresh && !G.calm && Fx376.get().fx; sheetInner.classList.toggle("fx376", !!fresh); if (!done) return;
+    G.fresh = false; const picked = opts[G.answered], right = opts.find(o => o.ok), next = document.getElementById("qNext"), run = picked.ok && !G.calm && G.combo >= 2;
+    if (G.i + 1 >= n && this.ends(cfg) && !(typeof LESSON !== "undefined" && LESSON && LESSON.step === "strong")) next.textContent = U.jy376See;
+    sheetInner.insertAdjacentHTML("beforeend", `<div class="dock-pad376"></div><div class="dock376 ${picked.ok ? "ok" : "no"}${run && G.combo % 3 === 0 ? " run376" : ""}">${this.icon(picked.ok)}<button class="d-t" type="button"><span role="status"><b>${picked.ok ? U.qRight340 : U.jy376No}</b> ${
+      picked.ok ? (run ? `<span class="combo">${U.jy376Run.replace("{n}", G.combo)}</span>` : "") : this.wrap(this.short(right.html))}</span><span class="d-w">${U.jy376Why}</span></button></div>`);
+    const dock = sheetInner.lastElementChild; dock.appendChild(next);
+    dock.querySelector(".d-t").addEventListener("click", () => { const w = document.getElementById("qWhy"); if (w) w.scrollIntoView({ block: "start", behavior: Fx376.get().fx && matchMedia("(prefers-reduced-motion: no-preference)").matches ? "smooth" : "auto" }); }); },
+  short(html){ const t = this.text(html), a = t.split(/ [·—] /)[0]; return this.ar(a) ? a : t; },
+  icon(ok){ return `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="14" stroke-width="2"${ok ? "" : ' stroke-dasharray="5 4"'}/><path class="tick376" d="${ok ? "M9.5 16.5l4.5 4.5 8.5-9.5" : "M16 9v9M16 22.5v.1"}"/></svg>`; },
+  // optional sound (two soft plucked notes, made here: no file) and vibration — both off until the learner turns them on
+  feel(ok, only){ const o = Fx376.get();
+    if (o.vib && (!only || only === "vib")) try { navigator.vibrate && navigator.vibrate(ok ? 14 : [10, 50, 10]); } catch (e) {}
+    if (!o.snd || (only && only !== "snd")) return;
+    try { const A = this.ac || (this.ac = new (window.AudioContext || window.webkitAudioContext)()), t = A.currentTime; if (A.state === "suspended") A.resume();
+      (ok ? [[523.25, 0], [783.99, .09]] : [[261.63, 0]]).forEach(([f, d]) => { const o1 = A.createOscillator(), g = A.createGain(); o1.type = "triangle"; o1.frequency.value = f; g.gain.setValueAtTime(0, t + d); g.gain.linearRampToValueAtTime(ok ? .12 : .07, t + d + .01);
+        g.gain.exponentialRampToValueAtTime(.0008, t + d + .28); o1.connect(g).connect(A.destination); o1.start(t + d); o1.stop(t + d + .3); }); } catch (e) {} },
+  // the end: the missed ones first, each with its rule; then what was held, gathered by rule; then ONE next step
+  end(cfg, G){ if (!this.ends(cfg) || !G.log || !G.log.length) return false; const U = ui(), log = G.log, miss = log.filter(x => !x.ok), held = new Map();
+    log.filter(x => x.ok).forEach(x => { const k = this.text(x.right.html); if (!held.has(k)) held.set(k, { right: x.right, clues: [] }); if (x.clue && x.clue !== k && !held.get(k).clues.includes(x.clue)) held.get(k).clues.push(x.clue); });
+    if (cfg.area !== null) Quest376.round(); const A = o => `<div class="e-a"${o.ar ? ' lang="ar"' : ""} dir="auto">${o.html}</div>`, C = xs => xs.length ? `<div class="e-c">${xs.map(c => this.wrap(c)).join(`<span aria-hidden="true">${state.uiLang === "ar" ? "، " : ", "}</span>`)}</div>` : "";
+    const whyOf = x => { try { return cfg.why(x.it); } catch (e) { return ""; } };
+    sheetInner.classList.toggle("fx376", Fx376.get().fx && !G.anyCalm);
+    sheetInner.innerHTML = `<div class="backrow"><button id="gBack">${U.back2}</button></div><section class="end376" aria-labelledby="end376T"><h3 id="end376T" tabindex="-1">${miss.length ? U.jy376Got.replace("{n}", log.length).replace("{k}", log.length - miss.length) : U.jy376All.replace("{n}", log.length)}</h3>
+      <div class="seg376" aria-hidden="true">${this.segs(log, log.length, -1)}</div><p class="e-sub"><span>${escapeAttr(this.text(cfg.title))}</span>${G.best >= 3 ? `<span>${U.jy376Best.replace("{n}", G.best)}</span>` : ""}</p>
+      ${miss.length ? `<h4>${U.jy376Miss}</h4><ul class="e-miss">${miss.map((x, i) => `<li>${C(x.clue && x.clue !== this.text(x.right.html) ? [x.clue] : [])}${A(x.right)}<details${i ? "" : " open"}><summary>${U.jy376Why}</summary><div class="game-why">${whyOf(x)}</div></details></li>`).join("")}</ul>` : ""}
+      ${held.size ? `<h4>${U.jy376Held}</h4><ul class="e-held">${[...held.values()].map(h => `<li>${A(h.right)}${C(h.clues)}</li>`).join("")}</ul>` : ""}<div class="dock-pad376"></div>
+      <div class="end-foot376"><button class="btn primary" id="end376Go">${miss.length ? U.jy376Again.replace("{n}", miss.length) : U.jy376More}</button><button class="btn" id="end376Alt">${miss.length ? U.jy376More : U.jy376Games}</button></div></section>`;
+    sheet.scrollTop = 0; const go = id => document.getElementById(id), fresh = () => { QUIZ_RESUME = null; cfg.restart(); };
+    go("gBack").addEventListener("click", () => { QUIZ_RESUME = null; openGames(); });
+    // a second try at the missed ones is practice: it is not scored a second time (the learner has just seen the answers)
+    go("end376Go").addEventListener("click", miss.length ? () => runQuiz(Object.assign({}, cfg, { items: miss.map(x => x.it), area: null, onAnswer: null })) : fresh);
+    go("end376Alt").addEventListener("click", miss.length ? fresh : () => { QUIZ_RESUME = null; openGames(); });
+    try { go("end376T").focus({ preventScroll: true }); } catch (e) {} return true; },
+  // «match»: a pair that does not go together is said, kindly, and the word comes back at the end
+  matchSay(){ const U = ui(), m = M, s = m.say; m.say = null; const grid = sheetInner.querySelector(".match-grid"); sheetInner.classList.toggle("fx376", !!s && Fx376.get().fx); if (!grid) return;
+    if (s) s.at.forEach(i => { const b = grid.querySelector(`[data-i="${i}"]`); if (b) b.classList.add(s.ok ? "hit376" : "miss376"); });
+    const P = p => ({ ar: m.cards.find(c => c.pair === p && c.kind === "ar").label, gl: m.cards.find(c => c.pair === p && c.kind === "gl").label });
+    const line = !s ? U.jy376MHint : s.ok ? `<span lang="ar" dir="rtl">${P(s.p).ar}</span> ${P(s.p).gl}` : U.jy376MNo.replace("{w}", `<span lang="ar" dir="rtl">${P(s.p).ar}</span>`).replace("{g}", escapeAttr(s.g));
+    grid.insertAdjacentHTML("afterend", `<p class="match-say376" role="status">${line}</p>`); },
+  matchTry(a, b){ const m = M, ok = a.pair === b.pair && a.kind !== b.kind, w = a.kind === "ar" ? a : b.kind === "ar" ? b : null, g = a.kind === "gl" ? a : b.kind === "gl" ? b : null; m.miss = m.miss || new Set();
+    if (!ok && w) m.miss.add(w.pair); m.say = ok || (w && g) ? { ok, p: w ? w.pair : a.pair, g: g ? g.label : "", at: [m.cards.indexOf(a), m.cards.indexOf(b)] } : null; if (m.say) this.feel(ok); },
+  matchEnd(){ const U = ui(), m = M, box = document.getElementById("mDone"); if (!box) return; const P = p => m.cards.filter(c => c.pair === p).sort((x, y) => x.kind < y.kind ? -1 : 1), miss = m.miss || new Set(), all = [...new Set(m.cards.map(c => c.pair))];
+    const li = p => `<li><span class="e-a" lang="ar" dir="rtl">${P(p)[0].label}</span> <span class="e-c">${P(p)[1].label}</span></li>`, a = all.filter(p => miss.has(p)), b = all.filter(p => !miss.has(p));
+    box.insertAdjacentHTML("afterbegin", `<div class="end376">${`<h3>${U.jy376MAll.replace("{n}", all.length)}</h3>`}${a.length ? `<h4>${U.jy376MMiss}</h4><ul>${a.map(li).join("")}</ul>` : ""}${b.length ? `<h4>${U.jy376MFirst}</h4><ul>${b.map(li).join("")}</ul>` : ""}<div class="dock-pad376"></div></div>`);
+    const acts = box.querySelector(".sheet-actions"), gw = box.querySelector(":scope > .game-why"); if (gw) box.querySelector("h3").after(gw); if (acts) acts.className = "end-foot376"; sheet.scrollTop = 0; },
+};
+// The day's three goals. The first comes from the learner's OWN answers: the games whose options are a closed set of rules keep the last
+// eight answers for each rule (this device only), and the rule that slips most is the day's rule. Then an unbroken run (accuracy: no clock),
+// and a chapter read. A goal left undone is simply gone tomorrow; nothing is lost, nothing is counted against anyone.
+const Quest376 = {
+  R: "qissa-rule376", D: "qissa-quest376", NEED: 2, RUN: 5,
+  games(){ return this._g || (this._g = new Map([[startRoleGame, "gRole"], [startCaseGame, "gCase"], [startSign, "gSign"], [startShop, "gShop"], [startWujuh, "gWujuh"], [startTartib, "gTartib"], [startKinds, "gKinds"], [startIdgham, "gIdgham"], [startTahlil, "gTahlil"], [startWajh, "gWajh"], [startShart, "gShart"]])); },
+  read(k){ try { return JSON.parse(localStorage.getItem(k) || "{}") || {}; } catch (e) { return {}; } },
+  save(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  weak(){ const r = this.read(this.R); let best = null; for (const k of Object.keys(r)) { const s = String(r[k] || ""), n = s.length, m = (s.match(/0/g) || []).length; if (n >= 3 && m >= 2) { const p = m / n; if (!best || p > best.p) best = { k, p }; } } return best ? best.k : ""; },
+  today(){ const d = this.read(this.D), k = todayKey(); if (d.d === k) return d; const n = { d: k, k: this.weak(), c: 0, run: 0, r: 0 }; this.save(this.D, n); return n; },
+  answer(cfg, right, ok, run){ if (!Fx376.get().quest) return; const g = this.games().get(cfg.restart), d = this.today(); let ch = false; if (run > (d.run || 0)) { d.run = run; ch = true; }
+    if (g) { const k = g + "|" + Joy376.short(right.html).slice(0, 60), r = this.read(this.R); r[k] = ((r[k] || "") + (ok ? "1" : "0")).slice(-8); const ks = Object.keys(r); if (ks.length > 160) delete r[ks[0]]; this.save(this.R, r); if (ok && d.k === k) { d.c = (d.c || 0) + 1; ch = true; } }
+    if (ch) this.save(this.D, d); },
+  round(){ if (!Fx376.get().quest) return; const d = this.today(); d.r = (d.r || 0) + 1; this.save(this.D, d); },
+  html(){ if (!Fx376.get().quest) return ""; const U = ui(), d = this.today(), i = (d.k || "").indexOf("|"), g = d.k ? d.k.slice(0, i) : "", name = d.k ? Joy376.short(d.k.slice(i + 1)) : "", chd = rollDay().chDone || 0;
+    const row = (id, tx, n, need, game) => { const on = n >= need, tag = on || (!game && id !== "read") ? "div" : "button"; return `<li class="${on ? "done" : ""}" data-q376="${id}"><${tag}${tag === "button" ? ` type="button" data-go376="${game || "read"}"` : ""}><span class="q-o" aria-hidden="true">${on ? "✓" : ""}</span><span class="q-tx">${tx}</span><span class="q-n">${on ? U.jy376QDone : Math.min(n, need) + "/" + need}</span></${tag}></li>`; };
+    return `<section class="quest376" id="quest376" aria-labelledby="quest376T"><h4 id="quest376T">${U.jy376Q}</h4><ul>${g ? row("rule", U.jy376QRule.replace("{r}", Joy376.wrap(name)).replace("{n}", this.NEED), d.c || 0, this.NEED, g) : row("round", U.jy376QRound, d.r || 0, 1, hubRecoPick().gid)}${row("run", U.jy376QRun.replace("{n}", this.RUN), d.run || 0, this.RUN, "")}${row("read", U.jy376QRead, chd, 1, "")}</ul></section>`; },
+  bind(){ sheetInner.querySelectorAll("[data-go376]").forEach(b => b.addEventListener("click", () => { const g = b.dataset.go376; if (g !== "read") { const x = document.getElementById(g); if (x && !x.disabled) x.click(); return; }
+    closeSheet(); const s = document.querySelector('#todayCard [data-ls="read"]'); if (s) s.click(); })); },
+};
+// The proverbs as cards: a card is the proverb itself, held once its tale has been read to the end. Read off the reading progress already
+// stored, so what was read before today counts; a card not yet held names itself and opens its tale — nothing is hidden, rare or random.
+const Cards376 = {
+  all(){ return STORIES.filter(s => /^mathal-/.test(s.id)); },
+  held(st){ const s = storyStats(st); return s.total > 0 && s.read >= s.total; },
+  card(st, on){ return `<button type="button" class="card376${on ? " on" : ""}" data-card376="${escapeAttr(st.id)}"><span lang="ar" dir="rtl">${st.title.ar}</span><span>${on ? escapeAttr(T(st.title)) : ui().jy376CNot}</span></button>`; },
+  html(){ const a = this.all(); if (!a.length) return ""; const xs = a.map(st => [st, this.held(st)]).sort((x, y) => y[1] - x[1]), n = xs.filter(x => x[1]).length;
+    return `<div class="pg-sec" id="pgCards376"><div class="ps-h">${ui().jy376C}<span>${n}/${a.length}</span></div><div class="cards376">${xs.map(x => this.card(x[0], x[1])).join("")}</div></div>`; },
+  bind(root){ root.querySelectorAll("[data-card376]").forEach(b => b.addEventListener("click", () => { const st = STORIES.find(s => s.id === b.dataset.card376); if (st) { closeSheet(); openStory(st); } })); },
+  got(st){ return /^mathal-/.test(st.id) && this.held(st) ? `<div class="got376" id="got376"><div class="card376 on"><span lang="ar" dir="rtl">${st.title.ar}</span><span>${ui().jy376CGot.replace("{n}", this.all().filter(s => this.held(s)).length).replace("{t}", this.all().length)}</span></div></div>` : ""; },
+};
+// A chapter's end: how far the story has come, the questions first, then the next chapter by its name. The foot of a chapter just finished answers once.
+const Chap376 = {
+  path(st, ch){ const cs = st.chapters || []; if (cs.length < 2) return ""; const n = cs.filter(c => chapterRead(st, c)).length;
+    return `<div class="ch-path376">${cs.length <= 24 ? `<div class="seg376" aria-hidden="true">${cs.map((c, i) => `<s style="--i:${i}" class="${chapterRead(st, c) ? "ok" : c === ch ? "now" : ""}"></s>`).join("")}</div>` : ""}<p>${ui().jy376Ch.replace("{n}", n).replace("{t}", cs.length)}</p></div>`; },
+  next(st, ch){ const cs = st.chapters || [], i = cs.findIndex(c => chN(c) === chN(ch)); return i >= 0 ? cs[i + 1] || null : null; },
+  nextHtml(st, ch){ const x = this.next(st, ch); return x ? `<button class="btn" data-ce-next="${chN(x)}">${ui().jy376Next}${x.title && T(x.title) ? `: ${escapeAttr(T(x.title))}` : ""}</button>` : ""; },
+  bind(st, ch){ const b = sheetInner.querySelector("[data-ce-next]"); sheetInner.classList.toggle("fx376", Fx376.get().fx && !this.calm(st, ch)); if (b) b.addEventListener("click", () => { const p = storyEl.querySelector(`.ch-pill[data-ch="${b.dataset.ceNext}"]`); closeSheet(); if (p) p.click(); }); },
+  text(s){ return (s.tokens || []).map(t => (t.quoteBefore || "") + (t.surface || (t.s && t.s.full) || "") + (t.punctAfter || "")).join(" "); },
+  calm(st, ch){ return /quran|hadith|deeds-are|tafsir/i.test(st.id) || ch.sentences.some(s => Joy376.sacred(this.text(s))); },   // a verse or a ḥadīth anywhere in the chapter: no motion, no sound
+  fresh(st, ch){ const d = storyEl.querySelector(`.ch-end[data-ch="${chN(ch)}"]`); if (!d || this.calm(st, ch)) return; if (Fx376.get().fx) d.classList.add("fresh376"); Joy376.feel(true); },
+};
+// The next level, by the level suggestion's own measure (v344): twelve answers at that level in fourteen days, three in four right.
+const Path376 = {
+  html(){ const my = state.myLevel || 0; if (!my || my >= 6) return ""; const L = LevelEv344, x = L.byLevel()[my + 1] || { n: 0, c: 0 }, U = ui(), n = Math.min(x.n, L.MIN_N), p = x.n ? Math.round(100 * x.c / x.n) : 0, ok = x.n >= L.MIN_N && x.c / x.n >= L.MIN_P;
+    return `<div class="next376" id="next376">${U.jy376L.replace("{l}", my + 1)}<div class="bar376" role="progressbar" aria-valuemin="0" aria-valuemax="${L.MIN_N}" aria-valuenow="${n}" aria-label="${escapeAttr(U.jy376L.replace("{l}", my + 1))}"><i style="width:${Math.round(100 * n / L.MIN_N)}%"></i></div>${(ok ? U.jy376LOk : x.n ? U.jy376LHave : U.jy376LNone).replace("{n}", x.n).replace("{p}", p).replace("{m}", L.MIN_N).replace("{q}", Math.round(100 * L.MIN_P)).replace("{l}", my + 1)}</div>`; },
+};
+// The labs' first screen. Each of these opened on an empty box that needed an Arabic keyboard: it now opens on an example its OWN
+// engine has worked, with two more a tap away and «your turn», which empties the box and puts the cursor in it. A learner's own text is never replaced.
+const Lab376 = {
+  EX: { qawaid: ["ذَهَبَ الطَّالِبُ إِلَى الْمَدْرَسَةِ", "كَانَ الْمُعَلِّمُ فِي الْبَيْتَ", "لَمْ يَكْتُبُ الطَّالِبُ دَرْسَهُ"], waqf: ["هَذِهِ مَدْرَسَةٌ كَبِيرَةٌ", "قَرَأْتُ كِتَابًا", "جَاءَ زَيْدٌ"],
+    sledger: ["كَتَبُوا", "يَسْتَغْفِرُونَ", "قُلْنَا"], tawkid: ["اُكْتُبْ", "اِذْهَبْ", "يَكْتُبُ"], isht: ["مَدْرَسَةٌ", "مَكْتُوبٌ", "كَاتِبٌ"] },
+  prep(){ const x = this.EX[conjState.lab]; if (x && conjState[conjState.lab] === undefined) conjState[conjState.lab] = x[0]; },
+  dress(body){ const U = ui(), id = conjState.lab, p = body.querySelector(":scope > .ref-intro"), x = this.EX[id];
+    if (p && p.id !== "qwait374" && !p.classList.contains("fold376") && p.textContent.length > 150) { p.classList.add("fold376"); p.insertAdjacentHTML("afterend", `<button class="more376" type="button" aria-expanded="false">${U.jy376MoreT}</button>`);
+      p.nextElementSibling.addEventListener("click", e => { const open = !p.classList.toggle("fold376"); e.target.setAttribute("aria-expanded", open); e.target.textContent = open ? U.jy376LessT : U.jy376MoreT; }); }
+    const inp = x && id !== "isht" && document.getElementById(id + "In"), lab = inp && inp.closest(".conj-lab"); if (!lab || body.querySelector(":scope > .ex376")) return;
+    lab.insertAdjacentHTML("afterend", `<div class="ex376" role="group" aria-label="${escapeAttr(U.jy376Ex)}"><span>${id === "qawaid" ? U.jy376ExQ : U.jy376Ex}</span>${x.map(s => `<button type="button" lang="ar" dir="rtl" data-ex376="${escapeAttr(s)}">${s}</button>`).join("")}<button type="button" id="ex376Own">${U.jy376Own}</button></div>`);
+    const box = lab.nextElementSibling, sync = () => box.querySelectorAll("[data-ex376]").forEach(b => b.setAttribute("aria-pressed", b.dataset.ex376 === inp.value)), put = v => { inp.value = v; sync(); inp.dispatchEvent(new Event("input", { bubbles: true })); };
+    box.querySelectorAll("[data-ex376]").forEach(b => b.addEventListener("click", () => put(b.dataset.ex376)));
+    document.getElementById("ex376Own").addEventListener("click", () => { put(""); inp.focus(); }); inp.addEventListener("input", sync); sync(); },
+};
+Object.assign(L.en, { fx376T: "Answers and rounds", fx376Fx: "Motion on an answer", fx376Snd: "Sound", fx376Vib: "Vibration", fx376End: "Summary after a round", fx376Quest: "Three small goals a day", fx376On: "On", fx376Off: "Off" });
+Object.assign(L.tr, { fx376T: "Cevaplar ve turlar", fx376Fx: "Cevapta hareket", fx376Snd: "Ses", fx376Vib: "Titreşim", fx376End: "Tur sonunda özet", fx376Quest: "Günde üç küçük hedef", fx376On: "Açık", fx376Off: "Kapalı" });
+Object.assign(L.en, { jy376No: "The answer is", jy376Run: "{n} right in a row", jy376See: "See the round", jy376Got: "{k} of {n} right", jy376All: "All {n} right", jy376Best: "Longest run: {n} in a row", jy376Miss: "Look at these again", jy376Held: "You knew these",
+  jy376Why: "Show the rule", jy376Again: "Try the missed ones again ({n})", jy376More: "New round", jy376Games: "All games", jy376MHint: "Tap a word, then its meaning.", jy376MNo: "{w} does not mean «{g}». Try another.", jy376MMiss: "Look at these again", jy376MFirst: "Matched the first time",
+  jy376MoreT: "Read more", jy376LessT: "Show less", jy376Ex: "An example, worked below. Tap another, or write your own.", jy376Own: "Your turn", jy376MAll: "All {n} pairs found", jy376ExQ: "An example, worked below. The other two each hide a mistake: tap one and the ledger finds it.", jy376Tas: "Read the note under the word, then choose its form.",
+  jy376Q: "Today's three", jy376QDone: "Done", jy376QRule: "Get {r} right {n} times. It is worth a second look just now.", jy376QRound: "Finish one round", jy376QRun: "Answer {n} in a row correctly, in any game", jy376QRead: "Read a chapter to its end",
+  jy376C: "Proverb cards", jy376CNot: "Read its tale to hold this card", jy376CGot: "You hold this proverb now: {n} of {t}", jy376Ch: "{n} of {t} chapters read", jy376Next: "Next chapter",
+  jy376L: "On the way to level {l}", jy376LNone: "Read or answer something from level {l}: {m} answers in 14 days, {q}% right, show that you are ready.", jy376LHave: "{n} of {m} answers at level {l} in 14 days, {p}% right (needed: {q}%).", jy376LOk: "{n} answers at level {l} in 14 days, {p}% right: you are ready to try it." });
+Object.assign(L.tr, { jy376No: "Doğrusu", jy376Run: "{n} doğru üst üste", jy376See: "Turu gör", jy376Got: "{n} soruda {k} doğru", jy376All: "{n} sorunun hepsi doğru", jy376Best: "En uzun dizi: {n} doğru üst üste", jy376Miss: "Bunlara yeniden bak", jy376Held: "Bunları bildin",
+  jy376Why: "Kaidesini göster", jy376Again: "Kaçanları yeniden dene ({n})", jy376More: "Yeni tur", jy376Games: "Bütün oyunlar", jy376MHint: "Bir kelimeye, sonra manasına dokun.", jy376MNo: "{w} «{g}» demek değil. Başka birini dene.", jy376MMiss: "Bunlara yeniden bak", jy376MFirst: "İlk denemede buldukların",
+  jy376MoreT: "Devamını oku", jy376LessT: "Kısalt", jy376Ex: "Aşağıda bir örnek çözüldü. Başka birine dokun ya da kendin yaz.", jy376Own: "Sıra sende", jy376MAll: "{n} çiftin hepsi bulundu", jy376ExQ: "Aşağıda bir örnek çözüldü. Öbür ikisinde birer yanlış saklı: dokun, defter bulsun.", jy376Tas: "Kelimenin altındaki notu oku, sonra kalıbını seç.",
+  jy376Q: "Bugünün üç hedefi", jy376QDone: "Tamam", jy376QRule: "{r}: {n} kez doğru bil. Şu ara üzerinde durmaya değer.", jy376QRound: "Bir turu bitir", jy376QRun: "Herhangi bir oyunda üst üste {n} doğru cevap ver", jy376QRead: "Bir bölümü sonuna kadar oku",
+  jy376C: "Mesel kartları", jy376CNot: "Hikâyesini okuyunca bu kart senin olur", jy376CGot: "Bu mesel artık sende: {t} kartın {n} tanesi", jy376Ch: "{t} bölümün {n} tanesi okundu", jy376Next: "Sonraki bölüm",
+  jy376L: "{l}. seviyeye doğru", jy376LNone: "{l}. seviyeden bir şey oku ya da cevapla: 14 günde {m} cevap ve %{q} doğru, hazır olduğunu gösterir.", jy376LHave: "14 günde {l}. seviyeden {n}/{m} cevap, %{p} doğru (gereken: %{q}).", jy376LOk: "14 günde {l}. seviyeden {n} cevap, %{p} doğru: denemeye hazırsın." });
+/* ==== v376-GAM END ==== */
 // The manifest shortcut lands on #deck; honour it, and any later hash change.
 function openFromHash(){
   if (location.hash === "#deck") openDeck();

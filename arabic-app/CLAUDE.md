@@ -23689,3 +23689,15 @@ The FILING is the weak part, so a record's term is a pointer for a reader, never
 **7 · Left open.** قل ذا مشفقا (Sulaym's use), خير نائل نيل, نعم الرجل رجلا زيد, غلام كم رجل, أول قولي, «ومن عصاني» bare, إن أحد من المشركين, قل اللهم فاطر, ثمانين جلدة, سلام قوم منكرون, bare
 «ضرب زيدا في الدار عمرو», «سافر نهارا» as ẓarf; ṣarf: مُقْعَنْسِس, تِمِلَّاق, لغيزى, رُسَيْئِل as a name (al-Khalīl), حَيّ / طَيّ written with ى, the origin of مَلَك.
 **For the owner:** «يضرب عليك ليلا طويلا»: the hadith gold calls ليلا an object, the engine a ẓarf. «أربعين يوما»: the shelf's authored iʿrāb calls يوما a ẓarf, the book a tamyīz of the number. Which is taught?
+
+## v376-GAM — the daily loop, the games and the Atölye answer the learner (23 Dec 2026)
+
+Audit: `research/motivation-audit-2026-12-23.md`; look: DESIGN.md «v376». Code: one CSS block and one JS block in `prototype/reader.html` («v376-GAM BEGIN/END») and one-line hooks marked `(v376-GAM)`. No new game, no new lab, no engine change.
+- **`Fx376`** (core): the switches, key `qissa-fx376` {fx, snd, vib, end, quest}. Sound and vibration are OFF until asked for. Settings › `#set376`.
+- **`Joy376`** (late): `mark` keeps a round's log in `G.log`, `dress` draws the dock, `end` the end of a round. `ends(cfg)` is false for `chq`, `deadline`, `back`, `doneLabel`: **a runQuiz whose `restart` is really a completion callback must carry one of
+  these (the Iẓhār / Alfiyya / Ḥurūf course rounds carry `back`), or the end screen stands in its way.** «Try the missed ones again» runs with `area: null`: not scored a second time.
+- **`Lab376.EX`** (late): the examples of the labs that opened empty (qawaid, waqf, sledger, tawkid, isht). Filled only when `conjState[lab] === undefined`; an emptied field stays empty.
+- **`Quest376`** (late): `qissa-rule376` = the last eight answers per rule for the eleven games whose options are a closed set of rules (known by the identity of `cfg.restart`: **a renamed or wrapped start function drops out silently; add new class games to
+  `games()`**); `qissa-quest376` = the day. **`Cards376`**, **`Path376`**, **`Chap376`** store nothing: they read `state.progress` and `LevelEv344`.
+- **Traps.** The dock's own entrance takes 200 ms: a test that measures «Next» at once reads 30 px too low (finish the animations first). `tools/code_split.json` holds the six late names and every `jy376*` string; `fx376*` strings are core.
+- Checks: five, `SMOKE_ONLY='^v376-GAM '`.
