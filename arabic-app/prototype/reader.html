@@ -7286,7 +7286,7 @@ function runQuiz(cfg){
         const area65 = typeof cfg.area === "function" ? cfg.area(it) : cfg.area;   // round 65: a round may mix disciplines
         if (area65) EloModel.update(area65, cfg.lvl ? cfg.lvl(it) : 3, opts[G.answered].ok,
           cfg.itemKey ? cfg.itemKey(it) : null);
-        if (area65 && cfg.lvl && !cfg.chq) LevelEv344.add("game", LevelEv344.reads380(cfg, it, area65), opts[G.answered].ok);   // (v344) qissa-chq counts the chapter's own; (v380-ID) only what says something about reading
+        if (area65 && cfg.lvl && !cfg.chq) LevelEv344.add("text", LevelEv344.reads380(cfg, it, area65), opts[G.answered].ok);   // (v344) qissa-chq counts the chapter's own; (v380-ID) only what says something about reading
         // a game may keep its own running state off the answer — the duel's
         // tally lives on this hook. A resume never lands here (same guarantee
         // as the Elo line above), so nothing double-counts.
@@ -55204,10 +55204,11 @@ const LevelEv344 = {
     const b = a.filter(e => e.d >= from); b.push({ d: k, lv, ok: ok ? 1 : 0, k: kind }); if (b.length > 1500) b.splice(0, b.length - 1500);
     try { localStorage.setItem(this.KEY, JSON.stringify(b)); } catch (e) {} },
   review(card, q){ const st = card && card.ctx && STORIES.find(s => s.id === card.ctx.story); if (st) this.add("rev", st.level, q !== "again"); },
-  // the last 14 days by level: chapter questions (qissa-chq, the story's level), deck reviews, game answers
+  // the last 14 days by level: chapter questions (qissa-chq, the story's level), deck reviews, game answers. (v380-ID) A game answer is «text» now; the
+  // old «game» ones hold rhymes and tables of forms too and cannot be told apart, so they are passed over (the log drops them after 30 days).
   byLevel(dateKey){ dateKey = dateKey || todayKey(); const from = dayShift344(dateKey, -(this.DAYS - 1)), m = {};
     const put = (lv, n, c) => { if (!(lv >= 1)) return; const x = m[lv] || (m[lv] = { n: 0, c: 0 }); x.n += n; x.c += c; };
-    this.log().forEach(e => { if (e.d >= from && e.d <= dateKey) put(e.lv, 1, e.ok); });
+    this.log().forEach(e => { if (e.k !== "game" && e.d >= from && e.d <= dateKey) put(e.lv, 1, e.ok); });
     const chq = chqAll(); Object.keys(chq).forEach(k => { const r = chq[k]; if (!r || !r.date || r.date < from || r.date > dateKey) return;
       const st = STORIES.find(s => s.id === k.split("|")[0]); if (st) put(st.level, r.asked || 0, r.correct || 0); });
     return m; },
