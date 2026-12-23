@@ -61263,7 +61263,8 @@ const Card377 = {
   mark(st, read, total){ const done = !!total && read === total, was = this.was.get(st.id); this.was.set(st.id, done);
     if (!done) return read > 0 ? `<span class="pb377" role="img" aria-label="${Door368.E(ui().p366Story.replace("{r}", read).replace("{n}", total))}"><i style="transform:scaleX(${(read / total).toFixed(3)})"></i></span>` : "";
     return `<span class="fr377${was === false && !this.still() && !this.calm(st) ? " won377" : ""}" aria-hidden="true"></span>`; },
-  calm(st){ try { return (st.chapters || []).some(ch => Chap376.calm(st, ch)); } catch (e) { return true; } },
+  calm(st){ if (Late374.on && !Late374.ran) return true;   /* (v380-WEB) Chap376 is late code: until it is in, the quiet answer */
+    try { return (st.chapters || []).some(ch => Chap376.calm(st, ch)); } catch (e) { return true; } },
   press(e){ const c = e.target && e.target.closest ? e.target.closest("#story.rows368 .cd368") : null; if (!c || this.still()) return; c.classList.remove("press377"); void c.offsetWidth; c.classList.add("press377"); setTimeout(() => c.classList.remove("press377"), 480); },
 };
 document.addEventListener("pointerdown", e => Card377.press(e), { passive: true });
