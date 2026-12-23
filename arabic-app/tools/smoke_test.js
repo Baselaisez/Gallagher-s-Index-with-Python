@@ -28128,6 +28128,22 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (r.status !== 0) throw new Error(String(r.stdout + r.stderr).slice(0, 3000)); const o = JSON.parse(r.stdout.split('\n')[0]); if (o.sentences < 150 || o.stories[0] >= o.stories[1]) throw new Error('the sample: ' + JSON.stringify(o)); console.log('      v378-FIX: ' + JSON.stringify(o));
   });
   // <<< v378-FIX-B
+  // >>> v380-RUL BEGIN
+  await check('v380-RUL — three seats the grown index had turned round: «أصله» is أَصْل and its pronoun although صَلَّى\'s shortened «أُصَلِّ» stands before وَصَلَ\'s «أَصِلُ»; the naʿt goes with its head when the page\'s mark corrects the head («سَنَةِ الْعَامِ الثَّانِي»); no māḍī behind bare لم, لن, كي nor in the answer of «إن» and its muḍāriʿ («وَلَمْ وَلَمَّا … وَيَخْتَصَّانِ بِالْمُضَارِعِ», Ibn ʿAqīl l. 8716); the controls stay and each switch gives the older reading', async () => {
+    const r = await page.evaluate(() => { const N = s => String(s || '').normalize('NFC'), o = {}, cl = () => { RootFinder._fcMemo && RootFinder._fcMemo.clear(); RootFinder._memo.clear(); };
+      const f = (t, i) => { const x = SentenceAnalyzer.analyze(t)[i]; return N((x.lemma || '') + '/' + ((x.cell || {}).tense || '')); }, sw = (K, k, g) => { const was = K[k]; K[k] = true; cl(); try { return g(); } finally { K[k] = was; cl(); } };
+      const A = ['أصله', 'وأصله', 'أصلها', 'فأصله'], find = () => A.map(w => N((RootFinder.find(w) || {}).lemma)); cl();
+      o.a = find(); o.keep = ['صل', 'أصل', 'نقله', 'أحدهم'].map(w => N((RootFinder.find(w) || {}).lemma)); o.a0 = sw(RootFinder, 'offNoun380', find);
+      o.keep0 = sw(RootFinder, 'offNoun380', () => ['صل', 'أصل', 'نقله', 'أحدهم'].map(w => N((RootFinder.find(w) || {}).lemma)));
+      const c = () => [['لم أعاده', 1], ['إن يصبر أعاده', 2], ['لم أدخله', 1], ['لم أحسنه', 1], ['لن أكرمه', 1], ['كي أرسله', 1]].map(([t, i]) => f(t, i)); o.c = c(); o.c0 = sw(SentenceAnalyzer, 'offGov380', c);
+      const k = () => [['أخرجه البخاري وأعاده في موضع', 2], ['أن أدخله', 1], ['لم فعلت هذا', 1], ['أدخله الدار', 0]].map(([t, i]) => f(t, i)); o.k = k(); o.k0 = sw(SentenceAnalyzer, 'offGov380', k);
+      const st = STORIES.find(s => s.id === 'al-sira-al-nabawiyya-nadwi'), s = st.chapters.find(x => String(x.n) === '116').sentences.find(x => x.id === 's3'), g = () => { const w = DabtEngine.grade(s, 'endings').words.find(x => stripAr(x.w) === 'الثاني'); return [w.k, w.rule, w.ok].join(); }; o.b = g(); o.b0 = sw(DabtEngine, 'offTabi380', g);
+      return o; });
+    const J = JSON.stringify, n = x => x.normalize('NFC'); if (r.a.some(x => x !== n('أَصْل')) || J(r.keep) !== J(r.keep0)) throw new Error('أصله: ' + J(r));
+    if (J(r.c) !== J(['عَادَى/majzum', 'عَادَى/majzum', 'أَدْخَلَ/mudari', 'أَحْسَنَ/mudari', 'أَكْرَمَ/mudari', 'أَرْسَلَ/mudari'].map(n)) || r.c0.some(x => !/mazi$/.test(x)) || J(r.k) !== J(r.k0) || r.k[0] !== n('أَعَادَ/mazi')) throw new Error('لم: ' + J(r));
+    if (r.b !== 'jarr,nat,true') throw new Error('الثاني: ' + J(r));
+  });
+  // <<< v380-RUL END
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
   });

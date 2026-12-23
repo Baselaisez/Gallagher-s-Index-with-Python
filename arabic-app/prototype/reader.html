@@ -14290,6 +14290,9 @@ class RootFinder {
       if (v.lemma === lemma && findFormInParadigm(v.m, word)) return true;
     return false;
   }
+  static offNoun380 = false;   /* v380-RUL (a) */
+  static plain380(b, lemma){ const idx = this.corpusIndex(), a = this.bareIndex().get(b) || [], N = this._st378 && this._st378.idx === idx ? this._st378.n : null; if (!N) return false; let n = 0; for (const i of a) if (idx[i].lemma === lemma) n = Math.max(n, N.get(idx[i].lex) || 0);
+    return a.some(i => { const m = idx[i].m.mudari, k = N.get(idx[i].lex) || 0; return k >= 10 && 2 * k >= n && Array.isArray(m) && m.some((f, q) => ![1, 4, 7, 10].includes(q) && f && stripAr(String(f)).replace(/[^ء-يٱ]/g, "") === b); }); }   /* a second verb, about as often told, has these letters as its full present */
   static _find(word, prefer = null){
     const hit = this.fromCorpus(word, prefer);   /* (wave 112) the whole-word walk hears the sentence's tense preference */
     if (hit) {
@@ -14346,6 +14349,7 @@ class RootFinder {
       const h2 = this.fromCorpus(c, null, !!tail378 && [bare0, tail378].some(b => b.startsWith(c) && /^(?:ه|ها|هما|هم|هن|ك|كما|كم|كن|ني|نا)$/.test(b.slice(c.length))));
       if (!h2) continue;
       if (h2.ref378 && h2.cell && /^(amr|mudari)$/.test(h2.cell.tense) && this.pronN378(word) > 0) continue;   /* (v378) …and the refused passive does not hand «سعيه», «نفيه» (سَعْي, نَفْي and the pronoun) to a command or a «we» of another verb (سَعِي of وَسِعَ, نَفِي of وَفَى) */
+      /* >>> v380-RUL (a) */ if (!vowelled && !this.offNoun380 && wholeNoun && h2.cell && h2.cell.tense === "majzum" && this.plain380(c, h2.lemma) && this.pronN378(word) > 0) { let n8 = null; try { n8 = this.nounFromCorpus(word); } catch (e) {} if (n8 && n8.root) return { root: n8.root, via: "corpus", lemma: n8.lemma, weak: false, wazn: null }; continue; }   /* «أصله», «أصلها»: a noun the shelf writes with its pronoun, and two verbs own «أصل»: وَصَلَ in its full present and صَلَّى in a shortened one. Whichever record stood first in the index gave the reading, so a new story could turn «its origin» into «I pray it»; the word is the noun's. offNoun380 = true: the older order <<< */
       if (vowelled && !this.corpusOwns(h2.lemma, word)) continue;
       /* (v335) the stripped candidate meets the same weight as the walk (nounWins335): «وَاسْمُ» is the noun اِسْم, not the amr of Labīd's سَمَا */
       if (h2.cell && h2.cell.tense === "amr" && wholeNoun) { try { const n2 = this.nounFromCorpus(word), k2 = this.lemN335(h2.lemma); if (n2 && k2 <= 2 && this.lemN335(n2.lemma) >= Math.max(20, 10 * k2)) continue; } catch (e) {} }
@@ -19017,6 +19021,17 @@ class SentenceAnalyzer {
             (((q.pk || "") === "jazm" || /^[وف]?(لم|لما)$/.test(stripAr(q.w || "").replace(/[^ء-ي]/g, ""))) && !out.slice(qi + 1).some(v => /verb/.test(v.kind || ""))))) {
         try { const m373 = RootFinder.fromCorpus(w.normalize("NFC").replace(/^[وف]َ?/, "").replace(/[ً-ْ]*(ه|ها|هما|هم|هن|ك|كما|كم|كن)[ً-ْ]*$/, ""), "mazi"); if (m373 && m373.cell && m373.cell.tense === "mazi" && !m373.cell.derived && !/ّ/.test(String(m373.cell.form || "")) && RootFinder.lemN335(m373.lemma) >= RootFinder.lemN335(r.lemma)) r = { ...r, root: m373.root, lemma: m373.lemma, form: m373.form, bab: m373.bab, gloss: m373.gloss, cell: m373.cell }; } catch (e) {}
       }
+      /* >>> v380-RUL (c) «لم أعاده», «لن أدخله», «كي أكرمه»: no māḍī stands behind these, so a bare first person with its pronoun that the index hands over as a māḍī of Form IV is the
+         speaker's muḍāriʿ: of that same verb where the letters are the same (أُدْخِلُهُ), else of another verb (أُعَادِهِ of عَادَى, for أَعَادَ's own is أُعِدْهُ). So too the answer behind «إن» and its
+         muḍāriʿ («إن يصبر أعاده»). «أن» and «لا» may stand before a māḍī and are not asked («وَلَمْ وَلَمَّا، وَهُمَا لِلنَّفْيِ وَيَخْتَصَّانِ بِالْمُضَارِعِ», Ibn ʿAqīl l. 8716). SentenceAnalyzer.offGov380 */
+      if (!this.offGov380 && r && r.via === "corpus" && r.cell && r.cell.tense === "mazi" && /^أ/.test(w) && !/[\u064B-\u0652\u0670]/.test(w)) {
+        const h = w.normalize("NFC").replace(/(?:هما|كما|هم|هن|كم|كن|ها|ه|ك)$/, ""), B = x => stripAr((x || {}).w || "").replace(/[^ء-ي]/g, ""), q = out[out.length - 1], jz = q && /^(إن|من|مهما|متى|أينما|حيثما)$/.test(B(out[out.length - 2])) && !/[\u064B-\u0652]/.test(String((out[out.length - 2] || {}).w)) && /^[يتنأ]/.test(B(q)) && /verb/.test(q.kind || "") && !(q.cell && q.cell.tense === "mazi");
+        if (h !== w && (jz || /^(لم|لن|كي|لكي)$/.test(pv112))) try {
+          const v = RootFinder.corpusIndex().find(x => x.lemma === r.lemma && x.root === r.root && x.m && Array.isArray(x.m.mudari)), own = v && v.m.mudari[12];
+          const g = own && stripAr(own).replace(/[^ء-ي]/g, "") === h ? { ...r, cell: { tense: "mudari", i: 12, form: own } } : RootFinder.fromCorpus(h, "mudari", true);
+          if (g && g.cell && /^(mudari|majzum|mansub)$/.test(g.cell.tense)) { r = g; row.__verbSure = true; } } catch (e) {}
+      }
+      /* <<< v380-RUL (c) */
       if (r) {
         row.root = r.root;
         if (r.via === "corpus") {
@@ -36836,7 +36851,8 @@ class DabtEngine {
       if (/^(ishara|pron|ma|mawsul|man)$/.test(n.pk || "")) continue;
       let nDip = false; if (/َ$/.test(wn) && !al(j) && !enc(j)) { try { nDip = this.diptote(n.w, n.lemma, n.root, !!n.__propn35) || !!n.__propn35; } catch (e) {} }   /* حَزْمِ ثَهْلَانَ، زِيِّ عَذْرَاءَ: the diptote's jarr is its fatḥa */
       if (!colon && isN(j) && (n.kind || "") !== "particle" && !jc(j) && !(member.has(j) && member.get(j) !== i) && wn && this.bare(wn) === bn && (/[ٍِ]$/.test(wn) || nDip || /ين[َ]?$/.test(bn + "") && /ِ?ينَ$|َيْنِ$/.test(wn)) && !joinedN(j)) {
-        head.add(i); member.set(j, i); if (!(out[j] && out[j].k === "jarr" && out[j].rule === "mudafIlayh")) out[j] = { k: "jarr", rule: "mudafIlayh", head: i, by345: "annex" }; continue; }
+        head.add(i); member.set(j, i); if (!(out[j] && out[j].k === "jarr" && out[j].rule === "mudafIlayh")) { const was = (out[j] || {}).k, f = out[j + 1]; out[j] = { k: "jarr", rule: "mudafIlayh", head: i, by345: "annex" };
+          /* >>> v380-RUL (b) */ if (!this.offTabi380 && f && f.rule === "nat" && f.head === j && was && f.k === was && was !== "jarr") out[j + 1] = { ...f, k: "jarr" };   /* the naʿt goes with its head when the head's seat is corrected: «سَنَةِ الْعَامِ الثَّانِي» («يتبع ما قبله في إعرابه», Ibn ʿAqīl, al-naʿt) <<< */ } continue; }
       if (/^(ان|أن|انه|أنه|انها|أنها|انهم|أنهم)$/.test(bn) || isV(j) || (/^(لم|لن|قد)$/.test(bn) && isV(j + 1))) r.__forceMudaf135 = true;
     }
   }
