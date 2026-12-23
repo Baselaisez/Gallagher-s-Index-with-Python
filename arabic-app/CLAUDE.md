@@ -23820,3 +23820,12 @@ The Arabic titles are the book's own name, «الرِّحْلَةُ (١): …»:
 - **Audit of stage three.** 17 records (13 E, 4 C), 31 in all: «أَمَسُّ» read as «أَمْسِ» and «مِتُّ» as a noun (the shadda again), «تَعَالَى» taken for the first word of what is said, the answer of a condition taken for a khabar or a ḥāl.
   The order pin 3192/1158/1 → 3218/1176/1, measured with and without on this branch (3134/1147/1 → 3160/1165/1).
 - `kitab-al-buyu` and `kitab-al-kaffarat` beside the books, line by line: section E of the survey.
+- **Stage four, the matn of al-Mukhtār.** Five packages, 514 tokens, at the level measured: `fiqh-mukhtar-al-tarawih` L3 111 w · `fiqh-mukhtar-al-sawm` L3 71 w · `fiqh-mukhtar-al-akl` L4 82 w · `fiqh-mukhtar-al-adhan` L3 101 w ·
+  `fiqh-mukhtar-al-miyah` L4 149 w. The author's signs of difference (ف ز س م) are taken out of the sentence and each is named in the about note («THE AUTHOR'S SIGNS»); a slip of vowelling is in `CHANGED`. «v376-FQH» checks both.
+  al-Akl ends on starvation and medicine: its note opens with a care line (doctor, scholar), and it is row 48, the first question on the hoca's sheet. The order pin 3218/1176/1 → 3229/1182/1 (branch 3160/1165/1 → 3171/1171/1).
+- **Witnesses (owner's ruling, 2026-12-23).** al-Mabsūṭ, Badāʾiʿ, Tabyīn, ʿInāya, Fatḥ, Baḥr, Majmaʿ, Jawhara, Radd, Hindiyya and modern editions may settle a vowel, from the Shamela dump only, never from Tashkeela's files. The tables are
+  `SETTLED` (point of the script's `hoca` list → witness, book:page) and `PREF` (which view the school's books prefer, from Ibn Quṭlūbughā's al-Taṣḥīḥ) in `fiqh376_common.py`; `manifest_fiqh` prints them as «SETTLED ON THE BOOKS» and
+  «THE VIEW THE SCHOOL'S BOOKS PREFER», and only the open points stay in «LEFT FOR THE SCHOLAR». The matn in al-ʿInāya and in Fatḥ al-qadīr is one typing: count it as ONE witness.
+- **Stage five, three contracts of trust in the same matn.** Three packages, 489 tokens: `fiqh-mukhtar-al-luqata` L4 193 w · `fiqh-mukhtar-al-ariya` L4 100 w · `fiqh-mukhtar-al-wadia` L5 196 w. Each has a sister from al-Hidāya (`fiqh-hidaya-*`) that gives the reasons.
+  The order pin 3229/1182/1 → 3248/1186/1 (branch 3171/1171/1 → 3190/1175/1). Audit: 6 records, all E: a verb joined by «ف» to the condition («فَإِنْ آجَرَهَا فَهَلَكَتْ ضَمِنَ») taken for its answer.
+- **The hoca's sheet**: `research/fiqh-hoca-v376.md` (Turkish). Of the first 47 rows 27 are closed with book and page, 6 are for information, 14 wait; rows 48–52 come from the eight new texts. Old numbers are kept.

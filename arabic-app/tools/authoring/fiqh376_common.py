@@ -48,7 +48,11 @@ SLUGS376 = ("kitab-al-luqata", "kitab-al-mawat", "kitab-al-sawm-al-hilal", "kita
             "kitab-al-wudu", "kitab-al-tayammum", "kitab-al-salat-al-mawaqit", "kitab-al-salat-al-shurut", "kitab-al-zakat", "kitab-al-sawm-al-udhr",
             # stage three: the authority books with their reasons — al-Hidāya and al-Ikhtiyār
             "fiqh-hidaya-niyyat-al-wudu", "fiqh-hidaya-waqt-al-zuhr", "fiqh-hidaya-khata-al-zakat", "fiqh-hidaya-al-luqata", "fiqh-hidaya-al-wadia", "fiqh-hidaya-al-ariya",
-            "fiqh-mukhtar-al-sulh", "fiqh-mukhtar-al-waqf")
+            "fiqh-mukhtar-al-sulh", "fiqh-mukhtar-al-waqf",
+            # stage four: al-Mukhtār itself, the matn, for the student's first authority text
+            "fiqh-mukhtar-al-tarawih", "fiqh-mukhtar-al-sawm", "fiqh-mukhtar-al-akl", "fiqh-mukhtar-al-adhan", "fiqh-mukhtar-al-miyah",
+            # stage five: three contracts of trust in the matn of al-Mukhtār
+            "fiqh-mukhtar-al-luqata", "fiqh-mukhtar-al-ariya", "fiqh-mukhtar-al-wadia")
 PUBLISHED = "2026-12-23"
 
 _src = inspect.getsource(_kc.finish).replace('p.startswith("khasais-")', "p in SLUGS376").replace("Khaṣāʾiṣ reading", "v376-FQH package")
@@ -96,8 +100,19 @@ def guard(slug, CHAPS, fix=()):
             changed.append((a, b, la, ma, mb))
     return len(src), ours, spelt, changed
 
+WORDS5 = {"fiqh-mukhtar-al-tarawih", "fiqh-mukhtar-al-sawm", "fiqh-mukhtar-al-akl", "fiqh-mukhtar-al-adhan", "fiqh-mukhtar-al-miyah",
+          "fiqh-mukhtar-al-luqata", "fiqh-mukhtar-al-ariya", "fiqh-mukhtar-al-wadia"}
+def words5(x):
+    """The shared kit's English says «conjoined to the word before to «X»» and «An adjective (naʿt) «X»»; and «لِلصَّلَوَاتِ» names its noun «وَلصَّلَوَاتِ».
+    The new packages say it rightly; the older ones (61 packages) are not touched here: their iʿrāb text is guarded."""
+    if isinstance(x, list): return [words5(y) for y in x]
+    if isinstance(x, dict): return {k: words5(v) for k, v in x.items()}
+    if not isinstance(x, str): return x
+    x = x.replace("conjoined to the word before to «", "conjoined to «").replace("An adjective (naʿt) «", "An adjective (naʿt) of «").replace("««", "«").replace("»»", "»")
+    return re.sub("اللَّامُ حَرْفُ جَرٍّ، وَل(?=[\u0621-\u064a][\u064b-\u0650]?\u0651)", "اللَّامُ حَرْفُ جَرٍّ، وَال", x)
 def finish(SLUG, TITLES, CHAPS, NEW_GLOSS, MANIFEST, GLOSS_HERE=None, LEMMA_HERE=None, V_NEW=None, FIX=(), CHANGED=()):
     assert SLUG in SLUGS376, SLUG
+    if SLUG in WORDS5: CHAPS[:] = words5(CHAPS)
     CHAPS[:] = own(CHAPS)
     for sid, i, a, b in own_letter(CHAPS): print("  own letter", sid, i, "«" + a[:40] + "…» →", "«" + b[:40] + "…»")
     n, ours, spelt, changed = guard(SLUG, CHAPS, FIX)
@@ -124,6 +139,81 @@ FATWA = ("وَهٰذَا نَصُّ الْمَذْهَبِ الْحَنَفِي�
 WIT = {"jawhara": ("«الْجَوْهَرَةُ النَّيِّرَةُ» لِلْحَدَّادِيِّ (ت ٨٠٠ هـ)، الْمَطْبَعَةُ الْخَيْرِيَّةُ ١٣٢٢ هـ (الشَّامِلَةُ ٢١٥٩٦)", "al-Ḥaddādī's commentary «al-Jawhara al-nayyira» (d. 800), al-Maṭbaʿa al-Khayriyya, 1322 (Shamela 21596)",
                    "Haddâdî'nin şerhi «el-Cevheretü'n-neyyire» (ö. 800), el-Matbaatü'l-Hayriyye, 1322 (Şâmile 21596)"),
        "lubab": ("«اللُّبَابُ» لِلْمَيْدَانِيِّ (ت ١٢٩٨ هـ) (الشَّامِلَةُ ٢١٤٩٦)", "al-Maydānī's commentary «al-Lubāb» (d. 1298) (Shamela 21496)", "Meydânî'nin şerhi «el-Lübâb» (ö. 1298) (Şâmile 21496)")}
+# ---- (stage five) the open points read once more beside ten Hanafi books in the Shamela dump (owner's ruling, 2026-12-23): a point a book settles is closed with its place ----
+WB = {"Jawhara": ("al-Ḥaddādī (d. 800), al-Jawhara al-nayyira, al-Maṭbaʿa al-Khayriyya 1322", 21596), "ʿInāya": ("al-Bābartī (d. 786), al-ʿInāya, al-Ḥalabī", 9403),
+ "Fatḥ": ("Ibn al-Humām (d. 861), Fatḥ al-qadīr, al-Ḥalabī", 21744), "Tabyīn": ("al-Zaylaʿī (d. 743), Tabyīn al-ḥaqāʾiq, with al-Shalabī's marginalia", 23023),
+ "Badāʾiʿ": ("al-Kāsānī (d. 587), Badāʾiʿ al-ṣanāʾiʿ", 8183), "Baḥr": ("Ibn Nujaym (d. 970), al-Baḥr al-rāʾiq", 12227), "Majmaʿ": ("Shaykhī-zāde (d. 1078), Majmaʿ al-anhur", 21644),
+ "Hindiyya": ("al-Fatāwā al-Hindiyya", 21640), "Radd": ("Ibn ʿĀbidīn (d. 1252), Radd al-muḥtār, al-Ḥalabī", 21613), "Mabsūṭ": ("al-Sarakhsī (d. 483), al-Mabsūṭ", 5423),
+ "Lubāb": ("al-Maydānī (d. 1298), al-Lubāb", 21496), "Taṣḥīḥ": ("Ibn Quṭlūbughā (d. 879), al-Taṣḥīḥ wa-l-tarjīḥ, ed. Ḍiyāʾ Yūnus, DKI 1423 / 2003", 985), "Ikhtiyār": ("al-Mawṣilī (d. 683), al-Ikhtiyār", 1066)}
+# slug → {number of the point in the script's hoca list: (en, tr)}
+SETTLED = {
+ "fiqh-hidaya-al-ariya": {0: ("al-Atqānī allows both: nasb with «mā» as a relative noun, as read here, and raf' with «mā» as maṣdariyya (al-Shalabī on Tabyīn 5:88)", "Atkānî ikisine de izin verir: burada okunduğu gibi «mâ» ism-i mevsûl ile mansûb, «mâ» masdariyye ile merfû (Şelebî, Tabyîn hâşiyesi 5:88)"),
+   1: ("so Jawhara 1:352 «فَيَرْجِعُ عَلَيْهِ», and ʿInāya 9:14", "Jawhara 1:352 «فَيَرْجِعُ عَلَيْهِ» ve ʿInāya 9:14 böyledir")},
+ "fiqh-hidaya-al-luqata": {1: ("raf', as ʿInāya 6:119 vowels it: «يَضْمَنُ»", "merfû: ʿInāya 6:119 «يَضْمَنُ» harekeler")},
+ "fiqh-hidaya-al-wadia": {0: ("Form II: the same words are vowelled «فَلَوْ ضَمَّنَّاهُ لَامْتَنَعَ النَّاسُ» in Tabyīn 3:192 and Fatḥ 5:291", "tef'îl bâbı: aynı söz Tabyīn 3:192 ve Fatḥ 5:291'de «فَلَوْ ضَمَّنَّاهُ لَامْتَنَعَ النَّاسُ» diye harekelidir"),
+   1: ("so ʿInāya 8:487 in words", "ʿInāya 8:487 açıkça böyle söyler")},
+ "fiqh-hidaya-khata-al-zakat": {0: ("the print's letters are kept, and the passive «يُبْتَنَى» is the commoner in these books (Ikhtiyār 1:58, 2:34, and 130 places in all against 51 of the active)", "baskının harfleri korundu; bu kitaplarda meçhul «يُبْتَنَى» daha çoktur (Ikhtiyār 1:58, 2:34; toplam 130 yer, malum 51 yer)"),
+   1: ("a matter of spelling: ʿInāya 2:276 writes «لَا يُجْزِيهِ» with the hamza eased; the same Form IV verb", "yalnız imlâ: ʿInāya 2:276 hemzeyi hafifleterek «لَا يُجْزِيهِ» yazar; aynı if'âl fiilidir")},
+ "fiqh-hidaya-niyyat-al-wudu": {0: ("nasb: ʿInāya 1:33–34 says that «ويرتب» is joined to «ويستوعب» and that all of it is said of what is recommended; the raf' is its e-text's", "mansûb: ʿInāya 1:33–34 «ويرتب»in «ويستوعب»ye ma'tûf olduğunu ve sözün müstehap hakkında olduğunu söyler; merfû hareke e-metnindir"),
+   1: ("«غَسْلًا» with fatḥa: Ikhtiyār 1:7 on this very proof", "fetha ile «غَسْلًا»: Ikhtiyār 1:7, aynı delilde")},
+ "fiqh-mukhtar-al-waqf": {0: ("raf': Jawhara 1:333, ʿInāya 6:203, Fatḥ 6:203, Tabyīn 3:325 and Baḥr 5:202 all vowel «وَالتَّصَدُّقُ بِالْمَنْفَعَةِ»", "merfû: Jawhara 1:333, ʿInāya 6:203, Fatḥ 6:203, Tabyīn 3:325 ve Baḥr 5:202 hepsi «وَالتَّصَدُّقُ بِالْمَنْفَعَةِ» harekeler")},
+ "fiqh-mukhtar-al-adhan": {2: ("so Hindiyya 1:53 «لِغَيْرِ الصَّلَوَاتِ الْخَمْسِ وَالْجُمُعَةِ», and ʿInāya 1:240", "Hindiyya 1:53 «لِغَيْرِ الصَّلَوَاتِ الْخَمْسِ وَالْجُمُعَةِ» ve ʿInāya 1:240 böyledir")},
+ "fiqh-mukhtar-al-akl": {1: ("Majmaʿ 2:524 has the same «لِئَلَّا يَسْتَحِيَ الضَّيْفُ»; Hindiyya 5:336 writes «يَسْتَحْيِيَ»: both forms are sound", "Majmaʿ 2:524'te de «لِئَلَّا يَسْتَحِيَ الضَّيْفُ»; Hindiyya 5:336 «يَسْتَحْيِيَ» yazar: iki şekil de doğrudur"),
+   3: ("raf' also in Hindiyya 5:336, which quotes the passage: «وَحَرَامٌ، وَهُوَ الْأَكْلُ فَوْقَ الشِّبَعِ»", "Pasajı aktaran Hindiyya 5:336'da da merfû: «وَحَرَامٌ، وَهُوَ الْأَكْلُ فَوْقَ الشِّبَعِ»")},
+ "fiqh-mukhtar-al-miyah": {2: ("jarr: Jawhara 1:16 «إلَّا جِلْدَ الْخِنْزِيرِ وَالْآدَمِيِّ», ʿInāya 1:92–93", "mecrûr: Jawhara 1:16 «إلَّا جِلْدَ الْخِنْزِيرِ وَالْآدَمِيِّ», ʿInāya 1:92–93")},
+ "fiqh-mukhtar-al-tarawih": {1: ("the wording is the ḥadīth's own: «فَصَلُّوهَا مَا بَيْنَ الْعِشَاءِ إلَى طُلُوعِ الْفَجْرِ» (Jawhara 1:57, ʿInāya 1:224, Tabyīn 1:81), and it bears out the jarr of «الْعِشَاءِ»", "bu, hadisin kendi lafzıdır: «فَصَلُّوهَا مَا بَيْنَ الْعِشَاءِ إلَى طُلُوعِ الْفَجْرِ» (Jawhara 1:57, ʿInāya 1:224, Tabyīn 1:81); «الْعِشَاءِ»nin mecrûr oluşunu da doğrular")},
+ "fiqh-mukhtar-al-luqata": {0: ("the same words are vowelled «وَأَيُّهُمَا ضَمِنَ لَا يَرْجِعُ» in Majmaʿ 1:706, Tabyīn 4:251, Baḥr 5:166 and Radd 4:280", "aynı söz Majmaʿ 1:706, Tabyīn 4:251, Baḥr 5:166 ve Radd 4:280'de «وَأَيُّهُمَا ضَمِنَ لَا يَرْجِعُ» diye harekelidir")},
+ "fiqh-mukhtar-al-ariya": {0: ("so the commentary 3:57 and Majmaʿ 2:348 in words", "şerh 3:57 ve Majmaʿ 2:348 açıkça böyle söyler"), 1: ("Tabyīn 5:86 has the word that is left out: «إلَّا أَنْ يَكُونَ ذَلِكَ خِلَافًا إلَى خَيْرٍ»", "Tabyīn 5:86 düşen kelimeyi verir: «إلَّا أَنْ يَكُونَ ذَلِكَ خِلَافًا إلَى خَيْرٍ»")},
+ "fiqh-mukhtar-al-wadia": {0: ("the same case is told as «عَادَ إلَى الِاعْتِرَافِ» in Jawhara 1:348 and Hindiyya 4:352, and in Taṣḥīḥ p. 301", "aynı mesele Jawhara 1:348, Hindiyya 4:352 ve Taṣḥīḥ s. 301'de «عَادَ إلَى الِاعْتِرَافِ» diye anlatılır")},
+ "kitab-al-luqata": {0: ("so Jawhara 1:357, ʿInāya 6:126, Tabyīn 3:305 and Majmaʿ 1:707", "Jawhara 1:357, ʿInāya 6:126, Tabyīn 3:305 ve Majmaʿ 1:707 böyledir"),
+   1: ("active in Jawhara 1:357 and Majmaʿ 1:707; ʿInāya 6:126 has the passive", "Jawhara 1:357 ve Majmaʿ 1:707'de malum; ʿInāya 6:126'da meçhul"),
+   2: ("the matn in Lubāb 2:211 has «الرجل» too; Jawhara 1:357 has «رجل»", "Lubāb 2:211'deki metinde de «الرجل»; Jawhara 1:357'de «رجل»")},
+ "kitab-al-mawat": {0: ("with shadda in Tabyīn 6:35 and Baḥr 8:239, and in the words of ʿInāya 10:72 («فَإِذَا حَجَّرَ أَرْضًا»)", "Tabyīn 6:35 ve Baḥr 8:239'da, ʿInāya 10:72'nin kendi sözünde de («فَإِذَا حَجَّرَ أَرْضًا») şeddeli")},
+ "kitab-al-qada": {0: ("Fatḥ 7:252 quotes al-Qudūrī's words with nasb, «وَيَكُونَ»", "Fatḥ 7:252 Kudûrî'nin sözünü mansûb aktarır: «وَيَكُونَ»"), 1: ("raf' also in ʿInāya 7:264: «يُسَلَّمُ إلَيْهِ»", "ʿInāya 7:264'te de merfû: «يُسَلَّمُ إلَيْهِ»"),
+   2: ("the matn has the yāʾ of the active in Lubāb 4:80 and Taṣḥīḥ p. 444 as well; the commentators ʿInāya 7:266 and Fatḥ 7:266 have the passive «يُنَادَى»", "metin Lubāb 4:80 ve Taṣḥīḥ s. 444'te de malumun yâsıyladır; ʿInāya 7:266 ve Fatḥ 7:266 meçhul «يُنَادَى» der"),
+   3: ("a condition of preference in the matn of Kanz as well (Tabyīn 4:176) and in Fatḥ 7:256", "Kenz metninde de (Tabyīn 4:176) ve Fatḥ 7:256'da evleviyet şartıdır")},
+ "kitab-al-sawm-al-hilal": {0: ("the kāna stands in the open in Jawhara 1:137 and ʿInāya 2:322: «رَجُلًا كَانَ أَوْ امْرَأَةً»", "kâne Jawhara 1:137 ve ʿInāya 2:322'de açıkça vardır: «رَجُلًا كَانَ أَوْ امْرَأَةً»")},
+ "kitab-al-sawm-al-udhr": {0: ("the matn in Lubāb 1:170 has the tanwīn, «رمضانٌ آخر»; ʿInāya 2:354 and Badāʾiʿ 2:104 leave it off", "Lubāb 1:170'teki metinde tenvinlidir: «رمضانٌ آخر»; ʿInāya 2:354 ve Badāʾiʿ 2:104 tenvinsizdir"),
+   1: ("the matn in Lubāb 1:170 has these words and no more", "Lubāb 1:170'teki metin de tam böyledir")},
+ "kitab-al-wudu": {0: ("nasb: ʿInāya 1:33–34 explains all three as recommended and joined; the raf' is the e-texts'", "mansûb: ʿInāya 1:33–34 üçünü de müstehap ve ma'tûf diye açıklar; merfû hareke e-metinlerindir"), 1: ("raf': ʿInāya 1:17 and Fatḥ 1:17", "merfû: ʿInāya 1:17 ve Fatḥ 1:17"),
+   2: ("al-Hidāya's matn (ʿInāya 1:20) has «الإناء» and no «ثلاثا»; the print is kept", "Hidâye metninde (ʿInāya 1:20) «الإناء» vardır, «ثلاثا» yoktur; baskı korundu")},
+ "kitab-al-tayammum": {0: ("the matn in Lubāb 1:31 and 1:33 has both words as here; ʿInāya 1:125 has «يَدَيْهِ» too", "Lubāb 1:31 ve 1:33'teki metin iki yerde de buradaki gibidir; ʿInāya 1:125'te de «يَدَيْهِ»")},
+ "kitab-al-salat-al-mawaqit": {0: ("the matn in Lubāb 1:55 has «وقت الصبح» too", "Lubāb 1:55'teki metinde de «وقت الصبح»")},
+ "kitab-al-salat-al-shurut": {0: ("the matn in Lubāb 1:64 has «بإخبار» too", "Lubāb 1:64'teki metinde de «بإخبار»"), 1: ("«أَيِّ جِهَةٍ قَدَرَ» in ʿInāya 1:270, Tabyīn 1:101 and Baḥr 1:302", "ʿInāya 1:270, Tabyīn 1:101 ve Baḥr 1:302'de «أَيِّ جِهَةٍ قَدَرَ»"),
+   2: ("«وَبَنَى عَلَيْهَا» in Lubāb 1:64 and Hindiyya 1:64", "Lubāb 1:64 ve Hindiyya 1:64'te «وَبَنَى عَلَيْهَا»")},
+ "kitab-al-zakat": {0: ("«بماله» stands in Lubāb 1:137 and ʿInāya 2:160, so the sense translated is sure; nothing was added to the text", "«بماله» Lubāb 1:137 ve ʿInāya 2:160'ta vardır, tercüme edilen anlam kesindir; metne bir şey eklenmedi"),
+   1: ("raf' in Jawhara 1:122 and ʿInāya 2:209", "Jawhara 1:122 ve ʿInāya 2:209'da merfû"), 2: ("ʿInāya 2:169 and Fatḥ 2:169 have the active participle in both places", "ʿInāya 2:169 ve Fatḥ 2:169 iki yerde de ism-i fâildir")},
+}
+# which view the scholars of the school hold the stronger, in the words of the book that gives the preferences on al-Qudūrī; never ours
+PREF = {
+ "fiqh-hidaya-waqt-al-zuhr": ("مِثْلَانِ: «وَهُوَ الْمُخْتَارُ» وَ«الصَّحِيحُ عَنْ أَبِي حَنِيفَةَ» (التَّصْحِيحُ ص ١٥٣)، وَفِي رَدِّ الْمُحْتَارِ ١: ٣٥٩ نَقْلُ الْقَوْلِ بِالْمِثْلِ أَيْضًا",
+   "two shadows: «the chosen view», «the sound one from Abū Ḥanīfa» (Taṣḥīḥ p. 153). Radd 1:359 gives also the words of al-Ṭaḥāwī («we take the one shadow») and of al-Fayḍ («people act on it today and the fatwa is by it»), and answers that this does not make it the school's view; it holds best not to delay the noon prayer past one shadow nor pray the afternoon prayer before two",
+   "iki misil: «muhtâr olan», «Ebû Hanîfe'den sahih olan» (Taṣḥīḥ s. 153). Radd 1:359, Tahâvî'nin («bir misli alırız») ve el-Feyz'in («bugün halkın ameli budur, fetva da bununladır») sözlerini de nakleder ve bunun mezhebin görüşü olduğunu göstermediğini söyler; en güzeli öğleyi bir misilden sonraya bırakmamak, ikindiyi iki misilden önce kılmamaktır der"),
+ "fiqh-hidaya-khata-al-zakat": ("لَا إِعَادَةَ: «جَوَابُ ظَاهِرِ الرِّوَايَةِ» (التَّصْحِيحُ ص ٢٠١)", "no second payment: «the answer of the manifest transmission», followed by al-Maḥbūbī and al-Nasafī (Taṣḥīḥ p. 201)", "yeniden verilmez: «zâhirü'r-rivâyenin cevabı»; Mahbûbî ve Nesefî bunu izler (Taṣḥīḥ s. 201)"),
+ "fiqh-hidaya-al-luqata": ("«وَالصَّحِيحُ قَوْلُ أَبِي حَنِيفَةَ» (التَّصْحِيحُ ص ٣٠٥)", "«and the sound view is Abū Ḥanīfa's» (al-Isbījābī, in Taṣḥīḥ p. 305)", "«sahih olan Ebû Hanîfe'nin görüşüdür» (İsbîcâbî; Taṣḥīḥ s. 305)"),
+ "fiqh-mukhtar-al-waqf": ("الْفَتْوَى عَلَى قَوْلِ أَبِي يُوسُفَ وَمُحَمَّدٍ (التَّصْحِيحُ ص ٢٨٨–٢٨٩)، بِخِلَافِ مَا عَلَيْهِ الْمَتْنُ هُنَا",
+   "NOT the view this matn is written by: «the fatwa in waqf is by the view of Abū Yūsuf and Muḥammad»; the mashāyikh of Balkh took Abū Yūsuf's, those of Bukhārā Muḥammad's (Taṣḥīḥ pp. 288–289)",
+   "bu metnin yazıldığı görüş DEĞİL: «vakıfta fetva Ebû Yûsuf ile Muhammed'in görüşüne göredir»; Belh meşâyihi Ebû Yûsuf'unkini, Buhârâ meşâyihi Muhammed'inkini almıştır (Taṣḥīḥ s. 288–289)"),
+ "kitab-al-salat-al-mawaqit": ("آخِرُ الظُّهْرِ مِثْلَانِ «وَهُوَ الْمُخْتَارُ» (التَّصْحِيحُ ص ١٥٣)؛ وَالشَّفَقُ الْبَيَاضُ عِنْدَ ابْنِ قُطْلُوبُغَا، وَنَقَلَ عَنْ غَيْرِهِ أَنَّ الْفَتْوَى عَلَى الْحُمْرَةِ (ص ١٥٤–١٥٦)",
+   "the noon prayer ends at two shadows, «the chosen view» (Taṣḥīḥ p. 153); the shafaq: others say «the fatwa is on the redness», Ibn Quṭlūbughā answers that the whiteness is sounder (Taṣḥīḥ pp. 154–156)",
+   "öğle iki misilde biter, «muhtâr olan» (Taṣḥīḥ s. 153); şafak: başkaları «fetva kızıllık üzerinedir» der, İbn Kutluboğa beyazlığın daha sahih olduğu cevabını verir (Taṣḥīḥ s. 154–156)"),
+ "kitab-al-zakat": ("مَا زَادَ عَلَى الْمِئَتَيْنِ: «الصَّحِيحُ قَوْلُ أَبِي حَنِيفَةَ» (التَّصْحِيحُ ص ١٩٨)", "on what is above two hundred dirhams: «the sound view is Abū Ḥanīfa's» (Taṣḥīḥ p. 198)", "iki yüz dirhemi aşan kısımda: «sahih olan Ebû Hanîfe'nin görüşüdür» (Taṣḥīḥ s. 198)"),
+ "kitab-al-mawat": ("إِذْنُ الْإِمَامِ: اخْتَارَ قَوْلَ أَبِي حَنِيفَةَ الْبُرْهَانِيُّ وَالنَّسَفِيُّ (التَّصْحِيحُ ص ٣١١)", "on the ruler's leave: al-Burhānī, al-Nasafī and others chose Abū Ḥanīfa's view (Taṣḥīḥ p. 311)", "imamın izni konusunda: Burhânî, Nesefî ve başkaları Ebû Hanîfe'nin görüşünü seçmiştir (Taṣḥīḥ s. 311)"),
+}
+def witness_note(SLUG, hoca):
+    """→ (the points still open, the note's sentences on what the books settled and which view they prefer)"""
+    import re as _re
+    st = SETTLED.get(SLUG, {}); pf = PREF.get(SLUG)
+    openp = [h for i, h in enumerate(hoca) if i not in st]
+    if not st and not pf: return list(hoca), ("", "", "")
+    txt = " ".join(v[0] for v in st.values()) + " " + (pf[1] if pf else "")
+    used = [k for k in WB if k in txt]
+    books = "; ".join("%s = %s (Shamela book %d)" % (k, WB[k][0], WB[k][1]) for k in used)
+    ar = ("وَحُسِمَ مِنْ مَوَاضِعِ النَّظَرِ " + str(len(st)) + " بِشَوَاهِدَ مِنْ كُتُبِ الْمَذْهَبِ مَذْكُورَةٍ فِي الْإِنْكِلِيزِيَّةِ وَالتُّرْكِيَّةِ. " if st else "") + ("التَّرْجِيحُ فِي كُتُبِ الْمَذْهَبِ: " + pf[0] + ". " if pf else "")
+    en = ("SETTLED ON THE BOOKS: " + "; ".join(hoca[i][0] + " → " + v[0] for i, v in sorted(st.items())) + ". " if st else "") + ("THE VIEW THE SCHOOL'S BOOKS PREFER: " + pf[1] + ". " if pf else "") + "Witnesses: " + books + ". "
+    tr = ("KİTAPLARLA KAPANANLAR: " + "; ".join(hoca[i][1] + " → " + v[1] for i, v in sorted(st.items())) + ". " if st else "") + ("MEZHEP KİTAPLARININ TERCİHİ: " + pf[2] + ". " if pf else "") + "Şâhitler: " + books + ". "
+    return openp, (ar, en, tr)
+
 def manifest_fiqh(SLUG, book, level, title, subtitle, where, span, left=None, fixes=(), spelt=(), witness=(), hoca=(), extra=("", "", ""), kind="matn", printed=False):
     """where = (ar, en, tr) the chapter and page; span = (ar, en, tr); left = what follows or stands before that is not taken; fixes = [(printed, now, witness)]"""
     B = BOOKS[book]
@@ -149,6 +239,8 @@ def manifest_fiqh(SLUG, book, level, title, subtitle, where, span, left=None, fi
          ("وَالنَّصُّ الْإِلِكْتُرُونِيُّ غَيْرُ مَضْبُوطٍ، فَالضَّبْطُ مِنْ عَمَلِنَا، مُقَابَلًا كَلِمَةً كَلِمَةً بِمَتْنِ الْجَوْهَرَةِ الْمَضْبُوطِ. ", "The e-text is unvowelled: the vowels are ours, compared word by word with al-Jawhara, whose text of the matn is vowelled. ", "Elektronik metin harekesizdir: harekeler bize aittir; Kudûrî'nin metnini harekeli veren Cevhere ile kelime kelime karşılaştırılmıştır. "))
     lf = ("", "", "") if not left else ("وَمَا لَمْ يُؤْخَذْ: " + left[0] + ". ", "NOT TAKEN: " + left[1] + ". ", "ALINMAYAN: " + left[2] + ". ")
     hz = ("", "", "")
+    hoca, wn = witness_note(SLUG, hoca)
+    extra = tuple(extra[i] + wn[i] for i in range(3))
     if hoca: hz = ("وَتُرِكَ لِلْعَالِمِ الْمُرَاجِعِ " + str(len(hoca)) + " مَوَاضِعَ مَذْكُورَةٌ فِي الْإِنْكِلِيزِيَّةِ وَالتُّرْكِيَّةِ. ", "LEFT FOR THE SCHOLAR: " + "; ".join(h[0] for h in hoca) + ". ", "HOCAYA BIRAKILANLAR: " + "; ".join(h[1] for h in hoca) + ". ")
     return {"id": SLUG, "storyGroup": SLUG, "title": title, "subtitle": subtitle, "level": level, "levelName": LEVEL_NAME[level], "version": "0.1.0",
      "published": PUBLISHED, "access": "free",
@@ -271,7 +363,8 @@ def VERB_LI(full, lex, ref, hang, enc=None, encref=None, hid="هُوَ", pre=(),
     """لِيَفْعَلَ: the lām of purpose on its verb (the token is the lām's, its stem the verb's)"""
     a, e, t = VK["usl"]
     if enc: x = ENC_TXT(enc, "nasb", encref); a, e, t = a + x[0], e + x[1], t + x[2]
-    a += "، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: " + hid + "، يَعُودُ عَلَى " + ref[0]; e += "; its doer is the hidden «" + HID_NAME[hid][0] + "» (" + ref[1] + ")"; t += "; fâili gizli «" + HID_NAME[hid][1] + "» (" + ref[2] + ")"
+    if hid is None: a += "، وَالْفَاعِلُ بَعْدَهُ"; e += "; its doer follows"; t += "; fâili sonradır"
+    else: a += "، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: " + hid + "، يَعُودُ عَلَى " + ref[0]; e += "; its doer is the hidden «" + HID_NAME[hid][0] + "» (" + ref[1] + ")"; t += "; fâili gizli «" + HID_NAME[hid][1] + "» (" + ref[2] + ")"
     stem = full[len(sg):-len(enc)] if enc else full[len(sg):]
     segs = [seg(sg, "lam-taleel", "part"), seg(stem, lex, "verb")] + ([seg(enc, PRON[enc], "pron")] if enc else [])
     return tok(full, lex, "verb", [form or "thulathi-mujarrad-babs", "lam-taleel", "nawasib-wa-jawazim-al-mudari"] + list(g) + (["al-bariz-al-muttasil"] if enc else []),
@@ -688,3 +781,112 @@ def YUQALU(pre=(), nb=("الْجُمْلَةِ بَعْدَهُ", "the words aft
     return VERB(_wf3(pre) + "يُقَالُ", "qala", "pu", g=["hollow-verbs", "naib-al-fail"], pre=pre, doer_after=True, note=("، وَنَائِبُ الْفَاعِلِ مَا بَعْدَهُ مِنَ الْقَوْلِ", "; the words said after it are its deputy doer", "; nâib-i fâili sonraki sözdür"), p=p)
 NBQ = (" — وَالْجُمْلَةُ فِي مَحَلِّ رَفْعٍ نَائِبُ فَاعِلِ «يُقَالُ»", "; the clause is the deputy doer of «is said», in the seat of raf'", "; cümle «yukālü»nün nâib-i fâili, mahallen merfû")
 MU = ("الْمُصَنِّفِ — أَيْ: قَالَ فِي الْمُخْتَارِ", "the author, in al-Mukhtār", "müellif, el-Muhtâr'da")
+
+# ---- stage four: al-Mukhtār, the matn itself ------------------------------------------------------------------------------------
+# The author's signs — a letter in brackets that names who differs — and the bare heading «فَصْلٌ» are not words of the sentence: the span
+# guard (and the smoke check) compare the text without them; each package's about note names every sign and the imam it stands for.
+import imports371_common as _ic
+_ic.EDITOR_REFS.update({k: r"\((?:سم ف|سم|ف|م|س|ز)\)|(?m:^فَصْلٌ$)" for k in SLUGS376 if k.startswith("fiqh-mukhtar-al-") and k not in ("fiqh-mukhtar-al-sulh", "fiqh-mukhtar-al-waqf")})
+BOOKS["mukhtar"] = ("«الْمُخْتَارُ لِلْفَتْوَى» لِعَبْدِ اللَّهِ بْنِ مَحْمُودٍ الْمَوْصِلِيِّ (ت ٦٨٣ هـ)، وَهُوَ الْمَتْنُ الْمَطْبُوعُ فِي أَعْلَى صَفَحَاتِ شَرْحِهِ «الِاخْتِيَارُ لِتَعْلِيلِ الْمُخْتَارِ»، مَطْبَعَةُ الْحَلَبِيِّ، الْقَاهِرَةُ، ١٣٥٦ هـ / ١٩٣٧ م (الشَّامِلَةُ ١٠٦٦)",
+    "al-Mawṣilī's «al-Mukhtār lil-fatwā» (ʿAbd Allāh b. Maḥmūd, d. 683 AH / 1284), the matn printed at the head of the pages of his own commentary «al-Ikhtiyār li-taʿlīl al-Mukhtār», Maṭbaʿat al-Ḥalabī, Cairo, 1356 / 1937 (Shamela book 1066; its modern editor's notes and headings are not used)",
+    "Mevsılî'nin «el-Muhtâr li'l-fetvâ»sı (Abdullah b. Mahmûd, ö. 683 / 1284), kendi şerhi «el-İhtiyâr li-ta'lîli'l-Muhtâr»ın sayfa başlarında basılan metin; Matbaatü'l-Halebî, Kahire, 1356 / 1937 (Şâmile kitap 1066; bugünkü nâşirin notları ve başlıkları alınmamıştır)")
+RANK["mukhtar"] = ("وَ«الْمُخْتَارُ» مِنَ الْمُتُونِ الْأَرْبَعَةِ الْمُعْتَمَدَةِ عِنْدَ الْمُتَأَخِّرِينَ مِنَ الْحَنَفِيَّةِ، اخْتَارَ فِيهِ مُؤَلِّفُهُ قَوْلَ أَبِي حَنِيفَةَ؛ وَالْفَتْوَى تُطْلَبُ مِنْ عَالِمٍ. ",
+    "RANK: al-Mukhtār is one of the «four matns» the later Ḥanafīs rely on; its author chose Abū Ḥanīfa's view in it (his own words, 1:6). A fatwa is asked from a scholar. ",
+    "MERTEBESİ: el-Muhtâr, sonraki Hanefîlerin dayandığı «dört metin»den biridir; müellifi onda Ebû Hanîfe'nin görüşünü seçmiştir (kendi sözü, 1:6). Fetva bir âlimden istenir. ")
+SIGNS = ("وَفِي الْمَتْنِ حُرُوفٌ بَيْنَ قَوْسَيْنِ هِيَ رُمُوزُ الْمُؤَلِّفِ لِمَنْ خَالَفَ (١: ٦): (ف) الشَّافِعِيُّ، (س) أَبُو يُوسُفَ، (م) مُحَمَّدٌ، (سم) هُمَا، (ز) زُفَرُ؛ أُخْرِجَتْ مِنَ الْجُمْلَةِ وَبُيِّنَتْ هُنَا. ",
+         "THE AUTHOR'S SIGNS: in the matn a letter in brackets names who differs (his key, 1:6): (ف) al-Shāfiʿī, (س) Abū Yūsuf, (م) Muḥammad, (سم) the two, (ز) Zufar. They are taken out of the sentence and told here. ",
+         "MÜELLİFİN RUMUZLARI: metinde parantez içindeki harf farklı düşüneni gösterir (anahtarı 1:6): (ف) Şâfiî, (س) Ebû Yûsuf, (م) Muhammed, (سم) ikisi, (ز) Züfer. Cümleden çıkarılmış ve burada açıklanmıştır. ")
+def extra4(diff, hadith=None, stop=None, slips=None):
+    """the extra of a matn package: rank, signs, the differences, the ḥadīths' places, where the passage stops and why, the print's slips of vowelling"""
+    a = extra3("mukhtar", hadith, diff); z = ("", "", "")
+    L = [("مَوْضِعُ الْوَقْفِ: ", "WHERE THE PASSAGE STOPS: ", "PASAJIN BİTTİĞİ YER: "), ("سَبْقُ الضَّبْطِ فِي الْمَطْبُوعِ: ", "SLIPS OF VOWELLING IN THE PRINT: ", "BASKIDAKİ HAREKE SEHİVLERİ: ")]
+    return tuple(a[i] + SIGNS[i] + (L[0][i] + (stop or z)[i] + ". " if stop else "") + (L[1][i] + (slips or z)[i] + ". " if slips else "") for i in range(3))
+def ILLA_E(note=("", "", "")): return PART("إِلَّا", "illa", "أَدَاةُ اسْتِثْنَاءٍ مَبْنِيَّةٌ عَلَى السُّكُونِ" + note[0] + ".", "إِلَّا «except», the particle of exception" + note[1] + ".", "«İllâ» — «hariç»: istisnâ edatı" + note[2] + ".", ["istithna"])
+def IDHA_T(): return PART("إِذَا", "idha", "ظَرْفُ زَمَانٍ مُجَرَّدٌ مِنْ مَعْنَى الشَّرْطِ، مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ نَصْبٍ عَلَى الِاسْتِثْنَاءِ، مُضَافٌ إِلَى الْجُمْلَةِ بَعْدَهُ.", "إِذَا «when», here an adverb of time without a condition: built, in the seat of nasb as what is excepted, annexed to the clause after it.", "«İzâ» — burada şart anlamı taşımayan zaman zarfı: mebnî, istisnâ üzere mahallen mansûb; sonraki cümleye muzâf.", ["maful-fih", "istithna"])
+def HATTA_M(): return PART("حَتَّى", "hatta", "حَرْفُ غَايَةٍ وَابْتِدَاءٍ مَبْنِيٌّ عَلَى السُّكُونِ، وَمَا بَعْدَهُ جُمْلَةٌ مُسْتَأْنَفَةٌ لَا مَحَلَّ لَهَا.", "حَتَّى «until», here before a past verb: it marks the limit and opens a new clause, which has no seat.", "«Hattâ» — burada mâzî fiilden önce: gâyet ve ibtidâ harfi; sonrası isti'nâf cümlesidir, mahalli yoktur.", ["huruf-jarr"], pos="part")
+def LIALLA(hang):
+    """«لِئَلَّا»: the lām of purpose, the maṣdar-making أَنْ and the lā that denies, in one word"""
+    return tok("لِئَلَّا", "li", "prep", ["lam-taleel", "an-masdariyya", "la-nafiya"], "اللَّامُ حَرْفُ جَرٍّ لِلتَّعْلِيلِ، وَ«أَنْ» حَرْفٌ مَصْدَرِيٌّ وَنَصْبٍ أُدْغِمَتْ نُونُهُ فِي لَامِ «لَا»، وَ«لَا» نَافِيَةٌ — وَالْمَصْدَرُ الْمُؤَوَّلُ مَجْرُورٌ بِاللَّامِ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ " + hang[0] + ".",
+        "«so that … not»: the lam of purpose, a jarr letter, the maṣdar-making أَنْ, its nūn merged into the lām of لَا, and لَا that denies; the maṣdar they make is in jarr after the lam, hanging on " + hang[1] + ".", "«… -mesin diye»: ta'lîl lâmı cer harfidir, masdar ve nasb harfi «en»in nûnu «lâ»nın lâmına idgâm edilmiştir, «lâ» nefy içindir; te'vîlî masdar lâm ile mecrûr, câr-mecrûr " + hang[2] + " müteallik.",
+        segments=[seg("لِ", "li", "prep"), seg("ئَلْ", "an-masdariyya", "part"), seg("لَا", "la-nafiya", "part")])
+def KHMN(ar, en, tr): return HM("خَبَرِ «" + ar + "»", "khabar of «" + en + "»", "«" + tr + "»nin haberine")
+_K7 = "بَابُ الِانْفِعَالِ: اِنْفَعَلَ يَنْفَعِلُ", "اِنْفَعَلَ يَنْفَعِلُ", "َ"
+NEW376.update({
+ "tarwiha": NN("تَرْوِيحَة", "ر و ح", "a tarwīḥa: four rakʿas of the tarāwīḥ prayer, then a rest (pl. تَرْوِيحَات / تَرَاوِيح)", "tervîha: terâvihin dört rek'atı ve ardından dinlenme (ç. تَرْوِيحَات / تَرَاوِيح)", 4),
+ "taslima": NN("تَسْلِيمَة", "س ل م", "one closing salām of a prayer (noun of one time)", "bir selâm: namazı bitiren tek selâm verme (masdar-ı merre)", 4),
+ "kusuf": NN("كُسُوف", "ك س ف", "an eclipse, of the sun", "güneş tutulması", 4),
+ "khusuf": NN("خُسُوف", "خ س ف", "an eclipse, of the moon", "ay tutulması", 4),
+ "furada": NN("فُرَادَى", "ف ر د", "singly, one by one, each alone", "tek tek, ayrı ayrı", 4),
+ "nafl": NN("نَفْل", "ن ف ل", "a deed over and above what is due (fiqh)", "nâfile: farz ve vâcipten fazlası (fıkıh)", 3),
+ "tashriq": NN("تَشْرِيق", "ش ر ق", "(أَيَّامُ التَّشْرِيقِ) the three days after the Feast of Sacrifice, when the meat was dried in the sun", "(أَيَّامُ التَّشْرِيقِ) kurban bayramının ilk gününden sonraki üç gün; et güneşte kurutulurdu", 4),
+ "indafaa": NV("اِنْدَفَعَ", "د ف ع", 7, "to be driven off, to be averted", "defedilmek, savulmak", 4),
+ "majur": NN("مَأْجُور", "أ ج ر", "rewarded, for which there is a wage from God", "ecir verilen, sevap kazandıran", 4),
+ "sahula-be": NV("سَهُلَ", "س ه ل", 1, "to be easy (عَلَى: for)", "kolay olmak (عَلَى ile)", 3),
+ "mubah": NN("مُبَاح", "ب و ح", "free, allowed: no reward and no sin in it (fiqh)", "mübah: yapılmasında sevap da günah da olmayan (fıkıh)", 4),
+ "taqawwi": NN("تَقَوٍّ (التَّقَوِّي)", "ق و ي", "gathering strength (maṣdar, Form V)", "kuvvetlenme (V. bab masdarı)", 4),
+ "makhmasa": NN("مَخْمَصَة", "خ م ص", "severe hunger, starvation", "şiddetli açlık", 5),
+ "tadawi": NN("تَدَاوٍ (التَّدَاوِي)", "د و ي", "taking medicine, seeking a cure (maṣdar, Form VI)", "tedavi olma, ilâç kullanma (VI. bab masdarı)", 4),
+ "adhan": NN("أَذَان", "أ ذ ن", "the call to prayer", "ezan", 2),
+ "tarji": NN("تَرْجِيع", "ر ج ع", "in the call to prayer: saying the two testimonies low, then again aloud (fiqh)", "terci': ezanda iki şehâdeti önce alçak, sonra yüksek sesle tekrar etmek (fıkıh)", 5),
+ "rattala": NV("رَتَّلَ", "ر ت ل", 2, "to recite slowly, giving each word its due", "tane tane, ağır ağır okumak", 4),
+ "hadara-recite": NV("حَدَرَ", "ح د ر", 1, "to recite quickly, running the words on", "hızlıca, ardı ardına okumak", 5),
+ "talhin": NN("تَلْحِين", "ل ح ن", "singing the words so that they are drawn out of shape", "sözü nağmeyle bozacak kadar uzatarak okuma", 5),
+ "hayya-come": NN("حَيَّ", "ح ي ي", "come! (a verb-noun: حَيَّ عَلَى «come to»)", "haydi, gel! (ism-i fiil: حَيَّ عَلَى «…'e gel»)", 3),
+ "faita": NN("فَائِتَة", "ف و ت", "a prayer whose time has passed (fiqh)", "fâite: vakti geçmiş namaz (fıkıh)", 4),
+ "mukth": NN("مُكْث", "م ك ث", "standing still, staying", "durma, bekleme", 5),
+ "ushnan": NN("أُشْنَان", "أ ش ن", "ushnān: a salt plant whose ash was used for washing", "çöven, üşnân: külüyle temizlik yapılan bitki", 6),
+ "madd-flood": NN("مَدّ", "م د د", "a flood, the swelling of a river", "sel, taşkın", 5),
+ "khall": NN("خَلّ", "خ ل ل", "vinegar", "sirke", 4),
+ "zafaran": NN("زَعْفَرَان", "ز ع ف ر", "saffron", "safran", 4),
+ "rakid": NN("رَاكِد", "ر ك د", "standing, still (of water)", "durgun (su)", 4),
+ "najasa": NN("نَجَاسَة", "ن ج س", "filth that bars from the prayer; being impure (fiqh)", "necâset: namaza engel olan pislik; necis olma (fıkıh)", 3),
+ "mai": NN("مَائِيّ", "م و ه", "of water, watery (nisba)", "suya ait, suda olan (ism-i mensûb)", 5),
+ "baud": NN("بَعُوض", "ب ع ض", "gnats, mosquitoes (collective)", "sivrisinek (topluluk ismi)", 4),
+ "baqq": NN("بَقّ", "ب ق ق", "bugs (collective)", "tahtakurusu, küçük böcek (topluluk ismi)", 6),
+ "dabagha": NV("دَبَغَ", "د ب غ", 1, "to tan (a hide)", "(deriyi) tabaklamak", 5),
+ "tahura": NV("طَهُرَ", "ط ه ر", 1, "to be clean, to become pure", "temiz olmak, temizlenmek", 3),
+ "infasala": NV("اِنْفَصَلَ", "ف ص ل", 7, "to part, to come away (عَنْ: from)", "ayrılmak (عَنْ ile)", 4),
+})
+V376.update({
+ "indafaa": lambda: SG.derived(*_K7, "اِنْدَفَع", "نْدَفِع", "اِنْدَفِع", "اِنْدِفَاع", "مُنْدَفِع", note="لَازِمٌ، مُطَاوِعُ دَفَعَ: دَفَعْتُهُ فَانْدَفَعَ."),
+ "infasala": lambda: SG.derived(*_K7, "اِنْفَصَل", "نْفَصِل", "اِنْفَصِل", "اِنْفِصَال", "مُنْفَصِل", note="لَازِمٌ، مُطَاوِعُ فَصَلَ: فَصَلْتُهُ فَانْفَصَلَ."),
+ "sahula-be": lambda: LIKE("kabura", [("ك", "س"), ("ب", "ه"), ("ر", "ل")], masdar="سُهُولَة", ismFail="سَهْل", ismMaful=None, majhulMazi=None, majhulMudari=None, note="لَازِمٌ: سَهُلَ عَلَيْهِ الْأَمْرُ. وَالصِّفَةُ مِنْهُ: سَهْلٌ."),
+ "tahura": lambda: LIKE("kabura", [("ك", "ط"), ("ب", "ه")], masdar="طَهَارَة", ismFail="طَاهِر", ismMaful=None, majhulMazi=None, majhulMudari=None, note="لَازِمٌ: طَهُرَ الثَّوْبُ. وَالْوَصْفُ مِنْهُ: طَاهِرٌ."),
+ "rattala": lambda: LIKE("arrafa", [("ر", "ت"), ("ع", "ر"), ("ف", "ل")], masdar="تَرْتِيل", ismFail="مُرَتِّل", ismMaful="مُرَتَّل", note="رَتَّلَ الْقُرْآنَ: تَرَسَّلَ فِي قِرَاءَتِهِ."),
+ "hadara-recite": lambda: LIKE("nazara", [("ن(?=[َُْ]?ظ)", "ح"), ("ظ", "د")], masdar="حَدْر", ismFail="حَادِر", ismMaful="مَحْدُور", note="حَدَرَ فِي الْقِرَاءَةِ يَحْدُرُ: أَسْرَعَ."),
+ "dabagha": lambda: LIKE("manaa", [("م(?=[َُِْ]?ن)", "د"), ("ن(?=[َُِْ]?ع)", "ب"), ("ع", "غ")], masdar="دَبْغ / دِبَاغ", ismFail="دَابِغ", ismMaful="مَدْبُوغ", note="دَبَغَ الْجِلْدَ يَدْبَغُهُ، وَيَدْبُغُهُ أَيْضًا."),
+})
+VK["pujalif"] = ("فِعْلٌ مُضَارِعٌ مَبْنِيٌّ لِلْمَجْهُولِ مَجْزُومٌ بِـ«لَمْ» وَعَلَامَةُ جَزْمِهِ حَذْفُ حَرْفِ الْعِلَّةِ", "A present verb in the passive, in jazm after لَمْ, by dropping its weak letter", "Meçhul muzâri, «lem» ile meczûm, illet harfinin düşmesiyle")
+NEW376["ada-beyond"] = NV("عَدَا", "ع د و", 1, "to go beyond, to pass over; مَا عَدَاهُ «all but it»", "geçmek, ötesine geçmek; مَا عَدَاهُ «onun dışındakiler»", 5)
+V376["ada-beyond"] = lambda: LIKE("ada-run", [], note="عَدَاهُ يَعْدُوهُ: جَاوَزَهُ؛ وَ«مَا عَدَاهُ»: مَا سِوَاهُ.")
+
+# ==== stage five: lost property, the loan for use and the deposit in the matn of al-Mukhtār ===================================================
+_K8 = "الْبَابُ الثَّامِنُ: اِفْتَعَلَ يَفْتَعِلُ اِفْتِعَالًا", "اِفْتَعَلَ يَفْتَعِلُ", "َ"
+NEW376.update({
+ "nawa-stone": NN("نَوًى (النَّوَى)", "ن و ي", "date-stones (collective; one: نَوَاة)", "hurma çekirdeği (topluluk ismi; teki: نَوَاة)", 4),
+ "rumman": NN("رُمَّان", "ر م ن", "pomegranates (collective)", "nar (topluluk ismi)", 3),
+ "hasad-harvest": NN("حَصَاد", "ح ص د", "the harvest, reaping", "hasat, ekin biçme", 4),
+ "hasd": NN("حَصْد", "ح ص د", "reaping (maṣdar)", "biçme (masdar)", 5),
+ "dalla-beast": NN("ضَالَّة", "ض ل ل", "a stray beast (fiqh; pl. ضَوَالّ)", "dâlle: yolunu kaybetmiş hayvan (fıkıh; ç. ضَوَالّ)", 5),
+ "aara": NV("أَعَارَ", "ع و ر", 4, "to lend (a thing) for use, without a price (fiqh)", "(bir şeyi) karşılıksız kullanmaya vermek, ödünç vermek (fıkıh)", 4),
+ "mustajir-hire": NN("مُسْتَأْجِر", "أ ج ر", "one who hires a thing, a tenant (ism fāʿil of اِسْتَأْجَرَ)", "kiracı, kiralayan (اِسْتَأْجَرَ'nin ism-i fâili)", 4),
+ "mustamil": NN("مُسْتَعْمِل", "ع م ل", "one who uses a thing (ism fāʿil of اِسْتَعْمَلَ)", "kullanan (اِسْتَعْمَلَ'nin ism-i fâili)", 4),
+ "tamayyaza": NV("تَمَيَّزَ", "م ي ز", 5, "to be distinct, to be told apart", "ayrılmak, ayırt edilmek", 4),
+ "iqtasama": NV("اِقْتَسَمَ", "ق س م", 8, "to divide (a thing) between them", "(bir şeyi) aralarında bölüşmek", 4),
+ "nakala": NV("نَكَلَ", "ن ك ل", 1, "(عَنْ) to draw back from; (عَنِ الْيَمِينِ) to refuse the oath (fiqh)", "(عَنْ) …'den geri durmak; (عَنِ الْيَمِينِ) yeminden kaçınmak (fıkıh)", 6),
+ "makil": NN("مَكِيل", "ك ي ل", "what is sold by measure, such as wheat (fiqh)", "mekîl: ölçekle alınıp satılan, buğday gibi (fıkıh)", 5),
+ "mawzun": NN("مَوْزُون", "و ز ن", "what is sold by weight, such as silver (fiqh)", "mevzûn: tartıyla alınıp satılan, gümüş gibi (fıkıh)", 5),
+})
+V376.update({
+ "aara": lambda: LIKE("aqama", [("ق", "ع"), ("(?<!تُ)م", "ر")], masdar="إِعَارَة", ismFail="مُعِير", ismMaful="مُعَار", note="مُتَعَدٍّ إِلَى مَفْعُولَيْنِ: أَعَارَهُ الشَّيْءَ."),
+ "tamayyaza": lambda: LIKE("tasaddaqa", [("ص", "م"), ("د", "ي"), ("ق", "ز")], masdar="تَمَيُّز", ismFail="مُتَمَيِّز", note="لَازِمٌ، مُطَاوِعُ مَيَّزَ: مَيَّزْتُهُ فَتَمَيَّزَ."),
+ "iqtasama": lambda: SG.derived(*_K8, "اِقْتَسَم", "قْتَسِم", "اِقْتَسِم", "اِقْتِسَام", "مُقْتَسِم", "مُقْتَسَم", "اُقْتُسِمَ", "يُقْتَسَمُ", "مُتَعَدٍّ، وَفِيهِ مَعْنَى الْمُشَارَكَةِ: اِقْتَسَمُوا الْمَالَ."),
+ "nakala": lambda: LIKE("nazara", [("ظ", "ك"), ("ر", "ل")], masdar="نُكُول", ismFail="نَاكِل", ismMaful=None, majhulMazi=None, majhulMudari=None, note="لَازِمٌ: نَكَلَ عَنِ الْيَمِينِ يَنْكُلُ، مِنْ بَابِ نَصَرَ، وَفِيهِ لُغَةٌ مِنْ بَابِ عَلِمَ."),
+})
+NEW376.update({
+ "istikhdam-serve": NN("اِسْتِخْدَام", "خ د م", "putting to service, making (someone) serve (maṣdar)", "hizmette kullanma, hizmet ettirme (masdar)", 5),
+})
+# «إِنْ» after its answer: «تَصَدَّقَ بِهَا إِنْ شَاءَ»
+IN_LATE = ("، وَجَوَابُهَا مَحْذُوفٌ دَلَّ عَلَيْهِ مَا قَبْلَهَا", "; its answer is left out, shown by what came before", "; cevabı mahzûftur, öncesi ona delâlet eder")
+JWN = (" — وَالْجُمْلَةُ الِاسْمِيَّةُ جَوَابُ «إِذَا» لَا مَحَلَّ لَهَا", "; the nominal clause is the answer of «idhā» and has no seat", "; isim cümlesi «izâ»nın cevabıdır, mahalli yoktur")
+def LEAVE(p=None): return MAS("مُبْتَدَأٌ مُؤَخَّرٌ", "is the mubtadaʾ, placed after its khabar", "haberinden sonraya alınmış mübtedâ")
