@@ -67,7 +67,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
   await page.addInitScript(() => (localStorage.setItem('qissa-welcomed', '1'), localStorage.setItem('qissa-atolye-seen', '1')));
   // (wave 127) a long text renders in frames; these checks read a whole text the moment it opens, so every page renders synchronously
   await page.addInitScript(() => { window.__QISSA_RENDER_SYNC = true; window.__QISSA_QUIET_OFF = true; });
-  await page.addInitScript(require('./shelf377.js').install, !!process.env.SMOKE_FRESH);   // (v377-SUI) the shelf read once for the checks that read it again and again — main page only
+  await page.addInitScript(require('./shelf377.js').install, { fresh: !!process.env.SMOKE_FRESH, sample: +process.env.SMOKE_SHELF_SAMPLE || 0 });   // (v377-SUI) the shelf read once for the checks that read it again and again — main page only
   await page.goto(url);
   let checkN = 0;
   // (v371-T) SMOKE_SHARD=i/n runs the i-th of n contiguous blocks of the suite — tools/smoke_shards.json names the first check of each
@@ -89,9 +89,11 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
     if (!go371) return; SH371.ran++;
     const t0369 = Date.now();
     if (process.env.SMOKE_SHELF_SUM) await page.evaluate(() => { Shelf377.sums = true; Shelf377.take(); });
-    try { await fn(); console.log('PASS', name); if (process.env.SMOKE_SHELF_SUM) { const u = await page.evaluate(() => Shelf377.take()); if (u.count) console.log('SUM377', u.sum, u.count, '·', name.slice(0, 70)); } if (SH371.cfg) console.log('ORD371', checkN); if (process.env.SMOKE_TIMES) console.log('TIME', Date.now() - t0369, 'ms ·', name.slice(0, 70)); }
+    const sum377 = async () => { if (!process.env.SMOKE_SHELF_SUM) return; const u = await page.evaluate(() => Shelf377.take()).catch(() => ({})); if (u.count) console.log('SUM377', u.sum, u.count, 'healed', u.healed, 'audited', u.audited, '·', name.slice(0, 70), '· TIME', Date.now() - t0369); };
+    try { await fn(); console.log('PASS', name); await sum377(); if (SH371.cfg) console.log('ORD371', checkN); if (process.env.SMOKE_TIMES) console.log('TIME', Date.now() - t0369, 'ms ·', name.slice(0, 70)); }
     catch (e) {
       console.log('FAIL', name, '—', e.message.split('\n')[0]); process.exitCode = 1; if (SH371.cfg) console.log('ORD371', checkN);
+      await sum377();
       // A check that throws part-way leaves whatever sheet it opened on screen,
       // and the next check's click lands on the scrim and times out. One real
       // failure then reads as three. Dismiss the sheet before moving on so the
