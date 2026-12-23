@@ -89,10 +89,22 @@ def vowels(fixed, mine):
             ch.append((a, b)); break
     return ch
 
+POLISH = {   # the shared kit's wordings, said the way the grammar books say them (this wave's packages only)
+ "ar": [("اسْمٌ بِـ(«[^»]*») مَجْرُورٌ بِ(ال[^\\s،—.]*)ِ(?=[\\s،—.]|$)", "اسْمٌ مَجْرُورٌ بِـ\\1 وَعَلَامَةُ جَرِّهِ \\2ُ"), ("(وَعَلَامَةُ جَرِّهِ الْكَسْرَةُ الْمُقَدَّرَة)ِ", "\\1ُ"), ("مَعْطُوفٌ لِـ«", "مَعْطُوفٌ عَلَى «"), ("بَدَلٌ لِـ«", "بَدَلٌ مِنْ «"),
+        ("(، )وَل(?=[ء-ي])", "\\1وَال"), ("(، )وَيلَ(?= )", "\\1وَقِيلَ")],
+ "en": [("([Cc])onjoined to the word before to «", "\\1onjoined to «"), ("ubstitute \\(badal\\) «", "ubstitute (badal) for «"), ("mphasis \\(tawkīd\\) «", "mphasis (tawkīd) of «")],
+}
+def polish(CHAPS):
+    for S in CHAPS:
+        for s in S:
+            for t in s["tokens"]:
+                for l, rules in POLISH.items():
+                    for a, b in rules: t["irab"][l] = re.sub(a, b, t["irab"][l])
 def finish(SLUG, TITLES, CHAPS, NEW_GLOSS, MANIFEST, GLOSS_HERE=None, LEMMA_HERE=None, V_NEW=None, CORR=(), CHANGED=()):
     assert SLUG in SLUGS376, ("not in research/stories376.json", SLUG)
     CHAPS[:] = spell_all(CHAPS)
     for sid, i, a, b in own_letter(CHAPS): print("  own letter", sid, i, "«" + a[:40] + "…» →", "«" + b[:40] + "…»")
+    polish(CHAPS)
     src, fixed, mine = guard(SLUG, CHAPS, CORR)
     ch = [(a, b) for a, b in vowels(fixed, mine)]
     assert sorted(set(ch)) == sorted(set((unicodedata.normalize("NFC", a), unicodedata.normalize("NFC", b)) for a, b in CHANGED)), ("vowels of the e-text we do not keep — name them in CHANGED", ch)
