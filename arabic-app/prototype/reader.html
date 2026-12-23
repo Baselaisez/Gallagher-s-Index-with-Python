@@ -24974,24 +24974,29 @@ function renderNote(gid){
 }
 /* (v380-ID) A RULE IN THE STORY THAT IS OPEN. Before a note's stored examples: at most two short sentences of this story in which the note is the word's
    FIRST link (tok.grammar[0], the author's own choice), the word marked, the authored translation under it. None found, nothing shown. Two, less the
-   stored examples that already come from here. The tapped sentence last, and what stands after its chapter behind what the reader has passed. A verse, a
-   ḥadīth or a chain comes only when nothing else is there, without the colour: its word is named beside the translation.
+   stored examples that already come from here. The tapped sentence last, and nothing from the chapters after it: that he has not read yet.
+   A verse, a ḥadīth or a chain comes only when nothing else is there, without the colour: its word is named beside the translation. It is known by its marks, by a quotation still open from the sentences before it, by the words that introduce it or the
+   sentence before it, by the reference in its translation, and in three books that quote without marks by the book.
    LATE code: only renderNote calls it, and it reads Joy376. */
 const Here380 = {
-  N: 2, LONG: 10, QUIET: /quran|hadith|deeds-are|tafsir/i,
+  N: 2, LONG: 10, QUIET: /talkhis-al-miftah|kitab-al-kaffarat|aqaid-ahl/,
+  MARKS: /[«»﴿﴾“”]|\([٠-٩]+\)|قوله(?![ء-ي])|قال عليه ال|(?:قال|يقول):? الله تعالى|بسم الله/, CITE: /\d+:\d+/,
   text(sen, on){ return sen.tokens.map(t => { const w = escapeAttr(t.s.full); return escapeAttr(t.quoteBefore) + (on && on(t) ? `<b class="target">${w}</b>` : w) + escapeAttr(t.punctAfter) + escapeAttr(t.quoteAfter); }).join(" "); },
-  calm(st, sen){ return this.QUIET.test(st.id) || Joy376.sacred(this.text(sen)) || /[«﴿]/.test(this.text(sen)); },
+  calm(st, sen, ch){ const s = this.text(sen); if (this.QUIET.test(st.id) || Joy376.sacred(s) || this.MARKS.test(Joy376.bare(s)) || Object.values(sen.translation || {}).some(x => this.CITE.test(x))) return true;
+    const a = ch ? ch.sentences : [], i = a.indexOf(sen); if (i > 0 && /^[فو]?قال/.test(Joy376.bare(s)) && Joy376.SACRED.test(Joy376.bare(this.text(a[i - 1])))) return true;   // the answer after a sentence that names the Prophet
+    for (let k = i - 1; k >= 0; k--) { const m = a[k].tokens.map(t => (t.quoteBefore || "") + (t.punctAfter || "") + (t.quoteAfter || "")).join("").match(/[«»﴿﴾]/g); if (m) return /[«﴿]/.test(m[m.length - 1]); }   // a quotation that an earlier sentence opened
+    return false; },
   pick(gid, st, at){ const g = GRAMMAR[gid]; if (!g || !st || !st.chapters || storyLocked(st)) return [];
     const L = x => stripAr(x).replace(/[^ء-ي]/g, ""), old = (g.examples || []).filter(x => x.src === st.id).map(x => L(x.ar)), n = this.N - old.length; if (n < 1) return [];
     const chs = st.chapters, now = at ? chs.findIndex(c => (c.sentences || []).includes(at)) : -1, c = [];
-    chs.forEach((ch, ci) => (ch.sentences || []).forEach(sen => { const ts = sen.tokens || []; if (ts.length < 3 || ts.length > this.LONG) return; const hit = ts.find(t => t.grammar && t.grammar[0] === gid);
-      if (hit && T(sen.translation)) c.push({ sen, hit, r: (sen === at ? 2 : 0) + (now >= 0 && ci > now ? 1 : 0), k: ts.length }); }));
+    chs.slice(0, now < 0 ? undefined : now + 1).forEach(ch => (ch.sentences || []).forEach(sen => { const ts = sen.tokens || []; if (ts.length < 3 || ts.length > this.LONG) return; const hit = ts.find(t => t.grammar && t.grammar[0] === gid);
+      if (hit && T(sen.translation)) c.push({ sen, hit, ch, r: sen === at ? 1 : 0, k: ts.length }); }));
     c.sort((a, b) => a.r - b.r || a.k - b.k); const out = []; let quiet = null;   // the costly questions are asked only down to the sentence that answers
-    for (const x of c) { if (out.length === n) break; x.w = L(x.hit.s.full); if ((out.length && x.sen === at) || out.some(y => y.w === x.w)) continue; if (old.length) { const a = L(this.text(x.sen)); if (old.some(o => o.includes(a) || a.includes(o))) continue; }
-      x.calm = this.calm(st, x.sen); if (!x.calm) out.push(x); else if (!quiet) { quiet = x; if (this.QUIET.test(st.id)) break; } }
+    for (const x of c) { if (out.length === n) break; x.w = L(x.hit.s.full); if ((out.length && x.r) || out.some(y => y.w === x.w)) continue; if (old.length) { const a = L(this.text(x.sen)); if (old.some(o => o.includes(a) || a.includes(o))) continue; }
+      x.calm = this.calm(st, x.sen, x.ch); if (!x.calm) out.push(x); else if (!quiet) { quiet = x; if (this.QUIET.test(st.id)) break; } }
     return out.length || !quiet ? out : [quiet]; },
   html(gid){ const at = wordCtx && wordCtx.sen; return this.pick(gid, CUR, at).map(x => `<div class="ex here380"><div class="ar" lang="ar">${this.text(x.sen, x.calm ? null : t => t.grammar && t.grammar[0] === gid)}</div><div class="en">${
-    x.calm ? `<span lang="ar" dir="rtl">${escapeAttr(x.hit.s.full)}</span> · ` : ""}${T(x.sen.translation)} ${ui().fromThisStory}</div></div>`).join(""); },
+    x.calm ? `<span class="ar-inline" lang="ar" dir="rtl">${escapeAttr(x.hit.s.full)}</span> · ` : ""}${T(x.sen.translation)} ${ui().fromThisStory}</div></div>`).join(""); },
 };
 
 // ---------- grammar reference browser ----------
