@@ -616,3 +616,17 @@ lists every divergence for the owner (`research/story-sources-proof-2026-12-22.j
 - `bughyat-al-idah-talkhis-src.txt` — ʿAbd al-Mutaʿāl al-Ṣaʿīdī (d. 1391), «بغية الإيضاح لتلخيص المفتاح في علوم البلاغة» (al-Qazwīnī's Talkhīṣ
   set out with his own al-Īḍāḥ), Maktabat al-Ādāb, 17th ed. 1426/2005, 4 vols (Shamela book 10281), /1 to /710 — whole (the last pages are
   indexes). For `talkhis-al-miftah` (read from the Ottoman-Turkish commentary file, its matn «restored» where the file gave only the Ottoman).
+
+### v376-STO — short tales and proverb tales, batch 1 (2026-12-23)
+
+Twelve spans, each ONE whole tale cut from the Shamela page its header names (letters and printed vowels as the e-text gives them, the page-break
+mark «⦗n⦘» kept, no editor's note or heading), saved before the package was written by `tools/authoring/author_<slug>.py`; the kit
+`tools/authoring/stories376_common.py` refuses a package whose words are not the span's.
+- from Ibn al-Jawzī (d. 597), «الأذكياء» (Shamela 6938): `adhkiya-al-hidaa-wa-al-samaka-src.txt`, `adhkiya-al-asad-al-marid-src.txt`,
+  `adhkiya-ibn-al-zubayr-wa-umar-src.txt`, `adhkiya-sulayman-wa-al-iwazz-src.txt`, `adhkiya-al-fath-wa-al-mutasim-src.txt`,
+  `adhkiya-abu-hanifa-wa-al-maa-src.txt`.
+- from al-Maydānī (d. 518), «مجمع الأمثال» (12929): `mathal-mawaid-urqub-src.txt`, `mathal-ahmaq-min-habannaqa-src.txt`,
+  `mathal-fi-baytihi-yuta-al-hakam-src.txt`, `mathal-atma-min-ashab-src.txt`; from Abū ʿUbayd (d. 224), «الأمثال» (135):
+  `mathal-yadaka-awkata-src.txt`; from al-Bakrī (d. 487), «فصل المقال» (1025): `mathal-ajall-min-al-harsh-src.txt`.
+- the witnesses of the four corrections: `mathal-mawaid-urqub-witness.txt`, `mathal-fi-baytihi-yuta-al-hakam-witness.txt`,
+  `mathal-atma-min-ashab-witness.txt` (al-Mufaḍḍal ibn Salama's «الفاخر», 9236, and the books their headers name).

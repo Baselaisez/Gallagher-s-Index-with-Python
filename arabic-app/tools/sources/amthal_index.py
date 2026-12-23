@@ -119,5 +119,13 @@ if __name__ == "__main__":
     data["counts"]["withStory"] = sum(1 for r in recs if r.get("story"))
     c = collections.Counter(r["kind"] for r in recs if r["mathal_ar"])
     data["counts"]["narrative"], data["counts"]["note"] = c["narrative"], c["note"]
+    # (v376-STO) proverb tales shelved from OTHER books (and later ones of al-Bakrī's): the mathal, its package, its page, the line on when it is said;
+    # `record` is al-Bakrī's own record of the same proverb where he has one. The 744 records and their counts are not touched.
+    s376 = ROOT / "research/stories376.json"
+    if s376.exists():
+        data["additions"] = [{"mathal_ar": v["mathal_ar"], "story": k, "book": v["book"], "shamela_book": v["shamela_book"], "page": v["page"],
+                              "record": v["record"], "said": {"en": v["en"], "tr": v["tr"]}} for k, v in json.loads(s376.read_text(encoding="utf-8"))["said"].items()]
+        by = {r["n"]: r for r in recs}
+        for a in data["additions"]: assert a["record"] is None or by[a["record"]]["mathal_ar"], a
     OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(data["counts"])

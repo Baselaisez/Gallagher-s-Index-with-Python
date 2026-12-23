@@ -1,0 +1,604 @@
+{
+ "entries": {
+  "ahad": {
+   "lemma": "أَحَد",
+   "pos": "noun",
+   "gloss": {
+    "en": "one of",
+    "tr": "-den biri"
+   },
+   "level": 2,
+   "root": "أ ح د"
+  },
+  "akh": {
+   "lemma": "أَخ",
+   "pos": "noun",
+   "gloss": {
+    "en": "brother (one of the five nouns)",
+    "tr": "kardeş (esmâ-i hamseden)"
+   },
+   "level": 1,
+   "root": "أ خ و",
+   "plural": "إِخْوَة"
+  },
+  "akhadha": {
+   "lemma": "أَخَذَ",
+   "root": "أ خ ذ",
+   "pos": "verb",
+   "form": "I",
+   "gloss": {
+    "en": "to take (its amr is خُذْ)",
+    "tr": "almak, tutmak (emri خُذْ'dur)"
+   },
+   "level": 1
+  },
+  "an": {
+   "lemma": "عَنْ",
+   "pos": "prep",
+   "gloss": {
+    "en": "from, about",
+    "tr": "-den; hakkında"
+   },
+   "level": 1
+  },
+  "an-nasiba": {
+   "lemma": "أَنْ",
+   "pos": "part",
+   "gloss": {
+    "en": "that (أَنْ, puts the verb in nasb; here in لِئَلَّا: so that … not)",
+    "tr": "-mesi (nasbeden «en»; burada «liellâ»: -mesin diye)"
+   },
+   "level": 2
+  },
+  "ana": {
+   "lemma": "أَنَا",
+   "pos": "pron",
+   "gloss": {
+    "en": "I (detached)",
+    "tr": "ben (munfasıl)"
+   },
+   "level": 1
+  },
+  "anna": {
+   "lemma": "أَنَّ",
+   "pos": "part",
+   "gloss": {
+    "en": "that (heavy anna)",
+    "tr": "-dığını (enne)"
+   },
+   "level": 3
+  },
+  "anta": {
+   "lemma": "أَنْتَ",
+   "pos": "pron",
+   "gloss": {
+    "en": "you (masc. sg., detached)",
+    "tr": "sen (munfasıl, eril)"
+   },
+   "level": 1
+  },
+  "arafa": {
+   "lemma": "عَرَفَ",
+   "root": "ع ر ف",
+   "pos": "verb",
+   "form": "I",
+   "gloss": {
+    "en": "to know, recognize",
+    "tr": "bilmek, tanımak"
+   },
+   "level": 1
+  },
+  "asbaha": {
+   "lemma": "أَصْبَحَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to come to morning, to wake up",
+    "tr": "sabaha ermek"
+   },
+   "level": 2,
+   "root": "ص ب ح"
+  },
+  "ayna": {
+   "lemma": "أَيْنَ",
+   "pos": "pron",
+   "gloss": {
+    "en": "where?",
+    "tr": "nerede?"
+   },
+   "level": 1
+  },
+  "azm": {
+   "lemma": "عَظْم",
+   "pos": "noun",
+   "gloss": {
+    "en": "a bone",
+    "tr": "kemik"
+   },
+   "level": 1,
+   "root": "ع ظ م"
+  },
+  "bair": {
+   "lemma": "بَعِير",
+   "pos": "noun",
+   "gloss": {
+    "en": "a camel",
+    "tr": "deve"
+   },
+   "level": 1,
+   "root": "ب ع ر",
+   "plural": "أَبْعِرَة"
+  },
+  "balagha": {
+   "lemma": "بَلَغَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to reach, to go so far",
+    "tr": "ulaşmak, o dereceye varmak"
+   },
+   "level": 2,
+   "root": "ب ل غ",
+   "form": "I"
+  },
+  "bata": {
+   "lemma": "بَاتَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to pass the night, to sleep",
+    "tr": "gecelemek"
+   },
+   "level": 3,
+   "root": "ب ي ت"
+  },
+  "bi": {
+   "lemma": "بِ",
+   "pos": "prep",
+   "gloss": {
+    "en": "with, by",
+    "tr": "ile"
+   },
+   "level": 1
+  },
+  "dalla-stray": {
+   "lemma": "ضَلَّ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to stray, to get lost",
+    "tr": "kaybolmak, yolunu şaşırmak"
+   },
+   "level": 3,
+   "root": "ض ل ل"
+  },
+  "dhalika": {
+   "lemma": "ذَلِكَ",
+   "pos": "pron",
+   "gloss": {
+    "en": "that (masc.)",
+    "tr": "şu; o (eril)"
+   },
+   "level": 1
+  },
+  "dhat": {
+   "lemma": "ذَات",
+   "pos": "noun",
+   "gloss": {
+    "en": "(ذَاتَ لَيْلَةٍ) one night — ذَات annexed to a time",
+    "tr": "(«zâte leyletin») bir gece — zamana muzâf «zât»"
+   },
+   "level": 3,
+   "root": "ذ و ت"
+  },
+  "dhu": {
+   "lemma": "ذُو",
+   "pos": "noun",
+   "gloss": {
+    "en": "possessor of (one of the five nouns)",
+    "tr": "sahibi (esmâ-i hamseden)"
+   },
+   "level": 2
+  },
+  "fa": {
+   "lemma": "فَ",
+   "pos": "conj",
+   "gloss": {
+    "en": "so, for (fa)",
+    "tr": "böylece; zira (fâ)"
+   },
+   "level": 1
+  },
+  "fi": {
+   "lemma": "فِي",
+   "pos": "prep",
+   "gloss": {
+    "en": "in",
+    "tr": "içinde, -de"
+   },
+   "level": 1
+  },
+  "halawa": {
+   "lemma": "حَلَاوَة",
+   "pos": "noun",
+   "gloss": {
+    "en": "sweetness",
+    "tr": "tatlılık"
+   },
+   "level": 2,
+   "root": "ح ل و"
+  },
+  "humq": {
+   "lemma": "حُمْق",
+   "root": "ح م ق",
+   "pos": "noun",
+   "gloss": {
+    "en": "foolishness",
+    "tr": "ahmaklık"
+   },
+   "level": 2
+  },
+  "huwa": {
+   "lemma": "هُوَ",
+   "pos": "pron",
+   "gloss": {
+    "en": "he",
+    "tr": "o"
+   },
+   "level": 1
+  },
+  "ibn": {
+   "lemma": "ابْن",
+   "pos": "noun",
+   "gloss": {
+    "en": "son; بَنُو = the sons of, a tribe",
+    "tr": "oğul; بَنُو = oğulları, kabîle"
+   },
+   "level": 1,
+   "root": "ب ن و",
+   "plural": "بَنُونَ"
+  },
+  "ibn-bn": {
+   "lemma": "بْن",
+   "pos": "noun",
+   "gloss": {
+    "en": "son of (between two names)",
+    "tr": "oğlu (iki isim arasında)"
+   },
+   "level": 3,
+   "root": "ب ن و"
+  },
+  "ism": {
+   "lemma": "اِسْم",
+   "root": "س م و",
+   "pos": "noun",
+   "plural": "أَسْمَاء",
+   "gloss": {
+    "en": "name, noun",
+    "tr": "isim, ad"
+   },
+   "level": 1
+  },
+  "jaala": {
+   "lemma": "جَعَلَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to put; (with a present verb) to begin",
+    "tr": "koymak; (muzâri ile) başlamak"
+   },
+   "level": 2,
+   "root": "ج ع ل",
+   "form": "I"
+  },
+  "khazaf": {
+   "lemma": "خَزَف",
+   "pos": "noun",
+   "gloss": {
+    "en": "pottery, earthenware",
+    "tr": "çömlek, pişmiş toprak"
+   },
+   "level": 4,
+   "root": "خ ز ف"
+  },
+  "lamma": {
+   "lemma": "لَمَّا",
+   "pos": "part",
+   "gloss": {
+    "en": "when (with a past verb)",
+    "tr": "…-ınca, …-dığı zaman (mâzî ile)"
+   },
+   "level": 3
+  },
+  "layla": {
+   "lemma": "لَيْلَة",
+   "pos": "noun",
+   "gloss": {
+    "en": "a night (pl. لَيَالٍ / لَيْلَات)",
+    "tr": "gece (ç. لَيَالٍ)"
+   },
+   "level": 2,
+   "root": "ل ي ل",
+   "plural": "لَيَالٍ"
+  },
+  "li": {
+   "lemma": "لِ",
+   "pos": "prep",
+   "gloss": {
+    "en": "for, to",
+    "tr": "için; -e"
+   },
+   "level": 1
+  },
+  "lihya": {
+   "lemma": "لِحْيَة",
+   "pos": "noun",
+   "gloss": {
+    "en": "a beard (pl. لِحًى)",
+    "tr": "sakal (ç. لِحًى)"
+   },
+   "level": 3,
+   "root": "ل ح ي",
+   "plural": "لِحًى"
+  },
+  "ma-istifham": {
+   "lemma": "مَا (الاِسْتِفْهَامِيَّة)",
+   "pos": "pron",
+   "gloss": {
+    "en": "what? (interrogative ma)",
+    "tr": "ne? (istifhâm mâsı)"
+   },
+   "level": 3
+  },
+  "man-istifham": {
+   "lemma": "مَنْ (الاِسْتِفْهَامِيَّة)",
+   "pos": "pron",
+   "gloss": {
+    "en": "who? (interrogative)",
+    "tr": "kim? (istifhâm meni)"
+   },
+   "level": 3
+  },
+  "man-shartiyya": {
+   "lemma": "مَنْ (الشَّرْطِيَّة)",
+   "pos": "pron",
+   "gloss": {
+    "en": "whoever (conditional)",
+    "tr": "her kim (şart)"
+   },
+   "level": 3
+  },
+  "min": {
+   "lemma": "مِنْ",
+   "pos": "prep",
+   "gloss": {
+    "en": "from; than (with ism tafdil)",
+    "tr": "-den; -den daha (ism-i tafdîl ile)"
+   },
+   "level": 1
+  },
+  "nada": {
+   "lemma": "نَادَى",
+   "root": "ن د و",
+   "pos": "verb",
+   "form": "III",
+   "gloss": {
+    "en": "to call out",
+    "tr": "seslenmek, bağırmak"
+   },
+   "level": 4
+  },
+  "nafs": {
+   "lemma": "نَفْس",
+   "pos": "noun",
+   "gloss": {
+    "en": "self (نَفْسِي: myself)",
+    "tr": "kendi («nefsî»: kendim)"
+   },
+   "level": 2,
+   "root": "ن ف س",
+   "plural": "نُفُوس"
+  },
+  "nashada-tf": {
+   "lemma": "نَشَدَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to search for (what is lost) (نَشَدَ يَنْشُدُ نِشْدَانًا)",
+    "tr": "(kaybolanı) aramak (نَشَدَ يَنْشُدُ نِشْدَانًا)"
+   },
+   "level": 6,
+   "root": "ن ش د",
+   "form": "I"
+  },
+  "pron-1s": {
+   "lemma": "ـي",
+   "pos": "pron",
+   "gloss": {
+    "en": "my (attached pronoun)",
+    "tr": "benim (bitişik zamir)"
+   },
+   "level": 1
+  },
+  "pron-3fs": {
+   "lemma": "هَا",
+   "pos": "pron",
+   "gloss": {
+    "en": "her, it (fem., attached)",
+    "tr": "onu/onun (dişil, muttasıl)"
+   },
+   "level": 1
+  },
+  "pron-3ms": {
+   "lemma": "ـهُ",
+   "pos": "pron",
+   "gloss": {
+    "en": "his / its (attached pronoun)",
+    "tr": "onun (bitişik zamir)"
+   },
+   "level": 1
+  },
+  "qala": {
+   "lemma": "قَالَ",
+   "root": "ق و ل",
+   "pos": "verb",
+   "form": "I",
+   "gloss": {
+    "en": "to say",
+    "tr": "demek"
+   },
+   "level": 1
+  },
+  "qays-name-tf": {
+   "lemma": "قَيْس",
+   "pos": "propn",
+   "gloss": {
+    "en": "Qays — in «Banū Qays ibn Thaʿlaba», a clan of Bakr",
+    "tr": "Kays — «Benî Kays b. Sa'lebe» adında, Bekr'in bir kolu"
+   },
+   "level": 6,
+   "root": "ق ي س"
+  },
+  "qilada": {
+   "lemma": "قِلَادَة",
+   "root": "ق ل د",
+   "pos": "noun",
+   "gloss": {
+    "en": "a necklace",
+    "tr": "gerdanlık, kolye"
+   },
+   "level": 2
+  },
+  "raa": {
+   "lemma": "رَأَى",
+   "root": "ر أ ي",
+   "pos": "verb",
+   "gloss": {
+    "en": "to see",
+    "tr": "görmek"
+   },
+   "level": 2
+  },
+  "saala": {
+   "lemma": "سَأَلَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to ask",
+    "tr": "sormak"
+   },
+   "level": 1,
+   "root": "س أ ل",
+   "form": "I"
+  },
+  "taqallada": {
+   "lemma": "تَقَلَّدَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to put on (as a necklace)",
+    "tr": "(gerdanlık gibi) takmak"
+   },
+   "level": 5,
+   "root": "ق ل د"
+  },
+  "tawil-long": {
+   "lemma": "طَوِيل",
+   "pos": "noun",
+   "gloss": {
+    "en": "long (sifa mushabbaha)",
+    "tr": "uzun (sıfat-ı müşebbehe)"
+   },
+   "level": 2,
+   "root": "ط و ل"
+  },
+  "thalaba": {
+   "lemma": "ثَعْلَبَة",
+   "pos": "propn",
+   "gloss": {
+    "en": "Thaʿlaba — the father of Qays, ancestor of the clan",
+    "tr": "Sa'lebe — Kays'ın babası, kolun atası"
+   },
+   "level": 5
+  },
+  "tharwan": {
+   "lemma": "ثَرْوَان",
+   "pos": "propn",
+   "gloss": {
+    "en": "Tharwān — the father of Yazīd, who was called Habannaqa",
+    "tr": "Servân — Hebennaka denilen Yezîd'in babası"
+   },
+   "level": 3
+  },
+  "unuq": {
+   "lemma": "عُنُق",
+   "pos": "noun",
+   "gloss": {
+    "en": "neck",
+    "tr": "boyun"
+   },
+   "level": 2,
+   "root": "ع ن ق",
+   "plural": "أَعْنَاق"
+  },
+  "wa": {
+   "lemma": "وَ",
+   "pos": "conj",
+   "gloss": {
+    "en": "and",
+    "tr": "ve"
+   },
+   "level": 1
+  },
+  "wada-shells": {
+   "lemma": "وَدَع",
+   "root": "و د ع",
+   "pos": "noun",
+   "gloss": {
+    "en": "seashells, cowries (the kind)",
+    "tr": "deniz kabuğu (cins ismi)"
+   },
+   "level": 3
+  },
+  "wadaat": {
+   "lemma": "وَدَعَات",
+   "root": "و د ع",
+   "pos": "noun",
+   "gloss": {
+    "en": "seashells, cowries (one: وَدَعَة)",
+    "tr": "deniz kabukları (tekili وَدَعَة)"
+   },
+   "level": 3
+  },
+  "wajada": {
+   "lemma": "وَجَدَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to find; (passive) to be found",
+    "tr": "bulmak; (meçhul) bulunmak"
+   },
+   "level": 2,
+   "root": "و ج د"
+  },
+  "wijdan": {
+   "lemma": "وِجْدَان",
+   "root": "و ج د",
+   "pos": "noun",
+   "gloss": {
+    "en": "finding (maṣdar of وَجَدَ)",
+    "tr": "bulma («vecede»nin masdarı)"
+   },
+   "level": 3
+  },
+  "ya-nida": {
+   "lemma": "يَا",
+   "pos": "part",
+   "gloss": {
+    "en": "O! (vocative)",
+    "tr": "ey! (nidâ)"
+   },
+   "level": 1
+  },
+  "yazid": {
+   "lemma": "يَزِيد",
+   "pos": "propn",
+   "gloss": {
+    "en": "Yazīd — the name of the man called Habannaqa",
+    "tr": "Yezîd — Hebennaka denilen adamın adı"
+   },
+   "level": 0
+  }
+ }
+}
