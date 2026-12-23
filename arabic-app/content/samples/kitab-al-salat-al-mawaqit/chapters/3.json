@@ -1,0 +1,973 @@
+{
+ "chapter": 3,
+ "sentences": [
+  {
+   "id": "s1",
+   "translation": {
+    "en": "It is recommended to pray the dawn prayer when it has grown light, and the noon prayer when it has cooled in summer and early in winter;",
+    "tr": "Sabahı ortalık aydınlanınca, öğleyi yazın serinlikte, kışın ise erken kılmak müstehaptır;"
+   },
+   "tokens": [
+    {
+     "surface": {
+      "full": "وَيُسْتَحَبُّ",
+      "smart": "وَيُسْتَحَبُّ",
+      "bare": "ويستحب"
+     },
+     "lex": "istahabba",
+     "pos": "verb",
+     "grammar": [
+      "form-x-verbs",
+      "doubled-verbs",
+      "naib-al-fail"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ اسْتِئْنَافِيَّةٌ، وَيُسْتَحَبُّ فِعْلٌ مُضَارِعٌ مَبْنِيٌّ لِلْمَجْهُولِ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ، وَنَائِبُ الْفَاعِلِ بَعْدَهُ.",
+      "en": "The waw resumes; a present verb in the passive, in raf' by the ḍamma; its deputy doer follows.",
+      "tr": "Vâv isti'nâf içindir; Meçhul muzâri, damme ile merfû; nâib-i fâili sonra gelir."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "يُسْتَحَبُّ",
+       "lex": "istahabba",
+       "pos": "verb"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "الْإِسْفَارُ",
+      "smart": "الْإِسْفَارُ",
+      "bare": "الإسفار"
+     },
+     "lex": "isfar",
+     "pos": "noun",
+     "grammar": [
+      "naib-al-fail"
+     ],
+     "irab": {
+      "ar": "نَائِبُ فَاعِلٍ مَرْفُوعٌ بِالضَّمَّةِ.",
+      "en": "The deputy doer, in raf'.",
+      "tr": "Nâib-i fâil, merfû."
+     }
+    },
+    {
+     "surface": {
+      "full": "بِالْفَجْرِ",
+      "smart": "بِالْفَجْرِ",
+      "bare": "بالفجر"
+     },
+     "lex": "bi",
+     "pos": "prep",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "الْبَاءُ حَرْفُ جَرٍّ، وَالْفَجْرِ مَجْرُورٌ بِالْكَسْرَةِ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«الْإِسْفَارُ».",
+      "en": "The ba is a jarr letter; a noun, in jarr; the phrase hangs on «waiting for the light».",
+      "tr": "Bâ cer harfi; İsim, mecrûr; câr-mecrûr isfâr'a müteallik."
+     },
+     "segments": [
+      {
+       "form": "بِ",
+       "lex": "bi",
+       "pos": "prep"
+      },
+      {
+       "form": "الْفَجْرِ",
+       "lex": "fajr",
+       "pos": "noun"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "وَالْإِبْرَادُ",
+      "smart": "وَالْإِبْرَادُ",
+      "bare": "والإبراد"
+     },
+     "lex": "ibrad-cool",
+     "pos": "noun",
+     "grammar": [
+      "atf-nasaq"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَالْإِبْرَادُ مَعْطُوفٌ عَلَى «الْإِسْفَارُ» مَرْفُوعٌ بِالضَّمَّةِ.",
+      "en": "The waw conjoins; conjoined to the word before to «waiting for the light», in raf'.",
+      "tr": "«ve» + Ma'tûf («aydınlanmayı bekleme»), merfû."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "الْإِبْرَادُ",
+       "lex": "ibrad-cool",
+       "pos": "noun"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "بِالظُّهْرِ",
+      "smart": "بِالظُّهْرِ",
+      "bare": "بالظهر"
+     },
+     "lex": "bi",
+     "pos": "prep",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "الْبَاءُ حَرْفُ جَرٍّ، وَالظُّهْرِ مَجْرُورٌ بِالْكَسْرَةِ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«الْإِبْرَادُ».",
+      "en": "The ba is a jarr letter; a noun, in jarr; the phrase hangs on «waiting for the cool».",
+      "tr": "Bâ cer harfi; İsim, mecrûr; câr-mecrûr ibrâd'a müteallik."
+     },
+     "segments": [
+      {
+       "form": "بِ",
+       "lex": "bi",
+       "pos": "prep"
+      },
+      {
+       "form": "الظُّهْرِ",
+       "lex": "zuhr",
+       "pos": "noun"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "فِي",
+      "smart": "فِي",
+      "bare": "في"
+     },
+     "lex": "fi",
+     "pos": "prep",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "حَرْفُ جَرٍّ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«الْإِبْرَادُ».",
+      "en": "A jarr letter; the phrase hangs on «waiting for the cool».",
+      "tr": "Cer harfi; câr-mecrûr ibrâd'a müteallik."
+     }
+    },
+    {
+     "surface": {
+      "full": "الصَّيْفِ",
+      "smart": "الصَّيْفِ",
+      "bare": "الصيف"
+     },
+     "lex": "sayf-summer",
+     "pos": "noun",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "اسْمٌ بِـ«فِي» مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "A noun after «فِي», in jarr.",
+      "tr": "İsim, mecrûr."
+     }
+    },
+    {
+     "surface": {
+      "full": "وَتَقْدِيمُهَا",
+      "smart": "وَتَقْدِيمُهَا",
+      "bare": "وتقديمها"
+     },
+     "lex": "taqdim",
+     "pos": "noun",
+     "grammar": [
+      "atf-nasaq"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَتَقْدِيمُ مَعْطُوفٌ عَلَى «الْإِسْفَارُ» مَرْفُوعٌ بِالضَّمَّةِ، مُضَافٌ، وَهَا ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ جَرٍّ مُضَافٌ إِلَيْهِ، يَعُودُ عَلَى صَلَاةِ الظُّهْرِ.",
+      "en": "The waw conjoins; conjoined to the word before to «waiting for the light», in raf', annexed; the attached pronoun is in the seat of jarr, the second term (the noon prayer).",
+      "tr": "«ve» + Ma'tûf («aydınlanmayı bekleme»), merfû, muzâf; bitişik zamir mahallen mecrûr muzâfun ileyh (öğle namazı)."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "تَقْدِيمُ",
+       "lex": "taqdim",
+       "pos": "noun"
+      },
+      {
+       "form": "هَا",
+       "lex": "pron-3fs",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "فِي",
+      "smart": "فِي",
+      "bare": "في"
+     },
+     "lex": "fi",
+     "pos": "prep",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "حَرْفُ جَرٍّ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«تَقْدِيمُ».",
+      "en": "A jarr letter; the phrase hangs on «bringing it forward».",
+      "tr": "Cer harfi; câr-mecrûr takdîm'e müteallik."
+     }
+    },
+    {
+     "surface": {
+      "full": "الشِّتَاءِ",
+      "smart": "الشِّتَاءِ",
+      "bare": "الشتاء"
+     },
+     "lex": "shita",
+     "pos": "noun",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "اسْمٌ بِـ«فِي» مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "A noun after «فِي», in jarr.",
+      "tr": "İsim, mecrûr."
+     },
+     "punctAfter": "،"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "translation": {
+    "en": "to delay the afternoon prayer as long as the sun has not changed, to hasten the sunset prayer, and to delay the night prayer to before a third of the night.",
+    "tr": "ikindiyi güneş değişmediği sürece geciktirmek, akşamda acele etmek, yatsıyı da gecenin üçte birinden öncesine kadar geciktirmek de öyle."
+   },
+   "tokens": [
+    {
+     "surface": {
+      "full": "وَتَأْخِيرُ",
+      "smart": "وَتَأْخِيرُ",
+      "bare": "وتأخير"
+     },
+     "lex": "takhir",
+     "pos": "noun",
+     "grammar": [
+      "atf-nasaq"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَتَأْخِيرُ مَعْطُوفٌ عَلَى «الْإِسْفَارُ» مَرْفُوعٌ بِالضَّمَّةِ، مُضَافٌ.",
+      "en": "The waw conjoins; conjoined to the word before to «waiting for the light», in raf', annexed.",
+      "tr": "«ve» + Ma'tûf («aydınlanmayı bekleme»), merfû, muzâf."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "تَأْخِيرُ",
+       "lex": "takhir",
+       "pos": "noun"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "الْعَصْرِ",
+      "smart": "الْعَصْرِ",
+      "bare": "العصر"
+     },
+     "lex": "asr-prayer",
+     "pos": "noun",
+     "grammar": [
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "The second term of the iḍāfa, in jarr.",
+      "tr": "Muzâfun ileyh, mecrûr."
+     }
+    },
+    {
+     "surface": {
+      "full": "مَا",
+      "smart": "مَا",
+      "bare": "ما"
+     },
+     "lex": "ma-masdariyya",
+     "pos": "part",
+     "grammar": [
+      "masdar",
+      "maful-fih"
+     ],
+     "irab": {
+      "ar": "حَرْفٌ مَصْدَرِيٌّ ظَرْفِيٌّ مَبْنِيٌّ عَلَى السُّكُونِ — وَالْمَصْدَرُ الْمُؤَوَّلُ ظَرْفٌ مُتَعَلِّقٌ بِـ«تَأْخِيرُ».",
+      "en": "مَا «as long as», which makes a maṣdar standing for a stretch of time; the maṣdar it makes is an adverb of time and hangs on «delaying».",
+      "tr": "«Mâ» — masdariyye zarfiyye: «… -dığı sürece»; te'vîlî masdar zarftır, «te'hîr»e müteallik."
+     }
+    },
+    {
+     "surface": {
+      "full": "لَمْ",
+      "smart": "لَمْ",
+      "bare": "لم"
+     },
+     "lex": "lam-jazima",
+     "pos": "part",
+     "grammar": [
+      "lam-jazim"
+     ],
+     "irab": {
+      "ar": "حَرْفُ نَفْيٍ وَجَزْمٍ وَقَلْبٍ مَبْنِيٌّ عَلَى السُّكُونِ.",
+      "en": "لَمْ «did not», which denies, puts the verb in jazm and turns it to the past.",
+      "tr": "«Lem» — nefy, cezm ve kalb harfi."
+     }
+    },
+    {
+     "surface": {
+      "full": "تَتَغَيَّرِ",
+      "smart": "تَتَغَيَّرِ",
+      "bare": "تتغير"
+     },
+     "lex": "taghayyara",
+     "pos": "verb",
+     "grammar": [
+      "form-v-verbs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مُضَارِعٌ مَجْزُومٌ بِـ«لَمْ» وَعَلَامَةُ جَزْمِهِ السُّكُونُ، وَحُرِّكَ بِالْكَسْرِ لِالْتِقَاءِ السَّاكِنَيْنِ، وَالْفَاعِلُ بَعْدَهُ — وَالْجُمْلَةُ صِلَةُ «مَا» الْمَصْدَرِيَّةِ لَا مَحَلَّ لَهَا.",
+      "en": "A present verb in jazm after لَمْ, by a sukūn turned to kasra before the next sukūn; its doer follows; the clause completes «mā» and has no seat.",
+      "tr": "«Lem» ile meczûm muzâri; iki sâkin karşılaştığı için kesre ile harekelendi; fâili sonra gelir; cümle masdariyye «mâ»nın sılasıdır, mahalli yoktur."
+     }
+    },
+    {
+     "surface": {
+      "full": "الشَّمْسُ",
+      "smart": "الشَّمْسُ",
+      "bare": "الشمس"
+     },
+     "lex": "shams",
+     "pos": "noun",
+     "grammar": [
+      "fail"
+     ],
+     "irab": {
+      "ar": "فَاعِلٌ مَرْفُوعٌ بِالضَّمَّةِ.",
+      "en": "The doer (fāʿil), in raf'.",
+      "tr": "Fâil, merfû."
+     },
+     "punctAfter": "،"
+    },
+    {
+     "surface": {
+      "full": "وَتَعْجِيلُ",
+      "smart": "وَتَعْجِيلُ",
+      "bare": "وتعجيل"
+     },
+     "lex": "tajil-hasten",
+     "pos": "noun",
+     "grammar": [
+      "atf-nasaq"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَتَعْجِيلُ مَعْطُوفٌ عَلَى «الْإِسْفَارُ» مَرْفُوعٌ بِالضَّمَّةِ، مُضَافٌ.",
+      "en": "The waw conjoins; conjoined to the word before to «waiting for the light», in raf', annexed.",
+      "tr": "«ve» + Ma'tûf («aydınlanmayı bekleme»), merfû, muzâf."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "تَعْجِيلُ",
+       "lex": "tajil-hasten",
+       "pos": "noun"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "الْمَغْرِبِ",
+      "smart": "الْمَغْرِبِ",
+      "bare": "المغرب"
+     },
+     "lex": "maghrib-prayer",
+     "pos": "noun",
+     "grammar": [
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "The second term of the iḍāfa, in jarr.",
+      "tr": "Muzâfun ileyh, mecrûr."
+     },
+     "punctAfter": "،"
+    },
+    {
+     "surface": {
+      "full": "وَتَأْخِيرُ",
+      "smart": "وَتَأْخِيرُ",
+      "bare": "وتأخير"
+     },
+     "lex": "takhir",
+     "pos": "noun",
+     "grammar": [
+      "atf-nasaq"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَتَأْخِيرُ مَعْطُوفٌ عَلَى «الْإِسْفَارُ» مَرْفُوعٌ بِالضَّمَّةِ، مُضَافٌ.",
+      "en": "The waw conjoins; conjoined to the word before to «waiting for the light», in raf', annexed.",
+      "tr": "«ve» + Ma'tûf («aydınlanmayı bekleme»), merfû, muzâf."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "تَأْخِيرُ",
+       "lex": "takhir",
+       "pos": "noun"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "الْعِشَاءِ",
+      "smart": "الْعِشَاءِ",
+      "bare": "العشاء"
+     },
+     "lex": "isha-evening",
+     "pos": "noun",
+     "grammar": [
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "The second term of the iḍāfa, in jarr.",
+      "tr": "Muzâfun ileyh, mecrûr."
+     }
+    },
+    {
+     "surface": {
+      "full": "إِلَى",
+      "smart": "إِلَى",
+      "bare": "إلى"
+     },
+     "lex": "ila",
+     "pos": "prep",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "حَرْفُ جَرٍّ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«تَأْخِيرُ».",
+      "en": "A jarr letter; the phrase hangs on «delaying».",
+      "tr": "Cer harfi; câr-mecrûr te'hîr'e müteallik."
+     }
+    },
+    {
+     "surface": {
+      "full": "مَا",
+      "smart": "مَا",
+      "bare": "ما"
+     },
+     "lex": "ma-mawsula",
+     "pos": "pron",
+     "grammar": [
+      "ism-mawsul"
+     ],
+     "irab": {
+      "ar": "اسْمٌ مَوْصُولٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ جَرٍّ بِـ«إِلَى».",
+      "en": "مَا «what, that which», a relative noun, built, in the seat of jarr after «إِلَى».",
+      "tr": "«Mâ» — «şey ki»: ism-i mevsûl, mebnî, «إِلَى» ile mahallen mecrûr."
+     }
+    },
+    {
+     "surface": {
+      "full": "قَبْلَ",
+      "smart": "قَبْلَ",
+      "bare": "قبل"
+     },
+     "lex": "qabla",
+     "pos": "noun",
+     "grammar": [
+      "maful-fih"
+     ],
+     "irab": {
+      "ar": "ظَرْفٌ مَنْصُوبٌ بِالْفَتْحَةِ، مُضَافٌ، مُتَعَلِّقٌ بِمَحْذُوفٍ صِلَةِ الْمَوْصُولِ.",
+      "en": "An adverbial (ẓarf), in nasb, annexed; it hangs on an omitted clause that completes «what».",
+      "tr": "Zarf, mansûb, muzâf; mahzûf sıla cümlesine müteallik."
+     }
+    },
+    {
+     "surface": {
+      "full": "ثُلُثِ",
+      "smart": "ثُلُثِ",
+      "bare": "ثلث"
+     },
+     "lex": "thuluth",
+     "pos": "noun",
+     "grammar": [
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْكَسْرَةِ، مُضَافٌ.",
+      "en": "The second term of the iḍāfa, in jarr, annexed.",
+      "tr": "Muzâfun ileyh, mecrûr, muzâf."
+     }
+    },
+    {
+     "surface": {
+      "full": "اللَّيْلِ",
+      "smart": "اللَّيْلِ",
+      "bare": "الليل"
+     },
+     "lex": "layl",
+     "pos": "noun",
+     "grammar": [
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "The second term of the iḍāfa, in jarr.",
+      "tr": "Muzâfun ileyh, mecrûr."
+     },
+     "punctAfter": "."
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "translation": {
+    "en": "For the witr it is recommended, for one accustomed to praying at night, that he delay the witr to the end of the night.",
+    "tr": "Vitirde, gece namazına alışkın olan kimsenin vitri gecenin sonuna bırakması müstehaptır."
+   },
+   "tokens": [
+    {
+     "surface": {
+      "full": "وَيُسْتَحَبُّ",
+      "smart": "وَيُسْتَحَبُّ",
+      "bare": "ويستحب"
+     },
+     "lex": "istahabba",
+     "pos": "verb",
+     "grammar": [
+      "form-x-verbs",
+      "doubled-verbs",
+      "naib-al-fail"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ اسْتِئْنَافِيَّةٌ، وَيُسْتَحَبُّ فِعْلٌ مُضَارِعٌ مَبْنِيٌّ لِلْمَجْهُولِ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ، وَنَائِبُ الْفَاعِلِ الْمَصْدَرُ الْمُؤَوَّلُ مِنْ «أَنْ يُؤَخِّرَ».",
+      "en": "The waw resumes; a present verb in the passive, in raf' by the ḍamma; its deputy doer is the maṣdar clause «that he delay».",
+      "tr": "Vâv isti'nâf içindir; Meçhul muzâri, damme ile merfû; nâib-i fâili «en yuahhıra» te'vîlî masdarıdır."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "يُسْتَحَبُّ",
+       "lex": "istahabba",
+       "pos": "verb"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "فِي",
+      "smart": "فِي",
+      "bare": "في"
+     },
+     "lex": "fi",
+     "pos": "prep",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "حَرْفُ جَرٍّ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«يُسْتَحَبُّ».",
+      "en": "A jarr letter; the phrase hangs on «is recommended».",
+      "tr": "Cer harfi; câr-mecrûr yüstehabbü'ye müteallik."
+     }
+    },
+    {
+     "surface": {
+      "full": "الْوِتْرِ",
+      "smart": "الْوِتْرِ",
+      "bare": "الوتر"
+     },
+     "lex": "witr",
+     "pos": "noun",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "اسْمٌ بِـ«فِي» مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "A noun after «فِي», in jarr.",
+      "tr": "İsim, mecrûr."
+     }
+    },
+    {
+     "surface": {
+      "full": "لِمَنْ",
+      "smart": "لِمَنْ",
+      "bare": "لمن"
+     },
+     "lex": "man-mawsula",
+     "pos": "pron",
+     "grammar": [
+      "huruf-jarr",
+      "ism-mawsul"
+     ],
+     "irab": {
+      "ar": "اللَّامُ حَرْفُ جَرٍّ، وَ«مَنْ» اسْمٌ مَوْصُولٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ جَرٍّ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«يُسْتَحَبُّ».",
+      "en": "«for one who»: the lam is a jarr letter; مَنْ is a relative noun, built, in the seat of jarr; the phrase hangs on «is recommended».",
+      "tr": "«kimse için ki»: Lâm cer harfi; «men» ism-i mevsûl, mebnî, mahallen mecrûr; câr-mecrûr yüstehabbü'ye müteallik."
+     },
+     "segments": [
+      {
+       "form": "لِ",
+       "lex": "li",
+       "pos": "prep"
+      },
+      {
+       "form": "مَنْ",
+       "lex": "man-mawsula",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "يَأْلَفُ",
+      "smart": "يَأْلَفُ",
+      "bare": "يألف"
+     },
+     "lex": "alifa",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs",
+      "mahmuz-verbs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ لِتَجَرُّدِهِ مِنَ النَّاصِبِ وَالْجَازِمِ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى «مَنْ» — وَالْجُمْلَةُ صِلَةُ الْمَوْصُولِ لَا مَحَلَّ لَهَا.",
+      "en": "A present verb in raf' (nothing puts it in nasb or jazm), by the ḍamma; its doer is the hidden «he» («one who»); the clause completes the relative noun and has no seat.",
+      "tr": "Nâsıb ve câzimden boş olduğu için merfû muzâri, damme ile; fâili gizli «hüve» («men»); cümle ism-i mevsûlün sılasıdır, mahalli yoktur."
+     }
+    },
+    {
+     "surface": {
+      "full": "صَلَاةَ",
+      "smart": "صَلَاةَ",
+      "bare": "صلاة"
+     },
+     "lex": "salat",
+     "pos": "noun",
+     "grammar": [
+      "maful-bihi"
+     ],
+     "irab": {
+      "ar": "مَفْعُولٌ بِهِ مَنْصُوبٌ بِالْفَتْحَةِ، مُضَافٌ.",
+      "en": "The object, in nasb, annexed.",
+      "tr": "Mef'ûlün bih, mansûb, muzâf."
+     }
+    },
+    {
+     "surface": {
+      "full": "اللَّيْلِ",
+      "smart": "اللَّيْلِ",
+      "bare": "الليل"
+     },
+     "lex": "layl",
+     "pos": "noun",
+     "grammar": [
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "The second term of the iḍāfa, in jarr.",
+      "tr": "Muzâfun ileyh, mecrûr."
+     }
+    },
+    {
+     "surface": {
+      "full": "أَنْ",
+      "smart": "أَنْ",
+      "bare": "أن"
+     },
+     "lex": "an-masdariyya",
+     "pos": "part",
+     "grammar": [
+      "an-masdariyya",
+      "nawasib-wa-jawazim-al-mudari"
+     ],
+     "irab": {
+      "ar": "حَرْفٌ مَصْدَرِيٌّ وَنَصْبٍ مَبْنِيٌّ عَلَى السُّكُونِ.",
+      "en": "The maṣdar-making أَنْ, which puts the verb in nasb.",
+      "tr": "Masdar ve nasb harfi «en»."
+     }
+    },
+    {
+     "surface": {
+      "full": "يُؤَخِّرَ",
+      "smart": "يُؤَخِّرَ",
+      "bare": "يؤخر"
+     },
+     "lex": "akhkhara",
+     "pos": "verb",
+     "grammar": [
+      "form-ii-verbs",
+      "mahmuz-verbs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مُضَارِعٌ مَنْصُوبٌ بِـ«أَنْ» وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى «مَنْ» — وَالْمَصْدَرُ الْمُؤَوَّلُ نَائِبُ فَاعِلِ «يُسْتَحَبُّ».",
+      "en": "A present verb in nasb after أَنْ, by the fatḥa; its doer is the hidden «he» («one who»); the maṣdar it makes is the deputy doer of «is recommended».",
+      "tr": "«En» ile mansûb muzâri, fetha ile; fâili gizli «hüve» («men»); te'vîlî masdar «yüstehabbü»nün nâib-i fâili."
+     }
+    },
+    {
+     "surface": {
+      "full": "الْوِتْرَ",
+      "smart": "الْوِتْرَ",
+      "bare": "الوتر"
+     },
+     "lex": "witr",
+     "pos": "noun",
+     "grammar": [
+      "maful-bihi"
+     ],
+     "irab": {
+      "ar": "مَفْعُولٌ بِهِ مَنْصُوبٌ بِالْفَتْحَةِ.",
+      "en": "The object, in nasb.",
+      "tr": "Mef'ûlün bih, mansûb."
+     }
+    },
+    {
+     "surface": {
+      "full": "إِلَى",
+      "smart": "إِلَى",
+      "bare": "إلى"
+     },
+     "lex": "ila",
+     "pos": "prep",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "حَرْفُ جَرٍّ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«يُؤَخِّرَ».",
+      "en": "A jarr letter; the phrase hangs on «delay».",
+      "tr": "Cer harfi; câr-mecrûr yuahhıra'ya müteallik."
+     }
+    },
+    {
+     "surface": {
+      "full": "آخِرِ",
+      "smart": "آخِرِ",
+      "bare": "آخر"
+     },
+     "lex": "akhir",
+     "pos": "noun",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "اسْمٌ بِـ«إِلَى» مَجْرُورٌ بِالْكَسْرَةِ، مُضَافٌ.",
+      "en": "A noun after «إِلَى», in jarr, annexed.",
+      "tr": "İsim, mecrûr, muzâf."
+     }
+    },
+    {
+     "surface": {
+      "full": "اللَّيْلِ",
+      "smart": "اللَّيْلِ",
+      "bare": "الليل"
+     },
+     "lex": "layl",
+     "pos": "noun",
+     "grammar": [
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "The second term of the iḍāfa, in jarr.",
+      "tr": "Muzâfun ileyh, mecrûr."
+     },
+     "punctAfter": "."
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "translation": {
+    "en": "If he is not sure of waking, he prays the witr before sleep.",
+    "tr": "Uyanacağına güvenmezse vitri uyumadan önce kılar."
+   },
+   "tokens": [
+    {
+     "surface": {
+      "full": "فَإِنْ",
+      "smart": "فَإِنْ",
+      "bare": "فإن"
+     },
+     "lex": "in-shartiyya",
+     "pos": "part",
+     "grammar": [
+      "in-shartiyya",
+      "al-majzum-wal-shart-wal-jaza"
+     ],
+     "irab": {
+      "ar": "الْفَاءُ عَاطِفَةٌ، وَإِنْ حَرْفُ شَرْطٍ جَازِمٌ مَبْنِيٌّ عَلَى السُّكُونِ.",
+      "en": "The fa conjoins; إِنْ «if», the particle of condition that puts its verbs in jazm.",
+      "tr": "«bunun üzerine» + «İn» — cezmeden şart harfi."
+     },
+     "segments": [
+      {
+       "form": "فَ",
+       "lex": "fa",
+       "pos": "conj"
+      },
+      {
+       "form": "إِنْ",
+       "lex": "in-shartiyya",
+       "pos": "part"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "لَمْ",
+      "smart": "لَمْ",
+      "bare": "لم"
+     },
+     "lex": "lam-jazima",
+     "pos": "part",
+     "grammar": [
+      "lam-jazim"
+     ],
+     "irab": {
+      "ar": "حَرْفُ نَفْيٍ وَجَزْمٍ وَقَلْبٍ مَبْنِيٌّ عَلَى السُّكُونِ.",
+      "en": "لَمْ «did not», which denies, puts the verb in jazm and turns it to the past.",
+      "tr": "«Lem» — nefy, cezm ve kalb harfi."
+     }
+    },
+    {
+     "surface": {
+      "full": "يَثِقْ",
+      "smart": "يَثِقْ",
+      "bare": "يثق"
+     },
+     "lex": "wathiqa",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs",
+      "mithal-verbs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مُضَارِعٌ مَجْزُومٌ بِـ«لَمْ» وَعَلَامَةُ جَزْمِهِ السُّكُونُ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى «مَنْ» — وَالْجُمْلَةُ فِعْلُ الشَّرْطِ.",
+      "en": "A present verb in jazm after لَمْ, by the sukūn; its doer is the hidden «he» («one who»); the clause is the condition.",
+      "tr": "«Lem» ile meczûm muzâri, sükûn ile; fâili gizli «hüve» («men»); cümle şarttır."
+     }
+    },
+    {
+     "surface": {
+      "full": "بِالِانْتِبَاهِ",
+      "smart": "بِالِانْتِبَاهِ",
+      "bare": "بالانتباه"
+     },
+     "lex": "bi",
+     "pos": "prep",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "الْبَاءُ حَرْفُ جَرٍّ، وَالِانْتِبَاهِ مَجْرُورٌ بِالْكَسْرَةِ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«يَثِقْ».",
+      "en": "The ba is a jarr letter; a noun, in jarr; the phrase hangs on «is sure».",
+      "tr": "Bâ cer harfi; İsim, mecrûr; câr-mecrûr yesık'e müteallik."
+     },
+     "segments": [
+      {
+       "form": "بِ",
+       "lex": "bi",
+       "pos": "prep"
+      },
+      {
+       "form": "الِانْتِبَاهِ",
+       "lex": "intibah",
+       "pos": "noun"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "أَوْتَرَ",
+      "smart": "أَوْتَرَ",
+      "bare": "أوتر"
+     },
+     "lex": "awtara",
+     "pos": "verb",
+     "grammar": [
+      "form-iv-verbs",
+      "mithal-verbs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى «مَنْ» — وَهُوَ جَوَابُ الشَّرْطِ فِي مَحَلِّ جَزْمٍ.",
+      "en": "A past verb built on fatḥa; its doer is the hidden «he» («one who»); it is the condition's answer, in the seat of jazm.",
+      "tr": "Fetha üzere mebnî mâzî; fâili gizli «hüve» («men»); şartın cevabıdır, mahallen meczûm."
+     }
+    },
+    {
+     "surface": {
+      "full": "قَبْلَ",
+      "smart": "قَبْلَ",
+      "bare": "قبل"
+     },
+     "lex": "qabla",
+     "pos": "noun",
+     "grammar": [
+      "maful-fih"
+     ],
+     "irab": {
+      "ar": "ظَرْفٌ مَنْصُوبٌ بِالْفَتْحَةِ، مُضَافٌ، مُتَعَلِّقٌ بِـ«أَوْتَرَ».",
+      "en": "An adverbial (ẓarf), in nasb, annexed; it hangs on «prays the witr».",
+      "tr": "Zarf, mansûb, muzâf; evtera'ya müteallik."
+     }
+    },
+    {
+     "surface": {
+      "full": "النَّوْمِ",
+      "smart": "النَّوْمِ",
+      "bare": "النوم"
+     },
+     "lex": "nawm",
+     "pos": "noun",
+     "grammar": [
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "The second term of the iḍāfa, in jarr.",
+      "tr": "Muzâfun ileyh, mecrûr."
+     },
+     "punctAfter": "."
+    }
+   ]
+  }
+ ]
+}

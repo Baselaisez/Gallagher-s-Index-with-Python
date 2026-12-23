@@ -23701,14 +23701,22 @@ The FILING is the weak part, so a record's term is a pointer for a reader, never
 ## v376-GAM — the daily loop, the games and the Atölye answer the learner (23 Dec 2026)
 
 Audit: `research/motivation-audit-2026-12-23.md`; look: DESIGN.md «v376». Code: one CSS block and one JS block in `prototype/reader.html` («v376-GAM BEGIN/END») and one-line hooks marked `(v376-GAM)`. No new game, no new lab, no engine change.
-- **`Fx376`** (core): the switches, key `qissa-fx376` {fx, snd, vib, end, quest}. Sound and vibration are OFF until asked for. Settings › `#set376`.
+- **`Fx376`** (core): the switches, key `qissa-fx376` {fx, snd, vib, end, quest, slip}. Sound and vibration are OFF until asked for. Settings › `#set376`.
 - **`Joy376`** (late): `mark` keeps a round's log in `G.log`, `dress` draws the dock, `end` the end of a round. `ends(cfg)` is false for `chq`, `deadline`, `back`, `doneLabel`: **a runQuiz whose `restart` is really a completion callback must carry one of
   these (the Iẓhār / Alfiyya / Ḥurūf course rounds carry `back`), or the end screen stands in its way.** «Try the missed ones again» runs with `area: null`: not scored a second time.
 - **`Lab376.EX`** (late): the examples of the labs that opened empty (qawaid, waqf, sledger, tawkid, isht). Filled only when `conjState[lab] === undefined`; an emptied field stays empty.
 - **`Quest376`** (late): `qissa-rule376` = the last eight answers per rule for the eleven games whose options are a closed set of rules (known by the identity of `cfg.restart`: **a renamed or wrapped start function drops out silently; add new class games to
   `games()`**); `qissa-quest376` = the day. **`Cards376`**, **`Path376`**, **`Chap376`** store nothing: they read `state.progress` and `LevelEv344`.
 - **Traps.** The dock's own entrance takes 200 ms: a test that measures «Next» at once reads 30 px too low (finish the animations first). `tools/code_split.json` holds the six late names and every `jy376*` string; `fx376*` strings are core.
-- Checks: five, `SMOKE_ONLY='^v376-GAM '`.
+- **`Pick376`** (late): every round of 37 games is drawn through `Pick376.round(items, n)`: the learner's level first, a quarter one level up, no sentence twice while others are left, isnād chains and unvowelled lines last. A new game's start must use it.
+- **`Next378`** (core): the share of a story's different words (`st.lexNew`) met in finished stories or answered cards; key `qissa-known378` keeps the last shares for the hosted copy, where `lexNew` arrives late. No history → no chip.
+- **`Place378`** (late): 7–10 questions, a grid posterior over levels (`est`), stop at sd < .6. The pool is an ALLOW-list by story id (`FROM`) and a word filter (`NOT`): **a new tale that should be asked needs its id in `FROM`.** It writes no score, no XP.
+  Simulated through the page itself, 300 learners: exact level 70 %, within one 98.7 %, 7.9 questions.
+- **`Rihle378`**, **`Week378`** (late; key `qissa-week378`, five weeks, at most 600 rows). **`Slip378`** (late): card type `slip` in `qissa-deck` {k, lex "slip:<role>", lemma, gloss, last}: at most one card an office; an older build shows it as a plain card.
+  A sentence is asked only if every word has an authored line, exactly one bears the office, and no other line names it (except «مُسْتَتِر»).
+- **`Step378`** shows `Khatwa378.check` (v377-QWD) in place of `whyNot`; null leaves `whyNot`. **`Masala378`** reads `MASALA378` (content/masala_map.json through build_prototype.py; last body slice through pubsplit.py); `MASALA_IDS378` (core) must name the same chapters: a check holds the two together.
+- **`Build378`** (late), from the end of a story: put a read sentence's words in the text's order. Another order is never called wrong. «Listen» only when `arVoice` is there.
+- Checks: `SMOKE_ONLY='^v376-GAM '`.
 
 ## v376-FQH — new Ḥanafī texts on the shelf «الْفِقْه» (2026-12-23)
 Batch 1, eight packages, 1,021 tokens, 50 new glossary keys, all `pending-scholarly-review`. Survey of 54 candidates with place, level and content concern: `research/fiqh-sources-2026-12-23.md`
@@ -23722,6 +23730,14 @@ Batch 1, eight packages, 1,021 tokens, 50 new glossary keys, all `pending-schola
 - **Audit.** 9 records, 7 E and 2 C, no authored line changed (`research/story-audit-triage-delta-fqh376.json`). What the engines misread: the answer of a condition after an indefinite («… عِلَّةٌ قَبِلَ الْإِمَامُ») taken for its naʿt;
   the second object of a passive («قُلِّدَ الْقَضَاءَ») and the object of a doubled Form III («لَا يُسَارُّ أَحَدَهُمَا») taken for the deputy; an annexed «فَعَائِل» kept diptote; the tamyīz of twelve without its tanwīn.
   The order audit («v334») 3065/1134/1 → 3172/1155/1 on the merged page, with and without both content waves (the proof is beside the pin).
+- **Stage two, the worship chapters.** Six packages, 584 tokens, from al-Qudūrī with al-Jawhara as the second witness: `kitab-al-wudu` 64 w · `kitab-al-tayammum` 104 w · `kitab-al-salat-al-mawaqit` 159 w ·
+  `kitab-al-salat-al-shurut` 74 w · `kitab-al-zakat` 85 w · `kitab-al-sawm-al-udhr` 98 w, all L4. Not taken and why: section C of the survey (the opening of the fasting chapter has a line missing in the e-text; what breaks the wuḍūʾ).
+- **The masʾala map.** `content/masala_map.json`, written by `tools/authoring/build_masala_map.py`: the chapter's own division as a tree, each node `{id, up, kind, at:[chapter, sentence, first token, last token], en, tr}`.
+  A kind is given only where the text says it; «hukm» marks what is done where the text names no kind, and «wājib» is absent because these texts do not use it as a division. `--check` fails when the file is stale or a node's words have left their sentence.
+- **Before each commit** run «v316», «v333», all of «v334» and «v369-D» on the built page: new prose moves them. An engine's ledger may key a lemma without its shadda («سَارَّ» fell on «سَارَ», so «سِرْتُ وَالنِّيلَ» lost its mafʿūl maʿah);
+  two stories of one level may not share a cover; a card title's marks must fit its box («كِتَابُ اللُّقَطَةِ» did not, so the card is «مَنْ وَجَدَ لُقَطَةً»). Open with v376-RUL: the ledger key, one false Hadhf offer and the Hadhf rate 85.13 (floor 85.4).
+- **Corrected in this kit only.** `NOUN` here estimates a written yāʾ («الْقَاضِي») on the yāʾ and not on a dropped one, calls «عِشْرُونَ» attached to the sound plural, and joins «عَلَى» its word. The shared kits still write the older wording for their own texts.
+- **Audit of stage two.** 5 records more (3 E, 2 C), 14 in all. The order pin 3172/1155/1 → 3192/1158/1, measured with and without on this branch (3114/1144/1 → 3134/1147/1).
 
 ## v375-WEB — smaller files, less data, lab tools before the shelf, an upload that keeps the last build (2026-12-23)
 

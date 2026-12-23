@@ -7,7 +7,7 @@ sentence after it as the RULING, the page as printed. Probes (`tools/ledger/lami
 examples through the engines; `rule v371` = one of the rules this wave added (Lamiyya371: R1 the muḍāriʿ's ʿayn by class, R2 the maṣdar's qiyās,
 R3 the مَفْعَلَة of abundance, R4 the past passive of the hollow verb and of فَاعَلَ).
 
-**116 entries** (108 of the matn, 8 the commentator's own lines): **applied 63** (of them 7 only by a v371 rule) · **⚠ 2** · **open 29** · not automatable 22. Probes 174: pass 165, silent 7 (the shelf does not recite the root), contra 2.
+**116 entries** (108 of the matn, 8 the commentator's own lines): **applied 63** (of them 7 only by a v371 rule) · **⚠ 2** · **open 29** · not automatable 22. Probes 174: pass 166, silent 6 (the shelf does not recite the root), contra 2.
 
 | bāb | applied | ⚠ | open | n/a |
 |---|---|---|---|---|
@@ -25,11 +25,11 @@ R3 the مَفْعَلَة of abundance, R4 the past passive of the hollow verb a
 
 ## The shelf against R1 (the muḍāriʿ's ʿayn by the Lāmiyya's qiyās)
 
-Every Form I verb the corpus recites: 850 of 861 agree (the bāb is the qiyās's first or an allowed one). The rest, for the hoca:
+Every Form I verb the corpus recites: 859 of 870 agree (the bāb is the qiyās's first or an allowed one). The rest, for the hoca:
 
 - ء ب ي — the shelf recites أَبَى يَأْبَى (bāb 3); the qiyās gives bāb 2 (lam:L211, kasr; transitive on the shelf: no)
-- ح ج ج — the shelf recites حَجَّ يَحُجُّ (bāb 1); the qiyās gives bāb 2 (lam:L211, kasr; transitive on the shelf: no)
 - م ر ر — the shelf recites مَرَّ يَمُرُّ (bāb 1); the qiyās gives bāb 2 (lam:L211, kasr; transitive on the shelf: no)
+- ح ج ج — the shelf recites حَجَّ يَحُجُّ (bāb 1); the qiyās gives bāb 2 (lam:L211, kasr; transitive on the shelf: no)
 - خ ي ل — the shelf recites خَالَ يَخَالُ (bāb 3); the qiyās gives bāb 2 (lam:L211, kasr; transitive on the shelf: no)
 - ك و د — the shelf recites كَادَ يَكَادُ (bāb 3); the qiyās gives bāb 1 (lam:L388, damm; transitive on the shelf: no)
 - ه ب ب — the shelf recites هَبَّ يَهُبُّ (bāb 1); the qiyās gives bāb 2 (lam:L211, kasr; transitive on the shelf: no)
@@ -39,7 +39,7 @@ Every Form I verb the corpus recites: 850 of 861 agree (the bāb is the qiyās's
 - و ذ ر — the shelf recites وَذَرَ يَذَرُ (bāb 3); the qiyās gives bāb 2 (lam:L211, kasr; transitive on the shelf: yes)
 - ع ي ف — the shelf recites عَافَ يَعَافُ (bāb 3); the qiyās gives bāb 2 (lam:L211, kasr; transitive on the shelf: no)
 
-R2 (the maṣdar): 378 of 781 recited Form I maṣdars have the qiyās's shape — the others are heard (the book itself: «وما سوى ذاك مسموع»), or
+R2 (the maṣdar): 382 of 786 recited Form I maṣdars have the qiyās's shape — the others are heard (the book itself: «وما سوى ذاك مسموع»), or
 the verb's transitivity is read wrongly (the shelf's entry names no ism mafʿūl), or its meaning moves it (a voice, an illness, a flight, a craft).
 
 ## Open — by bāb

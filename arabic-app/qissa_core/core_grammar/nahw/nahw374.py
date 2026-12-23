@@ -131,9 +131,14 @@ class Qaida:
     id = ""
     cite = ""
     src = ""
+    #: (v377-QWD) a word without which the rule can say nothing ("" = tried in every sentence)
+    word = ""
 
     def __init__(self) -> None:
         self.on = True
+
+    def may(self, s: Sentence) -> bool:
+        return not self.word or any(re.search(self.word, x.b) for x in s.w)
 
     def read(self, s: Sentence, i: int) -> Reading:
         return self.at(s, i) if self.on and s[i] else None
@@ -148,6 +153,7 @@ class Qaida:
 
 class TamyizMiqdar(Qaida):
     id = "tamyiz-miqdar"
+    word = KAYL.pattern + "|" + UQUD.pattern
     cite = "الواقع بعد المقادير وهي الممسوحات نحو له شبر أرضا والمكيلات نحو له قفيز برا والموزونات نحو له منوان عسلا وتمرا"
     src = "ibn_aqil:6673"
 
@@ -160,6 +166,7 @@ class TamyizMiqdar(Qaida):
 
 class Sir(Qaida):
     id = "sir"
+    word = KAYL.pattern
     cite = "فالسمن مبتدأ أول ومنوان مبتدأ ثان وبدرهم خبره والمبتدأ الثاني وخبره خبر المبتدأ الأول"
     src = "shudhur:992"
 
@@ -214,6 +221,7 @@ class JumlaRabit(Qaida):
 
 class BaZaida(Qaida):
     id = "ba-zaida"
+    word = "^بحسب"
     cite = "فبحسبك مبتدأ وهو مجرد عن العوامل اللفظية غير الزائدة ولم يتجرد عن الزائدة فإن الباء الداخلة عليه زائدة"
     src = "ibn_aqil:1901"
 
@@ -249,6 +257,7 @@ class HalSadda(Qaida):
 
 class JumlaAyn(Qaida):
     id = "jumla-ayn"
+    word = "^[وف]?(نطقي|قولي)$"
     cite = "نطقي الله حسبي فنطقي مبتدأ أول والاسم الكريم مبتدأ ثان وحسبي خبر عن المبتدأ الثاني والمبتدأ الثاني وخبره خبر عن المبتدأ الأول"
     src = "ibn_aqil:1930"
 
@@ -286,6 +295,7 @@ class HalMuqaddam(Qaida):
 
 class HalMudafIlayh(Qaida):
     id = "hal-mudaf-ilayh"
+    word = "^حنيفا$|" + BAD.pattern
     cite = "وكذلك يجوز مجيء الحال من المضاف إليه إذا كان المضاف جزءا من المضاف إليه أو مثل جزئه"
     src = "ibn_aqil:6476"
 
@@ -307,6 +317,7 @@ class HalMudafIlayh(Qaida):
 
 class KamMumayyiz(Qaida):
     id = "kam-mumayyiz"
+    word = "^[وف]?كم$"
     cite = "فتعيينه لأحد المنصوبات إنما هو بحسب المميز فالاستفهامية نحو كم رجلا ضربت في المفعول به و كم ضربة ضربت في المفعول المطلق كم يوما سرت في المفعول فيه"
     src = "fawaid:4212"
     TIME = re.compile("^(يوما|ليله|ساعه|شهرا|سنه|عاما|حولا)$")
@@ -331,6 +342,7 @@ class KamMumayyiz(Qaida):
 
 class KamMaful(Qaida):
     id = "kam-maful"
+    word = "^[وف]?كم$"
     cite = "تَقول كم عبدا ملكت فكم مفعول مقدم وعبدا تَمْيِيز وَاجِب النصب والإفراد"
     src = "shudhur:1466"
 
@@ -483,6 +495,7 @@ class Ishtighal(Qaida):
 
 class AyyMaful(Qaida):
     id = "ayy-maful"
+    word = "^[وف]?اي$"
     cite = "وَأي من قَوْله {فَأَي آيَات الله تنكرون} مفعول بِهِ لتنكرون"
     src = "shudhur:648"
 
@@ -527,6 +540,7 @@ class AlMudaf(Qaida):
 
 class ZarfDamir(Qaida):
     id = "zarf-damir"
+    word = "^[وف]?(عند|لدي|مع|امام|خلف|فوق|تحت|وراء|حول|بين)(ك|ه|ها|هم|هما|هن|كم|كما|كن|ي|نا)$"
     cite = "أن يكون المبتدأ نكرة ليس لها مسوغ إلا تقدم الخبر والخبر ظرف أو جار ومجرور نحو عندك رجل وفي الدار امرأة"
     src = "ibn_aqil:2291"
 
@@ -556,6 +570,7 @@ class BadalIshtimal(Qaida):
 
 class AdadMaful(Qaida):
     id = "adad-maful"
+    word = ADAD.pattern
     cite = "{إِذْ أرسلنَا إِلَيْهِم اثْنَيْنِ} {قَالُوا رَبنَا أمتنَا اثْنَتَيْنِ} ف {اثْنَيْنِ} مفعول بِهِ واثنتين مفعول مُطلق"
     src = "shudhur:227"
 
@@ -571,6 +586,7 @@ class AdadMaful(Qaida):
 
 class ManIstifham(Qaida):
     id = "man-istifham"
+    word = "^[وف]?من$"
     cite = "وإذا كان المبتدأ مشتملا على ما له صدر الكلام مثل: (من أبوك؟)"
     src = "kafiya:173"
 
@@ -587,6 +603,7 @@ class ManLi(Qaida):
     """«مَنْ لِي مُنْجِدًا»: mubtadaʾ, khabar and ḥāl."""
 
     id = "man-li"
+    word = "^[وف]?من$"
     cite = "من لي منجدا فمن مبتدأ ولي خبر ومنجدا حال"
     src = "ibn_aqil:2270"
 
@@ -602,6 +619,7 @@ class ManLi(Qaida):
 
 class Tawkid(Qaida):
     id = "tawkid"
+    word = "^(كل|جميع|كلا|كلتا)(ه|ها|هم|هما|هن|نا|كم)$|^اجمع(ون|ين)$"
     cite = "فيؤكد بكل وجميع ما كان ذا أجزاء يصح وقوع بعضها موقعه نحو جاء الركب كله أو جميعه"
     src = "ibn_aqil:7862"
 
@@ -724,6 +742,7 @@ class HalMajrur(Qaida):
 
 class ZarfZaman(Qaida):
     id = "zarf-zaman"
+    word = ZAMAN.pattern
     cite = "لاشتراكهما في الزمانية نحوه (صمت دهرا) و (أفطرت اليوم)"
     src = "fawaid:2653"
     #: verbs that take a time as their object («خاف يوما») or make a sentence of it
@@ -742,6 +761,7 @@ class ZarfZaman(Qaida):
 
 class MustathnaMuqaddam(Qaida):
     id = "mustathna-muqaddam"
+    word = "^الا$"
     cite = "فإن كان موجبا وجب نصب المستثنى نحو قام إلا زيدا القوم وإن كان غير موجب فالمختار نصبه فتقول ما قام إلا زيدا القوم"
     src = "ibn_aqil:5987"
 
@@ -759,6 +779,7 @@ class MustathnaMuqaddam(Qaida):
 
 class BadalIlla(Qaida):
     id = "badal-illa"
+    word = "^الا$"
     cite = "(ما جاءني من أحد إلا زيد) فزيد بدل مرفوع محمول على موضع (أحد) لا مجرور محمول على لفظه"
     src = "fawaid:3026"
 
@@ -817,6 +838,7 @@ class HalNakira(Qaida):
 
 class MaHijaziyya(Qaida):
     id = "ma-hijaziyya"
+    word = "^[وف]?ما$"
     cite = "فيرفعون بها الاسم وينصبون بها الخبر نحو ما زيد قائما قال الله تعالى: {مَا هَذَا بَشَراً}"
     src = "ibn_aqil:2919"
     BUILT = re.compile("اشار[هة]|ضمير منفصل")
@@ -838,6 +860,7 @@ class MaHijaziyya(Qaida):
 
 class TawkidNafs(Qaida):
     id = "tawkid-nafs"
+    word = "^(نفس|عين|انفس|اعين)(ه|ها|هما|هم|هن|ك|كما|كم|ي|نا)$"
     cite = "فتقول جاء الزيدان أنفسهما أو أعينهما والهندان أنفسهما أو أعينهما والزيدون أنفسهم أو أعينهم"
     src = "ibn_aqil:7857"
 
@@ -856,6 +879,7 @@ class TawkidNafs(Qaida):
 
 class BadalBaad(Qaida):
     id = "badal-baad"
+    word = JUZ.pattern
     cite = "بدل البعض من الكل: نحو أكلت الرغيف ثلثه وقبله اليد"
     src = "ibn_aqil:8077"
 
@@ -879,6 +903,7 @@ class BadalBaad(Qaida):
 
 class MunadaMudaf(Qaida):
     id = "munada-mudaf"
+    word = "^يا$"
     cite = "فالمضاف كقولك يا عبد الله ويا رسول الله"
     src = "shudhur:580"
 
@@ -896,6 +921,7 @@ class MunadaMudaf(Qaida):
 
 class NaatMunada(Qaida):
     id = "naat-munada"
+    word = "^يا$"
     cite = "فتقول يا زيد الكريم الأب برفع الكريم ونصبه ويا زيد الظريف برفع الظريف ونصبه"
     src = "ibn_aqil:8176"
 
@@ -928,6 +954,7 @@ class AfalMudaf(Qaida):
 
 class NaatLa(Qaida):
     id = "naat-la"
+    word = "^[وف]?لا$"
     cite = "إن كان النعت مفردا والمنعوت مفردا ولم يفصل بينهما جاز في النعت ثلاثة أوجه نحو لا رجل ظريف وظريفا وظريف"
     src = "ibn_aqil:3968"
 
@@ -960,6 +987,7 @@ class NaatNisba(Qaida):
 
 class WawMaiyya(Qaida):
     id = "waw-maiyya"
+    word = "^كل$"
     cite = "أن يقع بعد المبتدأ واو هي نص في المعية نحو كل رجل وضيعته فكل مبتدأ وقوله وضيعته معطوف على كل والخبر محذوف"
     src = "ibn_aqil:2414"
 
@@ -1035,6 +1063,7 @@ class NasbLaIdafa(Qaida):
 
 class ZarfMudaf(Qaida):
     id = "zarf-mudaf"
+    word = "^[وف]?(يوم|ليله|شهر|عام|سنه|وقت|ساعه|صباح|مساء)$"
     cite = "نحو سرت يوم الجمعة أو بوصف نحو سرت يوما طويلا أو بعدد نحو سرت يومين"
     src = "ibn_aqil:5804"
 
@@ -1049,6 +1078,7 @@ class AlamMudaf(Qaida):
     """«عَبْدُ اللهِ»: the second word of a name built by annexation is its muḍāf ilayh."""
 
     id = "alam-mudaf"
+    word = "^[وفبلك]?عبد$"
     cite = "ما ركب تركيب إضافة كعبد شمس وأبي قحافة وهو معرب"
     src = "ibn_aqil:1191"
 
@@ -1091,6 +1121,7 @@ class AlamIbn(Qaida):
     """«حدثني معاذ بن سعيد»: «ibn» describes the name and is annexed to the next one; the name itself is no muḍāf."""
 
     id = "alam-ibn"
+    word = "^(?:بن|ابن|بنت|ابنة)$"
     cite = "تنوين العلم الموصوف بابن مضافا إلى علم"
     src = "radi_shafiya:4156"
 
@@ -1131,8 +1162,12 @@ class Nahw374:
     def __getitem__(self, rid: str) -> Qaida:
         return next(q for q in self.rules if q.id == rid)
 
-    def decide(self, s: Sentence, i: int) -> Reading:
-        for q in self.rules:
+    def active(self, s: Sentence) -> List[Qaida]:
+        """The rules this sentence can use, in their order."""
+        return [q for q in self.rules if q.may(s)]
+
+    def decide(self, s: Sentence, i: int, rules: Optional[List[Qaida]] = None) -> Reading:
+        for q in self.rules if rules is None else rules:
             a = q.read(s, i)
             if a:
                 return {"rule": q.id, **a}
@@ -1140,4 +1175,5 @@ class Nahw374:
 
     def read(self, words: Sequence[Word]) -> List[Any]:
         s = Sentence(words)
-        return [[i, a] for i in range(len(s)) for a in [self.decide(s, i)] if a]
+        q = self.active(s)
+        return [[i, a] for i in range(len(s)) for a in [self.decide(s, i, q)] if a]

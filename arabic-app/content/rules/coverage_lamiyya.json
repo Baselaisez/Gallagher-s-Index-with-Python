@@ -16,8 +16,8 @@
   "matn": 108,
   "nazm": 8,
   "probes": 174,
-  "probes_pass": 165,
-  "probes_silent": 7,
+  "probes_pass": 166,
+  "probes_silent": 6,
   "probes_contra": 2
  },
  "by_bab": {
@@ -53,8 +53,8 @@
  },
  "shelf": {
   "r1": {
-   "n": 861,
-   "agree": 850,
+   "n": 870,
+   "agree": 859,
    "contra": [
     {
      "root": "ء ب ي",
@@ -69,10 +69,10 @@
      "lazim": true
     },
     {
-     "root": "ح ج ج",
+     "root": "م ر ر",
      "bab": 1,
-     "mazi": "حَجَّ",
-     "mudari": "يَحُجُّ",
+     "mazi": "مَرَّ",
+     "mudari": "يَمُرُّ",
      "want": [
       2
      ],
@@ -81,10 +81,10 @@
      "lazim": true
     },
     {
-     "root": "م ر ر",
+     "root": "ح ج ج",
      "bab": 1,
-     "mazi": "مَرَّ",
-     "mudari": "يَمُرُّ",
+     "mazi": "حَجَّ",
+     "mudari": "يَحُجُّ",
      "want": [
       2
      ],
@@ -191,8 +191,8 @@
    ]
   },
   "r2": {
-   "n": 781,
-   "agree": 378
+   "n": 786,
+   "agree": 382
   }
  },
  "entries": [
@@ -870,8 +870,7 @@
     {
      "probe": "lam:L342#3",
      "t": "bab",
-     "v": "silent",
-     "got": ""
+     "v": "pass"
     }
    ],
    "status": "applied"
