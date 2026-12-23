@@ -19,7 +19,7 @@ a loss that is not a number stops the run at once (exit 3), out of memory leaves
 DIR holds iarab_train.jsonl / iarab_dev.jsonl (and rules_*.jsonl) as tools/llm/iarab_sft.py writes them. The prompt is tools/llm/iarab_prompt.py's,
 the loss is on the line only (the prompt's tokens are masked), the text is prompt + line + the tokenizer's end-of-sequence token.
 """
-import re, argparse, glob, hashlib, json, math, os, pathlib, random, sys, time, zipfile
+import re, argparse, glob, hashlib, json, math, os, pathlib, random, shutil, sys, time, zipfile
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -78,6 +78,55 @@ def build_examples(tok, rows, A):
         if len(pi) + len(ti) > A.max_len: skipped += 1; continue
         X.append({"input_ids": pi + ti, "labels": [-100] * len(pi) + ti})
     return X, skipped
+
+
+def whole_tensors(p):
+    """a .safetensors file that is all there: its own header says how long it must be (a file cut off while it was written is shorter)"""
+    try:
+        with open(p, "rb") as f: n = int.from_bytes(f.read(8), "little"); H = json.loads(f.read(n))
+        return os.path.getsize(p) == 8 + n + max([v["data_offsets"][1] for k, v in H.items() if k != "__metadata__"] or [0]) and len(H) > 0
+    except (OSError, ValueError, KeyError, MemoryError, OverflowError): return False
+
+
+def finished(run):
+    """the ONE test for «this run has a trained adapter»: the folder alone proves nothing"""
+    a = pathlib.Path(run) / "adapter"
+    try: return (a / "adapter_config.json").stat().st_size > 0 and whole_tensors(a / "adapter_model.safetensors")
+    except OSError: return False
+
+
+def whole(c, loud=True):
+    """a checkpoint cut off while it was written is passed over: the one before it is used"""
+    try: json.load(open(os.path.join(c, "trainer_state.json"))); ok = all(os.path.getsize(os.path.join(c, f)) > 0 for f in ("optimizer.pt", "scheduler.pt")) and whole_tensors(os.path.join(c, "adapter_model.safetensors"))
+    except (OSError, ValueError): ok = False
+    if not ok and loud: print("!! an unfinished checkpoint is passed over:", c, flush=True)
+    return ok
+
+
+def drop(d):
+    """a folder on Drive: its files are cut to nothing first, because what is deleted there lies in the bin and still counts"""
+    d = pathlib.Path(d)
+    try:
+        for f in d.rglob("*"):
+            if f.is_file(): open(f, "wb").close()
+    except OSError: pass
+    shutil.rmtree(d, ignore_errors=True)
+
+
+def put(src, dst, tries=1, show=print):
+    """machine → Drive. A Drive that does not answer never stops the work: → False, and it is tried again at the next save"""
+    src, dst = pathlib.Path(src), pathlib.Path(dst)
+    for k in range(tries):
+        try:
+            if src.is_dir(): t = dst.with_name("yarim-" + dst.name); drop(t); shutil.copytree(src, t, copy_function=shutil.copyfile); drop(dst); os.rename(t, dst)
+            else: shutil.copyfile(src, dst)
+            return True
+        except OSError as e: err = e
+        if k < tries - 1: time.sleep(20)
+    show("!! Drive did not take %s: %s" % (src.name, str(err)[:120]), flush=True); return False
+
+
+ckpts = lambda d: sorted(glob.glob(os.path.join(str(d), "checkpoint-*")), key=lambda p: int(p.rsplit("-", 1)[1]))
 
 
 def make_batch(b, pad, all_logits=False):
@@ -199,7 +248,16 @@ def cmd_train(A):
             left = (state.max_steps - state.global_step) * per
             rec = {"step": state.global_step, "of": state.max_steps, "s_per_step": round(per, 2), "tokens_per_s": round(tps), "hours_left": round(left / 3600, 2), **(logs or {})}
             print("  speed:", json.dumps(rec), flush=True)
-            with open(out / "speed.jsonl", "a") as f: f.write(json.dumps(rec) + "\n")
+            try:
+                with open(out / "speed.jsonl", "a") as f: f.write(json.dumps(rec) + "\n")
+            except OSError: pass
+
+    class Mirror(TrainerCallback):      # training writes on the machine; after each save the checkpoint is copied to Drive, and only the last two stay there
+        def on_save(self, args, state, control, **kw):
+            n = "checkpoint-%d" % state.global_step
+            if not A.mirror or not (out / n).is_dir() or not put(out / n, pathlib.Path(A.mirror) / n): return
+            print("saved to Drive: step %d of %d" % (state.global_step, state.max_steps), flush=True)
+            for c in ckpts(A.mirror)[:-2]: drop(c)
 
     gpu = torch.cuda.is_available()
     args = TrainingArguments(output_dir=str(out), per_device_train_batch_size=A.bs, gradient_accumulation_steps=A.accum, learning_rate=A.lr,
@@ -209,11 +267,13 @@ def cmd_train(A):
                              dataloader_num_workers=0, logging_nan_inf_filter=False, remove_unused_columns=False, use_cpu=not gpu)
     class InOrder(Trainer):
         def _get_train_sampler(self, *a, **k): return torch.utils.data.SequentialSampler(self.train_dataset)
-    tr = (InOrder if A.train_file else Trainer)(model=model, args=args, train_dataset=DS(), data_collator=collate, callbacks=[Speed()])
-    def whole(c):      # (v376-LLM) a checkpoint cut off while Drive was writing it is passed over: the one before it is used
-        try: json.load(open(os.path.join(c, "trainer_state.json"))); return all(os.path.getsize(os.path.join(c, f)) > 0 for f in ("optimizer.pt", "scheduler.pt", "adapter_model.safetensors"))
-        except (OSError, ValueError): print("!! an unfinished checkpoint is passed over:", c, flush=True); return False
-    last = [c for c in sorted(glob.glob(str(out / "checkpoint-*")), key=lambda p: int(p.rsplit("-", 1)[1])) if whole(c)]
+    tr = (InOrder if A.train_file else Trainer)(model=model, args=args, train_dataset=DS(), data_collator=collate, callbacks=[Speed(), Mirror()])
+    if A.mirror:      # after a disconnect the machine is empty: the newest whole checkpoint comes back from Drive
+        here = max([int(c.rsplit("-", 1)[1]) for c in ckpts(out) if whole(c, False)] or [0])
+        for c in reversed(ckpts(A.mirror)):
+            if int(c.rsplit("-", 1)[1]) <= here: break
+            if whole(c): shutil.rmtree(out / os.path.basename(c), ignore_errors=True); shutil.copytree(c, out / os.path.basename(c), copy_function=shutil.copyfile); break
+    last = [c for c in ckpts(out) if whole(c)]
     print("resuming from", last[-1] if last else "(the start)", flush=True)
     try: tr.train(resume_from_checkpoint=last[-1] if last else None)
     except torch.cuda.OutOfMemoryError as e: print("!! out of GPU memory:", str(e)[:200], flush=True); os._exit(4)
@@ -223,11 +283,12 @@ def cmd_train(A):
     with open(out / "log.jsonl", "w") as f:
         for h in tr.state.log_history: f.write(json.dumps(h) + "\n")
     print("adapter →", out / "adapter", flush=True)
+    if A.mirror and not put(out / "adapter", pathlib.Path(A.mirror) / "adapter", 4): sys.exit(5)
 
 
 # ── generate ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 def cmd_generate(A):
-    import torch
+    t00 = time.time(); import torch
     from peft import PeftModel
     if A.threads: torch.set_num_threads(A.threads)
     tok, model = load_model(A, train=False)
@@ -238,13 +299,14 @@ def cmd_generate(A):
     done = set()
     if os.path.exists(A.out): done = {json.loads(l)["id"] for l in open(A.out, encoding="utf-8") if l.strip()}
     todo = [r for r in rows if r["id"] not in done]; print("generate: %d rows (%d already in %s)" % (len(todo), len(done), A.out), flush=True)
-    dev = next(model.parameters()).device; t0 = time.time(); SH = {}
+    dev = next(model.parameters()).device; SH = {}
     if A.shots:      # worked examples from TRAIN: same task, form and language as the row
         for x in lines(A.shots_from):
             L = SH.setdefault((x["task"], x["form"], x["lang"]), [])
             if len(L) < A.shots and len(x["output"]) < 600: L.append(x)
     shots = lambda r: SH.get((r["task"], r.get("form"), r.get("lang")), [])
     todo.sort(key=lambda r: len(r.get("user") or "") + (300 if r["task"] == "irab" else 0))      # like lengths together
+    t0 = time.time()
     with open(A.out, "a", encoding="utf-8") as f:
         for k in range(0, len(todo), A.bs):
             part = todo[k:k + A.bs]; enc = tok([chat_prompt(tok, r, A.with_engine, shots(r)) for r in part], return_tensors="pt", padding=True, add_special_tokens=False).to(dev)
@@ -254,6 +316,7 @@ def cmd_generate(A):
                 f.write(json.dumps({"id": r["id"], "pred": tok.decode(seq, skip_special_tokens=True).strip()}, ensure_ascii=False) + "\n")
             f.flush()
             if (k // A.bs) % 10 == 0: print("  %d / %d · %.0f s" % (min(k + A.bs, len(todo)), len(todo), time.time() - t0), flush=True)
+    print("generate seconds: %.1f · loading: %.1f" % (time.time() - t0, t0 - t00), flush=True)
 
 
 def cmd_export(A):
@@ -275,7 +338,7 @@ if __name__ == "__main__":
     t.add_argument("--epochs", type=float, default=1.0); t.add_argument("--max-steps", type=int, default=0); t.add_argument("--bs", type=int, default=4)
     t.add_argument("--accum", type=int, default=4); t.add_argument("--lr", type=float, default=2e-4); t.add_argument("--r", type=int, default=16)
     t.add_argument("--max-len", type=int, default=512); t.add_argument("--save-every", type=int, default=200); t.add_argument("--log-every", type=int, default=10)
-    t.add_argument("--warmup", type=int, default=30)
+    t.add_argument("--warmup", type=int, default=30); t.add_argument("--mirror", help="a folder on Drive: checkpoints and the adapter are copied there")
     g = sub.choices["generate"]; g.add_argument("--run"); g.add_argument("--rows", required=True); g.add_argument("--out", required=True)
     g.add_argument("--limit", type=int, default=0); g.add_argument("--bs", type=int, default=8); g.add_argument("--max-new", type=int, default=200)
     g.add_argument("--shots", type=int, default=0); g.add_argument("--shots-from")

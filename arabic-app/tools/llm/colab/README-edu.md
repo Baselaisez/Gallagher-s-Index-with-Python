@@ -1,44 +1,56 @@
 # İlk eğitim dil modeli — Colab rehberi
 
-**Önce:** eski paketi ve eski defteri kullanmayın. İki yeni dosya birlikte değişir: `qissa_edu_bundle.zip` ve `edu_llm.ipynb`.
+Toplam **yaklaşık 3 saat 15 dakika** (tahmin); yarım saat da pay bırakın. İlk 25 dakikada başında durun, sonrası kendisi yürür.
 
-1. Drive'da `qissa_edu` klasörünü açın. Eski `qissa_edu_bundle.zip` dosyasını silin, yenisini koyun. Zip'i açmayın.
-2. colab.research.google.com → Dosya → Not defteri yükle → yeni `edu_llm.ipynb`.
-3. Çalışma zamanı → Çalışma zamanı türünü değiştir → **T4 GPU** → Kaydet.
-4. Hücreleri sırayla çalıştırın. Biri bitmeden ötekine basmayın. Bilgisayar ve sayfa açık kalsın.
+## Hazırlık
+
+1. drive.google.com → **Drive'ım**. En az **5 GB boş yer** olsun (sol altta «Depolama»); gerekirse çöp kutusunu boşaltın.
+2. `qissa_edu` klasörü yoksa: Yeni → Yeni klasör → adı tam olarak `qissa_edu`. İçinde eski `qissa_edu_bundle.zip` varsa silin.
+3. Yeni `qissa_edu_bundle.zip` dosyasını (33 MB) bu klasöre sürükleyin; zip'i açmayın. Yükleme bitene kadar bekleyin. Adının sonunda «(1)» olmasın.
+4. colab.research.google.com → Dosya → **Not defteri yükle** → yeni `edu_llm.ipynb`.
+5. Çalışma zamanı → **Çalışma zamanı türünü değiştir** → **T4 GPU** → Kaydet.
+6. Bilgisayarın **uyku kipini kapatın**, şarja takın, kapağı kapatmayın.
+
+## Çalıştırma
+
+**1, 2, 3, 4'ü sırayla** çalıştırın; biri bitmeden ötekine basmayın. 4'ün sonunda **HAZIR** yazınca **5, 6, 7 ve 8'e arka arkaya basın**: sıraya
+girerler, kendileri çalışırlar. Yarım saatte bir sayfaya bakın; Colab «orada mısınız» ya da «robot değilim» diye sorarsa tıklayın.
 
 | Hücre | Ne yapar | Süre (tahmin) | Ne görmelisiniz |
 |---|---|---|---|
-| 1 | GPU'ya bakar, Drive'ı bağlar | 1 dk | «GPU: Tesla T4» |
-| 2 | Programları kurar | 3 dk | «Programlar tamam.» |
+| 1 | Drive'ı bağlar, GPU'ya bakar. İzin penceresinde zip'i koyduğunuz hesabı seçin, **bütün kutuları** işaretleyin | 1 dk | «GPU: Tesla T4» |
+| 2 | Programları kurar. Kırmızı İngilizce satırlar çıkabilir; zararsızdır | 3 dk | en sonda «Programlar tamam.» |
 | 3 | Paketi açar | 1 dk | «Hazır: …» |
-| 4 | Önce bellek denemesi: verideki en büyük parçalar GPU'ya sığıyor mu? Sonra hızlı deneme; hızı ölçer, eğitimin biteceği saati yazar | 20 dk | **HAZIR** |
+| 4 | Bellek denemesi, hızlı deneme, bitiş saati. İlk dakikalarda uzun süre yeni satır gelmeyebilir | 20 dk | **HAZIR** |
 | 5 | Eğitimden önce sınav | 10 dk | «ÖNCEKİ cevaplar kaydedildi» |
-| 6 | Eğitim; `loss` yavaşça küçülmeli | yaklaşık 2,5 saat; 2 saat 55 dakikada kendisi durur ve kaydeder | «Eğitim bitti.» |
-| 7 | Eğitimden sonra aynı sınav | 10 dk | **GENEL: GEÇTİ** ya da **KALDI** |
-| 8 | Geri gönderilecek dosyayı hazırlar | 1 dk | `edu1_return.zip` |
+| 6 | Eğitim. `loss` inip çıkabilir; bir saat sonra baştakinden küçük olması yeter | en çok 2 saat 55 dk | «✓ Drive'a kaydedildi», sonunda «Eğitim bitti.» |
+| 7 | Eğitimden sonra aynı sınav | 10 dk | **KARAR: GEÇTİ** ya da **KALDI** |
+| 8 | Gönderilecek dosyayı hazırlar | 1 dk | `edu2_sonuc.zip` |
 
-**Zamanınız azsa:** 3'üncü hücrede `SAAT = 1.5` yazın (en baştan ya da 4'ten sonra; 4 yeniden denemez, yalnız planı yeniden yazar). Her şey yaklaşık bir
-saat kısalır. Model yine kaydedilir ve sınanır, ama daha az satır gördüğü için daha az öğrenmiş olabilir.
+**Gönderin:** küçük dosya, `edu2_sonuc.zip` (inmezse Drive'da `qissa_edu/out`). Büyük dosya `edu2_return.zip` (yaklaşık 70 MB, tahmin) Drive'da **kalsın**.
 
-5. **Tek dosyayı geri gönderin:** Drive'da `qissa_edu/out/edu1_return.zip`.
+**Zamanınız azsa:** 3'üncü hücrede `SAAT = 1.5` yazın, sonra **3'ü ve 4'ü yeniden çalıştırın** (4 bu kez kısa sürer). Bunu 6'ncı hücreden önce yapın.
+
+> **YAPMAYIN:** `qissa_edu/runs` klasörünü silmeyin · `ISIM` satırını değiştirmeyin · defteri iki sekmede çalıştırmayın · iş sürerken çalışma
+> zamanı türünü değiştirmeyin · eğitim için «GPU olmadan bağlan»ı kabul etmeyin.
 
 ## Bir şey ters giderse
 
-- **OLMADI yazarsa:** altında sebep ve ne yapacağınız yazar. Aynı hücrede ikinci kez OLMADI görürseniz durun; Drive'da `qissa_edu/runs/edu1`
-  klasöründeki `.log` dosyalarını geri gönderin. Bu da işe yarar bir cevaptır.
+- **Sayfaya döndünüz, emin değilsiniz:** çalışan hücreye bakın. Solundaki işaret dönüyor ya da yeni satır geliyorsa dokunmayın. «Yeniden bağlan» yazıyorsa basın.
+- **Oturum kapanmışsa, ertesi gün de:** T4 GPU'yu seçin, **her zaman 1'den** başlayın: 1, 2, 3, 4, sonra 5, 6, 7, 8. Bitmiş işler atlanır, eğitim son
+  kayıttan sürer (yaklaşık 15 dakikada bir kayıt).
+- **OLMADI yazarsa:** altındaki «Ne yapmalı» satırını uygulayın. Aynı hücrede ikinci kez olursa 8'i çalıştırıp küçük dosyayı gönderin.
+- **«GPU YOK» ya da «kota doldu» derse:** hiçbir şey bozulmadı; ertesi gün deneyin. O gün yarım kalan işi göndermek isterseniz GPU'suz bağlanıp yalnız
+  1, 3 ve 8'i çalıştırın (1 numara «GPU YOK» deyip durur; bu normaldir).
 - **«Bu plan çok uzun» yazarsa:** 3'üncü hücrede `SAAT` sayısını, yazının söylediği sayı yapın; 3 ve 4'ü yeniden çalıştırın.
-- **Colab koparsa, «oturum kilitlendi» derse ya da hücre sessizce durursa:** T4 GPU'yu yeniden seçin, hücreleri 1'den başlayarak çalıştırın.
-  Bitmiş işler atlanır, eğitim son kayıttan sürer (yaklaşık 10 dakikada bir kayıt).
-- **«GPU kotası doldu» derse:** ertesi gün aynı yerden devam edin.
-- **GPU belleği yetmezse:** bu, 4'üncü hücrenin ilk dakikalarında belli olur; defter sığan boyu kendisi seçer. «sığmadı» satırları hata değildir.
+- **«sığmadı» satırları** hata değildir; defter sığan boyu kendisi arar.
+- **Hiçbir yol çalışmadı derse:** Çalışma zamanı → «Oturumu yeniden başlat» (eski adı «Çalışma zamanını yeniden başlat»), sonra 1'den.
 
-## Sonuç iyi mi?
+## Sonuç
 
-7'nci hücre **GEÇTİ** ya da **KALDI** yazar. Şart eğitimden önce yazıldı; dördü birden gerekir: beş görevin en az dördü öğrenilmiş; i'râb satırında
-kural motorundan ve eski satırı kopyalamaktan belirgin biçimde iyi; yanlış satır en çok %20; doğru cümleye «yanlış var» deme en çok %10.
-KALDI da değerli bir cevaptır. GEÇTİ, «öğrenciye gösterilir» demek değildir: satırlar önce kapıdan, sonra hocadan geçer.
+Şart eğitimden önce yazıldı; dördü birden gerekir: beş görevin en az dördü öğrenilmiş; i'râb satırında kural motorundan ve kopyalamaktan belirgin
+biçimde iyi; yanlış satır en çok %20; doğru cümleye «yanlış var» deme en çok %10. **KALDI da işe yarar bir cevaptır.** GEÇTİ, «öğrenciye gösterilir»
+demek değildir: cümleler önce denetim programından, sonra hocanın gözünden geçer.
 
-**Bilinmesi gereken — denenmeyenler:** burada GPU yok. Defterin 3–8 numaralı hücreleri bu yeni paketle baştan sona yalnız **minyatür** bir modelle,
-işlemcide denendi: bu, adımların çalıştığını gösterir, modelin öğreneceğini göstermez. **Asıl model (Qwen3-1.7B) hiç eğitilmedi.** T4'teki hız ve
-bellek, 1 ve 2 numaralı hücreler ve Drive'ın kopması da denenmedi. 4'üncü hücre, 3 saat harcanmadan önce asıl modeli GPU'da dener. Süreler tahmindir.
+**Ne denendi, ne denenmedi:** burada GPU yok; **asıl model (Qwen3-1.7B) hiç eğitilmedi**. T4'teki hız ve bellek, 2 numaralı hücre, gerçek
+Drive ve Colab'ın bugünkü Türkçe menü adları denenmedi. 4'üncü hücre, saatler harcanmadan önce asıl modeli GPU'da dener.
