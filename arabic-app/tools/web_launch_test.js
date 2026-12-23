@@ -26,9 +26,12 @@ const http = require('http'), fs = require('fs'), path = require('path'), os = r
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const DIST = path.resolve(__dirname, '..', 'dist');
 const newest = () => !fs.existsSync(DIST) ? null : fs.readdirSync(DIST).filter(f => /^qissa-web-v\d+$/.test(f)).sort((a, b) => +b.slice(11) - +a.slice(11))[0];
-const SITE = path.resolve(arg('--site', newest() ? path.join(DIST, newest()) : ''));
+let SITE = path.resolve(arg('--site', newest() ? path.join(DIST, newest()) : ''));
 if (!SITE || !fs.existsSync(path.join(SITE, 'reader.html'))) { console.error('no bundle: run python3 tools/web_release.py first'); process.exit(2); }
-const RULES = JSON.parse(fs.readFileSync(SITE + '.headers.json', 'utf8'));
+// --stored: the bundle in its stored form (v375-WEB, tools/stored_br.js) — a copy with <site>.b laid over it, as deploy_upload.sh leaves it on a host that passed the probe
+const STORED = process.argv.includes('--stored'), PLAIN = SITE; if (STORED) { if (!fs.existsSync(path.join(SITE + '.b', 'reader.html'))) { console.error('no ' + SITE + '.b'); process.exit(2); } SITE = fs.mkdtempSync(path.join(path.dirname(SITE), path.basename(SITE) + '-stored-')); for (const d of [PLAIN, PLAIN + '.b']) cp.execFileSync('cp', ['-a', d + '/.', SITE + '/']); process.on('exit', () => fs.rmSync(SITE, { recursive: true, force: true })); }
+const RULES = JSON.parse(fs.readFileSync(PLAIN + '.headers.json', 'utf8'));
+const isB = n => /\.b\.(js|bin)$/.test(n), zl = require('zlib'), rdf = f => isB(f) ? zl.brotliDecompressSync(fs.readFileSync(f)).toString('utf8') : fs.readFileSync(f, 'utf8'), wrf = (f, t) => fs.writeFileSync(f, isB(f) ? zl.brotliCompressSync(Buffer.from(t, 'utf8'), { params: { [zl.constants.BROTLI_PARAM_QUALITY]: 5 } }) : t);
 const BASE_ARG = arg('--base', null), SWITCH = arg('--switch', null);
 
 let failed = 0; const T = {};
@@ -39,15 +42,16 @@ function makeNextBuild(src) {
   const dst = fs.mkdtempSync(path.join(path.dirname(src), path.basename(src) + '-next-'));
   cp.execFileSync('cp', ['-a', src + '/.', dst + '/']);
   const page = path.join(dst, 'reader.html'); let html = fs.readFileSync(page, 'utf8');
-  const old = html.match(/<script src="(app(?:-[0-9a-f]{10})?\.js)"><\/script>/)[1];   // app.js: a bundle from before v372-OPS
-  const code = fs.readFileSync(path.join(dst, old), 'utf8') + '\nwindow.__qissaBuild372 = "next";\n';
-  const name = old === 'app.js' ? old : 'app-' + crypto.createHash('sha256').update(code, 'utf8').digest('hex').slice(0, 10) + '.js';
+  const old = html.match(/<script src="(app(?:-[0-9a-f]{10})?(?:\.b)?\.js)"><\/script>/)[1];   // app.js: a bundle from before v372-OPS
+  const remark = (t, a, b) => t.split(JSON.stringify(a)).join(JSON.stringify(b));   // (a stored script says its own name in its last line)
+  const code = rdf(path.join(dst, old)) + '\nwindow.__qissaBuild372 = "next";\n';
+  const name = old === 'app.js' ? old : 'app-' + crypto.createHash('sha256').update(code, 'utf8').digest('hex').slice(0, 10) + (isB(old) ? '.b.js' : '.js');
   for (const f of [old, old + '.br', old + '.gz']) fs.rmSync(path.join(dst, f), { force: true });
-  fs.writeFileSync(path.join(dst, name), code);
+  wrf(path.join(dst, name), remark(code, old, name));
   html = html.split(old).join(name);
   const late = JSON.parse((html.match(/\bcode:(\[[^\]]*\])/) || [0, '[]'])[1]);   // (v374-WEB) the late code changes too: a mixed build would show
-  if (late.length) { const f = late[late.length - 1], c = fs.readFileSync(path.join(dst, f), 'utf8') + '\nwindow.__qissaLate374 = "next";\n', g = 'app-' + crypto.createHash('sha256').update(c, 'utf8').digest('hex').slice(0, 10) + '.js';
-    fs.rmSync(path.join(dst, f)); fs.writeFileSync(path.join(dst, g), c); html = html.split(f).join(g); }
+  if (late.length) { const f = late[late.length - 1], c = rdf(path.join(dst, f)) + '\nwindow.__qissaLate374 = "next";\n', g = 'app-' + crypto.createHash('sha256').update(c, 'utf8').digest('hex').slice(0, 10) + (isB(f) ? '.b.js' : '.js');
+    fs.rmSync(path.join(dst, f)); wrf(path.join(dst, g), remark(c, f, g)); html = html.split(f).join(g); }
   // the loader's own inline script names that file: the policy of the next build carries its hash, as web_release.py would write it
   const inline = t => [...t.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map(m => `'sha256-${crypto.createHash('sha256').update(m[1], 'utf8').digest('base64')}'`);
   const had = new Set(inline(fs.readFileSync(page, 'utf8'))), more = inline(html).filter(h => !had.has(h)), add = t => more.length ? t.split("script-src 'self'").join("script-src 'self' " + more.join(' ')) : t;
@@ -61,7 +65,7 @@ function makeNextBuild(src) {
 
 // ---- the local server: the bundle's rules (headers.json), the same classes the .htaccess writes
 function startServer() {
-  let root = SITE, refuse = null, rules = RULES; const log = [];
+  let root = SITE, refuse = null, rules = RULES, mangle = null, lie = null; const log = [];
   const cacheFor = rel => { for (const [re, v] of RULES.cache) if (new RegExp(re).test(rel)) return v; return null; };
   const srv = http.createServer((q, r) => {
     let rel = decodeURIComponent(q.url.split('?')[0]).replace(/^\/+/, '');
@@ -81,10 +85,12 @@ function startServer() {
       if (/\bbr\b/.test(ae) && fs.existsSync(file + '.br')) { body = file + '.br'; h['Content-Encoding'] = 'br'; }
       else if (/\bgzip\b/.test(ae) && fs.existsSync(file + '.gz')) { body = file + '.gz'; h['Content-Encoding'] = 'gzip'; }
     }
-    h['Content-Length'] = fs.statSync(body).size;
+    if (RULES.stored && new RegExp(RULES.stored).test(rel)) { h['Vary'] = 'Accept-Encoding'; if (lie !== 'missing') h['Content-Encoding'] = lie === 'wrong' ? 'gzip' : 'br'; if (!/\bbr\b/.test(ae)) { body = file.replace('.b.', '.'); delete h['Content-Encoding']; } else if (lie === 'double') { const b = zl.brotliCompressSync(fs.readFileSync(body), { params: { [zl.constants.BROTLI_PARAM_QUALITY]: 0 } }); h['Content-Length'] = b.length; r.writeHead(200, h); return r.end(q.method === 'HEAD' ? undefined : b); } }
+    h['Content-Length'] = fs.statSync(body).size; const mg = mangle && q.method === 'GET' && mangle(rel);   // (v375-WEB) a file that arrives wrong: 'cut' short but answered as whole, 'drop' the connection breaks, 'page' an HTML page in its place
+    if (mg) { const all = fs.readFileSync(body); if (mg === 'drop') { r.writeHead(200, h); r.write(all.subarray(0, all.length >> 1)); return setTimeout(() => r.destroy(), 50); } const b = mg === 'cut' ? all.subarray(0, all.length >> 1) : Buffer.from('<!doctype html><p>busy'); h['Content-Length'] = b.length; r.writeHead(200, h); return r.end(b); }
     r.writeHead(200, h); if (q.method === 'HEAD') return r.end(); fs.createReadStream(body).pipe(r);
   });
-  return { srv, log, setRoot: (d, ru) => { root = d; rules = ru || RULES; }, setRefuse: f => { refuse = f; } };
+  return { srv, log, setRoot: (d, ru) => { root = d; rules = ru || RULES; }, setRefuse: f => { refuse = f; }, setMangle: f => { mangle = f; }, setLie: f => { lie = f; } };
 }
 
 // ---- (v374-WEB) the code in two parts
@@ -98,17 +104,44 @@ async function visitor(browser, base, sw) {
 const lateIn = p => p.waitForFunction(() => BODY341.ready() && Late374.ran, null, { timeout: 180000 });
 const fullWord = async p => { await p.locator('#story .word').nth(1).click(); await p.waitForFunction(() => document.querySelectorAll('#sheetInner [role=tab]').length >= 3, null, { timeout: 60000 }); };
 async function indexCheck(browser, server, base) {   // the code is in, the shelf is not: the Atölye's index opens, a tool waits and opens by itself
-  server.setRefuse(rel => /^data\/(g1|b\d+)-/.test(rel)); const { c, p } = await visitor(browser, base, false);
+  server.setRefuse(rel => /^data\/(g1|v1|s1|[bpo]\d+)-/.test(rel)); const { c, p } = await visitor(browser, base, false);
   try {
     await p.waitForFunction(() => Late374.ran, null, { timeout: 60000 }); await p.locator('#tabbar [data-nav=atolye]').click(); await p.waitForSelector('#labSearch', { timeout: 15000 });
     await p.evaluate(() => sheetInner.querySelector('#labHits [data-tool=qawaid]').click()); await p.waitForTimeout(400);
     const r = await p.evaluate(() => ({ early: !!document.getElementById('qawaidIn'), says: document.getElementById('labBody').textContent.trim(), miss: (window.__bodyMiss341 || []).length }));
     server.setRefuse(null); await p.waitForSelector('#qawaidIn', { timeout: 120000 }); ok('split: the Atölye\'s index opens on the code alone; a tool says it is loading and opens when the shelf is in', !r.early && r.says && !r.miss && !p.errs.length, JSON.stringify(r) + p.errs.slice(0, 3).join(' | '));
   } finally { server.setRefuse(null); await c.close(); }
+  await tableLabs(browser, server, base);
+}
+/* (v375-WEB) the tables are in, the stories are not: a tool opens on what it has. The pages are compared with those of a visitor who has everything. */
+async function tableLabs(browser, server, base) {
+  const A = 'إِنَّ الْعِلْمَ نُورٌ', open = (p, t) => p.evaluate(t => { conjState.lab = t; openConjugator(); }, t), body = p => p.evaluate(() => document.getElementById('labBody').innerHTML), tag = p => p.evaluate(() => { Math.random = () => 0.5; });
+  const FREE = ['adad', 'maqsud', 'nida', 'ilal', 'arud', 'khilaf', 'alfiyya', 'huruf', 'sila365', 'jana', 'qatr'];
+  server.setRefuse(rel => /^data\/(s1|[bpo]\d+)-/.test(rel)); const { c, p } = await visitor(browser, base, false), full = await visitor(browser, base, false).catch(() => null);
+  try {
+    await p.waitForFunction(() => Late374.ran && Lab375.tables(), null, { timeout: 90000 }); await tag(p); const held = {};
+    for (const t of FREE) { await open(p, t); await p.waitForTimeout(900); held[t] = await body(p); }
+    await open(p, 'inna'); await p.waitForSelector('#innaIn', { timeout: 15000 }); await p.waitForTimeout(300);
+    const i0 = await p.evaluate(() => document.getElementById('innaTally').textContent); await p.locator('#innaIn').fill(A); await p.waitForTimeout(900);
+    const i1 = await p.evaluate(() => ({ wait: !!document.querySelector('#innaOut .qwl375'), says: (document.querySelector('#innaOut .qwl375') || {}).textContent }));
+    await open(p, 'mizan'); await p.waitForTimeout(500); const m = await p.evaluate(() => ({ field: !!document.querySelector('#labBody input, #labBody textarea'), wait: !!document.querySelector('#mizanOut .qwl375') }));
+    await open(p, 'sarf'); await p.waitForTimeout(500); const w = await p.evaluate(() => !!document.getElementById('qwait374') && !document.getElementById('qwait374').closest('[hidden]'));
+    const miss = await p.evaluate(() => (window.__bodyMiss341 || []).length);
+    ok('labs: before the stories the tools that read only tables answer, the others open and say that they wait, and no story is read', FREE.every(t => held[t].length > 400 && !/qwl375|id="qwait374"/.test(held[t])) && /%/.test(i0) && i1.wait && i1.says && m.field && m.wait && w && !miss && !p.errs.length, JSON.stringify({ short: FREE.filter(t => held[t].length <= 400), i0, i1, m, w, miss, errs: p.errs.slice(0, 3) }));
+    await open(p, 'inna'); await p.waitForTimeout(500); await p.locator('#innaIn').fill(A); await p.waitForTimeout(600); server.setRefuse(null); await p.evaluate(() => BODY341.pump());
+    await p.waitForFunction(() => BODY341.ready() && !document.querySelector('.qwl375, .qwc375') && !/%/.test((document.getElementById('innaTally') || {}).textContent || '%') && document.getElementById('innaTally').textContent !== '…', null, { timeout: 180000 });
+    const got = await p.evaluate(() => [document.getElementById('innaOut').innerHTML, document.getElementById('innaTally').textContent]);
+    const f = full || await visitor(browser, base, false); await f.p.reload({ waitUntil: 'commit' }); await lateIn(f.p); await tag(f.p); const diff = [];
+    for (const t of FREE) { await open(f.p, t); await f.p.waitForTimeout(900); if (await body(f.p) !== held[t]) diff.push(t); }
+    await open(f.p, 'inna'); await f.p.locator('#innaIn').fill(A); await f.p.waitForFunction(() => !/^…?$/.test((document.getElementById('innaTally') || { textContent: '' }).textContent), null, { timeout: 180000 }); await f.p.waitForTimeout(900);
+    const want = await f.p.evaluate(() => [document.getElementById('innaOut').innerHTML, document.getElementById('innaTally').textContent]);
+    ok('labs: the pages drawn before the stories, and the answer and the count that came after them, are those of a full shelf, byte for byte', !diff.length && got[0] === want[0] && got[1] === want[1], JSON.stringify({ diff, tally: [got[1], want[1]], same: got[0] === want[0] }));
+    await f.c.close();
+  } finally { server.setRefuse(null); await c.close(); }
 }
 async function splitChecks(browser, server, base, late) {
-  const gz = f => require('zlib').gzipSync(fs.readFileSync(path.join(SITE, f)), { level: 6 }).length / 1024, html = fs.readFileSync(path.join(SITE, 'reader.html'), 'utf8');
-  const core = html.match(/<script src="(app-[0-9a-f]{10}\.js)"/)[1], slice = fs.readdirSync(path.join(SITE, 'data')).find(f => /^d1-/.test(f)), a = gz(core), b = a + gz('reader.html') + gz('data/' + slice);
+  const gz = f => zl.gzipSync(Buffer.from(rdf(path.join(SITE, f))), { level: 6 }).length / 1024, html = fs.readFileSync(path.join(SITE, 'reader.html'), 'utf8');
+  const core = html.match(/<script src="(app-[0-9a-f]{10}(?:\.b)?\.js)"/)[1], slice = fs.readdirSync(path.join(SITE, 'data')).find(f => /^d1-/.test(f) && isB(f) === STORED), a = gz(core), b = a + gz('reader.html') + gz('data/' + slice);
   ok(`split: the core code is ${a.toFixed(0)} KB (≤ ${CORE_KB}), all before the first card ${b.toFixed(0)} KB (≤ ${DOOR_KB})`, a <= CORE_KB && b <= DOOR_KB, 'measure the list again: node tools/split_measure.js');
   server.setRefuse(rel => late.includes(rel) || /^data\/g1-/.test(rel));
   const { c, p } = await visitor(browser, base, true);
@@ -140,6 +173,45 @@ async function splitChecks(browser, server, base, late) {
     const v = await p.evaluate(() => window.__csp372); ok('split: nothing blocked by the policy', !v.length, v.slice(0, 3).join(' | '));
   } finally { server.setRefuse(null); await c.close(); }
 }
+// ---- (v375-WEB) the packed stories (data/*.bin: tools/pack_bodies.js, Pack375)
+PACKED = /^data\/[a-z]\d+-[0-9a-f]{10}\.bin$/;
+let SHELF = null;   // every story of the repository reader: its keys in the hosted order and the hash of its JSON
+function shelfHashes(){ if (SHELF) return SHELF; const src = fs.readFileSync(path.join(__dirname, '../prototype/reader.html'), 'utf8'), a = src.indexOf('const STORIES = ', src.indexOf('// __DATA_START__')) + 16, t = src.slice(a, src.indexOf('\nconst GRAMMAR', a)).trim().replace(/;$/, ''), late = ['chapters', 'morph', 'glossary', 'course351', 'about'];
+  const all = t.startsWith('JSON.parse(') ? JSON.parse(JSON.parse(t.slice(11, -1))) : JSON.parse(t); SHELF = {};
+  for (const s of all) { const o = {}; for (const k in s) if (!late.includes(k)) o[k] = s[k]; for (const k of late) if (k in s) o[k] = (k === 'chapters' || k === 'morph') && typeof s[k] === 'string' ? JSON.parse(s[k]) : s[k]; SHELF[s.id] = [Object.keys(o), crypto.createHash('sha256').update(JSON.stringify(o), 'utf8').digest('hex')]; } return SHELF; }
+const shelfEqual = p => p.evaluate(async want => { const bad = []; for (const st of STORIES) { const w = want[st.id]; if (!w) { bad.push('+' + st.id); continue; } const o = {}, own = Object.keys(st).filter(k => w[0].includes(k)); for (const k of own) o[k] = st[k]; if (own.join() !== w[0].join()) { bad.push(st.id + ' keys'); continue; }
+    const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(o))))].map(x => x.toString(16).padStart(2, '0')).join(''); if (h !== w[1]) bad.push(st.id); } return { n: STORIES.length, bad }; }, shelfHashes());
+async function packChecks(browser, server, base) {
+  const bins = fs.readdirSync(path.join(SITE, 'data')).filter(f => /\.bin$/.test(f) && (/^o/.test(f) || isB(f) === STORED)), pk = n => 'data/' + bins.find(f => f.startsWith(n + '-')), size = f => fs.statSync(path.join(SITE, f)).size;
+  const said = +(fs.readFileSync(path.join(SITE, 'index.html'), 'utf8').match(/\(~(\d+) MB\)/) || [])[1], real = JSON.parse(cp.execFileSync(process.execPath, [path.join(__dirname, 'site_size.js'), SITE, '--json'], { encoding: 'utf8' })).sum;
+  ok(`packs: the entrance page states the real size (${said} MB; ${(real / 1e6).toFixed(2)} MB on the host)`, said === Math.round(real / 1e6), said + ' ' + real);
+  // the shelf, through both ways of unpacking; a tapped story's own file before any pack
+  for (const own of [false, true]) { const c = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' }); await c.addInitScript(own => { try { localStorage.setItem('qissa-welcomed', '1'); } catch (e) {} if (own) delete window.DecompressionStream; }, own);
+    const p = await c.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 200))); server.log.length = 0; try { await p.goto(base + 'reader.html', { waitUntil: 'commit' }); await p.waitForSelector('.lib-card:not(.skel)'); await lateIn(p);
+      const r = await shelfEqual(p), i1 = server.log.findIndex(x => /^data\/o\d/.test(x)), i2 = server.log.findIndex(x => /^data\/p\d/.test(x)); ok(`packs: all ${r.n} stories on the page equal the repository reader's, key order too (${own ? 'the reader\'s own unpacker' : 'DecompressionStream'})`, !r.bad.length && r.n === Object.keys(shelfHashes()).length && !errs.length && await p.evaluate(o => (typeof DecompressionStream === 'undefined') === o, own), r.bad.slice(0, 5).join(' ') + errs.join(' | '));
+      if (!own) ok('packs: the first story comes from its own small file, before the packs', i1 >= 0 && i1 < i2, i1 + ' ' + i2);
+      if (!own) { const g = await p.evaluate(() => { const o = {}; for (const k of ['IRAB_MODEL', 'INSAF', 'ILAL', 'ISTILAH372', 'USUL', 'BAB_MODEL', 'FIGURE_MODEL', 'ISHTIQAQ_LAW', 'ALFIYYA_JSON', 'AMTHAL', 'ALFCOURSE358', 'ALFTEXT371', 'IZTEXT371', 'IBARI365', 'SILA365', 'JANA365', 'HURUF371', 'QATR368', 'TASHKIL369', 'TASHKIL369_T', 'TASHKIL369_F', 'TASHKIL369_E', 'GRAMMAR', 'CATECHISM']) o[k] = JSON.stringify((0, eval)(k)); return o; }), src = fs.readFileSync(path.join(__dirname, '../prototype/reader.html'), 'utf8'), no = Object.keys(g).filter(k => { const a = src.indexOf('\nconst ' + k + ' = '); if (a < 0) return true; const e = src.indexOf('\n', a + 1), t = src.slice(a + k.length + 10, e).replace(/;$/, ''); return JSON.stringify(t.startsWith('JSON.parse(') ? JSON.parse(JSON.parse(t.slice(11, -1))) : JSON.parse(t)) !== g[k]; }); ok('packs: the grammar and the engines\' tables equal the repository reader\'s (24 tables)', !no.length, no.join(' ')); }
+    } finally { await c.close(); } }
+  // files that arrive wrong, with the offline cache in between (the stored form takes the plain file instead: storedChecks)
+  if (!STORED) { const wrong = { [pk('p3')]: 'cut', [pk('s1')]: 'page', [pk('p5')]: 'drop', [pk('g1')]: 'cut', [pk('v1')]: 'drop' }, had = []; server.setMangle(rel => { const w = wrong[rel]; if (w) { delete wrong[rel]; had.push(w); } return w; }); const { c, p } = await visitor(browser, base, true);
+    try { await lateIn(p); const r = await shelfEqual(p); ok(`packs: a cut-off file, a broken connection and a page in a file's place (${had.length}) are fetched again; the shelf is whole`, had.length === 5 && !r.bad.length, JSON.stringify({ had, bad: r.bad.slice(0, 4) })); server.setMangle(null);
+      await p.waitForFunction(() => window.__kept374, null, { timeout: 120000 }); const sizes = () => p.evaluate(async () => { const o = {}, c = await caches.open('qissa-data'); for (const q of await c.keys()) if (/\.bin$/.test(q.url)) o['data/' + q.url.split('/').pop()] = (await (await c.match(q)).arrayBuffer()).byteLength; return o; });
+      let z = await sizes(); const need = bins.filter(f => !/^o/.test(f)).map(f => 'data/' + f); ok('packs: what the offline cache holds is whole, and no story\'s own file stays in it', need.every(f => z[f] === size(f)) && Object.keys(z).length === need.length, JSON.stringify(need.filter(f => z[f] !== size(f))) + ' ' + Object.keys(z).filter(f => !need.includes(f)).join(' '));
+      // a copy in the offline cache that is not whole: offline it is said, online it is healed
+      const victim = pk('p7'); await p.evaluate(async u => { const c = await caches.open('qissa-data'), b = await (await c.match(u)).arrayBuffer(); await c.put(u, new Response(b.slice(0, b.byteLength >> 1), { headers: { 'Content-Type': 'application/octet-stream' } })); }, victim);
+      await c.setOffline(true); await p.goto(base + 'reader.html', { waitUntil: 'load' }); await p.waitForSelector('.lib-card:not(.skel)'); await p.waitForFunction(() => window.__broken375 && BODY341.state.filter(x => x === 2).length === BODY341.slices.length - 1, null, { timeout: 60000 }); const id = await p.evaluate(u => { const st = STORIES.find(s => BODY341.ready(s.id)); openStory(st); return st.id; }); await p.waitForSelector('#story .word');
+      const half = await p.evaluate(() => BODY341.ready()); await c.setOffline(false); await lateIn(p); const r2 = await shelfEqual(p); z = await sizes(); ok('packs: a damaged copy in the offline cache does not stop the other stories offline, and is replaced when the network is back', !half && !!id && !r2.bad.length && z[victim] === size(victim), JSON.stringify({ half, bad: r2.bad.slice(0, 3), z: z[victim] }));
+      ok('packs: no page error on the way', !p.errs.length, p.errs.slice(0, 3).join(' | ')); const v = await p.evaluate(() => window.__csp372); ok('packs: nothing blocked by the policy', !v.length, v.slice(0, 3).join(' | '));
+    } finally { server.setMangle(null); await c.close(); } }
+}
+// ---- (v375-WEB) the stored form (.b. names) on a host that keeps its word, and on hosts that do not
+async function storedChecks(browser, server, base) {
+  for (const [lie, what] of [[null, 'as sent'], ['double', 'packed twice'], ['missing', 'without its label'], ['wrong', 'labelled gzip']]) { server.setLie(lie); server.log.length = 0; const { c, p } = await visitor(browser, base, true); p.errs.length = 0;
+    try { await lateIn(p); const r = await shelfEqual(p); await p.evaluate(() => { try { closeSheet(); } catch (e) {} }); await p.locator('.lib-card:not(.skel)').first().click(); await p.waitForSelector('#story .word'); await fullWord(p); const noise = p.errs.filter(e => !/SyntaxError|Invalid or unexpected token/.test(e)), asked = server.log.filter(x => /-[0-9a-f]{10}(\.b)?\.(js|bin)$/.test(x) && !/^data\/o/.test(x)), pl = asked.filter(x => !isB(x)).length;
+      ok(`stored: files ${what} — the shelf, the late code and a word's full sheet are whole, ${lie ? 'by the plain files (' + pl + ')' : 'no plain file asked for'}`, !r.bad.length && !noise.length && (lie ? pl > 30 : pl === 0), JSON.stringify({ bad: r.bad.slice(0, 3), noise: noise.slice(0, 2), pl, n: asked.length }));
+      await p.waitForFunction(() => window.__kept374, null, { timeout: 120000 }); server.setRefuse(() => true); await c.setOffline(true); await p.goto(base + 'reader.html', { waitUntil: 'load' }); await p.waitForSelector('.lib-card:not(.skel)', { timeout: 60000 }); await lateIn(p); const o = await shelfEqual(p); ok(`stored: files ${what} — the next visit is whole offline`, !o.bad.length, o.bad.slice(0, 3).join(' '));
+    } catch (e) { ok(`stored: files ${what}`, false, String(e).slice(0, 300)); } finally { server.setLie(null); server.setRefuse(null); await c.close(); } }
+}
 // ---- (v374-WEB) from the build that is live now to this one
 async function prevChecks(browser, server, base, prev) {
   // a release always moves the worker's stamp (release.py); a bundle built between two releases still carries the live one: this copy gets the next
@@ -150,10 +222,11 @@ async function prevChecks(browser, server, base, prev) {
   try {
     await p.waitForFunction(() => BODY341.ready(), null, { timeout: 180000 }); await p.reload({ waitUntil: 'load' }); await p.waitForFunction(() => navigator.serviceWorker.controller && BODY341.ready(), null, { timeout: 180000 });
     await p.evaluate(() => { state.progress['x374'] = { a: 1 }; localStorage.setItem('qissa-progress', JSON.stringify(state.progress)); });
-    server.setRoot(site, RULES); const core = fs.readFileSync(path.join(SITE, 'reader.html'), 'utf8').match(/<script src="(app-[0-9a-f]{10}\.js)"/)[1]; let on = '';
-    for (let i = 0; i < 8 && on !== core; i++) { await p.goto(base + 'reader.html', { waitUntil: 'load' }); await p.waitForSelector('.lib-card:not(.skel)'); on = await p.evaluate(() => [...document.scripts].map(s => s.getAttribute('src')).find(s => /^app-/.test(s || ''))); await p.waitForTimeout(500); }
+    server.setRoot(site, RULES); server.log.length = 0; const core = fs.readFileSync(path.join(SITE, 'reader.html'), 'utf8').match(/<script src="(app-[0-9a-f]{10}(?:\.b)?\.js)"/)[1]; let on = '';
+    for (let i = 0; i < 8 && on !== core; i++) { await p.goto(base + 'reader.html', { waitUntil: 'load' }); await p.waitForSelector('.lib-card:not(.skel)'); on = await p.evaluate(() => [...document.scripts].map(s => s.getAttribute('src')).filter(s => /^app-/.test(s || ''))[0]); await p.waitForTimeout(500); }
     await p.waitForFunction(() => BODY341.ready(), null, { timeout: 180000 }); await p.locator('.lib-card:not(.skel)').first().click(); await p.waitForSelector('#story .word'); await fullWord(p);
     ok('update: a reader of the previous build gets this one whole (core, late code, a word\'s full sheet), the progress kept', on === core && !p.errs.length && await p.evaluate(() => !!state.progress.x374), on + ' ' + p.errs.slice(0, 3).join(' | '));
+    { const got = [...new Set(server.log.filter(x => /^(data\/|app-)/.test(x) && fs.existsSync(path.join(SITE, x))))], n = got.reduce((a, f) => a + fs.statSync(path.join(SITE, f)).size, 0); console.log(`  update from ${path.basename(path.dirname(prev))}/${path.basename(prev)}: ${got.length} hashed files asked for, ${n} bytes on disk`); const s = await shelfEqual(p); if (PACKED.test('data/' + fs.readdirSync(path.join(SITE, 'data')).find(f => /\.bin$/.test(f)))) ok('update: every story is the new build\'s', !s.bad.length, s.bad.slice(0, 4).join(' ')); }
     const own = new Set([...fs.readdirSync(SITE), ...fs.readdirSync(path.join(SITE, 'data'))]); let left = [];
     for (let i = 0; i < 40; i++) { left = (await p.evaluate(async () => (await (await caches.open('qissa-data')).keys()).map(r => r.url.split('/').pop()))).filter(f => !own.has(f)); if (!left.length) break; await p.waitForTimeout(500); }
     ok('update: no file of the previous build stays in the offline cache', !left.length, left.join(' '));
@@ -248,7 +321,9 @@ async function prevChecks(browser, server, base, prev) {
     csp.push(...await readCsp());
     if (server) server.setRoot(SITE, RULES);
     if (server && LATE.length) { await splitChecks(browser, server, base, LATE); await indexCheck(browser, server, base); }
-    const prev = arg('--prev', null); if (server && prev) await prevChecks(browser, server, base, path.resolve(prev));
+    if (server && fs.readdirSync(path.join(SITE, 'data')).some(f => /\.bin$/.test(f))) await packChecks(browser, server, base);
+    if (server && STORED) await storedChecks(browser, server, base);
+    if (server) for (let i = 2; i < process.argv.length; i++) if (process.argv[i] === '--prev') await prevChecks(browser, server, base, path.resolve(process.argv[i + 1]));
   } catch (e) {
     ok('the launch run completed', false, String(e).slice(0, 500));
     csp.push(...await readCsp());

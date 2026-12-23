@@ -17,6 +17,7 @@ mkdir -p "$OUT"; OUT="$(cd "$OUT" && pwd)"
 cd "$APP"
 export QISSA_MINIFY="${QISSA_MINIFY:-1}"
 export QISSA_CODESPLIT="${QISSA_CODESPLIT:-1}"   # (v374-WEB) the code in two parts, the engines after the first story (tools/split_code.js); 0 = whole
+export QISSA_PACK="${QISSA_PACK:-1}"   # (v375-WEB) the stories and the tables as packed columns (tools/pack_bodies.js); 0 = the .js slices
 python3 tools/pubsplit.py prototype/reader.html "$OUT" >/dev/null
 cp prototype/manifest.webmanifest prototype/sw.js prototype/privacy.html "$OUT/"
 cp -r prototype/icons "$OUT/icons"
@@ -24,12 +25,15 @@ cp -r prototype/icons "$OUT/icons"
 if [ -d prototype/narration ]; then cp -r prototype/narration "$OUT/narration"; fi
 # the front door is the entrance page (it warms the offline cache); without it, the app itself
 if [ -f prototype/welcome.html ]; then cp prototype/welcome.html "$OUT/index.html"; else cp "$OUT/reader.html" "$OUT/index.html"; fi
+# (v375-WEB) the entrance page says how much «download now» is: the real size of this build, as the host sends it — the packed files as they are, the
+# rest at the host's own light compression (Brotli 0 in 16-KB pieces: within 1 % of the 22 Dec deploy log), without each story's own small file
+if [ -f prototype/welcome.html ]; then node tools/site_size.js "$OUT" --stamp "$OUT/index.html"; fi
 if [ "$VOICE" != "--app-voice" ]; then rm -rf "$OUT"/narration/*/app "$OUT/narration/app-voice.json"; fi
 # (v372-SEC) only the app: no source map, no dev file (tools, research, tests, eval data, notes) — the site is listed and checked here
 find "$OUT" -depth -type d -empty -delete; mkdir -p "$OUT"
 bad="$(python3 - "$OUT" <<'PY'
 import os, re, sys
-ok = re.compile(r"(index|reader|privacy)\.html|sw\.js|manifest\.webmanifest|app(-[0-9a-f]{10})?\.js|data/[a-z][0-9]*-[0-9a-f]{10}\.js"
+ok = re.compile(r"(index|reader|privacy)\.html|sw\.js|manifest\.webmanifest|app(-[0-9a-f]{10})?\.js|data/[a-z][0-9]*-[0-9a-f]{10}\.(js|bin)"
                 r"|icons/[a-z0-9-]+\.png|narration/.+\.(m4a|aac|mp3|ogg|opus|json)")
 for d, _, fs in os.walk(sys.argv[1]):
     for f in fs:

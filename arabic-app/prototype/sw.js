@@ -20,9 +20,14 @@ const CACHE = 'qissa-v487';
 // lists once every body is in.
 const DATA = 'qissa-data';
 // (v372-OPS) the code too: pubsplit names it by its hash (app-<10 hex>.js), so it is one of these — answered from DATA, never refreshed
-const HASHED = /\/(?:data\/[a-z]\d+|app)-[0-9a-f]{10}\.js$/;
+// (v375-WEB) .bin: the packed stories and tables (tools/pack_bodies.js); data/o<k>-….bin is ONE story's own file, for a first tap — kept when fetched,
+// never asked for by an install (the packs carry every story), dropped by the page once every pack is in
+// .b.js / .b.bin: the same files as stored Brotli, on a host that carries their header (tools/stored_br.js)
+const HASHED = /\/(?:data\/[a-z]\d+|app)-[0-9a-f]{10}(?:\.b)?\.(?:js|bin)$/, plain = u => u.replace('.b.', '.');
 // the hashed files a page names (its <script src="app-…">, the loader's data/… list)
-const named = html => [...new Set([...html.matchAll(/["']((?:data\/[a-z]\d+|app)-[0-9a-f]{10}\.js)["']/g)].map(m => m[1]))];
+const named = html => [...new Set([...html.matchAll(/["']((?:data\/[a-np-z]\d+|app)-[0-9a-f]{10}(?:\.b)?\.(?:js|bin))["']/g)].map(m => m[1]))];
+// one file of an install. A stored one must read as what it is (its first bytes: /*b375*/ or Q375), else its plain copy is kept beside it
+const store = (d, n) => d.match(n).then(hit => hit || (n === plain(n) ? d.add(n) : fetch(n).then(r => r.ok ? r.clone().arrayBuffer().then(b => { const h = String.fromCharCode(...new Uint8Array(b, 0, 8)); if (!/^(\/\*b375\*|Q375)/.test(h)) throw 0; return d.put(n, r); }) : Promise.reject(0)).catch(() => d.match(plain(n)).then(had => had || d.add(plain(n))))));
 // (v347) a narration file heard once stays offline: the page keeps it in qissa-narration (Narr347.prime) and plays it from
 // a blob; a version bump must not delete that cache, and the worker leaves /narration/ requests to the page.
 const NARR = 'qissa-narration';
@@ -49,7 +54,7 @@ self.addEventListener('install', event => {
         // we want — a half-cached app is worse than none.
         .then(c => c.addAll(ASSETS).then(() => update ? c.match('./reader.html') : null))
         .then(r => r ? r.text() : '')
-        .then(html => caches.open(DATA).then(d => Promise.all(named(html).map(n => d.match(n).then(hit => hit || d.add(n))))));
+        .then(html => caches.open(DATA).then(d => Promise.all(named(html).map(n => store(d, n)))));
     }).then(() => self.skipWaiting())
   );
 });
@@ -61,7 +66,7 @@ self.addEventListener('activate', event => {
       // (v372-OPS) the code files of older builds leave DATA (the page prunes old data slices itself, not the code)
       .then(() => caches.open(CACHE).then(c => c.match('./reader.html')).then(r => r ? r.text() : ''))
       .then(html => { const keep = named(html).filter(n => /^app-/.test(n)); if (!keep.length) return;
-        return caches.open(DATA).then(d => d.keys().then(ks => Promise.all(ks.filter(q => /\/app-[0-9a-f]{10}\.js$/.test(q.url) && !keep.some(n => q.url.endsWith('/' + n))).map(q => d.delete(q))))); })
+        return caches.open(DATA).then(d => d.keys().then(ks => Promise.all(ks.filter(q => /\/app-[0-9a-f]{10}(?:\.b)?\.js$/.test(q.url) && !keep.some(n => plain(q.url).endsWith('/' + plain(n)))).map(q => d.delete(q))))); })
       .then(() => self.clients.claim())
   );
 });

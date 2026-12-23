@@ -1,0 +1,80 @@
+#!/usr/bin/env bash
+# deploy_test.sh — tools/deploy_upload.sh against a real SFTP server on this machine (a throwaway sshd on 127.0.0.1, its own keys, a temporary
+# folder; nothing leaves the machine). Needs lftp and openssh-server. (v375-WEB) What it proves: the files of the build that was live until now
+# stay through an upload, those of the build before it go, the same bundle twice removes nothing, a first upload into an empty folder works;
+# for both switches (ordered, symlink).
+set -euo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"; T="$(mktemp -d)"; PORT="${DEPLOY_TEST_PORT:-2291}"; PID=""
+trap '[ -n "$PID" ] && kill "$PID" 2>/dev/null; rm -rf "$T"' EXIT
+command -v lftp >/dev/null && command -v sshd >/dev/null || { echo "SKIP: lftp and sshd are needed"; exit 0; }
+chmod 700 "$T"; ssh-keygen -q -t ed25519 -N "" -f "$T/host"; ssh-keygen -q -t ed25519 -N "" -f "$T/id"; cp "$T/id.pub" "$T/auth"; chmod 600 "$T/auth"; mkdir -p /run/sshd
+cat > "$T/sshd.conf" <<CONF
+Port $PORT
+ListenAddress 127.0.0.1
+HostKey $T/host
+AuthorizedKeysFile $T/auth
+PasswordAuthentication no
+StrictModes no
+PidFile $T/pid
+Subsystem sftp internal-sftp
+CONF
+"$(command -v sshd)" -D -f "$T/sshd.conf" -E "$T/sshd.log" & PID=$!; sleep 0.7
+FAIL=0; ok() { if eval "$2"; then echo "PASS $1"; else echo "FAIL $1"; FAIL=1; fi; }
+bundle() {   # NAME APPHASHES DATAHASHES
+  local d="$T/$1" n; mkdir -p "$d/data" "$d/icons"; : > "$d/names"
+  for n in $2; do echo "code $n" > "$d/app-$n.js"; echo "\"app-$n.js\"" >> "$d/names"; done
+  for n in $3; do echo "data $n" > "$d/data/$n"; echo "\"data/$n\"" >> "$d/names"; done
+  { echo "<!doctype html>"; cat "$d/names"; } > "$d/reader.html"; rm "$d/names"; echo "<p>$1" > "$d/index.html"; echo "const CACHE = 'qissa-$1';" > "$d/sw.js"; echo "{}" > "$d/manifest.webmanifest"; echo "# $1" > "$d/.htaccess"; echo p > "$d/privacy.html"; echo i > "$d/icons/i.png"
+  find "$d" -type f -exec touch -d "2026-01-0${1#v} 10:00" {} +; }   # (each build its own time, as real builds have: mirror compares size and time)
+bundle v1 "1111111111 aaaaaaaaaa" "d1-1111111111.js b1-1111111111.js b2-cccccccccc.js"
+bundle v2 "2222222222 aaaaaaaaaa" "d1-2222222222.js p1-2222222222.bin b2-cccccccccc.js"
+bundle v3 "3333333333" "d1-3333333333.js p1-3333333333.bin"
+up() { DEPLOY_HOST=127.0.0.1 DEPLOY_PORT=$PORT DEPLOY_USER="$(id -un)" DEPLOY_PATH="$T/$2" DEPLOY_KEY="$(cat "$T/id")" DEPLOY_KNOWN_HOSTS="[127.0.0.1]:$PORT $(cut -d' ' -f1,2 "$T/host.pub")" DEPLOY_SWITCH="$3" DEPLOY_SITE_URL=none bash "$HERE/deploy_upload.sh" "$T/$1" > "$T/out" 2>&1 || { echo "FAIL upload $1 ($3)"; tail -20 "$T/out"; FAIL=1; }; }
+has() { [ -f "$T/$1" ]; }
+mkdir -p "$T/web" "$T/vps"
+up v1 web ordered; ok "ordered: a first upload into an empty folder" 'has web/reader.html && has web/app-1111111111.js && has web/data/b1-1111111111.js && has web/.htaccess'
+touch "$T/web/reader.html.br" "$T/web/data/keepme.txt"
+up v2 web ordered; ok "ordered: the second build is up, the first one's code and stories are still there" 'has web/app-2222222222.js && has web/data/p1-2222222222.bin && has web/app-1111111111.js && has web/data/b1-1111111111.js && has web/data/d1-1111111111.js && grep -q qissa-v2 "$T/web/sw.js"'
+ok "ordered: a stale precompressed page is gone, a file that is not ours stays" '! has web/reader.html.br && has web/data/keepme.txt'
+up v2 web ordered; ok "ordered: the same bundle again removes nothing" 'has web/app-1111111111.js && has web/data/b1-1111111111.js'
+up v3 web ordered; ok "ordered: the third build: the second one's files stay, the first one's are gone" 'has web/app-3333333333.js && has web/app-2222222222.js && has web/app-aaaaaaaaaa.js && has web/data/p1-2222222222.bin && has web/data/b2-cccccccccc.js && ! has web/app-1111111111.js && ! has web/data/b1-1111111111.js && ! has web/data/d1-1111111111.js'
+up v1 vps symlink; up v2 vps symlink; ok "symlink: the second release serves the first one's files too" 'has vps/current/app-2222222222.js && has vps/current/app-1111111111.js && has vps/current/data/b1-1111111111.js && grep -q qissa-v2 "$T/vps/current/sw.js"'
+up v3 vps symlink; ok "symlink: the third release keeps the second one's, not the first one's" 'has vps/current/data/p1-3333333333.bin && has vps/current/data/p1-2222222222.bin && ! has vps/current/app-1111111111.js'
+
+# ---- (v375-WEB) the two forms: the real rules (web_release.py) and stored copies (stored_br.js) of a small bundle, a real Apache behind them, and
+# hosts that do not do what the rule asks
+if command -v apache2 >/dev/null && command -v node >/dev/null; then M=/usr/lib/apache2/modules; HP=$((PORT + 1)); AP=""
+  mini() {   # NAME WORDS: a bundle with a code file, a core slice and a pack, its rules and its stored form
+    node - "$T/$1" "$2" <<'JS'
+const fs=require('fs'),z=require('zlib'),c=require('crypto'),[d,w]=process.argv.slice(2),h=b=>c.createHash('sha256').update(b).digest('hex').slice(0,10);fs.mkdirSync(d+'/data',{recursive:true});
+const js='/*! code */\n'+Array.from({length:4000},(_,i)=>`var a${i}="${w} ${i*7919%9973}";`).join('\n')+'\n',core='const STORIES = ['+Array.from({length:900},(_,i)=>`"${w}${i}"`)+'];\n',pk='Q375\u0002'+Array.from({length:9000},(_,i)=>w+i*31%977).join('\n')+'\u0002.';
+const A='app-'+h(js)+'.js',D='data/d1-'+h(core)+'.js',S='data/s1-'+h(pk)+'.bin';fs.writeFileSync(d+'/'+A,js);fs.writeFileSync(d+'/'+D,core);fs.writeFileSync(d+'/'+S,z.gzipSync(pk,{level:9}));
+fs.writeFileSync(d+'/reader.html',`<!doctype html><title>${w}</title><script src="${A}"></script><script>var L=["${D}"],b="${S}";</script>`);fs.writeFileSync(d+'/index.html',`<p>${w} (~11 MB)</p>`);fs.writeFileSync(d+'/sw.js',`const CACHE = 'qissa-${w}';`);fs.writeFileSync(d+'/manifest.webmanifest','{}');fs.writeFileSync(d+'/privacy.html','p');
+JS
+    node "$HERE/stored_br.js" "$T/$1" "$T/$1.b" >/dev/null; python3 - "$HERE" "$T/$1" <<'PY'
+import sys; sys.path.insert(0, sys.argv[1]); sys.argv = sys.argv[:1] + sys.argv[2:]
+from pathlib import Path; import web_release as w
+s = Path(sys.argv[1]); w.write_htaccess(s, w.csp([]), 1); w.write_probe(Path(str(s) + ".b"))
+PY
+  }
+  host() {   # NAME «modules left out» «extra lines»: Apache on $T/$NAME
+    [ -z "$AP" ] || { kill "$AP" 2>/dev/null; wait "$AP" 2>/dev/null || true; }; mkdir -p "$T/$1"; { echo "ServerRoot $T"; echo "Listen 127.0.0.1:$HP"; echo "ServerName localhost"; echo "PidFile $T/ap.pid"; echo "ErrorLog $T/ap.err"
+      for m in mpm_event authz_core mime dir env setenvif headers filter brotli deflate rewrite; do [[ " $2 " == *" $m "* ]] || echo "LoadModule ${m}_module $M/mod_$m.so"; done
+      echo "TypesConfig /etc/mime.types"; [[ " $2 " == *" brotli "* ]] || echo "BrotliCompressionQuality 0"; echo "DocumentRoot $T/$1"; echo "<Directory $T/$1>"; echo "AllowOverride All"; echo "Require all granted"; echo "</Directory>"; echo "${3:-}"; } > "$T/ap.conf"
+    apache2 -X -f "$T/ap.conf" >/dev/null 2>&1 & AP=$!; sleep 0.8; }
+  trap '[ -n "$PID" ] && kill "$PID" 2>/dev/null; [ -n "$AP" ] && kill "$AP" 2>/dev/null; rm -rf "$T"' EXIT; chmod 755 "$T"
+  upf() { DEPLOY_HOST=127.0.0.1 DEPLOY_PORT=$PORT DEPLOY_USER="$(id -un)" DEPLOY_PATH="$T/$2" DEPLOY_KEY="$(cat "$T/id")" DEPLOY_KNOWN_HOSTS="[127.0.0.1]:$PORT $(cut -d' ' -f1,2 "$T/host.pub")" DEPLOY_SITE_URL="http://127.0.0.1:$HP" bash "$HERE/deploy_upload.sh" "$T/$1" > "$T/out" 2>&1 || { echo "FAIL upload $1"; tail -20 "$T/out"; FAIL=1; }; grep "FORM:" "$T/out" | sed 's/^/     /'; }
+  mini m1 kitab; mini m2 qalam; page() { curl -s "http://127.0.0.1:$HP/reader.html" --compressed; }
+  host h1 ""; upf m1 h1; ok "a right host: the stored form goes up, the probe folder is gone, every file as sent" 'grep -q "FORM: stored" "$T/out" && page | grep -q "\.b\.js" && ! ls "$T/h1" | grep -q probe && [ "$(grep -c "the file as sent" "$T/out")" = 4 ]'
+  upf m2 h1; ok "the next stored build keeps the last one's stored and plain files" '[ "$(ls "$T/h1" | grep -c "^app-.*\.b\.js$")" = 2 ] && [ "$(ls "$T/h1" | grep -c "^app-[0-9a-f]*\.js$")" = 2 ]'
+  n="$(cd "$T/m2.b" && ls app-*.b.js)"; ok "a client without Brotli gets the plain file" 'curl -s -H "Accept-Encoding: gzip" "http://127.0.0.1:$HP/$n" --compressed | cmp -s - "$T/m2/${n/.b./.}"'
+  host h2 "headers"; upf m1 h2; ok "a host that drops the header: the plain form, and the log says why" 'grep -q "FORM: plain" "$T/out" && ! page | grep -q "\.b\.js" && ! ls "$T/h2" | grep -q "\.b\.\|probe"'
+  host h3 "env"; upf m1 h3; ok "a host that packs it twice: the plain form" 'grep -q "FORM: plain" "$T/out" && ! page | grep -q "\.b\.js"'
+  host h4 "" "Header always set Content-Encoding gzip \"expr=%{REQUEST_URI} =~ /\\.b\\./\""; upf m1 h4; ok "a host that adds another label: the plain form" 'grep -q "FORM: plain" "$T/out" && ! page | grep -q "\.b\.js"'
+  host h5 "rewrite"; upf m1 h5; ok "a host that cannot serve a client without Brotli: the plain form" 'grep -q "FORM: plain" "$T/out" && ! page | grep -q "\.b\.js"'
+  host h6 "" "<LocationMatch \"^/(app-|data/).*[.]b[.]\">
+Header unset Content-Encoding
+</LocationMatch>"; upf m1 h6; ok "a host that is right for the probe and wrong for the real place: the plain page takes the stored one's place at once" 'grep -q "FORM: stored" "$T/out" && grep -q "FORM: plain — the stored form was up" "$T/out" && ! page | grep -q "\.b\.js"'
+  mv "$T/m1.b" "$T/m1.away"; host h2 "headers"; upf m1 h2; ok "a bundle without its stored form: the plain form, as before" 'grep -q "FORM: plain" "$T/out" && grep -q "no stored form" "$T/out"'
+else echo "SKIP the two forms: apache2 and node are needed"; fi
+[ "$FAIL" = 0 ] && echo "deploy_test: all passed"; exit "$FAIL"
