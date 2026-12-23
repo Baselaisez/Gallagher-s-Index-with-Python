@@ -27829,6 +27829,10 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     const J = JSON.stringify, N = x => String(x).normalize('NFC'), L = a => a.map(x => x && N(x[0])).join(' '); if (L(r.on.n) !== N('حَافِر عَالِم مَلِك مَثَل مِثْل') || !/hoof/.test(r.on.n[0][1]) || !/king/.test(r.on.n[2][1]) || N(r.on.jam) !== N('حَوَافِر')) throw new Error('the nouns: ' + J(r.on));
     if (L(r.on.v) !== N('دَعَا دَعَا وَدَعَ نَدِمَ جَعَلَ') || !/^to make/.test(r.on.v[4][1])) throw new Error('the verbs: ' + J(r.on.v)); if (J(r.on.v[2][0]) !== J(r.off.v[2][0]) || !r.names[1]) throw new Error('what must not move: ' + J([r.off.v, r.names])); if (J(r.off) === J(r.on)) throw new Error('the switches'); console.log('      v378-FIX: before ' + L(r.off.n) + ' · ' + L(r.off.v));
   });
+  await check('v378-FIX — the verb most stories recite does not take a word the shelf knows as a noun: «للأسد» stays a noun behind its lām (سَدَّ\'s «أَسُدُّ» read it «I block»), «أول» stays أَوَّل (not وَلَّى\'s «أُوَلِّ»); «يخرج» is خَرَجَ\'s and «يدعون» دَعَا\'s as before', async () => {
+    const r = await page.evaluate(() => { const k = (t, i) => { const x = SentenceAnalyzer.analyze(t)[i]; return [x.kind, x.lemma].join(' '); }, v = w => (RootFinder.fromCorpus(w) || {}).lemma, o = { a: k('قال الثعلب للأسد', 2), w: k('أول', 0), v: ['يخرج', 'يدعون', 'أول'].map(v) }, f = RootFinder.nounFirst378; try { RootFinder.nounFirst378 = () => false; RootFinder._fcMemo.clear(); o.off = v('أسد'); } finally { RootFinder.nounFirst378 = f; RootFinder._fcMemo.clear(); } return o; });
+    const N = x => String(x).normalize('NFC'); if (!/^noun/.test(r.a) || N(r.w) !== N('noun أَوَّل') || N(r.v.join(' ')) !== N('خَرَجَ دَعَا أَوَّلَ') || N(r.off) !== N('سَدَّ')) throw new Error(JSON.stringify(r)); console.log('      v378-FIX: ' + JSON.stringify(r));
+  });
   // <<< v378-FIX-B
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
