@@ -23781,13 +23781,6 @@ every clip is the file its name says; no file lies there that the lists do not n
 **6 · Pictures** (`prototype/pictures/NAME-<10 hex>.webp`, entered by `tools/picture.py add`, at most 180 KB / 1600 px): fetched when a screen shows one; the worker keeps them in `qissa-pictures` (80 at most) over updates; not in the
 install, the packs or the entrance page's download; absent in the one-file reader and the APK, so the drawn cover stays behind the `<img>`.
 
-**7 · The covers below the first screen (`Cov375`, next to `Door369.cls`; hosted copy only).** The drawn covers sat in the code every visitor waits for and grew with every story. `pubsplit.py` keeps there each level's first four cards
-in the door's own order (level, then id), each level's first story that is not premium, and the collections' pictures (26 on 23 Dec); the others are one file, `data/c1-<h>.bin` (28 KB): 208.8 → 180.7 KB of core code (gzip 6, the same tree of 219 stories built both ways, after v376-FQH wrote the covers' paths shorter), and a new story below
-the first four costs that code only its one line in `COVERS369.st`. The file is asked for right after the first card, before the late code; at once if the visitor's own door needs it (`Cov375.named`: his last story, a shelf order he chose);
-out of the offline cache while the skeleton is up. Until it is in, a card has its class and place and the tile's ground colour; nothing moves. A refused file is asked for again after 4, 8 … 60 s and on the next visit; the reader is told nothing. `COVERS369.wait` is 1 until then: **read a cover through `Door369.cls`, never
-`COVERS369.pic`**. The one-file reader, the suite and the APK keep all covers in the code. `QISSA_COVERS=0` builds the old form for a comparison. `web_launch_test.js --only covers` runs these checks alone
-(`--only` also takes split, index, packs, stored, prev; it is for work in progress, never the proof of a release).
-
 **Traps.** (a) `data/…` names go into `qissa-data`, which the page prunes to its own build's list: nothing else may live there. (b) `sw.js`: everything not named by content is cached first and re-fetched in the background at every
 view, and dropped at each stamp. (c) A name `tools/code_split.json` does not know stays in the CORE and every visitor pays for it before the first card: after adding a class run `tools/split_measure.js` again. (d) A tally's finished text
 has a «%» in it: do not wait for one that has none.
