@@ -616,3 +616,15 @@ lists every divergence for the owner (`research/story-sources-proof-2026-12-22.j
 - `bughyat-al-idah-talkhis-src.txt` — ʿAbd al-Mutaʿāl al-Ṣaʿīdī (d. 1391), «بغية الإيضاح لتلخيص المفتاح في علوم البلاغة» (al-Qazwīnī's Talkhīṣ
   set out with his own al-Īḍāḥ), Maktabat al-Ādāb, 17th ed. 1426/2005, 4 vols (Shamela book 10281), /1 to /710 — whole (the last pages are
   indexes). For `talkhis-al-miftah` (read from the Ottoman-Turkish commentary file, its matn «restored» where the file gave only the Ottoman).
+
+### v376-FQH — short Ḥanafī passages for the shelf «الْفِقْه» (2026-12-23)
+
+One file per package, named `<slug>-src.txt`: the exact passage, copied letter for letter from the e-text (no page heading, no editor's note), with its
+Shamela and printed page. A misprint corrected in a package is named here and in the about note, never changed in the source file. Built from the cached
+Shamela pages, one request at a time. The survey behind the choice is `research/fiqh-sources-2026-12-23.md`.
+- `kitab-al-luqata-src.txt`, `kitab-al-mawat-src.txt`, `kitab-al-sawm-al-hilal-src.txt`, `kitab-al-qada-src.txt` — al-Qudūrī (d. 428), «المختصر», ed. ʿUwayḍa,
+  DKI 1418/1997 (Shamela book 124336), printed pp. 135–136, 140, 62, 225. Witnesses, read beside every word: al-Ḥaddādī (d. 800), «الجوهرة النيرة», 1322
+  (Shamela book 21596, its matn vowelled) and al-Maydānī (d. 1298), «اللباب» (Shamela book 21496).
+- `fiqh-al-khawkha-src.txt`, `fiqh-sittumiat-dinar-src.txt`, `fiqh-al-mal-al-madfun-src.txt` — al-Ṣaymarī (d. 436), «أخبار أبي حنيفة وأصحابه», ʿĀlam al-Kutub,
+  2nd ed. 1405/1985 (Shamela book 6651), printed pp. 31, 34, 39.
+- `fiqh-la-arju-al-janna-src.txt` — Ibn Nujaym (d. 970), «الأشباه والنظائر», DKI 1419/1999 (Shamela book 1666), printed p. 366.
