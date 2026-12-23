@@ -23800,7 +23800,7 @@ has a «%» in it: do not wait for one that has none.
   tool as well (the real v487: 1 of 7 updates, over 20 s); the start without an answer has been seen only WITH one attached to the workers: 3 of 4 starts while a worker waited, once on the real v487; without a tool
   0 of 7, of which ONE was the real v487 (and the only one offline), six the small bundle with the network on. A small number: it points to the tool, it does not prove it. Never make the test wait until no worker is waiting: that would hide it.
 - **A core name on the late list stops a story on the website only.** v377-ART's header scene read `Fx376`, still listed as late in `tools/code_split.json`: no story opened until the engines had run, and smoke is blind to
-  it. After new code in the door, the header or a story: run `web_launch_test.js --only split`, or `node tools/split_measure.js` again.
+  it. `chqOf` was listed too, in v487 as well: after a story was read the shelf did not come back. The split step now walks 27 stories (each level, family, access) with the late code refused, one of them to its end, and names the late name it met. After new code in the door, the header or a story: run `web_launch_test.js --only split`, or `node tools/split_measure.js` again.
 
 ## v376-STO — twenty-four short received stories: al-Adhkiyāʾ, Akhbār al-Ḥamqā, the books of proverbs (2026-12-23)
 
