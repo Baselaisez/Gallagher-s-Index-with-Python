@@ -78,8 +78,12 @@ def tashkeela_titles():
     return {norm_title(n): b["split"] for n, b in sp.items()}
 
 
-def tk_wall(title, tk):
-    """a Shamela title that names a Tashkeela book (the whole Tashkeela title inside it, or it inside the Tashkeela one when long)"""
+def tk_wall(title, tk, author="", death=None):
+    """a Shamela title that names a Tashkeela book (the whole Tashkeela title inside it, or it inside the Tashkeela one when long), or, whatever
+    the wording, the same WORK by its author and naming words (v377-ML: tk_works.py; three books had walked through under another wording)"""
+    import tk_works
+    w = tk_works.work(title, author, death)
+    if w: return tk[norm_title(w)]
     t = norm_title(title)
     for n, s in tk.items():
         if len(n) < 6: continue
@@ -144,7 +148,7 @@ def cmd_index(A):
         g = GENRE.get(x["category_id"])
         if g is None: c["category not taken (%s)" % x["category_name_ar"]] += 1; continue
         if x["shamela_id"] in WALL_IDS or WALL_TITLE.search(x["title_ar"] or ""): c["walled by id / title (the locked vowel set's Shamela prints, the Burda, the v372 iʿrāb books)"] += 1; continue
-        s = tk_wall(x["title_ar"], tk)
+        s = tk_wall(x["title_ar"], tk, x["main_author_name_ar"], d)
         if s: c["walled by title: a Tashkeela %s book" % s] += 1; continue
         if x["book_id"] not in by_id: c["no pages file"] += 1; continue
         p, size = by_id[x["book_id"]]

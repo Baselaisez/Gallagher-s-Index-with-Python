@@ -133,3 +133,29 @@ the share of words with every letter labelled is the same (97.2 % against 96.7 %
 
 Overall ours agrees a little less; on the genres both hold it is equal. Verse is the weakest (68.1 % of 69 words). Dev-side was part of the
 model's DEV set and is not tidied, so this is a rough comparison. A disagreement may also be the model's own fault.
+
+## A fault in this corpus's Tashkeela wall, found on 2026-12-23 (v377-ML)
+
+**What.** The wall compared titles as strings. Three of the 236 books are Tashkeela books under another wording, all on Tashkeela's training side:
+
+| Shamela book | as its card says | Tashkeela title | class before | words | pieces |
+|---|---|---|---|---|---|
+| 86 | شرح الخرشي على مختصر خليل - ومعه حاشية العدوي (d. 1101) | شرح مختصر خليل للخرشي | a | 250,022 | 20,657 |
+| 1446 | الأم للشافعي - ط الفكر (d. 204) | كتاب الأم للشافعي | c | 250,015 | 15,553 |
+| 5783 | الفتاوى الكبرى الفقهية، ابن حجر الهيتمي (d. 974) | الفتاوى الفقهية الكبرى | unknown | 32,907 | 1,978 |
+
+**How it was found.** Before a trial with the vowels of classes a and b, the class-a list was read: al-Kharshī, whose name is in Tashkeela's list. Then
+every book was matched by work: the author's year of death or name, and the words that name the work (`tools/ml/tk_works.py`, all 97 titles). The other 68
+books by authors of that list were read by title: they are other works. Over the 4,259 candidates the same match finds 37 titles; a few are
+other works by the same author (e.g. 1539, 3253, 4905), which only errs on the safe side; none of the 34 besides these three is in the corpus.
+
+**The classes now.** These three have no class: they are walled. Class a is 4 books, about 0.31 M words (was 5 and 0.56 M); `shamela373.tk_wall` asks
+`tk_works.py` too, so a new build leaves them out.
+
+**What of them was used, checked in the files.**
+- The letters-only set `bare_v373.jsonl.gz` (1,126,378 rows): 38,188 rows, 526,000 words are theirs. No row of the set carries any vowel mark.
+- From it: the silver of table L (the second table) read those letters and put our own teacher's vowels on them; round 3's transfer set holds
+  15,123 of its 450,000 rows (letters only). Round 2's student s6 took the first 150,000 rows: none is theirs. The first silver (24,000 runs) comes
+  from three other books.
+- No vowel of this corpus, of any class, was ever a label: the plug has been `ship: false` from its first day and is in no bundle.
+- The letters came from the Shamela dump, not from Tashkeela's files.
