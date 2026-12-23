@@ -57,7 +57,7 @@ EP = {}
 # ---------------------------------------------------------------------------------------------------------------- 1
 BIRD = ("الطَّائِرِ", "the bird", "kuş")
 EP["rihla-01-al-tair"] = dict(
- title={"ar": "ابْنُ بَطُّوطَةَ (١): الطَّائِرُ", "en": "Ibn Baṭṭūṭa 1: The Bird", "tr": "İbn Battûta 1: Kuş"},
+ title={"ar": "الرِّحْلَةُ (١): الطَّائِرُ", "en": "Ibn Baṭṭūṭa 1: The Bird", "tr": "İbn Battûta 1: Kuş"},
  sub={"ar": "تَرَكَ بَيْتَهُ كَالطَّائِرِ", "en": "He left his house as a bird leaves its nest", "tr": "Yuvasını bırakan kuş gibi evini bıraktı"},
  where=W2("1", "7", "5"), pic=(6, "a small bird flying up from its nest on a branch"),
  changed=("he tells it himself in the book, here it is told of him; the date, his age (22) and the prince of the day are left out; his wish is said aloud; the likeness of the birds that leave their nests is the book's.",
@@ -88,7 +88,7 @@ EP["rihla-01-al-tair"] = dict(
 # ---------------------------------------------------------------------------------------------------------------- 2
 PIL = ("الْحَاجِّ", "the pilgrim", "hacı")
 EP["rihla-02-al-salam"] = dict(
- title={"ar": "ابْنُ بَطُّوطَةَ (٢): السَّلَامُ", "en": "Ibn Baṭṭūṭa 2: The Greeting", "tr": "İbn Battûta 2: Selâm"},
+ title={"ar": "الرِّحْلَةُ (٢): السَّلَامُ", "en": "Ibn Baṭṭūṭa 2: The Greeting", "tr": "İbn Battûta 2: Selâm"},
  sub={"ar": "مَا سَلَّمَ عَلَيْهِ أَحَدٌ!", "en": "Nobody greeted him", "tr": "Kimse ona selâm vermedi"},
  where=W2("1", "9", "7"), pic=(2, "the gate of a white city by the sea, open, in evening light"),
  changed=("the names of those the people came out to meet, his fever on the road and the school he lodged in are left out; the pilgrim's words are ours — the book says only that he greeted him and kept him company with his talk until he entered the city.",
@@ -118,7 +118,7 @@ EP["rihla-02-al-salam"] = dict(
 # ---------------------------------------------------------------------------------------------------------------- 3
 CITY = ("الْمَدِينَةِ", "the city", "şehir")
 EP["rihla-03-al-ghanam"] = dict(
- title={"ar": "ابْنُ بَطُّوطَةَ (٣): الْغَنَمُ", "en": "Ibn Baṭṭūṭa 3: The Sheep", "tr": "İbn Battûta 3: Koyunlar"},
+ title={"ar": "الرِّحْلَةُ (٣): الْغَنَمُ", "en": "Ibn Baṭṭūṭa 3: The Sheep", "tr": "İbn Battûta 3: Koyunlar"},
  sub={"ar": "أَيْنَ كِلَابُ الْمَدِينَةِ؟", "en": "In one city the sheep walk about like dogs", "tr": "Bir şehirde koyunlar köpekler gibi dolaşır"},
  where=W2("1", "22", "21"), pic=(5, "three sheep walking alone in a lane between palm and banana trees"),
  changed=("the scholars who differ on the city's name, its governor's seal and its buffaloes are left out; the comparison with other cities only explains the saying; the book's saying has a first half too: «its wall is sweets».",
@@ -147,7 +147,7 @@ EP["rihla-03-al-ghanam"] = dict(
 # ---------------------------------------------------------------------------------------------------------------- 4
 BOY = ("الْوَلَدِ", "the boy", "çocuk"); MANW = ("صَاحِبِ الْوَقْفِ", "the man of the endowment", "vakfın görevlisi")
 EP["rihla-04-al-sahn"] = dict(
- title={"ar": "ابْنُ بَطُّوطَةَ (٤): الصَّحْنُ", "en": "Ibn Baṭṭūṭa 4: The Dish", "tr": "İbn Battûta 4: Tabak"},
+ title={"ar": "الرِّحْلَةُ (٤): الصَّحْنُ", "en": "Ibn Baṭṭūṭa 4: The Dish", "tr": "İbn Battûta 4: Tabak"},
  sub={"ar": "سَقَطَ الصَّحْنُ وَانْكَسَرَ!", "en": "A dish breaks in a street of Damascus", "tr": "Şam'da bir sokakta bir tabak kırılır"},
  where=W2("1", "79", "82"), pic=(3, "a blue and white dish in pieces on the stones of a lane"),
  changed=("the book calls the boy «a small mamlūk» (a young slave), we say «a boy» and «his master»; that he feared his master is what the book gives as the endowment's reason; the new dish he buys is ours — the book says he was given the price of a dish like it. The last line is the book's «فَكَانَ هَذَا الْوَقْفُ جَبْرًا لِلْقُلُوبِ», made shorter.",
@@ -177,7 +177,7 @@ EP["rihla-04-al-sahn"] = dict(
 # ---------------------------------------------------------------------------------------------------------------- 5
 SHK = ("الشَّيْخِ", "the shaykh", "şeyh"); POOR = ("الرَّجُلِ", "the man", "adam"); COMP = ("الْأَصْحَابِ", "the companions", "yoldaşlar")
 EP["rihla-05-al-dayf"] = dict(
- title={"ar": "ابْنُ بَطُّوطَةَ (٥): الضَّيْفُ", "en": "Ibn Baṭṭūṭa 5: The Guest", "tr": "İbn Battûta 5: Misafir"},
+ title={"ar": "الرِّحْلَةُ (٥): الضَّيْفُ", "en": "Ibn Baṭṭūṭa 5: The Guest", "tr": "İbn Battûta 5: Misafir"},
  sub={"ar": "ثَوْبُهُ قَدِيمٌ، وَبَيْتُهُ كَبِيرٌ", "en": "A man in an old robe invites him", "tr": "Eski elbiseli bir adam onu davet eder"},
  where=W2("1", "219–220", "241–242"), pic=(9, "a great room at night, many oil lamps, rugs and bowls of fruit"),
  changed=("the shaykh's name, the young men's dress and their song are left out; the man is an «akhī», a master of the leather workers, chosen by his companions; «about two hundred» is made «two hundred».",
@@ -209,7 +209,7 @@ EP["rihla-05-al-dayf"] = dict(
 # ---------------------------------------------------------------------------------------------------------------- 6
 DOG = ("الْكَلْبِ", "the dog", "köpek"); LAND = ("الْأَرْضِ", "the land", "toprak"); CART = ("الْعَرَبَةِ", "the sledge", "kızak"); ROAD = ("الطَّرِيقِ", "the road", "yol")
 EP["rihla-06-al-dalil"] = dict(
- title={"ar": "ابْنُ بَطُّوطَةَ (٦): الدَّلِيلُ", "en": "Ibn Baṭṭūṭa 6: The Guide", "tr": "İbn Battûta 6: Kılavuz"},
+ title={"ar": "الرِّحْلَةُ (٦): الدَّلِيلُ", "en": "Ibn Baṭṭūṭa 6: The Guide", "tr": "İbn Battûta 6: Kılavuz"},
  sub={"ar": "الْكَلْبُ يَعْرِفُ الطَّرِيقَ", "en": "The guide in the Land of Darkness is a dog", "tr": "Karanlıklar Ülkesi'nin kılavuzu bir köpektir"},
  where=W2("1", "262", "298"), pic=(4, "big dogs drawing a sledge over ice, one dog in front"),
  changed=("the book tells this as he heard it, and so do we; the forty days of the road, the dog's price and the silent trade in furs are left out; he gave the journey up because it costs much and brings little.",
@@ -240,7 +240,7 @@ EP["rihla-06-al-dalil"] = dict(
 # ---------------------------------------------------------------------------------------------------------------- 7
 FRI = ("أَصْحَابِهِ", "his companions", "yoldaşları"); BEARD = ("اللِّحْيَةِ", "the beard", "sakal"); PPL = ("النَّاسِ", "the people", "insanlar"); ICE = ("الْجَلِيدِ", "the ice", "buz")
 EP["rihla-07-al-jalid"] = dict(
- title={"ar": "ابْنُ بَطُّوطَةَ (٧): الْجَلِيدُ", "en": "Ibn Baṭṭūṭa 7: The Ice", "tr": "İbn Battûta 7: Buz"},
+ title={"ar": "الرِّحْلَةُ (٧): الْجَلِيدُ", "en": "Ibn Baṭṭūṭa 7: The Ice", "tr": "İbn Battûta 7: Buz"},
  sub={"ar": "لِحْيَةٌ مِنْ جَلِيدٍ!", "en": "A beard of ice", "tr": "Buzdan bir sakal"},
  where=W2("1", "275–276", "313–314"), pic=(8, "a frozen river and a cooking pot on a fire beside it"),
  changed=("the towns of the steppe and the names of his hosts are left out; he washed for prayer near the fire, here he only «washed his face»; two trousers and lined boots are left out, the three furs are kept; the frozen river is the Itil (Volga).",
@@ -269,7 +269,7 @@ EP["rihla-07-al-jalid"] = dict(
 # ---------------------------------------------------------------------------------------------------------------- 8
 SHIP = ("السَّفِينَةِ", "the ship", "gemi"); SAIL = ("الْبَحَّارِ", "the sailor", "gemici")
 EP["rihla-08-al-safina"] = dict(
- title={"ar": "ابْنُ بَطُّوطَةَ (٨): السَّفِينَةُ", "en": "Ibn Baṭṭūṭa 8: The Ship", "tr": "İbn Battûta 8: Gemi"},
+ title={"ar": "الرِّحْلَةُ (٨): السَّفِينَةُ", "en": "Ibn Baṭṭūṭa 8: The Ship", "tr": "İbn Battûta 8: Gemi"},
  sub={"ar": "بُسْتَانٌ فِي الْبَحْرِ", "en": "A garden on the sea", "tr": "Denizde bir bahçe"},
  where=W2("2", "438", "476"), pic=(6, "a great ship with woven sails and a wooden trough of green plants on its deck"),
  changed=("the names of the three kinds of ship, their sails, oars and soldiers are left out; «like a city», his wonder and the sailor who eats from his garden are ours; the thousand men, the rooms with keys, the children and the green things grown in wooden troughs are the book's.",
@@ -299,7 +299,7 @@ EP["rihla-08-al-safina"] = dict(
 # ---------------------------------------------------------------------------------------------------------------- 9
 MAN = ("الرَّجُلِ", "the man", "adam")
 EP["rihla-09-rajul-min-sabta"] = dict(
- title={"ar": "ابْنُ بَطُّوطَةَ (٩): الرَّجُلُ", "en": "Ibn Baṭṭūṭa 9: The Man", "tr": "İbn Battûta 9: Adam"},
+ title={"ar": "الرِّحْلَةُ (٩): الرَّجُلُ", "en": "Ibn Baṭṭūṭa 9: The Man", "tr": "İbn Battûta 9: Adam"},
  sub={"ar": "مِنْ أَيِّ الْبِلَادِ أَنْتَ؟", "en": "In China he meets a man from home", "tr": "Çin'de memleketinden bir adamla karşılaşır"},
  where=W2("2", "493–494", "531–532"), pic=(1, "a river boat under willows before the walls of a city in China"),
  changed=("the man's name (Qiwām al-Dīn), his rank and that they had met before in India are left out, and so is that he was announced as «al-Sabtī», the man of Sabta; the memory of Tunis in the last line is ours, from episode 2.",
@@ -330,7 +330,7 @@ EP["rihla-09-rajul-min-sabta"] = dict(
 # ---------------------------------------------------------------------------------------------------------------- 10
 BEAST = ("الْحَيَوَانِ", "the animal", "hayvan"); HORSES = ("خَيْلِ الْبَحْرِ", "the horses of the sea", "deniz atları")
 EP["rihla-10-khayl-al-bahr"] = dict(
- title={"ar": "ابْنُ بَطُّوطَةَ (١٠): الْخَيْلُ", "en": "Ibn Baṭṭūṭa 10: The Horses", "tr": "İbn Battûta 10: Atlar"},
+ title={"ar": "الرِّحْلَةُ (١٠): الْخَيْلُ", "en": "Ibn Baṭṭūṭa 10: The Horses", "tr": "İbn Battûta 10: Atlar"},
  sub={"ar": "خَيْلٌ فِي النَّهْرِ", "en": "Horses that live in the river — and the way home", "tr": "Nehirde yaşayan atlar — ve eve dönüş"},
  where=W2("2", "536–544", "574–582"), pic=(3, "a hippopotamus on a river bank in moonlight"),
  changed=("he was coming from Mālī, and the book takes the river there for the Nile; the sixteen beasts are one here, and his thought «elephants» is said to himself; between the river and Fās lie some months and pp. 575–581, left out; the writer is Ibn Juzayy. «Horses of the sea» are hippopotamuses.",
