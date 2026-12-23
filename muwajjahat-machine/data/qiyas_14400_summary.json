@@ -1,0 +1,166 @@
+{
+  "school": "shamsiyya_gelenbevi",
+  "total_syllogisms": 14400,
+  "total_productive": 2944,
+  "total_sterile": 11456,
+  "productivity_rate": 0.2044,
+  "by_figure": {
+    "1": {
+      "total": 3600,
+      "productive": 780,
+      "rate": 0.2167
+    },
+    "2": {
+      "total": 3600,
+      "productive": 400,
+      "rate": 0.1111
+    },
+    "3": {
+      "total": 3600,
+      "productive": 1170,
+      "rate": 0.325
+    },
+    "4": {
+      "total": 3600,
+      "productive": 594,
+      "rate": 0.165
+    }
+  },
+  "by_mood": {
+    "F1:AA": {
+      "total": 225,
+      "productive": 195
+    },
+    "F1:AE": {
+      "total": 225,
+      "productive": 195
+    },
+    "F1:IA": {
+      "total": 225,
+      "productive": 195
+    },
+    "F1:IE": {
+      "total": 225,
+      "productive": 195
+    },
+    "F2:AE": {
+      "total": 225,
+      "productive": 100
+    },
+    "F2:EA": {
+      "total": 225,
+      "productive": 100
+    },
+    "F2:IE": {
+      "total": 225,
+      "productive": 100
+    },
+    "F2:OA": {
+      "total": 225,
+      "productive": 100
+    },
+    "F3:AA": {
+      "total": 225,
+      "productive": 195
+    },
+    "F3:AE": {
+      "total": 225,
+      "productive": 195
+    },
+    "F3:AI": {
+      "total": 225,
+      "productive": 195
+    },
+    "F3:AO": {
+      "total": 225,
+      "productive": 195
+    },
+    "F3:IA": {
+      "total": 225,
+      "productive": 195
+    },
+    "F3:IE": {
+      "total": 225,
+      "productive": 195
+    },
+    "F4:AA": {
+      "total": 225,
+      "productive": 169
+    },
+    "F4:AE": {
+      "total": 225,
+      "productive": 78
+    },
+    "F4:AI": {
+      "total": 225,
+      "productive": 169
+    },
+    "F4:AO": {
+      "total": 225,
+      "productive": 26
+    },
+    "F4:EA": {
+      "total": 225,
+      "productive": 50
+    },
+    "F4:EI": {
+      "total": 225,
+      "productive": 12
+    },
+    "F4:IE": {
+      "total": 225,
+      "productive": 78
+    },
+    "F4:OA": {
+      "total": 225,
+      "productive": 12
+    }
+  },
+  "by_proof_method": {
+    "direct": 780,
+    "sterile": 11456,
+    "aks_kubra": 182,
+    "khulf": 194,
+    "aks_sughra_wa_tartib": 50,
+    "aks_sughra": 792,
+    "aks_tartib": 569,
+    "iftirad": 221,
+    "aks_muqaddimatayn": 156
+  },
+  "by_fallacy_code": {
+    "SALB_SUGHRA": 3600,
+    "JUZIYYAT_KUBRA": 1800,
+    "ITTIFAQ_KAYF": 1800,
+    "SALIBATAYN_OR_INVALID_F4": 1800,
+    "ADAM_INIKAS_SALIBA_F4": 650,
+    "ADAM_DAWAM_AW_INIKAS": 468,
+    "JUZIYYATAYN": 450,
+    "ADAM_FILIYYAT_F4": 448,
+    "ADAM_FILIYYAT_SUGHRA": 300,
+    "F4_MOOD8_COND": 66,
+    "MUMKINA_RESTRICTION_F2": 32,
+    "F4_MOOD3_COND": 28,
+    "F4_MOOD6_COND": 14
+  },
+  "by_conclusion_modality": {
+    "mutlaqa_amma": 660,
+    "daima_mutlaqa": 452,
+    "wujudiyya_la_daima": 268,
+    "hiniyya_mutlaqa": 196,
+    "mumkina_amma": 146,
+    "daruriyya_mutlaqa": 142,
+    "waqtiyya_mutlaqa": 138,
+    "muntashira_mutlaqa": 138,
+    "waqtiyya": 138,
+    "muntashira": 138,
+    "wujudiyya_la_daruriyya": 130,
+    "mumkina_khassa": 130,
+    "hiniyya_la_daima": 108,
+    "urfiyya_amma": 104,
+    "urfiyya_khassa": 32,
+    "mashruta_amma": 8,
+    "mashruta_khassa": 8,
+    "urfiyya_la_daima_fil_bad": 8
+  },
+  "dataset_path": "data/qiyas_14400_dataset.csv"
+}

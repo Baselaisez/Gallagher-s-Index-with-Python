@@ -1,0 +1,233 @@
+{
+  "total_per_school": 14400,
+  "schools": {
+    "shamsiyya_gelenbevi": {
+      "total_productive": 2944,
+      "rate": 0.2044,
+      "by_figure": {
+        "1": 780,
+        "2": 400,
+        "3": 1170,
+        "4": 594
+      }
+    },
+    "qudama": {
+      "total_productive": 2894,
+      "rate": 0.201,
+      "by_figure": {
+        "1": 780,
+        "2": 400,
+        "3": 1170,
+        "4": 544
+      }
+    },
+    "farabi_imkan": {
+      "total_productive": 3244,
+      "rate": 0.2253,
+      "by_figure": {
+        "1": 900,
+        "2": 400,
+        "3": 1350,
+        "4": 594
+      }
+    }
+  },
+  "shamsiyya_vs_qudama_diff_count": 50,
+  "shamsiyya_vs_qudama_samples": [
+    {
+      "figure": 4,
+      "mood": "AO",
+      "minor_mod": "daruriyya_mutlaqa",
+      "major_mod": "mashruta_khassa",
+      "shamsiyya_gelenbevi": "O(S, P) [hiniyya_la_daima]",
+      "qudama": "STERILE"
+    },
+    {
+      "figure": 4,
+      "mood": "AO",
+      "minor_mod": "daruriyya_mutlaqa",
+      "major_mod": "urfiyya_khassa",
+      "shamsiyya_gelenbevi": "O(S, P) [hiniyya_la_daima]",
+      "qudama": "STERILE"
+    },
+    {
+      "figure": 4,
+      "mood": "AO",
+      "minor_mod": "daima_mutlaqa",
+      "major_mod": "mashruta_khassa",
+      "shamsiyya_gelenbevi": "O(S, P) [hiniyya_la_daima]",
+      "qudama": "STERILE"
+    },
+    {
+      "figure": 4,
+      "mood": "AO",
+      "minor_mod": "daima_mutlaqa",
+      "major_mod": "urfiyya_khassa",
+      "shamsiyya_gelenbevi": "O(S, P) [hiniyya_la_daima]",
+      "qudama": "STERILE"
+    },
+    {
+      "figure": 4,
+      "mood": "AO",
+      "minor_mod": "mashruta_amma",
+      "major_mod": "mashruta_khassa",
+      "shamsiyya_gelenbevi": "O(S, P) [hiniyya_la_daima]",
+      "qudama": "STERILE"
+    },
+    {
+      "figure": 4,
+      "mood": "AO",
+      "minor_mod": "mashruta_amma",
+      "major_mod": "urfiyya_khassa",
+      "shamsiyya_gelenbevi": "O(S, P) [hiniyya_la_daima]",
+      "qudama": "STERILE"
+    },
+    {
+      "figure": 4,
+      "mood": "AO",
+      "minor_mod": "urfiyya_amma",
+      "major_mod": "mashruta_khassa",
+      "shamsiyya_gelenbevi": "O(S, P) [hiniyya_la_daima]",
+      "qudama": "STERILE"
+    },
+    {
+      "figure": 4,
+      "mood": "AO",
+      "minor_mod": "urfiyya_amma",
+      "major_mod": "urfiyya_khassa",
+      "shamsiyya_gelenbevi": "O(S, P) [hiniyya_la_daima]",
+      "qudama": "STERILE"
+    },
+    {
+      "figure": 4,
+      "mood": "AO",
+      "minor_mod": "waqtiyya_mutlaqa",
+      "major_mod": "mashruta_khassa",
+      "shamsiyya_gelenbevi": "O(S, P) [wujudiyya_la_daima]",
+      "qudama": "STERILE"
+    },
+    {
+      "figure": 4,
+      "mood": "AO",
+      "minor_mod": "waqtiyya_mutlaqa",
+      "major_mod": "urfiyya_khassa",
+      "shamsiyya_gelenbevi": "O(S, P) [wujudiyya_la_daima]",
+      "qudama": "STERILE"
+    },
+    {
+      "figure": 4,
+      "mood": "AO",
+      "minor_mod": "muntashira_mutlaqa",
+      "major_mod": "mashruta_khassa",
+      "shamsiyya_gelenbevi": "O(S, P) [wujudiyya_la_daima]",
+      "qudama": "STERILE"
+    },
+    {
+      "figure": 4,
+      "mood": "AO",
+      "minor_mod": "muntashira_mutlaqa",
+      "major_mod": "urfiyya_khassa",
+      "shamsiyya_gelenbevi": "O(S, P) [wujudiyya_la_daima]",
+      "qudama": "STERILE"
+    }
+  ],
+  "farabi_vs_shamsiyya_diff_count": 300,
+  "farabi_vs_shamsiyya_samples": [
+    {
+      "figure": 1,
+      "mood": "AA",
+      "minor_mod": "mumkina_amma",
+      "major_mod": "daruriyya_mutlaqa",
+      "farabi_imkan": "A(S, P) [daruriyya_mutlaqa]",
+      "shamsiyya_gelenbevi": "STERILE"
+    },
+    {
+      "figure": 1,
+      "mood": "AA",
+      "minor_mod": "mumkina_amma",
+      "major_mod": "daima_mutlaqa",
+      "farabi_imkan": "A(S, P) [daima_mutlaqa]",
+      "shamsiyya_gelenbevi": "STERILE"
+    },
+    {
+      "figure": 1,
+      "mood": "AA",
+      "minor_mod": "mumkina_amma",
+      "major_mod": "mashruta_amma",
+      "farabi_imkan": "A(S, P) [mumkina_amma]",
+      "shamsiyya_gelenbevi": "STERILE"
+    },
+    {
+      "figure": 1,
+      "mood": "AA",
+      "minor_mod": "mumkina_amma",
+      "major_mod": "urfiyya_amma",
+      "farabi_imkan": "A(S, P) [mumkina_amma]",
+      "shamsiyya_gelenbevi": "STERILE"
+    },
+    {
+      "figure": 1,
+      "mood": "AA",
+      "minor_mod": "mumkina_amma",
+      "major_mod": "waqtiyya_mutlaqa",
+      "farabi_imkan": "A(S, P) [waqtiyya_mutlaqa]",
+      "shamsiyya_gelenbevi": "STERILE"
+    },
+    {
+      "figure": 1,
+      "mood": "AA",
+      "minor_mod": "mumkina_amma",
+      "major_mod": "muntashira_mutlaqa",
+      "farabi_imkan": "A(S, P) [muntashira_mutlaqa]",
+      "shamsiyya_gelenbevi": "STERILE"
+    },
+    {
+      "figure": 1,
+      "mood": "AA",
+      "minor_mod": "mumkina_amma",
+      "major_mod": "mutlaqa_amma",
+      "farabi_imkan": "A(S, P) [mutlaqa_amma]",
+      "shamsiyya_gelenbevi": "STERILE"
+    },
+    {
+      "figure": 1,
+      "mood": "AA",
+      "minor_mod": "mumkina_amma",
+      "major_mod": "mumkina_amma",
+      "farabi_imkan": "A(S, P) [mumkina_amma]",
+      "shamsiyya_gelenbevi": "STERILE"
+    },
+    {
+      "figure": 1,
+      "mood": "AA",
+      "minor_mod": "mumkina_amma",
+      "major_mod": "mashruta_khassa",
+      "farabi_imkan": "A(S, P) [mumkina_amma]",
+      "shamsiyya_gelenbevi": "STERILE"
+    },
+    {
+      "figure": 1,
+      "mood": "AA",
+      "minor_mod": "mumkina_amma",
+      "major_mod": "urfiyya_khassa",
+      "farabi_imkan": "A(S, P) [mumkina_amma]",
+      "shamsiyya_gelenbevi": "STERILE"
+    },
+    {
+      "figure": 1,
+      "mood": "AA",
+      "minor_mod": "mumkina_amma",
+      "major_mod": "wujudiyya_la_daruriyya",
+      "farabi_imkan": "A(S, P) [wujudiyya_la_daruriyya]",
+      "shamsiyya_gelenbevi": "STERILE"
+    },
+    {
+      "figure": 1,
+      "mood": "AA",
+      "minor_mod": "mumkina_amma",
+      "major_mod": "wujudiyya_la_daima",
+      "farabi_imkan": "A(S, P) [wujudiyya_la_daima]",
+      "shamsiyya_gelenbevi": "STERILE"
+    }
+  ]
+}
