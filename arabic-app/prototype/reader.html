@@ -46919,6 +46919,7 @@ class WujuhEngine {
     return { rows, items };
   }
   // what the author called this word — a list of acceptable faces, or null when the page's iʿrāb says something that is not a face (لفظ محكي, a jarr letter)
+  static old378 = false;   // (v378-FIX) true: the audit reads the two lines below as it did before
   static authored(key, irabAr, opt){
     let s = String(irabAr || "").normalize("NFC").replace(/[ً-ٰ]/g, "");
     if (!s) return null;
@@ -46967,6 +46968,7 @@ class WujuhEngine {
         if (has(/حين|ظرف|شرط/)) return ["hiniyya"];
         return null;
       case "la":
+        if (!this.old378 && has(/نافية للجنس/)) return ["jins"];   /* (v378-FIX) «لَا نَافِيَةٌ لِلْجِنْسِ … وَالْجُمْلَةُ جَوَابُ الشَّرْطِ»: the answer is the clause, and «لَا» is not the one of answer */
         if (has(/جواب/)) return ["jawab"];
         if (opt && opt.alone && has(/نافية/)) return ["nafiya", "jawab"];
         if (has(/ناهية|نهي|جازمة/)) return ["nahiya"];
@@ -47047,7 +47049,7 @@ class WujuhEngine {
         return null;
       case "hatta":
         if (has(/عطف/)) return ["atf"];
-        if (has(/منصوب|ناصب|أن مضمرة|تنصب|ينصب/)) return ["nasb"];
+        if (has(/منصوب|ناصب|أن مضمرة|تنصب|ينصب/) || !this.old378 && /«أن»\s*(ال)?مضمرة/.test(s)) return ["nasb"];   /* (v378-FIX) the lines that quote it, «أَنْ» مُضْمَرَةٌ and «أَنْ» الْمُضْمَرَةِ, name the same face */
         if (has(/جر/)) return ["jarr"];
         if (has(/ابتداء|ابتدائية|استئناف|تستأنف/)) return ["ibtida"];
         return null;

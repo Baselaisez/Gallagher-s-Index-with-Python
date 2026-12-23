@@ -27808,6 +27808,11 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     const py = JSON.parse(require('child_process').execFileSync('python3', ['-c', 'import json; from pathlib import Path; from qissa_core.core_grammar.sarf.bab import ShelfIndex; print(json.dumps([v.lex for v in ShelfIndex.from_content(Path("content"))]))'], { cwd: path.join(__dirname, '..'), encoding: 'utf8', maxBuffer: 1 << 24 }));
     if (J(py) !== J(r.lex)) throw new Error('the twin: ' + py.length + ' against ' + r.n + ', first at ' + py.findIndex((x, i) => x !== r.lex[i])); console.log('      v378-FIX: ' + r.moved + ' of ' + r.n + ' entries change places · twin 0 differences');
   });
+  await check('v378-FIX — the audit of the twenty words reads two wordings of the lines it had missed: «حَرْفُ غَايَةٍ وَجَرٍّ … «أَنْ» مُضْمَرَةٌ» names the face with the hidden «أَنْ», and «لَا نَافِيَةٌ لِلْجِنْسِ … وَالْجُمْلَةُ جَوَابُ الشَّرْطِ» the «لَا» that denies the kind; a plain jārr and a «لَا» of answer stay what they are', async () => {
+    const r = await page.evaluate(() => { const A = (k, t) => (WujuhEngine.authored(k, t) || []).join(), T = [['hatta', 'حَرْفُ غَايَةٍ وَجَرٍّ مَبْنِيٌّ عَلَى السُّكُونِ، وَ«أَنْ» مُضْمَرَةٌ بَعْدَهُ'], ['hatta', 'حَرْفُ غَايَةٍ وَجَرٍّ، وَالْمَصْدَرُ الْمُؤَوَّلُ مِنْ «أَنْ» الْمُضْمَرَةِ وَالْفِعْلِ'], ['la', 'الْفَاءُ رَابِطَةٌ لِجَوَابِ الشَّرْطِ، وَلَا نَافِيَةٌ لِلْجِنْسِ تَعْمَلُ عَمَلَ «إِنَّ» — وَالْجُمْلَةُ الِاسْمِيَّةُ جَوَابُ الشَّرْطِ'], ['hatta', 'حَرْفُ غَايَةٍ وَجَرٍّ مَبْنِيٌّ عَلَى السُّكُونِ'], ['la', 'حَرْفُ جَوَابٍ وَنَفْيٍ']];
+      const on = T.map(x => A(...x)); let off; try { WujuhEngine.old378 = true; off = T.map(x => A(...x)); } finally { WujuhEngine.old378 = false; } return { on, off }; });
+    if (r.on.join(' ') !== 'nasb nasb jins jarr jawab' || r.off.join(' ') !== 'jarr jarr jawab jarr jawab') throw new Error(JSON.stringify(r));
+  });
   // <<< v378-FIX-B
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
