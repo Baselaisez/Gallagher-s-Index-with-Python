@@ -21718,6 +21718,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
   await check('v376-STO — twenty-four new received stories: nine tales of al-Adhkiyāʾ, four of Akhbār al-Ḥamqā and eleven proverb tales (al-Maydānī, Abū ʿUbayd, al-Bakrī, al-ʿAskarī), each ONE whole span in the book\'s own letters (every correction listed, made against a named witness), the owner\'s four spelling rules in every word (no dagger alif, the connecting alif bare, no sukūn on a long vowel or a sun lām, fatḥatān before its alif), every token with a three-language iʿrāb line, no shared key re-coined; each proverb in the index with the line on when it is said', async () => {
     const fs = require('fs'), path = require('path'), J = JSON.stringify, ROOT = path.join(__dirname, '..');
     // [chapters, sentences, tokens, level, shelf] — the level is the measured index's (scratch level.py, the figures in CLAUDE.md «v376-STO»)
+    const NO_Q = new Set(['adhkiya-al-sabi-wa-al-taam']);   // the one tale that leaves no question of its own to the scholar
     const IDS = {
       'adhkiya-al-hidaa-wa-al-samaka': [1, 6, 38, 3, 'akhbar'],
       'adhkiya-al-asad-al-marid': [1, 13, 97, 3, 'akhbar'],
@@ -21751,7 +21752,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (J(D6.slugs.slice().sort()) !== J(Object.keys(IDS).sort())) bad.push('research/stories376.json names other packages than this check pins');
     const r = await page.evaluate(ids => {
       const out = {}; for (const id of ids) { const st = STORIES.find(s => s.id === id); if (!st) { out[id] = null; continue; } const S = st.chapters.flatMap(c => c.sentences);
-        out[id] = { shelf: sourceOf(st), n: [st.chapters.length, S.length, S.reduce((a, s) => a + s.tokens.length, 0)], level: st.level, words: S.flatMap(s => s.tokens.map(t => (t.s || t.surface).full)) }; }
+        out[id] = { shelf: sourceOf(st), n: [st.chapters.length, S.length, S.reduce((a, s) => a + s.tokens.length, 0)], level: st.level, words: S.flatMap(s => s.tokens.map(t => (t.s || t.surface).full)), verbs: [...new Set(S.flatMap(s => s.tokens.filter(t => t.pos === 'verb').map(t => (t.s || t.surface).full)))] }; }
       return { out, shelved: STORIES.map(s => s.id), add: ((typeof AMTHAL !== 'undefined' && AMTHAL) || {}).additions || [], recs: Object.fromEntries((AMTHAL.records || []).map(x => [x.n, x.mathal_ar])) };
     }, Object.keys(IDS));
     for (const id of r.shelved) if (/^(?:adhkiya|hamqa)-/.test(id) && !(id in IDS)) bad.push(id + ' is shelved but not pinned by this check');
@@ -21772,9 +21773,9 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       if (src.length !== ours.length) bad.push(id + ': ' + ours.length + ' words, the span has ' + src.length);
       else src.forEach((w, k) => { if (w === ours[k]) return; const i = left.findIndex(([x, y]) => fold(x) === w && fold(y) === ours[k]); if (i < 0) bad.push(id + ': «' + ours[k] + '» for the span\'s «' + w + '»'); else { if (!(a.en || '').includes('«' + left[i][0] + '»') || !(a.tr || '').includes('«' + left[i][0] + '»')) bad.push(id + ': the correction «' + left[i][0] + '» is not in the note'); left.splice(i, 1); cors++; } });
       if (left.length) bad.push(id + ': a listed correction does not occur: ' + J(left));
-      if (/\bORIGINAL\b/.test(a.en || '') || a.reviewStatus !== 'pending-scholarly-review' || !/LEFT FOR THE SCHOLAR/.test(a.en || '') || !/HOCAYA BIRAKILANLAR/.test(a.tr || '') || !/Shamela p{1,2}\. \d/.test(a.en || '')) bad.push(id + ': the about note (received, page, hoca list, pending)');
+      if (/\bORIGINAL\b/.test(a.en || '') || a.reviewStatus !== 'pending-scholarly-review' || (!NO_Q.has(id) && (!/LEFT FOR THE SCHOLAR/.test(a.en || '') || !/HOCAYA BIRAKILANLAR/.test(a.tr || ''))) || !/Shamela p{1,2}\. \d/.test(a.en || '')) bad.push(id + ': the about note (received, page, hoca list, pending)');
       if (want[4] === 'amthal' && (!/WHEN IT IS SAID/.test(a.en || '') || !/NE ZAMAN SÖYLENİR/.test(a.tr || ''))) bad.push(id + ': when the proverb is said');
-      for (const w of p.words) { const e = spell(w); if (e.length) bad.push(id + ': «' + w + '» — ' + e.join(', ')); }
+      const VRB = new Set(p.verbs); for (const w of p.words) { const e = spell(w).filter(x => !(x === 'sukūn on a sun lām' && VRB.has(w))); /* الْتَقَطَ, الْتَفَتَ: a verb's own lām, not the article's */ if (e.length) bad.push(id + ': «' + w + '» — ' + e.join(', ')); }
       for (const f of fs.readdirSync(path.join(ROOT, 'content/samples', id, 'chapters'))) for (const s of JSON.parse(fs.readFileSync(path.join(ROOT, 'content/samples', id, 'chapters', f), 'utf8')).sentences) {
         if (!s.translation || !s.translation.en || !s.translation.tr) bad.push(id + ':' + s.id + ' translation'); for (const t of s.tokens) if (!['ar', 'en', 'tr'].every(l => String((t.irab || {})[l] || '').trim().length > 3)) bad.push(id + ':' + s.id + ' «' + t.surface.full + '» iʿrāb'); }
       for (const [k, e] of Object.entries(JSON.parse(fs.readFileSync(path.join(ROOT, 'content/samples', id, 'glossary.json'), 'utf8')).entries)) { const old = (G[k] || []).concat(mine[k] || []); if (!G[k]) added.add(k); if (old.length && !old.some(o => lem(o) === lem(e))) bad.push(id + ': key ' + k + ' re-coined (' + lem(e) + ' ≠ ' + lem(old[0]) + ')'); (mine[k] = mine[k] || []).push(e); }
