@@ -28061,6 +28061,20 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (!r.n || r.n !== r.m || r.bad || r.on > r.off * 1.15) throw new Error(JSON.stringify(r)); console.log('      v378-FIX: ' + r.n + ' keys, 0 differ; ' + r.on.toFixed(0) + ' ms against ' + r.off.toFixed(0) + ' ms');
   });
   // <<< v378-FIX-B
+  // >>> v380-ID
+  await check('v380-ID meaning — on the word sheet of a story of levels 1–2 the meaning stands alone in the large line and the closing bracket that names its grammar stands under it («baba» · «esmâ-i hamseden»), in both languages, on the first sheet and on the full one; the two lines are the stored text again; a bracket without a term stays («to look (at)»); from level 3 on nothing changes', async () => {
+    const r = await page.evaluate(() => { const L0 = state.uiLang, out = { bad: [], moved: 0, seen: 0, heads: [] }, G = Gloss380, join = ([m, ...t]) => m + t.map(x => ' (' + x + ')').join('');
+      try { for (const st of STORIES) if (st.level <= 2) for (const e of Object.values(st.glossary)) for (const l of ['tr', 'en']) { const g = (e.gloss || {})[l]; if (!g) continue; const a = G.split(g), x = /\(([^()]*)\)$/.exec(a[0]); out.seen++; if (a.length > 1) out.moved++; if (join(a) !== g || !a[0].trim() || (x && G.TERM.test(x[1]) && /\p{L}/u.test(a[0].slice(0, x.index)))) out.bad.push(g); }
+        const head = () => [...sheetInner.querySelectorAll('.w-head .w-g1, .w-head .w-gr380')].map(x => x.textContent), at = (st, lex) => { for (const ch of st.chapters) for (const sen of ch.sentences) { const ti = sen.tokens.findIndex(t => t.lex === lex); if (ti >= 0) return [sen, ti]; } };
+        const find = (lv, re) => { for (const st of STORIES) if (lv(st.level)) for (const [k, e] of Object.entries(st.glossary)) if (re.test((e.gloss || {}).tr || '') && at(st, k)) return [st, k]; };
+        for (const [lv, re] of [[l => l <= 2, /^baba \(esmâ-i hamseden\)$/], [l => l > 2, /^baba \(esmâ-i hamseden\)$/]]) { const [st, k] = find(lv, re), [sen, ti] = at(st, k); openStory(st); for (const l of ['tr', 'en']) { state.uiLang = l; openWord(sen.tokens[ti], null, 'word', { sen, ti }); out.heads.push(head()); } if (st.level <= 2) out.small = parseFloat(getComputedStyle(sheetInner.querySelector('.w-gr380')).fontSize) < parseFloat(getComputedStyle(sheetInner.querySelector('.w-g1')).fontSize);
+          if (st.level <= 2) { flushStoryRender(); const f = SENTENCE_FLAT.find(x => x.sen === sen), el = f && f.sec.querySelector(`.word[data-ti="${ti}"]`); if (el) { state.uiLang = 'tr'; const m = Late374.marks.length; Late374.quick(el); out.quick = [head(), !!sheetInner.querySelector('.qw374')]; Late374.want = null; Late374.marks.length = m; } } }
+        out.at = G.split('to look (at)');
+      } finally { state.uiLang = L0; closeSheet(); renderLibrary(); } return out; });
+    const J = JSON.stringify; if (r.bad.length || r.moved < 3000 || r.at.length !== 1) throw new Error(J([r.moved, r.seen, r.at, r.bad.slice(0, 6)]));
+    if (J(r.heads) !== J([['baba', 'esmâ-i hamseden'], ['father', 'one of the five nouns'], ['baba (esmâ-i hamseden)'], ['father (one of the five nouns)']]) || !r.small) throw new Error('the heads: ' + J([r.heads, r.small])); if (J(r.quick) !== J([['baba', 'esmâ-i hamseden'], true])) throw new Error('the first sheet: ' + J(r.quick)); console.log('      v380-ID: ' + r.moved + ' of ' + r.seen + ' glosses of levels 1–2 in two lines');
+  });
+  // <<< v380-ID
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
   });

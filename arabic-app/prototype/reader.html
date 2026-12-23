@@ -6280,7 +6280,7 @@ const Late374 = {
     if (this.ran) markRead(sen, ch); else this.marks.push({ id: CUR.id, sen, ch, key: progKey(sen, ch, CUR) });
     if (activeWordEl) activeWordEl.classList.remove("active"); activeWordEl = el; el.classList.add("active");
     sheetInner.innerHTML = `<header class="ws-head qw374"><div class="ws-top">${en.pos ? `<span class="chip ws-pos">${posLabel(en.pos)}</span>` : ""}</div>
-      <div class="ws-main"><div class="w-head ws-gl"><div class="w-gl"><p class="gloss w-g1">${en.gloss[g1] || en.gloss[g2] || ""}</p><p class="gloss w-g2"><small>${g2.toUpperCase()}</small>${en.gloss[g2] || ""}</p>
+      <div class="ws-main"><div class="w-head ws-gl"><div class="w-gl">${Gloss380.html(en.gloss[g1] || en.gloss[g2])}<p class="gloss w-g2"><small>${g2.toUpperCase()}</small>${en.gloss[g2] || ""}</p>
         ${en.lemma && en.lemma !== tok.s.full ? `<p class="ws-dict">${U.wsDict340} <span lang="ar">${en.lemma}</span></p>` : ""}</div></div><p class="lemma ws-ar" lang="ar">${tok.s.full}</p></div></header>
       ${pe ? `<div class="phrase-banner"><div class="pb-ar" lang="ar">${phraseText(sen, ph)}</div><div class="pb-gloss">${T(pe.gloss)}</div></div>` : ""}
       <div class="facts">${en.form ? chip(U.formChip + " " + en.form) : ""}${en.root ? chip(U.rootChip + " " + arSpan(en.root)) : ""}${en.plural ? chip(U.pluralChip + " " + arSpan(en.plural)) : ""}${en.level > 0 ? chip(U.level + " " + en.level, "level") : ""}</div>
@@ -9311,6 +9311,35 @@ function shortGloss(g){
   let t = String(g).split(/[;(]/)[0].split(",")[0].trim();
   return t.length > 22 ? t.slice(0, 21) + "…" : t;
 }
+
+/* (v380-ID) MEANING FIRST. A glossary entry often ends in a bracket that names the word's grammar («baba (esmâ-i hamseden)», «to save (Form IV, defective)»).
+   On the word sheet of a story of levels 1–2 the meaning stands alone in the large line and that bracket stands under it, small. Display only: the
+   stored text is untouched, and the large line plus its brackets is the stored text again. TERM is a fixed list, read once against every closing bracket of the
+   shelf's level 1–2 entries; a bracket without a term is part of the meaning («getirmek (bâ ile)», «to look (at)») and stays where it is.
+   In the CORE: Late374.quick() draws the first sheet before the late code is in. */
+const Gloss380 = {
+  TERM: new RegExp("(?:^|[^\\p{L}])(?:" + [
+    // Turkish
+    "ism-i|cins ismi|nisbet ismi|ismini nasb|soru ismi|sıfat(?:$|-ı müş|ı$)|mübalağa|mas[dt]ar|esmâ-i|beş isimden|gayr-[iı] mun|mebnî|ma[kn]sûr|mank[ûu]s|menkūs|ecvef|nâkıs|misâl(?: fiil|[;:])|muzâaf|muzaaf|mehmûz|lâzım$|mütead|mutâvaat|rubâî|meçhul",
+    "[IVX]+\\. bâb|bâbı|bâbından|beşinci bâb|(?:if|tef|istif|infi|ifti)'?i?[âî]l(?:in)?(?:$|[ ,;:])|tefa''ul|m[üu]f[âa]'?ale|fa''âl|fa'[îû]l|fe'âl|fu'[âl]|faîl|ef'al vezni|vezni?nde",
+    "munfasıl|muttasıl|bitişik|zamir|tesniye|müennes|müzekker|eril|dişil|diş\\.|tekil|çoğul|çoğ\\.|ç\\.|cem[i'-]|ma'dûd|izafet|izâfet|muzâf",
+    "zarf|mef'ûl|hâl$|daima hâl|nid[âa](?:$|[ ;])|münâdâ|istifh[âa]m|nef[iy]|nâfiye|nehiy|cezm|câzim|nasb|nasıb|amel et|amel eder|cer harfi|harfi$|atfı|âtıfa|şart|vaslî$|te'?kî?d|tertîb|terecci|temennî|tafsîl(?:$|;)|tafsil harfi|cevap (?:fa|ve|harf)|istisnâ|müzahlaka|lâm-ı|emir lâmı|imtinâ|arz$|zecir|fâ$|enne$|tenvin|sîgası",
+    "mâzî|mazi|muzâri|emri(?= [ء-ي])|burada emir|(?:yakın|uzak) gelecek|kâne'nin|inne'nin|innenin|mevsûl|iş[âa]ret|özel isim|alem|idhâ|kız ?kardeş|kalp fiil|mukarebe|kalıp|teşbih kâf",
+    // English
+    "ism (?:f|m|t|ala)|ism$|ma[sṣ]dar|elative|participle|intensive|sighat|[sṣ]ifa|adjective|diptote|m[aā]bni|built on|man?q[suūṣ]+[rṣs]|naqi[sṣ]|hollow|doubled|geminate|defective|assimilated|mithal|hamza|intransitive|transitive|quadriliteral|causative|passive|broken|nisba",
+    "forms? [IVX]+|b[aā]b |fifth bab|faʿʿāl|five[- ]noun|five nouns",
+    "attached|detached|pronoun|dual|masc|fem(?:inine|\\.)|f\\. pl|m\\. sing|plural|collective|pl\\.|sg\\.|declin|annex|idafa|counted noun",
+    "adverb|zarf|[hḥ][aā]l(?:$|:)|vocative|interrogative|negat(?!ion)|jazm|jussive|subjunctive|na[sṣ]b|jarr(?:$|[ ,;])|govern|prohibition|demonstrative|relative|conditional|concessive|condition|shart|taw?kid|emphasis;|tafdil|object|particle|lam |connective|exception|la of|the k[āa]f of|idha of|detailing|mudaf|denies|simple neg|of trades?$|the unit of|restraining m|heavy anna|unreal|fa$|a verb of (?:the|near)|a sister of|inna's|amr |lightened|imperative|compensation",
+    "past (?:verb|time)|m[aā][dḍ][iī]|mu[dḍ][aā]ri|(?:near|far) future|conjugat|the emphatic|noun of place|(?:proper|foreign) name|فَع",
+  ].join("|") + ")", "iu"),
+  // [the meaning, …the grammar brackets after it, as they stand]
+  split(g){ let m = String(g == null ? "" : g); const out = [];
+    for (;;) { const x = /^([^]*\S) \(((?:[^()]|\([^()]*\))+)\)$/.exec(m); if (!x || !this.TERM.test(x[2]) || !/\p{L}/u.test(x[1])) break; m = x[1]; out.unshift(x[2]); }
+    return [m, ...out]; },
+  // the two lines of the sheet's head; every other level keeps its one line
+  html(g){ const [m, ...t] = CUR && CUR.level <= 2 ? this.split(g) : [g || ""];
+    return `<p class="gloss w-g1">${m}</p>${t.length ? `<p class="ws-dict w-gr380">${t.join(" · ").replace(/[\u0621-\u0652\u0670\u0671](?:[\u0621-\u0652\u0670\u0671 ،؛…]*[\u0621-\u0652\u0670\u0671])?/g, '<span lang="ar">$&</span>')}</p>` : ""}`; },
+};
 
 // The last English-only strings in the app were not sentences but labels: a
 // part-of-speech tag, a level name. They live in the data as English, so they
@@ -24647,7 +24676,7 @@ function openWord(tok, el, tab, ctx){
     html += `<header class="ws-head">
       <div class="ws-top">${entry.pos ? `<span class="chip ws-pos">${posLabel(entry.pos)}</span>` : ""}</div>
       <div class="ws-main">
-        <div class="w-head ws-gl"><div class="w-gl"><p class="gloss w-g1">${entry.gloss[g1] || entry.gloss[g2] || ""}</p>
+        <div class="w-head ws-gl"><div class="w-gl">${Gloss380.html(entry.gloss[g1] || entry.gloss[g2])}
           <p class="gloss w-g2"><small>${g2.toUpperCase()}</small>${entry.gloss[g2] || ""}</p>
           ${entry.lemma && entry.lemma !== tok.s.full ? `<p class="ws-dict">${U.wsDict340} <span lang="ar">${entry.lemma}</span></p>` : ""}</div></div>
         <p class="lemma ws-ar" lang="ar">${tok.s.full}</p>
