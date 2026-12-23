@@ -13586,6 +13586,20 @@ class RootFinder {
       const w335 = String(word || "").normalize("NFC").replace(/[َُِْ]$/, ""); let n = this.nounFromCorpus(w335); if (!n && /^[وف]َ/.test(w335)) n = this.nounFromCorpus(w335.replace(/^[وف]َ/, ""));   /* وَاسْمُ: behind its joiner */
       if (!n || /verb|part|pron|prep|conj/.test(String(n.pos || ""))) return false;
       return this.lemN335(n.lemma) >= Math.max(20, 10 * n0); } catch (e) { return false; } }
+  /* (v378) the same weight for a word typed with no mark at all that is a common noun and its pronoun: «ربك» is «رَبُّكَ» (رَبّ, met hundreds of times), not the
+     verb رَبَكَ «to mix food» that one proverb brought («فَارْبُكُوا لَهُ»). A verb the shelf meets at most twice does not take such a word from a noun met twenty times and ten
+     times as often. The word with its marks («رَبَكَ»), and a form that leaves no such noun («فاربكوا»), stay the verb's. `pron378 = false` gives the older reading. */
+  static pron378 = true;
+  static nounPron378(v, word, cell = null){
+    try { if (!this.pron378 || /[\u064B-\u0652]/.test(String(word || "").normalize("NFC"))) return false; const n0 = this.lexFreq333().get(v.lex) || 0; if (n0 > 2 || cell && /ي$/.test(word) && /ي[\u064E]?$/.test(String(cell.form || "").normalize("NFC"))) return false;   /* «عمي» = عَمِيَ whole: that yāʾ is the verb's own letter */
+      return this.pronN378(word) >= Math.max(20, 10 * n0); } catch (e) { return false; } }
+  /* how often the shelf meets the noun that an unmarked word is with its pronoun («ربك» → رَبّ, «وربك» → رَبّ); 0 when it is none */
+  static pronN378(word){
+    const w = String(word || "").normalize("NFC"), idx = this.corpusIndex(); if (!this._np378 || this._np378.idx !== idx) this._np378 = { idx, m: new Map() }; const M = this._np378.m; let n = M.get(w); if (n !== undefined) return n;
+    n = 0; M.set(w, 0);
+    for (const x of /^[وف]..../.test(w) || /^[وف]..(?:هما|كما|هم|هن|كم|كن|ها|نا|ه|ك|ي)$/.test(w) ? [w, w.slice(1)] : [w]) { const h = x.match(/^(.{2,}?)(?:هما|كما|هم|هن|كم|كن|ها|نا|ه|ك|ي)$/); if (!h) continue;
+      for (const k of h[1].endsWith("ت") ? [h[1], h[1].slice(0, -1) + "ة"] : [h[1]]) { const e = this.nounFromCorpus(k); if (e && !/verb|part|pron|prep|conj/.test(String(e.pos || "")) && stripAr(String(e.lemma || "")).replace(/[^ء-ي]/g, "") === k) n = Math.max(n, this.lemN335(e.lemma)); } }
+    M.set(w, n); return n; }
   static common333(hit, v, over, word, pass){
     try { const F = this.lexFreq333(), n0 = F.get(v.lex) || 0; if (n0 > 2) return hit; let best = null, bn = Math.max(20, 10 * n0);
       for (const v2 of over) { if (v2 === v) continue; const n2 = F.get(v2.lex) || 0; if (n2 < bn) continue;
@@ -13622,7 +13636,7 @@ class RootFinder {
         if (pass === "w1e" && !(/^[وف][\u064E]/.test(w1) && wholeEnd209(v.m, h1_209))) continue;   /* فَوَعَدَهُمْ: one joiner off, and the wāw behind it is the verb's own */
         const cell = findFormInParadigm(v.m, word, (pass === "w0e" || pass === "w1e") ? false : typeof pass === "string" ? true : pass);
         if (!cell) continue;
-        if (this.nounWins335(v, cell, w0)) continue;
+        if (this.nounWins335(v, cell, w0) || this.nounPron378(v, w0, cell)) continue;
         /* (v335) a vowelled word that does not wear the shadda does not reach the muḍāriʿ of a DOUBLED root — its two likes merge on the last
            letter (يُجِدُّ) or stand apart (نُجْدِدْ), never one bare letter after a kasra — of a verb the shelf meets at most twice («اقْتَرِحْ شَيْئًا
            نُجِدْ لَكَ» is no form of Labīd's أَجَدَّ, met once): the v333 weight against the rare poetic lemma */
@@ -13762,6 +13776,9 @@ class RootFinder {
       if (/ّ/.test(tl(wN)) && /[ً-ْٰ]/.test(lN) && !/ّ/.test(tl(lN)) && stripAr(wN).replace(/[^ء-ي]/g, "") === stripAr(lN).replace(/[^ء-ي]/g, "")) { r = null;
         /* (v337) …and where the refused whole word opens on a joiner, the joiner's reading is still owed its look-up: «وَجُدٍّ» is not ʿAmr's وَجْد «grief» (no shadda), it is وَ + جُدّ */
         const rest = /^[وف]َ(?=[ء-ي])/.test(wN) ? wN.replace(/^[وف]َ/, "") : ""; if (rest && stripAr(rest).replace(/[^ء-ي]/g, "").length >= 2) { const r2 = this._nounFromCorpus0(rest); const l2 = r2 ? String(r2.lemma || "").split(/[()\s]/)[0].normalize("NFC") : ""; if (r2 && !r2.viaPlural && !r2.viaDual && (!/[ً-ْٰ]/.test(l2) || /ّ/.test(tl(l2)))) r = r2; } } } catch (e) {} }
+    /* (v378) a maṣdar goes with its verb: where the once-met رَبَكَ leaves the unmarked «ربك» to رَبّ and its pronoun (nounPron378), its maṣdar رَبْك leaves it too */
+    if (r && this.pron378 && !r.viaPlural && !r.viaDual && r.root && /(?:[هكي]|نا|هم|هن|كم|كن|هما|كما)$/.test(key) && !/[\u064B-\u0652\u0670]/.test(key)) { try { const l = String(r.lemma || "").normalize("NFC"), k = stripAr(l).replace(/[^ء-ي]/g, "");
+      if ((k === key || /^[وف]/.test(key) && k === key.slice(1)) && this.lemN335(l) <= 2 && this.corpusIndex().some(v => v.root === r.root && String((v.m || {}).masdar || "").normalize("NFC") === l && this.nounPron378(v, key))) r = null; } catch (e) {} }
     if (this._nfcMemo136.size > 8000) this._nfcMemo136.clear();
     this._nfcMemo136.set(key, r ? { val: r, fresh: !!(r && r.viaDual) } : r);
     return r;
