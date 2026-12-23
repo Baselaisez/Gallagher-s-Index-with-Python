@@ -1,0 +1,717 @@
+{
+ "chapter": 1,
+ "sentences": [
+  {
+   "id": "s1",
+   "translation": {
+    "en": "A man had a camel.",
+    "tr": "Bir adamın bir devesi vardı."
+   },
+   "tokens": [
+    {
+     "surface": {
+      "full": "عِنْدَ",
+      "smart": "عِنْدَ",
+      "bare": "عند"
+     },
+     "lex": "inda",
+     "pos": "noun",
+     "grammar": [
+      "maful-fih"
+     ],
+     "irab": {
+      "ar": "ظَرْفٌ مَنْصُوبٌ بِالْفَتْحَةِ، مُضَافٌ — مُتَعَلِّقٌ بِمَحْذُوفٍ خَبَرٍ مُقَدَّمٍ.",
+      "en": "An adverbial (ẓarf), in nasb, annexed — it hangs on an omitted predicate placed first.",
+      "tr": "Zarf, mansûb, muzâf — öne alınmış mahzûf habere müteallik."
+     }
+    },
+    {
+     "surface": {
+      "full": "رَجُلٍ",
+      "smart": "رَجُلٍ",
+      "bare": "رجل"
+     },
+     "lex": "rajul",
+     "pos": "noun",
+     "grammar": [
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "The second term of the iḍāfa, in jarr.",
+      "tr": "Muzâfun ileyh, mecrûr."
+     }
+    },
+    {
+     "surface": {
+      "full": "بَعِيرٌ",
+      "smart": "بَعِيرٌ",
+      "bare": "بعير"
+     },
+     "lex": "bair",
+     "pos": "noun",
+     "grammar": [
+      "mubtada-khabar"
+     ],
+     "irab": {
+      "ar": "مُبْتَدَأٌ مُؤَخَّرٌ مَرْفُوعٌ بِالضَّمَّةِ.",
+      "en": "The mubtadaʾ, placed after its khabar, in raf'.",
+      "tr": "Sonraya bırakılmış mübtedâ, merfû."
+     },
+     "punctAfter": "."
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "translation": {
+    "en": "The camel was lost, and the man wept.",
+    "tr": "Deve kayboldu; adam ağladı."
+   },
+   "tokens": [
+    {
+     "surface": {
+      "full": "ضَاعَ",
+      "smart": "ضَاعَ",
+      "bare": "ضاع"
+     },
+     "lex": "daa-lose",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs",
+      "hollow-verbs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْفَاعِلُ بَعْدَهُ.",
+      "en": "A past verb built on fatḥa; its doer follows.",
+      "tr": "Fetha üzere mebnî mâzî; fâili sonra gelir."
+     }
+    },
+    {
+     "surface": {
+      "full": "الْبَعِيرُ",
+      "smart": "الْبَعِيرُ",
+      "bare": "البعير"
+     },
+     "lex": "bair",
+     "pos": "noun",
+     "grammar": [
+      "fail"
+     ],
+     "irab": {
+      "ar": "فَاعِلٌ مَرْفُوعٌ بِالضَّمَّةِ.",
+      "en": "The doer (fāʿil), in raf'.",
+      "tr": "Fâil, merfû."
+     },
+     "punctAfter": "،"
+    },
+    {
+     "surface": {
+      "full": "فَبَكَى",
+      "smart": "فَبَكَى",
+      "bare": "فبكى"
+     },
+     "lex": "baka",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs",
+      "naqis-verbs"
+     ],
+     "irab": {
+      "ar": "الْفَاءُ عَاطِفَةٌ، وَبَكَى فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ الْمُقَدَّرِ عَلَى الْأَلِفِ لِلتَّعَذُّرِ، وَالْفَاعِلُ بَعْدَهُ.",
+      "en": "The fa conjoins; a past verb built on a fatḥa estimated on the alif; its doer follows.",
+      "tr": "«bunun üzerine» + Elif üzerinde takdîrî fetha üzere mebnî mâzî; fâili sonra gelir."
+     },
+     "segments": [
+      {
+       "form": "فَ",
+       "lex": "fa",
+       "pos": "conj"
+      },
+      {
+       "form": "بَكَى",
+       "lex": "baka",
+       "pos": "verb"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "الرَّجُلُ",
+      "smart": "الرَّجُلُ",
+      "bare": "الرجل"
+     },
+     "lex": "rajul",
+     "pos": "noun",
+     "grammar": [
+      "fail"
+     ],
+     "irab": {
+      "ar": "فَاعِلٌ مَرْفُوعٌ بِالضَّمَّةِ.",
+      "en": "The doer (fāʿil), in raf'.",
+      "tr": "Fâil, merfû."
+     },
+     "punctAfter": "."
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "translation": {
+    "en": "He sought the camel and did not find it.",
+    "tr": "Deveyi aradı ve bulamadı."
+   },
+   "tokens": [
+    {
+     "surface": {
+      "full": "طَلَبَ",
+      "smart": "طَلَبَ",
+      "bare": "طلب"
+     },
+     "lex": "talaba",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى الرَّجُلِ.",
+      "en": "A past verb built on fatḥa; its doer is the hidden «he» (the man).",
+      "tr": "Fetha üzere mebnî mâzî; fâili gizli «hüve» (adam)."
+     }
+    },
+    {
+     "surface": {
+      "full": "الْبَعِيرَ",
+      "smart": "الْبَعِيرَ",
+      "bare": "البعير"
+     },
+     "lex": "bair",
+     "pos": "noun",
+     "grammar": [
+      "maful-bihi"
+     ],
+     "irab": {
+      "ar": "مَفْعُولٌ بِهِ مَنْصُوبٌ بِالْفَتْحَةِ.",
+      "en": "The object, in nasb.",
+      "tr": "Mef'ûlün bih, mansûb."
+     },
+     "punctAfter": "،"
+    },
+    {
+     "surface": {
+      "full": "وَمَا",
+      "smart": "وَمَا",
+      "bare": "وما"
+     },
+     "lex": "ma-nafiya",
+     "pos": "part",
+     "grammar": [
+      "anwa-ma"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَمَا حَرْفُ نَفْيٍ مَبْنِيٌّ عَلَى السُّكُونِ لَا عَمَلَ لَهُ.",
+      "en": "The waw conjoins; مَا negates; it governs nothing.",
+      "tr": "«ve» + «Mâ» nefy harfi, amel etmez."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "مَا",
+       "lex": "ma-nafiya",
+       "pos": "part"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "وَجَدَهُ",
+      "smart": "وَجَدَهُ",
+      "bare": "وجده"
+     },
+     "lex": "wajada",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs",
+      "mithal-verbs",
+      "al-bariz-al-muttasil"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْهَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ، يَعُودُ عَلَى الْبَعِيرِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى الرَّجُلِ.",
+      "en": "A past verb built on fatḥa; the attached pronoun is in the seat of nasb, the object (the camel); its doer is the hidden «he» (the man).",
+      "tr": "Fetha üzere mebnî mâzî; bitişik zamir mahallen mansûb mef'ûlün bih (deve); fâili gizli «hüve» (adam)."
+     },
+     "segments": [
+      {
+       "form": "وَجَدَ",
+       "lex": "wajada",
+       "pos": "verb"
+      },
+      {
+       "form": "هُ",
+       "lex": "pron-3ms",
+       "pos": "pron"
+      }
+     ],
+     "punctAfter": "."
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "translation": {
+    "en": "He went out to the people and said: Whoever finds my camel, it is his!",
+    "tr": "İnsanların yanına çıktı ve dedi ki: Devemi kim bulursa onundur!"
+   },
+   "tokens": [
+    {
+     "surface": {
+      "full": "خَرَجَ",
+      "smart": "خَرَجَ",
+      "bare": "خرج"
+     },
+     "lex": "kharaja",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى الرَّجُلِ.",
+      "en": "A past verb built on fatḥa; its doer is the hidden «he» (the man).",
+      "tr": "Fetha üzere mebnî mâzî; fâili gizli «hüve» (adam)."
+     }
+    },
+    {
+     "surface": {
+      "full": "إِلَى",
+      "smart": "إِلَى",
+      "bare": "إلى"
+     },
+     "lex": "ila",
+     "pos": "prep",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "حَرْفُ جَرٍّ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«خَرَجَ».",
+      "en": "A jarr letter; the phrase hangs on «went out».",
+      "tr": "Cer harfi; câr-mecrûr «خَرَجَ» fiiline müteallik."
+     }
+    },
+    {
+     "surface": {
+      "full": "النَّاسِ",
+      "smart": "النَّاسِ",
+      "bare": "الناس"
+     },
+     "lex": "nas",
+     "pos": "noun",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "اسْمٌ مَجْرُورٌ بِـ«إِلَى» وَعَلَامَةُ جَرِّهِ الْكَسْرَةُ.",
+      "en": "A noun after «إِلَى», in jarr.",
+      "tr": "İsim, mecrûr."
+     },
+     "punctAfter": "،"
+    },
+    {
+     "surface": {
+      "full": "وَقَالَ",
+      "smart": "وَقَالَ",
+      "bare": "وقال"
+     },
+     "lex": "qala",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs",
+      "hollow-verbs"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَقَالَ فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى الرَّجُلِ — وَالْجُمْلَةُ بَعْدَهُ فِي مَحَلِّ نَصْبٍ مَقُولُ الْقَوْلِ.",
+      "en": "The waw conjoins; a past verb built on fatḥa; its doer is the hidden «he» (the man); what follows is what is said, in the seat of nasb.",
+      "tr": "«ve» + Fetha üzere mebnî mâzî; fâili gizli «hüve» (adam); sonrası mekūlü'l-kavl, mahallen mansûb."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "قَالَ",
+       "lex": "qala",
+       "pos": "verb"
+      }
+     ],
+     "punctAfter": ":"
+    },
+    {
+     "surface": {
+      "full": "مَنْ",
+      "smart": "مَنْ",
+      "bare": "من"
+     },
+     "lex": "man-shartiyya",
+     "pos": "pron",
+     "grammar": [
+      "huruf-al-shart-fil-kafiya",
+      "mubtada-khabar"
+     ],
+     "irab": {
+      "ar": "اسْمُ شَرْطٍ جَازِمٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ، وَخَبَرُهُ جُمْلَةُ الشَّرْطِ — وَالْجُمْلَةُ مَقُولُ الْقَوْلِ.",
+      "en": "«whoever», a noun of condition, built on sukūn, in the seat of raf' as the mubtadaʾ; the clause of the condition is its predicate; the whole is what he calls.",
+      "tr": "«Kim» şart ismi, sükûn üzere mebnî, mahallen merfû mübtedâ; haberi şart cümlesidir; bütünü seslenilen sözdür."
+     }
+    },
+    {
+     "surface": {
+      "full": "وَجَدَ",
+      "smart": "وَجَدَ",
+      "bare": "وجد"
+     },
+     "lex": "wajada",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs",
+      "mithal-verbs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى مَنْ — وَالْجُمْلَةُ فِي مَحَلِّ جَزْمٍ فِعْلُ الشَّرْطِ.",
+      "en": "A past verb built on fatḥa; its doer is the hidden «he» (whoever); it is the verb of the condition, in the seat of jazm.",
+      "tr": "Fetha üzere mebnî mâzî; fâili gizli «hüve» (kim); şart fiili olarak mahallen meczûm."
+     }
+    },
+    {
+     "surface": {
+      "full": "بَعِيرِي",
+      "smart": "بَعِيرِي",
+      "bare": "بعيري"
+     },
+     "lex": "bair",
+     "pos": "noun",
+     "grammar": [
+      "maful-bihi"
+     ],
+     "irab": {
+      "ar": "مَفْعُولٌ بِهِ مَنْصُوبٌ بِالْفَتْحَةِ الْمُقَدَّرَةِ عَلَى مَا قَبْلَ يَاءِ الْمُتَكَلِّمِ، مُضَافٌ، وَالْيَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ جَرٍّ مُضَافٌ إِلَيْهِ، يَعُودُ عَلَى الرَّجُلِ.",
+      "en": "The object, in nasb (the vowel estimated before the ya of the speaker), annexed; the attached pronoun is in the seat of jarr, the second term (the man).",
+      "tr": "Mef'ûlün bih, mansûb (hareke mütekellim yâsından öncekinde takdîrî), muzâf; bitişik zamir mahallen mecrûr muzâfun ileyh (Hebennaka)."
+     },
+     "segments": [
+      {
+       "form": "بَعِيرِ",
+       "lex": "bair",
+       "pos": "noun"
+      },
+      {
+       "form": "ي",
+       "lex": "pron-1s",
+       "pos": "pron"
+      }
+     ],
+     "punctAfter": "،"
+    },
+    {
+     "surface": {
+      "full": "فَهُوَ",
+      "smart": "فَهُوَ",
+      "bare": "فهو"
+     },
+     "lex": "huwa",
+     "pos": "pron",
+     "grammar": [
+      "mubtada-khabar",
+      "al-mabni-wal-mudmar"
+     ],
+     "irab": {
+      "ar": "الْفَاءُ رَابِطَةٌ لِجَوَابِ الشَّرْطِ، وَهُوَ ضَمِيرٌ مُنْفَصِلٌ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ، يَعُودُ عَلَى الْبَعِيرِ.",
+      "en": "The fa ties the answer to the condition; a detached pronoun, built, in the seat of raf' as the mubtadaʾ (the camel).",
+      "tr": "Fâ şartın cevabını bağlar; Munfasıl zamir, mebnî, mübtedâ olarak mahallen merfû (deve)."
+     },
+     "segments": [
+      {
+       "form": "فَ",
+       "lex": "fa",
+       "pos": "conj"
+      },
+      {
+       "form": "هُوَ",
+       "lex": "huwa",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "لَهُ",
+      "smart": "لَهُ",
+      "bare": "له"
+     },
+     "lex": "li",
+     "pos": "prep",
+     "grammar": [
+      "huruf-jarr",
+      "al-bariz-al-muttasil"
+     ],
+     "irab": {
+      "ar": "حَرْفُ جَرٍّ، وَالْهَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ جَرٍّ، يَعُودُ عَلَى مَنْ وَجَدَهُ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِمَحْذُوفٍ خَبَرِ الْمُبْتَدَأِ، وَالْجُمْلَةُ فِي مَحَلِّ جَزْمٍ جَوَابُ الشَّرْطِ.",
+      "en": "A jarr letter with an attached pronoun in the seat of jarr (the finder); the phrase hangs on an omitted predicate, and the sentence answers the condition.",
+      "tr": "Cer harfi ve bitişik zamir, mahallen mecrûr (bulan kişi); câr-mecrûr mahzûf habere; cümle şartın cevabıdır; müteallik."
+     },
+     "segments": [
+      {
+       "form": "لَ",
+       "lex": "li",
+       "pos": "prep"
+      },
+      {
+       "form": "هُ",
+       "lex": "pron-3ms",
+       "pos": "pron"
+      }
+     ],
+     "punctAfter": "!"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "translation": {
+    "en": "The people laughed and said: Why do you seek it?",
+    "tr": "İnsanlar güldü ve dedi ki: Onu niçin arıyorsun?"
+   },
+   "tokens": [
+    {
+     "surface": {
+      "full": "ضَحِكَ",
+      "smart": "ضَحِكَ",
+      "bare": "ضحك"
+     },
+     "lex": "dahika",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْفَاعِلُ بَعْدَهُ.",
+      "en": "A past verb built on fatḥa; its doer follows.",
+      "tr": "Fetha üzere mebnî mâzî; fâili sonra gelir."
+     }
+    },
+    {
+     "surface": {
+      "full": "النَّاسُ",
+      "smart": "النَّاسُ",
+      "bare": "الناس"
+     },
+     "lex": "nas",
+     "pos": "noun",
+     "grammar": [
+      "fail"
+     ],
+     "irab": {
+      "ar": "فَاعِلٌ مَرْفُوعٌ بِالضَّمَّةِ.",
+      "en": "The doer (fāʿil), in raf'.",
+      "tr": "Fâil, merfû."
+     },
+     "punctAfter": "،"
+    },
+    {
+     "surface": {
+      "full": "وَقَالُوا",
+      "smart": "وَقَالُوا",
+      "bare": "وقالوا"
+     },
+     "lex": "qala",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs",
+      "hollow-verbs"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَقَالُوا فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الضَّمِّ لِاتِّصَالِهِ بِوَاوِ الْجَمَاعَةِ، وَالْوَاوُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ فَاعِلٌ، يَعُودُ عَلَى النَّاسِ — وَالْجُمْلَةُ بَعْدَهُ فِي مَحَلِّ نَصْبٍ مَقُولُ الْقَوْلِ.",
+      "en": "The waw conjoins; a past verb built on ḍamma because the waw of the group is attached; the waw is its doer, in the seat of raf' (the people); what follows is what is said, in the seat of nasb.",
+      "tr": "«ve» + Cemaat vâvı bitiştiği için damme üzere mebnî mâzî; vâv fâildir, mahallen merfû (insanlar); sonrası mekūlü'l-kavl, mahallen mansûb."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "قَالُوا",
+       "lex": "qala",
+       "pos": "verb"
+      }
+     ],
+     "punctAfter": ":"
+    },
+    {
+     "surface": {
+      "full": "لِمَاذَا",
+      "smart": "لِمَاذَا",
+      "bare": "لماذا"
+     },
+     "lex": "limadha",
+     "pos": "pron",
+     "grammar": [
+      "al-istifham",
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "اللَّامُ حَرْفُ جَرٍّ، وَمَاذَا اسْمُ اسْتِفْهَامٍ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ جَرٍّ.",
+      "en": "The lam is a jarr letter; مَاذَا is a question noun in the seat of jarr — «for what? why?»",
+      "tr": "Lâm cer harfi; mâzâ soru ismi, mahallen mecrûr — «niçin?»"
+     }
+    },
+    {
+     "surface": {
+      "full": "تَطْلُبُهُ",
+      "smart": "تَطْلُبُهُ",
+      "bare": "تطلبه"
+     },
+     "lex": "talaba",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs",
+      "al-bariz-al-muttasil"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ لِتَجَرُّدِهِ مِنَ النَّاصِبِ وَالْجَازِمِ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ، وَالْهَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ، يَعُودُ عَلَى الْبَعِيرِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: أَنْتَ، يَعُودُ عَلَى الرَّجُلِ — وَالْجُمْلَةُ فِي مَحَلِّ نَصْبٍ مَقُولُ الْقَوْلِ.",
+      "en": "A present verb in raf' (nothing puts it in nasb or jazm), by the ḍamma; the attached pronoun is in the seat of nasb, the object (the camel); its doer is the hidden «you» (the man); the clause is what is said, in the seat of nasb.",
+      "tr": "Nâsıb ve câzimden boş olduğu için merfû muzâri, damme ile; bitişik zamir mahallen mansûb mef'ûlün bih (deve); fâili gizli «ente» (adam); cümle mekūlü'l-kavl olarak mahallen mansûb."
+     },
+     "segments": [
+      {
+       "form": "تَطْلُبُ",
+       "lex": "talaba",
+       "pos": "verb"
+      },
+      {
+       "form": "هُ",
+       "lex": "pron-3ms",
+       "pos": "pron"
+      }
+     ],
+     "punctAfter": "؟"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "translation": {
+    "en": "The man said: Then where is the sweetness of finding?",
+    "tr": "Adam dedi ki: Peki bulmanın tadı nerede?"
+   },
+   "tokens": [
+    {
+     "surface": {
+      "full": "قَالَ",
+      "smart": "قَالَ",
+      "bare": "قال"
+     },
+     "lex": "qala",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs",
+      "hollow-verbs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْفَاعِلُ بَعْدَهُ — وَالْجُمْلَةُ بَعْدَهُ فِي مَحَلِّ نَصْبٍ مَقُولُ الْقَوْلِ.",
+      "en": "A past verb built on fatḥa; its doer follows; what follows is what is said, in the seat of nasb.",
+      "tr": "Fetha üzere mebnî mâzî; fâili sonra gelir; sonrası mekūlü'l-kavl, mahallen mansûb."
+     }
+    },
+    {
+     "surface": {
+      "full": "الرَّجُلُ",
+      "smart": "الرَّجُلُ",
+      "bare": "الرجل"
+     },
+     "lex": "rajul",
+     "pos": "noun",
+     "grammar": [
+      "fail"
+     ],
+     "irab": {
+      "ar": "فَاعِلٌ مَرْفُوعٌ بِالضَّمَّةِ.",
+      "en": "The doer (fāʿil), in raf'.",
+      "tr": "Fâil, merfû."
+     },
+     "punctAfter": ":"
+    },
+    {
+     "surface": {
+      "full": "فَأَيْنَ",
+      "smart": "فَأَيْنَ",
+      "bare": "فأين"
+     },
+     "lex": "ayna",
+     "pos": "noun",
+     "grammar": [
+      "al-istifham",
+      "maful-fih"
+     ],
+     "irab": {
+      "ar": "الْفَاءُ الْفَصِيحَةُ، وَأَيْنَ اسْمُ اسْتِفْهَامٍ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ نَصْبٍ ظَرْفُ مَكَانٍ، مُتَعَلِّقٌ بِمَحْذُوفٍ خَبَرٍ مُقَدَّمٍ.",
+      "en": "The fa that shows a condition left unsaid; «where?», a question noun of place, built on the fatḥa, in the seat of nasb; it hangs on an omitted predicate, placed first.",
+      "tr": "Fâ-i fasîha (söylenmemiş şartı gösterir); «Nerede?» mekân soru ismi, fetha üzere mebnî, mahallen mansûb; öne alınmış mahzûf habere müteallik."
+     },
+     "segments": [
+      {
+       "form": "فَ",
+       "lex": "fa",
+       "pos": "conj"
+      },
+      {
+       "form": "أَيْنَ",
+       "lex": "ayna",
+       "pos": "noun"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "حَلَاوَةُ",
+      "smart": "حَلَاوَةُ",
+      "bare": "حلاوة"
+     },
+     "lex": "halawa",
+     "pos": "noun",
+     "grammar": [
+      "mubtada-khabar"
+     ],
+     "irab": {
+      "ar": "مُبْتَدَأٌ مُؤَخَّرٌ مَرْفُوعٌ بِالضَّمَّةِ، مُضَافٌ.",
+      "en": "The mubtadaʾ, placed after its khabar, in raf', annexed.",
+      "tr": "Sonraya bırakılmış mübtedâ, merfû, muzâf."
+     }
+    },
+    {
+     "surface": {
+      "full": "الْوِجْدَانِ",
+      "smart": "الْوِجْدَانِ",
+      "bare": "الوجدان"
+     },
+     "lex": "wijdan",
+     "pos": "noun",
+     "grammar": [
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "The second term of the iḍāfa, in jarr.",
+      "tr": "Muzâfun ileyh, mecrûr."
+     },
+     "punctAfter": "؟"
+    }
+   ]
+  }
+ ]
+}

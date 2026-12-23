@@ -23760,3 +23760,40 @@ view, and dropped at each stamp. (c) A name `tools/code_split.json` does not kno
 has a «%» in it: do not wait for one that has none.
 
 **Only the owner's next deploy shows** whether his host returns the `.b.` probe as sent, whether it goes on compressing `data/*.js`, and whether it leaves `.bin` alone. The upload's own log says it: «FORM: …» for the probe, and a line «browser: <file> — the file as sent; on the wire N of M bytes» for each file it asks for.
+
+## v376-STO — twenty-four short received stories: al-Adhkiyāʾ, Akhbār al-Ḥamqā, the books of proverbs (2026-12-23)
+
+**What is on the shelf** (each ONE whole span in the print's words, `research/sources/<slug>-src.txt`; figures = sentences / words, measured index → level):
+- Ibn al-Jawzī (d. 597), al-Adhkiyāʾ (Shamela 6938), shelf «akhbār»: `adhkiya-al-hidaa-wa-al-samaka` 6/38 3.18 L3, `…al-asad-al-marid` 13/97 3.10 L3, `…ibn-al-zubayr-wa-umar` 5/32 2.60 L3,
+  `…sulayman-wa-al-iwazz` 7/50 2.68 L3, `…al-fath-wa-al-mutasim` 5/49 3.33 L3, `…abu-hanifa-wa-al-maa` 12/70 2.97 L3, `…al-sabi-wa-al-taam` 5/20 2.65 L3, `…al-asmai-wa-al-ghulam` 6/35 3.57 L4,
+  `…al-dabu-wa-al-zabya` 5/29 3.33 L3.
+- Ibn al-Jawzī, Akhbār al-Ḥamqā (11068), shelf «akhbār»: `hamqa-al-sabi-ala-atiqihi` 6/47 2.84 L3, `…al-ijl-wa-al-jubb` 10/65 2.79 L3, `…al-shaykh-wa-al-nahw` 12/118 3.63 L4 (2 chapters), `…abu-yusuf-wa-al-samit` 6/41 2.92 L3.
+- Proverb tales, shelf «amthāl»: al-Maydānī (12929) `mathal-mawaid-urqub` 11/66 3.33 L3, `…ahmaq-min-habannaqa` 10/79 3.17 L3 (2 chapters), `…fi-baytihi-yuta-al-hakam` 12/76 3.39 L3, `…atma-min-ashab` 10/81 3.82 L4;
+  Abū ʿUbayd (135) `…yadaka-awkata` 6/49 3.13 L3; al-Bakrī (1025) `…ajall-min-al-harsh` 6/46 3.62 L4; al-ʿAskarī (6897) `…kull-al-sayd` 5/33 3.47 L4, `…aba-al-haqin` 4/25 3.48 L4,
+  `…duna-dha` 4/37 3.57 L4, `…gharthan` 7/50 3.57 L4, `…sadaqani-sinn-bakrih` 5/34 2.89 L3.
+
+**No received tale measured at level 1 or 2.** The index counts how rare the words are, and a classical tale of thirty words has too few common ones: the lowest is 2.60, the L2 border is 2.5. Levels are
+what was measured, not what was wished. A level-1 text stays an authored text.
+
+**The kit** `tools/authoring/stories376_common.py` (`finish()`): span guard (the package's words = the source file's, hamza seats and ى folded), `CORR` = a correction with its witness, `CHANGED` = a printed vowel not
+kept, the owner's spelling rules on every word, `polish()` = the older kit's wordings said rightly («مَجْرُورٌ بِـ», «مَعْطُوفٌ عَلَى», «بَدَلٌ مِنْ»). One script per story. **The older kit
+(`tabaqat_common.py`) still writes «مَعْطُوفٌ لِـ» and «اسْمٌ بِـ… مَجْرُورٌ»: some 50 and 190 lines of pushed stories carry them; not touched (authored iʿrāb of pushed stories is never changed without the owner).**
+**Corrections: 4 letters**, each with a witness file: «أطلهت»→«أطلعت», «لنقسه»→«لنفسه», «وكتنه»→«وكنيته», «فهوا»→«فهو». Printed vowels not kept: «فآذِوْه», «وَرَأَتْ» before ال, «الْحَقَّيْنِ» (read as a dual by the e-text).
+
+**Proverbs.** `research/stories376.json` › `said`: one line in EN and TR on when the proverb is said; `tools/sources/amthal_index.py` writes them into `amthal_index.json` › `additions` (11; al-Bakrī's 744 records
+and counts untouched; `record` = his own record of the same proverb, five of them). The line is on the screen as the story's subtitle and in its note. **No screen reads `additions` yet.**
+**Pictures**: 20 new covers, never a figure; four stories reuse one.
+**Sources scouted**: `research/story-sources-2026-12-23.md` (67 candidates; what is borderline or refused, and why; § 7 what is left).
+
+**Stage two — the beginners' shelf (24 retellings; Level 1: 15 → 32 texts, Level 2: 18 → 25).** `kalila-01…10` = one serial from Kalīla wa-Dimna (Shamela 26537): the same lion, bull and two jackals, each episode ending
+on the wish for the next. `sahl-*` = fourteen single tales (Kalīla wa-Dimna, al-Adhkiyāʾ, Akhbār al-Ḥamqā, al-Maydānī). Shelf «hikāya». **Every one is a RETELLING**: the words are ours, the note says so in
+three languages, names the book and page and lists WHAT WE CHANGED; the few phrases that are the book's own stand in `research/retellings377.json` › `kept`. Six of them point to the received tale on the
+«akhbār» / «amthāl» shelf (`received`): a learner reads the easy one first. Kit `tools/authoring/retellings377_common.py`, scripts `author_kalila_serial.py`, `author_sahl_tales.py`.
+- **Word plan and order**: `research/beginner-shelf-plan-2026-12-23.md` (at most 6 words new to the shelf in any story; the check allows 8). The level index calls nothing «L1»: the seventeen at Level 1 measure
+  1.76–2.24 (the older Level 1 texts 1.59–2.77). `sahl-al-hamama` stands at Level 2 but measures 2.77 (L3), for the one word حَمَامَة (level 6 in the shared glossary).
+- **Pictures**: 15 new covers, 9 reused at another level; the path data of this wave's 35 covers was shortened without moving a pixel (192,043 B of files, 215,965 B in the page; budgets 196,000 / 217,000 unchanged:
+  about 4 KB of files and 1 KB of page are left). `research/pictures377-sto.json` = one line per story for a larger picture, for v377-ART.
+- **A lemma can break an engine**: `mathal-gharthan`'s noun «رَبْك» made the case engine write «رَبُّكٌ» on 21 lines of older stories (the audit found it, no check did). The lemma now keeps the book's «ال».
+  Its verb رَبَكَ still takes «ربك» typed without vowels — `RootFinder.fromCorpus` needs the guard it has for «فيه» (left to the engine branch). After new content, always read the audit's records on the OLD packages too.
+**Audit triage**: `research/story-audit-triage-delta-sto376.json`, 28 records on the 48 packages: 25 the engine's, 3 open to both readings, none the author's.
+**Checks**: «v376-STO» (stage one), «v377-STO» (stage two).
