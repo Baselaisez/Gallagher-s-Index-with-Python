@@ -34,7 +34,7 @@ MIME = {  # extension → Content-Type (the host's own list may lack the newer o
     "css": "text/css; charset=utf-8", "svg": "image/svg+xml; charset=utf-8", "txt": "text/plain; charset=utf-8",
     "xml": "application/xml; charset=utf-8", "map": "application/json; charset=utf-8",
     "wasm": "application/wasm", "onnx": "application/octet-stream", "bin": "application/octet-stream",   # .bin: the packed stories — gzip inside, never labelled so (the page unpacks them)
-    "png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg", "webp": "image/webp", "ico": "image/x-icon", "gif": "image/gif",
+    "png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg", "webp": "image/webp", "avif": "image/avif", "ico": "image/x-icon", "gif": "image/gif",
     "woff2": "font/woff2", "woff": "font/woff", "ttf": "font/ttf", "otf": "font/otf",
     "m4a": "audio/mp4", "aac": "audio/aac", "mp3": "audio/mpeg", "ogg": "audio/ogg", "opus": "audio/ogg", "wav": "audio/wav",
 }
@@ -45,6 +45,7 @@ CACHE = [
     (r"^(?:.*/)?[^/]*\.html$|^$", NOCACHE),                    # the entrance page, the reader, the privacy page (revalidated)
     (r"^manifest\.webmanifest$", NOCACHE),
     (rf"^(?:data/)?{HASHED}$", LONG),                          # one name, one content, forever
+    (r"^pictures/[a-z0-9-]+-[0-9a-f]{10}\.(?:webp|avif|jpg|png)$", LONG),   # (v375-WEB) named by content (tools/picture.py)
     (r"^icons/", "public, max-age=604800"),
     (r"^narration/", "public, max-age=604800"),
     (r"", "public, max-age=3600"),
@@ -159,6 +160,7 @@ def write_htaccess(site, policy, version):
           f'    Header set Cache-Control "{NOCACHE}"', "  </FilesMatch>",
           f'  <FilesMatch "^{HASHED}(\\.br|\\.gz)?$">', f'    Header set Cache-Control "{LONG}"', "  </FilesMatch>",
           '  <FilesMatch "\\.(png|ico|m4a|aac|mp3|ogg|opus|wav|woff2?|ttf|otf|webp|jpe?g)$">', '    Header set Cache-Control "public, max-age=604800"', "  </FilesMatch>",
+          '  <FilesMatch "-[0-9a-f]{10}\\.(webp|avif|jpg|png)$">', f'    Header set Cache-Control "{LONG}"', "  </FilesMatch>",
           "  # the service worker's scope is the folder sw.js is in (the app's folder): no Service-Worker-Allowed header, so it can",
           "  # never claim more of the domain than the app", "</IfModule>", "",
           "# ---- nothing but the app is served from here", '<FilesMatch "^\\.">', "  Require all denied", "</FilesMatch>", ""]
@@ -213,6 +215,9 @@ location ~ \\.(?:html|webmanifest)$ {{
 {add('    ')}}}
 location = / {{
     add_header Cache-Control "{NOCACHE}" always;
+{add('    ')}}}
+location ~ ^/pictures/ {{
+    add_header Cache-Control "{LONG}" always;
 {add('    ')}}}
 location ~ ^/(?:icons|narration)/ {{
     add_header Cache-Control "public, max-age=604800" always;
