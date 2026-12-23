@@ -673,3 +673,5 @@ Shamela pages, one request at a time. The survey behind the choice is `research/
 - stage two (2026-12-23), the beginners' retellings `kalila-01…10` and `sahl-*` carry NO source text here: their words are ours, and each package's
   note names the book and page it retells (26537 «كليلة ودمنة», 6938 «الأذكياء», 11068 «أخبار الحمقى», 12929 «مجمع الأمثال») and says what was changed.
   The few phrases kept from the book are listed under `kept` in `research/retellings377.json`; the plan is `research/beginner-shelf-plan-2026-12-23.md`.
+- the second serial `rihla-01…10` (2026-12-23) carries no source text either: Ibn Baṭṭūṭa (d. 779), «تحفة النظار في غرائب الأمصار وعجائب الأسفار» (Shamela book 12009), retold; volume and page
+  stand in each package's note, the few words kept under `kept` in `research/retellings377.json`. The editor's notes, headings and vowels were not used.
