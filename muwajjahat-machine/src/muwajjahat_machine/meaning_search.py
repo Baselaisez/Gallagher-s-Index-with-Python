@@ -33,6 +33,8 @@ BOOKS: dict[str, str] = {
     "sahaif": "es-Sahâifü'l-İlâhiyye — Semerkandî (الصحائف الإلهية)",
     "razi_maalim": "Me‘âlimü usûli'd-dîn — Fahreddin er-Râzî (معالم أصول الدين)",
     "amidi_ghaya": "Ğāyetü'l-merâm — Âmidî (غاية المرام)",
+    "ghazali_tahafut": "Tehâfütü'l-felâsife — Gazzâlî (تهافت الفلاسفة)",
+    "baqillani_tamhid": "Temhîdü'l-evâil — Bâkıllânî (تمهيد الأوائل)",
     "risaleler": "Mantık Risâleleri — Cürcânî, Mehmed Hâlis",
 }
 LOCAL_INDEX_PATH = DEFAULT_DATA_DIR / "local_passages.json"  # built from your own PDFs; never published

@@ -71,7 +71,8 @@ _AKS_MUSTAWI_TABLE: dict[tuple[str, Form], tuple[Form, str] | None] = {}
 # * Subject taken as actually S: only the perpetual converse follows (independent_check gives
 #   a countermodel to the necessary one). Used for the later school.
 # * Subject taken as possibly S (the reading reported of al-Fārābī): it converts as itself.
-# * "Converts as itself" is also the older doctrine, so the qudamāʾ column keeps it, and the
+# * "Converts as itself" is also reported of Avicenna and Fakhr al-Rāzī (Ibn ʿArafa, Mukhtaṣar,
+#   Shamela p. 8; see witnesses.py), so the qudamāʾ column keeps it, and the
 #   independent audit reports it as unsound on the actual reading rather than hiding it.
 NECESSARY_E_CONVERSE: dict[str, str] = {
     "shamsiyya_gelenbevi": "daima_mutlaqa",
@@ -170,6 +171,22 @@ def _populate_aks_mustawi() -> None:
 _populate_aks_mustawi()
 
 
+# Two further differences between the schools:
+# * al-Fārābī's possible subject. If "S" means whatever can be S, then "some S is P" only shows that
+#   something P *can* be S, so an affirmative converts to a possible proposition and no more. This is
+#   computed (independent_check, on both readings of the mashrūṭa), not quoted from al-Fārābī. The four
+#   descriptional modes are left as they were: there the answer depends on how the description is read.
+# * The earliest logicians did not convert the particular negative of the two khāṣṣas (Ibn ʿArafa,
+#   Mukhtaṣar, Shamela p. 9), which is why the qudamāʾ column lacks the three later Figure 4 moods.
+_NOT_DESCRIPTIONAL = (
+    "daruriyya_mutlaqa", "daima_mutlaqa", "waqtiyya_mutlaqa", "muntashira_mutlaqa", "mutlaqa_amma", "mumkina_amma",
+    "wujudiyya_la_daruriyya", "wujudiyya_la_daima", "waqtiyya", "muntashira", "mumkina_khassa",
+)
+SCHOOL_CONVERSES: dict[tuple[str, str, Form], tuple[Form, str] | None] = {
+    **{("farabi_imkan", m, f): (Form.I, "mumkina_amma") for m in _NOT_DESCRIPTIONAL for f in (Form.A, Form.I)},
+    **{("qudama", m, Form.O): None for m in ("mashruta_khassa", "urfiyya_khassa")},
+}
+
 # Exact ʿAks al-Naqīḍ Table (Mutaʾakhkhirīn / Mukhālif: S is P -> non-P is not S;
 # and Qudamāʾ / Muwāfiq: S is P -> non-P is non-S).
 # Note: In Shamsiyya / Taḥrīr / Gelenbevî, the ʿAks al-Naqīḍ Mukhālif rules mirror the
@@ -215,7 +232,7 @@ _populate_aks_naqid()
 class ImmediateInferenceEngine:
     """Computes Tanāquḍ, ʿAks Mustawī, and ʿAks al-Naqīḍ across all 15 modalities.
 
-    `school` settles the one conversion rule the schools dispute (NECESSARY_E_CONVERSE).
+    `school` settles the conversions the schools dispute (NECESSARY_E_CONVERSE, SCHOOL_CONVERSES).
     """
 
     def __init__(self, school: str = "shamsiyya_gelenbevi") -> None:
@@ -306,6 +323,8 @@ class ImmediateInferenceEngine:
     def convert_simple(self, prop: Proposition) -> ConversionResult:
         """Compute ʿAks Mustawī (Simple Conversion: swap Subject and Predicate, keep truth & quality)."""
         res = self._for_school(prop, _AKS_MUSTAWI_TABLE.get((prop.modality.id, prop.form)), Form.E)
+        if (self.school, prop.modality.id, prop.form) in SCHOOL_CONVERSES:
+            res = SCHOOL_CONVERSES[self.school, prop.modality.id, prop.form]
         if res is None:
             return ConversionResult(
                 source=prop,

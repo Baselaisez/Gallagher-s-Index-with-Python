@@ -1,16 +1,16 @@
-"""Downloadable Machine Packager for Muwajjahāt / Müveccehât Machine (v1.8).
+"""Downloadable Machine Packager for Muwajjahāt / Müveccehât Machine (v1.9).
 
 Builds three standalone, downloadable distributions under `dist/`:
-1. `Muwajjahat-Machine-v1.8-Portable.zip`: Complete self-contained source + cached data
+1. `Muwajjahat-Machine-v1.9-Portable.zip`: Complete self-contained source + cached data
    (`khunaji_jumal.txt`, `source_citations.json`, `qiyas_14400_summary.json`, `ml_report.json`,
-   `school_comparison.json`, `independent_audit.json`, `kalam_quotes.json`) + Windows (`Baslat_Mantik_Makinesi.bat`), macOS/Linux
+   `school_comparison.json`, `independent_audit.json`, `kalam_quotes.json`, `rule_quotes.json`) + Windows (`Baslat_Mantik_Makinesi.bat`), macOS/Linux
    (`start_machine.sh`), and PyInstaller (`build_exe.bat`) launchers.
-2. `Muwajjahat_Offline_Machine_v1.8.html`: Zero-install single HTML application containing
+2. `Muwajjahat_Offline_Machine_v1.9.html`: Zero-install single HTML application containing
    all 43,200 evaluated syllogism verdicts (14,400 × 3 historical schools) + interactive 15x15 Heatmap,
    live 3-Circle Venn SVG, Offline Tahlîl synthesizer, Yazma/Dark theme toggle,
    60 Immediate Inferences + live SVG Square of Opposition, 8 Vahdet-i Semâniye presets,
    7 Zabt Trees, 50 Cases, 14 Mugâlata, 37 Glossary terms, and Semerkandî Dawr checker.
-3. `Muwajjahat_Kulliyati_v1.8.md`: Full bilingual Markdown compendium.
+3. `Muwajjahat_Kulliyati_v1.9.md`: Full bilingual Markdown compendium.
 """
 
 from __future__ import annotations
@@ -34,7 +34,7 @@ from .umur_amme import STATUS_NOTE, get_question
 from .vahdet_and_tahlil import VAHDET_PRESETS
 from .zabt import ZabtVecihleriEngine
 
-PACKAGE_VERSION = "1.8"
+PACKAGE_VERSION = "1.9"
 if getattr(sys, "frozen", False):
     DEFAULT_PROJECT_ROOT = Path(getattr(sys, "_MEIPASS", Path(sys.executable).resolve().parent))
     DEFAULT_DIST_DIR = Path(sys.executable).resolve().parent / "dist"
@@ -50,7 +50,7 @@ def _safe_json_for_script(obj: Any) -> str:
 
 _BAT_LAUNCHER = """@echo off
 chcp 65001 >nul
-title Muwajjahat / Muveccehat Makinesi v1.8
+title Muwajjahat / Muveccehat Makinesi v1.9
 cd /d "%~dp0"
 if not exist ".venv\\Scripts\\python.exe" (
     echo [1/2] Python sanal ortami olusturuluyor (.venv)...
@@ -233,6 +233,7 @@ class MachinePackager:
                 "school_comparison.json",
                 "independent_audit.json",
                 "kalam_quotes.json",
+                "rule_quotes.json",
             ):
                 dfp = data_dir / data_name
                 if dfp.exists():

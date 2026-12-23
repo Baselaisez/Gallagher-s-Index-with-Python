@@ -1,4 +1,4 @@
-# Muwajjahāt / Müveccehât Machine (v1.8)
+# Muwajjahāt / Müveccehât Machine (v1.9)
 
 Complete Post-Classical Islamic Modal Logic & Kalām Workbench built cover-to-cover from **6 Classical Masterworks**, bridged with **Modern Symbolic Modal & Temporal Logic ($\Box / \Diamond / \mathbf{G} / \mathbf{F}$)** — and packaged as a **Downloadable 43,200-Verdict (3-School × 14,400-Mood) Portable & Offline Machine**:
 
@@ -9,6 +9,19 @@ Complete Post-Classical Islamic Modal Logic & Kalām Workbench built cover-to-co
 5. ***Mantık Risâleleri*** (*Suğrâ, Kübrâ, Dürre, Velediyye, Gurre, Mîzânü'l-Ezhân* — Seyyid Şerîf Cürcânî & Mehmed Hâlis Efendi, 348 pages)
 6. ***al-Ṣaḥāʾif al-Ilāhiyya*** (الصحائف الإلهية — Shams al-Dīn al-Samarqandī, 520 pages)
 
+### v1.9'da Yeni / New in v1.9
+
+- **Kâideler ve Şâhidleri** (Müstakil Denetim sekmesi, `witnesses`): Aks ve muhtelitâtın 14 bahsinde kimin ne dediği, İbn Arafe'nin *el-Muhtasar*'ındaki ibâreyle (Şâmile sayfasına bağlantılı). Yanında makinenin hangi sütununun aynı netîceyi verdiği ve denetleyicinin o sözü hangi okuyuşta geçerli bulduğu durur. / Who held what on 14 rules of conversion and mixed moods, in the words of Ibn ʿArafa's *Mukhtaṣar* with links to the pages, set beside the machine's three columns and the readings on which the checker finds each position valid.
+- **Şâmile'de Canlı Ara** (Üç Kitapta Ara sekmesi, `shamela`): Yalnız düğmeye basınca çalışır. Sorudaki (veya sorudan çıkarılan) Arapça ibâreler `mcp.shamela.ws` adresine gönderilir; başka bir şey gönderilmez, gelen metin saklanmaz. / Runs only when you press the button. It sends the Arabic phrases in, or derived from, your question to `mcp.shamela.ws` and nothing else, and stores nothing that comes back.
+- **Kelâm iktibasları**: Âmidî, Gazzâlî, Râzî ve Bâkıllânî'den, matbû sayfa numarasıyla on yeni ibâre. / Ten more quotations with printed page numbers.
+- **Kaynak araştırması / Resources**: [docs/RESOURCES.md](docs/RESOURCES.md).
+
+**Değişen kâideler / Changed rules** (varsayılan ve Kudemâ sütunlarının 14.400'er hükmü aynıdır; Fârâbî sütununda 286 netîce zayıfladı / all 14,400 verdicts of the default and Qudamāʾ columns are the same; 286 conclusions in the Fārābī column became weaker):
+- Fârâbî sütununda vasfiyye olmayan mûcebeler artık *mümkine-i âmme* olarak akseder; önceki netîceler bu okuyuşta çürüktü. Çürütülen darb sayısı 1.359'dan 1.305'e indi. / In the Fārābī column non-descriptional affirmatives now convert to a general possible; the earlier results were refuted on that reading. Refuted moods fall from 1,359 to 1,305.
+- Kudemâ sütununda iki hâssanın cüz'î sâlibesi aksetmez (İbn Arafe'nin ilk mantıkçılardan nakli). / In the Qudamāʾ column the particular negatives of the two khāṣṣas no longer convert, as Ibn ʿArafa reports of the earliest logicians.
+- “Ba‘zısında lâ-devâm” kaydı artık kıyâsın netîcesine taşınmaz. / The rider “not perpetually, of some” is no longer carried into a conclusion.
+- `verify --save` hatâ veriyordu, düzeltildi. / `verify --save` used to crash; fixed.
+
 ### v1.8'de Yeni / New in v1.8
 
 - **Umûr-ı Âmme** (sekme, `umur`): 5 bahiste 12 mesele. Mezhebler, kıyâs sûretinde deliller, itirazlar, modern karşılığı ve mukayesenin nerede bozulduğu. / Twelve general questions of kalām with positions, arguments as syllogisms, objections, the modern counterpart and its limits.
@@ -17,10 +30,10 @@ Complete Post-Classical Islamic Modal Logic & Kalām Workbench built cover-to-co
 - **Müstakil Denetim** (sekme, `verify`): Makinenin kâidelerini kullanmayan ikinci bir motor 14.400 darbı üç mezhebde sınar; Kıyâs Kurucu her netîcede onun görüşünü de gösterir. / A second engine that shares no rules with the machine tests every mood and gives a second opinion on each verdict.
 - **Kaynak etiketleri / Source labels**: her yer alıntı mı, bölüm başlığı mı, özet mi, modern yorum mu olduğunu söyler. / Each passage says whether it is a quotation, a section title, a summary or a modern interpretation.
 
-**Değişen kâide / Changed rule.** Küllî sâlibe zarûriyye, varsayılan (Şemsiyye / Gelenbevî) sütununda artık kendisi olarak değil *dâime-i mutlaka* olarak akseder; mevzû fiilen S olan ferdler ise eski kâidenin karşı örneği vardır. Kudemâ ve Fârâbî sütunlarında eski kâide durur. **Bu ayrımın kitaplara nisbeti metinden doğrulanmadı.** / In the default column a universal negative necessary proposition now converts to a perpetual, because the old rule has a counterexample when the subject means what is actually S. **Which book holds which rule has not been checked against the texts.**
+**Değişen kâide / Changed rule.** Küllî sâlibe zarûriyye, varsayılan (Şemsiyye / Gelenbevî) sütununda artık kendisi olarak değil *dâime-i mutlaka* olarak akseder; mevzû fiilen S olan ferdler ise eski kâidenin karşı örneği vardır. Kudemâ ve Fârâbî sütunlarında eski kâide durur. İbn Arafe'ye göre dâime sözü müteahhirînindir, “kendisi gibi” sözü İbn Sînâ ile Fahreddin er-Râzî'nindir. **Tahrîr ve Şemsiyye'nin kendi ibâreleri henüz karşılaştırılmadı.** / In the default column a universal negative necessary proposition now converts to a perpetual, because the old rule has a counterexample when the subject means what is actually S. Ibn ʿArafa ascribes the perpetual to the later logicians and “as itself” to Avicenna and Fakhr al-Dīn al-Rāzī. **The wording of the Taḥrīr and the Shamsiyya themselves has not been compared yet.**
 
 **Bilinen sınırlar / Known limits.**
-- Fârâbî sütununda çürütülen 1.359 darbın 189'u dışındakiler, vasfın bu okuyuşta nasıl anlaşılacağına dair bir kabûle bağlıdır; kesin hüküm sayılmamalıdır. / In the Fārābī column all but 189 of the 1,359 refuted moods depend on an assumption about the description, so they are not settled.
+- Fârâbî sütununda çürütülen 1.305 darbın 153'ü dışındakiler, vasfın bu okuyuşta nasıl anlaşılacağına dair bir kabûle bağlıdır; kesin hüküm sayılmamalıdır. / In the Fārābī column all but 153 of the 1,305 refuted moods depend on an assumption about the description, so they are not settled.
 - Kelâm delillerinin öncüllerine verilen cihetler metinlerde yazmaz; programın sûretlendirmesidir. Tercümeler de programa âittir. / The modes on the kalām premises are this program's formalisation, and the translations are its own.
 - *Tehzîb* için bölüm başlıkları, *Tahrîr* için özetler aranır. Kendi PDF'lerinizi `sources/` klasörüne koyup (veya `MUWAJJAHAT_SOURCES` ile klasörü gösterip) `index-books` çalıştırın. Bu metin bilgisayarınızda kalır, pakete ve depoya girmez. / Tahdhīb is searched by section title and Taḥrīr by summary until you index your own PDFs; that text stays on your computer.
 - ML modelleri makinenin kendi hükümleriyle eğitilir; yüksek isabet mantığın doğruluğunu göstermez. / The ML models are trained on the machine's own verdicts, so high accuracy does not show that the logic is right.
@@ -31,6 +44,8 @@ Complete Post-Classical Islamic Modal Logic & Kalām Workbench built cover-to-co
 .\.venv\Scripts\python.exe -m muwajjahat_machine ask "İki şey birbirinin sebebi olabilir mi?"
 .\.venv\Scripts\python.exe -m muwajjahat_machine study
 .\.venv\Scripts\python.exe -m muwajjahat_machine verify
+.\.venv\Scripts\python.exe -m muwajjahat_machine witnesses
+.\.venv\Scripts\python.exe -m muwajjahat_machine shamela "الواحد لا يصدر عنه إلا الواحد" --scope kalam
 .\.venv\Scripts\python.exe -m muwajjahat_machine index-books
 ```
 
@@ -40,7 +55,7 @@ Complete Post-Classical Islamic Modal Logic & Kalām Workbench built cover-to-co
   - **Yazma / Gece Teması (`📜 Yazma` / `🌙 Gece`)**: `localStorage` ile kalıcı Osmanlı yazma-kağıdı açık okuma teması (çevrimdışı HTML sürümde de `#theme-btn` ile aktif).
   - **Sekmeler Arası Derin Bağlantılar (`Aç →`)**: 15×15 Muhtelitât ısı haritası, Tahlîl-i Kıyâs, Kıyâs-ı Muzmar ve Kelâm Tenkid laboratuvarından tek tıkla Kıyâs Kurucu & Akademik Rapor (`.html`) sekmesine aktarım.
   - **Sistem Özeti (`GET /api/system/overview`) & Külliyât Bölüm 8**: 7 Zabt ağacı, 8 Vahdet örneği, Lawāḥiq/Kemâl-i Şartiyyât ve ML Kānûn özeti Markdown Külliyât'a eklendi.
-  - **Çevrimdışı HTML Paritesi**: `Muwajjahat_Offline_Machine_v1.8.html` içinde canlı 3-daire **Venn SVG (`#oq-venn`)**, **Çevrimdışı Tahlîl-i Kıyâs (`#ot-btn`)** ve **Yazma/Gece tema anahtarı (`#theme-btn`)**.
+  - **Çevrimdışı HTML Paritesi**: `Muwajjahat_Offline_Machine_v1.9.html` içinde canlı 3-daire **Venn SVG (`#oq-venn`)**, **Çevrimdışı Tahlîl-i Kıyâs (`#ot-btn`)** ve **Yazma/Gece tema anahtarı (`#theme-btn`)**.
 - **Lawāḥiq al-Qiyās ([lawahiq.py](src/muwajjahat_machine/lawahiq.py))**:
   - `MudmarEnthymemeEngine` (*Kıyâs-ı Muzmar*): Tek verilen öncül ve hedeflenen netîceden eksik/gizli öncülü (*mukaddime-i matviyye*) Şekl 1–4 × 15 cihet arasında en zayıf yeterli güçle bulur ve SVG şema çizer.
   - `TamthilUsuliEngine` (*Kıyâs-ı Temsîlî & 5 Kavâdih*): *Asl, Fer‘, İllet, Hüküm* üzerinden Şekl-1 ircâsı ve *Nakz, Fark, Adem-i Te'sîr, Kalb, Mu‘âraza* itiraz denetimi.
@@ -66,9 +81,9 @@ Complete Post-Classical Islamic Modal Logic & Kalām Workbench built cover-to-co
   - `TahlilEngine`: Hedef netîceden (*Matlûb*) Şekl 1–4 arası en zayıf yeterli öncül çiftlerini (*Ecved-i Delîl*) tersine sentezleme.
   - `SyllogismDiagramEngine`: 3 daireli, 8 oktantlı etkileşimli Venn/Euler SVG görselleştiricisi.
 - **Downloadable Standalone Machine ([packager.py](src/muwajjahat_machine/packager.py))**:
-  - `Muwajjahat-Machine-v1.8-Portable.zip` (self-contained source + cached ML/14,400-summary data + `Baslat_Mantik_Makinesi.bat` / `start_machine.sh` / `build_exe.bat`)
-  - `Muwajjahat_Offline_Machine_v1.8.html` (zero-install offline HTML app embedding **all 43,200 verdicts across 3 schools + interactive 15×15 heatmap + live 3-circle Venn SVG + Offline Tahlîl-i Kıyâs + Dark/Yazma theme**, 60 immediate inferences + live SVG Square of Opposition, 8 Vahdet presets, 7 Zabt trees, 50 cases, 14 fallacies, 37 glossary terms & Semerkandî Dawr checker)
-  - `Muwajjahat_Kulliyati_v1.8.md` (full bilingual Markdown compendium with Section 8: Zabt, Vahdet, Lawāḥiq & ML Kānûn)
+  - `Muwajjahat-Machine-v1.9-Portable.zip` (self-contained source + cached ML/14,400-summary data + `Baslat_Mantik_Makinesi.bat` / `start_machine.sh` / `build_exe.bat`)
+  - `Muwajjahat_Offline_Machine_v1.9.html` (zero-install offline HTML app embedding **all 43,200 verdicts across 3 schools + interactive 15×15 heatmap + live 3-circle Venn SVG + Offline Tahlîl-i Kıyâs + Dark/Yazma theme**, 60 immediate inferences + live SVG Square of Opposition, 8 Vahdet presets, 7 Zabt trees, 50 cases, 14 fallacies, 37 glossary terms & Semerkandî Dawr checker)
+  - `Muwajjahat_Kulliyati_v1.9.md` (full bilingual Markdown compendium with Section 8: Zabt, Vahdet, Lawāḥiq & ML Kānûn)
 - **Semerkandî (*es-Sahâifü'l-İlâhiyye*) & Cürcânî/Mîzânü'l-Ezhân Engine ([sahaif_and_risaleler.py](src/muwajjahat_machine/sahaif_and_risaleler.py))**: `DawrTasalsulEngine`, `SahaifOntologyEngine`, `CurcaniMunazaraAndNisabEngine` + **50 Case Studies**.
 - **Turkish-First (`🇹🇷 Türkçe` Default) & English (`🇬🇧 English`) Interface** + Arabic Script across **19 Web Tabs**.
 - **Zabt Vecihleri (Hasr-ı Aklî) Motoru ([zabt.py](src/muwajjahat_machine/zabt.py))**: 7 kanonik ikili bölünme (*tardîd*) ağacı (*15 Müveccehât*, *6 Yakîniyyât*, *4 Eşkâl*, *5 Külliyât*, *8 Delâlet*, *5 Şartıyyât*, *5 Sınâ‘ât*), İnteraktif Sınıflandırma Sihirbazı, 15 Müveccehât çakışmasız 4-koordinat matrisi ve Şekl 1–4 için canlı 16-Darb eleme tablosu.

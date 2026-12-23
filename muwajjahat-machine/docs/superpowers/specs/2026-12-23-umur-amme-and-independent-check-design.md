@@ -29,6 +29,12 @@
 
 ## Open, for a reader of the texts
 
-1. The wording in *Taḥrīr* and *Shamsiyya* on converting the universal negative necessary proposition.
+1. The wording in *Taḥrīr* and *Shamsiyya* on converting the universal negative necessary proposition. v1.9 adds what Ibn ʿArafa reports about it (`witnesses.py`), which is not a substitute for the two books.
 2. How a descriptional premise is meant when the subject is read as "what can be S" (the Fārābī column).
 3. The modes given to the kalām premises.
+
+## Added in v1.9
+
+- `witnesses.py`: each disputed rule as a list of positions (holder, stated result, test cases, quotation). Which column agrees and on which of the four readings the position is valid are both computed. Nothing about validity is typed in by hand.
+- **When a rule is changed.** Only where the machine contradicted itself, or where the checker refuted a rule on both readings of the mashrūṭa. Where a column merely differs from what Ibn ʿArafa reports, the page says so and the rule stays.
+- `shamela_live.py`: runs only on request, sends only Arabic phrases, builds page addresses itself from the two numbers in the reply, and stores nothing. "Books of kalām" is a fixed list of titles, because a search of the whole creed category is dominated by works written against kalām.

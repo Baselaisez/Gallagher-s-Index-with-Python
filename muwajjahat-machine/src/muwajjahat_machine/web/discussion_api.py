@@ -8,11 +8,12 @@ from typing import Any
 from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel, Field
 
-from .. import meaning_search, study
+from .. import meaning_search, shamela_live, study
 from ..independent_audit import SCHOOL_READING, audit_moods, check_mood, get_checker, load_audit
 from ..modalities import ALL_CORE_MODALITY_IDS
 from ..syllogism import LogicSchool
 from ..umur_amme import STATUS_NOTE, get_question, list_questions
+from ..witnesses import compare
 
 router = APIRouter()
 DEFAULT_SCHOOL = LogicSchool.SHAMSIYYA_GELENBEVI.value
@@ -40,6 +41,17 @@ def umur_question(question_id: str, school: str = DEFAULT_SCHOOL) -> dict[str, A
 @router.get("/api/ask")
 def ask(q: str = Query(default="", max_length=400), per_book: int = Query(default=3, ge=1, le=10)) -> dict[str, Any]:
     return meaning_search.search(q, per_book)
+
+
+@router.get("/api/shamela")
+def shamela(q: str = Query(min_length=1, max_length=400), scope: str = "mantiq") -> dict[str, Any]:
+    """Sends the Arabic search phrases to mcp.shamela.ws. Called only when the user presses the button."""
+    try:
+        return shamela_live.search(q, scope)
+    except KeyError as exc:
+        raise HTTPException(status_code=400, detail="Unknown scope") from exc
+    except shamela_live.ShamelaUnavailable as exc:
+        raise HTTPException(status_code=502, detail="The library could not be reached") from exc
 
 
 class HistoryItem(BaseModel):
@@ -106,6 +118,11 @@ def audit_summary() -> dict[str, Any]:
         }
     return {"frames": rep["frames"], "wasf_reading": rep["wasf_reading"], "schools": schools,
             "lattice": rep["lattice"], "contradiction_errors": len(rep["contradiction"])}
+
+
+@router.get("/api/witnesses")
+def witnesses() -> dict[str, Any]:
+    return {"rules": compare()}
 
 
 @lru_cache(maxsize=3)

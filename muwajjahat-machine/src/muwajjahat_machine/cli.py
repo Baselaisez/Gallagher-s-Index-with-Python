@@ -41,7 +41,7 @@ from .exporter import (
 )
 from . import meaning_search, study
 from .immediate import ImmediateInferenceEngine
-from .independent_audit import load_audit, run_full_audit, save_audit
+from .independent_audit import load_audit, save_audit
 from .kalam_critique import CASE_CATEGORIES, CLASSICAL_CASES, DeepMuwajjahatCritic
 from .lawahiq import (
     ENTHYMEME_PRESETS,
@@ -77,6 +77,7 @@ from .shartiyyat import (
 )
 from .treatise import TREATISE_PRESETS, TreatiseAuditor
 from .umur_amme import get_question, list_questions
+from . import shamela_live, witnesses
 from .vahdet_and_tahlil import TahlilEngine, VahdetiSemaniyeEngine
 from .syllogism import Figure, LogicSchool, QiyasEngine, Syllogism
 from .tasavvurat import ConceptTerm, TasavvuratEngine
@@ -376,10 +377,48 @@ def _cmd_study(args: argparse.Namespace, console: Console) -> int:
             console.print(f"[red]{g['mistake_text'][lang]}[/]\n{'Doğrusu' if tr else 'Answer'}: [bold]{g['answer_label'][lang]}[/]. {escape(g['why'][lang])}")
 
 
+def _cmd_witnesses(args: argparse.Namespace, console: Console) -> int:
+    lang, tr = args.lang, args.lang == "tr"
+    subject = {"actual": "S fiilen S olan" if tr else "S is what is actually S", "possible": "S olması mümkin olan" if tr else "S is what can be S"}
+    wasf = {"ma_dama": "vasıf sürdükçe" if tr else "while the description holds", "bi_shart": "vasıf şartıyla" if tr else "on condition of the description"}
+    for rule in witnesses.compare():
+        console.print(f"\n[bold cyan]{rule['title'][lang]}[/]")
+        for p in rule["positions"]:
+            q = p["quote"]
+            console.print(f"  [bold]{escape(p['holders'][lang])}[/]: {escape(p['result'][lang])}")
+            console.print(f"    «{q['text']}»  {q['url']}")
+            on = ("her okuyuşta" if tr else "on every reading") if p["holds_everywhere"] else "; ".join(
+                f"{subject[h['subject']]}, {wasf[h['wasf']]}" for h in p["holds_on"]) or ("denenen hiçbir okuyuşta" if tr else "on none of the readings tried")
+            console.print(f"    {'Aynı netîceyi veren sütunlar' if tr else 'Columns that agree'}: {', '.join(p['agrees']) or '—'}")
+            console.print(f"    {'Denetleyiciye göre geçerli' if tr else 'Valid by the checker'}: {on}")
+        if rule["note"]:
+            console.print(f"  [dim]{escape(rule['note'][lang])}[/]")
+    return 0
+
+
+def _cmd_shamela(args: argparse.Namespace, console: Console) -> int:
+    tr = args.lang == "tr"
+    phrases = shamela_live.phrases_for(args.question)
+    if not phrases:
+        console.print("[yellow]" + ("Soruda bilinen bir ıstılah yok; Arapça bir ibâre yazın." if tr else "No known term in the question; type an Arabic phrase.") + "[/]")
+        return 1
+    console.print(f"[dim]{'mcp.shamela.ws adresine gönderiliyor' if tr else 'Sending to mcp.shamela.ws'}: {' · '.join(phrases)}[/]")
+    try:
+        res = shamela_live.search(args.question, args.scope, args.limit)
+    except shamela_live.ShamelaUnavailable as exc:
+        console.print(f"[red]{'Kütüphâneye ulaşılamadı' if tr else 'The library could not be reached'}:[/] {escape(str(exc))}")
+        return 1
+    if not res["hits"]:
+        console.print("Bu kitaplarda bir yer bulunamadı." if tr else "Nothing was found in these books.")
+    for h in res["hits"]:
+        console.print(f"\n[bold]{escape(h['citation'])}[/]  {h['url']}\n{escape(h['text'])}")
+    return 0
+
+
 def _cmd_verify(args: argparse.Namespace, console: Console) -> int:
     if args.save:
         console.print("[cyan]14.400 × 3 …[/]")
-        save_audit(run_full_audit())
+        save_audit()
     rep = load_audit()
     tr = args.lang == "tr"
     head = (("Mezheb", "Müntic", "Doğrulanan", "Çürütülen", "Öncülleri çelişen", "Daha kuvvetlisi mümkin") if tr else
@@ -823,6 +862,15 @@ def build_parser() -> argparse.ArgumentParser:
     p_ver.add_argument("--save", action="store_true", help="Denetimi yeniden çalıştır ve data/independent_audit.json dosyasını yenile")
     p_ver.add_argument("--lang", default="tr", choices=["tr", "en"])
 
+    p_wit = sub.add_parser("witnesses", help="İhtilâflı kâideler: kim ne demiş (İbn Arafe), makine ne veriyor, hangi okuyuşta geçerli")
+    p_wit.add_argument("--lang", default="tr", choices=["tr", "en"])
+
+    p_shm = sub.add_parser("shamela", help="Şâmile'de canlı ara (Arapça ibâreler mcp.shamela.ws adresine gönderilir)")
+    p_shm.add_argument("question")
+    p_shm.add_argument("--scope", default="mantiq", choices=list(shamela_live.SCOPES))
+    p_shm.add_argument("--limit", type=int, default=6, choices=range(1, 21))
+    p_shm.add_argument("--lang", default="tr", choices=["tr", "en"])
+
     sub.add_parser("index-books", help="Kendi PDF'lerinizin metnini mânâ aramasına ekle (yalnız bu bilgisayarda kalır)")
 
     p_cmp = sub.add_parser("compendium", help="Generate complete bilingual Muwajjahāt Markdown compendium")
@@ -857,6 +905,10 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_audit(args, console)
     if args.command == "umur":
         return _cmd_umur(args, console)
+    if args.command == "witnesses":
+        return _cmd_witnesses(args, console)
+    if args.command == "shamela":
+        return _cmd_shamela(args, console)
     if args.command == "ask":
         return _cmd_ask(args, console)
     if args.command == "study":

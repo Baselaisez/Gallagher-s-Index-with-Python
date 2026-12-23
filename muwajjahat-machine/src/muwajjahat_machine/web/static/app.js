@@ -11,7 +11,7 @@ let UI_LANG = 'tr';
 
 const I18N = {
   en: {
-    app_title: 'Muwajjahāt / Müveccehât Machine v1.8',
+    app_title: 'Muwajjahāt / Müveccehât Machine v1.9',
     app_sub: '6 Masterworks · General Questions · Ctrl+K Search · Yazma/Gece Theme · Lawāḥiq · Treatise · Hypotheticals · ML Kānūn · 43,200 Offline',
     mz_title: 'Kıyâs-ı Muzmar (Enthymeme / Missing Premise Solver)',
     tr_title: 'Multi-Premise Treatise & Kalām Discourse Auditor',
@@ -33,6 +33,10 @@ const I18N = {
     ask_title: 'Search the Three Books by Meaning',
     ask_desc: 'Ask in Turkish, Arabic or English. Passages from Tahdhīb, Taḥrīr and Gelenbevî appear side by side. Each one says whether it is a quotation, a section title or a summary.',
     ask_btn: 'Search',
+    sh_title: 'Search Shamela Live', sh_btn: 'Send to Shamela',
+    sh_desc: 'Pressing the button sends Arabic phrases taken from the question above over the internet to mcp.shamela.ws. What comes back is for discovery; open the page and check the wording and context before you quote it.',
+    wt_title: 'The Rules and Their Witnesses',
+    wt_desc: 'Who held what on the disputed rules, in the words of Ibn ʿArafa’s Mukhtaṣar (d. 803/1401). Beside each position: which of the machine’s columns gives the same result, and on which reading the checker finds it valid. Ibn ʿArafa is a later reporter; the text of the Taḥrīr and the Shamsiyya has not been compared yet.',
     st_title: 'Study Path',
     st_desc: 'A lesson opens when the ones before it are mastered. When you make a mistake, a question where that mistake is possible comes back. Your progress stays in this browser.',
     st_reset: 'Delete my progress',
@@ -99,7 +103,7 @@ const I18N = {
     mun_out_title: 'Disputation Transcript & Source Excerpts',
   },
   tr: {
-    app_title: 'Müveccehât ve Kıyâs Makinesi v1.8',
+    app_title: 'Müveccehât ve Kıyâs Makinesi v1.9',
     app_sub: '6 Kaynak · Umûr-ı Âmme · Ctrl+K Arama · Yazma/Gece · Muzmar / Temsîl / Hasriyye · Risâle · Şartiyyât · Kānûn-ı ML · 43.200 Çevrimdışı',
     mz_title: 'Kıyâs-ı Muzmar (Gizli Öncül Bulucu / Enthymeme Solver)',
     tr_title: 'Çok-Öncüllü Risâle & Kelâm Argümanı Denetleyicisi',
@@ -121,6 +125,10 @@ const I18N = {
     ask_title: 'Üç Kitapta Mânâya Göre Ara',
     ask_desc: 'Türkçe, Arapça veya İngilizce sorun. Tehzîb, Tahrîr ve Gelenbevî’den yerler yan yana gelir. Her birinin alıntı mı, bölüm başlığı mı, özet mi olduğu yazar.',
     ask_btn: 'Ara',
+    sh_title: 'Şâmile’de Canlı Ara', sh_btn: 'Şâmile’ye gönder',
+    sh_desc: 'Düğmeye basınca yukarıdaki sorudan çıkarılan Arapça ibâreler internet üzerinden mcp.shamela.ws adresine gönderilir. Bulunan parçalar keşif içindir; alıntılamadan önce sayfayı açıp metni ve bağlamı kontrol edin.',
+    wt_title: 'Kâideler ve Şâhidleri',
+    wt_desc: 'İhtilâflı kâidelerde kimin ne dediği, İbn Arafe’nin (ö. 803/1401) el-Muhtasar’ındaki ibâreyle. Yanında makinenin hangi sütununun aynı netîceyi verdiği ve denetleyicinin o sözü hangi okuyuşta geçerli bulduğu yazar. İbn Arafe sonraki bir nâkildir; Tahrîr ve Şemsiyye metinleriyle karşılaştırma henüz yapılmadı.',
     st_title: 'Ders Yolu',
     st_desc: 'Bir ders, öncekiler öğrenilince açılır. Hatâ yaptığınızda, aynı hatânın mümkün olduğu bir soru geri gelir. İlerlemeniz bu tarayıcıda kalır.',
     st_reset: 'İlerlememi sil',
@@ -2655,6 +2663,7 @@ function initDiscussionTabs() {
   document.getElementById('au-school').innerHTML = schools;
   document.getElementById('um-school').addEventListener('change', () => UMUR.current && openUmur(UMUR.current.id));
   document.getElementById('ask-form').addEventListener('submit', (e) => { e.preventDefault(); runAsk(); });
+  document.getElementById('sh-btn').addEventListener('click', runShamela);
   document.getElementById('st-reset-btn').addEventListener('click', () => {
     if (!window.confirm(L2('Bütün ilerlemeniz silinsin mi?', 'Delete all your progress?'))) return;
     STUDY.history = [];
@@ -2670,7 +2679,7 @@ function initDiscussionTabs() {
 
 /** Called on every language change, before or after the tabs were opened. */
 function renderDiscussionTabs() {
-  renderUmurList(); renderUmur(); renderAskSamples(); renderAsk(); renderStudy(); renderAuditFilters(); renderAudit(); renderAuditList();
+  renderUmurList(); renderUmur(); renderAskSamples(); renderAsk(); renderStudy(); renderAuditFilters(); renderAudit(); renderAuditList(); renderShamela(); renderWitnesses();
   document.getElementById('ask-q').placeholder = L2('Sorunuzu yazın…', 'Type your question…');
   if (document.getElementById('q-second-opinion')?.innerHTML) showSecondOpinion();
 }
@@ -2832,6 +2841,44 @@ function renderAsk() {
     ? `<h2 style="color:var(--accent);font-size:1.12rem;">${L2('Öteki kitaplar', 'Other books')}</h2><div class="grid-3">${d.others.map(column).join('')}</div>` : '';
 }
 
+// ---------- Live search in Shamela (only when the button is pressed) ----------
+const SHAMELA = { data: null, busy: false, failed: false };
+const SHAMELA_SCOPES = [['mantiq', 'Mantık kitapları', 'Books on logic'], ['kalam', 'Kelâm kitapları', 'Books of kalām'], ['all', 'Bütün kütüphâne', 'The whole library']];
+
+async function runShamela() {
+  const q = document.getElementById('ask-q').value.trim();
+  if (!q) return document.getElementById('ask-q').focus();
+  if (SHAMELA.busy) return;
+  Object.assign(SHAMELA, { busy: true, failed: false, data: null });
+  renderShamela();
+  try {
+    SHAMELA.data = await getJSON(`/api/shamela?scope=${document.getElementById('sh-scope').value}&q=${encodeURIComponent(q)}`);
+  } catch { SHAMELA.failed = true; }
+  SHAMELA.busy = false;
+  renderShamela();
+}
+
+function renderShamela() {
+  const sel = document.getElementById('sh-scope'), keep = sel.value || 'mantiq';
+  sel.innerHTML = SHAMELA_SCOPES.map(([id, tr, en]) => `<option value="${id}">${L2(tr, en)}</option>`).join('');
+  sel.value = keep;
+  document.getElementById('sh-btn').disabled = SHAMELA.busy;
+  const box = document.getElementById('sh-results'), d = SHAMELA.data;
+  if (SHAMELA.busy) { box.innerHTML = `<p class="muted">${L2('Şâmile’de aranıyor…', 'Searching Shamela…')}</p>`; return; }
+  if (SHAMELA.failed) {
+    box.innerHTML = `<p>${L2('Şâmile’ye ulaşılamadı. İnternet bağlantınızı kontrol edip düğmeye yeniden basın; makinenin geri kalanı internetsiz çalışır.', 'Shamela could not be reached. Check your internet connection and press the button again; the rest of the machine works offline.')}</p>`;
+    return;
+  }
+  if (!d) { box.innerHTML = ''; return; }
+  if (!d.sent.length) {
+    box.innerHTML = `<p class="muted">${L2('Soruda bilinen bir ıstılah bulunamadığı için hiçbir şey gönderilmedi. Arapça bir ibâre yazmayı deneyin.', 'Nothing was sent, because no known term was found in the question. Try typing an Arabic phrase.')}</p>`;
+    return;
+  }
+  box.innerHTML = `<p class="muted">${L2('Gönderilen ibâreler', 'Phrases sent')}: <bdi lang="ar">${d.sent.map(esc).join(' · ')}</bdi></p>`
+    + (d.hits.map(h => `<div class="citation-box"><div><a href="${esc(h.url)}" target="_blank" rel="noopener noreferrer" lang="ar"><bdi>${esc(h.citation)}</bdi></a></div><div class="ar-line" lang="ar">${esc(h.text)}</div></div>`).join('')
+      || `<p class="muted">${L2('Bu kitaplarda bir yer bulunamadı. Kapsamı genişletin veya Arapça bir ibâre yazın.', 'Nothing was found in these books. Widen the scope or type an Arabic phrase.')}</p>`);
+}
+
 // ---------- Study path ----------
 async function loadStudy(restart = false) {
   if (STUDY.q && !restart) return;
@@ -2957,6 +3004,7 @@ async function loadAudit() {
   } catch { return failBox(document.getElementById('au-summary'), loadAudit); }
   renderAudit();
   loadAuditList();
+  loadWitnesses();
 }
 
 function renderAuditFilters() {
@@ -2988,12 +3036,48 @@ function renderAudit() {
       <tr><td>${L2('Çürütülen akisler', 'Refuted conversions')}</td>${ids.map(i => `<td>${conv[i].refuted_conversions.length}</td>`).join('')}</tr>
     </tbody></table>
     <div class="citation-box"><strong>${L2('Zarûriyye-i mutlaka sâlibesi', 'The absolute necessary negative')}</strong>
-      <div>${L2('v1.7’de küllî sâlibe zarûriyye bütün mezheblerde kendisi olarak aksederdi. Mevzû fiilen S olan ferdler ise bunun karşı örneği vardır; bu yüzden müteahhirîn sütununda artık dâime-i mutlaka olarak akseder. Kudemâ ve Fârâbî sütunlarında eski kâide durur. Bu ayrımın hangi kitapta nasıl geçtiği henüz metinden doğrulanmadı.',
-        'In v1.7 a universal negative necessary proposition converted as itself in every school. If the subject means what is actually S, that has a counterexample, so in the later school’s column it now converts to a perpetual. The earlier rule stands in the Qudamāʾ and Fārābī columns. How each book words this distinction has not yet been checked against the texts.')}</div></div>
+      <div>${L2('v1.7’de küllî sâlibe zarûriyye bütün mezheblerde kendisi olarak aksederdi. Mevzû fiilen S olan ferdler ise bunun karşı örneği vardır; bu yüzden müteahhirîn sütununda artık dâime-i mutlaka olarak akseder. Kudemâ ve Fârâbî sütunlarında eski kâide durur. İbn Arafe’ye göre dâime sözü müteahhirînin, “kendisi gibi” sözü İbn Sînâ ile Fahreddin er-Râzî’nindir (aşağıdaki “Kâideler ve Şâhidleri”). Tahrîr ve Şemsiyye’nin kendi ibâreleri henüz karşılaştırılmadı.',
+        'In v1.7 a universal negative necessary proposition converted as itself in every school. If the subject means what is actually S, that has a counterexample, so in the later school’s column it now converts to a perpetual. The earlier rule stands in the Qudamāʾ and Fārābī columns. Ibn ʿArafa ascribes the perpetual to the later logicians and “as itself” to Avicenna and Fakhr al-Dīn al-Rāzī (see “The Rules and Their Witnesses” below). The wording of the Taḥrīr and the Shamsiyya has not been compared yet.')}</div></div>
     <div class="citation-box"><strong>${L2('Fârâbî sütunu', 'The Fārābī column')}</strong>
       <div>${L2(`Burada mevzû “S olması mümkin” diye okunur. Çürütülen ${conv.farabi_imkan.refuted.toLocaleString('tr')} darbın ${conv.farabi_imkan.refuted_without_wasfi} tanesinde vasfiyye öncül yoktur; geri kalanı, vasfın bu okuyuşta nasıl anlaşılacağına dair bizim kabûlümüze bağlıdır. Kesin hüküm saymayın.`,
         `Here the subject is read as “what can be S”. Of the ${conv.farabi_imkan.refuted.toLocaleString('en')} refuted moods, ${conv.farabi_imkan.refuted_without_wasfi} have no descriptional premise; the rest depend on our own assumption about how the description is meant under that reading. Do not take them as settled.`)}</div></div>
     <p class="muted">${L2('Denetleyici en çok üç âlem veya üç vakitli küçük durumları tarar. Çürütme kesindir; “doğrulanan”, bu durumlarda karşı örnek bulunmadığı demektir.', 'The checker searches small situations of up to three worlds or three times. A refutation is conclusive; “confirmed” means that no counterexample exists among these.')}</p>`;
+}
+
+let WITNESSES = null;
+async function loadWitnesses() {
+  if (WITNESSES) return;
+  try {
+    WITNESSES = (await getJSON('/api/witnesses')).rules;
+  } catch { return failBox(document.getElementById('wt-list'), loadWitnesses); }
+  renderWitnesses();
+}
+
+function quoteHtml(q) {
+  const where = q.page ? `${L2('s.', 'p.')} ${q.page}` : `${L2('Şâmile sayfası', 'Shamela page')} ${q.shamela_page}`;
+  return `<div class="ar-line" lang="ar">«${esc(q.text)}»</div><div class="tr-line">${tx(q)}</div>
+    <div class="muted"><a href="${esc(q.url)}" target="_blank" rel="noopener noreferrer">${esc(q.book_title)}, ${where}</a></div>`;
+}
+
+function readingText(p) {
+  if (p.holds_everywhere) return L2('Her okuyuşta geçerli', 'Valid on every reading');
+  if (!p.holds_on.length) return L2('Denenen hiçbir okuyuşta geçerli değil', 'Valid on none of the readings tried');
+  const subjects = [...new Set(p.holds_on.map(h => h.subject))], wasfs = [...new Set(p.holds_on.map(h => h.wasf))];
+  const S = { actual: L2('“S” fiilen S olan demekse', 'if “S” means what is actually S'), possible: L2('“S” S olması mümkin olan demekse', 'if “S” means what can be S') };
+  const V = { ma_dama: L2('meşrûta “vasıf sürdükçe” zarûrî ise', 'the mashrūṭa is necessary while the description holds'), bi_shart: L2('meşrûta “vasıf şartıyla” zarûrî ise', 'the mashrūṭa is necessary on condition of the description') };
+  return `${L2('Ancak şu okuyuşta geçerli: ', 'Valid only ')}${subjects.map(s => S[s]).join(L2(' veya ', ' or '))}${wasfs.length === 1 ? L2(' ve ', ' and ') + V[wasfs[0]] : ''}`;
+}
+
+function renderWitnesses() {
+  if (!WITNESSES) return;
+  const names = { shamsiyya_gelenbevi: L2('Şemsiyye / Gelenbevî', 'Shamsiyya / Gelenbevî'), qudama: L2('Kudemâ', 'Qudamāʾ'), farabi_imkan: L2('Fârâbî', 'al-Fārābī') };
+  document.getElementById('wt-list').innerHTML = WITNESSES.map(r => `<details class="citation-box" ${r.id === 'nec_e' ? 'open' : ''}><summary><strong>${tx(r.title)}</strong></summary>
+    ${r.positions.map((p, i) => `<div style="margin-top:10px;"><div><strong>${tx(p.holders)}</strong>: ${tx(p.result)}</div>
+      ${i && p.quote.text === r.positions[i - 1].quote.text ? '' : quoteHtml(p.quote)}
+      <div>${L2('Makinede', 'In the machine')}: ${p.agrees.length ? p.agrees.map(s => `<span class="badge">${esc(names[s] || s)}</span>`).join(' ') : L2('hiçbir sütun', 'no column')}</div>
+      <div>${L2('Denetleyici', 'Checker')}: ${readingText(p)}</div></div>`).join('')}
+    ${r.why ? `<div style="margin-top:10px;"><strong>${L2('Metindeki gerekçe', 'The reason given in the text')}</strong>${quoteHtml(r.why)}</div>` : ''}
+    ${r.note ? `<p class="muted" style="margin:10px 0 0;">${tx(r.note)}</p>` : ''}</details>`).join('');
 }
 
 async function loadAuditList() {

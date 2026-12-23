@@ -10,7 +10,7 @@ Also provides machine-readable fallacy codes (*ʿillat al-ʿuqm*) and minimal 1-
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from enum import Enum, IntEnum
 
 from .immediate import NECESSARY_E_CONVERSE, ImmediateInferenceEngine
@@ -201,6 +201,11 @@ class QiyasEngine:
             (syl.figure.value, syl.minor.form.value, syl.major.form.value),
             f"Unrecognized Mood ({syl.minor.form.value}{syl.major.form.value})",
         )
+        # The converse of a khāṣṣa E carries the rider "of some, not perpetually". That rider is about some
+        # of its own subject and says nothing of the other terms, so as a premise it counts as an ʿurfiyya ʿāmma.
+        if self._PARTIAL in (syl.minor.modality.id, syl.major.modality.id):
+            plain = self.evaluate(Syllogism(syl.figure, self._without_rider(syl.minor), self._without_rider(syl.major)))
+            return replace(plain, minor=syl.minor, major=syl.major)
         if syl.figure == Figure.FIRST:
             return self._eval_fig1(syl, mood_name)
         if syl.figure == Figure.SECOND:
@@ -208,6 +213,11 @@ class QiyasEngine:
         if syl.figure == Figure.THIRD:
             return self._eval_fig3(syl, mood_name)
         return self._eval_fig4(syl, mood_name)
+
+    _PARTIAL = "urfiyya_la_daima_fil_bad"
+
+    def _without_rider(self, p: Proposition) -> Proposition:
+        return Proposition.make(p.subject, p.predicate, p.form, "urfiyya_amma") if p.modality.id == self._PARTIAL else p
 
     def _sterile(
         self,
@@ -766,7 +776,12 @@ class QiyasEngine:
             if mjm.id in _DHATI_DAWAM:
                 conc_mod = get_modality("daima_mutlaqa")
             else:
-                conv_min = self.imm.convert_simple(syl.minor).converse
+                # All majors left here are descriptional. A mashrūṭa excludes M in every world for as long as
+                # something is P, so even a merely possible M is at some time actually not P: the conclusion
+                # keeps the strength of the ordinary conversion and does not fall to a bare possibility.
+                conv_min = ImmediateInferenceEngine().convert_simple(syl.minor).converse
+                if conv_min is None:  # a possible minor, admitted only in the Fārābī column
+                    conv_min = self.imm.convert_simple(syl.minor).converse
                 assert conv_min is not None
                 strip_ld = {"hiniyya_la_daima": "hiniyya_mutlaqa"}
                 conc_mod = get_modality(strip_ld.get(conv_min.modality.id, conv_min.modality.id))

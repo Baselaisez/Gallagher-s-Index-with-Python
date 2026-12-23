@@ -43,13 +43,13 @@ def test_study_round_trip():
 
 def test_audit():
     s = client.get("/api/audit").json()["schools"]
-    assert (s["shamsiyya_gelenbevi"]["refuted"], s["qudama"]["refuted"], s["farabi_imkan"]["refuted"]) == (0, 4, 1359)
+    assert (s["shamsiyya_gelenbevi"]["refuted"], s["qudama"]["refuted"], s["farabi_imkan"]["refuted"]) == (0, 4, 1305)
     for v in s.values():
         assert v["confirmed"] + v["refuted"] + v["clashing"] == v["productive"]
     rows = client.get("/api/audit/list", params={"school": "qudama", "kind": "refuted", "figure": 2}).json()
     assert rows["total"] == 3
     rows = client.get("/api/audit/list", params={"school": "farabi_imkan", "kind": "refuted"}).json()
-    assert rows["total"] == 1359 and len(rows["rows"]) == 40
+    assert rows["total"] == 1305 and len(rows["rows"]) == 40
     assert client.post("/api/audit/mood", json={**MOOD, "school": "qudama"}).json()["verdict"] == "refuted"
     assert client.post("/api/audit/mood", json=MOOD).json()["verdict"] == "agree"
     assert client.post("/api/audit/mood", json={**MOOD, "minor_modality": "nope"}).status_code == 400
