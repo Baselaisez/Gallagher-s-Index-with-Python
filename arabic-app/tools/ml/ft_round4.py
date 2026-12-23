@@ -223,11 +223,11 @@ def cmd_build(A):
     if A.verse: T += verse_rows(A.verse)
     raw = (d3 / "wall.bin").read_bytes(); G = {raw[i:i + 8] for i in range(0, len(raw), 8)}
     for p in A.eval_rows: G.update(R3.dig(x) for r in R3.rows_of(p) for x in R3.items(r["words"]))
-    H = [r for r in P if r["split"] == "dev"]; GS = {R3.dig(x) for r in S + H for x in R3.items(r["words"])}; GX = more(A)
-    assert not any(R3.hit(r["words"], GX - GS) for r in P if r["split"] == "train"), "a picked row behind the extra wall"
-    n0 = len(T); T = [r for r in T if not any(R3.hit(r["words"], g) for g in (G, GS, GX))]; lost = n0 - len(T); B = []; gb = {r["group"] for r in H}; wall = 0
+    H = [r for r in P if r["split"] == "dev"]; GS = {R3.dig(x) for r in S + H for x in R3.items(r["words"])}; GX = more(A); GN = GX - GS; GA = G | GS | GX
+    assert not any(R3.hit(r["words"], GN) for r in P if r["split"] == "train"), "a picked row behind the extra wall"
+    n0 = len(T); T = [r for r in T if not R3.hit(r["words"], GA)]; lost = n0 - len(T); B = []; gb = {r["group"] for r in H}; wall = 0
     for r in R3.rows_of(d3 / "bare.jsonl.gz"):          # letters only, as in round 3, without the held-out books
-        if r["group"] in gb or any(R3.hit(r["words"], g) for g in (GS, G, GX)): wall += 1; continue
+        if r["group"] in gb or R3.hit(r["words"], GA): wall += 1; continue
         B.append(r)
         if len(B) >= (600 if A.tiny else A.transfer): break
     X = [r for r in P if r["split"] == "train"]
