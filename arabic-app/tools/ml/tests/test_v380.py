@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """(v380-DIR) unit tests of the corrections of the review of 23 Dec 2026 in the data and export tools; no torch, no page, no text of an
 owner's row (made-up words only). Run: python3 -m unittest discover -s tools/ml/tests"""
-import collections, pathlib, sys, unittest
+import collections, json, pathlib, shutil, subprocess, sys, tempfile, unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 for d in ("tools/ml", "tools"): sys.path.insert(0, str(ROOT / d))
@@ -57,6 +57,25 @@ class WordRefutes(unittest.TestCase):
             for r in D.read_jsonl(ROOT / "content/eval" / (f + ".jsonl")):
                 for w in r["words"]:
                     for c in [w] + (w.get("src") or []): self.assertFalse(c.get("cls") and IC.word_refutes(c["cls"], w["w"]), "%s #%d" % (r["id"], w["i"]))
+
+
+@unittest.skipIf(shutil.which("node") is None, "node is not installed")
+class LockedFloor(unittest.TestCase):
+    """--floor of the locked vowelling test, in a folder that holds the tool and a floor file and NO locked set: it must answer before it reads"""
+    def run_with(self, floor):
+        with tempfile.TemporaryDirectory() as d:
+            t = pathlib.Path(d); (t / "tools").mkdir(); (t / "content/eval").mkdir(parents=True); shutil.copy(ROOT / "tools/eval_locked_vowel.js", t / "tools")
+            (t / "content/eval/locked_vowel_floor.json").write_text(json.dumps(floor), encoding="utf-8")
+            tool = str(t / "tools/eval_locked_vowel.js"); r = subprocess.run(["node", tool, "--floor"], capture_output=True, text=True, encoding="utf-8", timeout=60)
+            js = "const L=require(process.argv[1]);const z={whole:[70,100],stem:[0,0],ending:[0,0],pEnding:[0,0],offered:[0,0],tier:{certain:[9,10]},crashes:0,empties:0};process.stdout.write(JSON.stringify(L.floors(z)))"
+            f = subprocess.run(["node", "-e", js, tool], capture_output=True, text=True, encoding="utf-8", timeout=60); return r, json.loads(f.stdout)
+
+    def test_no_floor_is_a_failure_and_a_floor_is_compared(self):
+        r, f = self.run_with({"floor_v369_gpl_prior": {"whole": 77.0}, "locked8": {"whole": 71.2}})
+        self.assertEqual(r.returncode, 1); self.assertIn("no floor is pinned", r.stderr); self.assertEqual(len(f), 1)
+        self.assertIn("no floor is pinned", f[0])
+        r, f = self.run_with({"floor": {"whole": 77.0}}); self.assertNotIn("no floor is pinned", r.stderr); self.assertEqual(len(f), 1); self.assertIn("below the pinned floor 77", f[0])
+        self.assertEqual(self.run_with({"floor": {"whole": 69.0}})[1], [])
 
 
 if __name__ == "__main__": unittest.main()

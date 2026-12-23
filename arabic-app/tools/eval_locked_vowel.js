@@ -134,15 +134,21 @@ async function evalLocked(page, rows, opt) {
   const res = []; for (let i = 0; i < rows.length; i += 40) res.push(...await page.evaluate(pageRun, { rows: rows.slice(i, i + 40), jumla: !!(opt && opt.jumla), keep: !!(opt && opt.keep) }));
   return res;
 }
+/* (v380) the whole set has no pinned floor today: the one it had was the old GPL prior's (now «floor_v369_gpl_prior», history). Asked for, a floor that is not there is a failure, never a pass. */
+function pinned() {
+  const F = fs.existsSync(FLOOR) ? JSON.parse(fs.readFileSync(FLOOR, 'utf8')) : {};
+  return F.floor && Object.keys(F.floor).length ? F.floor : null;
+}
+const NOFLOOR = 'no floor is pinned for the whole set (content/eval/locked_vowel_floor.json has no «floor»): it is pinned from the next planned read of the whole set; the suite judges the every-8th subsets (locked8, devside8)';
 function floors(S) {
-  if (!fs.existsSync(FLOOR)) return [];
-  const F = JSON.parse(fs.readFileSync(FLOOR, 'utf8')), bad = [], r = a => a[1] ? 100 * a[0] / a[1] : 0;
+  const F = { floor: pinned() }; if (!F.floor) return [NOFLOOR];
+  const bad = [], r = a => a[1] ? 100 * a[0] / a[1] : 0;
   const got = { whole: r(S.whole), stem: r(S.stem), ending: r(S.ending), pEnding: r(S.pEnding), offered: r(S.offered), certain: r(S.tier.certain), coverage: S.whole[1] ? 100 * S.tier.certain[1] / S.whole[1] : 0 };
-  for (const k of Object.keys(F.floor || {})) if (got[k] + 1e-9 < F.floor[k]) bad.push(`${k} ${got[k].toFixed(2)} % is below the pinned floor ${F.floor[k]} %`);
+  for (const k of Object.keys(F.floor)) if (got[k] + 1e-9 < F.floor[k]) bad.push(`${k} ${got[k].toFixed(2)} % is below the pinned floor ${F.floor[k]} %`);
   if (S.crashes || S.empties) bad.push(`crashes ${S.crashes}, empty answers ${S.empties}`);
   return bad;
 }
-module.exports = { evalLocked, loadSet, summarise, report, floors, pct };
+module.exports = { evalLocked, loadSet, summarise, report, floors, pinned, pct };
 
 if (require.main === module) (async () => {
   const arg = k => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null; };
@@ -150,6 +156,7 @@ if (require.main === module) (async () => {
   if (name !== 'file' && !SETS[name]) { console.error('unknown set'); process.exit(2); }
   if (arg('--file') && path.resolve(arg('--file')) === path.join(ROOT, SETS.locked)) { console.error('the locked set is run by its name only'); process.exit(2); }
   if (name === 'locked' && arg('--rows')) { console.error('the locked set is never displayed: --rows is refused for it'); process.exit(2); }
+  if (name === 'locked' && process.argv.includes('--floor') && !pinned()) { console.error('FLOOR:', NOFLOOR); process.exit(1); }   /* said BEFORE the set is read: no read is spent on a floor that is not there */
   const file = process.env.READER ? path.resolve(process.env.READER) : path.join(ROOT, 'prototype/reader.html');
   let rows = loadSet(name, arg('--genre'), arg('--file')); if (arg('--every')) rows = rows.filter((x, i) => i % +arg('--every') === 0); if (arg('--limit')) rows = rows.slice(0, +arg('--limit'));   /* --every 8: the smoke check's subset */
   const { browser, page, errs } = await openPage(file);

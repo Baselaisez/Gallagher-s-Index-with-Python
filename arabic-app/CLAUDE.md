@@ -19949,7 +19949,7 @@ exists to calibrate on (every Shamela print fetched went to the locked set).
   (+1.61 MB: the model, fetched after the door; parsed on the first typed sentence — the meta only); bodies 12.96 → 14.58 MB gzip.
 - **Check** «v369-vowel — …» (the strings, bisection, dress, CRC, fields on three typed sentences, OFF, endings mode and a hinted call untouched;
   the locked set's every 8th sentence and the devside twin's against `content/eval/locked_vowel_floor.json`). `node tools/eval_locked_vowel.js
-  --floor` checks the whole locked set against the same file. «v368-ML»'s passive probe now finds the passive's two tables by their
+  --floor` checks the whole locked set against the same file (since v380 it fails before it reads: the whole set has no pinned floor, the old prior's is history). «v368-ML»'s passive probe now finds the passive's two tables by their
   «… لِلْمَجْهُولِ» headings, not as tables 4 and 5 (the emphatic nūn's tables follow them; same answers on the base build).
 - **Commands.** `node tools/eval_locked_vowel.js [--set devside | --file F] [--no-jumla] [--json F] [--rows F (not locked)]`;
   `QISSA_T369=observe|off`; `python3 tools/ml/calib_tashkil.py <rows…> --consensus 10 [--holdout f] [--write]`; `python3 tools/build_prototype.py`.
