@@ -23763,6 +23763,9 @@ lab tool is not known to it and waits whole, which is always correct; add it to 
 **5 · The upload.** The files of the build that was live until now stay on the host (a page opened before the upload still finds its late code). Pictures and recordings **named by their content** are not sent again
 (`--ignore-time` by name: a runner's checkout gives every file the time of the run). `tools/deploy_test.sh` proves all of it against a local SFTP server and a real Apache, with hosts that lie.
 
+**5b · Recordings.** `narration/<story>/…/<name>-<10 hex>.m4a` is kept a year and never sent twice; the lists beside them (`*.json`) are `no-cache` and go up after the files they name, so a corrected clip = a new name + a new list,
+and a page opened before the upload still finds the old file. Nothing deletes old recordings on the host. The worker never touches `narration/`; the page keeps what was heard in `qissa-narration`.
+
 **6 · Pictures** (`prototype/pictures/NAME-<10 hex>.webp`, entered by `tools/picture.py add`, at most 180 KB / 1600 px): fetched when a screen shows one; the worker keeps them in `qissa-pictures` (80 at most) over updates; not in the
 install, the packs or the entrance page's download; absent in the one-file reader and the APK, so the drawn cover stays behind the `<img>`.
 
