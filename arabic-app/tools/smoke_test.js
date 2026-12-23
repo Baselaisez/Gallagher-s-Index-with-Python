@@ -16767,7 +16767,11 @@ if (!CHROME) {
     const pf = await page.evaluate(() => [state.libSource, document.querySelectorAll('.lib-card').length, document.getElementById('srcPick').getAttribute('aria-pressed'), !!document.querySelector('.sheet.show')]);
     await page.evaluate(() => { state.libSource = ''; try { localStorage.removeItem('qissa-libsource'); } catch (e) {} renderLibrary(); });
     await page.setViewportSize({ width: 1280, height: 720 });
-    if (ph[0] !== 'none' || ph[1] === 'none' || J(pf) !== J(['fiqh', 4, 'true', false])) throw new Error('the phone chip: ' + J([ph, pf]));
+    // >>> v376-FQH — 4 → 12, proved with and without the new content: the shelf without v376-FQH's eight packages is still the same four
+    { const N376 = ['kitab-al-luqata', 'kitab-al-mawat', 'kitab-al-sawm-al-hilal', 'kitab-al-qada', 'fiqh-al-khawkha', 'fiqh-sittumiat-dinar', 'fiqh-al-mal-al-madfun', 'fiqh-la-arju-al-janna'], fq = await page.evaluate(() => STORIES.filter(s => sourceOf(s) === 'fiqh').map(s => s.id));
+      if (J(fq.filter(id => !N376.includes(id)).sort()) !== J(['kitab-al-buyu', 'kitab-al-kaffarat', 'kitab-al-sulh', 'kitab-al-waqf']) || N376.some(id => !fq.includes(id))) throw new Error('the fiqh shelf: ' + J(fq)); }
+    if (ph[0] !== 'none' || ph[1] === 'none' || J(pf) !== J(['fiqh', 12, 'true', false])) throw new Error('the phone chip: ' + J([ph, pf]));
+    // <<< v376-FQH
   });
 
   await check('v317 — accessibility (handoff 5): no visible control is named only by an icon, every segmented choice says which option is on, and the tab bar marks where you are', async () => {
@@ -21711,6 +21715,46 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     console.log('      ' + Object.keys(IDS).length + ' of the ' + IMP.length + ' Ḥayāt spans shelved, ' + Object.values(IDS).reduce((a, x) => a + x[1], 0) + ' sentences, ' + tokens + ' tokens, Levels ' + [...new Set(Object.values(IDS).map(x => x[3]))].sort().join('/') + '; ' + added + ' glossary keys the batch coined; ' + D.records.length + ' audit records judged');
   });
   // <<< v373-SRC
+
+  // >>> v376-FQH — new Ḥanafī texts on the shelf «الْفِقْه» (CLAUDE.md «v376-FQH»; research/fiqh-sources-2026-12-23.md)
+  await check('v376-FQH — four chapters of al-Qudūrī and four stories and riddles of the fuqahāʾ: each package\'s letters EQUAL its source file\'s but for the misprints its about note declares on a named witness, every vowel the e-text prints is kept (two declared), the about note says in EN and TR that this is the Ḥanafī text as received and no fatwa and names book, edition, printed and Shamela page and what was left out, the owner\'s four spelling rules hold in every word, older keys keep their lemma, every audit record is judged, all awaiting review', async () => {
+    const fs = require('fs'), path = require('path'), J = JSON.stringify, ROOT = path.join(__dirname, '..');
+    // [chapters, sentences, tokens, level], declared letter corrections [printed, now], declared printed vowels changed
+    const IDS = {
+      'kitab-al-luqata': [[3, 17, 191, 5], [['يقم', 'يقيم']], []], 'kitab-al-mawat': [[3, 14, 139, 4], [], []], 'kitab-al-sawm-al-hilal': [[1, 8, 78, 4], [], []],
+      'kitab-al-qada': [[4, 18, 193, 4], [['أنك', 'أنكر'], ['بينة', 'ببينة'], ['المجلوس', 'الجلوس'], ['عند', 'عنده']], []],
+      'fiqh-al-khawkha': [[1, 14, 131, 3], [], []], 'fiqh-sittumiat-dinar': [[1, 12, 91, 3], [], []], 'fiqh-al-mal-al-madfun': [[1, 11, 113, 3], [], []], 'fiqh-la-arju-al-janna': [[1, 11, 85, 3], [], ['مِنْ']] };
+    const r = await page.evaluate(ids => Object.fromEntries(ids.map(id => { const st = STORIES.find(s => s.id === id); if (!st) return [id, null]; const S = st.chapters.flatMap(c => c.sentences);
+      return [id, { shelf: sourceOf(st), n: [st.chapters.length, S.length, S.reduce((a, s) => a + s.tokens.length, 0), st.level], words: S.flatMap(s => s.tokens.map(t => (t.s || t.surface).full)) }]; })), Object.keys(IDS));
+    const bad = [], fold = w => w.normalize('NFC').replace(/[ً-ْٰـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/[^ء-ي]/g, '');
+    const G = {}; for (const d of fs.readdirSync(path.join(ROOT, 'content/samples'))) { const f = path.join(ROOT, 'content/samples', d, 'glossary.json'); if (!IDS[d] && fs.existsSync(f)) for (const [k, e] of Object.entries(JSON.parse(fs.readFileSync(f, 'utf8')).entries)) (G[k] = G[k] || []).push(e); }
+    const lem = e => String((e && e.lemma) || '').normalize('NFC').replace(/[ً-ْٰ]/g, '');
+    let toks = 0, fresh = new Set();
+    for (const [id, [want, fix, chg]] of Object.entries(IDS)) {
+      const p = r[id]; if (!p) { bad.push(id + ' missing'); continue; } toks += p.n[2];
+      if (J(p.n) !== J(want) || p.shelf !== 'fiqh') bad.push(id + ' ' + J([p.n, p.shelf]) + ' ≠ ' + J(want));
+      const src = fs.readFileSync(path.join(ROOT, 'research/sources', id + '-src.txt'), 'utf8').split('\n').filter(l => !l.startsWith('#') && !l.startsWith('---')).join(' ').split(/\s+/).filter(w => fold(w));
+      const diff = [], vow = []; if (src.length !== p.words.length) bad.push(id + ': ' + src.length + ' source words, ' + p.words.length + ' ours');
+      else src.forEach((w, k) => { if (fold(w) !== fold(p.words[k])) { diff.push([fold(w), fold(p.words[k])]); return; }
+        const split = x => { const o = []; for (const c of x.normalize('NFC')) { if (/[ً-ْٰ]/.test(c)) { if (o.length) o[o.length - 1] += c; } else if (/[ء-ي]/.test(c)) o.push(''); } return o; }, A = split(w), B = split(p.words[k]);
+        // a printed ḥaraka or shadda stays on its letter; a sukūn, the alif's fatḥatān and a dagger alif follow the owner's spelling
+        A.forEach((m, i) => { for (const c of m) if (/[َُِّْ]/.test(c) && !(B[i] || '').includes(c) && !(c === 'ْ' && !B[i])) { vow.push(w); return; } }); });
+      if (J(diff) !== J(fix.map(x => x.map(fold)))) bad.push(id + ': letters differ from the source: ' + J(diff.slice(0, 5)));
+      const got = [...new Set(vow.map(w => w.normalize('NFC').replace(/[^ء-ْ]/g, '')))]; if (J(got) !== J(chg.map(x => x.normalize('NFC')))) bad.push(id + ': printed vowels changed: ' + J(got));
+      // the owner's four rules on every word: no dagger alif; the connecting alif bare; no sukūn on ا or on ي/و after their own vowel; no sukūn on the lām before a sun letter
+      for (const w of p.words) { const n = w.normalize('NFC'); if (/ٰ/.test(n) || /ٱ/.test(n) || /ا[ًٌٍْ]/.test(n) || /ِيْ|ُوْ/.test(n) || /لْ[تثدذرزسشصضطظن]ّ/.test(n)) { bad.push(id + ': spelling ' + n); break; } }
+      const m = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/samples', id, 'manifest.json'), 'utf8')), a = m.attribution || {};
+      if (/\bORIGINAL\b/.test(a.en || '') || a.reviewStatus !== 'pending-scholarly-review' || m.published !== '2026-12-23' || !/THIS IS THE ḤANAFĪ TEXT AS RECEIVED/.test(a.en || '') || !/It is not a fatwa: for a ruling on your own case, ask a scholar/.test(a.en || '')
+          || !/HANEFÎ METNİNİN GELDİĞİ HÂLİDİR/.test(a.tr || '') || !/Fetva değildir: kendi meselenin hükmünü bir âlime sor/.test(a.tr || '') || !/لَيْسَ فَتْوَى/.test(a.ar || '') || !/Shamela book \d+/.test(a.en || '') || !/pp?\. \d+.*Shamela pp?\. \d+/.test(a.en || '') || !a.en.includes('research/sources/' + id + '-src.txt') || !/LEFT FOR THE SCHOLAR/.test(a.en || '')) bad.push(id + ': the about note');
+      for (const [x, y] of fix) if (!a.en.includes(x)) bad.push(id + ': the correction «' + x + '» is not declared');
+      for (const [k, e] of Object.entries(JSON.parse(fs.readFileSync(path.join(ROOT, 'content/samples', id, 'glossary.json'), 'utf8')).entries)) { if (!G[k]) { fresh.add(k); continue; } if (!G[k].some(o => lem(o) === lem(e))) bad.push(id + ': key ' + k + ' re-coined'); }
+    }
+    const D = JSON.parse(fs.readFileSync(path.join(ROOT, 'research/story-audit-triage-delta-fqh376.json'), 'utf8'));
+    if (D.tag !== 'fqh376' || D.records.some(x => !['E', 'C', 'L', 'A'].includes(x.verdict) || !x.why)) bad.push('the triage delta');
+    if (bad.length) throw new Error(bad.slice(0, 8).join(' | ') + (bad.length > 8 ? ' … +' + (bad.length - 8) : ''));
+    console.log('      8 packages, ' + toks + ' tokens, ' + fresh.size + ' new glossary keys, ' + D.records.length + ' audit records judged');
+  });
+  // <<< v376-FQH
 
   // ── v360-Sh — Sharḥ Shudhūr al-Dhahab whole, from the web text (research/sources/sharh-shudhur-al-dhahab-src.txt, Shamela 6969, ed. al-Daqr;
   // its printed pages are NOT the owner's print's). LETTERS are the witness: harakāt / tatweel / punctuation off, أ إ آ ٱ → ا, ى → ي; the e-text's
