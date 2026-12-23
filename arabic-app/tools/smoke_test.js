@@ -27556,7 +27556,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       o.ba = [k('وَمَا أَكْثَرُ النَّاسِ وَلَوْ حَرَصْتَ بِمُؤْمِنِينَ', 0), k('فَمَا أَهَمُّ الْفَرِيقَيْنِ عِنْدَكَ', 0)].map(x => x.split('/')[0]);
       const ct = (t, i) => { const c = SentenceAnalyzer.analyze(t)[i].cell; return c ? c.tense + c.i : ''; }; o.ask = [ct('قَالَ أَكَذَّبْتُمْ بِآيَاتِي', 1), sw(SentenceAnalyzer, 'offTa373', () => ct('قَالَ أَكَذَّبْتُمْ بِآيَاتِي', 1))];
       const fj = (t, i) => { const r = SentenceAnalyzer.analyze(t)[i]; return r.lemma + '/' + ((r.cell || {}).tense || r.kind); };
-      o.jz = [fj('أخرجه البخاري وأعاده في موضع', 2), fj('لم أعاده', 1), fj('إن يصبر أعاده', 2), fj('إلا أن العباس لم يخرجا له وأعاده في موضع', 6), k('تفرد به نصر عن بشر', 2), dec('أخرجه البخاري وأعاده في موضع')[2]].map(x => x.normalize('NFC')).concat([sw(SentenceAnalyzer, 'offJazm373', () => fj('أخرجه البخاري وأعاده في موضع', 2)) === fj('أخرجه البخاري وأعاده في موضع', 2)]);
+      o.jz = [fj('أخرجه البخاري وأعاده في موضع', 2), fj('لم أعاده', 1), fj('إن يصبر أعاده', 2), fj('إلا أن العباس لم يخرجا له وأعاده في موضع', 6), k('تفرد به نصر عن بشر', 2), dec('أخرجه البخاري وأعاده في موضع')[2]].map(x => x.normalize('NFC')).concat([sw(SentenceAnalyzer, 'offJazm373', () => fj('زاره الشيخ ونصحه في المسجد', 2)) === fj('زاره الشيخ ونصحه في المسجد', 2)]);
       o.one = [dec('فَكَانَ أَبَواهُ مُؤْمِنَيْنِ')[2], fj('لَمْ أُعَادِهِ', 1).normalize('NFC')];
       o.akb = [dec('ائتني أكرمك')[1], sw(J, 'offAkram373', () => dec('ائتني أكرمك')[1])];
       o.hum = [dec('لَا يُفَتَّرُ عَنْهُمْ وَهُمْ فِيهِ مُبْلِسُونَ')[5], dec('ضُرِبَ فِي الدَّارِ رَجُلٌ')[3], dec('وَهُمْ يُضْرَبُ فِيهِمْ رَجُلٌ')[3], sw(J, 'offHum373', () => dec('لَا يُفَتَّرُ عَنْهُمْ وَهُمْ فِيهِ مُبْلِسُونَ')[5])];
@@ -27589,6 +27589,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (J(r.five) !== J(['raf', 'raf', true])) bad.push('«تُفْتَنُونَ» (root ف ت ن) is one of the five: ' + J(r.five));
     if (J(r.ba) !== J(['particle', 'noun'])) bad.push('«وَمَا أَكْثَرُ النَّاسِ … بِمُؤْمِنِينَ» denies, «فَمَا أَهَمُّ» asks: ' + J(r.ba));
     if (r.ask[0] !== 'mazi8' || r.ask[1] === r.ask[0]) bad.push('the verb behind the asking hamza: ' + J(r.ask));
+    /* (v380-RUL) أَعَادَ stands in the index itself since v488, so «وأعاده» is right without the rule; the switch is proved by «ونصحه» (نَصَحَ, not «we shout» of صَاحَ) */
     if (J(r.jz) !== J(['أَعَادَ/mazi', 'عَادَى/majzum', 'عَادَى/majzum', 'أَعَادَ/mazi', 'noun', 'mazi/cell'].map(N).concat([false]))) bad.push('a jussive with no governor yields to the māḍī: ' + J(r.jz));
     if (J(r.one) !== J(['kanaKhabar/nasb', N('عَادَى/majzum')])) bad.push('«أَبَواهُ» is no manqūṣ with a pronoun, a written jussive stays one: ' + J(r.one));
     if (r.akb[0] !== 'mazi/cell' || r.akb[1] === r.akb[0]) bad.push('«أكرمك» typed bare: ' + J(r.akb));
