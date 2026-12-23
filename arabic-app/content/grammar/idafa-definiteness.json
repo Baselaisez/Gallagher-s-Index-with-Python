@@ -7,19 +7,39 @@
  },
  "level": 2,
  "group": "nahw",
+ "review": "pending-scholarly-review",
  "classicalSources": [
   "الكافية (ابن الحاجب) — المضاف إليه",
   "الإظهار (البركوي) — الإضافة"
  ],
+ "statement": [
+  {
+   "id": "kafiya:28.idafa.fayda",
+   "ar": "وتفيد تعريفا مع المعرفة، وتخصيصا مع النّكرة.",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "28",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:391",
+   "en": "It makes the first noun definite when the second is definite, and narrows it when the second is indefinite.",
+   "tr": "İkincisi belirli ise birinciyi belirli kılar; ikincisi belirsiz ise onu daraltır."
+  }
+ ],
  "plain": {
-  "en": "Two nouns joined to mean «the X of Y». The second one decides whether the whole thing counts as definite.",
-  "tr": "«Bir şeyin bir şeyi» manasında iki ismin birleşmesi. Bütünün belirli olup olmadığını ikincisi tayin eder."
+  "en": "Two nouns side by side can mean «the X of Y»: «the lion's mother».",
+  "tr": "Yan yana iki isim «bir şeyin bir şeyi» demek olabilir: «aslanın annesi»."
  },
  "explanation": {
   "en": "Two nouns chained: the first (mudaf) never takes الـ or tanwin; the second (mudaf ilayh) is always majrur and supplies the definiteness. مُعَلِّمِهِ = مُعَلِّم + ه: \"his teacher\" — definite because of the pronoun, though مُعَلِّم itself carries no الـ. An attached pronoun (ـه، ـي…) counts as a mudaf ilayh in the position of jarr.",
   "tr": "İki isim tamlaması: birincisi (muzaf) asla الـ ve tenvin almaz; ikincisi (muzafun ileyh) daima mecrurdur ve belirliliği sağlar. مُعَلِّمِهِ = مُعَلِّم + ه: 'onun hocası'. Bitişik zamir, cer mahallinde muzafun ileyhtir."
  },
  "examples": [
+  {
+   "ar": "ذَهَبَ النَّمِرُ إِلَى أُمِّ الْأَسَدِ",
+   "en": "The leopard went to the lion's mother. — «mother» is definite because «the lion» after it is.",
+   "tr": "Pars, aslanın annesine gitti. — «anne» belirlidir, çünkü arkasındaki «aslan» belirlidir.",
+   "sourceStory": "kalila-10-al-haqq",
+   "chapter": 1,
+   "sentence": "s1"
+  },
   {
    "ar": "ذَهَبَ إِلَى مُعَلِّمِهِ.",
    "en": "He went to his teacher.",

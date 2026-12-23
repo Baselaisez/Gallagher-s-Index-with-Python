@@ -7,24 +7,51 @@
   },
   "level": 1,
   "group": "nahw",
+  "review": "pending-scholarly-review",
   "classicalSources": [
     "إظهار الأسرار (البيركوي)",
     "قطر الندى (ابن هشام)",
-    "مغني اللبيب (ابن هشام)"
+    "مغني اللبيب (ابن هشام)",
+    "تصريف العزي (الزنجاني) — ص 61"
   ],
-  "plain": {
-    "en": "لَا before a present verb just means «not». It changes nothing on the verb: the damma stays. لَا تَتَكَلَّمُ = «she does not speak».",
-    "tr": "Şimdiki-geniş zaman fiilinin önündeki لَا yalnızca «-mez» demektir. Fiile dokunmaz, ötre kalır: لَا تَتَكَلَّمُ = «konuşmaz»."
-  },
+  "statement": [
+    {
+      "id": "izzi:src75",
+      "ar": "وَاعْلَمْ أَنَّهُ يَدْخُلُ عَلَى الْفِعْلِ الْمُضَارِعِ مَا وَلَا النَّافِيَتَانِ، فَلَا تُغَيِّرَانِ صِيغَتَهُ",
+      "book": "تصريف العزي (الزنجاني)",
+      "page": "61",
+      "source": "research/sources/tasrif-al-izzi-src.txt:75",
+      "en": "Know that the «mā» and the «lā» of negation come before the present verb and do not change its form.",
+      "tr": "Bil ki nefiy «mâ»sı ile «lâ»sı muzâri fiilin başına gelir ve onun sîgasını değiştirmez."
+    }
+  ],
   "explanation": {
-    "en": "لا النافية is the plain negation of the present and the future: it enters on the mudari' and leaves it marfu' — لَا تَتَكَلَّمُ وَلَا تَسْمَعُ. Birgivi files it among the letters that enter on the verb and govern nothing, and the books tell it from its two sisters by the ENDING: لا الناهية (prohibition) puts the verb in jazm (لَا تَتَكَلَّمْ — don't speak!), and لا النافية للجنس enters on a NOUN and works like إِنَّ (لَا رَجُلَ فِي الدَّارِ). It can also negate a noun phrase without governing it (لَا أَبٌ وَلَا أُمٌّ) and is repeated after a waw — وَلَا — to join one negation onto another: the second لا re-asserts the negation, so the verb after it stays marfu' too. In the children's reader it is the commonest word after the article: the idols neither speak nor hear, neither harm nor benefit.",
-    "tr": "Nefiy lâsı şimdiki ve gelecek zamanın düz olumsuzudur: muzariye girer ve onu merfû bırakır — لَا تَتَكَلَّمُ وَلَا تَسْمَعُ. Birgivî onu fiile giren ve amel etmeyen harfler arasında sayar; kitaplar iki kız kardeşinden SON HAREKE ile ayırır: nehiy lâsı fiili cezmeder (لَا تَتَكَلَّمْ — konuşma!), cinsini nefyeden لا ise İSME girer ve إِنَّ gibi amel eder (لَا رَجُلَ فِي الدَّارِ). Amel etmeden bir isim öbeğini de olumsuzlayabilir (لَا أَبٌ وَلَا أُمٌّ) ve vav'dan sonra tekrarlanır — وَلَا — bir nefyi öbürüne bağlar: ikinci لا nefyi yeniler, sonraki fiil de merfû kalır. Çocuk okuma kitabında harf-i tariften sonra en sık kelime budur: putlar ne konuşur ne işitir, ne zarar verir ne fayda."
+    "en": "لَا before a present verb just means «not». It changes nothing on the verb: the damma stays. لَا تَتَكَلَّمُ = «she does not speak».\n\nلا النافية is the plain negation of the present and the future: it enters on the mudari' and leaves it marfu' — لَا تَتَكَلَّمُ وَلَا تَسْمَعُ. Birgivi files it among the letters that enter on the verb and govern nothing, and the books tell it from its two sisters by the ENDING: لا الناهية (prohibition) puts the verb in jazm (لَا تَتَكَلَّمْ — don't speak!), and لا النافية للجنس enters on a NOUN and works like إِنَّ (لَا رَجُلَ فِي الدَّارِ). It can also negate a noun phrase without governing it (لَا أَبٌ وَلَا أُمٌّ) and is repeated after a waw — وَلَا — to join one negation onto another: the second لا re-asserts the negation, so the verb after it stays marfu' too. In the children's reader it is the commonest word after the article: the idols neither speak nor hear, neither harm nor benefit.",
+    "tr": "Şimdiki-geniş zaman fiilinin önündeki لَا yalnızca «-mez» demektir. Fiile dokunmaz, ötre kalır: لَا تَتَكَلَّمُ = «konuşmaz».\n\nNefiy lâsı şimdiki ve gelecek zamanın düz olumsuzudur: muzariye girer ve onu merfû bırakır — لَا تَتَكَلَّمُ وَلَا تَسْمَعُ. Birgivî onu fiile giren ve amel etmeyen harfler arasında sayar; kitaplar iki kız kardeşinden SON HAREKE ile ayırır: nehiy lâsı fiili cezmeder (لَا تَتَكَلَّمْ — konuşma!), cinsini nefyeden لا ise İSME girer ve إِنَّ gibi amel eder (لَا رَجُلَ فِي الدَّارِ). Amel etmeden bir isim öbeğini de olumsuzlayabilir (لَا أَبٌ وَلَا أُمٌّ) ve vav'dan sonra tekrarlanır — وَلَا — bir nefyi öbürüne bağlar: ikinci لا nefyi yeniler, sonraki fiil de merfû kalır. Çocuk okuma kitabında harf-i tariften sonra en sık kelime budur: putlar ne konuşur ne işitir, ne zarar verir ne fayda."
   },
   "question": {
-    "tr": ["Ne yapmaz?", "Ne değil?"],
-    "en": ["What does it not do?", "What is it not?"]
+    "tr": [
+      "Ne yapmaz?",
+      "Ne değil?"
+    ],
+    "en": [
+      "What does it not do?",
+      "What is it not?"
+    ]
+  },
+  "plain": {
+    "en": "لَا before a verb in the present means «not»; the verb's ending stays the same.",
+    "tr": "Şimdiki zaman fiilinin önünde لَا «-mez, -maz» demektir; fiilin sonu değişmez."
   },
   "examples": [
+    {
+      "ar": "وَقَالُوا نَحْنُ لَا نَخَافُ الْعَذَابَ",
+      "en": "And they said: «We do not fear the punishment.» — «we fear» is نَخَافُ with لَا and without it.",
+      "tr": "Ve dediler ki: «Biz azaptan korkmuyoruz.» — «korkarız» لَا ile de لَا'sız da نَخَافُ'dur.",
+      "sourceStory": "salih-wa-al-naqa",
+      "chapter": 3,
+      "sentence": "s9"
+    },
     {
       "ar": "وَكَانَ يَعْرِفُ أَنَّ الْأَصْنَامَ لَا تَتَكَلَّمُ وَلَا تَسْمَعُ.",
       "en": "And he knew that the idols neither speak nor hear.",

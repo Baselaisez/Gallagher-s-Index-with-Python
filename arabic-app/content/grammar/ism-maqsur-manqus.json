@@ -7,20 +7,48 @@
  },
  "level": 5,
  "group": "nahw",
+ "review": "pending-scholarly-review",
  "classicalSources": [
   "الكافية (ابن الحاجب)",
   "مراح الأرواح",
   "قطر الندى (ابن هشام)"
  ],
+ "statement": [
+  {
+   "id": "kafiya:12.taqdir",
+   "ar": "التّقدير فيما تعذّر، ك‍ (عصا)، و (غلامي) مطلقا، أو استثقل، ك‍ (قاض) رفعا وجرّا",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "12",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:95",
+   "en": "The ending is only assumed where it is impossible, as in «staff» and «my boy» in every case, or where it is heavy, as in «judge» in rafʿ and jarr.",
+   "tr": "Takdîr, hareke imkânsız olduğunda olur: «asâ» ve «gulâmî» her hâlde; yahut ağır geldiğinde: «kâdî» ref' ve cer hâlinde."
+  }
+ ],
  "plain": {
-  "en": "Nouns ending in a weak letter that cannot carry a case vowel, so all three cases look identical and only the governor tells you which one it is.",
-  "tr": "Sonu illet harfiyle biten ve hareke taşıyamayan isimler; üç i'rab da aynı görünür, hangisi olduğunu ancak âmil söyler."
+  "en": "Some nouns end in a long vowel, so their ending often does not change: مُوسَى.",
+  "tr": "Bazı isimler uzun sesle biter; bu yüzden sonları çoğu zaman değişmez: مُوسَى."
  },
  "explanation": {
-  "en": "Two classes of noun cannot carry their case vowel where you expect it. The MAQSUR ends in a fixed alif — مَعْنًى, هُدًى, مُصْطَفَى. No vowel can sit on an alif, so all three cases are مُقَدَّر, implied: raf', nasb and jarr look identical and only the governor tells you which one you have. The MANQUS ends in an unstressed ي — الْمُدَّعِي, الْقَاضِي, الرَّامِي. Here raf' and jarr are implied on the ي, but NASB appears normally: رَأَيْتُ الْقَاضِيَ, with a visible fatha. That asymmetry is the whole point of learning the pair. One further habit of the manqus: when it is indefinite and not in nasb, the ي is dropped and tanwin takes its place — قَاضٍ, مُدَّعٍ, رَامٍ; the ي returns with ال or in idafa.",
-  "tr": "İki isim sınıfı, i'rab harekesini beklendiği yerde taşıyamaz. MAKSÛR, sabit bir elif ile biter: مَعْنًى، هُدًى، مُصْطَفَى. Elif üzerine hareke gelemediği için üç i'rab da takdîrîdir; ref, nasb ve cer aynı görünür ve hangisi olduğunu ancak âmil gösterir. MANKÛS ise harekesiz bir yâ ile biter: الْمُدَّعِي، الْقَاضِي، الرَّامِي. Burada ref ve cer yâ üzerinde takdîrîdir, fakat NASB açıkça görünür: رَأَيْتُ الْقَاضِيَ, fetha zâhirdir. Bu ikisini birlikte öğrenmenin asıl sebebi bu farktır. Mankûsun bir âdeti daha vardır: nekre olup nasb hâlinde değilken yâ düşer ve yerine tenvin gelir — قَاضٍ، مُدَّعٍ، رَامٍ; ال ile veya izafette yâ geri döner."
+  "en": "Nouns ending in a weak letter that cannot carry a case vowel, so all three cases look identical and only the governor tells you which one it is.\n\nTwo classes of noun cannot carry their case vowel where you expect it. The MAQSUR ends in a fixed alif — مَعْنًى, هُدًى, مُصْطَفَى. No vowel can sit on an alif, so all three cases are مُقَدَّر, implied: raf', nasb and jarr look identical and only the governor tells you which one you have. The MANQUS ends in an unstressed ي — الْمُدَّعِي, الْقَاضِي, الرَّامِي. Here raf' and jarr are implied on the ي, but NASB appears normally: رَأَيْتُ الْقَاضِيَ, with a visible fatha. That asymmetry is the whole point of learning the pair. One further habit of the manqus: when it is indefinite and not in nasb, the ي is dropped and tanwin takes its place — قَاضٍ, مُدَّعٍ, رَامٍ; the ي returns with ال or in idafa.",
+  "tr": "Sonu illet harfiyle biten ve hareke taşıyamayan isimler; üç i'rab da aynı görünür, hangisi olduğunu ancak âmil söyler.\n\nİki isim sınıfı, i'rab harekesini beklendiği yerde taşıyamaz. MAKSÛR, sabit bir elif ile biter: مَعْنًى، هُدًى، مُصْطَفَى. Elif üzerine hareke gelemediği için üç i'rab da takdîrîdir; ref, nasb ve cer aynı görünür ve hangisi olduğunu ancak âmil gösterir. MANKÛS ise harekesiz bir yâ ile biter: الْمُدَّعِي، الْقَاضِي، الرَّامِي. Burada ref ve cer yâ üzerinde takdîrîdir, fakat NASB açıkça görünür: رَأَيْتُ الْقَاضِيَ, fetha zâhirdir. Bu ikisini birlikte öğrenmenin asıl sebebi bu farktır. Mankûsun bir âdeti daha vardır: nekre olup nasb hâlinde değilken yâ düşer ve yerine tenvin gelir — قَاضٍ، مُدَّعٍ، رَامٍ; ال ile veya izafette yâ geri döner."
  },
  "examples": [
+  {
+   "ar": "وَكَبِرَ مُوسَى وَصَارَ رَجُلًا قَوِيًّا",
+   "en": "And Musa grew up and became a strong man. — مُوسَى looks the same whatever its work in the sentence.",
+   "tr": "Mûsâ büyüdü ve güçlü bir adam oldu. — مُوسَى cümledeki görevi ne olursa olsun aynı görünür.",
+   "sourceStory": "musa-fi-madyan",
+   "chapter": 1,
+   "sentence": "s2"
+  },
+  {
+   "ar": "وَاسْتَوَتِ السَّفِينَةُ عَلَى جَبَلٍ عَالٍ",
+   "en": "And the ship came to rest on a high mountain. — عَالٍ is الْعَالِي without «the»; its ي has dropped.",
+   "tr": "Gemi yüksek bir dağın üzerine oturdu. — عَالٍ, الْعَالِي'nin belirsizidir; ي'si düşmüştür.",
+   "sourceStory": "nuh-wa-al-safina",
+   "chapter": 4,
+   "sentence": "s3"
+  },
   {
    "ar": "وَالْإِلْهَامُ إِلْقَاءُ مَعْنًى فِي الْقَلْبِ.",
    "en": "…the casting of a meaning into the heart — مَعْنًى is a mudaf ilayh in jarr with an implied kasra.",

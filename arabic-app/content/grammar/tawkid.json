@@ -7,21 +7,50 @@
  },
  "level": 4,
  "group": "nahw",
+ "review": "pending-scholarly-review",
  "mamul": "tabai",
  "classicalSources": [
   "العوامل (البيركوي) — التوابع",
   "إظهار الأسرار (البيركوي)",
   "الكافية (ابن الحاجب)"
  ],
+ "statement": [
+  {
+   "id": "kafiya:30.tawkid",
+   "ar": "التّأكيد: تابع يقرّر أمر المتبوع في النّسبة أو الشّمول",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "30",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:438",
+   "en": "Confirmation: a word that follows another and makes sure what was said of it, or that all of it is meant.",
+   "tr": "Te'kîd: metbûun hâlini, nisbette yahut şümûlde (hepsini kaplamada) pekiştiren tâbidir."
+  },
+  {
+   "id": "kafiya:31.tawkid.manawi",
+   "ar": "والمعنويّ بألفاظ محصورة، وهي: نفسه، وعينه، وكلاهما، وكلّه، وأجمع، وأكتع، وأبتع، وأبصع.",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "31",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:445",
+   "en": "The one by meaning has a fixed set of words: «himself», «his very self», «both of them», «all of it», «altogether», and three words that only follow that one.",
+   "tr": "Manevî olanı sayılı kelimelerledir: «kendisi», «ta kendisi», «her ikisi», «hepsi», «topyekûn» ve yalnız bunun ardından gelen üç kelime."
+  }
+ ],
  "plain": {
-  "en": "Removing doubt — by repeating the word, or by adding «himself», «all of them».",
-  "tr": "Şüpheyi kaldırmak — kelimeyi tekrarlayarak yahut «kendisi», «hepsi» gibi kelimeler ekleyerek."
+  "en": "A word that makes the meaning sure: «all of them», «he himself».",
+  "tr": "Manayı kesinleştiren kelime: «hepsi», «kendisi»."
  },
  "explanation": {
   "en": "Tawkid is a follower that removes doubt about what precedes it, and like every tabi' it copies that word's case. It comes in two kinds. LAFZI tawkid simply repeats the word or phrase: جَاءَ زَيْدٌ زَيْدٌ. MA'NAWI tawkid uses a fixed set of words — نَفْس and عَيْن for a single thing, and كُلّ، جَمِيع، أَجْمَع for the whole of it — each made mudaf to a pronoun agreeing with what it emphasizes: جَاءَ الْقَوْمُ كُلُّهُمْ, رَأَيْتُ الْأَمِيرَ نَفْسَهُ. The point of نَفْس and عَيْن is to deny that a deputy is meant; the point of كُلّ is to deny that only a part is meant.",
   "tr": "Te'kîd, kendinden öncekiyle ilgili şüpheyi gideren bir tâbidir ve her tâbi gibi onun i'rabını kopyalar. İki çeşittir. LAFZÎ te'kîd kelimeyi veya terkibi tekrar eder: جَاءَ زَيْدٌ زَيْدٌ. MA'NEVÎ te'kîd belirli kelimelerle yapılır — bir şeyin kendisi için نَفْس ve عَيْن, tamamı için كُلّ، جَمِيع، أَجْمَع — her biri te'kîd ettiği şeye uyan bir zamire muzâf olur: جَاءَ الْقَوْمُ كُلُّهُمْ, رَأَيْتُ الْأَمِيرَ نَفْسَهُ. نَفْس ve عَيْن'in maksadı, bir vekilin kastedilmediğini bildirmektir; كُلّ'ün maksadı ise yalnız bir kısmın kastedilmediğini bildirmektir."
  },
  "examples": [
+  {
+   "ar": "وَمَاتَ النَّاسُ كُلُّهُمْ وَخَرِبَتِ الْمَدِينَةُ",
+   "en": "And the people all died, and the city lay in ruins. — «all of them»: nobody was left.",
+   "tr": "İnsanların hepsi öldü ve şehir harap oldu. — «hepsi»: kimse kalmadı.",
+   "sourceStory": "qisas-al-nabiyyin-2",
+   "chapter": 39,
+   "sentence": "s8"
+  },
   {
    "ar": "جَاءَ الْقَوْمُ كُلُّهُمْ.",
    "en": "The people came, all of them — ma'nawi tawkid, copying the raf' of «the people».",

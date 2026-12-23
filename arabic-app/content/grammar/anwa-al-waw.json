@@ -7,6 +7,7 @@
  },
  "level": 4,
  "group": "nahw",
+ "review": "pending-scholarly-review",
  "question": {
   "tr": [
    "Ne olduğu hâlde? (hâliye ise)"
@@ -15,21 +16,57 @@
    "While in what state? (if haliyya)"
   ]
  },
+ "plain": {
+  "en": "The letter وَ usually means «and», but sometimes it swears: «By Allah».",
+  "tr": "وَ harfi çoğu zaman «ve» demektir; bazen yemin eder: «Vallahi»."
+ },
  "classicalSources": [
   "إظهار الأسرار (البيركوي)",
   "قواعد الإعراب (ابن هشام)",
   "العوامل المائة (الجرجاني)",
   "الإعراب عن قواعد الإعراب (ابن هشام) — الباب الثالث"
  ],
- "plain": {
-  "en": "One letter, several jobs: joining («and»), circumstance («while»), a fresh start, an oath. Misread the waw and the sentence changes meaning.",
-  "tr": "Tek harf, birkaç görev: bağlama («ve»), hâl («-iken»), yeni başlangıç, yemin. Vav yanlış okunursa cümlenin anlamı değişir."
- },
+ "statement": [
+  {
+   "id": "qawaid_al_irab:Q403",
+   "ar": "وواوًا يكون ما بعدها على حسبِ ما قبلها، وهي واو العطف.",
+   "book": "الإعراب عن قواعد الإعراب (ابن هشام)",
+   "page": "137",
+   "source": "research/sources/qawaid-al-irab-ibn-hisham-matn.txt:403",
+   "en": "And a wāw after which the word goes by what is before it; that is the wāw of joining.",
+   "tr": "Bir de kendisinden sonraki, öncesine göre olan vâv vardır; o da atıf vâvıdır."
+  },
+  {
+   "id": "qawaid_al_irab:Q400",
+   "ar": "وواوين ينجرُ ما بعدَهُما، وهما: واو القسم",
+   "book": "الإعراب عن قواعد الإعراب (ابن هشام)",
+   "page": "137",
+   "source": "research/sources/qawaid-al-irab-ibn-hisham-matn.txt:400",
+   "en": "And two wāws after which the word is in jarr; one is the wāw of the oath.",
+   "tr": "Ve ardından geleni mecrûr kılan iki vâv: biri kasem vâvıdır."
+  }
+ ],
  "explanation": {
-  "en": "The same letter و does very different work, and the i'rab must name which. (1) THE JOINING WAW (عاطفة) ties a follower to what precedes and shares its case — the workhorse. (2) THE WAW OF CIRCUMSTANCE (حالية) opens a clause that describes the STATE of someone in the main clause; the whole clause sits in nasb position as a hal. Test it by substituting «while / إِذْ»: in this story, وَرَجَعَ يُوسُفُ إِلَى الْبَصْرَةِ وَفِي قَلْبِهِ وَصِيَّةُ مُعَلِّمِهِ — Yusuf returned WHILE his teacher's testament lay in his heart. The waw before فِي is not joining two journeys; it paints his state on the road. A telltale: after a waw haliyya a nominal clause often begins with a fronted jarr phrase or carries a pronoun binding it to its owner (قَلْبِـهِ → يُوسُفُ). (3) THE RESUMPTIVE WAW (استئنافية) simply starts a new sentence with no i'rab tie. (4) THE OATH WAW (واو القسم) is a jarr letter: وَاللَّهِ. (5) THE WAW OF ACCOMPANIMENT (واو المعية) puts what follows in nasb as maf'ul ma'ah. And the plural waw (واو الجماعة) is not a particle at all but a pronoun — the fa'il inside كُونُوا.",
-  "tr": "Aynı و harfi çok farklı işler görür; i'rab hangisi olduğunu söylemek zorundadır. (1) ATIF VAVI (عاطفة) sonrakini öncekine bağlar, i'rabını paylaştırır — en yaygını. (2) VAV-I HÂLİYE (حالية) ana cümledeki birinin HÂLİNİ anlatan bir cümle açar; cümle bütünüyle hâl olarak mahallen mensubdur. Denemesi: yerine «-iken / إِذْ» koyun. Bu hikâyede: وَرَجَعَ يُوسُفُ إِلَى الْبَصْرَةِ وَفِي قَلْبِهِ وَصِيَّةُ مُعَلِّمِهِ — Yusuf, hocasının vasiyeti kalbinde OLDUĞU HÂLDE döndü. فِي'den önceki vav iki yolculuğu bağlamıyor; yoldaki hâlini çiziyor. İpucu: vav-ı hâliyeden sonra gelen isim cümlesi çoğu kez öne alınmış câr-mecrurla başlar ve sahibine dönen bir zamir taşır (قَلْبِـهِ → يُوسُفُ). (3) İSTİ'NÂFİYE VAVI yeni bir cümleye başlar; i'rab bağı yoktur. (4) KASEM VAVI cer harfidir: وَاللَّهِ. (5) MAİYYE VAVI sonrasını mef'ûlün maah olarak nasb eder. Cemaat vâvı (واو الجماعة) ise harf değil zamirdir — كُونُوا'daki fâil odur."
+  "en": "One letter, several jobs: joining («and»), circumstance («while»), a fresh start, an oath. Misread the waw and the sentence changes meaning.\n\nThe same letter و does very different work, and the i'rab must name which. (1) THE JOINING WAW (عاطفة) ties a follower to what precedes and shares its case — the workhorse. (2) THE WAW OF CIRCUMSTANCE (حالية) opens a clause that describes the STATE of someone in the main clause; the whole clause sits in nasb position as a hal. Test it by substituting «while / إِذْ»: in this story, وَرَجَعَ يُوسُفُ إِلَى الْبَصْرَةِ وَفِي قَلْبِهِ وَصِيَّةُ مُعَلِّمِهِ — Yusuf returned WHILE his teacher's testament lay in his heart. The waw before فِي is not joining two journeys; it paints his state on the road. A telltale: after a waw haliyya a nominal clause often begins with a fronted jarr phrase or carries a pronoun binding it to its owner (قَلْبِـهِ → يُوسُفُ). (3) THE RESUMPTIVE WAW (استئنافية) simply starts a new sentence with no i'rab tie. (4) THE OATH WAW (واو القسم) is a jarr letter: وَاللَّهِ. (5) THE WAW OF ACCOMPANIMENT (واو المعية) puts what follows in nasb as maf'ul ma'ah. And the plural waw (واو الجماعة) is not a particle at all but a pronoun — the fa'il inside كُونُوا.",
+  "tr": "Tek harf, birkaç görev: bağlama («ve»), hâl («-iken»), yeni başlangıç, yemin. Vav yanlış okunursa cümlenin anlamı değişir.\n\nAynı و harfi çok farklı işler görür; i'rab hangisi olduğunu söylemek zorundadır. (1) ATIF VAVI (عاطفة) sonrakini öncekine bağlar, i'rabını paylaştırır — en yaygını. (2) VAV-I HÂLİYE (حالية) ana cümledeki birinin HÂLİNİ anlatan bir cümle açar; cümle bütünüyle hâl olarak mahallen mensubdur. Denemesi: yerine «-iken / إِذْ» koyun. Bu hikâyede: وَرَجَعَ يُوسُفُ إِلَى الْبَصْرَةِ وَفِي قَلْبِهِ وَصِيَّةُ مُعَلِّمِهِ — Yusuf, hocasının vasiyeti kalbinde OLDUĞU HÂLDE döndü. فِي'den önceki vav iki yolculuğu bağlamıyor; yoldaki hâlini çiziyor. İpucu: vav-ı hâliyeden sonra gelen isim cümlesi çoğu kez öne alınmış câr-mecrurla başlar ve sahibine dönen bir zamir taşır (قَلْبِـهِ → يُوسُفُ). (3) İSTİ'NÂFİYE VAVI yeni bir cümleye başlar; i'rab bağı yoktur. (4) KASEM VAVI cer harfidir: وَاللَّهِ. (5) MAİYYE VAVI sonrasını mef'ûlün maah olarak nasb eder. Cemaat vâvı (واو الجماعة) ise harf değil zamirdir — كُونُوا'daki fâil odur."
  },
  "examples": [
+  {
+   "ar": "وَاللهِ إِنَّ الْعِلْمَ نَافِعٌ",
+   "en": "By Allah, truly knowledge is beneficial. — this وَ is an oath, not «and».",
+   "tr": "Vallahi, ilim elbette faydalıdır. — bu وَ yemindir, «ve» değil.",
+   "sourceStory": "jumal-al-tadrib",
+   "chapter": 3,
+   "sentence": "s6"
+  },
+  {
+   "ar": "قَالَ كَلِيلَةُ الثَّوْرُ قَوِيٌّ وَعَاقِلٌ",
+   "en": "Kalīla said: The bull is strong and wise. — this وَ means «and».",
+   "tr": "Kelîle dedi ki: Öküz hem güçlü hem akıllıdır. — bu وَ «ve» demektir.",
+   "sourceStory": "kalila-04-al-ghurab-wa-al-hayya",
+   "chapter": 1,
+   "sentence": "s10"
+  },
   {
    "ar": "وَرَجَعَ يُوسُفُ إِلَى الْبَصْرَةِ، وَفِي قَلْبِهِ وَصِيَّةُ مُعَلِّمِهِ.",
    "en": "Yusuf returned to Basra — WHILE his teacher's testament lay in his heart (waw haliyya; the clause is a hal in nasb position).",

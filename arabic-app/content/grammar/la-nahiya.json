@@ -7,21 +7,42 @@
   },
   "level": 2,
   "group": "awamil",
+  "review": "pending-scholarly-review",
   "amil": "مِنْ جَوَازِمِ الْمُضَارِعِ — a governor that puts the present verb in jazm",
   "classicalSources": [
     "العوامل (البيركوي)",
     "إظهار الأسرار (البيركوي)",
-    "قطر الندى (ابن هشام)"
+    "قطر الندى (ابن هشام)",
+    "الكافية (ابن الحاجب) — ص 46"
+  ],
+  "statement": [
+    {
+      "id": "kafiya:46.la-nahy",
+      "ar": "(لا) النّهي: المطلوب بها التّرك.",
+      "book": "الكافية (ابن الحاجب)",
+      "page": "46",
+      "source": "research/sources/al-kafiya-matn-shamela-src.txt:739",
+      "en": "The «lā» of forbidding: with it one asks that a thing be left undone.",
+      "tr": "Nehiy «lâ»sı: kendisiyle terk istenen «lâ»dır."
+    }
   ],
   "plain": {
-    "en": "لَا telling someone not to do something — and it shortens the verb.",
-    "tr": "Bir işi yapmamayı söyleyen لَا; fiilin sonunu cezm eder."
+    "en": "لَا before a verb can mean «do not!».",
+    "tr": "Fiilin önündeki لَا bazen «yapma!» demektir."
   },
   "explanation": {
     "en": "لا الناهية (\"do not…\") governs the present verb in the jussive (majzum): sukun on the last radical, or dropping the ن in the five verbs. Birgivi lists it among the jazm governors with لَمْ، لَمَّا، لام الأمر. Contrast لا النافية, which merely negates and governs nothing: لَا تَتَكَلَّمْ (don't speak!) vs لَا تَتَكَلَّمُ (you are not speaking) — the haraka on the final letter is the whole difference in meaning.",
     "tr": "Nehiy lâsı ('yapma!') muzariyi cezmeder: son harfte sükûn, ef'al-i hamsede نون düşer. Birgivî cezm edatları arasında لَمْ، لَمَّا، لام الأمر ile birlikte sayar. Nefiy lâsı ise amel etmez: لَا تَتَكَلَّمْ (konuşma!) ile لَا تَتَكَلَّمُ (konuşmuyorsun) arasındaki fark son harekededir."
   },
   "examples": [
+    {
+      "ar": "قَالَ كَلِيلَةُ لَا تَدْخُلْ يَا أَخِي",
+      "en": "Kalīla said: Do not go in, my brother! — تَدْخُلْ ends without a vowel after this لَا.",
+      "tr": "Kelîle dedi ki: Girme kardeşim! — bu لَا'dan sonra تَدْخُلْ harekesiz biter.",
+      "sourceStory": "kalila-01-al-sawt",
+      "chapter": 1,
+      "sentence": "s9"
+    },
     {
       "ar": "لَا تَحْتَقِرْ أَحَدًا.",
       "en": "Do not belittle anyone.",

@@ -179,6 +179,9 @@ def build_grammar(grammar_dir: Path):
         # in JS and would render an empty styled paragraph above the fold.
         if g.get("plain"):
             note["plain"] = bilingual(g["plain"])
+        # (v379-FED) the rule in the book's own words, with its book and printed page; id and source stay in the file (tools/eval/notes379.py --check)
+        if g.get("statement"):
+            note["statement"] = [{"ar": x["ar"], "gloss": bilingual({"en": x["en"], "tr": x["tr"]}), "book": x["book"], "page": x["page"]} for x in g["statement"]]
         if g.get("amil"):
             note["amil"] = g["amil"]
         if g.get("mamul"):

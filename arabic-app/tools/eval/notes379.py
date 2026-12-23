@@ -9,7 +9,7 @@ Four questions a note, fixed before the first count (2026-12-23):
   plain     the FIRST sentence of `plain.en`: 20 words or fewer, and no term of grammar that the note's own title does not name
 and, with them: how many tokens (and stories) of level 1–3 point at the note, and whether each story example still stands in its story.
 
-  python3 tools/eval/notes379.py [--json OUT] [--top 40]
+  python3 tools/eval/notes379.py [--json OUT] [--top 40] [--check]
 """
 import argparse, collections, json, pathlib, re, unicodedata
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -46,14 +46,48 @@ def measure():
         gone = [e["ar"] for e in ex if e["sourceStory"] not in S or not any(len(bare(q).split()) >= min(2, len(bare(e["ar"]).split())) and bare(q) in S[e["sourceStory"]][1] for q in re.split("[—–؛،.…:؟!/«»()]", e["ar"]))]
         good = [m for m in n["commonMistakes"] if m.get("wrong") and m.get("wrong") != m.get("right") and all((m.get("why") or {}).get(l) for l in ("en", "tr"))]
         f = first(n["plain"].get("en", "")); ttl = n["title"].get("en", "").lower(); terms = sorted({t.group(0).lower() for t in TERMS.finditer(f) if t.group(0).lower()[:4] not in ttl})
-        r = {"id": i, "level": n["level"], "group": n["group"], "page": any(PAGE.search(x) for x in src) or any(re.search(r"(?<![\u0621-\u064a])ص\s*[\d٠-٩]+", x) for x in rest), "line": any(LINE.search(x) for x in src),
-             "statement": any(len(re.findall("[\u0621-\u064a]{2,}", bare(q))) >= 4 for x in rest for q in QUOTE.findall(x)), "examples": len(n["examples"]), "fromStory": len(ex), "low": len(low), "gone": len(gone), "goneText": gone,
+        said = [x for x in n.get("statement") or [] if x.get("ar") and x.get("book")]   # (v379-FED 2) the book's own sentence, with its book and page
+        r = {"id": i, "level": n["level"], "group": n["group"], "page": any(x.get("page") for x in said) or any(PAGE.search(x) for x in src) or any(re.search(r"(?<![\u0621-\u064a])ص\s*[\d٠-٩]+", x) for x in rest), "line": any(LINE.search(x) for x in src),
+             "statement": bool(said) or any(len(re.findall("[\u0621-\u064a]{2,}", bare(q))) >= 4 for x in rest for q in QUOTE.findall(x)), "examples": len(n["examples"]), "fromStory": len(ex), "low": len(low), "gone": len(gone), "goneText": gone,
              "mistakes": len(good), "first": f, "firstWords": len(f.split()), "terms": terms, "tokens13": link[i], "stories13": len(st[i])}
         r["miss"] = [k for k, bad in (("page", not (r["page"] or r["line"])), ("statement", not r["statement"]), ("low", not r["low"]), ("mistake", not good), ("plain", r["firstWords"] > 20 or bool(terms))) if bad]
         out.append(r)
     return out, {g: c for g, c in link.items() if g not in N}
+MARKS = {"izhar": re.compile(r"\[([٠-٩]+)\]"), "izzi": re.compile(r"# page (\d+)"), "qawaid": re.compile(r"\[p\. (\d+)\]"), "": re.compile(r"=== p\. (\d+) \(([^)]*)\)")}
+def printed(L, k, f):
+    """The page mark that governs line k (from 0) of a source file: its page as the book prints it, or, where the file does not know it, volume and Shāmila page."""
+    rx = next((MARKS[b] for b in ("izhar", "izzi", "qawaid") if b in f), MARKS[""])
+    for i in range(k, -1, -1):
+        m = rx.match(L[i])
+        if m and "?" in m.groups()[-1]: return m.group(2).split("/")[0] + ":" + m.group(1) + " (الشاملة)"
+        if m: return "".join(str("٠١٢٣٤٥٦٧٨٩".find(c)) if c in "٠١٢٣٤٥٦٧٨٩" else c for c in m.groups()[-1])
+def check():
+    """Every `statement` stands letter for letter at the line and page it names (note marks of the edition apart), and every example of these notes
+    that names a sentence of a level 1–3 story stands there; their first line is short and free of terms. → the faults."""
+    bad = []; one = lambda s: re.sub(r"\s+", " ", s).strip(); T = {}; ids = collections.defaultdict(set); N, S, _, _ = read()
+    for i, n in N.items():
+        if not n.get("statement"): continue
+        for x in n["statement"]:
+            f, l = x["source"].rsplit(":", 1); a, z = (l.split("-") + [l])[:2]; L = T.setdefault(f, (ROOT / f).read_text(encoding="utf-8").split("\n")); t = one(" ".join(L[int(a) - 1:int(z)]))
+            if one(x["ar"]) not in (t2 := re.sub(r"\s*\([٠-٩]+\)|(?<=[\u0621-\u0652])[٠-٩]+", "", t)) and one(x["ar"]) not in t: bad.append((i, "not at its line", x["source"], t2[:80]))
+            if printed(L, int(a) - 1, f) != x["page"]: bad.append((i, "another page", x["page"], printed(L, int(a) - 1, f)))
+            if not (x.get("en") and x.get("tr") and x.get("book") and x.get("id")): bad.append((i, "not whole", x.get("id")))
+            ids[x["id"]].add(x["ar"])
+        low = 0
+        for e in n["examples"]:
+            if not e.get("sentence") or not e.get("chapter") or S.get(e.get("sourceStory"), (9,))[0] > 3: continue
+            D = json.loads((ROOT / "content/samples" / e["sourceStory"] / "chapters" / ("%s.json" % e["chapter"])).read_text(encoding="utf-8")); s = [s for s in D["sentences"] if s["id"] == e["sentence"]]
+            if not s or e["ar"] not in " ".join(k["surface"]["full"] for k in s[0]["tokens"]): bad.append((i, "not in the story", e["sourceStory"], e["sentence"]))
+            else: low += 1
+        if not low: bad.append((i, "no example from a level 1–3 story"))
+        for g in ("en", "tr"):
+            if len([w for w in n["plain"][g].split() if re.search(r"\w", w)]) > 16: bad.append((i, "first line long", g))
+        if [t for t in TERMS.findall(n["plain"]["en"]) if t.lower() != "tanwin"]: bad.append((i, "a term in the first line", n["plain"]["en"]))
+    return bad + [("", "one id, two sentences", k) for k, v in ids.items() if len(v) > 1]
 def main():
-    P = argparse.ArgumentParser(); P.add_argument("--json"); P.add_argument("--top", type=int, default=30); A = P.parse_args(); R, lost = measure(); n = len(R)
+    P = argparse.ArgumentParser(); P.add_argument("--json"); P.add_argument("--check", action="store_true", help="the statements and the examples of the notes that carry `statement`"); P.add_argument("--top", type=int, default=30); A = P.parse_args()
+    if A.check: b = check(); print("\n".join(map(str, b)) or "every statement stands at its line and page, every level 1–3 example in its sentence"); raise SystemExit(bool(b))
+    R, lost = measure(); n = len(R)
     print("%d notes; %d of them pointed at by a token of a level 1–3 story" % (n, sum(1 for r in R if r["tokens13"])))
     for who, L in (("all", R), ("pointed at from level 1–3", [r for r in R if r["tokens13"]]), ("of level 1–3 themselves", [r for r in R if r["level"] <= 3])):
         c = collections.Counter(k for r in L for k in r["miss"])

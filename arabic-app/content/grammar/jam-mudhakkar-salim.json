@@ -7,21 +7,51 @@
  },
  "level": 3,
  "group": "nahw",
+ "review": "pending-scholarly-review",
  "classicalSources": [
   "الكافية (ابن الحاجب) — المعربات بالحروف",
   "قطر الندى (ابن هشام)",
   "بناء الأفعال — للمقارنة مع جمع التكسير",
-  "شذور الذهب لابن هشام — الفصل الأول"
+  "شذور الذهب لابن هشام — الفصل الأول",
+  "الآجُرُّومِيَّة (ابن آجُرُّوم) — ص 9"
+ ],
+ "statement": [
+  {
+   "id": "kafiya:39.jam-mudhakkar",
+   "ar": "المذكّر: ما لحق آخره واو مضموم ما قبلها، أو ياء مكسور ما قبلها، ونون مفتوحة",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "39",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:619",
+   "en": "The masculine plural: at its end come a wāw with a ḍamma before it, or a yāʾ with a kasra before it, and a nūn with a fatḥa.",
+   "tr": "Müzekker cem': sonuna, öncesi dammeli bir vâv veya öncesi kesreli bir yâ ile fethalı bir nûn gelen kelimedir."
+  },
+  {
+   "id": "ajurrumiyya:44.1",
+   "ar": "وأما جمع المذكر السالم: فيُرفَعُ بالواو، ويُنصَبُ ويُخفَضُ بالياء.",
+   "book": "الآجُرُّومِيَّة (ابن آجُرُّوم)",
+   "page": "9",
+   "source": "research/sources/al-ajurrumiyya-src.txt:44",
+   "en": "The sound masculine plural has rafʿ by the wāw, and naṣb and jarr by the yāʾ.",
+   "tr": "Cem-i müzekker-i sâlim vâv ile ref', yâ ile nasb ve cer olunur."
+  }
  ],
  "plain": {
-  "en": "The regular masculine plural in ـُونَ and ـِينَ.",
-  "tr": "ـُونَ ve ـِينَ ile yapılan düzenli müzekker çoğul."
+  "en": "For many men or people, Arabic adds ـُونَ or ـِينَ to the end of the word.",
+  "tr": "Birden çok erkek veya insan için kelimenin sonuna ـُونَ veya ـِينَ eklenir."
  },
  "explanation": {
   "en": "Nouns pluralized with ـُونَ / ـِينَ take their i'rab BY LETTERS, not vowels: raf' with و (الصَّالِحُونَ) and both nasb AND jarr with ي (الصَّالِحِينَ). So one form covers two cases — the sentence position tells you which. In this story: اصْحَبِ الصَّالِحِينَ — object in nasb, marked by ي. The final نَ drops in idafa: مُعَلِّمُو الْمَدْرَسَةِ. Only rational masculine nouns (and their adjectives) form this plural; broken plurals (كِبَار، عُلَمَاء) decline with ordinary vowels instead.",
   "tr": "ـُونَ / ـِينَ ile yapılan çoğullar i'rabını harekelerle değil HARFLERLE alır: ref hali و ile (الصَّالِحُونَ), nasb VE cer halleri ي ile (الصَّالِحِينَ). Tek şekil iki hali karşılar — hangisi olduğunu cümledeki konum belirler. Hikâyede: اصْحَبِ الصَّالِحِينَ — mef'ûlün bih, nasb alâmeti ي. İzafette sondaki نَ düşer: مُعَلِّمُو الْمَدْرَسَةِ. Bu çoğul yalnız akıllı müzekker isimlerde kurulur; mükesser çoğullar (كِبَار، عُلَمَاء) normal harekelerle i'rablanır."
  },
  "examples": [
+  {
+   "ar": "وَدَخَلَ الْمُؤْمِنُونَ السَّفِينَةَ مَعَ نُوحٍ",
+   "en": "And the believers entered the ship with Nuh. — مُؤْمِن «believer», مُؤْمِنُونَ «believers».",
+   "tr": "Mü'minler Nûh ile birlikte gemiye girdiler. — مُؤْمِن «mü'min», مُؤْمِنُونَ «mü'minler».",
+   "sourceStory": "nuh-wa-al-safina",
+   "chapter": 2,
+   "sentence": "s9"
+  },
   {
    "ar": "اصْحَبِ الصَّالِحِينَ.",
    "en": "Keep the company of the righteous — nasb marked by ي.",

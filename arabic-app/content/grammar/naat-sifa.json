@@ -7,20 +7,50 @@
   },
   "level": 3,
   "group": "nahw",
+  "review": "pending-scholarly-review",
   "classicalSources": [
     "العوامل (البيركوي) — التوابع",
     "الكافية (ابن الحاجب)",
-    "قطر الندى (ابن هشام)"
+    "قطر الندى (ابن هشام)",
+    "الآجُرُّومِيَّة (ابن آجُرُّوم) — ص 14"
+  ],
+  "statement": [
+    {
+      "id": "kafiya:29.nat",
+      "ar": "النّعت: تابع يدلّ على معنى في متبوعه مطلقا.",
+      "book": "الكافية (ابن الحاجب)",
+      "page": "29",
+      "source": "research/sources/al-kafiya-matn-shamela-src.txt:418",
+      "en": "The adjective: a word that follows a noun and tells of something found in it.",
+      "tr": "Na't: metbûunda bulunan bir manaya mutlak olarak delâlet eden tâbidir."
+    },
+    {
+      "id": "ajurrumiyya:14.nat",
+      "ar": "النَّعتُ: تابِعٌ للمنعوت في رَفعِهِ، ونصبِهِ، وخفضِهِ، وتعريفِهِ، وتنكيرِهِ",
+      "book": "الآجُرُّومِيَّة (ابن آجُرُّوم)",
+      "page": "14",
+      "source": "research/sources/al-ajurrumiyya-src.txt:99",
+      "en": "The adjective follows its noun in rafʿ, naṣb and jarr, and in being definite or indefinite.",
+      "tr": "Na't, nitelediği isme ref'inde, nasbında, cerrinde, marifeliğinde ve nekreliğinde uyar."
+    }
   ],
   "plain": {
-    "en": "An adjective. It copies its noun in case, number, gender and definiteness.",
-    "tr": "Sıfat. Nitelediği ismi i'rabda, sayıda, cinste ve belirlilikte takip eder."
+    "en": "A word that describes the noun before it: «an unjust king».",
+    "tr": "Kendinden önceki ismi anlatan kelime: «zalim bir kral»."
   },
   "explanation": {
-    "en": "The na't (also called sifa) is the first of the followers (التوابع): it follows its noun (المنعوت) in FOUR things — case, definiteness, gender, and number. In this story: عَزِيزًا مُحْتَرَمًا — «honored» follows «dear» in nasb and indefiniteness. Contrast with the hal: a definite word after a definite noun is a na't (الرَّجُلُ الْكَرِيمُ, the generous man); an indefinite mansub after a definite noun is a hal. Birgivi lists the followers at the end of the Awamil as governed «by way of following» (بالتبعية).",
-    "tr": "Na't (sıfat) tâbilerin ilkidir: mevsûfuna (men'ût) DÖRT şeyde uyar — i'rab, marifelik-nekrelik, müzekkerlik-müenneslik ve sayı. Hikâyede: عَزِيزًا مُحْتَرَمًا — «saygın», «aziz» kelimesine nasbda ve nekrelikte uyar. Hâl ile farkı: marife isimden sonra marife kelime sıfattır (الرَّجُلُ الْكَرِيمُ); marife isimden sonra nekre mansub ise hâldir. Birgivî, Avâmil'in sonunda tâbileri «tebe'iyyet yoluyla» âmillenmiş sayar."
+    "en": "An adjective. It copies its noun in case, number, gender and definiteness.\n\nThe na't (also called sifa) is the first of the followers (التوابع): it follows its noun (المنعوت) in FOUR things — case, definiteness, gender, and number. In this story: عَزِيزًا مُحْتَرَمًا — «honored» follows «dear» in nasb and indefiniteness. Contrast with the hal: a definite word after a definite noun is a na't (الرَّجُلُ الْكَرِيمُ, the generous man); an indefinite mansub after a definite noun is a hal. Birgivi lists the followers at the end of the Awamil as governed «by way of following» (بالتبعية).",
+    "tr": "Sıfat. Nitelediği ismi i'rabda, sayıda, cinste ve belirlilikte takip eder.\n\nNa't (sıfat) tâbilerin ilkidir: mevsûfuna (men'ût) DÖRT şeyde uyar — i'rab, marifelik-nekrelik, müzekkerlik-müenneslik ve sayı. Hikâyede: عَزِيزًا مُحْتَرَمًا — «saygın», «aziz» kelimesine nasbda ve nekrelikte uyar. Hâl ile farkı: marife isimden sonra marife kelime sıfattır (الرَّجُلُ الْكَرِيمُ); marife isimden sonra nekre mansub ise hâldir. Birgivî, Avâmil'in sonunda tâbileri «tebe'iyyet yoluyla» âmillenmiş sayar."
   },
   "examples": [
+    {
+      "ar": "كَانَ فِي مِصْرَ مَلِكٌ ظَالِمٌ",
+      "en": "There was in Egypt an unjust king. — «unjust» describes «king» and ends like it.",
+      "tr": "Mısır'da zalim bir kral vardı. — «zalim», «kral»ı anlatır ve onun gibi biter.",
+      "sourceStory": "musa-wa-firawn",
+      "chapter": 1,
+      "sentence": "s1"
+    },
     {
       "ar": "صِرْتَ فِيهِمْ عَزِيزًا مُحْتَرَمًا.",
       "en": "You become dear and honored among them — the na't follows its noun in nasb.",

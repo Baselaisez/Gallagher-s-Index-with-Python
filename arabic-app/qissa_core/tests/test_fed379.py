@@ -33,4 +33,9 @@ class Rows(unittest.TestCase):
             r = json.loads(l); V[(r["sura"], r["aya"])] = r["text"]
         for r in self.rows("farid"): self.assertEqual(r["text"].split(), V[(r["sura"], r["aya"])].split())
 
+class Notes(unittest.TestCase):
+    def test_the_books_words_and_the_examples_stand(self):
+        import notes379
+        self.assertEqual(notes379.check(), [])
+
 if __name__ == "__main__": unittest.main()

@@ -7,19 +7,39 @@
  },
  "level": 2,
  "group": "nahw",
+ "review": "pending-scholarly-review",
  "classicalSources": [
   "قطر الندى (ابن هشام)",
   "الكافية (ابن الحاجب)"
  ],
+ "statement": [
+  {
+   "id": "kafiya:37.idha",
+   "ar": "ومنها (إذا)، وهي للمستقبل، وفيها معنى الشّرط، فلذلك اختير بعدها الفعل",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "37",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:564",
+   "en": "One of them is «idhā»; it is for the future and has the sense of a condition, and so a verb is preferred after it.",
+   "tr": "Onlardan biri «izâ»dır; gelecek içindir, onda şart manası vardır, bu yüzden ardından fiil tercih edilmiştir."
+  }
+ ],
  "plain": {
-  "en": "«When…» — used for something you expect to happen.",
-  "tr": "«…-dığı zaman» — olması beklenen bir şey için."
+  "en": "إِذَا means «when»: when one thing happens, the other happens too.",
+  "tr": "إِذَا «-dığı zaman» demektir: biri olunca öteki de olur."
  },
  "explanation": {
   "en": "إِذَا is an adverb of future time carrying conditional meaning (\"when/whenever\"): ظرف لما يستقبل من الزمان متضمن معنى الشرط. Unlike إِنْ, it does not put verbs in jazm in standard prose — its verb is usually a past form understood as future: إِذَا دَخَلْتَ الْبَصْرَةَ (when you enter Basra). When the answer clause is a future statement, request, or nominal sentence, it is introduced by ف: فَسَيَأْتِيكَ النَّاسُ. Ibn Hisham treats إذا at length in Qatr al-Nada.",
   "tr": "إِذَا gelecek zaman zarfıdır ve şart anlamı taşır. إِنْ'den farklı olarak nesirde cezmetmez; fiili çoğu kez gelecek anlamlı mazidir: إِذَا دَخَلْتَ الْبَصْرَةَ. Cevap cümlesi gelecek, talep veya isim cümlesi ise ف ile bağlanır: فَسَيَأْتِيكَ النَّاسُ. İbn Hişâm Katru'n-Nedâ'da إذا'yı genişçe işler."
  },
  "examples": [
+  {
+   "ar": "وَكَانُوا إِذَا حَارَبُوا أَهْلَكُوا الْحَرْثَ وَالنَّسْلَ",
+   "en": "And when they made war they destroyed crops and offspring. — first the war, then what follows from it.",
+   "tr": "Savaştıklarında ekini ve nesli yok ederlerdi. — önce savaş, sonra ondan doğan şey.",
+   "sourceStory": "qisas-al-nabiyyin-2",
+   "chapter": 18,
+   "sentence": "s7"
+  },
   {
    "ar": "إِذَا دَخَلْتَ الْبَصْرَةَ فَسَيَأْتِيكَ النَّاسُ.",
    "en": "When you enter Basra, the people will come to you.",

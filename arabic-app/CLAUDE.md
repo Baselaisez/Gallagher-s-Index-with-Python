@@ -23861,3 +23861,14 @@ Weakest where beginners look: `ya-al-mutakallim`, `ism-maqsur-manqus`, `al-mabni
 
 Own quick gate: 219 packages valid, `inventory --check --files-only` OK; three unit tests fail and `reader.html` is rebuilt with other fitted figures — **the same on a clean copy of the base d5acbc19** (the same three tests, the same bytes): the
 fixtures and the refit are the shared gate's work and were left alone. The new tests (7) pass.
+
+### Stage two, part 1 — the rule in the book's own words, on 30 notes (2026-12-23)
+
+New optional field of a note, agreed with RUL: `"statement": [{id, ar, book, page, source: "research/sources/<file>:<line>", en, tr}]`, one or two a note. `id` = the coverage record's id where the sentence is one (`content/rules/coverage_*`), else
+`<book>:<page>.<topic>`. `build_grammar` passes it on, `renderNote` prints it under the first line with book and page, `pubsplit` moves it to the grammar slice. **`python3 tools/eval/notes379.py --check`** (also a unit test) holds: `ar` stands letter
+for letter at that line (the edition's note marks apart) and page; each example of these notes from a level 1–3 story stands in that sentence; the first line has at most 16 words and no term but «tanwin».
+A page «2:250 (الشاملة)» = volume 2, page 250 of the electronic text: our file does not know the printed one (Talkhīṣ, twice).
+- The 30 most pointed at from level 1–3 without source or quotation (idafa-definiteness … tawkid, and ism-mansub). 46 statements: Kāfiya first, then Iẓhār, Ājurrūmiyya, ʿIzzī, Shāfiya, Qawāʿid al-iʿrāb, Talkhīṣ. `plain` is now one short line; where the old one held more, it opens the explanation, unchanged.
+- Measure, notes pointed at from level 1–3 (152): neither source nor quotation 85 → 55; no level 1–3 example 125 → 105; first line not plain 17 → 13.
+- Mended: `ism-mansub` named the Kāfiya for the nisba, which stands in the Shāfiya. Open: «البناء» as a source of `ism-mansub`, `jam-taksir`, `jam-mudhakkar-salim` (a book of verb forms; no text of it here to check).
+- All of it is ours and `pending-scholarly-review`; the Arabic of the statements is the books'.
