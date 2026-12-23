@@ -8,9 +8,10 @@
   3  a question has two to four different options and exactly one right one; every wrong one has its own reason; what it asks was shown before it;
   4  two new screens never follow each other;
   5  the right option is the longest (or as long as the longest) in at most half of the questions whose options are texts, in each language: length must not give it away;
-  6  the Qur'an stands only at a step's end (`end.quran`), in no question; every text is there in English and Turkish.
+  6  the Qur'an stands only at a step's end (`end.quran`) or in the quiet step, in no question; every text is there in English and Turkish.
+  7  a quiet step (`quiet`) has no question: its lines are verses (`verses`), letter and vowel as in the project's own copy (content/eval/roles_train.jsonl), each with the book that speaks of it;
 """
-import json, re, sys
+import json, re, sys, unicodedata
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ROLES = {"thing", "tool", "image", "point"}
@@ -35,9 +36,25 @@ def check():
         if "no" in s: two(s["no"], k)
         for m in s.get("pic", []):
             if not list((ROOT / "content/covers").glob(m + ".*")): bad.append(f"{k}: no picture «{m}»")
+    V = D.get("verses", {}); norm = lambda t: re.sub("\u064E(?=\u0651?[اى])", "", re.sub("\u064Bا", "ا\u064B", unicodedata.normalize("NFC", t)))   # the two ways of writing one vowel
+    if V:
+        own = {}
+        for l in (ROOT / "content/eval/roles_train.jsonl").open(encoding="utf-8"):
+            for w in {v["ref"] for v in V.values()}:
+                if '"sura": %s, "aya": %s,' % tuple(w.split(":")) in l: own.setdefault(w, []).append(json.loads(l)["text"])
+    if set(V) & set(S): bad.append(f"a verse and a sentence of one name: {set(V) & set(S)}")
+    for k, v in V.items():
+        two(v, k); t = "".join(("" if i == 0 or v["p"][i - 1].get("j") else " ") + p["t"] for i, p in enumerate(v["p"]))
+        if not any(norm(t) in norm(l) for l in own.get(v["ref"], [])): bad.append(f"{k}: «{t}» is not {v['ref']} in the project's copy")
     seen, asked, longest, texts = set(), 0, {"en": 0, "tr": 0}, 0
     for st in D["steps"]:
         new = 0; two(st, st["id"]); two(st["aim"], st["id"])
+        if st.get("quiet"):
+            for i, it in enumerate(st["items"]):
+                if it["k"] != "see" or it["s"] not in V: bad.append(f"{st['id']} {i + 1}: only verses, nothing asked")
+                two(it["note"], st["id"]); two(it["book"], st["id"])
+            two(st["end"]["say"], st["id"]); continue
+        if any(it["s"] in V for it in st["items"]): bad.append(f"{st['id']}: a verse beside questions")
         for i, it in enumerate(st["items"]):
             at = f"{st['id']} {i + 1}"; s = S[it["s"]]; R = {p["r"] for p in s["p"] if p.get("r")}; k = it["k"]
             if it.get("note"): two(it["note"], at)

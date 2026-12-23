@@ -1,6 +1,6 @@
 {
  "v": 1,
- "note": "v379-BAL: «Benzetme / Likeness», the first ladder of the balāgha course, for a reader of level 2 on. Every sentence of a question is the words of a story of this library; tools/likeness_steps.py --check reads each against its story. The names and the rule behind each step: tool = the kāf, مثل, كأن (Talkhīṣ in al-Dasūqī 3:145); the shared point = وجه الشبه, spoken or left out (mujmal: al-Subkī 2:101, al-Dasūqī 3:191; mufaṣṣal: al-Subkī 2:104, al-Dasūqī 3:198–199); the four parts (al-Sakkākī p. 355). Step 4: the word of likeness left out = مؤكد (al-Subkī 2:113), with the point left out too the strongest (2:114); knowledge and light share guidance (al-Sakkākī p. 336). «What is the plain sentence and what is lost» is ours, so are the notes and the translations. The Qur'an stands only at a step's end, unasked.",
+ "note": "v379-BAL: «Benzetme / Likeness», the first ladder of the balāgha course, for a reader of level 2 on. Every sentence of a question is the words of a story of this library; tools/likeness_steps.py --check reads each against its story. The names and the rule behind each step: tool = the kāf, مثل, كأن (Talkhīṣ in al-Dasūqī 3:145); the shared point = وجه الشبه, spoken or left out (mujmal: al-Subkī 2:101, al-Dasūqī 3:191; mufaṣṣal: al-Subkī 2:104, al-Dasūqī 3:198–199); the four parts (al-Sakkākī p. 355). Step 4: the word of likeness left out = مؤكد (al-Subkī 2:113), with the point left out too the strongest (2:114); knowledge and light share guidance (al-Sakkākī p. 336). Step 5: five verses, nothing asked, each with what a book of balāgha says of it. «What is the plain sentence and what is lost» is ours, so are the notes and the translations. The Qur'an stands only at a step's end, unasked.",
  "review": "pending-scholarly-review",
  "sentences": {
   "safina": {
@@ -673,6 +673,123 @@
    },
    "en": "The bull is your enemy.",
    "tr": "Öküz senin düşmanındır."
+  }
+ },
+ "verses": {
+  "ashab": {
+   "ref": "105:5",
+   "p": [
+    {
+     "t": "فَجَعَلَهُمْ"
+    },
+    {
+     "t": "كَ",
+     "r": "tool",
+     "j": 1
+    },
+    {
+     "t": "عَصْفٍ مَأْكُولٍ",
+     "r": "image"
+    }
+   ],
+   "en": "He made them like eaten straw.",
+   "tr": "Onları yenmiş ekin gibi yaptı."
+  },
+  "jawar": {
+   "ref": "55:24",
+   "p": [
+    {
+     "t": "وَلَهُ"
+    },
+    {
+     "t": "الْجَوَارِ الْمُنْشَآتُ",
+     "r": "thing"
+    },
+    {
+     "t": "فِي"
+    },
+    {
+     "t": "الْبَحْرِ"
+    },
+    {
+     "t": "كَ",
+     "r": "tool",
+     "j": 1
+    },
+    {
+     "t": "الْأَعْلَامِ",
+     "r": "image"
+    }
+   ],
+   "en": "His are the ships, raised high in the sea like mountains.",
+   "tr": "Denizde dağlar gibi yükselen gemiler O'nundur."
+  },
+  "farash": {
+   "ref": "101:4",
+   "p": [
+    {
+     "t": "يَوْمَ"
+    },
+    {
+     "t": "يَكُونُ"
+    },
+    {
+     "t": "النَّاسُ",
+     "r": "thing"
+    },
+    {
+     "t": "كَ",
+     "r": "tool",
+     "j": 1
+    },
+    {
+     "t": "الْفَرَاشِ الْمَبْثُوثِ",
+     "r": "image"
+    }
+   ],
+   "en": "The day when people will be like scattered moths.",
+   "tr": "O gün insanlar dağılmış pervaneler gibi olur."
+  },
+  "ihn": {
+   "ref": "101:5",
+   "p": [
+    {
+     "t": "وَتَكُونُ"
+    },
+    {
+     "t": "الْجِبَالُ",
+     "r": "thing"
+    },
+    {
+     "t": "كَ",
+     "r": "tool",
+     "j": 1
+    },
+    {
+     "t": "الْعِهْنِ الْمَنْفُوشِ",
+     "r": "image"
+    }
+   ],
+   "en": "And the mountains will be like carded wool.",
+   "tr": "Dağlar da atılmış yün gibi olur."
+  },
+  "layl": {
+   "ref": "78:10",
+   "p": [
+    {
+     "t": "وَجَعَلْنَا"
+    },
+    {
+     "t": "اللَّيْلَ",
+     "r": "thing"
+    },
+    {
+     "t": "لِبَاسًا",
+     "r": "image"
+    }
+   ],
+   "en": "And We made the night a garment.",
+   "tr": "Geceyi bir örtü kıldık."
   }
  },
  "steps": [
@@ -1488,6 +1605,86 @@
       "en": "Al-Qazwīnī, Talkhīṣ al-Miftāḥ, in al-Subkī, ʿArūs al-afrāḥ 2:114; the vowels are ours.",
       "tr": "Kazvînî, Telhîsü'l-Miftâh; Sübkî, Arûsü'l-efrâh 2:114 içinde; harekeler bizden."
      }
+    }
+   }
+  },
+  {
+   "id": "kuran",
+   "quiet": 1,
+   "ar": "فِي الْقُرْآنِ",
+   "en": "In the Qurʾān",
+   "tr": "Kur'an'da",
+   "min": 3,
+   "aim": {
+    "en": "Five verses to read slowly. Nothing is asked here",
+    "tr": "Yavaş yavaş okunacak beş âyet. Burada soru yok"
+   },
+   "items": [
+    {
+     "k": "see",
+     "s": "ashab",
+     "note": {
+      "en": "The army with the elephant had come against the Kaʿba. عَصْفٍ is the leaf and straw of the field; مَأْكُولٍ, «eaten».",
+      "tr": "Filli ordu Kâbe'nin üzerine gelmişti. عَصْفٍ ekinin yaprağı, samanıdır; مَأْكُولٍ «yenmiş» demektir."
+     },
+     "book": {
+      "en": "Al-ʿAlawī, al-Ṭirāz 1:148, among the likenesses of one thing with one other.",
+      "tr": "Alevî, et-Tırâz 1:148: tek bir şeyi tek bir şeye benzeten teşbihler arasında."
+     }
+    },
+    {
+     "k": "see",
+     "s": "jawar",
+     "note": {
+      "en": "الْجَوَارِ are the ships, those that run on the water; الْأَعْلَامِ, the mountains. In the first step you read of a ship like a city.",
+      "tr": "الْجَوَارِ suda akıp giden gemilerdir; الْأَعْلَامِ dağlardır. İlk basamakta şehir gibi bir gemi okumuştun."
+     },
+     "book": {
+      "en": "Ibn Abī al-Iṣbaʿ, Taḥrīr al-taḥbīr, p. 160: both are great, and the mountains are greater.",
+      "tr": "İbn Ebi'l-İsba', Tahrîrü't-tahbîr, s. 160: ikisi de büyüktür, dağlar daha büyüktür."
+     }
+    },
+    {
+     "k": "see",
+     "s": "farash",
+     "note": {
+      "en": "On the Day of Rising. الْفَرَاشِ are moths, الْمَبْثُوثِ «scattered».",
+      "tr": "Kıyamet günü. الْفَرَاشِ pervanelerdir, الْمَبْثُوثِ «dağılmış» demektir."
+     },
+     "book": {
+      "en": "Al-ʿAlawī, al-Ṭirāz 1:156: what the two share is weakness and smallness.",
+      "tr": "Alevî, et-Tırâz 1:156: ortak yön zayıflık ve küçüklüktür."
+     }
+    },
+    {
+     "k": "see",
+     "s": "ihn",
+     "note": {
+      "en": "The same day. الْعِهْنِ is wool, الْمَنْفُوشِ «carded», pulled loose and light.",
+      "tr": "Aynı gün. الْعِهْنِ yündür, الْمَنْفُوشِ «atılmış», kabartılıp hafiflemiş demektir."
+     },
+     "book": {
+      "en": "Al-ʿAlawī, al-Ṭirāz 1:156: the mountains are hard and strong, and they are likened to the softest thing; wool is softest when it is carded.",
+      "tr": "Alevî, et-Tırâz 1:156: dağlar sert ve güçlüyken en yumuşak şeye benzetilir; yün en çok atılınca yumuşar."
+     }
+    },
+    {
+     "k": "see",
+     "s": "layl",
+     "note": {
+      "en": "No word says «like» here, as in the step before. لِبَاسًا is what one wears; the night covers people in the same way.",
+      "tr": "Bir önceki basamakta olduğu gibi burada da «gibi» diyen söz yok. لِبَاسًا giyilen şeydir; gece de insanları öyle örter."
+     },
+     "book": {
+      "en": "Ibn al-Athīr, al-Mathal al-sāʾir 2:106: the night is likened to a garment because it hides people from one another.",
+      "tr": "İbnü'l-Esîr, el-Meselü's-sâir 2:106: gece örtüye benzetilir, çünkü insanları birbirinden gizler."
+     }
+    }
+   ],
+   "end": {
+    "say": {
+     "en": "Read the five once more, slowly.",
+     "tr": "Beşini bir kez daha, yavaşça oku."
     }
    }
   }

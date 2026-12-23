@@ -569,7 +569,7 @@ def load_like379():
     if not p.exists():
         return None
     d = json.loads(p.read_text(encoding="utf-8"))
-    return json.dumps({k: d[k] for k in ("v", "sentences", "steps")}, ensure_ascii=False, separators=(",", ":"))
+    return json.dumps({k: d[k] for k in ("v", "sentences", "verses", "steps")}, ensure_ascii=False, separators=(",", ":"))
 
 
 def load_alfiyya():
