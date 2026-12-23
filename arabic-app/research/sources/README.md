@@ -630,4 +630,9 @@ Shamela pages, one request at a time. The survey behind the choice is `research/
 - Stage two, the worship chapters: `kitab-al-wudu-src.txt`, `kitab-al-tayammum-src.txt`, `kitab-al-salat-al-mawaqit-src.txt`, `kitab-al-salat-al-shurut-src.txt`,
   `kitab-al-zakat-src.txt`, `kitab-al-sawm-al-udhr-src.txt` — al-Qudūrī, the same print, pp. 11, 15–16, 23–24, 26–27, 51 and 56, 63–64; each file names its misprints
   and the pages of al-Jawhara (vol. 1) they were corrected on.
+- Stage three, the authority texts with their reasons: `fiqh-hidaya-niyyat-al-wudu-src.txt`, `fiqh-hidaya-waqt-al-zuhr-src.txt`, `fiqh-hidaya-khata-al-zakat-src.txt`,
+  `fiqh-hidaya-al-luqata-src.txt`, `fiqh-hidaya-al-wadia-src.txt`, `fiqh-hidaya-al-ariya-src.txt` — al-Marghīnānī (d. 593), «الهداية في شرح بداية المبتدي», corr. Ṭalāl Yūsuf,
+  Dār Iḥyāʾ al-Turāth al-ʿArabī 1425/2004 (Shamela book 11820), 1:16, 1:40, 1:112, 2:417, 3:213, 3:220; unvowelled, read word by word beside the vowelled text in al-Bābartī (d. 786),
+  «العناية» (Shamela book 9403). `fiqh-mukhtar-al-sulh-src.txt`, `fiqh-mukhtar-al-waqf-src.txt` — al-Mawṣilī (d. 683), «الاختيار لتعليل المختار», al-Ḥalabī 1356/1937
+  (Shamela book 1066), 3:5 and 3:40–41; vowelled. Ḥadīth places: al-Zaylaʿī, «نصب الراية» (11428); Ibn Ḥajar, «الدراية» (5908); Ibn Quṭlūbughā, «التعريف والإخبار» (30086).
 - `fiqh-la-arju-al-janna-src.txt` — Ibn Nujaym (d. 970), «الأشباه والنظائر», DKI 1419/1999 (Shamela book 1666), printed p. 366.
