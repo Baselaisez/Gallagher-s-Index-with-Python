@@ -49,7 +49,7 @@ For the hoca:
 
 | # | question | what the lab does now |
 |---|---|---|
-| 7 | the passive of وَأَدَ، وَأَلَ، وَأَمَ، وَأَى، يَئِسَ (a weak fāʾ before a hamza), of أ ي ي and of ي م م: our books print none | no table |
+| 7 | the passive of وَأَدَ، وَأَلَ، وَأَمَ، وَأَى، يَئِسَ (a weak fāʾ before a hamza): our books print none, but they give the pattern (ʿIzzī L308 «وَوَأَى يَئِي كَوَقَى يَقِي»; Marāḥ L677 counts وَأَدَ to the mithāl), so the past is وُئِدَ, وُئِيَ. Open is the seat in the present: يُوأَدُ (Marāḥ L683, by its own vowel) or يُوءَدُ (the later convention behind a long wāw, and what the lab's seat writes)? And the passive of أ ي ي and of ي م م: no book of ours has it | no table; before v380 the lab showed the right past وُئِدَ beside the wrong present يُوْأَدُ |
 | 8 | the speaker's cell of أَمَّ and آلَ: أُؤَمُّ، أُؤَالُ, or the second hamza turned to a wāw (أُوَمُّ، أُوَالُ)? ʿIzzī L290 speaks only of a second hamza that is sākin | أُؤَمُّ، أُؤَالُ |
 | 9 | the passive of a yāʾī mithāl in Form I: ʿIzzī L173 and Maqṣūd L601 give the rule on أَيْسَرَ (يُوسِرُ), none prints it for Form I | يُوسَرُ by the rule |
 | 10 | يُحْيَى (as before): ʿIzzī L268 writes the active يَحْيَا | unchanged |

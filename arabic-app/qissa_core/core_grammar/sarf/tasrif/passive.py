@@ -56,7 +56,8 @@ class LabFormI:
     * رَأَى alone drops its hamza in the muḍāriʿ (ʿIzzī L312, Marāḥ L668 «رُئِيَ يُرَى»); نَأَى keeps it (L312);
     * a quiescent wāw or yāʾ behind the ḍamma of the muḍāraʿa is a long wāw: يُوعَدُ (Maqṣūd L824), يُوقَى (L1037), يُوسَرُ (ʿIzzī L173);
     * وَدَّ is conjugated as عَضَّ (ʿIzzī L177);
-    * no table where the books settle neither the iʿlāl nor the seat: a weak fāʾ before a hamza (وَأَدَ، وَأَى، يَئِسَ), أ ي ي, ي م م.
+    * no table for a weak fāʾ before a hamza (وَأَدَ، وَأَى، يَئِسَ): the books give the pattern (ʿIzzī L308 «وَوَأَى يَئِي كَوَقَى يَقِي», Marāḥ L677
+      counts وَأَدَ to the mithāl), but the seat behind the long wāw is a question for the hoca (يُوأَدُ or يُوءَدُ); none for أ ي ي, ي م م.
     """
 
     CELLS = {"lafif-maqrun": "naqis", "mithal": "sound"}
