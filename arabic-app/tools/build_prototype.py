@@ -587,6 +587,14 @@ def load_amthal():
     p = ROOT / "content/rules/amthal_index.json"
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
+def load_note_pointers():
+    """(v379-FED) content/rules/note_pointers379.json — which note answers best when a note is opened from a word. Only the rules that are switched on,
+    and of each only what NotePoint379 reads (the twin: tools/eval/notepoint379.py)."""
+    p = ROOT / "content/rules/note_pointers379.json"
+    if not p.exists(): return []
+    return [{k: r[k] for k in ("note", "to", "keep", "w", "irab", "without", "prev") if k in r} for r in json.loads(p.read_text(encoding="utf-8"))["rules"] if r.get("on")]
+
+
 def load_istilah372():
     """(v372-QWD) the grammarians' vocabulary for the Istilah372 lexicon class: content/rules/istilah372.json (the heads no glossary owns: root,
     pos, kind, gloss) and content/rules/iarab_terms.json (v372-DATA's 218 terms: category, meaning, label) — one lazy string, parsed on first use."""
@@ -700,6 +708,7 @@ def main():
         js("AMTHAL", load_amthal()),
         # (v372-QWD) the grammarians' vocabulary — Istilah372's heads and the 218 terms, one lazy string
         js("ISTILAH372", load_istilah372()),
+        js("NOTE_POINTERS379", load_note_pointers()),
         # (v365-M) set expressions + the verb's preposition — two lazy strings (the last body slice on the hosted copy)
         js("IBARI365", load_sila365("ibari.json")),
         js("SILA365", load_sila365("sila.json")),

@@ -15,17 +15,17 @@
  "statement": [
   {
    "id": "kafiya:37.idha",
-   "ar": "ومنها (إذا)، وهي للمستقبل، وفيها معنى الشّرط، فلذلك اختير بعدها الفعل",
+   "ar": "ومنها (إذا)، وهي للمستقبل، وفيها معنى الشّرط، فلذلك اختير بعدها الفعل …",
    "book": "الكافية (ابن الحاجب)",
    "page": "37",
    "source": "research/sources/al-kafiya-matn-shamela-src.txt:564",
-   "en": "One of them is «idhā»; it is for the future and has the sense of a condition, and so a verb is preferred after it.",
-   "tr": "Onlardan biri «izâ»dır; gelecek içindir, onda şart manası vardır, bu yüzden ardından fiil tercih edilmiştir."
+   "en": "One of them is «idhā»; it is for the future and has the sense of a condition, and so a verb is preferred after it …",
+   "tr": "Onlardan biri «izâ»dır; gelecek içindir ve onda şart manası vardır; bu yüzden ondan sonra fiil getirilmesi tercih edilir …"
   }
  ],
  "plain": {
   "en": "إِذَا means «when»: when one thing happens, the other happens too.",
-  "tr": "إِذَا «-dığı zaman» demektir: biri olunca öteki de olur."
+  "tr": "إِذَا «-dığı zaman, -ınca» demektir: biri olunca öteki de olur."
  },
  "explanation": {
   "en": "إِذَا is an adverb of future time carrying conditional meaning (\"when/whenever\"): ظرف لما يستقبل من الزمان متضمن معنى الشرط. Unlike إِنْ, it does not put verbs in jazm in standard prose — its verb is usually a past form understood as future: إِذَا دَخَلْتَ الْبَصْرَةَ (when you enter Basra). When the answer clause is a future statement, request, or nominal sentence, it is introduced by ف: فَسَيَأْتِيكَ النَّاسُ. Ibn Hisham treats إذا at length in Qatr al-Nada.",
@@ -33,12 +33,20 @@
  },
  "examples": [
   {
-   "ar": "وَكَانُوا إِذَا حَارَبُوا أَهْلَكُوا الْحَرْثَ وَالنَّسْلَ",
-   "en": "And when they made war they destroyed crops and offspring. — first the war, then what follows from it.",
-   "tr": "Savaştıklarında ekini ve nesli yok ederlerdi. — önce savaş, sonra ondan doğan şey.",
-   "sourceStory": "qisas-al-nabiyyin-2",
-   "chapter": 18,
-   "sentence": "s7"
+   "ar": "إِذَا وَقَفَ وَقَفَتِ الْكِلَابُ",
+   "en": "When he stops, the dogs stop. — first he stops, then the dogs.",
+   "tr": "O durunca köpekler de durur. — önce o durur, sonra köpekler.",
+   "sourceStory": "rihla-06-al-dalil",
+   "chapter": 1,
+   "sentence": "s5"
+  },
+  {
+   "ar": "قَالَ فَإِذَا حَضَرَ فَأَعْلِمْنِي",
+   "en": "He said: «When he comes, let me know.» — he has not come yet: إِذَا looks to the future.",
+   "tr": "Aslan: «Gelince bana haber ver» dedi. — henüz gelmemiştir: إِذَا geleceğe bakar.",
+   "sourceStory": "adhkiya-al-asad-al-marid",
+   "chapter": 1,
+   "sentence": "s3"
   },
   {
    "ar": "إِذَا دَخَلْتَ الْبَصْرَةَ فَسَيَأْتِيكَ النَّاسُ.",

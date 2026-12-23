@@ -53,36 +53,61 @@ def measure():
         r["miss"] = [k for k, bad in (("page", not (r["page"] or r["line"])), ("statement", not r["statement"]), ("low", not r["low"]), ("mistake", not good), ("plain", r["firstWords"] > 20 or bool(terms))) if bad]
         out.append(r)
     return out, {g: c for g, c in link.items() if g not in N}
-MARKS = {"izhar": re.compile(r"\[([٠-٩]+)\]"), "izzi": re.compile(r"# page (\d+)"), "qawaid": re.compile(r"\[p\. (\d+)\]"), "": re.compile(r"=== p\. (\d+) \(([^)]*)\)")}
+MARKS = {"izhar": re.compile(r"\[([٠-٩]+)\]"), "izzi": re.compile(r"# page (\d+)"), "marah": re.compile(r"# page (\d+)"), "qawaid": re.compile(r"\[p\. (\d+)\]"), "": re.compile(r"=== p\. (\d+) \(([^)]*)\)")}
 def printed(L, k, f):
     """The page mark that governs line k (from 0) of a source file: its page as the book prints it, or, where the file does not know it, volume and Shāmila page."""
-    rx = next((MARKS[b] for b in ("izhar", "izzi", "qawaid") if b in f), MARKS[""])
+    rx = next((MARKS[b] for b in ("izhar", "izzi", "marah", "qawaid") if b in f), MARKS[""])
     for i in range(k, -1, -1):
         m = rx.match(L[i])
         if m and "?" in m.groups()[-1]: return m.group(2).split("/")[0] + ":" + m.group(1) + " (الشاملة)"
         if m: return "".join(str("٠١٢٣٤٥٦٧٨٩".find(c)) if c in "٠١٢٣٤٥٦٧٨٩" else c for c in m.groups()[-1])
+QUANT = (("some", r"\b(?:some|a few)\b", r"\b(?:bazı|kimi|birkaç)\b"), ("many", r"\bmany\b", r"\b(?:birçok|birçoğu)\b"), ("most", r"\b(?:most|usually|mostly)\b", r"\bçoğu\b"), ("all", r"\b(?:all|every|always|each)\b", r"\b(?:bütün|her|hep|hepsi|daima)\b"),
+         ("never", r"\bnever\b", r"\bhiç\b"), ("may be", r"\b(?:can|may|sometimes)\b", r"\bbazen\b|(?:abil|ebil)|\w+(?:ama|eme)z\b|zaman zaman"))
+def first_line(n):
+    """The rules the two readers of the first thirty left us (coordinator, 2026-12-23): what a machine can see of them. → the faults of `plain`."""
+    bad = []; en, tr = (n["plain"][g].lower() for g in ("en", "tr")); own = lambda t: re.sub("«[^»]*»", " ", t)
+    for k, e, t in QUANT:
+        if k == "all" and "«hepsi»" in tr: continue
+        if bool(re.search(e, own(en))) != bool(re.search(t, own(tr))): bad.append("EN and TR differ in «%s»" % k)
+    if re.search(r"\b(?:sonu\w*|kelimenin içi|eklenir|söylenmeyebilir|yazılma\w*|yazılamaz)\b", own(tr)) and "arapça" not in tr and not re.search("[\u0621-\u064a]", tr): bad.append("a rule of Arabic told as a rule of Turkish")
+    return bad
+PAIR = re.compile("[\u0621-\u0652]\\s*,\\s*[\u0621-\u0652\u0640]+(?:['’]\\w+)?\\s*«")   # two Arabic words with a comma and then a gloss: one right-to-left run, and the gloss lands beside the wrong word
 def check():
-    """Every `statement` stands letter for letter at the line and page it names (note marks of the edition apart), and every example of these notes
-    that names a sentence of a level 1–3 story stands there; their first line is short and free of terms. → the faults."""
+    """Every `statement` stands letter for letter at the line and page it names (note marks of the edition apart; «…» where words are left out; `read` where a
+    slip of the source file is read otherwise, with its witness), and every example of these notes that names a sentence of a level 1–3 story stands there;
+    a statement cut before the end of its sentence says so with «…»; the first line is short, free of terms and says the same in both languages. → the faults."""
     bad = []; one = lambda s: re.sub(r"\s+", " ", s).strip(); T = {}; ids = collections.defaultdict(set); N, S, _, _ = read()
+    where = {json.loads(m.read_text(encoding="utf-8"))["id"]: m.parent for m in (ROOT / "content/samples").glob("*/manifest.json")}
     for i, n in N.items():
         if not n.get("statement"): continue
         for x in n["statement"]:
             f, l = x["source"].rsplit(":", 1); a, z = (l.split("-") + [l])[:2]; L = T.setdefault(f, (ROOT / f).read_text(encoding="utf-8").split("\n")); t = one(" ".join(L[int(a) - 1:int(z)]))
-            if one(x["ar"]) not in (t2 := re.sub(r"\s*\([٠-٩]+\)|(?<=[\u0621-\u0652])[٠-٩]+", "", t)) and one(x["ar"]) not in t: bad.append((i, "not at its line", x["source"], t2[:80]))
+            ar, r = one(x["ar"]), x.get("read"); ar = ar.replace(r["read"], r["print"]) if r else ar; parts = [one(q) for q in ar.split("…") if q.strip()]; ok = False
+            for t2 in (re.sub(r"\s*\([٠-٩]+\)|(?<=[\u0621-\u0652])[٠-٩]+", "", t), t):
+                at = 0
+                for q in parts:
+                    at = t2.find(q, at) + len(q) if t2.find(q, at) >= 0 else -1
+                    if at < 0: break
+                if at >= 0: ok = True; break
+            if not ok: bad.append((i, "not at its line", x["source"], t2[:80]))
+            elif not ar.endswith("…") and not re.match(r"\s*(?:$|[.؛:»\"﴾])", t2[at:]) and not re.search(r"[.؛:]$", ar) and one(t2[at:])[:1] in "،,و" and not x.get("whole"): bad.append((i, "cut without «…»", x["id"], t2[at:at + 40]))
+            if r and not (r.get("why") and r["read"] in x["ar"]): bad.append((i, "a reading without its witness", x["id"]))
             if printed(L, int(a) - 1, f) != x["page"]: bad.append((i, "another page", x["page"], printed(L, int(a) - 1, f)))
             if not (x.get("en") and x.get("tr") and x.get("book") and x.get("id")): bad.append((i, "not whole", x.get("id")))
+            if len({ar.count("…"), x["en"].count("…"), x["tr"].count("…")} - {0}) and not ("…" in x["en"] and "…" in x["tr"]) and "…" in ar: bad.append((i, "«…» not in the translation", x["id"]))
             ids[x["id"]].add(x["ar"])
         low = 0
         for e in n["examples"]:
             if not e.get("sentence") or not e.get("chapter") or S.get(e.get("sourceStory"), (9,))[0] > 3: continue
-            D = json.loads((ROOT / "content/samples" / e["sourceStory"] / "chapters" / ("%s.json" % e["chapter"])).read_text(encoding="utf-8")); s = [s for s in D["sentences"] if s["id"] == e["sentence"]]
+            D = json.loads((where[e["sourceStory"]] / "chapters" / ("%s.json" % e["chapter"])).read_text(encoding="utf-8")); s = [s for s in D["sentences"] if s["id"] == e["sentence"]]
             if not s or e["ar"] not in " ".join(k["surface"]["full"] for k in s[0]["tokens"]): bad.append((i, "not in the story", e["sourceStory"], e["sentence"]))
             else: low += 1
+            bad += [(i, "two Arabic words run together before a gloss", g, e[g]) for g in ("en", "tr") if PAIR.search(e.get(g) or "")]
         if not low: bad.append((i, "no example from a level 1–3 story"))
         for g in ("en", "tr"):
             if len([w for w in n["plain"][g].split() if re.search(r"\w", w)]) > 16: bad.append((i, "first line long", g))
         if [t for t in TERMS.findall(n["plain"]["en"]) if t.lower() != "tanwin"]: bad.append((i, "a term in the first line", n["plain"]["en"]))
+        bad += [(i, b, n["plain"]["en"], n["plain"]["tr"]) for b in first_line(n)]
     return bad + [("", "one id, two sentences", k) for k, v in ids.items() if len(v) > 1]
 def main():
     P = argparse.ArgumentParser(); P.add_argument("--json"); P.add_argument("--check", action="store_true", help="the statements and the examples of the notes that carry `statement`"); P.add_argument("--top", type=int, default=30); A = P.parse_args()

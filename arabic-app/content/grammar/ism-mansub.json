@@ -9,18 +9,17 @@
  "group": "sarf",
  "review": "pending-scholarly-review",
  "classicalSources": [
-  "الشافية (ابن الحاجب) — المنسوب",
-  "البناء"
+  "الشافية (ابن الحاجب) — المنسوب"
  ],
  "statement": [
   {
    "id": "radi_shafiya:2406.1",
-   "ar": "المَنْسُوبُ الْمُلْحَقُ بِآخِرِهِ يَاءٌ مُشَدَّدَة لِيَدُلَّ عَلَى نِسْبتِهِ إِلَى الْمُجَرَّدِ عَنْهَا، وَقِيَاسُهُ حَذْفُ تاء التَّأْنِيثِ مُطْلَقاً",
+   "ar": "المَنْسُوبُ الْمُلْحَقُ بِآخِرِهِ يَاءٌ مُشَدَّدَة لِيَدُلَّ عَلَى نِسْبتِهِ إِلَى الْمُجَرَّدِ عَنْهَا، وَقِيَاسُهُ حَذْفُ تاء التَّأْنِيثِ مُطْلَقاً …",
    "book": "الشافية (ابن الحاجب)",
    "page": "2:4",
    "source": "research/sources/sharh-al-shafiya-radi-src.txt:2406",
-   "en": "The noun of relation: a doubled yāʾ is joined to its end, to show that it belongs to the word without that yāʾ; by rule the feminine tāʾ is always dropped.",
-   "tr": "Mensûb: ondan soyulmuş kelimeye nisbetini göstermek için sonuna şeddeli bir yâ eklenen isimdir; kıyası, müenneslik tâsının her zaman düşmesidir."
+   "en": "The noun of relation: a doubled yāʾ is joined to its end, to show that it belongs to the word without that yāʾ; by rule the feminine tāʾ is always dropped …",
+   "tr": "Mensûb: yâsız hâline nisbet edildiğini göstermek için sonuna şeddeli bir yâ eklenen isimdir; kural olarak müenneslik tâsı her zaman düşer …"
   }
  ],
  "question": {
@@ -37,7 +36,7 @@
  },
  "plain": {
   "en": "Adding ـِيّ to a name can mean «from there»: كَنْعَانِيّ «from Canaan».",
-  "tr": "Bir isme ـِيّ eklenince «oralı» demek olabilir: كَنْعَانِيّ «Kenanlı»."
+  "tr": "Arapçada bir ismin sonuna ـِيّ eklenince «oralı» demek olabilir: كَنْعَانِيّ «Kenanlı»."
  },
  "explanation": {
   "en": "Add a doubled ya (with a kasra before it) to a noun and you get a word that means «belonging to it, of it»: حَقِيقَة → حَقِيقِيّ. The ta drops first; a final alif or hamza turns waw; a few words take an extra alif-nun. It declines like any adjective and agrees like one.\n\nThe nisba (النَّسَب) is a derivation of the Bina: a noun is made to RELATE to another by a doubled ya with a kasra before it — مِصْر → مِصْرِيّ، عَقْل → عَقْلِيّ، حِسّ → حِسِّيّ. Rules the books give and the Ism lab computes: (1) a ta marbuta is dropped first (مَكَّة → مَكِّيّ، حَقِيقَة → حَقِيقِيّ، كَيْفِيَّة is itself a nisba-noun built on كَيْفَ); (2) a maqsur's alif and a mamdud's hamza turn WAW (دُنْيَا → دُنْيَوِيّ، سَمَاء → سَمَاوِيّ); (3) a handful are heard, not derived — مَدِينَة → مَدَنِيّ، قُرَيْش → قُرَشِيّ — and the engine keeps them in a table that answers before any rule; (4) the alif-nun nisba (جِسْمَانِيّ، نَفْسَانِيّ، رُوحَانِيّ، رَبَّانِيّ) adds intensity and is likewise heard. The nisba is an ADJECTIVE: it takes the feminine ta (حَقِيقِيَّة، حِسِّيَّة), the sound plurals (حِسِّيُّونَ، كَيْفِيَّات), and full iʿrab — in the Talkhis's list صِفَةٌ حَقِيقِيَّةٌ حِسِّيَّةٌ the nisbas are na'ts in raf' after their head. Read backwards, the doubled ya is a receipt: a word ending ِيّ is never a verb cell and never the speaker's ya — the analyzer refuses both readings on it.",
@@ -45,9 +44,17 @@
  },
  "examples": [
   {
+   "ar": "فَجَاءَنِي أَعْرَابِيٌّ وَمَعَهُ قِرْبَةٌ مِنْ مَاءٍ",
+   "en": "A Bedouin came to me with a skin of water, — أَعْرَاب «desert Arabs» and ـِيّ: one of them, a Bedouin.",
+   "tr": "Yanında bir kırba su olan bir bedevî geldi; — أَعْرَاب «çöl Arapları» ve ـِيّ: onlardan biri, bedevî.",
+   "sourceStory": "adhkiya-abu-hanifa-wa-al-maa",
+   "chapter": 1,
+   "sentence": "s3"
+  },
+  {
    "ar": "وَيَقُولُ النَّاسُ قَدْ حَبَسَ الْعَزِيزُ عِنْدَهُ كَنْعَانِيًّا بِغَيْرِ سَبَبٍ إِنَّ هٰذَا لَظُلْمٌ عَظِيمٌ",
-   "en": "And the people would say: The ʿAzīz has held a Canaanite with him without a reason; indeed this is a great wrong. — كَنْعَان and ـِيّ: a man of Canaan.",
-   "tr": "İnsanlar derdi ki: Aziz yanında sebepsiz bir Kenanlıyı alıkoydu; şüphesiz bu büyük bir zulümdür. — كَنْعَان ve ـِيّ: Kenanlı bir adam.",
+   "en": "And the people would say: The ʿAzīz has held a Canaanite with him without a reason; indeed this is a great wrong. — كَنْعَان and ـِيّ: a man of Canaan (here with the ending ـًا).",
+   "tr": "İnsanlar derdi ki: Aziz yanında sebepsiz bir Kenanlıyı alıkoydu; şüphesiz bu büyük bir zulümdür. — كَنْعَان ve ـِيّ: Kenanlı bir adam (burada sonuna ـًا gelmiştir).",
    "sourceStory": "qisas-al-nabiyyin-1",
    "chapter": 19,
    "sentence": "s9"

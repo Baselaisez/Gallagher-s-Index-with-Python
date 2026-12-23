@@ -37,5 +37,32 @@ class Notes(unittest.TestCase):
     def test_the_books_words_and_the_examples_stand(self):
         import notes379
         self.assertEqual(notes379.check(), [])
+    def pointed(self):
+        import notepoint379 as P
+        for m in sorted((ROOT / "content/samples").glob("*/manifest.json")):
+            for c in sorted((m.parent / "chapters").glob("*.json")):
+                for s in json.loads(c.read_text(encoding="utf-8")).get("sentences", []):
+                    T = s.get("tokens", [])
+                    for k, t in enumerate(T):
+                        if P.NOTES & set(t.get("grammar") or []): yield P, t, T[k - 1] if k else None
+    def test_a_word_opens_the_note_that_answers(self):
+        tok = lambda w, a, g: {"surface": {"full": w}, "irab": {"ar": a}, "grammar": [g]}
+        import notepoint379 as P
+        h = "وَالْهَاءُ ضَمِيرٌ مُتَّصِلٌ فِي مَحَلِّ جَرٍّ مُضَافٌ إِلَيْهِ"; b = "al-bariz-al-muttasil"
+        self.assertEqual(P.of(tok("بَيْتِهِ", "مَجْرُورٌ، مُضَافٌ، " + h, b)), ["damir-mansub-majrur"])
+        self.assertEqual(P.of(tok("قُمْتُ", "فِعْلٌ مَاضٍ، وَالتَّاءُ ضَمِيرٌ مُتَّصِلٌ فِي مَحَلِّ رَفْعٍ فَاعِلٌ", b)), [b])
+        self.assertEqual(P.of(tok("خَرَقْتُهَا", "فِعْلٌ مَاضٍ، وَالتَّاءُ ضَمِيرٌ فِي مَحَلِّ رَفْعٍ فَاعِلٌ، وَهَا ضَمِيرٌ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ", b)), [b, "damir-mansub-majrur"])
+        self.assertEqual(P.of(tok("وَمَا", "الْوَاوُ عَاطِفَةٌ، وَمَا نَافِيَةٌ.", "la-nafiya")), ["ma-nafiya"]); self.assertEqual(P.of(tok("لَا", "نَافِيَةٌ لَا عَمَلَ لَهَا", "la-nafiya")), ["la-nafiya"])
+        G = {f.stem for f in (ROOT / "content/grammar").glob("*.json")}
+        for r in P.D["rules"]: self.assertTrue({r["note"], *r["to"]} <= G, r["id"])
+    def test_the_page_takes_the_same_note(self):
+        import shutil, subprocess, tempfile
+        if not shutil.which("node"): self.skipTest("no node")
+        H = (ROOT / "prototype/reader.html").read_text(encoding="utf-8"); a = H.index("class NotePoint379 {"); cls = H[a:H.index("\n}\n", a) + 3]; a = H.index("const NOTE_POINTERS379 = "); data = H[a:H.index("\n", a)]
+        L = [(t, p, P.of(t, p)) for P, t, p in self.pointed()]; self.assertGreater(len(L), 7000); cut = lambda t: t and {k: t.get(k) for k in ("surface", "irab", "grammar")}
+        with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8") as f:
+            f.write(data + "\n" + cls + "const L = " + json.dumps([[cut(t), cut(p)] for t, p, _ in L], ensure_ascii=False) + ";\nconsole.log(JSON.stringify(L.map(([t, p]) => NotePoint379.of(t, p))));"); f.flush()
+            out = json.loads(subprocess.run(["node", f.name], capture_output=True, text=True, check=True).stdout)
+        self.assertEqual(out, [o for _, _, o in L])
 
 if __name__ == "__main__": unittest.main()
