@@ -26450,7 +26450,9 @@ class MudmaraEngine {
       const stem = bf.replace(/ن$/, ""), at = bw.indexOf(stem); if (at < 0) return null;
       return bw[at + stem.length] === "ن" ? null : "nun"; }
     if ([5, 11].includes(person) || /ْنَ$/.test(w)) return null;      // the nūn of women: built — no visible sign, so no claim
-    let k = bf ? bw.indexOf(bf) + bf.length - 1 : -1;
+    /* (v380-QWD) a stem the word does not hold as the cell writes it (أَرَى in «أَرَاهُ») was looked for at −1, so the sign was read off the letter before the last («رَ»), and
+       «وَأَرَاهُ الْعِجْلَ» stood in naṣb by a hidden أَنْ. Not found is not found: the word's own last letter speaks. Switch MudmaraEngine.offAt380 */
+    const at380 = bf ? bw.indexOf(bf) : -1; let k = at380 >= 0 ? at380 + bf.length - 1 : MudmaraEngine.offAt380 && bf ? bf.length - 2 : -1;
     if (k < 0) { k = L.length - 1; const sg = r.seg || [], last = stripAr(String(sg[sg.length - 1] || "")).replace(/[^ء-ي]/g, ""); if (sg.length > 1 && /^(ه|ها|هم|هما|هن|ك|كم|كما|كن|ني|نا|ي)$/.test(last)) k -= last.length; }
     const d = (L[k] || {}).d || "";
     if (/نَّ$/.test(w) && !/نّ/.test(this.nfc(c.form || ""))) return null;   // a cited لِيَضْرِبَنَّ: the nūn of emphasis, built
@@ -26482,10 +26484,14 @@ class MudmaraEngine {
     faShort:  { ar: "بِأَنْ مُضْمَرَةٍ — وُجُوبًا إِنْ كَانَتِ الْفَاءُ لِلسَّبَبِيَّةِ فِي جَوَابِ نَفْيٍ أَوْ طَلَبٍ، وَجَوَازًا إِنْ عُطِفَ الْفِعْلُ عَلَى اسْمٍ صَرِيحٍ", en: "by an implied أَنْ — obligatorily if the fāʾ is causal after a negation or a request, optionally if it joins the verb to a plain noun (R168); no negation or request is written before it, so the letters leave both", tr: "takdir edilen «en» ile — fâ nefiy/talebe cevap sebebiyye ise vücûben, fiili sarih bir isme atfediyorsa cevâzen (R168); önünde nefiy yahut talep yazılı değil, harfler ikisini de açık bırakır" },
     wawShort: { ar: "بِأَنْ مُضْمَرَةٍ — وُجُوبًا إِنْ كَانَتِ الْوَاوُ لِلْمَعِيَّةِ بَعْدَ نَفْيٍ أَوْ طَلَبٍ، وَجَوَازًا إِنْ عُطِفَ الْفِعْلُ عَلَى اسْمٍ صَرِيحٍ", en: "by an implied أَنْ — obligatorily if the wāw is of maʿiyya after a negation or a request, optionally if it joins the verb to a plain noun (R168); no negation or request is written before it", tr: "takdir edilen «en» ile — vâv nefiy/talepten sonra maiyyet ise vücûben, sarih bir isme atıf ise cevâzen (R168); önünde nefiy yahut talep yazılı değil" },
   };
+  // «لِيَرَى»، «لِيَرْضَاهُ»: the lām of taʿlīl and that of command are one letter with one vowel, but the lām of command takes the alif away (لِيَرَ); where the alif stands, the verb is in naṣb,
+  // its fatḥa kept back by the alif (Shudhūr: the muʿtall with alif is in naṣb by a fatḥa one supposes)
+  static lamAlif380(r){ const c = r.cell; if (!c || /^(mazi|amr|majhulMazi)$/.test(c.tense || "") || r.tawkid326) return false; const f = String(c.form || "").normalize("NFC").replace(/[ً-ْ]+$/, "");
+    return /[ىا]$/.test(f) && /^(وَ|فَ)?لِ[يتنأ][ء-ْٰ]*َ[اى](هُ|هَا|هُمْ|هُمَا|هُنَّ|كَ|كِ|كُمْ|كُمَا|كُنَّ|نَا|نِي)?$/.test(this.nfc(r.w)); }
   // → { gov, at, ar, en, tr } or null
   static read(rows, i){
     const r = rows[i]; if (!this.isVerb(r)) return null;
-    const sg = this.sign(r); if (!sg) return null;
+    const sg = this.sign(r) || (!MudmaraEngine.offAt380 && this.lamAlif380(r) ? "muqaddar" : null); if (!sg) return null;
     const W = this.nfc(r.w), p = rows[i - 1], pb = p ? this.b(p) : "", pp = rows[i - 2], ppb = pp ? this.b(pp) : "";
     const out = (gov, at) => ({ gov, at, sign: sg, ...this.L[gov] });
     // a nāṣib written before it is the governor, not an implied one

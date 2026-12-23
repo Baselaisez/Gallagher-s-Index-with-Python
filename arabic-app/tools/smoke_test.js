@@ -27749,6 +27749,12 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       MaEngine.off379 = true; if (K(L[3]) === 'harf') bad.push('the switch'); MaEngine.off379 = false; return bad; });
     if (r.length) throw new Error(r.join(' | '));
   });
+  await check('v380-QWD sign — a verb closed on an alif shows no naṣb, so nothing behind a joining letter puts it in naṣb: «وَأَرَاهُ الْعِجْلَ», «فَتَرَاهُمَا مَعًا» stand in rafʿ with a ḍamma supposed; after the lām of taʿlīl the alif that stays is naṣb («لِيَرَاهُ», «لِيَرْضَى»: the lām of command would take it), and the hidden أَنْ is named; the switch gives the old reading back', async () => {
+    const r = await page.evaluate(() => { const bad = [], G = s => { const R = SentenceAnalyzer.analyze(s.normalize('NFC')), i = R.findIndex(x => /^(وَأَرَا|فَتَرَا|لِيَر|حَتَّى|فَأُعَا|وَأُعَا)/.test(x.w)); return ((MudmaraEngine.read(R, i) || {}).gov || '-') + (/مَرْفُوعٌ/.test((Murib.line(R, i) || {}).ar) ? ' raf' : ' nasb'); };
+      for (const [s, w] of [['فَأَحْضَرَهُ وَأَرَاهُ الْعِجْلَ', '- raf'], ['وَقَفَ فَتَرَاهُمَا مَعًا', '- raf'], ['دَعَاهُ لِيَرَاهُ النَّاسُ', 'lam nasb'], ['عَمِلَ لِيَرْضَى رَبُّهُ', 'lam nasb'], ['لَا تَفْعَلْ شَرًّا فَأُعَاقِبَكَ', 'fa nasb']]) if (G(s) !== w) bad.push(s + ': ' + G(s));
+      MudmaraEngine.offAt380 = true; if (G('فَأَحْضَرَهُ وَأَرَاهُ الْعِجْلَ') === '- raf') bad.push('the switch'); MudmaraEngine.offAt380 = false; return bad; });
+    if (r.length) throw new Error(r.join(' | '));
+  });
   await check('v379-QWD keep — vowels nobody decided do not take a verb\'s meaning away: the verb the shelf uses twice as often keeps it («يفرح المؤمنون»), «قدمت من البصرة» says nothing on فَعَّلَ, «لم يحول» is no hollow verb; the written «يُصْلِحُ» is Form IV always; known misses, bare only: «يصلح» beside «يفسد», «عد عن ذا»', async () => {
     const r = await page.evaluate(() => { const bad = [], N = x => String(x || '').normalize('NFC'), L = (s, k, m) => { const v = DabtEngine.vowel(N(s), m || 'full'); return N(FahmEngine.word(v.rows[k], v.words[k], k, v.rows).lemma); };
       for (const [s, k, w, m] of [['ويومئذ يفرح المؤمنون بنصر الله', 1, 'فَرِحَ'], ['قدمت من البصرة فلقيت اويسا', 0, 'قَدِمَ'], ['ولم يحول ولم يغيروا', 1, 'حَوَّلَ'], ['إِنَّ قَلِيلَهُ يُصْلِحُ وَكَثِيرَهُ يُفْسِدُ', 2, 'أَصْلَحَ', 'endings'], ['يُصْلِحُ الرَّجُلُ الْبَابَ', 0, 'أَصْلَحَ', 'endings']]) if (L(s, k, m) !== N(w)) bad.push(s + ': ' + L(s, k, m));
