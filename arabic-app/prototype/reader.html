@@ -31395,7 +31395,12 @@ class QawaidAtlas {
 // itself. Built once per session from the embedded stories — a few milliseconds — and keyed by the bare lemma.
 class LazimEngine {
   static _ledger = null;
-  static key(lemma){ try { return DabtEngine.bare(String(lemma || "").split(/[()\s]/)[0]).replace(/[أإآ]/g, "ا"); } catch (e) { return ""; } }
+  static key(lemma){ try { const w = String(lemma || "").split(/[()\s]/)[0], k = DabtEngine.bare(w).replace(/[أإآ]/g, "ا"); return k && this.doubled378(w) ? k + "\u0651" : k; } catch (e) { return ""; } }
+  /* (v378) «سَارَّ» (he told him a secret: it takes an object) is not «سَارَ» (he went: it takes none): the shadda on the LAST letter is a letter of the verb and stays in its key. A lemma
+     typed with no mark at all may be either and reads both rows. `keep378 = false` before the ledger is built gives the older key. */
+  static keep378 = true;
+  static doubled378(w){ return this.keep378 && /[ء-ي][\u064B-\u0650]?\u0651[\u064B-\u0650]?$/.test(String(w).normalize("NFC")); }
+  static rows378(lemma){ const L = this.ledger(), k = this.key(lemma), e = L.get(k); if (!this.keep378 || /[\u064B-\u0652]/.test(String(lemma || ""))) return e; const d = L.get(k + "\u0651"); return d ? (e || []).concat(d) : e; }
   static ledger(){ if (this._ledger) return this._ledger; while (!this.ledgerStep(1e9)) {} return this._ledger; }
   /* (wave 148) the ledger a story a step under a budget; ledger() runs the steps to the end */
   static ledgerStep(b){
@@ -31408,7 +31413,7 @@ class LazimEngine {
         st.chapters.forEach(ch => (ch.sentences || []).forEach(sen => { const tk = sen.tokens || []; const senKey = tk.map(t => t.s.full).join(" ");
           tk.forEach((t, i) => {
             if (t.pos !== "verb") return;
-            if (/^[وف]?(تعالى|سبحانه|تبارك|تقدس|جل|عز|وجل)$/.test(this.key(t.s.full))) return;   // (wave 154) the praise parenthesis after the Name (اللهُ تَعَالَى) is a clause of its own: the object that follows belongs to the sentence's verb (فَأَجَابَ اللهُ تَعَالَى دُعَاءَهُ), not to the praise
+            if (/^[وف]?(تعالى|سبحانه|تبارك|تقدس|جل|عز|وجل)$/.test(this.key(t.s.full).replace("\u0651", ""))) return;   // (wave 154) the praise parenthesis after the Name (اللهُ تَعَالَى) is a clause of its own: the object that follows belongs to the sentence's verb (فَأَجَابَ اللهُ تَعَالَى دُعَاءَهُ), not to the praise
             const closes154 = u => /[:.؛!؟]/.test(String(u.punctAfter || ""));   // (wave 154) punctuation closes the verb's clause: the quotation after «قَوْلِهِ تَعَالَى:» is not the praise verb's object
             const g = G[t.lex]; const k = this.key((g && g.lemma) || t.s.full); if (!k) return;
             const ar0 = String((t.irab || {}).ar || "").normalize("NFC");
@@ -31427,7 +31432,7 @@ class LazimEngine {
     this._ledger = L; this._ledgerPart148 = null; return true;
   }
   static of(lemma, excludeSen){
-    const o = { n: 0, obj: 0, doer: 0, dit: 0, both: 0 }; const e = this.ledger().get(this.key(lemma)); if (!e) return o;
+    const o = { n: 0, obj: 0, doer: 0, dit: 0, both: 0 }; const e = this.rows378(lemma); if (!e) return o;
     for (const x of e) { if (excludeSen && x.s === excludeSen) continue; o.n++; o.obj += x.obj; o.doer += x.doer; o.dit += x.dit; o.both += x.both || 0; }
     return o;
   }

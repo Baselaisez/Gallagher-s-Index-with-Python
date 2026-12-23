@@ -27640,6 +27640,19 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (r.bad.length || r.holy || r.sac || r.many < 60 || !r.mute || !r.voice || !r.moved || !r.end || !r.free) throw new Error(JSON.stringify(r));
   });
   // <<< v376-GAM
+  // >>> v378-FIX (v376-RUL's two engine faults from the fiqh texts)
+  await check('v378-FIX — «سَارَّ» is not «سَارَ»: the shadda on the last letter stays in LazimEngine\'s key, so a verb with an object does not lend its row to one without; «سِرْتُ وَالنِّيلَ» keeps its mafʿūl maʿah, the praise verbs جَلَّ and عَزَّ are still passed over, and a lemma typed bare reads both rows; the older key (`keep378 = false`) mixes them', async () => {
+    const r = await page.evaluate(() => { const E = LazimEngine, line = () => { const R = SentenceAnalyzer.analyze('سِرْتُ وَالنِّيلَ.'); return String((Murib.line(R, 1) || {}).ar || ''); };
+      const o = { keys: ['سَارَّ', 'سَارَ', 'رَدَّ', 'قَدَّمَ', 'مَرَّ (بِهِ)'].map(w => E.key(w).normalize('NFC')), sarra: E.of('سَارَّ'), sara: E.of('سَارَ'), bare: E.of('سار'), lazim: [E.lazim('سَارَ'), E.lazim('سَارَّ')], maah: line(),
+        jalla: E.of('جَلَّ').n, uses: STORIES.reduce((n, st) => n + st.chapters.reduce((a, c) => a + c.sentences.reduce((b, s) => b + s.tokens.filter(t => t.pos === 'verb' && /^[وف]?(جل|عز)$/.test(E.key(t.s.full).replace('\u0651', ''))).length, 0), 0), 0) };
+      const L = E._ledger; try { E.keep378 = false; E._ledger = null; o.old = [E.of('سَارَّ').n, E.of('سَارَ').n, E.lazim('سَارَ')]; } finally { E.keep378 = true; E._ledger = L; } return o; });
+    const J = JSON.stringify;
+    if (J(r.keys) !== J(['سار\u0651', 'سار', 'رد\u0651', 'قدم', 'مر\u0651'])) throw new Error('the keys: ' + J(r.keys));
+    if (r.sarra.obj < 1 || r.sara.obj !== 0 || !r.lazim[0] || r.lazim[1] || r.bare.n !== r.sarra.n + r.sara.n) throw new Error('the two rows: ' + J(r));
+    if (!/مفعول معه/.test(r.maah.normalize('NFC').replace(/[\u064B-\u0670]/g, ''))) throw new Error('«وَالنِّيلَ»: ' + r.maah);
+    if (r.old[0] !== r.old[1] || r.old[2] || r.old[0] !== r.bare.n || r.uses < 1) throw new Error('the older key: ' + J(r));
+  });
+  // <<< v378-FIX
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
   });
