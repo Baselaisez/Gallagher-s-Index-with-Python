@@ -1313,3 +1313,13 @@ its size and gets v320's invisible 44 px hit area, a control in a sheet grows; r
 - **A reward waits for the round's end** and is one plain line (`.e-task378`); it never lies over an answer or a button.
 - **Nothing runs under the close button**: at rest the sheet's head shares its row, scrolled there is a band. **A due card comes before every number.**
 - Progress in a round and in a story is drawn as plain segments (`.seg376`). Beads were tried and dropped: too near to an object of worship.
+
+## v377 — Pictures: painted scenes, the road, the opening, the cards
+
+- **Reading comes first.** A story with a painting shows its first sentence at 460 px or less on a phone of 390 × 844, and whole above the bar on 360 × 640. The room comes from the picture's height and the head's spacing, never from the size of the Arabic.
+- **A painting shows a line of its own story** (`content/scenes.json` → `line`), without a human figure, face, hand or silhouette, a prophet, a companion, an angel, or a light that could be read as revelation. No text in a picture. A picture that breaks a rule is made again, not cropped into shape.
+- **The head says what helps to choose, once.** Level, words, how much is read, «about», the other texts of the story: two rows at most. Who may read it goes under the first sentence when it would open a third row. Two buttons with the same words are one button with a list. Chapters are one row that scrolls sideways, the one read next in view and marked by its frame.
+- **Fixed places.** Scene 780 × 390, at most 45 KB; road tile 390 × 260 at 1.5×, six under 60 KB; small picture 160 px, 6 KB; the opening's seven files under 60 KB. The place is there before the picture, so nothing jumps.
+- **The opening** (first visit, and «watch again» in the settings): a lantern is lit, a book opens, the road rises out of it. Transform and opacity only. The moment the app is ready it goes over to its last picture and fades, over a page that already takes taps; a tap or a key ends it. The light is the lamp's: the book itself never shines. Its cover wears a lobed shamsa with pendants; never an almond with a round centre, which reads as an eye.
+- **The cards.** Untouched: the picture alone. In hand: one bar at its foot (no ring beside it: one fact, one mark). Finished: an illuminated frame and a gold seal. The states differ in shape, not only in colour. A press: the picture gives way, one light passes, under half a second.
+- **Still means still**: with reduced motion or the motion setting off, no opening, no light, no settling frame.
