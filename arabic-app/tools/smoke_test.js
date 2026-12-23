@@ -21961,6 +21961,57 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
   });
   // <<< v376-STO
 
+  // >>> v380-STO — nine received tales of relief, wit, giving and the love of learning (research/stories380.json; CLAUDE.md «v380-STO»)
+  await check('v380-STO — nine received stories: three of al-Tanūkhī (al-Faraj, Nishwār), one each of Ibn Qutayba, Ibn ʿAbd Rabbih, al-Ibshīhī, al-Khaṭīb, Ibn ʿAbd al-Barr and al-Damīrī, each ONE whole span in the print\'s own letters (every corrected letter listed with its witness) and with every vowel the print gives (every changed one named in the note), the owner\'s four spelling rules in every word, a three-language iʿrāb line for every word, no shared key re-coined, a picture of its own that no other story wears', async () => {
+    const fs = require('fs'), path = require('path'), J = JSON.stringify, ROOT = path.join(__dirname, '..'), rd = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8')), bad = [];
+    // [chapters, sentences, tokens, level, the picture]
+    const IDS = {
+      'faraj-al-arabiyya-wa-al-barad': [1, 14, 54, 3, 'hailfield'], 'faraj-al-kis-wa-al-sariya': [1, 17, 74, 3, 'pillarpurse'], 'faraj-al-qurud-wa-al-qalanis': [1, 21, 123, 3, 'monkeycaps'],
+      'uyun-umar-wa-al-hulla': [1, 11, 87, 3, 'minbarcloth'], 'uyun-al-mansur-wa-azhar': [2, 33, 210, 3, 'fourpurses'], 'uyun-ibn-jafar-wa-al-ghulam': [1, 18, 139, 3, 'dogloaves'],
+      'ilm-hushaym-wa-ibn-asim': [1, 25, 159, 3, 'inkroad'], 'ilm-ibn-abbas-ala-al-bab': [1, 21, 159, 3, 'cloakstep'], 'ilm-al-qubbara-wa-al-khisal': [1, 22, 148, 3, 'larkpearl'],
+    };
+    // letters corrected (print → ours) and printed vowels not kept (print → ours): each must be used, and named in the note in English and Turkish
+    const COR = { 'uyun-umar-wa-al-hulla': [['سليمان', 'سلمان'], ['سليمان', 'سلمان']], 'uyun-ibn-jafar-wa-al-ghulam': [['وأنه', 'وإنه']] };
+    const VOW = { 'ilm-hushaym-wa-ibn-asim': [['مِنَ', 'مِنْ'], ['جَنَازَةَ', 'جَنَازَةُ'], ['تُكْتَبُ', 'تَكْتُبُ']], 'ilm-ibn-abbas-ala-al-bab': [['مِنْ', 'مَنْ']] };
+    if (J(rd('research/stories380.json').slugs.slice().sort()) !== J(Object.keys(IDS).sort())) bad.push('research/stories380.json names other packages than this check pins');
+    const r = await page.evaluate(ids => ({ shelved: STORIES.map(s => s.id), out: Object.fromEntries(ids.map(id => { const st = STORIES.find(s => s.id === id); if (!st) return [id, null]; const S = st.chapters.flatMap(c => c.sentences), T = S.flatMap(s => s.tokens);
+      return [id, { shelf: sourceOf(st), n: [st.chapters.length, S.length, T.length, st.level], words: T.map(t => (t.s || t.surface).full), verbs: [...new Set(T.filter(t => t.pos === 'verb').map(t => (t.s || t.surface).full))] }]; })) }), Object.keys(IDS));
+    for (const id of r.shelved) if (/^(?:faraj|uyun|ilm)-/.test(id) && !(id in IDS)) bad.push(id + ' is shelved but not pinned by this check');
+    const HAR = '\u064b-\u0652\u0670', bare = w => w.replace(new RegExp('[' + HAR + 'ـ]', 'g'), '');
+    // the same letters: a bare alif of the print may get its hamza and its dotless final yāʾ the dots; a hamza that stands in the print is never moved without a line in COR
+    const same = (w, o) => { const a = [...bare(w)], b = [...bare(o)]; return a.length === b.length && a.every((x, i) => x === b[i] || (x === 'ا' && 'أإآ'.includes(b[i])) || (x === 'ى' && b[i] === 'ي')); };
+    const words = id => fs.readFileSync(path.join(ROOT, 'research/sources', id + '-src.txt'), 'utf8').split('\n').filter(l => l.trim() && !l.startsWith('#') && !l.startsWith('---')).join(' ').normalize('NFC')
+      .replace(/⦗[^⦘]*⦘|\([٠-٩0-9]+\)|\[[^\]]*\]/g, ' ').replace(/ﷺ/g, ' صلى الله عليه وسلم ').split(/\s+/).map(w => w.replace(new RegExp('[^ء-ي' + HAR + ']', 'g'), '')).filter(w => bare(w));
+    // a word as letter + its marks; fatḥatān counts for the letter before its alif, and what the spelling rules drop (dagger alif, sukūn on a long vowel or a sun lām, a vowel on the connecting alif) is no loss
+    const cells = w => [...w.normalize('NFC').replace(/ـ/g, '').replace(/([اى])ً/g, 'ً$1').matchAll(new RegExp('([ء-ي])([' + HAR + ']*)', 'g'))].map(m => [m[1], [...m[2]]]);
+    const lost = (src, our) => { const a = cells(src), b = cells(our); if (a.length !== b.length) return 'letters'; return a.map(([c, m], i) => m.filter(x => !b[i][1].includes(x) && x !== 'ٰ' && !(x === 'ْ' && /[اويىل]/.test(c)) && !(c === 'ا' && !i)).map(x => c + x).join('')).join(''); };
+    const SUN = 'تثدذرزسشصضطظلن', spell = w => { const o = []; if (/ٰ/.test(w)) o.push('dagger alif'); if (/ٱ/.test(w)) o.push('waṣla sign'); if (/[اآى]ْ/.test(w) || /ُوْ|ِيْ/.test(w)) o.push('sukūn on a long vowel'); if (/[اى]ً/.test(w)) o.push('fatḥatān on the alif');
+      if (new RegExp('الْ[' + SUN + ']').test(w) && !/[أإؤئء]لْ/.test(w)) o.push('sukūn on a sun lām'); if (/^(?:[وف]َ|[بل]ِ|كَ)?ا[َُِ]/.test(w)) o.push('a vowel on the connecting alif'); return o; };
+    const lem = e => bare(String((e && e.lemma) || '').normalize('NFC')), G = {}, cov = rd('content/covers.json').stories; let tokens = 0, printed = 0; const fresh = new Set();
+    for (const d of fs.readdirSync(path.join(ROOT, 'content/samples'))) if (fs.existsSync(path.join(ROOT, 'content/samples', d, 'glossary.json')) && !IDS[d]) for (const [k, e] of Object.entries(rd('content/samples/' + d + '/glossary.json').entries)) (G[k] = G[k] || []).push(e);
+    for (const [id, want] of Object.entries(IDS)) {
+      const p = r.out[id]; if (!p) { bad.push(id + ' missing'); continue; } tokens += want[2];
+      if (J(p.n) !== J(want.slice(0, 4)) || p.shelf !== 'akhbar') bad.push(id + ' ' + J([p.n, p.shelf]) + ' ≠ ' + J(want));
+      const a = rd('content/samples/' + id + '/manifest.json').attribution || {}, both = w => (a.en || '').includes('«' + w + '»') && (a.tr || '').includes('«' + w + '»'), src = words(id), cor = (COR[id] || []).slice(), vow = (VOW[id] || []).slice();
+      if (src.length !== p.words.length) bad.push(id + ': ' + p.words.length + ' words, the span has ' + src.length);
+      else src.forEach((w, k) => { const o = p.words[k]; printed += (w.match(/[\u064b-\u0652]/g) || []).length;
+        const i = cor.findIndex(([x, y]) => x === bare(w) && y === bare(o)); if (i >= 0) { if (!both(cor[i][0])) bad.push(id + ': the correction «' + cor[i][0] + '» is not in the note'); cor.splice(i, 1); return; }
+        if (!same(w, o)) { bad.push(id + ': «' + o + '» for the span\'s «' + w + '»'); return; }
+        const v = vow.findIndex(([x, y]) => x === w && y === o); if (v >= 0) { if (!both(vow[v][0])) bad.push(id + ': the changed vowel of «' + w + '» is not in the note'); vow.splice(v, 1); return; }
+        const l = lost(w, o); if (l) bad.push(id + ': «' + o + '» loses a printed vowel of «' + w + '» (' + l + ')'); });
+      if (cor.length || vow.length) bad.push(id + ': a listed change does not occur: ' + J(cor.concat(vow)));
+      if (/\bORIGINAL\b/.test(a.en || '') || a.reviewStatus !== 'pending-scholarly-review' || !/LEFT FOR THE SCHOLAR/.test(a.en || '') || !/HOCAYA BIRAKILANLAR/.test(a.tr || '') || !/Shamela p{1,2}\. \d/.test(a.en || '')) bad.push(id + ': the about note (received, page, hoca list, pending)');
+      const VRB = new Set(p.verbs); for (const w of p.words) { const e = spell(w).filter(x => !(x === 'sukūn on a sun lām' && VRB.has(w))); if (e.length) bad.push(id + ': «' + w + '» — ' + e.join(', ')); }
+      for (const f of fs.readdirSync(path.join(ROOT, 'content/samples', id, 'chapters'))) for (const s of rd('content/samples/' + id + '/chapters/' + f).sentences) { if (!s.translation || !s.translation.en || !s.translation.tr) bad.push(id + ':' + s.id + ' translation');
+        for (const t of s.tokens) if (!['ar', 'en', 'tr'].every(l => String((t.irab || {})[l] || '').trim().length > 3)) bad.push(id + ':' + s.id + ' «' + t.surface.full + '» iʿrāb'); }
+      for (const [k, e] of Object.entries(rd('content/samples/' + id + '/glossary.json').entries)) { if (!G[k]) fresh.add(k), G[k] = []; if (G[k].length && !G[k].some(o => lem(o) === lem(e))) bad.push(id + ': key ' + k + ' re-coined (' + lem(e) + ')'); G[k].push(e); }
+      if (!cov[id] || cov[id].pic !== want[4] || !fs.existsSync(path.join(ROOT, 'content/covers', want[4] + '.svg')) || Object.entries(cov).some(([k, v]) => k !== id && v.pic === want[4])) bad.push(id + ': its own picture ' + want[4]);
+    }
+    if (bad.length) throw new Error(bad.slice(0, 8).join(' | ') + (bad.length > 8 ? ' … +' + (bad.length - 8) : ''));
+    console.log('      ' + Object.keys(IDS).length + ' received stories, ' + Object.values(IDS).reduce((s, x) => s + x[1], 0) + ' sentences, ' + tokens + ' tokens; ' + printed + ' printed vowel marks, 4 changed and named; 3 letters corrected against a witness; ' + fresh.size + ' new keys');
+  });
+  // <<< v380-STO
+
   // >>> v376-FQH — new Ḥanafī texts on the shelf «الْفِقْه» (CLAUDE.md «v376-FQH»; research/fiqh-sources-2026-12-23.md)
   await check('v376-FQH — ten chapters of al-Qudūrī, six passages of al-Hidāya and two of al-Ikhtiyār with their reasons, and four stories and riddles of the fuqahāʾ: each package\'s letters EQUAL its source file\'s but for the misprints its about note declares on a named witness, every vowel the e-text prints is kept (three declared), the about note says in EN and TR that this is the Ḥanafī text as received and no fatwa and names book, edition, printed and Shamela page and what was left out, the owner\'s four spelling rules hold in every word, older keys keep their lemma, every audit record is judged, all awaiting review', async () => {
     const fs = require('fs'), path = require('path'), J = JSON.stringify, ROOT = path.join(__dirname, '..');
@@ -24185,6 +24236,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     // (v371-A) the imported Siyar spans made into packages (siyar-* of research/story-imports-2026-12-10.json) shelve here too, pinned by «v371-A — …»; this check keeps its four
     /* (v373-INT) and v373-SRC's four from Ḥayāt al-Ṣaḥāba (hayat-*), pinned by «v373-SRC — …» */ r.akhbar = r.akhbar.filter(id => !/^hayat-/.test(id));
     /* (v376-STO) and the received tales of Ibn al-Jawzī (adhkiya-*, hamqa-*), pinned one by one by «v376-STO — …» */ r.akhbar = r.akhbar.filter(id => !/^(adhkiya|hamqa)-/.test(id));
+    /* (v380-STO) and the nine tales of relief, wit and learning (faraj-*, uyun-*, ilm-*), pinned one by one by «v380-STO — …» */ r.akhbar = r.akhbar.filter(id => !/^(faraj|uyun|ilm)-/.test(id));
     { const IMP371 = new Set(JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'research', 'story-imports-2026-12-10.json'), 'utf8')).stories.map(s => s.slug)); r.akhbar = r.akhbar.filter(id => !IMP371.has(id)); }
     if (J(r.akhbar) !== J(['muhammad-ibn-zayd-wa-al-umawi', 'siyar-abi-hanifa', 'siyar-al-shaykh-al-mufid', 'siyar-ibn-al-mubarak']) || J(r.shir) !== J(['muallaqat-al-harith', 'muallaqat-amr-ibn-kulthum', 'muallaqat-antara', 'muallaqat-imri-al-qays', 'muallaqat-labid', 'muallaqat-tarafa', 'muallaqat-zuhayr']) || !r.labels) throw new Error('the shelves: ' + J(r));
     if (r.miq[0] !== 81 || r.miq[1] || r.zuh[0] !== 62 || r.zuh[1] || r.ant[0] !== 75 || r.ant[1] || r.lab[0] !== 88 || r.lab[1] || r.tf[0] !== 103 || r.tf[1] || r.amr[0] !== 103 || r.amr[1] || r.har[0] !== 82 || r.har[1]) throw new Error('the poems are not whole or a verse lacks its one hemistich mark: ' + J([r.miq, r.zuh, r.ant, r.lab, r.tf, r.amr, r.har]));   // (v335) ʿAntara's, whole: 75 verses; Labīd's, whole: 88; (v336) Ṭarafa's, whole: 103; (v337) ʿAmr ibn Kulthūm's, whole: 103; al-Ḥārith's, whole: 82
