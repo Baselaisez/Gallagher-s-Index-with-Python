@@ -22267,6 +22267,9 @@ is the trace; the fetched pages stay there). The card with every table: **`resea
   wordings marked). The engines' lexicon does not know these words (667 of the 9,038 words of the owner's iʿrāb passages): this file is for it.
 - `research/sources/` — nine source files (README «v372-DATA»); the four ḥadīth books are written unit by unit WITHOUT the units of the locked draw.
 
+**(v380) No longer pristine, and it stays closed.** The whole suite has read `locked_hadith372.jsonl` and rules were changed after a read (v373-HAD); its labels come from the reader
+that labelled «مِنْ» a noun in the open TRAIN file, so it may hold the same fault. It is a floor against going back, not evidence of the accuracy on unseen prose. Do not repair its labels.
+
 **The locked ḥadīth set — `locked_hadith372.jsonl` is LOCKED like the two sets at the top of this file.** Nobody opens it: not `cat`, not `grep`, not a count by hand. Only the
 check **«v372-H roles — the locked ḥadīth role test»** reads it, inside the whole suite, and prints sums. **Keep «v372-H roles» out of every `SMOKE_ONLY` pattern** («v372»,
 «roles», «hadith» match it); under `SMOKE_ONLY` it fails unread (`SMOKE_LOCKED=1` is the coordinator's switch). `node tools/eval_roles.js --split hadith372` prints sums only
