@@ -23814,7 +23814,14 @@ monkey and the lentils, the thief's shirt, who is strong, the ram and the dog; L
 day's work. Eleven from Kalīla wa-Dimna, one from Akhbār al-Ḥamqā; same rules as stage two. Eleven lemmas are new to the shelf, all nouns (no verb): حَجَلَة، عَدَس، حِنْطَة، خُرْطُوم، تِين (key
 `tin-fig`; `tin` is طِين)، غَيْلَم، عَنْز، سِنَّوْر، عِرْس (`irs-weasel`, only in ابْنُ عِرْسٍ)، عَجَلَة، زَارِع. Six new covers (partridge, monkeytree, moonspring, honeyjar, catnet, weasel).
 
-**Checks**: «v376-STO» (stage one), «v377-STO» (stage two), «v378-STO» (the second serial), «v379-STO» (round 379's twelve).
+- **Round 379, the passages for balāgha (`bayan-*`, seven packages, 662 tokens, shelf «kutub»).** Chosen with v379-BAL for likenesses: `bayan-shajarat-al-sana` (al-Fawāʾid) · `bayan-kalimat-ibn-hazm` (al-Akhlāq wa-l-siyar) ·
+  `bayan-yawm-al-id` (Ṣayd al-khāṭir) · `bayan-al-ilm-wa-al-amal` (al-Zamakhsharī, Aṭwāq) · `bayan-al-rajul-fi-al-bir` and `bayan-jurh-al-lisan` (Kalīla), all L4; `bayan-amthilat-al-tashbih` (al-Jurjānī's own examples, Asrār) L2.
+  Words left out are marked «[…]» in the text itself (`GAP` in the kit `stories379_common.py`), so that nobody takes the shortened text for the author's own sequence. The likenesses inside a passage are the author's, the vowels ours where the print has none.
+- **The table of likenesses** `research/bayan-passages-379.json` is BUILT by `tools/authoring/bayan_labels379.py` (`--check`; `--rules <folder>` reads the ruling sentences from the books' pages again: a rule added or dropped needs it). `by` says what is a book's and what is ours.
+  Three judgements to keep: words that describe ONE side only are `wasf`, not `wajh` (Talkhīṣ 1:81, al-Dasūqī 3:196); a verb lent to a thing («سلاح يقول», «يسقك الله نعمة») is tabaʿiyya with the doer or the object as its qarīna, al-Sakkākī's makniyya in the note;
+  a kāf written onto its word is `adat {ar, inside, at}`. For the course only: never a measure, never training.
+- **The pictures, rewritten without loss.** 185 SVGs: whole discs as `<circle>`, neighbours of one paint joined, unused root attributes dropped; each kept only if the picture is the same (2 of 255 at most) at every width the page uses, at scale 2 and 3, light and dark.
+**Checks**: «v376-STO» (stage one), «v377-STO» (stage two), «v378-STO» (the second serial), «v379-STO» twice (round 379's twelve tales; the seven passages and their table).
 
 - **The owner's rule for this shelf.** «Fiqh texts has to be the authority texts of Classic Hanafi School like al-Hidayah or Mukhtar kind of». No more tellings from al-Ṣaymarī, Wakīʿ or Ibn Nujaym's riddles come here; a text about a jurist goes to the story shelf.
 - **Stage three, the authority texts with their reasons.** Eight packages, 914 tokens. al-Marghīnānī, al-Hidāya (Shamela 11820; the vowelled witness is al-ʿInāya, 9403): `fiqh-hidaya-niyyat-al-wudu` L5 132 w ·
