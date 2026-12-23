@@ -1,0 +1,1551 @@
+{
+ "v": 1,
+ "note": {
+  "ar": "تَقْسِيمُ الْكِتَابِ نَفْسِهِ (الْقُدُورِيُّ) — وَلَيْسَ فَتْوَى.",
+  "en": "The book's own division, al-Qudūrī — not a fatwa.",
+  "tr": "Kitabın kendi taksimi, Kudûrî — fetva değildir."
+ },
+ "kinds": {
+  "fard": {
+   "ar": "فَرْضٌ",
+   "en": "obligatory (farḍ)",
+   "tr": "farz"
+  },
+  "sunna": {
+   "ar": "سُنَّةٌ",
+   "en": "sunna",
+   "tr": "sünnet"
+  },
+  "mustahabb": {
+   "ar": "مُسْتَحَبٌّ",
+   "en": "recommended",
+   "tr": "müstehap"
+  },
+  "naqid": {
+   "ar": "نَاقِضٌ",
+   "en": "what breaks it",
+   "tr": "bozan şey"
+  },
+  "waqt": {
+   "ar": "وَقْتٌ",
+   "en": "time",
+   "tr": "vakit"
+  },
+  "jaiz": {
+   "ar": "جَائِزٌ",
+   "en": "allowed, valid",
+   "tr": "caiz"
+  },
+  "la-yajuz": {
+   "ar": "لَا يَجُوزُ إِلَّا بِهِ",
+   "en": "not valid without it",
+   "tr": "onsuz caiz değil"
+  },
+  "hukm": {
+   "ar": "الْحُكْمُ",
+   "en": "what is done",
+   "tr": "ne yapılır"
+  }
+ },
+ "maps": {
+  "kitab-al-wudu": {
+   "title": {
+    "ar": "الْوُضُوءُ",
+    "en": "The ablution",
+    "tr": "Abdest"
+   },
+   "nodes": [
+    {
+     "id": "n1",
+     "up": null,
+     "kind": "fard",
+     "at": [
+      1,
+      "s1",
+      0,
+      1
+     ],
+     "en": "What is obligatory",
+     "tr": "Farzları"
+    },
+    {
+     "id": "n2",
+     "up": "n1",
+     "kind": "fard",
+     "at": [
+      1,
+      "s1",
+      2,
+      4
+     ],
+     "en": "Washing the three limbs",
+     "tr": "Üç uzvu yıkamak"
+    },
+    {
+     "id": "n3",
+     "up": "n2",
+     "kind": "fard",
+     "at": [
+      1,
+      "s2",
+      0,
+      4
+     ],
+     "en": "Elbows and ankles included",
+     "tr": "Dirsek ve topuklar dahil"
+    },
+    {
+     "id": "n4",
+     "up": "n1",
+     "kind": "fard",
+     "at": [
+      1,
+      "s1",
+      5,
+      6
+     ],
+     "en": "Wiping the head",
+     "tr": "Başı meshetmek"
+    },
+    {
+     "id": "n5",
+     "up": "n4",
+     "kind": "fard",
+     "at": [
+      1,
+      "s3",
+      4,
+      5
+     ],
+     "en": "As much as the forelock",
+     "tr": "Perçem kadar"
+    },
+    {
+     "id": "n6",
+     "up": null,
+     "kind": "sunna",
+     "at": [
+      2,
+      "s1",
+      0,
+      1
+     ],
+     "en": "What is sunna",
+     "tr": "Sünnetleri"
+    },
+    {
+     "id": "n7",
+     "up": "n6",
+     "kind": "sunna",
+     "at": [
+      2,
+      "s1",
+      2,
+      3
+     ],
+     "en": "Washing the hands first",
+     "tr": "Önce elleri yıkamak"
+    },
+    {
+     "id": "n8",
+     "up": "n6",
+     "kind": "sunna",
+     "at": [
+      2,
+      "s2",
+      0,
+      2
+     ],
+     "en": "Naming Allah",
+     "tr": "Besmele"
+    },
+    {
+     "id": "n9",
+     "up": "n6",
+     "kind": "sunna",
+     "at": [
+      2,
+      "s2",
+      6,
+      6
+     ],
+     "en": "Cleaning the teeth",
+     "tr": "Misvak"
+    },
+    {
+     "id": "n10",
+     "up": "n6",
+     "kind": "sunna",
+     "at": [
+      2,
+      "s2",
+      7,
+      7
+     ],
+     "en": "Rinsing the mouth",
+     "tr": "Ağza su vermek"
+    },
+    {
+     "id": "n11",
+     "up": "n6",
+     "kind": "sunna",
+     "at": [
+      2,
+      "s2",
+      8,
+      8
+     ],
+     "en": "Water into the nose",
+     "tr": "Buruna su çekmek"
+    },
+    {
+     "id": "n12",
+     "up": "n6",
+     "kind": "sunna",
+     "at": [
+      2,
+      "s3",
+      0,
+      1
+     ],
+     "en": "Wiping the ears",
+     "tr": "Kulakları meshetmek"
+    },
+    {
+     "id": "n13",
+     "up": "n6",
+     "kind": "sunna",
+     "at": [
+      2,
+      "s3",
+      2,
+      4
+     ],
+     "en": "Fingers through beard and fingers",
+     "tr": "Sakal ve parmakları hilâllemek"
+    },
+    {
+     "id": "n14",
+     "up": "n6",
+     "kind": "sunna",
+     "at": [
+      2,
+      "s3",
+      5,
+      8
+     ],
+     "en": "Washing three times",
+     "tr": "Üç kez yıkamak"
+    },
+    {
+     "id": "n15",
+     "up": null,
+     "kind": "mustahabb",
+     "at": [
+      2,
+      "s4",
+      0,
+      1
+     ],
+     "en": "What is recommended",
+     "tr": "Müstehapları"
+    },
+    {
+     "id": "n16",
+     "up": "n15",
+     "kind": "mustahabb",
+     "at": [
+      2,
+      "s4",
+      2,
+      4
+     ],
+     "en": "Intending purification",
+     "tr": "Taharete niyet"
+    },
+    {
+     "id": "n17",
+     "up": "n15",
+     "kind": "mustahabb",
+     "at": [
+      2,
+      "s4",
+      5,
+      7
+     ],
+     "en": "Wiping the whole head",
+     "tr": "Başın tamamını meshetmek"
+    },
+    {
+     "id": "n18",
+     "up": "n15",
+     "kind": "mustahabb",
+     "at": [
+      2,
+      "s4",
+      8,
+      9
+     ],
+     "en": "Keeping the order",
+     "tr": "Sırayı gözetmek"
+    },
+    {
+     "id": "n19",
+     "up": "n18",
+     "kind": "mustahabb",
+     "at": [
+      2,
+      "s5",
+      1,
+      5
+     ],
+     "en": "As Allah named them",
+     "tr": "Allah'ın zikrettiği sırayla"
+    },
+    {
+     "id": "n20",
+     "up": "n18",
+     "kind": "mustahabb",
+     "at": [
+      2,
+      "s5",
+      6,
+      6
+     ],
+     "en": "Right side first",
+     "tr": "Önce sağ taraf"
+    }
+   ]
+  },
+  "kitab-al-tayammum": {
+   "title": {
+    "ar": "التَّيَمُّمُ",
+    "en": "Tayammum",
+    "tr": "Teyemmüm"
+   },
+   "nodes": [
+    {
+     "id": "n1",
+     "up": null,
+     "kind": "hukm",
+     "at": [
+      1,
+      "s1",
+      0,
+      1
+     ],
+     "en": "Two strokes",
+     "tr": "İki vuruş"
+    },
+    {
+     "id": "n2",
+     "up": "n1",
+     "kind": "hukm",
+     "at": [
+      1,
+      "s1",
+      2,
+      4
+     ],
+     "en": "One for the face",
+     "tr": "Biri yüze"
+    },
+    {
+     "id": "n3",
+     "up": "n1",
+     "kind": "hukm",
+     "at": [
+      1,
+      "s1",
+      5,
+      8
+     ],
+     "en": "One for the arms",
+     "tr": "Biri kollara"
+    },
+    {
+     "id": "n4",
+     "up": null,
+     "kind": "fard",
+     "at": [
+      2,
+      "s4",
+      0,
+      3
+     ],
+     "en": "Intention is obligatory",
+     "tr": "Niyet farzdır"
+    },
+    {
+     "id": "n5",
+     "up": null,
+     "kind": "jaiz",
+     "at": [
+      2,
+      "s1",
+      0,
+      1
+     ],
+     "en": "With what it is valid",
+     "tr": "Ne ile caizdir"
+    },
+    {
+     "id": "n6",
+     "up": "n5",
+     "kind": "jaiz",
+     "at": [
+      2,
+      "s1",
+      6,
+      11
+     ],
+     "en": "Anything of the earth's kind",
+     "tr": "Yer cinsinden her şeyle",
+     "by": {
+      "en": "Abū Ḥanīfa, Muḥammad",
+      "tr": "Ebû Hanîfe, Muhammed"
+     }
+    },
+    {
+     "id": "n7",
+     "up": "n5",
+     "kind": "jaiz",
+     "at": [
+      2,
+      "s3",
+      7,
+      10
+     ],
+     "en": "Only soil and sand",
+     "tr": "Yalnız toprak ve kumla",
+     "by": {
+      "en": "Abū Yūsuf",
+      "tr": "Ebû Yûsuf"
+     }
+    },
+    {
+     "id": "n8",
+     "up": null,
+     "kind": "la-yajuz",
+     "at": [
+      3,
+      "s3",
+      3,
+      5
+     ],
+     "en": "Only with clean earth",
+     "tr": "Ancak temiz toprakla"
+    },
+    {
+     "id": "n9",
+     "up": null,
+     "kind": "naqid",
+     "at": [
+      3,
+      "s1",
+      0,
+      1
+     ],
+     "en": "What breaks it",
+     "tr": "Onu bozanlar"
+    },
+    {
+     "id": "n10",
+     "up": "n9",
+     "kind": "naqid",
+     "at": [
+      3,
+      "s1",
+      2,
+      5
+     ],
+     "en": "All that breaks the ablution",
+     "tr": "Abdesti bozan her şey"
+    },
+    {
+     "id": "n11",
+     "up": "n9",
+     "kind": "naqid",
+     "at": [
+      3,
+      "s2",
+      2,
+      7
+     ],
+     "en": "Seeing water one can use",
+     "tr": "Kullanabileceği suyu görmek"
+    },
+    {
+     "id": "n12",
+     "up": null,
+     "kind": "mustahabb",
+     "at": [
+      3,
+      "s4",
+      0,
+      4
+     ],
+     "en": "If one hopes for water",
+     "tr": "Su bulmayı umana"
+    },
+    {
+     "id": "n13",
+     "up": "n12",
+     "kind": "mustahabb",
+     "at": [
+      3,
+      "s4",
+      12,
+      17
+     ],
+     "en": "Waiting to the end of the time",
+     "tr": "Vaktin sonuna bırakmak"
+    },
+    {
+     "id": "n14",
+     "up": null,
+     "kind": "hukm",
+     "at": [
+      3,
+      "s6",
+      2,
+      6
+     ],
+     "en": "Any prayer he wishes with it",
+     "tr": "Onunla dilediği namaz"
+    }
+   ]
+  },
+  "kitab-al-salat-al-mawaqit": {
+   "title": {
+    "ar": "أَوْقَاتُ الصَّلَاةِ",
+    "en": "The times of prayer",
+    "tr": "Namaz vakitleri"
+   },
+   "nodes": [
+    {
+     "id": "n1",
+     "up": null,
+     "kind": "waqt",
+     "at": [
+      1,
+      "s1",
+      0,
+      2
+     ],
+     "en": "Dawn prayer",
+     "tr": "Sabah"
+    },
+    {
+     "id": "n2",
+     "up": "n1",
+     "kind": "waqt",
+     "at": [
+      1,
+      "s1",
+      3,
+      6
+     ],
+     "en": "From the second dawn",
+     "tr": "İkinci fecirden"
+    },
+    {
+     "id": "n3",
+     "up": "n1",
+     "kind": "waqt",
+     "at": [
+      1,
+      "s2",
+      2,
+      5
+     ],
+     "en": "Until the sun rises",
+     "tr": "Güneş doğana dek"
+    },
+    {
+     "id": "n4",
+     "up": null,
+     "kind": "waqt",
+     "at": [
+      1,
+      "s3",
+      0,
+      2
+     ],
+     "en": "Noon prayer",
+     "tr": "Öğle"
+    },
+    {
+     "id": "n5",
+     "up": "n4",
+     "kind": "waqt",
+     "at": [
+      1,
+      "s3",
+      3,
+      5
+     ],
+     "en": "From the sun's decline",
+     "tr": "Güneş meyledince"
+    },
+    {
+     "id": "n6",
+     "up": "n4",
+     "kind": "waqt",
+     "at": [
+      1,
+      "s4",
+      5,
+      10
+     ],
+     "en": "Until the shadow is twice",
+     "tr": "Gölge iki kat olana dek",
+     "by": {
+      "en": "Abū Ḥanīfa",
+      "tr": "Ebû Hanîfe"
+     }
+    },
+    {
+     "id": "n7",
+     "up": "n4",
+     "kind": "waqt",
+     "at": [
+      1,
+      "s5",
+      4,
+      9
+     ],
+     "en": "Until the shadow is once",
+     "tr": "Gölge bir kat olana dek",
+     "by": {
+      "en": "Abū Yūsuf, Muḥammad",
+      "tr": "Ebû Yûsuf, Muhammed"
+     }
+    },
+    {
+     "id": "n8",
+     "up": null,
+     "kind": "waqt",
+     "at": [
+      2,
+      "s1",
+      0,
+      2
+     ],
+     "en": "Afternoon prayer",
+     "tr": "İkindi"
+    },
+    {
+     "id": "n9",
+     "up": "n8",
+     "kind": "waqt",
+     "at": [
+      2,
+      "s1",
+      3,
+      6
+     ],
+     "en": "From the end of noon",
+     "tr": "Öğle çıkınca"
+    },
+    {
+     "id": "n10",
+     "up": "n8",
+     "kind": "waqt",
+     "at": [
+      2,
+      "s1",
+      11,
+      14
+     ],
+     "en": "Until sunset",
+     "tr": "Güneş batana dek"
+    },
+    {
+     "id": "n11",
+     "up": null,
+     "kind": "waqt",
+     "at": [
+      2,
+      "s2",
+      0,
+      2
+     ],
+     "en": "Sunset prayer",
+     "tr": "Akşam"
+    },
+    {
+     "id": "n12",
+     "up": "n11",
+     "kind": "waqt",
+     "at": [
+      2,
+      "s2",
+      3,
+      5
+     ],
+     "en": "From sunset",
+     "tr": "Güneş batınca"
+    },
+    {
+     "id": "n13",
+     "up": "n11",
+     "kind": "waqt",
+     "at": [
+      2,
+      "s2",
+      8,
+      11
+     ],
+     "en": "Until the glow is gone",
+     "tr": "Şafak kaybolana dek"
+    },
+    {
+     "id": "n14",
+     "up": "n13",
+     "kind": "waqt",
+     "at": [
+      2,
+      "s3",
+      0,
+      1
+     ],
+     "en": "The glow is the whiteness",
+     "tr": "Şafak, aydınlıktır",
+     "by": {
+      "en": "Abū Ḥanīfa",
+      "tr": "Ebû Hanîfe"
+     }
+    },
+    {
+     "id": "n15",
+     "up": "n13",
+     "kind": "waqt",
+     "at": [
+      2,
+      "s4",
+      4,
+      5
+     ],
+     "en": "The glow is the redness",
+     "tr": "Şafak, kızıllıktır",
+     "by": {
+      "en": "Abū Yūsuf, Muḥammad",
+      "tr": "Ebû Yûsuf, Muhammed"
+     }
+    },
+    {
+     "id": "n16",
+     "up": null,
+     "kind": "waqt",
+     "at": [
+      2,
+      "s5",
+      0,
+      2
+     ],
+     "en": "Night prayer",
+     "tr": "Yatsı"
+    },
+    {
+     "id": "n17",
+     "up": "n16",
+     "kind": "waqt",
+     "at": [
+      2,
+      "s5",
+      3,
+      5
+     ],
+     "en": "From the end of the glow",
+     "tr": "Şafak kaybolunca"
+    },
+    {
+     "id": "n18",
+     "up": "n16",
+     "kind": "waqt",
+     "at": [
+      2,
+      "s5",
+      8,
+      11
+     ],
+     "en": "Until dawn",
+     "tr": "Fecir doğana dek"
+    },
+    {
+     "id": "n19",
+     "up": null,
+     "kind": "waqt",
+     "at": [
+      2,
+      "s6",
+      0,
+      2
+     ],
+     "en": "Witr",
+     "tr": "Vitir"
+    },
+    {
+     "id": "n20",
+     "up": "n19",
+     "kind": "waqt",
+     "at": [
+      2,
+      "s6",
+      3,
+      4
+     ],
+     "en": "After the night prayer",
+     "tr": "Yatsıdan sonra"
+    },
+    {
+     "id": "n21",
+     "up": "n19",
+     "kind": "waqt",
+     "at": [
+      2,
+      "s6",
+      7,
+      10
+     ],
+     "en": "Until dawn",
+     "tr": "Fecir doğana dek"
+    },
+    {
+     "id": "n22",
+     "up": null,
+     "kind": "mustahabb",
+     "at": [
+      3,
+      "s1",
+      0,
+      0
+     ],
+     "en": "Best time for each",
+     "tr": "Müstehap vakitler"
+    },
+    {
+     "id": "n23",
+     "up": "n22",
+     "kind": "mustahabb",
+     "at": [
+      3,
+      "s1",
+      1,
+      2
+     ],
+     "en": "Dawn: when it is light",
+     "tr": "Sabah: aydınlanınca"
+    },
+    {
+     "id": "n24",
+     "up": "n22",
+     "kind": "mustahabb",
+     "at": [
+      3,
+      "s1",
+      3,
+      6
+     ],
+     "en": "Noon in summer: when cool",
+     "tr": "Yazın öğle: serinleyince"
+    },
+    {
+     "id": "n25",
+     "up": "n22",
+     "kind": "mustahabb",
+     "at": [
+      3,
+      "s1",
+      7,
+      9
+     ],
+     "en": "Noon in winter: early",
+     "tr": "Kışın öğle: erken"
+    },
+    {
+     "id": "n26",
+     "up": "n22",
+     "kind": "mustahabb",
+     "at": [
+      3,
+      "s2",
+      0,
+      5
+     ],
+     "en": "Afternoon: late",
+     "tr": "İkindi: geç"
+    },
+    {
+     "id": "n27",
+     "up": "n22",
+     "kind": "mustahabb",
+     "at": [
+      3,
+      "s2",
+      6,
+      7
+     ],
+     "en": "Sunset: at once",
+     "tr": "Akşam: hemen"
+    },
+    {
+     "id": "n28",
+     "up": "n22",
+     "kind": "mustahabb",
+     "at": [
+      3,
+      "s2",
+      8,
+      14
+     ],
+     "en": "Night: before a third of it",
+     "tr": "Yatsı: gecenin üçte birinden önce"
+    },
+    {
+     "id": "n29",
+     "up": "n22",
+     "kind": "mustahabb",
+     "at": [
+      3,
+      "s3",
+      7,
+      12
+     ],
+     "en": "Witr: the end of the night",
+     "tr": "Vitir: gecenin sonu"
+    },
+    {
+     "id": "n30",
+     "up": "n29",
+     "kind": "hukm",
+     "at": [
+      3,
+      "s4",
+      4,
+      6
+     ],
+     "en": "Before sleep if unsure of waking",
+     "tr": "Uyanacağına güvenmezse uykudan önce"
+    }
+   ]
+  },
+  "kitab-al-salat-al-shurut": {
+   "title": {
+    "ar": "الْقِبْلَةُ وَفَرَائِضُ الصَّلَاةِ",
+    "en": "The qibla and the parts of prayer",
+    "tr": "Kıble ve namazın farzları"
+   },
+   "nodes": [
+    {
+     "id": "n1",
+     "up": null,
+     "kind": "hukm",
+     "at": [
+      1,
+      "s1",
+      0,
+      4
+     ],
+     "en": "Intending the prayer",
+     "tr": "Namaza niyet"
+    },
+    {
+     "id": "n2",
+     "up": "n1",
+     "kind": "hukm",
+     "at": [
+      1,
+      "s1",
+      6,
+      11
+     ],
+     "en": "No act before the takbīr",
+     "tr": "Tekbirle arasında iş olmaz"
+    },
+    {
+     "id": "n3",
+     "up": null,
+     "kind": "hukm",
+     "at": [
+      1,
+      "s2",
+      0,
+      1
+     ],
+     "en": "Facing the qibla",
+     "tr": "Kıbleye yönelmek"
+    },
+    {
+     "id": "n4",
+     "up": "n3",
+     "kind": "hukm",
+     "at": [
+      1,
+      "s2",
+      2,
+      5
+     ],
+     "en": "Except one in fear",
+     "tr": "Korku hâlinde olan hariç"
+    },
+    {
+     "id": "n5",
+     "up": "n4",
+     "kind": "hukm",
+     "at": [
+      1,
+      "s2",
+      6,
+      10
+     ],
+     "en": "He prays where he can",
+     "tr": "Gücü yettiği yöne kılar"
+    },
+    {
+     "id": "n6",
+     "up": "n3",
+     "kind": "hukm",
+     "at": [
+      2,
+      "s1",
+      0,
+      3
+     ],
+     "en": "If he cannot tell it",
+     "tr": "Kıbleyi ayırt edemezse"
+    },
+    {
+     "id": "n7",
+     "up": "n6",
+     "kind": "hukm",
+     "at": [
+      2,
+      "s1",
+      9,
+      10
+     ],
+     "en": "He works it out and prays",
+     "tr": "Araştırır ve kılar"
+    },
+    {
+     "id": "n8",
+     "up": "n6",
+     "kind": "hukm",
+     "at": [
+      2,
+      "s2",
+      8,
+      10
+     ],
+     "en": "Wrong, told later: no repeat",
+     "tr": "Sonra öğrenirse iade yok"
+    },
+    {
+     "id": "n9",
+     "up": "n6",
+     "kind": "hukm",
+     "at": [
+      2,
+      "s3",
+      6,
+      10
+     ],
+     "en": "Told during it: he turns",
+     "tr": "Namazda öğrenirse döner"
+    },
+    {
+     "id": "n10",
+     "up": null,
+     "kind": "fard",
+     "at": [
+      3,
+      "s1",
+      0,
+      2
+     ],
+     "en": "The six obligatory parts",
+     "tr": "Altı farz"
+    },
+    {
+     "id": "n11",
+     "up": "n10",
+     "kind": "fard",
+     "at": [
+      3,
+      "s1",
+      3,
+      3
+     ],
+     "en": "The opening takbīr",
+     "tr": "İftitah tekbiri"
+    },
+    {
+     "id": "n12",
+     "up": "n10",
+     "kind": "fard",
+     "at": [
+      3,
+      "s1",
+      4,
+      4
+     ],
+     "en": "Standing",
+     "tr": "Kıyam"
+    },
+    {
+     "id": "n13",
+     "up": "n10",
+     "kind": "fard",
+     "at": [
+      3,
+      "s1",
+      5,
+      5
+     ],
+     "en": "Reciting",
+     "tr": "Kıraat"
+    },
+    {
+     "id": "n14",
+     "up": "n10",
+     "kind": "fard",
+     "at": [
+      3,
+      "s1",
+      6,
+      6
+     ],
+     "en": "Bowing",
+     "tr": "Rükû"
+    },
+    {
+     "id": "n15",
+     "up": "n10",
+     "kind": "fard",
+     "at": [
+      3,
+      "s1",
+      7,
+      7
+     ],
+     "en": "Prostrating",
+     "tr": "Secde"
+    },
+    {
+     "id": "n16",
+     "up": "n10",
+     "kind": "fard",
+     "at": [
+      3,
+      "s1",
+      8,
+      11
+     ],
+     "en": "The last sitting",
+     "tr": "Son oturuş"
+    },
+    {
+     "id": "n17",
+     "up": null,
+     "kind": "sunna",
+     "at": [
+      3,
+      "s2",
+      0,
+      5
+     ],
+     "en": "What is beyond that",
+     "tr": "Bundan fazlası"
+    }
+   ]
+  },
+  "kitab-al-zakat": {
+   "title": {
+    "ar": "الزَّكَاةُ",
+    "en": "Zakat",
+    "tr": "Zekât"
+   },
+   "nodes": [
+    {
+     "id": "n1",
+     "up": null,
+     "kind": "hukm",
+     "at": [
+      1,
+      "s1",
+      0,
+      3
+     ],
+     "en": "Zakat and debt",
+     "tr": "Zekât ve borç"
+    },
+    {
+     "id": "n2",
+     "up": "n1",
+     "kind": "hukm",
+     "at": [
+      1,
+      "s1",
+      5,
+      7
+     ],
+     "en": "Debt takes in all: none due",
+     "tr": "Borç malı kuşatırsa gerekmez"
+    },
+    {
+     "id": "n3",
+     "up": "n1",
+     "kind": "hukm",
+     "at": [
+      1,
+      "s2",
+      6,
+      10
+     ],
+     "en": "Else on what is left over",
+     "tr": "Değilse artanın zekâtı"
+    },
+    {
+     "id": "n4",
+     "up": null,
+     "kind": "la-yajuz",
+     "at": [
+      2,
+      "s1",
+      0,
+      5
+     ],
+     "en": "Only with intention",
+     "tr": "Ancak niyetle"
+    },
+    {
+     "id": "n5",
+     "up": "n4",
+     "kind": "la-yajuz",
+     "at": [
+      2,
+      "s1",
+      6,
+      7
+     ],
+     "en": "While paying it",
+     "tr": "Öderken"
+    },
+    {
+     "id": "n6",
+     "up": "n4",
+     "kind": "la-yajuz",
+     "at": [
+      2,
+      "s1",
+      9,
+      12
+     ],
+     "en": "Or while setting it apart",
+     "tr": "Ya da ayırırken"
+    },
+    {
+     "id": "n7",
+     "up": null,
+     "kind": "fard",
+     "at": [
+      2,
+      "s2",
+      7,
+      9
+     ],
+     "en": "All given away: no longer due",
+     "tr": "Tamamını verenden düşer"
+    },
+    {
+     "id": "n8",
+     "up": null,
+     "kind": "hukm",
+     "at": [
+      3,
+      "s1",
+      0,
+      5
+     ],
+     "en": "Silver under 200: none",
+     "tr": "200'den az gümüş: yok"
+    },
+    {
+     "id": "n9",
+     "up": null,
+     "kind": "hukm",
+     "at": [
+      3,
+      "s2",
+      7,
+      9
+     ],
+     "en": "Silver, 200: five dirhams",
+     "tr": "200 dirhem gümüş: beş"
+    },
+    {
+     "id": "n10",
+     "up": null,
+     "kind": "hukm",
+     "at": [
+      3,
+      "s3",
+      0,
+      3
+     ],
+     "en": "What is over 200",
+     "tr": "200'den fazlası"
+    },
+    {
+     "id": "n11",
+     "up": "n10",
+     "kind": "hukm",
+     "at": [
+      3,
+      "s4",
+      1,
+      5
+     ],
+     "en": "One in each forty",
+     "tr": "Her kırkta bir"
+    },
+    {
+     "id": "n12",
+     "up": "n10",
+     "kind": "hukm",
+     "at": [
+      3,
+      "s5",
+      8,
+      9
+     ],
+     "en": "In proportion",
+     "tr": "Kendi oranında",
+     "by": {
+      "en": "Abū Yūsuf, Muḥammad",
+      "tr": "Ebû Yûsuf, Muhammed"
+     }
+    }
+   ]
+  },
+  "kitab-al-sawm-al-udhr": {
+   "title": {
+    "ar": "مَنْ يُفْطِرُ فِي رَمَضَانَ؟",
+    "en": "Who may leave the fast?",
+    "tr": "Kim oruç tutmayabilir?"
+   },
+   "nodes": [
+    {
+     "id": "n1",
+     "up": null,
+     "kind": "hukm",
+     "at": [
+      1,
+      "s1",
+      0,
+      4
+     ],
+     "en": "The sick man",
+     "tr": "Hasta"
+    },
+    {
+     "id": "n2",
+     "up": "n1",
+     "kind": "hukm",
+     "at": [
+      1,
+      "s1",
+      10,
+      11
+     ],
+     "en": "Does not fast, makes it up",
+     "tr": "Tutmaz, kaza eder"
+    },
+    {
+     "id": "n3",
+     "up": null,
+     "kind": "hukm",
+     "at": [
+      1,
+      "s2",
+      0,
+      2
+     ],
+     "en": "The traveller",
+     "tr": "Yolcu"
+    },
+    {
+     "id": "n4",
+     "up": "n3",
+     "kind": "hukm",
+     "at": [
+      1,
+      "s2",
+      6,
+      7
+     ],
+     "en": "Unharmed: fasting is better",
+     "tr": "Zarar görmezse tutması efdal"
+    },
+    {
+     "id": "n5",
+     "up": "n3",
+     "kind": "jaiz",
+     "at": [
+      1,
+      "s2",
+      8,
+      11
+     ],
+     "en": "Not fasting is allowed",
+     "tr": "Tutmaması caiz"
+    },
+    {
+     "id": "n6",
+     "up": null,
+     "kind": "hukm",
+     "at": [
+      1,
+      "s3",
+      0,
+      4
+     ],
+     "en": "If one of them dies",
+     "tr": "Ölürlerse"
+    },
+    {
+     "id": "n7",
+     "up": "n6",
+     "kind": "hukm",
+     "at": [
+      1,
+      "s3",
+      8,
+      10
+     ],
+     "en": "Still excused: nothing due",
+     "tr": "Hâlleri sürüyorsa gerekmez"
+    },
+    {
+     "id": "n8",
+     "up": "n6",
+     "kind": "hukm",
+     "at": [
+      1,
+      "s4",
+      8,
+      12
+     ],
+     "en": "After it: by the days they had",
+     "tr": "Sonrasında: o günler kadar"
+    },
+    {
+     "id": "n9",
+     "up": null,
+     "kind": "hukm",
+     "at": [
+      2,
+      "s1",
+      0,
+      1
+     ],
+     "en": "Making up the days",
+     "tr": "Kaza"
+    },
+    {
+     "id": "n10",
+     "up": "n9",
+     "kind": "hukm",
+     "at": [
+      2,
+      "s1",
+      2,
+      4
+     ],
+     "en": "On separate days",
+     "tr": "Ayrı ayrı"
+    },
+    {
+     "id": "n11",
+     "up": "n9",
+     "kind": "hukm",
+     "at": [
+      2,
+      "s1",
+      5,
+      7
+     ],
+     "en": "Or day after day",
+     "tr": "Ya da peş peşe"
+    },
+    {
+     "id": "n12",
+     "up": "n9",
+     "kind": "hukm",
+     "at": [
+      2,
+      "s2",
+      9,
+      11
+     ],
+     "en": "Late: after the next Ramaḍān",
+     "tr": "Gecikirse sonraki ramazandan sonra"
+    },
+    {
+     "id": "n13",
+     "up": null,
+     "kind": "hukm",
+     "at": [
+      3,
+      "s1",
+      0,
+      1
+     ],
+     "en": "Pregnant and nursing mothers",
+     "tr": "Hamile ve emziren"
+    },
+    {
+     "id": "n14",
+     "up": "n13",
+     "kind": "hukm",
+     "at": [
+      3,
+      "s1",
+      6,
+      10
+     ],
+     "en": "Make it up, no fidya",
+     "tr": "Kaza eder, fidye yok"
+    },
+    {
+     "id": "n15",
+     "up": null,
+     "kind": "hukm",
+     "at": [
+      3,
+      "s2",
+      0,
+      1
+     ],
+     "en": "The very old man",
+     "tr": "Çok yaşlı kimse"
+    },
+    {
+     "id": "n16",
+     "up": "n15",
+     "kind": "hukm",
+     "at": [
+      3,
+      "s2",
+      7,
+      11
+     ],
+     "en": "Feeds one poor man a day",
+     "tr": "Her gün bir yoksul doyurur"
+    }
+   ]
+  }
+ }
+}

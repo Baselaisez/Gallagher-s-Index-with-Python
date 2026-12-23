@@ -42,7 +42,7 @@ def chat_prompt(tok, row, with_engine, shots=()):
 def load_model(A, train):
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
-    tok = AutoTokenizer.from_pretrained(A.base)
+    tok = AutoTokenizer.from_pretrained(A.base, revision=A.revision)
     if tok.pad_token is None: tok.pad_token = tok.eos_token
     kw = {}
     if A.qlora:
@@ -54,7 +54,7 @@ def load_model(A, train):
         kw["dtype"] = torch.float16; kw["device_map"] = {"": 0} if torch.cuda.is_available() else None
     else:
         kw["dtype"] = torch.float32
-    model = AutoModelForCausalLM.from_pretrained(A.base, **kw)
+    model = AutoModelForCausalLM.from_pretrained(A.base, revision=A.revision, **kw); A.base_commit = getattr(model.config, "_commit_hash", None); print("base model revision:", A.base_commit or "(a folder on this machine)", flush=True)
     if A.qlora and train:
         from peft import prepare_model_for_kbit_training
         model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)
@@ -191,7 +191,7 @@ def cmd_export(A):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("train", "generate"):
-        s = sub.add_parser(name); s.add_argument("--data", required=True); s.add_argument("--base", required=True); s.add_argument("--qlora", action="store_true")
+        s = sub.add_parser(name); s.add_argument("--data", required=True); s.add_argument("--base", required=True); s.add_argument("--revision", help="the exact commit of the base model on the hub"); s.add_argument("--qlora", action="store_true")
         s.add_argument("--with-engine", action="store_true"); s.add_argument("--threads", type=int, default=0)
         s.add_argument("--fp16", action="store_true"); s.add_argument("--gc", action="store_true")
     t = sub.choices["train"]; t.add_argument("--train-file"); t.add_argument("--out", required=True); t.add_argument("--rules", action="store_true"); t.add_argument("--train-rows", type=int, default=0)

@@ -94,7 +94,7 @@ GLOSS_HERE = {
  "aqama": ("to bring, to establish (proof)", "(delil) getirmek, ortaya koymak"), "manaa": ("to withhold, to keep back", "vermemek, alıkoymak"),
  "faqir": ("poor: one who owns less than the niṣāb (fiqh)", "fakir: nisaptan az malı olan (fıkıh)"), "ghani": ("rich: one who owns the niṣāb (fiqh)", "zengin: nisap miktarı malı olan (fıkıh)"),
 }
-MANIFEST = manifest_fiqh(SLUG, "quduri", 5, {"ar": "كِتَابُ اللُّقَطَةِ", "en": "Lost Property", "tr": "Buluntu Mal"},
+MANIFEST = manifest_fiqh(SLUG, "quduri", 5, {"ar": "مَنْ وَجَدَ لُقَطَةً", "en": "Whoever Finds Lost Property", "tr": "Buluntu Mal Bulan"},
  {"en": "The whole chapter from al-Qudūrī's Mukhtaṣar: what to do with a thing, or a beast, that you find on the road", "tr": "Kudûrî'nin Muhtasar'ından tam bir bölüm: yolda bulunan eşya ya da hayvanla ne yapılır"},
  ("كِتَابُ اللُّقَطَةِ، ص ١٣٥–١٣٦", "Kitāb al-luqaṭa, pp. 135–136 (Shamela pp. 125–126)", "Kitâbü'l-lukata, s. 135–136 (Şâmile s. 125–126)"),
  ("الْكِتَابُ كُلُّهُ، مِنْ «اللُّقَطَةُ أَمَانَةٌ» إِلَى «وَاللَّهُ أَعْلَمُ»", "the chapter whole, from «A lost thing that is found is held in trust» to «Allah knows best»", "bölümün tamamı, «Buluntu emanettir»den «En iyisini Allah bilir»e kadar"),

@@ -31,6 +31,10 @@ const store = (d, n) => d.match(n).then(hit => hit || (n === plain(n) ? d.add(n)
 // (v347) a narration file heard once stays offline: the page keeps it in qissa-narration (Narr347.prime) and plays it from
 // a blob; a version bump must not delete that cache, and the worker leaves /narration/ requests to the page.
 const NARR = 'qissa-narration';
+// (v375-WEB) pictures/<name>-<10 hex>.webp: named by content too, and never part of an install or of the entrance page's download — one is fetched when
+// the screen that shows it opens, then kept here over every update. At most PICS_MAX of them: the oldest goes first. Offline and never seen: the
+// request fails and the page keeps what it draws by itself.
+const PICS = 'qissa-pictures', PICS_MAX = 80, PICTURE = /\/pictures\/[a-z0-9-]+-[0-9a-f]{10}\.(?:webp|avif|jpg|png)$/;
 const ASSETS = [
   './reader.html',
   './manifest.webmanifest',
@@ -62,7 +66,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== DATA && k !== NARR).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== DATA && k !== NARR && k !== PICS).map(k => caches.delete(k))))
       // (v372-OPS) the code files of older builds leave DATA (the page prunes old data slices itself, not the code)
       .then(() => caches.open(CACHE).then(c => c.match('./reader.html')).then(r => r ? r.text() : ''))
       .then(html => { const keep = named(html).filter(n => /^app-/.test(n)); if (!keep.length) return;
@@ -76,6 +80,14 @@ self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
   if (new URL(req.url).pathname.includes('/narration/')) return;
+  if (PICTURE.test(new URL(req.url).pathname)) {
+    event.respondWith(caches.open(PICS).then(c => c.match(req).then(hit => hit || fetch(req).then(res => {
+      if (res && res.ok && /^image\//.test(res.headers.get('content-type') || '')) { const copy = res.clone();
+        event.waitUntil(c.put(req, copy).then(() => c.keys()).then(ks => Promise.all(ks.slice(0, Math.max(0, ks.length - PICS_MAX)).map(q => c.delete(q)))).catch(() => {})); }
+      return res;
+    }))));
+    return;
+  }
   if (HASHED.test(new URL(req.url).pathname)) {
     event.respondWith(caches.open(DATA).then(c => c.match(req).then(hit => hit || fetch(req).then(res => {
       if (res && res.ok) c.put(req, res.clone());

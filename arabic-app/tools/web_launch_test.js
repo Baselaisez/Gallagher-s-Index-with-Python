@@ -71,7 +71,7 @@ function startServer() {
     let rel = decodeURIComponent(q.url.split('?')[0]).replace(/^\/+/, '');
     log.push(rel); if (refuse && refuse(rel)) { r.writeHead(503); return r.end(); }
     if (rel.split('/').some(s => s.startsWith('.'))) { r.writeHead(403); return r.end(); }
-    let file = path.join(root, rel);
+    let file = path.join(root, rel); if (/^pictures\/launch-test-/.test(rel)) file = path.join(root, 'icons/icon-192.png');   // (v375-WEB) a picture, whatever the bundle has
     if (fs.existsSync(file) && fs.statSync(file).isDirectory()) {
       if (!fs.existsSync(path.join(file, 'index.html'))) { r.writeHead(403); return r.end('no listing'); }
       file = path.join(file, 'index.html'); rel = path.posix.join(rel, 'index.html').replace(/^\//, '');
@@ -127,9 +127,9 @@ async function tableLabs(browser, server, base) {
     await open(p, 'mizan'); await p.waitForTimeout(500); const m = await p.evaluate(() => ({ field: !!document.querySelector('#labBody input, #labBody textarea'), wait: !!document.querySelector('#mizanOut .qwl375') }));
     await open(p, 'sarf'); await p.waitForTimeout(500); const w = await p.evaluate(() => !!document.getElementById('qwait374') && !document.getElementById('qwait374').closest('[hidden]'));
     const miss = await p.evaluate(() => (window.__bodyMiss341 || []).length);
-    ok('labs: before the stories the tools that read only tables answer, the others open and say that they wait, and no story is read', FREE.every(t => held[t].length > 400 && !/qwl375|id="qwait374"/.test(held[t])) && /%/.test(i0) && i1.wait && i1.says && m.field && m.wait && w && !miss && !p.errs.length, JSON.stringify({ short: FREE.filter(t => held[t].length <= 400), i0, i1, m, w, miss, errs: p.errs.slice(0, 3) }));
+    ok('labs: before the stories the tools that read only tables answer, the others open and say that they wait, and no story is read', FREE.every(t => held[t].length > 400 && !/qwl375|id="qwait374"/.test(held[t])) && /^(Bu sayım|This count)/.test(i0) && i1.wait && i1.says && m.field && m.wait && w && !miss && !p.errs.length, JSON.stringify({ short: FREE.filter(t => held[t].length <= 400), i0, i1, m, w, miss, errs: p.errs.slice(0, 3) }));
     await open(p, 'inna'); await p.waitForTimeout(500); await p.locator('#innaIn').fill(A); await p.waitForTimeout(600); server.setRefuse(null); await p.evaluate(() => BODY341.pump());
-    await p.waitForFunction(() => BODY341.ready() && !document.querySelector('.qwl375, .qwc375') && !/%/.test((document.getElementById('innaTally') || {}).textContent || '%') && document.getElementById('innaTally').textContent !== '…', null, { timeout: 180000 });
+    await p.waitForFunction(() => BODY341.ready() && !document.querySelector('.qwl375, .qwc375') && !/^…?$|^(Bu sayım|This count)/.test((document.getElementById('innaTally') || { textContent: '' }).textContent), null, { timeout: 180000 });
     const got = await p.evaluate(() => [document.getElementById('innaOut').innerHTML, document.getElementById('innaTally').textContent]);
     const f = full || await visitor(browser, base, false); await f.p.reload({ waitUntil: 'commit' }); await lateIn(f.p); await tag(f.p); const diff = [];
     for (const t of FREE) { await open(f.p, t); await f.p.waitForTimeout(900); if (await body(f.p) !== held[t]) diff.push(t); }
@@ -143,7 +143,7 @@ async function splitChecks(browser, server, base, late) {
   const gz = f => zl.gzipSync(Buffer.from(rdf(path.join(SITE, f))), { level: 6 }).length / 1024, html = fs.readFileSync(path.join(SITE, 'reader.html'), 'utf8');
   const core = html.match(/<script src="(app-[0-9a-f]{10}(?:\.b)?\.js)"/)[1], slice = fs.readdirSync(path.join(SITE, 'data')).find(f => /^d1-/.test(f) && isB(f) === STORED), a = gz(core), b = a + gz('reader.html') + gz('data/' + slice);
   ok(`split: the core code is ${a.toFixed(0)} KB (≤ ${CORE_KB}), all before the first card ${b.toFixed(0)} KB (≤ ${DOOR_KB})`, a <= CORE_KB && b <= DOOR_KB, 'measure the list again: node tools/split_measure.js');
-  server.setRefuse(rel => late.includes(rel) || /^data\/g1-/.test(rel));
+  server.setRefuse(rel => late.includes(rel) || late.some(f => f.replace(".b.", ".") === rel) || /^data\/g1-/.test(rel));
   const { c, p } = await visitor(browser, base, true);
   try {
     // every control the core keeps for itself answers without the late code
@@ -281,6 +281,7 @@ async function prevChecks(browser, server, base, prev) {
     await ms('a story opens', async () => { await page.locator('.lib-card').first().click(); await page.waitForSelector('.sentence .word', { timeout: 120000 }); });
     ok('a story opens', await page.locator('.sentence .word').count() > 0);
     // (6) offline
+    const PIC = n => page.evaluate(n => fetch(`pictures/launch-test-000000000${n}.png`).then(r => r.ok && /^image/.test(r.headers.get('content-type')), () => false), n), pic = [server ? await PIC(1) : true];
     await ctx.setOffline(true);
     await ms('offline: reader reload to shelf', async () => { await page.goto(base + 'reader.html', { waitUntil: 'load' }); await page.waitForSelector('.lib-card', { timeout: 120000 }); });
     await ms('offline: a story opens', async () => { await page.locator('.lib-card').nth(1).click(); await page.waitForSelector('.sentence .word', { timeout: 120000 }); });
@@ -315,6 +316,8 @@ async function prevChecks(browser, server, base, prev) {
     await ctx.setOffline(true);
     await page.goto(base + 'reader.html', { waitUntil: 'load' }); await page.waitForSelector('.lib-card', { timeout: 120000 });
     await page.locator('.lib-card').first().click(); await page.waitForSelector('.sentence .word', { timeout: 120000 });
+    if (server) { pic.push(await PIC(1), !(await PIC(2)), await page.evaluate(() => caches.match('pictures/launch-test-0000000001.png', { cacheName: 'qissa-pictures' }).then(r => !!r)));
+      ok('a picture seen once stays, offline and after an update; one never seen fails quietly (the page keeps its drawn cover)', pic.every(x => x), JSON.stringify(pic)); }
     ok('the new build works offline, with its own code', await page.evaluate(() => window.__qissaBuild372 === 'next'));
     if (LATE.length) { await page.waitForFunction(() => BODY341.ready(), null, { timeout: 120000 }); ok('its late code is the new build\'s too, offline', await page.evaluate(() => window.__qissaLate374 === 'next')); }
     await ctx.setOffline(false);

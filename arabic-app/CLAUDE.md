@@ -23592,7 +23592,7 @@ modes, the chapters, the language (`::after`), and a word answers a tap up to 9 
 **Left:** the desktop story's four rows of controls; a lab's nine-line introduction above its field; the ▶ / تركيب buttons' look; the empty area under «Open» on the entrance page.
 
 **4 · Checks on the merged tree (286f4f11 = this branch + v486).** `web_launch_test.js --site … --prev <v486's build>` 26 of 26; suite without the three locked checks 741 of 741; quick gate and inventory OK; `minify_parity` v486 ↔ this build 696 of 696
-draws equal. Engines level (`eng.js`, 4 pairs: a typed text 2,352 ↔ 2,380 ms, the shelf 5,439 ↔ 5,301 ms). v362 with 11 pairs ≤ ×1.06 (the release against itself gives ×1.06 too); v350 passes 3 of 3 on both trees. The wujūh lab's tally is counted in the
+draws equal. Engines level (`eng.js`, 4 pairs, no CPU throttle: 60 typed texts 2,352 ↔ 2,380 ms = about 39 ms a text, 120 shelf sentences 5,439 ↔ 5,301 ms = about 44 ms each; corrected in v375-WEB, it said «a typed text»). v362 with 11 pairs ≤ ×1.06 (the release against itself gives ×1.06 too); v350 passes 3 of 3 on both trees. The wujūh lab's tally is counted in the
 background: a comparison that reads it too early sees «…» on either side. `split_measure.js` asks for `playwright-core` (as CI installs) since the last run of it.
 
 
@@ -23693,11 +23693,70 @@ The FILING is the weak part, so a record's term is a pointer for a reader, never
 ## v376-GAM — the daily loop, the games and the Atölye answer the learner (23 Dec 2026)
 
 Audit: `research/motivation-audit-2026-12-23.md`; look: DESIGN.md «v376». Code: one CSS block and one JS block in `prototype/reader.html` («v376-GAM BEGIN/END») and one-line hooks marked `(v376-GAM)`. No new game, no new lab, no engine change.
-- **`Fx376`** (core): the switches, key `qissa-fx376` {fx, snd, vib, end, quest}. Sound and vibration are OFF until asked for. Settings › `#set376`.
+- **`Fx376`** (core): the switches, key `qissa-fx376` {fx, snd, vib, end, quest, slip}. Sound and vibration are OFF until asked for. Settings › `#set376`.
 - **`Joy376`** (late): `mark` keeps a round's log in `G.log`, `dress` draws the dock, `end` the end of a round. `ends(cfg)` is false for `chq`, `deadline`, `back`, `doneLabel`: **a runQuiz whose `restart` is really a completion callback must carry one of
   these (the Iẓhār / Alfiyya / Ḥurūf course rounds carry `back`), or the end screen stands in its way.** «Try the missed ones again» runs with `area: null`: not scored a second time.
 - **`Lab376.EX`** (late): the examples of the labs that opened empty (qawaid, waqf, sledger, tawkid, isht). Filled only when `conjState[lab] === undefined`; an emptied field stays empty.
 - **`Quest376`** (late): `qissa-rule376` = the last eight answers per rule for the eleven games whose options are a closed set of rules (known by the identity of `cfg.restart`: **a renamed or wrapped start function drops out silently; add new class games to
   `games()`**); `qissa-quest376` = the day. **`Cards376`**, **`Path376`**, **`Chap376`** store nothing: they read `state.progress` and `LevelEv344`.
 - **Traps.** The dock's own entrance takes 200 ms: a test that measures «Next» at once reads 30 px too low (finish the animations first). `tools/code_split.json` holds the six late names and every `jy376*` string; `fx376*` strings are core.
-- Checks: five, `SMOKE_ONLY='^v376-GAM '`.
+- **`Pick376`** (late): every round of 37 games is drawn through `Pick376.round(items, n)`: the learner's level first, a quarter one level up, no sentence twice while others are left, isnād chains and unvowelled lines last. A new game's start must use it.
+- **`Next378`** (core): the share of a story's different words (`st.lexNew`) met in finished stories or answered cards; key `qissa-known378` keeps the last shares for the hosted copy, where `lexNew` arrives late. No history → no chip.
+- **`Place378`** (late): 7–10 questions, a grid posterior over levels (`est`), stop at sd < .6. The pool is an ALLOW-list by story id (`FROM`) and a word filter (`NOT`): **a new tale that should be asked needs its id in `FROM`.** It writes no score, no XP.
+  Simulated through the page itself, 300 learners: exact level 70 %, within one 98.7 %, 7.9 questions.
+- **`Rihle378`**, **`Week378`** (late; key `qissa-week378`, five weeks, at most 600 rows). **`Slip378`** (late): card type `slip` in `qissa-deck` {k, lex "slip:<role>", lemma, gloss, last}: at most one card an office; an older build shows it as a plain card.
+  A sentence is asked only if every word has an authored line, exactly one bears the office, and no other line names it (except «مُسْتَتِر»).
+- **`Step378`** shows `Khatwa378.check` (v377-QWD) in place of `whyNot`; null leaves `whyNot`. **`Masala378`** reads `MASALA378` (content/masala_map.json through build_prototype.py; last body slice through pubsplit.py); `MASALA_IDS378` (core) must name the same chapters: a check holds the two together.
+- **`Build378`** (late), from the end of a story: put a read sentence's words in the text's order. Another order is never called wrong. «Listen» only when `arVoice` is there.
+- Checks: `SMOKE_ONLY='^v376-GAM '`.
+
+## v376-FQH — new Ḥanafī texts on the shelf «الْفِقْه» (2026-12-23)
+Batch 1, eight packages, 1,021 tokens, 50 new glossary keys, all `pending-scholarly-review`. Survey of 54 candidates with place, level and content concern: `research/fiqh-sources-2026-12-23.md`
+(its last part lists what is left out: intimate topics, penal law, slavery). Matn chapters (al-Qudūrī, Shamela 124336): `kitab-al-sawm-al-hilal` L4 78 w · `kitab-al-mawat` L4 139 w · `kitab-al-qada` L4 193 w ·
+`kitab-al-luqata` L5 191 w. Stories and riddles: `fiqh-sittumiat-dinar` L3 91 w · `fiqh-al-khawkha` L3 131 w · `fiqh-al-mal-al-madfun` L3 113 w (al-Ṣaymarī, Akhbār Abī Ḥanīfa) · `fiqh-la-arju-al-janna` L3 85 w (Ibn Nujaym, al-Ashbāh).
+- **The house way.** Source file first (`research/sources/<slug>-src.txt`), then `tools/authoring/author_<slug>.py` on the kit `tools/authoring/fiqh376_common.py`; `finish()` refuses a word whose letters differ from the source file's.
+  A misprint is corrected only on a named witness and declared (`FIX`), a printed vowel changed only when declared (`CHANGED`). The about note's fatwa line, the edition and the hoca's points come from `manifest_fiqh(…)`.
+- **Ids.** The fiqh shelf takes `kitab-al-*` and `fiqh-*` (reader.html, one regex). A new text also needs: `content/covers.json`, `SLUGS376`, the table in «v376-FQH» and the list in «v317» (smoke_test.js), a line in `research/sources/README.md`.
+- **Traps.** `naat` and `ma-masdariyya` are no grammar ids (`naat-sifa`, `masdar`). The level index counts sentence length: a matn sentence with two conditions is split where the grammar allows, or it reads as L5.
+  A claim about a text (who is named in it, how many words) is re-read in the source file before it goes in an about note or the survey.
+- **Audit.** 9 records, 7 E and 2 C, no authored line changed (`research/story-audit-triage-delta-fqh376.json`). What the engines misread: the answer of a condition after an indefinite («… عِلَّةٌ قَبِلَ الْإِمَامُ») taken for its naʿt;
+  the second object of a passive («قُلِّدَ الْقَضَاءَ») and the object of a doubled Form III («لَا يُسَارُّ أَحَدَهُمَا») taken for the deputy; an annexed «فَعَائِل» kept diptote; the tamyīz of twelve without its tanwīn.
+  The order audit («v334») 3065/1134/1 → 3172/1155/1 on the merged page, with and without both content waves (the proof is beside the pin).
+- **Stage two, the worship chapters.** Six packages, 584 tokens, from al-Qudūrī with al-Jawhara as the second witness: `kitab-al-wudu` 64 w · `kitab-al-tayammum` 104 w · `kitab-al-salat-al-mawaqit` 159 w ·
+  `kitab-al-salat-al-shurut` 74 w · `kitab-al-zakat` 85 w · `kitab-al-sawm-al-udhr` 98 w, all L4. Not taken and why: section C of the survey (the opening of the fasting chapter has a line missing in the e-text; what breaks the wuḍūʾ).
+- **The masʾala map.** `content/masala_map.json`, written by `tools/authoring/build_masala_map.py`: the chapter's own division as a tree, each node `{id, up, kind, at:[chapter, sentence, first token, last token], en, tr}`.
+  A kind is given only where the text says it; «hukm» marks what is done where the text names no kind, and «wājib» is absent because these texts do not use it as a division. `--check` fails when the file is stale or a node's words have left their sentence.
+- **Before each commit** run «v316», «v333», all of «v334» and «v369-D» on the built page: new prose moves them. An engine's ledger may key a lemma without its shadda («سَارَّ» fell on «سَارَ», so «سِرْتُ وَالنِّيلَ» lost its mafʿūl maʿah);
+  two stories of one level may not share a cover; a card title's marks must fit its box («كِتَابُ اللُّقَطَةِ» did not, so the card is «مَنْ وَجَدَ لُقَطَةً»). Open with v376-RUL: the ledger key, one false Hadhf offer and the Hadhf rate 85.13 (floor 85.4).
+- **Corrected in this kit only.** `NOUN` here estimates a written yāʾ («الْقَاضِي») on the yāʾ and not on a dropped one, calls «عِشْرُونَ» attached to the sound plural, and joins «عَلَى» its word. The shared kits still write the older wording for their own texts.
+- **Audit of stage two.** 5 records more (3 E, 2 C), 14 in all. The order pin 3172/1155/1 → 3192/1158/1, measured with and without on this branch (3114/1144/1 → 3134/1147/1).
+
+## v375-WEB — smaller files, less data, lab tools before the shelf, an upload that keeps the last build (2026-12-23)
+
+**1 · The stories as packs (step A; hosted copy only).** `build_site.sh` → `pubsplit.py` → `tools/pack_bodies.js` writes the shelf as columns with one shared base: `data/s1-<h>.bin` (base), `p<k>-<h>.bin` (story packs),
+`o<k>-<h>.bin` (one story alone, for the story the reader waits for), `g1-`, `v1-` (gzip inside the file, so the host cannot re-pack them); 83.5 → 35.9 MB of data before compression. The page unpacks them to
+objects deep-equal to today's (`tools/pack_test.js`, both unpack paths, all stories). The one-file `reader.html`, the APK and the smoke suite keep the old form. A full visit is measured under a model of the host
+(`tools/site_size.js`: Brotli quality 0 in pieces of 16 KB, within 1 % of the 22 Dec deploy log) and written into the entrance page's «(~N MB)».
+
+**2 · Stored Brotli (step B), only on a host that proves itself.** `tools/stored_br.js` makes `<bundle>.b/` with `*.b.js` / `*.b.bin` (Brotli 11 under a name of its own; the 22 Dec fault was a rewrite whose
+FilesMatch did not see the new name, so visitors got raw bytes). `deploy_upload.sh` first uploads a probe folder and compares bytes and headers as a browser with and without Brotli sees them; only then the stored page goes up, and its
+real files are asked again. Any wrong answer → the plain packed page. The page, the worker and the entrance page fall back from `.b.` to the plain name by themselves. **One switch keeps B at home: `DEPLOY_STORED=0`**
+(default in the line `STORED="${DEPLOY_STORED:-1}"`; the workflow on main is not touched).
+
+**3 · A lab tool without the whole shelf (`Lab375`, next to `Late374` in reader.html).** The tools whose answer is a table's open on the tables alone; the frames of the others open and only their answer waits, with
+«n / N stories» in its place; `sarf` and `model` wait whole. Which is which was measured by who READS `STORIES`: `node tools/lab_reads.js` (44 tools: no story read before the shelf, the page the same byte for byte after it). **A new
+lab tool is not known to it and waits whole, which is always correct; add it to WHOLE / FREE / EMPTY only after lab_reads.js says so.** Text comes into a waiting place through `Lab375.say`, which only replaces «…» or its own last line.
+
+**4 · Engines.** Pure caching inside the typed reading; 15,125 lines (whole shelf + open sets) byte-identical; Node 913 → 848 s for that run.
+
+**5 · The upload.** The files of the build that was live until now stay on the host (a page opened before the upload still finds its late code). Pictures and recordings **named by their content** are not sent again
+(`--ignore-time` by name: a runner's checkout gives every file the time of the run). `tools/deploy_test.sh` proves all of it against a local SFTP server and a real Apache, with hosts that lie.
+
+**6 · Pictures** (`prototype/pictures/NAME-<10 hex>.webp`, entered by `tools/picture.py add`, at most 180 KB / 1600 px): fetched when a screen shows one; the worker keeps them in `qissa-pictures` (80 at most) over updates; not in the
+install, the packs or the entrance page's download; absent in the one-file reader and the APK, so the drawn cover stays behind the `<img>`.
+
+**Traps.** (a) `data/…` names go into `qissa-data`, which the page prunes to its own build's list: nothing else may live there. (b) `sw.js`: everything not named by content is cached first and re-fetched in the background at every
+view, and dropped at each stamp. (c) A name `tools/code_split.json` does not know stays in the CORE and every visitor pays for it before the first card: after adding a class run `tools/split_measure.js` again. (d) A tally's finished text
+has a «%» in it: do not wait for one that has none.
+
+**Only the owner's next deploy shows** whether his host returns the `.b.` probe as sent, whether it goes on compressing `data/*.js`, and whether it leaves `.bin` alone. The upload's own log says it: «FORM: …» for the probe, and a line «browser: <file> — the file as sent; on the wire N of M bytes» for each file it asks for.
