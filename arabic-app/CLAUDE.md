@@ -23821,3 +23821,135 @@ three languages, names the book and page and lists WHAT WE CHANGED; the few phra
 - **Audit of stage three.** 17 records (13 E, 4 C), 31 in all: «أَمَسُّ» read as «أَمْسِ» and «مِتُّ» as a noun (the shadda again), «تَعَالَى» taken for the first word of what is said, the answer of a condition taken for a khabar or a ḥāl.
   The order pin 3192/1158/1 → 3218/1176/1, measured with and without on this branch (3134/1147/1 → 3160/1165/1).
 - `kitab-al-buyu` and `kitab-al-kaffarat` beside the books, line by line: section E of the survey.
+
+## v377-ML — the larger clean table in the page (G2), the students, Colab round 3 and the exam (2026-12-22 / 23)
+
+Branches `tmp/ml373`, `tmp/ml377`; trace and scratch `…/scratchpad/ml373/`. **G2** = table L + rule 5 + the form filter (`Lafz374`) + the names' guard (`Asma374`): a second vowelling pass of the
+typed-text lab. The page fetches it as one late file (988,614 bytes) after the whole shelf, never on data-saver; without it the page answers as before.
+Code: `tools/ml/second_prior374.js` (`New374`), `second_page377.js` (`Files377`), `tools/ml/web/pack_web.py` (writes `prototype/model/second-<h>.bin` and the page's `MODEL377`; `--check`),
+`tools/ml/two_tables374.py`, `tools/ml/prove374.sh PAGE OUT SETS MODEL LISTS` (run it on any new page before a table is changed).
+
+**1 · Two faults in the record of the clean prior, corrected above**
+- **The sukūn.** The diac head has one class for «sukūn» and «no mark». The 24,000-run silver therefore held no word with a written sukūn, and a third of the
+  sure words was thrown away. `tashkil_silver.dress()` writes it back; `tests/test_tashkil_v374.py` holds it.
+- **What was held out.** The teacher had read 280 of the 289 owner TRAIN records and 1,018 of the 1,019 rows of shelf half B. Figures there are not held out for any
+  table made from its silver. A rounding fault (.9949 written as 995) could make a key certain; `calib_tashkil.py` now states the bar. No shipped key was affected.
+
+**2 · Which set may say what**
+- typed DEV is a **calibration** file; the owner DEV slice is a **selection** set (teacher's seed and step, students' step, temperatures, the .93 bar).
+- owner TRAIN and shelf half B are reported and never decide. They cannot be used to claim that the fiqh gap is closed.
+- The deciding set is devside without its Qurʾān genre (34,649 words, 24,441 endings). It was made the deciding set after R and R1 had been measured, the variants below
+  were seen on it, and it was in the teacher's original seed choice (section 6). Variants seen on it: F, R, R1, and three rules on R1 (two tables, flags, hybrid); then L.
+- **v369 beside every column is in-sample there**: its calibration was fitted on all of devside, typed DEV and the shelf, and its training books are Tashkeela's. The
+  distance to it is an upper bound, not a gap to be closed.
+
+**3 · The tables, before rule 5** (certain: wrong / all)
+
+| deciding set | whole word | ending | certain |
+|---|---|---|---|
+| off | 73.51 | 80.23 | – |
+| shipped (24,000 runs) | 77.37 | 81.00 | 4 / 5,061 |
+| F (the same recipe, sukūn fixed) | 77.87 | 81.21 | 11 / 5,662 |
+| R (all silver, bar .70) | 81.63 | 86.69 | 49 / 8,169 |
+| R1 (R, stated certain bar) | 81.63 | 86.69 | 23 / 6,880 |
+| v369 (in-sample) | 87.13 | 88.28 | 12 / 8,932 |
+
+| whole word · certain | typed DEV [calibration] | owner DEV slice [selection] | owner TRAIN | shelf half B |
+|---|---|---|---|---|
+| off | 63.29 | 72.20 | 74.74 | 77.83 |
+| shipped | 70.00 · 6/411 | 75.21 · 0/160 | 76.85 · 0/1,108 | 83.31 · 4/1,820 |
+| F | 70.42 · 6/439 | 75.73 · 0/181 | 77.27 · 1/1,200 | 83.55 · 4/1,984 |
+| R | 72.33 · 12/575 | 81.33 · 1/248 | 85.61 · 1/1,674 | 84.45 · 12/2,698 |
+| R1 | 72.33 · 5/494 | 81.33 · 0/216 | 85.61 · 0/1,444 | 84.45 · 8/2,351 |
+| v369 (in-sample) | 69.86 · 19/504 | 87.97 · 0/255 | 87.76 · 0/1,572 | 83.66 · 7/2,568 |
+
+- **Rejected: R1**, for its new certain-and-wrong words. Raising the per-key bar to .999 and asking that a form be attested in the authored corpus do not remove them.
+- **Rejected: three rules that let both tables speak for certainty.** Two tables must agree: 63 of 9,799 certain words lost, none newly wrong, but devside 5 / 5,995 against
+  5 / 6,030 misses the bar as written. Flags in the new table: 2.55 % lost. A sidecar of 458 words: 49 words differ, 15 of them outside the shipped set.
+- **Selection on calibration rows only** (two-fold macro · gzip): **L (all silver, bar .93) 82.331 · 981,834 B, chosen**; R1 81.756 · 1,441,931; S 81.733 · 684,644; F 80.341 · 427,706;
+  RS 80.237 · 742,864. Owner TRAIN half A as a calibration file (variant O) gives L 82.244: not taken.
+
+**4 · Rule 5: the shipped table alone says «certain»**
+- Pass 1 is today's engine, whole sentence, shipped table. Pass 2 starts again with pass 1's certain words fixed as context and answers only the others with L. Nothing flows back.
+- **When it was made:** proposed after the agreement rule had failed on calibration rows (with L it would lose 410 of 3,662 certain words) and before any figure of L was seen
+  on a measuring set. An amendment to the bar made after an earlier result is superseded: rule 5 is held to the original bar.
+- **A form no word has is never shown** (`Lafz374`): pass 1's word stands there. It refuses 1 of 29,872 authored forms.
+- **Proof on calibration rows** (20,605 words): pass 1 identical in answers, tiers and alternatives; the certain set identical.
+- **G2 on the open sets** (live page → G2; pages of v486; whole word, 95 % interval over sentences). **G2 has no exam figure of its own.**
+
+| set | whole word | gain | put right / spoiled | ending |
+|---|---|---|---|---|
+| devside without the Qurʾān (the guard was prompted by losses seen here) | 26,827 → 28,486 of 34,649 | +4.79 [4.46, 5.13] | 2,135 / 476 | 19,808 → 20,809 of 24,441 |
+| owner DEV slice [selection] | 725 → 762 of 964 | +3.84 [2.38, 5.34] | 58 / 21 | 523 → 529 of 645 |
+| typed DEV [calibration] | 1,982 → 2,052 of 2,833 | +2.47 [1.49, 3.45] | 129 / 59 | 1,492 → 1,532 of 1,938 |
+| fresh ḥadīth chains [measuring only, never shipped] | 4,774 → 5,299 of 6,549 | | 657 / 132 | |
+| trainside | 87.52 → 87.59 | +0.07 [-0.80, 0.94] | 70 / 68 | 87.93 → **87.82** |
+| Qurʾān DEV | 80.67 → 83.17 | +2.50 [1.90, 3.10] | 250 / 97 | 85.10 → 87.14 |
+| shelf half A | 83.47 → 85.51 | +2.03 [1.53, 2.54] | 435 / 224 | 85.40 → 87.54 |
+
+- **Losses, by name.** The ending falls by 0.11 on trainside. Shelf half A loses 3 of 118 name words against the live page (0 against L alone). typed DEV has only 5 name words, so it says nothing about name losses.
+- **Against table L alone** (what rule 5 and the two guards add; put right / spoiled): trainside 1 / 1, Qurʾān DEV 12 / 1, shelf half A 14 / 1, owner DEV slice 0 / 0.
+- **Again on the merged page** (c3f65309 in it, 23 December): certain set IDENTICAL, 20,605 words, 3,213 certain, 0 differing; trainside 87.48 → 87.48 (71 / 71), Qurʾān DEV 80.56 → 83.09 (255 / 100), shelf half A 83.63 → 85.57 (425 / 224).
+- **The merged page on the other open sets** (live page of the same merge → G2): owner DEV 75.62 → 79.46, +3.84 [2.37, 5.33] (57 / 20; ending 81.24 → 82.33); typed DEV 70.14 → 72.71, +2.58 [1.60, 3.56] (132 / 59; ending 76.93 → 79.05);
+  fresh chains 73.66 → 81.17, +7.51 [6.71, 8.34] (619 / 127; ending 71.42 → 82.65; name losses 7 of 1,503). Certain words: none differs (160, 411, 706). devside was not run again on the merged page.
+- **Roles** (`eval_roles.js`, live page → G2, text without vowels; a noun's office, first choice right): role DEV 68.6 → 70.0 % of 4,426; the retired split 72.4 → 73.1 % of 4,359; the open iʿrāb rows 61.9 → 63.1 % of 236.
+  Shown as certain and wrong: 1 → 0, 0 → 0, 0 → 0, while more is certain (433 → 466 · 453 → 483 · 13 → 16). Word by word on 32,294 words **no role is newly certain and wrong**; 280 words came right or are now offered,
+  185 no longer are. On vowelled verses nothing moves. The two ḥadīth sets are not compared yet: the live page's half of that run was stopped for the release gate.
+- **Time**: G2 alone was not timed on a quiet machine, so nothing is claimed.
+- **Where L's silver came from.** Letters: 236 classical books of the Shamela dump. Vowels: our own teacher (round 2, seed 372), taught on 7,960 shelf rows, 3,497 rows of Qurʾān roles, 289 owner TRAIN records and 969 rows of the
+  iʿrāb books, on the base CAMeLBERT-CA (Apache-2.0); no walled vowel among them. Three of the 236 books (86, 1446, 5783) are works Tashkeela also holds: ruled to stay, left out at L's next build. `research/data-licences-2026-12.md`.
+
+**5 · The v373 students** (his GPU, `ft_intake.py --tag`)
+- Selection key: s6 .8456 → **.8610**, s4 .8301 → .8423; the teacher .9009. Alone they are below the engines on whole words of the owner DEV slice, so they could only be a second opinion.
+- **The web trial** (200 DEV rows, 2,745 words, Chromium 158, onnxruntime-web 1.31.1, this machine under load 4–6):
+
+| file | size · gzip | load ×1 / 4× CPU | ms a sentence ×1 / 4× (p90 at 4×) | ending |
+|---|---|---|---|---|
+| s6 int8pc | 29.05 · 24.96 MB | 2.1 / 3.8 s | 34 / 145 (278) | 94.67 |
+| s4 int8pc | 25.35 · 21.61 MB | 1.4 / 3.8 s | 37 / 192 (301) | 94.35 |
+| s6 w4 | 18.63 · 15.55 MB | 1.2 / 3.9 s | 132 / 680 (941) | 94.25 |
+| s4 w4 | 16.32 · 13.57 MB | 1.7 / 6.0 s | 122 / 517 (794) | 94.17 |
+
+- The runtime adds 3.84 MB gzip; the renderer grows from 202 to 428 MB. Wired since as «harekele», section 10.
+
+**6 · Colab round 3** (`ft_round3.py`, `colab/round3.ipynb`; its docstring has the rule)
+- **Two faults of round 2.** Its transfer cap read the first 150,000 rows of a file in book order: 46 of 236 books. Its DEV file held 2,750 devside rows (Tashkeela, plus Tanzil Qurʾān),
+  used to choose step and seed, never to train.
+- **Checked:** the selection key recomputed from the three seeds' logs, at all six evaluations, without those rows: 371 .8871, 372 .9010, 373 .8976 (with them .8900, .9018, .8982). Each seed
+  keeps step 2,496 and seed 372 wins both ways. Seed 372 is the teacher of the silver behind the shipped table and L.
+- **The run:** a teacher that never sees the selection set, s6 for 30,000 steps, and s6 for 7,000 steps as the control. Estimate: 2 GPU hours, not run on a GPU.
+- **The selection set** is whole units of TRAIN material: 25 books, 11 sūras, 27 owner records, 28 ḥadīths. No measuring set is in the bundle.
+- **The audit** runs before training and stops on any finding. The extra wall (105 rows: 60 exam sentences and the 45 TEST rows of the owner's new iʿrāb set) dropped 2 labelled
+  and 125 transfer rows; its keys stay here.
+- **Not claimed:** the typed gap. There is no rights-clean labelled everyday text in it. For round 4: the 255 TRAIN rows of the owner's irab2 set.
+
+**7 · The exam** (`sinav.py`): 60 new, unused sentences, 519 words, written by an AI assistant, checked and confirmed by the owner on 2026-12-23. Strict table = the headline; the one with his accepted second readings is for the error analysis. Read once a release candidate; totals only, with intervals
+of about ±4 points. Its comparison equals the page tool's on 20,605 stored words.
+
+Read once, 2026-12-23, strict table: live page 382 of 519, **the chosen system (G2 keeps its certain and likely words, the student s6 gives the open ones) 422, +7.71 points [3.45, 11.93]**; that figure is the pair's, not G2's, with s6_long 426. The set is spent: no second run, no tuning on its words. On its general half the gain is no finding.
+Round 3's s6_long against s6 on the deciding set: +0.12 [-0.14, 0.38], so s6 stays.
+
+**8 · The owner's four spelling rules** (`spelling_rules.py`: `rows`, `page`): 1 no vowel on the connecting alif · 2 no sukun on long-vowel letters or the article's lam before a sun letter · 3 fathatan before the alif · 4 no dagger alif. Round 3's labels already keep 1 to 3 (ft_data.py writes them through `canon`); rule 4 is broken in 1,040 training letters, but the model's answer adds the dagger to fatha, so 4 of about 523,000 letters teach something else. Round 4 writes labels through `owner_form()`. The PAGE writes هٰذَا / ذٰلِكَ and a vowel on some imperatives' alif: display only, the owner's question. The scorer's norm still reads final «ـُواْ» and shadda + fatha + dagger as other words (a test records it).
+
+**9 · Idea W: the books' count** (`books377.py`, `sinav.counted`, `ft_web.js` counted, `Kutub377`; rule and record `research/ft-model/w-rule-2026-12-23.txt`)
+- For a word the page leaves open, the stem is chosen by log p(student) + 2 · log share of that vowelling in the books. The last letter's mark and the vowel before an attached pronoun stay the student's;
+  certain and likely words are never touched; the Qurʾān and authored stories never come here.
+- One list with the engines (Shahid378's keys, slots and frames): 326 books of the dump, 32.6 M words → 90,525 words, 388,907 bytes gzip, loaded with harekele only. `books377.py --check` holds it under 400 KB.
+- **Clean figure** (six whole held-out books, 8,470 words, rule fixed before, one run): 88.19 → **90.77 %, +2.57 [2.16, 3.00]**, 249 put right, 31 spoiled, no ending changed. Every genre above 0 (tafsir +1.85 … tarikh +3.91).
+  The cut to 387 KB costs 0.29 point. The gold is the print of the books. The file that ships also counts those six books, so it has no figure of its own.
+- Development figures, where its two numbers were chosen: books C +3.69, owner DEV +3.63, chains +4.28, typed DEV +0.46 [-0.07, 0.98]. Do not quote them as the gain.
+
+**10 · harekele** (`Harekele377`, `web/harekele_worker.js`, `web/worker_run.js`, `web/harekele_test.js`, `web/harekele_equal.py`, `web/pack_web.py`)
+- In the vowelling lab the learner may load the model: 29.3 MB, said before anything is fetched, never on data-saver, kept on the device until «sil». It runs in a worker. Its words are drawn as suggestions and are not put
+  into the engines' answer; a mark the learner typed is never contradicted.
+- After a change of `ft_web.js` or `harekele_worker.js`: `pack_web.py worker`; after a new count: `pack_web.py books --file P.gz`; then `pack_web.py --check`. A new kind of model file must also be named in `build_site.sh` and `web_release.py`.
+- Page = Python on 46,424 words of the open sets, 0 differ (in the worker, int8 file).
+- Measured under load 22 to 25, so slower than a quiet machine: opens in 6.1 s, a sentence of 13.8 words 131 ms in the middle, 415 at p90; at 4× CPU 14.1 s, 922 and 1,408 ms. The renderer grows from 186 to 384 MB.
+- The browser test passed except for its own list of files, since corrected; the second run is still to come.
+
+**11 · Colab round 4** (`ft_round4.py`, `colab/round4.ipynb`; rule `research/ft-model/round4-rule-2026-12-23.txt`)
+- Our own rows stay the main source; beside them 240,000 rows (3.76 M words, 298 books) chosen for the forms they teach, 647 verses of al-ʿAynī with his offices, and 250,000 rows of letters only. The six books of section 9
+  and the 12 works of the measuring sets are out whole; the exam, the TEST rows and the chains are behind the wall.
+- `fit` tries the largest batch first (one whole step of both trainings on the widest windows) and keeps the size that fits in Drive.
+- **Not decided.** The CPU trial that may stop it (R against ALL, 500 steps each) had 72 steps of R when it was stopped on 23 December: about 8 s a step on the loaded machine. No figure of either arm was read. It goes on from its
+  saved state; if ALL is below R on books C with the whole interval, no kit goes out; if the interval holds 0 on books C and typed DEV, the report says «no proven gain».
