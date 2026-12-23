@@ -23547,3 +23547,50 @@ budget»: 3 pairs → 11 (R 1.5 and the budgets as before) — with three pairs 
 **Left.** For the owner / the hoca: 24:s15's authored line against its translation (§3); the levels of the four Ḥayāt stories and SRC's hoca lists; the two pictures (§7); CORP's rights
 ruling. For the engines: «وَفَتَرَ», «يَا أَبَا», «حِينَ» (the taggers' faults left as they are). The locked checks, and HAD's note that the locked ḥadīth set is no longer pristine. The
 better vowelling prior comes later as a one-file change (v373-ML).
+
+## v374-WEB — the hosted code in two parts; the first pages repaired (2026-12-23)
+
+**1 · The code split (hosted copy only).** `build_site.sh` sets `QISSA_CODESPLIT=1` → `pubsplit.py` → `tools/split_code.js`: whole top-level statements of the code go
+either to the CORE (`app-<hash>.js`, the page's `<script src>`) or to three LATE files of the same name shape (the loader's `code:[…]`). `prototype/reader.html`, the
+APK, the suite and `inventory.py` keep the whole code (pubsplit alone does not split). What may be late is measured: `tools/split_measure.js` runs the first pages
+(onboarding and tour tr/en, every story, the reading modes, the settings, a word's first sheet) under V8's coverage and closes the used set over every name a used
+function reads → `tools/code_split.json`. A name the list does not know stays in the core; what the core needs at load is kept there. **When a check says the core is over its
+budget, measure again: `node tools/split_measure.js` (4–5 min, needs terser's acorn).**
+- **The core slice is lighter too** (545 → 84 KB gzip): the notes' sources / related / ʿāmil lines and examples, eight engine tables (`DATA_LATE`) and the stories' new-word lists
+  ride in the grammar slice; the door keeps the counts.
+- **`Late374` in reader.html** (next to BODY341; inert when `window.__lateMiss374` is absent, i.e. in the one-file reader): the order on the link is the story the reader waits for →
+  the first story → the late code → the grammar slice → the bodies; a tap on anything that needs late code is held, the pill `#wait374` says so, the tap is given again when the code is in;
+  a word tapped early opens at once on what its STORY carries (meaning, root, the authored iʿrāb) and becomes the full sheet by itself. **A new control of the door or
+  of a story that runs on the core alone goes into `Late374.OWN`**; everything else is held, which is always correct.
+- **Traps.** (a) A name the core reads while the late code is out answers undefined and is written into `__lateMiss374`: the launch test wants that list empty. (b) A browser answers a second
+  `<link rel=preload>` of an address that failed with NOTHING (no load, no error): the retry goes by `fetch` (`Late374.pre`). (c) A first visit straight to the reader was not complete offline
+  (what loads before the worker controls the page is not in its cache; the live v373 has this): `Late374.keep()` adds the missing files once everything is in. (d) A wrapper that names
+  globals by string (`window[fn] = …`) binds them at load: `spelled()` counts those as needed.
+- **`tools/web_launch_test.js`**: step 8 (late files refused → door, story, modes, word on the core; the held tap; retry; offline after one direct visit; size budgets core ≤ 260 KB, all before the first card
+  ≤ 480 KB) and step 9 `--prev DIR` (an update from the live bundle: whole, progress kept, no old file left). The test's next build changes a late file as well.
+
+**2 · Measured** (slow 4G at 4× CPU, a job of its own under the shared lock, 23 Dec 07:54–08:13; alternated pairs, every pair; before = v486's build, after = this branch on v486; gzip as sent):
+
+| | v486 | v374-WEB |
+|---|---|---|
+| bytes before the first card | 2,071 KB | 366 KB |
+| first card | 12.76 / 12.67 / 12.65 s | 3.54 / 3.71 / 3.67 s |
+| first story's first sentence | 22.05 / 22.00 / 21.88 s | 6.66 / 6.88 / 6.84 s |
+| first word tapped: its first sheet | 96.23 / 95.80 / 95.95 s | 6.73 / 6.96 / 6.90 s |
+| the same word's full sheet | 96.25 / 95.82 / 96.00 s | 97.77 / 97.89 / 97.82 s |
+| everything in (17.19 → 17.03 MB) | 96.26 / 95.88 / 96.01 s | 97.79 / 97.91 / 97.84 s |
+| the Atölye tapped at the door: its index (3 more pairs) | 94.91 / 94.75 / 95.39 s | 12.80 / 12.85 / 15.15 s |
+| everything in, those pairs | 94.92 / 94.77 / 95.50 s | 96.71 / 96.79 / 96.71 s |
+
+**«Everything in» is about 2 % SLOWER** (+1.2 to +2.0 s, all six pairs; the spread between pairs is at most 0.7 s, so it is real): the late files come one after the other. The same held against v485 (04:17–04:37:
++1.6 to +2.1 s). A lab TOOL still waits for the whole shelf (`bodyGate341`, as before) and says so in its own page (`#qwait374[data-lab]`); only the Atölye's INDEX opens on the late code alone.
+
+**3 · The first pages** (block «v374» at the end of the reader's CSS; tokens only). Language switch «English / Türkçe» (was «EN UI | TR UI»); `<html lang>` follows the interface (Turkish capitals: DİL, not
+DIL; the reader page had no language at all); the entrance page's language is the app's first language (`qissa-entrance-lang`); the close button takes room from a sheet's first row, not from its
+whole head; the onboarding asks the level on the first screen (features after it); lab hints unspaced; a story's chips on paper, the ornament fainter; «Seviye» in Turkish on the desktop bar; 44 px taps for the
+modes, the chapters, the language (`::after`), and a word answers a tap up to 9 px above or below it; Today's card and the «your level» row no longer cut their text, and the card keeps one height whatever its button says (v355-T). **`.lib-card`, `.word` and the engines are untouched.**
+**Left:** the desktop story's four rows of controls; a lab's nine-line introduction above its field; the ▶ / تركيب buttons' look; the empty area under «Open» on the entrance page.
+
+**4 · Checks on the merged tree (286f4f11 = this branch + v486).** `web_launch_test.js --site … --prev <v486's build>` 26 of 26; suite without the three locked checks 741 of 741; quick gate and inventory OK; `minify_parity` v486 ↔ this build 696 of 696
+draws equal. Engines level (`eng.js`, 4 pairs: a typed text 2,352 ↔ 2,380 ms, the shelf 5,439 ↔ 5,301 ms). v362 with 11 pairs ≤ ×1.06 (the release against itself gives ×1.06 too); v350 passes 3 of 3 on both trees. The wujūh lab's tally is counted in the
+background: a comparison that reads it too early sees «…» on either side. `split_measure.js` asks for `playwright-core` (as CI installs) since the last run of it.

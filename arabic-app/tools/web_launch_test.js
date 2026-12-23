@@ -14,7 +14,11 @@
  * the offline cache, (4) the reader opens and shows the shelf, (5) a story opens; (6) with the network OFF the reader reloads
  * and a story opens; (7) a NEW build (a copy whose code differs, so its app-<hash>.js has another name, and whose sw.js has the
  * next stamp) replaces the old one on the server: the browser runs the new code and the old cache is gone, and the new build
- * works offline. Throughout: no CSP violation, no console error, no page error, no failed request.
+ * works offline. (8, v374-WEB; the test's own server only) the code in two parts: with the late files refused the door and a story
+ * work on the core alone (no late name read, the core's size within its budget), a tap that needs the rest is held, says so and offers
+ * a retry, and after the retry the held tap and the word's full sheet open; one complete visit straight to the reader is then enough
+ * for a story, a word and a lab offline; (9) with --prev DIR (the bundle that is live now) a reader who has that build cached gets this
+ * one whole: its core, its late files, no file of the old build left. Throughout: no CSP violation, no console error, no page error, no failed request.
  */
 const { chromium } = require('playwright-core');
 const http = require('http'), fs = require('fs'), path = require('path'), os = require('os'), crypto = require('crypto'), cp = require('child_process');
@@ -40,28 +44,36 @@ function makeNextBuild(src) {
   const name = old === 'app.js' ? old : 'app-' + crypto.createHash('sha256').update(code, 'utf8').digest('hex').slice(0, 10) + '.js';
   for (const f of [old, old + '.br', old + '.gz']) fs.rmSync(path.join(dst, f), { force: true });
   fs.writeFileSync(path.join(dst, name), code);
-  html = html.split(old).join(name); fs.writeFileSync(page, html);
+  html = html.split(old).join(name);
+  const late = JSON.parse((html.match(/\bcode:(\[[^\]]*\])/) || [0, '[]'])[1]);   // (v374-WEB) the late code changes too: a mixed build would show
+  if (late.length) { const f = late[late.length - 1], c = fs.readFileSync(path.join(dst, f), 'utf8') + '\nwindow.__qissaLate374 = "next";\n', g = 'app-' + crypto.createHash('sha256').update(c, 'utf8').digest('hex').slice(0, 10) + '.js';
+    fs.rmSync(path.join(dst, f)); fs.writeFileSync(path.join(dst, g), c); html = html.split(f).join(g); }
+  // the loader's own inline script names that file: the policy of the next build carries its hash, as web_release.py would write it
+  const inline = t => [...t.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map(m => `'sha256-${crypto.createHash('sha256').update(m[1], 'utf8').digest('base64')}'`);
+  const had = new Set(inline(fs.readFileSync(page, 'utf8'))), more = inline(html).filter(h => !had.has(h)), add = t => more.length ? t.split("script-src 'self'").join("script-src 'self' " + more.join(' ')) : t;
+  const rules = JSON.parse(add(JSON.stringify(RULES))), ht = path.join(dst, '.htaccess'); if (fs.existsSync(ht)) fs.writeFileSync(ht, add(fs.readFileSync(ht, 'utf8')));
+  fs.writeFileSync(page, html);
   for (const f of ['reader.html.br', 'reader.html.gz', 'sw.js.br', 'sw.js.gz']) fs.rmSync(path.join(dst, f), { force: true });   // stale copies of edited files
   const sw = path.join(dst, 'sw.js'), s = fs.readFileSync(sw, 'utf8'), v = +s.match(/const CACHE = 'qissa-v(\d+)'/)[1];
   fs.writeFileSync(sw, s.replace(/const CACHE = 'qissa-v\d+'/, `const CACHE = 'qissa-v${v + 1}'`));
-  return { dir: dst, app: name, cache: 'qissa-v' + (v + 1), oldCache: 'qissa-v' + v };
+  return { dir: dst, rules, app: name, cache: 'qissa-v' + (v + 1), oldCache: 'qissa-v' + v };
 }
 
 // ---- the local server: the bundle's rules (headers.json), the same classes the .htaccess writes
 function startServer() {
-  let root = SITE; const log = [];
+  let root = SITE, refuse = null, rules = RULES; const log = [];
   const cacheFor = rel => { for (const [re, v] of RULES.cache) if (new RegExp(re).test(rel)) return v; return null; };
   const srv = http.createServer((q, r) => {
     let rel = decodeURIComponent(q.url.split('?')[0]).replace(/^\/+/, '');
-    log.push(rel);
+    log.push(rel); if (refuse && refuse(rel)) { r.writeHead(503); return r.end(); }
     if (rel.split('/').some(s => s.startsWith('.'))) { r.writeHead(403); return r.end(); }
     let file = path.join(root, rel);
     if (fs.existsSync(file) && fs.statSync(file).isDirectory()) {
       if (!fs.existsSync(path.join(file, 'index.html'))) { r.writeHead(403); return r.end('no listing'); }
       file = path.join(file, 'index.html'); rel = path.posix.join(rel, 'index.html').replace(/^\//, '');
     }
-    if (!file.startsWith(root) || !fs.existsSync(file)) { r.writeHead(404, RULES.common); return r.end('not found'); }
-    const ext = path.extname(file).slice(1), h = Object.assign({}, RULES.common, { 'Content-Type': RULES.mime[ext] || 'application/octet-stream' });
+    if (!file.startsWith(root) || !fs.existsSync(file)) { r.writeHead(404, rules.common); return r.end('not found'); }
+    const ext = path.extname(file).slice(1), h = Object.assign({}, rules.common, { 'Content-Type': RULES.mime[ext] || 'application/octet-stream' });
     const cc = cacheFor(rel); if (cc) h['Cache-Control'] = cc;
     const ae = String(q.headers['accept-encoding'] || ''); let body = file;
     if (RULES.precompressed.includes(ext)) {
@@ -72,7 +84,82 @@ function startServer() {
     h['Content-Length'] = fs.statSync(body).size;
     r.writeHead(200, h); if (q.method === 'HEAD') return r.end(); fs.createReadStream(body).pipe(r);
   });
-  return { srv, log, setRoot: d => { root = d; } };
+  return { srv, log, setRoot: (d, ru) => { root = d; rules = ru || RULES; }, setRefuse: f => { refuse = f; } };
+}
+
+// ---- (v374-WEB) the code in two parts
+const CORE_KB = 260, DOOR_KB = 480;   // gzip: the core code; everything before the first card (page + core + core slice). v374: 199 and 366
+async function visitor(browser, base, sw) {
+  const c = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: 'tr-TR', serviceWorkers: sw ? 'allow' : 'block' });
+  await c.addInitScript(() => { window.__csp372 = []; document.addEventListener('securitypolicyviolation', e => window.__csp372.push(e.violatedDirective + ' ' + e.blockedURI)); try { localStorage.setItem('qissa-welcomed', '1'); } catch (e) {} });
+  const p = await c.newPage(); p.errs = []; p.on('pageerror', e => p.errs.push(String(e).slice(0, 200)));
+  await p.goto(base + 'reader.html', { waitUntil: 'commit' }); await p.waitForSelector('.lib-card:not(.skel)', { timeout: 120000 }); return { c, p };
+}
+const lateIn = p => p.waitForFunction(() => BODY341.ready() && Late374.ran, null, { timeout: 180000 });
+const fullWord = async p => { await p.locator('#story .word').nth(1).click(); await p.waitForFunction(() => document.querySelectorAll('#sheetInner [role=tab]').length >= 3, null, { timeout: 60000 }); };
+async function indexCheck(browser, server, base) {   // the code is in, the shelf is not: the Atölye's index opens, a tool waits and opens by itself
+  server.setRefuse(rel => /^data\/(g1|b\d+)-/.test(rel)); const { c, p } = await visitor(browser, base, false);
+  try {
+    await p.waitForFunction(() => Late374.ran, null, { timeout: 60000 }); await p.locator('#tabbar [data-nav=atolye]').click(); await p.waitForSelector('#labSearch', { timeout: 15000 });
+    await p.evaluate(() => sheetInner.querySelector('#labHits [data-tool=qawaid]').click()); await p.waitForTimeout(400);
+    const r = await p.evaluate(() => ({ early: !!document.getElementById('qawaidIn'), says: document.getElementById('labBody').textContent.trim(), miss: (window.__bodyMiss341 || []).length }));
+    server.setRefuse(null); await p.waitForSelector('#qawaidIn', { timeout: 120000 }); ok('split: the Atölye\'s index opens on the code alone; a tool says it is loading and opens when the shelf is in', !r.early && r.says && !r.miss && !p.errs.length, JSON.stringify(r) + p.errs.slice(0, 3).join(' | '));
+  } finally { server.setRefuse(null); await c.close(); }
+}
+async function splitChecks(browser, server, base, late) {
+  const gz = f => require('zlib').gzipSync(fs.readFileSync(path.join(SITE, f)), { level: 6 }).length / 1024, html = fs.readFileSync(path.join(SITE, 'reader.html'), 'utf8');
+  const core = html.match(/<script src="(app-[0-9a-f]{10}\.js)"/)[1], slice = fs.readdirSync(path.join(SITE, 'data')).find(f => /^d1-/.test(f)), a = gz(core), b = a + gz('reader.html') + gz('data/' + slice);
+  ok(`split: the core code is ${a.toFixed(0)} KB (≤ ${CORE_KB}), all before the first card ${b.toFixed(0)} KB (≤ ${DOOR_KB})`, a <= CORE_KB && b <= DOOR_KB, 'measure the list again: node tools/split_measure.js');
+  server.setRefuse(rel => late.includes(rel) || /^data\/g1-/.test(rel));
+  const { c, p } = await visitor(browser, base, true);
+  try {
+    // every control the core keeps for itself answers without the late code
+    const own = ['#uiLangSeg [data-ui=en]', '#uiLangSeg [data-ui=tr]', 'button[data-lvf]', 'button[data-all368]', '#lb368'];
+    for (const s of own) if (await p.locator(s).first().isVisible().catch(() => false)) { await p.locator(s).first().click(); await p.waitForTimeout(150); }
+    await p.reload({ waitUntil: 'commit' }); await p.waitForSelector('.lib-card:not(.skel)');
+    await p.locator('.lib-card:not(.skel)').first().click(); await p.waitForSelector('#story .word', { timeout: 60000 });
+    for (const s of ['#modeSeg [data-mode=medium]', '#modeSeg [data-mode=hard]', '#modeSeg [data-mode=easy]', '.ch-pill']) { await p.locator(s).first().click(); await p.waitForTimeout(200); }
+    await p.locator('#story .word').nth(1).click(); await p.waitForSelector('#sheetInner .qw374 .w-g1');
+    const q = await p.evaluate(() => ({ miss: [...new Set(window.__lateMiss374)], ran: Late374.ran, gloss: document.querySelector('#sheetInner .w-g1').textContent, line: document.getElementById('qwait374').textContent }));
+    ok('split: with the late code refused the door, a story, its reading modes and a word\'s first sheet work on the core alone', !q.ran && !q.miss.length && q.gloss && q.line && !p.errs.length, JSON.stringify(q) + p.errs.slice(0, 3).join(' | '));
+    await p.locator('#sheetClose').click(); await p.waitForTimeout(400);
+    await p.locator('#tabbar [data-nav=atolye], #navAtolye').first().click();
+    await p.waitForFunction(() => { const w = document.getElementById('wait374'); return w && w.classList.contains('show') && w.classList.contains('bad') && !w.querySelector('button').hidden; }, null, { timeout: 60000 });
+    const sheet = await p.evaluate(() => /show/.test(document.getElementById('sheet').className)); ok('split: a tap that needs the late code is held, the pill says so and offers a retry', !sheet, 'a sheet opened without its code');
+    server.setRefuse(null); await p.waitForTimeout(500); if (await p.locator('#wait374 button').isVisible()) await p.locator('#wait374 button').click({ timeout: 5000 }).catch(() => {});
+    await p.waitForFunction(() => Late374.ran && /show/.test(document.getElementById('sheet').className) && document.querySelector('#sheetInner input'), null, { timeout: 120000 });
+    ok('split: after the retry the late code is in and the held tap opens its page', true);
+    await lateIn(p); await p.waitForFunction(() => !document.getElementById('wait374').classList.contains('show'));
+    ok('split: no trap is left on the page once everything is in', await p.evaluate(() => { const d = Object.getOwnPropertyDescriptors(window); return !Object.keys(d).some(k => d[k].get && /__lateMiss374|M\.push|\.push\(/.test(String(d[k].get))); }));
+    // one complete visit, straight to the reader: offline
+    await p.waitForFunction(() => window.__kept374, null, { timeout: 120000 }); await c.setOffline(true); p.errs.length = 0;
+    await p.goto(base + 'reader.html', { waitUntil: 'load' }); await p.waitForSelector('.lib-card:not(.skel)'); await p.locator('.lib-card:not(.skel)').nth(1).click(); await p.waitForSelector('#story .word');
+    await lateIn(p); await fullWord(p); await p.evaluate(() => closeSheet()); await p.waitForTimeout(400);
+    await p.evaluate(() => { conjState.lab = 'qawaid'; openConjugator(); }); await p.waitForSelector('#qawaidIn', { timeout: 60000 });
+    ok('split: after one complete visit straight to the reader a story, a word\'s full sheet and a lab open offline', !p.errs.length, p.errs.slice(0, 3).join(' | '));
+    const v = await p.evaluate(() => window.__csp372); ok('split: nothing blocked by the policy', !v.length, v.slice(0, 3).join(' | '));
+  } finally { server.setRefuse(null); await c.close(); }
+}
+// ---- (v374-WEB) from the build that is live now to this one
+async function prevChecks(browser, server, base, prev) {
+  // a release always moves the worker's stamp (release.py); a bundle built between two releases still carries the live one: this copy gets the next
+  const stamp = d => +fs.readFileSync(path.join(d, 'sw.js'), 'utf8').match(/const CACHE = 'qissa-v(\d+)'/)[1], v = stamp(prev); let site = SITE, tmp = null;
+  if (stamp(SITE) <= v) { site = tmp = fs.mkdtempSync(path.join(path.dirname(SITE), path.basename(SITE) + '-stamped-')); cp.execFileSync('cp', ['-a', SITE + '/.', tmp + '/']); const f = path.join(tmp, 'sw.js'); fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace(/const CACHE = 'qissa-v\d+'/, `const CACHE = 'qissa-v${v + 1}'`)); }
+  const ru = fs.existsSync(prev + '.headers.json') ? JSON.parse(fs.readFileSync(prev + '.headers.json', 'utf8')) : Object.assign({}, RULES, { common: {} });
+  server.setRoot(prev, ru); const { c, p } = await visitor(browser, base, true);
+  try {
+    await p.waitForFunction(() => BODY341.ready(), null, { timeout: 180000 }); await p.reload({ waitUntil: 'load' }); await p.waitForFunction(() => navigator.serviceWorker.controller && BODY341.ready(), null, { timeout: 180000 });
+    await p.evaluate(() => { state.progress['x374'] = { a: 1 }; localStorage.setItem('qissa-progress', JSON.stringify(state.progress)); });
+    server.setRoot(site, RULES); const core = fs.readFileSync(path.join(SITE, 'reader.html'), 'utf8').match(/<script src="(app-[0-9a-f]{10}\.js)"/)[1]; let on = '';
+    for (let i = 0; i < 8 && on !== core; i++) { await p.goto(base + 'reader.html', { waitUntil: 'load' }); await p.waitForSelector('.lib-card:not(.skel)'); on = await p.evaluate(() => [...document.scripts].map(s => s.getAttribute('src')).find(s => /^app-/.test(s || ''))); await p.waitForTimeout(500); }
+    await p.waitForFunction(() => BODY341.ready(), null, { timeout: 180000 }); await p.locator('.lib-card:not(.skel)').first().click(); await p.waitForSelector('#story .word'); await fullWord(p);
+    ok('update: a reader of the previous build gets this one whole (core, late code, a word\'s full sheet), the progress kept', on === core && !p.errs.length && await p.evaluate(() => !!state.progress.x374), on + ' ' + p.errs.slice(0, 3).join(' | '));
+    const own = new Set([...fs.readdirSync(SITE), ...fs.readdirSync(path.join(SITE, 'data'))]); let left = [];
+    for (let i = 0; i < 40; i++) { left = (await p.evaluate(async () => (await (await caches.open('qissa-data')).keys()).map(r => r.url.split('/').pop()))).filter(f => !own.has(f)); if (!left.length) break; await p.waitForTimeout(500); }
+    ok('update: no file of the previous build stays in the offline cache', !left.length, left.join(' '));
+    await c.setOffline(true); await p.goto(base + 'reader.html', { waitUntil: 'load' }); await p.waitForSelector('.lib-card:not(.skel)'); await p.waitForFunction(() => BODY341.ready(), null, { timeout: 120000 });
+    ok('update: and it works offline', !p.errs.length, p.errs.slice(0, 3).join(' | '));
+  } finally { await c.close(); server.setRoot(SITE, RULES); if (tmp) fs.rmSync(tmp, { recursive: true, force: true }); }
 }
 
 (async () => {
@@ -97,7 +184,7 @@ function startServer() {
   const page = await ctx.newPage(); watch(page);
   const ms = async (k, fn) => { const t = Date.now(); const v = await fn(); T[k] = Date.now() - t; return v; };
   const readCsp = async () => { try { return await page.evaluate(() => window.__csp372.slice()); } catch (e) { return []; } };
-  let next = null;
+  let next = null; const LATE = JSON.parse((fs.readFileSync(path.join(SITE, 'reader.html'), 'utf8').match(/\bcode:(\[[^\]]*\])/) || [0, '[]'])[1]);
   try {
     // (1) the entrance page
     const resp = await ms('entrance load', () => page.goto(base, { waitUntil: 'load' }));
@@ -130,7 +217,7 @@ function startServer() {
     await ctx.setOffline(false);
     // (7) a new build replaces the old one
     next = makeNextBuild(SITE);
-    if (server) server.setRoot(next.dir); else if (SWITCH) cp.execSync(SWITCH, { env: Object.assign({}, process.env, { NEW: next.dir }), stdio: 'inherit' });
+    if (server) server.setRoot(next.dir, next.rules); else if (SWITCH) cp.execSync(SWITCH, { env: Object.assign({}, process.env, { NEW: next.dir }), stdio: 'inherit' });
     else throw new Error('--base needs --switch to move the server to the next build');
     await ms('update: the new build runs', async () => {
       for (let i = 0; i < 6; i++) {   // a returning reader opens the app; the worker's stamp moved, so the next launch is the new build
@@ -156,8 +243,12 @@ function startServer() {
     await page.goto(base + 'reader.html', { waitUntil: 'load' }); await page.waitForSelector('.lib-card', { timeout: 120000 });
     await page.locator('.lib-card').first().click(); await page.waitForSelector('.sentence .word', { timeout: 120000 });
     ok('the new build works offline, with its own code', await page.evaluate(() => window.__qissaBuild372 === 'next'));
+    if (LATE.length) { await page.waitForFunction(() => BODY341.ready(), null, { timeout: 120000 }); ok('its late code is the new build\'s too, offline', await page.evaluate(() => window.__qissaLate374 === 'next')); }
     await ctx.setOffline(false);
     csp.push(...await readCsp());
+    if (server) server.setRoot(SITE, RULES);
+    if (server && LATE.length) { await splitChecks(browser, server, base, LATE); await indexCheck(browser, server, base); }
+    const prev = arg('--prev', null); if (server && prev) await prevChecks(browser, server, base, path.resolve(prev));
   } catch (e) {
     ok('the launch run completed', false, String(e).slice(0, 500));
     csp.push(...await readCsp());

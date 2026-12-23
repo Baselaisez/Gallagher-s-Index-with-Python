@@ -16,6 +16,7 @@ mkdir -p "$OUT"; OUT="$(cd "$OUT" && pwd)"
 [ -z "$(ls -A "$OUT")" ] || { echo "build_site.sh: $OUT is not empty"; exit 2; }
 cd "$APP"
 export QISSA_MINIFY="${QISSA_MINIFY:-1}"
+export QISSA_CODESPLIT="${QISSA_CODESPLIT:-1}"   # (v374-WEB) the code in two parts, the engines after the first story (tools/split_code.js); 0 = whole
 python3 tools/pubsplit.py prototype/reader.html "$OUT" >/dev/null
 cp prototype/manifest.webmanifest prototype/sw.js prototype/privacy.html "$OUT/"
 cp -r prototype/icons "$OUT/icons"
@@ -38,5 +39,5 @@ PY
 )"
 # (a file the app needs and this list lacks: add its pattern here, never a folder of tools, notes, tests, eval data or maps)
 [ -z "$bad" ] || { echo "build_site.sh: files that are not the app's in $OUT:" >&2; echo "$bad" >&2; exit 3; }
-if [ "$QISSA_MINIFY" = "1" ]; then head -c 3 "$OUT"/app-*.js | grep -q '/\*!' || { echo "build_site.sh: app-*.js is not the minified code" >&2; exit 3; }; fi
+if [ "$QISSA_MINIFY" = "1" ]; then for f in "$OUT"/app-*.js; do [ "$(head -c 3 "$f")" = '/*!' ] || { echo "build_site.sh: $f is not the minified code" >&2; exit 3; }; done; fi
 echo "site: $OUT ($(find "$OUT" -type f | wc -l) files, $(du -sh "$OUT" | cut -f1))"

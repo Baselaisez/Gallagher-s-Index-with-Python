@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Qissa — Arapça kademeli okuma</title>
-<meta name="description" content="Klasik İslâmî metinler, seviyelere göre; her kelimede medrese usûlü iʿrâb. Classical Islamic texts, graded by level, with madrasah grammar on every word.">
+<meta name="description" content="Klasik İslâmî metinler, seviyelere göre; her kelimede medrese usûlü i'râb. Classical Islamic texts, graded by level, with madrasah grammar on every word.">
 <meta name="theme-color" content="#0f5c4a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -35,7 +35,7 @@
   .brand { display: flex; align-items: center; gap: .6rem; font-weight: 700; font-size: 1.15rem; }
   .brand img { width: 40px; height: 40px; border-radius: 10px; }
   .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
-  .lang button { border: 0; background: transparent; color: var(--muted); font: inherit; font-size: .85rem; padding: .3rem .7rem; cursor: pointer; }
+  .lang button { border: 0; background: transparent; color: var(--muted); font: inherit; font-size: .9rem; font-weight: 600; min-width: 44px; min-height: 44px; padding: 0 .9rem; cursor: pointer; }
   .lang button[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); }
   .hero { text-align: center; padding: 2rem 0 1.25rem; }
   .ar { font-family: "Noto Naskh Arabic", "Geeza Pro", "Damascus", "Traditional Arabic", serif; font-size: 2.6rem; line-height: 1.6; color: var(--brand); margin: 0; direction: rtl; }
@@ -45,11 +45,12 @@
           background: var(--brand); color: var(--brand-ink); font: inherit; font-size: 1.15rem; font-weight: 700; text-align: center;
           text-decoration: none; cursor: pointer; box-shadow: 0 6px 18px rgba(15, 92, 74, .22); }
   .open:active { transform: translateY(1px); }
-  .prep { font-size: .9rem; color: var(--muted); text-align: center; min-height: 2.6rem; }
+  .prep { font-size: .9rem; color: var(--muted); text-align: center; min-height: 2.2rem; }
   .bar { height: 6px; background: var(--line); border-radius: 999px; overflow: hidden; margin: .35rem auto 0; max-width: 18rem; }
   .bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .25s; }
   .prep.done { color: var(--ok); }
-  .prep button { border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; border-radius: 999px; padding: .3rem .9rem; cursor: pointer; }
+    .lang button:focus-visible, .open:focus-visible, summary:focus-visible, .prep button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .prep button { min-height: 44px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; border-radius: 999px; padding: .3rem .9rem; cursor: pointer; }
   .feats { display: grid; grid-template-columns: 1fr; gap: .6rem; margin: 1.5rem 0; padding: 0; list-style: none; }
   .feats li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .75rem .9rem; }
   .feats b { display: block; }
@@ -64,7 +65,7 @@
   details li { margin: .3rem 0; }
   details p { margin: 0; padding: 0 .9rem .9rem; color: var(--muted); font-size: .92rem; }
   .note { font-size: .85rem; color: var(--muted); margin-top: 2rem; text-align: center; }
-  .note a { color: var(--muted); }
+  .note a { color: var(--muted); display: inline-block; padding: .75rem .25rem; }
   /* the language switch outranks every layout rule: the other language's elements are never shown */
   html:not([lang="tr"]) [data-l="tr"], html:not([lang="en"]) [data-l="en"] { display: none !important; }
   @media (min-width: 560px) { .feats { grid-template-columns: 1fr 1fr; } }
@@ -85,7 +86,7 @@
     <p class="ar" lang="ar">قِصَّة</p>
     <h1 data-l="tr">Arapçayı metnin içinde öğrenin</h1>
     <h1 data-l="en">Learn Arabic inside the text</h1>
-    <p class="lead" data-l="tr">Klasik İslâmî metinler, başlangıçtan ileri seviyeye; her kelimede medrese usûlüyle iʿrâb, sarf ve belâgat.</p>
+    <p class="lead" data-l="tr">Klasik İslâmî metinler, başlangıçtan ileri seviyeye; her kelimede medrese usûlüyle i'râb, sarf ve belâgat.</p>
     <p class="lead" data-l="en">Classical Islamic texts from beginner to master level, with madrasah iʿrāb, ṣarf and balāgha on every word.</p>
 
     <a class="open" id="open" href="reader.html">
@@ -101,7 +102,7 @@
     <li><b data-l="tr">Hikâyeler ve klasik metinler</b><b data-l="en">Stories and classical texts</b>
       <span data-l="tr">Siyer, Zehebî'nin Siyer'i, Tenûhî, Muallakalar ve daha fazlası — altı seviye.</span>
       <span data-l="en">Prophets' stories, al-Dhahabī's Siyar, al-Tanūkhī, the Muʿallaqāt and more — six levels.</span></li>
-    <li><b data-l="tr">Her kelimede iʿrâb</b><b data-l="en">Iʿrāb on every word</b>
+    <li><b data-l="tr">Her kelimede i'râb</b><b data-l="en">Iʿrāb on every word</b>
       <span data-l="tr">Bir kelimeye dokunun: görevi, i'râbı, kökü ve vezni — Arapça, Türkçe, İngilizce.</span>
       <span data-l="en">Tap a word: its role, case, root and pattern — in Arabic, Turkish and English.</span></li>
     <li><b data-l="tr">Atölye</b><b data-l="en">The Atölye</b>
@@ -164,8 +165,8 @@
   "use strict";
   const $ = id => document.getElementById(id);
   const T = {
-    tr: { saving: "Uygulama hazırlanıyor… ", ready: "✓ Hazır — internetsiz de açılır", slow: "Veri tasarrufu açık: uygulamayı önceden indirmek için dokunun", fetch: "Şimdi indir (~12 MB)", fail: "Hazırlık tamamlanamadı; uygulama yine de açılır.", offline: "Çevrimdışısınız." },
-    en: { saving: "Preparing the app… ", ready: "✓ Ready — opens offline too", slow: "Data saver is on: tap to download the app ahead", fetch: "Download now (~12 MB)", fail: "Could not finish preparing; the app still opens.", offline: "You are offline." },
+    tr: { saving: "Uygulama hazırlanıyor… ", ready: "✓ Hazır — internetsiz de açılır", slow: "Veri tasarrufu açık: uygulamayı önceden indirmek için dokunun", fetch: "Şimdi indir (~17 MB)", fail: "Hazırlık tamamlanamadı; uygulama yine de açılır.", offline: "Çevrimdışısınız." },
+    en: { saving: "Preparing the app… ", ready: "✓ Ready — opens offline too", slow: "Data saver is on: tap to download the app ahead", fetch: "Download now (~17 MB)", fail: "Could not finish preparing; the app still opens.", offline: "You are offline." },
   };
   // language: saved choice, else the device's
   let lang = "tr";
@@ -208,7 +209,7 @@
     // the code is a <script src>; the data files are named in the page's loader list (pubsplit inserts the core after a frame,
     // the shell fetches the body slices after the door — v341-S)
     const srcs = [...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map(m => m[1])
-      .concat([...html.matchAll(/["'](data\/[\w.-]+\.js)["']/g)].map(m => m[1]))   // (v341-S) the core and the hashed body slices
+      .concat([...html.matchAll(/["'](data\/[\w.-]+\.js|app-[0-9a-f]{10}\.js)["']/g)].map(m => m[1]))   // (v341-S) the core and the hashed body slices; (v374-WEB) the late code files
       .filter((s, i, a) => !/^(https?:)?\/\//.test(s) && a.indexOf(s) === i)
       .filter(s => !/(^|\/)narration\//.test(s));   // (v349) never a voice or narration file: those are fetched on a story's first listen
 
@@ -220,6 +221,9 @@
     st = { k: "running", got: 0, total: 0 }; paint();
     try {
       const { files } = await appFiles();
+      // (v374-WEB) what «Open» needs comes first and alone — the code, the core slice, the first stories — before the sizes of the rest are asked for
+      const first = [files[0], files.find(f => /^data\/d/.test(f)), files.find(f => /^data\/b1-/.test(f))].filter(Boolean);
+      for (const f of first) { const r = await fetch(f); if (!r.ok) throw new Error(f + " " + r.status); await r.arrayBuffer(); files.splice(files.indexOf(f), 1); }
       // sizes first (HEAD), so the bar means bytes, not files
       const sizes = await Promise.all(files.map(f => fetch(f, { method: "HEAD" }).then(r => +r.headers.get("content-length") || 0).catch(() => 0)));
       st.total = sizes.reduce((a, b) => a + b, 0) || files.length;

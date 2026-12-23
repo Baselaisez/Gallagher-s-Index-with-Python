@@ -94,4 +94,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch(e => { console.error('minify_app: FAILED — ' + (e && e.message || e)); process.exit(1); });
-module.exports = { OPTIONS, PREAMBLE, topNames };
+module.exports = { OPTIONS, PREAMBLE, topNames, findTerser };

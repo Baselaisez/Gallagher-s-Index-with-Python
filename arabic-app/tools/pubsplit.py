@@ -14,6 +14,13 @@ MINJS=os.path.join(os.path.dirname(os.path.abspath(__file__)),"minify_app.js")
 if MINIFY:
     if not shutil.which("node"): sys.exit("pubsplit: QISSA_MINIFY=1 needs node (and terser 5: see tools/minify_app.js), or QISSA_MINIFY=0")
     if subprocess.run(["node",MINJS,"--check"],stdout=subprocess.DEVNULL).returncode!=0: sys.exit("pubsplit: QISSA_MINIFY=1 but terser is not available — nothing written")
+# (v374-WEB) QISSA_CODESPLIT=1 (tools/build_site.sh sets it; off here, so the smoke suite, inventory.py and the APK keep the whole code) cuts
+# the CODE in two as well: tools/split_code.js writes the core (what the door and a story's reading run: tools/code_split.json, measured by
+# tools/split_measure.js) and three late files the core fetches after the first story. It also takes out of the core slice what the door does
+# not read (below: DATA_LATE, the notes' examples and sources, the stories' new-word lists). It needs node and terser's acorn, as the minify.
+CODESPLIT=os.environ.get("QISSA_CODESPLIT")=="1"
+SPLITJS=os.path.join(os.path.dirname(os.path.abspath(__file__)),"split_code.js")
+if CODESPLIT and (not shutil.which("node") or subprocess.run(["node",MINJS,"--check"],stdout=subprocess.DEVNULL).returncode!=0): sys.exit("pubsplit: QISSA_CODESPLIT=1 needs node and terser (tools/minify_app.js) — nothing written")
 os.makedirs(os.path.join(out,"data"),exist_ok=True)
 t=open(src,encoding="utf-8").read()
 i=t.find("// __DATA_START__"); j=t.find("// __DATA_END__")
@@ -37,6 +44,12 @@ BODY_KEYS=("chapters","morph","glossary","course351","about"); BODY_LIM=int(os.e
 # for that story's body (bodyGate341) — it rides in the body slice; BODY341.KEYS lists it, so its stub traps a door read (__bodyMiss341)
 def hname(prefix,text): return f"data/{prefix}-{hashlib.sha256(text.encode()).hexdigest()[:10]}.js"
 meta=[{k:v for k,v in p.items() if k not in BODY_KEYS} for p in arr]
+# (v374-WEB) a story's new-word list (100 KB of the core's gzip) is only counted at the door: the count stays, the list rides in the grammar slice
+lexnew={}
+if CODESPLIT:
+    for m in meta:
+        if isinstance(m.get("lexNew"),list): lexnew[m["id"]]=m["lexNew"]
+    meta=[{k:(len(v) if k=="lexNew" and isinstance(v,list) else v) for k,v in m.items()} for m in meta]
 bodies=[]; cur=[]; curb=0
 for p in arr:
     b={k:p[k] for k in BODY_KEYS if k in p}; n=len(d(b).encode())
@@ -68,8 +81,15 @@ for k,chunk in enumerate(bodies):
 # the door and merges into the same objects in their original key order. Until it is in, BODY341.ready() is false, so every door that
 # reads the corpus (search, games, Atölye, deck, progress, a word's sheet, a grammar note, a story) waits exactly as for a story body.
 # A smoke check proves the door reads no missing field and that the merged tables equal the repository reader's.
-G_HEAVY=("explanation","question","mistakes","plain","emsile359")   # (v359-E) the Amthila tables ride in the grammar slice
+G_HEAVY=("explanation","question","mistakes","plain","emsile359")+(("sources","related","amil","mamul") if CODESPLIT else ())   # (v359-E) the Amthila tables ride in the grammar slice
 C_KEEP=("n","id","story","chapter","verified","src","kind")
+# (v374-WEB) tables only the engines read (late code): they ride before the grammar slice's arrival call. A read before that is written down (__lateMiss374).
+DATA_LATE=("IRAB_MODEL","INSAF","ILAL","ISTILAH372","USUL","BAB_MODEL","FIGURE_MODEL","ISHTIQAQ_LAW")
+# (v374-WEB) the door asks one thing of the notes' examples: does the note carry a line of one of the four books, and how many (RuleDay344.lines —
+# BOOKS and bookLine, repeated here; tools/web_launch_test.js compares the day's rule before and after the slice). Such an example keeps its cite.
+import re
+RD_BOOKS=re.compile(r"(^|/)(shudhur-al-dhahab-qawaid\.jsonl|tasrif-al-izzi-src\.txt|marah-al-arwah-src\.txt|qawaid-al-irab-ibn-hisham-matn\.txt):")
+def rd_line(x): return isinstance(x,dict) and bool(x.get("cite")) and " · " not in x["cite"] and "…" not in str(x.get("ar")) and bool(RD_BOOKS.search(x["cite"]))
 gsplit=None
 def _cut(text, name):
     k=text.find("const "+name+" = ")
@@ -84,6 +104,9 @@ if cg and cc and os.environ.get("QISSA_NO_GSPLIT") != "1":
         l={}; h={}
         for k,v in g.items():
             if k in G_HEAVY: h[k]=v
+            elif k=="examples" and isinstance(v,list) and CODESPLIT:
+                l[k]=[{"cite":x["cite"],"ar":""} for x in v if rd_line(x)]
+                if v: h[k]=v
             elif k=="examples" and isinstance(v,list):
                 own=[False]; keep=[x for x in v if (isinstance(x,dict) and x.get("cite")) or (not own[0] and not own.__setitem__(0,True))]
                 l[k]=keep
@@ -103,7 +126,16 @@ if cg and cc and os.environ.get("QISSA_NO_GSPLIT") != "1":
         cl.append(b2)
     parts=sorted([(cg[0],cg[1],"const GRAMMAR = "+jp(gl)+";"),(cc[0],cc[1],"const CATECHISM = "+jp(cl)+";")],reverse=True)
     for a,z,s in parts: rest=rest[:a]+s+rest[z:]
-    gtext="__qissaGrammar350("+jp({"g":gh,"c":ch})+");\n"
+    glate=""
+    if CODESPLIT:
+        for nm in DATA_LATE:
+            k=rest.find("const "+nm+" = ")
+            if k<0 or (k and rest[k-1]!="\n"): continue
+            e=rest.find("\n",k); line=rest[k:e if e>=0 else len(rest)]
+            if not line.endswith(";"): continue
+            glate+=line+"\n"; rest=rest[:k]+rest[k+len(line):]
+    if glate: glate+="for (const k of "+json.dumps(DATA_LATE)+") delete window[k];\n"   # their traps go: the tables are in
+    gtext=glate+"__qissaGrammar350("+jp(dict({"g":gh,"c":ch},**({"n":lexnew} if CODESPLIT else {})))+");\n"
     gsplit=hname("g1",gtext); open(os.path.join(out,gsplit),"w",encoding="utf-8").write(gtext)
 core_text=head+"const STORIES = "+jp(meta)+";\n"+rest
 core=hname("d1",core_text); open(os.path.join(out,core),"w",encoding="utf-8").write(core_text)
@@ -129,18 +161,30 @@ app=code[:cat_i]+code[cat_j+len("// __CATALOG_END__"):]
 # (v372-SEC) QISSA_MINIFY=1: the code is minified by terser (tools/minify_app.js) BEFORE its hash is taken, so the name still names
 # exactly this content. Off by default here (the smoke suite, inventory.py and the APK build split the readable code); on by default in
 # tools/build_site.sh (the Pages site, the own-host bundle). A missing terser or node is a failed build, never a silent readable ship.
-if MINIFY:
-    import tempfile
+# (v374-WEB) the late files take the code's own name shape (app-<hash>.js): the worker keeps, prunes and updates them as it does the code.
+import tempfile
+def minify(text):
+    if not MINIFY: return text
     with tempfile.TemporaryDirectory() as td:
         a_in,a_out=os.path.join(td,"app.js"),os.path.join(td,"app.min.js")
-        open(a_in,"w",encoding="utf-8").write(app)
+        open(a_in,"w",encoding="utf-8").write(text)
         r=subprocess.run(["node",MINJS,a_in,a_out])
         if r.returncode!=0 or not os.path.exists(a_out): sys.exit("pubsplit: the minify failed (QISSA_MINIFY=1) — nothing written for the code")
-        app=open(a_out,encoding="utf-8").read()
-appname="app.js" if os.environ.get("QISSA_APP_PLAIN")=="1" else "app-"+hashlib.sha256(app.encode()).hexdigest()[:10]+".js"
-open(os.path.join(out,appname),"w",encoding="utf-8").write(app)
+        return open(a_out,encoding="utf-8").read()
+def appfile(text):
+    n="app.js" if os.environ.get("QISSA_APP_PLAIN")=="1" and not CODESPLIT else "app-"+hashlib.sha256(text.encode()).hexdigest()[:10]+".js"
+    open(os.path.join(out,n),"w",encoding="utf-8").write(text); return n
+late_names=[]
+if CODESPLIT:
+    with tempfile.TemporaryDirectory() as td:
+        a_in=os.path.join(td,"app.js"); open(a_in,"w",encoding="utf-8").write(app)
+        if subprocess.run(["node",SPLITJS,a_in,td]).returncode!=0: sys.exit("pubsplit: the code split failed (QISSA_CODESPLIT=1) — nothing written for the code")
+        app=open(os.path.join(td,"core.js"),encoding="utf-8").read(); k=1
+        while os.path.exists(os.path.join(td,f"late{k}.js")): late_names.append(appfile(minify(open(os.path.join(td,f"late{k}.js"),encoding="utf-8").read()))); k+=1
+appname=appfile(minify(app))
 data_names=list(names)
-loader=("<script>(function(){var L="+json.dumps([core])+";window.__qissaSlices341={core:L,"+("grammar:"+json.dumps(gsplit)+"," if gsplit else "")+"bodies:"+json.dumps(body_list,ensure_ascii=False)+"};"
+loader=("<script>(function(){var L="+json.dumps([core])+";window.__qissaSlices341={core:L,"+("grammar:"+json.dumps(gsplit)+"," if gsplit else "")+("code:"+json.dumps(late_names)+"," if late_names else "")+"bodies:"+json.dumps(body_list,ensure_ascii=False)+"};"
+        +("("+json.dumps(DATA_LATE)+").forEach(function(k){Object.defineProperty(window,k,{configurable:true,get:function(){window.__lateMiss374.push(k)}})});" if late_names else "")+
         "function go(){L.forEach(function(n){var s=document.createElement('script');s.src=n;s.async=false;document.body.appendChild(s);});}"
         "if(window.requestAnimationFrame)requestAnimationFrame(function(){setTimeout(go,0);});else go();})();</script>")
 page=page[:cs]+"<script>\n"+catalog+"\n</script><script src=\""+appname+"\"></script>"+loader+page[ce+len("</script>"):]
@@ -151,7 +195,10 @@ page=page.replace(tags,"<!-- data/*.js are loaded by the loader above: "+" ".joi
 # bytes, the same order of execution. QISSA_NO_PRELOAD373=1 leaves it out.
 if os.environ.get("QISSA_NO_PRELOAD373") != "1" and '<link rel="manifest"' in page:
     page=page.replace('<link rel="manifest"','<link rel="preload" as="script" href="'+core+'">\n<link rel="manifest"',1)
-names.insert(0,appname)
+names[0:0]=[appname]+late_names
+# (v374-WEB) the hosted page without its stylesheets' comments (the design's notes: a sixth of the page's gzip); the rules are untouched
+if CODESPLIT:
+    page=re.sub(r"(<style[^>]*>)(.*?)(</style>)",lambda m: m[1]+re.sub(r"[ \t]*/\*(?:[^*]|\*(?!/))*\*/[ \t]*\n?",lambda c: "\n" if c[0].endswith("\n") else " ",m[2])+m[3],page,flags=re.S)
 name=os.path.basename(src)
 open(os.path.join(out,name),"w",encoding="utf-8").write(page)
 for n in names: print(n, os.path.getsize(os.path.join(out,n)))
