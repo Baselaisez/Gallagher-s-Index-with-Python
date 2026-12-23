@@ -46,6 +46,7 @@ CACHE = [
     (r"^manifest\.webmanifest$", NOCACHE),
     (rf"^(?:data/)?{HASHED}$", LONG),                          # one name, one content, forever
     (r"^pictures/[a-z0-9-]+-[0-9a-f]{10}\.(?:webp|avif|jpg|png)$", LONG),   # (v375-WEB) named by content (tools/picture.py)
+    (r"^narration/.*-[0-9a-f]{10}\.(?:m4a|aac|mp3|ogg|opus)$", LONG),
     (r"^icons/", "public, max-age=604800"),
     (r"^narration/", "public, max-age=604800"),
     (r"", "public, max-age=3600"),
@@ -160,7 +161,7 @@ def write_htaccess(site, policy, version):
           f'    Header set Cache-Control "{NOCACHE}"', "  </FilesMatch>",
           f'  <FilesMatch "^{HASHED}(\\.br|\\.gz)?$">', f'    Header set Cache-Control "{LONG}"', "  </FilesMatch>",
           '  <FilesMatch "\\.(png|ico|m4a|aac|mp3|ogg|opus|wav|woff2?|ttf|otf|webp|jpe?g)$">', '    Header set Cache-Control "public, max-age=604800"', "  </FilesMatch>",
-          '  <FilesMatch "-[0-9a-f]{10}\\.(webp|avif|jpg|png)$">', f'    Header set Cache-Control "{LONG}"', "  </FilesMatch>",
+          '  <FilesMatch "-[0-9a-f]{10}\\.(webp|avif|jpg|png|m4a|aac|mp3|ogg|opus)$">', f'    Header set Cache-Control "{LONG}"', "  </FilesMatch>",
           "  # the service worker's scope is the folder sw.js is in (the app's folder): no Service-Worker-Allowed header, so it can",
           "  # never claim more of the domain than the app", "</IfModule>", "",
           "# ---- nothing but the app is served from here", '<FilesMatch "^\\.">', "  Require all denied", "</FilesMatch>", ""]
@@ -216,7 +217,7 @@ location ~ \\.(?:html|webmanifest)$ {{
 location = / {{
     add_header Cache-Control "{NOCACHE}" always;
 {add('    ')}}}
-location ~ ^/pictures/ {{
+location ~ ^/(?:pictures/|narration/.*-[0-9a-f]+\.(?:m4a|aac|mp3|ogg|opus)$) {{
     add_header Cache-Control "{LONG}" always;
 {add('    ')}}}
 location ~ ^/(?:icons|narration)/ {{

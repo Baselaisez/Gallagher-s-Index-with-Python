@@ -38,6 +38,11 @@ up v2 web ordered; ok "ordered: the second build is up, the first one's code and
 ok "ordered: a stale precompressed page is gone, a file that is not ours stays" '! has web/reader.html.br && has web/data/keepme.txt'
 up v2 web ordered; ok "ordered: the same bundle again removes nothing" 'has web/app-1111111111.js && has web/data/b1-1111111111.js'
 up v3 web ordered; ok "ordered: the third build: the second one's files stay, the first one's are gone" 'has web/app-3333333333.js && has web/app-2222222222.js && has web/app-aaaaaaaaaa.js && has web/data/p1-2222222222.bin && has web/data/b2-cccccccccc.js && ! has web/app-1111111111.js && ! has web/data/b1-1111111111.js && ! has web/data/d1-1111111111.js'
+mkdir -p "$T/v3/pictures" "$T/v3/narration/s1/a"; echo one > "$T/v3/pictures/cat-0123456789.webp"; echo two > "$T/v3/narration/s1/a/ch1-abcdef0123.m4a"; echo '{}' > "$T/v3/narration/s1/index.json"; up v3 web ordered
+in1="$(stat -c %i.%Y "$T/web/pictures/cat-0123456789.webp" "$T/web/narration/s1/a/ch1-abcdef0123.m4a" | tr '\n' ' ')"; sleep 1.1; find "$T/v3" -type f -exec touch {} +; echo '{"n":2}' > "$T/v3/narration/s1/index.json"; echo new > "$T/v3/pictures/dog-9876543210.webp"; printf half > "$T/web/narration/s1/a/ch1-abcdef0123.m4a.tmp"; mv "$T/web/narration/s1/a/ch1-abcdef0123.m4a.tmp" "$T/web/narration/s1/a/ch2-abcdef0124.m4a"; echo whole > "$T/v3/narration/s1/a/ch2-abcdef0124.m4a"; up v3 web ordered
+in2="$(stat -c %i.%Y "$T/web/pictures/cat-0123456789.webp" "$T/web/narration/s1/a/ch1-abcdef0123.m4a" | tr '\n' ' ')"
+ok "ordered: pictures and recordings named by content are not sent again; new ones, a half-sent one and their lists are" '[ "$in1" = "$in2" ] && has web/pictures/dog-9876543210.webp && grep -q whole "$T/web/narration/s1/a/ch2-abcdef0124.m4a" && grep -q "\"n\":2" "$T/web/narration/s1/index.json"'
+rm -r "$T/v3/pictures" "$T/v3/narration"
 up v1 vps symlink; up v2 vps symlink; ok "symlink: the second release serves the first one's files too" 'has vps/current/app-2222222222.js && has vps/current/app-1111111111.js && has vps/current/data/b1-1111111111.js && grep -q qissa-v2 "$T/vps/current/sw.js"'
 up v3 vps symlink; ok "symlink: the third release keeps the second one's, not the first one's" 'has vps/current/data/p1-3333333333.bin && has vps/current/data/p1-2222222222.bin && ! has vps/current/app-1111111111.js'
 

@@ -105,7 +105,7 @@ choose_form() { if probe "$1"; then FORM=stored; echo "== FORM: stored (Brotli 1
   P="$B"; [ "$FORM" = plain ] || P="$B.b"; }   # where reader.html and index.html come from
 HASHED_GLOBS="--include-glob app-*.js --include-glob app-*.js.br --include-glob app-*.js.gz --include-glob data/*-*.js --include-glob data/*-*.js.br --include-glob data/*-*.js.gz --include-glob data/*-*.bin"   # (*.js and *.bin take the .b. copies in too)
 ENTRY_GLOBS="--exclude-glob index.html* --exclude-glob reader.html* --exclude-glob manifest.webmanifest* --exclude-glob .htaccess --exclude-glob sw.js*"
-PAR="--parallel=4"
+PAR="--parallel=4"; MEDIA="(webp|avif|jpg|png|m4a|aac|mp3|ogg|opus)"
 
 echo "== $PROTO://$DEPLOY_USER@$DEPLOY_HOST:$PORT $DEPLOY_PATH ($SWITCH switch) — bundle $(basename "$B"): $(find "$B" -type f | wc -l) files, $(du -sh "$B" | cut -f1)"
 if [ "${DEPLOY_DRY_RUN:-0}" = 1 ]; then printf 'cd "%s"\ncls -la\n' "$DEPLOY_PATH" | lf; echo "== dry run: nothing changed"; exit 0; fi
@@ -148,8 +148,12 @@ else
   # 1. the content-hashed files (new names; nothing live changes)
   printf 'mirror -R %s --no-perms %s "%s" "%s"\n' "$PAR" "$HASHED_GLOBS" "$B" "$DEPLOY_PATH" >> "$W/a.lftp"
   [ "$FORM" = plain ] || printf 'mirror -R %s --no-perms %s "%s" "%s"\n' "$PAR" "$HASHED_GLOBS" "$P" "$DEPLOY_PATH" >> "$W/a.lftp"
+  # 1b. (v375-WEB) pictures and recordings named by their content (NAME-<10 hex>.webp|avif|jpg|png|m4a…): a runner's checkout gives every file the time
+  # of the run, so a mirror by time would send them all again with every deploy; the name says what is in them, so the same name and size stay
+  for d in pictures narration; do [ -d "$B/$d" ] && [ -n "$(find "$B/$d" -type f -regextype posix-extended -regex ".*-[0-9a-f]{10}\.$MEDIA" | head -1)" ] || continue
+    printf 'mirror -R %s --no-perms --no-empty-dirs --ignore-time --include "-[0-9a-f]{10}\\.%s$" "%s" "%s"\n' "$PAR" "$MEDIA" "$B/$d" "$DEPLOY_PATH/$d" >> "$W/a.lftp"; done
   # 2. everything else but the entry files (icons, the privacy page, narration)
-  printf 'mirror -R %s --no-perms %s "%s" "%s"\n' "$PAR" "$ENTRY_GLOBS --exclude-glob app-*.js* --exclude-glob data/" "$B" "$DEPLOY_PATH" >> "$W/a.lftp"
+  printf 'mirror -R %s --no-perms %s "%s" "%s"\n' "$PAR" "$ENTRY_GLOBS --exclude-glob app-*.js* --exclude-glob data/ --exclude \"-[0-9a-f]{10}\\.$MEDIA\$\"" "$B" "$DEPLOY_PATH" >> "$W/a.lftp"
   # 3. the entry files, sw.js last of all
   for f in .htaccess manifest.webmanifest manifest.webmanifest.br manifest.webmanifest.gz reader.html.br reader.html.gz reader.html index.html.br index.html.gz index.html sw.js.br sw.js.gz sw.js; do
     s="$B"; case "$f" in reader.html|index.html) s="$P";; esac
