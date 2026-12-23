@@ -17365,7 +17365,9 @@ if (!CHROME) {
     const r = await page.evaluate(async () => {
       const out = { diff: [], n: 0 };
       // the reference: the per-label loop exactly as v333 wrote it (SarfTagger.tag0), every label ranked
-      const ref = (T, m, word) => { const fs = T.feats(word), wt = 1 / Math.pow(fs.length, T.ALPHA);
+      // (v373-INT) a vowel mask (cv: / sk:) that no label of the model ever counted is no evidence (Shape373.known); the reference finds those from the counts themselves, not by the page's helper — and with the switch off both sides take every feature
+      const seen = (m, fs) => Shape373.off || Shape373.offKnown373 ? fs : fs.filter(k => !/^(cv|sk):/.test(k) || m.L.some(y => m.f[y][k]));
+      const ref = (T, m, word) => { const fs = seen(m, T.feats(word)), wt = 1 / Math.pow(fs.length, T.ALPHA);
         const sc = m.L.map(y => { let lp = Math.log((m.n[y] + 1) / (m.total + m.L.length)); fs.forEach(k => { lp += wt * Math.log(((m.f[y][k] || 0) + 1) / (m.n[y] + 2)); }); return { y, lp }; });
         const mx = Math.max(...sc.map(x => x.lp)); let z = 0; sc.forEach(x => { x.p = Math.exp(x.lp - mx); z += x.p; }); sc.forEach(x => { x.p /= z; });
         return sc.sort((a, b) => b.p - a.p).map(x => x.y + "=" + x.p).join(" "); };
@@ -17373,9 +17375,11 @@ if (!CHROME) {
       for (const T of [SarfTagger, IsmTagger]) {
         const rows = T.rows(), m = T.train(), held = new Set(T.ROOTS.filter((_, i) => i % 5 === 2)), fm = T.fit(rows.filter(x => !held.has(x.root)));
         for (const mm of [m, fm]) for (let i = 0; i < rows.length; i += Math.max(1, Math.floor(rows.length / 400))) { out.n++; const a = mine(T, mm, rows[i].w), b = ref(T, mm, rows[i].w); if (a !== b && out.diff.length < 3) out.diff.push(rows[i].w); }
-        for (const w of ["كِتَاب", "يَكْتُبُ", "مَدْرَسَةٌ", "اسْتَغْفَرَ", "", "x"]) { out.n++; if (mine(T, m, w) !== ref(T, m, w) && out.diff.length < 3) out.diff.push(w); }
+        for (const off of [false, true]) { Shape373.offKnown373 = off; if (T._model && T._model._tagMemo144) T._model._tagMemo144.clear();
+          try { for (const w of ["كِتَاب", "يَكْتُبُ", "مَدْرَسَةٌ", "اسْتَغْفَرَ", "", "x", "يكتبون"]) { out.n++; if (mine(T, m, w) !== ref(T, m, w) && out.diff.length < 3) out.diff.push(w + (off ? " (offKnown373)" : "")); } }
+          finally { Shape373.offKnown373 = false; if (T._model && T._model._tagMemo144) T._model._tagMemo144.clear(); } }
         // the sliced Sarf lp, too: tag0 hands it out
-        if (T === SarfTagger) { const w = rows[3].w, a = T.tag0(w, 5).map(x => x.lp), fs = T.feats(w), wt = 1 / Math.pow(fs.length, T.ALPHA);
+        if (T === SarfTagger) { const w = rows[3].w, a = T.tag0(w, 5).map(x => x.lp), fs = seen(m, T.feats(w)), wt = 1 / Math.pow(fs.length, T.ALPHA);
           const b = T.tag0(w, 5).map(x => { let lp = Math.log((m.n[x.y] + 1) / (m.total + m.L.length)); fs.forEach(k => { lp += wt * Math.log(((m.f[x.y][k] || 0) + 1) / (m.n[x.y] + 2)); }); return lp; });
           out.lpSame = JSON.stringify(a) === JSON.stringify(b); }
       }
@@ -25828,9 +25832,13 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
   });
   await check('v362 — speed: the windowed chapter render within budget at 4× CPU — al-Nadwī\'s Sīra opens drawing its first chapters, its last chapter\'s pill and a deep link to its last sentence draw that chapter; (v371-W) a deep link into a middle chapter draws the target chapter in the jump\'s task and the window after it a task later (asserted: it arrives); a synthetic copy of the package grown to 150 chapters (≈ 890 sentences, in this page only) opens and deep-links in one short task with a page of ~1–2 k nodes, where the full render drew 22 k (each the best of five after a warm-up call, the work of the synchronous call, the background jobs held)', async () => {
     const OPEN_MS = 83, JUMP_MS = 65, SYN_OPEN_MS = 110, SYN_JUMP_MS = 183, SYN_NODES = 2570;   // v362-S at 4× alone (load 0.95–1.3), seven runs: medians 55 / 43 / 73 / 122 ms (max 71 / 54 / 93 / 145), 1,711 nodes (the full render drew 21,986; its deep link ~2.5 s); budget = median × 1.5
-    // (v371-T) judged by ab371: today's page and the release's, both open, three paired reps of the best-of-seven above; the budgets are
-    // the ceilings, unchanged; the structure (windowed, 150 pills, the nodes) is asserted on today's page
-    const spec = { reps: 3,
+    // (v371-T) judged by ab371: today's page and the release's, both open, ELEVEN paired reps of the best-of-seven above; the budgets are
+    // the ceilings, unchanged; the structure (windowed, 150 pills, the nodes) is asserted on today's page.
+    // (v373-INT) 3 pairs → 11, always 11 (no second try), R 1.5 and the budgets as they were: with three pairs the median of a 27 ms call was noise — it read synOpen 49 / 29 ms, ×1.86,
+    // and failed 2 of 3 runs alone. The rule was written before the measurement: every 11-pair ratio ≤ 1.5 → the number of pairs may go up, the bar may not. Measured under the lock at
+    // 4×, load ×1.00 (2026-12-23, the merge's page against v485): open 21 / 20 ×1.05, jump 51 / 50 ×1.06, synOpen 27 / 26 ×1.04, synJump 93 / 97 ×0.98; the control, the release
+    // against itself: ×1.06, ×1.02, ×1.00, ×0.99. One run takes about 4.5 minutes.
+    const spec = { reps: 11,
       open: async (url) => { const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
         await ctx.addInitScript(() => { window.__QISSA_QUIET_OFF = true; try { localStorage.setItem('qissa-welcomed', '1'); localStorage.setItem('qissa-atolye-seen', '1'); } catch (e) {} });
         const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
@@ -27136,6 +27144,19 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       const hz = w => ((HamzaEngine.analyse(w, {}) || {}).hamzas || []).map(x => x.verdict).join(','); o.hz = [hz('ائْتَلَفَ'), hz('هٰؤُلَاءِ'), sw(HamzaEngine, 'off373', () => hz('ائْتَلَفَ'))];
       o.mud = [ln('نَحْوُ يَزِيدَ وَيَشْكُرَ', 2), ln('لَا تَأْكُلِ السَّمَكَ وَتَشْرَبَ اللَّبَنَ', 3)].map(x => /مُضْمَرَةٍ/.test(x));
       const vw = s => J.vowel(s).words.map(w => w.out || w.w).join(' '); o.dbl = [vw('ذلك وبلوناهم'), vw('حضر معلموهم'), sw(SentenceAnalyzer, 'offTwo373', () => vw('ذلك وبلوناهم'))].map(x => x.normalize('NFC'));
+      // the fourth round: what the merge's own rules read too widely
+      const clr = () => { for (const T of [SarfTagger, IsmTagger]) if (T._model && T._model._tagMemo144) T._model._tagMemo144.clear(); RootFinder._fcMemo = new Map(); };
+      const swc = (E, x, f) => { E[x] = true; clr(); try { return f(); } finally { E[x] = false; clr(); } };
+      const YF = () => k('بما كانوا يفسقون', 2), hasCv = w => Shape373.known(SarfTagger.train(), SarfTagger.feats(w)).some(x => /^cv:/.test(x));
+      o.known = [YF(), hasCv('يَكْتُبُونَ'), hasCv('يكتبون'), swc(Shape373, 'offKnown373', YF)];
+      o.five = [cl('بَلْ أَنْتُمْ قَوْمٌ تُفْتَنُونَ', 3), cl('وَهُمْ لَا يُفْتَنُونَ', 2)].concat([ln('بَلْ أَنْتُمْ قَوْمٌ تُفْتَنُونَ', 3)].map(x => /ثُبُوتُ النُّونِ/.test(x)));
+      o.ba = [k('وَمَا أَكْثَرُ النَّاسِ وَلَوْ حَرَصْتَ بِمُؤْمِنِينَ', 0), k('فَمَا أَهَمُّ الْفَرِيقَيْنِ عِنْدَكَ', 0)].map(x => x.split('/')[0]);
+      const ct = (t, i) => { const c = SentenceAnalyzer.analyze(t)[i].cell; return c ? c.tense + c.i : ''; }; o.ask = [ct('قَالَ أَكَذَّبْتُمْ بِآيَاتِي', 1), sw(SentenceAnalyzer, 'offTa373', () => ct('قَالَ أَكَذَّبْتُمْ بِآيَاتِي', 1))];
+      const fj = (t, i) => { const r = SentenceAnalyzer.analyze(t)[i]; return r.lemma + '/' + ((r.cell || {}).tense || r.kind); };
+      o.jz = [fj('أخرجه البخاري وأعاده في موضع', 2), fj('لم أعاده', 1), fj('إن يصبر أعاده', 2), fj('إلا أن العباس لم يخرجا له وأعاده في موضع', 6), k('تفرد به نصر عن بشر', 2), dec('أخرجه البخاري وأعاده في موضع')[2]].map(x => x.normalize('NFC')).concat([sw(SentenceAnalyzer, 'offJazm373', () => fj('أخرجه البخاري وأعاده في موضع', 2)) === fj('أخرجه البخاري وأعاده في موضع', 2)]);
+      o.one = [dec('فَكَانَ أَبَواهُ مُؤْمِنَيْنِ')[2], fj('لَمْ أُعَادِهِ', 1).normalize('NFC')];
+      o.akb = [dec('ائتني أكرمك')[1], sw(J, 'offAkram373', () => dec('ائتني أكرمك')[1])];
+      o.hum = [dec('لَا يُفَتَّرُ عَنْهُمْ وَهُمْ فِيهِ مُبْلِسُونَ')[5], dec('ضُرِبَ فِي الدَّارِ رَجُلٌ')[3], dec('وَهُمْ يُضْرَبُ فِيهِمْ رَجُلٌ')[3], sw(J, 'offHum373', () => dec('لَا يُفَتَّرُ عَنْهُمْ وَهُمْ فِيهِ مُبْلِسُونَ')[5])];
       const iv = InnaEngine.verdict(InnaEngine.rows('مَا يُؤَكِّدُ أَنَّهُ الرَّجُلُ الْمُوَفَّقُ'), 2); o.inna = iv && iv.hamza + '/' + iv.seat;
       return o; });
     const J = JSON.stringify, N = x => String(x).normalize('NFC'), bad = [];
@@ -27161,6 +27182,14 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (J(r.hz) !== J(['matn', 'matn,matn', 'unknown'])) bad.push('the hamza after the waṣl and after the dagger alif: ' + J(r.hz));
     if (!/ وَبَلَوْنَاهُمْ$/.test(r.dbl[0]) || !/مُوهُمْ$/.test(r.dbl[1]) || r.dbl[2] === r.dbl[0]) bad.push('two pronouns in a row are a verb\'s («وَبَلَوْنَاهُمْ»), a noun is annexed once: ' + J(r.dbl));
     if (J(r.mud) !== J([false, true])) bad.push('«نَحْوُ يَزِيدَ وَيَشْكُرَ» is no maʿiyya: ' + J(r.mud));
+    if (J(r.known) !== J(['verb', true, false, 'noun'])) bad.push('a vowel mask no paradigm printed says nothing («يفسقون»): ' + J(r.known));
+    if (J(r.five) !== J(['raf', 'raf', true])) bad.push('«تُفْتَنُونَ» (root ف ت ن) is one of the five: ' + J(r.five));
+    if (J(r.ba) !== J(['particle', 'noun'])) bad.push('«وَمَا أَكْثَرُ النَّاسِ … بِمُؤْمِنِينَ» denies, «فَمَا أَهَمُّ» asks: ' + J(r.ba));
+    if (r.ask[0] !== 'mazi8' || r.ask[1] === r.ask[0]) bad.push('the verb behind the asking hamza: ' + J(r.ask));
+    if (J(r.jz) !== J(['أَعَادَ/mazi', 'عَادَى/majzum', 'عَادَى/majzum', 'أَعَادَ/mazi', 'noun', 'mazi/cell'].map(N).concat([false]))) bad.push('a jussive with no governor yields to the māḍī: ' + J(r.jz));
+    if (J(r.one) !== J(['kanaKhabar/nasb', N('عَادَى/majzum')])) bad.push('«أَبَواهُ» is no manqūṣ with a pronoun, a written jussive stays one: ' + J(r.one));
+    if (r.akb[0] !== 'mazi/cell' || r.akb[1] === r.akb[0]) bad.push('«أكرمك» typed bare: ' + J(r.akb));
+    if (J(r.hum) !== J(['khabar/raf', 'naib/raf', 'naib/raf', 'naib/raf'])) bad.push('«وَهُمْ فِيهِ مُبْلِسُونَ»: ' + J(r.hum));
     if (!/^fath\//.test(r.inna || '')) bad.push('«يُؤَكِّدُ أَنَّهُ»: ' + r.inna);
     if (bad.length) throw new Error(bad.join(' | '));
   });
