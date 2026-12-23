@@ -1,5 +1,5 @@
 {
- "note": "v376-STO stage two: the beginner shelf (levels 1 and 2). RETELLINGS in our own simple words after a named passage of a classical book; no received text is quoted unless the package says so. Serial = the ten linked episodes of Kalīla wa-Dimna, in reading order.",
+ "note": "v376-STO stage two: the beginner shelf (levels 1 and 2). RETELLINGS in our own simple words after a named passage of a classical book; no received text is quoted unless the package says so. Serial = the ten linked episodes of Kalīla wa-Dimna, in reading order. Serial2 = the ten episodes of Ibn Baṭṭūṭa's travels (Level 2), in reading order.",
  "serial": [
   "kalila-01-al-sawt",
   "kalila-02-al-tabl",
@@ -36,7 +36,17 @@
   "sahl-nakhlat-urqub",
   "sahl-bair-habannaqa",
   "sahl-al-hadid-wa-al-far",
-  "sahl-al-saratan"
+  "sahl-al-saratan",
+  "rihla-01-al-tair",
+  "rihla-02-al-salam",
+  "rihla-03-al-ghanam",
+  "rihla-04-al-sahn",
+  "rihla-05-al-dayf",
+  "rihla-06-al-dalil",
+  "rihla-07-al-jalid",
+  "rihla-08-al-safina",
+  "rihla-09-rajul-min-sabta",
+  "rihla-10-khayl-al-bahr"
  ],
  "single": [
   "sahl-al-kalb-wa-al-zill",
@@ -71,6 +81,19 @@
   "sahl-bair-habannaqa": [
    "من وجد بعيري فهو له",
    "فأين حلاوة الوجدان"
+  ],
+  "rihla-03-al-ghanam": [
+   "كلابها غنم"
+  ],
+  "rihla-06-al-dalil": [
+   "أرض الظلمة"
+  ],
+  "rihla-09-rajul-min-sabta": [
+   "من أي البلاد أنت",
+   "وأنا من طنجة"
+  ],
+  "rihla-10-khayl-al-bahr": [
+   "خيل البحر"
   ]
  },
  "received": {
@@ -80,5 +103,17 @@
   "sahl-bair-habannaqa": "mathal-ahmaq-min-habannaqa",
   "sahl-al-sabi-wa-al-taam": "adhkiya-al-sabi-wa-al-taam",
   "sahl-al-qamis-al-ahmar": "hamqa-al-sabi-ala-atiqihi"
- }
+ },
+ "serial2": [
+  "rihla-01-al-tair",
+  "rihla-02-al-salam",
+  "rihla-03-al-ghanam",
+  "rihla-04-al-sahn",
+  "rihla-05-al-dayf",
+  "rihla-06-al-dalil",
+  "rihla-07-al-jalid",
+  "rihla-08-al-safina",
+  "rihla-09-rajul-min-sabta",
+  "rihla-10-khayl-al-bahr"
+ ]
 }
