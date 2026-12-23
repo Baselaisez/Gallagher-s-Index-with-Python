@@ -16768,12 +16768,13 @@ if (!CHROME) {
     const pf = await page.evaluate(() => [state.libSource, document.querySelectorAll('.lib-card').length, document.getElementById('srcPick').getAttribute('aria-pressed'), !!document.querySelector('.sheet.show')]);
     await page.evaluate(() => { state.libSource = ''; try { localStorage.removeItem('qissa-libsource'); } catch (e) {} renderLibrary(); });
     await page.setViewportSize({ width: 1280, height: 720 });
-    // >>> v376-FQH — 4 → 26, proved with and without the new content: the shelf without v376-FQH's twenty-two packages is still the same four
+    // >>> v376-FQH — 4 → 34, proved with and without the new content: the shelf without v376-FQH's thirty packages is still the same four
     { const N376 = ['kitab-al-luqata', 'kitab-al-mawat', 'kitab-al-sawm-al-hilal', 'kitab-al-qada', 'fiqh-al-khawkha', 'fiqh-sittumiat-dinar', 'fiqh-al-mal-al-madfun', 'fiqh-la-arju-al-janna',
         'kitab-al-wudu', 'kitab-al-tayammum', 'kitab-al-salat-al-mawaqit', 'kitab-al-salat-al-shurut', 'kitab-al-zakat', 'kitab-al-sawm-al-udhr',
-        'fiqh-hidaya-niyyat-al-wudu', 'fiqh-hidaya-waqt-al-zuhr', 'fiqh-hidaya-khata-al-zakat', 'fiqh-hidaya-al-luqata', 'fiqh-hidaya-al-wadia', 'fiqh-hidaya-al-ariya', 'fiqh-mukhtar-al-sulh', 'fiqh-mukhtar-al-waqf'], fq = await page.evaluate(() => STORIES.filter(s => sourceOf(s) === 'fiqh').map(s => s.id));
+        'fiqh-hidaya-niyyat-al-wudu', 'fiqh-hidaya-waqt-al-zuhr', 'fiqh-hidaya-khata-al-zakat', 'fiqh-hidaya-al-luqata', 'fiqh-hidaya-al-wadia', 'fiqh-hidaya-al-ariya', 'fiqh-mukhtar-al-sulh', 'fiqh-mukhtar-al-waqf',
+        'fiqh-mukhtar-al-tarawih', 'fiqh-mukhtar-al-sawm', 'fiqh-mukhtar-al-akl', 'fiqh-mukhtar-al-adhan', 'fiqh-mukhtar-al-miyah', 'fiqh-mukhtar-al-luqata', 'fiqh-mukhtar-al-ariya', 'fiqh-mukhtar-al-wadia'], fq = await page.evaluate(() => STORIES.filter(s => sourceOf(s) === 'fiqh').map(s => s.id));
       if (J(fq.filter(id => !N376.includes(id)).sort()) !== J(['kitab-al-buyu', 'kitab-al-kaffarat', 'kitab-al-sulh', 'kitab-al-waqf']) || N376.some(id => !fq.includes(id))) throw new Error('the fiqh shelf: ' + J(fq)); }
-    if (ph[0] !== 'none' || ph[1] === 'none' || J(pf) !== J(['fiqh', 26, 'true', false])) throw new Error('the phone chip: ' + J([ph, pf]));
+    if (ph[0] !== 'none' || ph[1] === 'none' || J(pf) !== J(['fiqh', 34, 'true', false])) throw new Error('the phone chip: ' + J([ph, pf]));
     // <<< v376-FQH
   });
 
@@ -17164,8 +17165,12 @@ if (!CHROME) {
        the twenty-four 58 and 11, and NO violation: the one is still al-Nadwī 109:s4 «شَأْنٌ» (mk3, judged C). The branch tmp/fqh376 without v376-STO reads 3114/1144/1.
        Stage two, the six worship chapters: this branch 3114/1144/1 → 3134/1147/1, so +20 clauses, +3 reported lines and no violation; on the merged page 3172/1155/1 → 3192/1158/1.
        Stage three, the eight authority texts, measured with and without them on this branch: 3134/1147/1 → 3160/1165/1 (the eight alone: 26/18/0), so +26 clauses, +18 reported
-       lines and no violation; on the merged page 3192/1158/1 → 3218/1176/1. <<< v376-FQH */
-    if (r.audit !== '3218/1176/1') bad.push('the corpus audit moved: ' + r.audit);
+       lines and no violation; on the merged page 3192/1158/1 → 3218/1176/1.
+       Stage four, five passages of the matn al-Mukhtār: this branch 3160/1165/1 → 3171/1171/1 (without all thirteen authority texts still 3134/1147/1), so +11 clauses, +6 reported
+       lines and no violation; on the merged page 3218/1176/1 → 3229/1182/1.
+       Stage five, three contracts of trust in the same matn: this branch 3171/1171/1 → 3190/1175/1 (the three alone 19/4/0; without all sixteen authority texts still
+       3134/1147/1), so +19 clauses, +4 reported lines and no violation; on the merged page 3229/1182/1 → 3248/1186/1. <<< v376-FQH */
+    if (r.audit !== '3248/1186/1') bad.push('the corpus audit moved: ' + r.audit);
     if (bad.length) throw new Error(bad.join(' | '));
   });
   await check('v334 — Pause, Kernel and Dabt: the pause hides a case only on a word declined by a vowel (ضَرَبَ، بِهِ، هُوَ، يَعْلَمُونَ، مُسْلِمُونَ — B39; Iẓhār L183), the maqṣūr\'s tanwīn is no tanwīn of naṣb and all its states are estimated (B40); the Kernel reads single verbs as verbs (قُلْ is قَالَ, built; مَدَّ, اِتَّقَى built; يَرْمِي, يَكْتُبُونَ by their class; قَاضٍ the manqūṣ — B31), does not crash on مَا أَحْسَنَ زَيْدًا (B32), sends no noun to the thirty-five doors (B33), and shows the stored lines of the typed words only (B48); Dabt writes مَا أَحْسَنَ السَّمَاءَ (B06)', async () => {
@@ -21872,10 +21877,54 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (bad.length) throw new Error(bad.slice(0, 8).join(' | ') + (bad.length > 8 ? ' … +' + (bad.length - 8) : ''));
     console.log('      ' + order.length + ' retellings, ' + Object.values(IDS).reduce((a, x) => a + x[0], 0) + ' sentences, ' + Object.values(IDS).reduce((a, x) => a + x[1], 0) + ' tokens; new words per story ' + news.join(' ') + '; Level 1 now ' + r.l1 + ' texts, Level 2 ' + r.l2);
   });
+  await check('v378-STO — the second serial, for Level 2: ten linked episodes of the travels of Ibn Baṭṭūṭa, every one a RETELLING and marked so in three languages with its volume, its page and what was changed; 50 to 75 words, each story at most six of them new to the shelf; numbered 1 to 10 on the «Fables» shelf; what he only heard is told as heard; the few words that are the book\'s stand in the text as named; the owner\'s spelling rules hold; ten pictures no other Level 2 text wears; one picture line per episode', async () => {
+    const fs = require('fs'), path = require('path'), J = JSON.stringify, ROOT = path.join(__dirname, '..');
+    // [sentences, tokens], all at Level 2; the measured index of each stands in research/beginner-shelf-plan-2026-12-23.md
+    const IDS = {
+      'rihla-01-al-tair': [10, 51],
+      'rihla-02-al-salam': [9, 55],
+      'rihla-03-al-ghanam': [8, 52],
+      'rihla-04-al-sahn': [9, 58],
+      'rihla-05-al-dayf': [10, 64],
+      'rihla-06-al-dalil': [9, 57],
+      'rihla-07-al-jalid': [9, 55],
+      'rihla-08-al-safina': [9, 50],
+      'rihla-09-rajul-min-sabta': [9, 55],
+      'rihla-10-khayl-al-bahr': [10, 58],
+    };
+    const rd = p => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8')), R = rd('research/retellings377.json'), PIC = rd('research/pictures377-sto.json').serial2, order = Object.keys(IDS), CV = rd('content/covers.json').stories, bad = [];
+    if (J(R.serial2) !== J(order) || J(PIC.map(x => x.story)) !== J(order)) bad.push('the lists of research/ name other stories than this check pins');
+    const r = await page.evaluate(() => ({ lv: Object.fromEntries(STORIES.map(s => [s.id, s.level])), l2: STORIES.filter(s => s.level === 2).length, sh: Object.fromEntries(STORIES.filter(s => /^rihla-/.test(s.id)).map(st => { const S = st.chapters.flatMap(c => c.sentences);
+      return [st.id, { shelf: sourceOf(st), shelves: LIB_SOURCES.filter(x => x.test(st.id)).length, n: [S.length, S.reduce((a, s) => a + s.tokens.length, 0)], words: S.flatMap(s => s.tokens.map(t => (t.s || t.surface).full)), verbs: S.flatMap(s => s.tokens.filter(t => t.pos === 'verb').map(t => (t.s || t.surface).full)) }]; })) }));
+    if (J(Object.keys(r.sh).sort()) !== J(order)) bad.push('the serial is not ten episodes in the order of their numbers: ' + Object.keys(r.sh));
+    const fold = w => w.normalize('NFC').replace(/[\u064b-\u0652\u0670\u0640]/g, '').replace(/[^\u0621-\u064a]/g, ''), SUN = 'تثدذرزسشصضطظلن', lem = s => String(s || '').normalize('NFC').replace(/[\u064b-\u0652\u0670]/g, '');
+    const spell = (w, verb) => /[\u0670\u0671]/.test(w) || /[اآى]\u0652|\u064f\u0648\u0652|\u0650\u064a\u0652|[اى]\u064b/.test(w) || /^(?:[وف]\u064e|[بل]\u0650|ك\u064e)?ا[\u064e\u064f\u0650]/.test(w) || (!verb && new RegExp('ال\u0652[' + SUN + ']').test(w));
+    const base = new Set(), G = {};
+    for (const d of fs.readdirSync(path.join(ROOT, 'content/samples'))) { const f = 'content/samples/' + d + '/glossary.json'; if (IDS[d] || !fs.existsSync(path.join(ROOT, f))) continue; for (const [k, e] of Object.entries(rd(f).entries)) { (G[k] = G[k] || []).push(e.lemma); if (r.lv[d] <= 2) base.add(k); } }
+    const seen = new Set(), news = [], worn = {}; for (const [k, v] of Object.entries(CV)) if (r.lv[k] === 2) for (const p of [].concat(v.pic)) (worn[p] = worn[p] || []).push(k);
+    order.forEach((id, i) => {
+      const p = r.sh[id]; if (!p) return; const m = rd('content/samples/' + id + '/manifest.json'), a = m.attribution, E = rd('content/samples/' + id + '/glossary.json').entries;
+      if (J(p.n) !== J(IDS[id]) || m.level !== 2 || p.shelf !== 'hikaya' || p.shelves !== 1 || p.n[0] < 6 || p.n[0] > 12 || p.n[1] < 50 || p.n[1] > 75) bad.push(id + ' ' + J([p.n, m.level, p.shelf, p.shelves]));
+      if (!/A RETELLING .*ORIGINAL Level-2 .*NOT the text of the book/.test(a.en) || !/YENİDEN ANLATIM .*ÖZGÜN .*metni DEĞİLDİR/.test(a.tr) || !/^إِعَادَةُ صِيَاغَةٍ .*وَلَيْسَتْ نَصَّ الْكِتَابِ/.test(a.ar) || !/Shamela book 12009\), vol\. [12], pp?\. \d.*Shamela pp?\. \d/.test(a.en) || !/WHAT WE CHANGED: \S/.test(a.en) || !/DEĞİŞTİRDİKLERİMİZ: \S/.test(a.tr) || a.reviewStatus !== 'pending-scholarly-review') bad.push(id + ': the about note');
+      if (!new RegExp('Episode ' + (i + 1) + ' of ten').test(a.en) || !new RegExp(' ' + (i + 1) + ':').test(m.title.en) || !new RegExp(' ' + (i + 1) + ':').test(m.title.tr)) bad.push(id + ': its number in the serial');
+      const ours = ' ' + p.words.map(fold).join(' ') + ' ', kept = R.kept[id] || []; for (const q of kept) if (!ours.includes(' ' + q + ' ')) bad.push(id + ': the book\'s words «' + q + '» are not in the text');
+      if (!!kept.length !== /THE BOOK'S OWN WORDS, kept/.test(a.en)) bad.push(id + ': the book\'s own words and the note');
+      const V = new Set(p.verbs); for (const w of p.words) if (spell(w, V.has(w))) bad.push(id + ': the spelling of «' + w + '»');
+      const nw = Object.keys(E).filter(k => !seen.has(k) && !base.has(k)); if (nw.length > 6) bad.push(id + ' brings ' + nw.length + ' new words: ' + nw.map(k => E[k].lemma)); news.push(nw.length); Object.keys(E).forEach(k => seen.add(k));
+      for (const [k, e] of Object.entries(E)) { if (G[k] && !G[k].some(x => lem(x) === lem(e.lemma))) bad.push(id + ': key ' + k + ' re-coined'); (G[k] = G[k] || []).push(e.lemma); }
+      const ch = rd('content/samples/' + id + '/chapters/1.json'); for (const s of ch.sentences) { if (!s.translation.en || !s.translation.tr) bad.push(id + ':' + s.id + ' translation'); for (const t of s.tokens) if (!['ar', 'en', 'tr'].every(l => String((t.irab || {})[l] || '').trim().length > 3)) bad.push(id + ':' + s.id + ' «' + t.surface.full + '» iʿrāb'); }
+      const pc = PIC[i], sn = ch.sentences[pc.sentence - 1]; if (!sn || pc.line_ar !== sn.tokens.map(t => t.surface.full + (t.punctAfter || '')).join(' ') || /\b(?:man|boy|woman|girl|person|people|merchant|sailor|traveller|child)\b/i.test(pc.shows)) bad.push(id + ': its picture line');
+      if (!CV[id] || (worn[CV[id].pic] || []).length !== 1) bad.push(id + ': its picture is missing or worn twice at Level 2');
+    });
+    // he did not see the Land of Darkness, and the text itself says so
+    const six = (r.sh['rihla-06-al-dalil'] || { words: [] }).words.map(fold).join(' '); if (!/ولكني ما ذهبت إليها/.test(six) || !/خبر سمعه وما رآه/.test(six)) bad.push('episode 6 no longer says that he only heard it');
+    if (bad.length) throw new Error(bad.slice(0, 8).join(' | ') + (bad.length > 8 ? ' … +' + (bad.length - 8) : ''));
+    console.log('      ten episodes, ' + Object.values(IDS).reduce((a, x) => a + x[0], 0) + ' sentences, ' + Object.values(IDS).reduce((a, x) => a + x[1], 0) + ' tokens; new words per episode ' + news.join(' ') + '; Level 2 now ' + r.l2 + ' texts');
+  });
   // <<< v376-STO
 
   // >>> v376-FQH — new Ḥanafī texts on the shelf «الْفِقْه» (CLAUDE.md «v376-FQH»; research/fiqh-sources-2026-12-23.md)
-  await check('v376-FQH — ten chapters of al-Qudūrī, six passages of al-Hidāya and two of al-Ikhtiyār with their reasons, and four stories and riddles of the fuqahāʾ: each package\'s letters EQUAL its source file\'s but for the misprints its about note declares on a named witness, every vowel the e-text prints is kept (three declared), the about note says in EN and TR that this is the Ḥanafī text as received and no fatwa and names book, edition, printed and Shamela page and what was left out, the owner\'s four spelling rules hold in every word, older keys keep their lemma, every audit record is judged, all awaiting review', async () => {
+  await check('v376-FQH — ten chapters of al-Qudūrī, six passages of al-Hidāya and two of al-Ikhtiyār with their reasons, eight passages of the matn al-Mukhtār, and four stories and riddles of the fuqahāʾ: each package\'s letters EQUAL its source file\'s but for the misprints its about note declares on a named witness, every vowel the e-text prints is kept (four declared), the about note says in EN and TR that this is the Ḥanafī text as received and no fatwa and names book, edition, printed and Shamela page and what was left out, the owner\'s four spelling rules hold in every word, older keys keep their lemma, every audit record is judged, all awaiting review', async () => {
     const fs = require('fs'), path = require('path'), J = JSON.stringify, ROOT = path.join(__dirname, '..');
     // [chapters, sentences, tokens, level], declared letter corrections [printed, now], declared printed vowels changed
     const IDS = {
@@ -21887,7 +21936,13 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       'kitab-al-salat-al-shurut': [[3, 7, 74, 4], [['والقرءة', 'والقراءة']], []], 'kitab-al-zakat': [[3, 9, 85, 4], [['بينة', 'بنية']], []], 'kitab-al-sawm-al-udhr': [[3, 8, 98, 4], [['والمريض', 'والمرضع']], []],
       // stage three: the authority texts with their reasons — al-Marghīnānī's al-Hidāya, al-Mawṣilī's al-Ikhtiyār (matn: al-Mukhtār)
       'fiqh-hidaya-niyyat-al-wudu': [[2, 10, 132, 5], [], []], 'fiqh-hidaya-waqt-al-zuhr': [[2, 8, 94, 4], [], []], 'fiqh-hidaya-khata-al-zakat': [[2, 5, 112, 5], [], []], 'fiqh-hidaya-al-luqata': [[2, 8, 125, 5], [], []],
-      'fiqh-hidaya-al-wadia': [[2, 7, 123, 6], [], []], 'fiqh-hidaya-al-ariya': [[2, 7, 112, 5], [], []], 'fiqh-mukhtar-al-sulh': [[3, 11, 130, 4], [], []], 'fiqh-mukhtar-al-waqf': [[2, 8, 86, 4], [], ['وَالتَّصَدُّقِ']] };
+      'fiqh-hidaya-al-wadia': [[2, 7, 123, 6], [], []], 'fiqh-hidaya-al-ariya': [[2, 7, 112, 5], [], []], 'fiqh-mukhtar-al-sulh': [[3, 11, 130, 4], [], []], 'fiqh-mukhtar-al-waqf': [[2, 8, 86, 4], [], ['وَالتَّصَدُّقِ']],
+      // stage four: the bare matn al-Mukhtār, first authority texts for a student; the author's signs of who differs, «(ف)» …, stand in the source file and are told in the about note
+      'fiqh-mukhtar-al-tarawih': [[2, 18, 111, 3], [], ['الْعِشَاءَ']], 'fiqh-mukhtar-al-sawm': [[2, 10, 71, 3], [], []], 'fiqh-mukhtar-al-akl': [[2, 8, 82, 4], [], []],
+      'fiqh-mukhtar-al-adhan': [[2, 16, 101, 3], [], []], 'fiqh-mukhtar-al-miyah': [[3, 16, 149, 4], [], ['مُسْتَعْمَلَا']],
+      // stage five: three contracts of trust in the same matn
+      'fiqh-mukhtar-al-luqata': [[3, 26, 193, 4], [], []], 'fiqh-mukhtar-al-ariya': [[2, 12, 100, 4], [], []], 'fiqh-mukhtar-al-wadia': [[3, 17, 196, 5], [], []] };
+    const MATN5 = /^fiqh-mukhtar-al-(tarawih|sawm|akl|adhan|miyah|luqata|ariya|wadia)$/;
     const r = await page.evaluate(ids => Object.fromEntries(ids.map(id => { const st = STORIES.find(s => s.id === id); if (!st) return [id, null]; const S = st.chapters.flatMap(c => c.sentences);
       return [id, { shelf: sourceOf(st), n: [st.chapters.length, S.length, S.reduce((a, s) => a + s.tokens.length, 0), st.level], words: S.flatMap(s => s.tokens.map(t => (t.s || t.surface).full)) }]; })), Object.keys(IDS));
     const bad = [], fold = w => w.normalize('NFC').replace(/[ً-ْٰـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/[^ء-ي]/g, '');
@@ -21897,7 +21952,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     for (const [id, [want, fix, chg]] of Object.entries(IDS)) {
       const p = r[id]; if (!p) { bad.push(id + ' missing'); continue; } toks += p.n[2];
       if (J(p.n) !== J(want) || p.shelf !== 'fiqh') bad.push(id + ' ' + J([p.n, p.shelf]) + ' ≠ ' + J(want));
-      const src = fs.readFileSync(path.join(ROOT, 'research/sources', id + '-src.txt'), 'utf8').split('\n').filter(l => !l.startsWith('#') && !l.startsWith('---')).join(' ').split(/\s+/).filter(w => fold(w));
+      const src = fs.readFileSync(path.join(ROOT, 'research/sources', id + '-src.txt'), 'utf8').split('\n').filter(l => !l.startsWith('#') && !l.startsWith('---') && !(MATN5.test(id) && l.trim() === 'فَصْلٌ')).join(' ').replace(MATN5.test(id) ? /\((?:سم ف|سم|[فمسز])\)/g : /$^/g, ' ').split(/\s+/).filter(w => fold(w));
       const diff = [], vow = []; if (src.length !== p.words.length) bad.push(id + ': ' + src.length + ' source words, ' + p.words.length + ' ours');
       else src.forEach((w, k) => { if (fold(w) !== fold(p.words[k])) { diff.push([fold(w), fold(p.words[k])]); return; }
         const split = x => { const o = []; for (const c of x.normalize('NFC')) { if (/[ً-ْٰ]/.test(c)) { if (o.length) o[o.length - 1] += c; } else if (/[ء-ي]/.test(c)) o.push(''); } return o; }, A = split(w), B = split(p.words[k]);
@@ -21909,9 +21964,12 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       for (const w of p.words) { const n = w.normalize('NFC'); if (/ٰ/.test(n) || /ٱ/.test(n) || /ا[ًٌٍْ]/.test(n) || /ِيْ|ُوْ/.test(n) || /لْ[تثدذرزسشصضطظن]ّ/.test(n)) { bad.push(id + ': spelling ' + n); break; } }
       const m = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/samples', id, 'manifest.json'), 'utf8')), a = m.attribution || {};
       if (/\bORIGINAL\b/.test(a.en || '') || a.reviewStatus !== 'pending-scholarly-review' || m.published !== '2026-12-23' || !/THIS IS THE ḤANAFĪ TEXT AS RECEIVED/.test(a.en || '') || !/It is not a fatwa: for a ruling on your own case, ask a scholar/.test(a.en || '')
-          || !/HANEFÎ METNİNİN GELDİĞİ HÂLİDİR/.test(a.tr || '') || !/Fetva değildir: kendi meselenin hükmünü bir âlime sor/.test(a.tr || '') || !/لَيْسَ فَتْوَى/.test(a.ar || '') || !/Shamela book \d+/.test(a.en || '') || !(/^fiqh-(hidaya|mukhtar)-/.test(id) ? /\d:\d+(–\d+)? \(Shamela pp?\. \d+/ : /pp?\. \d+.*Shamela pp?\. \d+/).test(a.en || '') || !a.en.includes('research/sources/' + id + '-src.txt') || !/LEFT FOR THE SCHOLAR/.test(a.en || '')) bad.push(id + ': the about note');
+          || !/HANEFÎ METNİNİN GELDİĞİ HÂLİDİR/.test(a.tr || '') || !/Fetva değildir: kendi meselenin hükmünü bir âlime sor/.test(a.tr || '') || !/لَيْسَ فَتْوَى/.test(a.ar || '') || !/Shamela book \d+/.test(a.en || '') || !(/^fiqh-(hidaya|mukhtar)-/.test(id) ? /\d:\d+(–\d+)? \(Shamela pp?\. \d+/ : /pp?\. \d+.*Shamela pp?\. \d+/).test(a.en || '') || !a.en.includes('research/sources/' + id + '-src.txt')
+            /* a text whose every open point a named book has settled says so instead, with book:page, and names its witnesses */
+            || !(/LEFT FOR THE SCHOLAR/.test(a.en || '') || /SETTLED ON THE BOOKS: .+ \d:\d+.*Witnesses: .*\(Shamela book \d+\)/.test(a.en || '')) || (/SETTLED ON THE BOOKS/.test(a.en || '') !== /KİTAPLARLA KAPANANLAR/.test(a.tr || ''))) bad.push(id + ': the about note');
       // stage three: one line on the book's rank in the school, in both languages, and the fatwa from a scholar
       if (/^fiqh-(hidaya|mukhtar)-/.test(id) && (!/ RANK: .{40,260}\. A fatwa is asked from a scholar\./.test(a.en || '') || !/ MERTEBESİ: .{40,260}\. Fetva bir âlimden istenir\./.test(a.tr || ''))) bad.push(id + ': the rank line');
+      if (MATN5.test(id) && (!/THE AUTHOR'S SIGNS/.test(a.en || '') || /\([فمسز]\)/.test(p.words.join(' ')))) bad.push(id + ': the author\'s signs');
       for (const [x, y] of fix) if (!a.en.includes(x) && !a.en.includes(x.replace(/^و/, ''))) bad.push(id + ': the correction «' + x + '» is not declared');
       for (const [k, e] of Object.entries(JSON.parse(fs.readFileSync(path.join(ROOT, 'content/samples', id, 'glossary.json'), 'utf8')).entries)) { if (!G[k]) { fresh.add(k); continue; } if (!G[k].some(o => lem(o) === lem(e))) bad.push(id + ': key ' + k + ' re-coined'); }
     }

@@ -131,16 +131,37 @@ The tellings of section B (al-Ṣaymarī, Wakīʿ, Ibn Nujaym's riddles) are clo
 The opening of the ṣulḥ in H (3:190) was not taken: one of its proofs is a line on an intimate matter.
 
 ## E. `kitab-al-buyu` and `kitab-al-kaffarat` beside the authority books
-Both are Arabic composed for this app. Their 25 lines were compared, letter for letter, with al-Hidāya (sales 3:23–70 and the openings of the other chapters), al-Ikhtiyār (sales
-2:3–28 and the openings) and the whole of al-Qudūrī. Nothing was changed in them. «Not found» means not found in these pages.
-- **Word for word:** murābaḥa (2.1) = al-Qudūrī and H 3:56; ijāra (3.1) = al-Qudūrī and H 3:230; ghaṣb (3.5) = H 4:296 after its first word; the three clauses of Qurʾān 5:89
-  (kaffārāt s4–s6), quoted in I 4:48.
-- **Nearly:** the sale is concluded by offer and acceptance (1.2: the subject is left out); the option of condition (1.3: «في البيع» is left out); tawliya (2.2: shortened);
-  «kaffāra is a name for what covers the sin» (s1) = I 4:47 without «به … ويمحى»; the fast of two months and the feeding of sixty (s8, s9) are al-Qudūrī's words in the chapter of ẓihār.
-- **The sense, other words:** sale as an exchange of property (1.1; I 3:5 has «مبادلة مال بمال»); the options of sight and of defect (1.4, 1.5); ribā (2.5; H: «هو الفضل المستحق لأحد
-  المتعاقدين في المعاوضة الخالي عن عوض شرط فيه»); the pledge (3.2; H 4:412).
-- **Not found:** waḍīʿa (2.3; I 2:28 has only «والوضيعة بنقيصة»), salam (2.4), agency (3.3), gift (3.4); «the kaffāras are five» and their list (s2, s3), the breaking of the fast (s7),
-  the shaving of the head (s10, after Qurʾān 2:196).
+Both are Arabic composed for this app. Their 25 lines were compared, letter for letter, with al-Qudūrī (whole), al-Hidāya (sales 3:23–82 with salam, and the openings of the other chapters),
+al-Ikhtiyār (sales 2:3–49, and the openings), Kanz al-daqāʾiq (al-Nasafī, d. 710; Shamela 14262, printed pages) and Tanwīr al-abṣār (al-Timurtāshī, d. 1004; inside Ibn ʿĀbidīn, al-Ḥalabī 1386/1966,
+Shamela 21613). Nothing was changed in them. A first comparison without Kanz and Tanwīr had called agency, gift and salam «not found»; they are there.
+- **Word for word:** murābaḥa (2.1) = al-Qudūrī and H 3:56; ijāra (3.1) = al-Qudūrī and H 3:230; ghaṣb (3.5) = H 4:296; the pledge (3.2) = Kanz p. 624; the gift (3.4) = Kanz p. 536;
+  salam (2.4) «بيع آجل بعاجل» = Tanwīr 5:209; Qurʾān 5:89 (kaffārāt s4–s6). The subject noun is the app's in each.
+- **Nearly:** sale (1.1; Kanz p. 406 «مبادلة المال بالمال بالتراضي»); offer and acceptance (1.2), the option of condition (1.3), tawliya (2.2): al-Qudūrī and H, shortened;
+  agency (3.3; Tanwīr 5:510 has «جائز معلوم»); «kaffāra is a name …» (s1; I 4:47); s8–s9, al-Qudūrī's words for ẓihār, to which he likens the kaffāra of the fast.
+- **A definition with two of its conditions missing:** ribā (2.5); Tanwīr 5:168–170 «فضل خال عن عوض بمعيار شرعي مشروط لأحد المتعاقدين في المعاوضة». The app's line lacks «بمعيار شرعي» and «في المعاوضة» and adds «وهو حرام».
+- **The sense only:** the options of sight and of defect (1.4, 1.5), waḍīʿa (2.3; I 2:28 «والوضيعة بنقيصة»), s7, and s10 (al-Qudūrī says it in other words; the line is built on Qurʾān 2:196).
+- **Not found:** «the kaffāras are five» and their list (s2, s3).
+
+## F. The matn of al-Mukhtār itself — rows 69–73 authored (v376-FQH, stage four), 74–75 proposed
+Measured on the finished packages: 69 `fiqh-mukhtar-al-sawm` 71 w, 2.99, L3 · 70 `fiqh-mukhtar-al-tarawih` 111 w, 3.21, L3 · 71 `fiqh-mukhtar-al-akl` 82 w, 3.92, L4 · 72 `fiqh-mukhtar-al-adhan`
+101 w, 3.16, L3 · 73 `fiqh-mukhtar-al-miyah` 149 w, 4.15, L4. The estimates below came out 0.5–1.3 too high: short verbal sentences weigh less than the words looked up alone suggest.
+After the four agreed and water (rows 69–73) came, as stage five: `fiqh-mukhtar-al-luqata` 193 w, 3.96, L4 (3:32–35, whole) · `fiqh-mukhtar-al-ariya` 100 w, 4.09, L4 (3:56–57; the definition, the words of lending and the
+giving back name a slave and are left out) · `fiqh-mukhtar-al-wadia` 196 w, 4.59, L5 (3:25–28, whole).
+The matn stands at the head of each page of Shamela 1066 and is vowelled; the commentary quotes nearly all of it again in brackets, so the same print is its own second witness. In the candidates read for this
+the two differ only in slips of vowelling («يُفسِدُهُ», «مَرَةً», «بَعْدَ الْعِشَاءَ»). The letters ف ز س م in the matn mark who differs (al-Shāfiʿī, Zufar, Abū Yūsuf, Muḥammad); they are not part of the sentence.
+«Level» is an ESTIMATE: the v358-T index on words looked up in the shelf. On three authored packages it came out 0.2–0.7 too high; the range given has that taken off.
+
+| # | passage | place | words | estimate | note |
+|---|---|---|---|---|---|
+| 69 | The opening of the fast: the kinds, and when to intend | 1:125–127, Sh. 121–123 | 71 | 3.5–4.0, L4 | gives in full the rule whose clause is missing in the e-text of al-Qudūrī; stops before the definition of the fast |
+| 70 | Tarāwīḥ; the prayer at an eclipse (two whole faṣls) | 1:68–70, Sh. 64–66 | 71 + 40 | 3.8–4.4, L4 | the voluntary prayers of Ramaḍān |
+| 71 | On eating: the four degrees | 4:172–174, Sh. 694–696 | 82 | 3.8–4.2, L4 | farḍ, rewarded, mubāḥ, ḥarām; to «لم يأثم»; the table manners after it are harder |
+| 72 | The call to prayer (whole bāb) | 1:42–44, Sh. 38–40 | 103 | 4.5–5.0, L4 or L5 | nothing left out |
+| 73 | Water for purification (whole faṣl) | 1:13–16, Sh. 9–12 | 149 | 5.0–5.5, L5 | |
+| 74 | The hired worker: shared and private | 2:53–54, Sh. 225–226 | 82 | 5.2–5.7, L5 | stops before the hired slave |
+| 75 | Muḍāraba, its opening | 3:19–20, Sh. 362–363 | 101 | 4.6–5.1, L5 | partnership (al-sharika) itself opens with a long division and is harder |
+
+al-Mukhtār has no chapter on the voluntary days of fasting; the matn says only «وما سواه نفل».
 
 ## Recommended next
 al-Ikhtiyār with its reasons: lost property (3:33–34, Sh. 376–377), the loan (3:56–57, Sh. 399–400), the deposit (3:25, Sh. 368) · short whole chapters of al-Mukhtār at Level 4 ·
