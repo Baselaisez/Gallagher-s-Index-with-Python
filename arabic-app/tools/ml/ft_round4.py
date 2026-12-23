@@ -194,6 +194,22 @@ def irab_rows(path):
     return out
 
 
+def right_roles(T):
+    """round 3's rows from the books on hadith, by a rule on the word itself: «من» with no written vowel and with words before it cannot be shown to be مَنْ, so a noun's office on it is
+    withheld (five were مِنْ), and «هو / هي» is never a verb (one was). The word stays in its row without that label; a row left with no label goes"""
+    out = []; n = 0
+    for r in T:
+        if r["source"] == "iarab-hadith":
+            W = r["words"]; ro = list(r["role"]); ca = list(r.get("case") or [None] * len(W)); d = r.get("diac") or [None] * len(W); k = n
+            for i, w in enumerate(W):
+                if (w == "من" and i and ro[i] not in (None, "particle") and not d[i]) or (w in ("هو", "هي", "وهو", "وهي", "فهو", "فهي") and ro[i] == "verb"): ro[i] = ca[i] = None; n += 1
+            if n > k:
+                r = dict(r, role=ro, **({"case": ca} if r.get("case") else {}))
+                if not any(ro) and not any(ca) and not any(x for x in d if x): continue
+        out.append(r)
+    return out, n
+
+
 def more(A):
     """digests that stay on our side (--extra-wall: the exam, the TEST rows of the later sets, the fresh chains): the bundle says how many, never which"""
     raw = pathlib.Path(A.extra_wall).read_bytes() if A.extra_wall else b""; assert len(raw) % 8 == 0
@@ -202,7 +218,7 @@ def more(A):
 
 def cmd_build(A):
     d3 = pathlib.Path(A.round3); out = pathlib.Path(A.out); (out / "work").mkdir(parents=True, exist_ok=True); man3 = json.loads((d3 / "manifest.json").read_text(encoding="utf-8")); assert not man3["tiny"]
-    T = list(R3.rows_of(d3 / "work/train.jsonl")); S = list(R3.rows_of(d3 / "work/dev.jsonl")); P = list(R3.rows_of(A.pick)); assert all(r["source"] in R3.ALLOWED for r in T)
+    T, wrong = right_roles(R3.rows_of(d3 / "work/train.jsonl")); S = list(R3.rows_of(d3 / "work/dev.jsonl")); P = list(R3.rows_of(A.pick)); assert all(r["source"] in R3.ALLOWED for r in T)
     if A.irab: T += irab_rows(A.irab)
     if A.verse: T += verse_rows(A.verse)
     raw = (d3 / "wall.bin").read_bytes(); G = {raw[i:i + 8] for i in range(0, len(raw), 8)}
@@ -227,7 +243,7 @@ def cmd_build(A):
     for f in list(R3.SCRIPTS) + ["ft_round4.py"]: (out / f).write_bytes((HERE / f).read_bytes())
     cnt = lambda R: {s: [sum(1 for r in R if r["source"] == s), sum(len(r["words"]) for r in R if r["source"] == s)] for s in sorted({r["source"] for r in R})}
     rp = pathlib.Path(A.pick + ".report.json"); man = {"made": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "kind": "round 4 (v377)" + (" TINY: a check of the notebook" if A.tiny else ""), "tiny": bool(A.tiny), "gpl_rows": 0, "test_rows": 0,
-           "train_rows_words": cnt(T + X), "selection_rows_words": cnt(S), "transfer_rows": len(B), "own_rows_dropped_for_the_held_out_books": lost, "transfer_rows_dropped": wall, "wall_digests": len(G), "extra_wall_digests": len(GX), "repeat": REPEAT, "pick": json.loads(rp.read_text(encoding="utf-8")) if rp.exists() else {}}
+           "train_rows_words": cnt(T + X), "selection_rows_words": cnt(S), "transfer_rows": len(B), "offices_withheld_by_the_rule_on_the_word": wrong, "own_rows_dropped_for_the_held_out_books": lost, "transfer_rows_dropped": wall, "wall_digests": len(G), "extra_wall_digests": len(GX), "repeat": REPEAT, "pick": json.loads(rp.read_text(encoding="utf-8")) if rp.exists() else {}}
     man["sha256"] = {str(p.relative_to(out)): R3.sha256(p) for p in sorted(out.rglob("*")) if p.is_file() and p.name != "manifest.json" and p.suffix != ".zip" and "__pycache__" not in p.parts}
     (out / "manifest.json").write_text(json.dumps(man, ensure_ascii=False, indent=1), encoding="utf-8"); z = out / "qissa_round4_v377.zip"
     with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as zz:
