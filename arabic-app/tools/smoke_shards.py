@@ -70,6 +70,15 @@ def tree_mb(pids):
     return out
 
 
+def ended(lbl, log, p, sec, mb):
+    """One line on stdout as a process ends, and whether it died before its first check because its page did not open (the only case that is started again)."""
+    rows, summ = parse(log); txt = open(log, encoding='utf8', errors='replace').read(); closed = not summ and not rows and 'page.goto: Timeout' in txt
+    bad = sum(1 for _, v, _ in rows if v == 'FAIL')
+    print('· %s %s after %.0f s: %d checks, %d FAIL%s%s' % (lbl, 'ended' if summ else 'DIED (exit %s)' % p.returncode, sec, len(rows), bad, ', peak %d MB' % mb if mb else '',
+          ' — its page did not open; it is started once more, alone' if closed and not lbl.endswith('again') else ''), flush=True)
+    return closed
+
+
 def learn(d):
     """A finished run's own seconds and peaks per block (logs/blocks.json) into the config: the order and the memory plan of the next run."""
     b = json.load(open(os.path.join(d, 'blocks.json'), encoding='utf8')); cfg = json.load(open(CFG, encoding='utf8'))
@@ -136,10 +145,10 @@ def main():
     logs = a[a.index('--logs') + 1] if '--logs' in a else tempfile.mkdtemp(prefix='smoke-shards-')
     os.makedirs(logs, exist_ok=True)
     tmproot = tempfile.mkdtemp(prefix='qs371-', dir='/tmp' if os.path.isdir('/tmp') else None)   # short: chrome refuses a long socket path
-    procs, walls, rc = [], {}, 0
+    procs, walls, rc, notes, took, together = [], {}, 0, [], {}, 0
     split = {'QISSA_SPLIT_CACHE': os.path.join(tmproot, 'split')}   # (v377-SUI) the reader is split once for all processes (tools/pubsplit.py)
     try:
-        t0 = time.time(); took, done_at, peak, now, together, seen, waited = {}, {}, {}, {}, 0, 0, 0
+        t0 = time.time(); took, done_at, peak, now, together, seen, waited = {}, {}, {}, {}, 0, 0, 0; again = []
         if '--speed-only' not in a:
             secs = cfg.get('secs') or []; todo = sorted(range(1, n + 1), key=lambda i: -(secs[i - 1] if i <= len(secs) else 0)); live = []
             while todo or live:
@@ -153,13 +162,23 @@ def main():
                     seen = time.time(); mb = tree_mb([x[4].pid for x in live]); now = {x[0]: mb.get(x[4].pid, 0) for x in live}; together = max(together, sum(now.values()))
                     for i, v in now.items(): peak[i] = max(peak.get(i, 0), v)
                 for x in [x for x in live if x[4].poll() is not None]:
-                    live.remove(x); i, log, tmp, t1, p = x; took[i] = time.time() - t1; done_at[i] = time.time() - t0
-                    procs.append(('shard %d/%d' % (i, n), log, p)); shutil.rmtree(tmp, ignore_errors=True)
+                    live.remove(x); i, log, tmp, t1, p = x; took[i] = time.time() - t1; done_at[i] = time.time() - t0; lbl = 'shard %d/%d' % (i, n)
+                    shutil.rmtree(tmp, ignore_errors=True)
+                    if ended(lbl, log, p, took[i], peak.get(i, 0)): again.append((i, log))   # nothing ran in it, nothing is lost: its place is made up for below
+                    else: procs.append((lbl, log, p))
+            for i, log in again:   # after the others, one at a time, once; the first log stays beside it as shardN.first.log
+                lbl = 'shard %d/%d' % (i, n); os.replace(log, log[:-4] + '.first.log'); tmp = os.path.join(tmproot, 'a%d' % i); os.makedirs(tmp); t1 = time.time()
+                p = run([], {'SMOKE_SHARD': '%d/%d' % (i, n), 'SMOKE_SPEED': 'skip', **split}, log, tmp)
+                while p.poll() is None: time.sleep(1); peak[i] = max(peak.get(i, 0), tree_mb([p.pid]).get(p.pid, 0))
+                took[i] = time.time() - t1; done_at[i] = time.time() - t0; ended(lbl + ' again', log, p, took[i], peak[i]); procs.append((lbl, log, p)); notes.append('%s was started twice: the first time its page did not open' % lbl)
             walls['shards'] = time.time() - t0
             json.dump({'secs': [round(took[i]) for i in sorted(took)], 'mb': [peak.get(i, 0) for i in sorted(took)], 'together': together, 'waited': round(waited)}, open(os.path.join(logs, 'blocks.json'), 'w'))
         if '--no-speed' not in a:
             t1 = time.time(); tmp = os.path.join(tmproot, 'speed'); os.makedirs(tmp)
             log = os.path.join(logs, 'speed.log'); p = run([], {'SMOKE_SPEED': 'only', **split}, log, tmp); p.wait()
+            if ended('speed pass', log, p, time.time() - t1, 0):
+                os.replace(log, log[:-4] + '.first.log'); p = run([], {'SMOKE_SPEED': 'only', **split}, log, tmp); p.wait()
+                ended('speed pass again', log, p, time.time() - t1, 0); notes.append('the speed pass was started twice: the first time its page did not open')
             procs.append(('speed pass', log, p)); walls['speed pass'] = time.time() - t1
     finally:
         shutil.rmtree(tmproot, ignore_errors=True)
@@ -192,6 +211,7 @@ def main():
         if bad: nfail += 1
         else: npass += 1
         print(line); merged.write(line + '\n')
+    for e in notes: print('NOTE', e); merged.write('NOTE ' + e + '\n')
     for e in errs: print('ERROR', e); merged.write('ERROR ' + e + '\n')
     w = ', '.join('%s %.0f s' % kv for kv in walls.items())
     if took: print('blocks (s, ended at): ' + ', '.join('%d %.0f @%.0f' % (i, took[i], done_at[i]) for i in sorted(took)))
