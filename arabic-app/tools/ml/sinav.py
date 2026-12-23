@@ -67,12 +67,38 @@ def judge(g, o, nx=None):
     return norm(g) == norm(o) or lia, (lia or ending(o) == eg) if eg else None
 
 
+def letters(g, o):
+    """→ (letters right, letters) of the gold word, in the comparison's own spelling (norm): a letter is right when its marks are the gold's; another skeleton = none right"""
+    split = lambda w: [x for x in re.findall("[^\u064b-\u0652\u0670][\u064b-\u0652\u0670]*", norm(w))]; G, O = split(g), split(o)
+    return (sum(sorted(a) == sorted(b) for a, b in zip(G, O)) if [a[0] for a in G] == [b[0] for b in O] else 0), len(G)
+
+
+NAMES = {"َ": "a", "ُ": "u", "ِ": "i", "ً": "an", "ٌ": "un", "ٍ": "in", "": "none"}
+
+
+def kind(g, o, nx=None):
+    """the KIND of a wrong word, one each: no answer · other letters · ending only (gold→answer) · inside only (a shadda / vowels) · both"""
+    if not o or not re.search("[ً-ْٰ]", o): return "no answer or no vowels"
+    G, O = norm(g), norm(o)
+    if bare(G) != bare(O): return "other letters"
+    stem = lambda w: re.sub("[ً-ِ](?=ّ?[اي]?$)", "", w); e = ending(g) != ending(o); i = stem(G) != stem(O)
+    if e and not i: return "ending only: %s for %s" % (NAMES.get(ending(o), "?"), NAMES.get(ending(g), "?"))
+    if i and re.sub("ّ", "", stem(G)) == re.sub("ّ", "", stem(O)): what = "a shadda"
+    else: what = "vowels"
+    return ("inside and ending: " if e else "inside only: ") + what
+
+
 def load(path, alt, base):
     with open(path, encoding="utf-8-sig", newline="") as f: R = [{"id": r["id"], "g": r["alan"], "w": words(r["harekeli"])} for r in csv.DictReader(f)]
     A = json.loads(pathlib.Path(alt).read_text(encoding="utf-8")) if alt else {}; ids = {str(r["id"]) for r in R}; lost = sum(len(v) for k, v in A.items() if k not in ids and not k.startswith("_")); n = 0
-    names = {}
+    names = {}; num = [(r["w"], int(k), [v] if isinstance(v, str) else list(v)) for r in R for k, v in (A.get(str(r["id"])) or {}).items() if re.fullmatch("[0-9]+", k)]
+    if num and base < 0:   # places counted from 0 or from 1? the count under which the second forms have the word's own letters
+        fit = [sum(0 <= k - b < len(W) and any(bare(x) == bare(W[k - b]) for x in v) for W, k, v in num) / len(num) for b in (0, 1)]; base = int(fit[1] > fit[0])
+        if fit[base] < .8 or fit[1 - base] >= .5: raise SystemExit("REFUSED: the alternates' places fit neither count (%.2f, %.2f); nothing was scored" % tuple(fit))
+    if all(re.search("-[FG][0-9]+$", str(r["id"])) for r in R):
+        for r in R: r["g"] = "half " + re.search("-([FG])[0-9]+$", str(r["id"])).group(1)
     for r in R:
-        r["alt"] = [[] for _ in r["w"]]; r["g"] = names.setdefault(r["g"], KNOWN.get(str(r["g"]).strip().lower(), "group %d" % (len(names) + 1)))
+        r["alt"] = [[] for _ in r["w"]]; r["g"] = names.setdefault(r["g"], r["g"] if str(r["g"]).startswith("half ") else KNOWN.get(str(r["g"]).strip().lower(), "group %d" % (len(names) + 1)))
         for k, forms in (A.get(str(r["id"])) or {}).items():
             at = [int(k) - base] if re.fullmatch("[0-9]+", k) else ([i for i, x in enumerate(r["w"]) if norm(x) == norm(k)] or [i for i, x in enumerate(r["w"]) if bare(x) == bare(k)])
             if not at or not 0 <= at[0] < len(r["w"]): lost += 1; continue
@@ -99,11 +125,14 @@ def table(R, systems, second):
             if o is None or len(o) != len(W): missing[name] = missing.get(name, 0) + 1; o = [("", False)] * len(W)
             for i, (form, sure) in enumerate(o):
                 if light_end(W[i]): continue
-                nx = W[i + 1] if i + 1 < len(W) else None; ok, e = judge(W[i], form, nx)
+                nx = W[i + 1] if i + 1 < len(W) else None; ok, e = judge(W[i], form, nx); lr, ln = letters(W[i], form)
                 for a in (r["alt"][i] if second else ()):
                     ok2, e2 = judge(a, form, nx)
                     if ok2: ok = True; e = e if e is None else True
-                c["n"] += 1; c["ok"] += ok; c["c"] += bool(sure); c["cw"] += bool(sure) and not ok
+                    lr = max(lr, letters(a, form)[0]) if letters(a, form)[1] == ln else lr
+                if ok: lr = ln
+                else: c["k|" + kind(W[i], form, nx)] += 1
+                c["n"] += 1; c["l"] += lr; c["ln"] += ln; c["ok"] += ok; c["c"] += bool(sure); c["cw"] += bool(sure) and not ok
                 if e is not None: c["en"] += 1; c["e"] += e
             cell[name, str(r["id"])] = c
     res = {}; first = next(iter(systems))
@@ -115,12 +144,14 @@ def table(R, systems, second):
             d.sort(); return [round(d[250], 2), round(d[9749], 2)]
         for name in systems:
             s = sum((cell[name, i] for i in I), collections.Counter()); p = lambda a, b: round(100.0 * s[a] / s[b], 2) if s[b] else None
-            res.setdefault(g, {})[name] = {"sentences": len(I), "words": s["n"], "word": p("ok", "n"), "word_ci": ci(name, "ok", "n"), "ending": p("e", "en"), "ending_ci": ci(name, "e", "en"), "endings": s["en"],
+            res.setdefault(g, {})[name] = {"sentences": len(I), "words": s["n"], "word": p("ok", "n"), "word_ci": ci(name, "ok", "n"), "ending": p("e", "en"), "ending_ci": ci(name, "e", "en"), "endings": s["en"], "right": {"word": [s["ok"], s["n"]], "ending": [s["e"], s["en"]], "letter": [s["l"], s["ln"]]}, "kinds": {k[2:]: v for k, v in sorted(s.items(), key=lambda t: -t[1]) if k.startswith("k|")},
                                            "certain": s["c"], "certain_wrong": s["cw"], "word_minus_first_ci": None if name == first else ci(name, "ok", "n", first)}
     for g, d in res.items():
         print("\n%s: %d sentences, %d words" % (g, d[first]["sentences"], d[first]["words"])); print("  %-12s %-24s %-24s %-14s %s" % ("", "whole word", "ending", "certain wrong", "word, difference to %s" % first))
         for name, x in d.items(): print("  %-12s %6.2f [%5.2f, %5.2f]    %6.2f [%5.2f, %5.2f]    %3d / %-6d  %s" % (name, x["word"], *x["word_ci"], x["ending"] or 0, *x["ending_ci"], x["certain_wrong"], x["certain"],
             "" if name == first else "%+.2f [%+.2f, %+.2f]" % (x["word"] - d[first]["word"], *x["word_minus_first_ci"])))
+        for name, x in d.items(): print("  %-12s %s" % (name, " · ".join("%s %d / %d (%.2f)" % (h, a, b, 100.0 * a / max(1, b)) for h, (a, b) in x["right"].items())))
+        for name, x in d.items(): print("  %-12s wrong words by kind: %s" % (name, ", ".join("%s %d" % t for t in x["kinds"].items()) or "none"))
     if missing: print("  sentences with no aligned answer (counted wrong): %s" % missing)
     print("\nAn interval here is about +-4 points: a smaller difference is no finding."); return {"totals": res, "missing": missing}
 
@@ -173,20 +204,45 @@ def cmd_models(A):
     tmp.rmdir(); (root / "final_test.json").write_text(json.dumps(dict(res, freeze=fz), indent=1)); done.write_text(stamp())
 
 
+def hybrid(page, model, how):
+    """no free number. H1: the page's «certain» words stay, every other word is the model's; H2: «certain» and «likely» stay. Certain = the page's own certain words"""
+    keep = {"H1": ("certain",), "H2": ("certain", "likely")}[how]; out = {}
+    for i, P in page.items():
+        Q = model.get(i); out[i] = [(o, t == "certain") if t in keep or Q is None or len(Q) != len(P) else (Q[k][0], False) for k, (o, t) in enumerate(P)]
+    return out
+
+
+def sheet(path, R, systems):
+    """every word with every system's answer, for the owner: holds the exam's words, so it is written beside the exam only"""
+    with open(path, "w", encoding="utf-8-sig", newline="") as f:
+        w = csv.writer(f); w.writerow(["id", "place", "gold", "second_readings"] + [x for n in systems for x in (n, n + ": strict", n + ": with second readings", n + ": certain", n + ": kind of error")])
+        for r in R:
+            for i, g in enumerate(r["w"]):
+                nx = r["w"][i + 1] if i + 1 < len(r["w"]) else None; row = [r["id"], i + 1, g, " / ".join(r["alt"][i])]
+                for n, out in systems.items():
+                    o = out.get(str(r["id"])); form, sure = o[i] if o and len(o) == len(r["w"]) else ("", False); ok = judge(g, form, nx)[0]; ok2 = ok or any(judge(a, form, nx)[0] for a in r["alt"][i])
+                    row += [form, "not counted" if light_end(g) else int(ok), "not counted" if light_end(g) else int(ok2), int(bool(sure)), "" if ok or light_end(g) else kind(g, form, nx)]
+                w.writerow(row)
+
+
 def cmd_all(A):
     log = pathlib.Path(A.log); root = pathlib.Path(A.root); h = sha(A.csv)
     if not A.go: raise SystemExit("REFUSED: --go is given only after the coordinator's word")
     if log.exists() and h in log.read_text(encoding="utf-8"): raise SystemExit("REFUSED: the log already names this exam: it is read once a release candidate")
     pages = dict(x.split("=", 1) for x in A.pages.split(",") if x); runs, q = readers_of(A.readers, A.work); root.mkdir(parents=True, exist_ok=True)
-    head = {"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "exam_sha256": h, "scorer": sha(__file__), "pages": {k: sha(v.split(":")[0]) for k, v in pages.items()}, "models": {k: sha(pathlib.Path(v) / "model.pt") for k, v in runs.items()}, "bars": q}
+    head = {"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "exam_sha256": h, "scorer": sha(__file__), "pages": {k: sha(v.split(":")[0]) for k, v in pages.items()}, "models": {k: sha(pathlib.Path(v) / "model.pt") for k, v in runs.items()}, "bars": q, "alternates_sha256": sha(A.alternates) if A.alternates else None, "command": " ".join(sys.argv)}
     with open(log, "a", encoding="utf-8") as f: f.write("START " + json.dumps(head) + "\n")
-    R = load(A.csv, A.alternates, A.alt_base); rows = root / "exam.jsonl"; sysm = {}
+    R = load(A.csv, A.alternates, A.alt_base); rows = root / "exam.jsonl"; sysm = {}; tier = {}
     rows.write_text("".join(json.dumps({"id": str(r["id"]), "genre": r["g"], "text": " ".join(r["w"]), "code": "2" * len(r["w"])}, ensure_ascii=False) + "\n" for r in R), encoding="utf-8")
     for name, pg in pages.items():
         file, _, mode = pg.partition(":"); o = root / (name + ".rows.json")
         run_quiet(["node", str(HERE.parent / "eval_locked_vowel.js"), "--file", str(rows), "--no-jumla", "--rows", str(o), "--json", str(root / (name + ".json"))], root / (name + ".log"), dict(os.environ, READER=file, QISSA_T369=mode or "on"))
-        sysm[name] = {str(r["id"]): [(w["o"], w["t"] == "certain") for w in r["w"]] for r in json.loads(o.read_text(encoding="utf-8"))}
-    sysm.update(model_forms(R, runs, A.work, A.base, root, q)); res = tables(R, sysm); (root / "totals.json").write_text(json.dumps(dict(res, head=head), indent=1))
+        tier[name] = {str(r["id"]): [(w["o"], w["t"]) for w in r["w"]] for r in json.loads(o.read_text(encoding="utf-8"))}; sysm[name] = {i: [(o_, t == "certain") for o_, t in v] for i, v in tier[name].items()}
+    M = model_forms(R, runs, A.work, A.base, root, q) if runs else {}; sysm.update(M)
+    for x in filter(None, A.hybrids.split(",")): n, v = x.split("=", 1); v, how = v.split(":"); pg, md = v.split("+"); sysm[n] = hybrid(tier[pg], M[md], how)
+    sysm = {n: sysm[n] for n in (A.score.split(",") if A.score else sysm)}   # a part of a hybrid that is not named is never scored
+    if A.sheet: sheet(A.sheet, R, sysm)
+    res = tables(R, sysm); (root / "totals.json").write_text(json.dumps(dict(res, head=head), indent=1))
     with open(log, "a", encoding="utf-8") as f: f.write("DONE " + json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "exam_sha256": h, "totals": res}) + "\n")
 
 
@@ -205,7 +261,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest="cmd", required=True)
     for n in ("models", "all"):
         p = sub.add_parser(n); p.add_argument("--csv", required=True); p.add_argument("--readers", default=""); p.add_argument("--base", default=""); p.add_argument("--work", default=""); p.add_argument("--root", required=True)
-        p.add_argument("--alternates", default=""); p.add_argument("--alt-base", type=int, default=0); p.add_argument("--force-rerun", action="store_true"); p.add_argument("--pages", default=""); p.add_argument("--log", default=""); p.add_argument("--go", action="store_true")
+        p.add_argument("--alternates", default=""); p.add_argument("--alt-base", type=int, default=-1); p.add_argument("--force-rerun", action="store_true"); p.add_argument("--pages", default=""); p.add_argument("--log", default=""); p.add_argument("--hybrids", default="", help="NAME=PAGE+READER:H1|H2,…"); p.add_argument("--score", default="", help="only these systems, the first is the baseline"); p.add_argument("--sheet", default=""); p.add_argument("--go", action="store_true")
     k = sub.add_parser("check"); k.add_argument("--rows", nargs="+", required=True); A = ap.parse_args()
     try: {"models": cmd_models, "all": cmd_all, "check": cmd_check}[A.cmd](A)
     except SystemExit: raise

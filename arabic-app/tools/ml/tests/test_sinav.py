@@ -34,6 +34,21 @@ class Exam(unittest.TestCase):
     def test_an_alternate_without_a_word_stops_it(self):
         for alt in ({"m1": {"9": ["x"]}}, {"zz": {"0": ["x"]}}):
             with self.assertRaises(SystemExit): self.totals(alt, self.off())
+    def test_the_count_of_places_is_found_by_the_letters(self):
+        for k in ("2", "3"):
+            r = self.totals({"m1": {k: ["الْمَاءُ"]}}, self.off(), -1); self.assertEqual(r["all"]["second"]["word"], 100.0)
+    def test_letters_and_kinds(self):
+        self.assertEqual(X.letters("كِتَابٌ", "كِتَابٍ"), (3, 4)); self.assertEqual(X.letters("كِتَابٌ", "كِتَابٌ"), (4, 4))
+        for g, o, k in (("كِتَابٌ", "كِتَابٍ", "ending only: in for un"), ("عَلَّمَ", "عَلَمَ", "inside only: a shadda"), ("كِتَابٌ", "كَتَابٌ", "inside only: vowels"), ("هَذَا", "هذا", "no answer or no vowels")): self.assertEqual(X.kind(g, o), k)
+        r = self.totals({}, self.off()); x = r["all"]["second"]; self.assertEqual(x["kinds"], {"ending only: u for a": 1}); self.assertEqual(x["right"]["letter"][1] - x["right"]["letter"][0], 1)
+    def test_hybrids_keep_the_pages_sure_words(self):
+        P = {"a": [("p1", "certain"), ("p2", "likely"), ("p3", "open")]}; M = {"a": [("m1", True), ("m2", True), ("m3", True)]}
+        self.assertEqual(X.hybrid(P, M, "H1")["a"], [("p1", True), ("m2", False), ("m3", False)]); self.assertEqual(X.hybrid(P, M, "H2")["a"], [("p1", True), ("p2", False), ("m3", False)])
+        self.assertEqual(X.hybrid(P, {}, "H1")["a"], [("p1", True), ("p2", False), ("p3", False)])
+    def test_the_sheet_holds_every_word_and_prints_none(self):
+        with tempfile.TemporaryDirectory() as t, contextlib.redirect_stdout(io.StringIO()) as o:
+            c, a = write(t, {"m1": {"2": ["الْمَاءُ"]}}); R = X.load(c, a, 0); X.sheet(t + "/s.csv", R, self.off()); L = pathlib.Path(t, "s.csv").read_text(encoding="utf-8-sig").splitlines()
+        self.assertEqual(len(L), 1 + sum(len(r["w"]) for r in R)); self.assertNotRegex(o.getvalue(), "[ء-ي]")
     def test_nothing_readable_is_printed(self):
         self.totals({"m1": {"2": ["الْمَاءُ"]}}, self.off()); self.assertNotRegex(self.text, "[ء-ي]|m1|m2")
     def test_an_error_prints_no_sentence(self):
