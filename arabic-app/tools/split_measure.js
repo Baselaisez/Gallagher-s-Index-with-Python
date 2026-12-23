@@ -14,7 +14,7 @@ const APP = path.join(__dirname, '..'), arg = (n, d) => { const i = process.argv
 const OUT = arg('--out', path.join(__dirname, 'code_split.json')), COV = arg('--cov', null), ONLY = arg('--only', null);
 
 async function drive(dir){
-  const { chromium } = require('playwright');
+  const { chromium } = require('playwright-core');
   let core = true;                                                        /* hold the core slice until the load phase is recorded */
   const srv = http.createServer((q, s) => { const p = decodeURIComponent(q.url.split('?')[0]), f = path.join(dir, p); if (/\/data\/g1-/.test(p)) return;   /* the grammar slice never arrives */
     const go = () => { if (!fs.existsSync(f)) { s.writeHead(404); return s.end(); } s.writeHead(200, { 'content-type': /\.js$/.test(p) ? 'text/javascript; charset=utf-8' : /\.html$/.test(p) ? 'text/html; charset=utf-8' : 'application/octet-stream' }); s.end(fs.readFileSync(f)); };
