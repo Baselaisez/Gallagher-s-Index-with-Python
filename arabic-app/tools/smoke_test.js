@@ -67,6 +67,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
   await page.addInitScript(() => (localStorage.setItem('qissa-welcomed', '1'), localStorage.setItem('qissa-atolye-seen', '1')));
   // (wave 127) a long text renders in frames; these checks read a whole text the moment it opens, so every page renders synchronously
   await page.addInitScript(() => { window.__QISSA_RENDER_SYNC = true; window.__QISSA_QUIET_OFF = true; });
+  await page.addInitScript(require('./shelf377.js').install, !!process.env.SMOKE_FRESH);   // (v377-SUI) the shelf read once for the checks that read it again and again — main page only
   await page.goto(url);
   let checkN = 0;
   // (v371-T) SMOKE_SHARD=i/n runs the i-th of n contiguous blocks of the suite — tools/smoke_shards.json names the first check of each
@@ -87,7 +88,8 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
     if (process.env.SMOKE_ONLY && !new RegExp(process.env.SMOKE_ONLY).test(name)) return;   // a named subset, for triage — the release runs everything
     if (!go371) return; SH371.ran++;
     const t0369 = Date.now();
-    try { await fn(); console.log('PASS', name); if (SH371.cfg) console.log('ORD371', checkN); if (process.env.SMOKE_TIMES) console.log('TIME', Date.now() - t0369, 'ms ·', name.slice(0, 70)); }
+    if (process.env.SMOKE_SHELF_SUM) await page.evaluate(() => { Shelf377.sums = true; Shelf377.take(); });
+    try { await fn(); console.log('PASS', name); if (process.env.SMOKE_SHELF_SUM) { const u = await page.evaluate(() => Shelf377.take()); if (u.count) console.log('SUM377', u.sum, u.count, '·', name.slice(0, 70)); } if (SH371.cfg) console.log('ORD371', checkN); if (process.env.SMOKE_TIMES) console.log('TIME', Date.now() - t0369, 'ms ·', name.slice(0, 70)); }
     catch (e) {
       console.log('FAIL', name, '—', e.message.split('\n')[0]); process.exitCode = 1; if (SH371.cfg) console.log('ORD371', checkN);
       // A check that throws part-way leaves whatever sheet it opened on screen,
@@ -24914,17 +24916,17 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       let auth = 0, named = 0, exactOther = 0, verbOther = 0; const list = [], vlist = [];
       for (const st of STORIES) for (const ch of st.chapters) for (const sn of ch.sentences || []) { const T = sn.tokens || [];
         if (!T.some(t => W.test(stripAr(String(t.s.full || '')).replace(/[^ء-ي]/g, '').replace(/^[وف](?=..)/, '')))) continue;
-        let rows; try { rows = SentenceAnalyzer.analyze(T.map(t => t.s.full).join(' ')); } catch (e) { continue; } if (!rows || rows.length !== T.length) continue;
+        let rows; try { rows = Shelf377.rows(T.map(t => t.s.full).join(' ')); } catch (e) { continue; } if (!rows || rows.length !== T.length) continue;
         rows.forEach((x, i) => { const b = stripAr(String(x.w || '')).replace(/[^ء-ي]/g, '').replace(/^[وف](?=..)/, ''); const a = S((T[i].irab || {}).ar);
           const aS = /اسم شرط/.test(a) || (W.test(b) && /شرطية/.test(a) && !/موصول|استفهام/.test(a));
-          if (!aS && !W.test(b)) return; let ln = ''; try { ln = S((Murib.line(rows, i) || {}).ar || ''); } catch (e) {}
+          if (!aS && !W.test(b)) return; let ln = ''; try { ln = S(Shelf377.line(rows, i).ar || ''); } catch (e) {}
           const eS = /^اسم شرط/.test(ln), eShort = eS && / أو /.test(ln);
           if (aS) { auth++; if (eS) named++; }
           if (eS && !eShort && !aS && /موصول|استفهام/.test(a)) { exactOther++; list.push(st.id + ':' + ch.n + ':' + sn.id + ':' + (i + 1)); }
           if (!eS) return;
-          for (let j = i + 1; j < Math.min(rows.length, i + 12); j++) { if (!String(rows[j].kind || '').startsWith('verb')) continue; let mj = ''; try { mj = S((Murib.line(rows, j) || {}).ar || ''); } catch (e) {}
+          for (let j = i + 1; j < Math.min(rows.length, i + 12); j++) { if (!String(rows[j].kind || '').startsWith('verb')) continue; let mj = ''; try { mj = S(Shelf377.line(rows, j).ar || ''); } catch (e) {}
             const vk = st.id + ':' + ch.n + ':' + sn.id + ':' + (j + 1); if (/فعل الشرط|جواب الشرط/.test(mj) && !/والجملة جواب الشرط|الفاء واقعة/.test(mj) && !/فعل الشرط|جواب الشرط|في محل جزم|مجزوم/.test(S((T[j].irab || {}).ar)) && !vlist.includes(vk)) { verbOther++; vlist.push(vk); } } }); }
-      return { c, auth, named, exactOther, list, verbOther, vlist };
+      return Shelf377.done({ c, auth, named, exactOther, list, verbOther, vlist });
     });
     const c = r.c, E = /^اسْمُ شَرْطٍ جَازِمٌ/;
     if (!/^اسْمُ شَرْطٍ جَازِمٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ/.test(c.man[0]) || / أَوْ /.test(c.man[0]) || !/مَجْزُومٌ وَعَلَامَةُ جَزْمِهِ السُّكُونُ، فِعْلُ الشَّرْطِ/.test(c.man[1]) || !/^فِعْلٌ مُضَارِعٌ مَبْنِيٌّ لِلْمَجْهُولِ، مَجْزُومٌ وَعَلَامَةُ جَزْمِهِ حَذْفُ حَرْفِ الْعِلَّةِ، جَوَابُ الشَّرْطِ/.test(c.man[3])) throw new Error('مَنْ يَعْمَلْ: ' + J(c.man));

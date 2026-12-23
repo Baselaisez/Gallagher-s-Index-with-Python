@@ -19,7 +19,7 @@ import hashlib, json, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE)
 MAP = os.path.join(HERE, 'smoke_touch', 'map.json'); SUITE = 'tools/smoke_test.js'; CFG = 'tools/smoke_shards.json'
 LOCKED = ('v369-vowel', 'v371-R roles', 'v372-H roles')
-ALL = ('prototype/reader.html', 'tools/smoke_shards.py', CFG, 'tools/smoke_touch/touch.js', 'tools/smoke_touch/sitecustomize.py')
+ALL = ('prototype/reader.html', 'tools/shelf377.js', 'tools/smoke_shards.py', CFG, 'tools/smoke_touch/touch.js', 'tools/smoke_touch/sitecustomize.py')
 H = lambda t: hashlib.sha256(t.encode()).hexdigest()[:12]
 
 
