@@ -53963,7 +53963,7 @@ function startHarakat(){
   runQuiz({ illa: true,   /* (v346) the feedback shows the asked word's reason chain */
    
     title: ui().harakat, ask: ui().chooseForm, items, restart: startHarakat,
-    area: "vocab", lvl: it => (it.entry && it.entry.level) || 3,
+    area: "nahw", lvl: Pick376.at(3),   /* (v380-ID) an ending is naḥw, and as hard as its own text; it counted as vocabulary, always at level 3 */
     question: it => `<div class="game-q" lang="ar">${senWithSlot(it.sen, it.ti, () => "«ـــــ»")}</div>`,
     options: it => {
       // Definite (ال-prefixed) nouns never take tanwin — keep distractors
@@ -53978,14 +53978,17 @@ function startHarakat(){
   });
 }
 
+// (v380-ID) the notes' classic mistakes, each with its note (`st`: Pick376 reads the level there) and the science of the note's group
+const Spot380 = {
+  items(){ const out = []; Object.entries(GRAMMAR).forEach(([id, g]) => (g.mistakes || []).forEach(m => out.push({ wrong: m.wrong, right: m.right, why: m.why, noteId: id, title: g.title, st: g }))); return out; },
+  area(it){ const G = RuleDay344.AREA_GROUPS; return ["sarf", "nahw"].find(a => G[a].includes(it.st.group)) || "balagha"; },   // prosody's own games count there too
+};
 function startSpot(){
-  const items = [];
-  Object.entries(GRAMMAR).forEach(([id, g]) => (g.mistakes || []).forEach(m =>
-    items.push({wrong: m.wrong, right: m.right, why: m.why, noteId: id, title: g.title})));
+  const items = Pick376.round(Spot380.items(), 8);   /* (v380-ID) near the learner's level: most of the notes stand above level 3 */
   if (!items.length) { openGames(); return; }
   runQuiz({
-    title: ui().spot, ask: ui().whichCorrect, items: shuffle(items).slice(0, 8), restart: startSpot,
-    area: "vocab", lvl: it => (it.entry && it.entry.level) || 3,
+    title: ui().spot, ask: ui().whichCorrect, items, restart: startSpot,
+    area: Spot380.area, lvl: Pick376.at(3),
     question: () => "",
     options: it => shuffle([{ html: it.right, ok: true, ar: true },
                             { html: it.wrong, ok: false, ar: true }]),
@@ -54001,10 +54004,8 @@ function startSpot(){
 // explanation and Elo area; the clock, not the item count, ends the round.
 function hizliItems(){
   const out = [];
-  shuffle(harakatItems(14).slice()).slice(0, 14).forEach(it => out.push({ k: "harakat", it }));
-  const spot = [];
-  Object.entries(GRAMMAR).forEach(([id, g]) => (g.mistakes || []).forEach(m => spot.push({ wrong: m.wrong, right: m.right, why: m.why, noteId: id, title: g.title })));
-  shuffle(spot).slice(0, 8).forEach(it => out.push({ k: "spot", it }));
+  Pick376.round(harakatItems(14), 14).forEach(it => out.push({ k: "harakat", it }));   /* (v380-ID) both near the learner's level, as in their own games */
+  Pick376.round(Spot380.items(), 8).forEach(it => out.push({ k: "spot", it }));
   const pool = ibaraItems(24);
   if (pool.length >= 4) shuffle(pool).slice(0, 8).forEach(it => out.push({ k: "ibara", it, pool }));
   return shuffle(out);
@@ -54014,8 +54015,8 @@ function startHizli(){
   if (items.length < 6) { openGames(); return; }
   runQuiz({
     title: ui().hizliGame, ask: ui().hizliAsk, items, restart: startHizli, deadline: Date.now() + 60000,
-    area: x => x.k === "ibara" ? "nahw" : "vocab",
-    lvl: x => x.k === "ibara" ? Math.min(5, 2 + x.it.pairs.length) : 3,
+    area: x => x.k === "spot" ? Spot380.area(x.it) : "nahw",
+    lvl: x => x.k === "ibara" ? Math.min(5, 2 + x.it.pairs.length) : Pick376.lvl(x.it) || 3,
     itemKey: x => x.k === "ibara" ? "ibara#" + x.it.sen.id : null,
     question: x => x.k === "harakat" ? `<div class="game-q" lang="ar">${senWithSlot(x.it.sen, x.it.ti, () => "«ـــــ»")}</div>`
       : x.k === "ibara" ? `<div class="game-q"><div class="ib-src ar" lang="ar">${x.it.ar}</div></div>` : "",

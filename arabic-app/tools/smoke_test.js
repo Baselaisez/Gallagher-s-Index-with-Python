@@ -28061,6 +28061,20 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (!r.n || r.n !== r.m || r.bad || r.on > r.off * 1.15) throw new Error(JSON.stringify(r)); console.log('      v378-FIX: ' + r.n + ' keys, 0 differ; ' + r.on.toFixed(0) + ' ms against ' + r.off.toFixed(0) + ' ms');
   });
   // <<< v378-FIX-B
+  // >>> v380-ID — the app's advice rests on the right evidence; a finished story read without its vowels
+  // every state key these checks touch is put back; the page's own functions are used as they stand
+  const ID380 = fn => page.evaluate(`(async () => { const keep = {}; for (let i = 0; i < localStorage.length; i++) keep[localStorage.key(i)] = localStorage.getItem(localStorage.key(i));
+      const s = {}; for (const k of ['elo', 'eloHist', 'eloItems', 'progress', 'deck', 'myLevel', 'uiLang', 'lastRead', 'mode', 'layer', 'today', 'xp']) if (k in state) s[k] = JSON.parse(JSON.stringify(state[k] === undefined ? null : state[k]));
+      try { return await (${fn})(); } finally { Object.assign(state, s); localStorage.clear(); for (const k in keep) localStorage.setItem(k, keep[k]); closeSheet(); renderLibrary(); } })()`);
+  const same380 = (got, want, what) => { if (JSON.stringify(got) !== JSON.stringify(want)) throw new Error(what + ': ' + JSON.stringify(got) + ' instead of ' + JSON.stringify(want)); };
+  await check('v380-ID — the two iʿrāb games and their share of the quick tour: an ending is naḥw at its own text\'s level, a mistake counts for its note\'s science at the note\'s level; in 40 rounds of «find the mistake» for level 2 fewer than one in ten stands above level 3', async () => {
+    const r = await ID380(() => { const o = {}, R = runQuiz, caps = []; state.myLevel = 2; runQuiz = c => { caps.push(c); };
+      try { startHarakat(); const h = caps.pop(); o.end = [h.area, h.items.length > 3 && h.items.every(it => h.lvl(it) === Pick376.story(it.sen).level)];
+        let n = 0, hi = 0; for (let i = 0; i < 40; i++) { startSpot(); const c = caps.pop(); c.items.forEach(it => { n++; if (c.lvl(it) > 3) hi++; }); if (!i) o.spot = c.items.every(it => c.lvl(it) === GRAMMAR[it.noteId].level && c.area(it) === (/^(sarf|emsile)$/.test(GRAMMAR[it.noteId].group) ? 'sarf' : /^(nahw|awamil)$/.test(GRAMMAR[it.noteId].group) ? 'nahw' : 'balagha')); }
+        o.n = n; o.hi = hi; startHizli(); const z = caps.pop(); o.tour = z.items.every(x => x.k === 'spot' ? z.area(x) === Spot380.area(x.it) && z.lvl(x) === x.it.st.level : z.area(x) === 'nahw'); } finally { runQuiz = R; } return o; });
+    same380([r.end, r.spot, r.tour, r.n], [['nahw', true], true, true, 320], 'science and level'); if (r.hi * 10 >= r.n) throw new Error('above level 3: ' + r.hi + ' of ' + r.n); console.log('      v380-ID: above level 3: ' + r.hi + ' of ' + r.n);
+  });
+  // <<< v380-ID
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
   });
