@@ -25,6 +25,7 @@ B="${1:?usage: deploy_upload.sh BUNDLE_DIR}"; B="$(cd "$B" && pwd)"
 trim() { printf '%s' "$1" | tr -d '\r\n' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//'; }
 DEPLOY_HOST="$(trim "$DEPLOY_HOST")"; DEPLOY_USER="$(trim "$DEPLOY_USER")"; DEPLOY_PATH="$(trim "$DEPLOY_PATH")"; DEPLOY_PORT="$(trim "${DEPLOY_PORT:-}")"
 DEPLOY_HOST="${DEPLOY_HOST#ftp://}"; DEPLOY_HOST="${DEPLOY_HOST#ftps://}"; DEPLOY_HOST="${DEPLOY_HOST#sftp://}"; DEPLOY_HOST="${DEPLOY_HOST%/}"
+STORED="${DEPLOY_STORED:-1}"   # (v375-WEB) 1: offer the host the Brotli 11 form (it goes up only when the probe comes back right); 0: never — the plain form, no probe
 PROTO="${DEPLOY_PROTOCOL:-sftp}"; SWITCH="${DEPLOY_SWITCH:-ordered}"; KEEP="${DEPLOY_KEEP:-3}"
 case "$PROTO" in sftp) PORT="${DEPLOY_PORT:-22}";; ftps) PORT="${DEPLOY_PORT:-21}";; *) echo "DEPLOY_PROTOCOL must be sftp or ftps"; exit 2;; esac
 [ "$SWITCH" = ordered ] || [ "$SWITCH" = symlink ] || { echo "DEPLOY_SWITCH must be ordered or symlink"; exit 2; }
@@ -79,6 +80,7 @@ SITE="${DEPLOY_SITE_URL:-https://${DEPLOY_USER##*@}}"   # where a browser finds 
 FORM=plain; WHY=""
 probe() {   # PATH_ON_HOST_OF_THE_SITE: sets WHY when in doubt
   local at="$1" d="probe375-$(od -An -N6 -tx1 /dev/urandom | tr -d ' \n')" c x p n ty bad=""
+  [ "$STORED" = 1 ] || { WHY="the stored form is switched off (DEPLOY_STORED)"; return 1; }
   [ -d "$B.b/data" ] || { WHY="this bundle has no stored form beside it"; return 1; }
   [ -n "$SITE" ] || { WHY="the site's address is not known (DEPLOY_SITE_URL), so nothing can be fetched back"; return 1; }
   c="$(cd "$B.b" && ls app-*.b.js | head -1)"; x="$(cd "$B.b" && ls data/s*.b.bin data/p*.b.bin 2>/dev/null | head -1)"; [ -n "$c" ] && [ -n "$x" ] || { WHY="the stored form is not complete"; return 1; }
