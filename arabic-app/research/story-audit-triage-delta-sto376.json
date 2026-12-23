@@ -1,7 +1,7 @@
 {
  "tag": "sto376",
  "wave": "v376-STO",
- "note": "The twenty-four received stories of stage one: every contradiction tools/grammar_audit.js listed on the new packages (18), judged by the line: E = the engine is wrong by the books (15), C = both readings are allowed (3), A = the author's (0). The run also listed 21 lines of OLDER stories where رَبُّكَ came out with tanwīn: caused by this wave's lemma «رَبْك» (mathal-gharthan), cured by keeping the book's «ال» in the lemma. Still open for the engine: «ربك» typed WITHOUT vowels is now read as the verb رَبَكَ. Stage two (the 24 beginners' retellings): 10 more records, all E. They come from the same audit run on these 48 packages alone (it gave the first 18 again, one for one); the run over the whole shelf after stage two is the merged gate's.",
+ "note": "The twenty-four received stories of stage one: every contradiction tools/grammar_audit.js listed on the new packages (18), judged by the line: E = the engine is wrong by the books (15), C = both readings are allowed (3), A = the author's (0). The run also listed 21 lines of OLDER stories where رَبُّكَ came out with tanwīn: caused by this wave's lemma «رَبْك» (mathal-gharthan), cured by keeping the book's «ال» in the lemma. Still open for the engine: «ربك» typed WITHOUT vowels is now read as the verb رَبَكَ. Stage two (the 24 beginners' retellings): 10 more records, all E. They come from the same audit run on these 48 packages alone (it gave the first 18 again, one for one); the run over the whole shelf after stage two is the merged gate's. The second serial (rihla-01…10): 7 records from the same audit run on these ten packages, 6 E and 1 C.",
  "records": [
   {
    "engine": "jumla",
@@ -282,6 +282,76 @@
    "word": "تَحْتَ",
    "verdict": "E",
    "why": "«الْمَالُ تَحْتَ السَّحَابَةِ» is a mubtadaʾ with its khabar inside what was said."
+  },
+  {
+   "engine": "jumla",
+   "key": "rihla-04-al-sahn:1:s5:5",
+   "pkg": "rihla-04-al-sahn",
+   "ch": "1",
+   "sen": "s5",
+   "word": "اجْمَعْ",
+   "verdict": "E",
+   "why": "What stands after «قَالَ رَجُلٌ:» is what was said; a command cannot describe «رَجُلٌ», nor be the predicate of a doer."
+  },
+  {
+   "engine": "case",
+   "key": "rihla-03-al-ghanam:1:s7:8",
+   "pkg": "rihla-03-al-ghanam",
+   "ch": "1",
+   "sen": "s7",
+   "word": "دِمْيَاطَ",
+   "verdict": "E",
+   "why": "«دِمْيَاط» is a city's name, a diptote: fatḥa for kasra. A kasra without tanwīn is right under no reading."
+  },
+  {
+   "engine": "case",
+   "key": "rihla-06-al-dalil:1:s9:2",
+   "pkg": "rihla-06-al-dalil",
+   "ch": "1",
+   "sen": "s9",
+   "word": "خَبَرٌ",
+   "verdict": "E",
+   "why": "What follows is a verb («سَمِعَهُ», its naʿt), so «خَبَرٌ» is not annexed and keeps its tanwīn."
+  },
+  {
+   "engine": "case",
+   "key": "rihla-09-rajul-min-sabta:1:s9:2",
+   "pkg": "rihla-09-rajul-min-sabta",
+   "ch": "1",
+   "sen": "s9",
+   "word": "تُونِسَ",
+   "verdict": "E",
+   "why": "«تُونِس» is a city's name, a diptote: fatḥa for kasra. A kasra without tanwīn is right under no reading."
+  },
+  {
+   "engine": "taalluq",
+   "key": "rihla-02-al-salam:1:s9:5",
+   "pkg": "rihla-02-al-salam",
+   "ch": "1",
+   "sen": "s9",
+   "word": "مَعَ",
+   "verdict": "E",
+   "why": "«مَعَ صَاحِبٍ» hangs on the verb «دَخَلَ»; «الْمَدِينَة» is a solid noun and governs nothing."
+  },
+  {
+   "engine": "taalluq",
+   "key": "rihla-07-al-jalid:1:s5:5",
+   "pkg": "rihla-07-al-jalid",
+   "ch": "1",
+   "sen": "s5",
+   "word": "عِنْدَ",
+   "verdict": "C",
+   "why": "«عِنْدَ النَّارِ» may hang on «غَسَلَ» (he washed beside the fire: the book's «بمقربة من النار») or on «حَارٍّ»; ours follows the book."
+  },
+  {
+   "engine": "taalluq",
+   "key": "rihla-08-al-safina:1:s4:4",
+   "pkg": "rihla-08-al-safina",
+   "ch": "1",
+   "sen": "s4",
+   "word": "مَعَ",
+   "verdict": "E",
+   "why": "«مَعَ أَوْلَادِهِ» hangs on «يَسْكُنُ»; «الْمَلَّاح» is the name of a trade and stands far from it."
   }
  ]
 }
