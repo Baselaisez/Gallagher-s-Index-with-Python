@@ -59272,7 +59272,7 @@ const Analyze373 = { off: false, noLam: false, noBab: false, noYa: false, noName
    · sitta — «أبوك / أخوه»: the wāw is the rafʿ of the six names («ترفع بالواو نحو جاء أبو زيد», 417), not a verb with an object.
    · tanwin — «بنى بيتا / ما هذا بشرا»: inside its clause, with no two people before it, the alif is what the tanwīn of naṣb leaves at a stop («رأيت زيدا», 9595), not the pronoun of two.
    · wahda — «واجتهد وحدك» (6301): after its clause has begun, «وحد» with a pronoun is the ḥāl «alone», not «he made one».
-   · rawi — «أخبرني عبد الله / حدثني معاذ»: the object is the pronoun on the verb, so the doer stands after it («ضربك زيد», Kāfiya 95); a noun in naṣb would show its alif.
+   · rawi — «أخبرني عبد الله / حدثني معاذ»: the object is the pronoun on the verb, so the doer must stand after it («أو اتصل مفعوله وهو غير متصل به وجب تأخيره», Kāfiya 134; al-Jāmī: «ضربك زيد»); a noun in naṣb would show its alif.
    · fard — «فردا أذهب» (6235): after the ḥāl that opens the clause comes its verb. */
 class KalimaQaida374 { constructor(o){ Object.assign(this, { on: true, n: 0 }, o); } }
 class Kalima374 {
@@ -59293,7 +59293,7 @@ class Kalima374 {
     new KalimaQaida374({ id: "abawa", src: "shudhur:987", at(x){ return x.bare && x.verb && /^[أا](?:ب|خ)وا(?:ه|ها|ك|هم)$/.test(x.b) ? { k: "dualAb" } : null; } }),
     new KalimaQaida374({ id: "sitta", src: "ibn_aqil:417", at(x){ return x.bare && x.verb && /^[وف]?[أا](?:ب|خ)و(?:ه|ها|ك|هم|كم|نا)$/.test(x.b) ? { k: "ab" } : null; } }),
     new KalimaQaida374({ id: "tanwin", src: "ibn_aqil:9595", at(x){ return x.bare && x.verb && !x.first && !x.enc && /^(?!هات|[عم]نا$)[^وفيآ].*[^اوي]ا$/.test(x.b) && x.nounA === "noun" && x.cell && x.cell[0] !== "mudari" && !x.two && !(x.halP && /^[^ا]ا[^اوي][^اوي]ا$/.test(x.b)) && !/^(?:يا|لم|لن|لا|ما|ان|أن|قد|إذا|اذا|الذين|ثم|و|حتى|حتي|في|من|إلى|الى|على|عن)$/.test(x.p1) ? { k: "nounA" } : null; } }),
-    new KalimaQaida374({ id: "rawi", src: "kafiya:95", at(x){ return x.bare && x.noun && !x.enc && !x.particle && /^[وف]?(?:حدث|أخبر|اخبر|أنبأ|انبا)ت?(?:ني|ه|ها|هم)$/.test(x.p1) && (x.b === "عبد" ? /^ال/.test(x.n1) : /[^اوةءىي]$/.test(x.b) && !/^(?:ال|لل)/.test(x.b) && (x.last || /^(?:بن|ابن|عن|قال)$/.test(x.n1))) ? { k: "name" } : null; } }),
+    new KalimaQaida374({ id: "rawi", src: "kafiya:134", at(x){ return x.bare && x.noun && !x.enc && !x.particle && /^[وف]?(?:حدث|أخبر|اخبر|أنبأ|انبا)ت?(?:ني|ه|ها|هم)$/.test(x.p1) && (x.b === "عبد" ? /^ال/.test(x.n1) : /[^اوةءىي]$/.test(x.b) && !/^(?:ال|لل)/.test(x.b) && (x.last || /^(?:بن|ابن|عن|قال)$/.test(x.n1))) ? { k: "name" } : null; } }),
     new KalimaQaida374({ id: "wahda", src: "ibn_aqil:6301", at(x){ return x.bare && !x.first && (x.verb || x.noun) && /^وحد(?:ه|ها|هم|هما|ك|كم|كما|ي|نا)$/.test(x.b) && !/^(?:قد|لقد|لم|لن|لا|ما|الذي|من|ثم|ان|أن|نسيج|جحيش|عيير)$/.test(x.p1) ? { k: "wahda" } : null; } }),
     new KalimaQaida374({ id: "hal", src: "ibn_aqil:6235", at(x){ return x.bare && x.verb && x.first && x.b === "فردا" && !x.last ? { k: "nounA" } : null; } }),
     new KalimaQaida374({ id: "bihasb", src: "ibn_aqil:1901", at(x){ return x.bare && x.verb && x.first && /^بحسب(?:ك|كم|كما|كن|ه|هم|ها|ي|نا)$/.test(x.b) ? { k: "nounB" } : null; } }),
@@ -59497,7 +59497,7 @@ class Nahw374 {
         if (v !== p && !(v.act ? p.v === "nasb" : p.v === "raf")) return null; return v.act || v !== p ? { k: "maful2", o: [R.indexOf(v)] } : null; } }),
     new NahwQaida374({ id: "maful-sarih", cite: "شأن الفعل المتعدي أن ينصب مفعوله إن لم ينب عن فاعله نحو تدبرت الكتب", src: "ibn_aqil:5306",
       en: "The first definite noun in naṣb after a transitive verb that has not taken its object is its object.", tr: "Mef‘ûlünü almamış müteaddî fiilden sonraki ilk ma‘rife mansûb isim onun mef‘ûlün bihidir.",
-      at(R, i){ const r = R[i]; if (!r.noun || r.v !== "nasb" || r.fused || r.jarr || r.act || !(r.al || r.enc) || !/^اسم، منصوب/.test(r.L) || /مفعول|حال|تمييز|نعت|بدل|خبر|مطلق|ظرف|معطوف|توكيد|مستثني|منادي|اسم ان/.test(r.L)) return null;
+      at(R, i){ const r = R[i]; if (!r.noun || r.guess || r.v !== "nasb" || r.fused || r.jarr || r.act || !(r.al || r.enc) || !/^اسم، منصوب/.test(r.L) || /مفعول|حال|تمييز|نعت|بدل|خبر|مطلق|ظرف|معطوف|توكيد|مستثني|منادي|اسم ان/.test(r.L)) return null;
         const c = r.b.replace(/^ال/, ""); if (/^(كل|جميع|نفس|عين|غير|وحد|يوم|ليل|ليله|عام|سنه|شهر|ساعه|حين|وقت|زمان|صباح|مساء|غداه|عشيه|امام|خلف|فوق|تحت|عند|بين|حول|قبل|بعد|وراء|نحو|مثل)(ه|ها|هم|ك|نا)?$/.test(c) || Nahw374.joined(r)) return null;
         for (let j = i - 1; j >= 0 && j >= i - 5; j--) { const x = R[j]; if (x.stop) return null; if (x.verb) return x.act && x.tr && !x.enc && !/ناقص/.test(x.L) ? { k: "maful", o: [j] } : null;
           if (x.noun ? !(x.v === "raf" && /فاعل/.test(x.L) || x.v === "jarr" || x.fused) : !x.pron && !/حرف جر/.test(x.L)) return null; }
@@ -59610,7 +59610,7 @@ class Nahw374 {
   ];
   /* the facts of a word: the cheap ones at once, the ones that ask the lexicon or another line only when a rule reads them */
   static row(rows, i, line){ const N = Nahw342Engine, r = rows[i], w = N.nf(r), H = Roles345.H, f = x => this.f(H(x)), isN = N.isNoun(r), isV = N.isVerb(r), mk = /[ً-ِْ]/.test(w);
-    const b = this.f(w.replace(/[^ء-ي]/g, "")).replace(/ة/g, "ه"), o = { w, b, noun: isN, verb: isV, jarr: !!r.afterJarr, enc: this.encOf(r, b), al: /^[وفبك]?ال/.test(b) || /^[وف]?لل/.test(b), pron: (r.kind || "") === "particle" && Roles345.JPRON.test(b), stop: /[.:!؟؛،]\s*$/.test(String(r.w || "") + String(r.punct || "")) };
+    const b = this.f(w.replace(/[^ء-ي]/g, "")).replace(/ة/g, "ه"), o = { w, b, noun: isN, verb: isV, jarr: !!r.afterJarr, enc: this.encOf(r, b), al: /^[وفبك]?ال/.test(b) || /^[وف]?لل/.test(b), pron: (r.kind || "") === "particle" && Roles345.JPRON.test(b), stop: /[.:!؟؛،]\s*$/.test(String(r.w || "") + String(r.punct || "")), guess: typeof Nahw369 !== "undefined" && Nahw369.eng.has(rows) };   // guess: the endings are the vowelling engine's own, not written ones
     const lz = (k, fn) => Object.defineProperty(o, k, { configurable: true, enumerable: true, get(){ let v; try { v = fn(); } catch (e) { v = k === "L" || k === "act" || k === "root" ? "" : k === "v" ? null : false; } Object.defineProperty(o, k, { value: v, enumerable: true }); return v; } });
     const lemma = () => String(r.lemma || "").split(/[(\s]/)[0], hz = isN && /^(?:أَ?[^أإآا]|ا[^لأإآا])/.test(w);
     lz("L", () => { const b0 = this._busy; this._busy = true; try { return f((line(i) || {}).ar); } finally { this._busy = b0; } });

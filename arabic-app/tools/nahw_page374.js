@@ -13,8 +13,8 @@ const RUN = `((PROBES, step) => { const A = SentenceAnalyzer.analyze, list = PRO
     const rows = A.call(SentenceAnalyzer, x), at = []; Nahw374.off = true; const R = Nahw374.facts(rows, j => Murib.line(rows, j)).map(r => Object.assign({}, r)); Nahw374.off = false;
     R.forEach((r, i) => { const a = Nahw374.decide(R, i); if (a) { hits[a.rule] = (hits[a.rule] || 0) + 1; at.push([i, a]); } });
     if (at.length || K.length || id === 'probe' || silent++ < 60) out.push({ id, rows: R.map(lean), at, words: K }); }
-  const cite = {}; for (const q of Nahw374.RULES) cite[q.id] = [q.cite, q.src];
-  return { cite, sentences: list.length, hits, words, err: Nahw374.err || Kalima374.err || '', out }; })`;
+  const cite = {}; for (const q of Nahw374.RULES) cite[q.id] = [q.cite, q.src]; const src = {}; for (const q of Kalima374.RULES) src[q.id] = q.src;
+  return { cite, src, sentences: list.length, hits, words, err: Nahw374.err || Kalima374.err || '', out }; })`;
 module.exports = { RUN, PROBES };
 if (require.main === module) (async () => {
   const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH }); const p = await b.newPage();

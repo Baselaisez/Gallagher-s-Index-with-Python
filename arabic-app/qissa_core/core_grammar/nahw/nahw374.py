@@ -42,6 +42,7 @@ class Word:
     al: bool = False
     pron: bool = False       # a jarr letter with its pronoun
     stop: bool = False       # a stop is written after it
+    guess: bool = False      # the sentence's endings are the vowelling engine's own, not written ones
     v: Optional[str] = None  # raf | nasb | jarr
     act: str = ""            # act | pass: the participle it is (a verb: act)
     hamza: bool = False      # the question's hamza before a participle
@@ -642,7 +643,7 @@ class MafulSarih(Qaida):
 
     def at(self, s, i):
         r = s[i]
-        if (not r.noun or r.v != "nasb" or r.fused or r.jarr or r.act or not (r.al or r.enc) or not r.L.startswith("اسم، منصوب")
+        if (not r.noun or r.guess or r.v != "nasb" or r.fused or r.jarr or r.act or not (r.al or r.enc) or not r.L.startswith("اسم، منصوب")
                 or re.search("مفعول|حال|تمييز|نعت|بدل|خبر|مطلق|ظرف|معطوف|توكيد|مستثني|منادي|اسم ان", r.L)):
             return None
         if self.NOT.match(re.sub("^ال", "", r.b)) or r.joined:

@@ -143,8 +143,8 @@ class Tanwin(KalimaQaida):
 
 
 class Rawi(KalimaQaida):
-    """«أخبرني عبد الله / حدثني معاذ»: the object is the pronoun on the verb, so the doer stands after it («ضربك زيد», Kāfiya 95); a noun in naṣb would show its alif."""
-    id, src = "rawi", "kafiya:95"
+    """«أخبرني عبد الله / حدثني معاذ»: the object is the pronoun on the verb, so the doer must stand after it («أو اتصل مفعوله وهو غير متصل به وجب تأخيره», Kāfiya 134; al-Jāmī: «ضربك زيد»); a noun in naṣb would show its alif."""
+    id, src = "rawi", "kafiya:134"
 
     def at(self, x):
         if not (x.bare and x.noun and not x.enc and not x.particle and re.match("^[وف]?(?:حدث|أخبر|اخبر|أنبأ|انبا)ت?(?:ني|ه|ها|هم)$", x.p1)):

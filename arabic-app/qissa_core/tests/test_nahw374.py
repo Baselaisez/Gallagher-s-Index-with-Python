@@ -85,6 +85,29 @@ class Nahw374Test(unittest.TestCase):
             text = (SRC / BOOKS[book]).read_text(encoding="utf-8").split("\n")
             self.assertIn(plain(cite), plain(text[int(line) - 1]), rid)
 
+    def test_the_word_rules_lines(self):
+        words = {"niswa": "نون تسمى نون الوقاية", "jaani": "نون تسمى نون الوقاية", "wiqaya": "نون تسمى نون الوقاية", "fala": "فعلان فعلى", "kam": "كم عبدا ملكت", "alam": "زيدا ضربت غلامه",
+                 "adad": "عندي عشرون درهما", "abawa": "وابواه فاعل", "sitta": "جاء أبو زيد", "tanwin": "رأيت زيدا", "rawi": "اتصل مفعوله وهو غير متصل به", "wahda": "واجتهد وحدك",
+                 "hal": "فردا أذهب", "fard": "فردا أذهب", "bihasb": "بحسبك درهم", "man": "من أبوك"}
+        rules = {q.id: q.src for q in Kalima374().rules}
+        self.assertEqual(self.d["src"], rules)
+        self.assertEqual(set(words), set(rules))
+        for rid, src in rules.items():
+            book, line = src.split(":")
+            text = (SRC / BOOKS[book]).read_text(encoding="utf-8").split("\n")
+            self.assertIn(plain(words[rid]), plain(text[int(line) - 1]), rid)
+
+    def test_a_guessed_ending_is_no_evidence(self):
+        e = Nahw374()
+        n = 0
+        for s in self.d["out"]:
+            for i, a in s["at"]:
+                if a["rule"] == "maful-sarih":
+                    n += 1
+                    got = [x["rule"] for j, x in e.read([Word.of({**w, "guess": True}) for w in s["rows"]]) if j == i]
+                    self.assertNotIn("maful-sarih", got)
+        self.assertGreater(n, 0)
+
     def test_the_books_examples(self):
         e = Nahw374()
         by = {" ".join(w["w"] for w in s["rows"]): s for s in self.d["out"] if s["id"] == "probe"}
