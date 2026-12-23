@@ -1,4 +1,4 @@
-# Muwajjahāt / Müveccehât Machine (v1.9)
+# Muwajjahāt / Müveccehât Machine (v2.0)
 
 Complete Post-Classical Islamic Modal Logic & Kalām Workbench built cover-to-cover from **6 Classical Masterworks**, bridged with **Modern Symbolic Modal & Temporal Logic ($\Box / \Diamond / \mathbf{G} / \mathbf{F}$)** — and packaged as a **Downloadable 43,200-Verdict (3-School × 14,400-Mood) Portable & Offline Machine**:
 
@@ -8,6 +8,24 @@ Complete Post-Classical Islamic Modal Logic & Kalām Workbench built cover-to-co
 4. ***Matn Tahdhīb al-Manṭiq wa-l-Kalām*** (متن تهذيب المنطق والكلام — Saʿd al-Dīn al-Taftāzānī, 128 pages)
 5. ***Mantık Risâleleri*** (*Suğrâ, Kübrâ, Dürre, Velediyye, Gurre, Mîzânü'l-Ezhân* — Seyyid Şerîf Cürcânî & Mehmed Hâlis Efendi, 348 pages)
 6. ***al-Ṣaḥāʾif al-Ilāhiyya*** (الصحائف الإلهية — Shams al-Dīn al-Samarqandī, 520 pages)
+
+### v2.0'da Yeni / New in v2.0
+
+- **Her büyüklükte geçerli ispat** (Kıyâs Kurucu ve Müstakil Denetim sekmeleri, `prove`): Önceki sürümler küçük durumları tarar, karşı örnek bulamazsa “doğrulandı” derdi. Artık her netîcenin, âlem, vakit ve ferd sayısına bağlı olmayan bir ispatı veya bir karşı örneği var; kararsız kalan yok. / Earlier versions searched small situations and said “confirmed” when they found no counterexample. Now every conclusion has either a proof that does not depend on the number of worlds, times or individuals, or a counterexample. None is left undecided.
+- **Okunabilir burhân-ı hulf**: Kıyâs Kurucu, netîcenin altında ispatı numaralı satırlarla, Türkçe ve İngilizce gösterir. / The Qiyās Builder tab writes the proof out in numbered lines, in Turkish and English.
+- **Başka bir ispatlayıcıya sorma / Asking another prover**: `prove ... --smt2 dosya.smt2`, soruyu Z3 ve cvc5'in okuduğu dilde yazar (`unsat` = geçerli). / Writes the question in the language Z3 and cvc5 read (`unsat` means valid).
+
+| Sütun / Column | Müntic / Productive | İspatlanan / Proved | Çürütülen / Refuted | Öncülleri çelişen / Premises clash |
+|---|---|---|---|---|
+| Şemsiyye / Gelenbevî | 2.944 | 2.912 | 0 | 32 |
+| Kudemâ | 2.894 | 2.862 | 4 | 28 |
+| Fârâbî | 3.244 | 1.907 | 1.305 | 32 |
+
+Varsayılan sütunda netîceler, meşrûtanın iki okuyuşunda da (“vasıf sürdükçe” ve “vasıf şartıyla”) ispatlanır; 39 aksin hepsi de ispatlıdır. / In the default column the conclusions are proved on both readings of the mashrūṭa, and all 39 conversions are proved too.
+
+**Düzeltilen hatâ / Corrected mistake.** v1.9'da denetleyicinin görüşü, varsayılan sütunun 146 darbında çıkan netîceler arasında en az bir yanlış netîce de sayıyordu (84'ünde “daha kuvvetlisi de çıkar”, 62'sinde “makine akîm diyor, fakat netîce çıkar” derken); sebebi yalnız iki âlem ve iki vakte bakmasıydı. Aynı sebeple Ders Yolu, iki hâssanın mûcebesinin aksini hiç sormuyordu. Şimdi kitaplardaki aks, yani *hîniyye-i lâ-dâime*, çıkabilecek en kuvvetli mûcebe netîce olarak ispatlanıyor. Makinenin kendi netîceleri ve yayımlanan sayılar değişmedi. / On 146 moods of the default column the checker's opinion in v1.9 listed at least one conclusion that does not follow (on 84 as “something stronger also follows”, on 62 where the machine says sterile), because it looked at only two worlds and two times. For the same reason the study path never asked for the converse of the two affirmative khāṣṣas. The converse given in the books, *ḥīniyya lā dāʾima*, is now proved to be the strongest affirmative one. The machine's own conclusions and the published counts did not change.
+
+**İspatın sınırı / What a proof does not show.** İspatlar, kaziyyelere verdiğimiz mânâlara dayanır. Bu mânâların *Tahrîr* veya *Gelenbevî*'deki mânâ olduğunu göstermez; bunu metinleri okuyan biri kontrol etmelidir. / The proofs rest on the meanings we gave the propositions. They do not show that *Taḥrīr* or Gelenbevî meant the same; a reader of the texts has to check that.
 
 ### v1.9'da Yeni / New in v1.9
 
@@ -44,6 +62,7 @@ Complete Post-Classical Islamic Modal Logic & Kalām Workbench built cover-to-co
 .\.venv\Scripts\python.exe -m muwajjahat_machine ask "İki şey birbirinin sebebi olabilir mi?"
 .\.venv\Scripts\python.exe -m muwajjahat_machine study
 .\.venv\Scripts\python.exe -m muwajjahat_machine verify
+.\.venv\Scripts\python.exe -m muwajjahat_machine prove 3 A urfiyya_amma I waqtiyya
 .\.venv\Scripts\python.exe -m muwajjahat_machine witnesses
 .\.venv\Scripts\python.exe -m muwajjahat_machine shamela "الواحد لا يصدر عنه إلا الواحد" --scope kalam
 .\.venv\Scripts\python.exe -m muwajjahat_machine index-books
@@ -55,7 +74,7 @@ Complete Post-Classical Islamic Modal Logic & Kalām Workbench built cover-to-co
   - **Yazma / Gece Teması (`📜 Yazma` / `🌙 Gece`)**: `localStorage` ile kalıcı Osmanlı yazma-kağıdı açık okuma teması (çevrimdışı HTML sürümde de `#theme-btn` ile aktif).
   - **Sekmeler Arası Derin Bağlantılar (`Aç →`)**: 15×15 Muhtelitât ısı haritası, Tahlîl-i Kıyâs, Kıyâs-ı Muzmar ve Kelâm Tenkid laboratuvarından tek tıkla Kıyâs Kurucu & Akademik Rapor (`.html`) sekmesine aktarım.
   - **Sistem Özeti (`GET /api/system/overview`) & Külliyât Bölüm 8**: 7 Zabt ağacı, 8 Vahdet örneği, Lawāḥiq/Kemâl-i Şartiyyât ve ML Kānûn özeti Markdown Külliyât'a eklendi.
-  - **Çevrimdışı HTML Paritesi**: `Muwajjahat_Offline_Machine_v1.9.html` içinde canlı 3-daire **Venn SVG (`#oq-venn`)**, **Çevrimdışı Tahlîl-i Kıyâs (`#ot-btn`)** ve **Yazma/Gece tema anahtarı (`#theme-btn`)**.
+  - **Çevrimdışı HTML Paritesi**: `Muwajjahat_Offline_Machine_v2.0.html` içinde canlı 3-daire **Venn SVG (`#oq-venn`)**, **Çevrimdışı Tahlîl-i Kıyâs (`#ot-btn`)** ve **Yazma/Gece tema anahtarı (`#theme-btn`)**.
 - **Lawāḥiq al-Qiyās ([lawahiq.py](src/muwajjahat_machine/lawahiq.py))**:
   - `MudmarEnthymemeEngine` (*Kıyâs-ı Muzmar*): Tek verilen öncül ve hedeflenen netîceden eksik/gizli öncülü (*mukaddime-i matviyye*) Şekl 1–4 × 15 cihet arasında en zayıf yeterli güçle bulur ve SVG şema çizer.
   - `TamthilUsuliEngine` (*Kıyâs-ı Temsîlî & 5 Kavâdih*): *Asl, Fer‘, İllet, Hüküm* üzerinden Şekl-1 ircâsı ve *Nakz, Fark, Adem-i Te'sîr, Kalb, Mu‘âraza* itiraz denetimi.
@@ -81,9 +100,9 @@ Complete Post-Classical Islamic Modal Logic & Kalām Workbench built cover-to-co
   - `TahlilEngine`: Hedef netîceden (*Matlûb*) Şekl 1–4 arası en zayıf yeterli öncül çiftlerini (*Ecved-i Delîl*) tersine sentezleme.
   - `SyllogismDiagramEngine`: 3 daireli, 8 oktantlı etkileşimli Venn/Euler SVG görselleştiricisi.
 - **Downloadable Standalone Machine ([packager.py](src/muwajjahat_machine/packager.py))**:
-  - `Muwajjahat-Machine-v1.9-Portable.zip` (self-contained source + cached ML/14,400-summary data + `Baslat_Mantik_Makinesi.bat` / `start_machine.sh` / `build_exe.bat`)
-  - `Muwajjahat_Offline_Machine_v1.9.html` (zero-install offline HTML app embedding **all 43,200 verdicts across 3 schools + interactive 15×15 heatmap + live 3-circle Venn SVG + Offline Tahlîl-i Kıyâs + Dark/Yazma theme**, 60 immediate inferences + live SVG Square of Opposition, 8 Vahdet presets, 7 Zabt trees, 50 cases, 14 fallacies, 37 glossary terms & Semerkandî Dawr checker)
-  - `Muwajjahat_Kulliyati_v1.9.md` (full bilingual Markdown compendium with Section 8: Zabt, Vahdet, Lawāḥiq & ML Kānûn)
+  - `Muwajjahat-Machine-v2.0-Portable.zip` (self-contained source + cached ML/14,400-summary data + `Baslat_Mantik_Makinesi.bat` / `start_machine.sh` / `build_exe.bat`)
+  - `Muwajjahat_Offline_Machine_v2.0.html` (zero-install offline HTML app embedding **all 43,200 verdicts across 3 schools + interactive 15×15 heatmap + live 3-circle Venn SVG + Offline Tahlîl-i Kıyâs + Dark/Yazma theme**, 60 immediate inferences + live SVG Square of Opposition, 8 Vahdet presets, 7 Zabt trees, 50 cases, 14 fallacies, 37 glossary terms & Semerkandî Dawr checker)
+  - `Muwajjahat_Kulliyati_v2.0.md` (full bilingual Markdown compendium with Section 8: Zabt, Vahdet, Lawāḥiq & ML Kānûn)
 - **Semerkandî (*es-Sahâifü'l-İlâhiyye*) & Cürcânî/Mîzânü'l-Ezhân Engine ([sahaif_and_risaleler.py](src/muwajjahat_machine/sahaif_and_risaleler.py))**: `DawrTasalsulEngine`, `SahaifOntologyEngine`, `CurcaniMunazaraAndNisabEngine` + **50 Case Studies**.
 - **Turkish-First (`🇹🇷 Türkçe` Default) & English (`🇬🇧 English`) Interface** + Arabic Script across **19 Web Tabs**.
 - **Zabt Vecihleri (Hasr-ı Aklî) Motoru ([zabt.py](src/muwajjahat_machine/zabt.py))**: 7 kanonik ikili bölünme (*tardîd*) ağacı (*15 Müveccehât*, *6 Yakîniyyât*, *4 Eşkâl*, *5 Külliyât*, *8 Delâlet*, *5 Şartıyyât*, *5 Sınâ‘ât*), İnteraktif Sınıflandırma Sihirbazı, 15 Müveccehât çakışmasız 4-koordinat matrisi ve Şekl 1–4 için canlı 16-Darb eleme tablosu.

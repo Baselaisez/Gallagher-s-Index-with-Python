@@ -9,7 +9,7 @@ from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel, Field
 
 from .. import meaning_search, shamela_live, study
-from ..independent_audit import SCHOOL_READING, audit_moods, check_mood, get_checker, load_audit
+from ..independent_audit import SCHOOL_READING, audit_moods, check_mood, get_checker, load_audit, prove_mood
 from ..modalities import ALL_CORE_MODALITY_IDS
 from ..syllogism import LogicSchool
 from ..umur_amme import STATUS_NOTE, get_question, list_questions
@@ -114,7 +114,7 @@ def audit_summary() -> dict[str, Any]:
             "refuted_conversions": [{k: r[k] for k in ("form", "modality", "claimed", "valid")} for r in s["conversion"]["unsound"]],
             "refuted_contrapositions": len(s["contraposition_unsound"]),
             "contrapositions_sound_if_subject_exists": sum(r["sound_if_subject_exists"] for r in s["contraposition_unsound"]),
-            "per_figure": s["per_figure"],
+            "per_figure": s["per_figure"], "every_size": s["every_size"],
         }
     return {"frames": rep["frames"], "wasf_reading": rep["wasf_reading"], "schools": schools,
             "lattice": rep["lattice"], "contradiction_errors": len(rep["contradiction"])}
@@ -161,4 +161,5 @@ class MoodRequest(BaseModel):
 def audit_mood(req: MoodRequest) -> dict[str, Any]:
     if req.minor_modality not in ALL_CORE_MODALITY_IDS or req.major_modality not in ALL_CORE_MODALITY_IDS:
         raise HTTPException(status_code=400, detail="Unknown modality id")
-    return check_mood(_school(req.school), req.figure, req.minor_form, req.minor_modality, req.major_form, req.major_modality)
+    mood = (_school(req.school), req.figure, req.minor_form, req.minor_modality, req.major_form, req.major_modality)
+    return {**check_mood(*mood), "written": prove_mood(*mood)}

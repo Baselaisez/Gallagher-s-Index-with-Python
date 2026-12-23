@@ -94,7 +94,7 @@ def search(query: str, scope: str = "mantiq", limit: int = 8, transport: Transpo
     args = {"keywords": phrases, "difficulty": "medium", **{k: s[k] for k in ("category_ids", "book_queries") if k in s}}
     try:
         _, sid = transport({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {
-            "protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "muwajjahat-machine", "version": "1.9"}}}, None)
+            "protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "muwajjahat-machine", "version": "2.0"}}}, None)
         transport({"jsonrpc": "2.0", "method": "notifications/initialized"}, sid)
         reply, _ = transport({"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "shamela_find", "arguments": args}}, sid)
         result = (reply or {})["result"]

@@ -41,7 +41,8 @@ from .exporter import (
 )
 from . import meaning_search, study
 from .immediate import ImmediateInferenceEngine
-from .independent_audit import load_audit, save_audit
+from .independent_audit import SCHOOL_READING, load_audit, prove_mood, save_audit
+from .universal_proof import smtlib
 from .kalam_critique import CASE_CATEGORIES, CLASSICAL_CASES, DeepMuwajjahatCritic
 from .lawahiq import (
     ENTHYMEME_PRESETS,
@@ -421,14 +422,43 @@ def _cmd_verify(args: argparse.Namespace, console: Console) -> int:
         save_audit()
     rep = load_audit()
     tr = args.lang == "tr"
-    head = (("Mezheb", "Müntic", "Doğrulanan", "Çürütülen", "Öncülleri çelişen", "Daha kuvvetlisi mümkin") if tr else
-            ("School", "Productive", "Confirmed", "Refuted", "Premises clash", "Stronger possible"))
+    head = (("Mezheb", "Müntic", "İspatlanan", "Çürütülen", "Öncülleri çelişen", "Daha kuvvetlisi mümkin") if tr else
+            ("School", "Productive", "Proved", "Refuted", "Premises clash", "Stronger possible"))
     table = Table(title="Müstakil denetim / Independent check")
     for h in head:
         table.add_column(h)
     for name, s in rep["schools"].items():
         table.add_row(name, *(str(x) for x in (s["productive"], s["sound"], s["unsound_count"], len(s["clashing_premises"]), len(s["weaker_than_possible"]))))
     console.print(table)
+    return 0
+
+
+def _cmd_prove(args: argparse.Namespace, console: Console) -> int:
+    lang, tr = args.lang, args.lang == "tr"
+    conclusion = (args.conclusion[0].upper(), args.conclusion[1]) if args.conclusion else None
+    if conclusion and (conclusion[0] not in "AEIO" or conclusion[1] not in MODALITIES):
+        console.print("[red]" + ("Netîceyi 'I mutlaqa_amma' gibi yazın." if tr else "Write the conclusion like 'I mutlaqa_amma'.") + "[/]")
+        return 2
+    res = prove_mood(args.school, args.figure, args.minor_form, args.minor_modality, args.major_form, args.major_modality,
+                     conclusion=conclusion, wasf=args.wasf)
+    if args.smt2:
+        if res["conclusion"] is None:
+            console.print("[yellow]" + ("Yazılacak bir netîce yok." if tr else "There is no conclusion to write.") + "[/]")
+            return 1
+        text = smtlib([tuple(x) for x in res["premises"]], ("S", "P", *res["conclusion"]), reading=SCHOOL_READING[res["school"]], wasf=args.wasf)
+        Path(args.smt2).write_text(text, encoding="utf-8")
+        console.print(f"→ {args.smt2}")
+    shown = " ".join(res["conclusion"]) if res["conclusion"] else ""
+    if res["proof"] is None:
+        console.print("[yellow]" + (("İspatlanamaz; bir karşı örneği vardır" if tr else "Not provable; it has a counterexample") if shown
+                                    else ("Bu öncüllerden bir netîce çıkmaz" if tr else "Nothing follows from these premises")) + (f": {shown}" if shown else "") + "[/]")
+        return 1
+    console.print(f"[bold cyan]{'İspatlandı' if tr else 'Proved'}: {shown}[/]")
+    for i, lines in enumerate(res["proof"]["cases"], 1):
+        if len(res["proof"]["cases"]) > 1:
+            console.print(f"[bold]{f'{i}. kısım' if tr else f'Part {i}'}[/]")
+        for line in lines:
+            console.print(f"{'   ' * line['depth']}{line['n']:>3}. {line['text'][lang]} [dim]({line['why'][lang]})[/]", highlight=False)
     return 0
 
 
@@ -862,6 +892,17 @@ def build_parser() -> argparse.ArgumentParser:
     p_ver.add_argument("--save", action="store_true", help="Denetimi yeniden çalıştır ve data/independent_audit.json dosyasını yenile")
     p_ver.add_argument("--lang", default="tr", choices=["tr", "en"])
 
+    p_prv = sub.add_parser("prove", help="Bir darbın netîcesini her büyüklükteki model için ispatla (burhân-ı hulf)")
+    p_prv.add_argument("figure", type=int, choices=[1, 2, 3, 4])
+    for premise in ("minor", "major"):
+        p_prv.add_argument(f"{premise}_form", choices=list("AEIO"))
+        p_prv.add_argument(f"{premise}_modality", choices=ALL_CORE_MODALITY_IDS)
+    p_prv.add_argument("--conclusion", nargs=2, metavar=("FORM", "MODALITY"), help="Verilmezse makinenin netîcesi")
+    p_prv.add_argument("--school", default=LogicSchool.SHAMSIYYA_GELENBEVI.value, choices=[s.value for s in LogicSchool])
+    p_prv.add_argument("--wasf", default="ma_dama", choices=["ma_dama", "bi_shart"], help="Meşrûta: vasıf sürdükçe / vasıf şartıyla")
+    p_prv.add_argument("--smt2", default="", help="Aynı soruyu Z3 veya cvc5 için bu dosyaya yaz (unsat = geçerli)")
+    p_prv.add_argument("--lang", default="tr", choices=["tr", "en"])
+
     p_wit = sub.add_parser("witnesses", help="İhtilâflı kâideler: kim ne demiş (İbn Arafe), makine ne veriyor, hangi okuyuşta geçerli")
     p_wit.add_argument("--lang", default="tr", choices=["tr", "en"])
 
@@ -913,6 +954,8 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_ask(args, console)
     if args.command == "study":
         return _cmd_study(args, console)
+    if args.command == "prove":
+        return _cmd_prove(args, console)
     if args.command == "verify":
         return _cmd_verify(args, console)
     if args.command == "index-books":

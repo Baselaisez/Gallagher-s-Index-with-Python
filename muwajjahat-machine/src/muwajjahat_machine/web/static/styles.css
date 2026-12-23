@@ -205,6 +205,11 @@ input:focus, select:focus { outline: none; border-color: var(--accent); }
 .proof-table th, .proof-table td { border: 1px solid var(--border); padding: 7px 9px; text-align: left; }
 .proof-table th { background: var(--surface-2); color: var(--accent); }
 
+.proof-steps { margin-top: 8px; }
+.proof-steps > summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+.proof-steps ol { margin: 8px 0; padding-left: 2.4em; line-height: 1.6; }
+.proof-steps li.in-case { margin-left: calc(var(--depth) * 1.2em); }
+.proof-steps li.closes { font-weight: 600; }
 .citation-box {
   border-left: 3px solid var(--accent);
   background: var(--surface-2);

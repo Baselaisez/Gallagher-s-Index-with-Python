@@ -88,7 +88,7 @@ else:
 app = FastAPI(
     title="Muwajjahāt / Müveccehât Machine",
     description="Post-Classical Islamic Modal Logic, Lawāḥiq, Hypotheticals, Treatise Auditor, ML Kānūn & Live Studio",
-    version="1.9.0",
+    version="2.0.0",
 )
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 app.include_router(discussion_router)
@@ -1618,7 +1618,7 @@ def system_overview() -> dict:
     from ..vahdet_and_tahlil import VAHDET_PRESETS
 
     return {
-        "version": "1.9.0",
+        "version": "2.0.0",
         "books": 6,
         "modalities": len(ALL_CORE_MODALITY_IDS),
         "verdicts_total": 14400 * 3,

@@ -16,6 +16,7 @@ from typing import Any
 from .corpus import SOURCE_STATUS
 from .immediate import ImmediateInferenceEngine
 from .independent_audit import check_mood, get_checker, restriction_propositions, to_prop
+from .universal_proof import EverySize
 from .independent_check import COMPOUNDS, SIMPLES
 from .modalities import ALL_CORE_MODALITY_IDS, get_modality
 from .propositions import Form, Proposition
@@ -132,7 +133,7 @@ def _make(skill: str, prompt: dict[str, str], options: list[Option], why: dict[s
 
 
 def _q_simple(rng: random.Random) -> dict[str, Any] | None:
-    chk, a = get_checker(), rng.choice(CORE_SIMPLE)
+    chk, a = EverySize(), rng.choice(CORE_SIMPLE)
 
     def entails(x: str, y: str) -> bool:  # the checker, not the lattice: the lattice omits some true entailments
         return chk.valid([("S", "P", "A", x)], ("S", "P", "A", y))
@@ -165,7 +166,7 @@ def _q_contradiction(rng: random.Random) -> dict[str, Any] | None:
     m, form = rng.choice(CORE_SIMPLE), rng.choice("AEIO")
     res = ImmediateInferenceEngine().contradict(Proposition.make("S", "P", Form(form), m))
     c = to_prop(res.contradictory)
-    if not get_checker().contradictory(("S", "P", form, m), c):
+    if not EverySize().contradictory(("S", "P", form, m), c):
         return None
     contrary = {"O": "E", "I": "A", "A": "I", "E": "O"}[c[2]]
     swap = {"mutlaqa_amma": "hiniyya_mutlaqa", "mumkina_amma": "hiniyya_mumkina", "hiniyya_mutlaqa": "mutlaqa_amma", "hiniyya_mumkina": "mumkina_amma",
@@ -180,7 +181,7 @@ NONE_LABEL = {"tr": "Aksetmez", "en": "It does not convert", "ar": "لا تنع�
 
 
 def _q_conversion(rng: random.Random) -> dict[str, Any] | None:
-    chk = get_checker()
+    chk = EverySize()
     m, form = rng.choice(ALL_CORE_MODALITY_IDS), rng.choice("AAEEEIO")
     src = ("S", "P", form, m)
     res = ImmediateInferenceEngine().convert_simple(Proposition.make("S", "P", Form(form), m))
@@ -239,14 +240,14 @@ def _q_conditions(rng: random.Random) -> dict[str, Any] | None:
 
 
 def _q_mixed(skill: str, figures: tuple[int, ...], rng: random.Random) -> dict[str, Any] | None:
-    chk, fig = get_checker(), rng.choice(figures)
+    chk, fig = EverySize(), rng.choice(figures)
     f1, f2 = rng.choice([(a, b) for a in "AEIO" for b in "AEIO" if _mood(fig, a, "daruriyya_mutlaqa", b, "daruriyya_mutlaqa").is_productive])
     m1, m2 = rng.choice(ALL_CORE_MODALITY_IDS), rng.choice(ALL_CORE_MODALITY_IDS)
     res = _mood(fig, f1, m1, f2, m2)
     second = check_mood(SCHOOL, fig, f1, m1, f2, m2)
     if second["verdict"] != "agree" or (not res.is_productive and rng.random() < 0.5):
         return None
-    prem = chk.mood(fig, f1, m1, f2, m2)
+    prem = get_checker().mood(fig, f1, m1, f2, m2)
     a, b = TERM_ORDER[fig]
     given = [_prop_text(*a, f1, m1), _prop_text(*b, f2, m2)]
     none = {"tr": "Netîce vermez", "en": "Nothing follows", "ar": "عقيم"}

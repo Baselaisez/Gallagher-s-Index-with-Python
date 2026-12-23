@@ -1,6 +1,6 @@
 # Kaynaklar / Resources
 
-What was looked at while building v1.9, what each thing is good for here, and what nobody seems to have built yet. Checked on 23 December 2026.
+What was looked at while building v1.9 and v2.0, what each thing is good for here, and what nobody seems to have built yet. Checked on 23 December 2026.
 
 **How far each item was checked.** *Used* means the program uses it and it was opened. *Seen in search* means only a search result was read, not the page or the article itself; check it before relying on the description.
 
@@ -40,7 +40,7 @@ All *seen in search*.
 
 The searches turned up none of these. That is not proof that none exists.
 
-1. **A machine-checked version of the later modal syllogistic.** Only the non-modal syllogistic of Aristotle was found. This program's independent checker tests the rules on small models; it finds counterexamples but does not give a proof for models of every size.
+1. **A machine-checked version of the later modal syllogistic.** Only the non-modal syllogistic of Aristotle was found. Since v2.0 this program proves or refutes each of its rules for models of every size with its own short prover (`universal_proof.py`), and Z3 gave the same answers. What is still missing is a proof inside Isabelle or Lean, whose small trusted core would also check the prover itself.
 2. **A formal version of Avicenna's or the kalām proofs from the texts themselves.** Only reconstructions on paper were found.
 3. **A program for *munāẓara* that keeps the traditional roles and moves.**
 4. **An open, searchable text of *Taḥrīr* with printed page numbers.**
@@ -48,7 +48,7 @@ The searches turned up none of these. That is not proof that none exists.
 ## Sıradaki işler / What to do next
 
 1. Compare the default column with the *Shamsiyya* and *Taḥrīr* themselves. This needs a person with the books, or a scan placed in `sources/` and indexed with `index-books`.
-2. Prove the default column's rules in Isabelle or Lean, starting from the definitions in `independent_check.py`.
+2. Restate the definitions and the default column's rules in Isabelle or Lean. `prove --smt2` already writes each question in a form other provers read.
 3. Decide the four descriptional modes in the Fārābī column. That needs a text saying how the description is read when the subject is only possible.
 4. Replace the word-overlap search with a Classical Arabic model, as an optional download, and measure it on a fixed list of questions first.
 

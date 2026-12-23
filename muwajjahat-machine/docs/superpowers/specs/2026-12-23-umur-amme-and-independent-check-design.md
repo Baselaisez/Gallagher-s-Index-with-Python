@@ -38,3 +38,22 @@
 - `witnesses.py`: each disputed rule as a list of positions (holder, stated result, test cases, quotation). Which column agrees and on which of the four readings the position is valid are both computed. Nothing about validity is typed in by hand.
 - **When a rule is changed.** Only where the machine contradicted itself, or where the checker refuted a rule on both readings of the mashrūṭa. Where a column merely differs from what Ibn ʿArafa reports, the page says so and the rule stays.
 - `shamela_live.py`: runs only on request, sends only Arabic phrases, builds page addresses itself from the two numbers in the reply, and stores nothing. "Books of kalām" is a fixed list of titles, because a search of the whole creed category is dominated by works written against kalām.
+
+## Added in v2.0: proofs for models of every size
+
+**Why.** The audit searched frames of up to three worlds or three times. No counterexample there is not yet a proof, and the 2x2 frame used for the second opinion let through a few false "stronger" conclusions.
+
+| Approach | For | Against |
+|---|---|---|
+| **A small prover of our own (chosen)** | No new dependency, works offline, always ends, and its proofs can be shown to a student line by line | We have to show that it is right |
+| Z3 or cvc5 inside the program | Well tested | A 30 MB dependency; its proofs cannot be read by a student |
+| Isabelle or Lean | Strongest guarantee | Needs a large separate installation; the results could not be recomputed inside the program |
+
+**Why it always ends.** In every proposition the quantifiers run individual, time, world, and a "some time" never stands under "every". So only finitely many new times and worlds can be named. The search then closes, which is a proof, or stays open, which is a finite countermodel. The module's docstring gives the argument.
+
+**Why we trust it.**
+- The definitions are written a second time, as formulas, and compared with the finite search on every one-premise inference among all 21 modalities, on all four readings.
+- `replay` checks each finished proof line by line without using the search.
+- Z3 was asked about every conclusion of all three columns on both readings of the mashrūṭa, through the exported SMT-LIB text (12,384 different questions), and gave the same answer each time. An earlier random comparison used formulas written separately for Z3.
+
+`independent_check.py` stays: it supplies the countermodels shown on the page and is the second party in the comparison.

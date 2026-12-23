@@ -23,6 +23,7 @@ from .independent_audit import get_checker, to_prop
 from .independent_check import READINGS, WASF_READINGS
 from .propositions import Form, Proposition
 from .syllogism import Figure, LogicSchool, QiyasEngine, Syllogism
+from .universal_proof import EverySize
 
 DEFAULT_RULE_QUOTES_PATH = DEFAULT_DATA_DIR / "rule_quotes.json"
 
@@ -179,7 +180,7 @@ def machine_result(school: str, case: Case) -> tuple[str, str] | None:
 
 def _holds(case: Case, reading: str, wasf: str) -> bool:
     """Is the reported result right on this reading? For "does not convert": is there truly no converse?"""
-    chk, prem, result = get_checker(2, 2, reading, wasf), _premises(case), case[1]
+    chk, prem, result = EverySize(reading, wasf), _premises(case), case[1]
     s, p = ("P", "S") if len(prem) == 1 else ("S", "P")
     if result is None or result == "any":
         # A conversion keeps the quality, so an affirmative with a true negative consequence still "does not convert".

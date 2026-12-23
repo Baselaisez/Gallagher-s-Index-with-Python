@@ -2,7 +2,7 @@ import random
 
 import pytest
 
-from muwajjahat_machine.independent_audit import get_checker
+from muwajjahat_machine.independent_audit import DEFAULT_FRAMES, get_checker
 from muwajjahat_machine.study import (
     GENERATORS, LESSONS, MASTERED, MISTAKES, _generate, grade, mastery, next_question, next_skill, path, public_question,
 )
@@ -36,9 +36,16 @@ def _source(q):
     return out
 
 
+class AllFrames:
+    """Right only if no frame says otherwise. One 2x2 frame alone lets through a few false conclusions."""
+
+    def __getattr__(self, name):
+        return lambda *a: all(getattr(get_checker(w, t), name)(*a) for w, t in DEFAULT_FRAMES)
+
+
 @pytest.mark.parametrize("skill", ["simple", "contradiction", "conversion", "mixed1", "mixed2", "mixed34"])
 def test_exactly_one_option_is_right_for_the_independent_checker(skill):
-    chk = get_checker()
+    chk = AllFrames()
     for seed in SEEDS:
         q = _generate(skill, seed)
         src = _source(q)

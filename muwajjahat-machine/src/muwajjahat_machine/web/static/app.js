@@ -11,7 +11,7 @@ let UI_LANG = 'tr';
 
 const I18N = {
   en: {
-    app_title: 'Muwajjahāt / Müveccehât Machine v1.9',
+    app_title: 'Muwajjahāt / Müveccehât Machine v2.0',
     app_sub: '6 Masterworks · General Questions · Ctrl+K Search · Yazma/Gece Theme · Lawāḥiq · Treatise · Hypotheticals · ML Kānūn · 43,200 Offline',
     mz_title: 'Kıyâs-ı Muzmar (Enthymeme / Missing Premise Solver)',
     tr_title: 'Multi-Premise Treatise & Kalām Discourse Auditor',
@@ -103,7 +103,7 @@ const I18N = {
     mun_out_title: 'Disputation Transcript & Source Excerpts',
   },
   tr: {
-    app_title: 'Müveccehât ve Kıyâs Makinesi v1.9',
+    app_title: 'Müveccehât ve Kıyâs Makinesi v2.0',
     app_sub: '6 Kaynak · Umûr-ı Âmme · Ctrl+K Arama · Yazma/Gece · Muzmar / Temsîl / Hasriyye · Risâle · Şartiyyât · Kānûn-ı ML · 43.200 Çevrimdışı',
     mz_title: 'Kıyâs-ı Muzmar (Gizli Öncül Bulucu / Enthymeme Solver)',
     tr_title: 'Çok-Öncüllü Risâle & Kelâm Argümanı Denetleyicisi',
@@ -2966,6 +2966,19 @@ const UNLISTED_REASONS = {
   same_designated_time: ['Netîce, iki öncüldeki belirli vakit aynı ise çıkar.', 'It follows only if both premises mean the same designated time.'],
 };
 
+function proofHtml(w, names = {}) {
+  if (!w || !w.proof) return '';
+  const goal = claimText(w.conclusion), cases = w.proof.cases;
+  const said = (t) => tx(t).replace(/“([SMP])”/g, (_, k) => `“${esc(names[k] || k)}”`);
+  const title = w.source === 'strongest' ? L2(`${goal} netîcesinin ispatı`, `Proof that ${goal} follows`) : L2('Netîcenin ispatı', 'Proof of the conclusion');
+  return `<details class="proof-steps"><summary>${title}</summary>
+    <p class="muted">${L2('Netîcenin yanlış olduğu farz edilir ve bir çelişkiye varılır (burhân-ı hulf). d, herhangi bir ferddir. w0 bu âlem, t0 öncüldeki belirli vakittir; w1, t1 gibi adlar ispat sırasında verilir. Âlem ve vakit sayısı hiçbir yerde sınırlanmaz.',
+      'The conclusion is supposed false and a contradiction is reached. d is any individual. w0 is this world and t0 the designated time; names such as w1 and t1 are given during the proof. Nowhere is the number of worlds or times limited.')}</p>
+    ${cases.map((lines, i) => `${cases.length > 1 ? `<div><strong>${L2(`${i + 1}. kısım`, `Part ${i + 1}`)}</strong></div>` : ''}
+      <ol>${lines.map(l => `<li value="${l.n}" class="${l.depth ? 'in-case' : ''}${l.end ? ' closes' : ''}" style="--depth:${l.depth}">${said(l.text)} <span class="muted">(${tx(l.why)})</span></li>`).join('')}</ol>`).join('')}
+  </details>`;
+}
+
 let SECOND_OPINION_RUN = 0;
 async function showSecondOpinion() {
   const run = ++SECOND_OPINION_RUN, payload = getCurrentBuilderPayload();
@@ -2980,7 +2993,7 @@ async function showSecondOpinion() {
   const best = r.strongest_conclusions.map(claimText).join(' · ');
   const texts = {
     agree: d.machine_conclusion
-      ? L2('Denetleyici bu netîceye karşı bir örnek bulamadı.', 'The checker found no counterexample to this conclusion.')
+      ? L2('Netîce ispatlandı: âlem, vakit ve ferd sayısı ne olursa olsun, öncüller doğruysa o da doğrudur.', 'The conclusion is proved: however many worlds, times and individuals there are, it is true whenever the premises are.')
       : L2('Denetleyici de bu öncüllerden bir netîce çıkmadığını buluyor.', 'The checker also finds that nothing follows from these premises.'),
     refuted: L2('Denetleyici bu netîceyi çürütüyor: aşağıdaki durumda öncüller doğru, netîce yanlıştır.', 'The checker refutes this conclusion: in the situation below the premises are true and the conclusion is false.'),
     premises_clash: L2('Bu iki öncül birlikte doğru olamaz; onlardan her şey çıkar. Netîce bu yüzden bir şey göstermez.', 'These premises cannot both be true, so anything follows from them. The conclusion therefore shows nothing.'),
@@ -2993,6 +3006,7 @@ async function showSecondOpinion() {
     <div style="margin-top:4px;">${texts[d.verdict]}</div>
     ${stronger ? `<div style="margin-top:4px;">${L2('Daha kuvvetlisi de çıkar', 'Something stronger also follows')}: ${best}</div>` : ''}
     ${r.countermodel ? countermodelHtml(r.countermodel) : ''}
+    ${d.verdict === 'premises_clash' ? '' : proofHtml(d.written, { S: payload.subject, M: payload.middle, P: payload.predicate })}
     ${r.countermodel && `${payload.minor_modality} ${payload.major_modality}`.includes('waqtiyya') ? `<div class="muted">${L2('Belirli vakit', 'The designated time')}: ${r.countermodel.designated_time + 1}</div>` : ''}
   </div>`;
 }
@@ -3022,7 +3036,7 @@ function renderAudit() {
   const names = Object.fromEntries(META.schools.map(s => [s.id, s.label]));
   const rows = [
     ['productive', 'Makinenin müntic saydığı darblar', 'Moods the machine calls productive'],
-    ['confirmed', 'Doğrulanan', 'Confirmed'],
+    ['confirmed', 'İspatlanan', 'Proved'],
     ['refuted', 'Çürütülen', 'Refuted'],
     ['clashing', 'Öncülleri birlikte doğru olamayan', 'Premises cannot both be true'],
     ['weaker', 'Daha kuvvetli bir netîce mümkin olan', 'A stronger conclusion is possible'],
@@ -3041,7 +3055,7 @@ function renderAudit() {
     <div class="citation-box"><strong>${L2('Fârâbî sütunu', 'The Fārābī column')}</strong>
       <div>${L2(`Burada mevzû “S olması mümkin” diye okunur. Çürütülen ${conv.farabi_imkan.refuted.toLocaleString('tr')} darbın ${conv.farabi_imkan.refuted_without_wasfi} tanesinde vasfiyye öncül yoktur; geri kalanı, vasfın bu okuyuşta nasıl anlaşılacağına dair bizim kabûlümüze bağlıdır. Kesin hüküm saymayın.`,
         `Here the subject is read as “what can be S”. Of the ${conv.farabi_imkan.refuted.toLocaleString('en')} refuted moods, ${conv.farabi_imkan.refuted_without_wasfi} have no descriptional premise; the rest depend on our own assumption about how the description is meant under that reading. Do not take them as settled.`)}</div></div>
-    <p class="muted">${L2('Denetleyici en çok üç âlem veya üç vakitli küçük durumları tarar. Çürütme kesindir; “doğrulanan”, bu durumlarda karşı örnek bulunmadığı demektir.', 'The checker searches small situations of up to three worlds or three times. A refutation is conclusive; “confirmed” means that no counterexample exists among these.')}</p>`;
+    <p class="muted">${L2('“İspatlanan” darbların her biri için, âlem, vakit ve ferd sayısına bağlı olmayan bir ispat vardır; çürütülenlerin her biri için bir karşı örnek vardır. Bir darbın ispatını Kıyâs Kurucu sekmesinde okuyabilirsiniz. İspat, kaziyyelerin bizim verdiğimiz mânâlarına dayanır; bu mânâların kitaplardaki mânâ olduğunu göstermez.', 'Each mood counted as “proved” has a proof that does not depend on the number of worlds, times or individuals, and each refuted one has a counterexample. You can read the proof of a mood in the Qiyās Builder tab. The proofs rest on the meanings we gave the propositions; they do not show that the books meant the same.')}</p>`;
 }
 
 let WITNESSES = null;

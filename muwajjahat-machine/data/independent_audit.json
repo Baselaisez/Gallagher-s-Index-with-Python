@@ -7532,6 +7532,25 @@
      "unsound_conversions": 0
     }
    },
+   "every_size": {
+    "moods": {
+     "ma_dama": {
+      "proved": 2912,
+      "clashing": 32
+     },
+     "bi_shart": {
+      "proved": 2912,
+      "clashing": 32
+     }
+    },
+    "conversion": {
+     "proved": 39
+    },
+    "contraposition": {
+     "proved": 22,
+     "refuted": 16
+    }
+   },
    "unsound_count": 0,
    "weaker_than_possible_count": 300,
    "weaker_depends_on_reading_count": 142
@@ -15445,6 +15464,28 @@
      "unsound_moods": 4,
      "clashing_premises": 28,
      "unsound_conversions": 1
+    }
+   },
+   "every_size": {
+    "moods": {
+     "ma_dama": {
+      "proved": 2862,
+      "clashing": 28,
+      "refuted": 4
+     },
+     "bi_shart": {
+      "proved": 2862,
+      "clashing": 28,
+      "refuted": 4
+     }
+    },
+    "conversion": {
+     "proved": 36,
+     "refuted": 1
+    },
+    "contraposition": {
+     "refuted": 17,
+     "proved": 21
     }
    },
    "unsound_count": 4,
@@ -28040,6 +28081,28 @@
      "unsound_moods": 1305,
      "clashing_premises": 32,
      "unsound_conversions": 13
+    }
+   },
+   "every_size": {
+    "moods": {
+     "ma_dama": {
+      "proved": 1907,
+      "clashing": 32,
+      "refuted": 1305
+     },
+     "bi_shart": {
+      "proved": 2292,
+      "clashing": 32,
+      "refuted": 920
+     }
+    },
+    "conversion": {
+     "proved": 30,
+     "refuted": 13
+    },
+    "contraposition": {
+     "proved": 5,
+     "refuted": 33
     }
    },
    "unsound_count": 1305,

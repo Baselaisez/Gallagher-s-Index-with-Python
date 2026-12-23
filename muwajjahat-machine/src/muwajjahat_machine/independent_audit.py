@@ -6,6 +6,7 @@ import json
 from collections import Counter
 from collections.abc import Sequence
 from functools import lru_cache
+from itertools import product
 from pathlib import Path
 from typing import Any
 
@@ -16,7 +17,9 @@ from .independent_check import (
 )
 from .modalities import ModalityLattice
 from .propositions import Form, Proposition
+from .proof_text import written_proof
 from .syllogism import Figure, LogicSchool, QiyasEngine, Syllogism
+from .universal_proof import EverySize, complement, prove
 
 DEFAULT_AUDIT_PATH = Path(__file__).resolve().parents[2] / "data" / "independent_audit.json"
 TIMED = frozenset({"waqtiyya_mutlaqa", "waqtiyya"})
@@ -216,6 +219,41 @@ def _confirm_weaker(rep: dict[str, Any], frames: Sequence[tuple[int, int]], read
     rep["small_frame_artefacts_dropped"] = dropped
 
 
+def audit_proofs(school: str) -> dict[str, Any]:
+    """The same rules, for models of every size: `proved` has a proof, `refuted` a finite countermodel."""
+    reading, eng, imm = SCHOOL_READING[school], QiyasEngine(school=school), ImmediateInferenceEngine(school=school)
+    moods: dict[str, Counter[str]] = {w: Counter() for w in WASF_READINGS}
+    chk, rules = get_checker(), []
+    for fig in FIGURES:
+        for f1, m1, f2, m2 in product(FORMS, CORE, FORMS, CORE):
+            prem = chk.mood(fig, f1, m1, f2, m2)
+            res = eng.evaluate(Syllogism(Figure(fig), *(Proposition.make(a, b, Form(f), m) for a, b, f, m in prem)))
+            if res.is_productive and res.conclusion is not None:
+                rules.append((prem, to_prop(res.conclusion)))
+    for wasf, tally in moods.items():
+        size = EverySize(reading, wasf)
+        for prem, conc in rules:
+            tally["clashing" if not size.consistent(prem) else "proved" if size.valid(prem, conc) else "refuted"] += 1
+    out: dict[str, Any] = {"moods": {w: dict(c) for w, c in moods.items()}}
+    size, others = EverySize(reading), complement("M", "P")
+    for name in ("conversion", "contraposition"):
+        tally = Counter()
+        for m, f in product(ALL_MODALITIES, FORMS):
+            if m == PARTIAL_LA_DAIMA and (f != "E" or name == "contraposition"):
+                continue
+            src = Proposition.make("S", "P", Form(f), m)
+            res = imm.convert_simple(src) if name == "conversion" else imm.convert_contraposition(src, school="mutaakhkhirin")
+            if res.converse is None:
+                continue
+            if name == "conversion":
+                ok = size.valid([to_prop(src)], to_prop(res.converse))
+            else:
+                ok = prove([to_prop(src)], ("M", "S", res.converse.form.value, res.converse.modality.id), reading=reading, given=[others]) is not None
+            tally["proved" if ok else "refuted"] += 1
+        out[name] = dict(tally)
+    return out
+
+
 def run_full_audit(frames: Sequence[tuple[int, int]] = DEFAULT_FRAMES, *, wasf: str = "ma_dama") -> dict[str, Any]:
     """The published audit. A rule counts as confirmed only if no frame refutes it."""
     out: dict[str, Any] = {"wasf_reading": wasf, "frames": [list(f) for f in frames], "schools": {}}
@@ -238,6 +276,7 @@ def run_full_audit(frames: Sequence[tuple[int, int]] = DEFAULT_FRAMES, *, wasf: 
             larger[f"{w}x{t}"] = {"unsound_moods": len(r["unsound"]), "clashing_premises": len(r["clashing_premises"]),
                                   "unsound_conversions": len(audit_conversion_soundness(chk, school))}
         rep["larger_frames"] = larger
+        rep["every_size"] = audit_proofs(school)
         out["schools"][school] = rep
     return out
 
@@ -269,6 +308,30 @@ def load_audit(path: Path = DEFAULT_AUDIT_PATH) -> dict[str, Any] | None:
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
+def _any_countermodel(prem: Sequence[Prop], conclusion: Prop, reading: str) -> dict[str, Any] | None:
+    return next((m for w, t in DEFAULT_FRAMES if (m := get_checker(w, t, reading).countermodel(prem, conclusion))), None)
+
+
+def prove_mood(school: str, figure: int, minor_form: str, minor_modality: str, major_form: str, major_modality: str,
+               *, conclusion: tuple[str, str] | None = None, wasf: str = "ma_dama") -> dict[str, Any]:
+    """The written proof of one mood. Without `conclusion`: the machine's own, or the strongest that follows."""
+    school, chk = LogicSchool(school).value, get_checker()
+    reading, prem = SCHOOL_READING[school], chk.mood(figure, minor_form, minor_modality, major_form, major_modality)
+    source = "asked"
+    if conclusion is None:
+        res = QiyasEngine(school=school).evaluate(Syllogism(Figure(figure), *(Proposition.make(a, b, Form(f), m) for a, b, f, m in prem)))
+        source = "machine"
+        if res.conclusion is not None:
+            conclusion = to_prop(res.conclusion)[2:]
+        else:
+            size = EverySize(reading, wasf)
+            best = size.strongest(size.valid_conclusions(prem, "S", "P"))
+            conclusion, source = (best[0], "strongest") if best else (None, "none")
+    proof = written_proof(prem, ("S", "P", *conclusion), reading=reading, wasf=wasf) if conclusion else None
+    return {"school": school, "premises": [list(p) for p in prem], "conclusion": list(conclusion) if conclusion else None,
+            "source": source, "proof": proof}
+
+
 def check_mood(school: str, figure: int, minor_form: str, minor_modality: str, major_form: str, major_modality: str) -> dict[str, Any]:
     """Second opinion on one mood, under both readings of the subject."""
     res = QiyasEngine(school=school).evaluate(Syllogism(Figure(figure), *(
@@ -277,15 +340,16 @@ def check_mood(school: str, figure: int, minor_form: str, minor_modality: str, m
     claimed = to_prop(res.conclusion) if res.conclusion is not None else None
     readings = {}
     for reading in ("actual", "possible"):
-        chk = get_checker(2, 2, reading)
+        chk, size = get_checker(2, 2, reading), EverySize(reading)
         prem = chk.mood(figure, minor_form, minor_modality, major_form, major_modality)
-        found = chk.valid_conclusions(prem, "S", "P")
-        ok = claimed is not None and chk.valid(prem, claimed)
+        # The small frame alone lets through a few conclusions that fail in larger ones.
+        found = size.valid_conclusions(prem, "S", "P")
+        ok = claimed is not None and size.valid(prem, claimed)
         readings[reading] = {
-            "premises_consistent": chk.consistent(prem),
+            "premises_consistent": size.consistent(prem),
             "claimed_is_valid": ok if claimed else None,
-            "countermodel": chk.countermodel(prem, claimed) if claimed and not ok else None,
-            "strongest_conclusions": chk.strongest(found),
+            "countermodel": _any_countermodel(prem, claimed, reading) if claimed and not ok else None,
+            "strongest_conclusions": size.strongest(found),
             "source_of_unlisted": why_sterile_but_valid(chk, prem, found) if found and claimed is None else None,
         }
     own = SCHOOL_READING[LogicSchool(school).value]
