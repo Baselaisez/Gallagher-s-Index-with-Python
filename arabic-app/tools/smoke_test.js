@@ -27673,6 +27673,12 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       return bad; });
     if (r.length) throw new Error(r.join(' | '));
   });
+  await check('v379-QWD say — a sentence that opens on «أشهد» and goes on with «أَنَّ» is the speaker\'s present of شَهِدَ (a hidden «he» wants its reference first), typed bare or without its last vowel; «أَشْهَدَ الرَّجُلُ عَلَيْهَا», «أخبر أن», «أنكر أن» stay Form IV; the switch gives the old reading back', async () => {
+    const r = await page.evaluate(() => { const bad = [], N = x => String(x || '').normalize('NFC'), L = (s, m) => { const v = DabtEngine.vowel(N(s), m), k = v.rows.findIndex(x => /^أ/.test(stripAr(x.w)) && x.kind === 'verb'); return k < 0 ? '-' : N(v.words[k].out) + ' ' + N(v.rows[k].lemma); };
+      for (const [s, m, w] of [['أشهد أن لا إله إلا الله', 'full', 'أَشْهَدُ شَهِدَ'], ['فقال أشهد أن محمدا عبده', 'full', 'أَشْهَدُ شَهِدَ'], ['أَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللهِ', 'endings', 'أَشْهَدُ شَهِدَ'], ['أَشْهَدَ الرَّجُلُ عَلَيْهَا', 'endings', 'أَشْهَدَ أَشْهَدَ'], ['أخبر أن زيدا قائم', 'full', 'أَخْبَرَ أَخْبَرَ'], ['أنكر أن زيدا قائم', 'full', 'أَنْكَرَ أَنْكَرَ']]) if (L(s, m) !== N(w)) bad.push(s + ': ' + L(s, m));
+      Fil371.sayOff379 = true; if (/شَهِدَ$/.test(L('أشهد أن محمدا عبده', 'full')) && !/أَشْهَدَ$/.test(L('أشهد أن محمدا عبده', 'full'))) bad.push('the switch'); Fil371.sayOff379 = false; return bad; });
+    if (r.length) throw new Error(r.join(' | '));
+  });
   // <<< v379-QWD
 
   // >>> v376-GAM (the answer dock, the end of a round, the labs' first screen, the day's three, the proverb cards, a chapter's end)
