@@ -17156,7 +17156,10 @@ if (!CHROME) {
        and NO violation: the one is still al-Nadwī 109:s4 «شَأْنٌ» (mk3, judged C). Scratch int/tartib.js */
     /* (v373-INT, 2026-12-22) 3026/1131/1 → 3065/1134/1, measured the same way: this page with v373-SRC's four Ḥayāt spans and al-Nadwī 132–140 taken out of its own list audits
        3026/1131/1 — the pinned figure, unit for unit. The new content adds 39 clauses and 3 isnāds the audit reads and NO violation (scratch int373/tart.js) */
-    if (r.audit !== '3065/1134/1') bad.push('the corpus audit moved: ' + r.audit);
+    /* >>> v376-FQH (2026-12-23) 3065/1134/1 → 3172/1155/1, measured the same way on the MERGED page (tmp/int377 at 80815b43, 181 stories). Taken out of its own list:
+       v376-FQH's eight texts → 3123/1145/1; v376-STO's twenty-four → 3114/1144/1; both → 3065/1134/1, the pinned figure unit for unit. The eight add 49 clauses and 10 isnāds,
+       the twenty-four 58 and 11, and NO violation: the one is still al-Nadwī 109:s4 «شَأْنٌ» (mk3, judged C). The branch tmp/fqh376 without v376-STO reads 3114/1144/1. <<< v376-FQH */
+    if (r.audit !== '3172/1155/1') bad.push('the corpus audit moved: ' + r.audit);
     if (bad.length) throw new Error(bad.join(' | '));
   });
   await check('v334 — Pause, Kernel and Dabt: the pause hides a case only on a word declined by a vowel (ضَرَبَ، بِهِ، هُوَ، يَعْلَمُونَ، مُسْلِمُونَ — B39; Iẓhār L183), the maqṣūr\'s tanwīn is no tanwīn of naṣb and all its states are estimated (B40); the Kernel reads single verbs as verbs (قُلْ is قَالَ, built; مَدَّ, اِتَّقَى built; يَرْمِي, يَكْتُبُونَ by their class; قَاضٍ the manqūṣ — B31), does not crash on مَا أَحْسَنَ زَيْدًا (B32), sends no noun to the thirty-five doors (B33), and shows the stored lines of the typed words only (B48); Dabt writes مَا أَحْسَنَ السَّمَاءَ (B06)', async () => {
