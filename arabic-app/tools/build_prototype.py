@@ -555,7 +555,7 @@ def load_first379():
     if not p.exists():
         return None
     d = json.loads(p.read_text(encoding="utf-8"))
-    return json.dumps({k: d[k] for k in ("v", "words", "dem", "steps")}, ensure_ascii=False, separators=(",", ":"))
+    return json.dumps({k: d[k] for k in ("v", "words", "dem", "forms", "steps")}, ensure_ascii=False, separators=(",", ":"))
 
 
 def load_alfiyya():

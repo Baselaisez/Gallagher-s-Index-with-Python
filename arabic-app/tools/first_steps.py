@@ -8,6 +8,8 @@
   3  a question has two to four different options and exactly one right one; what it uses was shown on a screen before it;
   4  one new thing at a time: between two screens that bring something new there is at least one question;
   5  the closing sentence is the story's own tokens, letter for letter; every text is there in English and Turkish.
+  7  a changed form (ال, tanwin, an attached pronoun, a person of the past verb) is built here again from its word by rule and must be the one written out; an ending
+     asked for is asked among forms that share the rest of the word; a form is asked only after its kind had a screen of its own;
   6  the page draws near and far with a dot and a dotted line only: no person, face, hand or silhouette (the owner's picture rule);
 """
 import json, re, sys
@@ -21,6 +23,21 @@ def l12():
         d = json.loads(m.read_text(encoding="utf-8"))
         if d.get("level") in (1, 2):
             yield m.parent
+
+
+SUN = "تثدذرزسشصضطظلن"
+PRO = {"h": "هُ", "ha": "هَا", "ka": "كَ", "i": "ي"}; PER = {"v3m": "", "v3f": "تْ", "v2m": "تَ", "v2f": "تِ", "v1": "تُ"}
+
+
+def form(t, w, near, verb):
+    """the form of kind t, built by rule from the word (nominative, tanwin) or from the verb's «he did»"""
+    if verb: b = w[:-1]; return w + PER[t] if t in ("v3m", "v3f") else b + "\u0652" + PER[t]
+    if t == "t": return w
+    if t == "q": return near
+    al = ("ال" + w[0] + "\u0651" + w[1:-1] if w[0] in SUN else "الْ" + w[:-1]) + "\u064F"
+    if t == "l": return al
+    if t == "d": return near.split()[0] + " " + al
+    return w[:-1] + ("\u0650" if t == "i" else "\u064F") + PRO[t]
 
 
 def check():
@@ -40,12 +57,36 @@ def check():
         if w["near"] != dem[w["g"], 0] + " " + w["ar"] or w["far"] != dem[w["g"], 1] + " " + w["ar"]: bad.append(f"{k}: near/far")
         for l in ("en", "tr"):
             if not w.get(l): bad.append(f"{k}: {l}")
+    F, V = D["forms"], D["verbs"]
+    for k, v in V.items():
+        if not any(e["lemma"] == v["ar"] for e in gl.get(v["lex"], [])): bad.append(f"{k}: {v['ar']} is no verb of a story of level 1–2")
+    for k, f in F.items():
+        w = W.get(f["b"]) or V[f["b"]]
+        if k != f["b"] + "." + f["t"] or f["ar"] != form(f["t"], w["ar"], w.get("near", ""), f["b"] in V): bad.append(f"{k}: {f['ar']} is not what the rule gives")
+        if "s" in f and f["s"].rstrip("ـ") + f["e"].lstrip("ـ") != f["ar"]: bad.append(f"{k}: stem + ending")
+        if f["t"] in PRO and "ة" in w["ar"]: bad.append(f"{k}: ة before a pronoun needs a step of its own")
+        if not (f.get("en") and f.get("tr")): bad.append(f"{k}: a text")
+    for l in ("en", "tr"):
+        if len({f[l] for f in F.values()}) != len(F): bad.append("two forms with one meaning")
     if len({w["tr"] for w in W.values()}) != len(W) or len({w["en"] for w in W.values()}) != len(W): bad.append("two words with one meaning")
-    met, dm = set(), set()
+    met, dm, kinds = set(), set(), {"q"}
     for s in D["steps"]:
-        P = {f"${k}{i}": w for k, v in s["pool"].items() for i, w in enumerate(v)}; g = lambda x: W[P.get(x, x)]["g"]; n = 0
+        P = {f"${k}{i}": w for k, v in s["pool"].items() for i, w in enumerate(v)}; g = lambda x: W[P.get(x, x)]["g"]; n = 0; fk = lambda x: F[re.sub(r"^\$\w+", lambda m: P[m[0]], x)]
         for i, it in enumerate(s["items"]):
-            at = f"{s['id']} {i + 1}"; k, w, far = it["k"], it["w"], it.get("far"); W[P.get(w, w)]
+            at = f"{s['id']} {i + 1}"; k = it["k"]
+            if "f" in it:
+                f = fk(it["f"])
+                if k == "card":
+                    if n: bad.append(f"{at}: a second new thing before a question")
+                    n = 1; kinds.add(f["t"]); continue
+                n = 0; os = [f] + [fk(x) for x in it["x"]]
+                if not 2 <= len(os) <= 4 or len({o["ar"] for o in os}) != len(os): bad.append(f"{at}: options")
+                if k == "fin" and (len({o.get("s") for o in os}) != 1 or not all(o.get("e") for o in os)): bad.append(f"{at}: the endings do not share a stem")
+                bad += [f"{at}: «{o['ar']}» — its kind was not shown before" for o in os if o["t"] not in kinds]
+                bad += [f"{at}: no line for a wrong answer («{f['t']}»)" for o in os[1:] if o["t"] != f["t"] and f["t"] not in s["why"]]
+                bad += [f"{at}: the word «{o['b']}» was not shown before" for o in os if o["b"] in W and o["b"] not in met]
+                continue
+            w, far = it["w"], it.get("far"); W[P.get(w, w)]
             if k in ("see", "say"):
                 new = (it.get("new") or w) if k == "say" else (it.get("mark") if it.get("known") else w)
                 if n: bad.append(f"{at}: a second new thing before a question")
@@ -73,11 +114,12 @@ def check():
         met |= set(P.values()); e = s["end"]; c = pk.get(e["st"])
         try:
             sen = next(x for x in json.loads((c / f"chapters/{e['ch']}.json").read_text(encoding="utf-8"))["sentences"] if x["id"] == e["sen"]); ts = sen["tokens"][e["from"]:e["to"] + 1]
-            got = " ".join(t["surface"]["full"] for t in ts) + (ts[-1].get("punctAfter") or "" if e["ar"][-1] in "!؟" else "")
+            got = " ".join(t["surface"]["full"] + (t.get("punctAfter") or "" if t is not ts[-1] else "") for t in ts) + (ts[-1].get("punctAfter") or "" if e["ar"][-1] in "!؟" else "")
             if got != e["ar"]: bad.append(f"{s['id']}: the closing words are «{got}» in the story")
         except Exception as x: bad.append(f"{s['id']}: closing sentence {x!r}")
-        for o in [s, s["aim"], e, e["say"], *e["w"], *[i["note"] for i in s["items"] if i.get("note")], *([s["name"]] if s.get("name") else [])]:
+        for o in [s, *s.get("why", {}).values(), s["aim"], e, e["say"], *e["w"], *[i["note"] for i in s["items"] if i.get("note")], *([s["name"]] if s.get("name") else [])]:
             if not (o.get("en") and o.get("tr")): bad.append(f"{s['id']}: a text without its English or Turkish")
+    if not re.search(r"const Adim379 = \{\s*N: %d," % len(D["steps"]), (ROOT / "prototype/reader.html").read_text(encoding="utf-8")): bad.append("Adim379.N in the page is not the number of the steps")
     t = json.dumps(D, ensure_ascii=False)
     if re.search("\u0670|ٱ|ا[\u064B-\u0652]", t): bad.append("a dagger alif, a waṣla sign or a vowel on a bare alif")
     page = (ROOT / "prototype/reader.html").read_text(encoding="utf-8"); m = re.search(r"^  scene\(w, far.*$", page, re.M); own = "".join(re.findall(r"v379-BEG BEGIN.*?v379-BEG END", page, re.S))
