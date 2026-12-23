@@ -23879,3 +23879,12 @@ What it cannot see: a wrong reason that runs the right way, and clumsy language.
 
 **5 · Small networks for the learner's device** (`research/neural-education-2026-12-23.md`): a text-difficulty network lost to a straight line of ten features (mean error 0.88 against 0.84 levels, `tools/ml/level376.py`); a memory model is
 recommended, but no review history is kept, so it cannot be tested: that needs the owner's yes to a review log on the device.
+
+## v378-FIX — the lexicon stands by use, not by the alphabet (2026-12-23)
+The engines read their lexicon from STORIES in package order, so one new story at the head of the alphabet could change the reading of old ones. Now what most stories recite stands first. Python twins: `qissa_core/core_grammar/nahw/noun_lexicon.py`, `nahw/lazim.py`, `sarf/bab.py`.
+- **Switches** (before the index is built; `RootFinder.*`): `sense378` (two senses of one verb), `noun378` (two nouns of one key), `gloss378` (one lexeme, several glosses), `cells378` (one bare form, several verbs), `same378` (a repeated entry only raises counts; speed, no reading changes). `LazimEngine.both378` (an object behind the doer is a witness for the verb), `LazimEngine.faula378` (فَعُلَ is never transitive, Ibn ʿAqīl 3:126), `DabtEngine.insan378` (a man of rank behind a jarr phrase is the doer), `Juft378.off` («مثل … كمثل», «ملك الموت»).
+- **A verb steps forward only with a cell as plain as the plainest of all candidates**, and not where the shelf recites the word more as a noun («للأسد», «أول»).
+- **A gloss that calls the word a maṣdar where the oldest does not is not taken by use**: engines read «(masdar)» in the gloss, so it changes readings.
+- **Measure of the index**: processor time of the first build in a fresh node, runs in turn. The median is noisy when other jobs run; compare the least.
+- **The standing check** `tools/old_readings378.js` (suite: one sentence in forty; `OLD378=all`: the whole shelf): the sentences of `content/eval/shelf_old.json` read with that shelf's stories alone and with all. A changed answer needs a verdict in `content/eval/old_readings_judged.json`; its `known` list (words the order by use lost) can only become shorter. After a release, write the new shelf into `shelf_old.json` and empty `records`.
+- **Known and open**: bare «يعاد المريض» shows «repeated» (same vowels); «لم أدخله», «لم أكرمه», «لم أعاده»: a first person of Form IV with a pronoun is read as a past behind «لم».

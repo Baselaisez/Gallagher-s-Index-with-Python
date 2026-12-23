@@ -36,7 +36,10 @@ async function dumpOn(page, OUT, OUT2, errs) {
       .map(t => ({ term: t.term, words: t.words.map(x => { const a = m.get(x); let by = a ? (a.via === 'istilah372' ? 'table' : 'shelf') : '';
         if (!by && I.lookup(x)) by = 'table'; if (!by) { try { const c = RootFinder.fromCorpus(x); if (c && c.cell) by = 'verb'; } catch (e) {} }
         if (!by) { try { const n = DabtEngine.lex(x, true); if (n) by = 'shelf'; } catch (e) {} } return [x, by]; }) }));
-    return { fed: I.fed, heads, indexed: indexed.sort((a, c) => a[0] < c[0] ? -1 : 1), probes, termWords };
+    /* (v379-QWD) a head a story owns too: in the grammarians' prose the term's sense, in a story the glossary's */
+    const prose = ['والجملة معترضة لا محل لها من الإعراب', 'الجملة المعترضة بين المبتدأ والخبر', 'والتنازع أن يتوجه عاملان إلى معمول واحد', 'رأيت الفجر المعترض في الأفق', 'وقع التنازع بين الشريكين', 'هذا باب التنازع في العمل'].map(t => {
+      I.off379 = true; const rows = SentenceAnalyzer.analyze(t); I.off379 = false; return { text: t, rows: rows.map(r => ({ w: r.w, kind: r.kind || '', pk: r.pk || '', enc: r.enc || '', lemma: r.lemma || '' })), at: I.prose379(rows).map(([i, e]) => [i, e.cit]) }; });
+    return { fed: I.fed, heads, prose, indexed: indexed.sort((a, c) => a[0] < c[0] ? -1 : 1), probes, termWords };
   }, PROBES);
   const dev = fs.readFileSync(path.join(ROOT, 'content/eval/iarab372_quran_dev.jsonl'), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)).filter(r => r.n >= 4 && r.n <= 25).slice(0, 60).map(r => r.text);
   const q = await page.evaluate(S => { const strip = x => String(x || '').normalize('NFC').replace(/[ً-ْٰـۖ-ۭ]/g, ''); const F = ['w', 'kind', 'pk', 'al', 'enc', 'alam', 'pos', 'afterJarr', 'fusedJarr'];
