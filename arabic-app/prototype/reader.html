@@ -3743,6 +3743,9 @@ mark.ghost-slot { color: inherit; } .btn.saved { color: var(--accent-ink); }   /
 .bd378 { display: flex; flex-direction: column; flex: 1; font-family: var(--ui-font); } .sheet-inner > .bd378:first-child { max-width: none; } .bd378 .pl-top { padding-inline-end: 52px; } .bd378 h3 { margin: var(--s2) 0 var(--s1); font: 600 var(--t-md)/1.4 var(--ui-font); } .bd378 h3:focus { outline: none; } .bd-m { margin: 0 0 var(--s4); font-size: var(--t-md); line-height: 1.5; color: var(--ink-soft); }
 .bd-line, .bd-bank { display: flex; flex-wrap: wrap; align-content: flex-start; gap: var(--s2); } .bd-line { min-height: 124px; box-sizing: border-box; padding: var(--s2) 0; border-block: 2px solid var(--line); margin-bottom: var(--s4); } .bd-line.ok { border-color: var(--accent); } .bd-line.other { border-block-style: dashed; border-color: var(--ink-soft); }
 .bd-line button, .bd-bank button { min-width: 48px; min-height: 52px; margin: 0; padding: 0 var(--s3); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); color: var(--ink); font: 400 1.5rem/1.7 var(--ar-font); cursor: pointer; } .bd-line button:disabled { cursor: default; } .end-foot376 .btn:disabled { opacity: .5; cursor: default; } .bd-bank .out { visibility: hidden; } .bd-r { font-size: var(--t-sm); line-height: 1.6; } .bd-r p { margin: var(--s2) 0 0; font: 400 1.6rem/1.8 var(--ar-font); }
+/* the round close button: once a sheet has scrolled, an opaque band lies under it, so no line of any sheet can run beneath it; at rest the head shares its row */
+.sheet { scroll-padding-top: 52px; } .sheet-x { z-index: 1; } .sheet-top::after { content: ""; position: absolute; inset: 100% 0 auto; height: calc(52px - var(--s5)); background: var(--panel); border-bottom: 1px solid var(--line); opacity: 0; pointer-events: none; } .sheet.under378 .sheet-top::after { opacity: 1; pointer-events: auto; }
+.e-task378 { margin: 0 0 var(--s3); font-size: var(--t-sm); color: var(--ink-soft); }
 .slip378 { text-align: start; font-family: var(--ui-font); cursor: default; } .slip378 .sl-ask { margin: 0; font-size: var(--t-md); line-height: 1.5; } .slip378 .sl-ask [lang="ar"] { font: 400 1.35rem/1.5 var(--ar-font); } .slip378 .sl-q { margin: 0; font-size: var(--t-sm); color: var(--ink-soft); }
 .sl-s { display: flex; flex-wrap: wrap; gap: var(--s1); margin: var(--s4) 0; } .sl-s button { min-width: 44px; min-height: 48px; padding: 0 var(--s2); border: 0; border-bottom: 2px solid var(--line); border-radius: var(--r-sm) var(--r-sm) 0 0; background: none; color: var(--ink); font: 400 1.6rem/1.7 var(--ar-font); cursor: pointer; } .sl-s button:disabled { opacity: 1; cursor: default; }
 .sl-s .ok { background: var(--accent-soft); border-bottom: 3px solid var(--accent); } .sl-s .no { border-bottom: 3px dashed var(--ink-soft); } .sl-r { display: grid; gap: var(--s1); margin: 0 0 var(--s2); font-size: var(--t-sm); line-height: 1.6; } .sl-r [lang="ar"] { font: 400 1.2rem/1.6 var(--ar-font); } .sl-n { margin-top: var(--s2); } .sl-said { margin: var(--s3) 0 0; font-size: var(--t-sm); line-height: 1.6; color: var(--ink-soft); } .sl-said [lang="ar"] { font: 400 1.15rem/1.6 var(--ar-font); color: var(--ink); }
@@ -7112,7 +7115,7 @@ function runQuiz(cfg){
       sheetInner.innerHTML = `<div class="backrow"><button id="gBack">${ui().back2}</button></div>
         <div class="tabs"><button class="on">${cfg.title}</button></div>
         <div class="game-over"><div class="go-big">${G.score}</div>
-        <p class="ref-intro">${ui().hizliOver.replace("{n}", G.score).replace("{t}", G.i)}</p>
+        <p class="ref-intro">${ui().hizliOver.replace("{n}", G.score).replace("{t}", G.i)}</p>${Xp.told376()}
         <div class="sheet-actions"><button class="btn primary" id="qAgain">${ui().replay}</button></div></div>`;
       document.getElementById("gBack").addEventListener("click", () => { QUIZ_RESUME = null; openGames(); });
       document.getElementById("qAgain").addEventListener("click", () => { QUIZ_RESUME = null; cfg.restart(); });
@@ -8579,6 +8582,7 @@ function startPlayAll(from){
 const sheet = document.getElementById("sheet");
 const scrim = document.getElementById("scrim");
 const sheetInner = document.getElementById("sheetInner");
+{ let un = false; sheet.addEventListener("scroll", () => { const y = sheet.scrollTop > 2; if (y !== un) sheet.classList.toggle("under378", un = y); }, { passive: true }); }   /* (v376-GAM) a scrolled sheet: the band under the close button */
 let activeWordEl = null;
 // (v340) the shared frame: focus moves into the sheet when it opens (unless the content already placed it, or the reader
 // is typing in a field outside it) and returns to the control that opened it when it closes
@@ -44038,6 +44042,7 @@ function renderDeck(){
   const st = deckStats();
   let html = `<div class="tabs"><button class="on">${ui().yourDeck} (${
     state.premium ? st.total : st.total + "/" + LITE_DECK_CAP}) · ${st.due} ${ui().due}</button></div>`;
+  const head376 = html.length;   /* (v376-GAM) */
   const t = rollDay();
   const rPct = Math.min(100, state.goal.reviews ? Math.round(t.reviewed / state.goal.reviews * 100) : 100);
   const nPct = Math.min(100, state.goal.newWords ? Math.round(t.learned / state.goal.newWords * 100) : 100);
@@ -44068,6 +44073,7 @@ function renderDeck(){
       ${[0.85, 0.9, 0.95].map(r =>
         `<button data-ret="${r}" class="${Math.abs(state.retention - r) < 0.001 ? "on" : ""}">${Math.round(r * 100)}%</button>`).join("")}
     </div>`;
+  const aux376 = queue.length ? html.slice(head376) : ""; if (queue.length) html = html.slice(0, head376);   /* (v376-GAM) cards are due: the question first, the numbers and the settings below it */
   if (!state.deck.length) {
     html += `<div class="empty-box"><p class="empty e340">${ui().empty}</p><button class="btn primary" id="deckEmptyGo">${ui().emptyGo340}</button></div>`;   // (v340) one sentence, one action
   } else if (!queue.length) {
@@ -44120,6 +44126,7 @@ function renderDeck(){
       </div>`;
     }
   }
+  html += aux376;   /* (v376-GAM) */
   // ---- the deck browser: a big deck is useless if you cannot find a card.
   // Filter by state (the same four the stats row counts) or by card type, and
   // search across the Arabic, the gloss and the note title. The counts are
@@ -54317,11 +54324,12 @@ class Xp {
     while (keys.length > 14) delete l.answers[keys.shift()];
     this.save();
     this.earn(correct ? this.HIT : this.MISS);
-    if (l.answers[k] === this.TASK_N) { l.taskDone = k; this.earn(this.TASK_XP); if (typeof showToast === "function") showToast(ui().hubTaskDone + " +" + this.TASK_XP + " XP"); }
+    if (l.answers[k] === this.TASK_N) { l.taskDone = k; this.earn(this.TASK_XP); this.told = k; }   // (v376-GAM) said at the round's end, never over an answer
   }
   static total(){ return this.load().total; }
   static today(){ return this.load().days[this.day()] || 0; }
   static answersToday(){ return this.load().answers[this.day()] || 0; }
+  static told376(){ if (this.told !== this.day()) return ""; this.told = null; return `<p class="e-task378">${ui().hubTask.replace("{n}", this.TASK_N)} · +${this.TASK_XP} XP</p>`; }   // (v376-GAM)
   static taskDone(){ return this.load().taskDone === this.day(); }
   // the last seven days, oldest first: [{ key, xp, label }]
   static week(){
@@ -60526,7 +60534,7 @@ const Joy376 = {
     const whyOf = x => { try { return cfg.why(x.it); } catch (e) { return ""; } };
     sheetInner.classList.toggle("fx376", Fx376.get().fx && !G.anyCalm);
     sheetInner.innerHTML = `<div class="backrow"><button id="gBack">${U.back2}</button></div><section class="end376" aria-labelledby="end376T"><div class="e-top378">${G.anyCalm ? "" : this.pic("end-round")}${this.star(log.length - miss.length, log.length, log.length - miss.length)}<h3 id="end376T" tabindex="-1">${miss.length ? U.jy376Got.replace("{n}", log.length).replace("{k}", log.length - miss.length) : U.jy376All.replace("{n}", log.length)}</h3></div>
-      <div class="seg376" aria-hidden="true">${this.segs(log, log.length, -1)}</div><p class="e-sub"><span>${escapeAttr(this.text(cfg.title))}</span>${G.best >= 3 ? `<span>${U.jy376Best.replace("{n}", G.best)}</span>` : ""}</p>
+      <div class="seg376" aria-hidden="true">${this.segs(log, log.length, -1)}</div><p class="e-sub"><span>${escapeAttr(this.text(cfg.title))}</span>${G.best >= 3 ? `<span>${U.jy376Best.replace("{n}", G.best)}</span>` : ""}</p>${G.anyCalm ? "" : Xp.told376()}
       ${miss.length ? `<h4>${U.jy376Miss}</h4><ul class="e-miss">${miss.map((x, i) => `<li>${C(x.clue && x.clue !== this.text(x.right.html) ? [x.clue] : [])}${A(x.right)}<details${i ? "" : " open"}><summary>${U.jy376Why}</summary><div class="game-why">${whyOf(x)}</div></details></li>`).join("")}</ul>` : ""}${Slip378.said(G)}
       ${held.size ? `<h4>${U.jy376Held}</h4><ul class="e-held">${[...held.values()].map(h => `<li>${A(h.right)}${C(h.clues)}</li>`).join("")}</ul>` : ""}<div class="dock-pad376"></div>
       <div class="end-foot376"><button class="btn primary" id="end376Go">${miss.length ? U.jy376Again.replace("{n}", miss.length) : U.jy376More}</button><button class="btn" id="end376Alt">${miss.length ? U.jy376More : U.jy376Games}</button></div></section>`;
@@ -60546,7 +60554,7 @@ const Joy376 = {
     if (!ok && w) m.miss.add(w.pair); m.say = ok || (w && g) ? { ok, p: w ? w.pair : a.pair, g: g ? g.label : "", at: [m.cards.indexOf(a), m.cards.indexOf(b)] } : null; if (m.say) this.feel(ok); },
   matchEnd(){ const U = ui(), m = M, box = document.getElementById("mDone"); if (!box) return; const P = p => m.cards.filter(c => c.pair === p).sort((x, y) => x.kind < y.kind ? -1 : 1), miss = m.miss || new Set(), all = [...new Set(m.cards.map(c => c.pair))];
     const li = p => `<li><span class="e-a" lang="ar" dir="rtl">${P(p)[0].label}</span> <span class="e-c">${P(p)[1].label}</span></li>`, a = all.filter(p => miss.has(p)), b = all.filter(p => !miss.has(p));
-    box.insertAdjacentHTML("afterbegin", `<div class="end376">${`<h3>${U.jy376MAll.replace("{n}", all.length)}</h3>`}${a.length ? `<h4>${U.jy376MMiss}</h4><ul>${a.map(li).join("")}</ul>` : ""}${b.length ? `<h4>${U.jy376MFirst}</h4><ul>${b.map(li).join("")}</ul>` : ""}<div class="dock-pad376"></div></div>`);
+    box.insertAdjacentHTML("afterbegin", `<div class="end376">${`<h3>${U.jy376MAll.replace("{n}", all.length)}</h3>`}${a.length ? `<h4>${U.jy376MMiss}</h4><ul>${a.map(li).join("")}</ul>` : ""}${b.length ? `<h4>${U.jy376MFirst}</h4><ul>${b.map(li).join("")}</ul>` : ""}${Xp.told376()}<div class="dock-pad376"></div></div>`);
     const acts = box.querySelector(".sheet-actions"), gw = box.querySelector(":scope > .game-why"); if (gw) box.querySelector("h3").after(gw); if (acts) acts.className = "end-foot376"; sheet.scrollTop = 0; },
 };
 // Which questions make a round. Every game asked a plain shuffle of its pool: a learner of level 2 met the grammar books, and two questions of one
@@ -60590,7 +60598,9 @@ const Place378 = {
   // what the answers say: the likelihood of each level (quarter steps), a guess of one in four allowed for, a mild pull to the middle
   est(log){ let sw = 0, sx = 0, sq = 0; for (let t = .5; t <= 7; t += .25) { let w = Math.exp(-((t - 3.2) ** 2) / 16); for (const a of log) { const p = .22 + .78 / (1 + Math.exp(-2.2 * (t - a.lv + .25))); w *= a.ok ? p : 1 - p; } sw += w; sx += w * t; sq += w * t * t; }
     const m = sx / sw; return { m, sd: Math.sqrt(Math.max(0, sq / sw - m * m)) }; },
-  level(log){ return Math.min(6, Math.max(1, Math.round(this.est(log).m - .35))); },
+  // too high is the worse mistake for a beginner: a tie goes to the lower level, and near a tie a question more is asked (up to MAX)
+  level(log){ return Math.min(6, Math.max(1, Math.ceil(this.est(log).m) - 1)); },
+  tie(m){ return m < 6.8 && Math.abs(m - Math.round(m)) < .2; },
   sh(g){ return String(g).replace(/\s*\([^)]*\)?/g, "").split(/[;:]| [—–] /)[0].trim() || String(g); },   // the meaning alone: a gloss's own note on the form would give the answer away
   gl(st, lex){ return (st.glossary || {})[lex] || GLOSSARY[lex]; },
   // one question at a level: the kinds take turns; a sentence of a verse, a ḥadīth, a gap in its vowels or more than fourteen words is not asked
@@ -60606,7 +60616,7 @@ const Place378 = {
     for (const g of shuffle(Object.values(st.glossary || GLOSSARY))) { if (gls.length >= 3) break; if (g === e || !g.level || this.ODD.test(T(g.gloss)) || String(g.pos || "").split(/[ _-]/)[0] !== pos || (g.root && g.root === e.root)) continue; const x = T(g.gloss), xs = w(x); if (!x || !this.sh(x) || [...xs].some(y => mine.has(y)) || gls.some(z => [...w(T(z.gloss))].some(y => xs.has(y)))) continue; gls.push(g); }
     if (gls.length < 3) return null; const tx = g => escapeAttr(this.sh(T(g.gloss))); return { kind: "word", ti, ask: ui().pl378Word, right: tx(e), opts: shuffle([e, ...gls]).map(g => ({ html: tx(g), ok: g === e })) }; },
   ask(){ const s = this.s, n = s.log.length, e = this.est(s.log); if (n) s.at = Math.min(6, Math.max(1, Math.round(e.m)));
-    if (n >= this.MAX || (n >= this.MIN && e.sd < .6)) return this.end();
+    if (n >= this.MAX || (n >= this.MIN && e.sd < .6 && !this.tie(e.m))) return this.end();
     const ids = STORIES.filter(x => x.level === s.at).map(x => x.id); if (!ids.some(id => BODY341.ready(id)) && ids.length) { const id = ids[Math.floor(Math.random() * ids.length)]; if (bodyGate341(() => { if (this.s === s) this.ask(); }, id)) return; }
     const kind = n % 2 ? "role" : "word", q = this.make(s.at, kind) || this.make(s.at, kind === "word" ? "role" : "word"); if (!q) return this.end(); s.q = q; const U = ui();
     sheetInner.classList.remove("fx376"); sheetInner.innerHTML = `<section class="place378" aria-labelledby="pl378Q"><div class="pl-top"><span>${U.pl378N.replace("{n}", n + 1)}</span><button class="btn" id="pl378Skip">${U.pl378Skip}</button></div>
