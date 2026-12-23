@@ -6,7 +6,7 @@
   python3 tools/ml/bab_mujam380.py lookup [ROOT …]    3. how many shelf verbs move from «guess» to «stated»; with roots: what a learner would see
   python3 tools/ml/bab_mujam380.py fit --out FILE     the candidate model of arm B (trains one fit; never writes content/models)
 
-THE COMPARISON, fixed before any figure was seen (first commit of this file; later commits add only results and repairs, which they name):
+THE COMPARISON, fixed before any figure was seen (commit 66304778; later commits add only results and repairs, which they name):
 * A root is one datum. Roots are compared by mujam380.root_of (every hamza one letter). «New» = in no row of the package paradigms and in no row
   of bab_attested.json. A lexicon root is a teacher or a test item only if its authors give it ONE bāb; «inferred» facts are never read.
 * 1 OUTSIDE. Main set: new roots with one bāb that two independent voices give. Second: all new roots with one bāb. Third, lenient: all new roots, a hit
@@ -20,6 +20,17 @@ THE COMPARISON, fixed before any figure was seen (first commit of this file; lat
   All else is secondary and uncorrected: top-2, C, N, BN, A-page, the bābs one by one.
 * 2b (secondary) the main set of 1 in five folds (seed 7): package + attested + the other four fifths, against the shipped model on the same roots.
 * The candidate is arm B whatever comes out. Nothing here replaces content/models/bab_model.json.
+
+RESULTS (23 Dec 2026; 860 package roots + 121 attested; the shipped model was fitted on 855 + 122). THE GAIN OF B IS NOT PROVEN.
+* 1, 832 confirmed new roots: the model 64.8 [61.5, 68.0], top-2 84.7; always naṣara 34.5; the school rule 54.0; model − rule +10.8 [7.7, 13.9]. By bāb: naṣara
+  246 / 287, ḍaraba 184 / 231, fataḥa 90 / 107, samiʿa 19 / 176, karuma 0 / 30, ḥasiba 0 / 1. One voice too, 1,716 roots: 60.7 (rule 50.8). Lenient, 2,343: 67.6 (58.0).
+* 2, first guess / top-2, mean of ten shuffles; difference from A with its interval:
+    A  62.91 / 83.34      B  63.36 / 84.74   +0.45 [−1.24, 2.12] / +1.4 [−0.1, 2.9]      C  61.52 / 84.58   −1.4 [−3.4, 0.6] / +1.2 [−0.5, 3.0]
+    N  62.96 / 83.95      BN 63.55 / 85.39   +0.6 [−1.2, 2.4] / +2.0 [0.5, 3.6]          asked as the page asks: A 63.44 / 83.78, B 63.44 / 85.19, difference 0.0 [−1.7, 1.6] / +1.4 [−0.05, 2.8]
+  B finds more of samiʿa (12 → 21 %) and pays in ḍaraba and fataḥa. The «أ» / «ء» mismatch of trainer and page costs nothing measurable (N − A-page −0.5 [−1.0, 0.0]).
+* 2b: shipped 64.8 → 67.0, +2.2 [0.0, 4.3] (lower end 0.00: not above it).
+* 3: 871 of 879 shelf verbs are recited already; of the 8 guesses 2 become stated (كَرِهَ، هَذَى), 6 stay (4 frozen verbs, 2 of Form IV filed as I). Of the 2,292
+  roots a learner can meet on the shelf 1,433 are guesses today: 1,074 become a dictionary's answer, 359 stay. Outside the shelf: 1,377 roots more.
 """
 import argparse, collections, functools, gzip, importlib.util, json, os, pathlib, random, sys
 
