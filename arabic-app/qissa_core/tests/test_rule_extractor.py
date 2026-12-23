@@ -8,8 +8,9 @@ from qissa_core.ingestion_pipeline.schema import validate
 from qissa_core.rule_extractor import SCHEMA, RuleExtractor, Vocabulary
 from qissa_core.rule_extractor.books import books
 from qissa_core.rule_extractor.evaluate import recall
+from qissa_core.rule_extractor.chapter import by_chapter, subjects
 from qissa_core.rule_extractor.probes import ProbeBuilder, is_nisba, is_origin, is_tasgir
-from qissa_core.rule_extractor.sources import BracketPageReader, PagedLinesReader, PlainReader, ShamelaReader, reader_for
+from qissa_core.rule_extractor.sources import BracketPageReader, HeadedShamelaReader, PagedLinesReader, PlainReader, ShamelaReader, reader_for
 from qissa_core.rule_extractor.statements import StatementCutter
 from qissa_core.rule_extractor.sources import Passage
 from qissa_core.rule_extractor.text import Folded
@@ -128,6 +129,41 @@ class RuleExtractorTest(unittest.TestCase):
         r = rs[0]
         self.assertEqual((r.term["id"], r.examples), ("mubtada", ["زيد المنطلق"]))
         self.assertTrue(r.conditions and any(x["id"] == "taqdim" for x in r.rulings))
+
+    def test_a_print_with_its_headings_in_the_text(self):
+        """v376-RUL: the edition's headings are the place of a rule, never a rule."""
+        page = "=== p. 1 (1) [باب الحال] ===\n[باب الحال]\n[أوصاف الحال] :\nالثاني أن تكون مشتقة\n[الطويل]\nشرح الحال: وصف فضلة\n"
+        at = lambda inline: [(p.section, p.text) for p in HeadedShamelaReader(inline).read(page)]
+        self.assertEqual(at(False)[-1], ("باب الحال › أوصاف الحال", "الثاني أن تكون مشتقة شرح الحال: وصف فضلة"))
+        two = page + "=== p. 2 (2) [باب التمييز] ===\nوهو نكرة\n"
+        self.assertEqual([p.section for p in HeadedShamelaReader(False).read(two)][-1], "باب التمييز")      # the chapter ends with the print's running head
+        self.assertTrue(HeadedShamelaReader.counts("الباب الاول") and not HeadedShamelaReader.counts("باب الحال"))
+        self.assertEqual(at(True)[-1][0], "باب الحال › شرح الحال")
+        self.assertIsInstance(reader_for(page), ShamelaReader)
+        self.assertNotIsInstance(reader_for(page), HeadedShamelaReader)      # by the feed's word only
+
+    def test_the_term_of_a_chapter(self):
+        """In the chapter on the exception a statement that names the badal is still about the exception."""
+        look = self.voc.of
+        about = lambda h: subjects(h, look(h), look)
+        self.assertEqual(about("باب المستثنى")[:1], ["istithna"])
+        self.assertEqual(about("باب المعرب والمبني"), [])
+        self.assertEqual(about("باب المفعول الذي لم يسم فاعله"), ["naib-fail"])
+        x = RuleExtractor(self.voc)
+        x.recognisers = by_chapter(x.recognisers, self.voc)
+        ar = "وإن كان الكلام غير موجب جاز البدل"
+        self.assertEqual(x.statement(ar, section="باب المستثنى").term["id"], "istithna")
+        self.assertNotEqual(self.read(ar, section="باب المستثنى").term["id"], "istithna")      # the older order, kept for the books fed before
+
+    def test_the_fed_books_of_v376(self):
+        ev = json.loads((ROOT / "research/rule-extractor/evaluation-rul376.json").read_text(encoding="utf-8"))
+        for bid in ("mufassal", "mumti", "awdah", "ajurrumiyya"):
+            led = json.loads((ROOT / f"content/rules/coverage_{bid}.json").read_text(encoding="utf-8"))
+            ids = {e["id"] for e in led["entries"]}
+            said = next(v for k, v in ev.items() if k.startswith(bid + " "))
+            self.assertEqual(said["precision"][1] - said["precision"][0], len(said["not_rules"]))
+            self.assertLessEqual(len(set(said["not_rules"]) - ids), 1, bid)
+            self.assertNotIn("hashiya", (ROOT / books()[bid].feeds[0].path).read_text(encoding="utf-8"))
 
     def test_schema_and_recall_floors(self):
         """The floors are the frozen figures (research/rule-extractor/evaluation-frozen.json): an edit of the cues must not lose what was found."""

@@ -616,3 +616,18 @@ lists every divergence for the owner (`research/story-sources-proof-2026-12-22.j
 - `bughyat-al-idah-talkhis-src.txt` — ʿAbd al-Mutaʿāl al-Ṣaʿīdī (d. 1391), «بغية الإيضاح لتلخيص المفتاح في علوم البلاغة» (al-Qazwīnī's Talkhīṣ
   set out with his own al-Īḍāḥ), Maktabat al-Ādāb, 17th ed. 1426/2005, 4 vols (Shamela book 10281), /1 to /710 — whole (the last pages are
   indexes). For `talkhis-al-miftah` (read from the Ottoman-Turkish commentary file, its matn «restored» where the file gave only the Ottoman).
+
+### v376-RUL — four grammars fetched to feed the rule extractor (2026-12-23; sources of rules, not shelf content)
+
+Pages from shamela.ws by `tools/authoring/shamela_src.py` (cached, one request at a time), page format `=== p. <shamela page> (<printed page>) [<section>] ===`.
+The author's text alone: the editors' introductions, notes, note numbers and indices are left out. The bracketed headings of the prints are the
+editors'; the extractor reads them only as the place of a rule, never as a statement. Chosen by what the engines miss on the open sets.
+- `al-mufassal-zamakhshari-src.txt` — al-Zamakhsharī (d. 538), «المفصل في صنعة الإعراب», ed. ʿAlī Bū Mulḥim, Maktabat al-Hilāl, Beirut, 1st ed. 1993
+  (Shamela book 759), 414 pages. For the kinds of the word (what only a noun, a verb, a particle takes), the largest group of open misses.
+- `al-mumti-ibn-usfur-src.txt` — Ibn ʿUṣfūr (d. 669), «الممتع الكبير في التصريف», ed. Fakhr al-Dīn Qabāwa, Maktabat Lubnān, Beirut, 1st ed. 1996
+  (Shamela book 8667, pp. 21–471). For the forms: patterns, added letters, iʿlāl, ibdāl, idghām.
+- `awdah-al-masalik-src.txt` — Ibn Hishām (d. 761), «أوضح المسالك إلى ألفية ابن مالك», ed. Barakāt Yūsuf Habbūd, Dār al-Fikr,
+  Beirut, 1420/2000, 4 vols (Shamela book 11825), 1,120 pages. Shamela has it only to the chapter on the two nūns of emphasis (4:110).
+  For the offices: which noun is khabar, ḥāl, naʿt, object.
+- `al-ajurrumiyya-src.txt` — Ibn Ājurrūm (d. 723), «المقدمة الآجرومية», Dār al-Ṣumayʿī, 1419/1998 (Shamela book 11371), 30 pages: the whole matn. For the
+  plain statement of a basic rule.

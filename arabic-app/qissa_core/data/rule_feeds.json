@@ -105,6 +105,59 @@
      "strict_terms": true
     }
    ]
+  },
+  "awdah": {
+   "title": "Awḍaḥ al-Masālik (Ibn Hishām)",
+   "role": "fed",
+   "files": [
+    {
+     "path": "research/sources/awdah-al-masalik-src.txt",
+     "headings": "bracket",
+     "strict_terms": true,
+     "chapter_terms": true
+    }
+   ]
+  },
+  "mumti": {
+   "title": "al-Mumtiʿ al-kabīr (Ibn ʿUṣfūr)",
+   "role": "fed",
+   "files": [
+    {
+     "path": "research/sources/al-mumti-ibn-usfur-src.txt",
+     "skip_sections": [
+      "خطبة الكتاب"
+     ],
+     "headings": "bracket",
+     "strict_terms": true,
+     "chapter_terms": true
+    }
+   ]
+  },
+  "mufassal": {
+   "title": "al-Mufaṣṣal (al-Zamakhsharī)",
+   "role": "fed",
+   "files": [
+    {
+     "path": "research/sources/al-mufassal-zamakhshari-src.txt",
+     "skip_sections": [
+      "مقدمة المؤلف"
+     ],
+     "headings": "inline",
+     "strict_terms": true,
+     "chapter_terms": true
+    }
+   ]
+  },
+  "ajurrumiyya": {
+   "title": "al-Ājurrūmiyya (Ibn Ājurrūm)",
+   "role": "fed",
+   "files": [
+    {
+     "path": "research/sources/al-ajurrumiyya-src.txt",
+     "strict_terms": true,
+     "chapter_terms": true
+    }
+   ]
   }
  }
 }
