@@ -9,6 +9,7 @@ nothing of it is written into the page: only chapter and sentence numbers are.
     python3 tools/ayat380.py --quran WORK/quran_bare.jsonl            # writes content/ayat380.json and the block __AYAT380__ of the page
     python3 tools/ayat380.py --quran WORK/quran_bare.jsonl --check    # exit 1 when either differs from the shelf
     python3 tools/ayat380.py --quran … --list qisas-al-nabiyyin-2     # what is kept there and why
+    python3 tools/ayat380.py --text                                   # needs no Qurʾān (the suite runs it): exit 1 when a story it read has other words now
 
 A sentence is kept when it holds: three words in a row of the Qurʾān · the verse signs ﴿ ﴾ ۝ · «قال الله», «قوله تعالى» and their kind · in the prophets' stories also two words
 that stand there twice at most («فصبر جميل»).
@@ -63,13 +64,21 @@ class Quran:
         return ""
 
 
+def text(files):   # a story's words sentence by sentence, vowels aside: a verse that moves to another sentence changes it, a corrected vowel does not
+    rows = []
+    for f in files:
+        ch = json.loads(f.read_text(encoding="utf8"))
+        rows += ["%s|%s|%s" % (ch.get("chapter", ch.get("n")), s["id"], " ".join(fold(t["surface"]["full"]) for t in s["tokens"])) for s in ch["sentences"]]
+    return fnv("\n".join(rows))
+
+
 def packages():
     for m in sorted([*(ROOT / "content/samples").glob("*/manifest.json"), *(ROOT / "content/user-uploads").glob("*/manifest.json")]):
         yield json.loads(m.read_text(encoding="utf8"))["id"], sorted((m.parent / "chapters").glob("*.json"))
 
 
 def build(quran, show=None):
-    kept, scan, stat = {}, [], []
+    kept, scan, stat, words = {}, [], [], {}
     for sid, files in packages():
         if BOOKS.match(sid):
             continue
@@ -91,30 +100,47 @@ def build(quran, show=None):
         stat.append((sid, k, total))
         if 2 * k > total:
             continue   # most of it would stand with its vowels: nothing to read without them
-        scan.append(fnv("%s|%d" % (sid, total))[-6:])
+        scan.append(fnv("%s|%d" % (sid, total))[-6:]); words[sid] = text(files)
         if rows:
             kept[sid] = " ".join(rows)
-    return {"h": "".join(sorted(scan)), "q": kept}, stat
+    return {"h": "".join(sorted(scan)), "q": kept}, stat, words
+
+
+def dump(d):
+    return json.dumps(d, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+
+
+def check_text():
+    d = json.loads(OUT.read_text(encoding="utf8")); words, now = d.pop("t"), dict(packages())
+    bad = [sid for sid, h in words.items() if sid not in now or text(now[sid]) != h]
+    page = ("const AYAT380 = " + dump(d) + ";\n").encode() in PAGE.read_bytes()
+    print("%d stories, words changed since the verses were found: %s; page %s" % (len(words), ", ".join(bad) or "none", "as built" if page else "DIFFERS"))
+    if bad or not page:
+        sys.exit("run tools/ayat380.py --quran … again: a verse may stand in another sentence now")
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--quran", required=True); ap.add_argument("--check", action="store_true"); ap.add_argument("--list")
+    ap = argparse.ArgumentParser(); ap.add_argument("--quran"); ap.add_argument("--check", action="store_true"); ap.add_argument("--list"); ap.add_argument("--text", action="store_true")
     a = ap.parse_args()
-    d, stat = build(Quran(a.quran), a.list)
+    if a.text:
+        return check_text()
+    if not a.quran:
+        ap.error("--quran or --text")
+    d, stat, words = build(Quran(a.quran), a.list)
     if a.list:
         return
-    js = json.dumps(d, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+    js = dump(d); full = dump({**d, "t": words})   # «t», the words of each story, stays out of the page
     A, B = b"// __AYAT380_START__\n", b"// __AYAT380_END__\n"
     page = PAGE.read_bytes(); i, j = page.find(A), page.find(B)
     if i < 0 or j < i:
         sys.exit("the page has no block __AYAT380__")
     block = b"const AYAT380 = " + js.encode() + b";\n"
-    same = (page[i + len(A):j] == block, OUT.exists() and OUT.read_text(encoding="utf8") == js + "\n")
+    same = (page[i + len(A):j] == block, OUT.exists() and OUT.read_text(encoding="utf8") == full + "\n")
     print("%d stories read, %d offered, %d sentences keep their vowels, %d bytes" % (len(stat), len(d["h"]) // 6, sum(k for _, k, _ in stat), len(js)))
     print("not offered, more than half is kept: " + (", ".join("%s %d/%d" % x for x in stat if 2 * x[1] > x[2]) or "none"))
     if a.check:
         print("page %s, content/ayat380.json %s" % tuple("as built" if x else "DIFFERS" for x in same)); sys.exit(0 if all(same) else 1)
-    PAGE.write_bytes(page[:i + len(A)] + block + page[j:]); OUT.write_text(js + "\n", encoding="utf8")
+    PAGE.write_bytes(page[:i + len(A)] + block + page[j:]); OUT.write_text(full + "\n", encoding="utf8")
 
 
 if __name__ == "__main__":

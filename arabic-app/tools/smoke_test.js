@@ -28122,6 +28122,9 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       same380(r, { unread: false, done: true, foot: true, sheet: true, fit: true, books: false, text: [true, true, true, 0], strip: [1, true, true, false], tap: [true, 'absolute'], focus: [true, true, 0], focusBack: true, turn: [true, true, true, true], same: true, back: [null, 0, true], open: null, dial: null }, 'without vowels');
     } finally { await page.setViewportSize({ width: 1280, height: 720 }); }
   });
+  await check('v380-ID — the verses of «Read without vowels» were found in the words the shelf has now: a story whose words changed since then turns this red until tools/ayat380.py has run again', async () => {
+    const r = require('node:child_process').spawnSync('python3', ['tools/ayat380.py', '--text'], { cwd: path.join(__dirname, '..'), encoding: 'utf8' }); if (r.status !== 0) throw new Error((r.stdout + r.stderr).slice(0, 600)); console.log('      v380-ID: ' + r.stdout.trim());
+  });
   // <<< v380-ID
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
