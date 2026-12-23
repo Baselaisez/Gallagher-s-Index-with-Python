@@ -13,7 +13,7 @@ and a lite/premium subscription model with continuously updated content.
 | `content/grammar/` | **Global grammar registry** — one bilingual (EN/TR) note per topic, shared by every story and every analyzed upload |
 | `content/samples/` | Editorial story packages (pilot: وصية أبي حنيفة) |
 | `content/user-uploads/` | Packages produced by the LLM analyzer from user-uploaded classical texts (demo: hadith إنما الأعمال بالنيات) |
-| `prototype/` | Self-contained interactive reader prototype (open `reader.html` in a browser) |
+| `prototype/` | Self-contained interactive reader prototype (open `reader.html` in a browser). **After a clone, a branch switch or a stash run `python3 tools/build_prototype.py` in `arabic-app/` first**: git stores the page without its stories (CLAUDE.md «v380-SIZE») |
 | `tools/` | Pipeline tooling: `validate_content.py` (quality gate), `build_prototype.py` (package → reader), `analyze_text.py` (upload-your-own-text LLM analyzer), `build_review_bundle.py` (the offline reviewers' zip: reader with notes on, manifest, icons, README) |
 
 ## Status

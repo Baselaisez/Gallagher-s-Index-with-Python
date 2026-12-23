@@ -290,7 +290,8 @@ content/
   samples/<story>/  manifest.json · chapters/N.json · glossary.json · morphology.json
   user-uploads/     same shape; deeds-are-by-intentions ships its own standalone reader.html
   catalog.json      generated — index of every package (level, access, chapter count)
-prototype/reader.html   the whole app: shell + generated data block
+  page_data.lock.json generated — which data belong to the page: size and hash of every block, table and story (v380-SIZE)
+prototype/reader.html   the whole app: shell + generated data block (git stores only the shell, v380-SIZE)
 tools/
   validate_content.py   the quality gate — run it before anything else
   build_prototype.py    splices JS constants between // __DATA_START__ / // __DATA_END__
@@ -334,6 +335,10 @@ python3 tools/check_i18n.py                                 # no English without
 # — the Flutter data layer must not drift from what the packages actually hold
 node tools/pwa_test.js                                      # only when the head or sw.js changed
 ```
+
+**The one rule of v380-SIZE:** after a clone, a branch switch, a stash or `git checkout -- prototype/reader.html`, run
+`python3 tools/build_prototype.py`. Git stores the page without its data, so `git status` can be clean while the page on disk is
+empty or another branch's. The build, the gate and the release commands are the same as before.
 
 Run every command from `arabic-app/`, but `git add` from the repo root — a recurring
 foot-gun. The reader is a *renderer*; content packages are the source of truth. Never
@@ -23888,3 +23893,29 @@ The engines read their lexicon from STORIES in package order, so one new story a
 - **Measure of the index**: processor time of the first build in a fresh node, runs in turn. The median is noisy when other jobs run; compare the least.
 - **The standing check** `tools/old_readings378.js` (suite: one sentence in forty; `OLD378=all`: the whole shelf): the sentences of `content/eval/shelf_old.json` read with that shelf's stories alone and with all. A changed answer needs a verdict in `content/eval/old_readings_judged.json`; its `known` list (words the order by use lost) can only become shorter. After a release, write the new shelf into `shelf_old.json` and empty `records`.
 - **Known and open**: bare «يعاد المريض» shows «repeated» (same vowels); «لم أدخله», «لم أكرمه», «لم أعاده»: a first person of Form IV with a pronoun is read as a past behind «لم».
+
+## v380-SIZE — the page whole on disk, without its data in git (2026-12-23)
+GitHub refuses a push when any file in any of its commits has more than 104,857,600 bytes. The built page `prototype/reader.html` stood at 103.7 MB, 96 of them generated from `content/`, and two waiting branches were above the limit.
+Now **git stores the page without its four generated blocks (8.0 MB); the page on disk is the same file as before, byte for byte**. What the browser, the suite, the site and the Android build open has not changed.
+
+**The one rule.** After a clone, a branch switch, a stash or `git checkout -- prototype/reader.html`: `python3 tools/build_prototype.py`. `git status` cannot warn you: it compares only what git stores, so the page on disk may be empty or another
+branch's while the status is clean. The release tools, `pubsplit.py`, the suite, `inventory.py`, the review bundle and `analyze_text.py` look for themselves (`page_data.ensure`) and build when needed. **A probe or research script you start by hand does not**: an empty page
+stops it with the command to run, but another branch's page would be read without a word.
+
+**How it works** (`tools/page_data.py`, standard library only)
+- **The filter** `qissa-page` (`.gitattributes`; `build_prototype.py` switches it on in each clone, `git config filter.qissa-page.*`) drops what stands between the marks of CATALOG, COVERS369, SCENES377 and DATA when the page is added. A missing or doubled mark refuses the `git add`.
+- **The lock** `content/page_data.lock.json`: size and sha256 of the four blocks, of each table and of each story, one line each. The build writes it, the gate and CI require it to be current; its diff names the story that moved. Commit it with the page.
+- **Loud, not silent**: when the content gives other data than the committed lock names, `ensure` stops with «content and lock disagree», and goes on stopping until someone builds and commits. A single-package build from an empty page stops too.
+- **The speed A/B base** of the suite comes from `page_data.py whole REV OUT`, which makes the whole page of any revision, before or after v380.
+- **The size check** `page_data.py sizes` (in `local_gate.sh` and CI): fails when git stores a file above 50 MB or an unpushed commit holds one above GitHub's limit, names the commit, warns from 95 MB, and prints what is left. The page has 42 MB left, and only hand-written code uses it up.
+- The hadith reader (16.3 MB) stays whole in git: the suite opens it directly and CI does not build it.
+
+**Bringing in a branch that waits**, from the integration branch, whose tree is clean:
+1. `bash tools/merge_branch.sh BRANCH`. It takes branches from before v380 as they are: for this merge both sides are compared in the stored form (`merge.renormalize`), the data are built again from the merged content, the lock is written. Done, unless it says one of the next two things.
+2. *«BRANCH cannot be pushed as it is»*: one of its commits holds a page above the limit. When its author has stopped: `python3 tools/slim_branch.py BRANCH` (branches that share commits, such as tmp/sto376 and tmp/bal379, in ONE call), then step 1 again. It rewrites only the commits that are not
+   yet in HEAD and changes nothing but the page in them; the old head stays under `refs/original-380/`. Nobody goes on working on the old head. A branch that is checked out somewhere is refused; `--as-new` makes `BRANCH-slim` beside it instead.
+3. *Conflicts*: a conflict in `prototype/reader.html` is now a real one, in hand-written code; the script used to take one side of it silently. Settle it, `git add`, `bash tools/merge_branch.sh --continue`.
+4. Before the push: `bash tools/local_gate.sh --quick` (it ends with the size check).
+
+Do not merge such a branch with a bare `git merge` or with GitHub's button. An open branch that must take in the integration branch: `git -c merge.renormalize=true merge tmp/intNNN`, then build.
+Do not set `merge.renormalize` in the git config: all worktrees share it. **This change itself** goes in the other way round (the old tree has no filter yet): on `tmp/size380` run `bash tools/merge_branch.sh tmp/intNNN`, then in the integration tree `git merge --ff-only tmp/size380` and build.

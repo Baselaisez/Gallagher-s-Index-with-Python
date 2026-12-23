@@ -679,7 +679,7 @@ def main():
     import sys
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import page_data
-    page_data.setup()   # the git filter that stores the page without the blocks below — written once per clone
+    filtered = page_data.setup()   # the git filter that stores the page without the blocks below — written once per clone
 
     # Track whether we're doing a full discovery (for catalog write guard)
     is_full_discovery = False
@@ -808,6 +808,7 @@ def main():
     # (v380-SIZE) which data belong to the page git stores without them: size and hash of each block, constant and story
     if is_full_discovery and args.html.resolve() == (ROOT / "prototype/reader.html").resolve():
         page_data.write_lock(raw, ((st["id"], js("", st)[len("const  = "):-1].encode("utf-8")) for st in stories))
+        if filtered: page_data.refresh(raw)
     del raw
     n_tokens = sum(st["stats"]["tokens"] for st in stories)   # (wave 148) the bodies are strings now
     print(f"Rebuilt {args.html}: {len(stories)} stories, {n_tokens} tokens, "

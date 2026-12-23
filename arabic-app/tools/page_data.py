@@ -169,6 +169,18 @@ def setup():
     return True
 
 
+def refresh(b):
+    """The page was built and its hand-written code is what the index holds: tell the index its new size on disk. Without it `git status` calls the page
+    modified after every first build of a checkout, although git diff finds nothing. A page with edited code is left alone."""
+    try:
+        held = git("ls-files", "-s", "--", PAGE, ok=True)
+        now = git("hash-object", "--no-filters", "--stdin", inp=clean(b), ok=True)
+        if held and now and held.split()[1] == now.strip():
+            git("update-index", "--", PAGE, ok=True)
+    except (OSError, ValueError, IndexError):
+        pass
+
+
 def ensure(quiet=False):
     """The page on disk = this tree's code + the blocks the lock names. Otherwise it is built here. Loud when content and lock disagree."""
     try:
@@ -267,7 +279,7 @@ def sizes(rng=None):
                 big.append((int(x[2]), x[1]))
     big.sort(reverse=True)
     what = "commits of %s" % rng if rng else "commits not yet pushed"
-    print("%d %s: the largest file in them has %s bytes, %s below GitHub's limit" % (n, what, format(big[0][0], ","), mb(HARD - big[0][0])) if big else "%d %s, no file in them" % (n, what))
+    print("%d %s: the largest file in them has %s bytes, %s %s GitHub's limit" % (n, what, format(big[0][0], ","), mb(abs(HARD - big[0][0])), "ABOVE" if big[0][0] > HARD else "below") if big else "%d %s, no file in them" % (n, what))
     where = lambda o: (git("log", "--format=%h %s", "--find-object=" + o, "--reverse", *args).decode().split("\n")[0] or "?")[:90]
     for size_, o in [x for x in big if x[0] > HARD][:12]:
         bad.append("%s has %s bytes in commit «%s» - GitHub refuses the whole push. For a branch that waits: python3 tools/slim_branch.py BRANCH" % (objs[o.encode()], format(size_, ","), where(o)))
