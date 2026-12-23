@@ -1,0 +1,49 @@
+--- a/arabic-app/prototype/reader.html
++++ b/arabic-app/prototype/reader.html
+@@ -28,5 +28,5 @@
+     --ink-soft: #5A6B76;
+     --line: #E4DCCB;
+-    --accent: #0E7C74;
++    --accent: #0C736C;
+     --accent-ink: #FFFFFF;
+     --accent-soft: rgba(14,124,116,.10);
+@@ -34,5 +34,5 @@
+     --ok: #2E7D46;
+     --lvl1: #2E7D46;
+-    --lvl2: #0E7C74;
++    --lvl2: #0C736C;
+     --lvl3: #9A6814;
+     --lvl4: #B23B3B;
+@@ -81,7 +81,7 @@
+   html[data-theme="light"] {
+     --ground: #FAF6EE; --panel: #FFFDF7; --ink: #22303A; --ink-soft: #5A6B76;
+-    --line: #E4DCCB; --accent: #0E7C74; --accent-ink: #FFFFFF;
++    --line: #E4DCCB; --accent: #0C736C; --accent-ink: #FFFFFF;
+     --accent-soft: rgba(14,124,116,.10); --danger: #B23B3B; --ok: #2E7D46;
+-    --lvl1: #2E7D46; --lvl2: #0E7C74; --lvl3: #9A6814; --lvl4: #B23B3B; --irab-ink: #96402F;
++    --lvl1: #2E7D46; --lvl2: #0C736C; --lvl3: #9A6814; --lvl4: #B23B3B; --irab-ink: #96402F;
+     --shadow: 0 18px 50px rgba(34,48,58,.22); --shadow-sm: 0 3px 14px rgba(34,48,58,.10);
+   }
+@@ -108,7 +108,7 @@
+   :root[data-theme="light"], :root[data-theme="paper"] {
+     --ground: #FAF6EE; --panel: #FFFDF7; --ink: #22303A; --ink-soft: #5A6B76; --line: #E4DCCB;
+-    --accent: #0E7C74; --accent-ink: #FFFFFF; --accent-soft: rgba(14,124,116,.10);
++    --accent: #0C736C; --accent-ink: #FFFFFF; --accent-soft: rgba(14,124,116,.10);
+     --danger: #B23B3B; --ok: #2E7D46;
+-    --lvl1: #2E7D46; --lvl2: #0E7C74; --lvl3: #9A6814; --lvl4: #B23B3B; --irab-ink: #96402F;
++    --lvl1: #2E7D46; --lvl2: #0C736C; --lvl3: #9A6814; --lvl4: #B23B3B; --irab-ink: #96402F;
+     --shadow: 0 18px 50px rgba(34,48,58,.22); --shadow-sm: 0 3px 14px rgba(34,48,58,.10);
+     --sf2: #EFE8DA; --gold: #B8862F; --fire: #C9622A; --hero: #1E3F42; --hero-ink: #EDF3EF;
+@@ -3813,4 +3813,5 @@
+ section.sentence .ar-line { margin: 0; }
+ @media (max-width: 860px) { section.sentence { margin-block: var(--s6); } }
++.tabs.ws-tabs button.on { color: var(--accent); box-shadow: var(--e1), inset 0 0 0 1px var(--accent); }
+ /* ==== v380-DES END ==== */
+ </style>
+@@ -54319,5 +54320,5 @@
+ // are the theme's own tokens, so a card can never promise a look the theme does not deliver. `auto` follows the device.
+ const THEMES = {
+-  paper:    { name: { en: "Paper", tr: "Kâğıt" }, sub: { en: "Cream and teal — the reader you know", tr: "Krem ve çam yeşili — alıştığın okuyucu" }, bg: "#FAF6EE", line: "#E4DCCB", ac: "#0E7C74", ink: "#22303A" },
++  paper:    { name: { en: "Paper", tr: "Kâğıt" }, sub: { en: "Cream and teal — the reader you know", tr: "Krem ve çam yeşili — alıştığın okuyucu" }, bg: "#FAF6EE", line: "#E4DCCB", ac: "#0C736C", ink: "#22303A" },
+   murekkep: { name: { en: "Ink", tr: "Mürekkep" }, sub: { en: "Paper, ink, a quiet serif — the most book-like", tr: "Kâğıt, mürekkep, sakin serif — en «kitap» olanı" }, bg: "#F3EDE1", line: "#DED3C0", ac: "#A5432B", ink: "#1E1A16" },
+   gece:     { name: { en: "Night", tr: "Gece" }, sub: { en: "Deep navy, gold accents — for long evenings", tr: "Koyu lacivert, altın vurgu — uzun gece okumaları" }, bg: "#0E131D", line: "#283247", ac: "#E2B65C", ink: "#EEE8DA" },
