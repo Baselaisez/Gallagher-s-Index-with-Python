@@ -16816,14 +16816,16 @@ if (!CHROME) {
 
   await check('v317 — the map of the sciences (handoff 8): the progress page shows one bar per Elo area read live from state.elo, marks the weakest, and its button starts a drill in that very area — balāgha included', async () => {
     const r = await page.evaluate(() => {
-      const keep = { ...state.elo }; const out = [];
-      for (const weak of EloModel.AREAS) {
+      const keep = { ...state.elo }, keepP = state.progress, SK = GameFactory.supplyKnown, st0 = STORIES.find(s => storyParsed148(s)); const out = [];
+      // (v380-ID) the button follows the hub's pick, and the hub passes over a science whose exercise cannot be played yet: here a few sentences are read and every exercise has its questions
+      state.progress = { [st0.id]: Object.fromEntries(st0.chapters.flatMap(c => c.sentences.map(s => [progKey(s, c, st0), 1])).slice(0, 6)) }; GameFactory.supplyKnown = () => null;
+      try { for (const weak of EloModel.AREAS) {
         EloModel.AREAS.forEach(a => { state.elo[a] = a === weak ? 1001 : 1250; });
         openStats();
         const rows = [...document.querySelectorAll('.sheet.show .em-row')].map(e => [e.dataset.area, +e.querySelector('.em-n').textContent, e.classList.contains('weak')]);
         out.push({ weak, rows, go: (document.getElementById('eloMapGo') || {}).dataset.area, game: typeof COACH_GAME[weak] });
-      }
-      Object.assign(state.elo, keep); closeSheet(); return out;
+      } } finally { state.progress = keepP; GameFactory.supplyKnown = SK; Object.assign(state.elo, keep); }
+      closeSheet(); return out;
     });
     for (const o of r) {
       if (o.rows.length !== 5 || o.rows.some(([a, n, w]) => n !== (a === o.weak ? 1001 : 1250) || w !== (a === o.weak))) throw new Error('the bars: ' + JSON.stringify(o));
@@ -28081,8 +28083,10 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       openStats(); o.map = [document.querySelectorAll('.em-new380').length, document.querySelectorAll('.em-row.weak').length, body().includes(U.mapWeak), document.getElementById('eloMapGo').textContent === U.mapGo380.replace('{a}', U.coachAreas[document.getElementById('eloMapGo').dataset.area]), sheetInner.scrollWidth <= sheetInner.clientWidth + 1];
       for (let i = 0; i < 40; i++) EloModel.update(['vocab', 'sarf', 'nahw', 'adad'][i % 4], 1, true);
       const c = coachPlan({}); o.forty = [EloModel.weakest() === 'balagha', hubRecoPick().weak === 'balagha', c.area === 'balagha', c.act === 'game' && c.area !== hubRecoPick().weak && !fadingWords(3).length]; openStats(); o.one = [document.querySelectorAll('.em-new380').length, document.querySelector('.em-row[data-area="balagha"] .em-n').textContent];
-      state.elo.balagha = 1000; let hit = ''; const W = startWajh; startWajh = () => { hit = 'wajh'; }; try { openStats(); document.getElementById('eloMapGo').click(); } finally { startWajh = W; } o.same = [hubRecoPick().gid, hubRecoPick().why, hit]; return o; });
-    same380(r, { none: [null, 'new'], hub: [true, false], map: [5, 0, false, true, true], forty: [false, false, false, false], one: [1, '–'], same: ['gWajh', 'weak', 'wajh'] }, 'not tried yet');
+      state.elo.balagha = 1000; let hit = ''; const W = startWajh; startWajh = () => { hit = 'wajh'; }; try { openStats(); document.getElementById('eloMapGo').click(); } finally { startWajh = W; } o.same = [hubRecoPick().gid, hubRecoPick().why, hit];
+      // the weakest of the tried ones stands above the start value and others are untried: it keeps its mark, and the map sends where the hub does
+      Object.assign(state.elo, { vocab: 1200, sarf: 1240, nahw: 1212, adad: 1200, balagha: 1200 }); state.eloHist = []; openStats(); const mg = document.getElementById('eloMapGo'), hp = hubRecoPick(); o.above = [document.querySelector('.em-row.weak').dataset.area, hp.weak !== 'nahw', mg.dataset.area === hp.weak, mg.textContent === U.mapGo380.replace('{a}', U.coachAreas[hp.weak])]; return o; });
+    same380(r, { none: [null, 'new'], hub: [true, false], map: [5, 0, false, true, true], forty: [false, false, false, false], one: [1, '–'], same: ['gWajh', 'weak', 'wajh'], above: ['nahw', true, true, true] }, 'not tried yet');
   });
   await check('v380-ID — the reading level rests on answers about a sentence: a rhyme, a form or a note\'s mistake is not counted, a question harder than its text neither, the meaning of a whole sentence counts at the text\'s level; the suggestion goes one step at a time, says which answers it rests on, and never down because easier texts went well', async () => {
     const r = await ID380(() => { const o = {}, L = LevelEv344, T0 = todayKey(), sen = l => STORIES.find(s => s.level === l && storyParsed148(s)).chapters[0].sentences[0]; state.uiLang = 'en';

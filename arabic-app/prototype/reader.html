@@ -44221,14 +44221,14 @@ function openStats(){
 // (v317 · design handoff 8) The map of the sciences: the learner's live Elo rating in each area, read from state.elo
 // and nothing else, the weakest one marked, and one button that starts a drill there — the coach's own route.
 function eloMapHtml(){
-  const weak = EloModel.weakest(), go = weak || hubRecoPick().weak;   /* (v380-ID) */
+  const weak = EloModel.weakest(), go = hubRecoPick().weak;   /* (v380-ID) the mark says which is weakest, the button where to go next: the hub's own pick, always */
   const lo = 900, hi = Math.max(1400, ...EloModel.AREAS.map(a => state.elo[a]));
   const rows = EloModel.AREAS.map(a => { if (!EloModel.tried(a)) return `<div class="em-row" data-area="${a}"><span class="em-a">${ui().coachAreas[a]}</span><span class="em-new380">${ui().mapNew380}</span><b class="em-n">–</b></div>`;   /* (v380-ID) no rating yet: no bar, no number */
     const v = state.elo[a], pct = Math.round(Math.min(100, Math.max(6, (v - lo) / (hi - lo) * 100)));
     return `<div class="em-row${a === weak ? " weak" : ""}" data-area="${a}"><span class="em-a">${ui().coachAreas[a]}${a === weak ? ` <small>${ui().mapWeak}</small>` : ""}</span>
       <span class="em-bar" role="meter" aria-valuemin="${lo}" aria-valuemax="${hi}" aria-valuenow="${v}" aria-label="${escapeAttr(ui().coachAreas[a])}"><span style="width:${pct}%"></span></span><b class="em-n">${v}</b></div>`; }).join("");
   return `<section class="elo-map"><h4>${ui().mapTitle}</h4><p class="ref-intro">${weak ? ui().mapLead : ui().mapLead380}</p>${rows}
-    <button class="btn primary" id="eloMapGo" data-area="${go}">${(weak ? ui().mapGo : ui().mapGo380).replace("{a}", ui().coachAreas[go])}</button></section>`;
+    <button class="btn primary" id="eloMapGo" data-area="${go}">${(go === weak ? ui().mapGo : ui().mapGo380).replace("{a}", ui().coachAreas[go])}</button></section>`;
 }
 // A verb card asks for cells of the Muhtelife; a word card asks for a meaning.
 // A round asks SEVERAL cells, not one: recalling a single form lets the reader
