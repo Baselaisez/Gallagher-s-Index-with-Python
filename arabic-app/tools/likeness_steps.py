@@ -4,7 +4,7 @@
     python3 tools/likeness_steps.py --check      every rule below; exit 1 with the list where one fails
 
   1  a sentence is the story's own tokens, letter for letter, from a story of level 1–2; its parts put together give it back;
-  2  a likeness has a tool and an image; a sentence offered as «no likeness» has neither, and says why it is none;
+  2  a likeness has an image, and a tool unless it is said without one (step 4); a sentence offered as «no likeness» has neither, and says why it is none;
   3  a question has two to four different options and exactly one right one; every wrong one has its own reason; what it asks was shown before it;
   4  two new screens never follow each other;
   5  the right option is the longest (or as long as the longest) in at most half of the questions whose options are texts, in each language: length must not give it away;
@@ -31,7 +31,7 @@ def check():
         got = "".join(("" if i == 0 or s["p"][i - 1].get("j") else " ") + p["t"] for i, p in enumerate(s["p"])); w = story(s, k); two(s, k); R = [p["r"] for p in s["p"] if p.get("r")]
         if got != w: bad.append(f"{k}: «{got}» but the story has «{w}»")
         if set(R) - ROLES or len(R) != len(set(R)): bad.append(f"{k}: roles {R}")
-        if ("tool" in R) != ("image" in R) or ("tool" in R) == ("no" in s): bad.append(f"{k}: a likeness needs a tool and an image, a sentence without one needs its «no»")
+        if ("tool" in R and "image" not in R) or ("image" in R) == ("no" in s): bad.append(f"{k}: a likeness needs an image, a sentence without one needs its «no»")
         if "no" in s: two(s["no"], k)
         for m in s.get("pic", []):
             if not list((ROOT / "content/covers").glob(m + ".*")): bad.append(f"{k}: no picture «{m}»")
@@ -56,8 +56,11 @@ def check():
                 if set(o) - R: bad.append(f"{at}: «{set(o) - R}» is not in the sentence")
                 if it["ask"] not in seen: bad.append(f"{at}: «{it['ask']}» was not shown before")
             elif k in ("pick", "spoken"):
-                o = [it["s"]] + it["x"]; r = "tool" if k == "pick" else "point"
+                o = [it["s"]] + it["x"]; r = "image" if k == "pick" else "point"
                 if r not in R or any(r in {p.get("r") for p in S[x]["p"]} for x in it["x"]): bad.append(f"{at}: not exactly one right option")
+            elif k == "bare":     # the same likeness with and without its word: the one without is asked for
+                o = [it["s"]] + it["x"]; one = lambda x, r: next((p["t"] for p in S[x]["p"] if p.get("r") == r), "")
+                if "tool" in R or "image" not in R or any(not one(x, "tool") or one(x, "thing") != one(it["s"], "thing") for x in it["x"]): bad.append(f"{at}: not the same likeness with and without its word")
             elif k in ("plain", "lost", "share"):
                 o = [x["en"] for x in it["o"]]
                 if sum(bool(x.get("ok")) for x in it["o"]) != 1: bad.append(f"{at}: not exactly one right option")

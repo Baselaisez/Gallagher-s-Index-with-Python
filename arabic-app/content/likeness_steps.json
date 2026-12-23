@@ -1,6 +1,6 @@
 {
  "v": 1,
- "note": "v379-BAL: «Benzetme / Likeness», the first ladder of the balāgha course, for a reader of level 2 on. Every sentence of a question is the words of a story of this library; tools/likeness_steps.py --check reads each against its story. The names and the rule behind each step: tool = the kāf, مثل, كأن (Talkhīṣ in al-Dasūqī 3:145); the shared point = وجه الشبه, spoken or left out (mujmal: al-Subkī 2:101, al-Dasūqī 3:191; mufaṣṣal: al-Subkī 2:104, al-Dasūqī 3:198–199); the four parts (al-Sakkākī p. 355). «What is the plain sentence and what is lost» is ours, so are the notes and the translations. The Qur'an stands only at a step's end, unasked.",
+ "note": "v379-BAL: «Benzetme / Likeness», the first ladder of the balāgha course, for a reader of level 2 on. Every sentence of a question is the words of a story of this library; tools/likeness_steps.py --check reads each against its story. The names and the rule behind each step: tool = the kāf, مثل, كأن (Talkhīṣ in al-Dasūqī 3:145); the shared point = وجه الشبه, spoken or left out (mujmal: al-Subkī 2:101, al-Dasūqī 3:191; mufaṣṣal: al-Subkī 2:104, al-Dasūqī 3:198–199); the four parts (al-Sakkākī p. 355). Step 4: the word of likeness left out = مؤكد (al-Subkī 2:113), with the point left out too the strongest (2:114); knowledge and light share guidance (al-Sakkākī p. 336). «What is the plain sentence and what is lost» is ours, so are the notes and the translations. The Qur'an stands only at a step's end, unasked.",
  "review": "pending-scholarly-review",
  "sentences": {
   "safina": {
@@ -510,6 +510,169 @@
    },
    "en": "So the people broke the ice.",
    "tr": "İnsanlar buzu kırdı."
+  },
+  "nur": {
+   "st": "jumal-al-tadrib",
+   "ch": 2,
+   "sen": "s1",
+   "from": 0,
+   "to": 1,
+   "p": [
+    {
+     "t": "الْعِلْمُ",
+     "r": "thing"
+    },
+    {
+     "t": "نُورٌ",
+     "r": "image"
+    }
+   ],
+   "en": "Knowledge is light.",
+   "tr": "İlim nurdur."
+  },
+  "sanam": {
+   "st": "qisas-al-nabiyyin-1",
+   "ch": 2,
+   "sen": "s26",
+   "from": 3,
+   "to": 6,
+   "p": [
+    {
+     "t": "الصَّنَمَ"
+    },
+    {
+     "t": "الْأَكْبَرَ"
+    },
+    {
+     "t": "أَيْضًا"
+    },
+    {
+     "t": "حَجَرٌ"
+    }
+   ],
+   "no": {
+    "en": "The biggest idol really was a stone, حَجَرٌ. That is a plain fact, not a likeness.",
+    "tr": "En büyük put gerçekten taştı, حَجَرٌ. Bu düz bir bilgidir, benzetme değildir."
+   },
+   "en": "the biggest idol too is a stone",
+   "tr": "en büyük put da taştır"
+  },
+  "shajara": {
+   "st": "sahl-al-naim-wa-al-liss",
+   "ch": 1,
+   "sen": "s8",
+   "from": 0,
+   "to": 3,
+   "p": [
+    {
+     "t": "الْعِلْمُ",
+     "r": "thing"
+    },
+    {
+     "t": "شَجَرَةٌ",
+     "r": "image"
+    },
+    {
+     "t": "وَالْعَمَلُ"
+    },
+    {
+     "t": "ثَمَرُهَا"
+    }
+   ],
+   "en": "Knowledge is a tree, and work is its fruit.",
+   "tr": "İlim bir ağaçtır, amel ise onun meyvesidir."
+  },
+  "sabr": {
+   "st": "ayyub-wa-al-sabr",
+   "ch": 4,
+   "sen": "s2",
+   "from": 3,
+   "to": 8,
+   "p": [
+    {
+     "t": "الصَّبْرَ",
+     "r": "thing"
+    },
+    {
+     "t": "عِنْدَ"
+    },
+    {
+     "t": "الْبَلَاءِ"
+    },
+    {
+     "t": "هُوَ"
+    },
+    {
+     "t": "مِفْتَاحُ الْخَيْرِ",
+     "r": "image"
+    }
+   ],
+   "en": "patience in affliction is the key to good",
+   "tr": "belâ anında sabır, hayrın anahtarıdır"
+  },
+  "zayd": {
+   "st": "bayan-amthilat-al-tashbih",
+   "ch": 1,
+   "sen": "s8",
+   "from": 0,
+   "to": 1,
+   "p": [
+    {
+     "t": "زَيْدٌ",
+     "r": "thing"
+    },
+    {
+     "t": "الْأَسَدُ",
+     "r": "image"
+    }
+   ],
+   "en": "Zayd is the lion.",
+   "tr": "Zeyd aslandır."
+  },
+  "zaydka": {
+   "st": "bayan-amthilat-al-tashbih",
+   "ch": 1,
+   "sen": "s4",
+   "from": 0,
+   "to": 1,
+   "p": [
+    {
+     "t": "زَيْدٌ",
+     "r": "thing"
+    },
+    {
+     "t": "كَ",
+     "r": "tool",
+     "j": 1
+    },
+    {
+     "t": "الْأَسَدِ",
+     "r": "image"
+    }
+   ],
+   "en": "Zayd is like the lion.",
+   "tr": "Zeyd aslan gibidir."
+  },
+  "adu": {
+   "st": "kalila-05-al-samakat-al-thalath",
+   "ch": 1,
+   "sen": "s1",
+   "from": 4,
+   "to": 5,
+   "p": [
+    {
+     "t": "الثَّوْرُ"
+    },
+    {
+     "t": "عَدُوُّكَ"
+    }
+   ],
+   "no": {
+    "en": "Dimna calls the bull a real enemy, عَدُوُّكَ. It is a lie, but no likeness.",
+    "tr": "Dimne öküze gerçekten düşman diyor, عَدُوُّكَ. Bu bir yalan, ama benzetme değil."
+   },
+   "en": "The bull is your enemy.",
+   "tr": "Öküz senin düşmanındır."
   }
  },
  "steps": [
@@ -1120,6 +1283,210 @@
      "from": {
       "en": "The books' own example, with all four parts spoken (al-Sakkākī, Miftāḥ al-ʿulūm, ed. Zarzūr, p. 355; the vowels are ours).",
       "tr": "Kitapların kendi örneği; dört parça da söylenmiş (Sekkâkî, Miftâhu'l-ulûm, Zerzûr neşri, s. 355; harekeler bizden)."
+     }
+    }
+   }
+  },
+  {
+   "id": "edatsiz",
+   "ar": "زَيْدٌ الْأَسَدُ",
+   "en": "Without «like»",
+   "tr": "«Gibi» demeden",
+   "min": 4,
+   "aim": {
+    "en": "Find a likeness where no word says «like»",
+    "tr": "«Gibi» diyen söz yokken benzetmeyi bul"
+   },
+   "items": [
+    {
+     "k": "see",
+     "s": "nur",
+     "note": {
+      "en": "There is no كَ here and no مِثْلَ. Still, knowledge does not shine like a lamp: the sentence likens it to light and does not say «like».",
+      "tr": "Burada كَ de yok, مِثْلَ de. Ama ilim lamba gibi parlamaz: cümle onu ışığa benzetiyor, «gibi» demiyor."
+     }
+    },
+    {
+     "k": "part",
+     "s": "nur",
+     "ask": "image",
+     "x": [
+      "thing"
+     ],
+     "ph": "half"
+    },
+    {
+     "k": "see",
+     "s": "sanam",
+     "old": 1,
+     "note": {
+      "en": "Built in the same way, but no likeness: the idol really was a stone. Ask yourself: is the one truly the other?",
+      "tr": "Kuruluşu aynı, ama benzetme yok: put gerçekten taştı. Kendine sor: biri gerçekten öteki mi?"
+     }
+    },
+    {
+     "k": "pick",
+     "s": "shajara",
+     "x": [
+      "sanam"
+     ],
+     "ph": "half"
+    },
+    {
+     "k": "part",
+     "s": "sabr",
+     "ask": "image",
+     "x": [
+      "thing"
+     ]
+    },
+    {
+     "k": "see",
+     "s": "zayd",
+     "note": {
+      "en": "You know زَيْدٌ كَالْأَسَدِ, «Zayd is like the lion». Here كَ is gone, as if he were the lion himself. Said in this way it is stronger.",
+      "tr": "زَيْدٌ كَالْأَسَدِ, «Zeyd aslan gibidir» cümlesini biliyorsun. Burada كَ yok: sanki Zeyd aslanın kendisi. Böyle söylemek daha kuvvetlidir."
+     }
+    },
+    {
+     "k": "bare",
+     "s": "zayd",
+     "x": [
+      "zaydka"
+     ],
+     "ph": "half"
+    },
+    {
+     "k": "share",
+     "s": "nur",
+     "o": [
+      {
+       "en": "With both you find your way.",
+       "tr": "İkisiyle de yolunu bulursun.",
+       "ok": 1,
+       "why": {
+        "en": "In the dark, light shows the way. Knowledge does the same: this is the point al-Sakkākī names, guidance.",
+        "tr": "Karanlıkta ışık yol gösterir. İlim de öyle: Sekkâkî'nin söylediği ortak yön budur, hidayet."
+       }
+      },
+      {
+       "en": "You can switch both of them off.",
+       "tr": "İkisini de istediğin zaman söndürürsün.",
+       "why": {
+        "en": "A light can be put out, but not what you have learned. The point must fit both sides.",
+        "tr": "Işık söner, öğrendiğin ise sönmez. Ortak yön iki tarafa da uymalı."
+       }
+      },
+      {
+       "en": "Both can be seen with the eyes.",
+       "tr": "İkisi de gözle görülen şeylerdir.",
+       "why": {
+        "en": "Light is seen, knowledge is not. The point must fit both sides.",
+        "tr": "Işık görülür, ilim görülmez. Ortak yön iki tarafa da uymalı."
+       }
+      }
+     ]
+    },
+    {
+     "k": "plain",
+     "s": "sabr",
+     "o": [
+      {
+       "en": "Whoever is patient reaches good.",
+       "tr": "Sabreden hayra kavuşur.",
+       "ok": 1,
+       "why": {
+        "en": "A key opens what is closed: through patience a person comes to the good.",
+        "tr": "Anahtar kapalıyı açar: insan sabırla hayra ulaşır."
+       }
+      },
+      {
+       "en": "Patience keeps a person away from good.",
+       "tr": "Sabır insanı hayırdan uzak tutar.",
+       "why": {
+        "en": "A key, مِفْتَاحُ, is what opens. The likeness says the opposite.",
+        "tr": "مِفْتَاحُ «anahtar», yani açan şey. Benzetme bunun tersini söylüyor."
+       }
+      },
+      {
+       "en": "Patience is something made of iron.",
+       "tr": "Sabır demirden yapılmış bir şeydir.",
+       "why": {
+        "en": "What is meant is that a key opens, not what it is made of.",
+        "tr": "Kastedilen, anahtarın açmasıdır; neden yapıldığı değil."
+       }
+      }
+     ]
+    },
+    {
+     "k": "lost",
+     "s": "sabr",
+     "plain": {
+      "en": "Whoever is patient reaches good.",
+      "tr": "Sabreden hayra kavuşur."
+     },
+     "o": [
+      {
+       "en": "A closed door, and the hand that opens it.",
+       "tr": "Kapalı bir kapı ve onu açan el.",
+       "ok": 1,
+       "why": {
+        "en": "At the word «key» you see something closed, and patience opening it.",
+        "tr": "«Anahtar» deyince kapalı bir şeyi ve sabrın onu açtığını görürsün."
+       }
+      },
+      {
+       "en": "That good comes to the one who is patient.",
+       "tr": "Sabreden kişiye hayrın geldiği bilgisi.",
+       "why": {
+        "en": "The plain sentence says that too: whoever is patient reaches good.",
+        "tr": "Benzetmesiz cümle bunu da söylüyor: sabreden hayra kavuşur."
+       }
+      },
+      {
+       "en": "How long Ayyūb had to wait for that good.",
+       "tr": "Eyyûb'un o hayrı ne kadar beklediği.",
+       "why": {
+        "en": "The likeness does not say how long either.",
+        "tr": "Benzetme de ne kadar sürdüğünü söylemiyor."
+       }
+      }
+     ]
+    },
+    {
+     "k": "part",
+     "s": "shajara",
+     "ask": "thing",
+     "x": [
+      "image"
+     ]
+    },
+    {
+     "k": "pick",
+     "s": "sabr",
+     "x": [
+      "sanam",
+      "adu"
+     ]
+    }
+   ],
+   "name": {
+    "en": "When the word for «like» is left out, the likeness is مُؤَكَّدٌ. When the point is left out as well, it is the strongest kind; in class it is called تَشْبِيهٌ بَلِيغٌ.",
+    "tr": "«Gibi» diyen söz bırakılırsa teşbih müekkeddir (مُؤَكَّدٌ). Ortak yön de bırakılırsa en kuvvetlisi olur; derste buna teşbih-i beliğ denir (تَشْبِيهٌ بَلِيغٌ)."
+   },
+   "end": {
+    "s": "shajara",
+    "say": {
+     "en": "A man knows that there is a thief in his house, says «I know» each time, and does nothing. The story closes with this line: a tree without fruit is knowledge without work.",
+     "tr": "Adam evinde hırsız olduğunu biliyor, her defasında «biliyorum» diyor ve hiçbir şey yapmıyor. Hikâye bu cümleyle biter: amelsiz ilim, meyvesiz ağaç gibidir."
+    },
+    "book": {
+     "ar": "أَعْلَى مَرَاتِبِ التَّشْبِيهِ فِي قُوَّةِ الْمُبَالَغَةِ بِاعْتِبَارِ ذِكْرِ أَرْكَانِهِ أَوْ بَعْضِهَا حَذْفُ وَجْهِهِ وَأَدَاتِهِ",
+     "en": "The highest rank of likeness in strength, judged by which of its parts are spoken, is to leave out its point and its word.",
+     "tr": "Benzetmenin, parçalarının söylenip söylenmemesine göre en kuvvetli derecesi, ortak yönünü ve edatını bırakmaktır.",
+     "from": {
+      "en": "Al-Qazwīnī, Talkhīṣ al-Miftāḥ, in al-Subkī, ʿArūs al-afrāḥ 2:114; the vowels are ours.",
+      "tr": "Kazvînî, Telhîsü'l-Miftâh; Sübkî, Arûsü'l-efrâh 2:114 içinde; harekeler bizden."
      }
     }
    }
