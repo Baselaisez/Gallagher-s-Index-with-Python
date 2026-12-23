@@ -28061,6 +28061,37 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (!r.n || r.n !== r.m || r.bad || r.on > r.off * 1.15) throw new Error(JSON.stringify(r)); console.log('      v378-FIX: ' + r.n + ' keys, 0 differ; ' + r.on.toFixed(0) + ' ms against ' + r.off.toFixed(0) + ' ms');
   });
   // <<< v378-FIX-B
+  // >>> v380-ID
+  await check('v380-ID — a restore that fails changes nothing: a write refused at the k-th place, for every k, leaves every key as it was; a damaged or foreign file is refused before anything is touched; the caches are neither saved nor restored; a storage that dies half way keeps the old state for «Save backup»', async () => {
+    const r = await page.evaluate(() => {
+      const P = Storage.prototype, put = P.setItem, rm = P.removeItem, all = () => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); o[k] = localStorage.getItem(k); } return o; }, keep = all(), J = o => JSON.stringify(Object.keys(o).sort().map(k => [k, o[k]])), o = { bad: [] };
+      const lay = d => { localStorage.clear(); for (const k in d) put.call(localStorage, k, d[k]); };
+      const dev = { 'qissa-deck': JSON.stringify(Array.from({ length: 40 }, (_, i) => ({ lex: 'l' + i, type: 'word' }))), 'qissa-progress': '{"a":{"1:s1":1},"b":{"1:s1":1}}', 'qissa-streak': '{"days":9,"last":"x"}', 'qissa-only-here': 'zz', 'qissa-relax-1-a': '[1]', 'not-ours': 'q' };
+      const src = { 'qissa-deck': '[{"lex":"n","type":"word"}]', 'qissa-progress': '{"a":{"1:s1":1}}', 'qissa-goal': '{"reviews":7,"newWords":2}', 'qissa-new': 'n'.repeat(3000), 'qissa-relax-0-b': 'old' }, F = d => JSON.stringify({ app: 'qissa-backup', version: 1, exportedAt: '2026-12-12T10:00:00Z', data: d }), file = F(src);
+      try {
+        for (const mode of ['once', 'dead']) for (let k = 1; k <= 5; k++) { lay(dev); const b = J(all()); let n = 0; P.setItem = function(a, v){ n++; if (mode === 'once' ? n === k : n >= k) throw new Error('full'); return put.call(this, a, v); };
+          const x = Backup.importText(file); P.setItem = put; if (x === 0 ? J(all()) !== b : !(x === -1 && mode === 'dead' && JSON.stringify(JSON.parse(Backup.exportJson()).data['qissa-deck']) === JSON.stringify(dev['qissa-deck']))) o.bad.push([mode, k, x]); Backup.held = null; }
+        for (const [t, w] of [['nope', null], ['{"app":"other"}', null], [F({ ...src, 'qissa-deck': '[{' }), 0], [F({ ...src, 'qissa-progress': '[]' }), 0], [F({ ...src, 'qissa-xp': 5 }), 0]]) { lay(dev); const b = J(all()), x = Backup.importText(t); if (x !== w || J(all()) !== b) o.bad.push(['file', t.slice(0, 40), x]); }
+        lay(dev); const f = Backup.parse(file), was = state.uiLang; o.ask = ['tr', 'en'].map(l => { state.uiLang = l; return Backup.ask(f); }); state.uiLang = was; o.n = Backup.importText(file); o.after = all(); o.exp = Object.keys(JSON.parse(Backup.exportJson()).data);
+      } finally { P.setItem = put; P.removeItem = rm; Backup.held = null; lay(keep); } return o; });
+    const J = JSON.stringify; if (r.bad.length) throw new Error('not as before: ' + J(r.bad));
+    if (r.n !== 4 || r.after['qissa-only-here'] || r.after['qissa-relax-1-a'] !== '[1]' || r.after['qissa-relax-0-b'] || r.after['not-ours'] !== 'q' || r.after['qissa-new'].length !== 3000 || r.exp.some(k => /relax|not-ours/.test(k))) throw new Error('a whole restore: ' + J([r.n, r.exp]));
+    if (!/12 Aralık 2026/.test(r.ask[0]) || !/kart: 1 · başlanan hikâye: 1[\s\S]*kart: 40 · başlanan hikâye: 2[\s\S]*Bu cihazda daha fazlası var/.test(r.ask[0]) || !/12 December 2026[\s\S]*cards: 1 · stories started: 1[\s\S]*cards: 40 · stories started: 2[\s\S]*holds more/.test(r.ask[1])) throw new Error('the question shows both sides: ' + J(r.ask));
+  });
+  await check('v380-ID — the app always opens: with all eight saved values of the start cut off the library opens without an error, each is set aside under its own key, the Backup box says so, and choosing a file asks first (cancel changes nothing)', async () => {
+    const ctx = await browser.newContext(), pg = await ctx.newPage(), errs = [], asked = []; pg.on('pageerror', e => errs.push(String(e).slice(0, 160))); pg.on('dialog', d => { asked.push(d.message()); d.dismiss(); });
+    try { const K = ['deck', 'progress', 'streak', 'today', 'goal', 'elo', 'elo-items', 'elo-hist'];
+      await pg.addInitScript(K => { if (localStorage.getItem('id380')) return; localStorage.setItem('id380', '1'); localStorage.setItem('qissa-welcomed', '1'); K.forEach(k => localStorage.setItem('qissa-' + k, '{')); }, K);
+      await pg.goto(url); await pg.waitForFunction(() => document.querySelectorAll('.lib-card:not(.skel)').length > 5, null, { timeout: 60000 });
+      const a = await pg.evaluate(K => { openStats(); return { aside: K.filter(k => localStorage.getItem('qissa-aside380-' + k) === '{'), deck: state.deck.length, goal: state.goal.reviews, elo: state.elo.nahw, note: !!document.getElementById('bkAside'), before: JSON.stringify(Backup.now()) }; }, K);
+      if (errs.length || a.aside.length !== 8 || a.deck !== 0 || a.goal !== 20 || a.elo !== 1200 || !a.note) throw new Error(JSON.stringify([errs.slice(0, 2), a]).slice(0, 500));
+      const file = d => ({ name: 'b.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ app: 'qissa-backup', version: 1, exportedAt: '2026-12-12T10:00:00Z', data: d })) });
+      await pg.setInputFiles('#bkImport', file({ 'qissa-deck': '[{' })); await pg.waitForFunction(() => document.getElementById('bkMsg').textContent === ui().bkNo, null, { timeout: 5000 });
+      await pg.setInputFiles('#bkImport', file({ 'qissa-deck': '[{"lex":"n","type":"word"}]' })); for (let i = 0; i < 40 && !asked.length; i++) await pg.waitForTimeout(50);
+      const same = await pg.evaluate(b => JSON.stringify(Backup.now()) === b, a.before); if (asked.length !== 1 || !same) throw new Error('the question, and cancel: ' + JSON.stringify([asked, same]));
+    } finally { await ctx.close(); }
+  });
+  // <<< v380-ID
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
   });

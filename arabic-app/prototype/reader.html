@@ -5033,7 +5033,7 @@ Object.assign(L.en, {
   newWordsChip:"{n} new words", reviewNudge:"{n} cards ready to review",
   exportBtn:"⬇ Export (Anki)",
   bkTitle:"Backup", bkIntro:"Everything the app remembers — your deck, progress, streak, ratings and settings — as one file. Save it, move it to another phone, restore it there. Nothing leaves your device unless you send the file.",
-  bkExport:"⬇ Save backup", bkCopy:"Copy", bkImport:"Restore from file…", bkAsk:"Replace everything on this device with the backup? The app will reload.", bkDone:"{n} items restored — reloading", bkBad:"That file is not a Qissa backup.", bkCopied:"Copied — paste it somewhere safe.",
+  bkExport:"⬇ Save backup", bkCopy:"Copy", bkImport:"Restore from file…", bkAsk:"Put this backup in place of what is on this device?\n\nBackup{d}\ncards: {c} · stories started: {s}\n\nThis device now\ncards: {c2} · stories started: {s2}\n\nThe app will then open again.", bkMore:"This device holds more. To keep it, cancel and save a backup first.", bkNo:"The backup could not be put in. Everything on this device is as before.", bkHeld:"The backup could not be put in, and this device does not let the app save. Keep this page open and press «Save backup»: the file will hold everything as it was.", bkAside:"One saved part could not be read when the app opened. It was not deleted: it is set aside and goes into the backup file.", bkDone:"{n} items restored — reloading", bkBad:"That file is not a Qissa backup.", bkCopied:"Copied — paste it somewhere safe.",
   storyDone:"✓ Story finished — marked on your shelf",
   dcHead:"How it was decided", dcDabt:"Ḍabṭ engine", dcDabtSub:"vowelled the bare spelling", dcRule:"Rule engine", dcModel:"ML model", dcModelSub:"statistical — gives odds, the rule decides", dcModelNone:"not needed", dcModelNoneSub:"the rule alone decides for this word", dcAgree:"Rule and model agree", dcUnsure:"Model unsure — the rule decides", dcRuleOnly:"Decided by the rule engine",
   seEyebrow:"Story finished", seLead:"You read it from the first sentence to the last.", seSentences:"sentences", seWords:"words", seInDeck:"in your deck", seWordsHead:"Words from this story", seAddAll:"Add all", seRemoveAll:"Remove all", seHint:"Tap a word to add it to your deck or take it out. Added words come back tomorrow as review cards.", seStudy:"Study these words", seBack:"Back to the library", seEndOf:"End of the story", seFinish:"Finish the story", seDeckFull:"Your deck is full",
@@ -5065,7 +5065,7 @@ Object.assign(L.tr, {
   newWordsChip:"{n} yeni kelime", reviewNudge:"{n} kart tekrara hazır",
   exportBtn:"⬇ Dışa aktar (Anki)",
   bkTitle:"Yedek", bkIntro:"Uygulamanın hatırladığı her şey — desteniz, ilerlemeniz, seriniz, puanlarınız ve ayarlarınız — tek bir dosya olarak. Kaydedin, başka bir telefona taşıyın, orada geri yükleyin. Dosyayı siz göndermedikçe hiçbir şey cihazınızdan çıkmaz.",
-  bkExport:"⬇ Yedeği kaydet", bkCopy:"Kopyala", bkImport:"Dosyadan geri yükle…", bkAsk:"Bu cihazdaki her şey yedekle değiştirilsin mi? Uygulama yeniden yüklenecek.", bkDone:"{n} öğe geri yüklendi — yeniden yükleniyor", bkBad:"Bu dosya bir Qissa yedeği değil.", bkCopied:"Kopyalandı — güvenli bir yere yapıştırın.",
+  bkExport:"⬇ Yedeği kaydet", bkCopy:"Kopyala", bkImport:"Dosyadan geri yükle…", bkAsk:"Bu yedek, cihazdakilerin yerine konsun mu?\n\nYedek{d}\nkart: {c} · başlanan hikâye: {s}\n\nBu cihaz, şu an\nkart: {c2} · başlanan hikâye: {s2}\n\nSonra uygulama yeniden açılacak.", bkMore:"Bu cihazda daha fazlası var. Kalmasını isterseniz iptal edip önce yedek kaydedin.", bkNo:"Yedek yerine konamadı. Bu cihazdaki her şey önceki gibi duruyor.", bkHeld:"Yedek yerine konamadı ve bu cihaz şu an kayda izin vermiyor. Bu sayfayı kapatmadan «Yedeği kaydet»e basın: dosyada her şey önceki hâliyle bulunur.", bkAside:"Uygulama açılırken kayıtlı bir bölüm okunamadı. Silinmedi: ayrı duruyor ve yedek dosyasına da giriyor.", bkDone:"{n} öğe geri yüklendi — yeniden yükleniyor", bkBad:"Bu dosya bir Qissa yedeği değil.", bkCopied:"Kopyalandı — güvenli bir yere yapıştırın.",
   storyDone:"✓ Hikâye bitti — rafında işaretlendi",
   dcHead:"Nasıl karar verildi", dcDabt:"Zabt motoru", dcDabtSub:"harekesiz yazımı harekeledi", dcRule:"Kaide motoru", dcModel:"ML modeli", dcModelSub:"istatistik — ihtimal söyler, kaide karar verir", dcModelNone:"gerekmedi", dcModelNoneSub:"bu kelimede kaide tek başına karar verir", dcAgree:"Kaide ve model aynı fikirde", dcUnsure:"Model kararsız — kaide karar verdi", dcRuleOnly:"Kaide motoru karar verdi",
   seEyebrow:"Hikâye bitti", seLead:"İlk cümlesinden sonuncusuna kadar okudun.", seSentences:"cümle", seWords:"kelime", seInDeck:"destende", seWordsHead:"Bu hikâyenin kelimeleri", seAddAll:"Hepsini ekle", seRemoveAll:"Hepsini çıkar", seHint:"Dokunarak desteye ekle ya da çıkar. Eklediklerin yarın tekrar kartı olarak gelir.", seStudy:"Kelimeleri çalış", seBack:"Kütüphaneye dön", seEndOf:"Hikâyenin sonu", seFinish:"Hikâyeyi bitir", seDeckFull:"Destende yer kalmadı",
@@ -5344,6 +5344,23 @@ Object.assign(L.tr, {
 function ui(){ return L[state.uiLang] || L.en; }
 function T(v){ return (v && typeof v === "object") ? (v[state.uiLang] || v.en || "") : (v || ""); }
 
+/* (v380-ID) THE APP ALWAYS OPENS. The eight saved values the start needs, each with its empty form. One that cannot be read (cut off, or
+   not the kind it should be) is set aside under qissa-aside380-…, never thrown away, and the start goes on with the empty form; the Backup
+   box says so. Core code: it runs before everything else and reads no other name. */
+const SAVED380 = { deck: [], progress: {}, streak: { days: 0, last: "" }, today: { date: "", reviewed: 0, learned: 0, read: 0 }, goal: { reviews: 20, newWords: 5 }, elo: {}, "elo-items": {}, "elo-hist": [] };
+function parse380(k, raw){   // the value; undefined when it cannot be read
+  let v; try { v = JSON.parse(raw); } catch (e) { return undefined; }
+  if (v === null) return SAVED380[k];
+  if (typeof v !== "object" || Array.isArray(v) !== Array.isArray(SAVED380[k])) return undefined;
+  return Array.isArray(v) ? v.filter(x => x && typeof x === "object") : v;
+}
+function saved380(k){
+  const key = "qissa-" + k, raw = localStorage.getItem(key), v = raw ? parse380(k, raw) : SAVED380[k]; if (v !== undefined) return v;
+  const aside = "qissa-aside380-" + k, put = () => { if ((localStorage.getItem(aside) || "").length < raw.length) localStorage.setItem(aside, raw); localStorage.removeItem(key); };   // the longer of two damaged ones is kept
+  try { put(); } catch (e) { try { Object.keys(localStorage).filter(x => x.startsWith("qissa-relax-")).forEach(x => localStorage.removeItem(x)); put(); } catch (x) {} }   // full: the caches go first (v317)
+  return SAVED380[k];
+}
+
 // ---------- state ----------
 const state = {
   layer: localStorage.getItem("qissa-layer") || "full",
@@ -5358,22 +5375,22 @@ const state = {
     (/^tr\b/i.test(navigator.language || "") ? "tr" : "en"),
   arSize: parseFloat(localStorage.getItem("qissa-arsize")) || 1.7,
   rate: parseFloat(localStorage.getItem("qissa-rate")) || 1,
-  deck: JSON.parse(localStorage.getItem("qissa-deck") || "[]"),
-  progress: JSON.parse(localStorage.getItem("qissa-progress") || "{}"),
+  deck: saved380("deck"),   /* (v380-ID) */
+  progress: saved380("progress"),
   premium: localStorage.getItem("qissa-premium") === "1",
   // The daily loop. `streak.days` counts consecutive days on which the learner
   // did something real — graded a card or read a sentence — and `today` resets
   // itself whenever the date rolls over.
-  streak: JSON.parse(localStorage.getItem("qissa-streak") || '{"days":0,"last":""}'),
-  today: JSON.parse(localStorage.getItem("qissa-today") || '{"date":"","reviewed":0,"learned":0,"read":0}'),
-  goal: JSON.parse(localStorage.getItem("qissa-goal") || '{"reviews":20,"newWords":5}'),
+  streak: saved380("streak"),
+  today: saved380("today"),
+  goal: saved380("goal"),
   retention: parseFloat(localStorage.getItem("qissa-retention")) || 0.9,
   // a saved rating from an older build has no balagha key; fill it at the
   // starting rating rather than dropping the learner's history.
   elo: Object.assign({ vocab: 1200, sarf: 1200, nahw: 1200, adad: 1200, balagha: 1200 },
-                     JSON.parse(localStorage.getItem("qissa-elo") || "null") || {}),
-  eloItems: JSON.parse(localStorage.getItem("qissa-elo-items") || "{}"),
-  eloHist: JSON.parse(localStorage.getItem("qissa-elo-hist") || "[]"),
+                     saved380("elo")),
+  eloItems: saved380("elo-items"),
+  eloHist: saved380("elo-hist"),
   theme: localStorage.getItem("qissa-theme") || "auto",
   roles: localStorage.getItem("qissa-roles") === "1",
   taqdir: localStorage.getItem("qissa-taqdir") === "1",
@@ -44106,25 +44123,50 @@ function corpusStats(){
 // Wave 76 — the learner's state as one file. Everything the app remembers lives in localStorage under qissa-*
 // (the deck, progress, streak, ratings, settings — CLAUDE.md's key list); a backup is exactly those keys, nothing
 // derived, so a restore reproduces the device byte for byte and the boot code re-reads it on reload.
+// (v380-ID) The Relax caches (qissa-relax-*) are derived: they are neither exported nor restored nor removed. A restore checks the whole
+// file first, and a write that fails puts every old value back.
 const Backup = {
-  keys(){ const out = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith("qissa-")) out.push(k); } return out.sort(); },
-  exportJson(){ const data = {}; this.keys().forEach(k => { data[k] = localStorage.getItem(k); }); return JSON.stringify({ app: "qissa-backup", version: 1, exportedAt: new Date().toISOString(), keys: Object.keys(data).length, data }, null, 1); },
+  held: null,   // what was here before a restore that could be neither finished nor undone: «Save backup» then writes this
+  mine(k){ return !!k && k.startsWith("qissa-") && !k.startsWith("qissa-relax-"); },
+  keys(){ const out = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (this.mine(k)) out.push(k); } return out.sort(); },
+  now(){ const data = {}; this.keys().forEach(k => { data[k] = localStorage.getItem(k); }); return data; },
+  exportJson(){ const data = this.held || this.now(); return JSON.stringify({ app: "qissa-backup", version: 1, exportedAt: new Date().toISOString(), keys: Object.keys(data).length, data }, null, 1); },
   fileName(){ return "qissa-backup-" + new Date().toISOString().slice(0, 10) + ".json"; },
   download(){ const blob = new Blob(["\ufeff" + this.exportJson()], { type: "application/json" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = this.fileName(); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); },
   async share(){ const text = this.exportJson(); if (navigator.share) { try { await navigator.share({ title: "Qissa", text }); return true; } catch (e) {} } return false; },
-  // parse, validate, write — returns the number of keys restored, or null when the text is not a Qissa backup
-  importText(txt){ let j = null; try { j = JSON.parse(String(txt).replace(/^\ufeff/, "")); } catch (e) { return null; }
+  // the file as { at, data }: null when the text is not a Qissa backup, data null when a value in it is damaged
+  parse(txt){ let j = null; try { j = JSON.parse(String(txt).replace(/^\ufeff/, "")); } catch (e) { return null; }
     if (!j || j.app !== "qissa-backup" || !j.data || typeof j.data !== "object") return null;
-    const ks = Object.keys(j.data).filter(k => k.startsWith("qissa-") && typeof j.data[k] === "string"); if (!ks.length) return null;
-    this.keys().forEach(k => localStorage.removeItem(k)); ks.forEach(k => localStorage.setItem(k, j.data[k])); return ks.length; },
-  html(){ const E = escapeAttr; return `<div class="rev-ledger" id="backupBox"><h4>\u{1F4BE} ${E(ui().bkTitle)}</h4><p class="ref-intro">${E(ui().bkIntro)}</p>
+    const ks = Object.keys(j.data).filter(k => this.mine(k)), data = {}; if (!ks.length) return null;
+    for (const k of ks) { const v = j.data[k], s = k.slice(6); if (typeof v !== "string" || (SAVED380.hasOwnProperty(s) && v && parse380(s, v) === undefined)) return { at: j.exportedAt, data: null }; data[k] = v; }
+    return { at: j.exportedAt, data }; },
+  // makes the storage equal to `to`: what `to` does not hold goes, then the values that shrink, then those that grow, so that it never holds more than the larger of the two sides
+  swap(to){ const was = this.now(), len = (o, k) => k in o ? k.length + o[k].length : 0; Object.keys(was).forEach(k => { if (!(k in to)) localStorage.removeItem(k); });
+    Object.keys(to).filter(k => to[k] !== was[k]).sort((a, b) => len(to, a) - len(was, a) - len(to, b) + len(was, b)).forEach(k => localStorage.setItem(k, to[k]));
+    const is = this.now(), n = Object.keys(to); return n.length === Object.keys(is).length && n.every(k => is[k] === to[k]); },
+  // the number of values restored; null: not a Qissa backup; 0: not put in, everything as before; -1: not put in and not undone (held)
+  importText(txt){ const f = this.parse(txt); if (!f) return null; if (!f.data) return 0;
+    const old = this.now(), k0 = Object.keys(old)[0];
+    try { if (k0) localStorage.setItem(k0, old[k0]);   // a storage that takes no writes is found out before anything is touched
+      if (this.swap(f.data)) return Object.keys(f.data).length; } catch (e) {}
+    for (let i = 0; i < 3; i++) try { if (this.swap(old)) return 0; } catch (e) {}
+    this.held = old; return -1; },
+  // cards and stories started of one side, for the question before a restore
+  sum(data){ const v = k => { const r = data["qissa-" + k]; return r && parse380(k, r) || SAVED380[k]; }; return { c: v("deck").length, s: Object.values(v("progress")).filter(p => p && Object.keys(p).length).length }; },
+  ask(f){ const a = this.sum(f.data), b = this.sum(this.now()), t = new Date(f.at || NaN), d = isNaN(t) ? "" : ` (${t.toLocaleDateString(state.uiLang === "tr" ? "tr-TR" : "en-GB", { day: "numeric", month: "long", year: "numeric" })})`;
+    return ui().bkAsk.replace("{d}", d).replace("{c}", a.c).replace("{s}", a.s).replace("{c2}", b.c).replace("{s2}", b.s) + (b.c > a.c || b.s > a.s ? "\n\n" + ui().bkMore : ""); },
+  html(){ const E = escapeAttr; return `<div class="rev-ledger" id="backupBox"><h4>\u{1F4BE} ${E(ui().bkTitle)}</h4><p class="ref-intro">${E(ui().bkIntro)}</p>${this.keys().some(k => k.startsWith("qissa-aside380-")) ? `<p class="ref-intro" id="bkAside">${E(ui().bkAside)}</p>` : ""}
       <div class="rev-row"><button type="button" class="rev-act" id="bkExport">${E(ui().bkExport)}</button><button type="button" class="rev-act soft" id="bkCopy">${E(ui().bkCopy)}</button><label class="rev-act soft">${E(ui().bkImport)}<input type="file" id="bkImport" accept=".json,application/json" hidden></label><span class="rev-msg" id="bkMsg"></span></div></div>`; },
   bind(root){ const self = this, q = id => root.querySelector("#" + id), msg = t => { const m = q("bkMsg"); if (m) m.textContent = t; };
     const ex = q("bkExport"); if (ex) ex.addEventListener("click", async () => { if (NATIVE_SHELL && await self.share()) return; self.download(); });
     const cp = q("bkCopy"); if (cp) cp.addEventListener("click", () => { const t = self.exportJson(); const done = () => msg(ui().bkCopied);
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, () => { window.prompt(ui().bkCopy, t); }); else window.prompt(ui().bkCopy, t); });
     const im = q("bkImport"); if (im) im.addEventListener("change", () => { const f = im.files && im.files[0]; if (!f) return; const r = new FileReader();
-      r.onload = () => { if (!window.confirm(ui().bkAsk)) return; const n = self.importText(r.result); if (n === null) { msg(ui().bkBad); return; } msg(ui().bkDone.replace("{n}", n)); setTimeout(() => location.reload(), 600); }; r.readAsText(f); }); }
+      im.value = "";   /* the same file can be chosen again */
+      r.onload = () => { const f = self.parse(r.result); if (!f) { msg(ui().bkBad); return; } if (!f.data) { msg(ui().bkNo); return; } if (!window.confirm(self.ask(f))) return;
+        const n = self.importText(r.result); if (n < 1) { msg(n ? ui().bkHeld : ui().bkNo); return; } msg(ui().bkDone.replace("{n}", n));
+        setTimeout(() => { self.importText(r.result); location.reload(); }, 600); };   /* once more: what the open page wrote in between does not stay */
+      r.onerror = () => msg(ui().bkBad); r.readAsText(f); }); }
 };
 function openStats(){
   if (bodyGate341(() => openStats())) return;   /* (v341-S) */
