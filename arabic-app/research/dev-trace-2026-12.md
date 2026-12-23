@@ -2223,3 +2223,30 @@ Decided: the rest of v373 goes into the next upload, after its gates.
 
 **The owner said:** «Better speed and optimisatiın»; then «Deploy has not succesful? Why?» He was told the last deploy succeeded, that the red mark may be this morning's CI failure on `76f9e981` (repaired since), and that a returning browser shows a new build one opening late. He has not answered yet.
 **Waiting on people:** Colab round 3; the vowels of the 60 sentences; the earlier list.
+
+## 2026-12-23 12:22 UTC — scheduled trace: the owner froze the exam and asked for more of everything; five new agents; v374-WEB's release run has one speed failure
+
+**The owner said:**
+- (about 12:00, Turkish) He checked the 60 exam sentences (F01–F30, G01–G30): all correct in naḥw, ṣarf and spelling; «Test setini bu hâliyle sabitleyebiliriz». Four spelling rules: the connecting alif bare everywhere; no sukūn on long-vowel letters or on the lām of «ال» before a sun letter; fatḥatān on the letter before alif / alif maqṣūra; no dagger alif. Accepted second readings to be weighed in the error analysis. «Şimdi bir sonraki adıma geçebilirsin.»
+- (about 12:15) «Do what you recommend. More stories more resources more extractions. Search on shamile for more texts like stories and fiqh texts of Hanafi school some crucial and interesting subjects. More stories and darb al-masal stories. More sources of classical arabic to extract rules and feeding engines. Deepening the optimisation and model. More LLM and ML. Better in games and atölye. Design for providing more dopamin for users. Go on do your best. Use necessary skills You can inspire from Du Chineese dualingo and kind of best language apps. Go deeper. Apply the last weeks tasks. Continue to stories. Also the neural network educational LLMs we can start. Here we go»
+
+**Decided:**
+- The exam is frozen: sha256 4b11196e… (his upload without its 3-byte BOM, every column equal). Format check by counts only: his four rules hold with 0 exceptions, bare column right in 60 of 60, 519 words. The second readings were written before any run (alternates v2, sha256 036a5332…: his list, plus one of 22 Dec that is not on it; he was told). Two result tables, strict first. **No engine or model has been run on it.**
+- **Weakness recorded:** background text attached to a coordinator message showed the ML agent the owner's note, which names some exam words. Tables, lists, pages and students were frozen before; nothing for round 4 may be chosen from those words.
+- Sentences the ENGINE vowels will be shown by his spelling rules (today it writes هٰذَا / ذٰلِكَ and a vowel on some imperatives' alif). Authored stories stay as they are.
+- al-Nadwī's Sīra is not continued for now: the rights decision is the owner's.
+- Motivation design: no loss threats, no random prizes, no celebration over Qurʾān or ḥadīth.
+
+**Measured:** v374-ML, typed DEV, 2,833 words, on the page before v373: live 1,983 right (70.00 %), bare table L 2,047 (72.26 %), L with all guards 2,053 (72.47 %). Guards against bare L: 6 put right, 0 spoiled. Certain set identical (411 words). The stop does not fire. Nothing is measured on v486 yet. Labels and spelling rules: only the dagger alif rule is broken (1,042 letters in training); the effect on training was not measured, 4 of about 523,000 letters teach something else.
+
+**FAILED:**
+- **v374-WEB's release run** (`<scratchpad>/rel374.sh`, on `ca172fc6`, since 11:32): gates and inventory pass; in the whole suite **v350 fails**: the sentence sheet paints in 662 ms, budget 600. Older runs lie between 337 and 858 ms, so it may be noise; an A/B against v486's page decides. The budget stays. The run is not over. Nothing is pushed.
+- **v374-QWD's near-whole suite on `e277df27`: 740 pass, 3 FAIL**, none of the first five: v350 (634 ms), v352-U (one control under 44 px in Turkish), v368-M (19 ms). A/B queued.
+
+**Running (one shared queue; the lock is held by the release run):**
+- **v375-WEB** (/home/user/q-web374, `3c78cd8f`, `<scratchpad>/web375/`): all five points written; full visit computed at 11.2 MB (packs) or 8.15 MB (stored Brotli). All 44 lab tools read no story before the shelf is in. Browser runs and timing pairs still queued.
+- **v374-ML** (/home/user/q-ml373, `e397f5c3`, `<scratchpad>/ml373/`): v486 measures queued.
+- **v374-QWD** (/home/user/q-qwd374, `e277df27`, `<scratchpad>/qwd374/`).
+- **New at 12:20, rules in `<scratchpad>/rules376.md`, just started:** v376-STO (stories, proverb tales; /home/user/q-sto376), v376-FQH (Hanafi fiqh; q-fqh376), v376-RUL (new grammar books; q-rul376, stacked on QWD's branch), v376-GAM (games, atölye, motivation; q-gam376), v376-LLM (educational LLM for his Colab; q-llm376). Scratch: `<scratchpad>/<name>376/`.
+
+**Waiting on people:** Colab round 3; the earlier list without «the vowels of the 60 sentences», which is done.
