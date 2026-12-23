@@ -6529,6 +6529,7 @@ function showToast(msg){
   toastTimer = setTimeout(() => t.classList.remove("show"), 2800);
 }
 function markRead(sen, ch){
+  Visit380.own();   // (v380-ID)
   if (!CUR) return;
   const prog = state.progress[CUR.id] || (state.progress[CUR.id] = {});
   const senId = progKey(sen, ch || (typeof sen === "string" ? null : (SENTENCE_FLAT.find(f => f.sen === sen) || {}).ch), CUR);
@@ -6549,7 +6550,7 @@ function markRead(sen, ch){
 const Read380 = {
   mark(st, chs){ if (!st || storyLocked(st)) return 0; const p = state.progress[st.id] || {}, got = chs.filter(ch => ch.sentences.length && !chapterRead(st, ch)); let n = 0;
     for (const ch of got) for (const s of ch.sentences) if (!senRead(p, s, ch, st)) p[progKey(s, ch, st)] = n++ ? 2 : 1;
-    if (!n) return 0; state.progress[st.id] = p; localStorage.setItem("qissa-progress", JSON.stringify(state.progress)); countActivity("read");
+    if (!n) return 0; Visit380.own(true); state.progress[st.id] = p; localStorage.setItem("qissa-progress", JSON.stringify(state.progress)); countActivity("read");
     const t = rollDay(); t.chDone = (t.chDone || 0) + got.length; lessonSave(t); got.forEach(ch => refreshChapterMarks(st, ch)); try { Vis366.refreshRing(); } catch (e) {}
     if (Next378.done(st)) { const e = storyEl.querySelector(".story-end-cta .rd380"); if (e) e.remove(); } return n; },
   chapter(st, ch){ if (!this.mark(st, [ch])) return; Chap376.fresh(st, ch); const b = storyEl.querySelector(`.ch-end[data-ch="${chN(ch)}"] button`); if (b) b.focus({ preventScroll: true }); if (Next378.done(st)) this.end(st); },
@@ -6633,7 +6634,7 @@ function coverArt(st, theme = coverTheme340()){
 function renderLibrary(){
   stopPlayAll();
   const fresh368 = !!CUR || !Door368.booted || Door368.lv !== (state.myLevel || 0); Door368.booted = true; Door368.lv = state.myLevel || 0;   // (v368-D) a door opened anew — the boot, back from a story, a new level — lands on the student's level
-  RENDER_GEN++; STORY_RENDER_FLUSH = null; WIN362.reset(); WIN362.story = null;
+  RENDER_GEN++; STORY_RENDER_FLUSH = null; WIN362.reset(); WIN362.story = null; Visit380.end();
   CUR = null; GLOSSARY = {}; MORPH = {}; CHAPTERS = [];
   document.body.classList.add("lib-mode");
   document.getElementById("backLib").hidden = true;
@@ -7027,11 +7028,25 @@ function resumeScroll(){
   hit.sec.classList.add("resume-target");
   hit.sec.addEventListener("animationend", () => hit.sec.classList.remove("resume-target"), { once: true });
 }
+/* (v380-ID) a jump into another text (a search hit, a card's sentence, an example of a note) is a VISIT: «continue» stays with the story in hand, the
+   jump marks no sentence, and one button in the bar leads back to the place he left. The library, or a story opened by hand, ends it. A visit that began
+   in the library has nowhere to lead back to: there the first sentence he reads himself makes it the story in hand; «I have read this chapter» does so
+   always, and so does a sentence of his own when the story in hand is finished. Early code: openStory, markRead and renderLibrary read it. */
+const Visit380 = { at: null, from: null,
+  where(){ const e = (activeWordEl && activeWordEl.isConnected && activeWordEl.closest(".sentence")) || [...storyEl.querySelectorAll(".sentence")].find(x => x.getBoundingClientRect().bottom > 120), f = e && SENTENCE_FLAT.find(x => x.sec === e); return f ? { id: CUR.id, ch: f.ch.n, sid: f.sen.id } : { id: CUR.id }; },
+  begin(st){ const f = this.at && this.from || (CUR ? this.where() : null); if (st.id === state.lastRead || !STORIES.some(s => s.id === state.lastRead)) return this.end(); this.at = st.id; this.from = f && f.id !== st.id ? f : null; },
+  end(){ this.at = this.from = null; this.bar(); },
+  own(sure){ if (!this.at || !CUR || CUR.id !== this.at || (this.from && !sure && continueStory())) return; state.lastRead = this.at; localStorage.setItem("qissa-lastread", this.at); if (!this.from) this.at = null; },
+  bar(){ const old = document.getElementById("back380"); if (old) old.remove(); const f = this.from, st = f && STORIES.find(s => s.id === f.id); if (!st) return; const b = document.createElement("button"), U = ui();
+    b.id = "back380"; b.type = "button"; b.className = "tbtn"; b.style.cssText = "flex:1 0 100%;justify-content:center"; b.textContent = U.bk380.replace("{s}", T(st.title) || st.title.ar) + (f.ch && st.chapters.length > 1 ? U.bk380Ch.replace("{n}", chOrd362(st, f.ch)) : "");
+    b.addEventListener("click", () => { if (f.sid) jumpTo(f.id, f.sid, null, f.ch); else openStory(st, true); }); document.querySelector("nav.controls").appendChild(b); },
+};
 function openStory(st, resume){
   if (st && bodyGate341(() => openStory(st, resume), st.id)) return;   /* (v341-S) its body first */
   stopPlayAll();
   CUR = st; GLOSSARY = st.glossary; MORPH = st.morph; CHAPTERS = st.chapters;
-  if (STORIES.length > 1) {
+  if (Visit380.at && Visit380.at !== st.id) Visit380.end(); else Visit380.bar();   // (v380-ID)
+  if (STORIES.length > 1 && !Visit380.at) {
     state.lastRead = st.id;
     localStorage.setItem("qissa-lastread", st.id);
   }
@@ -25406,7 +25421,7 @@ function jumpTo(storyId, senId, ti, chN){
   const wantCh = chN === undefined || chN === null || Number.isNaN(chN) ? null : Number(chN);
   const tc362 = (st.chapters || []).find(c => (wantCh === null || c.n === wantCh) && (c.sentences || []).some(s => s.id === senId));   // (v362-S)
   let alone371 = false;
-  if (!CUR || CUR.id !== st.id) { WIN362.at = tc362 ? tc362.n : null; WIN362.alone = alone371 = !!tc362 && window.__QISSA_JUMP371 !== false; openStory(st); }   // (v371-W) its chapter alone in this task
+  if (!CUR || CUR.id !== st.id) { WIN362.at = tc362 ? tc362.n : null; WIN362.alone = alone371 = !!tc362 && window.__QISSA_JUMP371 !== false; Visit380.begin(st); openStory(st); }   // (v371-W) its chapter alone in this task
   closeSheet();
   if (WIN362.on) { if (tc362) ensureChapter362(tc362.n); } else flushStoryRender();
   const found = SENTENCE_FLAT.find(({ sen, ch }) => sen.id === senId && (wantCh === null || ch.n === wantCh));
@@ -25421,7 +25436,7 @@ function jumpTo(storyId, senId, ti, chN){
     if (se.scrollTop + se.clientHeight >= se.scrollHeight - 1 && WIN362.fill()) found.sec.scrollIntoView({ block: "center" }); }
   const words = found.sec.querySelectorAll(".word");
   const w = words[ti];
-  if (w) { markRead(found.sen, found.ch); openWord(found.sen.tokens[ti], w, null, { sen: found.sen, ti }); }
+  if (w) { if (!Visit380.at) markRead(found.sen, found.ch); openWord(found.sen.tokens[ti], w, null, { sen: found.sen, ti }); }
 }
 
 // Every word from one root, across every story. The root chip in the word sheet
@@ -60819,8 +60834,8 @@ const Next378 = {
   best(xs){ let b = xs[0], v = -1; for (const st of xs) { const s = this.share(st); if (s !== null && s > v) { b = st; v = s; } } return b || null; },
   sort(a, b){ const s = this.shares(), x = s[a.id], y = s[b.id]; return (y === undefined ? -1 : y) - (x === undefined ? -1 : x); },
 };
-Object.assign(L.en, { rd380Ch: "I have read this chapter", rd380All: "It also marks the rest of the sentences as read.", nx380: "Next" });
-Object.assign(L.tr, { rd380Ch: "Bu bölümü okudum", rd380All: "Kalan cümleler de okundu olarak işaretlenir.", nx380: "Sırada" });
+Object.assign(L.en, { rd380Ch: "I have read this chapter", rd380All: "It also marks the rest of the sentences as read.", nx380: "Next", bk380: "← Back to {s}", bk380Ch: ", chapter {n}" });
+Object.assign(L.tr, { rd380Ch: "Bu bölümü okudum", rd380All: "Kalan cümleler de okundu olarak işaretlenir.", nx380: "Sırada", bk380: "← Dön: {s}", bk380Ch: ", {n}. bölüm" });
 Object.assign(L.en, { ms378Chip: "Map of the rulings", kn378: "{p}% familiar", pl378Go: "Find it with a few questions" });
 Object.assign(L.tr, { ms378Chip: "Mesele haritası", kn378: "%{p} tanıdık", pl378Go: "Birkaç soruyla bul" });
 const Joy376 = {
