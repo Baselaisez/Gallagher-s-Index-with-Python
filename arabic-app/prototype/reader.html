@@ -3823,7 +3823,7 @@ body:not(.lib-mode) header.app.has377::before { display: none; } header.app.has3
 .chapter-head > span:first-child { flex: none; white-space: nowrap; }   /* «Chapter 1» stays whole beside a long title */
 .ch-nav-row { scrollbar-width: none; } .ch-nav-row::-webkit-scrollbar { display: none; } .ch-pill[aria-current] { border-color: var(--accent); color: var(--accent); }
 /* a row that scrolls cuts what stands out of it: the finger's 44 px and the mark of a chapter that was read stay inside it */
-.ch-nav.ch-nav-row { padding-block: var(--s3); margin-block: 0 var(--s2); } .ch-nav-row .ch-pill { display: inline-flex; align-items: center; gap: .3em; }
+.ch-nav.ch-nav-row { padding-block: var(--s3); margin-block: 0 var(--s2); } .ch-nav-row + .chapter-head { margin-top: calc(1.6rem - var(--s3)); /* the row's foot is part of the gap: the first sentence stands where it stood */ } .ch-nav-row .ch-pill { display: inline-flex; align-items: center; gap: .3em; }
 .ch-nav-row .ch-pill[data-state="read"]::after, .ch-nav-row .ch-pill[data-state="qdone"]::after, .ch-nav-row .ch-pill[data-state="recalled"]::after { content: ""; }
 .ch-nav-row .ch-pill[data-state="read"]::before, .ch-nav-row .ch-pill[data-state="qdone"]::before { content: "\2713"; order: 1; } .ch-nav-row .ch-pill[data-state="recalled"]::before { content: "\2605"; order: 1; color: var(--ok); }
 @media (hover: hover) and (pointer: fine) { .ch-nav.ch-nav-row { scrollbar-width: thin; } .ch-nav-row::-webkit-scrollbar { display: block; height: 6px; } }
