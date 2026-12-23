@@ -7,13 +7,14 @@ paradigm the story packages store and requires the cells to be the stored ones, 
 
 from __future__ import annotations
 
+import json
 import re
 import unittest
 from pathlib import Path
 
 from qissa_core.core_grammar.sarf.bab import ShelfIndex, attested, nfc
 from qissa_core.core_grammar.sarf.lamiyya import MafalaBuilder, PassiveVowelRule
-from qissa_core.core_grammar.sarf.tasrif import Conjugator, Endings, RootClassifier
+from qissa_core.core_grammar.sarf.tasrif import Conjugator, Endings, FormIPassive, RootClassifier
 
 CONTENT = Path(__file__).resolve().parents[2] / "content"
 
@@ -92,6 +93,35 @@ class Passive(unittest.TestCase):
         cls = C.classifier.classify("ق و ل")
         pm, pu = C.passive(cls, "I", C.derive(cls, "I", 1))
         self.assertEqual((pm[0], pu[0]), ("قِيلَ", "يُقَالُ"))
+
+    @staticmethod
+    def tables(C: Conjugator, root: str):
+        """What the lab draws for the passive of Form I, for every bāb it builds."""
+        cls = C.classifier.classify(root)
+        built = [C.derive(cls, "I", bab) for bab in range(1, 7)]
+        return cls, [C.passive(cls, "I", d) for d in built if d.get("ok")]
+
+    def test_lab_majhul380(self) -> None:   # the cells written from the books before the code: 24 roots × 2 tenses × 14 persons
+        X = json.loads((Path(__file__).parent / "majhul380.json").read_text(encoding="utf-8"))
+        C = Conjugator()
+        self.assertGreaterEqual(len(X["rows"]), 24)
+        for row in X["rows"]:
+            want = tuple([nfc(w) for w in row[k].split()] for k in ("mazi", "mudari"))
+            self.assertEqual([len(w) for w in want], [14, 14])
+            _, got = self.tables(C, row["root"])
+            self.assertTrue(got, row["root"])
+            for p in got:
+                self.assertEqual(tuple(p or ()), want, row["root"])
+        for root in X["none"]["roots"]:
+            _, got = self.tables(C, root)
+            self.assertTrue(got and not any(got), root)
+
+    def test_lab_majhul380_leaves_the_rest(self) -> None:   # sound, doubled, hollow, defective, joined lafīf; hamza first or middle in a sound root
+        C, old = Conjugator(), FormIPassive()
+        for root in ("ن ص ر", "م د د", "ق و ل", "ب ي ع", "غ ز و", "ر م ى", "ر و ي", "ح ي ي", "أ خ ذ", "أ ك ل", "س أ ل", "ر أ س"):
+            cls, got = self.tables(C, root)
+            for p in got:
+                self.assertEqual(p, old.cells(" ".join(cls.rs), cls.type), root)
 
     def test_book_forms_behind_the_flag(self) -> None:
         page, book = PassiveVowelRule(), PassiveVowelRule(page_compat=False)

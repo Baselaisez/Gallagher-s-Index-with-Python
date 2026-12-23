@@ -37,3 +37,19 @@ indexes (a learner who types «يُبِيَعُ» is read as if it were a word).
 Measured with the Python twin against the shelf's stored paradigms (the books' forms as the packages hold them): 2,025 paradigms. 1,968 are
 equal in every māḍī, muḍāriʿ and amr cell. 57 differ: 56 only by the spellings of row 6 or the final alif behind a yāʾ (يَحْيَى ↔ يَحْيَا, ʿIzzī
 L268; both tolerated by the page's audit), and 1 by row 4 (ذ خ ر VIII). 4 more are refused (row 5).
+
+## C · The lab's Form I passive goes by the root's base (v380, 2026-12-23; pending-scholarly-review)
+
+The lab drew every hamzated root as a sound verb (أُتِيُوا، يُؤْتَيُ، جُيِئَ، أُمِمَ), seated a last hamza by its own vowel (يُقْرَؤُ) and wrote a sukūn on the
+long wāw (يُوْعَدُ). Now `labFormI380` in the page and `LabFormI` in `tasrif/passive.py` build it by the base class and seat the hamza afterwards. The
+expected cells were written from the books first: `qissa_core/tests/majhul380.json` (24 roots, both tenses, fourteen persons, book and line).
+`MaqsudEngine.majhul` and `.seat` are unchanged.
+
+For the hoca:
+
+| # | question | what the lab does now |
+|---|---|---|
+| 7 | the passive of وَأَدَ، وَأَلَ، وَأَمَ، وَأَى، يَئِسَ (a weak fāʾ before a hamza): our books print none, but they give the pattern (ʿIzzī L308 «وَوَأَى يَئِي كَوَقَى يَقِي»; Marāḥ L677 counts وَأَدَ to the mithāl), so the past is وُئِدَ, وُئِيَ. Open is the seat in the present: يُوأَدُ (Marāḥ L683, by its own vowel) or يُوءَدُ (the later convention behind a long wāw, and what the lab's seat writes)? And the passive of أ ي ي and of ي م م: no book of ours has it | no table; before v380 the lab showed the right past وُئِدَ beside the wrong present يُوْأَدُ |
+| 8 | the speaker's cell of أَمَّ and آلَ: أُؤَمُّ، أُؤَالُ, or the second hamza turned to a wāw (أُوَمُّ، أُوَالُ)? ʿIzzī L290 speaks only of a second hamza that is sākin | أُؤَمُّ، أُؤَالُ |
+| 9 | the passive of a yāʾī mithāl in Form I: ʿIzzī L173 and Maqṣūd L601 give the rule on أَيْسَرَ (يُوسِرُ), none prints it for Form I | يُوسَرُ by the rule |
+| 10 | يُحْيَى (as before): ʿIzzī L268 writes the active يَحْيَا | unchanged |
