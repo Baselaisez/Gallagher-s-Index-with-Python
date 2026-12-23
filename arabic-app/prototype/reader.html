@@ -5914,7 +5914,7 @@ const LIB_SOURCES = [
   // (v348-A) the proverbs and the tales behind them — al-Bakrī's Faṣl al-maqāl, verbatim (one package per proverb, ids mathal-*)
   { id: "amthal",   k: "Amthal",   ar: "الْأَمْثَال",     test: id => /^mathal-/.test(id) },
   // (v352-K) readings from the books of Arabic — Ibn Jinnī's own prose from al-Khaṣāʾiṣ, verbatim, fully vowelled (ids khasais-*)
-  { id: "kutub",    k: "Kutub",    ar: "مِنْ كُتُبِ الْعَرَبِيَّةِ", test: id => /^khasais-/.test(id) },
+  { id: "kutub",    k: "Kutub",    ar: "مِنْ كُتُبِ الْعَرَبِيَّةِ", test: id => /^(khasais-|bayan-)/.test(id) },   // (v379-STO) short received passages rich in tashbīh and istiʿāra, for the course in balāgha (ids bayan-*)
   // (v358-T) short accounts from Ibn Saʿd's al-Ṭabaqāt al-kubrā — verbatim with their isnāds, fully vowelled (ids tabaqat-*)
   { id: "tabaqat",  k: "Tabaqat",  ar: "مِنَ الطَّبَقَاتِ الْكُبْرَى", test: id => /^tabaqat-/.test(id) },
   { id: "practice", k: "Practice", ar: "التَّدْرِيب",    test: id => /^(jumal-al-tadrib|deeds-are-by-intentions)$/.test(id) },

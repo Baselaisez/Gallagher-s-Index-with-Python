@@ -21964,6 +21964,46 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (bad.length) throw new Error(bad.slice(0, 8).join(' | ') + (bad.length > 8 ? ' … +' + (bad.length - 8) : ''));
     console.log('      twelve tales, ' + Object.values(IDS).reduce((a, x) => a + x[0], 0) + ' sentences, ' + Object.values(IDS).reduce((a, x) => a + x[1], 0) + ' tokens; new words per tale ' + news.join(' ') + '; Level 1 now ' + r.l1 + ' texts, Level 2 ' + r.l2);
   });
+  await check('v379-STO — seven received passages for the course in balāgha (Ibn al-Qayyim, Ibn Ḥazm, Ibn al-Jawzī, al-Zamakhsharī, two from Kalīla; al-Jurjānī\'s own examples for Level 2): the book\'s own letters word for word, the one correction named, every place where words are left out marked «[…]» in the text; and the table of their likenesses: every span is a piece of its sentence, every label stands on a sentence of a book, and it says what is the author\'s and what is ours', async () => {
+    const fs = require('fs'), path = require('path'), J = JSON.stringify, ROOT = path.join(__dirname, '..'), rd = p => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8')), bad = [];
+    // [chapters, sentences, tokens, level]
+    const IDS = { 'bayan-shajarat-al-sana': [1, 11, 96, 4], 'bayan-kalimat-ibn-hazm': [1, 9, 77, 4], 'bayan-yawm-al-id': [1, 9, 86, 4], 'bayan-al-ilm-wa-al-amal': [1, 11, 86, 4],
+      'bayan-al-rajul-fi-al-bir': [2, 19, 202, 4], 'bayan-jurh-al-lisan': [1, 9, 67, 4], 'bayan-amthilat-al-tashbih': [1, 8, 48, 2] };
+    const COR = { 'bayan-jurh-al-lisan': [['ونلر', 'ونار']] };
+    if (J(rd('research/stories379.json').slugs.slice().sort()) !== J(Object.keys(IDS).sort())) bad.push('research/stories379.json names other packages than this check pins');
+    const r = await page.evaluate(() => Object.fromEntries(STORIES.filter(s => /^bayan-/.test(s.id)).map(st => { const S = st.chapters.flatMap(c => c.sentences.map(s => ({ c: c.n || c.id, s })));
+      return [st.id, { shelf: sourceOf(st), shelves: LIB_SOURCES.filter(x => x.test(st.id)).length, n: [st.chapters.length, S.length, S.reduce((a, x) => a + x.s.tokens.length, 0), st.level], words: S.flatMap(x => x.s.tokens.map(t => (t.s || t.surface).full)), verbs: S.flatMap(x => x.s.tokens.filter(t => t.pos === 'verb').map(t => (t.s || t.surface).full)) }]; })));
+    if (J(Object.keys(r).sort()) !== J(Object.keys(IDS).sort())) bad.push('on the shelf: ' + Object.keys(r));
+    const fold = w => w.normalize('NFC').replace(/[\u064b-\u0652\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/[^\u0621-\u064a]/g, '');
+    const SUN = 'تثدذرزسشصضطظلن', spell = (w, verb) => /[\u0670\u0671]/.test(w) || /[اآى]\u0652|\u064f\u0648\u0652|\u0650\u064a\u0652|[اى]\u064b/.test(w) || /^(?:[وف]\u064e|[بل]\u0650|ك\u064e)?ا[\u064e\u064f\u0650]/.test(w) || (!verb && new RegExp('ال\u0652[' + SUN + ']').test(w));
+    const G = {}; for (const d of fs.readdirSync(path.join(ROOT, 'content/samples'))) { const f = 'content/samples/' + d + '/glossary.json'; if (IDS[d] || !fs.existsSync(path.join(ROOT, f))) continue; for (const [k, e] of Object.entries(rd(f).entries)) (G[k] = G[k] || []).push(e.lemma); }
+    const lem = s => String(s || '').normalize('NFC').replace(/[\u064b-\u0652\u0670]/g, ''), CV = rd('content/covers.json').stories, SENT = {}; let gaps = 0;
+    for (const [id, want] of Object.entries(IDS)) {
+      const p = r[id]; if (!p) continue; if (J(p.n) !== J(want) || p.shelf !== 'kutub' || p.shelves !== 1) bad.push(id + ' ' + J([p.n, p.shelf, p.shelves]));
+      const a = rd('content/samples/' + id + '/manifest.json').attribution, left = (COR[id] || []).slice(), ours = [], og = [];
+      for (let c = 1; c <= want[0]; c++) for (const s of rd('content/samples/' + id + '/chapters/' + c + '.json').sentences) { SENT[id + '/' + c + '/' + s.id] = s.tokens.map(t => t.surface.full);
+        if (!s.translation.en || !s.translation.tr) bad.push(id + ':' + s.id + ' translation');
+        for (const t of s.tokens) { ours.push(fold(t.surface.full)); if (/\[…\]/.test(t.punctAfter || '')) og.push(ours.length); if (!['ar', 'en', 'tr'].every(l => String((t.irab || {})[l] || '').trim().length > 3)) bad.push(id + ':' + s.id + ' «' + t.surface.full + '» iʿrāb'); } }
+      // the span: words in order, and the number of words before every «[…]» that is not at its two ends
+      const src = [], sg = []; for (const w of fs.readFileSync(path.join(ROOT, 'research/sources', id + '-src.txt'), 'utf8').split('\n').filter(l => l.trim() && !l.startsWith('#')).join(' ').split(/\s+/)) { if (w.includes('[…]')) sg.push(src.length); const f = fold(w); if (f) src.push(f); }
+      if (src.length !== ours.length) bad.push(id + ': ' + ours.length + ' words, the span has ' + src.length); else src.forEach((w, k) => { if (w === ours[k]) return; const i = left.findIndex(([x, y]) => fold(x) === w && fold(y) === ours[k]); if (i < 0) bad.push(id + ': «' + ours[k] + '» for the span\'s «' + w + '»'); else { if (![a.en, a.tr].every(t => t.includes('«' + left[i][0] + '»'))) bad.push(id + ': the correction is not in the note'); left.splice(i, 1); } });
+      if (left.length) bad.push(id + ': a listed correction does not occur'); const ends = x => [...new Set(x)].filter(n => n > 0 && n < ours.length); gaps += ends(og).length; if (J(ends(sg)) !== J(ends(og))) bad.push(id + ': gaps in the span after words ' + ends(sg) + ', marked in the text after ' + ends(og));
+      if (a.reviewStatus !== 'pending-scholarly-review' || /\bORIGINAL\b/.test(a.en) || !/Shamela/.test(a.en) || !/LEFT FOR THE SCHOLAR/.test(a.en) || !/HOCAYA BIRAKILANLAR/.test(a.tr)) bad.push(id + ': the about note');
+      const V = new Set(p.verbs); for (const w of p.words) if (spell(w, V.has(w))) bad.push(id + ': the spelling of «' + w + '»');
+      for (const [k, e] of Object.entries(rd('content/samples/' + id + '/glossary.json').entries)) { if (G[k] && !G[k].some(x => lem(x) === lem(e.lemma))) bad.push(id + ': key ' + k + ' re-coined'); (G[k] = G[k] || []).push(e.lemma); }
+      if (!CV[id]) bad.push(id + ': no picture');
+    }
+    const T = rd('research/bayan-passages-379.json'), used = new Set(), n = { tashbih: 0, istiara: 0 }, HAS = new Set(), at = (o, v, f) => { if (!v) return; const w = SENT[o.story + '/' + o.chapter + '/' + v.sentence]; if (!w || v.from > v.to || w.slice(v.from, v.to + 1).join(' ') !== (v.inside || v.ar) || (v.inside && !v.inside.slice(v.at).startsWith(v.ar))) bad.push(o.id + ': the span ' + f); };
+    for (const o of T.records) {
+      n[o.kind]++; HAS.add(o.story); ['mushabbah', 'mushabbah_bihi', 'adat', 'wajh', 'wasf', 'lafz', 'qarina', 'tarshih'].forEach(f => at(o, o[f], f)); o.rule.forEach(k => used.add(k));
+      if (!['plain', 'lost'].every(f => o[f].en && o[f].tr) || o.review !== 'pending-scholarly-review' || o.by.rule !== 'book' || o.by.sides !== (o.label_by === 'author' ? 'author' : 'us') || (o.label_by === 'author' && !o.author_words) || !o.rule.length || !o.rule.every(k => T.rules[k])) bad.push(o.id + ': its fields');
+      if (o.kind === 'tashbih' && (!o.mushabbah || !o.mushabbah_bihi || (o.type.adat === 'mursal') !== !!o.adat || (o.type.wajh === 'mufassal') !== !!o.wajh || o.type.baligh !== (!o.adat && !o.wajh) || (o.wasf && o.wajh))) bad.push(o.id + ': its type and its parts');
+      if (o.kind === 'istiara' && (!o.lafz || !o.qarina || !o.mustaar_minhu.tr || !o.mustaar_lahu.tr)) bad.push(o.id + ': its parts');
+    }
+    if (HAS.size !== 7 || Object.keys(T.rules).some(k => !used.has(k) || !T.rules[k].ar || !/\d/.test(T.rules[k].page))) bad.push('the rules of the table: ' + Object.keys(T.rules).filter(k => !used.has(k)));
+    if (bad.length) throw new Error(bad.slice(0, 8).join(' | ') + (bad.length > 8 ? ' … +' + (bad.length - 8) : ''));
+    console.log('      seven passages, ' + Object.values(IDS).reduce((a, x) => a + x[1], 0) + ' sentences, ' + Object.values(IDS).reduce((a, x) => a + x[2], 0) + ' tokens, ' + gaps + ' gaps marked; ' + n.tashbih + ' likenesses and ' + n.istiara + ' borrowings labelled on ' + used.size + ' sentences of the books');
+  });
   // <<< v376-STO
 
   // >>> v376-FQH — new Ḥanafī texts on the shelf «الْفِقْه» (CLAUDE.md «v376-FQH»; research/fiqh-sources-2026-12-23.md)
