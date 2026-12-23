@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-title Muwajjahat / Muveccehat Makinesi v1.7
+title Muwajjahat / Muveccehat Makinesi v1.8
 cd /d "%~dp0"
 if not exist ".venv\Scripts\python.exe" (
     echo [1/2] Python sanal ortami olusturuluyor (.venv)...

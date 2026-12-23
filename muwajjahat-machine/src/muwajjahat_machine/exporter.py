@@ -258,7 +258,7 @@ def export_full_compendium_markdown(output_path: Path | None = None) -> str:
 
     ztrees = ZabtVecihleriEngine().list_trees()
     lines.extend([
-        "## 8. Zabt Vecihleri, Vahdet-i Semâniye, Lawāḥiq al-Qiyās & ML Kānûnları (v1.7)",
+        "## 8. Zabt Vecihleri, Vahdet-i Semâniye, Lawāḥiq al-Qiyās & ML Kānûnları (v1.8)",
         "",
         "### 8.1. 7 Zabt Vecihleri (Hasr-ı Aklî) Ağacı",
         "",
@@ -441,7 +441,7 @@ def export_syllogism_html_dossier(
   <header>
     <div>
       <h1>{esc(doc_title)}</h1>
-      <div class="muted">Muwajjahat / Müveccehât Machine v1.7 · Mezheb: <strong>{esc(sc.value)}</strong> · Asgar(S)={esc(syl.minor_term.name)} · Evsat(M)={esc(syl.middle_term.name)} · Ekber(P)={esc(syl.major_term.name)}</div>
+      <div class="muted">Muwajjahat / Müveccehât Machine v1.8 · Mezheb: <strong>{esc(sc.value)}</strong> · Asgar(S)={esc(syl.minor_term.name)} · Evsat(M)={esc(syl.middle_term.name)} · Ekber(P)={esc(syl.major_term.name)}</div>
     </div>
     <div>
       {verdict_badge}

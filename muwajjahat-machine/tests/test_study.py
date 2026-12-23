@@ -107,3 +107,15 @@ def test_bad_input():
     with pytest.raises(KeyError):
         grade("simple", 0, "nope")
     assert next_question([{"skill": "??"}, {}], seed=1)["skill"] == "simple"
+
+
+def test_lessons_cite_only_attested_pages():
+    import re
+
+    from muwajjahat_machine.corpus import _SAHAIF_SECTIONS, _TAHDHIB_SECTIONS
+    from muwajjahat_machine.meaning_search import index
+    pages = {"Burhân": {r["page"] for r in index().rows if r["book"] == "gelenbevi"},
+             "Tehzîb": {p for p, *_ in _TAHDHIB_SECTIONS}, "es-Sahâif": {p for p, *_ in _SAHAIF_SECTIONS}}
+    for lesson in LESSONS:
+        for book, cited in re.findall(r"(Burhân|Tehzîb|es-Sahâif) s\. ([\d–, ]+)", lesson["books"]):
+            assert set(map(int, re.findall(r"\d+", cited))) <= pages[book], (lesson["id"], book, cited)

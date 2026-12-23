@@ -176,7 +176,7 @@ ML_CAVEAT = {
     "tr": "Bu modeller makinenin kendi hükümleriyle eğitilir. Yüksek isabet, kuralların öğrenildiğini gösterir; "
           "mantığın doğruluğunu göstermez. Doğruluk için Bağımsız Denetim sekmesine bakınız.",
     "en": "These models are trained on the machine's own verdicts. High accuracy shows the rules were learned, "
-          "not that the logic is right. For correctness see the Independent Audit tab.",
+          "not that the logic is right. For correctness see the Independent Check tab.",
 }
 
 

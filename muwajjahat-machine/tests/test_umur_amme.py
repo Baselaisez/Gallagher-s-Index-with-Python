@@ -61,3 +61,10 @@ def test_weakening_a_premise_changes_the_conclusion():
     assert rows["major", "daruriyya_mutlaqa"]["conclusion_modality"] == "daruriyya_mutlaqa"
     assert rows["major", "mumkina_amma"]["conclusion_modality"] == "mumkina_amma"
     assert rows["minor", "mumkina_amma"]["conclusion_form"] is None
+
+
+def test_every_argument_can_be_read_as_sentences():
+    for q in QUESTIONS:
+        for a in get_question(q["id"])["arguments"]:
+            for lang in ("tr", "en"):
+                assert all(a["sentences"][lang][k] for k in ("minor", "major", "conclusion")), (q["id"], a["id"])

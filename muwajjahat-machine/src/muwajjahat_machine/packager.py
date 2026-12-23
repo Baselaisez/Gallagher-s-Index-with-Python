@@ -1,16 +1,16 @@
-"""Downloadable Machine Packager for Muwajjahāt / Müveccehât Machine (v1.7).
+"""Downloadable Machine Packager for Muwajjahāt / Müveccehât Machine (v1.8).
 
 Builds three standalone, downloadable distributions under `dist/`:
-1. `Muwajjahat-Machine-v1.7-Portable.zip`: Complete self-contained source + cached data
+1. `Muwajjahat-Machine-v1.8-Portable.zip`: Complete self-contained source + cached data
    (`khunaji_jumal.txt`, `source_citations.json`, `qiyas_14400_summary.json`, `ml_report.json`,
-   `school_comparison.json`) + Windows (`Baslat_Mantik_Makinesi.bat`), macOS/Linux
+   `school_comparison.json`, `independent_audit.json`, `kalam_quotes.json`) + Windows (`Baslat_Mantik_Makinesi.bat`), macOS/Linux
    (`start_machine.sh`), and PyInstaller (`build_exe.bat`) launchers.
-2. `Muwajjahat_Offline_Machine_v1.7.html`: Zero-install single HTML application containing
+2. `Muwajjahat_Offline_Machine_v1.8.html`: Zero-install single HTML application containing
    all 43,200 evaluated syllogism verdicts (14,400 × 3 historical schools) + interactive 15x15 Heatmap,
    live 3-Circle Venn SVG, Offline Tahlîl synthesizer, Yazma/Dark theme toggle,
    60 Immediate Inferences + live SVG Square of Opposition, 8 Vahdet-i Semâniye presets,
    7 Zabt Trees, 50 Cases, 14 Mugâlata, 37 Glossary terms, and Semerkandî Dawr checker.
-3. `Muwajjahat_Kulliyati_v1.7.md`: Full bilingual Markdown compendium.
+3. `Muwajjahat_Kulliyati_v1.8.md`: Full bilingual Markdown compendium.
 """
 
 from __future__ import annotations
@@ -29,10 +29,12 @@ from .mugalata import LOGIC_GLOSSARY, MUGALATA_CATALOG
 from .propositions import Form, Proposition
 from .sahaif_and_risaleler import SahaifOntologyEngine
 from .syllogism import Figure, LogicSchool, QiyasEngine, Syllogism
+from .umur_amme import QUESTIONS as UMUR_QUESTIONS
+from .umur_amme import STATUS_NOTE, get_question
 from .vahdet_and_tahlil import VAHDET_PRESETS
 from .zabt import ZabtVecihleriEngine
 
-PACKAGE_VERSION = "1.7"
+PACKAGE_VERSION = "1.8"
 if getattr(sys, "frozen", False):
     DEFAULT_PROJECT_ROOT = Path(getattr(sys, "_MEIPASS", Path(sys.executable).resolve().parent))
     DEFAULT_DIST_DIR = Path(sys.executable).resolve().parent / "dist"
@@ -48,7 +50,7 @@ def _safe_json_for_script(obj: Any) -> str:
 
 _BAT_LAUNCHER = """@echo off
 chcp 65001 >nul
-title Muwajjahat / Muveccehat Makinesi v1.7
+title Muwajjahat / Muveccehat Makinesi v1.8
 cd /d "%~dp0"
 if not exist ".venv\\Scripts\\python.exe" (
     echo [1/2] Python sanal ortami olusturuluyor (.venv)...
@@ -229,6 +231,8 @@ class MachinePackager:
                 "qiyas_14400_summary.json",
                 "ml_report.json",
                 "school_comparison.json",
+                "independent_audit.json",
+                "kalam_quotes.json",
             ):
                 dfp = data_dir / data_name
                 if dfp.exists():
@@ -268,6 +272,8 @@ class MachinePackager:
             "mugalata": [e.as_dict() for e in MUGALATA_CATALOG],
             "glossary": list(LOGIC_GLOSSARY),
             "cases": [c.as_dict() for c in CLASSICAL_CASES.values()],
+            "umur": [get_question(q["id"]) for q in UMUR_QUESTIONS],
+            "umur_note": STATUS_NOTE,
             "sahaif_taxonomy": SahaifOntologyEngine.get_sahaif_umuri_amme_taxonomy(),
         }
         embedded_json = _safe_json_for_script(payload)
@@ -319,6 +325,7 @@ class MachinePackager:
       <button data-tab="zabt">Zabt Vecihleri (7 Ağaç)</button>
       <button data-tab="mods">15 Müveccehât</button>
       <button data-tab="cases">50 Kelâm/Felsefe Vakası</button>
+      <button data-tab="umur">Umûr-ı Âmme</button>
       <button data-tab="mugalata">14 Mugâlata &amp; 37 Sözlük</button>
       <button data-tab="dawr">Semerkandî Devr/Teselsül</button>
       <button id="theme-btn" title="Gece / Yazma Tema">📜 Yazma</button>
@@ -403,6 +410,14 @@ class MachinePackager:
         <h3>50 Klasik Kelâm, Felsefe, Sahâif &amp; Risâleler Vakaları</h3>
         <input id="case-q" type="text" placeholder="Vaka ara (Nesefî, Semerkandî, Cürcânî, Kant, Kripke)..." style="margin-bottom:10px;" />
         <div id="cases-list"></div>
+      </div>
+    </section>
+
+    <section id="tab-umur" class="panel">
+      <div class="card">
+        <h3>Umûr-ı Âmme: Mezhebler, Deliller, İtirazlar ve Modern Karşılığı</h3>
+        <select id="um-sel"></select>
+        <div id="um-out"></div>
       </div>
     </section>
 
@@ -710,6 +725,23 @@ C -> A</textarea>
       DB.modalities.map(m => `<tr><td><code>${{m.code}}</code></td><td>${{m.tr}}</td><td class="ar">${{m.ar}}</td><td>${{m.kind}}</td><td>${{m.definition_tr}}</td></tr>`).join('') + `</tbody></table>`;
 
     // 5. 50 Cases
+    // Umûr-ı âmme
+    const hx = (v) => String(v ?? '').replace(/[&<>"]/g, c => ({{ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }}[c]));
+    const umSrc = (s) => !s ? '' : `<div class="box"><span class="badge">${{hx(s.label.tr)}}</span> ` + (s.quote
+      ? `${{hx(s.quote.book_title)}}, s. ${{hx(s.quote.page)}}<div class="ar">${{hx(s.quote.text)}}</div>${{hx(s.quote.tr)}}` : hx(s.ref)) + '</div>';
+    function renderUmur() {{
+      const q = DB.umur[Number(document.getElementById('um-sel').value) || 0];
+      document.getElementById('um-out').innerHTML = `<div class="ar">${{hx(q.title.ar)}}</div>`
+        + '<h4>Mezhebler</h4>' + q.positions.map(p => `<div class="box"><strong>${{hx(p.name.tr)}}</strong> — ${{hx(p.holders)}}${{umSrc(p.source)}}</div>`).join('')
+        + '<h4>Deliller</h4>' + q.arguments.map(a => `<div class="box">${{hx(a.sentences.tr.minor)}}<br>${{hx(a.sentences.tr.major)}}<br><strong>∴ ${{hx(a.sentences.tr.conclusion)}}</strong>${{a.note ? `<div class="sub">${{hx(a.note.tr)}}</div>` : ''}}${{umSrc(a.source)}}</div>`).join('')
+        + '<h4>İtirazlar</h4>' + q.objections.map(o => `<div class="box">${{hx(o.text.tr)}}${{umSrc(o.source)}}${{o.reply ? `<div><strong>Cevap:</strong> ${{hx(o.reply.tr)}}</div>${{umSrc(o.reply_source)}}` : ''}}</div>`).join('')
+        + `<h4>Modern karşılığı</h4><div class="box"><span class="badge">${{hx(q.modern.source.label.tr)}}</span> ${{hx(q.modern.counterpart.tr)}}<p><strong>Mukayesenin sınırı:</strong> ${{hx(q.modern.breaks.tr)}}</p></div>`
+        + `<p class="sub">${{hx(DB.umur_note.tr)}}</p>`;
+    }}
+    document.getElementById('um-sel').innerHTML = DB.umur.map((q, i) => `<option value="${{i}}">${{hx(q.chapter.title.tr)}} — ${{hx(q.title.tr)}}</option>`).join('');
+    document.getElementById('um-sel').addEventListener('change', renderUmur);
+    renderUmur();
+
     function renderCases() {{
       const q = (document.getElementById('case-q').value || '').toLowerCase();
       const rows = DB.cases.filter(c => !q || JSON.stringify(c).toLowerCase().includes(q));

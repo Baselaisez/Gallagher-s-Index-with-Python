@@ -48,6 +48,26 @@ def source_status(book_id: str, page: int) -> str:
     return "catalogue" if book_id in {"taftazani_tahdhib", "samarqandi_sahaif"} else "quoted"
 
 
+_TURKISH = set("ğĞıİşŞāĀīĪūŪ")
+
+
+def clean_gelenbevi(text: str) -> str:
+    """The PDF's Arabic font has no usable character table, so its Arabic comes out as nonsense letters.
+    Mark those places instead of showing them, and join words split at a line end."""
+
+    def broken(word: str) -> bool:
+        return any("\u0590" <= c <= "\u06ff" or ("\u0100" <= c <= "\u017f" and c not in _TURKISH) for c in word)
+
+    out: list[str] = []
+    for word in text.split():
+        if not broken(word):
+            out.append(word)
+        elif not out or out[-1] != "[Arapça ibâre]":
+            out.append("[Arapça ibâre]")
+    joined = re.sub(r"(\w)- (?=[a-zçğıöşüâîû])", r"\1", " ".join(out))
+    return re.sub(r"\(\[ ?\)?(?=\[Arapça)|\(\[ \)", "", joined)
+
+
 @dataclass(frozen=True, slots=True)
 class Citation:
     """A grounded citation to a specific page and excerpt in one of the source texts."""
@@ -65,7 +85,8 @@ class Citation:
             object.__setattr__(self, "status", source_status(self.book_id, self.page))
 
     def as_dict(self) -> dict:
-        return {**asdict(self), "status_label": SOURCE_STATUS[self.status]}
+        excerpt = clean_gelenbevi(self.excerpt) if self.book_id == "gelenbevi" else self.excerpt
+        return {**asdict(self), "excerpt": excerpt, "status_label": SOURCE_STATUS[self.status]}
 
 
 # Search patterns across both Latin-script Ottoman Turkish (Tercüme-i Burhân-ı Gelenbevî)

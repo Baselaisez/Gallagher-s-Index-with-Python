@@ -91,3 +91,11 @@ def test_related_questions():
 def test_normalisation():
     assert norm("Zarûriyye-i Mutlaka") == "zaruriyye i mutlaka"
     assert norm("الضَّرُورِيَّةُ") == norm("الضرورية")
+
+
+def test_unreadable_arabic_is_marked_not_shown():
+    from muwajjahat_machine.corpus import clean_gelenbevi
+    assert clean_gelenbevi("isbâtda ([ )اĤđאĤħ ĤįÝ Ĩɔĥó Âlemin, bir müessiri et- mekliğe") == "isbâtda [Arapça ibâre] Âlemin, bir müessiri etmekliğe"
+    for q in ("devir", "zarûriyye", "sebep", "kıyâs", "mümkin", "aks", "şekil"):
+        for h in search(q, per_book=10)["main"][2]["hits"]:
+            assert not any("\u0590" <= c <= "\u05ff" or c in "ĤđĨĬĺģĥ" for c in h["text"]), h["text"]

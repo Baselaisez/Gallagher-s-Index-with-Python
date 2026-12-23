@@ -12,6 +12,7 @@
   --red: #e74c3c;
   --red-bg: rgba(231, 76, 60, 0.14);
   --blue: #5dade2;
+  --gold: #d4a853;
   --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-ar: "Amiri", "Traditional Arabic", "Segoe UI", Tahoma, sans-serif;
 }
@@ -331,6 +332,7 @@ body.theme-parchment {
   --red: #b92c2c;
   --red-bg: rgba(185, 44, 44, 0.12);
   --blue: #1a5b8a;
+  --gold: #9b6b12;
 }
 body.theme-parchment .app-header {
   background: linear-gradient(135deg, #efe7d6, #faf5e8);
@@ -401,3 +403,19 @@ body.theme-parchment pre.tree-code {
   border-color: var(--accent);
 }
 .cmd-item-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+/* General questions, search by meaning, study path, audit */
+.status-tag { display: inline-block; font-size: 0.74rem; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+.status-tag.quoted { border-color: var(--green); color: var(--green); }
+.status-tag.derived { border-color: var(--accent); color: var(--accent); }
+.status-tag.modern { border-color: var(--blue); color: var(--blue); }
+.list-btn { display: block; width: 100%; text-align: left; margin: 4px 0; }
+.list-btn[aria-current="true"] { background: var(--accent-dim); font-weight: 700; }
+.list-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+.meter { height: 5px; border-radius: 999px; background: var(--border); overflow: hidden; margin-top: 5px; }
+.meter > span { display: block; height: 100%; background: var(--accent); }
+.meter.full > span { background: var(--green); }
+.option-right { border-color: var(--green); color: var(--green); background: var(--green-bg); opacity: 1 !important; }
+.option-wrong { border-color: var(--red); color: var(--red); background: var(--red-bg); opacity: 1 !important; }
+body.theme-parchment .ar-line { color: #5c3d08; }
+body.theme-parchment .tr-line { color: #1a4d75; }

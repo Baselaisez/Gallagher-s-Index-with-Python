@@ -20,7 +20,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from .analytics import DEFAULT_DATA_DIR
 from .corpus import (
     _CANONICAL_TAHRIR_REFS, _SAHAIF_SECTIONS, _TAHDHIB_SECTIONS, DEFAULT_CITATIONS_PATH, DEFAULT_JUMAL_TEXT_PATH,
-    SOURCE_STATUS, SourceCorpus, discover_source_pdfs, fitz,
+    SOURCE_STATUS, SourceCorpus, clean_gelenbevi, discover_source_pdfs, fitz,
 )
 from .umur_amme import QUESTIONS, quotes
 
@@ -158,10 +158,14 @@ def build_local_index() -> int:
         with fitz.open(str(path)) as doc:
             for i, page in enumerate(doc, 1):
                 text = re.sub(r"\s+", " ", re.sub(r"\u00ad\s*", "", page.get_text("text") or "")).strip()
+                if book == "gelenbevi":
+                    text = clean_gelenbevi(text)
                 for start in range(0, len(text), 900):
                     chunk = text[start:start + 1000]
                     if len(chunk) > 120:
                         rows.append({"book": book, "page": i, "title": "", "text": chunk, "status": "quoted"})
+    if not rows:
+        return 0
     LOCAL_INDEX_PATH.write_text(json.dumps(rows, ensure_ascii=False), encoding="utf-8")
     index.cache_clear()
     return len(rows)
@@ -183,7 +187,7 @@ def _passages() -> list[dict[str, Any]]:
         for topic in corpus.all_topics():
             for c in corpus.get_citations(topic):
                 if c.book_id == "gelenbevi" and c.page >= 38:  # earlier pages are the editor's introduction
-                    row = merged.setdefault(c.page, {"book": "gelenbevi", "page": c.page, "title": "", "text": c.excerpt, "extra": "", "status": "quoted"})
+                    row = merged.setdefault(c.page, {"book": "gelenbevi", "page": c.page, "title": "", "text": clean_gelenbevi(c.excerpt), "extra": "", "status": "quoted"})
                     row["extra"] += " " + topic.replace("_", " ")
         rows += merged.values()
     if DEFAULT_JUMAL_TEXT_PATH.exists():

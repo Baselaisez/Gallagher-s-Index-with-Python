@@ -7,6 +7,7 @@ from pathlib import Path
 import sys
 
 from rich.console import Console
+from rich.markup import escape
 from rich.panel import Panel
 from rich.table import Table
 from rich.tree import Tree
@@ -38,7 +39,9 @@ from .exporter import (
     export_syllogism_latex,
     export_syllogism_markdown,
 )
+from . import meaning_search, study
 from .immediate import ImmediateInferenceEngine
+from .independent_audit import load_audit, run_full_audit, save_audit
 from .kalam_critique import CASE_CATEGORIES, CLASSICAL_CASES, DeepMuwajjahatCritic
 from .lawahiq import (
     ENTHYMEME_PRESETS,
@@ -73,6 +76,7 @@ from .shartiyyat import (
     ShartiyyatImmediateEngine,
 )
 from .treatise import TREATISE_PRESETS, TreatiseAuditor
+from .umur_amme import get_question, list_questions
 from .vahdet_and_tahlil import TahlilEngine, VahdetiSemaniyeEngine
 from .syllogism import Figure, LogicSchool, QiyasEngine, Syllogism
 from .tasavvurat import ConceptTerm, TasavvuratEngine
@@ -278,6 +282,114 @@ def _cmd_ml(console: Console) -> int:
         f"Modality PCA Explained Var:    {emb['pca_explained_variance_ratio']}",
         title="ML Rule-Discovery, Neural MLP Benchmark & Embeddings",
     ))
+    if "unseen_modality_test" in rep:
+        u = rep["unseen_modality_test"]
+        console.print(f"[yellow]{rep['caveat']['en']}[/]\nMean accuracy on a modality the tree never saw: {u['mean_accuracy']*100:.2f}% "
+                      f"(always answering “sterile”: {u['mean_baseline']*100:.2f}%)")
+    return 0
+
+
+def _cmd_umur(args: argparse.Namespace, console: Console) -> int:
+    lang = args.lang
+    tr = lang == "tr"
+    if not args.question:
+        for ch in list_questions():
+            table = Table(title=f"{ch['title'][lang]} ({ch['title']['ar']}) — {ch['books']}")
+            table.add_column("ID", style="cyan"); table.add_column("Mesele" if tr else "Question")
+            for q in ch["questions"]:
+                table.add_row(q["id"], q["title"][lang])
+            console.print(table)
+        return 0
+    try:
+        q = get_question(args.question, args.school)
+    except KeyError:
+        console.print(f"[red]{'Böyle bir mesele yok' if tr else 'No such question'}: {args.question}[/]")
+        return 2
+
+    def src(s: dict) -> str:
+        quote = s["quote"]
+        where = f"{quote['book_title']}, s. {quote['page']}: {quote['text']}" if quote else s["ref"]
+        return f"  [{'green' if s['status'] == 'quoted' else 'yellow'}]({s['label'][lang]})[/] {escape(where)}"
+
+    console.print(Panel("\n".join(f"• {p['name'][lang]} — {p['holders']}\n{src(p['source'])}" for p in q["positions"]),
+                        title=f"{q['title'][lang]} ({q['title']['ar']})"))
+    for a in q["arguments"]:
+        s, r = a["sentences"][lang], a["result"]
+        if a["kind"] == "istisnai" and r["productive"]:
+            verdict = "Sûreti geçerli (doğruluk tablosu)" if tr else "Valid in form (truth table)"
+        else:
+            verdict = ("İki denetim de geçerli buluyor" if tr else "Both checks find it valid") if r["productive"] and r["verdict"] == "agree" else r["verdict"]
+        console.print(Panel(f"{s['minor']}\n{s['major']}\n[bold]∴ {s['conclusion']}[/]\n\n[green]{verdict}[/]\n{src(a['source'])}\n{a['note'][lang] if a['note'] else ''}",
+                            title=f"{'Delil' if tr else 'Argument'}: {a['id']}"))
+    for o in q["objections"]:
+        reply = f"\n[cyan]{'Cevap' if tr else 'Reply'}:[/] {o['reply'][lang]}" if o["reply"] else ""
+        console.print(Panel(f"{o['text'][lang]}\n{src(o['source'])}{reply}", title=f"{'İtiraz' if tr else 'Objection'} → {o['against']} ({o['targets']})"))
+    m = q["modern"]
+    console.print(Panel(f"{m['counterpart'][lang]}\n\n[yellow]{'Mukayesenin sınırı' if tr else 'Where the comparison breaks down'}:[/] {m['breaks'][lang]}",
+                        title=m["source"]["label"][lang]))
+    console.print(f"[dim]{q['note'][lang]}[/]")
+    return 0
+
+
+def _cmd_ask(args: argparse.Namespace, console: Console) -> int:
+    tr = args.lang == "tr"
+    res = meaning_search.search(args.question, args.per_book)
+    console.print(f"[dim]{'Bulunan kavramlar' if tr else 'Concepts found'}: {', '.join(c[args.lang] for c in res['concepts']) or '—'}[/]")
+    for col in res["main"] + res["others"]:
+        if not col["hits"]:
+            console.print(f"[yellow]{col['title']}: {'yakın bir yer bulunamadı' if tr else 'nothing close enough'}[/]")
+        for h in col["hits"]:
+            page = f"s. {h['page']} · " if h["page"] else ""
+            body = "\n".join(x for x in (h["title"], h["text"], h[args.lang]) if x)
+            console.print(Panel(escape(body), title=f"{col['title']} — {page}{h['status_label'][args.lang]}"))
+    for q in res["questions"]:
+        console.print(f"→ umur {q['id']}: {q['title'][args.lang]}")
+    return 0
+
+
+def _cmd_study(args: argparse.Namespace, console: Console) -> int:
+    tr, lang, history = args.lang == "tr", args.lang, []
+    while True:
+        q = study.next_question(history, lesson=args.lesson or None)
+        if not any(h["skill"] == q["skill"] for h in history):
+            console.print(Panel(f"{q['lesson']['text'][lang]}\n[dim]{q['lesson']['books']}[/]", title=q["lesson"]["title"][lang]))
+        console.print(f"\n[bold]{escape(q['prompt'][lang])}[/]")
+        for g in q["given"]:
+            console.print(f"  {escape(g[lang])}")
+        for i, o in enumerate(q["options"], 1):
+            console.print(f"  {i}. {o['label'][lang]}")
+        try:
+            raw = console.input("Cevap (q: çık) > " if tr else "Answer (q to quit) > ").strip()
+        except EOFError:
+            raw = "q"
+        if raw.lower() == "q":
+            known = study.mastery(history)
+            console.print(", ".join(f"{x['title'][lang]}: {known[x['id']]:.0%}" for x in study.LESSONS if any(h["skill"] == x["id"] for h in history)))
+            return 0
+        if not raw.isdigit() or not 1 <= int(raw) <= len(q["options"]):
+            continue
+        g = study.grade(q["skill"], q["seed"], q["options"][int(raw) - 1]["id"])
+        history.append({"skill": q["skill"], "right": g["right"], "mistake": g["mistake"]})
+        if g["right"]:
+            console.print(f"[green]{'Doğru' if tr else 'Right'}.[/] {escape(g['why'][lang])}")
+        else:
+            console.print(f"[red]{g['mistake_text'][lang]}[/]\n{'Doğrusu' if tr else 'Answer'}: [bold]{g['answer_label'][lang]}[/]. {escape(g['why'][lang])}")
+
+
+def _cmd_verify(args: argparse.Namespace, console: Console) -> int:
+    if args.save:
+        console.print("[cyan]14.400 × 3 …[/]")
+        save_audit(run_full_audit())
+    rep = load_audit()
+    tr = args.lang == "tr"
+    head = (("Mezheb", "Müntic", "Doğrulanan", "Çürütülen", "Öncülleri çelişen", "Daha kuvvetlisi mümkin") if tr else
+            ("School", "Productive", "Confirmed", "Refuted", "Premises clash", "Stronger possible"))
+    table = Table(title="Müstakil denetim / Independent check")
+    for h in head:
+        table.add_column(h)
+    for name, s in rep["schools"].items():
+        table.add_row(name, *(str(x) for x in (s["productive"], s["sound"], s["unsound_count"], len(s["clashing_premises"]), len(s["weaker_than_possible"]))))
+    console.print(table)
     return 0
 
 
@@ -391,7 +503,7 @@ def _cmd_cite(args: argparse.Namespace, console: Console) -> int:
     if not hits:
         hits = corpus.search_live(args.topic, "gelenbevi") + corpus.search_live(args.topic, "tahrir")
     for cit in hits:
-        console.print(Panel(cit.excerpt, title=f"{cit.book_title} — Page {cit.page} ({cit.matched_term})"))
+        console.print(Panel(cit.excerpt, title=f"{cit.book_title} — {f'Page {cit.page}' if cit.page else cit.as_dict()['status_label']['en']} ({cit.matched_term})"))
     if not hits:
         console.print(f"[yellow]No citations found for {args.topic!r}.[/]")
     return 0
@@ -535,7 +647,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_def.add_argument("--proprium", default="")
     p_def.add_argument("--remote", action="store_true")
 
-    p_crit = sub.add_parser("critique", help="Deep 7-layer Muwajjahāt, Kalām & Modern Philosophy critique (28 cases)")
+    p_crit = sub.add_parser("critique", help="Deep 7-layer Muwajjahāt, Kalām & Modern Philosophy critique (50 cases)")
     p_crit.add_argument("case_id", nargs="?", default="nasafi_ruyatullah", choices=list(CLASSICAL_CASES.keys()))
     p_crit.add_argument("--lang", default="tr", choices=["tr", "en"])
     p_crit.add_argument("--list", action="store_true", help="List all 28 classical & modern case studies")
@@ -693,6 +805,26 @@ def build_parser() -> argparse.ArgumentParser:
     p_hsr.add_argument("--modality", default="daruriyya_mutlaqa", choices=list(ALL_CORE_MODALITY_IDS))
     p_hsr.add_argument("--lang", default="tr", choices=["tr", "en"])
 
+    p_umr = sub.add_parser("umur", help="Umûr-ı âmme: mezhebler, deliller, itirazlar ve modern karşılığı")
+    p_umr.add_argument("question", nargs="?", default="", help="Mesele id'si (boşsa liste)")
+    p_umr.add_argument("--school", default="shamsiyya_gelenbevi", choices=[s.value for s in LogicSchool])
+    p_umr.add_argument("--lang", default="tr", choices=["tr", "en"])
+
+    p_ask = sub.add_parser("ask", help="Üç kitapta mânâya göre ara (Türkçe, Arapça veya İngilizce soru)")
+    p_ask.add_argument("question")
+    p_ask.add_argument("--per-book", type=int, default=2, choices=range(1, 11))
+    p_ask.add_argument("--lang", default="tr", choices=["tr", "en"])
+
+    p_std = sub.add_parser("study", help="Hatâlarınıza göre ilerleyen ders yolu")
+    p_std.add_argument("--lesson", default="", choices=["", *study.LESSON_BY_ID])
+    p_std.add_argument("--lang", default="tr", choices=["tr", "en"])
+
+    p_ver = sub.add_parser("verify", help="Makinenin bütün hükümlerini müstakil denetleyici ile karşılaştır")
+    p_ver.add_argument("--save", action="store_true", help="Denetimi yeniden çalıştır ve data/independent_audit.json dosyasını yenile")
+    p_ver.add_argument("--lang", default="tr", choices=["tr", "en"])
+
+    sub.add_parser("index-books", help="Kendi PDF'lerinizin metnini mânâ aramasına ekle (yalnız bu bilgisayarda kalır)")
+
     p_cmp = sub.add_parser("compendium", help="Generate complete bilingual Muwajjahāt Markdown compendium")
     p_cmp.add_argument("--out", default="", help="Optional output .md file path")
 
@@ -723,6 +855,22 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_ml(console)
     if args.command == "audit":
         return _cmd_audit(args, console)
+    if args.command == "umur":
+        return _cmd_umur(args, console)
+    if args.command == "ask":
+        return _cmd_ask(args, console)
+    if args.command == "study":
+        return _cmd_study(args, console)
+    if args.command == "verify":
+        return _cmd_verify(args, console)
+    if args.command == "index-books":
+        n = meaning_search.build_local_index()
+        if n:
+            console.print(f"{n} parça eklendi / passages added → {meaning_search.LOCAL_INDEX_PATH}")
+        else:
+            console.print("Metni okunabilen PDF bulunamadı. PDF'leri 'sources' klasörüne koyun veya MUWAJJAHAT_SOURCES değişkenini ayarlayın.\n"
+                          "No PDF with readable text was found. Put your PDFs in the 'sources' folder or set MUWAJJAHAT_SOURCES.")
+        return 0
     if args.command == "chain":
         return _cmd_chain(args, console)
     if args.command == "parse":
@@ -859,7 +1007,7 @@ def main(argv: list[str] | None = None) -> int:
             console.print(f"[yellow]No matches for {args.query!r} in {args.book}.[/]")
             return 0
         for h in hits:
-            console.print(Panel(h.excerpt, title=f"{h.book_title} — s.{h.page} ({h.matched_term})"))
+            console.print(Panel(h.excerpt, title=f"{h.book_title} — {f's. {h.page}' if h.page else h.as_dict()['status_label']['tr']} ({h.matched_term})"))
         return 0
     if args.command == "iftirad":
         syl = _make_syl(args.figure, args.minor_form, args.minor_mod, args.major_form, args.major_mod)

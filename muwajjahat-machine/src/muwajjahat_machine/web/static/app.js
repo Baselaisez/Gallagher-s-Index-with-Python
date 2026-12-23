@@ -11,8 +11,8 @@ let UI_LANG = 'tr';
 
 const I18N = {
   en: {
-    app_title: 'Muwajjahāt / Müveccehât Machine v1.7',
-    app_sub: '6 Masterworks · Ctrl+K Search · Yazma/Gece Theme · Lawāḥiq · Treatise · Hypotheticals · ML Kānūn · 43,200 Offline',
+    app_title: 'Muwajjahāt / Müveccehât Machine v1.8',
+    app_sub: '6 Masterworks · General Questions · Ctrl+K Search · Yazma/Gece Theme · Lawāḥiq · Treatise · Hypotheticals · ML Kānūn · 43,200 Offline',
     mz_title: 'Kıyâs-ı Muzmar (Enthymeme / Missing Premise Solver)',
     tr_title: 'Multi-Premise Treatise & Kalām Discourse Auditor',
     btn_tr_audit: 'Audit Full Treatise (+ SVG)',
@@ -23,6 +23,22 @@ const I18N = {
     btn_dossier: 'Academic Report (.html)',
     vh_title: 'Vahdet-i Semâniye (8 Unities of Contradiction)',
     th_title: 'Tahlîl-i Kıyâs (Reverse Proof Synthesizer)',
+    tab_umur: 'General Questions',
+    tab_ask: 'Search Three Books',
+    tab_study: 'Study Path',
+    tab_audit: 'Independent Check',
+    um_title: 'The General Questions of Kalām',
+    um_desc: 'Positions, arguments as syllogisms, objections, the modern counterpart, and where the comparison breaks down. Each argument is tested by the machine and by the independent checker.',
+    um_school: 'School used to test the arguments',
+    ask_title: 'Search the Three Books by Meaning',
+    ask_desc: 'Ask in Turkish, Arabic or English. Passages from Tahdhīb, Taḥrīr and Gelenbevî appear side by side. Each one says whether it is a quotation, a section title or a summary.',
+    ask_btn: 'Search',
+    st_title: 'Study Path',
+    st_desc: 'A lesson opens when the ones before it are mastered. When you make a mistake, a question where that mistake is possible comes back. Your progress stays in this browser.',
+    st_reset: 'Delete my progress',
+    au_title: 'Independent Check',
+    au_desc: 'A second engine that shares no rules with the machine. It knows only the truth conditions of each mode and looks for a situation where the premises are true and the conclusion false.',
+    au_list_title: 'Moods where the two disagree',
     tab_qiyas: 'Qiyās Builder',
     tab_heatmap: '15×15 Heatmap',
     tab_immediate: 'Immediate Inferences',
@@ -83,8 +99,8 @@ const I18N = {
     mun_out_title: 'Disputation Transcript & Source Excerpts',
   },
   tr: {
-    app_title: 'Müveccehât ve Kıyâs Makinesi v1.7',
-    app_sub: '6 Kaynak · Ctrl+K Arama · Yazma/Gece · Muzmar / Temsîl / Hasriyye · Risâle · Şartiyyât · Kānûn-ı ML · 43.200 Çevrimdışı',
+    app_title: 'Müveccehât ve Kıyâs Makinesi v1.8',
+    app_sub: '6 Kaynak · Umûr-ı Âmme · Ctrl+K Arama · Yazma/Gece · Muzmar / Temsîl / Hasriyye · Risâle · Şartiyyât · Kānûn-ı ML · 43.200 Çevrimdışı',
     mz_title: 'Kıyâs-ı Muzmar (Gizli Öncül Bulucu / Enthymeme Solver)',
     tr_title: 'Çok-Öncüllü Risâle & Kelâm Argümanı Denetleyicisi',
     btn_tr_audit: 'Risâleyi Baştan Sona Denetle (+ SVG)',
@@ -95,6 +111,22 @@ const I18N = {
     btn_dossier: 'Akademik Rapor (.html)',
     vh_title: 'Vahdet-i Semâniye (8 Tenâkuz Şartı & Paradoks Çözücü)',
     th_title: 'Tahlîl-i Kıyâs (Hedef Netîceden Tersine Öncül Sentezi)',
+    tab_umur: 'Umûr-ı Âmme',
+    tab_ask: 'Üç Kitapta Ara',
+    tab_study: 'Ders Yolu',
+    tab_audit: 'Müstakil Denetim',
+    um_title: 'Umûr-ı Âmme',
+    um_desc: 'Mezhebler, kıyâs sûretinde deliller, itirazlar, modern karşılığı ve mukayesenin nerede bozulduğu. Her delil hem makine hem de müstakil denetleyici tarafından sınanır.',
+    um_school: 'Delillerin denetleneceği mezheb',
+    ask_title: 'Üç Kitapta Mânâya Göre Ara',
+    ask_desc: 'Türkçe, Arapça veya İngilizce sorun. Tehzîb, Tahrîr ve Gelenbevî’den yerler yan yana gelir. Her birinin alıntı mı, bölüm başlığı mı, özet mi olduğu yazar.',
+    ask_btn: 'Ara',
+    st_title: 'Ders Yolu',
+    st_desc: 'Bir ders, öncekiler öğrenilince açılır. Hatâ yaptığınızda, aynı hatânın mümkün olduğu bir soru geri gelir. İlerlemeniz bu tarayıcıda kalır.',
+    st_reset: 'İlerlememi sil',
+    au_title: 'Müstakil Denetim',
+    au_desc: 'Makineyle hiçbir kâideyi paylaşmayan ikinci bir motor. Yalnız cihetlerin doğruluk şartlarını bilir; öncüllerin doğru, netîcenin yanlış olduğu bir durum arar.',
+    au_list_title: 'İkisinin ihtilâf ettiği darblar',
     tab_qiyas: 'Kıyâs Kurucu',
     tab_heatmap: '15×15 Muhtelitât',
     tab_immediate: 'Tenâkuz ve Aks',
@@ -170,6 +202,7 @@ function applyLanguage(lang) {
     renderCaseButtons();
     populateMunazaraCases();
   }
+  renderDiscussionTabs();
 }
 
 async function init() {
@@ -194,6 +227,7 @@ async function init() {
   initShartiyyatExtraControls();
   initTreatiseStudio();
   initLawahiqLab();
+  initDiscussionTabs();
   initThemeToggle();
   initCommandPalette();
   document.getElementById('jump-dl-btn')?.addEventListener('click', () => {
@@ -220,6 +254,9 @@ function setupTabs() {
       if (tab === 'classical') { loadClassicalTaxonomies(); loadGlossary(); }
       if (tab === 'zabt') loadZabtInitial();
       if (tab === 'sahaif') loadSahaifInitial();
+      if (tab === 'umur') loadUmur();
+      if (tab === 'study') loadStudy();
+      if (tab === 'audit') loadAudit();
     });
   });
 }
@@ -368,6 +405,8 @@ async function evaluateQiyas() {
     `;
   }
 
+  html += '<div id="q-second-opinion"></div>';
+
   if (data.repairs && data.repairs.length) {
     html += `<div class="trilingual-box" style="border-color: var(--accent);"><strong>${isTr ? 'Tek Hamlede Islâh Önerileri (tıkla ve uygula):' : 'Minimal 1-Edit Repairs (click to apply):'}</strong><div style="margin-top:6px;">`;
     data.repairs.forEach((rep, idx) => {
@@ -398,10 +437,11 @@ async function evaluateQiyas() {
   if (data.citations && data.citations.length) {
     html += `<h3 style="margin-top:14px;">${isTr ? 'Ana Kaynak Metin Atıfları' : 'Primary Text References'}</h3>`;
     for (const c of data.citations.slice(0, 3)) {
-      html += `<div class="citation-box"><strong>${c.book_title}</strong> — s. ${c.page} (<em>${c.matched_term}</em>)<div class="ar-line">${c.excerpt}</div></div>`;
+      html += `<div class="citation-box"><strong>${c.book_title}</strong> — ${c.page ? `s. ${c.page}` : ''} (<em>${c.matched_term}</em>) ${statusTag(c.status, c.status_label)}<div class="${c.book_id === 'gelenbevi' ? 'tr-line' : 'ar-line'}">${c.excerpt}</div></div>`;
     }
   }
   box.innerHTML = html;
+  showSecondOpinion();
 
   if (data.repairs && data.repairs.length) {
     box.querySelectorAll('.repair-btn').forEach(btn => {
@@ -782,6 +822,17 @@ async function loadML() {
       <div class="stat-card"><div class="stat-val">${(fc.random_forest_test_accuracy * 100).toFixed(2)}%</div><div class="stat-lbl">Fallacy Classifier RF (${fc.num_fallacy_classes} classes)</div></div>
     </div>
   `;
+
+  if (ml.unseen_modality_test) {
+    const u = ml.unseen_modality_test;
+    document.getElementById('ml-overview').innerHTML += `
+      <div class="citation-box" style="margin-bottom:14px;"><strong>${isTr ? 'Bu yüzdeler neyi gösterir?' : 'What do these percentages show?'}</strong>
+        <div>${isTr ? ml.caveat.tr : ml.caveat.en}</div>
+        <div style="margin-top:6px;">${isTr
+          ? `Ağacın hiç görmediği bir cihette ortalama isabet: ${(u.mean_accuracy * 100).toFixed(2)}% (hep “akîm” demek: ${(u.mean_baseline * 100).toFixed(2)}%).`
+          : `Mean accuracy on a mode the tree never saw: ${(u.mean_accuracy * 100).toFixed(2)}% (always answering “sterile”: ${(u.mean_baseline * 100).toFixed(2)}%).`}</div>
+      </div>`;
+  }
 
   const svgEl = document.getElementById('ml-feature-svg');
   if (svgEl && qk.feature_svg) {
@@ -1474,7 +1525,7 @@ async function runCorpusSearch() {
   }
   box.innerHTML = `<h3>Source Hits (${d.count})</h3>` + d.hits.map(h => `
     <div class="trilingual-box" style="margin-top:8px;">
-      <div><strong>${h.book_title}</strong> — <span class="badge">s. ${h.page}</span></div>
+      <div><strong>${h.book_title}</strong> — ${h.page ? `<span class="badge">s. ${h.page}</span>` : ''} ${statusTag(h.status, h.status_label)}</div>
       <div style="margin-top:4px; font-size:0.9rem;">${h.excerpt}</div>
     </div>`).join('');
 }
@@ -1618,7 +1669,7 @@ function initZabtLab() {
     schoolSel.innerHTML = META.schools.map(s => `<option value="${s.id}">${s.label}</option>`).join('');
   }
   if (modSel && META) {
-    modSel.innerHTML = META.core_modality_ids.map(mid => {
+    modSel.innerHTML = META.core_modalities.map(({ id: mid }) => {
       const m = META.all_modalities[mid];
       return `<option value="${mid}">${m.label.code} — ${m.label.tr}</option>`;
     }).join('');
@@ -1752,7 +1803,7 @@ let SAHAIF_LOADED = false;
 
 function initSahaifLab() {
   if (META) {
-    const modOpts = META.core_modality_ids.map(mid => {
+    const modOpts = META.core_modalities.map(({ id: mid }) => {
       const m = META.all_modalities[mid];
       return `<option value="${mid}">${m.label.code} — ${m.label.tr}</option>`;
     }).join('');
@@ -2497,6 +2548,7 @@ function initCommandPalette() {
     mugalata: 'Mugâlata',
     glossary: 'Sözlük',
     zabt: 'Zabt Ağacı',
+    umur: 'Umûr-ı Âmme',
   };
 
   let timer = null;
@@ -2540,6 +2592,8 @@ function initCommandPalette() {
         } else if (hit.kind === 'zabt') {
           const sel = document.getElementById('zb-tree-select');
           if (sel) { sel.value = hit.id; sel.dispatchEvent(new Event('change')); }
+        } else if (hit.kind === 'umur') {
+          openUmur(hit.id);
         } else if (hit.kind === 'glossary') {
           const gs = document.getElementById('gl-search');
           if (gs) { gs.value = hit.id; gs.dispatchEvent(new Event('input')); }
@@ -2566,3 +2620,404 @@ function initCommandPalette() {
 }
 
 window.addEventListener('DOMContentLoaded', init);
+
+// ============================================================
+// v1.8: General questions, search by meaning, study path, independent check
+// ============================================================
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const tx = (o) => (o ? esc(o[UI_LANG] ?? o.en ?? '') : '');
+const L2 = (tr, en) => (UI_LANG === 'tr' ? tr : en);
+const statusTag = (status, label) => (label ? `<span class="status-tag ${esc(status)}">${tx(label)}</span>` : '');
+const modeName = (id) => esc(META.all_modalities[id]?.label[UI_LANG] || id);
+
+const UMUR = { index: null, current: null };
+let ASK_DATA = null;
+const STUDY = { history: [], path: null, q: null, graded: null };
+const AUDIT = { summary: null, list: null };
+
+async function getJSON(url, body) {
+  const res = await fetch(url, body === undefined ? {} : {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+  });
+  if (!res.ok) throw new Error(`${res.status}`);
+  return res.json();
+}
+
+function failBox(el, retry) {
+  el.innerHTML = `<div class="trilingual-box" style="border-color:var(--red);">${L2('Sunucuya ulaşılamadı. Makinenin çalıştığından emin olup yeniden deneyin.', 'The server did not answer. Check that the machine is running, then try again.')}
+    <div><button class="repair-btn">${L2('Yeniden dene', 'Try again')}</button></div></div>`;
+  el.querySelector('button').addEventListener('click', retry);
+}
+
+function initDiscussionTabs() {
+  const schools = META.schools.map(s => `<option value="${s.id}">${esc(s.label)}</option>`).join('');
+  document.getElementById('um-school').innerHTML = schools;
+  document.getElementById('au-school').innerHTML = schools;
+  document.getElementById('um-school').addEventListener('change', () => UMUR.current && openUmur(UMUR.current.id));
+  document.getElementById('ask-form').addEventListener('submit', (e) => { e.preventDefault(); runAsk(); });
+  document.getElementById('st-reset-btn').addEventListener('click', () => {
+    if (!window.confirm(L2('Bütün ilerlemeniz silinsin mi?', 'Delete all your progress?'))) return;
+    STUDY.history = [];
+    localStorage.removeItem('muwajjahat_study');
+    loadStudy(true);
+  });
+  ['au-school', 'au-kind', 'au-figure'].forEach(id => document.getElementById(id).addEventListener('change', loadAuditList));
+  try {
+    const saved = JSON.parse(localStorage.getItem('muwajjahat_study') || '[]');
+    if (Array.isArray(saved)) STUDY.history = saved.filter(h => h && typeof h.skill === 'string' && typeof h.right === 'boolean').slice(-1000);
+  } catch { STUDY.history = []; }
+}
+
+/** Called on every language change, before or after the tabs were opened. */
+function renderDiscussionTabs() {
+  renderUmurList(); renderUmur(); renderAskSamples(); renderAsk(); renderStudy(); renderAuditFilters(); renderAudit(); renderAuditList();
+  document.getElementById('ask-q').placeholder = L2('Sorunuzu yazın…', 'Type your question…');
+  if (document.getElementById('q-second-opinion')?.innerHTML) showSecondOpinion();
+}
+
+// ---------- General questions ----------
+async function loadUmur() {
+  if (UMUR.index) return;
+  try {
+    UMUR.index = await getJSON('/api/umur');
+  } catch { return failBox(document.getElementById('um-list'), loadUmur); }
+  renderUmurList();
+  if (!UMUR.current) openUmur('dawr');
+}
+
+async function openUmur(id) {
+  const school = document.getElementById('um-school').value;
+  try {
+    UMUR.current = await getJSON(`/api/umur/${encodeURIComponent(id)}?school=${encodeURIComponent(school)}`);
+  } catch { return failBox(document.getElementById('um-body'), () => openUmur(id)); }
+  renderUmurList(); renderUmur();
+}
+
+function renderUmurList() {
+  if (!UMUR.index) return;
+  const box = document.getElementById('um-list');
+  box.innerHTML = UMUR.index.chapters.map(ch => `
+    <div class="premise-box"><h3><span>${tx(ch.title)} <span class="muted">(${esc(ch.title.ar)})</span></span></h3>
+      <div class="muted">${esc(ch.books)}</div>
+      ${ch.questions.map(q => `<button class="repair-btn list-btn" data-qid="${q.id}" aria-current="${UMUR.current?.id === q.id}">${tx(q.title)}</button>`).join('')}
+    </div>`).join('');
+  box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => openUmur(b.dataset.qid)));
+}
+
+function sourceHtml(s) {
+  if (!s) return '';
+  const q = s.quote;
+  if (!q) return `<div style="margin-top:4px;">${statusTag(s.status, s.label)} <span class="muted">${esc(s.ref)}</span></div>`;
+  return `<div class="citation-box">${statusTag(s.status, s.label)} <a href="${esc(q.url)}" target="_blank" rel="noopener" style="color:var(--accent);">${esc(q.book_title)}, s. ${esc(q.page)}</a>
+    <div class="ar-line" lang="ar">${esc(q.text)}</div><div class="tr-line">${tx(q)}</div></div>`;
+}
+
+const TARGET_LABELS = {
+  minor: ['Suğrâya', 'Against the minor premise'], major: ['Kübrâya', 'Against the major premise'],
+  middle: ['Orta terime', 'Against the middle term'], conclusion: ['Netîceye', 'Against the conclusion'],
+  form: ['Delilin sûretine', 'Against what the form shows'], consequent: ['Tâlîye', 'Against the consequent'],
+};
+
+function argumentHtml(a, i) {
+  const r = a.result, s = a.sentences[UI_LANG];
+  const ok = r.productive && r.verdict === 'agree';
+  const verdict = ok && a.kind !== 'hamli' ? L2('Sûreti geçerli (doğruluk tablosuyla denetlendi)', 'Valid in form (checked by truth table)')
+    : ok ? L2('Sûreti geçerli: makine ve müstakil denetleyici aynı fikirde', 'Valid in form: the machine and the independent checker agree')
+    : !r.productive ? L2('Bu mezhebde netîce vermez', 'Yields nothing in this school')
+      : L2('Müstakil denetleyici bu netîceyi doğrulamıyor', 'The independent checker does not confirm this conclusion');
+  let weaker = '';
+  if (r.weaker_premises?.length) {
+    weaker = `<details style="margin-top:8px;"><summary>${L2('Bir öncülün ciheti zayıflarsa ne olur?', 'What if one premise is weakened?')}</summary>
+      <table class="proof-table"><thead><tr><th>${L2('Öncül', 'Premise')}</th><th>${L2('Ciheti', 'Its mode')}</th><th>${L2('Netîcenin ciheti', 'Mode of the conclusion')}</th></tr></thead><tbody>
+      ${r.weaker_premises.map(w => `<tr><td>${w.premise === 'minor' ? L2('Suğrâ', 'Minor') : L2('Kübrâ', 'Major')}</td><td>${modeName(w.modality)}${w.original ? ` <span class="muted">(${L2('delildeki', 'as argued')})</span>` : ''}</td><td>${w.conclusion_modality ? modeName(w.conclusion_modality) : L2('Netîce vermez', 'Nothing follows')}</td></tr>`).join('')}
+      </tbody></table></details>`;
+  }
+  return `<div class="premise-box">
+    <h3><span>${L2('Delil', 'Argument')} ${i + 1}</span>${a.kind === 'hamli' ? `<span class="badge">${L2(`${a.figure}. şekil`, `Figure ${a.figure}`)}</span>` : `<span class="badge">${L2('İstisnâî', 'Conditional')}</span>`}</h3>
+    <div>${esc(s.minor)}</div><div>${esc(s.major)}</div><div style="margin-top:4px;"><strong>∴ ${esc(s.conclusion)}</strong></div>
+    <div style="margin-top:8px;color:var(--${ok ? 'green' : 'red'});">${verdict}</div>
+    ${a.note ? `<div class="muted" style="margin-top:4px;">${tx(a.note)}</div>` : ''}
+    ${sourceHtml(a.source)}${weaker}
+    ${a.kind === 'hamli' ? `<button class="repair-btn" data-arg="${i}" style="margin-top:8px;">${L2('Kıyâs Kurucu’da aç', 'Open in Qiyās Builder')}</button>` : ''}
+  </div>`;
+}
+
+function renderUmur() {
+  const q = UMUR.current;
+  if (!q) return;
+  const box = document.getElementById('um-body');
+  const argNo = Object.fromEntries(q.arguments.map((a, i) => [a.id, i + 1]));
+  box.innerHTML = `
+    <h2>${tx(q.title)} <span class="muted">(${esc(q.title.ar)})</span></h2>
+    <h3>${L2('Mezhebler', 'Positions')}</h3>
+    ${q.positions.map(p => `<div class="trilingual-box"><strong>${tx(p.name)}</strong><div class="muted">${esc(p.holders)}</div>${sourceHtml(p.source)}</div>`).join('')}
+    <h3>${L2('Deliller', 'Arguments')}</h3>
+    ${q.arguments.map(argumentHtml).join('')}
+    <h3>${L2('İtirazlar', 'Objections')}</h3>
+    ${q.objections.map(o => `<div class="trilingual-box"><span class="badge">${L2(`Delil ${argNo[o.against]}`, `Argument ${argNo[o.against]}`)} · ${L2(...(TARGET_LABELS[o.targets] || [o.targets, o.targets]))}</span>
+      <div style="margin-top:6px;">${tx(o.text)}</div>${sourceHtml(o.source)}
+      ${o.reply ? `<div style="margin-top:8px;"><strong>${L2('Cevap', 'Reply')}:</strong> ${tx(o.reply)}</div>${sourceHtml(o.reply_source)}` : ''}</div>`).join('')}
+    <h3>${L2('Modern karşılığı', 'Modern counterpart')}</h3>
+    <div class="trilingual-box">${statusTag(q.modern.source.status, q.modern.source.label)}<div style="margin-top:6px;">${tx(q.modern.counterpart)}</div>
+      <div style="margin-top:8px;"><strong>${L2('Mukayesenin sınırı', 'Where the comparison breaks down')}:</strong> ${tx(q.modern.breaks)}</div>
+      ${q.modern.works.length ? `<div class="muted" style="margin-top:8px;">${q.modern.works.map(esc).join('<br>')}</div>` : ''}</div>
+    <p class="muted">${tx(q.note)}</p>`;
+  box.querySelectorAll('button[data-arg]').forEach(b => b.addEventListener('click', () => {
+    const a = q.arguments[Number(b.dataset.arg)];
+    loadIntoQiyasBuilder({
+      school: q.school, figure: a.figure, minor_form: a.minor_form, minor_modality: a.minor_modality,
+      major_form: a.major_form, major_modality: a.major_modality, subject: a.S[UI_LANG], middle: a.M[UI_LANG], predicate: a.P[UI_LANG],
+    });
+  }));
+}
+
+// ---------- Search by meaning ----------
+const ASK_SAMPLES = [
+  ['İki şey birbirinin sebebi olabilir mi?', 'Can two things cause each other?'],
+  ['Zarûriyye sâlibesi nasıl akseder?', 'How does a necessary negative convert?'],
+  ['İkinci şeklin şartları nelerdir?', 'What are the conditions of the second figure?'],
+  ['هل المعدوم شيء؟', 'هل المعدوم شيء؟'],
+];
+
+function renderAskSamples() {
+  const box = document.getElementById('ask-samples');
+  box.innerHTML = ASK_SAMPLES.map(s => `<button type="button" class="repair-btn">${esc(L2(...s))}</button>`).join('');
+  box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    document.getElementById('ask-q').value = b.textContent;
+    runAsk();
+  }));
+}
+
+async function runAsk() {
+  const q = document.getElementById('ask-q').value.trim();
+  if (!q) return document.getElementById('ask-q').focus();
+  try {
+    ASK_DATA = await getJSON(`/api/ask?q=${encodeURIComponent(q)}`);
+  } catch {
+    document.getElementById('ask-main').innerHTML = document.getElementById('ask-others').innerHTML = '';
+    return failBox(document.getElementById('ask-info'), runAsk);
+  }
+  renderAsk();
+}
+
+function hitHtml(h) {
+  const names = h.shared_concepts.map(c => tx(ASK_DATA.concept_names[c])).join(', ');
+  const arabic = /[\u0600-\u06FF]/.test(h.text.slice(0, 40));
+  return `<div class="citation-box">
+    <div>${h.page ? `<span class="badge">s. ${esc(h.page)}</span> ` : ''}${statusTag(h.status, h.status_label)}</div>
+    ${h.title ? `<div class="ar-line" lang="ar"><strong>${esc(h.title)}</strong></div>` : ''}
+    <div class="${arabic ? 'ar-line' : 'tr-line'}">${esc(h.text)}</div>
+    ${h[UI_LANG] ? `<div class="tr-line">${tx(h)}</div>` : ''}
+    <div class="muted" style="margin-top:4px;">${names ? `${L2('Ortak kavramlar', 'Shared concepts')}: ${names}` : L2('Harf benzerliğiyle bulundu', 'Found by similar spelling')}</div>
+  </div>`;
+}
+
+function renderAsk() {
+  const d = ASK_DATA;
+  if (!d) return;
+  const info = document.getElementById('ask-info');
+  info.innerHTML = (d.concepts.length
+    ? `${L2('Soruda bulunan kavramlar', 'Concepts found in the question')}: ${d.concepts.map(tx).join(', ')}`
+    : L2('Soruda bilinen bir ıstılah bulunamadı. Bir mantık veya kelâm terimiyle yeniden deneyin.', 'No known term was found in the question. Try again with a term from logic or kalām.'))
+    + (d.questions.length ? `<div>${d.questions.map(q => `<button class="repair-btn" data-qid="${q.id}">${L2('Umûr-ı âmme', 'General question')}: ${tx(q.title)}</button>`).join('')}</div>` : '')
+    + (d.local_pdf_text ? '' : `<div class="muted">${L2('Tehzîb için bölüm başlıkları, Tahrîr için özetler aranır. Kendi PDF’lerinizin tam metnini eklemek için: <code>muwajjahat_machine index-books</code>',
+      'Tahdhīb is searched by section title and Taḥrīr by summary. To add the full text of your own PDFs: <code>muwajjahat_machine index-books</code>')}</div>`);
+  info.querySelectorAll('button[data-qid]').forEach(b => b.addEventListener('click', () => {
+    document.querySelector('.tab-btn[data-tab="umur"]').click();
+    openUmur(b.dataset.qid);
+  }));
+  const column = (c) => `<div class="card"><h2>${esc(c.title)}</h2>${c.hits.map(hitHtml).join('') || `<p class="muted">${L2('Bu kitapta yeterince yakın bir yer bulunamadı.', 'Nothing close enough was found in this book.')}</p>`}</div>`;
+  document.getElementById('ask-main').innerHTML = d.main.map(column).join('');
+  document.getElementById('ask-others').innerHTML = d.others.length
+    ? `<h2 style="color:var(--accent);font-size:1.12rem;">${L2('Öteki kitaplar', 'Other books')}</h2><div class="grid-3">${d.others.map(column).join('')}</div>` : '';
+}
+
+// ---------- Study path ----------
+async function loadStudy(restart = false) {
+  if (STUDY.q && !restart) return;
+  STUDY.q = STUDY.graded = null;
+  await nextStudyQuestion();
+}
+
+async function nextStudyQuestion(lesson = null) {
+  try {
+    const body = { history: STUDY.history, lesson };
+    const [path, q] = await Promise.all([getJSON('/api/study/path', { history: STUDY.history }), getJSON('/api/study/next', body)]);
+    Object.assign(STUDY, { path, q, graded: null });
+  } catch { return failBox(document.getElementById('st-question'), () => nextStudyQuestion(lesson)); }
+  renderStudy();
+}
+
+async function answerStudy(id) {
+  if (STUDY.graded) return;
+  const { skill, seed } = STUDY.q;
+  try {
+    const g = await getJSON('/api/study/grade', { skill, seed, answer: id });
+    STUDY.graded = { ...g, chosen: id };
+    STUDY.history = [...STUDY.history, { skill, right: g.right, mistake: g.mistake }].slice(-1000);
+    localStorage.setItem('muwajjahat_study', JSON.stringify(STUDY.history));
+    STUDY.path = await getJSON('/api/study/path', { history: STUDY.history });
+  } catch { return failBox(document.getElementById('st-question'), () => renderStudy()); }
+  renderStudy();
+  document.getElementById('st-next')?.focus();
+}
+
+const STUDY_REASONS = {
+  path: ['Sıradaki ders', 'Next on the path'], repeat: ['Son hatânızı tekrar', 'Back to your last mistake'],
+  review: ['Tekrar', 'Review'], chosen: ['Seçtiğiniz ders', 'The lesson you chose'],
+};
+
+function renderStudy() {
+  const { path, q, graded } = STUDY;
+  if (!path || !q) return;
+  const box = document.getElementById('st-path');
+  box.innerHTML = path.lessons.map((x, i) => `
+    <button class="repair-btn list-btn" data-lesson="${x.id}" ${x.open ? '' : 'disabled'} aria-current="${x.id === q.skill}">
+      ${i + 1}. ${tx(x.title)}
+      <span class="muted">· ${x.open ? (x.answered ? `${Math.round(x.mastery * 100)}%` : L2('başlanmadı', 'not started')) : `${L2('önce', 'first')}: ${x.needs.map(n => tx(path.lessons.find(y => y.id === n).title)).join(', ')}`}</span>
+      <div class="meter ${x.mastery >= path.mastered_at ? 'full' : ''}"><span style="width:${x.answered ? Math.round(x.mastery * 100) : 0}%"></span></div>
+    </button>`).join('');
+  box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => nextStudyQuestion(b.dataset.lesson)));
+
+  document.getElementById('st-lesson').innerHTML = `
+    <h2>${tx(q.lesson.title)}</h2><p>${tx(q.lesson.text)}</p><p class="muted">${esc(q.lesson.books)}</p>`;
+  const cls = (o) => !graded ? '' : o.id === graded.answer ? 'option-right' : o.id === graded.chosen ? 'option-wrong' : '';
+  const qb = document.getElementById('st-question');
+  qb.innerHTML = `
+    <div class="premise-box"><span class="badge">${L2(...STUDY_REASONS[q.reason])}</span>
+      ${q.given.map(g => `<div style="margin-top:8px;">${tx(g)}</div>${g.ar ? `<div class="ar-line" lang="ar">${esc(g.ar)}</div>` : ''}`).join('')}
+      <p><strong>${tx(q.prompt)}</strong></p>
+      ${q.options.map((o, i) => `<button class="repair-btn list-btn ${cls(o)}" data-opt="${i}" ${graded ? 'disabled' : ''}>${tx(o.label)}${o.label.ar ? ` <span class="muted" lang="ar">· ${esc(o.label.ar)}</span>` : ''}</button>`).join('')}
+    </div>
+    ${graded ? `<div class="verdict-banner ${graded.right ? 'verdict-ok' : 'verdict-bad'}"><span>${graded.right ? L2('Doğru', 'Right') : tx(graded.mistake_text)}</span></div>
+      <p>${tx(graded.why)}</p>
+      <button id="st-next" class="primary-btn">${L2('Sonraki soru', 'Next question')}</button>` : ''}`;
+  qb.querySelectorAll('button[data-opt]').forEach(b => b.addEventListener('click', () => answerStudy(q.options[Number(b.dataset.opt)].id)));
+  document.getElementById('st-next')?.addEventListener('click', () => nextStudyQuestion());
+}
+
+// ---------- Independent check ----------
+const FORM_SIGNS = { A: ['Küllî mûcebe', 'Universal affirmative'], E: ['Küllî sâlibe', 'Universal negative'], I: ['Cüz’î mûcebe', 'Particular affirmative'], O: ['Cüz’î sâlibe', 'Particular negative'] };
+const claimText = (c) => `${L2(...FORM_SIGNS[c[0]])}, ${modeName(c[1])}`;
+
+/** A situation as a table: which of S, M, P holds of each thing, in each world at each time. */
+function countermodelHtml(cm) {
+  const cells = [];
+  for (let w = 0; w < cm.worlds; w++) for (let t = 0; t < cm.times; t++) cells.push([w, t]);
+  const actual = (w) => (w === cm.actual_world ? L2('bu âlem', 'this world') : L2('başka mümkin âlem', 'another possible world'));
+  return `<table class="proof-table"><thead><tr><th>${L2('Ferd', 'Thing')}</th>${cells.map(([w, t]) => `<th>${actual(w)}, ${L2('vakit', 'time')} ${t + 1}</th>`).join('')}</tr></thead><tbody>
+    ${cm.individuals.map(x => `<tr><td>${esc(x.name)}</td>${cells.map(([w, t]) => {
+      const on = Object.entries(x.is).filter(([, at]) => at.some(p => p.world === w && p.time === t)).map(([term]) => esc(term));
+      return `<td>${on.join(', ') || '—'}</td>`;
+    }).join('')}</tr>`).join('')}</tbody></table>`;
+}
+
+const UNLISTED_REASONS = {
+  restriction_clause: ['Netîce, öncüllerden birinin kaydından (lâ-devâm / lâ-zarûret) çıkar.', 'It follows from the restriction in one premise (“not always” / “not necessarily”).'],
+  both_restriction_clauses: ['Netîce, iki öncülün kayıtlarından çıkar.', 'It follows from the restrictions in both premises.'],
+  parts_combined: ['Netîce, öncüllerin cüz’leri birleştirilince çıkar.', 'It follows once the parts of the premises are combined.'],
+  same_designated_time: ['Netîce, iki öncüldeki belirli vakit aynı ise çıkar.', 'It follows only if both premises mean the same designated time.'],
+};
+
+let SECOND_OPINION_RUN = 0;
+async function showSecondOpinion() {
+  const run = ++SECOND_OPINION_RUN, payload = getCurrentBuilderPayload();
+  const box = document.getElementById('q-second-opinion');
+  if (!box) return;
+  let d;
+  try {
+    d = await getJSON('/api/audit/mood', payload);
+  } catch { if (run === SECOND_OPINION_RUN) box.innerHTML = ''; return; }
+  if (run !== SECOND_OPINION_RUN) return;
+  const r = d.readings[d.school_reading];
+  const best = r.strongest_conclusions.map(claimText).join(' · ');
+  const texts = {
+    agree: d.machine_conclusion
+      ? L2('Denetleyici bu netîceye karşı bir örnek bulamadı.', 'The checker found no counterexample to this conclusion.')
+      : L2('Denetleyici de bu öncüllerden bir netîce çıkmadığını buluyor.', 'The checker also finds that nothing follows from these premises.'),
+    refuted: L2('Denetleyici bu netîceyi çürütüyor: aşağıdaki durumda öncüller doğru, netîce yanlıştır.', 'The checker refutes this conclusion: in the situation below the premises are true and the conclusion is false.'),
+    premises_clash: L2('Bu iki öncül birlikte doğru olamaz; onlardan her şey çıkar. Netîce bu yüzden bir şey göstermez.', 'These premises cannot both be true, so anything follows from them. The conclusion therefore shows nothing.'),
+    not_listed_but_valid: `${L2('Makine akîm diyor, fakat denetleyiciye göre bir netîce çıkar', 'The machine says sterile, but by the checker something follows')}: <strong>${best}</strong>. ${L2(...(UNLISTED_REASONS[r.source_of_unlisted] || ['', '']))}`,
+  };
+  const stronger = d.verdict === 'agree' && d.machine_conclusion && best && !r.strongest_conclusions.some(c => c[0] === d.machine_conclusion[0] && c[1] === d.machine_conclusion[1]);
+  const color = { agree: 'green', refuted: 'red' }[d.verdict] || 'accent';
+  box.innerHTML = `<div class="trilingual-box" style="margin-top:12px;border-color:var(--${color});">
+    <strong>${L2('Müstakil denetleyicinin görüşü', 'The independent checker’s opinion')}</strong>
+    <div style="margin-top:4px;">${texts[d.verdict]}</div>
+    ${stronger ? `<div style="margin-top:4px;">${L2('Daha kuvvetlisi de çıkar', 'Something stronger also follows')}: ${best}</div>` : ''}
+    ${r.countermodel ? countermodelHtml(r.countermodel) : ''}
+    ${r.countermodel && `${payload.minor_modality} ${payload.major_modality}`.includes('waqtiyya') ? `<div class="muted">${L2('Belirli vakit', 'The designated time')}: ${r.countermodel.designated_time + 1}</div>` : ''}
+  </div>`;
+}
+
+async function loadAudit() {
+  if (AUDIT.summary) return;
+  try {
+    AUDIT.summary = await getJSON('/api/audit');
+  } catch { return failBox(document.getElementById('au-summary'), loadAudit); }
+  renderAudit();
+  loadAuditList();
+}
+
+function renderAuditFilters() {
+  const kind = document.getElementById('au-kind'), fig = document.getElementById('au-figure');
+  const k = kind.value || 'weaker', f = fig.value || '0';
+  kind.innerHTML = [['weaker', 'Daha kuvvetli netîce mümkin', 'A stronger conclusion is possible'], ['refuted', 'Çürütülen', 'Refuted'], ['clashing', 'Öncülleri çelişen', 'Premises clash']]
+    .map(([v, tr, en]) => `<option value="${v}">${L2(tr, en)}</option>`).join('');
+  fig.innerHTML = [0, 1, 2, 3, 4].map(n => `<option value="${n}">${n ? L2(`${n}. şekil`, `Figure ${n}`) : L2('Bütün şekiller', 'All figures')}</option>`).join('');
+  kind.value = k; fig.value = f;
+}
+
+function renderAudit() {
+  const d = AUDIT.summary;
+  if (!d) return;
+  const names = Object.fromEntries(META.schools.map(s => [s.id, s.label]));
+  const rows = [
+    ['productive', 'Makinenin müntic saydığı darblar', 'Moods the machine calls productive'],
+    ['confirmed', 'Doğrulanan', 'Confirmed'],
+    ['refuted', 'Çürütülen', 'Refuted'],
+    ['clashing', 'Öncülleri birlikte doğru olamayan', 'Premises cannot both be true'],
+    ['weaker', 'Daha kuvvetli bir netîce mümkin olan', 'A stronger conclusion is possible'],
+    ['unlisted', 'Makinenin akîm saydığı, fakat netîce veren', 'Called sterile, yet something follows'],
+  ];
+  const ids = Object.keys(d.schools);
+  const conv = d.schools;
+  document.getElementById('au-summary').innerHTML = `
+    <table class="proof-table"><thead><tr><th></th>${ids.map(i => `<th>${esc(names[i] || i)}</th>`).join('')}</tr></thead><tbody>
+      ${rows.map(([k, tr, en]) => `<tr><td>${L2(tr, en)}</td>${ids.map(i => `<td>${conv[i][k].toLocaleString(UI_LANG)}</td>`).join('')}</tr>`).join('')}
+      <tr><td>${L2('Çürütülen akisler', 'Refuted conversions')}</td>${ids.map(i => `<td>${conv[i].refuted_conversions.length}</td>`).join('')}</tr>
+    </tbody></table>
+    <div class="citation-box"><strong>${L2('Zarûriyye-i mutlaka sâlibesi', 'The absolute necessary negative')}</strong>
+      <div>${L2('v1.7’de küllî sâlibe zarûriyye bütün mezheblerde kendisi olarak aksederdi. Mevzû fiilen S olan ferdler ise bunun karşı örneği vardır; bu yüzden müteahhirîn sütununda artık dâime-i mutlaka olarak akseder. Kudemâ ve Fârâbî sütunlarında eski kâide durur. Bu ayrımın hangi kitapta nasıl geçtiği henüz metinden doğrulanmadı.',
+        'In v1.7 a universal negative necessary proposition converted as itself in every school. If the subject means what is actually S, that has a counterexample, so in the later school’s column it now converts to a perpetual. The earlier rule stands in the Qudamāʾ and Fārābī columns. How each book words this distinction has not yet been checked against the texts.')}</div></div>
+    <div class="citation-box"><strong>${L2('Fârâbî sütunu', 'The Fārābī column')}</strong>
+      <div>${L2(`Burada mevzû “S olması mümkin” diye okunur. Çürütülen ${conv.farabi_imkan.refuted.toLocaleString('tr')} darbın ${conv.farabi_imkan.refuted_without_wasfi} tanesinde vasfiyye öncül yoktur; geri kalanı, vasfın bu okuyuşta nasıl anlaşılacağına dair bizim kabûlümüze bağlıdır. Kesin hüküm saymayın.`,
+        `Here the subject is read as “what can be S”. Of the ${conv.farabi_imkan.refuted.toLocaleString('en')} refuted moods, ${conv.farabi_imkan.refuted_without_wasfi} have no descriptional premise; the rest depend on our own assumption about how the description is meant under that reading. Do not take them as settled.`)}</div></div>
+    <p class="muted">${L2('Denetleyici en çok üç âlem veya üç vakitli küçük durumları tarar. Çürütme kesindir; “doğrulanan”, bu durumlarda karşı örnek bulunmadığı demektir.', 'The checker searches small situations of up to three worlds or three times. A refutation is conclusive; “confirmed” means that no counterexample exists among these.')}</p>`;
+}
+
+async function loadAuditList() {
+  const v = (id) => encodeURIComponent(document.getElementById(id).value);
+  try {
+    AUDIT.list = await getJSON(`/api/audit/list?school=${v('au-school')}&kind=${v('au-kind')}&figure=${v('au-figure')}&limit=60`);
+  } catch { return failBox(document.getElementById('au-list'), loadAuditList); }
+  renderAuditList();
+}
+
+function renderAuditList() {
+  const d = AUDIT.list;
+  if (!d) return;
+  const box = document.getElementById('au-list');
+  if (!d.total) { box.innerHTML = `<p class="muted">${L2('Bu seçimde ihtilâf yok.', 'No disagreement for this choice.')}</p>`; return; }
+  box.innerHTML = `<p class="muted">${L2(`${d.total} darbdan ${d.rows.length} tanesi gösteriliyor.`, `Showing ${d.rows.length} of ${d.total} moods.`)}</p>
+    <table class="proof-table"><thead><tr><th>${L2('Şekil', 'Figure')}</th><th>${L2('Suğrâ', 'Minor')}</th><th>${L2('Kübrâ', 'Major')}</th><th>${L2('Makine', 'Machine')}</th><th>${L2('Denetleyici', 'Checker')}</th><th></th></tr></thead><tbody>
+    ${d.rows.map((r, i) => `<tr><td>${r.mood[0]}</td><td>${claimText(r.mood.slice(1, 3))}</td><td>${claimText(r.mood.slice(3, 5))}</td>
+      <td>${r.claimed ? claimText(r.claimed) : '—'}</td>
+      <td>${r.strongest ? r.strongest.map(claimText).join('<br>') + (r.depends_on_mashruta_reading ? `<div class="muted">${L2('meşrûtanın okunuşuna bağlı', 'depends on how mashrūṭa is read')}</div>` : '') : r.claimed ? L2('Karşı örnek var', 'Has a counterexample') : L2('Öncüller çelişir', 'Premises clash')}</td>
+      <td><button class="repair-btn" data-row="${i}">${L2('Aç', 'Open')}</button></td></tr>`).join('')}</tbody></table>`;
+  const school = document.getElementById('au-school').value;
+  box.querySelectorAll('button[data-row]').forEach(b => b.addEventListener('click', () => {
+    const [figure, minor_form, minor_modality, major_form, major_modality] = d.rows[Number(b.dataset.row)].mood;
+    loadIntoQiyasBuilder({ school, figure, minor_form, minor_modality, major_form, major_modality, subject: 'S', middle: 'M', predicate: 'P' });
+  }));
+}

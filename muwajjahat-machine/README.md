@@ -1,4 +1,4 @@
-# Muwajjahāt / Müveccehât Machine (v1.7)
+# Muwajjahāt / Müveccehât Machine (v1.8)
 
 Complete Post-Classical Islamic Modal Logic & Kalām Workbench built cover-to-cover from **6 Classical Masterworks**, bridged with **Modern Symbolic Modal & Temporal Logic ($\Box / \Diamond / \mathbf{G} / \mathbf{F}$)** — and packaged as a **Downloadable 43,200-Verdict (3-School × 14,400-Mood) Portable & Offline Machine**:
 
@@ -9,13 +9,38 @@ Complete Post-Classical Islamic Modal Logic & Kalām Workbench built cover-to-co
 5. ***Mantık Risâleleri*** (*Suğrâ, Kübrâ, Dürre, Velediyye, Gurre, Mîzânü'l-Ezhân* — Seyyid Şerîf Cürcânî & Mehmed Hâlis Efendi, 348 pages)
 6. ***al-Ṣaḥāʾif al-Ilāhiyya*** (الصحائف الإلهية — Shams al-Dīn al-Samarqandī, 520 pages)
 
-### Key Capabilities (v1.7)
+### v1.8'de Yeni / New in v1.8
+
+- **Umûr-ı Âmme** (sekme, `umur`): 5 bahiste 12 mesele. Mezhebler, kıyâs sûretinde deliller, itirazlar, modern karşılığı ve mukayesenin nerede bozulduğu. / Twelve general questions of kalām with positions, arguments as syllogisms, objections, the modern counterpart and its limits.
+- **Üç Kitapta Ara** (sekme, `ask`): *Tehzîb*, *Tahrîr* ve *Burhân-ı Gelenbevî* içinde Türkçe, Arapça veya İngilizce soruyla mânâya göre arama. / Search by meaning across the three books.
+- **Ders Yolu** (sekme, `study`): Hatâlarınıza göre soru seçen 10 ders. İlerleme yalnız tarayıcınızda durur. / Ten lessons that adapt to your mistakes. Progress stays in your browser.
+- **Müstakil Denetim** (sekme, `verify`): Makinenin kâidelerini kullanmayan ikinci bir motor 14.400 darbı üç mezhebde sınar; Kıyâs Kurucu her netîcede onun görüşünü de gösterir. / A second engine that shares no rules with the machine tests every mood and gives a second opinion on each verdict.
+- **Kaynak etiketleri / Source labels**: her yer alıntı mı, bölüm başlığı mı, özet mi, modern yorum mu olduğunu söyler. / Each passage says whether it is a quotation, a section title, a summary or a modern interpretation.
+
+**Değişen kâide / Changed rule.** Küllî sâlibe zarûriyye, varsayılan (Şemsiyye / Gelenbevî) sütununda artık kendisi olarak değil *dâime-i mutlaka* olarak akseder; mevzû fiilen S olan ferdler ise eski kâidenin karşı örneği vardır. Kudemâ ve Fârâbî sütunlarında eski kâide durur. **Bu ayrımın kitaplara nisbeti metinden doğrulanmadı.** / In the default column a universal negative necessary proposition now converts to a perpetual, because the old rule has a counterexample when the subject means what is actually S. **Which book holds which rule has not been checked against the texts.**
+
+**Bilinen sınırlar / Known limits.**
+- Fârâbî sütununda çürütülen 1.359 darbın 189'u dışındakiler, vasfın bu okuyuşta nasıl anlaşılacağına dair bir kabûle bağlıdır; kesin hüküm sayılmamalıdır. / In the Fārābī column all but 189 of the 1,359 refuted moods depend on an assumption about the description, so they are not settled.
+- Kelâm delillerinin öncüllerine verilen cihetler metinlerde yazmaz; programın sûretlendirmesidir. Tercümeler de programa âittir. / The modes on the kalām premises are this program's formalisation, and the translations are its own.
+- *Tehzîb* için bölüm başlıkları, *Tahrîr* için özetler aranır. Kendi PDF'lerinizi `sources/` klasörüne koyup (veya `MUWAJJAHAT_SOURCES` ile klasörü gösterip) `index-books` çalıştırın. Bu metin bilgisayarınızda kalır, pakete ve depoya girmez. / Tahdhīb is searched by section title and Taḥrīr by summary until you index your own PDFs; that text stays on your computer.
+- ML modelleri makinenin kendi hükümleriyle eğitilir; yüksek isabet mantığın doğruluğunu göstermez. / The ML models are trained on the machine's own verdicts, so high accuracy does not show that the logic is right.
+
+```powershell
+.\.venv\Scripts\python.exe -m muwajjahat_machine umur                 # 12 mesele
+.\.venv\Scripts\python.exe -m muwajjahat_machine umur tasalsul
+.\.venv\Scripts\python.exe -m muwajjahat_machine ask "İki şey birbirinin sebebi olabilir mi?"
+.\.venv\Scripts\python.exe -m muwajjahat_machine study
+.\.venv\Scripts\python.exe -m muwajjahat_machine verify
+.\.venv\Scripts\python.exe -m muwajjahat_machine index-books
+```
+
+### Key Capabilities
 - **Kemâl-i Kalite & Canlı Stüdyo (v1.7)**:
   - **Evrensel Arama (`Ctrl+K` / `GET /api/search/global`)**: 50 vaka, 15 cihet, 14 mugâlata, 37 sözlük terimi ve 7 Zabt ağacında Türkçe/Arapça/İngilizce tek kutudan canlı arama ve tek tıkla ilgili sekmeye/öğeye sıçrama.
   - **Yazma / Gece Teması (`📜 Yazma` / `🌙 Gece`)**: `localStorage` ile kalıcı Osmanlı yazma-kağıdı açık okuma teması (çevrimdışı HTML sürümde de `#theme-btn` ile aktif).
   - **Sekmeler Arası Derin Bağlantılar (`Aç →`)**: 15×15 Muhtelitât ısı haritası, Tahlîl-i Kıyâs, Kıyâs-ı Muzmar ve Kelâm Tenkid laboratuvarından tek tıkla Kıyâs Kurucu & Akademik Rapor (`.html`) sekmesine aktarım.
   - **Sistem Özeti (`GET /api/system/overview`) & Külliyât Bölüm 8**: 7 Zabt ağacı, 8 Vahdet örneği, Lawāḥiq/Kemâl-i Şartiyyât ve ML Kānûn özeti Markdown Külliyât'a eklendi.
-  - **Çevrimdışı HTML Paritesi**: `Muwajjahat_Offline_Machine_v1.7.html` içinde canlı 3-daire **Venn SVG (`#oq-venn`)**, **Çevrimdışı Tahlîl-i Kıyâs (`#ot-btn`)** ve **Yazma/Gece tema anahtarı (`#theme-btn`)**.
+  - **Çevrimdışı HTML Paritesi**: `Muwajjahat_Offline_Machine_v1.8.html` içinde canlı 3-daire **Venn SVG (`#oq-venn`)**, **Çevrimdışı Tahlîl-i Kıyâs (`#ot-btn`)** ve **Yazma/Gece tema anahtarı (`#theme-btn`)**.
 - **Lawāḥiq al-Qiyās ([lawahiq.py](src/muwajjahat_machine/lawahiq.py))**:
   - `MudmarEnthymemeEngine` (*Kıyâs-ı Muzmar*): Tek verilen öncül ve hedeflenen netîceden eksik/gizli öncülü (*mukaddime-i matviyye*) Şekl 1–4 × 15 cihet arasında en zayıf yeterli güçle bulur ve SVG şema çizer.
   - `TamthilUsuliEngine` (*Kıyâs-ı Temsîlî & 5 Kavâdih*): *Asl, Fer‘, İllet, Hüküm* üzerinden Şekl-1 ircâsı ve *Nakz, Fark, Adem-i Te'sîr, Kalb, Mu‘âraza* itiraz denetimi.
@@ -27,7 +52,7 @@ Complete Post-Classical Islamic Modal Logic & Kalām Workbench built cover-to-co
 - **Multi-Paragraph Treatise Auditor ([treatise.py](src/muwajjahat_machine/treatise.py))**:
   - `TreatiseAuditor`: Çok-cümleli Türkçe/Arapça/İngilizce felsefî/kelâmî metinleri çözer; 2-öncüllü kıyâs veya çok-adımlı zincir kurar, **Modal Taşkınlık (Overclaim)** ve **14 Mugâlata**'yı tarayıp *Şecere-i İstidlâl / Karşı-Örnek SVG*'si üretir.
 - **Interpretable ML Kānūn Extractor ([ml_engine.py](src/muwajjahat_machine/ml_engine.py), [art_studio.py](src/muwajjahat_machine/art_studio.py))**:
-  - `extract_ml_qanuns`: 14.400 darb üzerinde eğitilmiş karar ağaçlarından Şekl 1–4 arası **%100 saf mantık kānûnlarını** çıkarıp ampirik olarak doğrular (`MLAnalyticsArtist.render_feature_svg` ile birlikte).
+  - `extract_ml_qanuns`: 14.400 darb üzerinde eğitilmiş karar ağaçlarından Şekl 1–4 arası makinenin kendi kânûnlarını çıkarıp ampirik olarak doğrular (`MLAnalyticsArtist.render_feature_svg` ile birlikte).
 - **Mīzān & Şecere — Illuminated Logic Art Studio ([art_studio.py](src/muwajjahat_machine/art_studio.py))**:
   - `AvicennianCountermodelArtist`: Akîm kıyâslar için İbn Sînâcı / Kripke zaman-dünya ($w_0, w_1 \times t_0, t_1$) **Karşı-Örnek (*Mâdde-i Nakz*) SVG Atlası** ve müntic kıyâslar için **Modal Keskinlik İspâtı** (daha güçlü iddiayı çürüten model veya Zarûriyye-i Mutlaka altın mührü).
   - `ModalOppositionPolygonArtist`: Seçilen 15 müvecceheden her biri için 8 köşeli Osmanlı geometrik yıldızlı **Tenâkuz Karesi + Aks-i Müstevî Uydu Rozetleri SVG** diyagramı.
@@ -41,25 +66,25 @@ Complete Post-Classical Islamic Modal Logic & Kalām Workbench built cover-to-co
   - `TahlilEngine`: Hedef netîceden (*Matlûb*) Şekl 1–4 arası en zayıf yeterli öncül çiftlerini (*Ecved-i Delîl*) tersine sentezleme.
   - `SyllogismDiagramEngine`: 3 daireli, 8 oktantlı etkileşimli Venn/Euler SVG görselleştiricisi.
 - **Downloadable Standalone Machine ([packager.py](src/muwajjahat_machine/packager.py))**:
-  - `Muwajjahat-Machine-v1.7-Portable.zip` (self-contained source + cached ML/14,400-summary data + `Baslat_Mantik_Makinesi.bat` / `start_machine.sh` / `build_exe.bat`)
-  - `Muwajjahat_Offline_Machine_v1.7.html` (zero-install offline HTML app embedding **all 43,200 verdicts across 3 schools + interactive 15×15 heatmap + live 3-circle Venn SVG + Offline Tahlîl-i Kıyâs + Dark/Yazma theme**, 60 immediate inferences + live SVG Square of Opposition, 8 Vahdet presets, 7 Zabt trees, 50 cases, 14 fallacies, 37 glossary terms & Semerkandî Dawr checker)
-  - `Muwajjahat_Kulliyati_v1.7.md` (full bilingual Markdown compendium with Section 8: Zabt, Vahdet, Lawāḥiq & ML Kānûn)
+  - `Muwajjahat-Machine-v1.8-Portable.zip` (self-contained source + cached ML/14,400-summary data + `Baslat_Mantik_Makinesi.bat` / `start_machine.sh` / `build_exe.bat`)
+  - `Muwajjahat_Offline_Machine_v1.8.html` (zero-install offline HTML app embedding **all 43,200 verdicts across 3 schools + interactive 15×15 heatmap + live 3-circle Venn SVG + Offline Tahlîl-i Kıyâs + Dark/Yazma theme**, 60 immediate inferences + live SVG Square of Opposition, 8 Vahdet presets, 7 Zabt trees, 50 cases, 14 fallacies, 37 glossary terms & Semerkandî Dawr checker)
+  - `Muwajjahat_Kulliyati_v1.8.md` (full bilingual Markdown compendium with Section 8: Zabt, Vahdet, Lawāḥiq & ML Kānûn)
 - **Semerkandî (*es-Sahâifü'l-İlâhiyye*) & Cürcânî/Mîzânü'l-Ezhân Engine ([sahaif_and_risaleler.py](src/muwajjahat_machine/sahaif_and_risaleler.py))**: `DawrTasalsulEngine`, `SahaifOntologyEngine`, `CurcaniMunazaraAndNisabEngine` + **50 Case Studies**.
-- **Turkish-First (`🇹🇷 Türkçe` Default) & English (`🇬🇧 English`) Interface** + Arabic Script across **15 Web Tabs**.
+- **Turkish-First (`🇹🇷 Türkçe` Default) & English (`🇬🇧 English`) Interface** + Arabic Script across **19 Web Tabs**.
 - **Zabt Vecihleri (Hasr-ı Aklî) Motoru ([zabt.py](src/muwajjahat_machine/zabt.py))**: 7 kanonik ikili bölünme (*tardîd*) ağacı (*15 Müveccehât*, *6 Yakîniyyât*, *4 Eşkâl*, *5 Külliyât*, *8 Delâlet*, *5 Şartıyyât*, *5 Sınâ‘ât*), İnteraktif Sınıflandırma Sihirbazı, 15 Müveccehât çakışmasız 4-koordinat matrisi ve Şekl 1–4 için canlı 16-Darb eleme tablosu.
 - **Mugâlata / Safsata Teşhis Motoru ([mugalata.py](src/muwajjahat_machine/mugalata.py))**: 14 klasik lâfzî/ma‘nevî safsata türü, otomatik metin & kıyâs taraması ve tek adımlı ıslâh önerileri.
 - **Aranabilir Klasik Mantık Sözlüğü (37 Terim)**: Türkçe–Arapça–İngilizce aksansız/UTF-8 uyumlu arama (`sozluk`, `/api/glossary`).
 - **Upgraded Turkish NLP Parser & Exam (`parser.py`, `exam.py`)**: Fluent Modern Turkish modal/copula/conclusion markers (`"zorunlu olarak"`, `"fiilen ama zorunlu değil"`, `"olduğu sürece"`, `"o halde"`), 4 Turkish parser presets, fluent Turkish *şartıyyât* exam wording, plus *Ma‘dûle* & *Mugâlata* exam categories.
 - **50 Case Studies Across Categories** covering **all 15 core modalities** and **all 4 Figures** (Kelâm, İslâm Felsefesi, Modern Analitik & Yapay Zekâ, Tehzîb, Kitâbü'l-Cümel, es-Sahâif & Mantık Risâleleri).
 - **5 Classical Manṭiq OOP Engines ([classical_mantiq.py](src/muwajjahat_machine/classical_mantiq.py))**: `MadulaEngine`, `ShartiAlgebraEngine`, `IftiradProver`, `TamthilIstiqraEngine`, `DalalaAndOppositionsEngine`.
-- **Modern Modal & Temporal Bridge**, **Âdâbu'l-Bahs ve'l-Münâzara Simulator**, **4-Book Full-Text Search**, **ML & DecisionTree Explainer**, **13-Tab FastAPI Web Playground**.
+- **Modern Modal & Temporal Bridge**, **Âdâbu'l-Bahs ve'l-Münâzara Simulator**, **6-Book Search**, **ML & DecisionTree Explainer**, **19-Tab FastAPI Web Playground**.
 
 ## Quickstart
 
 ```powershell
 cd muwajjahat-machine
 
-# 1. Tüm 40 Kelâm / Felsefe / Modern Analitik / Tehzîb vakasını listele:
+# 1. Tüm 50 Kelâm / Felsefe / Modern Analitik / Tehzîb vakasını listele:
 .\.venv\Scripts\python.exe -m muwajjahat_machine critique --list --lang tr
 
 # 2. Burhân-ı İftirâz (Ecthesis) ispatı:
@@ -72,7 +97,7 @@ cd muwajjahat-machine
 .\.venv\Scripts\python.exe -m muwajjahat_machine sharti-algebra muttasila
 .\.venv\Scripts\python.exe -m muwajjahat_machine dawaran
 
-# 5. 4 kaynak kitap arasında canlı arama:
+# 5. 6 kaynak kitap arasında canlı arama:
 .\.venv\Scripts\python.exe -m muwajjahat_machine search "التناقض" --book khunaji_jumal
 .\.venv\Scripts\python.exe -m muwajjahat_machine search "المعدوم" --book taftazani_tahdhib
 
@@ -121,7 +146,7 @@ cd muwajjahat-machine
 .\.venv\Scripts\python.exe -m muwajjahat_machine hasr --subject İnsan --predicate Nâtık --kind biconditional
 .\.venv\Scripts\python.exe -m muwajjahat_machine package
 
-# 14. 15 sekmeli Web Arayüzünü başlat (Varsayılan Türkçe + İndirme Merkezi: http://127.0.0.1:8000/):
+# 14. 19 sekmeli Web Arayüzünü başlat (Varsayılan Türkçe + İndirme Merkezi: http://127.0.0.1:8000/):
 .\.venv\Scripts\python.exe -m muwajjahat_machine serve
 ```
 

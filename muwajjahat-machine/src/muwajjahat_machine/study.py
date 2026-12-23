@@ -44,7 +44,7 @@ LESSONS: tuple[dict[str, Any], ...] = (
     {"id": "contradiction", "needs": ("simple",), "title": _t("Tenâkuz", "Contradiction"),
      "text": _t("Nakîz üç şeyi değiştirir: kemmiyet, keyfiyet ve cihet. Zarûretin nakîzi imkân, devâmın nakîzi ıtlâktır. Vasıf ve vakit kaydı ise kalır.",
                 "A contradictory changes three things: quantity, quality and mode. Necessity is answered by possibility, perpetuity by actuality. The reference to the description or to the time stays."),
-     "books": "Burhân s. 420–434 · Tehzîb s. 9 · Tahrîr, 3. makale 1. fasıl"},
+     "books": "Burhân s. 420 · Tehzîb s. 9 · Tahrîr, 3. makale 1. fasıl"},
     {"id": "conversion", "needs": ("contradiction",), "title": _t("Aks-i müstevî", "Conversion"),
      "text": _t("Terimler yer değiştirir; keyfiyet ve doğruluk korunur. Mûcebeler cüz'î olarak akseder. Sâlibe-i külliye yalnız devâm taşıyan altı kaziyyede akseder; sâlibe-i cüz'iyye yalnız iki hâssada akseder.",
                 "The terms change places; quality and truth are kept. Affirmatives convert to particulars. A universal negative converts only in the six modes that carry perpetuity; a particular negative only in the two special (khāṣṣa) modes."),
@@ -52,7 +52,7 @@ LESSONS: tuple[dict[str, Any], ...] = (
     {"id": "conditions", "needs": (), "title": _t("Dört şeklin şartları", "The conditions of the four figures"),
      "text": _t("Birinci: suğrâ mûcebe, kübrâ küllî. İkinci: öncüller keyfiyette farklı, kübrâ küllî. Üçüncü: suğrâ mûcebe, öncüllerden biri küllî. Dördüncünün şartları daha karışıktır; birinciye çevirerek düşünün.",
                 "First: minor affirmative, major universal. Second: premises of different quality, major universal. Third: minor affirmative, one premise universal. The fourth is more tangled; think by reducing it to the first."),
-     "books": "Burhân s. 516–529 · Tehzîb s. 11"},
+     "books": "Burhân s. 516, 529 · Tehzîb s. 11"},
     {"id": "mixed1", "needs": ("compound", "conditions"), "title": _t("Birinci şeklin muhtelitâtı", "Mixed modes in the first figure"),
      "text": _t("Suğrâ fiilî olmalıdır. Netîce kübrâya uyar; ancak kübrâ dört vasfiyyeden biriyse suğrâya uyar: suğrânın kaydı ve ona özel zarûret atılır, kübrâda lâ-devâm varsa eklenir.",
                 "The minor must be actual. The conclusion follows the major, unless the major is one of the four descriptionals: then it follows the minor, dropping the minor's restriction and its own necessity, and adding the major's “not always” if it has one."),
@@ -64,7 +64,7 @@ LESSONS: tuple[dict[str, Any], ...] = (
     {"id": "mixed34", "needs": ("mixed2",), "title": _t("Üçüncü ve dördüncü şekil", "The third and fourth figures"),
      "text": _t("Üçüncü şekilde suğrâ fiilî olmalıdır; netîce kübrâya, kübrâ vasfiyye ise suğrânın aksine uyar. Dördüncü şekilde ircâ yolunu bulun: hangi öncülün aksi sizi bildiğiniz bir şekle götürür?",
                 "In the third figure the minor must be actual; the conclusion follows the major, or the converse of the minor when the major is descriptional. In the fourth look for the reduction: which premise, once converted, takes you to a figure you know?"),
-     "books": "Burhân s. 529–541 · Tehzîb s. 11"},
+     "books": "Burhân s. 529, 534–536 · Tehzîb s. 11"},
     {"id": "istisnai", "needs": (), "title": _t("Kıyâs-ı istisnâî", "Conditional syllogisms"),
      "text": _t("Muttasılada iki adım geçerlidir: mukaddemi koymak tâlîyi koyar; tâlîyi kaldırmak mukaddemi kaldırır. Öteki ikisi netîce vermez.",
                 "From “if A then C” two steps are valid: asserting A gives C; denying C denies A. The other two give nothing."),
@@ -72,7 +72,7 @@ LESSONS: tuple[dict[str, Any], ...] = (
     {"id": "umur", "needs": ("conditions", "istisnai"), "title": _t("Umûr-ı âmme: itiraz nereye?", "The general questions: where does the objection strike?"),
      "text": _t("Kelâm delilinde itirazın yerini bulmak yarım cevaptır. Bir öncüle karşı mı (men‘), orta terimin iki anlama gelmesine mi, yoksa delil kabul edilse bile netîceye mi (nakz, mu‘âraza)?",
                 "In a kalām argument, locating the objection is half the answer. Is it against a premise (manʿ), against a middle term used in two senses, or against the conclusion even if the argument is granted (naqḍ, muʿāraḍa)?"),
-     "books": "Tehzîb s. 19–33 · es-Sahâif s. 73–164"},
+     "books": "Tehzîb s. 19–33 · es-Sahâif s. 73–152"},
 )
 LESSON_BY_ID = {lesson["id"]: lesson for lesson in LESSONS}
 
@@ -402,6 +402,8 @@ def grade(skill: str, seed: int, answer: str) -> dict[str, Any]:
 
 
 def path(history: list[dict[str, Any]] | None = None) -> dict[str, Any]:
-    known = mastery(history or [])
+    history = history or []
+    known = mastery(history)
+    answered = {x["id"]: sum(h.get("skill") == x["id"] for h in history) for x in LESSONS}
     return {"mastered_at": MASTERED, "lessons": [
-        {**x, "needs": list(x["needs"]), "mastery": known[x["id"]], "open": all(known[n] >= MASTERED for n in x["needs"])} for x in LESSONS]}
+        {**x, "needs": list(x["needs"]), "mastery": known[x["id"]], "answered": answered[x["id"]], "open": all(known[n] >= MASTERED for n in x["needs"])} for x in LESSONS]}

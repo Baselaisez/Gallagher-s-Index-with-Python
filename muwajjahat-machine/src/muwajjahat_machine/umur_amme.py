@@ -610,6 +610,23 @@ def sentence(form: str, subject: str, predicate: str, modality: str | None, lang
     return out
 
 
+def _conditional_sentences(arg: dict[str, Any], lang: str) -> dict[str, str]:
+    """The conditional premise, what is then granted or denied, and the conclusion."""
+    second = {
+        "affirm_antecedent": {"tr": "Mukaddem doğrudur.", "en": "But the antecedent is true."},
+        "deny_consequent": {"tr": "Tâlî bâtıldır.", "en": "But the consequent is false."},
+        "affirm_consequent": {"tr": "Tâlî doğrudur.", "en": "But the consequent is true."},
+        "deny_antecedent": {"tr": "Mukaddem bâtıldır.", "en": "But the antecedent is false."},
+    }[arg["step"]][lang]
+
+    def capital(text: str) -> str:
+        first = "İ" if lang == "tr" and text[0] == "i" else text[0].upper()
+        return first + text[1:] + "."
+
+    return {"minor": capital(f"{arg['antecedent'][lang]}, {arg['consequent'][lang]}"), "major": second,
+            "conclusion": capital(arg["conclusion"][lang])}
+
+
 def get_question(question_id: str, school: str = "shamsiyya_gelenbevi") -> dict[str, Any]:
     q = next((q for q in QUESTIONS if q["id"] == question_id), None)
     if q is None:
@@ -627,6 +644,8 @@ def get_question(question_id: str, school: str = "shamsiyya_gelenbevi") -> dict[
                 "major": sentence(a["major_form"], order[1][0][lang], order[1][1][lang], a["major_modality"], lang),
                 "conclusion": sentence(r["conclusion_form"], s[lang], p[lang], r["conclusion_modality"], lang) if r["productive"] else None,
             } for lang in ("tr", "en")}
+        else:
+            item["sentences"] = {lang: _conditional_sentences(a, lang) for lang in ("tr", "en")}
         args.append(item)
     return {
         **q, "chapter": next(c for c in CHAPTERS if c["id"] == q["chapter"]),

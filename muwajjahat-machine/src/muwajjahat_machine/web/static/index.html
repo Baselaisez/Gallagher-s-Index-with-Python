@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Muwajjahāt / Müveccehât Makinesi v1.7 — Kemâl-i Kalite &amp; Canlı Stüdyo</title>
+  <title>Muwajjahāt / Müveccehât Makinesi v1.8 — Kemâl-i Kalite &amp; Canlı Stüdyo</title>
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body>
@@ -12,10 +12,10 @@
       <div class="brand-title">
         <span class="ar-title" dir="rtl">آلة الموجهات والبرهان الكامل</span>
         <span class="sep">·</span>
-        <span data-i18n="app_title">Müveccehât ve Kıyâs Makinesi v1.7</span>
+        <span data-i18n="app_title">Müveccehât ve Kıyâs Makinesi v1.8</span>
       </div>
       <div class="brand-sub" data-i18n="app_sub">
-        6 Kaynak · Ctrl+K Arama · Yazma/Gece · Muzmar/Temsîl/Hasriyye · Risâle · 43.200 Çevrimdışı Paket
+        6 Kaynak · Umûr-ı Âmme · Ctrl+K Arama · Yazma/Gece · Muzmar/Temsîl/Hasriyye · Risâle · 43.200 Çevrimdışı Paket
       </div>
     </div>
     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -36,8 +36,12 @@
         <button class="tab-btn" data-tab="ml" data-i18n="tab_ml">ML &amp; MLP Analizi</button>
         <button class="tab-btn" data-tab="parser" data-i18n="tab_parser">Metin Çözücü &amp; Burhân</button>
         <button class="tab-btn" data-tab="lattice" data-i18n="tab_lattice">Cihet İstilsâm Ağı</button>
+        <button class="tab-btn" data-tab="audit" data-i18n="tab_audit">Müstakil Denetim</button>
         <button class="tab-btn" data-tab="tasavvurat" data-i18n="tab_tasavvurat">Tasavvurât &amp; İmtihân</button>
+        <button class="tab-btn" data-tab="study" data-i18n="tab_study">Ders Yolu</button>
         <button class="tab-btn" data-tab="critique" data-i18n="tab_critique">Kelâm &amp; Modern Felsefe</button>
+        <button class="tab-btn" data-tab="umur" data-i18n="tab_umur">Umûr-ı Âmme</button>
+        <button class="tab-btn" data-tab="ask" data-i18n="tab_ask">Üç Kitapta Ara</button>
         <button class="tab-btn" data-tab="munazara" data-i18n="tab_munazara">Münâzara &amp; Kaynak Arama</button>
         <button class="tab-btn" data-tab="classical" data-i18n="tab_classical">Tehzîb, Mugâlata &amp; Sözlük</button>
         <button class="tab-btn" data-tab="zabt" data-i18n="tab_zabt">Zabt Vecihleri</button>
@@ -633,7 +637,7 @@
       <div class="grid-2">
         <div class="card">
           <h2><span data-i18n="crit_title">Kelâm, İslâm Felsefesi &amp; Modern Felsefe Laboratuvarı</span> <span class="muted">(مختبر النقد الجهوي الكلامي)</span></h2>
-          <p class="muted" data-i18n="crit_desc">40 Türkçe/İngilizce/Arapça vaka (Kelâm, Felsefe, Modern Analitik &amp; Yapay Zekâ) 7 katmanlı Müveccehât ve Kripke/Prior köprüsüyle tahlîl edilir.</p>
+          <p class="muted" data-i18n="crit_desc">50 Türkçe/İngilizce/Arapça vaka (Kelâm, Felsefe, Modern Analitik &amp; Yapay Zekâ) 7 katmanlı Müveccehât ve Kripke/Prior köprüsüyle tahlîl edilir.</p>
           <div id="cr-cat-filters" class="controls-inline" style="flex-wrap:wrap;gap:6px;margin-bottom:8px;"></div>
           <input id="cr-search" type="text" placeholder="50 vaka içinde ara (ör. Nesefî, Kant, Kripke, İbn Sînâ, Tehzîb, Semerkandî)..." style="width:100%;margin-bottom:10px;" />
           <div id="cr-cases" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;"></div>
@@ -1001,26 +1005,89 @@ C -> A</textarea>
         </div>
 
         <div class="card">
-          <h2><span data-i18n="dl_title">İndirilebilir Mantık Makinesi Merkezi</span> <span class="muted">(Portable Package v1.7)</span></h2>
+          <h2><span data-i18n="dl_title">İndirilebilir Mantık Makinesi Merkezi</span> <span class="muted">(Portable Package v1.8)</span></h2>
           <p class="muted" data-i18n="dl_desc">Müveccehât &amp; Mantık Makinesi'ni tek tıkla taşınabilir Python paketi (Windows/macOS/Linux başlatıcılı) veya 43.200 hükümlü (3 mezheb × 14.400 darb) kurulumsuz çevrimdışı HTML uygulaması olarak indirin.</p>
           <div style="display:flex;flex-direction:column;gap:12px;margin-top:12px;">
             <div class="citation-box" style="border-left:4px solid var(--gold);">
               <strong>1. Taşınabilir Tam Makine (.zip) — Kurulum ve Başlatıcı Dahil</strong>
-              <p class="muted" style="margin:4px 0 8px;">Python kaynak kodu, 15 sekmeli Web Arayüzü, önbelleklenmiş ML/veri dosyaları, <code>Baslat_Mantik_Makinesi.bat</code>, <code>start_machine.sh</code> ve <code>build_exe.bat</code> içerir.</p>
-              <a href="/api/download/portable-zip" download="Muwajjahat-Machine-v1.7-Portable.zip" class="primary-btn" style="display:inline-block;text-decoration:none;">⬇ Muwajjahat-Machine-v1.7-Portable.zip İndir</a>
+              <p class="muted" style="margin:4px 0 8px;">Python kaynak kodu, 19 sekmeli Web Arayüzü, önbelleklenmiş ML/veri dosyaları, <code>Baslat_Mantik_Makinesi.bat</code>, <code>start_machine.sh</code> ve <code>build_exe.bat</code> içerir.</p>
+              <a href="/api/download/portable-zip" download="Muwajjahat-Machine-v1.8-Portable.zip" class="primary-btn" style="display:inline-block;text-decoration:none;">⬇ Muwajjahat-Machine-v1.8-Portable.zip İndir</a>
             </div>
             <div class="citation-box" style="border-left:4px solid var(--green);">
               <strong>2. 43.200-Hükümlü Çevrimdışı Tek-Dosya HTML Uygulaması (.html)</strong>
               <p class="muted" style="margin:4px 0 8px;">Kurulum/internet gerekmez: Şemsiyye + Kudemâ + Fârâbî 3 mezhebli 43.200-hükümlü Kıyâs Kurucu + Canlı Venn SVG + Çevrimdışı Tahlîl + Yazma/Gece Tema + 15×15 Harita + 60 Tenâkuz/Aks + 8 Vahdet + 7 Zabt + 50 Vaka + 14 Mugâlata + 37 Sözlük.</p>
-              <a href="/api/download/offline-html" download="Muwajjahat_Offline_Machine_v1.7.html" class="primary-btn" style="display:inline-block;text-decoration:none;background:var(--green);color:#091015;">⬇ Muwajjahat_Offline_Machine_v1.7.html İndir</a>
+              <a href="/api/download/offline-html" download="Muwajjahat_Offline_Machine_v1.8.html" class="primary-btn" style="display:inline-block;text-decoration:none;background:var(--green);color:#091015;">⬇ Muwajjahat_Offline_Machine_v1.8.html İndir</a>
             </div>
             <div class="citation-box" style="border-left:4px solid var(--accent);">
               <strong>3. Eksiksiz Türkçe &amp; İngilizce Külliyât Kitabı (.md)</strong>
               <p class="muted" style="margin:4px 0 8px;">Tüm ihtilâtât kuralları, 50 vaka analizi, Zabt, Vahdet, Lawāḥiq ve ML Kānûnlarını tek Markdown belgesinde indir.</p>
-              <a href="/api/download/compendium" download="Muwajjahat_Kulliyati_v1.7.md" class="repair-btn" style="display:inline-block;text-decoration:none;">⬇ Muwajjahat_Kulliyati_v1.7.md İndir</a>
+              <a href="/api/download/compendium" download="Muwajjahat_Kulliyati_v1.8.md" class="repair-btn" style="display:inline-block;text-decoration:none;">⬇ Muwajjahat_Kulliyati_v1.8.md İndir</a>
             </div>
           </div>
         </div>
+      </div>
+    </section>
+    <!-- TAB 16: AL-UMUR AL-AMMA -->
+    <section id="tab-umur" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2><span data-i18n="um_title">Umûr-ı Âmme</span> <span class="muted">(الأمور العامة)</span></h2>
+          <p class="muted" data-i18n="um_desc"></p>
+          <label for="um-school" data-i18n="um_school">Delillerin denetleneceği mezheb</label>
+          <select id="um-school"></select>
+          <div id="um-list" style="margin-top:14px;"></div>
+        </div>
+        <div class="card" id="um-body"></div>
+      </div>
+    </section>
+
+    <!-- TAB 17: SEARCH BY MEANING -->
+    <section id="tab-ask" class="tab-panel">
+      <div class="card">
+        <h2><span data-i18n="ask_title">Üç Kitapta Mânâya Göre Ara</span> <span class="muted">(البحث بالمعنى)</span></h2>
+        <p class="muted" data-i18n="ask_desc"></p>
+        <form id="ask-form" class="controls-inline">
+          <input id="ask-q" type="text" maxlength="400" style="flex:1;min-width:220px;" aria-labelledby="ask-btn" />
+          <button id="ask-btn" type="submit" class="primary-btn" data-i18n="ask_btn">Ara</button>
+        </form>
+        <div id="ask-samples" class="controls-inline" style="margin-top:8px;gap:0;"></div>
+        <div id="ask-info" class="hm-summary"></div>
+      </div>
+      <div id="ask-main" class="grid-3" style="margin-top:16px;"></div>
+      <div id="ask-others" style="margin-top:16px;"></div>
+    </section>
+
+    <!-- TAB 18: STUDY PATH -->
+    <section id="tab-study" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2><span data-i18n="st_title">Ders Yolu</span> <span class="muted">(سلم التعلم)</span></h2>
+          <p class="muted" data-i18n="st_desc"></p>
+          <div id="st-path"></div>
+          <button id="st-reset-btn" class="repair-btn" data-i18n="st_reset">İlerlemeyi sil</button>
+        </div>
+        <div class="card">
+          <div id="st-lesson"></div>
+          <div id="st-question" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 19: INDEPENDENT AUDIT -->
+    <section id="tab-audit" class="tab-panel">
+      <div class="card">
+        <h2><span data-i18n="au_title">Müstakil Denetim</span> <span class="muted">(التحقق المستقل)</span></h2>
+        <p class="muted" data-i18n="au_desc"></p>
+        <div id="au-summary" style="overflow-x:auto;"></div>
+      </div>
+      <div class="card" style="margin-top:16px;">
+        <h2 data-i18n="au_list_title">İhtilâf eden darblar</h2>
+        <div class="controls-inline">
+          <select id="au-school" aria-label="Mezheb / School"></select>
+          <select id="au-kind" aria-label="Tür / Kind"></select>
+          <select id="au-figure" aria-label="Şekil / Figure"></select>
+        </div>
+        <div id="au-list" style="margin-top:12px;overflow-x:auto;"></div>
       </div>
     </section>
   </main>

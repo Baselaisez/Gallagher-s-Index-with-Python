@@ -77,6 +77,8 @@ from ..shartiyyat import (
 from ..syllogism import Figure, LogicSchool, QiyasEngine, Syllogism
 from ..tasavvurat import ConceptTerm, Predicable, TasavvuratEngine
 from ..terminology import FIGURES, FORMS, OPERATIONS, PROOF_METHODS
+from ..umur_amme import QUESTIONS as UMUR_QUESTIONS
+from .discussion_api import router as discussion_router
 
 if getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS"):
     STATIC_DIR = Path(sys._MEIPASS) / "muwajjahat_machine" / "web" / "static"
@@ -86,9 +88,10 @@ else:
 app = FastAPI(
     title="Muwajjahāt / Müveccehât Machine",
     description="Post-Classical Islamic Modal Logic, Lawāḥiq, Hypotheticals, Treatise Auditor, ML Kānūn & Live Studio",
-    version="1.7.0",
+    version="1.8.0",
 )
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+app.include_router(discussion_router)
 
 _imm_engine = ImmediateInferenceEngine()
 _sem_checker = SemanticModelChecker()
@@ -1615,7 +1618,7 @@ def system_overview() -> dict:
     from ..vahdet_and_tahlil import VAHDET_PRESETS
 
     return {
-        "version": "1.7.0",
+        "version": "1.8.0",
         "books": 6,
         "modalities": len(ALL_CORE_MODALITY_IDS),
         "verdicts_total": 14400 * 3,
@@ -1627,6 +1630,7 @@ def system_overview() -> dict:
         "treatise_presets": len(TREATISE_PRESETS),
         "enthymeme_presets": len(ENTHYMEME_PRESETS),
         "tamthil_presets": len(TAMTHIL_PRESETS),
+        "umur_questions": len(UMUR_QUESTIONS),
     }
 
 
@@ -1704,6 +1708,18 @@ def global_search(
                 "title_en": f"{t['title_en']} ({t['expected_leaves']})",
                 "snippet_tr": t.get("summary_tr", ""),
                 "tab": "zabt",
+            })
+
+    # 6. The general questions of kalām (al-umūr al-ʿāmma)
+    for u in UMUR_QUESTIONS:
+        if _matches(u["id"], *u["title"].values(), *u["machine"]["concepts"]):
+            hits.append({
+                "kind": "umur",
+                "id": u["id"],
+                "title_tr": f"{u['title']['tr']} ({u['title']['ar']})",
+                "title_en": f"{u['title']['en']} ({u['title']['ar']})",
+                "snippet_tr": " / ".join(x["name"]["tr"] for x in u["positions"]),
+                "tab": "umur",
             })
 
     return {"query": q, "total": len(hits), "results": hits[:limit]}

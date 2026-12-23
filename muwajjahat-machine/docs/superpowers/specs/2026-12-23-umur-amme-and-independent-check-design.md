@@ -1,0 +1,34 @@
+# v1.8: general questions, independent check, search by meaning, study path
+
+**Intent.** Make the machine better at searching, teaching and checking Islamic logic and kalām, set beside modern logic and philosophy, with al-umūr al-ʿāmma, the modal rules and the syllogism at the centre. Main books: *Tahdhīb al-Manṭiq wa-l-Kalām*, *Taḥrīr al-Qawāʿid al-Manṭiqiyya*, *Burhān-ı Gelenbevî*.
+
+**Goals**
+- Show each general question as positions, arguments, objections, modern counterpart and the limit of the comparison.
+- Test every verdict with an engine that shares no rules with the machine.
+- Find passages by meaning in Turkish, Arabic and English.
+- Teach along a path that returns to the learner's own mistakes.
+- Say what kind of source stands behind every statement.
+
+**Not goals.** Deciding which school is right; replacing the texts; putting book PDFs in this public repository.
+
+## Approaches
+
+| Approach | For | Against |
+|---|---|---|
+| **Extend the machine offline (chosen)** | Works in the portable zip, same answers every time, every rule can be read | The concept lexicon and the kalām entries are written by hand |
+| Language model for search and tutoring | Wider coverage of questions | Needs a key and a connection; can invent quotations and page numbers |
+| More machine learning on the 14,400 verdicts | Little new code | The labels come from the machine, so it repeats the machine's mistakes |
+
+## Parts
+
+- `independent_audit.py`: small situations (up to three worlds or three times) searched for a counterexample. A refutation is conclusive. A confirmation means none was found among these.
+- `umur_amme.py`, `data/kalam_quotes.json`: 12 questions in 5 chapters; each argument runs through both engines.
+- `meaning_search.py`: trilingual concept lexicon plus letter-group similarity. Its retrieval test guards against regressions; the lexicon was tuned while looking at part of those questions, so it does not measure quality on new ones.
+- `study.py`: 10 lessons, seeded questions, Bayesian knowledge tracing. The server keeps no state.
+- `web/discussion_api.py`: the web endpoints for all of these.
+
+## Open, for a reader of the texts
+
+1. The wording in *Taḥrīr* and *Shamsiyya* on converting the universal negative necessary proposition.
+2. How a descriptional premise is meant when the subject is read as "what can be S" (the Fārābī column).
+3. The modes given to the kalām premises.
