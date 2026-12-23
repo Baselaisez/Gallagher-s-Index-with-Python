@@ -552,8 +552,8 @@
   .txt-hit .h-ar { font-family: var(--ar-font); font-size: 1.15rem; direction: rtl; text-align: right; line-height: 1.9; }
   .txt-hit .h-src { font-family: var(--ui-font); font-size: .7rem; color: var(--ink-soft); margin-top: .15rem; }
   .in-text mark, .txt-hit mark { background: var(--accent-soft); color: inherit; border-radius: 4px; padding: 0 2px; }
-  .in-text .h-tr { font-size: var(--t-sm); color: var(--ink-soft); margin-top: 2px; }
-  .in-text #inTextAll { min-height: 44px; margin-top: var(--s2); }
+  .in-text .h-tr, #names380 .h-tr { font-size: var(--t-sm); color: var(--ink-soft); margin-top: 2px; }
+  .in-text #inTextAll, #names380All { min-height: 44px; margin-top: var(--s2); }
   .tool-head { display: flex; gap: var(--s3); align-items: center; margin: var(--s2) 0 var(--s3); }
   .tool-head .th-tile { flex: none; min-width: 3.2rem; min-height: 3.2rem; display: grid; place-items: center; padding: 0 .4rem; border-radius: 12px; background: var(--accent-soft); color: color-mix(in srgb, var(--accent) 80%, var(--ink)); font-family: var(--ar-font); font-size: 1.15rem; }
   .tool-head .th-main { display: grid; gap: 4px; }
@@ -4350,9 +4350,9 @@ const L = {
         peek:"Show meaning",
         formChip:"Form", rootChip:"root:", pluralChip:"pl.",
         searchBtn:"Search", searchTitle:"Search the corpus",
-        searchPlaceholder:"Arabic, a root, or a meaning\u2026",
-        searchHint:"Type two letters or more. Arabic matches with or without vowels; you can also search a root (\u0642 \u0648 \u0644) or an English or Turkish meaning.",
-        searchNotes:"Grammar notes", searchQa:"Questions from the books",
+        searchPlaceholder:"A story, a word, a root or a meaning\u2026",
+        searchHint:"Type two letters or more. Arabic matches with or without vowels; you can also type a story's name, a root (\u0642 \u0648 \u0644) or an English or Turkish meaning.",
+        searchNames:"Stories", searchNotes:"Grammar notes", searchQa:"Questions from the books",
         searchNone:"Nothing in the stories matches that.",
         searchFound:"{n} occurrences of {w} words.",
         searchMore:"+{n} more", searchInText:"In the text · {n}", storySentence:"{story} · chapter {c}, sentence {n}", searchShowAll:"Show all {n}",
@@ -4800,9 +4800,9 @@ const L = {
         peek:"Manayı göster",
         formChip:"Bâb", rootChip:"kök:", pluralChip:"çoğ.",
         searchBtn:"Ara", searchTitle:"Metinlerde ara",
-        searchPlaceholder:"Arapça, bir kök yahut bir mana\u2026",
-        searchHint:"En az iki harf yazın. Arapça harekeli ya da harekesiz eşleşir; kök (\u0642 \u0648 \u0644) veya İngilizce/Türkçe mana da arayabilirsiniz.",
-        searchNotes:"Gramer notları", searchQa:"Kitaplardan sorular",
+        searchPlaceholder:"Hikâye, kelime, kök ya da mana\u2026",
+        searchHint:"En az iki harf yazın. Arapça harekeli ya da harekesiz eşleşir; hikâye adı, kök (\u0642 \u0648 \u0644) veya İngilizce/Türkçe mana da arayabilirsiniz.",
+        searchNames:"Hikâyeler", searchNotes:"Gramer notları", searchQa:"Kitaplardan sorular",
         searchNone:"Hikâyelerde buna uyan bir şey yok.",
         searchFound:"{w} kelimede {n} geçiş.",
         searchMore:"+{n} tane daha", searchInText:"Metinde geçtiği yerler · {n}", storySentence:"{story} · {c}. bölüm, {n}. cümle", searchShowAll:"Hepsini göster ({n})",
@@ -25165,6 +25165,26 @@ const InText = {
     return `<section class="in-text"><h4>${u.searchInText.replace("{n}", res.n)}</h4>${items}${more}</section>`;
   },
 };
+/* (v380-ID) A STORY BY ITS NAME. «Read Ayn Jalut», says the teacher: the title in Arabic, Turkish or English, folded as InText folds, else the
+   subtitle. Every word typed must begin a word of it; a title that is just what was typed stands first, then one that begins with it, then the
+   reader's own level. Three cards above the word hits and one button for the rest, so that the words stay near. No index: the titles are on the
+   shelf, so the cards stand while the word index is still being built. */
+const Names380 = {
+  _f: new Map(), open: null,   // open: the query whose cards are all shown
+  ws(x){ return foldAr(InText.fold(x)).replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).split(/[^a-z0-9ء-ي]+/).filter(Boolean).map(w => w.replace(/^[وفبلك]?ال(?=..)/, "")); },
+  of(st){ let f = this._f.get(st.id); if (!f) { const j = x => " " + this.ws(x).join(" "), w = o => ({ ar: j((o || {}).ar), en: j((o || {}).en), tr: j((o || {}).tr) }); this._f.set(st.id, f = [w(st.title), w(st.subtitle)]); } return f; },
+  warm(){ if (this._w) return; this._w = true; Relax.chunked(STORIES, st => this.of(st)); },   // folded in slices when the sheet opens, before two letters are typed
+  rank(q, b, a){ return !q.every(x => a.includes(x)) ? 0 : a === b ? 5 : a.startsWith(b) ? 4 : a.includes(b) ? 3 : 2; },
+  find(text){ const q = this.ws(text).map(x => " " + x), b = q.join(""), len = b.length - q.length, out = [], langs = state.uiLang === "tr" ? ["tr", "en", "ar"] : ["en", "tr", "ar"]; if (len < 2) return out;
+    for (const st of STORIES) { let x = null; this.of(st).forEach((o, sub) => { if (!sub || (!x && len > 2)) langs.forEach(l => { const r = this.rank(q, b, o[l]); if (r && (!x || r > x.r)) x = { st, r, l, sub }; }); }); if (x) out.push(x); }
+    return out.sort((a, b) => a.sub - b.sub || b.r - a.r || forYouRank(a.st) - forYouRank(b.st)); },
+  html(text){ const hits = this.find(text); if (!hits.length) return ""; const u = ui(), all = this.open === text, f = InText.fold(text).trim();
+    return `<section id="names380"><div class="hit-lex"><span class="hl-gl">${u.searchNames}</span><span class="hl-n">${hits.length}</span></div>${hits.slice(0, all ? 60 : 3).map(({ st, l, sub }) => {   // the name in the language it was found in, like the sentences
+      const name = l === "ar" ? escapeAttr(T(st.title)) : sub ? escapeAttr(T(st.title)) + " \u00b7 " + InText.mark(st.subtitle[l], f) : InText.mark(st.title[l], f);
+      return `<button class="txt-hit" data-name380="${escapeAttr(st.id)}"><div class="h-ar" lang="ar" dir="rtl">${st.title.ar}</div><div class="h-tr">${name}</div><div class="h-src">${u.level} ${st.level} \u00b7 ${levelName(st)}${storyLocked(st) ? " \u00b7 " + u.previewLbl : ""}</div></button>`; }).join("")}${!all && hits.length > 3 ? `<button class="btn" id="names380All">${u.searchShowAll.replace("{n}", hits.length)}</button>` : ""}</section>`; },
+  bind(){ sheetInner.querySelectorAll("[data-name380]").forEach(b => b.addEventListener("click", () => { const st = STORIES.find(s => s.id === b.dataset.name380); if (st) { closeSheet(); openStory(st); } }));
+    const a = document.getElementById("names380All"); if (a) a.addEventListener("click", () => { this.open = searchQuery; openSearch(); }); },
+};
 let SEARCH_LAST341 = null, SEARCH_GEN343 = 0, SEARCH_PREV343 = 0;
 function searchCorpus(q){
   const needle = q.trim();
@@ -25288,11 +25308,14 @@ function openSearch(q){
   const groups = [...byLex.entries()]
     .sort((a, b) => (rk341.get(b[1]) - rk341.get(a[1])) || (b[1].length - a[1].length))
     .slice(0, 12);
+  if (window.__QISSA_RENDER_SYNC !== true) Names380.warm();
+  const names380 = searchQuery.trim().length < 2 ? "" : Names380.html(searchQuery);   /* (v380-ID) */
   let body = "";
   if (searchQuery.trim().length < 2) {
     body = `<p class="ref-intro">${ui().searchHint}</p>`;
   } else if (pending) {
     body = `<p class="ref-intro search-wait">…</p>`;   /* (v334-S) the index is being built; the hits follow */
+  } else if (!groups.length && names380) {   // a story was found: nothing is missing
   } else if (!groups.length) {
     body = `<div class="empty-box"><p class="ref-intro empty e340">${ui().searchNone}</p><button class="btn" id="searchClear340">${ui().searchClear340}</button></div>`;   // (v340)
   } else {
@@ -25317,6 +25340,7 @@ function openSearch(q){
           .replace("{n}", rows.length - 4)}</div>`;
     });
   }
+  body = names380 + body;
   const tail343 = () => { let t = "";
     if (searchQuery.trim().length >= 2 && !pending) { try { t += InText.html(searchQuery); } catch (e) {} }   // v319 (v334-S: after the index)
     if (searchQuery.trim().length >= 2) { try { t += DoctrineSearch.html(searchQuery); } catch (e) {} }   // wave 74
@@ -25328,7 +25352,8 @@ function openSearch(q){
   const live = q === undefined && sheet.classList.contains("show") && document.getElementById("corpusSearch");
   const keep = live && live.closest("#sheetInner") && live.dataset.lang341 === state.uiLang && live.value === searchQuery ? live.closest(".ref-search-row") : null;
   const bindHits = () => {
-    sheetInner.querySelectorAll(".txt-hit").forEach(b =>
+    Names380.bind();   /* (v380-ID) */
+    sheetInner.querySelectorAll(".txt-hit[data-sen]").forEach(b =>
       b.addEventListener("click", () => jumpTo(b.dataset.sid, b.dataset.sen, Number(b.dataset.ti), Number(b.dataset.ch))));
     const ita = document.getElementById("inTextAll");
     if (ita) ita.addEventListener("click", () => { searchAllInText = true; openSearch(); });

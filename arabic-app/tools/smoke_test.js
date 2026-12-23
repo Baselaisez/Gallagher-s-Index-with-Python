@@ -28091,6 +28091,20 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       const same = await pg.evaluate(b => JSON.stringify(Backup.now()) === b, a.before); if (asked.length !== 1 || !same) throw new Error('the question, and cancel: ' + JSON.stringify([asked, same]));
     } finally { await ctx.close(); }
   });
+  await check('v380-ID — search finds a story by its name: every title of the shelf, typed whole in Turkish, in English or in bare Arabic, is among the first three; the cards stand above the word hits while the index is still being built, three and a button for the rest; a card opens its story, a word hit still opens its word', async () => {
+    const r = await page.evaluate(async () => { const o = { bad: [] }, was = state.uiLang, lv = state.myLevel, plain = x => String(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’'ʿʾ]/g, ''), ids = () => [...sheetInner.querySelectorAll('[data-name380]')].map(b => b.dataset.name380);
+      try { for (const l of ['tr', 'en']) { state.uiLang = l; for (const st of STORIES) for (const q of [st.title.tr, st.title.en, strip(st.title.ar), plain(st.title.en).toLowerCase()]) { const k = Names380.find(q).findIndex(h => h.st === st); if (k < 0 || k > 2) o.bad.push([st.id, q, k]); } }
+        state.uiLang = 'tr'; closeSheet(); const C = CORPUS, C2 = CORPUS_PART144; CORPUS = null; CORPUS_PART144 = null; window.__QISSA_RENDER_SYNC = false;
+        try { openSearch('ayn'); o.early = [!!sheetInner.querySelector('.search-wait'), ids()]; const t = Date.now(); while (sheetInner.querySelector('.search-wait') && Date.now() - t < 60000) await new Promise(x => setTimeout(x, 50)); } finally { window.__QISSA_RENDER_SYNC = true; if (!CORPUS) { CORPUS = C; CORPUS_PART144 = C2; } }
+        o.late = [!!sheetInner.querySelector('.search-wait'), ids()]; openSearch('الأسد'); const n = document.getElementById('names380'), hit = sheetInner.querySelector('.hit'); o.above = !!(n && hit && n.compareDocumentPosition(hit) & 4);
+        openSearch('kelile'); o.three = ids().length; o.mark = [...sheetInner.querySelectorAll('#names380 mark')].map(m => m.textContent).join(); document.getElementById('names380All').click(); o.all = ids().length; o.h = Math.min(...[...sheetInner.querySelectorAll('#names380 .txt-hit')].slice(0, 3).map(b => b.getBoundingClientRect().height));
+        const i = document.getElementById('corpusSearch'); i.value = 'kelil'; i.dispatchEvent(new Event('input')); o.again = ids().length; i.value = 'xqzw'; i.dispatchEvent(new Event('input')); o.none = [!!document.getElementById('names380'), !!document.getElementById('searchClear340')];
+        openSearch('ayn calut'); sheetInner.querySelector('[data-name380]').click(); await new Promise(x => setTimeout(x, 400)); o.open = CUR && CUR.id; o.closed = !sheet.classList.contains('show');
+      } finally { state.uiLang = was; state.myLevel = lv; closeSheet(); renderLibrary(); } return o; });
+    const J = JSON.stringify; if (r.bad.length) throw new Error('titles not among the first three: ' + r.bad.length + ' ' + J(r.bad.slice(0, 5)));
+    if (!r.early[0] || r.early[1][0] !== 'ayn-jalut' || r.late[0] || J(r.late[1]) !== J(r.early[1]) || !r.above) throw new Error('above the hits, before the index: ' + J([r.early, r.late, r.above]));
+    if (r.three !== 3 || r.mark !== 'Kelîle,Kelîle,Kelîle' || r.all < 10 || r.h < 44 || r.again !== 3 || r.none[0] || !r.none[1] || r.open !== 'ayn-jalut' || !r.closed) throw new Error(J(r));
+  });
   // <<< v380-ID
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
