@@ -103,8 +103,48 @@ How to read the table
 Not taken: the opening of Kitāb al-ṣawm (Sh. 52), the kinds of fasting and their intention: the e-text has dropped a clause there («أجزأته النية ما بينه وبين الزوال»), and
 a gap is not filled from another print. The map of these six chapters (the book's own division) is `content/masala_map.json`.
 
-## Recommended next (batch 2, in this order)
-al-ʿāriyya (5) · the fuller (26) · ten riddles of Ibn Nujaym (41) · al-wadīʿa (6) · the thousand sandals with the praying-mat (34, 35) · the three dirhams (27) · his mother asks the preacher (36).
+## D. The authority texts with their reasons (stage three; all **SHELVED**)
+The owner's rule for this shelf (2026-12-23): only the authority texts of the classical school, like al-Hidāya or al-Mukhtār. al-Qudūrī is one of them, so sections A and C stay.
+The tellings of section B (al-Ṣaymarī, Wakīʿ, Ibn Nujaym's riddles) are closed: the four on the shelf stay, no more are taken for «الْفِقْه».
+
+| key | book | author | edition on Shamela |
+|---|---|---|---|
+| H | al-Hidāya fī sharḥ Bidāyat al-mubtadī, 11820 | al-Marghīnānī, d. 593 | corr. Ṭalāl Yūsuf, Dār Iḥyāʾ al-Turāth al-ʿArabī, 1st ed. 1425/2004, 4 vols; no vowels |
+| ʿI | al-ʿInāya sharḥ al-Hidāya, 9403 | al-Bābartī, d. 786 | al-Ḥalabī 1389/1970, in the margin of Fatḥ al-qadīr; VOWELLED, carries the text of H — the witness |
+| I | al-Ikhtiyār li-taʿlīl al-Mukhtār, 1066 | al-Mawṣilī, d. 683 | al-Ḥalabī 1356/1937, 5 vols; vowelled; the author's commentary on his own matn |
+| NR | Naṣb al-rāya, 11428 | al-Zaylaʿī, d. 762 | the takhrīj of H |
+| D | al-Dirāya, 5908 | Ibn Ḥajar, d. 852 | its abridgement |
+| T | al-Taʿrīf wa-l-ikhbār, 30086 | Ibn Quṭlūbughā, d. 879 | the takhrīj of I |
+
+| # | passage | place | words | level | what is argued | what was left out |
+|---|---|---|---|---|---|---|
+| 61 | The intention in the ablution; the head wiped once | H 1:16, Sh. 12 | 132 | 5 | sunna or obligation? Abū Ḥanīfa's school and al-Shāfiʿī | the order of the limbs |
+| 62 | When noon begins and ends | H 1:40, Sh. 46 | 94 | 4 | one shadow or two | the afternoon prayer |
+| 63 | Zakāt given to the wrong man | H 1:112, Sh. 161 | 112 | 5 | must he pay again? | «وهذا إذا تحرى …», and the slave |
+| 64 | Lost property: when the finder is liable | H 2:417, Sh. 559 | 125 | 5 | whose word is accepted | the announcing |
+| 65 | The deposit | H 3:213, Sh. 831 | 123 | 6 | who may keep it | fire and shipwreck; the owner's asking |
+| 66 | Borrowed land, built or planted on | H 3:220, Sh. 838 | 112 | 5 | the lender takes it back | al-Ḥākim al-Shahīd's report; sowing |
+| 67 | What a settlement is | I 3:5, Sh. 348 | 130 | 4 | its proofs; admission, silence, denial | the rules of each kind |
+| 68 | What a waqf is | I 3:40–41, Sh. 383–384 | 86 | 4 | the word, the matn, seven gardens | the proofs of each view |
+
+`kitab-al-sulh` and `kitab-al-waqf` are Arabic composed for this app from the owner's notes; rows 67 and 68 stand beside them with the authority's own words.
+The opening of the ṣulḥ in H (3:190) was not taken: one of its proofs is a line on an intimate matter.
+
+## E. `kitab-al-buyu` and `kitab-al-kaffarat` beside the authority books
+Both are Arabic composed for this app. Their 25 lines were compared, letter for letter, with al-Hidāya (sales 3:23–70 and the openings of the other chapters), al-Ikhtiyār (sales
+2:3–28 and the openings) and the whole of al-Qudūrī. Nothing was changed in them. «Not found» means not found in these pages.
+- **Word for word:** murābaḥa (2.1) = al-Qudūrī and H 3:56; ijāra (3.1) = al-Qudūrī and H 3:230; ghaṣb (3.5) = H 4:296 after its first word; the three clauses of Qurʾān 5:89
+  (kaffārāt s4–s6), quoted in I 4:48.
+- **Nearly:** the sale is concluded by offer and acceptance (1.2: the subject is left out); the option of condition (1.3: «في البيع» is left out); tawliya (2.2: shortened);
+  «kaffāra is a name for what covers the sin» (s1) = I 4:47 without «به … ويمحى»; the fast of two months and the feeding of sixty (s8, s9) are al-Qudūrī's words in the chapter of ẓihār.
+- **The sense, other words:** sale as an exchange of property (1.1; I 3:5 has «مبادلة مال بمال»); the options of sight and of defect (1.4, 1.5); ribā (2.5; H: «هو الفضل المستحق لأحد
+  المتعاقدين في المعاوضة الخالي عن عوض شرط فيه»); the pledge (3.2; H 4:412).
+- **Not found:** waḍīʿa (2.3; I 2:28 has only «والوضيعة بنقيصة»), salam (2.4), agency (3.3), gift (3.4); «the kaffāras are five» and their list (s2, s3), the breaking of the fast (s7),
+  the shaving of the head (s10, after Qurʾān 2:196).
+
+## Recommended next
+al-Ikhtiyār with its reasons: lost property (3:33–34, Sh. 376–377), the loan (3:56–57, Sh. 399–400), the deposit (3:25, Sh. 368) · short whole chapters of al-Mukhtār at Level 4 ·
+Kanz al-daqāʾiq (14262, d. 710) and al-Wiqāya (with Ṣadr al-Sharīʿa's commentary, 1125) for a reader at Level 6 · Multaqā al-abḥur (inside Majmaʿ al-anhur, 6185).
 
 ## Left out for content, and why
 - Whole chapters: marriage, divorce, ẓihār, liʿān, ʿidda, suckling; ḥudūd, theft, qiṣāṣ and diyāt, qasāma, wine; manumission, mukātab, umm walad, walāʾ, the runaway slave

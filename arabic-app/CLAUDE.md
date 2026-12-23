@@ -23797,3 +23797,13 @@ three languages, names the book and page and lists WHAT WE CHANGED; the few phra
   Its verb رَبَكَ still takes «ربك» typed without vowels — `RootFinder.fromCorpus` needs the guard it has for «فيه» (left to the engine branch). After new content, always read the audit's records on the OLD packages too.
 **Audit triage**: `research/story-audit-triage-delta-sto376.json`, 28 records on the 48 packages: 25 the engine's, 3 open to both readings, none the author's.
 **Checks**: «v376-STO» (stage one), «v377-STO» (stage two).
+
+- **The owner's rule for this shelf.** «Fiqh texts has to be the authority texts of Classic Hanafi School like al-Hidayah or Mukhtar kind of». No more tellings from al-Ṣaymarī, Wakīʿ or Ibn Nujaym's riddles come here; a text about a jurist goes to the story shelf.
+- **Stage three, the authority texts with their reasons.** Eight packages, 914 tokens. al-Marghīnānī, al-Hidāya (Shamela 11820; the vowelled witness is al-ʿInāya, 9403): `fiqh-hidaya-niyyat-al-wudu` L5 132 w ·
+  `fiqh-hidaya-waqt-al-zuhr` («ظِلٌّ أَمْ ظِلَّانِ؟») L4 94 w · `fiqh-hidaya-khata-al-zakat` L5 112 w · `fiqh-hidaya-al-luqata` L5 125 w · `fiqh-hidaya-al-wadia` L6 123 w · `fiqh-hidaya-al-ariya` L5 112 w.
+  al-Mawṣilī, al-Ikhtiyār (1066): `fiqh-mukhtar-al-sulh` L4 130 w · `fiqh-mukhtar-al-waqf` L4 86 w. The last two stand beside `kitab-al-sulh` and `kitab-al-waqf`, whose Arabic is composed; those are not touched.
+  Each about note has one line «RANK: … A fatwa is asked from a scholar.» («MERTEBESİ: … Fetva bir âlimden istenir.», pinned in «v376-FQH»), each ḥadīth's place with the critics' judgement where it is weak, and who differs.
+- **Kit.** `QALA_HID` ends in a colon: before «تَعَالَى» pass `p=None`. The khabar of kāna is `KHKN`, not `KH`. A verb read by the ear is not in the kit's keys: look in `glossary.json` first (`istida` was taken).
+- **Audit of stage three.** 17 records (13 E, 4 C), 31 in all: «أَمَسُّ» read as «أَمْسِ» and «مِتُّ» as a noun (the shadda again), «تَعَالَى» taken for the first word of what is said, the answer of a condition taken for a khabar or a ḥāl.
+  The order pin 3192/1158/1 → 3218/1176/1, measured with and without on this branch (3134/1147/1 → 3160/1165/1).
+- `kitab-al-buyu` and `kitab-al-kaffarat` beside the books, line by line: section E of the survey.
