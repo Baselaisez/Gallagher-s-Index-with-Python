@@ -40570,6 +40570,7 @@ class KinayaEngine {
     const isAbstract = i => { try { const e = DabtEngine.lex(rows[i].w); if (e && (e.verbal || /\(masdar|masdar of|verbal noun/i.test(String((e.gloss || {}).en || "")))) return true; } catch (e) {} return IstiaraEngine.ABSTRACT.test(lm(i)); };
     const shapeOnly = i => { const r = rows[i]; if (!isNoun(r)) return false; let sh = false; try { sh = DabtEngine.sifaShape(r, r.w); } catch (e) {} if (sh) return true; try { return SifaEngine.isQuality(r.w); } catch (e) { return false; } };
     const stemOf = i => { const r = rows[i]; let b = this.bare(r.w).replace(/^[وف]/, "").replace(/^ال/, ""); if (r.enc) b = b.replace(new RegExp(this.bare(r.enc) + "$"), ""); return b.replace(/(ين|ان|ون|ات|ي|ا)$/, ""); };
+    const faula380 = r => { try { const e = DabtEngine.lex(r.w), rt = String((e && e.root) || r.root || "").replace(/\s+/g, ""); const I = rt.length === 3 ? RootFinder.corpusIndex().filter(v => String(v.root || "").replace(/\s+/g, "") === rt).map(v => String(v.lemma || "").normalize("NFC")).filter(l => /^[ء-ي]َ[ء-ي][َُِ][ء-ي]َ$/.test(l)) : []; return I.length > 0 && I.every(l => /^[ء-ي]َ[ء-ي]ُ/.test(l)); /* خَالِق is of خَلَقَ, though the root has خَلُقَ too */ } catch (e) { return false; } };
     const quality = i => { const r = rows[i]; if (!isNoun(r) || hasAl(i) && !/^(ال)?/.test("") ) return false;
       let shape = false; try { shape = DabtEngine.sifaShape(r, r.w); } catch (e) {}
       const q = SifaEngine.isQuality(r.w) || (() => { try { const e = DabtEngine.lex(r.w); return !!e && (/sifa mushabbaha|adjective|\(adj|sighat mubalagha|colour|tafdil/i.test(String((e.gloss || {}).en || "")) || e.pos === "adj"); } catch (e) { return false; } })();   /* (v334-C · C10) the lexicon's own «adj» (نَقِيّ) */
@@ -40581,6 +40582,9 @@ class KinayaEngine {
       let kinds = []; try { kinds = SifaEngine.classify(r.w).kinds || []; } catch (e) { kinds = []; }
       if (!kinds.some(x => /^(sifa-mushabbaha|sighat-mubalagha|ism-fail|ism-maful)$/.test(x))) return false;
       if (q) return true;
+      /* (v380-QWD) a «فَاعِل» built on فَعُلَ says what its owner IS, not what he does: a sifa mushabbaha in the measure of the doer, and the books' own instance is this one — «وَصَوْغُهَا مِنْ لَازِمٍ لِحَاضِرِ …
+         كَطَاهِرِ الْقَلْبِ جَمِيلِ الظَّاهِرِ» (Alfiyya, the ṣifa mushabbaha). So it is a quality whatever the glossary files it under: «طَاهِر» was lost here when a second story listed it as a plain noun */
+      if (kinds.includes("ism-fail") && !KinayaEngine.offFaula380 && faula380(r)) return true;
       let known = null; try { known = DabtEngine.lex(r.w); } catch (e) { known = null; }
       return shape && !known; };
     const cluster = h => { const set = new Set([h]); let grew = true;

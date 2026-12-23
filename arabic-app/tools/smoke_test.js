@@ -27755,6 +27755,12 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       MudmaraEngine.offAt380 = true; if (G('فَأَحْضَرَهُ وَأَرَاهُ الْعِجْلَ') === '- raf') bad.push('the switch'); MudmaraEngine.offAt380 = false; return bad; });
     if (r.length) throw new Error(r.join(' | '));
   });
+  await check('v380-QWD kinaya — «فَاعِل» of a verb فَعُلَ is a sifa mushabbaha (Alfiyya: «كَطَاهِرِ الْقَلْبِ»), so «فُلَانٌ طَاهِرُ الذَّيْلِ» is a kinaya whatever class the glossary gives «طَاهِر»; «خَالِق» (its verb is خَلَقَ), «صَاحِب», «قَاضِي الْبَلَدِ» are not; the switch gives the old reading back', async () => {
+    const r = await page.evaluate(() => { const bad = [], K = s => { const f = KinayaEngine.readText(s.normalize('NFC')).frames[0]; return f ? f.kind + '|' + f.shape : '-'; };
+      for (const s of ['فُلَانٌ طَاهِرُ الذَّيْلِ', 'هُوَ طَاهِرُ الْقَلْبِ']) if (K(s) !== 'sifa|idafa') bad.push(s + ': ' + K(s)); for (const s of ['زَيْدٌ صَاحِبُ الدَّارِ', 'زَيْدٌ قَاضِي الْبَلَدِ', 'اللهُ خَالِقُ السَّمَاءِ']) if (K(s) !== '-') bad.push(s + ': ' + K(s));
+      KinayaEngine.offFaula380 = true; if (K('هُوَ طَاهِرُ الْقَلْبِ') !== '-') bad.push('the switch'); KinayaEngine.offFaula380 = false; return bad; });
+    if (r.length) throw new Error(r.join(' | '));
+  });
   await check('v379-QWD keep — vowels nobody decided do not take a verb\'s meaning away: the verb the shelf uses twice as often keeps it («يفرح المؤمنون»), «قدمت من البصرة» says nothing on فَعَّلَ, «لم يحول» is no hollow verb; the written «يُصْلِحُ» is Form IV always; known misses, bare only: «يصلح» beside «يفسد», «عد عن ذا»', async () => {
     const r = await page.evaluate(() => { const bad = [], N = x => String(x || '').normalize('NFC'), L = (s, k, m) => { const v = DabtEngine.vowel(N(s), m || 'full'); return N(FahmEngine.word(v.rows[k], v.words[k], k, v.rows).lemma); };
       for (const [s, k, w, m] of [['ويومئذ يفرح المؤمنون بنصر الله', 1, 'فَرِحَ'], ['قدمت من البصرة فلقيت اويسا', 0, 'قَدِمَ'], ['ولم يحول ولم يغيروا', 1, 'حَوَّلَ'], ['إِنَّ قَلِيلَهُ يُصْلِحُ وَكَثِيرَهُ يُفْسِدُ', 2, 'أَصْلَحَ', 'endings'], ['يُصْلِحُ الرَّجُلُ الْبَابَ', 0, 'أَصْلَحَ', 'endings']]) if (L(s, k, m) !== N(w)) bad.push(s + ': ' + L(s, k, m));
