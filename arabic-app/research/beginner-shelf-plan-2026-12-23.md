@@ -34,3 +34,21 @@ because of the single word حَمَامَة, which the shared glossary marks as 
 | 22 | `sahl-bair-habannaqa` | 2 | 6 / 30 | 1.87 → L2 | 12929, p. 1191 | 2: حَلَاوَة، وِجْدَان | — |
 | 23 | `sahl-al-hadid-wa-al-far` | 2 | 10 / 56 | 1.92 → L2 | 26537, pp. 143–144 | 0: — | — |
 | 24 | `sahl-al-saratan` | 2 | 9 / 55 | 2.10 → L2 | 26537, pp. 104–106 | 2: سَمَك، سَرَطَان | سَمَكَة |
+
+## The second serial — the travels of Ibn Baṭṭūṭa (Level 2, ten episodes)
+
+For a student who has ended the ten tales of Kalīla. Ibn Baṭṭūṭa (d. 779), «تحفة النظار», Shamela book 12009; retold, not the book's text. At most six
+words new to the Level 1–2 shelf in any episode; the check «v378-STO» counts them again. All ten measure under 2.5, the tool's own border of L2.
+
+| # | story | level | sentences / words | index → tool | page | new words | words that come back from the episodes above |
+|---|---|---|---|---|---|---|---|
+| 1 | `rihla-01-al-tair` | 2 | 10 / 51 | 2.36 → L2 | p. 5 | 5: بَطُّوطَة، الْخَمِيس، سَفَر، طَنْجَة، عُشّ | — |
+| 2 | `rihla-02-al-salam` | 2 | 9 / 55 | 2.36 → L2 | p. 7 | 2: حَاجّ، تُونِس | بَطُّوطَة |
+| 3 | `rihla-03-al-ghanam` | 2 | 8 / 52 | 2.28 → L2 | p. 21 | 2: دِمْيَاط، مَوْز | بَطُّوطَة |
+| 4 | `rihla-04-al-sahn` | 2 | 9 / 58 | 2.37 → L2 | p. 82 | 6: دِمَشْق، اِنْكَسَرَ، جَبْر، صَحْن، الصِّين، وَقْف | بَطُّوطَة |
+| 5 | `rihla-05-al-dayf` | 2 | 10 / 64 | 2.33 → L2 | pp. 241–242 | 5: بِلَاد، ضَيْف، كَرَم، الرُّوم، التُّرْكِيَّة | بَطُّوطَة |
+| 6 | `rihla-06-al-dalil` | 2 | 9 / 57 | 2.38 → L2 | p. 298 | 2: عَرَبَة، جَلِيد | بَطُّوطَة |
+| 7 | `rihla-07-al-jalid` | 2 | 9 / 55 | 2.41 → L2 | pp. 313–314 | 6: فَرْوَة، حَرَّكَ، قِدْر، شِتَاء، طَبَخَ، ثَلْج | بَطُّوطَة، جَلِيد |
+| 8 | `rihla-08-al-safina` | 2 | 9 / 50 | 2.34 → L2 | p. 476 | 4: مَلَّاح، حَوْض، الْهِنْد، زَنْجَبِيل | بَطُّوطَة، الصِّين |
+| 9 | `rihla-09-rajul-min-sabta` | 2 | 9 / 55 | 2.45 → L2 | pp. 531–532 | 1: سَبْتَة | بَطُّوطَة، بِلَاد، الصِّين، طَنْجَة، تُونِس |
+| 10 | `rihla-10-khayl-al-bahr` | 2 | 10 / 58 | 2.10 → L2 | pp. 574–582 | 3: فَاس، جَمَل، رِحْلَة | بَطُّوطَة، بِلَاد |
