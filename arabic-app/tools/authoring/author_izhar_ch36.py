@@ -5,6 +5,9 @@
 # dropped on a clue (رَاشِدًا مَهْدِيًّا to one who said أُرِيدُ السَّفَرَ). Print p. 134. The lithograph's line skips «أَوْ وَلَا يَرْكَبُ» in the
 # negative-muḍāriʿ triplet; the text follows the Ottoman commentary (izhar-full-corrected l. 1325-1326), which prints all three.
 #   python3 author_izhar_ch36.py   (DRY_PKG=<copy> DRY_GR=<grammar copy> for a dry run)
+# SUPERSEDED (v380): the notes this script wrote were repaired by hand afterwards (research/noterep380.md); running it on the live tree brings the old errors back.
+import os as _os
+if not _os.environ.get("DRY_GR"): raise SystemExit("superseded, do not run: it would write the old errors back into content/grammar (research/noterep380.md); a dry run on a copy: DRY_PKG=… DRY_GR=…")
 import json, os, sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from izhar_common import *

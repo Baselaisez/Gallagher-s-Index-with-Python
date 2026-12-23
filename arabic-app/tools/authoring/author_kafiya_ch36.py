@@ -8,6 +8,9 @@ Source: the Ottoman notebook (Ziya Sungur-oglu), lines ~340-341 of the transcrip
   COMMENTARY (the notebook): s1-s6 — marked C_EN/C_TR. Qurʾānic text as the source prints it.
   DRY_PKG=<copy> DRY_GR=<copy> python3 author_kafiya_ch36.py
 """
+# SUPERSEDED (v380): the notes this script wrote were repaired by hand afterwards (research/noterep380.md); running it on the live tree brings the old errors back.
+import os as _os
+if not _os.environ.get("DRY_GR"): raise SystemExit("superseded, do not run: it would write the old errors back into content/grammar (research/noterep380.md); a dry run on a copy: DRY_PKG=… DRY_GR=…")
 import json, os, sys, pathlib, unicodedata
 sys.path.insert(0, "/home/user/Gallagher-s-Index-with-Python/arabic-app/tools/authoring")
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
