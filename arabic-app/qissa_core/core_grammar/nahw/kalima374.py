@@ -31,6 +31,7 @@ class Kalima:
     p1: str = ""                # the letters of the word before, in its clause
     n1: str = ""
     nextNoun: bool = False
+    kull: bool = False          # already read as «كُلّ» with its pronoun
     known: bool = False         # the lexicon explains it as it was read
     two: bool = False           # two people, or two nouns joined, before it in its clause
     nounA: str = ""             # less its alif, a noun of the lexicon: noun | propn
@@ -55,6 +56,22 @@ class KalimaQaida:
 
     def at(self, x: Kalima) -> Answer:
         raise NotImplementedError
+
+
+class Kull(KalimaQaida):
+    """«وكلهم آتيه»: «كل اسم موضوع لاستغراق أفراد المنكر … والمعرف المجموع» (Mughnī 2136); «كُلًّا» is it in naṣb, not the particle «كَلَّا»."""
+
+    id, src = "kull", "mughni:2136"
+
+    def at(self, x):
+        if re.search("^(?:[وف]َ?)?كُل[ًّ]{1,2}ا[ًّ]?$", x.w):
+            return {"k": "kullan"} if x.particle or x.verb else None
+        if x.kull or not re.search("^[وف]?كل(?:ه|ها|هم|هما|هن|كم|كما|كن|نا)$", x.b):
+            return None
+        if not x.bare:
+            return {"k": "kull"} if re.search("^(?:[وف]َ?)?كُل[َُِ]?ّ", x.w) else None
+        # «فكله» "eat it", «وكله إليه» "he entrusted him": true homographs of the bare letters
+        return None if re.search("^(?:فكله|فكلها|وكله)$", x.b) or re.search("^[وف]", x.b) and re.search("^(?:ب|[إا]لى$|[إا]لي$)", x.n1) else {"k": "kull"}
 
 
 class Niswa(KalimaQaida):
@@ -198,7 +215,7 @@ class Fard(KalimaQaida):
 
 
 class Kalima374:
-    RULES = (Niswa, Jaani, Fala, Wiqaya, Kam, Alam, Adad, Abawa, Sitta, Tanwin, Rawi, Wahda, Hal, Bihasb, Man, Fard)
+    RULES = (Kull, Niswa, Jaani, Fala, Wiqaya, Kam, Alam, Adad, Abawa, Sitta, Tanwin, Rawi, Wahda, Hal, Bihasb, Man, Fard)
 
     def __init__(self) -> None:
         self.rules: List[KalimaQaida] = [c() for c in self.RULES]

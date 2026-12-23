@@ -10,7 +10,7 @@ from qissa_core.core_grammar.nahw.nahw374 import Nahw374, Word
 
 HERE = Path(__file__).parent
 SRC = HERE.parents[1] / "research/sources"
-BOOKS = {"ibn_aqil": "sharh-ibn-aqil-src.txt", "shudhur": "sharh-shudhur-al-dhahab-src.txt", "fawaid": "fawaid-diyaiyya-jami-src.txt", "kafiya": "al-kafiya-matn-shamela-src.txt",
+BOOKS = {"mughni": "mughni-al-labib-src.txt", "ibn_aqil": "sharh-ibn-aqil-src.txt", "shudhur": "sharh-shudhur-al-dhahab-src.txt", "fawaid": "fawaid-diyaiyya-jami-src.txt", "kafiya": "al-kafiya-matn-shamela-src.txt",
          "radi_shafiya": "sharh-al-shafiya-radi-src.txt"}
 
 #: the book's sentence → the offices the book gives, by the place of the word
