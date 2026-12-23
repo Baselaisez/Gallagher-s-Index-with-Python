@@ -23592,7 +23592,7 @@ modes, the chapters, the language (`::after`), and a word answers a tap up to 9 
 **Left:** the desktop story's four rows of controls; a lab's nine-line introduction above its field; the ▶ / تركيب buttons' look; the empty area under «Open» on the entrance page.
 
 **4 · Checks on the merged tree (286f4f11 = this branch + v486).** `web_launch_test.js --site … --prev <v486's build>` 26 of 26; suite without the three locked checks 741 of 741; quick gate and inventory OK; `minify_parity` v486 ↔ this build 696 of 696
-draws equal. Engines level (`eng.js`, 4 pairs: a typed text 2,352 ↔ 2,380 ms, the shelf 5,439 ↔ 5,301 ms). v362 with 11 pairs ≤ ×1.06 (the release against itself gives ×1.06 too); v350 passes 3 of 3 on both trees. The wujūh lab's tally is counted in the
+draws equal. Engines level (`eng.js`, 4 pairs, no CPU throttle: 60 typed texts 2,352 ↔ 2,380 ms = about 39 ms a text, 120 shelf sentences 5,439 ↔ 5,301 ms = about 44 ms each; corrected in v375-WEB, it said «a typed text»). v362 with 11 pairs ≤ ×1.06 (the release against itself gives ×1.06 too); v350 passes 3 of 3 on both trees. The wujūh lab's tally is counted in the
 background: a comparison that reads it too early sees «…» on either side. `split_measure.js` asks for `playwright-core` (as CI installs) since the last run of it.
 
 
@@ -23714,3 +23714,33 @@ Batch 1, eight packages, 1,021 tokens, 50 new glossary keys, all `pending-schola
 - **Audit.** 9 records, 7 E and 2 C, no authored line changed (`research/story-audit-triage-delta-fqh376.json`). What the engines misread: the answer of a condition after an indefinite («… عِلَّةٌ قَبِلَ الْإِمَامُ») taken for its naʿt;
   the second object of a passive («قُلِّدَ الْقَضَاءَ») and the object of a doubled Form III («لَا يُسَارُّ أَحَدَهُمَا») taken for the deputy; an annexed «فَعَائِل» kept diptote; the tamyīz of twelve without its tanwīn.
   The order audit («v334») 3065/1134/1 → 3172/1155/1 on the merged page, with and without both content waves (the proof is beside the pin).
+
+## v375-WEB — smaller files, less data, lab tools before the shelf, an upload that keeps the last build (2026-12-23)
+
+**1 · The stories as packs (step A; hosted copy only).** `build_site.sh` → `pubsplit.py` → `tools/pack_bodies.js` writes the shelf as columns with one shared base: `data/s1-<h>.bin` (base), `p<k>-<h>.bin` (story packs),
+`o<k>-<h>.bin` (one story alone, for the story the reader waits for), `g1-`, `v1-` (gzip inside the file, so the host cannot re-pack them); 83.5 → 35.9 MB of data before compression. The page unpacks them to
+objects deep-equal to today's (`tools/pack_test.js`, both unpack paths, all stories). The one-file `reader.html`, the APK and the smoke suite keep the old form. A full visit is measured under a model of the host
+(`tools/site_size.js`: Brotli quality 0 in pieces of 16 KB, within 1 % of the 22 Dec deploy log) and written into the entrance page's «(~N MB)».
+
+**2 · Stored Brotli (step B), only on a host that proves itself.** `tools/stored_br.js` makes `<bundle>.b/` with `*.b.js` / `*.b.bin` (Brotli 11 under a name of its own; the 22 Dec fault was a rewrite whose
+FilesMatch did not see the new name, so visitors got raw bytes). `deploy_upload.sh` first uploads a probe folder and compares bytes and headers as a browser with and without Brotli sees them; only then the stored page goes up, and its
+real files are asked again. Any wrong answer → the plain packed page. The page, the worker and the entrance page fall back from `.b.` to the plain name by themselves. **One switch keeps B at home: `DEPLOY_STORED=0`**
+(default in the line `STORED="${DEPLOY_STORED:-1}"`; the workflow on main is not touched).
+
+**3 · A lab tool without the whole shelf (`Lab375`, next to `Late374` in reader.html).** The tools whose answer is a table's open on the tables alone; the frames of the others open and only their answer waits, with
+«n / N stories» in its place; `sarf` and `model` wait whole. Which is which was measured by who READS `STORIES`: `node tools/lab_reads.js` (44 tools: no story read before the shelf, the page the same byte for byte after it). **A new
+lab tool is not known to it and waits whole, which is always correct; add it to WHOLE / FREE / EMPTY only after lab_reads.js says so.** Text comes into a waiting place through `Lab375.say`, which only replaces «…» or its own last line.
+
+**4 · Engines.** Pure caching inside the typed reading; 15,125 lines (whole shelf + open sets) byte-identical; Node 913 → 848 s for that run.
+
+**5 · The upload.** The files of the build that was live until now stay on the host (a page opened before the upload still finds its late code). Pictures and recordings **named by their content** are not sent again
+(`--ignore-time` by name: a runner's checkout gives every file the time of the run). `tools/deploy_test.sh` proves all of it against a local SFTP server and a real Apache, with hosts that lie.
+
+**6 · Pictures** (`prototype/pictures/NAME-<10 hex>.webp`, entered by `tools/picture.py add`, at most 180 KB / 1600 px): fetched when a screen shows one; the worker keeps them in `qissa-pictures` (80 at most) over updates; not in the
+install, the packs or the entrance page's download; absent in the one-file reader and the APK, so the drawn cover stays behind the `<img>`.
+
+**Traps.** (a) `data/…` names go into `qissa-data`, which the page prunes to its own build's list: nothing else may live there. (b) `sw.js`: everything not named by content is cached first and re-fetched in the background at every
+view, and dropped at each stamp. (c) A name `tools/code_split.json` does not know stays in the CORE and every visitor pays for it before the first card: after adding a class run `tools/split_measure.js` again. (d) A tally's finished text
+has a «%» in it: do not wait for one that has none.
+
+**Only the owner's next deploy shows** whether his host returns the `.b.` probe as sent, whether it goes on compressing `data/*.js`, and whether it leaves `.bin` alone. The upload's own log says it: «FORM: …» for the probe, and a line «browser: <file> — the file as sent; on the wire N of M bytes» for each file it asks for.
