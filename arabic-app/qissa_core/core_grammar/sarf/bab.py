@@ -21,6 +21,7 @@ import json
 import re
 import unicodedata
 from dataclasses import dataclass, field
+from functools import cmp_to_key
 from pathlib import Path
 from typing import Any, Dict, Iterator, List, Mapping, Optional, Tuple
 
@@ -160,14 +161,21 @@ class ShelfIndex:
 
     def order_senses(self, stories: Dict[str, int], forms: Dict[str, str]) -> None:
         """The twin of ``RootFinder.order378``: the senses of one verb (one lemma, root and form) stand by how many stories recite them,
-        equals in the shelf's order; every other entry keeps its place."""
+        of equals the plain name before the one made from it (ada, ada-visit), the others in the shelf's order; every other entry keeps its place."""
         at: Dict[tuple, List[int]] = {}
         for i, v in enumerate(self.verbs):
             at.setdefault((v.lemma, v.root, forms[v.lex]), []).append(i)
         for places in at.values():
             if len(places) > 1:
-                for i, v in zip(places, sorted((self.verbs[i] for i in places), key=lambda v: -stories[v.lex])):
+                for i, v in zip(places, self._sorted([self.verbs[i] for i in places], stories)):
                     self.verbs[i] = v
+
+
+    @staticmethod
+    def _sorted(vs: List[ShelfVerb], stories: Dict[str, int]) -> List[ShelfVerb]:
+        def cmp(p: ShelfVerb, q: ShelfVerb) -> int:
+            return stories[q.lex] - stories[p.lex] or (-1 if q.lex.startswith(p.lex + "-") else 1 if p.lex.startswith(q.lex + "-") else 0)
+        return sorted(vs, key=cmp_to_key(cmp))
 
 
 @dataclass(frozen=True)

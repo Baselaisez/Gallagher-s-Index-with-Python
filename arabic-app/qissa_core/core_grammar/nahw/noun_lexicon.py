@@ -11,6 +11,7 @@ them) into one index keyed by a word's bare letters, and every naḥw and ṣarf
 * an entry's recited plurals are weak keys too (أُسُود the lions does not take أَسْوَد's key) and say ``viaPlural``;
 * a key already held keeps its word; the newcomer becomes an ALTERNATE (``alts``) when its lemma differs — a refused homograph stays
   reachable (قَسَم beside قِسْم, جَارٍ beside جَار) — or the TWIN (``twin337``) when the lemma is the same and one of the two is a name;
+* of the common nouns that share a key, the lemma and the sense most stories recite holds it (v378-FIX, ``order378``);
 * last, the grammarians' words no glossary owns (``Istilah372.feed``, v372-QWD) fill keys the shelf left empty.
 
 **The look-up** (``nounFromCorpus``): the written word, then without the article, without one joiner or jarr letter (no jarr letter
@@ -44,6 +45,7 @@ _LEMMA_PARTS = re.compile("[()" + JS_WS + "،]+")
 _PLURAL_SPLIT = re.compile("[/،,]")
 _VERBAL = re.compile("masdar|ism fa'il|ism maf'ul|ism-i fâil|ism-i mef'ûl", re.I)
 _LETTER = re.compile("[ء-ي]")
+_LAST_VOWEL = re.compile("[\u064E-\u0650\u0652]\\Z")
 _ENC = ("هما", "كما", "هم", "هن", "كم", "كن", "نا", "ها", "ه", "ك", "ي")
 _SHADDA = "\u0651"
 
@@ -150,6 +152,15 @@ def _js_truthy(x: Any) -> bool:
     return not (x is None or x is False or x == "" or (isinstance(x, (int, float)) and not isinstance(x, bool) and (x == 0 or x != x)))
 
 
+class _Use:
+    """How many stories recite a lemma, and each of its senses (with the sense's first record)."""
+
+    def __init__(self) -> None:
+        self.n = 0
+        self.last: Any = None
+        self.lex: Dict[str, List[Any]] = {}
+
+
 class NounLexicon:
     """``RootFinder``'s noun index and its look-up."""
 
@@ -159,6 +170,9 @@ class NounLexicon:
         self._homo: Dict[str, List[Entry]] = {}
         self._memo: Dict[str, Optional[Entry]] = {}
         self._held: Dict[str, List[int]] = {}
+        self._use: Dict[str, Dict[str, "_Use"]] = {}
+        self._gloss: Dict[str, Dict[str, List[Any]]] = {}
+        self._recs: List[Any] = []
 
     # ---- the index ------------------------------------------------------------------------------------------------------------
     def put(self, k: Any, v: Entry, is_weak: bool = False) -> None:
@@ -199,6 +213,52 @@ class NounLexicon:
                 v.twin = v.alts = None
                 self.index[b] = t
 
+    def _held378(self, word: Any, lex: str, rec: Entry, story: Any) -> None:
+        b = letters(js_str(word))
+        if not b:
+            return
+        u = self._use.setdefault(b, {}).setdefault(nfc(js_str(rec.lemma)), _Use())
+        if u.last is not story:
+            u.n, u.last = u.n + 1, story
+        u.lex.setdefault(lex, [0, rec, lex])[0] += 1
+
+    def gloss378(self) -> None:
+        """One lexeme, several glosses: the one most stories write (``RootFinder.gloss378``); on equal counts the first."""
+        for k, rec in self._recs:
+            rec.gloss = max(self._gloss[k].values(), key=lambda q: q[0])[1]
+
+    def order378(self) -> int:
+        """The page's v378-FIX pass (``RootFinder.orderNouns378``): of the common nouns that share a key, the lemma — and of its senses, the
+        one — that most stories recite holds it; on equal counts the sense with the plain name, then the older holder. Returns how many keys changed hands."""
+        moved = 0
+        for b, by_lemma in self._use.items():
+            v = self.index.get(b)
+            if v is None or b in self._weak or v.pos == "propn":
+                continue
+            l0 = nfc(js_str(v.lemma))
+            if l0 not in by_lemma:
+                continue
+            lem = l0
+            for k, u in by_lemma.items():
+                if u.n > by_lemma[lem].n and _LAST_VOWEL.sub("", k) != _LAST_VOWEL.sub("", l0):   # حِينَ / حِين is one word
+                    lem = k
+            senses = list(by_lemma[lem].lex.values())
+            best = senses[0]
+            for q in senses[1:]:   # on equal counts the plain name (hafir) stands before the one made from it (hafir-digger)
+                if q[0] > best[0] or (q[0] == best[0] and best[2].startswith(q[2] + "-")):
+                    best = q
+            if lem == l0 and best is senses[0]:
+                continue
+            t = best[1]
+            if lem == l0:
+                t.alts, t.twin = v.alts, v.twin
+            else:
+                t.alts = [v] + [a for a in (v.alts or []) if a is not t and nfc(js_str(a.lemma)) != lem]
+            v.alts = None
+            self.index[b] = t
+            moved += 1
+        return moved
+
     def add_story(self, story: Mapping[str, Any]) -> None:
         """One story's glossary into the index (and into the homographs' table), in its own order."""
         gl = story.get("glossary") or {}
@@ -210,6 +270,9 @@ class NounLexicon:
             if e.get("pos") and "verb" in js_str(e.get("pos")):
                 continue
             rec = Entry(e.get("lemma"), e.get("gloss"), e.get("root"), e.get("pos"), bool(_VERBAL.search(_gloss_text(e.get("gloss")))), "corpus")
+            gk = lex + "|" + nfc(js_str(e.get("lemma")))
+            self._gloss.setdefault(gk, {}).setdefault(js_str((e.get("gloss") or {}).get("en")), [0, e.get("gloss")])[0] += 1
+            self._recs.append((gk, rec))
             pos = e.get("pos")
             nounish = not pos or re.match("^(noun|adj|propn)", js_str(pos)) is not None
             parts = [p for p in _LEMMA_PARTS.split(js_str(e.get("lemma")))] if nounish else []
@@ -218,6 +281,8 @@ class NounLexicon:
                 self.put(e.get("lemma"), rec)
             else:
                 self.put(parts[0] if parts else e.get("lemma"), rec, len(parts) > 1)
+                if len(parts) <= 1 and pos != "propn":
+                    self._held378(parts[0] if parts else e.get("lemma"), lex, rec, story)
                 hb = letters(parts[0] if parts else "")
                 for v in parts[1:]:
                     vb = letters(v)
@@ -226,7 +291,9 @@ class NounLexicon:
             if e.get("plural"):
                 for pl in _PLURAL_SPLIT.split(js_str(e.get("plural"))):
                     p = trim(pl)
-                    self.put(p, replace(rec, via_plural=True, plural=p), True)
+                    rp = replace(rec, via_plural=True, plural=p)
+                    self._recs.append((gk, rp))
+                    self.put(p, rp, True)
 
     def _homograph(self, e: Any) -> None:
         """``RootFinder.homographs194``: every non-verb entry by its head word's letters, the hamza seats folded."""
@@ -261,6 +328,8 @@ class NounLexicon:
         for st in stories:
             lx.add_story(st)
         lx.majority373()
+        lx.order378()
+        lx.gloss378()
         if istilah is not None:
             lx.feed_istilah(istilah)
         return lx
@@ -280,6 +349,8 @@ class NounLexicon:
             r = self._memo[key]
             return replace(r) if (r is not None and r.via_dual) else r
         r = self._plain0(key)
+        if r is not None and r.alts and not r.via_plural and re.match("[وفبك]?ال", strip_ar(key)) and nfc(js_str(r.lemma)) == "مِثْل":
+            r = next((a for a in r.alts if nfc(js_str(a.lemma)) == "مَثَل"), r)   # (v378-FIX) مِثْل takes no article: «الْمَثَلُ» is the proverb
         if r is not None and not r.via_plural and not r.via_dual:
             r193 = self._vowel_alt193(key, r)
             if r193 is not None:
