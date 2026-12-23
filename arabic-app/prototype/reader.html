@@ -6373,6 +6373,7 @@ function openStoryEnd(st, again){   /* (v376-GAM) again: drawn after a word was 
       <div><b class="se-ac">${inDeck}</b><span>${ui().seInDeck}</span></div>
     </div>
     ${Cards376.got(st) /* (v376-GAM) */}
+    ${Next380.lead(st)}
     <div class="se-head"><span>${ui().seWordsHead}</span>
       <button class="se-all" data-se-all>${allIn ? ui().seRemoveAll : ui().seAddAll}</button></div>
     <div class="se-chips">
@@ -6385,7 +6386,7 @@ function openStoryEnd(st, again){   /* (v376-GAM) again: drawn after a word was 
     </div>
     <p class="se-hint">${ui().seHint}</p>
     <div class="se-actions">
-      <button class="btn primary" data-se-study>${ui().seStudy} →</button>${Build378.btn(st) /* (v376-GAM) */}
+      <button class="btn${Next380.ask(st) ? "" : " primary"}" data-se-study>${ui().seStudy} →</button>${Build378.btn(st) /* (v376-GAM) */}
       <button class="btn" data-se-back>${ui().seBack}</button>${Down378.end(st, true) /* (v376-GAM) */}
     </div>
   </section>`;
@@ -6400,7 +6401,7 @@ function openStoryEnd(st, again){   /* (v376-GAM) again: drawn after a word was 
   });
   sheetInner.querySelector("[data-se-study]").addEventListener("click", () => { closeSheet(); openDeck(); });
   sheetInner.querySelector("[data-se-back]").addEventListener("click", () => { closeSheet(); renderLibrary(); });
-  Joy376.story(st, again); Build378.bind(st, null, () => openStoryEnd(st, true)); Down378.bind();   /* (v376-GAM) */
+  Joy376.story(st, again); Build378.bind(st, null, () => openStoryEnd(st, true)); Down378.bind(); Next380.bind(st);   /* (v376-GAM; v380-ID) */
   showSheet();
 }
 
@@ -6456,6 +6457,23 @@ function openChapterEnd(st, ch){
   showSheet();
 }
 
+// (v380-ID) the last page leads on: the last chapter's questions where they were not asked yet, then ONE story. A numbered series gives its next number
+// (one that is locked is not jumped over), then a number left out; else another text of the same group, never an easier one; else the most familiar
+// story at the learner's level (Next378.best), or at the level nearest to it. Only what may be opened and is not finished; no picture and no motion,
+// so it stands as it is under a text from the Quran too. Late code: only the late sheets call it.
+const Next380 = {
+  num(st){ const m = /^(.+?)-(\d+)(?=-|$)/.exec(st.id); return m ? { k: m[1], n: +m[2] } : null; },
+  of(st){ const open = s => s !== st && !storyLocked(s) && !Next378.done(s), me = this.num(st);
+    if (me) { const row = STORIES.map(s => [s, this.num(s)]).filter(x => x[1] && x[1].k === me.k).sort((a, b) => a[1].n - b[1].n).map(x => x[0]), up = row.slice(row.indexOf(st) + 1).find(s => !Next378.done(s)); if (up && open(up)) return up; const left = !up && row.find(open); if (left) return left; }
+    else { const g = STORIES.filter(s => s.group && s.group === st.group), i = g.indexOf(st), x = g.slice(i + 1).concat(g.slice(0, i)).find(s => open(s) && s.level >= st.level); if (x) return x; }
+    const lv = state.myLevel || st.level || 1, far = s => s.level > lv ? 2 * (s.level - lv) + 1 : 2 * (lv - s.level), xs = storiesSorted().filter(s => open(s) && !(me && (this.num(s) || {}).k === me.k)), d = Math.min(...xs.map(far)); return Next378.best(xs.filter(s => far(s) === d)); },
+  ask(st){ const c = st.chapters[st.chapters.length - 1]; return c && chapterRead(st, c) && !chqOf(st, c) ? c : null; },
+  html(st){ const s = this.of(st); if (!s) return ""; const U = ui(), E = escapeAttr, n = storyStats(s);
+    return `<div class="se-head"><span>${U.nx380}</span></div><div class="same377"><button class="btn" type="button" data-nx380="${E(s.id)}"><b lang="ar" dir="rtl">${E(s.title.ar)}</b><span>${E(T(s.title))}</span><span>${E(U.level)} ${s.level} \u00b7 ${E(levelName(s))}${n.read ? ` \u00b7 ${E(U.same377Read.replace("{a}", n.read).replace("{b}", n.total))}` : ""}</span></button></div>`; },
+  lead(st){ return `${this.ask(st) ? `<div class="se-actions"><button class="btn primary" type="button" data-se-check>${ui().chqOffer.replace("{n}", 3)}</button></div>` : ""}${this.html(st)}`; },
+  bind(st){ const c = sheetInner.querySelector("[data-se-check]"), b = sheetInner.querySelector("[data-nx380]"); if (c) c.addEventListener("click", () => startChapterCheck(st, this.ask(st)));
+    if (b) b.addEventListener("click", () => { const s = STORIES.find(x => x.id === b.dataset.nx380); LESSON = null; if (s) openStory(s, storyStats(s).read > 0); }); },
+};
 /* 4) The block after the last sentence — append at the end of renderStory(), after the last chapter */
 function storyEndCta(st){
   const box = document.createElement("div");
@@ -54941,10 +54959,11 @@ function chapterCheckResult(st, ch, got, asked){
     <div class="chq-result" id="chqResult"><p class="chq-h">${U.chqResultH.replace("{n}", chN(ch)).replace("{c}", correct).replace("{a}", asked)}</p>
     <ul class="chq-lines">${got.map(g => `<li class="${g.ok ? "ok" : "miss"}" data-kind="${g.it.kind}">${what(g.it)} — <b>${g.ok ? U.chqRight : U.chqWrong}</b></li>`).join("")}</ul>
     <div class="ch-states">${chStateHtml(st, ch)}</div>
+    ${CUR === st && Next378.done(st) && ch === st.chapters[st.chapters.length - 1] ? Next380.html(st) : "" /* (v380-ID) the story is read: its end leads on */}
     <div class="sheet-actions">${CUR === st ? `<button class="btn" id="chqText">${U.backToReading}</button>` : ""}<button class="btn primary" id="chqLesson">${U.backToLesson}</button></div></div>`;
   refreshChapterMarks(st, ch);
   const bt = document.getElementById("chqText"); if (bt) bt.addEventListener("click", () => closeSheet());
-  document.getElementById("chqLesson").addEventListener("click", toDoor);
+  document.getElementById("chqLesson").addEventListener("click", toDoor); Next380.bind(st);
 }
 // ---- v338 · 3 — the analysis says where it comes from, where the learner reads it ----
 // The story's own review field (the About sheet's source): «reviewed» only when the package says so; an engine-made
@@ -60800,8 +60819,8 @@ const Next378 = {
   best(xs){ let b = xs[0], v = -1; for (const st of xs) { const s = this.share(st); if (s !== null && s > v) { b = st; v = s; } } return b || null; },
   sort(a, b){ const s = this.shares(), x = s[a.id], y = s[b.id]; return (y === undefined ? -1 : y) - (x === undefined ? -1 : x); },
 };
-Object.assign(L.en, { rd380Ch: "I have read this chapter", rd380All: "It also marks the rest of the sentences as read." });
-Object.assign(L.tr, { rd380Ch: "Bu bölümü okudum", rd380All: "Kalan cümleler de okundu olarak işaretlenir." });
+Object.assign(L.en, { rd380Ch: "I have read this chapter", rd380All: "It also marks the rest of the sentences as read.", nx380: "Next" });
+Object.assign(L.tr, { rd380Ch: "Bu bölümü okudum", rd380All: "Kalan cümleler de okundu olarak işaretlenir.", nx380: "Sırada" });
 Object.assign(L.en, { ms378Chip: "Map of the rulings", kn378: "{p}% familiar", pl378Go: "Find it with a few questions" });
 Object.assign(L.tr, { ms378Chip: "Mesele haritası", kn378: "%{p} tanıdık", pl378Go: "Birkaç soruyla bul" });
 const Joy376 = {
