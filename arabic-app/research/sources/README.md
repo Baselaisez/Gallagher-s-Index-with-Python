@@ -631,3 +631,22 @@ editors'; the extractor reads them only as the place of a rule, never as a state
   For the offices: which noun is khabar, ḥāl, naʿt, object.
 - `al-ajurrumiyya-src.txt` — Ibn Ājurrūm (d. 723), «المقدمة الآجرومية», Dār al-Ṣumayʿī, 1419/1998 (Shamela book 11371), 30 pages: the whole matn. For the
   plain statement of a basic rule.
+
+### v376-STO — short tales and proverb tales, batch 1 (2026-12-23)
+
+Twelve spans, each ONE whole tale cut from the Shamela page its header names (letters and printed vowels as the e-text gives them, the page-break
+mark «⦗n⦘» kept, no editor's note or heading), saved before the package was written by `tools/authoring/author_<slug>.py`; the kit
+`tools/authoring/stories376_common.py` refuses a package whose words are not the span's.
+- from Ibn al-Jawzī (d. 597), «الأذكياء» (Shamela 6938): `adhkiya-al-hidaa-wa-al-samaka-src.txt`, `adhkiya-al-asad-al-marid-src.txt`,
+  `adhkiya-ibn-al-zubayr-wa-umar-src.txt`, `adhkiya-sulayman-wa-al-iwazz-src.txt`, `adhkiya-al-fath-wa-al-mutasim-src.txt`,
+  `adhkiya-abu-hanifa-wa-al-maa-src.txt`.
+- from al-Maydānī (d. 518), «مجمع الأمثال» (12929): `mathal-mawaid-urqub-src.txt`, `mathal-ahmaq-min-habannaqa-src.txt`,
+  `mathal-fi-baytihi-yuta-al-hakam-src.txt`, `mathal-atma-min-ashab-src.txt`; from Abū ʿUbayd (d. 224), «الأمثال» (135):
+  `mathal-yadaka-awkata-src.txt`; from al-Bakrī (d. 487), «فصل المقال» (1025): `mathal-ajall-min-al-harsh-src.txt`.
+- the witnesses of the four corrections: `mathal-mawaid-urqub-witness.txt`, `mathal-fi-baytihi-yuta-al-hakam-witness.txt`,
+  `mathal-atma-min-ashab-witness.txt` (al-Mufaḍḍal ibn Salama's «الفاخر», 9236, and the books their headers name).
+- batch 2 (2026-12-23), twelve more spans in the same form: from «الأذكياء» (6938) `adhkiya-al-sabi-wa-al-taam-src.txt`, `adhkiya-al-asmai-wa-al-ghulam-src.txt`,
+  `adhkiya-al-dabu-wa-al-zabya-src.txt`; from Ibn al-Jawzī's «أخبار الحمقى والمغفلين» (11068, Dār al-Fikr al-Lubnānī 1410/1990; the page headings are the
+  editor's and are not taken) `hamqa-al-sabi-ala-atiqihi-src.txt`, `hamqa-al-ijl-wa-al-jubb-src.txt`, `hamqa-al-shaykh-wa-al-nahw-src.txt`,
+  `hamqa-abu-yusuf-wa-al-samit-src.txt`; from Abū Hilāl al-ʿAskarī (d. c. 395), «جمهرة الأمثال» (6897; Shamela gives the volume, not the printed page)
+  `mathal-kull-al-sayd-src.txt`, `mathal-aba-al-haqin-src.txt`, `mathal-duna-dha-src.txt`, `mathal-gharthan-src.txt`, `mathal-sadaqani-sinn-bakrih-src.txt`.
