@@ -7042,7 +7042,7 @@ const Visit380 = { at: null, from: null,
   end(){ this.at = this.from = null; this.bar(); },
   own(sure){ if (!this.at || !CUR || CUR.id !== this.at || (this.from && !sure && continueStory())) return; state.lastRead = this.at; localStorage.setItem("qissa-lastread", this.at); if (!this.from) this.at = null; },
   bar(){ const old = document.getElementById("back380"); if (old) old.remove(); const f = this.from, st = f && STORIES.find(s => s.id === f.id); if (!st) return; const b = document.createElement("button"), U = ui();
-    b.id = "back380"; b.type = "button"; b.className = "tbtn"; b.style.cssText = "flex:1 0 100%;justify-content:center"; b.textContent = U.bk380.replace("{s}", T(st.title) || st.title.ar) + (f.ch && st.chapters.length > 1 ? U.bk380Ch.replace("{n}", chOrd362(st, f.ch)) : "");
+    b.id = "back380"; b.type = "button"; b.className = "tbtn"; b.style.cssText = "flex:1 0 100%;min-width:0;gap:0;justify-content:center;white-space:nowrap"; b.innerHTML = `<span style="min-width:0;overflow:hidden;text-overflow:ellipsis">${escapeAttr(U.bk380.replace("{s}", () => T(st.title) || st.title.ar))}</span><span>${f.ch && st.chapters.length > 1 ? U.bk380Ch.replace("{n}", chOrd362(st, f.ch)) : ""}</span>`;   // one line: a long title is cut, the chapter stays
     b.addEventListener("click", () => { if (f.sid) jumpTo(f.id, f.sid, null, f.ch); else openStory(st, true); }); document.querySelector("nav.controls").appendChild(b); },
 };
 function openStory(st, resume){
