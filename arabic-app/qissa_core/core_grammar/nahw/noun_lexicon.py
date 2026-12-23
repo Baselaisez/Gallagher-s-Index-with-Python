@@ -174,6 +174,7 @@ class NounLexicon:
         self._use: Dict[str, Dict[str, "_Use"]] = {}
         self._gloss: Dict[str, Dict[str, List[Any]]] = {}
         self._recs: List[Any] = []
+        self._known: Dict[str, List[Any]] = {}
 
     # ---- the index ------------------------------------------------------------------------------------------------------------
     def put(self, k: Any, v: Entry, is_weak: bool = False) -> None:
@@ -272,6 +273,13 @@ class NounLexicon:
                 continue
             if e.get("pos") and "verb" in js_str(e.get("pos")):
                 continue
+            g = e.get("gloss") if isinstance(e.get("gloss"), Mapping) else {}
+            same = (e.get("lemma"), e.get("root"), e.get("pos"), str(e.get("plural")), g.get("en"), g.get("tr"))
+            again = next((q for q in self._known.get(lex, ()) if q[0] == same), None)
+            if again is not None:   # (v378-FIX, RootFinder.same378) an entry an earlier story already brought raises the counts and no more
+                self._again378(again, lex, e, story)
+                continue
+            weak_keys: List[List[Any]] = []
             rec = Entry(e.get("lemma"), e.get("gloss"), e.get("root"), e.get("pos"), bool(_VERBAL.search(_gloss_text(e.get("gloss")))), "corpus")
             gk = lex + "|" + nfc(js_str(e.get("lemma")))
             self._gloss.setdefault(gk, {}).setdefault(js_str((e.get("gloss") or {}).get("en")), [0, e.get("gloss")])[0] += 1
@@ -284,6 +292,8 @@ class NounLexicon:
                 self.put(e.get("lemma"), rec)
             else:
                 self.put(parts[0] if parts else e.get("lemma"), rec, len(parts) > 1)
+                if len(parts) > 1:
+                    weak_keys.append([parts[0], rec, False])
                 if len(parts) <= 1 and pos != "propn":
                     self._held378(parts[0] if parts else e.get("lemma"), lex, rec, story)
                 hb = letters(parts[0] if parts else "")
@@ -291,12 +301,30 @@ class NounLexicon:
                     vb = letters(v)
                     if vb.startswith("ال") and len(hb) >= 2 and vb[2:].startswith(hb[:2]):
                         self.put(v, rec, True)
+                        weak_keys.append([v, rec, False])
             if e.get("plural"):
                 for pl in _PLURAL_SPLIT.split(js_str(e.get("plural"))):
                     p = trim(pl)
                     rp = replace(rec, via_plural=True, plural=p)
                     self._recs.append((gk, rp))
                     self.put(p, rp, True)
+                    weak_keys.append([p, rp, False])
+            for z in weak_keys:
+                z[2] = letters(js_str(z[0])) not in self._weak
+            self._known.setdefault(lex, []).append((same, rec, None if nounish and len(parts) > 1 else (parts[0] if nounish and parts else e.get("lemma")), nounish, weak_keys))
+
+    def _again378(self, q: Any, lex: str, e: Mapping[str, Any], story: Any) -> None:
+        """The counts a repeated entry raises; its weak keys are laid once more only when a plain word has meanwhile taken the key."""
+        _, rec, head, nounish, weak_keys = q
+        if head is not None and letters(js_str(head)):
+            self._held.setdefault(letters(js_str(head)) + "|" + nfc(js_str(rec.lemma)), [0, 0])[0 if rec.pos == "propn" else 1] += 1
+            if nounish and rec.pos != "propn":
+                self._held378(head, lex, rec, story)
+        self._gloss[lex + "|" + nfc(js_str(e.get("lemma")))][js_str((e.get("gloss") or {}).get("en"))][0] += 1
+        for z in weak_keys:
+            if not z[2] and letters(js_str(z[0])) not in self._weak:
+                z[2] = True
+                self.put(z[0], z[1], True)
 
     def _homograph(self, e: Any) -> None:
         """``RootFinder.homographs194``: every non-verb entry by its head word's letters, the hamza seats folded."""

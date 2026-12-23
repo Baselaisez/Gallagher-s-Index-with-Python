@@ -13519,9 +13519,10 @@ class RootFinder {
   /* (v378-FIX) one lexeme, several glosses: thirty-eight stories write «to make, set» for جَعَلَ and four «to begin», and the reader was shown the gloss of the first story by name. The
      gloss most stories write is the lexeme's; on equal counts the first one. `gloss378 = false` before the indexes are built: the older one */
   static gloss378 = true;
-  static countGloss378(G, lex, e){ if (!e || !e.gloss) return; const k = lex + "|" + e.lemma, t = e.gloss.en, g = G.get(k); if (!g) { G.set(k, [t, 1, e.gloss]); return; }
-    for (let i = 0; i < g.length; i += 3) if (g[i] === t) { g[i + 1]++; return; } g.push(t, 1, e.gloss); }
-  static topGloss378(G, lex, lemma){ const g = G.get(lex + "|" + lemma); if (!g) return null; const V = i => /masdar|ism fa'il|ism maf'ul/i.test(g[i] || ""), v = V(0); let b = 0; for (let i = 3; i < g.length; i += 3) if (g[i + 1] > g[b + 1] && V(i) === v) b = i; return g[b + 2]; }   /* a gloss that calls the word a maṣdar where the older one did not changes the engines' reading, not only the wording («كَلَام»: «بعد كلام تام» lost its tanwīn) */
+  static _gi378 = 0;   /* where the last count stands in its lexeme's row: a repeated entry raises it without the search */
+  static countGloss378(G, lex, e){ if (!e || !e.gloss) return null; const t = e.gloss.en; let M = G.get(lex); if (!M) G.set(lex, M = []); let g = null; for (const q of M) if (q.l === e.lemma) { g = q.g; break; }
+    if (!g) M.push({ l: e.lemma, g: g = [] }); for (let i = 0; i < g.length; i += 3) if (g[i] === t) { g[i + 1]++; this._gi378 = i; return g; } this._gi378 = g.length; g.push(t, 1, e.gloss); return g; }
+  static topGloss378(G, lex, lemma){ const g = ((G.get(lex) || []).find(q => q.l === lemma) || {}).g; if (!g) return null; if (g.length < 4) return g[2]; const V = i => /masdar|ism fa'il|ism maf'ul/i.test(g[i] || ""), v = V(0); let b = 0; for (let i = 3; i < g.length; i += 3) if (g[i + 1] > g[b + 1] && V(i) === v) b = i; return g[b + 2]; }   /* a gloss that calls the word a maṣdar where the older one did not changes the engines' reading, not only the wording («كَلَام»: «بعد كلام تام» lost its tanwīn) */
   static cells378 = true;
   static _st378 = null;
   static walkCandidates(word, idx){
@@ -13735,9 +13736,12 @@ class RootFinder {
     const held373 = new Map();
     const gl378 = this.gloss378 ? new Map() : null, of378 = [];
     const use378 = this.noun378 ? new Map() : null;   /* (v378-FIX) key → its lemmas, each { l, n: stories, last, lex: its senses [stories, first record, lexeme] } */
+    /* (v378-FIX) THE SAME ENTRY AGAIN. Five glossary entries of six repeat one an earlier story already brought (same lexeme, lemma, root, class, plural and gloss): it can only raise the counts, so it raises
+       them and is not split, stripped and laid down again. Its weak keys (plural, bracketed twin) are laid once more only when the key has meanwhile become a plain word's. `same378 = false`: every entry in full */
+    const known378 = this.same378 ? new Map() : null; let cnt378 = null;
     const put = (k, v, isWeak) => { const b = stripAr(k || "").replace(/[^ء-ي]/g, "");
       if (!b) return "";
-      if (!isWeak) { const hk = b + "|" + String(v.lemma || "").normalize("NFC"), hc = held373.get(hk) || [0, 0]; hc[v.pos === "propn" ? 0 : 1]++; held373.set(hk, hc); }
+      if (!isWeak) { const hk = b + "|" + String(v.lemma || "").normalize("NFC"), hc = held373.get(hk) || [0, 0]; hc[v.pos === "propn" ? 0 : 1]++; held373.set(hk, hc); cnt378 = hc; }
       if (!m.has(b) || (weak.has(b) && !isWeak)) { const old = m.get(b); if (old && old !== v) v.alts = (old.alts || []).concat([old]); m.set(b, v); if (isWeak) weak.add(b); else weak.delete(b); }
       else if (!weak.has(b)) { const old = m.get(b); if (old && old !== v && String(old.lemma || "").normalize("NFC") === String(v.lemma || "").normalize("NFC") && (old.pos === "propn") !== (v.pos === "propn") && !old.twin337) old.twin337 = v;   /* (v337) one spelling, a NAME and a common noun (قَتَادَة the poet, قَتَادَة the thorn tree): the second is kept as a twin for the written ending to choose */
         if (old && old !== v && String(old.lemma || "").normalize("NFC") !== String(v.lemma || "").normalize("NFC") && !(old.alts || []).includes(v)) old.alts = (old.alts || []).concat([v]); } return b; };   /* (wave 54idx) جَارٍ (الْجَارِي) beside جَارّ: the weak homograph stays reachable whatever the walk order */   /* (wave 27j) قَسَم beside قِسْم: a refused homograph stays reachable as an alternate */   // (wave 20r) جَارٍ beside جَار: the manqus stays reachable
@@ -13746,7 +13750,14 @@ class RootFinder {
       Object.keys(gl).forEach(lex => {
         const e = gl[lex];
         if (!e || !e.gloss) return;
+        const K378 = known378 ? known378.get(lex) : null;
+        if (K378) for (const q of K378) { const a = q.e; if (a.lemma !== e.lemma || a.root !== e.root || a.pos !== e.pos || a.plural !== e.plural || a.gloss.en !== e.gloss.en || a.gloss.tr !== e.gloss.tr) continue;
+          if (q.hc) q.hc[q.pn]++; if (q.g) q.g[q.gi + 1]++; if (q.u) { q.u[1][0]++; if (q.u[0].last !== st) { q.u[0].n++; q.u[0].last = st; } }
+          if (q.w) for (const z of q.w) if (!z[2] && z[0] && !weak.has(z[0])) { z[2] = 1; put(z[0], z[1], true); }
+          return; }
         if (e.pos && /verb/.test(e.pos)) return;      // verbs answer from their paradigm
+        const Q378 = known378 ? { e, hc: null, pn: e.pos === "propn" ? 0 : 1, g: null, gi: 0, u: null, w: null } : null; if (Q378) { if (K378) K378.push(Q378); else known378.set(lex, [Q378]); cnt378 = null; }
+        const weak378 = (k, r) => { const b = put(k, r, true); if (Q378 && b) (Q378.w || (Q378.w = [])).push([b, r, weak.has(b) ? 0 : 1]); return b; };
         // Does the glossary itself say this noun carries a verb's meaning? Its
         // own glosses name them — «(masdar)», «(ism fa'il)», «(ism maf'ul)» —
         // and the Ta'alluq engine needs exactly that fact for nouns whose
@@ -13756,7 +13767,7 @@ class RootFinder {
         const verbal = /masdar|ism fa'il|ism maf'ul|ism-i fâil|ism-i mef'ûl/i.test(gtxt);
         const rec = { lemma: e.lemma, gloss: e.gloss, root: e.root, pos: e.pos,
                       verbal, via: "corpus" };
-        if (gl378) { this.countGloss378(gl378, lex, e); of378.push(lex, rec); }
+        if (gl378) { const g = this.countGloss378(gl378, lex, e); of378.push(lex, rec); if (Q378) { Q378.g = g; Q378.gi = this._gi378; } }
         // a lemma may carry its definite twin in brackets — «خَالٍ (الْخَالِي)»,
         // «مُسْتَغْنٍ (الْمُسْتَغْنِي)» — and keyed WHOLE the entry answered
         // nobody: index the head word, and the bracketed variant only when
@@ -13766,18 +13777,18 @@ class RootFinder {
         // admitted here would be read as a noun by every lexicon-first path.
         const nounish = !e.pos || /^(noun|adj|propn)/.test(e.pos);
         const parts = nounish ? String(e.lemma || "").split(/[()\s،]+/).filter(Boolean) : [];
-        if (!nounish) put(e.lemma, rec);
+        if (!nounish) { put(e.lemma, rec); if (Q378) Q378.hc = cnt378; }
         else {
           const bracketed = parts.length > 1;
-          const b378 = put(parts[0] || e.lemma, rec, bracketed);
-          if (use378 && !bracketed && e.pos !== "propn") this.held378(use378, b378, lex, rec, st);
+          const b378 = bracketed ? weak378(parts[0] || e.lemma, rec) : put(parts[0] || e.lemma, rec, false); if (Q378) Q378.hc = cnt378;
+          if (use378 && !bracketed && e.pos !== "propn") { const u = this.held378(use378, b378, lex, rec, st); if (Q378) Q378.u = u; }
           const hb = stripAr(parts[0] || "").replace(/[^ء-ي]/g, "");
           parts.slice(1).forEach(v => {
             const vb = stripAr(v).replace(/[^ء-ي]/g, "");
-            if (/^ال/.test(vb) && hb.length >= 2 && vb.slice(2).startsWith(hb.slice(0, 2))) put(v, rec, true);
+            if (/^ال/.test(vb) && hb.length >= 2 && vb.slice(2).startsWith(hb.slice(0, 2))) weak378(v, rec);
           });
         }
-        if (e.plural) String(e.plural).split(/[\/،,]/).forEach(pl => { const rp = { ...rec, viaPlural: true, plural: pl.trim() }; if (gl378) of378.push(lex, rp); put(pl.trim(), rp, true); }   /* (wave 23b) */);
+        if (e.plural) String(e.plural).split(/[\/،,]/).forEach(pl => { const rp = { ...rec, viaPlural: true, plural: pl.trim() }; if (gl378) of378.push(lex, rp); weak378(pl.trim(), rp); }   /* (wave 23b) */);
       });
       yield;
     }
@@ -13802,9 +13813,10 @@ class RootFinder {
      most stories recite holds the key; on equal counts the sense with the plain name (hafir before hafir-digger), then the older holder. Common nouns and adjectives only: a name, a particle, a plural's or a bracketed
      (weak) key is left as it was, and so are two spellings of one word (حِينَ / حِين); the word that yields stays the first alternate. Python twin: NounLexicon.order378. `noun378 = false` before the index is built */
   static noun378 = true;
-  static held378(U, b, lex, rec, st){ if (!b) return; const l = rec.lemma; let K = U.get(b); if (!K) { U.set(b, [{ l, n: 1, last: st, lex: [[1, rec, lex]] }]); return; }
-    let L = null; for (const q of K) if (q.l === l) { L = q; break; } if (!L) { K.push({ l, n: 1, last: st, lex: [[1, rec, lex]] }); return; }
-    if (L.last !== st) { L.n++; L.last = st; } for (const x of L.lex) if (x[2] === lex) { x[0]++; return; } L.lex.push([1, rec, lex]); }
+  static same378 = true;
+  static held378(U, b, lex, rec, st){ if (!b) return null; const l = rec.lemma, s = [1, rec, lex]; let K = U.get(b); if (!K) U.set(b, K = []);
+    let L = null; for (const q of K) if (q.l === l) { L = q; break; } if (!L) { L = { l, n: 1, last: st, lex: [s] }; K.push(L); return [L, s]; }
+    if (L.last !== st) { L.n++; L.last = st; } for (const x of L.lex) if (x[2] === lex) { x[0]++; return [L, x]; } L.lex.push(s); return [L, s]; }
   /* on equal counts of stories: a lexeme's name with a second part (hafir-digger) was given because the plain one (hafir) was taken — the plain one is the older sense */
   static plain378(a, b){ return b.startsWith(a + "-"); }
   static orderNouns378(m, weak, U){ const N = x => String(x || "").normalize("NFC"), C = x => N(x).replace(/[\u064E-\u0650\u0652]$/, "");
