@@ -59303,8 +59303,8 @@ const Fx376 = {
     if (on && (k === "snd" || k === "vib") && typeof Joy376 !== "undefined" && Joy376) Joy376.feel(true, k); })); },
 };
 const Joy376 = {
-  // what is recited is answered quietly: the verse marks, the blessing on the Prophet, or his words introduced
-  SACRED: /[۝﴾﴿ﷺ]|رسول الله|صلى الله عليه|قال الله|قال تعالى|قوله تعالى|النبي/,
+  // what is recited is answered quietly: the verse marks, the blessing on the Prophet, his words introduced, or the chain that carries them
+  SACRED: /[۝﴾﴿ﷺ]|رسول الله|صلى الله عليه|قال الله|قال تعالى|قوله تعالى|النبي|(?:حدث|[اأ]خبر|[اأ]نب[اأ])(?:نا|ني)(?![\u0621-\u064A])|(?:[اأ]خبرت|حدثت|روينا) عن(?! نفس)/,   // the last two: a ḥadīth's chain, known by the narrators' own verbs
   bare(s){ return String(s || "").normalize("NFC").replace(/[\u064B-\u065F\u0670\u0640]/g, "").replace(/ٱ/g, "ا").replace(/\s+/g, " "); },
   sacred(s){ return this.SACRED.test(this.bare(s)); },
   ar(s){ return (String(s).match(/[\u0621-\u064A]/g) || []).length > (String(s).match(/[A-Za-zÇĞİÖŞÜçğıöşüâîûʿʾ]/g) || []).length; },
