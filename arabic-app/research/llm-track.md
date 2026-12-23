@@ -20,8 +20,8 @@ that its test is whole stories it never saw. A second, small task: a course rule
    lines) into class, office, case, place, sign, governor and each clause's claims. Proven: 100 % self-agreement on the authored lines;
    corrupted lines caught (case 100 %, class 100 %, office 98.5 %, sign 96.4 % on DEV); 0 false alarms on 1,995 lines rephrased with the
    same claims.
-2. **Engine cross-check** at authoring time (to build — not part of this round): where an engine is certain (the case engine's claim, the decision engine's rule) and the line
-   contradicts it, the line is refused, not offered.
+2. **Engine cross-check** at authoring time (built in v376: `tools/llm/edu_gate.py`, measured in `research/llm/edu-gate-v376.txt`): where an
+   engine contradicts the line, or the line contradicts itself, it is refused, not offered. Passing does not mean right: see the figures.
 3. **The hoca** reads every line that survives, in the review sheets the project already uses; only his approval turns a draft into
    authored content. A line the model wrote is tagged as the model's until then.
 4. **Ship gate**: the figures that would let it near a learner are not set by this round. The held-out TEST stories are scored once, at
@@ -44,6 +44,12 @@ that its test is whole stories it never saw. A second, small task: a course rule
 | a licence the owner could lose | Apache-2.0 / MIT bases only; Gemma-, Llama-derived and non-commercial models excluded (`research/llm-licences-v372.md`) |
 | the readers cannot see a claim | stated: a verb's office «مَعْطُوفٌ عَلَى …» and a sign statement far from its case word are visible to exact match only |
 | cost on a T4 | measured speed printed by the notebook; resumable from Drive; a ≤ 2B first run |
+
+## The next step: the educational model (v376-LLM, 2026-12-23)
+One model, several checkable tasks: the iʿrāb line; why this ending (TR / EN); a hint that does not give the answer; find the mistake the
+engines made in a sentence. Data `tools/llm/edu_sft.py` (counts, walls and the share of templates: `research/llm/edu-data-v376.txt`), examiner
+`edu_eval.py`, Colab notebook `tools/llm/colab/edu_llm.ipynb` with its Turkish guide `README-edu.md`. It is still not a chatbot, still not
+wired into the app, and no weights are in the repository. Small on-device networks are a separate question: `research/neural-education-2026-12-23.md`.
 
 ## Türkçe özet
 Bu model **dar ve denetlenebilir** tek bir iş yapar: işaretli kelimenin i'râb satırını, hikâyelerdeki yazarın kendi satırları gibi, kitap

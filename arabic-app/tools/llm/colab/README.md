@@ -1,5 +1,7 @@
 # The iʿrāb-line model on Colab · İ'râb satırı modeli Colab'da (v372-LLM)
 
+> The next step is the educational model of v376: `edu_llm.ipynb` with the Turkish guide `README-edu.md`. This page describes the earlier, narrower v372 notebook.
+
 ## Türkçe
 
 **Bu nedir?** Hikâyelerdeki yazarın kendi i'râb satırlarından («مُبْتَدَأٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ …») öğrenen küçük, açık

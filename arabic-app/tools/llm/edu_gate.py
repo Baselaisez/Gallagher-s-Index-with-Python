@@ -1,0 +1,220 @@
+# -*- coding: utf-8 -*-
+"""edu_gate.py — (v376-LLM) THE GATE: a sentence of the language model reaches the hoca's review sheet only when the engines do not contradict it.
+For authoring use. It sees what an author sees — the vowelled sentence, the word, the model's answer — and never an authored line.
+
+  python3 tools/llm/edu_gate.py facts   --rows ROWS.jsonl --out FACTS.jsonl            the engines' reading of the rows' sentences (opens the page once)
+  python3 tools/llm/edu_gate.py check   --rows ROWS.jsonl --pred PRED.jsonl --facts FACTS.jsonl [--strict] --out CHECKED.jsonl     {id, pass, why: [reasons]}
+  python3 tools/llm/edu_gate.py measure --rows DEV.jsonl --facts FACTS.jsonl [--train TRAIN.jsonl] [--pred NAME=PRED.jsonl …] [--write REPORT.txt]
+
+Rules for an iʿrāb line (irab) — each one is a reason to REFUSE:
+  empty / broken   no Arabic, letters of another script, a line cut off or running in a loop, or a line the app's readers cannot class
+  class            the word is a verb / particle for the engine and the line says otherwise (only where the engine is «certain» or «likely»)
+  state            the state the line names is not the one CaseEngine.claim reads from the ending and its governor
+  office           the engine's office is «certain» and the line names another; a «likely» office: the line's must be it or one of its alternatives
+  sign             the sign the line names is not the mark the word carries (before a joined pronoun, where there is one)
+  against itself   inside the line an office stands in a state it cannot have (a doer «in the place of naṣb»), or a pronoun after a jarr letter is not in jarr
+  foreign word     the line ties the word to «…» and that word is not in the sentence
+A word the line calls QUOTED (محكي) is not judged by class or office: no engine knows that a word is quoted. «strict» does not pass it.
+Rules for an explanation (why), a hint, a correction (fix): state and sign as above; a governor quoted must stand in the sentence; a hint may not
+give the answer away; a correction must change ONE word of the sentence, in its vowels only (or its case letters), and the engines must read the
+state it names in the corrected sentence.
+--strict passes only what an engine CONFIRMS: the state agrees, and the office is the engine's own, certain or likely.
+"""
+import argparse, collections, json, os, pathlib, re, subprocess, sys, unicodedata
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import iarab_eval as E, edu_eval as V, edu_sft as D  # noqa: E402
+
+nfc = lambda s: unicodedata.normalize("NFC", str(s or "")); rd = V.rd
+CASES = ("raf", "nasb", "jarr", "jazm"); MARK = {"ُ": "damma", "ٌ": "damma", "َ": "fatha", "ً": "fatha", "ِ": "kasra", "ٍ": "kasra", "ْ": "sukun"}
+SIGNW = [("damma", "الضمه|بالضمه"), ("fatha", "الفتحه|بالفتحه"), ("kasra", "الكسره|بالكسره"), ("sukun", "السكون|بالسكون")]
+FAMILY = [("رفع|مرفوع", "فاعل|نائب فاعل|مبتدا|خبر ان|خبر المبتدا|اسم كان"), ("نصب|منصوب", "مفعول به|مفعول مطلق|مفعول فيه|مفعول لاجله|حال|تمييز|خبر كان|اسم ان|ظرف زمان|ظرف مكان"), ("جر|مجرور", "مضاف اليه")]
+TIE = re.compile("(?:معطوف على|معطوفه على|يعود على|عائد على|متعلق ب|متعلقان ب|بدل من|نعت ل|صفه ل)ـ? ?«([^»]+)»".replace("على", "علي")); ENC = re.compile("(هما|كما|هم|هن|ها|كم|كن|نا|ه|ك)$"); OFFICES = {("ismKana", "fail"), ("fail", "ismKana")}
+PRON = set("هو هي هم هما هن انا نحن انت انتم انتما انتن".split()); SAME = {"khabarKana": "khabar", "khabarInna": "khabar"}
+fold = lambda s: re.sub("[^ء-ي ]", "", V.bare(s)).replace("ة", "ه"); eq = lambda a, b: a == b or SAME.get(a, a) == SAME.get(b, b)
+words_of = lambda u: re.sub("[⟦⟧«»،.؛:!؟…\"()\\-—]", " ", re.search(r"(?:Sentence|الجملة): (.*)", u).group(1)).split()
+
+
+def sentence(r):
+    """→ (words, index of the marked word or None)"""
+    if "words" in r: return [nfc(w["full"]) for w in r["words"]], r["i"]
+    u = r["user"]; w = [nfc(x) for x in words_of(u)]; m = re.search("⟦([^⟧]+)⟧", u); k = None
+    if m: pre = words_of("Sentence: " + re.search(r"(?:Sentence|الجملة): (.*)", u).group(1).split("⟦")[0]); k = len(pre)
+    return w, k
+
+
+def facts(items, out):
+    tmp = str(out) + ".in"; pathlib.Path(tmp).write_text("".join(json.dumps({"id": i, "w": w}, ensure_ascii=False) + "\n" for i, w in items), encoding="utf-8")
+    r = subprocess.run(["node", str(HERE / "edu_gate.js"), "--in", tmp, "--out", str(out)]); os.remove(tmp)
+    if r.returncode: sys.exit("!! edu_gate.js failed")
+
+
+def load_facts(p): return {d["id"]: d for d in rd(p)}
+
+
+def end_mark(w):
+    w = re.sub("[^ء-ي\u064B-\u0652]", "", nfc(w)); m = re.search("([ء-ي])\u0651?([\u064B-\u0652]?)\u0651?(ا|ى)?$", w)
+    return MARK.get(m.group(2)) if m and m.group(2) in MARK else None
+
+
+def own_marks(w):
+    """the marks that may show the case: the last one, and before a joined pronoun (سُؤَالِهِمْ → kasra). A word on ـه or ـك may end in a letter of its own (وَجْهَ): both are kept"""
+    e = end_mark(w); u = re.findall("[ء-ي][\u064B-\u0652]*", re.sub("[^ء-ي\u064B-\u0652]", "", nfc(w))); b = "".join(x[0] for x in u); m = ENC.search(b)
+    if not m or len(b) - len(m.group(1)) < 2: return {e} - {None}
+    v = [MARK[c] for c in u[len(b) - len(m.group(1)) - 1] if c in MARK]; return set(v[-1:]) | ({e} - {None} if m.group(1) in ("ه", "ك", "نا") else set())
+
+
+def against_itself(p):
+    b = V.bare(p).replace("ة", "ه")
+    for k, (st, of) in enumerate(FAMILY):
+        others = "|".join(x[0] for j, x in enumerate(FAMILY) if j != k)
+        if re.search("محل (%s) (%s)(?![ء-ي])" % ("|".join(x[0].split("|")[0] for j, x in enumerate(FAMILY) if j != k), of), b): return True
+        if re.search("(?:^|، و?|— )(%s) (%s)(?![ء-ي])" % (of, "|".join(x[0].split("|")[1] for j, x in enumerate(FAMILY) if j != k)), b) and not re.search("(خبر|اسم) (ان|كان)", b): return True
+    for st, no in (("مرفوع", "بالفتحه|بالكسره|بالياء|بالسكون|[^،—]{0,12}علامه (نصبه|جره|جزمه)"), ("منصوب", "بالضمه|بالواو|بالسكون|بضمه|[^،—]{0,12}علامه (رفعه|جره|جزمه)"), ("مجرور", "بالضمه|بالواو|بالسكون|بضمه|[^،—]{0,12}علامه (رفعه|نصبه|جزمه)")):
+        if re.search("%s[هان]*،? ?و?(%s)" % (st, no), b): return True
+    if re.search("(مبتدا|فاعل)( مؤخر| مقدم| ثان)? (منصوب|مجرور)|(حال|تمييز|مفعول به)( مقدم| مؤخر| ثان)? (مرفوع|مجرور)", b): return True
+    m = re.match("حرف جر، [^—؛]*?ضمير[^—؛،]*محل (رفع|نصب)", b); return bool(m)
+
+
+def loop(p):
+    t = p.split(); return any(len(set(t[k:k + 24])) <= 6 for k in range(0, max(1, len(t) - 23), 6)) if len(t) >= 24 else False
+
+
+def gate_irab(rows, preds, F, strict=False):
+    R = E.read_lines([{"line": preds[r["id"]] or "؟", "sentence": [{"full": w, "ar": ""} for w in sentence(r)[0]], "i": sentence(r)[1]} for r in rows]); out = {}
+    for r, c in zip(rows, R):
+        p = nfc(preds[r["id"]]); w, i = sentence(r); f = F.get(r["id"].split("#")[0]) or {}; t = f["t"][i] if f.get("al") and i < len(f["t"]) else {}; why = []; seen = False
+        if not re.search("[ء-ي]{2}", V.bare(p)) or re.search("[A-Za-z\u0400-\u04FF\u4E00-\u9FFF]", p) or loop(p) or len(p) > 420 or p.count("«") != p.count("»"): why.append("broken")
+        if against_itself(p): why.append("against itself")
+        quoted = "محكي" in V.bare(p); cl, st = c.get("cls"), c.get("case"); ek = {"noun": "noun", "verb": "verb", "particle": "particle"}.get((t.get("kind") or "").split("-")[0].split(" ")[0]); er = t.get("role") or ""; ec = {"verb": "verb", "particle": "particle"}.get(er, "noun" if er else ek)
+        if ec and not quoted and t.get("tier") in ("certain", "likely") and cl and cl != ec: why.append("class")
+        claim = t.get("claim")
+        if claim == "mabni" and st in CASES and not c.get("mahall") and cl == "verb" and t.get("tier") != "open": why.append("state")
+        dip = st == "jarr" and "نيابه" in V.bare(p).replace("ة", "ه")
+        if claim in CASES and st in CASES and not dip and not quoted:
+            if st != claim: why.append("state")
+            else: seen = True
+        if claim in CASES and st == "mabni" and t.get("tier") == "certain" and not c.get("mahall"): why.append("state")
+        role = c.get("role") if cl == "noun" and not quoted else None
+        if role and er and er not in ("verb", "particle"):
+            if t["tier"] == "certain" and not (eq(role, er) or (role, er) in OFFICES): why.append("office")
+            elif t["tier"] == "likely" and not (eq(role, er) or (role, er) in OFFICES) and not any(eq(role, a) for a in t.get("alts") or []): why.append("office")
+        s = c.get("sign"); em = own_marks(w[i]); sw = s and str(s.get("sign", ""))
+        named = next((k for k, q in SIGNW if sw and re.search(q, V.bare(sw).replace("ة", "ه"))), None) or (sw if sw in ("damma", "fatha", "kasra", "sukun") else None)
+        if named and em and named not in em and not re.search("المقدر|مقدر|نيابه|ممنوع|مؤنث|بدل", V.bare(p).replace("ة", "ه")) : why.append("sign")
+        allw = " ".join(fold(x) for x in w)
+        if f.get("al") and any(not all(z in allw or z in PRON or len(z) < 3 for z in q.split()) for q in map(fold, TIE.findall(V.bare(p).replace("ة", "ه")))) and "محذوف" not in V.bare(p): why.append("foreign word")
+        if strict and quoted and not why: why.append("not confirmed")
+        if strict and not why:
+            if ec in ("verb", "particle") and cl == ec and (ec == "particle" or claim not in CASES or seen): pass
+            elif not (seen and role and er and eq(role, er) and t.get("tier") in ("certain", "likely")): why.append("not confirmed")
+        out[r["id"]] = (not why, why)
+    return out
+
+
+def gate_text(rows, preds, F, FX=None, strict=False):
+    out = {}
+    for r in rows:
+        p = nfc(preds[r["id"]]).strip(); why = []; w, i = sentence(r); S = [fold(x) for x in w]; key = r["id"] + "|s"; f = F.get(key) or {}; t = f["t"][i] if f.get("al") and i is not None and i < len(f["t"]) else {}; ok = False
+        if len(p) < 15 or loop(p) or p.count("«") != p.count("»"): why.append("broken")
+        if r["task"] == "why" and not why:
+            c = V.why_claims(p, "ladder" if ":" in p[:90] else "note")
+            if t.get("claim") in CASES and c["state"] in CASES: ok = c["state"] == t["claim"]; why += [] if ok else ["state"]
+            if c.get("sign") in ("damma", "fatha", "kasra", "sukun") and own_marks(w[i]) and c["sign"] not in own_marks(w[i]) and not re.search("takdir|taqdīr|ağır|heavy|yerine|place of", p): why.append("sign")
+            if c.get("governor") and fold(c["governor"]) not in S: why.append("foreign word")
+        if r["task"] == "hint" and not why:
+            gv = [q for q in re.findall("«([^»?؟]*[ء-ي][^»?؟]*)»", p)]
+            q = p
+            for g in gv: q = q.replace("«%s»" % g, "")
+            if D.LEAK[r["lang"]].search(q) or D.LEAK_AR.search(V.bare(q)): why.append("gives the answer away")
+            if any(fold(g) not in S for g in gv): why.append("foreign word")
+            if any(fold(g) == S[i] for g in gv if i is not None and i < len(S)): why.append("points at the word itself")
+        if r["task"] == "fix" and not why:
+            m = re.search(r"(?:Yanlış|Wrong): «(.+?)»\. (?:Doğrusu|Right): «(.+?)»\.", p); none = re.search("yanlış yok|no mistake", p, re.I)
+            if m:
+                a, b = nfc(m.group(1)), nfc(m.group(2)); j = [k for k, x in enumerate(w) if x == a]
+                if not j: why.append("foreign word")
+                elif a == b or fold(a).rstrip("اي") != fold(b).rstrip("اي"): why.append("not a change of ending")
+                else:
+                    fx = (FX or {}).get(r["id"]) or {}; tt = fx["t"][j[0]] if fx.get("al") else {}; st = V.why_claims(p[m.end():].strip(), "ladder")["state"]
+                    if tt.get("claim") in CASES and st in CASES: ok = tt["claim"] == st; why += [] if ok else ["state"]
+                    t0 = (F.get(key) or {}).get("t") or []
+                    if j[0] < len(t0) and t0[j[0]].get("tier") == "certain" and t0[j[0]].get("claim") == st: why.append("the engine finds no mistake there")
+            elif not none: why.append("broken")
+            else: ok = False
+        if strict and not why and not ok and r["task"] != "hint": why.append("not confirmed")
+        out[r["id"]] = (not why, why)
+    return out
+
+
+def corrected(rows, preds):
+    """the sentences as the model corrects them (fix), for a second reading by the engines"""
+    L = []
+    for r in rows:
+        m = r["task"] == "fix" and re.search(r"(?:Yanlış|Wrong): «(.+?)»\. (?:Doğrusu|Right): «(.+?)»\.", nfc(preds.get(r["id"])))
+        if m: w, _ = sentence(r); L.append((r["id"], [nfc(m.group(2)) if x == nfc(m.group(1)) else x for x in w]))
+    return L
+
+
+def check(rows, preds, F, FX=None, strict=False):
+    a = [r for r in rows if r["task"] == "irab" and r["id"] in preds]; b = [r for r in rows if r["task"] in ("why", "hint", "fix") and r["id"] in preds]; out = {}
+    if a: out.update(gate_irab(a, preds, F, strict))
+    out.update(gate_text(b, preds, F, FX, strict)); return out
+
+
+def nearest(rows, train):
+    """a rival and a realistic liar: the authored line of the same written word in a TRAIN story (same neighbours first)"""
+    ix = collections.defaultdict(list)
+    for r in train:
+        if r["task"] == "irab": w = r["words"]; i = r["i"]; ix[nfc(r["word"])].append((V.bare(w[i - 1]["full"]) if i else "", V.bare(w[i + 1]["full"]) if i + 1 < len(w) else "", r["output"]))
+    P = {}
+    for r in rows:
+        if r["task"] != "irab" or nfc(r["word"]) not in ix: continue
+        w, i = r["words"], r["i"]; a, b = V.bare(w[i - 1]["full"]) if i else "", V.bare(w[i + 1]["full"]) if i + 1 < len(w) else ""; c = collections.Counter()
+        for x, y, o in ix[nfc(r["word"])]: c[o] += 1 + 4 * (x == a) + 2 * (y == b)
+        P[r["id"]] = sorted(c.items(), key=lambda z: (-z[1], z[0]))[0][0]
+    return P
+
+
+def measure(A):
+    rows = [r for r in rd(A.rows) if r["task"] in ("irab", "why", "hint", "fix") and r["form"] not in ("questions", "mistake")]; F = load_facts(A.facts); rep = []; say = lambda *x: (rep.append(" ".join(map(str, x))), print(*x, flush=True))
+    for r in rows:
+        if r["task"] == "irab": r.setdefault("ctx", {})
+    by = {t: [r for r in rows if r["task"] == t] for t in ("irab", "why", "hint", "fix")}
+    say("v376-LLM — THE GATE, measured on DEV (tools/llm/edu_gate.py measure): %s" % {t: len(v) for t, v in by.items()}, ""); say("«passes» = the gate lets the line through · «wrong among the passed» = of those, the authored line contradicts it (irab: edu_eval's «wrong»; the others: not right)", "")
+    def rowset(name, R, preds, bad_all=None):
+        R = [r for r in R if r["id"] in preds]
+        if not R: return
+        FX = load_facts(A.fixed) if A.fixed and os.path.exists(A.fixed) else None; S = {}
+        if R[0]["task"] == "irab": S, _ = V.irab(R, preds); wrong = {k for k, v in S.items() if v[1]}; right = {k for k, v in S.items() if v[0]}
+        else: S = V.score(R, preds)["_ok"]; right = {k for k, v in S.items() if v}; wrong = {r["id"] for r in R} - right
+        for strict in (False, True):
+            if strict and R[0]["task"] == "hint": continue
+            G = check(R, preds, F, FX, strict); ps = {k for k, v in G.items() if v[0]}; why = collections.Counter(x for v in G.values() for x in v[1]); pc = lambda a, b: "%5.1f %%" % (100 * a / b) if b else "   –  "
+            say("  %-46s %-6s n %6d · passes %s · wrong before %s → among the passed %s (%d of %d) · right lines refused %s · %s" % (name, "strict" if strict else "plain", len(R), pc(len(ps), len(R)), pc(len(wrong), len(R)), pc(len(ps & wrong), len(ps)), len(ps & wrong), len(ps), pc(len(right - ps), len(right)), dict(why.most_common(6))))
+    say("İRÂB LINES"); I = by["irab"]; rowset("the authored lines themselves", I, {r["id"]: r["output"] for r in I})
+    for k in ("case", "role", "cls", "sign"): pr = {r["id"]: c for r in I for c in [E.corrupt(r["output"], k)] if c}; rowset("one %s turned round" % k, I, pr)
+    sh = {r["id"]: I[(j + 137) % len(I)]["output"] for j, r in enumerate(I)}; rowset("another word's line (any)", I, sh)
+    if A.train: rowset("the same word's line from a TRAIN story", I, nearest(I, (json.loads(l) for l in open(A.train, encoding="utf-8"))))
+    say("", "WHY / HINT / FIX")
+    for t in ("why", "hint", "fix"):
+        rowset(t + ": the gold", by[t], {r["id"]: r["output"] for r in by[t]}); pr = {r["id"]: s for r in by[t] for s in [V.spoil(r)] if s and not (t == "fix" and r["form"] == "clean")}; rowset(t + ": spoilt", by[t], pr)
+    for x in A.pred or []:
+        n, f = x.split("=", 1); P = {d["id"]: d["pred"] for d in rd(f)}; say("", "MODEL ANSWERS — " + n); [rowset(t, by[t], P) for t in by]
+    if A.write: pathlib.Path(A.write).write_text("\n".join(rep) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest="cmd", required=True)
+    for n in ("facts", "check", "measure"): s = sub.add_parser(n); s.add_argument("--rows", required=True); s.add_argument("--out"); s.add_argument("--facts"); s.add_argument("--fixed"); s.add_argument("--train"); s.add_argument("--write"); s.add_argument("--strict", action="store_true"); s.add_argument("--pred", nargs="*")
+    A = ap.parse_args()
+    if A.cmd == "facts":
+        R = [r for r in rd(A.rows) if r["task"] in ("irab", "why", "hint", "fix")]; it = {}
+        for r in R: it[r["id"].split("#")[0] if r["task"] == "irab" else r["id"] + "|s"] = sentence(r)[0]
+        facts(it.items(), A.out)
+        if A.pred or A.fixed: P = {d["id"]: d["pred"] for d in rd(A.pred[0])} if A.pred else {r["id"]: r["output"] for r in R}; facts(corrected(R, P), A.fixed or A.out + ".fixed")
+    elif A.cmd == "check":
+        R = rd(A.rows); P = {d["id"]: d["pred"] for d in rd(A.pred[0])}; G = check(R, P, load_facts(A.facts), load_facts(A.fixed) if A.fixed else None, A.strict)
+        pathlib.Path(A.out).write_text("".join(json.dumps({"id": k, "pass": v[0], "why": v[1]}, ensure_ascii=False) + "\n" for k, v in G.items()), encoding="utf-8"); print("%d of %d pass" % (sum(v[0] for v in G.values()), len(G)))
+    else: measure(A)
