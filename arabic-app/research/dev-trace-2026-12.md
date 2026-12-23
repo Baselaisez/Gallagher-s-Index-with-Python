@@ -2105,3 +2105,23 @@ Decided: the rest of v373 goes into the next upload, after its gates.
 
 **The owner:** no message since the last entry.
 **Waiting on people:** Colab round 3; the vowels of the 60 sentences; the earlier list.
+## 2026-12-23 00:22 UTC — scheduled trace: v373's release run 740 of 743, NOT pushed; two locked floors missed by about one; the fix is queued
+
+**Landed (pushed):** trace entries only. The site is still qissa-v485. v373 stands merged in the main checkout (`50a74c4e`), NOT pushed.
+
+**FAILED — v373's release run on `50a74c4e` (22:32–23:14 UTC, `<scratchpad>/rel373.sh`, `suite373m/`):** release gates exit 0, inventory guard exit 0, whole suite with the locked checks **743 checks, 740 pass, 3 FAIL**:
+- **v369-vowel (locked):** the ending is just under its 79.6 % floor (it prints as 79.60; 5,849 words, about one word short).
+- **v371-R roles (locked):** 50 roles shown as certain, floor 51, bare and vowelled.
+- **v362 speed (windowed render, 4× CPU):** 49 ms against 29 ms, ×1.86 with ×1.5 allowed. It passed in v373-INT's suites 1 and 2 and failed in v374-WEB's. Three runs alone are queued at the lock; whether it is noise or a slowdown is NOT known yet.
+- v372-H roles (locked) passed.
+**Decided:** no floor is loosened and no locked file is opened. The cause is looked for on the OPEN sets only.
+
+**Running:**
+- **v373-INT** (/home/user/q-int373, head `510c4b14`, four files changed and uncommitted, `<scratchpad>/int373/`): by its notes most of the open-set losses come from ONE v373 rule, Shape373 (v373-ML): a vowel mask no paradigm printed was given a vote in the taggers («يفسقون» read as a noun). It is narrowed, with six smaller narrowings, each with an off-switch and a probe in the v373-INT check. NOT yet measured: refit, open measures and fixtures (`all4.sh`) wait for the lock since 00:11.
+- **v374-QWD** (/home/user/q-qwd374, head `b43e7875`, `<scratchpad>/qwd374/`): A/B on six role sets: 0 newly certain-and-wrong; vowelling 31,765 → 31,810 words; typed 2,156 → 2,162; the shelf's first choice 10,225 → 10,249. New: the teller after «حدثني / أخبرني» is the doer (Kāfiya), a name before «ibn» is no muḍāf (al-Raḍī). Its last measures, the held half included, hold the lock now.
+- **v374-ML** (/home/user/q-ml373, head `20e64542`, `<scratchpad>/ml373/`): the spelling rule and the fixed words on the page, 19,339 words: 25 up, 1 down; certain set identical to the live page. 15 forms the rule refuses are still shown, because the live page prints them today. The names test has NOT begun: its queue script reached its two-hour limit while it waited for the lock; it is queued again unchanged.
+- **v374-WEB** (/home/user/q-web374, head `cea9691e`, `<scratchpad>/web374/`): its suite re-run and timing pairs still wait for the lock.
+**Order changed at 00:25:** v374-WEB and v374-ML were asked to queue behind v373's fix, because v373 blocks the site.
+
+**The owner:** no message since the last entry. He was told in Turkish about the 740 of 743, and not to update the site yet.
+**Waiting on people:** Colab round 3; the vowels of the 60 sentences; the earlier list. Nothing is needed for v373 now; if the open-set losses had all been justified, the two floors would have been a question for the owner.
