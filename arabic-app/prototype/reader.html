@@ -6550,7 +6550,7 @@ function markRead(sen, ch){
 const Read380 = {
   mark(st, chs){ if (!st || storyLocked(st)) return 0; const p = state.progress[st.id] || {}, got = chs.filter(ch => ch.sentences.length && !chapterRead(st, ch)); let n = 0;
     for (const ch of got) for (const s of ch.sentences) if (!senRead(p, s, ch, st)) p[progKey(s, ch, st)] = n++ ? 2 : 1;
-    if (!n) return 0; Visit380.own(true); state.progress[st.id] = p; localStorage.setItem("qissa-progress", JSON.stringify(state.progress)); countActivity("read");
+    if (!n) return 0; state.progress[st.id] = p; if (!Next378.done(st) || !continueStory()) Visit380.own(true); localStorage.setItem("qissa-progress", JSON.stringify(state.progress)); countActivity("read");
     const t = rollDay(); t.chDone = (t.chDone || 0) + got.length; lessonSave(t); got.forEach(ch => refreshChapterMarks(st, ch)); try { Vis366.refreshRing(); } catch (e) {}
     if (Next378.done(st)) { const e = storyEl.querySelector(".story-end-cta .rd380"); if (e) e.remove(); } return n; },
   chapter(st, ch){ if (!this.mark(st, [ch])) return; Chap376.fresh(st, ch); const b = storyEl.querySelector(`.ch-end[data-ch="${chN(ch)}"] button`); if (b) b.focus({ preventScroll: true }); if (Next378.done(st)) this.end(st); },
@@ -7031,7 +7031,7 @@ function resumeScroll(){
 /* (v380-ID) a jump into another text (a search hit, a card's sentence, an example of a note) is a VISIT: «continue» stays with the story in hand, the
    jump marks no sentence, and one button in the bar leads back to the place he left. The library, or a story opened by hand, ends it. A visit that began
    in the library has nowhere to lead back to: there the first sentence he reads himself makes it the story in hand; «I have read this chapter» does so
-   always, and so does a sentence of his own when the story in hand is finished. Early code: openStory, markRead and renderLibrary read it. */
+   too, unless it finishes the visited text (then the one in hand stays), and so does a sentence of his own when the story in hand is finished. Early code: openStory, markRead and renderLibrary read it. */
 const Visit380 = { at: null, from: null,
   where(){ const e = (activeWordEl && activeWordEl.isConnected && activeWordEl.closest(".sentence")) || [...storyEl.querySelectorAll(".sentence")].find(x => x.getBoundingClientRect().bottom > 120), f = e && SENTENCE_FLAT.find(x => x.sec === e); return f ? { id: CUR.id, ch: f.ch.n, sid: f.sen.id } : { id: CUR.id }; },
   begin(st){ const f = this.at && this.from || (CUR ? this.where() : null); if (st.id === state.lastRead || !STORIES.some(s => s.id === state.lastRead)) return this.end(); this.at = st.id; this.from = f && f.id !== st.id ? f : null; },
