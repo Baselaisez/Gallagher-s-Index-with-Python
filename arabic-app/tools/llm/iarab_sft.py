@@ -84,7 +84,8 @@ def shelf():
                     if t.get("quoteAfter"): w["qa"] = 1
                     words.append(w)
                 yield {"id": "%s:%s:%s" % (man["id"], cf.stem, sen.get("id")), "package": man["id"], "story": group, "review": review,
-                       "level": man.get("level"), "words": words, "lines": [((t.get("irab") or {}).get("ar") or "") for t in toks]}
+                       "level": man.get("level"), "words": words, "lines": [((t.get("irab") or {}).get("ar") or "") for t in toks],
+                       "tl": {k: [((t.get("irab") or {}).get(k) or "") for t in toks] for k in ("tr", "en")}}   # (v376-LLM) the shelf's own EN / TR line of each word
 
 
 def claims(sents, work):
