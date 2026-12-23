@@ -20289,14 +20289,36 @@ function renderConjOut(){
    Maqṣūd's own recitation (MaqsudEngine.majhul: قِيلَ يُقَالُ, رُمِيَ يُرْمَى, مُدَّ يُمَدُّ, وُعِدَ يُوعَدُ); the augmented forms of a SOUND root by the
    books' rule over each cell (sjMajhul: «ضُمَّ أَوَّلُهُ وَكُسِرَ مَا قَبْلَ آخِرِهِ …», اُسْتُخْرِجَ يُسْتَخْرَجُ). An augmented form of a weak root is not
    shown rather than guessed. tools/eval_typed.js --tasrif grades what this lab draws against the books' printed forms. */
-function conjMajhul368(cls, r){
+/* (v380) Form I in the lab goes by the root's BASE, and the hamza is seated afterwards as in the active table: the hamza is a sound letter (ʿIzzī L289), so
+   أَتَى goes as رَمَى (L305: أُتُوا، يُؤْتَى), جَاءَ as كَالَ (L303: جِيءَ، يُجَاءُ), أَوَى as شَوَى (L310), أَمَّ as مَدَّ (أُمَّ، يُؤَمُّ); two hamzas by L290 (أُوتَى). رَأَى alone
+   drops its hamza (ʿIzzī L312, Marāḥ L668 «رُئِيَ يُرَى»). A quiescent weak fāʾ behind the ḍamma is a long wāw, without sukūn: يُوعَدُ (Maqṣūd L824), يُوقَى
+   (L1037), يُوسَرُ (ʿIzzī L173); وَدَّ goes as عَضَّ (ʿIzzī L177). No table while the seat behind the long wāw is open (وَأَدَ، وَأَى، يَئِسَ: hoca row 7), nor for أ ي ي، ي م م.
+   Twin: LabFormI (tasrif/passive.py); the expected cells, from the books: qissa_core/tests/majhul380.json. MaqsudEngine.majhul and .seat stay as they are. */
+function labFormI380(cls, r){
+  const [f, a, l] = cls.rs, base = cls.base || cls.type || "sound", weak = /[وي]/.test(f), twin = a === l;
+  if ((weak && cls.hamza === "a") || (cls.hamza && twin && base !== "gem") || (f === "ي" && twin)) return null;
+  const pj = MaqsudEngine.majhul({ root: cls.rs.join(" "), cls: weak && twin ? "gem" : base === "lafif-maqrun" ? "naqis" : base === "mithal" ? "sound" : base }, r);
+  if (!pj || !Array.isArray(pj.mz) || !Array.isArray(pj.md)) return null;
+  let pm = pj.mz, pu = pj.md;
+  if (cls.rs.join("") === "رءي") pu = pu.map(x => x.replace(/رْء(?=[َُِ])/, "ر"));
+  if (weak) pu = pu.map(x => x.replace(/^([يتأن]ُ)[وي]ْ/, "$1و"));
+  if (cls.hamza) [pm, pu] = [pm, pu].map(t => t.map(x => sjSeatHamza(sjQalbTwo(x))));
+  return [pm, pu];
+}
+/* the two lists the lab draws, [māḍī 14, muḍāriʿ 14], or null (no table) */
+function labMajhul380(cls, form, r){
   try { let pm = null, pu = null;
-    if (!cls || !cls.rs || !r || !Array.isArray(r.mazi) || !Array.isArray(r.mudari)) return "";
-    if (conjState.form === "I" && typeof MaqsudEngine !== "undefined") { const pj = MaqsudEngine.majhul({ root: cls.rs.join(" "), cls: cls.type || "sound" }, r); pm = pj && pj.mz; pu = pj && pj.md; }
-    else if (conjState.form !== "I" && (cls.type === "sound") && !cls.x) {   /* the rule gives the «he» of each tense; the persons are that stem through the same fourteen endings as the active */
+    if (!cls || !cls.rs || !r || !Array.isArray(r.mazi) || !Array.isArray(r.mudari)) return null;
+    if (form === "I" && typeof MaqsudEngine !== "undefined") [pm, pu] = labFormI380(cls, r) || [];
+    else if (form !== "I" && (cls.type === "sound") && !cls.x) {   /* the rule gives the «he» of each tense; the persons are that stem through the same fourteen endings as the active */
       const hm = sjMajhul(r.mazi[0], true), hu = sjMajhul(r.mudari[0], false);
       if (hm && hu && /َ$/.test(hm) && /^ي[ً-ْ]*ُ/.test(hu.normalize("NFC")) && /ُ$/.test(hu)) { pm = sjMazi14(hm.replace(/َ$/, "")); pu = sjMudari14("ُ", hu.normalize("NFC").replace(/^يُ/, "").replace(/ُ$/, "")); } }
-    if (!Array.isArray(pm) || !Array.isArray(pu) || pm.length !== 14 || pu.length !== 14 || pm.some(x => !x) || pu.some(x => !x)) return "";
+    if (!Array.isArray(pm) || !Array.isArray(pu) || pm.length !== 14 || pu.length !== 14 || pm.some(x => !x) || pu.some(x => !x)) return null;
+    return [pm, pu];
+  } catch (e) { return null; }
+}
+function conjMajhul368(cls, r){
+  try { const [pm, pu] = labMajhul380(cls, conjState.form, r) || []; if (!pm) return "";
     return `<h4 class="conj-h" lang="ar">الْمَاضِي الْمَبْنِيُّ لِلْمَجْهُولِ</h4>${conjTable(pm, PERSON_ROWS, "")}<h4 class="conj-h" lang="ar">الْمُضَارِعُ الْمَبْنِيُّ لِلْمَجْهُولِ</h4>${conjTable(pu, PERSON_ROWS, "")}`;
   } catch (e) { return ""; }
 }
