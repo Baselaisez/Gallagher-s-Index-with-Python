@@ -249,7 +249,7 @@ class SaghirNasab:
                 and (f and f.plural or FATHA in C[0].m and KASRA in C[3].m)):
             return Refusal("t-kathra")
         root4 = root or self._mim_root(C)
-        if (c[0] == "م" and n >= 5 and len(root4) == 3 and not re.search("[اويأإآءؤئ]", root4) and root4[1] != root4[2]
+        if (c[0] == "م" and n >= 5 and len(root4) == 3 and not re.search("[اوىيأإآءؤئ]", root4) and root4[1] != root4[2]
                 and not (n == 5 and c[3] in "اوي") and KASRA not in C[0].m):
             rest = "".join(x.c for x in C[1:])
             if re.match("^(?:س?ت|ن)?%s[تطدا]?%s%s?%s$" % (root4[0], root4[1], root4[1], root4[2]), rest):

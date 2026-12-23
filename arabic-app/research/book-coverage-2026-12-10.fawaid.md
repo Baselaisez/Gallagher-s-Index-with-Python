@@ -2,7 +2,7 @@
 
 Source: `research/sources/fawaid-diyaiyya-jami-src.txt` — Shamela 11370 (the Golden Shamela) — ed. Usāma Ṭāhā al-Rifāʿī, two volumes (study + edition); Shamela.org's EPUB of the BOK file (2022-04-05), which declares Creative Commons BY-NC-SA 3.0. The edition's own rights: to be checked by the owner.
 
-**131 rows** (the rule rows of `coverage_kafiya.json`); **located in Jāmī: 41**. Status: applied 63 (by Jāmī's own example through the engine: 3) · noted 46 · not automatable 20 · open 2 · ⚠ 0. Probes: 6 of 20 of Jāmī's printed (unvowelled) examples named by the engine. Reasons cut: 15; khilāf sentences: 1; the toc: 84 sections.
+**131 rows** (the rule rows of `coverage_kafiya.json`); **located in Jāmī: 41**. Status: applied 63 (by Jāmī's own example through the engine: 4) · noted 46 · not automatable 20 · open 2 · ⚠ 0. Probes: 7 of 20 of Jāmī's printed (unvowelled) examples named by the engine. Reasons cut: 15; khilāf sentences: 1; the toc: 84 sections.
 
 ## Located rows
 
