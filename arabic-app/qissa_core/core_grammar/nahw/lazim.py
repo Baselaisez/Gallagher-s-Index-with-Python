@@ -55,6 +55,10 @@ _P_IX = re.compile("^[اٱإ]ِ?" + _C + "ْ" + _C + "َ" + _C + _SH + "$")
 _P_XI = re.compile("^[اٱإ]ِ?" + _C + "ْ" + _C + "َا" + _C + _SH + "$")
 
 
+_DOUBLED = re.compile("[ء-ي][\u064b-\u0650]?\u0651[\u064b-\u0650]?$")
+_MARK = re.compile("[\u064b-\u0652]")
+
+
 def _nfc(s: Any) -> str:
     return unicodedata.normalize("NFC", s) if isinstance(s, str) else ""
 
@@ -82,9 +86,17 @@ class Counts:
         return {"n": self.n, "obj": self.obj, "doer": self.doer, "dit": self.dit, "both": self.both}
 
 
+def doubled(word: str) -> bool:
+    """``LazimEngine.doubled378``: the last letter wears a shadda («سَارَّ»), before or after its own vowel."""
+    return _DOUBLED.search(_nfc(word)) is not None
+
+
 def key(lemma: Any) -> str:
-    """``LazimEngine.key``: the lemma's first word, its letters, the hamza seats folded."""
-    return fold_alef(letters(_SPLIT.split(str(lemma or ""))[0]))
+    """``LazimEngine.key``: the lemma's first word, its letters, the hamza seats folded; the shadda on the LAST letter stays (v378), so that
+    «سَارَّ» (he told him a secret, with an object) and «سَارَ» (he went, with none) keep a row each."""
+    w = _SPLIT.split(str(lemma or ""))[0]
+    k = fold_alef(letters(w))
+    return k + "\u0651" if k and doubled(w) else k
 
 
 class TransitivityLedger:
@@ -120,7 +132,7 @@ class TransitivityLedger:
                 for i, t in enumerate(tk):
                     if t.get("pos") != "verb":
                         continue
-                    if _PRAISE.search(key(t["s"]["full"])):   # (wave 154) the praise parenthesis after the Name is a clause of its own
+                    if _PRAISE.search(key(t["s"]["full"]).replace("\u0651", "")):   # (wave 154) the praise parenthesis after the Name is a clause of its own
                         continue
                     g = G.get(t.get("lex")) if t.get("lex") is not None else None
                     k = key((g and g.get("lemma")) or t["s"]["full"])
@@ -166,7 +178,11 @@ class TransitivityLedger:
     # -- the verdicts -----------------------------------------------------------------------------------------------------------
     def of(self, lemma: Any, exclude: Optional[str] = None) -> Counts:
         n = obj = doer = dit = both = 0
-        for x in self.ledger.get(key(lemma)) or ():
+        k = key(lemma)
+        rows = list(self.ledger.get(k) or ())
+        if not _MARK.search(str(lemma or "")):   # (v378, LazimEngine.rows378) typed with no mark at all it may be either verb: both rows
+            rows += list(self.ledger.get(k + "\u0651") or ())
+        for x in rows:
             if exclude and x.s == exclude:
                 continue
             n, obj, doer, dit, both = n + 1, obj + x.obj, doer + x.doer, dit + x.dit, both + (x.both or 0)

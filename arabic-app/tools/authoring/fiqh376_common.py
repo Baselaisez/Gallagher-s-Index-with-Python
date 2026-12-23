@@ -452,7 +452,7 @@ NEW376.update({
  "zirnikh": NN("زِرْنِيخ", "ز ر ن خ", "orpiment, a yellow arsenic mineral", "zırnık, sarı arsenik taşı", 6),
  "mustahabb": NN("مُسْتَحَبّ", "ح ب ب", "recommended: rewarded if done, not blamed if left (fiqh; ism mafʿūl)", "müstehap: yapılınca sevabı olan, bırakılınca kınanmayan (fıkıh; ism-i mef'ûl)", 3),
  "said-earth": NN("صَعِيد", "ص ع د", "the face of the earth: soil, dust (of tayammum)", "yeryüzü, toprak (teyemmümde)", 4),
- "tahir": NN("طَاهِر", "ط ه ر", "clean, pure", "temiz, pak", 2),
+ "tahir": NN("طَاهِر", "ط ه ر", "clean, pure (adjective)", "temiz, pak (sıfat)", 2),
  "tawaddaa": NV("تَوَضَّأَ", "و ض أ", 5, "to make the ablution", "abdest almak", 2),
  # the times — J 1:41–43
  "mutarid": NN("مُعْتَرِض", "ع ر ض", "lying across, spread sideways (ism fāʿil of اِعْتَرَضَ)", "enine yayılan (اِعْتَرَضَ'nın ism-i fâili)", 4),
