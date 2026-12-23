@@ -4,7 +4,7 @@ The machinery is v376-STO's (stories376_common.py: the span guard, the vowel rul
 its own list of packages (research/stories379.json), its own books, and GAP: the mark «[…]» a sentence ends with where words of the author's page
 are left out after it — the reader sees the gap in the text itself, not in the note alone.
 """
-import json, re
+import json, re, unicodedata
 import stories376_common as _k
 from stories376_common import *            # noqa: F401,F403
 from stories376_common import _ns, ROOT, VK, PRE_TXT
@@ -119,8 +119,32 @@ def _tidy(SLUG_CHAPS):
                 x["irab"]["en"] = x["irab"]["en"].replace("«the hidden doer of «are stirred up»»", "«the hidden doer» of «are stirred up»"); x["irab"]["tr"] = x["irab"]["tr"].replace("««hâcet»teki gizli zamir»", "«hâcet»teki gizli zamir")
                 if x["surface"]["full"].rstrip("ِ").endswith("ي") and "الْيَاءِ الْمَحْذُوفَةِ" in a:   # the ya is written: الْبَانِي، الْأَفَاعِي
                     i = x["irab"]; i["ar"] = a.replace("الْيَاءِ الْمَحْذُوفَةِ لِلثِّقَلِ", "الْيَاءِ لِلثِّقَلِ"); i["en"] = i["en"].replace("the dropped ya", "the ya"); i["tr"] = i["tr"].replace("düşen yâ", "yâ")
+def _nfc(x): return unicodedata.normalize("NFC", x)
+_LINKS = [("مُفَاجَأ", "al-kinayat-wal-zuruf-al-mabniyya"), ("جَوَابِ الطَّلَبِ", "jawab-al-talab"), ("الْأَسْمَاءِ الْخَمْسَةِ", "five-nouns"), ("الصَّرْفِ", "mamnu-min-sarf"),
+          ("الْجُمْلَةُ[^،]*نَعْت", "jumla-sifa"), ("الْجُمْلَةُ[^،]*حَالٌ", "al-hal-jumla-wa-rabituha"), ("لِاسْمِ الْفَاعِلِ «", "shurut-amal-ism-al-fail"), ("لِلْمَصْدَرِ", "imal-al-masdar")]
+def _links(SLUG, CHAPS):
+    """(v380-STO) a passage's word leads to the grammar note of the office its own line names, and the word that carries a likeness to the note of the likeness
+    (the particle, or the image where the particle is dropped; the lent word of an istiʿāra): research/bayan-passages-379.json"""
+    if not SLUG.startswith("bayan-"): return
+    def add(x, g):
+        if g not in x["grammar"]: x["grammar"].append(g)
+    S = {}
+    for n, c in enumerate(CHAPS, 1):
+        for j, s in enumerate(c, 1):
+            S[n, "s%d" % j] = s["tokens"]
+            for x in s["tokens"]:
+                a = _nfc(x["irab"]["ar"])
+                for r, g in _LINKS:
+                    if re.search(_nfc(r), a): add(x, g)
+                if _nfc("مُفَاجَأ") in a and "idha-shartiyya" in x["grammar"]: x["grammar"].remove("idha-shartiyya")   # the إِذَا of surprise is no condition
+    f = ROOT / "research" / "bayan-passages-379.json"
+    for r in json.loads(f.read_text(encoding="utf-8"))["records"] if f.exists() else ():
+        if r["story"] != SLUG: continue
+        q = r["lafz"] if r["kind"] == "istiara" else r["adat"] or r["mushabbah_bihi"]; x = S[r["chapter"], q["sentence"]][q["from"]]
+        y = r["type"]
+        for g in (["tashbih"] if r["kind"] != "istiara" else ["majaz-murakkab"] if y["istiara"] == "tamthiliyya" else ["istiara"] + ["istiara-tabaiyya"] * y["tabaiyya"]): add(x, g)
 def finish(SLUG, TITLES, CHAPS, *a, **k):
-    _tidy(CHAPS); return _finish(SLUG, TITLES, CHAPS, *a, **k)
+    _tidy(CHAPS); _links(SLUG, CHAPS); return _finish(SLUG, TITLES, CHAPS, *a, **k)
 def KH_YZL(full, lex, n=""):
     x = NOUN(full, lex, "khk"); w = {"": ("", "", ""), 2: (" ثَانٍ", " a second", " ikinci"), 3: (" ثَالِثٌ", " a third", " üçüncü")}[n]
     x["irab"] = {"ar": "خَبَرٌ" + w[0] + " لِـ«يَزَلْ» مَنْصُوبٌ بِالْفَتْحَةِ.", "en": ("The predicate of «went on», in nasb by the fatḥa." if not n else "A" + w[1][2:] + " predicate of «went on», in nasb by the fatḥa."), "tr": "«Yezel»in" + (w[2] or "") + " haberi, fetha ile mansûb."}
