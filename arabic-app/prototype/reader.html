@@ -13528,18 +13528,18 @@ class RootFinder {
     this._bs168.set(key, sh);
     return sh;
   }
-  static fromCorpus(word, prefer = null){
+  static fromCorpus(word, prefer = null, pron = false){   /* (v378) `pron`: the word had a pronoun behind it, already taken off (passObj378) */
     if (/^في(ه|ها|هما|هم|هن|ك|كما|كم|كن|نا|ي|ما|من)?$/.test(stripAr(String(word || "")).replace(/[^ء-ي]/g, ""))) return null;   /* (v365 merge, 2026-11-30) the jārr «فِي» (with its pronouns, فِيهِ، فِيهَا …, and مَا / مَنْ) is a closed-class word: the corpus now holds وَفَى (suwar-bal-uqimu-maak «مَا يَفِي بِهِ»), whose amr lists «فِي» (you, f., fulfil) and so «فِيهِ» — a cell that must not shadow the preposition for the Root Finder, the analyzer and the engines that ask the corpus (before this paradigm the answer was null: qisas-al-nabiyyin-1 14:s20 «تَأْكُلُونَ فِيهِ مَا خَزَنْتُمْ» lost its relative مَا) */
     if (/[ًٌٍ]/.test(String(word || "").normalize("NFC"))) return null;   /* (wave 183) the tanwīn belongs to the noun alone — حَيًّا and حَيٌّ are no cell of the verb حَيَّا, whatever paradigm shares their letters */
     if (!/[ً-ْ]/.test(String(word || "")) && /^[وف]?هذ(ان|ين)$/.test(stripAr(String(word || "")).replace(/[^ء-ي]/g, ""))) return null;   /* (wave 179) قرأت هذين الكتابين: the dual demonstrative is a closed-class word (it declines, so it is no particle-table entry) — typed bare it is never هَذَى's «هَذَيْنَ» */
     const idx = this.corpusIndex();
     if (this._fcMemoFor !== idx) { this._fcMemo = new Map(); this._fcMemoFor = idx; }
-    const key = String(word || "") + (prefer ? "|" + prefer : "");   /* (wave 112) a tense preference is part of the question */
+    const key = String(word || "") + (prefer ? "|" + prefer : "") + (pron ? "|+" : "");   /* (wave 112) a tense preference is part of the question */
     // callers own what they get back (a cell may be annotated in place), so
     // the memo hands out a copy and keeps its own untouched
     const copy = r => r ? { ...r, cell: r.cell && typeof r.cell === "object" ? { ...r.cell } : r.cell } : r;
     if (this._fcMemo.has(key)) return copy(this._fcMemo.get(key));
-    const r = this._fromCorpusWalk(word, idx, prefer, this.walkCandidates(word, idx));   /* (wave 136) */
+    const r = this._fromCorpusWalk(word, idx, prefer, this.walkCandidates(word, idx), pron);   /* (wave 136) */
     if (this._fcMemo.size > 6000) this._fcMemo.clear();
     this._fcMemo.set(key, copy(r));
     return r;
@@ -13600,6 +13600,13 @@ class RootFinder {
     for (const x of /^[وف]..../.test(w) || /^[وف]..(?:هما|كما|هم|هن|كم|كن|ها|نا|ه|ك|ي)$/.test(w) ? [w, w.slice(1)] : [w]) { const h = x.match(/^(.{2,}?)(?:هما|كما|هم|هن|كم|كن|ها|نا|ه|ك|ي)$/); if (!h) continue;
       for (const k of h[1].endsWith("ت") ? [h[1], h[1].slice(0, -1) + "ة"] : [h[1]]) { const e = this.nounFromCorpus(k); if (e && !/verb|part|pron|prep|conj/.test(String(e.pos || "")) && stripAr(String(e.lemma || "")).replace(/[^ء-ي]/g, "") === k) n = Math.max(n, this.lemN335(e.lemma)); } }
     M.set(w, n); return n; }
+  /* (v378) «يَنُوبُ مَفْعُولٌ بِهِ عَنْ فَاعِلِ» (Alfiyya 248, bāb al-nāʾib ʿan al-fāʿil; Sharḥ Ibn ʿAqīl 2:111): in the passive the object has become the deputy, so behind the passive of a verb of ONE object
+     no pronoun of naṣb is left to stand — unmarked «أعاده» is أَعَادَهُ, never أُعَادُهُ of عَادَ «to visit the sick». A verb of two keeps its second («يُعْطَاهُ»). A word with its own
+     marks is not asked. `pass378 = false` gives the older reading. */
+  static pass378 = true;
+  static passObj378(v, word, cell){
+    try { if (!this.pass378 || !/^majhul/.test(String((cell && cell.tense) || "")) || /[\u064B-\u0652\u0670]/.test(String(word || "").normalize("NFC"))) return false;
+      const lm = stripAr(String(v.lemma || "")).replace(/[^ء-ي]/g, ""), D = DabtEngine; return !(D.DITRANS.test(lm) || D.TWO_OBJ.test(lm) || D.MAFULAYN.test(lm) || D.QULUB_VERBS.test(lm) || LazimEngine.ditransitive(v.lemma || "")); } catch (e) { return false; } }
   static common333(hit, v, over, word, pass){
     try { const F = this.lexFreq333(), n0 = F.get(v.lex) || 0; if (n0 > 2) return hit; let best = null, bn = Math.max(20, 10 * n0);
       for (const v2 of over) { if (v2 === v) continue; const n2 = F.get(v2.lex) || 0; if (n2 < bn) continue;
@@ -13608,7 +13615,7 @@ class RootFinder {
         best = { root: v2.root, via: "corpus", lemma: v2.lemma, form: v2.form, bab: v2.bab, gloss: v2.gloss, cell: c2 }; bn = n2; }
       return best || hit; } catch (e) { return hit; } }
   static _tenseIs(cell, prefer){ const t = String((cell && cell.tense) || ""); return prefer === "mudari" ? /^(mudari|mansub|majzum|majzum2|majhulMudari)$/.test(t) : t === prefer; }
-  static _fromCorpusWalk(word, idx, prefer = null, sub = null){   /* (wave 136) `sub`: the candidates, in index order; null walks everything */
+  static _fromCorpusWalk(word, idx, prefer = null, sub = null, pron = false){   /* (wave 136) `sub`: the candidates, in index order; null walks everything */
     // An EXACT cell anywhere in the corpus outranks a LOOSE (bare-letters)
     // hit anywhere else. First-hit-wins was deciding by PACKAGE ORDER: سَلْ
     // bare-matched سَلِّ (salla's amr, earlier in the walk) while its own
@@ -13619,7 +13626,7 @@ class RootFinder {
     const w0 = String(word || "").normalize("NFC"), w1 = /^[وف][ً-ٰ]*[ٌٍُِّْ]/.test(w0) ? w0 : w0.replace(/^[وف][ً-ٰ]*(?=[^ً-ٰ])/, "");   /* (wave 28c) the joiner's fatha */
     const wholeIn = (m, t) => { for (const k of ["amr", "mazi", "mudari"]) { const a = m[k]; if (Array.isArray(a)) for (const f of a) if (f && f.normalize("NFC") === t) return true; }
       for (const k of ["mansub", "majzum", "majzum2", "majhulMazi", "majhulMudari"]) { const f = m[k]; if (typeof f === "string" && f && f.normalize("NFC") === t) return true; } return false; };
-    let first = null;
+    let first = null, ref378 = false;   /* (v378) a passive was refused for the pronoun behind the word */
     const over136 = sub || idx;
     /* (wave 209) وَعَدَ زَيْدٌ، فَوَعَدَهُمْ: the word whole, less only its last vowel — the mithāl's wāw is a radical before it is a conjunction */
     const end209 = x => x.replace(/[\u064E\u064F\u0650\u0652]$/, "");
@@ -13636,14 +13643,14 @@ class RootFinder {
         if (pass === "w1e" && !(/^[وف][\u064E]/.test(w1) && wholeEnd209(v.m, h1_209))) continue;   /* فَوَعَدَهُمْ: one joiner off, and the wāw behind it is the verb's own */
         const cell = findFormInParadigm(v.m, word, (pass === "w0e" || pass === "w1e") ? false : typeof pass === "string" ? true : pass);
         if (!cell) continue;
-        if (this.nounWins335(v, cell, w0) || this.nounPron378(v, w0, cell)) continue;
+        if (this.nounWins335(v, cell, w0) || this.nounPron378(v, w0, cell) || pron && this.passObj378(v, w0, cell) && (ref378 = true)) continue;
         /* (v335) a vowelled word that does not wear the shadda does not reach the muḍāriʿ of a DOUBLED root — its two likes merge on the last
            letter (يُجِدُّ) or stand apart (نُجْدِدْ), never one bare letter after a kasra — of a verb the shelf meets at most twice («اقْتَرِحْ شَيْئًا
            نُجِدْ لَكَ» is no form of Labīd's أَجَدَّ, met once): the v333 weight against the rare poetic lemma */
         if (pass === false && /^(mudari|majzum|mansub)/.test(String(cell.tense || "")) && /ّ[ً-ْ]*$/.test(String(cell.form || "").normalize("NFC")) && !/ّ/.test(w0) && /[ً-ْ]/.test(w0) && (this.lexFreq333().get(v.lex) || 0) <= 2) continue;
         /* (v335) no verb after a fused jarr letter: «بِبَاءِ الْمَعِيَّةِ» is بِ + the noun بَاء, never Labīd's بَاءَ — the jarr belongs to the noun alone */
         { const bw335 = stripAr(w0).replace(/[^ء-ي]/g, ""), bf335 = stripAr(String(cell.form || "")).replace(/[^ء-ي]/g, ""); if (/^(?:بِ|كَ)/.test(w0) && bw335.length === bf335.length + 1 && bw335.slice(1) === bf335 && !(() => { try { const n = this.nounFromCorpus(w0.replace(/^(?:بِ|كَ)/, "")); return !!n && !/verb|part|pron|prep|conj/.test(String(n.pos || "")); } catch (e) { return false; } })()) continue; }   /* (the lexicon's own noun behind the letter — بِأَحْمَدَ — is left to the analyzer's fused-jarr reading) */
-        const hit = { root: v.root, via: "corpus", lemma: v.lemma, form: v.form, bab: v.bab, gloss: v.gloss, cell };
+        const hit = { root: v.root, via: "corpus", lemma: v.lemma, form: v.form, bab: v.bab, gloss: v.gloss, cell }; if (ref378) hit.ref378 = true;
         // (wave 157) two paradigms may own the same written word (دَعَا: daa's māḍī, wadaa's dual imperative); within one
         // pass the command is the MARKED reading — a māḍī / muḍāriʿ cell outranks an amr cell, whatever package walks first
         const amr157 = String((cell && cell.tense) || "") === "amr";
@@ -13657,6 +13664,8 @@ class RootFinder {
         /* (wave 180) ركب المسافرون: typed with no vowel at all, a doubled measure (رَكَّبَ) is the MARKED reading of letters the plain verb also owns (رَكِبَ) — it yields to a plain māḍī cell of another paradigm, and to nothing else; where none exists (نَوَّرَ، مَرَّ) it stands */
         const dbl180 = pass === false && !amr157 && !prefer && !/[ً-ْٰ]/.test(w0) && /ّ/.test(String((cell && cell.form) || ""));
         if (dbl180) { let plain = null; for (const v2 of over136) { if (v2 === v) continue; const c2 = findFormInParadigm(v2.m, word, false); if (c2 && /^mazi$/.test(String(c2.tense || "")) && !c2.derived && !/ّ/.test(String(c2.form || ""))) { plain = { root: v2.root, via: "corpus", lemma: v2.lemma, form: v2.form, bab: v2.bab, gloss: v2.gloss, cell: c2 }; break; } } return plain || hit; }
+        /* (v378) «أعاد» alone: the speaker's passive built from the stored «he» (أُعَادُ of عَادَ, to visit) is a marked reading too, and yields the same way */
+        if (this.pass378 && pass === false && !prefer && cell.derived && /^majhulMudari$/.test(String(cell.tense || "")) && cell.person >= 12 && !/[ً-ْٰ]/.test(w0)) for (const v2 of over136) { if (v2 === v) continue; const c2 = findFormInParadigm(v2.m, word, false); if (c2 && /^mazi$/.test(String(c2.tense || "")) && !c2.derived && !/ّ/.test(String(c2.form || ""))) return { root: v2.root, via: "corpus", lemma: v2.lemma, form: v2.form, bab: v2.bab, gloss: v2.gloss, cell: c2 }; }
         if (!prefer) { if (!amr157) { const c333 = this.common333(hit, v, over136, word, pass); return c333 === hit && (pass === "w0" || pass === "w1") ? this.mood335(hit, v, over136, word) : c333; } if (!first) first = hit; continue; }
         if ((pass === "w0" || pass === "w1") && prefer === "mudari") { const m335 = this.mood335(hit, v, over136, word); if (m335 !== hit) return m335; }   /* (v335) the expected muḍāriʿ, its mood vowel aside */
         // (wave 112) a tense PREFERENCE from the sentence: among the cells of THIS pass, the first in the expected tense
@@ -14182,9 +14191,11 @@ class RootFinder {
     const vowelled = /[ً-ٰ]/.test(word);
     let wholeNoun = "";
     try { const wn = this.nounFromCorpus(word); if (wn && !/verb|part|pron|prep|conj/.test(wn.pos || "")) wholeNoun = stripAr(String(wn.lemma || "").split(/[()\s]/)[0]).replace(/[^ء-ي]/g, ""); } catch (e) {}
+    const tail378 = vowelled ? "" : bare0.replace(/^[وف](?=...)/, "");   /* (v378) the candidate and what was taken off behind it */
     for (const c of cands) {
-      const h2 = this.fromCorpus(c);
+      const h2 = this.fromCorpus(c, null, !!tail378 && [bare0, tail378].some(b => b.startsWith(c) && /^(?:ه|ها|هما|هم|هن|ك|كما|كم|كن|ني|نا)$/.test(b.slice(c.length))));
       if (!h2) continue;
+      if (h2.ref378 && h2.cell && /^(amr|mudari)$/.test(h2.cell.tense) && this.pronN378(word) > 0) continue;   /* (v378) …and the refused passive does not hand «سعيه», «نفيه» (سَعْي, نَفْي and the pronoun) to a command or a «we» of another verb (سَعِي of وَسِعَ, نَفِي of وَفَى) */
       if (vowelled && !this.corpusOwns(h2.lemma, word)) continue;
       /* (v335) the stripped candidate meets the same weight as the walk (nounWins335): «وَاسْمُ» is the noun اِسْم, not the amr of Labīd's سَمَا */
       if (h2.cell && h2.cell.tense === "amr" && wholeNoun) { try { const n2 = this.nounFromCorpus(word), k2 = this.lemN335(h2.lemma); if (n2 && k2 <= 2 && this.lemN335(n2.lemma) >= Math.max(20, 10 * k2)) continue; } catch (e) {} }
