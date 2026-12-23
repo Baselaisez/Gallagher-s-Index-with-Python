@@ -269,9 +269,11 @@ async function prevChecks(browser, server, base, prev) {
     const own = new Set([...fs.readdirSync(SITE), ...fs.readdirSync(path.join(SITE, 'data'))]); let left = [];
     for (let i = 0; i < 40; i++) { left = (await p.evaluate(async () => (await (await caches.open('qissa-data')).keys()).map(r => r.url.split('/').pop()))).filter(f => !own.has(f)); if (!left.length) break; await p.waitForTimeout(500); }
     ok('update: no file of the previous build stays in the offline cache', !left.length, left.join(' '));
+    console.log('  before the offline reload: ' + JSON.stringify(await p.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); const s = w => w && w.scriptURL.split('/').pop() + ':' + w.state; return { ctrl: s(navigator.serviceWorker.controller), active: s(r && r.active), waiting: s(r && r.waiting), installing: s(r && r.installing), caches: await caches.keys() }; })));
     await c.setOffline(true); let late = '';
     try { await p.goto(base + 'reader.html', { waitUntil: 'load' }); await p.waitForSelector('.lib-card:not(.skel)'); await p.waitForFunction(() => window.BODY341 && BODY341.ready(), null, { timeout: 120000 }); }
-    catch (e) { late = String(e).split('\n')[0].slice(0, 160) + ' — still waiting for: ' + ([...p.pend.values()].slice(0, 8).join(' ') || 'nothing'); }
+    catch (e) { late = String(e).split('\n')[0].slice(0, 160) + ' — still waiting for: ' + ([...p.pend.values()].slice(0, 8).join(' ') || 'nothing');
+      try { const ws = c.serviceWorkers(); late += ' — workers: ' + ws.length + ' ' + JSON.stringify(await Promise.race([Promise.all(ws.map(w => w.evaluate(async () => ({ url: self.location.href, state: self.serviceWorker && self.serviceWorker.state, caches: await caches.keys(), shell: await Promise.all((await caches.keys()).filter(k => /^qissa-v/.test(k)).map(async k => k + ':' + (await (await caches.open(k)).keys()).length + ':' + !!(await (await caches.open(k)).match('./reader.html')))) })))), new Promise(r => setTimeout(() => r('worker did not answer in 5 s'), 5000))])); } catch (e2) { late += ' — workers: ' + String(e2).slice(0, 120); } }
     ok('update: and it works offline', !late && !p.errs.length, late || p.errs.slice(0, 3).join(' | '));
   } finally { await c.close(); server.setRoot(SITE, RULES); if (tmp) fs.rmSync(tmp, { recursive: true, force: true }); }
 }
