@@ -37,6 +37,14 @@ class Notes(unittest.TestCase):
     def test_the_books_words_and_the_examples_stand(self):
         import notes379
         self.assertEqual(notes379.check(), [])
+    def test_every_story_example_stands_in_its_story(self):
+        """Stories are rewritten and split anew, and the notes that quote them are not told: on 2026-12-23 58 quotations of 43 notes stood in no story any more."""
+        import notes379 as N
+        W = {"s": {(1, "s1"): N.bare("وَالْجُبْنُ فِي فَمِهِ").split(), (1, "s2"): N.bare("نَظَرَ الرَّجُلُ").split()}}; e = lambda ar, sn=None, st="s": N.astray({"ar": ar, "sentence": sn, "sourceStory": st}, W)
+        self.assertIsNone(e("الْجُبْنُ فِي فَمِهِ", "s1")); self.assertIsNone(e("الْجُبْنُ — نَظَرَ «الرَّجُلُ» (أَيْ: رَأَى)", "s2")); self.assertEqual(e("نَظَرَ الرَّجُلُ", "s1"), "not in the sentence it names")
+        self.assertEqual(e("الْجُبْنُ — سَقَطَ الْجُبْنُ"), "not in the story: سَقَطَ الْجُبْنُ"); self.assertEqual(e("الْجُبْنُ", None, "gone"), "no such story")
+        W = N.sentences(); L = [(i, x) for i, n in N.read()[0].items() for x in n["examples"] if x.get("sourceStory")]
+        self.assertGreater(len(L), 1700); self.assertEqual([(i, N.astray(x, W), x["ar"]) for i, x in L if N.astray(x, W)], [])
     def pointed(self):
         import notepoint379 as P
         for m in sorted((ROOT / "content/samples").glob("*/manifest.json")):

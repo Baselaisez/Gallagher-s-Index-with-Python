@@ -38,12 +38,33 @@ def read():
                         for g in k.get("grammar") or []: link[g] += 1; st[g].add(d["id"])
         S[d["id"]] = (d["level"], bare(" ".join(t)))
     return N, S, link, st
+CLITIC = "وفبكل"
+def stands(q, T):
+    """The words of q stand side by side in the words T (both bare); T's first word may carry a one-letter clitic more («وَالْجُبْنُ» for «الْجُبْنُ»)."""
+    w = bare(q).split(); n = len(w)
+    return any(T[i + 1:i + n] == w[1:] and (T[i] == w[0] or (T[i][:1] in CLITIC and T[i][1:] == w[0])) for i in range(len(T) - n + 1))
+def pieces(ar):
+    """What an example quotes: cut at «… — / *» and the stops; guillemets do not cut; what stands in brackets is ours, not the book's."""
+    return [q.strip() for q in re.split("[—–…*/|→؛:.!؟،﴿﴾\"]", re.sub(r"\([^()]*\)|\[[^\[\]]*\]", " ", ar).replace("«", "").replace("»", "")) if bare(q)]
+def sentences():
+    out = {}
+    for m in (ROOT / "content/samples").glob("*/manifest.json"):
+        d = out[json.loads(m.read_text(encoding="utf-8"))["id"]] = {}
+        for c in sorted((m.parent / "chapters").glob("*.json"), key=lambda c: int(c.stem)):
+            for s in json.loads(c.read_text(encoding="utf-8")).get("sentences", []): d[int(c.stem), s["id"]] = bare(" ".join(k["surface"]["full"] for k in s.get("tokens", []) if isinstance(k.get("surface"), dict))).split()
+    return out
+def astray(e, W):
+    """Why the story example e does not stand in its story today (None: it does). W: sentences()."""
+    if e["sourceStory"] not in W: return "no such story"
+    D = W[e["sourceStory"]]; run = [w for v in D.values() for w in v]; P = pieces(e["ar"]); gone = [q for q in P if not stands(q, run)]
+    if gone or not P: return "not in the story: " + " / ".join(gone)
+    if e.get("sentence") and not any(stands(q, v) for (c, s), v in D.items() if s == e["sentence"] and e.get("chapter") in (None, c) for q in P): return "not in the sentence it names"
 def measure():
-    N, S, link, st = read(); out = []
+    N, S, link, st = read(); out = []; W = sentences()
     for i, n in N.items():
         src = n.get("classicalSources") or []; rest = [x for x in strings({k: v for k, v in n.items() if k not in ("examples", "commonMistakes", "title")})]
         ex = [e for e in n["examples"] if e.get("sourceStory")]; low = [e for e in ex if S.get(e["sourceStory"], (9,))[0] <= 3]
-        gone = [e["ar"] for e in ex if e["sourceStory"] not in S or not any(len(bare(q).split()) >= min(2, len(bare(e["ar"]).split())) and bare(q) in S[e["sourceStory"]][1] for q in re.split("[—–؛،.…:؟!/«»()]", e["ar"]))]
+        gone = [e["ar"] for e in ex if astray(e, W)]
         good = [m for m in n["commonMistakes"] if m.get("wrong") and m.get("wrong") != m.get("right") and all((m.get("why") or {}).get(l) for l in ("en", "tr"))]
         f = first(n["plain"].get("en", "")); ttl = n["title"].get("en", "").lower(); terms = sorted({t.group(0).lower() for t in TERMS.finditer(f) if t.group(0).lower()[:4] not in ttl})
         said = [x for x in n.get("statement") or [] if x.get("ar") and x.get("book")]   # (v379-FED 2) the book's own sentence, with its book and page
@@ -74,11 +95,12 @@ def first_line(n):
 COLON = re.compile("[\u0621-\u0652\u0670\u0640]»?\\s*[:;]\\s*«?[\u0621-\u0652\u0670\u0640]")   # an Arabic word, a colon, an Arabic word: the colon jumps into the right-to-left run
 PAIR = re.compile("[\u0621-\u0652]\\s*,\\s*[\u0621-\u0652\u0640]+(?:['’]\\w+)?\\s*«")   # two Arabic words with a comma and then a gloss: one right-to-left run, and the gloss lands beside the wrong word
 def check():
-    """Every `statement` stands letter for letter at the line and page it names (note marks of the edition apart; «…» where words are left out; `read` where a
+    """EVERY story example of EVERY note stands in its story, in the sentence it names (`astray`); every `statement` stands letter for letter at the line and page it names (note marks of the edition apart; «…» where words are left out; `read` where a
     slip of the source file is read otherwise, with its witness), and every example of these notes that names a sentence of a level 1–3 story stands there;
     a statement cut before the end of its sentence says so with «…»; the first line is short, free of terms and says the same in both languages. → the faults."""
     bad = []; one = lambda s: re.sub(r"\s+", " ", s).strip(); T = {}; ids = collections.defaultdict(set); N, S, _, _ = read()
     where = {json.loads(m.read_text(encoding="utf-8"))["id"]: m.parent for m in (ROOT / "content/samples").glob("*/manifest.json")}
+    W = sentences(); bad += [(i, astray(e, W), e["sourceStory"], e["ar"][:80]) for i, n in N.items() for e in n["examples"] if e.get("sourceStory") and astray(e, W)]
     for i, n in N.items():
         if not n.get("statement"): continue
         for x in n["statement"]:
