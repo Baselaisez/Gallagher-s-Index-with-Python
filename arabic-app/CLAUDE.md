@@ -23885,3 +23885,14 @@ A page «2:250 (الشاملة)» = volume 2, page 250 of the electronic text: o
 - **Order in `renderNote`**: title, plain line, the book's words. The governor paragraph (English in both languages) and long question lists are in the full explanation; a short governor and questions of at most 40 letters stay above. «476/undefined» (14 rows of Shudhūr) mended in `page()`.
 - **25 more** (`jam-muannath-salim`, `anwa-ma`, `ism-maful`, … `kaanna-lakinna-layta-laalla-fil-kafiya`), same form. The old first line opens the explanation unless it said the same thing. Measure: `python3 tools/eval/notes379.py`.
 - Open: 30 of the 55; the story examples that no longer stand in their story; the governor texts have no Turkish.
+
+### Stage three — three readers' findings, both languages, the rules as data (2026-12-23)
+
+- **Merged `tmp/noterep380`** (the ten notes, the quotations put right) so both branches say the same. About 61 further findings of three readers mended; the nine old generators in `tools/authoring` no longer write the old errors back.
+  **Rule for every further note: a «common mistake» only with a book line that calls it one; «never / always / only» only with the line that says so.**
+- **Pointer rules counted again, every word of the two in question read** (`note_pointers379.json`): 9,462 words; `attached-object-owner` 4,442, `attached-both` 208, `ism-of-inna` 3 (new), `condition` 8 (8 more stood right after لَمْ and keep its note).
+- **The page prints the notes' markup**: `NoteText379` (paragraphs, tables, lists, bold, a note's name for its id; a mark between two Arabic words after a Latin comma, so the order holds). What the PROGRAM reads by itself is folded under «What the app reads by itself»; nothing is deleted.
+- **Each reader in his own language**: `amilTr` (82 notes; the 83rd line is Arabic only) and, in `commonMistakes`, `wrongEn` / `rightEn` (469 mistakes in 208 notes stood in Turkish for both, 63 of them in English). `wrong` / `right` stay the base.
+  A side with words of the reader's language runs from the left (`.mixed379`). `notes379.py --check` holds that both are there with the same Arabic words.
+- **`content/rules/fed379_rules.json`** (for QWD and RUL): every statement the notes quote, and simple rules of the Ājurrūmiyya and the Kāfiya, each with the book's own examples, line and page, the office of the words, and what the engines answered on the bare letters.
+  `node tools/ledger/fed379_prove.js [--ours] [--write]`. @@PROVE@@
