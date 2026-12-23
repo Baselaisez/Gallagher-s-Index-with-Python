@@ -4349,7 +4349,7 @@ const L = {
         modeHint_medium:"Fewer vowels and no sentence translation — you build the sentence from each word's meaning beneath it.",
         modeHint_hard:"Arabic only. Tap a word to see what it means.",
         peek:"Show meaning",
-        /* (v380-ID) */ rc380New:"You have not tried this yet.", rc380More:"A good next round.", rc380Coach:"Nothing is waiting for review. A good next round: {a}.", mapNew380:"not tried yet", mapLead380:"Your rating in each science, moved by every answer you give in the games.", mapGo380:"Practise: {a}",
+        /* (v380-ID) */ rc380New:"You have not tried this yet.", rc380More:"A good next round.", rc380Coach:"Nothing is waiting for review. A good next round: {a}.", mapNew380:"not tried yet", mapLead380:"Your rating in each science, moved by every answer you give in the games.", mapGo380:"Practise: {a}", lv380Step:"By your reading, you can try level {l}",
         formChip:"Form", rootChip:"root:", pluralChip:"pl.",
         searchBtn:"Search", searchTitle:"Search the corpus",
         searchPlaceholder:"Arabic, a root, or a meaning\u2026",
@@ -4800,7 +4800,7 @@ const L = {
         modeHint_medium:"Hareke azalır, cümle tercümesi kalkar — cümleyi her kelimenin altındaki manadan siz kurarsınız.",
         modeHint_hard:"Sadece Arapça. Manası için kelimeye dokunun.",
         peek:"Manayı göster",
-        /* (v380-ID) */ rc380New:"Bunu henüz denemedin.", rc380More:"Sırada iyi bir tur.", rc380Coach:"Tekrar bekleyen yok. Sıradaki iyi tur: {a}.", mapNew380:"henüz denenmedi", mapLead380:"Her ilimdeki puanın; oyunlarda verdiğin her cevap onu oynatır.", mapGo380:"Çalış: {a}",
+        /* (v380-ID) */ rc380New:"Bunu henüz denemedin.", rc380More:"Sırada iyi bir tur.", rc380Coach:"Tekrar bekleyen yok. Sıradaki iyi tur: {a}.", mapNew380:"henüz denenmedi", mapLead380:"Her ilimdeki puanın; oyunlarda verdiğin her cevap onu oynatır.", mapGo380:"Çalış: {a}", lv380Step:"Okumana göre {l}. seviyeyi deneyebilirsin",
         formChip:"Bâb", rootChip:"kök:", pluralChip:"çoğ.",
         searchBtn:"Ara", searchTitle:"Metinlerde ara",
         searchPlaceholder:"Arapça, bir kök yahut bir mana\u2026",
@@ -7254,7 +7254,7 @@ function runQuiz(cfg){
         const area65 = typeof cfg.area === "function" ? cfg.area(it) : cfg.area;   // round 65: a round may mix disciplines
         if (area65) EloModel.update(area65, cfg.lvl ? cfg.lvl(it) : 3, opts[G.answered].ok,
           cfg.itemKey ? cfg.itemKey(it) : null);
-        if (area65 && cfg.lvl && !cfg.chq) LevelEv344.add("game", cfg.lvl(it), opts[G.answered].ok);   // (v344) qissa-chq counts the chapter's own
+        if (area65 && cfg.lvl && !cfg.chq) LevelEv344.add("game", LevelEv344.reads380(cfg, it, area65), opts[G.answered].ok);   // (v344) qissa-chq counts the chapter's own; (v380-ID) only what says something about reading
         // a game may keep its own running state off the answer — the duel's
         // tally lives on this hook. A resume never lands here (same guarantee
         // as the Elo line above), so nothing double-counts.
@@ -53613,7 +53613,7 @@ function startIbara(dir){
     title: toAr ? ui().ibaraToAr : ui().ibaraToTr,
     ask: toAr ? ui().ibaraAskAr : ui().ibaraAskTr,
     items, restart: () => startIbara(dir),
-    area: "nahw", lvl: it => Math.min(5, 2 + it.pairs.length),
+    area: "nahw", lvl: it => Math.min(5, 2 + it.pairs.length), reads: () => true,   /* (v380-ID) the whole sentence's meaning */
     itemKey: it => "ibara#" + it.sen.id,
     question: it => toAr
       ? `<div class="game-q"><div class="ib-src">${escapeAttr(it.tr)}</div></div>`
@@ -54034,7 +54034,7 @@ function startHizli(){
   runQuiz({
     title: ui().hizliGame, ask: ui().hizliAsk, items, restart: startHizli, deadline: Date.now() + 60000,
     area: x => x.k === "spot" ? Spot380.area(x.it) : "nahw",
-    lvl: x => x.k === "ibara" ? Math.min(5, 2 + x.it.pairs.length) : Pick376.lvl(x.it) || 3,
+    lvl: x => x.k === "ibara" ? Math.min(5, 2 + x.it.pairs.length) : Pick376.lvl(x.it) || 3, reads: x => x.k === "ibara",
     itemKey: x => x.k === "ibara" ? "ibara#" + x.it.sen.id : null,
     question: x => x.k === "harakat" ? `<div class="game-q" lang="ar">${senWithSlot(x.it.sen, x.it.ti, () => "«ـــــ»")}</div>`
       : x.k === "ibara" ? `<div class="game-q"><div class="ib-src ar" lang="ar">${x.it.ar}</div></div>` : "",
@@ -55162,7 +55162,12 @@ const RuleDay344 = {
 const LevelEv344 = {
   KEY: "qissa-lvlev", SUG: "qissa-lvlsug", DAYS: 14, MIN_N: 12, MIN_P: 0.75, RUN: 3,
   log(){ try { return JSON.parse(localStorage.getItem(this.KEY) || "[]") || []; } catch (e) { return []; } },
-  // one answer: a game round's graded answer at its item level, or a deck review of a card from a story (its level)
+  // (v380-ID) what a game's answer says about READING: something only where the question stands on a real sentence of the shelf and asks for its words or
+  // its iʿrāb. A rhyme, a figure or a table of forms says nothing (0: not counted). It counts at the question's level, and not at all where the question
+  // is harder than the sentence's own text; a game that asks what the whole sentence means (`reads`) counts at the text's level.
+  reads380(cfg, it, area){ if (area !== "vocab" && area !== "nahw") return 0; const x = it.it || it; if (!x.sen) return 0; const text = Pick376.lvl({ sen: x.sen }), q = cfg.lvl(it);
+    return !text ? 0 : typeof cfg.reads === "function" && cfg.reads(it) ? text : q <= text ? q : 0; },
+  // one answer: a game round's graded answer at the level above, or a deck review of a card from a story (its level)
   add(kind, lv, ok){ lv = Math.round(+lv); if (!(lv >= 1 && lv <= 6)) return; const a = this.log(), k = todayKey(), from = dayShift344(k, -30);
     const b = a.filter(e => e.d >= from); b.push({ d: k, lv, ok: ok ? 1 : 0, k: kind }); if (b.length > 1500) b.splice(0, b.length - 1500);
     try { localStorage.setItem(this.KEY, JSON.stringify(b)); } catch (e) {} },
@@ -55181,13 +55186,17 @@ const LevelEv344 = {
   note(){ const k = todayKey(), e = this.estimate(k); let d; try { d = JSON.parse(localStorage.getItem(this.SUG) || "{}") || {}; } catch (x) { d = {}; }
     d.days = d.days || {}; d.days[k] = e ? e.lv : 0; const from = dayShift344(k, -10); Object.keys(d.days).forEach(x => { if (x < from) delete d.days[x]; });
     try { localStorage.setItem(this.SUG, JSON.stringify(d)); } catch (x) {} return { e, d }; },
-  suggestion(){ const my = state.myLevel || 0; if (!my) return null; const { e, d } = this.note(); if (!e || e.lv === my) return null;
+  // (v380-ID) one step at a time: `from` keeps the level the answers were given at, for the line that shows them. And a step down only where the
+  // learner's own level was asked often enough: many right answers in easier texts are no sign that his own are too hard.
+  suggestion(){ const my = state.myLevel || 0; if (!my) return null; const { e: at, d } = this.note(); if (!at || at.lv === my) return null;
+    if (at.lv < my && ((this.byLevel()[my] || {}).n || 0) < this.MIN_N) return null;
+    const lv = my + (at.lv > my ? 1 : -1), e = lv === at.lv ? at : { ...at, lv, from: at.lv };
     for (let i = 0; i < this.RUN; i++) { const v = d.days[dayShift344(todayKey(), -i)]; if (!v || v === my) return null; }
     if (d.keep && d.keep.lv === e.lv && d.keep.my === my) return null;
     return e; },
-  evidenceLine(e){ return ui().lv344Evidence.replace("{d}", this.DAYS).replace("{l}", e.lv).replace("{n}", e.n).replace("{c}", e.c); },
+  evidenceLine(e){ return ui().lv344Evidence.replace("{d}", this.DAYS).replace("{l}", e.from || e.lv).replace("{n}", e.n).replace("{c}", e.c); },
   html(){ const e = this.suggestion(); if (!e) return ""; const U = ui(), E = escapeAttr;
-    return `<div class="lv344" id="lvSuggest" data-lv="${e.lv}"><p class="lv344-h">${E(U.lv344Says.replace("{l}", e.lv))}</p><p class="lv344-ev">${E(this.evidenceLine(e))}</p>
+    return `<div class="lv344" id="lvSuggest" data-lv="${e.lv}"><p class="lv344-h">${E((e.from ? U.lv380Step : U.lv344Says).replace("{l}", e.lv))}</p><p class="lv344-ev">${E(this.evidenceLine(e))}</p>
       <div class="lv344-acts"><button class="btn primary" id="lvSugGo">${E(U.lv344Go)}</button><button class="btn" id="lvSugKeep">${E(U.lv344Keep)}</button></div></div>`; },
   bind(redraw){ const go = document.getElementById("lvSugGo"), kp = document.getElementById("lvSugKeep"), box = document.getElementById("lvSuggest"); if (!box) return;
     if (go) go.addEventListener("click", () => setMyLevel(+box.dataset.lv));

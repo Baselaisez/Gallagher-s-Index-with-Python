@@ -18773,7 +18773,7 @@ if (!CHROME) {
           localStorage.removeItem('qissa-chq'); setLog([]);
           const st3 = STORIES.find(s => s.level === 3); state.deck = [{ id: 'word:x344', type: 'word', lex: 'x344', ctx: { story: st3.id, sen: 's1' } }];
           for (let i = 0; i < 12; i++) grade(state.deck[0], 'good'); out.rev = LevelEv344.byLevel()[3];
-          out.quizHook = /LevelEv344\.add\("game", cfg\.lvl\(it\)/.test(runQuiz.toString()) && /!cfg\.chq/.test(runQuiz.toString());
+          out.quizHook = /LevelEv344\.add\("game", LevelEv344\.reads380\(cfg, it, area65\)/.test(runQuiz.toString()) && /!cfg\.chq/.test(runQuiz.toString());
           // three days running
           setLog(ans(3, 14, 13)); localStorage.removeItem('qissa-lvlsug'); out.day1 = LevelEv344.suggestion();
           const sg = JSON.parse(localStorage.getItem('qissa-lvlsug')); sg.days[dayShift344(T0, -1)] = 3; sg.days[dayShift344(T0, -2)] = 2; localStorage.setItem('qissa-lvlsug', JSON.stringify(sg)); out.brk = LevelEv344.suggestion();
@@ -28083,6 +28083,14 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       const c = coachPlan({}); o.forty = [EloModel.weakest() === 'balagha', hubRecoPick().weak === 'balagha', c.area === 'balagha', c.act === 'game' && c.area !== hubRecoPick().weak && !fadingWords(3).length]; openStats(); o.one = [document.querySelectorAll('.em-new380').length, document.querySelector('.em-row[data-area="balagha"] .em-n').textContent];
       state.elo.balagha = 1000; let hit = ''; const W = startWajh; startWajh = () => { hit = 'wajh'; }; try { openStats(); document.getElementById('eloMapGo').click(); } finally { startWajh = W; } o.same = [hubRecoPick().gid, hubRecoPick().why, hit]; return o; });
     same380(r, { none: [null, 'new'], hub: [true, false], map: [5, 0, false, true, true], forty: [false, false, false, false], one: [1, '–'], same: ['gWajh', 'weak', 'wajh'] }, 'not tried yet');
+  });
+  await check('v380-ID — the reading level rests on answers about a sentence: a rhyme, a form or a note\'s mistake is not counted, a question harder than its text neither, the meaning of a whole sentence counts at the text\'s level; the suggestion goes one step at a time, says which answers it rests on, and never down because easier texts went well', async () => {
+    const r = await ID380(() => { const o = {}, L = LevelEv344, T0 = todayKey(), sen = l => STORIES.find(s => s.level === l && storyParsed148(s)).chapters[0].sentences[0]; state.uiLang = 'en';
+      o.counts = [[{ lvl: () => 6 }, { sen: sen(5) }, 'balagha'], [{ lvl: () => 4 }, { lex: 'x' }, 'sarf'], [{ lvl: () => 2 }, { k: 'spot', it: { st: { level: 2 } } }, 'nahw'], [{ lvl: () => 4 }, { sen: sen(2) }, 'nahw'], [{ lvl: () => 3 }, { sen: sen(4) }, 'vocab'], [{ lvl: () => 5, reads: () => true }, { sen: sen(2) }, 'nahw']].map(([c, i, a]) => L.reads380(c, i, a));
+      localStorage.setItem('qissa-lvlev', '[]'); let cap = null; const R = runQuiz; runQuiz = c => { cap = c; }; state.myLevel = 2; try { startSpot(); } finally { runQuiz = R; } runQuiz(cap); sheetInner.querySelector('.opts [data-o]').click(); o.spot = L.log().length;
+      const ans = (lv, n, c) => Array.from({ length: n }, (_, i) => ({ d: T0, lv, ok: i < c ? 1 : 0, k: 'game' })), say = (my, log, at) => { state.myLevel = my; localStorage.setItem('qissa-lvlev', JSON.stringify(log)); localStorage.removeItem('qissa-chq'); localStorage.setItem('qissa-lvlsug', JSON.stringify({ days: { [dayShift344(T0, -1)]: at, [dayShift344(T0, -2)]: at } })); const s = L.suggestion(); return s && [s.lv, s.from || 0]; };
+      o.up = say(2, ans(6, 14, 14), 6); o.line = [L.html().includes(ui().lv380Step.replace('{l}', 3)), L.evidenceLine(L.suggestion()).includes('6')]; o.next = say(2, ans(3, 14, 13), 3); o.easy = say(4, ans(1, 30, 30), 1); o.down = say(4, ans(1, 30, 30).concat(ans(4, 14, 5)), 1); return o; });
+    same380(r, { counts: [0, 0, 0, 0, 3, 2], spot: 0, up: [3, 6], line: [true, true], next: [3, 0], easy: null, down: [3, 1] }, 'the reading level');
   });
   // <<< v380-ID
   await check('no JS errors on page', async () => {
