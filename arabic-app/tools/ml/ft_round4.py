@@ -283,7 +283,7 @@ def cmd_fit(A):
     def one(k):
         g = {}; *x, y = batch(k); g["shape"] = {"windows": int(x[0].shape[0]), "pieces": int(x[0].shape[1]), "words": int(x[2].shape[1]), "letters": int(x[4].shape[2])}
         t = F.build_model(A.base, 0, tasks, torch).to(dev).train(); step(t, lambda: ce(t(*x), y)); g["teacher_step"] = top()
-        with torch.no_grad(), torch.autocast(device_type=dev.type, enabled=amp): t.eval(); t(*batch(2 * k)[:-1])
+        with torch.no_grad(), torch.autocast(device_type=dev.type, enabled=amp): t.eval(); t.zero_grad(set_to_none=True); t(*batch(2 * k)[:-1])
         g["double_batch_read"] = top(); arch = FD.arch_of(types.SimpleNamespace(student="s6")); s_ = F.build_model(A.base, 0, tasks, torch, arch).to(dev).train(); FD.init_from_teacher(s_, t, arch, torch)
         def kd():
             with torch.no_grad(): to, th = t(*x, hidden=True)
