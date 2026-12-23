@@ -268,13 +268,12 @@ def sizes(rng=None):
     big.sort(reverse=True)
     what = "commits of %s" % rng if rng else "commits not yet pushed"
     print("%d %s: the largest file in them has %s bytes, %s below GitHub's limit" % (n, what, format(big[0][0], ","), mb(HARD - big[0][0])) if big else "%d %s, no file in them" % (n, what))
-    for size_, o in [x for x in big if x[0] > WARN][:12]:
-        c = git("log", "--format=%h %s", "--find-object=" + o, "--reverse", *args).decode().split("\n")[0]
-        c = "«%s»" % c[:90] if c else "?"
-        if size_ > HARD:
-            bad.append("%s has %s bytes in commit %s - GitHub refuses the whole push. For a branch that waits: python3 tools/slim_branch.py BRANCH" % (objs[o.encode()], format(size_, ","), c))
-        else:
-            print("   warning: %s has %s bytes in commit %s" % (objs[o.encode()], format(size_, ","), c))
+    where = lambda o: (git("log", "--format=%h %s", "--find-object=" + o, "--reverse", *args).decode().split("\n")[0] or "?")[:90]
+    for size_, o in [x for x in big if x[0] > HARD][:12]:
+        bad.append("%s has %s bytes in commit «%s» - GitHub refuses the whole push. For a branch that waits: python3 tools/slim_branch.py BRANCH" % (objs[o.encode()], format(size_, ","), where(o)))
+    near = [x for x in big if WARN < x[0] <= HARD]
+    if near:
+        print("   warning: %d of their files have more than %s, the largest: %s in commit «%s»" % (len(near), mb(WARN), objs[near[0][1].encode()], where(near[0][1])))
     for x in bad:
         print("TOO LARGE: " + x)
     return 1 if bad else 0

@@ -71,10 +71,19 @@ jobs:
       # Catches a contributor who edited content but forgot to run build_prototype.py:
       # both the embedded reader data block and the generated catalog index must match
       # what the packages produce.
-      - name: Verify reader.html and catalog.json are up to date
+      # (v380-SIZE) git stores the page without its data; content/page_data.lock.json names them, one line per story, so the
+      # diff shows the story that moved.
+      - name: Verify reader.html, catalog.json and page_data.lock.json are up to date
         run: |
           cd arabic-app
-          git diff --exit-code prototype/reader.html content/catalog.json
+          git diff --exit-code prototype/reader.html content/catalog.json content/page_data.lock.json
+        if: always()
+
+      # (v380-SIZE) GitHub refuses a push with a file above 104,857,600 bytes in any of its commits: no stored file above 50 MB
+      - name: The size of what git stores
+        run: |
+          cd arabic-app
+          python tools/page_data.py sizes
         if: always()
 
       - name: Install npm dependencies

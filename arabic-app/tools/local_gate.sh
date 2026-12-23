@@ -21,9 +21,11 @@ echo "== Python unit tests (qissa_core)"
 python3 -m unittest discover -s qissa_core/tests -t .
 echo "== the model tools' unit tests (tools/ml/tests: no torch; the web tokenizer against Python's)"
 python3 -m unittest discover -s tools/ml/tests
-echo "== build_prototype + no drift in reader.html / catalog.json"
+echo "== build_prototype + no drift in reader.html / catalog.json / page_data.lock.json (v380-SIZE: the lock names the story that moved)"
 python3 tools/build_prototype.py
-git diff --exit-code prototype/reader.html content/catalog.json
+git diff --exit-code prototype/reader.html content/catalog.json content/page_data.lock.json
+echo "== the size of what git stores (v380-SIZE: GitHub refuses a push with a file above 104,857,600 bytes in any of its commits)"
+python3 tools/page_data.py sizes
 if [ "${1:-}" = "--quick" ]; then echo "== quick gate OK (smoke suite not run)"; exit 0; fi
 echo "== smoke suite (whole: four shards in parallel, then the speed pass alone — tools/smoke_shards.py)"
 python3 tools/smoke_shards.py

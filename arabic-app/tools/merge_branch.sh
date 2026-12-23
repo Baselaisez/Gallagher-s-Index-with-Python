@@ -1,15 +1,18 @@
 #!/usr/bin/env bash
 # merge_branch.sh BRANCH [--theirs] [--no-rebuild] [--no-commit] — merge an agent's branch into the current branch, the Qissa way.
 # (v372-OPS) the merge steps every orchestrator repeated by hand (a copy lived in a scratch folder and was lost with it):
-#   1. git merge --no-ff --no-commit BRANCH
+#   1. git merge --no-ff --no-commit BRANCH, with merge.renormalize for this one merge (v380-SIZE): git stores prototype/reader.html without
+#      its data, and a branch from before v380 still holds the whole page; so both sides and the base are compared in the stored form.
+#      A branch with a file above GitHub's limit in one of its commits is refused: python3 tools/slim_branch.py BRANCH, then again.
 #   2. conflicts resolved by kind:
 #        CLAUDE.md, *.md under research/, *.jsonl   APPEND-APPEND: both sides kept (ours first, then theirs — `git merge-file --union`);
 #                                                   a conflict marker left behind fails the merge
 #        GENERATED files                            taken from ONE side (ours; --theirs takes the branch's), then REBUILT:
-#                                                   prototype/reader.html, content/catalog.json, content/models/*,
+#                                                   content/page_data.lock.json, content/catalog.json, content/models/*,
 #                                                   content/rules/masdar_tendencies.json,
 #                                                   content/user-uploads/deeds-are-by-intentions/reader.html
-#        anything else                              left in conflict: the script stops, names the files, the merge stays open
+#        anything else                              (prototype/reader.html too: what git stores of it is hand-written code, v380-SIZE)
+#                                                   left in conflict: the script stops, names the files, the merge stays open
 #                                                   (resolve, `git add`, then run it again with --continue, or `git merge --abort`)
 #   3. rebuild: python3 tools/build_prototype.py (+ the hadith reader, as tools/release.py does) — a generated file is never
 #      hand-merged, it is regenerated from the merged sources
@@ -23,8 +26,8 @@ PRE=${APP#"$TOP"/}   # arabic-app
 BR=""; SIDE=ours; REBUILD=1; COMMIT=1; CONT=0
 for a in "$@"; do case "$a" in
   --theirs) SIDE=theirs;; --ours) SIDE=ours;; --no-rebuild) REBUILD=0;; --no-commit) COMMIT=0;; --continue) CONT=1;;
-  -h|--help) sed -n 2,22p "$0"; exit 0;; -*) echo "unknown option $a"; exit 2;; *) BR="$a";; esac; done
-GEN_RE="^$PRE/(prototype/reader\.html|content/catalog\.json|content/models/[^/]+|content/rules/masdar_tendencies\.json|content/user-uploads/deeds-are-by-intentions/reader\.html)$"
+  -h|--help) sed -n 2,26p "$0"; exit 0;; -*) echo "unknown option $a"; exit 2;; *) BR="$a";; esac; done
+GEN_RE="^$PRE/(content/page_data\.lock\.json|content/catalog\.json|content/models/[^/]+|content/rules/masdar_tendencies\.json|content/user-uploads/deeds-are-by-intentions/reader\.html)$"
 UNION_RE="(^|/)CLAUDE\.md$|^$PRE/research/.*\.md$|\.jsonl$"
 MODEL_RE="^$PRE/(content/models/|content/rules/masdar_tendencies\.json|content/samples/|content/user-uploads/|content/rules/|qissa_core/ml_engine/|tools/ml/|tools/gen_irab_model\.js)"
 
@@ -33,7 +36,11 @@ if [ "$CONT" = 0 ]; then
   git rev-parse --verify -q "$BR^{commit}" >/dev/null || { echo "no such branch or revision: $BR"; exit 2; }
   [ -z "$(git status --porcelain --untracked-files=no)" ] || { echo "the working tree has uncommitted changes — commit or stash them first"; exit 2; }
   BASE=$(git merge-base HEAD "$BR"); echo "== merging $BR ($(git rev-parse --short "$BR")) into $(git rev-parse --abbrev-ref HEAD) ($(git rev-parse --short HEAD)); base $(git rev-parse --short "$BASE")"
-  git merge --no-ff --no-commit "$BR" >/dev/null 2>&1 || true
+  git merge-base --is-ancestor "$BR" HEAD && { echo "nothing to merge: $BR is in HEAD already"; exit 0; }
+  ( cd "$APP" && python3 tools/page_data.py setup >/dev/null )
+  if ! out=$(cd "$APP" && python3 tools/page_data.py sizes --range "HEAD..$BR"); then echo "$out"; echo "== $BR cannot be pushed as it is. Run: python3 tools/slim_branch.py $BR   and merge it then"; exit 2; fi
+  out=$(git -c merge.renormalize=true merge --no-ff --no-commit "$BR" 2>&1) || true
+  git rev-parse -q --verify MERGE_HEAD >/dev/null || { echo "== git did not start the merge:"; echo "$out"; exit 1; }
 else
   git rev-parse -q --verify MERGE_HEAD >/dev/null || { echo "--continue: no merge in progress"; exit 2; }
   BR=$(git rev-parse MERGE_HEAD); BASE=$(git merge-base HEAD MERGE_HEAD)
@@ -70,12 +77,12 @@ fi
 
 if [ "$REBUILD" = 1 ]; then
   echo "== rebuilding the generated files from the merged sources"
-  ( cd "$APP" && python3 tools/build_prototype.py >/dev/null && echo "   prototype/reader.html + content/catalog.json rebuilt"
+  ( cd "$APP" && python3 tools/build_prototype.py >/dev/null && echo "   prototype/reader.html + its lock + content/catalog.json rebuilt"
     H=content/user-uploads/deeds-are-by-intentions
     if git ls-files --error-unmatch "$H/reader.html" >/dev/null 2>&1; then
       cp prototype/reader.html "$H/reader.html"
       python3 tools/build_prototype.py --package "$H" --html "$H/reader.html" >/dev/null && echo "   $H/reader.html rebuilt"; fi )
-  git add -- "$PRE/prototype/reader.html" "$PRE/content/catalog.json" "$PRE/content/user-uploads/deeds-are-by-intentions/reader.html" 2>/dev/null || true
+  git add -- "$PRE/prototype/reader.html" "$PRE/content/page_data.lock.json" "$PRE/content/catalog.json" "$PRE/content/user-uploads/deeds-are-by-intentions/reader.html" 2>/dev/null || true
 fi
 
 if { git diff --name-only "$BASE" HEAD; git diff --name-only "$BASE" "$BR"; } | grep -qE "$MODEL_RE"; then
