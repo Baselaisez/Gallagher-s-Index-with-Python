@@ -665,3 +665,6 @@ Shamela pages, one request at a time. The survey behind the choice is `research/
   `kitab-al-zakat-src.txt`, `kitab-al-sawm-al-udhr-src.txt` — al-Qudūrī, the same print, pp. 11, 15–16, 23–24, 26–27, 51 and 56, 63–64; each file names its misprints
   and the pages of al-Jawhara (vol. 1) they were corrected on.
 - `fiqh-la-arju-al-janna-src.txt` — Ibn Nujaym (d. 970), «الأشباه والنظائر», DKI 1419/1999 (Shamela book 1666), printed p. 366.
+- stage two (2026-12-23), the beginners' retellings `kalila-01…10` and `sahl-*` carry NO source text here: their words are ours, and each package's
+  note names the book and page it retells (26537 «كليلة ودمنة», 6938 «الأذكياء», 11068 «أخبار الحمقى», 12929 «مجمع الأمثال») and says what was changed.
+  The few phrases kept from the book are listed under `kept` in `research/retellings377.json`; the plan is `research/beginner-shelf-plan-2026-12-23.md`.
