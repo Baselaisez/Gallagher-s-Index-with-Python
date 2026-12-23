@@ -256,6 +256,46 @@ def cmd_audit(A):
     if bad: sys.exit("DENETİM DURDURDU: eğitim başlamadı. Yukarıdaki satırları bize gönderin.")
 
 
+def cmd_fit(A):
+    """the LARGEST batch first: one whole step (forward, back, optimizer) of the teacher and of the distillation on the widest windows of the data, and the evaluation's double batch. The first
+    size that stays below the limit is written down, once: a session that goes on later takes the same size, or its checkpoint would count other batches"""
+    out = pathlib.Path(A.out)
+    if out.exists(): print("parti boyu daha önce seçilmiş:", out.read_text(encoding="utf-8")); return
+    import gc, resource, types, torch, ft_train as F, ft_distill as FD
+    from transformers import BertTokenizer
+    dev = torch.device("cuda" if torch.cuda.is_available() else "cpu"); amp = dev.type == "cuda"; P = F.Pieces(BertTokenizer.from_pretrained(A.base, do_lower_case=False), 128); tasks = ["end", "role", "case", "diac"]
+    S = F.make_samples(F.read_rows(os.path.join(A.work, "train.jsonl"), None), P, tasks, train=True)
+    TR = [{"id": r["id"], "source": "transfer", "split": "train", "words": r["words"]} for _, r in zip(range(A.transfer), R3.rows_of(A.bare))]; S += F.make_samples(TR, P, tasks, train=False)
+    n = min(len(S), 2 * max(A.sizes)); wide = lambda key: sorted(range(len(S)), key=lambda i: -key(S[i]))[:n]
+    A1, A2, A3 = wide(lambda x: len(x["ids"])), wide(lambda x: len(x["first"])), wide(lambda x: max((len(c) for c in x["chars"]), default=0))      # most pieces, most words, longest word: together they pad a batch to the widest there can be
+    def batch(k): L = list(dict.fromkeys(A2[:max(1, k // 4)] + A3[:1] + A1))[:k]; return [t.to(dev) if torch.is_tensor(t) else {h: v.to(dev) for h, v in t.items()} for t in F.collate([S[i] for i in L], 0, torch, tasks)]
+    top = lambda: torch.cuda.max_memory_reserved() / 2 ** 30 if amp else resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2 ** 20
+    def step(model, loss_of):
+        opt = torch.optim.AdamW(model.parameters(), lr=1e-9); sc = torch.amp.GradScaler(enabled=amp)
+        for _ in range(2):                              # the second step holds the optimizer's own state as well
+            with torch.autocast(device_type=dev.type, enabled=amp): loss = loss_of()
+            opt.zero_grad(set_to_none=True); sc.scale(loss).backward(); sc.step(opt); sc.update()
+    def ce(logits, y): return sum(torch.nn.functional.cross_entropy(l.float().reshape(-1, l.shape[-1]), y[h].reshape(-1), ignore_index=-100, reduction="sum") for h, l in zip(tasks, logits)) / 1000
+    def one(k):
+        g = {}; *x, y = batch(k); g["shape"] = {"windows": int(x[0].shape[0]), "pieces": int(x[0].shape[1]), "words": int(x[2].shape[1]), "letters": int(x[4].shape[2])}
+        t = F.build_model(A.base, 0, tasks, torch).to(dev).train(); step(t, lambda: ce(t(*x), y)); g["teacher_step"] = top()
+        with torch.no_grad(), torch.autocast(device_type=dev.type, enabled=amp): t.eval(); t(*batch(2 * k)[:-1])
+        g["double_batch_read"] = top(); arch = FD.arch_of(types.SimpleNamespace(student="s6")); s_ = F.build_model(A.base, 0, tasks, torch, arch).to(dev).train(); FD.init_from_teacher(s_, t, arch, torch)
+        def kd():
+            with torch.no_grad(): to, th = t(*x, hidden=True)
+            so, sh = s_(*x, hidden=True); return ce(so, y) + sum((a.float() - b.float()).pow(2).mean() for a, b in zip(so, to)) + sum((sh[i + 1].float() - th[j + 1].float()).pow(2).mean() for i, j in enumerate(arch["keep"]))
+        step(s_, kd); g["distill_step"] = top(); return g
+    for k in sorted(A.sizes, reverse=True):
+        try: g = one(k)
+        except torch.cuda.OutOfMemoryError: g = None
+        gc.collect()
+        if amp: torch.cuda.empty_cache(); torch.cuda.reset_peak_memory_stats()
+        m = max(v for h, v in g.items() if h != "shape") if g else None; print("parti %d: %s" % (k, "sığmadı" if g is None else "en çok %.1f GB %s" % (m, json.dumps({h: round(v, 2) if h != "shape" else v for h, v in g.items()}))), flush=True)
+        if g and (m <= A.limit or not amp):
+            out.write_text(json.dumps({"bs": k, "peak_gb": round(m, 2), "device": str(dev), "parts": {h: v for h, v in g.items()}}), encoding="utf-8"); print("seçilen parti boyu:", k); return
+    sys.exit("PROVA DURDURDU: en küçük parti bile ekran kartı belleğine sığmadı. Yukarıdaki satırları gönderin.")
+
+
 def words_right(rows, pred):
     """per source: words, endings and whole words right (every letter that carries a gold mark)"""
     import ft_train as F
@@ -289,4 +329,6 @@ if __name__ == "__main__":
     s = sub.add_parser("build"); s.add_argument("--round3", required=True); s.add_argument("--pick", required=True); s.add_argument("--out", required=True); s.add_argument("--irab", default="", help="the owner's irab2 TRAIN records alone"); s.add_argument("--verse", default="", help="iarab379_ayni_train.jsonl"); s.add_argument("--eval-rows", nargs="*", default=[]); s.add_argument("--extra-wall", default=""); s.add_argument("--old", default=""); s.add_argument("--transfer", type=int, default=250000); s.add_argument("--tiny", action="store_true")
     s = sub.add_parser("audit"); s.add_argument("--dir", required=True); s.add_argument("--out", default="")
     s = sub.add_parser("report"); s.add_argument("--root", required=True); s.add_argument("--dir", required=True); s.add_argument("--old", default="")
-    A = ap.parse_args(); {"pick": cmd_pick, "build": cmd_build, "audit": cmd_audit, "report": cmd_report}[A.cmd](A)
+    s = sub.add_parser("fit"); s.add_argument("--work", required=True); s.add_argument("--base", required=True); s.add_argument("--bare", required=True); s.add_argument("--out", required=True); s.add_argument("--sizes", type=int, nargs="+", default=[32, 24, 16, 8])
+    s.add_argument("--limit", type=float, default=13.5); s.add_argument("--transfer", type=int, default=250000)
+    A = ap.parse_args(); {"fit": cmd_fit, "pick": cmd_pick, "build": cmd_build, "audit": cmd_audit, "report": cmd_report}[A.cmd](A)
