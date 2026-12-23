@@ -2145,3 +2145,24 @@ Decided: the rest of v373 goes into the next upload, after its gates.
 **Next:** r5's report → merge → v362 timing → release gates, inventory, whole suite with the locked checks → push only if green.
 **The owner:** no message since the last entry; told in Turkish about the speed check, the restart and the failed timing.
 **Waiting on people:** Colab round 3; the vowels of the 60 sentences; the earlier list. Nothing for v373 now.
+
+## 2026-12-23 04:22 UTC — scheduled trace: v362's speed failure was noise; the names rule passed its one run; v373 one check short, still not pushed
+
+**Landed (pushed):** the 02:22 trace entry only (`e6966f24`). The site is still qissa-v485; v373 is NOT pushed.
+
+**Measured since the last entry:**
+- **v362 speed, decided by the rule written before the result** (`<scratchpad>/sp362/out.txt`, under the lock, 04:07–04:16, 11 pairs, 4× CPU, INT's r5 page against v485): open ×1.05, jump ×1.06, 150-chapter open ×1.04, 150-chapter jump ×0.98; v485 against itself ×1.06 / ×1.02 / ×1.00 / ×0.99. No slowdown; the 3-pair reading was noise. The check goes from 3 to 11 pairs; the bar (×1.5) and the budgets stay. It was measured on r5; r6 gets its reading in the whole suite.
+- **v373-INT r6** (r5 plus one more edit), before → merge → r6: retired roles first choice 6,620 → 6,625 → **6,630**, certain 1,331 of 1,333; roles DEV 6,436 → 6,444 → 6,442, certain 1,302 of 1,308; open371 292 → 296 → 292 (the merge's four extra words were the same mask noise and went back); devside vowelling whole word 77.86 → 77.91 → 77.91 %, ending 81.51 → 81.54 → 81.56 % (26 words better, 3 worse); typed DEV whole word 68.61 → 68.58 → 68.58 % (one word lost, «لا تفتروا»). The locked checks (ending 79.60 % at the 79.6 floor; 50 certain at the floor of 51) have NOT been run on it.
+- **v374-ML names test, its ONE run, PASSED** (`<scratchpad>/ml373/g/names_test.txt`; 6,549 words, 1,717 name words): names lost against the live page 46 → 9, 38 words put right for 3 spoiled, certain set identical; right words live 4,773, table L with part 1 5,264, with the names rule **5,299**. Names go in, not wired yet. Limits, as written before the run: 97 % of the candidate chains were dropped as already seen, and the base model's own pre-training text cannot be checked. The guard as a whole had FAILED its bar three times on the calibration rows (v1, v2, v3); this is v2's names part alone on a fresh set.
+
+**FAILED:** r6's smoke subset 84 of 85. v334-S fails: the taggers' fast table score differs from the per-label loop on one probe. INT's re-run (`last5.sh`) is queued.
+
+**Running:**
+- **v373-INT** (/home/user/q-int373, head `510c4b14`, uncommitted, `<scratchpad>/int373/`): the v334-S re-run, then commit and report.
+- **v374-WEB** (/home/user/q-web374, head `cea9691e`, `<scratchpad>/web374/`): slow-network pairs since 04:17:25; they had started before the coordinator's note that INT goes first, so they finish.
+- **v374-ML** (/home/user/q-ml373, head `20e64542`, `<scratchpad>/ml373/`): typed DEV once on the frozen build, queued.
+- **v374-QWD** (/home/user/q-qwd374, head `abc5d819`, `<scratchpad>/qwd374/`): waits for INT's commit to merge; its whole suite is not run.
+
+**Next:** INT's report → merge → release gates, inventory, whole suite with the locked checks → push only if green.
+**The owner:** no message since the last entry; told in Turkish about the speed result and the one failing check.
+**Waiting on people:** Colab round 3; the vowels of the 60 sentences; the earlier list. Nothing for v373 now.
