@@ -31478,7 +31478,10 @@ class LazimEngine {
     return o;
   }
   /* mutaʿaddī: the text seated a direct object after the verb, and at least twice as often as it seated a noun doer there */
-  static transitive(lemma, ex){ const o = this.of(lemma, ex); return o.obj >= 1 && o.obj >= 2 * o.doer; }
+  static transitive(lemma, ex){ const o = this.of(lemma, ex), b = this.both378 ? o.both || 0 : 0; return o.obj >= 1 && o.obj >= 2 * o.doer || o.obj + b >= 2 && o.obj + b >= 2 * (o.doer - b); }
+  /* (v378-FIX) «سَأَلَ الرَّجُلُ الْإِمَامَ»: the object behind the noun doer is as good a witness as one that stands next to the verb. Counted as a doer row it spoke AGAINST the verb: a few new
+     tales with such lines, and سَأَلَ (36 object rows, 21 doer rows, 14 of them with an object) was no longer transitive, «سأل الطالب المعلم» had no object. One such row alone is not enough (اِشْتَمَلَ, فَكَّرَ). false: the older count */
+  static both378 = true;
   /* the verb the text gave an object at least once, and no oftener a noun doer — enough where the doer is already given */
   static takesObject(lemma, ex){ const o = this.of(lemma, ex); return o.obj >= 1 && o.obj >= o.doer; }
   /* (wave 165) where the doer is ALREADY given (carried from the sentence before), the question is only whether the text seats an object with this verb — after it, or after its noun doer (دَخَلَ مُوسَى الْمَدِينَةَ) — at least as often as it leaves the noun doer alone */

@@ -27813,6 +27813,15 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       const on = T.map(x => A(...x)); let off; try { WujuhEngine.old378 = true; off = T.map(x => A(...x)); } finally { WujuhEngine.old378 = false; } return { on, off }; });
     if (r.on.join(' ') !== 'nasb nasb jins jarr jawab' || r.off.join(' ') !== 'jarr jarr jawab jarr jawab') throw new Error(JSON.stringify(r));
   });
+  await check('v378-FIX — «سأل الطالب المعلم» typed bare has its object («الْمُعَلِّمَ»), however many stories write «سَأَلَ الرَّجُلُ الْإِمَامَ» with the object behind the doer: such a line speaks for the verb, not against it; a verb without an object keeps the naʿt («حضر الطالب الجديد»), and so does an adjective behind the doer of any verb («ضرب الرجل الكريم»); the Python ledger answers the same for every verb', async () => {
+    const r = await page.evaluate(() => { const V = t => DabtEngine.vowel(t, 'full').words.map(w => w.out).join(' ').normalize('NFC'), T = ['سأل الطالب المعلم', 'حضر الطالب الجديد', 'ضرب الرجل الكريم', 'جاء الرجل الكريم'], K = [...LazimEngine.ledger().keys()];
+      const on = T.map(V), a = K.map(k => LazimEngine.transitive(k)); let b; try { LazimEngine.both378 = false; b = K.map(k => LazimEngine.transitive(k)); } finally { LazimEngine.both378 = true; }
+      return { on, K, a: a.map(Number).join(''), lost: K.filter((k, i) => b[i] && !a[i]).length, won: K.filter((k, i) => !b[i] && a[i]), few: LazimEngine.transitive('اِشْتَمَلَ') }; });
+    const J = JSON.stringify, N = x => x.normalize('NFC'); if (J(r.on) !== J(['سَأَلَ الطَّالِبُ الْمُعَلِّمَ', 'حَضَرَ الطَّالِبُ الْجَدِيدُ', 'ضَرَبَ الرَّجُلُ الْكَرِيمُ', 'جَاءَ الرَّجُلُ الْكَرِيمُ'].map(N))) throw new Error('the sentences: ' + J(r.on));
+    if (r.lost || r.few || !r.won.includes('سال')) throw new Error('the ledger: ' + J([r.lost, r.few, r.won.length]));
+    const py = require('child_process').execFileSync('python3', ['-c', 'import sys, json; sys.path.insert(0, "tools"); import noun_agree373 as n; from qissa_core.core_grammar.nahw.lazim import TransitivityLedger as T; t = T.from_stories(n.stories()); print("".join(str(int(t.transitive(k))) for k in json.load(sys.stdin)))'], { cwd: path.join(__dirname, '..'), input: J(r.K), encoding: 'utf8', maxBuffer: 1 << 24 }).trim();
+    if (py !== r.a) throw new Error('the twin: ' + [...py].filter((x, i) => x !== r.a[i]).length + ' of ' + r.K.length + ' differ'); console.log('      v378-FIX: ' + r.won.length + ' of ' + r.K.length + ' verbs are witnessed anew · twin 0 differences');
+  });
   // <<< v378-FIX-B
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
