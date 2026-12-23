@@ -14,8 +14,8 @@ Measured on build qissa-v483 (2026-12-21).
 |---|---|---|
 | **Alan adı** | `qissa.app`, `qissa.com.tr`, `okuqissa.com` … — yıllık | Uygulamanın kalıcı adresi; yükleme (Ana ekrana ekle) bu adrese bağlanır. Sonradan değiştirmek, yüklenmiş uygulamaları ve çevrimdışı önbelleği yeni adrese taşımaz — bir kere seçin. |
 | **Barındırma** | HTTPS veren (Let's Encrypt / AutoSSL) ve **SFTP (SSH)** erişimi olan bir paket | Service worker (çevrimdışı çalışma) ve yükleme yalnız HTTPS'te çalışır. SFTP, otomatik yüklemeyi (GitHub'dan tek tık) mümkün kılar; yalnız FTP veren paketlerde FTPS (TLS) gerekir — düz FTP kullanılmaz. |
-| **Disk** | en az **1 GB** (rahat: 5 GB) | Bir sürüm sunucuda 117 dosya, **129 MB** (ham site 98 MB + önceden sıkıştırılmış .br/.gz kopyalar). Geçiş sırasında iki sürüm, «symlink» yönteminde son 3 sürüm durur: ~400 MB. |
-| **Trafik** | sınırsız ya da ayda ≥ 100 GB | Yeni bir okuyucunun ilk ziyareti **~12.7 MB** (Brotli) / **18.4 MB** (gzip) indirir — bir kere; sonra her şey cihazda. Bir güncelleme yalnız değişen dosyaları indirir (kod ~1.7 MB + değişen hikâye dilimleri). 1.000 yeni okuyucu ≈ 13–18 GB. |
+| **Disk** | en az **1 GB** (rahat: 5 GB) | Bir sürüm sunucuda yaklaşık 200 dosya, **24 MB** (v375; Brotli biçimi de konursa 8 MB daha). Bir önceki sürümün özet adlı dosyaları bir sonraki yüklemeye kadar durur; «symlink» yönteminde son 3 sürüm: ~100 MB. |
+| **Trafik** | sınırsız ya da ayda ≥ 100 GB | Yeni bir okuyucunun ilk ziyareti **~11 MB**, sunucu Brotli dosyalarını olduğu gibi veriyorsa **~8 MB** indirir (hesap: sunucunun 22 Aralık günlüğündeki sıkıştırma oranıyla) — bir kere; sonra her şey cihazda. Bir güncelleme yalnız değişen dosyaları indirir. 1.000 yeni okuyucu ≈ 8–11 GB. |
 | **Sunucu türü** | Paylaşımlı (cPanel, Apache) **ya da** VPS (Nginx) | İkisi için de yapılandırma hazır: `.htaccess` (paketin içinde) ve `qissa-web-v<N>.nginx.conf`. Sunucu tarafında program, veritabanı, PHP gerekmez — uygulama tamamen statik. |
 
 ### 2. Alan adını sunucuya yönlendirmek
@@ -63,6 +63,10 @@ SSH anahtarı üretmek (bilgisayarınızda): `ssh-keygen -t ed25519 -f qissa_dep
   service worker, devralmadan önce yeni sayfanın adını verdiği her dosyayı indirir, böylece güncellemeden sonraki ilk çevrimdışı
   açılış da eksiksizdir.
 - Okuyucu güncellemeyi en geç ikinci açılışta görür (ilk açılış önbellekten anında açılır, arka planda yeniyi alır).
+- **Yükleme iki biçimden birini seçer (v375).** Önce sunucuya iki küçük deneme dosyası konur ve bir tarayıcının istediği gibi geri
+  istenir. İkisi de bayt bayt aynı ve doğru başlıkla gelirse Brotli biçimi yüklenir, en küçük şüphede bugünkü düz biçim. Günlükte tek
+  satır bunu söyler: `== FORM: stored …` ya da `== FORM: plain … — <neden>`. Yapmanız gereken bir şey yok.
+- Bir önceki sürümün özet adlı dosyaları bir yükleme boyunca durur: o sırada açık duran bir sayfa, hâlâ kendi dosyalarını bulur.
 
 ### 6. Yayına açmadan önce kontrol listesi
 - [ ] `python3 tools/release.py` yeşil, damga artırıldı, commit edildi.
@@ -91,8 +95,8 @@ SSH anahtarı üretmek (bilgisayarınızda): `ssh-keygen -t ed25519 -f qissa_dep
 |---|---|---|
 | **Domain** | yearly | The app's permanent address; installs and the offline cache belong to it — moving later does not carry them. Choose once. |
 | **Hosting** | HTTPS (Let's Encrypt / AutoSSL) and **SFTP (SSH)** | The service worker (offline) and the install work on HTTPS only. SFTP lets GitHub upload with one click; an FTP-only plan needs FTPS (TLS) — plain FTP is refused. |
-| **Disk** | ≥ **1 GB** (comfortable: 5 GB) | One build on the server: 117 files, **129 MB** (the site 98 MB + precompressed .br/.gz). Two builds during a switch; the «symlink» method keeps 3: ~400 MB. |
-| **Bandwidth** | unmetered or ≥ 100 GB/month | A new reader's first visit downloads **~12.7 MB** (Brotli) / **18.4 MB** (gzip), once; then everything is on the device. An update downloads only what changed (the code ~1.7 MB + changed story slices). 1,000 new readers ≈ 13–18 GB. |
+| **Disk** | ≥ **1 GB** (comfortable: 5 GB) | One build on the server: about 200 files, **24 MB** (v375; 8 MB more with the Brotli form). The previous build's hashed files stay until the next upload; the «symlink» method keeps 3 builds: ~100 MB. |
+| **Bandwidth** | unmetered or ≥ 100 GB/month | A new reader's first visit downloads **~11 MB**, or **~8 MB** where the host hands the stored Brotli files over untouched (computed with the ratio in the host's log of 22 Dec), once; then everything is on the device. An update downloads only what changed. 1,000 new readers ≈ 8–11 GB. |
 | **Server kind** | shared (cPanel, Apache) **or** a VPS (Nginx) | Both are configured: `.htaccess` (inside the bundle) and `qissa-web-v<N>.nginx.conf`. No PHP, database or server program — the app is static. |
 
 ### 2. Pointing the domain
@@ -131,6 +135,11 @@ another build's code, and the new worker stores every file the new page names be
 after an update is whole. A reader sees the new build on the second launch at the latest (the first opens from the cache at once
 and fetches the new one behind it).
 
+**The upload picks one of two forms (v375).** It first puts two small probe files on the host and asks for them back the way a browser
+does. If both come back byte for byte under the right header, the Brotli form goes up; on any doubt, today's plain form. One line of
+the log says which: `== FORM: stored …` or `== FORM: plain … — <why>`. There is nothing to set. The previous build's hashed files stay for
+one upload, so a page that was open during the switch still finds its own files.
+
 ### 6. The checklist before going public
 - [ ] `tools/release.py` green, stamp bumped, committed; `tools/web_release.py` + `node tools/web_launch_test.js` green.
 - [ ] The domain opens on HTTPS; `http://` goes to `https://`.
@@ -151,9 +160,15 @@ and fetches the new one behind it).
 ### For developers (what the kit does, and the proof)
 - `python3 tools/web_release.py` → `dist/qissa-web-v<N>/` (+ `.zip`, `.nginx.conf`, `.headers.json`). The site is
   `tools/build_site.sh`, which the Pages workflow also calls — one definition. Added for an own host: `.htaccess`, `.br`/`.gz` copies.
+- **Two forms (v375).** PLAIN: `app-<hash>.js` and `data/d1-<hash>.js` as text (the host compresses them), the stories and tables as
+  `data/*-<hash>.bin` (columns, gzip inside, `application/octet-stream`; tools/pack_bodies.js). STORED (`qissa-web-v<N>.b/`,
+  tools/stored_br.js): the same files at Brotli 11 under names of their own, `*.b.js` / `*.b.bin`, sent with one `Content-Encoding: br`. The
+  plain files are always there; the page, the worker and the entrance page take them when a stored one does not arrive or arrives
+  wrong. `tools/deploy_upload.sh` probes, chooses, checks the live page afterwards and puts the plain page back if the check
+  fails; `tools/deploy_test.sh` proves it on a local SFTP server and Apache 2.4.58, with six kinds of host.
 - **Headers:** MIME (incl. `.webmanifest`, `.wasm`, `.onnx`, `.json`, fonts, `.m4a`); precompressed Brotli → gzip → on-the-fly
   (mod_brotli / mod_deflate; Nginx `brotli_static`/`gzip_static`); `Cache-Control`: `public, max-age=31536000, immutable` for
-  `app-<hash>.js` and `data/*-<hash>.js`, `no-cache` for `sw.js`, every `.html` (the entrance page, the reader, privacy) and the
+  `app-<hash>.js` and `data/*-<hash>.js|.bin`, `no-cache` for `sw.js`, every `.html` (the entrance page, the reader, privacy) and the
   manifest, a week for icons and narration, an hour otherwise; HTTPS redirect (localhost exempt) + HSTS; `Options -Indexes`;
   dot-files denied; the worker's scope is its own folder (no `Service-Worker-Allowed`).
 - **CSP:** `default-src 'self'; script-src 'self' 'sha256-…'` (the build's five inline scripts by hash — no `unsafe-inline`, no
