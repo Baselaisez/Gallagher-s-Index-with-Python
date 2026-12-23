@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""(v377-ML) the Tashkeela wall by WORK, not by wording. v373-CORP's wall compared titles as strings (shamela373.tk_wall), so a Tashkeela
+"""(v377-ML) A REPORT, NO LONGER A WALL (the owner, 2026-12-23: «We can use yhe same books with Tashkeela … We can use however we want.»): which books of the
+Shamela dump are works that Tashkeela also holds. They may be read from the dump; Tashkeela's own files stay out. The 12 works that supply the dev and locked
+sets (corpus_split.json) stay out of training whole, for the measurement's sake (research/data-licences-2026-12.md, last section).
+Written as the Tashkeela wall by WORK, not by wording. v373-CORP's wall compared titles as strings (shamela373.tk_wall), so a Tashkeela
 book under another wording walked through («شرح مختصر خليل للخرشي» / «شرح الخرشي على مختصر خليل»). Here each of the 97 titles
 of corpus_split.json is a work: its author's year of death (Hijri) and the words that name it. A Shamela book is that work when its card
 gives the same year or the author's name, AND its folded title holds the naming words.

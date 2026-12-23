@@ -1,5 +1,7 @@
 # Vowelled Arabic and iʿrāb data: what a commercial, all-rights-reserved app may train on (v373-CORP, 2026-12-22)
 
+**The owner ruled on 2026-12-23 that the Shamela dump's vowels may be trained on and shipped, every edition class: see the last section. What stands before it is the state before that ruling.**
+
 The owner's question: vowelled training data as good as Tashkeela or better, that a commercial, all-rights-reserved app may be trained on.
 Tashkeela (GPL-2.0) and the Quranic Arabic Corpus (GPL) are out. **A licence tag on the Hub is not the licence of the data**: each row
 below was checked against the card, the paper or the data itself where this session could reach them. Share-alike (SA) and
@@ -165,3 +167,26 @@ other works by the same author (e.g. 1539, 3253, 4905), which only errs on the s
   (Qurʾān, ḥadīth), from the base CAMeLBERT-CA (Apache-2.0); so its own log says (`args.json`, sources «ship»).
   Its choice file (step, seed) did hold 2,750 rows of `devside_vowel.jsonl`, part of them Tashkeela's; the choice is the same without them.
 - **When L is built again for another cause, these three books are left out.**
+
+## THE OWNER'S TWO RULINGS OF 2026-12-23 (they stand above everything this file says before)
+
+His words, as the coordinator passed them on:
+1. 16:35 UTC: «We can use yhe same books with Tashkeela. Arabic lexicon-corpus does not belong to them. We can use however we want.»
+2. 16:48 UTC, asked in writing whether the vowels of new editions may go into the model that ships: «Yes, use the new editions' harakat too, keep developing engines oops better for model».
+
+**Open now, for training and for shipping:** the text of classical works read by us from the Shamela dump, letters and vowels, of every edition class (a, b, c, unknown); the 97 works that Tashkeela also holds
+among them, with 86, 1446 and 5783 back in; al-Tibyān of al-ʿUkbarī too.
+
+**Still out:** Tashkeela's own files and everything made from them (rows, tables, models, our old parts trained on them), not even to mend a line; every other GPL source; the locked sets, the exam, the owner's
+TEST records; every evaluation row, by its six-word runs; «صور من حياة الصحابة» (a modern author's own work, not an edition of a classical text). The tables above are unchanged for all other sources.
+
+**How it is kept.**
+- Each row carries its proof of source: the Shamela book id and the page (`id` = book:page.piece), its edition class, and the pinned revision of the dump. If a ruling is ever taken back, class by class or book by
+  book, the rows can be found and left out.
+- `tools/ml/tk_works.py` is a report now, no longer a wall. `shamela373.py index --works` reads those works from the dump.
+- **The 12 works that supply our measuring sets stay out of training whole** (6 of the dev side, 6 of the locked side; corpus_split.json), not only their matching sentences: a model taught on the rest of a book is
+  flattered by a test from that book. This is a rule of measurement, not of licence.
+- The madrasa books and the owner's gold stay the main source and win every conflict; the dump gives breadth. A mark that is not printed is no label.
+
+**What the rulings do not settle, for the record.** Whether an editor's vowelling carries a right of its own is a question of law that nobody has answered here; the dump's card asks to respect the editors' and
+publishers' rights. The owner has decided to use them. The vowels in the dump and those in Tashkeela may go back to the same typed copies; that was not examined, and Tashkeela's files were not opened for it.
