@@ -73,4 +73,19 @@ class Notes(unittest.TestCase):
             out = json.loads(subprocess.run(["node", f.name], capture_output=True, text=True, check=True).stdout)
         self.assertEqual(out, [o for _, _, o in L])
 
+class Rules(unittest.TestCase):
+    """content/rules/fed379_rules.json: every rule and every example stands at its line and page; the vowels of an example are the book's where it prints them."""
+    def test_the_examples_stand_in_the_book(self):
+        import re, notes379 as N
+        D = json.loads((ROOT / "content/rules/fed379_rules.json").read_text(encoding="utf-8")); T = {}
+        fold = lambda t: re.sub("[أإآٱ]", "ا", re.sub(r"[^\u0621-\u064a\u0671 ]", "", re.sub("[\u064b-\u0652\u0670\u0640]", "", t))).replace("ى", "ي")
+        at = lambda src: (T.setdefault(src.rsplit(":", 1)[0], (ROOT / src.rsplit(":", 1)[0]).read_text(encoding="utf-8").split("\n")), int(src.rsplit(":", 1)[1].split("-")[0]) - 1)
+        G = {p.stem for p in (ROOT / "content/grammar").glob("*.json")}; n = 0; self.assertEqual(len({r["id"] for r in D["rules"]}), len(D["rules"]))
+        for r in D["rules"]:
+            self.assertTrue(set(r["notes"]) <= G, r["id"])
+            for e in r["examples"]:
+                L, k = at(e["source"]); line = " ".join(fold(L[k]).split()); self.assertIn(re.sub("^و(?=استوي)", "", fold(e["s"])), line, r["id"]); self.assertEqual(N.printed(L, k, e["source"]), e["page"], e["s"]); n += 1
+                for w in e["words"]: self.assertEqual(e["s"].split()[w["i"]], w["w"])
+        self.assertGreater(n, 90)
+
 if __name__ == "__main__": unittest.main()
