@@ -114,7 +114,8 @@
      "path": "research/sources/awdah-al-masalik-src.txt",
      "headings": "bracket",
      "strict_terms": true,
-     "chapter_terms": true
+     "chapter_terms": true,
+     "strict_rules": true
     }
    ]
   },
@@ -129,7 +130,8 @@
      ],
      "headings": "bracket",
      "strict_terms": true,
-     "chapter_terms": true
+     "chapter_terms": true,
+     "strict_rules": true
     }
    ]
   },
@@ -144,7 +146,8 @@
      ],
      "headings": "inline",
      "strict_terms": true,
-     "chapter_terms": true
+     "chapter_terms": true,
+     "strict_rules": true
     }
    ]
   },
@@ -155,9 +158,51 @@
     {
      "path": "research/sources/al-ajurrumiyya-src.txt",
      "strict_terms": true,
-     "chapter_terms": true
+     "chapter_terms": true,
+     "strict_rules": true
     }
    ]
+  },
+  "kafiya_shafiya": {
+   "title": "Sharḥ al-Kāfiya al-Shāfiya (Ibn Mālik)",
+   "role": "fed",
+   "files": [
+    {
+     "path": "research/sources/sharh-al-kafiya-al-shafiya-ibn-malik-src.txt",
+     "headings": "table",
+     "skip_sections": [
+      "مقدمة التحقيق",
+      "تقديم",
+      "تعريف بالمؤلف",
+      "تعريف ب الكافية الشافية",
+      "خطبة الكافية الشافية",
+      "الفهارس",
+      "فهرس الأساليب العربية التي أقرها المصنف",
+      "فهرس الحكم والأمثال",
+      "فهرس المراجع التي أشار إليها المؤلف",
+      "فهرس المراجع"
+     ],
+     "strict_terms": true,
+     "chapter_terms": true,
+     "strict_rules": true
+    }
+   ]
+  },
+  "bahraq": {
+   "title": "Fatḥ al-Aqfāl, Sharḥ Lāmiyyat al-Afʿāl (Baḥraq)",
+   "role": "measured",
+   "files": [
+    {
+     "path": "research/sources/lamiyyat-al-afal-bahraq-src.txt",
+     "skip_sections": [
+      "مقدمة المؤلف"
+     ],
+     "strict_terms": true,
+     "chapter_terms": true,
+     "strict_rules": true
+    }
+   ],
+   "ledger": "content/rules/coverage_lamiyya.json"
   }
  }
 }

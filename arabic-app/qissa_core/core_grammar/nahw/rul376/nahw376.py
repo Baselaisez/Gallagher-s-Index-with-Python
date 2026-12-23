@@ -1,0 +1,195 @@
+"""``Nahw376``: offices the finished line left out or named wrongly, each with its line in the books fed in v376; asked after the rules of v374.
+
+The words, the sentence and the manner are :mod:`..nahw374`'s."""
+
+from __future__ import annotations
+
+import re
+from typing import Optional
+
+from ..nahw374 import Nahw374, Qaida, Sentence, Word
+from .harf import t
+
+MAWSUL = "^[وف]?(?:الذي|التي|الذين|اللذين|اللاتي|هذا|هذه|ذلك|تلك|هولاء|اولئك)$"
+ZARF = ("^(?:كل|جميع|نفس|عين|غير|وحد|يوم|ليل|ليله|عام|سنه|شهر|ساعه|حين|وقت|زمان|صباح|مساء|غداه|عشيه|امام|خلف|فوق|تحت|عند|بين|حول|قبل|بعد|وراء|نحو|مثل|سوي|لدن|لدي|ذات|اذ|اول|مره|ابد|غد|بكره|اصيل|ليالي|ايام|سنين"
+        "|سبحان|معاذ|حق|جزاء|خلال|وسط|دون|مع|كلما|ايان|انا?)(?:ه|ها|هم|ك|كم|نا|ا)?$")
+OPEN = "^[وف]?(?:الذي|التي|الذين|من|ما|ان|انما|لكن|بل|اولئك|ف|و)$"
+OFFICE = "مبتدا|خبر|فاعل|مفعول|مضاف اليه|نعت|بدل|حال|تمييز|معطوف|توكيد|ظرف|مستثني|منادي|اسم (?:ان|كان|لا|ليت|لعل)|مجرور|جر ب"
+
+
+def qual(r: Optional[Word]) -> bool:
+    return bool(r) and bool(r.act or r.adj or r.fayl or r.nis or t("^[وف]?(?:ذو|ذا|ذي)$", r.b))
+
+
+def lo(r: Word) -> str:
+    """The word's own part of its line: of a relative, what comes before its clause."""
+    return re.sub("، وجملة.*$", "", r.L)
+
+
+def named(r: Word) -> bool:
+    return t(OFFICE, lo(r))
+
+
+def relative(r: Word) -> bool:
+    return t(MAWSUL, r.b) or t("^(?:ما|من)$", r.b) and "موصول" in r.L
+
+
+def wants(s: Sentence, i: int) -> int:
+    """The verb whose object is still wanted: over its doer in rafʿ and the phrases of jarr, and over nothing else."""
+    for j in range(i - 1, max(-1, i - 8), -1):
+        x = s[j]
+        if x.stop:
+            return -1
+        if x.verb:
+            return j if (x.act and (not x.enc or t("[^يو]\u0652نَا$", x.w)) and not t("ناقص|للمجهول", x.L) and (x.tr or not x.lem)
+                         and not t("^(?:قال|جاء|ذهب|دخل|خرج|كان|صار|ليس|كاد|عاد|رجع|نزل)$", x.lem)) else -1
+        if x.noun:
+            if not (x.fused or x.jarr or x.v == "jarr" or (x.v == "raf" or "مرفوع" in x.L) and "فاعل" in x.L and "مبتدا" not in x.L):
+                return -1
+        elif not x.pron and "حرف جر" not in x.L:
+            return -1
+        if "مفعول به" in x.L:
+            return -1
+    return -1
+
+
+def doer(s: Sentence, i: int) -> int:
+    """The verb before word i that has shown no doer yet: over the phrases of jarr and the words in naṣb, and over nothing else."""
+    r = s[i]
+    if not r or not r.noun or r.guess or r.fused or r.jarr or r.joined or named(r) or not (r.v == "raf" or not r.v and r.enc == "ي" or relative(r)):
+        return -1
+    for j in range(i - 1, max(-1, i - 7), -1):
+        x = s[j]
+        if x.stop:
+            return -1
+        if x.verb:
+            shut = (t("مجهول|ناقص|امر", x.L) or not t("مستتر [^،.]*(?:هو|هي|انت)", x.L) or t("^[وفسل]*[نا]", x.b) and "مضارع" in x.L
+                    or t("^(?:قال|كان|ليس|صار)$", x.lem) and j < i - 1 and not t("^(?:له|لهم|لها|لي|لنا|لك|لكم)$", s[j + 1].b))
+            return -1 if shut else j
+        if not (x.fused or x.jarr or x.v in ("jarr", "nasb")) if x.noun else not x.pron and "حرف جر" not in x.L:
+            return -1
+    return -1
+
+
+class FailZahir(Qaida):
+    id, cite, src = "fail-zahir", "الاسم المرفوع المذكور قبله فعله", "ajurrumiyya:64"
+
+    def at(self, s, i):
+        j = doer(s, i)
+        if j >= 0:
+            return self.say("fail", j)
+        if s[i].verb:
+            for h in range(i + 1, min(len(s), i + 7)):
+                if doer(s, h) == i:
+                    return self.say("verbFail", h)
+                if s[h].verb or s[h].stop:
+                    return None
+        return None
+
+
+class MajrurHarf(Qaida):
+    id, cite, src = "majrur-harf", "المخفوض بالحرف فهو ما يخفض بمن وإلى وعن وعلى وفي ورب والباء والكاف واللام", "ajurrumiyya:192"
+
+    def at(self, s, i):
+        r = s[i]
+        return self.say("majrur") if r.noun and r.fused and t("^[وف]?(?:[بك]ال|لل)", r.b) and not t("زائد|جر|مضاف اليه", r.L) and t("مبتدا|نعت|خبر|مفعول|فاعل|حال", r.L) else None
+
+
+class MubtadaAwwal(Qaida):
+    id, cite, src = "mubtada-awwal", "الاسم المرفوع العاري عن العوامل اللفظية", "ajurrumiyya:76"
+
+    def at(self, s, i):
+        r = s[i]
+        return self.say("mub") if (s.start(i) and s[i + 1] and not r.stop and r.noun and not r.guess and not r.fused and not r.jarr and not named(r) and not r.joined
+                                   and (r.v == "raf" and not t(ZARF, r.b) or t(MAWSUL, r.b) or r.b == "الله" and "مرفوع" in r.L)) else None
+
+
+class KhabarDamir(Qaida):
+    id, cite, src = "khabar-damir", "نحو قولك أنا قائم و«نحن قائمون» وما أشبه ذلك", "ajurrumiyya:83"
+
+    def at(self, s, i):
+        r, p = s[i], s[i - 1]
+        return self.say("khabar", i - 1) if (p and not p.stop and p.noun and t("^[وف]?(?:ل)?(?:انا|نحن|انت|انتم|هو|هي|هم)$", p.b) and not t("خبر|مفعول|توكيد|فصل", re.sub("وخبره.*$", "", p.L))
+                                             and r.noun and not r.guess and not r.fused and not r.jarr and not r.joined and not named(r) and (r.v == "raf" or t(MAWSUL, r.b))) else None
+
+
+class KhabarThani(Qaida):
+    id, cite, src = "khabar-thani", "والأصح جواز تعدد الخبر نحو زيد شاعر كاتب", "awdah:920"
+
+    def at(self, s, i):
+        r, p = s[i], s[i - 1]
+        if not p or p.stop or not r.noun or not p.noun or r.fused or r.jarr or p.jarr or r.enc or p.enc or r.joined or "نعت" not in r.L or "خبر" not in p.L or t("وخبره|مبتدا", p.L) or p.al != r.al \
+                or r.v and p.v and r.v != p.v:
+            return None
+        return self.say("khabarThani", i - 1) if qual(p) and qual(r) and not t("^(?:مبين|عظيم|كبير|كريم|شديد|اليم|واحد)ا?$", r.b) else None
+
+
+class AtfHarf(Qaida):
+    id, cite, src = "atf-harf", "فإن عطفت بها على مرفوع رفعت أو على منصوب نصبت", "ajurrumiyya:107"
+
+    def at(self, s, i):
+        r, p = s[i], s[i - 1]
+        if not p or p.stop or not r.noun or not p.noun or r.fused or not r.joined or r.b.startswith("واحد") or "نعت" not in r.L or "معطوف" in r.L or r.v and p.v and r.v != p.v or p.enc and not r.enc and r.al:
+            return None
+        return self.say("matuf", i - 1)
+
+
+class DamirRaf(Qaida):
+    id, cite, src = "damir-raf", "أنا ونحن وأنت وأنت وأنتما وأنتم وأنتن وهو وهي وهما وهم وهن", "ajurrumiyya:83"
+
+    def at(self, s, i):
+        r = s[i]
+        return self.say("mub") if r.noun and t("^[وف]?(?:انا|نحن|انت|انتما|انتم|انتن|هو|هي|هما|هم|هن)$", r.b) and t("مفعول به[^،]*$", r.L) and not r.stop and s[i + 1] else None
+
+
+class MafulBih(Qaida):
+    id, cite, src = "maful-bih", "وهو الاسم المنصوب الذي يقع به الفعل نحو ضربت زيدا وركبت الفرس", "ajurrumiyya:127"
+
+    def at(self, s, i):
+        r = s[i]
+        if not r.noun or r.guess or r.fused or r.jarr or r.act or r.joined:
+            return None
+        m = t(MAWSUL, r.b)
+        if not m and (r.v != "nasb" and not (r.enc == "ي" and not r.v) or t(ZARF, re.sub("^ال", "", r.b))):
+            return None
+        if qual(r) and not r.al and not r.enc if "حال" in r.L and not m else named(r):
+            return None
+        j = wants(s, i)
+        return None if j < 0 or r.root and r.root == s[j].root and not r.al and not r.enc else self.say("maful", j)
+
+
+class MubtadaMuakhkhar(Qaida):
+    id, cite, src = "mubtada-muakhkhar", "ويجوز تقديم الخبر على المبتدأ", "mufassal:186"
+
+    def at(self, s, i):
+        r, p = s[i], s[i - 1]
+        if not p or p.stop or not r.noun or r.guess or r.fused or r.jarr or r.joined or named(r) or not relative(r) and r.v != "raf":
+            return None
+        j = i - 1
+        if not p.pron and not p.fused:
+            a = s[j - 1] if p.noun else None
+            if not a or a.stop or a.noun or a.verb or "حرف جر" not in a.L:
+                return None
+            j -= 1
+        a = s[j - 1]
+        if a and not a.stop and not s[j].joined and not t(OPEN, a.b) or t("ما|لا|هل", s[j].b) and not s[j].pron:
+            return None
+        return self.say("mubLateJ", *([j] if j == i - 1 else [j, i - 1]))
+
+
+class MubtadaMaqul(Qaida):
+    id, cite, src = "mubtada-maqul", "هما الإسمان المجردان للإسناد نحو قولك زيد منطلق", "mufassal:176"
+
+    def at(self, s, i):
+        r, p = s[i], s[i - 1]
+        if not p or not p.verb or p.enc or r.stop or not s[i + 1] or not r.noun or r.guess or r.fused or named(r) or not t("^[وف]?(?:قل|قالوا|يقولون|قولوا|تقولون|يقولوا|تقولوا|قلت|قلنا|قلتم)$", p.b) \
+                or r.v != "raf" and not t("^(?:هو|هي|هم|الذي|هذا|هذه|ذلك|الله)$", r.b) or r.v and r.v != "raf":
+            return None
+        return self.say("mub")
+
+
+class Nahw376(Nahw374):
+    """v374's rules and after them these: the page's one list."""
+
+    OWN = (FailZahir, MajrurHarf, MubtadaAwwal, KhabarDamir, KhabarThani, AtfHarf, DamirRaf, MafulBih, MubtadaMuakhkhar, MubtadaMaqul)
+    RULES = Nahw374.RULES + OWN
