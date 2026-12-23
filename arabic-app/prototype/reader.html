@@ -16164,14 +16164,14 @@ class MaEngine {
            «عَلَّمَ الْإِنْسَانَ مَا لَمْ يَعْلَمْ», «مَا رَأَى زَيْدٌ» keep their empty seat and are not touched. Switch MaEngine.off379 */
         if (!fired4 && !MaEngine.off379 && !annexed4) {
           const neg = nB === "لم", v = neg ? i + 2 : i + 1, vF = F4(v), RET = /(هُ|هِ|هَا)$/;   /* a singular pronoun may be the one that returns to «مَا» */
-          const ZARF = /^(اليوم|الان|امس|غدا|ليلا|نهارا|صباحا|مساء|ابدا|جدا|عند|بعد|قبل|بين|مع|فوق|تحت|يوم|ليله|حين|وقت|هنا|هناك|قط|معا)/;
+          const ZARF = /^(اليوم|الان|امس|غدا|ليلا|نهارا|صباحا|مساء|ابدا|جدا|عند|بعد|قبل|بين|مع|فوق|تحت|يوم|ليل[هة]|حين|وقت|هنا|هناك|قط|معا|تار[هة]|مر[هة])/;
           const lz = () => { try { const c = RootFinder.fromCorpus(vF), L = c && c.lemma ? LazimEngine.of(String(c.lemma)) : null; return !!L && L.n >= 2 && L.obj === 0; } catch (e) { return false; } };
           const open379 = i === 0 || joined4 || QAWL4.test(pB);
           if ((open379 || neg) && strictV(v) && !RET.test(vF)) {
             let k = v + 1, n = 0; const pp = () => { while (k < W4 && n < 3) { if (FJ4.test(B4(k)) && !RET.test(F4(k))) { k++; n++; } else if (/^(في|من|على|عن|الى)$/.test(B4(k)) && k + 1 < W4 && /[ٍِ]$/.test(E4(k + 1))) { k += 2; n++; } else break; } };
-            pp(); const doer = k < W4 && raf4(k) && !strictV(k) && !RET.test(F4(k)); if (doer) { k++; pp(); }
+            pp(); const doer = k < W4 && raf4(k) && !strictV(k) && !RET.test(F4(k)); if (doer) { k++; pp(); } const back = k < W4 && FJ4.test(B4(k)) && RET.test(F4(k));   /* «وَمَا يَصِحُّ الِاعْتِقَادُ عَلَيْهِ»: the pronoun after the doer may be the returning one */
             const obj = k < W4 && !part4(k) && !strictV(k) && !ZARF.test(B4(k)) && (/(ًا|ةً)$/.test(F4(k)) || (doer && /َ$/.test(F4(k).replace(/(هُمْ|كَ|كُمْ|نَا)$/, "")) && !/^[وف]/.test(B4(k))));
-            const whole = (doer && (obj || (!/[ًا]$/.test(F4(k)) && lz()))) || (!doer && obj && (k + 1 >= W4 || /^[وف]/.test(B4(k + 1))));
+            const whole = !back && ((doer && (obj || (!/[ًا]$/.test(F4(k)) && lz()))) || (!doer && obj && (k + 1 >= W4 || /^[وف]/.test(B4(k + 1)))));
             if (whole && neg && (!governed4 || (doer && lz()))) { top4("zarfiyya", "«لَمْ» follows with a clause already whole — no seat is empty for a pronoun returning to it: the ma of time, a letter, «as long as … not»", "ardından «لَمْ» ve tamamlanmış bir cümle geliyor — kendisine dönecek zamire yer yok: zaman mâsı, harftir, «… medikçe»", true); fired4 = true; }
             else if (whole && open379) { top4("nafiya", "it opens its clause, and the clause after it is whole — doer and object have their words, no seat is empty for a pronoun returning to it: the negation", "cümlesini açıyor ve ardındaki cümle tam — fâil ve mef'ûl yerinde, kendisine dönecek zamire yer yok: nefiy", true); fired4 = true; }
           }
