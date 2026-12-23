@@ -23141,7 +23141,9 @@ TEST row was opened: TEST rows went into a sealed zip and into n-gram walls by m
 - His export.json and pred_dev.int8pc.jsonl measure Colab's CPU, so they are redone on our side.
 - (Corrected, v380.) This line said that round 3's export «records the CPU flags and tries reduce_range»: it did neither; no run with reduce_range has been made on a CPU without VNNI,
   so the saturation above is the likely cause, not a proven one. Since 23 Dec 2026 `ft_export.py` has the variants `int8_rr`, `int8pc_rr`, `int8head_rr`, `int8pchead_rr` (asked for by
-  name) and writes the CPU into export.json. Open: `--variants float32,int8pc,int8pc_rr` on the owner's Colab CPU. The web trial is run on the real file before any 8-bit file ships.
+  name) and writes the CPU into export.json. On our CPU (it HAS VNNI; s4, 120 DEV sentences, 1,508 words with gold) the 7 bits cost little:
+  int8pc → int8pc_rr same first choice as torch: ending 99.75 → 99.75 %, role 99.37 → 98.86 %, case 98.92 → 98.80 %; ending accuracy 94.30 → 94.16 % (torch 94.16 %); same size.
+  That says nothing about a CPU without VNNI. Open: `--variants float32,int8pc,int8pc_rr` on the owner's Colab CPU. The web trial is run on the real file before any 8-bit file ships.
 ## v373-SRC — the next stories from the owner's Shamela links, and the sources the shelf rests on (2026-12-22)
 
 The owner (2026-12-22): «Extracting the sources implying the stories. Finding new stories and texts from given shamel links.» Worktree `q-src373`
