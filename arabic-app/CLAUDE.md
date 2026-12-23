@@ -38,8 +38,8 @@ whole-suite run: not `cat`, not `grep`, not a row count by hand, not a parser ru
 roles» read them, and only inside the whole suite; they print sums. Nothing is fitted, calibrated or debugged on them; a failure there is read through
 the sets that may be read (`roles_dev`, `roles_train`, `roles_retired369`, `roles371_open`, `devside_vowel`, the shelf typed bare).
 **Search by file name, never `grep -r content/eval` (v380).** `.rgignore` and `.gitattributes` (`-diff`) at the repository's root keep the locked sets, the owner's sentences,
-`research/owner-sentences/` and the wall file out of a plain `rg`, `git grep`, `git diff` and `git log -p`: a guard against an accident, no lock (`grep -r`, `rg -g`, `git grep -a` still
-print them). A change of the gold therefore shows as «Binary files differ»: report it by counts from a script.
+`research/owner-sentences/` and the wall file out of a plain `rg`, `git grep`, `git diff` and `git log -p`: a guard against an accident, no lock (`grep -r`, `rg -g`, a search tool's «glob» filter — which is `rg -g` —, a shell pattern like
+`content/eval/*.jsonl`, `git grep -a` still print them). A change of the gold therefore shows as «Binary files differ»: report it by counts from a script.
 **Keep both checks out of every `SMOKE_ONLY` pattern** — a bare «conjugation», «roles» or «v371-» matches one by accident (it happened on 2026-12-10);
 «v371-R roles» refuses to read its file under `SMOKE_ONLY` and fails unread. The 17 sūras of the retired role set are still the Qurʾān part of the
 locked VOWELLING set (`roles_split.json` → `vowel_locked`): their verses are not material for the vowelling engine, a prior or a model.
