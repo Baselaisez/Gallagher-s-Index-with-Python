@@ -31,7 +31,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "tools/ml")]
 import train_bab as T   # noqa: E402
 from qissa_core.core_grammar.sarf.bab import BabLookup, ShelfIndex, attested   # noqa: E402
-from qissa_core.core_grammar.sarf.mujam380 import Mujam, root_of   # noqa: E402
+from qissa_core.core_grammar.sarf.mujam380 import Mujam, compatible, root_of   # noqa: E402
 
 KEY = {str(i + 1): b for i, b in enumerate(T.BABS)}   # the store's bāb number → the model's name
 WAZN = {b: w for w, b in T.WAZN_BAB.items()}
@@ -238,11 +238,12 @@ def fit(path):
 
 # ---- 3: look it up, then guess
 
-def answer(root, shelf):
+def answer(root, shelf, past=None):
     """The bāb of a root by the first rung that has one: «recited» (a paradigm of the shelf), «stated» (an author's words; ``agreed``: two independent
-    voices), «printed» (only his vowels show it), and only then «guess». The dictionaries' rows are given beside the shelf's too: they may differ from it."""
+    voices), «printed» (only his vowels show it), and only then «guess». The dictionaries' rows are given beside the shelf's too: they may differ from it. ``past``: only the verbs of the root that can be this one (عَسَى is not عَسِيَ)."""
     key = root_of(root); rows = []
     for f in lexica().get(key, ()):
+        if past and not compatible(past, f.lemma): continue
         ws = [w for w in f.witnesses if w.how != "inferred"]
         rows.append({"verb": f.lemma, "bab": KEY[f.value], "wazn": WAZN[KEY[f.value]], "agreed": f.confirmed, "how": "stated" if any(w.how == "stated" for w in ws) else "printed",
                      "cite": [w.cite for w in ws]})
@@ -265,21 +266,19 @@ def lookup(roots):
         if e["pos"] == "verb" and tool.form_one(e):
             k = (key, tool.nfc(e["lemma"])); verbs[k] = 1
             a = attested(morph) if morph else None; own[k] |= bool(a and a.form == "I" and a.bab)
-    def count(keys, name):
-        c = collections.Counter(); left = []
-        for key in keys:
-            a = answer(key, shelf)
-            if a["rung"] == "recited": c["recited by the shelf already"] += 1; continue
-            c["guess today"] += 1
-            n = len({r["bab"] for r in a["lexica"]})
-            c["  → " + a["rung"]] += 1
-            if n: c["     of these: two voices agree on one bāb" if n == 1 and any(r["agreed"] for r in a["lexica"]) else "     of these: one bāb, one voice" if n == 1 else "     of these: more than one bāb (both shown)"] += 1
-            else: left.append(key)
-        print(f"{name}: {len(keys)}"); [print("  ", k, v) for k, v in c.items()]; print("   still a guess:", " ".join(left[:40]), "…" if len(left) > 40 else "")
-    vs = [k for k in verbs]
-    print("Form I verbs with a paradigm of their own:", sum(own[k] for k in vs), "of", len(vs))
-    count([k for k, _ in vs], "Form I verbs of the shelf's glossaries (distinct root + lemma)")
-    count(sorted(roots_of_shelf), "all three-letter roots of the shelf's glossaries (a learner may type any)")
+    def count(asked, name):
+        c, left = collections.Counter(), []
+        for key, past in asked:
+            a = answer(key, shelf, past); n = len({r["bab"] for r in a["lexica"]})
+            c[a["rung"]] += 1; c["differ"] += a["differ"]
+            if a["rung"] == "guess": left.append(past or key)
+            elif a["rung"] != "recited": c["one bāb, two voices" if n == 1 and any(r["agreed"] for r in a["lexica"]) else "one bāb, one voice" if n == 1 else "several bābs"] += 1
+        print(f"{name}: {len(asked)}\n   recited by the shelf already {c['recited']} (the dictionaries give another bāb only: {c['differ']})\n   a guess today {len(asked) - c['recited']} → stated {c['stated']}, printed vowels only {c['printed']}, still a guess {c['guess']}")
+        print("   of the moved:", {k: c[k] for k in ("one bāb, two voices", "one bāb, one voice", "several bābs")}, "\n   still a guess:", " ".join(left[:30]), "…" if len(left) > 30 else "")
+    print("Form I verbs with a paradigm of their own:", sum(own[k] for k in verbs), "of", len(verbs))
+    count(list(verbs), "Form I verbs of the shelf's glossaries (distinct root + lemma, the dictionary asked for that verb)")
+    count([(k, None) for k in sorted(roots_of_shelf)], "all three-letter roots of the shelf's glossaries (a learner may type any)")
+    count([(k, None) for k in sorted(lexica().keys() - roots_of_shelf)], "roots of the dictionaries that stand in no glossary of the shelf")
     # the bytes: root → [bāb digits, one witness for each]
     table = {k: ["".join(f.value for f in v), [f"{w.source.code}{w.vol or ''}:{w.page}" for f in v for w in [next(w for w in f.witnesses if w.how != "inferred")]]] for k, v in lexica().items()}
     raw = json.dumps(table, ensure_ascii=False, separators=(",", ":")).encode(); print(f"a table root → bābs with one page each: {len(table)} roots, {len(raw)} bytes, gzip {len(gzip.compress(raw, 9))}")
