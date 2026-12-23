@@ -52,6 +52,11 @@ def fp16_weights(src, dst, onnx, np):
     nodes = list(g.node); del g.node[:]; g.node.extend(casts + nodes); onnx.save(m, dst)
 
 
+def run_max_len(m):
+    """the window the run was trained with (ft_train / ft_distill store it; a run older than that had 128). The page cuts by meta.json's value: it must be this one"""
+    return int(m.get("max_len") or 128)
+
+
 def feeds(s, pad, torch, tasks):
     ids, att, first, last, chars, ctok, _ = F.collate([s], pad, torch, tasks)
     d = {"input_ids": ids.numpy(), "attention_mask": att.numpy(), "first": first.numpy(), "last": last.numpy()}
@@ -109,8 +114,8 @@ def main():
     torch.set_num_threads(A.threads); dev = torch.device("cpu"); variants = [v for v in A.variants.split(",") if v]
     keep = set(A.keep.split(",")) | set(A.pred_dev.split(",")) | ({A.web_variant} if A.web else set())
     if A.web and A.web_variant not in variants: variants.append(A.web_variant)
-    tok = BertTokenizer.from_pretrained(A.base, do_lower_case=False); P = F.Pieces(tok, 128); pad = tok.pad_token_id
     model, m = F.load_run(A.run, A.base, torch, dev); model.eval(); tasks = model.tasks; withc = "diac" in tasks
+    tok = BertTokenizer.from_pretrained(A.base, do_lower_case=False); P = F.Pieces(tok, run_max_len(m)); pad = tok.pad_token_id
 
     class Wrap(torch.nn.Module):
         def __init__(s, t): super().__init__(); s.t = t
@@ -201,9 +206,10 @@ def web_files(A, f, sess, allrows, P, pad, torch, tasks, np, tok, m):
     T = {}
     cf = pathlib.Path(A.run) / "calib.json"
     if cf.exists(): T = json.loads(cf.read_text())["T"]
-    meta = {"tasks": tasks, "labels": {h: F.LABELS[h] for h in tasks}, "chars": "".join(F.CHARS), "maxc": F.MAXC, "maxp": F.MAXP, "max_len": 128,
+    meta = {"tasks": tasks, "labels": {h: F.LABELS[h] for h in tasks}, "chars": "".join(F.CHARS), "maxc": F.MAXC, "maxp": F.MAXP, "max_len": run_max_len(m),
             "cls": tok.cls_token_id, "sep": tok.sep_token_id, "pad": pad, "unk": tok.unk_token_id, "arch": m.get("arch"), "calibration_T": T,
             "model_sha256": hashlib.sha256((d / "model.onnx").read_bytes()).hexdigest(), "model_bytes": (d / "model.onnx").stat().st_size, "variant": A.web_variant}
+    assert meta["max_len"] == P.max + 2, "the vectors were cut by another window than meta.json names"
     (d / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1))
     rows = sorted([r for r in allrows if 4 <= len(r["words"]) <= 40], key=lambda r: hashlib.sha1(r["id"].encode("utf-8")).hexdigest())[:A.web_n]
     S = F.make_samples(rows, P, tasks, train=False); PR = ort_rows(sess, S, rows, pad, torch, tasks, np); TP = top(PR)

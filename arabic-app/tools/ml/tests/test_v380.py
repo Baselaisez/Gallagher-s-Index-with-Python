@@ -1,11 +1,14 @@
 # -*- coding: utf-8 -*-
 """(v380-DIR) unit tests of the corrections of the review of 23 Dec 2026 in the data and export tools; no torch, no page, no text of an
 owner's row (made-up words only). Run: python3 -m unittest discover -s tools/ml/tests"""
-import collections, json, pathlib, re, shutil, subprocess, sys, tempfile, unittest
+import argparse, collections, json, pathlib, re, shutil, subprocess, sys, tempfile, types, unittest
+from unittest import mock
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 for d in ("tools/ml", "tools"): sys.path.insert(0, str(ROOT / d))
 import ft_data as D       # noqa: E402
+import ft_export as X     # noqa: E402  (torch, onnx: inside main() only)
+import ft_train as F      # noqa: E402
 import owner_sentences_sheet as SH   # noqa: E402
 IC = D.I372.IC            # tools/eval/iarab372_common.py
 
@@ -108,6 +111,22 @@ class TestRowsGuard(unittest.TestCase):
     def test_no_tool_searches_with_rg(self):
         bad = [p.name for e in ("py", "js", "sh") for p in (ROOT / "tools").rglob("*." + e) if p.name != "test_v380.py" and p.stat().st_size < 3e6 and re.search(r"""["'`]rg["'` ]|^\s*rg -|\bripgrep\b""", p.read_text(encoding="utf-8", errors="replace"), re.M)]
         self.assertEqual(bad, [])
+
+
+class Export(unittest.TestCase):
+    TOK = types.SimpleNamespace(unk_token_id=1, cls_token_id=2, sep_token_id=3)
+
+    def web(self, m, P):
+        with tempfile.TemporaryDirectory() as d, mock.patch.dict(sys.modules, {"onnxruntime": types.SimpleNamespace(__version__="0")}), mock.patch("builtins.print"):
+            t = pathlib.Path(d); (t / "vocab.txt").write_text("[PAD]\n"); (t / "m.onnx").write_bytes(b"x")
+            X.web_files(argparse.Namespace(web=str(t / "w"), base=d, run=d, web_variant="w4", web_n=5), str(t / "m.onnx"), None, [], P, 0, None, ["end"], None, self.TOK, m)
+            return json.loads((t / "w/meta.json").read_text(encoding="utf-8"))
+
+    def test_the_window_is_the_runs(self):
+        self.assertEqual([X.run_max_len(m) for m in ({"max_len": 96}, {"max_len": None}, {})], [96, 128, 128])
+        self.assertEqual(self.web({"max_len": 96}, F.Pieces(self.TOK, 96))["max_len"], 96); self.assertEqual(self.web({}, F.Pieces(self.TOK, 128))["max_len"], 128)
+        with self.assertRaises(AssertionError): self.web({"max_len": 96}, F.Pieces(self.TOK, 128))
+        self.assertIsNone(re.search(r"Pieces\(tok, *\d", (ROOT / "tools/ml/ft_export.py").read_text(encoding="utf-8")))
 
 
 if __name__ == "__main__": unittest.main()
