@@ -10,10 +10,9 @@ nothing of it is written into the page: only chapter and sentence numbers are.
     python3 tools/ayat380.py --quran WORK/quran_bare.jsonl --check    # exit 1 when either differs from the shelf
     python3 tools/ayat380.py --quran … --list qisas-al-nabiyyin-2     # what is kept there and why
 
-A sentence is kept when it holds: four words in a row of the Qurʾān · three words of it that stand there three times at most, or that are the whole
-sentence, or that stand in quotation marks · the verse signs ﴿ ﴾ ۝ · «قال الله», «قوله تعالى» and their kind · in the prophets' stories also two words
+A sentence is kept when it holds: three words in a row of the Qurʾān · the verse signs ﴿ ﴾ ۝ · «قال الله», «قوله تعالى» and their kind · in the prophets' stories also two words
 that stand there twice at most («فصبر جميل»).
-A story is in the list («h», four characters of its fingerprint: id and number of sentences) only when it was read by this tool. Books of grammar,
+A story is in the list («h», six characters of its fingerprint: id and number of sentences) only when it was read by this tool. Books of grammar,
 rhetoric, creed, uṣūl and the sermons are left out on purpose: they cite pieces of verses two words long that no count can tell from the author's
 own words. A story whose fingerprint is not in «h» (a new one, a changed one) is not offered without vowels until this tool has run again.
 """
@@ -46,24 +45,13 @@ class Quran:
         q = [f for l in open(path, encoding="utf8") for f in map(fold, json.loads(l)["t"].split()) if f]
         if len(q) < 77000:
             sys.exit("not the whole Qurʾān: %d words" % len(q))
-        self.n = {k: collections.Counter(zip(*(q[i:] for i in range(k)))) for k in (2, 3, 4)}
+        self.n = {k: collections.Counter(zip(*(q[i:] for i in range(k)))) for k in (2, 3)}
 
     def why(self, toks, prophets):
-        w, quoted, open_ = [], [], False
-        for t in toks:
-            open_ = open_ or t.get("quoteBefore") in ("«", "﴿", '"')
-            for x in t["surface"]["full"].split():
-                f = fold(x)
-                if f:
-                    w.append(f); quoted.append(open_)
-            if t.get("quoteAfter"):
-                open_ = False
+        w = [f for t in toks for f in map(fold, t["surface"]["full"].split()) if f]
         run = lambda k: [i for i in range(len(w) - k + 1) if tuple(w[i:i + k]) in self.n[k]]
-        if run(4):
-            return "four words"
-        for i in run(3):
-            if self.n[3][tuple(w[i:i + 3])] <= 3 or len(w) == 3 or all(quoted[i:i + 3]):
-                return "three words"
+        if run(3):
+            return "three words"
         signs = "".join(str(t.get(k) or "") for t in toks for k in ("quoteBefore", "quoteAfter", "punctAfter"))
         if re.search("[﴿﴾۝]", signs):
             return "verse signs"
@@ -103,7 +91,7 @@ def build(quran, show=None):
         stat.append((sid, k, total))
         if 2 * k > total:
             continue   # most of it would stand with its vowels: nothing to read without them
-        scan.append(fnv("%s|%d" % (sid, total))[-4:])
+        scan.append(fnv("%s|%d" % (sid, total))[-6:])
         if rows:
             kept[sid] = " ".join(rows)
     return {"h": "".join(sorted(scan)), "q": kept}, stat
@@ -122,7 +110,7 @@ def main():
         sys.exit("the page has no block __AYAT380__")
     block = b"const AYAT380 = " + js.encode() + b";\n"
     same = (page[i + len(A):j] == block, OUT.exists() and OUT.read_text(encoding="utf8") == js + "\n")
-    print("%d stories read, %d offered, %d sentences keep their vowels, %d bytes" % (len(stat), len(d["h"]) // 4, sum(k for _, k, _ in stat), len(js)))
+    print("%d stories read, %d offered, %d sentences keep their vowels, %d bytes" % (len(stat), len(d["h"]) // 6, sum(k for _, k, _ in stat), len(js)))
     print("not offered, more than half is kept: " + (", ".join("%s %d/%d" % x for x in stat if 2 * x[1] > x[2]) or "none"))
     if a.check:
         print("page %s, content/ayat380.json %s" % tuple("as built" if x else "DIFFERS" for x in same)); sys.exit(0 if all(same) else 1)

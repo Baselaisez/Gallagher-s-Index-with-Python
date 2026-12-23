@@ -28092,6 +28092,25 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       o.up = say(2, ans(6, 14, 14), 6); o.line = [L.html().includes(ui().lv380Step.replace('{l}', 3)), L.evidenceLine(L.suggestion()).includes('6')]; o.next = say(2, ans(3, 14, 13), 3); o.easy = say(4, ans(1, 30, 30), 1); o.down = say(4, ans(1, 30, 30).concat(ans(4, 14, 5)), 1); return o; });
     same380(r, { counts: [0, 0, 0, 0, 3, 2], spot: 0, up: [3, 6], line: [true, true], next: [3, 0], easy: null, down: [3, 1] }, 'the reading level');
   });
+  await check('v380-ID — a finished story is read without its vowels: the button stands at the foot and on the end sheet of a finished story only; the words stand bare, a sentence with a verse keeps every vowel, «Show the vowels» turns one sentence there and back; nothing of the reader\'s settings, progress or scores moves, and a reading dial or another opening ends it', async () => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    try {
+      const r = await ID380(async () => { const o = {}; state.uiLang = 'en'; 
+        const st = STORIES.find(s => AYAT380.q[s.id] && Bare380.scanned(s) && !storyLocked(s) && storyParsed148(s) && storyStats(s).total < 40), bad = STORIES.find(s => s.id === 'al-kafiya'), sync = window.__QISSA_RENDER_SYNC; window.__QISSA_RENDER_SYNC = true;
+        try { state.mode = 'easy'; state.progress = {}; openStory(st); o.unread = !!storyEl.querySelector('[data-bare380]');
+          const p0 = state.progress[st.id] = {}; st.chapters.forEach(c => c.sentences.forEach(s => { p0[progKey(s, c, st)] = 1; })); openStory(st); o.done = Next378.done(st); o.foot = !!storyEl.querySelector('.story-end-cta [data-bare380]'); openStoryEnd(st); const b = sheetInner.querySelector('.se-actions [data-bare380]'); o.sheet = !!b && b.textContent === ui().bare380; o.fit = sheetInner.scrollWidth <= sheetInner.clientWidth + 1;
+          o.books = Bare380.scanned(bad);
+          const snap = () => JSON.stringify([state.mode, state.layer, state.underlines, state.progress, state.elo, state.deck, localStorage.getItem('qissa-lvlev'), localStorage.getItem('qissa-mode'), localStorage.getItem('qissa-layer')]), was = snap(); b.click(); await new Promise(f => setTimeout(f, 100));
+          const secs = [...storyEl.querySelectorAll('.sentence')], sens = st.chapters.flatMap(c => c.sentences.map(s => ({ c, s }))); let bare = 0, kept = 0, wrong = 0;
+          secs.forEach((sec, i) => { const k = Bare380.keeps(st, sens[i].c, sens[i].s), w = [...sec.querySelectorAll('.word')].map(x => x.textContent), want = sens[i].s.tokens.map(t => t.s[k ? 'full' : 'bare']); if (w.join('|') !== want.join('|') || !!sec.querySelector('.peek') === k || !sec.querySelector('.trans').hidden) wrong++; if (k) kept++; else bare++; });
+          o.text = [secs.length === sens.length, bare > 0, kept > 0, wrong]; o.strip = [storyEl.querySelectorAll('.bare380').length, storyEl.querySelector('.bare380 span').textContent === ui().bare380Verse, document.documentElement.scrollWidth <= innerWidth + 1, !!storyEl.querySelector('.story-end-cta [data-bare380]')];
+          const i = secs.findIndex((x, j) => !Bare380.keeps(st, sens[j].c, sens[j].s)), p = secs[i].querySelector('.peek'), txt = () => [...secs[i].querySelectorAll('.word')].map(x => x.textContent).join(' '), of = k => sens[i].s.tokens.map(t => t.s[k]).join(' '); p.click(); const a = [txt() === of('full'), p.textContent === ui().bare380Hide]; p.click(); o.turn = a.concat(txt() === of('bare'), p.textContent === ui().bare380Show);
+          o.same = snap() === was; storyEl.querySelector('.bare380 button').click(); o.back = [Bare380.id, storyEl.querySelectorAll('.bare380').length, storyEl.querySelector('.word').textContent === sens[0].s.tokens[0].s[state.layer]];
+          Bare380.start(st); openStory(st); o.open = Bare380.id; Bare380.start(st); const l0 = state.layer; document.querySelector('.controls .seg [data-layer="full"]').click(); o.dial = Bare380.id; document.querySelector('.controls .seg [data-layer="' + l0 + '"]').click(); }
+        finally { window.__QISSA_RENDER_SYNC = sync; } return o; });
+      same380(r, { unread: false, done: true, foot: true, sheet: true, fit: true, books: false, text: [true, true, true, 0], strip: [1, true, true, false], turn: [true, true, true, true], same: true, back: [null, 0, true], open: null, dial: null }, 'without vowels');
+    } finally { await page.setViewportSize({ width: 1280, height: 720 }); }
+  });
   // <<< v380-ID
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
