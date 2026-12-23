@@ -55215,8 +55215,9 @@ const LevelEv344 = {
     Object.keys(m).map(Number).sort((a, b) => a - b).forEach(lv => { const x = m[lv]; if (x.n >= this.MIN_N && x.c / x.n >= this.MIN_P) best = { lv, n: x.n, c: x.c }; });
     return best; },
   // one record a day; the suggestion stands when the estimate has differed from the chosen level three days running
-  note(){ const k = todayKey(), e = this.estimate(k); let d; try { d = JSON.parse(localStorage.getItem(this.SUG) || "{}") || {}; } catch (x) { d = {}; }
-    d.days = d.days || {}; d.days[k] = e ? e.lv : 0; const from = dayShift344(k, -10); Object.keys(d.days).forEach(x => { if (x < from) delete d.days[x]; });
+  note(){ const k = todayKey(), e = this.estimate(k), my = state.myLevel || 0; let d; try { d = JSON.parse(localStorage.getItem(this.SUG) || "{}") || {}; } catch (x) { d = {}; }
+    if (d.my !== my || !d.days) { d.my = my; d.days = {}; }   // (v380-ID) the three days belong to ONE chosen level: after a step they start again, however it was taken
+    d.days[k] = e ? e.lv : 0; const from = dayShift344(k, -10); Object.keys(d.days).forEach(x => { if (x < from) delete d.days[x]; });
     try { localStorage.setItem(this.SUG, JSON.stringify(d)); } catch (x) {} return { e, d }; },
   // (v380-ID) one step at a time: `from` keeps the level the answers were given at, for the line that shows them. And a step down only where the
   // learner's own level was asked often enough: many right answers in easier texts are no sign that his own are too hard.
