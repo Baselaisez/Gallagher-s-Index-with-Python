@@ -23796,7 +23796,13 @@ three languages, names the book and page and lists WHAT WE CHANGED; the few phra
 - **A lemma can break an engine**: `mathal-gharthan`'s noun «رَبْك» made the case engine write «رَبُّكٌ» on 21 lines of older stories (the audit found it, no check did). The lemma now keeps the book's «ال».
   Its verb رَبَكَ still takes «ربك» typed without vowels — `RootFinder.fromCorpus` needs the guard it has for «فيه» (left to the engine branch). After new content, always read the audit's records on the OLD packages too.
 **Audit triage**: `research/story-audit-triage-delta-sto376.json`, 28 records on the 48 packages: 25 the engine's, 3 open to both readings, none the author's.
-**Checks**: «v376-STO» (stage one), «v377-STO» (stage two).
+**The second serial — `rihla-01…10`, the travels of Ibn Baṭṭūṭa, Level 2 (10 episodes, 92 sentences, 555 words; index 2.06–2.45, all under the tool's L2 border of 2.5).** For the student who has ended Kalīla. Retold from «تحفة النظار»
+(Ibn Baṭṭūṭa d. 779, scribe Ibn Juzayy d. 757; Shamela 12009), marked as a RETELLING in three languages with volume, printed page and what was changed. Places, animals, weather, a ship, hospitality; saints' miracles, courts, punishments,
+disputes and judgements on peoples are left out. At most 6 words new to the Level 1–2 shelf per episode (36 in all). Told of «he»; episode 6 says in the text itself that he only HEARD of the Land of Darkness («وَلَكِنِّي مَا ذَهَبْتُ إِلَيْهَا»); 9 remembers 2.
+Script `tools/authoring/author_rihla_serial.py`; plan table at the end of `research/beginner-shelf-plan-2026-12-23.md`; ten new covers; picture lines in `research/pictures377-sto.json` › `serial2`. The proper names of cities without «ال» are diptotes; الْهِنْد and الصِّين keep it.
+**`sahl-al-hamama` stays as it is** (looked at again): 2.77 comes from the one word حَمَامَة, level 6 in the shared key `lb-hamama`; its gloss is plain («a dove, a pigeon» / «güvercin»), so the index is stricter than the reader.
+**For the hoca**: `research/hoca-sahl-tales-sto376.md` — two pages in Turkish, the 25 points to decide in the 24 beginner tales, before anything else of the pending list.
+**Checks**: «v376-STO» (stage one), «v377-STO» (stage two), «v378-STO» (the second serial).
 
 - **The owner's rule for this shelf.** «Fiqh texts has to be the authority texts of Classic Hanafi School like al-Hidayah or Mukhtar kind of». No more tellings from al-Ṣaymarī, Wakīʿ or Ibn Nujaym's riddles come here; a text about a jurist goes to the story shelf.
 - **Stage three, the authority texts with their reasons.** Eight packages, 914 tokens. al-Marghīnānī, al-Hidāya (Shamela 11820; the vowelled witness is al-ʿInāya, 9403): `fiqh-hidaya-niyyat-al-wudu` L5 132 w ·
