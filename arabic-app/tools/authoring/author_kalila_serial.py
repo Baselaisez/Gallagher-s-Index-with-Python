@@ -43,7 +43,7 @@ EP["kalila-01-al-sawt"] = dict(
 # ---------------------------------------------------------------------------------------------------------------- 2
 FOX = ("الثَّعْلَبِ", "the fox", "tilki"); DRUM = ("الطَّبْلِ", "the drum", "davul")
 EP["kalila-02-al-tabl"] = dict(
- title={"ar": "كَلِيلَةُ وَدِمْنَةُ (٢): الثَّعْلَبُ وَالطَّبْلُ", "en": "Kalīla and Dimna 2: The Fox and the Drum", "tr": "Kelîle ve Dimne 2: Tilki ile Davul"},
+ title={"ar": "كَلِيلَةُ وَدِمْنَةُ (٢): الطَّبْلُ", "en": "Kalīla and Dimna 2: The Drum", "tr": "Kelîle ve Dimne 2: Davul"},
  sub={"ar": "صَوْتٌ كَبِيرٌ، وَبَطْنٌ خَالٍ!", "en": "A great voice and an empty belly", "tr": "Büyük bir ses, boş bir karın"},
  where=("ص ١٠٥–١٠٦ (صَفْحَةُ الشَّامِلَةِ ٩٧–٩٨)", "pp. 105–106 (Shamela pp. 97–98)", "s. 105–106 (Şâmile s. 97–98)"),
  changed=("the fox's last words are ours (in the book he says that perhaps the weakest things have the loudest voices); the lion sends Dimna in one line.",
@@ -99,7 +99,7 @@ EP["kalila-03-al-thawr-al-sadiq"] = dict(
 # ---------------------------------------------------------------------------------------------------------------- 4
 CROW = ("الْغُرَابِ", "the crow", "karga"); SNAKE = ("الْحَيَّةِ", "the snake", "yılan"); PPL = ("النَّاسِ", "the people", "insanlar")
 EP["kalila-04-al-ghurab-wa-al-hayya"] = dict(
- title={"ar": "كَلِيلَةُ وَدِمْنَةُ (٤): الْغُرَابُ وَالْحَيَّةُ", "en": "Kalīla and Dimna 4: The Crow and the Snake", "tr": "Kelîle ve Dimne 4: Karga ile Yılan"},
+ title={"ar": "كَلِيلَةُ وَدِمْنَةُ (٤): الْغُرَابُ", "en": "Kalīla and Dimna 4: The Crow", "tr": "Kelîle ve Dimne 4: Karga"},
  sub={"ar": "هِيَ قَوِيَّةٌ، وَأَنْتَ ذَكِيٌّ", "en": "She is strong — but you are clever", "tr": "O güçlü, ama sen akıllısın"},
  where=("ص ١١٢ وَ١١٥–١١٦ (صَفْحَةُ الشَّامِلَةِ ١٠٤ وَ١٠٧–١٠٨)", "pp. 112, 115–116 (Shamela pp. 104, 107–108)", "s. 112, 115–116 (Şâmile s. 104, 107–108)"),
  changed=("in the book the snake is a «black serpent» with a hole near the tree, and the crow takes the necklace from a roof where a woman is bathing; here he takes it from a house. The tale of the heron told inside this one is left out.",
@@ -133,7 +133,7 @@ EP["kalila-04-al-ghurab-wa-al-hayya"] = dict(
 # ---------------------------------------------------------------------------------------------------------------- 5
 HUNT = ("الصَّيَّادَيْنِ", "the two fishermen", "iki balıkçı"); F1 = ("الْأُولَى", "the first", "birinci"); F2 = ("الثَّانِيَةِ", "the second", "ikinci"); F3 = ("الثَّالِثَةِ", "the third", "üçüncü")
 EP["kalila-05-al-samakat-al-thalath"] = dict(
- title={"ar": "كَلِيلَةُ وَدِمْنَةُ (٥): السَّمَكَاتُ الثَّلَاثُ", "en": "Kalīla and Dimna 5: The Three Fish", "tr": "Kelîle ve Dimne 5: Üç Balık"},
+ title={"ar": "كَلِيلَةُ وَدِمْنَةُ (٥): السَّمَكَاتُ", "en": "Kalīla and Dimna 5: The Fish", "tr": "Kelîle ve Dimne 5: Balıklar"},
  sub={"ar": "مَنْ تَخْرُجُ قَبْلَ الشَّبَكَةِ؟", "en": "Which of them leaves before the net?", "tr": "Hangisi ağdan önce çıkar?"},
  where=("ص ١٢٠–١٢١ (صَفْحَةُ الشَّامِلَةِ ١١٢–١١٣)", "pp. 120–121 (Shamela pp. 112–113)", "s. 120–121 (Şâmile s. 112–113)"),
  changed=("the book calls the fish «clever», «cleverer» and «helpless»; here they are the first, the second and the third. The second fish's thoughts are left out.",
@@ -165,7 +165,7 @@ EP["kalila-05-al-samakat-al-thalath"] = dict(
 # ---------------------------------------------------------------------------------------------------------------- 6
 DUCK = ("الْبَطَّةِ", "the duck", "ördek"); BAT = {"batta": NN("بَطَّة", "ب ط ط", "a duck", "ördek", level=1)}
 EP["kalila-06-al-batta-wa-al-najm"] = dict(
- title={"ar": "كَلِيلَةُ وَدِمْنَةُ (٦): الْبَطَّةُ وَالنَّجْمُ", "en": "Kalīla and Dimna 6: The Duck and the Star", "tr": "Kelîle ve Dimne 6: Ördek ile Yıldız"},
+ title={"ar": "كَلِيلَةُ وَدِمْنَةُ (٦): الْبَطَّةُ", "en": "Kalīla and Dimna 6: The Duck", "tr": "Kelîle ve Dimne 6: Ördek"},
  sub={"ar": "هَذِهِ سَمَكَةٌ… هَذَا نَجْمٌ!", "en": "A star is a fish, and a fish is a star", "tr": "Yıldız balık, balık yıldız oldu"},
  where=("ص ١٢٨–١٢٩ (صَفْحَةُ الشَّامِلَةِ ١٢٠–١٢١)", "pp. 128–129 (Shamela pp. 120–121)", "s. 128–129 (Şâmile s. 120–121)"),
  changed=("in the book the bull thinks this tale to himself; here he tells it to Dimna, who then tells him to watch the lion's face.",
@@ -194,7 +194,7 @@ EP["kalila-06-al-batta-wa-al-najm"] = dict(
 # ---------------------------------------------------------------------------------------------------------------- 7
 TORT = ("السُّلَحْفَاةِ", "the tortoise", "kaplumbağa"); DD = ("الْبَطَّتَيْنِ", "the two ducks", "iki ördek")
 EP["kalila-07-al-sulahfah"] = dict(
- title={"ar": "كَلِيلَةُ وَدِمْنَةُ (٧): السُّلَحْفَاةُ وَالْبَطَّتَانِ", "en": "Kalīla and Dimna 7: The Tortoise and the Two Ducks", "tr": "Kelîle ve Dimne 7: Kaplumbağa ile İki Ördek"},
+ title={"ar": "كَلِيلَةُ وَدِمْنَةُ (٧): السُّلَحْفَاةُ", "en": "Kalīla and Dimna 7: The Tortoise", "tr": "Kelîle ve Dimne 7: Kaplumbağa"},
  sub={"ar": "لَا تَفْتَحِي فَمَكِ!", "en": "Do not open your mouth!", "tr": "Ağzını açma!"},
  where=("ص ١٤٠–١٤١ (صَفْحَةُ الشَّامِلَةِ ١٣٢–١٣٣)", "pp. 140–141 (Shamela pp. 132–133)", "s. 140–141 (Şâmile s. 132–133)"),
  changed=("in the book a bird tells this tale to her mate; here Kalīla tells it to his brother. The tortoise's curse on the people is left out.",
@@ -227,7 +227,7 @@ EP["kalila-07-al-sulahfah"] = dict(
  ])
 # ---------------------------------------------------------------------------------------------------------------- 8
 EP["kalila-08-al-asad-wa-al-thawr"] = dict(
- title={"ar": "كَلِيلَةُ وَدِمْنَةُ (٨): الْأَسَدُ وَالثَّوْرُ", "en": "Kalīla and Dimna 8: The Lion and the Bull", "tr": "Kelîle ve Dimne 8: Aslan ile Öküz"},
+ title={"ar": "كَلِيلَةُ وَدِمْنَةُ (٨): الْأَسَدُ", "en": "Kalīla and Dimna 8: The Lion", "tr": "Kelîle ve Dimne 8: Aslan"},
  sub={"ar": "مَا سَأَلَ الْأَسَدُ، وَمَا سَأَلَ الثَّوْرُ", "en": "Neither of them asked", "tr": "İkisi de sormadı"},
  where=("ص ١٤٣–١٤٤ وَ١٥٢–١٥٣ (صَفْحَةُ الشَّامِلَةِ ١٣٥–١٣٦ وَ١٤٤–١٤٥)", "pp. 143–144, 152–153 (Shamela pp. 135–136, 144–145)", "s. 143–144, 152–153 (Şâmile s. 135–136, 144–145)"),
  changed=("the fight is told in one line; «neither of them asked» is our wording of what the book shows: each saw the other's face and believed Dimna.",
@@ -256,7 +256,7 @@ EP["kalila-08-al-asad-wa-al-thawr"] = dict(
 # ---------------------------------------------------------------------------------------------------------------- 9
 APES = ("الْقُرُودِ", "the monkeys", "maymunlar"); FLY = ("الْيَرَاعَةِ", "the firefly", "ateş böceği"); BIRD = ("الطَّائِرِ", "the bird", "kuş")
 EP["kalila-09-al-qurud-wa-al-nur"] = dict(
- title={"ar": "كَلِيلَةُ وَدِمْنَةُ (٩): الْقُرُودُ وَالنُّورُ", "en": "Kalīla and Dimna 9: The Monkeys and the Light", "tr": "Kelîle ve Dimne 9: Maymunlar ile Işık"},
+ title={"ar": "كَلِيلَةُ وَدِمْنَةُ (٩): الْقُرُودُ", "en": "Kalīla and Dimna 9: The Monkeys", "tr": "Kelîle ve Dimne 9: Maymunlar"},
  sub={"ar": "هَذِهِ لَيْسَتْ نَارًا!", "en": "This is not a fire!", "tr": "Bu ateş değil!"},
  where=("ص ١٤٦ وَ١٥٤–١٥٥ (صَفْحَةُ الشَّامِلَةِ ١٣٨ وَ١٤٦–١٤٧)", "pp. 146, 154–155 (Shamela pp. 138, 146–147)", "s. 146, 154–155 (Şâmile s. 138, 146–147)"),
  changed=("the man who warns the bird not to teach the monkeys is left out; the leopard at the door is the book's own (the next chapter), brought here to end the episode.",
