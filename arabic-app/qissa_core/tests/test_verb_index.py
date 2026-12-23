@@ -14,6 +14,7 @@ import unittest
 
 from qissa_core.core_grammar.nahw.noun_lexicon import NounLexicon
 from qissa_core.core_grammar.nahw.oracle import GivenOracle
+from qissa_core.core_grammar.nahw.text import strip_ar
 from qissa_core.core_grammar.sarf.corpus_index import (NEVER_A_VERB, PASSES, REFUSALS, MostRecitedFirst, ShelfOrder, VerbGateOracle,
                                                        VerbIndex)
 from qissa_core.core_grammar.sarf.paradigm import PERSONS, Paradigm
@@ -80,6 +81,40 @@ class TestOnThePagesRecord(unittest.TestCase):
             self.assertEqual(None if hit is None else [hit.entry.lex, hit.cell.as_page(), int(hit.refused_passive)], page, (w, expected, pron))
         self.assertGreater(len(self.fix["answers"]), 500)
         self.assertTrue({"also", "derived", "amrTwin", "twin", "gov", "expected", "pronoun"} <= set(self.fix["roads"]), self.fix["roads"])
+
+    def test_what_other_records_hold_of_the_verb_index(self):
+        """The answers of ``fromCorpus`` that three older records of the page carry are the twin's own: they need not be recorded again."""
+        asked = {"fc": 0, "fcr": 0}
+
+        def walk(o):
+            if isinstance(o, dict):
+                for k, v in o.items():
+                    if k in asked:
+                        for w, page in v.items():
+                            asked[k] += 1
+                            hit = self.ix.lookup(w)
+                            mine = None if hit is None else {"tense": hit.tense} if k == "fc" else hit.root
+                            self.assertEqual(mine, page.get("v"), (k, w))
+                    else:
+                        walk(v)
+            elif isinstance(o, list):
+                for x in o:
+                    walk(x)
+
+        folder = os.path.dirname(FIX)
+        for name in ("gates_page.jsonl", "qawaid_page.jsonl"):
+            with open(os.path.join(folder, name), encoding="utf-8") as fh:
+                for line in fh:
+                    walk(json.loads(line))
+        self.assertGreater(asked["fc"], 50)
+        with open(os.path.join(folder, "istilah_page.json"), encoding="utf-8") as fh:
+            terms = json.load(fh)
+        for h in terms["heads"]:
+            self.assertEqual(self.ix.lookup(strip_ar(h["cit"])) is not None, h["verbOnShelf"], h["cit"])
+        for t in terms["termWords"]:
+            for w, by in t["words"]:
+                if by == "verb":
+                    self.assertIsNotNone(self.ix.lookup(w), w)
 
     def test_the_gates_question(self):
         o = VerbGateOracle(GivenOracle(nouns={"كِتَاب": "noun"}), self.ix)
