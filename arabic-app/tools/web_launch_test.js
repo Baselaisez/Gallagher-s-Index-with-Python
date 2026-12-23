@@ -181,6 +181,23 @@ function shelfHashes(){ if (SHELF) return SHELF; const src = fs.readFileSync(pat
   for (const s of all) { const o = {}; for (const k in s) if (!late.includes(k)) o[k] = s[k]; for (const k of late) if (k in s) o[k] = (k === 'chapters' || k === 'morph') && typeof s[k] === 'string' ? JSON.parse(s[k]) : s[k]; SHELF[s.id] = [Object.keys(o), crypto.createHash('sha256').update(JSON.stringify(o), 'utf8').digest('hex')]; } return SHELF; }
 const shelfEqual = p => p.evaluate(async want => { const bad = []; for (const st of STORIES) { const w = want[st.id]; if (!w) { bad.push('+' + st.id); continue; } const o = {}, own = Object.keys(st).filter(k => w[0].includes(k)); for (const k of own) o[k] = st[k]; if (own.join() !== w[0].join()) { bad.push(st.id + ' keys'); continue; }
     const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(o))))].map(x => x.toString(16).padStart(2, '0')).join(''); if (h !== w[1]) bad.push(st.id); } return { n: STORIES.length, bad }; }, shelfHashes());
+// the covers below the first screen (Cov375, data/c1-….bin): the first screen's are in the code; the others change a colour into a picture and move nothing
+async function coverChecks(browser, server, base) {
+  const f = fs.readdirSync(path.join(SITE, 'data')).find(x => /^c1-/.test(x) && isB(x) === STORED); if (!f) return console.log('  (covers: this bundle has them all in its code)'); const C = x => /^data\/c1-/.test(x);
+  const look = p => p.evaluate(() => [...document.querySelectorAll('#story .lib-card:not(.ph368) > .cover, #story .cc-art')].map(e => { const r = e.getBoundingClientRect(), q = getComputedStyle(e), row = e.closest('.row368'), i = row ? [...row.querySelectorAll('.lib-card')].indexOf(e.parentElement) : -1;
+    return { id: (e.parentElement.dataset.storyId || 'hero'), i, lv: +(e.closest('.lv368') || { dataset: {} }).dataset.lv || 0, pic: q.backgroundImage !== 'none', bg: q.backgroundColor, box: [r.left, r.top + scrollY, r.width, r.height].map(x => Math.round(x * 10) / 10).join(), seen: r.top < innerHeight && r.bottom > 0 && r.left < innerWidth && r.right > 0 }; }));
+  for (const [who, w, store] of [['a new visitor', 390, {}], ['a visitor of level 4 with a story in hand', 390, { 'qissa-mylevel': '4', 'qissa-lastread': 'ashab-al-kahf', 'qissa-progress': '{"ashab-al-kahf":{"1:s1":1}}' }], ['a wide screen', 1280, {}]]) {
+    server.setRefuse(C); const c = await browser.newContext({ viewport: { width: w, height: 844 }, serviceWorkers: 'block' }); await c.addInitScript(o => { try { for (const k in o) localStorage.setItem(k, o[k]); } catch (e) {} }, { 'qissa-welcomed': '1', ...store }); const p = await c.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 200)));
+    try { await p.goto(base + 'reader.html', { waitUntil: 'commit' }); await p.waitForSelector('.lib-card:not(.skel)'); await p.waitForTimeout(400); const a = await look(p); server.setRefuse(null); await p.evaluate(() => { Cov375.busy = false; Cov375.get(); }); await p.waitForFunction(() => window.__cov375, null, { timeout: 60000 });
+      const b = new Map((await look(p)).map(x => [x.id + x.lv, x])), row = a.filter(x => x.i >= 0 && x.i < 4 && w < 860), bare = a.filter(x => !x.pic), empty = bare.filter(x => /rgba\(0, 0, 0, 0\)|transparent/.test(x.bg)), moved = a.filter(x => !b.has(x.id + x.lv) || b.get(x.id + x.lv).box !== x.box), still = [...b.values()].filter(x => !x.pic);
+      ok(`covers: ${who}: without their file every level's first four cards have their pictures (${row.length}), the others (${bare.length} of ${a.length}, ${bare.filter(x => x.seen).length} of them in view) the tile's colour; with it all have, and no card moves`,
+        row.every(x => x.pic) && !empty.length && !moved.length && !still.length && !errs.length, JSON.stringify({ row: row.filter(x => !x.pic).map(x => x.id), empty: empty.slice(0, 3), moved: moved.slice(0, 2), still: still.slice(0, 3).map(x => x.id), errs }));
+    } catch (e) { ok(`covers: ${who}`, false, String(e).slice(0, 300)); } finally { server.setRefuse(null); await c.close(); } }
+  // kept offline: the next opening takes them from the cache while the skeleton is up
+  const { c, p } = await visitor(browser, base, true); try { await lateIn(p); await p.waitForFunction(() => window.__kept374, null, { timeout: 120000 }); server.log.length = 0; await p.goto(base + 'reader.html', { waitUntil: 'load' }); await p.waitForFunction(() => window.__cov375 && window.__qissaBootedAt, null, { timeout: 60000 });
+    const r = await p.evaluate(() => [Math.round(__cov375), Math.round(__qissaBootedAt)]); ok(`covers: the second opening takes them from the offline cache (${r[0]} ms; the stories' core ${r[1]} ms)`, !server.log.some(C), server.log.filter(C).join());
+  } catch (e) { ok('covers: the second opening', false, String(e).slice(0, 300)); } finally { await c.close(); }
+}
 async function packChecks(browser, server, base) {
   const bins = fs.readdirSync(path.join(SITE, 'data')).filter(f => /\.bin$/.test(f) && (/^o/.test(f) || isB(f) === STORED)), pk = n => 'data/' + bins.find(f => f.startsWith(n + '-')), size = f => fs.statSync(path.join(SITE, f)).size;
   const said = +(fs.readFileSync(path.join(SITE, 'index.html'), 'utf8').match(/\(~(\d+) MB\)/) || [])[1], real = JSON.parse(cp.execFileSync(process.execPath, [path.join(__dirname, 'site_size.js'), SITE, '--json'], { encoding: 'utf8' })).sum;
@@ -258,6 +275,10 @@ async function prevChecks(browser, server, base, prev) {
   const ms = async (k, fn) => { const t = Date.now(); const v = await fn(); T[k] = Date.now() - t; return v; };
   const readCsp = async () => { try { return await page.evaluate(() => window.__csp372.slice()); } catch (e) { return []; } };
   let next = null; const LATE = JSON.parse((fs.readFileSync(path.join(SITE, 'reader.html'), 'utf8').match(/\bcode:(\[[^\]]*\])/) || [0, '[]'])[1]);
+  const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1].split(',') : null;   // (v375-WEB) --only split,covers,packs,stored,prev: those steps alone, while one of them is being worked on; never the proof of a release
+  if (only) { const D = { split: () => splitChecks(browser, server, base, LATE), index: () => indexCheck(browser, server, base), covers: () => coverChecks(browser, server, base), packs: () => packChecks(browser, server, base), stored: () => storedChecks(browser, server, base),
+      prev: async () => { for (let i = 2; i < process.argv.length; i++) if (process.argv[i] === '--prev') await prevChecks(browser, server, base, path.resolve(process.argv[i + 1])); } };
+    try { for (const k of only) await D[k](); } catch (e) { ok('the steps «' + only + '»', false, String(e).slice(0, 500)); } await browser.close(); if (server) server.srv.close(); console.log('\nONLY ' + only.join() + ': ' + failed + ' failure(s)'); process.exit(failed ? 1 : 0); }
   try {
     // (1) the entrance page
     const resp = await ms('entrance load', () => page.goto(base, { waitUntil: 'load' }));
@@ -324,7 +345,7 @@ async function prevChecks(browser, server, base, prev) {
     csp.push(...await readCsp());
     if (server) server.setRoot(SITE, RULES);
     if (server && LATE.length) { await splitChecks(browser, server, base, LATE); await indexCheck(browser, server, base); }
-    if (server && fs.readdirSync(path.join(SITE, 'data')).some(f => /\.bin$/.test(f))) await packChecks(browser, server, base);
+    if (server && fs.readdirSync(path.join(SITE, 'data')).some(f => /\.bin$/.test(f))) { await coverChecks(browser, server, base); await packChecks(browser, server, base); }
     if (server && STORED) await storedChecks(browser, server, base);
     if (server) for (let i = 2; i < process.argv.length; i++) if (process.argv[i] === '--prev') await prevChecks(browser, server, base, path.resolve(process.argv[i + 1]));
   } catch (e) {

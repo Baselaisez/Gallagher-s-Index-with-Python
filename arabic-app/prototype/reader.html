@@ -6200,7 +6200,7 @@ const BODY341 = {
     for (let i = 0; i < this.slices.length && this.inflight < cap; i++) if (!this.state[i]) this.load(i); },
   wait(fn, id, slot, tab){ this.waiters.set(slot || "ui", { fn, id, tab }); this.pump(); },   /* (v375-WEB) tab: the tables are enough (Lab375) */
   // the offline cache keeps only this build's data slices once every body is in (the service worker keeps hashed slices across versions)
-  prune(){ try { if (!window.caches || !/^https?:$/.test(location.protocol) || (typeof NATIVE_SHELL !== "undefined" && NATIVE_SHELL)) return; const keep = new Set(), S = window.__qissaSlices341; for (const x of this.slices.map(x => x[0]).concat(S.core || [], S.grammar || [], S.tables || [], S.base || [])) for (const n of [x, Pack375.plain(x)]) keep.add(new URL(n, location.href).href);
+  prune(){ try { if (!window.caches || !/^https?:$/.test(location.protocol) || (typeof NATIVE_SHELL !== "undefined" && NATIVE_SHELL)) return; const keep = new Set(), S = window.__qissaSlices341; for (const x of this.slices.map(x => x[0]).concat(S.core || [], S.grammar || [], S.tables || [], S.covers || [], S.base || [])) for (const n of [x, Pack375.plain(x)]) keep.add(new URL(n, location.href).href);
     caches.open("qissa-data").then(c => c.keys().then(ks => ks.forEach(r => { if (/\/data\//.test(r.url) && !keep.has(r.url)) c.delete(r); }))).catch(() => {}); } catch (e) {} },
 };
 window.BODY341 = BODY341;
@@ -6274,7 +6274,7 @@ const Late374 = {
   // everything is in: what came before the worker took over (a first visit straight to the reader: the code, the core slice, the first story) goes to the
   // offline cache too, so one complete visit is enough to open without a network
   keep(){ try { if (!window.caches || !navigator.serviceWorker || !/^https?:$/.test(location.protocol)) return; const S = window.__qissaSlices341, own = [...document.scripts].map(s => s.getAttribute("src")).filter(s => /^app-[0-9a-f]+(\.b)?\.js$/.test(s || ""));
-    navigator.serviceWorker.ready.then(() => caches.open("qissa-data")).then(async c => { for (const n of own.concat(S.core || [], S.code || [], S.grammar || [], S.tables || [], S.base || [], S.bodies.map(b => b[0])).map(n => Pack375.pick(n))) if (!(await c.match(n))) await c.add(n); window.__kept374 = true; }).catch(() => {}); } catch (e) {} },
+    navigator.serviceWorker.ready.then(() => caches.open("qissa-data")).then(async c => { for (const n of own.concat(S.core || [], S.code || [], S.grammar || [], S.tables || [], S.covers || [], S.base || [], S.bodies.map(b => b[0])).map(n => Pack375.pick(n))) if (!(await c.match(n))) await c.add(n); window.__kept374 = true; }).catch(() => {}); } catch (e) {} },
   // the waiting state: one pill above the thumb bar (a word's own sheet carries it in its last line)
   net(ok){ this.bad = !ok; this.paint(); },
   pct(){ const B = BODY341, p = this.parts || [], w = this.want, all = !w || w.word || w.shelf, a = [this.got, p.length]; if (all) { if (window.__qissaSlices341 && __qissaSlices341.grammar) { a[0] += B.g350 ? 0 : 1; a[1]++; } if (B.t375) { a[0] += B.tab375 ? 0 : 1; a[1]++; } if (B.slices) { a[0] += B.state.filter(x => x === 2).length; a[1] += B.slices.length; } } return a[1] ? Math.min(99, Math.round(100 * a[0] / a[1])) : 0; },
@@ -55091,7 +55091,7 @@ function renderLibrarySkeleton(){
   document.getElementById("backLib").hidden = true;
   setHeader("\u0642\u0650\u0635\u0651\u064e\u0629", ui().libSub, `<span class="chip level">${CATALOG.length} ${ui().stories}</span>`);
   storyEl.innerHTML = "";
-  if (Door368.rows()) { storyEl.classList.add("rows368"); document.body.classList.add("rows369"); Door368.build(null, true); shelf350(); return; }   // (v368-D) the skeleton in the door's own shape: the levels' rows
+  if (Door368.rows()) { storyEl.classList.add("rows368"); document.body.classList.add("rows369"); Door368.build(null, true); shelf350(); Cov375.get(true); return; }   // (v368-D) the skeleton in the door's own shape: the levels' rows
   storyEl.classList.remove("rows368"); document.body.classList.remove("rows369");
   const my = state.myLevel || 0;
   const rank = st => my ? (st.level === my ? 0 : st.level < my ? 2 * (my - st.level) : 2 * (st.level - my) + 1) : st.level;
@@ -55114,6 +55114,7 @@ function bootWithData(){
   if (window.__op377bye) window.__op377bye();   // (v377-ART) the opening never keeps the reader from a shelf that is ready
   document.body.classList.remove("data-pending");
   if (STORIES.length === 1) openStory(STORIES[0]); else renderLibrary();
+  Cov375.get();   // (v375-WEB) the covers below the first screen
   if (PENDING_OPEN) { const st = STORIES.find(x => x.id === PENDING_OPEN); PENDING_OPEN = null; if (st) openStory(st); }
   // A newcomer lands on a flat shelf where an L6 fiqh text sits beside an L1
   // story with nothing steering them. Ask once — the answer feeds "For you" —
@@ -57644,10 +57645,22 @@ Object.assign(L.tr, { top369: "Başa dön", cont369: "Devam" });
 // per picture while the idle fill built the rows (measured: style time doubled by boot + 1.5 s, A/B). So the first card that wears a
 // picture writes ALL the pictures' rules at once into one <style> — one parse, one style invalidation; a rule costs nothing until a card
 // on screen matches it, and a picture is decoded only when a card wearing it is painted. `used` still records what was asked for.
-Door369.cls = function (m) { const C = COVERS369; if (!m || !C.pic[m]) return ""; this.used.add(m);
+Door369.cls = function (m) { const C = COVERS369; if (!m || !(C.pic[m] || C.wait)) return ""; this.used.add(m);
   if (!this.sheet) { try { const s = document.createElement("style"); s.id = "cv369";
       s.textContent = Object.keys(C.pic).map(k => `.cv369.m-${k}{background-image:url("${C.pic[k]}")}`).join("\n"); document.head.appendChild(s); this.sheet = s.sheet; } catch (e) { return ""; } }
   Bmp369.kick(); return " cv369 m-" + m; };
+// (v375-WEB) The hosted copy only: the pictures were 48 KB of the code every visitor waits for before the first card, and they grow with every
+// story. tools/pubsplit.py leaves in the code those of a first screen (each level's first four cards in the door's own order, its first open story,
+// the collections' pictures) and puts the others into ONE file, data/c1-<hash>.bin; COVERS369.wait says so. It is asked for the moment the first
+// card stands, before the late code; a visitor whose offline cache already has it gets it while the skeleton is still up. Until then such a card has
+// its class and its place and shows the tile's ground colour: nothing moves, the picture is painted in when its rule comes (one style pass).
+const Cov375 = { busy: false, owed: false,
+  get(early){ const C = COVERS369, S = window.__qissaSlices341; if (!C.wait) return; if (!S) { setTimeout(() => this.get(early), 20); return; } if (!S.covers) return; if (this.busy) { if (!early) this.owed = true; return; } this.busy = true;
+    const go = () => Pack375.vars(S.covers).then(() => this.in(), () => { this.busy = false; setTimeout(() => this.get(), 4000); }), no = () => { this.busy = false; if (this.owed) this.get(); };
+    if (!early) go(); else if (!window.caches) no(); else caches.open("qissa-data").then(c => c.match(Pack375.pick(S.covers))).then(h => h ? go() : no(), no); },
+  in(){ const C = COVERS369; Object.assign(C.pic, window.COVERS375); delete window.COVERS375; C.wait = 0; const el = Door369.sheet && Door369.sheet.ownerNode;
+    if (el) { el.textContent = Object.keys(C.pic).map(k => `.cv369.m-${k}{background-image:url("${Bmp369.url[k] || C.pic[k]}")}`).join("\n"); Door369.sheet = el.sheet; } window.__cov375 = performance.now(); },
+};
 // A picture painted as SVG is laid out and drawn on the main thread each time a new one scrolls into view (measured: the page's top →
 // bottom scroll's long tasks 157 → 326–570 ms with 117 pictures against 15, A/B). So, in idle time after the door and the bodies, each
 // picture is drawn ONCE into a bitmap at the card's size × the screen's density (as Cover343 does for the generated covers), and when
@@ -57661,7 +57674,7 @@ const Bmp369 = { q: null, url: {}, busy: false, done: false, px: 0, n: 0, swaps:
   step(d){ try {
     if (window.__QISSA_QUIET_OFF === true) { this.busy = false; return; }
     if (this.away()) { this.later(600); return; }   /* (v369 fix) the pictures serve the door: while a sheet stands over it or a story / lab is open, no bitmap is drawn and the sheet is not rewritten (measured: a swap — a whole-door restyle — landed inside the Alfiyya course's open) */
-    if (!window.__qissaBootedAt || !BODY341.ready() || (typeof Quiet !== "undefined" && performance.now() - Quiet.last < 400)) { this.later(500); return; }
+    if (!window.__qissaBootedAt || !BODY341.ready() || (typeof Quiet !== "undefined" && performance.now() - Quiet.last < 400) || COVERS369.wait) { this.later(500); return; }
     if (!this.q) { const C = COVERS369, first = [...Door369.used]; this.q = first.concat(Object.keys(C.pic).filter(k => !Door369.used.has(k) && /^data:image\/svg/.test(C.pic[k])));
       const c = document.querySelector("#story .cv369"); this.px = Math.ceil(Math.max(88, c ? c.getBoundingClientRect().width : 116) * Math.min(3, Math.max(1, window.devicePixelRatio || 1))); }
     let open = 0; const N = this.px, fin = () => { if (--open) return; if (this.n >= 24 && this.swaps === 0 || this.n >= 60 && this.swaps === 1) this.swap(false); this.later(0); };

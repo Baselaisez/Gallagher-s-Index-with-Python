@@ -191,6 +191,26 @@ def minify(text):
 def appfile(text):
     n="app.js" if os.environ.get("QISSA_APP_PLAIN")=="1" and not CODESPLIT else "app-"+hashlib.sha256(text.encode()).hexdigest()[:10]+".js"
     open(os.path.join(out,n),"w",encoding="utf-8").write(text); return n
+# (v375-WEB) THE COVERS BELOW THE FIRST SCREEN (reader: Cov375). COVERS369 grows with every story (Dec 2026: 141 pictures, 48 KB of the code's 212 KB
+# gzip) and a phone shows four of a level at once. In the code stay: each level's first four cards in the door's own order (level, then id: LIB_SORTS.level, also
+# the skeleton's), with the neighbour rule of Door369.pick; the level's first story that is not premium (the day's story of a new visitor); the collections'
+# pictures. The rest is one packed file. Only with the packs: the one-file reader, the suite's split and the APK keep them all.
+covers=None
+FIRST=4
+if PACK and CODESPLIT:
+    cc_=_cut(app,"COVERS369"); cat_=_cut(catalog,"CATALOG")
+    if cc_ and cat_:
+        C=cc_[2]; keep=set(C["src"].values()); by={}
+        for s in sorted(cat_[2],key=lambda s:(s.get("level") or 1,s["id"])): by.setdefault(min(6,max(1,s.get("level") or 1)),[]).append(s)
+        for xs in by.values():
+            prev=""
+            for s in xs[:FIRST]:
+                a=C["st"].get(s["id"],"").split(" "); prev=a[1] if a[0]==prev and len(a)>1 else a[0]; keep.add(prev)
+            keep.update(C["st"].get(s["id"],"").split(" ")[0] for s in [x for x in xs if x.get("access")!="premium"][:1])
+        rest_={k:v for k,v in C["pic"].items() if k not in keep}
+        if rest_:
+            covers=packjs("vars",[["COVERS375",rest_]],"c1")["name"]; C["pic"]={k:v for k,v in C["pic"].items() if k in keep}; C["wait"]=1
+            app=app[:cc_[0]]+"const COVERS369 = "+jp(C)+";"+app[cc_[1]:]; print("covers in the code",len(C["pic"]),"after the first card",len(rest_))
 late_names=[]
 if CODESPLIT:
     with tempfile.TemporaryDirectory() as td:
@@ -199,8 +219,9 @@ if CODESPLIT:
         app=open(os.path.join(td,"core.js"),encoding="utf-8").read(); k=1
         while os.path.exists(os.path.join(td,f"late{k}.js")): late_names.append(appfile(minify(open(os.path.join(td,f"late{k}.js"),encoding="utf-8").read()))); k+=1
 appname=appfile(minify(app))
+if covers: names.append(covers)
 data_names=list(names)
-loader=("<script>(function(){var L="+json.dumps([core])+";window.__qissaSlices341={core:L,"+("grammar:"+json.dumps(gsplit)+"," if gsplit else "")+("code:"+json.dumps(late_names)+"," if late_names else "")+("tables:"+json.dumps(tabs)+"," if tabs else "")+("base:"+json.dumps(packs["base"])+",one:"+json.dumps(ones,separators=(",",":"))+"," if PACK else "")+"bodies:"+json.dumps(body_list,ensure_ascii=False)+"};"
+loader=("<script>(function(){var L="+json.dumps([core])+";window.__qissaSlices341={core:L,"+("grammar:"+json.dumps(gsplit)+"," if gsplit else "")+("code:"+json.dumps(late_names)+"," if late_names else "")+("tables:"+json.dumps(tabs)+"," if tabs else "")+("covers:"+json.dumps(covers)+"," if covers else "")+("base:"+json.dumps(packs["base"])+",one:"+json.dumps(ones,separators=(",",":"))+"," if PACK else "")+"bodies:"+json.dumps(body_list,ensure_ascii=False)+"};"
         +("("+json.dumps(DATA_LATE)+").forEach(function(k){Object.defineProperty(window,k,{configurable:true,get:function(){window.__lateMiss374.push(k)}})});" if late_names else "")+
         ("function go(){L.forEach(function(n){var s=document.createElement('script');s.src=n;s.async=false;document.body.appendChild(s);});}"
         "if(window.requestAnimationFrame)requestAnimationFrame(function(){setTimeout(go,0);});else go();})();</script>" if not PACK else
