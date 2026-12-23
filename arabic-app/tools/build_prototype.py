@@ -675,6 +675,11 @@ def main():
     ap.add_argument("--grammar-dir", type=Path, default=ROOT / "content/grammar")
     ap.add_argument("--html", type=Path, default=ROOT / "prototype/reader.html")
     args = ap.parse_args()
+    # (v380-SIZE) here, not at the top: five files load this one as a module, from places where page_data.py is not on the path
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import page_data
+    page_data.setup()   # the git filter that stores the page without the blocks below — written once per clone
 
     # Track whether we're doing a full discovery (for catalog write guard)
     is_full_discovery = False
@@ -773,6 +778,9 @@ def main():
     ])
 
     html = args.html.read_text(encoding="utf-8")
+    # (v380-SIZE) a single-package build fills only the data and the catalog; the pictures' two tables come with the page it is given
+    if not is_full_discovery and page_data.STUB_MARK.decode() in html:
+        raise SystemExit(f"{args.html} is the page as git stores it, without its data — run python3 tools/build_prototype.py first and copy the page it builds")
     i, j = html.find(START), html.find(END)
     if i == -1 or j == -1:
         raise SystemExit(f"markers {START} / {END} not found in {args.html}")
@@ -794,7 +802,13 @@ def main():
         op = json.dumps(sc.pop("o", []))   # the opening's seven files, in the small script that runs before the code
         html = html[:si] + "\n".join([SCN_START, js("SCENES377", sc), SCN_END]) + html[sj + len(SCN_END):]
         html = re.sub(r"/\*OP377\[\*/.*?/\*\]OP377\*/", lambda _: "/*OP377[*/" + op + "/*]OP377*/", html, count=1)
-    args.html.write_text(html, encoding="utf-8")
+    raw = html.encode("utf-8")
+    del html
+    page_data.write_over(str(args.html), raw)
+    # (v380-SIZE) which data belong to the page git stores without them: size and hash of each block, constant and story
+    if is_full_discovery and args.html.resolve() == (ROOT / "prototype/reader.html").resolve():
+        page_data.write_lock(raw, ((st["id"], js("", st)[len("const  = "):-1].encode("utf-8")) for st in stories))
+    del raw
     n_tokens = sum(st["stats"]["tokens"] for st in stories)   # (wave 148) the bodies are strings now
     print(f"Rebuilt {args.html}: {len(stories)} stories, {n_tokens} tokens, "
           f"{len(grammar)} grammar notes")

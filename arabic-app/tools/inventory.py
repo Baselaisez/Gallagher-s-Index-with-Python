@@ -220,6 +220,10 @@ def code_scan(code):
 
 
 def page_side(probe):
+    if PAGE == ROOT / "prototype/reader.html":   # (v380-SIZE) built first when the page on disk is not this tree's
+        sys.path.insert(0, str(ROOT / "tools"))
+        import page_data
+        page_data.ensure()
     text = PAGE.read_text(encoding="utf-8")
     i, j = data_block(text)
     seg = text[i:j]

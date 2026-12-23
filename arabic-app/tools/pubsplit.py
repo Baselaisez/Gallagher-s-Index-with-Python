@@ -22,11 +22,20 @@ CODESPLIT=os.environ.get("QISSA_CODESPLIT")=="1"
 PACK=os.environ.get("QISSA_PACK")=="1"   # (v375-WEB) see packjs below; needs node
 SPLITJS=os.path.join(os.path.dirname(os.path.abspath(__file__)),"split_code.js")
 if CODESPLIT and (not shutil.which("node") or subprocess.run(["node",MINJS,"--check"],stdout=subprocess.DEVNULL).returncode!=0): sys.exit("pubsplit: QISSA_CODESPLIT=1 needs node and terser (tools/minify_app.js) — nothing written")
-os.makedirs(os.path.join(out,"data"),exist_ok=True)
+# (v380-SIZE) git stores the page without its data: when the source is this repository's own page and it is not the one content/page_data.lock.json
+# names (a fresh checkout, another branch's page), it is built first. A lone copy of this file (the suite's speed A/B base) has no page_data.py beside it.
+APP380=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if os.path.realpath(src)==os.path.realpath(os.path.join(APP380,"prototype","reader.html")):
+    sys.path.insert(0,os.path.join(APP380,"tools"))
+    try: import page_data
+    except ImportError: page_data=None
+    if page_data: page_data.ensure()
 t=open(src,encoding="utf-8").read()
 i=t.find("// __DATA_START__"); j=t.find("// __DATA_END__")
 assert i>0 and j>i, "data markers missing"
 seg=t[i:j]
+if "\nconst GRAMMAR" not in seg: sys.exit(f"pubsplit: {src} is the page as git stores it, without its data — run python3 tools/build_prototype.py and split the page it builds; nothing written")
+os.makedirs(os.path.join(out,"data"),exist_ok=True)
 s=seg.find("const STORIES = "); g=seg.find("\nconst GRAMMAR")
 lit=seg[s+len("const STORIES = "):g].rstrip().rstrip(";")
 if lit.startswith("JSON.parse("): arr=json.loads(json.loads(lit[len("JSON.parse("):-1]))

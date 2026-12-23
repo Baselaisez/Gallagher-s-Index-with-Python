@@ -134,6 +134,8 @@ def main():
         cfg = json.load(open(CFG, encoding='utf8'))
         return cuts_from(a[a.index('--cuts-from') + 1], int(a[a.index('--blocks') + 1]) if '--blocks' in a else len(cfg['cuts']) + 1, '--write' in a)
     if '--learn' in a: return learn(a[a.index('--learn') + 1])
+    if not os.environ.get('SMOKE_READER'):   # (v380-SIZE) the page on disk is built first when it is not this tree's; its processes need not ask again
+        sys.path.insert(0, HERE); import page_data; page_data.ensure(); os.environ['QISSA_PAGE_OK'] = '1'
     cfg = json.load(open(CFG, encoding='utf8'))
     n = len(cfg['cuts']) + 1
     # (v377-SUI) more blocks than processes: W run at once, the longest first (cfg «secs»), the next one starts where one ends — a block that is

@@ -84,6 +84,10 @@ def main():
     sw = (PROTO / "sw.js").read_text(encoding="utf-8")
     m = re.search(r"const CACHE = 'qissa-v(\d+)';", sw)
     version = "v" + m.group(1) if m else "dev"
+    if not a.html:   # (v380-SIZE) built first when the page on disk is not this tree's
+        sys.path.insert(0, str(ROOT / "tools"))
+        import page_data
+        page_data.ensure()
     html = pathlib.Path(a.html if a.html else PROTO / "reader.html").read_text(encoding="utf-8")
     flag = "const REVIEW_BUILD = false;"
     if html.count(flag) != 1:

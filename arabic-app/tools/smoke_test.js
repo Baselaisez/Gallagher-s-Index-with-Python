@@ -41,6 +41,8 @@ if (!CHROME) {
 }
 
 (async () => {
+  // (v380-SIZE) git stores the page without its data: built here first when the page on disk is not this tree's (tools/smoke_shards.py has done it already)
+  if (!process.env.SMOKE_READER && !process.env.QISSA_PAGE_OK) require('child_process').execFileSync('python3', [path.join(__dirname, 'page_data.py'), 'ensure'], { stdio: 'inherit' });
   const browser = await chromium.launch({ executablePath: CHROME });
   // (v368-D) SMOKE_LIBVIEW=list runs every page of the suite with the library as the one list (Settings → «Library view»); unset, the
   // door is the default rows. The checks that read the door hold in both — run the door's subset once each way.
@@ -21442,7 +21444,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (!process.env.SMOKE_AB_BASE) try { const sh = JSON.parse(fsx.readFileSync(pathx.join(app, 'tools/shipped.json'), 'utf8')).shipped, last = sh[sh.length - 1];
       cp.execSync('git merge-base --is-ancestor ' + rev + ' ' + last.rev, { cwd: app, stdio: 'ignore' }); rev = cp.execSync('git rev-parse ' + last.rev, { cwd: app, encoding: 'utf8' }).trim(); } catch (e) {}
     if (fsx.existsSync(rev)) { bReader = pathx.resolve(rev); rev = pathx.relative(app, bReader); }
-    else { fsx.mkdirSync(pathx.join(tmp, 'src')); bReader = pathx.join(tmp, 'src', 'reader.html'); fsx.writeFileSync(bReader, cp.execSync('git show ' + rev + ':./prototype/reader.html', { cwd: app, maxBuffer: 1 << 30 }));
+    else { fsx.mkdirSync(pathx.join(tmp, 'src')); bReader = pathx.join(tmp, 'src', 'reader.html'); cp.execFileSync('python3', [pathx.join(app, 'tools/page_data.py'), 'whole', rev, bReader], { cwd: app });   // (v380-SIZE) git stores the page without its data since v380: the whole page of that revision
       try { const t = cp.execSync('git show ' + rev + ':./tools/pubsplit.py', { cwd: app, maxBuffer: 1 << 24 }); bTool = pathx.join(tmp, 'base-pubsplit.py'); fsx.writeFileSync(bTool, t); } catch (e) {}
       rev = cp.execSync('git log -1 --format="%h %ad" --date=short ' + rev, { cwd: app, encoding: 'utf8' }).trim(); }
     ab371Pages.v = { rev, close };

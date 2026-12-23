@@ -1,2 +1,4 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+# (v380-SIZE) git stores the reader page without its generated data (arabic-app/tools/page_data.py); the page on disk stays whole
+arabic-app/prototype/reader.html filter=qissa-page

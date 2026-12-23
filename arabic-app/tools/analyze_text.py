@@ -336,6 +336,9 @@ def main():
     if args.build_reader:
         import shutil
         reader = out / "reader.html"
+        sys.path.insert(0, str(TOOLS_DIR))
+        import page_data
+        page_data.ensure()   # (v380-SIZE) the page is copied whole: built first when the one on disk is not this tree's
         shutil.copy(ROOT / "prototype/reader.html", reader)
         subprocess.run(
             [sys.executable, str(TOOLS_DIR / "build_prototype.py"),
