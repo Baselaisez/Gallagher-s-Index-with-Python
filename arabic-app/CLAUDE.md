@@ -23795,7 +23795,7 @@ three languages, names the book and page and lists WHAT WE CHANGED; the few phra
   about 4 KB of files and 1 KB of page are left). `research/pictures377-sto.json` = one line per story for a larger picture, for v377-ART.
 - **A lemma can break an engine**: `mathal-gharthan`'s noun «رَبْك» made the case engine write «رَبُّكٌ» on 21 lines of older stories (the audit found it, no check did). The lemma now keeps the book's «ال».
   Its verb رَبَكَ still takes «ربك» typed without vowels — `RootFinder.fromCorpus` needs the guard it has for «فيه» (left to the engine branch). After new content, always read the audit's records on the OLD packages too.
-**Audit triage**: `research/story-audit-triage-delta-sto376.json`, 28 records on the 48 packages: 25 the engine's, 3 open to both readings, none the author's.
+**Audit triage**: `research/story-audit-triage-delta-sto376.json`, 35 records on the 58 packages: 31 the engine's, 4 open to both readings, none the author's.
 **The second serial — `rihla-01…10`, the travels of Ibn Baṭṭūṭa, Level 2 (10 episodes, 92 sentences, 555 words; index 2.10–2.45, all under the tool's L2 border of 2.5).** For the student who has ended Kalīla. Retold from «تحفة النظار»
 (Ibn Baṭṭūṭa d. 779, scribe Ibn Juzayy d. 757; Shamela 12009), marked as a RETELLING in three languages with volume, printed page and what was changed. Places, animals, weather, a ship, hospitality; saints' miracles, courts, punishments,
 disputes and judgements on peoples are left out. At most 6 words new to the Level 1–2 shelf per episode (36 in all). Told of «he»; episode 6 says in the text itself that he only HEARD of the Land of Darkness («وَلَكِنِّي مَا ذَهَبْتُ إِلَيْهَا»); 9 remembers 2.
