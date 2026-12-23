@@ -27,19 +27,25 @@ const HASHED = /\/(?:data\/[a-z]\d+|app)-[0-9a-f]{10}(?:\.b)?\.(?:js|bin)$/, pla
 // the hashed files a page names (its <script src="app-…">, the loader's data/… list)
 const named = html => [...new Set([...html.matchAll(/["']((?:data\/[a-np-z]\d+|app)-[0-9a-f]{10}(?:\.b)?\.(?:js|bin))["']/g)].map(m => m[1]))];
 // one file of an install. A stored one must read as what it is (its first bytes: /*b375*/ or Q375), else its plain copy is kept beside it
-const store = (d, n) => d.match(n).then(hit => hit || (n === plain(n) ? d.add(n) : fetch(n).then(r => r.ok ? r.clone().arrayBuffer().then(b => { const h = String.fromCharCode(...new Uint8Array(b, 0, 8)); if (!/^(\/\*b375\*|Q375)/.test(h)) throw 0; return d.put(n, r); }) : Promise.reject(0)).catch(() => d.match(plain(n)).then(had => had || d.add(plain(n))))));
+// an answer that is a web page is no file of ours, whatever its name: a host's «please wait» page with status 200 must not stay in the cache under a hashed name
+const isPage = r => /text\/html/.test(r.headers.get('content-type') || '');
+const addFile = (d, n) => fetch(n).then(r => { if (!r.ok || isPage(r)) throw new TypeError('not a file ' + n); return d.put(n, r); });
+const store = (d, n) => d.match(n).then(hit => hit || (n === plain(n) ? addFile(d, n) : fetch(n).then(r => r.ok ? r.clone().arrayBuffer().then(b => { const h = String.fromCharCode(...new Uint8Array(b, 0, 8)); if (!/^(\/\*b375\*|Q375)/.test(h)) throw 0; return d.put(n, r); }) : Promise.reject(0)).catch(() => d.match(plain(n)).then(had => had || addFile(d, plain(n))))));
 // which of the files a page names are not in the cache (neither as named nor as the plain copy)
 const lacks = async (d, html) => { const out = []; for (const n of named(html)) if (!(await d.match(n)) && (n === plain(n) || !(await d.match(plain(n))))) out.push(n); return out; };
 // (v380-WEB) THE REFRESHED PAGE WAITS FOR ITS FILES. The background refresh used to put a new build's reader.html into this build's cache at once; on a
 // slow line, or when the app was closed then, the next start without a network opened a page whose code was not there. Now a page is stored only when
 // every file it names is stored. If some are missing, a new build is out: its own worker brings them, page and files together. Only when the stamp on
 // the server is still this worker's (the same build put up again with other content) are they fetched here, before the page.
-const keepPage = async (c, req, res) => { const html = await res.clone().text(), had = await c.match(req);
-  if (had && (await had.text()) === html) return;   // the usual start: the same page. Its files are the page's own business, a half-loaded shelf is not fetched twice
-  const d = await caches.open(DATA); let gone = await lacks(d, html);
-  if (gone.length) { const w = await fetch('./sw.js', { cache: 'no-cache' }).then(r => r.ok ? r.text() : ''); if (!w.includes("const CACHE = '" + CACHE + "'")) return;
-    await Promise.all(gone.map(n => store(d, n))); gone = await lacks(d, html); }
-  if (!gone.length) await c.put(req, res); };
+// · the same page again (the usual start): nothing to do. Its files are the page's own business, a half-loaded shelf is not fetched twice;
+// · a page that names no file where the stored one does is not the app (a host's «checking your browser»);
+// · the page is held back only while the STORED one is whole: after a first visit that was cut off the new page is taken at once, as before v488.
+const keepPage = async (c, req, res) => { const html = await res.clone().text(), had = await c.match(req).then(r => r ? r.text() : '');
+  if (html === had || (named(had).length && !named(html).length)) return;
+  const d = await caches.open(DATA), gone = await lacks(d, html);
+  if (gone.length && !(await lacks(d, had)).length) { const w = await fetch('./sw.js', { cache: 'no-cache' }).then(r => r.ok ? r.text() : ''); if (!w.includes("const CACHE = '" + CACHE + "'")) return;
+    await Promise.all(gone.map(n => store(d, n))); if ((await lacks(d, html)).length) return; }
+  await c.put(req, res); };
 // (v347) a narration file heard once stays offline: the page keeps it in qissa-narration (Narr347.prime) and plays it from
 // a blob; a version bump must not delete that cache, and the worker leaves /narration/ requests to the page.
 const NARR = 'qissa-narration';
@@ -107,7 +113,7 @@ self.addEventListener('fetch', event => {
   }
   if (HASHED.test(new URL(req.url).pathname)) {
     event.respondWith(caches.open(DATA).then(c => c.match(req).then(hit => hit || fetch(req).then(res => {
-      if (res && res.ok) c.put(req, res.clone());
+      if (res && res.ok && !isPage(res)) c.put(req, res.clone());
       return res;
     }))));
     return;
@@ -115,7 +121,7 @@ self.addEventListener('fetch', event => {
   event.respondWith(
     caches.open(CACHE).then(c => c.match(req).then(hit => {
       const refresh = fetch(req).then(res => {
-        if (res && res.ok) { const copy = res.clone(); if (hit && /text\/html/.test(res.headers.get('content-type') || '')) keepPage(c, req, copy).catch(() => {}); else c.put(req, copy); }
+        if (res && res.ok) { const copy = res.clone(); if (hit && isPage(res)) keepPage(c, req, copy).catch(() => {}); else c.put(req, copy); }
         return res;
       });
       if (hit) { refresh.catch(() => {}); return hit; }          // served from the cache; the refresh is for next time

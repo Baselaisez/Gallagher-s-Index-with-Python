@@ -7,6 +7,8 @@
  *   3  the app is closed in the middle of an update: what opens without a network is a page all of whose files are there
  *   4  the same stamp put up again with other content: the page still arrives, after its files
  *   5  the same page again, its files not all there yet (a second visit on a slow line): the worker fetches nothing on its own
+ *   6–10  a file missing on the host; the host's own page in place of the app or of a file; a first visit that was cut off; failed builds piling up
+ *         (from the review of 9cfa72f6)
  * exit 0 all right, 1 a file missing, 2 the test itself could not run */
 'use strict';
 const fs = require('fs'), vm = require('vm'), path = require('path');
@@ -43,5 +45,19 @@ const begin = async (sw0, x) => { const sw = OLD ? T('sw.js', OLD) : sw0, w = ne
   { const { w, v1 } = await begin(sw, 'js'), html = publish(w, 'c', 1, 'js', sw); await v1.get('reader.html'); await tick(80); const r = await offline(w, v1); say('4 the same stamp with other content: the new page has arrived, with its files', r.html === html && !r.miss.length, 'missing ' + (r.miss.join(' ') || 'the page itself')); }
   { const w = new World(); publish(w, 'a', 1, 'bin', sw); const v1 = w.worker(w.net.get(B + 'sw.js')); await v1.install(); await v1.activate(); w.asked = []; w.slow = async k => { w.asked.push(k.slice(B.length)); }; await v1.get('reader.html'); await tick(60);
     say('5 a second visit while the stories are still loading: the worker asks for the page and nothing beside it', w.asked.join() === 'reader.html', w.asked.join(' ')); }
+  for (const f of ['icons/icon-maskable-512.png', 'data/d1-bbbbbbbbbb.js']) { // (T1) one file of the new build is not on the host
+    const { w, v1, html } = await begin(sw, 'js'), next = publish(w, 'b', 2, 'bin', sw), was = w.net.get(B + f); w.net.delete(B + f); await w.worker(w.net.get(B + 'sw.js')).install().catch(() => {}); await v1.get('reader.html'); await tick(60); await prune(w, reader, 'a', 'js');
+    const r = await offline(w, v1); w.net.set(B + f, was); const v2 = w.worker(w.net.get(B + 'sw.js')); await v2.install(); await v2.activate(); const n = await offline(w, v2);
+    say('6 ' + f.split('/').pop() + ' of the new build is missing on the host: the old build stays whole, and the new one comes once it is there', r.html === html && !r.miss.length && n.html === next && !n.miss.length, 'missing ' + r.miss.concat(n.miss).join(' ')); }
+  { // (T3) the host answers with a page of its own, status 200
+    const { w, v1, html } = await begin(sw, 'js'); w.net.set(B + 'reader.html', '<html>checking your browser</html>'); await v1.get('reader.html'); await tick(60); const r = await offline(w, v1); say('7 a «checking your browser» page of the host does not take the app\'s place', r.html === html && !r.miss.length, r.html.slice(0, 40));
+    const w2 = new World(); publish(w2, 'a', 1, 'js', sw); const k = w2.worker(w2.net.get(B + 'sw.js')); await k.install(); await k.activate(); const f = 'data/d1-aaaaaaaaaa.js', get = w2.fetch.bind(w2); w2.fetch = async u => abs(u) === B + f ? new Res('<html>busy</html>', { type: 'text/html' }) : get(u); await k.get(f); await tick(5); w2.fetch = get;
+    const a = await k.get(f); say('8 … nor is it kept under the name of a data file', (await a.text()).startsWith('/*b375*/')); }
+  { // (B2) a first visit that was cut off, back two releases later
+    const w = new World(); publish(w, 'a', 1, 'bin', sw); const v1 = w.worker(w.net.get(B + 'sw.js')); await v1.install(); await v1.activate(); await v1.get('app-aaaaaaaaaa.js'); await tick(5); const html = publish(w, 'c', 3, 'bin', sw); for (const f of [...w.net.keys()]) if (/aaaa/.test(f)) w.net.delete(f);
+    await v1.get('reader.html'); await tick(60); const r = await (await v1.get('reader.html')).text(); say('9 back after a first visit that was cut off, the old files gone from the host: the next start is the new page, not the broken old one', r === html); }
+  { // builds that never got through do not pile up
+    const { w } = await begin(sw, 'js'); for (const [c, v] of [['b', 2], ['c', 3]]) { publish(w, c, v, 'js', sw); w.net.delete(B + `data/b1-${H(c)}.js`); await w.worker(w.net.get(B + 'sw.js')).install().catch(() => {}); await tick(20); } await prune(w, reader, 'a', 'js');
+    const left = [...w.stores.get('qissa-data').keys()].map(u => u.slice(B.length)), b = left.filter(x => /bbbb/.test(x)), c = left.filter(x => /cccc/.test(x)); say('10 of two builds that failed only the newer one\'s files stay', !b.length && c.length > 0, b.join(' ')); }
   console.log(bad ? bad + ' failure(s)' : 'the offline cache stays whole while a new build arrives'); process.exit(bad ? 1 : 0);
 })().catch(e => { console.log('sw_test could not run: ' + (e.stack || e)); process.exit(2); });
