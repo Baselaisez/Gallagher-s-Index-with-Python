@@ -61005,7 +61005,9 @@ const Ilk379 = {
   next(){ const D = this.data(), d = this.load(); return D ? D.steps.find(s => !d[s.id]) || null : null; },
   // ---- the questions: every reference resolved, the pool's order drawn once a round
   build(st){ const D = this.data(), P = {}; for (const k in st.pool) shuffle(st.pool[k].slice()).forEach((w, i) => { P["$" + k + i] = w; }); const w = x => P[x] || x;
-    return st.items.map(it => Object.assign({}, it, { w: w(it.w), x: (it.x || []).map(x => Array.isArray(x) ? [w(x[0]), x[1]] : w(x)) })); },
+    // a question asked alone is turned over half the time (near for far, in every choice), so a second round is not the first one learned by heart
+    return st.items.map(it => { const f = !it.ph && it.far !== undefined && it.k !== "say" && Math.random() < .5 ? 1 : 0, dm = k => { const m = D.dem[k]; return m && f ? this.demOf(m.g, 1 - m.far) : k; };
+      return Object.assign({}, it, { w: w(it.w), x: (it.x || []).map(x => Array.isArray(x) ? [w(x[0]), f ? 1 - x[1] : x[1]] : it.k === "dem" ? dm(x) : w(x)) }, f ? { far: 1 - it.far } : {}); }); },
   demOf(g, far){ const M = this.data().dem; return Object.keys(M).find(k => M[k].g === g && M[k].far === far); },
   // the options of a question: {k: what it stands for, w, far, dem, ok}
   opts(it){ const W = this.data().words, r = it.k === "dem" ? [{ dem: this.demOf(W[it.w].g, it.far) }, ...it.x.map(d => ({ dem: d }))] : it.k === "s2p" || it.k === "p2s" ? [{ w: it.w, far: it.far }, ...it.x.map(x => ({ w: x[0], far: x[1] }))] : [{ w: it.w }, ...it.x.map(x => ({ w: x }))];

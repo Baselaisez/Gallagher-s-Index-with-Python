@@ -23813,3 +23813,17 @@ three languages, names the book and page and lists WHAT WE CHANGED; the few phra
 - **Audit of stage three.** 17 records (13 E, 4 C), 31 in all: «أَمَسُّ» read as «أَمْسِ» and «مِتُّ» as a noun (the shadda again), «تَعَالَى» taken for the first word of what is said, the answer of a condition taken for a khabar or a ḥāl.
   The order pin 3192/1158/1 → 3218/1176/1, measured with and without on this branch (3134/1147/1 → 3160/1165/1).
 - `kitab-al-buyu` and `kitab-al-kaffarat` beside the books, line by line: section E of the survey.
+
+## v379-BEG — practice for the learner who only knows the letters
+
+- **The measure**: `tools/beginner_gauge.js capture OUT.jsonl [--reader page] [--only games|steps] [--who A,B,C]`, then `score OUT.jsonl [--games] [--sample N]`. It draws what the page would ask a new learner (A: level 1, nothing read · B: five
+  tales read · C: level 2, the level-1 shelf read) in every open game and every chapter check, and counts per question: words not met, terms not explained, more than one new thing, a second defensible option, answerable without the Arabic.
+  It cannot see that a role is arguable: read a sample by hand. The steps are scored as a ladder (what step 1 taught is known in step 2). `Ilk379.gauge(k)` hands it the steps' questions.
+- **`Ilk379`** (late; key `qissa-ilk379` {done: {id: {d, n, miss}}}) reads `FIRST379` = `content/first_steps.json` through `load_first379()` (last body slice through pubsplit.py). Nothing is scored: no XP, no Elo, no deck card.
+  Kinds: `see` a word · `say` a sentence (worked, one new thing) · `w2p` · `p2w` · `fill` · `dem` · `s2p` · `p2s` · `ta`. `ph: "half"` = half of it given. `$a0`, `$f1` are drawn from the step's pool once a round;
+  a `dem`/`s2p`/`p2s` without `ph` is turned over (near ↔ far) half the time, so **both demonstratives of every gender it uses must have been taught before it**.
+- **A wrong answer** (`why`, `easier`, `answer`): one line about the very option, an easier question of the same kind with two choices next, the first question again two later. A second miss is only explained; nobody is held in a loop.
+- **`tools/first_steps.py --check`**: the words against the level 1–2 glossaries (spelling, gender) and the covers, one right option, nothing asked before it was shown, a question between any two new things, the closing words = the story's tokens. Run it after every edit of the file.
+- The «feminine = ة» rule of step 3 holds only for the step's own words: a word such as «نَار» or «خَلِيفَة» may not enter `words` before a later step explains it (the check refuses it).
+- «Listen» shows only when `arVoice` is there (`Ilk379.voice` is the one place for recordings). The way in is `#il379Hub` on the practice page, for `state.myLevel` 1 or 2 only.
+- All of `content/first_steps.json` is `pending-scholarly-review`.
