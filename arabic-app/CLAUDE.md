@@ -23594,3 +23594,16 @@ modes, the chapters, the language (`::after`), and a word answers a tap up to 9 
 **4 · Checks on the merged tree (286f4f11 = this branch + v486).** `web_launch_test.js --site … --prev <v486's build>` 26 of 26; suite without the three locked checks 741 of 741; quick gate and inventory OK; `minify_parity` v486 ↔ this build 696 of 696
 draws equal. Engines level (`eng.js`, 4 pairs: a typed text 2,352 ↔ 2,380 ms, the shelf 5,439 ↔ 5,301 ms). v362 with 11 pairs ≤ ×1.06 (the release against itself gives ×1.06 too); v350 passes 3 of 3 on both trees. The wujūh lab's tally is counted in the
 background: a comparison that reads it too early sees «…» on either side. `split_measure.js` asks for `playwright-core` (as CI installs) since the last run of it.
+
+## v376-FQH — new Ḥanafī texts on the shelf «الْفِقْه» (2026-12-23)
+Batch 1, eight packages, 1,021 tokens, 50 new glossary keys, all `pending-scholarly-review`. Survey of 54 candidates with place, level and content concern: `research/fiqh-sources-2026-12-23.md`
+(its last part lists what is left out: intimate topics, penal law, slavery). Matn chapters (al-Qudūrī, Shamela 124336): `kitab-al-sawm-al-hilal` L4 78 w · `kitab-al-mawat` L4 139 w · `kitab-al-qada` L4 193 w ·
+`kitab-al-luqata` L5 191 w. Stories and riddles: `fiqh-sittumiat-dinar` L3 91 w · `fiqh-al-khawkha` L3 131 w · `fiqh-al-mal-al-madfun` L3 113 w (al-Ṣaymarī, Akhbār Abī Ḥanīfa) · `fiqh-la-arju-al-janna` L3 85 w (Ibn Nujaym, al-Ashbāh).
+- **The house way.** Source file first (`research/sources/<slug>-src.txt`), then `tools/authoring/author_<slug>.py` on the kit `tools/authoring/fiqh376_common.py`; `finish()` refuses a word whose letters differ from the source file's.
+  A misprint is corrected only on a named witness and declared (`FIX`), a printed vowel changed only when declared (`CHANGED`). The about note's fatwa line, the edition and the hoca's points come from `manifest_fiqh(…)`.
+- **Ids.** The fiqh shelf takes `kitab-al-*` and `fiqh-*` (reader.html, one regex). A new text also needs: `content/covers.json`, `SLUGS376`, the table in «v376-FQH» and the list in «v317» (smoke_test.js), a line in `research/sources/README.md`.
+- **Traps.** `naat` and `ma-masdariyya` are no grammar ids (`naat-sifa`, `masdar`). The level index counts sentence length: a matn sentence with two conditions is split where the grammar allows, or it reads as L5.
+  A claim about a text (who is named in it, how many words) is re-read in the source file before it goes in an about note or the survey.
+- **Audit.** 9 records, 7 E and 2 C, no authored line changed (`research/story-audit-triage-delta-fqh376.json`). What the engines misread: the answer of a condition after an indefinite («… عِلَّةٌ قَبِلَ الْإِمَامُ») taken for its naʿt;
+  the second object of a passive («قُلِّدَ الْقَضَاءَ») and the object of a doubled Form III («لَا يُسَارُّ أَحَدَهُمَا») taken for the deputy; an annexed «فَعَائِل» kept diptote; the tamyīz of twelve without its tanwīn.
+  The order audit («v334») 3065/1134/1 → 3172/1155/1 on the merged page, with and without both content waves (the proof is beside the pin).
