@@ -16,3 +16,9 @@ The other side: idea A on the same words. Whole word, paired, 95 % interval over
 
 W ships if the lower bound of the whole word is above 0 on the six books together, and the lower bound of the endings is not below -0.3 point.
 Reported beside it: each genre alone, put right and spoiled, and the loss of the cut table against the uncut one.
+
+ADDED 2026-12-23, 18:50 UTC, still before the held-out books were read by any system. Chosen on the four development sets only.
+The packed table: words written at least 6 times; a word with an added waw or fa' is left out when the word without it has the same readings, and is asked for through it; slots are
+kept only where another reading leads there (seen 8 times, half as often again as the general first). Words, marks, counts and slots lie in four runs. This is 393 KB gzip; a plain cut
+by frequency to 400 KB (words written 64 times) would have lost a third of the gain (C +2.98 against +3.84).
+Scored in the one run: this packed table (it decides), and the uncut table beside it (the loss of the cut).
