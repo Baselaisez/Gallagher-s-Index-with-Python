@@ -22,3 +22,18 @@ The packed table: words written at least 6 times; a word with an added waw or fa
 kept only where another reading leads there (seen 8 times, half as often again as the general first). Words, marks, counts and slots lie in four runs. This is 393 KB gzip; a plain cut
 by frequency to 400 KB (words written 64 times) would have lost a third of the gain (C +2.98 against +3.84).
 Scored in the one run: this packed table (it decides), and the uncut table beside it (the loss of the cut).
+
+THE ONE CLEAN RUN, 2026-12-23, 21:20 UTC. All six books passed the floor (whole words 83.2 to 90.1 %, endings 93.0 to 96.3 % against round 2's teacher). 600 pieces, 8,470 words with
+full marks, 5,913 endings. The gold is the print of each book. No other run was made; no number was changed after it.
+
+                     idea A     with W    gain [95 %]            right / spoiled   uncut table
+  six books          88.19      90.77     +2.57 [2.16, 3.00]     249 / 31          +2.86 [2.43, 3.28]   270 / 28
+  tarikh             86.99      90.90     +3.91 [2.65, 5.24]      62 / 7           +4.41
+  sira               88.04      90.58     +2.53 [1.58, 3.52]      47 / 8           +3.25
+  adab               87.75      90.36     +2.62 [1.66, 3.60]      44 / 6           +2.75
+  tafsir             87.37      89.22     +1.85 [1.06, 2.68]      26 / 3           +1.93
+  fiqh               89.15      91.22     +2.07 [1.25, 2.96]      34 / 4           +2.35
+  hadith             89.79      92.18     +2.39 [1.45, 3.38]      36 / 3           +2.32
+Endings: 5,550 of 5,913 on both sides, none changed. W SHIPS. The cut to 387 KB costs 0.29 point.
+The development sets had promised more (books C +3.69): the two numbers were chosen there. +2.57 is the figure to quote.
+The file that ships is counted again WITH the six books: 326 books, 32.6 M words, 90,525 words, 388,907 bytes. It has no figure of its own.

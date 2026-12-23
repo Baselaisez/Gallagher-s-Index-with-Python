@@ -212,6 +212,69 @@ def hybrid(page, model, how):
     return out
 
 
+CLOSE = 3.5   # nats; chosen on three open sets for the fourth, each in turn (3.5, 3.5, 3.5, 4.0), and on all four
+SIGN = {"\u064e": "a", "\u064f": "u", "\u0650": "i", "\u064b": "an", "\u064c": "un", "\u064d": "in", "\u0652": "o", "\u0670": "e"}
+
+
+def stem(v):
+    """a vowelled word → (its letters, the key class of each letter of its stem: all but the last mark, and the fatḥatān before a closing alif)"""
+    import ft_final_test as FT
+    L, C = [], []
+    for ch in nfc(v):
+        if "\u0621" <= ch <= "\u064a" and ch != "\u0640": L.append(ch); C.append(["", ""])
+        elif not C: continue
+        elif ch == "\u0651": C[-1][0] = "S"
+        elif ch in SIGN and not (SIGN[ch] == "e" and C[-1][1]): C[-1][1] = SIGN[ch]
+    c = [FT.DKEY.get(s + m or "-", s + m or "-").replace("Se", "Sa") for s, m in C]
+    return "".join(L), c[:-2 if len(c) > 2 and L[-1] in "اى" and c[-1] == "-" and c[-2] in ("an", "San") else -1]
+
+
+WEIGHT, SLOTW = 2.0, 10.0   # idea W: the weight of the books' log share, and how many words the count anywhere is worth against the count in the slot (chosen on the open sets)
+FRAME = {"-": "-", "a": "a", "u": "u", "i": "i", "=": "S", "A": "Sa", "U": "Su", "I": "Si"}; PRON = re.compile("(?:هما|كما|هم|هن|كم|كن|ها|نا|ه|ك)$")
+
+
+def counted(w, S, K, free, E, D):
+    """idea W («the books' count»): E = [(frame, times in this slot, times anywhere)] of the bare word w (qissa_core shahid378 ask); K = the classes so far, free = the
+    model's own. The inside of the word with the highest log p(model) + WEIGHT · log share is laid in; the last letter's mark, the fatḥatān before a closing alif and the vowel before an
+    attached pronoun stay: they are endings. A reading of the page taken in place of the model's free one keeps the free one's weight. On a tie the word stays as it is."""
+    import math
+    n = len(w); m = PRON.search(w) if n > 3 else None; keep = {n - 1} | ({m.start() - 1} if m else set()) | ({n - 2} if n > 2 and w[-1] in "اى" and D[K[-2]] in ("an", "San") else set()); H = {}
+    pos = [j for j in range(n) if j not in keep]; ix = {c: D.index(x) for c, x in FRAME.items()}; inside = lambda k: tuple(k[j] for j in pos); lp = lambda s: sum(math.log(max(S[j][x], 1e-9)) for j, x in zip(pos, s))
+    for f, a, b in E:
+        if len(f) == n and all(c in ix for c in f): h = H.setdefault(inside([ix[c] for c in f]), [0, 0]); h[0] += a; h[1] += b
+    if not H: return K
+    N = sum(h[1] for h in H.values()); NS = sum(h[0] for h in H.values()); a = inside(K); best = None
+    for s in [a] + [s for s in H if s != a]:
+        c = H.get(s, (0, 0)); v = (max(lp(a), lp(inside(free))) if s == a else lp(s)) + WEIGHT * math.log((c[0] + SLOTW * (c[1] + .5) / (N + 1)) / (NS + SLOTW))
+        if best is None or v > best[0]: best = (v, s)
+    K = list(K)
+    for j, x in zip(pos, best[1]): K[j] = x
+    return K
+
+
+def listed(words, probs, offers, t=CLOSE, counts=None):
+    """idea A («the page's list»): the model's form of each bare word, its stem taken from the readings the page itself offers (offers[i], its own first; None =
+    free) when the best of them lies within t nats of the free stem. probs = the letters' calibrated probabilities. The last letter's mark stays the model's.
+    counts[i] = the books' counts of the word (None = not asked): idea W on top, counted() above.
+    ft_web.js forms() is the same, step for step (harekele_equal.py)"""
+    import math, ft_final_test as FT
+    D = FT.LAB["diac"]; marks = {"-": "", "a": "َ", "u": "ُ", "i": "ِ", "o": "ْ", "an": "ً", "un": "ٌ", "in": "ٍ", "e": "ٰ", "ae": "َٰ"}
+    mark = lambda c: "ّ" + marks[c[1:] or "-"] if c[0] == "S" else marks[c]; out = []
+    for w, pr, of, E in zip(words, probs, offers, counts or [None] * len(words)):
+        S = [FT.key_probs(q) if q else None for q in pr or []]; S += [None] * (len(w) - len(S)); K = [None if s is None else FT.argmax(s) for s in S]; free = list(K)
+        if of and len(w) > 1 and None not in K:
+            lp = lambda k: sum(math.log(max(S[j][x], 1e-9)) for j, x in enumerate(k)); C = []
+            for v in of:
+                b, c = stem(v) if re.search("[ً-ْٰ]", v) else ("", [])
+                if b == w and all(x in D for x in c): C.append([D.index(x) for x in c])
+            if C:
+                k = max(C, key=lp)
+                if lp(K[:len(k)]) - lp(k) <= t: K[:len(k)] = k
+        if E and len(w) > 1 and None not in K: K = counted(w, S, K, free, E, D)
+        out.append(nfc("".join(ch + ("" if k is None else mark(D[k])) for ch, k in zip(w, K))))
+    return out
+
+
 def sheet(path, R, systems):
     """every word with every system's answer, for the owner: holds the exam's words, so it is written beside the exam only"""
     with open(path, "w", encoding="utf-8-sig", newline="") as f:
