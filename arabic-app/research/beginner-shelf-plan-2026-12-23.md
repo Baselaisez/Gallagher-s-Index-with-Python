@@ -52,3 +52,24 @@ words new to the Level 1–2 shelf in any episode; the check «v378-STO» counts
 | 8 | `rihla-08-al-safina` | 2 | 9 / 50 | 2.34 → L2 | p. 476 | 4: مَلَّاح، حَوْض، الْهِنْد، زَنْجَبِيل | بَطُّوطَة، الصِّين |
 | 9 | `rihla-09-rajul-min-sabta` | 2 | 9 / 55 | 2.45 → L2 | pp. 531–532 | 1: سَبْتَة | بَطُّوطَة، بِلَاد، الصِّين، طَنْجَة، تُونِس |
 | 10 | `rihla-10-khayl-al-bahr` | 2 | 10 / 58 | 2.10 → L2 | pp. 574–582 | 3: فَاس، جَمَل، رِحْلَة | بَطُّوطَة، بِلَاد |
+
+## Round 379 — twelve more single tales (six of Level 1, six of Level 2)
+
+After Ibn al-Muqaffaʿ's Kalīla wa-Dimna (26537) and Ibn al-Jawzī's Akhbār al-Ḥamqā (11068); retold, not the books' text. «New words» = not yet met at the tale's level or
+below; most of them stand on the shelf at a higher level already. New to the whole shelf are eleven: حَجَلَة، عَدَس، حِنْطَة، خُرْطُوم، تِين، غَيْلَم، عَنْز، سِنَّوْر، عِرْس (in ابْنُ عِرْسٍ)، عَجَلَة، زَارِع —
+nouns, no verb. The check «v379-STO» counts them again.
+
+| # | story | level | sentences / words | index → tool | book, page | new words | words that come back from the tales above |
+|---|---|---|---|---|---|---|---|
+| 1 | `sahl-al-hajala` | 1 | 9 / 38 | 2.13 → L2 | 26537, p. 292 | 3: حَجَلَة، مَشْي، قَبِيح | — |
+| 2 | `sahl-qamis-juha` | 1 | 9 / 50 | 2.10 → L2 | 11068, p. 35 | 0: — | — |
+| 3 | `sahl-al-qird-wa-al-adas` | 1 | 9 / 49 | 2.05 → L2 | 26537, p. 281 | 2: عَدَس، حَبَّة | — |
+| 4 | `sahl-qamis-al-sariq` | 1 | 9 / 46 | 2.06 → L2 | 26537, p. 56–57 | 2: هَرَبَ، حِنْطَة | — |
+| 5 | `sahl-al-aqwa` | 1 | 9 / 59 | 1.94 → L2 | 26537, p. 214–215 | 1: سَتَرَ | — |
+| 6 | `sahl-al-kabsh-wa-al-kalb` | 1 | 9 / 54 | 1.82 → L2 | 26537, p. 207 | 0: — | — |
+| 7 | `sahl-al-arnab-wa-al-fil` | 2 | 10 / 76 | 2.03 → L2 | 26537, p. 199–201 | 1: خُرْطُوم | — |
+| 8 | `sahl-al-qird-wa-al-ghaylam` | 2 | 11 / 70 | 2.37 → L2 | 26537, p. 224–228 | 4: دَوَاء، غَيْلَم، تِين، ظَهْر | — |
+| 9 | `sahl-jarrat-al-asal` | 2 | 9 / 53 | 2.47 → L2 | 26537, p. 233–234 | 4: أَدَب، عَنْز، عَسَل، بَقَر | — |
+| 10 | `sahl-al-far-wa-al-sinnawr` | 2 | 11 / 78 | 2.21 → L2 | 26537, p. 237–244 | 1: سِنَّوْر | — |
+| 11 | `sahl-ibn-irs` | 2 | 9 / 57 | 2.48 → L2 | 26537, p. 235–236 | 3: عَجَلَة، عِرْس، ثَمَرَة | — |
+| 12 | `sahl-amal-yawm` | 2 | 12 / 79 | 2.33 → L2 | 26537, p. 300–305 | 1: زَارِع | — |
