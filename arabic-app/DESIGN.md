@@ -1311,3 +1311,12 @@ its size and gets v320's invisible 44 px hit area, a control in a sheet grows; r
 - **A slip comes back in another sentence** (`.slip378`), answered by tapping the word. A wrong tap has one button only.
 - **The masʾala map** (`.ms378`) is quiet: lines, no colour code beyond one filled chip for farḍ, no count, no reward; the book's note stands over it.
 - Progress in a round and in a story is drawn as plain segments (`.seg376`). Beads were tried and dropped: too near to an object of worship.
+
+## v377 — Pictures: painted scenes, the road, the opening, the cards
+
+- **Reading comes first.** A story with a painting shows its first sentence at 470 px or less on a phone of 390 × 844, and whole above the bar on 360 × 640. The room comes from the picture's height and the head's spacing, never from the size of the Arabic.
+- **A painting shows a line of its own story** (`content/scenes.json` → `line`), without a human figure, face, hand or silhouette, a prophet, a companion, an angel, or a light that could be read as revelation. No text in a picture. A picture that breaks a rule is made again, not cropped into shape.
+- **Fixed places.** Scene 780 × 390, at most 45 KB; road tile 390 × 260 at 1.5×, six under 60 KB; small picture 160 px, 6 KB; the opening's seven files under 60 KB. The place is there before the picture, so nothing jumps.
+- **The opening** (first visit, and «watch again» in the settings): a lantern is lit, a book opens, the road rises out of it. Transform and opacity only. It leaves the moment the app is ready, at a tap or a key. The light is the lamp's: the book itself never shines.
+- **The cards.** Untouched: the picture alone. In hand: ring and bar. Finished: an illuminated frame and a gold seal. The states differ in shape, not only in colour. A press: the picture gives way, one light passes, under half a second.
+- **Still means still**: with reduced motion or the motion setting off, no opening, no light, no settling frame.
