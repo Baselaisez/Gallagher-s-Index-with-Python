@@ -4748,7 +4748,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
       let n = 0, ok = 0, skipped = 0;
       STORIES.forEach(st => (st.chapters || []).forEach(ch => ch.sentences.forEach(sen => {
         const text = sen.tokens.map(t => t.s.full).join(' ');
-        let rows; try { rows = SentenceAnalyzer.analyze(text); } catch (e) { return; }
+        let rows; try { rows = Shelf377.rows(text); } catch (e) { return; }
         if (rows.length !== sen.tokens.length) return;
         sen.tokens.forEach((t, i) => {
           const m = /مُتَعَلِّقٌ\s+بِـ?«?([^»,.،]+)»?/.exec((t.irab || {}).ar || '');
@@ -4768,6 +4768,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
           }
         });
       })));
+      Shelf377.done();
       // chapter 23 was written as the engine's worked example: four jarr-
       // majrurs on four different kinds of governor
       const rows23 = SentenceAnalyzer.analyze('عَالِمًا بِالسِّيَاسَةِ وَإِقَامَةِ الْحُدُودِ قَادِرًا عَلَى الذَّبِّ عَنْ حَوْزَةِ الْإِسْلَامِ');
@@ -4835,7 +4836,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
       let n = 0, t1 = 0, t2 = 0, silent = 0, headOpen = 0, headN = 0;
       STORIES.forEach(st => (st.chapters || []).forEach(ch => ch.sentences.forEach(sen => {
         const text = sen.tokens.map(t => t.s.full).join(' ');
-        let rows; try { rows = SentenceAnalyzer.analyze(text); } catch (e) { return; }
+        let rows; try { rows = Shelf377.rows(text); } catch (e) { return; }
         if (rows.length !== sen.tokens.length) return;
         sen.tokens.forEach((t, i) => {
           const g = gold((t.irab || {}).ar || '');
@@ -4850,6 +4851,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
           if (i === 0) { headN++; if (w.slice(0, 2).map(x => x.k).join() === 'atf,istinaf') headOpen++; }
         });
       })));
+      Shelf377.done();
       const one = (txt, k) => { const rows = SentenceAnalyzer.analyze(txt);
         const w = WawEngine.rank(rows, k); return w.length ? w[0].k : null; };
       return { n, silent, t1: Math.round(t1 / n * 1000) / 10, t2: Math.round(t2 / n * 1000) / 10,
@@ -5726,7 +5728,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
       const confuse = {};
       STORIES.forEach(st => (st.chapters || []).forEach(ch => ch.sentences.forEach(sen => {
         const text = sen.tokens.map(t => t.s.full).join(' ');
-        let rows; try { rows = SentenceAnalyzer.analyze(text); } catch (e) { return; }
+        let rows; try { rows = Shelf377.rows(text); } catch (e) { return; }
         // the analyzer must split a sentence exactly as the corpus tokenised it
         if (rows.length !== sen.tokens.length) { misaligned += sen.tokens.length; return; }
         rows.forEach((row, i) => {
@@ -5738,6 +5740,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
           else confuse[gold + '→' + got] = (confuse[gold + '→' + got] || 0) + 1;
         });
       })));
+      Shelf377.done();
       return { n, misaligned, ms: Math.round(performance.now() - t0),
                acc: Math.round(ok / n * 1000) / 10,
                worst: Object.entries(confuse).sort((a, b) => b[1] - a[1]).slice(0, 3) };
@@ -11594,7 +11597,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
       STORIES.forEach(st => st.chapters.forEach(ch => ch.sentences.forEach(sen => {
         const text = sen.tokens.map(t => t.s.full).join(' ');
         let rows = [];
-        try { rows = SentenceAnalyzer.analyze(text) || []; } catch (e) {}
+        try { rows = Shelf377.rows(text) || []; } catch (e) {}
         sen.tokens.forEach((t, i) => {
           try {
             const r2 = rows[i] || {};
@@ -11606,6 +11609,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
           } catch (e) {}
         });
       })));
+      Shelf377.done();
       const pct = judged ? Math.round(agree / judged * 1000) / 10 : 0;
       // …and the tahqiq panel renders the case column from the same object
       const sen0 = STORIES.find(s => s.id === 'talkhis-al-miftah').chapters[0].sentences[0];
@@ -18530,12 +18534,12 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
       const o = {}; for (const [k] of SP) o[k] = { both: 0, contra: [] };
       for (const st of STORIES) for (const ch of (st.chapters || [])) for (const sn of (ch.sentences || [])) { const T = sn.tokens || []; let rows = null;
         for (let i = 0; i < T.length; i++) { const wb = stripAr(String(T[i].s.full || '')).replace(/[^ء-ي]/g, '').replace(/[أإآ]/g, 'ا'); let E = null;
-          for (const [k, w, a, e] of SP) { if (!w.test(wb)) continue; if (!rows) { try { rows = SentenceAnalyzer.analyze(T.map(t => t.s.full).join(' ')); } catch (x) { rows = []; } if (rows.length !== T.length) rows = []; } if (!rows.length) break;
-            if (E === null) { try { E = S((Murib.line(rows, i) || {}).ar).replace(/\s+$/, ''); } catch (x) { E = ''; } }
+          for (const [k, w, a, e] of SP) { if (!w.test(wb)) continue; if (!rows) { try { rows = Shelf377.rows(T.map(t => t.s.full).join(' ')); } catch (x) { rows = []; } if (rows.length !== T.length) rows = []; } if (!rows.length) break;
+            if (E === null) { try { E = S(Shelf377.line(rows, i).ar).replace(/\s+$/, ''); } catch (x) { E = ''; } }
             const A = S((T[i].irab || {}).ar); const em = e.test(E.replace(/\.$/, '')), am = a.test(A);
             const silent = k === 'fiveRaf' ? !/مبني|مجزوم|منصوب|حذف النون/.test(A) : k === 'fasl' ? /او مبتدا ثان/.test(E) : false;   // an author who names no sign is silent; an offered faṣl names the author's reading too
             if (em && am) o[k].both++; else if (em && A && !am && !silent && !/لفظ محكي|قصد لفظه/.test(A) && k !== 'dem') o[k].contra.push(st.id + ':' + ch.n + ':' + sn.id + ':' + (i + 1)); } } }
-      return o; });
+      return Shelf377.done(o); });
     const F = { fiveRaf: 620, qasam: 29, qabl: 14, dem: 70, fasl: 10, fujaa: 6, idhaFail: 5 };
     for (const [k, f] of Object.entries(F)) if (r[k].both < f) throw new Error(k + ': agreeing ' + r[k].both + ' < ' + f);
     const KNOWN = new Set(['aqaid-ahl-al-sunna:7:s3:6', 'marah-al-arwah:29:s6:11', 'izhar-al-asrar:20:s8:24']);   // compatible facts, each read (CLAUDE.md v342-N)
@@ -21058,9 +21062,9 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       for (const st of STORIES) for (const ch of (st.chapters || [])) for (const sn of (ch.sentences || [])) { const T = sn.tokens || []; if (!T.length) continue; let rows = null;
         for (let i = 0; i < T.length; i++) { const A = S((T[i].irab || {}).ar); if (!A) continue; const wb = stripAr(String(T[i].s.full || '')).replace(/[^ء-ي]/g, '').replace(/[أإآ]/g, 'ا'); let Eg = null;
           for (const k in SP) { const [re, w] = SP[k]; if ((w && !w.test(wb)) || !re.test(A)) continue;
-            if (!rows) { try { rows = SentenceAnalyzer.analyze(T.map(t => t.s.full).join(' ')); } catch (e) { rows = []; } if (rows.length !== T.length) rows = []; } if (!rows.length) break;
-            if (Eg === null) { try { Eg = S((Murib.line(rows, i) || {}).ar); } catch (e) { Eg = ''; } } if (re.test(Eg)) o[k]++; } } }
-      return o; });
+            if (!rows) { try { rows = Shelf377.rows(T.map(t => t.s.full).join(' ')); } catch (e) { rows = []; } if (rows.length !== T.length) rows = []; } if (!rows.length) break;
+            if (Eg === null) { try { Eg = S(Shelf377.line(rows, i).ar); } catch (e) { Eg = ''; } } if (re.test(Eg)) o[k]++; } } }
+      return Shelf377.done(o); });
     const FLOOR = { jazm: 149, five: 96, istif: 5, muakh: 9, laamr: 4, nun: 268, tahdid: 6, mamnu: 489 };
     const low = Object.keys(FLOOR).filter(k => m[k] < FLOOR[k]);
     if (low.length) throw new Error('agreement fell: ' + JSON.stringify({ m, FLOOR }));
@@ -24550,9 +24554,9 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       const vOf = t => { const m = String(t || '').normalize('NFC').match(/مَبْنِيٌّ (?:لِلْمَجْهُولِ |لِلْمَعْلُومِ )?عَلَى (الْفَتْحِ|الضَّمِّ|السُّكُونِ)(?! الْمُقَدَّرِ)/); return m ? V[m[1]] : null; };   /* (v368-N) «مَبْنِيٌّ لِلْمَجْهُولِ عَلَى الْفَتْحِ» is the verb's own bināʾ: read it, not the pronoun's sukūn later in the line */
       for (const st of STORIES) for (const c of st.chapters) for (const sn of c.sentences || []) { const T = sn.tokens || [];
         const need = T.map((t, i) => (t.pos === 'verb' && vOf((t.irab || {}).ar)) ? i : -1).filter(i => i >= 0); if (!need.length) continue;
-        let rows; try { rows = SentenceAnalyzer.analyze(T.map(t => t.s.full).join(' ')); } catch (e) { continue; } if (!rows || rows.length !== T.length) continue;
+        let rows; try { rows = Shelf377.rows(T.map(t => t.s.full).join(' ')); } catch (e) { continue; } if (!rows || rows.length !== T.length) continue;
         for (const i of need) { let bv = null; try { bv = Murib.binaVowel(rows[i]); } catch (e) {} const e = bv && vOf(bv.ar); if (!e) continue; if (e === vOf(T[i].irab.ar)) agree++; else dis++; } }
-      return { cases, agree, dis };
+      return Shelf377.done({ cases, agree, dis });
     });
     const c = r.cases;
     if (!/مَبْنِيٌّ عَلَى السُّكُونِ لِاتِّصَالِهِ بِضَمِيرِ رَفْعٍ مُتَحَرِّكٍ/.test(c.sukun) || !/مَبْنِيٌّ عَلَى الضَّمِّ لِاتِّصَالِهِ بِوَاوِ الْجَمَاعَةِ/.test(c.damm) || !/مَبْنِيٌّ عَلَى الْفَتْحِ،/.test(c.fath)) throw new Error('the three vowels of the māḍī: ' + J(c));
@@ -24580,10 +24584,10 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       for (const st of STORIES) for (const ch of st.chapters) for (const sn of ch.sentences || []) { const T = sn.tokens || [];
         const cand = T.map((t, i) => t.pos === 'verb' && /^[وفل]?[يتنأ]/.test(stripAr(t.s.full)) ? i : -1).filter(i => i >= 0); if (!cand.length) continue; let rows = null;
         for (const i of cand) { const a = cls((T[i].irab || {}).ar); if (!a) continue;
-          if (!rows) { try { rows = SentenceAnalyzer.analyze(T.map(t => t.s.full).join(' ')); } catch (e) { break; } if (!rows || rows.length !== T.length) break; }
-          let ln = ''; try { ln = (Murib.line(rows, i) || {}).ar || ''; } catch (e) {}
+          if (!rows) { try { rows = Shelf377.rows(T.map(t => t.s.full).join(' ')); } catch (e) { break; } if (!rows || rows.length !== T.length) break; }
+          let ln = ''; try { ln = Shelf377.line(rows, i).ar || ''; } catch (e) {}
           if (!/لِلثِّقَلِ|لِلتَّعَذُّرِ|حَذْفُ حَرْفِ الْعِلَّةِ/.test(ln)) continue; const e = /حَذْفُ حَرْفِ الْعِلَّةِ/.test(ln) ? 'hadhf' : 'taqdir'; if (e === a) agree++; else dis++; } }
-      return { c, agree, dis };
+      return Shelf377.done({ c, agree, dis });
     });
     const c = r.c;
     if (!/الضَّمَّةُ الْمُقَدَّرَةُ عَلَى الْيَاءِ لِلثِّقَلِ/.test(c.bakī) || !/الضَّمَّةُ الْمُقَدَّرَةُ عَلَى الْوَاوِ لِلثِّقَلِ/.test(c.yadʿū) || !/الضَّمَّةُ الْمُقَدَّرَةُ عَلَى الْأَلِفِ لِلتَّعَذُّرِ/.test(c.yarḍā)) throw new Error('the estimated ḍamma: ' + J(c));
@@ -24619,10 +24623,10 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       let agree = 0, dis = 0; const list = [];
       for (const st of STORIES) for (const ch of st.chapters) for (const sn of ch.sentences || []) { const T = sn.tokens || [];
         if (!T.some(t => /^(?:[وف]َ)?[ء-ي][ُِ]/.test(String(t.s.full).normalize('NFC')))) continue;
-        let rows; try { rows = SentenceAnalyzer.analyze(T.map(t => t.s.full).join(' ')); } catch (e) { continue; } if (!rows || rows.length !== T.length) continue;
+        let rows; try { rows = Shelf377.rows(T.map(t => t.s.full).join(' ')); } catch (e) { continue; } if (!rows || rows.length !== T.length) continue;
         rows.forEach((x, i) => { if (!/^(ajwaf|mudaaf|faul)$/.test(x.__passive326 || '')) return; const a = String((T[i].irab || {}).ar || '');
           if (T[i].pos === 'verb' && /مَجْهُول/.test(a)) agree++; else { dis++; list.push(st.id + ':' + T[i].s.full); } }); }
-      return { c, agree, dis, list };
+      return Shelf377.done({ c, agree, dis, list });
     });
     const c = r.c, maj = x => x.kind === 'verb' && x.t === 'majhulMazi' && /فِعْلٌ مَاضٍ مَبْنِيٌّ لِلْمَجْهُولِ/.test(x.line);
     if (!maj(c.sima[0]) || !/نَائِبُ فَاعِلٍ/.test(c.sima[1].line)) throw new Error('صِيمَ رَمَضَانُ: ' + J(c.sima));
@@ -24643,10 +24647,10 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       let agree = 0, dis = 0, verb = 0, verbDis = 0; const list = [];
       for (const st of STORIES) for (const ch of st.chapters) for (const sn of ch.sentences || []) { const T = sn.tokens || [];
         const cand = T.map((t, i) => { const f = String(t.s.full).normalize('NFC').replace(/[«»،.:!؟؛]/g, ''); return /ن(?:َّ|َّ|ِّ|ِّ)(?:هُمَا|كُمَا|هُمْ|كُمْ|كُنَّ|هُنَّ|نِي|نَا|هَا|هُ|كَ|كِ)?$/.test(f) && /^(?:[وف]َ)?(?:لَ)?[يتنأ][َُ]/.test(f) ? i : -1; }).filter(i => i >= 0); if (!cand.length) continue;
-        let rows; try { rows = SentenceAnalyzer.analyze(T.map(t => t.s.full).join(' ')); } catch (e) { continue; } if (!rows || rows.length !== T.length) continue;
+        let rows; try { rows = Shelf377.rows(T.map(t => t.s.full).join(' ')); } catch (e) { continue; } if (!rows || rows.length !== T.length) continue;
         for (const i of cand) { const x = rows[i]; if (!x.tawkid326) continue; if (T[i].pos === 'verb') verb++; else verbDis++;
           const au = cls((T[i].irab || {}).ar); if (!au) continue; const en = x.tawkid326.bina; if (au === en) agree++; else { dis++; list.push(st.id + ':' + T[i].s.full); } } }
-      return { c, agree, dis, verb, verbDis, list };
+      return Shelf377.done({ c, agree, dis, verb, verbDis, list });
     });
     const c = r.c;
     if (c.uadh.kind !== 'verb' || !/مَبْنِيٌّ عَلَى الْفَتْحِ لِاتِّصَالِهِ بِنُونِ التَّوْكِيدِ/.test(c.uadh.line) || !/الْمَفْعُولُ بِهِ/.test(c.uadh.line) || /مُضَافٌ إِلَيْهِ/.test(c.uadh.line) || !/جَوَابِ الْقَسَمِ/.test(c.uadh.line)) throw new Error('لَأُعَذِّبَنَّهُ: ' + J(c.uadh));
@@ -24665,11 +24669,11 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       let agree = 0, dis = 0; const list = [];
       for (const st of STORIES) for (const ch of st.chapters) for (const sn of ch.sentences || []) { const T = sn.tokens || [];
         if (!T.some(t => /ً/.test(String(t.s.full)))) continue;
-        let rows; try { rows = SentenceAnalyzer.analyze(T.map(t => t.s.full).join(' ')); } catch (e) { continue; } if (!rows || rows.length !== T.length) continue;
+        let rows; try { rows = Shelf377.rows(T.map(t => t.s.full).join(' ')); } catch (e) { continue; } if (!rows || rows.length !== T.length) continue;
         let d; try { d = DabtEngine.decide(rows); } catch (e) { continue; }
         (d.out || []).forEach((o, i) => { if (!o || !o.v326) return; const a = String((T[i].irab || {}).ar || '').normalize('NFC');
           if ((o.rule === 'tamyiz' ? /تَمْيِيز/ : /حَال/).test(a)) agree++; else { dis++; list.push(st.id + ':' + T[i].s.full + '→' + o.rule); } }); }
-      return { c, pat, agree, dis, list };
+      return Shelf377.done({ c, pat, agree, dis, list });
     });
     const c = r.c, p = r.pat;
     if (!/تَمْيِيزٌ — الْفِعْلُ «حَسُنَ» لَازِمٌ بِوَزْنِهِ «فَعُلَ \(بَابُ كَرُمَ\)»/.test(c.hasuna[2].line) || /مَفْعُولٌ بِهِ/.test(c.hasuna[2].line)) throw new Error('حَسُنَ الطَّالِبُ خُلُقًا: ' + J(c.hasuna));
@@ -24693,10 +24697,10 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       let agree = 0, dis = 0, decided = 0; const list = [];
       for (const st of STORIES) for (const ch of st.chapters) for (const sn of ch.sentences || []) { const T = sn.tokens || [];
         const idx = T.map((t, i) => /^(?:[وف]َ?)?أَ?(?:ن[ِْ]|ل[َّ]{2}ا)$/.test(String(t.s.full).normalize('NFC').replace(/[«»"،؛.:!؟]/g, '')) ? i : -1).filter(i => i >= 0); if (!idx.length) continue;
-        let rows; try { rows = SentenceAnalyzer.analyze(T.map(t => t.s.full).join(' ')); } catch (e) { continue; } if (!rows || rows.length !== T.length) continue;
-        for (const i of idx) { let ln = ''; try { ln = (Murib.line(rows, i) || {}).ar || ''; } catch (e) {} const e = ecls(ln), a = cls((T[i].irab || {}).ar); if (e === 'hedge' || e === 'other') continue; decided++; if (!a || a === 'other') continue;
+        let rows; try { rows = Shelf377.rows(T.map(t => t.s.full).join(' ')); } catch (e) { continue; } if (!rows || rows.length !== T.length) continue;
+        for (const i of idx) { let ln = ''; try { ln = Shelf377.line(rows, i).ar || ''; } catch (e) {} const e = ecls(ln), a = cls((T[i].irab || {}).ar); if (e === 'hedge' || e === 'other') continue; decided++; if (!a || a === 'other') continue;
           if (a === e) agree++; else { dis++; list.push(st.id + ':' + ch.n + ':' + sn.id + ':' + (i + 1)); } } }
-      return { c, agree, dis, decided, list };
+      return Shelf377.done({ c, agree, dis, decided, list });
     });
     const c = r.c;
     if (!/^حَرْفٌ مَصْدَرِيٌّ وَنَصْبٍ،/.test(c.nasb) || /مُخَفَّفَةٌ/.test(c.nasb)) throw new Error('أَنْ before a manṣūb muḍāriʿ: ' + J(c.nasb));
@@ -24717,11 +24721,11 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       let both = 0, fp = 0, auth = 0; const list = [];
       for (const st of STORIES) for (const ch of st.chapters) for (const sn of ch.sentences || []) { const T = sn.tokens || [];
         if (!T.some(t => t.pos === 'noun' && /َ[هكني]/.test(String(t.s.full).normalize('NFC')))) continue;
-        let rows; try { rows = SentenceAnalyzer.analyze(T.map(t => t.s.full).join(' ')); } catch (e) { continue; } if (!rows || rows.length !== T.length) continue;
+        let rows; try { rows = Shelf377.rows(T.map(t => t.s.full).join(' ')); } catch (e) { continue; } if (!rows || rows.length !== T.length) continue;
         rows.forEach((x, i) => { if (!(x.kind || '').startsWith('noun') || !ENC.test(x.enc || '') || T[i].pos !== 'noun' || !/َ$/.test(host(x).replace(/ّ/g, ''))) return;
-          const am = /مفعول (به|أول|اول|ثان)/.test(stripAr(String((T[i].irab || {}).ar || ''))); let ln = ''; try { ln = (Murib.line(rows, i) || {}).ar || ''; } catch (e) {} const em = /مَفْعُولٌ بِهِ/.test(ln.normalize('NFC'));
+          const am = /مفعول (به|أول|اول|ثان)/.test(stripAr(String((T[i].irab || {}).ar || ''))); let ln = ''; try { ln = Shelf377.line(rows, i).ar || ''; } catch (e) {} const em = /مَفْعُولٌ بِهِ/.test(ln.normalize('NFC'));
           if (am) auth++; if (am && em) both++; if (!am && em) { fp++; list.push(st.id + ':' + ch.n + ':' + sn.id + ':' + (i + 1)); } }); }
-      return { c, both, fp, auth, list };
+      return Shelf377.done({ c, both, fp, auth, list });
     });
     const c = r.c, obj = l => /مَفْعُولٌ بِهِ، وَالضَّمِيرُ مُضَافٌ إِلَيْهِ/.test(l);
     if (!obj(c.sahib) || !obj(c.ras) || !obj(c.mata)) throw new Error('the object with its pronoun: ' + J(c));
@@ -24748,13 +24752,13 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       let agree = 0, dis = 0, hid = 0, hidAuth = 0; const list = [];
       for (const st of STORIES) for (const ch of st.chapters) for (const sn of ch.sentences || []) { const T = sn.tokens || [];
         const need = T.map((t, i) => t.pos === 'verb' && FAM.test(stripAr(String(t.s.full)).replace(/[^ء-ي]/g, '')) ? i : -1).filter(i => i >= 0); if (!need.length) continue;
-        let rows; try { rows = SentenceAnalyzer.analyze(T.map(t => t.s.full).join(' ')); } catch (e) { continue; } if (!rows || rows.length !== T.length) continue;
-        for (const i of need) { const a = stripAr(String((T[i].irab || {}).ar || '')); let ln = ''; try { ln = (Murib.line(rows, i) || {}).ar || ''; } catch (e) {} const l = stripAr(ln);
+        let rows; try { rows = Shelf377.rows(T.map(t => t.s.full).join(' ')); } catch (e) { continue; } if (!rows || rows.length !== T.length) continue;
+        for (const i of need) { const a = stripAr(String((T[i].irab || {}).ar || '')); let ln = ''; try { ln = Shelf377.line(rows, i).ar || ''; } catch (e) {} const l = stripAr(ln);
           const aIsm = /اسمها|اسمه(?![ء-ي])|اسم (كان|صار|ليس|أصبح|اصبح|دام|زال|ظل|بات|أمسى)|في محل رفع اسم/.test(a), aFail = /فاعل/.test(a) && !aIsm;
           const eIsm = /اسمها/.test(l) && !/فاعل/.test(l), eFail = /الفاعل|فاعل/.test(l) && !/اسمها|اسمه/.test(l);
           if (/واسمها ضمير مستتر|اسمها ضمير مستتر/.test(a)) { hidAuth++; if (/واسمها ضمير مستتر/.test(l)) hid++; }
           if (aIsm && eIsm) agree++; else if ((aIsm && eFail) || (aFail && eIsm)) { dis++; list.push(st.id + ':' + ch.n + ':' + sn.id + ':' + (i + 1)); } } }
-      return { c, agree, dis, hid, hidAuth, list };
+      return Shelf377.done({ c, agree, dis, hid, hidAuth, list });
     });
     const c = r.c, hidden = /وَاسْمُهَا ضَمِيرٌ مُسْتَتِرٌ (?:جَوَازًا |وُجُوبًا )?تَقْدِيرُهُ «(?:هُوَ|أَنَا|نَحْنُ)»/;
     if (!hidden.test(c.kana) || !hidden.test(c.sara) || /الْفَاعِلُ/.test(c.kana + c.sara)) throw new Error('the concealed ism: ' + J([c.kana, c.sara]));
@@ -24805,14 +24809,14 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       const V333 = ['muhammad-ibn-zayd-wa-al-umawi','siyar-abi-hanifa','siyar-ibn-al-mubarak','siyar-al-shaykh-al-mufid','muallaqat-zuhayr','muallaqat-imri-al-qays','muallaqat-antara','muallaqat-labid','muallaqat-tarafa','muallaqat-amr-ibn-kulthum','muallaqat-al-harith'];   /* (v337) and ʿAmr ibn Kulthūm's and al-Ḥārith's — (v335) and ʿAntara's and Labīd's, (v336) and Ṭarafa's, received like them; (v348-A) the proverbs' shelf (mathal-*), received like them, is measured with them by its id — the older shelf back at its own numbers */
       let n = 0, ok = 0, nn = 0, nok = 0, litMd = 0, n3 = 0, ok3 = 0;
       STORIES.forEach(st => (st.chapters || []).forEach(ch => ch.sentences.forEach(sen => {
-        let rows; try { rows = SentenceAnalyzer.analyze(sen.tokens.map(t => t.s.full).join(' ')); } catch (e) { return; } if (rows.length !== sen.tokens.length) return;
+        let rows; try { rows = Shelf377.rows(sen.tokens.map(t => t.s.full).join(' ')); } catch (e) { return; } if (rows.length !== sen.tokens.length) return;
         sen.tokens.forEach((t, i) => { const m = /مُتَعَلِّقٌ\s+بِـ?«?([^»,.،]+)»?/.exec((t.irab || {}).ar || ''); if (!m) return;
           const want = m[1].trim(), md = /مَحْذُوف/.test(want), w = flat(want).replace(/^ال/, '');
           const literal = rows.some(x => { const a = flat(x.w); return w.length > 1 && (a.includes(w) || w.includes(a.replace(/^ال/, ''))); }); if (!md && !literal) return;
           const got = TaalluqEngine.of(rows, i); let hit = 0;
           if (md) hit = got && got.kind === 'mahdhuf' ? 1 : 0; else if (got && got.kind === 'found') { const a = flat(got.word); if (a.includes(w) || w.includes(a.replace(/^ال/, ''))) hit = 1; }
           if (NEW.includes(st.id)) { nn++; nok += hit; } else if (V333.includes(st.id) || /^mathal-/.test(st.id)) { n3++; ok3 += hit; } else { n++; ok += hit; if (!md && got && got.kind === 'mahdhuf') litMd++; } }); })));
-      return { c, n, ok, acc: Math.round(ok / n * 1000) / 10, nn, nok, litMd, n3, ok3 };
+      return Shelf377.done({ c, n, ok, acc: Math.round(ok / n * 1000) / 10, nn, nok, litMd, n3, ok3 });
     });
     const c = r.c, md = (x, seat) => x.kind === 'mahdhuf' && (!seat || x.seat === seat) && /مُتَعَلِّقٌ بِمَحْذُوفٍ/.test(x.text);
     if (!md(c.kanaQ, 'kanaMuqaddam') || !md(c.kanaK, 'kanaKhabar') || !md(c.laysa, 'kanaMuqaddam') || !/خَبَرُ «(وَ)?كَانَ» مُقَدَّمٌ/.test(c.kanaQ.text)) throw new Error('the khabar of kāna: ' + J([c.kanaQ, c.kanaK, c.laysa]));
@@ -24844,11 +24848,11 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       let auth = 0, agree = 0, extra = 0, rdis = 0; const list = [];
       for (const st of STORIES) for (const ch of st.chapters) for (const sn of ch.sentences || []) { const T = sn.tokens || [];
         if (!T.some(t => t.pos === 'verb')) continue;
-        let rows; try { rows = SentenceAnalyzer.analyze(T.map(t => t.s.full).join(' ')); } catch (e) { continue; } if (!rows || rows.length !== T.length) continue;
+        let rows; try { rows = Shelf377.rows(T.map(t => t.s.full).join(' ')); } catch (e) { continue; } if (!rows || rows.length !== T.length) continue;
         rows.forEach((x, i) => { if (!(x.kind || '').startsWith('verb')) return; const a = S((T[i].irab || {}).ar), am = /ب[أا]ن (?:ال)?مضمرة/.test(a);   /* (v373-INT) «مَنْصُوبٌ بِأَنِ الْمُضْمَرَةِ بَعْدَ «حَتَّى»» names it as well (the Ṭabaqāt's, al-Nadwī's and the Ḥayāt's lines): counted as agreeing, not as an extra */
-          let ln = ''; try { ln = (Murib.line(rows, i) || {}).ar || ''; } catch (e) {} const em = /مُضْمَرَةٍ/.test(ln);
+          let ln = ''; try { ln = Shelf377.line(rows, i).ar || ''; } catch (e) {} const em = /مُضْمَرَةٍ/.test(ln);
           if (am) auth++; if (am && em) { agree++; const ra = rul(a), re = rul(ln); if (ra && ra !== re) { rdis++; list.push(st.id + ':' + ch.n + ':' + sn.id + ':' + i); } } if (em && !am) extra++; }); }
-      return { c, auth, agree, extra, rdis, list };
+      return Shelf377.done({ c, auth, agree, extra, rdis, list });
     });
     const c = r.c, has = (l, k) => new RegExp('مَنْصُوبٌ بِأَنْ مُضْمَرَةٍ ' + k).test(l);
     if (!has(c.lam, 'جَوَازًا بَعْدَ لَامِ التَّعْلِيلِ') || !has(c.five, 'جَوَازًا بَعْدَ لَامِ التَّعْلِيلِ')) throw new Error('after the lām of taʿlīl: ' + J([c.lam, c.five]));
@@ -24867,12 +24871,12 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       const Z = /^(مع|عند|لدى|لدي|لدن|بين|فوق|تحت|امام|أمام|خلف|وراء|حول|قبل|بعد|دون|قدام|يمين|شمال|ازاء|إزاء|حذاء|تلقاء|وسط|تجاه)$/, P = /^(ه|ها|هم|هما|هن|ك|كم|كما|كن|ي|نا)$/;
       let auth = 0, both = 0, extra = 0; const list = [];
       for (const st of STORIES) for (const ch of st.chapters) for (const sn of ch.sentences || []) { const T = sn.tokens || [];
-        let rows; try { rows = SentenceAnalyzer.analyze(T.map(t => t.s.full).join(' ')); } catch (e) { continue; } if (!rows || rows.length !== T.length) continue;
+        let rows; try { rows = Shelf377.rows(T.map(t => t.s.full).join(' ')); } catch (e) { continue; } if (!rows || rows.length !== T.length) continue;
         rows.forEach((x, i) => { const seg = (x.seg || []).map(F).filter(Boolean); let p = seg.slice(); if (p.length > 1 && /^[وف]$/.test(p[0])) p = p.slice(1); let b = p[0] || ''; if (/^[وف]/.test(b) && Z.test(b.slice(1))) b = b.slice(1);
           if (!(p.length > 1 && Z.test(b) && P.test(p[p.length - 1]))) return;
-          const az = /ظرف/.test(S((T[i].irab || {}).ar)); let ln = ''; try { ln = (Murib.line(rows, i) || {}).ar || ''; } catch (e) {} const ez = /ظَرْفُ (مَكَانٍ|زَمَانٍ)/.test(ln);
+          const az = /ظرف/.test(S((T[i].irab || {}).ar)); let ln = ''; try { ln = Shelf377.line(rows, i).ar || ''; } catch (e) {} const ez = /ظَرْفُ (مَكَانٍ|زَمَانٍ)/.test(ln);
           if (az) auth++; if (az && ez) both++; if (ez && !az) { extra++; list.push(st.id + ':' + ch.n + ':' + sn.id + ':' + i); } }); }
-      return { c, auth, both, extra, list };
+      return Shelf377.done({ c, auth, both, extra, list });
     });
     const c = r.c, z = x => /^ظَرْفُ مَكَانٍ مَنْصُوبٌ/.test(x.l) && /وَهُوَ مُضَافٌ/.test(x.l) && /مَبْنِيٌّ فِي مَحَلِّ جَرٍّ مُضَافٌ إِلَيْهِ/.test(x.l) && x.ck === 'nasb';
     if (!z(c.amam) || !/مُتَعَلِّقٌ بِـ«جَلَسْتُ»/.test(c.amam.l) || !z(c.bayni) || !/الْمُقَدَّرَةُ/.test(c.bayni.l) || !z(c.khalf)) throw new Error('the ẓarf with its pronoun: ' + J([c.amam, c.bayni, c.khalf]));
@@ -24895,12 +24899,12 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       const S = x => stripAr(String(x || '')).replace(/[^ء-ي ]/g, '');
       let agree = 0, auth = 0, wrong = 0; const list = [];
       for (const st of STORIES) for (const ch of st.chapters) for (const sn of ch.sentences || []) { const T = sn.tokens || [];
-        let rows; try { rows = SentenceAnalyzer.analyze(T.map(t => t.s.full).join(' ')); } catch (e) { continue; } if (!rows || rows.length !== T.length) continue;
+        let rows; try { rows = Shelf377.rows(T.map(t => t.s.full).join(' ')); } catch (e) { continue; } if (!rows || rows.length !== T.length) continue;
         rows.forEach((x, i) => { if (!/ات(ه|ها|هم|هما|هن|ك|كم|كما|كن|ي|نا)?$/.test(stripAr(String(x.w || '')).replace(/[^ء-ي]/g, '')) || /verb|particle/.test(x.kind || '')) return;
           const a = S((T[i].irab || {}).ar); const aK = /منصوب/.test(a) && /الكسرة/.test(a), aF = /بالفتحة|علامة نصبه الفتحة/.test(a);
-          if (!aK && !aF) return; let ln = ''; try { ln = (Murib.line(rows, i) || {}).ar || ''; } catch (e) {} const eK = /الْكَسْرَةُ نِيَابَةً عَنِ الْفَتْحَةِ/.test(ln);
+          if (!aK && !aF) return; let ln = ''; try { ln = Shelf377.line(rows, i).ar || ''; } catch (e) {} const eK = /الْكَسْرَةُ نِيَابَةً عَنِ الْفَتْحَةِ/.test(ln);
           if (aK) { auth++; if (eK) agree++; } if (aF && eK) { wrong++; list.push(st.id + ':' + ch.n + ':' + sn.id + ':' + (i + 1)); } }); }
-      return { c, auth, agree, wrong, list };
+      return Shelf377.done({ c, auth, agree, wrong, list });
     });
     const c = r.c, K = /مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْكَسْرَةُ نِيَابَةً عَنِ الْفَتْحَةِ لِأَنَّهُ جَمْعُ مُؤَنَّثٍ سَالِمٌ/;
     if (!K.test(c.sama) || !K.test(c.mus)) throw new Error('naṣb by the kasra: ' + J([c.sama, c.mus]));
@@ -24949,11 +24953,11 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       let auth = 0, named = 0, extra = 0; const list = [];
       for (const st of STORIES) for (const ch of st.chapters) for (const sn of ch.sentences || []) { const T = sn.tokens || [];
         if (!T.some(t => W.test(stripAr(String(t.s.full || '')).replace(/[^ء-ي]/g, '').replace(/^[وف](?=..)/, '')))) continue;
-        let rows; try { rows = SentenceAnalyzer.analyze(T.map(t => t.s.full).join(' ')); } catch (e) { continue; } if (!rows || rows.length !== T.length) continue;
+        let rows; try { rows = Shelf377.rows(T.map(t => t.s.full).join(' ')); } catch (e) { continue; } if (!rows || rows.length !== T.length) continue;
         rows.forEach((x, i) => { const b = stripAr(String(x.w || '')).replace(/[^ء-ي]/g, '').replace(/^[وف](?=..)/, ''); if (!W.test(b)) return;
-          const az = /ظرف/.test(S((T[i].irab || {}).ar)); let ln = ''; try { ln = S((Murib.line(rows, i) || {}).ar || ''); } catch (e) {} const ez = /ظرف/.test(ln) && /مبني|منصوب/.test(ln);
+          const az = /ظرف/.test(S((T[i].irab || {}).ar)); let ln = ''; try { ln = S(Shelf377.line(rows, i).ar || ''); } catch (e) {} const ez = /ظرف/.test(ln) && /مبني|منصوب/.test(ln);
           if (az) { auth++; if (ez) named++; } if (ez && !az) { extra++; list.push(st.id + ':' + ch.n + ':' + sn.id + ':' + (i + 1)); } }); }
-      return { c, auth, named, extra, list };
+      return Shelf377.done({ c, auth, named, extra, list });
     });
     const c = r.c;
     if (!/^فِعْلٌ مَاضٍ/.test(c.ams[0]) || !/^ظَرْفُ زَمَانٍ مَبْنِيٌّ عَلَى الْكَسْرِ فِي مَحَلِّ نَصْبٍ/.test(c.ams[1])) throw new Error('ذَهَبَ أَمْسِ: ' + J(c.ams));
@@ -24978,13 +24982,13 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       const S = x => stripAr(String(x || '')).replace(/[^ء-ي ]/g, '');
       let mud = 0, mi = 0, auth = 0, named = 0; const list = [];
       for (const st of STORIES) for (const ch of st.chapters) for (const sn of ch.sentences || []) { const T = sn.tokens || [];
-        let rows; try { rows = SentenceAnalyzer.analyze(T.map(t => t.s.full).join(' ')); } catch (e) { continue; } if (!rows || rows.length !== T.length) continue;
-        rows.forEach((x, i) => { if ((x.pk || '') !== 'ishara') return; let ln = ''; try { ln = S((Murib.line(rows, i) || {}).ar || ''); } catch (e) {}
+        let rows; try { rows = Shelf377.rows(T.map(t => t.s.full).join(' ')); } catch (e) { continue; } if (!rows || rows.length !== T.length) continue;
+        rows.forEach((x, i) => { if ((x.pk || '') !== 'ishara') return; let ln = ''; try { ln = S(Shelf377.line(rows, i).ar || ''); } catch (e) {}
           if (/وهو مضاف/.test(ln)) { mud++; list.push(st.id + ':' + ch.n + ':' + sn.id + ':' + (i + 1)); }
           const nx = rows[i + 1]; if (!nx || !(nx.kind || '').startsWith('noun') || !/^(ال|لل|وال|فال|بال|كال)/.test(stripAr(String(nx.w || '')).replace(/[^ء-ي]/g, ''))) return;
-          let mn = ''; try { mn = S((Murib.line(rows, i + 1) || {}).ar || ''); } catch (e) {} const an = S((T[i + 1].irab || {}).ar);
+          let mn = ''; try { mn = S(Shelf377.line(rows, i + 1).ar || ''); } catch (e) {} const an = S((T[i + 1].irab || {}).ar);
           if (/مضاف إليه/.test(mn)) mi++; if (/بدل|عطف بيان|نعت|صفة/.test(an)) { auth++; if (/بدل|عطف بيان|نعت|صفة/.test(mn)) named++; } }); }
-      return { c, mud, mi, auth, named, list };
+      return Shelf377.done({ c, mud, mi, auth, named, list });
     });
     const c = r.c;
     if (!/مُضَافٌ إِلَيْهِ(، وَالْهَاءُ لِلتَّنْبِيهِ)?\.$/.test(c.malik[2]) || /وَهُوَ مُضَافٌ/.test(c.malik[2])   /* (v342-N) the line may close on the hā of alerting — Shudhūr R38 (p. 173) */ || !/بَدَلٌ/.test(c.malik[3]) || /مُضَافٌ إِلَيْهِ/.test(c.malik[3])) throw new Error('مَلِكُ هَذِهِ الْغَابَةِ: ' + J(c.malik));
@@ -25000,14 +25004,14 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       const c = { qanat: L('لَا تَقْنَطُوا مِنْ رَحْمَةِ اللهِ'), ajmi: L('فَأَجْمِعُوا أَمْرَكُمْ'), baq: L('فَلَا شَيْءٌ عَلَى الْأَرْضِ بَاقِيَا'), hab: L('فَهَبْ لِي مِنْ لَدُنْكَ وَلِيًّا') };
       const S = x => stripAr(String(x || '')).replace(/[^ء-ي ]/g, '');
       let raf = 0, thr = 0; const list = [];
-      for (const st of STORIES) for (const ch of st.chapters) for (const sn of ch.sentences || []) { const T = sn.tokens || []; let rows; try { rows = SentenceAnalyzer.analyze(T.map(t => t.s.full).join(' ')); } catch (e) { continue; } if (!rows || rows.length !== T.length) continue;
+      for (const st of STORIES) for (const ch of st.chapters) for (const sn of ch.sentences || []) { const T = sn.tokens || []; let rows; try { rows = Shelf377.rows(T.map(t => t.s.full).join(' ')); } catch (e) { continue; } if (!rows || rows.length !== T.length) continue;
         rows.forEach((x, i) => { const verb = (x.kind || '').startsWith('verb'); const cand = verb && /(ُوا|ُو|َا|ِي)$/.test(String(x.w || '').normalize('NFC').replace(/[«»،.:!؟]/g, ''));
           const amr = verb && x.cell && /amr/.test(x.cell.tense || ''); const key = st.id + ':' + ch.n + ':' + sn.id;
           if (!cand && !amr && !/^(al-usul-al-munifa:32:s6|muallaqat-zuhayr:(8:s8|9:s1|10:s1))$/.test(key)) return;
-          let ln = ''; try { ln = S((Murib.line(rows, i) || {}).ar || ''); } catch (e) { thr++; list.push(key + ':' + (i + 1) + ' throws'); return; }
+          let ln = ''; try { ln = S(Shelf377.line(rows, i).ar || ''); } catch (e) { thr++; list.push(key + ':' + (i + 1) + ' throws'); return; }
           if (/مرفوع[^،.]*وعلامة رفعه حذف النون/.test(ln)) { raf++; list.push(key + ':' + (i + 1) + ' raf'); }
           if (verb && /وهو مضاف/.test(ln)) { raf++; list.push(key + ':' + (i + 1) + ' mudaf'); } }); }
-      return { c, raf, thr, list: list.slice(0, 20) };
+      return Shelf377.done({ c, raf, thr, list: list.slice(0, 20) });
     });
     const c = r.c;
     if (!/مَجْزُومٌ بِـ«لَا» النَّاهِيَةِ وَعَلَامَةُ جَزْمِهِ حَذْفُ النُّونِ|مَجْزُومٌ وَعَلَامَةُ جَزْمِهِ حَذْفُ النُّونِ/.test(c.qanat[1]) || /مَرْفُوعٌ/.test(c.qanat[1])) throw new Error('لَا تَقْنَطُوا: ' + J(c.qanat));
@@ -25104,12 +25108,12 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
         ['R208', /ملغى|ملغاه|ملغاة|مبتدا|خبر/, /ملغى عن العمل|القلبي ملغى/, null]];
       const R = {}; for (const s of SP) R[s[0]] = { eng: 0, both: 0, contra: 0, L: [] };
       const pre = /ماذا$|ما$|^[وف]?إن$|ويه$|^[وف]?إلا$/;
-      for (const st of STORIES) for (const ch of st.chapters) for (const sn of ch.sentences || []) { const T = sn.tokens || []; let rows; try { rows = SentenceAnalyzer.analyze(T.map(t => t.s.full).join(' ')); } catch (e) { continue; } if (!rows || rows.length !== T.length) continue;
+      for (const st of STORIES) for (const ch of st.chapters) for (const sn of ch.sentences || []) { const T = sn.tokens || []; let rows; try { rows = Shelf377.rows(T.map(t => t.s.full).join(' ')); } catch (e) { continue; } if (!rows || rows.length !== T.length) continue;
         for (let i = 0; i < T.length; i++) { const x = rows[i], b = stripAr(String(T[i].s.full || '')).replace(/[^ء-ي]/g, ''); let hot = pre.test(b);
           if (!hot) { try { hot = !!(Sh336Engine.ishtighal(rows, i) || Sh336Engine.ishVerbOf(rows, i) || Sh336Engine.hijaziOf(rows, i) || Sh336Engine.inOf(rows, i) || Sh336Engine.waSfOf(rows, i) || Sh336Engine.taliq(rows, i) || Sh336Engine.ilgha(rows, i) || Sh336Engine.ilghaOf(rows, i)); } catch (e) {} }
-          if (!hot) continue; let E = ''; try { E = S((Murib.line(rows, i) || {}).ar); } catch (e) { E = 'ERR'; } const A = S((T[i].irab || {}).ar);
+          if (!hot) continue; let E = ''; try { E = S(Shelf377.line(rows, i).ar); } catch (e) { E = 'ERR'; } const A = S((T[i].irab || {}).ar);
           for (const [id, a, e, w] of SP) { if (w && !w.test(b)) continue; if (!e.test(E)) continue; const o = R[id]; o.eng++; if (A && a.test(A)) o.both++; else if (A) { o.contra++; if (o.L.length < 8) o.L.push(st.id + ':' + ch.n + ':' + sn.id + ':' + (i + 1)); } } } }
-      return R; });
+      return Shelf377.done(R); });
     const R = r, f = [];
     if (R.R94.both < 2 || R.R94.contra > 0) f.push('R94');
     if (R.R42j.both < 39 || R.R42j.contra > 0) f.push('R42j');
@@ -25581,12 +25585,12 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       let n = 0, fath = 0, dual = 0, ithna = 0, mudaf = 0, agree = 0, differ = 0; const list = [];
       for (const st of STORIES) for (const ch of st.chapters) for (const sn of ch.sentences || []) { const T = sn.tokens || []; let rows = null;
         for (let i = 0; i + 1 < T.length; i++) { const a = S(T[i].s.full).replace(/ /g, ''), b = S(T[i + 1].s.full).replace(/ /g, ''); if (!U.test(a) || !/^(عشر|عشرة)$/.test(b)) continue;
-          if (!rows) { try { rows = SentenceAnalyzer.analyze(T.map(t => t.s.full).join(' ')); } catch (e) { rows = []; } } if (rows.length !== T.length) continue;
-          let e = ''; try { e = S((Murib.line(rows, i) || {}).ar); } catch (x) {} const is2 = /^[وفبكل]?(اثنا|اثني|اثنتا|اثنتي)$/.test(a); n++; if (is2) ithna++;
+          if (!rows) { try { rows = Shelf377.rows(T.map(t => t.s.full).join(' ')); } catch (e) { rows = []; } } if (rows.length !== T.length) continue;
+          let e = ''; try { e = S(Shelf377.line(rows, i).ar); } catch (x) {} const is2 = /^[وفبكل]?(اثنا|اثني|اثنتا|اثنتي)$/.test(a); n++; if (is2) ithna++;
           if (!is2 && /فتح الجزاين/.test(e)) fath++; if (is2 && /اعراب المثنى/.test(e)) dual++; if (/مضاف/.test(e.replace(/مضاف اليه/g, ''))) mudaf++;
           const ac = cs(S((T[i].irab || {}).ar)), ec = /فتح الجزاين/.test(e) ? (/او في محل نصب/.test(e) ? 'raf|nasb' : cs(e)) : /اعراب المثنى/.test(e) ? cs(e.replace(/منصوب او مجرور.*/, '')) : '';
           if (ac && ec) { if (ec.split('|').includes(ac)) agree++; else { differ++; list.push(st.id + ':' + ch.n + ':' + sn.id + ':' + (i + 1)); } } } }
-      return { c, n, fath, dual, ithna, mudaf, agree, differ, list };
+      return Shelf377.done({ c, n, fath, dual, ithna, mudaf, agree, differ, list });
     });
     const c = r.c;
     if (!/عَدَدٌ مُرَكَّبٌ مَبْنِيٌّ عَلَى فَتْحِ الْجُزْأَيْنِ/.test(c.ahad[1]) || /مُضَافٌ/.test(c.ahad[1]) || !/الْجُزْءُ الثَّانِي مِنَ الْعَدَدِ الْمُرَكَّبِ/.test(c.ahad[2]) || /مُضَافٌ إِلَيْهِ/.test(c.ahad[2])) throw new Error('أَحَدَ عَشَرَ: ' + J(c.ahad));
@@ -25606,15 +25610,15 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       let aI = 0, eI = 0, aV = 0, eV = 0, aK = 0, eK = 0, fail = 0; const list = [];
       for (const st of STORIES) for (const ch of st.chapters) for (const sn of ch.sentences || []) { const T = sn.tokens || []; let rows = null;
         for (let i = 0; i < T.length; i++) { if (!V.test(S(T[i].s.full).replace(/ /g, ''))) continue;
-          if (!rows) { try { rows = SentenceAnalyzer.analyze(T.map(t => t.s.full).join(' ')); } catch (e) { rows = []; } } if (rows.length !== T.length) break;
-          const m = k => { try { return S((Murib.line(rows, k) || {}).ar || ''); } catch (e) { return ''; } };
+          if (!rows) { try { rows = Shelf377.rows(T.map(t => t.s.full).join(' ')); } catch (e) { rows = []; } } if (rows.length !== T.length) break;
+          const m = k => { try { return S(Shelf377.line(rows, k).ar || ''); } catch (e) { return ''; } };
           const av = S((T[i].irab || {}).ar); if (/(الواو|الالف|التاء|النون) اسمها|اسمه ضمير|اسمها ضمير|واسمه مستتر/.test(av)) { aV++; if (/اسمها/.test(m(i))) eV++; }
           let ak = false, ek = false;
           for (let k = i + 1; k < Math.min(T.length, i + 4); k++) { const at = S((T[k].irab || {}).ar), et = m(k);
             if (IR.test(at)) { aI++; if (IR.test(et)) eI++; } if (KR.test(at)) ak = true; if (KR.test(et)) ek = true;
             if (IR.test(et) && /^فاعل| فاعل مرفوع/.test(at) && !/فاعل (يجيء|يخرج|يكون)/.test(at)) { fail++; list.push(st.id + ':' + ch.n + ':' + sn.id + ':' + (k + 1)); } }
           if (ak) { aK++; if (ek) eK++; } } }
-      return { c, aI, eI, aV, eV, aK, eK, fail, list };
+      return Shelf377.done({ c, aI, eI, aV, eV, aK, eK, fail, list });
     });
     const c = r.c;
     if (!/اسْمُ «كَادَ»/.test(c.kada[1]) || !/فِي مَحَلِّ نَصْبٍ خَبَرُ «كَادَ»/.test(c.kada[2]) || /فَاعِلُهُ|فَاعِلٌ/.test(c.kada[0]) || !/اسْمُهَا «الْوَلَدُ»/.test(c.kada[0])) throw new Error('كَادَ الْوَلَدُ يَبْكِي: ' + J(c.kada));
@@ -25635,14 +25639,14 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       for (const st of STORIES) for (const ch of st.chapters) for (const sn of ch.sentences || []) { const T = sn.tokens || []; let rows = null;
         for (let i = 0; i < T.length; i++) { const a = S(T[i].s.full).replace(/ /g, ''), f = T[i].s.full.normalize('NFC'); let kind = null;
           if (/^[وف]?الا$/.test(a) && /ّ/.test(f) && !/^(?:[وف]َ?)?أَ/.test(f) && T[i + 1]) kind = 'illa'; else if (/^[وف]?(غير|سوى|سوا)$/.test(a)) kind = 'ghayr'; else if (/^[وف]?(خلا|عدا|حاشا|حاشى)$/.test(a) && T[i + 1]) kind = 'khala';
-          if (!kind) continue; if (!rows) { try { rows = SentenceAnalyzer.analyze(T.map(t => t.s.full).join(' ')); } catch (e) { rows = []; } } if (rows.length !== T.length) break;
-          const m = k => { try { return S((Murib.line(rows, k) || {}).ar || ''); } catch (e) { return ''; } }; const j = kind === 'ghayr' ? i : i + 1, at = S((T[j].irab || {}).ar), et = m(j);
+          if (!kind) continue; if (!rows) { try { rows = Shelf377.rows(T.map(t => t.s.full).join(' ')); } catch (e) { rows = []; } } if (rows.length !== T.length) break;
+          const m = k => { try { return S(Shelf377.line(rows, k).ar || ''); } catch (e) { return ''; } }; const j = kind === 'ghayr' ? i : i + 1, at = S((T[j].irab || {}).ar), et = m(j);
           if (kind === 'illa') { const ei = m(i);
             if (/مستثنى/.test(at) && !/مفرغ/.test(at)) { aM++; if (/مستثنى/.test(et)) eM++; } if (/بدل/.test(at)) { aB++; if (/بدل/.test(et)) eB++; } if (/مفرغ/.test(at)) { aF++; if (/مفرغ/.test(ei)) eF++; }
             if (/مستثنى بـالا/.test(et) && !/مستثنى|بدل|استثناء/.test(at) && OFF.test(at)) { wrongM++; list.push(st.id + ':' + ch.n + ':' + sn.id + ':' + (j + 1)); } }
           else if (kind === 'ghayr') { if (/استثناء|مستثنى/.test(at)) { aG++; if (/استثناء/.test(et)) eG++; } else if (/استثناء/.test(et) && OFF.test(at)) { wrongG++; list.push(st.id + ':' + ch.n + ':' + sn.id + ':' + (j + 1)); } }
           else { const ai = S((T[i].irab || {}).ar); if (/مفعول/.test(at)) { aK++; if (/مفعول به ل/.test(et)) eK++; } if (/مجرور/.test(at) && /حرف جر/.test(ai)) { aJ++; if (/مستثنى مجرور/.test(et)) eJ++; } } } }
-      return { c, aM, eM, aB, eB, aF, eF, wrongM, aG, eG, wrongG, aK, eK, aJ, eJ, list };
+      return Shelf377.done({ c, aM, eM, aB, eB, aF, eF, wrongM, aG, eG, wrongG, aK, eK, aJ, eJ, list });
     });
     const c = r.c;
     if (!/مُسْتَثْنًى بِـ«إِلَّا»/.test(c.shariba[3]) || !/تَامٌّ مُوجَبٌ/.test(c.shariba[2])) throw new Error('فَشَرِبُوا مِنْهُ إِلَّا قَلِيلًا: ' + J(c.shariba));
@@ -25664,11 +25668,11 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       for (const st of STORIES) for (const ch of st.chapters) for (const sn of ch.sentences || []) { const T = sn.tokens || []; let rows = null;
         for (let i = 1; i + 1 < T.length; i++) { if (!/^(?:[وف]َ?)?لَا$/.test(nf(T[i - 1].s.full))) continue; const w = nf(T[i].s.full), wn = nf(T[i + 1].s.full);
           if (!/[ء-ي]َ$/.test(w) || /^(?:[وف]َ?)?ال/.test(w) || /[ًٌٍ]/.test(w)) continue;
-          if (!rows) { try { rows = SentenceAnalyzer.analyze(T.map(t => t.s.full).join(' ')); } catch (e) { rows = []; } } if (rows.length !== T.length) break;
-          let e = ''; try { e = S((Murib.line(rows, i) || {}).ar); } catch (x) {} const a = S((T[i].irab || {}).ar);
+          if (!rows) { try { rows = Shelf377.rows(T.map(t => t.s.full).join(' ')); } catch (e) { rows = []; } } if (rows.length !== T.length) break;
+          let e = ''; try { e = S(Shelf377.line(rows, i).ar); } catch (x) {} const a = S((T[i].irab || {}).ar);
           if (/اسم لا منصوب/.test(a)) { auth++; if (/منصوب/.test(e) && !/مبني لا يتغير/.test(e)) named++; }
           if ((/^(?:[وف]َ?)?[بلك]ِ/.test(wn) || (rows[i + 1].kind || '') === 'particle') && /اسم لا النافية للجنس/.test(e) && /وهو مضاف/.test(e)) mudafCtl++; } }
-      return { c, auth, named, mudafCtl };
+      return Shelf377.done({ c, auth, named, mudafCtl });
     });
     const c = r.c, M = /مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ/;
     for (const x of [c.ghulam, c.talib]) if (!M.test(x[1]) || /مَبْنِيٌّ لَا يَتَغَيَّرُ/.test(x[1]) || !/اسْمُ لَا النَّافِيَةِ لِلْجِنْسِ/.test(x[1])) throw new Error('the muḍāf ism: ' + J([c.ghulam, c.talib]));
@@ -25685,11 +25689,11 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       let auth = 0, named = 0, bad = 0; const list = [];
       for (const st of STORIES) for (const ch of st.chapters) for (const sn of ch.sentences || []) { const T = sn.tokens || [];
         if (!T.some(t => /اسم فعل|توكيد لفظي/.test(S((t.irab || {}).ar)))) continue;
-        let rows; try { rows = SentenceAnalyzer.analyze(T.map(t => t.s.full).join(' ')); } catch (e) { continue; } if (rows.length !== T.length) continue;
+        let rows; try { rows = Shelf377.rows(T.map(t => t.s.full).join(' ')); } catch (e) { continue; } if (rows.length !== T.length) continue;
         T.forEach((t, i) => { const a = S((t.irab || {}).ar); if (!(/اسم فعل/.test(a) && !/^مضاف اليه/.test(a)) && !(/توكيد لفظي/.test(a) && rows[i].pk === 'ism-fil')) return; auth++;
-          let e = '', k = null; try { e = S((Murib.line(rows, i) || {}).ar); k = (CaseEngine.claim(rows, i) || {}).k; } catch (x) {}
+          let e = '', k = null; try { e = S(Shelf377.line(rows, i).ar); k = (CaseEngine.claim(rows, i) || {}).k; } catch (x) {}
           if (/اسم فعل/.test(e) && /مبني/.test(e)) named++; if (k === 'harf' || k === 'jarr') { bad++; list.push(st.id + ':' + ch.n + ':' + sn.id + ':' + (i + 1)); } }); }
-      return { c, auth, named, bad, list };
+      return Shelf377.done({ c, auth, named, bad, list });
     });
     const c = r.c;
     if (!/اسْمُ فِعْلِ أَمْرٍ/.test(c.sah[0]) || !/مَبْنِيٌّ عَلَى السُّكُونِ/.test(c.sah[0]) || !/«أَنْتَ»/.test(c.sah[0]) || c.sahK !== 'mabni') throw new Error('صَهْ: ' + J([c.sah, c.sahK]));
@@ -25719,10 +25723,10 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
         for (let i = 0; i < T.length; i++) { const w = T[i].s.full.normalize('NFC').replace(/[«»"،؛.:!؟]/g, '').replace(/ّ/g, '');
           if (!/[ُ](هُ|هِ|هَا|هُمْ|هِمْ|هُمَا|هِمَا|هُنَّ|كَ|كِ|كُمْ|كُمَا|كُنَّ|نَا|ي)$/.test(w)) continue; const a = S((T[i].irab || {}).ar);
           if (/نائب فاعل/.test(a)) continue; const off = OFF.find(([k, re]) => re.test(a)); if (!off) continue;
-          if (!rows) { try { rows = SentenceAnalyzer.analyze(T.map(t => t.s.full).join(' ')); } catch (e) { rows = []; } } if (rows.length !== T.length) break; if (!(rows[i].kind || '').startsWith('noun')) continue;
-          let e = ''; try { e = S((Murib.line(rows, i) || {}).ar); } catch (x) {} const e0 = e.replace(/والضمير مضاف اليه.*/, ''); all++;
+          if (!rows) { try { rows = Shelf377.rows(T.map(t => t.s.full).join(' ')); } catch (e) { rows = []; } } if (rows.length !== T.length) break; if (!(rows[i].kind || '').startsWith('noun')) continue;
+          let e = ''; try { e = S(Shelf377.line(rows, i).ar); } catch (x) {} const e0 = e.replace(/والضمير مضاف اليه.*/, ''); all++;
           if (EO[off[0]].test(e0)) n[off[0]]++; if (/والضمير مضاف اليه/.test(e) && !/(فاعل|مبتدا|خبر|اسم (كان|صار|اصبح|ليس|امسى|اضحى|ظل|بات|زال|ما زال|دام|ما دام)|اسمها|نائب|مفعول|بدل|نعت|معطوف|حال|توكيد)/.test(e0)) pronOnly++; } }
-      return { c, n, pronOnly, all };
+      return Shelf377.done({ c, n, pronOnly, all });
     });
     const c = r.c;
     if (!/فَاعِلٌ، وَالضَّمِيرُ مُضَافٌ إِلَيْهِ/.test(c.sahib[1])) throw new Error('جَاءَ صَاحِبُهُ: ' + J(c.sahib));
