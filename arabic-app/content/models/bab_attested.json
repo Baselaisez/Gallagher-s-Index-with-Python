@@ -1,32 +1,32 @@
 {
  "note": "Form-I bābs the shelf attests (the stories' tokens and the books' cited past–present pairs) for roots no package paradigm labels — MAIN-source training rows for the bāb model (tools/ml/bab_attest.py; the source rule: no outside library)",
- "roots": 124,
+ "roots": 122,
  "bySrc": {
-  "text": 78,
+  "text": 76,
   "pairs+text": 42,
   "majority+text": 3,
   "majority+pairs+text": 1
  },
  "byBab": {
-  "nasara": 37,
+  "nasara": 36,
   "hasiba": 7,
-  "samia": 15,
+  "samia": 14,
   "fataha": 34,
   "daraba": 27,
   "karuma": 4
  },
  "precisionOnPackageRoots": {
-  "agree": 345,
-  "disagree": 14,
-  "agreeByMajority": 44,
-  "disagreeByMajority": 6,
+  "agree": 348,
+  "disagree": 15,
+  "agreeByMajority": 45,
+  "disagreeByMajority": 7,
   "byClass": {
    "assimilated": {
     "agree": 6,
     "disagree": 0
    },
    "defective": {
-    "agree": 63,
+    "agree": 64,
     "disagree": 4
    },
    "hamzated": {
@@ -34,8 +34,8 @@
     "disagree": 0
    },
    "sound": {
-    "agree": 254,
-    "disagree": 10
+    "agree": 256,
+    "disagree": 11
    }
   }
  },
@@ -189,11 +189,11 @@
     "majority",
     "text"
    ],
-   "n": 10,
+   "n": 11,
    "at": [
+    "al-mumti-ibn-usfur-src.txt تَتْفُلٌ",
     "muallaqat-imri-al-qays-src.txt تَتْفُلِ",
-    "muallaqat-imri-al-qays-src.txt تَتْفُلِ",
-    "muallaqat-imri-al-qays-src.txt تَتْفُل"
+    "muallaqat-imri-al-qays-src.txt تَتْفُلِ"
    ]
   },
   {
@@ -202,8 +202,9 @@
    "src": [
     "text"
    ],
-   "n": 2,
+   "n": 3,
    "at": [
+    "al-mumti-ibn-usfur-src.txt يَتْقِي",
     "sharh-al-shafiya-radi-src.txt تَقَيْتُ",
     "sharh-al-shafiya-radi-src.txt يَتْقِي"
    ]
@@ -656,11 +657,11 @@
    "src": [
     "text"
    ],
-   "n": 3,
+   "n": 4,
    "at": [
     "al-durr-al-masun-samin-pilot-src.txt رَمَوْنا",
-    "suwar-min-hayat-al-sahaba-src.txt وَرَمَوْنِي",
-    "suwar-min-hayat-al-sahaba-src.txt لِيَرْمُوهُ"
+    "al-mumti-ibn-usfur-src.txt يَرْمُو",
+    "suwar-min-hayat-al-sahaba-src.txt وَرَمَوْنِي"
    ]
   },
   {
@@ -708,7 +709,7 @@
    "src": [
     "text"
    ],
-   "n": 15,
+   "n": 16,
    "at": [
     "al-khasais-ibn-jinni-src.txt يَسْبَح",
     "al-tibyan-fi-iarab-al-quran-ukbari-src.txt يَسْبَحُونَ",
@@ -789,11 +790,11 @@
    "src": [
     "text"
    ],
-   "n": 10,
+   "n": 11,
    "at": [
+    "al-mumti-ibn-usfur-src.txt سَفِينَهْ",
     "muallaqat-amr-ibn-kulthum-zawzani.txt سَفِينا",
-    "muallaqat-tarafa-src.txt سَفِينِ",
-    "muallaqat-tarafa-tibrizi.txt سَفِينٍ"
+    "muallaqat-tarafa-src.txt سَفِينِ"
    ]
   },
   {
@@ -844,18 +845,6 @@
     "al-tibyan-fi-iarab-al-quran-ukbari-src.txt تَشْخَصُ",
     "al-tibyan-fi-iarab-al-quran-ukbari-src.txt تَشْخَصُ",
     "iarab-al-quran-nahhas-src.txt تَشْخَصُ"
-   ]
-  },
-  {
-   "root": "ش ر ق",
-   "bab": "samia",
-   "src": [
-    "text"
-   ],
-   "n": 2,
-   "at": [
-    "sharh-al-shafiya-radi-src.txt شَرِقْتُ",
-    "sharh-al-shafiya-radi-src.txt يَشْرَقُ"
    ]
   },
   {
@@ -1164,7 +1153,7 @@
    "src": [
     "text"
    ],
-   "n": 217,
+   "n": 218,
    "at": [
     "al-usul-al-munifa:2:s9 عَلَيْنَا",
     "al-usul-al-munifa:22:s11 عَلَيْنَا",
@@ -1182,19 +1171,6 @@
    "at": [
     "emali-qasida-ottoman.txt عَهَرَ يَعْهَرُ",
     "emali-qasida-ottoman.txt يَعْهَرُ"
-   ]
-  },
-  {
-   "root": "غ ر ب",
-   "bab": "nasara",
-   "src": [
-    "text"
-   ],
-   "n": 14,
-   "at": [
-    "al-tibyan-fi-iarab-al-quran-ukbari-src.txt غَرَبَتْ",
-    "al-tibyan-fi-iarab-al-quran-ukbari-src.txt تَغْرُبُ",
-    "al-udda-fi-iarab-al-umda-ibn-farhun-src.txt تَغْرُبَ"
    ]
   },
   {
@@ -1531,7 +1507,7 @@
    "src": [
     "text"
    ],
-   "n": 11,
+   "n": 12,
    "at": [
     "al-tibyan-fi-iarab-al-quran-ukbari-src.txt يَنْكُثُونَ",
     "al-tibyan-fi-iarab-al-quran-ukbari-src.txt يَنْكُثُونَ",
@@ -1730,16 +1706,16 @@
     "i": 1
    },
    "pres": {
-    "a": 3,
+    "a": 5,
     "u": 4
    },
    "at": [
+    "fiqh-hidaya-al-luqata:2:s3:20 يَبْرَأُ",
     "siyar-hammad-wa-al-wadai:1:s5:5 تَبْرَأَ",
     "sharh-al-shafiya-radi-src.txt بَرَأَ يَبْرُؤُ",
     "sharh-al-shafiya-radi-src.txt بَرَأَ يَبْرُؤُ",
-    "siyar-hammad-wa-al-wadai:1:s5 تَبْرَأَ",
-    "al-tibyan-fi-iarab-al-quran-ukbari-src.txt بَرِئْتُ",
-    "al-udda-fi-iarab-al-umda-ibn-farhun-src.txt بَرَأْتُ"
+    "fiqh-hidaya-al-luqata:2:s3 يَبْرَأُ",
+    "siyar-hammad-wa-al-wadai:1:s5 تَبْرَأَ"
    ]
   },
   {
@@ -1777,31 +1753,13 @@
    ]
   },
   {
-   "root": "ب ك ي",
-   "past": {
-    "a": 19
-   },
-   "pres": {
-    "u": 7,
-    "i": 24
-   },
-   "at": [
-    "al-maqamat-birgivi:2:s40:9 وَبَكَى",
-    "al-usul-al-munifa:31:s12:57 فَبَكَى",
-    "alb-arslan-wa-malazgird:3:s1:8 وَبَكَى",
-    "alb-arslan-wa-malazgird:3:s1:9 فَبَكَى",
-    "ashab-al-ghar:2:s4:10 يَبْكُونَ",
-    "ibn-battuta-yakhruju-min-tanja:3:s3:4 بَكَى"
-   ]
-  },
-  {
    "root": "ب ن ي",
    "past": {
-    "a": 39,
-    "i": 21
+    "a": 40,
+    "i": 22
    },
    "pres": {
-    "i": 18,
+    "i": 19,
     "u": 3
    },
    "at": [
@@ -1854,15 +1812,15 @@
     "a": 2
    },
    "pres": {
-    "i": 2
+    "i": 3
    },
    "at": [
+    "adhkiya-al-asmai-wa-al-ghulam:1:s5:4 يَجْنِيَ",
     "al-udda-fi-iarab-al-umda-ibn-farhun-src.txt جَنِينِهَا",
     "iarab-ma-yushkil-min-alfaz-al-hadith-ukbari-src.txt جَنِينهَا",
     "iarab-ma-yushkil-min-alfaz-al-hadith-ukbari-src.txt جَنِينهَا",
     "insaf-ibn-al-anbari-src.txt جَنَيْتُكَ",
-    "sharh-al-shafiya-radi-src.txt يَجْنِي",
-    "suwar-min-hayat-al-sahaba-src.txt جَنَيْتَ"
+    "sharh-al-shafiya-radi-src.txt يَجْنِي"
    ]
   },
   {
@@ -1891,7 +1849,7 @@
     "a": 3
    },
    "pres": {
-    "a": 76,
+    "a": 77,
     "u": 39
    },
    "at": [
@@ -1906,12 +1864,12 @@
   {
    "root": "ح س ب",
    "past": {
-    "i": 73,
+    "i": 74,
     "a": 1
    },
    "pres": {
     "u": 6,
-    "a": 130,
+    "a": 131,
     "i": 28
    },
    "at": [
@@ -2103,6 +2061,21 @@
    ]
   },
   {
+   "root": "ش ر ق",
+   "past": {
+    "a": 1,
+    "i": 1
+   },
+   "pres": {
+    "a": 1
+   },
+   "at": [
+    "al-mumti-ibn-usfur-src.txt شَرَقَتْ",
+    "sharh-al-shafiya-radi-src.txt شَرِقْتُ",
+    "sharh-al-shafiya-radi-src.txt يَشْرَقُ"
+   ]
+  },
+  {
    "root": "ص ب غ",
    "past": {
     "a": 1
@@ -2152,24 +2125,6 @@
     "al-tibyan-fi-iarab-al-quran-ukbari-src.txt يَصْعَدُ",
     "iarab-al-quran-nahhas-src.txt يَصْعَدُ",
     "iarab-al-quran-nahhas-src.txt يَصْعَدُ"
-   ]
-  },
-  {
-   "root": "ص ل ح",
-   "past": {
-    "a": 2,
-    "u": 1
-   },
-   "pres": {
-    "u": 51
-   },
-   "at": [
-    "al-kafiya:34:s5:15 تَصْلُحُ",
-    "al-kafiya:34:s5:19 يَصْلُحُ",
-    "al-usul-al-munifa:13:s2:12 تَصْلُحُ",
-    "marah-al-arwah:19:s9:9 يَصْلُحُ",
-    "marah-al-arwah:76:s11:2 يَصْلُحُ",
-    "tasrif-al-izzi:6:s4:2 يَصْلُحُ"
    ]
   },
   {
@@ -2247,16 +2202,16 @@
     "i": 1
    },
    "pres": {
-    "u": 5,
+    "u": 6,
     "a": 2
    },
    "at": [
+    "kitab-al-mawat:2:s5 يَعْمُرْهَا",
     "emali-qasida-ottoman.txt عَمَرْتَهَا",
     "emali-qasida-ottoman.txt عَمَرْتَهَا",
     "iarab-al-quran-nahhas-src.txt يَعْمُرُ",
     "iarab-al-quran-nahhas-src.txt يَعْمُرُ",
-    "sharh-al-shafiya-radi-src.txt عَمِرَتْ",
-    "sharh-al-shafiya-radi-src.txt يَعْمَرَ"
+    "sharh-al-shafiya-radi-src.txt عَمِرَتْ"
    ]
   },
   {
@@ -2318,12 +2273,12 @@
    "past": {
     "u": 14,
     "i": 15,
-    "a": 189
+    "a": 190
    },
    "pres": {
-    "u": 64,
-    "i": 54,
-    "a": 388
+    "u": 80,
+    "i": 70,
+    "a": 409
    },
    "at": [
     "marah-al-arwah:43:s4 فَعُلَ يَفْعُلُ",
@@ -2374,11 +2329,11 @@
   {
    "root": "ق د م",
    "past": {
-    "i": 52,
+    "i": 53,
     "u": 3
    },
    "pres": {
-    "u": 14,
+    "u": 15,
     "a": 7
    },
    "at": [
@@ -2470,7 +2425,7 @@
     "a": 2
    },
    "pres": {
-    "a": 33,
+    "a": 34,
     "i": 1
    },
    "at": [
@@ -2688,7 +2643,7 @@
   {
    "root": "ه ل ك",
    "past": {
-    "a": 23
+    "a": 25
    },
    "pres": {
     "i": 19,
@@ -2699,9 +2654,9 @@
     "al-asad-wa-al-arnab:4:s2:10 وَهَلَكَ",
     "al-usul-al-munifa:2:s23:29 هَلَكَ",
     "ashab-al-fil:1:s8:1 فَهَلَكَ",
+    "fiqh-hidaya-al-wadia:1:s1:8 هَلَكَتْ",
     "habil-wa-qabil:4:s4:13 هَلَكَ",
-    "hud-wa-aad:3:s10:1 فَهَلَكَ",
-    "hud-wa-aad:4:s8:3 هَلَكَ"
+    "hud-wa-aad:3:s10:1 فَهَلَكَ"
    ]
   }
  ],
@@ -2799,6 +2754,18 @@
     "al-tibyan-fi-iarab-al-quran-ukbari-src.txt رَكِنَ يَرْكَنُ",
     "al-tibyan-fi-iarab-al-quran-ukbari-src.txt رَكَنَ يَرْكُنُ",
     "marah-al-arwah-matn.txt رَكَنَ يَرْكَنُ"
+   ]
+  },
+  {
+   "root": "ص ل ح",
+   "package": "karuma",
+   "attested": "nasara",
+   "majority": true,
+   "at": [
+    "al-kafiya:34:s5:15 تَصْلُحُ",
+    "al-kafiya:34:s5:19 يَصْلُحُ",
+    "al-usul-al-munifa:13:s2:12 تَصْلُحُ",
+    "fiqh-mukhtar-al-sulh:1:s1:5 صَلَحَ"
    ]
   },
   {

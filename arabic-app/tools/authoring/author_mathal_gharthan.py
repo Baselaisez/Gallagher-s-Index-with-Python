@@ -41,10 +41,12 @@ S1 = [
 NEW = {
  "gharthan": NN("غَرْثَان", "غ ر ث", "starving, hungry (diptote; feminine غَرْثَى)", "aç (gayr-i munsarif; müennesi غَرْثَى)", level=3),
  "rabaka": NV("رَبَكَ", "ر ب ك", "I", "to mix (food), to make a رَبِيكَة", "(yemeği) karmak, رَبِيكَة yapmak", level=3),
- "rabk": NN("رَبْك", "ر ب ك", "mixing (food)", "(yemeği) karma, karıştırma", level=3),
+ "rabk": NN("الرَّبْك", "ر ب ك", "mixing (food)", "(yemeği) karma, karıştırma", level=3),
  "khalt": NN("خَلْط", "خ ل ط", "mixing", "karıştırma", level=2),
  "rabika": NN("رَبِيكَة", "ر ب ك", "a dish of dates, butter and curd mixed together", "hurma, yağ ve kurut karıştırılarak yapılan yemek", level=3),
 }
+# (v376-STO, audit) the noun's lemma keeps the «ال» it has in the book: as the bare «رَبْك» it made the case engine read رَبُّكَ as this noun
+# with tanwīn (21 lines of older stories).
 V_NEW = {"rabaka": LIKE("talaba", [("ب", "ك"), ("ل", "ب"), ("ط", "ر")], masdar="رَبْك", ismFail="رَابِك", ismMaful="مَرْبُوك", majhulMazi="رُبِكَ", majhulMudari="يُرْبَكُ", note="رَبَكَ الرَّبِيكَةَ يَرْبُكُهَا: خَلَطَهَا.")}
 GLOSS_HERE = {"asl": ("origin, how a thing began", "asıl, bir şeyin başlangıcı"), "hanaa": ("to be wholesome and pleasant to; لِيَهْنِكَ: joy to you of …", "yarayıp hoş gelmek; لِيَهْنِكَ: mübarek olsun, gözün aydın"), "darb": ("a kind, a sort", "çeşit, tür"), "istaara": ("to borrow; to use a word of one thing for another (istiʿāra)", "ödünç almak; bir kelimeyi başka bir şey için kullanmak (istiâre)"), "sanaa": ("to do, to make", "yapmak")}
 CHAPS = [S1]

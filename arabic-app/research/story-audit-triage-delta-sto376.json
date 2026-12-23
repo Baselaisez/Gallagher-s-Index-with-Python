@@ -1,6 +1,287 @@
 {
  "tag": "sto376",
  "wave": "v376-STO",
- "note": "",
- "records": []
+ "note": "The twenty-four received stories of stage one: every contradiction tools/grammar_audit.js listed on the new packages (18), judged by the line: E = the engine is wrong by the books (15), C = both readings are allowed (3), A = the author's (0). The run also listed 21 lines of OLDER stories where رَبُّكَ came out with tanwīn: caused by this wave's lemma «رَبْك» (mathal-gharthan), cured by keeping the book's «ال» in the lemma. Still open for the engine: «ربك» typed WITHOUT vowels is now read as the verb رَبَكَ. Stage two (the 24 beginners' retellings): 10 more records, all E. They come from the same audit run on these 48 packages alone (it gave the first 18 again, one for one); the run over the whole shelf after stage two is the merged gate's.",
+ "records": [
+  {
+   "engine": "jumla",
+   "key": "adhkiya-sulayman-wa-al-iwazz:1:s2:8",
+   "pkg": "adhkiya-sulayman-wa-al-iwazz",
+   "ch": "1",
+   "sen": "s2",
+   "word": "يَسْرِقُونَ",
+   "verdict": "E",
+   "why": "«جِيرَانًا» is the postponed ism of إِنَّ and an indefinite; «يَسْرِقُونَ إِوَزِّي» describes it. The khabar is «لِي», already said."
+  },
+  {
+   "engine": "jumla",
+   "key": "mathal-ajall-min-al-harsh:1:s1:8",
+   "pkg": "mathal-ajall-min-al-harsh",
+   "ch": "1",
+   "sen": "s1",
+   "word": "يُوصِي",
+   "verdict": "E",
+   "why": "«هُوَ … يُوصِي» after بَيْنَا: the clause is the khabar of «هُوَ»; «يَوْمًا» is a ẓarf inside it, not the described noun."
+  },
+  {
+   "engine": "jumla",
+   "key": "mathal-ajall-min-al-harsh:1:s4:3",
+   "pkg": "mathal-ajall-min-al-harsh",
+   "ch": "1",
+   "sen": "s4",
+   "word": "يَحْفِرُ",
+   "verdict": "C",
+   "why": "after إِذَا of surprise with the extra bāʾ: «حَافِرٍ» is the mubtadaʾ and «يَحْفِرُ» its khabar, or a naʿt with the khabar left out. The authored one is the plainer."
+  },
+  {
+   "engine": "jumla",
+   "key": "mathal-fi-baytihi-yuta-al-hakam:1:s4:8",
+   "pkg": "mathal-fi-baytihi-yuta-al-hakam",
+   "ch": "1",
+   "sen": "s4",
+   "word": "دَعَوْتِ",
+   "verdict": "E",
+   "why": "«سَمِيعًا دَعَوْتِ»: the object stands before its verb, so the clause is the said thing, not a description of سَمِيعًا."
+  },
+  {
+   "engine": "jumla",
+   "key": "mathal-fi-baytihi-yuta-al-hakam:1:s5:7",
+   "pkg": "mathal-fi-baytihi-yuta-al-hakam",
+   "ch": "1",
+   "sen": "s5",
+   "word": "حَكَّمْتُمَا",
+   "verdict": "E",
+   "why": "«عَادِلًا حَكَّمْتُمَا»: the same, an object before its verb."
+  },
+  {
+   "engine": "sign",
+   "key": "adhkiya-abu-hanifa-wa-al-maa:1:s4:3",
+   "pkg": "adhkiya-abu-hanifa-wa-al-maa",
+   "ch": "1",
+   "sen": "s4",
+   "word": "يَبِيعَنِيهَا",
+   "verdict": "E",
+   "why": "«يَبِيعَنِيهَا» is يَبِيعَ + nūn of protection + yāʾ + هَا (two objects); not one of the five verbs."
+  },
+  {
+   "engine": "sign",
+   "key": "adhkiya-al-fath-wa-al-mutasim:1:s3:8",
+   "pkg": "adhkiya-al-fath-wa-al-mutasim",
+   "ch": "1",
+   "sen": "s3",
+   "word": "أَبِي",
+   "verdict": "E",
+   "why": "«أَبِي» is annexed to the speaker's yāʾ, which takes it out of the five nouns: an estimated kasra."
+  },
+  {
+   "engine": "sign",
+   "key": "adhkiya-al-hidaa-wa-al-samaka:1:s4:2",
+   "pkg": "adhkiya-al-hidaa-wa-al-samaka",
+   "ch": "1",
+   "sen": "s4",
+   "word": "فَاهَا",
+   "verdict": "E",
+   "why": "«فَاهَا» is فُو, one of the five nouns, in naṣb with alif; not a maqṣūr."
+  },
+  {
+   "engine": "case",
+   "key": "adhkiya-abu-hanifa-wa-al-maa:1:s4:3",
+   "pkg": "adhkiya-abu-hanifa-wa-al-maa",
+   "ch": "1",
+   "sen": "s4",
+   "word": "يَبِيعَنِيهَا",
+   "verdict": "E",
+   "why": "the naṣb is already on the ʿayn («يَبِيعَ»); the engine put it on the first object's yāʾ."
+  },
+  {
+   "engine": "case",
+   "key": "adhkiya-al-asad-al-marid:1:s1:9",
+   "pkg": "adhkiya-al-asad-al-marid",
+   "ch": "1",
+   "sen": "s1",
+   "word": "الثَّعْلَبَ",
+   "verdict": "E",
+   "why": "«مَا خَلَا الثَّعْلَبَ»: with مَا before it خَلَا is a verb and the naṣb is binding; the engine read the jārr خَلَا."
+  },
+  {
+   "engine": "case",
+   "key": "adhkiya-al-fath-wa-al-mutasim:1:s2:4",
+   "pkg": "adhkiya-al-fath-wa-al-mutasim",
+   "ch": "1",
+   "sen": "s2",
+   "word": "أَيُّمَا",
+   "verdict": "E",
+   "why": "«أَيُّمَا» is أَيُّ + an extra مَا; no tanwīn can stand on it."
+  },
+  {
+   "engine": "case",
+   "key": "hamqa-al-shaykh-wa-al-nahw:2:s1:1",
+   "pkg": "hamqa-al-shaykh-wa-al-nahw",
+   "ch": "2",
+   "sen": "s1",
+   "word": "فَبَيْنَمَا",
+   "verdict": "E",
+   "why": "«بَيْنَمَا» is a ẓarf with مَا, not a mubtadaʾ with tanwīn."
+  },
+  {
+   "engine": "case",
+   "key": "mathal-ajall-min-al-harsh:1:s1:5",
+   "pkg": "mathal-ajall-min-al-harsh",
+   "ch": "1",
+   "sen": "s1",
+   "word": "بَيْنَا",
+   "verdict": "E",
+   "why": "«بَيْنَا» is a ẓarf built on its alif, not the khabar of أَنَّ with tanwīn."
+  },
+  {
+   "engine": "taalluq",
+   "key": "hamqa-al-ijl-wa-al-jubb:1:s1:2",
+   "pkg": "hamqa-al-ijl-wa-al-jubb",
+   "ch": "1",
+   "sen": "s1",
+   "word": "عِنْدَنَا",
+   "verdict": "C",
+   "why": "«كَانَ عِنْدَنَا … إِنْسَانٌ»: the khabar brought forward, or attached to a complete كَانَ."
+  },
+  {
+   "engine": "mansub",
+   "key": "adhkiya-al-dabu-wa-al-zabya:1:s4:3",
+   "pkg": "adhkiya-al-dabu-wa-al-zabya",
+   "ch": "1",
+   "sen": "s4",
+   "word": "يَسِيرًا",
+   "verdict": "C",
+   "why": "«سَارَتْ يَسِيرًا»: stands for the maṣdar (سَيْرًا يَسِيرًا); a ḥāl is allowed by some."
+  },
+  {
+   "engine": "mansub",
+   "key": "mathal-fi-baytihi-yuta-al-hakam:1:s4:7",
+   "pkg": "mathal-fi-baytihi-yuta-al-hakam",
+   "ch": "1",
+   "sen": "s4",
+   "word": "سَمِيعًا",
+   "verdict": "E",
+   "why": "the object of the verb AFTER it (دَعَوْتِ); the engine took قَالَ as its governor. It offers this reading itself as second."
+  },
+  {
+   "engine": "mansub",
+   "key": "mathal-fi-baytihi-yuta-al-hakam:1:s5:6",
+   "pkg": "mathal-fi-baytihi-yuta-al-hakam",
+   "ch": "1",
+   "sen": "s5",
+   "word": "عَادِلًا",
+   "verdict": "E",
+   "why": "the object of «حَكَّمْتُمَا» after it; as above."
+  },
+  {
+   "engine": "inna",
+   "key": "adhkiya-al-asmai-wa-al-ghulam:1:s2:8",
+   "pkg": "adhkiya-al-asmai-wa-al-ghulam",
+   "ch": "1",
+   "sen": "s2",
+   "word": "وَإِنَّكَ",
+   "verdict": "E",
+   "why": "«وَإِنَّكَ أَحْمَقُ» is a ḥāl clause after its wāw, so kasra (the print's vowel); it is not joined to «أَنْ يَكُونَ»."
+  },
+  {
+   "engine": "jumla",
+   "key": "kalila-01-al-sawt:1:s9:4",
+   "pkg": "kalila-01-al-sawt",
+   "ch": "1",
+   "sen": "s9",
+   "word": "تَدْخُلْ",
+   "verdict": "E",
+   "why": "«كَلِيلَةُ» is the doer of قَالَ, not a mubtadaʾ; the prohibition is what was said."
+  },
+  {
+   "engine": "jumla",
+   "key": "kalila-03-al-thawr-al-sadiq:1:s4:4",
+   "pkg": "kalila-03-al-thawr-al-sadiq",
+   "ch": "1",
+   "sen": "s4",
+   "word": "اجْلِسْ",
+   "verdict": "E",
+   "why": "«الْأَسَدُ» is the doer of قَالَ; the command is what was said, and a command is no khabar here."
+  },
+  {
+   "engine": "jumla",
+   "key": "kalila-08-al-asad-wa-al-thawr:1:s4:6",
+   "pkg": "kalila-08-al-asad-wa-al-thawr",
+   "ch": "1",
+   "sen": "s4",
+   "word": "يُرِيدُ",
+   "verdict": "E",
+   "why": "after «فِي نَفْسِهِ:» a new nominal clause begins: «الْأَسَدُ» mubtadaʾ, «يُرِيدُ» its khabar. The doer of قَالَ is «الثَّوْرُ»."
+  },
+  {
+   "engine": "jumla",
+   "key": "sahl-al-hadid-wa-al-far:1:s9:4",
+   "pkg": "sahl-al-hadid-wa-al-far",
+   "ch": "1",
+   "sen": "s9",
+   "word": "يَأْكُلُ",
+   "verdict": "E",
+   "why": "«الْفَأْرُ يَأْكُلُ» is a whole sentence: mubtadaʾ and khabar. As a ḥāl nothing would be left to be said."
+  },
+  {
+   "engine": "case",
+   "key": "kalila-08-al-asad-wa-al-thawr:1:s3:6",
+   "pkg": "kalila-08-al-asad-wa-al-thawr",
+   "ch": "1",
+   "sen": "s3",
+   "word": "عَدُوِّي",
+   "verdict": "E",
+   "why": "«عَدُوِّي»: the kasra belongs to the speaker's yāʾ and the ḍamma is estimated; «عَدُوُّي» is no Arabic."
+  },
+  {
+   "engine": "case",
+   "key": "sahl-al-arnab-wa-al-dabb:1:s4:1",
+   "pkg": "sahl-al-arnab-wa-al-dabb",
+   "ch": "1",
+   "sen": "s4",
+   "word": "ذَهَبَا",
+   "verdict": "E",
+   "why": "«ذَهَبَا» is the past with the alif of two; the engine read the noun ذَهَب (gold)."
+  },
+  {
+   "engine": "taalluq",
+   "key": "sahl-al-hadid-wa-al-far:1:s1:4",
+   "pkg": "sahl-al-hadid-wa-al-far",
+   "ch": "1",
+   "sen": "s1",
+   "word": "عِنْدَ",
+   "verdict": "E",
+   "why": "the ẓarf belongs to «وَضَعَ»; «حَدِيد» is a bare substance noun and governs nothing."
+  },
+  {
+   "engine": "taalluq",
+   "key": "sahl-al-hamama:1:s1:4",
+   "pkg": "sahl-al-hamama",
+   "ch": "1",
+   "sen": "s1",
+   "word": "تَحْتَ",
+   "verdict": "E",
+   "why": "the ẓarf belongs to «وَضَعَ»; «صَيَّاد» is the doer, a trade name."
+  },
+  {
+   "engine": "taalluq",
+   "key": "sahl-al-sabi-wa-al-taam:1:s5:4",
+   "pkg": "sahl-al-sabi-wa-al-taam",
+   "ch": "1",
+   "sen": "s5",
+   "word": "سَاعَةً",
+   "verdict": "E",
+   "why": "«an hour» measures the leaving, not the saying."
+  },
+  {
+   "engine": "taalluq",
+   "key": "sahl-juha-wa-al-sahaba:1:s5:4",
+   "pkg": "sahl-juha-wa-al-sahaba",
+   "ch": "1",
+   "sen": "s5",
+   "word": "تَحْتَ",
+   "verdict": "E",
+   "why": "«الْمَالُ تَحْتَ السَّحَابَةِ» is a mubtadaʾ with its khabar inside what was said."
+  }
+ ]
 }

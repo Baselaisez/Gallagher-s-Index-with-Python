@@ -40,5 +40,10 @@ Read through search summaries; the pages of arxiv.org and developer.apple.com co
 1. **The answer dock**: verdict, the right answer, «Show the rule» and «Next», always above the thumb bar. 2. **The end of a round**: the missed ones with their rule, what was held, one next step. 3. **A lab opens on a result**: a worked example,
 two more, «your turn»; long notes folded. 4. **Today's three**, the first from the learner's own weakest rule. 5. **Proverb cards** earned by reading. 6. **The chapter's end**: the path, the action first, the next chapter; and the way to the next level.
 
-## 7. Left
-Questions chosen by level in every game; the example chips below the fold in the thirteen labs of §3 (the folded note lifts them, not all the way); the 12-answers task (the owner's decision).
+## 7. Second stage, the same day
+7. **Questions follow the learner** (37 games). Counted over 40 rounds of every game for a level-2 learner: rounds with a repeated sentence 482 → 231, repeated sentences
+1,250 → 531, isnād chains 179 → 2. Lines with an unvowelled word stayed near 340: 318 of them are `gKhilaf`, whose text is unvowelled. Before, role questions sat at level 1 or 5; now three in four are of the learner's level and one in four a level up. 8. **Placement** and **«read next»**. 9. **Rihle** and the **week**.
+10. **A slip comes back** in another sentence. 11. **The step that went wrong.** 12. **The masʾala map**.
+
+## 8. Left
+The example chips below the fold in the thirteen labs of §3 (the folded note lifts them, not all the way); the 12-answers task (the owner's decision).
