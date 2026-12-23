@@ -508,7 +508,7 @@ def cmd_build(A):
     for r in R:
         if r["id"] in devids: dev.append(dict(owner_row(r, "owner-dev", "dev"), genre="owner " + r["id"].split("-")[0]))
         elif r.get("split") == "test": test.append(dict(owner_row(r, "owner-test", "test"), genre="owner " + r["id"].split("-")[0]))
-    if case_stop(guard): print("\n".join(case_stop(guard)) + "\n!! the owner's gold holds a case value the schema does not know: name it in CASES / OWNER_CASE, or correct the reader (tools/owner_sentences_sheet.py read_case). Nothing was written."); sys.exit(1)
+    if case_stop(guard): print("\n".join(case_stop(guard)) + "\n!! the owner's gold holds a case value the schema does not know: name it in CASES / OWNER_CASE, or correct the reader (tools/owner_sentences_sheet.py read_case). No row file was written."); sys.exit(1)
     # ── the proof pass on what is written: no training row collides with TEST / DEV / the sūras; no outside-corpus row with any owner record
     bad = collections.Counter()
     for r in train:

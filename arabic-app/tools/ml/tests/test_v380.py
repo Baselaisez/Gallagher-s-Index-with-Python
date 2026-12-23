@@ -33,6 +33,7 @@ class OwnerCase(unittest.TestCase):
         for r in D.read_jsonl(ROOT / "content/eval/owner_sentences.jsonl"):
             for x in r["expect"]["words"]: D.owner_case(x.get("case"), "owner", g, (x.get("status") or {}).get("case"))
         self.assertEqual(D.case_stop(g), [])
+        n = sum(1 for r in D.read_jsonl(ROOT / "content/eval/owner_sentences.jsonl") for x in r["expect"]["words"] if str(x.get("case") or "").startswith("text:")); self.assertEqual(n, 0)   # no dash stored as a value
 
 
 class WordRefutes(unittest.TestCase):
@@ -40,14 +41,14 @@ class WordRefutes(unittest.TestCase):
     def claim(self, **k): return dict({"cls": "noun", "role": "mubtada", "phrase": "«مَنْ» مبتدأ", "named": "quoted"}, **k)
 
     def test_both_gates(self):
-        for w in ("مِنْ", "وَمِنْ", "فَمِنَ", "مِنِ"):
+        for w in ("مِنْ", "وَمِنْ", "فَمِنَ", "مِنِ", "مِّن", "وَمِّنْ", "لَمِنَ", "«مِنْ»", "مِنۡ،"):   # with the shadda of the joined nūn, the lām, a mark of the print
             for c in (self.claim(), self.claim(phrase="«مِنْ» مُبْتَدَأٌ"), self.claim(role="majrur", phrase="مجرور")):   # the print's own «مِنْ مبتدأ» too
                 self.assertIsNone(IC.gate(c, w)[0], w); self.assertIsNone(IC.gate_llm(c, w, "إِلَى")[0], w)
         for w in ("هُوَ", "وَهُوَ", "فهو"):
             c = {"cls": "verb", "phrase": "وهو فعل ماض"}; self.assertIsNone(IC.gate(c, w)[0], w); self.assertIsNone(IC.gate_llm(c, w)[0], w)
 
     def test_what_stays(self):
-        for w in ("مَنْ", "وَمَنْ", "فَمَنْ", "من"): self.assertIsNotNone(IC.gate(self.claim(), w)[0], w)
+        for w in ("مَنْ", "مَّنْ", "وَمَنْ", "فَمَنْ", "من"): self.assertIsNotNone(IC.gate(self.claim(), w)[0], w)
         self.assertIsNotNone(IC.gate({"cls": "particle", "phrase": "«مِنْ» حرف جر"}, "مِنْ")[0])
         for c, w in (("noun", "فَمَنِ"), ("noun", "مِنًى"), ("noun", "مِنَّةٌ"), ("noun", "هُوَ"), ("verb", "هَوَى"), ("verb", "وَهَنَ"), ("verb", "هَمَّ")): self.assertIsNone(IC.word_refutes(c, w), w)
 
@@ -56,6 +57,7 @@ class WordRefutes(unittest.TestCase):
         rec = {"id": "ih:x:1", "book": "x", "text": "كِتَابٌ مِنْ زَيْدٍ", "words": [{"i": 0, "w": "كِتَابٌ", "cls": "noun", "role": "mubtada", "phrase": "مبتدأ"}, {"i": 1, "w": "مِنْ", "cls": "noun", "role": "mubtada", "phrase": "مبتدأ"}, {"i": 2, "w": "زَيْدٍ"}]}
         got = []; D.I372._rows([rec], "iarab-hadith", "train", lambda *a, **k: got.append(a) or a, D.clean, D.bare, MARK, True, lambda r: r["book"])
         self.assertEqual(got[0][6], ["mubtada", None, None])
+        self.assertIn("word_refutes(", (ROOT / "tools/llm/edu_sft.py").read_text(encoding="utf-8"))   # the other reader of these files
         for f in ("iarab372_quran_train", "iarab372_quran_dev", "iarab372_quran_retired", "iarab372_hadith_train", "iarab372_hadith_dev"):
             for r in D.read_jsonl(ROOT / "content/eval" / (f + ".jsonl")):
                 for w in r["words"]:
@@ -79,6 +81,10 @@ class LockedFloor(unittest.TestCase):
         self.assertIn("no floor is pinned", f[0])
         r, f = self.run_with({"floor": {"whole": 77.0}}); self.assertNotIn("no floor is pinned", r.stderr); self.assertEqual(len(f), 1); self.assertIn("below the pinned floor 77", f[0])
         self.assertEqual(self.run_with({"floor": {"whole": 69.0}})[1], [])
+
+    def test_the_old_priors_figures_are_history(self):
+        F = json.loads((ROOT / "content/eval/locked_vowel_floor.json").read_text(encoding="utf-8"))
+        self.assertIn("floor_v369_gpl_prior", F); self.assertNotEqual(F.get("floor"), F["floor_v369_gpl_prior"]); self.assertTrue(F["locked8"] and F["devside8"])
 
 
 class TestRowsGuard(unittest.TestCase):
