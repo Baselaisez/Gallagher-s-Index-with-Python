@@ -162,7 +162,7 @@ def verdict(panel, before, after):
     K = bar(out, A); out["bar"] = {"limits": BAR, "results": K, "passed": all(k[1] for k in K)}
     L += [""] + BAR_TR + ["  → " + " · ".join("%d %s (%s)" % (i, "geçti" if ok else "KALDI", m) for i, ok, m in K), "GENEL: %s" % ("GEÇTİ" if out["bar"]["passed"] else "KALDI")]
     L += ["", "SONUÇ: %s" % ("Eğitim işe yaradı: %d görevin %d tanesini öğrendi." % (judged, good) if good >= max(1, judged - 1) else "Eğitim kısmen işe yaradı: %d görevin %d tanesini öğrendi." % (judged, good) if good else "Eğitim işe yaramadı."),
-          "Bu model uygulamaya KONMAZ. Dosyayı geri gönderin; satırlar önce kapıdan, sonra hocadan geçer."]
+          "Bu model uygulamaya KONMAZ. Dosyayı geri gönderin; cümleler önce denetim programından, sonra hocanın gözünden geçer."]
     return "\n".join(L), {"before": B, "after": A, "engine": G, "copy": H, "tests": out}
 
 

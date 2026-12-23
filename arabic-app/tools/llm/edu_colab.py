@@ -222,7 +222,7 @@ def after(A):
         r = next((r for r in P if r["task"] == t and r["id"] in a and not r.get("_shown") and r["lang"] in ("tr", "ar")), None)
         if r: r["_shown"] = 1; L += ["", "— " + (r.get("user") or "Kelime: " + r["word"]).replace("\n", " | ")[:400], "  önce : " + b.get(r["id"], "")[:300].replace("\n", " "), "  sonra: " + a[r["id"]][:300].replace("\n", " "), "  doğru: " + r["output"][:300]]
     (R / "karar.txt").write_text("\n".join(L) + "\n", encoding="utf-8"); say("\n".join(L))
-    say("\n" + ("KARAR: GEÇTİ — dört şartın dördü de sağlandı." if J["bar"]["passed"] else "KARAR: KALDI — dört şartın hepsi sağlanmadı. Model bazı işleri öğrenmiş olabilir; yukarıdaki liste bunu gösterir. Bu da işe yarar bir cevaptır.") + "\nŞimdi 8 numaralı hücre.")
+    say("\n" + ("KARAR: GEÇTİ — dört şartın dördü de sağlandı." if J["tests"]["bar"]["passed"] else "KARAR: KALDI — dört şartın hepsi sağlanmadı. Model bazı işleri öğrenmiş olabilir; yukarıdaki liste bunu gösterir. Bu da işe yarar bir cevaptır.") + "\nŞimdi 8 numaralı hücre.")
 
 
 def pack(A):
