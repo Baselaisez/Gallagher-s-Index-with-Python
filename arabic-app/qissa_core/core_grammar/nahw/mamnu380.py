@@ -38,7 +38,7 @@ _M = "[ً-ٰ]"
 
 
 def _t(rx: str, s: str) -> bool:
-    return re.search(rx, s) is not None
+    return re.search(rx.replace("$", "\\Z"), s) is not None        # JavaScript's $ is the very end, Python's stands before a last line break too
 
 
 # ---- the books ----------------------------------------------------------------------------------------------------------------------
@@ -250,7 +250,8 @@ _FULLNESS = re.compile(
 # ---- the rules ----------------------------------------------------------------------------------------------------------------------
 @dataclass(frozen=True)
 class Rule:
-    """``when(noun)`` → the rule's ``causes`` are in the word. ``exit``: the word is let out instead (نُوح). ``doubt(noun)``: found, but not surely."""
+    """``when(noun)`` → the rule's ``causes`` are in the word. ``exit``: the word is let out instead (نُوح). ``doubt(noun)``: found, but not surely.
+    ``last``: asked only where no rule before it found anything."""
 
     name: str
     causes: Tuple[str, ...]
@@ -258,6 +259,7 @@ class Rule:
     source: Source
     exit: Optional[str] = None
     doubt: Optional[Callable[[Noun], bool]] = None
+    last: bool = False
 
 
 # one cause standing for two ----------------------------------------------------------------------------------------------------------
@@ -287,9 +289,9 @@ def _long_alif_by_shape(n: Noun) -> bool:
 
 ALONE: Tuple[Rule, ...] = (
     Rule("the plural of a known singular (مَسَاجِد)", _MUNTAHA, _known_plural, _SRC_PLURAL),
-    Rule("the plural's shape", _MUNTAHA, _plural_shape, _aqil("3:327", "إذا كان الجمع على هذا الوزن منع وإن لم يكن في أوله ميم فيدخل ضوارب وقناديل في ذلك")),
+    Rule("the plural's shape", _MUNTAHA, _plural_shape, _aqil("3:327", "إذا كان الجمع على هذا الوزن منع وإن لم يكن في أوله ميم فيدخل ضوارب وقناديل في ذلك"), last=True),
     Rule("the long alif, by its root (صَحْرَاء)", _ALIF, lambda n: n.long_alif is True and len(n.bare) >= 5, _SRC_ALIF),
-    Rule("the long alif, by its measure (فُقَرَاء، أَصْدِقَاء)", _ALIF, _long_alif_by_shape, _izhar("p. 150", "وكل مؤنث بالألف مقصورة أو ممدودة نحو حبلى وحمراء")),
+    Rule("the long alif, by its measure (فُقَرَاء، أَصْدِقَاء)", _ALIF, _long_alif_by_shape, _izhar("p. 150", "وكل مؤنث بالألف مقصورة أو ممدودة نحو حبلى وحمراء"), last=True),
     Rule("the short alif on فُعْلَى / فَعْلَى (حُبْلَى)", _ALIF, lambda n: len(n.bare) == 4 and _t(f"^{_L}[َُ]{_L}ْ{_L}َ?ى$", n.skel), _SRC_ALIF),
     Rule("فَعْلَى with its middle doubled (شَتَّى)", _ALIF, lambda n: len(n.bare) == 3 and _t(f"^{_L}[َُ]{_L}{_M}*ّ{_M}*ى$", n.skel), _SRC_ALIF),
     Rule("فُعْلَى written with an alif (دُنْيَا)", _ALIF, lambda n: len(n.bare) == 4 and _t(f"^{_L}ُ{_L}ْ{_L}َا$", n.skel), _SRC_ALIF),
@@ -337,6 +339,7 @@ NAMES: Tuple[Rule, ...] = (
     Rule("a name on a verb's measure (أَحْمَد، يَزِيد، شَمَّر)", ("alamiyya", "waznFil"), _verb_measure,
          _aqil("3:333", "كأحمد ويزيد فإن كلا من الهمزة والياء يدل على معنى في الفعل"), doubt=_verb_measure_doubt),
     Rule("a name on فُعَل (عُمَر)", ("alamiyya", "adl"), lambda n: _t(f"^{_L}ُ{_L}َ{_L}$", n.skel), _aqil("3:335", "العلم المعدول إلى فعل كعمر وزفر وثعل")),
+    # never reached: the page's list of foreign names holds neither نُوح nor لُوط (mamnu-faults-v380.json, «nuh-never-reached»)
     Rule("a foreign name of three letters, the second quiet (نُوح)", (), lambda n: _foreign(n) and n.quiet_middle, EXITS["sakin"].source, exit="sakin"),
     Rule("a foreign name (إِبْرَاهِيم)", ("alamiyya", "ujma"), _foreign, CAUSES["ujma"].source),
 )
@@ -388,8 +391,10 @@ class Verdict:
 
     @property
     def sources(self) -> Tuple[Source, ...]:
-        """The lines of the books behind the answer: each rule that found it, and what lifted it."""
-        return tuple(dict.fromkeys([r.source for r in self.rules] + ([EXITS[self.exit].source] if self.exit else [])))
+        """The lines of the books behind the answer: each rule that found it, and what lifted it (a rule that lets out has its own line: هِنْد's is not
+        نُوح's)."""
+        lifted = [EXITS[self.exit].source] if self.exit and not any(r.exit == self.exit for r in self.rules) else []
+        return tuple(dict.fromkeys([r.source for r in self.rules] + lifted))
 
     @property
     def lifts(self) -> Tuple[str, ...]:
@@ -453,12 +458,12 @@ class MamnuEngine:
         if n.bare.endswith("ويه"):
             return Verdict(w, sure=True, exit="wayh", mabni=True, propn=n.propn)
         found = self._alone(n)
-        free: Sequence[Rule] = ()
+        free: Sequence[Rule] = ()                          # what let the word out: a name's quiet middle, a cause looked for and dismissed
         exit_: Optional[str] = "taa" if not n.propn and _t(f"^{_L}{{2}}ا{_L}{{2,3}}ة$", n.bare) else None
         if not found:
             one = next((r for r in NAMES if r.when(n)), None) if n.propn else None
             if one is not None and one.exit:
-                exit_ = one.exit
+                exit_, free = one.exit, [one]
             elif one is not None:
                 found = [one]
             if not n.propn:
@@ -467,17 +472,15 @@ class MamnuEngine:
                     found = [r for r in ADJECTIVES if r.when(n)][:1]
                     free = list(free) + ([NOUN_FALAN] if not found and NOUN_FALAN.when(n) else [])
         if not found:
-            return Verdict(w, sure=exit_ == "taa" or bool(free), exit=exit_, propn=n.propn, rules=tuple(free))
+            return Verdict(w, sure=exit_ == "taa" or any(r.exit is None for r in free), exit=exit_, propn=n.propn, rules=tuple(free))
         return self._lift(n, found, exit_, mudaf, rubba)
 
     @staticmethod
     def _alone(n: Noun) -> List[Rule]:
-        """Every sole cause the word holds, in order; the two roads to the plural are one, and a measure's long alif is read only where nothing was found."""
+        """Every sole cause the word holds, in order (a rule marked ``last`` only where none was found before it)."""
         out: List[Rule] = []
         for r in ALONE:
-            if r is ALONE[1] and out or r is ALONE[3] and out:
-                continue
-            if r.when(n):
+            if not (r.last and out) and r.when(n):
                 out.append(r)
         return out
 

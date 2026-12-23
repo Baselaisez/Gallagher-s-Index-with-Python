@@ -73,7 +73,8 @@ class TestByTheBooksExamples(unittest.TestCase):
         self.assertEqual(self.ask("إِبْرَاهِيمَ", propn=True).lifts, ("al", "idafa", "rubba"))
         self.assertEqual(self.ask("نُوحٌ", propn=True).exit, "tanwin")
         self.assertEqual(self.ask("نُوحُ", propn=True).as_page()["causes"], [])
-        self.assertEqual(self.ask("هِنْدُ", propn=True).exit, "sakin")
+        v = self.ask("هِنْدُ", propn=True)                                   # her own line of the book, not نُوح's; and never «sure»: both ways are heard
+        self.assertEqual((v.exit, v.sure, [s.place for s in v.sources]), ("sakin", False, ["p. 12"]))
         self.assertEqual(self.ask("صَيَاقِلَةُ").exit, "taa")
         v = self.ask("سِيبَوَيْهِ", propn=True)
         self.assertEqual((v.mabni, v.exit, v.diptote), (True, "wayh", False))

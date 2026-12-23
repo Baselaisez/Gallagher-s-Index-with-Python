@@ -17,6 +17,10 @@ from typing import Any, Optional, Tuple
 
 from .text import js_str, letters, nfc
 
+
+def _t(rx: str, s: str) -> bool:
+    return re.search(rx.replace("$", "\\Z"), s) is not None        # JavaScript's $ is the very end
+
 QUALITY = frozenset(("sifa-mushabbaha", "sighat-mubalagha", "ism-tafdil", "colour"))
 _TA = "(ة)?$"
 
@@ -70,13 +74,13 @@ class Measure:
 
     def fits(self, w: Written) -> bool:
         face = {"skel": w.skel, "undoubled": w.undoubled, "stem": re.sub("[ًٌ]", "", w.stem)}[self.on]
-        if len(w.bare) < self.least or (self.bare and not re.search(self.bare, w.bare)):
+        if len(w.bare) < self.least or (self.bare and not _t(self.bare, w.bare)):
             return False
-        if self.ending and not re.search(self.ending, w.word):
+        if self.ending and not _t(self.ending, w.word):
             return False
-        if self.also and not re.search(self.also, w.skel):
+        if self.also and not _t(self.also, w.skel):
             return False
-        return any(re.search(r, face) for r in self.rx) and not (self.unless and re.search(self.unless, w.skel))
+        return any(_t(r, face) for r in self.rx) and not (self.unless and _t(self.unless, w.skel))
 
 
 _M3 = "^مُ[^ا]ْ?[^ا]$"
@@ -139,7 +143,7 @@ class DerivedShape:
             if m.fits(w):
                 return Shape380(m.wazn, m.kinds)
         for wazn, rx, words in HEARD:
-            if re.search(rx, w.skel) and w.bare in words:
+            if _t(rx, w.skel) and w.bare in words:
                 return Shape380(wazn, ("sifa-mushabbaha",))
         return UNKNOWN
 

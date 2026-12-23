@@ -6,7 +6,7 @@
 //   q         [word, {} , {propn: true}, {propn: false}] · x  [word, options, answer]: words bare or re-voiced; mudaf, rubba, wasf, pos, root
 //   sub       [word, JamEngine.recognize, SifaEngine.classify, DabtEngine.lex] · sg  SignEngine.classify on every token, the options as SignEngine.audit builds them
 //   vouch     what MamnuEngine.verbVouch answered · codes  the distinct verdicts the numbers stand for, with explain() in both languages
-//   node tools/mamnu_page380.js OUT.jsonl [BOOK.json]
+//   node tools/mamnu_page380.js OUT.jsonl [BOOK.json]      (with no BOOK.json: the examples the fixture already holds, so a remake keeps them)
 const fs = require('fs'), path = require('path');
 const ASK = (book) => { const t0=Date.now(), OUT=[], L=x=>OUT.push(JSON.stringify(x));
   const VOUCH=new Map(), vv0=MamnuEngine.verbVouch; MamnuEngine.verbVouch=function(s){ const r=vv0.call(this,s); VOUCH.set(String(s),!!r); return r; };
@@ -15,7 +15,7 @@ const ASK = (book) => { const t0=Date.now(), OUT=[], L=x=>OUT.push(JSON.stringif
   const V=(w,o)=>{try{return C(MamnuEngine.verdict(w,o));}catch(e){return 'err:'+String(e.message).slice(0,40);}};
   L({head:1,CAUSE:MamnuEngine.CAUSE,EXIT:MamnuEngine.EXIT,FEM:[...MamnuEngine.FEM_NAMES],FOREIGN:[...MamnuEngine.FOREIGN],TARKIB:[...MamnuEngine.TARKIB],ADL:[...MamnuEngine.ADL_NUMBERS],index:RootFinder.nounIndex().size,pl:DabtEngine.plIndex().size,MUNTAHA:JamEngine.MUNTAHA.map(x=>[x.key,x.ar,x.re.source,x.sg]),SAMAI:Object.entries(SifaEngine.SAMAI195).map(([k,t])=>[k,t.rx.source,t.words]),MABNI:IrabSign.MABNI});
   /* the book examples */
-  (book || []).forEach(([w,o])=>L({c:w,o,v:V(w,o||{})}));
+  ((book && book.book) || book || []).forEach(([w,o])=>L({c:w,o,v:V(w,o||{})}));
   /* every written word of the shelf */
   const W=new Set(), GL=new Map(), SG=new Map(); let toksN=0;
   STORIES.forEach(st=>{ if(/^kanal/i.test(st.id)) return; const gl=st.glossary||{};
@@ -59,6 +59,6 @@ if (require.main === module) (async () => {
   await p.addInitScript(() => { try { localStorage.setItem('qissa-welcomed', '1'); } catch (e) {} });
   await p.goto('file://' + path.join(APP, process.env.SMOKE_READER || 'prototype/reader.html'), { waitUntil: 'load', timeout: 600000 });
   await p.waitForFunction(() => typeof RootFinder !== 'undefined' && typeof STORIES !== 'undefined' && STORIES.length > 10, null, { timeout: 600000, polling: 1000 });
-  const lines = await p.evaluate(ASK, process.argv[3] ? JSON.parse(fs.readFileSync(process.argv[3], 'utf8')) : []);
+  const lines = await p.evaluate(ASK, JSON.parse(fs.readFileSync(process.argv[3] || path.join(APP, 'qissa_core/tests/fixtures/mamnu380_page.json'), 'utf8')));
   fs.writeFileSync(process.argv[2], lines.join('\n') + '\n'); console.log(lines.length, 'lines'); await b.close();
 })();

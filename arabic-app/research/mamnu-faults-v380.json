@@ -1,5 +1,5 @@
 {
- "what": "Where MamnuEngine.verdict (prototype/reader.html) parts from the books. The twin (nahw/mamnu380.py) answers as the page does; nothing here is repaired. answer = causes|barred|sure|exit|mabni|sign in jarr|name|unsure measure. shelf = counts over 55,386 noun, name and adjective tokens (kanal stories left out); first = [tokens, word, story, sentence].",
+ "what": "Where MamnuEngine.verdict (prototype/reader.html) parts from the books. The twin (nahw/mamnu380.py) answers as the page does; nothing here is repaired. answer = causes|barred|sure|exit|mabni|sign in jarr|name|unsure measure. The entries from «mafal-alif» on were added by the check. shelf = counts over 55,386 noun, name and adjective tokens (kanal stories left out); first = [tokens, word, story, sentence].",
  "review": "pending-scholarly-review",
  "faults": [
   {
@@ -86,13 +86,13 @@
    "book": [
     {
      "book": "al-Naḥḥās, Iʿrāb al-Qurʾān",
-     "place": "p. 1178",
+     "place": "Shamela p. 1178 (printed 270)",
      "words": "وكلّ ما كان في اخره ألف زائدة فهو لا ينصرف في معرفة ولا نكرة نحو عرفاء وشهداء وأصدقاء وأصفياء ومرضى",
      "file": "iarab-al-quran-nahhas-src.txt"
     },
     {
      "book": "al-Naḥḥās, Iʿrāb al-Qurʾān",
-     "place": "p. 258",
+     "place": "Shamela p. 258 (printed 263)",
      "words": "أَنْبِياءَ لم ينصرف لأن فيه ألف تأنيث",
      "file": "iarab-al-quran-nahhas-src.txt"
     }
@@ -116,6 +116,16 @@
      "opt": {},
      "answer": "alifTanith|1|1||0|fatha|1|0",
      "from": "page"
+    },
+    {
+     "word": "أَفْيَاءُ",
+     "opt": {},
+     "answer": "alifTanith|1|1||0|fatha|0|0"
+    },
+    {
+     "word": "أَنْوَاءُ",
+     "opt": {},
+     "answer": "alifTanith|1|1||0|fatha|0|0"
     }
    ],
    "shelf": [
@@ -166,13 +176,13 @@
    "book": [
     {
      "book": "Ibn Farḥūn, al-ʿUdda",
-     "place": "p. 1680",
+     "place": "Shamela p. 1680 (printed 429)",
      "words": "وينصرف \"أسماء\" جمع \"اسم\"؛ لأنّ",
      "file": "al-udda-fi-iarab-al-umda-ibn-farhun-src.txt"
     },
     {
      "book": "al-Naḥḥās, Iʿrāb al-Qurʾān",
-     "place": "p. 1179",
+     "place": "Shamela p. 1179 (printed 271)",
      "words": "وما أشبهها مصروف في المعرفة والنكرة نحو أسماء وأحياء وأفياء ينصرف لأنه أفعال",
      "file": "iarab-al-quran-nahhas-src.txt"
     }
@@ -260,6 +270,25 @@
      "opt": {},
      "answer": "muntaha|1|1||0|fatha|0|0",
      "from": "page"
+    },
+    {
+     "word": "مُجَاهِدُ",
+     "opt": {
+      "propn": true
+     },
+     "answer": "muntaha|1|1||0|fatha|1|0"
+    },
+    {
+     "word": "عُطَارِدُ",
+     "opt": {
+      "propn": true
+     },
+     "answer": "muntaha|1|1||0|fatha|1|0"
+    },
+    {
+     "word": "تَعَاوُنُ",
+     "opt": {},
+     "answer": "muntaha|1|1||0|fatha|0|0"
     }
    ],
    "shelf": [
@@ -433,7 +462,7 @@
    "book": [
     {
      "book": "Ibn Farḥūn, al-ʿUdda",
-     "place": "p. 1123",
+     "place": "Shamela p. 1123 (printed 505)",
      "words": "و\"دَوَاب\" أيْضًا من غير تعريف لا ينصرف؛ لأنّه على صيغة منتهى الجموع",
      "file": "al-udda-fi-iarab-al-umda-ibn-farhun-src.txt"
     }
@@ -768,7 +797,7 @@
     },
     {
      "book": "Ibn Farḥūn, al-ʿUdda",
-     "place": "p. 886",
+     "place": "Shamela p. 886 (printed 268)",
      "words": "وأسماء البقاع منها ما غلب فيه التأنيث فلم ينصرف، مثل: دمشق وعمان وخراسان ومصر وبغداد وجُوز ، فلا ينصرف للتعريف والتأنيث",
      "file": "al-udda-fi-iarab-al-umda-ibn-farhun-src.txt"
     }
@@ -943,6 +972,689 @@
    ],
    "should": "exit al: kasra",
    "fix": "take off the joiner and open لِلْ in strip()"
+  },
+  {
+   "id": "mafal-alif",
+   "cause": "alif",
+   "what": "A maṣdar or a noun of place on مَفْعَل from a weak-ending root (مَعْنَى، مَجْرَى، الْمَرْمَى) wears the vowels of فَعْلَى, and its alif, which stands for the root's own yāʾ or wāw, is taken for the alif of femininity: «surely barred». The commonest sure error of the shelf.",
+   "examples": [
+    {
+     "word": "مَعْنَى",
+     "opt": {
+      "mudaf": true
+     },
+     "answer": "alifTanith|1|1|idafa|0|kasra|0|0"
+    },
+    {
+     "word": "مَرْمَى",
+     "opt": {},
+     "answer": "alifTanith|1|1||0|fatha|0|0"
+    },
+    {
+     "word": "مَجْرَى",
+     "opt": {},
+     "answer": "alifTanith|1|1||0|fatha|0|0"
+    },
+    {
+     "word": "الْمَأْوَى",
+     "opt": {},
+     "answer": "alifTanith|1|1|al|0|kasra|0|0"
+    }
+   ],
+   "book": [
+    {
+     "book": "Sharḥ Ibn ʿAqīl",
+     "place": "4:155",
+     "words": "وأما الألف الأصلية فإن كانت ثالثة قلبت واوا كعصا وعصوى وفتى وفتوى وإن كانت رابعة قلبت أيضا واوا كملهوى",
+     "file": "sharh-ibn-aqil-src.txt"
+    },
+    {
+     "book": "Sharḥ Ibn ʿAqīl",
+     "place": "3:321",
+     "words": "ألف التأنيث مقصورة كانت كحبلى أو ممدودة كحمراء",
+     "file": "sharh-ibn-aqil-src.txt"
+    }
+   ],
+   "shelf": [
+    {
+     "tokens": 175,
+     "words": 9,
+     "first": [
+      [
+       125,
+       "مَعْنَى",
+       "al-kafiya",
+       "s10"
+      ],
+      [
+       36,
+       "الْمَعْنَى",
+       "al-kafiya",
+       "s7"
+      ],
+      [
+       5,
+       "مَوْلَى",
+       "al-sira-al-nabawiyya-nadwi",
+       "s4"
+      ],
+      [
+       2,
+       "الْمَوْلَى",
+       "marah-al-arwah",
+       "s5"
+      ],
+      [
+       2,
+       "الْمَرْعَى",
+       "qisas-al-nabiyyin-2",
+       "s8"
+      ],
+      [
+       2,
+       "مَجْرَى",
+       "qisas-al-nabiyyin-4",
+       "s3"
+      ]
+     ],
+     "what": "words on مَفْعَل of a weak root barred by the alif"
+    }
+   ],
+   "should": "free (مَعْنًى)",
+   "fix": "where the word opens with a mīm and the lexicon's root does not, the alif is the root's: decide by the root; مَرْضَى، مَوْتَى keep their bar"
+  },
+  {
+   "id": "alif-before-measure",
+   "cause": "alif",
+   "what": "Barred rightly, but by the wrong cause: every four-letter word in ـَى on the vowels of فَعْلَى is given the alif of femininity before the other causes are asked. أَعْلَى، أَعْمَى are أَفْعَل (adjective + verb's measure), يَحْيَى، يَعْلَى a name on a verb's measure, مَثْنَى a number turned from its base; the page's own rules for them are never reached.",
+   "examples": [
+    {
+     "word": "أَعْلَى",
+     "opt": {},
+     "answer": "alifTanith|1|1||0|fatha|0|0"
+    },
+    {
+     "word": "أَعْمَى",
+     "opt": {},
+     "answer": "alifTanith|1|1||0|fatha|0|0"
+    },
+    {
+     "word": "يَحْيَى",
+     "opt": {
+      "propn": true
+     },
+     "answer": "alifTanith|1|1||0|fatha|1|0"
+    },
+    {
+     "word": "يَعْلَى",
+     "opt": {
+      "propn": true
+     },
+     "answer": "alifTanith|1|1||0|fatha|1|0"
+    },
+    {
+     "word": "مَثْنَى",
+     "opt": {},
+     "answer": "alifTanith|1|1||0|fatha|0|0"
+    }
+   ],
+   "book": [
+    {
+     "book": "Sharḥ Ibn ʿAqīl",
+     "place": "3:332",
+     "words": "كذاك ذو وزن يخص الفعلا ... أو غالب كأحمد ويعلى",
+     "file": "sharh-ibn-aqil-src.txt"
+    },
+    {
+     "book": "Sharḥ Ibn ʿAqīl",
+     "place": "3:326",
+     "words": "فثلاث معدولة عن ثلاثة ثلاثة ومثنى معدولة عن اثنين اثنين",
+     "file": "sharh-ibn-aqil-src.txt"
+    },
+    {
+     "book": "Sharḥ Ibn ʿAqīl",
+     "place": "3:323",
+     "words": "إذا انضم إليها كونها على وزن أفعل ولم تقبل التاء نحو أحمر وأخضر",
+     "file": "sharh-ibn-aqil-src.txt"
+    }
+   ],
+   "shelf": [
+    {
+     "tokens": 50,
+     "words": 20,
+     "first": [
+      [
+       9,
+       "أَوْلَى",
+       "marah-al-arwah",
+       "s13"
+      ],
+      [
+       6,
+       "أَقْوَى",
+       "abu-hanifa-wa-al-safina",
+       "s2"
+      ],
+      [
+       6,
+       "أَعْلَى",
+       "al-usul-al-munifa",
+       "s7"
+      ],
+      [
+       5,
+       "الْأَقْصَى",
+       "qisas-al-nabiyyin-1",
+       "s22"
+      ],
+      [
+       4,
+       "الْأَعْمَى",
+       "al-abras-wa-al-aqra-wa-al-ama",
+       "s7"
+      ],
+      [
+       3,
+       "أَدْنَى",
+       "al-sira-al-nabawiyya-nadwi",
+       "s1"
+      ]
+     ],
+     "what": "words on أَفْعَل ending in ـَى"
+    },
+    {
+     "tokens": 21,
+     "words": 2,
+     "first": [
+      [
+       20,
+       "يَحْيَى",
+       "adhkiya-abu-hanifa-wa-al-maa",
+       "s1"
+      ],
+      [
+       1,
+       "يَعْلَى",
+       "tabaqat-sakrat-al-mawt",
+       "s1"
+      ]
+     ],
+     "what": "يَحْيَى، يَعْلَى"
+    }
+   ],
+   "should": "wasfiyya + waznFil; alamiyya + waznFil; wasfiyya + adl",
+   "fix": "the measures أَفْعَل، يَفْعَل and the turned numbers before the short alif"
+  },
+  {
+   "id": "fila-alif",
+   "cause": "alif",
+   "what": "The short alif is looked for on فَعْلَى and فُعْلَى only; فِعْلَى (ذِكْرَى، إِحْدَى، ظِرْبَى) gets no answer.",
+   "examples": [
+    {
+     "word": "ذِكْرَى",
+     "opt": {},
+     "answer": "|0|0||0|kasra|0|0"
+    },
+    {
+     "word": "إِحْدَى",
+     "opt": {},
+     "answer": "|0|0||0|kasra|0|0"
+    },
+    {
+     "word": "ضِيزَى",
+     "opt": {},
+     "answer": "|0|0||0|kasra|0|0"
+    }
+   ],
+   "book": [
+    {
+     "book": "Sharḥ Ibn ʿAqīl",
+     "place": "4:96",
+     "words": "مصدرا كذكرى أو جمعا كظربى",
+     "file": "sharh-ibn-aqil-src.txt"
+    }
+   ],
+   "shelf": [
+    {
+     "tokens": 23,
+     "words": 4,
+     "first": [
+      [
+       15,
+       "إِحْدَى",
+       "al-kafiya",
+       "s12"
+      ],
+      [
+       6,
+       "ذِكْرَى",
+       "marah-al-arwah",
+       "s2"
+      ],
+      [
+       1,
+       "ظِرْبَى",
+       "al-kafiya",
+       "s7"
+      ],
+      [
+       1,
+       "ذِفْرَى",
+       "muallaqat-antara",
+       "s6"
+      ]
+     ],
+     "what": "words on فِعْلَى with no answer"
+    }
+   ],
+   "should": "barred: the alif of femininity",
+   "fix": "the kasra in the first-vowel class, where the root does not end in a weak letter"
+  },
+  {
+   "id": "long-alif-measures",
+   "cause": "alif",
+   "what": "With no root in the lexicon only three measures of the long alif are known; كِبْرِيَاء، عَاشُورَاء، مَشْيُوخَاء، زَكَرِيَّاء get no answer.",
+   "examples": [
+    {
+     "word": "كِبْرِيَاءُ",
+     "opt": {},
+     "answer": "|0|0||0|kasra|0|0"
+    },
+    {
+     "word": "عَاشُورَاءَ",
+     "opt": {},
+     "answer": "|0|0||0|kasra|0|0"
+    },
+    {
+     "word": "خُنْفُسَاءُ",
+     "opt": {},
+     "answer": "|0|0||0|kasra|0|0"
+    },
+    {
+     "word": "زَكَرِيَّاءُ",
+     "opt": {
+      "propn": true
+     },
+     "answer": "|0|0||0|kasra|1|0"
+    }
+   ],
+   "book": [
+    {
+     "book": "Sharḥ Ibn ʿAqīl",
+     "place": "4:98",
+     "words": "فعلياء نحو كبرياء وهي العظمة",
+     "file": "sharh-ibn-aqil-src.txt"
+    },
+    {
+     "book": "Sharḥ Ibn ʿAqīl",
+     "place": "4:98",
+     "words": "مفعولاء نحو مشيوخاء جمع شيخ",
+     "file": "sharh-ibn-aqil-src.txt"
+    },
+    {
+     "book": "Sharḥ Ibn ʿAqīl",
+     "place": "3:322",
+     "words": "علما كان ما هي فيه ك زكرياء أو غير علم",
+     "file": "sharh-ibn-aqil-src.txt"
+    }
+   ],
+   "shelf": [],
+   "should": "barred: the alif of femininity",
+   "fix": "Ibn ʿAqīl's measures of 4:98 beside the three"
+  },
+  {
+   "id": "rubba-every-name",
+   "cause": "exit",
+   "what": "رُبَّ lifts only name + foreign; the book lets every name go that is made indefinite and has only one cause left: the page keeps عُمَر، طَلْحَة، أَحْمَد «surely barred, fatḥa in jarr». `Verdict.lifts` follows the page.",
+   "examples": [
+    {
+     "word": "عُمَرَ",
+     "opt": {
+      "propn": true,
+      "rubba": true
+     },
+     "answer": "alamiyya+adl|1|1||0|fatha|1|0"
+    },
+    {
+     "word": "طَلْحَةَ",
+     "opt": {
+      "propn": true,
+      "rubba": true
+     },
+     "answer": "alamiyya+tanith|1|1||0|fatha|1|0"
+    }
+   ],
+   "book": [
+    {
+     "book": "Sharḥ Ibn ʿAqīl",
+     "place": "3:337",
+     "words": "وذلك نحو معد يكرب وغطفان وفاطمة وإبراهيم وأحمد وعلقى وعمر أعلاما فهذه ممنوعة من الصرف للعلمية وشيء آخر فإذا نكرتها صرفتها",
+     "file": "sharh-ibn-aqil-src.txt"
+    }
+   ],
+   "shelf": [],
+   "should": "exit rubba: free, kasra",
+   "fix": "ask for alamiyya alone"
+  },
+  {
+   "id": "nuh-never-reached",
+   "cause": "ʿalam",
+   "what": "The rule for a foreign name of three letters with a quiet middle can never answer: the list of foreign names holds no such name (نُوح، لُوط are missing), so نُوح is «unknown», not «declines in full».",
+   "examples": [
+    {
+     "word": "نُوحُ",
+     "opt": {
+      "propn": true
+     },
+     "answer": "|0|0||0|kasra|1|0"
+    },
+    {
+     "word": "لُوطُ",
+     "opt": {
+      "propn": true
+     },
+     "answer": "|0|0||0|kasra|1|0"
+    }
+   ],
+   "book": [
+    {
+     "book": "al-Naḥḥās, Iʿrāb al-Qurʾān",
+     "place": "Shamela p. 245 (printed 250)",
+     "words": "انصرف نوح وهو اسم أعجمي لأنه على ثلاثة أحرف فخفّ",
+     "file": "iarab-al-quran-nahhas-src.txt"
+    },
+    {
+     "book": "Sharḥ Ibn ʿAqīl",
+     "place": "3:332",
+     "words": "سواء كان محرك الوسط كشتر أو ساكنة كنوح ولوط",
+     "file": "sharh-ibn-aqil-src.txt"
+    }
+   ],
+   "shelf": [
+    {
+     "tokens": 13,
+     "words": 2,
+     "first": [
+      [
+       8,
+       "نُوحُ",
+       "al-usul-al-munifa",
+       "s2"
+      ],
+      [
+       5,
+       "هُودُ",
+       "hud-wa-aad",
+       "s4"
+      ]
+     ],
+     "what": "نُوح، هُود without tanwīn, no answer"
+    }
+   ],
+   "should": "sure, exit sakin",
+   "fix": "نوح and لوط in the list"
+  },
+  {
+   "id": "names-missing",
+   "cause": "ʿalam",
+   "what": "Common names the closed lists lack get no answer: مُوسَى، عِيسَى، إِبْلِيس، آزَر، هَارُوت، مَارُوت; a woman's or a place's name of three letters with a moving middle (سَقَر). (مِصْر is counted under «hind».)",
+   "examples": [
+    {
+     "word": "مُوسَى",
+     "opt": {
+      "propn": true
+     },
+     "answer": "|0|0||0|kasra|1|0"
+    },
+    {
+     "word": "عِيسَى",
+     "opt": {
+      "propn": true
+     },
+     "answer": "|0|0||0|kasra|1|0"
+    },
+    {
+     "word": "إِبْلِيسَ",
+     "opt": {
+      "propn": true
+     },
+     "answer": "|0|0||0|kasra|1|0"
+    },
+    {
+     "word": "سَقَرَ",
+     "opt": {
+      "propn": true
+     },
+     "answer": "|0|0||0|kasra|1|0"
+    }
+   ],
+   "book": [
+    {
+     "book": "al-Naḥḥās, Iʿrāb al-Qurʾān",
+     "place": "Shamela p. 245 (printed 250)",
+     "words": "وكذا يعقوب وعيسى وموسى",
+     "file": "iarab-al-quran-nahhas-src.txt"
+    },
+    {
+     "book": "al-Naḥḥās, Iʿrāb al-Qurʾān",
+     "place": "Shamela p. 773 (printed 182)",
+     "words": "وهو في القرآن غير منصرف",
+     "file": "iarab-al-quran-nahhas-src.txt"
+    },
+    {
+     "book": "Sharḥ Ibn ʿAqīl",
+     "place": "3:331",
+     "words": "فإن كان محرك الوسط منع أيضا كسقر",
+     "file": "sharh-ibn-aqil-src.txt"
+    }
+   ],
+   "shelf": [
+    {
+     "tokens": 140,
+     "words": 10,
+     "first": [
+      [
+       85,
+       "مُوسَى",
+       "al-sira-al-nabawiyya-nadwi",
+       "s3"
+      ],
+      [
+       33,
+       "عِيسَى",
+       "al-usul-al-munifa",
+       "s10"
+      ],
+      [
+       7,
+       "إِبْلِيسُ",
+       "adam-wa-iblis",
+       "s4"
+      ],
+      [
+       5,
+       "إِبْلِيسَ",
+       "al-usul-al-munifa",
+       "s9"
+      ],
+      [
+       5,
+       "آزَرُ",
+       "qisas-al-nabiyyin-1",
+       "s4"
+      ],
+      [
+       1,
+       "جَهَنَّمَ",
+       "fiqh-hidaya-waqt-al-zuhr",
+       "s2"
+      ]
+     ],
+     "what": "names with no answer"
+    }
+   ],
+   "should": "barred",
+   "fix": "the names in the lists"
+  },
+  {
+   "id": "taa-no-plural",
+   "cause": "exit",
+   "what": "The exit «the plural took the tāʾ» is given by the letters alone, so مُعَامَلَة، الْمُضَارَعَة are «surely free» with a reason that is not theirs (they are no plurals; the answer itself is right).",
+   "examples": [
+    {
+     "word": "مُعَامَلَةُ",
+     "opt": {},
+     "answer": "|0|1|taa|0|kasra|0|0"
+    }
+   ],
+   "book": [
+    {
+     "book": "Sharḥ Ibn ʿAqīl",
+     "place": "3:327",
+     "words": "فإن تحرك الثاني صرف نحو صياقلة",
+     "file": "sharh-ibn-aqil-src.txt"
+    }
+   ],
+   "shelf": [
+    {
+     "tokens": 115,
+     "words": 64,
+     "first": [
+      [
+       16,
+       "الْمُضَارَعَةِ",
+       "al-kafiya",
+       "s9"
+      ],
+      [
+       10,
+       "الْمُخَاطَبَةِ",
+       "al-kafiya",
+       "s3"
+      ],
+      [
+       5,
+       "الْمُقَارَبَةِ",
+       "al-kafiya",
+       "s1"
+      ],
+      [
+       4,
+       "الْمُبَالَغَةِ",
+       "al-kafiya",
+       "s8"
+      ],
+      [
+       4,
+       "الْمُجَازَاةِ",
+       "al-kafiya",
+       "s1"
+      ],
+      [
+       4,
+       "مُقَابَلَةِ",
+       "al-kafiya",
+       "s9"
+      ]
+     ],
+     "what": "words on مُفَاعَلَة with that exit"
+    }
+   ],
+   "should": "free, no exit named",
+   "fix": "a fatḥa on the first letter"
+  },
+  {
+   "id": "adjective-with-taa",
+   "cause": "waṣf",
+   "what": "An adjective whose feminine takes the tāʾ is barred like the others when the caller says it is an adjective (أَرْمَل / أَرْمَلَة، نَدْمَان، سَيْفَان / سَيْفَانَة).",
+   "examples": [
+    {
+     "word": "أَرْمَلُ",
+     "opt": {
+      "wasf": true
+     },
+     "answer": "wasfiyya+waznFil|1|1||0|fatha|0|0"
+    },
+    {
+     "word": "نَدْمَانُ",
+     "opt": {
+      "wasf": true
+     },
+     "answer": "wasfiyya+alifNun|1|1||0|fatha|0|0"
+    },
+    {
+     "word": "سَيْفَانُ",
+     "opt": {
+      "wasf": true
+     },
+     "answer": "wasfiyya+alifNun|1|1||0|fatha|0|0"
+    }
+   ],
+   "book": [
+    {
+     "book": "Sharḥ Ibn ʿAqīl",
+     "place": "3:323",
+     "words": "فإن قبلت التاء صرفت نحو مررت برجل أرمل أي فقير فتصرفه لأنك تقول للمؤنثة أرملة",
+     "file": "sharh-ibn-aqil-src.txt"
+    },
+    {
+     "book": "Sharḥ Ibn ʿAqīl",
+     "place": "3:323",
+     "words": "فإن كان المذكر على فعلان والمؤنث على فعلانة صرفت",
+     "file": "sharh-ibn-aqil-src.txt"
+    }
+   ],
+   "shelf": [],
+   "should": "free",
+   "fix": "ask the lexicon for the feminine in ة"
+  },
+  {
+   "id": "measures-and-adl-missing",
+   "cause": "ʿalam",
+   "what": "Never looked for: a name on a measure that belongs to the verb alone or mostly (ضُرِبَ، إِثْمِد), the turned words of emphasis (جُمَع، كُتَع) and سَحَر of a given day.",
+   "examples": [
+    {
+     "word": "ضُرِبَ",
+     "opt": {
+      "propn": true
+     },
+     "answer": "|0|0||0|kasra|1|0"
+    },
+    {
+     "word": "إِثْمِدُ",
+     "opt": {
+      "propn": true
+     },
+     "answer": "|0|0||0|kasra|1|0"
+    },
+    {
+     "word": "جُمَعُ",
+     "opt": {},
+     "answer": "|0|0||0|kasra|0|0"
+    },
+    {
+     "word": "سَحَرَ",
+     "opt": {},
+     "answer": "|0|0||0|kasra|0|0"
+    }
+   ],
+   "book": [
+    {
+     "book": "Sharḥ Ibn ʿAqīl",
+     "place": "3:333",
+     "words": "فلو سميت رجلا بضرب أو كلم منعته من الصرف",
+     "file": "sharh-ibn-aqil-src.txt"
+    },
+    {
+     "book": "Sharḥ Ibn ʿAqīl",
+     "place": "3:335",
+     "words": "فإنه يمنع من الصرف لشبه العلمية والعدل وذلك نحو جاء النساء جمع",
+     "file": "sharh-ibn-aqil-src.txt"
+    }
+   ],
+   "shelf": [],
+   "should": "barred",
+   "fix": "closed lists; سَحَر only by the sentence"
   }
  ]
 }
