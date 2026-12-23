@@ -60,7 +60,9 @@
  "commonMistakes": [
   {
    "wrong": "«Her şahıs değişikliği iltifâttır»",
+   "wrongEn": "«Every change of person is iltifāt»",
    "right": "«Cumhûra göre AYNI mercî iki kiple ifade edilmelidir»",
+   "rightEn": "«By the view of most the SAME person must be spoken of in two ways»",
    "why": {
     "en": "A story may simply move to a new actor — that is narration, not iltifat. The jumhur require the same referent re-expressed by a second mode; al-Sakkaki is broader, and the two definitions differ by umum khusus mutlaq.",
     "tr": "Bir anlatı yeni bir fâile geçebilir — bu rivâyettir, iltifât değil. Cumhûr aynı mercîin ikinci bir kiple yeniden ifadesini şart koşar; Sekkâkî daha geniştir ve iki tarif arasında umum husus mutlak vardır."
@@ -68,7 +70,9 @@
   },
   {
    "wrong": "«تَطَاوَلَ لَيْلُكَ herkese göre iltifâttır»",
+   "wrongEn": "«تَطَاوَلَ لَيْلُكَ is iltifāt for everybody»",
    "right": "«Sekkâkî'ye göre iltifât, cumhûra göre TECRÎDdir»",
+   "rightEn": "«For al-Sakkākī it is iltifāt, for most it is TAJRĪD»",
    "why": {
     "en": "The poet addresses himself as «you» without ever having said «my night» first: no first expression, so the jumhur's definition fails and they file it under tajrid. Teaching the khilaf is part of the doctrine.",
     "tr": "Şair, önce «gecem» demeden kendine «senin gecen» diye hitap eder: ilk ifade yoktur, cumhûrun tarifi tutmaz ve onu tecrîde yazarlar. Hilâfı öğretmek, doktrinin parçasıdır."
@@ -76,13 +80,23 @@
   },
   {
    "wrong": "«İltifât bir süslemedir; mânâ değişmez»",
+   "wrongEn": "«Iltifāt is an ornament; the meaning does not change»",
    "right": "«Dönüşün yeri çok kere nüktenin kendisidir»",
+   "rightEn": "«The place of the turn is often the point itself»",
    "why": {
     "en": "In Yunus 22 the turn ITSELF is the rebuke — the ungrateful lose the address. In the Fatiha the turn is the arrival — speech about Him becomes speech to Him. Remove the turn and the meaning, not just the polish, is gone.",
     "tr": "Yûnus 22'de dönüşün KENDİSİ azardır — nankörler hitâbı kaybeder. Fâtiha'da dönüş varıştır — O'nun hakkındaki söz O'na söylenen söz olur. Dönüşü kaldırın; yalnız cilâ değil, mânâ gider."
    }
   }
  ],
- "relatedNotes": ["khilaf-muqtada-al-zahir", "qasr", "taqdim-al-musnad-ilayh", "tarif-al-musnad-ilayh", "asma-al-ishara"],
- "gameSeeds": {"spotTheError": true}
+ "relatedNotes": [
+  "khilaf-muqtada-al-zahir",
+  "qasr",
+  "taqdim-al-musnad-ilayh",
+  "tarif-al-musnad-ilayh",
+  "asma-al-ishara"
+ ],
+ "gameSeeds": {
+  "spotTheError": true
+ }
 }

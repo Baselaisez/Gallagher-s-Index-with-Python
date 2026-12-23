@@ -85,6 +85,7 @@
   {
    "wrong": "«هَلْ زَيْدًا ضَرَبْتَ؟»",
    "right": "«أَزَيْدًا ضَرَبْتَ؟ — fiil varken öne alınmış ismin üstüne yalnız hemze gelir»",
+   "rightEn": "«أَزَيْدًا ضَرَبْتَ — where there is a verb, only the hamza stands before a noun put first»",
    "why": {
     "en": "Hal cannot sit on a fronted noun when a verb is present.",
     "tr": "Fiil varken hel öne alınmış ismin üstüne oturamaz."
@@ -92,7 +93,9 @@
   },
   {
    "wrong": "«هَلْ زَيْدٌ عِنْدَكَ أَمْ عَمْرٌو — muttasıl em»",
+   "wrongEn": "«هَلْ زَيْدٌ عِنْدَكَ أَمْ عَمْرٌو — the connected am»",
    "right": "«hel'den sonraki em munkatıdır; muttasıl em'in önüne hemze gelir»",
+   "rightEn": "«the am after hal is the cut-off one; the connected am has a hamza before it»",
    "why": {
     "en": "The joined am needs the hamza, not hal.",
     "tr": "Muttasıl em hemze ister, hel değil."
@@ -101,6 +104,7 @@
   {
    "wrong": "«فَأَمَنْ كَانَ»",
    "right": "«أَفَمَنْ كَانَ — hemze sadru'l-kelâmdır, fâ ona yol verir»",
+   "rightEn": "«أَفَمَنْ كَانَ — the hamza stands at the very head, and the fāʾ gives way to it»",
    "why": {
     "en": "The question letter takes the head of the sentence; the coordinator follows it.",
     "tr": "İstifham harfi sözün başını alır; atıf harfi onu izler."
@@ -108,7 +112,9 @@
   },
   {
    "wrong": "«قَدْ يَصْدُقُ = kesinlikle doğru söyler»",
+   "wrongEn": "«قَدْ يَصْدُقُ = he certainly tells the truth»",
    "right": "«bazen doğru söyler — muzâri önünde kad taklil içindir»",
+   "rightEn": "«he sometimes tells the truth: before a present verb qad means «seldom, sometimes»»",
    "why": {
     "en": "On a present verb qad adds fewness, not emphasis.",
     "tr": "Muzâri önünde kad te'kid değil azlık katar."

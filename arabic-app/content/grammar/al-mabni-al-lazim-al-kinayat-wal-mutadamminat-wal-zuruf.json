@@ -13,6 +13,7 @@
   "شرح قطر الندى لابن هشام — كم وكأين وكذا"
  ],
  "amil": "the lāzim mabnī continued: the kināyāt — kam of the question with its following word in naṣb as tamyīz (كَمْ رَجُلًا), kam of statement meaning «many», annexed (كَمْ رَجُلٍ); kadhā for number with naṣb tamyīz (عِنْدِي كَذَا دِرْهَمًا); kayta and dhayta for speech; the words holding the sense of in or of the question (ayy and ayya excepted); some adverbs — أَمْسِ، قَطُّ، عَوْضُ، مُذْ، مُنْذُ، إِذَا، إِذْ، لَمَّا، مَتَى، أَنَّى، أَيَّانَ، كَيْفَ، حَيْثُ، لَدَى، لَدُنْ، لَدْ and the nominal كَاف، عَلَى، عَنْ.",
+ "amilTr": "lâzım mebnînin devamı: kinâyeler — soru kem'i, ardından gelen kelime temyîz olarak mansûb (كَمْ رَجُلًا), «çok» manasındaki haber kem'i, muzâf (كَمْ رَجُلٍ); sayı için kezâ, temyîzi mansûb (عِنْدِي كَذَا دِرْهَمًا); söz için keyte ve zeyte; in'in yahut sorunun manasını taşıyan kelimeler (eyyün ve eyyetün hariç); bazı zarflar — أَمْسِ، قَطُّ، عَوْضُ، مُذْ، مُنْذُ، إِذَا، إِذْ، لَمَّا، مَتَى، أَنَّى، أَيَّانَ، كَيْفَ، حَيْثُ، لَدَى، لَدُنْ، لَدْ ve isim olan كَاف، عَلَى، عَنْ.",
  "question": {
   "en": [
    "What is a kināya here? A word that stands in for a number or a saying without naming it — kam, kadhā, kayta, dhayta — resembling the particle in its vagueness, so it is built.",
@@ -75,7 +76,8 @@
  ],
  "commonMistakes": [
   {
-   "wrong": "كَمْ رَجُلٍ؟ (as a question)",
+   "wrong": "كَمْ رَجُلٍ (soru olarak)",
+   "wrongEn": "كَمْ رَجُلٍ؟ (as a question)",
    "right": "كَمْ رَجُلًا؟",
    "why": {
     "en": "the question-kam takes a naṣb tamyīz; the jarr belongs to the statement-kam",
@@ -91,7 +93,8 @@
    }
   },
   {
-   "wrong": "مَا فَعَلْتُهُ عَوْضُ (of the past)",
+   "wrong": "مَا فَعَلْتُهُ عَوْضُ (geçmiş için)",
+   "wrongEn": "مَا فَعَلْتُهُ عَوْضُ (of the past)",
    "right": "مَا فَعَلْتُهُ قَطُّ",
    "why": {
     "en": "qaṭṭu is for the past, ʿawḍu for the future",
@@ -99,8 +102,10 @@
    }
   },
   {
-   "wrong": "جَاءَ أَيُّ (indeclinable)",
-   "right": "أَيّ is declined: جَاءَ أَيُّهُمْ",
+   "wrong": "جَاءَ أَيُّ (mebnî olarak)",
+   "wrongEn": "جَاءَ أَيُّ (indeclinable)",
+   "right": "أَيّ mu'rabdır: جَاءَ أَيُّهُمْ",
+   "rightEn": "أَيّ is declined: جَاءَ أَيُّهُمْ",
    "why": {
     "en": "ayy and ayya are excepted from the built words",
     "tr": "eyy ve eyye mebnîlerden istisnadır"

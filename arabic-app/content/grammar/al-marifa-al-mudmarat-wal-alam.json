@@ -13,6 +13,7 @@
     "شرح قطر الندى لابن هشام — الضمير والعلم"
   ],
   "amil": "the maʿrifa's first kind is the pronoun, in four divisions: the attached rafʿ (the doer-pronouns of the conjugation), the detached rafʿ (هُوَ هُمَا هُمْ هِيَ هُمَا هُنَّ أَنْتَ أَنْتُمَا أَنْتُمْ أَنْتِ أَنْتُمَا أَنْتُنَّ أَنَا نَحْنُ), the one shared between attached naṣb and attached jarr (ضَرَبَهُ … ضَرَبَنَا and لَهُ … — one set of fourteen forms, naṣb after a verb, jarr after a particle or a muḍāf), and the detached naṣb (إِيَّاهُ … إِيَّانَا); the second kind is the proper name — of a person (زَيْدٌ) or of a genus (أُسَامَةُ for the lion, سُبْحَانَ for glorifying)",
+  "amilTr": "ma'rifenin birinci çeşidi zamirdir, dört kısımdır: muttasıl merfû (çekimdeki fâil zamirleri), munfasıl merfû (هُوَ هُمَا هُمْ هِيَ هُمَا هُنَّ أَنْتَ أَنْتُمَا أَنْتُمْ أَنْتِ أَنْتُمَا أَنْتُنَّ أَنَا نَحْنُ), muttasıl mansûb ile muttasıl mecrûr arasında ortak olan (ضَرَبَهُ … ضَرَبَنَا ve لَهُ … — on dört şekillik tek bir takım, fiilden sonra mansûb, harften veya muzâftan sonra mecrûr), munfasıl mansûb (إِيَّاهُ … إِيَّانَا); ikinci çeşit alemdir — şahsın adı (زَيْدٌ) yahut cinsin adı (أُسَامَةُ arslan için, سُبْحَانَ tesbih için)",
   "question": {
     "en": [
       "How many divisions have the pronouns? Four — attached rafʿ, detached rafʿ, the shared attached naṣb/jarr, and detached naṣb.",
@@ -440,7 +441,8 @@
   ],
   "commonMistakes": [
     {
-      "wrong": "ضَرَبَ إِيَّاهُ (where attachment is possible)",
+      "wrong": "ضَرَبَ إِيَّاهُ (bitişmesi mümkünken)",
+      "wrongEn": "ضَرَبَ إِيَّاهُ (where attachment is possible)",
       "right": "ضَرَبَهُ",
       "why": {
         "en": "the detached naṣb pronoun is used only where the attached one cannot be",
@@ -448,15 +450,18 @@
       }
     },
     {
-      "wrong": "هُوَ read as the object in ضَرَبَ هُوَ",
-      "right": "هُوَ is a rafʿ pronoun — the doer or a mubtadaʾ",
+      "wrong": "ضَرَبَ هُوَ sözündeki هُوَ mef'ûl sanılır",
+      "wrongEn": "هُوَ read as the object in ضَرَبَ هُوَ",
+      "right": "هُوَ merfû zamirdir — fâil yahut mübtedâdır",
+      "rightEn": "هُوَ is a rafʿ pronoun — the doer or a mubtadaʾ",
       "why": {
         "en": "the detached rafʿ set never stands as an object; naṣb has its own detached set (إِيَّاهُ)",
         "tr": "munfasıl merfû takım mef'ûl olmaz; nasbın kendi munfasıl takımı vardır (iyyâhu)"
       }
     },
     {
-      "wrong": "أُسَامَةٌ (with tanwīn)",
+      "wrong": "أُسَامَةٌ (tenvînle)",
+      "wrongEn": "أُسَامَةٌ (with tanwīn)",
       "right": "أُسَامَةُ",
       "why": {
         "en": "the genus-name is a diptote by name-ness and the feminine tāʾ",

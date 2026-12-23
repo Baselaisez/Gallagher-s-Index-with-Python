@@ -53,12 +53,12 @@
    "sentence": "s3"
   },
   {
-    "ar": "وَفِعْلُ أَمَّا مَحْذُوفٌ فَعِنْدَ سِيبَوَيْهِ يُؤْتَى بِجُزْءٍ بَيْنَ أَمَّا وَالْفَاءِ مِنَ الْكَلَامِ الَّذِي بَعْدَ الْفَاءِ جَازَ تَقْدِيمُهُ أَوْ لَمْ يَجُزْ وَعِنْدَ الْمُبَرِّدِ يُؤْتَى بِمَعْمُولِ الْفِعْلِ الْمَحْذُوفِ مُطْلَقًا",
-    "en": "And the verb of أَمَّا is dropped. According to Sībawayh, a part of the clause that follows the fāʾ is placed between أَمَّا and the fāʾ — whether its fronting would be allowed or not; and according to al-Mubarrad, the governed word of the dropped verb is placed there, absolutely. — Sībawayh's reading of the slot.",
-    "tr": "أَمَّا'nın fiili hazfedilir. Sîbeveyh'e göre, öne alınması câiz olsun olmasın, أَمَّا ile fâ arasına fâ'dan sonraki kelâmın bir cüz'ü getirilir; Müberred'e göre ise mutlak olarak hazfedilen fiilin ma'mûlü getirilir. — Sîbeveyh'in yer okuması.",
-    "sourceStory": "al-kafiya",
-    "chapter": 43,
-    "sentence": "s4"
+   "ar": "وَفِعْلُ أَمَّا مَحْذُوفٌ فَعِنْدَ سِيبَوَيْهِ يُؤْتَى بِجُزْءٍ بَيْنَ أَمَّا وَالْفَاءِ مِنَ الْكَلَامِ الَّذِي بَعْدَ الْفَاءِ جَازَ تَقْدِيمُهُ أَوْ لَمْ يَجُزْ وَعِنْدَ الْمُبَرِّدِ يُؤْتَى بِمَعْمُولِ الْفِعْلِ الْمَحْذُوفِ مُطْلَقًا",
+   "en": "And the verb of أَمَّا is dropped. According to Sībawayh, a part of the clause that follows the fāʾ is placed between أَمَّا and the fāʾ — whether its fronting would be allowed or not; and according to al-Mubarrad, the governed word of the dropped verb is placed there, absolutely. — Sībawayh's reading of the slot.",
+   "tr": "أَمَّا'nın fiili hazfedilir. Sîbeveyh'e göre, öne alınması câiz olsun olmasın, أَمَّا ile fâ arasına fâ'dan sonraki kelâmın bir cüz'ü getirilir; Müberred'e göre ise mutlak olarak hazfedilen fiilin ma'mûlü getirilir. — Sîbeveyh'in yer okuması.",
+   "sourceStory": "al-kafiya",
+   "chapter": 43,
+   "sentence": "s4"
   },
   {
    "ar": "أَمَّا تَرْفَعُ الْمَانِعَ الْآتِيَ مِنَ الْفَاءِ وَلَا تَرْفَعُ مَانِعًا آخَرَ",
@@ -72,6 +72,7 @@
   {
    "wrong": "«أَمَّا زَيْدٌ أَكْرَمْتُهُ»",
    "right": "«أَمَّا زَيْدٌ فَأَكْرَمْتُهُ — emmâ'nın cevabı fâ ister»",
+   "rightEn": "«أَمَّا زَيْدٌ فَأَكْرَمْتُهُ — the answer of ammā wants fāʾ»",
    "why": {
     "en": "Ammā is a condition with its verb dropped; its answer takes the fāʾ.",
     "tr": "Emmâ fiili hazfedilmiş bir şarttır; cevabı fâ alır."
@@ -80,6 +81,7 @@
   {
    "wrong": "«أَمَّا بَعْدَ»",
    "right": "«أَمَّا بَعْدُ — kesik zarf damme üzere mebnîdir»",
+   "rightEn": "«أَمَّا بَعْدُ — the cut-off adverb is built on ḍamma»",
    "why": {
     "en": "Cut off from its muḍāf ilayh, baʿd is built on the ḍamma.",
     "tr": "Muzâfun ileyhinden kesilen baʿd damme üzere mebnîdir."
@@ -87,7 +89,9 @@
   },
   {
    "wrong": "«fâ'dan sonraki her kelime emmâ'nın önüne alınabilir (Sîbeveyh)»",
+   "wrongEn": "«every word after the fāʾ may be put before it (Sībawayh)»",
    "right": "«Mâzinî: yalnız fâ'nın engellediği; başka bir mâni varsa ma'mûl getirilir»",
+   "rightEn": "«al-Māzinī: only what the fāʾ alone keeps back; if something else keeps it back too, it may not»",
    "why": {
     "en": "The licence removes the fāʾ's obstacle only, on al-Māzinī's reading.",
     "tr": "Ruhsat, Mâzinî'ye göre yalnız fâ'nın mânisini kaldırır."

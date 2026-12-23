@@ -9,6 +9,7 @@
  "group": "nahw",
  "review": "pending-scholarly-review",
  "amil": "مَبْنِيَّةٌ كُلُّهَا إِلَّا الْمُثَنَّى — every demonstrative is mabni except the dual, which declines by letters",
+ "amilTr": "مَبْنِيَّةٌ كُلُّهَا إِلَّا الْمُثَنَّى — harflerle i'rablanan tesniye dışında bütün işaret isimleri mebnîdir",
  "classicalSources": [
   "الكافية (ابن الحاجب) — باب أسماء الإشارة",
   "قطر الندى (ابن هشام) — المبنيات من الأسماء",
@@ -80,7 +81,9 @@
  "commonMistakes": [
   {
    "wrong": "«هَذَا — merfû mübtedâ»",
+   "wrongEn": "«هَذَا — a mubtada, marfūʿ»",
    "right": "«هَذَا — mebnî, mahallen merfû mübtedâ»",
+   "rightEn": "«هَذَا — built; a mubtada in the place of rafʿ»",
    "why": {
     "en": "A demonstrative never changes its ending for a case. Saying «marfu'» about it claims a written sign that is not there and never will be.",
     "tr": "İsm-i işaret sonunu i'râb için hiç değiştirmez. Onun hakkında «merfû» demek, orada olmayan ve hiç olmayacak yazılı bir alâmet iddia etmektir."
@@ -88,7 +91,9 @@
   },
   {
    "wrong": "«ذَلِكَ»nin lâmı kelimenin harfidir",
+   "wrongEn": "«the lām of ذَلِكَ is a letter of the word»",
    "right": "Uzaklık lâmıdır; «ذَا» ile «كَ» arasına girer",
+   "rightEn": "It is the lām of distance; it stands between «ذَا» and «كَ»",
    "why": {
     "en": "Take the lam out and you have ذَاكَ, the middle distance. The letter is a piece of grammar bolted on, and it is the only difference between the two words.",
     "tr": "Lâmı çıkarın, orta mesafe olan «ذَاكَ» kalır. Harf, sonradan takılmış bir gramer parçasıdır ve iki kelime arasındaki tek farktır."
@@ -96,7 +101,9 @@
   },
   {
    "wrong": "«هَذَا الرَّجُلُ» = «bu bir adamdır»",
+   "wrongEn": "«هَذَا الرَّجُلُ» = «this is a man»",
    "right": "«هَذَا الرَّجُلُ» = «bu adam» (tek terkîb); «هَذَا رَجُلٌ» = «bu bir adamdır» (cümle)",
+   "rightEn": "«هَذَا الرَّجُلُ» = «this man» (one phrase); «هَذَا رَجُلٌ» = «this is a man» (a sentence)",
    "why": {
     "en": "The article on the second word turns a sentence into a phrase. Nothing else in either version differs, which is why this is the commonest beginner's error in the chapter.",
     "tr": "İkinci kelimedeki harf-i ta'rîf, bir cümleyi bir terkîbe çevirir. İki ifade arasında başka hiçbir fark yoktur; bâbdaki en yaygın acemi hatasının sebebi de budur."

@@ -184,6 +184,8 @@ def build_grammar(grammar_dir: Path):
             note["statement"] = [{"ar": x["ar"], "gloss": bilingual({"en": x["en"], "tr": x["tr"]}), "book": x["book"], "page": x["page"]} for x in g["statement"]]
         if g.get("amil"):
             note["amil"] = g["amil"]
+        if g.get("amilTr"):   # (v379-FED) the governor's line in Turkish, the Arabic in it letter by letter that of «amil»
+            note["amilTr"] = g["amilTr"]
         if g.get("mamul"):
             note["mamul"] = g["mamul"]
         if g.get("classicalSources"):
@@ -203,7 +205,7 @@ def build_grammar(grammar_dir: Path):
                                   "src": x.get("sourceStory")},
                                  **({"cite": x["source"]} if x.get("source") else {}))
                             for x in g.get("examples", [])]
-        note["mistakes"] = [{"wrong": m["wrong"], "right": m["right"],
+        note["mistakes"] = [{"wrong": m["wrong"], "right": m["right"], **{k: m[k] for k in ("wrongEn", "rightEn") if m.get(k)},   # (v379-FED) the English side
                              "why": bilingual(m.get("why"))}
                             for m in g.get("commonMistakes", [])]
         # The dependency links the atlas draws — ids only, resolved in the reader.

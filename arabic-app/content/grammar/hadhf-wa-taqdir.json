@@ -9,6 +9,7 @@
  "group": "nahw",
  "review": "pending-scholarly-review",
  "amil": "الْمَحْذُوفُ يَعْمَلُ عَمَلَ الْمَذْكُورِ — an omitted governor governs exactly as a written one does",
+ "amilTr": "الْمَحْذُوفُ يَعْمَلُ عَمَلَ الْمَذْكُورِ — hazfedilmiş âmil, yazılmış âmil gibi amel eder",
  "classicalSources": [
   "قواعد الإعراب (ابن هشام) — الباب الرابع: في الحذف",
   "مغني اللبيب (ابن هشام) — الباب السادس",
@@ -81,7 +82,9 @@
  "commonMistakes": [
   {
    "wrong": "«عَلِيلٌ — mübtedâ»",
+   "wrongEn": "«عَلِيلٌ — a mubtada»",
    "right": "«عَلِيلٌ — mahzûf mübtedânın haberi, takdîri أَنَا»",
+   "rightEn": "«عَلِيلٌ — the khabar of a dropped mubtada, understood as أَنَا»",
    "why": {
     "en": "A single indefinite noun cannot open a sentence as a mubtada without a licence. It is a khabar, and its subject is the speaker, standing in front of the questioner.",
     "tr": "Tek başına nekre bir isim, bir müsevvig olmadan mübtedâ olarak cümleye başlayamaz. O bir haberdir ve öznesi, soranın karşısında duran mütekellimdir."
@@ -89,6 +92,7 @@
   },
   {
    "wrong": "«Mahzûf olduğu için amel etmez»",
+   "wrongEn": "«It is dropped, so it does not govern»",
    "right": "«الْمَحْذُوفُ يَعْمَلُ عَمَلَ الْمَذْكُورِ»",
    "why": {
     "en": "The whole doctrine of the mustaqarr jarr phrase depends on this: an estimated كَائِنٌ carries a concealed doer and therefore a predication. An omitted word is absent from the page, not from the analysis.",
@@ -97,7 +101,9 @@
   },
   {
    "wrong": "«Takdîr, i'râbı kurtarmak için uydurulur»",
+   "wrongEn": "«What is understood is invented to save the iʿrāb»",
    "right": "«Takdîrin bir DELÎLİ olmak zorundadır»",
+   "rightEn": "«What is understood must have a CLUE»",
    "why": {
     "en": "Without a signal the sentence is not elliptical but broken, and an estimate nothing licenses is not an analysis. That requirement is what keeps taqdir from becoming a way of parsing anything into anything.",
     "tr": "Karîne olmadan cümle hazifli değil bozuktur; hiçbir şeyin izin vermediği bir takdîr de tahlîl değildir. Takdîrin, her şeyi her şeye çevirmenin yolu hâline gelmesini önleyen şart budur."

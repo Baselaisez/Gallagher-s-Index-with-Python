@@ -13,6 +13,7 @@
   "شرح قطر الندى لابن هشام — المقصور والمنقوص"
  ],
  "amil": "by kind the iʿrāb is four: rafʿ and naṣb shared by noun and verb, jarr the noun's, jazm the verb's; the signs — rafʿ: ḍamma, wāw, alif, nūn; naṣb: fatḥa, kasra, alif, yāʾ, dropping the nūn; jarr: kasra, yāʾ, fatḥa; jazm: dropping the vowel, the last letter, the nūn. By attribute: lafẓī (shown), taqdīrī, maḥallī. The taqdīrī is estimated at the end, barred by something other than a real iʿrāb, only in the muʿrab; seven positions — the first, the alif-ending: a noun estimated in all three states (الْعَصَا، عَصًا), a verb estimated in rafʿ and naṣb and shown in jazm (يَخْشَى، لَنْ يَخْشَى، لَمْ يَخْشَ).",
+ "amilTr": "çeşidine göre i'rab dörttür: ref ve nasb isimle fiil arasında ortaktır, cer isme, cezm fiile mahsustur; alâmetleri — ref: damme, vâv, elif, nûn; nasb: fetha, kesre, elif, yâ, nûnun düşmesi; cer: kesre, yâ, fetha; cezm: harekenin, son harfin, nûnun düşmesi. Sıfatına göre: lafzî (açık), takdîrî, mahallî. Takdîrî, hakikî i'rab olmayan bir engel yüzünden sonda takdîr edilir, yalnız mu'rabda; yedi yeri vardır — birincisi sonu elif olan: isim üç hâlde de takdîrî (الْعَصَا، عَصًا), fiil ref ve nasbda takdîrî, cezmde açık (يَخْشَى، لَنْ يَخْشَى، لَمْ يَخْشَ).",
  "question": {
   "en": [
    "What are the four kinds of iʿrāb, and who takes which? Rafʿ and naṣb, shared by noun and verb; jarr, the noun's alone; jazm, the verb's alone.",
@@ -90,7 +91,8 @@
    }
   },
   {
-   "wrong": "رَأَيْتُ الْعَصَى (with a visible fatḥa)",
+   "wrong": "رَأَيْتُ الْعَصَى (fetha açıkça söylenerek)",
+   "wrongEn": "رَأَيْتُ الْعَصَى (with a visible fatḥa)",
    "right": "رَأَيْتُ الْعَصَا",
    "why": {
     "en": "the maqṣūr noun's naṣb is estimated on the alif; nothing appears",
@@ -98,16 +100,20 @@
    }
   },
   {
-   "wrong": "the fatḥa is only a sign of naṣb",
-   "right": "the fatḥa is also a sign of jarr (بِأَحْمَدَ)",
+   "wrong": "fetha yalnız nasb alâmetidir",
+   "wrongEn": "the fatḥa is only a sign of naṣb",
+   "right": "fetha cer alâmeti de olur (بِأَحْمَدَ)",
+   "rightEn": "the fatḥa is also a sign of jarr (بِأَحْمَدَ)",
    "why": {
     "en": "the diptote takes jarr by fatḥa",
     "tr": "gayr-ı munsarif ceri fetha ile alır"
    }
   },
   {
-   "wrong": "jarr on a verb or jazm on a noun",
-   "right": "jarr is the noun's alone, jazm the verb's alone",
+   "wrong": "fiilde cer, isimde cezm",
+   "wrongEn": "jarr on a verb or jazm on a noun",
+   "right": "cer yalnız isme, cezm yalnız fiile mahsustur",
+   "rightEn": "jarr is the noun's alone, jazm the verb's alone",
    "why": {
     "en": "the two particular kinds never cross",
     "tr": "iki mahsus nev' asla yer değiştirmez"

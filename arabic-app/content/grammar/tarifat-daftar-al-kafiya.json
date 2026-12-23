@@ -53,12 +53,12 @@
    "sentence": "s2"
   },
   {
-    "ar": "وَالْإِسْنَادُ نِسْبَةُ إِحْدَى الْكَلِمَتَيْنِ حَقِيقَةً أَوْ حُكْمًا إِلَى الْأُخْرَى بِحَيْثُ يُفِيدُ الْمُخَاطَبَ فَائِدَةً تَامَّةً يَصِحُّ السُّكُوتُ عَلَيْهَا",
-    "en": "And predication is the relating of one of the two words, really or by ruling, to the other, such that it gives the addressee a complete benefit upon which silence is sound. — Isnād.",
-    "tr": "İsnad, muhataba üzerine sükût sahih olan tam bir fayda ifade etmesi cihetiyle, hakikaten ya da hükmen iki kelimeden birini diğerine nispet etmektir. — İsnad.",
-    "sourceStory": "al-kafiya",
-    "chapter": 1,
-    "sentence": "s12"
+   "ar": "وَالْإِسْنَادُ نِسْبَةُ إِحْدَى الْكَلِمَتَيْنِ حَقِيقَةً أَوْ حُكْمًا إِلَى الْأُخْرَى بِحَيْثُ يُفِيدُ الْمُخَاطَبَ فَائِدَةً تَامَّةً يَصِحُّ السُّكُوتُ عَلَيْهَا",
+   "en": "And predication is the relating of one of the two words, really or by ruling, to the other, such that it gives the addressee a complete benefit upon which silence is sound. — Isnād.",
+   "tr": "İsnad, muhataba üzerine sükût sahih olan tam bir fayda ifade etmesi cihetiyle, hakikaten ya da hükmen iki kelimeden birini diğerine nispet etmektir. — İsnad.",
+   "sourceStory": "al-kafiya",
+   "chapter": 1,
+   "sentence": "s12"
   },
   {
    "ar": "الْمَرْفُوعَاتُ مَا اشْتَمَلَ عَلَى عَلَمِ الْفَاعِلِيَّةِ",
@@ -110,7 +110,9 @@
  "commonMistakes": [
   {
    "wrong": "«غُلَامُ زَيْدٍ bir kelâmdır»",
+   "wrongEn": "«غُلَامُ زَيْدٍ is a sentence»",
    "right": "«değildir — izâfet nispettir, isnad değildir; susmak sahih olmaz»",
+   "rightEn": "«it is not: an annexation is a relation, not a predication; one cannot stop there»",
    "why": {
     "en": "Speech needs an isnād that yields a complete benefit.",
     "tr": "Kelâm, tam fayda veren bir isnad ister."
@@ -118,7 +120,9 @@
   },
   {
    "wrong": "«haber bir tâbidir, çünkü mübtedânın ref'ini taşır»",
+   "wrongEn": "«the khabar is a follower, for it has the rafʿ of the mubtada»",
    "right": "«tâbi değildir — ref'i başka bir cihetten alır»",
+   "rightEn": "«it is no follower: it takes its rafʿ from another side»",
    "why": {
     "en": "The followers carry a preceding word's iʿrāb from ONE side; the khabar's rafʿ is its own.",
     "tr": "Tevâbi' önceki kelimenin i'râbını TEK cihetten taşır; haberin ref'i kendinindir."
@@ -126,7 +130,9 @@
   },
   {
    "wrong": "«nahvin mevzuu sözlükteki kelimedir»",
+   "wrongEn": "«the subject of grammar is the word in the dictionary»",
    "right": "«kelâmda vâki olan kelimedir — i'râb cümle içinde doğar»",
+   "rightEn": "«it is the word that stands in speech: iʿrāb is born inside the sentence»",
    "why": {
     "en": "Iʿrāb is a property of a word in a sentence, not in a list.",
     "tr": "İ'râb, listedeki değil cümledeki kelimenin özelliğidir."

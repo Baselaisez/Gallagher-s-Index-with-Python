@@ -70,7 +70,9 @@
  "commonMistakes": [
   {
    "wrong": "«النَّشْرُ مِسْكٌ وَالْوُجُوهُ دَنَانِيرُ: melfûf teşbih»",
+   "wrongEn": "«النَّشْرُ مِسْكٌ وَالْوُجُوهُ دَنَانِيرُ: a folded likening»",
    "right": "«Mefrûk: her müşebbeh kendi bihiyle yan yana; melfûf, müşebbehlerin önce, bihlerin sonra sıralanmasıdır»",
+   "rightEn": "«Separated: each thing stands beside what it is likened to; folded means the things come first and what they are likened to afterwards»",
    "why": {
     "en": "Malfuf folds the ends (A B … A' B'); mafruq pairs them (A A', B B'). The engine reads the order of the members.",
     "tr": "Melfûf tarafları katlar (A B … A' B'); mefrûk eşler (A A', B B'). Motor üyelerin sırasını okur."
@@ -78,7 +80,9 @@
   },
   {
    "wrong": "«زَيْدٌ أَسَدٌ فِي الشَّجَاعَةِ en yüksek mertebedir, çünkü edat yok»",
+   "wrongEn": "«زَيْدٌ أَسَدٌ فِي الشَّجَاعَةِ is the highest rank, for there is no word of likening»",
    "right": "«Orta mertebe: edat düşmüş ama vech söylenmiş; en yüksek, ikisinin de düştüğüdür (زَيْدٌ أَسَدٌ)»",
+   "rightEn": "«The middle rank: the word of likening is dropped but the point is said; the highest is where both are dropped (زَيْدٌ أَسَدٌ)»",
    "why": {
     "en": "Rank is counted by what is DROPPED: two, one, none. A spoken wajh weakens the claim as much as a kept adat.",
     "tr": "Mertebe DÜŞENE göre sayılır: iki, bir, hiç. Söylenen vech iddiayı, korunan edat kadar zayıflatır."
@@ -86,7 +90,9 @@
   },
   {
    "wrong": "«فَكَأَنَّمَا هُوَ مُقْمِرُ: مُقْمِرُ merfû, tenvinsiz olduğu için gayr-i munsariftir»",
+   "wrongEn": "«فَكَأَنَّمَا هُوَ مُقْمِرُ: مُقْمِرُ is marfūʿ without tanwīn, so it is a diptote»",
    "right": "«Tenvin kafiye için düşmüştür; مُقْمِر munsarif bir ism-i fâildir»",
+   "rightEn": "«The tanwīn fell for the rhyme; مُقْمِر is a fully declined ism fāʿil»",
    "why": {
     "en": "Poetry drops a tanwin at the rhyme. The engine keeps the printed form and records the licence; it does not infer a diptote from a rhyme.",
     "tr": "Şiir kafiyede tenvini düşürür. Motor basılı şekli korur ve ruhsatı kaydeder; kafiyeden gayr-i munsarif çıkarmaz."

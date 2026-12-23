@@ -61,7 +61,9 @@
  "commonMistakes": [
   {
    "wrong": "«رَبِّ اغْفِرْ لِي'de Allah'a emir verilmektedir»",
+   "wrongEn": "«in رَبِّ اغْفِرْ لِي Allah is being commanded»",
    "right": "«İsti'lâ Rabbe karşı muhaldir — sîga DUÂdır, buyurmaz, yalvarır»",
+   "rightEn": "«To speak from above is impossible towards the Lord: the form is a PRAYER, it does not order, it begs»",
    "why": {
     "en": "The sigha and the meaning part company by RANK: the same letters are amr downward, iltimas to an equal, du'a upward. The addressee, not the verb-form, names the act.",
     "tr": "Sîga ile mânâ RÜTBEyle ayrılır: aynı harfler aşağıya emir, denge iltimâs, yukarıya duâdır. Fiili adlandıran, kalıp değil muhataptır."
@@ -69,7 +71,9 @@
   },
   {
    "wrong": "«اِعْمَلُوا مَا شِئْتُمْ bir izindir»",
+   "wrongEn": "«اِعْمَلُوا مَا شِئْتُمْ is a permission»",
    "right": "«Fiil adlandırmayan buyurucu buyurmayı bırakmıştır — teslim edilen seçim TEHDİTtir»",
+   "rightEn": "«A command that names no deed has stopped commanding: a choice handed over like this is a THREAT»",
    "why": {
     "en": "The aya's own close is the proof: إِنَّهُ بِمَا تَعْمَلُونَ بَصِيرٌ — freedom offered under a watching eye is a warning wearing permission's letters.",
     "tr": "Âyetin kendi devamı delildir: إِنَّهُ بِمَا تَعْمَلُونَ بَصِيرٌ — gözetleyen bir göz altında sunulan serbestlik, izin harflerini giymiş bir uyarıdır."
@@ -77,13 +81,24 @@
   },
   {
    "wrong": "«Emir her zaman fevr (derhâl yapmayı) gerektirir»",
+   "wrongEn": "«A command always wants the deed at once»",
    "right": "«Sekkâkî'nin fevr dâvâsında nazar vardır: karinesiz emir acele yüklemez»",
+   "rightEn": "«al-Sakkākī's claim that it does is open to question: a command without a clue lays no haste on anyone»",
    "why": {
     "en": "Sakkaki argued the mind reads a SECOND amr as replacing the first, so the amr's right is immediacy. The musannif's demurral is the shipped ruling: absent a qarina, the amr binds the deed, not its hour — a khilaf, taught as one.",
     "tr": "Sekkâkî, zihnin İKİNCİ emri ilkinin yerine geçmiş okuduğunu, bu yüzden emrin hakkının fevr olduğunu savundu. Musannifin çekincesi geçerli hükümdür: karine yoksa emir fiili bağlar, saatini değil — bir hilâf ve hilâf olarak öğretilir."
    }
   }
  ],
- "relatedNotes": ["imperative-amr", "lam-amr", "khuruj-al-istifham", "insha-wa-tamanni", "vocative-munada", "kana-wa-akhawatuha"],
- "gameSeeds": {"spotTheError": true}
+ "relatedNotes": [
+  "imperative-amr",
+  "lam-amr",
+  "khuruj-al-istifham",
+  "insha-wa-tamanni",
+  "vocative-munada",
+  "kana-wa-akhawatuha"
+ ],
+ "gameSeeds": {
+  "spotTheError": true
+ }
 }

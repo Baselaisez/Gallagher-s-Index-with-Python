@@ -942,6 +942,7 @@
   .mistake { border: 1px solid var(--line); border-radius: var(--r-md); padding: .6rem .8rem; margin: .6rem 0; }
   .mistake .wrong { color: var(--danger); text-decoration: line-through; font-family: var(--ar-font); font-size: 1.25rem; direction: rtl; display: inline-block; }
   .mistake .right { color: var(--ok); font-family: var(--ar-font); font-size: 1.25rem; direction: rtl; display: inline-block; margin-inline-start: .8rem; }
+  .mistake .mixed379 { direction: ltr; display: block; margin-inline-start: 0; font-family: var(--ui-font), var(--ar-font); font-size: 1rem; line-height: 1.7; }
   .mistake .why { font-size: .87rem; color: var(--ink-soft); margin-top: .3rem; }
   .mlabel { font-family: var(--ui-font); font-size: .64rem; letter-spacing: .12em; text-transform: uppercase; color: var(--danger); font-weight: 700; margin-top: .9rem; }
 
@@ -24721,6 +24722,11 @@ class NotePoint379 {
 class NoteText379 {
   static inline(t){ return String(t || "").replace(/([\u0621-\u0652\u0670\u0671\u0640][)»\]*]*(?: ?[,;:]| —)) (?=[(«\[*]*[\u0621-\u064a\u0671])/g, "$1\u200e ").replace(/([\u0621-\u0652\u0670\u0671\u0640][)»\]*]*\s*)→(\s*[(«\[*]*[\u0621-\u064a\u0671])/g, "$1←$2").replace(/\*\*([^*\n]+)\*\*/g, "<b>$1</b>")
     .replace(/`([a-z0-9-]+)`/g, (m, id) => GRAMMAR[id] ? "«" + T(GRAMMAR[id].title) + "»" : m); }
+  /* a side of a common mistake in the reader's own language (469 stood in Turkish for both); one with words of his language in it runs from the left */
+  static side(m, f){ return state.uiLang !== "tr" && m[f + "En"] || m[f]; }
+  static mixed(t){ return /[A-Za-zÀ-ɏḀ-ỿ]{2}/.test(t); }
+  static sideHtml(m, f){ const t = this.side(m, f), x = this.mixed(t); return `<span class="${f}${x ? " mixed379" : ""}" ${x ? `lang="${state.uiLang}" dir="ltr"` : `lang="ar"`}>${x ? this.inline(t) : t}</span>`; }
+  static opt(m, f){ const t = this.side(m, f), x = this.mixed(t); return { html: x ? this.inline(t) : t, ok: f === "right", ar: !x }; }
   static kind(l){ return /^\s*\|/.test(l) ? "table" : /^\s*\d+\. /.test(l) ? "ol" : /^\s*[-•] /.test(l) ? "ul" : "p"; }
   static table(ls){ const rows = ls.filter(l => !/^[\s|:-]+$/.test(l)).map(l => l.trim().replace(/^\||\|$/g, "").split("|").map(c => this.inline(c.trim()))), head = ls.length > rows.length;
     return `<div class="nt-wrap379"><table class="nt379">${rows.map((r, i) => `<tr>${r.map(c => i || !head ? `<td>${c}</td>` : `<th scope="col">${c}</th>`).join("")}</tr>`).join("")}</table></div>`; }
@@ -24745,7 +24751,7 @@ function renderNote(gid){
     ${g.level ? " " + chip(ui().level + " " + g.level, "level") : ""}</h3>`;
   /* (v379-FED) what stands ABOVE the plain line is short: the governor's name and short questions («Who? What?»). A governor line of a whole paragraph
      (83 of 83 notes) and a list of long questions (244 of 265) stood there in ovals and hid the plain line; they now stand in the full explanation. */
-  const [amilHead, ...amilRest] = String(g.amil || "").split(" — "), amilShort = amilRest.length && amilHead.length <= 60 && !/[a-z]/i.test(amilHead);
+  const amil = state.uiLang === "tr" && g.amilTr || g.amil, [amilHead, ...amilRest] = String(amil || "").split(" — "), amilShort = amilRest.length && amilHead.length <= 60 && !/[a-z]/i.test(amilHead);
   const qsAll = g.question && g.question[state.uiLang === "tr" ? "tr" : "en"] || [], qs = qsAll.filter(q => !NoteText379.isApp(q, 45)), qsShort = qs.length > 0 && qs.every(q => q.length <= 40);
   let facts = "";
   // Where this topic sits in Birgivi's scheme of the governed forms.
@@ -24764,7 +24770,7 @@ function renderNote(gid){
   html += `<details class="deep"${state.deepNotes ? " open" : ""}>
       <summary>${ui().fullExplanation}</summary>
       ${NoteText379.block(expl.text)}`;
-  if (g.amil) html += `<p class="sarf-note note-amil379">${arSpan("العوامل")}: ${amilRest.length ? arSpan(amilHead) + " — " + NoteText379.inline(amilRest.join(" — ")) : NoteText379.inline(g.amil)}</p>`;
+  if (g.amil) html += `<p class="sarf-note note-amil379">${arSpan("العوامل")}: ${amilRest.length ? arSpan(amilHead) + " — " + NoteText379.inline(amilRest.join(" — ")) : NoteText379.inline(amil)}</p>`;
   if (qs.length && !qsShort) html += `<p class="sarf-note">${ui().questionTest}</p><ul class="note-qs379">${qs.map(q => `<li>${NoteText379.inline(q)}</li>`).join("")}</ul>`;
   if (g.sources && g.sources.length) html += `<p class="sarf-note">${ui().sources}: <span lang="ar" style="font-family:var(--ar-font)">${g.sources.join(" · ")}</span></p>`;
   html += NoteText379.appHtml(expl.app) + `</details>`;
@@ -24779,7 +24785,7 @@ function renderNote(gid){
   if (bookEx.length) html += `<details class="book-ex"><summary>${ui().bookLines342(bookEx.length)}</summary>${bookEx.map(exDiv).join("")}</details>`;
   if (g.mistakes && g.mistakes.length) {
     html += `<p class="mlabel">${ui().mistakes}</p>`;
-    g.mistakes.forEach(m => html += `<div class="mistake"><span class="wrong" lang="ar">${m.wrong}</span><span class="right" lang="ar">${m.right}</span><div class="why">${NoteText379.inline(T(m.why))}</div></div>`);
+    g.mistakes.forEach(m => html += `<div class="mistake">${NoteText379.sideHtml(m, "wrong")}${NoteText379.sideHtml(m, "right")}<div class="why">${NoteText379.inline(T(m.why))}</div></div>`);
   }
   // Words and verb paradigms were already reviewable; the topics themselves
   // were not. Bound by delegation on sheetInner, because renderNote's output is
@@ -53799,14 +53805,13 @@ function startHarakat(){
 function startSpot(){
   const items = [];
   Object.entries(GRAMMAR).forEach(([id, g]) => (g.mistakes || []).forEach(m =>
-    items.push({wrong: m.wrong, right: m.right, why: m.why, noteId: id, title: g.title})));
+    items.push({wrong: m.wrong, right: m.right, wrongEn: m.wrongEn, rightEn: m.rightEn, why: m.why, noteId: id, title: g.title})));
   if (!items.length) { openGames(); return; }
   runQuiz({
     title: ui().spot, ask: ui().whichCorrect, items: shuffle(items).slice(0, 8), restart: startSpot,
     area: "vocab", lvl: it => (it.entry && it.entry.level) || 3,
     question: () => "",
-    options: it => shuffle([{ html: it.right, ok: true, ar: true },
-                            { html: it.wrong, ok: false, ar: true }]),
+    options: it => shuffle([NoteText379.opt(it, "right"), NoteText379.opt(it, "wrong")]),
     why: it => T(it.why),
     extras: [{ label: it => `${arSpan(it.title.ar)} — ${ui().gnote}`,
                run: it => openRef(it.noteId) }],
@@ -53821,7 +53826,7 @@ function hizliItems(){
   const out = [];
   shuffle(harakatItems(14).slice()).slice(0, 14).forEach(it => out.push({ k: "harakat", it }));
   const spot = [];
-  Object.entries(GRAMMAR).forEach(([id, g]) => (g.mistakes || []).forEach(m => spot.push({ wrong: m.wrong, right: m.right, why: m.why, noteId: id, title: g.title })));
+  Object.entries(GRAMMAR).forEach(([id, g]) => (g.mistakes || []).forEach(m => spot.push({ wrong: m.wrong, right: m.right, wrongEn: m.wrongEn, rightEn: m.rightEn, why: m.why, noteId: id, title: g.title })));
   shuffle(spot).slice(0, 8).forEach(it => out.push({ k: "spot", it }));
   const pool = ibaraItems(24);
   if (pool.length >= 4) shuffle(pool).slice(0, 8).forEach(it => out.push({ k: "ibara", it, pool }));
@@ -53843,7 +53848,7 @@ function startHizli(){
         const candidates = HARAKAT_SET.filter(c => c !== it.last && !(definite && TANWIN_SET.includes(c)));
         return shuffle([{ html: it.full, ok: true, ar: true }, ...shuffle(candidates).slice(0, 2).map(c => ({ html: it.base + c, ok: false, ar: true }))]);
       }
-      if (x.k === "spot") return shuffle([{ html: x.it.right, ok: true, ar: true }, { html: x.it.wrong, ok: false, ar: true }]);
+      if (x.k === "spot") return shuffle([NoteText379.opt(x.it, "right"), NoteText379.opt(x.it, "wrong")]);
       const others = DistractorEngine.near(x.pool, x.it, 3); const mk = y => ({ html: escapeAttr(y.tr), ok: y === x.it });
       return shuffle([mk(x.it), ...others.map(mk)]);
     },

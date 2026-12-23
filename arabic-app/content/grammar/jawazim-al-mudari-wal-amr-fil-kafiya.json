@@ -101,6 +101,7 @@
   {
    "wrong": "«إِنْ لَمَّا يَضْرِبْ»",
    "right": "«إِنْ لَمْ يَضْرِبْ — şart edatı لَمْ'in başına gelir, لَمَّا'nın değil»",
+   "rightEn": "«إِنْ لَمْ يَضْرِبْ — the word of condition comes before لَمْ, not before لَمَّا»",
    "why": {
     "en": "A negation that runs up to the present cannot be made a hypothesis.",
     "tr": "Şimdiye uzanan nefy faraziye kılınamaz."
@@ -109,6 +110,7 @@
   {
    "wrong": "«وَلِتَأْتِ طَائِفَةٌ»",
    "right": "«وَلْتَأْتِ طَائِفَةٌ — vâvdan sonra emir lâmı sâkin kılınır»",
+   "rightEn": "«وَلْتَأْتِ طَائِفَةٌ — after the wāw the lām of command loses its vowel»",
    "why": {
     "en": "The kasra is the lām's own; after و، ف، ثُمَّ it drops for lightness.",
     "tr": "Kesre lâmın kendi harekesidir; و، ف، ثُمَّ'den sonra hafiflik için düşer."
@@ -117,6 +119,7 @@
   {
    "wrong": "«إِنْ تَزُرْنِي مَا أَزُورُكَ»",
    "right": "«إِنْ تَزُرْنِي فَمَا أَزُورُكَ — مَا ile menfî cezâya fâ lâzımdır»",
+   "rightEn": "«إِنْ تَزُرْنِي فَمَا أَزُورُكَ — an answer negated by مَا needs the fāʾ»",
    "why": {
     "en": "An answer that cannot show jazm must be introduced by the fāʾ.",
     "tr": "Cezm gösteremeyen cezâ fâ ile getirilmelidir."
@@ -125,6 +128,7 @@
   {
    "wrong": "«لَا تَكْفُرْ تَدْخُلِ النَّارَ»",
    "right": "«لَا تَكْفُرْ تَدْخُلِ الْجَنَّةَ — gizli إِنْ nefyi de taşır: inkâr etmezsen cennete girersin»",
+   "rightEn": "«لَا تَكْفُرْ تَدْخُلِ الْجَنَّةَ — the hidden إِنْ carries the negation too: if you do not disbelieve you enter Paradise»",
    "why": {
     "en": "The majority reject the Fire version because the supplied condition would read «if you do not disbelieve»; al-Kisāʾī allows it by usage.",
     "tr": "Cumhûr cehennem hâlini reddeder, çünkü takdîr edilen şart «inkâr etmezsen» olur; Kisâî örfe göre izin verir."
@@ -132,7 +136,9 @@
   },
   {
    "wrong": "«اُنْصُرْ — cezm ile sükûn»",
+   "wrongEn": "«اُنْصُرْ — a sukūn of jazm»",
    "right": "«اُنْصُرْ — vakf üzere mebnî (Basra); Kûfe'ye göre mukadder lâm ile meczûm»",
+   "rightEn": "«اُنْصُرْ — built on the pause (Basra); for Kufa it is in jazm by an understood lām»",
    "why": {
     "en": "No jāzim is present; the app follows the Basran reading and names the sukūn a bināʾ.",
     "tr": "Cezm edici yoktur; uygulama Basra okuyuşunu izler ve sükûna binâ der."

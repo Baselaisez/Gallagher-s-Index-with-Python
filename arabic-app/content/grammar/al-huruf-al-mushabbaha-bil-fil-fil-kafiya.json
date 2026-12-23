@@ -84,7 +84,9 @@
  "commonMistakes": [
   {
    "wrong": "«أَنَّ زَيْدًا قَائِمٌ» (cümle başında)",
+   "wrongEn": "«أَنَّ زَيْدًا قَائِمٌ» (at the head of a sentence)",
    "right": "«إِنَّ زَيْدًا قَائِمٌ — enne sadr-ı kelâmda bulunmaz»",
+   "rightEn": "«إِنَّ زَيْدًا قَائِمٌ — anna does not stand at the head of speech»",
    "why": {
     "en": "Anna needs a word before it to hold the noun it makes.",
     "tr": "Enne, yaptığı ismi tutacak önceki bir kelime ister."
@@ -93,6 +95,7 @@
   {
    "wrong": "«عَلِمْتُ إِنَّ زَيْدًا قَائِمٌ»",
    "right": "«عَلِمْتُ أَنَّ زَيْدًا قَائِمٌ — mef'ûl mevkiinde fetha»",
+   "rightEn": "«عَلِمْتُ أَنَّ زَيْدًا قَائِمٌ — fatḥa in the place of an object»",
    "why": {
     "en": "Where a single noun is wanted, the hamza takes the fatḥa.",
     "tr": "Müfred istenen yerde hemze fetha alır."
@@ -101,6 +104,7 @@
   {
    "wrong": "«قُلْ أَنَّ اللهَ وَاحِدٌ»",
    "right": "«قُلْ إِنَّ اللهَ وَاحِدٌ — zansız kavlden sonra kesre»",
+   "rightEn": "«قُلْ إِنَّ اللهَ وَاحِدٌ — kasra after a saying that does not mean «to think»»",
    "why": {
     "en": "Speech is quoted whole; the sentence stays a sentence.",
     "tr": "Söz bütün olarak nakledilir; cümle cümle kalır."
@@ -109,6 +113,7 @@
   {
    "wrong": "«إِنَّمَا زَيْدًا قَائِمٌ»",
    "right": "«إِنَّمَا زَيْدٌ قَائِمٌ — kâffe mâ ameli durdurur»",
+   "rightEn": "«إِنَّمَا زَيْدٌ قَائِمٌ — the mā joined to it stops its work»",
    "why": {
     "en": "On the most eloquent usage inna-mā governs nothing.",
     "tr": "En fasih kullanışa göre innemâ hiçbir şeyi yönetmez."

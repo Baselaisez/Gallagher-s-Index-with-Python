@@ -94,6 +94,7 @@
   {
    "wrong": "«يَعْسَى زَيْدٌ أَنْ يَخْرُجَ»",
    "right": "«عَسَى زَيْدٌ أَنْ يَخْرُجَ — asâ câmiddir, muzârii yoktur»",
+   "rightEn": "«عَسَى زَيْدٌ أَنْ يَخْرُجَ — ʿasā is frozen, it has no present»",
    "why": {
     "en": "ʿasā has only the past; the sarf tab offers no other tense.",
     "tr": "asâ'nın yalnız mâzîsi vardır; sarf sekmesi başka zaman sunmaz."
@@ -101,7 +102,9 @@
   },
   {
    "wrong": "«أَنْ يَخْرُجَ, عَسَى أَنْ يَخْرُجَ زَيْدٌ'da haberdir»",
+   "wrongEn": "«أَنْ يَخْرُجَ is the khabar in عَسَى أَنْ يَخْرُجَ زَيْدٌ»",
    "right": "«tam asâ: أَنْ يَخْرُجَ زَيْدٌ onun fâilidir, haberi yoktur»",
+   "rightEn": "«the complete ʿasā: أَنْ يَخْرُجَ زَيْدٌ is its doer, it has no khabar»",
    "why": {
     "en": "With nothing between ʿasā and the clause, the clause is the doer of a complete verb.",
     "tr": "asâ ile cümle arasında bir şey yoksa cümle tam fiilin fâilidir."
@@ -109,7 +112,9 @@
   },
   {
    "wrong": "«مَا كَادَ زَيْدٌ يَقُومُ — Zeyd ayağa kalktı»",
+   "wrongEn": "«مَا كَادَ زَيْدٌ يَقُومُ — Zayd stood up»",
    "right": "«en sahih görüşe göre: Zeyd neredeyse kalkmadı — nefy nefydir»",
+   "rightEn": "«by the soundest view: Zayd did not come near standing — a negation is a negation»",
    "why": {
     "en": "The affirmative reading is a minority view the notebook records, not the ruling.",
     "tr": "Müsbet okuyuş defterin kaydettiği bir azınlık görüşüdür, hüküm değil."
@@ -118,6 +123,7 @@
   {
    "wrong": "«يَفْعَلُ زَيْدٌ طَفِقَ»",
    "right": "«طَفِقَ زَيْدٌ يَفْعَلُ — mukârebe fiilinin haberi fiilin önüne geçmez»",
+   "rightEn": "«طَفِقَ زَيْدٌ يَفْعَلُ — the khabar of a verb of nearness does not stand before the verb»",
    "why": {
     "en": "The khabar of a verb of approach is a verb clause and stays after its ism.",
     "tr": "Mukârebe fiilinin haberi bir fiil cümlesidir ve isminin ardında kalır."

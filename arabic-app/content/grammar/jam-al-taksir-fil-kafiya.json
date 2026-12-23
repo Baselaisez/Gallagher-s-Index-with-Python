@@ -46,12 +46,12 @@
    "sentence": "s1"
   },
   {
-    "ar": "فَجَاءَتِ الرِّيحُ سَبْعَةَ أَيَّامٍ",
-    "en": "The wind blew for seven days. — أَيَّام «days» has the pattern أَفْعَال, one of the four for a few.",
-    "tr": "Rüzgâr yedi gün esti. — أَيَّام «günler» أَفْعَال veznindedir; azlık bildiren dört vezinden biridir.",
-    "sourceStory": "hud-wa-aad",
-    "chapter": 3,
-    "sentence": "s8"
+   "ar": "فَجَاءَتِ الرِّيحُ سَبْعَةَ أَيَّامٍ",
+   "en": "The wind blew for seven days. — أَيَّام «days» has the pattern أَفْعَال, one of the four for a few.",
+   "tr": "Rüzgâr yedi gün esti. — أَيَّام «günler» أَفْعَال veznindedir; azlık bildiren dört vezinden biridir.",
+   "sourceStory": "hud-wa-aad",
+   "chapter": 3,
+   "sentence": "s8"
   },
   {
    "ar": "عَوَامِلُ جَمْعُ عَامِلٍ، وَمَصَابِيحُ جَمْعُ مِصْبَاحٍ",
@@ -93,7 +93,9 @@
  "commonMistakes": [
   {
    "wrong": "«رِجَالٌ üçten ona kadar adam demektir»",
+   "wrongEn": "«رِجَالٌ means from three to ten men»",
    "right": "«رِجَالٌ (فِعَال) kesret cemidir; kıllet için أَرْجُلٌ yoktur, kıllet vezinleri dörttür»",
+   "rightEn": "«رِجَالٌ (فِعَال) is a plural of many; there is no أَرْجُلٌ for a few, and the measures of few are four»",
    "why": {
     "en": "Only the four named patterns carry the sense of paucity; فِعَال is a pattern of multitude.",
     "tr": "Yalnız dört adlı vezin kıllet manası taşır; فِعَال kesret veznidir."
@@ -101,7 +103,9 @@
   },
   {
    "wrong": "«مَصَابِيحٌ — tenvinli»",
+   "wrongEn": "«مَصَابِيحٌ — with tanwīn»",
    "right": "«مَصَابِيحُ — müntehe'l-cumû' sîgası gayr-i munsariftir»",
+   "rightEn": "«مَصَابِيحُ — the shape of the utmost plural is a diptote»",
    "why": {
     "en": "The utmost-of-plurals pattern is barred from the tanwīn by the heaviness of its form alone.",
     "tr": "Müntehe'l-cumû' sîgası yalnız biçiminin ağırlığıyla tenvinden men edilmiştir."
@@ -109,7 +113,9 @@
   },
   {
    "wrong": "«مَعَانٍ tenvinlidir, demek ki munsariftir»",
+   "wrongEn": "«مَعَانٍ has tanwīn, so it is fully declined»",
    "right": "«مَعَانٍ müntehe'l-cumû'dür; tenvini ivaz tenvinidir, düşen yânın karşılığı — nasbda مَعَانِيَ»",
+   "rightEn": "«مَعَانٍ is an utmost plural; its tanwīn stands in place of the fallen yāʾ — in naṣb مَعَانِيَ»",
    "why": {
     "en": "A manqūṣ on this pattern drops its yāʾ in rafʿ and jarr and takes a tanwīn of compensation, not of declension.",
     "tr": "Bu vezindeki mankûs ref' ve cerde yâsını düşürür ve i'râb değil ivaz tenvini alır."
@@ -117,7 +123,9 @@
   },
   {
    "wrong": "«مُسْلِمُونَ on kişiden az Müslüman demektir»",
+   "wrongEn": "«مُسْلِمُونَ means fewer than ten Muslims»",
    "right": "«مُسْلِمُونَ her sayıyı karşılar; İbnü'l-Hâcib'in onu kıllet'ten sayması bir taksimdir, bir sınır değil»",
+   "rightEn": "«مُسْلِمُونَ serves for any number; that Ibn al-Ḥājib counts it with the plurals of few is a division, not a limit»",
    "why": {
     "en": "The notebook records both views; usage uses the sound plural for any number.",
     "tr": "Defter iki görüşü de kaydeder; kullanım sâlim cemiyi her sayı için kullanır."

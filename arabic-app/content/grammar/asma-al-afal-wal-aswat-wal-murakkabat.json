@@ -60,12 +60,12 @@
    "sentence": "s3"
   },
   {
-    "ar": "وَمَا جَاءَ مِنْهُ مَصْدَرًا مَعْرِفَةً كَفَجَارِ أَوْ صِفَةً كَيَا فَسَاقِ أَوْ عَلَمًا لِمُؤَنَّثٍ كَقَطَامِ وَغَلَابِ",
-    "en": "And what comes on it as a definite maṣdar, like فَجَارِ, or as a description, like «O wicked one!», or as a woman's name, like قَطَامِ and غَلَابِ. — What resembles it in deflection and pattern.",
-    "tr": "Bu vezinde ma'rife masdar olarak gelen فَجَارِ gibi, sıfat olarak gelen «ey fâsıka!» gibi, kadın adı olarak gelen قَطَامِ ve غَلَابِ gibi olanlar. — Adl ve vezinde ona benzeyenler.",
-    "sourceStory": "al-kafiya",
-    "chapter": 6,
-    "sentence": "s4"
+   "ar": "وَمَا جَاءَ مِنْهُ مَصْدَرًا مَعْرِفَةً كَفَجَارِ أَوْ صِفَةً كَيَا فَسَاقِ أَوْ عَلَمًا لِمُؤَنَّثٍ كَقَطَامِ وَغَلَابِ",
+   "en": "And what comes on it as a definite maṣdar, like فَجَارِ, or as a description, like «O wicked one!», or as a woman's name, like قَطَامِ and غَلَابِ. — What resembles it in deflection and pattern.",
+   "tr": "Bu vezinde ma'rife masdar olarak gelen فَجَارِ gibi, sıfat olarak gelen «ey fâsıka!» gibi, kadın adı olarak gelen قَطَامِ ve غَلَابِ gibi olanlar. — Adl ve vezinde ona benzeyenler.",
+   "sourceStory": "al-kafiya",
+   "chapter": 6,
+   "sentence": "s4"
   },
   {
    "ar": "الْأَصْوَاتُ: كُلُّ لَفْظٍ حُكِيَ بِهِ صَوْتٌ أَوْ صُوِّتَ بِهِ لِلْبَهَائِمِ",
@@ -92,7 +92,9 @@
  "commonMistakes": [
   {
    "wrong": "«رُوَيْدَ زَيْدًا — ruveyde bir zarftır, Zeyd ondan sonra gelen mef'ûl değildir»",
+   "wrongEn": "«رُوَيْدَ زَيْدًا — ruwayda is an adverb and Zayd is not its object»",
    "right": "«رُوَيْدَ زَيْدًا — ruveyde emhil manasında fiil ismidir, Zeyd onun mef'ûlüdür»",
+   "rightEn": "«رُوَيْدَ زَيْدًا — ruwayda is a noun of verb in the sense «give time», and Zayd is its object»",
    "why": {
     "en": "A noun-verb governs exactly as the verb it means would; the object's naṣb is its work.",
     "tr": "Fiil ismi, manasındaki fiil nasıl amel ederse öyle amel eder; mef'ûlün nasbı onun işidir."
@@ -100,7 +102,9 @@
   },
   {
    "wrong": "«قَطَامِ kesre ile mecrûrdur: مَرَرْتُ بِقَطَامِ»",
+   "wrongEn": "«قَطَامِ is majrūr with kasra: مَرَرْتُ بِقَطَامِ»",
    "right": "«قَطَامِ Hicazlılara göre her hâlde kesr üzere mebnîdir; Temîm'e göre gayr-i munsarif: بِقَطَامَ»",
+   "rightEn": "«قَطَامِ is built on kasra in every case for the people of the Ḥijāz; for Tamīm it is a diptote: بِقَطَامَ»",
    "why": {
     "en": "The kasra is a building vowel for the Ḥijāzīs (ʿadl + wazn like نَزَالِ) and a fatḥa of the diptote for Tamīm; it is never the kasra of jarr.",
     "tr": "Kesre Hicazlılara göre bina harekesidir (نَزَالِ gibi adl + vezin), Temîm'e göre gayr-i munsarifin fethasıdır; cer kesresi asla değildir."
@@ -108,7 +112,9 @@
   },
   {
    "wrong": "«اثْنَا عَشَرَ — iki cüz' de mebnîdir, on beş gibi»",
+   "wrongEn": "«اثْنَا عَشَرَ — both parts are built, as in fifteen»",
    "right": "«اثْنَا عَشَرَ / اثْنَيْ عَشَرَ — birinci cüz' tesniye gibi i'râblanır, yalnız عَشَرَ mebnîdir»",
+   "rightEn": "«اثْنَا عَشَرَ / اثْنَيْ عَشَرَ — the first part is declined like a dual, only عَشَرَ is built»",
    "why": {
     "en": "The nūn of اثْنَانِ drops before عَشَرَ exactly as before a muḍāf ilayh, so the first part keeps the dual's letters of iʿrāb.",
     "tr": "اثْنَانِ'nin nûnu عَشَرَ'den önce tam bir muzâfun ileyh önündeki gibi düşer; birinci cüz' tesniyenin i'râb harflerini korur."
@@ -116,7 +122,9 @@
   },
   {
    "wrong": "«بَعْلَبَكَّ — ikisi de mebnîdir, çünkü mürekkebdir»",
+   "wrongEn": "«بَعْلَبَكَّ — both are built, for it is a compound»",
    "right": "«بَعْلَبَكَّ — ba'le feth üzere mebnî, bekke gayr-i munsarif olarak mu'rabdır: مَرَرْتُ بِبَعْلَبَكَّ»",
+   "rightEn": "«بَعْلَبَكَّ — baʿla is built on fatḥa, bakka is declined as a diptote: مَرَرْتُ بِبَعْلَبَكَّ»",
    "why": {
     "en": "Only a second part that carries a letter builds both halves; here none is carried, so the second half declines as a diptote.",
     "tr": "Yalnız harf taşıyan ikinci cüz' iki yarıyı mebnî kılar; burada harf taşınmaz, ikinci yarı gayr-i munsarif olarak mu'rabdır."

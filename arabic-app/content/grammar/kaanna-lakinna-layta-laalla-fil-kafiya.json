@@ -98,12 +98,12 @@
    "sentence": "s1"
   },
   {
-    "ar": "وَلَكِنَّ لِلِاسْتِدْرَاكِ أَيْ لِدَفْعِ تَوَهُّمٍ يَنْشَأُ مِنَ الْكَلَامِ السَّابِقِ وَتَقَعُ بَيْنَ جُمْلَتَيْنِ مُخْتَلِفَتَيْنِ فِي الْمَعْنَى بِالْإِثْبَاتِ وَالنَّفْيِ فَإِذَا قِيلَ جَاءَنِي زَيْدٌ رُبَّمَا تَوَهَّمَ السَّامِعُ مَجِيءَ صَاحِبِهِ عَمْرٍو أَيْضًا فَيُقَالُ لِدَفْعِهِ لَكِنَّ عَمْرًا لَمْ يَجِئْ",
-    "en": "And لَكِنَّ is for correction — that is, to remove a misunderstanding arising from the preceding speech — and it stands between two sentences that differ in sense by affirmation and negation: when one says جَاءَنِي زَيْدٌ, the hearer may suppose his companion ʿAmr came too, and to lift that supposition one says لَكِنَّ عَمْرًا لَمْ يَجِئْ. — Correction between an affirmative and a negative.",
-    "tr": "لَكِنَّ istidrak içindir — yani önceki kelâmdan doğan yanlış anlama ihtimalini gidermek için — ve mânâca müsbet ve menfî olmakla birbirinden ayrılan iki cümle arasında bulunur: جَاءَنِي زَيْدٌ denince dinleyen arkadaşı Amr'ın da geldiğini sanabilir; bu vehmi kaldırmak için لَكِنَّ عَمْرًا لَمْ يَجِئْ denir. — Müsbet ile menfî arasında istidrak.",
-    "sourceStory": "al-kafiya",
-    "chapter": 36,
-    "sentence": "s2"
+   "ar": "وَلَكِنَّ لِلِاسْتِدْرَاكِ أَيْ لِدَفْعِ تَوَهُّمٍ يَنْشَأُ مِنَ الْكَلَامِ السَّابِقِ وَتَقَعُ بَيْنَ جُمْلَتَيْنِ مُخْتَلِفَتَيْنِ فِي الْمَعْنَى بِالْإِثْبَاتِ وَالنَّفْيِ فَإِذَا قِيلَ جَاءَنِي زَيْدٌ رُبَّمَا تَوَهَّمَ السَّامِعُ مَجِيءَ صَاحِبِهِ عَمْرٍو أَيْضًا فَيُقَالُ لِدَفْعِهِ لَكِنَّ عَمْرًا لَمْ يَجِئْ",
+   "en": "And لَكِنَّ is for correction — that is, to remove a misunderstanding arising from the preceding speech — and it stands between two sentences that differ in sense by affirmation and negation: when one says جَاءَنِي زَيْدٌ, the hearer may suppose his companion ʿAmr came too, and to lift that supposition one says لَكِنَّ عَمْرًا لَمْ يَجِئْ. — Correction between an affirmative and a negative.",
+   "tr": "لَكِنَّ istidrak içindir — yani önceki kelâmdan doğan yanlış anlama ihtimalini gidermek için — ve mânâca müsbet ve menfî olmakla birbirinden ayrılan iki cümle arasında bulunur: جَاءَنِي زَيْدٌ denince dinleyen arkadaşı Amr'ın da geldiğini sanabilir; bu vehmi kaldırmak için لَكِنَّ عَمْرًا لَمْ يَجِئْ denir. — Müsbet ile menfî arasında istidrak.",
+   "sourceStory": "al-kafiya",
+   "chapter": 36,
+   "sentence": "s2"
   },
   {
    "ar": "لَيْتَ زَيْدًا قَائِمًا",
@@ -132,6 +132,7 @@
   {
    "wrong": "«كَأَنْ ثَدْيَيْهِ حُقَّانِ»",
    "right": "«كَأَنْ ثَدْيَاهُ حُقَّانِ — hafif keen amel etmez; isim mübtedâdır»",
+   "rightEn": "«كَأَنْ ثَدْيَاهُ حُقَّانِ — the lightened ka-an does not govern; the noun is a mubtada»",
    "why": {
     "en": "The dual's alif shows no governor touched it.",
     "tr": "Tesniyenin elifi ona hiçbir âmilin dokunmadığını gösterir."
@@ -140,6 +141,7 @@
   {
    "wrong": "«جَاءَنِي زَيْدٌ لَكِنَّ عَمْرًا جَاءَ»",
    "right": "«جَاءَنِي زَيْدٌ لَكِنَّ عَمْرًا لَمْ يَجِئْ — iki cümle mânâca ayrılmalı»",
+   "rightEn": "«جَاءَنِي زَيْدٌ لَكِنَّ عَمْرًا لَمْ يَجِئْ — the two sentences must differ in meaning»",
    "why": {
     "en": "Lākinna corrects; here both sentences say «came», so nothing is corrected.",
     "tr": "Lâkinne düzeltir; burada iki cümle de «geldi» der, düzeltilen bir şey yoktur."
@@ -147,7 +149,9 @@
   },
   {
    "wrong": "«لَيْتَ زَيْدًا قَائِمًا — cumhûrun görüşü»",
+   "wrongEn": "«لَيْتَ زَيْدًا قَائِمًا — the view of most»",
    "right": "«لَيْتَ زَيْدًا قَائِمٌ — çifte nasb yalnız Ferrâ'nındır»",
+   "rightEn": "«لَيْتَ زَيْدًا قَائِمٌ — the double naṣb is al-Farrāʾ's alone»",
    "why": {
     "en": "The majority keep layta's khabar in rafʿ.",
     "tr": "Çoğunluk leyte'nin haberini ref'te tutar."
@@ -156,6 +160,7 @@
   {
    "wrong": "«لَعَلَّ زَيْدٍ قَائِمٌ»",
    "right": "«لَعَلَّ زَيْدًا قَائِمٌ — lealle ile cer şâzdır»",
+   "rightEn": "«لَعَلَّ زَيْدًا قَائِمٌ — jarr after laʿalla is irregular»",
    "why": {
     "en": "Laʿalla governs like inna; the jarr is a dialect oddity.",
     "tr": "Lealle inne gibi amel eder; cer bir lehçe tuhaflığıdır."

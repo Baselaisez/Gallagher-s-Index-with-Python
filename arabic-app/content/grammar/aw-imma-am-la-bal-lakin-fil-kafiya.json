@@ -85,6 +85,7 @@
   {
    "wrong": "«أَزَيْدٌ عِنْدَكَ أَمْ عَمْرٌو؟ — نَعَمْ»",
    "right": "«— زَيْدٌ (ya da عَمْرٌو); muttasıl em tayinle cevaplanır»",
+   "rightEn": "«— زَيْدٌ (or عَمْرٌو); the connected am is answered by naming one»",
    "why": {
     "en": "The question already assumes one of them; yes or no answers nothing.",
     "tr": "Soru zaten birini varsayar; evet ya da hayır hiçbir şeyi cevaplamaz."
@@ -93,6 +94,7 @@
   {
    "wrong": "«جَاءَنِي زَيْدٌ وَإِمَّا عَمْرٌو»",
    "right": "«جَاءَنِي إِمَّا زَيْدٌ وَإِمَّا عَمْرٌو — immâ çiftlenir»",
+   "rightEn": "«جَاءَنِي إِمَّا زَيْدٌ وَإِمَّا عَمْرٌو — immā comes in pairs»",
    "why": {
     "en": "A first immā must precede what the second is joined to.",
     "tr": "İkincinin bağlandığından önce bir ilk immâ gelmelidir."
@@ -101,6 +103,7 @@
   {
    "wrong": "«قَامَ زَيْدٌ لَكِنْ عَمْرٌو»",
    "right": "«مَا قَامَ زَيْدٌ لَكِنْ عَمْرٌو — lâkin nefysiz kullanılmaz»",
+   "rightEn": "«مَا قَامَ زَيْدٌ لَكِنْ عَمْرٌو — lākin is not used without a negation»",
    "why": {
     "en": "Lākin corrects a negation; after an affirmative use bal.",
     "tr": "Lâkin bir nefyi düzeltir; müsbetten sonra bel kullanılır."
@@ -108,7 +111,9 @@
   },
   {
    "wrong": "«إِنَّهَا لَإِبِلٌ أَمْ شَاةٌ — muttasıl em»",
+   "wrongEn": "«إِنَّهَا لَإِبِلٌ أَمْ شَاةٌ — the connected am»",
    "right": "«munkatı em — önünde istifham hemzesi yoktur; bel ve hemze mânâsındadır»",
+   "rightEn": "«the cut-off am: no hamza of question stands before it; it means bal and the hamza»",
    "why": {
     "en": "Without an opening hamza, am detaches and drops the first statement.",
     "tr": "Açılış hemzesi olmadan em kopar ve ilk sözü bırakır."

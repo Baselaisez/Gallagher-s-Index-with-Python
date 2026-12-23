@@ -60,7 +60,9 @@
  "commonMistakes": [
   {
    "wrong": "«Müsned istenirse söylenmeden bırakılabilir»",
+   "wrongEn": "«The predicate may be left unsaid if one likes»",
    "right": "«Ancak bir KARÎNE onu geri getiriyorsa hazfedilir»",
+   "rightEn": "«It is left out only if a CLUE brings it back»",
    "why": {
     "en": "Omission is licensed by recoverability, never by mere brevity. Drop the musnad with no spoken twin, no question, no maqam to carry it, and the hearer is not spared a word — he is robbed of one.",
     "tr": "Hazfi meşrû kılan geri getirilebilirliktir; asla salt kısaltma değil. Söylenmiş eşi, sorusu, taşıyıcı makāmı olmadan müsnedi düşürürsen dinleyene bir kelime bağışlamış olmazsın — bir kelimesini çalmış olursun."
@@ -68,7 +70,9 @@
   },
   {
    "wrong": "«فَصَبْرٌ جَمِيلٌ'de hazfedilen elbette müsneddir»",
+   "wrongEn": "«in فَصَبْرٌ جَمِيلٌ it is surely the predicate that is left out»",
    "right": "«İki takdir de kurulur ve kitaplar ikisini de saklar»",
+   "rightEn": "«Both readings can be built, and the books keep both»",
    "why": {
     "en": "Read صَبْرٌ as mubtada and أَجْمَلُ is omitted (a musnad); read it as khabar and أَمْرِي is omitted (a musnad ilayh). The surface closes neither door, and flattening the khilaf into one answer teaches a certainty the books refuse.",
     "tr": "صَبْرٌ mübtedâ okunursa hazfedilen أَجْمَلُ'dür (müsned); haber okunursa أَمْرِي'dir (müsnedün ileyh). Yüzey iki kapıyı da kapatmaz; hilâfı tek cevaba indirmek, kitapların reddettiği bir kesinliği öğretmek olur."
@@ -76,13 +80,24 @@
   },
   {
    "wrong": "«لَيَقُولُنَّ meczumdur, çünkü şartın cevabıdır»",
+   "wrongEn": "«لَيَقُولُنَّ is in jazm, for it is the answer of the condition»",
    "right": "«Yemin öne geçti: cevap, لَ + şeddeli nûn ile YEMİNİNDİR»",
+   "rightEn": "«The oath came first: the answer, with لَ and a doubled nūn, belongs to the OATH»",
    "why": {
     "en": "لَئِنْ hides the oath-paving lam before its إِنْ. When oath and shart meet, the jawab belongs to the earlier — so it arrives dressed for the oath (lam + heavy nun, no jazm), and reading it as the shart's jawab mistakes the whole frame.",
     "tr": "لَئِنْ, kendi إِنْ'inden önce yemine zemin döşeyen lâmı saklar. Yemin ile şart buluşunca cevap öncekinindir — bu yüzden yeminin kıyafetiyle gelir (lâm + şeddeli nûn, cezm yok); onu şartın cevabı okumak bütün kalıbı yanlış okumaktır."
    }
   }
  ],
- "relatedNotes": ["hadhf-wa-taqdir", "ahwal-al-musnad-ilayh", "mubtada-khabar", "nun-tawkid", "in-shartiyya", "umum-al-salb"],
- "gameSeeds": {"spotTheError": true}
+ "relatedNotes": [
+  "hadhf-wa-taqdir",
+  "ahwal-al-musnad-ilayh",
+  "mubtada-khabar",
+  "nun-tawkid",
+  "in-shartiyya",
+  "umum-al-salb"
+ ],
+ "gameSeeds": {
+  "spotTheError": true
+ }
 }

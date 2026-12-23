@@ -95,6 +95,7 @@
   {
    "wrong": "«نِعْمَ رَجُلٌ زَيْدٌ»",
    "right": "«نِعْمَ الرَّجُلُ زَيْدٌ — ya da نِعْمَ رَجُلًا زَيْدٌ; ni'me'nin fâili çıplak nekre olamaz»",
+   "rightEn": "«نِعْمَ الرَّجُلُ زَيْدٌ — or نِعْمَ رَجُلًا زَيْدٌ; the doer of niʿma cannot be a bare indefinite»",
    "why": {
     "en": "The doer must wear the article, be annexed to one, or be a hidden pronoun explained by a manṣūb tamyīz.",
     "tr": "Fâil lâm giymeli, lâmlıya muzâf olmalı ya da mansûb temyizle açıklanan gizli zamir olmalıdır."
@@ -103,6 +104,7 @@
   {
    "wrong": "«نِعْمَ الرَّجُلُ هِنْدٌ»",
    "right": "«نِعْمَتِ الْمَرْأَةُ هِنْدٌ — mahsûs fâile cinste uyar»",
+   "rightEn": "«نِعْمَتِ الْمَرْأَةُ هِنْدٌ — the verb agrees with a feminine doer, and the one praised is of the same kind»",
    "why": {
     "en": "The makhṣūṣ matches the doer in number and gender.",
     "tr": "Mahsûs sayı ve cinste fâile uyar."
@@ -111,6 +113,7 @@
   {
    "wrong": "«حَبَّذَانِ الزَّيْدَانِ»",
    "right": "«حَبَّذَا الزَّيْدَانِ — zâ hiç değişmez»",
+   "rightEn": "«حَبَّذَا الزَّيْدَانِ — dhā never changes»",
    "why": {
     "en": "Ḥabbadhā's doer is the frozen demonstrative, whatever follows.",
     "tr": "Habbezâ'nın fâili donmuş işaret ismidir, ardından ne gelirse gelsin."
@@ -118,7 +121,9 @@
   },
   {
    "wrong": "«زَيْدٌ, نِعْمَ الرَّجُلُ زَيْدٌ'da fâildir»",
+   "wrongEn": "«زَيْدٌ is the doer in نِعْمَ الرَّجُلُ زَيْدٌ»",
    "right": "«الرَّجُلُ fâil, زَيْدٌ mahsûstur — muahhar mübtedâ»",
+   "rightEn": "«الرَّجُلُ is the doer, زَيْدٌ is the one praised: a mubtada that stands last»",
    "why": {
     "en": "The doer is the article-bearing noun; the name after it is the one praised.",
     "tr": "Fâil lâmlı isimdir; ardındaki ad övülendir."

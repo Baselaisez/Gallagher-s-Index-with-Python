@@ -46,20 +46,20 @@
    "sentence": "s1"
   },
   {
-    "ar": "وَكَانَتِ الصَّحْرَاءُ حَارَّةً",
-    "en": "And the desert was hot. — الصَّحْرَاء «the desert» ends in ـَاء and is feminine: so كَانَتْ and حَارَّة.",
-    "tr": "Ve çöl sıcaktı. — الصَّحْرَاء «çöl» ـَاء ile biter ve müennestir (dişildir); bu yüzden كَانَتْ ve حَارَّة gelir.",
-    "sourceStory": "musa-wa-bani-israil",
-    "chapter": 3,
-    "sentence": "s2"
+   "ar": "وَكَانَتِ الصَّحْرَاءُ حَارَّةً",
+   "en": "And the desert was hot. — الصَّحْرَاء «the desert» ends in ـَاء and is feminine: so كَانَتْ and حَارَّة.",
+   "tr": "Ve çöl sıcaktı. — الصَّحْرَاء «çöl» ـَاء ile biter ve müennestir (dişildir); bu yüzden كَانَتْ ve حَارَّة gelir.",
+   "sourceStory": "musa-wa-bani-israil",
+   "chapter": 3,
+   "sentence": "s2"
   },
   {
-    "ar": "وَعَلَامَتُهُ التَّاءُ وَالْأَلِفُ مَقْصُورَةً وَمَمْدُودَةً نَحْوُ فَاطِمَةُ وَحُبْلَى وَحَمْرَاءُ",
-    "en": "And its mark is the tāʾ, the short alif and the long alif — as in فَاطِمَةُ، حُبْلَى and حَمْرَاءُ. — The three marks.",
-    "tr": "Alâmeti tâ, maksûr elif ve memdûd eliftir — فَاطِمَةُ، حُبْلَى ve حَمْرَاءُ gibi. — Üç alâmet.",
-    "sourceStory": "al-kafiya",
-    "chapter": 11,
-    "sentence": "s3"
+   "ar": "وَعَلَامَتُهُ التَّاءُ وَالْأَلِفُ مَقْصُورَةً وَمَمْدُودَةً نَحْوُ فَاطِمَةُ وَحُبْلَى وَحَمْرَاءُ",
+   "en": "And its mark is the tāʾ, the short alif and the long alif — as in فَاطِمَةُ، حُبْلَى and حَمْرَاءُ. — The three marks.",
+   "tr": "Alâmeti tâ, maksûr elif ve memdûd eliftir — فَاطِمَةُ، حُبْلَى ve حَمْرَاءُ gibi. — Üç alâmet.",
+   "sourceStory": "al-kafiya",
+   "chapter": 11,
+   "sentence": "s3"
   },
   {
    "ar": "امْرَأَةٌ بِإِزَاءِ رَجُلٍ — ظُلْمَةٌ وَعَيْنٌ",
@@ -109,7 +109,9 @@
  "commonMistakes": [
   {
    "wrong": "«جَاءَ هِنْدٌ — fâil fiilden sonra, tâ gerekmez»",
+   "wrongEn": "«جَاءَ هِنْدٌ — the doer stands after the verb, no tāʾ is needed»",
    "right": "«جَاءَتْ هِنْدٌ — bitişik hakîkî müennes fâil için tâ vâcibdir»",
+   "rightEn": "«جَاءَتْ هِنْدٌ — a truly feminine doer that touches its verb makes the tāʾ a must»",
    "why": {
     "en": "The he-form is allowed only across a gap or before a non-real feminine; Hind right after her verb demands the tāʾ.",
     "tr": "Müzekker şekli ancak fâsıla ile ya da gayr-i hakîkî müennesten önce câizdir; fiilinin hemen ardındaki Hind tâ'yı ister."
@@ -117,7 +119,9 @@
   },
   {
    "wrong": "«الشَّمْسُ طَلَعَ — güneş lafzî müennestir, tâ câizdir»",
+   "wrongEn": "«الشَّمْسُ طَلَعَ — the sun is feminine only by form, the tāʾ is optional»",
    "right": "«الشَّمْسُ طَلَعَتْ — fiil zamire isnâd edilince tâ her müennes için vâcibdir; cevâz yalnız zâhir için: طَلَعَ الشَّمْسُ»",
+   "rightEn": "«الشَّمْسُ طَلَعَتْ — when the verb belongs to a pronoun the tāʾ is a must for every feminine; it is optional only before the noun itself: طَلَعَ الشَّمْسُ»",
    "why": {
     "en": "The option belongs to the apparent noun after the verb; a pronoun always carries its antecedent's gender into the verb.",
     "tr": "Seçim fiilden sonraki zâhir isme âittir; zamir, mercîinin cinsini her zaman fiile taşır."
@@ -125,7 +129,9 @@
   },
   {
    "wrong": "«الرِّجَالُ جَاءَتْ yanlıştır, adamlar müzekkerdir»",
+   "wrongEn": "«الرِّجَالُ جَاءَتْ is wrong, for men are masculine»",
    "right": "«الرِّجَالُ جَاءَتْ ve الرِّجَالُ جَاؤُوا ikisi de doğrudur: cem-i mükesserin zamiri müfred müennes ya da cemi müzekker olur»",
+   "rightEn": "«الرِّجَالُ جَاءَتْ and الرِّجَالُ جَاؤُوا are both right: the pronoun of a broken plural is a feminine singular or a masculine plural»",
    "why": {
     "en": "A broken plural is a collective the Arabs may construe as a single feminine thing — the she-form is the sign of that construal.",
     "tr": "Cem-i mükesser, Arapların tek bir müennes şey gibi kurabildiği bir topluluktur — müennes şekli bu kuruluşun alâmetidir."
@@ -133,7 +139,9 @@
   },
   {
    "wrong": "«الْعُيُونُ ظَهَرُوا — çoğul fâil, vâv ile»",
+   "wrongEn": "«الْعُيُونُ ظَهَرُوا — a plural doer, so with wāw»",
    "right": "«الْعُيُونُ ظَهَرَتْ ya da ظَهَرْنَ — gayr-i âkil ceminin zamiri müennes şekli ya da nûn şeklidir, vâv değil»",
+   "rightEn": "«الْعُيُونُ ظَهَرَتْ or ظَهَرْنَ — the pronoun of a plural of things takes the feminine form or the nūn, not the wāw»",
    "why": {
     "en": "The wāw of the plural is for rational males only; things and women take the tāʾ or the nūn.",
     "tr": "Ceminin vâvı yalnız âkil erkekler içindir; şeyler ve kadınlar tâ ya da nûn alır."

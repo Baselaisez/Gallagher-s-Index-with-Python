@@ -101,6 +101,15 @@ def check():
     bad = []; one = lambda s: re.sub(r"\s+", " ", s).strip(); T = {}; ids = collections.defaultdict(set); N, S, _, _ = read()
     where = {json.loads(m.read_text(encoding="utf-8"))["id"]: m.parent for m in (ROOT / "content/samples").glob("*/manifest.json")}
     W = sentences(); bad += [(i, astray(e, W), e["sourceStory"], e["ar"][:80]) for i, n in N.items() for e in n["examples"] if e.get("sourceStory") and astray(e, W)]
+    runs = lambda t: collections.Counter(re.findall(r"[\u0621-\u064a\u0671][\u0621-\u0652\u0670\u0671\u0640]*", t))
+    for i, n in N.items():   # (v379-FED) what is shown to the Turkish and to the English reader stands in his language: the governor's line, the two sides of a common mistake
+        if re.search(r"[A-Za-z]{3}", n.get("amil") or ""):
+            if not n.get("amilTr"): bad.append((i, "the governor's line has no Turkish", n["amil"][:60]))
+            elif runs(n["amil"]) != runs(n["amilTr"]): bad.append((i, "the governor's line: another Arabic in the Turkish", n["id"]))
+        for k, m in enumerate(n.get("commonMistakes") or []):
+            for f in ("wrong", "right"):
+                if re.search(r"[A-Za-zçğıöşüâîû]{2}", m[f]) and not m.get(f + "En"): bad.append((i, "no English for the Turkish side of a mistake", k, m[f][:60]))
+                elif m.get(f + "En") and runs(m[f]) != runs(m[f + "En"]): bad.append((i, "another Arabic in the English side of a mistake", k, dict(runs(m[f]) - runs(m[f + "En"])), dict(runs(m[f + "En"]) - runs(m[f]))))
     for i, n in N.items():
         if not n.get("statement"): continue
         for x in n["statement"]:

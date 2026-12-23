@@ -13,6 +13,7 @@
   "شرح قطر الندى لابن هشام — الخبر وأحكامه"
  ],
  "amil": "the fourth marfūʿ, the khabar, is what is stripped of the governors of wording and predicated, other than the verb and its sense (قَائِمٌ in زَيْدٌ قَائِمٌ); it may be multiplied (زَيْدٌ قَائِمٌ قَاعِدٌ); it may be a nominal or verbal sentence with a pronoun returning to the mubtadaʾ unless it is the khabar of the pronoun of the matter (زَيْدٌ أَبُوهُ قَائِمٌ أَوْ قَامَ أَبُوهُ), the returner droppable on a clue (الْبُرُّ الْكُرُّ بِسِتِّينَ); its origin is to be a nakira, though it may be definite (اللهُ إِلٰهُنَا); it may be dropped on a clue (زَيْدٌ answering أَزَيْدٌ قَائِمٌ أَمْ عَمْرٌو)",
+ "amilTr": "merfûların dördüncüsü haber, lafzî âmillerden soyulmuş ve isnâd edilen, fiil ve mana-yı fiil dışındaki kelimedir (قَائِمٌ, örneği زَيْدٌ قَائِمٌ); birden çok olabilir (زَيْدٌ قَائِمٌ قَاعِدٌ); mübtedâya dönen zamiri bulunan isim veya fiil cümlesi olabilir, şân zamirinin haberi ise zamir gerekmez (زَيْدٌ أَبُوهُ قَائِمٌ أَوْ قَامَ أَبُوهُ), bu zamir karîne ile hazfedilir (الْبُرُّ الْكُرُّ بِسِتِّينَ); aslı nekre olmasıdır, ma'rife de olabilir (اللهُ إِلٰهُنَا); karîne ile hazfedilir (زَيْدٌ — şu sorunun cevabı: أَزَيْدٌ قَائِمٌ أَمْ عَمْرٌو)",
  "question": {
   "en": [
    "What is the khabar? What is stripped of the governors of wording and predicated, other than the verb and what has its sense: قَائِمٌ in زَيْدٌ قَائِمٌ.",
@@ -87,7 +88,8 @@
  ],
  "commonMistakes": [
   {
-   "wrong": "زَيْدٌ أَبُو عَمْرٍو قَائِمٌ (as the khabar of زَيْدٌ)",
+   "wrong": "زَيْدٌ أَبُو عَمْرٍو قَائِمٌ (زَيْدٌ için haber olarak)",
+   "wrongEn": "زَيْدٌ أَبُو عَمْرٍو قَائِمٌ (as the khabar of زَيْدٌ)",
    "right": "زَيْدٌ أَبُوهُ قَائِمٌ",
    "why": {
     "en": "a sentence serving as khabar must carry a pronoun returning to the mubtadaʾ",
@@ -103,8 +105,10 @@
    }
   },
   {
-   "wrong": "الْبُرُّ الْكُرُّ بِسِتِّينَ read with no returner at all",
-   "right": "الْكُرُّ مِنْهُ بِسِتِّينَ — the returner is estimated",
+   "wrong": "الْبُرُّ الْكُرُّ بِسِتِّينَ sözü, dönen zamir hiç yok sanılarak okunur",
+   "wrongEn": "الْبُرُّ الْكُرُّ بِسِتِّينَ read with no returner at all",
+   "right": "الْكُرُّ مِنْهُ بِسِتِّينَ — dönen zamir takdîr edilir",
+   "rightEn": "الْكُرُّ مِنْهُ بِسِتِّينَ — the returner is estimated",
    "why": {
     "en": "the dropping is allowed only because the clue restores it",
     "tr": "hazif ancak karîne onu geri getirdiği için câizdir"
