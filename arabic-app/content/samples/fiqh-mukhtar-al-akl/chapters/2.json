@@ -1,0 +1,651 @@
+{
+ "chapter": 2,
+ "sentences": [
+  {
+   "id": "s1",
+   "translation": {
+    "en": "It is not allowed to train oneself by cutting food down until one is too weak to carry out the obligatory duties.",
+    "tr": "Farzları yerine getiremeyecek kadar zayıf düşünceye dek yemeği azaltarak riyâzet yapmak caiz değildir."
+   },
+   "tokens": [
+    {
+     "surface": {
+      "full": "وَلَا",
+      "smart": "وَلَا",
+      "bare": "ولا"
+     },
+     "lex": "la-nafiya",
+     "pos": "part",
+     "grammar": [
+      "la-nafiya"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَلَا حَرْفُ نَفْيٍ مَبْنِيٌّ عَلَى السُّكُونِ لَا عَمَلَ لَهُ.",
+      "en": "The waw conjoins; لَا «not», which denies the verb and governs nothing.",
+      "tr": "«ve» + «Lâ» — nefy harfi, amel etmez."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "لَا",
+       "lex": "la-nafiya",
+       "pos": "part"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "تَجُوزُ",
+      "smart": "تَجُوزُ",
+      "bare": "تجوز"
+     },
+     "lex": "jaaza",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs",
+      "hollow-verbs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ لِتَجَرُّدِهِ مِنَ النَّاصِبِ وَالْجَازِمِ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ، وَالْفَاعِلُ بَعْدَهُ.",
+      "en": "A present verb in raf' (nothing puts it in nasb or jazm), by the ḍamma; its doer follows.",
+      "tr": "Nâsıb ve câzimden boş olduğu için merfû muzâri, damme ile; fâili sonra gelir."
+     }
+    },
+    {
+     "surface": {
+      "full": "الرِّيَاضَةُ",
+      "smart": "الرِّيَاضَةُ",
+      "bare": "الرياضة"
+     },
+     "lex": "riyada",
+     "pos": "noun",
+     "grammar": [
+      "fail"
+     ],
+     "irab": {
+      "ar": "فَاعِلٌ مَرْفُوعٌ بِالضَّمَّةِ.",
+      "en": "The doer (fāʿil), in raf'.",
+      "tr": "Fâil, merfû."
+     }
+    },
+    {
+     "surface": {
+      "full": "بِتَقْلِيلِ",
+      "smart": "بِتَقْلِيلِ",
+      "bare": "بتقليل"
+     },
+     "lex": "bi",
+     "pos": "prep",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "الْبَاءُ حَرْفُ جَرٍّ، وَتَقْلِيلِ مَجْرُورٌ بِالْكَسْرَةِ، مُضَافٌ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«الرِّيَاضَةُ».",
+      "en": "The ba is a jarr letter; a noun, in jarr, annexed; the phrase hangs on «training».",
+      "tr": "Bâ cer harfi; İsim, mecrûr, muzâf; câr-mecrûr riyâzet'e müteallik."
+     },
+     "segments": [
+      {
+       "form": "بِ",
+       "lex": "bi",
+       "pos": "prep"
+      },
+      {
+       "form": "تَقْلِيلِ",
+       "lex": "taqlil",
+       "pos": "noun"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "الْأَكْلِ",
+      "smart": "الْأَكْلِ",
+      "bare": "الأكل"
+     },
+     "lex": "akl",
+     "pos": "noun",
+     "grammar": [
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "The second term of the iḍāfa, in jarr.",
+      "tr": "Muzâfun ileyh, mecrûr."
+     }
+    },
+    {
+     "surface": {
+      "full": "حَتَّى",
+      "smart": "حَتَّى",
+      "bare": "حتى"
+     },
+     "lex": "hatta",
+     "pos": "part",
+     "grammar": [
+      "huruf-jarr",
+      "nawasib-al-mudari-fil-kafiya"
+     ],
+     "irab": {
+      "ar": "حَرْفُ غَايَةٍ وَجَرٍّ مَبْنِيٌّ عَلَى السُّكُونِ، وَ«أَنْ» مُضْمَرَةٌ بَعْدَهُ، وَالْمَصْدَرُ الْمُؤَوَّلُ فِي مَحَلِّ جَرٍّ بِهِ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«تَقْلِيلِ».",
+      "en": "حَتَّى «until», a letter of the limit and of jarr; an «an» is hidden after it, and the maṣdar they make is in its jarr — the phrase hangs on «cutting down».",
+      "tr": "«Hattâ» — gâyet ve cer harfi; sonrasında gizli «en» vardır, te'vîlî masdar onunla mahallen mecrûr; câr-mecrûr taklîl'e müteallik."
+     }
+    },
+    {
+     "surface": {
+      "full": "يَضْعُفَ",
+      "smart": "يَضْعُفَ",
+      "bare": "يضعف"
+     },
+     "lex": "daufa",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مُضَارِعٌ مَنْصُوبٌ بِـ«أَنْ» مُضْمَرَةً وُجُوبًا بَعْدَ «حَتَّى» وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى الْمُرْتَاضِ.",
+      "en": "A present verb in nasb by an «an» hidden after ḥattā, by the fatḥa; its doer is the hidden «he» (the one who trains himself).",
+      "tr": "«Hattâ»dan sonra gizli «en» ile mansûb muzâri, fetha ile; fâili gizli «hüve» (riyâzet yapan)."
+     }
+    },
+    {
+     "surface": {
+      "full": "عَنْ",
+      "smart": "عَنْ",
+      "bare": "عن"
+     },
+     "lex": "an",
+     "pos": "prep",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "حَرْفُ جَرٍّ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«يَضْعُفَ».",
+      "en": "A jarr letter; the phrase hangs on «is too weak».",
+      "tr": "Cer harfi; câr-mecrûr yad'ufe'ye müteallik."
+     }
+    },
+    {
+     "surface": {
+      "full": "أَدَاءِ",
+      "smart": "أَدَاءِ",
+      "bare": "أداء"
+     },
+     "lex": "adaa",
+     "pos": "noun",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "اسْمٌ بِـ«عَنْ» مَجْرُورٌ بِالْكَسْرَةِ، مُضَافٌ.",
+      "en": "A noun after «عَنْ», in jarr, annexed.",
+      "tr": "İsim, mecrûr, muzâf."
+     }
+    },
+    {
+     "surface": {
+      "full": "الْفَرَائِضِ",
+      "smart": "الْفَرَائِضِ",
+      "bare": "الفرائض"
+     },
+     "lex": "farida",
+     "pos": "noun",
+     "grammar": [
+      "idafa-definiteness",
+      "jam-taksir"
+     ],
+     "irab": {
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "The second term of the iḍāfa, in jarr.",
+      "tr": "Muzâfun ileyh, mecrûr."
+     },
+     "punctAfter": "."
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "translation": {
+    "en": "Whoever refuses to eat carrion in the state of starvation, or fasts and does not eat until he dies, has sinned.",
+    "tr": "Açlıktan ölüm hâlinde leş yemekten geri duran yahut oruç tutup ölünceye kadar yemeyen kişi günah işlemiş olur."
+   },
+   "tokens": [
+    {
+     "surface": {
+      "full": "وَمَنِ",
+      "smart": "وَمَنِ",
+      "bare": "ومن"
+     },
+     "lex": "man-shartiyya",
+     "pos": "pron",
+     "grammar": [
+      "in-shartiyya",
+      "mubtada-khabar"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَمَنِ اسْمُ شَرْطٍ جَازِمٌ مَبْنِيٌّ عَلَى السُّكُونِ، وَحُرِّكَ بِالْكَسْرِ لِالْتِقَاءِ السَّاكِنَيْنِ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ، وَالْخَبَرُ جُمْلَتَا الشَّرْطِ وَالْجَوَابِ.",
+      "en": "The waw conjoins; مَنْ «whoever», a noun of condition that puts its verbs in jazm, in the seat of raf' as the mubtadaʾ; condition and answer are its khabar.",
+      "tr": "«ve» + «Men» — «kim … -se»: cezmeden şart ismi, mahallen merfû mübtedâ; haberi şart ve cevap cümleleridir."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "مَنِ",
+       "lex": "man-shartiyya",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "امْتَنَعَ",
+      "smart": "امْتَنَعَ",
+      "bare": "امتنع"
+     },
+     "lex": "imtanaa",
+     "pos": "verb",
+     "grammar": [
+      "form-viii-verbs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى «مَنْ» — وَهُوَ فِعْلُ الشَّرْطِ فِي مَحَلِّ جَزْمٍ.",
+      "en": "A past verb built on fatḥa; its doer is the hidden «he» («whoever»); it is the condition's verb, in the seat of jazm.",
+      "tr": "Fetha üzere mebnî mâzî; fâili gizli «hüve» («men»); şart fiilidir, mahallen meczûm."
+     }
+    },
+    {
+     "surface": {
+      "full": "مِنْ",
+      "smart": "مِنْ",
+      "bare": "من"
+     },
+     "lex": "min",
+     "pos": "prep",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "حَرْفُ جَرٍّ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«امْتَنَعَ».",
+      "en": "A jarr letter; the phrase hangs on «refuses».",
+      "tr": "Cer harfi; câr-mecrûr imtene'a'ya müteallik."
+     }
+    },
+    {
+     "surface": {
+      "full": "أَكْلِ",
+      "smart": "أَكْلِ",
+      "bare": "أكل"
+     },
+     "lex": "akl",
+     "pos": "noun",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "اسْمٌ بِـ«مِنْ» مَجْرُورٌ بِالْكَسْرَةِ، مُضَافٌ.",
+      "en": "A noun after «مِنْ», in jarr, annexed.",
+      "tr": "İsim, mecrûr, muzâf."
+     }
+    },
+    {
+     "surface": {
+      "full": "الْمَيْتَةِ",
+      "smart": "الْمَيْتَةِ",
+      "bare": "الميتة"
+     },
+     "lex": "mayta",
+     "pos": "noun",
+     "grammar": [
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "The second term of the iḍāfa, in jarr.",
+      "tr": "Muzâfun ileyh, mecrûr."
+     }
+    },
+    {
+     "surface": {
+      "full": "حَالَةَ",
+      "smart": "حَالَةَ",
+      "bare": "حالة"
+     },
+     "lex": "hala-condition",
+     "pos": "noun",
+     "grammar": [
+      "maful-fih"
+     ],
+     "irab": {
+      "ar": "ظَرْفٌ مَنْصُوبٌ بِالْفَتْحَةِ، مُضَافٌ، مُتَعَلِّقٌ بِـ«امْتَنَعَ»، أَيْ: وَقْتَ الْمَخْمَصَةِ.",
+      "en": "An adverbial (ẓarf), in nasb, annexed; it hangs on «refuses»: «at the time of …».",
+      "tr": "Zarf, mansûb, muzâf; imtene'a'ya müteallik: «… vaktinde»."
+     }
+    },
+    {
+     "surface": {
+      "full": "الْمَخْمَصَةِ",
+      "smart": "الْمَخْمَصَةِ",
+      "bare": "المخمصة"
+     },
+     "lex": "makhmasa",
+     "pos": "noun",
+     "grammar": [
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "The second term of the iḍāfa, in jarr.",
+      "tr": "Muzâfun ileyh, mecrûr."
+     },
+     "punctAfter": "،"
+    },
+    {
+     "surface": {
+      "full": "أَوْ",
+      "smart": "أَوْ",
+      "bare": "أو"
+     },
+     "lex": "aw",
+     "pos": "part",
+     "grammar": [
+      "atf-nasaq"
+     ],
+     "irab": {
+      "ar": "حَرْفُ عَطْفٍ مَبْنِيٌّ عَلَى السُّكُونِ.",
+      "en": "أَوْ «or», a conjunction.",
+      "tr": "«Ev» — «ya da»: atıf harfi."
+     }
+    },
+    {
+     "surface": {
+      "full": "صَامَ",
+      "smart": "صَامَ",
+      "bare": "صام"
+     },
+     "lex": "saama",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs",
+      "hollow-verbs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى «مَنْ» — وَالْجُمْلَةُ مَعْطُوفَةٌ عَلَى جُمْلَةِ «امْتَنَعَ».",
+      "en": "A past verb built on fatḥa; its doer is the hidden «he» («whoever»); the clause is conjoined to «refuses».",
+      "tr": "Fetha üzere mebnî mâzî; fâili gizli «hüve» («men»); cümle «imtene'a» cümlesine ma'tûf."
+     }
+    },
+    {
+     "surface": {
+      "full": "وَلَمْ",
+      "smart": "وَلَمْ",
+      "bare": "ولم"
+     },
+     "lex": "lam-jazima",
+     "pos": "part",
+     "grammar": [
+      "lam-jazim"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَلَمْ حَرْفُ نَفْيٍ وَجَزْمٍ وَقَلْبٍ مَبْنِيٌّ عَلَى السُّكُونِ.",
+      "en": "The waw conjoins; لَمْ «did not», which denies, puts the verb in jazm and turns it to the past.",
+      "tr": "«ve» + «Lem» — nefy, cezm ve kalb harfi."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "لَمْ",
+       "lex": "lam-jazima",
+       "pos": "part"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "يَأْكُلْ",
+      "smart": "يَأْكُلْ",
+      "bare": "يأكل"
+     },
+     "lex": "akala",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs",
+      "mahmuz-verbs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مُضَارِعٌ مَجْزُومٌ بِـ«لَمْ» وَعَلَامَةُ جَزْمِهِ السُّكُونُ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى «مَنْ».",
+      "en": "A present verb in jazm after لَمْ, by the sukūn; its doer is the hidden «he» («whoever»).",
+      "tr": "«Lem» ile meczûm muzâri, sükûn ile; fâili gizli «hüve» («men»)."
+     }
+    },
+    {
+     "surface": {
+      "full": "حَتَّى",
+      "smart": "حَتَّى",
+      "bare": "حتى"
+     },
+     "lex": "hatta",
+     "pos": "part",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "حَرْفُ غَايَةٍ وَابْتِدَاءٍ مَبْنِيٌّ عَلَى السُّكُونِ، وَمَا بَعْدَهُ جُمْلَةٌ مُسْتَأْنَفَةٌ لَا مَحَلَّ لَهَا.",
+      "en": "حَتَّى «until», here before a past verb: it marks the limit and opens a new clause, which has no seat.",
+      "tr": "«Hattâ» — burada mâzî fiilden önce: gâyet ve ibtidâ harfi; sonrası isti'nâf cümlesidir, mahalli yoktur."
+     }
+    },
+    {
+     "surface": {
+      "full": "مَاتَ",
+      "smart": "مَاتَ",
+      "bare": "مات"
+     },
+     "lex": "mata-die",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs",
+      "hollow-verbs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى «مَنْ».",
+      "en": "A past verb built on fatḥa; its doer is the hidden «he» («whoever»).",
+      "tr": "Fetha üzere mebnî mâzî; fâili gizli «hüve» («men»)."
+     }
+    },
+    {
+     "surface": {
+      "full": "أَثِمَ",
+      "smart": "أَثِمَ",
+      "bare": "أثم"
+     },
+     "lex": "athima",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs",
+      "mahmuz-verbs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى «مَنْ» — وَهُوَ جَوَابُ الشَّرْطِ فِي مَحَلِّ جَزْمٍ.",
+      "en": "A past verb built on fatḥa; its doer is the hidden «he» («whoever»); it is the condition's answer, in the seat of jazm.",
+      "tr": "Fetha üzere mebnî mâzî; fâili gizli «hüve» («men»); şartın cevabıdır, mahallen meczûm."
+     },
+     "punctAfter": "."
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "translation": {
+    "en": "Whoever refuses medicine until he dies has not sinned.",
+    "tr": "Tedavi olmaktan geri durup ölen kişi ise günah işlemiş olmaz."
+   },
+   "tokens": [
+    {
+     "surface": {
+      "full": "وَمَنِ",
+      "smart": "وَمَنِ",
+      "bare": "ومن"
+     },
+     "lex": "man-shartiyya",
+     "pos": "pron",
+     "grammar": [
+      "in-shartiyya",
+      "mubtada-khabar"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَمَنِ اسْمُ شَرْطٍ جَازِمٌ مَبْنِيٌّ عَلَى السُّكُونِ، وَحُرِّكَ بِالْكَسْرِ لِالْتِقَاءِ السَّاكِنَيْنِ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ، وَالْخَبَرُ جُمْلَتَا الشَّرْطِ وَالْجَوَابِ.",
+      "en": "The waw conjoins; مَنْ «whoever», a noun of condition that puts its verbs in jazm, in the seat of raf' as the mubtadaʾ; condition and answer are its khabar.",
+      "tr": "«ve» + «Men» — «kim … -se»: cezmeden şart ismi, mahallen merfû mübtedâ; haberi şart ve cevap cümleleridir."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "مَنِ",
+       "lex": "man-shartiyya",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "امْتَنَعَ",
+      "smart": "امْتَنَعَ",
+      "bare": "امتنع"
+     },
+     "lex": "imtanaa",
+     "pos": "verb",
+     "grammar": [
+      "form-viii-verbs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى «مَنْ» — وَهُوَ فِعْلُ الشَّرْطِ فِي مَحَلِّ جَزْمٍ.",
+      "en": "A past verb built on fatḥa; its doer is the hidden «he» («whoever»); it is the condition's verb, in the seat of jazm.",
+      "tr": "Fetha üzere mebnî mâzî; fâili gizli «hüve» («men»); şart fiilidir, mahallen meczûm."
+     }
+    },
+    {
+     "surface": {
+      "full": "مِنَ",
+      "smart": "مِنَ",
+      "bare": "من"
+     },
+     "lex": "min",
+     "pos": "prep",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "حَرْفُ جَرٍّ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«امْتَنَعَ».",
+      "en": "A jarr letter; the phrase hangs on «refuses».",
+      "tr": "Cer harfi; câr-mecrûr imtene'a'ya müteallik."
+     }
+    },
+    {
+     "surface": {
+      "full": "التَّدَاوِي",
+      "smart": "التَّدَاوِي",
+      "bare": "التداوي"
+     },
+     "lex": "tadawi",
+     "pos": "noun",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "اسْمٌ بِـ«مِنَ» مَجْرُورٌ بِالْكَسْرَةِ الْمُقَدَّرَةِ عَلَى الْيَاءِ لِلثِّقَلِ.",
+      "en": "A noun after «مِنَ», in jarr (the vowel estimated on the ya).",
+      "tr": "İsim, mecrûr (hareke yâ üzerinde takdîrî)."
+     }
+    },
+    {
+     "surface": {
+      "full": "حَتَّى",
+      "smart": "حَتَّى",
+      "bare": "حتى"
+     },
+     "lex": "hatta",
+     "pos": "part",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "حَرْفُ غَايَةٍ وَابْتِدَاءٍ مَبْنِيٌّ عَلَى السُّكُونِ، وَمَا بَعْدَهُ جُمْلَةٌ مُسْتَأْنَفَةٌ لَا مَحَلَّ لَهَا.",
+      "en": "حَتَّى «until», here before a past verb: it marks the limit and opens a new clause, which has no seat.",
+      "tr": "«Hattâ» — burada mâzî fiilden önce: gâyet ve ibtidâ harfi; sonrası isti'nâf cümlesidir, mahalli yoktur."
+     }
+    },
+    {
+     "surface": {
+      "full": "مَاتَ",
+      "smart": "مَاتَ",
+      "bare": "مات"
+     },
+     "lex": "mata-die",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs",
+      "hollow-verbs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى «مَنْ».",
+      "en": "A past verb built on fatḥa; its doer is the hidden «he» («whoever»).",
+      "tr": "Fetha üzere mebnî mâzî; fâili gizli «hüve» («men»)."
+     }
+    },
+    {
+     "surface": {
+      "full": "لَمْ",
+      "smart": "لَمْ",
+      "bare": "لم"
+     },
+     "lex": "lam-jazima",
+     "pos": "part",
+     "grammar": [
+      "lam-jazim"
+     ],
+     "irab": {
+      "ar": "حَرْفُ نَفْيٍ وَجَزْمٍ وَقَلْبٍ مَبْنِيٌّ عَلَى السُّكُونِ.",
+      "en": "لَمْ «did not», which denies, puts the verb in jazm and turns it to the past.",
+      "tr": "«Lem» — nefy, cezm ve kalb harfi."
+     }
+    },
+    {
+     "surface": {
+      "full": "يَأْثَمْ",
+      "smart": "يَأْثَمْ",
+      "bare": "يأثم"
+     },
+     "lex": "athima",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs",
+      "mahmuz-verbs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مُضَارِعٌ مَجْزُومٌ بِـ«لَمْ» وَعَلَامَةُ جَزْمِهِ السُّكُونُ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى «مَنْ» — وَالْجُمْلَةُ جَوَابُ الشَّرْطِ.",
+      "en": "A present verb in jazm after لَمْ, by the sukūn; its doer is the hidden «he» («whoever»); the clause is the condition's answer.",
+      "tr": "«Lem» ile meczûm muzâri, sükûn ile; fâili gizli «hüve» («men»); cümle şartın cevabıdır."
+     },
+     "punctAfter": "."
+    }
+   ]
+  }
+ ]
+}
