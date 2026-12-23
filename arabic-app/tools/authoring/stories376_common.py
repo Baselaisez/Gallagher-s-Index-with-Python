@@ -103,6 +103,12 @@ def finish(SLUG, TITLES, CHAPS, NEW_GLOSS, MANIFEST, GLOSS_HERE=None, LEMMA_HERE
 
 # ---- the books --------------------------------------------------------------------------------------------------------
 BOOK = {
+ "hamqa": ("«أَخْبَارُ الْحَمْقَى وَالْمُغَفَّلِينَ» لِأَبِي الْفَرَجِ عَبْدِ الرَّحْمَنِ بْنِ عَلِيِّ ابْنِ الْجَوْزِيِّ (ت ٥٩٧ هـ)، دَارُ الْفِكْرِ اللُّبْنَانِيُّ، ط ١، ١٤١٠ هـ / ١٩٩٠ م (الشَّامِلَةُ ١١٠٦٨)",
+           "«Akhbār al-Ḥamqā wa-l-Mughaffalīn» (tales of fools and simpletons) by Abū al-Faraj ʿAbd al-Raḥmān ibn ʿAlī Ibn al-Jawzī (d. 597 AH), Dār al-Fikr al-Lubnānī, 1st ed. 1410 AH / 1990 (Shamela book 11068, «ترقيم الكتاب موافق للمطبوع»); the headings on the page are the editor's and are not taken",
+           "Ebü'l-Ferec Abdurrahman b. Ali İbnü'l-Cevzî'nin (ö. 597) «Ahbârü'l-Hamkâ ve'l-Mugaffelîn» (ahmaklar ve dalgınlar) adlı eseri, Dârü'l-Fikri'l-Lübnânî, 1. bs., 1410 / 1990 (Şâmile kitap 11068, «ترقيم الكتاب موافق للمطبوع»); sayfadaki başlıklar nâşirindir, alınmadı"),
+ "askari": ("«جَمْهَرَةُ الْأَمْثَالِ» لِأَبِي هِلَالٍ الْحَسَنِ بْنِ عَبْدِ اللَّهِ الْعَسْكَرِيِّ (ت نَحْوَ ٣٩٥ هـ)، دَارُ الْفِكْرِ، بَيْرُوتُ (الشَّامِلَةُ ٦٨٩٧)",
+            "«Jamharat al-amthāl» by Abū Hilāl al-Ḥasan ibn ʿAbd Allāh al-ʿAskarī (d. c. 395 AH), Dār al-Fikr, Beirut, 2 vols (Shamela book 6897, which gives the volume but not the printed page)",
+            "Ebû Hilâl el-Hasen b. Abdillâh el-Askerî'nin (ö. 395 civarı) «Cemheretü'l-emsâl» adlı eseri, Dârü'l-Fikr, Beyrut, 2 cilt (Şâmile kitap 6897; cildi verir, basılı sayfayı vermez)"),
  "adhkiya": ("«كِتَابُ الْأَذْكِيَاءِ» لِأَبِي الْفَرَجِ عَبْدِ الرَّحْمَنِ بْنِ عَلِيِّ ابْنِ الْجَوْزِيِّ (ت ٥٩٧ هـ)، مَكْتَبَةُ الْغَزَالِيِّ (الشَّامِلَةُ ٦٩٣٨)",
              "«Kitāb al-Adhkiyāʾ» (the quick-witted) by Abū al-Faraj ʿAbd al-Raḥmān ibn ʿAlī Ibn al-Jawzī (d. 597 AH), Maktabat al-Ghazālī, 245 pp. (Shamela book 6938, «ترقيم الكتاب موافق للمطبوع»)",
              "Ebü'l-Ferec Abdurrahman b. Ali İbnü'l-Cevzî'nin (ö. 597) «Kitâbü'l-Ezkiyâ» (zekiler) adlı eseri, Mektebetü'l-Gazâlî, 245 s. (Şâmile kitap 6938, «ترقيم الكتاب موافق للمطبوع»)"),
@@ -269,3 +275,48 @@ def MA_L(seat, tr_seat, en_seat, full="مَا", p=None):
 def BUNAYYA(p=None):
     return tok("بُنَيَّ", "bunayy", "noun", ["vocative-munada", "ya-al-mutakallim", "idafa-definiteness"], "مُنَادًى مُضَافٌ مَنْصُوبٌ بِفَتْحَةٍ مُقَدَّرَةٍ، وَالْيَاءُ الْمُدْغَمَةُ ضَمِيرُ الْمُتَكَلِّمِ فِي مَحَلِّ جَرٍّ مُضَافٌ إِلَيْهِ.",
         "«my little son» — called and annexed, in nasb by an estimated fatḥa; the merged ya of the speaker is the second term, in the seat of jarr.", "«oğulcuğum» — muzâf münâdâ, takdîrî fetha ile mansûb; idgâm edilmiş mütekellim yâsı mahallen mecrûr muzâfun ileyh.", punct=p)
+
+# ---- batch 2 --------------------------------------------------------------------------------------------------------------
+def ANTA(full, lex, ref, p=None, extra=("", "", "")):
+    """أَنْتُمْ / هُمَا / هِيَ / أَنَا … as a mubtadaʾ, its «built on» given by the word"""
+    b = {"ُ": "الضَّمِّ", "َ": "الْفَتْحِ"}.get(full[-1], "السُّكُونِ")
+    return PART(full, lex, "ضَمِيرٌ مُنْفَصِلٌ مَبْنِيٌّ عَلَى " + b + " فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ، يَعُودُ عَلَى " + ref[0] + extra[0] + ".",
+                "A detached pronoun, built, in the seat of raf' as the mubtadaʾ (" + ref[1] + ")" + extra[1] + ".", "Munfasıl zamir, mebnî, mübtedâ olarak mahallen merfû (" + ref[2] + ")" + extra[2] + ".",
+                ["mubtada-khabar", "al-mabni-wal-mudmar"], p=p, pos="pron")
+def AY(p=None):
+    return PART("أَيْ", "ay-tafsir", "حَرْفُ تَفْسِيرٍ مَبْنِيٌّ عَلَى السُّكُونِ.", "«that is» — the particle of explanation.", "«yani» — tefsîr harfi.", ["atf-bayan"], p=p)
+def QILA(ref, pre=("fa",)):
+    """قِيلَ … its deputy doer is the sentence said"""
+    pa, pe, pt = _pre_txt(pre, "قِيلَ", None)
+    return X("فَقِيلَ" if pre else "قِيلَ", "qala", "verb", ["naib-al-fail", "hollow-verbs"], pa + "فِعْلٌ مَاضٍ مَبْنِيٌّ لِلْمَجْهُولِ مَبْنِيٌّ عَلَى الْفَتْحِ، وَنَائِبُ الْفَاعِلِ الْجُمْلَةُ الْمَحْكِيَّةُ بَعْدَهُ.",
+             _lc(pe, "A past verb in the passive, built on fatḥa; its deputy doer is the sentence quoted after it."), pt + "Meçhul mâzî, fetha üzere mebnî; nâib-i fâili sonrasında nakledilen cümledir.", pre=_pf(pre))
+def ASLUHU(p=None):
+    """«وَأَصْلُهُ أَنَّ …» — how the books of proverbs open a tale"""
+    return [NOUN("وَأَصْلُهُ", "asl", "mubt", enc="هُ", ref=("الْمَثَلِ", "the proverb", "darbımesel"), pre=("wa-isti",)),
+            PART("أَنَّ", "anna", "حَرْفُ تَوْكِيدٍ وَنَصْبٍ وَمَصْدَرِيٌّ — وَالْمَصْدَرُ الْمُؤَوَّلُ مِنْهَا وَمِنْ جُمْلَتِهَا فِي مَحَلِّ رَفْعٍ خَبَرُ «أَصْلُهُ».", "أَنَّ «that», a particle of emphasis that puts its noun in nasb and makes a maṣdar of its clause — here the predicate of «its origin», in the seat of raf'.",
+                 "«Enne» te'kîd, nasb ve masdar harfi — cümlesiyle yaptığı masdar «aslühû»nun haberi olarak mahallen merfû.", ["inna-wa-akhawatuha", "mubtada-khabar"])]
+def YUDRAB(p=None):
+    """«يُضْرَبُ مَثَلًا لِلرَّجُلِ» — for whom the proverb is said"""
+    return [VERB("يُضْرَبُ", "daraba", "pu", hid="هُوَ", ref=("الْمَثَلِ", "the proverb", "darbımesel")), NOUN("مَثَلًا", "mathal", "hal"),
+            NOUN("لِلرَّجُلِ", "rajul", "majr", pre=("li",), note=HG(hg("يُضْرَبُ", "is struck (as a proverb)", "«yudrabü»ye")))]
+def LIMA(p=None):
+    return PART("لِمَ", "lima", "اللَّامُ حَرْفُ جَرٍّ، وَ«مَ» اسْمُ اسْتِفْهَامٍ مَبْنِيٌّ فِي مَحَلِّ جَرٍّ، حُذِفَتْ أَلِفُهُ لِدُخُولِ حَرْفِ الْجَرِّ عَلَيْهِ.", "«why?» — the lam is a jarr letter, and «مَ» the question noun مَا in the seat of jarr, its alif dropped because a jarr letter has come upon it.",
+                "«niçin?» — lâm cer harfi; «me» soru ismi «mâ»dır, mahallen mecrûr, cer harfi girdiği için elifi düşmüştür.", ["al-istifham", "huruf-jarr"], p=p, pos="pron")
+def HAMZA_Q(full, lex, ar, en, tr, g, p=None):
+    """أَلَا / أَلَمْ: the question hamza on a negation"""
+    return PART(full, lex, ar, en, tr, ["al-istifham"] + list(g), p=p, pre=("a",))
+def KHABAR_ANNA(of): return (" — وَالْجُمْلَةُ فِي مَحَلِّ رَفْعٍ خَبَرُ «أَنَّ»", "; the clause is the predicate of أَنَّ, in the seat of raf'", "; cümle enne'nin haberi olarak mahallen merfû")
+PRE_TXT.setdefault("a", ("الْهَمْزَةُ لِلِاسْتِفْهَامِ، وَ", "The hamza asks; ", "Hemze soru içindir; "))
+NAAT_NASB = (" — وَالْجُمْلَةُ فِي مَحَلِّ نَصْبٍ نَعْتٌ", "; the clause is an adjective in the seat of nasb", "; cümle na't olarak mahallen mansûb")
+VK.update({
+ "usatfa": ("فِعْلٌ مُضَارِعٌ مَعْطُوفٌ عَلَى الْمَنْصُوبِ قَبْلَهُ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الْمُقَدَّرَةُ عَلَى الْأَلِفِ لِلتَّعَذُّرِ", "A present verb conjoined to the one in nasb before it, in nasb by a fatḥa estimated on the alif",
+            "Önceki mansûba ma'tûf muzâri, elif üzerinde takdîrî fetha ile mansûb"),
+ "ms": ("فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ جَزْمٍ فِعْلُ الشَّرْطِ", "A past verb built on fatḥa, in the seat of jazm as the verb of the condition", "Fetha üzere mebnî mâzî, şart fiili olarak mahallen meczûm"),
+ "unh": ("فِعْلٌ مُضَارِعٌ مَجْزُومٌ بِـ«لَا» النَّاهِيَةِ وَعَلَامَةُ جَزْمِهِ السُّكُونُ", "A present verb in jazm after the لَا that forbids, by the sukūn", "Nehiy «lâ»sı ile meczûm muzâri, sükûn ile"),
+ "u5n": ("فِعْلٌ مُضَارِعٌ مَنْصُوبٌ بِـ«أَنْ» وَعَلَامَةُ نَصْبِهِ حَذْفُ النُّونِ لِأَنَّهُ مِنَ الْأَفْعَالِ الْخَمْسَةِ، وَالْيَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ فَاعِلٌ",
+         "A present verb in nasb after أَنْ, by the dropped nūn (one of the five verbs); the ya («you», fem.) is its doer", "«En» ile mansûb muzâri, nasbı nûnun hazfiyle (ef'âl-i hamse); muhâtaba yâsı fâildir"),
+ "unhyA": ("فِعْلٌ مُضَارِعٌ مَجْزُومٌ بِلَامِ الْأَمْرِ وَعَلَامَةُ جَزْمِهِ السُّكُونُ", "A present verb in jazm after the lam of command, by the sukūn", "Emir lâmı ile meczûm muzâri, sükûn ile"),
+})
+NAQ["mt"] = ("فِعْلٌ مَاضٍ نَاقِصٌ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالتَّاءُ تَاءُ التَّأْنِيثِ", "An incomplete past verb, built on fatḥa; the ta marks the feminine", "Nâkıs mâzî, fetha üzere mebnî; tâ te'nîs tâsı")
+NAQ["p"] = NAQ["m"]
+DIPT_WHY["wasfnun"] = ("لِلْوَصْفِيَّةِ وَزِيَادَةِ الْأَلِفِ وَالنُّونِ", "an adjective ending in added -ān", "vasfiyyet ve ziyâde elif-nûn")

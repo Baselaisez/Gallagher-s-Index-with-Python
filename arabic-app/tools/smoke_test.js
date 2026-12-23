@@ -21714,8 +21714,8 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
   });
   // <<< v373-SRC
 
-  // >>> v376-STO — short stories from Ibn al-Jawzī's al-Adhkiyāʾ and proverb tales from the books of amthāl (research/stories376.json; CLAUDE.md «v376-STO»)
-  await check('v376-STO — new received stories, batch 1: six tales of al-Adhkiyāʾ and six proverb tales (al-Maydānī, Abū ʿUbayd, al-Bakrī), each ONE whole span in the book\'s own letters (every correction listed, made against a named witness), the owner\'s four spelling rules in every word (no dagger alif, the connecting alif bare, no sukūn on a long vowel or a sun lām, fatḥatān before its alif), every token with a three-language iʿrāb line, no shared key re-coined; each proverb in the index with the line on when it is said', async () => {
+  // >>> v376-STO — short stories from Ibn al-Jawzī's al-Adhkiyāʾ and Akhbār al-Ḥamqā and proverb tales from the books of amthāl (research/stories376.json; CLAUDE.md «v376-STO»)
+  await check('v376-STO — twenty-four new received stories: nine tales of al-Adhkiyāʾ, four of Akhbār al-Ḥamqā and eleven proverb tales (al-Maydānī, Abū ʿUbayd, al-Bakrī, al-ʿAskarī), each ONE whole span in the book\'s own letters (every correction listed, made against a named witness), the owner\'s four spelling rules in every word (no dagger alif, the connecting alif bare, no sukūn on a long vowel or a sun lām, fatḥatān before its alif), every token with a three-language iʿrāb line, no shared key re-coined; each proverb in the index with the line on when it is said', async () => {
     const fs = require('fs'), path = require('path'), J = JSON.stringify, ROOT = path.join(__dirname, '..');
     // [chapters, sentences, tokens, level, shelf] — the level is the measured index's (scratch level.py, the figures in CLAUDE.md «v376-STO»)
     const IDS = {
@@ -21731,6 +21731,19 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       'mathal-yadaka-awkata': [1, 6, 49, 3, 'amthal'],
       'mathal-ajall-min-al-harsh': [1, 6, 46, 4, 'amthal'],
       'mathal-atma-min-ashab': [1, 10, 81, 4, 'amthal'],
+      // batch 2
+      'adhkiya-al-sabi-wa-al-taam': [1, 5, 20, 3, 'akhbar'],
+      'adhkiya-al-asmai-wa-al-ghulam': [1, 6, 35, 4, 'akhbar'],
+      'adhkiya-al-dabu-wa-al-zabya': [1, 5, 29, 3, 'akhbar'],
+      'hamqa-al-sabi-ala-atiqihi': [1, 6, 47, 3, 'akhbar'],
+      'hamqa-al-ijl-wa-al-jubb': [1, 10, 65, 3, 'akhbar'],
+      'hamqa-al-shaykh-wa-al-nahw': [2, 12, 118, 4, 'akhbar'],
+      'hamqa-abu-yusuf-wa-al-samit': [1, 6, 41, 3, 'akhbar'],
+      'mathal-kull-al-sayd': [1, 5, 33, 4, 'amthal'],
+      'mathal-aba-al-haqin': [1, 4, 25, 4, 'amthal'],
+      'mathal-duna-dha': [1, 4, 37, 4, 'amthal'],
+      'mathal-gharthan': [1, 7, 50, 4, 'amthal'],
+      'mathal-sadaqani-sinn-bakrih': [1, 5, 34, 3, 'amthal'],
     };
     // the e-text's word → ours: the corrections (letters), each against the witness its note names
     const COR = { 'mathal-mawaid-urqub': [['أطلهت', 'أطلعت']], 'mathal-fi-baytihi-yuta-al-hakam': [['لنقسه', 'لنفسه']], 'mathal-atma-min-ashab': [['وكتنه', 'وكنيته'], ['فهوا', 'فهو']] };
@@ -21741,7 +21754,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
         out[id] = { shelf: sourceOf(st), n: [st.chapters.length, S.length, S.reduce((a, s) => a + s.tokens.length, 0)], level: st.level, words: S.flatMap(s => s.tokens.map(t => (t.s || t.surface).full)) }; }
       return { out, shelved: STORIES.map(s => s.id), add: ((typeof AMTHAL !== 'undefined' && AMTHAL) || {}).additions || [], recs: Object.fromEntries((AMTHAL.records || []).map(x => [x.n, x.mathal_ar])) };
     }, Object.keys(IDS));
-    for (const id of r.shelved) if (/^adhkiya-/.test(id) && !(id in IDS)) bad.push(id + ' is shelved but not pinned by this check');
+    for (const id of r.shelved) if (/^(?:adhkiya|hamqa)-/.test(id) && !(id in IDS)) bad.push(id + ' is shelved but not pinned by this check');
     const DIA = /[ً-ْٰ]/, fold = w => w.normalize('NFC').replace(/[ً-ْٰـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/[^ء-ي]/g, '');
     const span = id => fs.readFileSync(path.join(ROOT, 'research/sources', id + '-src.txt'), 'utf8').split('\n').filter(l => l.trim() && !l.startsWith('#') && !l.startsWith('---')).join(' ');
     const words = txt => txt.normalize('NFC').replace(/⦗[^⦘]*⦘|\([٠-٩0-9]+\)|\[[^\]]*\]/g, ' ').split(/\s+/).map(fold).filter(Boolean);

@@ -1,0 +1,476 @@
+{
+ "chapter": 1,
+ "sentences": [
+  {
+   "id": "s1",
+   "translation": {
+    "en": "A child sat with some people who were eating, and he cried.",
+    "tr": "Bir çocuk yemek yiyen bir toplulukla oturdu ve ağladı."
+   },
+   "tokens": [
+    {
+     "surface": {
+      "full": "قَعَدَ",
+      "smart": "قَعَدَ",
+      "bare": "قعد"
+     },
+     "lex": "qaada",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْفَاعِلُ بَعْدَهُ.",
+      "en": "A past verb built on fatḥa; its doer follows.",
+      "tr": "Fetha üzere mebnî mâzî; fâili sonra gelir."
+     }
+    },
+    {
+     "surface": {
+      "full": "صَبِيٌّ",
+      "smart": "صَبِيٌّ",
+      "bare": "صبي"
+     },
+     "lex": "sabi-boy",
+     "pos": "noun",
+     "grammar": [
+      "fail"
+     ],
+     "irab": {
+      "ar": "فَاعِلٌ مَرْفُوعٌ بِالضَّمَّةِ.",
+      "en": "The doer (fāʿil), in raf'.",
+      "tr": "Fâil, merfû."
+     }
+    },
+    {
+     "surface": {
+      "full": "مَعَ",
+      "smart": "مَعَ",
+      "bare": "مع"
+     },
+     "lex": "maa",
+     "pos": "noun",
+     "grammar": [
+      "maful-fih"
+     ],
+     "irab": {
+      "ar": "ظَرْفٌ مَنْصُوبٌ بِالْفَتْحَةِ، مُضَافٌ — مُتَعَلِّقٌ بِـ«قَعَدَ».",
+      "en": "An adverbial (ẓarf), in nasb, annexed — it hangs on «sat».",
+      "tr": "Zarf, mansûb, muzâf — «ka'ade»ye müteallik."
+     }
+    },
+    {
+     "surface": {
+      "full": "قَوْمٍ",
+      "smart": "قَوْمٍ",
+      "bare": "قوم"
+     },
+     "lex": "qawm",
+     "pos": "noun",
+     "grammar": [
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "The second term of the iḍāfa, in jarr.",
+      "tr": "Muzâfun ileyh, mecrûr."
+     }
+    },
+    {
+     "surface": {
+      "full": "يَأْكُلُونَ",
+      "smart": "يَأْكُلُونَ",
+      "bare": "يأكلون"
+     },
+     "lex": "akala",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs",
+      "mahmuz-verbs",
+      "afal-khamsa"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ ثُبُوتُ النُّونِ لِأَنَّهُ مِنَ الْأَفْعَالِ الْخَمْسَةِ، وَالْوَاوُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ فَاعِلٌ — وَالْجُمْلَةُ فِي مَحَلِّ جَرٍّ نَعْتٌ.",
+      "en": "A present verb in raf' by the nūn that stays (one of the five verbs); the waw is its doer, in the seat of raf'; the clause is an adjective in the seat of jarr.",
+      "tr": "Nûnun sübûtuyla merfû muzâri (ef'âl-i hamse); vâv fâildir, mahallen merfû; cümle na't olarak mahallen mecrûr."
+     },
+     "punctAfter": "،"
+    },
+    {
+     "surface": {
+      "full": "فَبَكَى",
+      "smart": "فَبَكَى",
+      "bare": "فبكى"
+     },
+     "lex": "baka",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs",
+      "naqis-verbs"
+     ],
+     "irab": {
+      "ar": "الْفَاءُ عَاطِفَةٌ، وَبَكَى فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ الْمُقَدَّرِ عَلَى الْأَلِفِ لِلتَّعَذُّرِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى الصَّبِيِّ.",
+      "en": "The fa conjoins; a past verb built on a fatḥa estimated on the alif; its doer is the hidden «he» (the child).",
+      "tr": "«bunun üzerine» + Elif üzerinde takdîrî fetha üzere mebnî mâzî; fâili gizli «hüve» (çocuk)."
+     },
+     "segments": [
+      {
+       "form": "فَ",
+       "lex": "fa",
+       "pos": "conj"
+      },
+      {
+       "form": "بَكَى",
+       "lex": "baka",
+       "pos": "verb"
+      }
+     ],
+     "punctAfter": "."
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "translation": {
+    "en": "They said: «What is it that makes you cry?»",
+    "tr": "Dediler ki: «Neyin var, niye ağlıyorsun?»"
+   },
+   "tokens": [
+    {
+     "surface": {
+      "full": "قَالُوا",
+      "smart": "قَالُوا",
+      "bare": "قالوا"
+     },
+     "lex": "qala",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs",
+      "hollow-verbs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الضَّمِّ لِاتِّصَالِهِ بِوَاوِ الْجَمَاعَةِ، وَالْوَاوُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ فَاعِلٌ، يَعُودُ عَلَى الْقَوْمِ — وَالْجُمْلَةُ بَعْدَهُ فِي مَحَلِّ نَصْبٍ مَقُولُ الْقَوْلِ.",
+      "en": "A past verb built on ḍamma because the waw of the group is attached; the waw is its doer, in the seat of raf' (the people eating); what follows is what is said, in the seat of nasb.",
+      "tr": "Cemaat vâvı bitiştiği için damme üzere mebnî mâzî; vâv fâildir, mahallen merfû (yemek yiyenler); sonrası mekūlü'l-kavl, mahallen mansûb."
+     },
+     "punctAfter": ":"
+    },
+    {
+     "surface": {
+      "full": "مَالَكَ",
+      "smart": "مَالَكَ",
+      "bare": "مالك"
+     },
+     "lex": "ma-istifham",
+     "pos": "pron",
+     "grammar": [
+      "al-istifham",
+      "mubtada-khabar",
+      "huruf-jarr",
+      "al-bariz-al-muttasil"
+     ],
+     "irab": {
+      "ar": "مَا اسْمُ اسْتِفْهَامٍ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ، وَاللَّامُ حَرْفُ جَرٍّ، وَالْكَافُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ جَرٍّ — وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِمَحْذُوفٍ خَبَرٍ. وَكُتِبَتَا مَوْصُولَتَيْنِ كَمَا فِي النَّصِّ، وَالْأَكْثَرُ: مَا لَكَ.",
+      "en": "«what is with you?» — مَا is the question noun, the mubtadaʾ in the seat of raf'; the lam is a jarr letter with «you»; the phrase hangs on an omitted predicate. The text joins the two in writing; they are commonly written apart: مَا لَكَ.",
+      "tr": "«neyin var?» — «mâ» soru ismi, mübtedâ olarak mahallen merfû; lâm cer harfi, «sen» mahallen mecrûr; câr-mecrûr mahzûf habere müteallik. Metin ikisini bitişik yazar; yaygını ayrı yazmaktır: مَا لَكَ."
+     },
+     "segments": [
+      {
+       "form": "مَا",
+       "lex": "ma-istifham",
+       "pos": "pron"
+      },
+      {
+       "form": "لَ",
+       "lex": "li",
+       "pos": "prep"
+      },
+      {
+       "form": "كَ",
+       "lex": "pron-2ms",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "تَبْكِي",
+      "smart": "تَبْكِي",
+      "bare": "تبكي"
+     },
+     "lex": "baka",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs",
+      "naqis-verbs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ لِتَجَرُّدِهِ مِنَ النَّاصِبِ وَالْجَازِمِ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الْمُقَدَّرَةُ عَلَى الْيَاءِ لِلثِّقَلِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: أَنْتَ، يَعُودُ عَلَى الصَّبِيِّ — وَالْجُمْلَةُ فِي مَحَلِّ نَصْبٍ حَالٌ.",
+      "en": "A present verb in raf', the ḍamma estimated on the ya; its doer is the hidden «you» (the child); the clause is a hal, in the seat of nasb.",
+      "tr": "Merfû muzâri; damme yâ üzerinde takdîrî; fâili gizli «ente» (çocuk); cümle hâl olarak mahallen mansûb."
+     },
+     "punctAfter": "؟"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "translation": {
+    "en": "He said: «The food is hot.»",
+    "tr": "Çocuk: «Yemek sıcak» dedi."
+   },
+   "tokens": [
+    {
+     "surface": {
+      "full": "قَالَ",
+      "smart": "قَالَ",
+      "bare": "قال"
+     },
+     "lex": "qala",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs",
+      "hollow-verbs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى الصَّبِيِّ — وَالْجُمْلَةُ بَعْدَهُ فِي مَحَلِّ نَصْبٍ مَقُولُ الْقَوْلِ.",
+      "en": "A past verb built on fatḥa; its doer is the hidden «he» (the child); what follows is what is said, in the seat of nasb.",
+      "tr": "Fetha üzere mebnî mâzî; fâili gizli «hüve» (çocuk); sonrası mekūlü'l-kavl, mahallen mansûb."
+     },
+     "punctAfter": ":"
+    },
+    {
+     "surface": {
+      "full": "الطَّعَامُ",
+      "smart": "الطَّعَامُ",
+      "bare": "الطعام"
+     },
+     "lex": "taam",
+     "pos": "noun",
+     "grammar": [
+      "mubtada-khabar"
+     ],
+     "irab": {
+      "ar": "مُبْتَدَأٌ مَرْفُوعٌ بِالضَّمَّةِ.",
+      "en": "The mubtadaʾ, in raf'.",
+      "tr": "Mübtedâ, merfû."
+     }
+    },
+    {
+     "surface": {
+      "full": "حَارٌّ",
+      "smart": "حَارٌّ",
+      "bare": "حار"
+     },
+     "lex": "harr-hot",
+     "pos": "noun",
+     "grammar": [
+      "mubtada-khabar"
+     ],
+     "irab": {
+      "ar": "خَبَرٌ مَرْفُوعٌ بِالضَّمَّةِ — وَالْجُمْلَةُ فِي مَحَلِّ نَصْبٍ مَقُولُ الْقَوْلِ.",
+      "en": "The khabar, in raf'; the sentence is what is said, in the seat of nasb.",
+      "tr": "Haber, merfû; cümle mekūlü'l-kavl olarak mahallen mansûb."
+     },
+     "punctAfter": "."
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "translation": {
+    "en": "They said: «Then leave it until it cools.»",
+    "tr": "Dediler ki: «Öyleyse bırak, soğusun.»"
+   },
+   "tokens": [
+    {
+     "surface": {
+      "full": "قَالُوا",
+      "smart": "قَالُوا",
+      "bare": "قالوا"
+     },
+     "lex": "qala",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs",
+      "hollow-verbs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الضَّمِّ لِاتِّصَالِهِ بِوَاوِ الْجَمَاعَةِ، وَالْوَاوُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ فَاعِلٌ، يَعُودُ عَلَى الْقَوْمِ — وَالْجُمْلَةُ بَعْدَهُ فِي مَحَلِّ نَصْبٍ مَقُولُ الْقَوْلِ.",
+      "en": "A past verb built on ḍamma because the waw of the group is attached; the waw is its doer, in the seat of raf' (the people eating); what follows is what is said, in the seat of nasb.",
+      "tr": "Cemaat vâvı bitiştiği için damme üzere mebnî mâzî; vâv fâildir, mahallen merfû (yemek yiyenler); sonrası mekūlü'l-kavl, mahallen mansûb."
+     },
+     "punctAfter": ":"
+    },
+    {
+     "surface": {
+      "full": "فَدَعْهُ",
+      "smart": "فَدَعْهُ",
+      "bare": "فدعه"
+     },
+     "lex": "wadaa-let",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs",
+      "mithal-verbs",
+      "imperative-amr",
+      "al-bariz-al-muttasil"
+     ],
+     "irab": {
+      "ar": "الْفَاءُ الْفَصِيحَةُ، وَدَعْ فِعْلُ أَمْرٍ مَبْنِيٌّ عَلَى السُّكُونِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ وُجُوبًا تَقْدِيرُهُ: أَنْتَ، وَالْهَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ، يَعُودُ عَلَى الطَّعَامِ — وَالْجُمْلَةُ فِي مَحَلِّ نَصْبٍ مَقُولُ الْقَوْلِ.",
+      "en": "The fa that shows a condition left unsaid; an imperative built on sukūn; its doer is the hidden «you», necessarily; the attached pronoun is in the seat of nasb, the object (the food); the clause is what is said, in the seat of nasb.",
+      "tr": "Fâ-i fasîha (söylenmemiş şartı gösterir); Sükûn üzere mebnî emir; fâili vücûben gizli «ente»; bitişik zamir mahallen mansûb mef'ûlün bih (yemek); cümle mekūlü'l-kavl olarak mahallen mansûb."
+     },
+     "segments": [
+      {
+       "form": "فَ",
+       "lex": "fa",
+       "pos": "conj"
+      },
+      {
+       "form": "دَعْ",
+       "lex": "wadaa-let",
+       "pos": "verb"
+      },
+      {
+       "form": "هُ",
+       "lex": "pron-3ms",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "حَتَّى",
+      "smart": "حَتَّى",
+      "bare": "حتى"
+     },
+     "lex": "hatta",
+     "pos": "part",
+     "grammar": [
+      "ila-hatta-fi-wal-ba-fil-kafiya"
+     ],
+     "irab": {
+      "ar": "حَرْفُ غَايَةٍ وَجَرٍّ مَبْنِيٌّ عَلَى السُّكُونِ، وَالْمَصْدَرُ الْمُؤَوَّلُ مِنْ «أَنْ» الْمُضْمَرَةِ وَالْفِعْلِ بَعْدَهَا فِي مَحَلِّ جَرٍّ بِهَا.",
+      "en": "حَتَّى «until», a jarr letter of the limit; the maṣdar made by the hidden أَنْ and the verb after it is in the seat of jarr.",
+      "tr": "«Hattâ» gâye ve cer harfi; gizli «en» ile sonrasındaki fiilden oluşan masdar mahallen mecrûrdur."
+     }
+    },
+    {
+     "surface": {
+      "full": "يَبْرُدَ",
+      "smart": "يَبْرُدَ",
+      "bare": "يبرد"
+     },
+     "lex": "barada-hr",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مُضَارِعٌ مَنْصُوبٌ بِـ«أَنْ» مُضْمَرَةً بَعْدَ «حَتَّى» وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى الطَّعَامِ.",
+      "en": "A present verb in nasb by a hidden أَنْ after حَتَّى, by the fatḥa; its doer is the hidden «he» (the food).",
+      "tr": "«Hattâ»dan sonra gizli «en» ile mansûb muzâri, fetha ile; fâili gizli «hüve» (yemek)."
+     },
+     "punctAfter": "."
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "translation": {
+    "en": "He said: «But you will not leave it!»",
+    "tr": "Çocuk dedi ki: «Siz bırakmıyorsunuz ki!»"
+   },
+   "tokens": [
+    {
+     "surface": {
+      "full": "قَالَ",
+      "smart": "قَالَ",
+      "bare": "قال"
+     },
+     "lex": "qala",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs",
+      "hollow-verbs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى الصَّبِيِّ — وَالْجُمْلَةُ بَعْدَهُ فِي مَحَلِّ نَصْبٍ مَقُولُ الْقَوْلِ.",
+      "en": "A past verb built on fatḥa; its doer is the hidden «he» (the child); what follows is what is said, in the seat of nasb.",
+      "tr": "Fetha üzere mebnî mâzî; fâili gizli «hüve» (çocuk); sonrası mekūlü'l-kavl, mahallen mansûb."
+     },
+     "punctAfter": ":"
+    },
+    {
+     "surface": {
+      "full": "أَنْتُمْ",
+      "smart": "أَنْتُمْ",
+      "bare": "أنتم"
+     },
+     "lex": "antum",
+     "pos": "pron",
+     "grammar": [
+      "mubtada-khabar",
+      "al-mabni-wal-mudmar"
+     ],
+     "irab": {
+      "ar": "ضَمِيرٌ مُنْفَصِلٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ، يَعُودُ عَلَى الْقَوْمِ.",
+      "en": "A detached pronoun, built, in the seat of raf' as the mubtadaʾ (the people eating).",
+      "tr": "Munfasıl zamir, mebnî, mübtedâ olarak mahallen merfû (yemek yiyenler)."
+     }
+    },
+    {
+     "surface": {
+      "full": "لَا",
+      "smart": "لَا",
+      "bare": "لا"
+     },
+     "lex": "la-nafiya",
+     "pos": "part",
+     "grammar": [
+      "la-nafiya"
+     ],
+     "irab": {
+      "ar": "حَرْفُ نَفْيٍ مَبْنِيٌّ عَلَى السُّكُونِ لَا عَمَلَ لَهُ.",
+      "en": "لَا negates the verb; it governs nothing.",
+      "tr": "«Lâ» nefy harfi, amel etmez."
+     }
+    },
+    {
+     "surface": {
+      "full": "تَدَعُونَهُ",
+      "smart": "تَدَعُونَهُ",
+      "bare": "تدعونه"
+     },
+     "lex": "wadaa-let",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs",
+      "mithal-verbs",
+      "afal-khamsa",
+      "al-bariz-al-muttasil"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ ثُبُوتُ النُّونِ لِأَنَّهُ مِنَ الْأَفْعَالِ الْخَمْسَةِ، وَالْوَاوُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ فَاعِلٌ، وَالْهَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ، يَعُودُ عَلَى الطَّعَامِ — وَالْجُمْلَةُ فِي مَحَلِّ رَفْعٍ خَبَرُ الْمُبْتَدَأِ.",
+      "en": "A present verb in raf' by the nūn that stays (one of the five verbs); the waw is its doer, in the seat of raf'; the attached pronoun is in the seat of nasb, the object (the food); the clause is the predicate of the mubtada, in the seat of raf'.",
+      "tr": "Nûnun sübûtuyla merfû muzâri (ef'âl-i hamse); vâv fâildir, mahallen merfû; bitişik zamir mahallen mansûb mef'ûlün bih (yemek); cümle mübtedânın haberi, mahallen merfû."
+     },
+     "segments": [
+      {
+       "form": "تَدَعُونَ",
+       "lex": "wadaa-let",
+       "pos": "verb"
+      },
+      {
+       "form": "هُ",
+       "lex": "pron-3ms",
+       "pos": "pron"
+      }
+     ],
+     "punctAfter": "."
+    }
+   ]
+  }
+ ]
+}

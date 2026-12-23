@@ -44,6 +44,25 @@ Looked up but not read yet (cards only): al-Tanūkhī (384), الفرج بعد �
 
 Each span, with its page, stands in `research/sources/<slug>-src.txt`.
 
+## 1b. Shelved — batch 2 (level measured)
+
+| slug | book | page | words | level | why |
+|---|---|---|---|---|---|
+| `adhkiya-al-sabi-wa-al-taam` | الأذكياء | p. 199 (pr. 203) | 20 | 3 | «and you will not leave it» |
+| `adhkiya-al-asmai-wa-al-ghulam` | الأذكياء | p. 199 (pr. 203) | 35 | 4 | a hundred thousand dirhams, and a fool? |
+| `adhkiya-al-dabu-wa-al-zabya` | الأذكياء | p. 239 (pr. 243) | 29 | 3 | «your donkey» becomes «my donkey» |
+| `hamqa-al-sabi-ala-atiqihi` | أخبار الحمقى | p. 167 (pr. 179) | 47 | 3 | «have you seen a boy in a red shirt?» |
+| `hamqa-al-ijl-wa-al-jubb` | أخبار الحمقى | p. 140 (pr. 152) | 65 | 3 | a village teacher's remedy |
+| `hamqa-al-shaykh-wa-al-nahw` | أخبار الحمقى | p. 177 (pr. 189) | 118 | 4 | he set his sentence right while the cloak burned |
+| `hamqa-abu-yusuf-wa-al-samit` | أخبار الحمقى | p. 146 (pr. 158) | 41 | 3 | «you were right to be silent» |
+| `mathal-kull-al-sayd` | جمهرة الأمثال | p. 747–748, no. 1450 | 33 | 4 | one catch worth all the others |
+| `mathal-aba-al-haqin` | جمهرة الأمثال | p. 26, no. 12 | 25 | 4 | the milk behind the excuse |
+| `mathal-duna-dha` | جمهرة الأمثال | p. 448, no. 787 | 37 | 4 | the seller who praised too much |
+| `mathal-gharthan` | جمهرة الأمثال | p. 667, no. 1291 | 50 | 4 | feed the man first |
+| `mathal-sadaqani-sinn-bakrih` | جمهرة الأمثال | p. 573, no. 1076 | 34 | 3 | the camel's tooth told the truth |
+
+al-ʿAskarī's «جمهرة الأمثال» (Shamela 6897, Dār al-Fikr, Beirut, 2 vols) was added to the books for this batch: its tales are short and plain.
+
 ## 2. Candidates — al-Adhkiyāʾ (6938)
 
 | # | tale | p. (pr. = +4) | words | level | why worth reading | concern |
@@ -144,7 +163,7 @@ compiler, Muḥammad Yūsuf al-Kāndhlawī, died in 1384/1965 — less than seve
 the order are his. Two ways out for the owner: his decision (four are already on the shelf since v373), or each report taken from its own old book
 (Ibn Saʿd, Abū Nuʿaym, al-Ṭabarānī) instead.
 
-## 7. What batch 2 would be
+## 7. What is left for a next batch
 
-Proverbs: 27, 29, 30, 31, 35, 39. Short tales: 1 + 8 + 9 (each a one-minute story; too short alone for a chapter — to be decided whether they stand
-as single small packages), 2, 5, 13, 49, 60, 62.
+Proverbs: 27, 29, 30, 31, 35, 39. Short tales: 2, 5, 13, 49, 62, 64. The three one-minute tales of al-Adhkiyāʾ and four of Akhbār al-Ḥamqā
+stand on the shelf as single small packages since batch 2 (§ 1b).

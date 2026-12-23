@@ -630,3 +630,8 @@ mark «⦗n⦘» kept, no editor's note or heading), saved before the package wa
   `mathal-yadaka-awkata-src.txt`; from al-Bakrī (d. 487), «فصل المقال» (1025): `mathal-ajall-min-al-harsh-src.txt`.
 - the witnesses of the four corrections: `mathal-mawaid-urqub-witness.txt`, `mathal-fi-baytihi-yuta-al-hakam-witness.txt`,
   `mathal-atma-min-ashab-witness.txt` (al-Mufaḍḍal ibn Salama's «الفاخر», 9236, and the books their headers name).
+- batch 2 (2026-12-23), twelve more spans in the same form: from «الأذكياء» (6938) `adhkiya-al-sabi-wa-al-taam-src.txt`, `adhkiya-al-asmai-wa-al-ghulam-src.txt`,
+  `adhkiya-al-dabu-wa-al-zabya-src.txt`; from Ibn al-Jawzī's «أخبار الحمقى والمغفلين» (11068, Dār al-Fikr al-Lubnānī 1410/1990; the page headings are the
+  editor's and are not taken) `hamqa-al-sabi-ala-atiqihi-src.txt`, `hamqa-al-ijl-wa-al-jubb-src.txt`, `hamqa-al-shaykh-wa-al-nahw-src.txt`,
+  `hamqa-abu-yusuf-wa-al-samit-src.txt`; from Abū Hilāl al-ʿAskarī (d. c. 395), «جمهرة الأمثال» (6897; Shamela gives the volume, not the printed page)
+  `mathal-kull-al-sayd-src.txt`, `mathal-aba-al-haqin-src.txt`, `mathal-duna-dha-src.txt`, `mathal-gharthan-src.txt`, `mathal-sadaqani-sinn-bakrih-src.txt`.
