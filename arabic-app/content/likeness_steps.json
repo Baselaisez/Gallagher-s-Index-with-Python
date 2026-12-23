@@ -1,6 +1,6 @@
 {
  "v": 1,
- "note": "v379-BAL: «Benzetme / Likeness», the first ladder of the balāgha course, for a reader of level 2 on. Every sentence of a question is the words of a story of this library; tools/likeness_steps.py --check reads each against its story. The names and the rule behind each step: tool = the kāf, مثل, كأن (Talkhīṣ in al-Dasūqī 3:145); the shared point = وجه الشبه, spoken or left out (al-Subkī 2:102–105); the four parts (al-Sakkākī p. 355). «What is the plain sentence and what is lost» is ours, so are the notes and the translations. The Qur'an stands only at a step's end, unasked.",
+ "note": "v379-BAL: «Benzetme / Likeness», the first ladder of the balāgha course, for a reader of level 2 on. Every sentence of a question is the words of a story of this library; tools/likeness_steps.py --check reads each against its story. The names and the rule behind each step: tool = the kāf, مثل, كأن (Talkhīṣ in al-Dasūqī 3:145); the shared point = وجه الشبه, spoken or left out (mujmal: al-Subkī 2:101, al-Dasūqī 3:191; mufaṣṣal: al-Subkī 2:104, al-Dasūqī 3:198–199); the four parts (al-Sakkākī p. 355). «What is the plain sentence and what is lost» is ours, so are the notes and the translations. The Qur'an stands only at a step's end, unasked.",
  "review": "pending-scholarly-review",
  "sentences": {
   "safina": {
@@ -26,7 +26,7 @@
    ],
    "pic": [
     "cargoship",
-    "roundcity"
+    "citydry"
    ],
    "en": "The ship is like a city.",
    "tr": "Gemi şehir gibidir."
@@ -49,11 +49,11 @@
     }
    ],
    "no": {
-    "en": "It says what is in the ship. Nothing is set beside something else.",
-    "tr": "Gemide ne olduğunu söylüyor. Bir şey başka bir şeyin yanına konmuyor."
+    "en": "كَثِيرَةٌ means «many»; its كَ is a letter of the word itself. The sentence likens the ship to nothing.",
+    "tr": "كَثِيرَةٌ «çok» demek; كَ onun kendi harfi. Cümle gemiyi hiçbir şeye benzetmiyor."
    },
-   "en": "In it are many houses.",
-   "tr": "İçinde çok ev var."
+   "en": "In it are many houses (cabins).",
+   "tr": "İçinde çok ev (oda) var."
   },
   "thalj": {
    "st": "rihla-07-al-jalid",
@@ -87,7 +87,11 @@
    "to": 8,
    "p": [
     {
-     "t": "فَهُوَ",
+     "t": "فَ",
+     "j": 1
+    },
+    {
+     "t": "هُوَ",
      "r": "thing"
     },
     {
@@ -100,8 +104,8 @@
      "r": "image"
     }
    ],
-   "en": "so he is like the duck",
-   "tr": "şimdi o, ördek gibidir"
+   "en": "(The lion heard a lie,) so he is like the duck.",
+   "tr": "(Aslan bir yalan duydu;) bu yüzden o, ördek gibidir."
   },
   "qurud": {
    "st": "kalila-09-al-qurud-wa-al-nur",
@@ -124,8 +128,8 @@
      "r": "image"
     }
    ],
-   "en": "You are like the monkeys.",
-   "tr": "Sen maymunlar gibisin."
+   "en": "(Kalīla to Dimna:) You are like the monkeys.",
+   "tr": "(Kelîle, Dimne'ye:) Sen maymunlar gibisin."
   },
   "kalila": {
    "st": "kalila-01-al-sawt",
@@ -201,8 +205,8 @@
      "r": "image"
     }
    ],
-   "en": "She lay on the water like the dead.",
-   "tr": "Suyun üzerinde ölü gibi yattı."
+   "en": "(The fish) lay on the water like the dead.",
+   "tr": "(Balık) suyun üzerinde ölü gibi yattı."
   },
   "jabal": {
    "st": "dhu-al-qarnayn-wa-al-sadd",
@@ -223,8 +227,8 @@
      "r": "image"
     }
    ],
-   "en": "They became like a mountain.",
-   "tr": "Bir dağ gibi oldu."
+   "en": "(The pieces of iron) became like a mountain.",
+   "tr": "(Demir parçaları) bir dağ gibi oldu."
   },
   "sama": {
    "st": "qisas-al-nabiyyin-2",
@@ -246,8 +250,8 @@
      "r": "image"
     }
    ],
-   "en": "It was as if the sky were a sieve.",
-   "tr": "Sanki gök bir elekti."
+   "en": "It was as if the sky were a sieve (that holds no water).",
+   "tr": "Sanki gök (su tutmayan) bir elekti."
   },
   "ras": {
    "st": "rihla-10-khayl-al-bahr",
@@ -270,8 +274,8 @@
      "r": "image"
     }
    ],
-   "en": "Their head is like the head of a horse.",
-   "tr": "Başları at başı gibidir."
+   "en": "(Of hippopotamuses:) Their head is like the head of a horse.",
+   "tr": "(Su aygırlarının) başı at başı gibidir."
   },
   "rijl": {
    "st": "rihla-10-khayl-al-bahr",
@@ -281,7 +285,11 @@
    "to": 5,
    "p": [
     {
-     "t": "وَرِجْلُهَا",
+     "t": "وَ",
+     "j": 1
+    },
+    {
+     "t": "رِجْلُهَا",
      "r": "thing"
     },
     {
@@ -295,7 +303,7 @@
     }
    ],
    "en": "and their leg is like the leg of an elephant",
-   "tr": "bacakları da fil bacağı gibidir"
+   "tr": "(su aygırlarının) bacağı da fil bacağı gibidir"
   },
   "zill": {
    "st": "qisas-al-nabiyyin-2",
@@ -324,9 +332,15 @@
    "st": "qisas-al-nabiyyin-2",
    "ch": 18,
    "sen": "s6",
-   "from": 2,
+   "from": 0,
    "to": 4,
    "p": [
+    {
+     "t": "وَإِذَا"
+    },
+    {
+     "t": "غَضِبُوا"
+    },
     {
      "t": "كَانُوا"
     },
@@ -340,8 +354,8 @@
      "r": "image"
     }
    ],
-   "en": "They were like a raging elephant.",
-   "tr": "Kudurmuş bir fil gibiydiler."
+   "en": "When (the people of ʿĀd) grew angry, they were like a raging elephant.",
+   "tr": "(Âd kavmi) öfkelenince azgın bir fil gibiydi."
   },
   "thamud": {
    "st": "qisas-al-nabiyyin-2",
@@ -367,12 +381,135 @@
      "r": "image"
     },
     {
-     "t": "فِي الْعِمَارَةِ وَالزِّرَاعَةِ",
+     "t": "فِي"
+    },
+    {
+     "t": "الْعِمَارَةِ وَالزِّرَاعَةِ",
      "r": "point"
     }
    ],
-   "en": "Thamūd was like ʿĀd in building and farming.",
-   "tr": "Semûd, yapıda ve ziraatte Âd gibiydi."
+   "en": "Thamūd was like ʿĀd in building and farming …",
+   "tr": "Semûd, bina yapmada ve çiftçilikte Âd gibiydi …"
+  },
+  "hujja": {
+   "st": "bayan-amthilat-al-tashbih",
+   "ch": 1,
+   "sen": "s2",
+   "from": 0,
+   "to": 4,
+   "p": [
+    {
+     "t": "هَذِهِ"
+    },
+    {
+     "t": "حُجَّةٌ",
+     "r": "thing"
+    },
+    {
+     "t": "كَ",
+     "r": "tool",
+     "j": 1
+    },
+    {
+     "t": "الشَّمْسِ",
+     "r": "image"
+    },
+    {
+     "t": "فِي"
+    },
+    {
+     "t": "الظُّهُورِ",
+     "r": "point"
+    }
+   ],
+   "en": "This is a proof like the sun in clearness.",
+   "tr": "Bu, açıklıkta güneş gibi bir delildir."
+  },
+  "khabar": {
+   "st": "bayan-amthilat-al-tashbih",
+   "ch": 1,
+   "sen": "s5",
+   "from": 0,
+   "to": 4,
+   "p": [
+    {
+     "t": "وَ",
+     "j": 1
+    },
+    {
+     "t": "هَذَا الْخَبَرُ",
+     "r": "thing"
+    },
+    {
+     "t": "كَ",
+     "r": "tool",
+     "j": 1
+    },
+    {
+     "t": "الشَّمْسِ",
+     "r": "image"
+    },
+    {
+     "t": "فِي"
+    },
+    {
+     "t": "الشُّهْرَةِ",
+     "r": "point"
+    }
+   ],
+   "en": "and this news is like the sun in being known to all",
+   "tr": "bu haber de herkesçe bilinmekte güneş gibidir"
+  },
+  "asad": {
+   "st": "kalila-01-al-sawt",
+   "ch": 1,
+   "sen": "s1",
+   "from": 0,
+   "to": 3,
+   "p": [
+    {
+     "t": "فِي"
+    },
+    {
+     "t": "الْغَابَةِ"
+    },
+    {
+     "t": "أَسَدٌ"
+    },
+    {
+     "t": "كَبِيرٌ"
+    }
+   ],
+   "no": {
+    "en": "كَبِيرٌ means «big»; its كَ is a letter of the word itself. The sentence only says who is in the forest.",
+    "tr": "كَبِيرٌ «büyük» demek; كَ onun kendi harfi. Cümle yalnız ormanda kimin olduğunu söylüyor."
+   },
+   "en": "In the forest is a big lion.",
+   "tr": "Ormanda büyük bir aslan var."
+  },
+  "kasar": {
+   "st": "rihla-07-al-jalid",
+   "ch": 1,
+   "sen": "s8",
+   "from": 2,
+   "to": 4,
+   "p": [
+    {
+     "t": "فَكَسَرَ"
+    },
+    {
+     "t": "النَّاسُ"
+    },
+    {
+     "t": "الْجَلِيدَ"
+    }
+   ],
+   "no": {
+    "en": "كَسَرَ means «broke»; its كَ is a letter of the verb. The sentence tells what people did; it likens nothing.",
+    "tr": "كَسَرَ «kırdı» demek; كَ fiilin kendi harfi. Cümle yapılan işi anlatıyor, benzetmiyor."
+   },
+   "en": "So the people broke the ice.",
+   "tr": "İnsanlar buzu kırdı."
   }
  },
  "steps": [
@@ -392,8 +529,8 @@
      "s": "safina",
      "pics": 1,
      "note": {
-      "en": "كَ at the front of a word says «like». The ship is no city; the sentence sets the two side by side.",
-      "tr": "Kelimenin başındaki كَ «gibi» demektir. Gemi şehir değildir; cümle ikisini yan yana koyar."
+      "en": "كَ joined to the front of a noun mostly says «like». The ship is no city; the sentence sets the two side by side.",
+      "tr": "Bir ismin başına eklenen كَ çoğu zaman «gibi» demektir. Gemi şehir değildir; cümle ikisini yan yana koyar."
      }
     },
     {
@@ -404,6 +541,15 @@
       "thing"
      ],
      "ph": "half"
+    },
+    {
+     "k": "see",
+     "s": "kalila",
+     "old": 1,
+     "note": {
+      "en": "Here كَ is a letter of the name itself: كَلِيلَةُ, Kalīla, a male jackal. The sentence likens him to nothing.",
+      "tr": "Burada كَ, كَلِيلَةُ isminin kendi harfidir. Kelîle bir erkek çakalın adıdır; cümle onu hiçbir şeye benzetmiyor."
+     }
     },
     {
      "k": "pick",
@@ -423,15 +569,6 @@
      ]
     },
     {
-     "k": "see",
-     "s": "kalila",
-     "old": 1,
-     "note": {
-      "en": "Here كَ is only the first letter of a name, كَلِيلَةُ. Take it away and no word is left: nothing is likened.",
-      "tr": "Burada كَ yalnız bir ismin ilk harfidir: كَلِيلَةُ. Onu ayırırsan geride kelime kalmaz; benzetme yok."
-     }
-    },
-    {
      "k": "pick",
      "s": "batta",
      "x": [
@@ -443,8 +580,8 @@
      "k": "see",
      "s": "hadid",
      "note": {
-      "en": "They blow on the fire. What does the iron look like now?",
-      "tr": "Ateşe üflüyorlar. Demir şimdi neye benziyor?"
+      "en": "Dhū l-Qarnayn's men blow on the fire. صَارَ is «became». The iron did not become fire; it became like fire.",
+      "tr": "Zülkarneyn'in adamları ateşe üflüyor. صَارَ «oldu» demektir. Demir ateş olmadı; ateş gibi oldu."
      }
     },
     {
@@ -452,13 +589,17 @@
      "s": "hadid",
      "o": [
       {
-       "en": "The iron became very hot and red.",
-       "tr": "Demir çok ısındı ve kızardı.",
-       "ok": 1
+       "en": "The iron became red-hot.",
+       "tr": "Demir ısındı ve kızardı.",
+       "ok": 1,
+       "why": {
+        "en": "Red-hot iron glows and burns like fire, but it is still iron.",
+        "tr": "Kızgın demir ateş gibi parlar ve yakar; ama yine demirdir."
+       }
       },
       {
-       "en": "The iron turned into a flame.",
-       "tr": "Demir alev oldu.",
+       "en": "The iron burned and turned into a flame.",
+       "tr": "Demir yandı ve aleve dönüştü.",
        "why": {
         "en": "The iron is still iron: كَ says «like», not «is».",
         "tr": "Demir hâlâ demirdir: كَ «gibi» der, «odur» demez."
@@ -471,17 +612,21 @@
      "k": "lost",
      "s": "hadid",
      "plain": {
-      "en": "The iron became very hot and red.",
-      "tr": "Demir çok ısındı ve kızardı."
+      "en": "The iron became red-hot.",
+      "tr": "Demir ısındı ve kızardı."
      },
      "o": [
       {
-       "en": "The picture: with «fire» you see the glow and feel the heat at once.",
-       "tr": "Resim: «ateş» deyince parıltıyı görür, sıcaklığı da hissedersin.",
-       "ok": 1
+       "en": "The fire before your eyes: its glow and heat.",
+       "tr": "Göz önüne gelen ateşin parıltısı, sıcaklığı.",
+       "ok": 1,
+       "why": {
+        "en": "With «fire» you see the glow and feel the heat. The plain sentence only informs.",
+        "tr": "«Ateş» deyince parıltıyı görür, sıcaklığı hissedersin. Öteki cümle yalnız bilgi verir."
+       }
       },
       {
-       "en": "Nothing: both say the same in the same way.",
+       "en": "Nothing: both say the same thing in the same way.",
        "tr": "Hiçbir şey: ikisi de aynı şeyi aynı şekilde söyler.",
        "why": {
         "en": "The fact is the same, but one of them tells and the other shows.",
@@ -493,7 +638,7 @@
        "tr": "Neyin ısındığını artık bilmeyiz.",
        "why": {
         "en": "The plain sentence still says it: the iron.",
-        "tr": "Düz cümle bunu yine söylüyor: demir."
+        "tr": "Benzetmesiz cümle bunu yine söylüyor: demir."
        }
       }
      ]
@@ -503,24 +648,28 @@
      "s": "mayyita",
      "o": [
       {
-       "en": "She lay on the water and did not move.",
+       "en": "It lay on the water and did not move at all.",
        "tr": "Suyun üzerinde hiç kımıldamadan yattı.",
-       "ok": 1
-      },
-      {
-       "en": "She died on the water.",
-       "tr": "Suyun üzerinde öldü.",
+       "ok": 1,
        "why": {
-        "en": "She only looked dead: كَ says «like». That is how she tricks the fisherman.",
-        "tr": "Yalnız ölü gibi göründü: كَ «gibi» demektir. Balıkçıyı böyle aldatır."
+        "en": "The dead do not move. The fish lay like that, and so it got away.",
+        "tr": "Ölü kımıldamaz. Balık da öyle durdu ve böylece kurtuldu."
        }
       },
       {
-       "en": "She was tired and slept.",
+       "en": "It died on the water.",
+       "tr": "Suyun üzerinde öldü.",
+       "why": {
+        "en": "It only looked dead: كَ says «like». That is how it tricks the two fishermen.",
+        "tr": "Yalnız ölü gibi göründü: كَ «gibi» demektir. İki balıkçıyı böyle aldatır."
+       }
+      },
+      {
+       "en": "It was tired and slept.",
        "tr": "Yoruldu ve uyudu.",
        "why": {
-        "en": "Tiredness is not in the sentence. Look at the picture it brings: الْمَيِّتَةِ, a dead one.",
-        "tr": "Cümlede yorgunluk yok. Getirdiği resme bak: الْمَيِّتَةِ, ölü."
+        "en": "نَامَتْ can mean «slept»; here it is «lay down». كَالْمَيِّتَةِ says how: like a dead one.",
+        "tr": "نَامَتْ «uyudu» da demektir; burada «yattı». Nasıl yattığını كَالْمَيِّتَةِ söylüyor: ölü gibi."
        }
       }
      ]
@@ -538,7 +687,7 @@
    "end": {
     "s": "safina",
     "say": {
-     "en": "Next the story tells why: a thousand men live in that ship.",
+     "en": "Next the story tells why: there are a thousand men in that ship.",
      "tr": "Hikâye hemen sebebini de söyler: o gemide bin adam vardır."
     },
     "quran": {
@@ -586,8 +735,8 @@
      "k": "see",
      "s": "jabal",
      "note": {
-      "en": "مِثْل is a word of its own. It does the same work as كَ.",
-      "tr": "مِثْل ayrı bir kelimedir. كَ ile aynı işi görür."
+      "en": "مِثْلَ is a word of its own and does the work of كَ. What is described is inside the verb here: صَارَتْ, «they became», the pieces of iron.",
+      "tr": "مِثْلَ ayrı bir kelimedir, كَ ile aynı işi görür. Anlatılan burada fiilin içindedir: صَارَتْ, «onlar (demir parçaları) oldu»."
      }
     },
     {
@@ -603,8 +752,8 @@
      "k": "see",
      "s": "sama",
      "note": {
-      "en": "كَأَنَّ, «as if», comes first. Then the thing, then its picture.",
-      "tr": "كَأَنَّ «sanki» demektir ve başa gelir. Sonra anlatılan, sonra benzetildiği şey gelir."
+      "en": "كَأَنَّ, «as if», comes first. Then the thing, then what it is likened to. (In the dictionaries a sieve is usually مُنْخُلٌ.)",
+      "tr": "كَأَنَّ «sanki» demektir ve başa gelir. Sonra anlatılan, sonra benzetildiği şey gelir. («Elek» sözlüklerde daha çok مُنْخُلٌ diye geçer.)"
      }
     },
     {
@@ -618,34 +767,29 @@
      "ph": "half"
     },
     {
-     "k": "part",
-     "s": "sama",
-     "ask": "thing",
-     "x": [
-      "tool",
-      "image"
-     ]
-    },
-    {
      "k": "plain",
      "s": "sama",
      "o": [
       {
-       "en": "It rained hard and did not stop.",
-       "tr": "Çok yağmur yağdı ve hiç durmadı.",
-       "ok": 1
+       "en": "It rained very hard.",
+       "tr": "Çok şiddetli yağmur yağdı.",
+       "ok": 1,
+       "why": {
+        "en": "A sieve does not hold water; the sky let it down in the same way.",
+        "tr": "Elek suyu tutmaz; gök de suyu öyle bırakıyordu."
+       }
       },
       {
-       "en": "The sky had holes in it.",
-       "tr": "Gökte delikler vardı.",
+       "en": "There really were holes in the sky.",
+       "tr": "Gökte gerçekten delikler vardı.",
        "why": {
         "en": "كَأَنَّ says «as if»: the sky only seemed like a sieve.",
         "tr": "كَأَنَّ «sanki» demektir: gök yalnız eleğe benziyordu."
        }
       },
       {
-       "en": "The sky was clear.",
-       "tr": "Gök açıktı.",
+       "en": "The sky was clear and dry.",
+       "tr": "Gök açık, hava kuruydu.",
        "why": {
         "en": "A sieve lets the water through: think of what falls.",
         "tr": "Elek suyu geçirir: neyin düştüğünü düşün."
@@ -657,21 +801,25 @@
      "k": "lost",
      "s": "sama",
      "plain": {
-      "en": "It rained hard and did not stop.",
-      "tr": "Çok yağmur yağdı ve hiç durmadı."
+      "en": "It rained very hard.",
+      "tr": "Çok şiddetli yağmur yağdı."
      },
      "o": [
       {
-       "en": "The picture of water pouring from everywhere at once.",
-       "tr": "Suyun aynı anda her yerden döküldüğü resim.",
-       "ok": 1
+       "en": "The sight of water pouring from everywhere at once.",
+       "tr": "Suyun her yerden birden boşaldığı görüntü.",
+       "ok": 1,
+       "why": {
+        "en": "At the word «sieve» you see the water running through everywhere.",
+        "tr": "«Elek» deyince suyun her yerden aktığını görürsün."
+       }
       },
       {
-       "en": "How long the flood lasted.",
-       "tr": "Tufanın ne kadar sürdüğü.",
+       "en": "How many days it rained.",
+       "tr": "Yağmurun kaç gün sürdüğü.",
        "why": {
-        "en": "The likeness does not say how long either.",
-        "tr": "Benzetme de ne kadar sürdüğünü söylemiyor."
+        "en": "The likeness does not say how long either; it shows how much came down.",
+        "tr": "Benzetme de süreyi söylemiyor; ne kadar çok yağdığını gösteriyor."
        }
       }
      ]
@@ -680,8 +828,17 @@
      "k": "pick",
      "s": "jabal",
      "x": [
-      "kalila",
-      "buyut"
+      "asad",
+      "kasar"
+     ]
+    },
+    {
+     "k": "part",
+     "s": "sama",
+     "ask": "thing",
+     "x": [
+      "tool",
+      "image"
      ]
     },
     {
@@ -701,39 +858,39 @@
        "r": "thing",
        "ar": "الْمُشَبَّهُ",
        "en": "what is likened",
-       "tr": "müşebbeh"
+       "tr": "müşebbeh: benzeyen"
       },
       {
        "r": "image",
        "ar": "الْمُشَبَّهُ بِهِ",
        "en": "what it is likened to",
-       "tr": "müşebbeh bih"
+       "tr": "müşebbehün bih: kendisine benzetilen"
       },
       {
        "r": "tool",
        "ar": "أَدَاةُ التَّشْبِيهِ",
        "en": "the tool of likeness",
-       "tr": "edât-ı teşbîh"
+       "tr": "edât-ı teşbîh: benzetme edatı"
       },
       {
        "r": "point",
        "ar": "وَجْهُ الشَّبَهِ",
        "en": "the point of likeness",
-       "tr": "vech-i şebeh"
+       "tr": "vech-i şebeh: benzetme yönü"
       }
      ],
      "later": {
       "en": "what the two share: step 3",
-      "tr": "ikisinin ortak yanı: 3. basamakta"
+      "tr": "ikisinin ortak yönü: 3. basamakta"
      },
      "book": {
       "ar": "ذِكْرُ أَرْكَانِهِ الْأَرْبَعَةِ وَهِيَ الْمُشَبَّهُ وَالْمُشَبَّهُ بِهِ وَكَلِمَةُ التَّشْبِيهِ، وَوَجْهُ التَّشْبِيهِ",
       "print": "ذكر أركانه الأربعة وهي المشبه والمشبه به وكلمة التشبيه، ووجه التشبيه",
       "en": "Naming its four pillars: what is likened, what it is likened to, the word of likeness, and the point of likeness.",
-      "tr": "Dört rüknünün anılması: müşebbeh, müşebbeh bih, teşbih kelimesi ve teşbihin vechi.",
+      "tr": "Benzetmenin dört temel parçasını (rüknünü) anmak: müşebbeh, müşebbehün bih, benzetme kelimesi ve benzetme yönü.",
       "from": {
-       "en": "So the books count four. Al-Sakkākī, Miftāḥ al-ʿulūm p. 355; the vowels are ours.",
-       "tr": "Demek ki kitaplar dört sayar. Sekkâkî, Miftâhu'l-ulûm s. 355; harekeler bizden."
+       "en": "So the books count four. Al-Sakkākī says «word» for what is now called the tool. Miftāḥ al-ʿulūm, ed. Zarzūr, p. 355; the vowels are ours.",
+       "tr": "Demek ki kitaplar dört sayar. Sekkâkî'nin «kelime» dediğine bugün «edat» denir. Miftâhu'l-ulûm, Zerzûr neşri, s. 355; harekeler bizden."
       }
      }
     }
@@ -741,8 +898,8 @@
    "end": {
     "s": "ras",
     "say": {
-     "en": "Ibn Baṭṭūṭa describes hippopotamuses. He has no word for them, so he builds one from two animals he knows.",
-     "tr": "İbn Battûta su aygırlarını anlatıyor. Adını bilmediği hayvanı, bildiği iki hayvanla tarif ediyor."
+     "en": "Ibn Baṭṭūṭa asks his companion what this animal is. The answer: خَيْلُ الْبَحْرِ, «horses of the sea», that is, hippopotamuses. The story then describes them through two animals you know: a horse and an elephant.",
+     "tr": "İbn Battûta arkadaşına bu hayvanın ne olduğunu sorar. Cevap: خَيْلُ الْبَحْرِ, «deniz atları», yani su aygırları. Hikâye onları bildiğin iki hayvanla anlatır: at ve fil."
     }
    }
   },
@@ -750,19 +907,19 @@
    "id": "ortak",
    "ar": "مَا الَّذِي يَجْمَعُهُمَا؟",
    "en": "What do they share?",
-   "tr": "Ortak olan ne?",
+   "tr": "Ortak yön ne?",
    "min": 5,
    "aim": {
     "en": "Say in which one point the two are alike",
-    "tr": "İkisinin hangi noktada benzediğini söyle"
+    "tr": "İkisinin hangi yönden benzediğini söyle"
    },
    "items": [
     {
      "k": "see",
      "s": "zill",
      "note": {
-      "en": "A shadow is dark and flat. The dog is neither. They share one thing: both never leave you.",
-      "tr": "Gölge karanlık ve yassıdır; köpek öyle değil. Ortak olan tek şey: ikisi de peşinden ayrılmaz."
+      "en": "A shadow is dark and flat, but that is not meant here. What is meant is one thing that the shadow and the dog both have. The next question looks for it.",
+      "tr": "Gölge karanlık ve yassıdır; burada kastedilen bu değil. Kastedilen, gölgede de köpekte de bulunan tek bir yön. Sıradaki soru onu arıyor."
      }
     },
     {
@@ -771,12 +928,16 @@
      "o": [
       {
        "en": "It never leaves you.",
-       "tr": "Peşinden hiç ayrılmaz.",
-       "ok": 1
+       "tr": "Peşinizi hiç bırakmaz.",
+       "ok": 1,
+       "why": {
+        "en": "Wherever you go, both come after you: يَتْبَعُكُمْ, «it follows you».",
+        "tr": "Nereye gitseniz ikisi de arkanızdadır: يَتْبَعُكُمْ, «sizi izler»."
+       }
       },
       {
-       "en": "It is black.",
-       "tr": "Siyahtır.",
+       "en": "It is dark, almost black.",
+       "tr": "Rengi koyu, siyaha yakındır.",
        "why": {
         "en": "The sentence says يَتْبَعُكُمْ, «it follows you». Colour is not meant.",
         "tr": "Cümlede يَتْبَعُكُمْ, «sizi izler» deniyor. Renk kastedilmiyor."
@@ -790,16 +951,20 @@
      "s": "fil",
      "o": [
       {
-       "en": "Strength that spares nothing",
-       "tr": "Hiçbir şeyi esirgemeyen güç",
-       "ok": 1
+       "en": "It destroys whatever it meets.",
+       "tr": "Önüne geleni yok eder.",
+       "ok": 1,
+       "why": {
+        "en": "The story goes on: لَا يَلْقَى شَيْئًا إِلَّا قَتَلَهُ, «it meets nothing but kills it».",
+        "tr": "Hikâye devam ediyor: لَا يَلْقَى شَيْئًا إِلَّا قَتَلَهُ, «karşılaştığı her şeyi öldürür»."
+       }
       },
       {
-       "en": "Big ears",
-       "tr": "Büyük kulaklar",
+       "en": "It walks slowly, with heavy steps.",
+       "tr": "Ağır ağır, yavaş yavaş yürür.",
        "why": {
-        "en": "The story speaks of angry people. What does an angry elephant do?",
-        "tr": "Hikâye öfkeli insanları anlatıyor. Öfkeli bir fil ne yapar?"
+        "en": "الْهَائِجِ is «raging». A raging elephant does not walk slowly: it destroys what it meets.",
+        "tr": "الْهَائِجِ «azgın» demektir. Azgın fil yavaş yürümez; önüne geleni yok eder."
        }
       }
      ],
@@ -809,8 +974,8 @@
      "k": "see",
      "s": "thamud",
      "note": {
-      "en": "Here the point is spoken: after فِي stands in what they are alike. Often it is left for you to find.",
-      "tr": "Burada ortak nokta söylenmiş: فِي harfinden sonra neyde benzedikleri geliyor. Çoğu zaman bunu bulmak sana bırakılır."
+      "en": "Thamūd and ʿĀd are two peoples of old. Here the point is spoken: after فِي stands in what they are alike. Often it is left for you to find.",
+      "tr": "Semûd ve Âd iki eski kavimdir. Burada ortak yön söylenmiş: فِي kelimesinden sonra hangi yönden benzedikleri geliyor. Çoğu zaman bunu bulmak sana bırakılır."
      }
     },
     {
@@ -824,9 +989,10 @@
     },
     {
      "k": "spoken",
-     "s": "thamud",
+     "s": "hujja",
      "x": [
-      "zill"
+      "hadid",
+      "safina"
      ]
     },
     {
@@ -834,24 +1000,28 @@
      "s": "safina",
      "o": [
       {
-       "en": "Very many people live in both.",
-       "tr": "İkisinde de çok insan yaşar.",
-       "ok": 1
+       "en": "There are very many people in both.",
+       "tr": "İkisinde de pek çok insan vardır.",
+       "ok": 1,
+       "why": {
+        "en": "The story says so at once: فِيهَا أَلْفُ رَجُلٍ, «in it are a thousand men».",
+        "tr": "Hikâye hemen söylüyor: فِيهَا أَلْفُ رَجُلٍ, «içinde bin adam var»."
+       }
       },
       {
        "en": "Both float on the water.",
-       "tr": "İkisi de suda yüzer.",
+       "tr": "İkisi de suyun üzerinde yüzer.",
        "why": {
         "en": "A city does not float. The point must fit both sides.",
-        "tr": "Şehir yüzmez. Ortak nokta iki tarafa da uymalı."
+        "tr": "Şehir yüzmez. Ortak yön iki tarafa da uymalı."
        }
       },
       {
        "en": "Both are made of wood.",
-       "tr": "İkisi de tahtadandır.",
+       "tr": "İkisi de tahtadan yapılmıştır.",
        "why": {
-        "en": "Houses of a city are of stone or clay. The point must fit both sides.",
-        "tr": "Şehrin evleri taştan, topraktandır. Ortak nokta iki tarafa da uymalı."
+        "en": "The story goes on with people: «in it are a thousand men». The point is what the speaker means.",
+        "tr": "Hikâye insanla devam ediyor: «içinde bin adam var». Ortak yön, söyleyenin kastettiği yöndür."
        }
       }
      ]
@@ -861,21 +1031,25 @@
      "s": "zill",
      "o": [
       {
-       "en": "This dog goes wherever you go.",
-       "tr": "Bu köpek nereye gitsen gelir.",
-       "ok": 1
-      },
-      {
-       "en": "This dog walks in the dark.",
-       "tr": "Bu köpek karanlıkta yürür.",
+       "en": "This dog always goes with you.",
+       "tr": "Bu köpek hep sizinle gelir.",
+       "ok": 1,
        "why": {
-        "en": "Darkness belongs to the shadow, not to what the two share.",
-        "tr": "Karanlık gölgenin işi; ikisinin ortak yanı değil."
+        "en": "A shadow goes wherever you go; so does this dog.",
+        "tr": "Gölge siz nereye giderseniz oraya gelir; bu köpek de öyle."
        }
       },
       {
-       "en": "This dog runs away from you.",
-       "tr": "Bu köpek senden kaçar.",
+       "en": "This dog walks only in the dark.",
+       "tr": "Bu köpek yalnız karanlıkta yürür.",
+       "why": {
+        "en": "Darkness belongs to the shadow. It is not what is meant.",
+        "tr": "Karanlık gölgeyle ilgilidir; burada kastedilen o değil."
+       }
+      },
+      {
+       "en": "This dog runs away when it sees you.",
+       "tr": "Bu köpek sizi görünce kaçar.",
        "why": {
         "en": "يَتْبَعُكُمْ is «it follows you».",
         "tr": "يَتْبَعُكُمْ «sizi izler» demek."
@@ -887,36 +1061,40 @@
      "k": "lost",
      "s": "zill",
      "plain": {
-      "en": "This dog goes wherever you go.",
-      "tr": "Bu köpek nereye gitsen gelir."
+      "en": "This dog always goes with you.",
+      "tr": "Bu köpek hep sizinle gelir."
      },
      "o": [
       {
-       "en": "How close it stays: a shadow is never one step away.",
-       "tr": "Ne kadar yakın durduğu: gölge bir adım bile ayrılmaz.",
-       "ok": 1
-      },
-      {
-       "en": "Where the dog lives.",
-       "tr": "Köpeğin nerede yaşadığı.",
+       "en": "How close to you it stays.",
+       "tr": "Size ne kadar yakın olduğu.",
+       "ok": 1,
        "why": {
-        "en": "The likeness does not say that either.",
-        "tr": "Benzetme de bunu söylemiyor."
+        "en": "A shadow is never one step away: the word shows how close the dog is.",
+        "tr": "Gölge bir adım bile ayrılmaz: bu söz köpeğin yakınlığını gösterir."
        }
       },
       {
-       "en": "Whose dog it is.",
-       "tr": "Köpeğin kimin olduğu.",
+       "en": "That the dog comes along with you.",
+       "tr": "Köpeğin sizinle birlikte geldiği.",
        "why": {
-        "en": "The likeness does not say that either.",
-        "tr": "Benzetme de bunu söylemiyor."
+        "en": "The plain sentence says that too: it always goes with you.",
+        "tr": "Benzetmesiz cümle bunu da söylüyor: hep sizinle gelir."
+       }
+      },
+      {
+       "en": "What colour the dog is, and how big.",
+       "tr": "Köpeğin ne renk, ne kadar büyük olduğu.",
+       "why": {
+        "en": "The likeness does not speak of colour or size; it shows how close the dog stays.",
+        "tr": "Benzetme renkten, boydan söz etmiyor; yakınlığı gösteriyor."
        }
       }
      ]
     },
     {
      "k": "part",
-     "s": "thamud",
+     "s": "khabar",
      "ask": "point",
      "x": [
       "thing",
@@ -926,22 +1104,22 @@
     }
    ],
    "name": {
-    "en": "This is the fourth part, وَجْهُ الشَّبَهِ, the point of likeness. If it is spoken, the likeness is مُفَصَّلٌ; if it is left out, مُجْمَلٌ.",
-    "tr": "Dördüncü parça budur: vech-i şebeh, وَجْهُ الشَّبَهِ. Söylenmişse teşbih mufassaldır (مُفَصَّلٌ), söylenmemişse mücmeldir (مُجْمَلٌ)."
+    "en": "This is the fourth part, وَجْهُ الشَّبَهِ, the point of likeness. If it is spoken, the likeness is مُفَصَّلٌ: زَيْدٌ كَالْأَسَدِ فِي الشَّجَاعَةِ. If it is left out, مُجْمَلٌ: زَيْدٌ كَالْأَسَدِ.",
+    "tr": "Dördüncü parça budur: vech-i şebeh, وَجْهُ الشَّبَهِ. Söylenmişse teşbih mufassaldır (مُفَصَّلٌ): زَيْدٌ كَالْأَسَدِ فِي الشَّجَاعَةِ. Söylenmemişse mücmeldir (مُجْمَلٌ): زَيْدٌ كَالْأَسَدِ."
    },
    "end": {
     "s": "zill",
     "say": {
-     "en": "From the story of Hūd. He asks his people: even a dog stays with the one who feeds it, so why do you leave God?",
-     "tr": "Hûd kıssasından. Kavmine sorar: Köpek bile kendisini doyurandan ayrılmaz; siz niçin Allah'ı bırakıyorsunuz?"
+     "en": "From al-Nadwī's story of Hūd, written for children; the wording here is the storyteller's, not the Qurʾān's. The people are asked: have you ever seen a dog leave its master and go to another?",
+     "tr": "Nedvî'nin çocuklar için yazdığı Hûd kıssasından; buradaki sözler Kur'an'ın değil, anlatanındır. Kavme sorulur: Hiç sahibini bırakıp başkasına giden bir köpek gördünüz mü?"
     },
     "book": {
      "ar": "زَيْدٌ كَالْأَسَدِ فِي الشَّجَاعَةِ",
      "en": "Zayd is like the lion in courage.",
      "tr": "Zeyd, cesarette aslan gibidir.",
      "from": {
-      "en": "The books' own example, with all four parts spoken (al-Sakkākī, Miftāḥ al-ʿulūm p. 355; the vowels are ours).",
-      "tr": "Kitapların kendi örneği; dört parça da söylenmiş (Sekkâkî, Miftâhu'l-ulûm s. 355; harekeler bizden)."
+      "en": "The books' own example, with all four parts spoken (al-Sakkākī, Miftāḥ al-ʿulūm, ed. Zarzūr, p. 355; the vowels are ours).",
+      "tr": "Kitapların kendi örneği; dört parça da söylenmiş (Sekkâkî, Miftâhu'l-ulûm, Zerzûr neşri, s. 355; harekeler bizden)."
      }
     }
    }

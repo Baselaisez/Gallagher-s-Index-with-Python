@@ -7,7 +7,8 @@
   2  a likeness has a tool and an image; a sentence offered as «no likeness» has neither, and says why it is none;
   3  a question has two to four different options and exactly one right one; every wrong one has its own reason; what it asks was shown before it;
   4  two new screens never follow each other;
-  5  the Qur'an stands only at a step's end (`end.quran`), in no question; every text is there in English and Turkish.
+  5  the right option is the longest (or as long as the longest) in at most half of the questions whose options are texts, in each language: length must not give it away;
+  6  the Qur'an stands only at a step's end (`end.quran`), in no question; every text is there in English and Turkish.
 """
 import json, re, sys
 from pathlib import Path
@@ -34,7 +35,7 @@ def check():
         if "no" in s: two(s["no"], k)
         for m in s.get("pic", []):
             if not list((ROOT / "content/covers").glob(m + ".*")): bad.append(f"{k}: no picture «{m}»")
-    seen, asked = set(), 0
+    seen, asked, longest, texts = set(), 0, {"en": 0, "tr": 0}, 0
     for st in D["steps"]:
         new = 0; two(st, st["id"]); two(st["aim"], st["id"])
         for i, it in enumerate(st["items"]):
@@ -62,7 +63,9 @@ def check():
                 if sum(bool(x.get("ok")) for x in it["o"]) != 1: bad.append(f"{at}: not exactly one right option")
                 for x in it["o"]:
                     two(x, at)
-                    if not x.get("ok"): two(x.get("why") or {}, at + " why")
+                    if not x.get("ok") or "why" in x: two(x.get("why") or {}, at + " why")
+                texts += 1; ok = next((x for x in it["o"] if x.get("ok")), it["o"][0])
+                for l in longest: longest[l] += len(ok[l]) == max(len(x[l]) for x in it["o"])
                 if k == "lost": two(it["plain"], at)
             else: bad.append(f"{at}: kind «{k}»"); continue
             if not 2 <= len(o) <= 4 or len(set(o)) != len(o): bad.append(f"{at}: options")
@@ -73,6 +76,9 @@ def check():
             if any(s["st"] == q["st"] and s["ch"] == q["ch"] and s["sen"] == q["sen"] for s in S.values()): bad.append(f"{st['id']}: a Qur'an line inside a question")
         if e.get("book"): two(e["book"], st["id"]); two(e["book"]["from"], st["id"])
         if st.get("name"): two(st["name"], st["id"])
+    for l, n in longest.items():
+        if n * 2 > texts: bad.append(f"the right option is the longest in {n} of {texts} text questions ({l})")
+    print(f"likeness_steps: the right option is the longest in {longest['en']} (en) and {longest['tr']} (tr) of {texts} text questions")
     t = json.dumps(D, ensure_ascii=False)
     if re.search("\u0670|ٱ|ا[\u064B-\u0652]", t): bad.append("a dagger alif, a waṣla sign or a vowel on a bare alif")
     return D, bad, asked
