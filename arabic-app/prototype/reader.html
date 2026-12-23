@@ -6483,9 +6483,11 @@ const Bare380 = {
     return this._set.has(ch.n + "|" + sen.id); },
   btn(st){ return this.ok(st) ? `<button class="btn" type="button" data-bare380>${ui().bare380}</button>` : ""; },
   bind(root, st){ const b = root.querySelector("[data-bare380]"); if (b) b.addEventListener("click", () => this.start(st)); },
-  start(st){ if (CUR !== st) openStory(st); if (CUR !== st) return; closeSheet(); stopPlayAll(); this.id = st.id; renderStory({}); window.scrollTo(0, 0); },
-  strip(){ const d = document.createElement("div"); d.className = "bare380"; d.innerHTML = `<span>${AYAT380.q[CUR.id] ? ui().bare380Verse : ui().bare380On}</span><button class="peek" type="button">${ui().bare380Off}</button>`;
-    d.querySelector("button").addEventListener("click", () => { this.id = null; renderStory({}); window.scrollTo(0, 0); }); return d; },
+  start(st){ if (CUR !== st) openStory(st); if (CUR !== st) return; closeSheet(); stopPlayAll(); this.id = st.id; this.turn(".bare380 button"); },
+  // the text is drawn anew and the pressed button goes with it: the focus lands on the way back (which reads the strip's sentence out), or on the first sentence
+  turn(to){ renderStory({}); window.scrollTo(0, 0); const b = storyEl.querySelector(to); if (b) b.focus({ preventScroll: true }); },
+  strip(){ const d = document.createElement("div"); d.className = "bare380"; d.innerHTML = `<span id="bare380T">${AYAT380.q[CUR.id] ? ui().bare380Verse : ui().bare380On}</span><button class="peek" type="button" aria-describedby="bare380T">${ui().bare380Off}</button>`;
+    d.querySelector("button").addEventListener("click", () => { this.id = null; this.turn(".sentence .play, .sentence .word"); }); return d; },
   // in the place of «Show meaning»: this sentence's vowels, there and back
   button(sen, sec){ const b = document.createElement("button"); b.className = "peek"; b.type = "button"; let full = false; b.textContent = ui().bare380Show;
     b.addEventListener("click", () => { full = !full; sec.querySelectorAll(".word").forEach(w => { w.textContent = sen.tokens[+w.dataset.ti].s[full ? "full" : "bare"]; }); b.textContent = full ? ui().bare380Hide : ui().bare380Show; }); return b; },
