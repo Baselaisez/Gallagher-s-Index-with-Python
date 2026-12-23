@@ -135,6 +135,11 @@ another build's code, and the new worker stores every file the new page names be
 after an update is whole. A reader sees the new build on the second launch at the latest (the first opens from the cache at once
 and fetches the new one behind it).
 
+**If the app is closed in the middle of an update (v488).** From v488 on, the old build stays whole until the new one is complete, so the
+next start works without internet. One step is an exception, the update FROM v487 or older: a reader who closes the app while it is still
+loading and then opens it without internet sees one line («the app is not fully downloaded yet») instead of the app. Once there is internet
+again it opens by itself. Nothing is lost: progress is kept apart from the app's files.
+
 **The upload picks one of two forms (v375).** It first puts two small probe files on the host and asks for them back the way a browser
 does. If both come back byte for byte under the right header, the Brotli form goes up; on any doubt, today's plain form. One line of
 the log says which: `== FORM: stored …` or `== FORM: plain … — <why>`. There is nothing to set. The previous build's hashed files stay for

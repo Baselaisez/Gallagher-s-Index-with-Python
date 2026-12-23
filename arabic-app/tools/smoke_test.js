@@ -18210,7 +18210,10 @@ if (!CHROME) {
     const fsx = require('fs'), pathx = require('path');
     const sw = fsx.readFileSync('prototype/sw.js', 'utf8'), welcome = fsx.readFileSync('prototype/welcome.html', 'utf8');
     if (!/const DATA = 'qissa-data'/.test(sw) || !/k !== CACHE && k !== DATA/.test(sw) || !/HASHED\.test\(new URL\(req\.url\)\.pathname\)/.test(sw)) throw new Error('sw.js keeps the hashed data slices in their own cache across versions');
-    if (!/data\\\/\[\\w\.-\]\+\\\.js/.test(welcome)) throw new Error('the entrance precaches the hashed slices too');
+    { // (v379-WEB) the entrance's OWN pattern is run over sample names, not read as text: v375-WEB's packs (.bin) and late code changed how it is written, not that it fetches the slices
+      const m = welcome.match(/html\.matchAll\(\/(\["'\]\(data.*?)\/g\)\]\.map/), asks = n => !!m && [...('"' + n + '"').matchAll(new RegExp(m[1], 'g'))].some(x => x[1] === n), H = '0123456789';
+      const want = ['data/d1-' + H + '.js', 'data/b12-' + H + '.js', 'data/g1-' + H + '.js', 'data/p1-' + H + '.bin', 'app-' + H + '.js'].filter(n => !asks(n)), not = ['data/o3-' + H + '.bin', 'narration/a-' + H + '.mp3', 'app.js'].filter(asks);
+      if (want.length || not.length) throw new Error('the entrance precaches the hashed slices too (and not the one-story files): not asked for ' + want + ' · asked for ' + not); }
     const files = fsx.readdirSync(pathx.join(split341.dir, 'data'));
     if (!files.every(f => /^[dbg]\d+-[0-9a-f]{10}\.js$/.test(f)) || files.filter(f => /^d/.test(f)).length !== 1 || files.filter(f => /^g/.test(f)).length > 1 || files.length < 10) throw new Error('one core, at most one grammar slice (v350) and the body slices, hash-named: ' + files.slice(0, 5).join(','));
     const DOOR_MS = 1800;   // v341: door usable 1.02 / 1.19 / 1.67 s at 4× CPU in three suite runs (load ~4), the bodies held (before: the whole shelf had to parse first, 1.8–2.2 s); budget = median × 1.5
@@ -27363,6 +27366,15 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (bad.length) throw new Error(bad.join(' | '));
   });
   // <<< v374-WEB
+
+  // >>> v375-WEB
+  await check('v375-WEB — the app\'s voice goes to the site only through tools/voice_gate.py: the approved voice and revision, every clip whole (tools/voice_gate_test.py makes each fault alone: another voice, a missing list …); a story of an older text goes out alone; without the record of the rights nothing is let through', async () => {
+    const py = a => require('child_process').spawnSync('python3', a, { encoding: 'utf8' }), fsv = require('fs');
+    if (fsv.existsSync('research/voice-tinyvoca/RIGHTS.md')) { const r = py(['tools/voice_gate_test.py']); if (r.status !== 0) throw new Error((r.stdout + r.stderr).split('\n').filter(l => !/^PASS/.test(l)).join(' | ').slice(0, 900)); return; }
+    const d = fsv.mkdtempSync(require('path').join(require('os').tmpdir(), 'voice-')); fsv.writeFileSync(d + '/app-voice.json', '{"id":"tinyvoca368","voice":"sm3","revision":"' + '0'.repeat(40) + '","stories":{"al-asad-wa-al-far":1}}');
+    const r = py(['tools/voice_gate.py', d]); fsv.rmSync(d, { recursive: true }); if (r.status !== 1 || !/NOT published — .*no revision/.test(r.stderr) || r.stdout) throw new Error('without the rights: ' + r.status + ' ' + r.stderr);
+  });
+  // <<< v375-WEB
   // >>> v373-HAD
   await check('v373-HAD — what is shown as certain on a sentence vowelled in part (a reading that contradicts its own case is open; a word typed with no mark, or a muḍāf ilayh whose head shows no ending, is at most likely), the grammarians\' term-noun is no naʿt, the lām of the answer is an added letter, a particle\'s binā read in a later clause, the lām and the sixth bāb the analyzer missed', async () => {
     const r = await page.evaluate(() => { const o = {}; const tiers = s => { conjState.jumla = s; const h = Gen334.drain(null, null, () => jumlaGen367()); const d = new DOMParser().parseFromString('<div>' + h + '</div>', 'text/html'); const m = {}; d.querySelectorAll('li').forEach(li => { const w = li.querySelector('.vw'); if (w) m[w.textContent] = li.getAttribute('data-tier') || ''; }); return m; };

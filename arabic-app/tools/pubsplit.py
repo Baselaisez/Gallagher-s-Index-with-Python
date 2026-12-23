@@ -24,6 +24,10 @@ SPLITJS=os.path.join(os.path.dirname(os.path.abspath(__file__)),"split_code.js")
 if CODESPLIT and (not shutil.which("node") or subprocess.run(["node",MINJS,"--check"],stdout=subprocess.DEVNULL).returncode!=0): sys.exit("pubsplit: QISSA_CODESPLIT=1 needs node and terser (tools/minify_app.js) — nothing written")
 os.makedirs(os.path.join(out,"data"),exist_ok=True)
 t=open(src,encoding="utf-8").read()
+# (v375-WEB) QISSA_VOICE377 (tools/build_site.sh): the stories whose recorded voice this site really carries, as tools/voice_gate.py allowed them; "" = none.
+# Not set (the suite, the APK): the page keeps the list it was built with.
+if os.environ.get("QISSA_VOICE377") is not None:
+    t=re.sub(r'(?m)^const VOICE377 = \[[^\]]*\];',lambda m:"const VOICE377 = "+json.dumps([x for x in os.environ["QISSA_VOICE377"].split(",") if x],separators=(",",":"))+";",t,count=1)
 i=t.find("// __DATA_START__"); j=t.find("// __DATA_END__")
 assert i>0 and j>i, "data markers missing"
 seg=t[i:j]
@@ -205,9 +209,15 @@ loader=("<script>(function(){var L="+json.dumps([core])+";window.__qissaSlices34
         ("function go(){L.forEach(function(n){var s=document.createElement('script');s.src=n;s.async=false;document.body.appendChild(s);});}"
         "if(window.requestAnimationFrame)requestAnimationFrame(function(){setTimeout(go,0);});else go();})();</script>" if not PACK else
         # (v375-WEB) a .b. file (stored Brotli) that did not run as code — a header lost or doubled on the way — is asked for by its plain name (Pack375.ran)
-        "function add(n,d){var s=document.createElement('script');s.src=n;s.async=false;s.onload=s.onerror=function(){var p=n.replace('.b.','.');if(p!==n&&!(window.__b375||{})[n])add(p,d);else if(d)d();};document.body.appendChild(s);}"
+        "function add(n,d){var s=document.createElement('script');s.src=n;s.async=false;s.onload=s.onerror=function(e){var p=n.replace('.b.','.');if(p!==n&&!(window.__b375||{})[n])add(p,d);else{if(e.type==='error')lost();if(d)d();}};document.body.appendChild(s);}"
+        # (v380-WEB) a build whose files are not on the device: the worker of v487 and before stored a new page ahead of its files, so an app closed in the
+        # middle of an update could open without a network as an empty shell. It says so now, in words that are true after a cut-off first visit too, in both languages (the learner's choice is not readable yet
+        # without the code), and starts again by itself when the network is back
+        "function lost(){if(document.getElementById('lost380'))return;var d=document.createElement('div');d.id='lost380';d.setAttribute('role','alert');d.style.cssText='position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:#fbf6ec;color:#2b2118;font:17px/1.5 system-ui,sans-serif';"
+        "[['en','The app is not fully downloaded yet. Connect to the internet and it will open.'],['tr','Uygulama henüz tam olarak indirilmedi. İnternete bağlanın, uygulama açılacaktır.']].forEach(function(t){var p=document.createElement('p');p.lang=t[0];p.style.margin='0';p.textContent=t[1];d.appendChild(p);});"
+        "var b=document.createElement('button');b.type='button';b.textContent='Try again · Yeniden dene';b.style.cssText='min-height:48px;padding:0 22px;border:0;border-radius:12px;background:#2b2118;color:#fbf6ec;font:inherit';b.onclick=function(){location.reload();};d.appendChild(b);document.body.appendChild(d);window.addEventListener('online',function(){location.reload();});}"
         "function go(){L.forEach(function(n){add(n);});}function start(){if(window.requestAnimationFrame)requestAnimationFrame(function(){setTimeout(go,0);});else go();}"
-        "var A="+json.dumps(appname)+",P=A.replace('.b.','.');if(P!==A&&!(window.__b375||{})[A])add(P,start);else start();})();</script>"))
+        "var A="+json.dumps(appname)+",P=A.replace('.b.','.');if(P!==A&&!(window.__b375||{})[A])add(P,start);else{if(!window.BODY341)lost();start();}})();</script>"))
 page=page[:cs]+"<script>\n"+catalog+"\n</script><script src=\""+appname+"\"></script>"+loader+page[ce+len("</script>"):]
 page=page.replace(tags,"<!-- data/*.js are loaded by the loader above: "+" ".join(data_names)+" -->")
 # (v373-TWIN) the core slice is fetched beside the code, not after it: the loader inserts it only once app.js has run (a frame later), so on

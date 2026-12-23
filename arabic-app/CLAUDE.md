@@ -23771,6 +23771,13 @@ lab tool is not known to it and waits whole, which is always correct; add it to 
 **5 · The upload.** The files of the build that was live until now stay on the host (a page opened before the upload still finds its late code). Pictures and recordings **named by their content** are not sent again
 (`--ignore-time` by name: a runner's checkout gives every file the time of the run). `tools/deploy_test.sh` proves all of it against a local SFTP server and a real Apache, with hosts that lie.
 
+**5b · Recordings.** `narration/<story>/…/<name>-<10 hex>.m4a` is kept a year and never sent twice; the lists beside them (`*.json`) are `no-cache` and go up after the files they name, so a corrected clip = a new name + a new list,
+and a page opened before the upload still finds the old file. Nothing deletes old recordings on the host. The worker never touches `narration/`; the page keeps what was heard in `qissa-narration`.
+
+**5c · The app's own voice.** `build_site.sh` publishes `narration/*/app` and `app-voice.json` only if `tools/voice_gate.py` says yes: the list names `tinyvoca368`, voice `sm3` and the revision recorded in `research/voice-tinyvoca/RIGHTS.md`;
+every clip is the file its name says; no file lies there that the lists do not name. One fault of these leaves the whole voice out: the build goes on, a teacher's recordings stay, and one line in the log says why
+(«app voice: NOT published — …»). A story whose text changed after it was spoken (`voice_app.py --verify`), or that left the shelf, goes out alone, from the files and the list (`--prune`), named in the line («left out …»); the others keep their voice. The page is told the same names (`QISSA_VOICE377` → `const VOICE377`), so it never offers a voice the site lacks. Test: `tools/voice_gate_test.py`.
+
 **6 · Pictures** (`prototype/pictures/NAME-<10 hex>.webp`, entered by `tools/picture.py add`, at most 180 KB / 1600 px): fetched when a screen shows one; the worker keeps them in `qissa-pictures` (80 at most) over updates; not in the
 install, the packs or the entrance page's download; absent in the one-file reader and the APK, so the drawn cover stays behind the `<img>`.
 
@@ -23779,6 +23786,21 @@ view, and dropped at each stamp. (c) A name `tools/code_split.json` does not kno
 has a «%» in it: do not wait for one that has none.
 
 **Only the owner's next deploy shows** whether his host returns the `.b.` probe as sent, whether it goes on compressing `data/*.js`, and whether it leaves `.bin` alone. The upload's own log says it: «FORM: …» for the probe, and a line «browser: <file> — the file as sent; on the wire N of M bytes» for each file it asks for.
+
+### v380-WEB — a build that arrives while the old one is still open
+- **The offline cache stays whole.** `node tools/sw_test.js [DIR [OLDDIR]]` (2 s, no browser) runs the real `sw.js` and `BODY341.prune()` against caches in memory; v487 fails (the test lists what), this state passes all ten cases.
+  `prune()` keeps what the NEWEST stored `reader.html` names too (older failed builds must go) — «no worker is installing» is not enough, the old page also clears after the new worker took over — and reads the list of files BEFORE those pages.
+  The background refresh stores a new page only when all its files are there — unless the STORED page itself lacks some (a first visit cut off) —, never one that names no file, and does nothing when the page is
+  the same. The same stamp with other content fetches the files first. v487's page still clears blindly, once, when its last story is in: over a build up to v487 the new worker
+  looks through its list four times in 24 s before it takes over (take the wait out when nobody has v487 any more). A clearing later than that is a KNOWN GAP: offline the next start lacks files, online it repairs itself.
+- **What no later file can change**: v487's own worker stores v488's page ahead of its files. Closed in the middle of that update and opened without a network, the hosted page says that the app is not
+  fully downloaded (`#lost380`, EN and TR, in pubsplit's loader) and starts again when the network is back.
+- **The launch test**: `--only mid [--prev BUNDLE] [--shot PNG]` disturbs an update in a browser. The first start without a network after an update is a step of its own: it has hung on a loaded machine, v487's own
+  bundle too. Seen in Chromium's log: the new worker waits although no request is open, the next start comes, the old worker is ended 85 ms later and the page gets no answer. The waiting happens without a test
+  tool as well (the real v487: 1 of 7 updates, over 20 s); the start without an answer has been seen only WITH one attached to the workers: 3 of 4 starts while a worker waited, once on the real v487; without a tool
+  0 of 7, of which ONE was the real v487 (and the only one offline), six the small bundle with the network on. A small number: it points to the tool, it does not prove it. Never make the test wait until no worker is waiting: that would hide it.
+- **A core name on the late list stops a story on the website only.** v377-ART's header scene read `Fx376`, still listed as late in `tools/code_split.json`: no story opened until the engines had run, and smoke is blind to
+  it. `chqOf` was listed too, in v487 as well: after a story was read the shelf did not come back. The split step now walks 27 stories (each level, family, access) with the late code refused, one of them to its end, and names the late name it met. After new code in the door, the header or a story: run `web_launch_test.js --only split`, or `node tools/split_measure.js` again.
 
 ## v376-STO — twenty-four short received stories: al-Adhkiyāʾ, Akhbār al-Ḥamqā, the books of proverbs (2026-12-23)
 

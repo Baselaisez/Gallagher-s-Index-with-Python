@@ -99,9 +99,10 @@ async function visitor(browser, base, sw) {
   const c = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: 'tr-TR', serviceWorkers: sw ? 'allow' : 'block' });
   await c.addInitScript(() => { window.__csp372 = []; document.addEventListener('securitypolicyviolation', e => window.__csp372.push(e.violatedDirective + ' ' + e.blockedURI)); try { localStorage.setItem('qissa-welcomed', '1'); } catch (e) {} });
   const p = await c.newPage(); p.errs = []; p.on('pageerror', e => p.errs.push(String(e).slice(0, 200)));
+  p.pend = new Map(); p.on('request', q => p.pend.set(q, q.url().replace(base, ''))); for (const ev of ['requestfinished', 'requestfailed']) p.on(ev, q => p.pend.delete(q));   /* what a page that never loads still waits for */
   await p.goto(base + 'reader.html', { waitUntil: 'commit' }); await p.waitForSelector('.lib-card:not(.skel)', { timeout: 120000 }); return { c, p };
 }
-const lateIn = p => p.waitForFunction(() => BODY341.ready() && Late374.ran, null, { timeout: 180000 });
+const lateIn = p => p.waitForFunction(() => window.BODY341 && BODY341.ready() && Late374.ran, null, { timeout: 180000 });
 const fullWord = async p => { await p.locator('#story .word').nth(1).click(); await p.waitForFunction(() => document.querySelectorAll('#sheetInner [role=tab]').length >= 3, null, { timeout: 60000 }); };
 async function indexCheck(browser, server, base) {   // the code is in, the shelf is not: the Atölye's index opens, a tool waits and opens by itself
   server.setRefuse(rel => /^data\/(g1|v1|s1|[bpo]\d+)-/.test(rel)); const { c, p } = await visitor(browser, base, false);
@@ -129,7 +130,7 @@ async function tableLabs(browser, server, base) {
     const miss = await p.evaluate(() => (window.__bodyMiss341 || []).length);
     ok('labs: before the stories the tools that read only tables answer, the others open and say that they wait, and no story is read', FREE.every(t => held[t].length > 400 && !/qwl375|id="qwait374"/.test(held[t])) && /^(Bu sayım|This count)/.test(i0) && i1.wait && i1.says && m.field && m.wait && w && !miss && !p.errs.length, JSON.stringify({ short: FREE.filter(t => held[t].length <= 400), i0, i1, m, w, miss, errs: p.errs.slice(0, 3) }));
     await open(p, 'inna'); await p.waitForTimeout(500); await p.locator('#innaIn').fill(A); await p.waitForTimeout(600); server.setRefuse(null); await p.evaluate(() => BODY341.pump());
-    await p.waitForFunction(() => BODY341.ready() && !document.querySelector('.qwl375, .qwc375') && !/^…?$|^(Bu sayım|This count)/.test((document.getElementById('innaTally') || { textContent: '' }).textContent), null, { timeout: 180000 });
+    await p.waitForFunction(() => window.BODY341 && BODY341.ready() && !document.querySelector('.qwl375, .qwc375') && !/^…?$|^(Bu sayım|This count)/.test((document.getElementById('innaTally') || { textContent: '' }).textContent), null, { timeout: 180000 });
     const got = await p.evaluate(() => [document.getElementById('innaOut').innerHTML, document.getElementById('innaTally').textContent]);
     const f = full || await visitor(browser, base, false); await f.p.reload({ waitUntil: 'commit' }); await lateIn(f.p); await tag(f.p); const diff = [];
     for (const t of FREE) { await open(f.p, t); await f.p.waitForTimeout(900); if (await body(f.p) !== held[t]) diff.push(t); }
@@ -150,12 +151,22 @@ async function splitChecks(browser, server, base, late) {
     const own = ['#uiLangSeg [data-ui=en]', '#uiLangSeg [data-ui=tr]', 'button[data-lvf]', 'button[data-all368]', '#lb368'];
     for (const s of own) if (await p.locator(s).first().isVisible().catch(() => false)) { await p.locator(s).first().click(); await p.waitForTimeout(150); }
     await p.reload({ waitUntil: 'commit' }); await p.waitForSelector('.lib-card:not(.skel)');
-    await p.locator('.lib-card:not(.skel)').first().click(); await p.waitForSelector('#story .word', { timeout: 60000 });
+    await p.locator('.lib-card:not(.skel)').first().click();   // a tap, with its pointerdown: a name of the late code read on the way stops the story here (v377-ART's Fx376), so the name is said and not «timeout»
+    await p.waitForSelector('#story .word', { timeout: 60000 }).catch(async () => { throw new Error('a story does not open without the late code: ' + JSON.stringify(await p.evaluate(() => ({ late: [...new Set(window.__lateMiss374)] }))) + ' ' + p.errs.slice(0, 2).join(' | ')); });
     for (const s of ['#modeSeg [data-mode=medium]', '#modeSeg [data-mode=hard]', '#modeSeg [data-mode=easy]', '.ch-pill']) { await p.locator(s).first().click(); await p.waitForTimeout(200); }
     await p.locator('#story .word').nth(1).click(); await p.waitForSelector('#sheetInner .qw374 .w-g1');
     const q = await p.evaluate(() => ({ miss: [...new Set(window.__lateMiss374)], ran: Late374.ran, gloss: document.querySelector('#sheetInner .w-g1').textContent, line: document.getElementById('qwait374').textContent }));
     ok('split: with the late code refused the door, a story, its reading modes and a word\'s first sheet work on the core alone', !q.ran && !q.miss.length && q.gloss && q.line && !p.errs.length, JSON.stringify(q) + p.errs.slice(0, 3).join(' | '));
     await p.locator('#sheetClose').click(); await p.waitForTimeout(400);
+    // (v380-WEB) the late code still refused: back to the shelf, then one story of every shape its header, its words or its end can have (the six levels, every family of three or more, free and premium, the course, the fiqh chapters with a map), a word tapped in each, one of them read to its end
+    const walk = await p.evaluate(async () => { const Z = ms => new Promise(r => setTimeout(r, ms)), bad = [], seen = new Set(), pick = [], fam = s => s.id.split('-')[0], many = f => STORIES.filter(x => fam(x) === f).length > 2 && f !== 'al' ? f : '', K = s => [s.level, many(fam(s)), s.access, 'course351' in s, typeof MASALA_IDS378 !== 'undefined' && MASALA_IDS378.has(s.id)].map((x, i) => i + ':' + x);
+      const hits = () => window.__lateMiss374.splice(0); hits(); for (const s of STORIES) { const k = K(s).filter(x => !seen.has(x)); if (k.length) { k.forEach(x => seen.add(x)); pick.push(s); } }
+      for (const [i, s] of pick.entries()) { const go = async (n, f) => { try { await f(); } catch (e) { bad.push(s.id + ', ' + n + ': ' + e.message); } const h = hits(); if (h.length) bad.push(s.id + ', ' + n + ': ' + [...new Set(h)].join(' ')); };
+        await go('open', async () => { openStory(s); for (let j = 0; j < 100 && !document.querySelector('#story .word'); j++) await Z(100); if (!document.querySelector('#story .word')) throw new Error('no word on the page'); window.scrollTo(0, 1500); await Z(120); window.scrollTo(0, document.body.scrollHeight); await Z(120); });
+        await go('word', async () => { document.querySelectorAll('#story .word')[1].click(); await Z(250); if (!document.querySelector('#sheetInner .w-g1')) throw new Error('no meaning on the sheet'); closeSheet(); await Z(60); });
+        await go('back', async () => { if (i === 0) { const P = state.progress[s.id] = state.progress[s.id] || {}; for (const c of s.chapters) for (const x of c.sentences) P[progKey(x, c)] = 1; } document.getElementById('backLib').click(); for (let j = 0; j < 50 && !document.querySelector('.lib-card:not(.skel)'); j++) await Z(60); if (!document.querySelector('.lib-card:not(.skel)')) throw new Error('no shelf'); await Z(120); }); }
+      return { n: pick.length, bad }; });
+    ok(`split: … and so do ${walk.n} stories of different shapes, each opened, read, a word tapped, and back to the shelf`, walk.n > 5 && !walk.bad.length && !p.errs.length, walk.bad.slice(0, 6).join(' | ') + ' ' + p.errs.slice(0, 3).join(' | '));
     await p.locator('#tabbar [data-nav=atolye], #navAtolye').first().click();
     await p.waitForFunction(() => { const w = document.getElementById('wait374'); return w && w.classList.contains('show') && w.classList.contains('bad') && !w.querySelector('button').hidden; }, null, { timeout: 60000 });
     const sheet = await p.evaluate(() => /show/.test(document.getElementById('sheet').className)); ok('split: a tap that needs the late code is held, the pill says so and offers a retry', !sheet, 'a sheet opened without its code');
@@ -181,6 +192,43 @@ function shelfHashes(){ if (SHELF) return SHELF; const src = fs.readFileSync(pat
   for (const s of all) { const o = {}; for (const k in s) if (!late.includes(k)) o[k] = s[k]; for (const k of late) if (k in s) o[k] = (k === 'chapters' || k === 'morph') && typeof s[k] === 'string' ? JSON.parse(s[k]) : s[k]; SHELF[s.id] = [Object.keys(o), crypto.createHash('sha256').update(JSON.stringify(o), 'utf8').digest('hex')]; } return SHELF; }
 const shelfEqual = p => p.evaluate(async want => { const bad = []; for (const st of STORIES) { const w = want[st.id]; if (!w) { bad.push('+' + st.id); continue; } const o = {}, own = Object.keys(st).filter(k => w[0].includes(k)); for (const k of own) o[k] = st[k]; if (own.join() !== w[0].join()) { bad.push(st.id + ' keys'); continue; }
     const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(o))))].map(x => x.toString(16).padStart(2, '0')).join(''); if (h !== w[1]) bad.push(st.id); } return { n: STORIES.length, bad }; }, shelfHashes());
+// the covers below the first screen (Cov375, data/c1-….bin): the first screen's are in the code; the others change a colour into a picture and move nothing
+async function coverChecks(browser, server, base) {
+  const f = fs.readdirSync(path.join(SITE, 'data')).find(x => /^c1-/.test(x) && isB(x) === STORED); if (!f) return console.log('  (covers: this bundle has them all in its code)'); const C = x => /^data\/c1-/.test(x);
+  const look = p => p.evaluate(() => [...document.querySelectorAll('#story .lib-card:not(.ph368) > .cover, #story .cc-art')].map(e => { const r = e.getBoundingClientRect(), q = getComputedStyle(e), row = e.closest('.row368'), i = row ? [...row.querySelectorAll('.lib-card')].indexOf(e.parentElement) : -1;
+    return { id: (e.parentElement.dataset.storyId || 'hero'), i, lv: +(e.closest('.lv368') || { dataset: {} }).dataset.lv || 0, pic: q.backgroundImage !== 'none', bg: q.backgroundColor, box: [r.left, r.top + scrollY, r.width, r.height].map(x => Math.round(x * 10) / 10).join(), seen: r.top < innerHeight && r.bottom > 0 && r.left < innerWidth && r.right > 0 }; }));
+  for (const [who, w, store] of [['a new visitor', 390, {}], ['a visitor of level 4 with a story in hand', 390, { 'qissa-mylevel': '4', 'qissa-lastread': 'ashab-al-kahf', 'qissa-progress': '{"ashab-al-kahf":{"1:s1":1}}' }], ['a wide screen', 1280, {}]]) {
+    server.setRefuse(C); const c = await browser.newContext({ viewport: { width: w, height: 844 }, serviceWorkers: 'block' }); await c.addInitScript(o => { try { for (const k in o) localStorage.setItem(k, o[k]); } catch (e) {} }, { 'qissa-welcomed': '1', ...store }); const p = await c.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 200)));
+    try { await p.goto(base + 'reader.html', { waitUntil: 'commit' }); await p.waitForSelector('.lib-card:not(.skel)'); await p.waitForTimeout(400); const a = await look(p); server.setRefuse(null); await p.evaluate(() => { Cov375.busy = false; Cov375.get(); }); await p.waitForFunction(() => window.__cov375, null, { timeout: 60000 });
+      const b = new Map((await look(p)).map(x => [x.id + x.lv, x])), row = a.filter(x => x.i >= 0 && x.i < 4 && w < 860), bare = a.filter(x => !x.pic), empty = bare.filter(x => /rgba\(0, 0, 0, 0\)|transparent/.test(x.bg)), moved = a.filter(x => !b.has(x.id + x.lv) || b.get(x.id + x.lv).box !== x.box), still = [...b.values()].filter(x => !x.pic);
+      ok(`covers: ${who}: without their file every level's first four cards have their pictures (${row.length}), the others (${bare.length} of ${a.length}, ${bare.filter(x => x.seen).length} of them in view) the tile's colour; with it all have, and no card moves`,
+        row.every(x => x.pic) && !empty.length && !moved.length && !still.length && !errs.length, JSON.stringify({ row: row.filter(x => !x.pic).map(x => x.id), empty: empty.slice(0, 3), moved: moved.slice(0, 2), still: still.slice(0, 3).map(x => x.id), errs }));
+    } catch (e) { ok(`covers: ${who}`, false, String(e).slice(0, 300)); } finally { server.setRefuse(null); await c.close(); } }
+  // no cache yet, a story in hand whose picture is not in the code: the file is asked for while the skeleton is up, before the first card's data is used
+  for (const [who, store, want] of [['a new visitor', {}, false], ['a reader whose last story has its picture in the file', null, true], ['a reader who chose the newest first', { 'qissa-libsort': 'new' }, true]]) { const c = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' }); let st = store;
+    if (!st) { const q = await visitor(browser, base, false); st = { 'qissa-lastread': await q.p.evaluate(() => { const had = new Set([...document.querySelectorAll('#story .cover')].map(e => (e.className.match(/ m-(\S+)/) || [])[1])); return STORIES.find(s => { const m = (COVERS369.st[s.id] || '').split(' ')[0]; return m && !had.has(m); }).id; }) }; await q.c.close(); }
+    await c.addInitScript(o => { try { for (const k in o) localStorage.setItem(k, o[k]); } catch (e) {} const seen = window.__cov = {}; new PerformanceObserver(l => l.getEntries().forEach(e => { if (/\/data\/c1-/.test(e.name)) seen.at = e.startTime; })).observe({ type: 'resource', buffered: true }); }, { 'qissa-welcomed': '1', ...st }); const p = await c.newPage();
+    try { await p.goto(base + 'reader.html', { waitUntil: 'commit' }); await p.waitForFunction(() => window.__cov375 && window.__cov.at && window.__qissaBootedAt, null, { timeout: 60000 }); const r = await p.evaluate(() => [Math.round(__cov.at), Math.round(__qissaBootedAt)]); ok(`covers: ${who}: asked for at ${r[0]} ms, the first card's data in use at ${r[1]} ms`, (r[0] < r[1]) === want, r.join());
+    } catch (e) { ok(`covers: ${who}`, false, String(e).slice(0, 300)); } finally { await c.close(); } }
+  // 360 px on a slow line (1.4 Mbit/s, 560 ms), the reader already two rows down when the file arrives: no card shifts, and no picture that was there goes away for a frame
+  { const c = await browser.newContext({ viewport: { width: 360, height: 780 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, serviceWorkers: 'block' }); await c.addInitScript(() => { try { localStorage.setItem('qissa-welcomed', '1'); } catch (e) {} });
+    const p = await c.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 200))); try { const d = await c.newCDPSession(p); await d.send('Network.emulateNetworkConditions', { offline: false, latency: 560, downloadThroughput: 1474 * 128, uploadThroughput: 700 * 128 }); await p.goto(base + 'reader.html', { waitUntil: 'commit' }); await p.waitForSelector('.lib-card:not(.skel)', { timeout: 120000 });
+      const early = await p.evaluate(() => { scrollTo(0, 700); document.querySelectorAll('#story .row368').forEach(e => { e.scrollLeft = (getComputedStyle(e).direction === 'rtl' ? -1 : 1) * 260; }); const w = window.__w = { late: !window.__cov375, bare: 0, lost: [], moved: [], shift: [], n: 0, end: 0 }, seen = new Map(), at = new Map();
+        return new Promise(res => setTimeout(() => { new PerformanceObserver(l => l.getEntries().forEach(e => w.shift.push([Math.round(e.startTime), +e.value.toFixed(4), (e.sources || []).map(x => x.node && x.node.className).join('|').slice(0, 120)]))).observe({ type: 'layout-shift' });
+          const f = () => { w.n++; for (const e of document.querySelectorAll('#story .lib-card:not(.ph368) > .cover')) { const k = e.parentElement.dataset.storyId + '/' + ((e.closest('.lv368') || { dataset: {} }).dataset.lv || ''), q = getComputedStyle(e).backgroundImage !== 'none', b = [e.offsetLeft, e.offsetTop, e.offsetWidth, e.offsetHeight].join(); if (!q) w.bare++; if (seen.get(k) && !q) w.lost.push(k); if (at.has(k) && at.get(k) !== b) w.moved.push(k); seen.set(k, q); at.set(k, b); } if (window.__cov375 && !w.end) w.end = performance.now() + 1500; if (!w.end || performance.now() < w.end) requestAnimationFrame(f); else w.done = 1; }; f(); res(!window.__cov375); }, 400)); });
+      await p.waitForFunction(() => window.__w.done, null, { timeout: 120000 }); const w = await p.evaluate(() => { const at = window.__cov375; return { ...__w, shift: __w.shift.filter(x => Math.abs(x[0] - at) < 1200) }; });
+      ok(`covers: 360 px, a slow line: the file arrives ${early ? 'after' : 'BEFORE'} the reader has scrolled; over ${w.n} frames no card moves, no layout shift, no picture is lost for a frame`, early && w.bare > 0 && !w.lost.length && !w.moved.length && !w.shift.length && !errs.length, JSON.stringify({ early, bare: w.bare, lost: w.lost.slice(0, 3), moved: w.moved.slice(0, 3), shift: w.shift.slice(0, 4), errs }));
+    } catch (e) { ok('covers: 360 px, a slow line', false, String(e).slice(0, 300)); } finally { await c.close(); } }
+  // refused for a whole visit: the ground colour, nothing said to the reader; asked for again on the next visit, which has them all
+  { server.setRefuse(C); const { c, p } = await visitor(browser, base, true); try { await lateIn(p); await p.waitForTimeout(1500); const a = await look(p), says = await p.evaluate(() => [...document.querySelectorAll('#wait374, #toast, .toast, [role="alert"], [role="status"]')].filter(e => { const r = e.getBoundingClientRect(), q = getComputedStyle(e); return r.width && r.height && q.visibility !== 'hidden' && +q.opacity > 0.01 && e.textContent.trim(); }).map(e => e.textContent.trim().slice(0, 80)));
+      const bare = a.filter(x => !x.pic); ok(`covers: the file refused for a whole visit: ${bare.length} cards keep the tile's colour, the reader is told nothing, no page error`, bare.length > 0 && !bare.some(x => /rgba\(0, 0, 0, 0\)|transparent/.test(x.bg)) && !says.length && !p.errs.length, JSON.stringify({ n: bare.length, says, errs: p.errs }));
+      server.setRefuse(null); server.log.length = 0; await p.goto(base + 'reader.html', { waitUntil: 'load' }); await p.waitForFunction(() => window.__cov375, null, { timeout: 60000 }); await p.waitForTimeout(300); const b = await look(p); ok('covers: the next visit asks for it again and every card has its picture', server.log.some(C) && b.every(x => x.pic) && !p.errs.length, JSON.stringify({ asked: server.log.filter(C), bare: b.filter(x => !x.pic).slice(0, 3).map(x => x.id) }));
+    } catch (e) { ok('covers: the file refused for a whole visit', false, String(e).slice(0, 300)); } finally { server.setRefuse(null); await c.close(); } }
+  // kept offline: the next opening takes them from the cache while the skeleton is up
+  const { c, p } = await visitor(browser, base, true); try { await lateIn(p); await p.waitForFunction(() => window.__kept374, null, { timeout: 120000 }); server.log.length = 0; await p.goto(base + 'reader.html', { waitUntil: 'load' }); await p.waitForFunction(() => window.__cov375 && window.__qissaBootedAt, null, { timeout: 60000 });
+    const r = await p.evaluate(() => [Math.round(__cov375), Math.round(__qissaBootedAt)]); ok(`covers: the second opening takes them from the offline cache (${r[0]} ms; the stories' core ${r[1]} ms)`, !server.log.some(C), server.log.filter(C).join());
+  } catch (e) { ok('covers: the second opening', false, String(e).slice(0, 300)); } finally { await c.close(); }
+}
 async function packChecks(browser, server, base) {
   const bins = fs.readdirSync(path.join(SITE, 'data')).filter(f => /\.bin$/.test(f) && (/^o/.test(f) || isB(f) === STORED)), pk = n => 'data/' + bins.find(f => f.startsWith(n + '-')), size = f => fs.statSync(path.join(SITE, f)).size;
   const said = +(fs.readFileSync(path.join(SITE, 'index.html'), 'utf8').match(/\(~(\d+) MB\)/) || [])[1], real = JSON.parse(cp.execFileSync(process.execPath, [path.join(__dirname, 'site_size.js'), SITE, '--json'], { encoding: 'utf8' })).sum;
@@ -188,7 +236,7 @@ async function packChecks(browser, server, base) {
   // the shelf, through both ways of unpacking; a tapped story's own file before any pack
   for (const own of [false, true]) { const c = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' }); await c.addInitScript(own => { try { localStorage.setItem('qissa-welcomed', '1'); } catch (e) {} if (own) delete window.DecompressionStream; }, own);
     const p = await c.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 200))); server.log.length = 0; try { await p.goto(base + 'reader.html', { waitUntil: 'commit' }); await p.waitForSelector('.lib-card:not(.skel)'); await lateIn(p);
-      const r = await shelfEqual(p), i1 = server.log.findIndex(x => /^data\/o\d/.test(x)), i2 = server.log.findIndex(x => /^data\/p\d/.test(x)); ok(`packs: all ${r.n} stories on the page equal the repository reader's, key order too (${own ? 'the reader\'s own unpacker' : 'DecompressionStream'})`, !r.bad.length && r.n === Object.keys(shelfHashes()).length && !errs.length && await p.evaluate(o => (typeof DecompressionStream === 'undefined') === o, own), r.bad.slice(0, 5).join(' ') + errs.join(' | '));
+      const r = await shelfEqual(p), i1 = server.log.findIndex(x => /^data\/o\d/.test(x)), i2 = server.log.findIndex(x => /^data\/p\d/.test(x)); ok(`packs: all ${r.n} stories on the page equal the repository reader's, key order too (${own ? 'the reader\'s own unpacker' : 'DecompressionStream'})`, !r.bad.length && r.n === Object.keys(shelfHashes()).length && !errs.length && await p.evaluate(o => (typeof DecompressionStream === 'undefined') === o, own), r.bad.slice(0, 5).join(' ') + errs.join(' | ') + (r.n === Object.keys(shelfHashes()).length ? '' : ` the bundle has ${r.n} stories, the source tree beside this test ${Object.keys(shelfHashes()).length}: run it from the tree the bundle was built from`));
       if (!own) ok('packs: the first story comes from its own small file, before the packs', i1 >= 0 && i1 < i2, i1 + ' ' + i2);
       if (!own) { const g = await p.evaluate(() => { const o = {}; for (const k of ['IRAB_MODEL', 'INSAF', 'ILAL', 'ISTILAH372', 'USUL', 'BAB_MODEL', 'FIGURE_MODEL', 'ISHTIQAQ_LAW', 'ALFIYYA_JSON', 'AMTHAL', 'ALFCOURSE358', 'ALFTEXT371', 'IZTEXT371', 'IBARI365', 'SILA365', 'JANA365', 'HURUF371', 'QATR368', 'TASHKIL369', 'TASHKIL369_T', 'TASHKIL369_F', 'TASHKIL369_E', 'GRAMMAR', 'CATECHISM']) o[k] = JSON.stringify((0, eval)(k)); return o; }), src = fs.readFileSync(path.join(__dirname, '../prototype/reader.html'), 'utf8'), no = Object.keys(g).filter(k => { const a = src.indexOf('\nconst ' + k + ' = '); if (a < 0) return true; const e = src.indexOf('\n', a + 1), t = src.slice(a + k.length + 10, e).replace(/;$/, ''); return JSON.stringify(t.startsWith('JSON.parse(') ? JSON.parse(JSON.parse(t.slice(11, -1))) : JSON.parse(t)) !== g[k]; }); ok('packs: the grammar and the engines\' tables equal the repository reader\'s (24 tables)', !no.length, no.join(' ')); }
     } finally { await c.close(); } }
@@ -212,7 +260,36 @@ async function storedChecks(browser, server, base) {
       await p.waitForFunction(() => window.__kept374, null, { timeout: 120000 }); server.setRefuse(() => true); await c.setOffline(true); await p.goto(base + 'reader.html', { waitUntil: 'load' }); await p.waitForSelector('.lib-card:not(.skel)', { timeout: 60000 }); await lateIn(p); const o = await shelfEqual(p); ok(`stored: files ${what} — the next visit is whole offline`, !o.bad.length, o.bad.slice(0, 3).join(' '));
     } catch (e) { ok(`stored: files ${what}`, false, String(e).slice(0, 300)); } finally { server.setLie(null); server.setRefuse(null); await c.close(); } }
 }
+// ---- (v380-WEB) an update that is disturbed: tools/sw_test.js in a real browser, with this bundle's own files
+async function midChecks(browser, server, base, prev) {
+  const next = makeNextBuild(SITE), swState = p => p.evaluate(async () => { const g = await navigator.serviceWorker.getRegistration(), s = w => w ? w.state : '-'; return { active: s(g.active), waiting: s(g.waiting), installing: s(g.installing), caches: await caches.keys() }; });
+  const settled = async (root, ru) => { server.setRoot(root, ru); const v = await visitor(browser, base, true); await v.p.waitForFunction(() => window.BODY341 && BODY341.ready(), null, { timeout: 180000 }); await v.p.reload({ waitUntil: 'load' }); await v.p.waitForFunction(() => navigator.serviceWorker.controller && window.BODY341 && BODY341.ready(), null, { timeout: 180000 }); await v.p.waitForTimeout(1500); return v; };
+  const newFile = rel => /^(app-|data\/)/.test(rel);
+  { // the old page clears its cache ten times a second, from before the new build is asked for until it has taken over
+    const { c, p } = await settled(SITE, RULES);
+    try { server.setRoot(next.dir, next.rules); await p.evaluate(async () => { window.__pr380 = setInterval(() => BODY341.prune(), 100); (await navigator.serviceWorker.getRegistration()).update().catch(() => {}); });
+      const t = Date.now(); let k = []; for (; Date.now() - t < 90000;) { k = (await swState(p)).caches; if (k.includes(next.cache) && !k.includes(next.oldCache)) break; await p.waitForTimeout(250); }
+      await p.waitForTimeout(1500); await p.evaluate(() => clearInterval(window.__pr380)); console.log('  the new worker took over after ' + (Date.now() - t - 1500) + ' ms: ' + JSON.stringify(await swState(p)));
+      p.errs.length = 0; await c.setOffline(true); await p.goto(base + 'reader.html', { waitUntil: 'load' }); await p.waitForSelector('.lib-card:not(.skel)', { timeout: 60000 }); await p.locator('.lib-card:not(.skel)').first().click(); await p.waitForSelector('#story .word', { timeout: 60000 }); await lateIn(p);
+      ok('disturbed update: an old page that clears its cache all the while does not take a file from the new build (offline: the new code, a story, the late code)', await p.evaluate(() => window.__qissaBuild372 === 'next') && !p.errs.length, p.errs.slice(0, 3).join(' | '));
+    } catch (e) { ok('disturbed update: the old page clears its cache', false, String(e).slice(0, 300) + ' ' + JSON.stringify(await swState(p).catch(() => null))); } finally { await c.close(); } }
+  { // the update never gets its files, then there is no network: the old build opens whole
+    const { c, p } = await settled(SITE, RULES);
+    try { server.setRoot(next.dir, next.rules); server.setRefuse(newFile); await p.goto(base + 'reader.html', { waitUntil: 'load' }); await p.waitForSelector('.lib-card:not(.skel)'); await p.waitForTimeout(4000); p.errs.length = 0; await c.setOffline(true);
+      await p.goto(base + 'reader.html', { waitUntil: 'load' }); await p.waitForSelector('.lib-card:not(.skel)', { timeout: 60000 }); await lateIn(p);
+      ok('disturbed update: an update that never got its files leaves the old build whole offline', await p.evaluate(() => window.__qissaBuild372 !== 'next' && !document.getElementById('lost380')) && !p.errs.length, p.errs.slice(0, 3).join(' | '));
+    } catch (e) { ok('disturbed update: the files never come', false, String(e).slice(0, 300)); } finally { server.setRefuse(null); await c.close(); } }
+  if (prev) { // the same from a build whose worker stored the page ahead of its files (v487 and before): the page says so, and opens when the network is back
+    const ru = fs.existsSync(prev + '.headers.json') ? JSON.parse(fs.readFileSync(prev + '.headers.json', 'utf8')) : Object.assign({}, RULES, { common: {} }), { c, p } = await settled(prev, ru);
+    try { server.setRoot(next.dir, next.rules); server.setRefuse(newFile); await p.goto(base + 'reader.html', { waitUntil: 'load' }); await p.waitForTimeout(4000); await c.setOffline(true); await p.goto(base + 'reader.html', { waitUntil: 'load' }).catch(() => {});
+      await p.waitForSelector('#lost380', { state: 'visible', timeout: 20000 }); const m = await p.evaluate(() => ({ t: [...document.querySelectorAll('#lost380 p')].map(x => x.lang + ': ' + x.textContent), b: document.querySelector('#lost380 button').getBoundingClientRect().height, over: document.documentElement.scrollWidth > innerWidth, csp: window.__csp372 })); console.log('  ' + JSON.stringify(m)); if (arg('--shot', null)) await p.screenshot({ path: arg('--shot') });
+      server.setRefuse(null); p.errs.length = 0; await c.setOffline(false); await p.waitForSelector('.lib-card:not(.skel)', { timeout: 60000 }); await lateIn(p);
+      ok('disturbed update from ' + path.basename(prev) + ': without its files the page says that the update is not complete (EN, TR), and opens by itself when the network is back', m.t.length === 2 && /^en: .+/.test(m.t[0]) && /^tr: .+/.test(m.t[1]) && m.b >= 44 && !m.over && !m.csp.length && await p.evaluate(() => window.__qissaBuild372 === 'next' && !document.getElementById('lost380')) && !p.errs.length, JSON.stringify(m) + p.errs.slice(0, 3).join(' | '));
+    } catch (e) { ok('disturbed update from ' + path.basename(prev), false, String(e).slice(0, 300) + ' ' + p.errs.slice(0, 3).join(' | ')); } finally { server.setRefuse(null); await c.close(); } }
+  server.setRoot(SITE, RULES); fs.rmSync(next.dir, { recursive: true, force: true });
+}
 // ---- (v374-WEB) from the build that is live now to this one
+const prevOne = async (browser, server, base, pv) => { try { await prevChecks(browser, server, base, pv); } catch (e) { ok('update from ' + path.basename(pv) + ': the run completed', false, String(e).slice(0, 400)); } };   // one previous build failing does not hide the next
 async function prevChecks(browser, server, base, prev) {
   // a release always moves the worker's stamp (release.py); a bundle built between two releases still carries the live one: this copy gets the next
   const stamp = d => +fs.readFileSync(path.join(d, 'sw.js'), 'utf8').match(/const CACHE = 'qissa-v(\d+)'/)[1], v = stamp(prev); let site = SITE, tmp = null;
@@ -220,18 +297,23 @@ async function prevChecks(browser, server, base, prev) {
   const ru = fs.existsSync(prev + '.headers.json') ? JSON.parse(fs.readFileSync(prev + '.headers.json', 'utf8')) : Object.assign({}, RULES, { common: {} });
   server.setRoot(prev, ru); const { c, p } = await visitor(browser, base, true);
   try {
-    await p.waitForFunction(() => BODY341.ready(), null, { timeout: 180000 }); await p.reload({ waitUntil: 'load' }); await p.waitForFunction(() => navigator.serviceWorker.controller && BODY341.ready(), null, { timeout: 180000 });
+    await p.waitForFunction(() => window.BODY341 && BODY341.ready(), null, { timeout: 180000 }); await p.reload({ waitUntil: 'load' }); await p.waitForFunction(() => navigator.serviceWorker.controller && window.BODY341 && BODY341.ready(), null, { timeout: 180000 });
     await p.evaluate(() => { state.progress['x374'] = { a: 1 }; localStorage.setItem('qissa-progress', JSON.stringify(state.progress)); });
     server.setRoot(site, RULES); server.log.length = 0; const core = fs.readFileSync(path.join(SITE, 'reader.html'), 'utf8').match(/<script src="(app-[0-9a-f]{10}(?:\.b)?\.js)"/)[1]; let on = '';
     for (let i = 0; i < 8 && on !== core; i++) { await p.goto(base + 'reader.html', { waitUntil: 'load' }); await p.waitForSelector('.lib-card:not(.skel)'); on = await p.evaluate(() => [...document.scripts].map(s => s.getAttribute('src')).filter(s => /^app-/.test(s || ''))[0]); await p.waitForTimeout(500); }
-    await p.waitForFunction(() => BODY341.ready(), null, { timeout: 180000 }); await p.locator('.lib-card:not(.skel)').first().click(); await p.waitForSelector('#story .word'); await fullWord(p);
+    await p.waitForFunction(() => window.BODY341 && BODY341.ready(), null, { timeout: 180000 }); await p.locator('.lib-card:not(.skel)').first().click(); await p.waitForSelector('#story .word'); await fullWord(p);
     ok('update: a reader of the previous build gets this one whole (core, late code, a word\'s full sheet), the progress kept', on === core && !p.errs.length && await p.evaluate(() => !!state.progress.x374), on + ' ' + p.errs.slice(0, 3).join(' | '));
     { const got = [...new Set(server.log.filter(x => /^(data\/|app-)/.test(x) && fs.existsSync(path.join(SITE, x))))], n = got.reduce((a, f) => a + fs.statSync(path.join(SITE, f)).size, 0); console.log(`  update from ${path.basename(path.dirname(prev))}/${path.basename(prev)}: ${got.length} hashed files asked for, ${n} bytes on disk`); const s = await shelfEqual(p); if (PACKED.test('data/' + fs.readdirSync(path.join(SITE, 'data')).find(f => /\.bin$/.test(f)))) ok('update: every story is the new build\'s', !s.bad.length, s.bad.slice(0, 4).join(' ')); }
     const own = new Set([...fs.readdirSync(SITE), ...fs.readdirSync(path.join(SITE, 'data'))]); let left = [];
     for (let i = 0; i < 40; i++) { left = (await p.evaluate(async () => (await (await caches.open('qissa-data')).keys()).map(r => r.url.split('/').pop()))).filter(f => !own.has(f)); if (!left.length) break; await p.waitForTimeout(500); }
     ok('update: no file of the previous build stays in the offline cache', !left.length, left.join(' '));
-    await c.setOffline(true); await p.goto(base + 'reader.html', { waitUntil: 'load' }); await p.waitForSelector('.lib-card:not(.skel)'); await p.waitForFunction(() => BODY341.ready(), null, { timeout: 120000 });
-    ok('update: and it works offline', !p.errs.length, p.errs.slice(0, 3).join(' | '));
+    console.log('  before the offline reload: ' + JSON.stringify(await p.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); const s = w => w && w.scriptURL.split('/').pop() + ':' + w.state; return { ctrl: s(navigator.serviceWorker.controller), active: s(r && r.active), waiting: s(r && r.waiting), installing: s(r && r.installing), caches: await caches.keys() }; })));
+    await c.setOffline(true); let late = '';
+    try { await p.goto(base + 'reader.html', { waitUntil: 'load' }); await p.waitForSelector('.lib-card:not(.skel)'); await p.waitForFunction(() => window.BODY341 && BODY341.ready(), null, { timeout: 120000 }); }
+    catch (e) { late = String(e).split('\n')[0].slice(0, 160) + ' — still waiting for: ' + ([...p.pend.values()].slice(0, 8).join(' ') || 'nothing');
+      try { const ws = c.serviceWorkers(); late += ' — workers: ' + ws.length + ' ' + JSON.stringify(await Promise.race([Promise.all(ws.map(w => w.evaluate(async () => ({ url: self.location.href, state: self.serviceWorker && self.serviceWorker.state, reg: ['installing', 'waiting', 'active'].map(k => k + ':' + (self.registration[k] ? self.registration[k].state : '-')).join(' '), keys: Object.fromEntries(await Promise.all((await caches.keys()).map(async k => { const ks = await (await caches.open(k)).keys(); return [k, ks.length + ' ' + ks.map(q => q.url.split('/').pop()).filter(n => !/^[bpo]\d+-/.test(n)).slice(0, 12).join(',')]; }))), caches: await caches.keys(), shell: await Promise.all((await caches.keys()).filter(k => /^qissa-v/.test(k)).map(async k => k + ':' + (await (await caches.open(k)).keys()).length + ':' + !!(await (await caches.open(k)).match('./reader.html')))) })))), new Promise(r => setTimeout(() => r('worker did not answer in 5 s'), 5000))])); } catch (e2) { late += ' — workers: ' + String(e2).slice(0, 120); }
+      await p.waitForTimeout(10000); try { await p.goto(base + 'reader.html', { waitUntil: 'load', timeout: 30000 }); await p.waitForSelector('.lib-card:not(.skel)', { timeout: 30000 }); late += ' — a second offline reload 10 s later: opens'; } catch (e3) { late += ' — a second offline reload 10 s later: ' + String(e3).split('\n')[0].slice(0, 100) + ', waiting for ' + ([...p.pend.values()].slice(0, 6).join(' ') || 'nothing'); } }
+    ok('update: and it works offline', !late && !p.errs.length, late || p.errs.slice(0, 3).join(' | '));
   } finally { await c.close(); server.setRoot(SITE, RULES); if (tmp) fs.rmSync(tmp, { recursive: true, force: true }); }
 }
 
@@ -247,17 +329,21 @@ async function prevChecks(browser, server, base, prev) {
     document.addEventListener('securitypolicyviolation', e => window.__csp372.push(e.violatedDirective + ' ' + e.blockedURI + ' ' + (e.sourceFile || '') + ':' + (e.lineNumber || '')));
     try { localStorage.setItem('qissa-welcomed', '1'); } catch (e) {}
   });
-  const errs = [], csp = [], badReq = [];
+  const errs = [], csp = [], badReq = [], UNSEEN = 'pictures/launch-test-0000000002.png'; let unseen = false;   // the one request this test makes in order to see it fail; `unseen` is true during that step alone (offline, a picture never seen): the same address failing at any other moment counts
   const watch = p => {
     p.on('pageerror', e => errs.push('pageerror ' + String(e).slice(0, 300)));
-    p.on('console', m => { if (m.type() === 'error') errs.push('console ' + m.text().slice(0, 300)); if (/Content Security Policy/i.test(m.text())) csp.push(m.text().slice(0, 300)); });
-    p.on('requestfailed', q => { const f = q.failure() && q.failure().errorText; if (!/ERR_INTERNET_DISCONNECTED|ERR_ABORTED/.test(f || '')) badReq.push(q.url() + ' ' + f); });
+    p.on('console', m => { if (m.type() === 'error' && !(unseen && ((m.location() || {}).url || '').endsWith('/' + UNSEEN))) errs.push('console ' + m.text().slice(0, 300)); if (/Content Security Policy/i.test(m.text())) csp.push(m.text().slice(0, 300)); });
+    p.on('requestfailed', q => { const f = q.failure() && q.failure().errorText; if (!/ERR_INTERNET_DISCONNECTED|ERR_ABORTED/.test(f || '') && !(unseen && q.url().endsWith('/' + UNSEEN))) badReq.push(q.url() + ' ' + f); });
     p.on('response', r => { if (r.status() >= 400) badReq.push(r.url() + ' ' + r.status()); });
   };
   const page = await ctx.newPage(); watch(page);
   const ms = async (k, fn) => { const t = Date.now(); const v = await fn(); T[k] = Date.now() - t; return v; };
   const readCsp = async () => { try { return await page.evaluate(() => window.__csp372.slice()); } catch (e) { return []; } };
   let next = null; const LATE = JSON.parse((fs.readFileSync(path.join(SITE, 'reader.html'), 'utf8').match(/\bcode:(\[[^\]]*\])/) || [0, '[]'])[1]);
+  const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1].split(',') : null;   // (v375-WEB) --only split,covers,packs,stored,mid,prev: those steps alone, while one of them is being worked on; never the proof of a release
+  if (only) { const D = { split: () => splitChecks(browser, server, base, LATE), index: () => indexCheck(browser, server, base), covers: () => coverChecks(browser, server, base), packs: () => packChecks(browser, server, base), stored: () => storedChecks(browser, server, base), mid: () => midChecks(browser, server, base, arg('--prev', null) && path.resolve(arg('--prev'))),
+      prev: async () => { for (let i = 2; i < process.argv.length; i++) if (process.argv[i] === '--prev') await prevOne(browser, server, base, path.resolve(process.argv[i + 1])); } };
+    try { for (const k of only) await D[k](); } catch (e) { ok('the steps «' + only + '»', false, String(e).slice(0, 500)); } await browser.close(); if (server) server.srv.close(); console.log('\nONLY ' + only.join() + ': ' + failed + ' failure(s)'); process.exit(failed ? 1 : 0); }
   try {
     // (1) the entrance page
     const resp = await ms('entrance load', () => page.goto(base, { waitUntil: 'load' }));
@@ -313,20 +399,28 @@ async function prevChecks(browser, server, base, prev) {
     const after = await page.evaluate(async () => ({ build: window.__qissaBuild372 || null, keys: await caches.keys(), app: [...document.scripts].map(s => s.getAttribute('src')).filter(s => /^app[-.]/.test(s || '')) }));
     ok('after the update the page runs the NEW code (its own app-<hash>.js)', after.build === 'next' && (after.app[0] === next.app || next.app === 'app.js'), JSON.stringify(after));
     ok('the old build\'s cache is gone, the new one is in place', after.keys.includes(next.cache) && !after.keys.includes(next.oldCache), JSON.stringify(after.keys));
-    await ctx.setOffline(true);
-    await page.goto(base + 'reader.html', { waitUntil: 'load' }); await page.waitForSelector('.lib-card', { timeout: 120000 });
-    await page.locator('.lib-card').first().click(); await page.waitForSelector('.sentence .word', { timeout: 120000 });
-    if (server) { pic.push(await PIC(1), !(await PIC(2)), await page.evaluate(() => caches.match('pictures/launch-test-0000000001.png', { cacheName: 'qissa-pictures' }).then(r => !!r)));
-      ok('a picture seen once stays, offline and after an update; one never seen fails quietly (the page keeps its drawn cover)', pic.every(x => x), JSON.stringify(pic)); }
-    ok('the new build works offline, with its own code', await page.evaluate(() => window.__qissaBuild372 === 'next'));
-    if (LATE.length) { await page.waitForFunction(() => BODY341.ready(), null, { timeout: 120000 }); ok('its late code is the new build\'s too, offline', await page.evaluate(() => window.__qissaLate374 === 'next')); }
+    // (v380-WEB) named and by itself: after an update the first start without a network has hung now and then on a loaded machine (v487 too); what the
+    // worker was doing is written down, and the steps after it still run
+    const wst = () => page.evaluate(async () => { const g = await navigator.serviceWorker.getRegistration(), s = w => w ? w.state : '-'; return 'active ' + s(g.active) + ', waiting ' + s(g.waiting) + ', installing ' + s(g.installing) + ', ' + (await caches.keys()).join(); }).catch(e => 'the page does not answer');
+    const before = await wst(), t0 = Date.now();
+    try {
+      await ctx.setOffline(true);
+      await page.goto(base + 'reader.html', { waitUntil: 'load' }); await page.waitForSelector('.lib-card', { timeout: 120000 });
+      await page.locator('.lib-card').first().click(); await page.waitForSelector('.sentence .word', { timeout: 120000 });
+      if (server) { const one = await PIC(1); unseen = true; const two = !(await PIC(2)); await page.waitForTimeout(400); unseen = false; pic.push(one, two, await page.evaluate(() => caches.match('pictures/launch-test-0000000001.png', { cacheName: 'qissa-pictures' }).then(r => !!r)));
+        ok('a picture seen once stays, offline and after an update; one never seen fails quietly (the page keeps its drawn cover)', pic.every(x => x), JSON.stringify(pic)); }
+      ok('the new build works offline, with its own code', await page.evaluate(() => window.__qissaBuild372 === 'next'));
+      if (LATE.length) { await page.waitForFunction(() => window.BODY341 && BODY341.ready(), null, { timeout: 120000 }); ok('its late code is the new build\'s too, offline', await page.evaluate(() => window.__qissaLate374 === 'next')); }
+    } catch (e) { const at = Date.now() - t0; await page.waitForTimeout(5000); let again = 'opens'; try { await page.goto(base + 'reader.html', { waitUntil: 'load', timeout: 30000 }); await page.waitForSelector('.lib-card', { timeout: 30000 }); } catch (e2) { again = 'hangs too'; }
+      ok('THE FIRST START WITHOUT A NETWORK AFTER AN UPDATE opens', false, `no page after ${at} ms (${String(e).split('\n')[0].slice(0, 90)}); the workers before it: ${before}; after it: ${await wst()}; a second start 5 s later: ${again}`); }
     await ctx.setOffline(false);
     csp.push(...await readCsp());
     if (server) server.setRoot(SITE, RULES);
     if (server && LATE.length) { await splitChecks(browser, server, base, LATE); await indexCheck(browser, server, base); }
-    if (server && fs.readdirSync(path.join(SITE, 'data')).some(f => /\.bin$/.test(f))) await packChecks(browser, server, base);
+    if (server && fs.readdirSync(path.join(SITE, 'data')).some(f => /\.bin$/.test(f))) { await coverChecks(browser, server, base); await packChecks(browser, server, base); }
     if (server && STORED) await storedChecks(browser, server, base);
-    if (server) for (let i = 2; i < process.argv.length; i++) if (process.argv[i] === '--prev') await prevChecks(browser, server, base, path.resolve(process.argv[i + 1]));
+    if (server) await midChecks(browser, server, base, arg('--prev', null) && path.resolve(arg('--prev')));
+    if (server) for (let i = 2; i < process.argv.length; i++) if (process.argv[i] === '--prev') await prevOne(browser, server, base, path.resolve(process.argv[i + 1]));
   } catch (e) {
     ok('the launch run completed', false, String(e).slice(0, 500));
     csp.push(...await readCsp());

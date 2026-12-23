@@ -47,6 +47,7 @@ CACHE = [
     (rf"^(?:data/)?{HASHED}$", LONG),                          # one name, one content, forever
     (r"^pictures/[a-z0-9-]+-[0-9a-f]{10}\.(?:webp|avif|jpg|png)$", LONG),   # (v375-WEB) named by content (tools/picture.py)
     (r"^narration/.*-[0-9a-f]{10}\.(?:m4a|aac|mp3|ogg|opus)$", LONG),
+    (r"^narration/.*\.json$", NOCACHE),                        # the lists of recordings: they name the files, so a corrected clip is heard at the next listen
     (r"^icons/", "public, max-age=604800"),
     (r"^narration/", "public, max-age=604800"),
     (r"", "public, max-age=3600"),
@@ -157,7 +158,7 @@ def write_htaccess(site, policy, version):
     for k, v in H.items(): L.append(f'  Header always set {k} "{v}"')
     L += ['  Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == \'on\'"',
           "  # ---- cache classes (FilesMatch sees the file's name; .br/.gz copies are the same class as their file)",
-          '  <FilesMatch "\\.(html)(\\.br|\\.gz)?$|^manifest\\.webmanifest(\\.br|\\.gz)?$|^sw\\.js(\\.br|\\.gz)?$">',
+          '  <FilesMatch "\\.(html)(\\.br|\\.gz)?$|^manifest\\.webmanifest(\\.br|\\.gz)?$|^sw\\.js(\\.br|\\.gz)?$|\\.json$">',   # .json: only narration/ has any (the lists of recordings)
           f'    Header set Cache-Control "{NOCACHE}"', "  </FilesMatch>",
           f'  <FilesMatch "^{HASHED}(\\.br|\\.gz)?$">', f'    Header set Cache-Control "{LONG}"', "  </FilesMatch>",
           '  <FilesMatch "\\.(png|ico|m4a|aac|mp3|ogg|opus|wav|woff2?|ttf|otf|webp|jpe?g)$">', '    Header set Cache-Control "public, max-age=604800"', "  </FilesMatch>",
@@ -214,6 +215,9 @@ location ~ "^/(?:data/)?{HASHED}$" {{   # quoted: nginx reads a bare {{10}} as a
 location ~ \\.(?:html|webmanifest)$ {{
     add_header Cache-Control "{NOCACHE}" always;
 {add('    ')}}}
+location ~ ^/narration/.*\\.json$ {{   # the lists of recordings
+    add_header Cache-Control "{NOCACHE}" always;
+{add('    ')}}}
 location = / {{
     add_header Cache-Control "{NOCACHE}" always;
 {add('    ')}}}
@@ -256,6 +260,8 @@ def main():
     out = Path(a[a.index("--out") + 1]).resolve() if "--out" in a else APP / "dist"
     v = sw_version(); name = f"qissa-web-v{v}"; site = out / name
     t0 = time.time()
+    # (v379-WEB) a page whose i'rab model was fitted on other stories trains it itself, in one task of many seconds: no bundle is made of it
+    if subprocess.run(["node", str(APP / "tools/model_fits.js")]).returncode: sys.exit("web_release.py: no bundle made, the page's model is stale")
     if site.exists(): shutil.rmtree(site)
     old = out / f"{name}.b"
     if old.exists(): shutil.rmtree(old)
