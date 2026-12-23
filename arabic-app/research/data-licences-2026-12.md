@@ -159,3 +159,9 @@ other works by the same author (e.g. 1539, 3253, 4905), which only errs on the s
   from three other books.
 - No vowel of this corpus, of any class, was ever a label: the plug has been `ship: false` from its first day and is in no bundle.
 - The letters came from the Shamela dump, not from Tashkeela's files.
+- **Ruled by the coordinator (2026-12-23): table L stays.** The wall keeps out Tashkeela's files and its vowels; the letters of a classical text from the Shamela
+  dump, vowelled by our own teacher, do not come from it. **The teacher saw no walled vowel in its training.** It is round 2's seed 372, taught on
+  7,960 rows of the shelf, 3,497 of the Qurʾān roles (TRAIN sūras), 289 of the owner's TRAIN records, and 515 + 454 rows of the classical iʿrāb books
+  (Qurʾān, ḥadīth), from the base CAMeLBERT-CA (Apache-2.0); so its own log says (`args.json`, sources «ship»).
+  Its choice file (step, seed) did hold 2,750 rows of `devside_vowel.jsonl`, part of them Tashkeela's; the choice is the same without them.
+- **When L is built again for another cause, these three books are left out.**

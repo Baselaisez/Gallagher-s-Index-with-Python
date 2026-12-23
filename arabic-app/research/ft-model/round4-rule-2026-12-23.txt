@@ -1,0 +1,22 @@
+ROUND 4: THE RULE BY WHICH A NEW STUDENT (s7) MAY REPLACE s6
+Written and fixed 2026-12-23, before any training of round 4. Accepted by the coordinator the same day.
+
+System compared: page with the second table (G2), the page's list for open words (idea A, closeness 3.5), and the student. The same system with s6 is the
+other side. Same words, paired; 95 % intervals over sentences (10,000 resamples, seed 374). Whole word unless said otherwise.
+s7 replaces s6 only if ALL hold:
+ 1. books C, closed half: the lower bound of the gain is above 0.
+ 2. owner DEV, typed DEV and the closed half of the fresh chains: no lower bound below -1.0 point.
+ 3. endings on the closed half of C: the lower bound is above -0.3 point.
+ 4. roles on the open role rows: at most 0.5 point below s6.
+ 5. the page's certain set is identical, and no answer of the student is ever shown as certain. (This stands where round 3 had a certain bar, by which
+    s6 could not be judged.)
+The training step is chosen on rows held out of the training material, never on these sets.
+Reported beside it, deciding nothing: of the forms of C's closed half that round 3's training never held, how many s7 gets right and how many s6 does.
+That is what the new vocabulary is for; a gain that comes from elsewhere must be seen as such.
+
+The closed half: sentences of devside_vowel.jsonl (without its Quran genre) and of the fresh chains whose sha256("gap377|" + set + "|" + id) begins with an
+odd byte: 1,250 sentences, 1,105 of them of C. The list of their ids has sha256 f6d9bf853a0727e8…. The other half was read for the engines' list of missing
+readings and may not decide. Before the split, about 110 words of C had been read by eye, from both halves, to sort the kinds of error.
+Not used: the exam (spent), any TEST record, any locked set.
+Sources: rights-clean by default (our stories, madrasa books, the owner's TRAIN gold). The vowels of the old prints of v373-CORP, of al-Tibyan and of
+Suwar min hayat al-sahaba stay out until the owner has answered.
