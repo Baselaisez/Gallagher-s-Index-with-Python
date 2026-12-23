@@ -27845,7 +27845,7 @@ JumlaMahallEngine.audit = function (opt) { opt = opt || {}; if (this._audit && !
   const R = {}, C = [], bump = (s, k) => { const x = R[s] || (R[s] = { auth: 0, agree: 0, silent: 0, contra: 0, eng: 0, engOnly: 0 }); x[k]++; };
   const PART = /^(قد|وقد|فقد|لقد|لا|ولا|فلا|لم|ولم|فلم|ما|وما|لن|ولن|و|ف|سوف)$/, B = x => this.S(x).replace(/[^ء-ي]/g, "");
   /* (v368-N) a line that names only the clause's maḥall («وَالْجُمْلَةُ فِي مَحَلِّ جَرٍّ», no seat) agrees with a verdict of that maḥall */
-  const ok = (a, e) => a.seat === e.seat || (a.seat === "other" && !!a.m && a.m === e.mahall) || (e.alt && (a.seat === e.alt || (e.alt === "none" && a.m === "none"))) || (a.seat === "jawab" && /^jawab/.test(e.seat)) || (/^jawab/.test(e.seat) && a.seat === "jawab");
+  const ok = (a, e) => a.seat === e.seat || (a.seat === "other" && !!a.m && a.m === e.mahall) || (e.alt && (a.seat === e.alt || (e.alt === "none" && a.m === "none"))) || (a.seat === "jawab" || a.both378) && /^jawab/.test(e.seat) || (/^jawab/.test(e.seat) && a.seat === "jawab");
   let n = 0;
   for (const st of STORIES) for (const ch of (st.chapters || [])) for (const sn of (ch.sentences || [])) { const T = sn.tokens || []; if (!T.length) continue; let rows = null;
     try { rows = SentenceAnalyzer.analyze(T.map(t => t.s.full).join(" ")); } catch (e) { continue; } if (rows.length !== T.length) continue; n++;
@@ -47224,6 +47224,11 @@ class TawkidEngine {
    · speech — after «قَالَ:» with its colon the speech has begun, no doer follows: a noun with tanwīn there, no name, is a khabar («قَالَ: شَرَارَةٌ وَقَعَتْ فِي جُبَّتِكَ»), and
      so is «مِنْ …» standing alone («قَالَ: مِنْ كِنَانَةَ»). Where a verb of saying comes next, the line is another speaker's turn: silent;
    · ka — a sentence that opens with «كَالـ» and seats nothing in rafʿ: «كَالتُّرَابِ وَالرَّمْلِ»: «[وَذٰلِكَ] كَـ…» (before a sun letter too);
+   · def — (v376-RUL) the way the books of fiqh define: «وَفِي الشَّرْعِ: عَقْدٌ يَرْتَفِعُ بِهِ …», «وَعِنْدَ الشَّافِعِيِّ فَرْضٌ». The clause opens with «فِي الشَّرْعِ / اللُّغَةِ …» or «عِنْدَ» + its men, and all it
+     then says is an indefinite in rafʿ: a judgement, a term or a described noun. What is defined was just named, so it is left unsaid (Alfiyya 138, Ibn ʿAqīl 1:243 «وَحَذْفُ مَا يُعْلَمُ جَائِزٌ كَمَا ... تَقُولُ
+     زَيْدٌ بَعْدَ مَنْ عِنْدَكُمَا»; the grammarians' own «وَعِنْدَ الْأَخْفَشِ مَوْصُولَةٌ»). A second noun in rafʿ in the clause («وَعِنْدَ زَيْدٍ كِتَابٌ», no judgement, «هُوَ فَرْضٌ») leaves it silent;
+   · agree — (v376-RUL) WHICH pronoun is unsaid: a derived khabar carries one and agrees with it, a jāmid one carries none (Alfiyya 123, 1:205 «وَالْمُفْرَدُ الْجَامِدُ فَارِغٌ وَإِنْ ... يُشْتَقَّ فَهْوَ ذُو ضَمِيرٍ مُسْتَكِنّْ»):
+     «فَمُفْرَدَةٌ» هِيَ, «فَحَرْفَانِ» هُمَا; behind «شَرَارَةٌ» or «خَمْسٌ» the engine cannot know and says «هُوَ / هِيَ», the pronoun that returns to what was asked about;
    · like — the teacher's «، نَحْوُ …» and «، مِثْلُ …» behind a comma: «[ذٰلِكَ] مِثْلُ …», whatever word was cited before the comma. */
 class Jawab378 {
   static off = new Set();
@@ -47245,7 +47250,23 @@ class Jawab378 {
     if (/\u064F\u0651?ونَ$|َانِ$/.test(r.w)) return this.ends(F, i + 1, true);
     if (/^(إلا|الا)$/.test(p.b) && /[\u064C\u064D]\u0651?$/.test(r.w)) return true; if (/\u064C\u0651$/.test(r.w)) return a < 0 && ( this.ends(F, i + 1, true) || !!n && n.verb && /^وَ/.test(n.w)); if (/^فَأَ[ء-ي]ْ[ء-ي]َ[ء-ي]ُ$/.test(r.w)) return !!n && n.b === "من"; return /ُ$/.test(r.w) && !r.stop && !!n && (n.c === "jarr" || /\u0650\u0651?ينَ$/.test(n.w)) && this.ends(F, i + 1, false); }
   static ka(F, i){ return i === 0 && /^كَال/.test(F[0].w) && F[0].c === "jarr" && !F.some(x => x.verb || x.noun && x.c === "raf"); }
-  static read(F, i){ const r = F[i]; if (!r || r.verb) return null; const S = { reply: ["mubtadaJawab", "هُوَ"], count: ["mubtadaJawab", "هُوَ / هِيَ"], fa: ["mubtadaFa", "هُوَ"], speech: ["mubtadaJawab", i > 0 && F[i - 1].b === "قلت" || r.b === "من" ? "أَنَا" : /ة$/.test(r.b) ? "هِيَ" : "هُوَ"], ka: ["mubtadaNahw", "ذٰلِكَ"], like: ["mubtadaNahw", "ذٰلِكَ"] }; for (const id in S) if (!this.off.has(id) && this[id](F, i)) return { id, seat: S[id][0], taqdir: S[id][1] }; return null; }
+  // >>> v376-RUL
+  static TERM = /^(شرع|شريعة|لغة|اصطلاح|عرف|حقيقة)$/;
+  static JUDGE = /^(فرض|واجب|سنة|مستحب|مندوب|مكروه|مباح|حلال|حرام|جائز|باطل|فاسد|صحيح|لازم|شرط|ركن|طاهر|نجس|معرب|مبني|زائد|أصلي|موصول)ة?$/;
+  static SEATS = /^(خبر|فعل|فاعل|اسم|حرف|صفة|بدل|حال|عطف|جمع)$/;
+  static PRAY = /^(رحمه|رحمها|رحمهم|رحمهما|رضي|تعالى|الله|عنه|عنها|عنهم|عنهما)$/;
+  static def(F, i){ const r = F[i]; if (i < 2 || !r.noun || r.al || r.enc || r.name || r.c !== "raf") return false; let k = i - 1; while (k > 0 && !(F[k - 1].stop && !/^(الشرع|الشريعة|اللغة|الاصطلاح|العرف)$/.test(F[k - 1].b)) && !/^(عند|في)$/.test(F[k].b)) k--;
+    const h = F[k], n = F[i + 1], own = r.w.replace(/[\u064B-\u0652]/g, "").replace(/^و(?=...)/, ""), annexed = /ُ$/.test(r.w) && !!n && n.noun && n.c === "jarr"; if (!/^(عند|في)$/.test(h.b) || !(k === 0 || F[k - 1].stop || /^وَ/.test(h.w))) return false;
+    for (let j = i + 1; j < F.length && !F[j - 1].stop && !F[j - 1].comma; j++) { const x = F[j]; if (x.noun && x.c === "raf" && !/^[وف]َ/.test(x.w) && !F.slice(i + 1, j).some(y => y.verb) && !(!x.al && /\u064C/.test(x.w) && /\u064C/.test(r.w))) return false; }
+    if (h.b === "في") return k === i - 2 && this.TERM.test(F[i - 1].b.replace(/^ال/, "")) && !!n && !r.stop && (n.verb || own === "عبارة" || annexed);
+    for (let j = k + 1; j < i; j++) { const x = F[j]; if (this.PRAY.test(x.b)) continue; if (!x.noun || !(x.c === "jarr" || x.name || x.enc || /ِينَ$|ِّ?ي$/.test(x.w))) return false; }
+    return k < i - 1 && (this.JUDGE.test(own) || /^مَ[ء-ي]ْ[ء-ي]ُو[ء-ي]/.test(r.w) || annexed && this.SEATS.test(r.b)); }
+  static REAL = /^(أم|ام|بنت|أخت|اخت|امرأة|ابنة|زوجة|جارية|عجوز|جدة|عمة|خالة)$/;
+  static agree(F, i, t){ const r = F[i]; if (this.off.has("agree") || !r || !r.noun || t !== "هُوَ" && t !== "هِيَ") return t; const w = r.w.replace(/^فَ(?=.)/, ""), b = r.b.replace(/^ف(?=...)/, "");
+    if (/[^ء-ي]?َانِ$/.test(w)) return "هُمَا"; if (this.REAL.test(b)) return "هِيَ";
+    if (/ة$/.test(b)) return /ِيّ?[ّ]?َ[ّ]?ةُ?ٌ?$/.test(w) || /^مُ[ء-ي]/.test(w) || /^مَ[ء-ي]ْ[ء-ي]ُو[ء-ي]َة/.test(w) || /^[ء-ي]َا[ء-ي]ِ[ء-ي]َة/.test(w) ? "هِيَ" : "هُوَ / هِيَ"; return this.NUM.test(b) ? "هُوَ / هِيَ" : t; }
+  // <<< v376-RUL
+  static read(F, i){ const r = F[i]; if (!r || r.verb) return null; const S = { reply: ["mubtadaJawab", "هُوَ"], count: ["mubtadaJawab", "هُوَ / هِيَ"], fa: ["mubtadaFa", "هُوَ"], speech: ["mubtadaJawab", i > 0 && F[i - 1].b === "قلت" || r.b === "من" ? "أَنَا" : /ة$/.test(r.b) ? "هِيَ" : "هُوَ"], def: ["mubtadaJawab", "هُوَ"], ka: ["mubtadaNahw", "ذٰلِكَ"], like: ["mubtadaNahw", "ذٰلِكَ"] }; for (const id in S) if (!this.off.has(id) && this[id](F, i)) return { id, seat: S[id][0], taqdir: S[id][1] }; return null; }
 }
 /* ==== v378 END ==== */
 class HadhfEngine {
@@ -47575,6 +47596,7 @@ class HadhfEngine {
         R(i, "mubtadaFa", "هُوَ", "jaizQarina", { before: true, alt: "فَالْوَاجِبُ / فَالْأَمْرُ / فَأَمْرِي — عَلَى حَسَبِ الْمَقَامِ" }); continue; }
       }
     }
+    if (out.some(v => /^mubtada(Jawab|Fa|Wasf)$/.test(v.seat))) { const F376 = this.facts378 && this.facts378.rows === rows ? this.facts378 : rows.map(x => Jawab378.fact(this, x)); for (const v of out) if (/^mubtada(Jawab|Fa|Wasf)$/.test(v.seat)) v.taqdir = Jawab378.agree(F376, v.i, v.taqdir); }   // (v376-RUL) which pronoun is unsaid
     return out;
   }
   static table(src, opt = {}){
@@ -60714,6 +60736,102 @@ class Nahw376 {
   static set off(v){ for (const q of this.RULES) q.on = !v; } static get off(){ return !this.RULES[0].on; }
 }
 Nahw374.RULES.push(...Nahw376.RULES); Object.assign(Nahw374.TEXT, Nahw376.TEXT); Object.assign(Nahw374.CASE, { khabarThani: "", matuf: "", mub: "r" }); Object.assign(Nahw374.BOOK, Nahw376.BOOK);
+/* (v376-RUL) THE ANSWER OF A CONDITION found by what the condition still needs, on a line that carries its vowels (a typed bare line is vowelled first).
+   Alfiyya 702 (Ibn ʿAqīl 4:32) «فِعْلَيْنِ يَقْتَضِينَ شَرْطٌ قُدِّمَا ... يَتْلُو الْجَزَاءُ وَجَوَابًا وُسِمَا»: the tool asks for TWO verbs, the condition first, its answer after it. So the first
+   verb behind the condition's own clause is the answer, and no naʿt of the noun before it («وَإِذَا كَانَ بِالسَّمَاءِ عِلَّةٌ قَبِلَ الْإِمَامُ») nor kāna's khabar where kāna has it already
+   («وَإِذَا كَانَ كَذَلِكَ لَا تَكُونُ»). It is passed over while something is still owed: kāna its khabar, a relative or «أَنْ» its verb, a saying its said words; a verb tied by wāw goes with the
+   condition; a verb behind an indefinite yields to a later free one. «أَمْضِي إِذَا قَالَ …»: what stands before the tool points to the answer, none follows (138, 1:243 «وَحَذْفُ مَا يُعْلَمُ جَائِزٌ»).
+   Its seat is that of the engine's own rules (jawabBare, Qawāʿid m.67; jawabNonJazim), always OFFERED. Off-switch: Jumla378.off.add("jawab"). */
+class Jumla378 {
+  static off = new Set();
+  static fact(r){ const w = String((r && r.w) || "").normalize("NFC").replace(/[«»،؛.:!؟\s()]/g, ""), b = stripAr(w).replace(/[^ء-ي]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي"), p = String((r && r.punct) || "");
+    const k = String((r && r.kind) || ""), lem = stripAr(String((r && r.lemma) || "")).replace(/[^ء-ي]/g, ""), jn = /^[وف]َ/.test(w) && b.length >= 2 && (/^[وف]َا/.test(w) && k.startsWith("verb") && lem[0] === b[0] && b[2] === b[0] || lem.replace(/[أإآٱ]/g, "ا")[0] !== b[0] || b[1] === b[0] && lem[0] === b[1] && lem.length < b.length);
+    const te = String(((r && r.cell) || {}).tense || ""); return { w, b, m: te ? /^(mudari|mansub|majzum|majhulMudari|majhulMansub|majhulMajzum)/.test(te) : /^[يتنا][َُ]/.test(jn ? w.slice(2) : w), c: jn ? b.slice(1) : b, j: jn ? b[0] : "", verb: k.startsWith("verb") && !(r && r.__kindNoun), noun: k.startsWith("noun"), stop: /[.؛:!؟]/.test(p), comma: /[،,•]/.test(p) }; }
+  static facts(rows){ return rows.map(r => this.fact(r)); }
+  static tool(F, i){ const x = F[i], n = F[i + 1], p = F[i - 1], u = x.w.replace(/^[وف]َ/, ""); if (!n || x.stop || p && !p.stop && p.c === "ما" && /^إِنِ?ْ?$/.test(x.w) || /^(?:لَوْ|إِنْ)$/.test(u) && n.noun && /ًا?$|اً$/.test(n.w)) return false;
+    const open = !p || p.stop || p.comma || !!x.j || /^(و|ف|بل|حتي|كان|كانت|انه|انها|انك|اني|انا)$/.test(p.b);
+    if (/^إِذَا$/.test(u)) return !(n.noun && x.j === "ف" && !F.slice(i + 1, i + 4).some(y => y.verb)); if (/^إِنِ?ْ?$/.test(u)) return n.verb || /^(لم|لا|ما)$/.test(n.b); if (/^لَوْ?ِ?$/.test(u)) return !(p && /^(ود|ودت|يود|تود|تمني)$/.test(p.c));
+    if (/^كُلَّمَا$/.test(u)) return true; if (/^لَمَّا$/.test(u)) return !(n.verb && /^[يتنأا]/.test(n.b) && /ْ$/.test(n.w) && !/تْ$/.test(n.w)); if (/^مَ[نته]/.test(u) && /^(من|متي|مهما)$/.test(x.c)) return open && (n.verb || /^(لم|لا)$/.test(n.b)); return /^(أَيْنَمَا|حَيْثُمَا|أَيَّمَا)$/.test(u); }
+  static illa(F, i){ const p = F[i - 1]; return /^وَإِلَّا$/.test(F[i].w) && (!p || p.stop || p.comma) && !!F[i + 1]; }
+  static SUB = /^[وف]?[لبك]?(الذي|التي|الذين|اللذان|اللذين|اللتان|اللتين|اللاتي|اللواتي|لذين|ما|مما|عما|فيما|كما|من|ممن|عمن|ان|انه|انها|انهم|انك|اني|لانه|لانها|لان|كي|حتي|حيث|اذ|حين|يوم|بعدما|قبلما|ريثما|طالما|مثلما|كانه|كانها|الا|لكن)$/;
+  static NEG = /^(لا|لم|لن|ما|قد|سوف|ليس)$/;
+  static KANA = /^(كان|كانت|كنت|كنتم|كنا|كانوا|كانا|كانتا|يكن|تكن|يكون|تكون|اكن|نكن|يكونوا|تكونوا|ليس)$/;
+  static ind(x){ return x.noun && /[ًٌٍ]ّ?[اى]?$/.test(x.w); }
+  static answers(F){ const out = []; for (let c = 0; c < F.length; c++) { if (this.illa(F, c)) { let j = c + 1; while (F[j] && this.NEG.test(F[j].c)) j++; if (F[j] && F[j].verb && !F[j].j) out.push({ tool: c, shart: c, at: j, lo: c + 1, how: "illa" }); continue; } if (!this.tool(F, c)) continue; const a = this.answer(F, c); if (a) out.push(a); } return out; }
+  static pray(F, j){ const x = F[j], n = F[j + 1]; return /^(تعالي|تبارك|سبحان)$/.test(x.c) || /^(صلي|رحم|رحمه|رحمها|رحمهم|رحمهما|رضي|لعن|لعنه|عليه)$/.test(x.c) && !!n && /^الله$/.test(n.b) || /^(عز|جل)$/.test(x.c) && F.slice(Math.max(0, j - 2), j + 3).some((y, q) => y !== x && /^(عز|جل)$/.test(y.c)) || x.c === "سلم" && F.slice(Math.max(0, j - 6), j).some(y => y.c === "صلي"); }
+  /* kāna whose khabar has not been read before place e */
+  static needs(F, s, e){ return this.KANA.test(F[s].c) && !F.slice(s + 1, e).some(x => this.ind(x) && /ً/.test(x.w) || x.noun && !x.stop && /[^ا]َ(?:ّ)?(?:هُ|هَا|هُمْ)?$|َيْنِ$|ِينَ$/.test(x.w) || /^(في|علي|من|الي|عن|مع|عند|عندي|عنده|عندك|عندنا|بين|كذلك|هناك|له|لها|لهم|لك|لي|لنا|فيه|فيها|به|بها|عليه|عليها|منه|منها)$/.test(x.c) || /^[بلك]ِ|^كَ|^لِل/.test(x.w)); }
+  static SHOWN = /^(نحو|مثل|اي|كقولك|كقوله|كقولهم|كقول|قوله|قولك)$/;
+  static PRE = /^(حتي|ان|انه|انها|انهم|انهما|انك|انكم|اني|انا|انما|لكن|لكنه|لكنها|كان|كانه|كانها|الذي|التي|الذين|من|ما|لانه|لانها|لانهم|بل|اي|نحو|او|ام|ثم|و|ف|لا|الا)$/;
+  /* the condition written after what answers it («أَمْضِي إِذَا قَالَ …»): the answer is omitted, what stands before points to it */
+  static after(F, c){ const x = F[c], p = F[c - 1]; if (!p || x.j || p.stop || p.comma || this.PRE.test(p.c)) return false; for (let j = c - 1; j >= 0; j--) { if (j < c - 1 && (F[j].stop || F[j].comma)) break; if (this.PRE.test(F[j].c) && !/^(ما|من|لا|او|و|الا)$/.test(F[j].c)) return false; if (F[j].verb && !this.pray(F, j) && !this.KANA.test(F[j].c)) return !this.SAY.test(F[j].c); } return false; }
+  static SAY = /^(قال|قالت|قالوا|قلت|قلنا|قيل|يقول|تقول|يقال|يقولون|قل|نادي|اقول|نقول)$/;
+  static answer(F, c){ if (!this.off.has("after") && this.after(F, c)) return null; let s = -1; for (let j = c + 1; j < Math.min(F.length, c + 9); j++) { if (F[j].verb) { s = j; break; } if (F[j].stop) return null; } if (s < 0 || F[s].stop) return null;
+    const K = [], past = /^(لما|كلما)$/.test(F[c].c); let sub = 0;
+    const kana = this.KANA.test(F[s].c), say = this.SAY.test(F[s].c), law = /^(لو|لولا)$/.test(F[c].c); const mud = k => F[k.j].m && !/ْ$/.test(F[k.j].w) && !/^(لم|لن)$/.test(F[k.j - 1].c), past0 = k => /^(?:قد|ما|لم)$/.test(F[k.lo].c) || !F[k.j].m;
+    const owes = k => { if (k.how === "comma") return false; const q = F[k.lo - 1], v = F[k.j]; if (q === F[s] && !kana) return false;
+      if (this.needs(F, s, k.lo)) return true;
+      if (this.ind(q)) return true; return /^[يتنا]/.test(v.b) && q.noun && /ُّ?$/.test(v.w) && !/^[يتنا]/.test(F[s].c); };
+    for (let j = s + 1; j < F.length; j++) { const x = F[j], p = F[j - 1]; if (p.stop || this.SHOWN.test(x.c)) break;
+      if (x.verb && this.pray(F, j)) { if (/^و$/.test(x.j)) continue; continue; }
+      if (j > s + 1 && x.j === "و" && this.tool(F, j)) break;
+      let lo = j; while (lo - 1 > s && !F[lo - 1].stop && !F[lo - 1].comma && this.NEG.test(F[lo - 1].c)) lo--;
+      const h = F[lo], q = F[lo - 1];
+      if (x.b === "فصاعدا") continue;
+      if ((x.j === "ف" && !x.verb || x.verb && h.j === "ف" && lo < j) && K.some(k => !owes(k) && k.how !== "faVerb" && !mud(k))) break; if (x.j === "ف" && !x.verb || x.verb && h.j === "ف" && lo < j) return { tool: c, shart: s, at: j, lo, how: "fa" };
+      if (!x.verb || /[^يت]ِ(?:هِ?|هَا|هِمْ?|هِمَا|كَ|كُمْ|نَا)$/.test(x.w)) { if (this.tool(F, j)) { sub = 1; continue; } if (this.SUB.test(x.b) && !(x.b === "الا" && !/^أَلَّا$/.test(x.w)) && !/^(?:[وف]َ)?مِن/.test(x.w) && !(x.b === "ما" && F[j + 1] && F[j + 1].verb && p.comma)) sub = 1; continue; }
+      if (/^لِ/.test(x.w) || kana && lo === s + 1 || past && h.c === "قد" || past && /^[يتنا][ُِّ]?َ?/.test(x.w) && /[ُ]$|ونَ$|انِ$/.test(x.w)) continue;
+      if (x.j || h.j || /^(ثم|او|ام|و|ف)$/.test(q.c)) { if (x.j === "ف" && (p.comma || x.m && !K.length && !sub)) K.push({ j, lo, how: "faVerb" }); continue; }
+      if (law && (/^لَ/.test(x.w) || h.c === "ما" && lo < j && !x.m && !F.slice(j + 1).some(y => y.verb && /^لَ/.test(y.w)))) return { tool: c, shart: s, at: j, lo, how: "law" };
+      if (sub) { sub = 0; continue; }
+      if (say && !q.comma && !K.length && !K.said) { K.said = true; continue; }
+      if (q.w && /^وَ?اللّ?[َٰ]?هِ$/.test(q.w)) return null;
+      K.push({ j, lo, how: q.comma || p.comma ? "comma" : "bare" }); }
+    if (!K.length) return null;
+    let k = K.find(x => x.how !== "faVerb" && !owes(x)); if (k && k.how === "bare" && mud(k)) { const l = K.find(x => x.lo > k.lo && past0(x) && x.how !== "faVerb" && !this.ind(F[x.lo - 1])); if (l) k = l; } if (!k) k = K.find(x => x.how === "comma") || K.find(x => x.how !== "faVerb") || K[0];
+    if (k.how === "bare" && (this.needs(F, s, k.lo) || owes(k) && this.ind(F[k.lo - 1]) && mud(k))) return null;
+    return { tool: c, shart: s, at: k.j, lo: k.lo, how: k.how === "bare" && owes(k) ? "only" : k.how === "bare" && mud(k) ? "mud" : k.how }; }
+  static JAZIM = /^(ان|من|متي|مهما|اينما|حيثما|ايما)$/;
+  static OVER = /^(naat|naatOffered|naatOrHal|naatOrKhabar|halOrNaat|hal|khabarKana|khabarMubtada|khabarInna)$/;
+  static TOOLS = /(?:^|[وف])(?:إِذَا|إِنِ?ْ?|لَوْ?ِ?|كُلَّمَا|لَمَّا|مَنْ?ِ?|مَتَى|مَهْمَا|أَيْنَمَا|حَيْثُمَا|أَيَّمَا|إِلَّا)$/;
+  static read(rows){ if (!this._m) this._m = new WeakMap(); let a = this._m.get(rows); if (!a) { a = rows.some(r => this.TOOLS.test(String(r.w || "").normalize("NFC").replace(/^[وف]َ/, ""))) ? this.answers(this.facts(rows)) : []; this._m.set(rows, a); } return a; }
+  static of(rows, i, v){ const J = JumlaMahallEngine; if (this.off.has("jawab") || !J.isVerb(rows[i])) return undefined; const a = this.read(rows).find(x => x.at === i);
+    if (!a || a.how === "fa" || a.how === "faVerb" || v && !this.OVER.test(v.rule)) return undefined;
+    return J.V(a.how === "illa" || this.JAZIM.test(this.fact(rows[a.tool]).c) ? "jawabBare" : "jawabNonJazim", { lo: a.lo, hi: J.end(rows, i), tool: rows[a.tool].w, certainty: "offered", r378: a.how }); }
+}
+{ const O378 = JumlaMahallEngine._of; JumlaMahallEngine._of = function (rows, i) { const v = O378.call(this, rows, i); let x; try { x = Jumla378.of(rows, i, v); } catch (e) { x = undefined; } return x === undefined ? v : x; };
+  // «وَجُمْلَتَا الشَّرْطِ وَالْجَوَابِ خَبَرُ الْمُبْتَدَإِ» on the answer's own word: the pair is the khabar, the word's own clause is the answer
+  const A378 = JumlaMahallEngine.authored; JumlaMahallEngine.authored = function (line, j, words) { const o = A378.call(this, line, j, words); if (/جملتا الشرط والجواب/.test(this.S(line))) for (const x of o) if (x.seat === "khabar" && x.p === j) x.both378 = true; return o; }; }
+/* A formula of praise or prayer («تَعَالَى», «رَحِمَهُ اللَّهُ», «رَضِيَ اللَّهُ عَنْهُ», «عَزَّ وَجَلَّ», «صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ») stands between two parts of
+   one sentence and has no place in it: a muʿtariḍa (Ibn Hishām, Qawāʿid al-iʿrāb, m.128). So it governs nothing after it and no word before it needs it: the other words
+   are read as if it were not written, and its own words are read alone. The rule makes no reading of its own; what it answers is what the engine says of the sentence without the formula.
+   Not lifted: «تَعَالَى اللَّهُ عَمَّا …» (its doer is written: the verb of the sentence), a formula with nothing after it, one that opens the sentence.
+   Off: Thana378.off = true (clear JumlaMahallEngine._m after it). Twin: qissa_core/core_grammar/nahw/rul376/thana.py (the span; the reading is the engine's). */
+class Thana378 {
+  static off = false; static KEY = Symbol("thana378");
+  static ONE = /^(?:تعالي|تبارك|جل|عز|سبحانه|تقدس)$/; static NEXT = /^و?(?:تعالي|جل|عز|تبارك|تقدس|عز)$/;
+  static b(r){ return String((r || {}).w || "").normalize("NFC").replace(/ٰ/g, "").replace(/[^ء-ي]/g, "").replace(/ى/g, "ي"); }
+  static stop(r){ return /[.:!؟?؛،,]\s*$/.test(String((r || {}).w || "") + String((r || {}).punct || "")); }
+  static end(B, i){ const b = B[i], n = B[i + 1]; if (/^رحم(?:ه|ها|هم|هما)$/.test(b)) return n === "الله" ? i + 1 : -1;
+    if (b === "رضي") return n === "الله" && /^عن(?:ه|ها|هم|هما)$/.test(B[i + 2] || "") ? i + 2 : n === "الله" && B[i + 2] === "تعالي" && /^عن(?:ه|ها|هم|هما)$/.test(B[i + 3] || "") ? i + 3 : -1;
+    if (b === "صلي") { if (n !== "الله") return -1; for (let j = i + 2; j < B.length && j < i + 8; j++) if (B[j] === "وسلم") return j; return -1; }
+    if (this.ONE.test(b)) return n === "الله" || b === "جل" && !/^(?:جلاله|وعز|وعلا|ثناوه|ثناؤه)$/.test(n || "") || b === "عز" && !/^وجل$/.test(n || "") ? -1 : b === "جل" ? i + 1 : i; return -1; }
+  /* the spans [from, to] of the formulas, in order */
+  static spans(rows){ const B = rows.map(r => this.b(r)), o = []; for (let i = 1; i < B.length - 1; i++) { if (this.stop(rows[i - 1])) continue; let e = this.end(B, i); if (e < 0) continue; while (e + 1 < B.length && !this.stop(rows[e])) { if (this.NEXT.test(B[e + 1]) && B[e + 2] !== "الله") e++; else break; }
+      if (e >= B.length - 1) break; o.push([i, e]); i = e; } return o; }
+  static read(rows){ const c0 = rows[this.KEY], sig = rows.length + ":" + (rows[0] || {}).w; if (c0 && c0.sig === sig) return c0; const c = { sig, sp: this.off ? [] : this.spans(rows) };
+    if (c.sp.length) { const keep = []; rows.forEach((r, i) => { if (!c.sp.some(s => i >= s[0] && i <= s[1])) keep.push(i); }); const R = SentenceAnalyzer.analyze(keep.map(i => rows[i].w).join(" "));
+      if (R.length !== keep.length) c.sp = []; else { keep.forEach((i, k) => { let p = rows[i].punct; for (const s of c.sp) if (s[0] === i + 1 && rows[s[1]].punct) p = rows[s[1]].punct; if (p !== undefined) R[k].punct = p; }); c.keep = keep; c.R = R;
+        c.F = c.sp.map(s => { const f = SentenceAnalyzer.analyze(rows.slice(s[0], s[1] + 1).map(r => r.w.replace(/[.:!؟؛،]+$/, "")).join(" ")); return f.length === s[1] - s[0] + 1 ? f : null; }); } }
+    Object.defineProperty(rows, this.KEY, { value: c, configurable: true, writable: true, enumerable: false }); return c; }
+  static line(rows, i, line){ if (this.off || !rows || rows.length < 3 || !rows[i]) return null; const c = this.read(rows); if (!c.sp.length) return null; const k = c.keep.indexOf(i); if (k >= 0) return line(c.R, k);
+    const q = c.sp.findIndex(s => i >= s[0] && i <= s[1]), f = c.F[q]; if (!f) return null; const L = line(f, i - c.sp[q][0]); if (!L || !L.ar) return null; if (i !== c.sp[q][0] || !/^فِعْلٌ/.test(L.ar)) return L;
+    return Object.assign({}, L, { ar: String(L.ar).replace(/\.\s*$/, "").replace(/، وَالْجُمْلَةُ .*$/, "") + "، وَالْجُمْلَةُ مُعْتَرِضَةٌ لَا مَحَلَّ لَهَا.", en: String(L.en || "") + " — a formula of praise: the clause stands between the parts of the sentence and has no place in it", tr: String(L.tr || "") + " — övgü/dua cümlesi: mu‘terizadır, i‘râbda mahalli yoktur", thana378: true }); }
+  static clauses(rows, all){ const c = this.read(rows); if (!c.sp.length) return null; const m = x => typeof x === "number" ? c.keep[x] : x, o = all(c.R).map(v => { const w = Object.assign({}, v); for (const k of ["i", "lo", "hi", "anchor", "at"]) if (k in w) w[k] = m(w[k]); return w; });
+    for (const s of c.sp) if (JumlaMahallEngine.isVerb(rows[s[0]])) o.push(Object.assign({ i: s[0] }, JumlaMahallEngine.V("mutarida", { lo: s[0], hi: s[1] }))); return o.sort((a, b) => a.i - b.i); }
+}
+{ const L0 = Murib.line; let d = 0; Murib.line = function (rows, i) { if (!d && arguments.length === 2 && !Nahw374._busy) { let v = null; d++; try { v = Thana378.line(rows, i, (R, k) => { d--; try { return Murib.line(R, k); } finally { d++; } }); } catch (e) { Thana378.err = String(e && e.stack || e); v = null; } finally { d--; } if (v) return v; } return L0.apply(this, arguments); };
+  const A0 = JumlaMahallEngine.all; JumlaMahallEngine.all = function (rows) { if (Thana378.off || !rows || rows.length < 3) return A0.call(this, rows); if (!this._m) this._m = new WeakMap(); const a = this._m.get(rows); if (a) return a; let v = null; try { v = Thana378.clauses(rows, R => A0.call(this, R)); } catch (e) { Thana378.err = String(e && e.stack || e); v = null; } if (!v) return A0.call(this, rows); this._m.set(rows, v); return v; }; }
 /* ==== v376-RUL END ==== */
 /* ==== v377-QWD BEGIN · the owner's four spelling rules, for the words the ENGINE vowelled (CLAUDE.md «v377-QWD») ====
    Display only: no engine reads the result, and an authored story, the glossary and a quoted source are never passed through it. The same rules
