@@ -4914,7 +4914,7 @@ Object.assign(L.en, {
   sortForYou:"For you",
   srcHead:"From the sources", srcClear:"Tap again to clear", srcCount:"{n} texts", srcCount1:"1 text",
   srcWasaya:"Waṣāyā", srcWasayaSub:"Abū Ḥanīfa's testaments", srcMutun:"Mutūn", srcMutunSub:"Kāfiya, Iẓhār, ʿIzzī, Talkhīṣ…",
-  srcFiqh:"Fiqh lessons", srcFiqhSub:"buyūʿ, kaffārāt, waqf, ṣulḥ", srcMaqamat:"Maqāmāt", srcMaqamatSub:"Birgivī's Maqāmāt",
+  srcFiqh:"Fiqh lessons", srcFiqhSub:"chapters, cases and riddles", srcMaqamat:"Maqāmāt", srcMaqamatSub:"Birgivī's Maqāmāt",
   srcQisas:"Prophets' stories", srcQisasSub:"from the Qurʾān and the sīra", srcHikaya:"Fables", srcHikayaSub:"lions, crows and Juḥā", srcTarikh:"History", srcTarikhSub:"the caliphs, the imams and the conquests, retold", srcAkhbar:"Reports and lives", srcAkhbarSub:"al-Dhahabī's Siyar, al-Tanūkhī, Ibn ʿAbd Rabbih's ʿIqd and al-Mubarrad's Kāmil, the received text", srcShir:"Poetry", srcShirSub:"the Muʿallaqāt, with their iʿrāb and balāgha", srcAmthal:"Proverbs", srcAmthalSub:"al-Bakrī's Faṣl al-maqāl: the tale behind each proverb, the received text", srcKutub:"From the books of Arabic", srcKutubSub:"Ibn Jinnī's al-Khaṣāʾiṣ: chapters of the book itself, the received text", srcTabaqat:"From Ibn Saʿd's Ṭabaqāt", srcTabaqatSub:"the Companions, the Successors and the women — short accounts with their isnāds, the received text",
   srcPractice:"Practice", srcPracticeSub:"graded sentences",
   yourLevel:"Level {n}",
@@ -4946,7 +4946,7 @@ Object.assign(L.tr, {
   sortForYou:"Size göre",
   srcHead:"Kaynaklarından", srcClear:"Kaldırmak için tekrar dokun", srcCount:"{n} metin", srcCount1:"1 metin",
   srcWasaya:"Vesâyâ", srcWasayaSub:"İmam-ı Âzam'ın vasiyetleri", srcMutun:"Mütûn", srcMutunSub:"Kâfiye, İzhâr, İzzî, Telhîs…",
-  srcFiqh:"Fıkıh dersleri", srcFiqhSub:"büyû, keffârât, vakıf, sulh", srcMaqamat:"Makâmât", srcMaqamatSub:"Birgivî'nin Makâmât'ı",
+  srcFiqh:"Fıkıh dersleri", srcFiqhSub:"bölümler, meseleler, bilmeceler", srcMaqamat:"Makâmât", srcMaqamatSub:"Birgivî'nin Makâmât'ı",
   srcQisas:"Kısas", srcQisasSub:"Kur'an ve siyerden", srcHikaya:"Hikmet hikâyeleri", srcHikayaSub:"aslan, karga ve Cuhâ", srcTarikh:"Tarih", srcTarikhSub:"halifeler, imamlar ve fetihler, yeniden anlatıldı", srcAkhbar:"Ahbâr ve terâcim", srcAkhbarSub:"Zehebî'nin Siyer'i, Tenûhî, İbn Abdirabbih'in İkd'i ve Müberred'in Kâmil'i, aslî metin", srcShir:"Şiir", srcShirSub:"Muallakalar, i'râb ve belâgatiyle", srcAmthal:"Atasözleri", srcAmthalSub:"Bekrî'nin Faslü'l-makāl'i: her atasözünün ardındaki hikâye, aslî metin", srcKutub:"Dil kitaplarından", srcKutubSub:"İbn Cinnî'nin el-Hasâis'i: kitabın kendi bâblarından, aslî metin", srcTabaqat:"İbn Sa'd'ın Tabakāt'ından", srcTabaqatSub:"sahâbe, tâbiîn ve hanımlar — isnadlarıyla kısa haberler, aslî metin",
   srcPractice:"Alıştırma", srcPracticeSub:"derecelendirilmiş cümleler",
   yourLevel:"Seviye {n}",
@@ -5842,7 +5842,7 @@ function forYouRank(st){
 const LIB_SOURCES = [
   { id: "wasaya",   k: "Wasaya",   ar: "الْوَصَايَا",   test: id => /^wasiyyat-/.test(id) },
   { id: "mutun",    k: "Mutun",    ar: "الْمُتُون",     test: id => /^(al-kafiya|izhar-al-asrar|tasrif-al-izzi|marah-al-arwah|shudhur-al-dhahab|min-muqaddimat-al-maqsud|mukhtasar-al-manar|talkhis-al-miftah|bad-al-amali|aqaid-ahl-al-sunna|al-usul-al-munifa)$/.test(id) },
-  { id: "fiqh",     k: "Fiqh",     ar: "الْفِقْه",      test: id => /^kitab-al-/.test(id) },
+  { id: "fiqh",     k: "Fiqh",     ar: "الْفِقْه",      test: id => /^(kitab-al-|fiqh-)/.test(id) },   // (v376-FQH) the received chapters of al-Qudūrī (kitab-al-*) and fiqh told as stories and riddles (fiqh-*)
   { id: "maqamat",  k: "Maqamat",  ar: "الْمَقَامَات",  test: id => /^al-maqamat/.test(id) },
   { id: "qisas",    k: "Qisas",    ar: "الْقَصَص",      test: id => /^(qisas-al-nabiyyin|adam-|nuh-|hud-|salih-|ibrahim-|yusuf-|musa-|dawud-|sulayman-|yunus-|ayyub-|zakariyya-|shuayb-|dhu-al-qarnayn|ashab-|habil-|qarun-|luqman-|sahib-al-jannatayn|tawbat-al-qatil|jurayj-|al-abras|al-amana|al-rahma|al-sira-al-nabawiyya)/.test(id) },   // (v359-S) al-Nadwī's Sīra sits beside his Qiṣaṣ al-Nabiyyīn
   { id: "hikaya",   k: "Hikaya",   ar: "الْحِكَايَات",  test: id => /^(al-asad-|al-ghurab-|juha-)/.test(id) },
