@@ -670,3 +670,6 @@ Shamela pages, one request at a time. The survey behind the choice is `research/
   «العناية» (Shamela book 9403). `fiqh-mukhtar-al-sulh-src.txt`, `fiqh-mukhtar-al-waqf-src.txt` — al-Mawṣilī (d. 683), «الاختيار لتعليل المختار», al-Ḥalabī 1356/1937
   (Shamela book 1066), 3:5 and 3:40–41; vowelled. Ḥadīth places: al-Zaylaʿī, «نصب الراية» (11428); Ibn Ḥajar, «الدراية» (5908); Ibn Quṭlūbughā, «التعريف والإخبار» (30086).
 - `fiqh-la-arju-al-janna-src.txt` — Ibn Nujaym (d. 970), «الأشباه والنظائر», DKI 1419/1999 (Shamela book 1666), printed p. 366.
+- stage two (2026-12-23), the beginners' retellings `kalila-01…10` and `sahl-*` carry NO source text here: their words are ours, and each package's
+  note names the book and page it retells (26537 «كليلة ودمنة», 6938 «الأذكياء», 11068 «أخبار الحمقى», 12929 «مجمع الأمثال») and says what was changed.
+  The few phrases kept from the book are listed under `kept` in `research/retellings377.json`; the plan is `research/beginner-shelf-plan-2026-12-23.md`.

@@ -21,6 +21,7 @@ import json
 import re
 import unicodedata
 from dataclasses import dataclass, field
+from functools import cmp_to_key
 from pathlib import Path
 from typing import Any, Dict, Iterator, List, Mapping, Optional, Tuple
 
@@ -135,21 +136,46 @@ class ShelfIndex:
     @classmethod
     def from_content(cls, content_dir: Path) -> "ShelfIndex":
         idx = cls()
-        seen: set = set()
+        seen: Dict[str, int] = {}
+        forms: Dict[str, str] = {}
         for pkg in cls.packages(content_dir):
             mpath, gpath = pkg / "morphology.json", pkg / "glossary.json"
             if not mpath.is_file() or not gpath.is_file():
                 continue
             glossary = json.loads(gpath.read_text(encoding="utf-8")).get("entries", {})
             for lex, m in json.loads(mpath.read_text(encoding="utf-8")).get("verbs", {}).items():
-                if lex in seen:
+                seen[lex] = seen.get(lex, 0) + 1
+                if seen[lex] > 1:
                     continue
-                seen.add(lex)
                 e = glossary.get(lex)
                 if not isinstance(e, dict) or not e.get("root"):
                     continue
                 idx.verbs.append(ShelfVerb(lex, str(e["root"]), str(e.get("lemma", "")), m, pkg.name))
+                form = e.get("form")
+                if not form:
+                    at = attested(m)
+                    form = at.form if at else None
+                forms[lex] = str(form)
+        idx.order_senses(seen, forms)
         return idx
+
+    def order_senses(self, stories: Dict[str, int], forms: Dict[str, str]) -> None:
+        """The twin of ``RootFinder.order378``: the senses of one verb (one lemma, root and form) stand by how many stories recite them,
+        of equals the plain name before the one made from it (ada, ada-visit), the others in the shelf's order; every other entry keeps its place."""
+        at: Dict[tuple, List[int]] = {}
+        for i, v in enumerate(self.verbs):
+            at.setdefault((v.lemma, v.root, forms[v.lex]), []).append(i)
+        for places in at.values():
+            if len(places) > 1:
+                for i, v in zip(places, self._sorted([self.verbs[i] for i in places], stories)):
+                    self.verbs[i] = v
+
+
+    @staticmethod
+    def _sorted(vs: List[ShelfVerb], stories: Dict[str, int]) -> List[ShelfVerb]:
+        def cmp(p: ShelfVerb, q: ShelfVerb) -> int:
+            return stories[q.lex] - stories[p.lex] or (-1 if q.lex.startswith(p.lex + "-") else 1 if p.lex.startswith(q.lex + "-") else 0)
+        return sorted(vs, key=cmp_to_key(cmp))
 
 
 @dataclass(frozen=True)
