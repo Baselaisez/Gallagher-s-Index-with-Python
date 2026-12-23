@@ -4,7 +4,7 @@
 //   office {s, w, want}  the line of word w of s gives the office · bab {s, want} some word's line gives it
 //   ilal   {s: aṣl, w}   IlalEngine.derive(aṣl) spells w
 //   tasgir / nisba {w, want}  the engine builds the book's form (letters, and the vowels where both write them); `silent` = it refuses
-const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
+const { chromium } = require('playwright-core'); const fs = require('fs'); const path = require('path');
 const RUN = `(([aq, sarf, ps]) => {
   const A = (0, eval)('(' + aq + ')'), S = (0, eval)(sarf);
   const L = x => String(x || '').normalize('NFC').replace(/[\\u064b-\\u0652\\u0670\\u0640]/g, '').replace(/[أإآؤئٱ]/g, c => c === 'ٱ' ? 'ا' : 'ء').replace(/ى/g, 'ي').replace(/^ال(?=..)/, '');

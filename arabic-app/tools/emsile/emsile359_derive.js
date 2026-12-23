@@ -5,7 +5,7 @@
    (Emsile359.attest: an authored iʿrāb line that gives that pronoun that place), builds each common mistake from engine cells, and reads
    each example sentence and its translation from the corpus. Writes tools/emsile/emsile359_cells.json; build_emsile359.py notes then
    writes content/grammar/emsile-*.json. Usage: NODE_PATH=… CHROMIUM_PATH=… node tools/emsile/emsile359_derive.js */
-const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
+const { chromium } = require('playwright-core'); const fs = require('fs'); const path = require('path');
 const root = path.resolve(__dirname, '..', '..');
 (async () => {
   const spec = JSON.parse(fs.readFileSync(path.join(__dirname, 'emsile359_spec.json'), 'utf8'));

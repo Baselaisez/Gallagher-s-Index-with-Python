@@ -133,7 +133,7 @@ async function dump(page, out, opt = {}) {
 const PROBES = () => JSON.parse(fs.readFileSync(path.join(__dirname, 'qawaid_probes.json'), 'utf8')).sentences;
 module.exports = { dump, PROBES };
 if (require.main === module) (async () => {
-  const { chromium } = require('playwright'), APP = path.resolve(__dirname, '..');
+  const { chromium } = require('playwright-core'), APP = path.resolve(__dirname, '..');
   const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH }), p = await b.newPage();
   await p.addInitScript(() => { try { localStorage.setItem('qissa-welcomed', '1'); } catch (e) {} });
   await p.goto('file://' + path.join(APP, process.env.SMOKE_READER || 'prototype/reader.html'), { waitUntil: 'load', timeout: 600000 });

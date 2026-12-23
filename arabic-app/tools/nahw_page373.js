@@ -1,6 +1,6 @@
 // v373-RULE — the page's record of Nahw373 (two rules of Ibn ʿAqīl's on the finished line) for its Python twin (qissa_core/core_grammar/nahw/nahw373.py):
 //   node tools/nahw_page373.js qissa_core/tests/fixtures/nahw373_page.json     the probes and every shelf sentence that holds one of the rules' openers.
-const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
+const { chromium } = require('playwright-core'); const fs = require('fs'); const path = require('path');
 const PROBES = ['لَيْسَ قَائِمٌ الزَّيْدَانِ', 'غَيْرُ قَائِمٍ الزَّيْدَانِ', 'كَيْفَ جَالِسٌ الْعَمْرَانِ', 'مَتَى مَضْرُوبٌ الزَّيْدُونَ', 'لَيْسَ قَائِمٌ زَيْدٌ', 'لَيْسَ الزَّيْدَانِ قَائِمَيْنِ', 'كَيْفَ حَالُ الرَّجُلَيْنِ', 'وَإِنْ أَحَدٌ مِنَ الْمُشْرِكِينَ اسْتَجَارَكَ',
   'إِنِ امْرُؤٌ هَلَكَ لَيْسَ لَهُ وَلَدٌ', 'وَإِنِ امْرَأَةٌ خَافَتْ مِنْ بَعْلِهَا', 'إِنْ زَيْدٌ إِلَّا قَائِمٌ', 'إِنْ هُوَ إِلَّا ذِكْرٌ', 'إِنْ زَيْدٌ قَائِمٌ', 'إِنَّ زَيْدًا قَامَ', 'إِنْ رَجُلٌ جَاءَ أَبُوهُ', 'الِاسْمُ بَعْدَ إِنْ فَاعِلٌ يُفَسِّرُهُ الْفِعْلُ', 'جَاءَ غَيْرُ قَائِمٍ', 'لَيْسَ عَالِمَانِ الزَّيْدَانِ'];
 const RUN = `(PROBES => { const N = Nahw342Engine, rows0 = [], list = PROBES.map(s => ['probe', s]);

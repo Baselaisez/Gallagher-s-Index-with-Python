@@ -1,6 +1,6 @@
 // (v365-M · sila365) node tools/sila365_mine.js prototype/reader.html <out.json> — for every token whose authored line names it a jārr:
 // the line's own reading (GrammarAudit339.taalluqRead) and TaalluqEngine's attachment over SentenceAnalyzer's rows → tools/sila365.py
-const { chromium } = require('playwright'); const fs = require('fs');
+const { chromium } = require('playwright-core'); const fs = require('fs');
 const MINE = String.raw`
 (async () => {
   if (typeof BODY341 !== "undefined" && BODY341.ready && !BODY341.ready()) { for (let k = 0; k < 600 && !BODY341.ready(); k++) await new Promise(r => setTimeout(r, 200)); }

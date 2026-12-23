@@ -1,6 +1,6 @@
 // v342-A — prove every probe of the aux ledgers against a built page.
 // usage: node tools/ledger/aux_prove.js <probes.json: [{key, probe}]> [reader.html] > results.json  ({key: {ok, got}})
-const { chromium } = require('playwright');
+const { chromium } = require('playwright-core');
 const fs = require('fs'), path = require('path');
 (async () => {
   const list = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));

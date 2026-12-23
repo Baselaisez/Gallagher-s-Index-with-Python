@@ -1,5 +1,5 @@
 // v365-N — runs the Janā ledger's probes in the built page once: node tools/ledger/jana_prove.js <in.json> <out.json>
-const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
+const { chromium } = require('playwright-core'); const fs = require('fs'); const path = require('path');
 (async () => {
   const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH }); const p = await b.newPage();
   await p.addInitScript(() => { try { localStorage.setItem('qissa-welcomed', '1'); } catch (e) {} });

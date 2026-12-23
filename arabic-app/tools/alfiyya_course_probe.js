@@ -8,7 +8,7 @@
 // the probe's word, or for a construction probe the first word whose line names the construction. Corpus: a token whose AUTHORED line and
 // whose ENGINE line (Murib.line over SentenceAnalyzer on the sentence) both match the bāb's ruling regex on the word's own clauses, naming
 // the same role where the ruling is a role — ≤ 3, distinct stories.
-const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
+const { chromium } = require('playwright-core'); const fs = require('fs'); const path = require('path');
 (async () => {
   const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH }); const p = await b.newPage();
   await p.addInitScript(() => { try { localStorage.setItem('qissa-welcomed', '1'); } catch (e) {} });

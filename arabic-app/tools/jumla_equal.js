@@ -13,7 +13,7 @@ if (process.argv[2] === '--diff') {
   console.log(`${a.rows.length} vs ${b.rows.length} sentences; ${d.length} differ` + (d.length ? ': ' + d.slice(0, 5).map(r => r.s).join(' | ') : ''));
   process.exit(d.length || a.rows.length !== b.rows.length ? 1 : 0);
 }
-const { chromium } = require('playwright');
+const { chromium } = require('playwright-core');
 (async () => {
   const file = path.resolve(process.argv[2]), out = process.argv[3], N = +(process.argv[4] || 200);
   const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });

@@ -2,7 +2,7 @@
 // node tools/ledger/izhar_course_probe.js <cands.json> <out.json>
 // cands: [{ id, k: "pkg:ch:sid:ti(1-based)", e: regex the engine's line must match (harakāt stripped) }]
 // out:   [{ id, k, ok, n (Illa346 steps on the authored line), eng (the engine's line, cut) }]
-const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
+const { chromium } = require('playwright-core'); const fs = require('fs'); const path = require('path');
 (async () => {
   const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH }); const p = await b.newPage();
   await p.addInitScript(() => { try { localStorage.setItem('qissa-welcomed', '1'); } catch (e) {} });

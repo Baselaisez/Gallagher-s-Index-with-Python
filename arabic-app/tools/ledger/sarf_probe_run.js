@@ -4,7 +4,7 @@
 //   python3 tools/ledger/sarf_ledger.py --candidates <scratch>/cand.json
 //   node tools/ledger/sarf_probe_run.js <scratch>/cand.json content/rules/sarf_ledger_probes.json [hand.json]
 const fs = require('fs'), path = require('path');
-const { chromium } = require('playwright');
+const { chromium } = require('playwright-core');
 (async () => {
   const [cand, out, hand] = process.argv.slice(2);
   const C = JSON.parse(fs.readFileSync(cand, 'utf8'));

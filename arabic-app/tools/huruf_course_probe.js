@@ -7,7 +7,7 @@
 //    the sentence as the story writes it; "" when the analyzer does not split the sentence into the story's tokens), f (WujuhEngine's face, when the
 //    word is one of its keys: the story path for the words, the typed path — WawEngine — for the wāw), fa (the faces the authored line names)}
 // plus the sentence once per key: {ar, en, tr, n (tokens)}. Nothing is decided here: tools/huruf_course.py reads the concepts off both lines.
-const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
+const { chromium } = require('playwright-core'); const fs = require('fs'); const path = require('path');
 (async () => {
   const [tf, out] = process.argv.slice(2); const T = JSON.parse(fs.readFileSync(tf, 'utf8')); if (process.env.HURUF_LAZY === '1') T.lazy = true;
   const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH }); const p = await b.newPage();

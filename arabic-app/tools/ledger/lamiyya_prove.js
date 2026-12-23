@@ -1,6 +1,6 @@
 // v371-S — run every probe of tools/ledger/lamiyya_probes.json in ONE page and write tools/ledger/.lamiyya-proof-cache.json
 //   node tools/ledger/lamiyya_prove.js            (CHROMIUM_PATH, NODE_PATH as for the smoke suite)
-const fs = require('fs'), path = require('path'); const { chromium } = require('playwright');
+const fs = require('fs'), path = require('path'); const { chromium } = require('playwright-core');
 (async () => {
   const P = JSON.parse(fs.readFileSync(path.join(__dirname, 'lamiyya_probes.json'), 'utf8')).probes;
   const src = require('./lamiyya_probe_eval.js')(require('./sarf_probe_eval.js'));

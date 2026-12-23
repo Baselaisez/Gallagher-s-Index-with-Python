@@ -7,7 +7,7 @@
 //   silent      — the authored line does not speak of it;
 //   contradicts — the authored line names a rival of it (SAY's second pattern).
 // --time: the A/B reading time of 200 corpus sentences (every word's line; rules off / on swapped sentence by sentence), median of 5 rounds.
-const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
+const { chromium } = require('playwright-core'); const fs = require('fs'); const path = require('path');
 (async () => {
   const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH }); const p = await b.newPage();
   await p.addInitScript(() => { try { localStorage.setItem('qissa-welcomed', '1'); } catch (e) {} });

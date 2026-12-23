@@ -1,5 +1,5 @@
 // v371-F — node tools/ledger/fawaid_prove.js <in.json> <out.json>: run Jāmī's examples (and the hand probes) in ONE page
-const fs = require('fs'), path = require('path'); const { chromium } = require('playwright');
+const fs = require('fs'), path = require('path'); const { chromium } = require('playwright-core');
 (async () => {
   const [inf, out] = process.argv.slice(2); const I = JSON.parse(fs.readFileSync(inf, 'utf8')); const src = require('./fawaid_probe_eval.js');
   const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH }); const p = await b.newPage();

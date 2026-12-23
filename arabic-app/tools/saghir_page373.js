@@ -1,7 +1,7 @@
 // v373-RULE — the page's record of SaghirNasab373 (the diminutive and the nisba by the Alfiyya's chapters) for its Python twin.
 //   node tools/saghir_page373.js OUT.json [--every N]     N = 1: every noun of the glossaries, vowelled and bare (the whole agreement run:
 //     python3 -m unittest qissa_core.tests.test_saghir_nasab, SAGHIR373=OUT.json); the default writes the fixture (every 9th word + the books' own).
-const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
+const { chromium } = require('playwright-core'); const fs = require('fs'); const path = require('path');
 const BOOK = 'مُنْطَلِق مُغْتَلِم مُضَارِب مُقَدِّم زَعْفَرَان عَبْقَرِيّ مُسْلِمَات مُسْلِمِين حُبَارَى قَرْقَرَى لُغَّيْزَى قِيمَة مُوقِن نَاب عِيد حَمْرَاء سَكْرَان أَجْمَال سِنّ مَسَاجِد قُصَيّ أُمَيَّة عَدِيّ طَوِيلَة جَلِيلَة جُهَيْنَة قُلَيْلَة طَيِّب نَمِر إِبِل دُئِل شَجٍ قَاضٍ مُعْتَدٍ مُسْتَعْلٍ مُصْطَفًى حُبْلَى مَلْهًى جَمَزَى شَافِعِيّ مَرْمِيّ كِسَاء قُرَّاء بِنْت أُخْت عِدَة صِفَة حَيّ طَيّ الدُّنْيَا النَّصَارَى الْتِقَاء رَجُلٍ عَنْكَبُوت مُسْتَعَان مَحَلِّيّ كُرْسِيّ إِجْرَاء كِتَاب عُصْفُور مَدِينَة'.split(' ');
 (async () => {
   const out = process.argv[2], every = process.argv.includes('--every') ? +process.argv[process.argv.indexOf('--every') + 1] : 9;

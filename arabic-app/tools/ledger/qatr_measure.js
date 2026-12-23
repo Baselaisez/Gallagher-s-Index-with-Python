@@ -6,7 +6,7 @@
 //     keeps the engine's own word beside its own, has no X);
 // (2) speed, A/B interleaved: analyze + every word's line over the same 200 corpus sentences, 5 rounds each way, medians (ms).
 // (3) probes off: with QATR_PROBES=<in.json> the ledger's probes are also answered with the rules OFF (the «before» of the ledger).
-const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
+const { chromium } = require('playwright-core'); const fs = require('fs'); const path = require('path');
 const fn = () => {
   const S = x => String(x || '').normalize('NFC').replace(/[ً-ْٰـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
   const KEY = { taTanith: /تانيث/, khamsaHadhf: /حذف النون/, nunNiswa: /نون النسوه|مبني علي السكون/, mubKhabar2: /خبر/, khabarThani: /خبر/, lawlaDamir: /مبتدا/,
