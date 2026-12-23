@@ -18,8 +18,8 @@ out again. At the end the three zips are copied to DIR/return/ — the mock of w
 import argparse, json, os, pathlib, re, shutil, signal, subprocess, sys, textwrap, time, zipfile
 
 HERE = pathlib.Path(__file__).resolve().parent
-NOTEBOOKS = ["train_v2.ipynb", "distill.ipynb", "export_onnx.ipynb", "teach_v2.ipynb", "round3.ipynb", "final_test.ipynb"]
-ZIPS = ["qissa_run_v372.zip", "qissa_students_v372.zip", "qissa_onnx_v372.zip", "qissa_final_test_v372.zip", "qissa_students_v373.zip", "qissa_silver_v373.zip", "qissa_round3_students_v374.zip", "qissa_round3_teacher_v374.zip", "qissa_final_test_v374.zip"]
+NOTEBOOKS = ["train_v2.ipynb", "distill.ipynb", "export_onnx.ipynb", "teach_v2.ipynb", "round3.ipynb", "round4.ipynb", "final_test.ipynb"]
+ZIPS = ["qissa_run_v372.zip", "qissa_students_v372.zip", "qissa_onnx_v372.zip", "qissa_final_test_v372.zip", "qissa_students_v373.zip", "qissa_silver_v373.zip", "qissa_round3_students_v374.zip", "qissa_round4_student_v377.zip", "qissa_round4_teacher_v377.zip", "qissa_round3_teacher_v374.zip", "qissa_final_test_v374.zip"]
 
 STUB = '''
 import os
@@ -83,6 +83,7 @@ def main():
     ap.add_argument("--teach-bundle", default="", help="(v373) a MOCK teach bundle: runs teach_v2.ipynb")
     ap.add_argument("--exam-csv", default="", help="(v374) a MADE-UP exam csv (made_up….csv: id, alan, harekeli, harekesiz): runs final_test.ipynb too; round 2 must REFUSE the second read")
     ap.add_argument("--r3-bundle", default="", help="(v374) a TINY round 3 bundle (ft_round3.py build --tiny): runs round3.ipynb")
+    ap.add_argument("--r4-bundle", default="", help="(v377) a TINY round 4 bundle (ft_round4.py build --tiny): runs round4.ipynb; --cut works for it too")
     ap.add_argument("--cut", default="", help="(v374) NAME: kill round3.ipynb as soon as this run's checkpoint is in Drive, as a lost session would, then run it again")
     A = ap.parse_args()
     out = pathlib.Path(A.out).resolve(); content = out / "content"; drive = out / "drive"; stub = out / "stub" / "google" / "colab"
@@ -95,6 +96,10 @@ def main():
         with zipfile.ZipFile(A.r3_bundle) as z:
             if not json.loads(z.read("manifest.json")).get("tiny"): sys.exit("a dry run takes a TINY round 3 bundle")
         shutil.copy(A.r3_bundle, drive / "MyDrive" / "qissa_ft_v372" / "qissa_round3_v374.zip")
+    if A.r4_bundle:
+        with zipfile.ZipFile(A.r4_bundle) as z:
+            if not json.loads(z.read("manifest.json")).get("tiny"): sys.exit("a dry run takes a TINY round 4 bundle")
+        shutil.copy(A.r4_bundle, drive / "MyDrive" / "qissa_ft_v372" / "qissa_round4_v377.zip")
     if A.teach_bundle: shutil.copy(A.teach_bundle, drive / "MyDrive" / "qissa_ft_v372" / "qissa_teach_v373.zip")
     (out / "runner.py").write_text(RUNNER)
     env = dict(os.environ, PYTHONPATH=str(out / "stub"), DRYRUN_DRIVE=str(drive), MPLBACKEND="Agg", PYTHONUNBUFFERED="1")
@@ -105,14 +110,15 @@ def main():
             if nb == "final_test.ipynb" and not A.exam_csv: continue
             if nb == "teach_v2.ipynb" and not A.teach_bundle: continue
             if nb == "round3.ipynb" and not A.r3_bundle: continue
+            if nb == "round4.ipynb" and not A.r4_bundle: continue
             cells, changes = cells_of(nb, A, content, drive)
             if rnd == 1: print("── %s: the dry run's changes\n   " % nb + "\n   ".join(changes), flush=True)
             cf = out / ("cells_%s.json" % nb.replace(".ipynb", "")); cf.write_text(json.dumps(cells, ensure_ascii=False))
             log = out / ("%s.run%d.log" % (nb.replace(".ipynb", ""), rnd))
             print("▶ round %d · %s (log %s)" % (rnd, nb, log), flush=True)
-            if nb == "round3.ipynb" and A.cut and rnd == 1:
-                ck = drive / "MyDrive" / "qissa_ft_v372" / "round3" / A.cut / "ckpt.pt"
-                with open(out / "round3.cut.log", "w") as lf:
+            if nb in ("round3.ipynb", "round4.ipynb") and A.cut and rnd == 1:
+                ck = drive / "MyDrive" / "qissa_ft_v372" / nb.replace(".ipynb", "") / A.cut / "ckpt.pt"
+                with open(out / nb.replace(".ipynb", ".cut.log"), "w") as lf:
                     p = subprocess.Popen([A.python, str(out / "runner.py"), str(cf)], cwd=content, env=env, stdout=lf, stderr=subprocess.STDOUT, start_new_session=True)
                     while p.poll() is None and not ck.exists(): time.sleep(0.2)
                     if p.poll() is None: os.killpg(p.pid, signal.SIGKILL); p.wait(); print("   cut while %s was training (its checkpoint is in Drive)" % A.cut, flush=True)
