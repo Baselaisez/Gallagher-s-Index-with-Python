@@ -11,7 +11,8 @@
 #                the site whole at every moment: first the content-hashed files (app-<hash>.js, data/*-<hash>.js and their .br/.gz
 #                — new names, nothing live is touched), then the rest, then the entry files (index.html, reader.html, the manifest,
 #                .htaccess) and LAST sw.js — the stamp that tells browsers to update; finally the hashed files of older builds are
-#                deleted (a reader still on the old page has its files in its offline cache)
+#                deleted — but not those of the build that was live until now (v375-WEB): a page opened a minute ago still fetches its
+#                late code and its stories by the old names, and has no offline copy of them yet
 #     symlink  — for a VPS with SSH: the bundle goes to DEPLOY_PATH/releases/<name>/, then DEPLOY_PATH/current is switched to it
 #                in one atomic rename (the web server's root must be DEPLOY_PATH/current); DEPLOY_KEEP (default 3) releases kept
 #   DEPLOY_DRY_RUN=1    connect and list, change nothing
@@ -63,7 +64,10 @@ lf() {   # run an lftp script on the host
   lftp -f "$W/script.dbg.lftp" 2>&1 | grep -viE 'pass|password' | tail -40 >&2 || true
   return 1
 }
-HASHED_GLOBS="--include-glob app-*.js --include-glob app-*.js.br --include-glob app-*.js.gz --include-glob data/*-*.js --include-glob data/*-*.js.br --include-glob data/*-*.js.gz"
+# a content-hashed file: app-<hash>.js, data/<letters><n>-<hash>.js or .bin (and the old .br / .gz copies)
+HASHED_RE='^(app|[a-z]+[0-9]*)-[0-9a-f]{10}\.(js|bin)(\.br|\.gz)?$'
+hashed_names() { grep -oE '(data/[a-z]+[0-9]*|app)-[0-9a-f]{10}\.(js|bin)' "$1" | sort -u; }   # those a page names
+HASHED_GLOBS="--include-glob app-*.js --include-glob app-*.js.br --include-glob app-*.js.gz --include-glob data/*-*.js --include-glob data/*-*.js.br --include-glob data/*-*.js.gz --include-glob data/*-*.bin"
 ENTRY_GLOBS="--exclude-glob index.html* --exclude-glob reader.html* --exclude-glob manifest.webmanifest* --exclude-glob .htaccess --exclude-glob sw.js*"
 PAR="--parallel=4"
 
@@ -71,12 +75,18 @@ echo "== $PROTO://$DEPLOY_USER@$DEPLOY_HOST:$PORT $DEPLOY_PATH ($SWITCH switch) 
 if [ "${DEPLOY_DRY_RUN:-0}" = 1 ]; then printf 'cd "%s"\ncls -la\n' "$DEPLOY_PATH" | lf; echo "== dry run: nothing changed"; exit 0; fi
 
 if [ "$SWITCH" = symlink ]; then
-  R="$DEPLOY_PATH/releases/$NAME"
+  R="$DEPLOY_PATH/releases/$NAME"; hashed_names "$B/reader.html" > "$W/new.txt"
   # the live release copied on the server first, so the upload sends only what changed; --delete makes the copy exact
   ssh $SSH_OPTS "$DEPLOY_USER@$DEPLOY_HOST" bash -s -- "$DEPLOY_PATH" "$NAME" <<'COPY'
 set -e; mkdir -p "$1/releases/$2"; if [ -d "$1/current/" ]; then cp -a "$1/current/." "$1/releases/$2/"; fi
 COPY
   printf 'mirror -R %s --no-perms --delete "%s" "%s"\n' "$PAR" "$B" "$R" | lf
+  # (v375-WEB) the hashed files the page live until now names stay reachable in the new release (never those of a build before it)
+  ssh $SSH_OPTS "$DEPLOY_USER@$DEPLOY_HOST" bash -s -- "$DEPLOY_PATH" "$NAME" <<'KEEP'
+set -e; cd "$1"; if [ -f current/reader.html ]; then
+  grep -oE '(data/[a-z]+[0-9]*|app)-[0-9a-f]{10}\.(js|bin)' current/reader.html | sort -u | while IFS= read -r f; do
+    if [ -f "current/$f" ] && [ ! -e "releases/$2/$f" ]; then cp -p "current/$f" "releases/$2/$f"; fi; done; fi
+KEEP
   # one atomic step: a new link, renamed over the old one (mv -T is rename(2))
   ssh $SSH_OPTS "$DEPLOY_USER@$DEPLOY_HOST" bash -s -- "$DEPLOY_PATH" "$NAME" "$KEEP" <<'SWITCH'
 set -e; cd "$1"
@@ -86,6 +96,15 @@ ls -1d releases/*/ | sed 's#/$##' | sort | grep -vxF "releases/$2" | head -n -$(
 SWITCH
   echo "== live: $DEPLOY_PATH/current -> releases/$NAME"
 else
+  # 0. (v375-WEB) which hashed files does the page that is live NOW name? They stay through this upload; those of the builds before it go.
+  # KEEP_ALL: the live page could not be read, or it is this very build (the same bundle again) — then nothing is deleted this time.
+  KEEP_ALL=0; : > "$W/live.txt"
+  printf 'cls -1 "%s/"\n' "$DEPLOY_PATH" | lf > "$W/root0.txt" || KEEP_ALL=1
+  if grep -qE '(^|/)reader\.html$' "$W/root0.txt"; then
+    if printf 'get "%s/reader.html" -o "%s"\n' "$DEPLOY_PATH" "$W/live.html" | lf && [ -s "$W/live.html" ]; then hashed_names "$W/live.html" > "$W/live.txt"; [ -s "$W/live.txt" ] || KEEP_ALL=1
+    else KEEP_ALL=1; fi; fi
+  hashed_names "$B/reader.html" > "$W/new.txt"
+  if [ -s "$W/live.txt" ] && cmp -s "$W/live.txt" "$W/new.txt"; then KEEP_ALL=1; fi
   printf 'mkdir -p -f "%s/data"\n' "$DEPLOY_PATH" > "$W/a.lftp"
   # 1. the content-hashed files (new names; nothing live changes)
   printf 'mirror -R %s --no-perms %s "%s" "%s"\n' "$PAR" "$HASHED_GLOBS" "$B" "$DEPLOY_PATH" >> "$W/a.lftp"
@@ -96,13 +115,18 @@ else
     [ -f "$B/$f" ] && printf 'put "%s" -o "%s/%s"\n' "$B/$f" "$DEPLOY_PATH" "$f" >> "$W/a.lftp"; done
   [ "${DEPLOY_SHOW_PLAN:-0}" = 1 ] && sed "s#$B#<bundle>#g" "$W/a.lftp"
   lf < "$W/a.lftp"
-  # 4. the hashed files no longer named by this build (older builds' app-<hash>.js and data slices)
-  printf 'cls -1 "%s/"\n' "$DEPLOY_PATH" | lf > "$W/root.txt"; printf 'cls -1 "%s/data/"\n' "$DEPLOY_PATH" | lf > "$W/data.txt"
-  : > "$W/del.lftp"
-  while IFS= read -r f; do f="${f%/}"; f="${f##*/}"
-    [[ "$f" =~ ^(app-[0-9a-f]{10}\.js(\.br|\.gz)?|(reader|index|privacy)\.html\.(br|gz)|(sw\.js|manifest\.webmanifest)\.(br|gz))$ ]] && [ ! -f "$B/$f" ] && echo "rm \"$DEPLOY_PATH/$f\"" >> "$W/del.lftp"; done < "$W/root.txt"
-  while IFS= read -r f; do f="${f%/}"; f="${f##*/}"
-    [[ "$f" =~ ^[a-z][0-9]+-[0-9a-f]{10}\.js(\.br|\.gz)?$ ]] && [ ! -f "$B/data/$f" ] && echo "rm \"$DEPLOY_PATH/data/$f\"" >> "$W/del.lftp"; done < "$W/data.txt"
+  # 4. the hashed files named neither by this build nor by the one that was live until now (step 0), and the old precompressed copies
+  if [ "$KEEP_ALL" = 1 ]; then echo "== older builds' files: none removed (the live page is this build, or could not be read)"
+  else
+    printf 'cls -1 "%s/"\n' "$DEPLOY_PATH" | lf > "$W/root.txt"; printf 'cls -1 "%s/data/"\n' "$DEPLOY_PATH" | lf > "$W/data.txt"
+    : > "$W/del.lftp"
+    gone() {   # NAME relative to the site: a hashed file of an older build?
+      [[ "${1#data/}" =~ $HASHED_RE ]] && [ ! -f "$B/$1" ] && ! grep -qxF "$1" "$W/live.txt" && echo "rm \"$DEPLOY_PATH/$1\"" >> "$W/del.lftp"; return 0; }
+    while IFS= read -r f; do f="${f%/}"; f="${f##*/}"; case "$f" in app-*) gone "$f";; esac
+      [[ "$f" =~ ^((reader|index|privacy)\.html\.(br|gz)|(sw\.js|manifest\.webmanifest)\.(br|gz))$ ]] && [ ! -f "$B/$f" ] && echo "rm \"$DEPLOY_PATH/$f\"" >> "$W/del.lftp"; done < "$W/root.txt"
+    while IFS= read -r f; do f="${f%/}"; gone "data/${f##*/}"; done < "$W/data.txt"
+    echo "== kept from the build live until now: $(comm -23 "$W/live.txt" "$W/new.txt" | wc -l) file(s)"
+  fi
   if [ -s "$W/del.lftp" ]; then echo "== removing $(wc -l < "$W/del.lftp") file(s) of older builds"; lf < "$W/del.lftp"; fi
   echo "== live: $DEPLOY_PATH (sw.js stamp $(grep -o "qissa-v[0-9]*" "$B/sw.js" | head -1))"
   # 5. what a BROWSER gets (2026-12-22: the first launch answered 200 with the right type, and the body was raw Brotli bytes): the pages and the
