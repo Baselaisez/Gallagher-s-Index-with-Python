@@ -23494,7 +23494,7 @@ hide on its frame — hayat-salman-fi-al-madbagha), for the owner's eye.
 | typed DEV, whole word (certain) | 68.61 % (431 of 449) | 68.58 % (431 of 449) |
 | typed role records, right or offered | 75.2 % | 75.0 % |
 | the owner's 255 TRAIN passages: word / stem / unknown | 80.75 % / 89.30 % / 400 | 80.75 % / 89.30 % / 398 |
-The small losses (DEV right or offered −1, iarab372qdev −1, typed DEV −1 word and −1 role record) are single words, none shown as certain.
+The small losses (DEV right or offered −1, iarab372qdev −1, typed DEV −1 word and −1 role record) are named and settled in §11.
 
 **9 · The web build.** `tools/web_release.py` makes plain files by default (kept): 42 files, 94.2 MB, app 6.80 → 4.37 M characters minified. TWIN's preload and service-worker changes against
 the minified build: `web_launch_test.js --site …` **14 of 14** on the final page. The service worker still says `qissa-v485`: `tools/release.py` stamps the deploy.
@@ -23503,7 +23503,46 @@ the minified build: `web_launch_test.js --site …` **14 of 14** on the final pa
 process» are the three LOCKED checks that filter leaves out (631 v369-vowel, 730 v371-R roles, 732 v372-H roles; every other check name of the source is in the merged log): not run
 here by rule. A whole-suite run with no SMOKE_ONLY reads them. The FAIL, «v371-P»: 2 of 102,948 claims (al-Nadwī 136:s4, suwar-amirukum-faqir 1:s11 «تَسْتَعِينَ») — the dump
 `tools/case_page371.js` handed the twin a verb's cell without its person, which the new `_nun_root373` asks for; the dump now carries `cell.i`. The page and the twin did not change.
-After the suite only that tool, the tighter Qawāʿid pin and this section changed.
+After the suite only that tool, the tighter Qawāʿid pin and this section changed; «v371-P» (all five), «v371-Q»
+and «v373-INT» re-run on that tree: PASS. `local_gate.sh --quick` OK, no drift; the inventory guard: nothing lost, no text changed.
+
+**11 · The two locked floors (v371-R roles 50 of 51 shown as certain; v369-vowel 79.60 %), settled on the OPEN sets only (2026-12-23).** The locked files were not opened, run or probed, and
+the floors were not touched. m_base against the merge, row by row, named every word that got worse; each was traced to its rule with every switch of the round (scratch `vmt.js`: the page's
+scripts in a Node vm, three seconds a probe, no browser). What was too wide was narrowed by its own source:
+| cause | rows | what it is now | switch |
+|---|---|---|---|
+| **Shape373** (v373-ML): an unvowelled or joined word's vowel mask was never printed by the paradigms the taggers learn from, so it added noise to the verb-or-noun vote | 15 words of DEV and the retired set (both lost «certain» among them: 86:18:56 b10–11), iarab372qdev iq:57:12, dv:hadith:0355 | `Shape373.known`: a mask no paradigm printed says nothing. Arbiter on 5,471 TRAIN words, bare 65.62 → 66.06, vowelled 74.15 → 74.50 | `Shape373.offKnown373` |
+| `CaseEngine.offNun373`: a DERIVED cell keeps its person in `person`, not in `i` | 86:27:47 «تُفْتَنُونَ», 86:29:2 «يُفْتَنُونَ» | persons of the five (page, `Nahw342Engine`, twin `_nun_root373`; the case dump carries `cell.person`) | same |
+| `MaEngine.offInt373`: «مَا» + an annexed elative read as a question | 86:12:103 «وَمَا أَكْثَرُ النَّاسِ وَلَوْ حَرَصْتَ بِمُؤْمِنِينَ» | the bāʾ on the khabar denies («وَبَعْدَ مَا وَلَيْسَ جَرَّ الْبَا الْخَبَرْ», Ibn ʿAqīl l. 2978), over the parenthesis «وَلَوْ …» | same |
+| `SentenceAnalyzer.offTa373`: the verb behind the asking hamza had no cell | 86:27:84 «أَكَذَّبْتُمْ» | the lexicon's māḍī with its person (al-Kāfiya 40:s6) | same |
+| content: a third «أَكْرَم» on the shelf let go of v337's weight, a COUNT fixed at two | shudhur:R195 (the typed role record), al-Kāfiya 34:s9, qisas-4 3:s7 | the ratio is the weight | `DabtEngine.offAkram373` |
+| content: عَادَى's computed jussive «أُعَادِ» walked before أَعَادَ | dv:hadith:0268 «لم يخرجا له وأعاده» | typed bare with its pronoun and no jāzim left to govern it, the written māḍī (Ibn ʿAqīl l. 8712); «أَعَادٍ» keeps its yāʾ before a pronoun (l. 760) | `SentenceAnalyzer.offJazm373`, `DabtEngine.offAkram373` |
+| content: فَتَرَ entered the lexicon | 86:43:75 «وَهُمْ فِيهِ مُبْلِسُونَ» | behind «وَ» + a detached pronoun of rafʿ the indefinite is its khabar (Ibn ʿAqīl l. 919) | `DabtEngine.offHum373` |
+A first form of the jussive rule sat in the corpus lookup and turned «نَصْر، نَقْل، نَقْض» into verbs: the row comparison showed it (6 words), and the rule moved to the analyzer, which sees the jāzim.
+
+**Losses that stay, each for its reason:** 86:12:108 «أَدْعُوا» (now the verb it is; the old line said a māḍī with a dual alif; the grader reads «فِعْلٌ،» as no verb) · 86:27:89 «من فزع» typed bare (فَزِعَ entered
+the lexicon: a true homograph) · ml:al-khasais 3537 «لا تفتروا» typed bare (تَفْتُرُوا / تَفْتَرُوا: the same) · dv:hadith:0290 «أنا أحمد بن سلمان ثنا هلال بن العلاء», three words (سَلْمَان is now the name it is; the engines do
+not know «ثنا» = حَدَّثَنَا, whose doer follows — an old gap, proposed as its own piece of work) · qisas-4 38:s2 «وشغل بالنا» (open before and after, still offered).
+
+| open set | live page f80ebc20 | the merge | now |
+|---|---|---|---|
+| roles DEV: first choice / right or offered / certain | 6,436 / 7,659 / 1,301 of 1,307 | 6,444 / 7,658 / 1,300 of 1,306 | 6,442 / 7,659 / **1,302 of 1,308** |
+| retired | 6,620 / 7,719 / 1,330 of 1,332 | 6,625 / 7,719 / 1,330 of 1,332 | **6,630 / 7,723 / 1,331 of 1,333** |
+| open371 | 292 / 358 / 26 of 26 | 296 / 362 / 26 of 26 | 292 / 358 / 26 of 26 |
+| hadith372 train · dev | 448 / 568 · 49 / 63 | 449 / 569 · 49 / 63 | 449 / 569 · 49 / 63 |
+| iarab372qdev | 75 / 124 | 75 / 123 | 75 / 124 |
+| the shelf typed bare | 9,930 / 11,188 / 1,242 of 1,340 | 9,931 / 11,189 / 1,242 of 1,340 | 9,932 / 11,190 / 1,242 of 1,340 |
+| devside vowelling, whole word · ending (certain) | 77.86 % · 81.51 % (6,025 of 6,030) | 77.91 % · 81.54 % (same) | 77.91 % · **81.56 %** (same); 26 words better, 3 worse |
+| typed DEV, whole word (certain) | 68.61 % (431 of 449) | 68.58 % (same) | 68.58 % (same) — the one word is «لا تفتروا» |
+| typed role records, right or offered | 75.2 % | 75.0 % | 75.2 % |
+| the owner's 255 TRAIN passages | 80.75 % / 89.30 % / 400 unknown | 80.75 % / 89.30 % / 398 | 80.75 % / 89.30 % / 398; no word worse |
+The merge's four extra words on open371 (one bayt, 9779:39) and five on DEV were the same mask noise falling on the right side; they went back with it.
+Nothing newly certain-and-wrong on any of them. The refit chain is byte-stable (iʿrāb model 2,805 weights, held-out 65.90 / 81.09 against 65.93 / 81.12; its floor 65.8 kept); every fixture re-recorded, twins at 0
+differences, unit tests 176 + 16 OK.
+
+Checks: «v373-INT» holds a control for every row above. «v334-S» (the taggers' table equals the per-label sum to the digit) failed once: its reference loop still counted the masks the page now leaves out; the reference
+finds the masks no label ever counted from the model's own counts (not by the page's helper), and also asserts the old equality with `Shape373.offKnown373` on. The equality itself is unchanged. «v362 — speed: the windowed chapter render within
+budget»: 3 pairs → 11 (R 1.5 and the budgets as before) — with three pairs it failed on noise; the eleven-pair measurement and the release-against-itself control are in the check's comment. No floor or pin was touched.
 
 **Left.** For the owner / the hoca: 24:s15's authored line against its translation (§3); the levels of the four Ḥayāt stories and SRC's hoca lists; the two pictures (§7); CORP's rights
 ruling. For the engines: «وَفَتَرَ», «يَا أَبَا», «حِينَ» (the taggers' faults left as they are). The locked checks, and HAD's note that the locked ḥadīth set is no longer pristine. The
