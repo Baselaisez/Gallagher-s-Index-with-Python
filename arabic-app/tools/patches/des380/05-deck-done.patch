@@ -1,0 +1,82 @@
+--- a/arabic-app/prototype/reader.html
++++ b/arabic-app/prototype/reader.html
+@@ -3820,4 +3820,7 @@
+ .chip .ar { font-size: max(1rem, 1.05em); } .play.irab-btn { font-size: 1rem; }
+ .tabbar button .tb-l { font-size: .6875rem; letter-spacing: 0; margin-block: -1px; }
++.done380 { display: grid; justify-items: center; gap: var(--s2); margin-bottom: var(--s5); padding: var(--s5) var(--s4); border-radius: var(--radius); background: var(--accent-soft); text-align: center; }
++.done380 > svg { width: 44px; color: var(--accent); } .done380 h3 { margin: 0; font-size: var(--t-xl); }
++.done380 .empty { margin: 0; padding: 0; color: var(--ink); } .done380 .empty::before { content: none; }
+ /* ==== v380-DES END ==== */
+ </style>
+@@ -3939,5 +3942,5 @@
+         lsReadCont340:"continue — the card below", heroCh340:"Chapter {n}", heroLv340:"Level {n}", heroSent340:"sentences",
+         freeLine340:"{n} locked stories are free this week · {d} days left; the rest open with Premium.",
+-        emptyGo340:"Open a story to collect words", searchClear340:"Clear the search",
++        emptyGo340:"Open a story to collect words", dkDone380:"Today's review is done", dkDid380:"Reviews done: {n}.", dkTmr380:"Cards coming tomorrow: {k}.", dkIn380:"in {x}", searchClear340:"Clear the search",
+         lsH:"Today's lesson", lsStart:"Start the lesson", lsNext:"Next: {s}", lsDone:"Done for today — well studied.", lsStepDone:"Step done — the card shows the next one.",
+         lsFirst:"While you read, tap any word: its meaning, its root and its role in the sentence open below.",
+@@ -4389,5 +4392,5 @@
+         lsReadCont340:"devam et — aşağıdaki kart", heroCh340:"Bölüm {n}", heroLv340:"Seviye {n}", heroSent340:"cümle",
+         freeLine340:"Bu hafta {n} kilitli hikâye ücretsiz · {d} gün kaldı; diğerleri Premium ile açılır.",
+-        emptyGo340:"Kelime toplamak için bir hikâye aç", searchClear340:"Aramayı temizle",
++        emptyGo340:"Kelime toplamak için bir hikâye aç", dkDone380:"Bugünkü tekrar tamam", dkDid380:"{n} tekrar yaptın.", dkTmr380:"Yarın {k} kart gelecek.", dkIn380:"{x} sonra", searchClear340:"Aramayı temizle",
+         lsH:"Bugünün dersi", lsStart:"Derse başla", lsNext:"Sıradaki: {s}", lsDone:"Bugünlük tamam — iyi çalıştın.", lsStepDone:"Adım tamam — kart sıradakini gösteriyor.",
+         lsFirst:"Okurken herhangi bir kelimeye dokun: anlamı, kökü ve cümledeki görevi aşağıda açılır.",
+@@ -4867,5 +4870,5 @@
+   accessPremium:"★ Premium", chaptersWord:"bölüm", backLib:"← Kütüphane",
+   sayWord:"Bu kelimeyi seslendir",
+-  hard:"Zor", easy:"Kolay", tenMin:"10dk", dayShort:"g", conjCard:"çekim alıştırması",
++  hard:"Zor", easy:"Kolay", tenMin:"10 dk", dayShort:" gün", conjCard:"çekim alıştırması",
+   stNew:"yeni", stLearning:"öğreniliyor", stMature:"pekişmiş", stLeech:"takıldı",
+   fsrsNote:"Aralıkları FSRS bellek modeli belirler — ağırlıkları milyonlarca gerçek tekrardan makine öğrenimiyle çıkarılmış, sonra sizin hatırlamanıza uydurulur.",
+@@ -43822,5 +43825,5 @@
+ function openDeck(){
+   if (bodyGate341(() => openDeck())) return;   /* (v341-S) */
+-  reviewStep = 0;
++  reviewStep = 0; Done380.start();
+   renderDeck();
+   showSheet();
+@@ -43830,10 +43833,18 @@
+   const ms = ensureSrs(c).srs.due - Date.now();
+   if (ms <= 0) return ui().dueNow;
+-  const m = Math.round(ms / 60000);
+-  if (m < 60) return m + "m";
++  const m = Math.round(ms / 60000), tr = state.uiLang === "tr";
++  if (m < 60) return m + (tr ? " dk" : "m");
+   const hrs = Math.round(m / 60);
+-  if (hrs < 24) return hrs + "h";
+-  return Math.round(hrs / 24) + "d";
++  if (hrs < 24) return hrs + (tr ? " sa" : "h");
++  return Math.round(hrs / 24) + ui().dayShort;
+ }
++/* (v380-DES) the deck after its last card. A star only in the sitting that did it, never after a card from a verse or a ḥadīth */
++const Done380 = { start(){ this.n = 0; this.calm = this.shown = false; },
++  took(c){ this.n++; const s = JSON.stringify(c); if (/quran|hadith|deeds-are|tafsir/i.test(s) || typeof Joy376 === "undefined" || !Joy376 || Joy376.sacred(s)) this.calm = true; },
++  html(next){ const U = ui(), done = rollDay().reviewed, end = d => { const x = new Date(); x.setHours(24 * d, 0, 0, 0); return x.getTime(); }, due = ensureSrs(next).srs.due;
++    const k = due < end(1) ? 0 : state.deck.filter(c => ensureSrs(c).srs.due < end(2)).length, star = this.n && !this.calm, fx = star && !this.shown && Fx376.get().fx; this.shown = true;
++    return `<section class="done380${fx ? " fx376" : ""}">${star ? Joy376.star(1, 1) : IconSet.svg("checkc", false)}<h3>${done ? U.dkDone380 : U.allDone.replace(/\.$/, "")}</h3>
++      <p class="empty">${done ? U.dkDid380.replace("{n}", done) + " " : ""}${k ? U.dkTmr380.replace("{k}", k) : U.nextReview + ": " + U.dkIn380.replace("{x}", fmtDue(next)) + "."}</p>
++      <button class="btn primary" id="deckGo380">${U.continueReading}</button></section>`; } };
+ // q: "again" | "hard" | "good" | "easy"
+ function grade(card, q){
+@@ -44126,5 +44137,5 @@
+   } else if (!queue.length) {
+     const next = state.deck.slice().sort((x, y) => ensureSrs(x).srs.due - ensureSrs(y).srs.due)[0];
+-    html += `<p class="empty">${ui().allDone} ${ui().nextReview}: ${fmtDue(next)}</p>`;
++    html = html.slice(0, head376) + Done380.html(next) + html.slice(head376);   /* (v380-DES) */
+   } else if (queue[0].type === "slip" && Slip378.ask(queue[0])) { html += Slip378.html(queue[0], queue.length);   /* (v376-GAM) a missed office, in another sentence */
+   } else {
+@@ -44204,5 +44215,5 @@
+     html += `<p class="empty">${ui().dfNone}</p>`;
+   sheetInner.innerHTML = html;
+-  { const eg = document.getElementById("deckEmptyGo"); if (eg) eg.addEventListener("click", () => { const ls = lessonStory(); closeSheet(); if (ls) openStory(ls.st, ls.cont); else toDoor(); }); }   // (v340) the empty deck's one action
++  { const eg = document.getElementById("deckEmptyGo") || document.getElementById("deckGo380"); if (eg) eg.addEventListener("click", () => { const ls = lessonStory(); closeSheet(); if (ls) openStory(ls.st, ls.cont); else toDoor(); }); }   // (v340) the empty deck's one action
+   const rc = document.getElementById("reviewCard");
+   if (rc) rc.addEventListener("click", () => { if (reviewStep < 2) { reviewStep++; renderDeck(); } });
+@@ -44243,5 +44254,5 @@
+     b.addEventListener("click", () => {
+       const c = dueCards()[0];
+-      if (c) { c.pick = (c.pick || 0) + 1; grade(c, b.dataset.q); }
++      if (c) { c.pick = (c.pick || 0) + 1; Done380.took(c); grade(c, b.dataset.q); }
+       reviewStep = 0;
+       // (v338) the Today card's recall step: five cards, then back to the door

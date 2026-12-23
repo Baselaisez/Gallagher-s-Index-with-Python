@@ -208,6 +208,9 @@ if (!CHROME) {
     await page.locator('.grade-row .grade[data-q="good"]').click();
     const txt = await page.locator('.empty').textContent();
     if (!txt.includes('Next review')) throw new Error('no next-review text: ' + txt);
+    // (v380-DES) the deck's end stands above its numbers: what was done, what comes, one way on
+    const end380 = await page.evaluate(() => { const y = q => { const e = sheetInner.querySelector(q); return e ? e.getBoundingClientRect().top : -1; }; return { h: (sheetInner.querySelector('.done380 h3') || {}).textContent, first: y('.done380') > 0 && y('.done380') < y('.daily'), go: !!document.getElementById('deckGo380'), star: !!sheetInner.querySelector('.done380 .star378') }; });
+    if (end380.h !== "Today's review is done" || !end380.first || !end380.go || !end380.star) throw new Error('the deck\'s end: ' + JSON.stringify(end380));
     if (!(await page.locator('#deckCount').isHidden())) throw new Error('badge should hide when nothing due');
     // A first Good seeds the machine-learned initial stability: w[2] ≈ 3.7,
     // so the card is due in about four days — not SM-2's fixed one day.
