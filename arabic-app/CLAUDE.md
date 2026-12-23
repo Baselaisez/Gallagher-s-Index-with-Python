@@ -23699,19 +23699,29 @@ Look: DESIGN.md «v377 — Pictures». Code: one CSS and one JS block in `protot
 - **The opening**: `window.__op377()` runs before the code. First visit only (`qissa-welcomed`, `qissa-op377`). `bootWithData` calls `__op377bye(1)`: the scene goes over to its last picture and fades in 0.7 s without taking a tap, so it never holds the shelf; «watch again» plays it whole.
 - **`Card377`**: `mark()` (frame or bar in the cover), `press()` (the class while the light passes).
 - **Traps.** (a) The page writes no `<body>` tag: `.readbar` opens it, so an inline script that needs `document.body` stands after that line. (b) The script tag has an id on purpose: `pubsplit.py` takes the first bare `<script>` for the catalog. (c) **ElevenLabs' terms were not read at the source** (the host cannot be reached from the build machine): read them before a release carries `scene-*` or `rihle-*` (`terms.READ_BEFORE_A_RELEASE`).
-- Checks: five, `SMOKE_ONLY='^v377-ART'`.
+- **Twenty scenes for the single stories of level 1** came on 23 Dec 2026 (23 stories have one). Prompts, order and cost: `content/scene_prompts.json`; the serial and level 2 are not painted. Each full picture was looked at at 3x: four carried a mark like a signature at their lower edge, two had towers or a village behind; every strip is cut clear of them and the record says so. Nothing else (a square, a cover) may be cut from the full pictures without looking again.
+- **The head of a story** (`Same377`, `openStory`, `renderStory`): one button for the other texts of its group, with a list; `low()` = the access line that stands under the first sentence on a phone with a painting (`.wk377n`; the chips `.wk377` are hidden there). `.ch-nav` is always one row (`CH_ROW362` is gone); `aria-current` = the chapter read next. A row that scrolls clips: the 44 px of the tap and the read mark must fit inside it.
+- Checks: six, `SMOKE_ONLY='^v377-ART'`.
 
 ## v376-GAM — the daily loop, the games and the Atölye answer the learner (23 Dec 2026)
 
 Audit: `research/motivation-audit-2026-12-23.md`; look: DESIGN.md «v376». Code: one CSS block and one JS block in `prototype/reader.html` («v376-GAM BEGIN/END») and one-line hooks marked `(v376-GAM)`. No new game, no new lab, no engine change.
-- **`Fx376`** (core): the switches, key `qissa-fx376` {fx, snd, vib, end, quest}. Sound and vibration are OFF until asked for. Settings › `#set376`.
+- **`Fx376`** (core): the switches, key `qissa-fx376` {fx, snd, vib, end, quest, slip}. Sound and vibration are OFF until asked for. Settings › `#set376`.
 - **`Joy376`** (late): `mark` keeps a round's log in `G.log`, `dress` draws the dock, `end` the end of a round. `ends(cfg)` is false for `chq`, `deadline`, `back`, `doneLabel`: **a runQuiz whose `restart` is really a completion callback must carry one of
   these (the Iẓhār / Alfiyya / Ḥurūf course rounds carry `back`), or the end screen stands in its way.** «Try the missed ones again» runs with `area: null`: not scored a second time.
 - **`Lab376.EX`** (late): the examples of the labs that opened empty (qawaid, waqf, sledger, tawkid, isht). Filled only when `conjState[lab] === undefined`; an emptied field stays empty.
 - **`Quest376`** (late): `qissa-rule376` = the last eight answers per rule for the eleven games whose options are a closed set of rules (known by the identity of `cfg.restart`: **a renamed or wrapped start function drops out silently; add new class games to
   `games()`**); `qissa-quest376` = the day. **`Cards376`**, **`Path376`**, **`Chap376`** store nothing: they read `state.progress` and `LevelEv344`.
 - **Traps.** The dock's own entrance takes 200 ms: a test that measures «Next» at once reads 30 px too low (finish the animations first). `tools/code_split.json` holds the six late names and every `jy376*` string; `fx376*` strings are core.
-- Checks: five, `SMOKE_ONLY='^v376-GAM '`.
+- **`Pick376`** (late): every round of 37 games is drawn through `Pick376.round(items, n)`: the learner's level first, a quarter one level up, no sentence twice while others are left, isnād chains and unvowelled lines last. A new game's start must use it.
+- **`Next378`** (core): the share of a story's different words (`st.lexNew`) met in finished stories or answered cards; key `qissa-known378` keeps the last shares for the hosted copy, where `lexNew` arrives late. No history → no chip.
+- **`Place378`** (late): 7–10 questions, a grid posterior over levels (`est`), stop at sd < .6. The pool is an ALLOW-list by story id (`FROM`) and a word filter (`NOT`): **a new tale that should be asked needs its id in `FROM`.** It writes no score, no XP.
+  Simulated through the page itself, 300 learners: exact level 70 %, within one 98.7 %, 7.9 questions.
+- **`Rihle378`**, **`Week378`** (late; key `qissa-week378`, five weeks, at most 600 rows). **`Slip378`** (late): card type `slip` in `qissa-deck` {k, lex "slip:<role>", lemma, gloss, last}: at most one card an office; an older build shows it as a plain card.
+  A sentence is asked only if every word has an authored line, exactly one bears the office, and no other line names it (except «مُسْتَتِر»).
+- **`Step378`** shows `Khatwa378.check` (v377-QWD) in place of `whyNot`; null leaves `whyNot`. **`Masala378`** reads `MASALA378` (content/masala_map.json through build_prototype.py; last body slice through pubsplit.py); `MASALA_IDS378` (core) must name the same chapters: a check holds the two together.
+- **`Build378`** (late), from the end of a story: put a read sentence's words in the text's order. Another order is never called wrong. «Listen» only when `arVoice` is there.
+- Checks: `SMOKE_ONLY='^v376-GAM '`.
 
 ## v376-FQH — new Ḥanafī texts on the shelf «الْفِقْه» (2026-12-23)
 Batch 1, eight packages, 1,021 tokens, 50 new glossary keys, all `pending-scholarly-review`. Survey of 54 candidates with place, level and content concern: `research/fiqh-sources-2026-12-23.md`
@@ -23725,6 +23735,14 @@ Batch 1, eight packages, 1,021 tokens, 50 new glossary keys, all `pending-schola
 - **Audit.** 9 records, 7 E and 2 C, no authored line changed (`research/story-audit-triage-delta-fqh376.json`). What the engines misread: the answer of a condition after an indefinite («… عِلَّةٌ قَبِلَ الْإِمَامُ») taken for its naʿt;
   the second object of a passive («قُلِّدَ الْقَضَاءَ») and the object of a doubled Form III («لَا يُسَارُّ أَحَدَهُمَا») taken for the deputy; an annexed «فَعَائِل» kept diptote; the tamyīz of twelve without its tanwīn.
   The order audit («v334») 3065/1134/1 → 3172/1155/1 on the merged page, with and without both content waves (the proof is beside the pin).
+- **Stage two, the worship chapters.** Six packages, 584 tokens, from al-Qudūrī with al-Jawhara as the second witness: `kitab-al-wudu` 64 w · `kitab-al-tayammum` 104 w · `kitab-al-salat-al-mawaqit` 159 w ·
+  `kitab-al-salat-al-shurut` 74 w · `kitab-al-zakat` 85 w · `kitab-al-sawm-al-udhr` 98 w, all L4. Not taken and why: section C of the survey (the opening of the fasting chapter has a line missing in the e-text; what breaks the wuḍūʾ).
+- **The masʾala map.** `content/masala_map.json`, written by `tools/authoring/build_masala_map.py`: the chapter's own division as a tree, each node `{id, up, kind, at:[chapter, sentence, first token, last token], en, tr}`.
+  A kind is given only where the text says it; «hukm» marks what is done where the text names no kind, and «wājib» is absent because these texts do not use it as a division. `--check` fails when the file is stale or a node's words have left their sentence.
+- **Before each commit** run «v316», «v333», all of «v334» and «v369-D» on the built page: new prose moves them. An engine's ledger may key a lemma without its shadda («سَارَّ» fell on «سَارَ», so «سِرْتُ وَالنِّيلَ» lost its mafʿūl maʿah);
+  two stories of one level may not share a cover; a card title's marks must fit its box («كِتَابُ اللُّقَطَةِ» did not, so the card is «مَنْ وَجَدَ لُقَطَةً»). Open with v376-RUL: the ledger key, one false Hadhf offer and the Hadhf rate 85.13 (floor 85.4).
+- **Corrected in this kit only.** `NOUN` here estimates a written yāʾ («الْقَاضِي») on the yāʾ and not on a dropped one, calls «عِشْرُونَ» attached to the sound plural, and joins «عَلَى» its word. The shared kits still write the older wording for their own texts.
+- **Audit of stage two.** 5 records more (3 E, 2 C), 14 in all. The order pin 3172/1155/1 → 3192/1158/1, measured with and without on this branch (3114/1144/1 → 3134/1147/1).
 
 ## v375-WEB — smaller files, less data, lab tools before the shelf, an upload that keeps the last build (2026-12-23)
 
@@ -23755,3 +23773,50 @@ view, and dropped at each stamp. (c) A name `tools/code_split.json` does not kno
 has a «%» in it: do not wait for one that has none.
 
 **Only the owner's next deploy shows** whether his host returns the `.b.` probe as sent, whether it goes on compressing `data/*.js`, and whether it leaves `.bin` alone. The upload's own log says it: «FORM: …» for the probe, and a line «browser: <file> — the file as sent; on the wire N of M bytes» for each file it asks for.
+
+## v376-STO — twenty-four short received stories: al-Adhkiyāʾ, Akhbār al-Ḥamqā, the books of proverbs (2026-12-23)
+
+**What is on the shelf** (each ONE whole span in the print's words, `research/sources/<slug>-src.txt`; figures = sentences / words, measured index → level):
+- Ibn al-Jawzī (d. 597), al-Adhkiyāʾ (Shamela 6938), shelf «akhbār»: `adhkiya-al-hidaa-wa-al-samaka` 6/38 3.18 L3, `…al-asad-al-marid` 13/97 3.10 L3, `…ibn-al-zubayr-wa-umar` 5/32 2.60 L3,
+  `…sulayman-wa-al-iwazz` 7/50 2.68 L3, `…al-fath-wa-al-mutasim` 5/49 3.33 L3, `…abu-hanifa-wa-al-maa` 12/70 2.97 L3, `…al-sabi-wa-al-taam` 5/20 2.65 L3, `…al-asmai-wa-al-ghulam` 6/35 3.57 L4,
+  `…al-dabu-wa-al-zabya` 5/29 3.33 L3.
+- Ibn al-Jawzī, Akhbār al-Ḥamqā (11068), shelf «akhbār»: `hamqa-al-sabi-ala-atiqihi` 6/47 2.84 L3, `…al-ijl-wa-al-jubb` 10/65 2.79 L3, `…al-shaykh-wa-al-nahw` 12/118 3.63 L4 (2 chapters), `…abu-yusuf-wa-al-samit` 6/41 2.92 L3.
+- Proverb tales, shelf «amthāl»: al-Maydānī (12929) `mathal-mawaid-urqub` 11/66 3.33 L3, `…ahmaq-min-habannaqa` 10/79 3.17 L3 (2 chapters), `…fi-baytihi-yuta-al-hakam` 12/76 3.39 L3, `…atma-min-ashab` 10/81 3.82 L4;
+  Abū ʿUbayd (135) `…yadaka-awkata` 6/49 3.13 L3; al-Bakrī (1025) `…ajall-min-al-harsh` 6/46 3.62 L4; al-ʿAskarī (6897) `…kull-al-sayd` 5/33 3.47 L4, `…aba-al-haqin` 4/25 3.48 L4,
+  `…duna-dha` 4/37 3.57 L4, `…gharthan` 7/50 3.57 L4, `…sadaqani-sinn-bakrih` 5/34 2.89 L3.
+
+**No received tale measured at level 1 or 2.** The index counts how rare the words are, and a classical tale of thirty words has too few common ones: the lowest is 2.60, the L2 border is 2.5. Levels are
+what was measured, not what was wished. A level-1 text stays an authored text.
+
+**The kit** `tools/authoring/stories376_common.py` (`finish()`): span guard (the package's words = the source file's, hamza seats and ى folded), `CORR` = a correction with its witness, `CHANGED` = a printed vowel not
+kept, the owner's spelling rules on every word, `polish()` = the older kit's wordings said rightly («مَجْرُورٌ بِـ», «مَعْطُوفٌ عَلَى», «بَدَلٌ مِنْ»). One script per story. **The older kit
+(`tabaqat_common.py`) still writes «مَعْطُوفٌ لِـ» and «اسْمٌ بِـ… مَجْرُورٌ»: some 50 and 190 lines of pushed stories carry them; not touched (authored iʿrāb of pushed stories is never changed without the owner).**
+**Corrections: 4 letters**, each with a witness file: «أطلهت»→«أطلعت», «لنقسه»→«لنفسه», «وكتنه»→«وكنيته», «فهوا»→«فهو». Printed vowels not kept: «فآذِوْه», «وَرَأَتْ» before ال, «الْحَقَّيْنِ» (read as a dual by the e-text).
+
+**Proverbs.** `research/stories376.json` › `said`: one line in EN and TR on when the proverb is said; `tools/sources/amthal_index.py` writes them into `amthal_index.json` › `additions` (11; al-Bakrī's 744 records
+and counts untouched; `record` = his own record of the same proverb, five of them). The line is on the screen as the story's subtitle and in its note. **No screen reads `additions` yet.**
+**Pictures**: 20 new covers, never a figure; four stories reuse one.
+**Sources scouted**: `research/story-sources-2026-12-23.md` (67 candidates; what is borderline or refused, and why; § 7 what is left).
+
+**Stage two — the beginners' shelf (24 retellings; Level 1: 15 → 32 texts, Level 2: 18 → 25).** `kalila-01…10` = one serial from Kalīla wa-Dimna (Shamela 26537): the same lion, bull and two jackals, each episode ending
+on the wish for the next. `sahl-*` = fourteen single tales (Kalīla wa-Dimna, al-Adhkiyāʾ, Akhbār al-Ḥamqā, al-Maydānī). Shelf «hikāya». **Every one is a RETELLING**: the words are ours, the note says so in
+three languages, names the book and page and lists WHAT WE CHANGED; the few phrases that are the book's own stand in `research/retellings377.json` › `kept`. Six of them point to the received tale on the
+«akhbār» / «amthāl» shelf (`received`): a learner reads the easy one first. Kit `tools/authoring/retellings377_common.py`, scripts `author_kalila_serial.py`, `author_sahl_tales.py`.
+- **Word plan and order**: `research/beginner-shelf-plan-2026-12-23.md` (at most 6 words new to the shelf in any story; the check allows 8). The level index calls nothing «L1»: the seventeen at Level 1 measure
+  1.76–2.24 (the older Level 1 texts 1.59–2.77). `sahl-al-hamama` stands at Level 2 but measures 2.77 (L3), for the one word حَمَامَة (level 6 in the shared glossary).
+- **Pictures**: 15 new covers, 9 reused at another level; the path data of this wave's 35 covers was shortened without moving a pixel (192,043 B of files, 215,965 B in the page; budgets 196,000 / 217,000 unchanged:
+  about 4 KB of files and 1 KB of page are left). `research/pictures377-sto.json` = one line per story for a larger picture, for v377-ART.
+- **A lemma can break an engine**: `mathal-gharthan`'s noun «رَبْك» made the case engine write «رَبُّكٌ» on 21 lines of older stories (the audit found it, no check did). The lemma now keeps the book's «ال».
+  Its verb رَبَكَ still takes «ربك» typed without vowels — `RootFinder.fromCorpus` needs the guard it has for «فيه» (left to the engine branch). After new content, always read the audit's records on the OLD packages too.
+**Audit triage**: `research/story-audit-triage-delta-sto376.json`, 28 records on the 48 packages: 25 the engine's, 3 open to both readings, none the author's.
+**Checks**: «v376-STO» (stage one), «v377-STO» (stage two).
+
+- **The owner's rule for this shelf.** «Fiqh texts has to be the authority texts of Classic Hanafi School like al-Hidayah or Mukhtar kind of». No more tellings from al-Ṣaymarī, Wakīʿ or Ibn Nujaym's riddles come here; a text about a jurist goes to the story shelf.
+- **Stage three, the authority texts with their reasons.** Eight packages, 914 tokens. al-Marghīnānī, al-Hidāya (Shamela 11820; the vowelled witness is al-ʿInāya, 9403): `fiqh-hidaya-niyyat-al-wudu` L5 132 w ·
+  `fiqh-hidaya-waqt-al-zuhr` («ظِلٌّ أَمْ ظِلَّانِ؟») L4 94 w · `fiqh-hidaya-khata-al-zakat` L5 112 w · `fiqh-hidaya-al-luqata` L5 125 w · `fiqh-hidaya-al-wadia` L6 123 w · `fiqh-hidaya-al-ariya` L5 112 w.
+  al-Mawṣilī, al-Ikhtiyār (1066): `fiqh-mukhtar-al-sulh` L4 130 w · `fiqh-mukhtar-al-waqf` L4 86 w. The last two stand beside `kitab-al-sulh` and `kitab-al-waqf`, whose Arabic is composed; those are not touched.
+  Each about note has one line «RANK: … A fatwa is asked from a scholar.» («MERTEBESİ: … Fetva bir âlimden istenir.», pinned in «v376-FQH»), each ḥadīth's place with the critics' judgement where it is weak, and who differs.
+- **Kit.** `QALA_HID` ends in a colon: before «تَعَالَى» pass `p=None`. The khabar of kāna is `KHKN`, not `KH`. A verb read by the ear is not in the kit's keys: look in `glossary.json` first (`istida` was taken).
+- **Audit of stage three.** 17 records (13 E, 4 C), 31 in all: «أَمَسُّ» read as «أَمْسِ» and «مِتُّ» as a noun (the shadda again), «تَعَالَى» taken for the first word of what is said, the answer of a condition taken for a khabar or a ḥāl.
+  The order pin 3192/1158/1 → 3218/1176/1, measured with and without on this branch (3134/1147/1 → 3160/1165/1).
+- `kitab-al-buyu` and `kitab-al-kaffarat` beside the books, line by line: section E of the survey.

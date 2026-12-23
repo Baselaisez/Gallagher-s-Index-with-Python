@@ -560,6 +560,15 @@ def load_sila365(name):
     return json.dumps(json.loads(p.read_text(encoding="utf-8")), ensure_ascii=False, separators=(",", ":"))
 
 
+def load_masala378():
+    """(v376-GAM) content/masala_map.json (v376-FQH): the worship chapters as the book's own trees, ONE JSON string, parsed on the first map opened."""
+    p = ROOT / "content/masala_map.json"
+    if not p.exists():
+        return None
+    d = json.loads(p.read_text(encoding="utf-8"))
+    return json.dumps({k: d[k] for k in ("v", "note", "kinds", "maps")}, ensure_ascii=False, separators=(",", ":"))
+
+
 def load_alfiyya():
     """(v352-A) content/rules/alfiyya.json — the Alfiyya's verses cut by script from Ibn ʿAqīl's Sharḥ (tools/ledger/aqil_alfiyya.py).
     Shipped compact: the verses joined to a grammar note (the «Elfiye» cards, the «beyti bul» round's items) and, for the round's
@@ -711,6 +720,8 @@ def main():
         # (v365-M) set expressions + the verb's preposition — two lazy strings (the last body slice on the hosted copy)
         js("IBARI365", load_sila365("ibari.json")),
         js("SILA365", load_sila365("sila.json")),
+        # (v376-GAM) the masʾala maps of the worship chapters — one lazy string (the last body slice on the hosted copy), read by Masala378
+        js("MASALA378", load_masala378()),
         # (v365-N) al-Janā al-dānī — the particles' map and our glosses, one lazy string (the last body slice on the hosted copy)
         js("JANA365", load_jana()),
         # (v371-S) the Ḥurūf al-Maʿānī course — one lazy string (the last body slice on the hosted copy), parsed on the course's first open

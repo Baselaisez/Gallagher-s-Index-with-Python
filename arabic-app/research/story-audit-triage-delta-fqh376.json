@@ -1,7 +1,7 @@
 {
  "tag": "fqh376",
  "wave": "v376-FQH",
- "note": "The contradictions of v376-FQH's eight packages, every engine of tools/grammar_audit.js run over the 1,021 tokens (measured on the built page with only these packages in its list): jumla 48 agree / 4, sign 461 / 0, case 1,016 / 4, taʿalluq 7 / 1, adab 601 / 0, inna 7 / 0, tartib 7 / 0, manṣūbāt 2 / 0, sh336 1 / 0. No authored line was changed.",
+ "note": "The contradictions of v376-FQH's eight packages, every engine of tools/grammar_audit.js run over the 1,021 tokens (measured on the built page with only these packages in its list): jumla 48 agree / 4, sign 461 / 0, case 1,016 / 4, taʿalluq 7 / 1, adab 601 / 0, inna 7 / 0, tartib 7 / 0, manṣūbāt 2 / 0, sh336 1 / 0. No authored line was changed. The six worship chapters (584 tokens): jumla 28 agree / 0, sign 334 / 1, case 582 / 1, taʿalluq 10 / 2, adab 375 / 0, the rest 2 / 0. One record more («لَا مَالِكَ لَهُ») came out only in the run over the whole shelf. The eight authority texts with their reasons (914 tokens; al-Hidāya six, al-Ikhtiyār two): jumla 62 agree / 7, sign 477 / 1, case 908 / 4, taʿalluq 10 / 4, adab 531 / 0, inna 29 / 1, tartib 6 / 0, manṣūbāt and sh336 no contradiction. One line was improved after the first run («بَيْنَ الْخُصُومِ» hangs on «التَّنَازُعُ») and is not counted.",
  "measured": {
   "tartib334": {
    "merged page (tmp/int377 80815b43)": "3172/1155/1",
@@ -101,6 +101,226 @@
    "word": "دُونَ",
    "verdict": "C",
    "why": "«لَا يُضَيِّفُ أَحَدَ الْخَصْمَيْنِ دُونَ خَصْمِهِ» — the line hangs «دُونَ» on an omitted ḥāl of «أَحَدَ» (one of them, the other left out), the engine on the verb; the sense is the same."
+  },
+  {
+   "engine": "sign",
+   "key": "kitab-al-tayammum:1:s1:4",
+   "pkg": "kitab-al-tayammum",
+   "ch": "1",
+   "sen": "s1",
+   "word": "بِإِحْدَاهُمَا",
+   "verdict": "E",
+   "why": "«بِإِحْدَاهُمَا» — إِحْدَى is a singular noun ending in the alif of the feminine, so its kasra is only assumed; the alif before the pronoun is not a dual's and no nūn was dropped."
+  },
+  {
+   "engine": "case",
+   "key": "kitab-al-sawm-al-udhr:2:s2:5",
+   "pkg": "kitab-al-sawm-al-udhr",
+   "ch": "2",
+   "sen": "s2",
+   "word": "رَمَضَانٌ",
+   "verdict": "C",
+   "why": "«دَخَلَ رَمَضَانٌ آخَرُ» — made indefinite and described («another Ramaḍān»), the name takes tanwīn (al-Kāfiya: a proper name loses the bar when it is made indefinite); the engine keeps the name's bar. Named in the about note for the scholar."
+  },
+  {
+   "engine": "taalluq",
+   "key": "kitab-al-salat-al-shurut:2:s2:6",
+   "pkg": "kitab-al-salat-al-shurut",
+   "ch": "2",
+   "sen": "s2",
+   "word": "بَعْدَ",
+   "verdict": "C",
+   "why": "«عَلِمَ أَنَّهُ أَخْطَأَ بِإِخْبَارٍ بَعْدَ مَا صَلَّى» — he learns it after he has prayed, by being told after he has prayed: «بَعْدَ» may hang on the verb or on the maṣdar, the sense is the same."
+  },
+  {
+   "engine": "taalluq",
+   "key": "kitab-al-tayammum:2:s1:3",
+   "pkg": "kitab-al-tayammum",
+   "ch": "2",
+   "sen": "s1",
+   "word": "عِنْدَ",
+   "verdict": "E",
+   "why": "«وَيَجُوزُ التَّيَمُّمُ عِنْدَ أَبِي حَنِيفَةَ» — «according to» qualifies the ruling «يَجُوزُ», not the act; the engine takes the nearest maṣdar."
+  },
+  {
+   "engine": "case",
+   "key": "kitab-al-mawat:1:s3:6",
+   "pkg": "kitab-al-mawat",
+   "ch": "1",
+   "sen": "s3",
+   "word": "مَالِكَ",
+   "verdict": "E",
+   "why": "«لَا مَالِكَ لَهُ» — the noun of the lā that denies the kind is built on the fatḥa without tanwīn; the engine reads it as conjoined by lā to «عَادِيًّا» and gives it the tanwīn of naṣb."
+  },
+  {
+   "engine": "jumla",
+   "key": "fiqh-hidaya-al-luqata:1:s3:5",
+   "pkg": "fiqh-hidaya-al-luqata",
+   "ch": "1",
+   "sen": "s3",
+   "word": "تَكُونُ",
+   "verdict": "E",
+   "why": "«وَإِذَا كَانَ كَذَلِكَ لَا تَكُونُ مَضْمُونَةً» — the clause is the answer of «إِذَا»; the khabar of «كَانَ» is «كَذَلِكَ» before it. The engine takes the next verb as the khabar."
+  },
+  {
+   "engine": "jumla",
+   "key": "fiqh-hidaya-al-luqata:2:s1:8",
+   "pkg": "fiqh-hidaya-al-luqata",
+   "ch": "2",
+   "sen": "s1",
+   "word": "أَخَذْتُهُ",
+   "verdict": "E",
+   "why": "«وَقَالَ الْآخِذُ: أَخَذْتُهُ …» — after «قَالَ» and its doer the clause is what he said; the engine reads the doer as a mubtadaʾ (its own line says another reading stands)."
+  },
+  {
+   "engine": "jumla",
+   "key": "fiqh-hidaya-al-luqata:2:s1:12",
+   "pkg": "fiqh-hidaya-al-luqata",
+   "ch": "2",
+   "sen": "s1",
+   "word": "يَضْمَنُ",
+   "verdict": "E",
+   "why": "«وَإِنْ لَمْ يَشْهَدِ … وَكَذَّبَهُ الْمَالِكُ، يَضْمَنُ» — the answer of «إِنْ», in raf' because the condition is past in sense; the doer is the taker, so it is no ḥāl of the owner."
+  },
+  {
+   "engine": "jumla",
+   "key": "fiqh-hidaya-niyyat-al-wudu:2:s2:5",
+   "pkg": "fiqh-hidaya-niyyat-al-wudu",
+   "ch": "2",
+   "sen": "s2",
+   "word": "تَعَالَى",
+   "verdict": "E",
+   "why": "«رَحِمَهُ اللَّهُ تَعَالَى: السُّنَّةُ …» — «تَعَالَى» is the praise after the Name, not the first word of what is said."
+  },
+  {
+   "engine": "jumla",
+   "key": "fiqh-mukhtar-al-sulh:2:s1:7",
+   "pkg": "fiqh-mukhtar-al-sulh",
+   "ch": "2",
+   "sen": "s1",
+   "word": "تَعَالَى",
+   "verdict": "E",
+   "why": "«قَالَ تَعَالَى: فَأَصْلِحُوا» — «تَعَالَى» is the praise set in between; what is said begins with «فَأَصْلِحُوا»."
+  },
+  {
+   "engine": "jumla",
+   "key": "fiqh-mukhtar-al-sulh:2:s1:11",
+   "pkg": "fiqh-mukhtar-al-sulh",
+   "ch": "2",
+   "sen": "s1",
+   "word": "تَعَالَى",
+   "verdict": "E",
+   "why": "«وَقَالَ تَعَالَى: وَالصُّلْحُ خَيْرٌ» — the same: the praise is not part of what is said."
+  },
+  {
+   "engine": "jumla",
+   "key": "fiqh-mukhtar-al-waqf:2:s2:10",
+   "pkg": "fiqh-mukhtar-al-waqf",
+   "ch": "2",
+   "sen": "s2",
+   "word": "إِذَا",
+   "verdict": "C",
+   "why": "both lines are true of different things: the authored line parses the word «إِذَا», the engine names the place of the whole sentence it opens."
+  },
+  {
+   "engine": "sign",
+   "key": "fiqh-mukhtar-al-sulh:3:s2:17",
+   "pkg": "fiqh-mukhtar-al-sulh",
+   "ch": "3",
+   "sen": "s2",
+   "word": "أَمَسُّ",
+   "verdict": "E",
+   "why": "«أَمَسُّ» is the elative of «مَسَّ», the khabar of «أَنَّ»; the engine takes it for «أَمْسِ» «yesterday», which is built."
+  },
+  {
+   "engine": "case",
+   "key": "fiqh-hidaya-al-wadia:2:s3:15",
+   "pkg": "fiqh-hidaya-al-wadia",
+   "ch": "2",
+   "sen": "s3",
+   "word": "وَالْأَيْدِي",
+   "verdict": "E",
+   "why": "«وَالْأَيْدِي تَخْتَلِفُ» — the wāw of ḥāl (al-ʿInāya 8:487), the word is a mubtadaʾ; the engine joins it to a noun in nasb before it."
+  },
+  {
+   "engine": "case",
+   "key": "fiqh-hidaya-waqt-al-zuhr:2:s2:1",
+   "pkg": "fiqh-hidaya-waqt-al-zuhr",
+   "ch": "2",
+   "sen": "s2",
+   "word": "وَلِأَبِي",
+   "verdict": "E",
+   "why": "«وَلِأَبِي حَنِيفَةَ» — the jarr lām and one of the five nouns, in jarr by the yāʾ; the engine reads a past verb «وَلِأَبِيَ»."
+  },
+  {
+   "engine": "case",
+   "key": "fiqh-mukhtar-al-sulh:3:s2:17",
+   "pkg": "fiqh-mukhtar-al-sulh",
+   "ch": "3",
+   "sen": "s2",
+   "word": "أَمَسُّ",
+   "verdict": "E",
+   "why": "«أَمَسُّ» is the elative of «مَسَّ», the khabar of «أَنَّ»; the engine takes it for «أَمْسِ» «yesterday», which is built."
+  },
+  {
+   "engine": "case",
+   "key": "fiqh-mukhtar-al-waqf:2:s2:11",
+   "pkg": "fiqh-mukhtar-al-waqf",
+   "ch": "2",
+   "sen": "s2",
+   "word": "مِتُّ",
+   "verdict": "E",
+   "why": "«مِتُّ» — the past verb «مَاتَ» with the tāʾ of the speaker merged; the engine reads a noun «مِتٌّ»."
+  },
+  {
+   "engine": "taalluq",
+   "key": "fiqh-hidaya-al-luqata:2:s2:16",
+   "pkg": "fiqh-hidaya-al-luqata",
+   "ch": "2",
+   "sen": "s2",
+   "word": "دُونَ",
+   "verdict": "C",
+   "why": "«لِاخْتِيَارِهِ الْحِسْبَةَ دُونَ الْمَعْصِيَةِ» — the line hangs «دُونَ» on an omitted ḥāl of «الْحِسْبَةَ», the engine on the maṣdar; both are said of «دُونَ»."
+  },
+  {
+   "engine": "taalluq",
+   "key": "fiqh-hidaya-khata-al-zakat:2:s2:7",
+   "pkg": "fiqh-hidaya-khata-al-zakat",
+   "ch": "2",
+   "sen": "s2",
+   "word": "دُونَ",
+   "verdict": "C",
+   "why": "«بِالِاجْتِهَادِ دُونَ الْقَطْعِ» — ḥāl, or hung on the maṣdar; both stand."
+  },
+  {
+   "engine": "taalluq",
+   "key": "fiqh-hidaya-niyyat-al-wudu:1:s2:6",
+   "pkg": "fiqh-hidaya-niyyat-al-wudu",
+   "ch": "1",
+   "sen": "s2",
+   "word": "وَعِنْدَ",
+   "verdict": "E",
+   "why": "«وَعِنْدَ الشَّافِعِيِّ رَحِمَهُ اللَّهُ تَعَالَى فَرْضٌ» — the prayer between is no place to hang on; the ẓarf goes with the khabar «فَرْضٌ»."
+  },
+  {
+   "engine": "taalluq",
+   "key": "fiqh-hidaya-waqt-al-zuhr:1:s1:14",
+   "pkg": "fiqh-hidaya-waqt-al-zuhr",
+   "ch": "1",
+   "sen": "s1",
+   "word": "حِينَ",
+   "verdict": "E",
+   "why": "«لِإِمَامَةِ جِبْرِيلَ … حِينَ زَالَتِ الشَّمْسُ» — a ẓarf does not hang on the clause it is annexed to; it hangs on «إِمَامَةِ»."
+  },
+  {
+   "engine": "inna",
+   "key": "fiqh-hidaya-al-wadia:2:s1:11",
+   "pkg": "fiqh-hidaya-al-wadia",
+   "ch": "2",
+   "sen": "s1",
+   "word": "أَنَّهُ",
+   "verdict": "E",
+   "why": "«لِأَنَّ الظَّاهِرَ أَنَّهُ يَلْتَزِمُ» — the clause is the khabar of a noun that is no person («what is plain is that …»), so «أَنَّ» takes the fatḥa; the engine takes the head of a sentence."
   }
  ]
 }

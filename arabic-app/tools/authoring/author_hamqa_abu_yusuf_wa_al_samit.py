@@ -9,7 +9,7 @@ from stories376_common import *
 
 SLUG = "hamqa-abu-yusuf-wa-al-samit"
 AY_ = ("أَبِي يُوسُفَ", "Abū Yūsuf", "Ebû Yûsuf"); MAN = ("الرَّجُلِ", "the man", "adam"); SUN_ = ("الشَّمْسِ", "the sun", "güneş")
-TITLES = [{"ar": "أَبُو يُوسُفَ وَالرَّجُلُ الصَّامِتُ", "en": "Abū Yūsuf and the Silent Man", "tr": "Ebû Yûsuf ile Suskun Adam"}]
+TITLES = [{"ar": "أَبُو يُوسُفَ وَالصَّامِتُ", "en": "Abū Yūsuf and the Silent Man", "tr": "Ebû Yûsuf ile Suskun Adam"}]
 S1 = [
  SEN(1, "A man used to sit in Abū Yūsuf's circle and keep silent for long.", "Bir adam Ebû Yûsuf'un meclisinde oturur, uzun uzun susardı.",
  [KANA("كَانَ", "m", ism="after"), NOUN("رَجُلٌ", "rajul", "ismk"), VERB("يَجْلِسُ", "jalasa", "u", hid="هُوَ", ref=MAN, cl=KH_KANA_CL), PREPT("إِلَى", "ila", hg("يَجْلِسُ", "sit", "«yeclisü»ye")), NOUN("أَبِي", "ab", "majr", by="إِلَى", sign="5", mudaf=True), NAME("يُوسُفَ", "yusuf", "mi", dipt="ujma"),
