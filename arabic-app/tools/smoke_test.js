@@ -26640,13 +26640,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     const fd = fs.openSync(tmp, 'w'); let n = 0;
     for (let i = 0; i < roots.length; i += 150) {
       const lines = await page.evaluate(rs => { const out = [], FORMS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'X'];
-        const lab = (cls, form, r) => { let pm = null, pu = null;   // conjMajhul368's two lists, without the HTML
-          try { if (!cls || !cls.rs || !r || !Array.isArray(r.mazi) || !Array.isArray(r.mudari)) return null;
-            if (form === 'I') { const pj = MaqsudEngine.majhul({ root: cls.rs.join(' '), cls: cls.type || 'sound' }, r); pm = pj && pj.mz; pu = pj && pj.md; }
-            else if (cls.type === 'sound' && !cls.x) { const hm = sjMajhul(r.mazi[0], true), hu = sjMajhul(r.mudari[0], false);
-              if (hm && hu && /َ$/.test(hm) && /^ي[ً-ْ]*ُ/.test(hu.normalize('NFC')) && /ُ$/.test(hu)) { pm = sjMazi14(hm.replace(/َ$/, '')); pu = sjMudari14('ُ', hu.normalize('NFC').replace(/^يُ/, '').replace(/ُ$/, '')); } }
-            if (!Array.isArray(pm) || !Array.isArray(pu) || pm.length !== 14 || pu.length !== 14 || pm.some(x => !x) || pu.some(x => !x)) return null;
-            return [pm, pu]; } catch (e) { return null; } };
+        const lab = labMajhul380;   // the page's own two lists, which conjMajhul368 draws (v380: no third copy of the rule here)
         for (const root of rs) { let cls = null; try { cls = sarfClassX({ root }); } catch (e) { cls = null; } if (!cls) continue;
           for (const form of FORMS) for (const bab of (form === 'I' ? [1, 2, 3, 4, 5, 6] : [1])) { let d; try { d = sarfDerive(cls, form, bab); } catch (e) { d = { ok: false, reason: 'THROW ' + e.message }; }
             out.push(JSON.stringify({ root, form, bab, d, p: d && d.ok ? lab(cls, form, d) : null })); } }
@@ -26662,6 +26656,36 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     // first run; pinned at 0. Where the page departs from the books the twin reproduces it (page_compat) and research/tasrif-hoca-v371.md names the book's form.
     if (R.differ > 0 || R.n < 31000) throw new Error('differ ' + R.differ + ' of ' + R.n + ': ' + JSON.stringify(R.by_key) + ' ' + JSON.stringify(R.first.slice(0, 3)));
   });
+  // >>> v380-MAJ
+  await check('v380-MAJ — the Sarf lab\'s passive of a hamzated or weak root (qissa_core/tests/majhul380.json, written from the Maqṣūd, the ʿIzzī and the Marāḥ before the code): أُتُوا يُؤْتَى، جِيءَ يُجَاءُ، أُمَّ يُؤَمُّ، رُئِيَ يُرَى but يُنْأَى، يُقْرَأُ، يُوعَدُ — all fourteen persons in every bāb the lab builds, in the lists and in the drawn table; no table for وأد، وأى، يئس; the sound, doubled, hollow, defective and joined-lafīf roots of the shelf byte-equal to MaqsudEngine.majhul; no sukūn on a long wāw or yāʾ anywhere', async () => {
+    const X = JSON.parse(fs.readFileSync(path.resolve(__dirname, '..', 'qissa_core/tests/majhul380.json'), 'utf8'));
+    const r = await page.evaluate(X => {
+      const N = x => String(x).normalize('NFC'), o = { bad: [], cells: 0, none: [], drawn: 0, shelf: {}, unequal: [], sukun: [], lost: [] }, B = [1, 2, 3, 4, 5, 6];
+      const built = (root, f) => { const cls = sarfClassX({ root }); let n = 0; for (const b of B) { const d = sarfDerive(cls, 'I', b); if (d && d.ok) { n++; f(cls, d, b); } } return n; };
+      const f0 = conjState.form; conjState.form = 'I';
+      try {
+        for (const row of X.rows) { const want = [row.mazi.split(' '), row.mudari.split(' ')];
+          const n = built(row.root, (cls, d, b) => { const p = labMajhul380(cls, 'I', d); if (!p) { o.bad.push(row.root + ' ' + b + ': no table'); return; }
+            want.forEach((w, t) => w.forEach((x, i) => { o.cells++; if (N(p[t][i]) !== N(x)) o.bad.push(row.root + ' ' + b + ': ' + p[t][i] + ' for ' + x); }));
+            const div = document.createElement('div'); div.innerHTML = conjMajhul368(cls, d); const seen = new Set([...div.querySelectorAll('td')].map(td => N(td.textContent.trim())));   // what the learner sees
+            if (want.flat().every(x => seen.has(N(x)))) o.drawn++; else o.bad.push(row.root + ' ' + b + ': the drawn table lacks ' + want.flat().filter(x => !seen.has(N(x))).slice(0, 3)); });
+          if (!n) o.bad.push(row.root + ': no bāb is built'); }
+        for (const root of X.none.roots) { let t = 0; const n = built(root, (cls, d) => { if (labMajhul380(cls, 'I', d) || conjMajhul368(cls, d)) t++; }); o.none.push([root, n, t]); }
+        const roots = new Set(); for (const st of STORIES) for (const e of Object.values(st.glossary || {})) if (e && typeof e.root === 'string' && e.root.trim()) roots.add(e.root.trim());
+        for (const root of roots) { let cls = null; try { cls = sarfClassX({ root }); } catch (e) {} if (!cls || cls.refuse) continue;
+          let same = true, any = false; for (const b of B) { let d = null; try { d = sarfDerive(cls, 'I', b); } catch (e) {} if (!d || !d.ok) continue; any = true;
+            const p = labMajhul380(cls, 'I', d), q = MaqsudEngine.majhul({ root: cls.rs.join(' '), cls: cls.type || 'sound' }, d); if (JSON.stringify(p) !== JSON.stringify([q.mz, q.md])) same = false;
+            if (p) for (const w of p.flat()) if (/ُ[وي]ْ|ِيْ/.test(N(w))) o.sukun.push(w); if (!p && !X.none.roots.some(z => sarfClassX({ root: z }).rs.join() === cls.rs.join())) o.lost.push(root); }
+          if (!any) continue; const k = cls.hamza ? 'hamza ' + cls.base + '-' + cls.hamza : cls.type, h = o.shelf[k] = o.shelf[k] || [0, 0]; h[0]++; if (!same) h[1]++;
+          if (!same && (!cls.hamza ? /^(sound|gem|ajwaf|naqis|lafif-maqrun)$/.test(cls.type) : cls.base === 'sound' && cls.hamza !== 'l')) o.unequal.push(root); }
+      } finally { conjState.form = f0; }
+      return o; }, X);
+    const S = r.shelf, n = Object.values(S).reduce((a, x) => a + x[0], 0), ch = Object.values(S).reduce((a, x) => a + x[1], 0);
+    console.log(`      ${X.rows.length} roots, ${r.cells} cells and ${r.drawn} drawn tables as the books; the shelf: ${n} roots, ${ch} drawn otherwise than MaqsudEngine.majhul by the old class: ${JSON.stringify(S)}`);
+    const none = r.none.filter(x => !x[1] || x[2]);
+    if (X.rows.length < 24 || r.bad.length || none.length || r.unequal.length || r.sukun.length || r.lost.length) throw new Error(JSON.stringify({ bad: r.bad.slice(0, 6), none, unequal: r.unequal.slice(0, 6), sukun: r.sukun.slice(0, 6), lost: r.lost.slice(0, 6) }));
+  });
+  // <<< v380-MAJ
   await check('v371-P — the Qawāʿid checker from the new feeders: Mughnī\'s لَمْ / لَنْ / السِّين / سَوْفَ before a māḍī, قَدْ and هَلْ out of their domain, the Lāmiyya\'s past passive written with a vowel before its alif — every cite verbatim at its printed page, every seeded wrong sentence caught, every book control silent, and no alarm of the new checks on any authored sentence of the shelf', async () => {
     const fsx = require('fs'), R = p => path.join(__dirname, '..', p);
     const SRC = { mughni: fsx.readFileSync(R('research/sources/mughni-al-labib-src.txt'), 'utf8').split('\n'), lamiyya: fsx.readFileSync(R('research/sources/lamiyyat-al-afal-bahraq-src.txt'), 'utf8').split('\n') };

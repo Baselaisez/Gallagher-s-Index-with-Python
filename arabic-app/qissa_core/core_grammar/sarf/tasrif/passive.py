@@ -2,6 +2,8 @@
 
 * Form I — the Maqṣūd's own recitation by class (``MaqsudEngine.majhul``): قِيلَ يُقَالُ (Maqṣūd L862, L865), غُزِيَ يُغْزَى (L902, L906),
   مُدَّ يُمَدُّ, and the sound verb by the vowel rule, the hamza seated by the Maqṣūd's own rules.
+  What the lab adds to it (v380, :class:`LabFormI`): a hamzated root goes by its BASE (أُتُوا يُؤْتَى, جِيءَ يُجَاءُ, أُمَّ يُؤَمُّ) and its hamza is
+  seated as in the lab's active table (يُقْرَأُ); a weak fāʾ behind the ḍamma is a long wāw without sukūn (يُوعَدُ, يُوقَى, يُوسَرُ).
 * Forms II–X — only for a SOUND root (no weak letter, no hamza): the vowel rule over the «he» of each tense
   («ضُمَّ أَوَّلُهُ وَكُسِرَ مَا قَبْلَ آخِرِهِ»), then the same fourteen endings as the active.  The page shows no passive for an augmented
   weak root rather than guess one; neither does this twin.
@@ -17,7 +19,7 @@ from ..lamiyya import PassiveVowelRule
 from .cells import Endings
 from .classify import RootClass
 from .form1 import Paradigm
-from .hamza import MaqsudSeat
+from .hamza import HamzaSeat, MaqsudSeat, TwoHamzas
 
 E = Endings
 Pair = Optional[Tuple[List[str], List[str]]]
@@ -46,11 +48,44 @@ class FormIPassive:
         return S(E.mazi14(f + "ُ" + a + "ِ" + l)), S(E.mudari14("ُ", f + "ْ" + a + "َ" + l))
 
 
+class LabFormI:
+    """Form I in the lab: the class is the root's BASE, the hamza is seated afterwards (the page's ``labMajhul380``).
+
+    * the hamza is a sound letter (ʿIzzī L289), so أَتَى goes as رَمَى (L305), جَاءَ as كَالَ (L303), أَوَى as شَوَى (L310), أَمَّ as مَدَّ; then the
+      two-hamza rule (L290: أُوتَى) and the seat the active table has (:class:`HamzaSeat`);
+    * رَأَى alone drops its hamza in the muḍāriʿ (ʿIzzī L312, Marāḥ L668 «رُئِيَ يُرَى»); نَأَى keeps it (L312);
+    * a quiescent wāw or yāʾ behind the ḍamma of the muḍāraʿa is a long wāw: يُوعَدُ (Maqṣūd L824), يُوقَى (L1037), يُوسَرُ (ʿIzzī L173);
+    * وَدَّ is conjugated as عَضَّ (ʿIzzī L177);
+    * no table where the books settle neither the iʿlāl nor the seat: a weak fāʾ before a hamza (وَأَدَ، وَأَى، يَئِسَ), أ ي ي, ي م م.
+    """
+
+    CELLS = {"lafif-maqrun": "naqis", "mithal": "sound"}
+
+    def __init__(self) -> None:
+        self.form1 = FormIPassive()
+        self.seat = HamzaSeat()
+
+    def cells(self, cls: RootClass) -> Pair:
+        f, a, l = cls.rs
+        base = cls.base or cls.type or "sound"
+        weak, twin = f in "وي", a == l
+        if (weak and cls.hamza == "a") or (cls.hamza and twin and base != "gem") or (f == "ي" and twin):
+            return None
+        pm, pu = self.form1.cells(" ".join(cls.rs), "gem" if weak and twin else self.CELLS.get(base, base))
+        if (f, a, l) == ("ر", "ء", "ي"):
+            pu = [re.sub("رْء(?=[َُِ])", "ر", x) for x in pu]
+        if weak:
+            pu = [re.sub("^([يتأن]ُ)[وي]ْ", r"\1و", x) for x in pu]
+        if cls.hamza:
+            pm, pu = ([self.seat.write(TwoHamzas.write(x)) for x in xs] for xs in (pm, pu))
+        return pm, pu
+
+
 class LabPassive:
     """``conjMajhul368(cls, r)`` without the HTML: the two passive lists the lab shows for a built paradigm, or ``None``."""
 
     def __init__(self) -> None:
-        self.form1 = FormIPassive()
+        self.form1 = LabFormI()
         self.rule = PassiveVowelRule()
 
     def cells(self, cls: RootClass, form: str, r: Paradigm) -> Pair:
@@ -60,7 +95,7 @@ class LabPassive:
         pu: Optional[List[str]] = None
         try:
             if form == "I":
-                pm, pu = self.form1.cells(" ".join(cls.rs), cls.type or "sound")
+                pm, pu = self.form1.cells(cls) or (None, None)
             elif cls.type == "sound" and not cls.x:
                 hm, hu = self.rule.build(r["mazi"][0], True), self.rule.build(r["mudari"][0], False)
                 if hm and hu and hm.endswith("َ") and re.match("^ي[ً-ْ]*ُ", nfc(hu)) and hu.endswith("ُ"):
@@ -73,4 +108,4 @@ class LabPassive:
         return pm, pu
 
 
-__all__ = ["FormIPassive", "LabPassive"]
+__all__ = ["FormIPassive", "LabFormI", "LabPassive"]
