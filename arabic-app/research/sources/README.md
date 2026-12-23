@@ -635,3 +635,6 @@ mark «⦗n⦘» kept, no editor's note or heading), saved before the package wa
   editor's and are not taken) `hamqa-al-sabi-ala-atiqihi-src.txt`, `hamqa-al-ijl-wa-al-jubb-src.txt`, `hamqa-al-shaykh-wa-al-nahw-src.txt`,
   `hamqa-abu-yusuf-wa-al-samit-src.txt`; from Abū Hilāl al-ʿAskarī (d. c. 395), «جمهرة الأمثال» (6897; Shamela gives the volume, not the printed page)
   `mathal-kull-al-sayd-src.txt`, `mathal-aba-al-haqin-src.txt`, `mathal-duna-dha-src.txt`, `mathal-gharthan-src.txt`, `mathal-sadaqani-sinn-bakrih-src.txt`.
+- stage two (2026-12-23), the beginners' retellings `kalila-01…10` and `sahl-*` carry NO source text here: their words are ours, and each package's
+  note names the book and page it retells (26537 «كليلة ودمنة», 6938 «الأذكياء», 11068 «أخبار الحمقى», 12929 «مجمع الأمثال») and says what was changed.
+  The few phrases kept from the book are listed under `kept` in `research/retellings377.json`; the plan is `research/beginner-shelf-plan-2026-12-23.md`.

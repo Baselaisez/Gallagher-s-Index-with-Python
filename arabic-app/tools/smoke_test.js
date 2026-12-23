@@ -21789,6 +21789,69 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (bad.length) throw new Error(bad.slice(0, 8).join(' | ') + (bad.length > 8 ? ' … +' + (bad.length - 8) : ''));
     console.log('      ' + Object.keys(IDS).length + ' received stories, ' + Object.values(IDS).reduce((a, x) => a + x[1], 0) + ' sentences, ' + tokens + ' tokens, ' + cors + ' corrections against a witness, ' + added.size + ' new keys; Levels ' + J(Object.values(IDS).reduce((o, x) => (o[x[3]] = (o[x[3]] || 0) + 1, o), {})) + '; ' + r.add.length + ' proverbs added to the index, each with its «when it is said»');
   });
+  await check('v377-STO — the beginners\' shelf: ten linked tales of Kalīla and Dimna and fourteen single tales at Levels 1 and 2, every one a RETELLING and marked so in three languages with its book, its page and what was changed; the few words that are the book\'s stand in the text as named; each story brings at most eight words new to its shelf, in the planned order; the serial reads 1 to 10 on the «Fables» shelf; the owner\'s spelling rules hold; one picture line per story, from a line of that story', async () => {
+    const fs = require('fs'), path = require('path'), J = JSON.stringify, ROOT = path.join(__dirname, '..');
+    // [sentences, tokens, level]; the measured index of each stands in research/beginner-shelf-plan-2026-12-23.md
+    const IDS = {
+      'kalila-01-al-sawt': [10, 55, 1],
+      'kalila-02-al-tabl': [10, 56, 1],
+      'kalila-03-al-thawr-al-sadiq': [9, 56, 1],
+      'kalila-04-al-ghurab-wa-al-hayya': [11, 61, 1],
+      'kalila-05-al-samakat-al-thalath': [10, 55, 1],
+      'kalila-06-al-batta-wa-al-najm': [9, 56, 1],
+      'kalila-07-al-sulahfah': [10, 60, 1],
+      'kalila-08-al-asad-wa-al-thawr': [9, 54, 1],
+      'kalila-09-al-qurud-wa-al-nur': [10, 52, 1],
+      'kalila-10-al-haqq': [10, 67, 1],
+      'sahl-al-kalb-wa-al-zill': [10, 50, 1],
+      'sahl-al-sabi-wa-al-taam': [8, 36, 1],
+      'sahl-al-naim-wa-al-liss': [8, 51, 1],
+      'sahl-al-dhib-wa-al-qaws': [7, 35, 1],
+      'sahl-juha-wa-al-sahaba': [9, 46, 1],
+      'sahl-al-qamis-al-ahmar': [8, 45, 1],
+      'sahl-al-ijl-wa-al-jarra': [8, 43, 1],
+      'sahl-al-hamama': [8, 46, 2],
+      'sahl-al-thawr-al-abyad': [9, 57, 2],
+      'sahl-al-arnab-wa-al-dabb': [9, 50, 2],
+      'sahl-nakhlat-urqub': [8, 59, 2],
+      'sahl-bair-habannaqa': [6, 30, 2],
+      'sahl-al-hadid-wa-al-far': [10, 56, 2],
+      'sahl-al-saratan': [9, 55, 2],
+    };
+    const rd = p => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8')), R = rd('research/retellings377.json'), PIC = rd('research/pictures377-sto.json'), order = R.serial.concat(R.single), bad = [];
+    if (J(order.slice().sort()) !== J(Object.keys(IDS).sort()) || J(PIC.pictures.map(x => x.story)) !== J(order)) bad.push('the lists of research/ name other stories than this check pins');
+    const r = await page.evaluate(ids => {
+      const out = {}; for (const id of ids) { const st = STORIES.find(s => s.id === id); if (!st) continue; const S = st.chapters.flatMap(c => c.sentences);
+        out[id] = { shelf: sourceOf(st), shelves: LIB_SOURCES.filter(x => x.test(id)).length, n: [S.length, S.reduce((a, s) => a + s.tokens.length, 0), st.level], words: S.flatMap(s => s.tokens.map(t => (t.s || t.surface).full)), verbs: S.flatMap(s => s.tokens.filter(t => t.pos === 'verb').map(t => (t.s || t.surface).full)) }; }
+      return { out, mine: STORIES.map(s => s.id).filter(id => /^(?:kalila|sahl)-/.test(id)), l1: STORIES.filter(s => s.level === 1).length, l2: STORIES.filter(s => s.level === 2).length };
+    }, order);
+    for (const id of r.mine) if (!(id in IDS)) bad.push(id + ' is shelved but not pinned by this check');
+    if (J(r.mine.filter(id => /^kalila-/.test(id)).slice().sort()) !== J(R.serial)) bad.push('the serial is not ten episodes in the order of their numbers');
+    const fold = w => w.normalize('NFC').replace(/[ً-ْٰـ]/g, '').replace(/[^ء-ي]/g, ''), SUN = 'تثدذرزسشصضطظلن';
+    const spell = (w, verb) => /[ٰٱ]/.test(w) || /[اآى]ْ|ُوْ|ِيْ|[اى]ً/.test(w) || /^(?:[وف]َ|[بل]ِ|كَ)?ا[َُِ]/.test(w) || (!verb && new RegExp('الْ[' + SUN + ']').test(w) && !/[أإؤئء]لْ/.test(w));
+    // the words of the shelf before these: every package of the level (and below) that is not one of them
+    const base = { 1: new Set(), 2: new Set() }, G = {};
+    for (const d of fs.readdirSync(path.join(ROOT, 'content/samples'))) { const f = path.join(ROOT, 'content/samples', d, 'glossary.json'), m = path.join(ROOT, 'content/samples', d, 'manifest.json'); if (IDS[d] || !fs.existsSync(f) || !fs.existsSync(m)) continue;
+      const lv = rd('content/samples/' + d + '/manifest.json').level, E = rd('content/samples/' + d + '/glossary.json').entries; for (const [k, e] of Object.entries(E)) { (G[k] = G[k] || []).push(e.lemma); if (lv === 1) base[1].add(k); if (lv <= 2) base[2].add(k); } }
+    const seen = new Set(), news = []; const lem = s => String(s || '').normalize('NFC').replace(/[ً-ْٰ]/g, '');
+    for (const id of order) {
+      const p = r.out[id], want = IDS[id]; if (!p) { bad.push(id + ' missing'); continue; }
+      if (J(p.n) !== J(want) || p.shelf !== 'hikaya' || p.shelves !== 1 || p.n[0] < 6 || p.n[0] > 12) bad.push(id + ' ' + J([p.n, p.shelf, p.shelves]) + ' ≠ ' + J(want));
+      const m = rd('content/samples/' + id + '/manifest.json'), a = m.attribution, E = rd('content/samples/' + id + '/glossary.json').entries;
+      if (!/A RETELLING .*ORIGINAL Level-[12] .*NOT the text of the book/.test(a.en) || !/YENİDEN ANLATIM .*ÖZGÜN .*metni DEĞİLDİR/.test(a.tr) || !/^إِعَادَةُ صِيَاغَةٍ .*وَلَيْسَتْ نَصَّ الْكِتَابِ/.test(a.ar) || !/Shamela book \d+\)/.test(a.en) || !/Shamela pp?\. \d/.test(a.en) || !/WHAT WE CHANGED: \S/.test(a.en) || !/DEĞİŞTİRDİKLERİMİZ: \S/.test(a.tr) || a.reviewStatus !== 'pending-scholarly-review' || /RECEIVED text, verbatim/.test(a.en)) bad.push(id + ': the about note (retelling, page, what was changed, pending)');
+      const no = R.serial.indexOf(id) + 1; if (no && (!new RegExp('Episode ' + no + ' of ten').test(a.en) || !new RegExp(' ' + no + ':').test(m.title.en))) bad.push(id + ': its number in the serial');
+      const ours = p.words.map(fold).join(' '), kept = R.kept[id] || []; for (const q of kept) if (!(' ' + ours + ' ').includes(' ' + q + ' ') && !(' ' + ours + ' ').includes(' ' + q + ' ')) bad.push(id + ': the book\'s words «' + q + '» are not in the text');
+      if (!!kept.length !== /THE BOOK'S OWN WORDS, kept/.test(a.en)) bad.push(id + ': the book\'s own words and the note');
+      const V = new Set(p.verbs); for (const w of p.words) if (spell(w, V.has(w))) bad.push(id + ': the spelling of «' + w + '»');
+      const nw = Object.keys(E).filter(k => !seen.has(k) && !base[want[2]].has(k)); if (nw.length > 8) bad.push(id + ' brings ' + nw.length + ' new words: ' + nw.map(k => E[k].lemma)); news.push(nw.length); Object.keys(E).forEach(k => seen.add(k));
+      for (const [k, e] of Object.entries(E)) { if (G[k] && !G[k].some(x => lem(x) === lem(e.lemma))) bad.push(id + ': key ' + k + ' re-coined'); (G[k] = G[k] || []).push(e.lemma); }
+      const ch = rd('content/samples/' + id + '/chapters/1.json'); for (const s of ch.sentences) { if (!s.translation.en || !s.translation.tr) bad.push(id + ':' + s.id + ' translation'); for (const t of s.tokens) if (!['ar', 'en', 'tr'].every(l => String((t.irab || {})[l] || '').trim().length > 3) || /وَلَ حَرْفُ/.test(t.irab.ar)) bad.push(id + ':' + s.id + ' «' + t.surface.full + '» iʿrāb'); }
+      const pc = PIC.pictures.find(x => x.story === id) || {}, sn = ch.sentences[(pc.sentence || 0) - 1]; if (!sn || !pc.shows || pc.line_ar !== sn.tokens.map(t => t.surface.full + (t.punctAfter || '')).join(' ') || /\b(?:man|boy|woman|girl|person|people|hunter|merchant|teacher|child)\b/i.test(pc.shows)) bad.push(id + ': its picture line');
+    }
+    for (const [mine, src] of Object.entries(R.received)) { const a = rd('content/samples/' + mine + '/manifest.json').attribution; if (!fs.existsSync(path.join(ROOT, 'content/samples', src)) || !a.en.includes('«' + src + '»') || !a.tr.includes('«' + src + '»')) bad.push(mine + ': the received tale it points to'); }
+    if (bad.length) throw new Error(bad.slice(0, 8).join(' | ') + (bad.length > 8 ? ' … +' + (bad.length - 8) : ''));
+    console.log('      ' + order.length + ' retellings, ' + Object.values(IDS).reduce((a, x) => a + x[0], 0) + ' sentences, ' + Object.values(IDS).reduce((a, x) => a + x[1], 0) + ' tokens; new words per story ' + news.join(' ') + '; Level 1 now ' + r.l1 + ' texts, Level 2 ' + r.l2);
+  });
   // <<< v376-STO
 
   // ── v360-Sh — Sharḥ Shudhūr al-Dhahab whole, from the web text (research/sources/sharh-shudhur-al-dhahab-src.txt, Shamela 6969, ed. al-Daqr;
