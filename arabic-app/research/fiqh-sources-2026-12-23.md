@@ -89,6 +89,20 @@ How to read the table
 | 53 | On earning one's living | KS Sh. 6–9 | long | 5–6 | is work an obligation? | argued prose; choose one page | sampled |
 | 54 | Abū Yūsuf to Hārūn: «do not put off today's work» | KH, the author's preface | ≈ 200 | 5–6 | a jurist's advice to a caliph; good short imperatives | named from general knowledge: NOT yet found in this print (its Shamela index has only five entries) | index |
 
+
+## C. The worship chapters a student meets first (stage two; all from Q beside J, all **SHELVED**)
+| # | passage | place | words | level | what is told | what was left out |
+|---|---|---|---|---|---|---|
+| 55 | The ablution | Q Sh. 1, pr. 11 | 64 | 4 | obligatory, sunna, recommended | the ḥadīth of al-Mughīra between; what breaks it |
+| 56 | Tayammum | Q Sh. 5–6, pr. 15–16 | 104 | 4 | two strokes, with what, what breaks it | who may make it |
+| 57 | The times of prayer | Q Sh. 13–14, pr. 23–24 | 159 | 4 | sun, shadow and sky; Abū Ḥanīfa and his two companions | nothing |
+| 58 | Intention, qibla, the six obligatory parts | Q Sh. 16–17, pr. 26–27 | 74 | 4 | what to do when the qibla is in doubt | purity and the covering of the body |
+| 59 | Zakāt: debt, intention, silver | Q Sh. 41, 46, pr. 51, 56 | 85 | 4 | how a debt counts; five in two hundred | on whom it is due (names the mukātab); animals; gold |
+| 60 | Who may leave the fast | Q Sh. 53–54, pr. 63–64 | 98 | 4 | the sick, the traveller, the mother, the old man | what breaks the fast |
+
+Not taken: the opening of Kitāb al-ṣawm (Sh. 52), the kinds of fasting and their intention: the e-text has dropped a clause there («أجزأته النية ما بينه وبين الزوال»), and
+a gap is not filled from another print. The map of these six chapters (the book's own division) is `content/masala_map.json`.
+
 ## Recommended next (batch 2, in this order)
 al-ʿāriyya (5) · the fuller (26) · ten riddles of Ibn Nujaym (41) · al-wadīʿa (6) · the thousand sandals with the praying-mat (34, 35) · the three dirhams (27) · his mother asks the preacher (36).
 

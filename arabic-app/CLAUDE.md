@@ -23714,6 +23714,14 @@ Batch 1, eight packages, 1,021 tokens, 50 new glossary keys, all `pending-schola
 - **Audit.** 9 records, 7 E and 2 C, no authored line changed (`research/story-audit-triage-delta-fqh376.json`). What the engines misread: the answer of a condition after an indefinite («… عِلَّةٌ قَبِلَ الْإِمَامُ») taken for its naʿt;
   the second object of a passive («قُلِّدَ الْقَضَاءَ») and the object of a doubled Form III («لَا يُسَارُّ أَحَدَهُمَا») taken for the deputy; an annexed «فَعَائِل» kept diptote; the tamyīz of twelve without its tanwīn.
   The order audit («v334») 3065/1134/1 → 3172/1155/1 on the merged page, with and without both content waves (the proof is beside the pin).
+- **Stage two, the worship chapters.** Six packages, 584 tokens, from al-Qudūrī with al-Jawhara as the second witness: `kitab-al-wudu` 64 w · `kitab-al-tayammum` 104 w · `kitab-al-salat-al-mawaqit` 159 w ·
+  `kitab-al-salat-al-shurut` 74 w · `kitab-al-zakat` 85 w · `kitab-al-sawm-al-udhr` 98 w, all L4. Not taken and why: section C of the survey (the opening of the fasting chapter has a line missing in the e-text; what breaks the wuḍūʾ).
+- **The masʾala map.** `content/masala_map.json`, written by `tools/authoring/build_masala_map.py`: the chapter's own division as a tree, each node `{id, up, kind, at:[chapter, sentence, first token, last token], en, tr}`.
+  A kind is given only where the text says it; «hukm» marks what is done where the text names no kind, and «wājib» is absent because these texts do not use it as a division. `--check` fails when the file is stale or a node's words have left their sentence.
+- **Before each commit** run «v316», «v333», all of «v334» and «v369-D» on the built page: new prose moves them. An engine's ledger may key a lemma without its shadda («سَارَّ» fell on «سَارَ», so «سِرْتُ وَالنِّيلَ» lost its mafʿūl maʿah);
+  two stories of one level may not share a cover; a card title's marks must fit its box («كِتَابُ اللُّقَطَةِ» did not, so the card is «مَنْ وَجَدَ لُقَطَةً»). Open with v376-RUL: the ledger key, one false Hadhf offer and the Hadhf rate 85.13 (floor 85.4).
+- **Corrected in this kit only.** `NOUN` here estimates a written yāʾ («الْقَاضِي») on the yāʾ and not on a dropped one, calls «عِشْرُونَ» attached to the sound plural, and joins «عَلَى» its word. The shared kits still write the older wording for their own texts.
+- **Audit of stage two.** 5 records more (3 E, 2 C), 14 in all. The order pin 3172/1155/1 → 3192/1158/1, measured with and without on this branch (3114/1144/1 → 3134/1147/1).
 
 ## v375-WEB — smaller files, less data, lab tools before the shelf, an upload that keeps the last build (2026-12-23)
 

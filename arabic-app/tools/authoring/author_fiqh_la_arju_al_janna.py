@@ -60,6 +60,7 @@ S1 = [
 CHAPS = [S1]
 NEW, V = new_of(CHAPS)
 GLOSS_HERE = {
+ "sujud": ("prostration (a maṣdar)", "secde (masdar)"),
  "imam": ("a leader, a master of the law; «the Imam» in Ḥanafī books is Abū Ḥanīfa", "önder, mezhep imamı; Hanefî kitaplarında «el-İmâm» Ebû Hanîfe'dir"),
  "salla": ("to pray, to perform the prayer (with ʿalā: over the dead)", "namaz kılmak (عَلَى ile: cenaze namazı)"),
  "qiraa": ("reciting the Qurʾān (in the prayer)", "(namazda) Kur'an okuma, kıraat"),
