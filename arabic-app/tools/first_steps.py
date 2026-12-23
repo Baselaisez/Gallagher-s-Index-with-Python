@@ -8,6 +8,7 @@
   3  a question has two to four different options and exactly one right one; what it uses was shown on a screen before it;
   4  one new thing at a time: between two screens that bring something new there is at least one question;
   5  the closing sentence is the story's own tokens, letter for letter; every text is there in English and Turkish.
+  6  the page draws near and far with a dot and a dotted line only: no person, face, hand or silhouette (the owner's picture rule);
 """
 import json, re, sys
 from pathlib import Path
@@ -79,6 +80,9 @@ def check():
             if not (o.get("en") and o.get("tr")): bad.append(f"{s['id']}: a text without its English or Turkish")
     t = json.dumps(D, ensure_ascii=False)
     if re.search("\u0670|ٱ|ا[\u064B-\u0652]", t): bad.append("a dagger alif, a waṣla sign or a vowel on a bare alif")
+    page = (ROOT / "prototype/reader.html").read_text(encoding="utf-8"); m = re.search(r"^  scene\(w, far.*$", page, re.M); own = "".join(re.findall(r"v379-BEG BEGIN.*?v379-BEG END", page, re.S))
+    if not m or set(re.findall(r"<(\w+)", re.search(r"<svg.*?</svg>", m[0])[0])) != {"svg", "line", "circle"}: bad.append("a near/far scene holds more than a dot and a dotted line")
+    if re.search(r"<path|speaker|il-(man|person|figure|hand)|silhouette", re.sub(r"/\*.*?\*/", "", own, flags=re.S)): bad.append("a drawn figure in the steps' own block")
     return D, bad
 
 

@@ -45,7 +45,7 @@
    "aim": { "en": "Say «this is a book» and «that is a book»", "tr": "«Bu bir kitap» ve «O bir kitap» demek" },
    "pool": { "a": ["asad", "bab", "kitab"], "f": ["shajara", "safina"] },
    "items": [
-    { "k": "say", "w": "$a0", "far": 0, "new": "hadha", "note": { "en": "هَذَا is «this»: for something near. Arabic writes no word here for «is».", "tr": "هَذَا «bu» demek: yakındaki için. «-dır» diye ayrı bir kelime yazılmaz." } },
+    { "k": "say", "w": "$a0", "far": 0, "new": "hadha", "note": { "en": "The dot is where you are. هَذَا is «this»: for something near. Arabic writes no word here for «is».", "tr": "Nokta senin yerin. هَذَا «bu» demek: yakındaki için. «-dır» diye ayrı bir kelime yazılmaz." } },
     { "k": "fill", "w": "$a1", "far": 0, "x": ["$a2"], "ph": "half" },
     { "k": "s2p", "w": "$a2", "far": 0, "x": [["$a0", 0]], "ph": "half" },
     { "k": "say", "w": "$a0", "far": 1, "new": "dhalika", "note": { "en": "ذَلِكَ is «that»: for something far away.", "tr": "ذَلِكَ «o» demek: uzaktaki için." } },
@@ -80,7 +80,7 @@
     { "k": "dem", "w": "$f1", "far": 1, "x": ["hadha", "hadhihi", "dhalika"] }
    ],
    "name": { "en": "In your books: a word like شَجَرَةٌ is called muʾannath (feminine), a word like كِتَابٌ mudhakkar (masculine).", "tr": "Kitaplarındaki adları: شَجَرَةٌ gibi kelime müennes (dişil), كِتَابٌ gibi kelime müzekkerdir (eril)." },
-   "end": { "st": "kalila-06-al-batta-wa-al-najm", "ch": 1, "sen": "s4", "from": 2, "to": 3, "ar": "هَذِهِ سَمَكَةٌ!", "en": "This is a fish!", "tr": "Bu bir balık!", "w": [{ "ar": "سَمَكَةٌ", "en": "a fish", "tr": "balık" }], "say": { "en": "The duck says it when she sees a star in the water. Is she right?", "tr": "Ördek suda yıldızı görünce böyle der. Haklı mı?" } }
+   "end": { "st": "kalila-06-al-batta-wa-al-najm", "ch": 1, "sen": "s4", "from": 2, "to": 3, "ar": "هَذِهِ سَمَكَةٌ!", "en": "This is a fish!", "tr": "Bu bir balık!", "w": [{ "ar": "سَمَكَةٌ", "en": "a fish", "tr": "balık" }], "say": { "en": "The duck says it when she sees a star in the water. It is not a fish: it is the light of a star.", "tr": "Ördek suda yıldızı görünce böyle der. Ama o balık değil, bir yıldızın ışığıdır." } }
   }
  ]
 }
