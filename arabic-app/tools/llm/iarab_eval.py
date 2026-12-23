@@ -79,7 +79,9 @@ def same(k, gv, pv):
 def compare(gold_rows, preds, gold_claims=None):
     """→ the report dict; preds: {id: line}. gold claims are re-read here unless given (the same readers, the same context)"""
     GL = collections.defaultdict(dict)
-    for r in gold_rows: GL[r["id"].split("#")[0]][r["i"]] = r["output"]
+    for r in gold_rows:
+        GL[r["id"].split("#")[0]][r["i"]] = r["output"]
+        for k, v in (r.get("ctx") or {}).items(): GL[r["id"].split("#")[0]][int(k)] = v   # (v376-LLM) a panel row carries its sentence's authored lines
     rows = [r for r in gold_rows if r["id"] in preds]
     items = [{"line": preds[r["id"]], "sentence": sentence_of(r, GL), "i": r["i"]} for r in rows]
     P = read_lines(items)
@@ -111,7 +113,7 @@ def compare(gold_rows, preds, gold_claims=None):
            "hallucination": pct(hall, n), "hallucinating_rows": hall,
            "by_role": {k: {"n": v["n"], "exact": pct(v["exact"], v["n"]), "role": pct(v["role"], v["role_n"]), "case": pct(v["case"], v["case_n"])}
                        for k, v in sorted(by_role.items(), key=lambda kv: -kv[1]["n"])},
-           "first_contradictions": first, "_hall_ids": hall_ids}
+           "first_contradictions": first, "_hall_ids": hall_ids, "_reads": {r["id"]: (g, p) for r, g, p in zip(rows, G, P)}}
     return rep
 
 
@@ -201,7 +203,7 @@ def cmd_score(A):
     gold = read_jsonl(A.gold); preds = {d["id"]: d["pred"] for d in read_jsonl(A.pred)}
     rep = compare(gold, preds); print(show(rep, "SCORE %s vs %s" % (os.path.basename(A.pred), os.path.basename(A.gold))))
     print("  by role (first 12):"); [print("    %-12s n %5d · exact %6s · role %6s · case %6s" % (k, v["n"], v["exact"], v["role"], v["case"])) for k, v in list(rep["by_role"].items())[:12]]
-    rep.pop("_hall_ids", None)
+    rep.pop("_hall_ids", None); rep.pop("_reads", None)
     if A.out: pathlib.Path(A.out).write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
 
 

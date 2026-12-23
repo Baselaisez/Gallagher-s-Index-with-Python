@@ -84,6 +84,7 @@ class ShamelaReader(Reader):
 
     HDR = re.compile(r"^=== p\. (\d+) \(([\d:]+)\) \[(.*)\] ===\s*$")
     MARK = re.compile(r"^--- (\w+) ---\s*$")
+    BRACKET = re.compile(r"^\[\[?.*\]?\]\s*$")
 
     @classmethod
     def owns(cls, text: str) -> bool:
@@ -108,7 +109,7 @@ class ShamelaReader(Reader):
                 continue
             if mode == "skip" or r.startswith("#") or not r.strip():
                 continue
-            if re.match(r"^\[\[?.*\]?\]\s*$", r) or r.startswith("ـ["):
+            if self.BRACKET.match(r) or r.startswith("ـ["):
                 yield i, page, sec, HEADING, r
                 continue
             kind = mode
@@ -116,6 +117,84 @@ class ShamelaReader(Reader):
                 kind = VERSE
             prev = r
             yield i, page, sec, kind, _FOOT.sub("", r)
+
+
+class HeadedShamelaReader(ShamelaReader):
+    """A Shamela print whose headings stand in the text itself, «[حذف خبر إن]» (v376-RUL, al-Mufaṣṣal): a page holds several, and the page's own section
+    names only one. The heading over the statement is its section; the chapter above it («الفصل الثالث خبر إن وأخواتها») is kept before it, «chapter › heading»,
+    for a heading that names nothing («حكم آخر»). A paragraph's own short head («أوزان بعض الأعلام: ومن الأعلام …») is the edition's too and is read so.
+    Taken by ``"headings"`` on the file in ``rule_feeds.json``: ``"inline"`` (with the paragraph heads) or ``"bracket"`` (bracketed headings alone)."""
+
+    #: «[علامات الاسم] :» — the print's stop after its bracket is the heading's too
+    BRACKET = re.compile(r"^\[\[?.*\]?\]\s*[:.]?\s*$")
+    #: the name of a metre in its brackets heads no paragraph
+    METRE = frozenset("طويل مديد بسيط وافر كامل هزج رجز رمل سريع منسرح خفيف مضارع مقتضب مجتث متقارب متدارك".split())
+    #: «باب كذا», «الفصل الثالث كذا»: a heading that opens a chapter
+    CHAPTER = re.compile(r"^(?:ال)?(?:باب|فصل|كتاب|قسم|نوع|ذكر)(?: |$)|^هذا باب|^(?:ال)?(?:اسم|فعل|فعلا|افعال|حروف|حرف|اسماء|اصناف) (?:ال)?[ء-ي]+(?: (?:ال|وال|و|ب|لل)[ء-ي]+){0,2}$")
+    NOT_CHAPTER = re.compile("المستثنى|المستثني|حروف النصب|حروف النفي|الجمع$|الاعداد")
+    #: a line that only counts («الباب الأول»): the heading after it opens the chapter
+    TITLED = re.compile(r"^((?:ال)?(?:باب|فصل|قسم|نوع) (?:ال)?[ء-ي]+(?: (?:و?ال)?عشر(?:ون|ين)?)?)\s*:?\s+(?!(?:و?ال)?عشر)(.{2,70})$")
+    COUNT = re.compile(r"^(?:ال)?(?:باب|فصل|قسم|نوع|ضرب) (?:ال)?[ء-ي]+(?: (?:و?ال)?[ء-ي]+)?:?$")
+    ORDINAL = frozenset("اول ثاني ثالث رابع خامس سادس سابع ثامن تاسع عاشر حادي".split())
+    #: words no edition heads a paragraph with
+    SPEECH = frozenset("قال قوله وقوله قولك قولهم كقولك يقال تقول يقول قالوا قلت نحو هو هي هما علي عددها عدتها في من منها منه يحتمل واحد احدهما اضرب ضربين تعالي وجهان وجهين جاء كما اذا ان لا اراد اسمين تلحق سمعت يريد تريد يريدون يعني اي اولها احدها ثانيها ثالثها رابعها او ثم".split())
+
+    @classmethod
+    def owns(cls, text: str) -> bool:
+        return False            # by the feed's word only
+
+    @classmethod
+    def counts(cls, h: str) -> bool:
+        """«الباب الأول» only counts; «باب الحال» names its chapter."""
+        return bool(cls.COUNT.match(h)) and re.sub("^ال", "", h.split()[1].rstrip(":")) in cls.ORDINAL | {"اخر"}
+
+    def __init__(self, inline: bool = True) -> None:
+        self.inline = inline         # the short head of a paragraph is a heading too (al-Mufaṣṣal's print); a print that brackets all of its headings has none
+
+    def lines(self, text):
+        chapter = head = None
+        counted = False
+        page_sec = None
+        for i, pg, sec, kind, r in super().lines(text):
+            if sec != page_sec:                          # the print's own running head names the chapter
+                page_sec = sec
+                t = self.TITLED.match(sec or "")
+                if t and t.group(2) != chapter and norm(t.group(1)).split()[1][2:] in self.ORDINAL:
+                    counted, chapter, head = False, t.group(2).strip(), None
+                elif not chapter or not self.inline and re.match(r"(هذا )?باب |فصل ", norm(sec or "")) or re.search("معتل", norm(sec or "")):
+                    chapter = head = None                # the next chapter of the print's own table
+            t = self.TITLED.match(r.strip().strip("[]")) if len(r.split()) <= 9 and not re.search(r"[.،؛]\s*\S", r) else None
+            if t and norm(t.group(1)).split()[1][2:] in self.ORDINAL:
+                counted, chapter, head = False, t.group(2).strip(" :."), None
+                yield i, pg, chapter, HEADING, r
+                continue
+            t = re.match(r"^\[?((?:باب|فصل)): ([^\[\]«».،؛:]{3,50})\]?$", r.strip())       # «باب: أبنية الأسماء» (Ibn ʿUṣfūr's print)
+            if t:
+                counted, chapter, head = False, "%s %s" % t.groups(), None
+                yield i, pg, chapter, HEADING, r
+                continue
+            if kind == HEADING and norm(re.sub(r"[^ء-ي ]", "", r)).split()[-1:] and re.sub("^ال", "", norm(re.sub(r"[^ء-ي ]", "", r)).split()[-1]) in self.METRE and len(r.split()) <= 3:
+                continue
+            if kind == HEADING or kind == PROSE and self.counts(norm(r)):
+                h = re.sub(r"^\[+|\]+$", "", r.strip().strip("ـ").rstrip(" :.")).strip(" :.")
+                if self.counts(norm(h)):
+                    counted, chapter, head = True, None, None
+                elif counted or self.CHAPTER.match(norm(h)) and not self.NOT_CHAPTER.search(norm(h)):
+                    counted, chapter, head = False, h, None
+                else:
+                    head = h
+                yield i, pg, self._name(chapter or sec, head), HEADING, r
+                continue
+            counted = False
+            m = re.match(r"^([^\[\]{}«»\"().:،؛]{4,60}): (?=\S)", r) if kind == PROSE and self.inline else None
+            if m and 2 <= len(m.group(1).split()) <= 8 and not re.match("[وف]", r) and not self.SPEECH & set(norm(m.group(1)).split()):
+                head, r = m.group(1), r[m.end():]
+                yield i, pg, self._name(chapter or sec, head), HEADING, head
+            yield i, pg, self._name(chapter or sec, head), kind, r
+
+    @staticmethod
+    def _name(chapter: Optional[str], head: Optional[str]) -> Optional[str]:
+        return "%s › %s" % (chapter, head) if chapter and head and chapter != head else head or chapter
 
 
 class PagedLinesReader(Reader):

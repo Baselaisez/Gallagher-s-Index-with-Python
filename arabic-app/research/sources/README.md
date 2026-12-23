@@ -616,3 +616,52 @@ lists every divergence for the owner (`research/story-sources-proof-2026-12-22.j
 - `bughyat-al-idah-talkhis-src.txt` — ʿAbd al-Mutaʿāl al-Ṣaʿīdī (d. 1391), «بغية الإيضاح لتلخيص المفتاح في علوم البلاغة» (al-Qazwīnī's Talkhīṣ
   set out with his own al-Īḍāḥ), Maktabat al-Ādāb, 17th ed. 1426/2005, 4 vols (Shamela book 10281), /1 to /710 — whole (the last pages are
   indexes). For `talkhis-al-miftah` (read from the Ottoman-Turkish commentary file, its matn «restored» where the file gave only the Ottoman).
+
+### v376-RUL — four grammars fetched to feed the rule extractor (2026-12-23; sources of rules, not shelf content)
+
+Pages from shamela.ws by `tools/authoring/shamela_src.py` (cached, one request at a time), page format `=== p. <shamela page> (<printed page>) [<section>] ===`.
+The author's text alone: the editors' introductions, notes, note numbers and indices are left out. The bracketed headings of the prints are the
+editors'; the extractor reads them only as the place of a rule, never as a statement. Chosen by what the engines miss on the open sets.
+- `al-mufassal-zamakhshari-src.txt` — al-Zamakhsharī (d. 538), «المفصل في صنعة الإعراب», ed. ʿAlī Bū Mulḥim, Maktabat al-Hilāl, Beirut, 1st ed. 1993
+  (Shamela book 759), 414 pages. For the kinds of the word (what only a noun, a verb, a particle takes), the largest group of open misses.
+- `al-mumti-ibn-usfur-src.txt` — Ibn ʿUṣfūr (d. 669), «الممتع الكبير في التصريف», ed. Fakhr al-Dīn Qabāwa, Maktabat Lubnān, Beirut, 1st ed. 1996
+  (Shamela book 8667, pp. 21–471). For the forms: patterns, added letters, iʿlāl, ibdāl, idghām.
+- `awdah-al-masalik-src.txt` — Ibn Hishām (d. 761), «أوضح المسالك إلى ألفية ابن مالك», ed. Barakāt Yūsuf Habbūd, Dār al-Fikr,
+  Beirut, 1420/2000, 4 vols (Shamela book 11825), 1,120 pages. Shamela has it only to the chapter on the two nūns of emphasis (4:110).
+  For the offices: which noun is khabar, ḥāl, naʿt, object.
+- `al-ajurrumiyya-src.txt` — Ibn Ājurrūm (d. 723), «المقدمة الآجرومية», Dār al-Ṣumayʿī, 1419/1998 (Shamela book 11371), 30 pages: the whole matn. For the
+  plain statement of a basic rule.
+
+### v376-STO — short tales and proverb tales, batch 1 (2026-12-23)
+
+Twelve spans, each ONE whole tale cut from the Shamela page its header names (letters and printed vowels as the e-text gives them, the page-break
+mark «⦗n⦘» kept, no editor's note or heading), saved before the package was written by `tools/authoring/author_<slug>.py`; the kit
+`tools/authoring/stories376_common.py` refuses a package whose words are not the span's.
+- from Ibn al-Jawzī (d. 597), «الأذكياء» (Shamela 6938): `adhkiya-al-hidaa-wa-al-samaka-src.txt`, `adhkiya-al-asad-al-marid-src.txt`,
+  `adhkiya-ibn-al-zubayr-wa-umar-src.txt`, `adhkiya-sulayman-wa-al-iwazz-src.txt`, `adhkiya-al-fath-wa-al-mutasim-src.txt`,
+  `adhkiya-abu-hanifa-wa-al-maa-src.txt`.
+- from al-Maydānī (d. 518), «مجمع الأمثال» (12929): `mathal-mawaid-urqub-src.txt`, `mathal-ahmaq-min-habannaqa-src.txt`,
+  `mathal-fi-baytihi-yuta-al-hakam-src.txt`, `mathal-atma-min-ashab-src.txt`; from Abū ʿUbayd (d. 224), «الأمثال» (135):
+  `mathal-yadaka-awkata-src.txt`; from al-Bakrī (d. 487), «فصل المقال» (1025): `mathal-ajall-min-al-harsh-src.txt`.
+- the witnesses of the four corrections: `mathal-mawaid-urqub-witness.txt`, `mathal-fi-baytihi-yuta-al-hakam-witness.txt`,
+  `mathal-atma-min-ashab-witness.txt` (al-Mufaḍḍal ibn Salama's «الفاخر», 9236, and the books their headers name).
+- batch 2 (2026-12-23), twelve more spans in the same form: from «الأذكياء» (6938) `adhkiya-al-sabi-wa-al-taam-src.txt`, `adhkiya-al-asmai-wa-al-ghulam-src.txt`,
+  `adhkiya-al-dabu-wa-al-zabya-src.txt`; from Ibn al-Jawzī's «أخبار الحمقى والمغفلين» (11068, Dār al-Fikr al-Lubnānī 1410/1990; the page headings are the
+  editor's and are not taken) `hamqa-al-sabi-ala-atiqihi-src.txt`, `hamqa-al-ijl-wa-al-jubb-src.txt`, `hamqa-al-shaykh-wa-al-nahw-src.txt`,
+  `hamqa-abu-yusuf-wa-al-samit-src.txt`; from Abū Hilāl al-ʿAskarī (d. c. 395), «جمهرة الأمثال» (6897; Shamela gives the volume, not the printed page)
+  `mathal-kull-al-sayd-src.txt`, `mathal-aba-al-haqin-src.txt`, `mathal-duna-dha-src.txt`, `mathal-gharthan-src.txt`, `mathal-sadaqani-sinn-bakrih-src.txt`.
+
+### v376-FQH — short Ḥanafī passages for the shelf «الْفِقْه» (2026-12-23)
+
+One file per package, named `<slug>-src.txt`: the exact passage, copied letter for letter from the e-text (no page heading, no editor's note), with its
+Shamela and printed page. A misprint corrected in a package is named here and in the about note, never changed in the source file. Built from the cached
+Shamela pages, one request at a time. The survey behind the choice is `research/fiqh-sources-2026-12-23.md`.
+- `kitab-al-luqata-src.txt`, `kitab-al-mawat-src.txt`, `kitab-al-sawm-al-hilal-src.txt`, `kitab-al-qada-src.txt` — al-Qudūrī (d. 428), «المختصر», ed. ʿUwayḍa,
+  DKI 1418/1997 (Shamela book 124336), printed pp. 135–136, 140, 62, 225. Witnesses, read beside every word: al-Ḥaddādī (d. 800), «الجوهرة النيرة», 1322
+  (Shamela book 21596, its matn vowelled) and al-Maydānī (d. 1298), «اللباب» (Shamela book 21496).
+- `fiqh-al-khawkha-src.txt`, `fiqh-sittumiat-dinar-src.txt`, `fiqh-al-mal-al-madfun-src.txt` — al-Ṣaymarī (d. 436), «أخبار أبي حنيفة وأصحابه», ʿĀlam al-Kutub,
+  2nd ed. 1405/1985 (Shamela book 6651), printed pp. 31, 34, 39.
+- Stage two, the worship chapters: `kitab-al-wudu-src.txt`, `kitab-al-tayammum-src.txt`, `kitab-al-salat-al-mawaqit-src.txt`, `kitab-al-salat-al-shurut-src.txt`,
+  `kitab-al-zakat-src.txt`, `kitab-al-sawm-al-udhr-src.txt` — al-Qudūrī, the same print, pp. 11, 15–16, 23–24, 26–27, 51 and 56, 63–64; each file names its misprints
+  and the pages of al-Jawhara (vol. 1) they were corrected on.
+- `fiqh-la-arju-al-janna-src.txt` — Ibn Nujaym (d. 970), «الأشباه والنظائر», DKI 1419/1999 (Shamela book 1666), printed p. 366.

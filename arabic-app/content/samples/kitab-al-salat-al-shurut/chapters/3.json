@@ -1,0 +1,425 @@
+{
+ "chapter": 3,
+ "sentences": [
+  {
+   "id": "s1",
+   "translation": {
+    "en": "The obligatory parts of the prayer are six: the opening takbīr, standing, reciting, bowing, prostrating, and the last sitting for as long as the tashahhud takes.",
+    "tr": "Namazın farzları altıdır: iftitah tekbiri, kıyam, kıraat, rükû, secde ve teşehhüd miktarı son oturuş."
+   },
+   "tokens": [
+    {
+     "surface": {
+      "full": "فَرَائِضُ",
+      "smart": "فَرَائِضُ",
+      "bare": "فرائض"
+     },
+     "lex": "farida",
+     "pos": "noun",
+     "grammar": [
+      "mubtada-khabar",
+      "jam-taksir"
+     ],
+     "irab": {
+      "ar": "مُبْتَدَأٌ مَرْفُوعٌ بِالضَّمَّةِ، مُضَافٌ.",
+      "en": "The mubtadaʾ, in raf', annexed.",
+      "tr": "Mübtedâ, merfû, muzâf."
+     }
+    },
+    {
+     "surface": {
+      "full": "الصَّلَاةِ",
+      "smart": "الصَّلَاةِ",
+      "bare": "الصلاة"
+     },
+     "lex": "salat",
+     "pos": "noun",
+     "grammar": [
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "The second term of the iḍāfa, in jarr.",
+      "tr": "Muzâfun ileyh, mecrûr."
+     }
+    },
+    {
+     "surface": {
+      "full": "سِتَّةٌ",
+      "smart": "سِتَّةٌ",
+      "bare": "ستة"
+     },
+     "lex": "sitta",
+     "pos": "noun",
+     "grammar": [
+      "mubtada-khabar"
+     ],
+     "irab": {
+      "ar": "خَبَرٌ مَرْفُوعٌ بِالضَّمَّةِ.",
+      "en": "The khabar, in raf'.",
+      "tr": "Haber, merfû."
+     },
+     "punctAfter": ":"
+    },
+    {
+     "surface": {
+      "full": "التَّحْرِيمَةُ",
+      "smart": "التَّحْرِيمَةُ",
+      "bare": "التحريمة"
+     },
+     "lex": "tahrima",
+     "pos": "noun",
+     "grammar": [
+      "badal"
+     ],
+     "irab": {
+      "ar": "بَدَلٌ لِـ«سِتَّةٌ» مَرْفُوعٌ بِالضَّمَّةِ.",
+      "en": "A substitute (badal) «six», in raf'.",
+      "tr": "Bedel («altı»), merfû."
+     },
+     "punctAfter": "،"
+    },
+    {
+     "surface": {
+      "full": "وَالْقِيَامُ",
+      "smart": "وَالْقِيَامُ",
+      "bare": "والقيام"
+     },
+     "lex": "qiyam",
+     "pos": "noun",
+     "grammar": [
+      "atf-nasaq"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَالْقِيَامُ مَعْطُوفٌ عَلَى «التَّحْرِيمَةُ» مَرْفُوعٌ بِالضَّمَّةِ.",
+      "en": "The waw conjoins; conjoined to the word before to «the opening takbīr», in raf'.",
+      "tr": "«ve» + Ma'tûf («iftitah tekbiri»), merfû."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "الْقِيَامُ",
+       "lex": "qiyam",
+       "pos": "noun"
+      }
+     ],
+     "punctAfter": "،"
+    },
+    {
+     "surface": {
+      "full": "وَالْقِرَاءَةُ",
+      "smart": "وَالْقِرَاءَةُ",
+      "bare": "والقراءة"
+     },
+     "lex": "qiraa",
+     "pos": "noun",
+     "grammar": [
+      "atf-nasaq"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَالْقِرَاءَةُ مَعْطُوفٌ عَلَى «التَّحْرِيمَةُ» مَرْفُوعٌ بِالضَّمَّةِ.",
+      "en": "The waw conjoins; conjoined to the word before to «the opening takbīr», in raf'.",
+      "tr": "«ve» + Ma'tûf («iftitah tekbiri»), merfû."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "الْقِرَاءَةُ",
+       "lex": "qiraa",
+       "pos": "noun"
+      }
+     ],
+     "punctAfter": "،"
+    },
+    {
+     "surface": {
+      "full": "وَالرُّكُوعُ",
+      "smart": "وَالرُّكُوعُ",
+      "bare": "والركوع"
+     },
+     "lex": "ruku",
+     "pos": "noun",
+     "grammar": [
+      "atf-nasaq"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَالرُّكُوعُ مَعْطُوفٌ عَلَى «التَّحْرِيمَةُ» مَرْفُوعٌ بِالضَّمَّةِ.",
+      "en": "The waw conjoins; conjoined to the word before to «the opening takbīr», in raf'.",
+      "tr": "«ve» + Ma'tûf («iftitah tekbiri»), merfû."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "الرُّكُوعُ",
+       "lex": "ruku",
+       "pos": "noun"
+      }
+     ],
+     "punctAfter": "،"
+    },
+    {
+     "surface": {
+      "full": "وَالسُّجُودُ",
+      "smart": "وَالسُّجُودُ",
+      "bare": "والسجود"
+     },
+     "lex": "sujud",
+     "pos": "noun",
+     "grammar": [
+      "atf-nasaq"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَالسُّجُودُ مَعْطُوفٌ عَلَى «التَّحْرِيمَةُ» مَرْفُوعٌ بِالضَّمَّةِ.",
+      "en": "The waw conjoins; conjoined to the word before to «the opening takbīr», in raf'.",
+      "tr": "«ve» + Ma'tûf («iftitah tekbiri»), merfû."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "السُّجُودُ",
+       "lex": "sujud",
+       "pos": "noun"
+      }
+     ],
+     "punctAfter": "،"
+    },
+    {
+     "surface": {
+      "full": "وَالْقَعْدَةُ",
+      "smart": "وَالْقَعْدَةُ",
+      "bare": "والقعدة"
+     },
+     "lex": "qada-sitting",
+     "pos": "noun",
+     "grammar": [
+      "atf-nasaq"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَالْقَعْدَةُ مَعْطُوفٌ عَلَى «التَّحْرِيمَةُ» مَرْفُوعٌ بِالضَّمَّةِ.",
+      "en": "The waw conjoins; conjoined to the word before to «the opening takbīr», in raf'.",
+      "tr": "«ve» + Ma'tûf («iftitah tekbiri»), merfû."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "الْقَعْدَةُ",
+       "lex": "qada-sitting",
+       "pos": "noun"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "الْأَخِيرَةُ",
+      "smart": "الْأَخِيرَةُ",
+      "bare": "الأخيرة"
+     },
+     "lex": "akhir-last",
+     "pos": "noun",
+     "grammar": [
+      "naat-sifa"
+     ],
+     "irab": {
+      "ar": "نَعْتٌ لِـ«الْقَعْدَةُ» مَرْفُوعٌ بِالضَّمَّةِ.",
+      "en": "An adjective (naʿt) «the sitting», in raf'.",
+      "tr": "Na't («oturuş»), merfû."
+     }
+    },
+    {
+     "surface": {
+      "full": "مِقْدَارَ",
+      "smart": "مِقْدَارَ",
+      "bare": "مقدار"
+     },
+     "lex": "miqdar",
+     "pos": "noun",
+     "grammar": [
+      "maful-fih"
+     ],
+     "irab": {
+      "ar": "ظَرْفٌ مَنْصُوبٌ بِالْفَتْحَةِ، مُضَافٌ، مُتَعَلِّقٌ بِـ«الْقَعْدَةُ» — وَهُوَ نَائِبٌ عَنِ الظَّرْفِ.",
+      "en": "An adverbial (ẓarf), in nasb, annexed; it hangs on «the sitting»; it stands in for an adverb of time.",
+      "tr": "Zarf, mansûb, muzâf; ka'deye müteallik; zarfın yerini tutar."
+     }
+    },
+    {
+     "surface": {
+      "full": "التَّشَهُّدِ",
+      "smart": "التَّشَهُّدِ",
+      "bare": "التشهد"
+     },
+     "lex": "tashahhud",
+     "pos": "noun",
+     "grammar": [
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "The second term of the iḍāfa, in jarr.",
+      "tr": "Muzâfun ileyh, mecrûr."
+     },
+     "punctAfter": "."
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "translation": {
+    "en": "Whatever goes beyond that is sunna.",
+    "tr": "Bundan fazlası sünnettir."
+   },
+   "tokens": [
+    {
+     "surface": {
+      "full": "وَمَا",
+      "smart": "وَمَا",
+      "bare": "وما"
+     },
+     "lex": "ma-shartiyya",
+     "pos": "pron",
+     "grammar": [
+      "in-shartiyya",
+      "mubtada-khabar"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ اسْتِئْنَافِيَّةٌ، وَمَا اسْمُ شَرْطٍ جَازِمٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ، وَالْخَبَرُ جُمْلَتَا الشَّرْطِ وَالْجَوَابِ.",
+      "en": "The waw resumes; مَا «whatever», a noun of condition that puts its verbs in jazm, in the seat of raf' as the mubtadaʾ; condition and answer are its khabar.",
+      "tr": "Vâv isti'nâf içindir; «Mâ» — «ne … -se»: cezmeden şart ismi, mahallen merfû mübtedâ; haberi şart ve cevap cümleleridir."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "مَا",
+       "lex": "ma-shartiyya",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "زَادَ",
+      "smart": "زَادَ",
+      "bare": "زاد"
+     },
+     "lex": "zada",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs",
+      "hollow-verbs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى «مَا» — وَهُوَ فِعْلُ الشَّرْطِ فِي مَحَلِّ جَزْمٍ.",
+      "en": "A past verb built on fatḥa; its doer is the hidden «he» («whatever»); it is the condition's verb, in the seat of jazm.",
+      "tr": "Fetha üzere mebnî mâzî; fâili gizli «hüve» («mâ»); şart fiilidir, mahallen meczûm."
+     }
+    },
+    {
+     "surface": {
+      "full": "عَلَى",
+      "smart": "عَلَى",
+      "bare": "على"
+     },
+     "lex": "ala",
+     "pos": "prep",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "حَرْفُ جَرٍّ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«زَادَ».",
+      "en": "A jarr letter; the phrase hangs on «goes beyond».",
+      "tr": "Cer harfi; câr-mecrûr zâde'ye müteallik."
+     }
+    },
+    {
+     "surface": {
+      "full": "ذَلِكَ",
+      "smart": "ذَلِكَ",
+      "bare": "ذلك"
+     },
+     "lex": "dhalika",
+     "pos": "pron",
+     "grammar": [
+      "asma-al-ishara"
+     ],
+     "irab": {
+      "ar": "اسْمُ إِشَارَةٍ لِلْبَعِيدِ مَبْنِيٌّ عَلَى السُّكُونِ، وَاللَّامُ لِلْبُعْدِ وَالْكَافُ لِلْخِطَابِ، فِي مَحَلِّ جَرٍّ بِـ«عَلَى».",
+      "en": "ذَلِكَ «that», a demonstrative for what is far, built, in the seat of jarr after «عَلَى».",
+      "tr": "«Zâlike» — uzak için işaret ismi, mebnî, «عَلَى» ile mahallen mecrûr."
+     }
+    },
+    {
+     "surface": {
+      "full": "فَهُوَ",
+      "smart": "فَهُوَ",
+      "bare": "فهو"
+     },
+     "lex": "huwa",
+     "pos": "pron",
+     "grammar": [
+      "al-mabni-wal-mudmar",
+      "mubtada-khabar"
+     ],
+     "irab": {
+      "ar": "الْفَاءُ رَابِطَةٌ لِجَوَابِ الشَّرْطِ، وَهُوَ ضَمِيرٌ مُنْفَصِلٌ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ، يَعُودُ عَلَى «مَا» — وَالْجُمْلَةُ الِاسْمِيَّةُ فِي مَحَلِّ جَزْمٍ جَوَابُ الشَّرْطِ.",
+      "en": "The fa ties the answer to its condition; «he» («whatever»), a detached pronoun, built, in the seat of raf' as the mubtadaʾ; the nominal clause is the condition's answer, in the seat of jazm.",
+      "tr": "Fâ cevabı şarta bağlar; «hüve» («mâ»), munfasıl zamir, mebnî, mahallen merfû mübtedâ; isim cümlesi şartın cevabı, mahallen meczûm."
+     },
+     "segments": [
+      {
+       "form": "فَ",
+       "lex": "fa",
+       "pos": "conj"
+      },
+      {
+       "form": "هُوَ",
+       "lex": "huwa",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "سُنَّةٌ",
+      "smart": "سُنَّةٌ",
+      "bare": "سنة"
+     },
+     "lex": "sunna",
+     "pos": "noun",
+     "grammar": [
+      "mubtada-khabar"
+     ],
+     "irab": {
+      "ar": "خَبَرٌ مَرْفُوعٌ بِالضَّمَّةِ.",
+      "en": "The khabar, in raf'.",
+      "tr": "Haber, merfû."
+     },
+     "punctAfter": "."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+v376-LLM — the data of the educational language model (tools/llm/edu_sft.py build), seed «v376-LLM» 
+THE SHELF: 148 packages, 142 story groups, 8346 sentences, 102942 words; 12 groups new since v372: {'tabaqat-uways-ala-shatt-al-furat': 'test', 'tabaqat-umar-wa-al-fitam': 'dev', 'siyar-ya-abid-al-haramayn': 'train', 'hayat-salman-fi-al-madbagha': 'train', 'hayat-anas-ibn-al-nadr': 'train', 'hayat-ibn-rawaha-yajlis': 'train', 'tabaqat-umar-wa-mutammim': 'train', 'tabaqat-said-wa-abd-al-malik': 'test', 'tabaqat-taam-umar': 'dev', 'tabaqat-dar-al-taam': 'train', 'hayat-salman-wa-qudama': 'train', 'tabaqat-umm-sulaym-wa-abu-talha': 'train'}
+ WALL 1 — the evaluation firewall (v371-M's, plus fawaid_typed and roles371_open):
+  owner test records                                                                         60
+  owner dev-slice records                                                                    45
+  DEV typed records                                                                        1245
+  DEV-side records                                                                         2750
+  DEV role verses                                                                          1136
+  verses of retired sūras (Tanzil)                                                         1084
+  verses of dev sūras (Tanzil)                                                             1139
+  DEV ḥadīth iʿrāb items (v372)                                                              45
+  LOCKED ḥadīth test: hashed five-word windows (hadith372_wall.json; the file is not opened)    585
+  owner train records (wall for outside corpora)                                            295
+  fawaid_typed records                                                                       36
+  roles371_open records                                                                      47
+  sentences dropped: {'train': 318, 'dev': 6, 'test': 7}
+WALL 2 — five words shared between the sides, sentences dropped: {'dev ← test': 9, 'train ← dev': 50, 'train ← test': 7}
+ TRAIN thinned: a (word, line) pair at most 12 times, a ladder of one word at most 4: 220897 → 204190 rows
+  classical records dropped by a wall (train)                     127
+  explanations dropped by a wall                                  326
+  hints dropped by the leak check                                  24
+  rows dropped by the last pass of wall 2 (dev)                    93
+  rows dropped by the last pass of wall 2 (test)                   95
+  rows dropped by the last pass of wall 2 (train)                 305
+  sentences without page facts                                      0
+  words with no clean ladder                                     6871
+ PROOF on the written rows: 5-word windows shared {'train∩test': 0, 'train∩dev': 0, 'dev∩test': 0} · story groups shared 0 · sentences that meet wall 1: 0
+ ROWS by task and form (src = where the target comes from):
+  task   form        src           train      dev     test    panel
+  irab   line        authored      65813     6140    10770      200
+  why    ladder      template      45522     4534     8466       72
+  why    line        authored       7419      882     1976       12
+  why    note        authored       3283      433     1656       36
+  fix    clean       template       8795      781     1258       40
+  fix    ending      template      26738     2324     3659       80
+  fix    mistake     authored        726       68       94       40
+  hint   guide       template      41546     3477     6040       80
+  hint   questions   authored         38        8       10        0
+  book   khalawayh   classical       327       41        0        3
+  book   makki       classical        49       20        0        5
+  book   nahhas      classical       157       29        0        7
+  book   shawahid    classical         4        0        0        0
+  book   tibyan      classical       212       55        0       18
+  book   udda        classical       411       31        0        2
+  book   ukbari      classical         7        0        0        0
+  book   uqud        classical       144       21        0        5
+  rule   alfiyya     authored        600       70       34        0
+  rule   huruf       authored        154       18       26        0
+  rule   izhar       authored         34        0        0        0
+  ask    catechism   authored        822      128      100        0
+  ask    mistake     authored        676      100      140        0
+  ask    note        authored        713       39       46        0
+  train: 204190 rows — authored 80278, classical 1311, template 122601 (60.0 %)
+  dev: 19199 rows — authored 7886, classical 197, template 11116 (57.9 %)
+  the first 10000 TRAIN rows: {'irab': 4400, 'why': 2400, 'fix': 1600, 'hint': 800, 'ask': 400, 'book': 200, 'rule': 200} · template 43.1 %
+  the first 20000 TRAIN rows: {'irab': 8800, 'why': 4800, 'fix': 3200, 'hint': 1600, 'ask': 800, 'book': 400, 'rule': 400} · template 43.1 %
+  the first 40000 TRAIN rows: {'irab': 17606, 'why': 9603, 'fix': 6402, 'hint': 3201, 'ask': 1600, 'book': 800, 'rule': 788} · template 43.1 %
+  the first 60000 TRAIN rows: {'irab': 26681, 'why': 14554, 'fix': 9702, 'hint': 4851, 'ask': 2211, 'book': 1213, 'rule': 788} · template 43.6 %
+ TOKENS (qwen3-1.7b): prompt / output, median · p95 · max
+  irab   prompt 147 · 229 · 281 | output 56 · 158 · 407 | mean row 236
+  why    prompt 160 · 246 · 326 | output 94 · 139 · 181 | mean row 271
+  fix    prompt 152 · 237 · 310 | output 110 · 153 · 200 | mean row 265
+  hint   prompt 165 · 251 · 328 | output 49 · 67 · 74 | mean row 233
+  book   prompt 60 · 86 · 106 | output 8 · 21 · 32 | mean row 84
+  rule   prompt 139 · 241 · 342 | output 76 · 139 · 197 | mean row 239
+  ask    prompt 131 · 299 · 426 | output 87 · 356 · 645 | mean row 269
+  mean row over the mix: 247 tokens; all 204190 TRAIN rows ≈ 51.0 M tokens

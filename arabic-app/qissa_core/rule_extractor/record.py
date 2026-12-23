@@ -26,6 +26,7 @@ SCHEMA: Mapping[str, Any] = {
         "shawahid": {"type": "array", "items": {"type": "object", "required": ["kind", "ar"]}},
         "origins": {"type": "array", "items": {"type": "object", "required": ["w", "asl"]}},
         "named": {"type": "array", "items": {"type": "object", "required": ["w", "term"]}},
+        "about": {"type": ["array", "null"], "items": {"type": "object", "required": ["ar", "term"]}},
         "why_raw": {"type": ["string", "null"]},
     },
 }
@@ -59,6 +60,7 @@ class RuleRecord:
     shawahid: List[Dict[str, Any]] = field(default_factory=list)
     origins: List[Dict[str, str]] = field(default_factory=list)   # «X أصله Y»
     named: List[Dict[str, str]] = field(default_factory=list)     # «فزيد مبتدأ»: the word of the example and the office the book gives it
+    about: Optional[List[Dict[str, str]]] = None                  # what each example is an example of, where the book is read so (woven.py)
     why_raw: Optional[str] = None
 
     @property

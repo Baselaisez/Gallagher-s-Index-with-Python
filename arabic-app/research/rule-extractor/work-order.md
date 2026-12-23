@@ -2,413 +2,427 @@
 
 Written by `python3 -m qissa_core.rule_extractor order`. Every line is a rule family (a concept of the books × a kind of question): the engine that answers for it, how many of the books' own examples it answers and how many it fails, and the failures with the source line. ṣarf first, then iʿrāb; inside a science by weight (3 a probe where the book itself names the word's office, the origin or the form · 1 a pair read off its shape · ½ a ruling's example with no word named: read those before believing them — the example may illustrate something else).
 
-## Read by hand — the work for the next engine round (2026-12-22)
+## Read by hand — the work for the next engine round (2026-12-22, after v374-QWD)
 
 The list under this one is made by machine and half of it is noise (a «bab» line may be an example of something else; the books' texts are typed bare). These are the
 failures that were read against the book and tried again WITH vowels. ṣarf first.
 
-**Closed in this round:** the diminutive and the nisba by the Alfiyya's chapters (`SaghirNasab373`, 25 rule rows), سَيْوِد → سَيِّد and أَدْلُوٌ → أَدْلٍ (`IlalEngine`), the waṣf's
+**Closed in v373-RULE:** the diminutive and the nisba by the Alfiyya's chapters (`SaghirNasab373`, 25 rule rows), سَيْوِد → سَيِّد and أَدْلُوٌ → أَدْلٍ (`IlalEngine`), the waṣf's
 doer after «لَيْسَ / غَيْر / كَيْفَ …» and the noun after «إِنْ» (`Nahw373`).
 
-ṣarf / iʿlāl, still open:
-1. **A yāʾ after a ḍamma at a noun's end** — أَيْدُيٌ → أَيْدٍ comes out unchanged (the twin of أَدْلُوٌ; Marāḥ l. 137's rule, the yāʾ side). `IlalEngine.derive`.
-2. **The hamza that gives its vowel away and falls** — يَرْأَيُ → يَرَى stops at يَرْأَى; مَلْأَكٌ → مَلَكٌ, مَسْأَلَةٌ → مَسَلَةٌ (Marāḥ l. 604, 631). `IlalEngine.derive`.
-3. **The hamza of أَفْعَلَ in its muḍāriʿ** — يُؤَوْعِدُ → يُوعِدُ, أُأَكْرِمُ → أُكْرِمُ (Marāḥ l. 337, 724). `IlalEngine.derive` (sarfDerive builds both rightly).
-4. **The permitted idghām of the tāʾ** — تَطَهَّرَ → اِطَّهَّرَ, تَثَاقَلَ → اِثَّاقَلَ (Marāḥ l. 587): to be OFFERED, not derived.
-5. **The diminutive of a word ending on a hamza after an alif** — مَاء → مُوَيْه (al-Raḍī l. 1760), سَمَاء → سُمَيَّة (l. 1970), كِسَاء → كُسَيّ: refused today, the rule is on the shelf.
-6. **Five and six letters with a wāw or a repeated letter** — تَرْقُوَة → تُرَيْقِيَة (l. 2046), عَفَنْجَج → عُفَيْجٌّ (l. 2076), عَنْكَبُوت → عُنَيْكِب, عَطَوَّد: refused today.
-7. **The nisba of a yāʾ after an alif** — رَايَة → رَايِيّ, or by the hamza or the wāw (al-Raḍī l. 2751); of a compound (عَبْد الْأَشْهَل → أَشْهَلِيّ, Ibn ʿAqīl l. 9551) and of a plural
-   (الْفَرَائِض → فَرَضِيّ, l. 9576): not built.
+**Closed in v374-QWD** (`Ilal374`, `Saghir374`, `Nahw374`, `Kalima374`; the numbers are the old list's):
+1. أَيْدُيٌ → أَيْدٍ, أَظْبُيٌ → أَظْبٍ. 2. يَرْأَيُ → يَرَى; مَلْأَكٌ → مَلَكٌ and مَسْأَلَةٌ → مَسَلَةٌ are OFFERED, not derived (the book calls the lightening permitted). 3. يُؤَوْعِدُ → يُوْعِدُ, أُأَكْرِمُ → أُكْرِمُ.
+4. تَطَهَّرَ → اِطَّهَّرَ, تَثَاقَلَ → اِثَّاقَلَ, offered. 5. مَاء → مُوَيْه, سَمَاء → سُمَيَّة, كِسَاء → كُسَيّ. 6. تَرْقُوَة → تُرَيْقِيَة, عَفَنْجَج → عُفَيْجّ, عَنْكَبُوت → عُنَيْكِب / عُنَيْكِبِيت, عَطَوَّد → عُطَيِّد
+(Sībawayh) / عُطَيِّيد (al-Mubarrad). 7. رَايَة → رَايِيّ / رَائِيّ / رَاوِيّ, عَبْدُ الْأَشْهَلِ → أَشْهَلِيّ, الْفَرَائِض → فَرَضِيّ.
+8. «السَّمْنُ مَنَوَانِ بِدِرْهَمٍ». 9. «بِحَسْبِكَ دِرْهَمٌ». 10. «ضَرْبِي الْعَبْدَ مُسِيئًا». 11. «نُطْقِي اللهُ حَسْبِي»; «الدَّارُ صَاحِبُهَا فِيهَا»: the second mubtadaʾ, with the other reading beside it (the
+pronoun of someone named before). 12. «فَرْدًا أَذْهَبُ». 13. «… صُدُورِهِمْ … إِخْوَانًا» with its verb «نَزَعْنَا» and its vowels; the fragment without the verb, and the bare sentence, stay open.
+14. «كم عبدا ملكت»; «خاف ربه عمر» (object first, or doer if the pronoun goes back to someone named before).
 
-iʿrāb, still open (each wrong WITH its vowels unless said):
-8. **A dual that keeps its nūn is called muḍāf** — «السَّمْنُ مَنَوَانِ بِدِرْهَمٍ» (Shudhūr's Sharḥ l. 992): مَنَوَانِ «وَهُوَ مُضَافٌ», بِدِرْهَمٍ «مُضَافٌ إِلَيْهِ». The nūn forbids it, and the bāʾ is a jarr letter.
-9. **The extra bāʾ of the mubtadaʾ** — «بِحَسْبِكَ دِرْهَمٌ» (Ibn ʿAqīl l. 1901): بِحَسْبِكَ gets no office.
-10. **The ḥāl that fills the khabar's place** — «ضَرْبِي الْعَبْدَ مُسِيئًا» (l. 2416): مُسِيئًا and الْعَبْدَ get no office.
-11. **The clause that is the khabar** — «نُطْقِي اللهُ حَسْبِي» (l. 1930): اللهُ is called «فَاعِلٌ»; «الدَّارُ صَاحِبُهَا فِيهَا»: صَاحِبُهَا the khabar, not the second mubtadaʾ.
-12. **A verb typed as a noun after a fronted ḥāl** — «فَرْدًا أَذْهَبُ» (l. 6235).
-13. **The ḥāl of a muḍāf ilayh** — «مَا فِي صُدُورِهِمْ مِنْ غِلٍّ إِخْوَانًا» (l. 6476): read as the mafʿūl bihi.
-14. Bare only: «كم عبدا ملكت» (عبدا read as a verb with the dual's alif); «خاف ربه عمر» (the pronoun says the first noun is the object, l. 4873).
+**Still open, each read against its book:**
+- iʿlāl: the pairs heard, not derived («أصله»: مَلَك / مَلْأَك as an ORIGIN), «حى / طى» typed with ى.
+- the diminutive and the nisba: مُقْعَنْسِس, تِمِلَّاق; «لُغَيْزَى»; مَقَال by al-Raḍī's counter-argument; رَسَائِل → رُسَيْئِل as a NAME (al-Khalīl's view).
+- iʿrāb, bare text: «أعجبني زيد علمه» (badal al-ishtimāl; with its vowels it is read), «خير نائل نيل», «نعم الرجل رجلا زيد», «قل ذا مشفقا» (qāla in the sense of ẓanna, Sulaym's
+  dialect), «وإن أحد من المشركين …» (the verb left out after «إن»), «قل اللهم فاطر …» (the second vocative), «ثمانين جلدة» (mafʿūl muṭlaq and its tamyīz), «سلام قوم منكرون».
+- «ومن عصاني فقد …» bare: «من» is read as the letter; the conditional noun is open.
 
 ## The machine's list
 
 | # | concept | question | engine | passes | fails | weight |
 |---:|---|---|---|---:|---:|---:|
-| 1 | ilal | ilal | IlalEngine.RULES | 15 | 42 | 126 |
-| 2 | tasghir | tasgir | IsmEngine.tasgir2 | 21 | 29 | 61 |
-| 3 | nasab | nisba | IsmEngine.nisba2 | 25 | 16 | 30 |
-| 4 | mubtada | office | SentenceAnalyzer · Murib.line | 5 | 11 | 33 |
-| 5 | maful-bih | office | MansubEngine | 2 | 10 | 30 |
-| 6 | fail | office | Murib.doerSlot334 | 0 | 7 | 21 |
-| 7 | badal | office | Murib.line | 1 | 6 | 18 |
-| 8 | naat | bab | Murib.line | 11 | 34 | 17 |
-| 9 | idafa | office | IdafaEngine | 1 | 5 | 15 |
-| 10 | naat | office | Murib.line | 5 | 5 | 15 |
-| 11 | maful-bih | bab | MansubEngine | 24 | 23 | 11.5 |
-| 12 | fail | bab | Murib.doerSlot334 | 40 | 21 | 10.5 |
-| 13 | hal | bab | MansubEngine | 4 | 19 | 9.5 |
-| 14 | mamnu | bab | MamnuEngine | 1 | 19 | 9.5 |
-| 15 | atf | office | Murib.line | 0 | 3 | 9 |
-| 16 | khabar | office | SentenceAnalyzer · Murib.line | 2 | 3 | 9 |
-| 17 | hal | office | MansubEngine | 1 | 3 | 9 |
-| 18 | alam | office | — | 0 | 3 | 9 |
-| 19 | maful-fih | office | TaalluqEngine | 0 | 3 | 9 |
-| 20 | khabar | bab | SentenceAnalyzer · Murib.line | 29 | 16 | 8 |
-| 21 | mawsul | bab | Murib.line | 5 | 15 | 7.5 |
-| 22 | idafa | bab | IdafaEngine | 27 | 15 | 7.5 |
-| 23 | mubtada | bab | SentenceAnalyzer · Murib.line | 23 | 15 | 7.5 |
-| 24 | qasam | bab | Nahw342Engine | 4 | 14 | 7 |
-| 25 | maful-fih | bab | TaalluqEngine | 3 | 13 | 6.5 |
-| 26 | atf | bab | Murib.line | 11 | 12 | 6 |
-| 27 | mudmar | office | Murib.line | 2 | 2 | 6 |
-| 28 | zann | office | LazimEngine | 1 | 2 | 6 |
-| 29 | tamyiz | office | MansubEngine | 0 | 2 | 6 |
-| 30 | jarr | office | TaalluqEngine | 0 | 2 | 6 |
-| 31 | marifa | office | — | 0 | 2 | 6 |
-| 32 | tawkid | bab | Murib.line | 3 | 11 | 5.5 |
-| 33 | badal | bab | Murib.line | 2 | 11 | 5.5 |
-| 34 | tamyiz | bab | MansubEngine | 4 | 10 | 5 |
-| 35 | jazm-shart | bab | ShartEngine | 2 | 9 | 4.5 |
-| 36 | maful-mutlaq | bab | MansubEngine | 1 | 9 | 4.5 |
-| 37 | istithna | bab | MansubEngine | 2 | 8 | 4 |
-| 38 | mudmar | bab | Murib.line | 31 | 7 | 3.5 |
-| 39 | tawkid | office | Murib.line | 1 | 1 | 3 |
-| 40 | irab | office | — | 1 | 1 | 3 |
-| 41 | amil | office | — | 0 | 1 | 3 |
-| 42 | jumla | office | JumlaMahallEngine | 1 | 1 | 3 |
-| 43 | inna | office | NasikhGate | 0 | 1 | 3 |
-| 44 | mawsul | office | Murib.line | 0 | 1 | 3 |
-| 45 | tabi | office | Murib.line | 0 | 1 | 3 |
+| 1 | ilal | ilal | IlalEngine.RULES | 27 | 29 | 87 |
+| 2 | tasghir | tasgir | IsmEngine.tasgir2 | 35 | 15 | 33 |
+| 3 | nasab | nisba | IsmEngine.nisba2 | 27 | 15 | 25 |
+| 4 | mubtada | office | SentenceAnalyzer · Murib.line | 12 | 13 | 39 |
+| 5 | maful-bih | office | MansubEngine | 2 | 12 | 36 |
+| 6 | naat | office | Murib.line | 7 | 9 | 27 |
+| 7 | fail | office | Murib.doerSlot334 | 2 | 8 | 24 |
+| 8 | naat | bab | Murib.line | 20 | 36 | 18 |
+| 9 | mudmar | office | Murib.line | 3 | 5 | 15 |
+| 10 | fail | bab | Murib.doerSlot334 | 52 | 27 | 13.5 |
+| 11 | maful-bih | bab | MansubEngine | 32 | 27 | 13.5 |
+| 12 | hal | bab | MansubEngine | 6 | 27 | 13.5 |
+| 13 | badal | office | Murib.line | 4 | 4 | 12 |
+| 14 | hal | office | MansubEngine | 3 | 4 | 12 |
+| 15 | khabar | bab | SentenceAnalyzer · Murib.line | 35 | 22 | 11 |
+| 16 | idafa | bab | IdafaEngine | 41 | 21 | 10.5 |
+| 17 | mamnu | bab | MamnuEngine | 1 | 20 | 10 |
+| 18 | atf | office | Murib.line | 0 | 3 | 9 |
+| 19 | idafa | office | IdafaEngine | 3 | 3 | 9 |
+| 20 | alam | office | — | 0 | 3 | 9 |
+| 21 | mubtada | bab | SentenceAnalyzer · Murib.line | 31 | 17 | 8.5 |
+| 22 | qasam | bab | Nahw342Engine | 4 | 16 | 8 |
+| 23 | atf | bab | Murib.line | 15 | 16 | 8 |
+| 24 | mawsul | bab | Murib.line | 6 | 15 | 7.5 |
+| 25 | badal | bab | Murib.line | 3 | 15 | 7.5 |
+| 26 | tawkid | bab | Murib.line | 10 | 14 | 7 |
+| 27 | zann | office | LazimEngine | 1 | 2 | 6 |
+| 28 | maful-fih | office | TaalluqEngine | 1 | 2 | 6 |
+| 29 | jarr | office | TaalluqEngine | 0 | 2 | 6 |
+| 30 | marifa | office | — | 0 | 2 | 6 |
+| 31 | maful-mutlaq | office | MansubEngine | 0 | 2 | 6 |
+| 32 | maful-fih | bab | TaalluqEngine | 8 | 11 | 5.5 |
+| 33 | jazm-shart | bab | ShartEngine | 6 | 10 | 5 |
+| 34 | maful-mutlaq | bab | MansubEngine | 1 | 10 | 5 |
+| 35 | mudmar | bab | Murib.line | 36 | 9 | 4.5 |
+| 36 | tamyiz | bab | MansubEngine | 9 | 9 | 4.5 |
+| 37 | inna | bab | NasikhGate | 1 | 8 | 4 |
+| 38 | tawkid | office | Murib.line | 1 | 1 | 3 |
+| 39 | irab | office | — | 1 | 1 | 3 |
+| 40 | khabar | office | SentenceAnalyzer · Murib.line | 5 | 1 | 3 |
+| 41 | inna | office | NasikhGate | 0 | 1 | 3 |
+| 42 | mawsul | office | Murib.line | 0 | 1 | 3 |
+| 43 | tabi | office | Murib.line | 0 | 1 | 3 |
+| 44 | asma-afal | bab | Murib.line | 0 | 6 | 3 |
+| 45 | istithna | bab | MansubEngine | 6 | 6 | 3 |
 | 46 | naib-fail | bab | Murib.doerSlot334 | 0 | 6 | 3 |
-| 47 | istifham | office | — | 0 | 1 | 3 |
+| 47 | istifham | office | — | 1 | 1 | 3 |
 | 48 | ishara | office | Murib.line | 0 | 1 | 3 |
 | 49 | law | office | — | 0 | 1 | 3 |
-| 50 | asma-afal | bab | Murib.line | 0 | 5 | 2.5 |
-| 51 | inna | bab | NasikhGate | 0 | 5 | 2.5 |
-| 52 | muqaraba | bab | NasikhGate | 0 | 4 | 2 |
-| 53 | tajjub | bab | Murib.line | 0 | 4 | 2 |
-| 54 | irab-fil | bab | CaseEngine | 3 | 4 | 2 |
-| 55 | madh | bab | Murib.line | 0 | 4 | 2 |
-| 56 | ishara | bab | Murib.line | 3 | 4 | 2 |
-| 57 | zann | bab | LazimEngine | 6 | 3 | 1.5 |
-| 58 | tafdil | bab | IsmEngine | 0 | 3 | 1.5 |
-| 59 | nida | bab | NidaEngine | 16 | 3 | 1.5 |
-| 60 | maful-lah | bab | MansubEngine | 1 | 3 | 1.5 |
-| 61 | la-jins | bab | SentenceAnalyzer | 6 | 2 | 1 |
-| 62 | ishtighal | bab | HadhfEngine | 0 | 2 | 1 |
+| 50 | jazm-shart | office | ShartEngine | 0 | 1 | 3 |
+| 51 | tamyiz | office | MansubEngine | 0 | 1 | 3 |
+| 52 | muqaraba | bab | NasikhGate | 0 | 5 | 2.5 |
+| 53 | madh | bab | Murib.line | 1 | 5 | 2.5 |
+| 54 | tafdil | bab | IsmEngine | 0 | 5 | 2.5 |
+| 55 | nida | bab | NidaEngine | 21 | 5 | 2.5 |
+| 56 | tajjub | bab | Murib.line | 0 | 4 | 2 |
+| 57 | zann | bab | LazimEngine | 7 | 4 | 2 |
+| 58 | ishara | bab | Murib.line | 4 | 4 | 2 |
+| 59 | maful-lah | bab | MansubEngine | 1 | 4 | 2 |
+| 60 | irab-fil | bab | CaseEngine | 5 | 3 | 1.5 |
+| 61 | la-jins | bab | SentenceAnalyzer | 7 | 2 | 1 |
+| 62 | ishtighal | bab | HadhfEngine | 2 | 2 | 1 |
 | 63 | ma-laysa | bab | MaEngine | 0 | 2 | 1 |
+| 64 | kana | bab | NasikhGate | 1 | 2 | 1 |
+| 65 | adad | bab | AdadEngine | 0 | 2 | 1 |
+| 66 | tabi | bab | Murib.line | 1 | 1 | 0.5 |
+| 67 | kalam | bab | — | 0 | 1 | 0.5 |
+| 68 | jumla | bab | JumlaMahallEngine | 1 | 1 | 0.5 |
+| 69 | istifham | bab | — | 0 | 1 | 0.5 |
+| 70 | nafy | bab | — | 0 | 1 | 0.5 |
+| 71 | ikhtisas | bab | HadhfEngine | 0 | 1 | 0.5 |
+| 72 | maful-maah | bab | MansubEngine | 0 | 1 | 0.5 |
 
-## 1. ilal · ilal — 42 fail
+## 1. ilal · ilal — 29 fail
 - radi_shafiya l. 176 (p. 1:21): «أَفْعِلاَءُ» → «أَفْعَاءُ» — engine: أَفْعِلَاءُ
 - radi_shafiya l. 182 (p. 1:22): «طَمْأنَ» → «طَأمَنَ» — engine: طَمْأنَ
-- radi_shafiya l. 1172 (p. 1:152): «كَيَّنونة» → «كالْكَيْنُونَةِ» — engine: كَيَّنُنة
+- radi_shafiya l. 1172 (p. 1:152): «كَيَّنونة» → «كالْكَيْنُونَةِ» — engine: كَيَّنونة
 - radi_shafiya l. 1172 (p. 1:152): «مَسَاوِئَة» → «كالْمَسائية» — engine: مَسَائِئَة
-- radi_shafiya l. 1312 (p. 1:167): «التَّفْعيل» → «التِّفْعال» — engine: التَّفْعِل
+- radi_shafiya l. 1312 (p. 1:167): «التَّفْعيل» → «التِّفْعال» — engine: التَّفْعيل
 - radi_shafiya l. 2659 (p. 2:37): «فِيِّيٌّ» → «فِيَوِيٌّ» — engine: فِيِّيٌّ
-- … 36 more in the ledgers
-
-## 2. tasghir · tasgir — 29 fail
-- radi_shafiya l. 1625 (p. 1:199): «أسطوانة» → «أُسَيْطِيَانة» — engine: silent: It has more than four letters and an augment among them: the least useful augment is dropped (al-Raḍī), and the letters alone do not say which — so no
-- radi_shafiya l. 1634 (p. 1:200): «عَبَوْثَرَان» → «عُبَيْثِرَان» — engine: silent: It has more than four letters and an augment among them: the least useful augment is dropped (al-Raḍī), and the letters alone do not say which — so no
-- radi_shafiya l. 1634 (p. 1:200): «قَرَعْبَلاَنة» → «قُرَيْعِبة» — engine: silent: It has more than four letters and an augment among them: the least useful augment is dropped (al-Raḍī), and the letters alone do not say which — so no
-- radi_shafiya l. 1652 (p. 1:202): «عَنكبوتُ» → «عُنَيْكبيت» — engine: عُنَيْكِب
-- radi_shafiya l. 1678 (p. 1:205): «جَحْمَرِش» → «جُحَيْرش» — engine: جُحَيْمِر
-- radi_shafiya l. 1760 (p. 1:214): «ماء» → «مويه» — engine: silent: It ends in a hamza after an alif (مَاء، سَمَاء، كِسَاء). Where that hamza was a weak letter the diminutive brings it back and the yāʾs pile up — a cas
 - … 23 more in the ledgers
 
-## 3. nasab · nisba — 16 fail
-- radi_shafiya l. 2793 (p. 2:56): «ماء» → «مائى» — engine: ماوِيّ
-- radi_shafiya l. 2840 (p. 2:62): «شقاوة» → «شَقَائيّ» — engine: شقاوِيّ
-- radi_shafiya l. 2906 (p. 2:73): «اثنان» → «اثْنِيّ» — engine: اثنانِيّ
+## 2. tasghir · tasgir — 15 fail
+- radi_shafiya l. 1625 (p. 1:199): «أسطوانة» → «أُسَيْطِيَانة» — engine: silent: It has more than four letters and an augment among them: the least useful augment is dropped (al-Raḍī), and the letters alone do not say which — so no
+- radi_shafiya l. 1678 (p. 1:205): «جَحْمَرِش» → «جُحَيْرش» — engine: جُحَيْمِر
+- radi_shafiya l. 1817 (p. 1:222): «منت» → «مُنَيَّة» — engine: مُنَيْت
+- radi_shafiya l. 2106 (p. 1:258): «رَسَائل» → «رُسَيئْل» — engine: silent: A plural of abundance is not made small as it stands — its singular is, and then its plural (al-Raḍī on the Shāfiya).
+- radi_shafiya l. 2256 (p. 1:276): «ليلة» → «لُيَيْلِيَة» — engine: لُيَيْلَة
+- radi_shafiya l. 2638 (p. 2:34): «حمير» → «حميئرى» — engine: حُمَيِّر
+- … 9 more in the ledgers
+
+## 3. nasab · nisba — 15 fail
+- radi_shafiya l. 2840 (p. 2:62): «شقاوة» → «شَقَائيّ» — engine: شَقَاوِيّ
 - radi_shafiya l. 2946 (p. 2:80): «نساء» → «نِسْوِي» — engine: نِسَائِيّ / نِسَاوِيّ
 - ibn_aqil l. 9520 (p. 4:157): «حى» → «حيوى» — engine: حَوِيّ
 - ibn_aqil l. 9532 (p. 4:159): «فعيلة» → «فعلى» — engine: فعيلِيّ
-- … 10 more in the ledgers
+- ibn_aqil l. 9532 (p. 4:159): «جهينة» → «جهنى» — engine: جهينِيّ
+- radi_shafiya l. 2548 (p. 2:22): «علية» → «عَلَوِي» — engine: عليِيّ
+- … 9 more in the ledgers
 
-## 4. mubtada · office — 11 fail
+## 4. mubtada · office — 13 fail
 - ibn_aqil l. 1869 (p. 1:198): «أَرَاغِبٌ أَنْتَ عَنْ آلِهَتِي يَا إِبْرَاهِيمُ» · «أَنْتَ» — engine: ضمير منفصل، مبني علي الفتح في محل رفع مبتدا.
-- ibn_aqil l. 2292 (p. 1:240): «الدار صاحبها» · «صاحبها» — engine: اسم، مرفوع وعلامه رفعه الضمه المقدره علي الالف للتعذر، خبر، والضمير مضاف اليه.
 - ibn_aqil l. 2918 (p. 1:302): «ما زيد قائم» · «قائم» — engine: اسم، حال.
 - ibn_aqil l. 4953 (p. 2:112): «خير نائل نيل على أن يكون مفعولا مقدما بل» · «يكون» — engine: فعل مضارع ناقص، واسمها ضمير مستتر جوازا تقديره «هو».
 - ibn_aqil l. 5842 (p. 2:199): «سرت يوما وجلست مكانا ويستعمل» · «ويستعمل» — engine: فعل مضارع، والفاعل ضمير مستتر جوازا تقديره «هو».
 - ibn_aqil l. 8894 (p. 4:61): «لك ذلك فجيء بالذي واجعله» · «واجعله» — engine: فعل امر، مبني علي السكون، وفيه ضمير هو المفعول به، والفاعل ضمير مستتر وجوبا تقديره «انت».
-- … 5 more in the ledgers
+- ibn_aqil l. 8895 (p. 4:61): «الذي ضربته زيد» · «الذي» — engine: اسم موصول، مبني علي السكون، وجمله «ضربته زيد» صله الموصول لا محل لها من الاعراب، والعائد الضمير في «ضربته».
+- … 7 more in the ledgers
 
-## 5. maful-bih · office — 10 fail
+## 5. maful-bih · office — 12 fail
 - radi_shafiya l. 749 (p. 1:96): «أحد الأمرين» · «أحد» — engine: اسم، مبتدا.
-- ibn_aqil l. 4408 (p. 2:59): «أتقول عمرا منطلقا» · «منطلقا» — engine: اسم، وعلامته مقدره، حال.
+- ibn_aqil l. 4408 (p. 2:59): «أتقول عمرا منطلقا» · «منطلقا» — engine: اسم، وعلامته مقدره، نعت.
 - ibn_aqil l. 4863 (p. 2:104): «فلم يدر إلا الله ما هيجت لنا فأول على» · «هيجت» — engine: فعل ماض، مبني علي الفتح، والتاء ضمير متصل مبني في محل رفع فاعل.
 - ibn_aqil l. 4873 (p. 2:105): «خاف ربه عمر ف ربه» · «ربه» — engine: اسم، فاعل، والضمير مضاف اليه.
 - shudhur l. 227 (p. 67): «إِذْ أرسلنَا إِلَيْهِم اثْنَيْنِ» · «اثْنَيْنِ» — engine: اسم.
 - shudhur l. 227 (p. 67): «قَالُوا رَبنَا أمتنَا اثْنَتَيْنِ» · «اثْنَتَيْنِ» — engine: اسم.
-- … 4 more in the ledgers
+- … 6 more in the ledgers
 
-## 6. fail · office — 7 fail
+## 6. naat · office — 9 fail
+- ibn_aqil l. 6241 (p. 2:242): «لله دره فارسا فإنه» · «فإنه» — engine: حرف لا محل له من الاعراب.
+- ibn_aqil l. 6248 (p. 2:244): «جاء زيد راكبا» · «راكبا» — engine: اسم، وعلامته مقدره، حال.
+- shudhur l. 2573 (p. 547): «وكل شَيْء فَعَلُوهُ فِي الزبر» · «فَعَلُوهُ» — engine: فعل ماض، مبني علي الضم لاتصاله بواو الجماعه، وفيه ضمير هو المفعول به، والواو ضمير متصل مبني في محل رفع فاعل.
+- jami l. 2840 (p. 1:394): «حصرت صدورهم» · «حصرت» — engine: فعل ماض، مبني علي الفتح، والتاء ضمير متصل مبني في محل رفع فاعل.
+- jami l. 3383 (p. 2:19): «مسجد الجامع» · «الجامع» — engine: اسم، مضاف اليه.
+- jami l. 3383 (p. 2:19): «جانب الغربي» · «الغربي» — engine: اسم، مضاف اليه.
+- … 3 more in the ledgers
+
+## 7. fail · office — 8 fail
 - radi_shafiya l. 123 (p. 1:14): «يقال في ضارب» · «ضارب» — engine: اسم، مجرور بحرف الجر.
 - radi_shafiya l. 251 (p. 1:32): «أصل قاض» · «قاض» — engine: اسم، نعت.
 - radi_shafiya l. 783 (p. 1:101): «يتوهم من أن المرفوع في باب» · «باب» — engine: اسم، مجرور بحرف الجر.
-- ibn_aqil l. 1787 (p. 1:190): «ليس قائم الزيدان» · «الزيدان» — engine: اسم، مضاف اليه.
 - ibn_aqil l. 4684 (p. 2:86): «وإن أحد من المشركين استجارك» · «أحد» — engine: اسم، اسم ان.
 - ibn_aqil l. 4944 (p. 2:111): «نيل خير نائل» · «نائل» — engine: اسم، نعت.
-- … 1 more in the ledgers
+- shudhur l. 921 (p. 219): «هِنْد قَامَت» · «هِنْد» — engine: اسم، لم يضبط اخره فلا يحكم عليه باعراب.
+- … 2 more in the ledgers
 
-## 7. badal · office — 6 fail
-- radi_shafiya l. 6656 (p. 3:200): «جَدَث وجَدَف والفاءُ» · «والفاءُ» — engine: اسم، مرفوع وعلامه رفعه الضمه الظاهره، معطوف.
-- ibn_aqil l. 4621 (p. 2:80): «تقدم وما بعده» · «بعده» — engine: اسم، وفيه ضمير هو المفعول به.
-- shudhur l. 2617 (p. 555): «بِالرجلِ صَاحبك» · «صَاحبك» — engine: اسم، منصوب وعلامه نصبه الفتحه الظاهره، والضمير مضاف اليه.
-- shudhur l. 2629 (p. 558): «مَرَرْت بِالرجلِ صَاحبك» · «صَاحبك» — engine: اسم، منصوب وعلامه نصبه الفتحه الظاهره، والضمير مضاف اليه.
-- izhar l. 152 (p. ١٤٦): «ضربت زيد رأسه» · «رأسه» — engine: اسم، والضمير مضاف اليه.
-- izhar l. 152 (p. ١٤٦): «سلب زيد ثوبه» · «ثوبه» — engine: اسم، والضمير مضاف اليه.
-
-## 8. naat · bab — 34 fail
+## 8. naat · bab — 36 fail
 - radi_shafiya l. 805 (p. 1:104): «بمعنى أفْعَلَ نحو تَخَاطأَ بمعنى أَخْطَأَ» — engine: بمعنى: اسم، مجرور وعلامه جره الكسره المقدره علي الالف للتعذر. | أفْعَلَ: فعل مضارع، منصوب وعلامه نصبه الفتحه الظاهره، والفاعل ضمير مس | نحو: اسم، ظرف 
 - radi_shafiya l. 819 (p. 1:106): «اسْتَعْظَمْتُهُ وتعظمته» — engine: اسْتَعْظَمْتُهُ: فعل ماض، مبني علي السكون لاتصاله بضمير رفع متحرك، وفيه ضمير  | وتعظمته: فعل مضارع، وفيه ضمير هو المفعول به، والفاعل ضمير مستتر جوازا
 - radi_shafiya l. 1970 (p. 1:239): «امرأة عدل» — engine: امرأة: اسم، مبتدا. | عدل: اسم، مضاف اليه.
-- radi_shafiya l. 2476 (p. 2:13): «مررت برجل تميمي» — engine: مررت: فعل ماض، مبني علي السكون لاتصاله بضمير رفع متحرك، والتاء ضمي | برجل: اسم، وهو مضاف، مجرور بحرف الجر. | تميمي: اسم، مضاف اليه.
 - radi_shafiya l. 3636 (p. 2:167): «اعتبر في أسْوَد وأرْقَم» — engine: اعتبر: فعل ماض مبني للمجهول، مبني علي الفتح، ونائب الفاعل ضمير مستت | في: حرف جر، لا محل له من الاعراب. | أسْوَد: اسم، منصوب وعلامه نصبه الفتحه الظاهر
 - radi_shafiya l. 5335 (p. 3:9): «هذا باب، ومال» — engine: هذا: اسم اشاره، مبني علي السكون، في محل رفع مبتدا، وخبره «باب»، و | باب: اسم، خبر. | ومال: اسم، معطوف.
-- … 28 more in the ledgers
+- radi_shafiya l. 6223 (p. 3:136): «وكذلك باب بِيض» — engine: وكذلك: اسم اشاره، مبني علي السكون، واللام للبعد، والكاف حرف خطاب، ف | باب: اسم، مبتدا، وهو مضاف. | بِيض: اسم، مجرور وعلامه جره الكسره الظاهره، مضاف ال
+- … 30 more in the ledgers
 
-## 9. idafa · office — 5 fail
-- radi_shafiya l. 1294 (p. 1:165): «التَّعْزِيَة على» · «التَّعْزِيَة» — engine: اسم، منصوب وعلامه نصبه الفتحه الظاهره، وخبره شبه الجمله «علي» متعلق بمحذوف.
-- ibn_aqil l. 1787 (p. 1:190): «غير قائم الزيدان» · «الزيدان» — engine: اسم، مضاف اليه.
-- shudhur l. 1417 (p. 321): «بل مِلَّة إِبْرَاهِيم حَنِيفا» · «حَنِيفا» — engine: اسم، وعلامته مقدره، خبر.
-- shudhur l. 1446 (p. 327): «وَلما جَاءَهُم كتاب من عِنْد الله مُصدق» · «كتاب» — engine: اسم، فاعل.
-- shudhur l. 2768 (p. 585): «قل اللَّهُمَّ فاطر السَّمَاوَات وَالْأَرْض» · «فاطر» — engine: اسم، فاعل، وهو مضاف.
+## 9. mudmar · office — 5 fail
+- ibn_aqil l. 3636 (p. 1:372): «ِإنَّ هَذَا لَهُوَ الْقَصَصُ الْحَقُّ» · «الْقَصَصُ» — engine: اسم، مرفوع وعلامه رفعه الضمه الظاهره، مبتدا.
+- ibn_aqil l. 3637 (p. 1:372): «زيد هو القائم فلو لم تأت ب هو لاحتمل» · «القائم» — engine: اسم، خبر.
+- jami l. 5478 (p. 2:287): «ما جاءت حاجتك» · «حاجتك» — engine: فعل ماض، مبني علي الفتح، وفيه ضمير هو المفعول به، والفاعل ضمير مستتر جوازا تقديره «هو».
+- qatr_sharh l. 507 (p. 118): «زيد أَبوهُ قَائِم» · «أَبوهُ» — engine: اسم، مرفوع وعلامه رفعه الواو لانه من الاسماء الخمسه، والظاهر انه فاعل، وخبره «قائم».
+- qatr_sharh l. 507 (p. 118): «زيد أَبوهُ قَائِم» · «قَائِم» — engine: اسم، مجرور وعلامه جره الكسره الظاهره.
 
-## 10. naat · office — 5 fail
-- ibn_aqil l. 6241 (p. 2:242): «لله دره فارسا فإنه» · «فإنه» — engine: حرف لا محل له من الاعراب.
-- ibn_aqil l. 6248 (p. 2:244): «جاء زيد راكبا» · «راكبا» — engine: اسم، وعلامته مقدره، حال.
-- shudhur l. 992 (p. 235): «السّمن منوان بدرهم» · «منوان» — engine: اسم، خبر، وهو مضاف.
-- shudhur l. 992 (p. 235): «السّمن منوان بدرهم» · «بدرهم» — engine: اسم، مضاف اليه.
-- shudhur l. 2573 (p. 547): «وكل شَيْء فَعَلُوهُ فِي الزبر» · «فَعَلُوهُ» — engine: فعل ماض، مبني علي الضم لاتصاله بواو الجماعه، وفيه ضمير هو المفعول به، والواو ضمير متصل مبني في محل رفع فاعل.
-
-## 11. maful-bih · bab — 23 fail
-- radi_shafiya l. 765 (p. 1:98): «والمعتدى إلى واحد مغاير للمفاعَل» — engine: والمعتدي: اسم، مبتدا، وخبره شبه الجمله «الي واحد» متعلق بمحذوف. | إلى: حرف جر، لا محل له من الاعراب. | واحد: اسم، وهو مضاف، مجرور بحرف الجر. | مغاير: 
-- radi_shafiya l. 1218 (p. 1:156): «قَتَلَ قَتْلاً» — engine: قَتَلَ: فعل ماض، مبني علي الفتح، والفاعل ضمير مستتر جوازا تقديره «هو | قَتْلاً: اسم، منصوب وعلامه نصبه الفتحه الظاهره، مفعول مطلق.
-- radi_shafiya l. 1243 (p. 1:159): «وفي الألوان والعيوب» — engine: وفي: حرف جر، لا محل له من الاعراب. | الألوان: اسم، مجرور بحرف الجر. | والعيوب: اسم، معطوف.
-- radi_shafiya l. 1258 (p. 1:161): «الوَلَد مَبْخَلة مَجْبَنة محزنة» — engine: الوَلَد: اسم، منصوب وعلامه نصبه الفتحه الظاهره، وخبره «مبخله». | مَبْخَلة: اسم، منصوب وعلامه نصبه الفتحه الظاهره، وهو مضاف. | مَجْبَنة: اسم، منصوب وعل
-- radi_shafiya l. 1466 (p. 1:181): «مضرب وموعد» — engine: مضرب: اسم، مبتدا. | وموعد: اسم، معطوف.
-- radi_shafiya l. 2290 (p. 1:280): «والمراد المتعجب منه» — engine: والمراد: اسم، مبتدا، وهو مضاف. | المتعجب: اسم، مضاف اليه. | منه: حرف لا محل له من الاعراب.
-- … 17 more in the ledgers
-
-## 12. fail · bab — 21 fail
+## 10. fail · bab — 27 fail
 - radi_shafiya l. 48 (p. 1:3): «كل في موضع» — engine: كل: اسم، مبتدا، وخبره شبه الجمله «في موضع» متعلق بمحذوف. | في: حرف جر، لا محل له من الاعراب. | موضع: اسم، مجرور بحرف الجر.
 - radi_shafiya l. 454 (p. 1:59): «صَمَحْمَح وَعَفَنْجَج وكروس وَعَمَلَّس وَعَثَوْثَل وَهَبَيَّخ وَعَقَنْقَل وَخَفَيْدَد وَخَفَيْفَد» — engine: صَمَحْمَح: اسم، منصوب وعلامه نصبه الفتحه الظاهره، وخبره «وعفنجج». | وَعَفَنْجَج: اسم، منصوب وعلامه نصبه الفتحه الظاهره. | وكروس: اسم. | وَعَمَلَّس: اس
 - radi_shafiya l. 689 (p. 1:88): «ولصيرورته ذا كذا» — engine: ولصيرورته: اسم، والضمير مضاف اليه، مجرور بحرف الجر. | ذا: اسم، مبتدا. | كذا: حرف لا محل له من الاعراب.
 - radi_shafiya l. 702 (p. 1:90): «أصْبَحَ وأمْسَى وأفْجَر وأشْهَرَ» — engine: أصْبَحَ: فعل ماض ناقص، مبني علي الفتح، واسمها «وافجر». | وأمْسَى: فعل، واسمها «وافجر»، والجمله في محل نصب خبر «اصبح». | وأفْجَر: اسم، منصوب وعلامه نصب
 - radi_shafiya l. 1139 (p. 1:148): «طويل وطوال» — engine: طويل: اسم، مبتدا. | وطوال: اسم، معطوف.
 - radi_shafiya l. 2975 (p. 2:85): «مُرضِع ومطفل والسماء منفطر به» — engine: مُرضِع: اسم، مجرور وعلامه جره الكسره الظاهره، وخبره «منفطر». | ومطفل: اسم، معطوف. | والسماء: اسم، معطوف، وهو مضاف. | منفطر: اسم، مضاف اليه. | به: حرف 
-- … 15 more in the ledgers
+- … 21 more in the ledgers
 
-## 13. hal · bab — 19 fail
+## 11. maful-bih · bab — 27 fail
+- radi_shafiya l. 765 (p. 1:98): «والمعتدى إلى واحد مغاير للمفاعَل» — engine: والمعتدي: اسم، مبتدا، وخبره شبه الجمله «الي واحد» متعلق بمحذوف. | إلى: حرف جر، لا محل له من الاعراب. | واحد: اسم، وهو مضاف، مجرور بحرف الجر. | مغاير: 
+- radi_shafiya l. 1218 (p. 1:156): «قَتَلَ قَتْلاً» — engine: قَتَلَ: فعل ماض، مبني علي الفتح، والفاعل ضمير مستتر جوازا تقديره «هو | قَتْلاً: اسم، منصوب وعلامه نصبه الفتحه الظاهره، مفعول مطلق.
+- radi_shafiya l. 1243 (p. 1:159): «وفي الألوان والعيوب» — engine: وفي: حرف جر، لا محل له من الاعراب. | الألوان: اسم، مجرور بحرف الجر. | والعيوب: اسم، معطوف.
+- radi_shafiya l. 1258 (p. 1:161): «الوَلَد مَبْخَلة مَجْبَنة محزنة» — engine: الوَلَد: اسم، منصوب وعلامه نصبه الفتحه الظاهره، وخبره «مبخله». | مَبْخَلة: اسم، منصوب وعلامه نصبه الفتحه الظاهره، وهو مضاف. | مَجْبَنة: اسم، منصوب وعل
+- radi_shafiya l. 1466 (p. 1:181): «مضرب وموعد» — engine: مضرب: اسم، مبتدا. | وموعد: اسم، معطوف.
+- radi_shafiya l. 2290 (p. 1:280): «والمراد المتعجب منه» — engine: والمراد: اسم، مبتدا، وهو مضاف. | المتعجب: اسم، مضاف اليه. | منه: حرف لا محل له من الاعراب.
+- … 21 more in the ledgers
+
+## 12. hal · bab — 27 fail
 - radi_shafiya l. 62 (p. 1:5): «اضْرِبِ الرجل» — engine: اضْرِبِ: فعل امر، مبني علي السكون، والفاعل ضمير مستتر وجوبا تقديره «ا | الرجل: اسم، والظاهر انه مفعول به.
 - radi_shafiya l. 1416 (p. 1:176): «والنجوم مُسَخَّرَاتٍ» — engine: والنجوم: اسم، مبتدا، وهو مضاف، وخبره «مسخرات». | مُسَخَّرَاتٍ: اسم، مضاف اليه.
 - radi_shafiya l. 3605 (p. 2:162): «الكَرَابيس والْقَرَاقِير فيقولون» — engine: الكَرَابيس: اسم، منصوب وعلامه نصبه الفتحه الظاهره. | والْقَرَاقِير: اسم، مجرور وعلامه جره الكسره الظاهره، معطوف. | فيقولون: فعل مضارع، والواو ضمير متص
 - radi_shafiya l. 3995 (p. 2:212): «مَادَّ وَسَادَّ أكثر من» — engine: مَادَّ: اسم، منصوب وعلامه نصبه الفتحه الظاهره، وخبره «اكثر». | وَسَادَّ: اسم، منصوب وعلامه نصبه الفتحه الظاهره، معطوف. | أكثر: اسم، خبر. | من: حرف جر،
 - ibn_aqil l. 1202 (p. 1:127): «جاء العمرو» — engine: جاء: فعل ماض، مبني علي الفتح، وفاعله «العمرو». | العمرو: اسم، والظاهر انه فاعل.
 - ibn_aqil l. 2572 (p. 1:268): «ما زال زيد ضاحكا وما زال عمرو أزرق العينين» — engine: ما: حرف لا محل له من الاعراب. | زال: فعل ماض ناقص، مبني علي الفتح، واسمها «زيد». | زيد: اسم، اسم ما زال. | ضاحكا: اسم، وعلامته مقدره، خبر ما زال. | وم
-- … 13 more in the ledgers
+- … 21 more in the ledgers
 
-## 14. mamnu · bab — 19 fail
-- radi_shafiya l. 1855 (p. 1:226): «عَطَاء وإدَاوَةٍ وَغَاوِيَةٍ وَمُعَاوِيَة» — engine: عَطَاء: اسم، منصوب وعلامه نصبه الفتحه الظاهره. | وإدَاوَةٍ: اسم، مجرور وعلامه جره الكسره الظاهره، مضاف اليه. | وَغَاوِيَةٍ: اسم، مجرور وعلامه جره الكس
+## 13. badal · office — 4 fail
+- radi_shafiya l. 6656 (p. 3:200): «جَدَث وجَدَف والفاءُ» · «والفاءُ» — engine: اسم، مرفوع وعلامه رفعه الضمه الظاهره، معطوف.
+- ibn_aqil l. 4621 (p. 2:80): «تقدم وما بعده» · «بعده» — engine: اسم، وفيه ضمير هو المفعول به.
+- izhar l. 152 (p. ١٤٦): «ضربت زيد رأسه» · «رأسه» — engine: اسم، والضمير مضاف اليه.
+- izhar l. 152 (p. ١٤٦): «سلب زيد ثوبه» · «ثوبه» — engine: اسم، والضمير مضاف اليه.
+
+## 14. hal · office — 4 fail
+- ibn_aqil l. 6272 (p. 2:246): «بعد مدا بدرهم» · «مدا» — engine: اسم، مضاف اليه.
+- qatr_sharh l. 1104 (p. 234): «فانفروا ثبات» · «ثبات» — engine: اسم، مفعول به.
+- qatr_sharh l. 1118 (p. 236): «خشعا أَبْصَارهم يخرجُون» · «خشعا» — engine: اسم، وعلامته مقدره، مبتدا، وهو مضاف.
+- qatr_sharh l. 1118 (p. 236): «فِي أَرْبَعَة أَيَّام سَوَاء للسائلين» · «سَوَاء» — engine: اسم، منصوب وعلامه نصبه الفتحه الظاهره، وهو مضاف.
+
+## 15. khabar · bab — 22 fail
+- ibn_aqil l. 1304 (p. 1:138): «عجبت من أن زيدا قائم» — engine: عجبت: فعل ماض، مبني علي الفتح، والتاء ضمير متصل مبني في محل رفع فا | من: حرف جر، لا محل له من الاعراب. | أن: حرف مصدري ونصب — او مخففه من الثقيله، لا 
+- ibn_aqil l. 1936 (p. 1:205): «زيد أخوك» — engine: زيد: اسم، مبتدا. | أخوك: اسم، مبتدا.
+- ibn_aqil l. 2647 (p. 1:275): «لا أصحبك قائما ما دام زيد فمسلم» — engine: لا: حرف نفي، لا محل له من الاعراب. | أصحبك: فعل مضارع، وفيه ضمير هو المفعول به، والفاعل ضمير مستتر وجوبا | قائما: اسم، وعلامته مقدره، حال. | ما: حرف ل
+- ibn_aqil l. 3025 (p. 1:313): «لا رجل أفضل منك» — engine: لا: «لا» النافيه للجنس، حرف نفي يعمل عمل «ان»، لا محل له من الاع | رجل: اسم، اسم لا النافيه للجنس. | أفضل: اسم، نعت. | منك: حرف لا محل له من الاعراب.
+- ibn_aqil l. 3222 (p. 1:332): «اخلولقت السماء أن تمطر» — engine: اخلولقت: فعل ماض، مبني علي الفتح، وفاعله «السماء». | السماء: اسم، والظاهر انه فاعل. | أن: حرف مصدري ونصب — او مخففه من الثقيله، لا محل له من الاعراب. 
+- ibn_aqil l. 3439 (p. 1:354): «علمت أن زيدا قائم» — engine: علمت: فعل ماض، مبني علي الفتح، والتاء ضمير متصل مبني في محل رفع فا | أن: حرف مصدري ونصب — او مخففه من الثقيله، لا محل له من الاعراب. | زيدا: اسم، مفعو
+- … 16 more in the ledgers
+
+## 16. idafa · bab — 21 fail
+- radi_shafiya l. 777 (p. 1:100): «أعجبني نشاركنا» — engine: أعجبني: فعل امر، مبني علي السكون، وفيه ضمير هو المفعول به، والفاعل ض | نشاركنا: فعل مضارع، وفيه ضمير هو المفعول به، و«نا» ضمير متصل مبني في 
+- radi_shafiya l. 2600 (p. 2:28): «قلنا في عَمِيرة وسَلِيمة» — engine: قلنا: فعل ماض، مبني علي السكون لاتصاله بضمير رفع متحرك، و«نا» ضمير | في: حرف جر، لا محل له من الاعراب. | عَمِيرة: اسم، مجرور وعلامه جره الكسره الظاهره
+- radi_shafiya l. 2919 (p. 2:75): «في الكنى» — engine: في: حرف جر، لا محل له من الاعراب. | الكنى: اسم، مجرور وعلامه جره الكسره المقدره علي الالف للتعذر.
+- ibn_aqil l. 499 (p. 1:53): «هذا أب ورأيت أبا ومررت بأب» — engine: هذا: اسم اشاره، مبني علي السكون، والهاء للتنبيه، والظاهر انه في م | أب: اسم، مبتدا. | ورأيت: فعل ماض، مبني علي السكون لاتصاله بضمير رفع متحرك، والتاء 
+- ibn_aqil l. 5719 (p. 2:187): «ضربت ابني تأديبا» — engine: ضربت: فعل ماض، مبني علي الفتح، والتاء ضمير متصل مبني في محل رفع فا | ابني: اسم، مفعول به. | تأديبا: اسم، وعلامته مقدره، مفعول مطلق.
+- ibn_aqil l. 7016 (p. 3:50): «تسفهت الرياح» — engine: تسفهت: فعل مضارع، وفاعله «الرياح». | الرياح: اسم، والظاهر انه فاعل.
+- … 15 more in the ledgers
+
+## 17. mamnu · bab — 20 fail
+- radi_shafiya l. 1855 (p. 1:226): «في عَطَاء وإدَاوَةٍ وَغَاوِيَةٍ وَمُعَاوِيَة» — engine: في: حرف جر، لا محل له من الاعراب. | عَطَاء: اسم، منصوب وعلامه نصبه الفتحه الظاهره. | وإدَاوَةٍ: اسم، مجرور وعلامه جره الكسره الظاهره، مضاف اليه. | وَغ
 - ibn_aqil l. 330 (p. 1:35): «أحمد ومساجد ومصابيح» — engine: أحمد: اسم، مبتدا، وخبره «ومصابيح». | ومساجد: اسم، معطوف. | ومصابيح: اسم، خبر.
 - ibn_aqil l. 723 (p. 1:77): «جاء أحمد» — engine: جاء: فعل ماض، مبني علي الفتح، وفاعله «احمد». | أحمد: اسم، فاعل.
 - ibn_aqil l. 1303 (p. 1:138): «عجبت من أن قام زيد ومضارعا» — engine: عجبت: فعل ماض، مبني علي الفتح، والتاء ضمير متصل مبني في محل رفع فا | من: حرف جر، لا محل له من الاعراب. | أن: حرف مصدري ونصب — او مخففه من الثقيله، لا 
 - ibn_aqil l. 8462 (p. 3:320): «مررت بغلام وغلام زيد والغلام» — engine: مررت: فعل ماض، مبني علي السكون لاتصاله بضمير رفع متحرك، والتاء ضمي | بغلام: اسم، مجرور بحرف الجر. | وغلام: اسم، معطوف. | زيد: اسم، مضاف اليه. | والغلا
 - ibn_aqil l. 8491 (p. 3:324): «لا تعتد بعروض الاسمية» — engine: لا: حرف نفي، لا محل له من الاعراب. | تعتد: فعل مضارع، والفاعل ضمير مستتر وجوبا تقديره «انت». | بعروض: اسم، وهو مضاف، مجرور بحرف الجر. | الاسمية: اسم، 
-- … 13 more in the ledgers
+- … 14 more in the ledgers
 
-## 15. atf · office — 3 fail
+## 18. atf · office — 3 fail
 - radi_shafiya l. 6308 (p. 3:150): «وفي قل وبع» · «وبع» — engine: اسم، مضاف اليه.
 - radi_shafiya l. 7014 (p. 3:250): «وعند الإلحاق» · «الإلحاق» — engine: اسم، مضاف اليه.
 - shudhur l. 2728 (p. 578): «أَمَاتَهُ فأقبره ثمَّ إِذا شَاءَ أنشره» · «أنشره» — engine: فعل مضارع، وفيه ضمير هو المفعول به، والفاعل ضمير مستتر وجوبا تقديره «انا».
 
-## 16. khabar · office — 3 fail
-- ibn_aqil l. 2416 (p. 1:253): «ضربي العبد مسيئا» · «ضربي» — engine: فعل ماض، مبني علي الفتح، وفيه ضمير هو المفعول به، وفاعله «العبد».
-- ibn_aqil l. 2416 (p. 1:253): «ضربي العبد مسيئا» · «مسيئا» — engine: اسم، وعلامته مقدره، مفعول به.
-- ibn_aqil l. 2443 (p. 1:256): «صبر جميل» · «جميل» — engine: اسم، فاعل.
+## 19. idafa · office — 3 fail
+- radi_shafiya l. 1294 (p. 1:165): «التَّعْزِيَة على» · «التَّعْزِيَة» — engine: اسم، منصوب وعلامه نصبه الفتحه الظاهره، وخبره شبه الجمله «علي» متعلق بمحذوف.
+- shudhur l. 1446 (p. 327): «وَلما جَاءَهُم كتاب من عِنْد الله مُصدق» · «كتاب» — engine: اسم، فاعل.
+- shudhur l. 2768 (p. 585): «قل اللَّهُمَّ فاطر السَّمَاوَات وَالْأَرْض» · «فاطر» — engine: اسم، فاعل، وهو مضاف.
 
-## 17. hal · office — 3 fail
-- ibn_aqil l. 6235 (p. 2:243): «فردا أذهب ف فردا» · «فردا» — engine: فعل ماض، مبني علي الفتح، مبتدا، والالف ضمير متصل مبني في محل رفع فاعل، والجمله الفعليه «اذهب ف فردا» في محل رفع خبره.
-- ibn_aqil l. 6272 (p. 2:246): «بعد مدا بدرهم» · «مدا» — engine: فعل ماض، مبني علي الفتح، والالف ضمير متصل مبني في محل رفع فاعل.
-- ibn_aqil l. 6476 (p. 2:268): «وَنَزَعْنَا مَا فِي صُدُورِهِمْ مِنْ غِلٍّ إِخْوَاناً» · «إِخْوَاناً» — engine: اسم، منصوب وعلامه نصبه الفتحه الظاهره، مفعول به.
-
-## 18. alam · office — 3 fail
+## 20. alam · office — 3 fail
 - ibn_aqil l. 1149 (p. 1:121): «زين العابدين أبو عبد الله ويوجد في بعض النسخ» · «النسخ» — engine: اسم، مضاف اليه.
 - ibn_aqil l. 8152 (p. 3:262): «يا غلام ابن عمرو، ويا زيد الظريف ابن عمرو» · «ابن» — engine: اسم، منادي مضاف، وهو مضاف.
 - shudhur l. 2587 (p. 549): «وَالسَّمَاء رَفعهَا» · «رَفعهَا» — engine: فعل ماض، مبني علي الفتح، وفيه ضمير هو المفعول به، والفاعل ضمير مستتر جوازا تقديره «هو»، وجمله «رفعها» تفسيريه لا محل لها من الاعراب (اشتغال).
 
-## 19. maful-fih · office — 3 fail
-- ibn_aqil l. 5765 (p. 2:191): «أمكث هنا أزمنا» · «هنا» — engine: اسم اشاره، مبني علي السكون.
-- ibn_aqil l. 5765 (p. 2:191): «أمكث هنا أزمنا» · «أزمنا» — engine: فعل مضارع، وفيه ضمير هو المفعول به، و«نا» ضمير متصل مبني في محل رفع فاعل.
-- shudhur l. 2545 (p. 541): «صلى الله عَلَيْهِ وَسلم تسبحون وتحمدون وتكبرون دبر كل» · «دبر» — engine: اسم، مفعول به.
-
-## 20. khabar · bab — 16 fail
-- ibn_aqil l. 1304 (p. 1:138): «عجبت من أن زيدا قائم» — engine: عجبت: فعل ماض، مبني علي الفتح، والتاء ضمير متصل مبني في محل رفع فا | من: حرف جر، لا محل له من الاعراب. | أن: حرف مصدري ونصب — او مخففه من الثقيله، لا 
-- ibn_aqil l. 2647 (p. 1:275): «لا أصحبك قائما ما دام زيد فمسلم» — engine: لا: حرف نفي، لا محل له من الاعراب. | أصحبك: فعل مضارع، وفيه ضمير هو المفعول به، والفاعل ضمير مستتر وجوبا | قائما: اسم، وعلامته مقدره، حال. | ما: حرف ل
-- ibn_aqil l. 3025 (p. 1:313): «لا رجل أفضل منك» — engine: لا: «لا» النافيه للجنس، حرف نفي يعمل عمل «ان»، لا محل له من الاع | رجل: اسم، اسم لا النافيه للجنس. | أفضل: اسم، نعت. | منك: حرف لا محل له من الاعراب.
-- ibn_aqil l. 3222 (p. 1:332): «اخلولقت السماء أن تمطر» — engine: اخلولقت: فعل ماض، مبني علي الفتح، وفاعله «السماء». | السماء: اسم، والظاهر انه فاعل. | أن: حرف مصدري ونصب — او مخففه من الثقيله، لا محل له من الاعراب. 
-- ibn_aqil l. 3439 (p. 1:354): «علمت أن زيدا قائم» — engine: علمت: فعل ماض، مبني علي الفتح، والتاء ضمير متصل مبني في محل رفع فا | أن: حرف مصدري ونصب — او مخففه من الثقيله، لا محل له من الاعراب. | زيدا: فعل امر، 
-- ibn_aqil l. 5520 (p. 2:168): «أظن ويظناني أخا زيدا وعمرا أخوين ف زيدا وعمرا» — engine: أظن: فعل مضارع، والفاعل ضمير مستتر وجوبا تقديره «انا». | ويظناني: فعل مضارع، وفيه ضمير هو المفعول به، والالف ضمير متصل مبني في | أخا: اسم، منصوب، مفعو
-- … 10 more in the ledgers
-
-## 21. mawsul · bab — 15 fail
-- radi_shafiya l. 4442 (p. 2:278): «يوم يدع الداع» — engine: يوم: اسم، ظرف — مفعول فيه. | يدع: فعل مضارع، مجزوم وعلامه جزمه حذف حرف العله، والفاعل ضمير مست | الداع: اسم، والظاهر انه فاعل.
-- radi_shafiya l. 4647 (p. 2:307): «وَأَيْقَنَ أنَّ الْخَيْلَ إنْ تَلْتَبِسْ بِهِ يَكُنْ لِفَسِيلِ النَّخْلِ» — engine: وَأَيْقَنَ: فعل ماض، مبني علي الفتح، والفاعل ضمير مستتر جوازا تقديره «هو | أنَّ: حرف لا محل له من الاعراب. | الْخَيْلَ: اسم، منصوب وعلامه نصبه الفتحه 
-- radi_shafiya l. 4702 (p. 2:317): «وَمُسْتَلْئِمٍ كِشَّفْتُ بِالرُّمْحِ ذَيْلَهُ أقَمْتُ بَعَضْبٍ ذِي شَقَاشِقَ مَيْلَهُ» — engine: وَمُسْتَلْئِمٍ: الواو واو «رب»، و«مستلئم» مجرور لفظا ب«رب» المحذوفه وعلامه ج | كِشَّفْتُ: اسم، مرفوع وعلامه رفعه الضمه الظاهره، خبر. | بِالرُّمْحِ: اس
-- ibn_aqil l. 1540 (p. 1:162): «يعجبني أيهم قائم ورأيت أيهم قائم ومررت بأيهم قائم» — engine: يعجبني: فعل مضارع، وفيه ضمير هو المفعول به، والنون ضمير متصل مبني في | أيهم: فعل مضارع، وفيه ضمير هو المفعول به، وفاعله «قائم». | قائم: اسم، فاعل. | و
-- ibn_aqil l. 1550 (p. 1:163): «وأعربت ما لم تضف إلى آخر البيت» — engine: وأعربت: فعل ماض، مبني علي الفتح، والتاء ضمير متصل مبني في محل رفع فا | ما: اسم، مبني لا يتغير اخره، والظاهر انه في محل نصب مفعول به. | لم: حرف نفي وجز
-- ibn_aqil l. 7594 (p. 3:157): «ما أحسن معطيك الدرهم ما أحسن الدرهم معطيك» — engine: ما: اسم، مبني لا يتغير اخره. | أحسن: اسم، مبتدا، وخبره «احسن». | معطيك: اسم، مضاف اليه، والضمير مضاف اليه. | الدرهم: اسم، نعت. | ما: حرف لا محل له من 
-- … 9 more in the ledgers
-
-## 22. idafa · bab — 15 fail
-- radi_shafiya l. 777 (p. 1:100): «أعجبني نشاركنا» — engine: أعجبني: فعل امر، مبني علي السكون لاتصاله بنون النسوه، وفيه ضمير هو ا | نشاركنا: فعل مضارع، وفيه ضمير هو المفعول به، و«نا» ضمير متصل مبني في 
-- radi_shafiya l. 2600 (p. 2:28): «قلنا في عَمِيرة وسَلِيمة» — engine: قلنا: فعل ماض، مبني علي السكون لاتصاله بضمير رفع متحرك، و«نا» ضمير | في: حرف جر، لا محل له من الاعراب. | عَمِيرة: اسم، مجرور وعلامه جره الكسره الظاهره
-- ibn_aqil l. 499 (p. 1:53): «هذا أب ورأيت أبا ومررت بأب» — engine: هذا: اسم اشاره، مبني علي السكون، والهاء للتنبيه، والظاهر انه في م | أب: اسم، مبتدا. | ورأيت: فعل ماض، مبني علي السكون لاتصاله بضمير رفع متحرك، والتاء 
-- ibn_aqil l. 5719 (p. 2:187): «ضربت ابني تأديبا» — engine: ضربت: فعل ماض، مبني علي الفتح، والتاء ضمير متصل مبني في محل رفع فا | ابني: اسم، مفعول به. | تأديبا: اسم، وعلامته مقدره، مفعول مطلق.
-- ibn_aqil l. 6699 (p. 2:289): «أنت أفضل الناس رجلا» — engine: أنت: ضمير منفصل، مبني علي السكون، في محل رفع مبتدا، وخبره «افضل». | أفضل: اسم، خبر. | الناس: اسم، والظاهر انه مفعول به. | رجلا: اسم، وعلامته مقدره، حا
-- ibn_aqil l. 7016 (p. 3:50): «تسفهت الرياح» — engine: تسفهت: فعل مضارع، وفاعله «الرياح». | الرياح: اسم، والظاهر انه فاعل.
-- … 9 more in the ledgers
-
-## 23. mubtada · bab — 15 fail
+## 21. mubtada · bab — 17 fail
 - radi_shafiya l. 5813 (p. 3:79): «طَوِيل وعَوِيل» — engine: طَوِيل: اسم، مجرور وعلامه جره الكسره الظاهره. | وعَوِيل: اسم، مجرور وعلامه جره الكسره الظاهره، معطوف.
 - ibn_aqil l. 1571 (p. 1:165): «تقدم من قولك يعجبني أيهم قائم ونحوه» — engine: تقدم: فعل مضارع، والفاعل ضمير مستتر جوازا تقديره «هي». | من: حرف جر، لا محل له من الاعراب. | قولك: اسم، والضمير مضاف اليه، مجرور بحرف الجر. | يعجبني: 
-- ibn_aqil l. 2291 (p. 1:240): «عندك رجل» — engine: عندك: اسم، ظرف — مفعول فيه، وهو مضاف. | رجل: اسم، مضاف اليه.
-- ibn_aqil l. 4428 (p. 2:61): «أتقول زيدا منطلقا» — engine: أتقول: فعل مضارع، والفاعل ضمير مستتر وجوبا تقديره «انا». | زيدا: فعل امر، مبني علي حذف النون، مفعول به، والالف ضمير متصل مبني | منطلقا: اسم، وعلامته م
+- ibn_aqil l. 4428 (p. 2:61): «أتقول زيدا منطلقا» — engine: أتقول: فعل مضارع، والفاعل ضمير مستتر وجوبا تقديره «انا». | زيدا: اسم، مفعول به. | منطلقا: اسم، وعلامته مقدره، حال.
 - ibn_aqil l. 8669 (p. 4:17): «لا تأكل السمك وتشرب اللبن» — engine: لا: حرف نفي، لا محل له من الاعراب. | تأكل: فعل مضارع، والفاعل ضمير مستتر وجوبا تقديره «انت». | السمك: اسم، والظاهر انه فاعل. | وتشرب: فعل مضارع، والفا
-- shudhur l. 430 (p. 112): «لَا رجل ظريف فِي الدَّار بِرَفْع ظريف» — engine: لَا: «لا» النافيه للجنس، حرف نفي يعمل عمل «ان»، لا محل له من الاع | رجل: اسم، اسم لا النافيه للجنس، وهو مضاف. | ظريف: اسم، مضاف اليه. | فِي: حرف جر، ل
-- … 9 more in the ledgers
+- shudhur l. 430 (p. 112): «لَا رجل ظريف فِي الدَّار بِرَفْع ظريف» — engine: لَا: «لا» النافيه للجنس، حرف نفي يعمل عمل «ان»، لا محل له من الاع | رجل: اسم، اسم لا النافيه للجنس. | ظريف: اسم، نعت ل«رجل»، او مضاف اليه ان اريدت به 
+- shudhur l. 1123 (p. 265): «إِنَّا أَنزَلْنَاهُ فِي لَيْلَة الْقدر» — engine: إِنَّا: «ان» حرف توكيد ونصب، و«نا» ضمير متصل مبني في محل نصب اسمها،  | أَنزَلْنَاهُ: فعل ماض، مبني علي السكون لاتصاله بضمير رفع متحرك، وفيه ضمير  | فِ
+- … 11 more in the ledgers
 
-## 24. qasam · bab — 14 fail
+## 22. qasam · bab — 16 fail
 - radi_shafiya l. 260 (p. 1:33): «آل وَوَأل ورأى» — engine: آل: اسم، مبتدا، والجمله الفعليه «ووال وراي» في محل رفع خبره. | وَوَأل: فعل مضارع، منصوب وعلامه نصبه الفتحه الظاهره، والفاعل ضمير مس | ورأي: اسم، مفعول
 - radi_shafiya l. 5496 (p. 3:32): «الْهُدَى ائْتِنَا» — engine: الْهُدَى: اسم، مرفوع وعلامه رفعه الضمه المقدره علي الالف للتعذر، مبتدا | ائْتِنَا: فعل امر، مبني علي حذف حرف العله، وفيه ضمير هو المفعول به، و«
 - radi_shafiya l. 5716 (p. 3:66): «من شاءَ ائْتُمِنَ» — engine: من: حرف جر، لا محل له من الاعراب. | شاءَ: اسم، مجرور وعلامه جره الكسره الظاهره، وهو مضاف. | ائْتُمِنَ: فعل ماض مبني للمجهول، مبني علي الفتح، مضاف اليه
 - radi_shafiya l. 6137 (p. 3:124): «وباب اعوار واسواد للبس» — engine: وباب: اسم، مبتدا، وهو مضاف. | اعوار: اسم، مضاف اليه. | واسواد: فعل ماض، مبني علي الفتح، والفاعل ضمير مستتر جوازا تقديره «هو | للبس: اسم، مجرور بحرف ال
 - ibn_aqil l. 3430 (p. 1:353): «وَآتَيْنَاهُ مِنَ الْكُنُوزِ مَا إِنَّ مَفَاتِحَهُ لَتَنُوءُ» — engine: وَآتَيْنَاهُ: فعل ماض، مبني علي السكون لاتصاله بضمير رفع متحرك، وفيه ضمير  | مِنَ: حرف جر، لا محل له من الاعراب. | الْكُنُوزِ: اسم، مجرور وعلامه جره ا
-- ibn_aqil l. 3482 (p. 1:358): «حلفت أن زيدا قائم» — engine: حلفت: فعل ماض، مبني علي الفتح، والتاء ضمير متصل مبني في محل رفع فا | أن: حرف مصدري ونصب — او مخففه من الثقيله، لا محل له من الاعراب. | زيدا: فعل امر، 
-- … 8 more in the ledgers
+- ibn_aqil l. 3482 (p. 1:358): «حلفت أن زيدا قائم» — engine: حلفت: فعل ماض، مبني علي الفتح، والتاء ضمير متصل مبني في محل رفع فا | أن: حرف مصدري ونصب — او مخففه من الثقيله، لا محل له من الاعراب. | زيدا: اسم، مفعو
+- … 10 more in the ledgers
 
-## 25. maful-fih · bab — 13 fail
-- ibn_aqil l. 2012 (p. 1:213): «مررت برجل عندك» — engine: مررت: فعل ماض، مبني علي السكون لاتصاله بضمير رفع متحرك، والتاء ضمي | برجل: اسم، وهو مضاف، مجرور بحرف الجر. | عندك: اسم، مضاف اليه.
-- ibn_aqil l. 2042 (p. 1:216): «قائم رجل» — engine: قائم: اسم، مبتدا، وهو مضاف، وخبره «رجل». | رجل: اسم، مضاف اليه.
-- ibn_aqil l. 8372 (p. 3:303): «عليك زيدا» — engine: عليك: حرف جر، لا محل له من الاعراب، والضمير المتصل به مبني في محل  | زيدا: اسم، وعلامته مقدره، مبتدا.
-- shudhur l. 379 (p. 101): «قد وَقع التَّرْكِيب الْمَذْكُور» — engine: قد: حرف تحقيق او تقليل، لا محل له من الاعراب. | وَقع: اسم، منصوب وعلامه نصبه الفتحه الظاهره، وهو مضاف. | التَّرْكِيب: اسم، مجرور وعلامه جره الكسره الظ
-- shudhur l. 880 (p. 209): «صيم رَمَضَان» — engine: صيم: اسم، مبتدا، وهو مضاف. | رَمَضَان: اسم، مضاف اليه.
-- shudhur l. 1319 (p. 301): «سِيرُوا فِيهَا ليَالِي وأياما» — engine: سِيرُوا: فعل امر، مبني علي حذف النون، والواو ضمير متصل مبني في محل رف | فِيهَا: حرف جر، لا محل له من الاعراب، والضمير المتصل به مبني في محل  | ليَالِي
-- … 7 more in the ledgers
-
-## 26. atf · bab — 12 fail
+## 23. atf · bab — 16 fail
 - radi_shafiya l. 7246 (p. 3:289): «وشاذاً على الشاذ في اصَّبَرَ واضَّرَبَ» — engine: وشاذاً: اسم، منصوب وعلامه نصبه الفتحه الظاهره، وخبره شبه الجمله «علي | على: حرف جر، لا محل له من الاعراب. | الشاذ: اسم، مجرور بحرف الجر. | في: حرف جر،
 - ibn_aqil l. 3927 (p. 2:14): «لا غلام رجل» — engine: لا: «لا» النافيه للجنس، حرف نفي يعمل عمل «ان»، لا محل له من الاع | غلام: اسم، اسم لا النافيه للجنس، وهو مضاف. | رجل: اسم، مضاف اليه.
 - ibn_aqil l. 3937 (p. 2:15): «لا رجل» — engine: لا: «لا» النافيه للجنس، حرف نفي يعمل عمل «ان»، لا محل له من الاع | رجل: اسم، اسم لا النافيه للجنس.
 - ibn_aqil l. 8020 (p. 3:237): «أضرب أنت وزيد» — engine: أضرب: فعل مضارع، والفاعل ضمير مستتر وجوبا تقديره «انا». | أنت: ضمير منفصل، مبني علي السكون في محل رفع. | وزيد: اسم، مفعول به.
 - ibn_aqil l. 8044 (p. 3:242): «راكب الناقة طليحان» — engine: راكب: اسم، مبتدا، وهو مضاف، وخبره «طليحان». | الناقة: اسم، مضاف اليه. | طليحان: اسم، خبر.
 - ibn_aqil l. 8244 (p. 3:281): «يا لزيد ويا لعمرو لبكر» — engine: يا: حرف نداء، لا محل له من الاعراب. | لزيد: اسم، مبني لا يتغير اخره، منادي. | ويا: حرف نداء، لا محل له من الاعراب. | لعمرو: اسم، منادي. | لبكر: اسم، م
-- … 6 more in the ledgers
+- … 10 more in the ledgers
 
-## 27. mudmar · office — 2 fail
-- ibn_aqil l. 3636 (p. 1:372): «ِإنَّ هَذَا لَهُوَ الْقَصَصُ الْحَقُّ» · «الْقَصَصُ» — engine: اسم، مرفوع وعلامه رفعه الضمه الظاهره، مبتدا.
-- ibn_aqil l. 3637 (p. 1:372): «زيد هو القائم فلو لم تأت ب هو لاحتمل» · «القائم» — engine: اسم، خبر.
+## 24. mawsul · bab — 15 fail
+- radi_shafiya l. 4442 (p. 2:278): «يوم يدع الداع» — engine: يوم: اسم، ظرف — مفعول فيه. | يدع: فعل مضارع، مجزوم وعلامه جزمه حذف حرف العله، والفاعل ضمير مست | الداع: اسم، والظاهر انه فاعل.
+- radi_shafiya l. 4647 (p. 2:307): «وَأَيْقَنَ أنَّ الْخَيْلَ إنْ تَلْتَبِسْ بِهِ يَكُنْ لِفَسِيلِ النَّخْلِ» — engine: وَأَيْقَنَ: فعل ماض، مبني علي الفتح، والفاعل ضمير مستتر جوازا تقديره «هو | أنَّ: حرف لا محل له من الاعراب. | الْخَيْلَ: اسم، منصوب وعلامه نصبه الفتحه 
+- radi_shafiya l. 4702 (p. 2:317): «وَمُسْتَلْئِمٍ كِشَّفْتُ بِالرُّمْحِ ذَيْلَهُ أقَمْتُ بَعَضْبٍ ذِي شَقَاشِقَ مَيْلَهُ» — engine: وَمُسْتَلْئِمٍ: الواو واو «رب»، و«مستلئم» مجرور لفظا ب«رب» المحذوفه وعلامه ج | كِشَّفْتُ: اسم، مرفوع وعلامه رفعه الضمه الظاهره، خبر. | بِالرُّمْحِ: اس
+- ibn_aqil l. 1540 (p. 1:162): «يعجبني أيهم قائم ورأيت أيهم قائم ومررت بأيهم قائم» — engine: يعجبني: فعل مضارع، وفيه ضمير هو المفعول به، والنون ضمير متصل مبني في | أيهم: فعل مضارع، وفيه ضمير هو المفعول به، وفاعله «قائم». | قائم: اسم، فاعل. | و
+- ibn_aqil l. 1550 (p. 1:163): «وأعربت ما لم تضف إلى آخر البيت» — engine: وأعربت: فعل ماض، مبني علي الفتح، والتاء ضمير متصل مبني في محل رفع فا | ما: اسم، مبني لا يتغير اخره، والظاهر انه في محل نصب مفعول به. | لم: حرف نفي وجز
+- ibn_aqil l. 7594 (p. 3:157): «في ما أحسن معطيك الدرهم ما أحسن الدرهم معطيك» — engine: في: حرف جر، لا محل له من الاعراب. | ما: حرف لا محل له من الاعراب. | أحسن: اسم، مبتدا، وخبره «احسن». | معطيك: اسم، مضاف اليه، والضمير مضاف اليه. | الدر
+- … 9 more in the ledgers
 
-## 28. zann · office — 2 fail
-- ibn_aqil l. 4430 (p. 2:61): «قل ذا مشفقا» · «ذا» — engine: اسم، فاعل، وهو مضاف.
-- ibn_aqil l. 4430 (p. 2:61): «قل ذا مشفقا» · «مشفقا» — engine: اسم، وعلامته مقدره، مضاف اليه.
+## 25. badal · bab — 15 fail
+- radi_shafiya l. 6637 (p. 3:197): «وبقلة استعماله» — engine: وبقلة: اسم، وهو مضاف، مجرور بحرف الجر. | استعماله: اسم، مضاف اليه، والضمير مضاف اليه.
+- ibn_aqil l. 8067 (p. 3:247): «جاء زيد بل عمرو» — engine: جاء: فعل ماض، مبني علي الفتح، وفاعله «زيد». | زيد: اسم، فاعل. | بل: حرف عطف واضراب، لا محل له من الاعراب. | عمرو: اسم، معطوف علي «زيد» ب«بل» (عطف نسق)
+- ibn_aqil l. 8078 (p. 3:249): «أعجبني زيد علمه واعرفه حقه» — engine: أعجبني: فعل ماض، مبني علي الفتح، وفيه ضمير هو المفعول به، وفاعله «زي | زيد: اسم، فاعل. | علمه: فعل ماض، مبني علي الفتح، وفيه ضمير هو المفعول به، وفاعل
+- ibn_aqil l. 8080 (p. 3:249): «يقصد هو» — engine: يقصد: فعل مضارع، والفاعل ضمير مستتر جوازا تقديره «هو». | هو: ضمير منفصل، مبني علي السكون، والظاهر انه في محل رفع مبتدا.
+- ibn_aqil l. 8081 (p. 3:249): «رأيت رجلا حمارا أردت أنك تخبر أولا أنك رأيت» — engine: رأيت: فعل ماض، مبني علي السكون لاتصاله بضمير رفع متحرك، والتاء ضمي | رجلا: اسم، وعلامته مقدره، مفعول به. | حمارا: اسم، منصوب، والالف عوض من التنوين في
+- ibn_aqil l. 8098 (p. 3:252): «تقدم تمثيله» — engine: تقدم: فعل مضارع، وفاعله «تمثيله». | تمثيله: اسم، فاعل، والضمير مضاف اليه.
+- … 9 more in the ledgers
 
-## 29. tamyiz · office — 2 fail
-- shudhur l. 1466 (p. 331): «كم عبدا ملكت» · «كم» — engine: اسم استفهام، مبني لا يتغير اخره.
-- shudhur l. 1466 (p. 331): «كم عبدا ملكت» · «عبدا» — engine: فعل ماض، مبني علي الفتح، مبتدا، والالف ضمير متصل مبني في محل رفع فاعل.
-
-## 30. jarr · office — 2 fail
-- shudhur l. 400 (p. 106): «وَمنا دون ذَلِك» · «دون» — engine: اسم، ظرف — مفعول فيه، وهو مضاف.
-- izhar l. 15 (p. ٩٠): «ضربت زيدا للتأديب وكيمه عصيت» · «عصيت» — engine: فعل ماض، مبني علي السكون لاتصاله بضمير رفع متحرك، والتاء ضمير متصل مبني في محل رفع فاعل.
-
-## 31. marifa · office — 2 fail
-- izhar l. 43 (p. ١١١): «ربه رجلا ويا له رجلا ونعم رجلا» · «رجلا» — engine: اسم، وعلامته مقدره، خبر.
-- izhar l. 43 (p. ١١١): «ثلثة رجال إلا في ثلثمائة إلى تسعمائة» · «تسعمائة» — engine: اسم، مجرور بحرف الجر.
-
-## 32. tawkid · bab — 11 fail
+## 26. tawkid · bab — 14 fail
 - radi_shafiya l. 653 (p. 1:83): «ما يقال» — engine: ما: حرف لا محل له من الاعراب. | يقال: فعل مضارع مبني للمجهول، ونائب الفاعل ضمير مستتر جوازا تقديره
 - radi_shafiya l. 6898 (p. 3:232): «ضورع بالصاد الزاي» — engine: ضورع: اسم، مبتدا. | بالصاد: اسم، مجرور بحرف الجر. | الزاي: اسم، نعت.
 - ibn_aqil l. 907 (p. 1:96): «اضربي واضربا واضربوا واضربن» — engine: اضربي: فعل امر، مبني علي حذف النون. | واضربا: فعل امر، مبني علي حذف النون، والالف ضمير متصل مبني في محل رف | واضربوا: فعل امر، مبني علي حذف النون، وال
-- ibn_aqil l. 5596 (p. 2:175): «أن اضرب زيدا» — engine: أن: حرف مصدري ونصب — او مخففه من الثقيله، لا محل له من الاعراب. | اضرب: فعل امر، مبني علي السكون، والفاعل ضمير مستتر وجوبا تقديره «ا | زيدا: فعل امر، 
+- ibn_aqil l. 5596 (p. 2:175): «أن اضرب زيدا» — engine: أن: حرف مصدري ونصب — او مخففه من الثقيله، لا محل له من الاعراب. | اضرب: فعل امر، مبني علي السكون، والفاعل ضمير مستتر وجوبا تقديره «ا | زيدا: اسم، مفعو
 - ibn_aqil l. 5672 (p. 2:182): «أنت ابني حقا» — engine: أنت: ضمير منفصل، مبني علي السكون، في محل رفع مبتدا، وخبره «ابني». | ابني: اسم، خبر. | حقا: اسم، وعلامته مقدره، مفعول مطلق.
-- ibn_aqil l. 7857 (p. 3:207): «جاء الزيدان أنفسهما» — engine: جاء: فعل ماض، مبني علي الفتح، وفاعله «الزيدان». | الزيدان: اسم، والظاهر انه فاعل. | أنفسهما: اسم، وعلامته مقدره، والضمير مضاف اليه.
+- ibn_aqil l. 7901 (p. 3:215): «مررت بك بك ورغبت» — engine: مررت: فعل ماض، مبني علي السكون لاتصاله بضمير رفع متحرك، والتاء ضمي | بك: حرف جر، لا محل له من الاعراب، والضمير المتصل به مبني في محل  | بك: حرف جر، لا
+- … 8 more in the ledgers
+
+## 27. zann · office — 2 fail
+- ibn_aqil l. 4430 (p. 2:61): «قل ذا مشفقا» · «ذا» — engine: اسم، فاعل.
+- ibn_aqil l. 4430 (p. 2:61): «قل ذا مشفقا» · «مشفقا» — engine: اسم، منصوب، والالف عوض من التنوين في الوقف.
+
+## 28. maful-fih · office — 2 fail
+- ibn_aqil l. 5765 (p. 2:191): «أمكث هنا أزمنا» · «أزمنا» — engine: فعل مضارع، وفيه ضمير هو المفعول به، و«نا» ضمير متصل مبني في محل رفع فاعل.
+- shudhur l. 2545 (p. 541): «صلى الله عَلَيْهِ وَسلم تسبحون وتحمدون وتكبرون دبر كل» · «دبر» — engine: اسم، مفعول به.
+
+## 29. jarr · office — 2 fail
+- shudhur l. 400 (p. 106): «وَمنا دون ذَلِك» · «دون» — engine: اسم، ظرف — مفعول فيه، وهو مضاف.
+- izhar l. 15 (p. ٩٠): «ضربت زيدا للتأديب وكيمه عصيت» · «عصيت» — engine: فعل ماض، مبني علي السكون لاتصاله بضمير رفع متحرك، والتاء ضمير متصل مبني في محل رفع فاعل.
+
+## 30. marifa · office — 2 fail
+- izhar l. 43 (p. ١١١): «ربه رجلا ويا له رجلا ونعم رجلا» · «رجلا» — engine: اسم، وعلامته مقدره، خبر.
+- izhar l. 43 (p. ١١١): «ثلثة رجال إلا في ثلثمائة إلى تسعمائة» · «تسعمائة» — engine: اسم، مجرور بحرف الجر.
+
+## 31. maful-mutlaq · office — 2 fail
+- qatr_sharh l. 1052 (p. 226): «فَاجْلِدُوهُمْ ثَمَانِينَ جلدَة» · «ثَمَانِينَ» — engine: اسم، منصوب وعلامه نصبه الياء لانه جمع مذكر سالم.
+- qatr_sharh l. 1052 (p. 226): «فَاجْلِدُوهُمْ ثَمَانِينَ جلدَة» · «جلدَة» — engine: اسم، منصوب وعلامه نصبه الفتحه الظاهره، مضاف اليه.
+
+## 32. maful-fih · bab — 11 fail
+- ibn_aqil l. 2012 (p. 1:213): «مررت برجل عندك» — engine: مررت: فعل ماض، مبني علي السكون لاتصاله بضمير رفع متحرك، والتاء ضمي | برجل: اسم، وهو مضاف، مجرور بحرف الجر. | عندك: اسم، مضاف اليه.
+- ibn_aqil l. 2042 (p. 1:216): «قائم رجل» — engine: قائم: اسم، مبتدا، وهو مضاف، وخبره «رجل». | رجل: اسم، مضاف اليه.
+- ibn_aqil l. 8372 (p. 3:303): «عليك زيدا» — engine: عليك: حرف جر، لا محل له من الاعراب، والضمير المتصل به مبني في محل  | زيدا: اسم، مفعول به.
+- shudhur l. 379 (p. 101): «قد وَقع التَّرْكِيب الْمَذْكُور» — engine: قد: حرف تحقيق او تقليل، لا محل له من الاعراب. | وَقع: اسم، منصوب وعلامه نصبه الفتحه الظاهره، وهو مضاف. | التَّرْكِيب: اسم، مجرور وعلامه جره الكسره الظ
+- shudhur l. 880 (p. 209): «صيم رَمَضَان» — engine: صيم: اسم، مبتدا، وهو مضاف. | رَمَضَان: اسم، مضاف اليه.
+- shudhur l. 1319 (p. 301): «سِيرُوا فِيهَا ليَالِي وأياما» — engine: سِيرُوا: فعل امر، مبني علي حذف النون، والواو ضمير متصل مبني في محل رف | فِيهَا: حرف جر، لا محل له من الاعراب، والضمير المتصل به مبني في محل  | ليَالِي
 - … 5 more in the ledgers
 
-## 33. badal · bab — 11 fail
-- radi_shafiya l. 6637 (p. 3:197): «وبقلة استعماله» — engine: وبقلة: اسم، وهو مضاف، مجرور بحرف الجر. | استعماله: اسم، مضاف اليه، والضمير مضاف اليه.
-- ibn_aqil l. 8067 (p. 3:247): «جاء زيد بل عمرو» — engine: جاء: فعل ماض، مبني علي الفتح، وفاعله «زيد». | زيد: اسم، فاعل. | بل: حرف عطف واضراب، لا محل له من الاعراب. | عمرو: اسم، معطوف علي «زيد» ب«بل» (عطف نسق)
-- ibn_aqil l. 8078 (p. 3:249): «أعجبني زيد علمه واعرفه حقه» — engine: أعجبني: فعل امر، مبني علي السكون لاتصاله بنون النسوه، وفيه ضمير هو ا | زيد: اسم. | علمه: فعل ماض، مبني علي الفتح، وفيه ضمير هو المفعول به، وفاعله «حق 
-- ibn_aqil l. 8080 (p. 3:249): «يقصد هو» — engine: يقصد: فعل مضارع، والفاعل ضمير مستتر جوازا تقديره «هو». | هو: ضمير منفصل، مبني علي السكون، والظاهر انه في محل رفع مبتدا.
-- ibn_aqil l. 8081 (p. 3:249): «رأيت رجلا حمارا أردت أنك تخبر أولا أنك رأيت» — engine: رأيت: فعل ماض، مبني علي السكون لاتصاله بضمير رفع متحرك، والتاء ضمي | رجلا: اسم، وعلامته مقدره، مفعول به، وهو مضاف. | حمارا: اسم، وعلامته مقدره، مضاف ا
-- ibn_aqil l. 8098 (p. 3:252): «تقدم تمثيله» — engine: تقدم: فعل مضارع، وفاعله «تمثيله». | تمثيله: اسم، فاعل، والضمير مضاف اليه.
-- … 5 more in the ledgers
-
-## 34. tamyiz · bab — 10 fail
-- ibn_aqil l. 6686 (p. 2:288): «عندي شبر أرض وقفيز بر ومنوا عسل وتمر» — engine: عندي: ظرف مكان منصوب وعلامه نصبه الفتحه المقدره علي ما قبل الياء،  | شبر: اسم، مضاف اليه. | أرض: اسم، مضاف اليه. | وقفيز: اسم، معطوف. | بر: اسم. | ومن
-- ibn_aqil l. 6707 (p. 2:290): «ما أحسن زيدا رجلا وأكرم بأبي بكر أبا ولله» — engine: ما: اسم، مبني لا يتغير اخره. | أحسن: اسم، مبتدا، وخبره «رجلا». | زيدا: اسم، وعلامته مقدره، مضاف اليه. | رجلا: اسم، وعلامته مقدره، خبر. | وأكرم: فعل ما
-- ibn_aqil l. 6726 (p. 2:292): «عندي شبر من أرض وقفيز من بر ومنوان من» — engine: عندي: ظرف مكان منصوب وعلامه نصبه الفتحه المقدره علي ما قبل الياء،  | شبر: اسم، مبتدا، وهو مضاف، وخبره «ومنوان». | من: اسم، مبني لا يتغير اخره، في محل 
-- ibn_aqil l. 9030 (p. 4:82): «كم صمت» — engine: كم: اسم استفهام، مبني لا يتغير اخره. | صمت: فعل ماض، مبني علي السكون لاتصاله بضمير رفع متحرك، والتاء ضمي
-- shudhur l. 1948 (p. 424): «لَا أَبَا لزيد» — engine: لَا: «لا» النافيه للجنس، حرف نفي يعمل عمل «ان»، لا محل له من الاع | أَبَا: اسم، منصوب وعلامه نصبه الالف نيابه عن الفتحه لانه من الاسماء | لزيد: اسم، م
-- kafiya_digest_tr l. 138: «عشرون درهما» — engine: عشرون: اسم، مبتدا، وهو مضاف. | درهما: اسم، وعلامته مقدره، والضمير مضاف اليه.
-- … 4 more in the ledgers
-
-## 35. jazm-shart · bab — 9 fail
+## 33. jazm-shart · bab — 10 fail
 - ibn_aqil l. 8750 (p. 4:32): «إن جاء زيد أكرمته» — engine: إن: حرف لا محل له من الاعراب. | جاء: فعل ماض، مبني علي الفتح، وفاعله «زيد». | زيد: اسم، فاعل. | أكرمته: فعل ماض، مبني علي الفتح، وفيه ضمير هو المفعول 
 - ibn_aqil l. 8766 (p. 4:35): «إن قام زيد يقم عمرو ويقوم عمرو» — engine: إن: حرف لا محل له من الاعراب. | قام: فعل ماض، مبني علي الفتح، وفاعله «زيد». | زيد: اسم، فاعل. | يقم: فعل مضارع، وفاعله «عمرو». | عمرو: اسم، فاعل. | وي
-- ibn_aqil l. 8806 (p. 4:43): «والله لأضربن زيدا» — engine: والله: الواو حرف جر وقسم، ولفظ الجلاله مقسم به مجرور وعلامه جره الك | لأضربن: فعل امر، مبني علي السكون لاتصاله بنون النسوه، والنون ضمير مت | زيدا: فعل
+- ibn_aqil l. 8806 (p. 4:43): «والله لأضربن زيدا» — engine: والله: الواو حرف جر وقسم، ولفظ الجلاله مقسم به مجرور وعلامه جره الك | لأضربن: فعل امر، مبني علي السكون لاتصاله بنون النسوه، والنون ضمير مت | زيدا: اسم
 - shudhur l. 274 (p. 79): «الْجَزْم وَالنّصب» — engine: الْجَزْم: اسم، لم يضبط اخره فلا يحكم عليه باعراب. | وَالنّصب: اسم، منصوب وعلامه نصبه الفتحه الظاهره، معطوف.
 - shudhur l. 2057 (p. 444): «أَنْت ظَالِم إِن فعلت لوُجُود الْأَمريْنِ» — engine: أَنْت: ضمير منفصل، مبني علي السكون، في محل رفع مبتدا، وخبره «ظالم». | ظَالِم: اسم، مجرور وعلامه جره الكسره الظاهره. | إِن: حرف لا محل له من الاعراب. |
 - shudhur l. 2068 (p. 446): «ائْتِنِي أكرمك» — engine: ائْتِنِي: فعل امر، مبني علي حذف حرف العله، وفيه ضمير هو المفعول به، وا | أكرمك: فعل ماض، مبني علي الفتح، وفيه ضمير هو المفعول به، والفاعل ضم
-- … 3 more in the ledgers
+- … 4 more in the ledgers
 
-## 36. maful-mutlaq · bab — 9 fail
-- kafiya_digest_tr l. 85: «جلست جلوسا» — engine: جلست: فعل ماض، مبني علي الفتح، والتاء ضمير متصل مبني في محل رفع فا | جلوسا: اسم، وعلامته مقدره، فاعل.
+## 34. maful-mutlaq · bab — 10 fail
+- kafiya_digest_tr l. 85: «جلست جلوسا» — engine: جلست: فعل ماض، مبني علي الفتح، والتاء ضمير متصل مبني في محل رفع فا | جلوسا: اسم، منصوب، والالف عوض من التنوين في الوقف.
 - kafiya_digest_tr l. 86: «جلست جِلسة» — engine: جلست: فعل ماض، مبني علي الفتح، والفاعل ضمير مستتر جوازا تقديره «هي | جِلسة: اسم، مجرور وعلامه جره الكسره الظاهره.
 - kafiya_digest_tr l. 89: «خير مقدم» — engine: خير: اسم، مبتدا. | مقدم: اسم، نعت.
 - kafiya_digest_tr l. 92: «سقيا اى سقاك الله سقيا» — engine: سقيا: فعل ماض، مبني علي الفتح، مبتدا، والالف ضمير متصل مبني في محل | اى: اسم، خبر. | سقاك: فعل امر، مبني علي حذف النون، وفيه ضمير هو المفعول به، والال
-- kafiya_digest_tr l. 94: «ما انت الا سيرا اى تسيرسيرا» — engine: ما: نافيه مهمله: انتقض نفيها ب«الا» فلا تعمل عمل «ليس»، حرف مبني | انت: ضمير منفصل مبني في محل رفع مبتدا. | الا: حرف لا محل له من الاعراب. | سيرا: فعل
+- kafiya_digest_tr l. 94: «ما انت الا سيرا اى تسيرسيرا» — engine: ما: نافيه مهمله: انتقض نفيها ب«الا» فلا تعمل عمل «ليس»، حرف مبني | انت: ضمير منفصل مبني في محل رفع مبتدا. | الا: حرف لا محل له من الاعراب. | سيرا: اسم
 - kafiya_digest_tr l. 95: «فشدوا الوثاق فِاما َمنا بعدُ وامافداءً» — engine: فشدوا: فعل ماض، مبني علي الضم لاتصاله بواو الجماعه، والواو ضمير متص | الوثاق: اسم، والظاهر انه مفعول به. | فِاما: اسم، وعلامته مقدره، مفعول به. | َمنا
-- … 3 more in the ledgers
+- … 4 more in the ledgers
 
-## 37. istithna · bab — 8 fail
-- ibn_aqil l. 5970 (p. 2:213): «ما مررت بأحد إلا زيد وإلا زيدا» — engine: ما: حرف لا محل له من الاعراب. | مررت: فعل ماض، مبني علي السكون لاتصاله بضمير رفع متحرك، والتاء ضمي | بأحد: اسم، مجرور بحرف الجر. | إلا: حرف لا محل له 
-- ibn_aqil l. 5977 (p. 2:215): «ما قام القوم إلا حمارا» — engine: ما: حرف لا محل له من الاعراب. | قام: فعل ماض، مبني علي الفتح، وفاعله «القوم». | القوم: اسم، والظاهر انه فاعل. | إلا: حرف لا محل له من الاعراب. | حمارا
-- ibn_aqil l. 5986 (p. 2:216): «قام إلا زيدا القوم» — engine: قام: فعل ماض، مبني علي الفتح، والفاعل ضمير مستتر جوازا تقديره «هو | إلا: حرف لا محل له من الاعراب. | زيدا: اسم، وعلامته مقدره، مبتدا. | القوم: اسم، وا
-- ibn_aqil l. 6068 (p. 2:224): «قام إلا زيدا إلا عمرا إلا بكرا القوم وما» — engine: قام: فعل ماض، مبني علي الفتح، والفاعل ضمير مستتر جوازا تقديره «هو | إلا: حرف لا محل له من الاعراب. | زيدا: فعل امر، مبني علي حذف النون، مبتدا، والالف 
-- ibn_aqil l. 6079 (p. 2:225): «قام القوم غير زيد بنصب غير كما تقول قام» — engine: قام: فعل ماض، مبني علي الفتح، وفاعله «القوم». | القوم: اسم، والظاهر انه فاعل. | غير: اسم، مفعول به. | زيد: اسم، مضاف اليه. | بنصب: فعل ماض، مبني علي ا
-- shudhur l. 1498 (p. 337): «قَامُوا لَيْسَ زيدا وَقَول النَّبِي صلى الله عَلَيْهِ وَسلم» — engine: قَامُوا: فعل ماض، مبني علي الضم لاتصاله بواو الجماعه، والواو ضمير متص | لَيْسَ: فعل ماض ناقص، مبني علي الفتح، واسمها ضمير مستتر جوازا تقديره | زيدا: ف
-- … 2 more in the ledgers
-
-## 38. mudmar · bab — 7 fail
+## 35. mudmar · bab — 9 fail
 - radi_shafiya l. 4227 (p. 2:246): «كقَوْل وطَوْل واعلم أنه» — engine: كقَوْل: اسم، لم يضبط اخره فلا يحكم عليه باعراب، مجرور بحرف الجر. | وطَوْل: اسم، لم يضبط اخره فلا يحكم عليه باعراب، معطوف. | وأعلم: اسم، معطوف. | أنه: 
-- radi_shafiya l. 5452 (p. 3:26): «جواب من قال» — engine: جواب: اسم، مبتدا، وخبره شبه الجمله «من قال» متعلق بمحذوف. | من: حرف جر، لا محل له من الاعراب. | قال: اسم، مجرور بحرف الجر.
+- radi_shafiya l. 5452 (p. 3:26): «في جواب من قال» — engine: في: حرف جر، لا محل له من الاعراب. | جواب: اسم، مجرور بحرف الجر. | من: حرف جر، لا محل له من الاعراب. | قال: اسم، مجرور بحرف الجر.
 - ibn_aqil l. 1952 (p. 1:207): «زيد قائم» — engine: زيد: اسم، مبتدا، وخبره «قائم». | قائم: اسم، خبر.
 - ibn_aqil l. 4598 (p. 2:78): «قام زيد» — engine: قام: فعل ماض، مبني علي الفتح، وفاعله «زيد». | زيد: اسم، فاعل.
 - shudhur l. 1221 (p. 281): «يَا زيد وَيَا زَيْدَانَ وَيَا زيدون» — engine: يَا: حرف نداء، لا محل له من الاعراب. | زيد: اسم، مبني علي ضم مقدر في محل نصب، منادي. | وَيَا: حرف نداء، لا محل له من الاعراب. | زَيْدَانَ: اسم، منادي.
-- izhar l. 86 (p. ١٢٤): «زيد ضاربا ومضروبا وأسد ناطق» — engine: زيد: اسم، مبتدا، وخبره «ضاربا». | ضاربا: اسم، وعلامته مقدره، خبر. | ومضروبا: اسم، وعلامته مقدره، معطوف. | وأسد: اسم، وهو جواب الطلب. | ناطق: اسم، نعت.
-- … 1 more in the ledgers
+- izhar l. 86 (p. ١٢٤): «زيد ضاربا ومضروبا وأسد ناطق» — engine: زيد: اسم، مبتدا، وخبره «ضاربا». | ضاربا: اسم، خبر. | ومضروبا: اسم، وعلامته مقدره، معطوف. | وأسد: اسم، وهو جواب الطلب. | ناطق: اسم، نعت.
+- … 3 more in the ledgers
 
-## 39. tawkid · office — 1 fail
+## 36. tamyiz · bab — 9 fail
+- ibn_aqil l. 6686 (p. 2:288): «عندي شبر أرض وقفيز بر ومنوا عسل وتمر» — engine: عندي: ظرف مكان منصوب وعلامه نصبه الفتحه المقدره علي ما قبل الياء،  | شبر: اسم، مرفوع، مبتدا مؤخر، وخبره «عندي» مقدم. | أرض: اسم، مضاف اليه. | وقفيز: ا
+- ibn_aqil l. 6707 (p. 2:290): «ما أحسن زيدا رجلا وأكرم بأبي بكر أبا ولله» — engine: ما: اسم، مبني لا يتغير اخره. | أحسن: اسم، مبتدا، وخبره «رجلا». | زيدا: اسم، منصوب، والالف عوض من التنوين في الوقف. | رجلا: اسم، وعلامته مقدره، خبر. | 
+- ibn_aqil l. 6726 (p. 2:292): «عندي شبر من أرض وقفيز من بر ومنوان من» — engine: عندي: ظرف مكان منصوب وعلامه نصبه الفتحه المقدره علي ما قبل الياء،  | شبر: اسم، مبتدا، وهو مضاف، وخبره «ومنوان». | من: اسم، مبني لا يتغير اخره، في محل 
+- ibn_aqil l. 9030 (p. 4:82): «كم صمت» — engine: كم: اسم استفهام، مبني لا يتغير اخره. | صمت: فعل ماض، مبني علي السكون لاتصاله بضمير رفع متحرك، والتاء ضمي
+- shudhur l. 1948 (p. 424): «لَا أَبَا لزيد» — engine: لَا: «لا» النافيه للجنس، حرف نفي يعمل عمل «ان»، لا محل له من الاع | أَبَا: اسم، منصوب وعلامه نصبه الالف نيابه عن الفتحه لانه من الاسماء | لزيد: اسم، م
+- kafiya_digest_tr l. 143: «زيد طيِّبٌ اباً» — engine: زيد: اسم، مبتدا، وخبره «طيب». | طيِّبٌ: اسم، مرفوع وعلامه رفعه الضمه الظاهره، خبر. | أباً: اسم، منصوب وعلامه نصبه الفتحه الظاهره، حال.
+- … 3 more in the ledgers
+
+## 37. inna · bab — 8 fail
+- ibn_aqil l. 3657 (p. 1:374): «إنما زيد قائم» — engine: إنما: حرف لا محل له من الاعراب. | زيد: اسم، مبتدا، وخبره «قائم». | قائم: اسم، خبر.
+- ibn_aqil l. 8653 (p. 4:14): «صه فأحسن إليك وحسبك الحديث فينام الناس» — engine: صه: اسم فعل. | فأحسن: اسم، مبتدا، وخبره شبه الجمله «اليك وحسبك» متعلق بمحذوف. | إليك: حرف جر، لا محل له من الاعراب، والضمير المتصل به مبني في محل  | و
+- shudhur l. 174 (p. 230): «فِي ص» — engine: فِي: حرف جر، لا محل له من الاعراب. | ص: اسم، مجرور بحرف الجر.
+- shudhur l. 1130 (p. 266): «جَلَست حَيْثُ اعْتِقَاد زيد أَنه مَكَان حسن» — engine: جَلَست: فعل ماض، مبني علي الفتح، وفاعله «مكان». | حَيْثُ: ظرف مكان مبني علي الضم في محل نصب، مضاف الي الجمله بعده. | اعْتِقَاد: اسم، منصوب وعلامه نصبه
+- shudhur l. 1629 (p. 364): «أَن الْحَمد لله رب الْعَالمين» — engine: أَن: حرف مصدري ونصب — او مخففه من الثقيله، لا محل له من الاعراب. | الْحَمد: اسم، منصوب وعلامه نصبه الفتحه الظاهره. | لله: اسم علم، مجرور بحرف الجر. | 
+- shudhur l. 2203 (p. 473): «وَإِن أَدْرِي لَعَلَّه فتْنَة لكم» — engine: وَإِن: حرف لا محل له من الاعراب. | أَدْرِي: فعل مضارع، مرفوع وعلامه رفعه الضمه المقدره علي الياء للثقل،  | لَعَلَّه: حرف ترج ونصب، لا محل له من الاعرا
+- … 2 more in the ledgers
+
+## 38. tawkid · office — 1 fail
 - marah l. 42 (p. 19): «ضَرَبْتُ ضَرْبًا» · «ضَرَبْتُ» — engine: فعل ماض، مبني علي السكون لاتصاله بضمير رفع متحرك، والتاء ضمير متصل مبني في محل رفع فاعل.
 
-## 40. irab · office — 1 fail
+## 39. irab · office — 1 fail
 - ibn_aqil l. 1167 (p. 1:123): «مررت بزيد أنف الناقة وأنف الناقة فالرفع على إضمار» · «إضمار» — engine: اسم، مجرور بحرف الجر.
 
-## 41. amil · office — 1 fail
-- ibn_aqil l. 1901 (p. 1:201): «بحسبك درهم» · «بحسبك» — engine: فعل ماض، مبني علي الفتح، وفيه ضمير هو المفعول به، والفاعل ضمير مستتر جوازا تقديره «هو».
+## 40. khabar · office — 1 fail
+- ibn_aqil l. 2443 (p. 1:256): «صبر جميل» · «جميل» — engine: اسم، فاعل.
 
-## 42. jumla · office — 1 fail
-- ibn_aqil l. 1930 (p. 1:204): «نطقي الله حسبي» · «حسبي» — engine: فعل ماض، مبني علي الفتح، وفيه ضمير هو المفعول به، والفاعل ضمير مستتر جوازا تقديره «هو».
-
-## 43. inna · office — 1 fail
+## 41. inna · office — 1 fail
 - ibn_aqil l. 3741 (p. 1:383): «علمت أن زيد قائم» · «قائم» — engine: اسم، مفعول به.
 
-## 44. mawsul · office — 1 fail
-- ibn_aqil l. 6189 (p. 2:237): «تقدم تقريره وزيدا» · «وزيدا» — engine: اسم، وعلامته مقدره، معطوف.
+## 42. mawsul · office — 1 fail
+- ibn_aqil l. 6189 (p. 2:237): «تقدم تقريره وزيدا» · «وزيدا» — engine: فعل امر، مبني علي حذف النون، والالف ضمير متصل مبني في محل رفع فاعل.
 
-## 45. tabi · office — 1 fail
+## 43. tabi · office — 1 fail
 - ibn_aqil l. 7763 (p. 3:190): «زيد قائم» · «قائم» — engine: اسم، خبر.
+
+## 44. asma-afal · bab — 6 fail
+- ibn_aqil l. 226 (p. 1:24): «هل زيد قائم وهل قام زيد» — engine: هل: حرف استفهام، لا محل له من الاعراب. | زيد: اسم، مبتدا، وخبره «قائم». | قائم: اسم، خبر. | وهل: حرف استفهام، لا محل له من الاعراب. | قام: فعل ماض، مب
+- ibn_aqil l. 5226 (p. 2:138): «زيدا اضربه وزيدا» — engine: زيدا: اسم، منصوب، مفعول به لفعل محذوف يفسره المذكور «اضربه» (الاشت | اضربه: فعل امر، مبني علي السكون، وفيه ضمير هو المفعول به، والفاعل ض | وزيدا: فعل 
+- ibn_aqil l. 8369 (p. 3:303): «ضراب زيدا» — engine: ضراب: اسم، مبتدا. | زيدا: اسم، منصوب، والالف عوض من التنوين في الوقف.
+- ibn_aqil l. 8390 (p. 3:306): «هلا لزجر الخيل وعدس لزجر البغل» — engine: هلا: حرف تحضيض، لا محل له من الاعراب. | لزجر: اسم، وهو مضاف، مجرور بحرف الجر. | الخيل: اسم، مضاف اليه. | وعدس: اسم، مبتدا، وهو مضاف. | لزجر: اسم، وهو 
+- shudhur l. 24 (p. 60): «كَزَيْدٌ يَقُومُ» — engine: كَزَيْدٌ: اسم، مرفوع وعلامه رفعه الضمه الظاهره. | يَقُومُ: فعل مضارع، مرفوع وعلامه رفعه الضمه الظاهره، والفاعل ضمير مست
+- qatr_sharh l. 162 (p. 45): «زيد يقوم» — engine: زيد: اسم، مبتدا، والجمله الفعليه «يقوم» في محل رفع خبره. | يقوم: فعل مضارع، والفاعل ضمير مستتر جوازا تقديره «هو»، والجمله في 
+
+## 45. istithna · bab — 6 fail
+- ibn_aqil l. 5970 (p. 2:213): «ما مررت بأحد إلا زيد وإلا زيدا» — engine: ما: حرف لا محل له من الاعراب. | مررت: فعل ماض، مبني علي السكون لاتصاله بضمير رفع متحرك، والتاء ضمي | بأحد: اسم، مجرور بحرف الجر. | إلا: حرف لا محل له 
+- ibn_aqil l. 5977 (p. 2:215): «ما قام القوم إلا حمارا» — engine: ما: حرف لا محل له من الاعراب. | قام: فعل ماض، مبني علي الفتح، وفاعله «القوم». | القوم: اسم، والظاهر انه فاعل. | إلا: حرف لا محل له من الاعراب. | حمارا
+- ibn_aqil l. 6079 (p. 2:225): «قام القوم غير زيد بنصب غير كما تقول قام» — engine: قام: فعل ماض، مبني علي الفتح، وفاعله «القوم». | القوم: اسم، والظاهر انه فاعل. | غير: اسم، مفعول به. | زيد: اسم، مضاف اليه. | بنصب: فعل ماض، مبني علي ا
+- shudhur l. 1498 (p. 337): «قَامُوا لَيْسَ زيدا وَقَول النَّبِي صلى الله عَلَيْهِ وَسلم» — engine: قَامُوا: فعل ماض، مبني علي الضم لاتصاله بواو الجماعه، والواو ضمير متص | لَيْسَ: فعل ماض ناقص، مبني علي الفتح، واسمها «زيدا». | زيدا: اسم، اسم ليس. | و
+- shudhur l. 1520 (p. 341): «الْكُمَيْت يمدح آل الْبَيْت رَضِي الله عَنْهُم» — engine: الْكُمَيْت: اسم، لم يضبط اخره فلا يحكم عليه باعراب. | يمدح: فعل مضارع، والفاعل ضمير مستتر جوازا تقديره «هو»، والجمله في  | آل: اسم، مفعول به. | الْبَي
+- shudhur l. 1524 (p. 342): «مَا قَامَ الا زيد فَترفع زيدا على الفاعلية» — engine: مَا: اسم، مبني لا يتغير اخره. | قَامَ: فعل ماض، مبني علي الفتح، وفاعله «زيد». | الا: حرف لا محل له من الاعراب. | زيد: اسم، فاعل. | فَترفع: فعل مضارع، 
 
 ## 46. naib-fail · bab — 6 fail
 - ibn_aqil l. 4571 (p. 2:75): «ضرب زيد» — engine: ضرب: فعل ماض، مبني علي الفتح، وفاعله «زيد». | زيد: اسم، فاعل.
@@ -427,69 +441,68 @@ iʿrāb, still open (each wrong WITH its vowels unless said):
 ## 49. law · office — 1 fail
 - shudhur l. 2598 (p. 551): «نَفسه لجوز السَّامع كَون الجائي» · «الجائي» — engine: اسم، مضاف اليه.
 
-## 50. asma-afal · bab — 5 fail
-- ibn_aqil l. 226 (p. 1:24): «هل زيد قائم وهل قام زيد» — engine: هل: حرف استفهام، لا محل له من الاعراب. | زيد: اسم، مبتدا، وخبره «قائم». | قائم: اسم، خبر. | وهل: حرف استفهام، لا محل له من الاعراب. | قام: فعل ماض، مب
-- ibn_aqil l. 5226 (p. 2:138): «زيدا اضربه وزيدا» — engine: زيدا: فعل امر، مبني علي حذف النون، مبتدا، والالف ضمير متصل مبني في | اضربه: فعل امر، مبني علي السكون، وفيه ضمير هو المفعول به، والفاعل ض | وزيدا: فعل 
-- ibn_aqil l. 8369 (p. 3:303): «ضراب زيدا» — engine: ضراب: اسم، مبتدا. | زيدا: اسم، وعلامته مقدره، مضاف اليه.
-- ibn_aqil l. 8390 (p. 3:306): «هلا لزجر الخيل وعدس لزجر البغل» — engine: هلا: حرف تحضيض، لا محل له من الاعراب. | لزجر: اسم، وهو مضاف، مجرور بحرف الجر. | الخيل: اسم، مضاف اليه. | وعدس: اسم، مبتدا، وهو مضاف. | لزجر: اسم، وهو 
-- shudhur l. 24 (p. 60): «كَزَيْدٌ يَقُومُ» — engine: كَزَيْدٌ: اسم، مرفوع وعلامه رفعه الضمه الظاهره. | يَقُومُ: فعل مضارع، مرفوع وعلامه رفعه الضمه الظاهره، والفاعل ضمير مست
+## 50. jazm-shart · office — 1 fail
+- qatr_sharh l. 344 (p. 82): «فَهَب لي من لَدُنْك وليا يَرِثنِي بِالرَّفْع على جعل» · «يَرِثنِي» — engine: اسم، وفيه ضمير هو المفعول به.
 
-## 51. inna · bab — 5 fail
-- ibn_aqil l. 3657 (p. 1:374): «إنما زيد قائم» — engine: إنما: حرف لا محل له من الاعراب. | زيد: اسم، مبتدا، وخبره «قائم». | قائم: اسم، خبر.
-- ibn_aqil l. 8653 (p. 4:14): «صه فأحسن إليك وحسبك الحديث فينام الناس» — engine: صه: اسم فعل. | فأحسن: اسم، مبتدا، وخبره شبه الجمله «اليك وحسبك» متعلق بمحذوف. | إليك: حرف جر، لا محل له من الاعراب، والضمير المتصل به مبني في محل  | و
-- shudhur l. 1130 (p. 266): «جَلَست حَيْثُ اعْتِقَاد زيد أَنه مَكَان حسن» — engine: جَلَست: فعل ماض، مبني علي الفتح، وفاعله «مكان». | حَيْثُ: ظرف مكان مبني علي الضم في محل نصب، مضاف الي الجمله بعده. | اعْتِقَاد: اسم، منصوب وعلامه نصبه
-- shudhur l. 1629 (p. 364): «أَن الْحَمد لله رب الْعَالمين» — engine: أَن: حرف مصدري ونصب — او مخففه من الثقيله، لا محل له من الاعراب. | الْحَمد: اسم، منصوب وعلامه نصبه الفتحه الظاهره. | لله: اسم علم، مجرور بحرف الجر. | 
-- shudhur l. 2203 (p. 473): «وَإِن أَدْرِي لَعَلَّه فتْنَة لكم» — engine: وَإِن: حرف لا محل له من الاعراب. | أَدْرِي: فعل مضارع، مرفوع وعلامه رفعه الضمه المقدره علي الياء للثقل،  | لَعَلَّه: حرف ترج ونصب، لا محل له من الاعرا
+## 51. tamyiz · office — 1 fail
+- qatr_sharh l. 1142 (p. 240): «كم عبدا ملكت وَكم دَارا بنيت» · «بنيت» — engine: فعل ماض، مبني علي السكون لاتصاله بضمير رفع متحرك، والتاء ضمير متصل مبني في محل رفع فاعل.
 
-## 52. muqaraba · bab — 4 fail
+## 52. muqaraba · bab — 5 fail
 - radi_shafiya l. 716 (p. 1:92): «جَدَّعَه وعَقَّرَه» — engine: جَدَّعَه: اسم، منصوب وعلامه نصبه الفتحه الظاهره، والضمير مضاف اليه. | وعَقَّرَه: اسم، منصوب وعلامه نصبه الفتحه الظاهره، معطوف، والضمير مضاف ا
 - ibn_aqil l. 3282 (p. 1:338): «يَكَادُونَ يَسْطُونَ» — engine: يَكَادُونَ: فعل مضارع، مرفوع وعلامه رفعه ثبوت النون لانه من الافعال الخم | يَسْطُونَ: فعل، مرفوع وعلامه رفعه ثبوت النون لانه من الافعال الخمسه.
 - ibn_aqil l. 3336 (p. 1:343): «الزيدان جعلا ينظمان» — engine: الزيدان: اسم، مبتدا، وخبره «جعلا». | جعلا: فعل ماض، مبني علي الفتح، خبر، والالف ضمير متصل مبني في محل ر | ينظمان: فعل مضارع، والالف ضمير متصل مبني في 
 - izhar l. 134 (p. ١٤٠): «إن ضربك زيد فاضربه» — engine: إن: حرف لا محل له من الاعراب. | ضربك: فعل ماض، مبني علي الفتح، وفيه ضمير هو المفعول به، وفاعله «زي | زيد: اسم، فاعل. | فاضربه: فعل امر، مبني علي السكو
+- jami l. 5628 (p. 2:304): «طفق زيد» — engine: طفق: فعل ماض، مبني علي الفتح، وفاعله «زيد». | زيد: اسم، فاعل.
 
-## 53. tajjub · bab — 4 fail
-- radi_shafiya l. 2282 (p. 1:279): «ما أحَيْسِنَهُ» — engine: ما: حرف لا محل له من الاعراب. | أحَيْسِنَهُ: اسم، منصوب وعلامه نصبه الفتحه الظاهره، والضمير مضاف اليه.
-- ibn_aqil l. 2087 (p. 1:220): «ما أحسن زيدا الثالث عشر» — engine: ما: اسم، مبني لا يتغير اخره. | أحسن: اسم، مبتدا، وخبره «عشر». | زيدا: اسم، وعلامته مقدره، مضاف اليه. | الثالث: اسم، والظاهر انه مفعول به. | عشر: اسم، 
-- ibn_aqil l. 6764 (p. 2:295): «كفى بزيد رجلا ما أكفاه رجلا» — engine: كفى: فعل ماض، مبني علي الفتح المقدر علي الالف للتعذر، وفاعله «رجل | بزيد: اسم، مجرور بحرف الجر. | رجلا: اسم، وعلامته مقدره، فاعل. | ما: حرف لا محل له 
-- ibn_aqil l. 10117 (p. 4:253): «أحبب بزيد وأشدد ببياض وجهه الثاني» — engine: أحبب: فعل مضارع، والفاعل ضمير مستتر وجوبا تقديره «انا». | بزيد: اسم، مجرور بحرف الجر. | وأشدد: فعل مضارع، وفاعله «الثاني». | ببياض: اسم، مجرور بحرف ال
-
-## 54. irab-fil · bab — 4 fail
-- radi_shafiya l. 2994 (p. 2:87): «عِزٌّ عَزِيزٌ» — engine: عِزٌّ: اسم، مرفوع وعلامه رفعه الضمه الظاهره، مبتدا. | عَزِيزٌ: اسم، مرفوع وعلامه رفعه الضمه الظاهره، نعت.
-- ibn_aqil l. 6495 (p. 2:270): «ما أحسن زيدا ضاحكا» — engine: ما: اسم، مبني لا يتغير اخره. | أحسن: اسم، مبتدا، وخبره «ضاحكا». | زيدا: اسم، وعلامته مقدره، مضاف اليه. | ضاحكا: اسم، وعلامته مقدره، خبر.
-- ibn_aqil l. 8619 (p. 4:8): «جئتك لئلا تضرب زيدا» — engine: جئتك: اسم، مبتدا، والضمير مضاف اليه، وخبره شبه الجمله «لئلا تضرب»  | لئلا: حرف لا محل له من الاعراب. | تضرب: فعل مضارع، والفاعل ضمير مستتر جوازا تقدير
-- shudhur l. 1184 (p. 275): «يقوم زيد وَيقْعد عَمْرو» — engine: يقوم: فعل مضارع، وفاعله «زيد». | زيد: اسم، فاعل. | وَيقْعد: فعل مضارع، مجزوم وعلامه جزمه السكون، وفاعله «عمرو». | عَمْرو: اسم، لم يضبط اخره فلا يحكم ع
-
-## 55. madh · bab — 4 fail
+## 53. madh · bab — 5 fail
+- radi_shafiya l. 1497 (p. 1:184): «في الْمَنْسَك» — engine: في: حرف جر، لا محل له من الاعراب. | الْمَنْسَك: اسم، منصوب وعلامه نصبه الفتحه الظاهره.
 - ibn_aqil l. 7635 (p. 3:166): «نعم ما» — engine: نعم: فعل. | ما: «ما» نكره تامه بمعني «شيئا» مبنيه علي السكون في محل نصب تميي
 - ibn_aqil l. 7639 (p. 3:166): «نعم الرجل زيد وبئس الرجل عمرو ونعم غلام القوم» — engine: نعم: فعل ماض، مبني علي الفتح، وفاعله «الرجل». | الرجل: اسم، والظاهر انه فاعل. | زيد: اسم، مبتدا. | وبئس: فعل ماض، مبني علي الفتح، وفاعله «الرجل»، والج
 - ibn_aqil l. 7668 (p. 3:171): «حبذا زيد وحبذا هند والزيدان والهندان والزيدون والهندات» — engine: حبذا: اسم، مبني علي الفتح. | زيد: اسم، فاعل. | وحبذا: فعل ماض، مبني علي الفتح، وفاعله «هند». | هند: اسم، مضاف اليه. | والزيدان: اسم، معطوف. | والهندان
 - izhar l. 29 (p. ١٠٢): «الزيدون نعم الرجال» — engine: الزيدون: اسم، مبتدا، والجمله الفعليه «نعم الرجال» في محل رفع خبره. | نعم: فعل ماض، مبني علي الفتح، والفاعل ضمير مستتر جوازا تقديره «هو | الرجال: اسم، 
 
-## 56. ishara · bab — 4 fail
-- ibn_aqil l. 8122 (p. 3:257): «يا زيد أقبل زيد أقبل» — engine: يا: حرف نداء، لا محل له من الاعراب. | زيد: اسم، مبني علي ضم مقدر في محل نصب، منادي. | أقبل: فعل مضارع، والفاعل ضمير مستتر وجوبا تقديره «انا». | زيد: ا
+## 54. tafdil · bab — 5 fail
+- ibn_aqil l. 7708 (p. 3:179): «زيد الأفضل والزيدان الأفضلان والزيدون الأفضلون وهند الفضلى والهندان» — engine: زيد: اسم، مبتدا. | الأفضل: اسم، والظاهر انه فاعل. | والزيدان: اسم، معطوف، وهو مضاف. | الأفضلان: اسم، مضاف اليه. | والزيدون: اسم، معطوف، وهو مضاف. | ال
+- ibn_aqil l. 7719 (p. 3:181): «الأفصح المطابقة ولهذا عيب على صاحب الفصيح في» — engine: الأفصح: اسم، مبتدا، وخبره «المطابقه». | المطابقة: اسم، خبر. | ولهذا: اسم اشاره، مبني علي السكون، في محل جر. | عيب: اسم، خبر. | على: حرف جر، لا محل له 
+- ibn_aqil l. 7734 (p. 3:184): «زيد أفضل من عمرو» — engine: زيد: اسم، مبتدا، وخبره «افضل». | أفضل: اسم، خبر. | من: حرف جر، لا محل له من الاعراب. | عمرو: اسم، مجرور بحرف الجر.
+- qatr_sharh l. 1061 (p. 227): «مَا فقد اتِّحَاد الزَّمَان» — engine: مَا: حرف لا محل له من الاعراب. | فقد: حرف تحقيق او تقليل، لا محل له من الاعراب. | اتِّحَاد: اسم، منصوب وعلامه نصبه الفتحه الظاهره، وهو مضاف. | الزَّمَ
+- qatr_sharh l. 1335 (p. 280): «أفضل وَأعلم وَأكْثر» — engine: أفضل: اسم، مبتدا، والجمله الفعليه «واعلم واكثر» في محل رفع خبره. | وَأعلم: فعل مضارع، مرفوع وعلامه رفعه الضمه — بعامله، والفاعل ضمير مس | وَأكْثر: فعل
+
+## 55. nida · bab — 5 fail
+- ibn_aqil l. 8240 (p. 3:280): «لك وله» — engine: لك: حرف جر، لا محل له من الاعراب، والضمير المتصل به مبني في محل  | وله: حرف جر، لا محل له من الاعراب، والضمير المتصل به مبني في محل 
+- ibn_aqil l. 8263 (p. 3:284): «وازيداه وواغلام زيداه» — engine: وازيداه: اسم، مبتدا، والضمير مضاف اليه، وخبره «وواغلام». | وواغلام: اسم، خبر. | زيداه: فعل امر، مبني علي حذف النون، وفيه ضمير هو المفعول به، والالف
+- izhar l. 146 (p. ١٤٤): «جاءني رجل فأكرمت الرجل» — engine: جاءني: فعل ماض، مبني علي الفتح، وفيه ضمير هو المفعول به، وفاعله «رج | رجل: اسم، فاعل. | فأكرمت: فعل ماض، مبني علي الفتح، وفاعله «الرجل». | الرجل: اسم،
+- jami l. 2512 (p. 1:348): «أيهذا الرجل» — engine: أيهذا: فعل مضارع، وفاعله «الرجل». | الرجل: اسم، والظاهر انه فاعل.
+- qatr_sharh l. 1034 (p. 222): «الشَّاعِر يرثي عمر بن عبد العزيز رَضِي الله عَنهُ» — engine: الشَّاعِر: اسم، مجرور وعلامه جره الكسره الظاهره. | يرثي: فعل مضارع، مرفوع وعلامه رفعه الضمه المقدره علي الياء للثقل،  | عمر: اسم، مفعول به. | بن: اسم،
+
+## 56. tajjub · bab — 4 fail
+- radi_shafiya l. 2282 (p. 1:279): «ما أحَيْسِنَهُ» — engine: ما: حرف لا محل له من الاعراب. | أحَيْسِنَهُ: اسم، منصوب وعلامه نصبه الفتحه الظاهره، والضمير مضاف اليه.
+- ibn_aqil l. 2087 (p. 1:220): «ما أحسن زيدا الثالث عشر» — engine: ما: اسم، مبني لا يتغير اخره. | أحسن: اسم، مبتدا، وخبره «عشر». | زيدا: اسم، منصوب، والالف عوض من التنوين في الوقف. | الثالث: اسم، والظاهر انه مفعول به.
+- ibn_aqil l. 6764 (p. 2:295): «كفى بزيد رجلا ما أكفاه رجلا» — engine: كفى: فعل ماض، مبني علي الفتح المقدر علي الالف للتعذر، وفاعله «رجل | بزيد: اسم، مجرور بحرف الجر. | رجلا: اسم، وعلامته مقدره، فاعل. | ما: حرف لا محل له 
+- ibn_aqil l. 10117 (p. 4:253): «أحبب بزيد وأشدد ببياض وجهه الثاني» — engine: أحبب: فعل مضارع، والفاعل ضمير مستتر وجوبا تقديره «انا». | بزيد: اسم، مجرور بحرف الجر. | وأشدد: فعل مضارع، وفاعله «الثاني». | ببياض: اسم، مجرور بحرف ال
+
+## 57. zann · bab — 4 fail
+- radi_shafiya l. 6648 (p. 3:199): «ادَّكر واثاقل» — engine: ادَّكر: اسم، منصوب وعلامه نصبه الفتحه الظاهره، وخبره «واثاقل». | واثاقل: اسم، خبر.
+- ibn_aqil l. 3431 (p. 1:353): «قلت إن زيدا قائم قال تعالى» — engine: قلت: فعل ماض، مبني علي السكون لاتصاله بضمير رفع متحرك، والتاء ضمي | إن: حرف لا محل له من الاعراب. | زيدا: اسم، اسم ان. | قائم: اسم، خبر ان. | قال: فعل
+- ibn_aqil l. 4282 (p. 2:47): «زيد ظننت قائم» — engine: زيد: اسم، مبتدا، وخبره «قائم». | ظننت: فعل ماض، مبني علي السكون لاتصاله بضمير رفع متحرك، والتاء ضمي | قائم: اسم، خبر.
+- jami l. 5412 (p. 2:279): «علمت غلام من أنت» — engine: علمت: فعل ماض، مبني علي الفتح، والتاء ضمير متصل مبني في محل رفع فا | غلام: اسم، مفعول به. | من: حرف جر، لا محل له من الاعراب. | أنت: ضمير منفصل، مبني 
+
+## 58. ishara · bab — 4 fail
+- ibn_aqil l. 8122 (p. 3:257): «في يا زيد أقبل زيد أقبل» — engine: في: حرف جر، لا محل له من الاعراب. | يا: حرف نداء، لا محل له من الاعراب. | زيد: اسم، مبني علي ضم مقدر في محل نصب، منادي. | أقبل: فعل مضارع، والفاعل ضمي
 - ibn_aqil l. 8252 (p. 3:282): «وامن حفر بئر زمزماه» — engine: وأمن: فعل ماض، مبني علي الفتح، وفاعله «حفر». | حفر: اسم، فاعل. | بئر: اسم، مضاف اليه، وهو مضاف. | زمزماه: اسم، مضاف اليه، والضمير مضاف اليه.
 - shudhur l. 400 (p. 106): «قَالَ آخر» — engine: قَالَ: فعل ماض، مبني علي الفتح، وفاعله «اخر». | آخر: اسم، فاعل.
 - shudhur l. 759 (p. 183): «هذاك وهاتاك وهاتيك» — engine: هذاك: فعل ماض، مبني علي الفتح المقدر علي الالف للتعذر، وفيه ضمير ه | وهاتاك: اسم، معطوف، والضمير مضاف اليه. | وهاتيك: اسم، معطوف، والضمير مضاف اليه.
 
-## 57. zann · bab — 3 fail
-- radi_shafiya l. 6648 (p. 3:199): «ادَّكر واثاقل» — engine: ادَّكر: اسم، منصوب وعلامه نصبه الفتحه الظاهره، وخبره «واثاقل». | واثاقل: اسم، خبر.
-- ibn_aqil l. 3431 (p. 1:353): «قلت إن زيدا قائم قال تعالى» — engine: قلت: فعل ماض، مبني علي السكون لاتصاله بضمير رفع متحرك، والتاء ضمي | إن: حرف لا محل له من الاعراب. | زيدا: فعل امر، مبني علي حذف النون، اسم ان، والالف 
-- ibn_aqil l. 4282 (p. 2:47): «زيد ظننت قائم» — engine: زيد: اسم، مبتدا، وخبره «قائم». | ظننت: فعل ماض، مبني علي السكون لاتصاله بضمير رفع متحرك، والتاء ضمي | قائم: اسم، خبر.
-
-## 58. tafdil · bab — 3 fail
-- ibn_aqil l. 7708 (p. 3:179): «زيد الأفضل والزيدان الأفضلان والزيدون الأفضلون وهند الفضلى والهندان» — engine: زيد: اسم، مبتدا. | الأفضل: اسم، والظاهر انه فاعل. | والزيدان: اسم، معطوف، وهو مضاف. | الأفضلان: اسم، مضاف اليه. | والزيدون: اسم، معطوف، وهو مضاف. | ال
-- ibn_aqil l. 7719 (p. 3:181): «الأفصح المطابقة ولهذا عيب على صاحب الفصيح في» — engine: الأفصح: اسم، مبتدا، وخبره «المطابقه». | المطابقة: اسم، خبر. | ولهذا: اسم اشاره، مبني علي السكون، في محل جر. | عيب: اسم، خبر. | على: حرف جر، لا محل له 
-- ibn_aqil l. 7734 (p. 3:184): «زيد أفضل من عمرو» — engine: زيد: اسم، مبتدا، وخبره «افضل». | أفضل: اسم، خبر. | من: حرف جر، لا محل له من الاعراب. | عمرو: اسم، مجرور بحرف الجر.
-
-## 59. nida · bab — 3 fail
-- ibn_aqil l. 8240 (p. 3:280): «لك وله» — engine: لك: حرف جر، لا محل له من الاعراب، والضمير المتصل به مبني في محل  | وله: حرف جر، لا محل له من الاعراب، والضمير المتصل به مبني في محل 
-- ibn_aqil l. 8263 (p. 3:284): «وازيداه وواغلام زيداه» — engine: وازيداه: اسم، مبتدا، والضمير مضاف اليه، وخبره «وواغلام». | وواغلام: اسم، خبر. | زيداه: فعل امر، مبني علي حذف النون، وفيه ضمير هو المفعول به، والالف
-- izhar l. 146 (p. ١٤٤): «جاءني رجل فأكرمت الرجل» — engine: جاءني: اسم، وفيه ضمير هو المفعول به، وخبره «رجل». | رجل: اسم، خبر. | فأكرمت: فعل ماض، مبني علي الفتح، والفاعل ضمير مستتر جوازا تقديره «هي | الرجل: اسم
-
-## 60. maful-lah · bab — 3 fail
-- ibn_aqil l. 5705 (p. 2:186): «جد شكرا» — engine: جد: فعل امر، مبني علي السكون، والفاعل ضمير مستتر وجوبا تقديره «ا | شكرا: فعل ماض، مبني علي الفتح، مفعول به، والالف ضمير متصل مبني في 
+## 59. maful-lah · bab — 4 fail
+- ibn_aqil l. 5705 (p. 2:186): «جد شكرا» — engine: جد: فعل امر، مبني علي السكون، والفاعل ضمير مستتر وجوبا تقديره «ا | شكرا: اسم، مفعول مطلق.
 - shudhur l. 1291 (p. 295): «يجْعَلُونَ أَصَابِعهم فِي آذانهم من الصَّوَاعِق حذر الْمَوْت» — engine: يجْعَلُونَ: فعل مضارع، مرفوع وعلامه رفعه ثبوت النون لانه من الافعال الخم | أَصَابِعهم: اسم، مجرور وعلامه جره الكسره الظاهره، والضمير مضاف اليه. | فِي:
-- kafiya_digest_tr l. 129: «ضربتُ زيدا تأديبا» — engine: ضربتُ: اسم، مرفوع وعلامه رفعه الضمه الظاهره، مبتدا، وخبره «تاديبا». | زيدا: اسم، وعلامته مقدره، مضاف اليه. | تأديبا: اسم، وعلامته مقدره، خبر.
+- kafiya_digest_tr l. 129: «ضربتُ زيدا تأديبا» — engine: ضربتُ: اسم، مرفوع وعلامه رفعه الضمه الظاهره، مبتدا، وخبره «تاديبا». | زيدا: اسم، منصوب، والالف عوض من التنوين في الوقف. | تأديبا: اسم، وعلامته مقدره، 
+- qatr_sharh l. 1056 (p. 226): «قُمْت إجلالا لَك» — engine: قُمْت: فعل ماض، مبني علي السكون لاتصاله بضمير رفع متحرك، والتاء ضمي | إجلالا: اسم، وعلامته مقدره، مفعول به. | لَك: حرف جر، لا محل له من الاعراب، والضم
+
+## 60. irab-fil · bab — 3 fail
+- radi_shafiya l. 2994 (p. 2:87): «عِزٌّ عَزِيزٌ» — engine: عِزٌّ: اسم، مرفوع وعلامه رفعه الضمه الظاهره، مبتدا. | عَزِيزٌ: اسم، مرفوع وعلامه رفعه الضمه الظاهره، نعت.
+- ibn_aqil l. 8619 (p. 4:8): «جئتك لئلا تضرب زيدا» — engine: جئتك: اسم، مبتدا، والضمير مضاف اليه، وخبره شبه الجمله «لئلا تضرب»  | لئلا: حرف لا محل له من الاعراب. | تضرب: فعل مضارع، والفاعل ضمير مستتر جوازا تقدير
+- shudhur l. 1184 (p. 275): «يقوم زيد وَيقْعد عَمْرو» — engine: يقوم: فعل مضارع، وفاعله «زيد». | زيد: اسم، فاعل. | وَيقْعد: فعل مضارع، مجزوم وعلامه جزمه السكون، وفاعله «عمرو». | عَمْرو: اسم، لم يضبط اخره فلا يحكم ع
 
 ## 61. la-jins · bab — 2 fail
 - radi_shafiya l. 5969 (p. 3:100): «ربا وربا فانهما» — engine: ربا: اسم، مرفوع وعلامه رفعه الضمه المقدره علي الالف للتعذر، مبتدا | وربا: اسم، وعلامته مقدره، معطوف. | فانهما: حرف لا محل له من الاعراب.
@@ -497,8 +510,37 @@ iʿrāb, still open (each wrong WITH its vowels unless said):
 
 ## 62. ishtighal · bab — 2 fail
 - ibn_aqil l. 5228 (p. 2:138): «قام زيد وعمرا أكرمته» — engine: قام: فعل ماض، مبني علي الفتح، وفاعله «زيد». | زيد: اسم، فاعل. | وعمرا: اسم، وعلامته مقدره، معطوف. | أكرمته: فعل ماض، مبني علي الفتح، وفيه ضمير هو المف
-- shudhur l. 2569 (p. 546): «زيدا ضربت غُلَامه» — engine: زيدا: فعل امر، مبني علي حذف النون، مبتدا، والالف ضمير متصل مبني في | ضربت: فعل ماض، مبني علي الفتح، والتاء ضمير متصل مبني في محل رفع فا | غُلَامه: اسم
+- shudhur l. 191 (p. 241): «فِي ص» — engine: فِي: حرف جر، لا محل له من الاعراب. | ص: اسم، مجرور بحرف الجر.
 
 ## 63. ma-laysa · bab — 2 fail
 - shudhur l. 2200 (p. 473): «علمت مَا زيد قَائِم» — engine: علمت: فعل ماض، مبني علي الفتح، والتاء ضمير متصل مبني في محل رفع فا | مَا: اسم، مبني لا يتغير اخره، والظاهر انه في محل نصب مفعول به. | زيد: اسم، مفعول 
 - shudhur l. 2201 (p. 473): «علمت وَالله» — engine: علمت: فعل ماض، مبني علي الفتح، والتاء ضمير متصل مبني في محل رفع فا | وَالله: الواو حرف جر وقسم، ولفظ الجلاله مقسم به مجرور وعلامه جره الك
+
+## 64. kana · bab — 2 fail
+- shudhur l. 159 (p. 213): «فِي ص» — engine: فِي: حرف جر، لا محل له من الاعراب. | ص: اسم، مجرور بحرف الجر.
+- qatr_sharh l. 400 (p. 96): «أنلز مكموها إِن يسألكموها فَسَيَكْفِيكَهُم الله وَاخْتلفُوا» — engine: أنلز: فعل مضارع، والفاعل ضمير مستتر وجوبا تقديره «نحن». | مكموها: اسم، وعلامته مقدره، والضمير مضاف اليه. | إِن: حرف لا محل له من الاعراب. | يسألكموها:
+
+## 65. adad · bab — 2 fail
+- jami l. 4217 (p. 2:126): «غلام كم رجل ضربت» — engine: غلام: اسم، مبتدا، وخبره «رجل». | كم: اسم استفهام، مبني لا يتغير اخره. | رجل: اسم، خبر. | ضربت: فعل ماض، مبني علي الفتح، والفاعل ضمير مستتر جوازا تقدير
+- jami l. 4217 (p. 2:126): «عبدكم رجل اشتريت» — engine: عبدكم: فعل ماض، مبني علي الفتح، وفيه ضمير هو المفعول به، وفاعله «رج | رجل: اسم، فاعل. | اشتريت: فعل ماض، مبني علي السكون لاتصاله بضمير رفع متحرك، والت
+
+## 66. tabi · bab — 1 fail
+- jami l. 2405 (p. 1:333): «يا أيها الرجل الظريف» — engine: يا: حرف نداء، لا محل له من الاعراب. | أيها: اسم، مبني لا يتغير اخره. | الرجل: اسم، نعت. | الظريف: اسم، نعت.
+
+## 67. kalam · bab — 1 fail
+- jami l. 3012 (p. 1:419): «قرأت إلا يوم كذا» — engine: قرأت: فعل ماض، مبني علي الفتح، والتاء ضمير متصل مبني في محل رفع فا | إلا: حرف لا محل له من الاعراب. | يوم: اسم، ظرف — مفعول فيه. | كذا: حرف لا محل له 
+
+## 68. jumla · bab — 1 fail
+- jami l. 3507 (p. 2:35): «جاءني رجل اضربه» — engine: جاءني: فعل ماض، مبني علي الفتح، وفيه ضمير هو المفعول به، وفاعله «رج | رجل: اسم، فاعل. | اضربه: فعل امر، مبني علي السكون، وفيه ضمير هو المفعول به، والف
+
+## 69. istifham · bab — 1 fail
+- jami l. 4236 (p. 2:128): «متى عهدك بفلان» — engine: متى: اسم استفهام، مبني لا يتغير اخره. | عهدك: فعل ماض، مبني علي الفتح، وفيه ضمير هو المفعول به، والفاعل ضم | بفلان: اسم، مجرور بحرف الجر.
+
+## 70. nafy · bab — 1 fail
+- jami l. 5163 (p. 2:247): «زرني فأكرمك» — engine: زرني: فعل امر، مبني علي السكون، والفاعل ضمير مستتر وجوبا تقديره «ا | فأكرمك: فعل ماض، مبني علي الفتح، وفيه ضمير هو المفعول به، والفاعل ضم
+
+## 71. ikhtisas · bab — 1 fail
+- qatr_sharh l. 859 (p. 189): «ضرب ضرب شَدِيد وصيم زمن طَوِيل وَاعْتَكف مَكَان حسن» — engine: ضرب: فعل ماض، مبني علي الفتح، وفاعله «واعتكف». | ضرب: اسم، مفعول مطلق. | شَدِيد: اسم، مجرور وعلامه جره الكسره الظاهره، نعت. | وصيم: اسم، نعت، وهو مضاف
+
+## 72. maful-maah · bab — 1 fail
+- qatr_sharh l. 1092 (p. 232): «على الْأَصَح فيهمَا وَالثَّانيَِة أَن» — engine: على: حرف جر، لا محل له من الاعراب. | الْأَصَح: اسم، منصوب وعلامه نصبه الفتحه الظاهره. | فيهمَا: حرف جر، لا محل له من الاعراب، والضمير المتصل به مبني ف

@@ -1,0 +1,10 @@
+v376-LLM — the difficulty of an unseen text (tools/ml/level376.py): 148 packages, 142 story groups, levels {1: 15, 2: 18, 3: 17, 4: 34, 5: 34, 6: 30}
+  method                                     mean error within a level rank corr.
+  always the middle level                          1.24          60.6%       0.00
+  words a sentence, one line                       1.14          47.6%       0.35
+  words a sentence + rare words                    1.03          56.9%       0.52
+  all ten features, a straight line                0.84          66.3%       0.66
+  small network (10-8-1, five averaged)            0.88          67.1%       0.65
+  the network's error is smaller than «words a sentence, one line» by 0.258 levels (95 % of the splits: -0.033 … 0.558); better in 18 of 20 splits
+  the network's error is smaller than «words a sentence + rare words» by 0.143 levels (95 % of the splits: -0.077 … 0.487); better in 16 of 20 splits
+  the network's error is smaller than «all ten features, a straight line» by -0.039 levels (95 % of the splits: -0.276 … 0.239); better in 5 of 20 splits

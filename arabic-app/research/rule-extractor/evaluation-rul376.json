@@ -1,0 +1,168 @@
+{
+ "_": "v376-RUL — the four books fed in this round: the rule records read by hand (by the agent, not a teacher), 100 drawn at random from each book, all 84 of al-Ājurrūmiyya. precision = the record states a rule that can stand; what is no rule is mostly a reason, an example's gloss or a piece cut from its head. The term of a record: 'term_unseen' was scored with the term reader as it stood before any of that book's misses was read, 'term_before' is the older reader on the same records, 'term_after' is what ships now and is not an unseen figure.",
+ "tuning books of the term reader": {
+  "books": [
+   "ibn_aqil",
+   "qatr_sharh",
+   "radi_shafiya"
+  ],
+  "seed": 901,
+  "term_before": [
+   65,
+   134
+  ],
+  "term_after": [
+   116,
+   134
+  ]
+ },
+ "mufassal (seed 377)": {
+  "precision": [
+   86,
+   100
+  ],
+  "not_rules": [
+   "mufassal:2469.1",
+   "mufassal:723.1",
+   "mufassal:1043.6",
+   "mufassal:1143.1",
+   "mufassal:2009.3",
+   "mufassal:1283.3",
+   "mufassal:2415.1",
+   "mufassal:321.1",
+   "mufassal:1844.1",
+   "mufassal:328.1",
+   "mufassal:538.3",
+   "mufassal:1452.1",
+   "mufassal:744.1",
+   "mufassal:2406.4"
+  ],
+  "term_before": [
+   42,
+   86
+  ],
+  "term_unseen": [
+   60,
+   86
+  ],
+  "term_after": [
+   80,
+   86
+  ],
+  "note": "the frozen term reader scored first; the seven misses that came from the heading reader were read afterwards and the reader mended, so the last figure is not an unseen one"
+ },
+ "mumti (seed 378)": {
+  "precision": [
+   74,
+   100
+  ],
+  "not_rules": [
+   "mumti:1171.3",
+   "mumti:496.5",
+   "mumti:445.1",
+   "mumti:2786.1",
+   "mumti:2086.2",
+   "mumti:3735.3",
+   "mumti:2982.2",
+   "mumti:3660.1",
+   "mumti:2581.1",
+   "mumti:464.2",
+   "mumti:3699.1",
+   "mumti:1801.1",
+   "mumti:3473.3",
+   "mumti:2339.2",
+   "mumti:1620.3",
+   "mumti:2916.2",
+   "mumti:1192.4",
+   "mumti:3728.3",
+   "mumti:3461.2",
+   "mumti:28.1",
+   "mumti:474.2",
+   "mumti:1414.3",
+   "mumti:65.2",
+   "mumti:489.2",
+   "mumti:81.1",
+   "mumti:1804.1"
+  ],
+  "term_before": [
+   33,
+   74
+  ],
+  "term_unseen": [
+   51,
+   74
+  ],
+  "term_after": [
+   61,
+   74
+  ],
+  "note": "as al-Mufaṣṣal: the heading reader was mended after its misses were read; one record of the sample is no longer drawn after the mend"
+ },
+ "awdah (seed 381)": {
+  "precision": [
+   80,
+   100
+  ],
+  "not_rules": [
+   "awdah:4329.2",
+   "awdah:4739.1",
+   "awdah:5010.6",
+   "awdah:4805.1",
+   "awdah:1066.3",
+   "awdah:3688.3",
+   "awdah:5204.2",
+   "awdah:3635.2",
+   "awdah:4025.3",
+   "awdah:2826.1",
+   "awdah:4641.2",
+   "awdah:892.2",
+   "awdah:5021.3",
+   "awdah:2209.1",
+   "awdah:1390.1",
+   "awdah:1912.1",
+   "awdah:5268.2",
+   "awdah:4320.2",
+   "awdah:330.2",
+   "awdah:4316.2"
+  ],
+  "term_before": [
+   34,
+   80
+  ],
+  "term_unseen": [
+   66,
+   80
+  ],
+  "term_after": [
+   69,
+   80
+  ],
+  "note": "a first draw (seed 380) showed the editor's bracketed headings read as statements (10 of 100); the reader was mended and a FRESH sample drawn. The verdicts were read twice: the first count said 86, the second reading took out six more records that lack their condition or their head (41, 77, 78, 81, 98, 99). 'term_after' is with the reader mended once more (a chapter ends with the print's running head), after the sample was read"
+ },
+ "ajurrumiyya (seed 379)": {
+  "precision": [
+   79,
+   84
+  ],
+  "not_rules": [
+   "ajurrumiyya:66.1",
+   "ajurrumiyya:193.1",
+   "ajurrumiyya:183.1",
+   "ajurrumiyya:129.1",
+   "ajurrumiyya:79.1"
+  ],
+  "term_before": [
+   45,
+   79
+  ],
+  "term_unseen": [
+   50,
+   79
+  ],
+  "term_after": [
+   66,
+   79
+  ],
+  "note": "the whole book, not a sample. Three chapter words (the unnamed doer, the marks of iʿrāb, the Ḥijāzī mā) were added to chapter.py AFTER its misses were read: 50 is the unseen figure, 66 is not"
+ }
+}

@@ -47,3 +47,22 @@ another licence carries that base's terms whatever its own card says. «Fits a T
    Run 2 on the same DEV with the same evaluator. The figures decide, not the names.
 No model is shipped in the app by this round; the adapter is a file the owner keeps. Whatever base is chosen, its licence text is saved
 next to the adapter (the notebook's `args.json` names the base).
+
+## Second look, 2026-12-23 (v376-LLM) — what huggingface.co published since
+Asked again through the hub's own API, organisation by organisation, licence read from each model card. Some lists answered «too many requests»
+(ALLaM-AI, MiniCPM, the language filter «ar»): those stay unchecked.
+
+| Model | Licence | Size | Arabic / Turkish | Why (not) |
+|---|---|---|---|---|
+| **Qwen/Qwen3-1.7B** (rev. 70d244cc) | Apache-2.0, LICENSE file present | 2.0 B | both | **kept: the base.** Downloaded here, checksums equal the hub's; fp16 is safe (largest activation 14,872 of 65,504) |
+| Qwen/Qwen3-4B-Instruct-2507 (rev. cdbee75f) | Apache-2.0 | 4.0 B | both | second choice, two sittings on a T4 |
+| Qwen4 (35B-A3B only) | Apache-2.0 | 35 B | both | too large for a T4; no small Qwen4 is public |
+| ibm-granite/granite-4.1-3b, granite-4.0-micro | Apache-2.0 | 3.4 B | Arabic named, Turkish not | larger, and the explanations are Turkish |
+| microsoft/Aion-1.0-Instruct-2.3B | MIT | 2.3 B | neither | — |
+| allenai/olmicro (0.3–2.7 B) | Apache-2.0 | | English only | — |
+| HuggingFaceTB/SmolLM3-3B | Apache-2.0 | 3.1 B | a little Arabic, no Turkish | — |
+| Qwen/Qwen3.5-2B | Apache-2.0 | 2 B | both | a picture-and-text architecture: more parts to fail for a first run |
+| LiquidAI LFM3, NVIDIA Nemotron, ytu CulTURLU-Gemma, EuroLLM (gated) | other / gemma / gated | | | excluded: not Apache-2.0 or MIT, or not readable without an account |
+| ALLaM-7B | still no LICENSE file | 7 B | Arabic | excluded as before |
+
+**Unchanged recommendation: Qwen3-1.7B.**

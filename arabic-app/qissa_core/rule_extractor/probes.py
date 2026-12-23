@@ -126,6 +126,13 @@ class ProbeBuilder:
             s = next((s for s in sents if w in words(s)), None)
             if s and c and c.role:
                 out.append(Probe("office", r.id, s=s, w=next(z for z in s.split() if norm(z).strip("،.:؛») ") == w) if any(norm(z).strip("،.:؛») ") == w for z in s.split()) else x["w"], want=c.role, strong=True))
+        if r.about is not None:                          # a woven commentary: each example's own office, not the statement's subject
+            strong = {p.s for p in out}
+            for x in r.about if r.is_rule and not r.schools else []:
+                role = self.voc.concepts[x["term"]].role
+                if role and x["term"] in OFFICES and x["ar"] in sents and x["ar"] not in strong:
+                    out.append(Probe("bab", r.id, s=x["ar"], want=role))
+            return out
         if not out and r.is_rule and r.term and r.term["id"] in OFFICES and (r.term["via"] != "section" or r.lang == "tr") and not any(x.get("neg") for x in r.rulings) and not r.schools and not r.exceptions:
             role = self.voc.concepts[r.term["id"]].role
             if role and sents:
@@ -136,6 +143,8 @@ class ProbeBuilder:
     def sarf(self, r: RuleRecord) -> List[Probe]:
         out: List[Probe] = []
         for o in r.origins:
+            if o["w"][:1] in "وف" and norm(o["asl"])[:1] not in ("و", "ف") and norm(o["w"][1:])[:1] == norm(o["asl"])[:1]:      # «وقيلَ أصلُه قُوِلَ»: the joiner is the author's
+                o = {**o, "w": re.sub("^[وف][\u064b-\u0652]*", "", o["w"])}
             if o["w"] and vowelled(o["asl"], 2) and vowelled(o["w"], 1) and " " not in o["w"] + o["asl"] and "..." not in o["asl"] and is_origin(o["w"], o["asl"]):
                 out.append(Probe("ilal", r.id, w=o["w"], s=o["asl"], strong=True))
         out += self.pairs(r)

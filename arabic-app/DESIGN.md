@@ -1295,3 +1295,19 @@ as that title, not a pill); interface text inside a sheet is in the UI face — 
 translations and the note titles; `--muted` is the theme's soft ink (it was never defined); a control in a dense row keeps
 its size and gets v320's invisible 44 px hit area, a control in a sheet grows; radii are `--r-sm` / `--r-md` / `--r-full`
 (no literal 10 px); a segmented row that wraps has card corners; Arabic in a list is never under 1 rem.
+
+## v376 — the answer dock, the end of a round, and quiet rewards
+
+- **One place for the answer.** A judged question answers in `.dock376`, at the bottom of the sheet above the thumb bar: verdict (icon, word and a solid or dashed line: colour is never alone), the right answer after a miss,
+  «Show the rule», and «Next». Nothing above it moves: the chip sits on the option's edge.
+- **A round ends on what was learned.** Missed first, each with its rule; then what was held; one primary button (the missed ones again, else a new round). Speed is never shown.
+- **Motion answers a tap, once, under 300 ms**, only under `prefers-reduced-motion: no-preference` and only inside `.fx376`. Text that holds a verse or a ḥadīth gets no motion, no run and no sound (`Joy376.sacred`, `Chap376.calm`).
+- **A reward is information**: a rule now held, a proverb read, a chapter on the path. No loss, no countdown, no chance, no rank. A goal left undone is simply gone tomorrow.
+- **A lab opens on a result**: an example its engine has worked, two more, «Your turn». Never over the learner's own text. A note longer than two lines is folded.
+- **A tick means «all of it».** On the road (`.rihle378`) the tick stands only where every story of the level is read. A level gone past has a dashed ring and the word «geçildi»; unread stories are offered («18 hikâye açık»), never counted against the learner.
+- **The road's boxes are fixed** (390×260 with a picture, 390×150 without; mark at x = 112 / 278). The picture is v377-ART's `Scene377`; everything works without it.
+- **A newcomer's first questions are calm** (`Place378.FROM` / `NOT`): tales, proverbs, lives, everyday sentences; no creed, worship, ruling, verse, ḥadīth or killing.
+- **A miss is a step, not a verdict**: `.kh378` shows the five steps of the reasoning and marks the one that broke (dark disc), with a sentence and its rule under it.
+- **A slip comes back in another sentence** (`.slip378`), answered by tapping the word. A wrong tap has one button only.
+- **The masʾala map** (`.ms378`) is quiet: lines, no colour code beyond one filled chip for farḍ, no count, no reward; the book's note stands over it.
+- Progress in a round and in a story is drawn as plain segments (`.seg376`). Beads were tried and dropped: too near to an object of worship.
