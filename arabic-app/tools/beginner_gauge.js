@@ -48,7 +48,7 @@ async function capture(out) {
           else { out.push({ w, sf: "none", id: g.id, x: "closed: " + sheetInner.innerText.replace(/\s+/g, " ").slice(0, 120) }); break; } }
         for (const st of STORIES.filter(s => s.level === r.lv)) for (const ch of st.chapters || []) { CAP = null; try { startChapterCheck(st, ch); } catch (e) {} if (CAP) put("check", st.id + "|" + chN(ch), CAP); }
       }
-      if ((!only || only === "steps") && typeof Ilk379 !== "undefined") for (let k = 0; k < 3; k++) for (const x of Ilk379.gauge(k)) out.push(Object.assign({ w, sf: "steps", k }, x));
+      if ((!only || only === "steps") && typeof Ilk379 !== "undefined") for (let k = 0; k < (Ilk379.data() || { steps: [] }).steps.length; k++) for (const x of Ilk379.gauge(k)) out.push(Object.assign({ w, sf: "steps", k }, x));
       runQuiz = real; return out;
     }, { w, r: R[w], only, seed: +opt("seed", 1) + w.charCodeAt(0) });
     rows.forEach(r => fs.writeSync(fd, JSON.stringify(r) + "\n")); console.log(w, rows.length, "rows,", rows.filter(r => r.o).length, "questions"); await c.close();

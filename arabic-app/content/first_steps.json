@@ -212,24 +212,25 @@
   {
    "id": "kim-yapti", "ar": "كَتَبْتُ", "en": "Who did it?", "tr": "Kim yaptı?", "min": 5,
    "aim": { "en": "See from the ending of the verb who did it", "tr": "İşi kimin yaptığını fiilin sonundan anla" },
-   "pool": { "v": ["kataba", "fataha", "dakhala"] },
+   "pool": { "v": ["kataba", "fataha", "dakhala", "samia"] },
    "items": [
     { "k": "card", "f": "$v0.v3m", "note": { "en": "The plain form: he did it. The Emsile begins here too.", "tr": "En yalın hâl: o yaptı (erkek). Emsile de buradan başlar." }, "known": 1 },
     { "k": "f2g", "f": "$v0.v3m", "x": ["$v1.v3m"], "ph": "half" },
+    { "k": "card", "f": "$v1.v3m", "note": { "en": "The same pattern, another verb.", "tr": "Aynı kalıp, başka bir fiil." }, "known": 1 },
+    { "k": "g2f", "f": "$v1.v3m", "x": ["$v0.v3m"], "ph": "half" },
     { "k": "card", "f": "$v0.v3f", "note": { "en": "ـتْ at the end: she did it.", "tr": "Sonda ـتْ: o yaptı (kadın)." } },
     { "k": "g2f", "f": "$v0.v3f", "x": ["$v0.v3m"], "ph": "half" },
-    { "k": "f2g", "f": "$v1.v3m", "x": ["$v1.v3f"], "ph": "half" },
     { "k": "card", "f": "$v0.v2m", "note": { "en": "ـتَ at the end: you did it, said to a man.", "tr": "Sonda ـتَ: sen yaptın (erkeğe)." } },
     { "k": "f2g", "f": "$v1.v2m", "x": ["$v1.v3m", "$v1.v3f"] },
     { "k": "card", "f": "$v0.v2f", "note": { "en": "ـتِ at the end: you did it, said to a woman.", "tr": "Sonda ـتِ: sen yaptın (kadına)." } },
     { "k": "fin", "f": "$v0.v2f", "x": ["$v0.v2m"], "ph": "half" },
     { "k": "card", "f": "$v0.v1", "note": { "en": "ـتُ at the end: I did it.", "tr": "Sonda ـتُ: ben yaptım." } },
-    { "k": "fin", "f": "$v2.v1", "x": ["$v2.v2m"], "ph": "half" },
+    { "k": "fin", "f": "$v1.v1", "x": ["$v1.v2m"], "ph": "half" },
     { "k": "f2g", "f": "kitab.i", "x": ["kitab.ka", "kitab.h"], "old": 1 },
-    { "k": "fin", "f": "$v1.v1", "x": ["$v1.v2m", "$v1.v2f"] },
-    { "k": "g2f", "f": "$v2.v3f", "x": ["$v2.v3m", "$v2.v1", "$v2.v2m"] },
+    { "k": "fin", "f": "$v0.v1", "x": ["$v0.v2m", "$v0.v2f"] },
+    { "k": "g2f", "f": "$v1.v3f", "x": ["$v1.v3m", "$v1.v1", "$v1.v2m"] },
     { "k": "f2g", "f": "$v0.v2m", "x": ["$v0.v1", "$v0.v2f", "$v0.v3m"] },
-    { "k": "g2f", "f": "samia.v1", "x": ["samia.v3m", "samia.v3f", "samia.v2m"] }
+    { "k": "g2f", "f": "$v1.v1", "x": ["$v1.v3m", "$v1.v3f", "$v1.v2f"] }
    ],
    "why": {
     "v3m": { "en": "{w} has no added ت: he.", "tr": "{w}: sonuna ت eklenmemiş, o (erkek)." },
