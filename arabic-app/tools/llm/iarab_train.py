@@ -19,7 +19,7 @@ a loss that is not a number stops the run at once (exit 3), out of memory leaves
 DIR holds iarab_train.jsonl / iarab_dev.jsonl (and rules_*.jsonl) as tools/llm/iarab_sft.py writes them. The prompt is tools/llm/iarab_prompt.py's,
 the loss is on the line only (the prompt's tokens are masked), the text is prompt + line + the tokenizer's end-of-sequence token.
 """
-import argparse, glob, hashlib, json, math, os, pathlib, random, sys, time, zipfile
+import re, argparse, glob, hashlib, json, math, os, pathlib, random, sys, time, zipfile
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -39,6 +39,13 @@ def chat_prompt(tok, row, with_engine, shots=()):
     except TypeError: return tok.apply_chat_template(msgs, add_generation_prompt=True, tokenize=False)
 
 
+def commit_of(A):
+    """the exact commit of the base model that was read (the hub keeps every version in a folder named after it); None for a folder on this machine"""
+    if os.path.isdir(A.base): return None
+    from transformers.utils import cached_file
+    m = re.search(r"snapshots[/\\]([0-9a-f]{40})", cached_file(A.base, "config.json", revision=A.revision) or ""); return m and m.group(1)
+
+
 def load_model(A, train):
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -54,7 +61,7 @@ def load_model(A, train):
         kw["dtype"] = torch.float16; kw["device_map"] = {"": 0} if torch.cuda.is_available() else None
     else:
         kw["dtype"] = torch.float32
-    model = AutoModelForCausalLM.from_pretrained(A.base, revision=A.revision, **kw); A.base_commit = getattr(model.config, "_commit_hash", None); print("base model revision:", A.base_commit or "(a folder on this machine)", flush=True)
+    model = AutoModelForCausalLM.from_pretrained(A.base, revision=A.revision, **kw); A.base_commit = commit_of(A); print("base model revision:", A.base_commit or "(a folder on this machine)", flush=True)
     if A.qlora and train:
         from peft import prepare_model_for_kbit_training
         model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)
@@ -79,9 +86,11 @@ def cmd_train(A):
     from transformers import Trainer, TrainingArguments, TrainerCallback
     if A.threads: torch.set_num_threads(A.threads)
     out = pathlib.Path(A.out); out.mkdir(parents=True, exist_ok=True)
-    rows = read_jsonl(A.train_file or os.path.join(A.data, "iarab_train.jsonl"))
-    if A.train_file: rows = rows[:A.train_rows or None]
-    elif A.train_rows and A.train_rows < len(rows): rows = sorted(rows, key=lambda r: sha("v372-LLM|rows|" + r["id"]))[:A.train_rows]
+    if A.train_file:      # the file is in training order: only the rows of this run are read
+        from itertools import islice
+        with open(A.train_file, encoding="utf-8") as f: rows = [json.loads(l) for l in islice((l for l in f if l.strip()), A.train_rows or None)]
+    else: rows = read_jsonl(os.path.join(A.data, "iarab_train.jsonl"))
+    if not A.train_file and A.train_rows and A.train_rows < len(rows): rows = sorted(rows, key=lambda r: sha("v372-LLM|rows|" + r["id"]))[:A.train_rows]
     if A.rules and os.path.exists(os.path.join(A.data, "rules_train.jsonl")): rows += read_jsonl(os.path.join(A.data, "rules_train.jsonl"))
     random.Random(372).shuffle(rows)
     tok, model = load_model(A, train=True)
@@ -102,8 +111,10 @@ def cmd_train(A):
         def __len__(self): return len(X)
         def __getitem__(self, i): return X[i]
 
+    big = [1] * A.accum
     def collate(b):
         n = max(len(x["input_ids"]) for x in b); pad = tok.pad_token_id
+        if A.probe and big: big.pop(); n = A.max_len      # the quick proof: the first step is as large as the largest the training can meet, so that memory runs out here or not at all
         ids = [x["input_ids"] + [pad] * (n - len(x["input_ids"])) for x in b]
         lab = [x["labels"] + [-100] * (n - len(x["labels"])) for x in b]
         att = [[1] * len(x["input_ids"]) + [0] * (n - len(x["input_ids"])) for x in b]
@@ -112,7 +123,7 @@ def cmd_train(A):
     class Speed(TrainerCallback):   # measured tokens a second and the time left — printed, and kept in RUN/speed.jsonl
         def __init__(self): self.t0 = None; self.s0 = 0
         def on_step_begin(self, args, state, control, **kw):
-            if self.t0 is None: self.t0 = time.time(); self.s0 = state.global_step
+            if self.t0 is None or (A.probe and state.global_step == 1): self.t0 = time.time(); self.s0 = state.global_step
         def on_log(self, args, state, control, logs=None, **kw):
             if logs and "loss" in logs and (not math.isfinite(float(logs["loss"])) or (float(logs["loss"]) == 0.0 and state.global_step > 1)):
                 print("!! the loss is not a number (%s) — the run stops here" % logs["loss"], flush=True); os._exit(3)
@@ -140,7 +151,7 @@ def cmd_train(A):
     print("resuming from", last[-1] if last else "(the start)", flush=True)
     try: tr.train(resume_from_checkpoint=last[-1] if last else None)
     except torch.cuda.OutOfMemoryError as e: print("!! out of GPU memory:", str(e)[:200], flush=True); os._exit(4)
-    if gpu: print("most GPU memory used: %.1f GB" % (torch.cuda.max_memory_allocated() / 1e9), flush=True)
+    if gpu: print("most GPU memory used: %.1f GB of %.1f GB" % (torch.cuda.max_memory_reserved() / 1e9, torch.cuda.get_device_properties(0).total_memory / 1e9), flush=True)
     model.save_pretrained(str(out / "adapter")); tok.save_pretrained(str(out / "adapter"))
     (out / "args.json").write_text(json.dumps({k: v for k, v in vars(A).items() if k != "func"}, indent=1))
     with open(out / "log.jsonl", "w") as f:
@@ -191,7 +202,7 @@ def cmd_export(A):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("train", "generate"):
-        s = sub.add_parser(name); s.add_argument("--data", required=True); s.add_argument("--base", required=True); s.add_argument("--revision", help="the exact commit of the base model on the hub"); s.add_argument("--qlora", action="store_true")
+        s = sub.add_parser(name); s.add_argument("--data", required=True); s.add_argument("--base", required=True); s.add_argument("--probe", action="store_true", help="pad the first step to --max-len (memory test); that step is not in the speed"); s.add_argument("--revision", help="the exact commit of the base model on the hub"); s.add_argument("--qlora", action="store_true")
         s.add_argument("--with-engine", action="store_true"); s.add_argument("--threads", type=int, default=0)
         s.add_argument("--fp16", action="store_true"); s.add_argument("--gc", action="store_true")
     t = sub.choices["train"]; t.add_argument("--train-file"); t.add_argument("--out", required=True); t.add_argument("--rules", action="store_true"); t.add_argument("--train-rows", type=int, default=0)

@@ -210,7 +210,7 @@ if __name__ == "__main__":
     for n in ("facts", "check", "measure"): s = sub.add_parser(n); s.add_argument("--rows", required=True); s.add_argument("--out"); s.add_argument("--facts"); s.add_argument("--fixed"); s.add_argument("--train"); s.add_argument("--write"); s.add_argument("--strict", action="store_true"); s.add_argument("--pred", nargs="*")
     A = ap.parse_args()
     if A.cmd == "facts":
-        R = [r for r in rd(A.rows) if r["task"] in ("irab", "why", "hint", "fix")]; it = {}
+        R = [r for r in rd(A.rows) if r["task"] in ("irab", "why", "hint", "fix") and r["form"] not in ("questions", "mistake")]; it = {}
         for r in R: it[r["id"].split("#")[0] if r["task"] == "irab" else r["id"] + "|s"] = sentence(r)[0]
         facts(it.items(), A.out)
         if A.pred or A.fixed: P = {d["id"]: d["pred"] for d in rd(A.pred[0])} if A.pred else {r["id"]: r["output"] for r in R}; facts(corrected(R, P), A.fixed or A.out + ".fixed")

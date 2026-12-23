@@ -16,6 +16,8 @@ import argparse, json, os, pathlib, re, shutil, subprocess, sys, time, zipfile
 HERE = pathlib.Path(__file__).resolve().parent
 MODES = {"fp16": ["--fp16"], "fp16-gc": ["--fp16", "--gc"], "qlora": ["--qlora"], "cpu": []}
 BS, ACCUM = 8, 2
+SAFE = 4.0      # hours for the whole evening, cells 4 to 8. A choice, not a measurement: Colab promises the free GPU for no fixed time
+FULL = re.compile("out of (?:GPU )?memory|OutOfMemory", re.I)
 
 
 def say(*a): print(*a, flush=True)
@@ -24,15 +26,25 @@ def say(*a): print(*a, flush=True)
 def run(cmd, log=None):
     """a child process: its lines are shown as they come and kept; → (exit code, text)"""
     p = subprocess.Popen([sys.executable] + [str(c) for c in cmd], cwd=str(HERE), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace"); L = []
+    keep = open(log, "w", encoding="utf-8") if log else None      # line by line: a killed step leaves its log
     for l in p.stdout:
         L.append(l); m = re.search(r"speed: (\{.*\})", l)
+        if keep: keep.write(l); keep.flush()
         if m:
             d = json.loads(m.group(1))
             if "loss" in d: print("    adım %d / %d · loss %.3f · saniyede %d token · kalan %.2f saat (hours_left)" % (d["step"], d["of"], d["loss"], d["tokens_per_s"], d["hours_left"]), flush=True)
         elif re.search(r"resuming|base model revision|examples|trainable|adapter →|generate:|  \d+ / \d+|!!|Error|error:|GPU memory", l): print("   ", l.rstrip()[:200], flush=True)
     p.wait()
-    if log: pathlib.Path(log).write_text("".join(L), encoding="utf-8")
+    if keep: keep.close()
     return p.returncode, "".join(L)
+
+
+def why(rc, txt):
+    """what a failed step says of itself; a process that was killed says nothing, so it is said here"""
+    e = re.findall(r"!!.*|\w*Error.*", txt)
+    if e: return e[-1][:200]
+    if rc in (-9, 137): return "program mesaj vermeden KAPATILDI (kod %s): bilgisayarın belleği (RAM) dolmuş ya da Colab onu durdurmuş" % rc
+    return "program mesaj vermeden kapandı (kod %s)" % rc
 
 
 def paths(A):
@@ -40,7 +52,7 @@ def paths(A):
 
 
 def train_cmd(A, mode, out, rows, steps=0, save=200, log=10):
-    c = ["iarab_train.py", "train", "--data", "data", "--train-file", "data/edu_train.jsonl", "--base", A.base, *(["--revision", A.revision] if A.revision else []), "--out", out, "--train-rows", rows, "--bs", 2 if A.cpu else BS, "--accum", ACCUM, "--max-len", 640, "--save-every", save, "--log-every", log, "--warmup", 5 if steps else 30]
+    c = ["iarab_train.py", "train", "--data", "data", "--train-file", "data/edu_train.jsonl", "--base", A.base, *(["--revision", A.revision] if A.revision else []), "--out", out, "--train-rows", rows, "--bs", 2 if A.cpu else BS, "--accum", ACCUM, "--max-len", 320 if A.cpu else 640, "--save-every", save, "--log-every", log, "--warmup", 5 if steps else 30]
     return c + (["--max-steps", steps] if steps else []) + MODES[mode] + (["--threads", A.threads] if A.threads else [])
 
 
@@ -62,24 +74,32 @@ def quick(A):
     t0 = time.time(); n1, n2 = (3, 5) if A.cpu else (40, 50); found = None
     for mode in (["cpu"] if A.cpu else ["fp16", "fp16-gc", "qlora"]):
         tmp = HERE / ("quick_" + mode); shutil.rmtree(tmp, ignore_errors=True); say("\n1/4 · Deneme eğitimi, yol: %s (%d adım)" % (mode, n1))
-        rc, txt = run(train_cmd(A, mode, tmp, 1200, n1, n1, 1 if A.cpu else 10), R / ("quick_%s.log" % mode))
+        rc, txt = run(train_cmd(A, mode, tmp, 1200, n1, n1, 1 if A.cpu else 10) + ["--probe"], R / ("quick_%s.log" % mode))
         if rc == 0 and (tmp / "adapter").exists(): found = mode; break
-        say("   bu yol olmadı (kod %s): %s" % (rc, (re.findall(r"!!.*|\w*Error.*", txt) or ["?"])[-1][:200])); say("   → sıradaki yol deneniyor")
+        say("   bu yol olmadı: " + why(rc, txt)); say("   → sıradaki yol deneniyor" if mode not in ("cpu", "qlora") else "   → denenecek başka yol yok")
     txt0 = txt
-    if not found: sys.exit("OLMADI — hiçbir yol çalışmadı. Bu klasördeki quick_*.log dosyalarını geri gönderin: %s" % R)
+    if not found: sys.exit("OLMADI — hiçbir yol çalışmadı. Son sebep: %s.\nNe yapmalı: Çalışma zamanı → «Çalışma zamanını yeniden başlat», sonra hücreleri baştan bir kez daha çalıştırın. Yine olmazsa bu klasördeki quick_*.log dosyalarını geri gönderin: %s" % (why(rc, txt), R))
     sp = [json.loads(l) for l in open(tmp / "speed.jsonl")]; tps = sp[-1]["tokens_per_s"]; per = sp[-1]["s_per_step"]; m = re.search(r"train examples (\d+).*?([\d.]+) M tokens", txt); mean = float(m.group(2)) * 1e6 / int(m.group(1))
     say("\n2/4 · Yarıda kalma denemesi: aynı eğitim kapandığı yerden sürüyor mu?")
     rc, txt = run(train_cmd(A, found, tmp, 1200, n2, n1, 1 if A.cpu else 5), R / "quick_resume.log")
-    if rc or "resuming from" not in txt or "checkpoint-%d" % n1 not in txt: sys.exit("OLMADI — kaldığı yerden sürdüremedi. Geri gönderin: %s" % (R / "quick_resume.log"))
+    if rc or "resuming from" not in txt or "checkpoint-%d" % n1 not in txt: sys.exit("OLMADI — kaldığı yerden sürdüremedi (%s). Geri gönderin: %s" % (why(rc, txt) if rc else "kayıt bulunamadı", R / "quick_resume.log"))
     say("   evet, sürüyor."); say("\n3/4 · Cevap yazma denemesi"); f, P = panel(A); t1 = time.time(); g = tmp / "try.jsonl"; k = 4 if A.cpu else 32
     rc, txt = run(gen_cmd(A, found, g, f, tmp, k), R / "quick_generate.log")
-    if rc: sys.exit("OLMADI — cevap yazamadı. Geri gönderin: %s" % (R / "quick_generate.log"))
+    if rc: sys.exit("OLMADI — cevap yazamadı (%s). Geri gönderin: %s" % (why(rc, txt), R / "quick_generate.log"))
     secs = time.time() - t1; say("\n4/4 · Sınav kâğıdını okuma denemesi")
     rc, txt = run(["edu_eval.py", "score", "--panel", f, "--pred", g, "--out", tmp / "try.json"], R / "quick_score.log")
     if rc: sys.exit("OLMADI — puanlama çalışmadı. Geri gönderin: %s" % (R / "quick_score.log"))
     total = sum(1 for _ in open(HERE / "data/edu_train.jsonl", encoding="utf-8")); rows = 24 if A.cpu else min(total, int(tps * A.hours * 3600 * .92 / mean))
     plan = {"mode": found, "tokens_per_s": tps, "s_per_step": per, "mean_tokens": round(mean), "rows": rows, "of_rows": total, "hours": round(rows * mean / max(tps, 1) / 3600, 2), "save_every": 4 if A.cpu else max(20, int(600 / max(per, .01))), "base": A.base, "revision_asked": A.revision, "revision_used": (re.findall(r"base model revision: (\w{40})", txt0) or [None])[-1], "quick_minutes": round((time.time() - t0) / 60, 1)}
-    pf.write_text(json.dumps(plan, indent=1)); shutil.rmtree(tmp, ignore_errors=True)
+    exam = secs / k * len(P) / 3600; end6 = exam * 1.5 + plan["hours"] + .1; whole = (time.time() - t0) / 3600 + end6 + exam + .1; mem = re.search(r"most GPU memory used: ([\d.]+) GB of ([\d.]+) GB", txt0)      # × 1.5: the first exam has two worked examples in front of each question; .1 h: loading
+    plan.update(gpu_peak_gb=float(mem.group(1)) if mem else None, gpu_total_gb=float(mem.group(2)) if mem else None, projected_hours=round(whole, 2), safe_hours=SAFE); clock = lambda h: time.strftime("%H:%M", time.gmtime(time.time() + (h + 3) * 3600)); shutil.rmtree(tmp, ignore_errors=True)
+    say("\nGPU belleği: en çok %s GB / %s GB kullanıldı%s" % (mem.group(1), mem.group(2), " — sınıra yakın; yetmezse eğitim kendisi yavaş yola geçer." if float(mem.group(1)) > .9 * float(mem.group(2)) else ".") if mem else "\nGPU belleği: ölçülemedi (GPU yok).")
+    say("5. ve 6. hücreyi hemen arka arkaya çalıştırırsanız eğitim yaklaşık %s'de biter (Türkiye saati); her şey yaklaşık %.1f saat sürer." % (clock(end6), whole))
+    if whole > SAFE:
+        (R / "plan_refused.json").write_text(json.dumps(plan, indent=1))
+        less = round(A.hours - (whole - SAFE) - .1, 1); long = "OLMADI — bu plan çok uzun: her şey yaklaşık %.1f saat sürer, güvenli sınır %.1f saat; Colab oturumu iş bitmeden kapanabilir.\nNe yapmalı: " % (whole, SAFE)
+        sys.exit(long + ("3. hücrede SAAT = %.1f yazın, sonra 3. ve 4. hücreyi yeniden çalıştırın." % less if less >= .5 else "bugün eğitime başlamayın; bu GPU çok yavaş. Bu yazıyı geri gönderin."))
+    pf.write_text(json.dumps(plan, indent=1))
     say("\nHAZIR — kurulum çalışıyor.\n  yol: %s · hız: saniyede %d parça (token)\n  plan: %d satırla eğitim, yaklaşık %.1f saat; her 10 dakikada bir Drive'a kayıt\n  sınav: iki kez, her biri yaklaşık %d dakika" % (found, tps, rows, plan["hours"], max(1, round(secs / k * len(P) / 60))))
 
 
@@ -95,8 +115,9 @@ def answers(A, when):
     R = paths(A); p = the_plan(A); f, P = panel(A); out = R / (when + ".jsonl"); have = sum(1 for _ in open(out)) if out.exists() else 0
     if when == "after" and not (R / "adapter").exists(): sys.exit("Eğitim daha bitmemiş: önce eğitim hücresini çalıştırın.")
     if have < len(P):
-        rc, _ = run(gen_cmd(A, p["mode"], out, f, R if when == "after" else None, 0, 2 if when == "before" else 0), R / (when + ".log"))
-        if rc: sys.exit("OLMADI — geri gönderin: %s" % (R / (when + ".log")))
+        c = gen_cmd(A, p["mode"], out, f, R if when == "after" else None, 0, 2 if when == "before" else 0); rc, txt = run(c, R / (when + ".log"))
+        if rc and FULL.search(txt): say("  GPU belleği yetmedi; daha küçük parçalarla sürüyor (yazılmış cevaplar kalır)."); c[c.index("--bs") + 1] = 4; rc, txt = run(c, R / (when + ".log"))
+        if rc: sys.exit("OLMADI — %s.\nNe yapmalı: bu hücreyi bir kez daha çalıştırın; yazılmış cevaplar kalır. Yine olmazsa geri gönderin: %s" % (why(rc, txt), R / (when + ".log")))
     return R, f, P, out
 
 
@@ -111,8 +132,11 @@ def train(A):
     R = paths(A); p = the_plan(A)
     if (R / "adapter").exists(): say("Eğitim zaten bitmiş; sınav hücresine geçin."); return
     say("Eğitim: %d satır, yaklaşık %.1f saat. «hours_left» kalan saati gösterir. Colab koparsa hücreleri baştan yeniden çalıştırın; kaldığı yerden sürer." % (p["rows"], p["hours"]))
-    rc, _ = run(train_cmd(A, p["mode"], R, p["rows"], 0, p["save_every"], 1 if A.cpu else 20), R / "train.log")
-    if rc: sys.exit("DURDU (kod %s) — hücreyi bir kez daha çalıştırın; yine durursa şunu geri gönderin: %s" % (rc, R / "train.log"))
+    rc, txt = run(train_cmd(A, p["mode"], R, p["rows"], 0, p["save_every"], 1 if A.cpu else 20), R / "train.log")
+    if rc and FULL.search(txt) and p["mode"] == "fp16":      # the same step would fail again: go on from the last checkpoint with less memory
+        p["mode"] = "fp16-gc"; p["mode_changed"] = "GPU memory ran out"; (R / "plan.json").write_text(json.dumps(p, indent=1)); shutil.copy(R / "train.log", R / "train_memory.log")
+        say("GPU belleği yetmedi. Son kayıttan, daha az bellek isteyen (daha yavaş) yolla sürüyor."); rc, txt = run(train_cmd(A, p["mode"], R, p["rows"], 0, p["save_every"], 20), R / "train.log")
+    if rc: sys.exit("OLMADI — eğitim durdu: %s.\nNe yapmalı: bu hücreyi bir kez daha çalıştırın; son kayıttan sürer. Yine durursa geri gönderin: %s" % (why(rc, txt), R / "train.log"))
     say("Eğitim bitti.")
 
 
