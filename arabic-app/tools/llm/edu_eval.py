@@ -126,6 +126,20 @@ def sign_p(a, b, ids):
 NAME = {"irab": "İ'râb satırı", "why": "Niçin böyle biter?", "fix": "Yanlışı bul", "hint": "İpucu", "book": "Klasik kitap ibaresi"}
 
 
+# THE PASS BAR — fixed on 2026-12-23, before any model of this round was trained on a GPU; the notebook prints it before training. Do not move it after a result.
+BAR = {"tasks": 4, "wrong": 20.0, "alarm": 10.0}
+BAR_TR = ["GEÇME ŞARTI (eğitimden önce sabitlendi; dördü birden gerekir)", "  1. Beş görevin en az %d tanesi ÖĞRENDİ." % BAR["tasks"], "  2. İ'râb satırında hem kural motorundan hem kopyalama yönteminden belirgin biçimde iyi.",
+          "  3. İ'râb satırlarında yanlış oranı en çok %%%d." % BAR["wrong"], "  4. Doğru cümleye «yanlış var» deme oranı en çok %%%d." % BAR["alarm"]]
+
+
+def bar(out, A):
+    """→ [(which, passed, what was measured)]; a figure that is missing does not pass"""
+    n = sum(1 for t in NAME if (out.get(t) or {}).get("verdict") == "ÖĞRENDİ"); a, c = A["tasks"].get("irab"), A["tasks"].get("fix/clean"); w = 100 * a["wrong"] / a["n"] if a else None; f = 100 * (c["n"] - c["right"]) / c["n"] if c else None
+    better = [bool(out.get(k) and out[k].get("better")) for k in ("vs_engine", "vs_copy")]
+    return [(1, n >= BAR["tasks"], "%d görev" % n), (2, all(better), "motor: %s, kopya: %s" % tuple("iyi" if b else "iyi değil" for b in better)),
+            (3, w is not None and w <= BAR["wrong"], "–" if w is None else "%%%.1f" % w), (4, f is not None and f <= BAR["alarm"], "–" if f is None else "%%%.1f" % f)]
+
+
 def verdict(panel, before, after):
     B, A = score(panel, before), score(panel, after); eng = {r["id"]: r.get("engine_line") or "" for r in panel if r["task"] == "irab"}; G = score([r for r in panel if r["task"] == "irab"], eng)
     L = ["KARAR — model hiç görmediği hikâyelerden %d soruya cevap verdi." % len(A["_ok"]), "",
@@ -143,8 +157,10 @@ def verdict(panel, before, after):
     for key, nm, Q in (("vs_engine", "Uygulamanın kural motoru", G), ("vs_copy", "«Aynı kelimenin eski satırını kopyala» yöntemi (yapay zekâsız)", H)):
         g = Q["tasks"].get("irab")
         if not g or not a: continue
-        ids = [i for i in Q["_ok"] if i in A["_ok"]]; up, down, p = sign_p(Q["_ok"], A["_ok"], ids); out[key] = {"model": a["right"], "rival": g["right"], "n": g["n"], "p": round(p, 5)}
+        ids = [i for i in Q["_ok"] if i in A["_ok"]]; up, down, p = sign_p(Q["_ok"], A["_ok"], ids); out[key] = {"model": a["right"], "rival": g["right"], "n": g["n"], "p": round(p, 5), "better": up > down and p < .05}
         L.append("%s aynı i'râb sorularında: %.1f%% doğru; model: %.1f%% doğru. %s" % (nm, 100 * g["right"] / g["n"], 100 * a["right"] / a["n"], "Model daha iyi." if up > down and p < .05 else "Model daha KÖTÜ." if down > up and p < .05 else "Aradaki fark kesin değil."))
+    K = bar(out, A); out["bar"] = {"limits": BAR, "results": K, "passed": all(k[1] for k in K)}
+    L += [""] + BAR_TR + ["  → " + " · ".join("%d %s (%s)" % (i, "geçti" if ok else "KALDI", m) for i, ok, m in K), "GENEL: %s" % ("GEÇTİ" if out["bar"]["passed"] else "KALDI")]
     L += ["", "SONUÇ: %s" % ("Eğitim işe yaradı: %d görevin %d tanesini öğrendi." % (judged, good) if good >= max(1, judged - 1) else "Eğitim kısmen işe yaradı: %d görevin %d tanesini öğrendi." % (judged, good) if good else "Eğitim işe yaramadı."),
           "Bu model uygulamaya KONMAZ. Dosyayı geri gönderin; satırlar önce kapıdan, sonra hocadan geçer."]
     return "\n".join(L), {"before": B, "after": A, "engine": G, "copy": H, "tests": out}

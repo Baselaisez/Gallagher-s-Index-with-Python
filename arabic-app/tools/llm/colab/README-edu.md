@@ -36,6 +36,10 @@ sürer (yaklaşık her 10 dakikada bir kayıt yapılır). «GPU kotası doldu» 
 - **«sonra yanlış»** en önemli sayıdır: modelin kitaba aykırı söz söyleme oranı.
 - Altındaki iki satır modeli iki basit yöntemle karşılaştırır: uygulamanın kural motoru ve «aynı kelimenin eski satırını kopyala». Model bunları
   geçemezse işe yaramıyor demektir; bunu da açıkça yazar.
+- **GENEL: GEÇTİ / KALDI.** Geçme şartı eğitimden önce yazıldı ve 5'inci hücrede, eğitim başlamadan ekrana çıkar. Dördü birden gerekir:
+  (1) beş görevin en az dördü ÖĞRENDİ; (2) i'râb satırında kural motorundan da kopyalamadan da belirgin biçimde iyi; (3) i'râb satırlarında
+  yanlış en çok %20 (kural motorunda bu %42); (4) doğru cümleye «yanlış var» deme en çok %10. **KALDI da değerli bir cevaptır.**
+  GEÇTİ, «öğrenciye gösterilir» demek değildir: satırlar yine kapıdan ve hocadan geçer.
 - Sorular, modelin eğitimde **hiç görmediği hikâyelerdendir**. Sizin sınav cümleleriniz ve kilitli testler bu pakette yoktur.
 
 ## Burada denenemeyen şeyler

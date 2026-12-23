@@ -99,7 +99,11 @@ def answers(A, when):
     return R, f, P, out
 
 
-def before(A): R, f, P, out = answers(A, "before"); say("Eğitimden ÖNCEKİ cevaplar kaydedildi:", out)
+def before(A):
+    from edu_eval import BAR, BAR_TR
+    R = paths(A); g = R / "bar.json"
+    if not g.exists(): g.write_text(json.dumps({"bar": BAR, "written": time.strftime("%Y-%m-%d %H:%M:%S"), "trained": (R / "adapter").exists()}))
+    say("\n".join(BAR_TR) + "\n"); R, f, P, out = answers(A, "before"); say("Eğitimden ÖNCEKİ cevaplar kaydedildi:", out)
 
 
 def train(A):
