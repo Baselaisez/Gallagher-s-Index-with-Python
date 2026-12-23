@@ -411,7 +411,22 @@
     "condition with man or mata": [
      "1:s11:1 فَمَنْ"
     ]
-   }
+   },
+   "faults": [
+    {
+     "at": [
+      "1:s6:1",
+      "1:s6:5"
+     ],
+     "engine_does": "raises the verb: the command stands before a full stop",
+     "right": "the answer of a command, the fa dropped: jussive",
+     "book": {
+      "file": "research/sources/sharh-qatr-al-nada-src.txt",
+      "line": 325,
+      "ar": "فَإِن سَقَطت الْفَاء بعد الطّلب وَقصد الْجَزَاء جزم نَحْو قَوْله تَعَالَى قل تَعَالَوْا أتل"
+     }
+    }
+   ]
   },
   {
    "passage": "bayan-al-rajul-fi-al-bir",
@@ -965,7 +980,57 @@
     "noun of the la that denies the kind": [
      "2:s5:6 بُدَّ"
     ]
-   }
+   },
+   "faults": [
+    {
+     "at": [
+      "1:s8:9"
+     ],
+     "engine_does": "reads the clause after this إِذَا as annexed to it",
+     "right": "it is the إِذَا of surprise after «بَيْنَمَا»: it wants no answer and nothing is annexed to it",
+     "book": {
+      "file": "research/sources/mughni-al-labib-src.txt",
+      "line": 897,
+      "ar": "أَن تكون للمفاجأة فتختص بالجمل الاسمية وَلَا تحْتَاج لي جَوَاب وَلَا تقع فِي الِابْتِدَاء وَمَعْنَاهَا الْحَال لَا الِاسْتِقْبَال"
+     }
+    },
+    {
+     "at": [
+      "1:s5:9"
+     ],
+     "engine_does": "takes «فَاهُ» for a sound noun with fatha",
+     "right": "with no mim, «فو» is one of the six nouns: nasb by the alif",
+     "book": {
+      "file": "research/sources/sharh-ibn-aqil-src.txt",
+      "line": 451,
+      "ar": "زوال الميم منه نحو هذا فوه ورأيت فاه ونظرت إلى فيه"
+     }
+    },
+    {
+     "at": [
+      "1:s8:1"
+     ],
+     "engine_does": "gives «بَيْنَمَا» tanwin and calls it a mubtada",
+     "right": "the zarf «بين» with an extra ma, annexed to the clause",
+     "book": {
+      "file": "research/sources/mughni-al-labib-src.txt",
+      "line": 3481,
+      "ar": "وَقيل مَا زَائِدَة وَبَين مُضَافَة إِلَى الْجُمْلَة"
+     }
+    },
+    {
+     "at": [
+      "2:s3:10"
+     ],
+     "engine_does": "makes the adjective of a jarr noun the khabar of kana",
+     "right": "an adjective follows the noun it describes",
+     "book": {
+      "file": "research/sources/sharh-ibn-aqil-src.txt",
+      "line": 7776,
+      "ar": "النعت يجب فيه أن يتبع ما قبله في إعرابه"
+     }
+    }
+   ]
   },
   {
    "passage": "bayan-amthilat-al-tashbih",
@@ -1104,7 +1169,8 @@
     "substitute": [
      "1:s5:2 الْخَبَرُ"
     ]
-   }
+   },
+   "faults": []
   },
   {
    "passage": "bayan-jurh-al-lisan",
@@ -1419,7 +1485,28 @@
     "diptote": [
      "1:s9:3 مَعَاشِرَ"
     ]
-   }
+   },
+   "faults": [
+    {
+     "at": [
+      "1:s9:5"
+     ],
+     "engine_does": "hangs the zarf on «مَعَاشِرَ», a noun with no sense of a verb",
+     "right": "a zarf hangs on a verb or what is like it",
+     "book": {
+      "file": "research/sources/mughni-al-labib-src.txt",
+      "line": 4787,
+      "ar": "لَا بُد من تعلقهما بِالْفِعْلِ أَو مَا يُشبههُ أَو مَا أول بِمَا يُشبههُ أَو مَا يُشِير إِلَى مَعْنَاه"
+     }
+    },
+    {
+     "at": [
+      "1:s9:10"
+     ],
+     "engine_does": "gives the third joined noun nasb after two in jarr",
+     "right": "joined to «الْحِقْدِ»; one chain, one case"
+    }
+   ]
   },
   {
    "passage": "bayan-kalimat-ibn-hazm",
@@ -1733,7 +1820,16 @@
     "clause as adjective": [
      "1:s8:7 تُدَارُ"
     ]
-   }
+   },
+   "faults": [
+    {
+     "at": [
+      "1:s3:3"
+     ],
+     "engine_does": "joins «وَالْحَلْوَاءَ» to the jarr phrase",
+     "right": "joined to «الْعَسَلَ», the object of the masdar"
+    }
+   ]
   },
   {
    "passage": "bayan-shajarat-al-sana",
@@ -2007,7 +2103,21 @@
     "diptote": [
      "1:s11:8 إِبْرَاهِيمَ"
     ]
-   }
+   },
+   "faults": [
+    {
+     "at": [
+      "1:s4:6"
+     ],
+     "engine_does": "hangs the zarf on the verb of the sentence before",
+     "right": "the same rule: its own verb «يَتَبَيَّنُ» stands after it",
+     "book": {
+      "file": "research/sources/mughni-al-labib-src.txt",
+      "line": 4787,
+      "ar": "لَا بُد من تعلقهما بِالْفِعْلِ أَو مَا يُشبههُ أَو مَا أول بِمَا يُشبههُ أَو مَا يُشِير إِلَى مَعْنَاه"
+     }
+    }
+   ]
   },
   {
    "passage": "bayan-yawm-al-id",
@@ -2312,7 +2422,22 @@
      "1:s8:11 بَعْدَهَا",
      "1:s9:8 بَعْدَهَا"
     ]
-   }
+   },
+   "faults": [
+    {
+     "at": [
+      "1:s8:10",
+      "1:s9:7"
+     ],
+     "engine_does": "joins the noun of la to the word before it and gives it tanwin",
+     "right": "the noun of the la that denies the kind, single: built on fatha",
+     "book": {
+      "file": "research/sources/sharh-qatr-al-nada-src.txt",
+      "line": 764,
+      "ar": "وان كَانَ اسْمهَا غير مُضَاف وَلَا شبهه بني على الْفَتْح فِي نَحْو لَا رجل"
+     }
+    }
+   ]
   }
  ]
 }

@@ -6,8 +6,10 @@
   engines   what the engines of the built reader say of the passage: agreements, silences, contradictions, and the words each rule spoke of
   offices   offices the authored line names that are rare on the shelf, with their places: ground for a new rule or a probe
 
+  faults    where an engine is wrong on the passage (verdict E of the audit), with the book's line that settles it: work for QWD and RUL
+
     python3 tools/authoring/bayan_feeds380.py [--reads feeds.json]     writes the table; without --reads the engines' part is kept as it stands
-    python3 tools/authoring/bayan_feeds380.py --check                  exit 1 when notes, bayan or offices no longer match the packages
+    python3 tools/authoring/bayan_feeds380.py --check                  exit 1 when notes, bayan, offices or faults no longer match the packages
 Places are chapter:sentence:word, words counted from 1. The passages are for development: they are in no measure and in no training set.
 """
 import collections, json, pathlib, re, sys, unicodedata
@@ -22,6 +24,36 @@ OFFICES = [
     ("object of a doer-noun", "لِاسْمِ الْفَاعِلِ «"), ("object of a masdar", "لِلْمَصْدَرِ"), ("clause as adjective", "الْجُمْلَةُ[^،]*نَعْت"), ("clause as hal", "الْجُمْلَةُ[^،]*حَالٌ"),
     ("jarr phrase hung on an omitted hal", "بِمَحْذُوفٍ حَالٍ"), ("jarr phrase hung on an omitted khabar", "بِمَحْذُوفٍ خَبَر"), ("substitute", "بَدَلٌ"), ("deputy of the doer", "نَائِبُ فَاعِلٍ"),
     ("condition with man or mata", "اسْمُ شَرْطٍ"), ("diptote", "الصَّرْفِ"), ("two readings named in the line", "وَقِيلَ")]
+
+# (passage, audit places, what the engine does, what the line says, file, line, from, to): the words are copied from the file by script
+FAULTS = [
+    ("al-rajul-fi-al-bir", ["1:s8:9"], "reads the clause after this إِذَا as annexed to it", "it is the إِذَا of surprise after «بَيْنَمَا»: it wants no answer and nothing is annexed to it", "mughni-al-labib", 897, "أن تكون للمفاجأة", "لا الاستقبال"),
+    ("al-rajul-fi-al-bir", ["1:s5:9"], "takes «فَاهُ» for a sound noun with fatha", "with no mim, «فو» is one of the six nouns: nasb by the alif", "sharh-ibn-aqil", 451, "زوال الميم منه", "ونظرت إلى فيه"),
+    ("al-rajul-fi-al-bir", ["1:s8:1"], "gives «بَيْنَمَا» tanwin and calls it a mubtada", "the zarf «بين» with an extra ma, annexed to the clause", "mughni-al-labib", 3481, "وقيل ما زائدة", "إلى الجملة"),
+    ("al-rajul-fi-al-bir", ["2:s3:10"], "makes the adjective of a jarr noun the khabar of kana", "an adjective follows the noun it describes", "sharh-ibn-aqil", 7776, "النعت يجب فيه", "في إعرابه"),
+    ("al-ilm-wa-al-amal", ["1:s6:1", "1:s6:5"], "raises the verb: the command stands before a full stop", "the answer of a command, the fa dropped: jussive", "sharh-qatr-al-nada", 325, "فإن سقطت الفاء", "تعالوا أتل"),
+    ("yawm-al-id", ["1:s8:10", "1:s9:7"], "joins the noun of la to the word before it and gives it tanwin", "the noun of the la that denies the kind, single: built on fatha", "sharh-qatr-al-nada", 764, "وان كان اسمها", "لا رجل"),
+    ("jurh-al-lisan", ["1:s9:5"], "hangs the zarf on «مَعَاشِرَ», a noun with no sense of a verb", "a zarf hangs on a verb or what is like it", "mughni-al-labib", 4787, "لا بد من تعلقهما", "يشير إلى معناه"),
+    ("shajarat-al-sana", ["1:s4:6"], "hangs the zarf on the verb of the sentence before", "the same rule: its own verb «يَتَبَيَّنُ» stands after it", "mughni-al-labib", 4787, "لا بد من تعلقهما", "يشير إلى معناه"),
+    ("jurh-al-lisan", ["1:s9:10"], "gives the third joined noun nasb after two in jarr", "joined to «الْحِقْدِ»; one chain, one case", None, 0, "", ""),
+    ("kalimat-ibn-hazm", ["1:s3:3"], "joins «وَالْحَلْوَاءَ» to the jarr phrase", "joined to «الْعَسَلَ», the object of the masdar", None, 0, "", "")]
+
+
+def cite(f, n, a, z):
+    """the words of a source line between two bare anchors, as the file has them"""
+    p = "research/sources/%s-src.txt" % f; l = re.sub(r"\s+", " ", (ROOT / p).read_text(encoding="utf-8").split("\n")[n - 1])
+    at = [i for i, c in enumerate(l) if not re.match("[\u064b-\u0652\u0640]", c)]; b = "".join(l[i] for i in at)
+    i = b.index(a); j = b.index(z, i) + len(z); return {"file": p, "line": n, "ar": l[at[i]:at[j - 1] + 1]}
+
+
+def faults(name):
+    J = {r["key"]: r["verdict"] for r in json.loads((ROOT / "research" / "story-audit-triage-delta-sto376.json").read_text(encoding="utf-8"))["records"]}
+    out = []
+    for st, at, does, says, f, n, a, z in FAULTS:
+        if "bayan-" + st != name: continue
+        for k in at: assert J["%s:%s" % (name, k)] == "E", k
+        out.append(dict(at=at, engine_does=does, right=says, **({"book": cite(f, n, a, z)} if f else {})))
+    return out
 
 
 def words(d):
@@ -50,7 +82,7 @@ def build():
                 if re.search(N(r), N(t["irab"]["ar"])): off.setdefault(name, []).append(w)
         notes = [dict(id=g, level=G[g]["level"], words=len(v), rest_of_shelf=rest[g], at=v if rest[g] < RARE else v[:3]) for g, v in sorted(at.items(), key=lambda q: (rest[q[0]], q[0]))]
         c = collections.Counter(x for r in B["records"] if r["story"] == d.name for x in r["rule"])
-        rows.append(dict(passage=d.name, words=n, notes=notes, bayan=dict(c.most_common()), offices=off))
+        rows.append(dict(passage=d.name, words=n, notes=notes, bayan=dict(c.most_common()), offices=off, faults=faults(d.name)))
     return rows
 
 
