@@ -18,7 +18,13 @@ A word the line calls QUOTED (محكي) is not judged by class or office: no eng
 Rules for an explanation (why), a hint, a correction (fix): state and sign as above; a governor quoted must stand in the sentence; a hint may not
 give the answer away; a correction must change ONE word of the sentence, in its vowels only (or its case letters), and the engines must read the
 state it names in the corrected sentence.
---strict passes only what an engine CONFIRMS: the state agrees, and the office is the engine's own, certain or likely.
+  office (text)    an explanation or a correction names an office for the word that is not the engine's own (certain) or one of its alternatives (likely)
+--strict passes only what an engine CONFIRMS, and nothing beside it:
+  the state agrees; the office is named and is the engine's own, certain or likely; NO other office, other state or denial («fâil değil») stands in the
+  text, except inside the book's definition of the engine's own office (DEFS). An office told without its name («fiilin üzerine düştüğü») is not confirmed.
+  In an iʿrāb line the second half counts too: what is said of a joined pronoun, of the clause or of «الجار والمجرور» passes only where the form
+  settles it (after a jarr letter: «in the place of jarr»; on a noun: «muḍāf ilayh, jarr»). No engine reads the rest, so strict refuses it.
+A governor that is named must stand in the sentence; whether it is the right one is NOT checked here (edu_ex.py's packs do that).
 """
 import argparse, collections, json, os, pathlib, re, subprocess, sys, unicodedata
 
@@ -32,6 +38,76 @@ SIGNW = [("damma", "الضمه|بالضمه"), ("fatha", "الفتحه|بالف�
 FAMILY = [("رفع|مرفوع", "فاعل|نائب فاعل|مبتدا|خبر ان|خبر المبتدا|اسم كان"), ("نصب|منصوب", "مفعول به|مفعول مطلق|مفعول فيه|مفعول لاجله|حال|تمييز|خبر كان|اسم ان|ظرف زمان|ظرف مكان"), ("جر|مجرور", "مضاف اليه")]
 TIE = re.compile("(?:معطوف على|معطوفه على|يعود على|عائد على|متعلق ب|متعلقان ب|بدل من|نعت ل|صفه ل)ـ? ?«([^»]+)»".replace("على", "علي")); ENC = re.compile("(هما|كما|هم|هن|ها|كم|كن|نا|ه|ك)$"); OFFICES = {("ismKana", "fail"), ("fail", "ismKana")}
 PRON = set("هو هي هم هما هن انا نحن انت انتم انتما انتن".split()); SAME = {"khabarKana": "khabar", "khabarInna": "khabar"}
+# offices in a Turkish / English text (folded: small letters, no marks), the engine's own names, longest first; a set = a word that may be any of these and confirms none
+OFFW = [({"other"}, r"(?:leyseye benzeyen |nefy-?i cins )?(?:ma|la)(?:nin|sinin) (?:ismi|haberi)\w*|(?:subject|predicate) of (?:the )?(?:ma|la)\b"), ("naib", r"naib-?i? ?(?:al-)?fail\w*|deputy doers?|sozde ozne\w*|passive subject"), ("ismInna", r"(?:inne|enne|lakinne|leyte|lealle|keenne)nin ismi\w*|ism inna|subject of (?:inna|anna)"),
+        ("khabarInna", r"(?:inne|enne|lakinne|leyte|lealle|keenne)nin haberi\w*|khabar inna|predicate of (?:inna|anna)"), ("ismKana", r"(?:kane|kanenin|leysenin|sarenin)(?:nin)? ismi\w*|ism kana|subject of (?:kana|laysa)"), ("khabarKana", r"(?:kane|leyse|sare)(?:nin)? haberi\w*|khabar kana|predicate of (?:kana|laysa)"),
+        ("mutlaq", r"mef?ul-?i? mutla\w*(?: naib\w*)?|maful mutlaq|absolute objects?|stand-in for the maful mutlaq|cognate (?:object|accusative)s?"), ("zarf", r"meful-?u?n? fih\w*|maful fihi?|zarf\w*|adverbs?(?: of (?:time|place)(?: or place)?)?"), ("lah", r"meful-?u?n? (?:leh|liecl)\w*|maful lahu?|objects? of purpose"), ({"other"}, r"meful-?u?n? maah\w*|maful maahu?|objects? of company"),
+        ("mudafIlayh", r"muzaf-?(?:un|i)? ileyh\w*|mudaf ilayhi?|second term(?: of (?:an|the) (?:annexation|idafa))?|tamlayan\w*|genitive"), ("maful", r"meful-?(?:un|u|i)? ?bih\w*|maful bihi?|nesne\w*|direct objects?|tumlec\w*"), ("majrur", r"harf-?i? cerle mecrur\w*|cer harfiyle mecrur\w*|governed by a (?:jarr letter|letter of jarr|preposition)|majrur by a jarr letter|objects? of (?:a|the) preposition"),
+        ("hal", r"hal(?:dir|idir|i)?(?![\w-])|circumstances?|circumstantial"), ("tamyiz", r"temyiz\w*|tamyiz|specifiers?|specification"), ("munada", r"munada\w*|vocative|the one called"), ("mustathna", r"mustesna\w*|mustathna|the excepted"), ("tawkid", r"te[kv]kid\w*|tekid\w*|tawkid|corroborative"), ({"badal", "nat", "atf"}, r"atf-?i beyan\w*|atf bayan|explicative"), ("badal", r"bedel\w*|badal|substitutes?|apposit\w+"),
+        ("nat", r"nat(?:dir|tir|i|idir)?(?![\w-])|sifat(?:tir|i|idir)?(?!\w)|adjectives?|epithets?"), ("atf", r"matuf(?:tur|dur|u)?(?!\w)|coupled words?|conjoined|conjunct"), ("fail", r"fail(?!ed|ing|ure|s\b)\w*|doers?|agents?"), ("mubtada", r"mubted\w*|mubtada\w*|inchoative|subject of (?:a|the) nominal sentence"), ("khabar", r"haber(?!\s+veril)\w*|khabar"),
+        ({"khabar", "khabarKana", "khabarInna"}, r"predicates?|yuklem\w*"), ({"fail", "naib", "mubtada", "ismKana", "ismInna"}, r"subjects?|ozne\w*"), ({"maful", "mutlaq", "lah"}, r"(?<!the doer or the )objects?|meful\w*|maful\w*")]
+OFFW = [(v if isinstance(v, set) else {v}, isinstance(v, str), re.compile(r"(?<![\w-])(?:%s)(?!\w)" % q)) for v, q in OFFW]
+# the book's own definitions (edu_sft's ladder), and the same offices told without their names: role → what may stand in a text about it
+DEFS = {"fail": r"fiili yapan\w*|isi yapan\w*|the one who does the (?:verb|act)", "maful": r"fiilin uzerine (?:islendigi|dustugu)\w*|(?:the one )?the (?:verb|act) is done to|the verb falls (?:on|upon)", "naib": r"mechul fiilde failin yerini tutan\w*|fiil onun uzerine yapilmistir|in a passive verb, the word that takes the doers place(?: ?— ?the one the verb was done to)?|failin yerini tut\w*|takes the doers place",
+        "mubtada": r"isim cumlesinin, hakkinda haber verilen basi\w*|hakkinda haber verilen\w*|the word the sentence starts from(?: and says something about)?|the ibtida", "khabar": r"mubteda hakkinda verilen bilgi(?:; cumleyi tamamlar)?|what is said about the mubtada", "ismInna": r"inne ya da kardesinin pekistirdigi, hakkinda haber verilen isim|the noun that inna or a sister stresses", "khabarInna": r"innenin ismi hakkinda verilen bilgi|what is said about innas subject",
+        "ismKana": r"kane ya da kardesinin hakkinda haber verdigi isim|the noun that kana or a sister says something about", "khabarKana": r"kane ya da kardesinin ismi hakkinda verdigi bilgi|what kana or a sister says about its subject", "hal": r"is olurken failin ya da mefulun durumunu anlatan\w*|the word that tells the state of the doer or the object while the act happens", "mudafIlayh": r"kendinden onceki isim \(muzaf\) ona baglanir|the noun the word before it is annexed to",
+        "majrur": r"bir cer harfinden sonra gelen isim|the noun that comes after a letter of jarr", "nat": r"onceki ismi niteleyen\w*|a follower that describes the noun before it", "atf": r"bir atif harfiyle onceki kelimeye baglanan\w*|a follower joined to an earlier word by a conjunction", "badal": r"onceki kelimenin yerine gecip asil kastedileni soyleyen\w*|stands for the word before it and names what is really meant", "tawkid": r"onceki kelimeyi pekistiren\w*|makes the word before it firm",
+        "zarf": r"isin ne zaman ya da nerede yapildigini bildiren\w*|the word that tells when or where the act was done", "lah": r"isin nicin yapildigini bildiren\w*|the word that tells why the act was done", "mutlaq": r"fiilin kendi masdari\w*|the verbs own masdar", "tamyiz": r"kapali bir kelimenin ya da ifadenin neyi kastettigini acan\w*|the word that clears up what a vague word or statement means", "munada": r"yâ? ve benzerleriyle seslenilen\w*|ya ve benzerleriyle seslenilen\w*|the one addressed with ya", "mustathna": r"illa ve benzerlerinden sonra, hukmun disinda tutulan\w*|the word left out of what the sentence says"}
+DEFS = {k: re.compile(v) for k, v in DEFS.items()}; STATEW = [("raf", r"merfu\w*|marfu\w*|ref(?:i|dir)?(?!\w)|raf(?!\w)|nominative"), ("nasb", r"mansub\w*|nasb\w*|accusative"), ("jarr", r"mecrur\w*|majrur\w*|jarr|cerr?(?!\w)|genitive"), ("jazm", r"meczum\w*|cezm\w*|majzum|jazm|jussive")]; STATEW = [(k, re.compile(r"(?<![\w-])(?:%s)(?!\w)" % v)) for k, v in STATEW]
+DENY = re.compile(r"(?<!\w)(?:degil\w*|not|isnt|neither|nor|never|hayir|yanlis\w*|sanilma\w*|rather than|instead of)(?!\w)"); VERBW = re.compile(r"(?<!\w)(?:fiil\w*|verbs?|mazi\w*|muzari\w*|emir)(?!\w)"); PARTW = re.compile(r"(?<!\w)(?:harf\w*|edat\w*|particles?|letters?|conjunctions?|prepositions?)(?!\w)")
+
+
+PRONCL = re.compile(r"(?:joined |attached |bitisik )?(?:zamir|pronoun)\w*[^;—.:]{0,60}?(?:muzafun ileyh\w*|mudaf ilayhi?|(?:the )?second term)(?: ?— ?mahallen mecrur(?!\w))?")
+
+
+def tfold(s):
+    s = nfc(s).replace("İ", "i").replace("I", "ı").lower().replace("ı", "i"); s = "".join(c for c in unicodedata.normalize("NFD", s) if not unicodedata.combining(c)); return re.sub("[ʿʾ’‘'`´]", "", s)
+
+
+def offices(p, own=None):
+    """the offices a Turkish / English text names, in their order: [(set of engine names, is it a proper name)]. The definition of the word's own office is taken out first; another office's definition counts as that office"""
+    q = tfold(re.sub("«[^»]*»", " ", p)); L = []
+    if own and own not in ("verb", "particle"): q = PRONCL.sub(lambda m: " " * len(m.group()), q)      # a pronoun joined to a noun IS its muḍāf ilayh: the form settles it
+    if own in DEFS: q = DEFS[own].sub(lambda m: " " * len(m.group()), q)
+    for k, x in DEFS.items(): q = x.sub(lambda m: L.append((m.start(), {k}, False)) or " " * len(m.group()), q)
+    for v, name, x in OFFW: q = x.sub(lambda m: L.append((m.start(), v, name)) or " " * len(m.group()), q)
+    return [x[1:] for x in sorted(L, key=lambda x: x[0])]
+
+
+def told(p, t, strict):
+    """what a text says of the word against the engine's reading t → (reasons, the office is confirmed)"""
+    er, tier = t.get("role") or "", t.get("tier"); own = er if tier in ("certain", "likely") else None; L = offices(p, own); fits = lambda v, a: any(x == a or x == SAME.get(a) or not strict and (eq(x, a) or (x, a) in OFFICES) for x in v); why = []; q = tfold(re.sub("«[^»]*»", " ", p))
+    if er in ("verb", "particle") and own:
+        lead = p.split(":")[0] if ":" in p[:60] else p[:60]
+        if tier == "certain" and any(name for _, name in offices(lead)) and not (VERBW if er == "verb" else PARTW).search(tfold(p)): why.append("office")
+        return why, not L and bool((VERBW if er == "verb" else PARTW).search(q)) and not DENY.search(q)
+    if not own: return why, False
+    allowed = [er] + (t.get("alts") or [] if tier == "likely" else [])
+    if L and not any(fits(L[0][0], a) for a in allowed): why.append("office")      # the first office named is the word's
+    if any(name and fits(v, er) for v, name in L) is False and any(name for _, name in L) and tier == "certain" and not why: why.append("office")
+    if strict and not why and any(not fits(v, er) for v, _ in L): why.append("another office")
+    st = {k for k, x in STATEW if x.search(DEFS[er].sub(" ", q) if er in DEFS else q)}
+    if strict and not why and t.get("claim") in CASES and st - {t["claim"]}: why.append("another state")
+    if strict and not why and DENY.search(q): why.append("not confirmed")
+    return why, not why and any(name and fits(v, er) for v, name in L)
+
+
+SECOND = re.compile("الجمله|المضارع بعده|المصدر|مقول القول|جمله |الجار |شبه|المصدر الموول|المصدر المؤول|ضمير|الهاء|الكاف|الياء|ياء |واو الجماعه|والواو|الواو |الف الاثنين|الالف|التاء|نون النسوه|والنون|(?:^| )و?(?:ها|هم|هما|هن|كم|كما|نا)(?: |$)|الفاعل|فاعله|صله|اسمها|اسمه |خبره")
+SAYS = re.compile("محل|(?:فاعل|نائب|مبتدا|خبر|مفعول|مضاف اليه|حال|تمييز|بدل|نعت|صفه|صله|معطوف|توكيد|جواب|اسمها|اسمه|مستتر|مرفوع|منصوب|مجرور|مجزوم)")
+
+
+def second_half(p, er, w):
+    """strict, an iʿrāb line: what is said beside the word itself (a joined pronoun, the clause, the phrase). True = every such claim is settled by the form"""
+    b = V.bare(p).replace("ة", "ه").replace("أ", "ا").replace("إ", "ا").replace("آ", "ا"); parts = [x.strip() for x in re.split("[،؛—.]", re.sub("[«»]", " ", b)) if x.strip()]
+    for k, x in enumerate(parts):
+        if not (SECOND.search(x) and SAYS.search(x)) or (k == 0 and er not in ("particle", "verb") and not re.search("ضمير|الهاء|الجمله|الجار ", x)): continue
+        sts = set(re.findall("محل (رفع|نصب|جر|جزم)", x)); joined = re.search("ضمير|الهاء|الكاف|الياء|ياء |(?:^| )و?(?:ها|هم|هما|هن|كم|كما|نا)(?: |$)", x) and not re.search("الجمله|الجار |مستتر", x)
+        if joined and er == "particle" and re.search("حرف جر", b) and sts == {"جر"} and not re.search("فاعل|مبتدا|خبر|مفعول|حال|تمييز|بدل|نعت|اسمها", x): continue
+        if joined and er not in ("particle", "verb", "") and re.search("مضاف اليه", x) and not sts - {"جر"} and not re.search("فاعل|مبتدا|خبر|مفعول|حال|تمييز|بدل|نعت", x): continue
+        return False
+    return True
+
+
 fold = lambda s: re.sub("[^ء-ي ]", "", V.bare(s)).replace("ة", "ه"); eq = lambda a, b: a == b or SAME.get(a, a) == SAME.get(b, b)
 words_of = lambda u: re.sub("[⟦⟧«»،.؛:!؟…\"()\\-—]", " ", re.search(r"(?:Sentence|الجملة): (.*)", u).group(1)).split()
 
@@ -106,6 +182,7 @@ def gate_irab(rows, preds, F, strict=False):
         allw = " ".join(fold(x) for x in w)
         if f.get("al") and any(not all(z in allw or z in PRON or len(z) < 3 for z in q.split()) for q in map(fold, TIE.findall(V.bare(p).replace("ة", "ه")))) and "محذوف" not in V.bare(p): why.append("foreign word")
         if strict and quoted and not why: why.append("not confirmed")
+        if strict and not why and not second_half(p, er, w): why.append("not confirmed")
         if strict and not why:
             if ec in ("verb", "particle") and cl == ec and (ec == "particle" or claim not in CASES or seen): pass
             elif not (seen and role and er and eq(role, er) and t.get("tier") in ("certain", "likely")): why.append("not confirmed")
@@ -123,6 +200,7 @@ def gate_text(rows, preds, F, FX=None, strict=False):
             if t.get("claim") in CASES and c["state"] in CASES: ok = c["state"] == t["claim"]; why += [] if ok else ["state"]
             if c.get("sign") in ("damma", "fatha", "kasra", "sukun") and own_marks(w[i]) and c["sign"] not in own_marks(w[i]) and not re.search("takdir|taqdīr|ağır|heavy|yerine|place of", p): why.append("sign")
             if c.get("governor") and fold(c["governor"]) not in S: why.append("foreign word")
+            bad, sure = told(p, t, strict); why += bad; ok = sure and (ok or t.get("role") in ("verb", "particle") and c["state"] is None and "state" not in why)
         if r["task"] == "hint" and not why:
             gv = [q for q in re.findall("«([^»?؟]*[ء-ي][^»?؟]*)»", p)]
             q = p
@@ -139,6 +217,7 @@ def gate_text(rows, preds, F, FX=None, strict=False):
                 else:
                     fx = (FX or {}).get(r["id"]) or {}; tt = fx["t"][j[0]] if fx.get("al") else {}; st = V.why_claims(p[m.end():].strip(), "ladder")["state"]
                     if tt.get("claim") in CASES and st in CASES: ok = tt["claim"] == st; why += [] if ok else ["state"]
+                    if tt: bad, sure = told(p[m.end():], tt, strict); why += bad; ok = ok and sure
                     t0 = (F.get(key) or {}).get("t") or []
                     if j[0] < len(t0) and t0[j[0]].get("tier") == "certain" and t0[j[0]].get("claim") == st: why.append("the engine finds no mistake there")
             elif not none: why.append("broken")
