@@ -17,8 +17,8 @@ def write(t, alt):
 class Exam(unittest.TestCase):
     def totals(self, alt, out, base=0):
         with tempfile.TemporaryDirectory() as t, contextlib.redirect_stdout(io.StringIO()) as o:
-            c, a = write(t, alt); R = X.load(c, a, base); res = X.table(R, out)
-        self.text = o.getvalue(); return res["totals"]
+            c, a = write(t, alt); R = X.load(c, a, base); res = X.tables(R, out)
+        self.text = o.getvalue(); self.strict = res["strict"]; return res["with_second_readings"]
     GOLD = {i: [(w, True) for w in X.words(v)] for i, _, v in ROWS}
     def off(self, **k): d = {i: list(v) for i, v in self.GOLD.items()}; d["m1"][2] = ("الْمَاءُ", True); return {"first": self.GOLD, "second": d}
 
@@ -28,6 +28,9 @@ class Exam(unittest.TestCase):
     def test_a_second_form_counts_by_form_and_by_place(self):
         for alt, base in (({"m1": {"الماء": ["الْمَاءُ"]}}, 0), ({"m1": {"الْمَاءَ": "الْمَاءُ"}}, 0), ({"m1": {"2": ["الْمَاءُ"]}}, 0), ({"m1": {"3": ["الْمَاءُ"]}}, 1)):
             r = self.totals(alt, self.off(), base); self.assertEqual((r["all"]["second"]["word"], r["all"]["second"]["ending"], r["all"]["second"]["certain_wrong"]), (100.0, 100.0, 0))
+            s = self.strict["all"]["second"]; self.assertEqual((s["word"], s["certain_wrong"]), (round(100 * (s["words"] - 1) / s["words"], 2), 1))
+            self.assertLess(self.text.index("STRICT"), self.text.index("WITH ACCEPTED"))
+    def test_without_second_forms_the_two_tables_agree(self): self.assertEqual(self.totals({}, self.off()), self.strict)
     def test_an_alternate_without_a_word_stops_it(self):
         for alt in ({"m1": {"9": ["x"]}}, {"zz": {"0": ["x"]}}):
             with self.assertRaises(SystemExit): self.totals(alt, self.off())

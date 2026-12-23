@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """(v374-ML) THE SENTENCE EXAM: the owner's new, unused sentences (a csv: id, alan, harekeli, harekesiz, …), read once a release candidate.
-They were written by an AI assistant and their vowels are not known to be checked: «new and unused», not «gold».
+They were written by an AI assistant, checked and confirmed by the owner on 2026-12-23.
 This file prints TOTALS ONLY: no word, no id; an error is its type and line. The page tool's outputs hold words, so they stay in --out.
 
   python3 sinav.py models --csv X.csv --readers NAME=RUN@WORK,… --base BASE --root ROOT [--alternates A.json] [--force-rerun]
@@ -12,6 +12,8 @@ This file prints TOTALS ONLY: no word, no id; an error is its type and line. The
 COMPARISON = tools/eval_locked_vowel.js (norm, ending, liaison, lightEnd), ported: `check` proves it word by word. An alternate (A.json:
 {id: {word: [second forms]}}; «word» = the vowelled or bare word, or its place, --alt-base 0|1) counts as the gold does. CERTAIN: a page's
 own tier; a model's word whose smallest letter probability reaches its bar (ft_final_test.thresholds: 99.5 % on its selection rows).
+TWO TABLES: STRICT (the owner's vowels only) is the headline; the one with his accepted second readings belongs to the error analysis. Nothing is
+decided from the choice between them.
 INTERVALS: sentence bootstrap, 10,000 draws, seed 374; the difference to the first page is paired. With ~519 words an interval is about
 +-4 points: no conclusion is drawn from less than that.
 """
@@ -80,8 +82,16 @@ def load(path, alt, base):
     print("exam: %d sentences, %d words, %d words with a second accepted form" % (len(R), sum(len(r["w"]) for r in R), n)); return R
 
 
-def table(R, systems):
-    """systems = {name: {id: [(form, certain?)]}} → per sentence counts → totals with intervals; the first system is the paired reference"""
+def tables(R, systems):
+    """the two tables, strict first → {"strict": …, "with_second_readings": …, "missing": …}"""
+    print("\n===== STRICT: the owner's vowels only (the headline) ====="); a = table(R, systems, False)
+    print("\n===== WITH ACCEPTED SECOND READINGS (for the error analysis only) ====="); b = table(R, systems, True)
+    return {"strict": a["totals"], "with_second_readings": b["totals"], "missing": a["missing"]}
+
+
+def table(R, systems, second):
+    """second = count the accepted second readings too
+    systems = {name: {id: [(form, certain?)]}} → per sentence counts → totals with intervals; the first system is the paired reference"""
     cell = {}; missing = {}
     for name, out in systems.items():
         for r in R:
@@ -90,7 +100,7 @@ def table(R, systems):
             for i, (form, sure) in enumerate(o):
                 if light_end(W[i]): continue
                 nx = W[i + 1] if i + 1 < len(W) else None; ok, e = judge(W[i], form, nx)
-                for a in r["alt"][i]:
+                for a in (r["alt"][i] if second else ()):
                     ok2, e2 = judge(a, form, nx)
                     if ok2: ok = True; e = e if e is None else True
                 c["n"] += 1; c["ok"] += ok; c["c"] += bool(sure); c["cw"] += bool(sure) and not ok
@@ -158,7 +168,7 @@ def cmd_models(A):
     if done.exists() and not A.force_rerun: raise SystemExit("REFUSED / REDDEDİLDİ: the exam was already read (final_test_DONE). A second read is not a test.")
     runs, q = readers_of(A.readers, A.work); fz = {"readers": {k: {"model.pt": sha(pathlib.Path(v) / "model.pt"), "certain_bar": q[k]} for k, v in runs.items()}, "exam_sha256": sha(A.csv), "made": stamp(), "reads_before": 1 if done.exists() else 0}
     (root / "final_test_freeze.json").write_text(json.dumps(fz, indent=1)); print("frozen before the exam is opened:", {k: v["certain_bar"] for k, v in fz["readers"].items()})
-    R = load(A.csv, A.alternates, A.alt_base); tmp = root / "exam_tmp"; tmp.mkdir(exist_ok=True); res = table(R, model_forms(R, runs, A.work, A.base, tmp, q))
+    R = load(A.csv, A.alternates, A.alt_base); tmp = root / "exam_tmp"; tmp.mkdir(exist_ok=True); res = tables(R, model_forms(R, runs, A.work, A.base, tmp, q))
     for p in tmp.iterdir(): p.unlink()
     tmp.rmdir(); (root / "final_test.json").write_text(json.dumps(dict(res, freeze=fz), indent=1)); done.write_text(stamp())
 
@@ -176,7 +186,7 @@ def cmd_all(A):
         file, _, mode = pg.partition(":"); o = root / (name + ".rows.json")
         run_quiet(["node", str(HERE.parent / "eval_locked_vowel.js"), "--file", str(rows), "--no-jumla", "--rows", str(o), "--json", str(root / (name + ".json"))], root / (name + ".log"), dict(os.environ, READER=file, QISSA_T369=mode or "on"))
         sysm[name] = {str(r["id"]): [(w["o"], w["t"] == "certain") for w in r["w"]] for r in json.loads(o.read_text(encoding="utf-8"))}
-    sysm.update(model_forms(R, runs, A.work, A.base, root, q)); res = table(R, sysm); (root / "totals.json").write_text(json.dumps(dict(res, head=head), indent=1))
+    sysm.update(model_forms(R, runs, A.work, A.base, root, q)); res = tables(R, sysm); (root / "totals.json").write_text(json.dumps(dict(res, head=head), indent=1))
     with open(log, "a", encoding="utf-8") as f: f.write("DONE " + json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "exam_sha256": h, "totals": res}) + "\n")
 
 
