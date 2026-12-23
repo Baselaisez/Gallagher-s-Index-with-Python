@@ -260,6 +260,8 @@ def main():
     out = Path(a[a.index("--out") + 1]).resolve() if "--out" in a else APP / "dist"
     v = sw_version(); name = f"qissa-web-v{v}"; site = out / name
     t0 = time.time()
+    # (v379-WEB) a page whose i'rab model was fitted on other stories trains it itself, in one task of many seconds: no bundle is made of it
+    if subprocess.run(["node", str(APP / "tools/model_fits.js")]).returncode: sys.exit("web_release.py: no bundle made, the page's model is stale")
     if site.exists(): shutil.rmtree(site)
     old = out / f"{name}.b"
     if old.exists(): shutil.rmtree(old)
