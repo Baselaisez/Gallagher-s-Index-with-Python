@@ -1,7 +1,7 @@
 {
  "tag": "sto376",
  "wave": "v376-STO",
- "note": "The twenty-four received stories of stage one: every contradiction tools/grammar_audit.js listed on the new packages (18), judged by the line: E = the engine is wrong by the books (15), C = both readings are allowed (3), A = the author's (0). The run also listed 21 lines of OLDER stories where رَبُّكَ came out with tanwīn: caused by this wave's lemma «رَبْك» (mathal-gharthan), cured by keeping the book's «ال» in the lemma. Still open for the engine: «ربك» typed WITHOUT vowels is now read as the verb رَبَكَ.",
+ "note": "The twenty-four received stories of stage one: every contradiction tools/grammar_audit.js listed on the new packages (18), judged by the line: E = the engine is wrong by the books (15), C = both readings are allowed (3), A = the author's (0). The run also listed 21 lines of OLDER stories where رَبُّكَ came out with tanwīn: caused by this wave's lemma «رَبْك» (mathal-gharthan), cured by keeping the book's «ال» in the lemma. Still open for the engine: «ربك» typed WITHOUT vowels is now read as the verb رَبَكَ. Stage two (the 24 beginners' retellings): 10 more records, all E. They come from the same audit run on these 48 packages alone (it gave the first 18 again, one for one); the run over the whole shelf after stage two is the merged gate's.",
  "records": [
   {
    "engine": "jumla",
@@ -182,6 +182,106 @@
    "word": "وَإِنَّكَ",
    "verdict": "E",
    "why": "«وَإِنَّكَ أَحْمَقُ» is a ḥāl clause after its wāw, so kasra (the print's vowel); it is not joined to «أَنْ يَكُونَ»."
+  },
+  {
+   "engine": "jumla",
+   "key": "kalila-01-al-sawt:1:s9:4",
+   "pkg": "kalila-01-al-sawt",
+   "ch": "1",
+   "sen": "s9",
+   "word": "تَدْخُلْ",
+   "verdict": "E",
+   "why": "«كَلِيلَةُ» is the doer of قَالَ, not a mubtadaʾ; the prohibition is what was said."
+  },
+  {
+   "engine": "jumla",
+   "key": "kalila-03-al-thawr-al-sadiq:1:s4:4",
+   "pkg": "kalila-03-al-thawr-al-sadiq",
+   "ch": "1",
+   "sen": "s4",
+   "word": "اجْلِسْ",
+   "verdict": "E",
+   "why": "«الْأَسَدُ» is the doer of قَالَ; the command is what was said, and a command is no khabar here."
+  },
+  {
+   "engine": "jumla",
+   "key": "kalila-08-al-asad-wa-al-thawr:1:s4:6",
+   "pkg": "kalila-08-al-asad-wa-al-thawr",
+   "ch": "1",
+   "sen": "s4",
+   "word": "يُرِيدُ",
+   "verdict": "E",
+   "why": "after «فِي نَفْسِهِ:» a new nominal clause begins: «الْأَسَدُ» mubtadaʾ, «يُرِيدُ» its khabar. The doer of قَالَ is «الثَّوْرُ»."
+  },
+  {
+   "engine": "jumla",
+   "key": "sahl-al-hadid-wa-al-far:1:s9:4",
+   "pkg": "sahl-al-hadid-wa-al-far",
+   "ch": "1",
+   "sen": "s9",
+   "word": "يَأْكُلُ",
+   "verdict": "E",
+   "why": "«الْفَأْرُ يَأْكُلُ» is a whole sentence: mubtadaʾ and khabar. As a ḥāl nothing would be left to be said."
+  },
+  {
+   "engine": "case",
+   "key": "kalila-08-al-asad-wa-al-thawr:1:s3:6",
+   "pkg": "kalila-08-al-asad-wa-al-thawr",
+   "ch": "1",
+   "sen": "s3",
+   "word": "عَدُوِّي",
+   "verdict": "E",
+   "why": "«عَدُوِّي»: the kasra belongs to the speaker's yāʾ and the ḍamma is estimated; «عَدُوُّي» is no Arabic."
+  },
+  {
+   "engine": "case",
+   "key": "sahl-al-arnab-wa-al-dabb:1:s4:1",
+   "pkg": "sahl-al-arnab-wa-al-dabb",
+   "ch": "1",
+   "sen": "s4",
+   "word": "ذَهَبَا",
+   "verdict": "E",
+   "why": "«ذَهَبَا» is the past with the alif of two; the engine read the noun ذَهَب (gold)."
+  },
+  {
+   "engine": "taalluq",
+   "key": "sahl-al-hadid-wa-al-far:1:s1:4",
+   "pkg": "sahl-al-hadid-wa-al-far",
+   "ch": "1",
+   "sen": "s1",
+   "word": "عِنْدَ",
+   "verdict": "E",
+   "why": "the ẓarf belongs to «وَضَعَ»; «حَدِيد» is a bare substance noun and governs nothing."
+  },
+  {
+   "engine": "taalluq",
+   "key": "sahl-al-hamama:1:s1:4",
+   "pkg": "sahl-al-hamama",
+   "ch": "1",
+   "sen": "s1",
+   "word": "تَحْتَ",
+   "verdict": "E",
+   "why": "the ẓarf belongs to «وَضَعَ»; «صَيَّاد» is the doer, a trade name."
+  },
+  {
+   "engine": "taalluq",
+   "key": "sahl-al-sabi-wa-al-taam:1:s5:4",
+   "pkg": "sahl-al-sabi-wa-al-taam",
+   "ch": "1",
+   "sen": "s5",
+   "word": "سَاعَةً",
+   "verdict": "E",
+   "why": "«an hour» measures the leaving, not the saying."
+  },
+  {
+   "engine": "taalluq",
+   "key": "sahl-juha-wa-al-sahaba:1:s5:4",
+   "pkg": "sahl-juha-wa-al-sahaba",
+   "ch": "1",
+   "sen": "s5",
+   "word": "تَحْتَ",
+   "verdict": "E",
+   "why": "«الْمَالُ تَحْتَ السَّحَابَةِ» is a mubtadaʾ with its khabar inside what was said."
   }
  ]
 }
