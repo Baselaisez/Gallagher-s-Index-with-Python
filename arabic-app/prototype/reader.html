@@ -42834,14 +42834,19 @@ class WaqfEngine {
     return true;
   }
   static maqsur334(w){ if (/ًى$/.test(w)) return true; if (!/ًا$/.test(w)) return false;   /* عَصًا: the alif is the word's own — the root's lām is weak */
+    const b = stripAr(w).replace(/[^ء-ي]/g, ""); if (b.length !== 3) return false;   /* (v379-WEB) the length first: a longer word was analysed only to be refused */
     let r = null; try { r = SentenceAnalyzer.analyze(w)[0] || null; } catch (e) {} const rs = String((r && r.root) || "").split(/\s+/).filter(Boolean);
-    const b = stripAr(w).replace(/[^ء-ي]/g, ""); return rs.length === 3 && /^[وي]$/.test(rs[2]) && b.length === 3 && b[1] === rs[1]; }
+    return rs.length === 3 && /^[وي]$/.test(rs[2]) && b.length === 3 && b[1] === rs[1]; }
   static pause(word){
     const w = this.clean(word); if (!w) return { ok: false, reason: "empty" };
     const bare = stripAr(w);
     if (this.maqsur334(w)) return { ok: true, word: w, out: w.replace(/ً(?=[ىا]$)/, "َ").normalize("NFC"), rule: "maqsurTanwin", label: this.RULES.maqsurTanwin, changed: true, taqdiri: this.TAQDIRI.maqsur };   // (v334 · audit B40)
-    const vc334 = this.vowelCase334(w);
-    const done = (rule, out, taqdiri) => ({ ok: true, word: w, out: out.normalize("NFC"), rule, label: this.RULES[rule], changed: out !== w, taqdiri: taqdiri && vc334 ? this.TAQDIRI[taqdiri] : null });
+    /* (v379-WEB) the note on the unseen vowel is made when it is read: it takes the whole analyzer, and the pause game's pool asked it of every
+       sentence's last word (7,295 of them, 44 s of work in the background, up to 0.2 s in one call) to show it on eight */
+    const done = (rule, out, taqdiri) => { const o = { ok: true, word: w, out: out.normalize("NFC"), rule, label: this.RULES[rule], changed: out !== w, taqdiri: null };
+      if (taqdiri) { const put = v => { Object.defineProperty(o, "taqdiri", { value: v, writable: true, enumerable: true, configurable: true }); return v; };
+        Object.defineProperty(o, "taqdiri", { enumerable: true, configurable: true, set: put, get: () => put(this.vowelCase334(w) ? this.TAQDIRI[taqdiri] : null) }); }
+      return o; };
     if (/ْ$/.test(w)) return done("sakin", w);
     if (/ة[ًٌٍَُِ]?$/.test(w)) return done("ta", w.replace(/ة[ًٌٍَُِ]?$/, "هْ"), "all");
     // NFC puts a vowel BEFORE the shadda it sits under (ق + ُ + ّ, not ق + ّ + ُ), so every ending test below would

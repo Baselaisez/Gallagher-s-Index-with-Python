@@ -15,6 +15,8 @@ APP="$(cd "$(dirname "$0")/.." && pwd)"
 mkdir -p "$OUT"; OUT="$(cd "$OUT" && pwd)"
 [ -z "$(ls -A "$OUT")" ] || { echo "build_site.sh: $OUT is not empty"; exit 2; }
 cd "$APP"
+# (v379-WEB) a page whose i'rab model was fitted on other stories trains it itself, in one task of many seconds: no site is made of it
+node tools/model_fits.js >&2 || exit 4
 export QISSA_MINIFY="${QISSA_MINIFY:-1}"
 export QISSA_CODESPLIT="${QISSA_CODESPLIT:-1}"   # (v374-WEB) the code in two parts, the engines after the first story (tools/split_code.js); 0 = whole
 export QISSA_PACK="${QISSA_PACK:-1}"   # (v375-WEB) the stories and the tables as packed columns (tools/pack_bodies.js); 0 = the .js slices
