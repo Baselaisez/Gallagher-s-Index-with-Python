@@ -3728,10 +3728,15 @@ body:not(.lib-mode) header.app::before { opacity: .22; }
 .rh-st > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .rh-st:not(.here):not(.past) > img { opacity: .55; }
 .rh-road { position: absolute; inset: 0; width: 100%; height: 100%; } .rh-road path { fill: none; stroke: var(--sf2); stroke-width: 10; vector-effect: non-scaling-stroke; stroke-linecap: round; } .rh-road path.on { stroke: color-mix(in srgb, var(--accent) 55%, var(--sf2)); }
 .rh-mark { position: absolute; left: 28.72%; top: 67.7%; width: 46px; height: 46px; margin: -23px 0 0 -23px; box-sizing: border-box; border-radius: 50%; display: grid; place-items: center; background: var(--panel); border: 3px solid var(--line); font: 700 var(--t-lg)/1 var(--ui-font); color: var(--ink-soft); } .rh-mark svg { width: 24px; height: 24px; }
-.rh-st.even .rh-mark { left: 71.28%; } .rh-st.past .rh-mark { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); } .rh-st.here .rh-mark { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 0 4px var(--panel), 0 0 0 7px var(--gold); }
+.rh-st.even .rh-mark { left: 71.28%; } .rh-st.past .rh-mark { border-style: dashed; border-color: var(--accent); color: var(--ink); } .rh-st.full .rh-mark { background: var(--accent); border: 3px solid var(--accent); color: var(--accent-ink); } .rh-st.here:not(.full) .rh-mark { color: var(--accent); } .rh-st.here .rh-mark { border-color: var(--accent); box-shadow: 0 0 0 4px var(--panel), 0 0 0 7px var(--gold); }
 .rh-pl { position: absolute; left: 39.5%; top: 67.7%; transform: translateY(-50%); max-width: 56%; box-sizing: border-box; padding: var(--s1) var(--s3); border-radius: var(--r-md); background: var(--panel); text-align: start; } .rh-st.even .rh-pl { left: auto; right: 39.5%; text-align: end; }
 .rh-pl b { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s2); font-size: var(--t-md); } .rh-st.even .rh-pl b { justify-content: flex-end; } .rh-pl [lang="ar"] { font: 400 1.2rem/1.5 var(--ar-font); } .rh-pl small { display: block; font-size: var(--t-xs); color: var(--ink-soft); white-space: nowrap; }
 .rh-foot { align-items: center; } .rh-nx { min-width: 0; font-size: var(--t-sm); line-height: 1.5; } .rh-nx small { display: block; color: var(--ink-soft); } .rh-nx [lang="ar"] { font-family: var(--ar-font); font-size: 1.15rem; } .rh-card .rh-st { border-radius: var(--r-md); }
+mark.ghost-slot { color: inherit; } .btn.saved { color: var(--accent-ink); }   /* on the dark themes the marked word and the chosen level were 2.1:1 */
+.slip378 { text-align: start; font-family: var(--ui-font); cursor: default; } .slip378 .sl-ask { margin: 0; font-size: var(--t-md); line-height: 1.5; } .slip378 .sl-ask [lang="ar"] { font: 400 1.35rem/1.5 var(--ar-font); } .slip378 .sl-q { margin: 0; font-size: var(--t-sm); color: var(--ink-soft); }
+.sl-s { display: flex; flex-wrap: wrap; gap: var(--s1); margin: var(--s4) 0; } .sl-s button { min-width: 44px; min-height: 48px; padding: 0 var(--s2); border: 0; border-bottom: 2px solid var(--line); border-radius: var(--r-sm) var(--r-sm) 0 0; background: none; color: var(--ink); font: 400 1.6rem/1.7 var(--ar-font); cursor: pointer; } .sl-s button:disabled { opacity: 1; cursor: default; }
+.sl-s .ok { background: var(--accent-soft); border-bottom: 3px solid var(--accent); } .sl-s .no { border-bottom: 3px dashed var(--ink-soft); } .sl-r { display: grid; gap: var(--s1); margin: 0 0 var(--s2); font-size: var(--t-sm); line-height: 1.6; } .sl-r [lang="ar"] { font: 400 1.2rem/1.6 var(--ar-font); } .sl-n { margin-top: var(--s2); } .sl-said { margin: var(--s3) 0 0; font-size: var(--t-sm); line-height: 1.6; color: var(--ink-soft); } .sl-said [lang="ar"] { font: 400 1.15rem/1.6 var(--ar-font); color: var(--ink); }
+.grade-row.one378 .btn { flex: 1; } .grade-row.one378 .again b { color: var(--ink); }
 .wk378 h5 { margin: var(--s3) 0 var(--s1); font: 600 var(--t-sm) var(--ui-font); } .wk378 ul { list-style: none; margin: 0; padding: 0; } .wk378 li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s2); padding: var(--s1) 0; } .wk378 [lang="ar"] { font: 400 1.25rem/1.6 var(--ar-font); } .wk378 .e-c, .wk-more, .wk-none { font-size: var(--t-sm); color: var(--ink-soft); } .wk-none { margin: 0; line-height: 1.5; }
 /* the labs: the first line of the note, an example already worked by the lab's own engine, and one tap to the learner's own */
 .fold376 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-bottom: 0; }
@@ -7388,9 +7393,9 @@ function startDuel(){
   // questions the model gets wrong. A round the model aces teaches only
   // respect; the questions it fumbles are where the learner can win — and
   // where its misreading, revealed, teaches the most.
-  const pool = Pick376.round(duelItems(40), 40); /* (v376-GAM) */   /* (wave 140) a sampled pool; the model is asked only until the round is seated */
+  const pool = Pick376.round(duelItems(160), 40), sn376 = new Set(); /* (v376-GAM) */   /* (wave 140) a sampled pool; the model is asked only until the round is seated */
   const wrong = [], right = [];
-  for (const it of pool) { if (wrong.length >= 3 && right.length >= 5) break; it.pred = modelPredictFor(it.sen, it.ti); (!it.pred[0] || it.pred[0].r !== it.key ? wrong : right).push(it); }
+  for (const it of pool) { if ((wrong.length >= 3 && right.length >= 5) || (sn376.has(it.sen) && wrong.length + right.length >= 8)) break; sn376.add(it.sen); it.pred = modelPredictFor(it.sen, it.ti); (!it.pred[0] || it.pred[0].r !== it.key ? wrong : right).push(it); }
   const w3 = wrong.slice(0, 3);
   const items = shuffle(w3.concat(right.slice(0, Math.max(0, 8 - w3.length)))).slice(0, 8);
   if (!items.length) { openGames(); return; }
@@ -43169,6 +43174,7 @@ function buildDeckExport(){
       const it = CatechismEngine.item(c.qaId);
       return [esc(T(it.q)), esc(T(it.a) + (CatechismEngine.arAll(it).length ? " — " + CatechismEngine.arAll(it).join(" | ") : "")), "qissa catechism"];
     }
+    if (c.type === "slip") return [esc(c.lemma), esc(T(c.gloss)), "qissa grammar"];   /* (v376-GAM) */
     if (c.type === "verb")
       return [esc(c.lemma || c.lex), esc(ui().conjCard), "qissa sarf"];
     return [esc(c.lemma || c.bare), esc((c.gloss && c.gloss.en) || "") +
@@ -43584,6 +43590,7 @@ function renderDeck(){
   } else if (!queue.length) {
     const next = state.deck.slice().sort((x, y) => ensureSrs(x).srs.due - ensureSrs(y).srs.due)[0];
     html += `<p class="empty">${ui().allDone} ${ui().nextReview}: ${fmtDue(next)}</p>`;
+  } else if (queue[0].type === "slip" && Slip378.ask(queue[0])) { html += Slip378.html(queue[0], queue.length);   /* (v376-GAM) a missed office, in another sentence */
   } else {
     const card = queue[0];
     const vp = card.type === "verb" ? verbPrompt(card) : null;
@@ -43650,7 +43657,7 @@ function renderDeck(){
     const g = d.type === "note" ? GRAMMAR[d.noteId] : null;
     const qi = d.type === "qa" ? CatechismEngine.item(d.qaId) : null;
     const head = qi ? escapeAttr(CatechismEngine.short(T(qi.q), 70)) : g ? g.title.ar : d.lemma;
-    const sub = d.type === "verb" ? ui().conjCard
+    const sub = d.type === "verb" ? ui().conjCard : d.type === "slip" ? ui().sl378Kind + " · " + T(d.gloss) /* (v376-GAM) */
               : qi ? ui().qaCard + " · " + T(qi.bank.title) + " · " + qi.n
               : g ? ui().noteCard + " · " + T(g.title)
               : T(d.gloss);
@@ -43672,7 +43679,7 @@ function renderDeck(){
       if (c && c.ctx) { reviewStep = 0; jumpTo(c.ctx.story, c.ctx.sen); }
     });
   }
-  bindCoach();
+  bindCoach(); Slip378.bind();   /* (v376-GAM) */
   const le = document.getElementById("learnHere");
   if (le) le.addEventListener("click", learnNewHere);
   const ge = document.getElementById("goalEdit");
@@ -59337,10 +59344,10 @@ const Analyze373 = { off: false, noLam: false, noBab: false, noYa: false, noName
    A sentence of the Qurʾān or the ḥadīth is answered quietly: no motion, no sound, no chain. Rewards never threaten a loss. */
 const Fx376 = {
   KEY: "qissa-fx376",
-  get(){ let o = {}; try { o = JSON.parse(localStorage.getItem(this.KEY) || "{}") || {}; } catch (e) {} return { fx: o.fx !== 0, snd: o.snd === 1, vib: o.vib === 1, end: o.end !== 0, quest: o.quest !== 0 }; },
-  set(k, on){ const o = this.get(); o[k] = on; try { localStorage.setItem(this.KEY, JSON.stringify({ fx: +o.fx, snd: +o.snd, vib: +o.vib, end: +o.end, quest: +o.quest })); } catch (e) {} },
+  get(){ let o = {}; try { o = JSON.parse(localStorage.getItem(this.KEY) || "{}") || {}; } catch (e) {} return { fx: o.fx !== 0, snd: o.snd === 1, vib: o.vib === 1, end: o.end !== 0, quest: o.quest !== 0, slip: o.slip !== 0 }; },
+  set(k, on){ const o = this.get(); o[k] = on; try { localStorage.setItem(this.KEY, JSON.stringify({ fx: +o.fx, snd: +o.snd, vib: +o.vib, end: +o.end, quest: +o.quest, slip: +o.slip })); } catch (e) {} },
   settingsHtml(){ const U = ui(), o = this.get();
-    return `<div class="set-group" id="set376"><span class="ls-lbl">${U.fx376T}</span><div class="set376">${[["fx", U.fx376Fx], ["snd", U.fx376Snd], ["vib", U.fx376Vib], ["end", U.fx376End], ["quest", U.fx376Quest]].map(([k, t]) =>
+    return `<div class="set-group" id="set376"><span class="ls-lbl">${U.fx376T}</span><div class="set376">${[["fx", U.fx376Fx], ["snd", U.fx376Snd], ["vib", U.fx376Vib], ["end", U.fx376End], ["quest", U.fx376Quest], ["slip", U.sl378Set]].map(([k, t]) =>
       `<button class="tbtn rv344-sw${o[k] ? " on" : ""}" type="button" role="switch" aria-checked="${o[k]}" data-fx376="${k}"><span>${t}</span><b>${o[k] ? U.fx376On : U.fx376Off}</b></button>`).join("")}</div></div>`; },
   bindSettings(){ sheetInner.querySelectorAll("[data-fx376]").forEach(b => b.addEventListener("click", () => { const k = b.dataset.fx376, on = !this.get()[k]; this.set(k, on);
     b.classList.toggle("on", on); b.setAttribute("aria-checked", on); b.querySelector("b").textContent = on ? ui().fx376On : ui().fx376Off;
@@ -59384,7 +59391,7 @@ const Joy376 = {
   // one line of the round's own record, written while the question is still on the page
   mark(cfg, it, opts, G){ const ok = !!opts[G.answered].ok, right = opts.find(o => o.ok) || opts[G.answered]; (G.log = G.log || []).push({ it, ok, right, picked: opts[G.answered], clue: this.clue(right.html), q: G.i });
     G.best = Math.max(G.best || 0, G.combo); G.fresh = true; G.calm = this.sacred(sheetInner.textContent); G.anyCalm = G.anyCalm || G.calm;
-    if (!G.calm) this.feel(ok, null, G.combo); if (cfg.area !== null) { Quest376.answer(cfg, right, ok, G.combo); const g = ok && Quest376.games().get(cfg.restart); if (g) Week378.note("r", g + "|" + this.short(right.html).slice(0, 60)); } },
+    if (!G.calm) this.feel(ok, null, G.combo); if (cfg.area !== null) { Quest376.answer(cfg, right, ok, G.combo); const g = ok && Quest376.games().get(cfg.restart); if (!ok) Slip378.add(cfg, it, G); if (g) Week378.note("r", g + "|" + this.short(right.html).slice(0, 60)); } },
   segs(log, n, now){ return Array.from({ length: n }, (_, i) => `<s style="--i:${i}" class="${log[i] ? (log[i].ok ? "ok" : "no") + (i === log.length - 1 ? " last" : "") : i === now ? "now" : ""}"></s>`).join(""); },
   ends(cfg){ return Fx376.get().end && !cfg.chq && !cfg.deadline && !cfg.back && !cfg.doneLabel && typeof cfg.restart === "function"; },
   // called at the foot of every draw: the string of answers, the reading direction of the options, the dock
@@ -59430,7 +59437,7 @@ const Joy376 = {
     sheetInner.classList.toggle("fx376", Fx376.get().fx && !G.anyCalm);
     sheetInner.innerHTML = `<div class="backrow"><button id="gBack">${U.back2}</button></div><section class="end376" aria-labelledby="end376T"><div class="e-top378">${G.anyCalm ? "" : this.pic("end-round")}${this.star(log.length - miss.length, log.length, log.length - miss.length)}<h3 id="end376T" tabindex="-1">${miss.length ? U.jy376Got.replace("{n}", log.length).replace("{k}", log.length - miss.length) : U.jy376All.replace("{n}", log.length)}</h3></div>
       <div class="seg376" aria-hidden="true">${this.segs(log, log.length, -1)}</div><p class="e-sub"><span>${escapeAttr(this.text(cfg.title))}</span>${G.best >= 3 ? `<span>${U.jy376Best.replace("{n}", G.best)}</span>` : ""}</p>
-      ${miss.length ? `<h4>${U.jy376Miss}</h4><ul class="e-miss">${miss.map((x, i) => `<li>${C(x.clue && x.clue !== this.text(x.right.html) ? [x.clue] : [])}${A(x.right)}<details${i ? "" : " open"}><summary>${U.jy376Why}</summary><div class="game-why">${whyOf(x)}</div></details></li>`).join("")}</ul>` : ""}
+      ${miss.length ? `<h4>${U.jy376Miss}</h4><ul class="e-miss">${miss.map((x, i) => `<li>${C(x.clue && x.clue !== this.text(x.right.html) ? [x.clue] : [])}${A(x.right)}<details${i ? "" : " open"}><summary>${U.jy376Why}</summary><div class="game-why">${whyOf(x)}</div></details></li>`).join("")}</ul>` : ""}${Slip378.said(G)}
       ${held.size ? `<h4>${U.jy376Held}</h4><ul class="e-held">${[...held.values()].map(h => `<li>${A(h.right)}${C(h.clues)}</li>`).join("")}</ul>` : ""}<div class="dock-pad376"></div>
       <div class="end-foot376"><button class="btn primary" id="end376Go">${miss.length ? U.jy376Again.replace("{n}", miss.length) : U.jy376More}</button><button class="btn" id="end376Alt">${miss.length ? U.jy376More : U.jy376Games}</button></div></section>`;
     sheet.scrollTop = 0; if (!G.anyCalm) { this.count(sheetInner.querySelectorAll(".star378 b")); this.feel(true, null, 1, true); } const go = id => document.getElementById(id), fresh = () => { QUIZ_RESUME = null; cfg.restart(); };
@@ -59483,6 +59490,11 @@ const Pick376 = {
 // nothing is marked right or wrong on the way, «I don't know» is an answer like another, and it can be left or taken again at any time.
 const Place378 = {
   MAX: 10, MIN: 7, s: null,
+  // the pool: tales, proverbs, lives and everyday sentences only, by name; and of those no sentence about creed, worship, a ruling, a verse, a ḥadīth or a killing
+  FROM: /^(al-asad-|al-ghurab-|juha-|jumal-al-tadrib|suwar-|tabaqat-|siyar-(?!kisa)|hayat-|mathal-|iqd-|ibn-battuta|ibn-sina|sibawayh|umar-|bina-baghdad|marj-dabiq|fath-al-q|tariq-|muhammad-ibn-zayd|ayn-jalut|salah-al-din|alb-arslan|ibn-khaldun|al-ghazali)/,
+  NOT: /كفر|كافر|شرك|منافق|نفاق|ايمان|مؤمن|اسلم|اسلام|مسلم|نبي|رسول|محمد|دين|^و?ف?رب|الله|لله|اله|صانع|سميع|قران|سوره|حديث|سند|اخرجه|جنه|جهنم|قيامه|اخره|عذاب|تعذب|حلال|حرام|صلا|صلي|صوم|زكا|حج|جهاد|سنه|بدعه|عبود|قتل|قتال|موت|مات|ذبح|دماء|جناز|خمر|سكر|زنا|طلق|طلاق/,
+  flat(x){ return x.replace(/[\u064B-\u0652\u0670\u0640]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي"); },
+  plain(sen){ return !sen.tokens.some(t => this.NOT.test(this.flat(t.s.full))); },
   open(from){ this.s = { from: from || "", log: [], used: new Set(), at: state.myLevel || 2, q: null }; this.ask(); },
   // what the answers say: the likelihood of each level (quarter steps), a guess of one in four allowed for, a mild pull to the middle
   est(log){ let sw = 0, sx = 0, sq = 0; for (let t = .5; t <= 7; t += .25) { let w = Math.exp(-((t - 3.2) ** 2) / 16); for (const a of log) { const p = .22 + .78 / (1 + Math.exp(-2.2 * (t - a.lv + .25))); w *= a.ok ? p : 1 - p; } sw += w; sx += w * t; sq += w * t * t; }
@@ -59492,8 +59504,8 @@ const Place378 = {
   gl(st, lex){ return (st.glossary || {})[lex] || GLOSSARY[lex]; },
   // one question at a level: the kinds take turns; a sentence of a verse, a ḥadīth, a gap in its vowels or more than fourteen words is not asked
   make(lv, kind){ const s = this.s, near = [0, -1, 1, -2, 2, -3, 3, -4, 4, -5, 5].map(d => lv + d).filter(x => x > 0 && x < 7);
-    for (const l of near) for (const st of shuffle(STORIES.filter(x => x.level === l && BODY341.ready(x.id) && !/quran|hadith|deeds-are|tafsir/i.test(x.id))).slice(0, 6)) {
-      const sens = shuffle((st.chapters || []).flatMap(ch => ch.sentences)).filter(sen => sen.tokens.length >= 3 && sen.tokens.length <= 14 && !s.used.has(sen) && !Pick376.hard(sen) && !Joy376.sacred(sen.tokens.map(t => t.s.full).join(" ")));
+    for (const l of near) for (const st of shuffle(STORIES.filter(x => x.level === l && BODY341.ready(x.id) && this.FROM.test(x.id))).slice(0, 6)) {
+      const sens = shuffle((st.chapters || []).flatMap(ch => ch.sentences)).filter(sen => sen.tokens.length >= 3 && sen.tokens.length <= 14 && !s.used.has(sen) && this.plain(sen) && !Pick376.hard(sen) && !Joy376.sacred(sen.tokens.map(t => t.s.full).join(" ")));
       for (const sen of sens.slice(0, 40)) { const q = kind === "role" ? this.role(st, sen) : this.word(st, sen, l); if (q) { s.used.add(sen); return Object.assign(q, { st, sen, lv: l }); } } }
     return null; },
   role(st, sen){ const out = []; ROLE_POOL.scan({ st, ch: { sentences: [sen] } }, out); if (!out.length) return null; const it = out[Math.floor(Math.random() * out.length)], tr = state.uiLang === "tr", nm = r => `<span lang="ar" dir="rtl">${r.ar}</span> ${tr ? r.tr : r.en}`, right = ROLE_BY_KEY[it.key];
@@ -59531,7 +59543,8 @@ Object.assign(L.en, { pl378N: "Question {n}, ten at most", pl378Skip: "Skip", pl
 Object.assign(L.tr, { pl378N: "Soru {n}, en çok on", pl378Skip: "Geç", pl378Dk: "Bilmiyorum", pl378Word: "İşaretli kelime ne demek?", pl378Role: "İşaretli kelime bu cümlede nedir?", pl378End: "{l}. seviyeden başla", pl378Got: "{n} sorunun {k} tanesini bildin. Bu seviyede okuduğunu takip edersin, her metinde de yeni bir şey bulursun.", pl378None: "Şu an soru sorulamadı; seviyen olduğu gibi kalıyor.",
   pl378First: "İlk hikâyen", pl378Miss: "Öğrenilecekler", pl378Read: "Okumaya başla", pl378Take: "{l}. seviyeyi al", pl378Other: "Kendim seçeyim" });
 // «Rihle», the journey in search of knowledge: the six levels as six cities of the Arabic sciences on one road. It says where the learner stands, how much
-// of each level's shelf has been read, and ONE next step. Behind = a level below the learner's own; the check mark means one thing, that the whole shelf there is read; nothing is locked, lost or counted down. The pictures
+// of each level's shelf has been read, and ONE next step. Behind = a level below the learner's own; the check mark means one thing, that every story of that level is read; a level gone past
+// without that has its own quiet mark and word, and its unread stories are an invitation; nothing is locked, lost or counted down. The pictures
 // are Scene377's; without them the same road is drawn here, and nothing moves either way.
 const Rihle378 = {
   AT: [{ ar: "الْبَصْرَةُ", en: "Basra", tr: "Basra" }, { ar: "الْكُوفَةُ", en: "Kūfa", tr: "Kûfe" }, { ar: "بَغْدَادُ", en: "Baghdad", tr: "Bağdat" }, { ar: "دِمَشْقُ", en: "Damascus", tr: "Şam" }, { ar: "الْقَاهِرَةُ", en: "Cairo", tr: "Kahire" }, { ar: "إِسْتَانْبُولُ", en: "Istanbul", tr: "İstanbul" }],
@@ -59543,9 +59556,9 @@ const Rihle378 = {
     const l = lessonStory(); if (!l) return null; const v = l.cont ? null : Next378.share(l.st), s = storyStats(l.st); return { k: "read", st: l.st, cont: l.cont, t: l.cont ? U.rh378Cont : U.rh378Read, d: `<bdi lang="ar" dir="rtl">${l.st.title.ar}</bdi> <bdi>${l.cont ? s.read + "/" + s.total : v === null ? "" : "· " + U.kn378.replace("{p}", v)}</bdi>` }; },
   go(x){ if (!x) return; if (x.k === "up") { setMyLevel(x.lv); openRihle378(); return; } closeSheet(); openStory(x.st, x.cont); },
   road(lv, from, to){ const a = lv % 2 ? 112 : 278, b = lv % 2 ? 250 : 140; return `<svg class="rh-road" viewBox="0 0 390 260" preserveAspectRatio="none" aria-hidden="true">${lv > 1 ? `<path class="${from ? "on" : ""}" d="M195 0C195 60 ${a} 90 ${a} 176"/>` : ""}${lv < 6 ? `<path class="${to ? "on" : ""}" d="M${a} 176C${a} 252 195 212 195 260"/>` : ""}</svg>`; },
-  tile(lv, link){ const U = ui(), my = this.my(), s = this.shelf(lv), P = this.AT[lv - 1], st = lv < my ? "past" : lv === my ? "here" : "", img = Joy376.pic0("rihle-" + lv, { w: 390, h: 260, alt: "" }), lbl = `${this.name(lv)}, ${U.level} ${lv} ${levelLabel(levelNameOf(lv))}. ${U.rh378N.replace("{r}", s.r).replace("{n}", s.n)}. ${lv < my ? U.rh378Past : lv === my ? U.rh378Here : U.rh378Ahead}`;
-    return `<button type="button" class="rh-st ${st}${img ? "" : " bare"}${lv % 2 ? "" : " even"}" data-lv="${lv}" ${link || "data-rh"}="${lv}" aria-label="${escapeAttr(lbl)}"${lv === my ? ' aria-current="step"' : ""}>${img || this.road(lv, lv <= my, lv < my)}
-      <span class="rh-mark">${s.n && s.r === s.n ? IconSet.svg("check", true) : lv}</span><span class="rh-pl"><b><span>${this.name(lv)}</span> <span lang="ar" dir="rtl">${P.ar}</span></b><small>${U.level} ${lv} · ${U.rh378N.replace("{r}", s.r).replace("{n}", s.n)}</small></span></button>`; },
+  tile(lv, link){ const U = ui(), my = this.my(), s = this.shelf(lv), full = s.n > 0 && s.r === s.n, say = s => (s.r ? U.rh378N : U.rh378Open).replace("{r}", s.r).replace("{n}", s.n), P = this.AT[lv - 1], st = lv < my ? "past" : lv === my ? "here" : "", img = Joy376.pic0("rihle-" + lv, { w: 390, h: 260, alt: "" }), lbl = `${this.name(lv)}, ${U.level} ${lv} ${levelLabel(levelNameOf(lv))}. ${say(s)}. ${lv === my ? U.rh378Here : full ? U.rh378All : lv < my ? U.rh378Past : U.rh378Ahead}`;
+    return `<button type="button" class="rh-st ${st}${full ? " full" : ""}${img ? "" : " bare"}${lv % 2 ? "" : " even"}" data-lv="${lv}" ${link || "data-rh"}="${lv}" aria-label="${escapeAttr(lbl)}"${lv === my ? ' aria-current="step"' : ""}>${img || this.road(lv, lv <= my, lv < my)}
+      <span class="rh-mark">${full ? IconSet.svg("check", true) : lv}</span><span class="rh-pl"><b><span>${this.name(lv)}</span> <span lang="ar" dir="rtl">${P.ar}</span></b><small>${U.level} ${lv} · ${lv < my && !full ? U.rh378Past.toLowerCase() + " · " : ""}${say(s)}</small></span></button>`; },
   html(){ const U = ui(), my = this.my(), x = this.next();
     return `<section class="rihle-p378" aria-labelledby="rh378T"><h3 id="rh378T" tabindex="-1">${U.rh378T}</h3><p class="rh-in"><b>${U.rh378At.replace("{c}", this.name(my))}</b> ${U["rh378C" + my]}</p>
       <div class="rihle378">${[1, 2, 3, 4, 5, 6].map(l => this.tile(l)).join("")}</div>
@@ -59558,6 +59571,32 @@ function openRihle378(){ if (bodyGate341(() => openRihle378())) return; const x 
   sheetInner.querySelectorAll("[data-rh]").forEach(b => b.addEventListener("click", () => { closeSheet(); if (CUR) renderLibrary(); Door368.seeAll("lv", +b.dataset.rh); }));
   const g = document.getElementById("rh378Go"); if (g) g.addEventListener("click", () => Rihle378.go(x)); showSheet(); sheet.scrollTop = 0;
   const h = sheetInner.querySelector(".rh-st.here"), f = sheetInner.querySelector(".rh-foot"); if (h) sheet.scrollTop = Math.max(0, h.offsetTop + h.offsetHeight / 2 - (sheet.clientHeight - (f ? f.offsetHeight : 0)) / 2); try { document.getElementById("rh378T").focus({ preventScroll: true }); } catch (e) {} }
+// A slip comes back: the office missed in a game becomes ONE card in the learner's own deck (never more than the eight offices), due the next day, and is
+// asked in another form: a sentence not seen in that round, «which word here is the fāʿil?». The answer is the authored iʿrāb: only a sentence every word of
+// which is analysed, with exactly one bearer of the office and no other line that names it, is asked. FSRS then spaces it like any card.
+const Slip378 = {
+  FROM: ["gRole", "gCase", "gSign", "gDuel"], q: null,
+  key(t){ if (!t || !t.irab || !t.irab.ar || !NOMINAL_POS.includes(t.pos)) return ""; const a = t.irab.ar, h = ROLE_KEYS.filter(r => r.re.test(a) && !(r.not && r.not.test(a)) && !(r.inner && r.inner.test(a))); return h.length === 1 ? h[0].k : ""; },
+  // the one index asked about, or -1 where the sentence cannot be asked with certainty
+  at(sen, k){ const ts = sen.tokens, r = ROLE_BY_KEY[k]; if (!r || ts.length < 3 || ts.length > 12 || !ts.every(t => t.irab && t.irab.ar) || Pick376.hard(sen) || Joy376.sacred(ts.map(t => t.s.full).join(" "))) return -1; const i = ts.findIndex(t => this.key(t) === k);
+    return i >= 0 && !ts.some((t, j) => { if (j === i) return false; const a = t.irab.ar; return this.key(t) === k || (r.re.test(a) && !(r.not && r.not.test(a)) && !/مُسْتَتِر/.test(a)); }) ? i : -1; },
+  add(cfg, it, G){ if (!Fx376.get().slip || !this.FROM.includes(Quest376.games().get(cfg.restart)) || !it.sen) return; const k = this.key(it.sen.tokens[it.ti]), r = ROLE_BY_KEY[k]; if (!r) return; const now = Date.now(); let c = state.deck.find(x => x.type === "slip" && x.k === k);
+    if (!c) { if (deckFull()) return; c = { type: "slip", k, lex: "slip:" + k, lemma: r.ar, bare: stripAr(r.ar), gloss: { en: r.en, tr: r.tr }, srs: { due: now + DAY, ivl: 0 } }; state.deck.push(c); }
+    else { const s = ensureSrs(c).srs; if (s.reps > 0) { const n = fsrsNext(s, 1); s.S = +n.S.toFixed(4); s.D = +n.D.toFixed(4); s.reps = 0; s.lapses++; s.ivl = fsrsInterval(s.S); s.seen = now; } s.due = Math.min(s.due || now + DAY, now + DAY); }
+    c.last = it.sen.id; persistDeck(); (G.slips = G.slips || new Set()).add(k); },
+  // said once, at the end of the round, with where it can be switched off or taken out
+  said(G){ return G.slips && G.slips.size ? `<p class="sl-said">${ui().sl378Said.replace("{r}", [...G.slips].map(k => `<bdi lang="ar" dir="rtl">${ROLE_BY_KEY[k].ar}</bdi>`).join(", "))}</p>` : ""; },
+  ask(c){ const s = ensureSrs(c).srs, id = [c.k, s.seen || 0, s.reps, s.lapses].join("|"); if (this.q && this.q.id === id && BODY341.ready(this.q.st.id)) return this.q; const my = state.myLevel || 2;
+    for (const d of [0, -1, 1, -2, 2, -3, 3, -4, 4, -5, 5]) for (const st of shuffle(STORIES.filter(x => x.level === my + d && BODY341.ready(x.id) && !/quran|hadith|deeds-are|tafsir/i.test(x.id)))) for (const ch of shuffle(st.chapters || [])) for (const sen of shuffle(ch.sentences)) { if (sen.id === c.last) continue; const i = this.at(sen, c.k); if (i >= 0) return (this.q = { id, st, ch, sen, i, pick: -1 }); }
+    return null; },
+  html(c, n){ const q = this.ask(c), U = ui(), r = ROLE_BY_KEY[c.k], tr = state.uiLang === "tr"; if (!q || !r) return ""; const done = q.pick >= 0, ok = q.pick === q.i, nm = x => `<b lang="ar" dir="rtl">${x.ar}</b> (${tr ? x.tr : x.en})`, w = i => `<bdi lang="ar" dir="rtl">${q.sen.tokens[i].s.full}</bdi>`, k = done && !ok ? this.key(q.sen.tokens[q.pick]) : "";
+    return `<section class="deck-card slip378" id="slipCard378"><p class="sl-ask" id="sl378Q">${U.sl378Ask.replace("{r}", nm(r))}</p>${r.q ? `<p class="sl-q">${escapeAttr(tr ? r.q.tr : r.q.en)}</p>` : ""}
+      <div class="sl-s" lang="ar" dir="rtl" role="group" aria-labelledby="sl378Q">${q.sen.tokens.map((t, i) => `<button type="button" data-sl="${i}"${done ? " disabled" : ""} class="${done && i === q.i ? "ok" : done && i === q.pick ? "no" : ""}">${t.s.full}${t.punctAfter || ""}</button>`).join(" ")}</div>
+      ${done ? `<div class="sl-r" role="status"><b>${ok ? U.qRight340 : U.sl378No.replace("{w}", w(q.i))}</b>${k ? `<span>${U.sl378Is.replace("{w}", w(q.pick)).replace("{r}", nm(ROLE_BY_KEY[k]))}</span>` : ""}</div><div class="game-why">${irabWhy(q.sen.tokens[q.i].irab)}</div>${r.note && GRAMMAR[r.note] ? `<button class="btn sl-n" type="button" data-sl-note="${r.note}">${U.sl378Note}</button>` : ""}` : ""}<div class="step">${U.sl378Kind} · ${n} ${U.due}</div></section>
+      ${done ? `<div class="grade-row${ok ? "" : " one378"}">${(ok ? ["hard", "good", "easy"] : ["again"]).map(g => `<button class="btn grade ${g}" data-q="${g}"><b>${g === "again" ? U.sl378Again : U[g]}</b><i>${previewIvl(c, g)}</i></button>`).join("")}</div>` : ""}`; },
+  bind(){ const q = this.q; sheetInner.querySelectorAll("[data-sl]").forEach(b => b.addEventListener("click", () => { if (!q || q.pick >= 0) return; q.pick = +b.dataset.sl; const ok = q.pick === q.i; Joy376.feel(ok, null, 1); if (ok) { const c = dueCards()[0]; if (c && c.k) Week378.note("r", "gRole|" + ROLE_BY_KEY[c.k].ar); } const y = sheet.scrollTop; renderDeck(); sheet.scrollTop = y; const g = sheetInner.querySelector(".grade-row .good, .grade-row .again"); if (g) g.focus({ preventScroll: true }); }));
+    const n = sheetInner.querySelector("[data-sl-note]"); if (n) n.addEventListener("click", () => openRef(n.dataset.slNote)); },
+};
 // Seven days, in what was learned and in nothing else: the stories finished, the words that held, the rules answered right. No comparison with another
 // week, no days missed. Words are read off the deck's own memory state; stories and rules are noted from today on (qissa-week378, five weeks at most).
 const Week378 = {
@@ -59572,10 +59611,12 @@ const Week378 = {
       part(s.rs.length, U.wk378R, s.rs.slice(0, 6).map(([k, n]) => { const nm = Joy376.short(k.slice(k.indexOf("|") + 1)); return `<li>${Joy376.wrap(nm)} <span class="e-c">${U.wk378X.replace("{n}", n)}</span></li>`; }).join(""));
     return `<div class="pg-sec wk378" id="pgWeek378"><div class="ps-h">${U.wk378T}<span>${U.wk378D}</span></div>${body || `<p class="wk-none">${U.wk378None}</p>`}</div>`; },
 };
-Object.assign(L.en, { rh378T: "Rihla, the journey for knowledge", rh378Six: "six cities", rh378At: "You are in {c}.", rh378Here: "You are here", rh378Past: "Behind you", rh378Ahead: "Ahead", rh378N: "{r}/{n} stories read", rh378Next: "Next step", rh378Read: "Read", rh378Cont: "Continue", rh378Up: "On to {c}",
+Object.assign(L.en, { sl378Set: "Bring back what I missed", sl378Kind: "A rule to see again", sl378Ask: "Which word here is the {r}?", sl378No: "It is {w}.", sl378Is: "{w} is the {r} here.", sl378Again: "Ask me again soon", sl378Note: "Read the rule", sl378Said: "In your deck for tomorrow, in another sentence: {r}." });
+Object.assign(L.tr, { sl378Set: "Yanıldığım kaideyi tekrar sor", sl378Kind: "Tekrar görülecek kaide", sl378Ask: "Bu cümlede {r} hangi kelime?", sl378No: "Doğrusu {w}.", sl378Is: "{w} burada {r}.", sl378Again: "Birazdan yine sor", sl378Note: "Kaideyi oku", sl378Said: "Yarın başka bir cümlede sorulmak üzere destene eklendi: {r}." });
+Object.assign(L.en, { rh378T: "Rihla, the journey for knowledge", rh378Six: "six cities", rh378At: "You are in {c}.", rh378Here: "You are here", rh378Past: "Moved past", rh378All: "Every story read", rh378Ahead: "Ahead", rh378N: "{r}/{n} read", rh378Open: "{n} stories to read", rh378Next: "Next step", rh378Read: "Read", rh378Cont: "Continue", rh378Up: "On to {c}",
   rh378C1: "One of the two great schools of grammar began here.", rh378C2: "The other great school of grammar began here.", rh378C3: "Here the scholars of Basra and Kūfa met and argued.", rh378C4: "Ibn Mālik, who wrote the Alfiyya, taught here.", rh378C5: "Ibn Hishām, who wrote Qaṭr al-nadā, lived and taught here.", rh378C6: "In its madrasas the course ran from al-Amthila to Iẓhār.",
   wk378T: "What you learned", wk378D: "last 7 days", wk378S: "Stories finished: {n}", wk378W: "Words you knew when asked: {n}", wk378R: "Rules you answered right: {n}", wk378X: "{n} times", wk378More: "and {n} more in your deck", wk378None: "The stories you finish, the words you know and the rules you answer right will gather here." });
-Object.assign(L.tr, { rh378T: "Rihle, ilim yolculuğu", rh378Six: "altı şehir", rh378At: "Şu an {c} durağındasın.", rh378Here: "Buradasın", rh378Past: "Arkanda", rh378Ahead: "İleride", rh378N: "{r}/{n} hikâye okundu", rh378Next: "Sıradaki adım", rh378Read: "Oku", rh378Cont: "Devam et", rh378Up: "{c} durağına geç",
+Object.assign(L.tr, { rh378T: "Rihle, ilim yolculuğu", rh378Six: "altı şehir", rh378At: "Şu an {c} durağındasın.", rh378Here: "Buradasın", rh378Past: "Geçildi", rh378All: "Bütün hikâyeler okundu", rh378Ahead: "İleride", rh378N: "{r}/{n} okundu", rh378Open: "{n} hikâye açık", rh378Next: "Sıradaki adım", rh378Read: "Oku", rh378Cont: "Devam et", rh378Up: "{c} durağına geç",
   rh378C1: "Nahvin iki büyük mektebinden biri burada doğdu.", rh378C2: "Nahvin öteki büyük mektebi burada doğdu.", rh378C3: "Basra ve Kûfe âlimleri burada buluşup tartıştı.", rh378C4: "Elfiyye'nin sahibi İbn Mâlik burada ders verdi.", rh378C5: "Katru'n-nedâ'nın sahibi İbn Hişâm burada yaşadı ve ders verdi.", rh378C6: "Medreselerinde Emsile'den İzhâr'a sıra kitapları okundu.",
   wk378T: "Öğrendiklerin", wk378D: "son 7 gün", wk378S: "Bitirdiğin hikâyeler: {n}", wk378W: "Sorulunca bildiğin kelimeler: {n}", wk378R: "Doğru cevapladığın kaideler: {n}", wk378X: "{n} kez", wk378More: "ve destende {n} kelime daha", wk378None: "Bitirdiğin hikâyeler, bildiğin kelimeler ve doğru cevapladığın kaideler burada toplanacak." });
 // The day's three goals. The first comes from the learner's OWN answers: the games whose options are a closed set of rules keep the last
