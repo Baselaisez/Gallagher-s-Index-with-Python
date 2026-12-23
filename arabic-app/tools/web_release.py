@@ -217,7 +217,7 @@ location ~ \\.(?:html|webmanifest)$ {{
 location = / {{
     add_header Cache-Control "{NOCACHE}" always;
 {add('    ')}}}
-location ~ ^/(?:pictures/|narration/.*-[0-9a-f]+\.(?:m4a|aac|mp3|ogg|opus)$) {{
+location ~ ^/(?:pictures/|narration/.*-[0-9a-f]+\\.(?:m4a|aac|mp3|ogg|opus)$) {{
     add_header Cache-Control "{LONG}" always;
 {add('    ')}}}
 location ~ ^/(?:icons|narration)/ {{
