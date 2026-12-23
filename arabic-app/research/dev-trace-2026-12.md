@@ -2187,3 +2187,20 @@ Decided: the rest of v373 goes into the next upload, after its gates.
 **Next:** CI green on this push → the owner is told «hazır» → he presses the deploy button → the deploy log is read.
 **The owner:** no message since the last entry; told in Turkish: 743 of 743, pushed, CI failed on a package, do not update the site yet.
 **Waiting on people:** Colab round 3; the vowels of the 60 sentences; the earlier list.
+
+## 2026-12-23 08:22 UTC — scheduled trace: v373 is ready for the site, CI 743 of 743; the owner has not pressed deploy yet; the rules branch failed 5 checks
+
+**Landed (pushed):** `5b833053` (26 tools ask for `playwright-core`) and the 06:22 trace entry (`0a753126`). **CI green on both runs, 743 of 743 each** (07:35 UTC). At 07:36 the owner was told «Hazır» in Turkish, with the steps for the deploy form. No deploy run since then: the site is still qissa-v485.
+
+**Measured:**
+- **v374-WEB against v486**, three pairs each under the lock (07:52–08:13, slow 4G, 4× CPU, middle of three): first card **12.7 → 3.7 s**, first sentence **22.0 → 6.8 s**, word sheet **96.0 → 6.9 s**; its full content 96.0 → 97.8 s and everything loaded 96.0 → 97.8 s (**slower by about 1.8 s**); lab index **94.9 → 12.8 s** (one of three at 15.2). Launch checks passed. Its suite is running.
+
+**FAILED:**
+- **v374-QWD's near-whole suite on `31426438`: 738 pass, 5 FAIL** (three locked checks left out on purpose): v341 (search key 16.8 ms, limit 15), v345-D (T-C-follower 23, limit 21), v351 (one control under 44 px), v371-X (27 of 28 questions), v371-F (one probe). Causes by its own notes: the new rule for «كُلّ» gave «كله» the nearest noun as its head; two older new rules read too widely (after a jarr letter; bare «آمنا / كما / مما»). All three are narrowed, not re-measured; the affected checks are queued. No limit was changed. v341's timing is not explained in its notes yet.
+- **v374-ML's bare-L run left the queue again at its own time limit** (07:16, nothing begun). It is short and lost its place each time. It now waits without a limit. The stop on typed DEV is still NOT decided.
+
+**Running (one shared queue):** WEB's suite (since 08:13, `<scratchpad>/web374/`, /home/user/q-web374 `286f4f11`) → its engine, lab and parity measures; ML's bare L (`<scratchpad>/ml373/`, /home/user/q-ml373 `f6f9dce9`); QWD's 8 checks (`<scratchpad>/qwd374/`, /home/user/q-qwd374 `31426438`, narrowings uncommitted).
+
+**Housekeeping:** the disk was 93 % full. The six finished v373 worktrees (twin, src, rule, corp, had, int) were removed; all were clean and merged, their branches are kept.
+**The owner:** no message since the last entry.
+**Waiting on people:** the deploy button (v486); Colab round 3; the vowels of the 60 sentences; the earlier list.
