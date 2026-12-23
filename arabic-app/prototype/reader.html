@@ -22021,10 +22021,18 @@ class FahmEngine {
   }
   /* (v377-QWD) the verb is the one whose vowels are shown: bare «يذهب» is looked up as «يُذْهِبُ» (Form IV comes first in the table), the ḍabṭ writes «يَذْهَبَ» — then the meaning is «to go», not «to take away» */
   static offOut378 = false;
-  static ofOut378(r, o){ if (this.offOut378 || o.enc || !/[\u064B-\u0652]/.test(o.out) || String(r.w || "") === o.out) return r; try { const c = RootFinder.fromCorpus(o.out);
-    return c && c.cell && c.lemma && c.gloss && c.lemma !== r.lemma && stripAr(c.cell.form || "") === stripAr(r.cell.form || "") && String(c.cell.tense || "").replace(/^(mansub|majzum).*/, "mudari") === String(r.cell.tense || "").replace(/^(mansub|majzum).*/, "mudari") ? c : r; } catch (e) { return r; } }
+  static ofOut378(r, o, i, rows){ if (this.offOut378 || o.enc || !/[\u064B-\u0652]/.test(o.out) || String(r.w || "") === o.out || !this.off379 && /[\u064B-\u0650\u0652][^\u064B-\u0652]/.test(String(r.w || "").normalize("NFC").replace(/^[وفل][\u064B-\u0652]/, ""))) return r; try { const c = RootFinder.fromCorpus(o.out);
+    return c && c.cell && c.lemma && c.gloss && c.lemma !== r.lemma && stripAr(c.cell.form || "") === stripAr(r.cell.form || "") && String(c.cell.tense || "").replace(/^(mansub|majzum).*/, "mudari") === String(r.cell.tense || "").replace(/^(mansub|majzum).*/, "mudari") && !this.keepOld379(r, c, o, i, rows) ? c : r; } catch (e) { return r; } }
+  /* (v379-QWD) …but shown vowels that nobody decided are a guess too, and three things weigh more than they do. (a) The verb the shelf uses twice as often («يَفْرَحُ» 35, «يُفَرِّحُ» 7) keeps its meaning. (b) Bare «قدمت، كذبت» is
+     three persons in one spelling: shown with the silent tāʾ and with no noun after it to be the doer, it says nothing on فَعَلَ against فَعَّلَ. (c) After «لَمْ» a hollow verb drops its long letter (Ibn ʿAqīl, the majzūm: «لَمْ يَقُلْ»), so
+     «لم يحول» is not «يَحُولُ». Switch FahmEngine.off379 */
+  static off379 = false;
+  static keepOld379(r, c, o, i, rows){ if (this.off379) return false; const R = RootFinder, a = R.lemN335(r.lemma), b = R.lemN335(c.lemma); if (a >= 2 * Math.max(1, b)) return true;
+    const p = rows && rows[i - 1], n = rows && rows[i + 1], out = String(o.out || "").normalize("NFC");
+    if (/ت\u0652$/.test(out) && this.bare(r.lemma) === this.bare(c.lemma) && !(n && /^noun/.test(n.kind || "") && !n.afterJarr)) return true;
+    return !!p && /^[وف]?لم$/.test(this.bare(p.w || "")) && /[اوي][ء-ي]$/.test(this.bare(out)); }
   // one word: what it is (lemma, gloss, how we know), what seat it holds (the ḍabṭ decision), its ṣarf facts
-  static word(r, x, i){
+  static word(r, x, i, rows){
     const w = r.w || ""; const b = this.bare(w); const o = { i, w, out: (x && x.out) || w, k: x && x.k, rule: x && x.rule, src: x && x.src, head: x && x.head, kind: r.kind || "", enc: r.enc || "", lemma: null, gloss: null, pos: null, how: "", joiner: "", al: !!r.al, tanwin: !!r.tanwin };
     const core0 = b.replace(/^[وف]/, "");
     if (/^[وف]/.test(b) && b.length > 1 && r.kind !== "particle") { if ((r.kind === "verb" && r.cell && !/^[وف]/.test(this.bare(r.cell.form || ""))) || /^ال/.test(core0) || (r.seg && r.seg.length > 1 && /^[وف]$/.test(this.bare(r.seg[0])))) o.joiner = b[0]; }
@@ -22032,7 +22040,7 @@ class FahmEngine {
     if (!r.cell && /[ؤئ]/.test(w)) { let fc = null; try { fc = RootFinder.fromCorpus(String(w).replace(/[ؤئ]/g, "أ")); } catch (q) { fc = null; } if (fc && fc.cell) { o.lemma = fc.lemma; o.gloss = fc.gloss; o.pos = "verb"; o.cell = fc.cell; o.how = "cell"; o.root = fc.root || null; o.kind = "verb"; if (/^[وف]/.test(b) && core0 !== b && !/^[وف]/.test(this.bare(fc.cell.form || ""))) o.joiner = b[0]; return o; } }
     const adv = this.ADVERB[core0]; if (adv && (!r.__next || (r.__next && (r.__next.kind === "particle" || /^[وف]/.test(this.bare(r.__next.w || "")))))) { o.lemma = adv.ar; o.gloss = { en: adv.en, tr: adv.tr }; o.pos = "adv"; o.how = "lexicon"; o.kind = "adv"; if (/^[وف]/.test(b) && core0 !== b) o.joiner = b[0]; return o; }
     const kin = this.KIN_YA[core0]; if (kin) { let e = null; try { e = DabtEngine.lex(kin, true); } catch (q) { e = null; } if (e && e.lemma) { o.lemma = e.lemma; o.gloss = e.gloss; o.pos = e.pos || "noun"; o.enc = "ي"; o.how = "lexicon"; o.root = e.root || null; if (/^[وف]/.test(b) && core0 !== b) o.joiner = b[0]; return o; } }
-    if (r.kind === "verb" && r.cell) { const y = this.ofOut378(r, o); o.lemma = y.lemma || null; o.gloss = y.gloss || null; o.pos = "verb"; o.cell = y.cell; o.how = "cell"; o.root = y.root || null; }
+    if (r.kind === "verb" && r.cell) { const y = this.ofOut378(r, o, i, rows); o.lemma = y.lemma || null; o.gloss = y.gloss || null; o.pos = "verb"; o.cell = y.cell; o.how = "cell"; o.root = y.root || null; }
     else if (r.kind === "particle") { const p = this.particle(w); if (p) { o.lemma = p.e ? p.e.lemma : null; o.gloss = p.e ? p.e.gloss : null; o.pos = p.nasikh ? "nasikh" : (p.e ? p.e.pos : "part"); o.pron = p.pron || ""; o.tail = p.tail || null; o.how = p.e ? "lexicon" : ""; if (p.joiner) o.joiner = p.joiner; } }
     else {
       let e = null;
@@ -22218,7 +22226,7 @@ class FahmEngine {
   static analyze0(text, lang){
     let v = null; try { v = DabtEngine.vowel(text, "endings"); } catch (e) { v = null; }
     if (!v || !v.words.length) return null;
-    const items = v.words.map((x, i) => this.word(v.rows[i] || { w: x.w }, x, i));
+    const items = v.words.map((x, i) => this.word(v.rows[i] || { w: x.w }, x, i, v.rows));
     try { this.typed334(text, items); } catch (e) {}
     const voc = items.some(x => /^(يا|ايا|هيا)$/.test(this.bare(x.w).replace(/^[وف]/, "")));
     items.forEach((x, i) => {

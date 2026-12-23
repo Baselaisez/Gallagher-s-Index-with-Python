@@ -27667,6 +27667,12 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       MaEngine.off379 = true; if (K(L[3]) === 'harf') bad.push('the switch'); MaEngine.off379 = false; return bad; });
     if (r.length) throw new Error(r.join(' | '));
   });
+  await check('v379-QWD keep — vowels nobody decided do not take a verb\'s meaning away: the verb the shelf uses twice as often keeps it («يفرح المؤمنون»), «قدمت من البصرة» says nothing on فَعَّلَ, «لم يحول» is no hollow verb; the written «يُصْلِحُ» is Form IV always; known misses, bare only: «يصلح» beside «يفسد», «عد عن ذا»', async () => {
+    const r = await page.evaluate(() => { const bad = [], N = x => String(x || '').normalize('NFC'), L = (s, k, m) => { const v = DabtEngine.vowel(N(s), m || 'full'); return N(FahmEngine.word(v.rows[k], v.words[k], k, v.rows).lemma); };
+      for (const [s, k, w, m] of [['ويومئذ يفرح المؤمنون بنصر الله', 1, 'فَرِحَ'], ['قدمت من البصرة فلقيت اويسا', 0, 'قَدِمَ'], ['ولم يحول ولم يغيروا', 1, 'حَوَّلَ'], ['إِنَّ قَلِيلَهُ يُصْلِحُ وَكَثِيرَهُ يُفْسِدُ', 2, 'أَصْلَحَ', 'endings'], ['يُصْلِحُ الرَّجُلُ الْبَابَ', 0, 'أَصْلَحَ', 'endings']]) if (L(s, k, m) !== N(w)) bad.push(s + ': ' + L(s, k, m));
+      return bad; });
+    if (r.length) throw new Error(r.join(' | '));
+  });
   // <<< v379-QWD
 
   // >>> v376-GAM (the answer dock, the end of a round, the labs' first screen, the day's three, the proverb cards, a chapter's end)
