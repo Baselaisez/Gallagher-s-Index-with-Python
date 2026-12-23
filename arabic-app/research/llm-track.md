@@ -20,8 +20,8 @@ that its test is whole stories it never saw. A second, small task: a course rule
    lines) into class, office, case, place, sign, governor and each clause's claims. Proven: 100 % self-agreement on the authored lines;
    corrupted lines caught (case 100 %, class 100 %, office 98.5 %, sign 96.4 % on DEV); 0 false alarms on 1,995 lines rephrased with the
    same claims.
-2. **Engine cross-check** at authoring time (built in v376: `tools/llm/edu_gate.py`, measured in `research/llm/edu-gate-v376.txt`): where an
-   engine contradicts the line, or the line contradicts itself, it is refused, not offered. Passing does not mean right: see the figures.
+2. **Engine cross-check** at authoring time (built in v376: `tools/llm/edu_gate.py`; in its present form not yet measured on DEV): where an
+   engine contradicts the line, or the line contradicts itself, it is refused, not offered. Passing does not mean right.
 3. **The hoca** reads every line that survives, in the review sheets the project already uses; only his approval turns a draft into
    authored content. A line the model wrote is tagged as the model's until then.
 4. **Ship gate**: the figures that would let it near a learner are not set by this round. The held-out TEST stories are scored once, at
