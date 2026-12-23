@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 from qissa_core.core_grammar.nahw.kalima374 import Kalima, Kalima374
-from qissa_core.core_grammar.nahw.nahw374 import Nahw374, Word
+from qissa_core.core_grammar.nahw.nahw374 import Nahw374, Sentence, Word
 
 HERE = Path(__file__).parent
 SRC = HERE.parents[1] / "research/sources"
@@ -76,6 +76,19 @@ class Nahw374Test(unittest.TestCase):
         self.assertEqual(n, sum(self.d["hits"].values()))
         self.assertEqual(m, sum(self.d["words"].values()))
         self.assertEqual(self.d["err"], "")
+
+    def test_a_rule_left_out_would_have_said_nothing(self):
+        """(v377-QWD) `word` is a necessary condition: no rule kept from a sentence by it speaks of any of its words."""
+        e, out, tried = Nahw374(), 0, 0
+        for d in self.d["out"]:
+            s = Sentence([Word.of(w) for w in d["rows"]])
+            here = e.active(s)
+            tried += len(here)
+            for q in e.rules:
+                if q not in here:
+                    out += 1
+                    self.assertEqual([q.read(s, i) for i in range(len(s)) if q.read(s, i)], [], q.id)
+        self.assertGreater(out, tried // 2)
 
     def test_the_lines(self):
         cites = {q.id: [q.cite, q.src] for q in Nahw374().rules}
