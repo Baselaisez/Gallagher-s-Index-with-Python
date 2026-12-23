@@ -142,7 +142,11 @@ Shamela 21613). Nothing was changed in them. A first comparison without Kanz and
 - **The sense only:** the options of sight and of defect (1.4, 1.5), waḍīʿa (2.3; I 2:28 «والوضيعة بنقيصة»), s7, and s10 (al-Qudūrī says it in other words; the line is built on Qurʾān 2:196).
 - **Not found:** «the kaffāras are five» and their list (s2, s3).
 
-## F. The matn of al-Mukhtār itself — proposed, not authored
+## F. The matn of al-Mukhtār itself — rows 69–73 authored (v376-FQH, stage four), 74–75 proposed
+Measured on the finished packages: 69 `fiqh-mukhtar-al-sawm` 71 w, 2.99, L3 · 70 `fiqh-mukhtar-al-tarawih` 111 w, 3.21, L3 · 71 `fiqh-mukhtar-al-akl` 82 w, 3.92, L4 · 72 `fiqh-mukhtar-al-adhan`
+101 w, 3.16, L3 · 73 `fiqh-mukhtar-al-miyah` 149 w, 4.15, L4. The estimates below came out 0.5–1.3 too high: short verbal sentences weigh less than the words looked up alone suggest.
+After the four agreed and water (rows 69–73) came, as stage five: `fiqh-mukhtar-al-luqata` 193 w, 3.96, L4 (3:32–35, whole) · `fiqh-mukhtar-al-ariya` 100 w, 4.09, L4 (3:56–57; the definition, the words of lending and the
+giving back name a slave and are left out) · `fiqh-mukhtar-al-wadia` 196 w, 4.59, L5 (3:25–28, whole).
 The matn stands at the head of each page of Shamela 1066 and is vowelled; the commentary quotes nearly all of it again in brackets, so the same print is its own second witness. In the candidates read for this
 the two differ only in slips of vowelling («يُفسِدُهُ», «مَرَةً», «بَعْدَ الْعِشَاءَ»). The letters ف ز س م in the matn mark who differs (al-Shāfiʿī, Zufar, Abū Yūsuf, Muḥammad); they are not part of the sentence.
 «Level» is an ESTIMATE: the v358-T index on words looked up in the shelf. On three authored packages it came out 0.2–0.7 too high; the range given has that taken off.

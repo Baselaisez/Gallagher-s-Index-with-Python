@@ -635,4 +635,10 @@ Shamela pages, one request at a time. The survey behind the choice is `research/
   Dār Iḥyāʾ al-Turāth al-ʿArabī 1425/2004 (Shamela book 11820), 1:16, 1:40, 1:112, 2:417, 3:213, 3:220; unvowelled, read word by word beside the vowelled text in al-Bābartī (d. 786),
   «العناية» (Shamela book 9403). `fiqh-mukhtar-al-sulh-src.txt`, `fiqh-mukhtar-al-waqf-src.txt` — al-Mawṣilī (d. 683), «الاختيار لتعليل المختار», al-Ḥalabī 1356/1937
   (Shamela book 1066), 3:5 and 3:40–41; vowelled. Ḥadīth places: al-Zaylaʿī, «نصب الراية» (11428); Ibn Ḥajar, «الدراية» (5908); Ibn Quṭlūbughā, «التعريف والإخبار» (30086).
+- Stage four, five passages of the matn itself: `fiqh-mukhtar-al-tarawih-src.txt` (1:68–70), `fiqh-mukhtar-al-sawm-src.txt` (1:125–127), `fiqh-mukhtar-al-akl-src.txt` (4:172–174),
+  `fiqh-mukhtar-al-adhan-src.txt` (1:42–44), `fiqh-mukhtar-al-miyah-src.txt` (1:13–16) — al-Mawṣilī (d. 683), «المختار للفتوى», the matn at the head of each page of «الاختيار» (Shamela book 1066);
+  vowelled. The author's signs of difference (ف ز س م) are kept in the source file and stand outside the sentence in the package.
+- Stage five, three contracts of trust in the same matn: `fiqh-mukhtar-al-luqata-src.txt` (3:32–35, whole), `fiqh-mukhtar-al-ariya-src.txt` (3:56–57, its middle), `fiqh-mukhtar-al-wadia-src.txt` (3:25–28, whole).
+- Witnesses for a vowel or a reading, read from the Shamela dump and named in the about notes (book:page): al-Jawhara (21596), al-ʿInāya (9403), Fatḥ al-qadīr (21744), Tabyīn al-ḥaqāʾiq (23023),
+  Badāʾiʿ al-ṣanāʾiʿ (8183), al-Baḥr al-rāʾiq (12227), Majmaʿ al-anhur (21644), al-Hindiyya (21640), Radd al-muḥtār (21613), al-Mabsūṭ (5423), al-Lubāb (21496), Ibn Quṭlūbughā's al-Taṣḥīḥ (985, DKI 2003).
 - `fiqh-la-arju-al-janna-src.txt` — Ibn Nujaym (d. 970), «الأشباه والنظائر», DKI 1419/1999 (Shamela book 1666), printed p. 366.
