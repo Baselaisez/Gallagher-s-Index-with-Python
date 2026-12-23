@@ -23827,3 +23827,5 @@ three languages, names the book and page and lists WHAT WE CHANGED; the few phra
 - The «feminine = ة» rule of step 3 holds only for the step's own words: a word such as «نَار» or «خَلِيفَة» may not enter `words` before a later step explains it (the check refuses it).
 - «Listen» shows only when `arVoice` is there (`Ilk379.voice` is the one place for recordings). The way in is `#il379Hub` on the practice page, for `state.myLevel` 1 or 2 only.
 - All of `content/first_steps.json` is `pending-scholarly-review`.
+- **A verse gets no other ending** (`Verse379`, `content/rules/verse_sentences.json`): gHarakat and gWaqf draw only from `Verse379.free(u)`, for every level. The file holds ids only, made by `tools/verse_sentences.py --quran FILE` (three words in a row as
+  in one sūra; it takes some ordinary sentences too, on purpose). **After a new story: run it again** — a package it has not read gives these two games nothing. `--check` says which. gInna, gHamza, gKursi and the others still ask verse words in their own way.

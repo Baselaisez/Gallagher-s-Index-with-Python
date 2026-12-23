@@ -713,6 +713,7 @@ def main():
         js("MASALA378", load_masala378()),
         # (v379-BEG) the beginners' first steps — one lazy string (the last body slice on the hosted copy), read by Ilk379
         js("FIRST379", load_first379()),
+        js("VERSE379", (ROOT / "content/rules/verse_sentences.json").read_text(encoding="utf-8")),   # (v379-BEG) sentences that hold a verse: ids
         # (v365-N) al-Janā al-dānī — the particles' map and our glosses, one lazy string (the last body slice on the hosted copy)
         js("JANA365", load_jana()),
         # (v371-S) the Ḥurūf al-Maʿānī course — one lazy string (the last body slice on the hosted copy), parsed on the course's first open
