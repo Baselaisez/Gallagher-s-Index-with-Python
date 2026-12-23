@@ -23690,6 +23690,17 @@ The FILING is the weak part, so a record's term is a pointer for a reader, never
 «ضرب زيدا في الدار عمرو», «سافر نهارا» as ẓarf; ṣarf: مُقْعَنْسِس, تِمِلَّاق, لغيزى, رُسَيْئِل as a name (al-Khalīl), حَيّ / طَيّ written with ى, the origin of مَلَك.
 **For the owner:** «يضرب عليك ليلا طويلا»: the hadith gold calls ليلا an object, the engine a ẓarf. «أربعين يوما»: the shelf's authored iʿrāb calls يوما a ẓarf, the book a tamyīz of the number. Which is taught?
 
+## v377-ART — painted scenes, the road, the opening, livelier cards (23 Dec 2026)
+
+Look: DESIGN.md «v377 — Pictures». Code: one CSS and one JS block in `prototype/reader.html` («v377-ART BEGIN/END»), a small inline script `#op377js` after `.readbar`, one-line hooks marked `(v377-ART)`.
+
+- **`content/scenes.json`** is the record: for each picture its line, what it shows, the tool, id, day, prompt, terms, notes. `build_prototype.py` (`load_scenes`) writes the names into `SCENES377` and the opening's seven into `/*OP377[*/…/*]OP377*/`; a file whose name is not in the table is never shown. Files enter through `tools/picture.py add`.
+- **`Scene377`**: `can()` is false on `file:`, in the APK and on data-saver; `img(name, o)` gives the tag or ""; `head()` sets the scene over an opened story, asked for two frames after the text; `lost()` puts the drawn thing back.
+- **The opening**: `window.__op377()` runs before the code. First visit only (`qissa-welcomed`, `qissa-op377`). `bootWithData` calls `__op377bye`, so it never holds the shelf: on a fast phone it is cut short, and «watch again» plays it whole.
+- **`Card377`**: `mark()` (frame or bar in the cover), `press()` (the class while the light passes).
+- **Traps.** (a) The page writes no `<body>` tag: `.readbar` opens it, so an inline script that needs `document.body` stands after that line. (b) The script tag has an id on purpose: `pubsplit.py` takes the first bare `<script>` for the catalog. (c) **ElevenLabs' terms were not read at the source** (the host cannot be reached from the build machine): read them before a release carries `scene-*` or `rihle-*` (`terms.READ_BEFORE_A_RELEASE`).
+- Checks: five, `SMOKE_ONLY='^v377-ART'`.
+
 ## v376-GAM — the daily loop, the games and the Atölye answer the learner (23 Dec 2026)
 
 Audit: `research/motivation-audit-2026-12-23.md`; look: DESIGN.md «v376». Code: one CSS block and one JS block in `prototype/reader.html` («v376-GAM BEGIN/END») and one-line hooks marked `(v376-GAM)`. No new game, no new lab, no engine change.

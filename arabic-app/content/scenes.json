@@ -1,0 +1,139 @@
+{
+ "note": "(v377-ART) The painted pictures of the app. pictures: name → what it shows, the tool that made it, the generation's id, the day; the file is prototype/pictures/<name>-<hash>.avif|webp (tools/picture.py). stories: story id → the scene at the head of its page. A scene shows a line of its own story: line = chapter.sentence. No human figure, no writing, no building of worship in any of them.",
+ "stories": {
+  "al-asad-wa-al-far": "scene-al-asad-wa-al-far",
+  "al-ghurab-wa-al-thalab": "scene-al-ghurab-wa-al-thalab",
+  "ashab-al-kahf": "scene-ashab-al-kahf"
+ },
+ "pictures": {
+  "scene-al-asad-wa-al-far": {
+   "line": "1.1",
+   "shows": "the lion asleep under a tree in the forest, the small mouse on its head (1.2)",
+   "tool": "ElevenLabs image, gpt-image-2.5-sunburst",
+   "id": "F4jTgTHvaF4AWNMyc8eN",
+   "day": "2026-12-23",
+   "prompt": "Wide landscape-format realistic painted illustration, like a fine oil-and-gouache plate in a classic illustrated book. A big male lion lies asleep in dry golden grass under one old spreading tree at the edge of a forest, seen from the side and a little from the front, both eyes closed, heavy head resting on his forepaws, real fur and full mane. One small brown field mouse stands on top of the lion's head, clearly visible against the pale mist behind it, natural size, with a thin tail. Late afternoon sun comes low from the left through the leaves: warm light on the mane, dappled shade on the ground, soft haze between the trees. Deep atmosphere: dark blurred leaves close to us in both lower corners, the lion sharp in the middle, pale misty forest far behind. Natural colours that lean to deep teal shadows, ochre, terracotta and cream. Keep the lion's head, the mouse and his body inside the middle band of the picture so it can be cropped to a wide strip. Visible brushwork, believable anatomy. Wild nature only: no buildings, no people, no text, no letters, no border, no fantasy glow, no sun rays, no glossy digital look.",
+   "terms": "elevenlabs"
+  },
+  "scene-al-ghurab-wa-al-thalab": {
+   "line": "1.2",
+   "shows": "the crow high in the tree with the cheese in its beak, the fox below it (1.3)",
+   "tool": "ElevenLabs image, gpt-image-2.5-sunburst",
+   "id": "5thq7SXtfIuerXaPbQHT",
+   "day": "2026-12-23",
+   "prompt": "Wide landscape-format realistic painted illustration, like a fine oil-and-gouache plate in a classic illustrated book. Wild, uninhabited open country: only grass, one old tree, low shrubs and far empty hills; nothing man-made anywhere in the picture. A black crow with a blue-teal sheen stands on a bare branch of the old tree on the right, one wedge of pale yellow cheese held firmly in its closed beak. Below on the left a lean red fox with a cream chest sits in dry grass and looks up at the crow, mouth closed, real fur. Early morning: soft low light from the left, thin mist in the hollows of the grassland, bare layered hills fading into pale haze behind. Dark blurred leaves close to us in the lower corners. Natural colours that lean to deep teal shadows, ochre, terracotta and cream. Open quiet sky between the two animals. Keep both animals inside the middle band of the picture so it can be cropped to a wide strip. Visible brushwork, believable anatomy. No houses, no village, no tower, no road, no fence, no people, no text, no letters, no border, no fantasy glow, no sun rays, no glossy digital look.",
+   "terms": "elevenlabs",
+   "note": "Set for a low, wide place: the sky above the crow is stretched (40 lines to 66), the hills between the crow and the fox are drawn closer (157 lines to 78); the animals keep their shape. An earlier picture with a church tower in the village was thrown away."
+  },
+  "scene-ashab-al-kahf": {
+   "line": "2.3",
+   "shows": "the dog asleep at the cave's mouth by day; nobody inside",
+   "tool": "ElevenLabs image, gpt-image-2.5-sunburst",
+   "id": "Qww6nIc3vqbRf9IGYbxn",
+   "day": "2026-12-23",
+   "prompt": "Wide landscape-format realistic painted landscape, like a fine oil-and-gouache plate in a classic illustrated book, still and quiet. A rough limestone mountainside in ordinary daylight with one wide natural cave mouth right of the centre. A lean sandy-brown dog lies asleep across the threshold on the stone, eyes closed, front legs stretched out before it, small in the wide scene. Behind the dog the inside of the cave is only plain deep shadow, completely empty, nothing to be seen in it. Plain soft morning daylight falls from the left across the outer rock beside the cave mouth and leaves the opening itself in shade. On the left the slope falls to a dry valley with a few low shrubs and wild olive trees, layered bare mountains fading into pale blue haze, a calm clear sky without a visible sun. Dark rocks and dry grass close to us in the lower corners. Natural colours: slate and deep teal shadows, muted ochre, terracotta, cream limestone. Keep the cave mouth and the dog inside the middle band of the picture so it can be cropped to a wide strip. Visible brushwork, believable anatomy. No people, no human figures, no silhouettes, no shapes in the dark, no footprints, no objects, no buildings, no glow, no beams or rays of light, no light coming from the cave, no text, no letters, no border.",
+   "terms": "elevenlabs",
+   "note": "The picture as made has a small illegible mark, like a painter's signature, at its lower left (y about 690 of 720); it lies outside the part the app shows."
+  },
+  "rihle-1": {
+   "shows": "Basra: mud brick, palm groves, canals",
+   "tool": "ElevenLabs image, gpt-image-2.5-sunburst; six tiles of one painting",
+   "id": "g2Z5LyXv3qoxeujkfuKF",
+   "day": "2026-12-23",
+   "prompt": "Use: background art for a vertical journey map in a reading app, level markers are laid on top later.\nThe whole land is completely deserted and still, at first light: every street, gate, field, shore and road is empty. There is not one human figure anywhere, not even as a tiny dot or a dark speck; no crowds, no walkers, no riders, no animals, no carts.\nLayout: a square sheet split exactly in the middle into TWO tall panels side by side, each half the width and the full height, edge to edge, no gap, no frame, no dividing line. Each panel is one continuous landscape seen from high above at a steep oblique angle, like a hand-painted relief map; no sky and no horizon anywhere. Medium: realistic oil-and-gouache painting, real light from the upper left, soft long shadows, thin haze in the hollows, visible brushwork.\nIn each panel one single pale sandy road runs from the exact centre of the top edge to the exact centre of the bottom edge, continuous and clearly readable, about one twentieth of the panel width, always on dry land with a low bank beside it.\nLEFT panel, the road swings LEFT in the top third, RIGHT in the middle third, LEFT in the bottom third. Across the road from each bend lies one old city, seen small:\n- top third, city on the right: Basra in the 8th century, low mud-brick houses among date-palm groves cut by narrow water canals.\n- middle third, city on the left: Kufa, a flat brick-walled settlement near a broad calm river, wheat fields and palms outside the wall.\n- bottom third, city on the right: Baghdad, a large perfectly round walled city beside a wide river, palms outside the wall. No bridge.\nRIGHT panel, the road swings RIGHT in the top third, LEFT in the middle third, RIGHT in the bottom third:\n- top third, city on the left: Damascus, flat-roofed cream houses inside dense green orchards with small streams, a bare ochre mountain on the other side.\n- middle third, city on the right: Cairo, ochre flat-roofed houses and a stone city gate with two round towers beside a broad river with two small white triangular sails far from the shore.\n- bottom third, city on the left: Istanbul, wooden houses with red tile roofs, dark cypresses and round-topped stone pines on green hills beside a deep blue strait with one distant sailing ship.\nAll city gates are shut with plain wooden doors. The ground in front of every wall is bare smooth earth or grass with nothing standing on it, no stones, no debris, no small dark marks.\nAt the outermost point of every one of the six bends, in the vertical middle of its third, the road widens into one flat, empty, round resting place of bare pale earth, about one seventh of the panel width; keep the ground beside it calm and plain.\nColours: ochre, terracotta, cream, olive green, deep teal water and shadows; both panels in the same light and the same scale.\nConstraints: only plain houses, walls, gates, trees, water and the few sails named. No people. No domes, no minarets, no spires, no crosses, no crescents, no mosques, no churches, no text, no letters, no labels, no numbers, no signature, no compass, no icons, no pins.",
+   "terms": "elevenlabs",
+   "note": "The two halves of one painting, joined under Baghdad by a cross-fade of 32 px, each tile gently warped so that the road's resting place is in the middle. An earlier painting was thrown away: tiny human figures at the gates and on a bridge."
+  },
+  "rihle-2": {
+   "shows": "Kūfa: a walled town by the Euphrates",
+   "tool": "as rihle-1",
+   "id": "g2Z5LyXv3qoxeujkfuKF",
+   "day": "2026-12-23"
+  },
+  "rihle-3": {
+   "shows": "Baghdad: the round city by the Tigris",
+   "tool": "as rihle-1",
+   "id": "g2Z5LyXv3qoxeujkfuKF",
+   "day": "2026-12-23"
+  },
+  "rihle-4": {
+   "shows": "Damascus: orchards, the bare mountain across the road",
+   "tool": "as rihle-1",
+   "id": "g2Z5LyXv3qoxeujkfuKF",
+   "day": "2026-12-23"
+  },
+  "rihle-5": {
+   "shows": "Cairo: the gate with two round towers, the Nile",
+   "tool": "as rihle-1",
+   "id": "g2Z5LyXv3qoxeujkfuKF",
+   "day": "2026-12-23"
+  },
+  "rihle-6": {
+   "shows": "Istanbul: wooden houses, cypresses and stone pines over the strait",
+   "tool": "as rihle-1",
+   "id": "g2Z5LyXv3qoxeujkfuKF",
+   "day": "2026-12-23"
+  },
+  "rest": {
+   "shows": "a glass of tea beside a closed book: nothing is due",
+   "tool": "Figma, generated vector",
+   "id": "PmQjd2f2T0EEyjT7meZIKn 2:2",
+   "day": "2026-12-23",
+   "prompt": "Square spot illustration that fills the whole square, warm painterly gouache look made of layered flat shapes with real light and depth: a small tulip-shaped glass of red tea on a saucer beside one thick closed leather book with plain cover, on a wooden table by a window at dusk; deep teal wall behind, a soft warm lamp light from the left, clear cast shadows. Palette: deep teal #244E50 and #173F43, ochre #C89846, terracotta #BC6D50, cream #F4E8CC. Few large shapes that read well at 120 pixels. No people, no hands, no text, no letters, no ornament that looks like writing, no border, no rounded corners.",
+   "terms": "figma"
+  },
+  "open-lamp": {
+   "shows": "the opening: a brass lantern, unlit",
+   "tool": "drawn by hand as SVG with a brush filter, rendered in Chromium",
+   "id": "own drawing",
+   "day": "2026-12-23",
+   "terms": "own work"
+  },
+  "open-flame": {
+   "shows": "the opening: the same lantern's glass with its flame",
+   "tool": "drawn by hand as SVG with a brush filter, rendered in Chromium",
+   "id": "own drawing",
+   "day": "2026-12-23",
+   "terms": "own work"
+  },
+  "open-cover": {
+   "shows": "the opening: a closed book in green leather, an eight-pointed star in its medallion",
+   "tool": "drawn by hand as SVG with a brush filter, rendered in Chromium",
+   "id": "own drawing",
+   "day": "2026-12-23",
+   "terms": "own work"
+  },
+  "open-page": {
+   "shows": "the opening: an open, empty page",
+   "tool": "drawn by hand as SVG with a brush filter, rendered in Chromium",
+   "id": "own drawing",
+   "day": "2026-12-23",
+   "terms": "own work"
+  }
+ },
+ "terms": {
+  "READ_BEFORE_A_RELEASE": "Not read at the source: the host is closed to the session that made the pictures. The lines below came back from a web search on 2026-12-23 and must be checked on the page itself.",
+  "elevenlabs": {
+   "page": "https://elevenlabs.io/terms-of-use",
+   "plan": "the account reports the tier «creator», a paid one",
+   "ownership": "Except as expressly set forth herein, as between you and ElevenLabs, you retain all rights in and to your Output.",
+   "commercial": "If you access or use our Services free of charge, you may only use the Services for non-commercial purposes; paid subscribers may use the Services for commercial purposes.",
+   "also": "https://elevenlabs.io/creative-terms, as reported: Output, or any part of it, may not be sold, licensed or distributed on a standalone basis. A picture inside the app is not that; a picture pack would be."
+  },
+  "figma": {
+   "page": "not read",
+   "plan": "the server names the plan «Starter»",
+   "ownership": "not read",
+   "commercial": "not read"
+  }
+ },
+ "open": [
+  "rihle-1",
+  "rihle-2",
+  "rihle-3",
+  "open-lamp",
+  "open-flame",
+  "open-cover",
+  "open-page"
+ ]
+}

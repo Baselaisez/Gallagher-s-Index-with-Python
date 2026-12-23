@@ -272,6 +272,8 @@ CAT_START = "// __CATALOG_START__"
 CAT_END = "// __CATALOG_END__"
 COV_START = "// __COVERS369_START__"
 COV_END = "// __COVERS369_END__"
+SCN_START = "// __SCENES377_START__"
+SCN_END = "// __SCENES377_END__"
 
 
 def load_covers(stories):
@@ -316,6 +318,24 @@ def load_covers(stories):
     src = {k: v for k, v in (m.get("sources") or {}).items() if v in pic}
     co = {k: " ".join(have(v)[:2]) for k, v in (m.get("courses") or {}).items() if have(v)}
     return {"pic": pic, "st": st, "src": src, "co": co}
+
+
+def load_scenes(stories):
+    """(v377-ART) the painted scenes: SCENES377 = {f: name → "pictures/<name>-<hash>.webp", s: story id → name}. The names are content/scenes.json's
+    (each scene with the line of its story it shows, how it was made); the file is the one of prototype/pictures/ that carries the name.
+    A scene without a file, or of a story that is not here, is dropped, so the page never asks for a missing picture."""
+    import re
+    mp, d = ROOT / "content/scenes.json", ROOT / "prototype/pictures"
+    if not mp.exists():
+        return {}
+    m, files = json.loads(mp.read_text(encoding="utf-8")), {}
+    for f in sorted(d.glob("*")) if d.is_dir() else []:
+        x = re.fullmatch(r"([a-z0-9-]+)-[0-9a-f]{10}\.(?:webp|avif)", f.name)
+        if x:
+            files[x[1]] = "pictures/" + f.name
+    ids = {s["id"] for s in stories}
+    op = m.get("open") or []
+    return {"o": [files[n] for n in op] if all(n in files for n in op) else [], "f": {n: files[n] for n in m["pictures"] if n in files}, "s": {k: v for k, v in m["stories"].items() if k in ids and v in files}}
 
 
 def build_shelf_catalog(stories):
@@ -749,6 +769,14 @@ def main():
     vi, vj = html.find(COV_START), html.find(COV_END)
     if vi != -1 and vj != -1 and is_full_discovery:
         html = html[:vi] + "\n".join([COV_START, js("COVERS369", load_covers(stories)), COV_END]) + html[vj + len(COV_END):]
+    # (v377-ART) the painted scenes' table: names and addresses only, never a picture
+    si, sj = html.find(SCN_START), html.find(SCN_END)
+    if si != -1 and sj != -1 and is_full_discovery:
+        import re
+        sc = load_scenes(stories)
+        op = json.dumps(sc.pop("o", []))   # the opening's seven files, in the small script that runs before the code
+        html = html[:si] + "\n".join([SCN_START, js("SCENES377", sc), SCN_END]) + html[sj + len(SCN_END):]
+        html = re.sub(r"/\*OP377\[\*/.*?/\*\]OP377\*/", lambda _: "/*OP377[*/" + op + "/*]OP377*/", html, count=1)
     args.html.write_text(html, encoding="utf-8")
     n_tokens = sum(st["stats"]["tokens"] for st in stories)   # (wave 148) the bodies are strings now
     print(f"Rebuilt {args.html}: {len(stories)} stories, {n_tokens} tokens, "

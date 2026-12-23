@@ -3789,9 +3789,73 @@ body:not(.lib-mode) header.app::before { opacity: .22; }
 @keyframes tick376 { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
 @keyframes seg376 { from { transform: scaleX(.2); } }
 /* ==== v376-GAM END ==== */
+/* ==== v377-ART BEGIN · the story's scene, the road's pictures (DESIGN.md «Pictures»; CLAUDE.md «v377-ART»). Tokens only. */
+/* one place of a fixed size at the head of an opened story: its cover stands there at once, the painting fades in over it when it has come.
+   Its foot melts into the page, so the title never stands on a picture. */
+.scn377 { position: relative; display: block; margin: -1.2rem -1.1rem 0; height: 170px; height: max(112px, min(44vw, 30svh - 84px)); overflow: hidden; background-size: cover; background-position: center;
+  -webkit-mask-image: linear-gradient(#000 84%, transparent); mask-image: linear-gradient(#000 84%, transparent); }
+body:not(.lib-mode) header.app.has377 { padding-top: calc(1.2rem + env(safe-area-inset-top, 0px)); }   /* a phone's clock and notch keep the page's ground: the painting begins under them */
+.scn377 > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; opacity: 0; } .scn377.on > img { opacity: 1; }
+body:not(.lib-mode) header.app.has377::before { display: none; } header.app.has377 > .story-title { margin-top: 0; }
+/* reading comes first: with a painting over it, the page's head is drawn closer, so that the first sentence stands where it stood (at most 470 px down on a phone of 390 x 844, whole above the bar on 360 x 640) */
+@media (max-width: 860px) { body.pic377:not(.lib-mode) header.app { padding-bottom: var(--s2); } .pic377 header.app > .story-sub { margin-block: 0 var(--s1); line-height: 1.35; } .pic377 header.app > .meta-row { margin-top: var(--s1); }
+  .pic377:not(.lib-mode) nav.controls { padding-block: var(--s1); } .pic377 .ch-nav, .pic377 .ch-nav.ch-nav-row { padding-top: var(--s1); margin-bottom: 0; }
+  .pic377 .ch-nav + .chapter-head, .pic377 #story > .chapter-head:first-child { margin-top: var(--s3); } .pic377 .ch-nav + .chapter-head + .sentence, .pic377 #story > .chapter-head:first-child + .sentence { margin-top: 0; padding-top: 0; } }
+@media (max-width: 860px) and (max-height: 720px) { .pic377 .scn377 { height: max(104px, min(44vw, 24svh)); } .pic377 header.app > .story-sub { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .pic377 header.app > .meta-row { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start !important; margin-inline: -1.1rem; padding-inline: 1.1rem; scrollbar-width: none; } .pic377 header.app > .meta-row > * { flex: none; } }
+:root[data-theme="dark"] .scn377 > img, :root[data-theme="gece"] .scn377 > img, :root[data-theme="dark"] .rh-st > img, :root[data-theme="gece"] .rh-st > img { filter: brightness(.8); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .scn377 > img, :root:not([data-theme]) .rh-st > img { filter: brightness(.8); } }
+@media (prefers-reduced-motion: no-preference) { .scn377.fx > img { transition: opacity var(--dur-slow) var(--ease), transform 1.4s var(--ease); transform: scale(1.045); } .scn377.fx.on > img { transform: none; } }
+/* the road's painted tiles: the resting place is the middle of each tile, so the mark stands on it and the city's name under it */
+.rh-st:not(.bare) .rh-mark { top: 50%; } .rh-st:not(.bare) .rh-pl, .rh-st.even:not(.bare) .rh-pl { left: 28.72%; right: auto; top: 81%; transform: translate(-50%, -50%); max-width: 57%; text-align: center; } .rh-st.even:not(.bare) .rh-pl { left: 71.28%; } .rh-st:not(.bare) .rh-pl b { justify-content: center; }
+/* the road ahead: its colours stay (a veil of 22 %), and the light goes over into it along 80 px, with no line across the painting; the circle alone says «not yet» */
+.rh-st:not(.bare) > img { opacity: 1 !important; } .rh-st:not(.bare) > .rh-mark, .rh-st:not(.bare) > .rh-pl { z-index: 1; }
+.rh-st:not(.bare):not(.here):not(.past)::after { content: ""; position: absolute; inset: 0; background: color-mix(in srgb, var(--panel) 22%, transparent); pointer-events: none; }
+.rh-st.here:not(.bare) + .rh-st::after { background: linear-gradient(transparent, color-mix(in srgb, var(--panel) 22%, transparent) 80px); }
+/* the opening (first visit, and «watch again»): a lantern is lit, a book opens, the painted road rises out of it. Seven still pictures, moved by transform and opacity only; the markup and the clock are in the small script at the head of the body */
+#op377 { position: fixed; inset: 0; z-index: 3000; overflow: hidden; background: #0d2224; perspective: 900px; transition: opacity .3s ease; cursor: pointer; direction: ltr; -webkit-tap-highlight-color: transparent; }
+#op377.bye { opacity: 0; pointer-events: none; } #op377 * { position: absolute; pointer-events: none; } #op377 img { display: block; max-width: none; }
+#op377 .o-t { inset: 60% 0 0; background: linear-gradient(#3b2a1c, #1d1510 70%); } #op377 .o-w { inset: 0 0 40%; background: linear-gradient(#0a1a1c, #14383a); }
+#op377 .o-g { left: 50%; top: 52%; width: 900px; height: 900px; margin: -450px 0 0 -545px; background: radial-gradient(closest-side, rgba(255, 196, 104, .62), rgba(226, 142, 58, .26) 42%, transparent); opacity: 0; }
+#op377 .o-l { left: 50%; top: 64%; width: 132px; height: 228px; margin: -222px 0 0 -160px; } #op377 .o-l img { left: 0; top: 0; width: 132px; } #op377 .o-l .o-f { top: 75.4px; opacity: 0; }
+#op377 .o-b { left: 50%; top: 71%; width: 150px; height: 196px; margin: -98px 0 0 -34px; transform-style: preserve-3d; transform: rotateX(52deg) rotateZ(-7deg); }
+#op377 .o-b img { left: 0; top: 0; width: 150px; height: 196px; } #op377 .o-c { inset: 0; transform-style: preserve-3d; transform-origin: 0 50%; } #op377 .o-c img { backface-visibility: hidden; -webkit-backface-visibility: hidden; } #op377 .o-c .o-k { transform: rotateY(180deg); }
+#op377 .o-r { left: 50%; top: 50%; width: max(150vw, 72vh); aspect-ratio: 585 / 1170; transform: translate(-50%, -50%) translateY(21vh) scale(.08); opacity: 0; } #op377 .o-r img { left: 0; width: 100%; height: 33.4%; } #op377 .o-r img:nth-child(2) { top: 33.3%; } #op377 .o-r img:nth-child(3) { top: 66.6%; }
+#op377 .o-r { -webkit-mask-image: radial-gradient(closest-side, #000 78%, transparent); mask-image: radial-gradient(closest-side, #000 78%, transparent); }
+#op377 .o-s { inset: 0; background: radial-gradient(120% 60% at 50% 40%, rgba(9, 26, 28, .66), rgba(9, 26, 28, .12) 70%); opacity: 0; } #op377 .o-n { left: 0; right: 0; top: 29%; text-align: center; color: #fbf1d9; font: 400 5.4rem/1.7 var(--ar-font); opacity: 0; } #op377 .o-n span { position: static; display: block; font: 600 1.05rem/1.4 var(--ui-font); letter-spacing: .3em; padding-inline-start: .3em; }
+#op377 .o-x { right: 18px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); color: #f4e8cc; font: 600 .9rem/1 var(--ui-font); padding: .75rem 1.1rem; border: 1px solid rgba(244, 232, 204, .45); border-radius: 999px; background: rgba(9, 26, 28, .45); }
+#op377.go .o-f { animation: op-f .55s ease-out .15s both; } #op377.go .o-g { animation: op-g .7s ease-out .2s both; } #op377.go .o-c { animation: op-c .62s cubic-bezier(.5, .05, .3, 1) .6s both; } #op377.go .o-b { animation: op-b .62s ease-in-out .6s both; }
+#op377.go .o-r { animation: op-r 1.15s cubic-bezier(.3, 0, .15, 1) 1s both; } #op377.go .o-s { animation: op-s .4s ease-out 1.75s both; } #op377.go .o-n { animation: op-n .5s ease-out 1.8s both; }
+@keyframes op-f { 0% { opacity: 0; } 35% { opacity: .8; } 55% { opacity: .5; } 100% { opacity: 1; } } @keyframes op-g { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+@keyframes op-c { from { transform: rotateY(0); } to { transform: rotateY(-179deg); } } @keyframes op-b { from { transform: rotateX(52deg) rotateZ(-7deg); } to { transform: translateX(34px) rotateX(52deg) rotateZ(0); } }
+@keyframes op-r { 0% { opacity: 0; transform: translate(-50%, -50%) translateY(21vh) scale(.08); } 22% { opacity: 1; } 100% { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+@keyframes op-s { to { opacity: 1; } } @keyframes op-n { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+/* the cards (v377-ART): the picture gives way under the finger and a light passes over it once; a story in hand carries its bar, a finished one an illuminated frame and a gold seal. transform and opacity only; nothing stands ready on the other cards */
+#story.rows368 .cd368 .cover { transition: transform var(--dur-base) var(--ease); } #story.rows368 .cd368:active .cover, #story.rows368 .cd368.press377 .cover { transform: scale(.955); transition-duration: 80ms; }
+#story.rows368 .cd368.press377 .cover::before { content: ""; position: absolute; z-index: 1; inset: -10% -40%; background: linear-gradient(105deg, transparent 38%, rgba(255, 244, 214, .5) 49%, rgba(255, 244, 214, .12) 56%, transparent 62%); animation: sh377 .46s ease-out both; pointer-events: none; }
+@keyframes sh377 { from { transform: translateX(-75%); } to { transform: translateX(75%); } }
+.fr377 { position: absolute; z-index: 1; inset: 0; pointer-events: none; background: var(--fr377) center / 100% 100% no-repeat; }
+:root { --fr377: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none'%3E%3Cg stroke='%23241a0c' stroke-opacity='.42' stroke-width='5.2'%3E%3Crect x='5' y='5' width='110' height='110' rx='6'/%3E%3C/g%3E%3Crect x='5' y='5' width='110' height='110' rx='6' stroke='%23e3b65f' stroke-width='2.6'/%3E%3Crect x='9.4' y='9.4' width='101.200' height='101.200' rx='3' stroke='%23f6e3b0' stroke-width='.8'/%3E%3Cg fill='%23e3b65f' stroke='%23241a0c' stroke-opacity='.45' stroke-width='.7'%3E%3Cpath id='a' d='M5 5h25c-3 5-7 6-11 6 1 5-3 9-8 8 0 4-1 8-6 11z'/%3E%3Cpath d='M115 5v25c-5-3-6-7-6-11-5 1-9-3-8-8-4 0-8-1-11-6z'/%3E%3Cpath d='M5 115V90c5 3 6 7 6 11 5-1 9 3 8 8 4 0 8 1 11 6z'/%3E%3C/g%3E%3C/svg%3E"); }
+#story.rows368 .cd368 .ok368 { width: 26px; height: 26px; background: radial-gradient(circle at 35% 30%, #f8e2a6, #dba94e 60%, #b9822f); color: #2a1d0b; box-shadow: 0 0 0 1.5px #2a1d0b, 0 0 0 3px #f6e3b0; inset-block-end: 6px; inset-inline-end: 6px; } #story.rows368 .cd368 .ok368 svg { width: 15px; height: 15px; }
+.pb377 { position: absolute; z-index: 1; inset: auto 0 0; height: 5px; background: rgba(23, 63, 67, .62); pointer-events: none; } .pb377 i { display: block; height: 100%; transform-origin: 0 50%; background: #f0c465; }
+#story.rows368 .cd368 .rg368 { inset-block-end: 9px; }
+.won377 { animation: won377 .7s var(--ease) both; } @keyframes won377 { from { opacity: 0; transform: scale(1.18); } 55% { opacity: 1; } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { #story.rows368 .cd368 .cover { transition: none; transform: none !important; } .cd368.press377 .cover::before, .won377 { animation: none !important; content: none; } }
+.rest377 { padding-top: var(--s4); } .rest377::before { display: none; } .rest377 > img { display: block; width: 160px; height: 160px; margin: 0 auto var(--s4); border-radius: var(--r-md); }
+/* ==== v377-ART END ==== */
 </style>
 
 <div class="readbar" id="readbar" aria-hidden="true"><div></div></div>
+<script id="op377js">/* (v377-ART) the opening: it plays WHILE the app loads (first visit) and leaves the moment the app is ready, at a tap or a key, or at its own end */
+(function(){ var F = /*OP377[*/["pictures/rihle-1-636d58b8a9.avif", "pictures/rihle-2-8aa7911577.avif", "pictures/rihle-3-bb97d1a888.avif", "pictures/open-lamp-15c515eb3e.avif", "pictures/open-flame-eefa1fbe66.avif", "pictures/open-cover-99172fe640.avif", "pictures/open-page-8c0a548751.avif"]/*]OP377*/;
+window.__op377 = function(again){ var c = navigator.connection, D = document, s; if (!F.length || location.protocol === "file:" || window.Capacitor || (c && c.saveData) || matchMedia("(prefers-reduced-motion: reduce)").matches || D.getElementById("op377")) return;
+  try { if (!again && (localStorage.getItem("qissa-welcomed") === "1" || localStorage.getItem("qissa-op377") || location.hash || JSON.parse(localStorage.getItem("qissa-fx376") || "{}").fx === 0)) return; localStorage.setItem("qissa-op377", "1"); s = localStorage.getItem("qissa-lang"); } catch (e) { return; }
+  var i = function(n, k){ return '<img alt="" fetchpriority="low" src="' + F[n] + '"' + (k ? ' class="' + k + '"' : "") + ">"; }, d = D.createElement("div"); d.id = "op377"; d.setAttribute("aria-hidden", "true");
+  d.innerHTML = '<div class="o-w"></div><div class="o-t"></div><div class="o-l">' + i(3) + i(4, "o-f") + '</div><div class="o-b">' + i(6) + '<div class="o-c">' + i(5) + i(6, "o-k") + '</div></div><div class="o-g"></div><div class="o-r">' + i(0) + i(1) + i(2) + '</div><div class="o-s"></div><div class="o-n" lang="ar">قِصَّة<span lang="en">QISSA</span></div><div class="o-x">' + ((s || navigator.language || "").slice(0, 2) === "tr" ? "Geç" : "Skip") + "</div>";
+  var over = 0, key = function(){ bye(); }, bye = function(){ if (over) return; over = 1; removeEventListener("keydown", key); d.classList.add("bye"); setTimeout(function(){ d.remove(); }, 320); };
+  d.addEventListener("click", bye); addEventListener("keydown", key); if (!again) window.__op377bye = bye; D.body.appendChild(d);
+  Promise.all([].map.call(d.querySelectorAll("img"), function(m){ return m.decode ? m.decode() : 1; })).then(function(){ if (over) return; d.classList.add("go"); setTimeout(bye, 2900); }, bye); setTimeout(function(){ if (!d.classList.contains("go")) bye(); }, 1500); };
+window.__op377(); })();</script>
 <div class="wrap">
   <header class="app">
     <div class="eyebrow" id="eyebrow"></div>
@@ -6445,6 +6509,7 @@ function setHeader(titleAr, sub, chipsHtml){
   else delete app.dataset.lvlc;
   // (v340) the story page wears its own cover behind the title
   if (CUR) app.style.setProperty("--cover-img", `url("${coverArt(CUR)}")`); else app.style.removeProperty("--cover-img");
+  Scene377.head();   // (v377-ART) the story's painted scene, where it has one
 }
 // ---------- generated cover art ----------
 // (v340) Every story wears a cover that is ITS OWN and still an honest placeholder: no picture of anyone, only a geometric
@@ -6704,11 +6769,12 @@ function openDoorSettings340(){
           <button data-set-ui="en" class="${state.uiLang === "en" ? "on" : ""}">English</button>
           <button data-set-ui="tr" class="${state.uiLang === "tr" ? "on" : ""}">Türkçe</button></div></div>
       <div class="set-group"><span class="ls-lbl">${U.setTheme340}</span>${themeCardsHtml()}</div>
-      ${Door368.settingsHtml()}${LevelEv344.html()}${Review344.settingsHtml()}${Listen347.settingsHtml()}${Studio347.settingsHtml()}${Guide351.settingsHtml()}${Fx376.settingsHtml()}${About371D.html()}`;   // (v371-D) «About / Hakkında»: the copyright
+      ${Door368.settingsHtml()}${LevelEv344.html()}${Review344.settingsHtml()}${Listen347.settingsHtml()}${Studio347.settingsHtml()}${Guide351.settingsHtml()}${Fx376.settingsHtml()}${Scene377.again()}${About371D.html()}`;   // (v371-D) «About / Hakkında»: the copyright
     sheetInner.querySelectorAll("[data-set-ui]").forEach(b => b.addEventListener("click", () => {
       const t = document.querySelector(`#uiLangSeg [data-ui="${b.dataset.setUi}"]`); if (t) t.click();
       openDoorSettings340();
     }));
+    Scene377.bindAgain();
     bindThemePicks(sheetInner, draw);
     LevelEv344.bind(draw); Review344.bindSettings(draw);   // (v344)
     Studio347.bindSettings(draw);   // (v347) the voice sheet and the narration studio
@@ -43966,7 +44032,7 @@ function renderDeck(){
     html += `<div class="empty-box"><p class="empty e340">${ui().empty}</p><button class="btn primary" id="deckEmptyGo">${ui().emptyGo340}</button></div>`;   // (v340) one sentence, one action
   } else if (!queue.length) {
     const next = state.deck.slice().sort((x, y) => ensureSrs(x).srs.due - ensureSrs(y).srs.due)[0];
-    html += `<p class="empty">${ui().allDone} ${ui().nextReview}: ${fmtDue(next)}</p>`;
+    { const pic = Scene377.img("rest", { w: 160, h: 160 }), say = `<${pic ? 'div class="empty rest377"' : 'p class="empty"'}>${pic}${ui().allDone} ${ui().nextReview}: ${fmtDue(next)}</${pic ? "div" : "p"}>`, i = html.indexOf('<div class="daily">'); html = html.slice(0, i) + say + html.slice(i); }   // (v377-ART) nothing is due: said first, it is what the deck was opened for
   } else {
     const card = queue[0];
     const vp = card.type === "verb" ? verbPrompt(card) : null;
@@ -54938,6 +55004,7 @@ function bootWithData(){
   hydrateStories148();   // (wave 148) the bodies become lazy getters before anything reads a story
   BODY341.init();        // (v341-S) the hosted copy's bodies arrive after the door, in slices
   window.__qissaBootedAt = performance.now();   // the moment the stories are in — the speed gate reads it
+  if (window.__op377bye) window.__op377bye();   // (v377-ART) the opening never keeps the reader from a shelf that is ready
   document.body.classList.remove("data-pending");
   if (STORIES.length === 1) openStory(STORIES[0]); else renderLibrary();
   if (PENDING_OPEN) { const st = STORIES.find(x => x.id === PENDING_OPEN); PENDING_OPEN = null; if (st) openStory(st); }
@@ -59396,7 +59463,7 @@ const Door368 = {
     const { total, read } = storyStats(st), nw = storyNewWords(st, this.have), done = !!total && read === total, part = read > 0 && !done, fw = isFreeThisWeek(st);
     const mark = done ? `<span class="ok368" role="img" aria-label="${E(U.finishedLbl)}">${IconSet.svg("check", true)}</span>`
       : part ? `<span class="rg368${st.id === state.lastRead ? " cur" : ""}" role="img" aria-label="${E(U.p366Story.replace("{r}", read).replace("{n}", total))}">${Vis366.ringSvg(read, total)}</span>` : "";
-    return `${Door369.cover(st, m, mark)}${head}<div class="meta-row${fw ? " fw" : ""}">${isNewStory(st) ? `<span class="chip newchip">${U.newBadge}</span>` : ""}${srcName(st) ? `<span class="chip src">${srcName(st)}</span>` : ""}${this.lvChip(st)}` +
+    return `${Door369.cover(st, m, Card377.mark(st, read, total) /* (v377-ART) */ + mark)}${head}<div class="meta-row${fw ? " fw" : ""}">${isNewStory(st) ? `<span class="chip newchip">${U.newBadge}</span>` : ""}${srcName(st) ? `<span class="chip src">${srcName(st)}</span>` : ""}${this.lvChip(st)}` +
       `<span class="chip len368">${U.len368.replace("{n}", total)}</span>${done ? "" : Next378.chip(st) /* (v376-GAM) */}<span class="chip ch368">${chapterCount148(st)} ${U.chaptersWord}</span><span class="chip ac368${st.access === "premium" ? " pr" : ""}">${accessLabel(st)}</span>${fw ? `<span class="chip freeweek">${U.freeWeek}</span>` : ""}` +
       `${done ? `<span class="chip done">✓ ${U.finishedLbl}</span>` : `<span class="chip rd368">${read}/${total} ${U.readLbl}</span>`}${nw ? `<span class="chip newwords">${U.newWordsChip.replace("{n}", nw)}</span>` : ""}</div>` +
       `<div class="progress"><div style="width:${total ? Math.round(100 * read / total) : 0}%"></div></div>`; },
@@ -60537,6 +60604,47 @@ Object.assign(L.tr, { jy376No: "Doğrusu", jy376Run: "{n} doğru üst üste", jy
   jy376C: "Mesel kartları", jy376CNot: "Hikâyesini okuyunca bu kart senin olur", jy376CGot: "Bu mesel artık sende: {t} kartın {n} tanesi", jy376Ch: "{t} bölümün {n} tanesi okundu", jy376Next: "Sonraki bölüm",
   jy376L: "{l}. seviyeye doğru", jy376LNone: "{l}. seviyeden bir şey oku ya da cevapla: 14 günde {m} cevap ve %{q} doğru, hazır olduğunu gösterir.", jy376LHave: "14 günde {l}. seviyeden {n}/{m} cevap, %{p} doğru (gereken: %{q}).", jy376LOk: "14 günde {l}. seviyeden {n} cevap, %{p} doğru: denemeye hazırsın." });
 /* ==== v376-GAM END ==== */
+/* ==== v377-ART BEGIN ==== */
+// The pictures: painted scenes that live in their own files (prototype/pictures/, tools/picture.py) and are asked for only when the screen that
+// shows them is open and its words are on it. None in the one-file reader, in the APK or on data-saver: there every place keeps what is drawn without it.
+// SCENES377 (content/scenes.json, written by tools/build_prototype.py): f = name → file, s = story id → name.
+// __SCENES377_START__
+const SCENES377 = {"f":{"scene-al-asad-wa-al-far":"pictures/scene-al-asad-wa-al-far-0c53d9551d.avif","scene-al-ghurab-wa-al-thalab":"pictures/scene-al-ghurab-wa-al-thalab-eb62354b5f.avif","scene-ashab-al-kahf":"pictures/scene-ashab-al-kahf-524b3dac04.avif","rihle-1":"pictures/rihle-1-636d58b8a9.avif","rihle-2":"pictures/rihle-2-8aa7911577.avif","rihle-3":"pictures/rihle-3-bb97d1a888.avif","rihle-4":"pictures/rihle-4-7209a61a86.avif","rihle-5":"pictures/rihle-5-88030d93be.avif","rihle-6":"pictures/rihle-6-1b9086e023.avif","rest":"pictures/rest-7a56633458.webp","open-lamp":"pictures/open-lamp-15c515eb3e.avif","open-flame":"pictures/open-flame-eefa1fbe66.avif","open-cover":"pictures/open-cover-99172fe640.avif","open-page":"pictures/open-page-8c0a548751.avif"},"s":{"al-asad-wa-al-far":"scene-al-asad-wa-al-far","al-ghurab-wa-al-thalab":"scene-al-ghurab-wa-al-thalab","ashab-al-kahf":"scene-ashab-al-kahf"}};
+// __SCENES377_END__
+const Scene377 = {
+  QUIET: /quran|hadith|deeds-are|tafsir/i,
+  can(){ const c = navigator.connection; return location.protocol !== "file:" && !window.Capacitor && !(c && c.saveData); },
+  file(name){ return this.can() && SCENES377.f && SCENES377.f[name] || ""; },
+  // the picture's tag, or "" where there is none to show; `st` lets a recited story refuse the festive ones
+  img(name, o){ o = o || {}; const f = this.file(name); if (!f || (name === "end-story" && o.st && this.QUIET.test(o.st.id))) return "";
+    return `<img src="${f}" width="${o.w || 120}" height="${o.h || 120}" alt="${escapeAttr(o.alt || "")}" loading="lazy" decoding="async" onerror="Scene377.lost(this)">`; },
+  // a picture that did not come: the place goes back to what is drawn without it
+  lost(i){ const t = i.closest(".rh-st"); i.remove(); if (t) { t.classList.add("bare"); t.insertAdjacentHTML("afterbegin", Rihle378.road(+t.dataset.lv, t.matches(".past, .here"), t.classList.contains("past"))); } },
+  // the scene of the open story, at the head of its page: the place is made with the title (nothing moves later), the file is asked for after the first sentence is on the screen
+  head(){ const app = document.querySelector("header.app"), old = document.getElementById("scn377"), st = CUR, f = st && SCENES377.s ? this.file(SCENES377.s[st.id]) : "";
+    app.classList.toggle("has377", !!f); document.body.classList.toggle("pic377", !!f); if (!f) { if (old) old.remove(); return; } if (old && old.dataset.f === f) return; if (old) old.remove();
+    const d = document.createElement("div"); d.id = "scn377"; d.dataset.f = f; d.setAttribute("aria-hidden", "true"); d.className = "scn377" + (Fx376.get().fx ? " fx" : "") + Door369.cls(Door369.pick(st, "")); app.prepend(d);
+    const go = () => { if (!d.isConnected) return; const i = new Image(780, 390); i.alt = ""; i.decoding = "async"; i.onerror = () => i.remove(); i.onload = () => (i.decode ? i.decode() : Promise.resolve()).catch(() => {}).then(() => requestAnimationFrame(() => d.classList.add("on"))); i.src = f; d.appendChild(i); };
+    requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(go, 0))); },
+  // «watch again», in the settings: only where the opening can play
+  again(){ return window.__op377 && this.can() && SCENES377.f && SCENES377.f["open-lamp"] && !matchMedia("(prefers-reduced-motion: reduce)").matches ? `<div class="set-group"><span class="ls-lbl">${ui().op377T}</span><button class="tbtn" type="button" id="op377Go">${ui().op377Go}</button></div>` : ""; },
+  bindAgain(){ const b = document.getElementById("op377Go"); if (b) b.addEventListener("click", () => { closeSheet(); window.__op377(1); }); },
+};
+/* the cards' own life: the press (a class while the finger is down and the light passes) and the frame that settles once, on the visit in which a story was finished */
+const Card377 = {
+  was: new Map(),
+  still(){ return !Fx376.get().fx || matchMedia("(prefers-reduced-motion: reduce)").matches; },
+  // done: the frame; in hand: the bar. A story finished since its card was last drawn: the frame settles into place, except where the story is from the Qurʾān or the ḥadīth
+  mark(st, read, total){ const done = !!total && read === total, was = this.was.get(st.id); this.was.set(st.id, done);
+    if (!done) return read > 0 ? `<span class="pb377" aria-hidden="true"><i style="transform:scaleX(${(read / total).toFixed(3)})"></i></span>` : "";
+    return `<span class="fr377${was === false && !this.still() && !this.calm(st) ? " won377" : ""}" aria-hidden="true"></span>`; },
+  calm(st){ try { return (st.chapters || []).some(ch => Chap376.calm(st, ch)); } catch (e) { return true; } },
+  press(e){ const c = e.target && e.target.closest ? e.target.closest("#story.rows368 .cd368") : null; if (!c || this.still()) return; c.classList.remove("press377"); void c.offsetWidth; c.classList.add("press377"); setTimeout(() => c.classList.remove("press377"), 480); },
+};
+document.addEventListener("pointerdown", e => Card377.press(e), { passive: true });
+Object.assign(L.en, { op377T: "The opening", op377Go: "Watch it again" });
+Object.assign(L.tr, { op377T: "Açılış", op377Go: "Yeniden izle" });
+/* ==== v377-ART END ==== */
 // The manifest shortcut lands on #deck; honour it, and any later hash change.
 function openFromHash(){
   if (location.hash === "#deck") openDeck();
