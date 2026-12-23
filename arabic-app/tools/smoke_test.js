@@ -12764,6 +12764,9 @@ if (!CHROME) {
       out.hero = !!document.querySelector('.sheet.show .pg-hero');
       out.week = document.querySelectorAll('.sheet.show .pg-week > span').length;
       out.bars = document.querySelectorAll('.sheet.show #pgXp .pg-bars > span').length;
+      { const i = document.querySelector('.sheet.show #pgXp .pg-bars .today i'), was = i && i.style.height; if (i) { i.style.height = '100%'; out.barPx = i.getBoundingClientRect().height; i.style.height = was; } }
+      document.querySelectorAll('.sheet.show .pg-week > span')[3].classList.add('hit');   // a day read stands on one line with the others
+      out.wkTops = new Set([...document.querySelectorAll('.sheet.show .pg-week i')].map(i => Math.round(i.getBoundingClientRect().top))).size;   // (v380-DES) a full bar is seen: it was 0 px high
       out.path = document.querySelectorAll('.sheet.show #pgPath .pg-path > span').length;
       out.badges = document.querySelectorAll('.sheet.show .pg-badges > span').length;
       out.gridTiles = document.querySelectorAll('.sheet.show .stat-tile b').length;
@@ -12779,6 +12782,7 @@ if (!CHROME) {
     if (r.xp.join() !== '9,9,2' || !r.xpRestored) throw new Error('XP ledger: earn 3 + hit 5 + miss 1 = 9, two answers: ' + JSON.stringify(r));
     if (!r.task || !r.taskOutside || !r.reco || !r.recoPlayable) throw new Error('hub: ' + JSON.stringify(r));
     if (!r.hero || r.week !== 7 || r.bars !== 7 || r.path !== 6 || r.badges !== 8 || r.gridTiles !== 6) throw new Error('progress: ' + JSON.stringify(r));
+    if (!(r.barPx > 40) || r.wkTops !== 1) throw new Error('the week is not seen as it was read: ' + JSON.stringify(r));
     if (r.dots !== 5 || !r.autoDot) throw new Error('reading sheet theme dots: ' + JSON.stringify(r));
   });
   await check('wave 80 — the design package, part II: Listen raises the player pill with the sentence count, next and previous move the reading, stop lowers it; the word sheet leads with the meaning in the reader\'s language', async () => {

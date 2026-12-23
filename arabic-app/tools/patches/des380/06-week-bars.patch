@@ -1,0 +1,10 @@
+--- a/arabic-app/prototype/reader.html
++++ b/arabic-app/prototype/reader.html
+@@ -3823,4 +3823,7 @@
+ .done380 > svg { width: 44px; color: var(--accent); } .done380 h3 { margin: 0; font-size: var(--t-xl); }
+ .done380 .empty { margin: 0; padding: 0; color: var(--ink); } .done380 .empty::before { content: none; }
++.pg-bars > span { grid-template-rows: minmax(0, 1fr) auto; align-content: stretch; } .pg-bars i { align-self: end; min-height: 3px; } .pg-bars b { font-size: var(--t-xs); }
++.pg-week > span { grid-template-rows: 30px auto; align-content: start; }
++.pg-week > .hit { margin: 0; padding: 0; border: 0; background: none; content-visibility: visible; }
+ /* ==== v380-DES END ==== */
+ </style>
