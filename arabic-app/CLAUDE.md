@@ -23709,6 +23709,8 @@ Audit: `research/motivation-audit-2026-12-23.md`; look: DESIGN.md «v376». Code
   A sentence is asked only if every word has an authored line, exactly one bears the office, and no other line names it (except «مُسْتَتِر»).
 - **`Step378`** shows `Khatwa378.check` (v377-QWD) in place of `whyNot`; null leaves `whyNot`. **`Masala378`** reads `MASALA378` (content/masala_map.json through build_prototype.py; last body slice through pubsplit.py); `MASALA_IDS378` (core) must name the same chapters: a check holds the two together.
 - **`Build378`** (late), from the end of a story: put a read sentence's words in the text's order. Another order is never called wrong. «Listen» only when `arVoice` is there.
+- **`Down378`** (late; key `qissa-down378` {lv, id, w, n, seen}): after a placement at level 2–3 the first story there is watched; 40 words in, ≥ 10 looked up and ≥ 1 in 5 → one line «Bir seviye aşağıdan devam et» (word sheet ≤ 3 times, chapter and story end). The three numbers are my judgement, not measured on learners.
+- `coachHtml` draws the five bars only once one has left 1200; `renderDeck` calls `syncTabbar`.
 - **Praise never meets a mistake**: `Xp.answer` only marks the day's task done (`told`); `Xp.told376()` says it at a round's end. No `showToast` from an answer.
 - **`.sheet.under378`**: a scrolled sheet has an opaque band under the close button (one listener, all sheets). `renderDeck`: due cards first, numbers and FSRS settings after (`aux376`).
 - `research/khilaf-unvowelled-2026-12-23.csv`: the 363 lines `gKhilaf` can ask, for a person to confirm; nothing reads it.

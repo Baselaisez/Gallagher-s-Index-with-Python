@@ -3713,6 +3713,7 @@ if (!CHROME) {
   });
 
   await check('the coach reads the whole state and offers one next action', async () => {
+    await page.evaluate(() => { if (EloModel.AREAS.every(a => state.elo[a] === 1200)) state.elo.nahw = 1201; });   // (v376-GAM) the bars are drawn once one has moved; the untouched case has its own check
     await page.locator('#deckOpen').click();
     await page.waitForSelector('.coach', { timeout: 10000 });
     const r = await page.evaluate(() => ({
@@ -27648,6 +27649,18 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       const est = Place378.est; o.tie = [1, 1.9, 2, 2.05, 3, 6.4, 7].map(m => { Place378.est = () => ({ m, sd: .5 }); return Place378.level([]); }).join(); Place378.est = est;
     } finally { state.deck = D; localStorage.setItem('qissa-deck', JSON.stringify(D)); const l = Xp.load(), b = JSON.parse(X); Object.keys(l).forEach(k => { delete l[k]; }); Object.assign(l, b); Xp.save(); } return o; });
     if (!r.quiet || !/50/.test(r.said) || !r.once || !r.due || !r.none || !r.clear || !r.rest || r.tie !== '1,1,1,2,2,6,6') throw new Error(JSON.stringify(r));
+  });
+  await check('v376-GAM — one level lower: after a placement at level 2 or 3 the first story there is watched; forty words in, ten different ones looked up and one in five so far bring one quiet line, on the word three times at most and at the chapter\'s end; one tap goes a level down; few look-ups, another story or an own choice of level bring none; the deck\'s badge follows; five bars at the start value are not drawn', async () => {
+    const r = await G376(async () => { const o = { bad: [] }; state.uiLang = 'tr'; const D = state.deck, E = JSON.stringify(state.elo), H = state.eloHist, my = state.myLevel, K = localStorage.getItem('qissa-down378'); try {
+      const L = STORIES.filter(s => s.level === 2 && BODY341.ready(s.id) && s.chapters.length > 1 && !storyLocked(s)), st = L[0], other = L[1], line = () => sheetInner.querySelector('[data-down378]'), look = (s, n) => { const seen = new Set(); let k = 0; for (const c of s.chapters) for (const sen of c.sentences) for (let i = 0; i < sen.tokens.length && k < n; i++) { const t = sen.tokens[i]; if (seen.has(t.lex)) continue; seen.add(t.lex); k++; openWord(t, null, null, { sen, ti: i }); if (line()) o.shown = (o.shown || 0) + 1; } };
+      state.myLevel = 2; Down378.put(null); openStory(st); look(st, 14); if (o.shown) o.bad.push('no placement'); Down378.start(1); if (Down378.get()) o.bad.push('level 1'); Down378.start(4); if (Down378.get()) o.bad.push('level 4');
+      Down378.start(2); openStory(st); look(st, 9); if (o.shown) o.bad.push('early'); look(st, 12); if (o.shown || Down378.s.n >= 40) o.bad.push('first lines'); openStory(other); o.shown = 0; look(other, 14); if (o.shown) o.bad.push('other'); openStory(st); look(st, 60); o.three = o.shown === 3; Down378.s = undefined; o.kept = Down378.hard(st);
+      openChapterEnd(st, st.chapters[0]); const b = line(); o.end = !!b && b.getBoundingClientRect().height >= 44 && b.textContent === 'Bir seviye aşağıdan devam et'; state.myLevel = 5; o.own = !Down378.hard(st); state.myLevel = 2; b.click(); o.down = state.myLevel === 1 && CUR.level === 1 && !Down378.get();
+      state.myLevel = 2; Down378.start(2); openStory(st); look(st, 3); openStoryEnd(st); o.over = !line() && !Down378.get();
+      const sen = st.chapters[0].sentences[0]; state.deck = []; toggleSave(sen.tokens[0], { sen, ti: 0 }); state.deck.forEach(d => { ensureSrs(d).srs.due = Date.now() - 1e6; }); openDeck(); const g = document.getElementById('navDeckCount'); o.one = !g.hidden && g.textContent === '1'; sheetInner.querySelector('[data-del]').click(); o.zero = g.hidden;
+      state.eloHist = []; EloModel.AREAS.forEach(a => { state.elo[a] = 1200; }); renderDeck(); o.none = !sheetInner.querySelector('.co-row') && !!document.getElementById('coachGo'); state.elo.nahw = 1212; renderDeck(); o.five = sheetInner.querySelectorAll('.co-row').length === EloModel.AREAS.length;
+    } finally { state.deck = D; localStorage.setItem('qissa-deck', JSON.stringify(D)); Object.assign(state.elo, JSON.parse(E)); state.eloHist = H; state.myLevel = my; if (K) localStorage.setItem('qissa-down378', K); else localStorage.removeItem('qissa-down378'); Down378.s = undefined; } return o; });
+    if (r.bad.length || !['three', 'kept', 'end', 'own', 'down', 'over', 'one', 'zero', 'none', 'five'].every(k => r[k])) throw new Error(JSON.stringify(r));
   });
   // <<< v376-GAM
   await check('no JS errors on page', async () => {

@@ -3745,6 +3745,7 @@ mark.ghost-slot { color: inherit; } .btn.saved { color: var(--accent-ink); }   /
 .bd-line button, .bd-bank button { min-width: 48px; min-height: 52px; margin: 0; padding: 0 var(--s3); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); color: var(--ink); font: 400 1.5rem/1.7 var(--ar-font); cursor: pointer; } .bd-line button:disabled { cursor: default; } .end-foot376 .btn:disabled { opacity: .5; cursor: default; } .bd-bank .out { visibility: hidden; } .bd-r { font-size: var(--t-sm); line-height: 1.6; } .bd-r p { margin: var(--s2) 0 0; font: 400 1.6rem/1.8 var(--ar-font); }
 /* the round close button: once a sheet has scrolled, an opaque band lies under it, so no line of any sheet can run beneath it; at rest the head shares its row */
 .sheet { scroll-padding-top: 52px; } .sheet-x { z-index: 1; } .sheet-top::after { content: ""; position: absolute; inset: 100% 0 auto; height: calc(52px - var(--s5)); background: var(--panel); border-bottom: 1px solid var(--line); opacity: 0; pointer-events: none; } .sheet.under378 .sheet-top::after { opacity: 1; pointer-events: auto; }
+.btn.down378 { display: block; width: 100%; min-height: var(--tap); margin: var(--s3) 0 0; border-color: transparent; background: none; box-shadow: none; color: var(--ink-soft); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
 .e-task378 { margin: 0 0 var(--s3); font-size: var(--t-sm); color: var(--ink-soft); }
 .slip378 { text-align: start; font-family: var(--ui-font); cursor: default; } .slip378 .sl-ask { margin: 0; font-size: var(--t-md); line-height: 1.5; } .slip378 .sl-ask [lang="ar"] { font: 400 1.35rem/1.5 var(--ar-font); } .slip378 .sl-q { margin: 0; font-size: var(--t-sm); color: var(--ink-soft); }
 .sl-s { display: flex; flex-wrap: wrap; gap: var(--s1); margin: var(--s4) 0; } .sl-s button { min-width: 44px; min-height: 48px; padding: 0 var(--s2); border: 0; border-bottom: 2px solid var(--line); border-radius: var(--r-sm) var(--r-sm) 0 0; background: none; color: var(--ink); font: 400 1.6rem/1.7 var(--ar-font); cursor: pointer; } .sl-s button:disabled { opacity: 1; cursor: default; }
@@ -6306,7 +6307,7 @@ function openStoryEnd(st, again){   /* (v376-GAM) again: drawn after a word was 
     <p class="se-hint">${ui().seHint}</p>
     <div class="se-actions">
       <button class="btn primary" data-se-study>${ui().seStudy} →</button>${Build378.btn(st) /* (v376-GAM) */}
-      <button class="btn" data-se-back>${ui().seBack}</button>
+      <button class="btn" data-se-back>${ui().seBack}</button>${Down378.end(st, true) /* (v376-GAM) */}
     </div>
   </section>`;
   sheetInner.querySelectorAll("[data-se-i]").forEach(b => b.addEventListener("click", () => {
@@ -6320,7 +6321,7 @@ function openStoryEnd(st, again){   /* (v376-GAM) again: drawn after a word was 
   });
   sheetInner.querySelector("[data-se-study]").addEventListener("click", () => { closeSheet(); openDeck(); });
   sheetInner.querySelector("[data-se-back]").addEventListener("click", () => { closeSheet(); renderLibrary(); });
-  Joy376.story(st, again); Build378.bind(st, null, () => openStoryEnd(st, true));   /* (v376-GAM) */
+  Joy376.story(st, again); Build378.bind(st, null, () => openStoryEnd(st, true)); Down378.bind();   /* (v376-GAM) */
   showSheet();
 }
 
@@ -6353,7 +6354,7 @@ function openChapterEnd(st, ch){
     ${Chap376.path(st, ch)}
     <div class="se-actions">
       ${q ? "" : `<button class="btn primary" data-ce-check>${U.chqOffer.replace("{n}", 3)}</button>`}${Chap376.nextHtml(st, ch) /* (v376-GAM) the path, then the actions, above the words */}
-      <button class="btn${q && !Chap376.next(st, ch) ? " primary" : ""}" data-ce-back>${U.ceLater340}</button>
+      <button class="btn${q && !Chap376.next(st, ch) ? " primary" : ""}" data-ce-back>${U.ceLater340}</button>${Down378.end(st) /* (v376-GAM) */}
     </div>
     ${words.length ? `<div class="se-head"><span>${U.ceWordsH340}</span>
       <button class="se-all" data-ce-all>${allIn ? U.seRemoveAll : U.seAddAll}</button></div>
@@ -6372,7 +6373,7 @@ function openChapterEnd(st, ch){
   if (aa) aa.addEventListener("click", () => { words.forEach(w => { if (cardSaved("word:" + w.tok.lex) === allIn) toggleSave(w.tok, { sen: w.sen, ti: w.ti }); }); openChapterEnd(st, ch); });
   const ck = sheetInner.querySelector("[data-ce-check]"); if (ck) ck.addEventListener("click", () => startChapterCheck(st, ch));
   sheetInner.querySelector("[data-ce-back]").addEventListener("click", () => closeSheet());
-  Chap376.bind(st, ch);   /* (v376-GAM) */
+  Chap376.bind(st, ch); Down378.bind();   /* (v376-GAM) */
   showSheet();
 }
 
@@ -24414,7 +24415,7 @@ function openWord(tok, el, tab, ctx){
   const morph = MORPH[tok.lex];
   const hasGrammar = tok.grammar && tok.grammar.length;
   const mode = tab || "word";
-  let html = "";
+  let html = ""; if (ctx) Down378.tap(tok, ctx);   /* (v376-GAM) */
   // (v340) one header for every tab, as the design draws it: the part of speech, the meaning large at the start and the word
   // large at the end, the dictionary form under the meaning, then Listen · Add to deck in one row; the tabs below are ONE
   // segmented row with short labels (the Arabic names ride in the title and the accessible name, not inline)
@@ -24637,6 +24638,7 @@ function openWord(tok, el, tab, ctx){
   });
   const tg = document.getElementById("toGrammar");
   if (tg) tg.addEventListener("click", () => openWord(tok, el, "grammar"));
+  if (ctx) Down378.word();   /* (v376-GAM) */
   sheetInner.querySelectorAll(".root-btn").forEach(b =>
     b.addEventListener("click", () => openRoot(b.dataset.root)));
   const sc = document.getElementById("saveConjBtn");
@@ -43984,7 +43986,7 @@ function coachHtml(st){
     <div class="co-head">\u{1F9ED} ${ui().coachTitle}</div>
     <p class="co-msg">${plan.msg}</p>
     <button class="btn primary" id="coachGo" data-act="${plan.act}" data-area="${plan.area || ""}">${ui().coachGo}</button>
-    <div class="co-abil"><span class="co-lbl">${ui().coachAbility}</span>${bars}</div>
+    ${EloModel.AREAS.some(a => state.elo[a] !== 1200 || state.eloHist.some(h => h[a] != null && h[a] !== 1200)) ? `<div class="co-abil"><span class="co-lbl">${ui().coachAbility}</span>${bars}</div>` : "" /* (v376-GAM) five bars at the start value tell nothing */}
   </div>`;
 }
 function bindCoach(){
@@ -44169,7 +44171,7 @@ function renderDeck(){
       if (c && c.ctx) { reviewStep = 0; jumpTo(c.ctx.story, c.ctx.sen); }
     });
   }
-  bindCoach(); Slip378.bind();   /* (v376-GAM) */
+  bindCoach(); Slip378.bind(); try { syncTabbar(); } catch (e) {}   /* (v376-GAM) the badge follows what is due */
   const le = document.getElementById("learnHere");
   if (le) le.addEventListener("click", learnNewHere);
   const ge = document.getElementById("goalEdit");
@@ -60635,7 +60637,7 @@ const Place378 = {
       ${st ? `<h4>${U.pl378First}</h4><button class="pl-story" id="pl378Story">${Joy376.cov(st, "cov")}<span><b lang="ar" dir="rtl">${st.title.ar}</b><small>${escapeAttr(T(st.title))}</small></span></button>` : ""}
       ${miss.length ? `<h4>${U.pl378Miss}</h4><ul class="e-miss">${miss.map(a => `<li><div class="e-c"><span lang="ar" dir="rtl">${a.q.sen.tokens[a.q.ti].s.full}</span></div><div class="e-a">${a.q.right}</div></li>`).join("")}</ul>` : ""}<div class="dock-pad376"></div>
       <div class="end-foot376"><button class="btn primary" id="pl378Ok">${s.from === "onb" ? U.pl378Take.replace("{l}", lv) : st ? U.pl378Read : U.pl378Take.replace("{l}", lv)}</button><button class="btn" id="pl378Other">${U.pl378Other}</button></div></section>`;
-    sheet.scrollTop = 0; const go = id => document.getElementById(id), take = () => { if (s.from === "onb") { Onboarding.level = lv; Onboarding.step = 1; Onboarding.draw(); return; } setMyLevel(lv); if (st) openStory(st); };
+    sheet.scrollTop = 0; const go = id => document.getElementById(id), take = () => { Down378.start(lv); if (s.from === "onb") { Onboarding.level = lv; Onboarding.step = 1; Onboarding.draw(); return; } setMyLevel(lv); if (st) openStory(st); };
     go("pl378Ok").addEventListener("click", take); if (go("pl378Story")) go("pl378Story").addEventListener("click", take); go("pl378Other").addEventListener("click", () => this.leave());
     try { go("pl378T").focus({ preventScroll: true }); } catch (e) {} },
 };
@@ -60750,6 +60752,24 @@ const Build378 = {
     document.getElementById("bd378Go").addEventListener("click", () => { if (!s.done) { s.done = true; Joy376.feel(ok, null, 1); this.draw(); this.focus("#bd378Go"); return; } if (last) { this.s = null; s.back(); return; } s.i++; this.deal(); this.draw(); sheet.scrollTop = 0; this.focus("#bd378T"); }); },
   focus(q){ const e = sheetInner.querySelector(q); if (e) try { e.focus({ preventScroll: true }); } catch (x) {} },
 };
+// The placement still puts some a level too high. Where it said level 2 or 3, the FIRST story read there is watched: forty words in, ten different ones looked up and
+// one in five of the words up to that place: then one quiet line offers the level below. Counted on the tap itself; only the word, three times at most, and a
+// chapter's or the story's end carry the line. The story read without it: the watch ends.
+const Down378 = {
+  KEY: "qissa-down378", MIN: 10, PART: .2, FAR: 40, s: undefined,
+  get(){ if (this.s === undefined) try { this.s = JSON.parse(localStorage.getItem(this.KEY) || "null"); } catch (e) { this.s = null; } const s = this.s; return s && s.lv > 1 && s.lv === state.myLevel && Array.isArray(s.w) ? s : null; },
+  put(s){ this.s = s; try { if (s) localStorage.setItem(this.KEY, JSON.stringify(s)); else localStorage.removeItem(this.KEY); } catch (e) {} },
+  start(lv){ this.put(lv === 2 || lv === 3 ? { lv, id: "", w: [], n: 0, seen: 0 } : null); },
+  tap(tok, ctx){ const s = this.get(); if (!s || !CUR || !tok || !ctx || !ctx.sen) return; if (!s.id && CUR.level === s.lv) s.id = CUR.id; if (s.id !== CUR.id) return;
+    let n = 0, hit = false; for (const ch of CUR.chapters || []) { for (const x of ch.sentences) { n += x.tokens.length; if (x === ctx.sen) { hit = true; break; } } if (hit) break; } if (!hit) return;
+    if (!s.w.includes(tok.lex)) s.w.push(tok.lex); s.n = Math.max(s.n, n); this.put(s); },
+  hard(st){ const s = this.get(); return !!(s && st && s.id === st.id && s.n >= this.FAR && s.w.length >= this.MIN && s.w.length >= this.PART * s.n); },
+  line(){ return `<button class="btn down378" type="button" data-down378>${ui().dn378}</button>`; },
+  word(){ if (!this.hard(CUR)) return; const s = this.s; if (s.seen >= 3) return; s.seen++; this.put(s); sheetInner.insertAdjacentHTML("beforeend", this.line()); this.bind(); },
+  end(st, all){ if (this.hard(st)) return this.line(); const s = this.get(); if (all && s && s.id === st.id) this.put(null); return ""; },
+  bind(){ const b = sheetInner.querySelector("[data-down378]"); if (b) b.addEventListener("click", () => this.go()); },
+  go(){ const s = this.get(); if (!s) return; const lv = s.lv - 1, st = Place378.first(lv); this.start(lv); setMyLevel(lv); if (st) openStory(st); },
+};
 // Seven days, in what was learned and in nothing else: the stories finished, the words that held, the rules answered right. No comparison with another
 // week, no days missed. Words are read off the deck's own memory state; stories and rules are noted from today on (qissa-week378, five weeks at most).
 const Week378 = {
@@ -60766,6 +60786,7 @@ const Week378 = {
 };
 Object.assign(L.en, { kh378_kind: "Kind", kh378_governor: "Governor", kh378_office: "Office", kh378_case: "Case", kh378_sign: "Sign", kh378Ok: "right", kh378Rule: "The rule of this step", ms378Seen: "read", ms378Sub: "{n} under it", ms378How: "Say what stands under a heading, then open it. Tap an entry to read it in the text.", ms378All: "Open all", ms378None: "Close all" });
 Object.assign(L.tr, { kh378_kind: "Tür", kh378_governor: "Âmil", kh378_office: "Görev", kh378_case: "İ'râb", kh378_sign: "Alâmet", kh378Ok: "doğru", kh378Rule: "Bu adımın kaidesi", ms378Seen: "okundu", ms378Sub: "Altında {n} madde", ms378How: "Bir başlığın altında ne olduğunu önce söyle, sonra aç. Metinde okumak için maddeye dokun.", ms378All: "Hepsini aç", ms378None: "Hepsini kapat" });
+Object.assign(L.en, { dn378: "Carry on one level lower" }); Object.assign(L.tr, { dn378: "Bir seviye aşağıdan devam et" });
 Object.assign(L.en, { bd378Go: "Build its sentences", bd378T: "Put the words in the text's order", bd378Hear: "Listen", bd378Line: "Your sentence", bd378Bank: "The words", bd378Look: "Check", bd378Other: "The text puts it this way. Arabic sometimes allows another order too.", bd378Next: "Next", bd378End: "Done", bd378Out: "Leave" });
 Object.assign(L.tr, { bd378Go: "Cümlelerini kur", bd378T: "Kelimeleri metindeki sıraya koy", bd378Hear: "Dinle", bd378Line: "Senin cümlen", bd378Bank: "Kelimeler", bd378Look: "Bak", bd378Other: "Metin böyle sıralıyor. Arapça bazen başka bir sıraya da izin verir.", bd378Next: "İleri", bd378End: "Tamam", bd378Out: "Çık" });
 Object.assign(L.en, { sl378Set: "Bring back what I missed", sl378Kind: "A rule to see again", sl378Ask: "Which word here is the {r}?", sl378No: "It is {w}.", sl378Is: "{w} is the {r} here.", sl378Again: "Ask me again soon", sl378Note: "Read the rule", sl378Said: "In your deck for tomorrow, in another sentence: {r}." });
