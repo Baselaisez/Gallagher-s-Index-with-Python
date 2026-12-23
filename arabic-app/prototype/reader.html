@@ -17733,6 +17733,11 @@ class SentenceAnalyzer {
     try { if (!/َا$/.test(nfc) || core.length < 4) return false; const st = nfc.replace(/َا$/, ""); const n = RootFinder.nounFromCorpus(st);
       return !!n && !n.viaPlural && !n.viaDual && !/verb|part|pron|prep|conj|propn/.test(n.pos || "") && stripAr(String(n.lemma || "").split(/[()\s]/)[0]).replace(/[^ء-ي]/g, "") === core.slice(0, -1) && RootFinder._agree193(st, n.lemma) !== false; } catch (e) { return false; }
   }
+  /* (v379-QWD) «وَدَعَا / وَدَعَاهَا» is «وَ» and «دَعَا», no dual of «وَدَع» (shells): where the word behind its joining wāw / fāʾ is a past verb the lexicon owns with these very marks, the verb stands —
+     a noun new on the shelf must not take an older verb's form. Before a pronoun the verb's yāʾ is written alif («وَرَمَاهُ»). A kasra WRITTEN on the noun after it («فَرَسَا الْمَلِكِ») is the dual's
+     own evidence and keeps it. Switch SentenceAnalyzer.offJoin379 */
+  static joinedVerb379(host, pron){ if (this.offJoin379) return false; const h = String(host || "").normalize("NFC"), m = h.match(/^[وف]َ([ء-ي][ً-ْ]*.*َا)$/); if (!m) return false;
+    for (const c of pron ? [m[1], m[1].replace(/ا$/, "ى")] : [m[1]]) { try { const v = RootFinder.fromCorpus(c); if (v && v.cell && v.cell.tense === "mazi" && v.cell.i === 0 && sjMarks(c).length === sjMarks(v.cell.form).length && sjSarfAgree(c, v.cell.form)) return true; } catch (e) {} } return false; }
   static constructLetters(w, core, nextRaw, viaPron){
     const nfc = (w || "").normalize("NFC").replace(/[«»،.:!؟]/g, "");
     if (!nfc || /[ًٌٍ]/.test(nfc) || /^ال/.test(core)) return null;
@@ -17749,7 +17754,7 @@ class SentenceAnalyzer {
     if ((pm || ym) && (!viaPron || SentenceAnalyzer.offTwo373)) {
       const host = pm ? pm[1].replace(/[ً-ٰ]+$/, "") : ym[1] + "َيْ";
       const pron = pm ? stripAr(pm[2]).replace(/[^ء-ي]/g, "") : "ي";
-      const hostCore = stripAr(host).replace(/[^ء-ي]/g, "");
+      const hostCore = stripAr(host).replace(/[^ء-ي]/g, ""); if (pm && this.joinedVerb379(host, true)) return null;
       const inner = this.constructLetters(host, hostCore, "الشَّيْءِ", true);       // a definite majrur after it, as the evidence the peel needs
       if (inner && !inner.clitic && inner.stem && (inner.mulhaq || inner.sure || pm)) {
         // the stem must not itself be the whole noun the lexicon owns (كِتَابُهَا is كِتَاب + هَا, no dual)
@@ -17813,7 +17818,7 @@ class SentenceAnalyzer {
     else if ((nxAl || nxTaqdiri) && !nxRafNasb) { nxOk = true; strong = nxAl && /[ً-ٰ]/.test(nx) && !/[اى]$/.test(nb) ? false : false; }
     else if (!/[ً-ٰ]/.test(nx) && nxLex && !/verb|part|pron|prep|conj/.test(nxLex.pos || "")) { nxOk = true; }
     else if (nxLex && !/verb|part|pron|prep|conj|propn/.test(nxLex.pos || "") && !nxRafNasb && /\u064E\u0627$/.test(String(w || "").normalize("NFC"))) { nxOk = true; }   /* (wave 191) حَرْفَا عِلَّة — nxOk191 */
-    if (!nxOk) return null;
+    if (!nxOk || (!(nxKasra && (!nxAl || /[ٍِ]ّ?$/.test(nx))) && this.joinedVerb379(nfc, false))) return null;   /* «الْمَلِك»: its kāf is no pronoun */
     // ---- the word itself: which letter, which number, which singular
     let letter = null, num = null, stem = null;
     if (/ِي$/.test(nfc) && !/ِيّ$|ّ[ً-ٰ]*ي$/.test(nfc) && core.length >= 3) { letter = "ya"; num = "jam"; stem = core.slice(0, -1); }

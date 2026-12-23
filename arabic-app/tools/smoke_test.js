@@ -27568,6 +27568,20 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
   });
   // <<< v377-QWD
 
+  // >>> v379-QWD (the gate's engine failures: a new story's word does not move an older reading)
+  await check('v379-QWD join — a noun new on the shelf does not take an older verb\'s form: «وَدَعَا الْمَلِك», «وَدَعَاهَا», «فَحَمَاهُ», «وَعَلَاهُ» are «وَ / فَ» and the past verb, not the dual of «وَدَع» (shells), «فَحْم» (coal), «وُعِل»; every past verb of the shape «رَمَى / دَعَا» stands behind both joiners, alone, before a pronoun and before a noun; «وَفَرَسَا الْمَلِكِ», «وَطَرَفَاهَا» stay the annexed dual; the switch gives the old reading back', async () => {
+    const r = await page.evaluate(() => { const bad = [], K = s => { const x = SentenceAnalyzer.analyze(s.normalize('NFC'))[0]; return (x.kind || '') + ' ' + (x.lemma || ''); };
+      for (const s of ['وَدَعَا الْمَلِك رَجُل وَقَتَلَهُ', 'وَدَعَاهَا', 'فَحَمَاهُ اللهُ', 'وَعَلَاهُ الشَّيْبُ', 'وَرَمَاهُ']) if (!/^verb/.test(K(s))) bad.push(s + ': ' + K(s));
+      for (const s of ['وَفَرَسَا الْمَلِكِ', 'وَطَرَفَاهَا', 'وَكِتَابَا الطَّالِبِ', 'فَرَسَا الْمَلِكِ']) if (!/^noun/.test(K(s))) bad.push(s + ': ' + K(s));
+      const seen = new Set(), PART = /^(خَلَا|بَلَا|عَدَا|حَاشَا)$/, TAKEN = /^(نَوَى|كَنَى)$/; let n = 0;   // «خَلَا، بَلَا» are particles too; «وَنَوَاهُ», «وَكَنَاهُ» have a noun of their own
+      for (const e of RootFinder.corpusIndex()) { const l = String(e.lemma || '').split(/[(\s]/)[0].normalize('NFC'); if (e.form !== 'I' || !/^[ء-ي]َ[ء-ي]َ[اى]$/.test(l) || PART.test(l) || TAKEN.test(l) || seen.has(l)) continue; seen.add(l); const h = l.replace(/ى$/, 'ا');
+        for (const j of ['وَ', 'فَ']) for (const t of [j + l, j + h + 'هُ', j + h + 'هَا', j + l + ' الْمَلِك']) { n++; if (!/^verb/.test(K(t))) bad.push(t + ': ' + K(t)); } }
+      if (n < 700) bad.push('only ' + n + ' forms');
+      SentenceAnalyzer.offJoin379 = true; if (!/^noun/.test(K('وَدَعَاهَا'))) bad.push('the switch'); SentenceAnalyzer.offJoin379 = false; return bad; });
+    if (r.length) throw new Error(r.length + ': ' + r.slice(0, 6).join(' | '));
+  });
+  // <<< v379-QWD
+
   // >>> v376-GAM (the answer dock, the end of a round, the labs' first screen, the day's three, the proverb cards, a chapter's end)
   const G376 = async (fn, arg) => { const was = page.viewportSize(); await page.setViewportSize({ width: 390, height: 844 });
     const keep = await page.evaluate(() => { const o = {}; for (const k of ['qissa-fx376', 'qissa-rule376', 'qissa-quest376', 'qissa-elo', 'qissa-xp', 'qissa-lvlev', 'qissa-today', 'qissa-progress', 'qissa-lang', 'qissa-mylevel', 'qissa-theme']) o[k] = localStorage.getItem(k);
