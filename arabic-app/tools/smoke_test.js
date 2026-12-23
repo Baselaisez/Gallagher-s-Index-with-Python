@@ -3727,6 +3727,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
   });
 
   await check('the coach reads the whole state and offers one next action', async () => {
+    await page.evaluate(() => { if (EloModel.AREAS.every(a => state.elo[a] === 1200)) state.elo.nahw = 1201; });   // (v376-GAM) the bars are drawn once one has moved; the untouched case has its own check
     await page.locator('#deckOpen').click();
     await page.waitForSelector('.coach', { timeout: 10000 });
     const r = await page.evaluate(() => ({
@@ -16790,11 +16791,12 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
     const pf = await page.evaluate(() => [state.libSource, document.querySelectorAll('.lib-card').length, document.getElementById('srcPick').getAttribute('aria-pressed'), !!document.querySelector('.sheet.show')]);
     await page.evaluate(() => { state.libSource = ''; try { localStorage.removeItem('qissa-libsource'); } catch (e) {} renderLibrary(); });
     await page.setViewportSize({ width: 1280, height: 720 });
-    // >>> v376-FQH — 4 → 18, proved with and without the new content: the shelf without v376-FQH's fourteen packages is still the same four
+    // >>> v376-FQH — 4 → 26, proved with and without the new content: the shelf without v376-FQH's twenty-two packages is still the same four
     { const N376 = ['kitab-al-luqata', 'kitab-al-mawat', 'kitab-al-sawm-al-hilal', 'kitab-al-qada', 'fiqh-al-khawkha', 'fiqh-sittumiat-dinar', 'fiqh-al-mal-al-madfun', 'fiqh-la-arju-al-janna',
-        'kitab-al-wudu', 'kitab-al-tayammum', 'kitab-al-salat-al-mawaqit', 'kitab-al-salat-al-shurut', 'kitab-al-zakat', 'kitab-al-sawm-al-udhr'], fq = await page.evaluate(() => STORIES.filter(s => sourceOf(s) === 'fiqh').map(s => s.id));
+        'kitab-al-wudu', 'kitab-al-tayammum', 'kitab-al-salat-al-mawaqit', 'kitab-al-salat-al-shurut', 'kitab-al-zakat', 'kitab-al-sawm-al-udhr',
+        'fiqh-hidaya-niyyat-al-wudu', 'fiqh-hidaya-waqt-al-zuhr', 'fiqh-hidaya-khata-al-zakat', 'fiqh-hidaya-al-luqata', 'fiqh-hidaya-al-wadia', 'fiqh-hidaya-al-ariya', 'fiqh-mukhtar-al-sulh', 'fiqh-mukhtar-al-waqf'], fq = await page.evaluate(() => STORIES.filter(s => sourceOf(s) === 'fiqh').map(s => s.id));
       if (J(fq.filter(id => !N376.includes(id)).sort()) !== J(['kitab-al-buyu', 'kitab-al-kaffarat', 'kitab-al-sulh', 'kitab-al-waqf']) || N376.some(id => !fq.includes(id))) throw new Error('the fiqh shelf: ' + J(fq)); }
-    if (ph[0] !== 'none' || ph[1] === 'none' || J(pf) !== J(['fiqh', 18, 'true', false])) throw new Error('the phone chip: ' + J([ph, pf]));
+    if (ph[0] !== 'none' || ph[1] === 'none' || J(pf) !== J(['fiqh', 26, 'true', false])) throw new Error('the phone chip: ' + J([ph, pf]));
     // <<< v376-FQH
   });
 
@@ -17183,8 +17185,10 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
     /* >>> v376-FQH (2026-12-23) 3065/1134/1 → 3172/1155/1, measured the same way on the MERGED page (tmp/int377 at 80815b43, 181 stories). Taken out of its own list:
        v376-FQH's eight texts → 3123/1145/1; v376-STO's twenty-four → 3114/1144/1; both → 3065/1134/1, the pinned figure unit for unit. The eight add 49 clauses and 10 isnāds,
        the twenty-four 58 and 11, and NO violation: the one is still al-Nadwī 109:s4 «شَأْنٌ» (mk3, judged C). The branch tmp/fqh376 without v376-STO reads 3114/1144/1.
-       Stage two, the six worship chapters: this branch 3114/1144/1 → 3134/1147/1, so +20 clauses, +3 reported lines and no violation; on the merged page 3172/1155/1 → 3192/1158/1. <<< v376-FQH */
-    if (r.audit !== '3192/1158/1') bad.push('the corpus audit moved: ' + r.audit);
+       Stage two, the six worship chapters: this branch 3114/1144/1 → 3134/1147/1, so +20 clauses, +3 reported lines and no violation; on the merged page 3172/1155/1 → 3192/1158/1.
+       Stage three, the eight authority texts, measured with and without them on this branch: 3134/1147/1 → 3160/1165/1 (the eight alone: 26/18/0), so +26 clauses, +18 reported
+       lines and no violation; on the merged page 3192/1158/1 → 3218/1176/1. <<< v376-FQH */
+    if (r.audit !== '3218/1176/1') bad.push('the corpus audit moved: ' + r.audit);
     if (bad.length) throw new Error(bad.join(' | '));
   });
   await check('v334 — Pause, Kernel and Dabt: the pause hides a case only on a word declined by a vowel (ضَرَبَ، بِهِ، هُوَ، يَعْلَمُونَ، مُسْلِمُونَ — B39; Iẓhār L183), the maqṣūr\'s tanwīn is no tanwīn of naṣb and all its states are estimated (B40); the Kernel reads single verbs as verbs (قُلْ is قَالَ, built; مَدَّ, اِتَّقَى built; يَرْمِي, يَكْتُبُونَ by their class; قَاضٍ the manqūṣ — B31), does not crash on مَا أَحْسَنَ زَيْدًا (B32), sends no noun to the thirty-five doors (B33), and shows the stored lines of the typed words only (B48); Dabt writes مَا أَحْسَنَ السَّمَاءَ (B06)', async () => {
@@ -17871,14 +17875,17 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
       out.fallback = (() => { const st = STORIES[0], k1 = COVERS369.st[st.id], k2 = COVERS369.src; delete COVERS369.st[st.id]; COVERS369.src = {}; let h = ''; try { h = Door369.cover(st, Door369.pick(st, ''), ''); } finally { if (k1) COVERS369.st[st.id] = k1; COVERS369.src = k2; } return !/cv369/.test(h) && h.includes(coverArt(st)); })();
       const st = STORIES.find(s => s.id === 'ashab-al-fil'); openStory(st);
       out.header = /data:image\/svg\+xml/.test(document.querySelector('header.app').style.getPropertyValue('--cover-img'));
-      openChapterEnd(st, CHAPTERS[0]); out.chEnd = !!document.querySelector('.sheet.show #chapterEnd .ce-cover') && /data:image/.test(document.querySelector('#chapterEnd .ce-cover').style.backgroundImage);
+      openChapterEnd(st, CHAPTERS[0]); const ce = document.querySelector('.sheet.show #chapterEnd .ce-cover');
+      /* (v376-GAM) the chapter's end wears the story's picture where one is drawn, by the class a card wears; as with out.card only a COMPUTED picture counts — proved by taking the class's rule away */
+      const drawn = e => !!e && getComputedStyle(e).display !== 'none' && (/data:image/.test(e.style.backgroundImage) || (e.classList.contains('cv369') && /^url\("data:image/.test(getComputedStyle(e).backgroundImage)));
+      out.chEnd = drawn(ce); out.chBare = (() => { if (!ce || !ce.classList.contains('cv369')) return null; const sh = document.getElementById('cv369').sheet, m = [...ce.classList].find(c => /^m-/.test(c)), i = [...sh.cssRules].findIndex(x => x.selectorText === '.cv369.' + m); if (i < 0) return true; const t = sh.cssRules[i].cssText; sh.deleteRule(i); try { return drawn(ce); } finally { sh.insertRule(t, i); } })();
       closeSheet(); toDoor();
       return out;
     });
     if (r.distinct !== r.n || !r.same || !r.rebuilt) throw new Error('deterministic and distinct: ' + JSON.stringify(r));
     if (!r.fam.every(Boolean)) throw new Error('each shelf has its own pattern family: ' + JSON.stringify(r.fam));
     if (!r.themed) throw new Error('the cover takes its colour from the live theme\'s level token');
-    if (!r.card || !r.fallback || !r.header || !r.chEnd) throw new Error('used on the card (the list\'s; the rows\' where a story has no picture), the header and the chapter end: ' + JSON.stringify(r));
+    if (!r.card || !r.fallback || !r.header || !r.chEnd || r.chBare !== false) throw new Error('used on the card (the list\'s; the rows\' where a story has no picture), the header and the chapter end: ' + JSON.stringify(r));
     if (r.cold > 400 || r.warm > 20) throw new Error('covers are cheap: ' + r.cold.toFixed(1) + ' ms for all, ' + r.warm.toFixed(1) + ' ms cached');
     console.log('    v340 covers: ' + r.n + ' built in ' + r.cold.toFixed(1) + ' ms, cached ' + r.warm.toFixed(2) + ' ms');
   });
@@ -21825,10 +21832,73 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (bad.length) throw new Error(bad.slice(0, 8).join(' | ') + (bad.length > 8 ? ' … +' + (bad.length - 8) : ''));
     console.log('      ' + Object.keys(IDS).length + ' received stories, ' + Object.values(IDS).reduce((a, x) => a + x[1], 0) + ' sentences, ' + tokens + ' tokens, ' + cors + ' corrections against a witness, ' + added.size + ' new keys; Levels ' + J(Object.values(IDS).reduce((o, x) => (o[x[3]] = (o[x[3]] || 0) + 1, o), {})) + '; ' + r.add.length + ' proverbs added to the index, each with its «when it is said»');
   });
+  await check('v377-STO — the beginners\' shelf: ten linked tales of Kalīla and Dimna and fourteen single tales at Levels 1 and 2, every one a RETELLING and marked so in three languages with its book, its page and what was changed; the few words that are the book\'s stand in the text as named; each story brings at most eight words new to its shelf, in the planned order; the serial reads 1 to 10 on the «Fables» shelf; the owner\'s spelling rules hold; one picture line per story, from a line of that story', async () => {
+    const fs = require('fs'), path = require('path'), J = JSON.stringify, ROOT = path.join(__dirname, '..');
+    // [sentences, tokens, level]; the measured index of each stands in research/beginner-shelf-plan-2026-12-23.md
+    const IDS = {
+      'kalila-01-al-sawt': [10, 55, 1],
+      'kalila-02-al-tabl': [10, 56, 1],
+      'kalila-03-al-thawr-al-sadiq': [9, 56, 1],
+      'kalila-04-al-ghurab-wa-al-hayya': [11, 61, 1],
+      'kalila-05-al-samakat-al-thalath': [10, 55, 1],
+      'kalila-06-al-batta-wa-al-najm': [9, 56, 1],
+      'kalila-07-al-sulahfah': [10, 60, 1],
+      'kalila-08-al-asad-wa-al-thawr': [9, 54, 1],
+      'kalila-09-al-qurud-wa-al-nur': [10, 52, 1],
+      'kalila-10-al-haqq': [10, 67, 1],
+      'sahl-al-kalb-wa-al-zill': [10, 50, 1],
+      'sahl-al-sabi-wa-al-taam': [8, 36, 1],
+      'sahl-al-naim-wa-al-liss': [8, 51, 1],
+      'sahl-al-dhib-wa-al-qaws': [7, 35, 1],
+      'sahl-juha-wa-al-sahaba': [9, 46, 1],
+      'sahl-al-qamis-al-ahmar': [8, 45, 1],
+      'sahl-al-ijl-wa-al-jarra': [8, 43, 1],
+      'sahl-al-hamama': [8, 46, 2],
+      'sahl-al-thawr-al-abyad': [9, 57, 2],
+      'sahl-al-arnab-wa-al-dabb': [9, 50, 2],
+      'sahl-nakhlat-urqub': [8, 59, 2],
+      'sahl-bair-habannaqa': [6, 30, 2],
+      'sahl-al-hadid-wa-al-far': [10, 56, 2],
+      'sahl-al-saratan': [9, 55, 2],
+    };
+    const rd = p => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8')), R = rd('research/retellings377.json'), PIC = rd('research/pictures377-sto.json'), order = R.serial.concat(R.single), bad = [];
+    if (J(order.slice().sort()) !== J(Object.keys(IDS).sort()) || J(PIC.pictures.map(x => x.story)) !== J(order)) bad.push('the lists of research/ name other stories than this check pins');
+    const r = await page.evaluate(ids => {
+      const out = {}; for (const id of ids) { const st = STORIES.find(s => s.id === id); if (!st) continue; const S = st.chapters.flatMap(c => c.sentences);
+        out[id] = { shelf: sourceOf(st), shelves: LIB_SOURCES.filter(x => x.test(id)).length, n: [S.length, S.reduce((a, s) => a + s.tokens.length, 0), st.level], words: S.flatMap(s => s.tokens.map(t => (t.s || t.surface).full)), verbs: S.flatMap(s => s.tokens.filter(t => t.pos === 'verb').map(t => (t.s || t.surface).full)) }; }
+      return { out, mine: STORIES.map(s => s.id).filter(id => /^(?:kalila|sahl)-/.test(id)), l1: STORIES.filter(s => s.level === 1).length, l2: STORIES.filter(s => s.level === 2).length };
+    }, order);
+    for (const id of r.mine) if (!(id in IDS)) bad.push(id + ' is shelved but not pinned by this check');
+    if (J(r.mine.filter(id => /^kalila-/.test(id)).slice().sort()) !== J(R.serial)) bad.push('the serial is not ten episodes in the order of their numbers');
+    const fold = w => w.normalize('NFC').replace(/[ً-ْٰـ]/g, '').replace(/[^ء-ي]/g, ''), SUN = 'تثدذرزسشصضطظلن';
+    const spell = (w, verb) => /[ٰٱ]/.test(w) || /[اآى]ْ|ُوْ|ِيْ|[اى]ً/.test(w) || /^(?:[وف]َ|[بل]ِ|كَ)?ا[َُِ]/.test(w) || (!verb && new RegExp('الْ[' + SUN + ']').test(w) && !/[أإؤئء]لْ/.test(w));
+    // the words of the shelf before these: every package of the level (and below) that is not one of them
+    const base = { 1: new Set(), 2: new Set() }, G = {};
+    for (const d of fs.readdirSync(path.join(ROOT, 'content/samples'))) { const f = path.join(ROOT, 'content/samples', d, 'glossary.json'), m = path.join(ROOT, 'content/samples', d, 'manifest.json'); if (IDS[d] || !fs.existsSync(f) || !fs.existsSync(m)) continue;
+      const lv = rd('content/samples/' + d + '/manifest.json').level, E = rd('content/samples/' + d + '/glossary.json').entries; for (const [k, e] of Object.entries(E)) { (G[k] = G[k] || []).push(e.lemma); if (lv === 1) base[1].add(k); if (lv <= 2) base[2].add(k); } }
+    const seen = new Set(), news = []; const lem = s => String(s || '').normalize('NFC').replace(/[ً-ْٰ]/g, '');
+    for (const id of order) {
+      const p = r.out[id], want = IDS[id]; if (!p) { bad.push(id + ' missing'); continue; }
+      if (J(p.n) !== J(want) || p.shelf !== 'hikaya' || p.shelves !== 1 || p.n[0] < 6 || p.n[0] > 12) bad.push(id + ' ' + J([p.n, p.shelf, p.shelves]) + ' ≠ ' + J(want));
+      const m = rd('content/samples/' + id + '/manifest.json'), a = m.attribution, E = rd('content/samples/' + id + '/glossary.json').entries;
+      if (!/A RETELLING .*ORIGINAL Level-[12] .*NOT the text of the book/.test(a.en) || !/YENİDEN ANLATIM .*ÖZGÜN .*metni DEĞİLDİR/.test(a.tr) || !/^إِعَادَةُ صِيَاغَةٍ .*وَلَيْسَتْ نَصَّ الْكِتَابِ/.test(a.ar) || !/Shamela book \d+\)/.test(a.en) || !/Shamela pp?\. \d/.test(a.en) || !/WHAT WE CHANGED: \S/.test(a.en) || !/DEĞİŞTİRDİKLERİMİZ: \S/.test(a.tr) || a.reviewStatus !== 'pending-scholarly-review' || /RECEIVED text, verbatim/.test(a.en)) bad.push(id + ': the about note (retelling, page, what was changed, pending)');
+      const no = R.serial.indexOf(id) + 1; if (no && (!new RegExp('Episode ' + no + ' of ten').test(a.en) || !new RegExp(' ' + no + ':').test(m.title.en))) bad.push(id + ': its number in the serial');
+      const ours = p.words.map(fold).join(' '), kept = R.kept[id] || []; for (const q of kept) if (!(' ' + ours + ' ').includes(' ' + q + ' ') && !(' ' + ours + ' ').includes(' ' + q + ' ')) bad.push(id + ': the book\'s words «' + q + '» are not in the text');
+      if (!!kept.length !== /THE BOOK'S OWN WORDS, kept/.test(a.en)) bad.push(id + ': the book\'s own words and the note');
+      const V = new Set(p.verbs); for (const w of p.words) if (spell(w, V.has(w))) bad.push(id + ': the spelling of «' + w + '»');
+      const nw = Object.keys(E).filter(k => !seen.has(k) && !base[want[2]].has(k)); if (nw.length > 8) bad.push(id + ' brings ' + nw.length + ' new words: ' + nw.map(k => E[k].lemma)); news.push(nw.length); Object.keys(E).forEach(k => seen.add(k));
+      for (const [k, e] of Object.entries(E)) { if (G[k] && !G[k].some(x => lem(x) === lem(e.lemma))) bad.push(id + ': key ' + k + ' re-coined'); (G[k] = G[k] || []).push(e.lemma); }
+      const ch = rd('content/samples/' + id + '/chapters/1.json'); for (const s of ch.sentences) { if (!s.translation.en || !s.translation.tr) bad.push(id + ':' + s.id + ' translation'); for (const t of s.tokens) if (!['ar', 'en', 'tr'].every(l => String((t.irab || {})[l] || '').trim().length > 3) || /وَلَ حَرْفُ/.test(t.irab.ar)) bad.push(id + ':' + s.id + ' «' + t.surface.full + '» iʿrāb'); }
+      const pc = PIC.pictures.find(x => x.story === id) || {}, sn = ch.sentences[(pc.sentence || 0) - 1]; if (!sn || !pc.shows || pc.line_ar !== sn.tokens.map(t => t.surface.full + (t.punctAfter || '')).join(' ') || /\b(?:man|boy|woman|girl|person|people|hunter|merchant|teacher|child)\b/i.test(pc.shows)) bad.push(id + ': its picture line');
+    }
+    for (const [mine, src] of Object.entries(R.received)) { const a = rd('content/samples/' + mine + '/manifest.json').attribution; if (!fs.existsSync(path.join(ROOT, 'content/samples', src)) || !a.en.includes('«' + src + '»') || !a.tr.includes('«' + src + '»')) bad.push(mine + ': the received tale it points to'); }
+    if (bad.length) throw new Error(bad.slice(0, 8).join(' | ') + (bad.length > 8 ? ' … +' + (bad.length - 8) : ''));
+    console.log('      ' + order.length + ' retellings, ' + Object.values(IDS).reduce((a, x) => a + x[0], 0) + ' sentences, ' + Object.values(IDS).reduce((a, x) => a + x[1], 0) + ' tokens; new words per story ' + news.join(' ') + '; Level 1 now ' + r.l1 + ' texts, Level 2 ' + r.l2);
+  });
   // <<< v376-STO
 
   // >>> v376-FQH — new Ḥanafī texts on the shelf «الْفِقْه» (CLAUDE.md «v376-FQH»; research/fiqh-sources-2026-12-23.md)
-  await check('v376-FQH — ten chapters of al-Qudūrī and four stories and riddles of the fuqahāʾ: each package\'s letters EQUAL its source file\'s but for the misprints its about note declares on a named witness, every vowel the e-text prints is kept (two declared), the about note says in EN and TR that this is the Ḥanafī text as received and no fatwa and names book, edition, printed and Shamela page and what was left out, the owner\'s four spelling rules hold in every word, older keys keep their lemma, every audit record is judged, all awaiting review', async () => {
+  await check('v376-FQH — ten chapters of al-Qudūrī, six passages of al-Hidāya and two of al-Ikhtiyār with their reasons, and four stories and riddles of the fuqahāʾ: each package\'s letters EQUAL its source file\'s but for the misprints its about note declares on a named witness, every vowel the e-text prints is kept (three declared), the about note says in EN and TR that this is the Ḥanafī text as received and no fatwa and names book, edition, printed and Shamela page and what was left out, the owner\'s four spelling rules hold in every word, older keys keep their lemma, every audit record is judged, all awaiting review', async () => {
     const fs = require('fs'), path = require('path'), J = JSON.stringify, ROOT = path.join(__dirname, '..');
     // [chapters, sentences, tokens, level], declared letter corrections [printed, now], declared printed vowels changed
     const IDS = {
@@ -21837,7 +21907,10 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       'fiqh-al-khawkha': [[1, 14, 131, 3], [], []], 'fiqh-sittumiat-dinar': [[1, 12, 91, 3], [], []], 'fiqh-al-mal-al-madfun': [[1, 11, 113, 3], [], []], 'fiqh-la-arju-al-janna': [[1, 11, 85, 3], [], ['مِنْ']],
       // stage two: the worship chapters
       'kitab-al-wudu': [[2, 8, 64, 4], [['وغسل', 'غسل'], ['إدخالها', 'إدخالهما']], []], 'kitab-al-tayammum': [[3, 12, 104, 4], [], []], 'kitab-al-salat-al-mawaqit': [[3, 15, 159, 4], [['لت', 'لم'], ['تتطلع', 'تطلع'], ['فربت', 'غربت'], ['ف', 'في']], []],
-      'kitab-al-salat-al-shurut': [[3, 7, 74, 4], [['والقرءة', 'والقراءة']], []], 'kitab-al-zakat': [[3, 9, 85, 4], [['بينة', 'بنية']], []], 'kitab-al-sawm-al-udhr': [[3, 8, 98, 4], [['والمريض', 'والمرضع']], []] };
+      'kitab-al-salat-al-shurut': [[3, 7, 74, 4], [['والقرءة', 'والقراءة']], []], 'kitab-al-zakat': [[3, 9, 85, 4], [['بينة', 'بنية']], []], 'kitab-al-sawm-al-udhr': [[3, 8, 98, 4], [['والمريض', 'والمرضع']], []],
+      // stage three: the authority texts with their reasons — al-Marghīnānī's al-Hidāya, al-Mawṣilī's al-Ikhtiyār (matn: al-Mukhtār)
+      'fiqh-hidaya-niyyat-al-wudu': [[2, 10, 132, 5], [], []], 'fiqh-hidaya-waqt-al-zuhr': [[2, 8, 94, 4], [], []], 'fiqh-hidaya-khata-al-zakat': [[2, 5, 112, 5], [], []], 'fiqh-hidaya-al-luqata': [[2, 8, 125, 5], [], []],
+      'fiqh-hidaya-al-wadia': [[2, 7, 123, 6], [], []], 'fiqh-hidaya-al-ariya': [[2, 7, 112, 5], [], []], 'fiqh-mukhtar-al-sulh': [[3, 11, 130, 4], [], []], 'fiqh-mukhtar-al-waqf': [[2, 8, 86, 4], [], ['وَالتَّصَدُّقِ']] };
     const r = await page.evaluate(ids => Object.fromEntries(ids.map(id => { const st = STORIES.find(s => s.id === id); if (!st) return [id, null]; const S = st.chapters.flatMap(c => c.sentences);
       return [id, { shelf: sourceOf(st), n: [st.chapters.length, S.length, S.reduce((a, s) => a + s.tokens.length, 0), st.level], words: S.flatMap(s => s.tokens.map(t => (t.s || t.surface).full)) }]; })), Object.keys(IDS));
     const bad = [], fold = w => w.normalize('NFC').replace(/[ً-ْٰـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/[^ء-ي]/g, '');
@@ -21859,7 +21932,9 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       for (const w of p.words) { const n = w.normalize('NFC'); if (/ٰ/.test(n) || /ٱ/.test(n) || /ا[ًٌٍْ]/.test(n) || /ِيْ|ُوْ/.test(n) || /لْ[تثدذرزسشصضطظن]ّ/.test(n)) { bad.push(id + ': spelling ' + n); break; } }
       const m = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/samples', id, 'manifest.json'), 'utf8')), a = m.attribution || {};
       if (/\bORIGINAL\b/.test(a.en || '') || a.reviewStatus !== 'pending-scholarly-review' || m.published !== '2026-12-23' || !/THIS IS THE ḤANAFĪ TEXT AS RECEIVED/.test(a.en || '') || !/It is not a fatwa: for a ruling on your own case, ask a scholar/.test(a.en || '')
-          || !/HANEFÎ METNİNİN GELDİĞİ HÂLİDİR/.test(a.tr || '') || !/Fetva değildir: kendi meselenin hükmünü bir âlime sor/.test(a.tr || '') || !/لَيْسَ فَتْوَى/.test(a.ar || '') || !/Shamela book \d+/.test(a.en || '') || !/pp?\. \d+.*Shamela pp?\. \d+/.test(a.en || '') || !a.en.includes('research/sources/' + id + '-src.txt') || !/LEFT FOR THE SCHOLAR/.test(a.en || '')) bad.push(id + ': the about note');
+          || !/HANEFÎ METNİNİN GELDİĞİ HÂLİDİR/.test(a.tr || '') || !/Fetva değildir: kendi meselenin hükmünü bir âlime sor/.test(a.tr || '') || !/لَيْسَ فَتْوَى/.test(a.ar || '') || !/Shamela book \d+/.test(a.en || '') || !(/^fiqh-(hidaya|mukhtar)-/.test(id) ? /\d:\d+(–\d+)? \(Shamela pp?\. \d+/ : /pp?\. \d+.*Shamela pp?\. \d+/).test(a.en || '') || !a.en.includes('research/sources/' + id + '-src.txt') || !/LEFT FOR THE SCHOLAR/.test(a.en || '')) bad.push(id + ': the about note');
+      // stage three: one line on the book's rank in the school, in both languages, and the fatwa from a scholar
+      if (/^fiqh-(hidaya|mukhtar)-/.test(id) && (!/ RANK: .{40,260}\. A fatwa is asked from a scholar\./.test(a.en || '') || !/ MERTEBESİ: .{40,260}\. Fetva bir âlimden istenir\./.test(a.tr || ''))) bad.push(id + ': the rank line');
       for (const [x, y] of fix) if (!a.en.includes(x) && !a.en.includes(x.replace(/^و/, ''))) bad.push(id + ': the correction «' + x + '» is not declared');
       for (const [k, e] of Object.entries(JSON.parse(fs.readFileSync(path.join(ROOT, 'content/samples', id, 'glossary.json'), 'utf8')).entries)) { if (!G[k]) { fresh.add(k); continue; } if (!G[k].some(o => lem(o) === lem(e))) bad.push(id + ': key ' + k + ' re-coined'); }
     }
@@ -24045,6 +24120,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     const J = JSON.stringify;
     // (v371-A) the imported Siyar spans made into packages (siyar-* of research/story-imports-2026-12-10.json) shelve here too, pinned by «v371-A — …»; this check keeps its four
     /* (v373-INT) and v373-SRC's four from Ḥayāt al-Ṣaḥāba (hayat-*), pinned by «v373-SRC — …» */ r.akhbar = r.akhbar.filter(id => !/^hayat-/.test(id));
+    /* (v376-STO) and the received tales of Ibn al-Jawzī (adhkiya-*, hamqa-*), pinned one by one by «v376-STO — …» */ r.akhbar = r.akhbar.filter(id => !/^(adhkiya|hamqa)-/.test(id));
     { const IMP371 = new Set(JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'research', 'story-imports-2026-12-10.json'), 'utf8')).stories.map(s => s.slug)); r.akhbar = r.akhbar.filter(id => !IMP371.has(id)); }
     if (J(r.akhbar) !== J(['muhammad-ibn-zayd-wa-al-umawi', 'siyar-abi-hanifa', 'siyar-al-shaykh-al-mufid', 'siyar-ibn-al-mubarak']) || J(r.shir) !== J(['muallaqat-al-harith', 'muallaqat-amr-ibn-kulthum', 'muallaqat-antara', 'muallaqat-imri-al-qays', 'muallaqat-labid', 'muallaqat-tarafa', 'muallaqat-zuhayr']) || !r.labels) throw new Error('the shelves: ' + J(r));
     if (r.miq[0] !== 81 || r.miq[1] || r.zuh[0] !== 62 || r.zuh[1] || r.ant[0] !== 75 || r.ant[1] || r.lab[0] !== 88 || r.lab[1] || r.tf[0] !== 103 || r.tf[1] || r.amr[0] !== 103 || r.amr[1] || r.har[0] !== 82 || r.har[1]) throw new Error('the poems are not whole or a verse lacks its one hemistich mark: ' + J([r.miq, r.zuh, r.ant, r.lab, r.tf, r.amr, r.har]));   // (v335) ʿAntara's, whole: 75 verses; Labīd's, whole: 88; (v336) Ṭarafa's, whole: 103; (v337) ʿAmr ibn Kulthūm's, whole: 103; al-Ḥārith's, whole: 82
@@ -27551,7 +27627,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       o.calm = draw('﴿إِنَّا أَعْطَيْنَاكَ﴾'); o.lively = draw('جَاءَ زَيْدٌ'); Fx376.set('fx', false); o.noFx = draw('جَاءَ زَيْدٌ')[1]; Fx376.set('fx', true); Joy376.feel = F; sheetInner.classList.remove('fx376');
       openDoorSettings340(); const s = [...document.querySelectorAll('#set376 [role=switch]')]; o.sw = s.map(b => b.getAttribute('aria-checked')).join(); o.h = Math.min(...s.map(b => Math.round(b.getBoundingClientRect().height))); s[1].click(); o.on = [Fx376.get().snd, s[1].getAttribute('aria-checked')]; s[1].click(); o.off = Fx376.get().snd;
       const css = [...document.styleSheets].flatMap(x => { try { return [...x.cssRules]; } catch (e) { return []; } }); o.free = css.filter(x => x.selectorText && /37[68]/.test(x.selectorText) && /animation/.test(x.cssText)).map(x => x.selectorText); return o; });
-    if (String(r.def) !== 'true,false,false,true,true' || String(r.sac) !== 'true,true,false,true,true,false' || String(r.calm) !== '0,false,false' || String(r.lively) !== '1,true,true' || r.noFx || r.sw !== 'true,false,false,true,true' || r.h < 44 || !r.on[0] || r.on[1] !== 'true' || r.off || r.free.length) throw new Error(JSON.stringify(r));
+    if (String(r.def) !== 'true,false,false,true,true' || String(r.sac) !== 'true,true,false,true,true,false' || String(r.calm) !== '0,false,false' || String(r.lively) !== '1,true,true' || r.noFx || r.sw !== 'true,false,false,true,true,true' || r.h < 44 || !r.on[0] || r.on[1] !== 'true' || r.off || r.free.length) throw new Error(JSON.stringify(r));
   });
   await check('v376-GAM — a lab opens on a result: the five labs that opened empty show an example their own engine has worked, two more a tap away, «your turn» empties the box; the learner\'s own text is never replaced; a long note is folded to two lines and opens', async () => {
     const r = await G376(async () => { const o = {}, w = ms => new Promise(r => setTimeout(r, ms)); state.uiLang = 'tr'; const keep = conjState.lab;
@@ -27662,7 +27738,83 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       o.end = !!sheetInner.querySelector('.story-end') && !Build378.s; o.free = Xp.today() === xp && JSON.stringify(state.elo) === elo; } finally { arVoice = v; Build378.s = null; } return o; });
     if (r.bad.length || r.holy || r.sac || r.many < 60 || !r.mute || !r.voice || !r.moved || !r.end || !r.free) throw new Error(JSON.stringify(r));
   });
+  await check('v376-GAM — praise never meets a mistake: the day\'s task is counted at its twelfth answer and said at the round\'s end; cards that are due come before the deck\'s numbers and settings; a scrolled sheet puts nothing under the close button; the placement gives a tie to the lower level', async () => {
+    const r = await G376(async () => { const o = { bad: [] }; state.uiLang = 'tr'; const D = state.deck, X = JSON.stringify(Xp.load()), T = document.getElementById('toast'); try { if (T) T.classList.remove('show');
+      const l = Xp.load(); l.answers[Xp.day()] = Xp.TASK_N - 1; l.taskDone = null; QUIZ_RESUME = null; runQuiz({ title: 't', ask: 'a', items: [1], area: 'nahw', lvl: () => 1, restart: () => {}, question: () => '<div class="game-q">q</div>', options: () => [{ html: 'a', ok: true }, { html: 'b', ok: false }], why: () => 'w', whyNot: () => 'x' });
+      [...sheetInner.querySelectorAll('[data-o]')].find(b => b.textContent.trim() === 'b').click(); const t = document.getElementById('toast'); o.quiet = !(t && t.classList.contains('show')) && Xp.taskDone() && !sheetInner.querySelector('.e-task378'); document.getElementById('qNext').click(); o.said = (sheetInner.querySelector('.e-task378') || {}).textContent || ''; o.once = Xp.told376() === '';
+      const st = STORIES.find(s => s.id === 'al-asad-wa-al-far'), sen = st.chapters[0].sentences[0]; openStory(st); state.deck = []; sen.tokens.slice(0, 3).forEach((k, ti) => toggleSave(k, { sen, ti })); const y = q => { const e = sheetInner.querySelector(q); return e ? e.getBoundingClientRect().top : -1; }; state.deck.forEach(d => { ensureSrs(d).srs.due = Date.now() - 1e6; }); openDeck(); o.due = y('#reviewCard') > 0 && ['.daily', '.coach', '.deck-stats', '.fsrs-note', '#deckExport'].every(q => y(q) > y('#reviewCard'));
+      state.deck.forEach(d => { d.srs.due = Date.now() + 9e8; }); renderDeck(); o.none = !sheetInner.querySelector('#reviewCard') && y('.fsrs-note') > 0;
+      openGames(); showSheet(); await new Promise(z => setTimeout(z, 400)); const under = () => { const c = document.getElementById('sheetClose').getBoundingClientRect(); return [c.left - 40, c.left - 6].some(x => [c.top + 4, c.bottom - 4].some(v => { const e = document.elementFromPoint(x, v); return e && sheetInner.contains(e); })); }; const h = sheet.scrollHeight; sheet.scrollTop = 200; await new Promise(z => setTimeout(z, 120)); o.clear = !under() && sheet.scrollHeight === h; sheet.scrollTop = 0; await new Promise(z => setTimeout(z, 120)); o.rest = !sheet.classList.contains('under378');
+      const est = Place378.est; o.tie = [1, 1.9, 2, 2.05, 3, 6.4, 7].map(m => { Place378.est = () => ({ m, sd: .5 }); return Place378.level([]); }).join(); Place378.est = est;
+    } finally { state.deck = D; localStorage.setItem('qissa-deck', JSON.stringify(D)); const l = Xp.load(), b = JSON.parse(X); Object.keys(l).forEach(k => { delete l[k]; }); Object.assign(l, b); Xp.save(); } return o; });
+    if (!r.quiet || !/50/.test(r.said) || !r.once || !r.due || !r.none || !r.clear || !r.rest || r.tie !== '1,1,1,2,2,6,6') throw new Error(JSON.stringify(r));
+  });
+  await check('v376-GAM — one level lower: after a placement at level 2 or 3 the first story there is watched; forty words in, ten different ones looked up and one in five so far bring one quiet line, on the word three times at most and at the chapter\'s end; one tap goes a level down; few look-ups, another story or an own choice of level bring none; the deck\'s badge follows; five bars at the start value are not drawn', async () => {
+    const r = await G376(async () => { const o = { bad: [] }; state.uiLang = 'tr'; const D = state.deck, E = JSON.stringify(state.elo), H = state.eloHist, my = state.myLevel, K = localStorage.getItem('qissa-down378'); try {
+      const L = STORIES.filter(s => s.level === 2 && BODY341.ready(s.id) && s.chapters.length > 1 && !storyLocked(s)), st = L[0], other = L[1], line = () => sheetInner.querySelector('[data-down378]'), look = (s, n) => { const seen = new Set(); let k = 0; for (const c of s.chapters) for (const sen of c.sentences) for (let i = 0; i < sen.tokens.length && k < n; i++) { const t = sen.tokens[i]; if (seen.has(t.lex)) continue; seen.add(t.lex); k++; openWord(t, null, null, { sen, ti: i }); if (line()) o.shown = (o.shown || 0) + 1; } };
+      state.myLevel = 2; Down378.put(null); openStory(st); look(st, 14); if (o.shown) o.bad.push('no placement'); Down378.start(1); if (Down378.get()) o.bad.push('level 1'); Down378.start(4); if (Down378.get()) o.bad.push('level 4');
+      Down378.start(2); openStory(st); look(st, 9); if (o.shown) o.bad.push('early'); look(st, 12); if (o.shown || Down378.s.n >= 40) o.bad.push('first lines'); openStory(other); o.shown = 0; look(other, 14); if (o.shown) o.bad.push('other'); openStory(st); look(st, 60); o.three = o.shown === 3; Down378.s = undefined; o.kept = Down378.hard(st);
+      openChapterEnd(st, st.chapters[0]); const b = line(); o.end = !!b && b.getBoundingClientRect().height >= 44 && b.textContent === 'Bir seviye aşağıdan devam et'; state.myLevel = 5; o.own = !Down378.hard(st); state.myLevel = 2; b.click(); o.down = state.myLevel === 1 && CUR.level === 1 && !Down378.get();
+      state.myLevel = 2; Down378.start(2); openStory(st); look(st, 3); openStoryEnd(st); o.over = !line() && !Down378.get();
+      const sen = st.chapters[0].sentences[0]; state.deck = []; toggleSave(sen.tokens[0], { sen, ti: 0 }); state.deck.forEach(d => { ensureSrs(d).srs.due = Date.now() - 1e6; }); openDeck(); const g = document.getElementById('navDeckCount'); o.one = !g.hidden && g.textContent === '1'; sheetInner.querySelector('[data-del]').click(); o.zero = g.hidden;
+      state.eloHist = []; EloModel.AREAS.forEach(a => { state.elo[a] = 1200; }); renderDeck(); o.none = !sheetInner.querySelector('.co-row') && !!document.getElementById('coachGo'); state.elo.nahw = 1212; renderDeck(); o.five = sheetInner.querySelectorAll('.co-row').length === EloModel.AREAS.length;
+    } finally { state.deck = D; localStorage.setItem('qissa-deck', JSON.stringify(D)); Object.assign(state.elo, JSON.parse(E)); state.eloHist = H; state.myLevel = my; if (K) localStorage.setItem('qissa-down378', K); else localStorage.removeItem('qissa-down378'); Down378.s = undefined; } return o; });
+    if (r.bad.length || !['three', 'kept', 'end', 'own', 'down', 'over', 'one', 'zero', 'none', 'five'].every(k => r[k])) throw new Error(JSON.stringify(r));
+  });
   // <<< v376-GAM
+  // >>> v378-FIX (v376-RUL's two engine faults from the fiqh texts)
+  await check('v378-FIX — «سَارَّ» is not «سَارَ»: the shadda on the last letter stays in LazimEngine\'s key, so a verb with an object does not lend its row to one without; «سِرْتُ وَالنِّيلَ» keeps its mafʿūl maʿah, the praise verbs جَلَّ and عَزَّ are still passed over, and a lemma typed bare reads both rows; the older key (`keep378 = false`) mixes them', async () => {
+    const r = await page.evaluate(() => { const E = LazimEngine, line = () => { const R = SentenceAnalyzer.analyze('سِرْتُ وَالنِّيلَ.'); return String((Murib.line(R, 1) || {}).ar || ''); };
+      const o = { keys: ['سَارَّ', 'سَارَ', 'رَدَّ', 'قَدَّمَ', 'مَرَّ (بِهِ)'].map(w => E.key(w).normalize('NFC')), sarra: E.of('سَارَّ'), sara: E.of('سَارَ'), bare: E.of('سار'), lazim: [E.lazim('سَارَ'), E.lazim('سَارَّ')], maah: line(),
+        jalla: E.of('جَلَّ').n, uses: STORIES.reduce((n, st) => n + st.chapters.reduce((a, c) => a + c.sentences.reduce((b, s) => b + s.tokens.filter(t => t.pos === 'verb' && /^[وف]?(جل|عز)$/.test(E.key(t.s.full).replace('\u0651', ''))).length, 0), 0), 0) };
+      const L = E._ledger; try { E.keep378 = false; E._ledger = null; o.old = [E.of('سَارَّ').n, E.of('سَارَ').n, E.lazim('سَارَ')]; } finally { E.keep378 = true; E._ledger = L; } return o; });
+    const J = JSON.stringify;
+    if (J(r.keys) !== J(['سار\u0651', 'سار', 'رد\u0651', 'قدم', 'مر\u0651'])) throw new Error('the keys: ' + J(r.keys));
+    if (r.sarra.obj < 1 || r.sara.obj !== 0 || !r.lazim[0] || r.lazim[1] || r.bare.n !== r.sarra.n + r.sara.n) throw new Error('the two rows: ' + J(r));
+    if (!/مفعول معه/.test(r.maah.normalize('NFC').replace(/[\u064B-\u0670]/g, ''))) throw new Error('«وَالنِّيلَ»: ' + r.maah);
+    if (r.old[0] !== r.old[1] || r.old[2] || r.old[0] !== r.bare.n || r.uses < 1) throw new Error('the older key: ' + J(r));
+  });
+  await check('v378-FIX — a nisba in rafʿ behind a proper name describes it («قَالَ دَاوُدُ الطَّائِيُّ»: nothing unsaid), and what stands alone after «قَالَ» or after the fāʾ of an answer is a khabar («قَالَتْ دَاوُدُ الطَّائِيُّ», «كَمْ … قَالَ ثَلَاثَةُ دَنَانِيرَ», «فَصِيَامُ ثَلَاثَةِ أَيَّامٍ», «فَسِتُّونَ ذِرَاعًا», «قَالَ: شَرَارَةٌ وَقَعَتْ», «وَإِلَّا فَاسْتِعَارَةٌ», «، مِثْلُ …»): each with its control and its switch; the audit holds what it had with 35 more and no new false offer; the Python twin says the same of every word', async () => {
+    const os = require('node:os'), tmp = path.join(process.env.SMOKE_TRACE_DIR || os.tmpdir(), 'jawab378-' + process.pid + '.jsonl');
+    const r = await page.evaluate(() => { const N = 'noun', P = 'propn', V = 'verb', X = 'part', row = (w, pos, punct) => ({ w, pos, punct: punct || '', kind: pos === V ? 'verb' : pos === X ? 'particle' : 'noun', enc: '', lemma: '' });
+      const T = { nisba: [['قَالَ', V], ['دَاوُدُ', P], ['الطَّائِيُّ', N]], nisbaIndef: [['قَالَ', V], ['دَاوُدُ', P], ['طَائِيٌّ', N]], reply: [['قَالَتْ', V, ':'], ['دَاوُدُ', P], ['الطَّائِيُّ', N]], doer: [['قَالَ', V], ['دَاوُدُ', P], ['الطَّائِيُّ', N]], hind: [['قَالَتْ', V], ['هِنْدُ', P], ['لِأُمِّهَا', N]],
+        count: [['كَمْ', X], ['قِيمَتُهُ', N], ['قَالَ', V, ':'], ['ثَلَاثَةُ', N], ['دَنَانِيرَ', N]], three: [['قَالَ', V], ['ثَلَاثَةُ', N], ['رِجَالٍ', N]], fa: [['فَمَنْ', X], ['لَمْ', X], ['يَجِدْ', V], ['فَصِيَامُ', N], ['ثَلَاثَةِ', N], ['أَيَّامٍ', N]],
+        min: [['مِنَ', X], ['الْكَلَامِ', N], ['فَمَقَالَاتُ', N], ['الْفَلَاسِفَةِ', N]], faKhabar: [['إِنْ', X], ['جَاءَ', V], ['فَصِيَامُ', N], ['الْيَوْمِ', N], ['وَاجِبٌ', N]], num: [['وَإِنْ', X], ['كَانَتْ', V], ['لِلنَّاضِحِ', X], ['فَسِتُّونَ', N], ['ذِرَاعًا', N]], ka: [['كَالتُّرَابِ', X], ['وَالرَّمْلِ', N]], kaRaf: [['كَالشَّمْسِ', X], ['نُورُهَا', N]],
+        speech: [['قَالَ', V, ':'], ['شَرَارَةٌ', N], ['وَقَعَتْ', V], ['فِي', X], ['جُبَّتِكَ', N]], sayer: [['قَالَ', V], ['غُلَامٌ', N], ['وَقَعَتْ', V], ['جُبَّتُكَ', N]], turn: [['قَالَ', V, ':'], ['عَدْلٌ', N], ['يَقُولُ', V]], marah: [['وَأَمَّا', X], ['خُذْ', V], ['فَشَاذٌّ', N, '.']], min2: [['قَالَ', V, ':'], ['مِنْ', X], ['كِنَانَةَ', P]],
+        illa: [['وَإِلَّا', X], ['فَاسْتِعَارَةٌ', N]], sharr: [['وَإِنْ', X], ['شَرًّا', N, '،'], ['فَشَرٌّ', N, '.']], like: [['مُطْلَقًا', N, '،'], ['مِثْلُ', N], ['مُسْتَخْرَجٍ', N]], khabar: [['حُكْمُهَا', N], ['مِثْلُ', N], ['حُكْمِهِ', N]] };
+      const o = { t: {}, off: {} }; const run = k => HadhfEngine.read(T[k].map(a => row(...a))).map(v => v.i + ':' + v.seat);
+      for (const k in T) o.t[k] = run(k); for (const id of ['nisba', 'reply', 'count', 'fa', 'ka', 'speech', 'like']) { Jawab378.off.add(id); try { o.off[id] = run(id); } finally { Jawab378.off.delete(id); } }
+      const lines = [], fire = []; for (const st of STORIES) st.chapters.forEach((ch, c) => ch.sentences.forEach(s => { const rows = HadhfEngine.rowsOf(s), F = rows.map(x => Jawab378.fact(HadhfEngine, x)), read = F.map((f, i) => Jawab378.read(F, i)), nisba = F.map((f, i) => Jawab378.nisba(F, i));
+        read.forEach((v, i) => { if (v) fire.push(st.id + ' ' + v.id); }); lines.push(JSON.stringify({ id: st.id + ' ' + (c + 1) + ':' + s.id, rows: rows.map(({ w, kind, pos, punct, enc, lemma }) => ({ w, kind, pos, punct, enc, lemma })), facts: F, read, nisba })); }));
+      const h = HadhfEngine.audit(); let old; try { ['nisba', 'reply', 'count', 'fa', 'ka', 'speech', 'like'].forEach(x => Jawab378.off.add(x)); HadhfEngine._audit = null; old = HadhfEngine.audit(); } finally { Jawab378.off.clear(); HadhfEngine._audit = h; }
+      return { ...o, lines, fire, hf: [h.n, h.hit, h.false], gain: h.hit - old.hit, lost: Object.keys(h.byStory).filter(k => h.byStory[k].hit < old.byStory[k].hit) }; });
+    const J = JSON.stringify, want = { nisba: [], nisbaIndef: r.t.nisbaIndef, reply: ['1:mubtadaJawab'], doer: [], hind: [], count: ['3:mubtadaJawab'], three: [], fa: ['3:mubtadaFa'], min: [], faKhabar: [], num: ['3:mubtadaFa'], ka: ['0:mubtadaNahw'], kaRaf: [], speech: ['1:mubtadaJawab'], sayer: [], turn: [], marah: [], min2: ['1:mubtadaJawab'], illa: ['1:mubtadaFa'], sharr: ['2:mubtadaFa'], like: ['1:mubtadaNahw'], khabar: [] };
+    if (J(r.t) !== J(want)) throw new Error('the shapes: ' + J(r.t)); if (r.off.nisba.join() !== '2:mubtadaJawab' || ['reply', 'count', 'fa', 'ka', 'speech', 'like'].some(k => r.off[k].join() === r.t[k].join())) throw new Error('the switches: ' + J(r.off));
+    if (r.hf[2] > 1 || r.gain < 35 || r.lost.length) throw new Error('the audit with and without: ' + J([r.hf, r.gain, r.lost]));
+    fs.writeFileSync(tmp, r.lines.join('\n') + '\n'); const py = JSON.parse(require('child_process').execFileSync('python3', ['-m', 'qissa_core.core_grammar.nahw.jawab378', tmp], { cwd: path.join(__dirname, '..'), encoding: 'utf8', maxBuffer: 1 << 26 })); fs.unlinkSync(tmp);
+    if (py.differ || py.sentences < 8000 || !py.nisba || Object.values(py.read).reduce((a, b) => a + b, 0) !== r.fire.length) throw new Error('the twin: ' + J(py)); console.log('      v378-FIX: omissions ' + J(r.hf) + ' · twin ' + J([py.sentences, py.words, py.read, py.nisba, py.differ]) + ' · ' + r.gain + ' more than without');
+  });
+  await check('v378-FIX — a bare word that is a common noun and its pronoun is not taken by a verb the shelf has met once: «جاء ربك» is «رَبُّكَ», though «فَارْبُكُوا لَهُ» brought the verb رَبَكَ; the verb keeps «فاربكوا» and the vowelled «رَبَكَ»; on every bare form of the shelf the rule only ever gives back a word the shelf reads as a noun', async () => {
+    const r = await page.evaluate(() => { const V = t => DabtEngine.vowel(t, 'full').words.map(w => w.out).join(' '), C = w => (RootFinder.fromCorpus(w) || {}).lemma || null, K = t => SentenceAnalyzer.analyze(t).map(x => x.kind + ':' + (x.lemma || ''));
+      const o = { rabb: V('جاء ربك'), kind: (x => x.kind + ':' + (x.enc || ''))(SentenceAnalyzer.analyze('جاء ربك')[1]), c: [C('ربك'), C('رَبَكَ'), C('اربكوا'), C('كتب')], noun: [(RootFinder.nounFromCorpus('ربك') || {}).lemma || null, /رَّ?بْك$/.test((RootFinder.nounFromCorpus('الرَّبْكُ') || {}).lemma || ''), (RootFinder.nounFromCorpus('دونك') || {}).lemma || null], head: V('وربك الغني'), six: ['قال ربك للملائكة', 'واعبد ربك', 'هذا من ربك', 'إن ربك كريم'].map(V).join(' · '), rare: C('عمي'), plural: K('فاربكوا له')[0], pv: V('فاربكوا له') };
+      const S = {}; for (const st of STORIES) for (const ch of st.chapters) for (const s of ch.sentences) for (const t of s.tokens) { const k = stripAr(String(t.s.full).normalize('NFC')).replace(/[^ء-ي]/g, ''); if (k.length > 1) (S[k] = S[k] || new Set()).add(t.pos); }
+      const F = Object.keys(S), run = on => { RootFinder.pron378 = on; RootFinder._fcMemo && RootFinder._fcMemo.clear(); return F.map(C); }; let a, b; try { a = run(false); b = run(true); } finally { RootFinder.pron378 = true; RootFinder._fcMemo && RootFinder._fcMemo.clear(); }
+      o.n = F.length; o.ch = F.filter((w, i) => a[i] !== b[i]); o.bad = o.ch.filter(w => ![...S[w]].some(p => p === 'noun' || p === 'adj')); return o; });
+    const J = JSON.stringify; if (r.rabb !== 'جَاءَ رَبُّكَ' || r.kind !== 'noun:ك' || r.head !== 'وَرَبُّكَ الْغَنِيُّ' || r.six !== 'قَالَ رَبُّكَ لِلْمَلَائِكَةِ · وَاعْبُدْ رَبَّكَ · هٰذَا مِنْ رَبِّكَ · إِنَّ رَبَّكَ كَرِيمٌ' || r.rare !== 'عَمِيَ' || J(r.c) !== J([null, 'رَبَكَ', 'رَبَكَ', 'كَتَبَ']) || J(r.noun) !== J([null, true, 'دُونَكَ']) || r.plural !== 'verb:رَبَكَ' || r.pv !== 'فَارْبُكُوا لَهُ') throw new Error('the word: ' + J(r));
+    if (!r.ch.includes('ربك') || r.bad.length || r.ch.length > r.n / 500) throw new Error('the shelf: ' + J([r.n, r.ch, r.bad])); console.log('      v378-FIX: ' + r.ch.length + ' of ' + r.n + ' bare forms: ' + r.ch.join(' '));
+  });
+  await check('v378-FIX — behind the passive of a verb of one object no pronoun of naṣb stands («يَنُوبُ مَفْعُولٌ بِهِ عَنْ فَاعِلِ», Alfiyya): bare «أعاده» is أَعَادَهُ and «لم أعاده» أُعَادِهِ, not أُعَادُهُ of عَادَ «to visit the sick»; a verb of two objects keeps its second («يعطاه الفقير»), the passive alone stays («يعاد المريض»), a vowelled word is not asked, where the passive is refused the lexicon\'s noun comes before a command («سعيه», «بيعها»), and «أعاد» with nothing behind it is the past before it is the speaker\'s passive; the switch gives the older reading', async () => {
+    const r = await page.evaluate(() => { const N = x => String(x).normalize('NFC'), clr = () => { for (const m of ['_fcMemo', '_memo']) RootFinder[m] && RootFinder[m].clear(); }, C = (w, p) => (x => x ? N(x.lemma + '/' + ((x.cell || {}).tense || '')) : null)(RootFinder.find(w, p || null));
+      const W = () => ({ past: ['أعاد', 'أعاده', 'وأعاده', 'أعادهم'].map(w => C(w)), noun: ['سعيه', 'نفيه', 'بيعها'].map(w => C(w)), two: C('يعطاه'), own: C('يعاد'), marked: C('أُعَادُ'), asked: C('أعاد', 'mudari') });
+      const o = { w: W(), s: [['أخرجه البخاري وأعاده في موضع', 2], ['لم أعاده', 1], ['فأعادها إلى أهلها', 0], ['يعطاه الفقير', 0], ['يعاد المريض', 0]].map(([t, i]) => (x => N(x.lemma + '/' + ((x.cell || {}).tense || x.kind)))(SentenceAnalyzer.analyze(t)[i])) };
+      const S = {}; for (const st of STORIES) for (const ch of st.chapters) for (const s of ch.sentences) for (const t of s.tokens) { const k = stripAr(String(t.s.full).normalize('NFC')).replace(/[^ء-ي]/g, ''); if (k.length > 1) S[k] = 1; }
+      const F = Object.keys(S), run = on => { RootFinder.pass378 = on; clr(); return F.map(w => C(w)); }; let a, b; try { a = run(false); o.old = W(); b = run(true); } finally { RootFinder.pass378 = true; clr(); }
+      o.n = F.length; o.ch = F.map((w, i) => [w, a[i], b[i]]).filter(x => x[1] !== x[2]); return o; });
+    const J = JSON.stringify, N = x => x.normalize('NFC'), aada = N('أَعَادَ/mazi'), visit = N('عَادَ/majhulMudari');
+    if (r.w.past[0] !== aada || r.w.past.some(x => /\/majhul/.test(x || '')) || r.w.noun.some(x => /\/(majhul|amr|mudari)/.test(x || '')) || r.w.two !== N('أَعْطَى/majhulMudari') || r.w.own !== visit || r.w.marked !== visit || r.w.asked !== visit) throw new Error('the word: ' + J(r.w)); if (J(r.s) !== J([aada, N('عَادَى/majzum'), aada, N('أَعْطَى/majhulMudari'), visit])) throw new Error('the sentence: ' + J(r.s));
+    if (r.old.past.some(x => x !== visit)) throw new Error('the older reading: ' + J(r.old)); if (r.ch.length > r.n / 500 || r.ch.some(x => !/\/majhul/.test(x[1] || '') || /\/majhul/.test(x[2] || ''))) throw new Error('the shelf: ' + J([r.n, r.ch])); console.log('      v378-FIX: ' + r.ch.length + ' of ' + r.n + ' bare forms: ' + r.ch.map(x => x.join(' ')).join(' · '));
+  });
+  // <<< v378-FIX
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
   });
