@@ -23796,13 +23796,16 @@ has a «%» in it: do not wait for one that has none.
 - **The offline cache stays whole.** `node tools/sw_test.js [DIR [OLDDIR]]` (2 s, no browser) runs the real `sw.js` and `BODY341.prune()` against caches in memory; v487 fails (the test lists what), this state passes all ten cases.
   `prune()` keeps what the NEWEST stored `reader.html` names too (older failed builds must go) — «no worker is installing» is not enough, the old page also clears after the new worker took over — and reads the list of files BEFORE those pages.
   The background refresh stores a new page only when all its files are there — unless the STORED page itself lacks some (a first visit cut off) —, never one that names no file, and does nothing when the page is
-  the same. The same stamp with other content fetches the files first. The new worker looks through its list again, for v487's page still clears.
-- **What no later file can change**: v487's own worker stores v488's page ahead of its files. Closed in the middle of that update and opened without a network, the hosted page says that the update is not
-  complete (`#lost380`, EN and TR, in pubsplit's loader) and starts again when the network is back.
+  the same. The same stamp with other content fetches the files first. v487's page still clears blindly, once, when its last story is in: over a build up to v487 the new worker
+  looks through its list four times in 24 s before it takes over (take the wait out when nobody has v487 any more). A clearing later than that is a KNOWN GAP: offline the next start lacks files, online it repairs itself.
+- **What no later file can change**: v487's own worker stores v488's page ahead of its files. Closed in the middle of that update and opened without a network, the hosted page says that the app is not
+  fully downloaded (`#lost380`, EN and TR, in pubsplit's loader) and starts again when the network is back.
 - **The launch test**: `--only mid [--prev BUNDLE] [--shot PNG]` disturbs an update in a browser. The first start without a network after an update is a step of its own: it has hung on a loaded machine, v487's own
   bundle too. Seen in Chromium's log: the new worker waits although no request is open, the next start comes, the old worker is ended 85 ms later and the page gets no answer. The waiting happens without a test
   tool as well (the real v487: 1 of 7 updates, over 20 s); the start without an answer has been seen only WITH one attached to the workers: 3 of 4 starts while a worker waited, once on the real v487; without a tool
   0 of 7, of which ONE was the real v487 (and the only one offline), six the small bundle with the network on. A small number: it points to the tool, it does not prove it. Never make the test wait until no worker is waiting: that would hide it.
+- **A core name on the late list stops a story on the website only.** v377-ART's header scene read `Fx376`, still listed as late in `tools/code_split.json`: no story opened until the engines had run, and smoke is blind to
+  it. After new code in the door, the header or a story: run `web_launch_test.js --only split`, or `node tools/split_measure.js` again.
 
 ## v376-STO — twenty-four short received stories: al-Adhkiyāʾ, Akhbār al-Ḥamqā, the books of proverbs (2026-12-23)
 

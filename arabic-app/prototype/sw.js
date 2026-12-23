@@ -78,9 +78,14 @@ self.addEventListener('install', event => {
         .then(r => r ? r.text() : '')
         .then(html => caches.open(DATA).then(async d => {
           await Promise.all(named(html).map(n => store(d, n)));
-          // (v380-WEB) a page of an older build that is still open clears the names it does not know (its own prune, once, when its stories are in), also
-          // files just stored here. So the list is gone through again: only what has vanished is fetched, and the last round finds nothing
-          for (let i = 0; i < 3; i++) { const gone = await lacks(d, html); if (!gone.length) break; await Promise.all(gone.map(n => store(d, n))); }
+          // (v380-WEB) a page of v487 or before that is still open clears every name it does not know: its own prune, once, when its last story is in.
+          // So the list is gone through again, and what has vanished is fetched; while such a page is open the looks lie 8 s apart, 24 s at most, and end
+          // as soon as the clearing has been seen. (From v488 on a page keeps the new build's files: one look.) Never in activate: a start would wait there.
+          const blind = keys.some(k => /^qissa-v\d+$/.test(k) && k !== CACHE && +k.slice(7) < 488), pause = ms => new Promise(r => setTimeout(r, ms));
+          for (let i = 0, seen = false; i < 4; i++) { const gone = await lacks(d, html);
+            if (gone.length) { seen = true; await Promise.all(gone.map(n => store(d, n))); await pause(1000); continue; }
+            if (seen || !blind || i === 3 || !(await self.clients.matchAll({ type: 'window', includeUncontrolled: true })).length) break;
+            await pause(8000); }
         }));
     }).then(() => self.skipWaiting())
   );

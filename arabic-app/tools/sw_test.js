@@ -3,7 +3,8 @@
  * Node against caches and a server held in memory; no browser, about a second. DIR = another prototype folder (an older build, to see it fail).
  * OLDDIR = the build the learner still has: its own worker and its own prune() are the old side (e.g. the last release's prototype folder).
  *   1  an open page of the old build clears its cache while the new worker is installing, or after it took over: no file of the new build is lost
- *   2  the same with an old page that does not know the guard (v487 and before): the new worker's second look brings back what was cleared
+ *   2  the same with an old page that does not know the guard (v487 and before): the new worker's later looks bring back
+ *      what was cleared. What comes after it took over is a known gap, printed by name; the next start with a network closes it
  *   3  the app is closed in the middle of an update: what opens without a network is a page all of whose files are there
  *   4  the same stamp put up again with other content: the page still arrives, after its files
  *   5  the same page again, its files not all there yet (a second visit on a slow line): the worker fetches nothing on its own
@@ -15,13 +16,14 @@ const fs = require('fs'), vm = require('vm'), path = require('path');
 const DIR = process.argv[2] || path.join(__dirname, '../prototype'), OLD = process.argv[3], B = 'https://x/', T = (f, d) => fs.readFileSync(path.join(d || DIR, f), 'utf8');
 const tick = (ms = 0) => new Promise(r => setTimeout(r, ms)), abs = u => new URL(typeof u === 'string' ? u : u.url, B).href;
 class Res { constructor(t, o = {}) { this.t = t; this.ok = o.ok !== false; this.status = this.ok ? 200 : 404; this.h = o.type || 'text/javascript'; this.headers = { get: () => this.h }; } clone() { return new Res(this.t, { ok: this.ok, type: this.h }); } async text() { return this.t; } async arrayBuffer() { return new TextEncoder().encode(this.t).buffer; } }
-class World { constructor() { this.stores = new Map(); this.net = new Map(); this.online = true; this.slow = null;
+class World { constructor() { this.stores = new Map(); this.net = new Map(); this.online = true; this.slow = null; this.open = true;   // a page of the old build is open
+   
     this.caches = { keys: async () => [...this.stores.keys()], delete: async k => this.stores.delete(k), open: async k => { if (!this.stores.has(k)) this.stores.set(k, new Map()); const m = this.stores.get(k);
       const c = { match: async u => { const r = m.get(abs(u)); return r && r.clone(); }, put: async (u, r) => { m.set(abs(u), r); }, keys: async () => [...m.keys()].map(url => ({ url })), delete: async u => m.delete(abs(u)),
         add: async u => { const r = await this.fetch(u); if (!r.ok) throw new TypeError('add ' + abs(u)); m.set(abs(u), r); }, addAll: async us => { const rs = await Promise.all(us.map(u => this.fetch(u))); if (rs.some(r => !r.ok)) throw new TypeError('addAll'); us.forEach((u, i) => m.set(abs(u), rs[i])); } }; return c; } }; }
   async fetch(u) { const k = abs(u); await tick(); if (this.slow) await this.slow(k); if (!this.online) throw new TypeError('offline'); const t = this.net.get(k); return t === undefined ? new Res('', { ok: false }) : new Res(t, { type: /\.html$/.test(k) ? 'text/html' : 'text/javascript' }); }
-  worker(src) { const on = {}, self = { location: { origin: 'https://x', href: B + 'sw.js' }, addEventListener: (n, f) => { on[n] = f; }, skipWaiting: async () => {}, clients: { claim: async () => {} } };
-    vm.runInNewContext(src, { self, caches: this.caches, fetch: (u, o) => this.fetch(u, o), URL, Set, Promise, console, Uint8Array, String, Response: Res, setTimeout });
+  worker(src) { const on = {}, self = { location: { origin: 'https://x', href: B + 'sw.js' }, addEventListener: (n, f) => { on[n] = f; }, skipWaiting: async () => {}, clients: { claim: async () => {}, matchAll: async () => this.open ? [{}] : [] } };
+    vm.runInNewContext(src, { self, caches: this.caches, fetch: (u, o) => this.fetch(u, o), URL, Set, Promise, console, Uint8Array, String, Response: Res, setTimeout: (f, ms) => setTimeout(f, ms / 100) });   // the worker's waits run a hundred times faster
     const life = n => { let p; on[n]({ waitUntil: x => { p = x; } }); return p; };
     return { install: () => life('install'), activate: () => life('activate'), get: async u => { let p; on.fetch({ request: { method: 'GET', url: abs(u), mode: 'navigate' }, respondWith: x => { p = x; }, waitUntil: () => {} }); return p; } }; } }
 const H = c => c.repeat(10), page = (c, x) => `<script src="app-${H(c)}.js"></script><script>var L=["data/d1-${H(c)}.js"],S={code:["app-2${H(c).slice(1)}.js"],grammar:"data/g1-${H(c)}.${x}",bodies:[["data/${x === 'bin' ? 'p' : 'b'}1-${H(c)}.${x}",["a"]]]}</script>`;
@@ -40,6 +42,10 @@ const begin = async (sw0, x) => { const sw = OLD ? T('sw.js', OLD) : sw0, w = ne
     if (when === 'half') w.slow = async k => { if (/bbbb/.test(k) && held && seen++ === last) { while (held) await tick(2); } };
     const inst = v2.install(); await tick(60); if (when === 'half') { await prune(w, rd, 'a', 'js'); held = false; } await inst; await v2.activate(); if (when !== 'half') await prune(w, rd, 'a', 'js');
     const r = await offline(w, v2); say(n + ': the new build is whole without a network', r.html === html && !r.miss.length, 'missing ' + r.miss.join(' ')); }
+  for (const late of [false, true]) { // v487's page has its last story only when every file of the new build is stored: 12 s after that, or after the new worker took over
+    const { w } = await begin(sw, 'js'), html = publish(w, 'b', 2, 'bin', sw), v2 = w.worker(w.net.get(B + 'sw.js')); const inst = v2.install(); await tick(70); if (!late) { await tick(50); await prune(w, OLDPRUNE, 'a', 'js'); } await inst; await v2.activate(); if (late) await prune(w, OLDPRUNE, 'a', 'js');
+    const r = await offline(w, v2); if (!late) say('2b … and clears it some seconds after the last file came: the new build is whole without a network', r.html === html && !r.miss.length, 'missing ' + r.miss.join(' '));
+    else { for (const f of files(html)) await v2.get(f); await tick(5); const n = await offline(w, v2); if (r.miss.length) console.log('KNOWN GAP  v487\'s page clears only after the new worker has taken over (more than 24 s after the last file): without a network the next start lacks ' + r.miss.join(' ')); say('2c … after that the next start WITH a network brings everything back', n.html === html && !n.miss.length, 'missing ' + n.miss.join(' ')); } }
   { const { w, v1, html } = await begin(sw, 'js'), next = publish(w, 'b', 2, 'bin', sw); w.slow = async k => { if (/bbbb/.test(k)) await tick(1e6); }; const v2 = w.worker(w.net.get(B + 'sw.js')); v2.install().catch(() => {}); await v1.get('reader.html'); await tick(60); w.slow = null;
     const r = await offline(w, v1); say('3 the app closed in the middle of an update: the next start without a network opens a whole page (' + (r.html === html ? 'the old build' : r.html === next ? 'the new build' : 'none') + ')', !r.miss.length, 'missing ' + r.miss.join(' ')); }
   { const { w, v1 } = await begin(sw, 'js'), html = publish(w, 'c', 1, 'js', sw); await v1.get('reader.html'); await tick(80); const r = await offline(w, v1); say('4 the same stamp with other content: the new page has arrived, with its files', r.html === html && !r.miss.length, 'missing ' + (r.miss.join(' ') || 'the page itself')); }

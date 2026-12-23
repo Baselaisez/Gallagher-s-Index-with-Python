@@ -137,7 +137,7 @@ and fetches the new one behind it).
 
 **If the app is closed in the middle of an update (v488).** From v488 on, the old build stays whole until the new one is complete, so the
 next start works without internet. One step is an exception, the update FROM v487 or older: a reader who closes the app while it is still
-loading and then opens it without internet sees one line («the update is not complete yet») instead of the app. Once there is internet
+loading and then opens it without internet sees one line («the app is not fully downloaded yet») instead of the app. Once there is internet
 again it opens by itself. Nothing is lost: progress is kept apart from the app's files.
 
 **The upload picks one of two forms (v375).** It first puts two small probe files on the host and asks for them back the way a browser
