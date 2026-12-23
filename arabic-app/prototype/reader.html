@@ -3655,8 +3655,8 @@ body:not(.lib-mode) header.app::before { opacity: .22; }
 /* ==== v376-GAM BEGIN · the answer dock, the end of a round, the labs' first screen (DESIGN.md «The answer dock»; CLAUDE.md «v376-GAM»). Tokens only. */
 :root { --bar376: 0px; } @media (max-width: 860px) { :root { --bar376: calc(58px + env(safe-area-inset-bottom, 0px)); } }
 /* a round keeps ONE sheet height: an answer opens its explanation without moving the question or the options under the thumb */
-.sheet-inner:has(> .q-head), .sheet-inner:has(> .end376), .sheet-inner:has(> .match-grid) { display: flex; flex-direction: column; box-sizing: border-box; padding-bottom: var(--s4); }
-@media (max-width: 860px) { .sheet-inner:has(> .q-head), .sheet-inner:has(> .end376), .sheet-inner:has(> .match-grid) { min-height: calc(min(88dvh, 100dvh - var(--s7) - env(safe-area-inset-top, 0px)) - var(--s5)); padding-bottom: calc(var(--bar376) + var(--s2)); } }
+.sheet-inner:has(> .q-head), .sheet-inner:has(> .end376), .sheet-inner:has(> .match-grid), .sheet-inner:has(> .place378) { display: flex; flex-direction: column; box-sizing: border-box; padding-bottom: var(--s4); }
+@media (max-width: 860px) { .sheet-inner:has(> .q-head), .sheet-inner:has(> .end376), .sheet-inner:has(> .match-grid), .sheet-inner:has(> .place378) { min-height: calc(min(88dvh, 100dvh - var(--s7) - env(safe-area-inset-top, 0px)) - var(--s5)); padding-bottom: calc(var(--bar376) + var(--s2)); } }
 .sheet-inner > .q-head { width: 100%; box-sizing: border-box; }
 .q-bar.seg376 { display: flex; gap: 3px; height: 8px; background: none; overflow: visible; }
 .q-bar.seg376 > i { display: none; }
@@ -3696,7 +3696,7 @@ body:not(.lib-mode) header.app::before { opacity: .22; }
 .star378 { position: relative; flex: none; width: 76px; height: 76px; display: grid; place-items: center; } .star378 svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .star378 path { fill: var(--sf2); } .star378 path.on { fill: var(--gold); }
 .star378 b { position: relative; font: 700 var(--t-xl)/1 var(--ui-font); color: var(--ink); font-variant-numeric: tabular-nums; }
-.se-hero > .star378 { width: 56px; height: 56px; margin-top: -36px; border-radius: 50%; background: var(--hero); box-shadow: 0 0 0 5px var(--hero); }
+.se-hero > .star378 { width: 44px; height: 44px; }
 .end376 .seg376 { display: flex; gap: 4px; height: 12px; margin: 0 0 var(--s2); }
 .end376 h3:focus { outline: none; }
 .end376 .e-sub { margin: 0 0 var(--s3); font-size: var(--t-sm); color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 0 var(--s4); }
@@ -3711,6 +3711,16 @@ body:not(.lib-mode) header.app::before { opacity: .22; }
 .end376 details > div { padding: 0 0 var(--s2); }
 .end-foot376 { position: sticky; bottom: var(--bar376); margin: auto calc(-1 * var(--s4)) 0; padding: var(--s3) var(--s4); background: var(--panel); border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto; gap: var(--s2); }
 .end-foot376 .btn { min-height: 48px; }
+/* where do I start; the share of a story's words already met */
+.place378 { font-family: var(--ui-font); display: flex; flex-direction: column; flex: 1; } .place378 .pl-top { display: flex; align-items: center; justify-content: space-between; padding-inline-end: 52px; font-size: var(--t-sm); color: var(--ink-soft); min-height: var(--tap); }
+.place378 .pl-top .btn { min-height: var(--tap); } .place378 h3 { font: 600 var(--t-md)/1.4 var(--ui-font); margin: var(--s3) 0; } .place378 h3:focus { outline: none; } .place378 .seg376 > s.met { background: var(--accent); }
+.place378 .opts button { min-height: 52px; } .place378 .pl-dk { min-height: 48px; margin-top: auto; } .sheet-inner > .place378:first-child { max-width: none; } .place378 .e-top378 { padding-inline-end: 52px; }
+.end376.place378 h3 { font-size: var(--t-xl); margin: 0; } .place378 h3 small { display: block; font: 500 var(--t-sm) var(--ui-font); color: var(--ink-soft); }
+.pl-story { width: 100%; display: flex; align-items: center; gap: var(--s3); padding: var(--s3); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); color: var(--ink); cursor: pointer; text-align: start; font-family: var(--ui-font); }
+.pl-story .cov { flex: none; width: 84px; height: 60px; border-radius: var(--r-md); background-size: cover; background-position: center; } .pl-story b { display: block; font: 700 1.35rem/1.6 var(--ar-font); } .pl-story small { color: var(--ink-soft); font-size: var(--t-sm); }
+.onb-find378 { width: 100%; min-height: 48px; }
+#story.rows368 .cd368 .meta-row:has(.kn378) .len368 { display: none; }   /* a narrow card says one thing: how familiar it is; its length stays in the list and in its name */
+.se-hero .ce-cover.cv369 { width: 132px; height: 132px; background-size: cover; background-position: center; }
 /* the labs: the first line of the note, an example already worked by the lab's own engine, and one tap to the learner's own */
 .fold376 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-bottom: 0; }
 .more376 { border: 0; background: none; padding: 0; min-height: var(--tap); font: 600 var(--t-sm) var(--ui-font); color: var(--accent); cursor: pointer; text-align: start; }
@@ -5841,7 +5851,7 @@ const LIB_SORTS = {
     if (y === null) return -1;
     return y - x || a.id.localeCompare(b.id);   // same-day releases keep a stable order
   },
-  foryou: (a, b) => forYouRank(a) - forYouRank(b) || LIB_SORTS.new(a, b),
+  foryou: (a, b) => forYouRank(a) - forYouRank(b) || Next378.sort(a, b) /* (v376-GAM) */ || LIB_SORTS.new(a, b),
 };
 // "For you" is distance from the reader's own level, with easier breaking the
 // tie: at-level, one easier, one harder, two easier, two harder… A story just
@@ -6074,7 +6084,7 @@ const Late374 = {
       ${tok.irab ? `<div class="irab-ar" lang="ar">${tok.irab.ar}</div><p class="irab-en">${tok.irab[g1] || tok.irab.en}</p><div class="vm-row">${Review344.markHtml(CUR, tok)}</div>` : ""}
       <p class="sarf-note" id="qwait374" role="status"></p>`;
     this.want = { word: true, el }; this.paint(); showSheet(); BODY341.pump(); },
-  lexIn(n){ const re = this.lexN; for (const st of STORIES) if (n[st.id]) st.lexNew = n[st.id]; if (!re) return; this.lexN = false;   // the cards' «new words» against a deck: counted now
+  lexIn(n){ const re = this.lexN; for (const st of STORIES) if (n[st.id]) st.lexNew = n[st.id]; Next378.shares() /* (v376-GAM) kept for the next visit */; if (!re) return; this.lexN = false;   // the cards' «new words» against a deck: counted now
     const have = new Set(state.deck.filter(d => d.type === "word").map(d => d.lex)); storyEl.querySelectorAll(".lib-card:not(.skel):not(.ph368)").forEach(c => { const b = c.querySelector(".newwords"), st = b && STORIES.find(x => x.id === c.dataset.storyId); if (!st) return; const k = storyNewWords(st, have); if (k) b.textContent = ui().newWordsChip.replace("{n}", k); else b.remove(); }); },
   // everything is in: what came before the worker took over (a first visit straight to the reader: the code, the core slice, the first story) goes to the
   // offline cache too, so one complete visit is enough to open without a network
@@ -6117,7 +6127,7 @@ function openStoryEnd(st, again){   /* (v376-GAM) again: drawn after a word was 
   sheetInner.innerHTML = `
   <section class="story-end" aria-labelledby="seTitle">
     <div class="se-hero">
-      <span class="ce-cover cov" data-lvlc="${Math.min(4, Math.max(1, st.level))}" style="background-image:url('${coverArt(st)}')" aria-hidden="true"></span>
+      ${Joy376.cov(st, "ce-cover cov") /* (v376-GAM) the scene its card wears */}
       <p class="se-eyebrow">${ui().seEyebrow}</p>
       <h2 class="se-title" id="seTitle" lang="ar" dir="rtl">${st.title.ar}</h2>
       <p class="se-lead">${T(st.title)} — ${ui().seLead}</p>
@@ -6175,7 +6185,7 @@ function openChapterEnd(st, ch){
   sheetInner.innerHTML = `
   <section class="story-end ch-done" id="chapterEnd" data-ch="${chN(ch)}" aria-labelledby="ceTitle">
     <div class="se-hero ce-hero">
-      <span class="ce-cover cov" data-lvlc="${Math.min(4, Math.max(1, st.level))}" style="background-image:url('${coverArt(st)}')" aria-hidden="true"></span>
+      ${Joy376.cov(st, "ce-cover cov") /* (v376-GAM) */}
       <p class="se-eyebrow">${U.ceDone340.replace("{n}", chN(ch))}</p>
       <h2 class="se-title" id="ceTitle" lang="ar" dir="rtl">${tAr}</h2>
       <p class="se-lead">${U.ceLead340.replace("{t}", escapeAttr(tLoc))}</p>
@@ -6591,7 +6601,9 @@ function openLevelPicker(){
       ${lvls.map(([lv, en]) => `<button class="btn ${state.myLevel === lv ? "saved" : ""}" data-pick-level="${lv}">
         ${ui().level} ${lv} · ${levelLabel(en)}</button>`).join("")}
     </div>
+    <button class="btn onb-find378" id="lvFind378">${ui().pl378Go}</button>
     <button class="btn unsure" data-pick-level="${lo}">${ui().welcomeUnsure.replace("{a}", lo)}</button>`;
+  document.getElementById("lvFind378").addEventListener("click", () => Place378.open(""));   /* (v376-GAM) */
   sheetInner.querySelectorAll("[data-pick-level]").forEach(b =>
     b.addEventListener("click", () => setMyLevel(parseInt(b.dataset.pickLevel, 10))));
   showSheet();
@@ -7932,7 +7944,7 @@ class Onboarding {
       <h3>${U.onbTitleLevel}</h3><p class="onb-sub">${U.welcomeBody.replace("{a}", lo).replace("{b}", hi)}</p>
       <div class="onb-feats"><span><i>${IconSet.svg("sparkle", true)}</i>${U.onbF1}</span><span><i>${IconSet.svg("deck", true)}</i>${U.onbF2}</span><span><i>${IconSet.svg("fire", true)}</i>${U.onbF3}</span></div>
       <div class="level-pick">${lvls.map(([lv, en]) => `<button class="btn ${this.level === lv ? "saved" : ""}" data-pick-level="${lv}">${U.level} ${lv} · ${levelLabel(en)}</button>`).join("")}</div>
-      <div class="onb-cta"><button class="btn unsure onb-skip" data-pick-level="${lo}">${U.welcomeUnsure.replace("{a}", lo)}</button></div>`;
+      <div class="onb-cta"><button class="btn onb-find378" id="onbFind378">${U.pl378Go}</button><button class="btn unsure onb-skip" data-pick-level="${lo}">${U.welcomeUnsure.replace("{a}", lo)}</button></div>`;   /* (v376-GAM) the placement */
     else if (this.step === 1) body = `
       <h3>${U.onbTitleGoal}</h3><p class="onb-sub">${U.onbSubGoal}</p>
       <div class="onb-goals">${GOAL_PRESETS.map(([k, r, n], i) => `<button class="onb-goal${this.goal === i ? " on" : ""}" data-goal="${i}"><b>${r}</b><span>${U.goalPreset.replace("{r}", r).replace("{n}", n)}</span><span class="og-n">${U[k]}</span></button>`).join("")}</div>
@@ -7951,6 +7963,7 @@ class Onboarding {
     sheetInner.querySelectorAll("[data-goal]").forEach(b =>
       b.addEventListener("click", () => { this.goal = parseInt(b.dataset.goal, 10); this.draw(); }));
     bindThemePicks(sheetInner, () => this.draw());
+    const f378 = document.getElementById("onbFind378"); if (f378) f378.addEventListener("click", () => Late374.need(() => Place378.open("onb")));   /* (v376-GAM) */
     const next = document.getElementById("onbNext");
     if (next) next.addEventListener("click", () => { if (this.step < 2) { this.step++; this.draw(); } else this.finish(); });
   }
@@ -53871,7 +53884,7 @@ function lessonStory(){
   const go = continueStory(); if (go) return { st: go, cont: true };
   const lv = state.myLevel || 1;
   const open = storiesSorted().filter(st => { if (storyLocked(st)) return false; const { total, read } = storyStats(st); return total && read < total; });
-  const st = open.find(s => s.level === lv) || open.find(s => s.level <= lv) || open[0];
+  const st = Next378.best(open.filter(s => s.level === lv)) /* (v376-GAM) the most familiar words first */ || open.find(s => s.level <= lv) || open[0];
   return st ? { st, cont: false } : null;
 }
 // the text just read: the last chapter of the story in hand that is read through and not yet checked
@@ -53888,7 +53901,7 @@ function lessonSteps(){
   if (LESSON && LESSON.step === "strong" && !t.strong && Xp.answersToday() - (LESSON.a0 || 0) >= 4) { t.strong = 1; lessonSave(t); }
   const rd = lessonStory();
   const read = { id: "read", label: U.lsRead, done: (t.chDone || 0) >= 1,
-    sub: rd ? (rd.cont ? U.lsReadCont340 : U.lsReadSuggest).replace("{t}", arT(rd.st)) : U.lsReadNone,   /* (v340) the continue hero names the story; the step says «continue» */
+    sub: rd ? (rd.cont ? U.lsReadCont340 : U.lsReadSuggest).replace("{t}", "<bdi>" + arT(rd.st) + "</bdi>") + (rd.cont || Next378.share(rd.st) === null ? "" : " · <bdi>" + U.kn378.replace("{p}", Next378.share(rd.st)) + "</bdi>") /* (v376-GAM) */ : U.lsReadNone,   /* (v340) the continue hero names the story; the step says «continue» */
     run: rd ? () => { LESSON = { step: "read" }; openStory(rd.st, rd.cont); } : null };
   const due = dueCards().length;
   const recall = !state.deck.length
@@ -58985,7 +58998,7 @@ const Door368 = {
     const mark = done ? `<span class="ok368" role="img" aria-label="${E(U.finishedLbl)}">${IconSet.svg("check", true)}</span>`
       : part ? `<span class="rg368${st.id === state.lastRead ? " cur" : ""}" role="img" aria-label="${E(U.p366Story.replace("{r}", read).replace("{n}", total))}">${Vis366.ringSvg(read, total)}</span>` : "";
     return `${Door369.cover(st, m, mark)}${head}<div class="meta-row${fw ? " fw" : ""}">${isNewStory(st) ? `<span class="chip newchip">${U.newBadge}</span>` : ""}${srcName(st) ? `<span class="chip src">${srcName(st)}</span>` : ""}${this.lvChip(st)}` +
-      `<span class="chip len368">${U.len368.replace("{n}", total)}</span><span class="chip ch368">${chapterCount148(st)} ${U.chaptersWord}</span><span class="chip ac368${st.access === "premium" ? " pr" : ""}">${accessLabel(st)}</span>${fw ? `<span class="chip freeweek">${U.freeWeek}</span>` : ""}` +
+      `<span class="chip len368">${U.len368.replace("{n}", total)}</span>${done ? "" : Next378.chip(st) /* (v376-GAM) */}<span class="chip ch368">${chapterCount148(st)} ${U.chaptersWord}</span><span class="chip ac368${st.access === "premium" ? " pr" : ""}">${accessLabel(st)}</span>${fw ? `<span class="chip freeweek">${U.freeWeek}</span>` : ""}` +
       `${done ? `<span class="chip done">✓ ${U.finishedLbl}</span>` : `<span class="chip rd368">${read}/${total} ${U.readLbl}</span>`}${nw ? `<span class="chip newwords">${U.newWordsChip.replace("{n}", nw)}</span>` : ""}</div>` +
       `<div class="progress"><div style="width:${total ? Math.round(100 * read / total) : 0}%"></div></div>`; },
   // one card: a level row's is THE story's .lib-card (data-story-id); a shelf row's is a second door to it (.bk368, data-sid368)
@@ -59318,6 +59331,26 @@ const Fx376 = {
     b.classList.toggle("on", on); b.setAttribute("aria-checked", on); b.querySelector("b").textContent = on ? ui().fx376On : ui().fx376Off;
     if (on && (k === "snd" || k === "vib") && typeof Joy376 !== "undefined" && Joy376) Joy376.feel(true, k); })); },
 };
+// «Read next» (core): how much of a story's vocabulary the learner has already met. Met = a word of a story read to its end, or a card answered at
+// least once (its FSRS state; a card last answered «again» is not met). The share is over DIFFERENT words, from the build's own list (lexNew), so no
+// story is parsed for it. The hosted copy gets those lists late: the shares are kept from one visit to the next, and nothing on the door moves for them.
+const Next378 = {
+  KEY: "qissa-known378", _s: null, _k: "",
+  done(st){ const p = state.progress[st.id]; if (!p) return false; const { total, read } = storyStats(st); return total > 0 && read >= total; },
+  shares(){ const fin = STORIES.filter(st => this.done(st)), cards = state.deck.filter(d => d.type === "word" && d.srs && d.srs.seen), k = fin.map(s => s.id).join() + "|" + cards.map(d => d.lex + (d.srs.reps ? 1 : 0)).join() + "|" + STORIES.length;
+    if (this._s && this._k === k) return this._s; const lists = STORIES.every(st => Array.isArray(st.lexNew));
+    if (!lists) { let o = null; try { o = JSON.parse(localStorage.getItem(this.KEY) || "null"); } catch (e) {} return o && o.s && fin.length + cards.length ? o.s : {}; }
+    const met = new Set(); for (const st of fin) for (const x of st.lexNew) met.add(x); for (const d of cards) if (d.srs.reps) met.add(d.lex); else met.delete(d.lex);
+    const s = {}; if (fin.length || met.size >= 20) for (const st of STORIES) if (st.lexNew.length && !this.done(st)) { let n = 0; for (const x of st.lexNew) if (met.has(x)) n++; s[st.id] = Math.floor(100 * n / st.lexNew.length); }
+    this._k = k; this._s = s; try { if (Object.keys(s).length) localStorage.setItem(this.KEY, JSON.stringify({ s })); else localStorage.removeItem(this.KEY); } catch (e) {} return s; },
+  share(st){ const v = this.shares()[st.id]; return typeof v === "number" ? v : null; },
+  chip(st){ const v = this.share(st); return v === null ? "" : `<span class="chip kn378">${ui().kn378.replace("{p}", v)}</span>`; },
+  // of stories the learner may open and has not finished: the most familiar first, the shelf's own order kept where nothing is known
+  best(xs){ let b = xs[0], v = -1; for (const st of xs) { const s = this.share(st); if (s !== null && s > v) { b = st; v = s; } } return b || null; },
+  sort(a, b){ const s = this.shares(), x = s[a.id], y = s[b.id]; return (y === undefined ? -1 : y) - (x === undefined ? -1 : x); },
+};
+Object.assign(L.en, { kn378: "{p}% familiar", pl378Go: "Find it with a few questions" });
+Object.assign(L.tr, { kn378: "%{p} tanıdık", pl378Go: "Birkaç soruyla bul" });
 const Joy376 = {
   // what is recited is answered quietly: the verse marks, the blessing on the Prophet, his words introduced, or the chain that carries them
   SACRED: /[۝﴾﴿ﷺ]|رسول الله|صلى الله عليه|قال الله|قال تعالى|قوله تعالى|النبي/,
@@ -59363,6 +59396,8 @@ const Joy376 = {
   // the eight-pointed star of the end: one point lit for every right answer of a round of eight (its share, for another length)
   star(k, n, num){ const on = n ? Math.max(k ? 1 : 0, Math.floor(8 * k / n + 1e-6)) : 0;
     return `<span class="star378${on === 8 ? " all" : ""}" aria-hidden="true"><svg viewBox="-50 -50 100 100">${Array.from({ length: 8 }, (_, i) => `<g transform="rotate(${i * 45})"><path style="--i:${i}" class="${i < on ? "on" : ""}" d="M0-48L10-25 0-17-10-25Z"/></g>`).join("")}</svg>${num !== undefined ? `<b>${num}</b>` : ""}</span>`; },
+  // the story's own picture, the one its card wears on the door (v369); the drawn pattern only where it has none
+  cov(st, cls){ const c = Door369.cls(Door369.pick(st, "")); return `<span class="${cls}${c}" data-lvlc="${Math.min(4, Math.max(1, st.level || 1))}"${c ? "" : ` style="background-image:url('${coverArt(st)}')"`} aria-hidden="true"></span>`; },
   // a picture's fixed place (v377-ART's Scene377): nothing at all where there is no picture to show
   pic(name, o){ let h = ""; try { h = typeof Scene377 !== "undefined" && Scene377.img ? Scene377.img(name, Object.assign({ w: 120, h: 120, alt: "" }, o)) : ""; } catch (e) {} return h ? `<span class="pic378">${h}</span>` : ""; },
   // numbers that arrive: under half a second, only where motion is on
@@ -59427,6 +59462,58 @@ const Pick376 = {
     for (const it of last) { if (out.length >= n) break; if (it.sen && seen.has(it.sen)) { rest.push(it); continue; } if (it.sen) seen.add(it.sen); out.push(it); }
     return shuffle(out.concat(shuffle(rest).slice(0, Math.max(0, n - out.length)))); },
 };
+// Where do I start? Six to ten questions from the shelf's own sentences: what a word means (the story's own glossary) and what it does (its authored
+// iʿrāb line, one office only). The next question's level is chosen by all the answers so far; it ends on a level and a first story. No score is kept,
+// nothing is marked right or wrong on the way, «I don't know» is an answer like another, and it can be left or taken again at any time.
+const Place378 = {
+  MAX: 10, MIN: 7, s: null,
+  open(from){ this.s = { from: from || "", log: [], used: new Set(), at: state.myLevel || 2, q: null }; this.ask(); },
+  // what the answers say: the likelihood of each level (quarter steps), a guess of one in four allowed for, a mild pull to the middle
+  est(log){ let sw = 0, sx = 0, sq = 0; for (let t = .5; t <= 7; t += .25) { let w = Math.exp(-((t - 3.2) ** 2) / 16); for (const a of log) { const p = .22 + .78 / (1 + Math.exp(-2.2 * (t - a.lv + .25))); w *= a.ok ? p : 1 - p; } sw += w; sx += w * t; sq += w * t * t; }
+    const m = sx / sw; return { m, sd: Math.sqrt(Math.max(0, sq / sw - m * m)) }; },
+  level(log){ return Math.min(6, Math.max(1, Math.round(this.est(log).m - .35))); },
+  sh(g){ return String(g).replace(/\s*\([^)]*\)?/g, "").split(/[;:]/)[0].trim() || String(g); },   // the meaning alone: a gloss's own note on the form would give the answer away
+  gl(st, lex){ return (st.glossary || {})[lex] || GLOSSARY[lex]; },
+  // one question at a level: the kinds take turns; a sentence of a verse, a ḥadīth, a gap in its vowels or more than fourteen words is not asked
+  make(lv, kind){ const s = this.s, near = [0, -1, 1, -2, 2, -3, 3, -4, 4, -5, 5].map(d => lv + d).filter(x => x > 0 && x < 7);
+    for (const l of near) for (const st of shuffle(STORIES.filter(x => x.level === l && BODY341.ready(x.id) && !/quran|hadith|deeds-are|tafsir/i.test(x.id))).slice(0, 6)) {
+      const sens = shuffle((st.chapters || []).flatMap(ch => ch.sentences)).filter(sen => sen.tokens.length >= 3 && sen.tokens.length <= 14 && !s.used.has(sen) && !Pick376.hard(sen) && !Joy376.sacred(sen.tokens.map(t => t.s.full).join(" ")));
+      for (const sen of sens.slice(0, 40)) { const q = kind === "role" ? this.role(st, sen) : this.word(st, sen, l); if (q) { s.used.add(sen); return Object.assign(q, { st, sen, lv: l }); } } }
+    return null; },
+  role(st, sen){ const out = []; ROLE_POOL.scan({ st, ch: { sentences: [sen] } }, out); if (!out.length) return null; const it = out[Math.floor(Math.random() * out.length)], tr = state.uiLang === "tr", nm = r => `<span lang="ar" dir="rtl">${r.ar}</span> ${tr ? r.tr : r.en}`, right = ROLE_BY_KEY[it.key];
+    const others = shuffle(ROLE_KEYS.filter(r => r.k !== it.key && !(r.k === "naib" && it.key === "fail") && !(r.k === "fail" && it.key === "naib"))).slice(0, 3); return { kind: "role", ti: it.ti, ask: ui().pl378Role, right: nm(right), opts: shuffle([right, ...others]).map(r => ({ html: nm(r), ok: r === right })) }; },
+  word(st, sen, lv){ const ok = shuffle(sen.tokens.map((t, ti) => ({ t, ti, e: this.gl(st, t.lex) }))).filter(x => x.e && x.e.level >= 1 && /noun|verb|adj/i.test(x.e.pos || "") && T(x.e.gloss)).sort((a, b) => Math.abs(a.e.level - lv) - Math.abs(b.e.level - lv)); if (!ok.length) return null; const { ti, e } = ok[0];
+    const w = s => new Set(String(s).toLowerCase().split(/[^\p{L}]+/u).filter(x => x.length > 2)), mine = w(T(e.gloss)), gls = [], pos = String(e.pos).split(/[ _-]/)[0];
+    for (const g of shuffle(Object.values(st.glossary || GLOSSARY))) { if (gls.length >= 3) break; if (g === e || !g.level || String(g.pos || "").split(/[ _-]/)[0] !== pos || (g.root && g.root === e.root)) continue; const x = T(g.gloss), xs = w(x); if (!x || !this.sh(x) || [...xs].some(y => mine.has(y)) || gls.some(z => [...w(T(z.gloss))].some(y => xs.has(y)))) continue; gls.push(g); }
+    if (gls.length < 3) return null; const tx = g => escapeAttr(this.sh(T(g.gloss))); return { kind: "word", ti, ask: ui().pl378Word, right: tx(e), opts: shuffle([e, ...gls]).map(g => ({ html: tx(g), ok: g === e })) }; },
+  ask(){ const s = this.s, n = s.log.length, e = this.est(s.log); if (n) s.at = Math.min(6, Math.max(1, Math.round(e.m)));
+    if (n >= this.MAX || (n >= this.MIN && e.sd < .6)) return this.end();
+    const ids = STORIES.filter(x => x.level === s.at).map(x => x.id); if (!ids.some(id => BODY341.ready(id)) && ids.length) { const id = ids[Math.floor(Math.random() * ids.length)]; if (bodyGate341(() => { if (this.s === s) this.ask(); }, id)) return; }
+    const kind = n % 2 ? "role" : "word", q = this.make(s.at, kind) || this.make(s.at, kind === "word" ? "role" : "word"); if (!q) return this.end(); s.q = q; const U = ui();
+    sheetInner.classList.remove("fx376"); sheetInner.innerHTML = `<section class="place378" aria-labelledby="pl378Q"><div class="pl-top"><span>${U.pl378N.replace("{n}", n + 1)}</span><button class="btn" id="pl378Skip">${U.pl378Skip}</button></div>
+      <div class="q-bar seg376" aria-hidden="true">${Array.from({ length: this.MAX }, (_, i) => `<s class="${i < n ? "met" : i === n ? "now" : ""}"></s>`).join("")}</div>
+      <div class="game-q" lang="ar" dir="rtl">${senWithSlot(q.sen, q.ti, t => `<mark class="ghost-slot">${t.s.full}</mark>`)}</div><h3 id="pl378Q" tabindex="-1">${q.ask}</h3>
+      <div class="opts lat376">${q.opts.map((o, i) => `<button data-pl="${i}">${o.html}</button>`).join("")}</div><button class="btn pl-dk" data-pl="-1">${U.pl378Dk}</button></section>`;
+    sheet.scrollTop = 0; try { document.getElementById("pl378Q").focus({ preventScroll: true }); } catch (x) {}
+    sheetInner.querySelectorAll("[data-pl]").forEach(b => b.addEventListener("click", () => { const i = +b.dataset.pl, o = q.opts[i]; if (s.q !== q) return; s.q = null; s.log.push({ q, lv: q.lv, ok: !!(o && o.ok), dk: i < 0 }); this.ask(); }));
+    document.getElementById("pl378Skip").addEventListener("click", () => this.leave()); },
+  leave(){ const f = this.s && this.s.from; this.s = null; if (f === "onb") { Onboarding.step = 0; Onboarding.draw(); } else openLevelPicker(); },
+  first(lv){ const xs = STORIES.filter(st => st.level === lv && !storyLocked(st) && !Next378.done(st)); return Next378.best(xs) || STORIES.find(st => st.level === lv && !storyLocked(st)) || null; },
+  end(){ const s = this.s, U = ui(), log = s.log, lv = log.length ? this.level(log) : state.myLevel || 1, ok = log.filter(a => a.ok).length, miss = log.filter(a => !a.ok), st = this.first(lv); s.lv = lv;
+    sheetInner.classList.toggle("fx376", Fx376.get().fx);
+    sheetInner.innerHTML = `<section class="end376 place378" aria-labelledby="pl378T"><div class="e-top378"><h3 id="pl378T" tabindex="-1">${U.pl378End.replace("{l}", lv)}<small>${levelLabel(levelNameOf(lv))}</small></h3></div>
+      <p class="e-sub"><span>${(log.length ? U.pl378Got : U.pl378None).replace("{n}", log.length).replace("{k}", ok)}</span></p>
+      ${st ? `<h4>${U.pl378First}</h4><button class="pl-story" id="pl378Story">${Joy376.cov(st, "cov")}<span><b lang="ar" dir="rtl">${st.title.ar}</b><small>${escapeAttr(T(st.title))}</small></span></button>` : ""}
+      ${miss.length ? `<h4>${U.pl378Miss}</h4><ul class="e-miss">${miss.map(a => `<li><div class="e-c"><span lang="ar" dir="rtl">${a.q.sen.tokens[a.q.ti].s.full}</span></div><div class="e-a">${a.q.right}</div></li>`).join("")}</ul>` : ""}<div class="dock-pad376"></div>
+      <div class="end-foot376"><button class="btn primary" id="pl378Ok">${s.from === "onb" ? U.pl378Take.replace("{l}", lv) : st ? U.pl378Read : U.pl378Take.replace("{l}", lv)}</button><button class="btn" id="pl378Other">${U.pl378Other}</button></div></section>`;
+    sheet.scrollTop = 0; const go = id => document.getElementById(id), take = () => { if (s.from === "onb") { Onboarding.level = lv; Onboarding.step = 1; Onboarding.draw(); return; } setMyLevel(lv); if (st) openStory(st); };
+    go("pl378Ok").addEventListener("click", take); if (go("pl378Story")) go("pl378Story").addEventListener("click", take); go("pl378Other").addEventListener("click", () => this.leave());
+    try { go("pl378T").focus({ preventScroll: true }); } catch (e) {} },
+};
+Object.assign(L.en, { pl378N: "Question {n}, ten at most", pl378Skip: "Skip", pl378Dk: "I don't know", pl378Word: "What does the marked word mean?", pl378Role: "What is the marked word in this sentence?", pl378End: "Start at Level {l}", pl378Got: "You knew {k} of {n}. This level gives you texts you can follow, with something new in each.", pl378None: "No question could be asked just now, so your level stays as it was.",
+  pl378First: "Your first story", pl378Miss: "The ones to learn", pl378Read: "Start reading", pl378Take: "Take Level {l}", pl378Other: "Choose myself" });
+Object.assign(L.tr, { pl378N: "Soru {n}, en çok on", pl378Skip: "Geç", pl378Dk: "Bilmiyorum", pl378Word: "İşaretli kelime ne demek?", pl378Role: "İşaretli kelime bu cümlede nedir?", pl378End: "{l}. seviyeden başla", pl378Got: "{n} sorunun {k} tanesini bildin. Bu seviyede okuduğunu takip edersin, her metinde de yeni bir şey bulursun.", pl378None: "Şu an soru sorulamadı; seviyen olduğu gibi kalıyor.",
+  pl378First: "İlk hikâyen", pl378Miss: "Öğrenilecekler", pl378Read: "Okumaya başla", pl378Take: "{l}. seviyeyi al", pl378Other: "Kendim seçeyim" });
 // The day's three goals. The first comes from the learner's OWN answers: the games whose options are a closed set of rules keep the last
 // eight answers for each rule (this device only), and the rule that slips most is the day's rule. Then an unbroken run (accuracy: no clock),
 // and a chapter read. A goal left undone is simply gone tomorrow; nothing is lost, nothing is counted against anyone.
