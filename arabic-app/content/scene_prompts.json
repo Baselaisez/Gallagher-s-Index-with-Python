@@ -3,189 +3,406 @@
  "size": "16:9 from the tool, cut to 780 x 390, at most 45 KB",
  "style": "Wide landscape-format realistic painted illustration, like a fine oil-and-gouache plate in a classic illustrated book. {draw} Deep atmosphere: something dark and soft close to us in the lower corners, the subject sharp in the middle, pale haze far behind. Natural colours that lean to deep teal shadows, ochre, terracotta and cream. Keep the whole subject inside the middle band of the picture and near its centre, so that it can be cut to a wide 2:1 strip and to a centred square. Visible brushwork, believable anatomy and materials. No people, no human figure, face, hand, shadow or silhouette anywhere, not even tiny ones far away. No text, no letters, no signature, no border, no halo, no rays from the sky, no fantasy glow, no glossy digital look. Also {leave_out}.",
  "stories": {
-  "adam-wa-iblis": {
-   "line": "4.5",
-   "tr": "İşte insanın yeryüzündeki hayatı böyle başladı.",
-   "draw": "The first morning of a wide untouched earth: a green valley, a clear stream, low hills, one fig tree in the foreground, a few small birds on the grass. Plain early daylight, the sun not visible.",
-   "leave_out": "no garden of paradise, no fruit held out, no snake",
-   "ask": "The cover shows the garden. In a realistic painting I would not paint Paradise; this is the earth of the story's last line. Right for you?"
+  "kalila-01-al-sawt": {
+   "level": 1,
+   "line": "1.4",
+   "tr": "Güçlü bir öküz, otun ve suyun yanına geldi.",
+   "draw": "THE BULL stands in green grass beside THE STREAM, head up, bellowing, breath faint in the cool air; THE GREAT TREE at the side, the dark forest edge behind.",
+   "leave_out": "no lion in sight, no rope or yoke on the bull"
   },
-  "al-asad-wa-al-arnab": {
-   "line": "3.2",
-   "tr": "Tavşan onun önünde yürüdü; nihayet ikisi, içinde berrak su bulunan derin bir kuyuya vardılar.",
-   "draw": "A strong male lion walks behind one small brown hare towards an old round stone well in a forest clearing; clear dark water stands high in the well. Morning light between the trees.",
-   "leave_out": "no lion in the water, no blood"
+  "kalila-02-al-tabl": {
+   "level": 1,
+   "line": "1.5",
+   "tr": "Rüzgâr ağaca vurdu, ağaç davula vurdu ve ses çıktı.",
+   "draw": "A large old skin drum hangs by a rope in THE GREAT TREE; the wind bends the branches and one of them beats on the drum; a red fox looks up at it from the grass below, ears pricked.",
+   "leave_out": "no drumstick, no jackal"
   },
-  "al-rahma-bil-hayawan": {
+  "kalila-03-al-thawr-al-sadiq": {
+   "level": 1,
+   "line": "1.5",
+   "tr": "Aslan her gün öküzle oturdu ve Dimne'yi unuttu.",
+   "draw": "THE LION and THE BULL lie side by side at peace in the shade of THE GREAT TREE beside THE STREAM; behind a bush at the right DIMNA watches them, only head and shoulders seen.",
+   "leave_out": "no bared teeth, no second jackal"
+  },
+  "kalila-04-al-ghurab-wa-al-hayya": {
+   "level": 1,
+   "line": "1.8",
+   "tr": "Karga gerdanlığı yılanın yanına attı.",
+   "draw": "A black crow flies low past the roots of THE GREAT TREE and lets a gold necklace fall; beside a hole between the roots a black snake lifts its head.",
+   "leave_out": "no nest with dead young, no letters on the necklace"
+  },
+  "kalila-05-al-samakat-al-thalath": {
+   "level": 1,
+   "line": "1.5",
+   "tr": "İkincisi ağı gördü ve suyun üzerinde ölü gibi yattı.",
+   "draw": "Seen a little from above into a clear side pool of THE STREAM: a wide fishing net hangs over the water; one fish slips out through the narrow channel, one floats still on its side at the surface, one turns in a circle.",
+   "leave_out": "no fisherman, not even a hand on the net"
+  },
+  "kalila-06-al-batta-wa-al-najm": {
+   "level": 1,
    "line": "1.3",
-   "tr": "Bir de ne görsün: kuyunun yanında susuzluktan toprağı yalayan bir köpek.",
-   "draw": "A thin sandy dog, head low, licks the damp earth beside the low stone rim of an old desert well; a worn rope lies over the rim. Hard white noon light, a long empty track behind.",
-   "leave_out": "no shoe, no wound on the dog"
+   "tr": "Bir ördek suda bir yıldızın ışığını gördü.",
+   "draw": "Night on a still bend of THE STREAM: a brown duck puts her beak to the small reflection of one star on the dark water; reeds, and THE GREAT TREE black against a deep blue sky.",
+   "leave_out": "no moon, no star larger than a real one, no beam of light"
+  },
+  "kalila-07-al-sulahfah": {
+   "level": 1,
+   "line": "1.5",
+   "tr": "İki ördek çubukla ve kaplumbağayla uçtu.",
+   "draw": "High over fields and THE STREAM two brown ducks fly with a straight stick between them, each holding one end in its beak; in the middle a tortoise hangs on by its mouth.",
+   "leave_out": "no falling tortoise, no village with people below"
+  },
+  "kalila-08-al-asad-wa-al-thawr": {
+   "level": 1,
+   "line": "1.7",
+   "tr": "Aslan üzgün üzgün oturdu ve dedi ki: Dostum öldü!",
+   "draw": "THE LION sits alone in the grass under THE GREAT TREE at sunset, his head low; beside him the pressed, empty place where the bull used to lie.",
+   "leave_out": "no dead bull, no blood, no wound"
+  },
+  "kalila-09-al-qurud-wa-al-nur": {
+   "level": 1,
+   "line": "1.5",
+   "tr": "Üzerine odun koydular ve üflediler.",
+   "draw": "A cold night at the forest edge near THE GREAT TREE: five grey monkeys crouch round a small heap of dry sticks, on which one firefly gives its small green light; a little bird sits on a branch above.",
+   "leave_out": "no fire, no flame, no human look in the monkeys' faces or hands"
+  },
+  "kalila-10-al-haqq": {
+   "level": 1,
+   "line": "1.6",
+   "tr": "Gece Kelîle zindana gitti ve ağladı.",
+   "draw": "Night: KALILA sits before a low stone doorway closed by an iron grating, his head bowed, moonlight on the wall and on the path; behind the bars only darkness.",
+   "leave_out": "no prisoner seen, no guard, no second jackal"
+  },
+  "sahl-al-kalb-wa-al-zill": {
+   "level": 1,
+   "line": "1.4",
+   "tr": "Köpek suya baktı ve içinde bir köpek gördü!",
+   "draw": "A well-fed brown dog with a bone in its mouth stands on a low river bank and bends over the still water; its own reflection looks back with a bone of its own.",
+   "leave_out": "no second real dog"
+  },
+  "sahl-al-sabi-wa-al-taam": {
+   "level": 1,
+   "line": "1.4",
+   "tr": "Çocuk dedi ki: Yemek sıcak!",
+   "draw": "A round copper tray on a woven mat with one clay bowl of lentil soup in the middle, thick steam rising; flat bread and a wooden spoon beside it.",
+   "leave_out": "no child, no hand reaching for the bowl"
+  },
+  "sahl-al-naim-wa-al-liss": {
+   "level": 1,
+   "line": "1.1",
+   "tr": "Bir hırsız bir eve girdi; evde bir adam vardı.",
+   "draw": "The wooden door of a poor house stands open at night; moonlight falls through it on a bare clean floor, four empty walls and one folded mat.",
+   "leave_out": "no thief, no sleeper, no shape under the mat, no shadow of anybody in the doorway"
+  },
+  "sahl-al-dhib-wa-al-qaws": {
+   "level": 1,
+   "line": "1.5",
+   "tr": "Kurt kirişi yedi; yay ona vurdu.",
+   "draw": "A lean grey wolf stands over a wooden hunting bow whose string is bitten through and springs loose; a gazelle lies as if asleep in the grass behind.",
+   "leave_out": "no hunter, no arrow in an animal, no blood"
+  },
+  "sahl-juha-wa-al-sahaba": {
+   "level": 1,
+   "line": "1.5",
+   "tr": "Cuha dedi ki: Para bulutun altında!",
+   "draw": "One small white cloud floats over an empty yellow desert and throws a round shadow on the sand; some way off from the shadow, a small hole with a leather purse in it.",
+   "leave_out": "no footprints that lead to a figure"
+  },
+  "sahl-al-qamis-al-ahmar": {
+   "level": 1,
+   "line": "1.1",
+   "tr": "Bir adam oğluyla çıktı; çocuğun üzerinde kırmızı bir gömlek vardı.",
+   "draw": "A small bright red shirt hangs on a line in a sunny courtyard and moves in the wind; white walls, a lemon tree, a clay pot.",
+   "leave_out": "no child, no other clothes that look like a body"
+  },
+  "sahl-al-ijl-wa-al-jarra": {
+   "level": 1,
+   "line": "1.2",
+   "tr": "Buzağı küpten su içti ve başı içine girdi.",
+   "draw": "A young brown calf stands in a farmyard with its head stuck deep in a big clay water jar, legs apart, spilled water on the ground.",
+   "leave_out": "no knife, no broken jar"
   },
   "ashab-al-fil": {
+   "level": 1,
    "line": "1.4",
    "tr": "Fil, Mekke'nin önünde durdu.",
    "draw": "One huge grey elephant has stopped at the mouth of a dry rocky valley and will not go on, ears wide, one foot half lifted, a plain red cloth on its back. The valley before it is empty and quiet.",
    "leave_out": "no Kaaba, no town, no army, no rider, nothing falling from the sky",
-   "ask": "The cover shows the Kaaba. In a realistic painting I leave it out, so that it cannot be drawn wrong. Right for you?"
-  },
-  "ayyub-wa-al-sabr": {
-   "line": "3.3",
-   "tr": "Yerden soğuk bir su çıktı; onunla bedenini yıkadı ve ondan içti.",
-   "draw": "Cold clear water has just broken out of dry stony ground and runs away in a small stream between pebbles; the first wet earth is dark, a few green shoots at its edge. Soft morning light, bare hills behind.",
-   "leave_out": "no footprint, no glow in the water"
-  },
-  "dawud-wa-jalut": {
-   "line": "3.10",
-   "tr": "Tâlût ona izin verdi; Dâvûd sapanını ve nehirden beş taş aldı ve çıktı.",
-   "draw": "Shallow river edge: five smooth round stones lie wet on the sand beside a plain woven wool sling; a few sheep drink on the far bank. Clear morning.",
-   "leave_out": "no soldiers, no sword, no blood"
-  },
-  "dhu-al-qarnayn-wa-al-sadd": {
-   "line": "3.4",
-   "tr": "Set güçlü ve yüksek oldu: Ye'cûc ve Me'cûc ne üzerine çıkabildiler ne de onu delebildiler.",
-   "draw": "A high dark barrier of iron and copper blocks closes the narrow pass between two bare mountains, streaks of copper down its face, a dry valley in front, two eagles small in the sky.",
-   "leave_out": "no workers, no fire, no creature behind it"
-  },
-  "habil-wa-qabil": {
-   "line": "3.4",
-   "tr": "Bunun üzerine Allah, ölü bir kargayı gömmek için yeri eşeleyen bir karga gönderdi; Kâbil'e kardeşini nasıl gömeceğini öğretmek için.",
-   "draw": "A single living black crow scratches the dry earth of a stubble field with its foot, loose soil beside it; far behind, a few sheep and a strip of poor wheat. Grey quiet daylight.",
-   "leave_out": "no dead bird, no grave, no body, no blood"
+   "agreed": "by the coordinator, 23 Dec 2026; the owner is told and may change it"
   },
   "hud-wa-aad": {
+   "level": 1,
    "line": "4.6",
    "tr": "Âd'ın evleri kumların içinde kaldı.",
    "draw": "Tall stone houses half buried by sand at the foot of dark mountains, doorways filled to the lintel, fine wind lines on the dunes. Pale empty sky after the storm.",
    "leave_out": "no bodies, no carved faces or statues"
   },
-  "juha-wa-al-himar": {
-   "line": "2.4",
-   "tr": "Bunun üzerine ikisi de eşekten indiler ve arkasından yürüdüler; eşek ise hiçbir yük taşımadan önlerinde yürüyordu.",
-   "draw": "A small grey donkey walks alone and content down a sunny village lane, no load on its back, its rope trailing; market awnings, baskets of oranges and a clay jar at the side. Cheerful light.",
-   "leave_out": "no cart, nobody in the doorways"
-  },
-  "jumal-al-tadrib": {
-   "line": "1.1",
-   "tr": "Zeyd bir mektup yazdı.",
-   "draw": "A low wooden writing desk by an open window: a reed pen across a brass inkwell, one blank folded sheet, a closed book with a cloth marker; a courtyard tree outside. Morning light.",
-   "leave_out": "no writing on the sheet, no title on the book"
-  },
-  "luqman-wa-ibnuh": {
-   "line": "4.1",
-   "tr": "«Yavrucuğum, âlimlerle otur ve sözlerini dinle; çünkü kalp hikmetle dirilir, yeryüzünün yağmurla dirildiği gibi.»",
-   "draw": "The first rain on a dry field: dark clouds pass over ploughed earth, the near furrows are wet and small green shoots stand in them, an old olive tree at the side.",
-   "leave_out": "no lightning, no rainbow"
-  },
   "musa-fi-madyan": {
+   "level": 1,
    "line": "2.7",
    "tr": "Bunun üzerine Mûsâ onlar için koyunları suladı.",
    "draw": "A desert well with a stone trough full of water; a flock of sheep drinks along it, a wooden bucket stands on the rim, one large tree gives shade to the side. Late afternoon.",
    "leave_out": "no shepherd, no staff"
   },
   "musa-wa-bani-israil": {
+   "level": 1,
    "line": "3.3",
    "tr": "Bunun üzerine Allah üzerlerine bir bulut koydu.",
    "draw": "One broad plain cloud gives shade to a wide stony desert plain; under it the ground is cool blue, around it the sand burns pale. A few empty tents stand far away.",
    "leave_out": "no light inside the cloud, no pillar of cloud, no calf, no tablets"
   },
   "musa-wa-firawn": {
+   "level": 1,
    "line": "2.6",
    "tr": "Ve nehir büyüktü; adı Nil idi.",
    "draw": "The wide river Nile at early morning: a small closed wooden chest floats among tall green papyrus near the bank, a white egret stands in the shallows, date palms on the far side.",
    "leave_out": "no child, no open lid, no palace, no pyramids"
   },
   "musa-wal-khadir": {
+   "level": 1,
    "line": "2.3",
    "tr": "Sonra ikisi bir gemiye bindiler.",
    "draw": "A small old wooden boat lies at a rocky shore, its plank down on the stones, patched sail tied; a sparrow sits on the edge of the boat, calm green sea behind.",
    "leave_out": "no broken planks, no rushing water"
   },
   "nuh-wa-al-safina": {
+   "level": 1,
    "line": "2.2",
    "tr": "Nûh gemiyi tahtadan yapmaya başladı.",
    "draw": "A very large wooden ship half built on dry land: bare ribs and planks, stacked timber, rope, an axe in a log, wood shavings on yellow grass; hills, and no water anywhere.",
    "leave_out": "no flag, no modern crane or metal scaffold"
   },
-  "qarun-wa-kunuzuh": {
-   "line": "1.2",
-   "tr": "Allah ona çok mal ve büyük hazineler verdi; öyle ki hazinelerinin anahtarları güçlü adamlara bile ağır geliyordu.",
-   "draw": "A heavy heap of old iron and brass keys, far too many for one ring, lies on a worn carpet before a row of closed iron-bound chests in a dim store room; plain side light from a small window.",
-   "leave_out": "no open heap of gold, no coins with faces, no face on the locks"
-  },
   "qisas-al-nabiyyin-1": {
+   "level": 1,
    "line": "3.8",
    "tr": "Ve öyle oldu: ateş İbrâhim'e serin ve selâmet oldu.",
    "draw": "A wide ring of burnt logs with grey smoke still rising at its edge, and in the middle cool green grass with small white flowers. Quiet evening light, a plain village wall far behind.",
    "leave_out": "no broken idols, no bright glow",
-   "ask": "The fire as it stood afterwards, empty. Right for you?"
+   "agreed": "by the coordinator, 23 Dec 2026; the owner is told and may change it"
   },
   "qisas-al-nabiyyin-2": {
+   "level": 1,
    "line": "12.9",
    "tr": "Gemi yola çıktı; dağlar gibi dalgalar içinde onlarla akıp gidiyordu.",
    "draw": "A great closed wooden ship runs through high dark waves like hills under heavy rain clouds, water streaming from its roof; one small grey bird holds to the ridge.",
    "leave_out": "nobody on deck or in the water, no lightning"
   },
   "salih-wa-al-naqa": {
+   "level": 1,
    "line": "2.8",
    "tr": "Deve topraktan yer, sudan içerdi.",
    "draw": "One very large pale she-camel lowers her head to drink at a spring in a sandstone valley; tall smooth red cliffs behind, with plain square doorways cut into them. Clear day.",
    "leave_out": "no rope or saddle on her, no wound, no copy of a real monument"
   },
-  "shuayb-wa-ahl-madyan": {
-   "line": "1.2",
-   "tr": "İnsanları aldatırlardı: ölçüyü ve tartıyı eksik verir, haklarından fazlasını alırlardı.",
-   "draw": "A market stall at closing time: a brass hand scale hangs with one pan lower than the other, a wooden grain measure filled a little short, sacks of wheat and lentils, a woven awning. Late light.",
-   "leave_out": "no numbers or marks on the weights"
-  },
   "sulayman-wa-al-hudhud": {
+   "level": 1,
    "line": "2.2",
    "tr": "İçinde çok karınca bulunan bir vadiden geçtiler.",
    "draw": "Low close view of a dry valley floor: a long line of ants carries grain into small holes between stones; a hoopoe with raised crest stands on a rock to the right and looks over the valley.",
    "leave_out": "no army, no throne, no ring, no ant with a human look"
   },
-  "suwar-amirukum-faqir": {
-   "line": "1.8",
-   "tr": "Vallahi üzerinden uzun günler geçer de evinde ateş yakılmaz.",
-   "draw": "A poor clean kitchen corner in a mud-brick house: a cold clay hearth without fire, one empty pot turned over, a folded wool cloak on a peg, a strip of daylight from the door.",
-   "leave_out": "no purse, no food"
-  },
   "suwar-ma-bika-ya-umayr": {
+   "level": 1,
    "line": "1.9",
    "tr": "Yanımda abdestim ve içmem için bir su kırbası var …",
    "draw": "A traveller's few things put down beside a stony road: a leather bag, a wooden bowl, a full water-skin and a plain staff leaning on a rock; the road runs far back to a small town of mud-brick.",
    "leave_out": "no footprints, no mosque"
   },
-  "tabaqat-lastu-bi-khalifat-allah": {
+  "yunus-wa-al-hut": {
+   "level": 1,
    "line": "1.4",
-   "tr": "Ben buna razıyım.",
-   "draw": "A quiet yard at the edge of an old oasis town: a plain mud-brick wall, a palm-leaf mat spread in the shade, a clay water jar with a wooden lid, date palms over the wall.",
-   "leave_out": "no mosque, no throne, banner or crown",
-   "ask": "The text is four lines of speech and has no scene of its own. This picture of the place, or none?"
+   "tr": "Gece şiddetli bir rüzgâr çıktı.",
+   "draw": "A wooden ship with a torn sail leans in a black night sea with high waves, a small lantern swinging at its mast; under the water in front, the long dim back of a great whale. Deep blue and grey.",
+   "leave_out": "nobody in the water, no open mouth, no light from above"
+  },
+  "sahl-al-hamama": {
+   "level": 2,
+   "line": "1.4",
+   "tr": "Kuşlar uçtu, ağ da onlarla uçtu!",
+   "draw": "A flock of grey and white doves beats up into the sky together and carries a wide net with it, its edges trailing; a single tree and scattered grain below.",
+   "leave_out": "no hunter, no dove hurt in the mesh"
+  },
+  "sahl-al-thawr-al-abyad": {
+   "level": 2,
+   "line": "1.1",
+   "tr": "Ormanda üç öküz var: beyaz, siyah ve kızıl.",
+   "draw": "Three strong bulls stand close together in a green wood, one white, one black, one red; small and far off between the trunks a lion watches.",
+   "leave_out": "no fight, no fourth bull"
+  },
+  "sahl-al-arnab-wa-al-dabb": {
+   "level": 2,
+   "line": "1.4",
+   "tr": "Kelere gittiler; hakem odur.",
+   "draw": "A big spiny-tailed desert lizard sits at the mouth of its burrow like a judge; a hare on the left and a fox on the right face it across the sand.",
+   "leave_out": "no clothes or tools on the animals, no fruit in the fox's mouth"
+  },
+  "sahl-nakhlat-urqub": {
+   "level": 2,
+   "line": "1.6",
+   "tr": "Kardeşi üçüncü kez döndü ve ağaca baktı. Üzerinde meyve bulamadı!",
+   "draw": "One tall date palm by day with nothing under its crown but cut empty stalks; an empty basket lies at the foot of the trunk.",
+   "leave_out": "no dates anywhere, no ladder with a person"
+  },
+  "sahl-bair-habannaqa": {
+   "level": 2,
+   "line": "1.2",
+   "tr": "Deve kayboldu; adam ağladı.",
+   "draw": "A brown camel walks away over the dunes towards the far horizon, a loose rope behind it, a long line of its footprints leading from the front of the picture.",
+   "leave_out": "no rider, no human footprints"
+  },
+  "sahl-al-hadid-wa-al-far": {
+   "level": 2,
+   "line": "1.3",
+   "tr": "Dost dedi ki: Demirini fareler yedi!",
+   "draw": "One small grey mouse sits upright beside a big stack of heavy rusty iron bars in a store room and looks quite innocent; dust in plain side light.",
+   "leave_out": "no bitten iron, no merchant"
+  },
+  "sahl-al-saratan": {
+   "level": 2,
+   "line": "1.6",
+   "tr": "Yengeç yere baktı ve balıkların kemiğini gördü!",
+   "draw": "A white heron flies over a lake with a small red crab holding to its back; on the bare hill below lie many small white fish bones.",
+   "leave_out": "no fish being eaten, no blood"
+  },
+  "adam-wa-iblis": {
+   "level": 2,
+   "line": "4.5",
+   "tr": "İşte insanın yeryüzündeki hayatı böyle başladı.",
+   "draw": "The first morning of a wide untouched earth: a green valley, a clear stream, low hills, one fig tree in the foreground, a few small birds on the grass. Plain early daylight, the sun not visible.",
+   "leave_out": "no garden of paradise, no fruit held out, no snake",
+   "agreed": "by the coordinator, 23 Dec 2026; the owner is told and may change it"
+  },
+  "al-asad-wa-al-arnab": {
+   "level": 2,
+   "line": "3.2",
+   "tr": "Tavşan onun önünde yürüdü; nihayet ikisi, içinde berrak su bulunan derin bir kuyuya vardılar.",
+   "draw": "A strong male lion walks behind one small brown hare towards an old round stone well in a forest clearing; clear dark water stands high in the well. Morning light between the trees.",
+   "leave_out": "no lion in the water, no blood"
+  },
+  "al-rahma-bil-hayawan": {
+   "level": 2,
+   "line": "1.3",
+   "tr": "Bir de ne görsün: kuyunun yanında susuzluktan toprağı yalayan bir köpek.",
+   "draw": "A thin sandy dog, head low, licks the damp earth beside the low stone rim of an old desert well; a worn rope lies over the rim. Hard white noon light, a long empty track behind.",
+   "leave_out": "no shoe, no wound on the dog"
+  },
+  "ayyub-wa-al-sabr": {
+   "level": 2,
+   "line": "3.3",
+   "tr": "Yerden soğuk bir su çıktı; onunla bedenini yıkadı ve ondan içti.",
+   "draw": "Cold clear water has just broken out of dry stony ground and runs away in a small stream between pebbles; the first wet earth is dark, a few green shoots at its edge. Soft morning light, bare hills behind.",
+   "leave_out": "no footprint, no glow in the water"
+  },
+  "dawud-wa-jalut": {
+   "level": 2,
+   "line": "3.10",
+   "tr": "Tâlût ona izin verdi; Dâvûd sapanını ve nehirden beş taş aldı ve çıktı.",
+   "draw": "Shallow river edge: five smooth round stones lie wet on the sand beside a plain woven wool sling; a few sheep drink on the far bank. Clear morning.",
+   "leave_out": "no soldiers, no sword, no blood"
+  },
+  "dhu-al-qarnayn-wa-al-sadd": {
+   "level": 2,
+   "line": "3.4",
+   "tr": "Set güçlü ve yüksek oldu: Ye'cûc ve Me'cûc ne üzerine çıkabildiler ne de onu delebildiler.",
+   "draw": "A high dark barrier of iron and copper blocks closes the narrow pass between two bare mountains, streaks of copper down its face, a dry valley in front, two eagles small in the sky.",
+   "leave_out": "no workers, no fire, no creature behind it"
+  },
+  "habil-wa-qabil": {
+   "level": 2,
+   "line": "3.4",
+   "tr": "Bunun üzerine Allah, ölü bir kargayı gömmek için yeri eşeleyen bir karga gönderdi; Kâbil'e kardeşini nasıl gömeceğini öğretmek için.",
+   "draw": "A single living black crow scratches the dry earth of a stubble field with its foot, loose soil beside it; far behind, a few sheep and a strip of poor wheat. Grey quiet daylight.",
+   "leave_out": "no dead bird, no grave, no body, no blood"
+  },
+  "juha-wa-al-himar": {
+   "level": 2,
+   "line": "2.4",
+   "tr": "Bunun üzerine ikisi de eşekten indiler ve arkasından yürüdüler; eşek ise hiçbir yük taşımadan önlerinde yürüyordu.",
+   "draw": "A small grey donkey walks alone and content down a sunny village lane, no load on its back, its rope trailing; market awnings, baskets of oranges and a clay jar at the side. Cheerful light.",
+   "leave_out": "no cart, nobody in the doorways"
+  },
+  "jumal-al-tadrib": {
+   "level": 2,
+   "line": "1.1",
+   "tr": "Zeyd bir mektup yazdı.",
+   "draw": "A low wooden writing desk by an open window: a reed pen across a brass inkwell, one blank folded sheet, a closed book with a cloth marker; a courtyard tree outside. Morning light.",
+   "leave_out": "no writing on the sheet, no title on the book"
+  },
+  "luqman-wa-ibnuh": {
+   "level": 2,
+   "line": "4.1",
+   "tr": "«Yavrucuğum, âlimlerle otur ve sözlerini dinle; çünkü kalp hikmetle dirilir, yeryüzünün yağmurla dirildiği gibi.»",
+   "draw": "The first rain on a dry field: dark clouds pass over ploughed earth, the near furrows are wet and small green shoots stand in them, an old olive tree at the side.",
+   "leave_out": "no lightning, no rainbow"
+  },
+  "qarun-wa-kunuzuh": {
+   "level": 2,
+   "line": "1.2",
+   "tr": "Allah ona çok mal ve büyük hazineler verdi; öyle ki hazinelerinin anahtarları güçlü adamlara bile ağır geliyordu.",
+   "draw": "A heavy heap of old iron and brass keys, far too many for one ring, lies on a worn carpet before a row of closed iron-bound chests in a dim store room; plain side light from a small window.",
+   "leave_out": "no open heap of gold, no coins with faces, no face on the locks"
+  },
+  "shuayb-wa-ahl-madyan": {
+   "level": 2,
+   "line": "1.2",
+   "tr": "İnsanları aldatırlardı: ölçüyü ve tartıyı eksik verir, haklarından fazlasını alırlardı.",
+   "draw": "A market stall at closing time: a brass hand scale hangs with one pan lower than the other, a wooden grain measure filled a little short, sacks of wheat and lentils, a woven awning. Late light.",
+   "leave_out": "no numbers or marks on the weights"
+  },
+  "suwar-amirukum-faqir": {
+   "level": 2,
+   "line": "1.8",
+   "tr": "Vallahi üzerinden uzun günler geçer de evinde ateş yakılmaz.",
+   "draw": "A poor clean kitchen corner in a mud-brick house: a cold clay hearth without fire, one empty pot turned over, a folded wool cloak on a peg, a strip of daylight from the door.",
+   "leave_out": "no purse, no food"
   },
   "tabaqat-umar-wa-jariya-hazila": {
+   "level": 2,
    "line": "1.9",
    "tr": "Ona harcamıyorsun.",
    "draw": "A low wooden table in a plain room with one small dish and very few dates in it, an empty cup, a thin folded blanket; cool light from a high window.",
    "leave_out": "no toy, no bed with a shape under the blanket"
   },
   "wasiyyat-abi-hanifa-L2": {
+   "level": 2,
    "line": "1.1",
    "tr": "Yusuf, şehri Basra'ya dönmek istedi.",
    "draw": "A dusty road leads out of an old brick city gate between date palms to a wide river plain; in front, on a low wall, a rolled letter tied with cord and sealed with plain wax beside a small travel bag. Early morning.",
    "leave_out": "no letters on the roll, no minaret"
   },
-  "yunus-wa-al-hut": {
-   "line": "1.4",
-   "tr": "Gece şiddetli bir rüzgâr çıktı.",
-   "draw": "A wooden ship with a torn sail leans in a black night sea with high waves, a small lantern swinging at its mast; under the water in front, the long dim back of a great whale. Deep blue and grey.",
-   "leave_out": "nobody in the water, no open mouth, no light from above"
-  },
   "zakariyya-wa-yahya": {
+   "level": 2,
    "line": "2.4",
    "tr": "Zekeriyyâ, yaşının ilerlemesine rağmen Rabbinin rahmetinden ümit kesmedi; çünkü Allah'ın her şeye kâdir olduğunu bilir.",
    "draw": "A very old olive tree with a hollow trunk stands on a stony hill, and from its base grows one fresh young shoot with silver leaves. Calm evening light, terraced hills behind.",
    "leave_out": "no prayer niche, no ray on the shoot"
   }
+ },
+ "order": "As listed: level 1 before level 2, and in each level the beginner stories of v376-STO first, since a new student meets them first.",
+ "serial": {
+  "stories": [
+   "kalila-01-al-sawt",
+   "kalila-02-al-tabl",
+   "kalila-03-al-thawr-al-sadiq",
+   "kalila-04-al-ghurab-wa-al-hayya",
+   "kalila-05-al-samakat-al-thalath",
+   "kalila-06-al-batta-wa-al-najm",
+   "kalila-07-al-sulahfah",
+   "kalila-08-al-asad-wa-al-thawr",
+   "kalila-09-al-qurud-wa-al-nur",
+   "kalila-10-al-haqq"
+  ],
+  "rule": "One place, one light, one cast in all ten. Paint episode 3 first (it holds the lion, the bull, Dimna, the tree and the stream); every other episode is made with that picture attached as reference, and the words in capitals are replaced by the descriptions here.",
+  "place": "THE GREAT TREE: one huge old plane tree with a pale mottled trunk that forks low, on a green meadow. THE STREAM: narrow and clear, with flat grey stones, running from the left foreground to the right behind the tree. Dark forest edge behind, low blue hills beyond.",
+  "light": "low golden light from the left in the day episodes (1, 2, 3, 4, 5, 7), the last red of the same evening in 8, the same place by blue night in 6, 9 and 10",
+  "cast": {
+   "THE LION": "one big male, full dark-brown mane, a pale scar-free face, amber eyes",
+   "THE BULL": "one strong chestnut-brown bull, short pale horns, a small white star on the forehead",
+   "KALILA": "a jackal with greyish coat and calm lowered ears, the quiet one",
+   "DIMNA": "a slimmer jackal with redder coat, black back and pricked ears, the sly one"
+  }
+ },
+ "no_picture": {
+  "tabaqat-lastu-bi-khalifat-allah": "four lines of speech, no scene of its own: it keeps its drawn cover"
  }
 }
