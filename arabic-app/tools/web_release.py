@@ -38,6 +38,9 @@ MIME = {  # extension → Content-Type (the host's own list may lack the newer o
     "woff2": "font/woff2", "woff": "font/woff", "ttf": "font/ttf", "otf": "font/otf",
     "m4a": "audio/mp4", "aac": "audio/aac", "mp3": "audio/mpeg", "ogg": "audio/ogg", "opus": "audio/ogg", "wav": "audio/wav",
 }
+# (v380) what the host compresses on the fly: ONE list, for .htaccess, for the deploy's probe and for nginx — a second copy would let the probe test other
+# rules than the site's. The two older names of JavaScript are for a host that forces its own type on .js; no .wasm ships, so its type is not here.
+COMP_TYPES = sorted({MIME[e].split(";")[0] for e in TEXT_EXT} | {"application/javascript", "application/x-javascript"})
 # cache classes, first match wins (the path is relative to the app's folder)
 LONG, NOCACHE = "public, max-age=31536000, immutable", "no-cache"
 CACHE = [
@@ -110,10 +113,9 @@ def stored_rules():
 
 def write_probe(stored):
     """what deploy_upload.sh puts beside two of the files when it asks the host: the site's own rules for a stored name and its plain file, nothing else"""
-    types = sorted({MIME[e].split(';')[0] for e in TEXT_EXT})
     (stored / "probe.htaccess").write_text("\n".join(["# tools/deploy_upload.sh: the stored form's rules in a folder of their own (tools/web_release.py)", "<IfModule mod_mime.c>",
         "  AddType text/javascript .js", "  AddType application/octet-stream .bin", "</IfModule>", "<IfModule mod_rewrite.c>", "  RewriteEngine On"] + PLAIN_RULE + ["</IfModule>",
-        "<IfModule mod_brotli.c>", "  AddOutputFilterByType BROTLI_COMPRESS " + " ".join(types), "</IfModule>", "<IfModule mod_deflate.c>", "  AddOutputFilterByType DEFLATE " + " ".join(types), "</IfModule>",
+        "<IfModule mod_brotli.c>", "  AddOutputFilterByType BROTLI_COMPRESS " + " ".join(COMP_TYPES), "</IfModule>", "<IfModule mod_deflate.c>", "  AddOutputFilterByType DEFLATE " + " ".join(COMP_TYPES), "</IfModule>",
         "<IfModule mod_env.c>", '  <FilesMatch "\\.bin$">', "    SetEnv no-gzip 1", "    SetEnv no-brotli 1", "  </FilesMatch>", "</IfModule>"] + stored_rules()), encoding="utf-8")
 
 
@@ -149,8 +151,8 @@ def write_htaccess(site, policy, version):
               "</IfModule>"]
     L += ["",
           "# ---- compression on the fly, for what has no precompressed copy (the host may have only one of the two)",
-          "<IfModule mod_brotli.c>", "  AddOutputFilterByType BROTLI_COMPRESS " + " ".join(sorted({MIME[e].split(';')[0] for e in TEXT_EXT})), "</IfModule>",
-          "<IfModule mod_deflate.c>", "  AddOutputFilterByType DEFLATE " + " ".join(sorted({MIME[e].split(';')[0] for e in TEXT_EXT})), "</IfModule>", "",
+          "<IfModule mod_brotli.c>", "  AddOutputFilterByType BROTLI_COMPRESS " + " ".join(COMP_TYPES), "</IfModule>",
+          "<IfModule mod_deflate.c>", "  AddOutputFilterByType DEFLATE " + " ".join(COMP_TYPES), "</IfModule>", "",
           "# ---- (v375-WEB) the packed stories are small already: no compression on top", "<IfModule mod_env.c>",
           '  <FilesMatch "\\.bin$">', "    SetEnv no-gzip 1", "    SetEnv no-brotli 1", "  </FilesMatch>", "</IfModule>", "",
           ] + stored_rules() + ["<IfModule mod_headers.c>", "  # ---- security headers, every response"]
@@ -172,7 +174,7 @@ def write_nginx(path, policy, version):
     H = headers_common(policy)
     add = lambda ind: "".join(f'{ind}add_header {k} "{v}" always;\n' for k, v in H.items()) + f'{ind}add_header Strict-Transport-Security "max-age=31536000" always;\n'
     types = "".join(f"        {MIME[e].split(';')[0]} {e};\n" for e in ("webmanifest", "onnx"))   # the others are in the stock list (wasm, woff2, m4a, json, js)
-    gz = " ".join(sorted({MIME[e].split(';')[0] for e in TEXT_EXT} - {"text/html"}))
+    gz = " ".join(t for t in COMP_TYPES if t != "text/html")   # nginx compresses text/html always and warns when it is named
     t = f"""# Qissa web app — build qissa-v{version}, written by tools/web_release.py (v372-OPS). Nginx (a VPS).
 # Re-made with every bundle: the Content-Security-Policy names THIS build's inline scripts by hash.
 # Use: put the bundle's files in the web root (e.g. /var/www/qissa/current — the deploy workflow switches that link), then
