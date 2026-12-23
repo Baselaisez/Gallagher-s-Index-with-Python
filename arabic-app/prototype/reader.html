@@ -13540,10 +13540,12 @@ class RootFinder {
     const N = this.cells378 && this._st378 && this._st378.idx === idx && !/[\u064B-\u0652\u0670]/.test(w0) ? this._st378.n : null;
     if (N && pos.length > 1) { const B = f => stripAr(String(f || "")).replace(/[^ء-يٱ]/g, ""), full = (a, q) => Array.isArray(a) && a.some((f, i) => ![1, 4, 7, 10].includes(i) && f && q.has(B(f)));
       const own = new Set([stripAr(w0).replace(/[^ء-يٱ]/g, ""), stripAr(w1).replace(/[^ء-يٱ]/g, "")]), rank = i => full(idx[i].m.mazi, own) ? 0 : full(idx[i].m.mudari, own) ? 1 : 2;
-      let top = pos[0], n = N.get(idx[top].lex), rk = -1; for (const i of pos) if (N.get(idx[i].lex) > n && rank(i) <= (rk < 0 ? (rk = rank(pos[0])) : rk)) { top = i; n = N.get(idx[i].lex); }
-      if (top !== pos[0]) { pos.splice(pos.indexOf(top), 1); pos.unshift(top); } }
+      let top = pos[0], n = N.get(idx[top].lex); if (pos.some(i => N.get(idx[i].lex) > n)) { const rk = pos.map(rank), lo = Math.min(...rk); pos.forEach((i, q) => { if (N.get(idx[i].lex) > n && rk[q] === lo) { top = i; n = N.get(idx[i].lex); } }); }
+      if (top !== pos[0] && !this.nounFirst378(w1, idx[top].lemma)) { pos.splice(pos.indexOf(top), 1); pos.unshift(top); } }
     return pos.map(i => idx[i]);
   }
+  /* «أول», «أسد»: a word the shelf holds as a noun, and recites more often so than the verb that would step forward (وَلَّى's أُوَلِّ, سَدَّ's أَسُدُّ), keeps the older order: «للأسد» was read «I block» */
+  static nounFirst378(w, lemma){ let n = null; try { n = this.nounFromCorpus(w); } catch (e) {} return !!n && this.lemN335(n.lemma) > this.lemN335(lemma); }
   /* (wave 168) the māḍī cell a written word shares its letters and inner vowels with, refused only because the built
      verb's last vowel cannot move (قِيلُ ~ قِيلَ، طَلَبُ ~ طَلَبَ) — null where the word has a cell of its own or none at all.
      The analyzer names it in its note; no verdict is taken from it. */
