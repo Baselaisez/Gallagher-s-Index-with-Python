@@ -24,6 +24,10 @@ SPLITJS=os.path.join(os.path.dirname(os.path.abspath(__file__)),"split_code.js")
 if CODESPLIT and (not shutil.which("node") or subprocess.run(["node",MINJS,"--check"],stdout=subprocess.DEVNULL).returncode!=0): sys.exit("pubsplit: QISSA_CODESPLIT=1 needs node and terser (tools/minify_app.js) — nothing written")
 os.makedirs(os.path.join(out,"data"),exist_ok=True)
 t=open(src,encoding="utf-8").read()
+# (v375-WEB) QISSA_VOICE377 (tools/build_site.sh): the stories whose recorded voice this site really carries, as tools/voice_gate.py allowed them; "" = none.
+# Not set (the suite, the APK): the page keeps the list it was built with.
+if os.environ.get("QISSA_VOICE377") is not None:
+    t=re.sub(r'(?m)^const VOICE377 = \[[^\]]*\];',lambda m:"const VOICE377 = "+json.dumps([x for x in os.environ["QISSA_VOICE377"].split(",") if x],separators=(",",":"))+";",t,count=1)
 i=t.find("// __DATA_START__"); j=t.find("// __DATA_END__")
 assert i>0 and j>i, "data markers missing"
 seg=t[i:j]

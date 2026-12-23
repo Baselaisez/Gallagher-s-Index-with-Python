@@ -27227,6 +27227,15 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (bad.length) throw new Error(bad.join(' | '));
   });
   // <<< v374-WEB
+
+  // >>> v375-WEB
+  await check('v375-WEB — the app\'s voice goes to the site only through tools/voice_gate.py: the approved voice and revision, every clip whole and from today\'s text (tools/voice_gate_test.py makes each fault alone: an older text, another voice, a missing list …); without the record of the rights nothing is let through', async () => {
+    const py = a => require('child_process').spawnSync('python3', a, { encoding: 'utf8' }), fsv = require('fs');
+    if (fsv.existsSync('research/voice-tinyvoca/RIGHTS.md')) { const r = py(['tools/voice_gate_test.py']); if (r.status !== 0) throw new Error((r.stdout + r.stderr).split('\n').filter(l => !/^PASS/.test(l)).join(' | ').slice(0, 900)); return; }
+    const d = fsv.mkdtempSync(require('path').join(require('os').tmpdir(), 'voice-')); fsv.writeFileSync(d + '/app-voice.json', '{"id":"tinyvoca368","voice":"sm3","revision":"' + '0'.repeat(40) + '","stories":{"al-asad-wa-al-far":1}}');
+    const r = py(['tools/voice_gate.py', d]); fsv.rmSync(d, { recursive: true }); if (r.status !== 1 || !/NOT published — .*no revision/.test(r.stderr) || r.stdout) throw new Error('without the rights: ' + r.status + ' ' + r.stderr);
+  });
+  // <<< v375-WEB
   // >>> v373-HAD
   await check('v373-HAD — what is shown as certain on a sentence vowelled in part (a reading that contradicts its own case is open; a word typed with no mark, or a muḍāf ilayh whose head shows no ending, is at most likely), the grammarians\' term-noun is no naʿt, the lām of the answer is an added letter, a particle\'s binā read in a later clause, the lām and the sixth bāb the analyzer missed', async () => {
     const r = await page.evaluate(() => { const o = {}; const tiers = s => { conjState.jumla = s; const h = Gen334.drain(null, null, () => jumlaGen367()); const d = new DOMParser().parseFromString('<div>' + h + '</div>', 'text/html'); const m = {}; d.querySelectorAll('li').forEach(li => { const w = li.querySelector('.vw'); if (w) m[w.textContent] = li.getAttribute('data-tier') || ''; }); return m; };

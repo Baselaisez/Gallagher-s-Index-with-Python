@@ -3,8 +3,8 @@
 # files (tools/pubsplit.py), the PWA shell (manifest, sw.js, icons), the privacy page, recorded narration, and the entrance page as
 # index.html. ONE definition, used by the GitHub Pages workflow (.github/workflows/qissa-pages.yml), the owner's-host deploy
 # workflow (qissa-deploy.yml) and tools/web_release.py — so the three can never publish different sites (v372-OPS).
-#   --app-voice   keep the app's own generated voice (narration/*/app, narration/app-voice.json); without it they are removed, as the
-#                 Pages workflow does when its app_voice input is not 'true' (the voice is rendered at deploy time, never in git)
+#   --app-voice   keep whatever generated voice is there (narration/*/app, narration/app-voice.json) unasked: the Pages workflow's app_voice input,
+#                 which renders one itself. Without it (the owner's host) only the approved voice stays: tools/voice_gate.py decides (v375-WEB)
 # Run from anywhere; OUTDIR is created (it must not exist or must be empty).
 # (v372-SEC) the code (app-<hash>.js) is minified by default: QISSA_MINIFY=1 unless the caller set it (QISSA_MINIFY=0 for a readable
 # debugging build). It needs node and terser 5 (found through QISSA_TERSER, arabic-app/node_modules or NODE_PATH — tools/minify_app.js);
@@ -18,6 +18,10 @@ cd "$APP"
 export QISSA_MINIFY="${QISSA_MINIFY:-1}"
 export QISSA_CODESPLIT="${QISSA_CODESPLIT:-1}"   # (v374-WEB) the code in two parts, the engines after the first story (tools/split_code.js); 0 = whole
 export QISSA_PACK="${QISSA_PACK:-1}"   # (v375-WEB) the stories and the tables as packed columns (tools/pack_bodies.js); 0 = the .js slices
+# (v375-WEB) the app's own voice goes into the site only if tools/voice_gate.py says yes (the approved voice and revision, every clip whole and from
+# today's text) and names the stories; on any other answer, a crash of the gate too, it is left out below and the build goes on. The gate's line stands
+# in the log. The page is told the same names (pubsplit.py: VOICE377), so it never offers a voice the site does not have.
+VOICED=""; if [ "$VOICE" != "--app-voice" ]; then VOICED="$(python3 tools/voice_gate.py prototype/narration)" || VOICED=""; export QISSA_VOICE377="$VOICED"; fi
 python3 tools/pubsplit.py prototype/reader.html "$OUT" >/dev/null
 cp prototype/manifest.webmanifest prototype/sw.js prototype/privacy.html "$OUT/"
 cp -r prototype/icons "$OUT/icons"
@@ -30,7 +34,7 @@ if [ -f prototype/welcome.html ]; then cp prototype/welcome.html "$OUT/index.htm
 # (v375-WEB) the entrance page says how much «download now» is: the real size of this build, as the host sends it — the packed files as they are, the
 # rest at the host's own light compression (Brotli 0 in 16-KB pieces: within 1 % of the 22 Dec deploy log), without each story's own small file
 if [ -f prototype/welcome.html ]; then node tools/site_size.js "$OUT" --stamp "$OUT/index.html"; fi
-if [ "$VOICE" != "--app-voice" ]; then rm -rf "$OUT"/narration/*/app "$OUT/narration/app-voice.json"; fi
+if [ "$VOICE" != "--app-voice" ] && [ -z "$VOICED" ]; then rm -rf "$OUT"/narration/*/app "$OUT/narration/app-voice.json"; fi
 # (v372-SEC) only the app: no source map, no dev file (tools, research, tests, eval data, notes) — the site is listed and checked here
 find "$OUT" -depth -type d -empty -delete; mkdir -p "$OUT"
 bad="$(python3 - "$OUT" <<'PY'
