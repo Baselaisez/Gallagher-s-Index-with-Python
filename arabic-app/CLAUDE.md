@@ -22038,6 +22038,8 @@ python3 tools/owner_sentences_score.py --gold content/eval/owner_sentences.jsonl
   (gold = his preferred reading, the word's `alts` the others), «misprint (owner DATE)» (no value; `misprint.reading` = the right word),
   «owner to clarify» (no value; `pending` keeps the candidates), «unruled (second check C|D|E)» (C keeps the value the gold has — the checker's;
   D / E stay held). Each touched word: `rulings[field]` = {ruledAt, kind, row, ruling (his text), note}; each touched record: `ruledAt`.
+  (v380) «dash (the owner wrote «—»: no case named, not scored)» — no value: a dash is neither an answer nor agreement (a BLANK case cell is «confirmed», a
+  dash never is). The 8 stored «text:—» (7 TRAIN, 1 TEST) carry it since 23 Dec 2026, a change of form only; the case figures' denominators fall by up to 8.
 - **Readers taught:** `owner_sentences_sheet.py` (`answer_of` writes a gold code as the sheet's answer — round-trip proven in the selftest;
   `unscored`, `not_a_label`); the scorer (`--gold`: a fresh analysis against the gold, no sheet; an allowed alternative is right; misprint /
   to clarify / blank D–E not scored; blank C scored as before; `--rulings` also takes the READ .json); `tools/ml/ft_data.py` takes no label

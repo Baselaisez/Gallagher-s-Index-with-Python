@@ -269,10 +269,12 @@ GOLD_KEY = {'v_gold': 'vowelled', 'role_gold': 'role', 'case_gold': 'case', 'roo
             'tense_gold': 'tense', 'voice_gold': 'voice', 'sigha_gold': 'sigha'}
 NO_VALUE = '∅'   # in «alts»: the field may have no value at all (a particle reading of a word the gold gives a case)
 def gold_get(w, k): return (w.get('verb') or {}).get(k) if k in VERB_KEYS else w.get(k)
+DASH_ST = 'dash'   # (v380) «—» in the case column: he names no case. No answer the scorer can judge and NO agreement with the engine: a blank cell is «confirmed», a dash never is
+DASH_CASE = DASH_ST + ' (the owner wrote «—»: no case named, not scored)'
 def unscored(status):
-    """a field that is in no figure: held for a ruling, a misprint of the source, a ruling the owner is asked to clarify, a blank D / E row"""
+    """a field that is in no figure: held for a ruling, a misprint of the source, a ruling the owner is asked to clarify, a blank D / E row, a dash for a case"""
     s = str(status or '')
-    return s.startswith(('held', 'misprint', 'owner to clarify', 'unruled (second check D', 'unruled (second check E', 'unreviewed'))
+    return s.startswith(('held', 'misprint', 'owner to clarify', 'unruled (second check D', 'unruled (second check E', 'unreviewed', DASH_ST))
 def not_a_label(status):
     """a field no training row may take a label from: every unscored field, and a blank C row (the second checker's answer the owner has
     not confirmed — scored as before, never learned from)"""
