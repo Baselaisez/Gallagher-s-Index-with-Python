@@ -19,7 +19,7 @@
    "book": "الكافية (ابن الحاجب)",
    "page": "51",
    "source": "research/sources/al-kafiya-matn-shamela-src.txt:835-837",
-   "en": "The wāw of the oath comes only when the verb is left out, not in asking, and only before a noun, not a pronoun. The tāʾ is like it, and only for the name of Allah. The bāʾ is wider than both in all of this.",
+   "en": "The wāw of the oath comes only when the verb is left out, not when something is requested, and only before a noun, not a pronoun. The tāʾ is like it, and only for the name of Allah. The bāʾ is wider than both in all of this.",
    "tr": "Kasem vâvı ancak fiil hazfedilince, istek dışında ve yalnız açık isimle olur. Tâ da onun gibidir, yalnız Allah Teâlâ'nın ismine mahsustur. Bâ hepsinde ikisinden daha umumîdir."
   }
  ],
@@ -35,7 +35,7 @@
   "tr": [
    "Kasem vâvı neyi reddeder? Üç şeyi: açık bir fiili (أَقْسَمْتُ وَاللهِ denmez — vâv zaten «yemin ederim» demektir), bir isteği (وَاللهِ أَخْبِرْنِي denmez) ve bir zamiri (وَكَ denmez). Her ret, analizörün yüzeyde çalıştırabileceği bir testtir.",
    "Ya tâ? Vâvın reddettiği her şey, artı bir tane daha: Allah lafzından başka isim almaz — تَاللهِ, başka hiçbir şey.",
-   "Bâ neden «daha umumî»dir? Çünkü ötekilerin kaldığı her testten geçer: fiille أُقْسِمُ بِاللهِ, fiilsiz بِاللهِ, haberde بِاللهِ لَأَفْعَلَنَّ, sualde بِاللهِ اجْلِسْ ve zamirde بِكَ لَأَفْعَلَنَّ. Üç harf, üç genişlikte tek mânâdır.",
+   "Bâ neden «daha umumî»dir? Çünkü ötekilerin kaldığı her testten geçer: fiille أُقْسِمُ بِاللهِ, fiilsiz بِاللهِ, haberde بِاللهِ لَأَفْعَلَنَّ, istekte بِاللهِ اجْلِسْ ve zamirde بِكَ لَأَفْعَلَنَّ. Üç harf, üç genişlikte tek mânâdır.",
    "Kasem nasıl cevaplanır? Üç baştan biriyle: lâm (لَزَيْدٌ قَائِمٌ, لَأَفْعَلَنَّ — fiilde te'kid nûnuyla), إِنَّ (إِنَّ زَيْدًا لَقَائِمٌ) ya da nefy (مَا زَيْدٌ بِقَائِمٍ, لَا يَقُومُ زَيْدٌ). Çekirdeğin kasem dedektörü mecrûr Allah lafzından sonra tam bu üçünü arar.",
    "Cevap ne zaman yoktur? Cevap olacak cümle zaten kasemden önce durduğunda (زَيْدٌ قَائِمٌ وَاللهِ) ya da kasem onun içine yerleştiğinde (زَيْدٌ وَاللهِ قَائِمٌ). O zaman cevap hazfedilmiş sayılır, çünkü önceki cümle onu gösterir — HadhfEngine'in cevâb-ı kasem kuralı.",
    "Motor ne yapar? Kasem harfleri kayıtlarıyla PARTICLES tablosuna kayıtlıdır; HadhfEngine mahzûf cevabı denetler; SignEngine لَأَفْعَلَنَّ'yi mansûb değil nûn sebebiyle fetha üzere mebnî okur."
@@ -129,7 +129,7 @@
   },
   {
    "wrong": "«زَيْدٌ وَاللهِ قَائِمٌ — cevap قَائِمٌ'dur»",
-   "right": "«cevap mahzûftur; قَائِمٌ, زَيْدٌ'ün haberidir»",
+   "right": "«cevap mahzûftur; قَائِمٌ kelimesi زَيْدٌ'ün haberidir»",
    "why": {
     "en": "An oath lodged inside a sentence takes no separate answer.",
     "tr": "Cümle içine yerleşen kasem ayrı cevap almaz."

@@ -900,6 +900,11 @@
   }
   .lemma .say:hover { border-color: var(--accent); }
   .bab-line { direction: rtl; text-align: right; font-family: var(--ar-font); font-size: 1.05rem; color: var(--ink-soft); margin: .1rem 0 .3rem; }
+  .nt-wrap379 { overflow-x: auto; margin: .6rem 0 .9rem; }
+  .nt379 { border-collapse: collapse; font-size: .9rem; line-height: 1.5; }
+  .nt379 th, .nt379 td { text-align: start; vertical-align: top; padding: .35rem .7rem .35rem 0; border-bottom: 1px solid var(--line); }
+  .app-reads379 { margin: .8rem 0 .4rem; font-size: .88rem; color: var(--muted); }
+  .nl379 { margin: .4rem 0 .8rem; padding-inline-start: 1.3rem; font-size: .95rem; line-height: 1.6; }
   .note-qs379 { margin: .2rem 0 .7rem; padding-inline-start: 1.1rem; font-size: .9rem; line-height: 1.6; }
   .facts { display: flex; gap: .45rem; flex-wrap: wrap; margin: .5rem 0 .7rem; }
   .gloss { font-size: 1.02rem; margin: .2rem 0; }
@@ -24709,6 +24714,30 @@ class NotePoint379 {
     return NOTE_POINTERS379.find(r => r.note === note && has(r.w, w) && has(r.irab, a) && !(r.without && has(r.without, a)) && has(r.prev, p)) || null; }
   static of(tok, prev){ const out = []; for (const g of tok.grammar || []) { const r = this.rule(g, tok, prev); for (const x of r ? [...(r.keep ? [g] : []), ...r.to] : [g]) if (!out.includes(x)) out.push(x); } return out; }
 }
+/* (v379-FED) the notes are written in a small markup (blank line = paragraph, «| … |» = table, «- / • / 1.» = list, **bold**, `note-id`), which one <p> printed
+   raw: 78 notes ran together, 184 table lines stood as bars. And an arrow between two ARABIC words is read from the right, so «→» pointed back at the first
+   word: there it is «←»; and a
+   Latin comma or dash between two Arabic words made one run from the right of them, so «A, B is …» stood as «B, A is …»: a mark (U+200E) keeps the order. inline() for a line, block() for an explanation; the first <p> stays the opening paragraph. */
+class NoteText379 {
+  static inline(t){ return String(t || "").replace(/([\u0621-\u0652\u0670\u0671\u0640][)»\]*]*(?: ?[,;:]| —)) (?=[(«\[*]*[\u0621-\u064a\u0671])/g, "$1\u200e ").replace(/([\u0621-\u0652\u0670\u0671\u0640][)»\]*]*\s*)→(\s*[(«\[*]*[\u0621-\u064a\u0671])/g, "$1←$2").replace(/\*\*([^*\n]+)\*\*/g, "<b>$1</b>")
+    .replace(/`([a-z0-9-]+)`/g, (m, id) => GRAMMAR[id] ? "«" + T(GRAMMAR[id].title) + "»" : m); }
+  static kind(l){ return /^\s*\|/.test(l) ? "table" : /^\s*\d+\. /.test(l) ? "ol" : /^\s*[-•] /.test(l) ? "ul" : "p"; }
+  static table(ls){ const rows = ls.filter(l => !/^[\s|:-]+$/.test(l)).map(l => l.trim().replace(/^\||\|$/g, "").split("|").map(c => this.inline(c.trim()))), head = ls.length > rows.length;
+    return `<div class="nt-wrap379"><table class="nt379">${rows.map((r, i) => `<tr>${r.map(c => i || !head ? `<td>${c}</td>` : `<th scope="col">${c}</th>`).join("")}</tr>`).join("")}</table></div>`; }
+  static list(k, ls){ const n = k === "ol" ? parseInt(ls[0], 10) : 1; return `<${k}${n > 1 ? ` start="${n}"` : ""} class="nl379">${ls.map(l => `<li>${this.inline(l.replace(/^\s*(\d+\.|[-•]) /, ""))}</li>`).join("")}</${k}>`; }
+  /* what the PROGRAM reads by itself is no grammar: «WHAT THE ENGINE CLAIMS …» to the end of its paragraph and a sentence that opens with an engine or the
+     parser stand folded under the explanation (39 notes and the «What does the engine read here?» questions); not one word is lost */
+  static isApp(q, n = 22){ return new RegExp("^.{0," + n + "}(\\w*Engines?\\b|\\bengines?\\b|\\bparser\\b|\\b[Mm]otor|\\bçözümleyici)").test(q); }
+  static split(t){ const app = [], keep = String(t || "").split("\n").map(l => { const k = l.search(/WHAT THE ENGINE CLAIMS|MOTORUN İDDİASI/); if (k >= 0) { app.push(l.slice(k)); l = l.slice(0, k).trim(); }
+      if (this.kind(l) !== "p" || !this.isApp(l, 1e4)) return l;
+      return l.split(/(?<=[.!?»)]) (?=[A-ZİÇŞÖÜ«*])/).filter(x => this.isApp(x) ? (app.push(x), false) : true).join(" "); }); return { text: keep.join("\n"), app }; }
+  static appHtml(app){ return app.length ? `<details class="app-reads379"><summary>${T({ en: "What the app reads by itself", tr: "Uygulama bunun neresini kendi okur" })}</summary>${app.map(x => `<p>${this.inline(x)}</p>`).join("")}</details>` : ""; }
+  static block(t){ const runs = []; for (const l of String(t || "").split("\n")) { if (!l.trim()) { runs.push(null); continue; } const k = this.kind(l), last = runs[runs.length - 1];
+      if (last && last.k === k) last.ls.push(l); else runs.push({ k, ls: [l] }); }
+    // a list whose items stand apart by blank lines is one list
+    const out = []; runs.filter(Boolean).forEach((r, i, a) => { const b = out[out.length - 1]; if (b && b.k === r.k && (r.k === "ol" || r.k === "ul")) b.ls.push(...r.ls); else out.push({ k: r.k, ls: [...r.ls] }); });
+    return out.map(r => r.k === "p" ? `<p>${r.ls.map(l => this.inline(l)).join("<br>")}</p>` : r.k === "table" ? this.table(r.ls) : this.list(r.k, r.ls)).join(""); }
+}
 function renderNote(gid){
   const g = GRAMMAR[gid];
   if (!g) return "";
@@ -24717,39 +24746,40 @@ function renderNote(gid){
   /* (v379-FED) what stands ABOVE the plain line is short: the governor's name and short questions («Who? What?»). A governor line of a whole paragraph
      (83 of 83 notes) and a list of long questions (244 of 265) stood there in ovals and hid the plain line; they now stand in the full explanation. */
   const [amilHead, ...amilRest] = String(g.amil || "").split(" — "), amilShort = amilRest.length && amilHead.length <= 60 && !/[a-z]/i.test(amilHead);
-  const qs = g.question && g.question[state.uiLang === "tr" ? "tr" : "en"] || [], qsShort = qs.length > 0 && qs.every(q => q.length <= 40);
+  const qsAll = g.question && g.question[state.uiLang === "tr" ? "tr" : "en"] || [], qs = qsAll.filter(q => !NoteText379.isApp(q, 45)), qsShort = qs.length > 0 && qs.every(q => q.length <= 40);
   let facts = "";
   // Where this topic sits in Birgivi's scheme of the governed forms.
   if (g.mamul) facts += chip(arSpan(MAMUL_LABEL[g.mamul].ar) + " · " + MAMUL_LABEL[g.mamul][state.uiLang === "tr" ? "tr" : "en"], "mamul");
   if (amilShort) facts += chip("العوامل: " + arSpan(amilHead), "amil");
   if (facts) html += `<div class="facts">${facts}</div>`;
+  const expl = NoteText379.split(T(g.explanation)); expl.app.push(...qsAll.filter(q => !qs.includes(q)));
   // The question test comes before the explanation: a reader who has just tapped a word wants "how do I recognise this?" before "what is it?".
   if (qsShort) html += questionTestHtml(gid);
   // A jargon-free line first, then the classical account behind one tap. The
   // toggle is remembered, so a reader who wants the full text opens it once and
   // it stays open — a beginner is not walled off and a student is not nagged.
-  if (g.plain) html += `<p class="plain">${T(g.plain)}</p>`;
+  if (g.plain) html += `<p class="plain">${NoteText379.inline(T(g.plain))}</p>`;
   // (v379-FED) then the rule as the book prints it, with book and page
   if (g.statement) html += `<p class="sarf-note">${T({ en: "In the book's own words", tr: "Kitabın kendi sözüyle" })}</p>` + g.statement.map(x => `<div class="ex stmt379"><div class="ar" lang="ar">${x.ar}</div><div class="en">${T(x.gloss)} <span class="ex-cite">${arSpan(x.book + "، ص " + x.page)}</span></div></div>`).join("");
   html += `<details class="deep"${state.deepNotes ? " open" : ""}>
       <summary>${ui().fullExplanation}</summary>
-      <p>${T(g.explanation)}</p>`;
-  if (g.amil) html += `<p class="sarf-note note-amil379">${arSpan("العوامل")}: ${amilRest.length ? arSpan(amilHead) + " — " + amilRest.join(" — ") : g.amil}</p>`;
-  if (qs.length && !qsShort) html += `<p class="sarf-note">${ui().questionTest}</p><ul class="note-qs379">${qs.map(q => `<li>${q}</li>`).join("")}</ul>`;
+      ${NoteText379.block(expl.text)}`;
+  if (g.amil) html += `<p class="sarf-note note-amil379">${arSpan("العوامل")}: ${amilRest.length ? arSpan(amilHead) + " — " + NoteText379.inline(amilRest.join(" — ")) : NoteText379.inline(g.amil)}</p>`;
+  if (qs.length && !qsShort) html += `<p class="sarf-note">${ui().questionTest}</p><ul class="note-qs379">${qs.map(q => `<li>${NoteText379.inline(q)}</li>`).join("")}</ul>`;
   if (g.sources && g.sources.length) html += `<p class="sarf-note">${ui().sources}: <span lang="ar" style="font-family:var(--ar-font)">${g.sources.join(" · ")}</span></p>`;
-  html += `</details>`;
+  html += NoteText379.appHtml(expl.app) + `</details>`;
   html += Emsile359.noteHtml(gid);   // (v359-E) the Amthila's tables, every cell from the ṣarf engines (checked in the page)
   html += Illa346.noteHtml(gid);   // (v346) «Neden böyle?» — the role's general chain, from the same tables as a word's
   html += Alfiyya352.noteHtml(gid);   // (v352-A) the Alfiyya's verse that states the note's rule, with Ibn ʿAqīl's ruling
   /* (v342-S) the ṣarf books' own lines (the ledger fed every rule sentence the engines do not apply into its chapter's note) stand
      behind one tap under the note's own examples — a note keeps its few teaching examples first and its book lines whole */
-  const exDiv = x => `<div class="ex"><div class="ar" lang="ar">${x.ar}</div><div class="en">${T(x.gloss)}${x.src && CUR && x.src === CUR.id ? " " + ui().fromThisStory : ""}${exCite334(x)}</div></div>`;
+  const exDiv = x => `<div class="ex"><div class="ar" lang="ar">${x.ar}</div><div class="en">${NoteText379.inline(T(x.gloss))}${x.src && CUR && x.src === CUR.id ? " " + ui().fromThisStory : ""}${exCite334(x)}</div></div>`;
   const bookEx = (g.examples || []).filter(x => x.cite && SARF_BOOKS342.test(x.cite));
   (g.examples || []).filter(x => !bookEx.includes(x)).forEach(x => html += exDiv(x));
   if (bookEx.length) html += `<details class="book-ex"><summary>${ui().bookLines342(bookEx.length)}</summary>${bookEx.map(exDiv).join("")}</details>`;
   if (g.mistakes && g.mistakes.length) {
     html += `<p class="mlabel">${ui().mistakes}</p>`;
-    g.mistakes.forEach(m => html += `<div class="mistake"><span class="wrong" lang="ar">${m.wrong}</span><span class="right" lang="ar">${m.right}</span><div class="why">${T(m.why)}</div></div>`);
+    g.mistakes.forEach(m => html += `<div class="mistake"><span class="wrong" lang="ar">${m.wrong}</span><span class="right" lang="ar">${m.right}</span><div class="why">${NoteText379.inline(T(m.why))}</div></div>`);
   }
   // Words and verb paradigms were already reviewable; the topics themselves
   // were not. Bound by delegation on sheetInner, because renderNote's output is
