@@ -3,14 +3,14 @@
 recall = held examples of the figure that the engine names; false = claims on held examples to which NO book gives that figure, per 100 of them (a figure no
 book mentions may still be there: an upper bound); plain = claims per 100 plain story sentences of levels 1-3 (the same caveat); c = the claims marked certain."""
 import collections, json, pathlib, random, sys
-E = json.loads((pathlib.Path(__file__).resolve().parents[2] / "content/eval/balagha379_held.json").read_text(encoding="utf-8")); G = {r["id"]: r for r in E["items"]}
+E = json.loads((pathlib.Path(sys.argv[3]) if sys.argv[2:3] == ["--dev"] else pathlib.Path(__file__).resolve().parents[2] / "content/eval/balagha379_held.json").read_text(encoding="utf-8")); G = {r["id"]: r for r in E["items"]}
 O = json.load(open(sys.argv[1], encoding="utf-8")); H = [o for o in O if o["set"] == "held" and o["id"] in G]; C = [o for o in O if o["set"] == "control"]
 def kind(e, k):
     k = k if isinstance(k, str) else ""
     if e == "TashbihEngine": return "tashbih"
     if e == "MajazEngine": return {"istiara": "istiara", "makniyya": "istiara", "takhyiliyya": "istiara", "aqli": "majaz-aqli"}.get(k)
     return {"KinayaEngine": "kinaya", "HadhfEngine": "hadhf", "QasrEngine": "qasr", "TaqdimEngine": "taqdim", "IstifhamEngine": "istifham", "WaslEngine": "wasl-fasl"}.get(e) or k or None
-def claims(o, sure): return {kind(c[0], c[1]) for c in o["claims"] if c[1] != "ERR" and (not sure or c[3] == 1)} - {None}
+def claims(o, sure): return {kind(c[0], c[1]) for c in o["claims"] if c[1] != "ERR" and not c[1].endswith("~faint") and (not sure or c[3] == 1)} - {None}
 print("items", len(H), "of", len(G), "controls", len(C), "engine errors", sum(c[1] == "ERR" for o in O for c in o["claims"]))
 gold = lambda o: set(G[o["id"]]["gold"]); wide = lambda o: set(G[o["id"]]["lenient"]) | gold(o); allk = {k for o in H for k in claims(o, False)}
 for k in E["kinds"]:
@@ -20,6 +20,7 @@ for k in E["kinds"]:
 print("no engine names:", " ".join(k for k in E["kinds"] if k not in allk))
 hit = lambda s: sum(bool(claims(o, s) & gold(o)) for o in H); wrong = lambda s: sum(bool(claims(o, s) - wide(o)) for o in H)
 print("any claim right: %d of %d (%.1f), with a claim no book gives: %d; certain: right %d, not given %d; plain sentences with a certain claim: %d of %d" % (hit(False), len(H), 100 * hit(False) / len(H), wrong(False), hit(True), wrong(True), sum(bool(claims(o, True)) for o in C), len(C)))
+if not any(o["model"] for o in H): sys.exit()
 t3 = [[p["kind"] for p in (o["model"] or {}).get("probs", [])] for o in H]; a = [bool(set(t[:3]) & gold(o)) for t, o in zip(t3, H)]; b = [bool(set(E["simple"]) & gold(o)) for o in H]; n = len(H)
 random.seed(379); D = []
 for _ in range(2000):

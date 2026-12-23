@@ -43,6 +43,16 @@ def split(R):
     ch = collections.Counter(k for h in H.values() for k in h["gold"])
     KS = sorted(k for k in ch if ch[k] >= MINH and ct[k] >= MINT)
     return H, T, KS, ch, ct, drop
+DEV = ("usama", "ibn-abi-al-isba", "subki", "dasuqi", "jurjani-asrar")   # whole TRAINING books on which rules and models are tried between two readings of the held set
+def dev(T, KS, out):
+    """work set: the examples of the DEV books (as in the held set, one item = one example); `lenient` = what any training book gives it. The held books are not looked at."""
+    I = collections.defaultdict(lambda: dict(gold=set(), rows=[])); L = collections.defaultdict(set)
+    for r in T:
+        L[r["ex"]] |= {r["kind"]}
+        if r["book"] in DEV: I[r["ex"]]["gold"].add(r["kind"]); I[r["ex"]]["rows"].append(r)
+    items = [dict(id=v["rows"][0]["id"], form=v["rows"][0]["form"], text=v["rows"][0]["text"], gold=sorted(v["gold"]), lenient=sorted(L[x] | v["gold"]), grade=grade(v["rows"][0]), ex=x, book=v["rows"][0]["book"]) for x, v in sorted(I.items()) if v["gold"] & set(KS)]
+    simple = [k for k, _ in collections.Counter(r["kind"] for r in T if r["book"] not in DEV).most_common() if k in KS][:3]
+    pathlib.Path(out).write_text(json.dumps(dict(kinds=KS, simple=simple, items=items), ensure_ascii=False), encoding="utf-8"); print("dev", len(items), "simple", simple)
 def main():
     R = [json.loads(l) for l in open(sys.argv[1], encoding="utf-8")]; H, T, KS, ch, ct, drop = split(R)
     items = {x: h for x, h in H.items() if h["gold"] & set(KS)}; top3 = [k for k, _ in ct.most_common() if k in KS][:3]
@@ -50,6 +60,7 @@ def main():
     print("kind held/train:", {k: (ch[k], ct[k]) for k in sorted(KS, key=lambda k: -ch[k])})
     print("simple guess", top3, "top-1 %.1f top-3 %.1f" % (100 * sum(top3[0] in h["gold"] for h in items.values()) / len(items), 100 * sum(bool(set(top3) & h["gold"]) for h in items.values()) / len(items)))
     out = pathlib.Path(sys.argv[2]); out.mkdir(exist_ok=True)
+    if "--dev" in sys.argv: return dev(T, KS, sys.argv[sys.argv.index("--dev") + 1])
     with open(out / "held.jsonl", "w", encoding="utf-8") as o:
         for x, h in sorted(items.items()):
             r = sorted(h["rows"], key=lambda r: (grade(r), r["id"]))[0]
