@@ -27799,6 +27799,15 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     const J = JSON.stringify; if (!/مفعول به مقدم/.test(r.on[0]) || !/مفعول به لفعل محذوف/.test(r.on[1]) || !/مفعول به لفعل محذوف/.test(r.on[2]) || r.on.slice(0, 3).some(x => /خبر المبتد/.test(x))) throw new Error('the object put first: ' + J(r.on.slice(0, 3)));
     if (J(r.on.slice(3)) !== J(r.off.slice(3)) || r.went) throw new Error('the verb without an object: ' + J(r)); if (r.c.obj < r.c.doer && r.off[0] === r.on[0]) throw new Error('the switch: ' + J(r.off)); console.log('      v378-FIX: ضَرَبَ on the shelf ' + J(r.c));
   });
+  await check('v378-FIX — two senses of one verb stand by how many stories recite them: bare «عاد» is «to return» (sixteen stories) before «to visit the sick» (six), and «عاد المدعي» keeps its doer; only entries of one lemma, root and form change places, the Python index stands in the same order, and the switch gives the order of the stories\' names', async () => {
+    const r = await page.evaluate(() => { const clr = () => { RootFinder._index = null; for (const m of ['_fcMemo', '_memo']) RootFinder[m] && RootFinder[m].clear(); }, K = x => x.lemma + '|' + x.root + '|' + x.form, sulh = STORIES.find(x => x.id === 'kitab-al-sulh').chapters.find(c => String(c.n) === '6').sentences.find(s => s.id === 's32'), V = () => DabtEngine.grade(sulh, 'endings').words.map(w => w.out).join(' ');
+      const G = () => ((RootFinder.fromCorpus('عاد') || {}).gloss || {}).en, o = { g: G(), v: V() }; const a = RootFinder.corpusIndex().map(x => [x.lex, K(x)]); let b;
+      try { RootFinder.sense378 = false; clr(); b = RootFinder.corpusIndex().map(x => [x.lex, K(x)]); o.old = G(); o.oldV = V(); } finally { RootFinder.sense378 = true; clr(); RootFinder.corpusIndex(); }
+      o.n = a.length; o.moved = a.filter((x, i) => x[0] !== b[i][0]).length; o.key = a.every((x, i) => x[1] === b[i][1]); o.lex = a.map(x => x[0]); return o; });
+    const J = JSON.stringify; if (!/^to return/.test(r.g) || r.v !== 'وَإِذَا انْفَسَخَ الصُّلْحُ عَادَ الْمُدَّعِي إِلَى أَصْلِ دَعْوَاهُ') throw new Error('the verb: ' + J([r.g, r.v])); if (!/visit/.test(r.old) || !/عَادَ الْمُدَّعِيَ/.test(r.oldV) || !r.key || !r.moved || r.moved > r.n / 50) throw new Error('the order: ' + J([r.old, r.oldV, r.key, r.moved, r.n]));
+    const py = JSON.parse(require('child_process').execFileSync('python3', ['-c', 'import json; from pathlib import Path; from qissa_core.core_grammar.sarf.bab import ShelfIndex; print(json.dumps([v.lex for v in ShelfIndex.from_content(Path("content"))]))'], { cwd: path.join(__dirname, '..'), encoding: 'utf8', maxBuffer: 1 << 24 }));
+    if (J(py) !== J(r.lex)) throw new Error('the twin: ' + py.length + ' against ' + r.n + ', first at ' + py.findIndex((x, i) => x !== r.lex[i])); console.log('      v378-FIX: ' + r.moved + ' of ' + r.n + ' entries change places · twin 0 differences');
+  });
   // <<< v378-FIX-B
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));

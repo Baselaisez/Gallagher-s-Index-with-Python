@@ -13452,10 +13452,10 @@ class RootFinder {
   static corpusIndex(){
     if (this._index) return this._index;
     this._index = [];
-    const seen = new Set();
+    const seen = new Map();   // the lexeme, and how many stories recite it (v378-FIX)
     STORIES.forEach(st => Object.entries(st.morph || {}).forEach(([lex, m]) => {
-      if (seen.has(lex)) return;
-      seen.add(lex);
+      if (seen.has(lex)) { seen.set(lex, seen.get(lex) + 1); return; }
+      seen.set(lex, 1);
       const e = st.glossary[lex];
       if (!e || !e.root) return;
       // (wave 129) a glossary entry without «form» no longer leaves the index blind: the morphology recites the form
@@ -13464,8 +13464,15 @@ class RootFinder {
       this._index.push({ lex, m, root: e.root, lemma: e.lemma, form: form129,
                          bab: m.bab || null, gloss: e.gloss });
     }));
+    if (this.sense378) this.order378(this._index, seen);
     return this._index;
   }
+  /* (v378-FIX) TWO SENSES OF ONE VERB. «عَادَ» is «to return» in sixteen stories and «to visit the sick» in six; the shelf's order is the alphabet's, so one new
+     tale at its head gave every «عاد» the rarer sense (and with it an object: «عَادَ الْمُدَّعِيَ»). The entries of one lemma, root and form stand in the order of how
+     many stories recite them; equals keep their order, and every other entry keeps its place. `sense378 = false` before the index is built gives the older order. */
+  static sense378 = true;
+  static order378(idx, stories){ const at = new Map(); idx.forEach((x, i) => { const k = x.lemma + "|" + x.root + "|" + x.form, a = at.get(k); if (a) a.push(i); else at.set(k, [i]); });
+    for (const a of at.values()) { if (a.length < 2) continue; const e = a.map(i => idx[i]).sort((p, q) => stories.get(q.lex) - stories.get(p.lex)); a.forEach((i, j) => { idx[i] = e[j]; }); } }
   /* (v375-WEB) the index's entries of one lemma, in the index's order: twenty-odd rules asked the whole index for the first one (3,000 entries, 150 times a
      sentence). by375 "nfc": the lemma in NFC; "mazi": the first cell of the past in NFC. Built once an index */
   static _by375 = null;

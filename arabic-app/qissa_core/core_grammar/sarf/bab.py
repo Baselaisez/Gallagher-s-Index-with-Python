@@ -135,21 +135,39 @@ class ShelfIndex:
     @classmethod
     def from_content(cls, content_dir: Path) -> "ShelfIndex":
         idx = cls()
-        seen: set = set()
+        seen: Dict[str, int] = {}
+        forms: Dict[str, str] = {}
         for pkg in cls.packages(content_dir):
             mpath, gpath = pkg / "morphology.json", pkg / "glossary.json"
             if not mpath.is_file() or not gpath.is_file():
                 continue
             glossary = json.loads(gpath.read_text(encoding="utf-8")).get("entries", {})
             for lex, m in json.loads(mpath.read_text(encoding="utf-8")).get("verbs", {}).items():
-                if lex in seen:
+                seen[lex] = seen.get(lex, 0) + 1
+                if seen[lex] > 1:
                     continue
-                seen.add(lex)
                 e = glossary.get(lex)
                 if not isinstance(e, dict) or not e.get("root"):
                     continue
                 idx.verbs.append(ShelfVerb(lex, str(e["root"]), str(e.get("lemma", "")), m, pkg.name))
+                form = e.get("form")
+                if not form:
+                    at = attested(m)
+                    form = at.form if at else None
+                forms[lex] = str(form)
+        idx.order_senses(seen, forms)
         return idx
+
+    def order_senses(self, stories: Dict[str, int], forms: Dict[str, str]) -> None:
+        """The twin of ``RootFinder.order378``: the senses of one verb (one lemma, root and form) stand by how many stories recite them,
+        equals in the shelf's order; every other entry keeps its place."""
+        at: Dict[tuple, List[int]] = {}
+        for i, v in enumerate(self.verbs):
+            at.setdefault((v.lemma, v.root, forms[v.lex]), []).append(i)
+        for places in at.values():
+            if len(places) > 1:
+                for i, v in zip(places, sorted((self.verbs[i] for i in places), key=lambda v: -stories[v.lex])):
+                    self.verbs[i] = v
 
 
 @dataclass(frozen=True)
