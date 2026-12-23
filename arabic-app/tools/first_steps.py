@@ -8,7 +8,7 @@
   3  a question has two to four different options and exactly one right one; what it uses was shown on a screen before it;
   4  one new thing at a time: between two screens that bring something new there is at least one question;
   5  the closing sentence is the story's own tokens, letter for letter; every text is there in English and Turkish.
-  7  a changed form (ال, tanwin, an attached pronoun, a person of the past verb) is built here again from its word by rule and must be the one written out; an ending
+  7  a changed form (ال, tanwin, an attached pronoun, a person of the past verb, a line of verb, doer and done-to) is built here again from its word by rule and must be the one written out; an ending
      asked for is asked among forms that share the rest of the word; a form is asked only after its kind had a screen of its own;
   6  the page draws near and far with a dot and a dotted line only: no person, face, hand or silhouette (the owner's picture rule);
 """
@@ -26,7 +26,7 @@ def l12():
 
 
 SUN = "تثدذرزسشصضطظلن"
-PRO = {"h": "هُ", "ha": "هَا", "ka": "كَ", "i": "ي"}; PER = {"v3m": "", "v3f": "تْ", "v2m": "تَ", "v2f": "تِ", "v1": "تُ"}
+PRO = {"h": "هُ", "ha": "هَا", "ka": "كَ", "i": "ي"}; PRE = {"fi": "فِي", "ila": "إِلَى", "ala": "عَلَى"}; VOW = {"u": "\u064F", "a": "\u064E", "i": "\u0650"}; PER = {"v3m": "", "v3f": "تْ", "v2m": "تَ", "v2f": "تِ", "v1": "تُ"}
 
 
 def form(t, w, near, verb):
@@ -36,6 +36,7 @@ def form(t, w, near, verb):
     if t == "q": return near
     al = ("ال" + w[0] + "\u0651" + w[1:-1] if w[0] in SUN else "الْ" + w[:-1]) + "\u064F"
     if t == "l": return al
+    if t in PRE: return PRE[t] + " " + al[:-1] + "\u0650"
     if t == "d": return near.split()[0] + " " + al
     return w[:-1] + ("\u0650" if t == "i" else "\u064F") + PRO[t]
 
@@ -57,12 +58,18 @@ def check():
         if w["near"] != dem[w["g"], 0] + " " + w["ar"] or w["far"] != dem[w["g"], 1] + " " + w["ar"]: bad.append(f"{k}: near/far")
         for l in ("en", "tr"):
             if not w.get(l): bad.append(f"{k}: {l}")
-    F, V = D["forms"], D["verbs"]
+    F, V, LN = D["forms"], D["verbs"], D["lines"]
     for k, v in V.items():
         if not any(e["lemma"] == v["ar"] for e in gl.get(v["lex"], [])): bad.append(f"{k}: {v['ar']} is no verb of a story of level 1–2")
     for k, f in F.items():
+        if f["b"] in LN:   # verb, doer, done-to: the doer ends in ḍamma, the other in fatḥa, whichever stands first; the doer is masculine (the verb is «he did»)
+            q = LN[f["b"]]; a, b = form("l", W[q["s"]]["ar"], "", 0), form("l", W[q["o"]]["ar"], "", 0)[:-1] + "\u064E"
+            if k != f["b"] + "." + f["t"] or f["ar"] != {"vs": f"{V[q['v']]['ar']} {a} {b}", "vo": f"{V[q['v']]['ar']} {b} {a}", "vi": f"{V['dhahaba']['ar']} {a} {PRE['ila']} {b[:-1]}\u0650"}[f["t"]] or f["d"] != a or W[q["s"]]["g"] != "m" or q["s"] == q["o"]: bad.append(f"{k}: {f['ar']} is not what the rule gives")
+            if not (f.get("en") and f.get("tr")): bad.append(f"{k}: a text")
+            continue
         w = W.get(f["b"]) or V[f["b"]]
         if k != f["b"] + "." + f["t"] or f["ar"] != form(f["t"], w["ar"], w.get("near", ""), f["b"] in V): bad.append(f"{k}: {f['ar']} is not what the rule gives")
+        if f.get("p") != PRE.get(f["t"]): bad.append(f"{k}: the small word in front")
         if "s" in f and f["s"].rstrip("ـ") + f["e"].lstrip("ـ") != f["ar"]: bad.append(f"{k}: stem + ending")
         if f["t"] in PRO and "ة" in w["ar"]: bad.append(f"{k}: ة before a pronoun needs a step of its own")
         if not (f.get("en") and f.get("tr")): bad.append(f"{k}: a text")
@@ -79,12 +86,20 @@ def check():
                 if k == "card":
                     if n: bad.append(f"{at}: a second new thing before a question")
                     n = 1; kinds.add(f["t"]); continue
-                n = 0; os = [f] + [fk(x) for x in it["x"]]
+                n = 0
+                if k == "end":   # one word of a line shown before, its own ending and one or two of the other two; the line stands there with its meaning
+                    w = f["ar"].split()[it["at"]]; r = next((v for v, c in VOW.items() if w[-1] == c), None)
+                    if not r or not w.startswith("ال") or r in it["x"] or not 1 <= len(it["x"]) <= 2 or len(set(it["x"])) != len(it["x"]) or not set(it["x"]) <= set(VOW): bad.append(f"{at}: the endings")
+                    if f["t"] not in kinds or "end-" + str(r) not in s["why"]: bad.append(f"{at}: its kind or its line")
+                    if f["b"] in W and f["b"] not in met: bad.append(f"{at}: the word «{f['b']}» was not shown before")
+                    continue
+                os = [f] + [fk(x) for x in it["x"]]
+                if any(o["b"] == f["b"] and {o["t"], f["t"]} == {"vs", "vo"} for o in os[1:]): bad.append(f"{at}: two right answers (the same event in the other order)")
                 if not 2 <= len(os) <= 4 or len({o["ar"] for o in os}) != len(os): bad.append(f"{at}: options")
                 if k == "fin" and (len({o.get("s") for o in os}) != 1 or not all(o.get("e") for o in os)): bad.append(f"{at}: the endings do not share a stem")
                 bad += [f"{at}: «{o['ar']}» — its kind was not shown before" for o in os if o["t"] not in kinds]
-                bad += [f"{at}: no line for a wrong answer («{f['t']}»)" for o in os[1:] if o["t"] != f["t"] and f["t"] not in s["why"]]
-                bad += [f"{at}: the word «{o['b']}» was not shown before" for o in os if o["b"] in W and o["b"] not in met]
+                bad += [f"{at}: no line for a wrong answer («{f['t']}»)" for o in os[1:] if (f.get("d") or o["t"] != f["t"]) and f["t"] not in s["why"]]
+                bad += [f"{at}: the word «{o['b']}» was not shown before" for o in os if (o["b"] in W and o["b"] not in met) or (o["b"] in LN and not {LN[o["b"]]["s"], LN[o["b"]]["o"]} <= met)]
                 continue
             w, far = it["w"], it.get("far"); W[P.get(w, w)]
             if k in ("see", "say"):

@@ -21,7 +21,15 @@
   "kataba": { "lex": "kataba", "ar": "كَتَبَ" },
   "fataha": { "lex": "fataha", "ar": "فَتَحَ" },
   "dakhala": { "lex": "dakhala", "ar": "دَخَلَ" },
-  "samia": { "lex": "samia", "ar": "سَمِعَ" }
+  "samia": { "lex": "samia", "ar": "سَمِعَ" },
+  "raa": { "lex": "raa", "ar": "رَأَى" },
+  "dhahaba": { "lex": "dhahaba", "ar": "ذَهَبَ" }
+ },
+ "lines": {
+  "ah": { "v": "raa", "s": "asad", "o": "himar" },
+  "ha": { "v": "raa", "s": "himar", "o": "asad" },
+  "an": { "v": "raa", "s": "asad", "o": "naqa" },
+  "hn": { "v": "raa", "s": "himar", "o": "naqa" }
  },
  "forms": {
   "kitab.t": { "ar": "كِتَابٌ", "en": "a book", "tr": "bir kitap", "t": "t", "b": "kitab" },
@@ -83,7 +91,28 @@
   "samia.v3f": { "ar": "سَمِعَتْ", "en": "she heard", "tr": "duydu (o, kadın)", "t": "v3f", "b": "samia" },
   "samia.v2m": { "ar": "سَمِعْتَ", "en": "you heard (to a man)", "tr": "duydun (erkeğe)", "t": "v2m", "b": "samia", "s": "سَمِعْـ", "e": "ـتَ" },
   "samia.v2f": { "ar": "سَمِعْتِ", "en": "you heard (to a woman)", "tr": "duydun (kadına)", "t": "v2f", "b": "samia", "s": "سَمِعْـ", "e": "ـتِ" },
-  "samia.v1": { "ar": "سَمِعْتُ", "en": "I heard", "tr": "duydum", "t": "v1", "b": "samia", "s": "سَمِعْـ", "e": "ـتُ" }
+  "samia.v1": { "ar": "سَمِعْتُ", "en": "I heard", "tr": "duydum", "t": "v1", "b": "samia", "s": "سَمِعْـ", "e": "ـتُ" },
+  "dhahaba.v3m": { "ar": "ذَهَبَ", "en": "he went", "tr": "gitti (o, erkek)", "t": "v3m", "b": "dhahaba" },
+  "raa.v3m": { "ar": "رَأَى", "en": "he saw", "tr": "gördü (o, erkek)", "t": "v3m", "b": "raa" },
+  "ah.vs": { "ar": "رَأَى الْأَسَدُ الْحِمَارَ", "en": "The lion saw the donkey.", "tr": "Aslan eşeği gördü.", "t": "vs", "b": "ah", "d": "الْأَسَدُ" },
+  "ah.vo": { "ar": "رَأَى الْحِمَارَ الْأَسَدُ", "en": "It was the lion that saw the donkey.", "tr": "Eşeği aslan gördü.", "t": "vo", "b": "ah", "d": "الْأَسَدُ" },
+  "ha.vs": { "ar": "رَأَى الْحِمَارُ الْأَسَدَ", "en": "The donkey saw the lion.", "tr": "Eşek aslanı gördü.", "t": "vs", "b": "ha", "d": "الْحِمَارُ" },
+  "ha.vo": { "ar": "رَأَى الْأَسَدَ الْحِمَارُ", "en": "It was the donkey that saw the lion.", "tr": "Aslanı eşek gördü.", "t": "vo", "b": "ha", "d": "الْحِمَارُ" },
+  "an.vs": { "ar": "رَأَى الْأَسَدُ النَّاقَةَ", "en": "The lion saw the she-camel.", "tr": "Aslan dişi deveyi gördü.", "t": "vs", "b": "an", "d": "الْأَسَدُ" },
+  "hn.vs": { "ar": "رَأَى الْحِمَارُ النَّاقَةَ", "en": "The donkey saw the she-camel.", "tr": "Eşek dişi deveyi gördü.", "t": "vs", "b": "hn", "d": "الْحِمَارُ" },
+  "ah.vi": { "ar": "ذَهَبَ الْأَسَدُ إِلَى الْحِمَارِ", "en": "The lion went to the donkey.", "tr": "Aslan eşeğe gitti.", "t": "vi", "b": "ah", "d": "الْأَسَدُ" },
+  "ha.vi": { "ar": "ذَهَبَ الْحِمَارُ إِلَى الْأَسَدِ", "en": "The donkey went to the lion.", "tr": "Eşek aslana gitti.", "t": "vi", "b": "ha", "d": "الْحِمَارُ" },
+  "kitab.fi": { "ar": "فِي الْكِتَابِ", "en": "in the book", "tr": "kitapta", "t": "fi", "b": "kitab", "p": "فِي" },
+  "kitab.ala": { "ar": "عَلَى الْكِتَابِ", "en": "on the book", "tr": "kitabın üzerinde", "t": "ala", "b": "kitab", "p": "عَلَى" },
+  "kitab.ila": { "ar": "إِلَى الْكِتَابِ", "en": "to the book", "tr": "kitaba", "t": "ila", "b": "kitab", "p": "إِلَى" },
+  "safina.fi": { "ar": "فِي السَّفِينَةِ", "en": "in the ship", "tr": "gemide", "t": "fi", "b": "safina", "p": "فِي" },
+  "safina.ala": { "ar": "عَلَى السَّفِينَةِ", "en": "on the ship", "tr": "geminin üzerinde", "t": "ala", "b": "safina", "p": "عَلَى" },
+  "safina.ila": { "ar": "إِلَى السَّفِينَةِ", "en": "to the ship", "tr": "gemiye", "t": "ila", "b": "safina", "p": "إِلَى" },
+  "himar.ala": { "ar": "عَلَى الْحِمَارِ", "en": "on the donkey", "tr": "eşeğin üzerinde", "t": "ala", "b": "himar", "p": "عَلَى" },
+  "himar.ila": { "ar": "إِلَى الْحِمَارِ", "en": "to the donkey", "tr": "eşeğe", "t": "ila", "b": "himar", "p": "إِلَى" },
+  "shajara.ala": { "ar": "عَلَى الشَّجَرَةِ", "en": "on the tree", "tr": "ağacın üzerinde", "t": "ala", "b": "shajara", "p": "عَلَى" },
+  "shajara.ila": { "ar": "إِلَى الشَّجَرَةِ", "en": "to the tree", "tr": "ağaca", "t": "ila", "b": "shajara", "p": "إِلَى" },
+  "bab.ila": { "ar": "إِلَى الْبَابِ", "en": "to the door", "tr": "kapıya", "t": "ila", "b": "bab", "p": "إِلَى" }
  },
  "steps": [
   {
@@ -244,6 +273,94 @@
    },
    "name": { "en": "In your books: this is the past, māḍī. The Emsile goes in this order: ghāʾib (he), ghāʾiba (she), mukhāṭab (you, m.), mukhāṭaba (you, f.), mutakallim (I); the dual and the plural stand between them.", "tr": "Kitaplarındaki adı mâzî fiildir. Emsile’nin sırası da budur: gâib, gâibe, muhâtab, muhâtaba, mütekellim; aralarında ikil ve çoğullar durur." },
    "end": { "st": "sahl-al-arnab-wa-al-dabb", "ch": 1, "sen": "s6", "from": 0, "to": 2, "ar": "قَالَتْ: وَجَدْتُ تَمْرَةً", "en": "She said: I found a date.", "tr": "Tavşan dedi ki: Bir hurma buldum.", "w": [{ "ar": "قَالَتْ", "en": "she said", "tr": "dedi (o, dişi)" }, { "ar": "وَجَدْتُ", "en": "I found", "tr": "buldum" }, { "ar": "تَمْرَةً", "en": "a date", "tr": "bir hurma" }], "say": { "en": "Two endings in one line: ـتْ, she; ـتُ, I.", "tr": "Bir satırda iki son: ـتْ, o; ـتُ, ben." } }
+  },
+  {
+   "id": "kim-kimi", "ar": "رَأَى الْأَسَدُ", "en": "Who, and whom?", "tr": "Kim, kimi?", "min": 4,
+   "aim": { "en": "Tell from the last vowel who did it and to whom it was done", "tr": "İşi kimin yaptığını, kime yapıldığını son harekeden anla" },
+   "terms": ["fail", "maful"],
+   "pool": { "l": ["ah", "ha"] },
+   "items": [
+    { "k": "card", "f": "raa.v3m", "known": 1, "note": { "en": "One more verb: he did it.", "tr": "Bir fiil daha: o yaptı (erkek)." } },
+    { "k": "f2g", "f": "raa.v3m", "x": ["samia.v3m"], "ph": "half" },
+    { "k": "card", "f": "$l0.vs", "note": { "en": "The one who saw ends in ـُ, the ending you know. The one who was seen ends in ـَ: that is new.", "tr": "Gören ـُ ile bitiyor, bunu biliyorsun. Görülen ـَ ile bitiyor, yeni olan bu." } },
+    { "k": "f2g", "f": "$l0.vs", "x": ["$l1.vs"], "ph": "half" },
+    { "k": "g2f", "f": "$l1.vs", "x": ["$l0.vs"], "ph": "half" },
+    { "k": "card", "f": "$l0.vo", "note": { "en": "The two have changed places, their endings have not: the one who saw still ends in ـُ.", "tr": "İkisi yer değiştirdi, sonları değişmedi: gören yine ـُ ile bitiyor." } },
+    { "k": "f2g", "f": "$l0.vo", "x": ["$l1.vo"], "ph": "half" },
+    { "k": "g2f", "f": "bab.ha", "x": ["bab.h", "bab.ka"], "old": 1 },
+    { "k": "f2g", "f": "an.vs", "x": ["hn.vs", "ah.vs"] },
+    { "k": "g2f", "f": "$l1.vs", "x": ["$l0.vs", "$l0.vo"] },
+    { "k": "f2g", "f": "$l1.vo", "x": ["$l0.vs"] },
+    { "k": "g2f", "f": "$l0.vs", "x": ["$l1.vs", "$l1.vo"] }
+   ],
+   "why": {
+    "vs": { "en": "The one who saw ends in ـُ: {d}.", "tr": "Gören, sonu ـُ olandır: {d}." },
+    "vo": { "en": "The place does not tell, the ending does: {d} ends in ـُ.", "tr": "Yere değil sona bak: ـُ ile biten {d}." },
+    "v3m": { "en": "{w} has no added ت: he.", "tr": "{w}: sonuna ت eklenmemiş, o (erkek)." },
+    "ha": { "en": "{w} ends in ـهَا: hers.", "tr": "{w}: sonunda ـهَا var, onun (kadın)." }
+   },
+   "name": { "en": "In your books: the one who did it is the fāʿil, marfūʿ, here with ḍamma; the one it was done to is the mafʿūl bihi, manṣūb, here with fatḥa. The change at the end of a word is iʿrāb.", "tr": "Kitaplarındaki adları: işi yapan fâildir, merfûdur, burada işareti ötre; işin yapıldığı mef‘ûlün bihtir, mansûbdur, burada işareti üstün. Kelimenin sonundaki bu değişmenin adı i‘râbdır." },
+   "end": { "st": "al-ghurab-wa-al-thalab", "ch": 2, "sen": "s1", "from": 0, "to": 2, "ar": "رَأَى الثَّعْلَبُ الْجُبْنَ", "en": "The fox saw the cheese.", "tr": "Tilki peyniri gördü.", "w": [{ "ar": "الثَّعْلَبُ", "en": "the fox", "tr": "tilki" }, { "ar": "الْجُبْنَ", "en": "the cheese", "tr": "peyniri" }], "say": { "en": "ـُ on the fox, ـَ on the cheese: who saw, and what was seen.", "tr": "Tilkide ـُ, peynirde ـَ: gören ve görülen." } }
+  },
+  {
+   "id": "nerede", "ar": "فِي السَّفِينَةِ", "en": "Where, and where to?", "tr": "Nerede, nereye?", "min": 4,
+   "aim": { "en": "Read فِي, إِلَى and عَلَى, and see what they do to the next word", "tr": "فِي, إِلَى, عَلَى kelimelerini oku, sonraki kelimeye ne yaptıklarını gör" },
+   "pool": { "c": ["kitab", "safina"], "a": ["himar", "shajara"] },
+   "items": [
+    { "k": "card", "f": "$c0.fi", "note": { "en": "فِي: in. After it the last vowel of the word is ـِ.", "tr": "فِي: içinde. Ondan sonra gelen kelimenin son harekesi ـِ olur." } },
+    { "k": "f2g", "f": "$c1.fi", "x": ["$c1.l"], "ph": "half" },
+    { "k": "card", "f": "bab.ila", "note": { "en": "إِلَى: to, towards. Again the last vowel is ـِ.", "tr": "إِلَى: bir yere doğru. Son hareke yine ـِ." } },
+    { "k": "g2f", "f": "$a0.ila", "x": ["$a0.l"], "ph": "half" },
+    { "k": "card", "f": "$a0.ala", "note": { "en": "عَلَى: on. The last vowel is ـِ here too.", "tr": "عَلَى: üzerinde. Burada da son hareke ـِ." } },
+    { "k": "f2g", "f": "$a1.ala", "x": ["$a1.ila"], "ph": "half" },
+    { "k": "f2g", "f": "ah.vs", "x": ["ha.vs"], "old": 1 },
+    { "k": "end", "f": "$c1.fi", "at": 1, "x": ["u"], "ph": "half" },
+    { "k": "g2f", "f": "$c0.ala", "x": ["$c0.fi", "$c0.ila"] },
+    { "k": "end", "f": "bab.ila", "at": 1, "x": ["u", "a"] },
+    { "k": "f2g", "f": "$a0.ala", "x": ["$a0.ila", "$a1.ala"] },
+    { "k": "end", "f": "$a1.ala", "at": 1, "x": ["a", "u"] }
+   ],
+   "why": {
+    "fi": { "en": "فِي in front means in: {g}.", "tr": "Önünde فِي var, içinde demek: {g}." },
+    "ila": { "en": "إِلَى in front means to: {g}.", "tr": "Önünde إِلَى var, bir yere doğru: {g}." },
+    "ala": { "en": "عَلَى in front means on: {g}.", "tr": "Önünde عَلَى var, üzerinde demek: {g}." },
+    "vs": { "en": "The one who saw ends in ـُ: {d}.", "tr": "Gören, sonu ـُ olandır: {d}." },
+    "end-i": { "en": "After {p} the last vowel is ـِ: {w}.", "tr": "Önünde {p} var, son hareke ـِ olur: {w}." }
+   },
+   "name": { "en": "In your books: فِي, إِلَى and عَلَى are ḥurūf jarr; the noun after them is majrūr, here with kasra.", "tr": "Kitaplarındaki adları: فِي, إِلَى, عَلَى harf-i cerdir; ardından gelen isim mecrûrdur, burada işareti esre." },
+   "end": { "st": "yunus-wa-al-hut", "ch": 1, "sen": "s5", "from": 0, "to": 3, "ar": "خَافَ النَّاسُ فِي السَّفِينَةِ", "en": "The people on the ship were afraid.", "tr": "Gemideki insanlar korktu.", "w": [{ "ar": "خَافَ", "en": "was afraid", "tr": "korktu" }, { "ar": "النَّاسُ", "en": "the people", "tr": "insanlar" }], "say": { "en": "ـُ on the people: they were afraid. ـِ on the ship: it comes after فِي.", "tr": "النَّاسُ: ـُ ile, korkan onlar. السَّفِينَةِ: ـِ ile, çünkü فِي’den sonra geliyor." } }
+  },
+  {
+   "id": "son-hareke", "ar": "الْأَسَدُ", "en": "What the last vowel says", "tr": "Son hareke ne söyler?", "min": 5,
+   "aim": { "en": "Give one word its right ending in three places", "tr": "Aynı kelimeye üç yerde doğru sonu ver" },
+   "terms": ["fail", "maful"],
+   "pool": { "l": ["ah", "ha"] },
+   "items": [
+    { "k": "card", "f": "dhahaba.v3m", "known": 1, "note": { "en": "One more verb: he did it.", "tr": "Bir fiil daha: o yaptı (erkek)." } },
+    { "k": "f2g", "f": "dhahaba.v3m", "x": ["raa.v3m"], "ph": "half" },
+    { "k": "card", "f": "$l0.vi", "note": { "en": "The one who went ends in ـُ. The word after إِلَى ends in ـِ.", "tr": "Giden ـُ ile bitiyor. إِلَى kelimesinden sonraki ـِ ile bitiyor." } },
+    { "k": "f2g", "f": "$l0.vi", "x": ["$l1.vi"], "ph": "half" },
+    { "k": "card", "f": "$l0.vs", "note": { "en": "The same two words again. Who did it: ـُ. To whom it was done: ـَ. After فِي, إِلَى, عَلَى: ـِ.", "tr": "Yine aynı iki kelime. İşi yapan ـُ, işin yapıldığı ـَ; فِي, إِلَى, عَلَى kelimelerinden sonra ـِ." } },
+    { "k": "end", "f": "$l0.vs", "at": 1, "x": ["a"], "ph": "half" },
+    { "k": "end", "f": "$l1.vs", "at": 2, "x": ["u", "i"] },
+    { "k": "g2f", "f": "safina.ala", "x": ["safina.fi", "safina.ila"], "old": 1 },
+    { "k": "end", "f": "$l1.vi", "at": 1, "x": ["a", "i"] },
+    { "k": "end", "f": "$l0.vi", "at": 3, "x": ["u", "a"] },
+    { "k": "f2g", "f": "$l0.vo", "x": ["$l1.vs", "$l1.vi"] },
+    { "k": "end", "f": "$l1.vs", "at": 1, "x": ["a", "i"] },
+    { "k": "end", "f": "an.vs", "at": 2, "x": ["u", "i"] }
+   ],
+   "why": {
+    "vi": { "en": "The one who went ends in ـُ: {d}.", "tr": "Giden, sonu ـُ olandır: {d}." },
+    "vs": { "en": "The one who saw ends in ـُ: {d}.", "tr": "Gören, sonu ـُ olandır: {d}." },
+    "vo": { "en": "The place does not tell, the ending does: {d} ends in ـُ.", "tr": "Yere değil sona bak: ـُ ile biten {d}." },
+    "ala": { "en": "عَلَى in front means on: {g}.", "tr": "Önünde عَلَى var, üzerinde demek: {g}." },
+    "end-u": { "en": "This is the one who did it, so ـُ: {w}.", "tr": "İşi yapan bu, sonu ـُ olur: {w}." },
+    "end-a": { "en": "It was done to this one, so ـَ: {w}.", "tr": "İş buna yapıldı, sonu ـَ olur: {w}." },
+    "end-i": { "en": "After {p} the last vowel is ـِ: {w}.", "tr": "Önünde {p} var, son hareke ـِ olur: {w}." }
+   },
+   "name": { "en": "In your books: ḍamma is a mark of rafʿ, fatḥa of naṣb, kasra of jarr; all of it is iʿrāb. Other marks come later.", "tr": "Kitaplarındaki adları: ötre ref‘in, üstün nasbın, esre cerrin işaretidir; hepsinin adı i‘râbdır. Başka işaretler sonra gelir." },
+   "end": { "st": "kalila-03-al-thawr-al-sadiq", "ch": 1, "sen": "s1", "from": 0, "to": 5, "ar": "ذَهَبَ دِمْنَةُ إِلَى الصَّوْتِ، فَرَأَى الثَّوْرَ", "en": "Dimna went to the voice and saw the bull.", "tr": "Dimne sese gitti ve öküzü gördü.", "w": [{ "ar": "دِمْنَةُ", "en": "Dimna, a name", "tr": "Dimne, bir ad" }, { "ar": "الصَّوْتِ", "en": "the voice", "tr": "ses" }, { "ar": "الثَّوْرَ", "en": "the bull", "tr": "öküz" }], "say": { "en": "Three endings in one line: ـُ, he went; ـِ, after إِلَى; ـَ, he was seen.", "tr": "Bir satırda üç son: ـُ giden, ـِ ise إِلَى’dan sonra gelen, ـَ görülen." } }
   }
  ]
 }
