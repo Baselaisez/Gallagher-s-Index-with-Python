@@ -27171,10 +27171,15 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       const Q = t => { const rs = SentenceAnalyzer.analyze(t); const d = Murib._decide(rs); return d.out.map(x => (x && x.rule) || '').join(','); };
       o.q2 = Q('ومن يغفر الذنوب إلا الله'); o.q2c = Q('يسجد له من في السماوات');
       { const a = SentenceAnalyzer.analyze('من جاء بالحسنة فله عشر أمثالها'), b = SentenceAnalyzer.analyze('خرج من بيته'); o.q3 = [a[0].pk, a[0].q372 || '', a[1].kind, Q('من جاء بالحسنة فله عشر أمثالها').split(',')[0], b[1].pk, b[1].q372 || ''].join(','); }
+      { const G = (t, re) => { const v = DabtEngine.vowel(t, 'full'), i = v.rows.findIndex(x => re.test(stripAr(x.w))); const f = FahmEngine.word(v.rows[i], v.words[i], i, v.rows); return (((f.gloss || {}).en || '').match(/^\w+/) || [''])[0] + (Istilah372.cardHtml(v.rows[i], 'en', v.rows) ? '+' : '-'); };
+        o.sense = [G('والجملة معترضة لا محل لها من الإعراب', /معترضة/), G('والتنازع أن يتوجه عاملان إلى معمول واحد', /التنازع/), G('رأيت الفجر المعترض في الأفق', /المعترض/), G('وقع التنازع بين الشريكين', /التنازع/)].join(' '); }
       return o; });
     const bad = [];
-    if (r.heads !== 30 || r.fed < 20 || r.terms !== 218) bad.push('the table: ' + r.heads + ' heads, ' + r.fed + ' keys fed, ' + r.terms + ' terms (30 / ≥ 20 / 218)');
-    if (r.shadow.length) bad.push('a head shadows a glossary entry: ' + r.shadow.join(' '));
+    /* (v379) a story may bring a head into its own glossary; the glossary's word then answers for the citation form and the head gives only the forms the glossary lacks («مُعْتَرِضَة»). Two so far, both with
+       the everyday meaning: «مُعْتَرِض» «lying across» (kitab-al-salat-al-mawaqit), «تَنَازُع» «quarrelling» (fiqh-mukhtar-al-sulh). They count as fed keys of the shelf's. */
+    if (r.heads !== 30 || r.fed + r.shadow.length < 20 || r.terms !== 218) bad.push('the table: ' + r.heads + ' heads, ' + r.fed + ' keys fed, ' + r.terms + ' terms (30 / ≥ 20 / 218)');
+    if (r.sense !== 'parenthetical+ contention- lying- contending-') bad.push('a head a story owns too: the term\'s sense in the grammarians\' prose, the story\'s in a story: ' + r.sense);
+    if ([...r.shadow].sort().join(' ') !== 'تَنَازُع مُعْتَرِض') bad.push('the heads a glossary owns, by word: ' + r.shadow.join(' '));
     if (r.book.length) bad.push('the books\' scale written where the rule computes one: ' + r.book.join(' '));
     if (r.look.join(' ') !== 'مَحْذُوف:fem مُبْتَدَأ:masc مَنْصُوب:masc ثَانٍ:fem مُسْتَأْنَف:fem ') bad.push('the peel: ' + JSON.stringify(r.look));
     if (r.lem[1] !== 'زَائِد|lexicon' || r.lem[2] !== 'مَنْصُوب|istilah372' || !/^مُسْتَأْنَف\|/.test(r.lem[6] || '')) bad.push('the analyzer\'s last pass: ' + JSON.stringify(r.lem));

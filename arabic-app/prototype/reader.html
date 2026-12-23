@@ -17491,8 +17491,17 @@ class Istilah372 {
       const wz = n.wazn || (n.root ? this.mizan(n.lemma, n.root) : ""); if (wz) r.wazn372 = wz;
       r.lex372 = via;
     } catch (e) {} });
+    try { this.prose379(rows).forEach(([i, e]) => { const r = rows[i]; r.lemma = e.lemma; r.gloss = e.gloss; if (e.root) r.root = e.root; r.wazn372 = e.wazn; r.lex372 = "istilah372"; r.term379 = e; }); } catch (e) {}
     return rows;
   }
+  /* (v379-QWD) A HEAD A STORY OWNS TOO has two senses: «مُعْتَرِض» is «lying across» in the fiqh chapter of the prayer's times and «parenthetical» in the grammarians' books, «تَنَازُع» a quarrel and two governors
+     reaching for one word. The glossary's sense answers in a story; in the grammarians' own prose (it and one term more in the sentence, metaCount's measure) the head's does. Switch Istilah372.off379 */
+  static off379 = false;
+  static owned379(e){ if (this.off379 || e.hold) return false; try { const x = RootFinder.nounIndex().get(this.bare(e.cit)); return !!x && x.via !== "istilah372"; } catch (q) { return false; } }
+  static prose379(rows){ const at = []; if (this.off379) return at;
+    (rows || []).forEach((r, i) => { if (!r || !String(r.kind || "").startsWith("noun") || r.pk || r.enc) return; const h = this.lookup(this.nfc(r.w).replace(/[«»"“”،؛.:!؟()\[\]\s]/g, "")); if (!h || !this.owned379(h.e)) return;
+      if (rows.some((x, j) => j !== i && this.termOf(x))) at.push([i, h.e]); });
+    return at; }
   /* the Jumla card's line: a word that is one of the grammarians' terms is named as one — its kind, the office it names, its meaning
      (iarab_terms.json gives the meaning in English; a head of this table carries its Turkish gloss) */
   static CAT = { office: { en: "an iʿrāb office", tr: "i'râb görevi" }, case: { en: "a case or its sign", tr: "i'râb hâli ya da alâmeti" },
@@ -17522,7 +17531,7 @@ class Istilah372 {
   static metaCount(rows){ if (!rows) return 0; const M = this._mc || (this._mc = new WeakMap()); if (M.has(rows)) return M.get(rows); let n = 0; try { rows.forEach(x => { if (this.termOf(x)) n++; }); } catch (e) {} M.set(rows, n); return n; }
   static cardHtml(r, lang, rows){
     let x = null; try { x = this.termOf(r); } catch (e) { x = null; } if (!x) return "";
-    if (!x.head && this.metaCount(rows) < 2) return "";
+    if ((!x.head || this.owned379(x.head)) && this.metaCount(rows) < 2) return "";
     const L = lang === "tr" ? 1 : 0, cat = this.CAT[x.t.category] || null, lab = x.t.label && this.LABEL[x.t.label] ? this.LABEL[x.t.label][L] : "";
     const mean = L ? (x.head && x.head.gloss.tr ? x.head.gloss.tr : "") : (x.t.meaning || "");
     const esc = typeof escapeAttr === "function" ? escapeAttr : (v => String(v));
@@ -22012,6 +22021,7 @@ class FahmEngine {
         else if (/^[بلك]/.test(core0) && !/^(ب|ل|ك)$/.test(core0)) { const rest = core0.slice(1).replace(/^ال/, "").replace(/(هما|كما|هم|هن|كم|كن|نا|ها|ه|ك|ني|ي)$/, ""); if (lb !== core0.replace(/^ال/, "") && (lb === rest || (e.plural && this.bare(e.plural) === rest) || rest.length >= 3 && lb.replace(/^ال/, "") === rest.replace(/ه$/, "ة").replace(/^ال/, ""))) { const { byBare } = this.index(); o.clitic = byBare.get(core0[0]) || null; if (/^ال/.test(core0.slice(1))) o.al = true; } }
         if (e.plural && this.bare(e.plural) === hb && lb !== hb) o.num = "pl"; }
       else if (r.lemma && r.gloss) { o.lemma = r.lemma; o.gloss = r.gloss; o.pos = r.kind === "verb" ? "verb" : "noun"; o.how = r.cell ? "cell" : "root"; o.root = r.root || null; }
+      if (r.term379 && o.kind !== "particle") { o.lemma = r.lemma; o.gloss = r.gloss; o.pos = "noun"; o.how = "lexicon"; o.root = r.root || null; }   /* (v379-QWD) the term's sense in the grammarians' prose */
       else { const p = this.particle(w); if (p && p.e) { o.lemma = p.e.lemma; o.gloss = p.e.gloss; o.pos = p.e.pos; o.pron = p.pron || ""; o.how = "lexicon"; o.kind = "particle"; } }
     }
     // (wave 158) the derivation engine: a noun that the rules can BUILD from a recited verb is read by its wazn — where the
