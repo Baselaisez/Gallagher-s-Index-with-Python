@@ -57655,11 +57655,11 @@ Door369.cls = function (m) { const C = COVERS369; if (!m || !(C.pic[m] || C.wait
 // the collections' pictures) and puts the others into ONE file, data/c1-<hash>.bin; COVERS369.wait says so. It is asked for the moment the first
 // card stands, before the late code; a visitor whose offline cache already has it gets it while the skeleton is still up. Until then such a card has
 // its class and its place and shows the tile's ground colour: nothing moves, the picture is painted in when its rule comes (one style pass).
-const Cov375 = { busy: false, owed: false,
+const Cov375 = { busy: false, owed: false, again: 4000,
   // what this visitor's own door shows first is not in the code: the story he read last, or a shelf order he chose himself — then the file is asked for at once, not after the first card
   named(){ const C = COVERS369, m = (C.st[state.lastRead] || "").split(" ")[0]; return !!(m && !C.pic[m]) || state.libSort !== "level"; },
   get(early){ const C = COVERS369, S = window.__qissaSlices341; if (!C.wait) return; if (!S) { setTimeout(() => this.get(early), 20); return; } if (!S.covers) return; if (this.busy) { if (!early) this.owed = true; return; } this.busy = true;
-    const go = () => Pack375.vars(S.covers).then(() => this.in(), () => { this.busy = false; setTimeout(() => this.get(), 4000); }), no = () => { this.busy = false; if (this.owed) this.get(); };
+    const go = () => Pack375.vars(S.covers).then(() => this.in(), () => { this.busy = false; setTimeout(() => this.get(), this.again); this.again = Math.min(this.again * 2, 60000); })   /* refused: asked again after 4, 8, 16 … 60 s, and on the next visit */, no = () => { this.busy = false; if (this.owed) this.get(); };
     if (!early || this.named()) go(); else if (!window.caches) no(); else caches.open("qissa-data").then(c => c.match(Pack375.pick(S.covers))).then(h => h ? go() : no(), no); },
   in(){ const C = COVERS369; Object.assign(C.pic, window.COVERS375); delete window.COVERS375; C.wait = 0; const el = Door369.sheet && Door369.sheet.ownerNode;
     if (el) { el.textContent = Object.keys(C.pic).map(k => `.cv369.m-${k}{background-image:url("${Bmp369.url[k] || C.pic[k]}")}`).join("\n"); Door369.sheet = el.sheet; } window.__cov375 = performance.now(); },
