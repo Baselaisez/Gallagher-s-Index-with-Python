@@ -23919,3 +23919,9 @@ stops it with the command to run, but another branch's page would be read withou
 
 Do not merge such a branch with a bare `git merge` or with GitHub's button. An open branch that must take in the integration branch: `git -c merge.renormalize=true merge tmp/intNNN`, then build.
 Do not set `merge.renormalize` in the git config: all worktrees share it. **This change itself** goes in the other way round (the old tree has no filter yet): on `tmp/size380` run `bash tools/merge_branch.sh tmp/intNNN`, then in the integration tree `git merge --ff-only tmp/size380` and build.
+
+**Proved by hash, without a browser** (base a9a78e65): the page after the new build, in an empty worktree, in a `git clone --depth 1` and after a switch back from another branch is the old page (sha256 462aae43…); the learner's site (324 files, minified) and the plain
+split that the suite and Android use (36 files) are equal to the old tools' file for file; the A/B base is right by all three ways; blame of the 53,001 lines 4000–57000 did not move. A branch with whole pages (tmp/int378 at 9bf35279) merged without a conflict and
+gave its own committed page byte for byte. In a trial clone the 43 waiting commits of tmp/sto376 and tmp/bal379 were slimmed (105.2 → 8.1 MB, only the page changed); tmp/sto376 then merged without a conflict (256 stories, a second build changes nothing), tmp/bal379 stops at
+`DESIGN.md`, `smoke_test.js` and `reader.html` (3 places). **Still open, only a browser shows it**: the full suite with the changed first lines of `smoke_test.js` and `smoke_shards.py`, and its speed A/B check.
+On disk the page goes on growing (105.1 MB with the twelve tales), and a build still takes about 1.6 GB of memory. The next step, when that hurts, is story files beside the page.

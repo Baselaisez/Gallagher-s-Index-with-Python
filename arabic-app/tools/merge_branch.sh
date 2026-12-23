@@ -85,7 +85,7 @@ if [ "$REBUILD" = 1 ]; then
   git add -- "$PRE/prototype/reader.html" "$PRE/content/page_data.lock.json" "$PRE/content/catalog.json" "$PRE/content/user-uploads/deeds-are-by-intentions/reader.html" 2>/dev/null || true
 fi
 
-if { git diff --name-only "$BASE" HEAD; git diff --name-only "$BASE" "$BR"; } | grep -qE "$MODEL_RE"; then
+if { git diff --name-only "$BASE" HEAD; git diff --name-only "$BASE" "$BR"; } | grep -E "$MODEL_RE" >/dev/null; then   # not grep -q: it ends early, git then dies of a closed pipe, and pipefail read that as «no»
   echo "== a model, a fitted table or the corpus they are fitted on moved on a side of this merge. Run the refit chain"
   echo "   (tools/release.py REFIT), from $PRE/, then python3 tools/release.py --check:"
   ( cd "$APP" && python3 -c "import importlib.util as u; s=u.spec_from_file_location('r','tools/release.py'); m=u.module_from_spec(s); s.loader.exec_module(m); print('   ' + m.REFIT)" )
