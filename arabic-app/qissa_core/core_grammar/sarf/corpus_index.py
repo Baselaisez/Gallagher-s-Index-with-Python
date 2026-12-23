@@ -634,6 +634,37 @@ class VerbIndex:
         return hit if hit is not None and hit.cell.tense in ("mazi", "majhulMazi") else None
 
 
+@dataclass(frozen=True)
+class PageFault:
+    """A word the page answers wrongly, and the twin with it: what it is given, what it is, and the rule the page breaks."""
+
+    word: str
+    given: Optional[Tuple[str, str, str]]   # lemma, tense, the cell's form; None: not found
+    right: str
+    rule: str
+    cite: str
+
+
+#: kept on purpose (a twin answers as its page does); test_verb_index holds each, so a mended page shows here first
+FAULTS_KEPT: Tuple[PageFault, ...] = (
+    PageFault("أَجِدْ", ("أَجَادَ", "amr", "أَجِدْ"), "وَجَدَ, «I» of the jussive (لَمْ أَجِدْ)",
+              "لَمْ أَصُنْ لَمْ نَصُنْ: a command yields to a present only inside its own pass, and the «I» of the jussive is built, not stored, so it comes a pass too late", "izzi:L192"),
+    PageFault("نَنْصُرْ", ("نَصَرَ", "mudari", "نَنْصُرُ"), "نَصَرَ, «we» of the jussive",
+              "لَمْ أَصُنْ لَمْ نَصُنْ: the page builds «we» with two fatḥas on its nūn, so the sukūn is never matched exactly", "izzi:L192"),
+    PageFault("ابْنُ", ("بَنَى", "amr", "اِبْنِ"), "the noun اِبْن",
+              "فعل الْأَمر … يبْنى على مَا يجْزم بِهِ مضارعه: the command is built, its end takes no ḍamma; the page asks this of the past alone (طَالِبُ، صَالِحُ too)", "shudhur:L333"),
+    PageFault("سَبَقُونَا", ("بَقِيَ", "mazi", "بَقُوا"), "سَبَقَ, «they» of the past",
+              "يَخْتَصُّ «يَضْرِبُ» بِسَوْفَ وَالسِّينِ: the page takes the sīn of the future off a past", "marah:L247 · izzi:L65"),
+    PageFault("وَفَتَرَ", ("رَأَى", "majzum2", "تَرَ"), "فَتَرَ, «he» of the past", "two joiners are taken off one word", "print"),
+    PageFault("لَهُ", ("وَلِيَ", "amr", "لِ"), "the jarr letter and its pronoun",
+              "قِ، فَيَصِيرُ عَلَى حَرْفٍ وَاحِدٍ: the kasra is the letter's own vowel, and the page holds it free as if it were an ending", "izzi:L279"),
+    PageFault("أَنْ", ("وَنَى", "majzum", "أَنِ"), "the particle of naṣb", "the same: the kasra of أَنِ is the ʿayn's own, no ending a sukūn could stand for", "izzi:L279"),
+    PageFault("تُجْزَوْنَ", None, "جَزَى, «you (pl)» of the passive present",
+              "يُغْزَى … يُغْزَوْنَ: the group's cell is built from a stored passive only where that ends in a ḍamma, never from a nāqiṣ", "maqsud:L707"),
+    PageFault("اقْرَؤُوا", None, "قَرَأَ, «you (pl)» of the command", "a hamza on its wāw is tried on the line (ءُوا) and not on the alif the shelf prints (اِقْرَأُوا)", "print"),
+)
+
+
 class VerbGateOracle:
     """A :class:`~qissa_core.core_grammar.nahw.oracle.GateOracle` whose verbs are this index's: ``corpus_tense`` is answered by the twin, the rest by ``inner``."""
 
@@ -659,4 +690,4 @@ class VerbGateOracle:
         return self.inner.fused_jarr(s)
 
 
-__all__ = ["MostRecitedFirst", "NEVER_A_VERB", "PASSES", "REFUSALS", "ShelfOrder", "ShelfWeight", "VerbEntry", "VerbGateOracle", "VerbHit", "VerbIndex", "VerbOrder"]
+__all__ = ["FAULTS_KEPT", "MostRecitedFirst", "NEVER_A_VERB", "PASSES", "PageFault", "REFUSALS", "ShelfOrder", "ShelfWeight", "VerbEntry", "VerbGateOracle", "VerbHit", "VerbIndex", "VerbOrder"]

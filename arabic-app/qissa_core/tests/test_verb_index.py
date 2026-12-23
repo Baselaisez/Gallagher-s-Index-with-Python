@@ -15,7 +15,7 @@ import unittest
 from qissa_core.core_grammar.nahw.noun_lexicon import NounLexicon
 from qissa_core.core_grammar.nahw.oracle import GivenOracle
 from qissa_core.core_grammar.nahw.text import strip_ar
-from qissa_core.core_grammar.sarf.corpus_index import (NEVER_A_VERB, PASSES, REFUSALS, MostRecitedFirst, ShelfOrder, VerbGateOracle,
+from qissa_core.core_grammar.sarf.corpus_index import (FAULTS_KEPT, NEVER_A_VERB, PASSES, REFUSALS, MostRecitedFirst, ShelfOrder, VerbGateOracle,
                                                        VerbIndex)
 from qissa_core.core_grammar.sarf.paradigm import PERSONS, Paradigm
 from qissa_core.core_grammar.sarf.written_word import RESPELLINGS, WrittenWord, built_end_clashes, sarf_agrees
@@ -115,6 +115,12 @@ class TestOnThePagesRecord(unittest.TestCase):
             for w, by in t["words"]:
                 if by == "verb":
                     self.assertIsNotNone(self.ix.lookup(w), w)
+
+    def test_the_faults_of_the_page_are_kept(self):
+        for f in FAULTS_KEPT:
+            hit = self.ix.lookup(f.word)
+            self.assertEqual(None if hit is None else (hit.lemma, hit.tense, hit.cell.form), f.given, f.word)
+        self.assertEqual((self.ix.lookup("تَأْتِي").cell.also, self.ix.lookup("وَتَأْتِي").cell.also), ((6,), ()))      # «she» and «you»: Marāḥ L287
 
     def test_the_gates_question(self):
         o = VerbGateOracle(GivenOracle(nouns={"كِتَاب": "noun"}), self.ix)
