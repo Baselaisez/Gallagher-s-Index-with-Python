@@ -24,6 +24,17 @@ HEADS = ROOT / "content/rules/istilah372.json"
 NO_TERM = frozenset("التي الذي الذين واللات اللات امري وامري امرء لعله ولعله لعلهم ولعلهم حاله حالها بحاله بحالها علمه علمنا علمت علموا كلامهم كلامه امرها".split())
 
 
+#: a word of a term that is not the term where it stands (v374-QWD, read on al-Jāmī and Qaṭr al-Nadā): concept → does (word, the word before, the word after) say so?
+ELSEWHERE = {
+    "hal": lambda w, p, n: w in ("احوال", "الاحوال", "حال", "حالا", "حالي") and (n in ("الرفع", "النصب", "الجر", "الجزم", "الوقف", "الوصل", "الاضافه", "كونه", "كونها", "التركيب", "الافراد")
+                                                                                 or p in ("في", "علي", "كل", "او", "باي") or w.endswith("احوال")),   # «في حال الرفع», «ماضيا كان أو حالا»
+    "amr": lambda w, p, n: w in ("امور", "الامور", "امورا") or n in ("اخر", "غير", "واحد", "زائد", "مرتقب", "خارج", "معنوي", "لفظي") or p in ("هذا", "اول", "ثاني", "اربعه", "ثلاثه", "خمسه"),
+    "qasam": lambda w, p, n: w in ("قسم", "قسما", "اقسام", "الاقسام", "قسمان", "قسمين", "اقسامه", "اقسامها") or p in ("هذا", "بهذا", "لهذا") or n in ("الاول", "الثاني", "الثالث", "الرابع", "الاخير", "من"),
+    "maqsur-mamdud": lambda w, p, n: w == "القصر",                                      # «يصح القصر»: the restriction, not the shortened alif
+    "marifa": lambda w, p, n: w in ("تعريف", "تعريفه", "تعريفها", "وتعريفه", "لتعريف"),          # «تعريف الكلمة»: its definition
+}
+
+
 @dataclass(frozen=True)
 class Concept:
     id: str
@@ -41,6 +52,7 @@ class Mention:
 
 class Vocabulary:
     def __init__(self, concepts: Sequence[Mapping[str, object]], extra: Sequence[str] = ()) -> None:
+        self.strict = False            # a feed's ``"strict_terms": true``: ELSEWHERE is asked (the four books of v373 are read as they were frozen)
         self.concepts: Dict[str, Concept] = {}
         self._forms: Dict[str, List[Tuple[Tuple[str, ...], Concept]]] = {}
         for c in concepts:
@@ -92,6 +104,10 @@ class Vocabulary:
                     if all(form[j] in self._shapes(f.toks[i + j].n, j == k - 1) for j in range(1, k)):
                         hit = Mention(c, i, i + k)
             if hit:
+                no = ELSEWHERE.get(hit.concept.id) if self.strict else None
+                if no and hit.to == i + 1 and no(f.toks[i].n, f.toks[i - 1].n if i else "", f.toks[i + 1].n if i + 1 < n else ""):
+                    i += 1
+                    continue
                 out.append(hit)
                 i = hit.to
             else:

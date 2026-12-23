@@ -93,6 +93,34 @@ class RuleExtractorTest(unittest.TestCase):
         r = self.read("فتقول في عصفور عصيفير", "التصغير")
         self.assertEqual([(p.t, p.w, p.want) for p in b.pairs(r)], [("tasgir", "عصفور", "عصيفير")])
 
+    def test_a_woven_commentary(self):
+        """al-Jāmī (v374-QWD): “ … ” is the matn, ( … ) after «نحو / قولك» the example; each example's own office."""
+        feed = books()["jami"].feeds[0]
+        self.assertTrue(feed.woven and feed.strict_terms)
+        rs = {r.id: r for r in self.x.file(feed, "jami")}
+        self.assertFalse(self.x.voc.strict)                                        # the reader is as it was for the next book
+        self.assertGreaterEqual(len(rs), 3900)
+        self.assertTrue(all(feed.first <= r.line <= feed.last for r in rs.values()))
+        about = {(a["ar"], a["term"]) for r in rs.values() for a in r.about or []}
+        for x in (("ضربت زيدا قائما", "hal"), ("ما مررت بأحد إلا زيد", "badal"), ("نعم الرجل زيد", "fail")):
+            self.assertIn(x, about)
+        named = {(n["w"], n["term"]) for r in rs.values() for n in r.named}
+        self.assertIn(("حاجتك", "khabar"), named)
+        self.assertFalse(any("“" in e or "”" in e for r in rs.values() for e in r.examples))      # the matn is nobody's example
+
+    def test_words_that_only_look_like_a_term(self):
+        self.x.voc.strict = True
+        try:
+            for ar, no in (("ويختار النصب في حال الرفع", "hal"), ("وهذا القسم من التنوين يسمى الغالي", "qasam"), ("وفي تعريف الكلمة نظر", "marifa"), ("وتشترك في أربعة أمور", "amr")):
+                self.assertNotIn(no, [m.concept.id for m in self.x.voc.mentions(Folded(ar))], ar)
+            self.assertIn("hal", [m.concept.id for m in self.x.voc.mentions(Folded("الحال وصف فضلة"))])
+        finally:
+            self.x.voc.strict = False
+
+    def test_an_example_that_opens_with_fi(self):
+        r = self.read("وَيَجِبُ تَقْدِيمُ الْخَبَرِ نَحْوُ فِي الدَّارِ صَاحِبُهَا.")
+        self.assertIn("فِي الدَّارِ صَاحِبُهَا", r.examples)
+
     def test_turkish(self):
         t = TurkishExtractor(self.voc)
         rs = t.extract("MÜBTEDANIN HABER ÜZERİNE TAKADDÜM ETTİĞİ YERLER\n1.   Mübteda ve Haber Maarife olurlarsa.( زيد المنطلق ) gibi.\n", "b", "s")

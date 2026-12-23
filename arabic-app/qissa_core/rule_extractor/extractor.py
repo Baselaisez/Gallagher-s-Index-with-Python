@@ -25,6 +25,8 @@ class Feed:
     first: Optional[int] = None       # the first file line read
     last: Optional[int] = None        # the last
     skip_sections: Tuple[str, ...] = ()
+    woven: bool = False               # a commentary run through its matn (woven.py)
+    strict_terms: bool = False        # words that only look like a term are passed over (vocabulary.ELSEWHERE)
 
 
 class RuleExtractor:
@@ -37,6 +39,7 @@ class RuleExtractor:
     def __init__(self, vocabulary: Optional[Vocabulary] = None, recognisers: Optional[Sequence[Recogniser]] = None,
                  cutter: Optional[StatementCutter] = None, index: Optional[object] = None) -> None:
         self.voc = vocabulary or Vocabulary.load()
+        self.index = index
         self.recognisers = list(recognisers) if recognisers is not None else default(index)
         self.cutter = cutter or StatementCutter()
 
@@ -99,4 +102,11 @@ class RuleExtractor:
         return out
 
     def file(self, feed: Feed, book: str) -> List[RuleRecord]:
-        return self.extract((ROOT / feed.path).read_text(encoding="utf-8"), book, feed.path, feed)
+        plain, self.voc.strict = self.recognisers, feed.strict_terms
+        if feed.woven:
+            from .woven import woven
+            self.recognisers = woven(self.index)
+        try:
+            return self.extract((ROOT / feed.path).read_text(encoding="utf-8"), book, feed.path, feed)
+        finally:
+            self.recognisers, self.voc.strict = plain, False
