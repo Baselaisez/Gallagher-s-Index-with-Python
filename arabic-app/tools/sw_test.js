@@ -6,6 +6,7 @@
  *   2  the same with an old page that does not know the guard (v487 and before): the new worker's second look brings back what was cleared
  *   3  the app is closed in the middle of an update: what opens without a network is a page all of whose files are there
  *   4  the same stamp put up again with other content: the page still arrives, after its files
+ *   5  the same page again, its files not all there yet (a second visit on a slow line): the worker fetches nothing on its own
  * exit 0 all right, 1 a file missing, 2 the test itself could not run */
 'use strict';
 const fs = require('fs'), vm = require('vm'), path = require('path');
@@ -40,5 +41,7 @@ const begin = async (sw0, x) => { const sw = OLD ? T('sw.js', OLD) : sw0, w = ne
   { const { w, v1, html } = await begin(sw, 'js'), next = publish(w, 'b', 2, 'bin', sw); w.slow = async k => { if (/bbbb/.test(k)) await tick(1e6); }; const v2 = w.worker(w.net.get(B + 'sw.js')); v2.install().catch(() => {}); await v1.get('reader.html'); await tick(60); w.slow = null;
     const r = await offline(w, v1); say('3 the app closed in the middle of an update: the next start without a network opens a whole page (' + (r.html === html ? 'the old build' : r.html === next ? 'the new build' : 'none') + ')', !r.miss.length, 'missing ' + r.miss.join(' ')); }
   { const { w, v1 } = await begin(sw, 'js'), html = publish(w, 'c', 1, 'js', sw); await v1.get('reader.html'); await tick(80); const r = await offline(w, v1); say('4 the same stamp with other content: the new page has arrived, with its files', r.html === html && !r.miss.length, 'missing ' + (r.miss.join(' ') || 'the page itself')); }
+  { const w = new World(); publish(w, 'a', 1, 'bin', sw); const v1 = w.worker(w.net.get(B + 'sw.js')); await v1.install(); await v1.activate(); w.asked = []; w.slow = async k => { w.asked.push(k.slice(B.length)); }; await v1.get('reader.html'); await tick(60);
+    say('5 a second visit while the stories are still loading: the worker asks for the page and nothing beside it', w.asked.join() === 'reader.html', w.asked.join(' ')); }
   console.log(bad ? bad + ' failure(s)' : 'the offline cache stays whole while a new build arrives'); process.exit(bad ? 1 : 0);
 })().catch(e => { console.log('sw_test could not run: ' + (e.stack || e)); process.exit(2); });

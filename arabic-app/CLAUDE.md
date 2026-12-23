@@ -23793,7 +23793,7 @@ has a «%» in it: do not wait for one that has none.
 **Only the owner's next deploy shows** whether his host returns the `.b.` probe as sent, whether it goes on compressing `data/*.js`, and whether it leaves `.bin` alone. The upload's own log says it: «FORM: …» for the probe, and a line «browser: <file> — the file as sent; on the wire N of M bytes» for each file it asks for.
 
 ### v380-WEB — a build that arrives while the old one is still open
-- **The offline cache stays whole.** `node tools/sw_test.js [DIR [OLDDIR]]` (1 s, no browser) runs the real `sw.js` and `BODY341.prune()` against caches in memory; v487 fails all five, this state none.
+- **The offline cache stays whole.** `node tools/sw_test.js [DIR [OLDDIR]]` (1 s, no browser) runs the real `sw.js` and `BODY341.prune()` against caches in memory; v487 fails the first four cases (five lines), this state none.
   `prune()` keeps what ANY stored `reader.html` names — «no worker is installing» is not enough, the old page also clears after the new worker took over — and reads the list of files BEFORE those pages.
   The background refresh stores a new page only when all its files are there; the same stamp with other content fetches them first. The new worker looks through its list again, for v487's page still clears.
 - **What no later file can change**: v487's own worker stores v488's page ahead of its files. Closed in the middle of that update and opened without a network, the hosted page says that the update is not

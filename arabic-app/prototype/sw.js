@@ -34,7 +34,9 @@ const lacks = async (d, html) => { const out = []; for (const n of named(html)) 
 // slow line, or when the app was closed then, the next start without a network opened a page whose code was not there. Now a page is stored only when
 // every file it names is stored. If some are missing, a new build is out: its own worker brings them, page and files together. Only when the stamp on
 // the server is still this worker's (the same build put up again with other content) are they fetched here, before the page.
-const keepPage = async (c, req, res) => { const html = await res.clone().text(), d = await caches.open(DATA); let gone = await lacks(d, html);
+const keepPage = async (c, req, res) => { const html = await res.clone().text(), had = await c.match(req);
+  if (had && (await had.text()) === html) return;   // the usual start: the same page. Its files are the page's own business, a half-loaded shelf is not fetched twice
+  const d = await caches.open(DATA); let gone = await lacks(d, html);
   if (gone.length) { const w = await fetch('./sw.js', { cache: 'no-cache' }).then(r => r.ok ? r.text() : ''); if (!w.includes("const CACHE = '" + CACHE + "'")) return;
     await Promise.all(gone.map(n => store(d, n))); gone = await lacks(d, html); }
   if (!gone.length) await c.put(req, res); };
