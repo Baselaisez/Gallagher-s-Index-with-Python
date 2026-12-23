@@ -66,7 +66,7 @@ def cmd_pick(A):
             f = v and form(v)
             if f: own[h64(f[1])] += 1
     # 1 · every written form: how often, and whether by more than one book
-    n = {}; bare = collections.Counter(); memo = {}; words = 0; G = collections.Counter(); C = []; H = array.array("d"); size = collections.Counter()
+    n = {}; bare = collections.Counter(); memo = {}; words = 0; out = json.loads(pathlib.Path(A.held).read_text(encoding="utf-8"))["books"] if A.held else (); H = array.array("d"); size = collections.Counter()
     def fm(v):
         x = memo.get(v)
         if x is None:
@@ -75,7 +75,7 @@ def cmd_pick(A):
         return x
     for fi, o, r in pieces(A.corpus):
         b = str(r["b"])
-        if b not in good: continue
+        if b not in good or b in out: continue
         words += len(r["w"]); size[(r["g"], b)] += 1
         for v in r["w"]:
             x = fm(v)
@@ -85,21 +85,24 @@ def cmd_pick(A):
     print("forms", len(n), "words", words, round(time.time() - t0), "s", flush=True)
     rep["words_above_the_floor"] = words; rep["written_forms"] = len(n)
     trusted = lambda x: n[x[1]] & BM == 0 and (n[x[1]] >> 20) * 10 >= bare[x[0]] and own.get(x[1], 0) <= 2
-    odd = lambda x: n[x[1]] & BM != 0 and bare[x[0]] - (n[x[1]] >> 20) >= 20
+    odd = lambda x: x[1] in n and n[x[1]] & BM != 0 and bare[x[0]] - (n[x[1]] >> 20) >= 20
     sel = {}                                            # whole books held out: per genre the first book by hash among those of 400-6,000 pieces
-    for g in SEL_GENRES:
+    if A.held: sel = json.loads(pathlib.Path(A.held).read_text(encoding="utf-8"))["books"]       # the books of idea W's clean set (w-rule-2026-12-23.txt), chosen by the same hash
+    for g in SEL_GENRES if not A.held else ():
         c = sorted((b for (g_, b), k in size.items() if g_ == g and 400 <= k <= 6000), key=lambda b: h01("sel|" + b))
         if c: sel[c[0]] = g
     rep["held_out_books"] = sel
     raw = (d3 / "wall.bin").read_bytes(); W = {raw[i:i + 8] for i in range(0, len(raw), 8)}
     for r in R3.rows_of(d3 / "work/dev.jsonl"): W.update(R3.dig(x) for x in R3.items(r["words"]))
+    for p in A.eval_rows:                               # measuring rows that round 3's wall does not know (the fresh chains)
+        for r in R3.rows_of(p): W.update(R3.dig(x) for x in R3.items(r["words"]))
     import ft_iarab372 as I
     # 2 · the trusted new forms of each piece, in flat arrays
     ids = {}; flat = array.array("i"); start = array.array("i", [0]); off = array.array("q"); fil = array.array("b"); gen = array.array("b"); bk = array.array("i"); GN = list(SHARE); held = collections.defaultdict(list)
     for fi, o, r in pieces(A.corpus):
         b = str(r["b"])
-        if b not in good: continue
         if b in sel: held[b].append((h01("%s|%s" % (b, r["k"])), fi, o)); continue
+        if b not in good: continue
         q = {ids.setdefault(x[1], len(ids)) for x in map(fm, r["w"]) if x and trusted(x)}
         if not q: continue
         flat.extend(q); start.append(len(flat)); off.append(o); fil.append(fi); gen.append(GN.index(r["g"]) if r["g"] in GN else GN.index("other")); bk.append(r["b"]); H.append(h01("%s|%s" % (b, r["k"])))
@@ -173,10 +176,12 @@ def cmd_build(A):
     d3 = pathlib.Path(A.round3); out = pathlib.Path(A.out); (out / "work").mkdir(parents=True, exist_ok=True); man3 = json.loads((d3 / "manifest.json").read_text(encoding="utf-8")); assert not man3["tiny"]
     T = list(R3.rows_of(d3 / "work/train.jsonl")); S = list(R3.rows_of(d3 / "work/dev.jsonl")); P = list(R3.rows_of(A.pick)); assert all(r["source"] in R3.ALLOWED for r in T)
     if A.irab: T += irab_rows(A.irab)
-    raw = (d3 / "wall.bin").read_bytes(); G = {raw[i:i + 8] for i in range(0, len(raw), 8)}; H = [r for r in P if r["split"] == "dev"]; GS = {R3.dig(x) for r in S + H for x in R3.items(r["words"])}
+    raw = (d3 / "wall.bin").read_bytes(); G = {raw[i:i + 8] for i in range(0, len(raw), 8)}
+    for p in A.eval_rows: G.update(R3.dig(x) for r in R3.rows_of(p) for x in R3.items(r["words"]))
+    H = [r for r in P if r["split"] == "dev"]; GS = {R3.dig(x) for r in S + H for x in R3.items(r["words"])}
     n0 = len(T); T = [r for r in T if not R3.hit(r["words"], G) and not R3.hit(r["words"], GS)]; lost = n0 - len(T); B = []; gb = {r["group"] for r in H}; wall = 0
     for r in R3.rows_of(d3 / "bare.jsonl.gz"):          # letters only, as in round 3, without the held-out books
-        if r["group"] in gb or R3.hit(r["words"], GS): wall += 1; continue
+        if r["group"] in gb or R3.hit(r["words"], GS) or R3.hit(r["words"], G): wall += 1; continue
         B.append(r)
         if len(B) >= (600 if A.tiny else A.transfer): break
     X = [r for r in P if r["split"] == "train"]
@@ -185,7 +190,7 @@ def cmd_build(A):
     for name, R in (("train", T + X), ("dev", S)): (out / "work" / (name + ".jsonl")).write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in R), encoding="utf-8")
     with gzip.open(out / "bare.jsonl.gz", "wt", encoding="utf-8") as o:
         for r in B: o.write(json.dumps(r, ensure_ascii=False) + "\n")
-    (out / "wall.bin").write_bytes(raw)
+    (out / "wall.bin").write_bytes(b"".join(sorted(G)))
     if A.old:                                           # round 2's student s6 on the same selection rows, read on our side
         P6 = {r["id"]: r for r in R3.rows_of(A.old)}; assert all(r["id"] in P6 for r in S), "s6 has not read every selection row"
         (out / "s6_pred_dev.jsonl").write_text("".join(json.dumps(P6[r["id"]]) + "\n" for r in S), encoding="utf-8")
@@ -254,8 +259,8 @@ def cmd_report(A):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("pick"); s.add_argument("--corpus", nargs="+", required=True); s.add_argument("--quality", nargs="+", required=True); s.add_argument("--classes", nargs="+", required=True); s.add_argument("--hosts", required=True)
-    s.add_argument("--round3", required=True); s.add_argument("--out", required=True); s.add_argument("--rows", type=int, default=240000)
-    s = sub.add_parser("build"); s.add_argument("--round3", required=True); s.add_argument("--pick", required=True); s.add_argument("--out", required=True); s.add_argument("--irab", default="", help="the owner's irab2 TRAIN records alone"); s.add_argument("--old", default=""); s.add_argument("--transfer", type=int, default=250000); s.add_argument("--tiny", action="store_true")
+    s.add_argument("--round3", required=True); s.add_argument("--out", required=True); s.add_argument("--rows", type=int, default=240000); s.add_argument("--eval-rows", nargs="*", default=[]); s.add_argument("--held", default="")
+    s = sub.add_parser("build"); s.add_argument("--round3", required=True); s.add_argument("--pick", required=True); s.add_argument("--out", required=True); s.add_argument("--irab", default="", help="the owner's irab2 TRAIN records alone"); s.add_argument("--eval-rows", nargs="*", default=[]); s.add_argument("--old", default=""); s.add_argument("--transfer", type=int, default=250000); s.add_argument("--tiny", action="store_true")
     s = sub.add_parser("audit"); s.add_argument("--dir", required=True); s.add_argument("--out", default="")
     s = sub.add_parser("report"); s.add_argument("--root", required=True); s.add_argument("--dir", required=True); s.add_argument("--old", default="")
     A = ap.parse_args(); {"pick": cmd_pick, "build": cmd_build, "audit": cmd_audit, "report": cmd_report}[A.cmd](A)
