@@ -27756,6 +27756,8 @@ class MansubEngine {
     for (let q = i - 3; q >= 0 && q >= i - 10; q--) { const x = rows[q]; if (!x || /[.؟!؛:]/.test(String(x.punct || ""))) break;
       if (this.isN(x) && !this.isV(x) && S.ck(q) === k && this.definite(rows, q, S) === def && this.isV(rows[q + 1]) && rows.slice(q + 2, i).every((y, j) => (this.isP(y) && y.pk === "jarr") || (this.isN(y) && S.ck(q + 2 + j) === "jarr"))) return null; }
     /* a noun of the same phrase that agrees with it: the naʿt stands (its head was only misnamed) */
+    /* (v380-QWD) a jarr phrase stands between, and the word is none of the nouns that take a quality's place («أو تأويلا»: «ابن» between two names, «غير», «مثل», «ذو» …, Ibn ʿAqīl): «عَبْدُ اللهِ بْنُ الْمُبَارَكِ» keeps its naʿt */
+    const over379 = q => !/^[وف]?(ابن|بن|ابنة|ابنت|بنت|غير|سوى|مثل|شبه|نحو|ذو|ذا|ذي|ذات|ذوو|ذوي|اولو|اولي|أولو|أولي|كل|جميع|اي|أي|حق)$/.test(this.B(w)) && rows.slice(q + 1, i).some(y => y && ((this.isP(y) && y.pk === "jarr") || y.afterJarr || /^(?:[وف]َ)?[بلك]ِ/.test(this.W(y))));
     for (let q = i - 1; q >= 0 && q >= i - 8; q--) { const x = rows[q]; if (!x || this.stop(x)) break; if (this.isP(x) && x.pk === "jarr") continue; if (!this.isN(x) || this.isV(x)) break; const ru = (S.out[q] || {}).rule || "";
       if (/^(mawsul|ishara|pron|ma|man)$/.test(x.pk || "")) break;
       if (S.res[q] && S.res[q].veto && !(S.res[q].shortlist && (S.out[q] || {}).rule === "nat" && (S.out[q + 1] || {}).rule === "mudafIlayh")) break;   /* (v333) a muḍāf of the chain left «خَبَرٌ أَوْ نَعْتٌ» on the shortlist still stands in it (عَبْدُ اللهِ بْنُ الْمُبَارَكِ … الْحَنْظَلِيُّ) */
@@ -27763,7 +27765,7 @@ class MansubEngine {
       /* (v372-INT) …but not a farther head across its muḍāf ilayh for a noun that is no adjective: «لا ينعت إلا بمشتق لفظا أو تأويلا» (Ibn ʿAqīl l. 7788) —
          «حُبَّ الْأَنْصَارِ التَّمْرَ» (tabaqat-umm-sulaym-wa-abu-talha 1:s20): «التَّمْرَ» is a genus noun, the maṣdar's object, not a naʿt of «حُبَّ». Switch MansubEngine.offInt372 */
       /* (v379-QWD) …nor across a jarr phrase, with the article or without it: «قَالَ دِمْنَةُ لِلثَّوْرِ الْأَسَدُ يُرِيدُ …», «بُيُوتٌ كَثِيرَةٌ وَلِكُلِّ بَيْتٍ مِفْتَاحٌ»: the same line of Ibn ʿAqīl. Switch MansubEngine.off379 */
-      if (!MansubEngine.offInt372 && q < i - 1 && ((S.out[q + 1] || {}).rule === "mudafIlayh" && this.hasAl(r) || !MansubEngine.off379) && !r.pk && !this.derived(r, w) && !/يّ[َُِ]?$|ِيَّةَ?$/.test(w)
+      if (!MansubEngine.offInt372 && q < i - 1 && ((S.out[q + 1] || {}).rule === "mudafIlayh" && this.hasAl(r) || !MansubEngine.off379 && over379(q)) && !r.pk && !this.derived(r, w) && !/يّ[َُِ]?$|ِيَّةَ?$/.test(w)
           && (() => { const l = this.lx(w); return !!l && l.pos === "noun"; })()) break;   // a known common noun (a laqab — الصِّدِّيقُ, propn — stays its head's naʿt)
       if (S.ck(q) === k && !noHead) { const hw = this.WR(this.W(x), this.hasAl(x)); if ((!hw || hw.includes(k)) && this.definite(rows, q, S) === def && (q === i - 1 || rows.slice(q + 1, i).every((y, j) => (this.isP(y) && y.pk === "jarr") || (this.isN(y) && /^(mudafIlayh|nat|jarr)$/.test((S.out[q + 1 + j] || {}).rule || ""))))) {
           if (ru !== "mubtada") return null;
