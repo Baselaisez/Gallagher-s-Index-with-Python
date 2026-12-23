@@ -158,6 +158,9 @@ VERSE = "verses quoted as evidence, with the offices a classical author states (
 ALLOWED = dict(R3.ALLOWED, shamela=LICENSE, **{"owner-irab": IRAB, "iarab-verse": VERSE})
 
 
+VERSE_OUT = {"ay:2007555"}
+
+
 def verse_rows(path):
     """v379-FED's rows (word → office → case, stated in the book itself): partial labels. A word with two analyses says nothing; no ending is taught, for a verse may bend it to its rhyme"""
     import ft_data as D, ft_iarab372 as I
@@ -170,6 +173,7 @@ def verse_rows(path):
             if not b: continue
             d = D.diac_of(v) if MARKS.search(v) else None; noun = w.get("cls") == "noun"; ro = w.get("role") if noun else None; assert ro is None or ro in D.ROLES, ro
             W.append((b, d if d and len(d) == len(b) else None, ro, I.CASE.get(w.get("case") or "") if noun else None))
+        if len(W) < 4 or r["id"] in VERSE_OUT: continue            # under four words no wall can speak for it; the other verse does not stand in the book as it is written in the row
         if any(x[2] for x in W): out.append({"id": r["id"], "source": "iarab-verse", "split": "train", "group": "verse:%s" % r["shamela_dump"], "license": VERSE, "ship": True, "teach": ["role", "case", "diac"], "words": [x[0] for x in W], "end": [None] * len(W), "role": [x[2] for x in W], "case": [x[3] for x in W], "diac": [x[1] for x in W]})
     return out
 
