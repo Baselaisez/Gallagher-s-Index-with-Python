@@ -250,6 +250,34 @@ async function storedChecks(browser, server, base) {
       await p.waitForFunction(() => window.__kept374, null, { timeout: 120000 }); server.setRefuse(() => true); await c.setOffline(true); await p.goto(base + 'reader.html', { waitUntil: 'load' }); await p.waitForSelector('.lib-card:not(.skel)', { timeout: 60000 }); await lateIn(p); const o = await shelfEqual(p); ok(`stored: files ${what} — the next visit is whole offline`, !o.bad.length, o.bad.slice(0, 3).join(' '));
     } catch (e) { ok(`stored: files ${what}`, false, String(e).slice(0, 300)); } finally { server.setLie(null); server.setRefuse(null); await c.close(); } }
 }
+// ---- (v380-WEB) an update that is disturbed: tools/sw_test.js in a real browser, with this bundle's own files
+async function midChecks(browser, server, base, prev) {
+  const next = makeNextBuild(SITE), swState = p => p.evaluate(async () => { const g = await navigator.serviceWorker.getRegistration(), s = w => w ? w.state : '-'; return { active: s(g.active), waiting: s(g.waiting), installing: s(g.installing), caches: await caches.keys() }; });
+  const settled = async (root, ru) => { server.setRoot(root, ru); const v = await visitor(browser, base, true); await v.p.waitForFunction(() => window.BODY341 && BODY341.ready(), null, { timeout: 180000 }); await v.p.reload({ waitUntil: 'load' }); await v.p.waitForFunction(() => navigator.serviceWorker.controller && window.BODY341 && BODY341.ready(), null, { timeout: 180000 }); await v.p.waitForTimeout(1500); return v; };
+  const newFile = rel => /^(app-|data\/)/.test(rel);
+  { // the old page clears its cache ten times a second, from before the new build is asked for until it has taken over
+    const { c, p } = await settled(SITE, RULES);
+    try { server.setRoot(next.dir, next.rules); await p.evaluate(async () => { window.__pr380 = setInterval(() => BODY341.prune(), 100); (await navigator.serviceWorker.getRegistration()).update().catch(() => {}); });
+      const t = Date.now(); let k = []; for (; Date.now() - t < 90000;) { k = (await swState(p)).caches; if (k.includes(next.cache) && !k.includes(next.oldCache)) break; await p.waitForTimeout(250); }
+      await p.waitForTimeout(1500); await p.evaluate(() => clearInterval(window.__pr380)); console.log('  the new worker took over after ' + (Date.now() - t - 1500) + ' ms: ' + JSON.stringify(await swState(p)));
+      p.errs.length = 0; await c.setOffline(true); await p.goto(base + 'reader.html', { waitUntil: 'load' }); await p.waitForSelector('.lib-card:not(.skel)', { timeout: 60000 }); await p.locator('.lib-card:not(.skel)').first().click(); await p.waitForSelector('#story .word', { timeout: 60000 }); await lateIn(p);
+      ok('disturbed update: an old page that clears its cache all the while does not take a file from the new build (offline: the new code, a story, the late code)', await p.evaluate(() => window.__qissaBuild372 === 'next') && !p.errs.length, p.errs.slice(0, 3).join(' | '));
+    } catch (e) { ok('disturbed update: the old page clears its cache', false, String(e).slice(0, 300) + ' ' + JSON.stringify(await swState(p).catch(() => null))); } finally { await c.close(); } }
+  { // the update never gets its files, then there is no network: the old build opens whole
+    const { c, p } = await settled(SITE, RULES);
+    try { server.setRoot(next.dir, next.rules); server.setRefuse(newFile); await p.goto(base + 'reader.html', { waitUntil: 'load' }); await p.waitForSelector('.lib-card:not(.skel)'); await p.waitForTimeout(4000); p.errs.length = 0; await c.setOffline(true);
+      await p.goto(base + 'reader.html', { waitUntil: 'load' }); await p.waitForSelector('.lib-card:not(.skel)', { timeout: 60000 }); await lateIn(p);
+      ok('disturbed update: an update that never got its files leaves the old build whole offline', await p.evaluate(() => window.__qissaBuild372 !== 'next' && !document.getElementById('lost380')) && !p.errs.length, p.errs.slice(0, 3).join(' | '));
+    } catch (e) { ok('disturbed update: the files never come', false, String(e).slice(0, 300)); } finally { server.setRefuse(null); await c.close(); } }
+  if (prev) { // the same from a build whose worker stored the page ahead of its files (v487 and before): the page says so, and opens when the network is back
+    const ru = fs.existsSync(prev + '.headers.json') ? JSON.parse(fs.readFileSync(prev + '.headers.json', 'utf8')) : Object.assign({}, RULES, { common: {} }), { c, p } = await settled(prev, ru);
+    try { server.setRoot(next.dir, next.rules); server.setRefuse(newFile); await p.goto(base + 'reader.html', { waitUntil: 'load' }); await p.waitForTimeout(4000); await c.setOffline(true); await p.goto(base + 'reader.html', { waitUntil: 'load' }).catch(() => {});
+      await p.waitForSelector('#lost380', { state: 'visible', timeout: 20000 }); const m = await p.evaluate(() => ({ t: [...document.querySelectorAll('#lost380 p')].map(x => x.lang + ': ' + x.textContent), b: document.querySelector('#lost380 button').getBoundingClientRect().height, over: document.documentElement.scrollWidth > innerWidth, csp: window.__csp372 })); console.log('  ' + JSON.stringify(m)); if (arg('--shot', null)) await p.screenshot({ path: arg('--shot') });
+      server.setRefuse(null); p.errs.length = 0; await c.setOffline(false); await p.waitForSelector('.lib-card:not(.skel)', { timeout: 60000 }); await lateIn(p);
+      ok('disturbed update from ' + path.basename(prev) + ': without its files the page says that the update is not complete (EN, TR), and opens by itself when the network is back', m.t.length === 2 && /^en: .+/.test(m.t[0]) && /^tr: .+/.test(m.t[1]) && m.b >= 44 && !m.over && !m.csp.length && await p.evaluate(() => window.__qissaBuild372 === 'next' && !document.getElementById('lost380')) && !p.errs.length, JSON.stringify(m) + p.errs.slice(0, 3).join(' | '));
+    } catch (e) { ok('disturbed update from ' + path.basename(prev), false, String(e).slice(0, 300) + ' ' + p.errs.slice(0, 3).join(' | ')); } finally { server.setRefuse(null); await c.close(); } }
+  server.setRoot(SITE, RULES); fs.rmSync(next.dir, { recursive: true, force: true });
+}
 // ---- (v374-WEB) from the build that is live now to this one
 const prevOne = async (browser, server, base, pv) => { try { await prevChecks(browser, server, base, pv); } catch (e) { ok('update from ' + path.basename(pv) + ': the run completed', false, String(e).slice(0, 400)); } };   // one previous build failing does not hide the next
 async function prevChecks(browser, server, base, prev) {
@@ -302,8 +330,8 @@ async function prevChecks(browser, server, base, prev) {
   const ms = async (k, fn) => { const t = Date.now(); const v = await fn(); T[k] = Date.now() - t; return v; };
   const readCsp = async () => { try { return await page.evaluate(() => window.__csp372.slice()); } catch (e) { return []; } };
   let next = null; const LATE = JSON.parse((fs.readFileSync(path.join(SITE, 'reader.html'), 'utf8').match(/\bcode:(\[[^\]]*\])/) || [0, '[]'])[1]);
-  const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1].split(',') : null;   // (v375-WEB) --only split,covers,packs,stored,prev: those steps alone, while one of them is being worked on; never the proof of a release
-  if (only) { const D = { split: () => splitChecks(browser, server, base, LATE), index: () => indexCheck(browser, server, base), covers: () => coverChecks(browser, server, base), packs: () => packChecks(browser, server, base), stored: () => storedChecks(browser, server, base),
+  const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1].split(',') : null;   // (v375-WEB) --only split,covers,packs,stored,mid,prev: those steps alone, while one of them is being worked on; never the proof of a release
+  if (only) { const D = { split: () => splitChecks(browser, server, base, LATE), index: () => indexCheck(browser, server, base), covers: () => coverChecks(browser, server, base), packs: () => packChecks(browser, server, base), stored: () => storedChecks(browser, server, base), mid: () => midChecks(browser, server, base, arg('--prev', null) && path.resolve(arg('--prev'))),
       prev: async () => { for (let i = 2; i < process.argv.length; i++) if (process.argv[i] === '--prev') await prevOne(browser, server, base, path.resolve(process.argv[i + 1])); } };
     try { for (const k of only) await D[k](); } catch (e) { ok('the steps «' + only + '»', false, String(e).slice(0, 500)); } await browser.close(); if (server) server.srv.close(); console.log('\nONLY ' + only.join() + ': ' + failed + ' failure(s)'); process.exit(failed ? 1 : 0); }
   try {
@@ -361,19 +389,27 @@ async function prevChecks(browser, server, base, prev) {
     const after = await page.evaluate(async () => ({ build: window.__qissaBuild372 || null, keys: await caches.keys(), app: [...document.scripts].map(s => s.getAttribute('src')).filter(s => /^app[-.]/.test(s || '')) }));
     ok('after the update the page runs the NEW code (its own app-<hash>.js)', after.build === 'next' && (after.app[0] === next.app || next.app === 'app.js'), JSON.stringify(after));
     ok('the old build\'s cache is gone, the new one is in place', after.keys.includes(next.cache) && !after.keys.includes(next.oldCache), JSON.stringify(after.keys));
-    await ctx.setOffline(true);
-    await page.goto(base + 'reader.html', { waitUntil: 'load' }); await page.waitForSelector('.lib-card', { timeout: 120000 });
-    await page.locator('.lib-card').first().click(); await page.waitForSelector('.sentence .word', { timeout: 120000 });
-    if (server) { const one = await PIC(1); unseen = true; const two = !(await PIC(2)); await page.waitForTimeout(400); unseen = false; pic.push(one, two, await page.evaluate(() => caches.match('pictures/launch-test-0000000001.png', { cacheName: 'qissa-pictures' }).then(r => !!r)));
-      ok('a picture seen once stays, offline and after an update; one never seen fails quietly (the page keeps its drawn cover)', pic.every(x => x), JSON.stringify(pic)); }
-    ok('the new build works offline, with its own code', await page.evaluate(() => window.__qissaBuild372 === 'next'));
-    if (LATE.length) { await page.waitForFunction(() => window.BODY341 && BODY341.ready(), null, { timeout: 120000 }); ok('its late code is the new build\'s too, offline', await page.evaluate(() => window.__qissaLate374 === 'next')); }
+    // (v380-WEB) named and by itself: after an update the first start without a network has hung now and then on a loaded machine (v487 too); what the
+    // worker was doing is written down, and the steps after it still run
+    const wst = () => page.evaluate(async () => { const g = await navigator.serviceWorker.getRegistration(), s = w => w ? w.state : '-'; return 'active ' + s(g.active) + ', waiting ' + s(g.waiting) + ', installing ' + s(g.installing) + ', ' + (await caches.keys()).join(); }).catch(e => 'the page does not answer');
+    const before = await wst(), t0 = Date.now();
+    try {
+      await ctx.setOffline(true);
+      await page.goto(base + 'reader.html', { waitUntil: 'load' }); await page.waitForSelector('.lib-card', { timeout: 120000 });
+      await page.locator('.lib-card').first().click(); await page.waitForSelector('.sentence .word', { timeout: 120000 });
+      if (server) { const one = await PIC(1); unseen = true; const two = !(await PIC(2)); await page.waitForTimeout(400); unseen = false; pic.push(one, two, await page.evaluate(() => caches.match('pictures/launch-test-0000000001.png', { cacheName: 'qissa-pictures' }).then(r => !!r)));
+        ok('a picture seen once stays, offline and after an update; one never seen fails quietly (the page keeps its drawn cover)', pic.every(x => x), JSON.stringify(pic)); }
+      ok('the new build works offline, with its own code', await page.evaluate(() => window.__qissaBuild372 === 'next'));
+      if (LATE.length) { await page.waitForFunction(() => window.BODY341 && BODY341.ready(), null, { timeout: 120000 }); ok('its late code is the new build\'s too, offline', await page.evaluate(() => window.__qissaLate374 === 'next')); }
+    } catch (e) { const at = Date.now() - t0; await page.waitForTimeout(5000); let again = 'opens'; try { await page.goto(base + 'reader.html', { waitUntil: 'load', timeout: 30000 }); await page.waitForSelector('.lib-card', { timeout: 30000 }); } catch (e2) { again = 'hangs too'; }
+      ok('THE FIRST START WITHOUT A NETWORK AFTER AN UPDATE opens', false, `no page after ${at} ms (${String(e).split('\n')[0].slice(0, 90)}); the workers before it: ${before}; after it: ${await wst()}; a second start 5 s later: ${again}`); }
     await ctx.setOffline(false);
     csp.push(...await readCsp());
     if (server) server.setRoot(SITE, RULES);
     if (server && LATE.length) { await splitChecks(browser, server, base, LATE); await indexCheck(browser, server, base); }
     if (server && fs.readdirSync(path.join(SITE, 'data')).some(f => /\.bin$/.test(f))) { await coverChecks(browser, server, base); await packChecks(browser, server, base); }
     if (server && STORED) await storedChecks(browser, server, base);
+    if (server) await midChecks(browser, server, base, arg('--prev', null) && path.resolve(arg('--prev')));
     if (server) for (let i = 2; i < process.argv.length; i++) if (process.argv[i] === '--prev') await prevOne(browser, server, base, path.resolve(process.argv[i + 1]));
   } catch (e) {
     ok('the launch run completed', false, String(e).slice(0, 500));
