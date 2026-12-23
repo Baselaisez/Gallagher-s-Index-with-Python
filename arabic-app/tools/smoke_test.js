@@ -16767,11 +16767,12 @@ if (!CHROME) {
     const pf = await page.evaluate(() => [state.libSource, document.querySelectorAll('.lib-card').length, document.getElementById('srcPick').getAttribute('aria-pressed'), !!document.querySelector('.sheet.show')]);
     await page.evaluate(() => { state.libSource = ''; try { localStorage.removeItem('qissa-libsource'); } catch (e) {} renderLibrary(); });
     await page.setViewportSize({ width: 1280, height: 720 });
-    // >>> v376-FQH — 4 → 18, proved with and without the new content: the shelf without v376-FQH's fourteen packages is still the same four
+    // >>> v376-FQH — 4 → 26, proved with and without the new content: the shelf without v376-FQH's twenty-two packages is still the same four
     { const N376 = ['kitab-al-luqata', 'kitab-al-mawat', 'kitab-al-sawm-al-hilal', 'kitab-al-qada', 'fiqh-al-khawkha', 'fiqh-sittumiat-dinar', 'fiqh-al-mal-al-madfun', 'fiqh-la-arju-al-janna',
-        'kitab-al-wudu', 'kitab-al-tayammum', 'kitab-al-salat-al-mawaqit', 'kitab-al-salat-al-shurut', 'kitab-al-zakat', 'kitab-al-sawm-al-udhr'], fq = await page.evaluate(() => STORIES.filter(s => sourceOf(s) === 'fiqh').map(s => s.id));
+        'kitab-al-wudu', 'kitab-al-tayammum', 'kitab-al-salat-al-mawaqit', 'kitab-al-salat-al-shurut', 'kitab-al-zakat', 'kitab-al-sawm-al-udhr',
+        'fiqh-hidaya-niyyat-al-wudu', 'fiqh-hidaya-waqt-al-zuhr', 'fiqh-hidaya-khata-al-zakat', 'fiqh-hidaya-al-luqata', 'fiqh-hidaya-al-wadia', 'fiqh-hidaya-al-ariya', 'fiqh-mukhtar-al-sulh', 'fiqh-mukhtar-al-waqf'], fq = await page.evaluate(() => STORIES.filter(s => sourceOf(s) === 'fiqh').map(s => s.id));
       if (J(fq.filter(id => !N376.includes(id)).sort()) !== J(['kitab-al-buyu', 'kitab-al-kaffarat', 'kitab-al-sulh', 'kitab-al-waqf']) || N376.some(id => !fq.includes(id))) throw new Error('the fiqh shelf: ' + J(fq)); }
-    if (ph[0] !== 'none' || ph[1] === 'none' || J(pf) !== J(['fiqh', 18, 'true', false])) throw new Error('the phone chip: ' + J([ph, pf]));
+    if (ph[0] !== 'none' || ph[1] === 'none' || J(pf) !== J(['fiqh', 26, 'true', false])) throw new Error('the phone chip: ' + J([ph, pf]));
     // <<< v376-FQH
   });
 
@@ -17160,8 +17161,10 @@ if (!CHROME) {
     /* >>> v376-FQH (2026-12-23) 3065/1134/1 → 3172/1155/1, measured the same way on the MERGED page (tmp/int377 at 80815b43, 181 stories). Taken out of its own list:
        v376-FQH's eight texts → 3123/1145/1; v376-STO's twenty-four → 3114/1144/1; both → 3065/1134/1, the pinned figure unit for unit. The eight add 49 clauses and 10 isnāds,
        the twenty-four 58 and 11, and NO violation: the one is still al-Nadwī 109:s4 «شَأْنٌ» (mk3, judged C). The branch tmp/fqh376 without v376-STO reads 3114/1144/1.
-       Stage two, the six worship chapters: this branch 3114/1144/1 → 3134/1147/1, so +20 clauses, +3 reported lines and no violation; on the merged page 3172/1155/1 → 3192/1158/1. <<< v376-FQH */
-    if (r.audit !== '3192/1158/1') bad.push('the corpus audit moved: ' + r.audit);
+       Stage two, the six worship chapters: this branch 3114/1144/1 → 3134/1147/1, so +20 clauses, +3 reported lines and no violation; on the merged page 3172/1155/1 → 3192/1158/1.
+       Stage three, the eight authority texts, measured with and without them on this branch: 3134/1147/1 → 3160/1165/1 (the eight alone: 26/18/0), so +26 clauses, +18 reported
+       lines and no violation; on the merged page 3192/1158/1 → 3218/1176/1. <<< v376-FQH */
+    if (r.audit !== '3218/1176/1') bad.push('the corpus audit moved: ' + r.audit);
     if (bad.length) throw new Error(bad.join(' | '));
   });
   await check('v334 — Pause, Kernel and Dabt: the pause hides a case only on a word declined by a vowel (ضَرَبَ، بِهِ، هُوَ، يَعْلَمُونَ، مُسْلِمُونَ — B39; Iẓhār L183), the maqṣūr\'s tanwīn is no tanwīn of naṣb and all its states are estimated (B40); the Kernel reads single verbs as verbs (قُلْ is قَالَ, built; مَدَّ, اِتَّقَى built; يَرْمِي, يَكْتُبُونَ by their class; قَاضٍ the manqūṣ — B31), does not crash on مَا أَحْسَنَ زَيْدًا (B32), sends no noun to the thirty-five doors (B33), and shows the stored lines of the typed words only (B48); Dabt writes مَا أَحْسَنَ السَّمَاءَ (B06)', async () => {
@@ -21868,7 +21871,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
   // <<< v376-STO
 
   // >>> v376-FQH — new Ḥanafī texts on the shelf «الْفِقْه» (CLAUDE.md «v376-FQH»; research/fiqh-sources-2026-12-23.md)
-  await check('v376-FQH — ten chapters of al-Qudūrī and four stories and riddles of the fuqahāʾ: each package\'s letters EQUAL its source file\'s but for the misprints its about note declares on a named witness, every vowel the e-text prints is kept (two declared), the about note says in EN and TR that this is the Ḥanafī text as received and no fatwa and names book, edition, printed and Shamela page and what was left out, the owner\'s four spelling rules hold in every word, older keys keep their lemma, every audit record is judged, all awaiting review', async () => {
+  await check('v376-FQH — ten chapters of al-Qudūrī, six passages of al-Hidāya and two of al-Ikhtiyār with their reasons, and four stories and riddles of the fuqahāʾ: each package\'s letters EQUAL its source file\'s but for the misprints its about note declares on a named witness, every vowel the e-text prints is kept (three declared), the about note says in EN and TR that this is the Ḥanafī text as received and no fatwa and names book, edition, printed and Shamela page and what was left out, the owner\'s four spelling rules hold in every word, older keys keep their lemma, every audit record is judged, all awaiting review', async () => {
     const fs = require('fs'), path = require('path'), J = JSON.stringify, ROOT = path.join(__dirname, '..');
     // [chapters, sentences, tokens, level], declared letter corrections [printed, now], declared printed vowels changed
     const IDS = {
@@ -21877,7 +21880,10 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       'fiqh-al-khawkha': [[1, 14, 131, 3], [], []], 'fiqh-sittumiat-dinar': [[1, 12, 91, 3], [], []], 'fiqh-al-mal-al-madfun': [[1, 11, 113, 3], [], []], 'fiqh-la-arju-al-janna': [[1, 11, 85, 3], [], ['مِنْ']],
       // stage two: the worship chapters
       'kitab-al-wudu': [[2, 8, 64, 4], [['وغسل', 'غسل'], ['إدخالها', 'إدخالهما']], []], 'kitab-al-tayammum': [[3, 12, 104, 4], [], []], 'kitab-al-salat-al-mawaqit': [[3, 15, 159, 4], [['لت', 'لم'], ['تتطلع', 'تطلع'], ['فربت', 'غربت'], ['ف', 'في']], []],
-      'kitab-al-salat-al-shurut': [[3, 7, 74, 4], [['والقرءة', 'والقراءة']], []], 'kitab-al-zakat': [[3, 9, 85, 4], [['بينة', 'بنية']], []], 'kitab-al-sawm-al-udhr': [[3, 8, 98, 4], [['والمريض', 'والمرضع']], []] };
+      'kitab-al-salat-al-shurut': [[3, 7, 74, 4], [['والقرءة', 'والقراءة']], []], 'kitab-al-zakat': [[3, 9, 85, 4], [['بينة', 'بنية']], []], 'kitab-al-sawm-al-udhr': [[3, 8, 98, 4], [['والمريض', 'والمرضع']], []],
+      // stage three: the authority texts with their reasons — al-Marghīnānī's al-Hidāya, al-Mawṣilī's al-Ikhtiyār (matn: al-Mukhtār)
+      'fiqh-hidaya-niyyat-al-wudu': [[2, 10, 132, 5], [], []], 'fiqh-hidaya-waqt-al-zuhr': [[2, 8, 94, 4], [], []], 'fiqh-hidaya-khata-al-zakat': [[2, 5, 112, 5], [], []], 'fiqh-hidaya-al-luqata': [[2, 8, 125, 5], [], []],
+      'fiqh-hidaya-al-wadia': [[2, 7, 123, 6], [], []], 'fiqh-hidaya-al-ariya': [[2, 7, 112, 5], [], []], 'fiqh-mukhtar-al-sulh': [[3, 11, 130, 4], [], []], 'fiqh-mukhtar-al-waqf': [[2, 8, 86, 4], [], ['وَالتَّصَدُّقِ']] };
     const r = await page.evaluate(ids => Object.fromEntries(ids.map(id => { const st = STORIES.find(s => s.id === id); if (!st) return [id, null]; const S = st.chapters.flatMap(c => c.sentences);
       return [id, { shelf: sourceOf(st), n: [st.chapters.length, S.length, S.reduce((a, s) => a + s.tokens.length, 0), st.level], words: S.flatMap(s => s.tokens.map(t => (t.s || t.surface).full)) }]; })), Object.keys(IDS));
     const bad = [], fold = w => w.normalize('NFC').replace(/[ً-ْٰـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/[^ء-ي]/g, '');
@@ -21899,7 +21905,9 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       for (const w of p.words) { const n = w.normalize('NFC'); if (/ٰ/.test(n) || /ٱ/.test(n) || /ا[ًٌٍْ]/.test(n) || /ِيْ|ُوْ/.test(n) || /لْ[تثدذرزسشصضطظن]ّ/.test(n)) { bad.push(id + ': spelling ' + n); break; } }
       const m = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/samples', id, 'manifest.json'), 'utf8')), a = m.attribution || {};
       if (/\bORIGINAL\b/.test(a.en || '') || a.reviewStatus !== 'pending-scholarly-review' || m.published !== '2026-12-23' || !/THIS IS THE ḤANAFĪ TEXT AS RECEIVED/.test(a.en || '') || !/It is not a fatwa: for a ruling on your own case, ask a scholar/.test(a.en || '')
-          || !/HANEFÎ METNİNİN GELDİĞİ HÂLİDİR/.test(a.tr || '') || !/Fetva değildir: kendi meselenin hükmünü bir âlime sor/.test(a.tr || '') || !/لَيْسَ فَتْوَى/.test(a.ar || '') || !/Shamela book \d+/.test(a.en || '') || !/pp?\. \d+.*Shamela pp?\. \d+/.test(a.en || '') || !a.en.includes('research/sources/' + id + '-src.txt') || !/LEFT FOR THE SCHOLAR/.test(a.en || '')) bad.push(id + ': the about note');
+          || !/HANEFÎ METNİNİN GELDİĞİ HÂLİDİR/.test(a.tr || '') || !/Fetva değildir: kendi meselenin hükmünü bir âlime sor/.test(a.tr || '') || !/لَيْسَ فَتْوَى/.test(a.ar || '') || !/Shamela book \d+/.test(a.en || '') || !(/^fiqh-(hidaya|mukhtar)-/.test(id) ? /\d:\d+(–\d+)? \(Shamela pp?\. \d+/ : /pp?\. \d+.*Shamela pp?\. \d+/).test(a.en || '') || !a.en.includes('research/sources/' + id + '-src.txt') || !/LEFT FOR THE SCHOLAR/.test(a.en || '')) bad.push(id + ': the about note');
+      // stage three: one line on the book's rank in the school, in both languages, and the fatwa from a scholar
+      if (/^fiqh-(hidaya|mukhtar)-/.test(id) && (!/ RANK: .{40,260}\. A fatwa is asked from a scholar\./.test(a.en || '') || !/ MERTEBESİ: .{40,260}\. Fetva bir âlimden istenir\./.test(a.tr || ''))) bad.push(id + ': the rank line');
       for (const [x, y] of fix) if (!a.en.includes(x) && !a.en.includes(x.replace(/^و/, ''))) bad.push(id + ': the correction «' + x + '» is not declared');
       for (const [k, e] of Object.entries(JSON.parse(fs.readFileSync(path.join(ROOT, 'content/samples', id, 'glossary.json'), 'utf8')).entries)) { if (!G[k]) { fresh.add(k); continue; } if (!G[k].some(o => lem(o) === lem(e))) bad.push(id + ': key ' + k + ' re-coined'); }
     }
@@ -24085,6 +24093,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     const J = JSON.stringify;
     // (v371-A) the imported Siyar spans made into packages (siyar-* of research/story-imports-2026-12-10.json) shelve here too, pinned by «v371-A — …»; this check keeps its four
     /* (v373-INT) and v373-SRC's four from Ḥayāt al-Ṣaḥāba (hayat-*), pinned by «v373-SRC — …» */ r.akhbar = r.akhbar.filter(id => !/^hayat-/.test(id));
+    /* (v376-STO) and the received tales of Ibn al-Jawzī (adhkiya-*, hamqa-*), pinned one by one by «v376-STO — …» */ r.akhbar = r.akhbar.filter(id => !/^(adhkiya|hamqa)-/.test(id));
     { const IMP371 = new Set(JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'research', 'story-imports-2026-12-10.json'), 'utf8')).stories.map(s => s.slug)); r.akhbar = r.akhbar.filter(id => !IMP371.has(id)); }
     if (J(r.akhbar) !== J(['muhammad-ibn-zayd-wa-al-umawi', 'siyar-abi-hanifa', 'siyar-al-shaykh-al-mufid', 'siyar-ibn-al-mubarak']) || J(r.shir) !== J(['muallaqat-al-harith', 'muallaqat-amr-ibn-kulthum', 'muallaqat-antara', 'muallaqat-imri-al-qays', 'muallaqat-labid', 'muallaqat-tarafa', 'muallaqat-zuhayr']) || !r.labels) throw new Error('the shelves: ' + J(r));
     if (r.miq[0] !== 81 || r.miq[1] || r.zuh[0] !== 62 || r.zuh[1] || r.ant[0] !== 75 || r.ant[1] || r.lab[0] !== 88 || r.lab[1] || r.tf[0] !== 103 || r.tf[1] || r.amr[0] !== 103 || r.amr[1] || r.har[0] !== 82 || r.har[1]) throw new Error('the poems are not whole or a verse lacks its one hemistich mark: ' + J([r.miq, r.zuh, r.ant, r.lab, r.tf, r.amr, r.har]));   // (v335) ʿAntara's, whole: 75 verses; Labīd's, whole: 88; (v336) Ṭarafa's, whole: 103; (v337) ʿAmr ibn Kulthūm's, whole: 103; al-Ḥārith's, whole: 82
@@ -27759,6 +27768,48 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (JSON.stringify(r) !== '{"fresh":["0000","0000","0000"],"after":["1100","0010","0000"],"bar":true,"won":[true,false],"calm":false,"press":true,"wide":true,"gone":true}') throw new Error(JSON.stringify(r));
   });
   // <<< v377-ART
+  // >>> v378-FIX (v376-RUL's two engine faults from the fiqh texts)
+  await check('v378-FIX — «سَارَّ» is not «سَارَ»: the shadda on the last letter stays in LazimEngine\'s key, so a verb with an object does not lend its row to one without; «سِرْتُ وَالنِّيلَ» keeps its mafʿūl maʿah, the praise verbs جَلَّ and عَزَّ are still passed over, and a lemma typed bare reads both rows; the older key (`keep378 = false`) mixes them', async () => {
+    const r = await page.evaluate(() => { const E = LazimEngine, line = () => { const R = SentenceAnalyzer.analyze('سِرْتُ وَالنِّيلَ.'); return String((Murib.line(R, 1) || {}).ar || ''); };
+      const o = { keys: ['سَارَّ', 'سَارَ', 'رَدَّ', 'قَدَّمَ', 'مَرَّ (بِهِ)'].map(w => E.key(w).normalize('NFC')), sarra: E.of('سَارَّ'), sara: E.of('سَارَ'), bare: E.of('سار'), lazim: [E.lazim('سَارَ'), E.lazim('سَارَّ')], maah: line(),
+        jalla: E.of('جَلَّ').n, uses: STORIES.reduce((n, st) => n + st.chapters.reduce((a, c) => a + c.sentences.reduce((b, s) => b + s.tokens.filter(t => t.pos === 'verb' && /^[وف]?(جل|عز)$/.test(E.key(t.s.full).replace('\u0651', ''))).length, 0), 0), 0) };
+      const L = E._ledger; try { E.keep378 = false; E._ledger = null; o.old = [E.of('سَارَّ').n, E.of('سَارَ').n, E.lazim('سَارَ')]; } finally { E.keep378 = true; E._ledger = L; } return o; });
+    const J = JSON.stringify;
+    if (J(r.keys) !== J(['سار\u0651', 'سار', 'رد\u0651', 'قدم', 'مر\u0651'])) throw new Error('the keys: ' + J(r.keys));
+    if (r.sarra.obj < 1 || r.sara.obj !== 0 || !r.lazim[0] || r.lazim[1] || r.bare.n !== r.sarra.n + r.sara.n) throw new Error('the two rows: ' + J(r));
+    if (!/مفعول معه/.test(r.maah.normalize('NFC').replace(/[\u064B-\u0670]/g, ''))) throw new Error('«وَالنِّيلَ»: ' + r.maah);
+    if (r.old[0] !== r.old[1] || r.old[2] || r.old[0] !== r.bare.n || r.uses < 1) throw new Error('the older key: ' + J(r));
+  });
+  await check('v378-FIX — a nisba in rafʿ behind a proper name describes it («قَالَ دَاوُدُ الطَّائِيُّ»: nothing unsaid), and what stands alone after «قَالَ» or after the fāʾ of an answer is a khabar («قَالَتْ دَاوُدُ الطَّائِيُّ», «كَمْ … قَالَ ثَلَاثَةُ دَنَانِيرَ», «فَصِيَامُ ثَلَاثَةِ أَيَّامٍ», «فَسِتُّونَ ذِرَاعًا», «قَالَ: شَرَارَةٌ وَقَعَتْ», «وَإِلَّا فَاسْتِعَارَةٌ», «، مِثْلُ …»): each with its control and its switch; the audit holds what it had with 35 more and no new false offer; the Python twin says the same of every word', async () => {
+    const os = require('node:os'), tmp = path.join(process.env.SMOKE_TRACE_DIR || os.tmpdir(), 'jawab378-' + process.pid + '.jsonl');
+    const r = await page.evaluate(() => { const N = 'noun', P = 'propn', V = 'verb', X = 'part', row = (w, pos, punct) => ({ w, pos, punct: punct || '', kind: pos === V ? 'verb' : pos === X ? 'particle' : 'noun', enc: '', lemma: '' });
+      const T = { nisba: [['قَالَ', V], ['دَاوُدُ', P], ['الطَّائِيُّ', N]], nisbaIndef: [['قَالَ', V], ['دَاوُدُ', P], ['طَائِيٌّ', N]], reply: [['قَالَتْ', V, ':'], ['دَاوُدُ', P], ['الطَّائِيُّ', N]], doer: [['قَالَ', V], ['دَاوُدُ', P], ['الطَّائِيُّ', N]], hind: [['قَالَتْ', V], ['هِنْدُ', P], ['لِأُمِّهَا', N]],
+        count: [['كَمْ', X], ['قِيمَتُهُ', N], ['قَالَ', V, ':'], ['ثَلَاثَةُ', N], ['دَنَانِيرَ', N]], three: [['قَالَ', V], ['ثَلَاثَةُ', N], ['رِجَالٍ', N]], fa: [['فَمَنْ', X], ['لَمْ', X], ['يَجِدْ', V], ['فَصِيَامُ', N], ['ثَلَاثَةِ', N], ['أَيَّامٍ', N]],
+        min: [['مِنَ', X], ['الْكَلَامِ', N], ['فَمَقَالَاتُ', N], ['الْفَلَاسِفَةِ', N]], faKhabar: [['إِنْ', X], ['جَاءَ', V], ['فَصِيَامُ', N], ['الْيَوْمِ', N], ['وَاجِبٌ', N]], num: [['وَإِنْ', X], ['كَانَتْ', V], ['لِلنَّاضِحِ', X], ['فَسِتُّونَ', N], ['ذِرَاعًا', N]], ka: [['كَالتُّرَابِ', X], ['وَالرَّمْلِ', N]], kaRaf: [['كَالشَّمْسِ', X], ['نُورُهَا', N]],
+        speech: [['قَالَ', V, ':'], ['شَرَارَةٌ', N], ['وَقَعَتْ', V], ['فِي', X], ['جُبَّتِكَ', N]], sayer: [['قَالَ', V], ['غُلَامٌ', N], ['وَقَعَتْ', V], ['جُبَّتُكَ', N]], turn: [['قَالَ', V, ':'], ['عَدْلٌ', N], ['يَقُولُ', V]], marah: [['وَأَمَّا', X], ['خُذْ', V], ['فَشَاذٌّ', N, '.']], min2: [['قَالَ', V, ':'], ['مِنْ', X], ['كِنَانَةَ', P]],
+        illa: [['وَإِلَّا', X], ['فَاسْتِعَارَةٌ', N]], sharr: [['وَإِنْ', X], ['شَرًّا', N, '،'], ['فَشَرٌّ', N, '.']], like: [['مُطْلَقًا', N, '،'], ['مِثْلُ', N], ['مُسْتَخْرَجٍ', N]], khabar: [['حُكْمُهَا', N], ['مِثْلُ', N], ['حُكْمِهِ', N]] };
+      const o = { t: {}, off: {} }; const run = k => HadhfEngine.read(T[k].map(a => row(...a))).map(v => v.i + ':' + v.seat);
+      for (const k in T) o.t[k] = run(k); for (const id of ['nisba', 'reply', 'count', 'fa', 'ka', 'speech', 'like']) { Jawab378.off.add(id); try { o.off[id] = run(id); } finally { Jawab378.off.delete(id); } }
+      const lines = [], fire = []; for (const st of STORIES) st.chapters.forEach((ch, c) => ch.sentences.forEach(s => { const rows = HadhfEngine.rowsOf(s), F = rows.map(x => Jawab378.fact(HadhfEngine, x)), read = F.map((f, i) => Jawab378.read(F, i)), nisba = F.map((f, i) => Jawab378.nisba(F, i));
+        read.forEach((v, i) => { if (v) fire.push(st.id + ' ' + v.id); }); lines.push(JSON.stringify({ id: st.id + ' ' + (c + 1) + ':' + s.id, rows: rows.map(({ w, kind, pos, punct, enc, lemma }) => ({ w, kind, pos, punct, enc, lemma })), facts: F, read, nisba })); }));
+      const h = HadhfEngine.audit(); let old; try { ['nisba', 'reply', 'count', 'fa', 'ka', 'speech', 'like'].forEach(x => Jawab378.off.add(x)); HadhfEngine._audit = null; old = HadhfEngine.audit(); } finally { Jawab378.off.clear(); HadhfEngine._audit = h; }
+      return { ...o, lines, fire, hf: [h.n, h.hit, h.false], gain: h.hit - old.hit, lost: Object.keys(h.byStory).filter(k => h.byStory[k].hit < old.byStory[k].hit) }; });
+    const J = JSON.stringify, want = { nisba: [], nisbaIndef: r.t.nisbaIndef, reply: ['1:mubtadaJawab'], doer: [], hind: [], count: ['3:mubtadaJawab'], three: [], fa: ['3:mubtadaFa'], min: [], faKhabar: [], num: ['3:mubtadaFa'], ka: ['0:mubtadaNahw'], kaRaf: [], speech: ['1:mubtadaJawab'], sayer: [], turn: [], marah: [], min2: ['1:mubtadaJawab'], illa: ['1:mubtadaFa'], sharr: ['2:mubtadaFa'], like: ['1:mubtadaNahw'], khabar: [] };
+    if (J(r.t) !== J(want)) throw new Error('the shapes: ' + J(r.t)); if (r.off.nisba.join() !== '2:mubtadaJawab' || ['reply', 'count', 'fa', 'ka', 'speech', 'like'].some(k => r.off[k].join() === r.t[k].join())) throw new Error('the switches: ' + J(r.off));
+    if (r.hf[2] > 1 || r.gain < 35 || r.lost.length) throw new Error('the audit with and without: ' + J([r.hf, r.gain, r.lost]));
+    fs.writeFileSync(tmp, r.lines.join('\n') + '\n'); const py = JSON.parse(require('child_process').execFileSync('python3', ['-m', 'qissa_core.core_grammar.nahw.jawab378', tmp], { cwd: path.join(__dirname, '..'), encoding: 'utf8', maxBuffer: 1 << 26 })); fs.unlinkSync(tmp);
+    if (py.differ || py.sentences < 8000 || !py.nisba || Object.values(py.read).reduce((a, b) => a + b, 0) !== r.fire.length) throw new Error('the twin: ' + J(py)); console.log('      v378-FIX: omissions ' + J(r.hf) + ' · twin ' + J([py.sentences, py.words, py.read, py.nisba, py.differ]) + ' · ' + r.gain + ' more than without');
+  });
+  await check('v378-FIX — a bare word that is a common noun and its pronoun is not taken by a verb the shelf has met once: «جاء ربك» is «رَبُّكَ», though «فَارْبُكُوا لَهُ» brought the verb رَبَكَ; the verb keeps «فاربكوا» and the vowelled «رَبَكَ»; on every bare form of the shelf the rule only ever gives back a word the shelf reads as a noun', async () => {
+    const r = await page.evaluate(() => { const V = t => DabtEngine.vowel(t, 'full').words.map(w => w.out).join(' '), C = w => (RootFinder.fromCorpus(w) || {}).lemma || null, K = t => SentenceAnalyzer.analyze(t).map(x => x.kind + ':' + (x.lemma || ''));
+      const o = { rabb: V('جاء ربك'), kind: (x => x.kind + ':' + (x.enc || ''))(SentenceAnalyzer.analyze('جاء ربك')[1]), c: [C('ربك'), C('رَبَكَ'), C('اربكوا'), C('كتب')], noun: [(RootFinder.nounFromCorpus('ربك') || {}).lemma || null, /رَّ?بْك$/.test((RootFinder.nounFromCorpus('الرَّبْكُ') || {}).lemma || ''), (RootFinder.nounFromCorpus('دونك') || {}).lemma || null], head: V('وربك الغني'), six: ['قال ربك للملائكة', 'واعبد ربك', 'هذا من ربك', 'إن ربك كريم'].map(V).join(' · '), rare: C('عمي'), plural: K('فاربكوا له')[0], pv: V('فاربكوا له') };
+      const S = {}; for (const st of STORIES) for (const ch of st.chapters) for (const s of ch.sentences) for (const t of s.tokens) { const k = stripAr(String(t.s.full).normalize('NFC')).replace(/[^ء-ي]/g, ''); if (k.length > 1) (S[k] = S[k] || new Set()).add(t.pos); }
+      const F = Object.keys(S), run = on => { RootFinder.pron378 = on; RootFinder._fcMemo && RootFinder._fcMemo.clear(); return F.map(C); }; let a, b; try { a = run(false); b = run(true); } finally { RootFinder.pron378 = true; RootFinder._fcMemo && RootFinder._fcMemo.clear(); }
+      o.n = F.length; o.ch = F.filter((w, i) => a[i] !== b[i]); o.bad = o.ch.filter(w => ![...S[w]].some(p => p === 'noun' || p === 'adj')); return o; });
+    const J = JSON.stringify; if (r.rabb !== 'جَاءَ رَبُّكَ' || r.kind !== 'noun:ك' || r.head !== 'وَرَبُّكَ الْغَنِيُّ' || r.six !== 'قَالَ رَبُّكَ لِلْمَلَائِكَةِ · وَاعْبُدْ رَبَّكَ · هٰذَا مِنْ رَبِّكَ · إِنَّ رَبَّكَ كَرِيمٌ' || r.rare !== 'عَمِيَ' || J(r.c) !== J([null, 'رَبَكَ', 'رَبَكَ', 'كَتَبَ']) || J(r.noun) !== J([null, true, 'دُونَكَ']) || r.plural !== 'verb:رَبَكَ' || r.pv !== 'فَارْبُكُوا لَهُ') throw new Error('the word: ' + J(r));
+    if (!r.ch.includes('ربك') || r.bad.length || r.ch.length > r.n / 500) throw new Error('the shelf: ' + J([r.n, r.ch, r.bad])); console.log('      v378-FIX: ' + r.ch.length + ' of ' + r.n + ' bare forms: ' + r.ch.join(' '));
+  });
+  // <<< v378-FIX
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
   });
