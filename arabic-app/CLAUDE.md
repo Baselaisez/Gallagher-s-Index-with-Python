@@ -23699,7 +23699,9 @@ Look: DESIGN.md «v377 — Pictures». Code: one CSS and one JS block in `protot
 - **The opening**: `window.__op377()` runs before the code. First visit only (`qissa-welcomed`, `qissa-op377`). `bootWithData` calls `__op377bye(1)`: the scene goes over to its last picture and fades in 0.7 s without taking a tap, so it never holds the shelf; «watch again» plays it whole.
 - **`Card377`**: `mark()` (frame or bar in the cover), `press()` (the class while the light passes).
 - **Traps.** (a) The page writes no `<body>` tag: `.readbar` opens it, so an inline script that needs `document.body` stands after that line. (b) The script tag has an id on purpose: `pubsplit.py` takes the first bare `<script>` for the catalog. (c) **ElevenLabs' terms were not read at the source** (the host cannot be reached from the build machine): read them before a release carries `scene-*` or `rihle-*` (`terms.READ_BEFORE_A_RELEASE`).
-- Checks: five, `SMOKE_ONLY='^v377-ART'`.
+- **Twenty scenes for the single stories of level 1** came on 23 Dec 2026 (23 stories have one). Prompts, order and cost: `content/scene_prompts.json`; the serial and level 2 are not painted. Each full picture was looked at at 3x: four carried a mark like a signature at their lower edge, two had towers or a village behind; every strip is cut clear of them and the record says so. Nothing else (a square, a cover) may be cut from the full pictures without looking again.
+- **The head of a story** (`Same377`, `openStory`, `renderStory`): one button for the other texts of its group, with a list; `low()` = the access line that stands under the first sentence on a phone with a painting (`.wk377n`; the chips `.wk377` are hidden there). `.ch-nav` is always one row (`CH_ROW362` is gone); `aria-current` = the chapter read next. A row that scrolls clips: the 44 px of the tap and the read mark must fit inside it.
+- Checks: six, `SMOKE_ONLY='^v377-ART'`.
 
 ## v376-GAM — the daily loop, the games and the Atölye answer the learner (23 Dec 2026)
 
@@ -23869,3 +23871,49 @@ The Arabic titles are the book's own name, «الرِّحْلَةُ (١): …»:
 - **Stage five, three contracts of trust in the same matn.** Three packages, 489 tokens: `fiqh-mukhtar-al-luqata` L4 193 w · `fiqh-mukhtar-al-ariya` L4 100 w · `fiqh-mukhtar-al-wadia` L5 196 w. Each has a sister from al-Hidāya (`fiqh-hidaya-*`) that gives the reasons.
   The order pin 3229/1182/1 → 3248/1186/1 (branch 3171/1171/1 → 3190/1175/1). Audit: 6 records, all E: a verb joined by «ف» to the condition («فَإِنْ آجَرَهَا فَهَلَكَتْ ضَمِنَ») taken for its answer.
 - **The hoca's sheet**: `research/fiqh-hoca-v376.md` (Turkish). Of the first 47 rows 27 are closed with book and page, 6 are for information, 14 wait; rows 48–52 come from the eight new texts. Old numbers are kept.
+
+## v376-LLM — the first educational language model, ready to train; exercises and a hint ladder whose facts the engines confirm (2026-12-23)
+
+**Nothing here is in the app, and no weights are in the repository.** The page is unchanged.
+
+**1 · The data** (`tools/llm/edu_facts.js` one page pass, `tools/llm/edu_sft.py build`; figures `research/llm/edu-data-v376.txt`). 148 packages of `content/samples` (the one-sentence user upload is not used). TRAIN 204,190 rows: iʿrāb line
+65,813, why 56,224, find the mistake 36,259, hint 41,584, questions 2,211, classical book 1,311, rule 788; DEV 19,199. **60 % of TRAIN are templates** filled from engine facts and rule texts, 43 % of the part one run reads. Walls on the
+written rows: shared five-word windows 0/0/0, shared story groups 0, sentences meeting the evaluation firewall 0. `--wall-extra FILE` adds a wall; `--without nadwi` leaves out al-Nadwī's own four texts (qisas-al-nabiyyin-1, -2, -4 and
+al-sira-al-nabawiyya-nadwi: 43,867 of the TRAIN rows; 162,175 remain, `edu-data-v376-without.txt`) — **the owner has to settle those rights.** The line readers were extracted again: parity 102,942 of 102,942.
+
+**2 · The notebook** (`tools/llm/colab/edu_llm.ipynb`, one-page guide `README-edu.md`, all code in `edu_colab.py`): Qwen3-1.7B (Apache-2.0), quick proof → exam before → training → the same exam after → verdict in Turkish → one small
+file to send. Bundle and notebook are swapped TOGETHER (cell 3 says DURUN when the bundle is old). **The pass bar was fixed before training** (`edu_eval.BAR`: 4 of 5 tasks learned; better than the rule engine, 55.0 % right, and than copying the
+same word's old line, 58.5 %; at most 20 % wrong lines; at most 10 % false alarms). Do not move it after a result. What cell 4 does: first a MEMORY TRIAL (`iarab_train.py memory`: the largest rows of the whole
+file, one step forward and back, then answers to the longest exam questions; the batch sizes are chosen from it), then the quick proof in the way that fits (half precision, the same with less memory, 4-bit), peak GPU memory, the clock time training ends, a refusal over `SAFE` = 4 hours; the measurement is kept (`measured.json`), so a changed SAAT only rewrites the plan. Training stops and saves at SAAT + 15 %; memory running out
+changes to the slower way by itself; a killed step ends in OLMADI, its reason and what to do; an unfinished training puts its last checkpoint in the large return file. The base model's revision is pinned (`SURUM`) and read back from the hub's
+folder name (transformers 5.27 keeps no `_commit_hash` on the config). Rebuild: `edu_facts.js --out WORK/facts.jsonl`, `edu_sft.py build --work WORK --facts WORK/facts.jsonl`, `edu_sft.py bundle --work WORK --out qissa_edu_bundle.zip`.
+**Scores only where an answer is learned** (`make_batch`: `logits_to_keep` as a mask): the library scores all 151,936 words at every position, prompt too. Same loss and gradient norm to 1 part in 2 million (0.6B, full precision). Worked
+out from the shapes for Qwen3-1.7B and the largest batch (8 × 640 tokens, up to 504 of them answer), low-memory way: weights 3.4 + adapter and optimiser 0.3 + activations 0.6 + scores 10.9 → 8.6 = 15.2 → 12.9 GB; 4 rows: 8.3 GB. Without the
+low-memory way only 2 rows fit (13.2 GB). A miniature model cannot show such a fault: rehearse once with a real one.
+**Never run on a GPU here.** Final kit `edu2`: bundle sha256 c428d042…, notebook 404da614…. On a CPU the notebook's own cells 1 and 3–8 ran start to end with a MINIATURE model on that bundle (Drive was a stand-in); that proves the path, not learning.
+At real size (Qwen3-0.6B) only the bundle before it (80910aed…) was tried: memory trial, training steps, saving, resuming; not the exam. Qwen3-1.7B has never been trained, cell 2 never run. The learning code is the same in both bundles.
+**What `edu2` changed**: without a GPU cells 4–7 stop (before, a run on the processor would have been written down as finished); a trained part counts only when its file is whole (`iarab_train.finished`, one function everywhere); checkpoints and logs are
+written on the machine and copied to Drive (`--mirror`), so a Drive that refuses every write does not stop the training (tried: it ends with exit code 5 and says what to do); two files come out, a small `edu2_sonuc.zip` to send and the large one with the
+adapter; the exam's time is measured without the loading. **Known**: 6 TRAIN rows of the hadith iʿrāb read مِنْ as a noun, wrongly; `iarab_train.py --with-engine` changes nothing on this data, because `edu_sft.py` writes no «engine» field.
+
+**3 · The gate for iʿrāb lines** (`edu_gate.py`; unit tests `tools/ml/tests/test_edu_gate.py`, 30 bad lines refused, 7 good ones pass): **in its present form not yet measured on the whole of DEV.** The strict gate offers a line only when
+the engine CONFIRMS its office and state and the line names no other office, no other state and no denial, in Arabic, Turkish or English. It was repaired after a first DEV run, because a line with a turned case still passed it (6.7 %). On the first 3,000 DEV lines,
+which were also used for the repair, turned cases pass 0 of 107 and turned roles 2 of 60 that had passed before; the price is that only 44 % of the right «why» answers are confirmed. Passing does not mean right, and a refusal does not mean wrong.
+
+**4 · Exercises and the hint ladder** (`tools/llm/edu_ex.py`; unit tests `tools/ml/tests/test_edu_ex.py`). The engines give the facts and the answer key, a model may only word them. A fact is CONFIRMED when Yaqin369 calls the office «certain» in a
+line that does not hedge, CaseEngine and that line name the same state, and the word carries the sign named: 511 of 5,681 DEV words; against the authored lines 480 offices agree, 4 differ (those words are left out: the authored line decides). The
+**fact gate** refuses what it cannot confirm OR cannot read: unknown words, denials, meanings, «every / always», a reason that runs backwards. The **ladder** is question → rule → worked parallel example; the example is another sentence whose
+answer is another one, so the third step never holds the answer. On DEV (400 exercises, 400 ladders): right wording passes 800 of 800; 24 kinds of planted mistakes are all refused. The mistakes were planted by the gate's own author. **How many sentences written by a MODEL it refuses, and of what kind, is not yet measured.**
+What it cannot see: a wrong reason that runs the right way, and clumsy language. The plain wording needs no model at all: a model earns its place only if its wording is better, and that is the hoca's to judge.
+
+**5 · Small networks for the learner's device** (`research/neural-education-2026-12-23.md`): a text-difficulty network lost to a straight line of ten features (mean error 0.88 against 0.84 levels, `tools/ml/level376.py`); a memory model is
+recommended, but no review history is kept, so it cannot be tested: that needs the owner's yes to a review log on the device.
+
+## v378-FIX — the lexicon stands by use, not by the alphabet (2026-12-23)
+The engines read their lexicon from STORIES in package order, so one new story at the head of the alphabet could change the reading of old ones. Now what most stories recite stands first. Python twins: `qissa_core/core_grammar/nahw/noun_lexicon.py`, `nahw/lazim.py`, `sarf/bab.py`.
+- **Switches** (before the index is built; `RootFinder.*`): `sense378` (two senses of one verb), `noun378` (two nouns of one key), `gloss378` (one lexeme, several glosses), `cells378` (one bare form, several verbs), `same378` (a repeated entry only raises counts; speed, no reading changes). `LazimEngine.both378` (an object behind the doer is a witness for the verb), `LazimEngine.faula378` (فَعُلَ is never transitive, Ibn ʿAqīl 3:126), `DabtEngine.insan378` (a man of rank behind a jarr phrase is the doer), `Juft378.off` («مثل … كمثل», «ملك الموت»).
+- **A verb steps forward only with a cell as plain as the plainest of all candidates**, and not where the shelf recites the word more as a noun («للأسد», «أول»).
+- **A gloss that calls the word a maṣdar where the oldest does not is not taken by use**: engines read «(masdar)» in the gloss, so it changes readings.
+- **Measure of the index**: processor time of the first build in a fresh node, runs in turn. The median is noisy when other jobs run; compare the least.
+- **The standing check** `tools/old_readings378.js` (suite: one sentence in forty; `OLD378=all`: the whole shelf): the sentences of `content/eval/shelf_old.json` read with that shelf's stories alone and with all. A changed answer needs a verdict in `content/eval/old_readings_judged.json`; its `known` list (words the order by use lost) can only become shorter. After a release, write the new shelf into `shelf_old.json` and empty `records`.
+- **Known and open**: bare «يعاد المريض» shows «repeated» (same vowels); «لم أدخله», «لم أكرمه», «لم أعاده»: a first person of Form IV with a pronoun is read as a past behind «لم».

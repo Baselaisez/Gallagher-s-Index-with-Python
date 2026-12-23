@@ -10,7 +10,8 @@ verb (أَهْلَ الْبَيْتِ «… لِفِعْلٍ مَحْذُوفٍ�
 them for the page (``STORIES``); the verdicts are the page's:
 
 * ``of(lemma, exclude)`` — the counts (uses, objects, doers, two objects, doer-and-object), the sentence ``exclude`` held out;
-* ``transitive`` — an object at least once and at least twice as often as a noun doer; ``takes_object`` — at least as often;
+* ``transitive`` — an object at least once and at least twice as often as a noun doer (or, v378-FIX, two objects or more with the ones seated
+  behind a noun doer, twice as often as a doer alone); ``takes_object`` — at least as often;
   ``seats_object`` — where the doer is already given (wave 165); ``ditransitive`` — two objects at least twice;
 * ``lazim_why(lemma, exclude, root)`` — lāzim by the PATTERN PRIOR first (v326 · Shudhūr R202, the Maqṣūd: فَعُلَ, اِنْفَعَلَ, اِفْعَلَّ,
   اِفْعَالَّ, the root checked against the pattern's three letters), else by the ledger (three uses or more, never an object, a doer row
@@ -57,6 +58,7 @@ _P_XI = re.compile("^[اٱإ]ِ?" + _C + "ْ" + _C + "َا" + _C + _SH + "$")
 
 _DOUBLED = re.compile("[ء-ي][\u064b-\u0650]?\u0651[\u064b-\u0650]?$")
 _MARK = re.compile("[\u064b-\u0652]")
+_FAULA = re.compile("[ء-ي]\u064E[ء-ي]\u064F[ء-ي]\u064E\\Z")
 
 
 def _nfc(s: Any) -> str:
@@ -188,15 +190,29 @@ class TransitivityLedger:
             n, obj, doer, dit, both = n + 1, obj + x.obj, doer + x.doer, dit + x.dit, both + (x.both or 0)
         return Counts(n, obj, doer, dit, both)
 
+    @staticmethod
+    def faula(lemma: Any) -> bool:
+        """(v378-FIX, ``LazimEngine.faula``) the measure فَعُلَ is never transitive (Ibn ʿAqīl 3:126, p. 804)."""
+        return bool(_FAULA.match(unicodedata.normalize("NFC", str(lemma or ""))))
+
     def transitive(self, lemma: Any, exclude: Optional[str] = None) -> bool:
+        if self.faula(lemma):
+            return False
         o = self.of(lemma, exclude)
-        return o.obj >= 1 and o.obj >= 2 * o.doer
+        if o.obj >= 1 and o.obj >= 2 * o.doer:
+            return True
+        w = o.obj + o.both   # (v378-FIX, LazimEngine.both378) the object behind the noun doer witnesses for the verb, not against it
+        return w >= 2 and w >= 2 * (o.doer - o.both)
 
     def takes_object(self, lemma: Any, exclude: Optional[str] = None) -> bool:
+        if self.faula(lemma):
+            return False
         o = self.of(lemma, exclude)
         return o.obj >= 1 and o.obj >= o.doer
 
     def seats_object(self, lemma: Any, exclude: Optional[str] = None) -> bool:
+        if self.faula(lemma):
+            return False
         o = self.of(lemma, exclude)
         return o.obj + o.both >= 1 and o.obj + o.both >= o.doer - o.both
 
