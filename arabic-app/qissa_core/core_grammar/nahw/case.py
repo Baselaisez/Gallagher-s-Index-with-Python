@@ -343,7 +343,8 @@ class MoodReader:
         if not cell:
             return False
         form = bare(str(cell.get("form") or ""))
-        return cell.get("i") in (0, 3, 6, 12, 13) and bare(str(r.root or "")).endswith("ن") and bool(re.search("[^ن]ن$", form)) and bare(host).endswith(form)
+        person = cell["person"] if isinstance(cell.get("person"), int) else cell.get("i")  # a derived cell's person: «تُفْتَنُونَ» (root ف ت ن) is one of the five
+        return person in (0, 3, 6, 12, 13) and bare(str(r.root or "")).endswith("ن") and bool(re.search("[^ن]ن$", form)) and bare(host).endswith(form)
 
     def decide(self, c: Ctx) -> Any:
         r, w, i, rows = c.r, c.w, c.i, c.rows
