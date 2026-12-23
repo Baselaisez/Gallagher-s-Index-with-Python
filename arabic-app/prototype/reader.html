@@ -7136,6 +7136,7 @@ class EloModel {
       const k = area + "|" + itemKey;
       ri = state.eloItems[k] != null ? state.eloItems[k] : prior;
     }
+    if (!Number.isFinite(state.elo[area])) state.elo[area] = 1200;   // (v380-ID) no number: from the start value, not from 0
     const e = this.expected(state.elo[area], ri);
     const s = correct ? 1 : 0;
     state.elo[area] = Math.round(state.elo[area] + this.K * (s - e));
@@ -7162,7 +7163,8 @@ class EloModel {
   }
   // (v380-ID) A rating still at its start value says nothing: that science is «not tried yet», never «the weakest». And one science alone is not the
   // weakest of anything: weakest() names one only where two or more have been tried, else null.
-  static tried(a){ return state.elo[a] !== 1200 || state.eloHist.some(h => h && h[a] != null && h[a] !== 1200); }
+  // The door asks this at the first paint, so a damaged store must not stop it: a rating that is no number, or a history that is no list, says nothing.
+  static tried(a){ return Number.isFinite(state.elo[a]) && (state.elo[a] !== 1200 || (Array.isArray(state.eloHist) && state.eloHist.some(h => h && h[a] != null && h[a] !== 1200))); }
   static weakest(){
     const t = this.AREAS.filter(a => this.tried(a));
     return t.length < 2 ? null : t.reduce((a, b) => (state.elo[b] < state.elo[a] ? b : a));
