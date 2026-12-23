@@ -23826,6 +23826,10 @@ day's work. Eleven from Kalīla wa-Dimna, one from Akhbār al-Ḥamqā; same rul
 - **Kits**: `faraj380_common.py`, `uyun380_common.py`, `ilm380_common.py`, each on top of `stories376_common.py`; edit the author scripts, not the JSON. 43 new glossary keys, none taken twice.
 - **Pictures**: nine new covers (hailfield, pillarpurse, monkeycaps, minbarcloth, fourpurses, dogloaves, inkroad, cloakstep, larkpearl), 7,918 B.
 - **The shelf's rule** (`LIB_SOURCES` › «akhbar» in `prototype/reader.html`) needs `faraj-|uyun-|ilm-`. The check «v380-STO» fails without it.
+- **Audit** of the nine alone: 23 contradictions, 20 the engine's, 3 both readings (`research/story-audit-triage-delta-sto380.json`); the whole-shelf run is still to do.
+- **OPEN, the picture budget** (v369-D, 196,000 B of files / 217,000 B in the page) FAILS: 197,057 / 225,673. With tmp/sto376's re-written pictures the files fit (195,220), the page does not (about 225,600).
+  `load_covers` writes «>» as «%3E»; left bare it saves 4,958 B, not enough alone. Nothing was raised.
+- **OPEN, four Python tests** follow the shelf: the noun index and its record, the transitivity fixture (these three already fail without the nine) and `masdar_tendencies.json` (new with the nine: 769 → 772 examples; needs its refit).
 
 - **The owner's rule for this shelf.** «Fiqh texts has to be the authority texts of Classic Hanafi School like al-Hidayah or Mukhtar kind of». No more tellings from al-Ṣaymarī, Wakīʿ or Ibn Nujaym's riddles come here; a text about a jurist goes to the story shelf.
 - **Stage three, the authority texts with their reasons.** Eight packages, 914 tokens. al-Marghīnānī, al-Hidāya (Shamela 11820; the vowelled witness is al-ʿInāya, 9403): `fiqh-hidaya-niyyat-al-wudu` L5 132 w ·
