@@ -44,10 +44,10 @@ with tempfile.TemporaryDirectory() as t:
     c, m, o = gate(make()); ok("the approved voice, every clip from today's text: published, its stories named", c == 0 and "NOT" not in m and o == f"{ONE},{TWO}", m + o)
     c, m, o = gate(make("folder")); ok("the same voice spoken elsewhere and listened to: published", c == 0, m)
     first = lambda d: next((d / ONE / "app").glob("ch*.m4a")); CH = app / "content/samples" / ONE / "chapters/1.json"; TEXT = CH.read_text(encoding="utf-8")
-    def newer(d): j = json.loads(TEXT); j["sentences"][0]["tokens"].pop(0); CH.write_text(json.dumps(j, ensure_ascii=False), encoding="utf-8")
+    CH2 = app / "content/samples" / TWO / "chapters/1.json"; TEXT2 = CH2.read_text(encoding="utf-8")
+    def newer(d, ch=CH, text=TEXT): j = json.loads(text); j["sentences"][0]["tokens"].pop(0); ch.write_text(json.dumps(j, ensure_ascii=False), encoding="utf-8")
     shelf = lambda fn: lambda d: edit(d / "app-voice.json", fn); index = lambda fn: lambda d: edit(d / TWO / "app/index.json", fn)
     FAULTS = [
-        ("a clip of an older text (the story was corrected after it was spoken)", newer, "without current app-voice audio"),
         ("the list missing", lambda d: (d / "app-voice.json").unlink(), "list app-voice.json is missing"),
         ("the list broken off", lambda d: (d / "app-voice.json").write_text('{"id": "tiny'), "cannot be read"),
         ("another voice on the list", shelf(lambda j: j.update(id="app349")), "names id"),
@@ -66,16 +66,21 @@ with tempfile.TemporaryDirectory() as t:
     ]
     for what, fault, says in FAULTS:
         d = make(); fault(d); c, m, o = gate(d); ok("refused: " + what, c == 1 and "NOT published" in m and says in m and not o and len(m.splitlines()) == 1, (c, m, o)); CH.write_text(TEXT, encoding="utf-8")
+    back = lambda: (CH.write_text(TEXT, encoding="utf-8"), CH2.write_text(TEXT2, encoding="utf-8"))
+    d = make(); newer(d); c, m, o = gate(d); back(); ok("a clip of an older text (one story corrected after it was spoken): that story alone is left out and named, the other keeps its voice", c == 0 and o == TWO and "left out" in m and ONE in m, (c, m, o))
+    d = make(); newer(d); newer(d, CH2, TEXT2); c, m, o = gate(d); back(); ok("refused: every story's clips of an older text", c == 1 and "no story's clips match" in m and not o, (c, m, o))
     d = make(); keep = RIGHTS.read_text(encoding="utf-8"); RIGHTS.unlink(); c, m, o = gate(d); RIGHTS.write_text(keep, encoding="utf-8"); ok("refused: no record of the rights beside the code", c == 1 and "records no revision" in m, m)
 
     # build_site.sh's own two lines, between them a copy of the narration as the script makes it
-    ls = (HERE / "tools/build_site.sh").read_text(encoding="utf-8").splitlines(); ask = [x for x in ls if "tools/voice_gate.py prototype" in x]; drop = [x for x in ls if '-z "$VOICED"' in x]; ok("build_site.sh asks once and leaves out once", len(ask) == len(drop) == 1, (ask, drop))
+    ls = (HERE / "tools/build_site.sh").read_text(encoding="utf-8").splitlines(); ask = [x for x in ls if "tools/voice_gate.py prototype" in x]; drop = [x for x in ls if '-z "$VOICED"' in x]; cut = [x for x in ls if 'voice_gate.py --prune' in x]; ok("build_site.sh asks once, leaves out once, prunes once", len(ask) == len(drop) == len(cut) == 1, (ask, drop, cut))
     def site():
         out = pathlib.Path(t) / "site"; shutil.rmtree(out, ignore_errors=True); out.mkdir()
-        r = subprocess.run(["bash", "-c", f'set -euo pipefail; cd "{app}"; OUT="{out}"; VOICE=""\n{ask[0]}\ncp -r prototype/narration "$OUT/narration"\n{drop[0]}\necho "page: [$QISSA_VOICE377]"'], capture_output=True, text=True)
+        r = subprocess.run(["bash", "-c", f'set -euo pipefail; cd "{app}"; OUT="{out}"; VOICE=""\n{ask[0]}\ncp -r prototype/narration "$OUT/narration"\n{drop[0]}\n{cut[0]}\necho "page: [$QISSA_VOICE377]"'], capture_output=True, text=True)
         return r.stdout.strip(), sorted(p.relative_to(out).as_posix() for p in out.rglob("*") if p.is_file()), r.stderr
     teacher = [f"narration/{ONE}/audio/ch1.m4a"]
     make(); o, fs, _ = site(); ok("build: the approved voice stays, all of it, and the page is told its stories", o == f"page: [{ONE},{TWO}]" and "narration/app-voice.json" in fs and len(fs) > 4, (o, fs))
+    d = make(); newer(d); o, fs, e = site(); back(); lst = json.loads((pathlib.Path(t) / "site/narration/app-voice.json").read_text()) if "narration/app-voice.json" in fs else {}
+    ok("build: the corrected story's clips go out of the files and of the list, the other story's stay, the page is told only it", o == f"page: [{TWO}]" and not any(f.startswith(f"narration/{ONE}/app/") for f in fs) and any(f.startswith(f"narration/{TWO}/app/ch") for f in fs) and list(lst.get("stories", {})) == [TWO] and f"narration/{ONE}/audio/ch1.m4a" in fs, (o, fs, lst))
     first(make()).write_bytes(b"x"); o, fs, e = site(); ok("build: a refused voice is gone whole, the teacher's recording stays, the build goes on, the page is told none, the log says why", o == "page: []" and fs == teacher and "NOT published" in e, (o, fs, e))
     g = app / "tools/voice_gate.py"; g.write_text("print('al-asad-wa-al-far', flush=True)\nraise SystemError('broken')\n"); make(); o, fs, e = site(); ok("build: a gate that breaks lets nothing through", o == "page: []" and fs == teacher, (o, fs))
 

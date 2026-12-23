@@ -27229,7 +27229,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
   // <<< v374-WEB
 
   // >>> v375-WEB
-  await check('v375-WEB — the app\'s voice goes to the site only through tools/voice_gate.py: the approved voice and revision, every clip whole and from today\'s text (tools/voice_gate_test.py makes each fault alone: an older text, another voice, a missing list …); without the record of the rights nothing is let through', async () => {
+  await check('v375-WEB — the app\'s voice goes to the site only through tools/voice_gate.py: the approved voice and revision, every clip whole (tools/voice_gate_test.py makes each fault alone: another voice, a missing list …); a story of an older text goes out alone; without the record of the rights nothing is let through', async () => {
     const py = a => require('child_process').spawnSync('python3', a, { encoding: 'utf8' }), fsv = require('fs');
     if (fsv.existsSync('research/voice-tinyvoca/RIGHTS.md')) { const r = py(['tools/voice_gate_test.py']); if (r.status !== 0) throw new Error((r.stdout + r.stderr).split('\n').filter(l => !/^PASS/.test(l)).join(' | ').slice(0, 900)); return; }
     const d = fsv.mkdtempSync(require('path').join(require('os').tmpdir(), 'voice-')); fsv.writeFileSync(d + '/app-voice.json', '{"id":"tinyvoca368","voice":"sm3","revision":"' + '0'.repeat(40) + '","stories":{"al-asad-wa-al-far":1}}');

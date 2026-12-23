@@ -23767,8 +23767,8 @@ lab tool is not known to it and waits whole, which is always correct; add it to 
 and a page opened before the upload still finds the old file. Nothing deletes old recordings on the host. The worker never touches `narration/`; the page keeps what was heard in `qissa-narration`.
 
 **5c · The app's own voice.** `build_site.sh` publishes `narration/*/app` and `app-voice.json` only if `tools/voice_gate.py` says yes: the list names `tinyvoca368`, voice `sm3` and the revision recorded in `research/voice-tinyvoca/RIGHTS.md`;
-every clip is the file its name says; no file lies there that the lists do not name; `voice_app.py --verify` finds each chapter spoken from today's text. One fault leaves the whole voice out: the build goes on, a teacher's recordings stay, and one line in
-the log says why («app voice: NOT published — …»). So a corrected story needs its clips made again BEFORE the deploy. The page is told the same names (`QISSA_VOICE377` → `const VOICE377`), so it never offers a voice the site lacks. Test: `tools/voice_gate_test.py`.
+every clip is the file its name says; no file lies there that the lists do not name. One fault of these leaves the whole voice out: the build goes on, a teacher's recordings stay, and one line in the log says why
+(«app voice: NOT published — …»). A story whose text changed after it was spoken (`voice_app.py --verify`), or that left the shelf, goes out alone, from the files and the list (`--prune`), named in the line («left out …»); the others keep their voice. The page is told the same names (`QISSA_VOICE377` → `const VOICE377`), so it never offers a voice the site lacks. Test: `tools/voice_gate_test.py`.
 
 **6 · Pictures** (`prototype/pictures/NAME-<10 hex>.webp`, entered by `tools/picture.py add`, at most 180 KB / 1600 px): fetched when a screen shows one; the worker keeps them in `qissa-pictures` (80 at most) over updates; not in the
 install, the packs or the entrance page's download; absent in the one-file reader and the APK, so the drawn cover stays behind the `<img>`.

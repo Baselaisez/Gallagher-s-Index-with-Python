@@ -35,6 +35,8 @@ if [ -f prototype/welcome.html ]; then cp prototype/welcome.html "$OUT/index.htm
 # rest at the host's own light compression (Brotli 0 in 16-KB pieces: within 1 % of the 22 Dec deploy log), without each story's own small file
 if [ -f prototype/welcome.html ]; then node tools/site_size.js "$OUT" --stamp "$OUT/index.html"; fi
 if [ "$VOICE" != "--app-voice" ] && [ -z "$VOICED" ]; then rm -rf "$OUT"/narration/*/app "$OUT/narration/app-voice.json"; fi
+# a story left out by the gate (its text changed after it was spoken) goes out alone, from the files and from the list
+if [ "$VOICE" != "--app-voice" ] && [ -n "$VOICED" ]; then python3 tools/voice_gate.py --prune "$OUT/narration" "$VOICED"; fi
 # (v372-SEC) only the app: no source map, no dev file (tools, research, tests, eval data, notes) — the site is listed and checked here
 find "$OUT" -depth -type d -empty -delete; mkdir -p "$OUT"
 bad="$(python3 - "$OUT" <<'PY'
