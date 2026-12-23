@@ -20,17 +20,19 @@ give the answer away; a correction must change ONE word of the sentence, in its 
 state it names in the corrected sentence.
   office (text)    an explanation or a correction names an office for the word that is not the engine's own (certain) or one of its alternatives (likely)
 --strict passes only what an engine CONFIRMS, and nothing beside it:
-  the state agrees; the office is named and is the engine's own, certain or likely; NO other office, other state or denial («fâil değil») stands in the
+  the state agrees; the office is named and is the engine's own, and the engine calls it CERTAIN; NO other office, other state or denial («fâil değil») stands in the
   text, except inside the book's definition of the engine's own office (DEFS). An office told without its name («fiilin üzerine düştüğü») is not confirmed.
   In an iʿrāb line the second half counts too: what is said of a joined pronoun, of the clause or of «الجار والمجرور» passes only where the form
   settles it (after a jarr letter: «in the place of jarr»; on a noun: «muḍāf ilayh, jarr»). No engine reads the rest, so strict refuses it.
-A governor that is named must stand in the sentence; whether it is the right one is NOT checked here (edu_ex.py's packs do that).
+  A particle's job («nāfiya», «nāhiya», «ʿāṭifa»…), a tie to another word («mutaʿalliq bi-…») and a verb's place pass only where the engine's own line says the same.
+Without --strict a governor that is named must only stand in the sentence; whether it is the right one is not checked there.
 """
 import argparse, collections, json, os, pathlib, re, subprocess, sys, unicodedata
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import iarab_eval as E, edu_eval as V, edu_sft as D  # noqa: E402
+from edu_second import second  # noqa: E402
 
 nfc = lambda s: unicodedata.normalize("NFC", str(s or "")); rd = V.rd
 CASES = ("raf", "nasb", "jarr", "jazm"); MARK = {"ُ": "damma", "ٌ": "damma", "َ": "fatha", "ً": "fatha", "ِ": "kasra", "ٍ": "kasra", "ْ": "sukun"}
@@ -80,7 +82,7 @@ def told(p, t, strict):
     if er in ("verb", "particle") and own:
         lead = p.split(":")[0] if ":" in p[:60] else p[:60]
         if tier == "certain" and any(name for _, name in offices(lead)) and not (VERBW if er == "verb" else PARTW).search(tfold(p)): why.append("office")
-        return why, not L and bool((VERBW if er == "verb" else PARTW).search(q)) and not DENY.search(q)
+        return why, (tier == "certain" or not strict) and not L and bool((VERBW if er == "verb" else PARTW).search(q)) and not DENY.search(q)
     if not own: return why, False
     allowed = [er] + (t.get("alts") or [] if tier == "likely" else [])
     if L and not any(fits(L[0][0], a) for a in allowed): why.append("office")      # the first office named is the word's
@@ -89,11 +91,27 @@ def told(p, t, strict):
     st = {k for k, x in STATEW if x.search(DEFS[er].sub(" ", q) if er in DEFS else q)}
     if strict and not why and t.get("claim") in CASES and st - {t["claim"]}: why.append("another state")
     if strict and not why and DENY.search(q): why.append("not confirmed")
-    return why, not why and any(name and fits(v, er) for v, name in L)
+    return why, not why and (tier == "certain" or not strict) and any(name and fits(v, er) for v, name in L)
 
 
 SECOND = re.compile("الجمله|المضارع بعده|المصدر|مقول القول|جمله |الجار |شبه|المصدر الموول|المصدر المؤول|ضمير|الهاء|الكاف|الياء|ياء |واو الجماعه|والواو|الواو |الف الاثنين|الالف|التاء|نون النسوه|والنون|(?:^| )و?(?:ها|هم|هما|هن|كم|كما|نا)(?: |$)|الفاعل|فاعله|صله|اسمها|اسمه |خبره")
 SAYS = re.compile("محل|(?:فاعل|نائب|مبتدا|خبر|مفعول|مضاف اليه|حال|تمييز|بدل|نعت|صفه|صله|معطوف|توكيد|جواب|اسمها|اسمه|مستتر|مرفوع|منصوب|مجرور|مجزوم)")
+
+
+# what a line says a particle (or a joined و / ف, or a verb of the كان family) DOES. Strict: each job named must stand in the engine's own line for the word
+JOBS = [("negation", "نفي|نافيه"), ("prohibition", "نهي|ناهيه"), ("joining", "عطف|عاطفه"), ("new start", "استئناف"), ("certainty", "تحقيق"), ("rareness", "تقليل"), ("masdar", "مصدريه?(?![ء-ي])"), ("condition", "شرط"), ("question", "استفهام"), ("exception", "استثناء"),
+        ("restriction", "حصر"), ("call", "نداء"), ("whole kind", "للجنس"), ("extra", "زائد"), ("circumstance", "حاليه|واو الحال"), ("answer", "رابطه|في جواب|لجواب"), ("stress", "توكيد|تاكيد"), ("oath", "قسم"), ("likeness", "تشبيه"), ("but", "استدراك"), ("start", "ابتداء"), ("reason", "تعليل|سببيه"),
+        ("surprise", "فجائيه|مفاجاه"), ("hope", "ترج[يى]|تمن[يى]"), ("future", "استقبال|تسويف"), ("defective", "ناقص"), ("reply", "حرف جواب"), ("aim", "غايه"), ("explaining", "تفسير"), ("urging", "تحضيض|عرض")]
+JOBS = [(k, re.compile(v)) for k, v in JOBS]; plainw = lambda p: re.sub(" +", " ", re.sub("[«»ـ]", "", V.bare(p)).replace("ة", "ه").replace("أ", "ا").replace("إ", "ا").replace("آ", "ا").replace("على", "علي"))
+TIE2 = re.compile("(?:معطوفه? علي|يعود علي|عائد علي|متعلق(?:ان|ه)? ب|بدل من|نعت ل|صفه ل|باضافه) ?([ء-ي]+)")
+
+
+def confirmed(p, line, er):
+    """strict: every job, every tie to another word and every place of a verb that the line names stands in the engine's own line too"""
+    q, e = plainw(p), plainw(line)
+    if any(x.search(q) and not x.search(e) for _, x in JOBS): return False
+    if set(TIE2.findall(q)) - set(TIE2.findall(e)): return False
+    return not (er == "verb" and set(re.findall("محل (رفع|نصب|جر|جزم)", q)) - set(re.findall("محل (رفع|نصب|جر|جزم)", e)))
 
 
 def second_half(p, er, w):
@@ -182,10 +200,10 @@ def gate_irab(rows, preds, F, strict=False):
         allw = " ".join(fold(x) for x in w)
         if f.get("al") and any(not all(z in allw or z in PRON or len(z) < 3 for z in q.split()) for q in map(fold, TIE.findall(V.bare(p).replace("ة", "ه")))) and "محذوف" not in V.bare(p): why.append("foreign word")
         if strict and quoted and not why: why.append("not confirmed")
-        if strict and not why and not second_half(p, er, w): why.append("not confirmed")
+        if strict and not why and not (second_half(p, er, w) and confirmed(p, t.get("line") or "", er)): why.append("not confirmed")
         if strict and not why:
             if ec in ("verb", "particle") and cl == ec and (ec == "particle" or claim not in CASES or seen): pass
-            elif not (seen and role and er and eq(role, er) and t.get("tier") in ("certain", "likely")): why.append("not confirmed")
+            elif not (seen and role and er and eq(role, er) and t.get("tier") == "certain"): why.append("not confirmed")
         out[r["id"]] = (not why, why)
     return out
 
@@ -266,12 +284,12 @@ def measure(A):
         R = [r for r in R if r["id"] in preds]
         if not R: return
         FX = load_facts(A.fixed) if A.fixed and os.path.exists(A.fixed) else None; S = {}
-        if R[0]["task"] == "irab": S, _ = V.irab(R, preds); wrong = {k for k, v in S.items() if v[1]}; right = {k for k, v in S.items() if v[0]}
-        else: S = V.score(R, preds)["_ok"]; right = {k for k, v in S.items() if v}; wrong = {r["id"] for r in R} - right
+        if R[0]["task"] == "irab": S, _ = V.irab(R, preds); wrong = {k for k, v in S.items() if v[1]}; right = {k for k, v in S.items() if v[0]}; core = {k for k, v in second(R, preds).items() if v[1]}
+        else: S = V.score(R, preds)["_ok"]; right = {k for k, v in S.items() if v}; wrong = {r["id"] for r in R} - right; core = None
         for strict in (False, True):
             if strict and R[0]["task"] == "hint": continue
             G = check(R, preds, F, FX, strict); ps = {k for k, v in G.items() if v[0]}; why = collections.Counter(x for v in G.values() for x in v[1]); pc = lambda a, b: "%5.1f %%" % (100 * a / b) if b else "   –  "
-            say("  %-46s %-6s n %6d · passes %s · wrong before %s → among the passed %s (%d of %d) · right lines refused %s · %s" % (name, "strict" if strict else "plain", len(R), pc(len(ps), len(R)), pc(len(wrong), len(R)), pc(len(ps & wrong), len(ps)), len(ps & wrong), len(ps), pc(len(right - ps), len(right)), dict(why.most_common(6))))
+            say("  %-46s %-6s n %6d · passes %s · wrong before %s → among the passed %s (%d of %d)%s · right lines refused %s · %s" % (name, "strict" if strict else "plain", len(R), pc(len(ps), len(R)), pc(len(wrong), len(R)), pc(len(ps & wrong), len(ps)), len(ps & wrong), len(ps), "" if core is None else " · in office, state or sign %s (%d)" % (pc(len(ps & core), len(ps)), len(ps & core)), pc(len(right - ps), len(right)), dict(why.most_common(6))))
     say("İRÂB LINES"); I = by["irab"]; rowset("the authored lines themselves", I, {r["id"]: r["output"] for r in I})
     for k in ("case", "role", "cls", "sign"): pr = {r["id"]: c for r in I for c in [E.corrupt(r["output"], k)] if c}; rowset("one %s turned round" % k, I, pr)
     sh = {r["id"]: I[(j + 137) % len(I)]["output"] for j, r in enumerate(I)}; rowset("another word's line (any)", I, sh)
