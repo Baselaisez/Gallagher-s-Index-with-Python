@@ -27566,7 +27566,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       o.ba = [k('وَمَا أَكْثَرُ النَّاسِ وَلَوْ حَرَصْتَ بِمُؤْمِنِينَ', 0), k('فَمَا أَهَمُّ الْفَرِيقَيْنِ عِنْدَكَ', 0)].map(x => x.split('/')[0]);
       const ct = (t, i) => { const c = SentenceAnalyzer.analyze(t)[i].cell; return c ? c.tense + c.i : ''; }; o.ask = [ct('قَالَ أَكَذَّبْتُمْ بِآيَاتِي', 1), sw(SentenceAnalyzer, 'offTa373', () => ct('قَالَ أَكَذَّبْتُمْ بِآيَاتِي', 1))];
       const fj = (t, i) => { const r = SentenceAnalyzer.analyze(t)[i]; return r.lemma + '/' + ((r.cell || {}).tense || r.kind); };
-      o.jz = [fj('أخرجه البخاري وأعاده في موضع', 2), fj('لم أعاده', 1), fj('إن يصبر أعاده', 2), fj('إلا أن العباس لم يخرجا له وأعاده في موضع', 6), k('تفرد به نصر عن بشر', 2), dec('أخرجه البخاري وأعاده في موضع')[2]].map(x => x.normalize('NFC')).concat([sw(SentenceAnalyzer, 'offJazm373', () => fj('أخرجه البخاري وأعاده في موضع', 2)) === fj('أخرجه البخاري وأعاده في موضع', 2)]);
+      o.jz = [fj('أخرجه البخاري وأعاده في موضع', 2), fj('لم أعاده', 1), fj('إن يصبر أعاده', 2), fj('إلا أن العباس لم يخرجا له وأعاده في موضع', 6), k('تفرد به نصر عن بشر', 2), dec('أخرجه البخاري وأعاده في موضع')[2]].map(x => x.normalize('NFC')).concat([sw(SentenceAnalyzer, 'offJazm373', () => fj('زاره الشيخ ونصحه في المسجد', 2)) === fj('زاره الشيخ ونصحه في المسجد', 2)]);
       o.one = [dec('فَكَانَ أَبَواهُ مُؤْمِنَيْنِ')[2], fj('لَمْ أُعَادِهِ', 1).normalize('NFC')];
       o.akb = [dec('ائتني أكرمك')[1], sw(J, 'offAkram373', () => dec('ائتني أكرمك')[1])];
       o.hum = [dec('لَا يُفَتَّرُ عَنْهُمْ وَهُمْ فِيهِ مُبْلِسُونَ')[5], dec('ضُرِبَ فِي الدَّارِ رَجُلٌ')[3], dec('وَهُمْ يُضْرَبُ فِيهِمْ رَجُلٌ')[3], sw(J, 'offHum373', () => dec('لَا يُفَتَّرُ عَنْهُمْ وَهُمْ فِيهِ مُبْلِسُونَ')[5])];
@@ -27599,6 +27599,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (J(r.five) !== J(['raf', 'raf', true])) bad.push('«تُفْتَنُونَ» (root ف ت ن) is one of the five: ' + J(r.five));
     if (J(r.ba) !== J(['particle', 'noun'])) bad.push('«وَمَا أَكْثَرُ النَّاسِ … بِمُؤْمِنِينَ» denies, «فَمَا أَهَمُّ» asks: ' + J(r.ba));
     if (r.ask[0] !== 'mazi8' || r.ask[1] === r.ask[0]) bad.push('the verb behind the asking hamza: ' + J(r.ask));
+    /* (v380-RUL) أَعَادَ stands in the index itself since v488, so «وأعاده» is right without the rule; the switch is proved by «ونصحه» (نَصَحَ, not «we shout» of صَاحَ) */
     if (J(r.jz) !== J(['أَعَادَ/mazi', 'عَادَى/majzum', 'عَادَى/majzum', 'أَعَادَ/mazi', 'noun', 'mazi/cell'].map(N).concat([false]))) bad.push('a jussive with no governor yields to the māḍī: ' + J(r.jz));
     if (J(r.one) !== J(['kanaKhabar/nasb', N('عَادَى/majzum')])) bad.push('«أَبَواهُ» is no manqūṣ with a pronoun, a written jussive stays one: ' + J(r.one));
     if (r.akb[0] !== 'mazi/cell' || r.akb[1] === r.akb[0]) bad.push('«أكرمك» typed bare: ' + J(r.akb));
@@ -27723,7 +27724,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
   await check('v377-QWD out — a verb is named and glossed by the vowels the page SHOWS, not by the bare letters: «لن يذهب الأولاد» shown «يَذْهَبَ» is «to go», never Form IV «to take away»; «يدخل», «يخرج» are «to enter», «to go out»; the switch gives the old reading back', async () => {
     const r = await page.evaluate(() => { const bad = [], N = x => String(x || '').normalize('NFC'), G = (s, k) => { const v = DabtEngine.vowel(s, 'full'), q = FahmEngine.word(v.rows[k], v.words[k], k, v.rows); return N(v.words[k].out) + ' ' + N(q.lemma) + ' ' + ((q.gloss || {}).en || ''); };
       for (const [s, k, out, lem] of [['لن يذهب الاولاد الى السوق غدا', 1, 'يَذْهَبَ', 'ذَهَبَ'], ['يدخل الرجل المسجد', 0, 'يَدْخُلُ', 'دَخَلَ'], ['يخرج الولد من البيت', 0, 'يَخْرُجُ', 'خَرَجَ']]) { const g = G(s, k); if (!g.startsWith(N(out + ' ' + lem + ' '))) bad.push(s + ' → ' + g); }
-      FahmEngine.offOut378 = true; if (G('لن يذهب الاولاد الى السوق غدا', 1).includes(N(' ذَهَبَ '))) bad.push('the switch'); FahmEngine.offOut378 = false; return bad; });
+      if (!G('يكذب الرجل', 0).includes(N(' كَذَبَ '))) bad.push('يكذب الرجل → ' + G('يكذب الرجل', 0)); FahmEngine.offOut378 = true; if (!G('يكذب الرجل', 0).includes(N(' كَذَّبَ '))) bad.push('the switch: ' + G('يكذب الرجل', 0));   /* (v380-QWD) «يذهب» bare is ذَهَبَ by the table itself now; «يكذب» still comes as كَذَّبَ */ FahmEngine.offOut378 = false; return bad; });
     if (r.length) throw new Error(r.join(' | '));
   });
   // <<< v377-QWD
@@ -27744,6 +27745,8 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     const r = await page.evaluate(() => { const bad = [], N = x => String(x || '').normalize('NFC'), go = s => { const R = SentenceAnalyzer.analyze(N(s)), d = Murib._decide(R); return { R, d }; }, row = (s, i) => { const x = go(s).R[i]; return (x.kind || '') + ' ' + (x.enc || '-') + ' ' + N(x.lemma); }, rule = (s, i) => (go(s).d.out[i] || {}).rule, line = (s, i) => (Murib.line(go(s).R, i) || {}).ar || '';
       for (const [s, i, w] of [['جَلَسَ لِيَتَمَكَّنَ مِنَ الصَّلَاةِ', 1, 'verb - تَمَكَّنَ'], ['جَلَسَ لِيَتَفَقَّهَ فِي الدِّينِ', 1, 'verb - تَفَقَّهَ'], ['نَظَرَ لِيَمِينِ الرَّجُلِ', 1, 'noun - يَمِين'], ['جَاءَ لِيُكْرِمَكَ', 1, 'verb ك أَكْرَمَ']]) if (row(s, i) !== N(w)) bad.push(s + ': ' + row(s, i));
       for (const [s, i, w] of [['فِيهَا بُيُوتٌ كَثِيرَةٌ وَلِكُلِّ بَيْتٍ مِفْتَاحٌ', 5, 'mubtada'], ['قَالَ دِمْنَةُ لِلثَّوْرِ الْأَسَدُ يُرِيدُ أَكْلَكَ', 3, 'mubtada'], ['مَرَرْتُ بِرَجُلٍ عَالِمٍ', 2, 'nat'], ['جَاءَ مِنْ بَيْتِهِ رَجُلٌ طَوِيلٌ', 4, 'nat']]) if (rule(s, i) !== w) bad.push(s + ': ' + rule(s, i));
+      for (const [s, i] of [['سَمِعْتُ عَبْدَ اللهِ بْنَ الْمُبَارَكِ', 3], ['أَنَّ عَبْدَ اللهِ بْنَ الزُّبَيْرِ فَعَلَ', 3], ['هُوَ مَحْفُوظٌ فِي الصُّدُورِ غَيْرُ حَالٍّ فِيهِ', 4]]) if (!/نَعْتٌ/.test(line(s, i))) bad.push('the naʿt is lost: ' + s + ': ' + line(s, i));   /* (v380-QWD) «بْن» between two names, «غَيْر» */
+      for (const [s, i] of [['وَهُوَ تَوْكِيدٌ لِأَجْمَعَ', 2], ['قَالَ لِأَعْوَرَ', 1]]) if (!/^noun/.test(row(s, i))) bad.push('the diptote after its lām: ' + s + ': ' + row(s, i)); if (!/النَّقْص|خَبَر/.test(line('وَالْأَفْصَحُ فِي الْهَنِ النَّقْصُ', 3))) bad.push('the khabar of the mubtadaʾ across its phrase');
       if (/كَثِيرَة/.test(line('فِيهَا بُيُوتٌ كَثِيرَةٌ وَلِكُلِّ بَيْتٍ مِفْتَاحٌ', 5))) bad.push('the khabar across the joined phrase');
       for (const [s, i] of [['وَلَا شَيْءَ فِي الزِّيَادَةِ حَتَّى تَبْلُغَ أَرْبَعِينَ دِرْهَمًا', 6], ['فَقَالَ سَمِيعًا دَعَوْتِ', 1], ['قَالَ عَادِلًا حَكَّمْتُمَا', 1]]) if (/حَال/.test(line(s, i))) bad.push(s + ': ' + line(s, i));
       SentenceAnalyzer.offLam379 = true; if (/^verb - /.test(row('جَلَسَ لِيَتَمَكَّنَ مِنَ الصَّلَاةِ', 1))) bad.push('the switch of the lām'); SentenceAnalyzer.offLam379 = false; MansubEngine.off379 = true; if (rule('فِيهَا بُيُوتٌ كَثِيرَةٌ وَلِكُلِّ بَيْتٍ مِفْتَاحٌ', 5) === 'mubtada') bad.push('the switch of the clause'); MansubEngine.off379 = false; return bad; });
@@ -27757,6 +27760,18 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       const F = s => { const r = SentenceAnalyzer.analyze(s.normalize('NFC')).find(x => /^[وف]?ما$/.test(stripAr(x.w))); return (r.notes.map(n => n.en).filter(n => /مَا ا?ل/.test(n))[0] || ''); };
       for (const s of ['مَا أَحْسَنَ زَيْدًا', 'وَمَا أَعْظَمَ دَارًا', 'مَا أَطْوَلَ لَيْلًا']) if (!/wonder/.test(F(s))) bad.push(s + ': ' + F(s)); for (const s of ['مَا أَكْرَمَ زَيْدٌ عَمْرًا', 'مَا أَكَلَ خُبْزًا', 'مَا أَرْسَلَ الْمَلِكُ رَسُولًا']) if (!/negating/.test(F(s))) bad.push(s + ': ' + F(s));
       MaEngine.off379 = true; if (K(L[3]) === 'harf') bad.push('the switch'); MaEngine.off379 = false; return bad; });
+    if (r.length) throw new Error(r.join(' | '));
+  });
+  await check('v380-QWD sign — a verb closed on an alif shows no naṣb, so nothing behind a joining letter puts it in naṣb: «وَأَرَاهُ الْعِجْلَ», «فَتَرَاهُمَا مَعًا» stand in rafʿ with a ḍamma supposed; after the lām of taʿlīl the alif that stays is naṣb («لِيَرَاهُ», «لِيَرْضَى»: the lām of command would take it), and the hidden أَنْ is named; the switch gives the old reading back', async () => {
+    const r = await page.evaluate(() => { const bad = [], G = s => { const R = SentenceAnalyzer.analyze(s.normalize('NFC')), i = R.findIndex(x => /^(وَأَرَا|فَتَرَا|لِيَر|يَرَا|فَأُعَا)/.test(x.w)); return ((MudmaraEngine.read(R, i) || {}).gov || '-') + (/مَرْفُوعٌ/.test((Murib.line(R, i) || {}).ar) ? ' raf' : ' nasb'); };
+      for (const [s, w] of [['فَأَحْضَرَهُ وَأَرَاهُ الْعِجْلَ', '- raf'], ['وَقَفَ فَتَرَاهُمَا مَعًا', '- raf'], ['دَعَاهُ لِيَرَاهُ النَّاسُ', 'lam nasb'], ['عَمِلَ لِيَرْضَى رَبُّهُ', 'lam nasb'], ['اِنْتَظَرَ حَتَّى يَرَاهُ', 'hatta nasb'], ['لَا تَفْعَلْ شَرًّا فَأُعَاقِبَكَ', 'fa nasb']]) if (G(s) !== w) bad.push(s + ': ' + G(s));
+      MudmaraEngine.offAt380 = true; if (G('فَأَحْضَرَهُ وَأَرَاهُ الْعِجْلَ') === '- raf') bad.push('the switch'); MudmaraEngine.offAt380 = false; return bad; });
+    if (r.length) throw new Error(r.join(' | '));
+  });
+  await check('v380-QWD kinaya — «فَاعِل» of a verb فَعُلَ is a sifa mushabbaha (Alfiyya: «كَطَاهِرِ الْقَلْبِ»), so «فُلَانٌ طَاهِرُ الذَّيْلِ» is a kinaya whatever class the glossary gives «طَاهِر»; «خَالِق» (its verb is خَلَقَ), «صَاحِب», «قَاضِي الْبَلَدِ» are not; the switch gives the old reading back', async () => {
+    const r = await page.evaluate(() => { const bad = [], K = s => { const f = KinayaEngine.readText(s.normalize('NFC')).frames[0]; return f ? f.kind + '|' + f.shape : '-'; };
+      for (const s of ['فُلَانٌ طَاهِرُ الذَّيْلِ', 'هُوَ طَاهِرُ الْقَلْبِ']) if (K(s) !== 'sifa|idafa') bad.push(s + ': ' + K(s)); for (const s of ['زَيْدٌ صَاحِبُ الدَّارِ', 'زَيْدٌ قَاضِي الْبَلَدِ', 'اللهُ خَالِقُ السَّمَاءِ']) if (K(s) !== '-') bad.push(s + ': ' + K(s));
+      KinayaEngine.offFaula380 = true; if (K('هُوَ طَاهِرُ الْقَلْبِ') !== '-') bad.push('the switch'); KinayaEngine.offFaula380 = false; return bad; });
     if (r.length) throw new Error(r.join(' | '));
   });
   await check('v379-QWD keep — vowels nobody decided do not take a verb\'s meaning away: the verb the shelf uses twice as often keeps it («يفرح المؤمنون»), «قدمت من البصرة» says nothing on فَعَّلَ, «لم يحول» is no hollow verb; the written «يُصْلِحُ» is Form IV always; known misses, bare only: «يصلح» beside «يفسد», «عد عن ذا»', async () => {
@@ -28124,6 +28139,22 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (r.status !== 0) throw new Error(String(r.stdout + r.stderr).slice(0, 3000)); const o = JSON.parse(r.stdout.split('\n')[0]); if (o.sentences < 150 || o.stories[0] >= o.stories[1]) throw new Error('the sample: ' + JSON.stringify(o)); console.log('      v378-FIX: ' + JSON.stringify(o));
   });
   // <<< v378-FIX-B
+  // >>> v380-RUL BEGIN
+  await check('v380-RUL — three seats the grown index had turned round: «أصله» is أَصْل and its pronoun although صَلَّى\'s shortened «أُصَلِّ» stands before وَصَلَ\'s «أَصِلُ»; the naʿt goes with its head when the page\'s mark corrects the head («سَنَةِ الْعَامِ الثَّانِي»); no māḍī behind bare لم, لن, كي nor in the answer of «إن» and its muḍāriʿ («وَلَمْ وَلَمَّا … وَيَخْتَصَّانِ بِالْمُضَارِعِ», Ibn ʿAqīl l. 8716); the controls stay and each switch gives the older reading', async () => {
+    const r = await page.evaluate(() => { const N = s => String(s || '').normalize('NFC'), o = {}, cl = () => { RootFinder._fcMemo && RootFinder._fcMemo.clear(); RootFinder._memo.clear(); };
+      const f = (t, i) => { const x = SentenceAnalyzer.analyze(t)[i]; return N((x.lemma || '') + '/' + ((x.cell || {}).tense || '')); }, sw = (K, k, g) => { const was = K[k]; K[k] = true; cl(); try { return g(); } finally { K[k] = was; cl(); } };
+      const A = ['أصله', 'وأصله', 'أصلها', 'فأصله'], find = () => A.map(w => N((RootFinder.find(w) || {}).lemma)); cl();
+      o.a = find(); o.keep = ['صل', 'أصل', 'نقله', 'أحدهم'].map(w => N((RootFinder.find(w) || {}).lemma)); o.a0 = sw(RootFinder, 'offNoun380', find);
+      o.keep0 = sw(RootFinder, 'offNoun380', () => ['صل', 'أصل', 'نقله', 'أحدهم'].map(w => N((RootFinder.find(w) || {}).lemma)));
+      const c = () => [['لم أعاده', 1], ['إن يصبر أعاده', 2], ['لم أدخله', 1], ['لم أحسنه', 1], ['لن أكرمه', 1], ['كي أرسله', 1]].map(([t, i]) => f(t, i)); o.c = c(); o.c0 = sw(SentenceAnalyzer, 'offGov380', c);
+      const k = () => [['أخرجه البخاري وأعاده في موضع', 2], ['أن أدخله', 1], ['لم فعلت هذا', 1], ['أدخله الدار', 0]].map(([t, i]) => f(t, i)); o.k = k(); o.k0 = sw(SentenceAnalyzer, 'offGov380', k);
+      const st = STORIES.find(s => s.id === 'al-sira-al-nabawiyya-nadwi'), s = st.chapters.find(x => String(x.n) === '116').sentences.find(x => x.id === 's3'), g = () => { const w = DabtEngine.grade(s, 'endings').words.find(x => stripAr(x.w) === 'الثاني'); return [w.k, w.rule, w.ok].join(); }; o.b = g(); o.b0 = sw(DabtEngine, 'offTabi380', g);
+      return o; });
+    const J = JSON.stringify, n = x => x.normalize('NFC'); if (r.a.some(x => x !== n('أَصْل')) || J(r.keep) !== J(r.keep0)) throw new Error('أصله: ' + J(r));
+    if (J(r.c) !== J(['عَادَى/majzum', 'عَادَى/majzum', 'أَدْخَلَ/mudari', 'أَحْسَنَ/mudari', 'أَكْرَمَ/mudari', 'أَرْسَلَ/mudari'].map(n)) || r.c0.some(x => !/mazi$/.test(x)) || J(r.k) !== J(r.k0) || r.k[0] !== n('أَعَادَ/mazi')) throw new Error('لم: ' + J(r));
+    if (r.b !== 'jarr,nat,true') throw new Error('الثاني: ' + J(r));
+  });
+  // <<< v380-RUL END
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
   });
