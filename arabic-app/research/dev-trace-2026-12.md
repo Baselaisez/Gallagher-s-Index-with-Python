@@ -2424,3 +2424,83 @@ Each needs its own checks, then the final tree, re-pins with record proof, and t
   - whether the ~250 lines of odd English wording in 61 pushed packages may be corrected;
   - the ElevenLabs image terms, read at the source.
 - The hoca: the 19-question fiqh sheet, the 24 beginner tales and the 38 verse sentences.
+
+## 2026-12-23 20:22 UTC
+
+**State.** Live site: v486. v487 (e19a16a7) is on the branch, both GitHub runs green; whether the owner has deployed it is not known here. v488 is being repaired: gate 2 on d5acbc19 ended 19:14 with 740 of 771 checks passed and 31 failed (causes: the new stories moved old readings; the count pins). Integration tree tmp/int378 73a92de0: 237 stories, not gated in a browser yet. The owner ends tonight's work at 03:00 UTC.
+
+**Correction to earlier entries.** «v487 passed the offline check twice» rested on short solo runs. In the full launch test (lA5) the offline reload hung after an update in both cases, from v486 and from v487. The two service workers differ only in the cache name. Cause not proven: see the notes of 20:1x and 20:20.
+
+**Notes since 18:22, in order**
+
+- 18:22 GATE 2: model checks 0, page gates agree (8,968 shelf sentences, 138 fixture rows), Python twins 205 of 205 OK (the noun record remade), inventory: nothing lost. Browser suite started 18:22:39.
+- 18:34 WEB lA4 (bundle with 10fdfaa5): 43 passed, 1 failed — v486 leftovers cured, update from v487 passes; left: the offline reload after the update from v486 waits for reader.html (the worker never answers), only at the end of the full run; alone three times it passed (one of the three run from the wrong tree, WEB's slip). Diagnosis in the test, full run queued. Not v487's path (passed twice from e19a16a7).
+- 18:34 WEB 7cadac26: the hang's diagnosis (worker states, cache keys, a second reload) in the queued run lA5; each check has its own browser context, so no worker or cache is shared between checks.
+- 18:45 the owner: «Go deeper. Keep improving in optimisation and design and engines. More stories and more feeders for oop and model. More classical resources. Grammar notes. Better practices for initial levels. Balaghat can be better»
+- 18:50 GATE 2, browser suite, not finished: 24 failures so far, no page killed; the seven known and new ones (wave 26c, 120, 180, 184, 193, 208, v328, v332 twice, v334, v339 twice, v342, v358, v359, v371-P, v372-ENG).
+- 18:55 round 379 opened (round379.md): new agents v379-BAL (balagha), v379-BEG (practice for levels 1-2), v379-FED (classical feeders and notes), each on tmp/int378 d5acbc19.
+- 18:58 RUL found the root of v352-A and v345-D: new story CONTENT, not an engine change. The verb index took the first story by name, so bare «عاد» became «to visit the sick» once the adhkiya tales came; ضَرَبَ lost its object by new doer rows. Fixes 3b9d314d, be95f541, 53373f6e on tmp/fix378, whole-shelf before/after owed. The 30 twenty-words misses judged: 12 engine, 18 not (17 the audit misreading our own lines). A standing check ordered: «new stories do not move old readings».
+- 18:59 STO: ten Ibn Battuta episodes ready, 3da45b62, own checks pass; whole-shelf audit in 14 parts still running.
+- 18:59 ART dc68b5b0: first sentence 409-457 px in all 20 stories at 390 px, TR and EN, light and dark; smoke, timing and weight not run.
+- 19:14 GATE 2 ended: 771 checks, 740 pass, 31 fail, shards 2,210 s, speed pass 896 s; no page killed. The late ones: v341 and v350 (speed, WEB), v368-ML, v371-E4, v372-QWD, v374-QWD (QWD), v373-RULE (RUL). The heavy lock goes to LLM's 0.6B rehearsal, then SUI.
+- 19:20 tmp/int378 = 2a36f50e: 3da45b62 (ten Ibn Battuta episodes) and e12c7b32 (eight al-Mukhtar passages) merged; 237 stories, 109,523 tokens, inventory «nothing is lost». No browser check on this tree yet. Still to come in: RUL's and QWD's fixes, ART, WEB, SUI, LLM, ML's W, VOI.
+- 19:25 disk: main deleted gate 1's output, old page copies in int373/int377 and the detached worktree q-sui377b (clean, commit kept in tmp/sui377).
+- 19:3x QWD (tmp/fix378q 553c9dbb, on RUL's 157d73e2): «ودعا / ودعاها» 27 -> 12 of 848 forms not read as verbs, 4 shelf words change; wave 120: 179 of 6,582 verbs change their English line, 160 to right, 16 from right to wrong, 3 neither: main asks for the 16 back before it is merged. Waves 193 and 208, v372-QWD: cause is content, checks to name the words. v328, v332, v374-QWD, v373-RULE, v371-E4, v368-ML not yet read.
+- v342: FQH's «C» judgements have no book line; sent back to FQH.
+- 19:4x LLM: the Colab bundle f5e53d30 is withdrawn before it was sent: the trainer scores the whole vocabulary at every position, estimated 10 GB or more on a T4; all three ways of cell 4 could have failed. New pair before 05:00 UTC, with an equal-loss check, the miniature and a 0.6B run.
+- 19:5x STO: twelve tales for levels 1-2 written (tmp/sto376 a110ab8e), gate waits; six received passages with likenesses chosen for BAL (Kalila twice, Ibn Hazm, Ibn al-Jawzi, Ibn al-Qayyim, al-Zamakhshari).
+- 20:0x FQH 5f297093 merged into tmp/int378: all eight «C» records cite a book line, no verdict changed. v342 still lacks four cites in STO's delta file; its second part not yet seen on the merged page.
+- 20:0x VOI: 363 sentences checked: 340 accepted (17 of them after a slower repeat), 23 silent; 25 clips sent to the owner for his ear as one page (send/voi/kulak-kontrolu.html); nothing packed until he answers. No person had heard them before.
+- 19:30 ML: round 4's gain not proven; the CPU trial decides tonight; its row choice had lacked the wall for the exam and the 45 TEST rows, nothing trained or built from it, repaired (wall379.bin for all). W's list 90,241 words, 387 KB; development figures C 88.33 to 92.03, owner DEV 87.55 to 91.18, chains 88.73 to 93.01, typed DEV 77.06 to 77.52. ML may use the heavy lock as a second lane until 22:30.
+- 19:3x STO 73a92de0 merged: the four cites. tmp/int378 carries 217,921 characters of covers against v369-D's budget of 217,000; STO rewrites the SVG paths without loss, budget not raised.
+- 19:29 ML: stop rule «no proven gain» committed before any figure (3d79d2fc); 647 of FED's 652 verses go into round 4 (one differs from the book, four are too short for the wall to judge). R against ALL starts when LLM's 0.6B run has ended (about 20:10), result about 22:30.
+- 19:4x FED stage 1: rows from al-'Ayni (652 verses, 1,170 words with an office) and al-Farid (382, mostly a second witness); sample office 99/100, case 98/100, read by the agent, no teacher. Notes measured: of 357, 246 lack both source with place and quotation; 84 of the 151 that level 1-3 stories point at. 27 unused grammar books bring no new topic by a coarse count. Stage 2: those 84 notes.
+- 19:5x tmp/int378 (73a92de0): three Python unit tests red (gates 1, noun lexicon 2): the page's records are of 219 stories, the tree has 237; the next refit remakes them.
+- 19:5x ART: 6ff315de, entrance page 101.8 to 105.6 KB gzip, core +0.1 KB, full visit 11.73 to 11.74 MB; checks and timing wait. d5acbc19's page had been committed without the build after the refit; d66b2ff8 has the four model lines, build on 73a92de0 changes nothing.
+- 19:5x VOI: a second judge of both instruments: 347 of 363 accepted, 16 silent; Aslan ile Fare 1 silent of 14. VOI corrected its earlier word «most of the 23 were right»: 9 cleared, 2 probably real faults, 12 undecided. On fresh planted faults 55 of 60 caught, 4 of 111 right endings lost; the clearing rule is weak (cleared 1 planted fault, 1 of 5 right endings). The nine go to the owner's ear first (kulak-kontrolu-2.html).
+- 20:0x BAL stage 1 (a922e7bd, d96d814d): 15,090 rows from 23 balagha books, 6,491 usable; four whole books held out, 839 examples. On them the figure model's top three are right 9.7 % (always naming the commonest: 39.6 %): it goes off the page, in v488. Engines find 162 of 839; too many sure claims of jinas (31.6 % and 17.8 %). Labels read by the agent alone: A 56/60, B 50/60, held 68/70.
+- 19:41 ML: 104 of 329 book entries in the dump have pages out of order; nothing changes for the corpus, every piece is cut inside one page. BAL's 744 held verses are in wall379.bin; round 4 keeps 75 madrasa and 'Ayni rows that touch them (it teaches vowels, case and role, not figures); a later score on BAL's measure must say so.
+- 19:4x STO: 40 passages checked for page joins, none wrong (tales and Ibn Battuta come from the site by page id, not from the dump). Covers rewritten without visible loss, ac443871: 217,921 to 204,826 characters; Chromium comparison and checks wait, not merged.
+- 19:4x VOI: 338 sentences speak, 25 silent (C1-C9 among them, until the owner confirms by number). First browser check: own, v349, v347, v355 passed, one v368-V check failed on an outdated expectation (pause at a full stop), changed with its opposite case, not yet run whole; second check with a planted fault queued. Nothing packed.
+- 19:5x WEB 816fae55: v341 was the check's fault; v350's long task is new by a story (a level-3 tale with a badi' frame, whole chapter read in one task) and cut up: Node, longest task 1260-1802 to 360-477 ms, work in all 10.1-12.3 to 8.0-10.2 s; browser proof owed. Offline reload after the update from v486 still fails on WEB's own bundle; not shipped until explained.
+- 19:5x a short refit of tmp/int378 at 237 stories queued on the heavy lock (refit3.sh), without the figure model.
+- 20:1x WEB CORRECTS: lA5 failed twice, after the update from v487 too; «v487 safe» rested on short solo runs only, v487 has not been through the full launch test with an update. The same hang may be in v487. Told to the owner.
+- 19:58 UTC the owner: finish the current tasks, then fix the failed ones; check a long engineering directive (five stages) and apply what main recommends of it; current tasks may stop at 06:00 Turkey time (03:00 UTC). Saved in dir380/directive.md.
+- 20:03 QWD: of the 16 verbs 3 are right now by the authored lemma, 11 come back, 2 stay lost (yuslihu, 'addi); 177 of 208 gains kept. v328/v332: only new stories' records; causes mended, shelf proof owed. Third lane .leave.lock opened for QWD and RUL.
+- 20:09 main withdrew its short refit from the heavy queue: the final merge refits anyway. ML gets one light waiter besides the heavy lane; its trial's length fixed before any figure (9bd6b4a2).
+- 20:0x the owner: «models oops and design in overall (design of logo is also important) engines stories more resources and extractings with more agents. This night is the high-level-up.» Workflow night-380 started (wf_04d99faa-170): logo (3 concepts, 2 judges, finisher), lexica (3 extractors, builder, checker, bab model test), stories (3 writers, reviewers, integrator, tmp/sto380), OOP twins mamnu and verb corpus (tmp/oop380), overall design (tmp/des380). Rules: night380.md; own lane .night.lock. None of it is in v488.
+- WEB's first trace of the update moment: server gone, reload answered by the OLD worker after 63 ms, the new worker's activation began at 1,121 ms in the middle of the page's load, page usable after 5.9 s; no hang in one try. Counts follow.
+- 20:1x FED 4feb0c71: 30 notes got a classical statement (46 in all: Kafiya 28, Ajurrumiyya 9, Izhar 3 …), a plain first line and level 1-3 examples; notes without source 85 → 55 of 152; browser look owed. Found: about 1,290 of 1,590 pointers at al-bariz-al-muttasil carry an object or possessive pronoun. Main: no edit in the stories, a rule table at opening time, 60 words by hand first. Two readers check the 30.
+- 20:1x WEB: hang reproduced on a small bundle by a BUSY OLD PAGE (thread held 25 s): the worker answers 200 at about 1 s, the browser cannot leave the old page; 42 updates with a free thread: 0 hangs. Likely cause in lA5: his test bundle (187 stories with the i'rab model of 149) trains the model in the page; v487 has the matching model. Not proven yet on the real bundles: three arms of 4 updates wait in the night lane. Guard asked for: web_release.py refuses a page that would train.
+- 20:14 two readers on FED's 30 notes (4feb0c71): 98 findings, 15 «wrong» (a lost condition at idafa, a neighbour chapter at al-bariz, «قام به» rendered as «carries out», first lines true for one kind only). List n380/notes-review.md; the 30 are corrected before the next ones; five rules added for the rest.
+- 20:15 RUL: four gate items fixed (wave 180, v352-A, v358, v345-D whole owed). Shelf typed bare, part 1 of 6 (18,012 words): 75 won, 29 lost, 44 wrong both ways; word's lemma right 9,372 → 9,475. The 29 are read by hand; more than 5 real losses with one cause keep the commit out. Hand-over aimed at 21:45.
+- 20:15 SUI's whole run (since 19:44, load 25) gives verdicts only, no times; ends at 20:50 at the latest so that LLM's Colab proof gets the heavy lock; the cpu group of the gate not granted tonight.
+- 20:18 SUI: after 131 checks 3 verdicts differ from gate 2; two of them (v336-Sh, v330) because a word's line seems to depend on which words were asked before it: possibly a real fault of the page that the old checks cannot see. Test in the leave lane. The gate at 22:30 runs without sharing.
+- 20:20 WEB: first count on the real bundles did NOT confirm his explanation: 12 updates, 0 hangs in all three arms (v486→v487: 0 of 4, one slow start above 10 s). Reason to look again: the long training task (5,957 ms at 1x in the stale bundle, 134 ms on v487) runs only after the page has been idle; second count reloads at that moment. Guard 6cb2510f: web_release.py makes no bundle whose model does not fit its stories (four planted faults refused); also wanted in build_site.sh.
+
+**Branch heads at 20:21**
+
+```
+q-art377 tmp/art377 8ef7f1b2 19:44 v377-ART: merges tmp/int378 at 73a92de0 (237 stories, its page rebuilt after the refit)
+q-bal379 tmp/bal379 6fbe3671 20:20 Merge v379-BEG 9f3f2ab3 (the first steps) into tmp/bal379: both courses use one step screen
+q-bal379fig  d91a292a 19:41 v379-BAL: the figure model's shortlist is off the page (its switch, code and file stay)
+q-beg379 tmp/beg379 0d8b9637 20:19 v379-BEG: gauge: a role label is one term, not several words
+q-des380 tmp/des380 73a92de0 19:26 v376-STO: the four «C» judgements of the audit cite the book line that settles each
+q-fed379 tmp/fed379 4feb0c71 20:00 v379-FED 2: thirty grammar notes carry the rule in the book's own words, a plain first line and an exampl
+q-fix378 tmp/fix378 ac0bdc8c 20:10 v378-FIX: the verb most stories recite must be as plain as the plainest cell, and does not take a word th
+q-fqh376 tmp/sto380 a110ab8e 19:16 v376-STO: the prototype and the catalog rebuilt with the twelve tales
+q-gam376 tmp/gam376 39267a7b 16:46 v376-GAM: «v340 — covers» reads the chapter end's picture where it now comes from
+q-int378 tmp/int378 73a92de0 19:26 v376-STO: the four «C» judgements of the audit cite the book line that settles each
+q-llm376 tmp/llm376 582fd6d8 18:20 v376-LLM: the kit works with less time: SAAT can be changed after the quick test, training stops and save
+q-ml373 tmp/ml373 02dcc5c0 14:20 v374-ML: sinav.py: only a START or DONE line of the log counts as a run, a format check does not
+q-ml377 tmp/ml377 9bd6b4a2 20:01 v377-ML: round 4's rule, the length of the trial by the clock, before any figure
+q-ml377w tmp/ml377w c16dbc5c 18:51 Merge 08d29363 (v377-QWD: Shahid378) into tmp/ml377w
+q-oop380 tmp/oop380 73a92de0 19:26 v376-STO: the four «C» judgements of the audit cite the book line that settles each
+q-qwd374 tmp/qwd377 fe98d542 19:02 v377-QWD out: a verb's name and meaning follow the vowels shown, not the bare letters
+q-rul376 tmp/rul376 1640a512 19:54 v376-RUL work in progress: the five nouns, own letters against pronouns, second object of a passive, noun
+q-sto376 tmp/sto376 71b8e659 20:13 v379-STO: CLAUDE.md on the passages, their table and the rewritten pictures
+q-sui377 tmp/sui377 0056cc5c 19:29 v377-SUI: ten blocks for four processes, cut from the second shared gate's times (estimates; the whole ru
+q-sui377b  2aa2437f 19:15 v377-SUI (part 3): the other 26 shelf walks on Shelf377 (not yet proven)
+q-voi377 tmp/voi377 ce1cf5d7 14:08 Merge 8a17ae6a into the shared gate
+q-web374 tmp/web375 6cb2510f 20:12 v379-WEB: no web bundle of a page whose i'rab model is stale
+```
