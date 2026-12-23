@@ -20864,7 +20864,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     matn = matn.join('\n');
     const fold = s => s.normalize('NFC').replace(/[ً-ْٰـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/[^ء-ي]/g, '');
     const r = await page.evaluate(() => {
-      const shelf = STORIES.filter(s => sourceOf(s) === 'kutub').map(s => s.id).sort();
+      const shelf = STORIES.filter(s => sourceOf(s) === 'kutub' && !/^bayan-/.test(s.id)).map(s => s.id).sort();   // (v379-STO) the passages for balāgha (bayan-*) stand here too, pinned one by one by their own check; without them the shelf is still exactly the eight
       const pk = {}; for (const id of shelf) { const st = STORIES.find(s => s.id === id); const S = st.chapters.flatMap(c => c.sentences);
         pk[id] = { n: [st.chapters.length, S.length, S.reduce((a, s) => a + s.tokens.length, 0)], level: st.level,
           sen: S.map(s => ({ id: s.id, letters: s.tokens.map(t => (t.s || t.surface).full).join(''), dots: s.tokens.filter(t => /•/.test(t.punctAfter || '')).length })) }; }
