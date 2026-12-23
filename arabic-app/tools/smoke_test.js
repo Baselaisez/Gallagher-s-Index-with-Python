@@ -27651,6 +27651,15 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       SentenceAnalyzer.offJoin379 = true; if (!/^noun/.test(K('وَدَعَاهَا'))) bad.push('the switch'); SentenceAnalyzer.offJoin379 = false; return bad; });
     if (r.length) throw new Error(r.length + ': ' + r.slice(0, 6).join(' | '));
   });
+  await check('v379-QWD clause — «لِيَتَمَكَّنَ», «لِيَتَفَقَّهَ» are verbs whole (no pronoun, no jarr letter on a noun; «لِيَمِينِ الرَّجُلِ», «لِيُكْرِمَكَ» keep theirs); what opens a clause is its mubtadaʾ and describes no majrūr before it («وَلِكُلِّ بَيْتٍ مِفْتَاحٌ», «قَالَ دِمْنَةُ لِلثَّوْرِ الْأَسَدُ يُرِيدُ …») and no word across a joined jarr phrase is its khabar; a decade and the object said before its verb are no ḥāl; the switches give the old reading back', async () => {
+    const r = await page.evaluate(() => { const bad = [], N = x => String(x || '').normalize('NFC'), go = s => { const R = SentenceAnalyzer.analyze(N(s)), d = Murib._decide(R); return { R, d }; }, row = (s, i) => { const x = go(s).R[i]; return (x.kind || '') + ' ' + (x.enc || '-') + ' ' + N(x.lemma); }, rule = (s, i) => (go(s).d.out[i] || {}).rule, line = (s, i) => (Murib.line(go(s).R, i) || {}).ar || '';
+      for (const [s, i, w] of [['جَلَسَ لِيَتَمَكَّنَ مِنَ الصَّلَاةِ', 1, 'verb - تَمَكَّنَ'], ['جَلَسَ لِيَتَفَقَّهَ فِي الدِّينِ', 1, 'verb - تَفَقَّهَ'], ['نَظَرَ لِيَمِينِ الرَّجُلِ', 1, 'noun - يَمِين'], ['جَاءَ لِيُكْرِمَكَ', 1, 'verb ك أَكْرَمَ']]) if (row(s, i) !== N(w)) bad.push(s + ': ' + row(s, i));
+      for (const [s, i, w] of [['فِيهَا بُيُوتٌ كَثِيرَةٌ وَلِكُلِّ بَيْتٍ مِفْتَاحٌ', 5, 'mubtada'], ['قَالَ دِمْنَةُ لِلثَّوْرِ الْأَسَدُ يُرِيدُ أَكْلَكَ', 3, 'mubtada'], ['مَرَرْتُ بِرَجُلٍ عَالِمٍ', 2, 'nat'], ['جَاءَ مِنْ بَيْتِهِ رَجُلٌ طَوِيلٌ', 4, 'nat']]) if (rule(s, i) !== w) bad.push(s + ': ' + rule(s, i));
+      if (/كَثِيرَة/.test(line('فِيهَا بُيُوتٌ كَثِيرَةٌ وَلِكُلِّ بَيْتٍ مِفْتَاحٌ', 5))) bad.push('the khabar across the joined phrase');
+      for (const [s, i] of [['وَلَا شَيْءَ فِي الزِّيَادَةِ حَتَّى تَبْلُغَ أَرْبَعِينَ دِرْهَمًا', 6], ['فَقَالَ سَمِيعًا دَعَوْتِ', 1], ['قَالَ عَادِلًا حَكَّمْتُمَا', 1]]) if (/حَال/.test(line(s, i))) bad.push(s + ': ' + line(s, i));
+      SentenceAnalyzer.offLam379 = true; if (/^verb - /.test(row('جَلَسَ لِيَتَمَكَّنَ مِنَ الصَّلَاةِ', 1))) bad.push('the switch of the lām'); SentenceAnalyzer.offLam379 = false; MansubEngine.off379 = true; if (rule('فِيهَا بُيُوتٌ كَثِيرَةٌ وَلِكُلِّ بَيْتٍ مِفْتَاحٌ', 5) === 'mubtada') bad.push('the switch of the clause'); MansubEngine.off379 = false; return bad; });
+    if (r.length) throw new Error(r.join(' | '));
+  });
   // <<< v379-QWD
 
   // >>> v376-GAM (the answer dock, the end of a round, the labs' first screen, the day's three, the proverb cards, a chapter's end)
