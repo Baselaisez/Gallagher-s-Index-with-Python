@@ -28093,8 +28093,9 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       // «Switch» moves one level and the three days start again: nothing more the same day, the next step after two more days
       say(2, ans(6, 14, 14), 6); openDoorSettings340(); document.getElementById('lvSugGo').click(); o.step = [state.myLevel, L.suggestion(), L.html()]; const d3 = JSON.parse(localStorage.getItem('qissa-lvlsug')); d3.days[dayShift344(T0, -1)] = d3.days[dayShift344(T0, -2)] = 6; localStorage.setItem('qissa-lvlsug', JSON.stringify(d3)); o.later = L.suggestion().lv;
       o.old = say(2, ans(6, 14, 14).map(e => ({ ...e, k: 'game' })), 6);   // answers from before v380: a rhyme or a table of forms may be among them
+      say(2, ans(6, 14, 14), 6); const d4 = JSON.parse(localStorage.getItem('qissa-lvlsug')); d4.keep = { lv: 6, my: 2, at: T0 }; localStorage.setItem('qissa-lvlsug', JSON.stringify(d4)); o.no = L.suggestion();   // a «Keep mine» from before v380
       return o; });
-    same380(r, { counts: [0, 0, 0, 0, 3, 2], spot: 0, up: [3, 6], line: [true, true], next: [3, 0], easy: null, down: [3, 1], step: [3, null, ''], later: 4, old: null }, 'the reading level');
+    same380(r, { counts: [0, 0, 0, 0, 3, 2], spot: 0, up: [3, 6], line: [true, true], next: [3, 0], easy: null, down: [3, 1], step: [3, null, ''], later: 4, old: null, no: null }, 'the reading level');
   });
   await check('v380-ID — a finished story is read without its vowels: the button stands at the foot and on the end sheet of a finished story only; the words stand bare, a sentence with a verse keeps every vowel, «Show the vowels» turns one sentence there and back; nothing of the reader\'s settings, progress or scores moves, and a reading dial or another opening ends it', async () => {
     await page.setViewportSize({ width: 390, height: 844 });

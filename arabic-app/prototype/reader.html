@@ -55226,7 +55226,7 @@ const LevelEv344 = {
     if (at.lv < my && ((this.byLevel()[my] || {}).n || 0) < this.MIN_N) return null;
     const lv = my + (at.lv > my ? 1 : -1), e = lv === at.lv ? at : { ...at, lv, from: at.lv };
     for (let i = 0; i < this.RUN; i++) { const v = d.days[dayShift344(todayKey(), -i)]; if (!v || v === my) return null; }
-    if (d.keep && d.keep.lv === e.lv && d.keep.my === my) return null;
+    if (d.keep && d.keep.my === my && (d.keep.lv > my) === (lv > my)) return null;   // «Keep mine»: the same direction (before v380 the level of the answers was stored, not the step)
     return e; },
   evidenceLine(e){ return ui().lv344Evidence.replace("{d}", this.DAYS).replace("{l}", e.from || e.lv).replace("{n}", e.n).replace("{c}", e.c); },
   html(){ const e = this.suggestion(); if (!e) return ""; const U = ui(), E = escapeAttr;
