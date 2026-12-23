@@ -3,7 +3,27 @@
  "stories": {
   "al-asad-wa-al-far": "scene-al-asad-wa-al-far",
   "al-ghurab-wa-al-thalab": "scene-al-ghurab-wa-al-thalab",
-  "ashab-al-kahf": "scene-ashab-al-kahf"
+  "ashab-al-kahf": "scene-ashab-al-kahf",
+  "sahl-al-kalb-wa-al-zill": "scene-sahl-al-kalb-wa-al-zill",
+  "sahl-al-sabi-wa-al-taam": "scene-sahl-al-sabi-wa-al-taam",
+  "sahl-al-naim-wa-al-liss": "scene-sahl-al-naim-wa-al-liss",
+  "sahl-al-dhib-wa-al-qaws": "scene-sahl-al-dhib-wa-al-qaws",
+  "sahl-juha-wa-al-sahaba": "scene-sahl-juha-wa-al-sahaba",
+  "sahl-al-qamis-al-ahmar": "scene-sahl-al-qamis-al-ahmar",
+  "sahl-al-ijl-wa-al-jarra": "scene-sahl-al-ijl-wa-al-jarra",
+  "ashab-al-fil": "scene-ashab-al-fil",
+  "hud-wa-aad": "scene-hud-wa-aad",
+  "musa-fi-madyan": "scene-musa-fi-madyan",
+  "musa-wa-bani-israil": "scene-musa-wa-bani-israil",
+  "musa-wa-firawn": "scene-musa-wa-firawn",
+  "musa-wal-khadir": "scene-musa-wal-khadir",
+  "nuh-wa-al-safina": "scene-nuh-wa-al-safina",
+  "qisas-al-nabiyyin-1": "scene-qisas-al-nabiyyin-1",
+  "qisas-al-nabiyyin-2": "scene-qisas-al-nabiyyin-2",
+  "salih-wa-al-naqa": "scene-salih-wa-al-naqa",
+  "sulayman-wa-al-hudhud": "scene-sulayman-wa-al-hudhud",
+  "suwar-ma-bika-ya-umayr": "scene-suwar-ma-bika-ya-umayr",
+  "yunus-wa-al-hut": "scene-yunus-wa-al-hut"
  },
  "pictures": {
   "scene-al-asad-wa-al-far": {
@@ -34,6 +54,196 @@
    "prompt": "Wide landscape-format realistic painted landscape, like a fine oil-and-gouache plate in a classic illustrated book, still and quiet. A rough limestone mountainside in ordinary daylight with one wide natural cave mouth right of the centre. A lean sandy-brown dog lies asleep across the threshold on the stone, eyes closed, front legs stretched out before it, small in the wide scene. Behind the dog the inside of the cave is only plain deep shadow, completely empty, nothing to be seen in it. Plain soft morning daylight falls from the left across the outer rock beside the cave mouth and leaves the opening itself in shade. On the left the slope falls to a dry valley with a few low shrubs and wild olive trees, layered bare mountains fading into pale blue haze, a calm clear sky without a visible sun. Dark rocks and dry grass close to us in the lower corners. Natural colours: slate and deep teal shadows, muted ochre, terracotta, cream limestone. Keep the cave mouth and the dog inside the middle band of the picture so it can be cropped to a wide strip. Visible brushwork, believable anatomy. No people, no human figures, no silhouettes, no shapes in the dark, no footprints, no objects, no buildings, no glow, no beams or rays of light, no light coming from the cave, no text, no letters, no border.",
    "terms": "elevenlabs",
    "note": "The picture as made has a small illegible mark, like a painter's signature, at its lower left (y about 690 of 720); it lies outside the part the app shows."
+  },
+  "scene-sahl-al-kalb-wa-al-zill": {
+   "line": "1.4",
+   "shows": "the brown dog with its bone at the river, its own reflection in the water",
+   "tool": "ElevenLabs image, gpt-image-2.5-sunburst",
+   "id": "gA10teQucQ8BHgOiLe91",
+   "day": "2026-12-23",
+   "prompt": "Wide landscape-format realistic painted illustration, like a fine oil-and-gouache plate in a classic illustrated book. A well-fed brown dog with a bone in its mouth stands on a low river bank and bends over the still water; its own reflection looks back with a bone of its own. Deep atmosphere: something dark and soft close to us in the lower corners, the subject sharp in the middle, pale haze far behind. Natural colours that lean to deep teal shadows, ochre, terracotta and cream. Keep the whole subject inside the middle band of the picture and near its centre, so that it can be cut to a wide 2:1 strip and to a centred square. Visible brushwork, believable anatomy and materials. No people, no human figure, face, hand, shadow or silhouette anywhere, not even tiny ones far away. No text, no letters, no signature, no border, no halo, no rays from the sky, no fantasy glow, no glossy digital look. Also no second real dog.",
+   "terms": "elevenlabs"
+  },
+  "scene-sahl-al-sabi-wa-al-taam": {
+   "line": "1.4",
+   "shows": "a clay bowl of hot lentil soup on a copper tray, bread and a wooden spoon",
+   "tool": "ElevenLabs image, gpt-image-2.5-sunburst",
+   "id": "SEYaR5n8EW3wczWkT97J",
+   "day": "2026-12-23",
+   "prompt": "Wide landscape-format realistic painted illustration, like a fine oil-and-gouache plate in a classic illustrated book. A round copper tray on a woven mat with one clay bowl of lentil soup in the middle, thick steam rising; flat bread and a wooden spoon beside it. Deep atmosphere: something dark and soft close to us in the lower corners, the subject sharp in the middle, pale haze far behind. Natural colours that lean to deep teal shadows, ochre, terracotta and cream. Keep the whole subject inside the middle band of the picture and near its centre, so that it can be cut to a wide 2:1 strip and to a centred square. Visible brushwork, believable anatomy and materials. No people, no human figure, face, hand, shadow or silhouette anywhere, not even tiny ones far away. No text, no letters, no signature, no border, no halo, no rays from the sky, no fantasy glow, no glossy digital look. Also no child, no hand reaching for the bowl.",
+   "terms": "elevenlabs",
+   "note": "The picture as made has a group of houses with two square towers far behind, which can be read as a church; the strip is cut below them (from y 150), so the app does not show them."
+  },
+  "scene-sahl-al-naim-wa-al-liss": {
+   "line": "1.1",
+   "shows": "the open door of a bare house by moonlight, one folded mat; nobody",
+   "tool": "ElevenLabs image, gpt-image-2.5-sunburst",
+   "id": "6kGoFiFyyRXjWgRjd9QQ",
+   "day": "2026-12-23",
+   "prompt": "Wide landscape-format realistic painted illustration, like a fine oil-and-gouache plate in a classic illustrated book. The wooden door of a poor house stands open at night; moonlight falls through it on a bare clean floor, four empty walls and one folded mat. Deep atmosphere: something dark and soft close to us in the lower corners, the subject sharp in the middle, pale haze far behind. Natural colours that lean to deep teal shadows, ochre, terracotta and cream. Keep the whole subject inside the middle band of the picture and near its centre, so that it can be cut to a wide 2:1 strip and to a centred square. Visible brushwork, believable anatomy and materials. No people, no human figure, face, hand, shadow or silhouette anywhere, not even tiny ones far away. No text, no letters, no signature, no border, no halo, no rays from the sky, no fantasy glow, no glossy digital look. Also no thief, no sleeper, no shape under the mat, no shadow of anybody in the doorway.",
+   "terms": "elevenlabs",
+   "note": "A small illegible mark at the lower right of the picture as made (y about 709 of 720) lies outside the strip."
+  },
+  "scene-sahl-al-dhib-wa-al-qaws": {
+   "line": "1.5",
+   "shows": "the wolf over the bow, the bitten string in its mouth, the gazelle behind (1.3)",
+   "tool": "ElevenLabs image, gpt-image-2.5-sunburst",
+   "id": "QN5uqoU8RekkTNI2o8Eq",
+   "day": "2026-12-23",
+   "prompt": "Wide landscape-format realistic painted illustration, like a fine oil-and-gouache plate in a classic illustrated book. A lean grey wolf stands over a wooden hunting bow whose string is bitten through and springs loose; a gazelle lies as if asleep in the grass behind. Deep atmosphere: something dark and soft close to us in the lower corners, the subject sharp in the middle, pale haze far behind. Natural colours that lean to deep teal shadows, ochre, terracotta and cream. Keep the whole subject inside the middle band of the picture and near its centre, so that it can be cut to a wide 2:1 strip and to a centred square. Visible brushwork, believable anatomy and materials. No people, no human figure, face, hand, shadow or silhouette anywhere, not even tiny ones far away. No text, no letters, no signature, no border, no halo, no rays from the sky, no fantasy glow, no glossy digital look. Also no hunter, no arrow in an animal, no blood.",
+   "terms": "elevenlabs"
+  },
+  "scene-sahl-juha-wa-al-sahaba": {
+   "line": "1.5",
+   "shows": "one small cloud over the desert, its shadow, and away from it the hole with the money",
+   "tool": "ElevenLabs image, gpt-image-2.5-sunburst",
+   "id": "0as00fGQti4UHHjjrZeh",
+   "day": "2026-12-23",
+   "prompt": "Wide landscape-format realistic painted illustration, like a fine oil-and-gouache plate in a classic illustrated book. One small white cloud floats over an empty yellow desert and throws a round shadow on the sand; some way off from the shadow, a small hole with a leather purse in it. Deep atmosphere: something dark and soft close to us in the lower corners, the subject sharp in the middle, pale haze far behind. Natural colours that lean to deep teal shadows, ochre, terracotta and cream. Keep the whole subject inside the middle band of the picture and near its centre, so that it can be cut to a wide 2:1 strip and to a centred square. Visible brushwork, believable anatomy and materials. No people, no human figure, face, hand, shadow or silhouette anywhere, not even tiny ones far away. No text, no letters, no signature, no border, no halo, no rays from the sky, no fantasy glow, no glossy digital look. Also no footprints that lead to a figure.",
+   "terms": "elevenlabs"
+  },
+  "scene-sahl-al-qamis-al-ahmar": {
+   "line": "1.1",
+   "shows": "a small red shirt on a line in a sunny courtyard",
+   "tool": "ElevenLabs image, gpt-image-2.5-sunburst",
+   "id": "BOxbM1ptGVPWkxxaLv8M",
+   "day": "2026-12-23",
+   "prompt": "Wide landscape-format realistic painted illustration, like a fine oil-and-gouache plate in a classic illustrated book. A small bright red shirt hangs on a line in a sunny courtyard and moves in the wind; white walls, a lemon tree, a clay pot. Deep atmosphere: something dark and soft close to us in the lower corners, the subject sharp in the middle, pale haze far behind. Natural colours that lean to deep teal shadows, ochre, terracotta and cream. Keep the whole subject inside the middle band of the picture and near its centre, so that it can be cut to a wide 2:1 strip and to a centred square. Visible brushwork, believable anatomy and materials. No people, no human figure, face, hand, shadow or silhouette anywhere, not even tiny ones far away. No text, no letters, no signature, no border, no halo, no rays from the sky, no fantasy glow, no glossy digital look. Also no child, no other clothes that look like a body.",
+   "terms": "elevenlabs",
+   "note": "The shirt has a present-day cut, and the houses on the shore have tiled roofs."
+  },
+  "scene-sahl-al-ijl-wa-al-jarra": {
+   "line": "1.2",
+   "shows": "the calf with its head in the water jar",
+   "tool": "ElevenLabs image, gpt-image-2.5-sunburst",
+   "id": "BTBsgjZ2pJi2RT7ftO1j",
+   "day": "2026-12-23",
+   "prompt": "Wide landscape-format realistic painted illustration, like a fine oil-and-gouache plate in a classic illustrated book. A young brown calf stands in a farmyard with its head stuck deep in a big clay water jar, legs apart, spilled water on the ground. Deep atmosphere: something dark and soft close to us in the lower corners, the subject sharp in the middle, pale haze far behind. Natural colours that lean to deep teal shadows, ochre, terracotta and cream. Keep the whole subject inside the middle band of the picture and near its centre, so that it can be cut to a wide 2:1 strip and to a centred square. Visible brushwork, believable anatomy and materials. No people, no human figure, face, hand, shadow or silhouette anywhere, not even tiny ones far away. No text, no letters, no signature, no border, no halo, no rays from the sky, no fantasy glow, no glossy digital look. Also no knife, no broken jar.",
+   "terms": "elevenlabs"
+  },
+  "scene-ashab-al-fil": {
+   "line": "1.4",
+   "shows": "the elephant stands still at the mouth of the empty valley",
+   "tool": "ElevenLabs image, gpt-image-2.5-sunburst",
+   "id": "RhEUqpC2FLKcJn7zDVvn",
+   "day": "2026-12-23",
+   "prompt": "Wide landscape-format realistic painted illustration, like a fine oil-and-gouache plate in a classic illustrated book. One huge grey elephant has stopped at the mouth of a dry rocky valley and will not go on, ears wide, one foot half lifted, a plain red cloth on its back. The valley before it is empty and quiet. Deep atmosphere: something dark and soft close to us in the lower corners, the subject sharp in the middle, pale haze far behind. Natural colours that lean to deep teal shadows, ochre, terracotta and cream. Keep the whole subject inside the middle band of the picture and near its centre, so that it can be cut to a wide 2:1 strip and to a centred square. Visible brushwork, believable anatomy and materials. No people, no human figure, face, hand, shadow or silhouette anywhere, not even tiny ones far away. No text, no letters, no signature, no border, no halo, no rays from the sky, no fantasy glow, no glossy digital look. Also no Kaaba, no town, no army, no rider, nothing falling from the sky.",
+   "terms": "elevenlabs",
+   "note": "A tiny mark like a painter's signature at the lower left of the picture as made (y about 713 of 720) lies outside the strip."
+  },
+  "scene-hud-wa-aad": {
+   "line": "4.6",
+   "shows": "the houses half buried in sand, afterwards; nobody",
+   "tool": "ElevenLabs image, gpt-image-2.5-sunburst",
+   "id": "sOMc7DVdZeB8ri5NChav",
+   "day": "2026-12-23",
+   "prompt": "Wide landscape-format realistic painted illustration, like a fine oil-and-gouache plate in a classic illustrated book. Tall stone houses half buried by sand at the foot of dark mountains, doorways filled to the lintel, fine wind lines on the dunes. Pale empty sky after the storm. Deep atmosphere: something dark and soft close to us in the lower corners, the subject sharp in the middle, pale haze far behind. Natural colours that lean to deep teal shadows, ochre, terracotta and cream. Keep the whole subject inside the middle band of the picture and near its centre, so that it can be cut to a wide 2:1 strip and to a centred square. Visible brushwork, believable anatomy and materials. No people, no human figure, face, hand, shadow or silhouette anywhere, not even tiny ones far away. No text, no letters, no signature, no border, no halo, no rays from the sky, no fantasy glow, no glossy digital look. Also no bodies, no carved faces or statues.",
+   "terms": "elevenlabs",
+   "note": "The roofs are tiled and look Mediterranean, not Arabian."
+  },
+  "scene-musa-fi-madyan": {
+   "line": "2.7",
+   "shows": "the flock at the well's trough, the well open; nobody",
+   "tool": "ElevenLabs image, gpt-image-2.5-sunburst",
+   "id": "H9upPo2OJ6MkOpazBXLa",
+   "day": "2026-12-23",
+   "prompt": "Wide landscape-format realistic painted illustration, like a fine oil-and-gouache plate in a classic illustrated book. A desert well with a stone trough full of water; a flock of sheep drinks along it, a wooden bucket stands on the rim, one large tree gives shade to the side. Late afternoon. Deep atmosphere: something dark and soft close to us in the lower corners, the subject sharp in the middle, pale haze far behind. Natural colours that lean to deep teal shadows, ochre, terracotta and cream. Keep the whole subject inside the middle band of the picture and near its centre, so that it can be cut to a wide 2:1 strip and to a centred square. Visible brushwork, believable anatomy and materials. No people, no human figure, face, hand, shadow or silhouette anywhere, not even tiny ones far away. No text, no letters, no signature, no border, no halo, no rays from the sky, no fantasy glow, no glossy digital look. Also no shepherd, no staff.",
+   "terms": "elevenlabs",
+   "note": "A row of faint dark marks at the lower left of the picture as made (y about 703 of 720) lies outside the strip."
+  },
+  "scene-musa-wa-bani-israil": {
+   "line": "3.3",
+   "shows": "the shadow of a wide cloud over the desert and a few tents",
+   "tool": "ElevenLabs image, gpt-image-2.5-sunburst",
+   "id": "HgxA0tTy7KlBlaO4MxR3",
+   "day": "2026-12-23",
+   "prompt": "Wide landscape-format realistic painted illustration, like a fine oil-and-gouache plate in a classic illustrated book. One broad plain cloud gives shade to a wide stony desert plain; under it the ground is cool blue, around it the sand burns pale. A few empty tents stand far away. Deep atmosphere: something dark and soft close to us in the lower corners, the subject sharp in the middle, pale haze far behind. Natural colours that lean to deep teal shadows, ochre, terracotta and cream. Keep the whole subject inside the middle band of the picture and near its centre, so that it can be cut to a wide 2:1 strip and to a centred square. Visible brushwork, believable anatomy and materials. No people, no human figure, face, hand, shadow or silhouette anywhere, not even tiny ones far away. No text, no letters, no signature, no border, no halo, no rays from the sky, no fantasy glow, no glossy digital look. Also no light inside the cloud, no pillar of cloud, no calf, no tablets.",
+   "terms": "elevenlabs"
+  },
+  "scene-musa-wa-firawn": {
+   "line": "2.6",
+   "shows": "the closed chest between the reeds of the river, a white heron",
+   "tool": "ElevenLabs image, gpt-image-2.5-sunburst",
+   "id": "T6bwY3cmyVydaiRNN2SV",
+   "day": "2026-12-23",
+   "prompt": "Wide landscape-format realistic painted illustration, like a fine oil-and-gouache plate in a classic illustrated book. The wide river Nile at early morning: a small closed wooden chest floats among tall green papyrus near the bank, a white egret stands in the shallows, date palms on the far side. Deep atmosphere: something dark and soft close to us in the lower corners, the subject sharp in the middle, pale haze far behind. Natural colours that lean to deep teal shadows, ochre, terracotta and cream. Keep the whole subject inside the middle band of the picture and near its centre, so that it can be cut to a wide 2:1 strip and to a centred square. Visible brushwork, believable anatomy and materials. No people, no human figure, face, hand, shadow or silhouette anywhere, not even tiny ones far away. No text, no letters, no signature, no border, no halo, no rays from the sky, no fantasy glow, no glossy digital look. Also no child, no open lid, no palace, no pyramids.",
+   "terms": "elevenlabs"
+  },
+  "scene-musa-wal-khadir": {
+   "line": "2.3",
+   "shows": "the empty boat at the shore, a sparrow on its edge",
+   "tool": "ElevenLabs image, gpt-image-2.5-sunburst",
+   "id": "vj4N7nJLyq0axX0614K7",
+   "day": "2026-12-23",
+   "prompt": "Wide landscape-format realistic painted illustration, like a fine oil-and-gouache plate in a classic illustrated book. A small old wooden boat lies at a rocky shore, its plank down on the stones, patched sail tied; a sparrow sits on the edge of the boat, calm green sea behind. Deep atmosphere: something dark and soft close to us in the lower corners, the subject sharp in the middle, pale haze far behind. Natural colours that lean to deep teal shadows, ochre, terracotta and cream. Keep the whole subject inside the middle band of the picture and near its centre, so that it can be cut to a wide 2:1 strip and to a centred square. Visible brushwork, believable anatomy and materials. No people, no human figure, face, hand, shadow or silhouette anywhere, not even tiny ones far away. No text, no letters, no signature, no border, no halo, no rays from the sky, no fantasy glow, no glossy digital look. Also no broken planks, no rushing water.",
+   "terms": "elevenlabs",
+   "note": "The houses on the far shore have tiled roofs."
+  },
+  "scene-nuh-wa-al-safina": {
+   "line": "2.2",
+   "shows": "the ship half built on dry land, the tools; nobody",
+   "tool": "ElevenLabs image, gpt-image-2.5-sunburst",
+   "id": "KHxnPltOGFuD1ONRCDZ5",
+   "day": "2026-12-23",
+   "prompt": "Wide landscape-format realistic painted illustration, like a fine oil-and-gouache plate in a classic illustrated book. A very large wooden ship half built on dry land: bare ribs and planks, stacked timber, rope, an axe in a log, wood shavings on yellow grass; hills, and no water anywhere. Deep atmosphere: something dark and soft close to us in the lower corners, the subject sharp in the middle, pale haze far behind. Natural colours that lean to deep teal shadows, ochre, terracotta and cream. Keep the whole subject inside the middle band of the picture and near its centre, so that it can be cut to a wide 2:1 strip and to a centred square. Visible brushwork, believable anatomy and materials. No people, no human figure, face, hand, shadow or silhouette anywhere, not even tiny ones far away. No text, no letters, no signature, no border, no halo, no rays from the sky, no fantasy glow, no glossy digital look. Also no flag, no modern crane or metal scaffold.",
+   "terms": "elevenlabs"
+  },
+  "scene-qisas-al-nabiyyin-1": {
+   "line": "3.8",
+   "shows": "the ring of burnt logs with green grass inside it, afterwards; nobody",
+   "tool": "ElevenLabs image, gpt-image-2.5-sunburst",
+   "id": "jO7LNZmDGavuwXSxCZhp",
+   "day": "2026-12-23",
+   "prompt": "Wide landscape-format realistic painted illustration, like a fine oil-and-gouache plate in a classic illustrated book. A wide ring of burnt logs with grey smoke still rising at its edge, and in the middle cool green grass with small white flowers. Quiet evening light, a plain village wall far behind. Deep atmosphere: something dark and soft close to us in the lower corners, the subject sharp in the middle, pale haze far behind. Natural colours that lean to deep teal shadows, ochre, terracotta and cream. Keep the whole subject inside the middle band of the picture and near its centre, so that it can be cut to a wide 2:1 strip and to a centred square. Visible brushwork, believable anatomy and materials. No people, no human figure, face, hand, shadow or silhouette anywhere, not even tiny ones far away. No text, no letters, no signature, no border, no halo, no rays from the sky, no fantasy glow, no glossy digital look. Also no broken idols, no bright glow.",
+   "terms": "elevenlabs",
+   "note": "The picture as made has tiled houses and a tower at the upper right; the strip is cut below them (from y 150)."
+  },
+  "scene-qisas-al-nabiyyin-2": {
+   "line": "12.9",
+   "shows": "the ship on the flood in the rain, a bird on its roof",
+   "tool": "ElevenLabs image, gpt-image-2.5-sunburst",
+   "id": "Fa0mNjSOUiV0QcUdSiCp",
+   "day": "2026-12-23",
+   "prompt": "Wide landscape-format realistic painted illustration, like a fine oil-and-gouache plate in a classic illustrated book. A great closed wooden ship runs through high dark waves like hills under heavy rain clouds, water streaming from its roof; one small grey bird holds to the ridge. Deep atmosphere: something dark and soft close to us in the lower corners, the subject sharp in the middle, pale haze far behind. Natural colours that lean to deep teal shadows, ochre, terracotta and cream. Keep the whole subject inside the middle band of the picture and near its centre, so that it can be cut to a wide 2:1 strip and to a centred square. Visible brushwork, believable anatomy and materials. No people, no human figure, face, hand, shadow or silhouette anywhere, not even tiny ones far away. No text, no letters, no signature, no border, no halo, no rays from the sky, no fantasy glow, no glossy digital look. Also nobody on deck or in the water, no lightning.",
+   "terms": "elevenlabs"
+  },
+  "scene-salih-wa-al-naqa": {
+   "line": "2.8",
+   "shows": "the she-camel drinks at the pool, the dwellings cut into the rock behind her",
+   "tool": "ElevenLabs image, gpt-image-2.5-sunburst",
+   "id": "KOF8y1LhHIkAaIks29ym",
+   "day": "2026-12-23",
+   "prompt": "Wide landscape-format realistic painted illustration, like a fine oil-and-gouache plate in a classic illustrated book. One very large pale she-camel lowers her head to drink at a spring in a sandstone valley; tall smooth red cliffs behind, with plain square doorways cut into them. Clear day. Deep atmosphere: something dark and soft close to us in the lower corners, the subject sharp in the middle, pale haze far behind. Natural colours that lean to deep teal shadows, ochre, terracotta and cream. Keep the whole subject inside the middle band of the picture and near its centre, so that it can be cut to a wide 2:1 strip and to a centred square. Visible brushwork, believable anatomy and materials. No people, no human figure, face, hand, shadow or silhouette anywhere, not even tiny ones far away. No text, no letters, no signature, no border, no halo, no rays from the sky, no fantasy glow, no glossy digital look. Also no rope or saddle on her, no wound, no copy of a real monument.",
+   "terms": "elevenlabs",
+   "note": "A row of faint marks at the lower left of the picture as made (y about 695 of 720) lies outside the strip."
+  },
+  "scene-sulayman-wa-al-hudhud": {
+   "line": "2.2",
+   "shows": "the hoopoe on a stone, the ants' file with its grain below",
+   "tool": "ElevenLabs image, gpt-image-2.5-sunburst",
+   "id": "6u2OA92qSZhf5ESyfvb1",
+   "day": "2026-12-23",
+   "prompt": "Wide landscape-format realistic painted illustration, like a fine oil-and-gouache plate in a classic illustrated book. Low close view of a dry valley floor: a long line of ants carries grain into small holes between stones; a hoopoe with raised crest stands on a rock to the right and looks over the valley. Deep atmosphere: something dark and soft close to us in the lower corners, the subject sharp in the middle, pale haze far behind. Natural colours that lean to deep teal shadows, ochre, terracotta and cream. Keep the whole subject inside the middle band of the picture and near its centre, so that it can be cut to a wide 2:1 strip and to a centred square. Visible brushwork, believable anatomy and materials. No people, no human figure, face, hand, shadow or silhouette anywhere, not even tiny ones far away. No text, no letters, no signature, no border, no halo, no rays from the sky, no fantasy glow, no glossy digital look. Also no army, no throne, no ring, no ant with a human look.",
+   "terms": "elevenlabs"
+  },
+  "scene-suwar-ma-bika-ya-umayr": {
+   "line": "1.9",
+   "shows": "a staff, a bag, a water skin and a bowl by the road, the town behind; nobody",
+   "tool": "ElevenLabs image, gpt-image-2.5-sunburst",
+   "id": "mIIL4je8iQv0n7jXsSWQ",
+   "day": "2026-12-23",
+   "prompt": "Wide landscape-format realistic painted illustration, like a fine oil-and-gouache plate in a classic illustrated book. A traveller's few things put down beside a stony road: a leather bag, a wooden bowl, a full water-skin and a plain staff leaning on a rock; the road runs far back to a small town of mud-brick. Deep atmosphere: something dark and soft close to us in the lower corners, the subject sharp in the middle, pale haze far behind. Natural colours that lean to deep teal shadows, ochre, terracotta and cream. Keep the whole subject inside the middle band of the picture and near its centre, so that it can be cut to a wide 2:1 strip and to a centred square. Visible brushwork, believable anatomy and materials. No people, no human figure, face, hand, shadow or silhouette anywhere, not even tiny ones far away. No text, no letters, no signature, no border, no halo, no rays from the sky, no fantasy glow, no glossy digital look. Also no footprints, no mosque.",
+   "terms": "elevenlabs"
+  },
+  "scene-yunus-wa-al-hut": {
+   "line": "1.4",
+   "shows": "the ship in the storm by night, the whale under the waves; nobody",
+   "tool": "ElevenLabs image, gpt-image-2.5-sunburst",
+   "id": "gBCAwNC0fpaLudbQVuNa",
+   "day": "2026-12-23",
+   "prompt": "Wide landscape-format realistic painted illustration, like a fine oil-and-gouache plate in a classic illustrated book. A wooden ship with a torn sail leans in a black night sea with high waves, a small lantern swinging at its mast; under the water in front, the long dim back of a great whale. Deep blue and grey. Deep atmosphere: something dark and soft close to us in the lower corners, the subject sharp in the middle, pale haze far behind. Natural colours that lean to deep teal shadows, ochre, terracotta and cream. Keep the whole subject inside the middle band of the picture and near its centre, so that it can be cut to a wide 2:1 strip and to a centred square. Visible brushwork, believable anatomy and materials. No people, no human figure, face, hand, shadow or silhouette anywhere, not even tiny ones far away. No text, no letters, no signature, no border, no halo, no rays from the sky, no fantasy glow, no glossy digital look. Also nobody in the water, no open mouth, no light from above.",
+   "terms": "elevenlabs",
+   "note": "Cut closer and its shadows lifted (light to the power .74), so that the whale is seen on a phone."
   },
   "rihle-1": {
    "shows": "Basra: mud brick, palm groves, canals",

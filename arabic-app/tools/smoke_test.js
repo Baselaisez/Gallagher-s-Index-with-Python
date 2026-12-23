@@ -27551,7 +27551,8 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     const T = await page.evaluate(() => SCENES377), budget = n => /^scene-/.test(n) ? 45 * 1024 + 512 : /^rihle-/.test(n) ? 10.5 * 1024 : /^open-/.test(n) ? 7 * 1024 : 6 * 1024; let road = 0;
     for (const [n, p] of Object.entries(m.pictures)) { const f = files.filter(x => x.replace(/-[0-9a-f]{10}\.\w+$/, '') === n), kb = f[0] ? fs.statSync(dir + '/' + f[0]).size : 0; if (/^rihle-/.test(n)) road += kb;
       if (f.length !== 1 || kb > budget(n) || !p.shows || !p.tool || !p.id || !p.day || T.f[n] !== 'pictures/' + f[0]) bad.push(n + ' ' + f.length + ' ' + kb); }
-    for (const [id, n] of Object.entries(m.stories)) { const [c, s] = m.pictures[n].line.split('.').map(Number), ch = JSON.parse(fs.readFileSync(`${root}/content/samples/${id}/chapters/${c}.json`, 'utf8')); if (!ch.sentences[s - 1] || T.s[id] !== n) bad.push(id); }
+    const pk = root + '/content/samples/', sto = fs.existsSync(pk + 'sahl-juha-wa-al-sahaba');   // the beginner stories (v376-STO) come with their own branch: without it they are left out here, and the page must not name them
+    for (const [id, n] of Object.entries(m.stories)) { if (!sto && !fs.existsSync(pk + id)) { if (T.s[id] || !/^sahl-/.test(id)) bad.push(id + ' has no package'); continue; } const [c, s] = m.pictures[n].line.split('.').map(Number), ch = JSON.parse(fs.readFileSync(`${root}/content/samples/${id}/chapters/${c}.json`, 'utf8')); if (!ch.sentences[s - 1] || T.s[id] !== n) bad.push(id); }
     if (bad.length || road > 60 * 1024 || files.length !== Object.keys(m.pictures).length) throw new Error(JSON.stringify({ bad, road, files: files.length }));
   });
   await check('v377-ART: the one-file reader asks for no picture: the story keeps its cover, the road is drawn, the finished deck says its sentence', async () => {
