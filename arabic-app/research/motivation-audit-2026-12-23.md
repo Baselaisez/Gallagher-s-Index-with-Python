@@ -41,8 +41,8 @@ Read through search summaries; the pages of arxiv.org and developer.apple.com co
 two more, «your turn»; long notes folded. 4. **Today's three**, the first from the learner's own weakest rule. 5. **Proverb cards** earned by reading. 6. **The chapter's end**: the path, the action first, the next chapter; and the way to the next level.
 
 ## 7. Second stage, the same day
-7. **Questions follow the learner** (37 games). Counted over 40 rounds of every game for a level-2 learner: rounds with a repeated sentence 452 → 231, repeated sentences 899 → 531, isnād chains 24 → 2, lines with an unvowelled word 1,811 → 335
-(318 of them in `gKhilaf`, whose text is unvowelled). Before, role questions sat at level 1 or 5; now three in four are of the learner's level and one in four a level up. 8. **Placement** and **«read next»**. 9. **Rihle** and the **week**.
+7. **Questions follow the learner** (37 games). Counted over 40 rounds of every game for a level-2 learner: rounds with a repeated sentence 482 → 231, repeated sentences
+1,250 → 531, isnād chains 179 → 2. Lines with an unvowelled word stayed near 340: 318 of them are `gKhilaf`, whose text is unvowelled. Before, role questions sat at level 1 or 5; now three in four are of the learner's level and one in four a level up. 8. **Placement** and **«read next»**. 9. **Rihle** and the **week**.
 10. **A slip comes back** in another sentence. 11. **The step that went wrong.** 12. **The masʾala map**.
 
 ## 8. Left
