@@ -86,7 +86,7 @@ class Nahw374Test(unittest.TestCase):
             self.assertIn(plain(cite), plain(text[int(line) - 1]), rid)
 
     def test_the_word_rules_lines(self):
-        words = {"niswa": "نون تسمى نون الوقاية", "jaani": "نون تسمى نون الوقاية", "wiqaya": "نون تسمى نون الوقاية", "fala": "فعلان فعلى", "kam": "كم عبدا ملكت", "alam": "زيدا ضربت غلامه",
+        words = {"kull": "وكلهم آتيه", "niswa": "نون تسمى نون الوقاية", "jaani": "نون تسمى نون الوقاية", "wiqaya": "نون تسمى نون الوقاية", "fala": "فعلان فعلى", "kam": "كم عبدا ملكت", "alam": "زيدا ضربت غلامه",
                  "adad": "عندي عشرون درهما", "abawa": "وابواه فاعل", "sitta": "جاء أبو زيد", "tanwin": "رأيت زيدا", "rawi": "اتصل مفعوله وهو غير متصل به", "wahda": "واجتهد وحدك",
                  "hal": "فردا أذهب", "fard": "فردا أذهب", "bihasb": "بحسبك درهم", "man": "من أبوك"}
         rules = {q.id: q.src for q in Kalima374().rules}
