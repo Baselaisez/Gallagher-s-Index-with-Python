@@ -17,5 +17,18 @@ class OwnerCase(unittest.TestCase):
         self.assertTrue(set(D.OWNER_CASE.values()) <= set(D.CASES))
         self.assertFalse(SH.same_case("mabni:marfu", "mabni:-"))   # the gold's own code stays strict: it must not be rewritten to «mabni»
 
+    def test_the_schema_names_a_dash_and_stops_on_the_unknown(self):
+        g = collections.Counter()
+        self.assertIsNone(D.owner_case(None, "owner", g, SH.DASH_CASE)); self.assertIsNone(D.owner_case("text:—", "owner", g, "corrected"))
+        self.assertEqual(list(g.values()), [2]); self.assertIn("no agreement", list(g)[0]); self.assertEqual(D.case_stop(g), [])
+        self.assertIsNone(D.owner_case("text:xyz", "owner", g, "corrected")); self.assertIsNone(D.owner_case("raf", "owner", g))
+        self.assertEqual(len(D.case_stop(g)), 1); self.assertTrue(D.case_stop(g)[0].endswith(": 2")); self.assertNotIn("xyz", D.case_stop(g)[0])   # the value itself is not printed
+
+    def test_the_gold_as_it_stands_passes(self):
+        g = collections.Counter()   # read by machine, counts only
+        for r in D.read_jsonl(ROOT / "content/eval/owner_sentences.jsonl"):
+            for x in r["expect"]["words"]: D.owner_case(x.get("case"), "owner", g, (x.get("status") or {}).get("case"))
+        self.assertEqual(D.case_stop(g), [])
+
 
 if __name__ == "__main__": unittest.main()
