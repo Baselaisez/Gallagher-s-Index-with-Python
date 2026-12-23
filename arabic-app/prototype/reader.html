@@ -6209,7 +6209,11 @@ const BODY341 = {
     /* (v375-WEB) and the code of older builds: the worker drops it when it takes over, but a page of the old build still open then (its Late374.keep)
        can put its own code back; this page's code and late code stay */
     for (const x of [...document.scripts].map(s => s.getAttribute("src")).filter(s => /^app-[0-9a-f]{10}(\.b)?\.js$/.test(s || "")).concat(S.code || [])) for (const n of [x, Pack375.plain(x)]) keep.add(new URL(n, location.href).href);
-    caches.open("qissa-data").then(c => c.keys().then(ks => ks.forEach(r => { if ((/\/data\//.test(r.url) || /\/app-[0-9a-f]{10}(\.b)?\.js$/.test(r.url)) && !keep.has(r.url)) c.delete(r); }))).catch(() => {}); } catch (e) {} },
+    /* (v380-WEB) and whatever a NEWER build names: its worker stores that build's page first, then its files, while this page is still open. So the list
+       of what is there is read first and the stored pages after it: a file on the list belongs to a page that is stored already. */
+    caches.open("qissa-data").then(async c => { const ks = await c.keys();
+      for (const k of (await caches.keys()).filter(k => /^qissa-v\d+$/.test(k))) { const r = await caches.open(k).then(v => v.match(new URL("reader.html", location.href).href)); if (r) for (const m of (await r.text()).matchAll(/["']((?:data\/[a-np-z]\d+|app)-[0-9a-f]{10}(?:\.b)?\.(?:js|bin))["']/g)) for (const n of [m[1], Pack375.plain(m[1])]) keep.add(new URL(n, location.href).href); }
+      ks.forEach(r => { if ((/\/data\//.test(r.url) || /\/app-[0-9a-f]{10}(\.b)?\.js$/.test(r.url)) && !keep.has(r.url)) c.delete(r); }); }).catch(() => {}); } catch (e) {} },
 };
 window.BODY341 = BODY341;
 window.__qissaBodies341 = m => BODY341.arrive(m);

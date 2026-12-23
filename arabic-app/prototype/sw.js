@@ -28,6 +28,16 @@ const HASHED = /\/(?:data\/[a-z]\d+|app)-[0-9a-f]{10}(?:\.b)?\.(?:js|bin)$/, pla
 const named = html => [...new Set([...html.matchAll(/["']((?:data\/[a-np-z]\d+|app)-[0-9a-f]{10}(?:\.b)?\.(?:js|bin))["']/g)].map(m => m[1]))];
 // one file of an install. A stored one must read as what it is (its first bytes: /*b375*/ or Q375), else its plain copy is kept beside it
 const store = (d, n) => d.match(n).then(hit => hit || (n === plain(n) ? d.add(n) : fetch(n).then(r => r.ok ? r.clone().arrayBuffer().then(b => { const h = String.fromCharCode(...new Uint8Array(b, 0, 8)); if (!/^(\/\*b375\*|Q375)/.test(h)) throw 0; return d.put(n, r); }) : Promise.reject(0)).catch(() => d.match(plain(n)).then(had => had || d.add(plain(n))))));
+// which of the files a page names are not in the cache (neither as named nor as the plain copy)
+const lacks = async (d, html) => { const out = []; for (const n of named(html)) if (!(await d.match(n)) && (n === plain(n) || !(await d.match(plain(n))))) out.push(n); return out; };
+// (v380-WEB) THE REFRESHED PAGE WAITS FOR ITS FILES. The background refresh used to put a new build's reader.html into this build's cache at once; on a
+// slow line, or when the app was closed then, the next start without a network opened a page whose code was not there. Now a page is stored only when
+// every file it names is stored. If some are missing, a new build is out: its own worker brings them, page and files together. Only when the stamp on
+// the server is still this worker's (the same build put up again with other content) are they fetched here, before the page.
+const keepPage = async (c, req, res) => { const html = await res.clone().text(), d = await caches.open(DATA); let gone = await lacks(d, html);
+  if (gone.length) { const w = await fetch('./sw.js', { cache: 'no-cache' }).then(r => r.ok ? r.text() : ''); if (!w.includes("const CACHE = '" + CACHE + "'")) return;
+    await Promise.all(gone.map(n => store(d, n))); gone = await lacks(d, html); }
+  if (!gone.length) await c.put(req, res); };
 // (v347) a narration file heard once stays offline: the page keeps it in qissa-narration (Narr347.prime) and plays it from
 // a blob; a version bump must not delete that cache, and the worker leaves /narration/ requests to the page.
 const NARR = 'qissa-narration';
@@ -58,7 +68,12 @@ self.addEventListener('install', event => {
         // we want — a half-cached app is worse than none.
         .then(c => c.addAll(ASSETS).then(() => update ? c.match('./reader.html') : null))
         .then(r => r ? r.text() : '')
-        .then(html => caches.open(DATA).then(d => Promise.all(named(html).map(n => store(d, n)))));
+        .then(html => caches.open(DATA).then(async d => {
+          await Promise.all(named(html).map(n => store(d, n)));
+          // (v380-WEB) a page of an older build that is still open clears the names it does not know (its own prune, once, when its stories are in), also
+          // files just stored here. So the list is gone through again: only what has vanished is fetched, and the last round finds nothing
+          for (let i = 0; i < 3; i++) { const gone = await lacks(d, html); if (!gone.length) break; await Promise.all(gone.map(n => store(d, n))); }
+        }));
     }).then(() => self.skipWaiting())
   );
 });
@@ -98,7 +113,7 @@ self.addEventListener('fetch', event => {
   event.respondWith(
     caches.open(CACHE).then(c => c.match(req).then(hit => {
       const refresh = fetch(req).then(res => {
-        if (res && res.ok) c.put(req, res.clone());
+        if (res && res.ok) { const copy = res.clone(); if (hit && /text\/html/.test(res.headers.get('content-type') || '')) keepPage(c, req, copy).catch(() => {}); else c.put(req, copy); }
         return res;
       });
       if (hit) { refresh.catch(() => {}); return hit; }          // served from the cache; the refresh is for next time
