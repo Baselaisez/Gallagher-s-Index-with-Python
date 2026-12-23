@@ -60296,6 +60296,88 @@ class Imla377 {
   static line(ar, rows){ if (this.off || !ar) return ar; for (const r of rows || []) { const w = r && r.w; if (!w || !/[ًَُِْٰ]/.test(w)) continue; const y = this.word(w); if (y !== w && ar.includes(w)) ar = ar.split(w).join(y); } return ar; }
 }
 /* ==== v377-QWD END ==== */
+/* ==== v377-QWD KHATWA BEGIN · «which step went wrong» (CLAUDE.md «v377-QWD») ====
+   The books reach an ending in five steps: what kind of word → what governs it → its office → its case → the sign that shows it. A learner's wrong
+   answer breaks at one of them first, and that step is what there is to learn. `Khatwa378.check(item, given)` finds it from what the word's own line
+   states (Illa346.read) and answers with data only: the step, what was given, what it is, one sentence why, and the rule of that step. It says nothing
+   (null) when the answer is right, or when the line leaves the matter open. No engine reads it; the games show it.
+     item  {line, w, tok?, ctx?, tier?, rows?, i?}      given  {word|kind, office, kase, sign, set?: "duel", fine?: true}
+   Quoted lines: al-Kāfiya, research/sources/al-kafiya-matn-shamela-src.txt 78, 83, 86, 691, 823. The TR / EN texts: pending-scholarly-review. */
+class Khatwa378 {
+  static off = false;
+  static STEPS = ["kind", "governor", "office", "case", "sign"];
+  static KIND = { noun: { ar: "اسْمٌ", en: "a noun", tr: "isim" }, verb: { ar: "فِعْلٌ", en: "a verb", tr: "fiil" }, particle: { ar: "حَرْفٌ", en: "a particle", tr: "harf" } };
+  static KASE = { raf: { ar: "الرَّفْعُ", en: "rafʿ", tr: "ref‘" }, nasb: { ar: "النَّصْبُ", en: "naṣb", tr: "nasb" }, jarr: { ar: "الْجَرُّ", en: "jarr", tr: "cer" }, jazm: { ar: "الْجَزْمُ", en: "jazm", tr: "cezm" } };
+  /* what governs each office: the second question, asked before the office is named */
+  static AMIL = {
+    fil: { ar: "الْفِعْلُ وَشِبْهُهُ", en: "the verb", tr: "fiil", of: ["fail", "naibFail", "mafulBih", "mafulMutlaq", "naibMutlaq", "mafulLah", "mafulMaah", "mafulFih", "hal", "tamyiz"] },
+    ibtida: { ar: "الِابْتِدَاءُ", en: "no spoken word (ibtidāʾ)", tr: "lafız yok (ibtidâ)", of: ["mubtada", "khabar"] },
+    kana: { ar: "«كَانَ» وَأَخَوَاتُهَا", en: "kāna or a sister", tr: "kâne ya da kardeşi", of: ["ismKana", "khabarKana"] },
+    inna: { ar: "«إِنَّ» وَأَخَوَاتُهَا", en: "inna or a sister", tr: "inne ya da kardeşi", of: ["ismInna", "khabarInna"] },
+    la: { ar: "«لَا» النَّافِيَةُ لِلْجِنْسِ", en: "the lā of the genus", tr: "cinsi nefyeden lâ", of: ["ismLa", "khabarLa"] },
+    ma: { ar: "«مَا» الْحِجَازِيَّةُ", en: "mā, working like laysa", tr: "leyse gibi amel eden mâ", of: ["ismMa", "khabarMa"] },
+    nida: { ar: "حَرْفُ النِّدَاءِ", en: "the calling particle", tr: "nidâ harfi", of: ["munada"] },
+    illa: { ar: "أَدَاةُ الِاسْتِثْنَاءِ", en: "the particle of exception", tr: "istisnâ edatı", of: ["mustathna"] },
+    harf: { ar: "حَرْفُ الْجَرِّ", en: "a jarr letter", tr: "cer harfi", of: ["majrur"] },
+    idafa: { ar: "الْمُضَافُ", en: "the noun before it (its muḍāf)", tr: "önceki isim (muzâf)", of: ["mudafIlayh"] },
+    tabi: { ar: "الْمَتْبُوعُ", en: "the word it follows", tr: "tâbi olduğu kelime", of: ["naat", "atf", "atfBayan", "badal", "tawkid"] } };
+  static AMIL_OF = (() => { const m = {}; for (const k in this.AMIL) for (const r of this.AMIL[k].of) m[r] = k; return m; })();
+  /* the names the games use → the names of Illa346.ROLES, and back */
+  static ID = { naib: "naibFail", maful: "mafulBih", mutlaq: "mafulMutlaq", lah: "mafulLah", maah: "mafulMaah", zarf: "mafulFih", nat: "naat", matuf: "atf", mudafilayh: "mudafIlayh", mudaf: "mudafIlayh", jarr: "majrur", ismla: "ismLa", munadaMudaf: "munada", ism: "noun", fil: "verb", harf: "particle" };
+  static KASE_ID = { marfu: "raf", mansub: "nasb", majrur: "jarr", majzum: "jazm" };
+  static BACK = { naibFail: "naib", mafulBih: "maful", mafulMutlaq: "mutlaq", mafulLah: "lah", mafulMaah: "maah", mafulFih: "zarf", naat: "nat" };
+  /* one chip of the duel stands for several offices */
+  static DUEL = { fail: ["fail", "naibFail"], mafulBih: ["mafulBih", "mafulMutlaq", "naibMutlaq", "mafulLah", "mafulMaah", "mafulFih", "mustathna", "munada"], mubtada: ["mubtada", "ismKana", "ismInna", "ismLa", "ismMa"], khabar: ["khabar", "khabarKana", "khabarInna", "khabarLa", "khabarMa"] };
+  static WIDE = { hal: { of: ["hal", "mafulFih", "tamyiz"], ar: "حَالٌ أَوْ ظَرْفٌ أَوْ تَمْيِيزٌ", en: "a ḥāl, a ẓarf or a tamyīz", tr: "hâl, zarf ya da temyîz" }, tabi: { of: ["naat", "atf", "atfBayan", "badal", "tawkid"], ar: "تَابِعٌ", en: "a follower", tr: "tâbi‘" } };
+  static BOOK = { ar: "الْكَافِيَةُ", en: "Ibn al-Ḥājib, al-Kāfiya", tr: "İbnü’l-Hâcib, el-Kâfiye" };
+  static RULE = {
+    noun: { ar: "الِاسْمُ: مَا دَلَّ عَلَى مَعْنًى فِي نَفْسِهِ غَيْرَ مُقْتَرِنٍ بِأَحَدِ الْأَزْمِنَةِ الثَّلَاثَةِ", en: "A noun means something by itself, with no time in it.", tr: "İsim, kendi başına bir mânâ bildirir; içinde zaman yoktur.", src: 78 },
+    verb: { ar: "الْفِعْلُ: مَا دَلَّ عَلَى مَعْنًى فِي نَفْسِهِ مُقْتَرِنٍ بِأَحَدِ الْأَزْمِنَةِ الثَّلَاثَةِ", en: "A verb means something by itself, together with a time.", tr: "Fiil, kendi başına bir mânâyı bir zamanla birlikte bildirir.", src: 691 },
+    particle: { ar: "الْحَرْفُ: مَا دَلَّ عَلَى مَعْنًى فِي غَيْرِهِ", en: "A particle means something only in another word.", tr: "Harf, mânâsını ancak başka bir kelimede bildirir.", src: 823 },
+    governor: { ar: "وَالْعَامِلُ: مَا بِهِ يَتَقَوَّمُ الْمَعْنَى الْمُقْتَضِي لِلْإِعْرَابِ", en: "The governor is what gives the word the meaning that calls for its case.", tr: "Âmil, i‘râbı gerektiren mânâyı kelimeye kazandırandır.", src: 86 },
+    kase: { ar: "الْإِعْرَابُ: مَا اخْتَلَفَ آخِرُهُ بِهِ لِيَدُلَّ عَلَى الْمَعَانِي الْمُعْتَوِرَةِ عَلَيْهِ", en: "Case is what the end of a word changes by, to show the meanings that come upon it.", tr: "İ‘râb, kelimenin üzerine gelen mânâları göstermek için sonunun kendisiyle değiştiği şeydir.", src: 83 } };
+  static id(x){ const s = String(x || ""); return this.ID[s] || s; }
+  static role(id){ return Illa346.roles().find(r => r.id === id) || null; }
+  static short(t){ return String(t || "").replace(/\s*\([^)]*\)/, ""); }
+  static name(id, set){ const W = this.WIDE[set]; if (W) return { id: set, ar: W.ar, en: W.en, tr: W.tr }; const r = this.role(id); return { id: this.BACK[id] || id, ar: this.AR[id] || "", en: r ? r.en.t : id, tr: r ? r.tr.t : id }; }
+  static AR = { fail: "فَاعِلٌ", naibFail: "نَائِبُ فَاعِلٍ", mafulBih: "مَفْعُولٌ بِهِ", mafulMutlaq: "مَفْعُولٌ مُطْلَقٌ", naibMutlaq: "نَائِبٌ عَنِ الْمَفْعُولِ الْمُطْلَقِ", mafulLah: "مَفْعُولٌ لَهُ", mafulMaah: "مَفْعُولٌ مَعَهُ", mafulFih: "مَفْعُولٌ فِيهِ (ظَرْفٌ)", hal: "حَالٌ", tamyiz: "تَمْيِيزٌ", mubtada: "مُبْتَدَأٌ", khabar: "خَبَرٌ", ismKana: "اسْمُ «كَانَ»", khabarKana: "خَبَرُ «كَانَ»", ismInna: "اسْمُ «إِنَّ»", khabarInna: "خَبَرُ «إِنَّ»", ismLa: "اسْمُ «لَا»", khabarLa: "خَبَرُ «لَا»", ismMa: "اسْمُ «مَا»", khabarMa: "خَبَرُ «مَا»", munada: "مُنَادًى", mustathna: "مُسْتَثْنًى", majrur: "مَجْرُورٌ بِحَرْفِ الْجَرِّ", mudafIlayh: "مُضَافٌ إِلَيْهِ", naat: "نَعْتٌ", atf: "مَعْطُوفٌ", atfBayan: "عَطْفُ بَيَانٍ", badal: "بَدَلٌ", tawkid: "تَوْكِيدٌ" };
+  /* the line speaks for certain: no «it seems», no second reading beside the first */
+  static sure(item, r){ return !/(^|[ ،])(?:والظاهر|يحتمل|وقيل|ويجوز|او) /.test(String(r.full || "").replace(/[أإآ]/g, "ا").replace(/او مؤول[^،]*|هو او هي/g, "")); }
+  // a line may stop at «مَجْرُورٌ»: with the sentence's rows beside it (item.rows, item.i) the jarr letter is seen
+  static jarred(item){ const x = item.rows && item.rows[item.i]; return !!x && !!(x.afterJarr || x.fusedJarr); }
+  static KEPT = new Map();
+  static facts(item){ const w = String(item.w || (item.tok && item.tok.s && item.tok.s.full) || ""), line = String(item.line || (item.tok && item.tok.irab && item.tok.irab.ar) || ""), key = w + "\n" + line + "\n" + (item.tier || "") + (this.jarred(item) ? "|j" : ""); if (!line) return null; if (this.KEPT.has(key)) return this.KEPT.get(key);
+    let f = null; if (item.tier && item.tier !== "certain") return null; const r = Illa346.read(line, w); if (r && !r.cited) f = { sure: this.sure(item, r), r, w, kind: r.verb ? "verb" : r.part ? "particle" : r.role || /^(?:[^،]{0,24} )?(?:اسم|ضمير|علم)/.test(r.own) ? "noun" : "", role: r.role ? r.role.id : "", kase: r.kase || "", sign: r.sign || "" }; if (f && !f.role && f.kind === "noun" && f.kase === "jarr" && this.jarred(item)) f.role = "majrur";
+    if (this.KEPT.size > 400) this.KEPT.clear(); this.KEPT.set(key, f); return f; }
+  static check(item, given){ if (this.off || !item || !given) return null; let f = null; try { f = this.facts(item); } catch (e) { this.err = String(e && e.stack || e); return null; } if (!f) return null;
+    const passed = [], say = (step, g, r, en, tr, rule) => ({ step, n: this.STEPS.indexOf(step) + 1, of: 5, passed, given: g, right: r, why: { en, tr }, rule });
+    const book = q => ({ ar: q.ar, en: q.en, tr: q.tr, book: this.BOOK, src: "kafiya:" + q.src });
+    const cap = t => t.charAt(0).toUpperCase() + t.slice(1), capTr = t => t.charAt(0).toLocaleUpperCase("tr") + t.slice(1);
+    // 1 · the kind of word. An office of a noun was named on a verb or a particle: the first step already breaks
+    const gw = this.id(given.word || given.kind), go = this.id(given.office), kind = this.KIND[gw] ? gw : go ? "noun" : "";
+    if (kind && f.kind) { if (kind !== f.kind) { const K = this.KIND[f.kind], O = go ? this.name(go, this.WIDE[given.office] ? given.office : "") : null; return say("kind", Object.assign({ id: kind }, this.KIND[kind]), Object.assign({ id: f.kind }, K), O ? `This word is ${K.en}; only a noun holds that office.` : `This word is ${K.en}, not ${this.KIND[kind].en}.`, O ? `Bu kelime: ${K.tr}. O görevi ancak isim alır.` : `Bu kelime: ${K.tr}; ${this.KIND[kind].tr} değil.`, book(this.RULE[f.kind])); } passed.push("kind"); }
+    // 2, 3 · the governor, then the office
+    const right = f.role;
+    if (go && go !== "noun" && f.kind === "noun") { if (!right || !f.sure) return null; const W = given.office === "hal" && given.fine ? null : this.WIDE[given.office], set = W ? W.of : given.set === "duel" && this.DUEL[go] || [go];
+      if (!set.includes(right)) { const A = this.AMIL_OF, ga = set.some(x => A[x] === A[right]) ? A[right] : A[set[0]], ra = A[right]; if (!ga || !ra) return null; const G = this.AMIL[ga], T = this.AMIL[ra], R = this.role(right), N = this.name(right), I = this.name(go, W ? given.office : ""), gov = f.r.named ? Illa346.frag(f.r.orig, f.r.named) || "" : "";
+        if (ga !== ra) return say("governor", { id: ga, ar: G.ar, en: G.en, tr: G.tr, office: I }, { id: ra, ar: T.ar, en: T.en, tr: T.tr, office: N, w: gov || undefined }, `That office is governed by ${G.en}. Here: ${T.en}.`, `O görevin âmili: ${G.tr}. Burada âmil: ${T.tr}.`, book(this.RULE.governor));
+        passed.push("governor"); return say("office", I, N, cap(R.en.d), capTr(R.tr.d), this.officeRule(R, N)); }
+      passed.push("governor", "office"); }
+    // 4 · the case the office takes
+    const gk = this.KASE_ID[given.kase] || given.kase || "";
+    if (gk) { if (!this.KASE[gk] || !f.kase) return null; if (gk !== f.kase) { const X = this.KASE[f.kase], Y = this.KASE[gk], N = right ? this.name(right) : null; return say("case", Object.assign({ id: gk }, Y), Object.assign({ id: f.kase }, X), N ? `${cap(this.short(N.en))}: it stands in ${X.en}, not ${Y.en}.` : `This word stands in ${X.en}, not ${Y.en}.`, N ? `${this.short(N.tr)}: i‘râbı ${X.tr}; ${Y.tr} değil.` : `Bu kelimenin i‘râbı ${X.tr}; ${Y.tr} değil.`, this.caseRule(right, f.kase, book)); } passed.push("case"); }
+    // 5 · the sign that shows the case
+    const gs = given.sign; if (gs) { const S = SignEngine.SIGNS; if (!S[gs] || !f.sign) return null; if (gs !== f.sign) { const c = Illa346.classOf(f.r, f.w, Object.assign(item.tok ? { pos: item.tok.pos, lex: item.tok.lex, cell: item.tok.cell, tags: item.tok.grammar } : Illa346.typedOpt(f.w, item.line), (item.ctx && item.ctx.opt) || {})), C = c && SignEngine.CLASSES[c.cls], X = this.KASE[f.kase] || { en: "this case", tr: "bu hâl" }, nm = (k, l) => Illa346.signName(k, l);
+        return say("sign", { id: gs, ar: S[gs].ar, en: S[gs].en, tr: nm(gs, "tr") }, { id: f.sign, ar: S[f.sign].ar, en: S[f.sign].en, tr: nm(f.sign, "tr") }, `Here ${X.en} is shown by ${S[f.sign].en}, not ${S[gs].en}.`, `Burada ${X.tr} alâmeti: ${nm(f.sign, "tr")}; ${nm(gs, "tr")} değil.`, this.signRule(C, c && c.cls, book)); } passed.push("sign"); }
+    return null; }
+  static ilal(r){ try { if (!r || !r.en || !r.tr || typeof ILAL === "undefined" || !ILAL) return null; const b = (ILAL.books || {})[r.book] || {}; return { ar: Ilal348.text(r), en: r.en, tr: r.tr, book: { ar: b.ar || "", en: Ilal348.by(r, "en"), tr: Ilal348.by(r, "tr") }, src: "ilal:" + r.id }; } catch (e) { return null; } }
+  static officeRule(R, N){ const c = Illa346.citeOf(R); return Object.assign({ ar: c ? c.ar : N.ar, en: R.en.t + ": " + R.en.d, tr: R.tr.t + ": " + R.tr.d, note: R.notes[0] }, c ? { book: this.named(c.book) } : {}); }
+  static BOOKS = [[/إِظْهَارُ/, "Birgivī, Iẓhār al-asrār", "Birgivî, İzhârü’l-esrâr"], [/شُذُورُ/, "Ibn Hishām, Shudhūr al-dhahab", "İbn Hişâm, Şüzûrü’z-zeheb"], [/قَوَاعِدُ/, "Ibn Hishām, Qawāʿid al-iʿrāb", "İbn Hişâm, Kavâidü’l-i‘râb"], [/الْعَوَامِلُ/, "Birgivī, al-ʿAwāmil", "Birgivî, el-Avâmil"]];
+  static named(ar){ const b = this.BOOKS.find(x => x[0].test(ar)), pg = (String(ar).match(/ص\s*(\d+)/) || [])[1]; return { ar, en: b ? b[1] + (pg ? ", p. " + pg : "") : ar, tr: b ? b[2] + (pg ? ", s. " + pg : "") : ar }; }
+  static caseRule(role, kase, book){ const x = role ? this.ilal(Ilal348.forRole(role, kase)) : null; return x || book(this.RULE.kase); }
+  static signRule(C, cls, book){ const x = cls ? this.ilal(Ilal348.forCls(cls)) : null; return x || (C ? { ar: C.ar, en: C.en, tr: C.tr, note: "sign:" + cls } : book(this.RULE.kase)); }
+}
+/* ==== v377-QWD KHATWA END ==== */
 
 /* ==== v376-GAM BEGIN · an answer to every tap, an end to every round, a lab that opens on a result (CLAUDE.md «v376-GAM»).
    Fx376 (core, small): the learner's switches — motion on, sound and vibration OFF until asked for; every one in Settings.

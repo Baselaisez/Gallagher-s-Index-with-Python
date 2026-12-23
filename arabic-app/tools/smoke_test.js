@@ -27458,6 +27458,21 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       return bad; }, fx.pairs);
     if (r.length) throw new Error(r.length + ': ' + r.slice(0, 4).join(' | '));
   });
+  await check('v377-QWD khatwa — a wrong office, case or sign is answered with the first step of the reasoning that breaks (kind → governor → office → case → sign) and its rule; a right answer is never called wrong; an open line is left alone; every quoted line of the Kāfiya is in its source', async () => {
+    const r = await page.evaluate(() => { const bad = [], F = 'اسْمٌ، مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ، فَاعِلٌ.', it = { line: F, w: 'زَيْدٌ' }, step = (g, x) => { const a = Khatwa378.check(x || it, g); return a ? a.step : ''; };
+      const T = [[{ word: 'verb' }, 'kind'], [{ office: 'mubtada' }, 'governor'], [{ office: 'mudafilayh' }, 'governor'], [{ office: 'maful' }, 'office'], [{ office: 'fail', kase: 'mansub' }, 'case'], [{ office: 'fail', kase: 'raf', sign: 'waw' }, 'sign'], [{ office: 'fail', kase: 'marfu', sign: 'damma' }, ''], [{ office: 'fail', kase: 'majrur' }, 'case'], [{ office: 'tabi' }, 'governor']];
+      for (const [g, e] of T) if (step(g) !== e) bad.push(JSON.stringify(g) + ' → ' + step(g) + ' ≠ ' + e);
+      if (step({ office: 'fail' }, { line: 'فِعْلٌ مَاضٍ، مَبْنِيٌّ عَلَى الْفَتْحِ', w: 'ضَرَبَ' }) !== 'kind') bad.push('an office on a verb');
+      const H = { line: 'اسْمٌ، مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الْوَاوُ لِأَنَّهُ جَمْعُ مُذَكَّرٍ سَالِمٌ، وَالظَّاهِرُ أَنَّهُ فَاعِلٌ.', w: 'الْمُسْلِمُونَ' }; if (step({ office: 'maful' }, H) || step({ kase: 'raf', sign: 'damma' }, H) !== 'sign' || Khatwa378.check(Object.assign({ tier: 'likely' }, it), { office: 'maful' })) bad.push('an open line');
+      const Z = { line: 'اسْمٌ، مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ، ظَرْفُ زَمَانٍ.', w: 'يَوْمًا' }; if (step({ office: 'hal' }, Z) || step({ office: 'hal', fine: true }, Z) !== 'office') bad.push('the wide chip');
+      let n = 0, asked = 0, named = 0; const K = ['raf', 'nasb', 'jarr'];
+      for (const st of STORIES.filter((_, i) => i % 9 === 0)) for (const c of st.chapters || []) for (const s of c.sentences || []) for (const t of s.tokens || []) { const x = { line: t.irab && t.irab.ar, w: t.s.full, tok: t }; if (!x.line || n >= 4000) continue; const f = Khatwa378.facts(x); if (!f) continue; n++; const g = { kase: f.kase, sign: f.sign }; if (f.sure && f.role) g.office = Khatwa378.BACK[f.role] || f.role;
+        const a = Khatwa378.check(x, g); if (a) bad.push('a right answer called wrong: ' + t.s.full + ' ' + a.step); if (f.kase) { asked++; const b = Khatwa378.check(x, { kase: K.find(k => k !== f.kase) }); if (b && b.step === 'case') named++; for (const l of ['en', 'tr']) if (b && b.why[l].length > 100) bad.push('long: ' + b.why[l]); } }
+      if (n < 1500 || named < asked * 0.95) bad.push('named ' + named + ' of ' + asked + ', words ' + n); Khatwa378.off = true; if (step({ office: 'maful' })) bad.push('the switch'); Khatwa378.off = false; if (Khatwa378.err) bad.push(Khatwa378.err);
+      return { bad, rules: Object.values(Khatwa378.RULE).map(q => [q.ar, q.src]) }; });
+    const bare = x => x.normalize('NFC').replace(/[^ء-ي ]/g, '').replace(/ +/g, ' ').trim(), src = fs.readFileSync(path.join(path.resolve(__dirname, '..'), 'research/sources/al-kafiya-matn-shamela-src.txt'), 'utf8').split('\n'); for (const [ar, n] of r.rules) if (!bare(src[n - 1]).includes(bare(ar))) r.bad.push('not in the source, line ' + n + ': ' + ar);
+    if (r.bad.length) throw new Error(r.bad.length + ': ' + r.bad.slice(0, 4).join(' | '));
+  });
   // <<< v377-QWD
 
   // >>> v376-GAM (the answer dock, the end of a round, the labs' first screen, the day's three, the proverb cards, a chapter's end)
