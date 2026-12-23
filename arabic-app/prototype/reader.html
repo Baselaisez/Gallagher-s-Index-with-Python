@@ -1517,7 +1517,7 @@
 
   @media print {
     nav.controls, .legend, footer.note, .readbar, .sent-tools .play,
-    .jml-chip, .peek, .ch-nav, #toast, .scrim, .sheet { display: none !important; }
+    .jml-chip, .peek, .bare380, .ch-nav, #toast, .scrim, .sheet { display: none !important; }
     body { background: #fff; color: #000; }
     section.sentence { break-inside: avoid; margin: .7rem 0; }
     .wrap { max-width: none; padding: 0; }
@@ -3093,8 +3093,8 @@ body.data-pending header.app::after{content:"";position:absolute;left:0;right:0;
    itself grows; in the dense rows the phone budget forbids it (wave 72: the first card and the first sentence in the
    upper half of a 390×844 screen) the control keeps its size and an invisible 44px hit area is laid round it. */
 .tabs button, .ref-view button, #sayWord, .rev-row button, .rev-row input, .ref-search, #corpusSearch, #refSearch { min-height: var(--tap); }
-.seg > button, .meta-row .chip, #srcPick, #myLevelChip, .sent-tools .play, .sent-tools .peek, .controls .tbtn, #goalEdit, header.app .tbtn { position: relative; }
-.seg > button::after, .meta-row button.chip::after, #srcPick::after, #myLevelChip::after, .sent-tools .play::after, .sent-tools .peek::after, .controls .tbtn::after, #goalEdit::after, header.app .tbtn::after {
+.seg > button, .meta-row .chip, #srcPick, #myLevelChip, .sent-tools .play, .sent-tools .peek, .bare380 .peek, .controls .tbtn, #goalEdit, header.app .tbtn { position: relative; }
+.seg > button::after, .meta-row button.chip::after, #srcPick::after, #myLevelChip::after, .sent-tools .play::after, .sent-tools .peek::after, .bare380 .peek::after, .controls .tbtn::after, #goalEdit::after, header.app .tbtn::after {
   content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, var(--tap)); height: var(--tap); transform: translate(-50%, -50%); }
 
 #srcPick { display: none; position: relative; }
