@@ -17849,14 +17849,17 @@ if (!CHROME) {
       out.fallback = (() => { const st = STORIES[0], k1 = COVERS369.st[st.id], k2 = COVERS369.src; delete COVERS369.st[st.id]; COVERS369.src = {}; let h = ''; try { h = Door369.cover(st, Door369.pick(st, ''), ''); } finally { if (k1) COVERS369.st[st.id] = k1; COVERS369.src = k2; } return !/cv369/.test(h) && h.includes(coverArt(st)); })();
       const st = STORIES.find(s => s.id === 'ashab-al-fil'); openStory(st);
       out.header = /data:image\/svg\+xml/.test(document.querySelector('header.app').style.getPropertyValue('--cover-img'));
-      openChapterEnd(st, CHAPTERS[0]); out.chEnd = !!document.querySelector('.sheet.show #chapterEnd .ce-cover') && /data:image/.test(document.querySelector('#chapterEnd .ce-cover').style.backgroundImage);
+      openChapterEnd(st, CHAPTERS[0]); const ce = document.querySelector('.sheet.show #chapterEnd .ce-cover');
+      /* (v376-GAM) the chapter's end wears the story's picture where one is drawn, by the class a card wears; as with out.card only a COMPUTED picture counts — proved by taking the class's rule away */
+      const drawn = e => !!e && getComputedStyle(e).display !== 'none' && (/data:image/.test(e.style.backgroundImage) || (e.classList.contains('cv369') && /^url\("data:image/.test(getComputedStyle(e).backgroundImage)));
+      out.chEnd = drawn(ce); out.chBare = (() => { if (!ce || !ce.classList.contains('cv369')) return null; const sh = document.getElementById('cv369').sheet, m = [...ce.classList].find(c => /^m-/.test(c)), i = [...sh.cssRules].findIndex(x => x.selectorText === '.cv369.' + m); if (i < 0) return true; const t = sh.cssRules[i].cssText; sh.deleteRule(i); try { return drawn(ce); } finally { sh.insertRule(t, i); } })();
       closeSheet(); toDoor();
       return out;
     });
     if (r.distinct !== r.n || !r.same || !r.rebuilt) throw new Error('deterministic and distinct: ' + JSON.stringify(r));
     if (!r.fam.every(Boolean)) throw new Error('each shelf has its own pattern family: ' + JSON.stringify(r.fam));
     if (!r.themed) throw new Error('the cover takes its colour from the live theme\'s level token');
-    if (!r.card || !r.fallback || !r.header || !r.chEnd) throw new Error('used on the card (the list\'s; the rows\' where a story has no picture), the header and the chapter end: ' + JSON.stringify(r));
+    if (!r.card || !r.fallback || !r.header || !r.chEnd || r.chBare !== false) throw new Error('used on the card (the list\'s; the rows\' where a story has no picture), the header and the chapter end: ' + JSON.stringify(r));
     if (r.cold > 400 || r.warm > 20) throw new Error('covers are cheap: ' + r.cold.toFixed(1) + ' ms for all, ' + r.warm.toFixed(1) + ' ms cached');
     console.log('    v340 covers: ' + r.n + ' built in ' + r.cold.toFixed(1) + ' ms, cached ' + r.warm.toFixed(2) + ' ms');
   });
