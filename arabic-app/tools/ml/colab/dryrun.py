@@ -15,11 +15,11 @@ Drive paths point into DIR. The DEV predictions, the calibration, the agreement 
 --twice runs every notebook a second time, as after a cut session: each seed and student must say «already done» and the zips come
 out again. At the end the three zips are copied to DIR/return/ — the mock of what the owner sends back (tools/ml/ft_intake.py reads it).
 """
-import argparse, json, os, pathlib, re, shutil, subprocess, sys, textwrap, zipfile
+import argparse, json, os, pathlib, re, shutil, signal, subprocess, sys, textwrap, time, zipfile
 
 HERE = pathlib.Path(__file__).resolve().parent
-NOTEBOOKS = ["train_v2.ipynb", "distill.ipynb", "export_onnx.ipynb", "final_test.ipynb", "teach_v2.ipynb"]
-ZIPS = ["qissa_run_v372.zip", "qissa_students_v372.zip", "qissa_onnx_v372.zip", "qissa_final_test_v372.zip", "qissa_students_v373.zip", "qissa_silver_v373.zip"]
+NOTEBOOKS = ["train_v2.ipynb", "distill.ipynb", "export_onnx.ipynb", "teach_v2.ipynb", "round3.ipynb", "final_test.ipynb"]
+ZIPS = ["qissa_run_v372.zip", "qissa_students_v372.zip", "qissa_onnx_v372.zip", "qissa_final_test_v372.zip", "qissa_students_v373.zip", "qissa_silver_v373.zip", "qissa_round3_students_v374.zip", "qissa_round3_teacher_v374.zip", "qissa_final_test_v374.zip"]
 
 STUB = '''
 import os
@@ -81,16 +81,20 @@ def main():
     ap.add_argument("--threads", type=int, default=4); ap.add_argument("--twice", action="store_true"); ap.add_argument("--only", default="", help="notebook names to run (default: all)")
     ap.add_argument("--set", action="append", help="(v373) NAME=VALUE for a notebook's settings cell (teach_v2: SILVER_MINUTES, TRANSFER_ROWS, STUDENT_STEPS)")
     ap.add_argument("--teach-bundle", default="", help="(v373) a MOCK teach bundle: runs teach_v2.ipynb")
-    ap.add_argument("--test-bundle", default="", help="(v373) a MOCK sealed test bundle (ft_data.py testbundle --mock-from-train N): runs final_test.ipynb too; round 2 must REFUSE the second read")
+    ap.add_argument("--exam-csv", default="", help="(v374) a MADE-UP exam csv (made_up….csv: id, alan, harekeli, harekesiz): runs final_test.ipynb too; round 2 must REFUSE the second read")
+    ap.add_argument("--r3-bundle", default="", help="(v374) a TINY round 3 bundle (ft_round3.py build --tiny): runs round3.ipynb")
+    ap.add_argument("--cut", default="", help="(v374) NAME: kill round3.ipynb as soon as this run's checkpoint is in Drive, as a lost session would, then run it again")
     A = ap.parse_args()
     out = pathlib.Path(A.out).resolve(); content = out / "content"; drive = out / "drive"; stub = out / "stub" / "google" / "colab"
     for p in (content, drive / "MyDrive" / "qissa_ft_v372", stub, out / "return"): p.mkdir(parents=True, exist_ok=True)
     (out / "stub" / "google" / "__init__.py").write_text(""); (stub / "__init__.py").write_text(STUB)
     shutil.copy(A.bundle, drive / "MyDrive" / "qissa_ft_v372" / "qissa_ft_bundle_v372.zip")   # the owner puts the bundle in Drive (README, step 1)
-    if A.test_bundle:
-        with zipfile.ZipFile(A.test_bundle) as z:
-            if not json.loads(z.read("test_manifest.json")).get("mock"): sys.exit("a dry run takes a MOCK test bundle only (never the owner's sealed TEST rows)")
-        shutil.copy(A.test_bundle, drive / "MyDrive" / "qissa_ft_v372" / "qissa_test_bundle_v372.zip")
+    if A.exam_csv:
+        if not os.path.basename(A.exam_csv).startswith("made_up"): sys.exit("a dry run takes a made-up csv only, named made_up….csv (never the owner's sentences)")
+    if A.r3_bundle:
+        with zipfile.ZipFile(A.r3_bundle) as z:
+            if not json.loads(z.read("manifest.json")).get("tiny"): sys.exit("a dry run takes a TINY round 3 bundle")
+        shutil.copy(A.r3_bundle, drive / "MyDrive" / "qissa_ft_v372" / "qissa_round3_v374.zip")
     if A.teach_bundle: shutil.copy(A.teach_bundle, drive / "MyDrive" / "qissa_ft_v372" / "qissa_teach_v373.zip")
     (out / "runner.py").write_text(RUNNER)
     env = dict(os.environ, PYTHONPATH=str(out / "stub"), DRYRUN_DRIVE=str(drive), MPLBACKEND="Agg", PYTHONUNBUFFERED="1")
@@ -98,20 +102,28 @@ def main():
     for rnd in ((1, 2) if A.twice else (1,)):
         for nb in NOTEBOOKS:
             if A.only and nb not in A.only.split(","): continue
-            if nb == "final_test.ipynb" and not A.test_bundle: continue
+            if nb == "final_test.ipynb" and not A.exam_csv: continue
             if nb == "teach_v2.ipynb" and not A.teach_bundle: continue
+            if nb == "round3.ipynb" and not A.r3_bundle: continue
             cells, changes = cells_of(nb, A, content, drive)
             if rnd == 1: print("── %s: the dry run's changes\n   " % nb + "\n   ".join(changes), flush=True)
             cf = out / ("cells_%s.json" % nb.replace(".ipynb", "")); cf.write_text(json.dumps(cells, ensure_ascii=False))
             log = out / ("%s.run%d.log" % (nb.replace(".ipynb", ""), rnd))
             print("▶ round %d · %s (log %s)" % (rnd, nb, log), flush=True)
+            if nb == "round3.ipynb" and A.cut and rnd == 1:
+                ck = drive / "MyDrive" / "qissa_ft_v372" / "round3" / A.cut / "ckpt.pt"
+                with open(out / "round3.cut.log", "w") as lf:
+                    p = subprocess.Popen([A.python, str(out / "runner.py"), str(cf)], cwd=content, env=env, stdout=lf, stderr=subprocess.STDOUT, start_new_session=True)
+                    while p.poll() is None and not ck.exists(): time.sleep(0.2)
+                    if p.poll() is None: os.killpg(p.pid, signal.SIGKILL); p.wait(); print("   cut while %s was training (its checkpoint is in Drive)" % A.cut, flush=True)
+            if nb == "final_test.ipynb": shutil.copy(A.exam_csv, content / "sinav_60.csv")
             with open(log, "w") as lf:
                 p = subprocess.run([A.python, str(out / "runner.py"), str(cf)], cwd=content, env=env, stdout=lf, stderr=subprocess.STDOUT)
             tail = log.read_text(errors="replace").splitlines()[-6:]
             report.append({"round": rnd, "notebook": nb, "rc": p.returncode, "log": str(log), "tail": tail})
             print("   rc %d\n   " % p.returncode + "\n   ".join(tail), flush=True)
             if nb == "final_test.ipynb" and rnd == 2:   # the second read must be refused
-                ok = p.returncode != 0 and "REFUSED: the final test was already read" in log.read_text(errors="replace")
+                ok = p.returncode != 0 and "REDDEDİLDİ" in log.read_text(errors="replace")
                 report[-1]["expected"] = "refused the second read"; print("   second read refused as it must be" if ok else "   !! the second read was NOT refused", flush=True)
                 if not ok: (out / "dryrun.json").write_text(json.dumps(report, indent=1, ensure_ascii=False)); sys.exit(9)
                 continue

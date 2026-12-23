@@ -138,7 +138,9 @@ def main():
         p = pathlib.Path(MODEL) if MODEL else ROOT / "content/models/tashkil369.json"; m = json.loads(p.read_text(encoding="utf-8"))
         full = {}
         for key, (o, pr, n) in T.items():
-            pr2 = pr if (pr < CERT or n >= CERT_N) else min(pr, CERT - 0.001)   # too few sightings to be called certain
+            # too few sightings to be called certain — or short of the bar itself: (v374) 0.9949 was written as 995 by the rounding and became
+            # «certain» (same|lexicon|jarr|1h|-f: 586 of 589 on the clean files, 98.4 % on the measuring sets); the bar is the stated one now
+            pr2 = pr if (pr >= CERT and n >= CERT_N) else min(pr, CERT - 0.001)
             full[key] = [o, int(round(1000 * pr2))]
         m["calib"] = {"full": full, "endings": {key: [o, int(round(1000 * pr))] for key, (o, pr, n) in ET.items()}, "tiers": [CERT, LIKELY], "fitted_on": [pathlib.Path(f).name for f in files], "min": MIN, "consensus": CONS,
                       "twofold": {pathlib.Path(files[k]).name: {"n": len([r for r in res if r[0] == k]), "engine": sum(r[1] for r in res if r[0] == k), "policy": sum(r[2] for r in res if r[0] == k),

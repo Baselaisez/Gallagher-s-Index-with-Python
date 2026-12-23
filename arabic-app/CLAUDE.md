@@ -22931,10 +22931,18 @@ that ships uses `content/models/tashkil369.json`, now the CLEAN prior.
 | whole word, typed bare (ending · certain right of n, coverage) | off (the engine alone) | clean | **clean + silver (ships)** | v369 GPL (no longer ships) |
 |---|---|---|---|---|
 | typed DEV, 2,833 words (in-sample for the calibration) | 63.29 (73.44) | 70.17 (77.28 · 98.55 % of 413) | **70.00** (77.33 · 98.54 % of 411, 14.5 %) | 69.86 (77.59 · 96.23 % of 504) |
-| owner TRAIN, 5,970 words (in no training, no calibration) | 74.86 (83.42) | 76.31 (82.31) | **76.85** (82.74 · 100 % of 1,108) | 87.76 (89.03 · 100 % of 1,572) |
-| shelf typed bare, the held-out quarter's half B, 11,032 | 77.80 (82.79) | 82.86 (84.60) | **83.32** (85.04 · 99.78 % of 1,820) | 83.67 (85.79 · 99.73 % of 2,568) |
+| owner TRAIN, 5,970 words (not in the prior's corpus or calibration; the silver's TEACHER trained on it) | 74.86 (83.42) | 76.31 (82.31) | **76.85** (82.74 · 100 % of 1,108) | 87.76 (89.03 · 100 % of 1,572) |
+| shelf typed bare, the held-out quarter's half B, 11,032 (the silver's TEACHER trained on it) | 77.80 (82.79) | 82.86 (84.60) | **83.32** (85.04 · 99.78 % of 1,820) | 83.67 (85.79 · 99.73 % of 2,568) |
 | devside, 40,774 (measure only) | 73.60 (80.43) | 77.29 (81.18) | **77.86** (81.51 · 99.92 % of 6,030) | 86.40 (88.02 · 99.80 % of 10,260) |
 
+- **CORRECTED 2026-12-22 (two faults of v373-ML, found after the release):**
+  - **The silver that shipped holds no word with a written sukūn.** The teacher's letter head writes a sukūn as «no mark»; the decoder read
+    «عَبْدِ» as a half-vowelled word and dropped it, with عَنْ، مِنْ، بْنُ، قُلْتُ — about a third of the words that had passed the bar. No wrong vowel
+    entered the prior; the silver was a third smaller than it should have been. Fixed in `tashkil_silver.py` (`dress`); the shipped file is unchanged.
+  - **Owner TRAIN and shelf half B are not clean of the teacher.** Run v372 was trained on 280 of the 289 owner TRAIN records and 1,018 of the
+    1,019 half-B sentences, and the silver carries what it learned. So 76.85 (82.74) and 83.32 (85.04) in the «clean + silver» column are NOT
+    held-out figures; the held-out ones of this release are the «clean» column's 76.31 (82.31) and 82.86 (84.60), which have no silver in them.
+    The «off» and GPL columns are not touched by this. The silver's own gain on those two sets (+0.54, +0.46) must not be quoted as generalisation.
 - **Read honestly.**
   - The clean prior beats no prior on every whole-word measure. It is WORSE than no prior on one: the owner's endings, 82.74 against 83.42.
   - It ties GPL on typed DEV and is 0.35 behind on the held-out shelf.
