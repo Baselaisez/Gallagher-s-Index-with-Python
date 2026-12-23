@@ -1,7 +1,7 @@
 {
  "tag": "fqh376",
  "wave": "v376-FQH",
- "note": "The contradictions of v376-FQH's eight packages, every engine of tools/grammar_audit.js run over the 1,021 tokens (measured on the built page with only these packages in its list): jumla 48 agree / 4, sign 461 / 0, case 1,016 / 4, taʿalluq 7 / 1, adab 601 / 0, inna 7 / 0, tartib 7 / 0, manṣūbāt 2 / 0, sh336 1 / 0. No authored line was changed. The six worship chapters (584 tokens): jumla 28 agree / 0, sign 334 / 1, case 582 / 1, taʿalluq 10 / 2, adab 375 / 0, the rest 2 / 0. One record more («لَا مَالِكَ لَهُ») came out only in the run over the whole shelf. The eight authority texts with their reasons (914 tokens; al-Hidāya six, al-Ikhtiyār two): jumla 62 agree / 7, sign 477 / 1, case 908 / 4, taʿalluq 10 / 4, adab 531 / 0, inna 29 / 1, tartib 6 / 0, manṣūbāt and sh336 no contradiction. One line was improved after the first run («بَيْنَ الْخُصُومِ» hangs on «التَّنَازُعُ») and is not counted.",
+ "note": "The contradictions of v376-FQH's eight packages, every engine of tools/grammar_audit.js run over the 1,021 tokens (measured on the built page with only these packages in its list): jumla 48 agree / 4, sign 461 / 0, case 1,016 / 4, taʿalluq 7 / 1, adab 601 / 0, inna 7 / 0, tartib 7 / 0, manṣūbāt 2 / 0, sh336 1 / 0. No authored line was changed. The six worship chapters (584 tokens): jumla 28 agree / 0, sign 334 / 1, case 582 / 1, taʿalluq 10 / 2, adab 375 / 0, the rest 2 / 0. One record more («لَا مَالِكَ لَهُ») came out only in the run over the whole shelf. The eight authority texts with their reasons (914 tokens; al-Hidāya six, al-Ikhtiyār two): jumla 62 agree / 7, sign 477 / 1, case 908 / 4, taʿalluq 10 / 4, adab 531 / 0, inna 29 / 1, tartib 6 / 0, manṣūbāt and sh336 no contradiction. One line was improved after the first run («بَيْنَ الْخُصُومِ» hangs on «التَّنَازُعُ») and is not counted. The five passages of the matn al-Mukhtār (514 tokens), run alone: jumla 12 agree / 2, sign 299 / 0, case 511 / 2, taʿalluq 9 / 2, adab 291 / 0, tartib, manṣūbāt and sh336 no contradiction. No authored line was changed. Stage five (three contracts of trust in the matn al-Mukhtār: lost property, loan, deposit): 6 records, all E.",
  "measured": {
   "tartib334": {
    "merged page (tmp/int377 80815b43)": "3172/1155/1",
@@ -321,6 +321,126 @@
    "word": "أَنَّهُ",
    "verdict": "E",
    "why": "«لِأَنَّ الظَّاهِرَ أَنَّهُ يَلْتَزِمُ» — the clause is the khabar of a noun that is no person («what is plain is that …»), so «أَنَّ» takes the fatḥa; the engine takes the head of a sentence."
+  },
+  {
+   "engine": "jumla",
+   "key": "fiqh-mukhtar-al-miyah:2:s1:8",
+   "pkg": "fiqh-mukhtar-al-miyah",
+   "ch": "2",
+   "sen": "s1",
+   "word": "يَجُوزُ",
+   "verdict": "E",
+   "why": "«إِذَا وَقَعَتْ فِيهِ نَجَاسَةٌ لَا يَجُوزُ بِهِ الْوُضُوءُ» — the answer of «إِذَا»; its «بِهِ» returns to the water, not to «نَجَاسَةٌ», so it cannot be that word's naʿt."
+  },
+  {
+   "engine": "jumla",
+   "key": "fiqh-mukhtar-al-miyah:2:s2:11",
+   "pkg": "fiqh-mukhtar-al-miyah",
+   "ch": "2",
+   "sen": "s2",
+   "word": "جَازَ",
+   "verdict": "E",
+   "why": "«إِذَا وَقَعَتْ … وَلَمْ يُرَ لَهَا أَثَرٌ جَازَ الْوُضُوءُ مِنْهُ» — the answer of «إِذَا», taken for the naʿt of the indefinite before it."
+  },
+  {
+   "engine": "case",
+   "key": "fiqh-mukhtar-al-akl:1:s3:7",
+   "pkg": "fiqh-mukhtar-al-akl",
+   "ch": "1",
+   "sen": "s3",
+   "word": "لِيَتَمَكَّنَ",
+   "verdict": "E",
+   "why": "«لِيَتَمَكَّنَ» — تَمَكَّنَ, Form V with a doubled middle letter; the engine reads the final nūn as doubled and writes «يَتَمَكُنَّ», which is no form of it."
+  },
+  {
+   "engine": "case",
+   "key": "fiqh-mukhtar-al-miyah:2:s2:8",
+   "pkg": "fiqh-mukhtar-al-miyah",
+   "ch": "2",
+   "sen": "s2",
+   "word": "يُرَ",
+   "verdict": "E",
+   "why": "«وَلَمْ يُرَ» — the passive of رَأَى in jazm by the dropped letter; the engine takes the two-letter verb for a noun and gives it tanwīn."
+  },
+  {
+   "engine": "taalluq",
+   "key": "fiqh-mukhtar-al-akl:1:s5:4",
+   "pkg": "fiqh-mukhtar-al-akl",
+   "ch": "1",
+   "sen": "s5",
+   "word": "فَوْقَ",
+   "verdict": "E",
+   "why": "«الْأَكْلُ فَوْقَ الشِّبَعِ إِلَّا إِذَا قَصَدَ» — the ẓarf hangs on the maṣdar before it; the engine jumps over «إِلَّا إِذَا» to a verb inside the exception."
+  },
+  {
+   "engine": "taalluq",
+   "key": "fiqh-mukhtar-al-tarawih:1:s9:3",
+   "pkg": "fiqh-mukhtar-al-tarawih",
+   "ch": "1",
+   "sen": "s9",
+   "word": "مَعَ",
+   "verdict": "C",
+   "why": "«يُكْرَهُ قَاعِدًا مَعَ الْقُدْرَةِ» — it may hang on «يُكْرَهُ» or on «قَاعِدًا»; the meaning is one."
+  },
+  {
+   "engine": "jumla",
+   "key": "fiqh-mukhtar-al-ariya:1:s3:3",
+   "pkg": "fiqh-mukhtar-al-ariya",
+   "ch": "1",
+   "sen": "s3",
+   "word": "فَهَلَكَتْ",
+   "verdict": "E",
+   "why": "«فَإِنْ آجَرَهَا فَهَلَكَتْ ضَمِنَ» — the fa joins «هَلَكَتْ» to the condition; the answer is «ضَمِنَ» after it. The engine stops at the first past verb."
+  },
+  {
+   "engine": "jumla",
+   "key": "fiqh-mukhtar-al-luqata:2:s10:7",
+   "pkg": "fiqh-mukhtar-al-luqata",
+   "ch": "2",
+   "sen": "s10",
+   "word": "يَنْتَفِعُ",
+   "verdict": "E",
+   "why": "«وَإِنْ كَانَتْ حَقِيرَةً كَالنَّوَى … يَنْتَفِعُ بِهِ» — the answer of the condition, in raf' after a past condition; the engine takes it for the ḥāl or naʿt of «الرُّمَّانِ»."
+  },
+  {
+   "engine": "jumla",
+   "key": "fiqh-mukhtar-al-wadia:2:s3:4",
+   "pkg": "fiqh-mukhtar-al-wadia",
+   "ch": "2",
+   "sen": "s3",
+   "word": "فَجَحَدَهَا",
+   "verdict": "E",
+   "why": "«فَإِنْ طَلَبَهَا صَاحِبُهَا فَجَحَدَهَا ثُمَّ عَادَ اعْتَرَفَ ضَمِنَ» — the same: «فَجَحَدَهَا» is conjoined to the condition, the answer is «ضَمِنَ»."
+  },
+  {
+   "engine": "case",
+   "key": "fiqh-mukhtar-al-wadia:2:s4:9",
+   "pkg": "fiqh-mukhtar-al-wadia",
+   "ch": "2",
+   "sen": "s4",
+   "word": "وَمَئُونَةٌ",
+   "verdict": "E",
+   "why": "«كَانَ لَهَا حَمْلٌ وَمَئُونَةٌ مَا لَمْ يَنْهَهُ» — conjoined to «حَمْلٌ», an indefinite noun; «مَا» after it is the mā of duration, no annexation, so the tanwīn stays."
+  },
+  {
+   "engine": "taalluq",
+   "key": "fiqh-mukhtar-al-ariya:2:s5:7",
+   "pkg": "fiqh-mukhtar-al-ariya",
+   "ch": "2",
+   "sen": "s5",
+   "word": "قَبْلَ",
+   "verdict": "E",
+   "why": "«لَيْسَ لَهُ أَخْذُهَا قَبْلَ حَصْدِهِ» — the time belongs to the taking, a maṣdar; laysa, a verb with no event, is not what it hangs on."
+  },
+  {
+   "engine": "taalluq",
+   "key": "fiqh-mukhtar-al-luqata:3:s7:7",
+   "pkg": "fiqh-mukhtar-al-luqata",
+   "ch": "3",
+   "sen": "s7",
+   "word": "وَقَبْلَ",
+   "verdict": "E",
+   "why": "«فَإِنْ هَلَكَتْ بَعْدَ الْحَبْسِ سَقَطَتِ النَّفَقَةُ وَقَبْلَ الْحَبْسِ لَا» — a second case with its verb left out («and if it dies before …, it does not fall»); hung on «سَقَطَتِ» it would say the opposite."
   }
  ]
 }

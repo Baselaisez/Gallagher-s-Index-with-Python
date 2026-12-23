@@ -212,6 +212,26 @@ class Istilah:
         """What goes into the page's noun index (before the shelf's keys are subtracted): (key, form) of every head neither noIndex nor held."""
         return [(k, form) for h in self.heads if not (h.no_index or h.hold) for k, form, _ in h.forms if form in ("masc", "pl")]
 
+    def is_term(self, row: dict) -> bool:
+        """The page's ``termOf``: a noun row whose lemma, or whose written word peeled, is a term of one word."""
+        if not str(row.get("kind") or "").startswith("noun") or row.get("pk"):
+            return False
+        singles = {re.sub("^ال(?=...)", "", bare(t.term)) for t in self.terms if len(nfc(t.term).split()) == 1}
+        keys = [re.sub("^ال(?=...)", "", bare(citation(row["lemma"])))] if row.get("lemma") else []
+        return any(k in singles for k in keys + self.candidates(row["w"]))
+
+    def prose(self, rows: List[dict], owned: "set[str]") -> List[Tuple[int, str]]:
+        """(v379) A head a story's glossary owns too (``owned``: their citation forms) keeps the term's sense where the sentence holds one more
+        term: [(index, citation)]. In a story the glossary's sense answers."""
+        out: List[Tuple[int, str]] = []
+        for i, r in enumerate(rows):
+            if not str(r.get("kind") or "").startswith("noun") or r.get("pk") or r.get("enc"):
+                continue
+            h = self.lookup(r["w"])
+            if h and not h.head.hold and h.head.cit in owned and any(self.is_term(x) for j, x in enumerate(rows) if j != i):
+                out.append((i, h.head.cit))
+        return out
+
     def term_words(self) -> Dict[str, List[str]]:
         """Every term's words, the closed-class words left out — what must be a head here or on the shelf."""
         closed = {"من", "ما", "لم", "لا", "له", "به", "فيه", "معه", "عليه", "منه", "إليه", "لأجله", "أجله", "يسم", "فاعله", "و"}

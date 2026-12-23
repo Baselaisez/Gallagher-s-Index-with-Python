@@ -23801,8 +23801,15 @@ three languages, names the book and page and lists WHAT WE CHANGED; the few phra
   about 4 KB of files and 1 KB of page are left). `research/pictures377-sto.json` = one line per story for a larger picture, for v377-ART.
 - **A lemma can break an engine**: `mathal-gharthan`'s noun «رَبْك» made the case engine write «رَبُّكٌ» on 21 lines of older stories (the audit found it, no check did). The lemma now keeps the book's «ال».
   Its verb رَبَكَ still takes «ربك» typed without vowels — `RootFinder.fromCorpus` needs the guard it has for «فيه» (left to the engine branch). After new content, always read the audit's records on the OLD packages too.
-**Audit triage**: `research/story-audit-triage-delta-sto376.json`, 28 records on the 48 packages: 25 the engine's, 3 open to both readings, none the author's.
-**Checks**: «v376-STO» (stage one), «v377-STO» (stage two).
+**Audit triage**: `research/story-audit-triage-delta-sto376.json`, 35 records on the 58 packages: 31 the engine's, 4 open to both readings, none the author's.
+**The second serial — `rihla-01…10`, the travels of Ibn Baṭṭūṭa, Level 2 (10 episodes, 92 sentences, 555 words; index 2.10–2.45, all under the tool's L2 border of 2.5).** For the student who has ended Kalīla. Retold from «تحفة النظار»
+(Ibn Baṭṭūṭa d. 779, scribe Ibn Juzayy d. 757; Shamela 12009), marked as a RETELLING in three languages with volume, printed page and what was changed. Places, animals, weather, a ship, hospitality; saints' miracles, courts, punishments,
+disputes and judgements on peoples are left out. At most 6 words new to the Level 1–2 shelf per episode (36 in all). Told of «he»; episode 6 says in the text itself that he only HEARD of the Land of Darkness («وَلَكِنِّي مَا ذَهَبْتُ إِلَيْهَا»); 9 remembers 2.
+The Arabic titles are the book's own name, «الرِّحْلَةُ (١): …»: with «ابْنُ بَطُّوطَةَ» first, the ḍamma over «طُّ» rose 0.7 px out of the title's box on all ten cards («v369-D»). Script `tools/authoring/author_rihla_serial.py`; plan table at the end of `research/beginner-shelf-plan-2026-12-23.md`; ten new covers; picture lines in `research/pictures377-sto.json` › `serial2`. The proper names of cities without «ال» are diptotes; الْهِنْد and الصِّين keep it.
+**A new word tried on typed sentences before it stays**: the sailor was بَحَّار first, and «في البحار سفن» (the seas), typed bare, then came out as «فِي الْبِحَارُ». He is مَلَّاح now, a word the shelf had. 56 bare lines were compared, old page against new.
+**`sahl-al-hamama` stays as it is** (looked at again): 2.77 comes from the one word حَمَامَة, level 6 in the shared key `lb-hamama`; its gloss is plain («a dove, a pigeon» / «güvercin»), so the index is stricter than the reader.
+**For the hoca**: `research/hoca-sahl-tales-sto376.md` — two pages in Turkish, the 25 points to decide in the 24 beginner tales, before anything else of the pending list.
+**Checks**: «v376-STO» (stage one), «v377-STO» (stage two), «v378-STO» (the second serial).
 
 - **The owner's rule for this shelf.** «Fiqh texts has to be the authority texts of Classic Hanafi School like al-Hidayah or Mukhtar kind of». No more tellings from al-Ṣaymarī, Wakīʿ or Ibn Nujaym's riddles come here; a text about a jurist goes to the story shelf.
 - **Stage three, the authority texts with their reasons.** Eight packages, 914 tokens. al-Marghīnānī, al-Hidāya (Shamela 11820; the vowelled witness is al-ʿInāya, 9403): `fiqh-hidaya-niyyat-al-wudu` L5 132 w ·
@@ -23813,3 +23820,12 @@ three languages, names the book and page and lists WHAT WE CHANGED; the few phra
 - **Audit of stage three.** 17 records (13 E, 4 C), 31 in all: «أَمَسُّ» read as «أَمْسِ» and «مِتُّ» as a noun (the shadda again), «تَعَالَى» taken for the first word of what is said, the answer of a condition taken for a khabar or a ḥāl.
   The order pin 3192/1158/1 → 3218/1176/1, measured with and without on this branch (3134/1147/1 → 3160/1165/1).
 - `kitab-al-buyu` and `kitab-al-kaffarat` beside the books, line by line: section E of the survey.
+- **Stage four, the matn of al-Mukhtār.** Five packages, 514 tokens, at the level measured: `fiqh-mukhtar-al-tarawih` L3 111 w · `fiqh-mukhtar-al-sawm` L3 71 w · `fiqh-mukhtar-al-akl` L4 82 w · `fiqh-mukhtar-al-adhan` L3 101 w ·
+  `fiqh-mukhtar-al-miyah` L4 149 w. The author's signs of difference (ف ز س م) are taken out of the sentence and each is named in the about note («THE AUTHOR'S SIGNS»); a slip of vowelling is in `CHANGED`. «v376-FQH» checks both.
+  al-Akl ends on starvation and medicine: its note opens with a care line (doctor, scholar), and it is row 48, the first question on the hoca's sheet. The order pin 3218/1176/1 → 3229/1182/1 (branch 3160/1165/1 → 3171/1171/1).
+- **Witnesses (owner's ruling, 2026-12-23).** al-Mabsūṭ, Badāʾiʿ, Tabyīn, ʿInāya, Fatḥ, Baḥr, Majmaʿ, Jawhara, Radd, Hindiyya and modern editions may settle a vowel, from the Shamela dump only, never from Tashkeela's files. The tables are
+  `SETTLED` (point of the script's `hoca` list → witness, book:page) and `PREF` (which view the school's books prefer, from Ibn Quṭlūbughā's al-Taṣḥīḥ) in `fiqh376_common.py`; `manifest_fiqh` prints them as «SETTLED ON THE BOOKS» and
+  «THE VIEW THE SCHOOL'S BOOKS PREFER», and only the open points stay in «LEFT FOR THE SCHOLAR». The matn in al-ʿInāya and in Fatḥ al-qadīr is one typing: count it as ONE witness.
+- **Stage five, three contracts of trust in the same matn.** Three packages, 489 tokens: `fiqh-mukhtar-al-luqata` L4 193 w · `fiqh-mukhtar-al-ariya` L4 100 w · `fiqh-mukhtar-al-wadia` L5 196 w. Each has a sister from al-Hidāya (`fiqh-hidaya-*`) that gives the reasons.
+  The order pin 3229/1182/1 → 3248/1186/1 (branch 3171/1171/1 → 3190/1175/1). Audit: 6 records, all E: a verb joined by «ف» to the condition («فَإِنْ آجَرَهَا فَهَلَكَتْ ضَمِنَ») taken for its answer.
+- **The hoca's sheet**: `research/fiqh-hoca-v376.md` (Turkish). Of the first 47 rows 27 are closed with book and page, 6 are for information, 14 wait; rows 48–52 come from the eight new texts. Old numbers are kept.

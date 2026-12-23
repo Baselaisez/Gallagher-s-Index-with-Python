@@ -51,8 +51,21 @@ class TheTableIsHonest(unittest.TestCase):
             cls.page = json.load(fh)
         cls.lex = Istilah.load()
 
+    # heads a story has since taken into its own glossary, with the everyday meaning; the glossary's word answers, the head gives only the forms it lacks
+    OWNED = {"مُعْتَرِض": "kitab-al-salat-al-mawaqit", "تَنَازُع": "fiqh-mukhtar-al-sulh"}
+
     def test_no_head_shadows_the_shelf(self):
-        self.assertEqual([h["cit"] for h in self.page["heads"] if h["shelfOwns"]], [])
+        owned = [h for h in self.page["heads"] if h["shelfOwns"]]
+        self.assertEqual(sorted(h["cit"] for h in owned), sorted(self.OWNED))
+        fed = {x[0] for x in self.page["indexed"]}
+        for h in owned:
+            self.assertTrue(h["shelfKeys"], h["cit"])
+            self.assertFalse(fed & set(h["shelfKeys"]), h["cit"])
+
+    def test_an_owned_head_keeps_the_terms_sense_in_grammar_prose(self):
+        for p in self.page["prose"]:
+            self.assertEqual([list(x) for x in self.lex.prose(p["rows"], set(self.OWNED))], p["at"], p["text"])
+        self.assertEqual([len(p["at"]) for p in self.page["prose"]], [1, 1, 1, 0, 0, 1])
 
     def test_no_index_is_exactly_the_verbs(self):
         self.assertEqual(sorted(h["cit"] for h in self.page["heads"] if h["noIndex"]),

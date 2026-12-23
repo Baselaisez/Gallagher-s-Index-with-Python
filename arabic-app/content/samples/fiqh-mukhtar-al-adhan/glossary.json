@@ -1,0 +1,678 @@
+{
+ "entries": {
+  "adhan": {
+   "lemma": "أَذَان",
+   "root": "أ ذ ن",
+   "pos": "noun",
+   "gloss": {
+    "en": "the call to prayer",
+    "tr": "ezan"
+   },
+   "level": 2
+  },
+  "adhdhana": {
+   "lemma": "أَذَّنَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to call to prayer",
+    "tr": "ezan okumak"
+   },
+   "level": 2,
+   "root": "أ ذ ن",
+   "form": "II"
+  },
+  "ala": {
+   "lemma": "عَلَى",
+   "pos": "prep",
+   "gloss": {
+    "en": "on, upon",
+    "tr": "üzerine, üzere"
+   },
+   "level": 1
+  },
+  "aqama": {
+   "lemma": "أَقَامَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to give the iqāma",
+    "tr": "kamet getirmek"
+   },
+   "level": 3,
+   "root": "ق و م",
+   "form": "IV"
+  },
+  "aw": {
+   "lemma": "أَوْ",
+   "pos": "part",
+   "gloss": {
+    "en": "or",
+    "tr": "yahut; veya"
+   },
+   "level": 1
+  },
+  "bad-after": {
+   "lemma": "بَعْدَ",
+   "pos": "noun",
+   "gloss": {
+    "en": "after",
+    "tr": "-den sonra"
+   },
+   "level": 1,
+   "root": "ب ع د"
+  },
+  "bayna": {
+   "lemma": "بَيْنَ",
+   "pos": "noun",
+   "gloss": {
+    "en": "between (adverb of place)",
+    "tr": "arasında (mekân zarfı)"
+   },
+   "level": 1,
+   "root": "ب ي ن"
+  },
+  "bi": {
+   "lemma": "بِ",
+   "pos": "prep",
+   "gloss": {
+    "en": "with, by",
+    "tr": "ile"
+   },
+   "level": 1
+  },
+  "faita": {
+   "lemma": "فَائِتَة",
+   "root": "ف و ت",
+   "pos": "noun",
+   "gloss": {
+    "en": "a prayer whose time has passed (fiqh)",
+    "tr": "fâite: vakti geçmiş namaz (fıkıh)"
+   },
+   "level": 4
+  },
+  "fajr": {
+   "lemma": "فَجْر",
+   "pos": "noun",
+   "gloss": {
+    "en": "dawn; the dawn prayer",
+    "tr": "sabah vakti; sabah namazı"
+   },
+   "level": 2,
+   "root": "ف ج ر"
+  },
+  "falah": {
+   "lemma": "فَلَاح",
+   "pos": "noun",
+   "gloss": {
+    "en": "success; here the words «come to success»",
+    "tr": "felâh, kurtuluş; burada «hayye ale'l-felâh» sözü"
+   },
+   "level": 4,
+   "root": "ف ل ح"
+  },
+  "fi": {
+   "lemma": "فِي",
+   "pos": "prep",
+   "gloss": {
+    "en": "in",
+    "tr": "içinde, -de"
+   },
+   "level": 1
+  },
+  "ghaib": {
+   "lemma": "غَائِب",
+   "pos": "noun",
+   "gloss": {
+    "en": "absent",
+    "tr": "orada olmayan"
+   },
+   "level": 2,
+   "root": "غ ي ب"
+  },
+  "hadara": {
+   "lemma": "حَضَرَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to be present",
+    "tr": "hazır olmak, gelmek"
+   },
+   "level": 2,
+   "root": "ح ض ر",
+   "form": "I"
+  },
+  "hadara-recite": {
+   "lemma": "حَدَرَ",
+   "root": "ح د ر",
+   "pos": "verb",
+   "form": 1,
+   "gloss": {
+    "en": "to recite quickly, running the words on",
+    "tr": "hızlıca, ardı ardına okumak"
+   },
+   "level": 5
+  },
+  "hatta": {
+   "lemma": "حَتَّى",
+   "pos": "part",
+   "gloss": {
+    "en": "until; even; (before idha) opening a clause",
+    "tr": "tâ ki; hattâ (إِذَا'dan önce ibtidâ harfi)"
+   },
+   "level": 3
+  },
+  "hawwala": {
+   "lemma": "حَوَّلَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to turn",
+    "tr": "çevirmek"
+   },
+   "level": 5,
+   "root": "ح و ل",
+   "bab": "II"
+  },
+  "hayya-come": {
+   "lemma": "حَيَّ",
+   "root": "ح ي ي",
+   "pos": "noun",
+   "gloss": {
+    "en": "come! (a verb-noun: حَيَّ عَلَى «come to»)",
+    "tr": "haydi, gel! (ism-i fiil: حَيَّ عَلَى «…'e gel»)"
+   },
+   "level": 3
+  },
+  "huma": {
+   "lemma": "هُمَا",
+   "pos": "pron",
+   "gloss": {
+    "en": "they two, the two of them (the detached dual pronoun)",
+    "tr": "o ikisi (munfasıl tesniye zamiri)"
+   },
+   "level": 1
+  },
+  "huwa": {
+   "lemma": "هُوَ",
+   "pos": "pron",
+   "gloss": {
+    "en": "he",
+    "tr": "o"
+   },
+   "level": 1
+  },
+  "idha": {
+   "lemma": "إِذَا",
+   "pos": "part",
+   "gloss": {
+    "en": "when (a time-adverb carrying conditional force)",
+    "tr": "-dığı zaman (şart manalı zaman zarfı)"
+   },
+   "level": 2
+  },
+  "illa": {
+   "lemma": "إِلَّا",
+   "pos": "part",
+   "gloss": {
+    "en": "except, but",
+    "tr": "-den başka, ancak"
+   },
+   "level": 3
+  },
+  "imam": {
+   "lemma": "إِمَام",
+   "pos": "noun",
+   "gloss": {
+    "en": "the imam who leads the prayer",
+    "tr": "namazı kıldıran imam"
+   },
+   "level": 2,
+   "root": "أ م م",
+   "plural": "أَئِمَّة"
+  },
+  "iqama": {
+   "lemma": "إِقَامَة",
+   "pos": "noun",
+   "gloss": {
+    "en": "the iqāma: the second call, just before the prayer (fiqh)",
+    "tr": "kamet: namazın hemen öncesindeki ikinci çağrı (fıkıh)"
+   },
+   "level": 4,
+   "root": "ق و م"
+  },
+  "isba": {
+   "lemma": "إِصْبَع",
+   "pos": "noun",
+   "gloss": {
+    "en": "a finger",
+    "tr": "parmak"
+   },
+   "level": 2,
+   "root": "ص ب ع",
+   "plural": "أَصَابِع"
+  },
+  "istaqbala": {
+   "lemma": "اِسْتَقْبَلَ",
+   "root": "ق ب ل",
+   "pos": "verb",
+   "form": "X",
+   "gloss": {
+    "en": "to face",
+    "tr": "yönelmek, dönmek"
+   },
+   "level": 4
+  },
+  "jaala": {
+   "lemma": "جَعَلَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to put",
+    "tr": "koymak"
+   },
+   "level": 2,
+   "root": "ج ع ل",
+   "form": "I"
+  },
+  "jalasa": {
+   "lemma": "جَلَسَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to sit",
+    "tr": "oturmak"
+   },
+   "level": 1,
+   "root": "ج ل س"
+  },
+  "jamaa": {
+   "lemma": "جَمَاعَة",
+   "pos": "noun",
+   "gloss": {
+    "en": "the congregation at prayer (fiqh)",
+    "tr": "cemaat (fıkıh)"
+   },
+   "level": 2,
+   "root": "ج م ع"
+  },
+  "jumua": {
+   "lemma": "جُمُعَة",
+   "pos": "noun",
+   "gloss": {
+    "en": "the Friday prayer",
+    "tr": "cuma namazı"
+   },
+   "level": 2,
+   "root": "ج م ع",
+   "plural": "جُمَع"
+  },
+  "kabbara": {
+   "lemma": "كَبَّرَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to say «Allāhu akbar» and so begin the prayer",
+    "tr": "tekbir alıp namaza başlamak"
+   },
+   "level": 3,
+   "root": "ك ب ر"
+  },
+  "kana": {
+   "lemma": "كَانَ",
+   "root": "ك و ن",
+   "pos": "verb",
+   "form": "I",
+   "gloss": {
+    "en": "to be (defective verb)",
+    "tr": "olmak (nâkıs fiil)"
+   },
+   "level": 2
+  },
+  "kariha": {
+   "lemma": "كَرِهَ",
+   "root": "ك ر هـ",
+   "pos": "verb",
+   "form": "I",
+   "gloss": {
+    "en": "(passive) to be disliked, makrūh (fiqh)",
+    "tr": "(meçhul) mekruh olmak (fıkıh)"
+   },
+   "level": 2
+  },
+  "khams": {
+   "lemma": "خَمْس",
+   "root": "خ م س",
+   "pos": "noun",
+   "gloss": {
+    "en": "five",
+    "tr": "beş"
+   },
+   "level": 1
+  },
+  "khayr": {
+   "lemma": "خَيْر",
+   "root": "خ ي ر",
+   "pos": "noun",
+   "gloss": {
+    "en": "(here) better",
+    "tr": "(burada) daha hayırlı"
+   },
+   "level": 1
+  },
+  "la-nafiya": {
+   "lemma": "لَا",
+   "pos": "part",
+   "gloss": {
+    "en": "no; not",
+    "tr": "hayır; değil"
+   },
+   "level": 1
+  },
+  "li": {
+   "lemma": "لِ",
+   "pos": "prep",
+   "gloss": {
+    "en": "for, to",
+    "tr": "için; -e"
+   },
+   "level": 1
+  },
+  "maghrib-prayer": {
+   "lemma": "مَغْرِب",
+   "root": "غ ر ب",
+   "pos": "noun",
+   "gloss": {
+    "en": "sunset; the sunset prayer",
+    "tr": "akşam; akşam namazı"
+   },
+   "level": 2
+  },
+  "marra-once": {
+   "lemma": "مَرَّة",
+   "pos": "noun",
+   "gloss": {
+    "en": "one time",
+    "tr": "kez, defa"
+   },
+   "level": 2,
+   "root": "م ر ر",
+   "plural": "مَرَّات"
+  },
+  "maruf-known": {
+   "lemma": "مَعْرُوف",
+   "pos": "noun",
+   "root": "ع ر ف",
+   "gloss": {
+    "en": "known",
+    "tr": "bilinen"
+   },
+   "level": 3
+  },
+  "min": {
+   "lemma": "مِنْ",
+   "pos": "prep",
+   "gloss": {
+    "en": "from; than (with ism tafdil)",
+    "tr": "-den; -den daha (ism-i tafdîl ile)"
+   },
+   "level": 1
+  },
+  "mithl": {
+   "lemma": "مِثْل",
+   "root": "م ث ل",
+   "pos": "noun",
+   "plural": "أَمْثَال",
+   "gloss": {
+    "en": "like, similar to",
+    "tr": "misil, gibi"
+   },
+   "level": 2
+  },
+  "muadhdhin": {
+   "lemma": "مُؤَذِّن",
+   "pos": "noun",
+   "gloss": {
+    "en": "the muʾadhdhin: the one who calls to prayer",
+    "tr": "müezzin: ezan okuyan"
+   },
+   "level": 2,
+   "root": "أ ذ ن"
+  },
+  "nawm": {
+   "lemma": "نَوْم",
+   "root": "ن و م",
+   "pos": "noun",
+   "gloss": {
+    "en": "sleep (the masdar of نَامَ)",
+    "tr": "uyku (nâme'nin masdarı)"
+   },
+   "level": 2
+  },
+  "pron-3d": {
+   "lemma": "هُمَا",
+   "pos": "pron",
+   "gloss": {
+    "en": "the two of them (dual pronoun)",
+    "tr": "onlar ikisi (tesniye zamîri)"
+   },
+   "level": 2
+  },
+  "pron-3fs": {
+   "lemma": "هَا",
+   "pos": "pron",
+   "gloss": {
+    "en": "her, it (fem., attached)",
+    "tr": "onu/onun (dişil, muttasıl)"
+   },
+   "level": 1
+  },
+  "pron-3ms": {
+   "lemma": "ـهُ",
+   "pos": "pron",
+   "gloss": {
+    "en": "his / its (attached pronoun)",
+    "tr": "onun (bitişik zamir)"
+   },
+   "level": 1
+  },
+  "qabl": {
+   "lemma": "قَبْلَ",
+   "pos": "adv",
+   "gloss": {
+    "en": "before",
+    "tr": "önce"
+   },
+   "level": 1
+  },
+  "qad": {
+   "lemma": "قَدْ",
+   "pos": "part",
+   "gloss": {
+    "en": "indeed (before a past verb)",
+    "tr": "muhakkak, -di bile"
+   },
+   "level": 3
+  },
+  "qala": {
+   "lemma": "قَالَ",
+   "root": "ق و ل",
+   "pos": "verb",
+   "form": "I",
+   "gloss": {
+    "en": "to say",
+    "tr": "demek"
+   },
+   "level": 1
+  },
+  "qama": {
+   "lemma": "قَامَ",
+   "root": "ق و م",
+   "pos": "verb",
+   "form": "I",
+   "gloss": {
+    "en": "to stand; (of the prayer) to begin",
+    "tr": "ayağa kalkmak; (namaz) başlamak"
+   },
+   "level": 2
+  },
+  "qibla": {
+   "lemma": "قِبْلَة",
+   "root": "ق ب ل",
+   "pos": "noun",
+   "gloss": {
+    "en": "the qibla: the direction of the Kaʿba",
+    "tr": "kıble: Kâbe yönü"
+   },
+   "level": 2
+  },
+  "rattala": {
+   "lemma": "رَتَّلَ",
+   "root": "ر ت ل",
+   "pos": "verb",
+   "form": 2,
+   "gloss": {
+    "en": "to recite slowly, giving each word its due",
+    "tr": "tane tane, ağır ağır okumak"
+   },
+   "level": 4
+  },
+  "salat": {
+   "lemma": "صَلَاة",
+   "pos": "noun",
+   "gloss": {
+    "en": "prayer (pl. صَلَوَات)",
+    "tr": "namaz (ç. صَلَوَات)"
+   },
+   "level": 1,
+   "root": "ص ل و"
+  },
+  "shimal": {
+   "lemma": "شِمَال",
+   "root": "ش م ل",
+   "pos": "noun",
+   "gloss": {
+    "en": "the left",
+    "tr": "sol"
+   },
+   "level": 3
+  },
+  "sifa": {
+   "lemma": "صِفَة",
+   "pos": "noun",
+   "gloss": {
+    "en": "the manner, the form",
+    "tr": "şekil, nasıl olduğu"
+   },
+   "level": 3,
+   "root": "و ص ف",
+   "plural": "صِفَات"
+  },
+  "sunna": {
+   "lemma": "سُنَّة",
+   "pos": "noun",
+   "gloss": {
+    "en": "a sunna: a practice of the Prophet, short of a duty (fiqh)",
+    "tr": "sünnet: Peygamber'in uygulaması, farz değil (fıkıh)"
+   },
+   "level": 2,
+   "root": "س ن ن"
+  },
+  "tahara": {
+   "lemma": "طَهَارَة",
+   "root": "ط ه ر",
+   "pos": "noun",
+   "gloss": {
+    "en": "purification: being clean for the prayer, by water or by earth (fiqh)",
+    "tr": "taharet: namaz için temizlik, suyla ya da toprakla (fıkıh)"
+   },
+   "level": 3
+  },
+  "takallama": {
+   "lemma": "تَكَلَّمَ",
+   "root": "ك ل م",
+   "pos": "verb",
+   "form": "V",
+   "gloss": {
+    "en": "to speak, talk",
+    "tr": "konuşmak"
+   },
+   "level": 2
+  },
+  "talhin": {
+   "lemma": "تَلْحِين",
+   "root": "ل ح ن",
+   "pos": "noun",
+   "gloss": {
+    "en": "singing the words so that they are drawn out of shape",
+    "tr": "sözü nağmeyle bozacak kadar uzatarak okuma"
+   },
+   "level": 5
+  },
+  "tarji": {
+   "lemma": "تَرْجِيع",
+   "root": "ر ج ع",
+   "pos": "noun",
+   "gloss": {
+    "en": "in the call to prayer: saying the two testimonies low, then again aloud (fiqh)",
+    "tr": "terci': ezanda iki şehâdeti önce alçak, sonra yüksek sesle tekrar etmek (fıkıh)"
+   },
+   "level": 5
+  },
+  "udhun": {
+   "lemma": "أُذُن",
+   "root": "أ ذ ن",
+   "pos": "noun",
+   "gloss": {
+    "en": "an ear",
+    "tr": "kulak"
+   },
+   "level": 1
+  },
+  "wa": {
+   "lemma": "وَ",
+   "pos": "conj",
+   "gloss": {
+    "en": "and",
+    "tr": "ve"
+   },
+   "level": 1
+  },
+  "wajh": {
+   "lemma": "وَجْه",
+   "root": "و ج ه",
+   "pos": "noun",
+   "plural": "وُجُوه",
+   "gloss": {
+    "en": "face; way, manner",
+    "tr": "yüz; yol, vecih"
+   },
+   "level": 2
+  },
+  "waqt": {
+   "lemma": "وَقْت",
+   "root": "و ق ت",
+   "pos": "noun",
+   "plural": "أَوْقَات",
+   "gloss": {
+    "en": "the time of a prayer",
+    "tr": "namaz vakti"
+   },
+   "level": 1
+  },
+  "yamin": {
+   "lemma": "يَمِين",
+   "pos": "noun",
+   "gloss": {
+    "en": "the right",
+    "tr": "sağ"
+   },
+   "level": 3,
+   "root": "ي م ن"
+  },
+  "zada": {
+   "lemma": "زَادَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to add",
+    "tr": "eklemek"
+   },
+   "level": 2,
+   "root": "ز ي د",
+   "form": "I"
+  }
+ }
+}
