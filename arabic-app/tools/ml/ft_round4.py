@@ -94,6 +94,7 @@ def cmd_pick(A):
     rep["held_out_books"] = sel
     raw = (d3 / "wall.bin").read_bytes(); W = {raw[i:i + 8] for i in range(0, len(raw), 8)}
     for r in R3.rows_of(d3 / "work/dev.jsonl"): W.update(R3.dig(x) for x in R3.items(r["words"]))
+    W |= more(A)
     for p in A.eval_rows:                               # measuring rows that round 3's wall does not know (the fresh chains)
         for r in R3.rows_of(p): W.update(R3.dig(x) for x in R3.items(r["words"]))
     import ft_iarab372 as I
@@ -172,16 +173,23 @@ def irab_rows(path):
     return out
 
 
+def more(A):
+    """digests that stay on our side (--extra-wall: the exam, the TEST rows of the later sets, the fresh chains): the bundle says how many, never which"""
+    raw = pathlib.Path(A.extra_wall).read_bytes() if A.extra_wall else b""; assert len(raw) % 8 == 0
+    return {raw[i:i + 8] for i in range(0, len(raw), 8)}
+
+
 def cmd_build(A):
     d3 = pathlib.Path(A.round3); out = pathlib.Path(A.out); (out / "work").mkdir(parents=True, exist_ok=True); man3 = json.loads((d3 / "manifest.json").read_text(encoding="utf-8")); assert not man3["tiny"]
     T = list(R3.rows_of(d3 / "work/train.jsonl")); S = list(R3.rows_of(d3 / "work/dev.jsonl")); P = list(R3.rows_of(A.pick)); assert all(r["source"] in R3.ALLOWED for r in T)
     if A.irab: T += irab_rows(A.irab)
     raw = (d3 / "wall.bin").read_bytes(); G = {raw[i:i + 8] for i in range(0, len(raw), 8)}
     for p in A.eval_rows: G.update(R3.dig(x) for r in R3.rows_of(p) for x in R3.items(r["words"]))
-    H = [r for r in P if r["split"] == "dev"]; GS = {R3.dig(x) for r in S + H for x in R3.items(r["words"])}
-    n0 = len(T); T = [r for r in T if not R3.hit(r["words"], G) and not R3.hit(r["words"], GS)]; lost = n0 - len(T); B = []; gb = {r["group"] for r in H}; wall = 0
+    H = [r for r in P if r["split"] == "dev"]; GS = {R3.dig(x) for r in S + H for x in R3.items(r["words"])}; GX = more(A)
+    assert not any(R3.hit(r["words"], GX - GS) for r in P if r["split"] == "train"), "a picked row behind the extra wall"
+    n0 = len(T); T = [r for r in T if not any(R3.hit(r["words"], g) for g in (G, GS, GX))]; lost = n0 - len(T); B = []; gb = {r["group"] for r in H}; wall = 0
     for r in R3.rows_of(d3 / "bare.jsonl.gz"):          # letters only, as in round 3, without the held-out books
-        if r["group"] in gb or R3.hit(r["words"], GS) or R3.hit(r["words"], G): wall += 1; continue
+        if r["group"] in gb or any(R3.hit(r["words"], g) for g in (GS, G, GX)): wall += 1; continue
         B.append(r)
         if len(B) >= (600 if A.tiny else A.transfer): break
     X = [r for r in P if r["split"] == "train"]
@@ -197,7 +205,7 @@ def cmd_build(A):
     for f in list(R3.SCRIPTS) + ["ft_round4.py"]: (out / f).write_bytes((HERE / f).read_bytes())
     cnt = lambda R: {s: [sum(1 for r in R if r["source"] == s), sum(len(r["words"]) for r in R if r["source"] == s)] for s in sorted({r["source"] for r in R})}
     rp = pathlib.Path(A.pick + ".report.json"); man = {"made": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "kind": "round 4 (v377)" + (" TINY: a check of the notebook" if A.tiny else ""), "tiny": bool(A.tiny), "gpl_rows": 0, "test_rows": 0,
-           "train_rows_words": cnt(T + X), "selection_rows_words": cnt(S), "transfer_rows": len(B), "own_rows_dropped_for_the_held_out_books": lost, "transfer_rows_dropped": wall, "wall_digests": len(G), "repeat": REPEAT, "pick": json.loads(rp.read_text(encoding="utf-8")) if rp.exists() else {}}
+           "train_rows_words": cnt(T + X), "selection_rows_words": cnt(S), "transfer_rows": len(B), "own_rows_dropped_for_the_held_out_books": lost, "transfer_rows_dropped": wall, "wall_digests": len(G), "extra_wall_digests": len(GX), "repeat": REPEAT, "pick": json.loads(rp.read_text(encoding="utf-8")) if rp.exists() else {}}
     man["sha256"] = {str(p.relative_to(out)): R3.sha256(p) for p in sorted(out.rglob("*")) if p.is_file() and p.name != "manifest.json" and p.suffix != ".zip" and "__pycache__" not in p.parts}
     (out / "manifest.json").write_text(json.dumps(man, ensure_ascii=False, indent=1), encoding="utf-8"); z = out / "qissa_round4_v377.zip"
     with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as zz:
@@ -259,8 +267,8 @@ def cmd_report(A):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("pick"); s.add_argument("--corpus", nargs="+", required=True); s.add_argument("--quality", nargs="+", required=True); s.add_argument("--classes", nargs="+", required=True); s.add_argument("--hosts", required=True)
-    s.add_argument("--round3", required=True); s.add_argument("--out", required=True); s.add_argument("--rows", type=int, default=240000); s.add_argument("--eval-rows", nargs="*", default=[]); s.add_argument("--held", default="")
-    s = sub.add_parser("build"); s.add_argument("--round3", required=True); s.add_argument("--pick", required=True); s.add_argument("--out", required=True); s.add_argument("--irab", default="", help="the owner's irab2 TRAIN records alone"); s.add_argument("--eval-rows", nargs="*", default=[]); s.add_argument("--old", default=""); s.add_argument("--transfer", type=int, default=250000); s.add_argument("--tiny", action="store_true")
+    s.add_argument("--round3", required=True); s.add_argument("--out", required=True); s.add_argument("--rows", type=int, default=240000); s.add_argument("--eval-rows", nargs="*", default=[]); s.add_argument("--held", default=""); s.add_argument("--extra-wall", default="")
+    s = sub.add_parser("build"); s.add_argument("--round3", required=True); s.add_argument("--pick", required=True); s.add_argument("--out", required=True); s.add_argument("--irab", default="", help="the owner's irab2 TRAIN records alone"); s.add_argument("--eval-rows", nargs="*", default=[]); s.add_argument("--extra-wall", default=""); s.add_argument("--old", default=""); s.add_argument("--transfer", type=int, default=250000); s.add_argument("--tiny", action="store_true")
     s = sub.add_parser("audit"); s.add_argument("--dir", required=True); s.add_argument("--out", default="")
     s = sub.add_parser("report"); s.add_argument("--root", required=True); s.add_argument("--dir", required=True); s.add_argument("--old", default="")
     A = ap.parse_args(); {"pick": cmd_pick, "build": cmd_build, "audit": cmd_audit, "report": cmd_report}[A.cmd](A)
