@@ -7,20 +7,58 @@
  },
  "level": 5,
  "group": "nahw",
+ "review": "pending-scholarly-review",
  "classicalSources": [
   "الكافية (ابن الحاجب) — المقصور والممدود",
   "قطر الندى (ابن هشام) — ما لا ينصرف",
-  "مراح الأرواح — المقصور والممدود"
+  "مراح الأرواح — المقصور والممدود",
+  "الشافية (ابن الحاجب) — ص 2:324"
+ ],
+ "statement": [
+  {
+   "id": "radi_shafiya:4750.1",
+   "ar": "المقصور: ما آخره الف مفردة كَالْعَصَا والرَّحَى والْمَمْدُودُ مَا كَان بَعْدَهَا فيه هَمْزَة كالكِسَاءِ وَالرِّدَاءِ …",
+   "book": "الشافية (ابن الحاجب)",
+   "page": "2:324",
+   "source": "research/sources/sharh-al-shafiya-radi-src.txt:4750",
+   "en": "The maqṣūr ends in a lone alif, like «staff» and «millstone»; the mamdūd is the one in which a hamza comes after it, like «garment» and «cloak» …",
+   "tr": "Maksûr, sonunda tek bir elif bulunandır: «değnek», «değirmen» gibi; memdûd ise eliften sonra hemze bulunandır: «elbise», «ridâ» gibi …"
+  },
+  {
+   "id": "kafiya:39.mamdud.tathniya",
+   "ar": "والممدود إن كانت همزته أصليّة تثبت، وإن كانت للتّأنيث قلبت واوا، وإلاّ فالوجهان.",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "39",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:613",
+   "en": "(In the dual) the hamza of the mamdūd stays if it is of the root, becomes a wāw if it is for the feminine, and otherwise both are allowed.",
+   "tr": "(Tesniyede) memdûdun hemzesi aslî ise kalır, müenneslik için ise vâva döner, değilse iki vecih de câizdir."
+  }
  ],
  "plain": {
-  "en": "A مَمْدُود noun ends in an alif and then a hamza: صَحْرَاء، خَفَاء، رَجَاء، قُرَّاء. They all look the same and they do NOT all decline the same. Only the one whose hamza is the alif of FEMININITY is barred from tanwin. For the rest the hamza belongs to the root, and the noun is perfectly ordinary.",
-  "tr": "İSM-İ MEMDÛD, elif ve ardından hemze ile biter: صَحْرَاء، خَفَاء، رَجَاء، قُرَّاء. Hepsi aynı görünür, hepsi aynı i'râbı ALMAZ. Yalnız hemzesi TE'NÎS elifi olan tenvînden men edilir. Kalanlarda hemze kökten gelir ve isim tamamen normaldir."
+  "en": "Some words end in a long «ā» and then ء: سَمَاء «sky», خَضْرَاء «green».",
+  "tr": "Arapçada bazı kelimeler uzun «â» ve ardından ء ile biter: سَمَاء «gök», خَضْرَاء «yeşil»."
  },
  "explanation": {
-  "en": "Four things can put a hamza at the end of a مَمْدُود noun, and the ending gives away none of them:\n\n1. **The root's own hamza** — قُرَّاء from ق ر أ. The hamza is a radical; the noun is munsarif.\n2. **A radical waw or ya turned into a hamza** — خَفَاء from خ ف ي, رَجَاء from ر ج و, دُعَاء from د ع و, بِنَاء from ب ن ي. The letter changed its shape, not its status: still a radical, still munsarif.\n3. **The alif of FEMININITY (أَلِفُ التَّأْنِيثِ الْمَمْدُودَة)** — صَحْرَاء، حَمْرَاء، بَيْضَاء، عُلَمَاء. Nothing in the root answers to it. This one, and only this one, is مَمْنُوعٌ مِنَ الصَّرْفِ: no tanwin, and a FATHA in jarr where a kasra would be expected — unless the noun wears ال or becomes a mudaf, and then it declines like anything else.\n4. **An added letter for lengthening (لِلْإِلْحَاقِ)** — عِلْبَاء، حِرْبَاء. Munsarif.\n\nSo the ending decides nothing and the ROOT decides everything. Count the radicals: if the hamza is one of them, or stands where one of them stood, the noun keeps its tanwin. صَحْرَاءُ and خَفَاءً end in the same three letters and are written differently in every case, and no reader can tell which is which without knowing the root.\n\nThe app's own ending engine works exactly this way: given the root it answers, and without one it declines to guess and lets the learned tagger take the question.",
-  "tr": "Bir memdûd ismin sonuna hemzeyi dört şey koyabilir ve son harfler bunların hiçbirini ele vermez:\n\n1. **Kökün kendi hemzesi** — ق ر أ kökünden قُرَّاء. Hemze aslî harftir; isim munsariftir.\n2. **Aslî bir vâv yahut yânın hemzeye kalbi** — خ ف ي'den خَفَاء, ر ج و'dan رَجَاء, د ع و'dan دُعَاء, ب ن ي'den بِنَاء. Harf şeklini değiştirmiştir, hükmünü değil: yine aslîdir, yine munsariftir.\n3. **TE'NÎS elifi (أَلِفُ التَّأْنِيثِ الْمَمْدُودَة)** — صَحْرَاء، حَمْرَاء، بَيْضَاء، عُلَمَاء. Kökte ona karşılık gelen hiçbir şey yoktur. Yalnız ve yalnız bu GAYR-İ MUNSARİFtir: tenvîn almaz ve kesra beklenen yerde cerde FETHA alır — «أَلْ» almadıkça yahut muzâf olmadıkça; o zaman her isim gibi i'râb alır.\n4. **İlhâk için zâid harf** — عِلْبَاء، حِرْبَاء. Munsariftir.\n\nDemek ki son harfler hiçbir şeye, KÖK ise her şeye karar verir. Aslî harfleri say: hemze onlardan biriyse yahut birinin yerinde duruyorsa isim tenvînini korur. صَحْرَاءُ ile خَفَاءً aynı üç harfle biter ve her hâlde farklı yazılır; kökü bilmeyen hiçbir okuyucu hangisinin hangisi olduğunu söyleyemez.\n\nUygulamanın alâmet motoru da tam böyle çalışır: kök verilirse cevap verir, verilmezse tahmin etmez ve soruyu öğrenilmiş etiketleyiciye bırakır."
+  "en": "A مَمْدُود noun ends in an alif and then a hamza: صَحْرَاء، خَفَاء، رَجَاء، قُرَّاء. They all look the same and they do NOT all decline the same. Only the one whose hamza is the alif of FEMININITY is barred from tanwin. For the rest the hamza belongs to the root, and the noun is perfectly ordinary.\n\nFour things can put a hamza at the end of a مَمْدُود noun, and the ending gives away none of them:\n\n1. **The root's own hamza** — قُرَّاء from ق ر أ. The hamza is a radical; the noun is munsarif.\n2. **A radical waw or ya turned into a hamza** — خَفَاء from خ ف ي, رَجَاء from ر ج و, دُعَاء from د ع و, بِنَاء from ب ن ي. The letter changed its shape, not its status: still a radical, still munsarif.\n3. **The alif of FEMININITY (أَلِفُ التَّأْنِيثِ الْمَمْدُودَة)** — صَحْرَاء، حَمْرَاء، بَيْضَاء، عُلَمَاء. Nothing in the root answers to it. This one, and only this one, is مَمْنُوعٌ مِنَ الصَّرْفِ: no tanwin, and a FATHA in jarr where a kasra would be expected — unless the noun wears ال or becomes a mudaf, and then it declines like anything else.\n4. **An added letter for lengthening (لِلْإِلْحَاقِ)** — عِلْبَاء، حِرْبَاء. Munsarif.\n\nSo the ending decides nothing and the ROOT decides everything. Count the radicals: if the hamza is one of them, or stands where one of them stood, the noun keeps its tanwin. صَحْرَاءُ and خَفَاءً end in the same three letters and are written differently in every case, and no reader can tell which is which without knowing the root.\n\nThe app's own ending engine works exactly this way: given the root it answers, and without one it declines to guess and lets the learned tagger take the question.",
+  "tr": "İSM-İ MEMDÛD, elif ve ardından hemze ile biter: صَحْرَاء، خَفَاء، رَجَاء، قُرَّاء. Hepsi aynı görünür, hepsi aynı i'râbı ALMAZ. Yalnız hemzesi TE'NÎS elifi olan tenvînden men edilir. Kalanlarda hemze kökten gelir ve isim tamamen normaldir.\n\nBir memdûd ismin sonuna hemzeyi dört şey koyabilir ve son harfler bunların hiçbirini ele vermez:\n\n1. **Kökün kendi hemzesi** — ق ر أ kökünden قُرَّاء. Hemze aslî harftir; isim munsariftir.\n2. **Aslî bir vâv yahut yânın hemzeye kalbi** — خ ف ي'den خَفَاء, ر ج و'dan رَجَاء, د ع و'dan دُعَاء, ب ن ي'den بِنَاء. Harf şeklini değiştirmiştir, hükmünü değil: yine aslîdir, yine munsariftir.\n3. **TE'NÎS elifi (أَلِفُ التَّأْنِيثِ الْمَمْدُودَة)** — صَحْرَاء، حَمْرَاء، بَيْضَاء، عُلَمَاء. Kökte ona karşılık gelen hiçbir şey yoktur. Yalnız ve yalnız bu GAYR-İ MUNSARİFtir: tenvîn almaz ve kesra beklenen yerde cerde FETHA alır — «أَلْ» almadıkça yahut muzâf olmadıkça; o zaman her isim gibi i'râb alır.\n4. **İlhâk için zâid harf** — عِلْبَاء، حِرْبَاء. Munsariftir.\n\nDemek ki son harfler hiçbir şeye, KÖK ise her şeye karar verir. Aslî harfleri say: hemze onlardan biriyse yahut birinin yerinde duruyorsa isim tenvînini korur. صَحْرَاءُ ile خَفَاءً aynı üç harfle biter ve her hâlde farklı yazılır; kökü bilmeyen hiçbir okuyucu hangisinin hangisi olduğunu söyleyemez.\n\nUygulamanın alâmet motoru da tam böyle çalışır: kök verilirse cevap verir, verilmezse tahmin etmez ve soruyu öğrenilmiş etiketleyiciye bırakır."
  },
  "examples": [
+  {
+   "ar": "وَكَانَتِ الْأَرْضُ خَضْرَاءَ جَمِيلَةً",
+   "en": "And the earth was green and beautiful. — the ending اء marks the feminine of «green», so خَضْرَاءَ takes no «-n» sound (tanwin).",
+   "tr": "Yeryüzü yemyeşil ve güzeldi. — sondaki اء «yeşil» kelimesinin müennesini (dişilini) gösterir; bu yüzden خَضْرَاءَ «-n» sesi (tenvin) almaz.",
+   "sourceStory": "nuh-wa-al-safina",
+   "chapter": 4,
+   "sentence": "s6"
+  },
+  {
+   "ar": "حَتَّى كَأَنَّ السَّمَاءَ مِنْخَلَةٌ لَا تُمْسِكُ مَاءً",
+   "en": "Until it was as if the sky were a sieve that holds no water. — السَّمَاء ends in اء too, but not to mark the feminine; without «the» it takes the «-n» sound: سَمَاءٌ.",
+   "tr": "Öyle ki sanki gök su tutmayan bir elekti. — السَّمَاء da اء ile biter, ama bu müenneslik eki değildir; başında الـ yokken «-n» sesini alır: سَمَاءٌ.",
+   "sourceStory": "qisas-al-nabiyyin-2",
+   "chapter": 12,
+   "sentence": "s3"
+  },
   {
    "ar": "وَالْمُشْكِلُ مَا ازْدَادَ خَفَاءً.",
    "en": "The difficult is that which has grown more obscure — خَفَاءً is a tamyiz in nasb and KEEPS its tanwin, because its hamza stands where the ya of خ ف ي stood.",

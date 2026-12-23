@@ -99,9 +99,48 @@
    "irab": "فعل الشرط|جواب الشرط|ان (حرف شرط|شرطية)",
    "without": "بلم|ب«لم|حرف نفي وجزم",
    "on": true
+  },
+  {
+   "id": "when",
+   "note": "huruf-al-shart-fil-kafiya",
+   "to": [
+    "idha-shartiyya"
+   ],
+   "w": "^(و|ف|ا)?اذا$",
+   "irab": "ظرف",
+   "without": "فجا|مفاجا",
+   "on": true
+  },
+  {
+   "id": "ma-says-not",
+   "note": "anwa-ma",
+   "to": [
+    "ma-nafiya"
+   ],
+   "w": "^(ا|و|ف)?ما$",
+   "irab": "(^|[^ئ])نافي|حرف نفي|للنفي",
+   "without": "حجازي|ليس|محكي|زائد",
+   "on": true
+  },
+  {
+   "id": "this-and-these",
+   "note": "asma-al-ishara-wa-sighuha",
+   "to": [
+    "asma-al-ishara"
+   ],
+   "w": "^(و|ف|ا|ب|ل|ك|لل|ول|وب|فل|فب)?(هذا|هذه|هؤلاء|هذان|هذين|هاتان|هاتين)$",
+   "on": true
   }
  ],
  "check": {
+  "date": "2026-12-23",
+  "pronoun rules": "60 words drawn from the 5,541 of al-bariz-al-muttasil (seed 379), read by hand: 60 right",
+  "the rules of la-nafiya and lam-jazim": "all 169 words read: 169 right",
+  "when": "all 25 read: 25 right",
+  "this-and-these": "all 227 are هذا/هذه/هؤلاء/هذان/هاتين: right",
+  "ma-says-not": "all 123 read: 119 right, 4 wrong («استئنافية» holds «نافية») → pattern corrected, 119 left, all right"
+ },
+ "check_of_22c69098": {
   "pronoun rules": "60 words drawn from all 5,541 that point at al-bariz-al-muttasil (seed 379), read by hand: 60 right (100 %)",
   "the other rules": "all 169 words they take, read by hand: 169 right",
   "date": "2026-12-23"

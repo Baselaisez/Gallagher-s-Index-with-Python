@@ -7,20 +7,58 @@
  },
  "level": 3,
  "group": "nahw",
+ "review": "pending-scholarly-review",
  "classicalSources": [
   "العوامل (البيركوي)",
   "الكافية (ابن الحاجب)",
-  "مراح الأرواح"
+  "مراح الأرواح",
+  "الآجُرُّومِيَّة (ابن آجُرُّوم) — ص 7"
+ ],
+ "statement": [
+  {
+   "id": "kafiya:40.jam-muannath",
+   "ar": "المؤنّث: ما لحق آخره ألف وتاء.",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "40",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:627",
+   "en": "The (sound) feminine plural: the word at whose end come an alif and a tāʾ.",
+   "tr": "(Sâlim) müennes çoğul: sonuna elif ve tâ gelen kelimedir."
+  },
+  {
+   "id": "ajurrumiyya:22.1",
+   "ar": "وأما الكسرة: فتكون علامة للنصب في جمع المؤنث السالم.",
+   "book": "الآجُرُّومِيَّة (ابن آجُرُّوم)",
+   "page": "7",
+   "source": "research/sources/al-ajurrumiyya-src.txt:22",
+   "en": "As for the kasra, it is the sign of naṣb in the sound feminine plural.",
+   "tr": "Kesreye gelince, cem-i müennes-i sâlimde nasbın alâmeti olur."
+  }
  ],
  "plain": {
-  "en": "The regular feminine plural in ـَات — and it takes kasra where you would expect fatha.",
-  "tr": "ـَات ile yapılan düzenli müennes çoğul; fetha beklediğiniz yerde kesre alır."
+  "en": "Many nouns, most of them feminine, make their plural with ـَات: حَيَّة «snake», حَيَّات «snakes».",
+  "tr": "Arapçada çoğu müennes (dişil) olan birçok ismin çoğulu ـَات ile yapılır: حَيَّة «yılan», حَيَّات «yılanlar»."
  },
  "explanation": {
-  "en": "Add ـَات to the singular and you have the sound feminine plural: إِدْرَاك → إِدْرَاكَات, مَوْجُود → مَوْجُودَات. Its i'rab has one peculiarity that must be memorised: it takes damma in raf' as expected, but KASRA in nasb — not fatha. So «رَأَيْتُ الْمُؤْمِنَاتِ» and «مَرَرْتُ بِالْمُؤْمِنَاتِ» look identical at the ending, and only the governor tells you which case it is. That makes this plural the mirror image of the sound masculine plural, which uses ـُونَ for raf' and ـِينَ for both nasb and jarr. Note also that the plural does not require a feminine singular — حَمَّامَات and إِدْرَاكَات are built on masculine words; what makes it «feminine» is the ending, not the sense.",
-  "tr": "Tekile ـَات eklenerek yapılır: إِدْرَاك → إِدْرَاكَات، مَوْجُود → مَوْجُودَات. İ'rabında ezberlenmesi gereken bir özellik vardır: ref hâlinde beklendiği gibi damme alır, fakat NASB hâlinde fetha değil KESRE alır. Bu yüzden «رَأَيْتُ الْمُؤْمِنَاتِ» ile «مَرَرْتُ بِالْمُؤْمِنَاتِ» sonlarında aynı görünür; hangi i'rabda olduğunu ancak âmil belirler. Böylece bu cemi, ref için ـُونَ, nasb ve cer için ـِينَ kullanan cem-i müzekker-i sâlimin aynadaki görüntüsüdür. Ayrıca tekilinin müennes olması şart değildir: حَمَّامَات ve إِدْرَاكَات müzekker kelimelerden yapılmıştır; «müennes» sayılmasının sebebi manası değil, ekidir."
+  "en": "Many words for women and for things make their plural with ـَات: حَيَّة «snake», حَيَّات «snakes».\n\nThe regular feminine plural in ـَات — and it takes kasra where you would expect fatha.\n\nAdd ـَات to the singular and you have the sound feminine plural: إِدْرَاك → إِدْرَاكَات, مَوْجُود → مَوْجُودَات. Its i'rab has one peculiarity that must be memorised: it takes damma in raf' as expected, but KASRA in nasb — not fatha. So «رَأَيْتُ الْمُؤْمِنَاتِ» and «مَرَرْتُ بِالْمُؤْمِنَاتِ» look identical at the ending, and only the governor tells you which case it is. That makes this plural the mirror image of the sound masculine plural, which uses ـُونَ for raf' and ـِينَ for both nasb and jarr. Note also that the plural does not require a feminine singular — حَمَّامَات and إِدْرَاكَات are built on masculine words; what makes it «feminine» is the ending, not the sense.",
+  "tr": "Arapçada kadınlar ve şeyler için birçok kelimenin çoğulu ـَات ile yapılır: حَيَّة «yılan», حَيَّات «yılanlar».\n\nـَات ile yapılan düzenli müennes çoğul; fetha beklediğiniz yerde kesre alır.\n\nTekile ـَات eklenerek yapılır: إِدْرَاك → إِدْرَاكَات، مَوْجُود → مَوْجُودَات. İ'rabında ezberlenmesi gereken bir özellik vardır: ref hâlinde beklendiği gibi damme alır, fakat NASB hâlinde fetha değil KESRE alır. Bu yüzden «رَأَيْتُ الْمُؤْمِنَاتِ» ile «مَرَرْتُ بِالْمُؤْمِنَاتِ» sonlarında aynı görünür; hangi i'rabda olduğunu ancak âmil belirler. Böylece bu cemi, ref için ـُونَ, nasb ve cer için ـِينَ kullanan cem-i müzekker-i sâlimin aynadaki görüntüsüdür. Ayrıca tekilinin müennes olması şart değildir: حَمَّامَات ve إِدْرَاكَات müzekker kelimelerden yapılmıştır; «müennes» sayılmasının sebebi manası değil, ekidir."
  },
  "examples": [
+  {
+   "ar": "وَأَلْقَى مُوسَى عَصَاهُ فَأَكَلَتِ الْحَيَّاتِ",
+   "en": "And Musa threw his staff, and it ate the snakes. — the snakes are what is eaten; another word would end in «-a» here, but ـَات takes «-i»: الْحَيَّاتِ.",
+   "tr": "Ve Mûsâ asâsını attı; asâ yılanları yedi. — yılanlar yenen şeydir; başka bir kelime burada «-a» ile biterdi, ama ـَات «-i» alır: الْحَيَّاتِ.",
+   "sourceStory": "musa-wa-firawn",
+   "chapter": 5,
+   "sentence": "s9"
+  },
+  {
+   "ar": "وَخَرَجَ مَعَهُ الْمُؤْمِنُونَ وَالْحَيَوَانَاتُ",
+   "en": "And the believers and the animals came out with him. — حَيَوَان «animal», حَيَوَانَات «animals».",
+   "tr": "Mü'minler ve hayvanlar onunla birlikte çıktılar. — حَيَوَان «hayvan», حَيَوَانَات «hayvanlar».",
+   "sourceStory": "nuh-wa-al-safina",
+   "chapter": 4,
+   "sentence": "s5"
+  },
   {
    "ar": "بِهَا تَسْتَعِدُّ لِلْعُلُومِ وَالْإِدْرَاكَاتِ.",
    "en": "…is made ready for the sciences and the perceptions — kasra here is the mark of jarr.",

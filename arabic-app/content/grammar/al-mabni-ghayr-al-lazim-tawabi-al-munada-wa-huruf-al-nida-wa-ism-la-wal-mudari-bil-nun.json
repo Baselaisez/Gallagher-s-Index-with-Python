@@ -7,10 +7,31 @@
  },
  "level": 5,
  "group": "awamil",
+ "review": "pending-scholarly-review",
  "classicalSources": [
   "إظهار الأسرار للبركوي — المبني غير اللازم: توابع المنادى، حروف النداء، اسم لا، المضارع مع النون",
   "الكافية لابن الحاجب — المنادى، لا لنفي الجنس، نونا التأكيد",
   "شرح قطر الندى لابن هشام — المنادى وتوابعه، لا النافية للجنس"
+ ],
+ "statement": [
+  {
+   "id": "kafiya:54.nida.huruf",
+   "ar": "(يا) أعمّها، و (أيا) و (هيا) للبعيد، و (أي) و (الهمزة) للقريب.",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "54",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:884",
+   "en": "«Yā» is the most general of them; «ayā» and «hayā» are for one far away, «ay» and the hamza for one near.",
+   "tr": "«Yâ» içlerinde en umumî olandır; «eyâ» ve «heyâ» uzak, «ey» ve hemze yakın içindir."
+  },
+  {
+   "id": "kafiya:27.la-jins.mufrad",
+   "ar": "فإن كان مفردا فهو مبنيّ على ما ينصب به …",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "27",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:365",
+   "en": "(The noun after the «lā» that denies a whole kind:) if it is a single word, it is fixed on the sign of its naṣb …",
+   "tr": "(Cinsi nefyeden «lâ»dan sonraki isim:) tek kelime ise nasb alâmeti üzere mebnîdir …"
+  }
  ],
  "amil": "the badal and the joined word of the munādā free of the lām share its ruling (يَا رَجُلُ زَيْدُ، يَا زَيْدُ وَعَمْرُو); the particles of calling are يَا، أَيَا، هَيَا، آ، آيْ، أَيْ and the hamza, with وَا particular to the lament; the ism of the genus-denying lā is built when single, indefinite, joined to lā and lā not repeated (لَا رَجُلَ); the muḍāriʿ joined to the feminine-plural nūn or the nūn of emphasis is built (يَضْرِبْنَ، تَضْرِبْنَ؛ هَلْ يَضْرِبَنَّ، هَلْ تَضْرِبَنَّ) — all these must be built.",
  "question": {
@@ -34,14 +55,30 @@
   ]
  },
  "plain": {
-  "en": "A word replacing or added to a called name freezes like it: yā rajulu Zaydu, yā Zaydu wa-ʿAmru. The call-words are yā, ayā, hayā, ā, āy, ay and a-; wā is for laments. After «no» denying a whole kind, a single indefinite noun ends in -a (lā rajula). A verb with the women's -na or the emphatic -nna freezes too.",
-  "tr": "Seslenilen adın yerini tutan ya da ona eklenen sözcük onun gibi donar: yâ racülü Zeydü, yâ Zeydü ve Amru. Seslenme sözleri yâ, eyâ, heyâ, â, ây, ey ve e-; vâ ağıt içindir. Bir cinsi olumsuzlayan «hiç»ten sonra tek belirsiz isim -a ile biter (lâ racüle). Kadınların -ne'si ya da vurgulu -nne'siyle fiil de donar."
+  "en": "In some places a word keeps a fixed ending, as the name called: يَا جُرَيْجُ «Jurayj!».",
+  "tr": "Arapçada bazı yerlerde kelimenin sonu sabit kalır, seslenilen isim gibi: يَا جُرَيْجُ «ey Cüreyc!»."
  },
  "explanation": {
-  "en": "The badal and the joined word of the munādā free of the lām take the ruling of the munādā — يَا رَجُلُ زَيْدُ، يَا زَيْدُ وَعَمْرُو. The particles of calling are يَا، أَيَا، هَيَا، آ، آيْ، أَيْ and the hamza; وَا is particular to the lament. The ism of the lā that denies the genus is built when it is single, indefinite, joined to lā, and lā is not repeated — لَا رَجُلَ. The muḍāriʿ to which the feminine-plural nūn or the nūn of emphasis is joined is built — يَضْرِبْنَ، تَضْرِبْنَ؛ هَلْ يَضْرِبَنَّ، هَلْ تَضْرِبَنَّ. These words must be built; the optional building follows.",
-  "tr": "Lâmdan hâlî bedel ve münâdânın ma'tûfu münâdânın hükmünü alır — yâ racülü Zeydü, yâ Zeydü ve Amru. Nidâ harfleri yâ, eyâ, heyâ, â, ây, ey ve hemzedir; vâ nüdbeye mahsustur. Cins olumsuzlayan lâ'nın ismi müfred, nekre, lâ'ya bitişik ve lâ tekrarlanmamış olunca mebnîdir — lâ racüle. Cem'-i müennes nûnu ya da te'kîd nûnu bitişmiş muzâri mebnîdir — yadribne, tadribne; hel yadribenne, hel tadribenne. Bu lafızların binâsı vâciptir; câiz binâ gelir."
+  "en": "A word replacing or added to a called name freezes like it: yā rajulu Zaydu, yā Zaydu wa-ʿAmru. The call-words are yā, ayā, hayā, ā, āy, ay and a-; wā is for laments. After «no» denying a whole kind, a single indefinite noun ends in -a (lā rajula). A verb with the women's -na or the emphatic -nna freezes too.\n\nThe badal and the joined word of the munādā free of the lām take the ruling of the munādā — يَا رَجُلُ زَيْدُ، يَا زَيْدُ وَعَمْرُو. The particles of calling are يَا، أَيَا، هَيَا، آ، آيْ، أَيْ and the hamza; وَا is particular to the lament. The ism of the lā that denies the genus is built when it is single, indefinite, joined to lā, and lā is not repeated — لَا رَجُلَ. The muḍāriʿ to which the feminine-plural nūn or the nūn of emphasis is joined is built — يَضْرِبْنَ، تَضْرِبْنَ؛ هَلْ يَضْرِبَنَّ، هَلْ تَضْرِبَنَّ. These words must be built; the optional building follows.",
+  "tr": "Seslenilen adın yerini tutan ya da ona eklenen sözcük onun gibi donar: yâ racülü Zeydü, yâ Zeydü ve Amru. Seslenme sözleri yâ, eyâ, heyâ, â, ây, ey ve e-; vâ ağıt içindir. Bir cinsi olumsuzlayan «hiç»ten sonra tek belirsiz isim -a ile biter (lâ racüle). Kadınların -ne'si ya da vurgulu -nne'siyle fiil de donar.\n\nLâmdan hâlî bedel ve münâdânın ma'tûfu münâdânın hükmünü alır — yâ racülü Zeydü, yâ Zeydü ve Amru. Nidâ harfleri yâ, eyâ, heyâ, â, ây, ey ve hemzedir; vâ nüdbeye mahsustur. Cins olumsuzlayan lâ'nın ismi müfred, nekre, lâ'ya bitişik ve lâ tekrarlanmamış olunca mebnîdir — lâ racüle. Cem'-i müennes nûnu ya da te'kîd nûnu bitişmiş muzâri mebnîdir — yadribne, tadribne; hel yadribenne, hel tadribenne. Bu lafızların binâsı vâciptir; câiz binâ gelir."
  },
  "examples": [
+  {
+   "ar": "فَجَاءَتْهُ أُمُّهُ يَوْمًا وَهُوَ يُصَلِّي فَنَادَتْهُ يَا جُرَيْجُ",
+   "en": "One day his mother came to him while he was praying, and called him: «Jurayj!» — after يَا the name ends in «-u», without the «-n» sound: جُرَيْجُ.",
+   "tr": "Bir gün annesi, o namaz kılarken yanına geldi ve ona seslendi: «Cüreyc!» — يَا'dan sonra isim, «-n» sesi almadan «-u» ile biter: جُرَيْجُ.",
+   "sourceStory": "jurayj-al-abid",
+   "chapter": 1,
+   "sentence": "s2"
+  },
+  {
+   "ar": "فَمَسَحَ رَأْسَهُ وَقَالَ يَا غُلَامُ مَنْ أَبُوكَ",
+   "en": "He stroked his head and said: «Boy, who is your father?» — not a name, but one boy is meant, so غُلَامُ ends the same way.",
+   "tr": "Başını okşadı ve dedi: «Ey çocuk, baban kim?» — özel isim değildir, ama belli bir çocuk kastedilir; bu yüzden غُلَامُ de aynı şekilde biter.",
+   "sourceStory": "jurayj-al-abid",
+   "chapter": 3,
+   "sentence": "s2"
+  },
   {
    "ar": "يَا رَجُلُ زَيْدُ، وَيَا زَيْدُ وَعَمْرُو",
    "en": "the munādā's badal and joined word",

@@ -7,10 +7,31 @@
  },
  "level": 5,
  "group": "awamil",
+ "review": "pending-scholarly-review",
  "classicalSources": [
   "إظهار الأسرار للبركوي — المعرفة: أسماء الإشارة",
   "الكافية لابن الحاجب — أسماء الإشارة",
   "شرح قطر الندى لابن هشام — اسم الإشارة"
+ ],
+ "statement": [
+  {
+   "id": "kafiya:34.ishara.qarib",
+   "ar": "(ذا) للقريب، و (ذلك) للبعيد، و (ذاك) للمتوسط …",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "34",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:518",
+   "en": "«Dhā» is for what is near, «dhālika» for what is far, and «dhāka» for what is between …",
+   "tr": "«Zâ» yakın için, «zâlike» uzak için, «zâke» ortada olan içindir …"
+  },
+  {
+   "id": "kafiya:34.ishara.ha-kaf",
+   "ar": "ويلحقها حرف التّنبيه، ويتّصل بها حرف الخطاب.",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "34",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:516",
+   "en": "The letter that alerts («hā») is put to them, and the letter of address («-ka») is joined to them.",
+   "tr": "Onlara tenbih harfi («hâ») katılır ve hitap harfi («-ke») bitişir."
+  }
  ],
  "amil": "the third maʿrifa, the demonstrative: ذَا (m.), ذَانِ / ذَيْنِ (m. dual, rafʿ / naṣb-jarr), تَا، ذِي، تِي، تِهْ، ذِهْ، تِهِي، ذِهِي (f.), تَانِ / تَيْنِ (f. dual), أُولَاءِ / أُولَى (plural of both); the alerting هَا before (هٰذَا), the kāf of address after, shaped by the addressee (ذَاكَ، ذَاكُمَا، ذَاكُمْ، ذَاكُنَّ), both together (هٰذَاكَ); the far forms تِلْكَ، أُولَالِكَ، ذٰلِكَ with the lām of distance, ذَانِّكَ، تَانِّكَ with the doubled nūn; ثَمَّةَ، هُنَا، هٰهُنَا، هُنَّا، هُنَاكَ point to place only — all built words, their place of iʿrāb by their position",
  "question": {
@@ -34,14 +55,38 @@
   ]
  },
  "plain": {
-  "en": "Pointing words: «dhā» (this, m.), «tā/tī» (this, f.), duals «dhāni/dhayni» and «tāni/tayni», plural «ulāʾi». «Hā» in front alerts the listener («hādhā»); a «k» at the end addresses him and changes with him («dhāka, dhākum»). «Tilka, dhālika, ulālika» point to the far; «hunā, thammata, hunāka» point only to a place.",
-  "tr": "İşaret sözcükleri: «zâ» (bu, eril), «tâ/tî» (bu, dişil), tesniyeler «zâni/zeyni» ve «tâni/teyni», çoğul «ulâi». Öndeki «hâ» dinleyeni uyarır («hâzâ»); sondaki «k» muhataba seslenir ve ona göre değişir («zâke, zâküm»). «Tilke, zâlike, ulâlike» uzağı gösterir; «hünâ, semmete, hünâke» yalnız yeri gösterir."
+  "en": "«This» and «that» change for he, she, near and far: هَذَا، هَذِهِ، ذَلِكَ.",
+  "tr": "Arapçada «bu» ve «o», erkeğe, dişiye, yakına ve uzağa göre değişir: هَذَا، هَذِهِ، ذَلِكَ."
  },
  "explanation": {
-  "en": "The third kind of maʿrifa is the demonstratives: ذَا for the masculine, and for its dual ذَانِ and ذَيْنِ; for the feminine تَا، ذِي، تِي، تِهْ، ذِهْ، تِهِي، ذِهِي, and for its dual تَانِ and تَيْنِ; for the plural of both أُولَاءِ, long and short. The particle of alerting is prefixed (هٰذَا) and the kāf of address suffixed, so one says ذَاكَ ذَاكُمَا ذَاكُمْ ذَاكُنَّ and so the rest; both may be combined (هٰذَاكَ). One says تِلْكَ، أُولَالِكَ، ذٰلِكَ، ذَانِّكَ، تَانِّكَ — the last two with the doubled nūn — for the far. ثَمَّةَ، هُنَا، هٰهُنَا، هُنَّا and هُنَاكَ are for place only.",
-  "tr": "Ma'rifenin üçüncü nev'i işaret isimleridir: müzekker için zâ, tesniyesi için zâni ve zeyni; müennes için tâ, zî, tî, tih, zih, tihî, zihî, tesniyesi için tâni ve teyni; ikisinin cemi için medli ve kasırlı ulâi. Başlarına tenbih harfi gelir (hâzâ), sonlarına hitap kâfı bitişir; zâke zâkümâ zâküm zâkünne ve diğerleri böyle denir; ikisi birleştirilebilir (hâzâke). Uzak için tilke, ulâlike, zâlike, zânnike, tânnike — son ikisi nûn şeddeli — denir. Semmete, hünâ, hâhünâ, hünnâ ve hünâke yalnız mekân içindir."
+  "en": "Pointing words: «dhā» (this, m.), «tā/tī» (this, f.), duals «dhāni/dhayni» and «tāni/tayni», plural «ulāʾi». «Hā» in front alerts the listener («hādhā»); a «k» at the end addresses him and changes with him («dhāka, dhākum»). «Tilka, dhālika, ulālika» point to the far; «hunā, thammata, hunāka» point only to a place.\n\nThe third kind of maʿrifa is the demonstratives: ذَا for the masculine, and for its dual ذَانِ and ذَيْنِ; for the feminine تَا، ذِي، تِي، تِهْ، ذِهْ، تِهِي، ذِهِي, and for its dual تَانِ and تَيْنِ; for the plural of both أُولَاءِ, long and short. The particle of alerting is prefixed (هٰذَا) and the kāf of address suffixed, so one says ذَاكَ ذَاكُمَا ذَاكُمْ ذَاكُنَّ and so the rest; both may be combined (هٰذَاكَ). One says تِلْكَ، أُولَالِكَ، ذٰلِكَ، ذَانِّكَ، تَانِّكَ — the last two with the doubled nūn — for the far. ثَمَّةَ، هُنَا، هٰهُنَا، هُنَّا and هُنَاكَ are for place only.",
+  "tr": "İşaret sözcükleri: «zâ» (bu, eril), «tâ/tî» (bu, dişil), tesniyeler «zâni/zeyni» ve «tâni/teyni», çoğul «ulâi». Öndeki «hâ» dinleyeni uyarır («hâzâ»); sondaki «k» muhataba seslenir ve ona göre değişir («zâke, zâküm»). «Tilke, zâlike, ulâlike» uzağı gösterir; «hünâ, semmete, hünâke» yalnız yeri gösterir.\n\nMa'rifenin üçüncü nev'i işaret isimleridir: müzekker için zâ, tesniyesi için zâni ve zeyni; müennes için tâ, zî, tî, tih, zih, tihî, zihî, tesniyesi için tâni ve teyni; ikisinin cemi için medli ve kasırlı ulâi. Başlarına tenbih harfi gelir (hâzâ), sonlarına hitap kâfı bitişir; zâke zâkümâ zâküm zâkünne ve diğerleri böyle denir; ikisi birleştirilebilir (hâzâke). Uzak için tilke, ulâlike, zâlike, zânnike, tânnike — son ikisi nûn şeddeli — denir. Semmete, hünâ, hâhünâ, hünnâ ve hünâke yalnız mekân içindir."
  },
  "examples": [
+  {
+   "ar": "قَالَتِ الْبَطَّةُ هَذِهِ سَمَكَةٌ",
+   "en": "The duck said: This is a fish! — سَمَكَة «fish» is feminine: هَذِهِ.",
+   "tr": "Ördek dedi ki: Bu bir balık! — سَمَكَة «balık» müennestir (dişildir): هَذِهِ.",
+   "sourceStory": "kalila-06-al-batta-wa-al-najm",
+   "chapter": 1,
+   "sentence": "s4"
+  },
+  {
+   "ar": "قَالَتِ الْبَطَّةُ هَذَا نَجْمٌ وَتَرَكَتِ السَّمَكَةَ",
+   "en": "The duck said: This is a star! And she left the fish. — نَجْم «star» is masculine: هَذَا.",
+   "tr": "Ördek dedi ki: Bu bir yıldız! Ve balığı bıraktı. — نَجْم «yıldız» müzekkerdir (erildir): هَذَا.",
+   "sourceStory": "kalila-06-al-batta-wa-al-najm",
+   "chapter": 1,
+   "sentence": "s8"
+  },
+  {
+   "ar": "وَإِنْ عَمِلْتَ عَشْرَ سِنِينَ فَذَلِكَ خَيْرٌ",
+   "en": "«And if you work ten years, that is better.» — ذَلِكَ «that»: ذَا, with لِ and كَ after it, for what is far or was spoken of before.",
+   "tr": "«On yıl çalışırsan, bu daha iyidir.» — ذَلِكَ «o»: ذَا ve ardından لِ ile كَ; uzak olan veya daha önce anılan içindir.",
+   "sourceStory": "musa-fi-madyan",
+   "chapter": 4,
+   "sentence": "s3"
+  },
   {
    "ar": "ذَا لِلْمُذَكَّرِ، وَلِمُثَنَّاهُ ذَانِ وَذَيْنِ",
    "en": "the masculine and its dual",

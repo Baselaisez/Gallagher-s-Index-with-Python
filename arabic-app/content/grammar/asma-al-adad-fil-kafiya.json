@@ -7,9 +7,30 @@
  },
  "level": 3,
  "group": "nahw",
+ "review": "pending-scholarly-review",
  "classicalSources": [
   "الكافية لابن الحاجب — أسماء العدد: ما وضع لكمية آحاد الأشياء؛ أصولها اثنتا عشرة كلمة؛ الثلاثة إلى العشرة بالتاء للمذكر؛ أحد عشر إلى تسعة عشر؛ العقود؛ المائة والألف؛ مميز العدد؛ ثان إلى عاشر",
   "ضياء صونغور اوغلى — دفتر الكافية: التعريف بلفظه، جداول الصيغ من الواحد إلى الألف، واحد واثنان لا يميزان"
+ ],
+ "statement": [
+  {
+   "id": "kafiya:K10:s1",
+   "ar": "أسماء العدد: ما وضع لكمّيّة آحاد الأشياء. أصولها اثنتا عشرة كلمة.",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "38",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:587",
+   "en": "The nouns of number: what is set down for how many single things there are. Their roots are twelve words.",
+   "tr": "Sayı isimleri: şeylerin tek tek miktarı için konmuş kelimelerdir. Asılları on iki kelimedir."
+  },
+  {
+   "id": "kafiya:38.adad.mumayyaz",
+   "ar": "ومميّز الثّلاثة إلى العشرة مخفوض مجموع لفظا أو معنى …",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "38",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:592",
+   "en": "What is counted by three to ten is in jarr and plural, in form or in sense …",
+   "tr": "Üçten ona kadar sayıların saydığı kelime mecrûrdur ve lafzen yahut manen çoğuldur …"
+  }
  ],
  "question": {
   "en": [
@@ -32,14 +53,38 @@
   ]
  },
  "plain": {
-  "en": "Twelve words make every number: one to ten, a hundred, a thousand. Three to ten take the tāʾ for masculine things and drop it for feminine; eleven to nineteen fuse on -a (except twelve); the decades serve both genders. The counted noun is plural after 3–10, singular accusative after 11–99, singular genitive after 100.",
-  "tr": "On iki kelime her sayıyı yapar: birden ona, yüz, bin. Üçten ona kadar müzekkeri sayarken tâ alır, müennesde düşürür; on birden on dokuza tek kelimeye -a üzere kaynaşır (on iki hariç); onluklar iki cinse birdir. Ma'dûd 3–10'dan sonra cemi, 11–99'dan sonra müfred mansûb, 100 ve 1000'den sonra müfred mecrûrdur."
+  "en": "Many Arabic numbers change with the thing counted: سَبْعَةُ أَيَّامٍ «seven days», عَشْرُ سِنِينَ «ten years».",
+  "tr": "Arapçada birçok sayı, sayılan şeye göre değişir: سَبْعَةُ أَيَّامٍ «yedi gün», عَشْرُ سِنِينَ «on yıl»."
  },
  "explanation": {
-  "en": "Ibn al-Hajib puts the whole arithmetic of Arabic into one short chapter by naming its twelve roots and the three operations that build everything else: compounding (the teens, two words fused and built on the fatḥ, with twelve the lone exception because its first half is a real dual that loses its nūn like a muḍāf), joining (the units set before the decades with the wāw, and anything beyond a hundred or a thousand set after it), and derivation (the ordinals on فَاعِل, «the one who makes the count»). The famous reversed tāʾ of three to ten is stated as the rule it is — tāʾ with the masculine, none with the feminine — and the notebook's tables walk it from ثَلَاثَةٌ to تِسْعَةٌ in both genders, then through every decade with its units, which is why the AdadEngine can be checked against them row by row. The counted noun's case is the chapter's second half, and it is a case rule rather than a meaning rule: the small numbers annex a plural (ثَلَاثَةُ رِجَالٍ), the teens and decades take a singular tamyīz in naṣb (عِشْرُونَ رَجُلًا), and the large round numbers annex a singular (مِائَةُ رَجُلٍ) — three shapes for one idea, and the games' wrong answers are exactly the three shapes put in the wrong places. The notebook's remark that وَاحِدٌ and اثْنَانِ take no tamyīz belongs to the same logic: the counted noun says «one man» or «two men» by its own form, so a number word beside it would only repeat.",
-  "tr": "İbnü'l-Hâcib Arapçanın bütün sayı düzenini on iki aslı ve geri kalan her şeyi kuran üç işlemi adlandırarak kısa bir bâba sığdırır: terkip (on'lu sayılar, iki kelime kaynaşıp feth üzere mebnî; on iki tek istisnâ, çünkü birinci yarısı nûnunu muzâf gibi kaybeden gerçek bir tesniyedir), atıf (birler vâv ile onlukların önüne, yüzü ya da bini aşan onun arkasına) ve iştikak (فَاعِل üzere sıra sayıları, «sayıyı yapan»). Üçten ona meşhur ters tâ olduğu gibi kural olarak söylenir — müzekkerle tâ, müennesle tâsız — ve defterin tabloları onu iki cinste ثَلَاثَةٌ'den تِسْعَةٌ'ye, sonra birleriyle her onluk boyunca yürütür; AdadEngine'in satır satır bunlara karşı denetlenebilmesi bu yüzdendir. Ma'dûdun hâli bâbın ikinci yarısıdır ve mana kuralı değil hâl kuralıdır: küçük sayılar bir cemi muzâf alır (ثَلَاثَةُ رِجَالٍ), on'lu sayılar ve onluklar müfred mansûb temyîz alır (عِشْرُونَ رَجُلًا), büyük yuvarlak sayılar bir müfred muzâf alır (مِائَةُ رَجُلٍ) — tek fikir için üç şekil; oyunların yanlış cevapları tam da yanlış yere konmuş bu üç şekildir. Defterin وَاحِدٌ ve اثْنَانِ'nin temyîz almadığı notu aynı mantıktandır: ma'dûd kendi şekliyle «bir adam» ya da «iki adam» der; yanındaki sayı kelimesi yalnız tekrar olur."
+  "en": "Twelve words make every number: one to ten, a hundred, a thousand. Three to ten take the tāʾ for masculine things and drop it for feminine; eleven to nineteen fuse on -a (except twelve); the decades serve both genders. The counted noun is plural after 3–10, singular accusative after 11–99, singular genitive after 100.\n\nIbn al-Hajib puts the whole arithmetic of Arabic into one short chapter by naming its twelve roots and the three operations that build everything else: compounding (the teens, two words fused and built on the fatḥ, with twelve the lone exception because its first half is a real dual that loses its nūn like a muḍāf), joining (the units set before the decades with the wāw, and anything beyond a hundred or a thousand set after it), and derivation (the ordinals on فَاعِل, «the one who makes the count»). The famous reversed tāʾ of three to ten is stated as the rule it is — tāʾ with the masculine, none with the feminine — and the notebook's tables walk it from ثَلَاثَةٌ to تِسْعَةٌ in both genders, then through every decade with its units, which is why the AdadEngine can be checked against them row by row. The counted noun's case is the chapter's second half, and it is a case rule rather than a meaning rule: the small numbers annex a plural (ثَلَاثَةُ رِجَالٍ), the teens and decades take a singular tamyīz in naṣb (عِشْرُونَ رَجُلًا), and the large round numbers annex a singular (مِائَةُ رَجُلٍ) — three shapes for one idea, and the games' wrong answers are exactly the three shapes put in the wrong places. The notebook's remark that وَاحِدٌ and اثْنَانِ take no tamyīz belongs to the same logic: the counted noun says «one man» or «two men» by its own form, so a number word beside it would only repeat.",
+  "tr": "On iki kelime her sayıyı yapar: birden ona, yüz, bin. Üçten ona kadar müzekkeri sayarken tâ alır, müennesde düşürür; on birden on dokuza tek kelimeye -a üzere kaynaşır (on iki hariç); onluklar iki cinse birdir. Ma'dûd 3–10'dan sonra cemi, 11–99'dan sonra müfred mansûb, 100 ve 1000'den sonra müfred mecrûrdur.\n\nİbnü'l-Hâcib Arapçanın bütün sayı düzenini on iki aslı ve geri kalan her şeyi kuran üç işlemi adlandırarak kısa bir bâba sığdırır: terkip (on'lu sayılar, iki kelime kaynaşıp feth üzere mebnî; on iki tek istisnâ, çünkü birinci yarısı nûnunu muzâf gibi kaybeden gerçek bir tesniyedir), atıf (birler vâv ile onlukların önüne, yüzü ya da bini aşan onun arkasına) ve iştikak (فَاعِل üzere sıra sayıları, «sayıyı yapan»). Üçten ona meşhur ters tâ olduğu gibi kural olarak söylenir — müzekkerle tâ, müennesle tâsız — ve defterin tabloları onu iki cinste ثَلَاثَةٌ'den تِسْعَةٌ'ye, sonra birleriyle her onluk boyunca yürütür; AdadEngine'in satır satır bunlara karşı denetlenebilmesi bu yüzdendir. Ma'dûdun hâli bâbın ikinci yarısıdır ve mana kuralı değil hâl kuralıdır: küçük sayılar bir cemi muzâf alır (ثَلَاثَةُ رِجَالٍ), on'lu sayılar ve onluklar müfred mansûb temyîz alır (عِشْرُونَ رَجُلًا), büyük yuvarlak sayılar bir müfred muzâf alır (مِائَةُ رَجُلٍ) — tek fikir için üç şekil; oyunların yanlış cevapları tam da yanlış yere konmuş bu üç şekildir. Defterin وَاحِدٌ ve اثْنَانِ'nin temyîz almadığı notu aynı mantıktandır: ma'dûd kendi şekliyle «bir adam» ya da «iki adam» der; yanındaki sayı kelimesi yalnız tekrar olur."
  },
  "examples": [
+  {
+   "ar": "فَجَاءَتِ الرِّيحُ سَبْعَةَ أَيَّامٍ",
+   "en": "The wind blew for seven days. — يَوْم «day» is masculine, so the number has ة: سَبْعَةَ.",
+   "tr": "Rüzgâr yedi gün esti. — يَوْم «gün» müzekkerdir (erildir); bu yüzden sayıda ة vardır: سَبْعَةَ.",
+   "sourceStory": "hud-wa-aad",
+   "chapter": 3,
+   "sentence": "s8"
+  },
+  {
+   "ar": "وَعَمِلَ مُوسَى عِنْدَ الشَّيْخِ عَشْرَ سِنِينَ",
+   "en": "And Musa worked for the old man ten years. — سَنَة «year» is feminine, so the number has no ة: عَشْرَ.",
+   "tr": "Mûsâ ihtiyarın yanında on yıl çalıştı. — سَنَة «yıl» müennestir (dişildir); bu yüzden sayıda ة yoktur: عَشْرَ.",
+   "sourceStory": "musa-fi-madyan",
+   "chapter": 4,
+   "sentence": "s6"
+  },
+  {
+   "ar": "ذَهَبَ مُوسَى إِلَى الْجَبَلِ أَرْبَعِينَ لَيْلَةً",
+   "en": "Musa went to the mountain for forty nights. — forty does not change with the thing counted, and لَيْلَةً «night» after it is one word for one night.",
+   "tr": "Mûsâ kırk gece dağa gitti. — kırk, sayılan şeye göre değişmez; ondan sonraki لَيْلَةً «gece» de tekildir.",
+   "sourceStory": "musa-wa-bani-israil",
+   "chapter": 1,
+   "sentence": "s1"
+  },
   {
    "ar": "أَسْمَاءُ الْعَدَدِ: مَا وُضِعَ لِكَمِّيَّةِ آحَادِ الْأَشْيَاءِ",
    "en": "The definition.",

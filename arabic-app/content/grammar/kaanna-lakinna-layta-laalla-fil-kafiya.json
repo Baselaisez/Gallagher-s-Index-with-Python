@@ -7,9 +7,39 @@
  },
  "level": 4,
  "group": "nahw",
+ "review": "pending-scholarly-review",
  "classicalSources": [
   "الكافية لابن الحاجب — كأن للتشبيه؛ لكن للاستدراك؛ ليت للتمني؛ لعل للترجي",
   "ضياء صونغور اوغلى — دفتر الكافية: كأن ثدياه حقان؛ لكن بين جملتين مختلفتين إثباتا ونفيا؛ لكن المخففة والواو؛ الفراء وليت زيدا قائما؛ لعلكم تفلحون ولعل الساعة قريب؛ الجر بلعل شاذ"
+ ],
+ "statement": [
+  {
+   "id": "kafiya:53.kaanna",
+   "ar": "(كأنّ) للتّشبيه …",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "53",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:868",
+   "en": "«Kaʾanna» is for likening …",
+   "tr": "«Keenne» benzetme içindir …"
+  },
+  {
+   "id": "kafiya:53.lakinna",
+   "ar": "(لكنّ) للاستدراك، تتوسّط بين كلامين متغايرين معنى …",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "53",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:869",
+   "en": "«Lākinna» is for setting right what was said; it stands between two statements that differ in sense …",
+   "tr": "«Lâkinne» istidrâk (öncekini düzeltme) içindir; mana bakımından farklı iki söz arasında bulunur …"
+  },
+  {
+   "id": "kafiya:53.layta",
+   "ar": "(ليت) للتّمنّي … و (لعلّ) للتّرجّي …",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "53",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:870-871",
+   "en": "«Layta» is for wishing … and «laʿalla» for hoping …",
+   "tr": "«Leyte» temennî içindir … «lealle» ise ümit etmek içindir …"
+  }
  ],
  "question": {
   "en": [
@@ -28,14 +58,38 @@
   ]
  },
  "plain": {
-  "en": "Ka-anna says «as if», lākinna says «but», layta says «if only», laʿalla says «maybe». All four govern like inna. Shortened, ka-an and lākin govern nothing; one grammarian let layta put both its words in naṣb; and laʿalla with a majrūr noun is a dialect oddity.",
-  "tr": "Keenne «sanki», lâkinne «fakat», leyte «keşke», lealle «belki» der. Dördü de inne gibi amel eder. Kısalınca keen ve lâkin hiçbir şeyi yönetmez; bir nahivci leyte'nin iki kelimesini de nasbda bıraktı; mecrûr isimli lealle ise bir lehçe tuhaflığıdır."
+  "en": "Four words that open a sentence: كَأَنَّ «as if», لَكِنَّ «but», لَيْتَ «if only», لَعَلَّ «perhaps».",
+  "tr": "Cümleyi açan dört kelime: كَأَنَّ «sanki», لَكِنَّ «fakat», لَيْتَ «keşke», لَعَلَّ «belki»."
  },
  "explanation": {
-  "en": "The four remaining sisters, each with its meaning and its one notable ruling. For كَأَنَّ the ruling is the lightened كَأَنْ, and the notebook's proof is the kind a parser can run: in the half-line كَأَنْ ثَدْيَاهُ حُقَّانِ the dual keeps its alif, so nothing governed it. For لَكِنَّ the notebook gives the function — correction of a false inference — and the structural consequence: it sits between an affirmative and a negative, as the stock example shows; the lightened لَكِنْ is ungoverning, and the wāw may precede لَكِنَّ. For لَيْتَ the only ruling is al-Farrāʾ's double naṣb, recorded with his name. For لَعَلَّ the two Qurʾānic cases show hope reaching toward the wished-for and toward the feared, and the chapter closes on the irregular jarr. The chapter is short because the Kafiya is short here; the Iẓhār's chapter on the sisters of إِنَّ supplies the drill.",
-  "tr": "Kalan dört kardeş, her biri mânâsı ve dikkate değer tek hükmüyle. كَأَنَّ için hüküm hafiflemiş كَأَنْ'dir ve defterin delili bir çözümleyicinin çalıştırabileceği türdendir: كَأَنْ ثَدْيَاهُ حُقَّانِ mısraında tesniye elifini tutar, demek ki onu hiçbir şey yönetmemiştir. لَكِنَّ için defter işlevi — yanlış bir çıkarımın düzeltilmesi — ve yapısal sonucu verir: alışılmış örneğin gösterdiği gibi bir müsbet ile bir menfî arasında oturur; hafiflemiş لَكِنْ amelsizdir ve لَكِنَّ'nin önüne vâv gelebilir. لَيْتَ için tek hüküm, adıyla kaydedilen Ferrâ'nın çifte nasbıdır. لَعَلَّ için iki Kur'ânî örnek ümidin arzu edilene ve korkulana uzandığını gösterir; bâb şâz cerle kapanır. Bâb kısadır çünkü Kâfiye burada kısadır; İzhar'ın إِنَّ'nin kardeşleri bâbı alıştırmayı sağlar."
+  "en": "Ka-anna says «as if», lākinna says «but», layta says «if only», laʿalla says «maybe». All four govern like inna. Shortened, ka-an and lākin govern nothing; one grammarian let layta put both its words in naṣb; and laʿalla with a majrūr noun is a dialect oddity.\n\nThe four remaining sisters, each with its meaning and its one notable ruling. For كَأَنَّ the ruling is the lightened كَأَنْ, and the notebook's proof is the kind a parser can run: in the half-line كَأَنْ ثَدْيَاهُ حُقَّانِ the dual keeps its alif, so nothing governed it. For لَكِنَّ the notebook gives the function — correction of a false inference — and the structural consequence: it sits between an affirmative and a negative, as the stock example shows; the lightened لَكِنْ is ungoverning, and the wāw may precede لَكِنَّ. For لَيْتَ the only ruling is al-Farrāʾ's double naṣb, recorded with his name. For لَعَلَّ the two Qurʾānic cases show hope reaching toward the wished-for and toward the feared, and the chapter closes on the irregular jarr. The chapter is short because the Kafiya is short here; the Iẓhār's chapter on the sisters of إِنَّ supplies the drill.",
+  "tr": "Keenne «sanki», lâkinne «fakat», leyte «keşke», lealle «belki» der. Dördü de inne gibi amel eder. Kısalınca keen ve lâkin hiçbir şeyi yönetmez; bir nahivci leyte'nin iki kelimesini de nasbda bıraktı; mecrûr isimli lealle ise bir lehçe tuhaflığıdır.\n\nKalan dört kardeş, her biri mânâsı ve dikkate değer tek hükmüyle. كَأَنَّ için hüküm hafiflemiş كَأَنْ'dir ve defterin delili bir çözümleyicinin çalıştırabileceği türdendir: كَأَنْ ثَدْيَاهُ حُقَّانِ mısraında tesniye elifini tutar, demek ki onu hiçbir şey yönetmemiştir. لَكِنَّ için defter işlevi — yanlış bir çıkarımın düzeltilmesi — ve yapısal sonucu verir: alışılmış örneğin gösterdiği gibi bir müsbet ile bir menfî arasında oturur; hafiflemiş لَكِنْ amelsizdir ve لَكِنَّ'nin önüne vâv gelebilir. لَيْتَ için tek hüküm, adıyla kaydedilen Ferrâ'nın çifte nasbıdır. لَعَلَّ için iki Kur'ânî örnek ümidin arzu edilene ve korkulana uzandığını gösterir; bâb şâz cerle kapanır. Bâb kısadır çünkü Kâfiye burada kısadır; İzhar'ın إِنَّ'nin kardeşleri bâbı alıştırmayı sağlar."
  },
  "examples": [
+  {
+   "ar": "أَنْتَ صَغِيرٌ وَلٰكِنَّكَ نَفَعْتَنِي",
+   "en": "«You are small, but you have helped me.» — لٰكِنَّ sets it right: small, yes, but useful.",
+   "tr": "«Sen küçüksün, ama bana fayda verdin.» — لٰكِنَّ öncekini düzeltir: evet küçük, ama faydalı.",
+   "sourceStory": "al-asad-wa-al-far",
+   "chapter": 4,
+   "sentence": "s2"
+  },
+  {
+   "ar": "حَتَّى كَأَنَّ السَّمَاءَ مِنْخَلَةٌ لَا تُمْسِكُ مَاءً",
+   "en": "Until it was as if the sky were a sieve that holds no water. — كَأَنَّ: the sky is not a sieve; it was like one.",
+   "tr": "Öyle ki sanki gök su tutmayan bir elekti. — كَأَنَّ: gök elek değildir; elek gibiydi.",
+   "sourceStory": "qisas-al-nabiyyin-2",
+   "chapter": 12,
+   "sentence": "s3"
+  },
+  {
+   "ar": "فَقَالَ الَّذِينَ يُحِبُّونَ الدُّنْيَا لَيْتَنَا أَغْنِيَاءُ مِثْلُهُ",
+   "en": "Those who loved this world said: «Would that we were rich like him!» — لَيْتَ wishes for what they do not have.",
+   "tr": "Dünyayı sevenler dedi ki: «Keşke biz de onun gibi zengin olsaydık!» — لَيْتَ, onlarda olmayanı diler.",
+   "sourceStory": "qarun-wa-kunuzuh",
+   "chapter": 3,
+   "sentence": "s2"
+  },
   {
    "ar": "كَأَنْ ثَدْيَاهُ حُقَّانِ",
    "en": "Ka-an lightened and ungoverning.",

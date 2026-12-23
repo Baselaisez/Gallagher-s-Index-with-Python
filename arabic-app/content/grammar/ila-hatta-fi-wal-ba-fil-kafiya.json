@@ -7,9 +7,39 @@
  },
  "level": 4,
  "group": "nahw",
+ "review": "pending-scholarly-review",
  "classicalSources": [
   "الكافية لابن الحاجب — حروف الجر: إلى للانتهاء، حتى كإلى، في للظرفية، الباء للإلصاق والاستعانة والمصاحبة والمقابلة والتعدية والظرفية والزيادة",
   "ضياء صونغور اوغلى — دفتر الكافية: إلى في المكان والزمان وبمعنى مع؛ حتى والمبرد؛ الماء في الكوز؛ معاني الباء وأمثلتها؛ زيادتها قياسا في خبر ليس وما وبعد هل، وسماعا في المبتدأ والفاعل والمفعول"
+ ],
+ "statement": [
+  {
+   "id": "kafiya:51.ila",
+   "ar": "(إلى) للانتهاء، وبمعنى (مع) قليلا.",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "51",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:828",
+   "en": "«Ilā» is for the end that is reached, and seldom has the sense of «with».",
+   "tr": "«İlâ» varılan son içindir; az olarak «ile birlikte» manasına gelir."
+  },
+  {
+   "id": "kafiya:51.fi",
+   "ar": "(في) للظّرفيّة، وبمعنى (على) قليلا.",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "51",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:830",
+   "en": "«Fī» is for what holds a thing (place or time), and seldom has the sense of «on».",
+   "tr": "«Fî» zarfiyet (içinde olma) içindir; az olarak «üzerinde» manasına gelir."
+  },
+  {
+   "id": "kafiya:51.ba",
+   "ar": "(الباء) للإلصاق، والاستعانة، والمصاحبة …",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "51",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:831",
+   "en": "The bāʾ is for touching, for the tool one uses, for company …",
+   "tr": "Bâ, bitişme, kendisiyle yardımlaşma (âlet), birliktelik içindir …"
+  }
  ],
  "question": {
   "en": [
@@ -30,14 +60,30 @@
   ]
  },
  "plain": {
-  "en": "Ilā says where or when something ends, ḥattā does the same with a hint of «including», and fī says «inside». The bāʾ is the busiest letter: «by», «with», «for», «in», and the one that makes «I went» into «I took him». Sometimes the bāʾ adds no meaning at all, and the books say exactly where that is allowed.",
-  "tr": "İlâ bir şeyin nerede ya da ne zaman bittiğini söyler, hattâ aynı şeyi «dahil» imasıyla yapar, fî «içinde» der. Bâ en meşgul harftir: «ile», «birlikte», «karşılığında», «-de» ve «gittim»i «götürdüm» yapan harf. Bazen bâ hiç mânâ katmaz ve kitaplar bunun tam nerede câiz olduğunu söyler."
+  "en": "إِلَى «to», حَتَّى «until», فِي «in», بِ «with»: each has other meanings too.",
+  "tr": "إِلَى «-e», حَتَّى «-e kadar», فِي «-de», بِ «ile»: her birinin başka anlamları da vardır."
  },
  "explanation": {
-  "en": "Four letters, in the notebook's order and with its examples. إِلَى is defined by the end-point in place and in time, and the one departure, the sense of مَعَ in the verse on the orphans' property, is marked as rare. حَتَّى shares the end-point sense and adds two facts a learner needs at once: it leans toward «including», and it refuses a pronoun — the dissent of al-Mubarrad is recorded with his name, as every dissent in this book is. فِي is the literal container, and the notebook's one-line gloss insists on ḥaqīqatan: the jug really holds the water. The bāʾ takes the rest of the chapter, and the notebook's list is the classical seven with the Kafiya's own examples; the gloss on transitivity is the chapter's sharpest point — only the bāʾ makes the intransitive verb a causative, and ذَهَبْتُ إِلَى زَيْدٍ against ذَهَبْتُ بِزَيْدٍ shows the difference in a word. Redundancy is divided as the madrasah divides it, into what is by rule (the three places after a negation or a question) and what is by hearing (the mubtada, the doer, the object), each with its Qurʾānic or proverbial case. Every redundant bāʾ in the chapter is parsed with its double iʿrāb — majrūr in letter, its true office in position — which is the TaalluqEngine's and the SignEngine's shared rule for a zāʾid letter.",
-  "tr": "Dört harf, defterin sırası ve örnekleriyle. إِلَى yerde ve zamanda intihâ ile tarif edilir; tek sapma, yetimlerin malı âyetindeki مَعَ mânâsı, nadir diye işaretlenir. حَتَّى intihâ mânâsını paylaşır ve talebenin hemen ihtiyaç duyduğu iki olgu ekler: «dahil»e meyleder ve zamiri reddeder — Müberred'in muhalefeti, bu kitaptaki her muhalefet gibi, adıyla kaydedilir. فِي hakikî zarftır ve defterin tek satırlık şerhi hakîkaten'de ısrar eder: bardak suyu gerçekten tutar. Bâ bâbın geri kalanını alır; defterin listesi Kâfiye'nin kendi örnekleriyle klasik yedidir; ta'diye şerhi bâbın en keskin noktasıdır — lâzım fiili yalnız bâ ettirgen yapar ve ذَهَبْتُ بِزَيْدٍ karşısında ذَهَبْتُ إِلَى زَيْدٍ farkı tek kelimede gösterir. Zâidlik medresenin böldüğü gibi bölünür: kıyasen olan (nefy ya da istifhamdan sonraki üç yer) ve semâen olan (mübtedâ, fâil, mef'ûl), her biri Kur'ânî ya da darb-ı mesel örneğiyle. Bâbdaki her zâid bâ çifte i'rabıyla çözümlenir — lafzen mecrûr, mahallen gerçek görevi — ki bu TaalluqEngine ile SignEngine'in zâid harf için ortak kuralıdır."
+  "en": "Ilā says where or when something ends, ḥattā does the same with a hint of «including», and fī says «inside». The bāʾ is the busiest letter: «by», «with», «for», «in», and the one that makes «I went» into «I took him». Sometimes the bāʾ adds no meaning at all, and the books say exactly where that is allowed.\n\nFour letters, in the notebook's order and with its examples. إِلَى is defined by the end-point in place and in time, and the one departure, the sense of مَعَ in the verse on the orphans' property, is marked as rare. حَتَّى shares the end-point sense and adds two facts a learner needs at once: it leans toward «including», and it refuses a pronoun — the dissent of al-Mubarrad is recorded with his name, as every dissent in this book is. فِي is the literal container, and the notebook's one-line gloss insists on ḥaqīqatan: the jug really holds the water. The bāʾ takes the rest of the chapter, and the notebook's list is the classical seven with the Kafiya's own examples; the gloss on transitivity is the chapter's sharpest point — only the bāʾ makes the intransitive verb a causative, and ذَهَبْتُ إِلَى زَيْدٍ against ذَهَبْتُ بِزَيْدٍ shows the difference in a word. Redundancy is divided as the madrasah divides it, into what is by rule (the three places after a negation or a question) and what is by hearing (the mubtada, the doer, the object), each with its Qurʾānic or proverbial case. Every redundant bāʾ in the chapter is parsed with its double iʿrāb — majrūr in letter, its true office in position — which is the TaalluqEngine's and the SignEngine's shared rule for a zāʾid letter.",
+  "tr": "İlâ bir şeyin nerede ya da ne zaman bittiğini söyler, hattâ aynı şeyi «dahil» imasıyla yapar, fî «içinde» der. Bâ en meşgul harftir: «ile», «birlikte», «karşılığında», «-de» ve «gittim»i «götürdüm» yapan harf. Bazen bâ hiç mânâ katmaz ve kitaplar bunun tam nerede câiz olduğunu söyler.\n\nDört harf, defterin sırası ve örnekleriyle. إِلَى yerde ve zamanda intihâ ile tarif edilir; tek sapma, yetimlerin malı âyetindeki مَعَ mânâsı, nadir diye işaretlenir. حَتَّى intihâ mânâsını paylaşır ve talebenin hemen ihtiyaç duyduğu iki olgu ekler: «dahil»e meyleder ve zamiri reddeder — Müberred'in muhalefeti, bu kitaptaki her muhalefet gibi, adıyla kaydedilir. فِي hakikî zarftır ve defterin tek satırlık şerhi hakîkaten'de ısrar eder: bardak suyu gerçekten tutar. Bâ bâbın geri kalanını alır; defterin listesi Kâfiye'nin kendi örnekleriyle klasik yedidir; ta'diye şerhi bâbın en keskin noktasıdır — lâzım fiili yalnız bâ ettirgen yapar ve ذَهَبْتُ بِزَيْدٍ karşısında ذَهَبْتُ إِلَى زَيْدٍ farkı tek kelimede gösterir. Zâidlik medresenin böldüğü gibi bölünür: kıyasen olan (nefy ya da istifhamdan sonraki üç yer) ve semâen olan (mübtedâ, fâil, mef'ûl), her biri Kur'ânî ya da darb-ı mesel örneğiyle. Bâbdaki her zâid bâ çifte i'rabıyla çözümlenir — lafzen mecrûr, mahallen gerçek görevi — ki bu TaalluqEngine ile SignEngine'in zâid harf için ortak kuralıdır."
  },
  "examples": [
+  {
+   "ar": "ذَهَبَ النَّمِرُ إِلَى أُمِّ الْأَسَدِ",
+   "en": "The leopard went to the lion's mother. — إِلَى: where he went to.",
+   "tr": "Pars, aslanın annesine gitti. — إِلَى: nereye gittiği.",
+   "sourceStory": "kalila-10-al-haqq",
+   "chapter": 1,
+   "sentence": "s1"
+  },
+  {
+   "ar": "فَدَخَلُوا غَارًا فِي جَبَلٍ لِيَبِيتُوا فِيهِ حَتَّى الصَّبَاحِ",
+   "en": "So they entered a cave in a mountain to spend the night in it until morning. — فِيهِ «in it», حَتَّى الصَّبَاحِ «until morning».",
+   "tr": "Bunun üzerine sabaha kadar içinde gecelemek için bir dağdaki mağaraya girdiler. — فِيهِ «onda, içinde»; حَتَّى الصَّبَاحِ «sabaha kadar».",
+   "sourceStory": "ashab-al-ghar",
+   "chapter": 1,
+   "sentence": "s2"
+  },
   {
    "ar": "أَتِمُّوا الصِّيَامَ إِلَى اللَّيْلِ",
    "en": "ilā for the end in time.",

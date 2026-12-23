@@ -7,19 +7,56 @@
  },
  "level": 5,
  "group": "nahw",
+ "review": "pending-scholarly-review",
  "classicalSources": [
   "الكافية (ابن الحاجب)",
   "قطر الندى (ابن هشام)"
  ],
+ "statement": [
+  {
+   "id": "kafiya:33.fasl",
+   "ar": "ويتوسّط بين المبتدأ والخبر قبل العوامل وبعدها صيغة مرفوع منفصل مطابق للمبتدأ يسمّى فصلا؛ ليفصل بين كونه نعتا وخبرا.",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "33",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:503",
+   "en": "Between the subject and the predicate, before the governors come in and after, stands a separate pronoun in rafʿ that agrees with the subject; it is called «separation», because it settles whether the word is an adjective or the predicate.",
+   "tr": "Mübtedâ ile haber arasına, âmiller gelmeden önce de sonra da, mübtedâya uyan merfû munfasıl bir zamir girer; ona «fasl» denir; çünkü kelimenin na't mı haber mi olduğunu ayırır."
+  },
+  {
+   "id": "kafiya:33.fasl.shart",
+   "ar": "وشرطه أن يكون الخبر معرفة، أو (أفعل من كذا) …",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "33",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:504",
+   "en": "Its condition is that the predicate is definite, or is «more … than» …",
+   "tr": "Şartı, haberin marife yahut «…den daha …» olmasıdır …"
+  }
+ ],
  "plain": {
-  "en": "A pronoun dropped between the topic and what is said about it, purely to stop you reading the second word as an adjective. It means nothing by itself.",
-  "tr": "İkinci kelimeyi sıfat sanmayasınız diye mübteda ile haber arasına konan zamir. Kendi başına bir mana taşımaz."
+  "en": "A «he» or «they» in the middle shows: what follows completes the sentence.",
+  "tr": "Ortadaki bir «o» veya «onlar» şunu gösterir: arkasından gelen, cümleyi tamamlar."
  },
  "explanation": {
-  "en": "Between a definite mubtada and a definite khabar the language inserts a detached pronoun — هُوَ, هِيَ, هُمْ — that is not a word in the sentence at all. It has no case position (لَا مَحَلَّ لَهُ مِنَ الْإِعْرَابِ) and no meaning of its own; its job is to stop the reader from taking the second definite noun as a further adjective. «الْمُحْدَثُ الْمُخْرَجُ…» would read as «the originated brought-out thing…», a phrase still waiting for its predicate; «الْمُحْدَثُ هُوَ الْمُخْرَجُ…» is a complete statement: «the originated IS what is brought out». That is exactly the work of the English «is» in a definition, and it is why the creed's ta'rifat use it so heavily. It also adds restriction — «the atom is THE part that admits of no division», and nothing else is.",
-  "tr": "Marife mübteda ile marife haber arasına, cümlenin öğesi olmayan munfasıl bir zamir — هُوَ، هِيَ، هُمْ — girer. İ'rabdan mahalli yoktur ve müstakil bir manası da yoktur; görevi, ikinci marife ismin sıfat sanılmasını önlemektir. «الْمُحْدَثُ الْمُخْرَجُ…» dendiğinde «çıkarılmış olan hâdis…» diye okunur ve cümle hâlâ haberini bekler; «الْمُحْدَثُ هُوَ الْمُخْرَجُ…» ise tam bir hükümdür: «Hâdis, çıkarılan şeyDİR». Ta'rif cümlelerinde bu kadar sık geçmesinin sebebi budur. Ayrıca hasr da katar: «cevher, bölünemeyen cüzDÜR», başkası değil."
+  "en": "A pronoun dropped between the topic and what is said about it, purely to stop you reading the second word as an adjective. It means nothing by itself.\n\nBetween a definite mubtada and a definite khabar the language inserts a detached pronoun — هُوَ, هِيَ, هُمْ — that is not a word in the sentence at all. It has no case position (لَا مَحَلَّ لَهُ مِنَ الْإِعْرَابِ) and no meaning of its own; its job is to stop the reader from taking the second definite noun as a further adjective. «الْمُحْدَثُ الْمُخْرَجُ…» would read as «the originated brought-out thing…», a phrase still waiting for its predicate; «الْمُحْدَثُ هُوَ الْمُخْرَجُ…» is a complete statement: «the originated IS what is brought out». That is exactly the work of the English «is» in a definition, and it is why the creed's ta'rifat use it so heavily. It also adds restriction — «the atom is THE part that admits of no division», and nothing else is.",
+  "tr": "İkinci kelimeyi sıfat sanmayasınız diye mübteda ile haber arasına konan zamir. Kendi başına bir mana taşımaz.\n\nMarife mübteda ile marife haber arasına, cümlenin öğesi olmayan munfasıl bir zamir — هُوَ، هِيَ، هُمْ — girer. İ'rabdan mahalli yoktur ve müstakil bir manası da yoktur; görevi, ikinci marife ismin sıfat sanılmasını önlemektir. «الْمُحْدَثُ الْمُخْرَجُ…» dendiğinde «çıkarılmış olan hâdis…» diye okunur ve cümle hâlâ haberini bekler; «الْمُحْدَثُ هُوَ الْمُخْرَجُ…» ise tam bir hükümdür: «Hâdis, çıkarılan şeyDİR». Ta'rif cümlelerinde bu kadar sık geçmesinin sebebi budur. Ayrıca hasr da katar: «cevher, bölünemeyen cüzDÜR», başkası değil."
  },
  "examples": [
+  {
+   "ar": "عَرَفَ يُوسُفُ أَنَّ هٰؤُلَاءِ هُمُ الَّذِينَ أَلْقَوْهُ فِي الْبِئْرِ",
+   "en": "Yūsuf knew that these were the ones who had thrown him into the well. — without هُمُ one could read «these who threw him …» and wait for more; هُمُ says: these ARE the ones.",
+   "tr": "Yusuf, bunların kendisini kuyuya atanlar olduğunu bildi. — هُمُ olmasa «onu atan bunlar …» diye okunup sözün devamı beklenebilirdi; هُمُ «onlar işte bunlardır» der.",
+   "sourceStory": "qisas-al-nabiyyin-1",
+   "chapter": 16,
+   "sentence": "s17"
+  },
+  {
+   "ar": "رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ",
+   "en": "«Our Lord, accept from us; You are the All-Hearing, the All-Knowing.» (al-Baqara 2:127) — أَنْتَ stands between «You» and «the All-Hearing».",
+   "tr": "«Rabbimiz, bizden kabul buyur; şüphesiz Sen işitensin, bilensin.» (Bakara 2:127) — أَنْتَ, «Sen» ile «hakkıyla işiten» arasında durur.",
+   "sourceStory": "qisas-al-nabiyyin-1",
+   "chapter": 7,
+   "sentence": "s8"
+  },
   {
    "ar": "وَالْمُحْدَثُ هُوَ الْمُخْرَجُ مِنَ الْعَدَمِ إِلَى الْوُجُودِ.",
    "en": "The originated is that which is brought out from non-existence into existence.",

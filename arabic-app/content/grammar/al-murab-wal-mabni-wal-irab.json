@@ -7,9 +7,31 @@
  },
  "level": 5,
  "group": "nahw",
+ "review": "pending-scholarly-review",
  "classicalSources": [
   "الكافية لابن الحاجب — الاسم منه معرب ومبني؛ المعرب المركب الذي لم يشبه مبني الأصل؛ الإعراب ما اختلف آخره به ليدل على المعاني المعتورة عليه",
-  "الفوائد الضيائية لملا جامي — مسألة الأسماء المعدودة: مبنية عند المصنف، معربة عند الزمخشري"
+  "الفوائد الضيائية لملا جامي — مسألة الأسماء المعدودة: مبنية عند المصنف، معربة عند الزمخشري",
+  "الآجُرُّومِيَّة (ابن آجُرُّوم) — ص 6"
+ ],
+ "statement": [
+  {
+   "id": "ajurrumiyya:6.irab",
+   "ar": "الإعراب هو تغيير أواخرِ الكَلِم، لاختلافِ العوامل الداخلة عليها لفظا أو تقديرا.",
+   "book": "الآجُرُّومِيَّة (ابن آجُرُّوم)",
+   "page": "6",
+   "source": "research/sources/al-ajurrumiyya-src.txt:7",
+   "en": "Iʿrāb is the changing of the ends of words, because the governors that come upon them differ, spoken or assumed.",
+   "tr": "İ'rab, başlarına gelen âmillerin değişmesiyle kelimelerin sonlarının lafzen yahut takdiren değişmesidir."
+  },
+  {
+   "id": "kafiya:11.murab",
+   "ar": "فالمعرب: المركّب الّذي لم يشبه مبنيّ الأصل.",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "11",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:80",
+   "en": "The muʿrab is the word in a construction that does not resemble what is fixed by origin.",
+   "tr": "Mu'rab, terkibe girmiş olup aslen mebnî olana benzemeyen kelimedir."
+  }
  ],
  "question": {
   "en": [
@@ -30,14 +52,30 @@
   ]
  },
  "plain": {
-  "en": "A noun is declinable when it sits in a construction and resembles no particle; iʿrab is the changing ending that marks doer (rafʿ), object (nasb) or annex (jarr); the governor is what brings that meaning about. Vowel classes and letter classes each have their own signs.",
-  "tr": "İsim, terkibde durup harfe benzemiyorsa mu'rebdir; i'râb, fâili (ref'), mef'ûlü (nasb) ya da muzâfun ileyhi (cer) gösteren değişen sondur; âmil o manayı meydana getirendir. Hareke sınıflarının ve harf sınıflarının kendi alâmetleri vardır."
+  "en": "Most nouns change their ending with their work; some never do: هَذِهِ «this».",
+  "tr": "Arapçada çoğu ismin sonu görevine göre değişir; bazı isimlerin sonu hiç değişmez: هَذِهِ «bu»."
  },
  "explanation": {
-  "en": "الْمُعْرَبُ الْمُرَكَّبُ الَّذِي لَمْ يُشْبِهْ مَبْنِيَّ الْأَصْلِ. Ibn al-Hajib defines the declinable by two conditions — it must stand in a construction (the tarkib with a governor) and must not resemble the things that are indeclinable by origin (the particle, the mazi, the amr). The iʿrab is then defined by its function: the changing end that points to the meanings that alternate on the word — doerhood, objecthood, annexation — and its three kinds are named as signs (ʿalam) of those meanings. The ʿamil is what makes the meaning come about. The rest of the chapter is the notebook's table of classes: three that decline by vowel (the triptote single and broken plural; the sound feminine plural with its kasra for the fatha; the diptote with its fatha for the kasra) and three that decline by letter (the six nouns; the sound masculine plural with its attached أُولُو and the tens; the dual with اثْنَانِ and كِلَا before a pronoun), each proved by the triplet جَاءَنِي / رَأَيْتُ / مَرَرْتُ بِـ.",
-  "tr": "الْمُعْرَبُ الْمُرَكَّبُ الَّذِي لَمْ يُشْبِهْ مَبْنِيَّ الْأَصْلِ. İbnü'l-Hâcib mu'rebi iki şartla tarif eder — terkibde bulunmalı (âmille terkib) ve aslen mebnî olanlara (harf, mâzî, emir) benzememeli. İ'râb ise işleviyle tarif edilir: kelime üzerinde nöbetleşen manalara — fâiliyet, mef'ûliyet, izâfet — delâlet eden değişen son; üç çeşidi bu manaların alâmetleri (alem) olarak adlandırılır. Âmil, manayı meydana getirendir. Bâbın kalanı defterin sınıflar tablosudur: hareke ile i'râb alan üç sınıf (munsarif müfred ve cem-i mükesser; fetha yerine kesresiyle cem-i müennes sâlim; kesre yerine fethasıyla gayr-i munsarif) ve harf ile i'râb alan üç sınıf (esmâ-i sitte; mülhakı أُولُو ve onlarla cem-i müzekker sâlim; اثْنَانِ ve zamir önündeki كِلَا ile tesniye), her biri جَاءَنِي / رَأَيْتُ / مَرَرْتُ بِـ üçlüsüyle ispat edilir."
+  "en": "A noun is declinable when it sits in a construction and resembles no particle; iʿrab is the changing ending that marks doer (rafʿ), object (nasb) or annex (jarr); the governor is what brings that meaning about. Vowel classes and letter classes each have their own signs.\n\nالْمُعْرَبُ الْمُرَكَّبُ الَّذِي لَمْ يُشْبِهْ مَبْنِيَّ الْأَصْلِ. Ibn al-Hajib defines the declinable by two conditions — it must stand in a construction (the tarkib with a governor) and must not resemble the things that are indeclinable by origin (the particle, the mazi, the amr). The iʿrab is then defined by its function: the changing end that points to the meanings that alternate on the word — doerhood, objecthood, annexation — and its three kinds are named as signs (ʿalam) of those meanings. The ʿamil is what makes the meaning come about. The rest of the chapter is the notebook's table of classes: three that decline by vowel (the triptote single and broken plural; the sound feminine plural with its kasra for the fatha; the diptote with its fatha for the kasra) and three that decline by letter (the six nouns; the sound masculine plural with its attached أُولُو and the tens; the dual with اثْنَانِ and كِلَا before a pronoun), each proved by the triplet جَاءَنِي / رَأَيْتُ / مَرَرْتُ بِـ.",
+  "tr": "İsim, terkibde durup harfe benzemiyorsa mu'rebdir; i'râb, fâili (ref'), mef'ûlü (nasb) ya da muzâfun ileyhi (cer) gösteren değişen sondur; âmil o manayı meydana getirendir. Hareke sınıflarının ve harf sınıflarının kendi alâmetleri vardır.\n\nالْمُعْرَبُ الْمُرَكَّبُ الَّذِي لَمْ يُشْبِهْ مَبْنِيَّ الْأَصْلِ. İbnü'l-Hâcib mu'rebi iki şartla tarif eder — terkibde bulunmalı (âmille terkib) ve aslen mebnî olanlara (harf, mâzî, emir) benzememeli. İ'râb ise işleviyle tarif edilir: kelime üzerinde nöbetleşen manalara — fâiliyet, mef'ûliyet, izâfet — delâlet eden değişen son; üç çeşidi bu manaların alâmetleri (alem) olarak adlandırılır. Âmil, manayı meydana getirendir. Bâbın kalanı defterin sınıflar tablosudur: hareke ile i'râb alan üç sınıf (munsarif müfred ve cem-i mükesser; fetha yerine kesresiyle cem-i müennes sâlim; kesre yerine fethasıyla gayr-i munsarif) ve harf ile i'râb alan üç sınıf (esmâ-i sitte; mülhakı أُولُو ve onlarla cem-i müzekker sâlim; اثْنَانِ ve zamir önündeki كِلَا ile tesniye), her biri جَاءَنِي / رَأَيْتُ / مَرَرْتُ بِـ üçlüsüyle ispat edilir."
  },
  "examples": [
+  {
+   "ar": "قَالَتِ الْبَطَّةُ هَذِهِ سَمَكَةٌ",
+   "en": "The duck said: This is a fish! — سَمَكَةٌ can change to سَمَكَةً or سَمَكَةٍ; هَذِهِ always stays as it is.",
+   "tr": "Ördek dedi ki: Bu bir balık! — سَمَكَةٌ, سَمَكَةً veya سَمَكَةٍ olabilir; هَذِهِ ise her zaman olduğu gibi kalır.",
+   "sourceStory": "kalila-06-al-batta-wa-al-najm",
+   "chapter": 1,
+   "sentence": "s4"
+  },
+  {
+   "ar": "إِنَّهُمْ فَجَعُوهُ أَمْسِ فِي يُوسُفَ أَفَيَفْجَعُونَهُ الْيَوْمَ فِي بِنْيَامِينَ",
+   "en": "They had bereaved him yesterday of Yūsuf; will they bereave him today of Binyāmīn! — أَمْسِ «yesterday» keeps its «-i» here, though it tells when, as الْيَوْمَ «today» does with «-a».",
+   "tr": "Dün onu Yusuf'tan ettiler; bugün de mi Bünyamin'den edecekler! — أَمْسِ «dün» burada «-i» ile kalır; oysa o da «-e» ile biten الْيَوْمَ «bugün» gibi zamanı söyler.",
+   "sourceStory": "qisas-al-nabiyyin-1",
+   "chapter": 20,
+   "sentence": "s3"
+  },
   {
    "ar": "الْمُعْرَبُ الْمُرَكَّبُ الَّذِي لَمْ يُشْبِهْ مَبْنِيَّ الْأَصْلِ",
    "en": "The definition of the declinable.",

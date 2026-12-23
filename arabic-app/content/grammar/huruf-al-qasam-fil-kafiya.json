@@ -7,9 +7,21 @@
  },
  "level": 4,
  "group": "nahw",
+ "review": "pending-scholarly-review",
  "classicalSources": [
   "الكافية لابن الحاجب — واو القسم لا تستعمل إلا بحذف الفعل، ولغير السؤال، ومختصة بالاسم الظاهر؛ والتاء كالواو مختصة باسم الله؛ والباء أعم",
   "ضياء صونغور اوغلى — دفتر الكافية: جواب القسم باللام وإن والنفي؛ حذف الجواب إذا تقدمت الجملة الدالة عليه أو توسط القسم"
+ ],
+ "statement": [
+  {
+   "id": "kafiya:51.qasam",
+   "ar": "(واو القسم) إنما تكون عند حذف الفعل لغير السّؤال مختصّة بالظّاهر. و (التّاء) مثلها مختصّة باسم الله تعالى. و (الباء) أعمّ منهما في الجميع.",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "51",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:835-837",
+   "en": "The wāw of the oath comes only when the verb is left out, not in asking, and only before a noun, not a pronoun. The tāʾ is like it, and only for the name of Allah. The bāʾ is wider than both in all of this.",
+   "tr": "Kasem vâvı ancak fiil hazfedilince, istek dışında ve yalnız açık isimle olur. Tâ da onun gibidir, yalnız Allah Teâlâ'nın ismine mahsustur. Bâ hepsinde ikisinden daha umumîdir."
+  }
  ],
  "question": {
   "en": [
@@ -30,14 +42,30 @@
   ]
  },
  "plain": {
-  "en": "Arabic swears with three letters: wa-llāhi, ta-llāhi, bi-llāhi. The wāw needs no «I swear», cannot ask for anything and takes no pronoun; the tāʾ works only on God's name; the bāʾ does everything. An oath is answered by «surely», by inna, or by «not»; the answer is left out when the sentence around it says it.",
-  "tr": "Arapça üç harfle yemin eder: vallahi, tallahi, billâhi. Vâv «yemin ederim» istemez, bir şey isteyemez ve zamir almaz; tâ yalnız Allah lafzında işler; bâ her şeyi yapar. Kasem «elbette» ile, inne ile ya da «değil» ile cevaplanır ve çevresindeki cümle onu zaten söylüyorsa cevap bırakılabilir."
+  "en": "Three letters can make an oath: وَاللهِ، تَاللهِ، بِاللهِ — each is «by Allah».",
+  "tr": "Arapçada üç harfle yemin edilebilir: وَاللهِ، تَاللهِ، بِاللهِ — her biri «Allah'a yemin olsun» demektir."
  },
  "explanation": {
-  "en": "The three oath letters are presented as the notebook presents them: by what each may and may not do. The wāw's three bars — no stated verb, no request, no pronoun — are each given with the sentence that is not said, which is the madrasah's way of teaching a prohibition. The tāʾ inherits them and adds the restriction to the name of God. The bāʾ is defined as the widest of the three, and the notebook proves it by walking the bāʾ through every door the wāw cannot open: the stated verb, the request, the pronoun. The answer of the oath is then given in the three heads with their paired examples, and the chapter closes with the rule of the dropped answer, which is really a rule about order: an answer-sentence that stands before the oath, or that the oath interrupts, is not repeated. Two notes for the parser: لَأَفْعَلَنَّ is a muḍāriʿ built on the fatḥa because of the heavy nūn, not a manṣūb; and in مَا زَيْدٌ بِقَائِمٍ the bāʾ is the redundant bāʾ of the previous chapters, so قَائِمٍ is majrūr in letter and khabar in place.",
-  "tr": "Üç kasem harfi defterin sunduğu gibi sunulur: her birinin yapabildiği ve yapamadığıyla. Vâvın üç yasağı — açık fiil yok, istek yok, zamir yok — her biri söylenmeyen cümleyle verilir; medresenin yasak öğretme yolu budur. Tâ bunları devralır ve Allah lafzı kaydını ekler. Bâ üçün en genişi olarak tarif edilir ve defter bunu bâ'yı vâvın açamadığı her kapıdan geçirerek kanıtlar: açık fiil, istek, zamir. Sonra kasemin cevabı çift örnekli üç başla verilir ve bâb, aslında bir sıra kuralı olan mahzûf cevap kuralıyla kapanır: kasemden önce duran ya da kasemin böldüğü cevap cümlesi tekrarlanmaz. Çözümleyici için iki not: لَأَفْعَلَنَّ şeddeli nûn sebebiyle fetha üzere mebnî bir muzâridir, mansûb değil; مَا زَيْدٌ بِقَائِمٍ'deki bâ önceki bâbların zâid bâ'sıdır, dolayısıyla قَائِمٍ lafzen mecrûr, mahallen haberdir."
+  "en": "Arabic swears with three letters: wa-llāhi, ta-llāhi, bi-llāhi. The wāw needs no «I swear», cannot ask for anything and takes no pronoun; the tāʾ works only on God's name; the bāʾ does everything. An oath is answered by «surely», by inna, or by «not»; the answer is left out when the sentence around it says it.\n\nThe three oath letters are presented as the notebook presents them: by what each may and may not do. The wāw's three bars — no stated verb, no request, no pronoun — are each given with the sentence that is not said, which is the madrasah's way of teaching a prohibition. The tāʾ inherits them and adds the restriction to the name of God. The bāʾ is defined as the widest of the three, and the notebook proves it by walking the bāʾ through every door the wāw cannot open: the stated verb, the request, the pronoun. The answer of the oath is then given in the three heads with their paired examples, and the chapter closes with the rule of the dropped answer, which is really a rule about order: an answer-sentence that stands before the oath, or that the oath interrupts, is not repeated. Two notes for the parser: لَأَفْعَلَنَّ is a muḍāriʿ built on the fatḥa because of the heavy nūn, not a manṣūb; and in مَا زَيْدٌ بِقَائِمٍ the bāʾ is the redundant bāʾ of the previous chapters, so قَائِمٍ is majrūr in letter and khabar in place.",
+  "tr": "Arapça üç harfle yemin eder: vallahi, tallahi, billâhi. Vâv «yemin ederim» istemez, bir şey isteyemez ve zamir almaz; tâ yalnız Allah lafzında işler; bâ her şeyi yapar. Kasem «elbette» ile, inne ile ya da «değil» ile cevaplanır ve çevresindeki cümle onu zaten söylüyorsa cevap bırakılabilir.\n\nÜç kasem harfi defterin sunduğu gibi sunulur: her birinin yapabildiği ve yapamadığıyla. Vâvın üç yasağı — açık fiil yok, istek yok, zamir yok — her biri söylenmeyen cümleyle verilir; medresenin yasak öğretme yolu budur. Tâ bunları devralır ve Allah lafzı kaydını ekler. Bâ üçün en genişi olarak tarif edilir ve defter bunu bâ'yı vâvın açamadığı her kapıdan geçirerek kanıtlar: açık fiil, istek, zamir. Sonra kasemin cevabı çift örnekli üç başla verilir ve bâb, aslında bir sıra kuralı olan mahzûf cevap kuralıyla kapanır: kasemden önce duran ya da kasemin böldüğü cevap cümlesi tekrarlanmaz. Çözümleyici için iki not: لَأَفْعَلَنَّ şeddeli nûn sebebiyle fetha üzere mebnî bir muzâridir, mansûb değil; مَا زَيْدٌ بِقَائِمٍ'deki bâ önceki bâbların zâid bâ'sıdır, dolayısıyla قَائِمٍ lafzen mecrûr, mahallen haberdir."
  },
  "examples": [
+  {
+   "ar": "وَاللهِ إِنَّ الْعِلْمَ نَافِعٌ",
+   "en": "By Allah, truly knowledge is beneficial. — وَ with the name of Allah: an oath, and إِنَّ begins what is sworn.",
+   "tr": "Vallahi, ilim elbette faydalıdır. — وَ ve Allah lafzı: yemin; إِنَّ ise yeminle söylenen sözü başlatır.",
+   "sourceStory": "jumal-al-tadrib",
+   "chapter": 3,
+   "sentence": "s6"
+  },
+  {
+   "ar": "قَالُوا تَاللهِ إِنَّكَ لَفِي ضَلَالِكَ الْقَدِيمِ",
+   "en": "«They said: By Allah, you are surely in your old error.» (Yūsuf 12:95) — تَ makes an oath only with the name of Allah.",
+   "tr": "«Dediler: Allah'a yemin olsun, sen hâlâ eski şaşkınlığındasın.» (Yûsuf 12:95) — تَ yalnız Allah lafzıyla yemin yapar.",
+   "sourceStory": "qisas-al-nabiyyin-1",
+   "chapter": 22,
+   "sentence": "s9"
+  },
   {
    "ar": "أَقْسَمْتُ وَاللهِ — وَاللهِ أَخْبِرْنِي — وَكَ",
    "en": "The three things the wāw refuses.",

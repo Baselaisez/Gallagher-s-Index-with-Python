@@ -7,10 +7,31 @@
  },
  "level": 5,
  "group": "awamil",
+ "review": "pending-scholarly-review",
  "classicalSources": [
   "إظهار الأسرار للبركوي — الإعراب التقديري: المواضع الثاني والثالث",
   "الكافية لابن الحاجب — الإعراب التقديري والحكاية",
   "شرح قطر الندى لابن هشام — الحكاية"
+ ],
+ "statement": [
+  {
+   "id": "izhar:153.taqdiri.ya",
+   "ar": "والثاني ما أضيف إلى ياء المتكلم غير التثنية فإن كان جمع المذكر السالم فرفعه تقديري فقط … وإن كان غيره فالكل تقديري نحو غلامي ورجالي ومسلماتي.",
+   "book": "إظهار الأسرار (البركوي)",
+   "page": "153",
+   "source": "research/sources/izhar-al-asrar-matn-lithograph.txt:177",
+   "en": "The second is what is annexed to the speaker's yāʾ, the dual apart. If it is a sound masculine plural, only its rafʿ is assumed …; if it is anything else, all are assumed, as in «my boy», «my men» and «my Muslim women».",
+   "tr": "İkincisi, tesniye dışında mütekellim yâsına muzâf olandır. Cem-i müzekker-i sâlim ise yalnız ref'i takdîrîdir …; başkası ise hepsi takdîrîdir: «oğlum», «adamlarım», «müslüman kadınlarım» gibi."
+  },
+  {
+   "id": "izhar:153.taqdiri.mahki",
+   "ar": "والثالث ما في آخره إعراب محكي …",
+   "book": "إظهار الأسرار (البركوي)",
+   "page": "153",
+   "source": "research/sources/izhar-al-asrar-matn-lithograph.txt:177",
+   "en": "The third is what carries at its end an ending quoted as it was …",
+   "tr": "Üçüncüsü, sonunda olduğu gibi aktarılan (mahkî) bir i'rab bulunandır …"
+  }
  ],
  "amil": "the second taqdīrī position: what is annexed to the speaker's yāʾ other than the dual — the sound masculine plural estimated in rafʿ only (مُسْلِمِيَّ from مُسْلِمُويَ), anything else in all three states (غُلَامِي، رِجَالِي، مُسْلِمَاتِي). The third: a cited iʿrāb at the end — a sentence become a name (تَأَبَّطَ شَرًّا), the Ḥijāzī's single word (مَنْ زَيْدًا؟ — دَعْنِي مِنْ تَمْرَتَانِ), every compound name whose second part the first governs (إِنَّ زَيْدًا، هَلْ زَيْدٌ، مِنْ زَيْدٍ) — not عَبْدِ اللهِ or مَضْرُوبٍ غُلَامُهُ, whose first part is lafẓī and whose second is busy with its cited iʿrāb — or a cited indeclinability (خَمْسَةَ عَشَرَ as a name).",
  "question": {
@@ -36,14 +57,30 @@
   ]
  },
  "plain": {
-  "en": "Two more places where the case vowel is only assumed: a noun with «my» attached (ghulām-ī looks the same in every case), and a word whose ending froze when it became a name or a quotation — Taʾabbaṭa Sharran, Inna Zaydan, or «khamsata ʿashara» as a name. ʿAbd Allāh differs: its first word still shows its case.",
-  "tr": "İ'râb harekesinin yalnız varsayıldığı iki yer daha: «-im» eklenmiş isim (gulâm-î «kölem» her hâlde aynı görünür) ve alem ya da alıntı olurken sonu donmuş söz — Teebbeta Şerran, İnne Zeyden ya da ad olarak kullanılan «hamsete aşere». Abdullah farklıdır: ilk sözcüğü i'râbını hâlâ gösterir."
+  "en": "Most nouns with «my», and sayings used as names, always sound the same.",
+  "tr": "Arapçada «-im» almış isimlerin çoğu ve isim yapılmış sözler hep aynı okunur."
  },
  "explanation": {
-  "en": "The second taqdīrī position is what is annexed to the speaker's yāʾ, other than the dual: if it is the sound masculine plural, its rafʿ alone is taqdīrī — جَاءَنِي مُسْلِمِيَّ, whose origin is مُسْلِمُويَ; if anything else, the whole is taqdīrī — غُلَامِي، رِجَالِي، مُسْلِمَاتِي. The third is what carries a cited iʿrāb at its end: either a sentence moved to name-hood — تَأَبَّطَ شَرًّا; or a single word in the Ḥijāzī's speech — مَنْ زَيْدًا؟ to one who said ضَرَبْتُ زَيْدًا, and دَعْنِي مِنْ تَمْرَتَانِ to one who said إِلَيَّ تَمْرَتَانِ (the Ottoman commentary quotes أَلَكَ تَمْرَتَانِ and دَعْنِي عَنْ تَمْرَتَانِ; the text keeps the lithograph); and likewise every compound name whose second part the first governs in iʿrāb — إِنَّ زَيْدًا، هَلْ زَيْدٌ، مِنْ زَيْدٍ, the last read with the commentary where the print is unvowelled — unlike عَبْدُ اللهِ and مَضْرُوبٌ غُلَامُهُ, whose first part is lafẓī according to the governor while the second is busy with its iʿrāb by citation; or a cited indeclinability — خَمْسَةَ عَشَرَ as a name, on the better-known view. The fourth to seventh positions follow.",
-  "tr": "Takdîrînin ikinci mevzii, tesniye dışında mütekellim yâsına muzâf olandır: cem'-i müzekker-i sâlim ise yalnız ref'i takdîrîdir — câenî müslimiyye, aslı müslimûye; başkası ise hepsi takdîrîdir — gulâmî, ricâlî, müslimâtî. Üçüncüsü sonunda hikâye edilen i'râb bulunandır: ya alemliğe nakledilmiş bir cümle — teebbeta şerran; ya Hicazlının sözünde bir müfred — darabtü Zeyden diyene men Zeyden?, ileyye temratâni diyene da'nî min temratâni (Osmanlı şerhi eleke temratâni ve da'nî an temratâni diye aktarır; metin litografiyi korur); ikinci cüzü birincinin i'râb bakımından ma'mûlü olan her mürekkep alem de böyledir — inne Zeyden, hel Zeydün, min Zeydin, sonuncusu baskı harekesiz olduğundan şerhle okunur — Abdullah ve madrûbun gulâmuhû'nun aksine, ki bunlarda birinci cüz âmile göre lafzî, ikincisi hikâye ile i'râbıyla meşguldür; ya da hikâye edilen bir binâ — en meşhur görüşe göre alem olan hamsete aşere. Dördüncüden yedinciye mevziler gelir."
+  "en": "A noun with «my», or a saying used as a name, always sounds the same.\n\nWith «my», or as a saying made into a name, a noun sounds the same everywhere.\n\nTwo more places where the case vowel is only assumed: a noun with «my» attached (ghulām-ī looks the same in every case), and a word whose ending froze when it became a name or a quotation — Taʾabbaṭa Sharran, Inna Zaydan, or «khamsata ʿashara» as a name. ʿAbd Allāh differs: its first word still shows its case.\n\nThe second taqdīrī position is what is annexed to the speaker's yāʾ, other than the dual: if it is the sound masculine plural, its rafʿ alone is taqdīrī — جَاءَنِي مُسْلِمِيَّ, whose origin is مُسْلِمُويَ; if anything else, the whole is taqdīrī — غُلَامِي، رِجَالِي، مُسْلِمَاتِي. The third is what carries a cited iʿrāb at its end: either a sentence moved to name-hood — تَأَبَّطَ شَرًّا; or a single word in the Ḥijāzī's speech — مَنْ زَيْدًا؟ to one who said ضَرَبْتُ زَيْدًا, and دَعْنِي مِنْ تَمْرَتَانِ to one who said إِلَيَّ تَمْرَتَانِ (the Ottoman commentary quotes أَلَكَ تَمْرَتَانِ and دَعْنِي عَنْ تَمْرَتَانِ; the text keeps the lithograph); and likewise every compound name whose second part the first governs in iʿrāb — إِنَّ زَيْدًا، هَلْ زَيْدٌ، مِنْ زَيْدٍ, the last read with the commentary where the print is unvowelled — unlike عَبْدُ اللهِ and مَضْرُوبٌ غُلَامُهُ, whose first part is lafẓī according to the governor while the second is busy with its iʿrāb by citation; or a cited indeclinability — خَمْسَةَ عَشَرَ as a name, on the better-known view. The fourth to seventh positions follow.",
+  "tr": "«-im» almış isim yahut isim yapılmış söz, Arapçada hep aynı okunur.\n\n«-im» almış isim yahut isim yapılmış söz, Arapçada her yerde aynı okunur.\n\nİ'râb harekesinin yalnız varsayıldığı iki yer daha: «-im» eklenmiş isim (gulâm-î «kölem» her hâlde aynı görünür) ve alem ya da alıntı olurken sonu donmuş söz — Teebbeta Şerran, İnne Zeyden ya da ad olarak kullanılan «hamsete aşere». Abdullah farklıdır: ilk sözcüğü i'râbını hâlâ gösterir.\n\nTakdîrînin ikinci mevzii, tesniye dışında mütekellim yâsına muzâf olandır: cem'-i müzekker-i sâlim ise yalnız ref'i takdîrîdir — câenî müslimiyye, aslı müslimûye; başkası ise hepsi takdîrîdir — gulâmî, ricâlî, müslimâtî. Üçüncüsü sonunda hikâye edilen i'râb bulunandır: ya alemliğe nakledilmiş bir cümle — teebbeta şerran; ya Hicazlının sözünde bir müfred — darabtü Zeyden diyene men Zeyden?, ileyye temratâni diyene da'nî min temratâni (Osmanlı şerhi eleke temratâni ve da'nî an temratâni diye aktarır; metin litografiyi korur); ikinci cüzü birincinin i'râb bakımından ma'mûlü olan her mürekkep alem de böyledir — inne Zeyden, hel Zeydün, min Zeydin, sonuncusu baskı harekesiz olduğundan şerhle okunur — Abdullah ve madrûbun gulâmuhû'nun aksine, ki bunlarda birinci cüz âmile göre lafzî, ikincisi hikâye ile i'râbıyla meşguldür; ya da hikâye edilen bir binâ — en meşhur görüşe göre alem olan hamsete aşere. Dördüncüden yedinciye mevziler gelir."
  },
  "examples": [
+  {
+   "ar": "قَالَ أَنَا يُوسُفُ وَهٰذَا أَخِي قَدْ مَنَّ اللهُ عَلَيْنَا إِنَّهُ مَنْ يَتَّقِ وَيَصْبِرْ فَإِنَّ اللهَ لَا يُضِيعُ أَجْرَ الْمُحْسِنِينَ",
+   "en": "He said: «I am Yūsuf and this is my brother; Allah has been gracious to us. Indeed whoever fears Allah and is patient — Allah does not let the reward of the doers of good go to waste.» (Yūsuf 12:90) — أَخِي «my brother» would end in «-u» here if «my» were not there.",
+   "tr": "Dedi: «Ben Yusuf'um, bu da kardeşim; Allah bize lütfetti. Kim sakınır ve sabrederse, şüphesiz Allah iyilik edenlerin mükâfatını zayi etmez.» (Yûsuf 12:90) — «benim» olmasaydı أَخِي «kardeşim» burada «-u» ile biterdi.",
+   "sourceStory": "qisas-al-nabiyyin-1",
+   "chapter": 21,
+   "sentence": "s24"
+  },
+  {
+   "ar": "فَقَالَ إِنَّمَا وَرِثْتُ هٰذَا الْمَالَ عَنْ آبَائِي",
+   "en": "He said: I only inherited this wealth from my fathers. — after عَنْ a noun ends in «-i»; آبَائِي sounds just the same as it would anywhere else.",
+   "tr": "Dedi ki: Ben bu malı yalnızca babalarımdan miras aldım. — عَنْ harfinden sonra isim «-i» ile biter; آبَائِي ise başka her yerde nasılsa burada da öyle okunur.",
+   "sourceStory": "al-abras-wa-al-aqra-wa-al-ama",
+   "chapter": 3,
+   "sentence": "s6"
+  },
   {
    "ar": "جَاءَنِي مُسْلِمِيَّ، أَصْلُهُ مُسْلِمُويَ",
    "en": "the sound plural annexed to the speaker's yāʾ",

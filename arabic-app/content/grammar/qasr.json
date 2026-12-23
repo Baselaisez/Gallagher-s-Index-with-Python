@@ -7,10 +7,31 @@
  },
  "level": 4,
  "group": "balagha",
+ "review": "pending-scholarly-review",
  "classicalSources": [
   "تلخيص المفتاح (القزويني) — علم المعاني",
   "مختصر السعد",
   "الكافية (ابن الحاجب)"
+ ],
+ "statement": [
+  {
+   "id": "talkhis:2-220.qasr",
+   "ar": "القصر حقيقي، وغير حقيقي …",
+   "book": "تلخيص المفتاح (الخطيب القزويني)",
+   "page": "2:220 (الشاملة)",
+   "source": "research/sources/bughyat-al-idah-talkhis-src.txt:3060",
+   "en": "Restriction is real or not real …",
+   "tr": "Kasr hakikîdir yahut hakikî değildir …"
+  },
+  {
+   "id": "talkhis:2-228.qasr.nafy",
+   "ar": "ومنها النفي والاستثناء؛ كقولك في قصر الموصوف على الصفة إفرادا: \"ما زيد إلا شاعر\" …",
+   "book": "تلخيص المفتاح (الخطيب القزويني)",
+   "page": "2:228 (الشاملة)",
+   "source": "research/sources/bughyat-al-idah-talkhis-src.txt:3108",
+   "en": "One of its ways is «not … but»; as when you say, to hold one man to one quality: «Zayd is nothing but a poet» …",
+   "tr": "Yollarından biri nefiy ve istisnâdır; bir kimseyi tek bir sıfata hasrederken «Zeyd ancak şairdir» demen gibi …"
+  }
  ],
  "plain": {
   "en": "The ways of saying «only this, and nothing else».",
@@ -21,6 +42,22 @@
   "tr": "Kasr, bir şeyi başka bir şeye hasretmektir: bu hükmü bu konuya, başkasına değil. Arapçada dört yolu vardır ve birbirinin yerine geçmezler. (1) NEFY VE İSTİSNÂ — مَا مُحَمَّدٌ إِلَّا رَسُولٌ. En kuvvetli ve en açık olanıdır; muhatap aksine kesin inandığında kullanılır, ispattan önce nefyeder. (2) إِنَّمَا — إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ. Daha yumuşaktır; hüküm zaten kabul edilmiş yahut kolay kabul edilir sayıldığında kullanılır, öncesinde nefy olmadan ispat eder. (3) TAKDÎM — normalde sonra gelecek olanı öne almak: إِيَّاكَ نَعْبُدُ mef'ûlü öne alır ve ibadeti böylece hasreder. (4) بَلْ، لَا، لَكِنْ gibi tashih yoluyla hasreden edatlar. Hangisinin seçildiğini okumak asıl hünerdir: hadis إِنَّمَا الْأَعْمَالُ der, çünkü kimse bunu inkâr etmiyordu; âyet ise insanların tam da bunu yaptığı bir anda مَا مُحَمَّدٌ إِلَّا رَسُولٌ der."
  },
  "examples": [
+  {
+   "ar": "لَا تَعْبُدُوا إِلَّا إِيَّاهُ",
+   "en": "«Worship none but Him.» (Yūsuf 12:40) — «not … but Him»: لَا and إِلَّا together mean «only».",
+   "tr": "«O'ndan başkasına kulluk etmeyin.» (Yûsuf 12:40) — لَا ve إِلَّا birlikte «yalnız» demektir: yalnız O'na.",
+   "sourceStory": "qisas-al-nabiyyin-1",
+   "chapter": 13,
+   "sentence": "s36"
+  },
+  {
+   "ar": "فَقَالُوا إِنَّمَا أَنْتَ مِنَ الْمُسَحَّرِينَ",
+   "en": "So they said: «You are only one of the bewitched» (26:153). — one word is enough here: إِنَّمَا «only».",
+   "tr": "Dediler: «Sen ancak büyülenmişlerdensin» (26:153). — burada bir kelime yeter: إِنَّمَا «ancak, yalnız».",
+   "sourceStory": "qisas-al-nabiyyin-2",
+   "chapter": 35,
+   "sentence": "s9"
+  },
   {
    "ar": "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ.",
    "en": "Deeds are only by intentions — إِنَّمَا, affirming what nobody was contesting.",

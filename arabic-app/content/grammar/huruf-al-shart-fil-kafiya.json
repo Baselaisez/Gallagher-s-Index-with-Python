@@ -7,9 +7,30 @@
  },
  "level": 4,
  "group": "nahw",
+ "review": "pending-scholarly-review",
  "classicalSources": [
   "الكافية لابن الحاجب — حروف الشرط إن ولو وأما؛ إن للاستقبال وإن دخلت على الماضي؛ لو للماضي وإن دخلت على المضارع؛ لو أنك بالفتح",
   "ضياء صونغور اوغلى — دفتر الكافية: إن ولو تدخلان على الفعل لفظا أو تقديرا؛ أنّ مع اسمها وخبرها فاعل فعل مقدر؛ الفعل موضع اسم الفاعل كالعوض؛ الخبر الجامد جائز"
+ ],
+ "statement": [
+  {
+   "id": "kafiya:55.shart.in-law",
+   "ar": "(إن) للاستقبال وإن دخل على الماضي، و (لو) عكسه.",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "55",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:918",
+   "en": "«In» is for the future, even when it comes before a past verb, and «law» is the opposite.",
+   "tr": "«İn», mâzînin başına gelse bile gelecek içindir; «lev» bunun aksidir."
+  },
+  {
+   "id": "kafiya:55.shart.fil",
+   "ar": "ويلزمان الفعل لفظا أو تقديرا …",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "55",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:919",
+   "en": "Both must have a verb, spoken or understood …",
+   "tr": "İkisi de, söylenmiş yahut takdir edilmiş bir fiil ister …"
+  }
  ],
  "question": {
   "en": [
@@ -30,14 +51,30 @@
   ]
  },
  "plain": {
-  "en": "Two «if» words. In points forward: even a past-tense verb after it means the future. Law points backward: even a present-tense verb after it means «had you…». Both want a verb right after them, so when a noun comes instead, a verb is understood — and that is why you say law anna, with a fatha.",
-  "tr": "İki «eğer». İn ileriyi gösterir: ardındaki mâzî bile gelecek demektir. Lev geriyi gösterir: ardındaki muzâri bile «-seydin» demektir. İkisi de hemen ardında fiil ister; isim gelince fiil anlaşılır — lev enne'nin fethayla söylenmesi bundandır."
+  "en": "إِنْ «if» looks ahead; لَوْ «if» usually speaks of what did not happen.",
+  "tr": "إِنْ «-se» ileriye bakar; لَوْ «-seydi» çoğu zaman olmamış bir şeyi anlatır."
  },
  "explanation": {
-  "en": "The Kafiya's conditional letters, with the notebook's two symmetrical rules (إِنْ future, لَوْ past, each against the verb's own tense) and the consequence the notebook draws from «they enter on a verb, stated or implied»: the fatḥa of لَوْ أَنَّ, the preference for a verb in the khabar as compensation for the dropped one, and the licence of the rigid khabar. The Qur'anic citations are 9:6 (cited to the span the notebook cites, with the explaining verb named in the iʿrāb) and 31:27. The chapter closes at the point where the notebook turns to the oath meeting the condition, which is the next chapter.",
-  "tr": "Kâfiye'nin şart harfleri, defterin iki simetrik kuralıyla (إِنْ gelecek, لَوْ geçmiş, her biri fiilin kendi zamanına karşı) ve defterin «lafzen ya da takdiren bir fiile girerler»den çıkardığı sonuçla: لَوْ أَنَّ'nin fethası, hazfedilen fiile karşılık haberde fiil tercihi ve câmid haberin cevazı. Kur'ân iktibasları 9:6 (defterin iktibas ettiği aralıkla, açıklayan fiil i'râbda adlandırılarak) ve 31:27'dir. Bâb, defterin kasemin şartla buluşmasına döndüğü yerde biter; o bir sonraki bâbdır."
+  "en": "Two «if» words. In points forward: even a past-tense verb after it means the future. Law points backward: even a present-tense verb after it means «had you…». Both want a verb right after them, so when a noun comes instead, a verb is understood — and that is why you say law anna, with a fatha.\n\nThe Kafiya's conditional letters, with the notebook's two symmetrical rules (إِنْ future, لَوْ past, each against the verb's own tense) and the consequence the notebook draws from «they enter on a verb, stated or implied»: the fatḥa of لَوْ أَنَّ, the preference for a verb in the khabar as compensation for the dropped one, and the licence of the rigid khabar. The Qur'anic citations are 9:6 (cited to the span the notebook cites, with the explaining verb named in the iʿrāb) and 31:27. The chapter closes at the point where the notebook turns to the oath meeting the condition, which is the next chapter.",
+  "tr": "İki «eğer». İn ileriyi gösterir: ardındaki mâzî bile gelecek demektir. Lev geriyi gösterir: ardındaki muzâri bile «-seydin» demektir. İkisi de hemen ardında fiil ister; isim gelince fiil anlaşılır — lev enne'nin fethayla söylenmesi bundandır.\n\nKâfiye'nin şart harfleri, defterin iki simetrik kuralıyla (إِنْ gelecek, لَوْ geçmiş, her biri fiilin kendi zamanına karşı) ve defterin «lafzen ya da takdiren bir fiile girerler»den çıkardığı sonuçla: لَوْ أَنَّ'nin fethası, hazfedilen fiile karşılık haberde fiil tercihi ve câmid haberin cevazı. Kur'ân iktibasları 9:6 (defterin iktibas ettiği aralıkla, açıklayan fiil i'râbda adlandırılarak) ve 31:27'dir. Bâb, defterin kasemin şartla buluşmasına döndüğü yerde biter; o bir sonraki bâbdır."
  },
  "examples": [
+  {
+   "ar": "وَإِنْ عَمِلْتَ عَشْرَ سِنِينَ فَذَلِكَ خَيْرٌ",
+   "en": "«And if you work ten years, that is better.» — عَمِلْتَ is a past verb, yet after إِنْ it speaks of the years to come.",
+   "tr": "«On yıl çalışırsan, bu daha iyidir.» — عَمِلْتَ mâzî fiildir, ama إِنْ'den sonra gelecek yılları anlatır.",
+   "sourceStory": "musa-fi-madyan",
+   "chapter": 4,
+   "sentence": "s3"
+  },
+  {
+   "ar": "وَقَالُوا لَوْ شَاءَ اللهُ لَأَنْزَلَ مَلَائِكَةً مَا سَمِعْنَا بِهٰذَا فِي آبَائِنَا الْأَوَّلِينَ",
+   "en": "And they said: «had God willed, He would have sent down angels; we never heard of this among our forefathers». — they mean: He did not will it, and no angels came.",
+   "tr": "Ve dediler: «Allah dileseydi melekler indirirdi; biz bunu önceki atalarımızdan işitmedik». — demek istedikleri: dilemedi, melek de inmedi.",
+   "sourceStory": "qisas-al-nabiyyin-2",
+   "chapter": 6,
+   "sentence": "s15"
+  },
   {
    "ar": "إِنْ أَكْرَمْتَنِي أَكْرَمْتُكَ",
    "en": "In: a past verb read as future.",

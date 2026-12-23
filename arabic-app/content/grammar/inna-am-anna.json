@@ -7,15 +7,32 @@
  },
  "level": 3,
  "group": "nahw",
+ "review": "pending-scholarly-review",
  "classicalSources": [
   "قطر الندى (ابن هشام)",
   "مغني اللبيب (ابن هشام)",
   "الكافية (ابن الحاجب)"
  ],
- "plain": {
-  "en": "Same particle, two vowels. Where the clause STANDS ON ITS OWN, the hamza takes kasra: إِنَّ. Where the clause can be melted into a masdar and slotted into the outer sentence, it takes fatha: أَنَّ.",
-  "tr": "Aynı harf, iki hareke. Cümle KENDİ BAŞINA duruyorsa hemze kesralıdır: إِنَّ. Cümle bir masdara dönüştürülüp dış cümleye yerleşebiliyorsa fethalıdır: أَنَّ."
- },
+ "statement": [
+  {
+   "id": "kafiya:52.anna.mufrad",
+   "ar": "(أنّ) مع جملتها في حكم المفرد، ومن ثمّ وجب الكسر في موضع الجمل، والفتح فى موضع المفرد.",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "52",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:853",
+   "en": "«Anna» with its sentence counts as a single word; hence the kasra is required where a sentence stands, and the fatḥa where a single word stands.",
+   "tr": "«Enne», cümlesiyle birlikte tek kelime hükmündedir; bu yüzden cümle yerinde kesre, tek kelime yerinde fetha vâcib olur."
+  },
+  {
+   "id": "kafiya:52.inna.kasr",
+   "ar": "فكسرت ابتداء، وبعد القول، وبعد الموصول.",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "52",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:854",
+   "en": "So it has the kasra at the beginning, after «say», and after the relative noun.",
+   "tr": "Buna göre başta, «demek» fiilinden sonra ve ism-i mevsûlden sonra kesrelenir."
+  }
+ ],
  "question": {
   "tr": [
    "Cümlenin başında mı? → إِنَّ",
@@ -28,11 +45,39 @@
    "Replaceable by a masdar ('that…')? → أَنَّ"
   ]
  },
+ "plain": {
+  "en": "إِنَّ usually opens a sentence; أَنَّ «that» stands inside one: «I heard that he is ill».",
+  "tr": "إِنَّ çoğu zaman cümleyi açar; أَنَّ cümlenin içinde durur: «hasta olduğunu duydum»."
+ },
  "explanation": {
-  "en": "Ibn Hisham's rule in Qatr al-Nada: the hamza takes KASRA (إِنَّ) wherever the clause cannot be traded for a masdar — at the very start of speech (إِنَّ طَرِيقَ النَّجَاةِ...), after قَالَ and the qawl family (قَالَ إِنَّ اللهَ قَادِرٌ — the saying is quoted whole, not melted down), after the oath (وَاللهِ إِنَّ...), at the head of a sila clause, and before a khabar carrying the lam (إِنَّ زَيْدًا لَقَائِمٌ). It takes FATHA (أَنَّ) wherever the clause DOES stand as a masdar in the outer sentence — as fa'il (بَلَغَنِي أَنَّكَ مُسَافِرٌ = بَلَغَنِي سَفَرُكَ), as maf'ul after verbs of knowing (عَلِمْتُ أَنَّ اللهَ قَادِرٌ = عَلِمْتُ قُدْرَةَ اللهِ), or after a jarr letter. So the learner's working test: sentence-initial → kasra; after a verb → usually fatha, EXCEPT the qawl verbs, which keep kasra because speech is reported, not nominalized. Turkish gives the fatha away: أَنَّ renders as -dığını/-diğini.",
-  "tr": "İbn Hişâm'ın Katrü'n-Nedâ'daki kaidesi: cümle bir masdarla DEĞİŞTİRİLEMİYORSA hemze KESRALIDIR (إِنَّ) — kelâmın başında (إِنَّ طَرِيقَ النَّجَاةِ...), «قَالَ» ve kavil fiillerinden sonra (قَالَ إِنَّ اللهَ قَادِرٌ — söz olduğu gibi aktarılır, masdara erimez), kasemden sonra (وَاللهِ إِنَّ...), sıla cümlesinin başında ve haberi lâm taşıyorken (إِنَّ زَيْدًا لَقَائِمٌ). Cümle dış cümleye bir MASDAR olarak yerleşiyorsa hemze FETHALIDIR (أَنَّ) — fâil olarak (بَلَغَنِي أَنَّكَ مُسَافِرٌ = بَلَغَنِي سَفَرُكَ), bilme fiillerinden sonra mef'ûl olarak (عَلِمْتُ أَنَّ اللهَ قَادِرٌ = عَلِمْتُ قُدْرَةَ اللهِ) veya cer harfinden sonra. Talebenin pratik testi: cümle başında → kesra; fiilden sonra → çoğunlukla fetha, İSTİSNASI kavil fiilleridir — onlardan sonra kesra kalır. Türkçe fethayı ele verir: أَنَّ, -dığını/-diğini diye çevrilir."
+  "en": "Same particle, two vowels. Where the clause STANDS ON ITS OWN, the hamza takes kasra: إِنَّ. Where the clause can be melted into a masdar and slotted into the outer sentence, it takes fatha: أَنَّ.\n\nIbn Hisham's rule in Qatr al-Nada: the hamza takes KASRA (إِنَّ) wherever the clause cannot be traded for a masdar — at the very start of speech (إِنَّ طَرِيقَ النَّجَاةِ...), after قَالَ and the qawl family (قَالَ إِنَّ اللهَ قَادِرٌ — the saying is quoted whole, not melted down), after the oath (وَاللهِ إِنَّ...), at the head of a sila clause, and before a khabar carrying the lam (إِنَّ زَيْدًا لَقَائِمٌ). It takes FATHA (أَنَّ) wherever the clause DOES stand as a masdar in the outer sentence — as fa'il (بَلَغَنِي أَنَّكَ مُسَافِرٌ = بَلَغَنِي سَفَرُكَ), as maf'ul after verbs of knowing (عَلِمْتُ أَنَّ اللهَ قَادِرٌ = عَلِمْتُ قُدْرَةَ اللهِ), or after a jarr letter. So the learner's working test: sentence-initial → kasra; after a verb → usually fatha, EXCEPT the qawl verbs, which keep kasra because speech is reported, not nominalized. Turkish gives the fatha away: أَنَّ renders as -dığını/-diğini.",
+  "tr": "Aynı harf, iki hareke. Cümle KENDİ BAŞINA duruyorsa hemze kesralıdır: إِنَّ. Cümle bir masdara dönüştürülüp dış cümleye yerleşebiliyorsa fethalıdır: أَنَّ.\n\nİbn Hişâm'ın Katrü'n-Nedâ'daki kaidesi: cümle bir masdarla DEĞİŞTİRİLEMİYORSA hemze KESRALIDIR (إِنَّ) — kelâmın başında (إِنَّ طَرِيقَ النَّجَاةِ...), «قَالَ» ve kavil fiillerinden sonra (قَالَ إِنَّ اللهَ قَادِرٌ — söz olduğu gibi aktarılır, masdara erimez), kasemden sonra (وَاللهِ إِنَّ...), sıla cümlesinin başında ve haberi lâm taşıyorken (إِنَّ زَيْدًا لَقَائِمٌ). Cümle dış cümleye bir MASDAR olarak yerleşiyorsa hemze FETHALIDIR (أَنَّ) — fâil olarak (بَلَغَنِي أَنَّكَ مُسَافِرٌ = بَلَغَنِي سَفَرُكَ), bilme fiillerinden sonra mef'ûl olarak (عَلِمْتُ أَنَّ اللهَ قَادِرٌ = عَلِمْتُ قُدْرَةَ اللهِ) veya cer harfinden sonra. Talebenin pratik testi: cümle başında → kesra; fiilden sonra → çoğunlukla fetha, İSTİSNASI kavil fiilleridir — onlardan sonra kesra kalır. Türkçe fethayı ele verir: أَنَّ, -dığını/-diğini diye çevrilir."
  },
  "examples": [
+  {
+   "ar": "إِنَّ الْعِلْمَ نَافِعٌ",
+   "en": "Truly knowledge is beneficial. — at the head of the sentence: إِنَّ.",
+   "tr": "Şüphesiz ilim faydalıdır. — cümlenin başında: إِنَّ.",
+   "sourceStory": "jumal-al-tadrib",
+   "chapter": 2,
+   "sentence": "s7"
+  },
+  {
+   "ar": "سَمِعْتُ أَنَّ الْمُعَلِّمَ مَرِيضٌ",
+   "en": "I heard that the teacher is ill. — what did I hear? All that follows is one thing heard, so it is أَنَّ.",
+   "tr": "Muallimin hasta olduğunu işittim. — ne duydum? Arkasından gelenin tamamı duyulan bir tek şeydir; bu yüzden أَنَّ olur.",
+   "sourceStory": "jumal-al-tadrib",
+   "chapter": 3,
+   "sentence": "s3"
+  },
+  {
+   "ar": "قَالَتِ الْبِنْتُ إِنَّ الْكِتَابَ جَدِيدٌ",
+   "en": "The girl said: truly the book is new. — after «said» the words themselves begin, so it is إِنَّ.",
+   "tr": "Kız, kitap yenidir, dedi. — «dedi»den sonra sözün kendisi başlar; bu yüzden إِنَّ olur.",
+   "sourceStory": "jumal-al-tadrib",
+   "chapter": 3,
+   "sentence": "s5"
+  },
   {
    "ar": "إِنَّ طَرِيقَ النَّجَاةِ هُوَ مُتَابَعَةُ أَهْلِ السُّنَّةِ وَالْجَمَاعَةِ.",
    "en": "Sentence-initial — nothing before it to melt into: KASRA.",
