@@ -3552,10 +3552,9 @@ table.irab-sheet td.w small { display: block; overflow-wrap: anywhere; }
 /* a premium story: one gold lozenge after the length (the card's label says «Premium») */
 #story.rows368 .cd368 .chip.ac368.pr { font-size: 0; } #story.rows368 .cd368 .chip.ac368.pr::before { content: "\25C6"; font-size: .56rem; color: var(--gold); }
 #story.rows368 .cd368 .chip.newchip { position: absolute; z-index: 2; top: var(--s1); inset-inline-end: var(--s1); padding: 0 5px; border-radius: var(--r-full); font: 700 .625rem/1.5 var(--ui-font); background: var(--accent); color: var(--accent-ink); }
-/* read: a check; in progress: the ring (the story in hand: the accent's) — on the picture's corner */
-.ok368, .rg368 { position: absolute; z-index: 2; inset-block-end: var(--s1); inset-inline-end: var(--s1); width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--panel); box-shadow: 0 0 0 1px var(--line); }
+/* read: a check on the picture's corner; in progress: the bar at its foot (v377-ART) */
+.ok368 { position: absolute; z-index: 2; inset-block-end: var(--s1); inset-inline-end: var(--s1); width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--panel); box-shadow: 0 0 0 1px var(--line); }
 .ok368 { background: var(--ok); color: var(--panel); box-shadow: 0 0 0 1.5px var(--panel); } .ok368 svg { width: 13px; height: 13px; }
-.rg368 .ring366 { width: 18px; height: 18px; } .rg368.cur .ring366 .fg { stroke: var(--accent); } .rg368.cur { box-shadow: 0 0 0 2px var(--accent); }
 /* the dark themes dim the tile and its picture a little (never inverted): one flat veil under the marks */
 :root[data-theme="dark"] .cv369::after, :root[data-theme="gece"] .cv369::after { content: ""; position: absolute; z-index: 1; inset: 0; background: rgba(10, 14, 22, .2); pointer-events: none; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme]) .cv369::after { content: ""; position: absolute; z-index: 1; inset: 0; background: rgba(10, 14, 22, .2); pointer-events: none; } }
@@ -3814,7 +3813,10 @@ body:not(.lib-mode) header.app.has377::before { display: none; } header.app.has3
 .rh-st.here:not(.bare) + .rh-st::after { background: linear-gradient(transparent, color-mix(in srgb, var(--panel) 22%, transparent) 80px); }
 /* the opening (first visit, and «watch again»): a lantern is lit, a book opens, the painted road rises out of it. Seven still pictures, moved by transform and opacity only; the markup and the clock are in the small script at the head of the body */
 #op377 { position: fixed; inset: 0; z-index: 3000; overflow: hidden; background: #0d2224; perspective: 900px; transition: opacity .3s ease; cursor: pointer; direction: ltr; -webkit-tap-highlight-color: transparent; }
-#op377.bye { opacity: 0; pointer-events: none; } #op377 * { position: absolute; pointer-events: none; } #op377 img { display: block; max-width: none; }
+#op377.bye { opacity: 0; pointer-events: none; }
+/* the app is ready before the scene has ended: its last picture at once, fading over a page that can already be used */
+#op377.end { pointer-events: none; animation: op-z .5s ease-in .16s both; } #op377.end .o-r { animation: op-q .16s ease-out both; } #op377.end .o-s, #op377.end .o-n { animation: none; opacity: 1; } #op377.end .o-x { display: none; }
+@keyframes op-z { to { opacity: 0; } } @keyframes op-q { from { opacity: 0; transform: translate(-50%, -50%) scale(1); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } } #op377 * { position: absolute; pointer-events: none; } #op377 img { display: block; max-width: none; }
 #op377 .o-t { inset: 60% 0 0; background: linear-gradient(#3b2a1c, #1d1510 70%); } #op377 .o-w { inset: 0 0 40%; background: linear-gradient(#0a1a1c, #14383a); }
 #op377 .o-g { left: 50%; top: 52%; width: 900px; height: 900px; margin: -450px 0 0 -545px; background: radial-gradient(closest-side, rgba(255, 196, 104, .62), rgba(226, 142, 58, .26) 42%, transparent); opacity: 0; }
 #op377 .o-l { left: 50%; top: 64%; width: 132px; height: 228px; margin: -222px 0 0 -160px; } #op377 .o-l img { left: 0; top: 0; width: 132px; } #op377 .o-l .o-f { top: 75.4px; opacity: 0; }
@@ -3837,8 +3839,7 @@ body:not(.lib-mode) header.app.has377::before { display: none; } header.app.has3
 .fr377 { position: absolute; z-index: 1; inset: 0; pointer-events: none; background: var(--fr377) center / 100% 100% no-repeat; }
 :root { --fr377: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none'%3E%3Cg stroke='%23241a0c' stroke-opacity='.42' stroke-width='5.2'%3E%3Crect x='5' y='5' width='110' height='110' rx='6'/%3E%3C/g%3E%3Crect x='5' y='5' width='110' height='110' rx='6' stroke='%23e3b65f' stroke-width='2.6'/%3E%3Crect x='9.4' y='9.4' width='101.200' height='101.200' rx='3' stroke='%23f6e3b0' stroke-width='.8'/%3E%3Cg fill='%23e3b65f' stroke='%23241a0c' stroke-opacity='.45' stroke-width='.7'%3E%3Cpath id='a' d='M5 5h25c-3 5-7 6-11 6 1 5-3 9-8 8 0 4-1 8-6 11z'/%3E%3Cpath d='M115 5v25c-5-3-6-7-6-11-5 1-9-3-8-8-4 0-8-1-11-6z'/%3E%3Cpath d='M5 115V90c5 3 6 7 6 11 5-1 9 3 8 8 4 0 8 1 11 6z'/%3E%3C/g%3E%3C/svg%3E"); }
 #story.rows368 .cd368 .ok368 { width: 26px; height: 26px; background: radial-gradient(circle at 35% 30%, #f8e2a6, #dba94e 60%, #b9822f); color: #2a1d0b; box-shadow: 0 0 0 1.5px #2a1d0b, 0 0 0 3px #f6e3b0; inset-block-end: 6px; inset-inline-end: 6px; } #story.rows368 .cd368 .ok368 svg { width: 15px; height: 15px; }
-.pb377 { position: absolute; z-index: 1; inset: auto 0 0; height: 5px; background: rgba(23, 63, 67, .62); pointer-events: none; } .pb377 i { display: block; height: 100%; transform-origin: 0 50%; background: #f0c465; }
-#story.rows368 .cd368 .rg368 { inset-block-end: 9px; }
+.pb377 { position: absolute; z-index: 1; inset: auto 0 0; height: 8px; border-top: 1px solid #10292b; background: #173f43; pointer-events: none; } .pb377 i { display: block; height: 100%; transform-origin: 0 50%; background: #f4c763; }
 .won377 { animation: won377 .7s var(--ease) both; } @keyframes won377 { from { opacity: 0; transform: scale(1.18); } 55% { opacity: 1; } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { #story.rows368 .cd368 .cover { transition: none; transform: none !important; } .cd368.press377 .cover::before, .won377 { animation: none !important; content: none; } }
 .rest377 { padding-top: var(--s4); } .rest377::before { display: none; } .rest377 > img { display: block; width: 160px; height: 160px; margin: 0 auto var(--s4); border-radius: var(--r-md); }
@@ -3846,15 +3847,15 @@ body:not(.lib-mode) header.app.has377::before { display: none; } header.app.has3
 </style>
 
 <div class="readbar" id="readbar" aria-hidden="true"><div></div></div>
-<script id="op377js">/* (v377-ART) the opening: it plays WHILE the app loads (first visit) and leaves the moment the app is ready, at a tap or a key, or at its own end */
-(function(){ var F = /*OP377[*/["pictures/rihle-1-636d58b8a9.avif", "pictures/rihle-2-8aa7911577.avif", "pictures/rihle-3-bb97d1a888.avif", "pictures/open-lamp-15c515eb3e.avif", "pictures/open-flame-eefa1fbe66.avif", "pictures/open-cover-99172fe640.avif", "pictures/open-page-8c0a548751.avif"]/*]OP377*/;
+<script id="op377js">/* (v377-ART) the opening: it plays WHILE the app loads (first visit) and goes over to its last picture, fading, the moment the app is ready; a tap or a key ends it; else its own end */
+(function(){ var F = /*OP377[*/["pictures/rihle-1-636d58b8a9.avif", "pictures/rihle-2-8aa7911577.avif", "pictures/rihle-3-bb97d1a888.avif", "pictures/open-lamp-15c515eb3e.avif", "pictures/open-flame-eefa1fbe66.avif", "pictures/open-cover-3fd6d5ce5c.avif", "pictures/open-page-8c0a548751.avif"]/*]OP377*/;
 window.__op377 = function(again){ var c = navigator.connection, D = document, s; if (!F.length || location.protocol === "file:" || window.Capacitor || (c && c.saveData) || matchMedia("(prefers-reduced-motion: reduce)").matches || D.getElementById("op377")) return;
   try { if (!again && (localStorage.getItem("qissa-welcomed") === "1" || localStorage.getItem("qissa-op377") || location.hash || JSON.parse(localStorage.getItem("qissa-fx376") || "{}").fx === 0)) return; localStorage.setItem("qissa-op377", "1"); s = localStorage.getItem("qissa-lang"); } catch (e) { return; }
   var i = function(n, k){ return '<img alt="" fetchpriority="low" src="' + F[n] + '"' + (k ? ' class="' + k + '"' : "") + ">"; }, d = D.createElement("div"); d.id = "op377"; d.setAttribute("aria-hidden", "true");
   d.innerHTML = '<div class="o-w"></div><div class="o-t"></div><div class="o-l">' + i(3) + i(4, "o-f") + '</div><div class="o-b">' + i(6) + '<div class="o-c">' + i(5) + i(6, "o-k") + '</div></div><div class="o-g"></div><div class="o-r">' + i(0) + i(1) + i(2) + '</div><div class="o-s"></div><div class="o-n" lang="ar">قِصَّة<span lang="en">QISSA</span></div><div class="o-x">' + ((s || navigator.language || "").slice(0, 2) === "tr" ? "Geç" : "Skip") + "</div>";
-  var over = 0, key = function(){ bye(); }, bye = function(){ if (over) return; over = 1; removeEventListener("keydown", key); d.classList.add("bye"); setTimeout(function(){ d.remove(); }, 320); };
-  d.addEventListener("click", bye); addEventListener("keydown", key); if (!again) window.__op377bye = bye; D.body.appendChild(d);
-  Promise.all([].map.call(d.querySelectorAll("img"), function(m){ return m.decode ? m.decode() : 1; })).then(function(){ if (over) return; d.classList.add("go"); setTimeout(bye, 2900); }, bye); setTimeout(function(){ if (!d.classList.contains("go")) bye(); }, 1500); };
+  var over = 0, key = function(){ bye(); }, bye = function(ready){ if (over) return; over = 1; removeEventListener("keydown", key); var e = ready === 1 && d.classList.contains("go"); if (e) { d.classList.remove("go"); d.classList.add("end"); } else d.classList.add("bye"); setTimeout(function(){ d.remove(); }, e ? 700 : 320); };
+  d.addEventListener("click", key); addEventListener("keydown", key); if (!again) window.__op377bye = bye; D.body.appendChild(d);
+  Promise.all([].map.call(d.querySelectorAll("img"), function(m){ return m.decode ? m.decode() : 1; })).then(function(){ if (over) return; d.classList.add("go"); setTimeout(key, 2900); }, key); setTimeout(function(){ if (!d.classList.contains("go")) bye(); }, 1500); };
 window.__op377(); })();</script>
 <div class="wrap">
   <header class="app">
@@ -55004,7 +55005,7 @@ function bootWithData(){
   hydrateStories148();   // (wave 148) the bodies become lazy getters before anything reads a story
   BODY341.init();        // (v341-S) the hosted copy's bodies arrive after the door, in slices
   window.__qissaBootedAt = performance.now();   // the moment the stories are in — the speed gate reads it
-  if (window.__op377bye) window.__op377bye();   // (v377-ART) the opening never keeps the reader from a shelf that is ready
+  if (window.__op377bye) window.__op377bye(1);   // (v377-ART) the shelf is ready: the opening shows its last picture and fades, the page under it already takes the taps
   document.body.classList.remove("data-pending");
   if (STORIES.length === 1) openStory(STORIES[0]); else renderLibrary();
   if (PENDING_OPEN) { const st = STORIES.find(x => x.id === PENDING_OPEN); PENDING_OPEN = null; if (st) openStory(st); }
@@ -59461,8 +59462,7 @@ const Door368 = {
   inner(st, m){ const U = ui(), E = this.E, head = `<div class="t" lang="ar" dir="rtl">${Door369.cut(st)}</div><div class="s">${T(st.subtitle) || T(st.title) || ""}</div>`;
     if (this.skel) return `${Door369.cover(st, m, "")}${head}<div class="meta-row">${this.lvChip(st)}<span class="chip len368">${U.len368.replace("{n}", st.sentences || 0)}</span><span class="chip ch368">${st.chapters} ${U.chaptersWord}</span></div>`;
     const { total, read } = storyStats(st), nw = storyNewWords(st, this.have), done = !!total && read === total, part = read > 0 && !done, fw = isFreeThisWeek(st);
-    const mark = done ? `<span class="ok368" role="img" aria-label="${E(U.finishedLbl)}">${IconSet.svg("check", true)}</span>`
-      : part ? `<span class="rg368${st.id === state.lastRead ? " cur" : ""}" role="img" aria-label="${E(U.p366Story.replace("{r}", read).replace("{n}", total))}">${Vis366.ringSvg(read, total)}</span>` : "";
+    const mark = done ? `<span class="ok368" role="img" aria-label="${E(U.finishedLbl)}">${IconSet.svg("check", true)}</span>` : "";   // (v377-ART) a story in hand: one mark, the bar (Card377.mark)
     return `${Door369.cover(st, m, Card377.mark(st, read, total) /* (v377-ART) */ + mark)}${head}<div class="meta-row${fw ? " fw" : ""}">${isNewStory(st) ? `<span class="chip newchip">${U.newBadge}</span>` : ""}${srcName(st) ? `<span class="chip src">${srcName(st)}</span>` : ""}${this.lvChip(st)}` +
       `<span class="chip len368">${U.len368.replace("{n}", total)}</span>${done ? "" : Next378.chip(st) /* (v376-GAM) */}<span class="chip ch368">${chapterCount148(st)} ${U.chaptersWord}</span><span class="chip ac368${st.access === "premium" ? " pr" : ""}">${accessLabel(st)}</span>${fw ? `<span class="chip freeweek">${U.freeWeek}</span>` : ""}` +
       `${done ? `<span class="chip done">✓ ${U.finishedLbl}</span>` : `<span class="chip rd368">${read}/${total} ${U.readLbl}</span>`}${nw ? `<span class="chip newwords">${U.newWordsChip.replace("{n}", nw)}</span>` : ""}</div>` +
@@ -60609,7 +60609,7 @@ Object.assign(L.tr, { jy376No: "Doğrusu", jy376Run: "{n} doğru üst üste", jy
 // shows them is open and its words are on it. None in the one-file reader, in the APK or on data-saver: there every place keeps what is drawn without it.
 // SCENES377 (content/scenes.json, written by tools/build_prototype.py): f = name → file, s = story id → name.
 // __SCENES377_START__
-const SCENES377 = {"f":{"scene-al-asad-wa-al-far":"pictures/scene-al-asad-wa-al-far-0c53d9551d.avif","scene-al-ghurab-wa-al-thalab":"pictures/scene-al-ghurab-wa-al-thalab-eb62354b5f.avif","scene-ashab-al-kahf":"pictures/scene-ashab-al-kahf-524b3dac04.avif","rihle-1":"pictures/rihle-1-636d58b8a9.avif","rihle-2":"pictures/rihle-2-8aa7911577.avif","rihle-3":"pictures/rihle-3-bb97d1a888.avif","rihle-4":"pictures/rihle-4-7209a61a86.avif","rihle-5":"pictures/rihle-5-88030d93be.avif","rihle-6":"pictures/rihle-6-1b9086e023.avif","rest":"pictures/rest-7a56633458.webp","open-lamp":"pictures/open-lamp-15c515eb3e.avif","open-flame":"pictures/open-flame-eefa1fbe66.avif","open-cover":"pictures/open-cover-99172fe640.avif","open-page":"pictures/open-page-8c0a548751.avif"},"s":{"al-asad-wa-al-far":"scene-al-asad-wa-al-far","al-ghurab-wa-al-thalab":"scene-al-ghurab-wa-al-thalab","ashab-al-kahf":"scene-ashab-al-kahf"}};
+const SCENES377 = {"f":{"scene-al-asad-wa-al-far":"pictures/scene-al-asad-wa-al-far-0c53d9551d.avif","scene-al-ghurab-wa-al-thalab":"pictures/scene-al-ghurab-wa-al-thalab-eb62354b5f.avif","scene-ashab-al-kahf":"pictures/scene-ashab-al-kahf-524b3dac04.avif","rihle-1":"pictures/rihle-1-636d58b8a9.avif","rihle-2":"pictures/rihle-2-8aa7911577.avif","rihle-3":"pictures/rihle-3-bb97d1a888.avif","rihle-4":"pictures/rihle-4-7209a61a86.avif","rihle-5":"pictures/rihle-5-88030d93be.avif","rihle-6":"pictures/rihle-6-1b9086e023.avif","rest":"pictures/rest-7a56633458.webp","open-lamp":"pictures/open-lamp-15c515eb3e.avif","open-flame":"pictures/open-flame-eefa1fbe66.avif","open-cover":"pictures/open-cover-3fd6d5ce5c.avif","open-page":"pictures/open-page-8c0a548751.avif"},"s":{"al-asad-wa-al-far":"scene-al-asad-wa-al-far","al-ghurab-wa-al-thalab":"scene-al-ghurab-wa-al-thalab","ashab-al-kahf":"scene-ashab-al-kahf"}};
 // __SCENES377_END__
 const Scene377 = {
   QUIET: /quran|hadith|deeds-are|tafsir/i,
@@ -60636,7 +60636,7 @@ const Card377 = {
   still(){ return !Fx376.get().fx || matchMedia("(prefers-reduced-motion: reduce)").matches; },
   // done: the frame; in hand: the bar. A story finished since its card was last drawn: the frame settles into place, except where the story is from the Qurʾān or the ḥadīth
   mark(st, read, total){ const done = !!total && read === total, was = this.was.get(st.id); this.was.set(st.id, done);
-    if (!done) return read > 0 ? `<span class="pb377" aria-hidden="true"><i style="transform:scaleX(${(read / total).toFixed(3)})"></i></span>` : "";
+    if (!done) return read > 0 ? `<span class="pb377" role="img" aria-label="${Door368.E(ui().p366Story.replace("{r}", read).replace("{n}", total))}"><i style="transform:scaleX(${(read / total).toFixed(3)})"></i></span>` : "";
     return `<span class="fr377${was === false && !this.still() && !this.calm(st) ? " won377" : ""}" aria-hidden="true"></span>`; },
   calm(st){ try { return (st.chapters || []).some(ch => Chap376.calm(st, ch)); } catch (e) { return true; } },
   press(e){ const c = e.target && e.target.closest ? e.target.closest("#story.rows368 .cd368") : null; if (!c || this.still()) return; c.classList.remove("press377"); void c.offsetWidth; c.classList.add("press377"); setTimeout(() => c.classList.remove("press377"), 480); },
