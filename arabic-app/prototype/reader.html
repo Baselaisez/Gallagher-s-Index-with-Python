@@ -13467,6 +13467,7 @@ class RootFinder {
                          bab: m.bab || null, gloss: e.gloss });
     }));
     if (gl378) for (const x of this._index) x.gloss = this.topGloss378(gl378, x.lex, x.lemma) || x.gloss;
+    this._st378 = { idx: this._index, n: seen };
     if (this.sense378) this.order378(this._index, seen);
     return this._index;
   }
@@ -13521,6 +13522,8 @@ class RootFinder {
   static countGloss378(G, lex, e){ if (!e || !e.gloss) return; const k = lex + "|" + e.lemma, t = e.gloss.en, g = G.get(k); if (!g) { G.set(k, [t, 1, e.gloss]); return; }
     for (let i = 0; i < g.length; i += 3) if (g[i] === t) { g[i + 1]++; return; } g.push(t, 1, e.gloss); }
   static topGloss378(G, lex, lemma){ const g = G.get(lex + "|" + lemma); if (!g) return null; let b = 0; for (let i = 3; i < g.length; i += 3) if (g[i + 1] > g[b + 1]) b = i; return g[b + 2]; }
+  static cells378 = true;
+  static _st378 = null;
   static walkCandidates(word, idx){
     const M = this.bareIndex();
     const w0 = String(word || "").normalize("NFC"), w1 = w0.replace(/^[وف][ً-ٰ]*(?=[^ً-ٰ])/, "");
@@ -13530,7 +13533,15 @@ class RootFinder {
     keys.add(stripAr(w0).replace(/[^ء-يٱ]/g, "")); keys.add(stripAr(w1).replace(/[^ء-يٱ]/g, ""));
     const seen = new Set(), pos = [];
     for (const k of keys) { const a = k && M.get(k); if (a) for (const i of a) if (!seen.has(i)) { seen.add(i); pos.push(i); } }
+    /* (v378-FIX) typed with no mark, a word may be a cell of several VERBS: «يدعون» is دَعَا's يَدْعُونَ (in 38 stories) and وَدَعَ's يَدَعُونَ (in one). The verb most stories
+       recite is asked first, not the one whose story stands first in the alphabet; a word that writes a mark keeps the index's order, and its marks choose. It takes the word only with a cell as plain as the first one's: a
+       past verb («أَدْخَلَ» against «أَدْخُلُ»), then a present in its full form, then a shortened or a dual one («ندم» is not دَامَ's نَدُمْ). `cells378 = false`: the older order */
     pos.sort((a, b) => a - b);
+    const N = this.cells378 && this._st378 && this._st378.idx === idx && !/[\u064B-\u0652\u0670]/.test(w0) ? this._st378.n : null;
+    if (N && pos.length > 1) { const B = f => stripAr(String(f || "")).replace(/[^ء-يٱ]/g, ""), full = (a, q) => Array.isArray(a) && a.some((f, i) => ![1, 4, 7, 10].includes(i) && f && q.has(B(f)));
+      const own = new Set([stripAr(w0).replace(/[^ء-يٱ]/g, ""), stripAr(w1).replace(/[^ء-يٱ]/g, "")]), rank = i => full(idx[i].m.mazi, own) ? 0 : full(idx[i].m.mudari, own) ? 1 : 2;
+      let top = pos[0], n = N.get(idx[top].lex), rk = -1; for (const i of pos) if (N.get(idx[i].lex) > n && rank(i) <= (rk < 0 ? (rk = rank(pos[0])) : rk)) { top = i; n = N.get(idx[i].lex); }
+      if (top !== pos[0]) { pos.splice(pos.indexOf(top), 1); pos.unshift(top); } }
     return pos.map(i => idx[i]);
   }
   /* (wave 168) the māḍī cell a written word shares its letters and inner vowels with, refused only because the built
