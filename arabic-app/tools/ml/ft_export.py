@@ -109,8 +109,8 @@ def main():
     torch.set_num_threads(A.threads); dev = torch.device("cpu"); variants = [v for v in A.variants.split(",") if v]
     keep = set(A.keep.split(",")) | set(A.pred_dev.split(",")) | ({A.web_variant} if A.web else set())
     if A.web and A.web_variant not in variants: variants.append(A.web_variant)
-    tok = BertTokenizer.from_pretrained(A.base, do_lower_case=False); P = F.Pieces(tok, 128); pad = tok.pad_token_id
-    model, m = F.load_run(A.run, A.base, torch, dev); model.eval(); tasks = model.tasks; withc = "diac" in tasks
+    tok = BertTokenizer.from_pretrained(A.base, do_lower_case=False); pad = tok.pad_token_id
+    model, m = F.load_run(A.run, A.base, torch, dev); P = F.Pieces(tok, m.get("max_len", 128)); model.eval(); tasks = model.tasks; withc = "diac" in tasks
 
     class Wrap(torch.nn.Module):
         def __init__(s, t): super().__init__(); s.t = t
@@ -201,7 +201,7 @@ def web_files(A, f, sess, allrows, P, pad, torch, tasks, np, tok, m):
     T = {}
     cf = pathlib.Path(A.run) / "calib.json"
     if cf.exists(): T = json.loads(cf.read_text())["T"]
-    meta = {"tasks": tasks, "labels": {h: F.LABELS[h] for h in tasks}, "chars": "".join(F.CHARS), "maxc": F.MAXC, "maxp": F.MAXP, "max_len": 128,
+    meta = {"tasks": tasks, "labels": {h: F.LABELS[h] for h in tasks}, "chars": "".join(F.CHARS), "maxc": F.MAXC, "maxp": F.MAXP, "max_len": P.max + 2,
             "cls": tok.cls_token_id, "sep": tok.sep_token_id, "pad": pad, "unk": tok.unk_token_id, "arch": m.get("arch"), "calibration_T": T,
             "model_sha256": hashlib.sha256((d / "model.onnx").read_bytes()).hexdigest(), "model_bytes": (d / "model.onnx").stat().st_size, "variant": A.web_variant}
     (d / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1))

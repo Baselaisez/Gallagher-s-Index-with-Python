@@ -24,7 +24,7 @@ FLOOR_W, FLOOR_E = 0.75, 0.88; K = 4; BOOK = 3000; SEED = 377
 SHARE = {"fiqh": .27, "hadith": .15, "tafsir": .13, "tarikh": .13, "adab": .15, "sira": .08, "aqida": .06, "nahw": .05, "shir": .01, "other": .01}
 SEL_GENRES = ("fiqh", "hadith", "adab", "tarikh", "tafsir", "sira"); SEL_ROWS = 60          # one book a genre, 60 pieces of it
 LICENSE = "Shamela 4 dump, classical matn (public domain), the edition's vowels by the owner's ruling of 2026-12-23"
-BM = (1 << 20) - 1; REPEAT = "owner=18,owner-irab=2,shelf=6,quran-roles=6,iarab-quran=6,iarab-hadith=6"
+BM = (1 << 20) - 1; REPEAT = "owner=18,owner-irab=2,shelf=6,quran-roles=6,iarab-quran=6,iarab-hadith=6,iarab-verse=6"
 MARKS = re.compile("[\u064b-\u0652\u0670]"); LET = re.compile("[\u0621-\u064a]"); PRE = re.compile("^[\u0648\u0641]?(?:\u0627\u0644)?(?=.{3})")
 def h01(s): return int(hashlib.sha1(("r4|" + s).encode("utf-8")).hexdigest()[:12], 16) / 16 ** 12
 def h64(s): return int.from_bytes(hashlib.blake2b(s.encode("utf-8"), digest_size=8).digest(), "little", signed=True)
@@ -94,6 +94,7 @@ def cmd_pick(A):
     rep["held_out_books"] = sel
     raw = (d3 / "wall.bin").read_bytes(); W = {raw[i:i + 8] for i in range(0, len(raw), 8)}
     for r in R3.rows_of(d3 / "work/dev.jsonl"): W.update(R3.dig(x) for x in R3.items(r["words"]))
+    W |= more(A)
     for p in A.eval_rows:                               # measuring rows that round 3's wall does not know (the fresh chains)
         for r in R3.rows_of(p): W.update(R3.dig(x) for x in R3.items(r["words"]))
     import ft_iarab372 as I
@@ -153,7 +154,28 @@ def cmd_pick(A):
 
 
 IRAB = "the owner's TRAIN records (irab2): classical prose, only the marks it prints"
-ALLOWED = dict(R3.ALLOWED, shamela=LICENSE, **{"owner-irab": IRAB})
+VERSE = "verses quoted as evidence, with the offices a classical author states (d. 855 H, public domain); their vowels as the dump prints them, by the owner's rulings of 2026-12-23"
+ALLOWED = dict(R3.ALLOWED, shamela=LICENSE, **{"owner-irab": IRAB, "iarab-verse": VERSE})
+
+
+VERSE_OUT = {"ay:2007555"}
+
+
+def verse_rows(path):
+    """v379-FED's rows (word → office → case, stated in the book itself): partial labels. A word with two analyses says nothing; no ending is taught, for a verse may bend it to its rhyme"""
+    import ft_data as D, ft_iarab372 as I
+    out = []
+    for r in R3.rows_of(path):
+        assert r["split"] == "train" and r["genre"] == "verse", "a record that is not a TRAIN verse"
+        lab = {w["i"]: w for w in r["words"] if w.get("role") and not w.get("alt")}; W = []
+        for i, t in enumerate(r["text"].split()):
+            v = D.clean(t); b = D.bare(v); w = lab.get(i) or {}
+            if not b: continue
+            d = D.diac_of(v) if MARKS.search(v) else None; noun = w.get("cls") == "noun"; ro = w.get("role") if noun else None; assert ro is None or ro in D.ROLES, ro
+            W.append((b, d if d and len(d) == len(b) else None, ro, I.CASE.get(w.get("case") or "") if noun else None))
+        if len(W) < 4 or r["id"] in VERSE_OUT: continue            # under four words no wall can speak for it; the other verse does not stand in the book as it is written in the row
+        if any(x[2] for x in W): out.append({"id": r["id"], "source": "iarab-verse", "split": "train", "group": "verse:%s" % r["shamela_dump"], "license": VERSE, "ship": True, "teach": ["role", "case", "diac"], "words": [x[0] for x in W], "end": [None] * len(W), "role": [x[2] for x in W], "case": [x[3] for x in W], "diac": [x[1] for x in W]})
+    return out
 
 
 def irab_rows(path):
@@ -172,16 +194,40 @@ def irab_rows(path):
     return out
 
 
+def right_roles(T):
+    """round 3's rows from the books on hadith, by a rule on the word itself: «من» with no written vowel and with words before it cannot be shown to be مَنْ, so a noun's office on it is
+    withheld (five were مِنْ), and «هو / هي» is never a verb (one was). The word stays in its row without that label; a row left with no label goes"""
+    out = []; n = 0
+    for r in T:
+        if r["source"] == "iarab-hadith":
+            W = r["words"]; ro = list(r["role"]); ca = list(r.get("case") or [None] * len(W)); d = r.get("diac") or [None] * len(W); k = n
+            for i, w in enumerate(W):
+                if (w == "من" and i and ro[i] not in (None, "particle") and not d[i]) or (w in ("هو", "هي", "وهو", "وهي", "فهو", "فهي") and ro[i] == "verb"): ro[i] = ca[i] = None; n += 1
+            if n > k:
+                r = dict(r, role=ro, **({"case": ca} if r.get("case") else {}))
+                if not any(ro) and not any(ca) and not any(x for x in d if x): continue
+        out.append(r)
+    return out, n
+
+
+def more(A):
+    """digests that stay on our side (--extra-wall: the exam, the TEST rows of the later sets, the fresh chains): the bundle says how many, never which"""
+    raw = pathlib.Path(A.extra_wall).read_bytes() if A.extra_wall else b""; assert len(raw) % 8 == 0
+    return {raw[i:i + 8] for i in range(0, len(raw), 8)}
+
+
 def cmd_build(A):
     d3 = pathlib.Path(A.round3); out = pathlib.Path(A.out); (out / "work").mkdir(parents=True, exist_ok=True); man3 = json.loads((d3 / "manifest.json").read_text(encoding="utf-8")); assert not man3["tiny"]
-    T = list(R3.rows_of(d3 / "work/train.jsonl")); S = list(R3.rows_of(d3 / "work/dev.jsonl")); P = list(R3.rows_of(A.pick)); assert all(r["source"] in R3.ALLOWED for r in T)
+    T, wrong = right_roles(R3.rows_of(d3 / "work/train.jsonl")); S = list(R3.rows_of(d3 / "work/dev.jsonl")); P = list(R3.rows_of(A.pick)); assert all(r["source"] in R3.ALLOWED for r in T)
     if A.irab: T += irab_rows(A.irab)
+    if A.verse: T += verse_rows(A.verse)
     raw = (d3 / "wall.bin").read_bytes(); G = {raw[i:i + 8] for i in range(0, len(raw), 8)}
     for p in A.eval_rows: G.update(R3.dig(x) for r in R3.rows_of(p) for x in R3.items(r["words"]))
-    H = [r for r in P if r["split"] == "dev"]; GS = {R3.dig(x) for r in S + H for x in R3.items(r["words"])}
-    n0 = len(T); T = [r for r in T if not R3.hit(r["words"], G) and not R3.hit(r["words"], GS)]; lost = n0 - len(T); B = []; gb = {r["group"] for r in H}; wall = 0
+    H = [r for r in P if r["split"] == "dev"]; GS = {R3.dig(x) for r in S + H for x in R3.items(r["words"])}; GX = more(A); GN = GX - GS; GA = G | GS | GX
+    assert not any(R3.hit(r["words"], GN) for r in P if r["split"] == "train"), "a picked row behind the extra wall"
+    n0 = len(T); T = [r for r in T if not R3.hit(r["words"], GA)]; lost = n0 - len(T); B = []; gb = {r["group"] for r in H}; wall = 0
     for r in R3.rows_of(d3 / "bare.jsonl.gz"):          # letters only, as in round 3, without the held-out books
-        if r["group"] in gb or R3.hit(r["words"], GS) or R3.hit(r["words"], G): wall += 1; continue
+        if r["group"] in gb or R3.hit(r["words"], GA): wall += 1; continue
         B.append(r)
         if len(B) >= (600 if A.tiny else A.transfer): break
     X = [r for r in P if r["split"] == "train"]
@@ -197,7 +243,7 @@ def cmd_build(A):
     for f in list(R3.SCRIPTS) + ["ft_round4.py"]: (out / f).write_bytes((HERE / f).read_bytes())
     cnt = lambda R: {s: [sum(1 for r in R if r["source"] == s), sum(len(r["words"]) for r in R if r["source"] == s)] for s in sorted({r["source"] for r in R})}
     rp = pathlib.Path(A.pick + ".report.json"); man = {"made": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "kind": "round 4 (v377)" + (" TINY: a check of the notebook" if A.tiny else ""), "tiny": bool(A.tiny), "gpl_rows": 0, "test_rows": 0,
-           "train_rows_words": cnt(T + X), "selection_rows_words": cnt(S), "transfer_rows": len(B), "own_rows_dropped_for_the_held_out_books": lost, "transfer_rows_dropped": wall, "wall_digests": len(G), "repeat": REPEAT, "pick": json.loads(rp.read_text(encoding="utf-8")) if rp.exists() else {}}
+           "train_rows_words": cnt(T + X), "selection_rows_words": cnt(S), "transfer_rows": len(B), "offices_withheld_by_the_rule_on_the_word": wrong, "own_rows_dropped_for_the_held_out_books": lost, "transfer_rows_dropped": wall, "wall_digests": len(G), "extra_wall_digests": len(GX), "repeat": REPEAT, "pick": json.loads(rp.read_text(encoding="utf-8")) if rp.exists() else {}}
     man["sha256"] = {str(p.relative_to(out)): R3.sha256(p) for p in sorted(out.rglob("*")) if p.is_file() and p.name != "manifest.json" and p.suffix != ".zip" and "__pycache__" not in p.parts}
     (out / "manifest.json").write_text(json.dumps(man, ensure_ascii=False, indent=1), encoding="utf-8"); z = out / "qissa_round4_v377.zip"
     with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as zz:
@@ -230,6 +276,46 @@ def cmd_audit(A):
     if bad: sys.exit("DENETİM DURDURDU: eğitim başlamadı. Yukarıdaki satırları bize gönderin.")
 
 
+def cmd_fit(A):
+    """the LARGEST batch first: one whole step (forward, back, optimizer) of the teacher and of the distillation on the widest windows of the data, and the evaluation's double batch. The first
+    size that stays below the limit is written down, once: a session that goes on later takes the same size, or its checkpoint would count other batches"""
+    out = pathlib.Path(A.out)
+    if out.exists(): print("parti boyu daha önce seçilmiş:", out.read_text(encoding="utf-8")); return
+    import gc, resource, types, torch, ft_train as F, ft_distill as FD
+    from transformers import BertTokenizer
+    dev = torch.device("cuda" if torch.cuda.is_available() else "cpu"); amp = dev.type == "cuda"; P = F.Pieces(BertTokenizer.from_pretrained(A.base, do_lower_case=False), 128); tasks = ["end", "role", "case", "diac"]
+    S = F.make_samples(F.read_rows(os.path.join(A.work, "train.jsonl"), None), P, tasks, train=True)
+    TR = [{"id": r["id"], "source": "transfer", "split": "train", "words": r["words"]} for _, r in zip(range(A.transfer), R3.rows_of(A.bare))]; S += F.make_samples(TR, P, tasks, train=False)
+    n = min(len(S), 2 * max(A.sizes)); wide = lambda key: sorted(range(len(S)), key=lambda i: -key(S[i]))[:n]
+    A1, A2, A3 = wide(lambda x: len(x["ids"])), wide(lambda x: len(x["first"])), wide(lambda x: max((len(c) for c in x["chars"]), default=0))      # most pieces, most words, longest word: together they pad a batch to the widest there can be
+    def batch(k): L = list(dict.fromkeys(A2[:max(1, k // 4)] + A3[:1] + A1))[:k]; return [t.to(dev) if torch.is_tensor(t) else {h: v.to(dev) for h, v in t.items()} for t in F.collate([S[i] for i in L], 0, torch, tasks)]
+    top = lambda: torch.cuda.max_memory_reserved() / 2 ** 30 if amp else resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2 ** 20
+    def step(model, loss_of):
+        opt = torch.optim.AdamW(model.parameters(), lr=1e-9); sc = torch.amp.GradScaler(enabled=amp)
+        for _ in range(2):                              # the second step holds the optimizer's own state as well
+            with torch.autocast(device_type=dev.type, enabled=amp): loss = loss_of()
+            opt.zero_grad(set_to_none=True); sc.scale(loss).backward(); sc.step(opt); sc.update()
+    def ce(logits, y): return sum(torch.nn.functional.cross_entropy(l.float().reshape(-1, l.shape[-1]), y[h].reshape(-1), ignore_index=-100, reduction="sum") for h, l in zip(tasks, logits)) / 1000
+    def one(k):
+        g = {}; *x, y = batch(k); g["shape"] = {"windows": int(x[0].shape[0]), "pieces": int(x[0].shape[1]), "words": int(x[2].shape[1]), "letters": int(x[4].shape[2])}
+        t = F.build_model(A.base, 0, tasks, torch).to(dev).train(); step(t, lambda: ce(t(*x), y)); g["teacher_step"] = top()
+        with torch.no_grad(), torch.autocast(device_type=dev.type, enabled=amp): t.eval(); t.zero_grad(set_to_none=True); t(*batch(2 * k)[:-1])
+        g["double_batch_read"] = top(); arch = FD.arch_of(types.SimpleNamespace(student="s6")); s_ = F.build_model(A.base, 0, tasks, torch, arch).to(dev).train(); FD.init_from_teacher(s_, t, arch, torch)
+        def kd():
+            with torch.no_grad(): to, th = t(*x, hidden=True)
+            so, sh = s_(*x, hidden=True); return ce(so, y) + sum((a.float() - b.float()).pow(2).mean() for a, b in zip(so, to)) + sum((sh[i + 1].float() - th[j + 1].float()).pow(2).mean() for i, j in enumerate(arch["keep"]))
+        step(s_, kd); g["distill_step"] = top(); return g
+    for k in sorted(A.sizes, reverse=True):
+        try: g = one(k)
+        except torch.cuda.OutOfMemoryError: g = None
+        gc.collect()
+        if amp: torch.cuda.empty_cache(); torch.cuda.reset_peak_memory_stats()
+        m = max(v for h, v in g.items() if h != "shape") if g else None; print("parti %d: %s" % (k, "sığmadı" if g is None else "en çok %.1f GB %s" % (m, json.dumps({h: round(v, 2) if h != "shape" else v for h, v in g.items()}))), flush=True)
+        if g and (m <= A.limit or not amp):
+            out.write_text(json.dumps({"bs": k, "peak_gb": round(m, 2), "device": str(dev), "parts": {h: v for h, v in g.items()}}), encoding="utf-8"); print("seçilen parti boyu:", k); return
+    sys.exit("PROVA DURDURDU: en küçük parti bile ekran kartı belleğine sığmadı. Yukarıdaki satırları gönderin.")
+
+
 def words_right(rows, pred):
     """per source: words, endings and whole words right (every letter that carries a gold mark)"""
     import ft_train as F
@@ -259,8 +345,10 @@ def cmd_report(A):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("pick"); s.add_argument("--corpus", nargs="+", required=True); s.add_argument("--quality", nargs="+", required=True); s.add_argument("--classes", nargs="+", required=True); s.add_argument("--hosts", required=True)
-    s.add_argument("--round3", required=True); s.add_argument("--out", required=True); s.add_argument("--rows", type=int, default=240000); s.add_argument("--eval-rows", nargs="*", default=[]); s.add_argument("--held", default="")
-    s = sub.add_parser("build"); s.add_argument("--round3", required=True); s.add_argument("--pick", required=True); s.add_argument("--out", required=True); s.add_argument("--irab", default="", help="the owner's irab2 TRAIN records alone"); s.add_argument("--eval-rows", nargs="*", default=[]); s.add_argument("--old", default=""); s.add_argument("--transfer", type=int, default=250000); s.add_argument("--tiny", action="store_true")
+    s.add_argument("--round3", required=True); s.add_argument("--out", required=True); s.add_argument("--rows", type=int, default=240000); s.add_argument("--eval-rows", nargs="*", default=[]); s.add_argument("--held", default=""); s.add_argument("--extra-wall", default="")
+    s = sub.add_parser("build"); s.add_argument("--round3", required=True); s.add_argument("--pick", required=True); s.add_argument("--out", required=True); s.add_argument("--irab", default="", help="the owner's irab2 TRAIN records alone"); s.add_argument("--verse", default="", help="iarab379_ayni_train.jsonl"); s.add_argument("--eval-rows", nargs="*", default=[]); s.add_argument("--extra-wall", default=""); s.add_argument("--old", default=""); s.add_argument("--transfer", type=int, default=250000); s.add_argument("--tiny", action="store_true")
     s = sub.add_parser("audit"); s.add_argument("--dir", required=True); s.add_argument("--out", default="")
     s = sub.add_parser("report"); s.add_argument("--root", required=True); s.add_argument("--dir", required=True); s.add_argument("--old", default="")
-    A = ap.parse_args(); {"pick": cmd_pick, "build": cmd_build, "audit": cmd_audit, "report": cmd_report}[A.cmd](A)
+    s = sub.add_parser("fit"); s.add_argument("--work", required=True); s.add_argument("--base", required=True); s.add_argument("--bare", required=True); s.add_argument("--out", required=True); s.add_argument("--sizes", type=int, nargs="+", default=[32, 24, 16, 8])
+    s.add_argument("--limit", type=float, default=13.5); s.add_argument("--transfer", type=int, default=250000)
+    A = ap.parse_args(); {"fit": cmd_fit, "pick": cmd_pick, "build": cmd_build, "audit": cmd_audit, "report": cmd_report}[A.cmd](A)

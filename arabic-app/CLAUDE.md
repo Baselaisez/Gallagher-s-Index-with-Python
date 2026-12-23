@@ -23138,7 +23138,7 @@ TEST row was opened: TEST rows went into a sealed zip and into n-gram walls by m
   - fp32 ONNX = torch: 100 %.
 - Why: onnxruntime's u8×s8 kernel saturates (int16 sums in vpmaddubsw) on an x86 CPU without VNNI. The documented remedy is `reduce_range=True`.
 - His export.json and pred_dev.int8pc.jsonl measure Colab's CPU, so they are redone on our side.
-- Round 3: export_onnx records the CPU flags and tries reduce_range; the web trial is run on the real file before any 8-bit file ships.
+- Corrected 2026-12-23: this line said that round 3's export records the CPU flags and tries reduce_range. The code never did either; the variant is open work. The web trial on the real file before any 8-bit file ships stands.
 ## v373-SRC — the next stories from the owner's Shamela links, and the sources the shelf rests on (2026-12-22)
 
 The owner (2026-12-22): «Extracting the sources implying the stories. Finding new stories and texts from given shamel links.» Worktree `q-src373`
