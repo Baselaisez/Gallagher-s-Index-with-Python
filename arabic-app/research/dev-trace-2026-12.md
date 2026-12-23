@@ -2250,3 +2250,45 @@ Decided: the rest of v373 goes into the next upload, after its gates.
 - **New at 12:20, rules in `<scratchpad>/rules376.md`, just started:** v376-STO (stories, proverb tales; /home/user/q-sto376), v376-FQH (Hanafi fiqh; q-fqh376), v376-RUL (new grammar books; q-rul376, stacked on QWD's branch), v376-GAM (games, atölye, motivation; q-gam376), v376-LLM (educational LLM for his Colab; q-llm376). Scratch: `<scratchpad>/<name>376/`.
 
 **Waiting on people:** Colab round 3; the earlier list without «the vowels of the 60 sentences», which is done.
+
+## 2026-12-23 14:22 UTC — scheduled trace: the owner released the 60-sentence exam (not run yet); one shared gate for seven branches; round 3 does not replace the model; new agents for pictures, voice and the suite
+
+**The owner said:**
+- (13:55, with the two Colab round 3 files) «Deeper brainstorm and look fore more tasks and improvements we can do. Also speed and optimisation is important. I want deeper of feeder resources OOPs stories»
+- (~14:02) «Ok apply thoose also. We can start of 60 sentence exam»
+- (14:09) «More brainstorm more task more improve more apply. In optimisation in design. With more dopamins and images also. For images you can use figma and canve I want to see best of best. In each branch I want improvements and levelling up add beside thoose tasks»
+- (14:12) «Go on, show me the six trial images when ready. Also images can be cooler and more realistic kind of maybe intro of (if it wont make app slower) app can be more animative and videoful, cards and the apps dopamin can be better. Also finding voices is also important there are dozens of tts for natural Arabic it has to be used in app. Thoose has to be added also to the current tasks»
+- (~14:20) «Go on, test the two open voice models too. No need for Elevanlabs you can only use 10.000 credit or this task.»
+
+**Decided:**
+- The exam: one session, the live page v486 against the system picked by a rule written at 13:58, before any round 3 model read an open set. **Nothing has been run on it.**
+- The app's voice will be an open model. ElevenLabs at most 10,000 credits in all, pictures included. No synthetic voice for Qurʾān verses. Nothing is rendered before he has chosen by ear.
+- Large pictures realistic, covers stay flat; an opening scene of 2–3 seconds from picture layers, no video file, only if the first story is ready as early as without it.
+- One extra improvement for each branch: `<scratchpad>/levelup378.md`.
+- v376-GAM's changes go into the next release.
+
+**Landed locally, not on the server:**
+- `033e0cc6` release qissa-v487 in the main checkout: the locked checks passed inside the whole suite, 743 of 744; **v350 failed** (662 ms, budget 600). A/B of 9 alternating pairs: v486 median 465 ms (365–1362), v374 median 440 ms (371–782), so no slowdown was found. The budget stays. The condition for the push, three lone runs of v350, still waits in the queue. Launch test on the bundle passes.
+- Shared merge `/home/user/q-int377`, `ce1cf5d7`: QWD `d1ba5641`, RUL `090c420f`, STO `8336ca64`, FQH `cfde5bd8`, GAM `5bf8aed1`, LLM `beae9dd2`, WEB `8a17ae6a`. One gate (`<scratchpad>/int377/gate.sh`) in place of six suites; it has not started.
+
+**Measured:**
+- **Round 3** (students 65b2ed60…, teacher c4bb46cf…; audit 0 findings): s6_long against today's s6 on the books' set C: whole word 29,641 → 29,682 of 34,649, +0.12 points [-0.14, 0.38], a tie; fresh chains 0.69 to 2.09 points worse; owner DEV +20 words, typed DEV +96, roles +90 of 7,921. By the rule **s6 stays**. Condition 5 could not be judged as written: s6 has no certain word at its bar.
+- ML step 3: the certain set is the same as live on v486 for the bare table and G2 (41,210 comparisons, 6,426 certain, 0 differ).
+- **QWD**: roles DEV first choice 6442 → 6476, retired set 6630 → 6656, newly certain and wrong 0. Held halves of the probes only 156 → 162 of 385 and 53 → 55 of 103: the rules carry little beyond their own examples.
+- **RUL**: 6,045 rule records from four grammars; precision by hand al-Mufaṣṣal 86/100, al-Mumtiʿ 74/100, Awḍaḥ 80/100 (86 withdrawn after a second reading), al-Ājurrūmiyya 79/84; unseen terms 154 → 227 of 319. The engine rules are not committed.
+- **LLM**: notebook and bundle for Colab sent to the owner (sha 4fd63bf6…). Shared windows with the exam sentences: 0 of 5 words, 0 of 4. **Never run on a GPU; its rehearsal here was stopped by the load.** Stage two `36739d8f`: exercises whose facts an engine confirms; 24 planted kinds of error refused, 400 correct ones let through.
+- **WEB** (`c218433e`): 15,125 lines byte-identical after the engine edits. The first browser run stopped on two faults of the test itself; the updates from v486 and v487 are not proved yet. The merged tree loads 46 KB more before the first card because code_split.json is old; being measured again.
+- Catalogue: levels 1/2/3 have 15/18/18 stories, 4/5/6 have 34/34/30.
+- **Voices**: five samples of one 179-character text given to the owner (tiny-voca sm3; ElevenLabs Mujahed, Samir, Tareq, Bulbol; 356 credits). ElevenLabs' and the pictures' terms of use are not read: the site is refused here.
+
+**FAILED, found wrong or stopped:**
+- **The coordinator's rule of ~13:15 (untimed work outside the lock) overloaded the machine** (load 20, 1.5 GB free); withdrawn after about 50 minutes, a second lock added.
+- GAM's gate held the heavy lock while it waited for the light one; stopped at 14:19. Its A/B, release build and launch test have not run on `5bf8aed1`.
+- GAM found that its «stay calm» rule missed a ḥadīth's chain; fixed in `5bf8aed1`. «Cümledeki görevi ne?» draws questions without looking at the learner's level: open, first on its list.
+- Disk 91 % full twice. Deleted: 100 page builds and dumps (10.6 GB, list cleanup_1245.txt), then 8 page builds (cleanup_1424.txt) and pip's cache. **One of the eight, int373/r6.html, had been kept on purpose; it went by the coordinator's oversight.** Nothing uses it, its measurements are whole, commit `faf820a4` rebuilds it.
+- Pictures: Canva gave two and refused three calls; Figma's vectors are clean but flat. Full-size files are refused on both services' own hosts; ElevenLabs' second address (storage.googleapis.com) is used for own files only.
+- The picture and QWD agents' hand-written times ran ahead of the clock; told to take them from `date -u`.
+
+**Running:** v374-ML (q-ml373 `02dcc5c0`, `<scratchpad>/ml373/`: open sets, then rehearsal, then the exam) · v377-QWD (q-qwd374 tmp/qwd377, `qwd377/`: rule registry, spelling rules) · v376-RUL (`rul376/`) · v376-STO (`sto376/`: levels 1–2, a serial) · v376-FQH (`fqh376/`: six worship chapters written, a map of 109 rulings) · v376-GAM (`gam376/`) · v376-LLM (`llm376/`) · v375-WEB (q-web374, `web375/`) · v377-SUI (q-sui377, `sui377/`: the split step 8–12 s → 0.7 s a call) · v377-ART (q-art377, `art377/`) · v377-VOI (q-voi377, `voi377/`).
+
+**Waiting on people:** the owner's ear for the voices; free room on the hosting plan (cPanel, Disk Usage); the educational LLM run on Colab; scholarly review (147 of 149 texts); «أربعين يومًا» tamyīz or ẓarf; the earlier list. «يضرب عليك ليلا طويلا» is settled by the book and off his list.
