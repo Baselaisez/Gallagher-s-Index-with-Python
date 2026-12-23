@@ -24,7 +24,7 @@ FLOOR_W, FLOOR_E = 0.75, 0.88; K = 4; BOOK = 3000; SEED = 377
 SHARE = {"fiqh": .27, "hadith": .15, "tafsir": .13, "tarikh": .13, "adab": .15, "sira": .08, "aqida": .06, "nahw": .05, "shir": .01, "other": .01}
 SEL_GENRES = ("fiqh", "hadith", "adab", "tarikh", "tafsir", "sira"); SEL_ROWS = 60          # one book a genre, 60 pieces of it
 LICENSE = "Shamela 4 dump, classical matn (public domain), the edition's vowels by the owner's ruling of 2026-12-23"
-BM = (1 << 20) - 1; REPEAT = "owner=18,owner-irab=2,shelf=6,quran-roles=6,iarab-quran=6,iarab-hadith=6"
+BM = (1 << 20) - 1; REPEAT = "owner=18,owner-irab=2,shelf=6,quran-roles=6,iarab-quran=6,iarab-hadith=6,iarab-verse=6"
 MARKS = re.compile("[\u064b-\u0652\u0670]"); LET = re.compile("[\u0621-\u064a]"); PRE = re.compile("^[\u0648\u0641]?(?:\u0627\u0644)?(?=.{3})")
 def h01(s): return int(hashlib.sha1(("r4|" + s).encode("utf-8")).hexdigest()[:12], 16) / 16 ** 12
 def h64(s): return int.from_bytes(hashlib.blake2b(s.encode("utf-8"), digest_size=8).digest(), "little", signed=True)
@@ -154,7 +154,24 @@ def cmd_pick(A):
 
 
 IRAB = "the owner's TRAIN records (irab2): classical prose, only the marks it prints"
-ALLOWED = dict(R3.ALLOWED, shamela=LICENSE, **{"owner-irab": IRAB})
+VERSE = "verses quoted as evidence, with the offices a classical author states (d. 855 H, public domain); their vowels as the dump prints them, by the owner's rulings of 2026-12-23"
+ALLOWED = dict(R3.ALLOWED, shamela=LICENSE, **{"owner-irab": IRAB, "iarab-verse": VERSE})
+
+
+def verse_rows(path):
+    """v379-FED's rows (word → office → case, stated in the book itself): partial labels. A word with two analyses says nothing; no ending is taught, for a verse may bend it to its rhyme"""
+    import ft_data as D, ft_iarab372 as I
+    out = []
+    for r in R3.rows_of(path):
+        assert r["split"] == "train" and r["genre"] == "verse", "a record that is not a TRAIN verse"
+        lab = {w["i"]: w for w in r["words"] if w.get("role") and not w.get("alt")}; W = []
+        for i, t in enumerate(r["text"].split()):
+            v = D.clean(t); b = D.bare(v); w = lab.get(i) or {}
+            if not b: continue
+            d = D.diac_of(v) if MARKS.search(v) else None; noun = w.get("cls") == "noun"; ro = w.get("role") if noun else None; assert ro is None or ro in D.ROLES, ro
+            W.append((b, d if d and len(d) == len(b) else None, ro, I.CASE.get(w.get("case") or "") if noun else None))
+        if any(x[2] for x in W): out.append({"id": r["id"], "source": "iarab-verse", "split": "train", "group": "verse:%s" % r["shamela_dump"], "license": VERSE, "ship": True, "teach": ["role", "case", "diac"], "words": [x[0] for x in W], "end": [None] * len(W), "role": [x[2] for x in W], "case": [x[3] for x in W], "diac": [x[1] for x in W]})
+    return out
 
 
 def irab_rows(path):
@@ -183,6 +200,7 @@ def cmd_build(A):
     d3 = pathlib.Path(A.round3); out = pathlib.Path(A.out); (out / "work").mkdir(parents=True, exist_ok=True); man3 = json.loads((d3 / "manifest.json").read_text(encoding="utf-8")); assert not man3["tiny"]
     T = list(R3.rows_of(d3 / "work/train.jsonl")); S = list(R3.rows_of(d3 / "work/dev.jsonl")); P = list(R3.rows_of(A.pick)); assert all(r["source"] in R3.ALLOWED for r in T)
     if A.irab: T += irab_rows(A.irab)
+    if A.verse: T += verse_rows(A.verse)
     raw = (d3 / "wall.bin").read_bytes(); G = {raw[i:i + 8] for i in range(0, len(raw), 8)}
     for p in A.eval_rows: G.update(R3.dig(x) for r in R3.rows_of(p) for x in R3.items(r["words"]))
     H = [r for r in P if r["split"] == "dev"]; GS = {R3.dig(x) for r in S + H for x in R3.items(r["words"])}; GX = more(A)
@@ -268,7 +286,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("pick"); s.add_argument("--corpus", nargs="+", required=True); s.add_argument("--quality", nargs="+", required=True); s.add_argument("--classes", nargs="+", required=True); s.add_argument("--hosts", required=True)
     s.add_argument("--round3", required=True); s.add_argument("--out", required=True); s.add_argument("--rows", type=int, default=240000); s.add_argument("--eval-rows", nargs="*", default=[]); s.add_argument("--held", default=""); s.add_argument("--extra-wall", default="")
-    s = sub.add_parser("build"); s.add_argument("--round3", required=True); s.add_argument("--pick", required=True); s.add_argument("--out", required=True); s.add_argument("--irab", default="", help="the owner's irab2 TRAIN records alone"); s.add_argument("--eval-rows", nargs="*", default=[]); s.add_argument("--extra-wall", default=""); s.add_argument("--old", default=""); s.add_argument("--transfer", type=int, default=250000); s.add_argument("--tiny", action="store_true")
+    s = sub.add_parser("build"); s.add_argument("--round3", required=True); s.add_argument("--pick", required=True); s.add_argument("--out", required=True); s.add_argument("--irab", default="", help="the owner's irab2 TRAIN records alone"); s.add_argument("--verse", default="", help="iarab379_ayni_train.jsonl"); s.add_argument("--eval-rows", nargs="*", default=[]); s.add_argument("--extra-wall", default=""); s.add_argument("--old", default=""); s.add_argument("--transfer", type=int, default=250000); s.add_argument("--tiny", action="store_true")
     s = sub.add_parser("audit"); s.add_argument("--dir", required=True); s.add_argument("--out", default="")
     s = sub.add_parser("report"); s.add_argument("--root", required=True); s.add_argument("--dir", required=True); s.add_argument("--old", default="")
     A = ap.parse_args(); {"pick": cmd_pick, "build": cmd_build, "audit": cmd_audit, "report": cmd_report}[A.cmd](A)
