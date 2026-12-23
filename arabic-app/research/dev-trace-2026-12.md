@@ -2081,3 +2081,88 @@ Decided: the rest of v373 goes into the next upload, after its gates.
 
 **The owner:** no message since the last entry. He was told of the 739, the one failure and the three that did not run, and asked not to update the site yet.
 **Waiting on people:** Colab round 3; the vowels of the 60 sentences; the earlier list.
+## 2026-12-22 21:37 UTC — v373 merged locally, its whole run queued; the new vowelling table passes its registered bar; a correction to the 20:22 entry
+
+**Correction to 20:22:** the three checks «that never ran» (631, 730, 732) are the three LOCKED checks («v369-vowel», «v371-R roles», «v372-H roles»). The round's own filter leaves them out by rule; nothing died. The coordinator had set that filter and did not recognise it. They run in the coordinator's whole suite, without the filter. The one real failure (v371-P) was a gap in the test's dump: 2 of 102,948 claims, both «تَسْتَعِينَ», the verb's person not handed to the Python twin; it passes now.
+
+**v373-INT reported** (tmp/int373, head `510c4b14`), merged in the main checkout as `50a74c4e`, NOT pushed. Before (live) → after: DEV roles first choice 6,436 → 6,444, right or offered 7,659 → 7,658, certain 1,301 of 1,307 → 1,300 of 1,306; devside whole word 77.86 → 77.91 %; typed DEV 68.61 → 68.58 %; typed role records 75.2 → 75.0 %; the owner's 255 TRAIN passages 80.75 % both. So v373's gain in accuracy is about nil; what it brings is stories, rules and twins. Nothing newly certain-and-wrong on any open set. Test floors read by the coordinator: every changed floor of the models went UP; pins tightened (Mamnu 9 / 6,320 → 3 / 6,591; hamzas 36 / 20,114 → 3 / 21,247; extras 31 → 27); v333 now expects قَاضِيّ / قَاضَوِيّ, كُرْسِيّ, مُصْطَفِيّ where it expected a refusal (Ibn ʿAqīl), the old expectation kept under the switch.
+**Failed:** the first release run hit the coordinator's own time limit (580 s) at the bab model gate and was cut off; started again without that limit, followed by the whole suite.
+
+**v374-ML — rule 5 with table L, the ONE deciding run** (devside without the Qurʾān, 34,649 words, 2,137 sentences): whole word 77.37 → **81.62** (+4.25, 95 % interval 3.91 to 4.60; bar +2.0); ending 81.00 → **84.59**; certain set identical (5,061 words, 4 wrong before and after). Adopted by its registered bar; not wired. Losses: 666 words against 2,140 gained; the worst are names: سُفْيَانَ → سَفْيَانٍ ×48, يَزِيدَ → يَزِيدِ ×31, عَلِيٍّ → عَلَيَّ ×26, and لِلَّهِ → لِلّهِ ×8. Limits: the set took part in the teacher's original seed choice, and earlier variants had been seen on it.
+**Decided:** a guard for names and fixed words comes before wiring, built from our glossaries and authored text and chosen on calibration rows. It was prompted by losses read on devside, so devside is in-sample for it; the clean reading is the sınav60 exam, once, after the freeze.
+## 2026-12-22 22:22 UTC — scheduled trace: v373's release run still waits for the lock; the names guard missed its bar three times; the speed branch's whole suite 735 of 741
+
+**Landed (pushed):** trace entries only (`3c7417e0`, `5328d17e`). The site is still qissa-v485. v373 stands merged in the main checkout (`50a74c4e`), NOT pushed.
+
+**Running:**
+- **v373 release run** (`<scratchpad>/rel373.sh`, log `rel373.log`, suite `suite373m/`): release gates, inventory guard, then the whole suite with the locked checks. Queued since 21:37, next at the lock; v374-QWD's open-set measure has held it since 21:33. Correction of a guess: the first release run looked stuck at the bab gate; it was not, the gate fits 50 folds on four processes and the coordinator's 580 s limit cut it.
+- **v374-WEB** (/home/user/q-web374, head `cea9691e`, `<scratchpad>/web374/`): its own whole suite: 741 checks, **735 pass, 6 FAIL** (the three locked ones left out by the filter): wave 69 start-up budget (22.7 s on the throttled CPU), v341, v350 and v362 speed, v355-T (Today's card height; answered in `f92bbbd2`), v371-P (the known dump gap, mended in v373). Quick gate exit 1, inventory exit 0. So the branch that is to make the site faster fails four speed checks on this machine at this moment; whether that is its code or other work running beside it is not known. One CSS edit was made DURING that suite, so the run is not clean in any case. Repeat timing pairs and the re-run wait for the lock.
+- **v374-QWD** (/home/user/q-qwd374, head `50c6f41f`, `<scratchpad>/qwd374/`): the lost-office audit written; it found five rules that dropped or replaced right readings, narrowed. A tanwīn noun is no longer read as a doer. Ibn ʿAqīl's ledger 391 / 4 → 392 / 3. On the RETIRED (used) set: 0 newly certain-and-wrong, 26 became right, 1 stopped being right. Its first open-set job had died with «Permission denied» unseen; the open sets are being measured only now.
+- **v374-ML** (/home/user/q-ml373, head `20e64542`): waits for v373's suite, then two lock jobs.
+
+**Failed:** the **names guard** for table L. Three variants on calibration rows (19,339 words), bar written first: v1 +16 net, 29 put right / 13 spoiled; v2 +23, 26 / 3; v3 +17, 32 / 15. None passed; v2 missed by one word. v2 and v3 were designed after the earlier misses were read, so their figures are in-sample.
+**Decided:** no waiver. In: the malformed-form rule (17 up, 0 down) and the fixed words (8 up, 1 down), both split out of v2 after its result was seen, page check still to come. Names: ONE run of v2 unchanged on a fresh set of 269 ḥadīth-chain openings (6,549 words, 1,717 name words, sha256 ac0bf053…), its bar frozen before the run; the text is for measuring only (its repository's licence is the Unlicense, its upstream only a list of websites). If it fails, names stay unguarded.
+
+**The owner:** no message since the last entry.
+**Waiting on people:** Colab round 3; the vowels of the 60 sentences; the earlier list.
+## 2026-12-23 00:22 UTC — scheduled trace: v373's release run 740 of 743, NOT pushed; two locked floors missed by about one; the fix is queued
+
+**Landed (pushed):** trace entries only. The site is still qissa-v485. v373 stands merged in the main checkout (`50a74c4e`), NOT pushed.
+
+**FAILED — v373's release run on `50a74c4e` (22:32–23:14 UTC, `<scratchpad>/rel373.sh`, `suite373m/`):** release gates exit 0, inventory guard exit 0, whole suite with the locked checks **743 checks, 740 pass, 3 FAIL**:
+- **v369-vowel (locked):** the ending is just under its 79.6 % floor (it prints as 79.60; 5,849 words, about one word short).
+- **v371-R roles (locked):** 50 roles shown as certain, floor 51, bare and vowelled.
+- **v362 speed (windowed render, 4× CPU):** 49 ms against 29 ms, ×1.86 with ×1.5 allowed. It passed in v373-INT's suites 1 and 2 and failed in v374-WEB's. Three runs alone are queued at the lock; whether it is noise or a slowdown is NOT known yet.
+- v372-H roles (locked) passed.
+**Decided:** no floor is loosened and no locked file is opened. The cause is looked for on the OPEN sets only.
+
+**Running:**
+- **v373-INT** (/home/user/q-int373, head `510c4b14`, four files changed and uncommitted, `<scratchpad>/int373/`): by its notes most of the open-set losses come from ONE v373 rule, Shape373 (v373-ML): a vowel mask no paradigm printed was given a vote in the taggers («يفسقون» read as a noun). It is narrowed, with six smaller narrowings, each with an off-switch and a probe in the v373-INT check. NOT yet measured: refit, open measures and fixtures (`all4.sh`) wait for the lock since 00:11.
+- **v374-QWD** (/home/user/q-qwd374, head `b43e7875`, `<scratchpad>/qwd374/`): A/B on six role sets: 0 newly certain-and-wrong; vowelling 31,765 → 31,810 words; typed 2,156 → 2,162; the shelf's first choice 10,225 → 10,249. New: the teller after «حدثني / أخبرني» is the doer (Kāfiya), a name before «ibn» is no muḍāf (al-Raḍī). Its last measures, the held half included, hold the lock now.
+- **v374-ML** (/home/user/q-ml373, head `20e64542`, `<scratchpad>/ml373/`): the spelling rule and the fixed words on the page, 19,339 words: 25 up, 1 down; certain set identical to the live page. 15 forms the rule refuses are still shown, because the live page prints them today. The names test has NOT begun: its queue script reached its two-hour limit while it waited for the lock; it is queued again unchanged.
+- **v374-WEB** (/home/user/q-web374, head `cea9691e`, `<scratchpad>/web374/`): its suite re-run and timing pairs still wait for the lock.
+**Order changed at 00:25:** v374-WEB and v374-ML were asked to queue behind v373's fix, because v373 blocks the site.
+
+**The owner:** no message since the last entry. He was told in Turkish about the 740 of 743, and not to update the site yet.
+**Waiting on people:** Colab round 3; the vowels of the 60 sentences; the earlier list. Nothing is needed for v373 now; if the open-set losses had all been justified, the two floors would have been a question for the owner.
+## 2026-12-23 02:22 UTC — scheduled trace: v373 still not pushed; the speed check fails alone too (2 of 3); first timing run measured nothing; container restarted 02:16
+
+**Landed (pushed):** trace entries only (`126e13f2`). The site is still qissa-v485; v373 (`50a74c4e` + fixes to come) is NOT pushed.
+
+**FAILED / found wrong:**
+- **v362 speed, alone under the lock on `50a74c4e`, three runs: FAIL, FAIL, PASS** (the 150-chapter open 40, 29, 21 ms). So load beside the suite does not explain it. The check compares only three pairs and its readings spread widely; v485's own release suite had failed it too and passed it alone. Slowdown or noise: NOT decided.
+- **The coordinator's 11-pair timing (02:17:02–02:17:49) measured nothing:** the page files were not named `reader.html`, so the check's server answered 404. A `git fsck` also ran beside it. Names corrected, the split checked, queued again (`<scratchpad>/sp362/`, out.txt). Rule written before any result: v373 against v485, 11 pairs, plus v485 against itself; the bar stays ×1.5; above it means a real slowdown to find.
+- **v373-INT's first jussive narrowing was too wide** (seen in its row comparison of r4). It stopped r4's fixtures itself; r5 repeats refit, measures and fixtures.
+- **Container restart at 02:16 UTC:** every queued job was lost, no file. All queued again.
+- v374-ML's names test left the queue twice without starting (time limits while waiting); no rows exist, so it is still the one run.
+
+**Running:**
+- **v373-INT** (/home/user/q-int373, head `510c4b14`, fix uncommitted, `<scratchpad>/int373/`): r5 since 02:17:49, about 1 h 45 min by its own estimate: refit, open measures, fixtures, smoke checks. No r4 or r5 figures reported yet.
+- **v374-QWD** (/home/user/q-qwd374, head `abc5d819`, `<scratchpad>/qwd374/`): the held half read once: six books **156 → 162 of 385**, Jāmiʿ + Qaṭr **53 → 55 of 103**, against 197 → 257 of 473 and 43 → 51 of 112 on the DEV half. The rules mostly fit the examples they were written on; the gain on unseen ones is small. Lost-office audit: 290 won, 6 lost. A guessed ending no longer counts as evidence. A citation corrected (the teller's rule stands at Kāfiya 134, not 95; the last entry's «Kāfiya» rested on the wrong line). Its whole suite is not run.
+- **v374-ML** (/home/user/q-ml373, head `20e64542`, `<scratchpad>/ml373/`): names test queued behind r5. Part 1 (spelling rule, fixed words) taken in, worded «no malformed form added»; the 15 malformed words the LIVE page already prints are listed (`live_malformed_15.txt`: 14 open, 1 likely) for the next engine round.
+- **v374-WEB** (/home/user/q-web374, head `cea9691e`, `<scratchpad>/web374/`): timing pairs queued behind the v362 timing.
+
+**Next:** r5's report → merge → v362 timing → release gates, inventory, whole suite with the locked checks → push only if green.
+**The owner:** no message since the last entry; told in Turkish about the speed check, the restart and the failed timing.
+**Waiting on people:** Colab round 3; the vowels of the 60 sentences; the earlier list. Nothing for v373 now.
+
+## 2026-12-23 04:22 UTC — scheduled trace: v362's speed failure was noise; the names rule passed its one run; v373 one check short, still not pushed
+
+**Landed (pushed):** the 02:22 trace entry only (`e6966f24`). The site is still qissa-v485; v373 is NOT pushed.
+
+**Measured since the last entry:**
+- **v362 speed, decided by the rule written before the result** (`<scratchpad>/sp362/out.txt`, under the lock, 04:07–04:16, 11 pairs, 4× CPU, INT's r5 page against v485): open ×1.05, jump ×1.06, 150-chapter open ×1.04, 150-chapter jump ×0.98; v485 against itself ×1.06 / ×1.02 / ×1.00 / ×0.99. No slowdown; the 3-pair reading was noise. The check goes from 3 to 11 pairs; the bar (×1.5) and the budgets stay. It was measured on r5; r6 gets its reading in the whole suite.
+- **v373-INT r6** (r5 plus one more edit), before → merge → r6: retired roles first choice 6,620 → 6,625 → **6,630**, certain 1,331 of 1,333; roles DEV 6,436 → 6,444 → 6,442, certain 1,302 of 1,308; open371 292 → 296 → 292 (the merge's four extra words were the same mask noise and went back); devside vowelling whole word 77.86 → 77.91 → 77.91 %, ending 81.51 → 81.54 → 81.56 % (26 words better, 3 worse); typed DEV whole word 68.61 → 68.58 → 68.58 % (one word lost, «لا تفتروا»). The locked checks (ending 79.60 % at the 79.6 floor; 50 certain at the floor of 51) have NOT been run on it.
+- **v374-ML names test, its ONE run, PASSED** (`<scratchpad>/ml373/g/names_test.txt`; 6,549 words, 1,717 name words): names lost against the live page 46 → 9, 38 words put right for 3 spoiled, certain set identical; right words live 4,773, table L with part 1 5,264, with the names rule **5,299**. Names go in, not wired yet. Limits, as written before the run: 97 % of the candidate chains were dropped as already seen, and the base model's own pre-training text cannot be checked. The guard as a whole had FAILED its bar three times on the calibration rows (v1, v2, v3); this is v2's names part alone on a fresh set.
+
+**FAILED:** r6's smoke subset 84 of 85. v334-S fails: the taggers' fast table score differs from the per-label loop on one probe. INT's re-run (`last5.sh`) is queued.
+
+**Running:**
+- **v373-INT** (/home/user/q-int373, head `510c4b14`, uncommitted, `<scratchpad>/int373/`): the v334-S re-run, then commit and report.
+- **v374-WEB** (/home/user/q-web374, head `cea9691e`, `<scratchpad>/web374/`): slow-network pairs since 04:17:25; they had started before the coordinator's note that INT goes first, so they finish.
+- **v374-ML** (/home/user/q-ml373, head `20e64542`, `<scratchpad>/ml373/`): typed DEV once on the frozen build, queued.
+- **v374-QWD** (/home/user/q-qwd374, head `abc5d819`, `<scratchpad>/qwd374/`): waits for INT's commit to merge; its whole suite is not run.
+
+**Next:** INT's report → merge → release gates, inventory, whole suite with the locked checks → push only if green.
+**The owner:** no message since the last entry; told in Turkish about the speed result and the one failing check.
+**Waiting on people:** Colab round 3; the vowels of the 60 sentences; the earlier list. Nothing for v373 now.
