@@ -80,9 +80,81 @@ def build_examples(tok, rows, A):
     return X, skipped
 
 
+def make_batch(b, pad, all_logits=False):
+    """rows → tensors. A score for every word of the vocabulary (151,936) is made only at the places where an answer is learned: the same loss as with
+    scores everywhere, but far less memory (the prompt's places were scored and thrown away)"""
+    import torch
+    n = max(len(x["input_ids"]) for x in b); fill = lambda k, v: torch.tensor([x[k] + [v] * (n - len(x[k])) for x in b])
+    B = {"input_ids": fill("input_ids", pad), "labels": fill("labels", -100), "attention_mask": torch.tensor([[1] * len(x["input_ids"]) + [0] * (n - len(x["input_ids"])) for x in b])}
+    if all_logits: return B
+    nxt = torch.nn.functional.pad(B["labels"], (0, 1), value=-100)[:, 1:]; keep = nxt != -100
+    return {**B, "logits_to_keep": keep, "shift_labels": nxt[keep]}
+
+
+def lora(A):
+    from peft import LoraConfig
+    return LoraConfig(r=A.r, lora_alpha=2 * A.r, lora_dropout=0.05, bias="none", task_type="CAUSAL_LM", target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"])
+
+
+def lines(p):
+    """the rows of a big file one by one (the training file is 197 MB: as a list it takes about 1 GB)"""
+    with open(p, encoding="utf-8") as f:
+        for l in f:
+            if l.strip(): yield json.loads(l)
+
+
+def largest(tok, A, n):
+    """the n longest rows of the whole training file that fit --max-len, and the n with the longest answers (both by tokens; the longest by letters are looked at)"""
+    from itertools import islice
+    from heapq import nlargest
+    size = lambda r: len(r.get("user") or "") + len(r["output"]) + (400 if r["task"] == "irab" else 0)
+    X, _ = build_examples(tok, nlargest(40 * n, lines(A.train_file), key=size) + nlargest(20 * n, lines(A.train_file), key=lambda r: len(r["output"])) + list(islice(lines(A.train_file), 1000)), A); ans = lambda x: sum(l != -100 for l in x["labels"])
+    return sorted(X, key=lambda x: -len(x["input_ids"]))[:n], sorted(X, key=lambda x: (-ans(x), -len(x["input_ids"])))[:n], ans
+
+
+def cmd_memory(A):
+    """before anything else: the largest batches of the data, one step forward and back, then answers to the longest questions of the exam; → the batch sizes that fit"""
+    import torch, gc
+    from accelerate import Accelerator
+    from peft import get_peft_model
+    if A.threads: torch.set_num_threads(A.threads)
+    gpu = torch.cuda.is_available(); tok, model = load_model(A, train=True); model = get_peft_model(model, lora(A)); long, wordy, ans = largest(tok, A, 8); full = torch.cuda.get_device_properties(0).total_memory / 1e9 if gpu else 0
+    print("  bellek: verideki en uzun satır %d parça, en uzun cevap %d parça" % (len(long[0]["input_ids"]), ans(wordy[0])), flush=True)
+    acc = Accelerator(mixed_precision="fp16" if gpu else "no"); opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=0.0, weight_decay=0.0); model, opt = acc.prepare(model, opt); raw = acc.unwrap_model(model); raw.config.use_cache = False; found = {}
+    def trial(name, work):
+        """→ GB at the peak, or None: out of memory"""
+        gc.collect()
+        if gpu: torch.cuda.empty_cache(); torch.cuda.reset_peak_memory_stats()
+        try: work(); peak = torch.cuda.max_memory_reserved() / 1e9 if gpu else 0.0
+        except torch.cuda.OutOfMemoryError: peak = None
+        opt.zero_grad(set_to_none=True); ok = peak is not None and peak <= .92 * full or not gpu
+        print("  bellek: %s: %s" % (name, "ölçülemedi (GPU yok), çalıştı" if not gpu else "sığmadı" if peak is None else "en çok %.1f GB / %.1f GB%s" % (peak, full, "" if ok else ", çok sıkışık")), flush=True); return peak, ok
+    def step(bs):
+        for rows in (long, wordy):
+            loss = model(**{k: v.to(acc.device) for k, v in make_batch(rows[:bs], tok.pad_token_id, A.all_logits).items()}).loss; acc.backward(loss)
+        opt.step(); opt.zero_grad(set_to_none=True); assert math.isfinite(float(loss.detach().float())), "the loss is not a number"
+    for ckpt, bs in ([(True, 8), (True, 4), (True, 2)] if A.qlora else [(False, 1)] if A.small else [(False, 8), (False, 4), (True, 8), (True, 4), (False, 2), (True, 2)]):
+        if ckpt: raw.enable_input_require_grads(); raw.gradient_checkpointing_enable()
+        else: raw.gradient_checkpointing_disable()
+        raw.train(); peak, ok = trial("eğitim, %d satır birden%s" % (bs, ", az bellekli yol" if ckpt else ""), lambda: step(bs))
+        if ok: found.update(gc=ckpt, bs=bs, train_gb=peak); break
+    raw.gradient_checkpointing_disable(); raw.eval(); raw.config.use_cache = True; tok.padding_side = "left"; P_ = read_jsonl(A.rows); SH = {}
+    for x in lines(A.train_file):
+        L = SH.setdefault((x["task"], x["form"], x["lang"]), [])
+        if len(L) < 2 and len(x["output"]) < 600: L.append(x)
+    T = sorted((chat_prompt(tok, r, False, SH.get((r["task"], r.get("form"), r.get("lang")), [])) for r in P_), key=len)[-16:]
+    def write(bs):
+        e = tok(T[-bs:], return_tensors="pt", padding=True, add_special_tokens=False).to(acc.device)
+        with torch.no_grad(): raw.generate(**e, max_new_tokens=A.max_new, min_new_tokens=A.max_new, do_sample=False, pad_token_id=tok.pad_token_id, eos_token_id=tok.eos_token_id)
+    for bs in (2,) if A.small else (16, 8, 4, 2):
+        peak, ok = trial("cevap yazma, %d soru birden" % bs, lambda: write(bs))
+        if ok: found.update(gen_bs=bs, gen_gb=peak); break
+    print("memory: " + json.dumps(found), flush=True)
+
+
 def cmd_train(A):
     import torch
-    from peft import LoraConfig, get_peft_model
+    from peft import get_peft_model
     from transformers import Trainer, TrainingArguments, TrainerCallback
     if A.threads: torch.set_num_threads(A.threads)
     out = pathlib.Path(A.out); out.mkdir(parents=True, exist_ok=True)
@@ -103,27 +175,18 @@ def cmd_train(A):
             rng.shuffle(bt); X2 += [x for b in bt + ([tail] if tail else []) for x in b]
         X = X2
     print("train examples %d (skipped %d longer than %d tokens) · %.2f M tokens a pass" % (len(X), skipped, A.max_len, ntok / 1e6), flush=True)
-    lcfg = LoraConfig(r=A.r, lora_alpha=2 * A.r, lora_dropout=0.05, bias="none", task_type="CAUSAL_LM",
-                      target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"])
-    model = get_peft_model(model, lcfg); model.print_trainable_parameters()
+    model = get_peft_model(model, lora(A)); model.print_trainable_parameters()
 
     class DS(torch.utils.data.Dataset):
         def __len__(self): return len(X)
         def __getitem__(self, i): return X[i]
 
-    big = [1] * A.accum
-    def collate(b):
-        n = max(len(x["input_ids"]) for x in b); pad = tok.pad_token_id
-        if A.probe and big: big.pop(); n = A.max_len      # the quick proof: the first step is as large as the largest the training can meet, so that memory runs out here or not at all
-        ids = [x["input_ids"] + [pad] * (n - len(x["input_ids"])) for x in b]
-        lab = [x["labels"] + [-100] * (n - len(x["labels"])) for x in b]
-        att = [[1] * len(x["input_ids"]) + [0] * (n - len(x["input_ids"])) for x in b]
-        return {"input_ids": torch.tensor(ids), "labels": torch.tensor(lab), "attention_mask": torch.tensor(att)}
+    collate = lambda b: make_batch(b, tok.pad_token_id, A.all_logits)
 
     class Speed(TrainerCallback):   # measured tokens a second and the time left — printed, and kept in RUN/speed.jsonl
         def __init__(self): self.t0 = None; self.s0 = 0
         def on_step_begin(self, args, state, control, **kw):
-            if self.t0 is None or (A.probe and state.global_step == 1): self.t0 = time.time(); self.s0 = state.global_step
+            if self.t0 is None: self.t0 = time.time(); self.s0 = state.global_step
         def on_step_end(self, args, state, control, **kw):      # a time limit: whatever the speed turns out to be, the run ends with a saved adapter
             if A.max_hours and time.time() - self.t0 > A.max_hours * 3600 and state.global_step < state.max_steps and not control.should_training_stop:
                 A.stopped_at = [state.global_step, state.max_steps]; control.should_training_stop = True; print("!! time is up: stopped at step %d of %d" % tuple(A.stopped_at), flush=True)
@@ -177,7 +240,7 @@ def cmd_generate(A):
     todo = [r for r in rows if r["id"] not in done]; print("generate: %d rows (%d already in %s)" % (len(todo), len(done), A.out), flush=True)
     dev = next(model.parameters()).device; t0 = time.time(); SH = {}
     if A.shots:      # worked examples from TRAIN: same task, form and language as the row
-        for x in read_jsonl(A.shots_from):
+        for x in lines(A.shots_from):
             L = SH.setdefault((x["task"], x["form"], x["lang"]), [])
             if len(L) < A.shots and len(x["output"]) < 600: L.append(x)
     shots = lambda r: SH.get((r["task"], r.get("form"), r.get("lang")), [])
@@ -204,8 +267,8 @@ def cmd_export(A):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ("train", "generate"):
-        s = sub.add_parser(name); s.add_argument("--data", required=True); s.add_argument("--base", required=True); s.add_argument("--max-hours", type=float, default=0, help="stop and save after so many hours"); s.add_argument("--probe", action="store_true", help="pad the first step to --max-len (memory test); that step is not in the speed"); s.add_argument("--revision", help="the exact commit of the base model on the hub"); s.add_argument("--qlora", action="store_true")
+    for name in ("train", "generate", "memory"):
+        s = sub.add_parser(name); s.add_argument("--data", required=True); s.add_argument("--base", required=True); s.add_argument("--max-hours", type=float, default=0, help="stop and save after so many hours"); s.add_argument("--all-logits", action="store_true", help="scores at every position, as before (only to compare)"); s.add_argument("--revision", help="the exact commit of the base model on the hub"); s.add_argument("--qlora", action="store_true")
         s.add_argument("--with-engine", action="store_true"); s.add_argument("--threads", type=int, default=0)
         s.add_argument("--fp16", action="store_true"); s.add_argument("--gc", action="store_true")
     t = sub.choices["train"]; t.add_argument("--train-file"); t.add_argument("--out", required=True); t.add_argument("--rules", action="store_true"); t.add_argument("--train-rows", type=int, default=0)
@@ -216,5 +279,6 @@ if __name__ == "__main__":
     g = sub.choices["generate"]; g.add_argument("--run"); g.add_argument("--rows", required=True); g.add_argument("--out", required=True)
     g.add_argument("--limit", type=int, default=0); g.add_argument("--bs", type=int, default=8); g.add_argument("--max-new", type=int, default=200)
     g.add_argument("--shots", type=int, default=0); g.add_argument("--shots-from")
+    m = sub.choices["memory"]; m.add_argument("--train-file", required=True); m.add_argument("--rows", required=True); m.add_argument("--max-len", type=int, default=640); m.add_argument("--max-new", type=int, default=200); m.add_argument("--r", type=int, default=16); m.add_argument("--small", action="store_true", help="only the smallest sizes (rehearsal)")
     e = sub.add_parser("export"); e.add_argument("--run", required=True); e.add_argument("--out", required=True)
-    A = ap.parse_args(); {"train": cmd_train, "generate": cmd_generate, "export": cmd_export}[A.cmd](A)
+    A = ap.parse_args(); {"train": cmd_train, "generate": cmd_generate, "memory": cmd_memory, "export": cmd_export}[A.cmd](A)

@@ -12,7 +12,7 @@
 | 1 | GPU'ya bakar, Drive'ı bağlar | 1 dk | «GPU: Tesla T4» |
 | 2 | Programları kurar | 3 dk | «Programlar tamam.» |
 | 3 | Paketi açar | 1 dk | «Hazır: …» |
-| 4 | Hızlı deneme; hızı ve GPU belleğini ölçer, eğitimin biteceği saati yazar | 15 dk | **HAZIR** |
+| 4 | Önce bellek denemesi: verideki en büyük parçalar GPU'ya sığıyor mu? Sonra hızlı deneme; hızı ölçer, eğitimin biteceği saati yazar | 20 dk | **HAZIR** |
 | 5 | Eğitimden önce sınav | 10 dk | «ÖNCEKİ cevaplar kaydedildi» |
 | 6 | Eğitim; `loss` yavaşça küçülmeli | yaklaşık 2,5 saat; 2 saat 55 dakikada kendisi durur ve kaydeder | «Eğitim bitti.» |
 | 7 | Eğitimden sonra aynı sınav | 10 dk | **GENEL: GEÇTİ** ya da **KALDI** |
@@ -31,7 +31,7 @@ saat kısalır. Model yine kaydedilir ve sınanır, ama daha az satır gördüğ
 - **Colab koparsa, «oturum kilitlendi» derse ya da hücre sessizce durursa:** T4 GPU'yu yeniden seçin, hücreleri 1'den başlayarak çalıştırın.
   Bitmiş işler atlanır, eğitim son kayıttan sürer (yaklaşık 10 dakikada bir kayıt).
 - **«GPU kotası doldu» derse:** ertesi gün aynı yerden devam edin.
-- **GPU belleği yetmezse:** defter daha yavaş yola kendisi geçer. Yalnız süre uzar.
+- **GPU belleği yetmezse:** bu, 4'üncü hücrenin ilk dakikalarında belli olur; defter sığan boyu kendisi seçer. «sığmadı» satırları hata değildir.
 
 ## Sonuç iyi mi?
 
