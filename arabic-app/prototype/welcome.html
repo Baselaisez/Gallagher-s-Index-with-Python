@@ -215,6 +215,9 @@
 
     return { files: srcs, readerBytes: html.length };
   }
+  // (v375-WEB) a stored Brotli file (.b.) that does not arrive: its plain file, as the reader itself does
+  async function take(f, read) { const go = async u => { const r = await fetch(u); if (!r.ok) throw new Error(u + " " + r.status); await read(r); };
+    try { await go(f); } catch (e) { if (!f.includes(".b.")) throw e; await go(f.replace(".b.", ".")); } }
   // Fetch through the page so the service worker (cache first, stores what it fetches) keeps every file for the app.
   async function prepare() {
     if (!navigator.onLine) { st = { k: "offline" }; paint(); return; }
@@ -223,15 +226,15 @@
       const { files } = await appFiles();
       // (v374-WEB) what «Open» needs comes first and alone — the code, the core slice, the first stories — before the sizes of the rest are asked for
       const first = [files[0], files.find(f => /^data\/d/.test(f)), files.find(f => /^data\/b1-/.test(f))].filter(Boolean);
-      for (const f of first) { const r = await fetch(f); if (!r.ok) throw new Error(f + " " + r.status); await r.arrayBuffer(); files.splice(files.indexOf(f), 1); }
+      for (const f of first) { await take(f, r => r.arrayBuffer()); files.splice(files.indexOf(f), 1); }
       // sizes first (HEAD), so the bar means bytes, not files
       const sizes = await Promise.all(files.map(f => fetch(f, { method: "HEAD" }).then(r => +r.headers.get("content-length") || 0).catch(() => 0)));
       st.total = sizes.reduce((a, b) => a + b, 0) || files.length;
       for (let i = 0; i < files.length; i++) {
-        const r = await fetch(files[i]);
-        if (!r.ok) throw new Error(files[i] + " " + r.status);
-        if (r.body && sizes[i]) { const rd = r.body.getReader(); for (;;) { const { done, value } = await rd.read(); if (done) break; st.got += value.length; paint(); } }
-        else { await r.arrayBuffer(); st.got += sizes[i] || 1; paint(); }
+        const had = st.got;
+        await take(files[i], async r => { st.got = had;
+          if (r.body && sizes[i]) { const rd = r.body.getReader(); for (;;) { const { done, value } = await rd.read(); if (done) break; st.got += value.length; paint(); } }
+          else { await r.arrayBuffer(); st.got += sizes[i] || 1; paint(); } });
       }
       st = { k: "ready" }; try { localStorage.setItem("qissa-entrance-ready", String(Date.now())); } catch (e) {}
     } catch (e) { st = { k: "failed" }; }

@@ -111,6 +111,33 @@ async function indexCheck(browser, server, base) {   // the code is in, the shel
     const r = await p.evaluate(() => ({ early: !!document.getElementById('qawaidIn'), says: document.getElementById('labBody').textContent.trim(), miss: (window.__bodyMiss341 || []).length }));
     server.setRefuse(null); await p.waitForSelector('#qawaidIn', { timeout: 120000 }); ok('split: the Atölye\'s index opens on the code alone; a tool says it is loading and opens when the shelf is in', !r.early && r.says && !r.miss && !p.errs.length, JSON.stringify(r) + p.errs.slice(0, 3).join(' | '));
   } finally { server.setRefuse(null); await c.close(); }
+  await tableLabs(browser, server, base);
+}
+/* (v375-WEB) the tables are in, the stories are not: a tool opens on what it has. The pages are compared with those of a visitor who has everything. */
+async function tableLabs(browser, server, base) {
+  const A = 'إِنَّ الْعِلْمَ نُورٌ', open = (p, t) => p.evaluate(t => { conjState.lab = t; openConjugator(); }, t), body = p => p.evaluate(() => document.getElementById('labBody').innerHTML), tag = p => p.evaluate(() => { Math.random = () => 0.5; });
+  const FREE = ['adad', 'maqsud', 'nida', 'ilal', 'arud', 'khilaf', 'alfiyya', 'huruf', 'sila365', 'jana', 'qatr'];
+  server.setRefuse(rel => /^data\/(s1|[bpo]\d+)-/.test(rel)); const { c, p } = await visitor(browser, base, false), full = await visitor(browser, base, false).catch(() => null);
+  try {
+    await p.waitForFunction(() => Late374.ran && Lab375.tables(), null, { timeout: 90000 }); await tag(p); const held = {};
+    for (const t of FREE) { await open(p, t); await p.waitForTimeout(900); held[t] = await body(p); }
+    await open(p, 'inna'); await p.waitForSelector('#innaIn', { timeout: 15000 }); await p.waitForTimeout(300);
+    const i0 = await p.evaluate(() => document.getElementById('innaTally').textContent); await p.locator('#innaIn').fill(A); await p.waitForTimeout(900);
+    const i1 = await p.evaluate(() => ({ wait: !!document.querySelector('#innaOut .qwl375'), says: (document.querySelector('#innaOut .qwl375') || {}).textContent }));
+    await open(p, 'mizan'); await p.waitForTimeout(500); const m = await p.evaluate(() => ({ field: !!document.querySelector('#labBody input, #labBody textarea'), wait: !!document.querySelector('#mizanOut .qwl375') }));
+    await open(p, 'sarf'); await p.waitForTimeout(500); const w = await p.evaluate(() => !!document.getElementById('qwait374') && !document.getElementById('qwait374').closest('[hidden]'));
+    const miss = await p.evaluate(() => (window.__bodyMiss341 || []).length);
+    ok('labs: before the stories the tools that read only tables answer, the others open and say that they wait, and no story is read', FREE.every(t => held[t].length > 400 && !/qwl375|id="qwait374"/.test(held[t])) && /%/.test(i0) && i1.wait && i1.says && m.field && m.wait && w && !miss && !p.errs.length, JSON.stringify({ short: FREE.filter(t => held[t].length <= 400), i0, i1, m, w, miss, errs: p.errs.slice(0, 3) }));
+    await open(p, 'inna'); await p.waitForTimeout(500); await p.locator('#innaIn').fill(A); await p.waitForTimeout(600); server.setRefuse(null); await p.evaluate(() => BODY341.pump());
+    await p.waitForFunction(() => BODY341.ready() && !document.querySelector('.qwl375, .qwc375') && !/%/.test((document.getElementById('innaTally') || {}).textContent || '%') && document.getElementById('innaTally').textContent !== '…', null, { timeout: 180000 });
+    const got = await p.evaluate(() => [document.getElementById('innaOut').innerHTML, document.getElementById('innaTally').textContent]);
+    const f = full || await visitor(browser, base, false); await f.p.reload({ waitUntil: 'commit' }); await lateIn(f.p); await tag(f.p); const diff = [];
+    for (const t of FREE) { await open(f.p, t); await f.p.waitForTimeout(900); if (await body(f.p) !== held[t]) diff.push(t); }
+    await open(f.p, 'inna'); await f.p.locator('#innaIn').fill(A); await f.p.waitForFunction(() => !/^…?$/.test((document.getElementById('innaTally') || { textContent: '' }).textContent), null, { timeout: 180000 }); await f.p.waitForTimeout(900);
+    const want = await f.p.evaluate(() => [document.getElementById('innaOut').innerHTML, document.getElementById('innaTally').textContent]);
+    ok('labs: the pages drawn before the stories, and the answer and the count that came after them, are those of a full shelf, byte for byte', !diff.length && got[0] === want[0] && got[1] === want[1], JSON.stringify({ diff, tally: [got[1], want[1]], same: got[0] === want[0] }));
+    await f.c.close();
+  } finally { server.setRefuse(null); await c.close(); }
 }
 async function splitChecks(browser, server, base, late) {
   const gz = f => zl.gzipSync(Buffer.from(rdf(path.join(SITE, f))), { level: 6 }).length / 1024, html = fs.readFileSync(path.join(SITE, 'reader.html'), 'utf8');
