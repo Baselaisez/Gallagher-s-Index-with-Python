@@ -1,0 +1,785 @@
+{
+ "entries": {
+  "ahd": {
+   "lemma": "عَهْد",
+   "pos": "noun",
+   "gloss": {
+    "en": "a pledge",
+    "tr": "ahit, söz"
+   },
+   "level": 1,
+   "root": "ع ه د",
+   "plural": "عُهُود"
+  },
+  "ala": {
+   "lemma": "عَلَى",
+   "pos": "prep",
+   "gloss": {
+    "en": "on, upon",
+    "tr": "üzerine, üzere"
+   },
+   "level": 1
+  },
+  "amma": {
+   "lemma": "أَمَّا",
+   "pos": "part",
+   "gloss": {
+    "en": "as for … (detailing; its answer takes فَ)",
+    "tr": "…e gelince (tafsîl; cevabı فَ alır)"
+   },
+   "level": 4
+  },
+  "an": {
+   "lemma": "عَنْ",
+   "pos": "prep",
+   "gloss": {
+    "en": "from, about",
+    "tr": "-den; hakkında"
+   },
+   "level": 1
+  },
+  "an-masdariyya": {
+   "lemma": "أَنْ",
+   "pos": "part",
+   "gloss": {
+    "en": "that (masdar-maker, governs nasb)",
+    "tr": "-mesi (masdariyye, nasbeder)"
+   },
+   "level": 3
+  },
+  "anna": {
+   "lemma": "أَنَّ",
+   "pos": "part",
+   "gloss": {
+    "en": "that (heavy anna)",
+    "tr": "-dığını (enne)"
+   },
+   "level": 3
+  },
+  "aqd": {
+   "lemma": "عَقْد",
+   "pos": "noun",
+   "gloss": {
+    "en": "a contract (fiqh)",
+    "tr": "akit, sözleşme (fıkıh)"
+   },
+   "level": 3,
+   "root": "ع ق د",
+   "plural": "عُقُود"
+  },
+  "ard": {
+   "lemma": "أَرْض",
+   "root": "أ ر ض",
+   "pos": "noun",
+   "plural": "أَرَاضٍ",
+   "gloss": {
+    "en": "land",
+    "tr": "arazi"
+   },
+   "level": 1
+  },
+  "ariya": {
+   "lemma": "عَارِيَّة",
+   "root": "ع و ر",
+   "pos": "noun",
+   "gloss": {
+    "en": "a loan for use, without a price (fiqh)",
+    "tr": "âriyet: karşılıksız kullanmaya verilen mal (fıkıh)"
+   },
+   "level": 4
+  },
+  "aw": {
+   "lemma": "أَوْ",
+   "pos": "part",
+   "gloss": {
+    "en": "or",
+    "tr": "yahut; veya"
+   },
+   "level": 1
+  },
+  "bana": {
+   "lemma": "بَنَى",
+   "pos": "verb",
+   "gloss": {
+    "en": "to build",
+    "tr": "yapı yapmak"
+   },
+   "level": 2,
+   "root": "ب ن ي",
+   "form": "I"
+  },
+  "baqiya": {
+   "lemma": "بَقِيَ",
+   "root": "ب ق ي",
+   "pos": "verb",
+   "form": "I",
+   "gloss": {
+    "en": "to be left, to stay",
+    "tr": "kalmak"
+   },
+   "level": 2
+  },
+  "bayyana": {
+   "lemma": "بَيَّنَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to make plain",
+    "tr": "açıklamak"
+   },
+   "level": 2,
+   "root": "ب ي ن"
+  },
+  "bi": {
+   "lemma": "بِ",
+   "pos": "prep",
+   "gloss": {
+    "en": "with, by",
+    "tr": "ile"
+   },
+   "level": 1
+  },
+  "bina": {
+   "lemma": "بِنَاء",
+   "pos": "noun",
+   "gloss": {
+    "en": "a building",
+    "tr": "yapı, bina"
+   },
+   "level": 3,
+   "root": "ب ن ي"
+  },
+  "daf-repel": {
+   "lemma": "دَفْع",
+   "pos": "noun",
+   "gloss": {
+    "en": "warding off",
+    "tr": "giderme, uzaklaştırma"
+   },
+   "level": 4,
+   "root": "د ف ع"
+  },
+  "daman": {
+   "lemma": "ضَمَان",
+   "root": "ض م ن",
+   "pos": "noun",
+   "gloss": {
+    "en": "liability: having to make a loss good (fiqh)",
+    "tr": "tazmin: zararı ödeme yükümlülüğü (fıkıh)"
+   },
+   "level": 4
+  },
+  "damina": {
+   "lemma": "ضَمِنَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to be liable, to have to make good (fiqh)",
+    "tr": "tazmin etmek, ödemek zorunda olmak (fıkıh)"
+   },
+   "level": 5,
+   "root": "ض م ن"
+  },
+  "darar": {
+   "lemma": "ضَرَر",
+   "root": "ض ر ر",
+   "pos": "noun",
+   "gloss": {
+    "en": "harm",
+    "tr": "zarar"
+   },
+   "level": 2
+  },
+  "dhakara": {
+   "lemma": "ذَكَرَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to mention",
+    "tr": "anmak, zikretmek"
+   },
+   "level": 2,
+   "root": "ذ ك ر",
+   "form": "I"
+  },
+  "fa": {
+   "lemma": "فَ",
+   "pos": "conj",
+   "gloss": {
+    "en": "so, for (fa)",
+    "tr": "böylece; zira (fâ)"
+   },
+   "level": 1
+  },
+  "fi": {
+   "lemma": "فِي",
+   "pos": "prep",
+   "gloss": {
+    "en": "in",
+    "tr": "içinde, -de"
+   },
+   "level": 1
+  },
+  "gharasa": {
+   "lemma": "غَرَسَ",
+   "root": "غ ر س",
+   "pos": "verb",
+   "form": 1,
+   "gloss": {
+    "en": "to plant (a tree)",
+    "tr": "(ağaç) dikmek"
+   },
+   "level": 3
+  },
+  "ghars": {
+   "lemma": "غَرْس",
+   "root": "غ ر س",
+   "pos": "noun",
+   "gloss": {
+    "en": "planting; what is planted, trees",
+    "tr": "dikme; dikilen ağaç"
+   },
+   "level": 3
+  },
+  "ghayr": {
+   "lemma": "غَيْر",
+   "pos": "noun",
+   "gloss": {
+    "en": "not; مِنْ غَيْرِ: without",
+    "tr": "… olmayan; مِنْ غَيْرِ: -sız, olmadan"
+   },
+   "level": 1,
+   "root": "غ ي ر"
+  },
+  "haythu": {
+   "lemma": "حَيْثُ",
+   "pos": "noun",
+   "gloss": {
+    "en": "where, wherever (a zarf built on the damma)",
+    "tr": "nerede, nereye (damme üzere mebnî zarf)"
+   },
+   "level": 3
+  },
+  "huwa": {
+   "lemma": "هُوَ",
+   "pos": "pron",
+   "gloss": {
+    "en": "he",
+    "tr": "o"
+   },
+   "level": 1
+  },
+  "iara": {
+   "lemma": "إِعَارَة",
+   "root": "ع و ر",
+   "pos": "noun",
+   "gloss": {
+    "en": "lending a thing for use, without a price (maṣdar, Form IV; fiqh)",
+    "tr": "karşılıksız kullanmaya verme, iâre (masdar, IV. bâb; fıkıh)"
+   },
+   "level": 5
+  },
+  "idha": {
+   "lemma": "إِذَا",
+   "pos": "part",
+   "gloss": {
+    "en": "when (a time-adverb carrying conditional force)",
+    "tr": "-dığı zaman (şart manalı zaman zarfı)"
+   },
+   "level": 2
+  },
+  "ijara": {
+   "lemma": "إِجَارَة",
+   "pos": "noun",
+   "gloss": {
+    "en": "hire: selling the use of a thing for a price (fiqh)",
+    "tr": "icâre, kiralama: menfaati ücretle satma (fıkıh)"
+   },
+   "level": 4,
+   "root": "أ ج ر"
+  },
+  "in-shartiyya": {
+   "lemma": "إِنْ",
+   "pos": "part",
+   "gloss": {
+    "en": "if (conditional, governs jazm)",
+    "tr": "eğer (câzim şart harfi)"
+   },
+   "level": 2
+  },
+  "istaara": {
+   "lemma": "اِسْتَعَارَ",
+   "root": "ع و ر",
+   "pos": "verb",
+   "form": "X",
+   "gloss": {
+    "en": "to borrow (a thing, for use) (fiqh)",
+    "tr": "(kullanmak için) ödünç almak, âriyet almak (fıkıh)"
+   },
+   "level": 4
+  },
+  "itamada": {
+   "lemma": "اِعْتَمَدَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to rely on",
+    "tr": "güvenmek, dayanmak"
+   },
+   "level": 3,
+   "root": "ع م د",
+   "form": "VIII"
+  },
+  "itlaq": {
+   "lemma": "إِطْلَاق",
+   "pos": "noun",
+   "gloss": {
+    "en": "being without a limit or condition (fiqh)",
+    "tr": "mutlak oluş, kayıtsızlık (fıkıh)"
+   },
+   "level": 4,
+   "root": "ط ل ق"
+  },
+  "jaaza": {
+   "lemma": "جَازَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to be allowed (fiqh)",
+    "tr": "caiz olmak (fıkıh)"
+   },
+   "level": 3,
+   "root": "ج و ز"
+  },
+  "jawaz": {
+   "lemma": "جَوَاز",
+   "pos": "noun",
+   "gloss": {
+    "en": "being allowed (fiqh)",
+    "tr": "caiz olma (fıkıh)"
+   },
+   "level": 4,
+   "root": "ج و ز"
+  },
+  "jiha": {
+   "lemma": "جِهَة",
+   "root": "و ج ه",
+   "pos": "noun",
+   "gloss": {
+    "en": "side; مِنْ جِهَتِهِ: from his side, by his doing",
+    "tr": "taraf; مِنْ جِهَتِهِ: onun tarafından"
+   },
+   "level": 3
+  },
+  "kadha": {
+   "lemma": "كَذَا",
+   "pos": "part",
+   "gloss": {
+    "en": "likewise, so too",
+    "tr": "böylece, aynı şekilde"
+   },
+   "level": 2
+  },
+  "kallafa": {
+   "lemma": "كَلَّفَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to lay (a burden) on (two objects)",
+    "tr": "(birine bir işi) yüklemek (iki mef'ûllü)"
+   },
+   "level": 3,
+   "root": "ك ل ف"
+  },
+  "kana": {
+   "lemma": "كَانَ",
+   "root": "ك و ن",
+   "pos": "verb",
+   "form": "I",
+   "gloss": {
+    "en": "to be (defective verb)",
+    "tr": "olmak (nâkıs fiil)"
+   },
+   "level": 2
+  },
+  "kariha": {
+   "lemma": "كَرِهَ",
+   "root": "ك ر هـ",
+   "pos": "verb",
+   "form": "I",
+   "gloss": {
+    "en": "(passive) to be disliked: makrūh (fiqh)",
+    "tr": "(meçhul) mekruh olmak (fıkıh)"
+   },
+   "level": 2
+  },
+  "khulf": {
+   "lemma": "خُلْف",
+   "root": "خ ل ف",
+   "pos": "noun",
+   "gloss": {
+    "en": "breaking (a promise)",
+    "tr": "(sözden) caymak, sözünde durmama"
+   },
+   "level": 4
+  },
+  "la-nafiya": {
+   "lemma": "لَا",
+   "pos": "part",
+   "gloss": {
+    "en": "no; not",
+    "tr": "hayır; değil"
+   },
+   "level": 1
+  },
+  "lakinna": {
+   "lemma": "لَكِنَّ",
+   "pos": "part",
+   "gloss": {
+    "en": "but — the corrective sister of inna",
+    "tr": "fakat — innenin istidrâk kardeşi"
+   },
+   "level": 2
+  },
+  "lam-jazima": {
+   "lemma": "لَمْ",
+   "pos": "part",
+   "gloss": {
+    "en": "did not (negates, jazm, turns the tense back)",
+    "tr": "-medi (nefiy, cezm, kalb)"
+   },
+   "level": 2
+  },
+  "lam-taleel": {
+   "lemma": "لِ (التَّعْلِيل)",
+   "pos": "part",
+   "gloss": {
+    "en": "the lam of cause — «so that», followed by a mansub mudari",
+    "tr": "ta'lîl lâmı — «-mesi için», ardından mansûb muzâri"
+   },
+   "level": 3
+  },
+  "li": {
+   "lemma": "لِ",
+   "pos": "prep",
+   "gloss": {
+    "en": "for, to",
+    "tr": "için; -e"
+   },
+   "level": 1
+  },
+  "lianna": {
+   "lemma": "لِأَنَّ",
+   "pos": "part",
+   "gloss": {
+    "en": "because",
+    "tr": "çünkü"
+   },
+   "level": 2
+  },
+  "ma-mawsula": {
+   "lemma": "مَا (الْمَوْصُولَة)",
+   "pos": "pron",
+   "gloss": {
+    "en": "that which, what",
+    "tr": "olan şey, -dığı şey"
+   },
+   "level": 3
+  },
+  "maghrur": {
+   "lemma": "مَغْرُور",
+   "root": "غ ر ر",
+   "pos": "noun",
+   "gloss": {
+    "en": "deceived by another (fiqh)",
+    "tr": "başkasının aldattığı kimse (fıkıh)"
+   },
+   "level": 4
+  },
+  "malaka": {
+   "lemma": "مَلَكَ",
+   "root": "م ل ك",
+   "pos": "verb",
+   "form": "I",
+   "gloss": {
+    "en": "to own",
+    "tr": "mâlik olmak"
+   },
+   "level": 2
+  },
+  "malum": {
+   "lemma": "مَعْلُوم",
+   "pos": "noun",
+   "gloss": {
+    "en": "known, defined",
+    "tr": "belirli, bilinen"
+   },
+   "level": 3,
+   "root": "ع ل م"
+  },
+  "manfaa": {
+   "lemma": "مَنْفَعَة",
+   "root": "ن ف ع",
+   "pos": "noun",
+   "plural": "مَنَافِع",
+   "gloss": {
+    "en": "the use of a thing, as against the thing itself (fiqh)",
+    "tr": "menfaat: malın kendisi değil, kullanımı (fıkıh)"
+   },
+   "level": 3
+  },
+  "min": {
+   "lemma": "مِنْ",
+   "pos": "prep",
+   "gloss": {
+    "en": "from; than (with ism tafdil)",
+    "tr": "-den; -den daha (ism-i tafdîl ile)"
+   },
+   "level": 1
+  },
+  "mughtarr": {
+   "lemma": "مُغْتَرّ",
+   "root": "غ ر ر",
+   "pos": "noun",
+   "gloss": {
+    "en": "one who deceived himself, who relied on what was not said (ism fāʿil of اِغْتَرَّ)",
+    "tr": "kendi kendine aldanan (اِغْتَرَّ'nin ism-i fâili)"
+   },
+   "level": 6
+  },
+  "muir": {
+   "lemma": "مُعِير",
+   "root": "ع و ر",
+   "pos": "noun",
+   "gloss": {
+    "en": "the lender of a thing for use (ism fāʿil of أَعَارَ; fiqh)",
+    "tr": "ödünç (âriyet) veren, muîr (أَعَارَ'nın ism-i fâili; fıkıh)"
+   },
+   "level": 5
+  },
+  "mukhtasar-book": {
+   "lemma": "مُخْتَصَر",
+   "root": "خ ص ر",
+   "pos": "noun",
+   "gloss": {
+    "en": "an abridged book, a short handbook; al-Mukhtaṣar: al-Qudūrī's",
+    "tr": "muhtasar, kısa el kitabı; el-Muhtasar: Kudûrî'nin kitabı"
+   },
+   "level": 3
+  },
+  "mustair": {
+   "lemma": "مُسْتَعِير",
+   "pos": "noun",
+   "gloss": {
+    "en": "the borrower of a thing for use (fiqh)",
+    "tr": "ödünç (âriyet) alan, müsteîr (fıkıh)"
+   },
+   "level": 5,
+   "root": "ع و ر"
+  },
+  "nafs": {
+   "lemma": "نَفْس",
+   "pos": "noun",
+   "gloss": {
+    "en": "self",
+    "tr": "kendi"
+   },
+   "level": 2,
+   "root": "ن ف س",
+   "plural": "نُفُوس"
+  },
+  "naqasa": {
+   "lemma": "نَقَصَ",
+   "root": "ن ق ص",
+   "pos": "verb",
+   "form": "I",
+   "gloss": {
+    "en": "to lessen (a thing's worth)",
+    "tr": "(değerini) eksiltmek"
+   },
+   "level": 3
+  },
+  "pron-3fs": {
+   "lemma": "هَا",
+   "pos": "pron",
+   "gloss": {
+    "en": "her, it (fem., attached)",
+    "tr": "onu/onun (dişil, muttasıl)"
+   },
+   "level": 1
+  },
+  "pron-3ms": {
+   "lemma": "ـهُ",
+   "pos": "pron",
+   "gloss": {
+    "en": "his / its (attached pronoun)",
+    "tr": "onun (bitişik zamir)"
+   },
+   "level": 1
+  },
+  "qabla": {
+   "lemma": "قَبْلَ",
+   "pos": "noun",
+   "gloss": {
+    "en": "before (a zarf of time or place)",
+    "tr": "… -den önce (zaman yahut mekân zarfı)"
+   },
+   "level": 1,
+   "root": "ق ب ل"
+  },
+  "qal-uproot": {
+   "lemma": "قَلْع",
+   "root": "ق ل ع",
+   "pos": "noun",
+   "gloss": {
+    "en": "uprooting, pulling out (maṣdar)",
+    "tr": "sökme, yerinden çıkarma (masdar)"
+   },
+   "level": 4
+  },
+  "qala": {
+   "lemma": "قَالَ",
+   "root": "ق و ل",
+   "pos": "verb",
+   "form": "I",
+   "gloss": {
+    "en": "to say",
+    "tr": "demek"
+   },
+   "level": 1
+  },
+  "quduri": {
+   "lemma": "الْقُدُورِيّ",
+   "pos": "propn",
+   "gloss": {
+    "en": "al-Qudūrī — Abū al-Ḥusayn Aḥmad b. Muḥammad (d. 428), author of the Mukhtaṣar",
+    "tr": "Kudûrî — Ebü'l-Hüseyn Ahmed b. Muhammed (ö. 428), el-Muhtasar'ın müellifi"
+   },
+   "level": 3
+  },
+  "rajaa": {
+   "lemma": "رَجَعَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "(فِي) to take back (what one gave); (عَلَى) to claim back from (fiqh)",
+    "tr": "(فِي) (verdiğinden) dönmek; (عَلَى) rücû etmek, geri istemek (fıkıh)"
+   },
+   "level": 1,
+   "root": "ر ج ع"
+  },
+  "rujuu": {
+   "lemma": "رُجُوع",
+   "root": "ر ج ع",
+   "pos": "noun",
+   "gloss": {
+    "en": "taking back (what one gave) (fiqh)",
+    "tr": "dönme, geri alma (fıkıh)"
+   },
+   "level": 2
+  },
+  "sabaqa": {
+   "lemma": "سَبَقَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to come before",
+    "tr": "önce geçmek"
+   },
+   "level": 3,
+   "root": "س ب ق"
+  },
+  "sahha": {
+   "lemma": "صَحَّ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to be valid (fiqh)",
+    "tr": "sahih, geçerli olmak (fıkıh)"
+   },
+   "level": 3,
+   "root": "ص ح ح"
+  },
+  "shaghil": {
+   "lemma": "شَاغِل",
+   "pos": "noun",
+   "gloss": {
+    "en": "filling, taking up (a place)",
+    "tr": "işgal eden, dolduran"
+   },
+   "level": 2,
+   "root": "ش غ ل"
+  },
+  "tafrigh": {
+   "lemma": "تَفْرِيغ",
+   "pos": "noun",
+   "root": "ف ر غ",
+   "gloss": {
+    "en": "emptying, clearing",
+    "tr": "boşaltma"
+   },
+   "level": 5
+  },
+  "thumma": {
+   "lemma": "ثُمَّ",
+   "pos": "part",
+   "gloss": {
+    "en": "then (in order, after an interval)",
+    "tr": "sonra (tertîb ve terâhî)"
+   },
+   "level": 1
+  },
+  "wa": {
+   "lemma": "وَ",
+   "pos": "conj",
+   "gloss": {
+    "en": "and",
+    "tr": "ve"
+   },
+   "level": 1
+  },
+  "wad": {
+   "lemma": "وَعْد",
+   "pos": "noun",
+   "gloss": {
+    "en": "a promise",
+    "tr": "söz, vaad"
+   },
+   "level": 2,
+   "root": "و ع د"
+  },
+  "wafa": {
+   "lemma": "وَفَاء",
+   "root": "و ف ي",
+   "pos": "noun",
+   "gloss": {
+    "en": "(بِـ) keeping (one's word)",
+    "tr": "(بِـ) (söze) vefa, yerine getirme"
+   },
+   "level": 3
+  },
+  "waqqata": {
+   "lemma": "وَقَّتَ",
+   "root": "و ق ت",
+   "pos": "verb",
+   "form": 2,
+   "gloss": {
+    "en": "to set a time for a thing",
+    "tr": "vakit tayin etmek, süre koymak"
+   },
+   "level": 4
+  },
+  "waqt": {
+   "lemma": "وَقْت",
+   "root": "و ق ت",
+   "pos": "noun",
+   "plural": "أَوْقَات",
+   "gloss": {
+    "en": "a time set",
+    "tr": "belirlenen vakit"
+   },
+   "level": 1
+  },
+  "zahir": {
+   "lemma": "ظَاهِر",
+   "pos": "noun",
+   "gloss": {
+    "en": "what is plain, the likely state of things (fiqh)",
+    "tr": "zâhir: görünen, olağan durum (fıkıh)"
+   },
+   "level": 2,
+   "root": "ظ ه ر"
+  }
+ }
+}

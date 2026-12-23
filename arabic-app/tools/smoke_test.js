@@ -16767,11 +16767,12 @@ if (!CHROME) {
     const pf = await page.evaluate(() => [state.libSource, document.querySelectorAll('.lib-card').length, document.getElementById('srcPick').getAttribute('aria-pressed'), !!document.querySelector('.sheet.show')]);
     await page.evaluate(() => { state.libSource = ''; try { localStorage.removeItem('qissa-libsource'); } catch (e) {} renderLibrary(); });
     await page.setViewportSize({ width: 1280, height: 720 });
-    // >>> v376-FQH — 4 → 18, proved with and without the new content: the shelf without v376-FQH's fourteen packages is still the same four
+    // >>> v376-FQH — 4 → 26, proved with and without the new content: the shelf without v376-FQH's twenty-two packages is still the same four
     { const N376 = ['kitab-al-luqata', 'kitab-al-mawat', 'kitab-al-sawm-al-hilal', 'kitab-al-qada', 'fiqh-al-khawkha', 'fiqh-sittumiat-dinar', 'fiqh-al-mal-al-madfun', 'fiqh-la-arju-al-janna',
-        'kitab-al-wudu', 'kitab-al-tayammum', 'kitab-al-salat-al-mawaqit', 'kitab-al-salat-al-shurut', 'kitab-al-zakat', 'kitab-al-sawm-al-udhr'], fq = await page.evaluate(() => STORIES.filter(s => sourceOf(s) === 'fiqh').map(s => s.id));
+        'kitab-al-wudu', 'kitab-al-tayammum', 'kitab-al-salat-al-mawaqit', 'kitab-al-salat-al-shurut', 'kitab-al-zakat', 'kitab-al-sawm-al-udhr',
+        'fiqh-hidaya-niyyat-al-wudu', 'fiqh-hidaya-waqt-al-zuhr', 'fiqh-hidaya-khata-al-zakat', 'fiqh-hidaya-al-luqata', 'fiqh-hidaya-al-wadia', 'fiqh-hidaya-al-ariya', 'fiqh-mukhtar-al-sulh', 'fiqh-mukhtar-al-waqf'], fq = await page.evaluate(() => STORIES.filter(s => sourceOf(s) === 'fiqh').map(s => s.id));
       if (J(fq.filter(id => !N376.includes(id)).sort()) !== J(['kitab-al-buyu', 'kitab-al-kaffarat', 'kitab-al-sulh', 'kitab-al-waqf']) || N376.some(id => !fq.includes(id))) throw new Error('the fiqh shelf: ' + J(fq)); }
-    if (ph[0] !== 'none' || ph[1] === 'none' || J(pf) !== J(['fiqh', 18, 'true', false])) throw new Error('the phone chip: ' + J([ph, pf]));
+    if (ph[0] !== 'none' || ph[1] === 'none' || J(pf) !== J(['fiqh', 26, 'true', false])) throw new Error('the phone chip: ' + J([ph, pf]));
     // <<< v376-FQH
   });
 
@@ -17160,8 +17161,10 @@ if (!CHROME) {
     /* >>> v376-FQH (2026-12-23) 3065/1134/1 → 3172/1155/1, measured the same way on the MERGED page (tmp/int377 at 80815b43, 181 stories). Taken out of its own list:
        v376-FQH's eight texts → 3123/1145/1; v376-STO's twenty-four → 3114/1144/1; both → 3065/1134/1, the pinned figure unit for unit. The eight add 49 clauses and 10 isnāds,
        the twenty-four 58 and 11, and NO violation: the one is still al-Nadwī 109:s4 «شَأْنٌ» (mk3, judged C). The branch tmp/fqh376 without v376-STO reads 3114/1144/1.
-       Stage two, the six worship chapters: this branch 3114/1144/1 → 3134/1147/1, so +20 clauses, +3 reported lines and no violation; on the merged page 3172/1155/1 → 3192/1158/1. <<< v376-FQH */
-    if (r.audit !== '3192/1158/1') bad.push('the corpus audit moved: ' + r.audit);
+       Stage two, the six worship chapters: this branch 3114/1144/1 → 3134/1147/1, so +20 clauses, +3 reported lines and no violation; on the merged page 3172/1155/1 → 3192/1158/1.
+       Stage three, the eight authority texts, measured with and without them on this branch: 3134/1147/1 → 3160/1165/1 (the eight alone: 26/18/0), so +26 clauses, +18 reported
+       lines and no violation; on the merged page 3192/1158/1 → 3218/1176/1. <<< v376-FQH */
+    if (r.audit !== '3218/1176/1') bad.push('the corpus audit moved: ' + r.audit);
     if (bad.length) throw new Error(bad.join(' | '));
   });
   await check('v334 — Pause, Kernel and Dabt: the pause hides a case only on a word declined by a vowel (ضَرَبَ، بِهِ، هُوَ، يَعْلَمُونَ، مُسْلِمُونَ — B39; Iẓhār L183), the maqṣūr\'s tanwīn is no tanwīn of naṣb and all its states are estimated (B40); the Kernel reads single verbs as verbs (قُلْ is قَالَ, built; مَدَّ, اِتَّقَى built; يَرْمِي, يَكْتُبُونَ by their class; قَاضٍ the manqūṣ — B31), does not crash on مَا أَحْسَنَ زَيْدًا (B32), sends no noun to the thirty-five doors (B33), and shows the stored lines of the typed words only (B48); Dabt writes مَا أَحْسَنَ السَّمَاءَ (B06)', async () => {
@@ -21805,7 +21808,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
   // <<< v376-STO
 
   // >>> v376-FQH — new Ḥanafī texts on the shelf «الْفِقْه» (CLAUDE.md «v376-FQH»; research/fiqh-sources-2026-12-23.md)
-  await check('v376-FQH — ten chapters of al-Qudūrī and four stories and riddles of the fuqahāʾ: each package\'s letters EQUAL its source file\'s but for the misprints its about note declares on a named witness, every vowel the e-text prints is kept (two declared), the about note says in EN and TR that this is the Ḥanafī text as received and no fatwa and names book, edition, printed and Shamela page and what was left out, the owner\'s four spelling rules hold in every word, older keys keep their lemma, every audit record is judged, all awaiting review', async () => {
+  await check('v376-FQH — ten chapters of al-Qudūrī, six passages of al-Hidāya and two of al-Ikhtiyār with their reasons, and four stories and riddles of the fuqahāʾ: each package\'s letters EQUAL its source file\'s but for the misprints its about note declares on a named witness, every vowel the e-text prints is kept (three declared), the about note says in EN and TR that this is the Ḥanafī text as received and no fatwa and names book, edition, printed and Shamela page and what was left out, the owner\'s four spelling rules hold in every word, older keys keep their lemma, every audit record is judged, all awaiting review', async () => {
     const fs = require('fs'), path = require('path'), J = JSON.stringify, ROOT = path.join(__dirname, '..');
     // [chapters, sentences, tokens, level], declared letter corrections [printed, now], declared printed vowels changed
     const IDS = {
@@ -21814,7 +21817,10 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       'fiqh-al-khawkha': [[1, 14, 131, 3], [], []], 'fiqh-sittumiat-dinar': [[1, 12, 91, 3], [], []], 'fiqh-al-mal-al-madfun': [[1, 11, 113, 3], [], []], 'fiqh-la-arju-al-janna': [[1, 11, 85, 3], [], ['مِنْ']],
       // stage two: the worship chapters
       'kitab-al-wudu': [[2, 8, 64, 4], [['وغسل', 'غسل'], ['إدخالها', 'إدخالهما']], []], 'kitab-al-tayammum': [[3, 12, 104, 4], [], []], 'kitab-al-salat-al-mawaqit': [[3, 15, 159, 4], [['لت', 'لم'], ['تتطلع', 'تطلع'], ['فربت', 'غربت'], ['ف', 'في']], []],
-      'kitab-al-salat-al-shurut': [[3, 7, 74, 4], [['والقرءة', 'والقراءة']], []], 'kitab-al-zakat': [[3, 9, 85, 4], [['بينة', 'بنية']], []], 'kitab-al-sawm-al-udhr': [[3, 8, 98, 4], [['والمريض', 'والمرضع']], []] };
+      'kitab-al-salat-al-shurut': [[3, 7, 74, 4], [['والقرءة', 'والقراءة']], []], 'kitab-al-zakat': [[3, 9, 85, 4], [['بينة', 'بنية']], []], 'kitab-al-sawm-al-udhr': [[3, 8, 98, 4], [['والمريض', 'والمرضع']], []],
+      // stage three: the authority texts with their reasons — al-Marghīnānī's al-Hidāya, al-Mawṣilī's al-Ikhtiyār (matn: al-Mukhtār)
+      'fiqh-hidaya-niyyat-al-wudu': [[2, 10, 132, 5], [], []], 'fiqh-hidaya-waqt-al-zuhr': [[2, 8, 94, 4], [], []], 'fiqh-hidaya-khata-al-zakat': [[2, 5, 112, 5], [], []], 'fiqh-hidaya-al-luqata': [[2, 8, 125, 5], [], []],
+      'fiqh-hidaya-al-wadia': [[2, 7, 123, 6], [], []], 'fiqh-hidaya-al-ariya': [[2, 7, 112, 5], [], []], 'fiqh-mukhtar-al-sulh': [[3, 11, 130, 4], [], []], 'fiqh-mukhtar-al-waqf': [[2, 8, 86, 4], [], ['وَالتَّصَدُّقِ']] };
     const r = await page.evaluate(ids => Object.fromEntries(ids.map(id => { const st = STORIES.find(s => s.id === id); if (!st) return [id, null]; const S = st.chapters.flatMap(c => c.sentences);
       return [id, { shelf: sourceOf(st), n: [st.chapters.length, S.length, S.reduce((a, s) => a + s.tokens.length, 0), st.level], words: S.flatMap(s => s.tokens.map(t => (t.s || t.surface).full)) }]; })), Object.keys(IDS));
     const bad = [], fold = w => w.normalize('NFC').replace(/[ً-ْٰـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/[^ء-ي]/g, '');
@@ -21836,7 +21842,9 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       for (const w of p.words) { const n = w.normalize('NFC'); if (/ٰ/.test(n) || /ٱ/.test(n) || /ا[ًٌٍْ]/.test(n) || /ِيْ|ُوْ/.test(n) || /لْ[تثدذرزسشصضطظن]ّ/.test(n)) { bad.push(id + ': spelling ' + n); break; } }
       const m = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/samples', id, 'manifest.json'), 'utf8')), a = m.attribution || {};
       if (/\bORIGINAL\b/.test(a.en || '') || a.reviewStatus !== 'pending-scholarly-review' || m.published !== '2026-12-23' || !/THIS IS THE ḤANAFĪ TEXT AS RECEIVED/.test(a.en || '') || !/It is not a fatwa: for a ruling on your own case, ask a scholar/.test(a.en || '')
-          || !/HANEFÎ METNİNİN GELDİĞİ HÂLİDİR/.test(a.tr || '') || !/Fetva değildir: kendi meselenin hükmünü bir âlime sor/.test(a.tr || '') || !/لَيْسَ فَتْوَى/.test(a.ar || '') || !/Shamela book \d+/.test(a.en || '') || !/pp?\. \d+.*Shamela pp?\. \d+/.test(a.en || '') || !a.en.includes('research/sources/' + id + '-src.txt') || !/LEFT FOR THE SCHOLAR/.test(a.en || '')) bad.push(id + ': the about note');
+          || !/HANEFÎ METNİNİN GELDİĞİ HÂLİDİR/.test(a.tr || '') || !/Fetva değildir: kendi meselenin hükmünü bir âlime sor/.test(a.tr || '') || !/لَيْسَ فَتْوَى/.test(a.ar || '') || !/Shamela book \d+/.test(a.en || '') || !(/^fiqh-(hidaya|mukhtar)-/.test(id) ? /\d:\d+(–\d+)? \(Shamela pp?\. \d+/ : /pp?\. \d+.*Shamela pp?\. \d+/).test(a.en || '') || !a.en.includes('research/sources/' + id + '-src.txt') || !/LEFT FOR THE SCHOLAR/.test(a.en || '')) bad.push(id + ': the about note');
+      // stage three: one line on the book's rank in the school, in both languages, and the fatwa from a scholar
+      if (/^fiqh-(hidaya|mukhtar)-/.test(id) && (!/ RANK: .{40,260}\. A fatwa is asked from a scholar\./.test(a.en || '') || !/ MERTEBESİ: .{40,260}\. Fetva bir âlimden istenir\./.test(a.tr || ''))) bad.push(id + ': the rank line');
       for (const [x, y] of fix) if (!a.en.includes(x) && !a.en.includes(x.replace(/^و/, ''))) bad.push(id + ': the correction «' + x + '» is not declared');
       for (const [k, e] of Object.entries(JSON.parse(fs.readFileSync(path.join(ROOT, 'content/samples', id, 'glossary.json'), 'utf8')).entries)) { if (!G[k]) { fresh.add(k); continue; } if (!G[k].some(o => lem(o) === lem(e))) bad.push(id + ': key ' + k + ' re-coined'); }
     }
