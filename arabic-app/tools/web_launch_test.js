@@ -101,7 +101,7 @@ async function visitor(browser, base, sw) {
   const p = await c.newPage(); p.errs = []; p.on('pageerror', e => p.errs.push(String(e).slice(0, 200)));
   await p.goto(base + 'reader.html', { waitUntil: 'commit' }); await p.waitForSelector('.lib-card:not(.skel)', { timeout: 120000 }); return { c, p };
 }
-const lateIn = p => p.waitForFunction(() => BODY341.ready() && Late374.ran, null, { timeout: 180000 });
+const lateIn = p => p.waitForFunction(() => window.BODY341 && BODY341.ready() && Late374.ran, null, { timeout: 180000 });
 const fullWord = async p => { await p.locator('#story .word').nth(1).click(); await p.waitForFunction(() => document.querySelectorAll('#sheetInner [role=tab]').length >= 3, null, { timeout: 60000 }); };
 async function indexCheck(browser, server, base) {   // the code is in, the shelf is not: the Atölye's index opens, a tool waits and opens by itself
   server.setRefuse(rel => /^data\/(g1|v1|s1|[bpo]\d+)-/.test(rel)); const { c, p } = await visitor(browser, base, false);
@@ -129,7 +129,7 @@ async function tableLabs(browser, server, base) {
     const miss = await p.evaluate(() => (window.__bodyMiss341 || []).length);
     ok('labs: before the stories the tools that read only tables answer, the others open and say that they wait, and no story is read', FREE.every(t => held[t].length > 400 && !/qwl375|id="qwait374"/.test(held[t])) && /^(Bu sayım|This count)/.test(i0) && i1.wait && i1.says && m.field && m.wait && w && !miss && !p.errs.length, JSON.stringify({ short: FREE.filter(t => held[t].length <= 400), i0, i1, m, w, miss, errs: p.errs.slice(0, 3) }));
     await open(p, 'inna'); await p.waitForTimeout(500); await p.locator('#innaIn').fill(A); await p.waitForTimeout(600); server.setRefuse(null); await p.evaluate(() => BODY341.pump());
-    await p.waitForFunction(() => BODY341.ready() && !document.querySelector('.qwl375, .qwc375') && !/^…?$|^(Bu sayım|This count)/.test((document.getElementById('innaTally') || { textContent: '' }).textContent), null, { timeout: 180000 });
+    await p.waitForFunction(() => window.BODY341 && BODY341.ready() && !document.querySelector('.qwl375, .qwc375') && !/^…?$|^(Bu sayım|This count)/.test((document.getElementById('innaTally') || { textContent: '' }).textContent), null, { timeout: 180000 });
     const got = await p.evaluate(() => [document.getElementById('innaOut').innerHTML, document.getElementById('innaTally').textContent]);
     const f = full || await visitor(browser, base, false); await f.p.reload({ waitUntil: 'commit' }); await lateIn(f.p); await tag(f.p); const diff = [];
     for (const t of FREE) { await open(f.p, t); await f.p.waitForTimeout(900); if (await body(f.p) !== held[t]) diff.push(t); }
@@ -257,17 +257,17 @@ async function prevChecks(browser, server, base, prev) {
   const ru = fs.existsSync(prev + '.headers.json') ? JSON.parse(fs.readFileSync(prev + '.headers.json', 'utf8')) : Object.assign({}, RULES, { common: {} });
   server.setRoot(prev, ru); const { c, p } = await visitor(browser, base, true);
   try {
-    await p.waitForFunction(() => BODY341.ready(), null, { timeout: 180000 }); await p.reload({ waitUntil: 'load' }); await p.waitForFunction(() => navigator.serviceWorker.controller && BODY341.ready(), null, { timeout: 180000 });
+    await p.waitForFunction(() => window.BODY341 && BODY341.ready(), null, { timeout: 180000 }); await p.reload({ waitUntil: 'load' }); await p.waitForFunction(() => navigator.serviceWorker.controller && window.BODY341 && BODY341.ready(), null, { timeout: 180000 });
     await p.evaluate(() => { state.progress['x374'] = { a: 1 }; localStorage.setItem('qissa-progress', JSON.stringify(state.progress)); });
     server.setRoot(site, RULES); server.log.length = 0; const core = fs.readFileSync(path.join(SITE, 'reader.html'), 'utf8').match(/<script src="(app-[0-9a-f]{10}(?:\.b)?\.js)"/)[1]; let on = '';
     for (let i = 0; i < 8 && on !== core; i++) { await p.goto(base + 'reader.html', { waitUntil: 'load' }); await p.waitForSelector('.lib-card:not(.skel)'); on = await p.evaluate(() => [...document.scripts].map(s => s.getAttribute('src')).filter(s => /^app-/.test(s || ''))[0]); await p.waitForTimeout(500); }
-    await p.waitForFunction(() => BODY341.ready(), null, { timeout: 180000 }); await p.locator('.lib-card:not(.skel)').first().click(); await p.waitForSelector('#story .word'); await fullWord(p);
+    await p.waitForFunction(() => window.BODY341 && BODY341.ready(), null, { timeout: 180000 }); await p.locator('.lib-card:not(.skel)').first().click(); await p.waitForSelector('#story .word'); await fullWord(p);
     ok('update: a reader of the previous build gets this one whole (core, late code, a word\'s full sheet), the progress kept', on === core && !p.errs.length && await p.evaluate(() => !!state.progress.x374), on + ' ' + p.errs.slice(0, 3).join(' | '));
     { const got = [...new Set(server.log.filter(x => /^(data\/|app-)/.test(x) && fs.existsSync(path.join(SITE, x))))], n = got.reduce((a, f) => a + fs.statSync(path.join(SITE, f)).size, 0); console.log(`  update from ${path.basename(path.dirname(prev))}/${path.basename(prev)}: ${got.length} hashed files asked for, ${n} bytes on disk`); const s = await shelfEqual(p); if (PACKED.test('data/' + fs.readdirSync(path.join(SITE, 'data')).find(f => /\.bin$/.test(f)))) ok('update: every story is the new build\'s', !s.bad.length, s.bad.slice(0, 4).join(' ')); }
     const own = new Set([...fs.readdirSync(SITE), ...fs.readdirSync(path.join(SITE, 'data'))]); let left = [];
     for (let i = 0; i < 40; i++) { left = (await p.evaluate(async () => (await (await caches.open('qissa-data')).keys()).map(r => r.url.split('/').pop()))).filter(f => !own.has(f)); if (!left.length) break; await p.waitForTimeout(500); }
     ok('update: no file of the previous build stays in the offline cache', !left.length, left.join(' '));
-    await c.setOffline(true); await p.goto(base + 'reader.html', { waitUntil: 'load' }); await p.waitForSelector('.lib-card:not(.skel)'); await p.waitForFunction(() => BODY341.ready(), null, { timeout: 120000 });
+    await c.setOffline(true); await p.goto(base + 'reader.html', { waitUntil: 'load' }); await p.waitForSelector('.lib-card:not(.skel)'); await p.waitForFunction(() => window.BODY341 && BODY341.ready(), null, { timeout: 120000 });
     ok('update: and it works offline', !p.errs.length, p.errs.slice(0, 3).join(' | '));
   } finally { await c.close(); server.setRoot(SITE, RULES); if (tmp) fs.rmSync(tmp, { recursive: true, force: true }); }
 }
@@ -360,7 +360,7 @@ async function prevChecks(browser, server, base, prev) {
     if (server) { const one = await PIC(1); unseen = true; const two = !(await PIC(2)); await page.waitForTimeout(400); unseen = false; pic.push(one, two, await page.evaluate(() => caches.match('pictures/launch-test-0000000001.png', { cacheName: 'qissa-pictures' }).then(r => !!r)));
       ok('a picture seen once stays, offline and after an update; one never seen fails quietly (the page keeps its drawn cover)', pic.every(x => x), JSON.stringify(pic)); }
     ok('the new build works offline, with its own code', await page.evaluate(() => window.__qissaBuild372 === 'next'));
-    if (LATE.length) { await page.waitForFunction(() => BODY341.ready(), null, { timeout: 120000 }); ok('its late code is the new build\'s too, offline', await page.evaluate(() => window.__qissaLate374 === 'next')); }
+    if (LATE.length) { await page.waitForFunction(() => window.BODY341 && BODY341.ready(), null, { timeout: 120000 }); ok('its late code is the new build\'s too, offline', await page.evaluate(() => window.__qissaLate374 === 'next')); }
     await ctx.setOffline(false);
     csp.push(...await readCsp());
     if (server) server.setRoot(SITE, RULES);
