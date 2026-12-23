@@ -17648,7 +17648,7 @@ if (!CHROME) {
         const st = STORIES.find(s => s.id === 'al-asad-wa-al-far'); openStory(st);
         delete state.progress[st.id]; state.deck = state.deck.filter(c => !(c.ctx && c.ctx.story === st.id)); renderStory();
         const ch = CHAPTERS[0];
-        out.footBefore = (storyEl.querySelector('.ch-end[data-ch="' + ch.n + '"]') || {}).hidden;
+        out.footBefore = (d => !!d && !d.hidden && !d.querySelector('.ch-states, .ch-check, .ch-sum') && d.querySelectorAll('button[data-rd380]').length === 1)(storyEl.querySelector('.ch-end[data-ch="' + ch.n + '"]'));   // (v380-ID) the foot was hidden until every sentence was tapped; it now holds one button, «I have read this chapter», and still no state
         // a tap on a word: it opens the sheet and marks the sentence read — it never lowers a score or marks the word unknown
         const before = { elo: JSON.stringify(state.elo), items: JSON.stringify(state.eloItems), deck: JSON.stringify(state.deck), ans: Xp.answersToday() };
         storyEl.querySelector('section.sentence .word').click();
@@ -17702,7 +17702,7 @@ if (!CHROME) {
       return out;
     });
     await toLibrary();
-    if (r.footBefore !== true) throw new Error('an unread chapter shows no state: ' + r.footBefore);
+    if (r.footBefore !== true) throw new Error('an unread chapter shows no state and no questions, only «I have read this chapter» (v380-ID): ' + r.footBefore);
     if (!r.tap.elo || !r.tap.items || !r.tap.deck || !r.tap.ans || !r.tap.sheet) throw new Error('a tap alone must not touch Elo, the deck or the answers: ' + JSON.stringify(r.tap));
     if (r.chDone !== 1) throw new Error('the read that finishes a chapter is counted once: ' + r.chDone);
     if (r.foot.hidden || !r.foot.offer || r.pill1 !== 'read') throw new Error('a read chapter offers its questions and wears «read»: ' + JSON.stringify(r.foot));
@@ -28061,6 +28061,23 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (!r.n || r.n !== r.m || r.bad || r.on > r.off * 1.15) throw new Error(JSON.stringify(r)); console.log('      v378-FIX: ' + r.n + ' keys, 0 differ; ' + r.on.toFixed(0) + ' ms against ' + r.off.toFixed(0) + ' ms');
   });
   // <<< v378-FIX-B
+  // >>> v380-ID
+  const ID380 = async (fn, arg) => { await toLibrary(); try { return await page.evaluate(async ([f, a]) => { const keys = ['qissa-progress', 'qissa-today', 'qissa-streak', 'qissa-xp', 'qissa-chq', 'qissa-week378', 'qissa-lastread'], was = keys.map(k => localStorage.getItem(k)), keep = JSON.stringify([state.progress, state.today, state.streak]), lang = state.uiLang, my = state.myLevel, last = state.lastRead;
+      const wait = ms => new Promise(r => setTimeout(r, ms)); try { state.uiLang = 'tr'; state.progress = {}; localStorage.removeItem('qissa-chq'); return await (0, eval)('(' + f + ')')(wait, a); }
+      finally { keys.forEach((k, i) => was[i] === null ? localStorage.removeItem(k) : localStorage.setItem(k, was[i])); [state.progress, state.today, state.streak] = JSON.parse(keep); Xp._l = null; state.uiLang = lang; state.myLevel = my; state.lastRead = last; QUIZ_RESUME = null; LESSON = null; closeSheet(); toDoor(); } }, [fn.toString(), arg]); } finally { await toLibrary(); } };
+  await check('v380-ID — «I have read this chapter»: without one tap on a word the button marks the chapter in one write and one reading of the day, offers its three questions and names only the XP earned; «Finish the story» does the same for the rest and opens the sheet; a text of one chapter has no second button, a locked preview none; the windowed text draws the same foot', async () => {
+    const r = await ID380(async wait => { const o = {}, st = STORIES.find(s => s.id === 'al-asad-wa-al-far'), foot = n => storyEl.querySelector(`.ch-end[data-ch="${n}"]`), day = () => [rollDay().read || 0, rollDay().chDone || 0, Xp.today()];
+      openStory(st); flushStoryRender(); await wait(50); const ch = st.chapters[0], b = foot(ch.n).querySelector('button'), q = b.getBoundingClientRect(); o.btn = [b.textContent, b.classList.contains('primary'), q.height >= 44, storyEl.querySelectorAll('[data-rd380]').length === st.chapters.length];
+      const d0 = day(), S = Storage.prototype.setItem; let w = 0; Storage.prototype.setItem = function (k) { if (k === 'qissa-progress') w++; return S.apply(this, arguments); }; try { b.click(); } finally { Storage.prototype.setItem = S; }
+      o.one = [w, storyStats(st).read === ch.sentences.length, chapterRead(st, ch), day().map((x, i) => x - d0[i]).join()]; o.foot = [!!foot(ch.n).querySelector('.ch-check'), !!foot(ch.n).querySelector('.ch-states'), document.activeElement === foot(ch.n).querySelector('.ch-check'), storyEl.querySelector(`.ch-pill[data-ch="${ch.n}"]`).dataset.state];
+      openChapterEnd(st, ch); o.xp = [...sheetInner.querySelectorAll('.se-stats b')].map(x => x.textContent).join(); closeSheet();
+      const d1 = day(), end = storyEl.querySelector('.story-end-cta'); o.says = !!end.querySelector('.rd380'); end.querySelector('button').click(); o.fin = [Next378.done(st), !!sheetInner.querySelector('.story-end'), sheet.classList.contains('show'), !storyEl.querySelector('.rd380'), day().map((x, i) => x - d1[i]).join()]; await wait(800); closeSheet();
+      openChapterEnd(st, st.chapters[2]); o.two = sheetInner.querySelectorAll('.se-stats > div').length; closeSheet();
+      const k = STORIES.find(s => s.id === 'kalila-01-al-sawt'); openStory(k); flushStoryRender(); o.k = [storyEl.querySelectorAll('[data-rd380]').length, storyEl.querySelectorAll('.story-end-cta button').length]; const lk = STORIES.find(storyLocked); openStory(lk); flushStoryRender(); o.lk = [storyEl.querySelectorAll('[data-rd380], .story-end-cta').length, Read380.mark(lk, lk.chapters)];
+      const sync = window.__QISSA_RENDER_SYNC, lg = STORIES.find(s => !storyLocked(s) && s.chapters.length >= 12); state.progress = {}; const feet = () => { flushStoryRender(); return [...storyEl.querySelectorAll('.ch-end')].map(x => x.outerHTML).join(''); }; window.__QISSA_RENDER_SYNC = true; openStory(lg); const a = feet(); window.__QISSA_RENDER_SYNC = false; openStory(lg); await wait(60); o.win = [WIN362.on, feet() === a, a.split('data-rd380').length - 1 === lg.chapters.length]; window.__QISSA_RENDER_SYNC = sync; return o; });
+    if (r.btn.join() !== 'Bu bölümü okudum,false,true,true' || r.one.join() !== '1,true,true,1,1,2' || r.foot.join() !== 'true,true,true,read' || !/,\+2$/.test(r.xp) || !r.says || r.fin.join() !== 'true,true,true,true,1,3,2' || r.two !== 2 || r.k.join() !== '0,1' || r.lk.join() !== '0,0' || r.win.join() !== 'true,true,true') throw new Error(JSON.stringify(r));
+  });
+  // <<< v380-ID
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
   });
