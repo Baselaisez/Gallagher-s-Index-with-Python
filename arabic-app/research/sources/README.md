@@ -661,4 +661,7 @@ Shamela pages, one request at a time. The survey behind the choice is `research/
   (Shamela book 21596, its matn vowelled) and al-Maydānī (d. 1298), «اللباب» (Shamela book 21496).
 - `fiqh-al-khawkha-src.txt`, `fiqh-sittumiat-dinar-src.txt`, `fiqh-al-mal-al-madfun-src.txt` — al-Ṣaymarī (d. 436), «أخبار أبي حنيفة وأصحابه», ʿĀlam al-Kutub,
   2nd ed. 1405/1985 (Shamela book 6651), printed pp. 31, 34, 39.
+- Stage two, the worship chapters: `kitab-al-wudu-src.txt`, `kitab-al-tayammum-src.txt`, `kitab-al-salat-al-mawaqit-src.txt`, `kitab-al-salat-al-shurut-src.txt`,
+  `kitab-al-zakat-src.txt`, `kitab-al-sawm-al-udhr-src.txt` — al-Qudūrī, the same print, pp. 11, 15–16, 23–24, 26–27, 51 and 56, 63–64; each file names its misprints
+  and the pages of al-Jawhara (vol. 1) they were corrected on.
 - `fiqh-la-arju-al-janna-src.txt` — Ibn Nujaym (d. 970), «الأشباه والنظائر», DKI 1419/1999 (Shamela book 1666), printed p. 366.
