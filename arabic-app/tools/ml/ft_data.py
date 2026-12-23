@@ -470,6 +470,7 @@ def cmd_build(A):
     take([owner_row(r, "owner", "train") for r in R if r.get("split") == "train" and r["id"] not in devids], "owner", W, own_of=lambda r: r["id"])
     # ── TRAIN · (v372-DATA) the classical iʿrāb corpora: partial ROLE labels (a word the books do not speak of is masked)
     iq, ih = I372.train_rows(row, clean, bare, C.MARK)
+    for k, v in I372.REFUTED.items(): guard["%s: labels the word itself refutes (masked)" % k] += v
     take(iq, "iarab-quran", W); take(ih, "iarab-hadith", W)
     # ── TRAIN · Tashkeela sample (support; endings only)
     tk = work / "tashkeela_sample.jsonl"

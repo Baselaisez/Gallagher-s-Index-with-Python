@@ -22261,7 +22261,8 @@ is the trace; the fetched pages stay there). The card with every table: **`resea
 - `content/eval/iarab372_hadith_{train,dev}.jsonl` and **`content/eval/locked_hadith372.jsonl` — the NEW LOCKED PROSE TEST** — stretches of ḥadīth (≤ 25 words, cut at the
   book's own stops) as four classical books quote and analyse them: al-ʿUkbarī «إعراب ما يشكل من ألفاظ الحديث» (7001), al-Suyūṭī «عقود الزبرجد» (14299), Ibn Mālik «شواهد
   التوضيح» (98123) and — added, because the three «mushkil» books leave few words with one analysis — Ibn Farḥūn «العدة في إعراب العمدة» (150600), the only word-by-word
-  iʿrāb of a ḥadīth text. Train 454 items / 591 labelled words · dev 45 / 52 · **locked 67 items (66 of 4–25 words), 85 graded words, 58 noun offices**.
+  iʿrāb of a ḥadīth text. Train 454 items / 591 labelled words (585 since v380: six labels the word itself refutes were taken off, «مِنْ» five times a noun, «وَهُوَ» once a verb;
+  one more in the Qurʾān TRAIN file, 3:19, 895 → 894; `iarab372_common.word_refutes` stands in both gates and where the rows are loaded for training) · dev 45 / 52 · **locked 67 items (66 of 4–25 words), 85 graded words, 58 noun offices**.
 - `content/rules/iarab_terms.json` — 218 terms of the grammarians' own vocabulary (term → category, meaning, the app's label where it names one; the Kufan and older
   wordings marked). The engines' lexicon does not know these words (667 of the 9,038 words of the owner's iʿrāb passages): this file is for it.
 - `research/sources/` — nine source files (README «v372-DATA»); the four ḥadīth books are written unit by unit WITHOUT the units of the locked draw.

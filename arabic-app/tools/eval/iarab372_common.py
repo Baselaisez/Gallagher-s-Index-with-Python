@@ -12,7 +12,7 @@ The older grammarians do not write «مبتدأ مرفوع وعلامة رفعه
 «اسم ما لم يسمّ فاعله». CLAIMS below is that vocabulary. A statement is read ONLY at its head (the first words after the word it speaks
 of); a statement that offers two analyses, a reading other than the base text's, or a hedge is marked `alt` and is no training label.
 Downloaded pages are data: run the parsers with `python3 -I`."""
-import re, html, json, pathlib, collections
+import re, html, json, pathlib, collections, unicodedata
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 AD = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
 MARKS = re.compile('[ً-ْٰـۖ-ۭٓ-ٕ]')
@@ -241,10 +241,20 @@ def shown_case(w):
 PARTW = {'ما', 'لا', 'ان', 'من', 'لم', 'لن', 'قد', 'هل', 'بل', 'لو', 'لولا', 'لما', 'الا', 'اما', 'او', 'ام', 'ثم', 'حتي', 'كي', 'في', 'علي', 'الي', 'عن', 'يا', 'ايا', 'هلا', 'الا', 'كلا', 'نعم', 'بلي', 'اذن', 'لكن', 'ليت', 'لعل', 'كان', 'انما', 'و', 'ف', 'ب', 'ل', 'ك', 'س', 'سوف', 'ها', 'اي', 'اجل', 'لات', 'مذ', 'منذ', 'رب', 'ال', 'ا', 'ولا', 'فلا', 'وما', 'فما', 'وان', 'فان', 'ومن', 'فمن', 'اذ', 'اذا'}
 KANAW = {'كان', 'كانت', 'كانوا', 'كنت', 'كنا', 'كنتم', 'يكون', 'تكون', 'يكن', 'تكن', 'ليس', 'ليست', 'ليسوا', 'لست', 'صار', 'اصبح', 'ظل', 'بات', 'يكونوا', 'يكونا', 'كن'}
 BUILT = {'الذي', 'التي', 'الذين', 'اللذان', 'اللتان', 'اللاتي', 'اللائي', 'من', 'ما', 'هذا', 'هذه', 'ذلك', 'تلك', 'هؤلاء', 'اولئك', 'هو', 'هي', 'هم', 'هما', 'هن', 'انت', 'انتم', 'انا', 'نحن', 'ذا', 'هذان', 'هاتان'}
+_MIN = re.compile('^(?:[وف][ً-ْ]*)?مِن[ً-ْ]*$')
+def word_refutes(cls, w):
+    """(v380) → the reason why the WORD ITSELF, as the text writes and vowels it, cannot be of this class, or None. It asks nothing of the book's
+    own spelling of the named word: one print gives «مِنْ» مبتدأ for مَنْ (Tibyān on 3:19), so comparing the two spellings lets it through.
+      مِنْ (وَمِنْ، فَمِنَ) is never a noun — that is مَنْ;   هُوَ (وَهُوَ، فَهُوَ) is never a verb."""
+    if cls == 'noun' and _MIN.match(re.sub('[ۖ-ۭـ]', '', unicodedata.normalize('NFC', w))): return '«مِنْ» is no noun (the statement is on مَنْ)'
+    if cls == 'verb' and re.sub('^[وف](?=هو$)', '', letters(w)) == 'هو': return '«هُوَ» is no verb (the statement is on another word)'
+    return None
 SOFT = {'atf', 'badal', 'tawkid', 'nat', 'khabar', 'khabarInna', 'khabarKana', 'hal'}      # offices a verb, a clause or a jarr phrase may hold too
 def gate(claim, w, prev=None):
     """a claim against the WORD it is put on → (claim | None, reason). Drops what the word's own letters and vowels refute:
     another reading's case, a phrase's office on a jarr word, a noun office on what does not show a noun, a verb label on a noun."""
+    no = word_refutes(claim['cls'], w)
+    if no: return None, no
     cl = dict(claim); ph = H(cl.get('phrase', '')); sc = shown_case(w); b = letters(w)
     inplace = bool(re.search('موضع|محل', ph))
     b1 = re.sub('^[وف]', '', b) if len(b) > 2 else b
@@ -381,7 +391,8 @@ def extract_claims(text, base_l, strict_plain=True):
 
 def gate_llm(claim, w, prev=None):
     """the gate for a label the LLM read: as `gate`, but «جر ب…» need not name its governor in the phrase (the model read the sentence)"""
-    cl = dict(claim)
+    cl = dict(claim); no = word_refutes(cl['cls'], w)
+    if no: return None, no
     if cl['cls'] == 'noun' and cl.get('role') == 'majrur':
         if prep_pron(w) or prep_prefixed(w) or (prev is not None and letters(prev) in ('من', 'في', 'عن', 'علي', 'الي', 'حتي', 'رب', 'مذ', 'منذ')) or re.match(r'^[وف]?[بلك]', letters(w)): 
             return cl, None
