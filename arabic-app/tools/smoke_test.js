@@ -21841,7 +21841,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
         out[id] = { shelf: sourceOf(st), shelves: LIB_SOURCES.filter(x => x.test(id)).length, n: [S.length, S.reduce((a, s) => a + s.tokens.length, 0), st.level], words: S.flatMap(s => s.tokens.map(t => (t.s || t.surface).full)), verbs: S.flatMap(s => s.tokens.filter(t => t.pos === 'verb').map(t => (t.s || t.surface).full)) }; }
       return { out, mine: STORIES.map(s => s.id).filter(id => /^(?:kalila|sahl)-/.test(id)), l1: STORIES.filter(s => s.level === 1).length, l2: STORIES.filter(s => s.level === 2).length };
     }, order);
-    for (const id of r.mine) if (!(id in IDS)) bad.push(id + ' is shelved but not pinned by this check');
+    for (const id of r.mine) if (!(id in IDS) && !R.single2.includes(id)) bad.push(id + ' is shelved but not pinned by this check');
     if (J(r.mine.filter(id => /^kalila-/.test(id)).slice().sort()) !== J(R.serial)) bad.push('the serial is not ten episodes in the order of their numbers');
     const fold = w => w.normalize('NFC').replace(/[ً-ْٰـ]/g, '').replace(/[^ء-ي]/g, ''), SUN = 'تثدذرزسشصضطظلن';
     const spell = (w, verb) => /[ٰٱ]/.test(w) || /[اآى]ْ|ُوْ|ِيْ|[اى]ً/.test(w) || /^(?:[وف]َ|[بل]ِ|كَ)?ا[َُِ]/.test(w) || (!verb && new RegExp('الْ[' + SUN + ']').test(w) && !/[أإؤئء]لْ/.test(w));
@@ -21911,6 +21911,49 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     const six = (r.sh['rihla-06-al-dalil'] || { words: [] }).words.map(fold).join(' '); if (!/ولكني ما ذهبت إليها/.test(six) || !/خبر سمعه وما رآه/.test(six)) bad.push('episode 6 no longer says that he only heard it');
     if (bad.length) throw new Error(bad.slice(0, 8).join(' | ') + (bad.length > 8 ? ' … +' + (bad.length - 8) : ''));
     console.log('      ten episodes, ' + Object.values(IDS).reduce((a, x) => a + x[0], 0) + ' sentences, ' + Object.values(IDS).reduce((a, x) => a + x[1], 0) + ' tokens; new words per episode ' + news.join(' ') + '; Level 2 now ' + r.l2 + ' texts');
+  });
+  await check('v379-STO — twelve more single tales for the first two levels (six of Level 1, six of Level 2), every one a RETELLING and marked so in three languages with its page and what was changed; 35 to 80 words, each tale at most four of them new to its level and two new to the whole shelf; on the «Fables» shelf; the book\'s own words stand in the text as named; the owner\'s spelling rules hold; no two of a level wear one picture; one picture line per tale', async () => {
+    const fs = require('fs'), path = require('path'), J = JSON.stringify, ROOT = path.join(__dirname, '..');
+    // [sentences, tokens, level]; the measured index of each stands in research/beginner-shelf-plan-2026-12-23.md
+    const IDS = {
+      'sahl-al-hajala': [9, 38, 1],
+      'sahl-qamis-juha': [9, 50, 1],
+      'sahl-al-qird-wa-al-adas': [9, 49, 1],
+      'sahl-qamis-al-sariq': [9, 46, 1],
+      'sahl-al-aqwa': [9, 59, 1],
+      'sahl-al-kabsh-wa-al-kalb': [9, 54, 1],
+      'sahl-al-arnab-wa-al-fil': [10, 76, 2],
+      'sahl-al-qird-wa-al-ghaylam': [11, 70, 2],
+      'sahl-jarrat-al-asal': [9, 53, 2],
+      'sahl-al-far-wa-al-sinnawr': [11, 78, 2],
+      'sahl-ibn-irs': [9, 57, 2],
+      'sahl-amal-yawm': [12, 79, 2],
+    };
+    const rd = p => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8')), R = rd('research/retellings377.json'), PIC = rd('research/pictures377-sto.json').single2, order = Object.keys(IDS), CV = rd('content/covers.json').stories, bad = [];
+    if (J(R.single2) !== J(order) || J(PIC.map(x => x.story)) !== J(order)) bad.push('the lists of research/ name other stories than this check pins');
+    const r = await page.evaluate(ids => ({ lv: Object.fromEntries(STORIES.map(s => [s.id, s.level])), l1: STORIES.filter(s => s.level === 1).length, l2: STORIES.filter(s => s.level === 2).length, sh: Object.fromEntries(STORIES.filter(s => ids.includes(s.id)).map(st => { const S = st.chapters.flatMap(c => c.sentences);
+      return [st.id, { shelf: sourceOf(st), shelves: LIB_SOURCES.filter(x => x.test(st.id)).length, n: [S.length, S.reduce((a, s) => a + s.tokens.length, 0)], words: S.flatMap(s => s.tokens.map(t => (t.s || t.surface).full)), verbs: S.flatMap(s => s.tokens.filter(t => t.pos === 'verb').map(t => (t.s || t.surface).full)) }]; })) }), order);
+    if (Object.keys(r.sh).length !== order.length) bad.push('missing on the shelf: ' + order.filter(id => !r.sh[id]));
+    const fold = w => w.normalize('NFC').replace(/[\u064b-\u0652\u0670\u0640]/g, '').replace(/[^\u0621-\u064a]/g, ''), SUN = 'تثدذرزسشصضطظلن', lem = s => String(s || '').normalize('NFC').replace(/[\u064b-\u0652\u0670]/g, '');
+    const spell = (w, verb) => /[\u0670\u0671]/.test(w) || /[اآى]\u0652|\u064f\u0648\u0652|\u0650\u064a\u0652|[اى]\u064b/.test(w) || /^(?:[وف]\u064e|[بل]\u0650|ك\u064e)?ا[\u064e\u064f\u0650]/.test(w) || (!verb && new RegExp('ال\u0652[' + SUN + ']').test(w));
+    const base = { 1: new Set(), 2: new Set() }, G = {}, all = new Set();
+    for (const d of fs.readdirSync(path.join(ROOT, 'content/samples'))) { const f = 'content/samples/' + d + '/glossary.json'; if (IDS[d] || !fs.existsSync(path.join(ROOT, f))) continue; for (const [k, e] of Object.entries(rd(f).entries)) { (G[k] = G[k] || []).push(e.lemma); all.add(k); if (r.lv[d] === 1) base[1].add(k); if (r.lv[d] <= 2) base[2].add(k); } }
+    const seen = new Set(), news = [], worn = {}; for (const [k, v] of Object.entries(CV)) for (const p of [].concat(v.pic)) (worn[r.lv[k] + p] = worn[r.lv[k] + p] || []).push(k);
+    order.forEach((id, i) => {
+      const p = r.sh[id]; if (!p) return; const m = rd('content/samples/' + id + '/manifest.json'), a = m.attribution, E = rd('content/samples/' + id + '/glossary.json').entries;
+      if (J(p.n.concat(m.level)) !== J(IDS[id]) || r.lv[id] !== m.level || p.shelf !== 'hikaya' || p.shelves !== 1 || p.n[0] < 6 || p.n[0] > 12 || p.n[1] < 35 || p.n[1] > 80) bad.push(id + ' ' + J([p.n, m.level, p.shelf, p.shelves]));
+      if (!/A RETELLING .*ORIGINAL Level-[12] .*NOT the text of the book/.test(a.en) || !/YENİDEN ANLATIM .*ÖZGÜN .*metni DEĞİLDİR/.test(a.tr) || !/^إِعَادَةُ صِيَاغَةٍ .*وَلَيْسَتْ نَصَّ الْكِتَابِ/.test(a.ar) || !/Shamela book (?:26537|11068)\), pp?\. \d.*Shamela pp?\. \d/.test(a.en) || !/WHAT WE CHANGED: \S/.test(a.en) || !/DEĞİŞTİRDİKLERİMİZ: \S/.test(a.tr) || a.reviewStatus !== 'pending-scholarly-review') bad.push(id + ': the about note');
+      const ours = ' ' + p.words.map(fold).join(' ') + ' ', kept = R.kept[id] || []; for (const q of kept) if (!ours.includes(' ' + q + ' ')) bad.push(id + ': the book\'s words «' + q + '» are not in the text');
+      if (!!kept.length !== /THE BOOK'S OWN WORDS, kept/.test(a.en)) bad.push(id + ': the book\'s own words and the note');
+      const V = new Set(p.verbs); for (const w of p.words) if (spell(w, V.has(w))) bad.push(id + ': the spelling of «' + w + '»');
+      const nw = Object.keys(E).filter(k => !seen.has(k) && !base[m.level].has(k)), nu = Object.keys(E).filter(k => !all.has(k)); if (nu.length > 2) bad.push(id + ' brings ' + nu + ' to the whole shelf'); if (nw.length > 4) bad.push(id + ' brings ' + nw.length + ' new words: ' + nw.map(k => E[k].lemma)); news.push(nw.length); Object.keys(E).forEach(k => seen.add(k));
+      for (const [k, e] of Object.entries(E)) { if (G[k] && !G[k].some(x => lem(x) === lem(e.lemma))) bad.push(id + ': key ' + k + ' re-coined'); (G[k] = G[k] || []).push(e.lemma); }
+      const ch = rd('content/samples/' + id + '/chapters/1.json'); for (const s of ch.sentences) { if (!s.translation.en || !s.translation.tr) bad.push(id + ':' + s.id + ' translation'); for (const t of s.tokens) if (!['ar', 'en', 'tr'].every(l => String((t.irab || {})[l] || '').trim().length > 3)) bad.push(id + ':' + s.id + ' «' + t.surface.full + '» iʿrāb'); }
+      const pc = PIC[i], sn = ch.sentences[pc.sentence - 1]; if (!sn || pc.line_ar !== sn.tokens.map(t => t.surface.full + (t.punctAfter || '')).join(' ') || /\b(?:man|boy|woman|girl|person|people|merchant|sailor|hunter|farmer|thief|child)\b/i.test(pc.shows)) bad.push(id + ': its picture line');
+      if (!CV[id] || (worn[m.level + CV[id].pic] || []).length !== 1) bad.push(id + ': its picture is missing or worn twice at its level');
+    });
+    if (bad.length) throw new Error(bad.slice(0, 8).join(' | ') + (bad.length > 8 ? ' … +' + (bad.length - 8) : ''));
+    console.log('      twelve tales, ' + Object.values(IDS).reduce((a, x) => a + x[0], 0) + ' sentences, ' + Object.values(IDS).reduce((a, x) => a + x[1], 0) + ' tokens; new words per tale ' + news.join(' ') + '; Level 1 now ' + r.l1 + ' texts, Level 2 ' + r.l2);
   });
   // <<< v376-STO
 

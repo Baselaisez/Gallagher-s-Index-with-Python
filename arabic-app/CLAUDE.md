@@ -23803,7 +23803,12 @@ The Arabic titles are the book's own name, «الرِّحْلَةُ (١): …»:
 **A new word tried on typed sentences before it stays**: the sailor was بَحَّار first, and «في البحار سفن» (the seas), typed bare, then came out as «فِي الْبِحَارُ». He is مَلَّاح now, a word the shelf had. 56 bare lines were compared, old page against new.
 **`sahl-al-hamama` stays as it is** (looked at again): 2.77 comes from the one word حَمَامَة, level 6 in the shared key `lb-hamama`; its gloss is plain («a dove, a pigeon» / «güvercin»), so the index is stricter than the reader.
 **For the hoca**: `research/hoca-sahl-tales-sto376.md` — two pages in Turkish, the 25 points to decide in the 24 beginner tales, before anything else of the pending list.
-**Checks**: «v376-STO» (stage one), «v377-STO» (stage two), «v378-STO» (the second serial).
+**Round 379 — twelve more single tales** (`sahl-*`, `author_sahl_tales2.py`, list `single2` of `research/retellings377.json`): Level 1 the raven and the partridge, Juḥā's shirt, the
+monkey and the lentils, the thief's shirt, who is strong, the ram and the dog; Level 2 the hare and the elephant, the monkey's heart, the jar of honey, the mouse and the cat, the weasel, one
+day's work. Eleven from Kalīla wa-Dimna, one from Akhbār al-Ḥamqā; same rules as stage two. Eleven lemmas are new to the shelf, all nouns (no verb): حَجَلَة، عَدَس، حِنْطَة، خُرْطُوم، تِين (key
+`tin-fig`; `tin` is طِين)، غَيْلَم، عَنْز، سِنَّوْر، عِرْس (`irs-weasel`, only in ابْنُ عِرْسٍ)، عَجَلَة، زَارِع. Six new covers (partridge, monkeytree, moonspring, honeyjar, catnet, weasel).
+
+**Checks**: «v376-STO» (stage one), «v377-STO» (stage two), «v378-STO» (the second serial), «v379-STO» (round 379's twelve).
 
 - **The owner's rule for this shelf.** «Fiqh texts has to be the authority texts of Classic Hanafi School like al-Hidayah or Mukhtar kind of». No more tellings from al-Ṣaymarī, Wakīʿ or Ibn Nujaym's riddles come here; a text about a jurist goes to the story shelf.
 - **Stage three, the authority texts with their reasons.** Eight packages, 914 tokens. al-Marghīnānī, al-Hidāya (Shamela 11820; the vowelled witness is al-ʿInāya, 9403): `fiqh-hidaya-niyyat-al-wudu` L5 132 w ·
