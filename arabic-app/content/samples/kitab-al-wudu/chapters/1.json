@@ -1,0 +1,408 @@
+{
+ "chapter": 1,
+ "sentences": [
+  {
+   "id": "s1",
+   "translation": {
+    "en": "What is obligatory in purification is washing the three limbs and wiping the head.",
+    "tr": "Taharetin farzı, üç uzvu yıkamak ve başı meshetmektir."
+   },
+   "tokens": [
+    {
+     "surface": {
+      "full": "فَفَرْضُ",
+      "smart": "فَفَرْضُ",
+      "bare": "ففرض"
+     },
+     "lex": "fard",
+     "pos": "noun",
+     "grammar": [
+      "mubtada-khabar"
+     ],
+     "irab": {
+      "ar": "الْفَاءُ اسْتِئْنَافِيَّةٌ، وَفَرْضُ مُبْتَدَأٌ مَرْفُوعٌ بِالضَّمَّةِ، مُضَافٌ.",
+      "en": "The fa resumes; the mubtadaʾ, in raf', annexed.",
+      "tr": "Fâ isti'nâf içindir; Mübtedâ, merfû, muzâf."
+     },
+     "segments": [
+      {
+       "form": "فَ",
+       "lex": "fa",
+       "pos": "conj"
+      },
+      {
+       "form": "فَرْضُ",
+       "lex": "fard",
+       "pos": "noun"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "الطَّهَارَةِ",
+      "smart": "الطَّهَارَةِ",
+      "bare": "الطهارة"
+     },
+     "lex": "tahara",
+     "pos": "noun",
+     "grammar": [
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "The second term of the iḍāfa, in jarr.",
+      "tr": "Muzâfun ileyh, mecrûr."
+     },
+     "punctAfter": ":"
+    },
+    {
+     "surface": {
+      "full": "غَسْلُ",
+      "smart": "غَسْلُ",
+      "bare": "غسل"
+     },
+     "lex": "ghasl",
+     "pos": "noun",
+     "grammar": [
+      "mubtada-khabar"
+     ],
+     "irab": {
+      "ar": "خَبَرٌ مَرْفُوعٌ بِالضَّمَّةِ، مُضَافٌ.",
+      "en": "The khabar, in raf', annexed.",
+      "tr": "Haber, merfû, muzâf."
+     }
+    },
+    {
+     "surface": {
+      "full": "الْأَعْضَاءِ",
+      "smart": "الْأَعْضَاءِ",
+      "bare": "الأعضاء"
+     },
+     "lex": "udw",
+     "pos": "noun",
+     "grammar": [
+      "idafa-definiteness",
+      "jam-taksir"
+     ],
+     "irab": {
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "The second term of the iḍāfa, in jarr.",
+      "tr": "Muzâfun ileyh, mecrûr."
+     }
+    },
+    {
+     "surface": {
+      "full": "الثَّلَاثَةِ",
+      "smart": "الثَّلَاثَةِ",
+      "bare": "الثلاثة"
+     },
+     "lex": "thalatha",
+     "pos": "noun",
+     "grammar": [
+      "naat-sifa",
+      "asma-al-adad-fil-kafiya"
+     ],
+     "irab": {
+      "ar": "نَعْتٌ لِـ«الْأَعْضَاءِ» مَجْرُورٌ بِالْكَسْرَةِ — وَهِيَ الْوَجْهُ وَالْيَدَانِ وَالرِّجْلَانِ.",
+      "en": "An adjective (naʿt) «the limbs», in jarr — the face, the arms and the feet.",
+      "tr": "Na't («uzuvlar»), mecrûr — yüz, kollar ve ayaklar."
+     },
+     "punctAfter": "،"
+    },
+    {
+     "surface": {
+      "full": "وَمَسْحُ",
+      "smart": "وَمَسْحُ",
+      "bare": "ومسح"
+     },
+     "lex": "mash",
+     "pos": "noun",
+     "grammar": [
+      "atf-nasaq"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَمَسْحُ مَعْطُوفٌ عَلَى «غَسْلُ» مَرْفُوعٌ بِالضَّمَّةِ، مُضَافٌ.",
+      "en": "The waw conjoins; conjoined to the word before to «washing», in raf', annexed.",
+      "tr": "«ve» + Ma'tûf («yıkama»), merfû, muzâf."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "مَسْحُ",
+       "lex": "mash",
+       "pos": "noun"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "الرَّأْسِ",
+      "smart": "الرَّأْسِ",
+      "bare": "الرأس"
+     },
+     "lex": "ras",
+     "pos": "noun",
+     "grammar": [
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "The second term of the iḍāfa, in jarr.",
+      "tr": "Muzâfun ileyh, mecrûr."
+     },
+     "punctAfter": "."
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "translation": {
+    "en": "The elbows and the ankles are included in the washing.",
+    "tr": "Dirsekler ve topuklar yıkamaya dahildir."
+   },
+   "tokens": [
+    {
+     "surface": {
+      "full": "وَالْمِرْفَقَانِ",
+      "smart": "وَالْمِرْفَقَانِ",
+      "bare": "والمرفقان"
+     },
+     "lex": "marfiq",
+     "pos": "noun",
+     "grammar": [
+      "mubtada-khabar",
+      "al-muthanna"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ اسْتِئْنَافِيَّةٌ، وَالْمِرْفَقَانِ مُبْتَدَأٌ مَرْفُوعٌ بِالْأَلِفِ لِأَنَّهُ مُثَنًّى.",
+      "en": "The waw resumes; the mubtadaʾ, in raf' by the alif (a dual).",
+      "tr": "Vâv isti'nâf içindir; Mübtedâ, merfû (elif ile; tesniye)."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "الْمِرْفَقَانِ",
+       "lex": "marfiq",
+       "pos": "noun"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "وَالْكَعْبَانِ",
+      "smart": "وَالْكَعْبَانِ",
+      "bare": "والكعبان"
+     },
+     "lex": "kab-ankle",
+     "pos": "noun",
+     "grammar": [
+      "atf-nasaq",
+      "al-muthanna"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَالْكَعْبَانِ مَعْطُوفٌ عَلَى «الْمِرْفَقَانِ» مَرْفُوعٌ بِالْأَلِفِ لِأَنَّهُ مُثَنًّى.",
+      "en": "The waw conjoins; conjoined to the word before to «the elbows», in raf' by the alif (a dual).",
+      "tr": "«ve» + Ma'tûf («dirsekler»), merfû (elif ile; tesniye)."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "الْكَعْبَانِ",
+       "lex": "kab-ankle",
+       "pos": "noun"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "يَدْخُلَانِ",
+      "smart": "يَدْخُلَانِ",
+      "bare": "يدخلان"
+     },
+     "lex": "dakhala",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs",
+      "afal-khamsa"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ ثُبُوتُ النُّونِ لِأَنَّهُ مِنَ الْأَفْعَالِ الْخَمْسَةِ، وَالْأَلِفُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ فَاعِلٌ — وَالْجُمْلَةُ فِي مَحَلِّ رَفْعٍ خَبَرُ الْمُبْتَدَإِ.",
+      "en": "A present verb in raf' by keeping its nūn (one of the five verbs); the alif of the two is its doer, in the seat of raf'; the clause is the predicate of the mubtadaʾ, in the seat of raf'.",
+      "tr": "Muzâri, nûnun kalmasıyla merfû (ef'âl-i hamse); tesniye elifi fâildir, mahallen merfû; cümle mübtedânın haberi, mahallen merfû."
+     }
+    },
+    {
+     "surface": {
+      "full": "فِي",
+      "smart": "فِي",
+      "bare": "في"
+     },
+     "lex": "fi",
+     "pos": "prep",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "حَرْفُ جَرٍّ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«يَدْخُلَانِ».",
+      "en": "A jarr letter; the phrase hangs on «are included».",
+      "tr": "Cer harfi; câr-mecrûr yedhulâni'ye müteallik."
+     }
+    },
+    {
+     "surface": {
+      "full": "الْغَسْلِ",
+      "smart": "الْغَسْلِ",
+      "bare": "الغسل"
+     },
+     "lex": "ghasl",
+     "pos": "noun",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "اسْمٌ بِـ«فِي» مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "A noun after «فِي», in jarr.",
+      "tr": "İsim, mecrûr."
+     },
+     "punctAfter": "."
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "translation": {
+    "en": "What is obligatory in wiping the head is the measure of the forelock.",
+    "tr": "Başı meshetmede farz olan, perçem kadar bir miktardır."
+   },
+   "tokens": [
+    {
+     "surface": {
+      "full": "وَالْمَفْرُوضُ",
+      "smart": "وَالْمَفْرُوضُ",
+      "bare": "والمفروض"
+     },
+     "lex": "mafrud",
+     "pos": "noun",
+     "grammar": [
+      "mubtada-khabar"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ اسْتِئْنَافِيَّةٌ، وَالْمَفْرُوضُ مُبْتَدَأٌ مَرْفُوعٌ بِالضَّمَّةِ.",
+      "en": "The waw resumes; the mubtadaʾ, in raf'.",
+      "tr": "Vâv isti'nâf içindir; Mübtedâ, merfû."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "الْمَفْرُوضُ",
+       "lex": "mafrud",
+       "pos": "noun"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "فِي",
+      "smart": "فِي",
+      "bare": "في"
+     },
+     "lex": "fi",
+     "pos": "prep",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "حَرْفُ جَرٍّ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«الْمَفْرُوضُ».",
+      "en": "A jarr letter; the phrase hangs on «what is obligatory».",
+      "tr": "Cer harfi; câr-mecrûr mefrûda müteallik."
+     }
+    },
+    {
+     "surface": {
+      "full": "مَسْحِ",
+      "smart": "مَسْحِ",
+      "bare": "مسح"
+     },
+     "lex": "mash",
+     "pos": "noun",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "اسْمٌ بِـ«فِي» مَجْرُورٌ بِالْكَسْرَةِ، مُضَافٌ.",
+      "en": "A noun after «فِي», in jarr, annexed.",
+      "tr": "İsim, mecrûr, muzâf."
+     }
+    },
+    {
+     "surface": {
+      "full": "الرَّأْسِ",
+      "smart": "الرَّأْسِ",
+      "bare": "الرأس"
+     },
+     "lex": "ras",
+     "pos": "noun",
+     "grammar": [
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "The second term of the iḍāfa, in jarr.",
+      "tr": "Muzâfun ileyh, mecrûr."
+     }
+    },
+    {
+     "surface": {
+      "full": "مِقْدَارُ",
+      "smart": "مِقْدَارُ",
+      "bare": "مقدار"
+     },
+     "lex": "miqdar",
+     "pos": "noun",
+     "grammar": [
+      "mubtada-khabar"
+     ],
+     "irab": {
+      "ar": "خَبَرٌ مَرْفُوعٌ بِالضَّمَّةِ، مُضَافٌ.",
+      "en": "The khabar, in raf', annexed.",
+      "tr": "Haber, merfû, muzâf."
+     }
+    },
+    {
+     "surface": {
+      "full": "النَّاصِيَةِ",
+      "smart": "النَّاصِيَةِ",
+      "bare": "الناصية"
+     },
+     "lex": "nasiya-forelock",
+     "pos": "noun",
+     "grammar": [
+      "idafa-definiteness"
+     ],
+     "irab": {
+      "ar": "مُضَافٌ إِلَيْهِ مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "The second term of the iḍāfa, in jarr.",
+      "tr": "Muzâfun ileyh, mecrûr."
+     },
+     "punctAfter": "."
+    }
+   ]
+  }
+ ]
+}

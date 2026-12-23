@@ -25,8 +25,27 @@ from imports371_common import ROOT, fold, own_letter, _words, _split, span_text,
 from tabaqat_common import VK, ROLE, PRE_TXT, HID_NAME, _pre_txt, _lc, _pf, ENC_TXT, PRON_AR, IBN_SAD  # noqa: F401
 import sarf_gen as SG
 
+# ---- three corrections of the shared token DSL, for this kit's texts only (the shared kits' own texts are left as they are) ----
+_tc.SIGN["manqy"] = {"raf": ("بِالضَّمَّةِ الْمُقَدَّرَةِ عَلَى الْيَاءِ لِلثِّقَلِ", " (the vowel estimated on the ya)", " (hareke yâ üzerinde takdîrî)"),
+                     "nasb": ("بِالْفَتْحَةِ الظَّاهِرَةِ", "", ""),
+                     "jarr": ("بِالْكَسْرَةِ الْمُقَدَّرَةِ عَلَى الْيَاءِ لِلثِّقَلِ", " (the vowel estimated on the ya)", " (hareke yâ üzerinde takdîrî)")}
+_NOUN371 = NOUN                            # noqa: F405
+_TENS = re.compile(r"^(?:[وفبلك]?(?:ال)?|لل)(?:عشر|ثلاث|أربع|خمس|ست|سبع|ثمان|تسع)(?:ون|ين)$")
+def NOUN(full, *a, **k):                   # noqa: F811
+    """NOUN of the shared kit, with: a manqūṣ whose yāʾ is WRITTEN («الثَّانِي») estimated on the yāʾ, not on a dropped one; the tens
+    («عِشْرُونَ») attached to the sound plural, not one of them; the joined noun joined «عَلَى» its word."""
+    b = re.sub("[\u064b-\u0652\u0670]", "", full)
+    if k.get("sign") == "manq" and b.endswith("ي"): k["sign"] = "manqy"
+    if k.get("sign") == "smp" and _TENS.match(b): k["sign"] = "bn"
+    t = _NOUN371(full, *a, **k)
+    if isinstance(t, dict) and isinstance(t.get("irab"), dict): t["irab"]["ar"] = t["irab"]["ar"].replace("مَعْطُوفٌ لِـ«", "مَعْطُوفٌ عَلَى «")
+    return t
+def NAME(full, lex, role, case=None, **k): return NOUN(full, lex, role, case, pos="propn", **k)   # noqa: F811  (the shared NAME calls the shared NOUN)
+
 SLUGS376 = ("kitab-al-luqata", "kitab-al-mawat", "kitab-al-sawm-al-hilal", "kitab-al-qada",
-            "fiqh-al-khawkha", "fiqh-sittumiat-dinar", "fiqh-al-mal-al-madfun", "fiqh-la-arju-al-janna")
+            "fiqh-al-khawkha", "fiqh-sittumiat-dinar", "fiqh-al-mal-al-madfun", "fiqh-la-arju-al-janna",
+            # stage two: the worship chapters of al-Qudūrī
+            "kitab-al-wudu", "kitab-al-tayammum", "kitab-al-salat-al-mawaqit", "kitab-al-salat-al-shurut", "kitab-al-zakat", "kitab-al-sawm-al-udhr")
 PUBLISHED = "2026-12-23"
 
 _src = inspect.getsource(_kc.finish).replace('p.startswith("khasais-")', "p in SLUGS376").replace("Khaṣāʾiṣ reading", "v376-FQH package")
@@ -362,8 +381,8 @@ VK["usha"] = ("فِعْلٌ مُضَارِعٌ مَنْصُوبٌ بِـ«أَن
 def PM(full, sg, key, hang, w="man", pre=(), en="from one who", tr="kimseden", p=None):
     """a jarr letter and a relative noun in one word: لِمَنْ، مِمَّنْ، مِمَّا، بِمَا، عَمَّنْ — sg = (letter's form, noun's form), key = the letter's key"""
     n = {"man": ("مَنْ", "man-mawsula"), "ma": ("مَا", "ma-mawsula")}[w]
-    L = {"li": "اللَّامُ", "min": "مِنْ", "bi": "الْبَاءُ", "an": "عَنْ", "ala": "عَلَى", "ka": "الْكَافُ"}[key]
-    LE = {"li": "the lam", "min": "مِنْ", "bi": "the ba", "an": "عَنْ"}[key]; LT = {"li": "Lâm", "min": "«Min»", "bi": "Bâ", "an": "«An»"}[key]
+    L = {"li": "اللَّامُ", "min": "مِنْ", "bi": "الْبَاءُ", "an": "عَنْ", "ala": "عَلَى", "ka": "الْكَافُ", "fi": "فِي"}[key]
+    LE = {"li": "the lam", "min": "مِنْ", "bi": "the ba", "an": "عَنْ", "fi": "فِي"}[key]; LT = {"li": "Lâm", "min": "«Min»", "bi": "Bâ", "an": "«An»", "fi": "«Fî»"}[key]
     idg = ("، أُدْغِمَتْ نُونُهُ فِي الْمِيمِ", ", its nūn merged into the mīm", ", nûnu mîme idgam edilmiştir") if key in ("min", "an") else ("", "", "")
     pa, pe, pt = _pre_txt(pre, full, None)
     ps = [seg({"wa": "وَ", "fa": "فَ"}[k.split("-")[0]], k.split("-")[0], "conj") for k in pre]
@@ -371,10 +390,10 @@ def PM(full, sg, key, hang, w="man", pre=(), en="from one who", tr="kimseden", p
                pa + L + " حَرْفُ جَرٍّ" + idg[0] + "، وَ«" + n[0] + "» اسْمٌ مَوْصُولٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ جَرٍّ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ " + hang[0] + ".",
                "«" + en + "»: " + LE + " is a jarr letter" + idg[1] + "; " + n[0] + " is a relative noun, built, in the seat of jarr; the phrase hangs on " + hang[1] + ".",
                "«" + tr + "»: " + LT + " cer harfi" + idg[2] + "; «" + {"man": "men", "ma": "mâ"}[w] + "» ism-i mevsûl, mebnî, mahallen mecrûr; câr-mecrûr " + hang[2] + " müteallik.", punct=p, segments=ps + [seg(sg[0], key, "prep"), seg(sg[1], n[1], "pron")])
-def WA_ILLA():
-    """«وَإِلَّا»: إِنْ + لَا, the condition's verb left out"""
-    return tok("وَإِلَّا", "in-shartiyya", "part", ["in-shartiyya", "la-nafiya", "atf-nasaq"], "الْوَاوُ عَاطِفَةٌ، وَ«إِلَّا» أَصْلُهَا «إِنْ لَا»: إِنْ حَرْفُ شَرْطٍ جَازِمٌ أُدْغِمَتْ نُونُهُ فِي «لَا» النَّافِيَةِ، وَفِعْلُ الشَّرْطِ مَحْذُوفٌ، أَيْ: وَإِنْ لَا يَجِئْ.",
-               "The waw conjoins; إِلَّا here is إِنْ «if» and لَا «not», the nūn merged into the lām; the condition's verb is left out: «and if he does not come».", "Vâv atıf harfi; «illâ» burada «in lâ»dır: şart harfi «in»in nûnu nefy «lâ»sına idgam edilmiştir; şart fiili mahzûftur: «gelmezse».",
+def WA_ILLA(v=("يَجِئْ", "and if he does not come", "gelmezse")):
+    """«وَإِلَّا»: إِنْ + لَا, the condition's verb left out; v = that verb, named (ar, en, tr)"""
+    return tok("وَإِلَّا", "in-shartiyya", "part", ["in-shartiyya", "la-nafiya", "atf-nasaq"], "الْوَاوُ عَاطِفَةٌ، وَ«إِلَّا» أَصْلُهَا «إِنْ لَا»: إِنْ حَرْفُ شَرْطٍ جَازِمٌ أُدْغِمَتْ نُونُهُ فِي «لَا» النَّافِيَةِ، وَفِعْلُ الشَّرْطِ مَحْذُوفٌ، أَيْ: وَإِنْ لَا " + v[0] + ".",
+               "The waw conjoins; إِلَّا here is إِنْ «if» and لَا «not», the nūn merged into the lām; the condition's verb is left out: «" + v[1] + "».", "Vâv atıf harfi; «illâ» burada «in lâ»dır: şart harfi «in»in nûnu nefy «lâ»sına idgam edilmiştir; şart fiili mahzûftur: «" + v[2] + "».",
                segments=[seg("وَ", "wa", "conj"), seg("إِ", "in-shartiyya", "part"), seg("لَّا", "la-nafiya", "part")])
 def SAIDAN(p=None):
     return tok("فَصَاعِدًا", "said-rising", "noun", ["hal", "atf-nasaq"], "الْفَاءُ عَاطِفَةٌ، وَصَاعِدًا حَالٌ مَنْصُوبٌ بِالْفَتْحَةِ، وَعَامِلُهُ مَحْذُوفٌ وُجُوبًا، أَيْ: فَذَهَبَ الْعَدَدُ صَاعِدًا.", "The fa conjoins; «rising» is a ḥāl in nasb by the fatḥa, its governor always left out: «and the number goes on, rising» — «and upward».",
@@ -383,3 +402,114 @@ V376["laqqana"] = lambda: LIKE("arrafa", [("ع", "ل"), ("ر", "ق"), ("ف", "ن
 def ALLAH_WAL():
     """«وَاللَّهُ (أَعْلَمُ)»: the closing words of a chapter"""
     return tok("وَاللَّهُ", "allah", "propn", ["mubtada-khabar"], "الْوَاوُ اسْتِئْنَافِيَّةٌ، وَلَفْظُ الْجَلَالَةِ مُبْتَدَأٌ مَرْفُوعٌ بِالضَّمَّةِ.", "The waw opens a new clause; the name of God is the mubtadaʾ, in raf' by the ḍamma.", "Vâv isti'nâfiyyedir; lafza-i celâl damme ile merfû mübtedâ.", segments=[seg("وَ", "wa", "conj"), seg("اللَّهُ", "allah", "propn")])
+
+# ==== stage two: the worship chapters =============================================================================================
+VK["u5d"] = ("فِعْلٌ مُضَارِعٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ ثُبُوتُ النُّونِ لِأَنَّهُ مِنَ الْأَفْعَالِ الْخَمْسَةِ، وَالْأَلِفُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ فَاعِلٌ", "A present verb in raf' by keeping its nūn (one of the five verbs); the alif of the two is its doer, in the seat of raf'", "Muzâri, nûnun kalmasıyla merfû (ef'âl-i hamse); tesniye elifi fâildir, mahallen merfû")
+VK["mAt"] = ("فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالتَّاءُ تَاءُ التَّأْنِيثِ حُرِّكَتْ بِالْفَتْحِ لِمُنَاسَبَةِ الْأَلِفِ، وَأَلِفُ الِاثْنَتَيْنِ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ فَاعِلٌ", "A past verb built on fatḥa; the tāʾ of the feminine takes a fatḥa before the alif, and the alif of the two women is its doer, in the seat of raf'", "Fetha üzere mebnî mâzî; te'nîs tâsı eliften önce fethalanmıştır, tesniye elifi fâildir, mahallen merfû")
+VK["mk"] = ("فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالتَّاءُ تَاءُ التَّأْنِيثِ السَّاكِنَةُ حُرِّكَتْ بِالْكَسْرِ لِالْتِقَاءِ السَّاكِنَيْنِ", "A past verb built on fatḥa; the silent tāʾ of the feminine takes a kasra before the next sukūn", "Fetha üzere mebnî mâzî; sâkin te'nîs tâsı iki sâkin karşılaştığı için kesre almıştır")
+VK["ujy"] = ("فِعْلٌ مُضَارِعٌ مَجْزُومٌ بِـ«لَمْ» وَعَلَامَةُ جَزْمِهِ حَذْفُ حَرْفِ الْعِلَّةِ، وَالْكَسْرَةُ قَبْلَهُ دَلِيلٌ عَلَيْهِ", "A present verb in jazm after لَمْ, by dropping its weak letter; the kasra before it shows it was a yāʾ", "«Lem» ile meczûm muzâri, illet harfinin düşmesiyle; önceki kesre onun yâ olduğunu gösterir")
+KM = ("الْمَاءِ", "the water", "su"); PRY = ("الصَّلَاةِ", "the prayer", "namaz")
+def LAYSA(full="لَيْسَ", after=None, pre=(), cl=("", "", ""), ref=None):
+    """laysa: its noun `after` it (the word)"""
+    pa, pe, pt = _pre_txt(pre, full, None)
+    return X(full, "laysa", "verb", ["kana-wa-akhawatuha"], pa + "فِعْلٌ مَاضٍ نَاقِصٌ جَامِدٌ مَبْنِيٌّ عَلَى الْفَتْحِ، وَاسْمُهُ «" + after + "»" + cl[0] + ".", _lc(pe, "A defective past verb with no other tense, built on fatḥa, «is not»; its noun is «" + after + "»" + cl[1]) + ".", pt + "çekimsiz nâkıs mâzî «değildir», fetha üzere mebnî; ismi «" + after + "»" + cl[2] + ".", pre=_pf(pre))
+def ABU_YUSUF(p=None, atf=False):
+    """«أَبُو يُوسُفَ», the doer of قَالَ"""
+    return [NOUN("أَبُو", "ab", "fail", sign="5", mudaf=True, note=(" — وَ«أَبُو يُوسُفَ» الْقَاضِي يَعْقُوبُ بْنُ إِبْرَاهِيمَ صَاحِبُ أَبِي حَنِيفَةَ (ت ١٨٢ هـ)", " — «Abū Yūsuf» is the judge Yaʿqūb b. Ibrāhīm, Abū Ḥanīfa's companion (d. 182)", " — «Ebû Yûsuf», Ebû Hanîfe'nin talebesi kadı Ya'kûb b. İbrâhim'dir (ö. 182)")),
+            NAME("يُوسُفَ", "yusuf", "mi", dipt="ujma", p=p)]
+def WA_MUHAMMAD(case, of, p=None):
+    full = {"raf": "وَمُحَمَّدٌ", "jarr": "وَمُحَمَّدٍ"}[case]
+    return NAME(full, "muhammad", "atf", case, pre=("wa",), of=of, p=p, note=(" — وَهُوَ مُحَمَّدُ بْنُ الْحَسَنِ الشَّيْبَانِيُّ (ت ١٨٩ هـ)", " — Muḥammad b. al-Ḥasan al-Shaybānī (d. 189)", " — Muhammed b. el-Hasen eş-Şeybânî (ö. 189)"))
+ABY = ("أَبُو يُوسُفَ", "Abū Yūsuf", "Ebû Yûsuf")
+HERE_IMAMS = {"yusuf": ("Yūsuf — here in «Abū Yūsuf», the judge (d. 182), Abū Ḥanīfa's companion", "Yûsuf — burada «Ebû Yûsuf»un adında: kadı (ö. 182), Ebû Hanîfe'nin talebesi"), "muhammad": ("Muḥammad ibn al-Ḥasan al-Shaybānī (d. 189), Abū Ḥanīfa's companion", "Muhammed b. el-Hasen eş-Şeybânî (ö. 189), Ebû Hanîfe'nin talebesi")}
+def MA_ZARF(seat=("", "", "")):
+    """مَا of duration before a verb: «مَا لَمْ …» as long as … not"""
+    return PART("مَا", "ma-masdariyya", "حَرْفٌ مَصْدَرِيٌّ ظَرْفِيٌّ مَبْنِيٌّ عَلَى السُّكُونِ" + seat[0] + ".", "مَا «as long as», which makes a maṣdar standing for a stretch of time" + seat[1] + ".", "«Mâ» — masdariyye zarfiyye: «… -dığı sürece»" + seat[2] + ".", ["masdar", "maful-fih"])
+NEW376.update({
+ # purity — J 1:4–7, 21–25
+ "tahara": NN("طَهَارَة", "ط ه ر", "purification: being clean for the prayer, by water or by earth (fiqh)", "taharet: namaz için temizlik, suyla ya da toprakla (fıkıh)", 3),
+ "ghasl": NN("غَسْل", "غ س ل", "washing: letting water run over a limb (maṣdar)", "yıkama: suyu uzvun üzerinden akıtma (masdar)", 3),
+ "kab-ankle": NN("كَعْب", "ك ع ب", "the ankle-bone that stands out at the side of the foot", "ayak bileğinin yanındaki çıkıntılı kemik, topuk kemiği", 3),
+ "istayqaza": NV("اِسْتَيْقَظَ", "ي ق ظ", 10, "to wake up (مِنْ: from)", "uyanmak (مِنْ ile)", 2),
+ "mutawaddi": NN("مُتَوَضِّئ", "و ض أ", "one who makes the ablution, or who has it (ism fāʿil of تَوَضَّأَ)", "abdest alan, abdestli olan (تَوَضَّأَ'nın ism-i fâili)", 3),
+ "siwak": NN("سِوَاك", "س و ك", "cleaning the teeth with a twig; the twig itself", "misvakla diş temizliği; misvak", 3),
+ "madmada": NN("مَضْمَضَة", "م ض م ض", "rinsing the mouth with water (maṣdar)", "mazmaza: ağza su alıp çalkalama (masdar)", 4),
+ "takhlil": NN("تَخْلِيل", "خ ل ل", "passing the wet fingers through the beard or between the fingers (maṣdar, Form II)", "hilâlleme: ıslak parmakları sakalın ya da parmakların arasından geçirme (masdar, II. bâb)", 5),
+ "istawaba": NV("اِسْتَوْعَبَ", "و ع ب", 10, "to take in the whole of, to cover entirely", "tamamını kaplamak, bütününü kuşatmak", 4),
+ "maymana": NN("مَيْمَنَة", "ي م ن", "the right side (pl. مَيَامِن)", "sağ taraf (ç. مَيَامِن)", 4),
+ "tayammum": NN("تَيَمُّم", "ي م م", "wiping face and arms with clean earth when there is no water to use (fiqh)", "teyemmüm: su bulunmadığında temiz toprakla yüzü ve kolları meshetme (fıkıh)", 3),
+ "tayammama": NV("تَيَمَّمَ", "ي م م", 5, "to make tayammum: to purify oneself with clean earth (fiqh)", "teyemmüm etmek: temiz toprakla temizlenmek (fıkıh)", 3),
+ "janaba": NN("جَنَابَة", "ج ن ب", "major ritual impurity, lifted by bathing (fiqh)", "cünüplük: gusül gerektiren hükmî kirlilik (fıkıh)", 4),
+ "hadath-impurity": NN("حَدَث", "ح د ث", "minor ritual impurity, lifted by the ablution (fiqh)", "hades: abdesti gerektiren hükmî kirlilik (fıkıh)", 4),
+ "jiss": NN("جِصّ", "ج ص ص", "gypsum, plaster", "alçı", 4),
+ "nura": NN("نُورَة", "ن و ر", "quicklime", "kireç", 5),
+ "zirnikh": NN("زِرْنِيخ", "ز ر ن خ", "orpiment, a yellow arsenic mineral", "zırnık, sarı arsenik taşı", 6),
+ "mustahabb": NN("مُسْتَحَبّ", "ح ب ب", "recommended: rewarded if done, not blamed if left (fiqh; ism mafʿūl)", "müstehap: yapılınca sevabı olan, bırakılınca kınanmayan (fıkıh; ism-i mef'ûl)", 3),
+ "said-earth": NN("صَعِيد", "ص ع د", "the face of the earth: soil, dust (of tayammum)", "yeryüzü, toprak (teyemmümde)", 4),
+ "tahir": NN("طَاهِر", "ط ه ر", "clean, pure", "temiz, pak", 2),
+ "tawaddaa": NV("تَوَضَّأَ", "و ض أ", 5, "to make the ablution", "abdest almak", 2),
+ # the times — J 1:41–43
+ "mutarid": NN("مُعْتَرِض", "ع ر ض", "lying across, spread sideways (ism fāʿil of اِعْتَرَضَ)", "enine yayılan (اِعْتَرَضَ'nın ism-i fâili)", 4),
+ "zuhr": NN("ظُهْر", "ظ ه ر", "noon; the midday prayer", "öğle; öğle namazı", 2),
+ "zala-pass": NV("زَالَ", "ز و ل", 1, "to pass, to move away; زَالَتِ الشَّمْسُ: the sun passed its highest point (يَزُولُ)", "geçmek, ayrılmak; زَالَتِ الشَّمْسُ: güneş tepe noktasını geçti (يَزُولُ)", 3),
+ "asr-prayer": NN("عَصْر", "ع ص ر", "the late afternoon; the afternoon prayer", "ikindi; ikindi namazı", 2),
+ "maghrib-prayer": NN("مَغْرِب", "غ ر ب", "sunset; the sunset prayer", "akşam; akşam namazı", 2),
+ "tajil-hasten": NN("تَعْجِيل", "ع ج ل", "hastening, doing early (maṣdar, Form II)", "acele etme, erken yapma (masdar, II. bâb)", 3),
+ "gharaba-set": NV("غَرَبَ", "غ ر ب", 1, "to set (of the sun; يَغْرُبُ)", "(güneş) batmak (يَغْرُبُ)", 2),
+ "shafaq": NN("شَفَق", "ش ف ق", "the glow in the sky after sunset", "şafak: gün battıktan sonra gökteki aydınlık", 3),
+ "witr": NN("وِتْر", "و ت ر", "the witr: the odd-numbered prayer of the night", "vitir: tek rekâtlı gece namazı", 3),
+ "isfar": NN("إِسْفَار", "س ف ر", "waiting till the morning grows light (maṣdar, Form IV; with bi)", "ortalığın aydınlanmasını bekleme (masdar, IV. bâb; بِ ile)", 5),
+ "ibrad-cool": NN("إِبْرَاد", "ب ر د", "waiting for the cool of the day (maṣdar, Form IV; with bi)", "serinliği bekleme (masdar, IV. bâb; بِ ile)", 5),
+ "sayf-summer": NN("صَيْف", "ص ي ف", "summer", "yaz", 1),
+ "shita": NN("شِتَاء", "ش ت و", "winter", "kış", 1),
+ "awtara": NV("أَوْتَرَ", "و ت ر", 4, "to pray the witr", "vitir namazını kılmak", 4),
+ # the prayer — J 1:48–50
+ "tahrima": NN("تَحْرِيمَة", "ح ر م", "the opening «Allāhu akbar», after which what is outside the prayer is barred (fiqh)", "iftitah tekbiri: ondan sonra namaz dışı işler haram olur (fıkıh)", 4),
+ "qibla": NN("قِبْلَة", "ق ب ل", "the qibla: the direction of the Kaʿba", "kıble: Kâbe yönü", 2),
+ "hadra-presence": NN("حَضْرَة", "ح ض ر", "presence; بِحَضْرَتِهِ: with him, near him", "huzur; بِحَضْرَتِهِ: yanında", 4),
+ "istadara": NV("اِسْتَدَارَ", "د و ر", 10, "to turn round", "dönmek", 4),
+ "qada-sitting": NN("قَعْدَة", "ق ع د", "a sitting (in the prayer)", "oturuş, ka'de (namazda)", 3),
+ "tashahhud": NN("تَشَهُّد", "ش ه د", "the words of witness said while sitting in the prayer", "teşehhüd: namazda oturunca okunan şehadet sözleri, tahiyyat", 3),
+ # alms — J 1:114–115, 122
+ "nisab": NN("نِصَاب", "ن ص ب", "the least amount on which zakāt is due (fiqh)", "nisap: zekâtın gerektiği en az miktar (fıkıh)", 3),
+ "azl-apart": NN("عَزْل", "ع ز ل", "setting apart (maṣdar)", "ayırma (masdar)", 4),
+ # the fast — J 1:142–143
+ "aftara": NV("أَفْطَرَ", "ف ط ر", 4, "to break the fast, not to fast", "orucu açmak, oruç tutmamak", 2),
+ "istadarra": NV("اِسْتَضَرَّ", "ض ر ر", 10, "to be harmed (بِـ: by)", "zarar görmek (بِـ ile)", 5),
+ "tabaa-follow": NV("تَابَعَ", "ت ب ع", 3, "to do one after another without a break", "ara vermeden peş peşe yapmak", 4),
+})
+_B10 = ("بَابُ الِاسْتِفْعَالِ: اِسْتَفْعَلَ يَسْتَفْعِلُ", "اِسْتَفْعَلَ يَسْتَفْعِلُ", "َ"); _B5 = ("بَابُ التَّفَعُّلِ: تَفَعَّلَ يَتَفَعَّلُ", "تَفَعَّلَ يَتَفَعَّلُ", "َ")
+V376.update({
+ "istayqaza": lambda: SG.derived(*_B10, "اِسْتَيْقَظ", "سْتَيْقِظ", "اِسْتَيْقِظ", "اِسْتِيقَاظ", "مُسْتَيْقِظ", note="مِثَالٌ يَائِيٌّ مِنَ الِاسْتِفْعَالِ، لَازِمٌ: اِسْتَيْقَظَ مِنْ نَوْمِهِ."),
+ "istawaba": lambda: SG.derived(*_B10, "اِسْتَوْعَب", "سْتَوْعِب", "اِسْتَوْعِب", "اِسْتِيعَاب", "مُسْتَوْعِب", "مُسْتَوْعَب", "اُسْتُوعِبَ", "يُسْتَوْعَبُ", "مِثَالٌ وَاوِيٌّ مِنَ الِاسْتِفْعَالِ: قُلِبَتْ وَاوُهُ يَاءً فِي الْمَصْدَرِ — اِسْتِيعَابٌ."),
+ "tayammama": lambda: SG.derived(*_B5, "تَيَمَّم", "تَيَمَّم", "تَيَمَّم", "تَيَمُّم", "مُتَيَمِّم", note="تَيَمَّمَ الصَّعِيدَ: قَصَدَهُ، ثُمَّ خُصَّ بِالْمَسْحِ بِهِ."),
+ "tawaddaa": lambda: SG.derived(*_B5, "تَوَضَّأ", "تَوَضَّأ", "تَوَضَّأ", "تَوَضُّؤ", "مُتَوَضِّئ", note="مَهْمُوزُ اللَّامِ مِنَ التَّفَعُّلِ، لَازِمٌ: تَوَضَّأَ لِلصَّلَاةِ."),
+ "zala-pass": lambda: LIKE("qala", [("ق", "ز")], masdar="زَوَال", ismFail="زَائِل", ismMaful=None, majhulMazi=None, majhulMudari=None, note="أَجْوَفُ وَاوِيٌّ لَازِمٌ: زَالَ يَزُولُ — وَهُوَ غَيْرُ «مَا زَالَ يَزَالُ» أُخْتِ «كَانَ»."),
+ "gharaba-set": lambda: LIKE("talaa", [("ط", "غ"), ("ل", "ر"), ("ع", "ب")], masdar="غُرُوب", ismFail="غَارِب", note="غَرَبَتِ الشَّمْسُ تَغْرُبُ: غَابَتْ."),
+ "awtara": lambda: SG.derived("بَابُ الْإِفْعَالِ: أَفْعَلَ يُفْعِلُ", "أَفْعَلَ يُفْعِلُ", "ُ", "أَوْتَر", "وتِر", "أَوْتِر", "إِيتَار", "مُوتِر", note="مِثَالٌ وَاوِيٌّ: أَوْتَرَ يُوتِرُ إِيتَارًا."),
+ "istadara": lambda: LIKE("istaqama", [("ق", "د"), ("(?<!تُ)م", "ر")], masdar="اِسْتِدَارَة", ismFail="مُسْتَدِير", note="أَجْوَفُ مِنَ الِاسْتِفْعَالِ: اِسْتَدَارَ يَسْتَدِيرُ."),
+ "aftara": lambda: LIKE("akhbara", [("خ", "ف"), ("ب", "ط")], masdar="إِفْطَار", ismFail="مُفْطِر", ismMaful=None, majhulMazi=None, majhulMudari=None, note="أَفْطَرَ الصَّائِمُ: تَرَكَ الصَّوْمَ أَوْ قَطَعَهُ."),
+ "istadarra": lambda: LIKE("istahabba", [("ح", "ض"), ("ب", "ر")], masdar="اِسْتِضْرَار", ismFail="مُسْتَضِرّ", ismMaful=None, majhulMazi=None, majhulMudari=None, note="مُضَاعَفٌ عَلَى اِسْتَفْعَلَ: اِسْتَضَرَّ بِالشَّيْءِ."),
+ "tabaa-follow": lambda: LIKE("jawaza3", [("ج", "ت"), ("و(?=[َِْ]ز)", "ب"), ("ز", "ع")], masdar="مُتَابَعَة", ismFail="مُتَابِع", ismMaful="مُتَابَع", majhulMazi="تُوبِعَ", note="تَابَعَ الصَّوْمَ: وَالَى بَيْنَ أَيَّامِهِ."),
+})
+
+def RAHIMAHU(ref, p=None):
+    """«رَحِمَهُ اللَّهُ»: a prayer set in between"""
+    return [VERB("رَحِمَهُ", "rahima", "m", enc="هُ", encref=ref, doer_after=True, g=["jumla-mutarida"], cl=(" — وَالْجُمْلَةُ دُعَاءٌ مُعْتَرِضٌ لَا مَحَلَّ لَهَا", "; the prayer «Allah have mercy on him» is set in between and has no seat", "; «Allah ona rahmet etsin» duası araya giren cümledir, mahalli yoktur")), LEXP(ALLAH_FAIL(), p)]
+KH2 = ("، وَهُوَ خَبَرٌ ثَانٍ", "; a second khabar", "; ikinci haber")
+def IDHA_KH(what=("", "", "")):
+    """«إِذَا» stripped of the condition, the khabar: «أَوَّلُ وَقْتِ الظُّهْرِ إِذَا زَالَتِ الشَّمْسُ»"""
+    return PART("إِذَا", "idha", "ظَرْفُ زَمَانٍ مُجَرَّدٌ مِنْ مَعْنَى الشَّرْطِ، مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ خَبَرٌ" + what[0] + "، مُضَافٌ إِلَى الْجُمْلَةِ بَعْدَهُ.", "إِذَا «when», here an adverb of time without a condition: built, in the seat of raf' as the khabar" + what[1] + ", annexed to the clause after it.", "«İzâ» — burada şart anlamı taşımayan zaman zarfı: mebnî, mahallen merfû haber" + what[2] + "; sonraki cümleye muzâf.", ["maful-fih", "mubtada-khabar"])
+def MA_WAQT():
+    """«مَا لَمْ …» as the khabar of a time: the maṣdar it makes stands for a stretch of time"""
+    return MA_ZARF((" — وَالْمَصْدَرُ الْمُؤَوَّلُ نَائِبٌ عَنْ ظَرْفِ الزَّمَانِ، مُتَعَلِّقٌ بِمَحْذُوفٍ خَبَرٍ", "; the maṣdar it makes stands in for an adverb of time and hangs on an omitted khabar", "; te'vîlî masdar zaman zarfının yerini tutar, mahzûf habere müteallik"))
+WQ_MA = (" — وَالْجُمْلَةُ صِلَةُ «مَا» الْمَصْدَرِيَّةِ لَا مَحَلَّ لَهَا", "; the clause completes «mā» and has no seat", "; cümle masdariyye «mâ»nın sılasıdır, mahalli yoktur")
+def MA_SH(pre=()):
+    """«مَا زَادَ … فَـ»: the conditional mā, the mubtadaʾ"""
+    return PART(_wf3(pre) + "مَا", "ma-shartiyya", "اسْمُ شَرْطٍ جَازِمٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ مُبْتَدَأٌ، وَالْخَبَرُ جُمْلَتَا الشَّرْطِ وَالْجَوَابِ.", "مَا «whatever», a noun of condition that puts its verbs in jazm, in the seat of raf' as the mubtadaʾ; condition and answer are its khabar.",
+                "«Mâ» — «ne … -se»: cezmeden şart ismi, mahallen merfû mübtedâ; haberi şart ve cevap cümleleridir.", ["in-shartiyya", "mubtada-khabar"], pre=pre, pos="pron")
+def MA_MSD(what=("", "", "")):
+    """«مَا» that makes a maṣdar of the verb after it: «بَعْدَ مَا صَلَّى»"""
+    return PART("مَا", "ma-masdariyya", "حَرْفٌ مَصْدَرِيٌّ مَبْنِيٌّ عَلَى السُّكُونِ" + what[0] + ".", "مَا that makes a maṣdar of the verb after it" + what[1] + ".", "Masdariyye «mâ»: sonraki fiille masdar olur" + what[2] + ".", ["masdar"])
+def ALLATI(seat): return PART("الَّتِي", "allati", "اسْمٌ مَوْصُولٌ مَبْنِيٌّ عَلَى السُّكُونِ " + seat[0] + ".", "«which», a feminine relative noun, built, " + seat[1] + ".", "«ki o» (müennes): ism-i mevsûl, mebnî, " + seat[2] + ".", ["ism-mawsul", "naat-sifa"], pos="pron")
+VK["mAtd"] = ("فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ الْمُقَدَّرِ عَلَى الْأَلِفِ الْمَحْذُوفَةِ لِالْتِقَاءِ السَّاكِنَيْنِ، وَالتَّاءُ تَاءُ التَّأْنِيثِ، وَأَلِفُ الِاثْنَتَيْنِ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ فَاعِلٌ", "A past verb built on a fatḥa that stands on its dropped alif; the tāʾ is the feminine's, and the alif of the two women is its doer, in the seat of raf'", "Düşen elifi üzerindeki mukadder fetha üzere mebnî mâzî; tâ te'nîs tâsıdır, tesniye elifi fâildir, mahallen merfû")
