@@ -13452,23 +13452,23 @@ class RootFinder {
   static corpusIndex(){
     if (this._index) return this._index;
     this._index = [];
-    const seen = new Map();   // the lexeme, and how many stories recite it (v378-FIX)
+    const seen = new Map();   // the lexeme → how many stories recite it, its first entry, that entry's place in the gloss count (v378-FIX)
     const gl378 = this.gloss378 ? new Map() : null;
-    STORIES.forEach(st => Object.entries(st.morph || {}).forEach(([lex, m]) => {
-      if (gl378) this.countGloss378(gl378, lex, st.glossary[lex]);
-      if (seen.has(lex)) { seen.set(lex, seen.get(lex) + 1); return; }
-      seen.set(lex, 1);
-      const e = st.glossary[lex];
-      if (!e || !e.root) return;
+    for (const st of STORIES) { const M378 = st.morph || {}, G378 = st.glossary; for (const lex of Object.keys(M378)) {
+      const s378 = seen.get(lex);
+      if (s378) { s378.n++; if (gl378) { const e = G378[lex], a = s378.e; if (e && a && s378.g && e.gloss && e.gloss.en === a.gloss.en && e.lemma === a.lemma) s378.g[s378.i]++; else this.countGloss378(gl378, lex, e); } continue; }
+      const m = M378[lex], e = G378[lex], g378 = gl378 ? this.countGloss378(gl378, lex, e) : null;
+      seen.set(lex, { n: 1, e, g: g378, i: this._gi378 + 1 });
+      if (!e || !e.root) continue;
       // (wave 129) a glossary entry without «form» no longer leaves the index blind: the morphology recites the form
       let form129 = e.form || null;
       if (!form129) { try { const at = sjAttested(m); if (at && at.form) form129 = at.form; } catch (e2) {} }
       this._index.push({ lex, m, root: e.root, lemma: e.lemma, form: form129,
                          bab: m.bab || null, gloss: e.gloss });
-    }));
+    } }
     if (gl378) for (const x of this._index) x.gloss = this.topGloss378(gl378, x.lex, x.lemma) || x.gloss;
-    this._st378 = { idx: this._index, n: seen };
-    if (this.sense378) this.order378(this._index, seen);
+    const n378 = new Map(); for (const [lex, s] of seen) n378.set(lex, s.n); this._st378 = { idx: this._index, n: n378 };
+    if (this.sense378) this.order378(this._index, n378);
     return this._index;
   }
   /* (v378-FIX) TWO SENSES OF ONE VERB. «عَادَ» is «to return» in sixteen stories and «to visit the sick» in six; the shelf's order is the alphabet's, so one new
@@ -13749,7 +13749,7 @@ class RootFinder {
       const gl = st.glossary || {};
       Object.keys(gl).forEach(lex => {
         const e = gl[lex];
-        if (!e || !e.gloss) return;
+        if (!e || !e.gloss || e.pos === "verb") return;
         const K378 = known378 ? known378.get(lex) : null;
         if (K378) for (const q of K378) { const a = q.e; if (a.lemma !== e.lemma || a.root !== e.root || a.pos !== e.pos || a.plural !== e.plural || a.gloss.en !== e.gloss.en || a.gloss.tr !== e.gloss.tr) continue;
           if (q.hc) q.hc[q.pn]++; if (q.g) q.g[q.gi + 1]++; if (q.u) { q.u[1][0]++; if (q.u[0].last !== st) { q.u[0].n++; q.u[0].last = st; } }
