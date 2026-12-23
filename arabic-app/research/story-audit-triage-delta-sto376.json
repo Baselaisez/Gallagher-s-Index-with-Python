@@ -1,7 +1,7 @@
 {
  "tag": "sto376",
  "wave": "v376-STO",
- "note": "The twenty-four received stories of stage one: every contradiction tools/grammar_audit.js listed on the new packages (18), judged by the line: E = the engine is wrong by the books (15), C = both readings are allowed (3), A = the author's (0). The run also listed 21 lines of OLDER stories where رَبُّكَ came out with tanwīn: caused by this wave's lemma «رَبْك» (mathal-gharthan), cured by keeping the book's «ال» in the lemma. Still open for the engine: «ربك» typed WITHOUT vowels is now read as the verb رَبَكَ. Stage two (the 24 beginners' retellings): 10 more records, all E. They come from the same audit run on these 48 packages alone (it gave the first 18 again, one for one); the run over the whole shelf after stage two is the merged gate's. The second serial (rihla-01…10): 7 records from the same audit run on these ten packages, 6 E and 1 C.",
+ "note": "The twenty-four received stories of stage one: every contradiction tools/grammar_audit.js listed on the new packages (18), judged by the line: E = the engine is wrong by the books (15), C = both readings are allowed (3), A = the author's (0). The run also listed 21 lines of OLDER stories where رَبُّكَ came out with tanwīn: caused by this wave's lemma «رَبْك» (mathal-gharthan), cured by keeping the book's «ال» in the lemma. Still open for the engine: «ربك» typed WITHOUT vowels is now read as the verb رَبَكَ. Stage two (the 24 beginners' retellings): 10 more records, all E. They come from the same audit run on these 48 packages alone (it gave the first 18 again, one for one); the run over the whole shelf after stage two is the merged gate's. The second serial (rihla-01…10): 7 records from the same audit run on these ten packages, 6 E and 1 C. Round 379 (the twelve tales and the seven passages bayan-*): 21 more records from the same audit run on these nineteen packages, 19 E and 2 C; the run over the whole shelf is the merged gate's.",
  "records": [
   {
    "engine": "jumla",
@@ -386,6 +386,233 @@
    "word": "مَعَ",
    "verdict": "E",
    "why": "«مَعَ أَوْلَادِهِ» hangs on «يَسْكُنُ»; «الْمَلَّاح» is the name of a trade and stands far from it."
+  },
+  {
+   "engine": "sign",
+   "key": "sahl-al-qird-wa-al-ghaylam:1:s1:5",
+   "pkg": "sahl-al-qird-wa-al-ghaylam",
+   "ch": "1",
+   "sen": "s1",
+   "word": "تِينٍ",
+   "verdict": "E",
+   "why": "«تِينٍ» is the fig, a singular noun; the engine takes its «ين» for the ending of a dual."
+  },
+  {
+   "engine": "sign",
+   "key": "sahl-ibn-irs:1:s6:5",
+   "pkg": "sahl-ibn-irs",
+   "ch": "1",
+   "sen": "s6",
+   "word": "بِعَصَاهُ",
+   "verdict": "E",
+   "why": "«عَصَا» is a maqṣūr noun, its kasra hidden on the alif; it is no dual that lost its nūn."
+  },
+  {
+   "engine": "case",
+   "key": "sahl-al-hajala:1:s6:3",
+   "pkg": "sahl-al-hajala",
+   "ch": "1",
+   "sen": "s6",
+   "word": "مَشْيِي",
+   "verdict": "E",
+   "why": "before the yāʾ of the speaker the fatḥa is hidden: «مَشْيِي», never «مَشْيَيَ»."
+  },
+  {
+   "engine": "case",
+   "key": "sahl-al-qird-wa-al-ghaylam:1:s1:5",
+   "pkg": "sahl-al-qird-wa-al-ghaylam",
+   "ch": "1",
+   "sen": "s1",
+   "word": "تِينٍ",
+   "verdict": "E",
+   "why": "the same: «تِينٍ» is indefinite and takes the tanwīn of kasra; it is no dual or plural."
+  },
+  {
+   "engine": "taalluq",
+   "key": "sahl-al-far-wa-al-sinnawr:1:s6:5",
+   "pkg": "sahl-al-far-wa-al-sinnawr",
+   "ch": "1",
+   "sen": "s6",
+   "word": "الْيَوْمَ",
+   "verdict": "E",
+   "why": "«الْيَوْمَ» stands inside what is said («أَنْتَ الْيَوْمَ صَدِيقِي») and hangs on «صَدِيقِي»; the verb «قَالَ» is outside."
+  },
+  {
+   "engine": "taalluq",
+   "key": "sahl-al-hajala:1:s9:3",
+   "pkg": "sahl-al-hajala",
+   "ch": "1",
+   "sen": "s9",
+   "word": "الْيَوْمَ",
+   "verdict": "C",
+   "why": "«الْيَوْمَ» may hang on «قَبِيحٌ» (ugly today) or on the maṣdar «مَشْيُ» (the way he walks today); ours takes the first.",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 5776,
+    "ar": "والناصب له ما وقع فيه وهو المصدر نحو عجبت من ضربك زيدا يوم الجمعة عند الأمير أو الفعل نحو ضربت زيدا يوم الجمعة أمام الأمير أو الوصف نحو أنا ضارب زيدا اليوم عندك"
+   },
+   "cite_note": "one line for both: an adjective of a verb's sense governs the ẓarf (the line: «قَبِيحٌ»), and so does the maṣdar (the engine: «مَشْيُ»)"
+  },
+  {
+   "engine": "taalluq",
+   "key": "sahl-al-qird-wa-al-ghaylam:1:s11:5",
+   "pkg": "sahl-al-qird-wa-al-ghaylam",
+   "ch": "1",
+   "sen": "s11",
+   "word": "مَعِي",
+   "verdict": "E",
+   "why": "«قَلْبِي مَعِي» is a sentence of its own, what is said; «مَعِي» hangs on its omitted predicate, not on «قَالَ»."
+  },
+  {
+   "engine": "taalluq",
+   "key": "sahl-qamis-juha:1:s7:3",
+   "pkg": "sahl-qamis-juha",
+   "ch": "1",
+   "sen": "s7",
+   "word": "وَأَيْنَ",
+   "verdict": "E",
+   "why": "«كُنْتَ» is the defective kāna: «أَيْنَ» is its predicate put first and hangs on the omitted «كَائِنًا». (The line's Arabic said its first words twice; that slip of ours is mended.)"
+  },
+  {
+   "engine": "jumla",
+   "key": "bayan-al-rajul-fi-al-bir:1:s8:9",
+   "pkg": "bayan-al-rajul-fi-al-bir",
+   "ch": "1",
+   "sen": "s8",
+   "word": "أَبْصَرَ",
+   "verdict": "E",
+   "why": "after «بَيْنَمَا» this «إِذَا» is the one of surprise, a particle: nothing is annexed to it, and the clause answers «بَيْنَمَا»."
+  },
+  {
+   "engine": "sign",
+   "key": "bayan-al-rajul-fi-al-bir:1:s5:9",
+   "pkg": "bayan-al-rajul-fi-al-bir",
+   "ch": "1",
+   "sen": "s5",
+   "word": "فَاهُ",
+   "verdict": "E",
+   "why": "«فَاهُ» is «فُو», one of the five nouns: its naṣb is by the alif."
+  },
+  {
+   "engine": "case",
+   "key": "bayan-al-ilm-wa-al-amal:1:s6:1",
+   "pkg": "bayan-al-ilm-wa-al-amal",
+   "ch": "1",
+   "sen": "s6",
+   "word": "يَسْقِكَ",
+   "verdict": "E",
+   "why": "the answer of the two commands before it («فَأَحْرِزْ … وَاشْدُدْ»), so in jazm, its yāʾ dropped as the print has it; the engine does not see over the sentence's edge."
+  },
+  {
+   "engine": "case",
+   "key": "bayan-al-ilm-wa-al-amal:1:s6:5",
+   "pkg": "bayan-al-ilm-wa-al-amal",
+   "ch": "1",
+   "sen": "s6",
+   "word": "وَيُحْيِكَ",
+   "verdict": "E",
+   "why": "joined to «يَسْقِكَ» and in jazm like it."
+  },
+  {
+   "engine": "case",
+   "key": "bayan-al-rajul-fi-al-bir:1:s8:1",
+   "pkg": "bayan-al-rajul-fi-al-bir",
+   "ch": "1",
+   "sen": "s8",
+   "word": "فَبَيْنَمَا",
+   "verdict": "E",
+   "why": "«بَيْنَمَا» is the ẓarf «بَيْنَ» with the extra «مَا»; it is built so and takes no tanwīn."
+  },
+  {
+   "engine": "case",
+   "key": "bayan-al-rajul-fi-al-bir:2:s3:10",
+   "pkg": "bayan-al-rajul-fi-al-bir",
+   "ch": "2",
+   "sen": "s3",
+   "word": "الْمُمِيتِ",
+   "verdict": "E",
+   "why": "«الْمُمِيتِ» describes «السُّمِّ», which stands in jarr after the kāf; the predicate of «كَانَتْ» is the whole phrase of the kāf."
+  },
+  {
+   "engine": "case",
+   "key": "bayan-jurh-al-lisan:1:s9:10",
+   "pkg": "bayan-jurh-al-lisan",
+   "ch": "1",
+   "sen": "s9",
+   "word": "وَالْبَغْضَاءِ",
+   "verdict": "E",
+   "why": "joined to «الْحِقْدِ», in jarr; «الْبَغْضَاءِ» has the article and takes the kasra."
+  },
+  {
+   "engine": "case",
+   "key": "bayan-kalimat-ibn-hazm:1:s3:3",
+   "pkg": "bayan-kalimat-ibn-hazm",
+   "ch": "1",
+   "sen": "s3",
+   "word": "وَالْحَلْوَاءَ",
+   "verdict": "E",
+   "why": "joined to «الْعَسَلَ», the object of «إِطْعَام»; the engine joins it to the kāf-phrase."
+  },
+  {
+   "engine": "case",
+   "key": "bayan-yawm-al-id:1:s8:10",
+   "pkg": "bayan-yawm-al-id",
+   "ch": "1",
+   "sen": "s8",
+   "word": "شَقَاوَةَ",
+   "verdict": "E",
+   "why": "the noun of the «لَا» that denies the whole kind: built on fatḥa, no tanwīn."
+  },
+  {
+   "engine": "case",
+   "key": "bayan-yawm-al-id:1:s9:7",
+   "pkg": "bayan-yawm-al-id",
+   "ch": "1",
+   "sen": "s9",
+   "word": "سَعَادَةَ",
+   "verdict": "E",
+   "why": "the noun of the «لَا» that denies the whole kind: built on fatḥa, no tanwīn."
+  },
+  {
+   "engine": "taalluq",
+   "key": "bayan-jurh-al-lisan:1:s9:5",
+   "pkg": "bayan-jurh-al-lisan",
+   "ch": "1",
+   "sen": "s9",
+   "word": "بَيْنَنَا",
+   "verdict": "E",
+   "why": "«بَيْنَنَا» hangs on the verb «غَرَسْتُمْ»; «مَعَاشِرَ» is a noun called to, and governs nothing."
+  },
+  {
+   "engine": "taalluq",
+   "key": "bayan-shajarat-al-sana:1:s4:6",
+   "pkg": "bayan-shajarat-al-sana",
+   "ch": "1",
+   "sen": "s4",
+   "word": "فَعِنْدَ",
+   "verdict": "E",
+   "why": "after the stop a new sentence begins; «فَعِنْدَ» hangs on its own verb «يَتَبَيَّنُ», which stands after it."
+  },
+  {
+   "engine": "sh336",
+   "key": "bayan-al-rajul-fi-al-bir:1:s10:9",
+   "pkg": "bayan-al-rajul-fi-al-bir",
+   "ch": "1",
+   "sen": "s10",
+   "word": "يَدْرِي",
+   "verdict": "C",
+   "why": "«لَا يَدْرِي …» may describe the snakes (a noun without the article, its link «عَلَيْهِنَّ») or tell the man's state, from the hāʾ of «رِجْلَيْهِ»; ours takes the second.",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 6476,
+    "ar": "وكذلك يجوز مجيء الحال من المضاف إليه إذا كان المضاف جزءا من المضاف إليه أو مثل جزئه في صحة الاستغناء بالمضاف إليه عنه"
+   },
+   "cite2": {
+    "file": "research/sources/mughni-al-labib-src.txt",
+    "line": 4751,
+    "ar": "الْجمل بعد النكرات صِفَات وَبعد المعارف أَحْوَال"
+   },
+   "cite_note": "the first for the line (a ḥāl of the muḍāf ilayh when the muḍāf, the feet, is a part of it), the second for the engine (a clause after an indefinite noun is its adjective)"
   }
  ]
 }
