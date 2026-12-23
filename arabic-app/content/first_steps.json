@@ -1,0 +1,86 @@
+{
+ "v": 1,
+ "note": "v379-BEG — «İlk adımlar / First steps»: the first ladder of practice, from the first word to the first case ending. Every Arabic form a step shows is written out here; tools/first_steps.py --check reads the words against the glossaries, each closing sentence against its story, and each question for exactly one right answer. The notes and the translations are ours.",
+ "review": "pending-scholarly-review",
+ "words": {
+  "asad":    { "lex": "asad",    "g": "m", "pic": "lionalone",  "ar": "أَسَدٌ",    "en": "a lion",      "tr": "aslan",      "near": "هَذَا أَسَدٌ",    "far": "ذَلِكَ أَسَدٌ" },
+  "bab":     { "lex": "bab",     "g": "m", "pic": "door",       "ar": "بَابٌ",     "en": "a door",      "tr": "kapı",       "near": "هَذَا بَابٌ",     "far": "ذَلِكَ بَابٌ" },
+  "kitab":   { "lex": "kitab",   "g": "m", "pic": "kitab",      "ar": "كِتَابٌ",   "en": "a book",      "tr": "kitap",      "near": "هَذَا كِتَابٌ",   "far": "ذَلِكَ كِتَابٌ" },
+  "himar":   { "lex": "himar",   "g": "m", "pic": "donkey",     "ar": "حِمَارٌ",   "en": "a donkey",    "tr": "eşek",       "near": "هَذَا حِمَارٌ",   "far": "ذَلِكَ حِمَارٌ" },
+  "shajara": { "lex": "shajara", "g": "f", "pic": "fruittree",  "ar": "شَجَرَةٌ",  "en": "a tree",      "tr": "ağaç",       "near": "هَذِهِ شَجَرَةٌ", "far": "تِلْكَ شَجَرَةٌ" },
+  "safina":  { "lex": "safina",  "g": "f", "pic": "cargoship",  "ar": "سَفِينَةٌ", "en": "a ship",      "tr": "gemi",       "near": "هَذِهِ سَفِينَةٌ", "far": "تِلْكَ سَفِينَةٌ" },
+  "naqa":    { "lex": "naqa",    "g": "f", "pic": "naqa",       "ar": "نَاقَةٌ",   "en": "a she-camel", "tr": "dişi deve",  "near": "هَذِهِ نَاقَةٌ",  "far": "تِلْكَ نَاقَةٌ" }
+ },
+ "dem": {
+  "hadha":  { "ar": "هَذَا",  "g": "m", "far": 0 },
+  "dhalika": { "ar": "ذَلِكَ", "g": "m", "far": 1 },
+  "hadhihi": { "ar": "هَذِهِ", "g": "f", "far": 0 },
+  "tilka":  { "ar": "تِلْكَ", "g": "f", "far": 1 }
+ },
+ "steps": [
+  {
+   "id": "kelime", "ar": "كَلِمَةٌ", "en": "The first words", "tr": "İlk kelimeler", "min": 3,
+   "aim": { "en": "Five words from the first stories, read and understood", "tr": "İlk hikâyelerden beş kelime: oku ve anla" },
+   "pool": { "a": ["asad", "bab", "kitab"], "f": ["shajara", "safina"] },
+   "items": [
+    { "k": "see", "w": "$a0" },
+    { "k": "w2p", "w": "$a0", "x": ["$a1"], "ph": "half" },
+    { "k": "see", "w": "$a1" },
+    { "k": "p2w", "w": "$a1", "x": ["$a0"], "ph": "half" },
+    { "k": "see", "w": "$a2" },
+    { "k": "w2p", "w": "$a2", "x": ["$a0", "$a1"] },
+    { "k": "p2w", "w": "$a0", "x": ["$a1", "$a2"] },
+    { "k": "see", "w": "$f0" },
+    { "k": "p2w", "w": "$f0", "x": ["$a1", "$a2"] },
+    { "k": "see", "w": "$f1" },
+    { "k": "w2p", "w": "$f1", "x": ["$f0", "$a0"] },
+    { "k": "p2w", "w": "$a1", "x": ["$a0", "$a2", "$f0"] },
+    { "k": "p2w", "w": "$f1", "x": ["$f0", "$a1", "$a2"] },
+    { "k": "w2p", "w": "$f0", "x": ["$f1", "$a0", "$a2"] }
+   ],
+   "end": { "st": "al-asad-wa-al-far", "ch": 1, "sen": "s1", "from": 1, "to": 2, "ar": "أَسَدٌ كَبِيرٌ", "en": "a big lion", "tr": "büyük bir aslan", "w": [{ "ar": "كَبِيرٌ", "en": "big", "tr": "büyük" }], "say": { "en": "The first story, «The lion and the mouse», begins with him.", "tr": "İlk hikâye, «Aslan ile Fare», onunla başlar." } }
+  },
+  {
+   "id": "bu-o", "ar": "هَذَا وَذَلِكَ", "en": "This is, that is", "tr": "Bu ve o", "min": 4,
+   "aim": { "en": "Say «this is a book» and «that is a book»", "tr": "«Bu bir kitap» ve «O bir kitap» demek" },
+   "pool": { "a": ["asad", "bab", "kitab"], "f": ["shajara", "safina"] },
+   "items": [
+    { "k": "say", "w": "$a0", "far": 0, "new": "hadha", "note": { "en": "هَذَا is «this»: for something near. Arabic writes no word here for «is».", "tr": "هَذَا «bu» demek: yakındaki için. «-dır» diye ayrı bir kelime yazılmaz." } },
+    { "k": "fill", "w": "$a1", "far": 0, "x": ["$a2"], "ph": "half" },
+    { "k": "s2p", "w": "$a2", "far": 0, "x": [["$a0", 0]], "ph": "half" },
+    { "k": "say", "w": "$a0", "far": 1, "new": "dhalika", "note": { "en": "ذَلِكَ is «that»: for something far away.", "tr": "ذَلِكَ «o» demek: uzaktaki için." } },
+    { "k": "dem", "w": "$a1", "far": 0, "x": ["dhalika"], "ph": "half" },
+    { "k": "dem", "w": "$a2", "far": 1, "x": ["hadha"], "ph": "half" },
+    { "k": "s2p", "w": "$a1", "far": 1, "x": [["$a1", 0], ["$a2", 1]] },
+    { "k": "w2p", "w": "$f0", "x": ["$a0", "$f1"], "old": 1 },
+    { "k": "say", "w": "himar", "far": 0, "new": "" },
+    { "k": "p2s", "w": "himar", "far": 1, "x": [["himar", 0], ["$a0", 1]] },
+    { "k": "s2p", "w": "$a0", "far": 0, "x": [["$a0", 1], ["$a2", 0], ["himar", 0]] },
+    { "k": "p2s", "w": "$a2", "far": 0, "x": [["$a2", 1], ["$a1", 0], ["$a1", 1]] }
+   ],
+   "end": { "st": "sahl-al-hadid-wa-al-far", "ch": 1, "sen": "s8", "from": 2, "to": 3, "ar": "هَذَا كَذِبٌ!", "en": "This is a lie!", "tr": "Bu yalan!", "w": [{ "ar": "كَذِبٌ", "en": "a lie", "tr": "yalan" }], "say": { "en": "A friend says it in the story of the mice that ate iron.", "tr": "Demir yiyen fareler hikâyesinde bir dost böyle der." } }
+  },
+  {
+   "id": "eril-disil", "ar": "هَذِهِ وَتِلْكَ", "en": "Masculine and feminine", "tr": "Eril ve dişil", "min": 4,
+   "aim": { "en": "See ة at the end and choose هَذِهِ", "tr": "Sondaki ة harfini gör, هَذِهِ de" },
+   "pool": { "a": ["asad", "bab", "kitab"], "f": ["shajara", "safina"] },
+   "items": [
+    { "k": "see", "w": "$f0", "mark": "ة", "known": 1, "now": "muennes", "note": { "en": "Look at the last letter: ة. Words with ة are feminine.", "tr": "Son harfe bak: ة. Sonunda ة olan kelimeler dişildir." } },
+    { "k": "ta", "w": "$f1", "x": ["$a0"], "ph": "half" },
+    { "k": "say", "w": "$f0", "far": 0, "new": "hadhihi", "note": { "en": "With ة, «this» is هَذِهِ, not هَذَا.", "tr": "Sonunda ة varsa «bu» için هَذَا değil, هَذِهِ denir." } },
+    { "k": "dem", "w": "$f1", "far": 0, "x": ["hadha"], "ph": "half" },
+    { "k": "dem", "w": "$a0", "far": 0, "x": ["hadhihi"], "ph": "half" },
+    { "k": "say", "w": "$f1", "far": 1, "new": "tilka", "note": { "en": "For something far, with ة: تِلْكَ.", "tr": "Uzakta ve sonunda ة varsa: تِلْكَ." } },
+    { "k": "dem", "w": "$f0", "far": 1, "x": ["dhalika"], "ph": "half" },
+    { "k": "p2w", "w": "$a1", "x": ["$a2", "$a0"], "old": 1 },
+    { "k": "say", "w": "naqa", "far": 0, "new": "" },
+    { "k": "dem", "w": "$a1", "far": 1, "x": ["hadha", "hadhihi", "tilka"] },
+    { "k": "dem", "w": "naqa", "far": 0, "x": ["hadha", "dhalika", "tilka"] },
+    { "k": "s2p", "w": "$f0", "far": 1, "x": [["$f0", 0], ["$f1", 1], ["naqa", 0]] },
+    { "k": "dem", "w": "$f1", "far": 1, "x": ["hadha", "hadhihi", "dhalika"] }
+   ],
+   "name": { "en": "In your books: a word like شَجَرَةٌ is called muʾannath (feminine), a word like كِتَابٌ mudhakkar (masculine).", "tr": "Kitaplarındaki adları: شَجَرَةٌ gibi kelime müennes (dişil), كِتَابٌ gibi kelime müzekkerdir (eril)." },
+   "end": { "st": "kalila-06-al-batta-wa-al-najm", "ch": 1, "sen": "s4", "from": 2, "to": 3, "ar": "هَذِهِ سَمَكَةٌ!", "en": "This is a fish!", "tr": "Bu bir balık!", "w": [{ "ar": "سَمَكَةٌ", "en": "a fish", "tr": "balık" }], "say": { "en": "The duck says it when she sees a star in the water. Is she right?", "tr": "Ördek suda yıldızı görünce böyle der. Haklı mı?" } }
+  }
+ ]
+}

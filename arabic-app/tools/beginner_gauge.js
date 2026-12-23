@@ -72,9 +72,10 @@ const ltw = s => F(s).replace(/\([^)]*\)/g, " ").split(/[^a-z]+/).filter(x => x.
 const stem = x => x.slice(0, 5), pct = (a, b) => b ? Math.round(1000 * a / b) / 10 : 0;
 function scoreQ(r, met, taught) {
   const q = {}; const shown = new Set((r.glossed || []).map(bare)), right = r.o.find(o => o.ok) || { t: "" }, wrong = r.o.filter(o => !o.ok);
-  const T0 = terms(r.ask + " · " + r.q); r.o.forEach(o => terms(o.t).forEach(k => T0.add(k))); (r.now || []).forEach(k => T0.delete(k)); if (taught) taught.t.forEach(k => T0.delete(k));
+  const known = t => String(t).replace(/[\u0621-\u0652\u0670\u0671]+/g, w => shown.has(bare(w)) || (taught && taught.has(bare(w))) ? " " : w);   // «باب» taught as «a door» is a word, not the grammarians' bab
+  const T0 = terms(known(r.ask + " · " + r.q)); r.o.forEach(o => terms(known(o.t)).forEach(k => T0.add(k))); (r.now || []).forEach(k => T0.delete(k)); if (taught) taught.t.forEach(k => T0.delete(k));
   const isTerm = w => [...terms(w)].length > 0, un = new Set(); arw(r.q + " " + r.o.map(o => o.t).join(" ")).forEach(w => { const b = bare(w); if (shown.has(b) || (taught && taught.has(b)) || knows(w, met) || isTerm(w)) return; un.add(b); });
-  q.words = un.size; q.terms = T0.size; q.fresh = (r.fresh || []).length; q.news = q.words + q.terms + q.fresh;
+  q.words = un.size; q.terms = T0.size; q.fresh = (r.fresh || []).length; q.news = q.words + q.terms + q.fresh + (r.now || []).length;
   const rw = new Set(ltw(right.t).map(stem)), same = wrong.some(o => o.t === right.t || (/[a-z]/i.test(o.t) && !/[\u0621-\u064A]/.test(o.t) && ltw(o.t).some(x => rw.has(stem(x)))));
   const cloze = (r.id === "gCloze" || r.kind === "cloze") && !r.tr0; q.two = same ? "same" : cloze ? "blank" : "";
   const shownTr = r.tr && F(r.q).includes(F(r.tr).slice(0, 25)) ? ltw(r.tr).map(stem) : []; const hit = o => { const x = ltw(o.t).map(stem); return x.length && x.every(y => shownTr.includes(y)); };
