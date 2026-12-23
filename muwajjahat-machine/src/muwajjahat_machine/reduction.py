@@ -58,7 +58,7 @@ class FigureReductionEngine:
     def __init__(self, school: LogicSchool | str = LogicSchool.SHAMSIYYA_GELENBEVI) -> None:
         self.school = LogicSchool(school)
         self.engine = QiyasEngine(school=self.school)
-        self.imm = ImmediateInferenceEngine()
+        self.imm = ImmediateInferenceEngine(school=self.school.value)
         self.lattice = ModalityLattice()
         self.khulf = KhulfProver(school=self.school)
         self.iftirad = IftiradProver(school=self.school)

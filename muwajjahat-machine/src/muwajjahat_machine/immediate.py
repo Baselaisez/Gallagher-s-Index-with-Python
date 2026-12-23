@@ -67,6 +67,18 @@ _TANAQUD_SIMPLE_DUALS: dict[str, str] = {
 # (modality_id, Form) -> (target_Form, target_modality_id) or None if non-convertible (lā tanʿakis)
 _AKS_MUSTAWI_TABLE: dict[tuple[str, Form], tuple[Form, str] | None] = {}
 
+# "By necessity no S is P": does it convert to a necessary or only to a perpetual negative?
+# * Subject taken as actually S: only the perpetual converse follows (independent_check gives
+#   a countermodel to the necessary one). Used for the later school.
+# * Subject taken as possibly S (the reading reported of al-Fārābī): it converts as itself.
+# * "Converts as itself" is also the older doctrine, so the qudamāʾ column keeps it, and the
+#   independent audit reports it as unsound on the actual reading rather than hiding it.
+NECESSARY_E_CONVERSE: dict[str, str] = {
+    "shamsiyya_gelenbevi": "daima_mutlaqa",
+    "qudama": "daruriyya_mutlaqa",
+    "farabi_imkan": "daruriyya_mutlaqa",
+}
+
 def _populate_aks_mustawi() -> None:
     # 1. Affirmative propositions (A and I)
     # Per Shamsiyya / Taḥrīr / Burhān-ı Gelenbevî:
@@ -81,9 +93,11 @@ def _populate_aks_mustawi() -> None:
     #   For Mashruta Khassa / Urfiyya Khassa -> I with hiniyya_la_daima (note: only for A/I? Wait: in Shamsiyya, A/I of Mashruta Khassa & Urfiyya Khassa convert to hiniyya_la_daima!)
     #   For Mumkina Amma & Mumkina Khassa -> Non-convertible (lā tanʿakis)!
     for f in (Form.A, Form.I):
-        for m in ("daruriyya_mutlaqa", "daima_mutlaqa", "mashruta_amma", "urfiyya_amma", "hiniyya_mutlaqa"):
+        # hiniyya_la_daima keeps only its base: "not always" is said of S and does not carry over to P.
+        for m in ("daruriyya_mutlaqa", "daima_mutlaqa", "mashruta_amma", "urfiyya_amma", "hiniyya_mutlaqa",
+                  "hiniyya_la_daima"):
             _AKS_MUSTAWI_TABLE[(m, f)] = (Form.I, "hiniyya_mutlaqa")
-        for m in ("mashruta_khassa", "urfiyya_khassa", "hiniyya_la_daima"):
+        for m in ("mashruta_khassa", "urfiyya_khassa"):
             _AKS_MUSTAWI_TABLE[(m, f)] = (Form.I, "hiniyya_la_daima")
         for m in (
             "mutlaqa_amma",
@@ -99,7 +113,8 @@ def _populate_aks_mustawi() -> None:
             _AKS_MUSTAWI_TABLE[(m, f)] = None
 
     # 2. Universal Negative propositions (E)
-    _AKS_MUSTAWI_TABLE[("daruriyya_mutlaqa", Form.E)] = (Form.E, "daruriyya_mutlaqa")
+    # Disputed: see NECESSARY_E_CONVERSE. The table holds the position of the default school.
+    _AKS_MUSTAWI_TABLE[("daruriyya_mutlaqa", Form.E)] = (Form.E, "daima_mutlaqa")
     _AKS_MUSTAWI_TABLE[("daima_mutlaqa", Form.E)] = (Form.E, "daima_mutlaqa")
     _AKS_MUSTAWI_TABLE[("mashruta_amma", Form.E)] = (Form.E, "urfiyya_amma")
     _AKS_MUSTAWI_TABLE[("urfiyya_amma", Form.E)] = (Form.E, "urfiyya_amma")
@@ -160,7 +175,7 @@ _populate_aks_mustawi()
 # Note: In Shamsiyya / Taḥrīr / Gelenbevî, the ʿAks al-Naqīḍ Mukhālif rules mirror the
 # negation-flipped ʿAks Mustawī rules:
 #   - Universal Affirmative (A) behaves like E under quality-flip:
-#     * D1 -> E(non-P, S) [daruriyya_mutlaqa]
+#     * D1 -> E(non-P, S) [daima_mutlaqa; as-itself in the schools of NECESSARY_E_CONVERSE]
 #     * D2 -> E(non-P, S) [daima_mutlaqa]
 #     * W1, W2 -> E(non-P, S) [urfiyya_amma]
 #     * C1, C2 -> E(non-P, S) [urfiyya_la_daima_fil_bad]
@@ -198,7 +213,21 @@ _populate_aks_naqid()
 
 
 class ImmediateInferenceEngine:
-    """Computes Tanāquḍ, ʿAks Mustawī, and ʿAks al-Naqīḍ across all 15 modalities."""
+    """Computes Tanāquḍ, ʿAks Mustawī, and ʿAks al-Naqīḍ across all 15 modalities.
+
+    `school` settles the one conversion rule the schools dispute (NECESSARY_E_CONVERSE).
+    """
+
+    def __init__(self, school: str = "shamsiyya_gelenbevi") -> None:
+        self.school = getattr(school, "value", school)
+        if self.school not in NECESSARY_E_CONVERSE:
+            raise ValueError(f"Unknown school: {self.school}")
+
+    def _for_school(self, prop: Proposition, res: tuple[Form, str] | None, disputed: Form) -> tuple[Form, str] | None:
+        """Apply the school's own converse of a necessary universal negative (or its A mirror)."""
+        if res is not None and prop.modality.id == "daruriyya_mutlaqa" and prop.form == disputed:
+            return (res[0], NECESSARY_E_CONVERSE[self.school])
+        return res
 
     def contradict_particular_three_part(self, prop: Proposition) -> dict:
         """Gelenbevî p. 434 alternative Tanāquḍ for particular murakkabāt (munfaṣila zāt ajzāʾ thalātha).
@@ -276,7 +305,7 @@ class ImmediateInferenceEngine:
 
     def convert_simple(self, prop: Proposition) -> ConversionResult:
         """Compute ʿAks Mustawī (Simple Conversion: swap Subject and Predicate, keep truth & quality)."""
-        res = _AKS_MUSTAWI_TABLE.get((prop.modality.id, prop.form))
+        res = self._for_school(prop, _AKS_MUSTAWI_TABLE.get((prop.modality.id, prop.form)), Form.E)
         if res is None:
             return ConversionResult(
                 source=prop,
@@ -318,7 +347,7 @@ class ImmediateInferenceEngine:
 
         table = _AKS_NAQID_MUKHALIF_TABLE if school == "mutaakhkhirin" else _AKS_NAQID_MUWAFIQ_TABLE
         op_name = "aks_naqid_mukhalif" if school == "mutaakhkhirin" else "aks_naqid_muwafiq"
-        res = table.get((prop.modality.id, prop.form))
+        res = self._for_school(prop, table.get((prop.modality.id, prop.form)), Form.A)
 
         if res is None:
             return ConversionResult(

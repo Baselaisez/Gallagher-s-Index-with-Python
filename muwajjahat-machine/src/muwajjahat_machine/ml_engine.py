@@ -143,6 +143,43 @@ def compute_modality_embeddings(df: pd.DataFrame) -> dict:
     }
 
 
+def unseen_modality_test(df: pd.DataFrame) -> dict:
+    """Hide one modality completely, train on the other fourteen, then predict its moods.
+
+    A random split leaves near-copies of every test mood in the training set. This asks whether
+    the tree learned a rule it can carry over to a modality it never met.
+    """
+    rows = []
+    for mod in sorted(df["minor_modality"].unique()):
+        hidden = (df["minor_modality"] == mod) | (df["major_modality"] == mod)
+        train, test = df[~hidden], df[hidden]
+        tree = DecisionTreeClassifier(max_depth=12, random_state=42).fit(train[FEATURE_COLS], train["is_productive"])
+        pred = tree.predict(test[FEATURE_COLS])
+        truth = test["is_productive"].to_numpy()
+        found = int(((pred == 1) & (truth == 1)).sum())
+        rows.append({
+            "modality": mod,
+            "accuracy": round(float((pred == truth).mean()), 4),
+            "always_sterile_baseline": round(float((truth == 0).mean()), 4),
+            "productive_found": found,
+            "productive_total": int(truth.sum()),
+        })
+    return {
+        "mean_accuracy": round(float(np.mean([r["accuracy"] for r in rows])), 4),
+        "mean_baseline": round(float(np.mean([r["always_sterile_baseline"] for r in rows])), 4),
+        "worst": min(rows, key=lambda r: r["accuracy"]),
+        "by_modality": rows,
+    }
+
+
+ML_CAVEAT = {
+    "tr": "Bu modeller makinenin kendi hükümleriyle eğitilir. Yüksek isabet, kuralların öğrenildiğini gösterir; "
+          "mantığın doğruluğunu göstermez. Doğruluk için Bağımsız Denetim sekmesine bakınız.",
+    "en": "These models are trained on the machine's own verdicts. High accuracy shows the rules were learned, "
+          "not that the logic is right. For correctness see the Independent Audit tab.",
+}
+
+
 def train_and_analyze(
     dataset_path: Path = DEFAULT_DATASET_PATH,
     report_path: Path = DEFAULT_ML_REPORT_PATH,
@@ -293,6 +330,8 @@ def train_and_analyze(
     }
 
     report = {
+        "caveat": ML_CAVEAT,
+        "unseen_modality_test": unseen_modality_test(df),
         "dataset_rows": int(len(df)),
         "productive_rows": int(len(prod_df)),
         "sterile_rows": int(len(sterile_df)),

@@ -245,7 +245,7 @@ class AvicennianCountermodelArtist:
         res = QiyasEngine(school=sc).evaluate(syl)
         lattice = ModalityLattice()
         checker = SemanticModelChecker()
-        haq_poss = sc != LogicSchool.QUDAMA
+        haq_poss = sc == LogicSchool.FARABI_IMKAN
 
         s_term, p_term = syl.minor_term, syl.major_term
         candidate_targets: list[Proposition] = []

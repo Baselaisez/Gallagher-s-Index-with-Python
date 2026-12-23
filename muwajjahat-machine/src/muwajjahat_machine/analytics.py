@@ -180,7 +180,7 @@ def run_exhaustive_sweep(
         "by_proof_method": dict(proof_counts),
         "by_fallacy_code": dict(fallacy_counts.most_common()),
         "by_conclusion_modality": dict(conc_mod_counts.most_common()),
-        "dataset_path": str(dataset_path),
+        "dataset_path": dataset_path.name,
     }
     summary_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     return summary

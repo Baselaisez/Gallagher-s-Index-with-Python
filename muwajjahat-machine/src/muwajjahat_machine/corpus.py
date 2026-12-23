@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -15,10 +16,36 @@ except ImportError:  # pragma: no cover
 
 from .analytics import DEFAULT_DATA_DIR
 
-DEFAULT_RESOURCES_DIR = Path(r"F:\İlmî\Mantık Makinesi Kaynakları")
+
+
+def _resources_dir() -> Path:
+    """Folder with your own book PDFs: MUWAJJAHAT_SOURCES, else <project>/sources, else the v1.7 folder."""
+    if env := os.environ.get("MUWAJJAHAT_SOURCES"):
+        return Path(env)
+    local = DEFAULT_DATA_DIR.parent / "sources"
+    return local if local.is_dir() else Path(r"F:\İlmî\Mantık Makinesi Kaynakları")
+
+
+DEFAULT_RESOURCES_DIR = _resources_dir()
 DEFAULT_DOWNLOADS_DIR = Path.home() / "Downloads"
 DEFAULT_CITATIONS_PATH = DEFAULT_DATA_DIR / "source_citations.json"
 DEFAULT_JUMAL_TEXT_PATH = DEFAULT_DATA_DIR / "khunaji_jumal.txt"
+
+
+# How close a displayed text stands to its book. Shown next to every citation and claim.
+SOURCE_STATUS: dict[str, dict[str, str]] = {
+    "quoted": {"tr": "Metinden alıntı, sayfası ile", "en": "Quoted from the text, with page", "ar": "نص منقول مع الصفحة"},
+    "catalogue": {"tr": "Fihrist özeti; metinle karşılaştırılmalı", "en": "Catalogue summary; compare with the text", "ar": "تلخيص فهرسي"},
+    "paraphrase": {"tr": "Sayfasız özet; alıntı değildir", "en": "Summary without a page; not a quotation", "ar": "تلخيص بلا صفحة، ليس نصًا"},
+    "derived": {"tr": "Motorun çıkarımı", "en": "Derived by the engine", "ar": "مستنبط"},
+    "modern": {"tr": "Modern yorum", "en": "Modern interpretation", "ar": "تأويل حديث"},
+}
+
+
+def source_status(book_id: str, page: int) -> str:
+    if page == 0:
+        return "paraphrase"
+    return "catalogue" if book_id in {"taftazani_tahdhib", "samarqandi_sahaif"} else "quoted"
 
 
 @dataclass(frozen=True, slots=True)
@@ -31,9 +58,14 @@ class Citation:
     page: int           # 1-indexed PDF page (or canonical section marker 0 if image-only OCR absent)
     matched_term: str
     excerpt: str
+    status: str = ""    # one of SOURCE_STATUS; worked out from the book when left empty
+
+    def __post_init__(self) -> None:
+        if not self.status:
+            object.__setattr__(self, "status", source_status(self.book_id, self.page))
 
     def as_dict(self) -> dict:
-        return asdict(self)
+        return {**asdict(self), "status_label": SOURCE_STATUS[self.status]}
 
 
 # Search patterns across both Latin-script Ottoman Turkish (Tercüme-i Burhân-ı Gelenbevî)
@@ -189,7 +221,8 @@ TOPIC_SEARCH_PATTERNS: dict[str, dict[str, list[str]]] = {
     },
 }
 
-# Canonical references for Tahrir al-Qawa'id al-Mantiqiyya (scanned image-only PDF in Downloads)
+# Section summaries for Tahrir al-Qawa'id al-Mantiqiyya, whose PDF is images only. They were written
+# for this program, carry page 0 and the status "paraphrase", and must not be cited as the book's words.
 _CANONICAL_TAHRIR_REFS: dict[str, tuple[str, str]] = {
     "muwajjahat_overview": (
         "المقالة الثانية / الفصل الثالث: في القضايا الموجهة (١٣ قضية مشهورة)",
@@ -201,7 +234,7 @@ _CANONICAL_TAHRIR_REFS: dict[str, tuple[str, str]] = {
     ),
     "aks_mustawi": (
         "المقالة الثالثة / الفصل الثاني: في العكس المستوي",
-        "السالبة الكلية من الضرورية والدائمة تنعكس كنفسها، ومن العامتين كالعرفية العامة، ومن الخاصتين كالعرفية اللادائمة في البعض؛ والموجبة من الأربع الأول كالحينية المطلقة، ومن الخاصتين كالحينية اللادائمة، والممكنتان لا تنعكسان؛ والسالبة الجزئية لا تنعكس إلا في الخاصتين كالعرفية الخاصة.",
+        "السالبة الكلية الدائمة تنعكس كنفسها، وفي عكس الضرورية خلاف: دائمة أو ضرورية (يراجع المتن)، ومن العامتين كالعرفية العامة، ومن الخاصتين كالعرفية اللادائمة في البعض؛ والموجبة من الأربع الأول كالحينية المطلقة، ومن الخاصتين كالحينية اللادائمة، والممكنتان لا تنعكسان؛ والسالبة الجزئية لا تنعكس إلا في الخاصتين كالعرفية الخاصة.",
     ),
     "aks_naqid": (
         "المقالة الثالثة / الفصل الثالث: في عكس النقيض",
@@ -305,6 +338,7 @@ def discover_source_pdfs(downloads_dir: Path = DEFAULT_DOWNLOADS_DIR) -> dict[st
 
 # Cover-to-cover catalog extracted from متن تهذيب المنطق والكلام.pdf (pp. 4–127)
 # because the 1912 Cairo lithograph scan has no embedded OCR text layer.
+# These are summaries (status "catalogue"), not transcriptions.
 _TAHDHIB_SECTIONS: list[tuple[int, str, str]] = [
     (4, "مقدمة المنطق والدلالة (المطابقة والتضمن والالتزام)", "تصور وتصديق، العلم إن كان إذعاناً للنسبة فتصديق وإلا فتصور؛ دلالة اللفظ مطابقة وتضمن والتزام — dalala mutabaqa tadamun iltizam tasavvur tasdik"),
     (5, "الكليات الخمس والنسب الأربع", "المفهوم إن امتنع فرض صدقه فجزئي وإلا فكلي؛ التباين والتساوي والعموم والخصوص مطلقاً ومن وجه؛ الجنس والنوع والفصل والخاصة والعرض العام — kulliyat khams nisab"),
@@ -458,7 +492,7 @@ class SourceCorpus:
     def get_citations(self, topic: str) -> list[Citation]:
         """Return indexed citations for a given topic key."""
         rows = self._index.get(topic, [])
-        return [Citation(**row) for row in rows]
+        return [Citation(**{k: v for k, v in row.items() if k != "status_label"}) for row in rows]
 
     def _search_khunaji(self, query: str, max_hits: int) -> list[Citation]:
         if not DEFAULT_JUMAL_TEXT_PATH.exists():

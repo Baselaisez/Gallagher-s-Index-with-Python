@@ -443,18 +443,21 @@ def get_modality(modality_id: str) -> Modality:
 # Direct entailment edges (m1 -> m2 means m1 directly implies m2 for same S, P, Form)
 _ENTAILMENT_EDGES: dict[str, tuple[str, ...]] = {
     # Basāʾiṭ hierarchy
-    "daruriyya_mutlaqa": ("daima_mutlaqa", "mashruta_amma", "waqtiyya_mutlaqa"),
-    "daima_mutlaqa": ("urfiyya_amma", "mutlaqa_amma"),
+    "daruriyya_mutlaqa": ("daima_mutlaqa", "mashruta_amma", "waqtiyya_mutlaqa", "daima_mumkina"),
+    "daima_mutlaqa": ("urfiyya_amma", "mutlaqa_amma", "daima_mumkina"),
     "mashruta_amma": ("urfiyya_amma", "hiniyya_mutlaqa"),
     "urfiyya_amma": ("hiniyya_mutlaqa",),
-    "waqtiyya_mutlaqa": ("muntashira_mutlaqa",),
+    "waqtiyya_mutlaqa": ("muntashira_mutlaqa", "waqtiyya_mumkina"),
     "muntashira_mutlaqa": ("mutlaqa_amma",),
-    "hiniyya_mutlaqa": ("mutlaqa_amma",),
+    "hiniyya_mutlaqa": ("mutlaqa_amma", "hiniyya_mumkina"),
     "mutlaqa_amma": ("mumkina_amma",),
-    "mumkina_amma": ("hiniyya_mumkina", "daima_mumkina"),
+    # v1.8: these edges ran backwards in v1.7. Possibility at every time, at the designated
+    # time, or while the description holds each contains bare possibility, not the reverse
+    # (contrapose the dual necessities: daruriyya -> waqtiyya mutlaqa -> muntashira mutlaqa).
     "daima_mumkina": ("waqtiyya_mumkina",),
-    "waqtiyya_mumkina": ("hiniyya_mumkina",),
-    "hiniyya_mumkina": (),
+    "waqtiyya_mumkina": ("mumkina_amma",),
+    "hiniyya_mumkina": ("mumkina_amma",),
+    "mumkina_amma": (),
     # Murakkabāt -> their respective Basāʾiṭ + existential links
     "mashruta_khassa": ("mashruta_amma", "urfiyya_khassa", "hiniyya_la_daima"),
     "urfiyya_khassa": ("urfiyya_amma", "hiniyya_la_daima"),

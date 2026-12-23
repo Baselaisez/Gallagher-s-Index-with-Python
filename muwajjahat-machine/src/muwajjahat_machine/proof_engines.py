@@ -15,7 +15,7 @@ class KhulfProver:
 
     def __init__(self, school: LogicSchool | str = LogicSchool.SHAMSIYYA_GELENBEVI) -> None:
         self.engine = QiyasEngine(school=school)
-        self.imm = ImmediateInferenceEngine()
+        self.imm = ImmediateInferenceEngine(school=self.engine.school.value)
 
     def prove_by_khulf(self, syl: Syllogism) -> dict:
         res = self.engine.evaluate(syl)

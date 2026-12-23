@@ -117,7 +117,7 @@ class QiyasMurakkabProver:
 
     def __init__(self, engine: QiyasEngine | None = None) -> None:
         self.engine = engine or QiyasEngine()
-        self.imm = ImmediateInferenceEngine()
+        self.imm = ImmediateInferenceEngine(school=self.engine.school.value)
         self.lattice = ModalityLattice()
 
     def prove(

@@ -499,9 +499,11 @@ class VectorizedSemanticAuditor:
                                 continue
                             checked += 1
                             conc = res.conclusion
-                            # Use haqiqiyya E(daruriyya) subject reading iff E(daruriyya_mutlaqa) conversion is used (Fig 2/4)
+                            # Only the Fārābī column takes the subject as possible. v1.7 switched to that
+                            # reading for every school here, which hid four unsound necessary conclusions.
                             haq = (
-                                fig in (Figure.SECOND, Figure.FOURTH)
+                                engine.school.value == "farabi_imkan"
+                                and fig in (Figure.SECOND, Figure.FOURTH)
                                 and (
                                     (mf == Form.E and mm == "daruriyya_mutlaqa")
                                     or (mjf == Form.E and mjm == "daruriyya_mutlaqa")

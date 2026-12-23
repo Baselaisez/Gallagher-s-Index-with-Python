@@ -1,4 +1,126 @@
 {
+  "caveat": {
+    "tr": "Bu modeller makinenin kendi hükümleriyle eğitilir. Yüksek isabet, kuralların öğrenildiğini gösterir; mantığın doğruluğunu göstermez. Doğruluk için Bağımsız Denetim sekmesine bakınız.",
+    "en": "These models are trained on the machine's own verdicts. High accuracy shows the rules were learned, not that the logic is right. For correctness see the Independent Audit tab."
+  },
+  "unseen_modality_test": {
+    "mean_accuracy": 0.9981,
+    "mean_baseline": 0.7958,
+    "worst": {
+      "modality": "urfiyya_amma",
+      "accuracy": 0.9849,
+      "always_sterile_baseline": 0.7602,
+      "productive_found": 417,
+      "productive_total": 445
+    },
+    "by_modality": [
+      {
+        "modality": "daima_mutlaqa",
+        "accuracy": 0.9903,
+        "always_sterile_baseline": 0.7414,
+        "productive_found": 466,
+        "productive_total": 480
+      },
+      {
+        "modality": "daruriyya_mutlaqa",
+        "accuracy": 0.9957,
+        "always_sterile_baseline": 0.7328,
+        "productive_found": 488,
+        "productive_total": 496
+      },
+      {
+        "modality": "mashruta_amma",
+        "accuracy": 1.0,
+        "always_sterile_baseline": 0.7559,
+        "productive_found": 453,
+        "productive_total": 453
+      },
+      {
+        "modality": "mashruta_khassa",
+        "accuracy": 1.0,
+        "always_sterile_baseline": 0.7441,
+        "productive_found": 475,
+        "productive_total": 475
+      },
+      {
+        "modality": "mumkina_amma",
+        "accuracy": 1.0,
+        "always_sterile_baseline": 0.9213,
+        "productive_found": 146,
+        "productive_total": 146
+      },
+      {
+        "modality": "mumkina_khassa",
+        "accuracy": 1.0,
+        "always_sterile_baseline": 0.9213,
+        "productive_found": 146,
+        "productive_total": 146
+      },
+      {
+        "modality": "muntashira",
+        "accuracy": 1.0,
+        "always_sterile_baseline": 0.8017,
+        "productive_found": 368,
+        "productive_total": 368
+      },
+      {
+        "modality": "muntashira_mutlaqa",
+        "accuracy": 1.0,
+        "always_sterile_baseline": 0.8017,
+        "productive_found": 368,
+        "productive_total": 368
+      },
+      {
+        "modality": "mutlaqa_amma",
+        "accuracy": 1.0,
+        "always_sterile_baseline": 0.8017,
+        "productive_found": 368,
+        "productive_total": 368
+      },
+      {
+        "modality": "urfiyya_amma",
+        "accuracy": 0.9849,
+        "always_sterile_baseline": 0.7602,
+        "productive_found": 417,
+        "productive_total": 445
+      },
+      {
+        "modality": "urfiyya_khassa",
+        "accuracy": 1.0,
+        "always_sterile_baseline": 0.7484,
+        "productive_found": 467,
+        "productive_total": 467
+      },
+      {
+        "modality": "waqtiyya",
+        "accuracy": 1.0,
+        "always_sterile_baseline": 0.8017,
+        "productive_found": 368,
+        "productive_total": 368
+      },
+      {
+        "modality": "waqtiyya_mutlaqa",
+        "accuracy": 1.0,
+        "always_sterile_baseline": 0.8017,
+        "productive_found": 368,
+        "productive_total": 368
+      },
+      {
+        "modality": "wujudiyya_la_daima",
+        "accuracy": 1.0,
+        "always_sterile_baseline": 0.8017,
+        "productive_found": 368,
+        "productive_total": 368
+      },
+      {
+        "modality": "wujudiyya_la_daruriyya",
+        "accuracy": 1.0,
+        "always_sterile_baseline": 0.8017,
+        "productive_found": 368,
+        "productive_total": 368
+      }
+    ]
+  },
   "dataset_rows": 14400,
   "productive_rows": 2944,
   "sterile_rows": 11456,
@@ -52,41 +174,41 @@
     "decision_tree_rules_preview": "|--- minor_affirmative <= 0.50\n|   |--- fig_2 <= 0.50\n|   |   |--- minor_e_converts <= 0.50\n|   |   |   |--- minor_o_converts <= 0.50\n|   |   |   |   |--- class: 0\n|   |   |   |--- minor_o_converts >  0.50\n|   |   |   |   |--- fig_4 <= 0.50\n|   |   |   |   |   |--- class: 0\n|   |   |   |   |--- fig_4 >  0.50\n|   |   |   |   |   |--- truncated branch of depth 4\n|   |   |--- minor_e_converts >  0.50\n|   |   |   |--- fig_4 <= 0.50\n|   |   |   |   |--- class: 0\n|   |   |   |--- fig_4 >  0.50\n|   |   |   |   |--- major_affirmative <= 0.50\n|   |   |   |   |   |--- class: 0\n|   |   |   |   |--- major_affirmative >  0.50\n|   |   |   |   |   |--- truncated branch of depth 5\n|   |--- fig_2 >  0.50\n|   |   |--- opposite_quality <= 0.50\n|   |   |   |--- class: 0\n|   |   |--- opposite_quality >  0.50\n|   |   |   |--- major_universal <= 0.50\n|   |   |   |   |--- class: 0\n|   |   |   |--- major_universal >  0.50\n|   |   |   |   |--- major_strength <= 62.50\n|   |   |   |   |   |--- truncated branch of depth 4\n|   |   |   |   |--- major_strength >  62.50\n|   |   |   |   |   |--- truncated branch of depth 3\n|--- minor_affirmative >  0.50\n|   |--- at_least_one_universal <= 0.50\n|   |   |--- class: 0\n|   |--- at_least_one_universal >  0.50\n|   |   |--- fig_3 <= 0.50\n|   |   |   |--- major_e_converts <= 0.50\n|   |   |   |   |--- fig_2 <= 0.50\n|   |   |   |   |   |--- truncated branch of depth 7\n|   |   |   |   |--- fig_2 >  0.50\n|   |   |   |   |   |--- truncated branch of depth 6\n|   |   |   |--- major_e_converts >  0.50\n|   |   |   |   |--- minor_fiiliyya <= 0.50\n|   |   |   |   |   |--- truncated branch of depth 3\n|   |   |   |   |--- minor_fiiliyya >  0.50\n|   |   |   |   |   |--- class: 1\n|   |   |--- fig_3 >  0.50\n|   |   |   |--- minor_fiiliyya <= 0.50\n|   |   |   |   |--- class: 0\n|   |   |   |--- minor_fiiliyya >  0.50\n|   |   |   |   |--- class: 1\n"
   },
   "conclusion_modality_prediction": {
-    "test_accuracy": 1.0,
-    "neural_mlp_test_accuracy": 0.9898,
+    "test_accuracy": 0.9983,
+    "neural_mlp_test_accuracy": 0.9881,
     "num_classes": 18,
     "top_features": [
       {
         "feature": "major_strength",
-        "importance": 0.227
+        "importance": 0.2272
       },
       {
         "feature": "major_la_dawam",
-        "importance": 0.076
+        "importance": 0.0754
       },
       {
         "feature": "fig_4",
-        "importance": 0.0637
+        "importance": 0.0647
       },
       {
         "feature": "major_daruri",
-        "importance": 0.0637
+        "importance": 0.0631
       },
       {
         "feature": "minor_strength",
-        "importance": 0.0609
+        "importance": 0.0608
       },
       {
         "feature": "major_la_darura",
-        "importance": 0.0541
+        "importance": 0.0543
       },
       {
         "feature": "either_dhati_daimi",
-        "importance": 0.0497
+        "importance": 0.0478
       },
       {
         "feature": "fig_2",
-        "importance": 0.0414
+        "importance": 0.0421
       }
     ]
   },
@@ -152,9 +274,9 @@
       "neural_mlp": 0.9997
     },
     "conclusion_modality": {
-      "decision_tree": 0.9949,
-      "random_forest": 1.0,
-      "neural_mlp": 0.9898
+      "decision_tree": 0.9966,
+      "random_forest": 0.9983,
+      "neural_mlp": 0.9881
     },
     "fallacy_classification": {
       "decision_tree": 1.0,
@@ -166,8 +288,8 @@
     "n_modalities": 15,
     "behavior_dim": 3840,
     "pca_explained_variance_ratio": [
-      0.6035,
-      0.2308
+      0.6066,
+      0.23
     ],
     "n_clusters": 5,
     "points": [
@@ -178,8 +300,8 @@
         "tr": "Zarûriyye-i Mutlaka",
         "en": "Absolute Necessary",
         "kind": "basita",
-        "x": 30.4922,
-        "y": 32.6275,
+        "x": 30.0879,
+        "y": 31.946,
         "cluster": 0,
         "minor_prod_rate": 0.274,
         "major_prod_rate": 0.2625
@@ -191,8 +313,8 @@
         "tr": "Dâime-i Mutlaka",
         "en": "Absolute Perpetual",
         "kind": "basita",
-        "x": 26.5058,
-        "y": 25.5258,
+        "x": 26.49,
+        "y": 25.8533,
         "cluster": 0,
         "minor_prod_rate": 0.2656,
         "major_prod_rate": 0.2542
@@ -204,8 +326,8 @@
         "tr": "Meşrûta-i Âmme",
         "en": "General Conditional",
         "kind": "basita",
-        "x": 10.2041,
-        "y": 0.0452,
+        "x": 10.2415,
+        "y": 0.2397,
         "cluster": 2,
         "minor_prod_rate": 0.2292,
         "major_prod_rate": 0.2625
@@ -217,8 +339,8 @@
         "tr": "Örfiyye-i Âmme",
         "en": "General Conventional",
         "kind": "basita",
-        "x": 9.0996,
-        "y": -1.2276,
+        "x": 9.1402,
+        "y": -1.039,
         "cluster": 2,
         "minor_prod_rate": 0.2292,
         "major_prod_rate": 0.2542
@@ -230,8 +352,8 @@
         "tr": "Vaktiyye-i Mutlaka",
         "en": "Absolute Temporal (Specific Time)",
         "kind": "basita",
-        "x": 3.2827,
-        "y": -10.7483,
+        "x": 3.3282,
+        "y": -10.7708,
         "cluster": 1,
         "minor_prod_rate": 0.2229,
         "major_prod_rate": 0.1729
@@ -243,8 +365,8 @@
         "tr": "Münteşire-i Mutlaka",
         "en": "Absolute Spread-Time",
         "kind": "basita",
-        "x": 1.422,
-        "y": -12.4258,
+        "x": 1.4711,
+        "y": -12.4563,
         "cluster": 1,
         "minor_prod_rate": 0.2229,
         "major_prod_rate": 0.1729
@@ -256,8 +378,8 @@
         "tr": "Mutlaka-i Âmme",
         "en": "General Absolute (Actual)",
         "kind": "basita",
-        "x": -1.3407,
-        "y": -14.9305,
+        "x": -1.2863,
+        "y": -14.9724,
         "cluster": 1,
         "minor_prod_rate": 0.2229,
         "major_prod_rate": 0.1729
@@ -269,8 +391,8 @@
         "tr": "Mümkin-i Âmme",
         "en": "General Possible",
         "kind": "basita",
-        "x": -56.7643,
-        "y": 13.3727,
+        "x": -56.8058,
+        "y": 13.1876,
         "cluster": 3,
         "minor_prod_rate": 0.0125,
         "major_prod_rate": 0.1396
@@ -282,8 +404,8 @@
         "tr": "Meşrûta-i Hâssa",
         "en": "Special Conditional",
         "kind": "murakkaba",
-        "x": 13.3521,
-        "y": 1.4575,
+        "x": 13.3933,
+        "y": 1.7351,
         "cluster": 4,
         "minor_prod_rate": 0.2417,
         "major_prod_rate": 0.276
@@ -295,8 +417,8 @@
         "tr": "Örfiyye-i Hâssa",
         "en": "Special Conventional",
         "kind": "murakkaba",
-        "x": 12.3614,
-        "y": 0.2901,
+        "x": 12.4054,
+        "y": 0.5622,
         "cluster": 4,
         "minor_prod_rate": 0.2417,
         "major_prod_rate": 0.2677
@@ -308,8 +430,8 @@
         "tr": "Vücûdiyye-i Lâ-Zarûriyye",
         "en": "Non-Necessary Existential",
         "kind": "murakkaba",
-        "x": -0.4656,
-        "y": -14.1197,
+        "x": -0.4129,
+        "y": -14.1583,
         "cluster": 1,
         "minor_prod_rate": 0.2229,
         "major_prod_rate": 0.1729
@@ -321,8 +443,8 @@
         "tr": "Vücûdiyye-i Lâ-Dâime",
         "en": "Non-Perpetual Existential",
         "kind": "murakkaba",
-        "x": 0.4096,
-        "y": -13.3089,
+        "x": 0.4604,
+        "y": -13.3441,
         "cluster": 1,
         "minor_prod_rate": 0.2229,
         "major_prod_rate": 0.1729
@@ -334,8 +456,8 @@
         "tr": "Vaktiyye (Mukayyede)",
         "en": "Temporal (with non-perpetuity)",
         "kind": "murakkaba",
-        "x": 4.1579,
-        "y": -9.9375,
+        "x": 4.2016,
+        "y": -9.9567,
         "cluster": 1,
         "minor_prod_rate": 0.2229,
         "major_prod_rate": 0.1729
@@ -347,8 +469,8 @@
         "tr": "Münteşire (Mukayyede)",
         "en": "Spread-Time (with non-perpetuity)",
         "kind": "murakkaba",
-        "x": 2.2971,
-        "y": -11.615,
+        "x": 2.3444,
+        "y": -11.6421,
         "cluster": 1,
         "minor_prod_rate": 0.2229,
         "major_prod_rate": 0.1729
@@ -360,8 +482,8 @@
         "tr": "Mümkin-i Hâssa",
         "en": "Special Possible (Two-Sided)",
         "kind": "murakkaba",
-        "x": -55.0141,
-        "y": 14.9943,
+        "x": -55.059,
+        "y": 14.8158,
         "cluster": 3,
         "minor_prod_rate": 0.0125,
         "major_prod_rate": 0.1396

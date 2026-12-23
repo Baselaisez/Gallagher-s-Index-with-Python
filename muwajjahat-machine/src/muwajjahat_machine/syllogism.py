@@ -13,7 +13,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from enum import Enum, IntEnum
 
-from .immediate import ImmediateInferenceEngine
+from .immediate import NECESSARY_E_CONVERSE, ImmediateInferenceEngine
 from .modalities import ALL_CORE_MODALITY_IDS, Modality, ModalityLattice, get_modality
 from .propositions import Form, Proposition
 from .terminology import CLASSICAL_MOOD_NAMES, FIGURES
@@ -193,7 +193,7 @@ class QiyasEngine:
             self.include_mutaakhkhirin_f4 = self.school != LogicSchool.QUDAMA
         else:
             self.include_mutaakhkhirin_f4 = include_mutaakhkhirin_f4
-        self.imm = ImmediateInferenceEngine()
+        self.imm = ImmediateInferenceEngine(school=self.school.value)
         self.lattice = ModalityLattice()
 
     def evaluate(self, syl: Syllogism) -> SyllogismResult:
@@ -457,7 +457,8 @@ class QiyasEngine:
         has_dhati_dawam = (mm.id in _DHATI_DAWAM) or (mjm.id in _DHATI_DAWAM)
 
         if mm.id == "daruriyya_mutlaqa" and mjm.id == "daruriyya_mutlaqa" and mf != Form.O:
-            conc_mod = get_modality("daruriyya_mutlaqa")
+            # Same dispute as the converse of a necessary E: perpetual or necessary (see immediate.py).
+            conc_mod = get_modality(NECESSARY_E_CONVERSE[self.school.value])
         elif has_dhati_dawam:
             conc_mod = get_modality("daima_mutlaqa")
         elif mm.id in _MUMKINA_IDS:
@@ -744,7 +745,7 @@ class QiyasEngine:
                 )
             conc_form = Form.E
             if mm.id == "daruriyya_mutlaqa" and mjm.id == "daruriyya_mutlaqa":
-                conc_mod = get_modality("daruriyya_mutlaqa")
+                conc_mod = get_modality(NECESSARY_E_CONVERSE[self.school.value])
             elif mm.id in _DHATI_DAWAM or mjm.id in _DHATI_DAWAM:
                 conc_mod = get_modality("daima_mutlaqa")
             else:
