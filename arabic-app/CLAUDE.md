@@ -23624,3 +23624,4 @@ Batch 1, eight packages, 1,021 tokens, 50 new glossary keys, all `pending-schola
 - **Audit of stage three.** 17 records (13 E, 4 C), 31 in all: «أَمَسُّ» read as «أَمْسِ» and «مِتُّ» as a noun (the shadda again), «تَعَالَى» taken for the first word of what is said, the answer of a condition taken for a khabar or a ḥāl.
   The order pin 3192/1158/1 → 3218/1176/1, measured with and without on this branch (3134/1147/1 → 3160/1165/1).
 - `kitab-al-buyu` and `kitab-al-kaffarat` beside the books, line by line: section E of the survey.
+- **The hoca's sheet** for all 22 packages: `research/fiqh-hoca-v376.md` (Turkish, 47 numbered rows, three printed pages: substance first, then the two composed texts, then vowels).
