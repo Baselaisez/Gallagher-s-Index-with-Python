@@ -1313,3 +1313,11 @@ its size and gets v320's invisible 44 px hit area, a control in a sheet grows; r
 - **A reward waits for the round's end** and is one plain line (`.e-task378`); it never lies over an answer or a button.
 - **Nothing runs under the close button**: at rest the sheet's head shares its row, scrolled there is a band. **A due card comes before every number.**
 - Progress in a round and in a story is drawn as plain segments (`.seg376`). Beads were tried and dropped: too near to an object of worship.
+
+## v379 — the first steps (`.il379`)
+
+- **One task a screen**: a short question, one picture or one large Arabic line (3 rem), two to four choices, one button at the thumb. At 390×844 nothing but the closing screen scrolls.
+- **The new part of a worked line carries the accent colour**, once; in a question nothing is coloured before the answer.
+- **Near and far are one scene**: the same speaker on the same road, the thing beside him or small at the road's end (`.il-sc.near`, `.il-sc.far`). The thing keeps its cover picture, so a word looks the same in every step and on the shelf.
+- A right choice has a solid edge and a label, a wrong one a dashed edge and a label: never colour alone. The dock (`.dock376`) says the line and its meaning after a right answer, and one reason after a wrong one.
+- The bar only fills: a mistake leaves no mark on it. No score, clock, chain or prize; «Enough for today» stands beside the next step.

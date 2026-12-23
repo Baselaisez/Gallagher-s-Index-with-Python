@@ -27818,6 +27818,38 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (r.bad.length || !['three', 'kept', 'end', 'own', 'down', 'over', 'one', 'zero', 'none', 'five'].every(k => r[k])) throw new Error(JSON.stringify(r));
   });
   // <<< v376-GAM
+  // >>> v379-BEG (the first steps: from the first word to the first case ending)
+  const B379 = async (fn, arg) => { const was = page.viewportSize(); await page.setViewportSize({ width: 390, height: 844 });
+    const keep = await page.evaluate(() => { const r = localStorage.getItem('qissa-ilk379'); localStorage.removeItem('qissa-ilk379'); window.__k379 = { lang: state.uiLang, lv: state.myLevel };
+      window.__il379 = { ok: () => Ilk379.G.o.findIndex(x => x.ok), tap: i => document.querySelector(`.sheet.show [data-o="${i}"]`).click(), next: () => document.getElementById('il379Next').click(), it: () => Ilk379.G.q[Ilk379.G.i], over: () => !!document.getElementById('il379Go') }; return r; });
+    try { return await page.evaluate(fn, arg); } finally { await page.evaluate(r => { if (r === null) localStorage.removeItem('qissa-ilk379'); else localStorage.setItem('qissa-ilk379', r); state.uiLang = window.__k379.lang; state.myLevel = window.__k379.lv; Ilk379.G = null; closeSheet(); }, keep); await page.setViewportSize(was); } };
+  await check('v379-BEG — the first steps, walked at 390×844 in both languages: every question has one right option, two to four in all, and fits above the thumb bar with its options in sight; «Continue» is in reach; nothing is scored; each step ends with what was read and a story\'s own words', async () => {
+    const r = await B379(async () => { const bad = [], X = window.__il379, w = ms => new Promise(r => setTimeout(r, ms)), key = () => ['qissa-elo', 'qissa-xp', 'qissa-deck', 'qissa-today'].map(k => localStorage.getItem(k)).join('|'), k0 = key(); let n = 0;
+      for (const l of ['tr', 'en']) { state.uiLang = l; for (const st of Ilk379.data().steps) { Ilk379.open(); Ilk379.play(st.id); let g = 0; while (!X.over() && g++ < 40) { const it = X.it(), at = `${l} ${st.id} ${Ilk379.G.i} ${it.k}`; document.getAnimations().forEach(a => { try { a.finish(); } catch (e) {} });
+        const bar = document.getElementById('tabbar').getBoundingClientRect().top || 844, R = e => e.getBoundingClientRect(), ask = it.k !== 'see' && it.k !== 'say';
+        if (ask) { n++; const os = [...document.querySelectorAll('.sheet.show [data-o]')], o = Ilk379.G.o; if (o.filter(x => x.ok).length !== 1 || os.length < 2 || os.length > 4 || new Set(os.map((b, i) => JSON.stringify([o[i].w, o[i].far, o[i].dem]))).size !== os.length) bad.push(at + ': options'); if (os.some(b => R(b).height < 44 || R(b).bottom > bar + 1)) bad.push(at + ': an option is out of sight'); X.tap(X.ok()); await w(5); document.getAnimations().forEach(a => { try { a.finish(); } catch (e) {} }); if (!document.querySelector('.dock376.ok')) bad.push(at + ': the right one was refused'); }
+        const nx = document.getElementById('il379Next'), q = R(nx); if (q.height < 44 || q.bottom > bar + 1) bad.push(at + ': continue ' + Math.round(q.bottom)); if (/undefined|\{\w\}/.test(sheetInner.textContent)) bad.push(at + ': text'); if (sheetInner.scrollWidth > sheetInner.clientWidth + 1) bad.push(at + ': wide'); X.next(); await w(5); }
+        if (!X.over() || !document.querySelector('.il-end li') || !document.querySelector('.il-st [lang="ar"]') || !Ilk379.load()[st.id] || /undefined|\{\w\}/.test(sheetInner.textContent)) bad.push(l + ' ' + st.id + ': the end'); } localStorage.removeItem('qissa-ilk379'); }
+      return { n, bad, same: key() === k0 }; });
+    if (r.n < 50 || r.bad.length || !r.same) throw new Error(JSON.stringify(r));
+  });
+  await check('v379-BEG — a wrong answer teaches: one short line about the very option chosen, then an easier question of the same kind with two choices, then the first question again; whoever misses everything still reaches the end', async () => {
+    const r = await B379(async () => { const o = { bad: [] }, X = window.__il379; state.uiLang = 'tr'; let miss = 0, longest = 0;
+      for (const st of Ilk379.data().steps) { Ilk379.play(st.id); let g = 0; while (!X.over() && g++ < 80) { const it = X.it(); if (it.k !== 'see' && it.k !== 'say') { const ok = X.ok(), i = ok === 0 ? 1 : 0, picked = Ilk379.G.o[i], first = !it.easy && !it.again; X.tap(i); miss++;
+          const t = document.querySelector('.dock376.no .d-t span'), W = Ilk379.data().words, M = Ilk379.data().dem; if (!t || t.textContent.length < 6 || t.textContent.length > 70) o.bad.push(st.id + ' ' + it.k + ': the line «' + (t && t.textContent) + '»');
+          if (t && !(it.k === 'dem' ? t.textContent.includes(M[Ilk379.demOf(W[it.w].g, it.far)].ar) : t.textContent.includes(W[picked.w].ar) || (picked.w === it.w && /Yakında|Uzakta/.test(t.textContent)))) o.bad.push(st.id + ' ' + it.k + ': not about the choice');
+          if (first) { const e = Ilk379.G.q[Ilk379.G.i + 1]; if (!e || !e.easy || e.k !== it.k || e.x.length !== 1) o.bad.push(st.id + ' ' + it.k + ': no easier one'); if (!Ilk379.G.q.slice(Ilk379.G.i + 2, Ilk379.G.i + 6).some(x => x.again && x.k === it.k && x.w === it.w)) o.bad.push(st.id + ' ' + it.k + ': does not come back'); } } X.next(); }
+        longest = Math.max(longest, g); if (!X.over()) o.bad.push(st.id + ': never ends'); }
+      o.miss = miss; o.longest = longest; return o; });
+    if (r.bad.length || r.miss < 60 || r.longest > 45) throw new Error(JSON.stringify(r));
+  });
+  await check('v379-BEG — the way in and the way on: the practice page opens the steps for a learner of level 1 or 2 only, above everything else; the closing words open the story at their sentence', async () => {
+    const r = await B379(async () => { const o = {}, w = ms => new Promise(r => setTimeout(r, ms)); state.uiLang = 'tr'; for (const l of [1, 2, 4]) { state.myLevel = l; openGames(); const b = document.getElementById('il379Hub'); o['l' + l] = !!b && b.getBoundingClientRect().height >= 44 && !!(b.compareDocumentPosition(document.getElementById('hubReco')) & 4); }
+      state.myLevel = 1; openGames(); document.getElementById('il379Hub').click(); o.path = document.querySelectorAll('.il-path [data-il]').length; document.getElementById('il379Go').click(); const X = window.__il379; o.first = Ilk379.G.st.id; let g = 0; while (!X.over() && g++ < 40) { if (document.querySelector('.sheet.show [data-o]')) X.tap(X.ok()); X.next(); }
+      const e = Ilk379.data().steps[0].end; document.getElementById('il379Story').click(); await w(600); o.story = CUR && CUR.id === e.st && !document.querySelector('.sheet.show'); const s = SENTENCE_FLAT.find(x => x.sen.id === e.sen && x.ch.n === e.ch); o.words = s && s.sen.tokens.slice(e.from, e.to + 1).map(t => t.s.full).join(' ') === e.ar; return o; });
+    if (!r.l1 || !r.l2 || r.l4 || r.path !== 3 || r.first !== 'kelime' || !r.story || !r.words) throw new Error(JSON.stringify(r));
+  });
+  // <<< v379-BEG
   // >>> v378-FIX (v376-RUL's two engine faults from the fiqh texts)
   await check('v378-FIX — «سَارَّ» is not «سَارَ»: the shadda on the last letter stays in LazimEngine\'s key, so a verb with an object does not lend its row to one without; «سِرْتُ وَالنِّيلَ» keeps its mafʿūl maʿah, the praise verbs جَلَّ and عَزَّ are still passed over, and a lemma typed bare reads both rows; the older key (`keep378 = false`) mixes them', async () => {
     const r = await page.evaluate(() => { const E = LazimEngine, line = () => { const R = SentenceAnalyzer.analyze('سِرْتُ وَالنِّيلَ.'); return String((Murib.line(R, 1) || {}).ar || ''); };

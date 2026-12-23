@@ -3808,6 +3808,38 @@ mark.ghost-slot { color: inherit; } .btn.saved { color: var(--accent-ink); }   /
 @keyframes tick376 { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
 @keyframes seg376 { from { transform: scaleX(.2); } }
 /* ==== v376-GAM END ==== */
+/* ==== v379-BEG BEGIN · the first steps: one task a screen, a large Arabic word, a picture (CLAUDE.md «v379-BEG»; DESIGN.md «The first steps»). Tokens only; the dock, the segments and the foot are v376-GAM's. */
+.sheet-inner:has(> .il379) { display: flex; flex-direction: column; box-sizing: border-box; padding-bottom: var(--s4); } .sheet-inner > .il379:first-child { max-width: none; }
+@media (max-width: 860px) { .sheet-inner:has(> .il379) { min-height: calc(min(88dvh, 100dvh - var(--s7) - env(safe-area-inset-top, 0px)) - var(--s5)); padding-bottom: calc(var(--bar376) + var(--s2)); } }
+.il379 { display: flex; flex-direction: column; flex: 1; font-family: var(--ui-font); }
+.il-top { display: flex; align-items: center; gap: var(--s2); min-height: var(--tap); margin-top: calc(-1 * var(--s3)); padding-inline-end: 52px; font-size: var(--t-sm); color: var(--ink-soft); }
+.il-top .btn { flex: none; min-width: var(--tap); min-height: var(--tap); padding: 0; display: grid; place-items: center; border-color: transparent; background: none; box-shadow: none; } .il-top .btn svg { width: 20px; height: 20px; transform: scaleX(-1); }
+.il379 .seg376 { display: flex; gap: 3px; height: 8px; margin: var(--s2) 0 var(--s4); }
+.il379 h3 { margin: 0 0 var(--s4); font: 600 var(--t-lg)/1.35 var(--ui-font); } .il379 h3:focus { outline: none; } .il379 h3 small { display: block; margin-top: var(--s1); font: 500 var(--t-sm)/1.45 var(--ui-font); color: var(--ink-soft); }
+.il379 [lang="ar"] { font-family: var(--ar-font); } .il379 :is(p, small, h3, span) > [lang="ar"] { font-size: 1.3em; line-height: 1.5; font-weight: 400; color: var(--ink); }
+.il-pic { display: block; width: 100%; aspect-ratio: 1; border-radius: var(--r-md); background-size: cover; background-position: center; background-color: var(--sf2); position: relative; overflow: hidden; }
+.il-one { width: min(52vw, 204px); margin: 0 auto; }
+.il-w { margin: var(--s2) 0 0; text-align: center; font: 400 3rem/1.6 var(--ar-font); color: var(--ink); } .il-w .il-new { color: color-mix(in srgb, var(--accent) 85%, var(--ink)); } .il-w .il-gap { display: inline-block; min-width: 2.2em; border-bottom: 3px dashed var(--ink-soft); height: 1.1em; vertical-align: baseline; }
+.il-g { margin: 0; text-align: center; font-size: var(--t-lg); line-height: 1.5; color: var(--ink-soft); } .il-v { display: grid; place-items: center; min-height: var(--tap); }
+.il-n { margin: var(--s4) 0 0; padding: var(--s3) var(--s4); border-radius: var(--r-md); background: var(--accent-soft); font-size: var(--t-md); line-height: 1.55; color: var(--ink); }
+/* near and far: the same speaker on the same road; the thing stands beside him, or small at the road's end */
+.il-sc { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: var(--r-md); overflow: hidden; background: linear-gradient(var(--sf2) 0 36%, color-mix(in srgb, var(--gold) 20%, var(--panel)) 36%); }
+.il-sc::before { content: ""; position: absolute; inset: 36% 0 0; background: color-mix(in srgb, var(--gold) 38%, var(--panel)); clip-path: polygon(61% 0, 65% 0, 60% 100%, 12% 100%); }
+.il-sc .il-pic { position: absolute; border-radius: var(--r-sm); box-shadow: 0 0 0 2px var(--panel); } .il-sc.near .il-pic { width: 54%; right: 6%; bottom: 7%; } .il-sc.far .il-pic { width: 25%; left: 51%; top: 5%; }
+.il-sc > svg { position: absolute; left: 12%; bottom: 0; width: 21%; height: 58%; color: var(--ink-soft); } .il-sc.solo { max-width: 240px; margin: 0 auto; }
+.il-pics { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); } .il-pics button { position: relative; padding: var(--s1); border: 2px solid var(--line); border-radius: calc(var(--r-md) + var(--s1)); background: var(--panel); cursor: pointer; } .il-pics button:disabled { cursor: default; }
+.il-pics.row { grid-template-columns: repeat(3, 1fr); gap: var(--s2); } .il-pics.three button:last-child { grid-column: 1 / -1; width: calc(50% - var(--s3) / 2); margin: 0 auto; }
+.il-pics button.right { border-color: var(--ok); box-shadow: 0 0 0 2px var(--ok); } .il-pics button.wrongpick { border: 2px dashed var(--danger); } .il-pics button.dim379 { opacity: .55; }
+.il-pics button[data-mark]::after { content: attr(data-mark); position: absolute; top: -11px; inset-inline-end: var(--s3); padding: 0 var(--s2); border-radius: var(--r-full); background: var(--ok); color: var(--panel); font: 600 var(--t-xs)/1.6 var(--ui-font); } .il-pics button.wrongpick[data-mark]::after { background: var(--danger); }
+.il379 .opts { margin-top: var(--s4); } .il379 .opts.il-ws { display: grid; gap: var(--s3); } .il379 .opts.il-ws button { min-height: 60px; padding-block: 0; font: 400 1.9rem/1.6 var(--ar-font); text-align: center; } .il379 .opts.il-two { grid-template-columns: 1fr 1fr; } .il379 .opts.il-three { grid-template-columns: repeat(3, 1fr); } .il379 .opts.il-three button { padding-inline: var(--s1); }
+.il379 .dock376 { align-items: center; } .il379 .dock376 .d-t { cursor: default; } .il379 .dock376 .d-t > span { white-space: normal; overflow: visible; line-height: 1.5; } .il379 .dock376 .btn { flex: none; min-width: 104px; min-height: 48px; }
+.il379 .end-foot376.one { grid-template-columns: 1fr; } .il-end { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: var(--s3); } .il-end li { text-align: center; font-size: var(--t-sm); line-height: 1.4; color: var(--ink-soft); } .il-end .il-pic { width: 72px; margin: 0 auto; } .il-end b { display: block; font: 400 1.5rem/1.7 var(--ar-font); color: var(--ink); }
+.il-end.lines { grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); } .il-st { margin: var(--s4) 0 0; padding: var(--s4); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); } .il-st h4 { margin: 0; font: 600 var(--t-sm)/1.4 var(--ui-font); color: var(--ink-soft); } .il-st .il-w { margin: var(--s1) 0 0; font-size: 2.3rem; } .il-st p { margin: var(--s2) 0 0; font-size: var(--t-sm); line-height: 1.55; } .il-st .btn { width: 100%; min-height: var(--tap); margin-top: var(--s3); }
+.il-path { list-style: none; margin: 0 0 var(--s4); padding: 0; } .il-path button { width: 100%; min-height: 76px; display: flex; align-items: center; gap: var(--s3); padding: var(--s3) 0; border: 0; border-top: 1px solid var(--line); background: none; color: var(--ink); font: 500 var(--t-sm)/1.45 var(--ui-font); text-align: start; cursor: pointer; } .il-path .il-t { flex: 1; min-width: 0; } .il-path b { display: block; font: 700 var(--t-md)/1.4 var(--ui-font); } .il-path small { display: block; color: var(--ink-soft); font-size: var(--t-sm); }
+.il-path i { flex: none; display: grid; place-items: center; width: 36px; height: 36px; box-sizing: border-box; border: 2px solid var(--line); border-radius: 50%; font: 700 var(--t-md)/1 var(--ui-font); } .il-path .next i { border-color: var(--accent); color: var(--accent); } .il-path .done i { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); } .il-path i svg { width: 18px; height: 18px; } .il-path em { flex: none; font-style: normal; color: var(--ink-soft); }
+.hub-reco.il-hub { margin-bottom: var(--s3); }
+@media (prefers-reduced-motion: no-preference) { .fx376 .il-pics button.right { animation: hit376 var(--dur-slow) var(--ease); } }
+/* ==== v379-BEG END ==== */
 </style>
 
 <div class="readbar" id="readbar" aria-hidden="true"><div></div></div>
@@ -53678,7 +53710,7 @@ function openGames(){
   };
   const gHead = (ar, label) => `<div class="game-group"><span class="ar" lang="ar">${ar}</span>${label}</div>`;
   sheetInner.innerHTML = `<div class="tabs"><button class="on">${ui().games}</button></div>
-    ${gameScopeBanner()}${hubTaskHtml()}${Quest376.html() /* (v376-GAM) */}<div class="game-pick">
+    ${gameScopeBanner()}${Ilk379.hubHtml() /* (v379-BEG) */}${hubTaskHtml()}${Quest376.html() /* (v376-GAM) */}<div class="game-pick">
     ${gHead("مُفْرَدَات", ui().gGroupVocab)}
     ${gCard("gMatch", "🀄", ui().match, ui().matchDesc, fadeLine)}
     ${gCard("gCloze", "✏️", ui().clozeGame, ui().clozeDesc, fadeLine)}
@@ -54593,6 +54625,7 @@ function hubTaskHtml(){
 }
 function bindHubTask(){
   Quest376.bind();   /* (v376-GAM) */
+  Ilk379.hubBind();   /* (v379-BEG) */
   const b = document.getElementById("hubReco");
   if (b) b.addEventListener("click", () => { const g = document.getElementById(b.dataset.game); if (g && !g.disabled) g.click(); });
 }
@@ -61093,6 +61126,114 @@ Object.assign(L.tr, { jy376No: "Doğrusu", jy376Run: "{n} doğru üst üste", jy
   jy376C: "Mesel kartları", jy376CNot: "Hikâyesini okuyunca bu kart senin olur", jy376CGot: "Bu mesel artık sende: {t} kartın {n} tanesi", jy376Ch: "{t} bölümün {n} tanesi okundu", jy376Next: "Sonraki bölüm",
   jy376L: "{l}. seviyeye doğru", jy376LNone: "{l}. seviyeden bir şey oku ya da cevapla: 14 günde {m} cevap ve %{q} doğru, hazır olduğunu gösterir.", jy376LHave: "14 günde {l}. seviyeden {n}/{m} cevap, %{p} doğru (gereken: %{q}).", jy376LOk: "14 günde {l}. seviyeden {n} cevap, %{p} doğru: denemeye hazırsın." });
 /* ==== v376-GAM END ==== */
+/* ==== v379-BEG BEGIN · the first steps (CLAUDE.md «v379-BEG»; content/first_steps.json → FIRST379)
+   For a learner who reads the letters and knows little else. A step is 3–5 minutes: one new thing is shown on a screen of its own, tried once with half
+   of it given, then used alone. A wrong answer says in one line why THAT choice does not fit, asks an easier question of the same kind, and brings the
+   first question back a little later. No score, no clock, no chain, nothing to lose. It writes one key, `qissa-ilk379`. */
+Object.assign(L.en, { il379T: "First steps", il379Sub: "From one word to a whole sentence, a few minutes at a time.", il379Hub: "Start here", il379Min: "about {n} min", il379Start: "Start: {s}", il379Next: "Continue", il379Done: "done", il379Again: "Do it again",
+  il379New: "New word", il379See: "Look and read", il379With: "Half of it is given", il379P2w: "Which word is this?", il379W2p: "Which picture shows this word?", il379Fill: "Which word completes the sentence?", il379Dem: "Which word goes in the gap?", il379S2p: "Which picture fits the sentence?", il379P2s: "Which sentence fits the picture?", il379Ta: "Which word is feminine?",
+  il379HintD: "Look at the picture: is it near or far?", il379HintT: "Look at the last letter: is it ة?", il379Easy: "First, one with two choices.", il379Back: "Once more, the question from before.",
+  il379Yes: "Right", il379No: "Not this one", il379Is: "{w} is «{g}».", il379Not: "{w} is «{g}». Your picture is {p}.", il379Near: "It is near, so: {d}.", il379Far: "It is far, so: {d}.", il379F: "{w} ends in ة, so: {d}.", il379M: "{w} has no ة at the end, so: {d}.", il379NoTa: "{w} has no ة at the end.",
+  il379Alt: "{g}", il379ANear: "near: {g}", il379AFar: "far away: {g}", il379Gap: "gap", il379End: "You finished «{s}»", il379Can: "Now you can read these", il379Diff: "These were harder. Look at them once more:", il379Story: "From a story", il379Read: "See it in the story", il379NextStep: "Next step: {s}", il379Enough: "Enough for today", il379Path: "All steps" });
+Object.assign(L.tr, { il379T: "İlk adımlar", il379Sub: "Tek kelimeden tam cümleye, her seferinde birkaç dakika.", il379Hub: "Buradan başla", il379Min: "yaklaşık {n} dk", il379Start: "Başla: {s}", il379Next: "Devam", il379Done: "bitti", il379Again: "Yeniden yap",
+  il379New: "Yeni kelime", il379See: "Bak ve oku", il379With: "Yarısı verildi", il379P2w: "Bu hangi kelime?", il379W2p: "Bu kelime hangi resimde?", il379Fill: "Cümleyi hangi kelime tamamlar?", il379Dem: "Boşluğa hangi kelime gelir?", il379S2p: "Cümle hangi resme uyuyor?", il379P2s: "Resme hangi cümle uyuyor?", il379Ta: "Hangi kelime dişil?",
+  il379HintD: "Resme bak: yakın mı, uzak mı?", il379HintT: "Son harfe bak: ة mi?", il379Easy: "Önce iki seçenekli bir soru.", il379Back: "Az önceki soru, bir kez daha.",
+  il379Yes: "Doğru", il379No: "Bu değil", il379Is: "{w}: «{g}» demek.", il379Not: "{w}: «{g}» demek. Seçtiğin resim: {p}.", il379Near: "Yakında, o yüzden {d}.", il379Far: "Uzakta, o yüzden {d}.", il379F: "{w} ة ile bitiyor, o yüzden {d}.", il379M: "{w}: sonunda ة yok, o yüzden {d}.", il379NoTa: "{w}: sonunda ة yok.",
+  il379Alt: "{g}", il379ANear: "yakında: {g}", il379AFar: "uzakta: {g}", il379Gap: "boşluk", il379End: "«{s}» bitti", il379Can: "Artık bunları okuyabiliyorsun", il379Diff: "Bunlar daha zordu. Bir kez daha bak:", il379Story: "Bir hikâyeden", il379Read: "Hikâyede gör", il379NextStep: "Sıradaki: {s}", il379Enough: "Bugünlük bu kadar", il379Path: "Bütün adımlar" });
+const Ilk379 = {
+  KEY: "qissa-ilk379", _d: undefined, G: null,
+  data(){ if (this._d === undefined) { if (typeof FIRST379 !== "string") return null; try { this._d = JSON.parse(FIRST379); } catch (e) { this._d = null; } } return this._d; },
+  load(){ try { return (JSON.parse(localStorage.getItem(this.KEY) || "{}") || {}).done || {}; } catch (e) { return {}; } },
+  save(id, miss){ const d = this.load(); d[id] = { d: todayKey(), n: ((d[id] || {}).n || 0) + 1, miss }; try { localStorage.setItem(this.KEY, JSON.stringify({ done: d })); } catch (e) {} },
+  lang(){ return state.uiLang === "tr" ? "tr" : "en"; },
+  // Arabic inside a Turkish or English line keeps its own face and direction
+  mix(s){ return escapeAttr(s).replace(/[\u0621-\u065F\u0670\u0671]+(?: [\u0621-\u065F\u0670\u0671]+)*/g, m => `<span lang="ar" dir="rtl">${m}</span>`); },
+  ar(s){ return `<span lang="ar" dir="rtl">${s}</span>`; },
+  voice(t){ return arVoice && typeof Say368 !== "undefined" ? Say368.btn(t) : ""; },   // the voice's place: nothing at all where the phone has no Arabic voice (v377-VOI's recordings go in here)
+  next(){ const D = this.data(), d = this.load(); return D ? D.steps.find(s => !d[s.id]) || null : null; },
+  // ---- the questions: every reference resolved, the pool's order drawn once a round
+  build(st){ const D = this.data(), P = {}; for (const k in st.pool) shuffle(st.pool[k].slice()).forEach((w, i) => { P["$" + k + i] = w; }); const w = x => P[x] || x;
+    // a question asked alone is turned over half the time (near for far, in every choice), so a second round is not the first one learned by heart
+    return st.items.map(it => { const f = !it.ph && it.far !== undefined && it.k !== "say" && Math.random() < .5 ? 1 : 0, dm = k => { const m = D.dem[k]; return m && f ? this.demOf(m.g, 1 - m.far) : k; };
+      return Object.assign({}, it, { w: w(it.w), x: (it.x || []).map(x => Array.isArray(x) ? [w(x[0]), f ? 1 - x[1] : x[1]] : it.k === "dem" ? dm(x) : w(x)) }, f ? { far: 1 - it.far } : {}); }); },
+  demOf(g, far){ const M = this.data().dem; return Object.keys(M).find(k => M[k].g === g && M[k].far === far); },
+  // the options of a question: {k: what it stands for, w, far, dem, ok}
+  opts(it){ const W = this.data().words, r = it.k === "dem" ? [{ dem: this.demOf(W[it.w].g, it.far) }, ...it.x.map(d => ({ dem: d }))] : it.k === "s2p" || it.k === "p2s" ? [{ w: it.w, far: it.far }, ...it.x.map(x => ({ w: x[0], far: x[1] }))] : [{ w: it.w }, ...it.x.map(x => ({ w: x }))];
+    r[0].ok = true; return shuffle(r); },
+  line(w, far){ return this.data().words[w][far ? "far" : "near"]; },
+  gl(w){ return this.data().words[w][this.lang()]; },
+  gls(w, far){ const g = this.gl(w); return this.lang() === "tr" ? (far ? "O bir " : "Bu bir ") + g + "." : (far ? "That is " : "This is ") + g + "."; },
+  // one line, about the very option that was chosen
+  why(it, o){ const U = ui(), W = this.data().words, M = this.data().dem, x = W[it.w];
+    if (it.k === "dem") { const d = M[this.demOf(x.g, it.far)].ar; return (M[o.dem].g !== x.g ? U[x.g === "f" ? "il379F" : "il379M"] : U[it.far ? "il379Far" : "il379Near"]).replace("{w}", x.ar).replace("{d}", d); }
+    if (it.k === "ta") return U.il379NoTa.replace("{w}", W[o.w].ar);
+    if (o.w === it.w) return U[it.far ? "il379Far" : "il379Near"].replace("{d}", M[this.demOf(x.g, it.far)].ar);
+    if (it.k === "w2p" || it.k === "s2p") return U.il379Not.replace("{w}", x.ar).replace("{g}", this.gl(it.w)).replace("{p}", W[o.w].ar);
+    return U.il379Is.replace("{w}", W[o.w].ar).replace("{g}", this.gl(o.w)); },
+  // the easier question of the same kind: two choices only, the pair that was confused, asked from the other side; for a rule, the same rule on another word
+  easier(it, o){ const W = this.data().words, st = this.G.st, base = { ph: "half", easy: 1 };
+    if (it.k === "dem") { const other = shuffle(Object.values(st.pool).flat()).find(w => w !== it.w && W[w].g === W[it.w].g) || it.w; return Object.assign(base, { k: "dem", w: other, far: it.far, x: [o.dem], tip: this.data().dem[o.dem].g !== W[it.w].g ? "il379HintT" : "il379HintD" }); }
+    if (it.k === "ta") return Object.assign(base, { k: "ta", w: shuffle(st.pool.f.filter(w => w !== it.w))[0] || it.w, x: [shuffle(st.pool.a.filter(w => w !== o.w))[0]], tip: "il379HintT" });
+    if (it.k === "s2p" || it.k === "p2s") return Object.assign(base, { k: it.k, w: o.w, far: o.far, x: [[it.w, it.far]], tip: o.w === it.w ? "il379HintD" : "" });
+    return Object.assign(base, { k: it.k, w: o.w, far: it.far, x: [it.w] }); },
+  // ---- what is drawn
+  pic(w, cls, alt){ const x = this.data().words[w], c = Door369.cls(x.pic); return `<span class="il-pic${cls ? " " + cls : ""}${c}"${alt === false ? ' aria-hidden="true"' : ` role="img" aria-label="${escapeAttr(alt || this.gl(w))}"`}></span>`; },
+  scene(w, far, solo){ return `<span class="il-sc ${far ? "far" : "near"}${solo ? " solo" : ""}" role="img" aria-label="${escapeAttr(ui()[far ? "il379AFar" : "il379ANear"].replace("{g}", this.gl(w)))}"><svg viewBox="0 0 40 80" preserveAspectRatio="xMidYMax meet" fill="currentColor" aria-hidden="true"><circle cx="18" cy="13" r="10"/><path d="M4 80V40a14 14 0 0 1 24-9l9-5 3 5-12 11v38z"/></svg>${this.pic(w, "", false)}</span>`; },
+  big(html){ return `<p class="il-w" lang="ar" dir="rtl">${html}</p>`; },
+  open(){ if (bodyGate341(() => this.open())) return; const D = this.data(); if (!D) return; const U = ui(), l = this.lang(), d = this.load(), nx = this.next(); this.G = null; sheetInner.classList.remove("fx376");
+    sheetInner.innerHTML = `<section class="il379" aria-labelledby="il379H"><div class="il-top"><button class="btn" type="button" id="il379Back" aria-label="${escapeAttr(U.back2)}">${IconSet.svg("chev", false)}</button></div><h3 id="il379H" tabindex="-1">${U.il379T}<small>${U.il379Sub}</small></h3>
+      <ol class="il-path">${D.steps.map((s, i) => `<li class="${d[s.id] ? "done" : s === nx ? "next" : ""}"><button type="button" data-il="${s.id}"><i aria-hidden="true">${d[s.id] ? IconSet.svg("check", true) : i + 1}</i><span class="il-t"><b>${escapeAttr(s[l])}</b><small>${this.mix(s.aim[l])}</small></span><em>${d[s.id] ? U.il379Done : U.il379Min.replace("{n}", s.min)}</em></button></li>`).join("")}</ol>
+      <div class="end-foot376 one"><button class="btn primary" type="button" id="il379Go">${U.il379Start.replace("{s}", escapeAttr((nx || D.steps[0])[l]))}</button></div></section>`;
+    document.getElementById("il379Back").addEventListener("click", () => openGames()); document.getElementById("il379Go").addEventListener("click", () => this.play((nx || D.steps[0]).id));
+    sheetInner.querySelectorAll("[data-il]").forEach(b => b.addEventListener("click", () => this.play(b.dataset.il))); showSheet(); this.top("il379H"); },
+  top(id){ sheet.scrollTop = 0; try { document.getElementById(id).focus({ preventScroll: true }); } catch (e) {} },
+  play(id){ const st = this.data().steps.find(s => s.id === id); if (!st) return; const q = this.build(st); this.G = { st, q, i: 0, n: q.length, at: 0, log: [], hard: new Set(), pick: -1, o: null }; this.draw(); },
+  frame(body, foot, h, small){ const G = this.G, U = ui(); return `<section class="il379" aria-labelledby="il379H"><div class="il-top"><button class="btn" type="button" id="il379Back" aria-label="${escapeAttr(U.il379Path)}">${IconSet.svg("chev", false)}</button><span>${escapeAttr(G.st[this.lang()])}</span></div>
+      <div class="seg376" role="progressbar" aria-valuemin="0" aria-valuemax="${G.n}" aria-valuenow="${G.at}" aria-label="${escapeAttr(G.st[this.lang()])}">${Array.from({ length: G.n }, (_, i) => `<s class="${i < G.at ? "ok" : i === G.at ? "now" : ""}"></s>`).join("")}</div><h3 id="il379H" tabindex="-1">${h}${small ? `<small>${small}</small>` : ""}</h3>${body}<div class="dock-pad376"></div>${foot}</section>`; },
+  draw(){ const G = this.G, it = G.q[G.i]; if (!it) return this.end(); const U = ui(), W = this.data().words, M = this.data().dem, x = W[it.w], done = G.pick >= 0; sheetInner.classList.remove("fx376");
+    if (it.k === "see" || it.k === "say") { const say = it.k === "say", dem = say ? M[this.demOf(x.g, it.far)].ar : "", t = say ? this.line(it.w, it.far) : x.ar;
+      const w = it.mark ? x.ar.replace(/ة(?=[\u064B-\u0652]*$)/, m => `<span class="il-new">${m}`) + "</span>" : say && it.new ? `<span class="il-new">${dem}</span> ${x.ar}` : x.ar && say ? `${dem} <span class="il-new">${x.ar}</span>` : t;
+      sheetInner.innerHTML = this.frame(`${say ? this.scene(it.w, it.far, true) : `<div class="il-one">${this.pic(it.w)}</div>`}${this.big(w)}<p class="il-g">${escapeAttr(say ? this.gls(it.w, it.far) : this.gl(it.w))}</p>${this.voice(t) ? `<div class="il-v">${this.voice(t)}</div>` : ""}${it.note ? `<p class="il-n">${this.mix(it.note[this.lang()])}</p>` : ""}`,
+        `<div class="end-foot376 one"><button class="btn primary" type="button" id="il379Next">${U.il379Next}</button></div>`, it.known || (say && it.new) ? U.il379See : U.il379New); return this.bind(); }
+    const o = G.o || (G.o = this.opts(it)), pics = it.k === "w2p" || it.k === "s2p", right = o.findIndex(y => y.ok), gap = `<span class="il-gap" role="img" aria-label="${escapeAttr(U.il379Gap)}"></span>`;
+    const tip = it.easy ? U.il379Easy + (it.tip ? " " + U[it.tip] : "") : it.again ? U.il379Back : it.ph === "half" ? (it.k === "ta" ? U.il379HintT : it.k === "dem" ? (G.st.id === "bu-o" || it.far ? U.il379HintD : U.il379HintT) : "") : "";
+    const stem = it.k === "p2w" ? `<div class="il-one">${this.pic(it.w)}</div>` : it.k === "p2s" ? this.scene(it.w, it.far, true) : it.k === "fill" ? this.scene(it.w, it.far, true) + this.big(`${M[this.demOf(x.g, it.far)].ar} ${done ? x.ar : gap}`) : it.k === "dem" ? this.scene(it.w, it.far, true) + this.big(`${done ? M[this.demOf(x.g, it.far)].ar : gap} ${x.ar}`) : it.k === "ta" ? "" : this.big(it.k === "s2p" ? this.line(it.w, it.far) : x.ar);
+    const cls = i => done ? (i === right ? "right" : i === G.pick ? "wrongpick" : "dim379") : "", mark = i => done && (i === right || i === G.pick) ? ` data-mark="${i === right ? U.il379Yes : U.il379No}"` : "";
+    const tx = y => it.k === "dem" ? M[y.dem].ar : it.k === "p2s" ? this.line(y.w, y.far) : W[y.w].ar;
+    const list = pics ? `<div class="il-pics${o.length === 3 ? it.k === "s2p" ? " three" : " row" : ""}">${o.map((y, i) => `<button type="button" data-o="${i}" class="${cls(i)}"${mark(i)}${done ? " disabled" : ""}>${it.k === "s2p" ? this.scene(y.w, y.far) : this.pic(y.w)}</button>`).join("")}</div>` : `<div class="opts il-ws${it.k === "p2s" && o.length < 4 ? "" : o.length === 3 ? " il-three" : " il-two"}">${o.map((y, i) => `<button type="button" lang="ar" dir="rtl" data-o="${i}" class="${cls(i)}"${mark(i)}${done ? " disabled" : ""}>${tx(y)}</button>`).join("")}</div>`;
+    const ok = G.pick === right, dock = done ? `<div class="dock376 ${ok ? "ok" : "no"}">${Joy376.icon(ok)}<div class="d-t" role="status"><b>${ok ? U.il379Yes : U.il379No}</b><span>${ok ? this.say(it) : this.mix(this.why(it, o[G.pick]))}</span></div><button class="btn primary" type="button" id="il379Next">${U.il379Next}</button></div>` : "";
+    const y = sheet.scrollTop; sheetInner.innerHTML = this.frame(stem + (pics ? `<div style="height:var(--s4)"></div>` : "") + list, dock, U[{ p2w: "il379P2w", w2p: "il379W2p", fill: "il379Fill", dem: "il379Dem", s2p: "il379S2p", p2s: "il379P2s", ta: "il379Ta" }[it.k]], this.mix(tip)); sheetInner.classList.toggle("fx376", done && Fx376.get().fx); this.bind(done ? y : -1); },
+  // after a right answer: what was just read, with its meaning
+  say(it){ const x = this.data().words[it.w], s = it.far === undefined ? [x.ar, this.gl(it.w)] : [this.line(it.w, it.far), this.gls(it.w, it.far)]; return `${this.ar(s[0])} ${escapeAttr(s[1])}`; },
+  bind(y){ const $ = id => document.getElementById(id), G = this.G; $("il379Back").addEventListener("click", () => this.open()); const n = $("il379Next");
+    if (n) n.addEventListener("click", () => { const it = G.q[G.i]; G.i++; if (!it.easy && !it.again) G.at++; G.pick = -1; G.o = null; this.draw(); });
+    sheetInner.querySelectorAll("[data-o]").forEach(b => b.addEventListener("click", () => this.answer(+b.dataset.o)));
+    if (y >= 0) { sheet.scrollTop = y; if (n) n.focus({ preventScroll: true }); } else this.top("il379H"); },
+  answer(i){ const G = this.G, it = G.q[G.i], o = G.o; if (G.pick >= 0) return; G.pick = i; const ok = !!o[i].ok; G.log.push({ k: it.k, w: it.w, ok }); Joy376.feel(ok, null, 1);
+    // an easy question or a second try that is missed again is only explained: nobody is held in a loop; the word is laid out once more at the end
+    if (!ok) { G.hard.add(it.w); if (!it.easy && !it.again) { G.q.splice(G.i + 1, 0, this.easier(it, o[i])); G.q.splice(Math.min(G.i + 4, G.q.length), 0, Object.assign({}, it, { again: 1, ph: "" })); } }
+    this.draw(); },
+  end(){ const G = this.G, D = this.data(), U = ui(), l = this.lang(), st = G.st, e = st.end; this.save(st.id, [...G.hard]); const nx = this.next(), ws = [...new Set(G.q.map(x => x.w))], hard = [...G.hard], gs = new Set(G.q.filter(x => x.far !== undefined).map(x => D.words[x.w].g)), say = gs.size > 0;   // a sentence is shown only with the words this step has said «this» of
+    const li = w => `<li>${this.pic(w, "", false)}<b lang="ar" dir="rtl">${gs.has(D.words[w].g) ? this.line(w, 0) : D.words[w].ar}</b>${escapeAttr(gs.has(D.words[w].g) ? this.gls(w, 0) : this.gl(w))}</li>`; Joy376.feel(true, null, 1, true);
+    sheetInner.innerHTML = `<section class="il379" aria-labelledby="il379H"><div class="il-top"><button class="btn" type="button" id="il379Back" aria-label="${escapeAttr(U.il379Path)}">${IconSet.svg("chev", false)}</button></div><h3 id="il379H" tabindex="-1">${U.il379End.replace("{s}", escapeAttr(st[l]))}<small>${hard.length ? U.il379Diff : U.il379Can}</small></h3>
+      <ul class="il-end${say ? " lines" : ""}">${(hard.length ? hard : ws.slice(0, say ? 3 : 6)).map(li).join("")}</ul>${st.name ? `<p class="il-n">${this.mix(st.name[l])}</p>` : ""}
+      <div class="il-st"><h4>${U.il379Story}</h4>${this.big(e.ar)}<p class="il-g">${escapeAttr(e[l])}</p>${this.voice(e.ar) ? `<div class="il-v">${this.voice(e.ar)}</div>` : ""}<p>${e.w.map(x => this.mix(`${x.ar}: ${x[l]}.`)).join(" ")} ${this.mix(e.say[l])}</p><button class="btn" type="button" id="il379Story">${U.il379Read}</button></div>
+      <div class="dock-pad376"></div><div class="end-foot376${nx ? "" : " one"}"><button class="btn primary" type="button" id="il379Go">${nx ? U.il379NextStep.replace("{s}", escapeAttr(nx[l])) : U.il379Path}</button>${nx ? `<button class="btn" type="button" id="il379Enough">${U.il379Enough}</button>` : ""}</div></section>`;
+    const $ = id => document.getElementById(id); $("il379Back").addEventListener("click", () => this.open()); $("il379Go").addEventListener("click", () => nx ? this.play(nx.id) : this.open()); if (nx) $("il379Enough").addEventListener("click", () => { closeSheet(); });
+    $("il379Story").addEventListener("click", () => jumpTo(e.st, e.sen, null, e.ch)); this.top("il379H"); },
+  // the card on the practice page: only for a learner of level 1 or 2
+  hubHtml(){ const D = this.data(), U = ui(), l = this.lang(); if (!D || !(state.myLevel === 1 || state.myLevel === 2)) return ""; const nx = this.next(), n = D.steps.filter(s => this.load()[s.id]).length;
+    return `<button class="hub-reco il-hub" type="button" id="il379Hub"><span class="hr-i" lang="ar">أ</span><span class="hr-main"><span class="hr-k">${nx ? U.il379Hub : U.il379Again} · ${n}/${D.steps.length}</span><span class="hr-t">${U.il379T}</span><span class="hr-d">${nx ? `${escapeAttr(nx[l])} · ${U.il379Min.replace("{n}", nx.min)}` : U.il379Sub}</span></span><span class="hr-go">${IconSet.svg("play", true)}</span></button>`; },
+  hubBind(){ const b = document.getElementById("il379Hub"); if (b) b.addEventListener("click", () => this.open()); },
+  // for tools/beginner_gauge.js: a step's questions as text, with what the screens before them had explained
+  gauge(k){ const D = this.data(), st = D && D.steps[k]; if (!st) return []; this.G = { st, i: 0 }; const U = ui(), out = []; let fresh = [], now = [], gl = []; const P = (w, far) => `[${far === undefined ? "" : far ? "far " : "near "}${this.gl(w)}]`, W = D.words, M = D.dem;
+    this.build(st).forEach((it, i) => { const x = W[it.w]; if (it.k === "see" || it.k === "say") { gl.push(x.ar); if (it.k === "say") gl.push(M[this.demOf(x.g, it.far)].ar); if (it.new) fresh.push(M[it.new].ar); else if (!it.known) fresh.push(x.ar); if (it.now) now.push(it.now); return; }
+      const d = it.far === undefined ? "" : M[this.demOf(x.g, it.far)].ar, q = { p2w: P(it.w), w2p: x.ar, fill: `${P(it.w, it.far)} ${d} ___`, dem: `${P(it.w, it.far)} ___ ${x.ar}`, s2p: this.line(it.w, it.far), p2s: P(it.w, it.far), ta: "" }[it.k];
+      const o = this.opts(it).map(y => ({ t: it.k === "dem" ? M[y.dem].ar : it.k === "w2p" ? P(y.w) : it.k === "s2p" ? P(y.w, y.far) : it.k === "p2s" ? this.line(y.w, y.far) : W[y.w].ar, ok: !!y.ok }));
+      out.push({ id: st.id, kind: it.k, i, ask: U[{ p2w: "il379P2w", w2p: "il379W2p", fill: "il379Fill", dem: "il379Dem", s2p: "il379S2p", p2s: "il379P2s", ta: "il379Ta" }[it.k]], q, o, glossed: gl.slice(), fresh, now, tr: "" }); fresh = []; now = []; });
+    this.G = null; return out; },
+};
+/* ==== v379-BEG END ==== */
 // The manifest shortcut lands on #deck; honour it, and any later hash change.
 function openFromHash(){
   if (location.hash === "#deck") openDeck();

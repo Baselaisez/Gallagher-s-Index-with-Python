@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""(v379-BEG) content/first_steps.json — the beginners' first steps, read against the library they come from.
+
+    python3 tools/first_steps.py --check      every rule below; exit 1 with the list where one fails
+
+  1  a word stands in the glossary of a story of level 1–2 under the same spelling and gender, and has its picture in content/covers;
+  2  «this / that is …» = the demonstrative of the word's own gender + the word, letter for letter; no dagger alif, no vowel on a connecting alif;
+  3  a question has two to four different options and exactly one right one; what it uses was shown on a screen before it;
+  4  one new thing at a time: between two screens that bring something new there is at least one question;
+  5  the closing sentence is the story's own tokens, letter for letter; every text is there in English and Turkish.
+"""
+import json, re, sys
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent.parent
+TAN = re.compile("[\u064B-\u064D]$")
+
+
+def l12():
+    for m in sorted((ROOT / "content/samples").glob("*/manifest.json")):
+        d = json.loads(m.read_text(encoding="utf-8"))
+        if d.get("level") in (1, 2):
+            yield m.parent
+
+
+def check():
+    D = json.loads((ROOT / "content/first_steps.json").read_text(encoding="utf-8")); bad = []; W, M = D["words"], D["dem"]
+    pk = {p.name: p for p in l12()}; gl = {}
+    for p in pk.values():
+        for k, e in json.loads((p / "glossary.json").read_text(encoding="utf-8"))["entries"].items():
+            gl.setdefault(k, []).append(e)
+    dem = {(v["g"], v["far"]): v["ar"] for v in M.values()}
+    if len(dem) != 4: bad.append("dem: four forms expected")
+    for k, w in W.items():
+        es = gl.get(w["lex"], [])
+        if not any(TAN.sub("", e["lemma"]).rstrip("\u064F") == TAN.sub("", w["ar"]) for e in es): bad.append(f"{k}: {w['ar']} is not the lemma of «{w['lex']}» in a story of level 1–2 ({[e['lemma'] for e in es][:3]})")
+        if any((e.get("gender") or w["g"])[0] != w["g"] for e in es): bad.append(f"{k}: gender")
+        if not list((ROOT / "content/covers").glob(w["pic"] + ".*")): bad.append(f"{k}: no picture «{w['pic']}»")
+        if (w["g"] == "f") != ("ة" in w["ar"]): bad.append(f"{k}: the steps say «feminine = ة», this word breaks it")
+        if w["near"] != dem[w["g"], 0] + " " + w["ar"] or w["far"] != dem[w["g"], 1] + " " + w["ar"]: bad.append(f"{k}: near/far")
+        for l in ("en", "tr"):
+            if not w.get(l): bad.append(f"{k}: {l}")
+    if len({w["tr"] for w in W.values()}) != len(W) or len({w["en"] for w in W.values()}) != len(W): bad.append("two words with one meaning")
+    met, dm = set(), set()
+    for s in D["steps"]:
+        P = {f"${k}{i}": w for k, v in s["pool"].items() for i, w in enumerate(v)}; g = lambda x: W[P.get(x, x)]["g"]; n = 0
+        for i, it in enumerate(s["items"]):
+            at = f"{s['id']} {i + 1}"; k, w, far = it["k"], it["w"], it.get("far"); W[P.get(w, w)]
+            if k in ("see", "say"):
+                new = (it.get("new") or w) if k == "say" else (it.get("mark") if it.get("known") else w)
+                if n: bad.append(f"{at}: a second new thing before a question")
+                n = 1
+                if k == "say":
+                    d = next(x for x, v in M.items() if v["g"] == g(w) and v["far"] == far)
+                    if it.get("new") and it["new"] != d: bad.append(f"{at}: new «{it['new']}» but the sentence has «{d}»")
+                    if it.get("new") and P.get(w, w) not in met and w not in met: bad.append(f"{at}: the word and the demonstrative are both new")
+                    if not it.get("new") and d not in dm: bad.append(f"{at}: «{d}» is not taught yet")
+                    dm.add(d)
+                met |= {w, P.get(w, w)}; continue
+            n = 0; X = it["x"]; need = [w]
+            if not 1 <= len(X) <= 3: bad.append(f"{at}: options")
+            if k == "dem":
+                right = next(x for x, v in M.items() if v["g"] == g(w) and v["far"] == far); os = [right] + X
+                if any(x not in dm for x in os): bad.append(f"{at}: a demonstrative not taught yet")
+            elif k in ("s2p", "p2s"):
+                os = [(w, far)] + [tuple(x) for x in X]; need += [x[0] for x in X]
+                if any(next(d for d, v in M.items() if v["g"] == g(a) and v["far"] == b) not in dm for a, b in os): bad.append(f"{at}: a demonstrative not taught yet")
+            else:
+                os = [w] + X; need += [] if k == "w2p" else X   # a picture among the choices needs no word
+                if k == "ta" and (g(w) != "f" or any(g(x) == "f" for x in X)): bad.append(f"{at}: two feminine words")
+            if len(set(map(str, os))) != len(os): bad.append(f"{at}: the same option twice")
+            bad += [f"{at}: «{x}» was not shown before" for x in need if x not in met]
+        met |= set(P.values()); e = s["end"]; c = pk.get(e["st"])
+        try:
+            sen = next(x for x in json.loads((c / f"chapters/{e['ch']}.json").read_text(encoding="utf-8"))["sentences"] if x["id"] == e["sen"]); ts = sen["tokens"][e["from"]:e["to"] + 1]
+            got = " ".join(t["surface"]["full"] for t in ts) + (ts[-1].get("punctAfter") or "" if e["ar"][-1] in "!؟" else "")
+            if got != e["ar"]: bad.append(f"{s['id']}: the closing words are «{got}» in the story")
+        except Exception as x: bad.append(f"{s['id']}: closing sentence {x!r}")
+        for o in [s, s["aim"], e, e["say"], *e["w"], *[i["note"] for i in s["items"] if i.get("note")], *([s["name"]] if s.get("name") else [])]:
+            if not (o.get("en") and o.get("tr")): bad.append(f"{s['id']}: a text without its English or Turkish")
+    t = json.dumps(D, ensure_ascii=False)
+    if re.search("\u0670|ٱ|ا[\u064B-\u0652]", t): bad.append("a dagger alif, a waṣla sign or a vowel on a bare alif")
+    return D, bad
+
+
+if __name__ == "__main__":
+    D, bad = check(); print(f"first_steps: {len(D['steps'])} steps, {sum(len(s['items']) for s in D['steps'])} screens, {len(D['words'])} words · {'; '.join(bad) if bad else 'ok'}"); sys.exit(1 if bad else 0)
