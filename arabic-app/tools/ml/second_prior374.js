@@ -17,7 +17,7 @@ class Lafz374 {
    FIXED: a fixed word keeps the one form the shelf writes. NAMES: a name the shelf or a glossary writes keeps its stem, and a proven diptote its
    ending (no tanwīn, no kasra without the article); a spelling that is also a common word is a name only in a nasab. */
 class Asma374 {
-  static RASM = true; static FIXED = true; static NAMES = false; static fired = [];
+  static RASM = true; static FIXED = true; static NAMES = true; static fired = [];
   /*DATA*/
   static bare(w){ return String(w || "").normalize("NFC").replace(/[ً-ْٰـ]/g, ""); }
   static norm(w){ let s = String(w || "").normalize("NFC").replace(/[«»،.:!؟؛"()\[\]{}ـ]/g, "").replace(/[ۖ-ۭٓ]/g, "").replace(/إ(?![ً-ِ])/g, "إِ").replace(/اً/g, "ًا").replace(/ىً/g, "ًى");
