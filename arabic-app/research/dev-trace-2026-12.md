@@ -2166,3 +2166,24 @@ Decided: the rest of v373 goes into the next upload, after its gates.
 **Next:** INT's report → merge → release gates, inventory, whole suite with the locked checks → push only if green.
 **The owner:** no message since the last entry; told in Turkish about the speed result and the one failing check.
 **Waiting on people:** Colab round 3; the vowels of the 60 sentences; the earlier list. Nothing for v373 now.
+
+## 2026-12-23 06:22 UTC — scheduled trace (written 06:40): v373 pushed, whole suite 743 of 743 here; CI failed 2 of 743 on a missing package, fixed in this push; site still v485
+
+**Landed (pushed 05:35):** v373 as `76f9e981`, stamp **qissa-v486** (`faf820a4` = the narrowings, `dab13019` / `9701e901` = the merges).
+- Release gates exit 0, inventory exit 0, **whole suite 743 of 743** on the stamped tree (04:57–05:32 UTC), the three locked checks included. No floor, pin or budget lowered.
+- Locked figures, before the narrowing → after: Burda roles shown as certain 49 of 50 → **50 of 51** right (floor: 51 shown); first choice 327 and right-or-offered 394 of 486, both unchanged; ḥadīth roles 0 of 0 bare and 1 of 2 vowelled, first choice 26 / 30 of 57, unchanged (a very small certain set). v369-vowel passes again (its ending had printed 79.60 % at the 79.6 floor); its new figure is not printed by the check.
+- v362 with 11 pairs in the suite: ×1.00 / ×1.13 / ×1.08 / ×1.04 against v485.
+- Cause of the two locked misses: the vowel-pattern feature counted patterns the training paradigms never held (`Shape373.known`), plus six narrower rules, all found on the open sets.
+- Existing stories proved unchanged against the server: only al-Nadwī's Sīra grew (chapters 132–140); its older morphology and glossary entries: 0 changed. Its attribution line was updated for the new chapters.
+
+**FAILED:** CI on `76f9e981`, both runs: 741 pass, **2 fail** (v373-RULE, two of its three checks): «Cannot find module 'playwright'». CI installs `playwright-core` only; this machine has both, so the local suite could not see it. Not an engine fault. Fixed in the commit under this entry: 26 tool files ask for `playwright-core`, one word each. The 12 affected checks pass with only the packages CI installs. The whole suite was not repeated here for it; CI runs it.
+- Seen on the way: on a release commit CI's speed A/B compares the page with itself or its merge, so it proves nothing there. The comparison that counts is the local one against v485. To be looked at later.
+
+**Running (one shared queue):**
+- **v374-QWD** (/home/user/q-qwd374, `611dd161`, `<scratchpad>/qwd374/`): v486 merged, a rule for «كُلّ» added (page, twin, control); refit chain running, then measures and its suite.
+- **v374-ML** (/home/user/q-ml373, `f6f9dce9`, `<scratchpad>/ml373/`): names rule adopted. Typed DEV, table L with all guards against live: **70.00 → 72.47 %** (129 gained, 59 lost of 2,833; certain set identical). Its oversight: bare L had never been run there, so the stop is NOT decided; that run is queued. Order fixed before any result: if it passes, everything else is measured on the v486 page, after the certain set is proven identical there. The exam is closed.
+- **v374-WEB** (/home/user/q-web374, `286f4f11`, `<scratchpad>/web374/`): three pairs under the lock against v485 (slow 4G, 4× CPU; middle of three): first card 12.4 → 3.4 s, first sentence 21.5 → 6.4 s, word sheet 95.4 → 6.4 s, its full content 95.4 → 97.2 s (slower), lab index 94.3 → 12.6 s. Pairs against v486 and its suite queued. Not merged.
+
+**Next:** CI green on this push → the owner is told «hazır» → he presses the deploy button → the deploy log is read.
+**The owner:** no message since the last entry; told in Turkish: 743 of 743, pushed, CI failed on a package, do not update the site yet.
+**Waiting on people:** Colab round 3; the vowels of the 60 sentences; the earlier list.
