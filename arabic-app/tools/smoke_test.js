@@ -11363,7 +11363,10 @@ if (!CHROME) {
       const open = async (re, sel) => { const ok = await page.evaluate((src) => { const st = STORIES.find(s => s.id === 'talkhis-al-miftah'); if (!CUR || CUR.id !== st.id) openStory(st); const re = new RegExp(src); const c = [...document.querySelectorAll('.jml-chip')].find(x => re.test((x.closest('.sentence') || {}).textContent || '')); if (!c) return false; c.click(); return true; }, re.source); if (!ok) throw new Error('no chip for ' + re.source); await page.waitForSelector('.sheet.show ' + sel, { state: 'attached', timeout: 10000 }); };
       await open(/اللَّطِيفُ الْخَبِيرُ/, '.bd-tashabuh-al-atraf');
       const r1 = await page.evaluate(() => ({ arcs: document.querySelectorAll('.sheet .bd-arc').length, doors: [...document.querySelectorAll('.sheet .bayan-doors .door.lit')].map(d => d.dataset.door), agree: !!document.querySelector('.sheet .badi .ts-agree.ok'), jn: document.querySelectorAll('.sheet .jn-svg').length, sj: document.querySelectorAll('.sheet .sj-frame').length, fits: document.documentElement.scrollWidth <= window.innerWidth + 1 }));
-      if (r1.arcs !== 2 || !r1.doors.includes('bd') || !r1.doors.includes('lf') || !r1.agree || r1.jn < 1 || r1.sj < 1 || !r1.fits) throw new Error('6:103 sheet: ' + JSON.stringify(r1));
+      if (r1.arcs !== 2 || !r1.doors.includes('bd') || !r1.doors.includes('lf') || !r1.agree || r1.jn !== 0 /* v379-BAL: «تدركه … يدرك» is one verb twice and «الأبصار» one word twice, no jinas: the sheet is silent */ || r1.sj < 1 || !r1.fits) throw new Error('6:103 sheet: ' + JSON.stringify(r1));
+      /* v379-BAL: and the panel still finds one where the books do: al-Subkī 2:284 on 30:55 */
+      const r1b = await page.evaluate(() => { const d = document.createElement('div'); d.innerHTML = jinasHtml(SentenceAnalyzer.analyze('وَيَوْمَ تَقُومُ السَّاعَةُ يُقْسِمُ الْمُجْرِمُونَ مَا لَبِثُوا غَيْرَ سَاعَةٍ'), {}); return { svg: d.querySelectorAll('.jn-svg').length, pair: (d.querySelector('.jn-pair') || {}).textContent || '', may: !!d.querySelector('.jn-may, .jn-if') }; });
+      if (r1b.svg !== 1 || !/السَّاعَةُ/.test(r1b.pair) || !/سَاعَةٍ/.test(r1b.pair) || r1b.may) throw new Error('the jinas of 30:55: ' + JSON.stringify(r1b));
       await page.evaluate(() => closeSheet()); await page.waitForTimeout(300);
       await open(/حِقْفٌ وَغُصْنٌ/, '.bd-laff-nashr');
       const r2 = await page.evaluate(() => ({ ties: document.querySelectorAll('.sheet .bd-laff .bd-tie').length, x: document.querySelectorAll('.sheet .bd-laff .bd-tie-x').length, agree: !!document.querySelector('.sheet .badi .ts-agree.ok') }));
@@ -27976,10 +27979,21 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       const u = ui(), h = tashbihHtml(TashbihEngine.readText('وَهِيَ تَمُرُّ مَرَّ السَّحَابِ').rows, { always: true }), s = tashbihHtml(TashbihEngine.readText('السَّفِينَةُ كَالْمَدِينَةِ').rows, { always: true }); return { bad, off, may: h.includes(u.ts379May), sure: !s.includes('ts-may'), kaf: (d => { d.innerHTML = s; return [...d.querySelectorAll('.ts-list .ts-w')].map(x => x.textContent.trim()).join('|') + '#' + d.querySelector('.ts-bihi .ts-word').textContent; })(document.createElement('div')) }; });
     if (r.bad.length || !r.off[0] || r.off[1] || !r.may || !r.sure || r.kaf !== 'السَّفِينَةُ|الْمَدِينَةِ|كَ|—#الْمَدِينَةِ') throw new Error(JSON.stringify(r));
   });
+  await check('v379-BAL — the qasr: the denial with «إلا», «إنما» and the joining «لا / بل», each with its two limbs; the restricted is what stands last after «إنما»; «غير» only «possible»; a condition with «وإلا», an exception from a said group and a plain «لا» are none; the added routes have their off-switch', async () => {
+    const r = await page.evaluate(() => {
+      const one = s => { const rows = SentenceAnalyzer.analyze(s), w = k => k.map(i => rows[i].w).join(' '); return QasrEngine.read(rows).map(f => (f.sure === false ? '?' : '') + w(f.maqsur) + '|' + w(f.alayh)).join(';') || '-'; };
+      const yes = ['إِنَّمَا زَيْدٌ كَاتِبٌ', 'إِنَّمَا ضَرَبَ زَيْدٌ عَمْرًا', 'إِنَّمَا لَكَ هَذَا', 'زَيْدٌ شَاعِرٌ لَا كَاتِبٌ', 'زَيْدٌ شَاعِرٌ لَا عَمْرٌو', 'مَا زَيْدٌ كَاتِبًا بَلْ شَاعِرٌ', 'لَيْسَ فِي الدَّارِ إِلَّا زَيْدٌ'].map(one);
+      const no = ['لَا رَيْبَ فِيهِ', 'جَاءَ زَيْدٌ لَا يَضْحَكُ', 'قَامَ الْقَوْمُ إِلَّا زَيْدًا', 'فَإِنْ جَاءَ صَاحِبُهَا وَإِلَّا تَصَدَّقَ بِهَا', 'رَأَيْتُ رَجُلًا غَيْرَ زَيْدٍ', 'لَا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ'].map(one);
+      const may = one('مَا زَيْدٌ غَيْرُ شَاعِرٍ'); QasrEngine.QASR379 = false; let off; try { off = one('إِنَّمَا زَيْدٌ كَاتِبٌ'); } finally { QasrEngine.QASR379 = true; }
+      return { yes, no, may, off };
+    });
+    const want = ['زَيْدٌ|كَاتِبٌ', 'ضَرَبَ زَيْدٌ|عَمْرًا', 'لَكَ|هَذَا', 'زَيْدٌ|شَاعِرٌ', 'شَاعِرٌ|زَيْدٌ', 'زَيْدٌ|شَاعِرٌ', 'فِي الدَّارِ|زَيْدٌ'];
+    if (want.some((w, i) => r.yes[i] !== w) || r.no.some(x => x !== '-') || !r.may.startsWith('?') || r.off !== '-') throw new Error(JSON.stringify(r));
+  });
   await check('v379-BAL — two words of one root are no jinas and a common word said twice is no radd: the sentence sheet is silent on them; «sure» needs two meanings and a place of the figure', async () => {
     const r = await page.evaluate(() => { const j = t => JinasEngine.readText(t).frames.filter(f => !f.faint).map(f => f.sub + (f.sure ? '!' : '?')), d = t => RaddEngine.read(SentenceAnalyzer.analyze(t), {}).filter(f => !f.faint).map(f => f.kind2 + (f.sure ? '!' : '?'));
-      return { root: j('كَتَبَ الْكَاتِبُ كِتَابًا'), same: j('جَاءَ الْقَوْمُ وَقَالَ قَوْمٌ'), plain: j('ذَهَبَ الْوَلَدُ إِلَى الْمَدْرَسَةِ وَرَجَعَ إِلَى الْبَيْتِ'), radd: d('قَالَ الرَّجُلُ لِلْوَلَدِ مَا قَالَ'), none: d('جَاءَ زَيْدٌ وَذَهَبَ عَمْرٌو إِلَى السُّوقِ') }; });
-    if (r.root.some(x => /!/.test(x)) || r.same.length || r.plain.length || r.radd.length || r.none.length) throw new Error(JSON.stringify(r));
+      return { root: j('كَتَبَ الْكَاتِبُ كِتَابًا'), offer: j('حدق الآجال آجال * والهوى للمرء قتال').join(), vow: j('تلقاني فحياني * بوجه بَشْرُهُ بِشْر').join(), same: j('جَاءَ الْقَوْمُ وَقَالَ قَوْمٌ'), plain: j('ذَهَبَ الْوَلَدُ إِلَى الْمَدْرَسَةِ وَرَجَعَ إِلَى الْبَيْتِ'), radd: d('قَالَ الرَّجُلُ لِلْوَلَدِ مَا قَالَ'), none: d('جَاءَ زَيْدٌ وَذَهَبَ عَمْرٌو إِلَى السُّوقِ') }; });
+    if (r.root.length || r.same.length || r.plain.length || r.radd.length || r.none.length || r.offer !== 'tamm?' || r.vow !== 'muharraf?') throw new Error(JSON.stringify(r));
   });
   // <<< v379-BAL
   // >>> v378-FIX (v376-RUL's two engine faults from the fiqh texts)
