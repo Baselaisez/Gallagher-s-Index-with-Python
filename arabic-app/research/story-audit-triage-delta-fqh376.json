@@ -20,7 +20,18 @@
    "sen": "s14",
    "word": "إِذَا",
    "verdict": "C",
-   "why": "both lines are true of different things: the authored line parses the word «إِذَا» (a ẓarf annexed to its condition clause), the engine names the place of the whole condition with its answer, the words of «قَالَ». The authored chapter does not state the second."
+   "why": "both lines are true of different things: the authored line parses the word «إِذَا» (a ẓarf annexed to its condition clause), the engine names the place of the whole condition with its answer, the words of «قَالَ». The authored chapter does not state the second.",
+   "cite": {
+    "file": "research/sources/mughni-al-labib-src.txt",
+    "line": 7058,
+    "ar": "ظرف مُسْتَقْبل خافض لشرطه مَنْصُوب بجوابه"
+   },
+   "cite2": {
+    "file": "research/sources/qawaid-al-irab-ibn-hisham-matn.txt",
+    "line": 53,
+    "ar": "والمفعوليةُ تقع في أربعة مواضع، محكيةً بالقول نحو: قال: إني عبد الله"
+   },
+   "cite_note": "cite: the word's own place (it annexes its condition and is in naṣb by its answer), as the line has it; cite2: the place of the sentence it opens, told after «said», as the engine has it"
   },
   {
    "engine": "jumla",
@@ -100,7 +111,18 @@
    "sen": "s1",
    "word": "دُونَ",
    "verdict": "C",
-   "why": "«لَا يُضَيِّفُ أَحَدَ الْخَصْمَيْنِ دُونَ خَصْمِهِ» — the line hangs «دُونَ» on an omitted ḥāl of «أَحَدَ» (one of them, the other left out), the engine on the verb; the sense is the same."
+   "why": "«لَا يُضَيِّفُ أَحَدَ الْخَصْمَيْنِ دُونَ خَصْمِهِ» — the line hangs «دُونَ» on an omitted ḥāl of «أَحَدَ» (one of them, the other left out), the engine on the verb; the sense is the same.",
+   "cite": {
+    "file": "research/sources/mughni-al-labib-src.txt",
+    "line": 4879,
+    "ar": "وحالان فِي نَحْو رَأَيْت الْهلَال بَين السَّحَاب أَو فِي الْأُفق لِأَنَّهُمَا بعد معرفَة مَحْضَة"
+   },
+   "cite2": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 5776,
+    "ar": "والناصب له ما وقع فيه وهو المصدر نحو عجبت من ضربك زيدا يوم الجمعة عند الأمير أو الفعل نحو ضربت زيدا يوم الجمعة أمام الأمير أو الوصف نحو أنا ضارب زيدا اليوم عندك"
+   },
+   "cite_note": "cite: a ẓarf after a definite noun is its ḥāl, as the line has it; cite2: what happens in the ẓarf puts it in naṣb, a maṣdar or a verb, as the engine has it"
   },
   {
    "engine": "sign",
@@ -120,7 +142,13 @@
    "sen": "s2",
    "word": "رَمَضَانٌ",
    "verdict": "C",
-   "why": "«دَخَلَ رَمَضَانٌ آخَرُ» — made indefinite and described («another Ramaḍān»), the name takes tanwīn (al-Kāfiya: a proper name loses the bar when it is made indefinite); the engine keeps the name's bar. Named in the about note for the scholar."
+   "why": "«دَخَلَ رَمَضَانٌ آخَرُ» — made indefinite and described («another Ramaḍān»), the name takes tanwīn (al-Kāfiya: a proper name loses the bar when it is made indefinite); the engine keeps the name's bar. Named in the about note for the scholar.",
+   "cite": {
+    "file": "research/sources/al-kafiya-matn-shamela-src.txt",
+    "line": 118,
+    "ar": "وما فيه علميّة مؤثّرة إذا نكّر صرف"
+   },
+   "cite_note": "the bar of «رَمَضَان» rests on its being a proper name; al-Jāmī's example is «رأيت زيدا آخر» (fawaid-diyaiyya-jami-src.txt l. 1896). The reading without tanwīn is printed in ʿInāya 2:354 and Badāʾiʿ 2:104, with it in Lubāb 1:170"
   },
   {
    "engine": "taalluq",
@@ -130,7 +158,13 @@
    "sen": "s2",
    "word": "بَعْدَ",
    "verdict": "C",
-   "why": "«عَلِمَ أَنَّهُ أَخْطَأَ بِإِخْبَارٍ بَعْدَ مَا صَلَّى» — he learns it after he has prayed, by being told after he has prayed: «بَعْدَ» may hang on the verb or on the maṣdar, the sense is the same."
+   "why": "«عَلِمَ أَنَّهُ أَخْطَأَ بِإِخْبَارٍ بَعْدَ مَا صَلَّى» — he learns it after he has prayed, by being told after he has prayed: «بَعْدَ» may hang on the verb or on the maṣdar, the sense is the same.",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 5776,
+    "ar": "والناصب له ما وقع فيه وهو المصدر نحو عجبت من ضربك زيدا يوم الجمعة عند الأمير أو الفعل نحو ضربت زيدا يوم الجمعة أمام الأمير أو الوصف نحو أنا ضارب زيدا اليوم عندك"
+   },
+   "cite_note": "a maṣdar, a verb and a descriptive noun each govern the ẓarf: both words named here can carry it"
   },
   {
    "engine": "taalluq",
@@ -220,7 +254,18 @@
    "sen": "s2",
    "word": "إِذَا",
    "verdict": "C",
-   "why": "both lines are true of different things: the authored line parses the word «إِذَا», the engine names the place of the whole sentence it opens."
+   "why": "both lines are true of different things: the authored line parses the word «إِذَا», the engine names the place of the whole sentence it opens.",
+   "cite": {
+    "file": "research/sources/mughni-al-labib-src.txt",
+    "line": 7058,
+    "ar": "ظرف مُسْتَقْبل خافض لشرطه مَنْصُوب بجوابه"
+   },
+   "cite2": {
+    "file": "research/sources/qawaid-al-irab-ibn-hisham-matn.txt",
+    "line": 53,
+    "ar": "والمفعوليةُ تقع في أربعة مواضع، محكيةً بالقول نحو: قال: إني عبد الله"
+   },
+   "cite_note": "cite: the word's own place (it annexes its condition and is in naṣb by its answer), as the line has it; cite2: the place of the sentence it opens, told after «said», as the engine has it"
   },
   {
    "engine": "sign",
@@ -280,7 +325,18 @@
    "sen": "s2",
    "word": "دُونَ",
    "verdict": "C",
-   "why": "«لِاخْتِيَارِهِ الْحِسْبَةَ دُونَ الْمَعْصِيَةِ» — the line hangs «دُونَ» on an omitted ḥāl of «الْحِسْبَةَ», the engine on the maṣdar; both are said of «دُونَ»."
+   "why": "«لِاخْتِيَارِهِ الْحِسْبَةَ دُونَ الْمَعْصِيَةِ» — the line hangs «دُونَ» on an omitted ḥāl of «الْحِسْبَةَ», the engine on the maṣdar; both are said of «دُونَ».",
+   "cite": {
+    "file": "research/sources/mughni-al-labib-src.txt",
+    "line": 4879,
+    "ar": "وحالان فِي نَحْو رَأَيْت الْهلَال بَين السَّحَاب أَو فِي الْأُفق لِأَنَّهُمَا بعد معرفَة مَحْضَة"
+   },
+   "cite2": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 5776,
+    "ar": "والناصب له ما وقع فيه وهو المصدر نحو عجبت من ضربك زيدا يوم الجمعة عند الأمير أو الفعل نحو ضربت زيدا يوم الجمعة أمام الأمير أو الوصف نحو أنا ضارب زيدا اليوم عندك"
+   },
+   "cite_note": "cite: a ẓarf after a definite noun is its ḥāl, as the line has it; cite2: what happens in the ẓarf puts it in naṣb, a maṣdar or a verb, as the engine has it"
   },
   {
    "engine": "taalluq",
@@ -290,7 +346,18 @@
    "sen": "s2",
    "word": "دُونَ",
    "verdict": "C",
-   "why": "«بِالِاجْتِهَادِ دُونَ الْقَطْعِ» — ḥāl, or hung on the maṣdar; both stand."
+   "why": "«بِالِاجْتِهَادِ دُونَ الْقَطْعِ» — ḥāl, or hung on the maṣdar; both stand.",
+   "cite": {
+    "file": "research/sources/mughni-al-labib-src.txt",
+    "line": 4879,
+    "ar": "وحالان فِي نَحْو رَأَيْت الْهلَال بَين السَّحَاب أَو فِي الْأُفق لِأَنَّهُمَا بعد معرفَة مَحْضَة"
+   },
+   "cite2": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 5776,
+    "ar": "والناصب له ما وقع فيه وهو المصدر نحو عجبت من ضربك زيدا يوم الجمعة عند الأمير أو الفعل نحو ضربت زيدا يوم الجمعة أمام الأمير أو الوصف نحو أنا ضارب زيدا اليوم عندك"
+   },
+   "cite_note": "cite: a ẓarf after a definite noun is its ḥāl, as the line has it; cite2: what happens in the ẓarf puts it in naṣb, a maṣdar or a verb, as the engine has it"
   },
   {
    "engine": "taalluq",
@@ -380,7 +447,13 @@
    "sen": "s9",
    "word": "مَعَ",
    "verdict": "C",
-   "why": "«يُكْرَهُ قَاعِدًا مَعَ الْقُدْرَةِ» — it may hang on «يُكْرَهُ» or on «قَاعِدًا»; the meaning is one."
+   "why": "«يُكْرَهُ قَاعِدًا مَعَ الْقُدْرَةِ» — it may hang on «يُكْرَهُ» or on «قَاعِدًا»; the meaning is one.",
+   "cite": {
+    "file": "research/sources/sharh-ibn-aqil-src.txt",
+    "line": 5776,
+    "ar": "والناصب له ما وقع فيه وهو المصدر نحو عجبت من ضربك زيدا يوم الجمعة عند الأمير أو الفعل نحو ضربت زيدا يوم الجمعة أمام الأمير أو الوصف نحو أنا ضارب زيدا اليوم عندك"
+   },
+   "cite_note": "a maṣdar, a verb and a descriptive noun each govern the ẓarf: both words named here can carry it"
   },
   {
    "engine": "jumla",
