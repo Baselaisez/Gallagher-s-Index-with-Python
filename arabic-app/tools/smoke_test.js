@@ -11753,8 +11753,26 @@ if (!CHROME) {
     if (bad.length) throw new Error(bad.join(' | '));
   });
 
+  // (v379-BAL) the figure model's file and the switch, handed to one reading and taken back: the page itself carries neither
+  const FIG379 = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../content/models/figure_model.json'), 'utf8'));
+  const withFig379 = async (fn) => { await page.evaluate(m => { FigurePredictor._m379 = m; FigurePredictor.SHOWN379 = true; }, FIG379); try { return await page.evaluate(fn); } finally { await page.evaluate(() => { FigurePredictor._m379 = null; FigurePredictor.SHOWN379 = false; }); } };
+  await check('v379-BAL the figure shortlist is off the page: no badge on any sentence, no card in the Learning lab, no weight in the page; the exact reading and its lab stand', async () => {
+    const r = await page.evaluate(() => { const o = { shown: FigurePredictor.SHOWN379, w: typeof FIGURE_MODEL === 'undefined' ? 'none' : FIGURE_MODEL, m: FigurePredictor.model() };
+      const say = t => { conjState.lab = 'badi'; conjState.badi = t; openConjugator(); const x = document.getElementById('badiOut'); return { badge: x.querySelectorAll('.fp-badge').length, badi: x.querySelectorAll('.badi').length }; };
+      const was = [conjState.lab, conjState.badi];
+      try { o.tibaq = say('يُحْيِي وَيُمِيتُ'); o.plain = say('جَاءَ زَيْدٌ إِلَى الْمَدْرَسَةِ'); conjState.lab = 'learn'; openConjugator(); o.cards = document.querySelectorAll('#learnOut .learn-card').length; o.fig = document.getElementById('learnOut').textContent.includes(ui().learnFigTitle); o.intro = [L.en.learnIntro, L.tr.learnIntro].some(x => /These three|Bu üçü/.test(x)); }
+      finally { [conjState.lab, conjState.badi] = was; closeSheet(); }
+      return o; });
+    if (r.shown || r.w || r.m) throw new Error('the switch, the weight: ' + JSON.stringify(r).slice(0, 300));
+    if (r.tibaq.badge || r.plain.badge || !r.tibaq.badi) throw new Error('the badge is gone, the exact reading of the ṭibāq stays: ' + JSON.stringify([r.tibaq, r.plain]));
+    if (r.cards !== 2 || r.fig || r.intro) throw new Error('the Learning lab shows the two models that speak, and does not say «three»: ' + JSON.stringify([r.cards, r.fig, r.intro]));
+  });
+
   await check('the figure model says what it is and is measured: trained on the Talkhis\'s framed sentences, held out BY CHAPTER, its top-3 above the floor; the shortlist wears the 🧠 badge and puts the tibaq on a tibaq', async () => {
-    const r = await page.evaluate(() => { const m = FigurePredictor.model(); const rows = SentenceAnalyzer.analyze('يُحْيِي وَيُمِيتُ'); const p = FigurePredictor.predict(rows);
+    /* (v379-BAL) the shortlist is OFF the page and its weight is no longer embedded: on 839 examples of four balāgha books the model never saw, the book's figure is among its three best 9.7 % of the
+       time against 39.6 % for the three commonest figures named blindly, and what the badge drew was right on 9 of 52. The code, the trainer and the file stay, so this check hands the file's weight
+       and the switch in for its own reading and puts both back; what the reader sees now is read by «v379-BAL the figure shortlist is off the page». */
+    const r = await withFig379(() => { const m = FigurePredictor.model(); const rows = SentenceAnalyzer.analyze('يُحْيِي وَيُمِيتُ'); const p = FigurePredictor.predict(rows);
       return { m: !!m, pos: m && m.positives, ch: m && m.heldOut.byChapter, top3: m && m.heldOut.top3, f1: m && m.heldOut.f1, top: p && p.top.map(x => x.kind), badge: /learn-badge/.test(FigurePredictor.badge(rows)) }; });
     if (!r.m) throw new Error('no figure model is embedded');
     if (r.pos < 60 || r.ch < 6) throw new Error('trained on the framed sentences, held out by chapter (64 framed, 8 chapters at v174 — floors under the measurement): ' + r.pos + ' / ' + r.ch);
@@ -11838,14 +11856,15 @@ if (!CHROME) {
       /* (v368 merge, 2026-12-03) the shortlist is GATED since v368-ML: 103 framed sentences over 32 kinds cannot carry three guesses (held-out top-3 22.3 % against 20.4 % for the
          three commonest kinds named blindly), so a kind is drawn only where the model met it in ≥ 5 framed sentences AND gives it ≥ 0.5 — else no badge at all. This check read
          «one badge, three chips»; it now reads the gate itself on the same sentence: the model still ranks three kinds, the badge draws exactly the kinds the gate passes
-         (none here: tibāq is given 0.4…), and a drawn badge says what the gate is. */
-      r = await page.evaluate(() => { const rows = SentenceAnalyzer.analyze(conjState.badi), p = FigurePredictor.predict(rows), sh = p ? FigurePredictor.shown368(p) : [], C = (FigurePredictor.model() || {}).counts || {};
+         (none here: tibāq is given 0.4…), and a drawn badge says what the gate is.
+         (v379-BAL) the shortlist is off the page (see withFig379 above): the gate is read with the file's weight and the switch handed in, on the sentence drawn afresh. */
+      r = await withFig379(() => { renderBadiOut(); const rows = SentenceAnalyzer.analyze(conjState.badi), p = FigurePredictor.predict(rows), sh = p ? FigurePredictor.shown368(p) : [], C = (FigurePredictor.model() || {}).counts || {};
         const b = document.querySelector('#badiOut .fp-badge');
         return { badge: document.querySelectorAll('#badiOut .fp-badge').length, chips: document.querySelectorAll('#badiOut .fp-badge .ts-chip').length, top: p ? p.top.length : 0, shown: sh.length,
           gateOk: sh.every(x => (C[x.kind] || 0) >= 5 && x.p >= 0.5) && (p ? p.top : []).filter(x => (C[x.kind] || 0) >= 5 && x.p >= 0.5).length === sh.length, says: !b || b.textContent.includes(ui().figureGuessGate368) }; });
       if (r.top !== 3 || r.badge !== (r.shown ? 1 : 0) || r.chips !== r.shown || !r.gateOk || !r.says) throw new Error('the Badiʿ lab shortlist: ' + JSON.stringify(r));
       await page.evaluate(() => { conjState.lab = 'learn'; openConjugator(); }); await page.waitForSelector('#learnOut .learn-card', { state: 'attached', timeout: 6000 });
-      r = await page.evaluate(() => document.querySelectorAll('#learnOut .learn-card').length); if (r < 3) throw new Error('the Learning lab shows three learned things: ' + r);
+      r = await page.evaluate(() => document.querySelectorAll('#learnOut .learn-card').length); if (r !== 2) throw new Error('the Learning lab shows two learned things (three until v379-BAL took the figure shortlist off the page): ' + r);
       await page.evaluate(() => openGames()); await page.waitForTimeout(400);
       const r7 = await page.evaluate(() => ['gTaqsim', 'gTafriq', 'gMubalagha'].map(id => { const c = document.getElementById(id); return c && !c.disabled; }));
       if (!r7.every(Boolean)) throw new Error('the three games on the hub: ' + JSON.stringify(r7));
@@ -22955,7 +22974,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
   // fix-list items as shipped, a typed sentence's closed class / noun-or-verb arbitration / «نحو», the held-out score shipped with the model.
   await check('v368-ML — the models match the corpus (IrabModel, bāb, figure: a stale one names the refit chain); the muṣḥaf\'s letters are read as letters (ٱ ٰ ۧ ۥ ۦ ۟ — «ٱلدُّنْيَا» no longer overflows the stack) and written back as received; prev-bare is silent after a verb and the bāb model carries the radicals\' classes; a typed sentence spells its particles as the shelf does (وَهُوَ، ذٰلِكَ، وَقَدْ، لِأَنَّهُ، أَنْ / أَنَّ by the typed hamza), reads غير / جمع as the nouns they are, «نَحْوُ» as the khabar it is; the held-out score rides with the model; the figure shortlist is gated', async () => {
     const cp = require('child_process'), crypto = require('crypto'), pathx = require('path');
-    const r = await page.evaluate(() => {
+    const r = await page.evaluate((FIG379) => {
       const N = x => String(x || '').normalize('NFC'); const bad = []; const o = {};
       // 1 · the guards
       const s = ModelGuard368.status(); o.guard = { irab: s.irab, bab: s.bab, fig: { has: s.figure.has, labelled: s.figure.labelled, line: s.figure.line }, refit: s.refit };
@@ -23004,16 +23023,18 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       o.learner = { jumalF: g('full', 'jumal-al-tadrib', 0), jumalE: g('endings', 'jumal-al-tadrib', 0), kafF: g('full', 'al-kafiya', 60), kafE: g('endings', 'al-kafiya', 60), talF: g('full', 'talkhis-al-miftah', 60), talE: g('endings', 'talkhis-al-miftah', 60) };
       // 5 · the held-out score rides with the model
       { const t0 = performance.now(); const cv = IrabModel._cv; const ms = performance.now() - t0; const M = IRAB_MODEL.cv || {}; const sh = IrabModel.shippedCv368(); o.cv = { ms: Math.round(ms), shipped: !!(sh && sh.shipped && sh.top1 === M.top1) /* an earlier check may have walked the folds afresh (it nulls _cv): the shipped score is asked for itself */, same: !!cv && cv.top1 === M.top1 && cv.top2 === M.top2 && cv.n === M.n && cv.folds === M.folds, top1: cv && cv.top1, top2: cv && cv.top2, folds: cv && cv.folds }; }
-      // 6 · the figure shortlist is gated
-      { const fig = t => { const rows = SentenceAnalyzer.analyze(t); const p = FigurePredictor.predict(rows); return [FigurePredictor.shown368(p).map(x => x.kind).join(','), FigurePredictor.badge(rows).length > 0]; };
+      // 6 · the figure shortlist is gated — (v379-BAL) it is off the page now: the gate is read with the file's weight and the switch handed in, and both are taken back
+      FigurePredictor._m379 = FIG379; FigurePredictor.SHOWN379 = true; try { const fig = t => { const rows = SentenceAnalyzer.analyze(t); const p = FigurePredictor.predict(rows); return [FigurePredictor.shown368(p).map(x => x.kind).join(','), FigurePredictor.badge(rows).length > 0]; };
         o.fig = { tibaq: fig('يُحْيِي وَيُمِيتُ'), plain: fig('جَاءَ زَيْدٌ إِلَى الْمَدْرَسَةِ'), base: (FigurePredictor.model().heldOut || {}).majorityTop3, top3: FigurePredictor.model().heldOut.top3, gateEn: L.en.figureGuessGate368, gateTr: L.tr.figureGuessGate368 }; }
-      o.bad = bad; return o; });
+      finally { FigurePredictor._m379 = null; FigurePredictor.SHOWN379 = false; }
+      o.bad = bad; return o; }, FIG379);
     const J = JSON.stringify;
     const REFIT = ' — a shipped model does not match the corpus: run the refit chain  ' + r.guard.refit;
     if (!r.guard.irab.ok) throw new Error('IrabModel ' + J(r.guard.irab) + REFIT);
     const babSig = JSON.parse(cp.execSync('python3 tools/ml/train_bab.py --sig', { cwd: pathx.join(__dirname, '..'), encoding: 'utf8' }));
     if (!r.guard.bab.has || r.guard.bab.has.sig !== babSig.sig || r.guard.bab.has.roots !== babSig.roots) throw new Error('bāb model ' + J([r.guard.bab.has, babSig]) + REFIT);
     const figSig = crypto.createHash('sha1').update(r.guard.fig.line, 'utf8').digest('hex').slice(0, 12);
+    r.guard.fig.has = FIG379.corpus || null;   // (v379-BAL) the weight is no longer in the page: the FILE is held against the corpus
     if (!r.guard.fig.has || r.guard.fig.has.sig !== figSig || r.guard.fig.has.labelled !== r.guard.fig.labelled) throw new Error('figure model ' + J([r.guard.fig.has, figSig, r.guard.fig.labelled]) + REFIT);
     if (r.crash.length) throw new Error('a received letter stopped the engine: ' + J(r.crash.slice(0, 6)));
     if (r.rasm.toks < 15 || r.rasm.back !== r.rasm.toks) throw new Error('the corpus\'s rasm tokens fold and come back letter for letter (15 at v368: ٱلصَّٰدِقِينَ، إِبْرَٰهِۧمَ، رَبُّهُۥ، نَفْسِهِۦ، وَقَالُوٓا۟، فِى، هِىَ …): ' + J(r.rasm));

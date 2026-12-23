@@ -213,6 +213,11 @@ def build_grammar(grammar_dir: Path):
     return notes
 
 
+def figure_shown379():
+    """(v379-BAL) the page's own switch: `static SHOWN379 = true` in FigurePredictor puts the figure model's weight back into the build."""
+    return "static SHOWN379 = true;" in (ROOT / "prototype/reader.html").read_text(encoding="utf-8")
+
+
 def js(name, value, parse=False):
     """a JS constant. parse=True emits JSON.parse("…") instead of the literal. Node parses the JSON string about a third
     faster (529 vs 747 ms for the 24 MB STORIES), but the whole page in Chromium at 4x CPU throttling booted LATER with it
@@ -676,7 +681,8 @@ def main():
         js("STORIES", stories),
         js("GRAMMAR", grammar),
         js("BAB_MODEL", json.loads((ROOT / "content/models/bab_model.json").read_text(encoding="utf-8")) if (ROOT / "content/models/bab_model.json").exists() else None),
-        js("FIGURE_MODEL", json.loads((ROOT / "content/models/figure_model.json").read_text(encoding="utf-8")) if (ROOT / "content/models/figure_model.json").exists() else None),
+        # (v379-BAL) the figure model's weight rides only while the page shows its shortlist (FigurePredictor.SHOWN379 in the template) — off since its reading on four held-out balāgha books
+        js("FIGURE_MODEL", json.loads((ROOT / "content/models/figure_model.json").read_text(encoding="utf-8")) if figure_shown379() and (ROOT / "content/models/figure_model.json").exists() else None),
         # (wave 136) the IrabModel's weights, fitted by tools/gen_irab_model.js and gated against a fresh fit; the reader
         # reads them only when their corpus signature is its own (the single-package hadith reader trains as before)
         js("IRAB_MODEL", json.loads((ROOT / "content/models/irab_model.json").read_text(encoding="utf-8")) if (ROOT / "content/models/irab_model.json").exists() else None),
