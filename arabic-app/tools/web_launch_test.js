@@ -211,7 +211,7 @@ async function packChecks(browser, server, base) {
   // the shelf, through both ways of unpacking; a tapped story's own file before any pack
   for (const own of [false, true]) { const c = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' }); await c.addInitScript(own => { try { localStorage.setItem('qissa-welcomed', '1'); } catch (e) {} if (own) delete window.DecompressionStream; }, own);
     const p = await c.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 200))); server.log.length = 0; try { await p.goto(base + 'reader.html', { waitUntil: 'commit' }); await p.waitForSelector('.lib-card:not(.skel)'); await lateIn(p);
-      const r = await shelfEqual(p), i1 = server.log.findIndex(x => /^data\/o\d/.test(x)), i2 = server.log.findIndex(x => /^data\/p\d/.test(x)); ok(`packs: all ${r.n} stories on the page equal the repository reader's, key order too (${own ? 'the reader\'s own unpacker' : 'DecompressionStream'})`, !r.bad.length && r.n === Object.keys(shelfHashes()).length && !errs.length && await p.evaluate(o => (typeof DecompressionStream === 'undefined') === o, own), r.bad.slice(0, 5).join(' ') + errs.join(' | '));
+      const r = await shelfEqual(p), i1 = server.log.findIndex(x => /^data\/o\d/.test(x)), i2 = server.log.findIndex(x => /^data\/p\d/.test(x)); ok(`packs: all ${r.n} stories on the page equal the repository reader's, key order too (${own ? 'the reader\'s own unpacker' : 'DecompressionStream'})`, !r.bad.length && r.n === Object.keys(shelfHashes()).length && !errs.length && await p.evaluate(o => (typeof DecompressionStream === 'undefined') === o, own), r.bad.slice(0, 5).join(' ') + errs.join(' | ') + (r.n === Object.keys(shelfHashes()).length ? '' : ` the bundle has ${r.n} stories, the source tree beside this test ${Object.keys(shelfHashes()).length}: run it from the tree the bundle was built from`));
       if (!own) ok('packs: the first story comes from its own small file, before the packs', i1 >= 0 && i1 < i2, i1 + ' ' + i2);
       if (!own) { const g = await p.evaluate(() => { const o = {}; for (const k of ['IRAB_MODEL', 'INSAF', 'ILAL', 'ISTILAH372', 'USUL', 'BAB_MODEL', 'FIGURE_MODEL', 'ISHTIQAQ_LAW', 'ALFIYYA_JSON', 'AMTHAL', 'ALFCOURSE358', 'ALFTEXT371', 'IZTEXT371', 'IBARI365', 'SILA365', 'JANA365', 'HURUF371', 'QATR368', 'TASHKIL369', 'TASHKIL369_T', 'TASHKIL369_F', 'TASHKIL369_E', 'GRAMMAR', 'CATECHISM']) o[k] = JSON.stringify((0, eval)(k)); return o; }), src = fs.readFileSync(path.join(__dirname, '../prototype/reader.html'), 'utf8'), no = Object.keys(g).filter(k => { const a = src.indexOf('\nconst ' + k + ' = '); if (a < 0) return true; const e = src.indexOf('\n', a + 1), t = src.slice(a + k.length + 10, e).replace(/;$/, ''); return JSON.stringify(t.startsWith('JSON.parse(') ? JSON.parse(JSON.parse(t.slice(11, -1))) : JSON.parse(t)) !== g[k]; }); ok('packs: the grammar and the engines\' tables equal the repository reader\'s (24 tables)', !no.length, no.join(' ')); }
     } finally { await c.close(); } }
@@ -270,11 +270,11 @@ async function prevChecks(browser, server, base, prev) {
     document.addEventListener('securitypolicyviolation', e => window.__csp372.push(e.violatedDirective + ' ' + e.blockedURI + ' ' + (e.sourceFile || '') + ':' + (e.lineNumber || '')));
     try { localStorage.setItem('qissa-welcomed', '1'); } catch (e) {}
   });
-  const errs = [], csp = [], badReq = [];
+  const errs = [], csp = [], badReq = [], UNSEEN = 'pictures/launch-test-0000000002.png';   // the one request this test makes in order to see it fail (offline, a picture never seen); its own failure is no finding, every other one is
   const watch = p => {
     p.on('pageerror', e => errs.push('pageerror ' + String(e).slice(0, 300)));
-    p.on('console', m => { if (m.type() === 'error') errs.push('console ' + m.text().slice(0, 300)); if (/Content Security Policy/i.test(m.text())) csp.push(m.text().slice(0, 300)); });
-    p.on('requestfailed', q => { const f = q.failure() && q.failure().errorText; if (!/ERR_INTERNET_DISCONNECTED|ERR_ABORTED/.test(f || '')) badReq.push(q.url() + ' ' + f); });
+    p.on('console', m => { if (m.type() === 'error' && !((m.location() || {}).url || '').endsWith('/' + UNSEEN)) errs.push('console ' + m.text().slice(0, 300)); if (/Content Security Policy/i.test(m.text())) csp.push(m.text().slice(0, 300)); });
+    p.on('requestfailed', q => { const f = q.failure() && q.failure().errorText; if (!/ERR_INTERNET_DISCONNECTED|ERR_ABORTED/.test(f || '') && !q.url().endsWith('/' + UNSEEN)) badReq.push(q.url() + ' ' + f); });
     p.on('response', r => { if (r.status() >= 400) badReq.push(r.url() + ' ' + r.status()); });
   };
   const page = await ctx.newPage(); watch(page);
