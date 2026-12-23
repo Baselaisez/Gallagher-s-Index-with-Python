@@ -501,6 +501,7 @@
   .elo-map .em-bar { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
   .elo-map .em-bar span { display: block; height: 100%; border-radius: 4px; background: var(--accent); }
   .elo-map .em-row.weak .em-bar span { background: var(--lvl4); }
+  .elo-map .em-new380 { color: var(--ink-soft); }
   .elo-map .em-n { text-align: end; font-variant-numeric: tabular-nums; }
   .elo-map .btn { margin-top: var(--s2); min-height: 44px; width: 100%; }
   .coach .co-row { display: flex; align-items: center; gap: .5rem; font-size: .72rem; margin: .15rem 0; }
@@ -4348,6 +4349,7 @@ const L = {
         modeHint_medium:"Fewer vowels and no sentence translation — you build the sentence from each word's meaning beneath it.",
         modeHint_hard:"Arabic only. Tap a word to see what it means.",
         peek:"Show meaning",
+        /* (v380-ID) */ rc380New:"You have not tried this yet.", rc380More:"A good next round.", rc380Coach:"Nothing is waiting for review. A good next round: {a}.", mapNew380:"not tried yet", mapLead380:"Your rating in each science, moved by every answer you give in the games.", mapGo380:"Practise: {a}",
         formChip:"Form", rootChip:"root:", pluralChip:"pl.",
         searchBtn:"Search", searchTitle:"Search the corpus",
         searchPlaceholder:"Arabic, a root, or a meaning\u2026",
@@ -4798,6 +4800,7 @@ const L = {
         modeHint_medium:"Hareke azalır, cümle tercümesi kalkar — cümleyi her kelimenin altındaki manadan siz kurarsınız.",
         modeHint_hard:"Sadece Arapça. Manası için kelimeye dokunun.",
         peek:"Manayı göster",
+        /* (v380-ID) */ rc380New:"Bunu henüz denemedin.", rc380More:"Sırada iyi bir tur.", rc380Coach:"Tekrar bekleyen yok. Sıradaki iyi tur: {a}.", mapNew380:"henüz denenmedi", mapLead380:"Her ilimdeki puanın; oyunlarda verdiğin her cevap onu oynatır.", mapGo380:"Çalış: {a}",
         formChip:"Bâb", rootChip:"kök:", pluralChip:"çoğ.",
         searchBtn:"Ara", searchTitle:"Metinlerde ara",
         searchPlaceholder:"Arapça, bir kök yahut bir mana\u2026",
@@ -7104,6 +7107,7 @@ class EloModel {
     const e = this.expected(state.elo[area], ri);
     const s = correct ? 1 : 0;
     state.elo[area] = Math.round(state.elo[area] + this.K * (s - e));
+    if (state.elo[area] === 1200) state.elo[area] += s ? 1 : -1;   // (v380-ID) never back on the start value itself: that one means «not tried yet»
     Xp.answer(!!correct);   // wave 79: every graded answer earns, and counts toward the day's task
     if (itemKey) {
       const k = area + "|" + itemKey;
@@ -7124,8 +7128,19 @@ class EloModel {
     if (state.eloHist.length > 90) state.eloHist.shift();
     localStorage.setItem("qissa-elo-hist", JSON.stringify(state.eloHist));
   }
+  // (v380-ID) A rating still at its start value says nothing: that science is «not tried yet», never «the weakest». And one science alone is not the
+  // weakest of anything: weakest() names one only where two or more have been tried, else null.
+  static tried(a){ return state.elo[a] !== 1200 || state.eloHist.some(h => h && h[a] != null && h[a] !== 1200); }
   static weakest(){
-    return this.AREAS.reduce((a, b) => (state.elo[b] < state.elo[a] ? b : a));
+    const t = this.AREAS.filter(a => this.tried(a));
+    return t.length < 2 ? null : t.reduce((a, b) => (state.elo[b] < state.elo[a] ? b : a));
+  }
+  // where to go next, for every place that advises: first what the answers show to be hard (below the start value), then what was not tried yet, then
+  // the rest, lowest first. Balāgha untried waits until level 4: its questions stand at level 5 and above.
+  static order380(){
+    const t = this.AREAS.filter(a => this.tried(a)).sort((a, b) => state.elo[a] - state.elo[b]), low = t.filter(a => state.elo[a] < 1200);
+    const fresh = this.AREAS.filter(a => !t.includes(a)), wait = fresh.filter(a => a === "balagha" && (state.myLevel || 1) < 4);
+    return [...low, ...fresh.filter(a => !wait.includes(a)), ...t.filter(a => !low.includes(a)), ...wait];
   }
   // the level whose expected success is ~0.75 for this learner:
   // solve expected(rl, ri) = t for ri, then map back to a 1-6 level.
@@ -7143,6 +7158,10 @@ class EloModel {
       .sort((a, b) => a.k - b.k).map(x => x.c);
   }
 }
+
+// (v380-ID) one table: the exercise of each science, wherever the app names one (the hub's card, «Pekiştir», the coach, the map of the sciences).
+// The starters run on a tap only; they are late code (v374-WEB), and a tap waits for it.
+const RECO380 = { vocab: ["gCloze", "✏️", () => startCloze()], sarf: ["gSarf", "⚙️", () => startSarfGame()], nahw: ["gTahlil", "🎓", () => startTahlil()], adad: ["gAdad", "🔢", () => startAdadGame()], balagha: ["gWajh", "🎭", () => startWajh()] };
 
 // The harness keeps the whole round's state in G, and every render flows
 // through draw() — so a detour into a grammar note or an i'rab sheet can
@@ -44170,13 +44189,14 @@ function openStats(){
 // (v317 · design handoff 8) The map of the sciences: the learner's live Elo rating in each area, read from state.elo
 // and nothing else, the weakest one marked, and one button that starts a drill there — the coach's own route.
 function eloMapHtml(){
-  const weak = EloModel.weakest();
+  const weak = EloModel.weakest(), go = weak || hubRecoPick().weak;   /* (v380-ID) */
   const lo = 900, hi = Math.max(1400, ...EloModel.AREAS.map(a => state.elo[a]));
-  const rows = EloModel.AREAS.map(a => { const v = state.elo[a], pct = Math.round(Math.min(100, Math.max(6, (v - lo) / (hi - lo) * 100)));
+  const rows = EloModel.AREAS.map(a => { if (!EloModel.tried(a)) return `<div class="em-row" data-area="${a}"><span class="em-a">${ui().coachAreas[a]}</span><span class="em-new380">${ui().mapNew380}</span><b class="em-n">–</b></div>`;   /* (v380-ID) no rating yet: no bar, no number */
+    const v = state.elo[a], pct = Math.round(Math.min(100, Math.max(6, (v - lo) / (hi - lo) * 100)));
     return `<div class="em-row${a === weak ? " weak" : ""}" data-area="${a}"><span class="em-a">${ui().coachAreas[a]}${a === weak ? ` <small>${ui().mapWeak}</small>` : ""}</span>
       <span class="em-bar" role="meter" aria-valuemin="${lo}" aria-valuemax="${hi}" aria-valuenow="${v}" aria-label="${escapeAttr(ui().coachAreas[a])}"><span style="width:${pct}%"></span></span><b class="em-n">${v}</b></div>`; }).join("");
-  return `<section class="elo-map"><h4>${ui().mapTitle}</h4><p class="ref-intro">${ui().mapLead}</p>${rows}
-    <button class="btn primary" id="eloMapGo" data-area="${weak}">${ui().mapGo.replace("{a}", ui().coachAreas[weak])}</button></section>`;
+  return `<section class="elo-map"><h4>${ui().mapTitle}</h4><p class="ref-intro">${weak ? ui().mapLead : ui().mapLead380}</p>${rows}
+    <button class="btn primary" id="eloMapGo" data-area="${go}">${(weak ? ui().mapGo : ui().mapGo380).replace("{a}", ui().coachAreas[go])}</button></section>`;
 }
 // A verb card asks for cells of the Muhtelife; a word card asks for a meaning.
 // A round asks SEVERAL cells, not one: recalling a single form lets the reader
@@ -44209,15 +44229,13 @@ function verbPrompt(card){
 // show. Priority order is the learning science's: due reviews beat
 // everything (spacing), fading words next (retrieval before forgetting),
 // then a round in the weakest area (desirable difficulty).
-const COACH_GAME = { vocab: () => startCloze(), sarf: () => startSarfGame(),
-                     nahw: () => startTahlil(), adad: () => startAdadGame(),
-                     balagha: () => startAlaqa() };   // (v317) the fifth area had no drill here and fell through to vocabulary
+const COACH_GAME = Object.fromEntries(Object.entries(RECO380).map(([a, r]) => [a, r[2]]));   // (v380-ID) the hub's own table: balāgha had another game here
 function coachPlan(st){
   const nf = fadingWords(3).length;
   if (st.due) return { msg: ui().coachReview.replace("{n}", st.due), act: "review" };
   if (nf) return { msg: ui().coachFading.replace("{n}", nf), act: "game", area: "vocab" };
-  const weak = EloModel.weakest();
-  const msg = (state.deck.length ? ui().coachWeak : ui().coachFresh)
+  const { weak, why } = hubRecoPick();   /* (v380-ID) the hub's own pick, and «weakest» only where it is */
+  const msg = (why !== "weak" ? ui().rc380Coach + (why === "new" ? " " + ui().rc380New : "") : state.deck.length ? ui().coachWeak : ui().coachFresh)
     .replace("{a}", ui().coachAreas[weak]);
   return { msg, act: "game", area: weak };
 }
@@ -44225,7 +44243,7 @@ function coachHtml(st){
   const plan = coachPlan(st);
   const max = Math.max(...EloModel.AREAS.map(a => state.elo[a]), 1400);
   const bars = EloModel.AREAS.map(a => {
-    const pct = Math.round(Math.min(100, Math.max(6, (state.elo[a] - 900) / (max - 900) * 100)));
+    const pct = !EloModel.tried(a) ? 0 : Math.round(Math.min(100, Math.max(6, (state.elo[a] - 900) / (max - 900) * 100)));   /* (v380-ID) not tried: no bar */
     // the last month of daily snapshots as a whisper of a line
     const hist = state.eloHist.slice(-30).map(h => h[a]).filter(v => v != null);
     let spark = "";
@@ -44237,7 +44255,7 @@ function coachHtml(st){
     }
     return `<div class="co-row"><span class="co-a">${ui().coachAreas[a]}</span>
       <span class="co-bar"><span style="width:${pct}%"></span></span>${spark}
-      <span class="co-n">${state.elo[a]}</span></div>`;
+      <span class="co-n">${EloModel.tried(a) ? state.elo[a] : "–"}</span></div>`;
   }).join("");
   return `<div class="coach">
     <div class="co-head">\u{1F9ED} ${ui().coachTitle}</div>
@@ -54648,26 +54666,27 @@ function goalCardHtml(){
     <span class="goal-xp"><b>+${Xp.today()}</b><span>${ui().xpLbl} · ${ui().xpToday}</span></span></button>`;
 }
 // the hub's two cards above the shelves: the day's task (graded answers today) and the coach's recommendation
-// the coach's pick — the weakest area's game; one function so the hub card and the Today card (v338) can never disagree
+// the coach's pick; one function so the hub card and the Today card (v338) can never disagree. `why`: «weak» only where the answers say so
+// (EloModel.weakest), «new» for a science not tried yet, «more» for any other.
 function hubRecoPick(){
-  const RECO = { vocab: ["gCloze", "✏️"], sarf: ["gSarf", "⚙️"], nahw: ["gTahlil", "🎓"], adad: ["gAdad", "🔢"], balagha: ["gWajh", "🎭"] };
-  // the weakest area first; an area whose game this scope cannot feed yields to the next-weakest
-  const order = EloModel.AREAS.slice().sort((a, b) => state.elo[a] - state.elo[b]);
+  const RECO = RECO380;
+  // an area whose game this scope cannot feed yields to the next in order
+  const order = EloModel.order380();
   const fresh376 = !Object.values(state.progress || {}).some(p => Object.keys(p).length >= 4);   /* (v376-GAM) the cloze asks only sentences already read: a new reader was sent to a closed game */
   const weak = order.find(a => { if (a === "vocab" && fresh376) return false; const n = GameFactory.supplyKnown(RECO[a][0]); return n === null || n === undefined || n >= 1; }) || order[0];
   const [gid, em] = RECO[weak] || RECO.vocab;
   const title = { gCloze: ui().clozeGame, gSarf: ui().sarfGame, gTahlil: ui().tahlil, gAdad: ui().adadGame, gWajh: ui().wajhGame }[gid];
-  return { gid, em, weak, title };
+  return { gid, em, weak, title, why: weak === EloModel.weakest() ? "weak" : EloModel.tried(weak) ? "more" : "new" };
 }
 function hubTaskHtml(){
   const n = Math.min(Xp.TASK_N, Xp.answersToday()), done = Xp.taskDone() || n >= Xp.TASK_N;
-  const { gid, em, weak, title } = hubRecoPick();
+  const { gid, em, weak, title, why } = hubRecoPick();
   return `<div class="hub-task${done ? " done" : ""}" id="hubTask"><span class="ht-i">${IconSet.svg(done ? "checkc" : "gift", true)}</span>
       <span class="ht-main"><span class="ht-row"><span>${ui().hubTask.replace("{n}", Xp.TASK_N)}</span><span>${n}/${Xp.TASK_N}</span></span>
       <span class="ht-bar"><span style="width:${Math.round(100 * n / Xp.TASK_N)}%"></span></span>
       <span class="ht-sub">${done ? ui().hubTaskDone : ui().hubTaskSub.replace("{x}", Xp.TASK_XP)}</span></span></div>
     <button class="hub-reco" id="hubReco" data-game="${gid}"><span class="hr-i">${em}</span>
-      <span class="hr-main"><span class="hr-k">${ui().hubReco} · ${ui().coachAreas[weak]}</span><span class="hr-t">${title}</span><span class="hr-d">${gid === "gCloze" ? ui().hubRecoDesc : ui().jy376Reco /* (v376-GAM) only the cloze ranks by expected success */}</span></span>
+      <span class="hr-main"><span class="hr-k">${ui().hubReco} · ${ui().coachAreas[weak]}</span><span class="hr-t">${title}</span><span class="hr-d">${why === "new" ? ui().rc380New : why === "more" ? ui().rc380More : gid === "gCloze" ? ui().hubRecoDesc : ui().jy376Reco /* (v376-GAM) only the cloze ranks by expected success */}</span></span>
       <span class="hr-go">${IconSet.svg("play", true)}</span></button>`;
 }
 function bindHubTask(){
@@ -55105,7 +55124,7 @@ const RuleDay344 = {
   // deterministic for the day: the date seeds the choice; a note shown in the 14 days before today is left out
   pick(dateKey){ const lv = state.myLevel || 0; if (!lv) return null; dateKey = dateKey || todayKey(); const d = this.load();
     const from = dayShift344(dateKey, -14), recent = id => d.seen[id] && d.seen[id] < dateKey && d.seen[id] >= from;
-    const first = hubRecoPick().weak, order = [first].concat(EloModel.AREAS.slice().sort((a, b) => state.elo[a] - state.elo[b]).filter(a => a !== first));
+    const first = hubRecoPick().weak, order = [first].concat(EloModel.order380().filter(a => a !== first));   /* (v380-ID) */
     for (const area of order) {
       const all = this.candidates(area, lv); if (!all.length) continue;
       const pool = all.filter(id => !recent(id)); const ids = pool.length ? pool : all;

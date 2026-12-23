@@ -3703,13 +3703,14 @@ if (!CHROME) {
       const exp = EloModel.expected(1200, EloModel.itemRating(3));
       state.elo = { vocab: 1200, sarf: 1200, nahw: 1200, adad: 1200, balagha: 1200 };   // every area the model tracks — a reset that drops one leaves NaN for a later check (CI, v218)
       localStorage.removeItem('qissa-elo');
-      return { before, up, down, tgt, exp, weakestWorks: !!EloModel.weakest() };
+      state.elo.nahw = 1100; state.elo.sarf = 1150; const weakestWorks = EloModel.weakest() === 'nahw'; state.elo.nahw = state.elo.sarf = 1200;   // (v380-ID) a science still at 1200 is not tried yet and is no longer named: two that moved are compared
+      return { before, up, down, tgt, exp, weakestWorks };
     });
     if (!(r.up > r.before)) throw new Error('a correct answer must raise the rating');
     if (!(r.down < r.up)) throw new Error('wrong answers must lower the rating');
     if (r.tgt < 1 || r.tgt > 6) throw new Error('target level out of range: ' + r.tgt);
     if (Math.abs(r.exp - 0.5) > 0.001) throw new Error('1200 vs L3 (1200) must be a coin flip, got ' + r.exp);
-    if (!r.weakestWorks) throw new Error('weakest() returned nothing');
+    if (!r.weakestWorks) throw new Error('weakest() does not name the lowest of two tried sciences');
   });
 
   await check('the coach reads the whole state and offers one next action', async () => {
@@ -27782,7 +27783,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
         if (my < 6 ? c[my] !== 36 || c[my + 1] !== 12 : c[6] !== 48) o.bad.push(nm + my + ' ' + JSON.stringify(c)); }
       state.myLevel = 0; o.none = Pick376.round(roleItems(), 8).length; const s1 = { tokens: [{ s: { full: 'جَاءَ' } }] }, s2 = { tokens: [{ s: { full: 'جاء' } }] }, s3 = { tokens: [{ s: { full: 'حَدَّثَنَا' } }, { s: { full: 'زَيْدٌ' } }] };
       const few = Pick376.round([{ sen: s1, a: 1 }, { sen: s1, a: 2 }, { sen: s2 }, { sen: s3 }], 3); o.few = [few.length, new Set(few.map(x => x.sen)).size]; o.first = Pick376.round([{ sen: s2 }, { sen: s3 }, { sen: s1 }], 1)[0].sen === s1; o.short = Pick376.round([{ sen: s1, a: 1 }, { sen: s1, a: 2 }], 8).length;
-      let cap = null; const R = runQuiz; runQuiz = c => { cap = c; }; state.myLevel = 2; startRoleGame(); runQuiz = R; o.rated = cap.items.every(it => cap.lvl(it) === Pick376.story(it.sen).level); openGames(); const h = document.getElementById('hubReco'); o.hub = !!h && (h.dataset.game === 'gCloze') === h.textContent.includes(ui().hubRecoDesc);
+      let cap = null; const R = runQuiz; runQuiz = c => { cap = c; }; state.myLevel = 2; startRoleGame(); runQuiz = R; o.rated = cap.items.every(it => cap.lvl(it) === Pick376.story(it.sen).level); openGames(); const h = document.getElementById('hubReco'); o.hub = !!h && (h.dataset.game === 'gCloze' && hubRecoPick().why === 'weak') === h.textContent.includes(ui().hubRecoDesc);   /* (v380-ID) the card gives the reason: this one only where the science is the weakest */
       } finally { CUR = cur; } return o; });
     if (r.bad.length || r.none !== 8 || String(r.few) !== '3,3' || !r.first || r.short !== 2 || !r.rated || !r.hub) throw new Error(JSON.stringify(r));
   });
@@ -28073,6 +28074,15 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
         let n = 0, hi = 0; for (let i = 0; i < 40; i++) { startSpot(); const c = caps.pop(); c.items.forEach(it => { n++; if (c.lvl(it) > 3) hi++; }); if (!i) o.spot = c.items.every(it => c.lvl(it) === GRAMMAR[it.noteId].level && c.area(it) === (/^(sarf|emsile)$/.test(GRAMMAR[it.noteId].group) ? 'sarf' : /^(nahw|awamil)$/.test(GRAMMAR[it.noteId].group) ? 'nahw' : 'balagha')); }
         o.n = n; o.hi = hi; startHizli(); const z = caps.pop(); o.tour = z.items.every(x => x.k === 'spot' ? z.area(x) === Spot380.area(x.it) && z.lvl(x) === x.it.st.level : z.area(x) === 'nahw'); } finally { runQuiz = R; } return o; });
     same380([r.end, r.spot, r.tour, r.n], [['nahw', true], true, true, 320], 'science and level'); if (r.hi * 10 >= r.n) throw new Error('above level 3: ' + r.hi + ' of ' + r.n); console.log('      v380-ID: above level 3: ' + r.hi + ' of ' + r.n);
+  });
+  await check('v380-ID — a science not tried yet is never «the weakest»: a new learner is told so in the hub, the coach and the map; a level 1 learner with 40 right answers in four sciences is never sent to balāgha; the three places name one exercise, and balāgha has the same one in all of them', async () => {
+    const r = await ID380(() => { const o = {}; state.uiLang = 'en'; state.myLevel = 1; state.deck = []; state.eloHist = []; state.eloItems = {}; const zero = () => EloModel.AREAS.forEach(a => { state.elo[a] = 1200; }); zero(); const U = ui(), body = () => sheetInner.textContent;
+      o.none = [EloModel.weakest(), hubRecoPick().why]; openGames(); o.hub = [document.getElementById('hubReco').textContent.includes(U.rc380New), document.getElementById('hubReco').textContent.includes(U.hubRecoDesc)];
+      openStats(); o.map = [document.querySelectorAll('.em-new380').length, document.querySelectorAll('.em-row.weak').length, body().includes(U.mapWeak), document.getElementById('eloMapGo').textContent === U.mapGo380.replace('{a}', U.coachAreas[document.getElementById('eloMapGo').dataset.area]), sheetInner.scrollWidth <= sheetInner.clientWidth + 1];
+      for (let i = 0; i < 40; i++) EloModel.update(['vocab', 'sarf', 'nahw', 'adad'][i % 4], 1, true);
+      const c = coachPlan({}); o.forty = [EloModel.weakest() === 'balagha', hubRecoPick().weak === 'balagha', c.area === 'balagha', c.act === 'game' && c.area !== hubRecoPick().weak && !fadingWords(3).length]; openStats(); o.one = [document.querySelectorAll('.em-new380').length, document.querySelector('.em-row[data-area="balagha"] .em-n').textContent];
+      state.elo.balagha = 1000; let hit = ''; const W = startWajh; startWajh = () => { hit = 'wajh'; }; try { openStats(); document.getElementById('eloMapGo').click(); } finally { startWajh = W; } o.same = [hubRecoPick().gid, hubRecoPick().why, hit]; return o; });
+    same380(r, { none: [null, 'new'], hub: [true, false], map: [5, 0, false, true, true], forty: [false, false, false, false], one: [1, '–'], same: ['gWajh', 'weak', 'wajh'] }, 'not tried yet');
   });
   // <<< v380-ID
   await check('no JS errors on page', async () => {
