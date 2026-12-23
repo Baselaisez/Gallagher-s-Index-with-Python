@@ -6475,13 +6475,17 @@ const Next380 = {
     if (b) b.addEventListener("click", () => { const s = STORIES.find(x => x.id === b.dataset.nx380); LESSON = null; if (s) openStory(s, storyStats(s).read > 0); }); },
 };
 /* 4) The block after the last sentence — append at the end of renderStory(), after the last chapter */
+// (v380-ID) what «Finish the story» also does, with the amount: read out with the button, brought up to date by every reading, gone when nothing is left.
+// Early code: the foot is drawn with it.
+function rest380(st, box){ const e = (box || storyEl).querySelector(".rd380"); if (!e) return; const { total, read } = storyStats(st);
+  if (read < total) e.textContent = ui().rd380All.replace("{n}", total - read); else { e.previousElementSibling.removeAttribute("aria-describedby"); e.remove(); } }
 function storyEndCta(st){
   const box = document.createElement("div");
   box.className = "story-end-cta";
   const { total } = storyStats(st);
   box.innerHTML = `<div class="sec-orn" aria-hidden="true"><i></i><b></b><i></i></div>
     <p>${ui().seEndOf} · ${total} ${ui().seSentences}<span class="se-n"></span></p>
-    <button class="btn primary" type="button">${ui().seFinish}</button>${Next378.done(st) ? "" : `<p class="rd380">${ui().rd380All}</p>`}`;   // (v380-ID) what the button does, said while something is unread
+    <button class="btn primary" type="button" aria-describedby="rd380">${ui().seFinish}</button><p class="rd380" id="rd380"></p>`; rest380(st, box);
   box.querySelector("button").addEventListener("click", () => Read380.story(st));
   // speed: the word walk is not on the render path — it fills in when the browser is idle
   (window.requestIdleCallback || (f => setTimeout(f, 200)))(() => {
@@ -6536,7 +6540,7 @@ function markRead(sen, ch){
   if (!prog[senId]) {
     prog[senId] = 1;
     localStorage.setItem("qissa-progress", JSON.stringify(state.progress));
-    countActivity("read");
+    countActivity("read"); rest380(CUR);
     // (v338) the read that finishes a chapter: counted for the Today card, and the chapter's foot offers its questions
     const chx = ch || (typeof sen === "string" ? null : ((SENTENCE_FLAT.find(f => f.sen === sen) || {}).ch || chapterOf(CUR, sen)));
     if (chx && chapterRead(CUR, chx)) { const t = rollDay(); t.chDone = (t.chDone || 0) + 1; lessonSave(t); refreshChapterMarks(CUR, chx); if (!Late374.code()) Chap376.fresh(CUR, chx); /* (v376-GAM) */ }
@@ -6552,7 +6556,7 @@ const Read380 = {
     for (const ch of got) for (const s of ch.sentences) if (!senRead(p, s, ch, st)) p[progKey(s, ch, st)] = n++ ? 2 : 1;
     if (!n) return 0; state.progress[st.id] = p; if (!Next378.done(st) || !continueStory()) Visit380.own(true); localStorage.setItem("qissa-progress", JSON.stringify(state.progress)); countActivity("read");
     const t = rollDay(); t.chDone = (t.chDone || 0) + got.length; lessonSave(t); got.forEach(ch => refreshChapterMarks(st, ch)); try { Vis366.refreshRing(); } catch (e) {}
-    if (Next378.done(st)) { const e = storyEl.querySelector(".story-end-cta .rd380"); if (e) e.remove(); } return n; },
+    rest380(st); return n; },
   chapter(st, ch){ if (!this.mark(st, [ch])) return; Chap376.fresh(st, ch); const b = storyEl.querySelector(`.ch-end[data-ch="${chN(ch)}"] button`); if (b) b.focus({ preventScroll: true }); if (Next378.done(st)) this.end(st); },
   // «Finish the story»: the same for every chapter still open, then the story's sheet at once
   story(st){ if (this.mark(st, st.chapters) && Next378.done(st)) Week378.note("s", st.id); openStoryEnd(st); },
@@ -60834,8 +60838,8 @@ const Next378 = {
   best(xs){ let b = xs[0], v = -1; for (const st of xs) { const s = this.share(st); if (s !== null && s > v) { b = st; v = s; } } return b || null; },
   sort(a, b){ const s = this.shares(), x = s[a.id], y = s[b.id]; return (y === undefined ? -1 : y) - (x === undefined ? -1 : x); },
 };
-Object.assign(L.en, { rd380Ch: "I have read this chapter", rd380All: "It also marks the rest of the sentences as read.", nx380: "Next", bk380: "← Back to {s}", bk380Ch: ", chapter {n}" });
-Object.assign(L.tr, { rd380Ch: "Bu bölümü okudum", rd380All: "Kalan cümleler de okundu olarak işaretlenir.", nx380: "Sırada", bk380: "← Dön: {s}", bk380Ch: ", {n}. bölüm" });
+Object.assign(L.en, { rd380Ch: "I have read this chapter", rd380All: "Sentences this also marks as read: {n}.", nx380: "Next", bk380: "← Back to {s}", bk380Ch: ", chapter {n}" });
+Object.assign(L.tr, { rd380Ch: "Bu bölümü okudum", rd380All: "Kalan {n} cümle de okundu olarak işaretlenir.", nx380: "Sırada", bk380: "← Dön: {s}", bk380Ch: ", {n}. bölüm" });
 Object.assign(L.en, { ms378Chip: "Map of the rulings", kn378: "{p}% familiar", pl378Go: "Find it with a few questions" });
 Object.assign(L.tr, { ms378Chip: "Mesele haritası", kn378: "%{p} tanıdık", pl378Go: "Birkaç soruyla bul" });
 const Joy376 = {
