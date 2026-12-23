@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """(v380-DIR) unit tests of the corrections of the review of 23 Dec 2026 in the data and export tools; no torch, no page, no text of an
 owner's row (made-up words only). Run: python3 -m unittest discover -s tools/ml/tests"""
-import collections, json, pathlib, shutil, subprocess, sys, tempfile, unittest
+import collections, json, pathlib, re, shutil, subprocess, sys, tempfile, unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 for d in ("tools/ml", "tools"): sys.path.insert(0, str(ROOT / d))
@@ -76,6 +76,38 @@ class LockedFloor(unittest.TestCase):
         self.assertIn("no floor is pinned", f[0])
         r, f = self.run_with({"floor": {"whole": 77.0}}); self.assertNotIn("no floor is pinned", r.stderr); self.assertEqual(len(f), 1); self.assertIn("below the pinned floor 77", f[0])
         self.assertEqual(self.run_with({"floor": {"whole": 69.0}})[1], [])
+
+
+class TestRowsGuard(unittest.TestCase):
+    """.rgignore and .gitattributes keep the files with TEST rows out of a careless search; tried in a throwaway repository with made-up rows"""
+    HELD = ("arabic-app/content/eval/locked_new.jsonl", "arabic-app/content/eval/owner_sentences.jsonl", "arabic-app/content/eval/hadith372_wall.json", "arabic-app/research/owner-sentences/x.csv", "arabic-app/research/owner-sentences/sub/y.txt")
+    OPEN = ("arabic-app/content/eval/roles_dev.jsonl", "arabic-app/content/eval/locked_vowel_floor.json", "arabic-app/research/sources/a.txt")
+
+    def test_one_list(self):
+        rd = lambda n: [l.split()[0] for l in (ROOT.parent / n).read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith(("#", "* "))]
+        last = lambda x: x.replace("/**", "/").rstrip("/").split("/")[-1]
+        self.assertEqual([last(x) for x in rd(".rgignore")], [last(x) for x in rd(".gitattributes")]); self.assertEqual(len(rd(".rgignore")), 4)
+
+    @unittest.skipIf(shutil.which("git") is None, "git is not installed")
+    def test_searches_print_no_row(self):
+        with tempfile.TemporaryDirectory() as d:
+            t = pathlib.Path(d); run = lambda *a, **k: subprocess.run(a, cwd=k.get("cwd", d), capture_output=True, text=True, encoding="utf-8", timeout=60)
+            for n in (".rgignore", ".gitattributes"): shutil.copy(ROOT.parent / n, t / n)
+            for f in self.HELD + self.OPEN: (t / f).parent.mkdir(parents=True, exist_ok=True); (t / f).write_text("zaydun ROW\n", encoding="utf-8")
+            run("git", "init", "-q"); run("git", "add", "-A"); run("git", "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "x")
+            for f in self.HELD + self.OPEN: (t / f).write_text("zaydun ROW2\n", encoding="utf-8")
+            for out in (run("git", "grep", "zaydun").stdout, run("git", "diff").stdout, run("git", "log", "-p").stdout):
+                self.assertIn("zaydun ROW", out)      # the open files are printed as before
+                for block in re.split("(?m)^diff --git ", out):
+                    for f in self.HELD: self.assertNotRegex(block if block.startswith("a/" + f) else "\n".join(l for l in out.splitlines() if l.startswith(f)), "ROW")
+            if shutil.which("rg"):
+                for cwd in (d, str(t / "arabic-app")):      # our commands run in arabic-app/
+                    out = run("rg", "zaydun", ".", cwd=cwd).stdout; self.assertEqual(len(out.splitlines()), len(self.OPEN), out)
+                self.assertIn("ROW2", run("rg", "zaydun", self.HELD[1]).stdout)      # a file named by its path is read: nothing of ours is blinded
+
+    def test_no_tool_searches_with_rg(self):
+        bad = [p.name for e in ("py", "js", "sh") for p in (ROOT / "tools").rglob("*." + e) if p.name != "test_v380.py" and p.stat().st_size < 3e6 and re.search(r"""["'`]rg["'` ]|^\s*rg -|\bripgrep\b""", p.read_text(encoding="utf-8", errors="replace"), re.M)]
+        self.assertEqual(bad, [])
 
 
 if __name__ == "__main__": unittest.main()
