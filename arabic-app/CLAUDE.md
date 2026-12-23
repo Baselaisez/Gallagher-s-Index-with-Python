@@ -23751,8 +23751,8 @@ objects deep-equal to today's (`tools/pack_test.js`, both unpack paths, all stor
 
 **2 · Stored Brotli (step B), only on a host that proves itself.** `tools/stored_br.js` makes `<bundle>.b/` with `*.b.js` / `*.b.bin` (Brotli 11 under a name of its own; the 22 Dec fault was a rewrite whose
 FilesMatch did not see the new name, so visitors got raw bytes). `deploy_upload.sh` first uploads a probe folder and compares bytes and headers as a browser with and without Brotli sees them; only then the stored page goes up, and its
-real files are asked again. Any wrong answer → the plain packed page. The page, the worker and the entrance page fall back from `.b.` to the plain name by themselves. **One switch keeps B at home: `DEPLOY_STORED=0`**
-(default in the line `STORED="${DEPLOY_STORED:-1}"`; the workflow on main is not touched).
+real files are asked again. Any wrong answer → the plain packed page. The page, the worker and the entrance page fall back from `.b.` to the plain name by themselves. **B stays at home until its browser proof is complete: the switch `DEPLOY_STORED` is 0**
+(the line `STORED="${DEPLOY_STORED:-0}"`; 1 offers it to the host; the workflow on main is not touched).
 
 **3 · A lab tool without the whole shelf (`Lab375`, next to `Late374` in reader.html).** The tools whose answer is a table's open on the tables alone; the frames of the others open and only their answer waits, with
 «n / N stories» in its place; `sarf` and `model` wait whole. Which is which was measured by who READS `STORIES`: `node tools/lab_reads.js` (44 tools: no story read before the shelf, the page the same byte for byte after it). **A new
@@ -23765,6 +23765,13 @@ lab tool is not known to it and waits whole, which is always correct; add it to 
 
 **6 · Pictures** (`prototype/pictures/NAME-<10 hex>.webp`, entered by `tools/picture.py add`, at most 180 KB / 1600 px): fetched when a screen shows one; the worker keeps them in `qissa-pictures` (80 at most) over updates; not in the
 install, the packs or the entrance page's download; absent in the one-file reader and the APK, so the drawn cover stays behind the `<img>`.
+
+**7 · The covers below the first screen (`Cov375`, next to `Door369.cls`; hosted copy only).** The drawn covers sat in the code every visitor waits for and grew with every story. `pubsplit.py` keeps there each level's first four cards
+in the door's own order (level, then id), each level's first story that is not premium, and the collections' pictures (26 of 141); the others are one file, `data/c1-<h>.bin`: 216.6 → 181.2 KB of core code (gzip 6), and a new story below
+the first four costs that code only its one line in `COVERS369.st`. The file is asked for right after the first card, before the late code; at once if the visitor's own door needs it (`Cov375.named`: his last story, a shelf order he chose);
+out of the offline cache while the skeleton is up. Until it is in, a card has its class and place and the tile's ground colour; nothing moves. `COVERS369.wait` is 1 until then: **read a cover through `Door369.cls`, never
+`COVERS369.pic`**. The one-file reader, the suite and the APK keep all covers in the code. `QISSA_COVERS=0` builds the old form for a comparison. `web_launch_test.js --only covers` runs these checks alone
+(`--only` also takes split, index, packs, stored, prev; it is for work in progress, never the proof of a release).
 
 **Traps.** (a) `data/…` names go into `qissa-data`, which the page prunes to its own build's list: nothing else may live there. (b) `sw.js`: everything not named by content is cached first and re-fetched in the background at every
 view, and dropped at each stamp. (c) A name `tools/code_split.json` does not know stays in the CORE and every visitor pays for it before the first card: after adding a class run `tools/split_measure.js` again. (d) A tally's finished text

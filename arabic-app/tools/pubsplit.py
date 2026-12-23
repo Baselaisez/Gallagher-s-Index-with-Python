@@ -197,7 +197,7 @@ def appfile(text):
 # pictures. The rest is one packed file. Only with the packs: the one-file reader, the suite's split and the APK keep them all.
 covers=None
 FIRST=4
-if PACK and CODESPLIT:
+if PACK and CODESPLIT and os.environ.get("QISSA_COVERS")!="0":   # QISSA_COVERS=0: all of them in the code, for a before/after pair
     cc_=_cut(app,"COVERS369"); cat_=_cut(catalog,"CATALOG")
     if cc_ and cat_:
         C=cc_[2]; keep=set(C["src"].values()); by={}
