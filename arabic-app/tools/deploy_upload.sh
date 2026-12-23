@@ -25,6 +25,7 @@ B="${1:?usage: deploy_upload.sh BUNDLE_DIR}"; B="$(cd "$B" && pwd)"
 trim() { printf '%s' "$1" | tr -d '\r\n' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//'; }
 DEPLOY_HOST="$(trim "$DEPLOY_HOST")"; DEPLOY_USER="$(trim "$DEPLOY_USER")"; DEPLOY_PATH="$(trim "$DEPLOY_PATH")"; DEPLOY_PORT="$(trim "${DEPLOY_PORT:-}")"
 DEPLOY_HOST="${DEPLOY_HOST#ftp://}"; DEPLOY_HOST="${DEPLOY_HOST#ftps://}"; DEPLOY_HOST="${DEPLOY_HOST#sftp://}"; DEPLOY_HOST="${DEPLOY_HOST%/}"
+STORED="${DEPLOY_STORED:-1}"   # (v375-WEB) 1: offer the host the Brotli 11 form (it goes up only when the probe comes back right); 0: never — the plain form, no probe
 PROTO="${DEPLOY_PROTOCOL:-sftp}"; SWITCH="${DEPLOY_SWITCH:-ordered}"; KEEP="${DEPLOY_KEEP:-3}"
 case "$PROTO" in sftp) PORT="${DEPLOY_PORT:-22}";; ftps) PORT="${DEPLOY_PORT:-21}";; *) echo "DEPLOY_PROTOCOL must be sftp or ftps"; exit 2;; esac
 [ "$SWITCH" = ordered ] || [ "$SWITCH" = symlink ] || { echo "DEPLOY_SWITCH must be ordered or symlink"; exit 2; }
@@ -79,6 +80,7 @@ SITE="${DEPLOY_SITE_URL:-https://${DEPLOY_USER##*@}}"   # where a browser finds 
 FORM=plain; WHY=""
 probe() {   # PATH_ON_HOST_OF_THE_SITE: sets WHY when in doubt
   local at="$1" d="probe375-$(od -An -N6 -tx1 /dev/urandom | tr -d ' \n')" c x p n ty bad=""
+  [ "$STORED" = 1 ] || { WHY="the stored form is switched off (DEPLOY_STORED)"; return 1; }
   [ -d "$B.b/data" ] || { WHY="this bundle has no stored form beside it"; return 1; }
   [ -n "$SITE" ] || { WHY="the site's address is not known (DEPLOY_SITE_URL), so nothing can be fetched back"; return 1; }
   c="$(cd "$B.b" && ls app-*.b.js | head -1)"; x="$(cd "$B.b" && ls data/s*.b.bin data/p*.b.bin 2>/dev/null | head -1)"; [ -n "$c" ] && [ -n "$x" ] || { WHY="the stored form is not complete"; return 1; }
@@ -103,7 +105,7 @@ choose_form() { if probe "$1"; then FORM=stored; echo "== FORM: stored (Brotli 1
   P="$B"; [ "$FORM" = plain ] || P="$B.b"; }   # where reader.html and index.html come from
 HASHED_GLOBS="--include-glob app-*.js --include-glob app-*.js.br --include-glob app-*.js.gz --include-glob data/*-*.js --include-glob data/*-*.js.br --include-glob data/*-*.js.gz --include-glob data/*-*.bin"   # (*.js and *.bin take the .b. copies in too)
 ENTRY_GLOBS="--exclude-glob index.html* --exclude-glob reader.html* --exclude-glob manifest.webmanifest* --exclude-glob .htaccess --exclude-glob sw.js*"
-PAR="--parallel=4"
+PAR="--parallel=4"; MEDIA="(webp|avif|jpg|png|m4a|aac|mp3|ogg|opus)"
 
 echo "== $PROTO://$DEPLOY_USER@$DEPLOY_HOST:$PORT $DEPLOY_PATH ($SWITCH switch) — bundle $(basename "$B"): $(find "$B" -type f | wc -l) files, $(du -sh "$B" | cut -f1)"
 if [ "${DEPLOY_DRY_RUN:-0}" = 1 ]; then printf 'cd "%s"\ncls -la\n' "$DEPLOY_PATH" | lf; echo "== dry run: nothing changed"; exit 0; fi
@@ -146,8 +148,12 @@ else
   # 1. the content-hashed files (new names; nothing live changes)
   printf 'mirror -R %s --no-perms %s "%s" "%s"\n' "$PAR" "$HASHED_GLOBS" "$B" "$DEPLOY_PATH" >> "$W/a.lftp"
   [ "$FORM" = plain ] || printf 'mirror -R %s --no-perms %s "%s" "%s"\n' "$PAR" "$HASHED_GLOBS" "$P" "$DEPLOY_PATH" >> "$W/a.lftp"
+  # 1b. (v375-WEB) pictures and recordings named by their content (NAME-<10 hex>.webp|avif|jpg|png|m4a…): a runner's checkout gives every file the time
+  # of the run, so a mirror by time would send them all again with every deploy; the name says what is in them, so the same name and size stay
+  for d in pictures narration; do [ -d "$B/$d" ] && [ -n "$(find "$B/$d" -type f -regextype posix-extended -regex ".*-[0-9a-f]{10}\.$MEDIA" | head -1)" ] || continue
+    printf 'mirror -R %s --no-perms --no-empty-dirs --ignore-time --include "-[0-9a-f]{10}\\.%s$" "%s" "%s"\n' "$PAR" "$MEDIA" "$B/$d" "$DEPLOY_PATH/$d" >> "$W/a.lftp"; done
   # 2. everything else but the entry files (icons, the privacy page, narration)
-  printf 'mirror -R %s --no-perms %s "%s" "%s"\n' "$PAR" "$ENTRY_GLOBS --exclude-glob app-*.js* --exclude-glob data/" "$B" "$DEPLOY_PATH" >> "$W/a.lftp"
+  printf 'mirror -R %s --no-perms %s "%s" "%s"\n' "$PAR" "$ENTRY_GLOBS --exclude-glob app-*.js* --exclude-glob data/ --exclude \"-[0-9a-f]{10}\\.$MEDIA\$\"" "$B" "$DEPLOY_PATH" >> "$W/a.lftp"
   # 3. the entry files, sw.js last of all
   for f in .htaccess manifest.webmanifest manifest.webmanifest.br manifest.webmanifest.gz reader.html.br reader.html.gz reader.html index.html.br index.html.gz index.html sw.js.br sw.js.gz sw.js; do
     s="$B"; case "$f" in reader.html|index.html) s="$P";; esac

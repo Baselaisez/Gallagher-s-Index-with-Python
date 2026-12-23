@@ -1,0 +1,106 @@
+{
+ "tag": "fqh376",
+ "wave": "v376-FQH",
+ "note": "The contradictions of v376-FQH's eight packages, every engine of tools/grammar_audit.js run over the 1,021 tokens (measured on the built page with only these packages in its list): jumla 48 agree / 4, sign 461 / 0, case 1,016 / 4, taʿalluq 7 / 1, adab 601 / 0, inna 7 / 0, tartib 7 / 0, manṣūbāt 2 / 0, sh336 1 / 0. No authored line was changed.",
+ "measured": {
+  "tartib334": {
+   "merged page (tmp/int377 80815b43)": "3172/1155/1",
+   "without v376-FQH": "3123/1145/1",
+   "without v376-STO": "3114/1144/1",
+   "without both": "3065/1134/1"
+  }
+ },
+ "legend": "E the engine is wrong, C both readings stand, L the line is wrong",
+ "records": [
+  {
+   "engine": "jumla",
+   "key": "fiqh-al-khawkha:1:s14:2",
+   "pkg": "fiqh-al-khawkha",
+   "ch": "1",
+   "sen": "s14",
+   "word": "إِذَا",
+   "verdict": "C",
+   "why": "both lines are true of different things: the authored line parses the word «إِذَا» (a ẓarf annexed to its condition clause), the engine names the place of the whole condition with its answer, the words of «قَالَ». The authored chapter does not state the second."
+  },
+  {
+   "engine": "jumla",
+   "key": "kitab-al-qada:2:s4:6",
+   "pkg": "kitab-al-qada",
+   "ch": "2",
+   "sen": "s4",
+   "word": "يُعَجِّلْ",
+   "verdict": "E",
+   "why": "«وَإِنْ لَمْ تَقُمْ بَيِّنَةٌ لَمْ يُعَجِّلْ» — the answer of «إِنْ»: a new hidden doer (the judge), no pronoun returning to «بَيِّنَةٌ»; a clause after an indefinite is its naʿt only when it describes it. The engine itself offers this only «in appearance»."
+  },
+  {
+   "engine": "jumla",
+   "key": "kitab-al-sawm-al-hilal:1:s5:5",
+   "pkg": "kitab-al-sawm-al-hilal",
+   "ch": "1",
+   "sen": "s5",
+   "word": "قَبِلَ",
+   "verdict": "E",
+   "why": "«وَإِذَا كَانَ بِالسَّمَاءِ عِلَّةٌ قَبِلَ الْإِمَامُ …» — the answer of «إِذَا», with an explicit doer «الْإِمَامُ» and nothing in it that returns to «عِلَّةٌ»; the condition's frame is still open when the engine takes the clause for a naʿt."
+  },
+  {
+   "engine": "jumla",
+   "key": "kitab-al-sawm-al-hilal:1:s7:7",
+   "pkg": "kitab-al-sawm-al-hilal",
+   "ch": "1",
+   "sen": "s7",
+   "word": "تُقْبَلْ",
+   "verdict": "E",
+   "why": "«فَإِنْ لَمْ يَكُنْ بِالسَّمَاءِ عِلَّةٌ، لَمْ تُقْبَلْ شَهَادَتُهُ» — the answer of «إِنْ»; its deputy «شَهَادَتُهُ» follows with a pronoun of the witness (masculine), none of «عِلَّةٌ»."
+  },
+  {
+   "engine": "case",
+   "key": "fiqh-sittumiat-dinar:1:s9:4",
+   "pkg": "fiqh-sittumiat-dinar",
+   "ch": "1",
+   "sen": "s9",
+   "word": "أَخًا",
+   "verdict": "E",
+   "why": "«وَاثْنَيْ عَشَرَ أَخًا» — the tamyīz of eleven to ninety-nine is a singular indefinite in naṣb with tanwīn; the engine writes «أَخَا» without it, as if one of the five nouns annexed."
+  },
+  {
+   "engine": "case",
+   "key": "kitab-al-mawat:2:s6:13",
+   "pkg": "kitab-al-mawat",
+   "ch": "2",
+   "sen": "s6",
+   "word": "لِحَصَائِدِهِمْ",
+   "verdict": "E",
+   "why": "«لِحَصَائِدِهِمْ» — the lām is the preposition and «حَصَائِدِ» (annexed, so fully declined) takes the kasra; the engine leaves the plural «فَعَائِل» with the diptote's fatḥa although it is annexed."
+  },
+  {
+   "engine": "case",
+   "key": "kitab-al-qada:2:s1:3",
+   "pkg": "kitab-al-qada",
+   "ch": "2",
+   "sen": "s1",
+   "word": "الْقَضَاءَ",
+   "verdict": "E",
+   "why": "«وَمَنْ قُلِّدَ الْقَضَاءَ» — «قَلَّدَ» takes two objects; in the passive the first (the hidden «هُوَ» of «مَنْ») is the deputy and the second stays in naṣb. The engine makes the noun after a passive verb its deputy."
+  },
+  {
+   "engine": "case",
+   "key": "kitab-al-qada:4:s3:3",
+   "pkg": "kitab-al-qada",
+   "ch": "4",
+   "sen": "s3",
+   "word": "أَحَدَهُمَا",
+   "verdict": "E",
+   "why": "«وَلَا يُسَارُّ أَحَدَهُمَا» — active, the judge is the hidden doer as in the two verbs joined to it («وَلَا يُشِيرُ … وَلَا يُلَقِّنُهُ»); the engine reads the doubled Form III as a passive (both are written «يُسَارُّ») and the noun as its deputy."
+  },
+  {
+   "engine": "taalluq",
+   "key": "kitab-al-qada:4:s1:5",
+   "pkg": "kitab-al-qada",
+   "ch": "4",
+   "sen": "s1",
+   "word": "دُونَ",
+   "verdict": "C",
+   "why": "«لَا يُضَيِّفُ أَحَدَ الْخَصْمَيْنِ دُونَ خَصْمِهِ» — the line hangs «دُونَ» on an omitted ḥāl of «أَحَدَ» (one of them, the other left out), the engine on the verb; the sense is the same."
+  }
+ ]
+}
