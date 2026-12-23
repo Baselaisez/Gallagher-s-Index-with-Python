@@ -3742,6 +3742,10 @@ mark.ghost-slot { color: inherit; } .btn.saved { color: var(--accent-ink); }   /
 .bd378 { display: flex; flex-direction: column; flex: 1; font-family: var(--ui-font); } .sheet-inner > .bd378:first-child { max-width: none; } .bd378 .pl-top { padding-inline-end: 52px; } .bd378 h3 { margin: var(--s2) 0 var(--s1); font: 600 var(--t-md)/1.4 var(--ui-font); } .bd378 h3:focus { outline: none; } .bd-m { margin: 0 0 var(--s4); font-size: var(--t-md); line-height: 1.5; color: var(--ink-soft); }
 .bd-line, .bd-bank { display: flex; flex-wrap: wrap; align-content: flex-start; gap: var(--s2); } .bd-line { min-height: 124px; box-sizing: border-box; padding: var(--s2) 0; border-block: 2px solid var(--line); margin-bottom: var(--s4); } .bd-line.ok { border-color: var(--accent); } .bd-line.other { border-block-style: dashed; border-color: var(--ink-soft); }
 .bd-line button, .bd-bank button { min-width: 48px; min-height: 52px; margin: 0; padding: 0 var(--s3); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); color: var(--ink); font: 400 1.5rem/1.7 var(--ar-font); cursor: pointer; } .bd-line button:disabled { cursor: default; } .end-foot376 .btn:disabled { opacity: .5; cursor: default; } .bd-bank .out { visibility: hidden; } .bd-r { font-size: var(--t-sm); line-height: 1.6; } .bd-r p { margin: var(--s2) 0 0; font: 400 1.6rem/1.8 var(--ar-font); }
+/* the round close button: once a sheet has scrolled, an opaque band lies under it, so no line of any sheet can run beneath it; at rest the head shares its row */
+.sheet { scroll-padding-top: 52px; } .sheet-x { z-index: 1; } .sheet-top::after { content: ""; position: absolute; inset: 100% 0 auto; height: calc(52px - var(--s5)); background: var(--panel); border-bottom: 1px solid var(--line); opacity: 0; pointer-events: none; } .sheet.under378 .sheet-top::after { opacity: 1; pointer-events: auto; }
+.btn.down378 { display: block; width: 100%; min-height: var(--tap); margin: var(--s3) 0 0; border-color: transparent; background: none; box-shadow: none; color: var(--ink-soft); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.e-task378 { margin: 0 0 var(--s3); font-size: var(--t-sm); color: var(--ink-soft); }
 .slip378 { text-align: start; font-family: var(--ui-font); cursor: default; } .slip378 .sl-ask { margin: 0; font-size: var(--t-md); line-height: 1.5; } .slip378 .sl-ask [lang="ar"] { font: 400 1.35rem/1.5 var(--ar-font); } .slip378 .sl-q { margin: 0; font-size: var(--t-sm); color: var(--ink-soft); }
 .sl-s { display: flex; flex-wrap: wrap; gap: var(--s1); margin: var(--s4) 0; } .sl-s button { min-width: 44px; min-height: 48px; padding: 0 var(--s2); border: 0; border-bottom: 2px solid var(--line); border-radius: var(--r-sm) var(--r-sm) 0 0; background: none; color: var(--ink); font: 400 1.6rem/1.7 var(--ar-font); cursor: pointer; } .sl-s button:disabled { opacity: 1; cursor: default; }
 .sl-s .ok { background: var(--accent-soft); border-bottom: 3px solid var(--accent); } .sl-s .no { border-bottom: 3px dashed var(--ink-soft); } .sl-r { display: grid; gap: var(--s1); margin: 0 0 var(--s2); font-size: var(--t-sm); line-height: 1.6; } .sl-r [lang="ar"] { font: 400 1.2rem/1.6 var(--ar-font); } .sl-n { margin-top: var(--s2); } .sl-said { margin: var(--s3) 0 0; font-size: var(--t-sm); line-height: 1.6; color: var(--ink-soft); } .sl-said [lang="ar"] { font: 400 1.15rem/1.6 var(--ar-font); color: var(--ink); }
@@ -6382,7 +6386,7 @@ function openStoryEnd(st, again){   /* (v376-GAM) again: drawn after a word was 
     <p class="se-hint">${ui().seHint}</p>
     <div class="se-actions">
       <button class="btn primary" data-se-study>${ui().seStudy} →</button>${Build378.btn(st) /* (v376-GAM) */}
-      <button class="btn" data-se-back>${ui().seBack}</button>
+      <button class="btn" data-se-back>${ui().seBack}</button>${Down378.end(st, true) /* (v376-GAM) */}
     </div>
   </section>`;
   sheetInner.querySelectorAll("[data-se-i]").forEach(b => b.addEventListener("click", () => {
@@ -6396,7 +6400,7 @@ function openStoryEnd(st, again){   /* (v376-GAM) again: drawn after a word was 
   });
   sheetInner.querySelector("[data-se-study]").addEventListener("click", () => { closeSheet(); openDeck(); });
   sheetInner.querySelector("[data-se-back]").addEventListener("click", () => { closeSheet(); renderLibrary(); });
-  Joy376.story(st, again); Build378.bind(st, null, () => openStoryEnd(st, true));   /* (v376-GAM) */
+  Joy376.story(st, again); Build378.bind(st, null, () => openStoryEnd(st, true)); Down378.bind();   /* (v376-GAM) */
   showSheet();
 }
 
@@ -6429,7 +6433,7 @@ function openChapterEnd(st, ch){
     ${Chap376.path(st, ch)}
     <div class="se-actions">
       ${q ? "" : `<button class="btn primary" data-ce-check>${U.chqOffer.replace("{n}", 3)}</button>`}${Chap376.nextHtml(st, ch) /* (v376-GAM) the path, then the actions, above the words */}
-      <button class="btn${q && !Chap376.next(st, ch) ? " primary" : ""}" data-ce-back>${U.ceLater340}</button>
+      <button class="btn${q && !Chap376.next(st, ch) ? " primary" : ""}" data-ce-back>${U.ceLater340}</button>${Down378.end(st) /* (v376-GAM) */}
     </div>
     ${words.length ? `<div class="se-head"><span>${U.ceWordsH340}</span>
       <button class="se-all" data-ce-all>${allIn ? U.seRemoveAll : U.seAddAll}</button></div>
@@ -6448,7 +6452,7 @@ function openChapterEnd(st, ch){
   if (aa) aa.addEventListener("click", () => { words.forEach(w => { if (cardSaved("word:" + w.tok.lex) === allIn) toggleSave(w.tok, { sen: w.sen, ti: w.ti }); }); openChapterEnd(st, ch); });
   const ck = sheetInner.querySelector("[data-ce-check]"); if (ck) ck.addEventListener("click", () => startChapterCheck(st, ch));
   sheetInner.querySelector("[data-ce-back]").addEventListener("click", () => closeSheet());
-  Chap376.bind(st, ch);   /* (v376-GAM) */
+  Chap376.bind(st, ch); Down378.bind();   /* (v376-GAM) */
   showSheet();
 }
 
@@ -7188,7 +7192,7 @@ function runQuiz(cfg){
       sheetInner.innerHTML = `<div class="backrow"><button id="gBack">${ui().back2}</button></div>
         <div class="tabs"><button class="on">${cfg.title}</button></div>
         <div class="game-over"><div class="go-big">${G.score}</div>
-        <p class="ref-intro">${ui().hizliOver.replace("{n}", G.score).replace("{t}", G.i)}</p>
+        <p class="ref-intro">${ui().hizliOver.replace("{n}", G.score).replace("{t}", G.i)}</p>${Xp.told376()}
         <div class="sheet-actions"><button class="btn primary" id="qAgain">${ui().replay}</button></div></div>`;
       document.getElementById("gBack").addEventListener("click", () => { QUIZ_RESUME = null; openGames(); });
       document.getElementById("qAgain").addEventListener("click", () => { QUIZ_RESUME = null; cfg.restart(); });
@@ -8655,6 +8659,7 @@ function startPlayAll(from){
 const sheet = document.getElementById("sheet");
 const scrim = document.getElementById("scrim");
 const sheetInner = document.getElementById("sheetInner");
+{ let un = false; sheet.addEventListener("scroll", () => { const y = sheet.scrollTop > 2; if (y !== un) sheet.classList.toggle("under378", un = y); }, { passive: true }); }   /* (v376-GAM) a scrolled sheet: the band under the close button */
 let activeWordEl = null;
 // (v340) the shared frame: focus moves into the sheet when it opens (unless the content already placed it, or the reader
 // is typing in a field outside it) and returns to the control that opened it when it closes
@@ -13604,18 +13609,18 @@ class RootFinder {
     this._bs168.set(key, sh);
     return sh;
   }
-  static fromCorpus(word, prefer = null){
+  static fromCorpus(word, prefer = null, pron = false){   /* (v378) `pron`: the word had a pronoun behind it, already taken off (passObj378) */
     if (/^في(ه|ها|هما|هم|هن|ك|كما|كم|كن|نا|ي|ما|من)?$/.test(stripAr(String(word || "")).replace(/[^ء-ي]/g, ""))) return null;   /* (v365 merge, 2026-11-30) the jārr «فِي» (with its pronouns, فِيهِ، فِيهَا …, and مَا / مَنْ) is a closed-class word: the corpus now holds وَفَى (suwar-bal-uqimu-maak «مَا يَفِي بِهِ»), whose amr lists «فِي» (you, f., fulfil) and so «فِيهِ» — a cell that must not shadow the preposition for the Root Finder, the analyzer and the engines that ask the corpus (before this paradigm the answer was null: qisas-al-nabiyyin-1 14:s20 «تَأْكُلُونَ فِيهِ مَا خَزَنْتُمْ» lost its relative مَا) */
     if (/[ًٌٍ]/.test(String(word || "").normalize("NFC"))) return null;   /* (wave 183) the tanwīn belongs to the noun alone — حَيًّا and حَيٌّ are no cell of the verb حَيَّا, whatever paradigm shares their letters */
     if (!/[ً-ْ]/.test(String(word || "")) && /^[وف]?هذ(ان|ين)$/.test(stripAr(String(word || "")).replace(/[^ء-ي]/g, ""))) return null;   /* (wave 179) قرأت هذين الكتابين: the dual demonstrative is a closed-class word (it declines, so it is no particle-table entry) — typed bare it is never هَذَى's «هَذَيْنَ» */
     const idx = this.corpusIndex();
     if (this._fcMemoFor !== idx) { this._fcMemo = new Map(); this._fcMemoFor = idx; }
-    const key = String(word || "") + (prefer ? "|" + prefer : "");   /* (wave 112) a tense preference is part of the question */
+    const key = String(word || "") + (prefer ? "|" + prefer : "") + (pron ? "|+" : "");   /* (wave 112) a tense preference is part of the question */
     // callers own what they get back (a cell may be annotated in place), so
     // the memo hands out a copy and keeps its own untouched
     const copy = r => r ? { ...r, cell: r.cell && typeof r.cell === "object" ? { ...r.cell } : r.cell } : r;
     if (this._fcMemo.has(key)) return copy(this._fcMemo.get(key));
-    const r = this._fromCorpusWalk(word, idx, prefer, this.walkCandidates(word, idx));   /* (wave 136) */
+    const r = this._fromCorpusWalk(word, idx, prefer, this.walkCandidates(word, idx), pron);   /* (wave 136) */
     if (this._fcMemo.size > 6000) this._fcMemo.clear();
     this._fcMemo.set(key, copy(r));
     return r;
@@ -13676,6 +13681,13 @@ class RootFinder {
     for (const x of /^[وف]..../.test(w) || /^[وف]..(?:هما|كما|هم|هن|كم|كن|ها|نا|ه|ك|ي)$/.test(w) ? [w, w.slice(1)] : [w]) { const h = x.match(/^(.{2,}?)(?:هما|كما|هم|هن|كم|كن|ها|نا|ه|ك|ي)$/); if (!h) continue;
       for (const k of h[1].endsWith("ت") ? [h[1], h[1].slice(0, -1) + "ة"] : [h[1]]) { const e = this.nounFromCorpus(k); if (e && !/verb|part|pron|prep|conj/.test(String(e.pos || "")) && stripAr(String(e.lemma || "")).replace(/[^ء-ي]/g, "") === k) n = Math.max(n, this.lemN335(e.lemma)); } }
     M.set(w, n); return n; }
+  /* (v378) «يَنُوبُ مَفْعُولٌ بِهِ عَنْ فَاعِلِ» (Alfiyya 248, bāb al-nāʾib ʿan al-fāʿil; Sharḥ Ibn ʿAqīl 2:111): in the passive the object has become the deputy, so behind the passive of a verb of ONE object
+     no pronoun of naṣb is left to stand — unmarked «أعاده» is أَعَادَهُ, never أُعَادُهُ of عَادَ «to visit the sick». A verb of two keeps its second («يُعْطَاهُ»). A word with its own
+     marks is not asked. `pass378 = false` gives the older reading. */
+  static pass378 = true;
+  static passObj378(v, word, cell){
+    try { if (!this.pass378 || !/^majhul/.test(String((cell && cell.tense) || "")) || /[\u064B-\u0652\u0670]/.test(String(word || "").normalize("NFC"))) return false;
+      const lm = stripAr(String(v.lemma || "")).replace(/[^ء-ي]/g, ""), D = DabtEngine; return !(D.DITRANS.test(lm) || D.TWO_OBJ.test(lm) || D.MAFULAYN.test(lm) || D.QULUB_VERBS.test(lm) || LazimEngine.ditransitive(v.lemma || "")); } catch (e) { return false; } }
   static common333(hit, v, over, word, pass){
     try { const F = this.lexFreq333(), n0 = F.get(v.lex) || 0; if (n0 > 2) return hit; let best = null, bn = Math.max(20, 10 * n0);
       for (const v2 of over) { if (v2 === v) continue; const n2 = F.get(v2.lex) || 0; if (n2 < bn) continue;
@@ -13684,7 +13696,7 @@ class RootFinder {
         best = { root: v2.root, via: "corpus", lemma: v2.lemma, form: v2.form, bab: v2.bab, gloss: v2.gloss, cell: c2 }; bn = n2; }
       return best || hit; } catch (e) { return hit; } }
   static _tenseIs(cell, prefer){ const t = String((cell && cell.tense) || ""); return prefer === "mudari" ? /^(mudari|mansub|majzum|majzum2|majhulMudari)$/.test(t) : t === prefer; }
-  static _fromCorpusWalk(word, idx, prefer = null, sub = null){   /* (wave 136) `sub`: the candidates, in index order; null walks everything */
+  static _fromCorpusWalk(word, idx, prefer = null, sub = null, pron = false){   /* (wave 136) `sub`: the candidates, in index order; null walks everything */
     // An EXACT cell anywhere in the corpus outranks a LOOSE (bare-letters)
     // hit anywhere else. First-hit-wins was deciding by PACKAGE ORDER: سَلْ
     // bare-matched سَلِّ (salla's amr, earlier in the walk) while its own
@@ -13695,7 +13707,7 @@ class RootFinder {
     const w0 = String(word || "").normalize("NFC"), w1 = /^[وف][ً-ٰ]*[ٌٍُِّْ]/.test(w0) ? w0 : w0.replace(/^[وف][ً-ٰ]*(?=[^ً-ٰ])/, "");   /* (wave 28c) the joiner's fatha */
     const wholeIn = (m, t) => { for (const k of ["amr", "mazi", "mudari"]) { const a = m[k]; if (Array.isArray(a)) for (const f of a) if (f && f.normalize("NFC") === t) return true; }
       for (const k of ["mansub", "majzum", "majzum2", "majhulMazi", "majhulMudari"]) { const f = m[k]; if (typeof f === "string" && f && f.normalize("NFC") === t) return true; } return false; };
-    let first = null;
+    let first = null, ref378 = false;   /* (v378) a passive was refused for the pronoun behind the word */
     const over136 = sub || idx;
     /* (wave 209) وَعَدَ زَيْدٌ، فَوَعَدَهُمْ: the word whole, less only its last vowel — the mithāl's wāw is a radical before it is a conjunction */
     const end209 = x => x.replace(/[\u064E\u064F\u0650\u0652]$/, "");
@@ -13712,14 +13724,14 @@ class RootFinder {
         if (pass === "w1e" && !(/^[وف][\u064E]/.test(w1) && wholeEnd209(v.m, h1_209))) continue;   /* فَوَعَدَهُمْ: one joiner off, and the wāw behind it is the verb's own */
         const cell = findFormInParadigm(v.m, word, (pass === "w0e" || pass === "w1e") ? false : typeof pass === "string" ? true : pass);
         if (!cell) continue;
-        if (this.nounWins335(v, cell, w0) || this.nounPron378(v, w0, cell)) continue;
+        if (this.nounWins335(v, cell, w0) || this.nounPron378(v, w0, cell) || pron && this.passObj378(v, w0, cell) && (ref378 = true)) continue;
         /* (v335) a vowelled word that does not wear the shadda does not reach the muḍāriʿ of a DOUBLED root — its two likes merge on the last
            letter (يُجِدُّ) or stand apart (نُجْدِدْ), never one bare letter after a kasra — of a verb the shelf meets at most twice («اقْتَرِحْ شَيْئًا
            نُجِدْ لَكَ» is no form of Labīd's أَجَدَّ, met once): the v333 weight against the rare poetic lemma */
         if (pass === false && /^(mudari|majzum|mansub)/.test(String(cell.tense || "")) && /ّ[ً-ْ]*$/.test(String(cell.form || "").normalize("NFC")) && !/ّ/.test(w0) && /[ً-ْ]/.test(w0) && (this.lexFreq333().get(v.lex) || 0) <= 2) continue;
         /* (v335) no verb after a fused jarr letter: «بِبَاءِ الْمَعِيَّةِ» is بِ + the noun بَاء, never Labīd's بَاءَ — the jarr belongs to the noun alone */
         { const bw335 = stripAr(w0).replace(/[^ء-ي]/g, ""), bf335 = stripAr(String(cell.form || "")).replace(/[^ء-ي]/g, ""); if (/^(?:بِ|كَ)/.test(w0) && bw335.length === bf335.length + 1 && bw335.slice(1) === bf335 && !(() => { try { const n = this.nounFromCorpus(w0.replace(/^(?:بِ|كَ)/, "")); return !!n && !/verb|part|pron|prep|conj/.test(String(n.pos || "")); } catch (e) { return false; } })()) continue; }   /* (the lexicon's own noun behind the letter — بِأَحْمَدَ — is left to the analyzer's fused-jarr reading) */
-        const hit = { root: v.root, via: "corpus", lemma: v.lemma, form: v.form, bab: v.bab, gloss: v.gloss, cell };
+        const hit = { root: v.root, via: "corpus", lemma: v.lemma, form: v.form, bab: v.bab, gloss: v.gloss, cell }; if (ref378) hit.ref378 = true;
         // (wave 157) two paradigms may own the same written word (دَعَا: daa's māḍī, wadaa's dual imperative); within one
         // pass the command is the MARKED reading — a māḍī / muḍāriʿ cell outranks an amr cell, whatever package walks first
         const amr157 = String((cell && cell.tense) || "") === "amr";
@@ -13733,6 +13745,8 @@ class RootFinder {
         /* (wave 180) ركب المسافرون: typed with no vowel at all, a doubled measure (رَكَّبَ) is the MARKED reading of letters the plain verb also owns (رَكِبَ) — it yields to a plain māḍī cell of another paradigm, and to nothing else; where none exists (نَوَّرَ، مَرَّ) it stands */
         const dbl180 = pass === false && !amr157 && !prefer && !/[ً-ْٰ]/.test(w0) && /ّ/.test(String((cell && cell.form) || ""));
         if (dbl180) { let plain = null; for (const v2 of over136) { if (v2 === v) continue; const c2 = findFormInParadigm(v2.m, word, false); if (c2 && /^mazi$/.test(String(c2.tense || "")) && !c2.derived && !/ّ/.test(String(c2.form || ""))) { plain = { root: v2.root, via: "corpus", lemma: v2.lemma, form: v2.form, bab: v2.bab, gloss: v2.gloss, cell: c2 }; break; } } return plain || hit; }
+        /* (v378) «أعاد» alone: the speaker's passive built from the stored «he» (أُعَادُ of عَادَ, to visit) is a marked reading too, and yields the same way */
+        if (this.pass378 && pass === false && !prefer && cell.derived && /^majhulMudari$/.test(String(cell.tense || "")) && cell.person >= 12 && !/[ً-ْٰ]/.test(w0)) for (const v2 of over136) { if (v2 === v) continue; const c2 = findFormInParadigm(v2.m, word, false); if (c2 && /^mazi$/.test(String(c2.tense || "")) && !c2.derived && !/ّ/.test(String(c2.form || ""))) return { root: v2.root, via: "corpus", lemma: v2.lemma, form: v2.form, bab: v2.bab, gloss: v2.gloss, cell: c2 }; }
         if (!prefer) { if (!amr157) { const c333 = this.common333(hit, v, over136, word, pass); return c333 === hit && (pass === "w0" || pass === "w1") ? this.mood335(hit, v, over136, word) : c333; } if (!first) first = hit; continue; }
         if ((pass === "w0" || pass === "w1") && prefer === "mudari") { const m335 = this.mood335(hit, v, over136, word); if (m335 !== hit) return m335; }   /* (v335) the expected muḍāriʿ, its mood vowel aside */
         // (wave 112) a tense PREFERENCE from the sentence: among the cells of THIS pass, the first in the expected tense
@@ -14258,9 +14272,11 @@ class RootFinder {
     const vowelled = /[ً-ٰ]/.test(word);
     let wholeNoun = "";
     try { const wn = this.nounFromCorpus(word); if (wn && !/verb|part|pron|prep|conj/.test(wn.pos || "")) wholeNoun = stripAr(String(wn.lemma || "").split(/[()\s]/)[0]).replace(/[^ء-ي]/g, ""); } catch (e) {}
+    const tail378 = vowelled ? "" : bare0.replace(/^[وف](?=...)/, "");   /* (v378) the candidate and what was taken off behind it */
     for (const c of cands) {
-      const h2 = this.fromCorpus(c);
+      const h2 = this.fromCorpus(c, null, !!tail378 && [bare0, tail378].some(b => b.startsWith(c) && /^(?:ه|ها|هما|هم|هن|ك|كما|كم|كن|ني|نا)$/.test(b.slice(c.length))));
       if (!h2) continue;
+      if (h2.ref378 && h2.cell && /^(amr|mudari)$/.test(h2.cell.tense) && this.pronN378(word) > 0) continue;   /* (v378) …and the refused passive does not hand «سعيه», «نفيه» (سَعْي, نَفْي and the pronoun) to a command or a «we» of another verb (سَعِي of وَسِعَ, نَفِي of وَفَى) */
       if (vowelled && !this.corpusOwns(h2.lemma, word)) continue;
       /* (v335) the stripped candidate meets the same weight as the walk (nounWins335): «وَاسْمُ» is the noun اِسْم, not the amr of Labīd's سَمَا */
       if (h2.cell && h2.cell.tense === "amr" && wholeNoun) { try { const n2 = this.nounFromCorpus(word), k2 = this.lemN335(h2.lemma); if (n2 && k2 <= 2 && this.lemN335(n2.lemma) >= Math.max(20, 10 * k2)) continue; } catch (e) {} }
@@ -24503,7 +24519,7 @@ function openWord(tok, el, tab, ctx){
   const morph = MORPH[tok.lex];
   const hasGrammar = tok.grammar && tok.grammar.length;
   const mode = tab || "word";
-  let html = "";
+  let html = ""; if (ctx) Down378.tap(tok, ctx);   /* (v376-GAM) */
   // (v340) one header for every tab, as the design draws it: the part of speech, the meaning large at the start and the word
   // large at the end, the dictionary form under the meaning, then Listen · Add to deck in one row; the tabs below are ONE
   // segmented row with short labels (the Arabic names ride in the title and the accessible name, not inline)
@@ -24726,6 +24742,7 @@ function openWord(tok, el, tab, ctx){
   });
   const tg = document.getElementById("toGrammar");
   if (tg) tg.addEventListener("click", () => openWord(tok, el, "grammar"));
+  if (ctx) Down378.word();   /* (v376-GAM) */
   sheetInner.querySelectorAll(".root-btn").forEach(b =>
     b.addEventListener("click", () => openRoot(b.dataset.root)));
   const sc = document.getElementById("saveConjBtn");
@@ -44078,7 +44095,7 @@ function coachHtml(st){
     <div class="co-head">\u{1F9ED} ${ui().coachTitle}</div>
     <p class="co-msg">${plan.msg}</p>
     <button class="btn primary" id="coachGo" data-act="${plan.act}" data-area="${plan.area || ""}">${ui().coachGo}</button>
-    <div class="co-abil"><span class="co-lbl">${ui().coachAbility}</span>${bars}</div>
+    ${EloModel.AREAS.some(a => state.elo[a] !== 1200 || state.eloHist.some(h => h[a] != null && h[a] !== 1200)) ? `<div class="co-abil"><span class="co-lbl">${ui().coachAbility}</span>${bars}</div>` : "" /* (v376-GAM) five bars at the start value tell nothing */}
   </div>`;
 }
 function bindCoach(){
@@ -44136,6 +44153,7 @@ function renderDeck(){
   const st = deckStats();
   let html = `<div class="tabs"><button class="on">${ui().yourDeck} (${
     state.premium ? st.total : st.total + "/" + LITE_DECK_CAP}) · ${st.due} ${ui().due}</button></div>`;
+  const head376 = html.length;   /* (v376-GAM) */
   const t = rollDay();
   const rPct = Math.min(100, state.goal.reviews ? Math.round(t.reviewed / state.goal.reviews * 100) : 100);
   const nPct = Math.min(100, state.goal.newWords ? Math.round(t.learned / state.goal.newWords * 100) : 100);
@@ -44166,6 +44184,7 @@ function renderDeck(){
       ${[0.85, 0.9, 0.95].map(r =>
         `<button data-ret="${r}" class="${Math.abs(state.retention - r) < 0.001 ? "on" : ""}">${Math.round(r * 100)}%</button>`).join("")}
     </div>`;
+  const aux376 = queue.length ? html.slice(head376) : ""; if (queue.length) html = html.slice(0, head376);   /* (v376-GAM) cards are due: the question first, the numbers and the settings below it */
   if (!state.deck.length) {
     html += `<div class="empty-box"><p class="empty e340">${ui().empty}</p><button class="btn primary" id="deckEmptyGo">${ui().emptyGo340}</button></div>`;   // (v340) one sentence, one action
   } else if (!queue.length) {
@@ -44218,6 +44237,7 @@ function renderDeck(){
       </div>`;
     }
   }
+  html += aux376;   /* (v376-GAM) */
   // ---- the deck browser: a big deck is useless if you cannot find a card.
   // Filter by state (the same four the stats row counts) or by card type, and
   // search across the Arabic, the gloss and the note title. The counts are
@@ -44260,7 +44280,7 @@ function renderDeck(){
       if (c && c.ctx) { reviewStep = 0; jumpTo(c.ctx.story, c.ctx.sen); }
     });
   }
-  bindCoach(); Slip378.bind();   /* (v376-GAM) */
+  bindCoach(); Slip378.bind(); try { syncTabbar(); } catch (e) {}   /* (v376-GAM) the badge follows what is due */
   const le = document.getElementById("learnHere");
   if (le) le.addEventListener("click", learnNewHere);
   const ge = document.getElementById("goalEdit");
@@ -54453,11 +54473,12 @@ class Xp {
     while (keys.length > 14) delete l.answers[keys.shift()];
     this.save();
     this.earn(correct ? this.HIT : this.MISS);
-    if (l.answers[k] === this.TASK_N) { l.taskDone = k; this.earn(this.TASK_XP); if (typeof showToast === "function") showToast(ui().hubTaskDone + " +" + this.TASK_XP + " XP"); }
+    if (l.answers[k] === this.TASK_N) { l.taskDone = k; this.earn(this.TASK_XP); this.told = k; }   // (v376-GAM) said at the round's end, never over an answer
   }
   static total(){ return this.load().total; }
   static today(){ return this.load().days[this.day()] || 0; }
   static answersToday(){ return this.load().answers[this.day()] || 0; }
+  static told376(){ if (this.told !== this.day()) return ""; this.told = null; return `<p class="e-task378">${ui().hubTask.replace("{n}", this.TASK_N)} · +${this.TASK_XP} XP</p>`; }   // (v376-GAM)
   static taskDone(){ return this.load().taskDone === this.day(); }
   // the last seven days, oldest first: [{ key, xp, label }]
   static week(){
@@ -55784,7 +55805,7 @@ class Rasm368 {
    وَ / فَ + a table word the analyzer read as a particle (وَكَمَا). Before the article a closing sukūn takes its helping vowel, as the
    shelf writes it 1,544 times of 1,547 (مِنَ، عَنِ، هُمُ). */
 class Closed368 {
-  static T = {"~الا":"إلا","~الم":"ألم","~الى":"إلى","~الي":"إلي","~اليك":"إليك","~اليكم":"إليكم","~الينا":"إلينا","~اليه":"إليه","~اليها":"إليها","~اليهم":"إليهم","~اليهما":"إليهما","~انت":"أنت","~انتم":"أنتم","~انتما":"أنتما","~انما":"إنما","~او":"أو","~اولئك":"أولئك","~اي":"أي","~اياك":"إياك","~اياه":"إياه","~بال":"بأل","~بالا":"بإلا","~بانا":"بأنا","~بانه":"بأنه","~فاما":"فأما","~فانت":"فأنت","~فانك":"فإنك","~فانما":"فإنما","~فانه":"فإنه","~فانها":"فإنها","~فانهم":"فإنهم","~فاني":"فإني","~كانك":"كأنك","~كانما":"كأنما","~كانه":"كأنه","~كانها":"كأنها","~كاني":"كأني","~لابي":"لأبي","~لان":"لأن","~لانه":"لأنه","~لانها":"لأنها","~لانهم":"لأنهم","~لاني":"لأني","~والا":"وإلا","~والى":"وإلى","~وانت":"وأنت","~وانما":"وإنما","~وانها":"وإنها","~واني":"وإني","~واياك":"وإياك","ألم":"أَلَمْ","أنا":"أَنَا|أَنَّا","أنت":"أَنْتَ|أَنْتِ","أنتم":"أَنْتُمْ","أنتما":"أَنْتُمَا","أنك":"أَنَّكَ","أنكم":"أَنَّكُمْ","أنني":"أَنَّنِي","أنه":"أَنَّهُ","أنها":"أَنَّهَا","أنهم":"أَنَّهُمْ","أنهما":"أَنَّهُمَا","أني":"أَنِّي","أو":"أَوْ","أولئك":"أُولٰئِكَ","أي":"أَيْ|أَيِّ|أَيُّ|أَيٍّ","إلا":"إِلَّا","إلى":"إِلَى","إلي":"إِلَيَّ","إليك":"إِلَيْكَ|إِلَيْكِ","إليكم":"إِلَيْكُمْ","إلينا":"إِلَيْنَا","إليه":"إِلَيْهِ","إليها":"إِلَيْهَا","إليهم":"إِلَيْهِمْ","إليهما":"إِلَيْهِمَا","إما":"إِمَّا","إنا":"إِنَّا","إنك":"إِنَّكَ","إنكم":"إِنَّكُمْ","إنما":"إِنَّمَا","إنه":"إِنَّهُ","إنها":"إِنَّهَا","إنهم":"إِنَّهُمْ","إني":"إِنِّي","إياك":"إِيَّاكَ","إياه":"إِيَّاهُ","التي":"الَّتِي","الذي":"الَّذِي","الذين":"الَّذِينَ","بأل":"بِأَلْ","بأنا":"بِأَنَّا","بأنه":"بِأَنَّهُ","بإلا":"بِإِلَّا","بالحديث":"بِالْحَدِيثِ","بالذي":"بِالَّذِي","بجيشه":"بِجَيْشِهِ","بذلك":"بِذٰلِكَ","بك":"بِكَ","بل":"بَلْ","بلا":"بِلَا","بما":"بِمَا","بنا":"بِنَا","به":"بِهِ","بها":"بِهَا","بهذا":"بِهٰذَا","بهذه":"بِهٰذِهِ","بهم":"بِهِمْ","بهما":"بِهِمَا","تلك":"تِلْكَ","حتى":"حَتَّى","ذاك":"ذَاكَ","ذلك":"ذٰلِكَ","سوف":"سَوْفَ","على":"عَلَى","عليك":"عَلَيْكَ|عَلَيْكِ","عليكم":"عَلَيْكُمْ","علينا":"عَلَيْنَا","عليه":"عَلَيْهِ","عليها":"عَلَيْهَا","عليهم":"عَلَيْهِمْ","عليهما":"عَلَيْهِمَا","عما":"عَمَّا","عمن":"عَمَّنْ","عن":"عَنْ","عنا":"عَنَّا","عنك":"عَنْكَ","عنه":"عَنْهُ","عنها":"عَنْهَا","عنهم":"عَنْهُمْ","عنهما":"عَنْهُمَا","عني":"عَنِّي","فأما":"فَأَمَّا","فأنا":"فَأَنَا","فأنت":"فَأَنْتَ","فإنا":"فَإِنَّا","فإنك":"فَإِنَّكَ","فإنما":"فَإِنَّمَا","فإنه":"فَإِنَّهُ","فإنها":"فَإِنَّهَا","فإنهم":"فَإِنَّهُمْ","فإني":"فَإِنِّي","ففي":"فَفِي","فقط":"فَقَطْ","فكذلك":"فَكَذٰلِكَ","فلا":"فَلَا","فلذلك":"فَلِذٰلِكَ","فلم":"فَلَمْ|فَلِمَ","فلما":"فَلَمَّا","فلماذا":"فَلِمَاذَا","فله":"فَلَهُ","فلو":"فَلَوْ","فهذا":"فَهٰذَا","فهذه":"فَهٰذِهِ","فهل":"فَهَلْ","فهو":"فَهُوَ","في":"فِي","فيما":"فِيمَا","فيمن":"فِيمَنْ","فينا":"فِينَا","فيه":"فِيهِ","فيها":"فِيهَا","فيهم":"فِيهِمْ","فيهما":"فِيهِمَا","قد":"قَدْ","كأنك":"كَأَنَّكَ","كأنما":"كَأَنَّمَا","كأنه":"كَأَنَّهُ","كأنها":"كَأَنَّهَا","كأني":"كَأَنِّي","كذلك":"كَذٰلِكَ","كما":"كَمَا","كي":"كَيْ","ل":"لِ","لأبي":"لِأَبِي","لأن":"لِأَنَّ","لأنه":"لِأَنَّهُ","لأنها":"لِأَنَّهَا","لأنهم":"لِأَنَّهُمْ","لأني":"لِأَنِّي","لئلا":"لِئَلَّا","لئن":"لَئِنْ","لا":"لَا","لذلك":"لِذٰلِكَ","لعل":"لَعَلَّ","لفي":"لَفِي","لقد":"لَقَدْ","لك":"لَكَ|لَكِ","لكم":"لَكُمْ","لم":"لَمْ|لِمَ","لماذا":"لِمَاذَا","لموسى":"لِمُوسَى","لن":"لَنْ","لنا":"لَنَا","له":"لَهُ","لها":"لَهَا","لهذا":"لِهٰذَا","لهذه":"لِهٰذِهِ","لهم":"لَهُمْ","لهما":"لَهُمَا","لو":"لَوْ","لولا":"لَوْلَا","لي":"لِي|لِيَ","ليت":"لَيْتَ","ما":"مَا","ماذا":"مَاذَا","مذ":"مُذْ","مما":"مِمَّا","من":"مِنْ|مَنْ","منا":"مِنَّا","منك":"مِنْكَ","منكم":"مِنْكُمْ","منه":"مِنْهُ","منها":"مِنْهَا","منهم":"مِنْهُمْ|مِّنْهُمْ","منهما":"مِنْهُمَا","مني":"مِنِّي","نحن":"نَحْنُ","هؤلاء":"هٰؤُلَاءِ","هذا":"هٰذَا","هذه":"هٰذِهِ","هذين":"هٰذَيْنِ","هكذا":"هٰكَذَا","هل":"هَلْ","هلا":"هَلَّا","هن":"هُنَّ","هو":"هُوَ","هي":"هِيَ","و":"وَ","وأما":"وَأَمَّا","وأنت":"وَأَنْتَ|وَأَنْتِ","وأو":"وَأَوْ","وإذن":"وَإِذَنْ","وإلا":"وَإِلَّا","وإلى":"وَإِلَى","وإما":"وَإِمَّا","وإنا":"وَإِنَّا","وإنما":"وَإِنَّمَا","وإنه":"وَإِنَّهُ","وإنها":"وَإِنَّهَا","وإني":"وَإِنِّي","وإياك":"وَإِيَّاكَ","والتي":"وَالَّتِي","والذي":"وَالَّذِي","والذين":"وَالَّذِينَ","وبذلك":"وَبِذٰلِكَ","وبل":"وَبَلْ","وبما":"وَبِمَا","وبه":"وَبِهِ","وثم":"وَثُمَّ","وحاشا":"وَحَاشَا","وحتى":"وَحَتَّى","وذاك":"وَذَاكَ","وذلك":"وَذٰلِكَ","وسوف":"وَسَوْفَ","وعلى":"وَعَلَى","وعليه":"وَعَلَيْهِ","وعن":"وَعَنْ","وفي":"وَفِي","وفيما":"وَفِيمَا","وفيه":"وَفِيهِ","وفيها":"وَفِيهَا","وقد":"وَقَدْ","وكأن":"وَكَأَنَّ","وكذلك":"وَكَذٰلِكَ","وكم":"وَكَمْ","وكما":"وَكَمَا","وكي":"وَكَيْ","ولئن":"وَلَئِنْ","ولا":"وَلَا","ولذلك":"وَلِذٰلِكَ","ولعل":"وَلَعَلَّ","ولقد":"وَلَقَدْ","ولك":"وَلَكَ","ولكنه":"وَلَكِنَّهُ","ولكنهم":"وَلٰكِنَّهُمْ","ولكني":"وَلٰكِنِّي","ولم":"وَلَمْ","ولما":"وَلَمَّا|وَلَمَا","ولماذا":"وَلِمَاذَا","ولن":"وَلَنْ","وله":"وَلَهُ","ولها":"وَلَهَا","ولهذا":"وَلِهٰذَا","ولو":"وَلَوْ","ولولا":"وَلَوْلَا","وما":"وَمَا","ومما":"وَمِمَّا","ومنه":"وَمِنْهُ","ومنها":"وَمِنْهَا","ومنهم":"وَمِنْهُمْ","ومهما":"وَمَهْمَا","ونحن":"وَنَحْنُ","وهذا":"وَهٰذَا","وهذه":"وَهٰذِهِ","وهكذا":"وَهٰكَذَا","وهم":"وَهُمْ","وهما":"وَهُمَا","وهو":"وَهُوَ","وهي":"وَهِيَ","ويا":"وَيَا","يا":"يَا"};   /* GENERATED by tools/ml/gen_closed_spell.py — do not edit by hand */
+  static T = {"~الا":"إلا","~الم":"ألم","~الى":"إلى","~الي":"إلي","~اليك":"إليك","~اليكم":"إليكم","~الينا":"إلينا","~اليه":"إليه","~اليها":"إليها","~اليهم":"إليهم","~اليهما":"إليهما","~انت":"أنت","~انتم":"أنتم","~انتما":"أنتما","~انما":"إنما","~او":"أو","~اولئك":"أولئك","~اي":"أي","~اياك":"إياك","~اياه":"إياه","~بال":"بأل","~بالا":"بإلا","~بانا":"بأنا","~بانه":"بأنه","~فاما":"فأما","~فانت":"فأنت","~فانك":"فإنك","~فانما":"فإنما","~فانه":"فإنه","~فانها":"فإنها","~فانهم":"فإنهم","~فاني":"فإني","~كانك":"كأنك","~كانما":"كأنما","~كانه":"كأنه","~كانها":"كأنها","~كاني":"كأني","~لابي":"لأبي","~لان":"لأن","~لانه":"لأنه","~لانها":"لأنها","~لانهم":"لأنهم","~لاني":"لأني","~والا":"وإلا","~والى":"وإلى","~وانت":"وأنت","~وانتم":"وأنتم","~وانما":"وإنما","~وانها":"وإنها","~واني":"وإني","~واياك":"وإياك","~ولان":"ولأن","~ولانه":"ولأنه","ألم":"أَلَمْ","أنا":"أَنَا|أَنَّا","أنت":"أَنْتَ|أَنْتِ","أنتم":"أَنْتُمْ","أنتما":"أَنْتُمَا","أنك":"أَنَّكَ","أنكم":"أَنَّكُمْ","أنني":"أَنَّنِي","أنه":"أَنَّهُ","أنها":"أَنَّهَا","أنهم":"أَنَّهُمْ","أنهما":"أَنَّهُمَا","أني":"أَنِّي","أو":"أَوْ","أولئك":"أُولٰئِكَ","أي":"أَيْ|أَيُّ|أَيِّ|أَيٍّ","إلا":"إِلَّا","إلى":"إِلَى","إلي":"إِلَيَّ","إليك":"إِلَيْكَ|إِلَيْكِ","إليكم":"إِلَيْكُمْ","إلينا":"إِلَيْنَا","إليه":"إِلَيْهِ","إليها":"إِلَيْهَا","إليهم":"إِلَيْهِمْ","إليهما":"إِلَيْهِمَا","إما":"إِمَّا","إنا":"إِنَّا","إنك":"إِنَّكَ","إنكم":"إِنَّكُمْ","إنما":"إِنَّمَا","إنني":"إِنَّنِي","إنه":"إِنَّهُ","إنها":"إِنَّهَا","إنهم":"إِنَّهُمْ","إني":"إِنِّي","إياك":"إِيَّاكَ","إياه":"إِيَّاهُ","التي":"الَّتِي","الذي":"الَّذِي","الذين":"الَّذِينَ","بأل":"بِأَلْ","بأنا":"بِأَنَّا","بأنه":"بِأَنَّهُ","بإلا":"بِإِلَّا","بالحديث":"بِالْحَدِيثِ","بالذي":"بِالَّذِي","بجيشه":"بِجَيْشِهِ","بذلك":"بِذٰلِكَ","بك":"بِكَ","بل":"بَلْ","بلا":"بِلَا","بلى":"بَلَى","بما":"بِمَا","بنا":"بِنَا","به":"بِهِ","بها":"بِهَا","بهذا":"بِهٰذَا","بهذه":"بِهٰذِهِ","بهم":"بِهِمْ","بهما":"بِهِمَا","تلك":"تِلْكَ","حتى":"حَتَّى","ذاك":"ذَاكَ","ذلك":"ذٰلِكَ","سوف":"سَوْفَ","على":"عَلَى","عليك":"عَلَيْكَ|عَلَيْكِ","عليكم":"عَلَيْكُمْ","علينا":"عَلَيْنَا","عليه":"عَلَيْهِ","عليها":"عَلَيْهَا","عليهم":"عَلَيْهِمْ","عليهما":"عَلَيْهِمَا","عما":"عَمَّا","عمن":"عَمَّنْ","عن":"عَنْ","عنا":"عَنَّا","عنك":"عَنْكَ","عنه":"عَنْهُ","عنها":"عَنْهَا","عنهم":"عَنْهُمْ","عنهما":"عَنْهُمَا","عني":"عَنِّي","فأما":"فَأَمَّا","فأنا":"فَأَنَا","فأنت":"فَأَنْتَ","فإنا":"فَإِنَّا","فإنك":"فَإِنَّكَ","فإنما":"فَإِنَّمَا","فإنه":"فَإِنَّهُ","فإنها":"فَإِنَّهَا","فإنهم":"فَإِنَّهُمْ","فإني":"فَإِنِّي","ففي":"فَفِي","فقط":"فَقَطْ","فكذلك":"فَكَذٰلِكَ","فلا":"فَلَا","فلذلك":"فَلِذٰلِكَ","فلم":"فَلَمْ|فَلِمَ","فلما":"فَلَمَّا","فلماذا":"فَلِمَاذَا","فله":"فَلَهُ","فلو":"فَلَوْ","فهذا":"فَهٰذَا","فهذه":"فَهٰذِهِ","فهل":"فَهَلْ","فهو":"فَهُوَ","في":"فِي","فيك":"فِيكَ","فيما":"فِيمَا","فيمن":"فِيمَنْ","فينا":"فِينَا","فيه":"فِيهِ","فيها":"فِيهَا","فيهم":"فِيهِمْ","فيهما":"فِيهِمَا","قد":"قَدْ","كأن":"كَأَنَّ|كَأَنْ","كأنك":"كَأَنَّكَ","كأنما":"كَأَنَّمَا","كأنه":"كَأَنَّهُ","كأنها":"كَأَنَّهَا","كأني":"كَأَنِّي","كذا":"كَذَا","كذلك":"كَذٰلِكَ","كما":"كَمَا","كي":"كَيْ","ل":"لِ","لأبي":"لِأَبِي","لأن":"لِأَنَّ","لأنه":"لِأَنَّهُ","لأنها":"لِأَنَّهَا","لأنهم":"لِأَنَّهُمْ","لأني":"لِأَنِّي","لئلا":"لِئَلَّا","لئن":"لَئِنْ","لا":"لَا","لذلك":"لِذٰلِكَ","لعبد":"لِعَبْدِ","لعل":"لَعَلَّ","لفي":"لَفِي","لقد":"لَقَدْ","لك":"لَكَ|لَكِ","لكم":"لَكُمْ","لم":"لَمْ|لِمَ","لماذا":"لِمَاذَا","لموسى":"لِمُوسَى","لن":"لَنْ","لنا":"لَنَا","له":"لَهُ","لها":"لَهَا","لهذا":"لِهٰذَا","لهذه":"لِهٰذِهِ","لهم":"لَهُمْ","لهما":"لَهُمَا","لو":"لَوْ","لولا":"لَوْلَا","لي":"لِي|لِيَ","ليت":"لَيْتَ","ما":"مَا","ماذا":"مَاذَا","مذ":"مُذْ","مما":"مِمَّا","ممن":"مِمَّنْ","من":"مِنْ|مَنْ","منا":"مِنَّا","منك":"مِنْكَ","منكم":"مِنْكُمْ","منه":"مِنْهُ","منها":"مِنْهَا","منهم":"مِنْهُمْ|مِّنْهُمْ","منهما":"مِنْهُمَا","مني":"مِنِّي","نحن":"نَحْنُ","هؤلاء":"هٰؤُلَاءِ","هذا":"هٰذَا","هذه":"هٰذِهِ","هذين":"هٰذَيْنِ","هكذا":"هٰكَذَا","هل":"هَلْ","هلا":"هَلَّا","هن":"هُنَّ","هو":"هُوَ","هي":"هِيَ","و":"وَ","وأما":"وَأَمَّا","وأنت":"وَأَنْتَ|وَأَنْتِ","وأنتم":"وَأَنْتُمْ","وأو":"وَأَوْ","وإذن":"وَإِذَنْ","وإلا":"وَإِلَّا","وإلى":"وَإِلَى","وإما":"وَإِمَّا","وإنا":"وَإِنَّا","وإنما":"وَإِنَّمَا","وإنه":"وَإِنَّهُ","وإنها":"وَإِنَّهَا","وإني":"وَإِنِّي","وإياك":"وَإِيَّاكَ","والتي":"وَالَّتِي","والذي":"وَالَّذِي","والذين":"وَالَّذِينَ","وبذلك":"وَبِذٰلِكَ","وبل":"وَبَلْ","وبما":"وَبِمَا","وبه":"وَبِهِ","وثم":"وَثُمَّ","وحاشا":"وَحَاشَا","وحتى":"وَحَتَّى","وذاك":"وَذَاكَ","وذلك":"وَذٰلِكَ","وسوف":"وَسَوْفَ","وعلى":"وَعَلَى","وعليه":"وَعَلَيْهِ","وعن":"وَعَنْ","وفي":"وَفِي","وفيما":"وَفِيمَا","وفيه":"وَفِيهِ","وفيها":"وَفِيهَا","وقد":"وَقَدْ","وكأن":"وَكَأَنَّ","وكذلك":"وَكَذٰلِكَ","وكم":"وَكَمْ","وكما":"وَكَمَا","وكي":"وَكَيْ","ولأن":"وَلِأَنَّ","ولأنه":"وَلِأَنَّهُ","ولئن":"وَلَئِنْ","ولا":"وَلَا","ولذلك":"وَلِذٰلِكَ","ولعل":"وَلَعَلَّ","ولقد":"وَلَقَدْ","ولك":"وَلَكَ","ولكنه":"وَلَكِنَّهُ","ولكنهم":"وَلٰكِنَّهُمْ","ولكني":"وَلٰكِنِّي","ولم":"وَلَمْ","ولما":"وَلَمَّا|وَلَمَا","ولماذا":"وَلِمَاذَا","ولن":"وَلَنْ","ولنا":"وَلَنَا","وله":"وَلَهُ","ولها":"وَلَهَا","ولهذا":"وَلِهٰذَا","ولو":"وَلَوْ","ولولا":"وَلَوْلَا","وما":"وَمَا","ومما":"وَمِمَّا","ومنه":"وَمِنْهُ","ومنها":"وَمِنْهَا","ومنهم":"وَمِنْهُمْ","ومهما":"وَمَهْمَا","ونحن":"وَنَحْنُ","وهذا":"وَهٰذَا","وهذه":"وَهٰذِهِ","وهكذا":"وَهٰكَذَا","وهم":"وَهُمْ","وهما":"وَهُمَا","وهو":"وَهُوَ","وهي":"وَهِيَ","ويا":"وَيَا","يا":"يَا"};   /* GENERATED by tools/ml/gen_closed_spell.py — do not edit by hand */
   static L(w){ return String(w || "").normalize("NFC").replace(/[^ء-ي]/g, ""); }
   static loose(s){ return String(s || "").normalize("NFC").replace(/َٰ|ٰ/g, "َ").replace(/[َُِ]$/, "ْ"); }   /* the dagger alif ~ the fatḥa; a closing helping vowel ~ the sukūn — for comparing only */
   static PRON = { "هو": "هُوَ", "هي": "هِيَ", "هما": "هُمَا", "هم": "هُمْ", "هن": "هُنَّ", "نحن": "نَحْنُ", "أنت": "أَنْتَ", "انت": "أَنْتَ", "أنتم": "أَنْتُمْ", "انتم": "أَنْتُمْ", "أنتما": "أَنْتُمَا", "انتما": "أَنْتُمَا" };
@@ -60662,7 +60683,7 @@ const Joy376 = {
     const whyOf = x => { try { return cfg.why(x.it); } catch (e) { return ""; } };
     sheetInner.classList.toggle("fx376", Fx376.get().fx && !G.anyCalm);
     sheetInner.innerHTML = `<div class="backrow"><button id="gBack">${U.back2}</button></div><section class="end376" aria-labelledby="end376T"><div class="e-top378">${G.anyCalm ? "" : this.pic("end-round")}${this.star(log.length - miss.length, log.length, log.length - miss.length)}<h3 id="end376T" tabindex="-1">${miss.length ? U.jy376Got.replace("{n}", log.length).replace("{k}", log.length - miss.length) : U.jy376All.replace("{n}", log.length)}</h3></div>
-      <div class="seg376" aria-hidden="true">${this.segs(log, log.length, -1)}</div><p class="e-sub"><span>${escapeAttr(this.text(cfg.title))}</span>${G.best >= 3 ? `<span>${U.jy376Best.replace("{n}", G.best)}</span>` : ""}</p>
+      <div class="seg376" aria-hidden="true">${this.segs(log, log.length, -1)}</div><p class="e-sub"><span>${escapeAttr(this.text(cfg.title))}</span>${G.best >= 3 ? `<span>${U.jy376Best.replace("{n}", G.best)}</span>` : ""}</p>${G.anyCalm ? "" : Xp.told376()}
       ${miss.length ? `<h4>${U.jy376Miss}</h4><ul class="e-miss">${miss.map((x, i) => `<li>${C(x.clue && x.clue !== this.text(x.right.html) ? [x.clue] : [])}${A(x.right)}<details${i ? "" : " open"}><summary>${U.jy376Why}</summary><div class="game-why">${whyOf(x)}</div></details></li>`).join("")}</ul>` : ""}${Slip378.said(G)}
       ${held.size ? `<h4>${U.jy376Held}</h4><ul class="e-held">${[...held.values()].map(h => `<li>${A(h.right)}${C(h.clues)}</li>`).join("")}</ul>` : ""}<div class="dock-pad376"></div>
       <div class="end-foot376"><button class="btn primary" id="end376Go">${miss.length ? U.jy376Again.replace("{n}", miss.length) : U.jy376More}</button><button class="btn" id="end376Alt">${miss.length ? U.jy376More : U.jy376Games}</button></div></section>`;
@@ -60682,7 +60703,7 @@ const Joy376 = {
     if (!ok && w) m.miss.add(w.pair); m.say = ok || (w && g) ? { ok, p: w ? w.pair : a.pair, g: g ? g.label : "", at: [m.cards.indexOf(a), m.cards.indexOf(b)] } : null; if (m.say) this.feel(ok); },
   matchEnd(){ const U = ui(), m = M, box = document.getElementById("mDone"); if (!box) return; const P = p => m.cards.filter(c => c.pair === p).sort((x, y) => x.kind < y.kind ? -1 : 1), miss = m.miss || new Set(), all = [...new Set(m.cards.map(c => c.pair))];
     const li = p => `<li><span class="e-a" lang="ar" dir="rtl">${P(p)[0].label}</span> <span class="e-c">${P(p)[1].label}</span></li>`, a = all.filter(p => miss.has(p)), b = all.filter(p => !miss.has(p));
-    box.insertAdjacentHTML("afterbegin", `<div class="end376">${`<h3>${U.jy376MAll.replace("{n}", all.length)}</h3>`}${a.length ? `<h4>${U.jy376MMiss}</h4><ul>${a.map(li).join("")}</ul>` : ""}${b.length ? `<h4>${U.jy376MFirst}</h4><ul>${b.map(li).join("")}</ul>` : ""}<div class="dock-pad376"></div></div>`);
+    box.insertAdjacentHTML("afterbegin", `<div class="end376">${`<h3>${U.jy376MAll.replace("{n}", all.length)}</h3>`}${a.length ? `<h4>${U.jy376MMiss}</h4><ul>${a.map(li).join("")}</ul>` : ""}${b.length ? `<h4>${U.jy376MFirst}</h4><ul>${b.map(li).join("")}</ul>` : ""}${Xp.told376()}<div class="dock-pad376"></div></div>`);
     const acts = box.querySelector(".sheet-actions"), gw = box.querySelector(":scope > .game-why"); if (gw) box.querySelector("h3").after(gw); if (acts) acts.className = "end-foot376"; sheet.scrollTop = 0; },
 };
 // Which questions make a round. Every game asked a plain shuffle of its pool: a learner of level 2 met the grammar books, and two questions of one
@@ -60726,7 +60747,9 @@ const Place378 = {
   // what the answers say: the likelihood of each level (quarter steps), a guess of one in four allowed for, a mild pull to the middle
   est(log){ let sw = 0, sx = 0, sq = 0; for (let t = .5; t <= 7; t += .25) { let w = Math.exp(-((t - 3.2) ** 2) / 16); for (const a of log) { const p = .22 + .78 / (1 + Math.exp(-2.2 * (t - a.lv + .25))); w *= a.ok ? p : 1 - p; } sw += w; sx += w * t; sq += w * t * t; }
     const m = sx / sw; return { m, sd: Math.sqrt(Math.max(0, sq / sw - m * m)) }; },
-  level(log){ return Math.min(6, Math.max(1, Math.round(this.est(log).m - .35))); },
+  // too high is the worse mistake for a beginner: a tie goes to the lower level, and near a tie a question more is asked (up to MAX)
+  level(log){ return Math.min(6, Math.max(1, Math.ceil(this.est(log).m) - 1)); },
+  tie(m){ return m < 6.8 && Math.abs(m - Math.round(m)) < .2; },
   sh(g){ return String(g).replace(/\s*\([^)]*\)?/g, "").split(/[;:]| [—–] /)[0].trim() || String(g); },   // the meaning alone: a gloss's own note on the form would give the answer away
   gl(st, lex){ return (st.glossary || {})[lex] || GLOSSARY[lex]; },
   // one question at a level: the kinds take turns; a sentence of a verse, a ḥadīth, a gap in its vowels or more than fourteen words is not asked
@@ -60742,7 +60765,7 @@ const Place378 = {
     for (const g of shuffle(Object.values(st.glossary || GLOSSARY))) { if (gls.length >= 3) break; if (g === e || !g.level || this.ODD.test(T(g.gloss)) || String(g.pos || "").split(/[ _-]/)[0] !== pos || (g.root && g.root === e.root)) continue; const x = T(g.gloss), xs = w(x); if (!x || !this.sh(x) || [...xs].some(y => mine.has(y)) || gls.some(z => [...w(T(z.gloss))].some(y => xs.has(y)))) continue; gls.push(g); }
     if (gls.length < 3) return null; const tx = g => escapeAttr(this.sh(T(g.gloss))); return { kind: "word", ti, ask: ui().pl378Word, right: tx(e), opts: shuffle([e, ...gls]).map(g => ({ html: tx(g), ok: g === e })) }; },
   ask(){ const s = this.s, n = s.log.length, e = this.est(s.log); if (n) s.at = Math.min(6, Math.max(1, Math.round(e.m)));
-    if (n >= this.MAX || (n >= this.MIN && e.sd < .6)) return this.end();
+    if (n >= this.MAX || (n >= this.MIN && e.sd < .6 && !this.tie(e.m))) return this.end();
     const ids = STORIES.filter(x => x.level === s.at).map(x => x.id); if (!ids.some(id => BODY341.ready(id)) && ids.length) { const id = ids[Math.floor(Math.random() * ids.length)]; if (bodyGate341(() => { if (this.s === s) this.ask(); }, id)) return; }
     const kind = n % 2 ? "role" : "word", q = this.make(s.at, kind) || this.make(s.at, kind === "word" ? "role" : "word"); if (!q) return this.end(); s.q = q; const U = ui();
     sheetInner.classList.remove("fx376"); sheetInner.innerHTML = `<section class="place378" aria-labelledby="pl378Q"><div class="pl-top"><span>${U.pl378N.replace("{n}", n + 1)}</span><button class="btn" id="pl378Skip">${U.pl378Skip}</button></div>
@@ -60761,7 +60784,7 @@ const Place378 = {
       ${st ? `<h4>${U.pl378First}</h4><button class="pl-story" id="pl378Story">${Joy376.cov(st, "cov")}<span><b lang="ar" dir="rtl">${st.title.ar}</b><small>${escapeAttr(T(st.title))}</small></span></button>` : ""}
       ${miss.length ? `<h4>${U.pl378Miss}</h4><ul class="e-miss">${miss.map(a => `<li><div class="e-c"><span lang="ar" dir="rtl">${a.q.sen.tokens[a.q.ti].s.full}</span></div><div class="e-a">${a.q.right}</div></li>`).join("")}</ul>` : ""}<div class="dock-pad376"></div>
       <div class="end-foot376"><button class="btn primary" id="pl378Ok">${s.from === "onb" ? U.pl378Take.replace("{l}", lv) : st ? U.pl378Read : U.pl378Take.replace("{l}", lv)}</button><button class="btn" id="pl378Other">${U.pl378Other}</button></div></section>`;
-    sheet.scrollTop = 0; const go = id => document.getElementById(id), take = () => { if (s.from === "onb") { Onboarding.level = lv; Onboarding.step = 1; Onboarding.draw(); return; } setMyLevel(lv); if (st) openStory(st); };
+    sheet.scrollTop = 0; const go = id => document.getElementById(id), take = () => { Down378.start(lv); if (s.from === "onb") { Onboarding.level = lv; Onboarding.step = 1; Onboarding.draw(); return; } setMyLevel(lv); if (st) openStory(st); };
     go("pl378Ok").addEventListener("click", take); if (go("pl378Story")) go("pl378Story").addEventListener("click", take); go("pl378Other").addEventListener("click", () => this.leave());
     try { go("pl378T").focus({ preventScroll: true }); } catch (e) {} },
 };
@@ -60876,6 +60899,24 @@ const Build378 = {
     document.getElementById("bd378Go").addEventListener("click", () => { if (!s.done) { s.done = true; Joy376.feel(ok, null, 1); this.draw(); this.focus("#bd378Go"); return; } if (last) { this.s = null; s.back(); return; } s.i++; this.deal(); this.draw(); sheet.scrollTop = 0; this.focus("#bd378T"); }); },
   focus(q){ const e = sheetInner.querySelector(q); if (e) try { e.focus({ preventScroll: true }); } catch (x) {} },
 };
+// The placement still puts some a level too high. Where it said level 2 or 3, the FIRST story read there is watched: forty words in, ten different ones looked up and
+// one in five of the words up to that place: then one quiet line offers the level below. Counted on the tap itself; only the word, three times at most, and a
+// chapter's or the story's end carry the line. The story read without it: the watch ends.
+const Down378 = {
+  KEY: "qissa-down378", MIN: 10, PART: .2, FAR: 40, s: undefined,
+  get(){ if (this.s === undefined) try { this.s = JSON.parse(localStorage.getItem(this.KEY) || "null"); } catch (e) { this.s = null; } const s = this.s; return s && s.lv > 1 && s.lv === state.myLevel && Array.isArray(s.w) ? s : null; },
+  put(s){ this.s = s; try { if (s) localStorage.setItem(this.KEY, JSON.stringify(s)); else localStorage.removeItem(this.KEY); } catch (e) {} },
+  start(lv){ this.put(lv === 2 || lv === 3 ? { lv, id: "", w: [], n: 0, seen: 0 } : null); },
+  tap(tok, ctx){ const s = this.get(); if (!s || !CUR || !tok || !ctx || !ctx.sen) return; if (!s.id && CUR.level === s.lv) s.id = CUR.id; if (s.id !== CUR.id) return;
+    let n = 0, hit = false; for (const ch of CUR.chapters || []) { for (const x of ch.sentences) { n += x.tokens.length; if (x === ctx.sen) { hit = true; break; } } if (hit) break; } if (!hit) return;
+    if (!s.w.includes(tok.lex)) s.w.push(tok.lex); s.n = Math.max(s.n, n); this.put(s); },
+  hard(st){ const s = this.get(); return !!(s && st && s.id === st.id && s.n >= this.FAR && s.w.length >= this.MIN && s.w.length >= this.PART * s.n); },
+  line(){ return `<button class="btn down378" type="button" data-down378>${ui().dn378}</button>`; },
+  word(){ if (!this.hard(CUR)) return; const s = this.s; if (s.seen >= 3) return; s.seen++; this.put(s); sheetInner.insertAdjacentHTML("beforeend", this.line()); this.bind(); },
+  end(st, all){ if (this.hard(st)) return this.line(); const s = this.get(); if (all && s && s.id === st.id) this.put(null); return ""; },
+  bind(){ const b = sheetInner.querySelector("[data-down378]"); if (b) b.addEventListener("click", () => this.go()); },
+  go(){ const s = this.get(); if (!s) return; const lv = s.lv - 1, st = Place378.first(lv); this.start(lv); setMyLevel(lv); if (st) openStory(st); },
+};
 // Seven days, in what was learned and in nothing else: the stories finished, the words that held, the rules answered right. No comparison with another
 // week, no days missed. Words are read off the deck's own memory state; stories and rules are noted from today on (qissa-week378, five weeks at most).
 const Week378 = {
@@ -60892,6 +60933,7 @@ const Week378 = {
 };
 Object.assign(L.en, { kh378_kind: "Kind", kh378_governor: "Governor", kh378_office: "Office", kh378_case: "Case", kh378_sign: "Sign", kh378Ok: "right", kh378Rule: "The rule of this step", ms378Seen: "read", ms378Sub: "{n} under it", ms378How: "Say what stands under a heading, then open it. Tap an entry to read it in the text.", ms378All: "Open all", ms378None: "Close all" });
 Object.assign(L.tr, { kh378_kind: "Tür", kh378_governor: "Âmil", kh378_office: "Görev", kh378_case: "İ'râb", kh378_sign: "Alâmet", kh378Ok: "doğru", kh378Rule: "Bu adımın kaidesi", ms378Seen: "okundu", ms378Sub: "Altında {n} madde", ms378How: "Bir başlığın altında ne olduğunu önce söyle, sonra aç. Metinde okumak için maddeye dokun.", ms378All: "Hepsini aç", ms378None: "Hepsini kapat" });
+Object.assign(L.en, { dn378: "Carry on one level lower" }); Object.assign(L.tr, { dn378: "Bir seviye aşağıdan devam et" });
 Object.assign(L.en, { bd378Go: "Build its sentences", bd378T: "Put the words in the text's order", bd378Hear: "Listen", bd378Line: "Your sentence", bd378Bank: "The words", bd378Look: "Check", bd378Other: "The text puts it this way. Arabic sometimes allows another order too.", bd378Next: "Next", bd378End: "Done", bd378Out: "Leave" });
 Object.assign(L.tr, { bd378Go: "Cümlelerini kur", bd378T: "Kelimeleri metindeki sıraya koy", bd378Hear: "Dinle", bd378Line: "Senin cümlen", bd378Bank: "Kelimeler", bd378Look: "Bak", bd378Other: "Metin böyle sıralıyor. Arapça bazen başka bir sıraya da izin verir.", bd378Next: "İleri", bd378End: "Tamam", bd378Out: "Çık" });
 Object.assign(L.en, { sl378Set: "Bring back what I missed", sl378Kind: "A rule to see again", sl378Ask: "Which word here is the {r}?", sl378No: "It is {w}.", sl378Is: "{w} is the {r} here.", sl378Again: "Ask me again soon", sl378Note: "Read the rule", sl378Said: "In your deck for tomorrow, in another sentence: {r}." });
@@ -60918,7 +60960,7 @@ const Quest376 = {
   round(){ if (!Fx376.get().quest) return; const d = this.today(); d.r = (d.r || 0) + 1; this.save(this.D, d); },
   html(){ if (!Fx376.get().quest) return ""; const U = ui(), d = this.today(), i = (d.k || "").indexOf("|"), g = d.k ? d.k.slice(0, i) : "", name = d.k ? Joy376.short(d.k.slice(i + 1)) : "", chd = rollDay().chDone || 0;
     const row = (id, tx, n, need, game) => { const on = n >= need, tag = on || (!game && id !== "read") ? "div" : "button"; return `<li class="${on ? "done" : ""}" data-q376="${id}"><${tag}${tag === "button" ? ` type="button" data-go376="${game || "read"}"` : ""}><span class="q-o" aria-hidden="true">${on ? "✓" : ""}</span><span class="q-tx">${tx}</span><span class="q-n">${on ? U.jy376QDone : Math.min(n, need) + "/" + need}</span></${tag}></li>`; };
-    return `<section class="quest376" id="quest376" aria-labelledby="quest376T"><h4 id="quest376T">${U.jy376Q}</h4><ul>${g ? row("rule", U.jy376QRule.replace("{r}", Joy376.wrap(name)).replace("{n}", this.NEED), d.c || 0, this.NEED, g) : row("round", U.jy376QRound, d.r || 0, 1, hubRecoPick().gid)}${row("run", U.jy376QRun.replace("{n}", this.RUN), d.run || 0, this.RUN, "")}${row("read", U.jy376QRead, chd, 1, "")}</ul></section>`; },
+    const rows = `${g ? row("rule", U.jy376QRule.replace("{r}", Joy376.wrap(name)).replace("{n}", this.NEED), d.c || 0, this.NEED, g) : row("round", U.jy376QRound, d.r || 0, 1, hubRecoPick().gid)}${row("run", U.jy376QRun.replace("{n}", this.RUN), d.run || 0, this.RUN, "")}${row("read", U.jy376QRead, chd, 1, "")}`; return `<section class="quest376" id="quest376" aria-labelledby="quest376T"><h4 id="quest376T">${U.jy376Q}</h4><ul>${rows}</ul>${rows.split('<li class="done"').length > 3 ? Joy376.pic("end-day") : ""}</section>`; },
   bind(){ sheetInner.querySelectorAll("[data-go376]").forEach(b => b.addEventListener("click", () => { const g = b.dataset.go376; if (g !== "read") { const x = document.getElementById(g); if (x && !x.disabled) x.click(); return; }
     closeSheet(); const s = document.querySelector('#todayCard [data-ls="read"]'); if (s) s.click(); })); },
 };
