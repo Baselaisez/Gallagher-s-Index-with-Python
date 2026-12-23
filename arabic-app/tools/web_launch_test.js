@@ -99,6 +99,7 @@ async function visitor(browser, base, sw) {
   const c = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: 'tr-TR', serviceWorkers: sw ? 'allow' : 'block' });
   await c.addInitScript(() => { window.__csp372 = []; document.addEventListener('securitypolicyviolation', e => window.__csp372.push(e.violatedDirective + ' ' + e.blockedURI)); try { localStorage.setItem('qissa-welcomed', '1'); } catch (e) {} });
   const p = await c.newPage(); p.errs = []; p.on('pageerror', e => p.errs.push(String(e).slice(0, 200)));
+  p.pend = new Map(); p.on('request', q => p.pend.set(q, q.url().replace(base, ''))); for (const ev of ['requestfinished', 'requestfailed']) p.on(ev, q => p.pend.delete(q));   /* what a page that never loads still waits for */
   await p.goto(base + 'reader.html', { waitUntil: 'commit' }); await p.waitForSelector('.lib-card:not(.skel)', { timeout: 120000 }); return { c, p };
 }
 const lateIn = p => p.waitForFunction(() => window.BODY341 && BODY341.ready() && Late374.ran, null, { timeout: 180000 });
@@ -250,6 +251,7 @@ async function storedChecks(browser, server, base) {
     } catch (e) { ok(`stored: files ${what}`, false, String(e).slice(0, 300)); } finally { server.setLie(null); server.setRefuse(null); await c.close(); } }
 }
 // ---- (v374-WEB) from the build that is live now to this one
+const prevOne = async (browser, server, base, pv) => { try { await prevChecks(browser, server, base, pv); } catch (e) { ok('update from ' + path.basename(pv) + ': the run completed', false, String(e).slice(0, 400)); } };   // one previous build failing does not hide the next
 async function prevChecks(browser, server, base, prev) {
   // a release always moves the worker's stamp (release.py); a bundle built between two releases still carries the live one: this copy gets the next
   const stamp = d => +fs.readFileSync(path.join(d, 'sw.js'), 'utf8').match(/const CACHE = 'qissa-v(\d+)'/)[1], v = stamp(prev); let site = SITE, tmp = null;
@@ -267,8 +269,10 @@ async function prevChecks(browser, server, base, prev) {
     const own = new Set([...fs.readdirSync(SITE), ...fs.readdirSync(path.join(SITE, 'data'))]); let left = [];
     for (let i = 0; i < 40; i++) { left = (await p.evaluate(async () => (await (await caches.open('qissa-data')).keys()).map(r => r.url.split('/').pop()))).filter(f => !own.has(f)); if (!left.length) break; await p.waitForTimeout(500); }
     ok('update: no file of the previous build stays in the offline cache', !left.length, left.join(' '));
-    await c.setOffline(true); await p.goto(base + 'reader.html', { waitUntil: 'load' }); await p.waitForSelector('.lib-card:not(.skel)'); await p.waitForFunction(() => window.BODY341 && BODY341.ready(), null, { timeout: 120000 });
-    ok('update: and it works offline', !p.errs.length, p.errs.slice(0, 3).join(' | '));
+    await c.setOffline(true); let late = '';
+    try { await p.goto(base + 'reader.html', { waitUntil: 'load' }); await p.waitForSelector('.lib-card:not(.skel)'); await p.waitForFunction(() => window.BODY341 && BODY341.ready(), null, { timeout: 120000 }); }
+    catch (e) { late = String(e).split('\n')[0].slice(0, 160) + ' — still waiting for: ' + ([...p.pend.values()].slice(0, 8).join(' ') || 'nothing'); }
+    ok('update: and it works offline', !late && !p.errs.length, late || p.errs.slice(0, 3).join(' | '));
   } finally { await c.close(); server.setRoot(SITE, RULES); if (tmp) fs.rmSync(tmp, { recursive: true, force: true }); }
 }
 
@@ -297,7 +301,7 @@ async function prevChecks(browser, server, base, prev) {
   let next = null; const LATE = JSON.parse((fs.readFileSync(path.join(SITE, 'reader.html'), 'utf8').match(/\bcode:(\[[^\]]*\])/) || [0, '[]'])[1]);
   const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1].split(',') : null;   // (v375-WEB) --only split,covers,packs,stored,prev: those steps alone, while one of them is being worked on; never the proof of a release
   if (only) { const D = { split: () => splitChecks(browser, server, base, LATE), index: () => indexCheck(browser, server, base), covers: () => coverChecks(browser, server, base), packs: () => packChecks(browser, server, base), stored: () => storedChecks(browser, server, base),
-      prev: async () => { for (let i = 2; i < process.argv.length; i++) if (process.argv[i] === '--prev') await prevChecks(browser, server, base, path.resolve(process.argv[i + 1])); } };
+      prev: async () => { for (let i = 2; i < process.argv.length; i++) if (process.argv[i] === '--prev') await prevOne(browser, server, base, path.resolve(process.argv[i + 1])); } };
     try { for (const k of only) await D[k](); } catch (e) { ok('the steps «' + only + '»', false, String(e).slice(0, 500)); } await browser.close(); if (server) server.srv.close(); console.log('\nONLY ' + only.join() + ': ' + failed + ' failure(s)'); process.exit(failed ? 1 : 0); }
   try {
     // (1) the entrance page
@@ -367,7 +371,7 @@ async function prevChecks(browser, server, base, prev) {
     if (server && LATE.length) { await splitChecks(browser, server, base, LATE); await indexCheck(browser, server, base); }
     if (server && fs.readdirSync(path.join(SITE, 'data')).some(f => /\.bin$/.test(f))) { await coverChecks(browser, server, base); await packChecks(browser, server, base); }
     if (server && STORED) await storedChecks(browser, server, base);
-    if (server) for (let i = 2; i < process.argv.length; i++) if (process.argv[i] === '--prev') await prevChecks(browser, server, base, path.resolve(process.argv[i + 1]));
+    if (server) for (let i = 2; i < process.argv.length; i++) if (process.argv[i] === '--prev') await prevOne(browser, server, base, path.resolve(process.argv[i + 1]));
   } catch (e) {
     ok('the launch run completed', false, String(e).slice(0, 500));
     csp.push(...await readCsp());

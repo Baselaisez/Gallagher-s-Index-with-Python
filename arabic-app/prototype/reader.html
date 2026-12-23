@@ -6202,7 +6202,10 @@ const BODY341 = {
   wait(fn, id, slot, tab){ this.waiters.set(slot || "ui", { fn, id, tab }); this.pump(); },   /* (v375-WEB) tab: the tables are enough (Lab375) */
   // the offline cache keeps only this build's data slices once every body is in (the service worker keeps hashed slices across versions)
   prune(){ try { if (!window.caches || !/^https?:$/.test(location.protocol) || (typeof NATIVE_SHELL !== "undefined" && NATIVE_SHELL)) return; const keep = new Set(), S = window.__qissaSlices341; for (const x of this.slices.map(x => x[0]).concat(S.core || [], S.grammar || [], S.tables || [], S.covers || [], S.base || [])) for (const n of [x, Pack375.plain(x)]) keep.add(new URL(n, location.href).href);
-    caches.open("qissa-data").then(c => c.keys().then(ks => ks.forEach(r => { if (/\/data\//.test(r.url) && !keep.has(r.url)) c.delete(r); }))).catch(() => {}); } catch (e) {} },
+    /* (v375-WEB) and the code of older builds: the worker drops it when it takes over, but a page of the old build still open then (its Late374.keep)
+       can put its own code back; this page's code and late code stay */
+    for (const x of [...document.scripts].map(s => s.getAttribute("src")).filter(s => /^app-[0-9a-f]{10}(\.b)?\.js$/.test(s || "")).concat(S.code || [])) for (const n of [x, Pack375.plain(x)]) keep.add(new URL(n, location.href).href);
+    caches.open("qissa-data").then(c => c.keys().then(ks => ks.forEach(r => { if ((/\/data\//.test(r.url) || /\/app-[0-9a-f]{10}(\.b)?\.js$/.test(r.url)) && !keep.has(r.url)) c.delete(r); }))).catch(() => {}); } catch (e) {} },
 };
 window.BODY341 = BODY341;
 window.__qissaBodies341 = m => BODY341.arrive(m);
