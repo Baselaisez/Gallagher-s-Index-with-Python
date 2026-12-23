@@ -2756,6 +2756,7 @@
   .today-card .tc-step.done b { color: var(--ink-soft); }
   .today-card .tc-go { width: 100%; }
   .today-card .tc-two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); padding: 0; } .today-card .tc-two.rev > :first-child { order: 1; } .tc-two .btn { min-width: 0; padding-inline: var(--s2); white-space: normal; line-height: 1.25; }   /* (v379-BEG) */
+  .onb-way379 { margin-top: 0; grid-template-columns: 1fr 1fr; } .onb-way379 p { grid-column: 1 / -1; margin: 0; font-size: var(--t-sm); line-height: 1.45; color: var(--ink-soft); } .onb-way379 .btn { min-width: 0; padding-inline: var(--s2); line-height: 1.25; }
   .today-card .tc-done { display: flex; align-items: center; gap: var(--s3); font-size: var(--t-sm); color: var(--ink-soft); }
   .today-card .tc-done .goal-ring { width: 40px; height: 40px; }
   .today-card .tc-done .goal-ring > span { width: 30px; height: 30px; color: var(--accent); }
@@ -3474,6 +3475,7 @@ table.irab-sheet td.w small { display: block; overflow-wrap: anywhere; }
   #story.rows368 .today-card .tc-head { grid-column: 1; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "ring h" "ring goal"; }
   #story.rows368 .today-card .tc-head .goal-card { padding: 2px; } #story.rows368 .today-card .tc-head .goal-ring { width: 40px; height: 40px; } #story.rows368 .today-card .tc-head .goal-ring > span { width: 31px; height: 31px; }
   #story.rows368 .today-card .tc-go { grid-column: 2; grid-row: 1; width: auto; min-height: var(--tap); padding: 0 var(--s3); font-size: var(--t-sm); white-space: nowrap; }
+  #story.rows368 .today-card .tc-go.tc-two { grid-column: 1 / -1; grid-row: 2; width: 100%; padding: 0; } #story.rows368 .today-card.x368 .tc-go.tc-two { grid-row: auto; } #story.rows368 .today-card:not(.x368):has(> .tc-two) { padding-block-end: var(--s3); }   /* (v379-BEG) two ways need a row of their own: beside the ring they covered the card's words */
   #story.rows368 .today-card .tc-done { grid-column: 2; grid-row: 1; font-size: var(--t-xs); } #story.rows368 .today-card .tc-done .goal-ring { display: none; }
   #story.rows368 .today-card .tx368 { grid-column: 3; grid-row: 1; display: grid; place-items: center; width: var(--tap); height: var(--tap); margin-inline-start: calc(-1 * var(--s2)); padding: 0; border: 0; border-radius: var(--r-md); background: none; color: var(--ink-soft); cursor: pointer; }
   #story.rows368 .today-card .tx368 svg { width: 18px; height: 18px; transform: rotate(90deg); transition: transform var(--dur-fast) var(--ease); }
@@ -8145,7 +8147,7 @@ class Onboarding {
     else body = `
       <h3>${U.onbTitleTheme}</h3><p class="onb-sub">${U.onbSubTheme}</p>
       ${themeCardsHtml()}
-      ${(this.level || lo) === 1 && Adim379.done().length < Adim379.N ? `<p class="onb-sub" id="onbAdimSub">${U.il379OnbSub}</p><div class="onb-cta"><button class="btn primary" id="onbAdim">${U.il379Door} ${IconSet.svg("chev", false)}</button><button class="btn" id="onbNext">${U.il379Shelf}</button></div>`   /* (v379-BEG) */
+      ${(this.level || lo) === 1 && Adim379.done().length < Adim379.N ? `<div class="end-foot376 onb-way379"><p id="onbAdimSub">${U.il379OnbSub}</p><button class="btn primary" id="onbAdim">${U.il379Door}</button><button class="btn" id="onbNext">${U.il379Shelf}</button></div>`   /* (v379-BEG) always in sight: the five looks are taller than a phone */
       : `<div class="onb-cta"><button class="btn primary" id="onbNext">${U.onbStart} ${IconSet.svg("chev", false)}</button></div>`}`;
     sheetInner.innerHTML = `<div class="onb" id="onb" data-step="${this.step}">
       <div class="onb-head"><button class="onb-back" id="onbBack" aria-label="${escapeAttr(U.onbBack)}" ${this.step ? "" : "hidden"}>${IconSet.svg("chev", false)}</button>
