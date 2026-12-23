@@ -128,5 +128,12 @@ class Export(unittest.TestCase):
         with self.assertRaises(AssertionError): self.web({"max_len": 96}, F.Pieces(self.TOK, 128))
         self.assertIsNone(re.search(r"Pieces\(tok, *\d", (ROOT / "tools/ml/ft_export.py").read_text(encoding="utf-8")))
 
+    def test_reduced_range_variants(self):
+        self.assertEqual([v for v in X.INT8 if v.endswith("_rr")], ["int8_rr", "int8pc_rr", "int8head_rr", "int8pchead_rr"])
+        self.assertTrue(set(v for v in X.ALL if v.startswith("int8")) < set(X.INT8)); self.assertFalse(any(v.endswith("_rr") for v in X.ALL))   # asked for by name
+        self.assertIn('reduce_range=v.endswith("_rr")', (ROOT / "tools/ml/ft_export.py").read_text(encoding="utf-8"))
+        old = X.cpu_kind("model name\t: Xeon A\nflags\t\t: fpu avx2 avx512f avx512bw\n"); new = X.cpu_kind("model name\t: Xeon B\nflags\t\t: fpu avx2 avx_vnni avx512_vnni\n")
+        self.assertEqual((old["name"], old["vnni"], new["vnni"], old["flags"]), ("Xeon A", False, True, ["avx2", "avx512bw", "avx512f"])); self.assertFalse(X.cpu_kind("")["vnni"])
+
 
 if __name__ == "__main__": unittest.main()
