@@ -80,6 +80,9 @@ def windowed(words, i, mark):
     return ("… " if a else "") + " ".join(out) + (" …" if b < len(words) else "")
 
 
+NADWI = ("qisas-al-nabiyyin-", "al-sira-al-nabawiyya-nadwi")      # his own words (d. 1999): the owner has to settle the rights; the stories «in the manner of» his readers are original
+
+
 def notes():
     N = {}
     for f in sorted(glob.glob(str(ROOT / "content/grammar/*.json"))):
@@ -153,6 +156,9 @@ def build(A):
         if hit: d2["%s ← %s" % (sd, hit)] += 1
         else: final.append(s)
     say("WALL 2 — five words shared between the sides, sentences dropped:", dict(d2))
+    out = tuple(x for w in A.without or [] for x in (NADWI if w == "nadwi" else (w,)))
+    if out:      # after the walls, so that the sides and what they meet stay the same with and without
+        k = len(final); left = sorted({s["package"] for s in final if s["package"].startswith(out)}); final = [s for s in final if not s["package"].startswith(out)]; say("LEFT OUT (--without): %s — %d sentences" % (", ".join(left), k - len(final)))
     N = notes(); rows = collections.defaultdict(list); drop = collections.Counter()
 
     def add(sd, task, form, src, rid, lang, user, output, gold=None, **kw):
@@ -309,9 +315,9 @@ def build(A):
             R = [r for r in rows["train"] if r["task"] == t][:1500]; p = sorted(tl(" ".join(m["content"] for m in P.messages(r))) for r in R); o = sorted(tl(r["output"]) for r in R); q = lambda v, x: v[int(x * (len(v) - 1))]
             m = statistics.mean(p) + statistics.mean(o) + 14; allm.append((t, m)); say("  %-6s prompt %d · %d · %d | output %d · %d · %d | mean row %.0f" % (t, q(p, .5), q(p, .95), p[-1], q(o, .5), q(o, .95), o[-1], m))
         say("  mean row over the mix: %.0f tokens; all %d TRAIN rows ≈ %.1f M tokens" % (sum(SHARE[t] * m for t, m in allm), len(tr), sum(len(byt[t]) * m for t, m in allm) / 1e6))
-    (HERE / "edu_split.json").write_text(json.dumps({"_": "v376-LLM — the split of the educational model's data (tools/llm/edu_sft.py build): v372's sides, new groups drawn by the same seeded order; walls as v372.", "seed": SEED, "new_groups": {g: side[g] for g in new},
+    if not A.without: (HERE / "edu_split.json").write_text(json.dumps({"_": "v376-LLM — the split of the educational model's data (tools/llm/edu_sft.py build): v372's sides, new groups drawn by the same seeded order; walls as v372.", "seed": SEED, "new_groups": {g: side[g] for g in new},
         "groups": {sd: sorted(g for g in gw if side[g] == sd) for sd in ("train", "dev", "test")}, "files": hashes, "dropped_wall1": dict(d1), "dropped_wall2": dict(d2), "proof": cross}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    out = ROOT / "research/llm/edu-data-v376.txt"; out.write_text("\n".join(rep) + "\n", encoding="utf-8"); print("→", out)
+    out = ROOT / ("research/llm/edu-data-v376%s.txt" % ("-without" if A.without else "")); out.write_text("\n".join(rep) + "\n", encoding="utf-8"); print("→", out)
 
 
 BUNDLE = ("edu_colab.py", "iarab_prompt.py", "iarab_train.py", "iarab_eval.py", "edu_eval.py", "edu_gate.py", "edu_sft.py", "iarab_sft.py", "line_readers.js", "iarab_read.js")
@@ -327,6 +333,6 @@ def bundle(A):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest="cmd", required=True)
-    b = sub.add_parser("build"); b.add_argument("--work", required=True); b.add_argument("--facts", required=True); b.add_argument("--tokenizer"); b.add_argument("--wall-extra", nargs="*")
+    b = sub.add_parser("build"); b.add_argument("--work", required=True); b.add_argument("--facts", required=True); b.add_argument("--tokenizer"); b.add_argument("--wall-extra", nargs="*"); b.add_argument("--without", nargs="*", help="packages to leave out, by the beginning of the id; «nadwi» = the four packages of al-Nadwī's own text")
     z = sub.add_parser("bundle"); z.add_argument("--work", required=True); z.add_argument("--out", required=True)
     A = ap.parse_args(); {"build": build, "bundle": bundle}[A.cmd](A)

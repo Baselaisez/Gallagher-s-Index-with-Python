@@ -29,7 +29,7 @@ def run(cmd, log=None):
         if m:
             d = json.loads(m.group(1))
             if "loss" in d: print("    adım %d / %d · loss %.3f · saniyede %d token · kalan %.2f saat (hours_left)" % (d["step"], d["of"], d["loss"], d["tokens_per_s"], d["hours_left"]), flush=True)
-        elif re.search(r"resuming|examples|trainable|adapter →|generate:|  \d+ / \d+|!!|Error|error:|GPU memory", l): print("   ", l.rstrip()[:200], flush=True)
+        elif re.search(r"resuming|base model revision|examples|trainable|adapter →|generate:|  \d+ / \d+|!!|Error|error:|GPU memory", l): print("   ", l.rstrip()[:200], flush=True)
     p.wait()
     if log: pathlib.Path(log).write_text("".join(L), encoding="utf-8")
     return p.returncode, "".join(L)
@@ -40,12 +40,12 @@ def paths(A):
 
 
 def train_cmd(A, mode, out, rows, steps=0, save=200, log=10):
-    c = ["iarab_train.py", "train", "--data", "data", "--train-file", "data/edu_train.jsonl", "--base", A.base, "--out", out, "--train-rows", rows, "--bs", 2 if A.cpu else BS, "--accum", ACCUM, "--max-len", 640, "--save-every", save, "--log-every", log, "--warmup", 5 if steps else 30]
+    c = ["iarab_train.py", "train", "--data", "data", "--train-file", "data/edu_train.jsonl", "--base", A.base, *(["--revision", A.revision] if A.revision else []), "--out", out, "--train-rows", rows, "--bs", 2 if A.cpu else BS, "--accum", ACCUM, "--max-len", 640, "--save-every", save, "--log-every", log, "--warmup", 5 if steps else 30]
     return c + (["--max-steps", steps] if steps else []) + MODES[mode] + (["--threads", A.threads] if A.threads else [])
 
 
 def gen_cmd(A, mode, out, rows, adapter=None, limit=0, shots=0):
-    c = ["iarab_train.py", "generate", "--data", "data", "--base", A.base, "--rows", rows, "--out", out, "--bs", 4 if A.cpu else 16, "--max-new", A.max_new] + [m for m in MODES[mode] if m != "--gc"]
+    c = ["iarab_train.py", "generate", "--data", "data", "--base", A.base, *(["--revision", A.revision] if A.revision else []), "--rows", rows, "--out", out, "--bs", 4 if A.cpu else 16, "--max-new", A.max_new] + [m for m in MODES[mode] if m != "--gc"]
     return c + (["--run", adapter] if adapter else []) + (["--limit", limit] if limit else []) + (["--shots", shots, "--shots-from", "data/edu_train.jsonl"] if shots else []) + (["--threads", A.threads] if A.threads else [])
 
 
@@ -65,6 +65,7 @@ def quick(A):
         rc, txt = run(train_cmd(A, mode, tmp, 1200, n1, n1, 1 if A.cpu else 10), R / ("quick_%s.log" % mode))
         if rc == 0 and (tmp / "adapter").exists(): found = mode; break
         say("   bu yol olmadı (kod %s): %s" % (rc, (re.findall(r"!!.*|\w*Error.*", txt) or ["?"])[-1][:200])); say("   → sıradaki yol deneniyor")
+    txt0 = txt
     if not found: sys.exit("OLMADI — hiçbir yol çalışmadı. Bu klasördeki quick_*.log dosyalarını geri gönderin: %s" % R)
     sp = [json.loads(l) for l in open(tmp / "speed.jsonl")]; tps = sp[-1]["tokens_per_s"]; per = sp[-1]["s_per_step"]; m = re.search(r"train examples (\d+).*?([\d.]+) M tokens", txt); mean = float(m.group(2)) * 1e6 / int(m.group(1))
     say("\n2/4 · Yarıda kalma denemesi: aynı eğitim kapandığı yerden sürüyor mu?")
@@ -77,7 +78,7 @@ def quick(A):
     rc, txt = run(["edu_eval.py", "score", "--panel", f, "--pred", g, "--out", tmp / "try.json"], R / "quick_score.log")
     if rc: sys.exit("OLMADI — puanlama çalışmadı. Geri gönderin: %s" % (R / "quick_score.log"))
     total = sum(1 for _ in open(HERE / "data/edu_train.jsonl", encoding="utf-8")); rows = 24 if A.cpu else min(total, int(tps * A.hours * 3600 * .92 / mean))
-    plan = {"mode": found, "tokens_per_s": tps, "s_per_step": per, "mean_tokens": round(mean), "rows": rows, "of_rows": total, "hours": round(rows * mean / max(tps, 1) / 3600, 2), "save_every": 4 if A.cpu else max(20, int(600 / max(per, .01))), "base": A.base, "quick_minutes": round((time.time() - t0) / 60, 1)}
+    plan = {"mode": found, "tokens_per_s": tps, "s_per_step": per, "mean_tokens": round(mean), "rows": rows, "of_rows": total, "hours": round(rows * mean / max(tps, 1) / 3600, 2), "save_every": 4 if A.cpu else max(20, int(600 / max(per, .01))), "base": A.base, "revision_asked": A.revision, "revision_used": (re.findall(r"base model revision: (\w{40})", txt0) or [None])[-1], "quick_minutes": round((time.time() - t0) / 60, 1)}
     pf.write_text(json.dumps(plan, indent=1)); shutil.rmtree(tmp, ignore_errors=True)
     say("\nHAZIR — kurulum çalışıyor.\n  yol: %s · hız: saniyede %d parça (token)\n  plan: %d satırla eğitim, yaklaşık %.1f saat; her 10 dakikada bir Drive'a kayıt\n  sınav: iki kez, her biri yaklaşık %d dakika" % (found, tps, rows, plan["hours"], max(1, round(secs / k * len(P) / 60))))
 
@@ -137,6 +138,6 @@ def pack(A):
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["quick", "before", "train", "after", "pack"]); ap.add_argument("--home", required=True); ap.add_argument("--base", default="Qwen/Qwen3-1.7B"); ap.add_argument("--name", default="edu1")
+    ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["quick", "before", "train", "after", "pack"]); ap.add_argument("--home", required=True); ap.add_argument("--base", default="Qwen/Qwen3-1.7B"); ap.add_argument("--revision", help="the exact commit of the base model"); ap.add_argument("--name", default="edu1")
     ap.add_argument("--hours", type=float, default=2.5); ap.add_argument("--cpu", action="store_true"); ap.add_argument("--threads", type=int, default=0); ap.add_argument("--limit", type=int, default=0); ap.add_argument("--max-new", type=int, default=256)
     A = ap.parse_args(); globals()[A.cmd](A)
