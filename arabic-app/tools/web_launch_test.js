@@ -151,12 +151,22 @@ async function splitChecks(browser, server, base, late) {
     const own = ['#uiLangSeg [data-ui=en]', '#uiLangSeg [data-ui=tr]', 'button[data-lvf]', 'button[data-all368]', '#lb368'];
     for (const s of own) if (await p.locator(s).first().isVisible().catch(() => false)) { await p.locator(s).first().click(); await p.waitForTimeout(150); }
     await p.reload({ waitUntil: 'commit' }); await p.waitForSelector('.lib-card:not(.skel)');
-    await p.locator('.lib-card:not(.skel)').first().click(); await p.waitForSelector('#story .word', { timeout: 60000 });
+    await p.locator('.lib-card:not(.skel)').first().click();   // a tap, with its pointerdown: a name of the late code read on the way stops the story here (v377-ART's Fx376), so the name is said and not «timeout»
+    await p.waitForSelector('#story .word', { timeout: 60000 }).catch(async () => { throw new Error('a story does not open without the late code: ' + JSON.stringify(await p.evaluate(() => ({ late: [...new Set(window.__lateMiss374)] }))) + ' ' + p.errs.slice(0, 2).join(' | ')); });
     for (const s of ['#modeSeg [data-mode=medium]', '#modeSeg [data-mode=hard]', '#modeSeg [data-mode=easy]', '.ch-pill']) { await p.locator(s).first().click(); await p.waitForTimeout(200); }
     await p.locator('#story .word').nth(1).click(); await p.waitForSelector('#sheetInner .qw374 .w-g1');
     const q = await p.evaluate(() => ({ miss: [...new Set(window.__lateMiss374)], ran: Late374.ran, gloss: document.querySelector('#sheetInner .w-g1').textContent, line: document.getElementById('qwait374').textContent }));
     ok('split: with the late code refused the door, a story, its reading modes and a word\'s first sheet work on the core alone', !q.ran && !q.miss.length && q.gloss && q.line && !p.errs.length, JSON.stringify(q) + p.errs.slice(0, 3).join(' | '));
     await p.locator('#sheetClose').click(); await p.waitForTimeout(400);
+    // (v380-WEB) the late code still refused: back to the shelf, then one story of every shape its header, its words or its end can have (the six levels, every group, free and premium, the course, the fiqh chapters with a map), a word tapped in each, one of them read to its end
+    const walk = await p.evaluate(async () => { const Z = ms => new Promise(r => setTimeout(r, ms)), bad = [], seen = new Set(), pick = [], K = s => [s.level, s.group, s.access, 'course351' in s, typeof MASALA_IDS378 !== 'undefined' && MASALA_IDS378.has(s.id)].map((x, i) => i + ':' + x);
+      const hits = () => window.__lateMiss374.splice(0); hits(); for (const s of STORIES) { const k = K(s).filter(x => !seen.has(x)); if (k.length) { k.forEach(x => seen.add(x)); pick.push(s); } }
+      for (const [i, s] of pick.entries()) { const go = async (n, f) => { try { await f(); } catch (e) { bad.push(s.id + ', ' + n + ': ' + e.message); } const h = hits(); if (h.length) bad.push(s.id + ', ' + n + ': ' + [...new Set(h)].join(' ')); };
+        await go('open', async () => { openStory(s); for (let j = 0; j < 100 && !document.querySelector('#story .word'); j++) await Z(100); if (!document.querySelector('#story .word')) throw new Error('no word on the page'); window.scrollTo(0, 1500); await Z(120); window.scrollTo(0, document.body.scrollHeight); await Z(120); });
+        await go('word', async () => { document.querySelectorAll('#story .word')[1].click(); await Z(250); if (!document.querySelector('#sheetInner .w-g1')) throw new Error('no meaning on the sheet'); closeSheet(); await Z(60); });
+        await go('back', async () => { if (i === 0) { const P = state.progress[s.id] = state.progress[s.id] || {}; for (const c of s.chapters) for (const x of c.sentences) P[progKey(x, c)] = 1; } document.getElementById('backLib').click(); for (let j = 0; j < 50 && !document.querySelector('.lib-card:not(.skel)'); j++) await Z(60); if (!document.querySelector('.lib-card:not(.skel)')) throw new Error('no shelf'); await Z(120); }); }
+      return { n: pick.length, bad }; });
+    ok(`split: … and so do ${walk.n} stories of different shapes, each opened, read, a word tapped, and back to the shelf`, walk.n > 5 && !walk.bad.length && !p.errs.length, walk.bad.slice(0, 6).join(' | ') + ' ' + p.errs.slice(0, 3).join(' | '));
     await p.locator('#tabbar [data-nav=atolye], #navAtolye').first().click();
     await p.waitForFunction(() => { const w = document.getElementById('wait374'); return w && w.classList.contains('show') && w.classList.contains('bad') && !w.querySelector('button').hidden; }, null, { timeout: 60000 });
     const sheet = await p.evaluate(() => /show/.test(document.getElementById('sheet').className)); ok('split: a tap that needs the late code is held, the pill says so and offers a retry', !sheet, 'a sheet opened without its code');
