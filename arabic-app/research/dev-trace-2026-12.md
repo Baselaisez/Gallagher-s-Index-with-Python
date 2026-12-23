@@ -2204,3 +2204,22 @@ Decided: the rest of v373 goes into the next upload, after its gates.
 **Housekeeping:** the disk was 93 % full. The six finished v373 worktrees (twin, src, rule, corp, had, int) were removed; all were clean and merged, their branches are kept.
 **The owner:** no message since the last entry.
 **Waiting on people:** the deploy button (v486); Colab round 3; the vowels of the 60 sentences; the earlier list.
+
+## 2026-12-23 10:22 UTC — scheduled trace: v486 is LIVE (the owner deployed it at 08:26); the host sends about 30 MB, not 17; v374-WEB merged here, its release run waits
+
+**Landed on the site:** **qissa-v486**, deployed by the owner himself at 08:26 UTC (run 51286429044, success 08:28). The log shows live sw.js = qissa-v486, and index, reader and the code file arrive as sent.
+
+**CORRECTIONS:**
+- After 08:28 the coordinator still told the owner «v486 is waiting for your upload», without looking at the deploy runs. Noticed at 09:37; told him so.
+- **The slow-network seconds given so far (the 06:22 and 08:22 entries) are too kind to both builds.** The host compresses weakly: the code file goes out at 1,975,860 of 4,832,373 bytes. A local model of it (Brotli 0, flushed every 16 KB) gives 1,988,815 for that file and 147,964 for reader.html (log: 148,357). Under the model a full first visit is **29.7 MB (v486) / 29.5 MB (v374-WEB)**; the pairs were run with about 17. That data/*.js is treated the same is an assumption. Pairs under the model are to be run.
+- v374-ML: the fresh names set was built behind a wall that lacked the held-out sūras. Checked afterwards against all 6,236 verses: 0 of 269 units overlap; the result stands. The Colab round 3 bundle was checked too: its wall has them, no shared run; unchanged.
+
+**Merged locally, NOT pushed:** v374-WEB → `ca172fc6` in the main checkout. The coordinator read its loading code and looked at some of its screenshots. Its own suite: 741 of 741, the three locked checks left out. Known cost: everything loaded 1.2–2.0 s later in all six pairs. The release run (`<scratchpad>/rel374.sh`: gates, inventory, whole suite with the locked checks, launch test) is queued and has not begun.
+
+**Running (one shared queue):**
+- **v374-QWD** (/home/user/q-qwd374, `e277df27`, `<scratchpad>/qwd374/`): the five failed checks repaired without changing a limit; 11 of 11 affected checks pass, those five included. v341's timing passed on re-run and is still unexplained. The refit chain is through its checks, then its suite and measures.
+- **v375-WEB** (/home/user/q-web374 on tmp/web375, `5b8ec2ec`, `<scratchpad>/web375/`): the upload now keeps the previous build's files (`f097c1d5`, 7 of 7 against a local server). Step A, stories as packed columns, is committed: 83.5 → 35.9 MB raw; 30 packs on one shared base, 6.49 MB gzip. The update v485 → v486 would cost 0.30 MB instead of 1.98 (host model). Pack test 14 of 14 in Node; the browser proof is queued. Step B (stored Brotli 11, only after a probe on the host) is being written. Computed, not measured: a full visit of about 11 MB with A, 8 with B.
+- **v374-ML** (/home/user/q-ml373, `f6f9dce9`, `<scratchpad>/ml373/`): nothing new. Its bare-L run has waited since 08:23, so the stop on typed DEV is still NOT decided. The exam is closed.
+
+**The owner said:** «Better speed and optimisatiın»; then «Deploy has not succesful? Why?» He was told the last deploy succeeded, that the red mark may be this morning's CI failure on `76f9e981` (repaired since), and that a returning browser shows a new build one opening late. He has not answered yet.
+**Waiting on people:** Colab round 3; the vowels of the 60 sentences; the earlier list.
