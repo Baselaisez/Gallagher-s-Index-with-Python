@@ -241,12 +241,12 @@ def shown_case(w):
 PARTW = {'ما', 'لا', 'ان', 'من', 'لم', 'لن', 'قد', 'هل', 'بل', 'لو', 'لولا', 'لما', 'الا', 'اما', 'او', 'ام', 'ثم', 'حتي', 'كي', 'في', 'علي', 'الي', 'عن', 'يا', 'ايا', 'هلا', 'الا', 'كلا', 'نعم', 'بلي', 'اذن', 'لكن', 'ليت', 'لعل', 'كان', 'انما', 'و', 'ف', 'ب', 'ل', 'ك', 'س', 'سوف', 'ها', 'اي', 'اجل', 'لات', 'مذ', 'منذ', 'رب', 'ال', 'ا', 'ولا', 'فلا', 'وما', 'فما', 'وان', 'فان', 'ومن', 'فمن', 'اذ', 'اذا'}
 KANAW = {'كان', 'كانت', 'كانوا', 'كنت', 'كنا', 'كنتم', 'يكون', 'تكون', 'يكن', 'تكن', 'ليس', 'ليست', 'ليسوا', 'لست', 'صار', 'اصبح', 'ظل', 'بات', 'يكونوا', 'يكونا', 'كن'}
 BUILT = {'الذي', 'التي', 'الذين', 'اللذان', 'اللتان', 'اللاتي', 'اللائي', 'من', 'ما', 'هذا', 'هذه', 'ذلك', 'تلك', 'هؤلاء', 'اولئك', 'هو', 'هي', 'هم', 'هما', 'هن', 'انت', 'انتم', 'انا', 'نحن', 'ذا', 'هذان', 'هاتان'}
-_MIN = re.compile('^(?:[وف][ً-ْ]*)?مِن[ً-ْ]*$')
+_MIN = re.compile('^(?:[وف][ً-ْ]*)?(?:لَ?)?مِّ?ن[ً-ْ]*$')      # (NFC writes the kasra before the shadda: مِّن after a joined nūn)
 def word_refutes(cls, w):
     """(v380) → the reason why the WORD ITSELF, as the text writes and vowels it, cannot be of this class, or None. It asks nothing of the book's
     own spelling of the named word: one print gives «مِنْ» مبتدأ for مَنْ (Tibyān on 3:19), so comparing the two spellings lets it through.
-      مِنْ (وَمِنْ، فَمِنَ) is never a noun — that is مَنْ;   هُوَ (وَهُوَ، فَهُوَ) is never a verb."""
-    if cls == 'noun' and _MIN.match(re.sub('[ۖ-ۭـ]', '', unicodedata.normalize('NFC', w))): return '«مِنْ» is no noun (the statement is on مَنْ)'
+      مِنْ (وَمِنْ، فَمِنَ، لَمِنَ، مِّن) is never a noun — that is مَنْ;   هُوَ (وَهُوَ، فَهُوَ) is never a verb."""
+    if cls == 'noun' and _MIN.match(re.sub('[^ء-غف-يٱً-ْ]', '', unicodedata.normalize('NFC', w))): return '«مِنْ» is no noun (the statement is on مَنْ)'
     if cls == 'verb' and re.sub('^[وف](?=هو$)', '', letters(w)) == 'هو': return '«هُوَ» is no verb (the statement is on another word)'
     return None
 SOFT = {'atf', 'badal', 'tawkid', 'nat', 'khabar', 'khabarInna', 'khabarKana', 'hal'}      # offices a verb, a clause or a jarr phrase may hold too

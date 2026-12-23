@@ -29,6 +29,9 @@ Rights: the authors died 338–911 H — the ḥadīth / verse text and the auth
 | ḥadīth (iarab372_hadith) | dev | 45 items | 575 | 52 | 44 |
 | ḥadīth — **LOCKED test** (locked_hadith372) | locked | 67 items (66 of 4–25 words) | 854 | 85 | 58 |
 
+(v380, 23 Dec 2026) Seven labels the word itself refutes were taken off the two TRAIN files afterwards («مِنْ» called a noun six times, «وَهُوَ» a verb once): Qurʾān train 894 labelled
+words, ḥadīth train 585. The tables here are the count of the day they were built.
+
 Per source book (labelled words; the Qurʾān by the books that state the label, a word two books label counted for each):
 
 | book | train | dev | retired / locked |
