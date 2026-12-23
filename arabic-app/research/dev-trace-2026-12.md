@@ -2125,3 +2125,23 @@ Decided: the rest of v373 goes into the next upload, after its gates.
 
 **The owner:** no message since the last entry. He was told in Turkish about the 740 of 743, and not to update the site yet.
 **Waiting on people:** Colab round 3; the vowels of the 60 sentences; the earlier list. Nothing is needed for v373 now; if the open-set losses had all been justified, the two floors would have been a question for the owner.
+## 2026-12-23 02:22 UTC — scheduled trace: v373 still not pushed; the speed check fails alone too (2 of 3); first timing run measured nothing; container restarted 02:16
+
+**Landed (pushed):** trace entries only (`126e13f2`). The site is still qissa-v485; v373 (`50a74c4e` + fixes to come) is NOT pushed.
+
+**FAILED / found wrong:**
+- **v362 speed, alone under the lock on `50a74c4e`, three runs: FAIL, FAIL, PASS** (the 150-chapter open 40, 29, 21 ms). So load beside the suite does not explain it. The check compares only three pairs and its readings spread widely; v485's own release suite had failed it too and passed it alone. Slowdown or noise: NOT decided.
+- **The coordinator's 11-pair timing (02:17:02–02:17:49) measured nothing:** the page files were not named `reader.html`, so the check's server answered 404. A `git fsck` also ran beside it. Names corrected, the split checked, queued again (`<scratchpad>/sp362/`, out.txt). Rule written before any result: v373 against v485, 11 pairs, plus v485 against itself; the bar stays ×1.5; above it means a real slowdown to find.
+- **v373-INT's first jussive narrowing was too wide** (seen in its row comparison of r4). It stopped r4's fixtures itself; r5 repeats refit, measures and fixtures.
+- **Container restart at 02:16 UTC:** every queued job was lost, no file. All queued again.
+- v374-ML's names test left the queue twice without starting (time limits while waiting); no rows exist, so it is still the one run.
+
+**Running:**
+- **v373-INT** (/home/user/q-int373, head `510c4b14`, fix uncommitted, `<scratchpad>/int373/`): r5 since 02:17:49, about 1 h 45 min by its own estimate: refit, open measures, fixtures, smoke checks. No r4 or r5 figures reported yet.
+- **v374-QWD** (/home/user/q-qwd374, head `abc5d819`, `<scratchpad>/qwd374/`): the held half read once: six books **156 → 162 of 385**, Jāmiʿ + Qaṭr **53 → 55 of 103**, against 197 → 257 of 473 and 43 → 51 of 112 on the DEV half. The rules mostly fit the examples they were written on; the gain on unseen ones is small. Lost-office audit: 290 won, 6 lost. A guessed ending no longer counts as evidence. A citation corrected (the teller's rule stands at Kāfiya 134, not 95; the last entry's «Kāfiya» rested on the wrong line). Its whole suite is not run.
+- **v374-ML** (/home/user/q-ml373, head `20e64542`, `<scratchpad>/ml373/`): names test queued behind r5. Part 1 (spelling rule, fixed words) taken in, worded «no malformed form added»; the 15 malformed words the LIVE page already prints are listed (`live_malformed_15.txt`: 14 open, 1 likely) for the next engine round.
+- **v374-WEB** (/home/user/q-web374, head `cea9691e`, `<scratchpad>/web374/`): timing pairs queued behind the v362 timing.
+
+**Next:** r5's report → merge → v362 timing → release gates, inventory, whole suite with the locked checks → push only if green.
+**The owner:** no message since the last entry; told in Turkish about the speed check, the restart and the failed timing.
+**Waiting on people:** Colab round 3; the vowels of the 60 sentences; the earlier list. Nothing for v373 now.
