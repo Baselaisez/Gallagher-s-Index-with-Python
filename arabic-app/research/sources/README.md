@@ -650,3 +650,15 @@ mark «⦗n⦘» kept, no editor's note or heading), saved before the package wa
   editor's and are not taken) `hamqa-al-sabi-ala-atiqihi-src.txt`, `hamqa-al-ijl-wa-al-jubb-src.txt`, `hamqa-al-shaykh-wa-al-nahw-src.txt`,
   `hamqa-abu-yusuf-wa-al-samit-src.txt`; from Abū Hilāl al-ʿAskarī (d. c. 395), «جمهرة الأمثال» (6897; Shamela gives the volume, not the printed page)
   `mathal-kull-al-sayd-src.txt`, `mathal-aba-al-haqin-src.txt`, `mathal-duna-dha-src.txt`, `mathal-gharthan-src.txt`, `mathal-sadaqani-sinn-bakrih-src.txt`.
+
+### v376-FQH — short Ḥanafī passages for the shelf «الْفِقْه» (2026-12-23)
+
+One file per package, named `<slug>-src.txt`: the exact passage, copied letter for letter from the e-text (no page heading, no editor's note), with its
+Shamela and printed page. A misprint corrected in a package is named here and in the about note, never changed in the source file. Built from the cached
+Shamela pages, one request at a time. The survey behind the choice is `research/fiqh-sources-2026-12-23.md`.
+- `kitab-al-luqata-src.txt`, `kitab-al-mawat-src.txt`, `kitab-al-sawm-al-hilal-src.txt`, `kitab-al-qada-src.txt` — al-Qudūrī (d. 428), «المختصر», ed. ʿUwayḍa,
+  DKI 1418/1997 (Shamela book 124336), printed pp. 135–136, 140, 62, 225. Witnesses, read beside every word: al-Ḥaddādī (d. 800), «الجوهرة النيرة», 1322
+  (Shamela book 21596, its matn vowelled) and al-Maydānī (d. 1298), «اللباب» (Shamela book 21496).
+- `fiqh-al-khawkha-src.txt`, `fiqh-sittumiat-dinar-src.txt`, `fiqh-al-mal-al-madfun-src.txt` — al-Ṣaymarī (d. 436), «أخبار أبي حنيفة وأصحابه», ʿĀlam al-Kutub,
+  2nd ed. 1405/1985 (Shamela book 6651), printed pp. 31, 34, 39.
+- `fiqh-la-arju-al-janna-src.txt` — Ibn Nujaym (d. 970), «الأشباه والنظائر», DKI 1419/1999 (Shamela book 1666), printed p. 366.
