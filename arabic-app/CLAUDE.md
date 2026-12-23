@@ -23813,3 +23813,35 @@ three languages, names the book and page and lists WHAT WE CHANGED; the few phra
 - **Audit of stage three.** 17 records (13 E, 4 C), 31 in all: «أَمَسُّ» read as «أَمْسِ» and «مِتُّ» as a noun (the shadda again), «تَعَالَى» taken for the first word of what is said, the answer of a condition taken for a khabar or a ḥāl.
   The order pin 3192/1158/1 → 3218/1176/1, measured with and without on this branch (3134/1147/1 → 3160/1165/1).
 - `kitab-al-buyu` and `kitab-al-kaffarat` beside the books, line by line: section E of the survey.
+
+## v379-FED — more classical books: iʿrāb rows from two more, what each unused book would add, what each grammar note lacks (2026-12-23)
+
+Stage one. No engine, no note and no story changed.
+
+**Rows** (`tools/eval/iarab379.py`, form as v372-DATA's, tests `qissa_core/tests/test_fed379.py`):
+- `content/eval/iarab379_ayni_train.jsonl` — al-ʿAynī, al-Maqāṣid al-naḥwiyya (dump 5225): 652 verses, 1,170 words with one office, 454 with a governor (or «الابتداء»), 111 kept as two views (`alt`). Taken into the student's round 4.
+- `content/eval/iarab379_farid_train.jsonl` — al-Muntajab, al-Farīd (dump 8404): 325 āyas of TRAIN sūras, 382 words. **351 of them already carry a gold role** (319 the same, 11 in the gold's `alt`, 21 differ): a second witness,
+  not new labels. An iʿrāb book on the Qurʾān adds almost nothing while only TRAIN sūras may be read.
+- `gov` = the governor; `of` = a follower's head or the ḥāl's owner. Two offices → `alt`, no role, no case. No case where the ending alone does not say (ـاتٍ, a bare fatḥa). Walls: `shamela373.text_walls`, `ft_iarab372.locked_hit`, the digests.
+- **Read by hand** (`content/eval/iarab379_hand.json`, an agent's reading): draw 1, office 98 of 100, case 97; after mending, a fresh draw 2, office 99, case 98, but the governor wrong in 5 of 22; that rule tightened, 60 governors read, none wrong.
+  No third draw of offices. What was wrong: «كأن» read as «كان» (the letters are folded), «المفعول محذوف», «مفعوله» given to an earlier verb.
+- Not read: words named twice in their verse, whole clauses, 202 verses with no «الإعراب» section.
+
+**What an unused book would add** (`research/fed379-book-yield.json`, 42 books). For rows no other book of verses comes near al-ʿAynī (2,931 statements; the next, Sharḥ abyāt Sībawayh, 234; al-Zawzanī 0): the reader needs his way of naming the word.
+For rules, 27 unused books of naḥw and ṣarf (Sībawayh to Hamʿ) hold 0–7 pairs concept × kind beside the 413 the fed books have. **Another big book opens no new topic**; choose the next by how plainly it says the rule, for the notes.
+al-Raḍī on the Kāfiya, al-Jārabardī, al-Taftāzānī on al-ʿIzzī and Rūḥ al-shurūḥ are not in the dump.
+
+**The notes measured** (`tools/eval/notes379.py`; reads only; what counts was fixed first, three faults of the counter itself were mended after the first count). 357 notes; 151 are pointed at by a word of a level 1–3 story.
+| | all 357 | the 151 |
+|---|---|---|
+| no source with its place (page, or the line of our file) | 277 | 97 |
+| no statement quoted («…», four words) | 315 | 134 |
+| neither | 246 | 84 |
+| no example from a level 1–3 story | 322 | 124 |
+| no common mistake | 0 | 0 |
+| first sentence over 20 words or with an unexplained term | 38 | 17 |
+
+Weakest where beginners look: `ya-al-mutakallim`, `ism-maqsur-manqus`, `al-mabni-wal-mudmar`, `ism-mansub`, then `atf-nasaq` (2,687 words of level 1–3), `al-bariz-al-muttasil`, `naat-sifa`, `mamnu-min-sarf`, `jam-taksir`.
+
+Own quick gate: 219 packages valid, `inventory --check --files-only` OK; three unit tests fail and `reader.html` is rebuilt with other fitted figures — **the same on a clean copy of the base d5acbc19** (the same three tests, the same bytes): the
+fixtures and the refit are the shared gate's work and were left alone. The new tests (7) pass.
