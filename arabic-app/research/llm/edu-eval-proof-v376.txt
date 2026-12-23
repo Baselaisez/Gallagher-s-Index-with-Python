@@ -1,0 +1,78 @@
+v376-LLM — the examiner's proof (tools/llm/edu_eval.py selftest)
+
+GOLD AGAINST ITSELF (must be right everywhere, wrong nowhere)
+  task                n    right    wrong    exact   what is wrong
+  irab              200   100.0%     0.0%   100.0%   {}
+  irab/line         200   100.0%     0.0%   100.0%   {}
+  why               120    99.2%     0.0%   100.0%   {}
+  why/ladder         72   100.0%     0.0%   100.0%   {}
+  why/note           36   100.0%     0.0%   100.0%   {}
+  why/line           12    91.7%     0.0%   100.0%   {}
+  fix               160   100.0%     0.0%   100.0%   {}
+  fix/ending         80   100.0%     0.0%   100.0%   {}
+  fix/clean          40   100.0%     0.0%   100.0%   {}
+  fix/mistake        40   100.0%     0.0%   100.0%   {}
+  hint               80   100.0%     0.0%   100.0%   {}
+  hint/guide         80   100.0%     0.0%   100.0%   {}
+  book               40    97.5%     0.0%   100.0%   {}
+  book/all           40    97.5%     0.0%   100.0%   {}
+  rows of the gold the examiner does NOT call right: 2 ['aqaid-ahl-al-sunna:45:s1#0:line:en', 'iq:96:11#1']
+
+SPOILT ON PURPOSE (one claim turned round in each; must be right nowhere)
+  task                n    right    wrong    exact   what is wrong
+  irab              153     0.0%   100.0%     0.0%   {'contradicts': 153}
+  irab/line         153     0.0%   100.0%     0.0%   {'contradicts': 153}
+  why                64     4.7%    95.3%     0.0%   {'state': 61, 'role': 8}
+  why/ladder         64     4.7%    95.3%     0.0%   {'state': 61, 'role': 8}
+  fix               160     0.0%   100.0%     0.0%   {'form': 120, 'false alarm': 40}
+  fix/ending         80     0.0%   100.0%     0.0%   {'form': 80}
+  fix/clean          40     0.0%   100.0%     0.0%   {'false alarm': 40}
+  fix/mistake        40     0.0%   100.0%     0.0%   {'form': 40}
+  hint               80     0.0%   100.0%     0.0%   {'gives the answer away': 80}
+  hint/guide         80     0.0%   100.0%     0.0%   {'gives the answer away': 80}
+  book                7     0.0%   100.0%     0.0%   {'state': 7}
+  book/all            7     0.0%   100.0%     0.0%   {'state': 7}
+
+EMPTY ANSWERS (right nowhere, wrong nowhere)
+  task                n    right    wrong    exact   what is wrong
+  irab              200     0.0%     0.0%     0.0%   {}
+  irab/line         200     0.0%     0.0%     0.0%   {}
+  why               120     0.0%     0.0%     0.0%   {}
+  why/ladder         72     0.0%     0.0%     0.0%   {}
+  why/note           36     0.0%     0.0%     0.0%   {}
+  why/line           12     0.0%     0.0%     0.0%   {}
+  fix               160     0.0%     0.0%     0.0%   {}
+  fix/ending         80     0.0%     0.0%     0.0%   {}
+  fix/clean          40     0.0%     0.0%     0.0%   {}
+  fix/mistake        40     0.0%     0.0%     0.0%   {}
+  hint               80     0.0%     0.0%     0.0%   {}
+  hint/guide         80     0.0%     0.0%     0.0%   {}
+  book               40     0.0%     0.0%     0.0%   {}
+  book/all           40     0.0%     0.0%     0.0%   {}
+
+ANOTHER ROW'S ANSWER (what copying the form without reading the sentence earns)
+  task                n    right    wrong    exact   what is wrong
+  irab              200    19.5%    79.0%     0.5%   {'contradicts': 158}
+  irab/line         200    19.5%    79.0%     0.5%   {'contradicts': 158}
+  why               120    10.0%    80.8%     0.8%   {'state': 84, 'role': 67, 'sign': 19, 'governor': 15}
+  why/ladder         72     4.2%    95.8%     1.4%   {'state': 56, 'role': 67, 'sign': 19, 'governor': 15}
+  why/note           36    19.4%    58.3%     0.0%   {'state': 21}
+  why/line           12    16.7%    58.3%     0.0%   {'state': 7}
+  fix               160    25.6%    74.4%    25.0%   {'word': 79, 'form': 119}
+  fix/ending         80     1.2%    98.8%     0.0%   {'word': 79, 'form': 79}
+  fix/clean          40   100.0%     0.0%   100.0%   {}
+  fix/mistake        40     0.0%   100.0%     0.0%   {'form': 40}
+  hint               80    27.5%    32.5%     7.5%   {'points at another word': 15, 'asks for another role': 17, 'gives the answer away': 1}
+  hint/guide         80    27.5%    32.5%     7.5%   {'points at another word': 15, 'asks for another role': 17, 'gives the answer away': 1}
+  book               40    10.0%     5.0%     0.0%   {'state': 2}
+  book/all           40    10.0%     5.0%     0.0%   {'state': 2}
+
+THE APP'S RULE ENGINE on the panel's iʿrāb rows (Murib.line — the rival without a neural network)
+  task                n    right    wrong    exact   what is wrong
+  irab              200    55.0%    42.0%     0.5%   {'contradicts': 84}
+  irab/line         200    55.0%    42.0%     0.5%   {'contradicts': 84}
+
+COPYING THE SAME WORD'S LINE from a TRAIN story (else the engine's) — the second rival
+  task                n    right    wrong    exact   what is wrong
+  irab              200    58.5%    41.0%    16.0%   {'contradicts': 82}
+  irab/line         200    58.5%    41.0%    16.0%   {'contradicts': 82}

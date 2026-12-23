@@ -14,7 +14,8 @@ const RUN = `(([aq, sarf, ps]) => {
   return ps.map(p => { try {
     if (p.t === 'office') return A([{ s: p.s, w: p.w.replace(/[^ء-يٱ\\u064b-\\u0652\\u0670]/g, ''), re: p.want }])[0];
     if (p.t === 'bab') return A([{ s: p.s, any: p.want }])[0];
-    if (p.t === 'ilal') { const r = S.run({ t: 'ilal', asl: p.s.replace(/[^ء-يٱ\\u064b-\\u0652\\u0670]/g, ''), w: p.w }); return r.ok ? r : (q => q.ok ? { ...q, raw: true } : r)(S.run({ t: 'ilal', asl: p.s, w: p.w, raw: true })); }
+    if (p.t === 'ilal') { const j = typeof Ilal374 === 'undefined' ? null : (a => { const d = IlalEngine.derive(a), o = d && Ilal374.offers(IlalEngine.spell(d.out, d.asl)).flatMap(x => [x.out, x.also]).filter(Boolean).find(x => S.W(x) === S.W(p.w)); return o ? { ok: true, offered: true, got: o } : null; })(S.IN(p.s.replace(/[^ء-يٱ\\u064b-\\u0652\\u0670]/g, '')));   // (v374-QWD) a permitted form is an offer beside the derivation
+      const r0 = (() => { const r = S.run({ t: 'ilal', asl: p.s.replace(/[^ء-يٱ\\u064b-\\u0652\\u0670]/g, ''), w: p.w }); return r.ok ? r : (q => q.ok ? { ...q, raw: true } : r)(S.run({ t: 'ilal', asl: p.s, w: p.w, raw: true })); })(); return r0.ok || !j ? r0 : j; }
     const r = p.t === 'tasgir' ? IsmEngine.tasgir2(p.w) : IsmEngine.nisba2(p.w);
     if (!r || r.refuse || !r.out) return { ok: false, silent: true, got: r && r.refuse ? r.refuse.en.slice(0, 160) : 'nothing' };
     const hit = [r.out, r.alt].concat(r.also || []).filter(Boolean).find(o => L(o) === L(p.want) && same(o, p.want));

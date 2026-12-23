@@ -1,0 +1,67 @@
+v376-LLM — the data of the educational language model (tools/llm/edu_sft.py build), seed «v376-LLM» 
+THE SHELF: 148 packages, 142 story groups, 8346 sentences, 102942 words; 12 groups new since v372: {'tabaqat-uways-ala-shatt-al-furat': 'test', 'tabaqat-umar-wa-al-fitam': 'dev', 'siyar-ya-abid-al-haramayn': 'train', 'hayat-salman-fi-al-madbagha': 'train', 'hayat-anas-ibn-al-nadr': 'train', 'hayat-ibn-rawaha-yajlis': 'train', 'tabaqat-umar-wa-mutammim': 'train', 'tabaqat-said-wa-abd-al-malik': 'test', 'tabaqat-taam-umar': 'dev', 'tabaqat-dar-al-taam': 'train', 'hayat-salman-wa-qudama': 'train', 'tabaqat-umm-sulaym-wa-abu-talha': 'train'}
+ WALL 1 — the evaluation firewall (v371-M's, plus fawaid_typed and roles371_open):
+  owner test records                                                                         60
+  owner dev-slice records                                                                    45
+  DEV typed records                                                                        1245
+  DEV-side records                                                                         2750
+  DEV role verses                                                                          1136
+  !! quran_bare.jsonl missing — the sūra wall is NOT up                                       1
+  DEV ḥadīth iʿrāb items (v372)                                                              45
+  LOCKED ḥadīth test: hashed five-word windows (hadith372_wall.json; the file is not opened)    585
+  owner train records (wall for outside corpora)                                            295
+  fawaid_typed records                                                                       36
+  roles371_open records                                                                      47
+  sentences dropped: {'train': 197, 'dev': 5, 'test': 6}
+WALL 2 — five words shared between the sides, sentences dropped: {'dev ← test': 9, 'train ← dev': 52, 'train ← test': 7}
+LEFT OUT (--without): al-sira-al-nabawiyya-nadwi, qisas-al-nabiyyin-1, qisas-al-nabiyyin-2, qisas-al-nabiyyin-4 — 1591 sentences
+ TRAIN thinned: a (word, line) pair at most 12 times, a ladder of one word at most 4: 175295 → 162175 rows
+  classical records dropped by a wall (train)                      88
+  explanations dropped by a wall                                  310
+  hints dropped by the leak check                                  21
+  rows dropped by the last pass of wall 2 (dev)                    94
+  rows dropped by the last pass of wall 2 (test)                   95
+  rows dropped by the last pass of wall 2 (train)                 254
+  sentences without page facts                                      0
+  words with no clean ladder                                     6339
+ PROOF on the written rows: 5-word windows shared {'train∩test': 0, 'train∩dev': 0, 'dev∩test': 0} · story groups shared 0 · sentences that meet wall 1: 0
+ ROWS by task and form (src = where the target comes from):
+  task   form        src           train      dev     test    panel
+  irab   line        authored      52435     6154    10789      200
+  why    ladder      template      35138     4547     8480       72
+  why    line        authored       6212      882     1981       12
+  why    note        authored       2962      433     1661       36
+  fix    clean       template       6896      783     1262       40
+  fix    ending      template      20995     2331     3667       80
+  fix    mistake     authored        726       68       94       40
+  hint   guide       template      32405     3489     6051       80
+  hint   questions   authored         38        8       10        0
+  book   khalawayh   classical       327       41        0        3
+  book   makki       classical        59       20        0        5
+  book   nahhas      classical       169       29        0        7
+  book   shawahid    classical         4        0        0        0
+  book   tibyan      classical       234       56        0       18
+  book   udda        classical       411       31        0        2
+  book   ukbari      classical         7        0        0        0
+  book   uqud        classical       144       21        0        5
+  rule   alfiyya     authored        600       70       34        0
+  rule   huruf       authored        154       18       26        0
+  rule   izhar       authored         34        0        0        0
+  ask    catechism   authored        828      128      100        0
+  ask    mistake     authored        676      100      140        0
+  ask    note        authored        721       39       46        0
+  train: 162175 rows — authored 65386, classical 1355, template 95434 (58.8 %)
+  dev: 19248 rows — authored 7900, classical 198, template 11150 (57.9 %)
+  the first 10000 TRAIN rows: {'irab': 4400, 'why': 2400, 'fix': 1600, 'hint': 800, 'ask': 400, 'book': 200, 'rule': 200} · template 42.6 %
+  the first 20000 TRAIN rows: {'irab': 8800, 'why': 4800, 'fix': 3200, 'hint': 1600, 'ask': 800, 'book': 400, 'rule': 400} · template 42.6 %
+  the first 40000 TRAIN rows: {'irab': 17605, 'why': 9603, 'fix': 6402, 'hint': 3201, 'ask': 1601, 'book': 800, 'rule': 788} · template 42.6 %
+  the first 60000 TRAIN rows: {'irab': 26675, 'why': 14550, 'fix': 9700, 'hint': 4850, 'ask': 2225, 'book': 1212, 'rule': 788} · template 43.1 %
+ TOKENS (qwen3-1.7b): prompt / output, median · p95 · max
+  irab   prompt 150 · 230 · 281 | output 57 · 164 · 407 | mean row 240
+  why    prompt 163 · 249 · 326 | output 91 · 139 · 181 | mean row 272
+  fix    prompt 154 · 237 · 310 | output 110 · 152 · 186 | mean row 266
+  hint   prompt 167 · 251 · 328 | output 49 · 67 · 74 | mean row 236
+  book   prompt 60 · 87 · 106 | output 8 · 21 · 32 | mean row 85
+  rule   prompt 139 · 241 · 342 | output 76 · 139 · 197 | mean row 239
+  ask    prompt 131 · 301 · 426 | output 88 · 358 · 645 | mean row 271
+  mean row over the mix: 250 tokens; all 162175 TRAIN rows ≈ 40.8 M tokens

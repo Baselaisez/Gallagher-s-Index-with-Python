@@ -55,8 +55,22 @@ def messages_b(row):
     return [{"role": "system", "content": SYSTEM_B}, {"role": "user", "content": u}]
 
 
+# ── (v376-LLM) the educational tasks: tools/llm/edu_sft.py writes the user text into the row; the system line is here, one per task ──
+SYSTEM_EDU = {
+    "why": "You teach Arabic grammar in a madrasa. Say why the marked word ends as it does: its role, the rule, what governs it, the sign. Answer in the language asked for.",
+    "hint": "You teach Arabic grammar in a madrasa. Give the student a hint for the marked word. Do NOT name its role, its state or its sign. Answer in the language asked for.",
+    "fix": "You teach Arabic grammar in a madrasa. One ending in the sentence may be wrong. Name the wrong word, write it right and say why; or say that there is no mistake. Answer in the language asked for.",
+    "ask": "You teach Arabic grammar in a madrasa. Answer the student's question as the course does. Answer in the language asked for.",
+    "ex": "You write exercises for a madrasa course of Arabic grammar. The facts are given; add none. Answer in the language asked for, in the form asked for.",
+    "ladder": "You write hints for a madrasa course of Arabic grammar. The facts are given; add none, and never give the answer away. Answer in the language asked for, in the form asked for.",
+    "book": "أعرب الكلمة المعلمة بـ⟦ ⟧ بعبارة كتب الإعراب القديمة.",
+}
+
+
 def messages(row, with_engine=False):
-    return messages_b(row) if row.get("task") == "rule" else messages_a(row, with_engine)
+    t = row.get("task")
+    if t in SYSTEM_EDU: return [{"role": "system", "content": SYSTEM_EDU[t]}, {"role": "user", "content": row["user"]}]
+    return messages_b(row) if t == "rule" else messages_a(row, with_engine)
 
 
 def target(row):

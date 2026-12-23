@@ -48,7 +48,7 @@ const { chromium } = require('playwright-core'); const fs = require('fs'); const
     // that is not a role only when the matched words are not a bare generic word (ناقص, مبني على الفتح, شرط …)
     const belongs = (j, c) => j.named ? (R.find(x => x.id === j.named).notes || []).some(n => c.notes.includes(n)) : !GEN.has(j.m0);
     for (const c of I.corpus) {
-      const got = [], seen = new Set(); let tried = 0;
+      const got = [], seen = new Set(), spare = []; let tried = 0;   // spare (v374-QWD): a line that offers a second reading can be shown and not asked — it waits for a line with one
       for (const rs0 of c.re) { const rs = '(?:^|[^ء-ي])(?:' + rs0 + ')(?:[^ء-ي]|$)', re = new RegExp(rs);   // whole words: «فصل» is not «منفصل»
         for (const [st, ch, sen, ti, a] of toks) { if (got.length >= 3 || tried >= 400) break;   // v365-A: 40 → 400 candidates (build time only; the same agreement rules) if (seen.has(st.id) || !re.test(a)) continue;
           const ja = judge(sen.tokens[ti].irab.ar, sen.tokens[ti].s.full, rs); if (!ja.hit || !belongs(ja, c)) continue; const ck = ja.named || ja.m0;
@@ -58,8 +58,11 @@ const { chromium } = require('playwright-core'); const fs = require('fs'); const
           if (rows.length !== sen.tokens.length) continue;
           let eng = ''; try { eng = (Murib.line(rows, ti) || {}).ar || ''; } catch (e) {}
           const je = judge(eng, sen.tokens[ti].s.full, rs); if (!je.hit || je.named !== ja.named) continue;
-          seen.add(st.id); claim.set(ck, c.u); used.add(key); got.push({ k: key + ':' + (ti + 1), ar: sen.tokens.map(t => t.s.full + (t.punctAfter || '')).join(' '), w: sen.tokens[ti].s.full, a: sen.tokens[ti].irab.ar, re: rs0, m: ck }); }
+          const link = { k: key + ':' + (ti + 1), ar: sen.tokens.map(t => t.s.full + (t.punctAfter || '')).join(' '), w: sen.tokens[ti].s.full, a: sen.tokens[ti].irab.ar, re: rs0, m: ck };
+          if (OFF.test(H(eng))) { spare.push([st.id, key, link]); continue; }
+          seen.add(st.id); claim.set(ck, c.u); used.add(key); got.push(link); }
         if (got.length >= 3) break; }
+      for (const [sid, key, link] of spare) if (got.length < 3 && !seen.has(sid) && !used.has(key)) { seen.add(sid); claim.set(link.m, c.u); used.add(key); got.push(link); }
       corpus[c.u] = got;
     }
     // (v371-X) pass 2 — only for a unit the first pass left WITHOUT a story link: our own wordings of the bāb's ruling as an iʿrāb line names it
