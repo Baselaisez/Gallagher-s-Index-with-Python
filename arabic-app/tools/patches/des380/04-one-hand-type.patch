@@ -1,0 +1,20 @@
+--- a/arabic-app/prototype/reader.html
++++ b/arabic-app/prototype/reader.html
+@@ -3814,4 +3814,10 @@
+ @media (max-width: 860px) { section.sentence { margin-block: var(--s6); } }
+ .tabs.ws-tabs button.on { color: var(--accent); box-shadow: var(--e1), inset 0 0 0 1px var(--accent); }
++.sheet-inner, .seg button { font-family: var(--ui-font); }
++.sheet-inner :where([lang="ar"]), .seg button[lang="ar"], .seg button :is([lang="ar"], .ar) { font-family: var(--ar-font); }
++.sheet-inner .trans { font-family: var(--body-font); }
++table.conj th[lang="ar"] { font: 400 1rem/1.6 var(--ar-font); letter-spacing: 0; }
++.chip .ar { font-size: max(1rem, 1.05em); } .play.irab-btn { font-size: 1rem; }
++.tabbar button .tb-l { font-size: .6875rem; letter-spacing: 0; margin-block: -1px; }
+ /* ==== v380-DES END ==== */
+ </style>
+@@ -9298,5 +9304,5 @@
+   const hlBare = stripAr(highlight);
+   let h = `<div class="conj-wrap"><table class="conj">
+-    <tr><th class="person"></th><th>المفرد</th><th>المثنى</th><th>الجمع</th></tr>`;
++    <tr><th class="person"></th><th lang="ar">المفرد</th><th lang="ar">المثنى</th><th lang="ar">الجمع</th></tr>`;
+   rows.forEach(r => {
+     h += `<tr><th class="person">${r.label}</th>`;
