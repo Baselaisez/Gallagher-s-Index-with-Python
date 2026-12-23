@@ -20462,6 +20462,13 @@ function* jumlaGen367(){
       f.pieces.length ? `<div class="sf-row">${f.pieces.map(piece).join(`<span class="sf-arrow">←</span>`)}</div>` : ""}
       <p class="vnote">${f.doctrine[lang]}</p></div>`;
   });
+  /* (v379-BAL) how firmly the statement is said: the emphases, counted */
+  KhabarEngine379.read(rows).forEach(f => {
+    const piece = p => `<span class="sf-piece"><small>${p.lbl[lang]}</small> <b lang="ar" dir="rtl">${escapeAttr(rows[p.idx].w)}</b> <span class="sf-n">#${p.idx + 1}</span></span>`;
+    h += `<div class="shart-frame wasl-frame kh379"><div class="sf-head"><span class="sf-adat" lang="ar">${f.ar}</span>
+      <span class="sf-title">${ui().kh379Frame}</span></div><div class="sf-row">${f.pieces.map(piece).join(`<span class="sf-arrow">+</span>`)}</div>
+      <p class="vnote">${f.doctrine[lang]}</p></div>`;
+  });
   const rough = roughGloss(rows, lang);
   if (rough) h += `<p class="bab-line">${ui().roughLbl} ${rough}</p>`;
   h += `<div class="hoca">${hocaChain(rows, lang)}</div>`;
@@ -46086,7 +46093,7 @@ class WaslEngine {
     const amr = i => verb(i) && rows[i].cell && rows[i].cell.tense === "amr", nahy = i => b(i).replace(/^[وف]/, "") === "لا" && verb(i + 1) && /^[تي]/.test(b(i + 1)) && (/^majzum/.test(((rows[i + 1].cell || {}).tense) || "") || (rows[i].pk || "") === "nahy" || /(ْ|[^ن]وا|[^ن]ي)$/.test(raw(i + 1)) );
     for (let i = 1; i < N; i++) {
       // إنّ after a request
-      if (/^إِ?نّ/.test(raw(i)) && /^ان(ي|ني|ا|نا|ه|ها|هم|هما|هن|ك|كم|كما)?$/.test(b(i)) && b(i + 1) !== "ما" && !/ما$/.test(b(i)) && i >= 2) {
+      if (/^إِ?ن[\u064B-\u0650]?\u0651/.test(raw(i)) && /^ان(ي|ني|ا|نا|ه|ها|هم|هما|هن|ك|كم|كما)?$/.test(b(i)) && b(i + 1) !== "ما" && !/ما$/.test(b(i)) && i >= 2) {
         if (SAY.test(b(i - 1)) || /^(والله|بالله|تالله|بلى|نعم|كلا|الا|حيث|اذ)$/.test(b(i - 1)) || (/^(الله|اللهِ)$/.test(b(i - 1)) && /^و/.test(b(i - 1)))) continue;
         let q = -1; for (let k = i - 1; k >= 0 && k >= i - 8; k--) { if (amr(k) || nahy(k)) { q = nahy(k) ? k + 1 : k; break; } if (verb(k) && !(k > 0 && nahy(k - 1))) break; if (/^(ان|لو|اذا|لما|من)$/.test(b(k)) && k < i - 1 && !/^مِ/.test(raw(k))) break; }
         if (q >= 0 && !SAY.test(b(q)) && !/^(اعلم|اعلموا|اعلمي|واعلم|واعلموا|اشهد|اشهدوا)$/.test(b(q)) && !(q === i - 1 && /^(قل|اقسم)$/.test(b(q)))) out.push({ key: "faslInna", ar: this.FASL.inna.ar, doctrine: this.FASL.inna, pieces: [{ lbl: L("the request", "istek"), idx: q }, { lbl: L("the reason, with no letter before it", "sebep, önünde harf yok"), idx: i }] });
@@ -46095,7 +46102,7 @@ class WaslEngine {
       if (/^قَ?ال(َتْ?|ُوا|َا|َتِ)?/.test(raw(i)) && /^(قال|قالت|قالوا|قالا)$/.test(b(i)) && verb(i)) {
         let s = -1; for (let k = i - 2; k >= 0; k--) if (/^[وف]?(قال|قالت|قالوا|قالا|قلت|قلنا|سال|سالت|سالوا|سئل|نادى|نادت)(ه|ها|هم|ني|نا)?$/.test(b(k)) && verb(k)) { s = k; break; }
         if (s < 0) continue; const before = rows.slice(0, i).map((x, k) => b(k));
-        if (before.some(x => /^[وف]?(لما|اذا|كلما|حين|حينما|عندما|بينما|بينا|من|لو|لولا|ان|حدثنا|اخبرنا|حدثني|اخبرني|عن|سمعت|روي|روى)$/.test(x)) || /^(ثم|قد|الذي|التي|الذين|حتى|كما|ما|اذ|و)$/.test(b(i - 1)) || /^(قال|قالت|قالوا)$/.test(b(i - 1))) continue;
+        if (before.some(x => /^[وف]?(لما|اذا|كلما|حين|حينما|عندما|بينما|بينا|من|عمن|ممن|فيمن|لو|لولا|ان|ثنا|انبا|حدثنا|اخبرنا|حدثني|اخبرني|عن|سمعت|روي|روى)$/.test(x)) || /^(ثم|قد|الذي|التي|الذين|حتى|كما|ما|اذ|و)$/.test(b(i - 1)) || /^(قال|قالت|قالوا)$/.test(b(i - 1))) continue;
         if (b(s).replace(/^[وف]/, "") === b(i) && i - s < 4) continue;
         out.push({ key: "faslQala", ar: this.FASL.qala.ar, doctrine: this.FASL.qala, pieces: [{ lbl: L("the first words", "ilk söz"), idx: s }, { lbl: L("the answer, unjoined", "cevap, atıfsız"), idx: i }] });
       }
@@ -46151,6 +46158,33 @@ class WaslEngine {
     return out;
   }
 }
+/* >>> v379-BAL: how firmly a statement is said. al-Sakkākī p. 170 names the three (ابتدائي، طلبي، إنكاري) and p. 171 tells them by one sentence in three forms: «فقولهم عبد الله قائم إخبار عن قيامه وقولهم إن عبد الله قائم
+   جواب عن سؤال سائل، وقولهم إن عبد الله لقائم جواب عن إنكار منكر»; so al-Īḍāḥ 1:69. What counts as an emphasis: «(إن) المكسورة الهمزة، والقسم، ونونا التوكيد، ولام الابتداء …» (al-Dasūqī 1:368); قد is not in his list and is not counted.
+   The engine counts the written words. For whom they were said it cannot see: the books themselves know the plain hearer addressed as a doubter. A sentence without any is not marked. Off-switch: KhabarEngine379.ON = false. */
+class KhabarEngine379 {
+  static ON = true;
+  static DOC = {
+    talabi: { ar: "خَبَرٌ طَلَبِيٌّ", en: "One word of emphasis: said so to someone who is unsure and wants to know. Al-Sakkaki: «إن عبد الله قائم» answers a question.", tr: "Bir pekiştirme var: kararsız olup öğrenmek isteyene böyle söylenir. Sekkâkî: «إن عبد الله قائم» bir soruya cevaptır." },
+    inkari: { ar: "خَبَرٌ إِنْكَارِيٌّ", en: "Two or more words of emphasis: said so to someone who denies it. Al-Sakkaki: «إن عبد الله لقائم» answers a denier.", tr: "İki veya daha çok pekiştirme var: inkâr edene böyle söylenir. Sekkâkî: «إن عبد الله لقائم» inkâr edene cevaptır." },
+  };
+  static LBL = { inna: { en: "إِنَّ", tr: "إِنَّ" }, qasam: { en: "the oath", tr: "yemin" }, lam: { en: "the lam of emphasis", tr: "pekiştirme lâmı" }, nun: { en: "the nun of emphasis", tr: "pekiştirme nûnu" } };
+  static read(rows){
+    if (!this.ON) return []; const out = [], N = rows.length, raw = i => (rows[i].w || "").normalize("NFC").replace(/[«»،.:!؟]/g, ""), b = i => stripAr(rows[i].w || "").replace(/[^ء-ي]/g, "");
+    const verb = i => (rows[i].kind || "").startsWith("verb"), noun = i => (rows[i].kind || "").startsWith("noun");
+    const lam = i => { const w = raw(i), x = b(i); if (!/^لَ./.test(w) || x.length < 3 || /^(لها|لهم|لهن|لهما|لكم|لكن|لكما|لنا|لما|لمن|ليس|ليست|ليت|لعل|لقد|لدى|لدي|لولا|لوما|لست|لسنا|ليسوا)/.test(x)) return false;
+      if (/^ل(في|على|علي|من|عند)$/.test(x)) return true; if (verb(i)) return /^لَ[أيتن]/.test(w) && !/^[أاوفي]?ل[^ ]*$/.test((stripAr(rows[i].lemma || "") || "x")); 
+      if (!noun(i)) return false; const lem = stripAr(rows[i].lemma || "").replace(/^ال/, ""); return !/^ل/.test(lem) && !!lem && /[ٌُ]$|ُونَ$|ٌّ?$/.test(w) && x.slice(1).length >= 2; };
+    const nun = i => verb(i) && /نَّ$|ن[َ]?ّ[َ]?$/.test(raw(i)) && /^[لو]?[ل]?[أايتن]/.test(b(i)) && !/ن$/.test(stripAr(rows[i].lemma || "")) && b(i).length >= 5;
+    for (let i = 0; i < N; i++) { const w = raw(i); let P = null;
+      if (/^[وف]?[َ]?إِن[َِ]?ّ/.test(w) && !/ما$/.test(b(i))) P = [{ lbl: this.LBL.inna, idx: i }]; else if (/^(وَ|[وف]?َ?تَ)اللّ?َ?ّ?[َٰ]*هِ$/.test(w)) P = [{ lbl: this.LBL.qasam, idx: i }]; else continue;
+      let k = i + 1; for (; k < N && k <= i + 9; k++) { if (/^[وف]?[َ]?إِن[َِ]?ّ/.test(raw(k))) { if (P.length === 1 && k === i + 1) { P.push({ lbl: this.LBL.inna, idx: k }); continue; } break; }
+        if (k > i + 1 && /^[وف]/.test(b(k)) && verb(k) && !/^[وف]/.test(stripAr(rows[k].lemma || ""))) break; if (/^(قال|قالت|قالوا|فقال|ثم|حتى|اذا|إذا|الذي|التي|الذين)$/.test(b(k))) break;
+        if (lam(k)) { P.push({ lbl: this.LBL.lam, idx: k }); if (nun(k)) P.push({ lbl: this.LBL.nun, idx: k }); k++; break; } }
+      if (P[0].lbl === this.LBL.qasam && P.length === 1) continue;   // an oath whose answer is not read: silence
+      const key = P.length > 1 ? "inkari" : "talabi"; out.push({ key, n: P.length, ar: this.DOC[key].ar, doctrine: this.DOC[key], pieces: P }); i = Math.max(i, P[P.length - 1].idx); }
+    return out; }
+}
+/* <<< v379-BAL */
 // ---------- الاستفهام: the question, read as a frame ----------------------
 // The Talkhis's istifham bab is surface-exact at its core: the HAMZA serves
 // tasdiq (did the nisba happen?) AND tasawwur (WHICH one?), and what is
@@ -61282,8 +61316,8 @@ Object.assign(L.tr, { jy376No: "Doğrusu", jy376Run: "{n} doğru üst üste", jy
   jy376C: "Mesel kartları", jy376CNot: "Hikâyesini okuyunca bu kart senin olur", jy376CGot: "Bu mesel artık sende: {t} kartın {n} tanesi", jy376Ch: "{t} bölümün {n} tanesi okundu", jy376Next: "Sonraki bölüm",
   jy376L: "{l}. seviyeye doğru", jy376LNone: "{l}. seviyeden bir şey oku ya da cevapla: 14 günde {m} cevap ve %{q} doğru, hazır olduğunu gösterir.", jy376LHave: "14 günde {l}. seviyeden {n}/{m} cevap, %{p} doğru (gereken: %{q}).", jy376LOk: "14 günde {l}. seviyeden {n} cevap, %{p} doğru: denemeye hazırsın." });
 /* ==== v376-GAM END ==== */
-Object.assign(L.en, { mj379Few: "Most metaphors (istiʿāra) it cannot find yet: where it is silent, there may still be one.", qs379Last: "the last part of this sentence", ts379May: "possible", ts379Loose: "The word of likeness is spoken; which two things it joins is for you to find in the sentence.", ts379Weigh: "The form fits a likeness; the meaning decides.", mj379Proof: "The proof (qarīna) is the word beside it. Whether it is meant so, the context decides." });   /* (v379-BAL) */
-Object.assign(L.tr, { mj379Few: "İstiarelerin çoğunu henüz bulamaz: sustuğu yerde yine de bir istiare olabilir.", qs379Last: "bu cümlenin son parçası", ts379May: "olabilir", ts379Loose: "Benzetme sözü söylenmiş; hangi iki şeyi bağladığını cümlede sen bul.", ts379Weigh: "Şekli teşbihe uyuyor; hükmü mânâ verir.", mj379Proof: "Karînesi yanındaki sözdür. Öyle kastedilip kastedilmediğine bağlam hükmeder." });
+Object.assign(L.en, { kh379Frame: "How firmly it is said", mj379Few: "Most metaphors (istiʿāra) it cannot find yet: where it is silent, there may still be one.", qs379Last: "the last part of this sentence", ts379May: "possible", ts379Loose: "The word of likeness is spoken; which two things it joins is for you to find in the sentence.", ts379Weigh: "The form fits a likeness; the meaning decides.", mj379Proof: "The proof (qarīna) is the word beside it. Whether it is meant so, the context decides." });   /* (v379-BAL) */
+Object.assign(L.tr, { kh379Frame: "Haberin pekiştirilmesi", mj379Few: "İstiarelerin çoğunu henüz bulamaz: sustuğu yerde yine de bir istiare olabilir.", qs379Last: "bu cümlenin son parçası", ts379May: "olabilir", ts379Loose: "Benzetme sözü söylenmiş; hangi iki şeyi bağladığını cümlede sen bul.", ts379Weigh: "Şekli teşbihe uyuyor; hükmü mânâ verir.", mj379Proof: "Karînesi yanındaki sözdür. Öyle kastedilip kastedilmediğine bağlam hükmeder." });
 /* ==== v379-BEG BEGIN · the first steps (CLAUDE.md «v379-BEG»; content/first_steps.json → FIRST379)
    For a learner who reads the letters and knows little else. A step is 3–5 minutes: one new thing is shown on a screen of its own, tried once with half
    of it given, then used alone. A wrong answer says in one line why THAT choice does not fit, asks an easier question of the same kind, and brings the

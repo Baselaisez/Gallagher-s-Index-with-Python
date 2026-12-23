@@ -27990,6 +27990,14 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     const want = ['زَيْدٌ|كَاتِبٌ', 'ضَرَبَ زَيْدٌ|عَمْرًا', 'لَكَ|هَذَا', 'زَيْدٌ|شَاعِرٌ', 'شَاعِرٌ|زَيْدٌ', 'زَيْدٌ|شَاعِرٌ', 'فِي الدَّارِ|زَيْدٌ'];
     if (want.some((w, i) => r.yes[i] !== w) || r.no.some(x => x !== '-') || !r.may.startsWith('?') || r.off !== '-') throw new Error(JSON.stringify(r));
   });
+  await check('v379-BAL — the fasl and the khabar: «إنّ» after a request and the unjoined «قال» are read as the missing letter; one emphasis is talabi, two or more inkari; words said after «قال», an answer of «لما», a chain of narrators, «له» and «الليل» are none; each has its off-switch', async () => {
+    const r = await page.evaluate(() => { const an = s => SentenceAnalyzer.analyze(s), w = s => WaslEngine.fasl379(an(s)).map(f => f.key + ':' + f.pieces.map(q => q.idx)).join() || '-', k = s => KhabarEngine379.read(an(s)).map(f => f.key + ':' + f.pieces.map(q => q.idx)).join() || '-';
+      const o = { fasl: ['لَا تَخَفْ إِنِّي مَعَكَ', 'قَالَتِ الْأَرْنَبُ اخْرُجْ إِلَيْنَا قَالَ فِي بَيْتِهِ يُؤْتَى الْحَكَمُ', 'قَالَ إِنَّ زَيْدًا قَائِمٌ', 'اعْلَمْ إِنَّ زَيْدًا قَائِمٌ', 'لَمَّا قَالُوا هَذَا قَالَ زَيْدٌ لَا', 'قَالَ حَدَّثَنَا زَيْدٌ قَالَ جَاءَ عَمْرٌو'].map(w),
+        khabar: ['عَبْدُ اللهِ قَائِمٌ', 'إِنَّ عَبْدَ اللهِ قَائِمٌ', 'إِنَّ عَبْدَ اللهِ لَقَائِمٌ', 'إِنَّ لَهُ مَالًا', 'إِنَّ اللَّيْلَ طَوِيلٌ', 'إِنَّمَا زَيْدٌ قَائِمٌ', 'وَاللهُ يَعْلَمُ', 'إِنْ تَدْرُسْ تَنْجَحْ'].map(k) };
+      KhabarEngine379.ON = false; WaslEngine.FASL379 = false; try { o.off = [k('إِنَّ عَبْدَ اللهِ قَائِمٌ'), WaslEngine.read(an('لَا تَخَفْ إِنِّي مَعَكَ')).length]; } finally { KhabarEngine379.ON = true; WaslEngine.FASL379 = true; }
+      return o; });
+    if (r.fasl.join(' ') !== 'faslInna:1,2 faslQala:0,4 - - - -' || r.khabar.join(' ') !== '- talabi:0 inkari:0,3 talabi:0 talabi:0 - - -' || r.off.join() !== '-,0') throw new Error(JSON.stringify(r));
+  });
   await check('v379-BAL — two words of one root are no jinas and a common word said twice is no radd: the sentence sheet is silent on them; «sure» needs two meanings and a place of the figure', async () => {
     const r = await page.evaluate(() => { const j = t => JinasEngine.readText(t).frames.filter(f => !f.faint).map(f => f.sub + (f.sure ? '!' : '?')), d = t => RaddEngine.read(SentenceAnalyzer.analyze(t), {}).filter(f => !f.faint).map(f => f.kind2 + (f.sure ? '!' : '?'));
       return { root: j('كَتَبَ الْكَاتِبُ كِتَابًا'), offer: j('حدق الآجال آجال * والهوى للمرء قتال').join(), vow: j('تلقاني فحياني * بوجه بَشْرُهُ بِشْر').join(), same: j('جَاءَ الْقَوْمُ وَقَالَ قَوْمٌ'), plain: j('ذَهَبَ الْوَلَدُ إِلَى الْمَدْرَسَةِ وَرَجَعَ إِلَى الْبَيْتِ'), radd: d('قَالَ الرَّجُلُ لِلْوَلَدِ مَا قَالَ'), none: d('جَاءَ زَيْدٌ وَذَهَبَ عَمْرٌو إِلَى السُّوقِ') }; });
