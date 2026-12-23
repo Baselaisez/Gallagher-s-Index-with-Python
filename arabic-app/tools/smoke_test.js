@@ -28070,6 +28070,10 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       try { let a = D(true), b = D(false); const t1 = [a.ms, D(true).ms, D(true).ms], t0 = [b.ms, D(false).ms, D(false).ms]; const bad = [...b.d].filter(([k, x]) => a.d.get(k) !== x); return { n: a.d.size, m: b.d.size, bad: bad.length, first: bad.slice(0, 3).map(([k, x]) => [x, a.d.get(k)]), on: Math.min(...t1), off: Math.min(...t0) }; } finally { R.same378 = true; [R._nouns, R._nP341] = was; } });
     if (!r.n || r.n !== r.m || r.bad || r.on > r.off * 1.15) throw new Error(JSON.stringify(r)); console.log('      v378-FIX: ' + r.n + ' keys, 0 differ; ' + r.on.toFixed(0) + ' ms against ' + r.off.toFixed(0) + ' ms');
   });
+  await check('v378-FIX — new stories do not move old readings: the sentences of the released shelf (content/eval/shelf_old.json), typed bare, are read with that shelf\'s stories alone and with all of them (tools/old_readings378.js, one sentence in forty by hash; the whole shelf with OLD378=all); a word that was read as its text has it and no longer is, or whose sense changed, must stand in content/eval/old_readings_judged.json with a verdict', async () => {
+    const a = process.env.OLD378 === 'all' ? [] : ['--sample', '40'], r = require('child_process').spawnSync(process.execPath, [path.join(__dirname, 'old_readings378.js'), ...a], { encoding: 'utf8', maxBuffer: 1 << 28 });
+    if (r.status !== 0) throw new Error(String(r.stdout + r.stderr).slice(0, 3000)); const o = JSON.parse(r.stdout.split('\n')[0]); if (o.sentences < 150 || o.stories[0] >= o.stories[1]) throw new Error('the sample: ' + JSON.stringify(o)); console.log('      v378-FIX: ' + JSON.stringify(o));
+  });
   // <<< v378-FIX-B
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
