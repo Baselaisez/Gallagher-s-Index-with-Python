@@ -262,6 +262,12 @@ def main():
     out = Path(a[a.index("--out") + 1]).resolve() if "--out" in a else APP / "dist"
     v = sw_version(); name = f"qissa-web-v{v}"; site = out / name
     t0 = time.time()
+    # (v380-SIZE) git keeps the page without its generated data; a fresh checkout (the deploy workflow, which stands on main and calls only this
+    # tool) has to put it in first. Without this line the first deploy after v489 stopped here (24 Dec 2026): «the page has no line const STORIES».
+    sys.path.insert(0, str(APP / "tools")); import page_data
+    if page_data.is_stub((APP / "prototype/reader.html").read_bytes()):
+        print("the page has no data yet (a fresh checkout): build_prototype.py", flush=True)
+        if subprocess.run([sys.executable, str(APP / "tools/build_prototype.py")], stdout=subprocess.DEVNULL).returncode: sys.exit("web_release.py: the page could not be built")
     # (v379-WEB) a page whose i'rab model was fitted on other stories trains it itself, in one task of many seconds: no bundle is made of it
     if subprocess.run(["node", str(APP / "tools/model_fits.js")]).returncode: sys.exit("web_release.py: no bundle made, the page's model is stale")
     if site.exists(): shutil.rmtree(site)

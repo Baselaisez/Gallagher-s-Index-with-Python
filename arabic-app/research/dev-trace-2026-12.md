@@ -2788,3 +2788,49 @@ The push of v488 is made together with this entry; GitHub's run stands in the ne
 - **Red now**: the whole run of v490 without the locked sets and the speed pass is still going; about forty checks have failed so far, most of them the older engine rules' own examples (v325–v381). Not read yet. v490 does not go out before they are.
 - **Correction to 12:31**: tmp/v490's lower figures came from its older v489 base (without the rare-verb rule), not from something merged there.
 - **Waiting on people**: the owner's Colab result (edu2_sonuc.zip) and his deploy once v489 is green; the lists named in the earlier entries.
+## 2026-12-24 16:29 UTC — v489 is green on GitHub; v490's red checks are being mended
+
+- v489: both GitHub runs of abd4fd16 were red. (1) v356 LOST «~فاما» from Closed368/T: the shelf's new «فَإِمَّا» made «فَأَمَّا» 82.6 % of its spelling, under the table's 85 %; recorded in inventory-accepted.jsonl. (2) v380-ID (one run): Slip378.ask shuffled a story's chapters and sentences in the page's own memory. A copy is shuffled now; a new check, «a game never moves a text», fails when the mend is taken back.
+- v489 whole suite: 797 of 798; the one red (v343, the covers' bitmaps) is a time limit under load and passed twice alone. GitHub's steps rehearsed on a clean checkout; pushed as b39ea481 at 15:36 UTC.
+- v490 (local, tmp/v490): first near-whole run 753 of 804, 51 red. 56 new wrong endings came from Kalima376/Rasm376 on words typed in part; mended, the shelf's contradictions are 404 (v489: 411). The red checks are being taken one by one.
+- GitHub: both runs of b39ea481 finished with success (51616159612 at 16:19, 51616143923 at 16:27 UTC). The owner was then given the deploy values; the site is still on v486 until he presses the button.
+- v490, commit cfa27c45 (local): fifth grammar book fed (Sharh al-Kafiya al-Shafiya: 9,413 statements, 4,243 records, 66 applied, 114 open, 3,842 left), COVERAGE rows 42-46. Mends: a noun with the article after a demonstrative is its badal again (Nahw376 had called 19 of them mudaf ilayh), «قفا نبك» is jussive, the name «أبو بكر» stays a name, a khabar after its jarr phrase.
+- Not yet committed: a word's own ba is no preposition («بالغوه», «بالهم»), «هؤلاء» beside the other demonstratives, the Python twin of the ruling rule (Jawab378 hukm was only on the page), «فهو» typed bare is shown as likely and not certain. Development roles typed bare: certain words wrong 1 of 829 (v489: 1 of 824), roles first choice 3,131 (3,052), right or offered 3,745 (3,708) of 4,426.
+- The 51 red checks: 27 passed in the second run, 24 were still red; a third run of eleven of them is going on, on a page that is already older than the last mends. Five test expectations were changed, each with its reason in the file (the new stories changed the word counts, or the older reading was wrong).
+- Found wrong: v352-A counts an Ibn Aqil entry (A987.1) as proved that was proved by an accident; to be set to open.
+- Waiting on the owner: the deploy, the Colab result (edu2_sonuc.zip). Dropped by his word: the fourth training round.
+## 2026-12-24 18:29 UTC — v490: the red checks closed, the closing chain runs
+
+**Running** (one session, no agents; worktree /home/user/q-bal379, branch tmp/v490, scratch `int377/v490`): ledgers → refit → fixtures → whole suite with the shelf's sharing OFF (`SMOKE_FRESH=1 SMOKE_SHELF_SUM=1`), to be compared later with a run with sharing on. Log: `chain90.sh`.
+
+**Landed on tmp/v490 since 16:22** (not pushed): the mends below, v489's last three commits merged, notes of v376-RUL in CLAUDE.md, the check `v376-RUL` (every door of the page against the twins' record).
+- v490 (q-bal379): shelf ending contradictions 403 (v489 411) of 111,575; clause answers against the lines 163 → 149, phrases 281 → 265.
+- mends after 16:30: a doer or a pronoun behind the word is heard first (رحم، هؤلاء، وبدونها، أمهاتهم، بنينا); the light nūn that fell («اضْرِبَ الرَّجُلَ», Ibn ʿAqīl 8446); a condition keeps its answer («وَإِنْ شَاءَ أَمْسَكَهَا», «حَفِظَهُ أَحَدُهُمَا»): a noun must have the word's own vowels, not only its letters.
+- the case twin on the whole shelf: 112,047 words, 0 differ. 22 new disagreements with the authored lines: 13 were faults of the new rules and are mended, 10 judged with a reason (3 authored lines wrong, for the hoca).
+- a check for the four books' rules stands in the suite now (v376-RUL); red checks of the first whole run mended one after another (v352-A, v356, v371-L/X, v372-ENG, v373-RULE, v374-QWD).
+- found by hand, not by any check: «قال أبو يوسف ومحمد» typed bare came out «وَمُحَمَّدٍ». A name joined to a kunya follows its first word now (وَمُحَمَّدٌ وَزُفَرُ; «عَنْ أَبِي بَكْرٍ وَعُمَرَ» stays). Page and Python twin: 0 differ at every door (1,412 compared).
+- retired role set, v489 → v490: bare first office right 3,179 → 3,228, certain wrong 1 → 1; vowelled 3,427 → 3,533, certain wrong 5 → 4. Typed-bare development set: first choice 3,052 → 3,128, right or offered 3,708 → 3,742 of 4,426.
+
+**Failed or found wrong:** the first refit was stopped by me at 18:25 to put the kunya rule in (about ten minutes lost); the mends cost three first choices on the development set (3,131 → 3,128). Still open: «لَا يَقْرَبُهُ أَحَدٌ» typed bare gives «يُقَرِّبُهُ»; «أَبُو بَكْرٍ الصِّدِّيقِ» gives the epithet jarr where rafʿ is meant.
+
+**Waiting on the owner:** the deploy of v489 (green since 16:28, site still v486); `edu2_sonuc.zip` from Colab; no new message since 16:22.
+## 2026-12-24 20:27 UTC — v490's whole run: 839 of 847, all eight read; v491 planned, its first wave at work
+
+**Running.** (a) v490's speed checks again, this time alone on the machine (`int377/v490/speedB.sh`), then the site bundle. (b) Workflow v491-wave1: five engineers, each in his own worktree, then a fresh reviewer each:
+- spd491 (9885cc04, scratch spd491/): 20:23 v489->v490 measured: 5,216,280 -> 328,995 bytes, 7 deltas
+- dsa491 (80513302, scratch dsa491/): 20:08 host.js, spec.js, look.js, p1.sh written; COPYRIGHT/LICENSE; smoke check v491-DSA font
+- sta491 (fb2dbdd0, scratch sta491/): 20:11 eight tales written, span guard ok; notes link next
+- mod491 (d9d4c51e, scratch mod491/): 20:05 B+C page code written, first look queued
+- eng491 (5c273c34, scratch eng491/): 20:18 class in reader.html, twin pair491.py: 0 differences on 12k recorded sentences (facts replay); asl/zarfJumla twins next
+
+**Landed on tmp/v490 since 18:29** (not pushed): 80513302 models and fixtures anew on the final page (303 unit tests OK); 9a2432b1 three checks no longer mistake a loaded machine for a fault; the note on the kunya.
+
+**Whole suite of v490** (nothing shared between checks, `SMOKE_FRESH=1`): 847 checks, 839 pass, 8 fail. Six of the eight are speed checks that ran while the five engineers were starting on the same four cores (my fault: the wave was started before the speed pass was over); they are run again now and count only then. The other two (v376-GAM the scrolled sheet, v369-T the «?» chip) pass alone and failed because the list was drawn again under the measuring hand.
+
+- the owner at 19:28: «go on and tell me when v490 is green. Also we can apply v491 I'll send you the Colab results tonight. Lets brainstorm … more stories optimisation speed design engines models oop's and further improvements in games and atölye … Just one or two waves is ok. Kind of 8-10 tasks are ok». A workflow of seven scouts and one judge (8 agents) read the tree and the web: 10 tasks in two waves (scratch r491/, one brief a task). Wave 1 (from 19:47, v490 at 80513302): spd491 GitHub check in ten jobs and updates by differences; dsa491 one Arabic font, underlines only for new words, contrast; sta491 eight tales about iʿrāb mistakes and the prayer of the sick; mod491 the model says how sure it is, intake of the Colab zip; eng491 object and mubtadaʾ/khabar rules. Wave 2: stb491 the Kalīla originals, gam491 Harekele and governor games, cet491 the iʿrāb table, klv491 Arabic keyboard, dsb491 the half-height word card.
+- GitHub run 51643933444 (trace commit 16b0c9cf, code of v489) is RED: only «v317 shelves», the browser lost the stored key at the reload twice; the same code was green twice before. A false alarm of the test, not of the app; the check is being made sturdier in v490.
+- five finished worktrees were renamed and moved to the wave's branches (des380, oop380, size380, ml489, sto376); nothing deleted.
+- the owner at ~20:10: «Ok, go on and tell me when v490 is green. Can I push v489 now?» → yes, with the table (protocol ftps, not the preset sftp).
+- 28 or so old worktrees stand on the disk (3.5 GB free).
+
+**Waiting on the owner:** the deploy of v489; `edu2_sonuc.zip` tonight; the earlier list stands.
