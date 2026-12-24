@@ -282,7 +282,23 @@ class TestTheDoorAndTheRefusals(unittest.TestCase):
         ix = index({"rabaka": rbk, "rabb": ("رَبّ", None, "noun", 25)})
         self.assertIsNone(ix.lookup("ربك"))
         self.assertEqual(ix.lookup("رَبَكَ").lemma, "رَبَكَ")
-        self.assertEqual(index({"rabaka": rbk, "rabb": ("رَبّ", None, "noun", 19)}).lookup("ربك").lemma, "رَبَكَ")
+        self.assertIsNone(index({"rabaka": rbk, "rabb": ("رَبّ", None, "noun", 19)}).lookup("ربك"))      # (v489) a verb met once: three tellings of the noun are enough
+        self.assertEqual(index({"rabaka": rbk, "rabb": ("رَبّ", None, "noun", 2)}).lookup("ربك").lemma, "رَبَكَ")
+
+    def test_a_rare_verb_leaves_an_unfinished_word_to_the_noun(self):
+        shr = ("شَرَّ", "ش ر ر", {"mazi": past("شَرَّ", "شَرَرْ")}, 1)
+        ix = index({"sharra": shr, "sharr": ("شَرّ", None, "noun", 5)})
+        for w in ("شر", "شرها", "شَرّهَا"):
+            self.assertIsNone(ix.lookup(w), w)
+        self.assertEqual(ix.lookup("شَرَّ").lemma, "شَرَّ")                      # the word says its last vowel: it is not asked
+        self.assertEqual(index({"allafa": ("أَلَّفَ", "ء ل ف", {"mazi": past("أَلَّفَ", "أَلَّفْ")}, 1), "alf": ("أَلْف", None, "noun", 50)}).lookup("أَلَّف").lemma, "أَلَّفَ")   # a written doubling speaks
+
+    def test_a_new_story_stands_behind_the_older_ones(self):
+        from qissa_core.core_grammar.sarf.shelf_age import by_arrival
+        old, new = {"id": "b", "published": "2026-07-10"}, {"id": "a", "published": "2026-12-24"}
+        self.assertEqual([s["id"] for s in by_arrival([new, old])], ["b", "a"])
+        same = [{"id": "a"}, old]
+        self.assertIs(by_arrival(same), same)
 
     def test_the_passive_and_its_object(self):
         ix = index({"kataba": ("كَتَبَ", "ك ت ب", {"mazi": ["كَتَبَ"], "majhulMudari": "يُكْتَبُ"}, 1), "ata": ("أَعْطَى", "ع ط و", {"mazi": ["أَعْطَى"], "majhulMudari": "يُعْطَى"}, 1)})

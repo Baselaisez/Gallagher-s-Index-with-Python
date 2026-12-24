@@ -29,7 +29,7 @@ def _n(x: str) -> str:
 def diptote(w: str) -> bool:
     """A pattern of the diptotes: أَفْعَل, مَفَاعِل, or a feminine ending."""
     b = re.sub("[\u064b-\u065f\u0670]", "", re.sub("^[وفبلك][َِ](?=[ء-ي])", "", _n(w)))
-    return bool(re.search("^أ[ء-ي]{2,3}$|^[ء-ي]{2}ا[ء-ي]{2,3}$|[ةىء]$", b))
+    return bool(re.search("^[أآ][ء-ي]{2,3}$|^[ء-ي]{2}ا[ء-ي]{2,3}$|[ةىء]$", b))
 
 
 def refuse(q: Dict[str, Any]) -> bool:
@@ -41,6 +41,8 @@ def refuse(q: Dict[str, Any]) -> bool:
             return False
         if not q["noun"]:
             return True
+        if re.search("^(?:[وف]\u064e)?أَ[ء-ي][\u064b-\u0652]*(?:[ء-ي][\u064b-\u0650\u0652]*ه|[ء-يً-ْ]*[ء-ني])\u064f\u0651?$", f) or (q["k"] == "jarr" or q["rule"] in ("jarr", "mudafIlayh")) and re.search("\u0650\u0651?$", f):   # (v489) «هُوَ أَعْلَمُ», «فِي سَمِّ»
+            return False
         if q["nV"] >= 3 * max(1, q["nN"]):  # both own the form: the one the shelf uses three times as often is the word
             return True
         return (q["k"] == "jarr" or q["rule"] in ("jarr", "mudafIlayh")) and f[-1:] in "\u064e\u064f" and not diptote(f)
@@ -64,4 +66,6 @@ def sign(q: Dict[str, Any]) -> Tuple[str, str]:
         return "dual", ar.replace(m.group(0), "وَعَلَامَةُ " + m.group(1) + " الْيَاءُ لِأَنَّهُ مُثَنًّى، وَحُذِفَتِ النُّونُ لِلْإِضَافَةِ", 1)
     if q["noun"] and m.group(1) == "جَرِّهِ" and v == "\u064e" and not q["al"] and not q["enc"] and not re.search("مُضَافٌ(?! إِلَيْهِ)", ar):
         return "diptote", ar.replace(m.group(0), "وَعَلَامَةُ جَرِّهِ الْفَتْحَةُ نِيَابَةً عَنِ الْكَسْرَةِ لِأَنَّهُ مَمْنُوعٌ مِنَ الصَّرْفِ", 1)
+    if not q["noun"] and m.group(2) == "السُّكُونُ" and v == "\u0650":   # (v489) «يَفْعَلِ» at the rhyme: its sign is the sukūn still
+        return "kasr", ar.replace(m.group(0), "وَعَلَامَةُ جَزْمِهِ السُّكُونُ، وَحُرِّكَ بِالْكَسْرِ", 1)
     return "open", ar.replace(" " + m.group(0), "", 1).replace(m.group(0), "", 1)

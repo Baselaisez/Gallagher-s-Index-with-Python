@@ -23905,9 +23905,9 @@ day's work. Eleven from Kalīla wa-Dimna, one from Akhbār al-Ḥamqā; same rul
 - **Pictures**: nine new covers (hailfield, pillarpurse, monkeycaps, minbarcloth, fourpurses, dogloaves, inkroad, cloakstep, larkpearl), 7,918 B.
 - **The shelf's rule** (`LIB_SOURCES` › «akhbar» in `prototype/reader.html`) needs `faraj-|uyun-|ilm-`. The check «v380-STO» fails without it.
 - **Audit** of the nine alone: 23 contradictions, 20 the engine's, 3 both readings (`research/story-audit-triage-delta-sto380.json`); the whole-shelf run is still to do.
-- **OPEN, the picture budget** (v369-D, 196,000 B of files / 217,000 B in the page) FAILS: 197,057 / 225,673. With tmp/sto376's re-written pictures the files fit (195,220), the page does not (about 225,600).
+- **Closed in v489: the picture budget** (v369-D, 196,000 B of files / 217,000 B in the page) FAILS: 197,057 / 225,673. With tmp/sto376's re-written pictures the files fit (195,220), the page does not (about 225,600).
   `load_covers` writes «>» as «%3E»; left bare it saves 4,958 B, not enough alone. Nothing was raised.
-- **OPEN, four Python tests** follow the shelf: the noun index and its record, the transitivity fixture (these three already fail without the nine) and `masdar_tendencies.json` (new with the nine: 769 → 772 examples; needs its refit).
+- **Closed in v489: four Python tests** follow the shelf: the noun index and its record, the transitivity fixture (these three already fail without the nine) and `masdar_tendencies.json` (new with the nine: 769 → 772 examples; needs its refit).
 
 - **The owner's rule for this shelf.** «Fiqh texts has to be the authority texts of Classic Hanafi School like al-Hidayah or Mukhtar kind of». No more tellings from al-Ṣaymarī, Wakīʿ or Ibn Nujaym's riddles come here; a text about a jurist goes to the story shelf.
 - **Stage three, the authority texts with their reasons.** Eight packages, 914 tokens. al-Marghīnānī, al-Hidāya (Shamela 11820; the vowelled witness is al-ʿInāya, 9403): `fiqh-hidaya-niyyat-al-wudu` L5 132 w ·
@@ -24021,6 +24021,30 @@ On disk the page goes on growing (105.1 MB with the twelve tales), and a build s
 
 ### v488: GitHub has `playwright-core` only
 `package.json` installs `playwright-core`, not `playwright`; this machine has both, so a tool that asks for `playwright` passes here and fails there («Cannot find module 'playwright'», v488's first run, 51 minutes in). Tools and checks use `require('playwright-core')` and pass `executablePath: process.env.CHROMIUM_PATH`. To try GitHub's condition here: a `NODE_PATH` folder that holds `playwright-core` alone.
+## v489 — twenty-eight tales and the night's branches in one page; a new tale may not take a word from an old one (2026-12-24)
+- **Shelf**: 237 → 265 stories (`bayan-*` 7, `faraj-*` 3, `uyun-*` 3, `ilm-*` 3, `sahl-*` 12). **Every later story needs its real `published` date in the manifest**: `ShelfAge` (page) and `qissa_core/core_grammar/sarf/shelf_age.py` walk the
+  stories up to 2026-12-23 by name and every later day's behind them, for the noun index and the verb index both. A story with an old or empty date would again take words by its place in the alphabet.
+- **A rare verb leaves an unfinished word to the noun** (`RootFinder.nounRare489`, off `offRare489`): a verb met at most twice yields «قَدَم», «شرا», «شَرهَا» to a noun met three times and twice as often; one met up to twenty times yields a word with no
+  mark to a noun ten times as frequent. What it refused with a seat alif is a fact of the bare word (`Kalima374`: `rare`, rules kam, adad, tanwin). A word that writes a doubling, or lacks the noun's, is not asked («شَر» stays with شَرَّ).
+  Nor one in «ـَى» («إِذَا هَوَى»: the noun alone would wear its tanwīn, هَوًى), nor «غير» (waves 195, 201 have it).
+- **`Kind380.refuseOf` was too strict.** How often a verb is met says nothing where only its FIRST PERSON has the letters: «هُوَ أَعْلَمُ», «أَنْتَ أَرْحَمُ», «أَحَبُّ» were read as «I know». Such a word, and one with a kasra behind a jarr letter
+  («فِي سَمِّ»), takes the class the decision gives. NFC puts the vowel BEFORE the shadda: a pattern for the last vowel must end in `\u0651?`. The ḍamma of «أَحَبَّهُ» is the pronoun's. Found by the retired role set, not by the audits.
+- `Kind380.sign`: a verb in jazm with a kasra at the rhyme («يَفْعَلِ») keeps «وَعَلَامَةُ جَزْمِهِ السُّكُونُ، وَحُرِّكَ بِالْكَسْرِ». `Kind380.whole`: an imperative cell never stands on a word in fatḥa («وَتَبارَكَ» is past).
+- `IrabSign` (off `offOwn489`): a word the lexicon owns whole keeps its last letter: «أَشْبَهُ» is no «أَشْبَ» with a pronoun. Not where the letters before the tail are a noun of their own: «حَالُكَ» is «your state», not حَالِك «pitch dark». `RootFinder.manqus489`: of two nouns with one key, «لَاهِيًا» goes to the lemma in two kasras.
+- `NasikhGate.tamm372` › `lammaWaqt` (off `NasikhGate.off489`): «فَلَمَّا كَانَ بَعْدَ سَاعَةٍ» is complete, the time hangs on it. `Murib` (off `tm489`), and the sister mends of the gate, each with its own `off489`: Nida, Sign, Wujuh, Ma, Shart, JumlaMahall, Inna.
+  `Jawab378.told`: «قَالَ: دُعَاءٌ كُنْتُ أَسْمَعُكَ …، جِئْتُ …», described and then told of, has no omitted «هُوَ». Twins: `nida`, `sign`, `shart`, `nasikh`, `jawab378`, `kalima374`, `kind380`, `noun_lexicon`, `corpus_index`. JumlaMahall and Wujuh have none.
+- **What the rare-verb rule uncovered.** Words the analyzer had held for verbs until late are nouns from the start now, and three rules had leaned on the mistake. `IdafaEngine.chain` (off `IdafaEngine.off489`, twin `idafa.py`): on bare text
+  no annexation to a naṣb in its alif («ابني حقا») nor of a noun of people to the plural of a quality («بقوم كرماء»). R14's owed khabar: not after a clause that has its own («الْعِلْمُ نُورٌ وَمَا نَزَلَ بِالْقَوْمِ عَذَابٌ»).
+  `CaseEngine.zarfLemma489` (twin `case.py`): an entry written in its naṣb («حَقًّا», «أَيْضًا») is no maqṣūr. After a rule that moves a word's class, run the waves' checks, not only the audits.
+- `ShelfIndex.from_content` (`sarf/bab.py`) walks the packages by arrival too: it is a second reader of the order the page's index has.
+- `Murib.line.inner369` names the wrapped line, so v371-R's walk down the wrappers finds its rule. A new wrapper of `Murib.line` must set it.
+- **Count pins that moved** each carry their new records beside the pin; with the 28 stories taken out the page gives the old numbers exactly (order 3362/1247/1, plurals 360/315, pronouns 204/1152, مَا 1049 right).
+  The retired role set, v488 → v489: bare first choice 3,172 → 3,180, right or offered 3,761 → 3,763; vowelled 3,422 → 3,429 and 3,966 → 3,967; certain and wrong 2 → 2.
+- **Old readings** (`content/eval/old_readings_judged.json`): right 2,217 → 2,222 of 2,644 in the sample. Bare «يجب» read as «يُجِبْ» and «العجل», «اللام» with their verb's sense are as in v488 and still wrong; «يا أسفى» now meets أَسْفَى of a new tale.
+- The four OPEN notes of «v380-STO» (picture budget, four Python tests) are closed here: covers are written with a bare «>», and the records and the refit were made on 265 stories.
+- `tools/smoke_shards.py` knows no `--help`: any unknown argument starts the whole suite.
+- Fixtures after an engine change: `noun_page373.js`, `gates_page372.js`, `verb_page380.js` with their `*_agree*.py --fixture`; `kind380_page.json` holds the page's own answers to `Kind380.refuseOf` / `signOf`.
+
 ## v380-AMIL — the word's governor is read from the clause about the word (2026-12-23)
 `AmilEngine.word / pairs` (reader.html, block `v380-AMIL`; twin `qissa_core/core_grammar/nahw/amil.py`) tell a card, the ʿibāra game and the reason ladder which word puts another in its case. The older reading looked for «فاعل» or «مفعول» anywhere in the iʿrāb line, so «وَحَضَرَ فِعْلٌ … وَالْهَاءُ … مَفْعُولٌ بِهِ» made the VERB the object of the verb before it.
 - **Now**: only the clause about the word itself counts. A verb is never another verb's doer or object. The khabar, the mubtadaʾ and a raised muḍāriʿ have the abstract governor (Iẓhār, the maʿnawī governors). Where the line does not say which word governs, the answer is «not clear», never the nearest verb.

@@ -34,6 +34,7 @@ class Kalima:
     kull: bool = False          # already read as «كُلّ» with its pronoun
     known: bool = False         # the lexicon explains it as it was read
     two: bool = False           # two people, or two nouns joined, before it in its clause
+    rare: bool = False          # (v489) a rare verb was refused here for the noun of the same letters (sarf/shelf_age.py)
     nounA: str = ""             # less its alif, a noun of the lexicon: noun | propn
     maq: bool = False           # typed with «ى»
     fala: bool = False          # its letters with «ان» for the final alif are a quality of the lexicon
@@ -114,7 +115,7 @@ class Kam(KalimaQaida):
     id, src = "kam", "shudhur:1466"
 
     def at(self, x):
-        return {"k": "nounA"} if x.bare and x.verb and re.search("[^ا]ا$", x.b) and re.match("^[وف]?كم$", x.p1) and x.nounA else None
+        return {"k": "nounA"} if x.bare and (x.verb or x.rare) and re.search("[^ا]ا$", x.b) and re.match("^[وف]?كم$", x.p1) and x.nounA else None
 
 
 class Alam(KalimaQaida):
@@ -129,7 +130,7 @@ class Adad(KalimaQaida):
     BEFORE = re.compile("^(?:[وف]?(?:عشر|ثلاث|أربع|اربع|خمس|ست|سبع|ثمان|تسع)(?:ون|ين)|(?:ال)?(?:منو|رطل|قفيز|قفز|شبر|صاع|كر)(?:ان|ين))$")
 
     def at(self, x):
-        return {"k": "nounA"} if x.bare and re.search("^[^وف].*[^ا]ا$", x.b) and x.nounA and (x.verb or x.enc) and self.BEFORE.match(x.p1) else None
+        return {"k": "nounA"} if x.bare and re.search("^[^وف].*[^ا]ا$", x.b) and x.nounA and (x.verb or x.rare or x.enc) and self.BEFORE.match(x.p1) else None
 
 
 class Abawa(KalimaQaida):
@@ -154,7 +155,7 @@ class Tanwin(KalimaQaida):
     id, src = "tanwin", "ibn_aqil:9595"
 
     def at(self, x):
-        return {"k": "nounA"} if (x.bare and x.verb and not x.first and not x.enc and re.match("^(?!هات|[عم]نا$)[^وفيآ].*[^اوي]ا$", x.b) and x.nounA == "noun" and x.cell and x.cell[0] != "mudari"
+        return {"k": "nounA"} if (x.bare and (x.verb or x.rare) and not x.first and not x.enc and re.match("^(?!هات|[عم]نا$)[^وفيآ].*[^اوي]ا$", x.b) and x.nounA == "noun" and (x.rare or x.cell and x.cell[0] != "mudari")
                                   and not x.two and not (x.halP and re.match("^[^ا]ا[^اوي][^اوي]ا$", x.b))  # «رجلا صالحا»: the quality is read as one already
                                   and not re.match("^(?:يا|لم|لن|لا|ما|ان|أن|قد|إذا|اذا|الذين|ثم|و|حتى|حتي|في|من|إلى|الى|على|عن)$", x.p1)) else None
 
