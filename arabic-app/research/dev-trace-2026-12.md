@@ -2753,3 +2753,12 @@ The push of v488 is made together with this entry; GitHub's run stands in the ne
 - The verb index's Python twin had 1 rule less than the page (the speaker's «أشهد»); mended, 190,126 questions, 0 differ (89381bca).
 - **v490** (`tmp/v490`, 2cb75c39, only on this machine): the balāgha branch merged; on the 77 marked sentences false certain likenesses 9 → 0, all 21 true ones found (15 certain, 6 possible); on 1,368 training rows wrong certain 13 → 10, right certain 27 → 27, one possible lost. The held set was not read; the new check has not run in a browser yet.
 - **Running:** the whole suite on v489 (scratch `int377/v489/w1`); no agent. **Waiting on people:** the Colab run of today; the hoca's sheets; five pictures with a cut-off mark.
+## 2026-12-24 10:42 UTC — v489's gate: the engine mended in five more places; eight checks still red
+
+- **Running**: the gate of v489 in /home/user/q-int378 (branch tmp/v489, not pushed), scratch int377/v489. No agent runs. The site stands on v486; v488 is green on GitHub; the owner waits for v489.
+- **Measured**: near-whole run w4 34 checks, 8 red. After the mends a whole run w5 (stopped by hand before its last shard ended, the page had changed) showed 13 red; their second run w6: 71 checks, 63 pass, 8 red (v317, v342, v374-QWD, three of v378-FIX, waves 189 and 210).
+- **Found wrong, made by v489's own rules, and mended**: «إِذَا هَوَى» read as a noun (it broke a rhyme and an oath check), «حَالُكَ» taken for «حَالِك», bare «ابني حقا» and «بقوم كرماء» read as annexation, «وَأَحَبَّهُ» let through as a noun, «حَقًّا» without its naṣb. Mended from this gate's own red list: «أَعْلَمُ», «أَرْحَمُ», «فِي سَمِّ», «لَاهِيًا», «أَشْبَهُ», «فَلَمَّا كَانَ بَعْدَ سَاعَةٍ».
+- **Twins**: nouns 1,149,970 questions, verbs 190,126, the case engine 112,047 words: 0 differ. 289 unit tests pass.
+- **Judged**: 27 new disagreements of the case engine with authored lines (22 E, 5 K); the rate 1.405 % → 1.365 %. One is a real loss against v488: «قَدَمَ» in Iẓhār 56:s1. Old readings sample: right 2,217 → 2,222 of 2,644.
+- **Not done yet**: the speed pass, the inventory, the web bundle tests, the screens, the push. v490's five jobs wait behind it (the balāgha branch is merged on tmp/v490, untested in a browser).
+- **Waiting on people**: the owner's Colab result (edu2_sonuc.zip); the lists named in the earlier entries.
