@@ -24410,3 +24410,37 @@ two incidental bugs», «v330 — the ism fiʿl»), for the reason above: they a
 a whole run compared check by check, and after a planted wrong reading has turned the converted checks red. The ten cuts of `smoke_shards.json` here belong to it (their seconds are estimates); the release keeps the four old ones.
 
 **A check sets its own viewport.** «v369-T roles» passed only because a speed check before it had left the page at 1280 px; at 390 px the summary moved the cards by 12.3 px. It now sets 1280 and measures 390 as well.
+
+## v491-SPD — the GitHub check on eleven machines, an update that sends what changed, a metered line, will the browser keep the data (2026-12-24)
+
+**A · GitHub.** Before: one machine, one row of checks, 44–72 minutes a run; a commit pushed to a branch with an open pull request ran twice (six seen in one week), and a trace commit started runs of its own, because GitHub
+holds a pull request's paths against the WHOLE pull request, not against the new commit.
+- `qissa-ci.yml` starts on a push only (paths: `arabic-app/**` without `research/**` and `*.md`), one group per branch, a newer commit ends the older run. A commit of `research/dev-trace-*.md` alone starts nothing and ends nothing.
+- Jobs: `plan` (`smoke_shards.py --selftest`, `--plan`) → `smoke` (one machine per part, each builds the page itself: 9 s, cheaper than waiting for an artifact) beside `prepare` (packages, unit tests, `delta.js`, `sw_test.js`, build,
+  drift, sizes) → `merge` («every check, once»): `smoke_shards.py --merge DIR` reads the logs, prints one line a check, and fails when a check ran nowhere or twice, a cut names no check, or the machines disagree about the suite's size.
+- **The number of machines stands in one place**: `ci_jobs` in `tools/smoke_shards.json` (10; the speed checks have one more, alone). `--plan` lays the blocks on them by `ci_secs`, measured on GitHub.
+- **Before the row of one goes**: `[serial]` in the head commit's message, or the box `serial` of a run by hand, runs the old serial form beside the machines and compares verdict by verdict (`--compare A B`). It has NOT run yet: it needs a push.
+- Computed from run 16b0c9cf's own seconds: the longest machine 322 s of checks, the speed checks 631 s, the whole ~12–13 min. On the slowest runner seen (the 72-minute row) the speed checks alone would be ~14 min. Not measured.
+
+**A · here.** Two of the longest blocks are cut in two and one more (13 blocks). A block's memory grows while it runs, so a peak alone said too much: `blocks.json` now holds each block's `curve` (ten tenths), `--learn DIR` writes it, and a
+block starts when the curves of all that run stay under the limit. The limit follows the free memory (6,000–9,000 MB; `SMOKE_MEM` sets it). Learning the peaks alone would have made the suite SLOWER (simulated: 2,188 → 3,264 s), because a block without a figure counted 1,500 MB
+while the runs really held 7.9 GB. An unknown argument no longer starts the suite. **`tools/shelf377.js` was ON in v490 without its proof** (80 uses); it runs only with `SMOKE_SHARE=1` now.
+
+**B · An update sends what changed.** `node tools/delta.js PREV BUNDLE` (PREV: a bundle's folder or the live address; `--size` writes nothing, `--selftest`): for each named file that has a forerunner, `delta/<old>-<new>.bin` = the runs both share, as places in the
+old file, and the new text; counted on the UNPACKED text (two gzip files of nearly the same text share nothing), gzip inside, so no header of the host is needed. The list new → old goes into the bundle's `sw.js` (`const DELTA = {…}`). `web_release.py --prev OLD` calls it,
+and `deploy_upload.sh` does it by itself with the files that lie on the host (`DEPLOY_DELTA=0` leaves it out; a failure stops nothing). Only the build before gets deltas; the old ones are removed with the next upload.
+- `sw.js`, `store()`: the old file from the offline cache + the delta → the new file; stored under the new name only when its sha256 is the one the build wrote down. The old file missing, no delta, a cut one, another file's, the host's own page, a browser without
+  `DecompressionStream`: the whole file, as before. A file that only changed its form (`.b.` ↔ plain) is made from the other form without a request.
+- **Never change `patch491` without `delta.js`**: the tool cuts that very function out of the bundle's `sw.js` and puts every file together with it before it writes a delta.
+- Bytes of an update on the host (files + reader.html; `site_size.js`' model): v488 → v489 5,770,301 → 1,126,218 (nine packs were new); v489 → v490's tree 5,216,280 → 328,995 (172,011 of them reader.html).
+- `sw_test.js` had stopped working when v490 added an icon to the install list, and nobody saw it: it reads the list from the worker now, runs in CI and in `local_gate.sh`, and has cases 11–18.
+
+**C · A metered line** (`BODY341.thin()`: data saver, mobile data, 2g/3g by what the browser says; Safari and Firefox say nothing = a normal line). The page brings the code, the story in hand and the next one (`Next380.of`), and of tables and packs only what the
+device has. One line over the shelf offers the rest (`Rest491`), a word's first sheet offers it too. A tap on anything that needs the shelf is a yes (`BODY341.wait` without a story: every such door goes through it), for this visit. A tool that reads only tables brings
+the tables. An update on such a line brings the new form of what the device has, no more (`due491` in sw.js). **A new background job that waits for the shelf must use a slot named `count…`**, or it says yes in the reader's name.
+
+**C · Will the browser keep the data** (`Keep491`): `navigator.storage.persist()` once, after the first finished story, without a word; Settings says what was answered, beside the backup, with a button to ask again. Firefox would open its own question: there only the
+button asks. The mark `keep491-asked` has no `qissa-` in front, so a backup does not carry it to another device.
+
+**D · The stored Brotli form**: `web_launch_test.js --stored --prev DIR` (DIR.b beside it) has the step `ways`: the switch turned on and off on a live site, from the build before in both forms, on hosts that lose the label, pack twice or name it gzip. `DEPLOY_STORED`
+stays 0; the deploy job has a box `stored_form` for one try, `research/web-launch.md` 5a says how, for the owner.
