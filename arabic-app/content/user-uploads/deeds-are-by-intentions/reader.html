@@ -28,13 +28,13 @@
     --ink: #22303A;
     --ink-soft: #5A6B76;
     --line: #E4DCCB;
-    --accent: #0E7C74;
+    --accent: #0C736C;
     --accent-ink: #FFFFFF;
     --accent-soft: rgba(14,124,116,.10);
     --danger: #B23B3B;
     --ok: #2E7D46;
     --lvl1: #2E7D46;
-    --lvl2: #0E7C74;
+    --lvl2: #0C736C;
     --lvl3: #9A6814;
     --lvl4: #B23B3B;
     --irab-ink: #96402F;
@@ -81,9 +81,9 @@
      var sets (light :root, the media query, these) in step. */
   html[data-theme="light"] {
     --ground: #FAF6EE; --panel: #FFFDF7; --ink: #22303A; --ink-soft: #5A6B76;
-    --line: #E4DCCB; --accent: #0E7C74; --accent-ink: #FFFFFF;
+    --line: #E4DCCB; --accent: #0C736C; --accent-ink: #FFFFFF;
     --accent-soft: rgba(14,124,116,.10); --danger: #B23B3B; --ok: #2E7D46;
-    --lvl1: #2E7D46; --lvl2: #0E7C74; --lvl3: #9A6814; --lvl4: #B23B3B; --irab-ink: #96402F;
+    --lvl1: #2E7D46; --lvl2: #0C736C; --lvl3: #9A6814; --lvl4: #B23B3B; --irab-ink: #96402F;
     --shadow: 0 18px 50px rgba(34,48,58,.22); --shadow-sm: 0 3px 14px rgba(34,48,58,.10);
   }
   html[data-theme="dark"] {
@@ -108,9 +108,9 @@
   }
   :root[data-theme="light"], :root[data-theme="paper"] {
     --ground: #FAF6EE; --panel: #FFFDF7; --ink: #22303A; --ink-soft: #5A6B76; --line: #E4DCCB;
-    --accent: #0E7C74; --accent-ink: #FFFFFF; --accent-soft: rgba(14,124,116,.10);
+    --accent: #0C736C; --accent-ink: #FFFFFF; --accent-soft: rgba(14,124,116,.10);
     --danger: #B23B3B; --ok: #2E7D46;
-    --lvl1: #2E7D46; --lvl2: #0E7C74; --lvl3: #9A6814; --lvl4: #B23B3B; --irab-ink: #96402F;
+    --lvl1: #2E7D46; --lvl2: #0C736C; --lvl3: #9A6814; --lvl4: #B23B3B; --irab-ink: #96402F;
     --shadow: 0 18px 50px rgba(34,48,58,.22); --shadow-sm: 0 3px 14px rgba(34,48,58,.10);
     --sf2: #EFE8DA; --gold: #B8862F; --fire: #C9622A; --hero: #1E3F42; --hero-ink: #EDF3EF;
     --hero-soft: rgba(237,243,239,.16); --hero-ac: #D9A54A; --btn-sh: 0 4px 0 #085A54; --btn-sh2: none;
@@ -3875,8 +3875,49 @@ body:not(.lib-mode) header.app.has377::before { display: none; } header.app.has3
 .pb377 { position: absolute; z-index: 1; inset: auto 0 0; height: 8px; border-top: 1px solid #10292b; background: #173f43; pointer-events: none; } .pb377 i { display: block; height: 100%; transform-origin: 0 50%; background: #f4c763; }
 .won377 { animation: won377 .7s var(--ease) both; } @keyframes won377 { from { opacity: 0; transform: scale(1.18); } 55% { opacity: 1; } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { #story.rows368 .cd368 .cover { transition: none; transform: none !important; } .cd368.press377 .cover::before, .won377 { animation: none !important; content: none; } }
-.rest377 { padding-top: var(--s4); } .rest377::before { display: none; } .rest377 > img { display: block; width: 160px; height: 160px; margin: 0 auto var(--s4); border-radius: var(--r-md); }
+.done380 > img { display: block; width: 160px; height: 160px; border-radius: var(--r-md); }
 /* ==== v377-ART END ==== */
+
+/* ==== v380-DES BEGIN · DESIGN.md «v380» */
+section.sentence .ar-line { margin: 0; }
+@media (max-width: 860px) { section.sentence { margin-block: var(--s6); } }
+.tabs.ws-tabs button.on { color: var(--accent); box-shadow: var(--e1), inset 0 0 0 1px var(--accent); }
+.sheet-inner, .seg button { font-family: var(--ui-font); }
+.sheet-inner :where([lang="ar"]), .seg button[lang="ar"], .seg button :is([lang="ar"], .ar) { font-family: var(--ar-font); }
+.sheet-inner .trans { font-family: var(--body-font); }
+table.conj th[lang="ar"] { font: 400 1rem/1.6 var(--ar-font); letter-spacing: 0; }
+.chip .ar { font-size: max(1rem, 1.05em); } .play.irab-btn { font-size: 1rem; }
+.tabbar button .tb-l { font-size: .6875rem; letter-spacing: 0; margin-block: -1px; }
+.done380 { display: grid; justify-items: center; gap: var(--s2); margin-bottom: var(--s5); padding: var(--s5) var(--s4); border-radius: var(--radius); background: var(--accent-soft); text-align: center; }
+.done380 > svg { width: 44px; color: var(--accent); } .done380 h3 { margin: 0; font-size: var(--t-xl); }
+.done380 .empty { margin: 0; padding: 0; color: var(--ink); } .done380 .empty::before { content: none; }
+.pg-bars > span { grid-template-rows: minmax(0, 1fr) auto; align-content: stretch; } .pg-bars i { align-self: end; min-height: 3px; } .pg-bars b { font-size: var(--t-xs); }
+.pg-week > span { grid-template-rows: 30px auto; align-content: start; }
+.pg-week > .hit { margin: 0; padding: 0; border: 0; background: none; content-visibility: visible; }
+#conjFormSeg, #conjBabSeg, #conjRubaiSeg { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--tap), 1fr)); }
+#conjBabSeg, #conjRubaiSeg { direction: rtl; grid-template-columns: repeat(3, 1fr); }
+#conjMulhaqSeg { display: flex; flex-wrap: nowrap; direction: rtl; max-width: 100%; overflow-x: auto; scrollbar-width: none; } #conjMulhaqSeg::-webkit-scrollbar { display: none; }
+:is(#conjFormSeg, #conjBabSeg, #conjRubaiSeg, #conjMulhaqSeg) > button { min-height: var(--tap); padding: 0 var(--s2); white-space: nowrap; font-size: var(--t-md); } #conjMulhaqSeg > button { flex: none; padding: 0 var(--s3); }
+:is(#conjBabSeg, #conjRubaiSeg, #conjMulhaqSeg) > button[lang="ar"] { font-size: 1.2rem; }
+:is(#conjFormSeg, #conjBabSeg) > button.attested::after { position: static; transform: none; width: auto; height: auto; }
+.set-group:has(> .rv344-sw), .set368 { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--s2); }
+:is(.set-group:has(> .rv344-sw), .set368) > * { grid-column: 1 / -1; } .set368 > .seg { justify-self: start; }
+.sheet :is(.set-group, .set368) > .ls-lbl:has(+ .rv344-sw) { grid-column: 1; margin: 0; font: 600 var(--t-md)/1.4 var(--ui-font); letter-spacing: 0; text-transform: none; color: var(--ink); } .sheet :is(.set-group, .set368) > .rv344-sw { grid-column: 2; }
+.sheet .rv344-sw[role] { position: relative; min-height: var(--tap); padding: 0 52px 0 0; border: 0; border-radius: var(--r-sm); background: none; color: var(--ink-soft); font-weight: 500; }
+.set376 .rv344-sw > span { flex: 1; font-size: var(--t-md); color: var(--ink); } .set376 { gap: 0; } .set376 .rv344-sw + .rv344-sw { border-top: 1px solid var(--line); }
+.rv344-sw::before, .rv344-sw::after { content: ""; position: absolute; top: 50%; border-radius: var(--r-full); }
+.rv344-sw::before { right: 0; width: 44px; height: 26px; margin-top: -13px; background: color-mix(in srgb, var(--ink-soft) 70%, var(--panel)); } .rv344-sw.on::before { background: var(--accent); }
+.rv344-sw::after { right: 21px; width: 20px; height: 20px; margin-top: -10px; background: var(--panel); } .rv344-sw.on::after { transform: translateX(18px); }
+@media (prefers-reduced-motion: no-preference) { .rv344-sw::after { transition: transform var(--dur-fast) var(--ease); } }
+.review-nudge { display: flex; align-items: center; gap: var(--s2); border: 0; border-radius: var(--r-sm); padding: 0 var(--s1); margin: var(--s1) 0 var(--s2); } .review-nudge svg { width: 20px; height: 20px; flex: none; } .review-nudge svg:last-child { width: 16px; height: 16px; margin-inline-start: auto; }
+.sheet-inner .facts { align-items: center; }
+#conjMulhaqSeg > button:not([lang]) { direction: ltr; }
+@media (hover: hover) and (pointer: fine) { #conjMulhaqSeg { flex-wrap: wrap; } }
+.tabbar button { min-width: 0; } .tabbar button .tb-l { font-size: min(.6875rem, 3.5vw); }   /* a large text setting: five names, one bar */
+:is(#conjFormSeg, #conjBabSeg) > button.attested::after { margin-inline-start: .3em; }
+.sheet .set376 .rv344-sw[role] { padding-block: var(--s2); border-radius: 0; }
+.sheet-inner .chip.level { white-space: nowrap; }
+/* ==== v380-DES END ==== */
 </style>
 
 <div class="readbar" id="readbar" aria-hidden="true"><div></div></div>
@@ -3993,7 +4034,7 @@ const L = {
         onbF1:"Tap a word — meaning, ṣarf and iʿrāb at a glance", onbF2:"A deck that remembers for you", onbF3:"Streaks, games and badges",
         goalRelaxed:"Relaxed", goalRegular:"Regular", goalSerious:"Serious", goalIntense:"Intense", goalPreset:"{r} reviews · {n} new words",
         playerSent:"Sentence {i} / {n}", playerListening:"Listening", playerPrev:"Previous sentence", playerNext:"Next sentence", playerStop:"Stop",
-        /* wave 79 */ goalH:"Daily goal · {p}%", goalSub:"{r} reviews and {n} new words still to go today.", goalDone:"Today's goal is done — the streak is safe.",
+        /* wave 79 */ goalH:"Daily goal · {p}%", goalSub:"{r} reviews and {n} new words still to go today.", goalDone:"Today's goal is done.",
         /* v338 */ vmPending:"Author's analysis · awaiting the hoca's review", vmReviewed:"Reviewed by a hoca", vmAuto:"Automatic analysis", vmReport:"Report an error", vmBackup:"Back up / Restore",
         /* v344 */ rv344Mode:"Teacher's review", rv344On:"On", rv344Off:"Off", rv344Intro:"For the hoca: approve, correct or mark doubtful each iʿrāb line in the word sheet. The verdicts stay on this device and leave it as one file.", rv344NameAsk:"Reviewer's name", rv344NameSave:"Save", rv344Approve:"Approve", rv344Correct:"Correct", rv344DoubtBtn:"Doubtful", rv344All:"Approve every line of this sentence", rv344AllDone:"{n} lines approved", rv344Approved:"Approved by the hoca · {name}", rv344Fixed:"Correction proposed", rv344Doubt:"Marked doubtful", rv344Changed:"the line changed — to be reviewed again", rv344Legend:"This device's review of this line — not shipped with the package", rv344Tally:"Review: {a}/{n} approved · {c} corrected · {d} doubtful", rv344TallyChg:"{x} changed", rv344File:"Review file", rv344FileIntro:"Your verdicts as one JSON file for the developers. Import another reviewer's file to see where you differ; nothing is merged.", rv344Reviewer:"Reviewer", rv344Counts:"{a} approved · {c} corrected · {d} doubtful", rv344Export:"Export the review", rv344Import:"Import a review", rv344Files:"Imported files", rv344Conflicts:"Lines where the reviewers differ: {n}", rv344NoConflict:"No line differs.", rv344Bad:"Not a Qissa review file.", rv344Imported:"{n} verdicts from {by}",
         kh344Row:"Basra and Kufa disagree on this:", kh344Title:"Basra and Kufa — the dispute", rd344Label:"Rule of the day", rd344Line:"line {n}", rd344Verbatim:"from the book, verbatim", rd344Open:"Open the note", rd344Play:"Play a round", lv344Says:"By your reading, your level: {l}", lv344Evidence:"last {d} days: level {l} — {c} of {n} answers right", lv344Go:"Switch", lv344Keep:"Keep mine", lv344None:"Level from your reading: not enough answers in the last {d} days yet (at least {n} at one level).",
@@ -4001,11 +4042,11 @@ const L = {
         vmReportOn:"Reporting is on — tap ⚑ beside a sentence, or «Report an error» in a word's iʿrāb; your notes travel with the backup.",
         /* v340 */ close340:"Close", wsMeaning340:"Meaning", wsSarf340:"Sarf", wsIrab340:"Iʿrab", wsGrammar340:"Grammar", wsDict340:"Dictionary form", wsListen340:"Listen", wsAdd340:"＋ Add to deck",
         qRight340:"Right", qWrong340:"Wrong", qProg340:"Question {i} of {n}",
-        ceDone340:"Chapter {n} complete", ceLead340:"You read «{t}» from start to finish.", ceSent340:"Sentences", ceWords340:"Words", ceXp340:"XP from reading", ceWordsH340:"This chapter's words", ceHint340:"Tap a word to add it to your deck or take it out; added words come back tomorrow as review cards.", ceOpen340:"Chapter summary", ceLater340:"Back to the text",
+        ceDone340:"Chapter {n} complete", ceLead340:"You read «{t}» from start to finish.", ceSent340:"Sentences", ceWords340:"Words", ceXp340:"XP from reading", ceWordsH340:"This chapter's words", ceHint340:"Tap a word to add it to your deck or take it out. Added words are ready to review; leave them for tomorrow if you like.", ceOpen340:"Chapter summary", ceLater340:"Back to the text",
         doorSettings340:"Settings", setLang340:"Language", setTheme340:"Theme", filter340:"Filter", filterTitle340:"Sort and sources", lvAll340:"All",
-        lsReadCont340:"continue — the card below", heroCh340:"Chapter {n}", heroLv340:"Level {n}", heroSent340:"sentences",
+        lsReadCont340:"carry on where you left off", heroCh340:"Chapter {n}", heroLv340:"Level {n}", heroSent340:"sentences",
         freeLine340:"{n} locked stories are free this week · {d} days left; the rest open with Premium.",
-        emptyGo340:"Open a story to collect words", searchClear340:"Clear the search",
+        emptyGo340:"Open a story to collect words", dkDone380:"Today's review is done", dkDid380:"Reviews done: {n}.", dkTmr380:"Cards coming tomorrow: {k}.", dkIn380:"in {x}", searchClear340:"Clear the search",
         lsH:"Today's lesson", lsStart:"Start the lesson", lsNext:"Next: {s}", lsDone:"Done for today — well studied.", lsStepDone:"Step done — the card shows the next one.",
         lsFirst:"While you read, tap any word: its meaning, its root and its role in the sentence open below.",
         lsRecall:"Recall", lsRecallSub:"review {n} due cards", lsRecallNone:"nothing due today", lsCollect:"Collect your first words", lsCollectSub:"save words as you read — step 1",
@@ -4016,8 +4057,8 @@ const L = {
         chqMeaningOf:"the meaning of {w}", chqWordIn:"the word {w} in its sentence", chqNone:"This chapter cannot feed a safe question yet.",
         chRead:"read", chQDone:"questions done ({c} of {a})", chRecalled:"recalled", backToLesson:"Back to today's lesson", backToReading:"Back to the text",
         xpLbl:"XP", xpToday:"today", hubTask:"Today's task: {n} answers", hubTaskSub:"Reward: +{x} XP", hubTaskDone:"Done — the reward is yours.",
-        hubReco:"Recommended", hubRecoDesc:"Your weakest area right now, by your own ratings — its questions are picked at about 75 % expected success.", pgStreakSub:"best {b}",
-        pgShield:"Your weekly mercy is still there — one missed day will not break the chain.", pgShieldUsed:"The weekly mercy is spent — read every day till the week turns.",
+        hubReco:"Recommended", hubRecoDesc:"This is what helps you most right now. Its questions are chosen so that you should get about three in four right.", pgStreakSub:"best {b}",
+        pgShield:"Take a day off each week; your streak goes on.", pgShieldUsed:"You took a day off this week. Carry on from where you were.",
         pgXp:"Weekly XP", pgXpTotal:"{n} XP in all", pgPath:"Level path", pgPathSub:"Reading level {n} · texts of your level in the library", pgPathNone:"Pick your level and the path lights up.",
         pgBadges:"Badges", badgeStory:"First story", badgeStreak:"7-day streak", badgeWords:"100 words", badgeSarf:"Sarf master", badgeNahw:"Naḥw master", badgeDeck:"50 cards", badgeQa:"Catechist", badgeRound:"Perfect round",
         themeTitle:"Appearance", themeAuto:"Follow the device", themeAutoSub:"Paper by day, Night after dark", themeTap:"Tap one — the app changes under your thumb.",
@@ -4038,7 +4079,7 @@ const L = {
         tawkidNote:"The nūn of emphasis is BUILT, not stored: the heavy nūn (نَّ) takes a fatḥa, or a kasra after the dual's alif and the women's nūn; the light nūn (نْ) is refused there (—), since two quiescents would meet (Yūnus allows it). Before the nūn the plural wāw and the addressed woman's yāʾ drop and leave their vowel as a trace, unless a fatḥa stands before them — then they stay, vowelled (تَرَوُنَّ، تَرَيِنَّ). The imperative of the addressee is rebuilt from the muḍāriʿ, because the stored imperative has lost the ending the nūn needs (قُلْ → قُولَنَّ).",
         nakilDerivedNote:"This paradigm was BUILT, not looked up: the root was stood in the wazn and the i'lal rules were run over it, cell by cell. The same engine regenerates every stored paradigm in the library, which is how we know it can be trusted here. A form the tables can build is not automatically a form the lexicon uses.",
         nakilNote:"Bablara nakil — the transfer drill: the same root recited through the Bina's six bare babs (your verb's own bab is highlighted) and then through the twelve augmented wazns, as the madrasah's nakil table does. A formal exercise in the patterns; not every form is in use in the lexicon.",
-        mercyUsed:"\u{1F6E1} A missed day was forgiven — your weekly mercy kept the streak.",
+        mercyUsed:"You took a day off; your streak goes on.",
         ctxJump:"Open this sentence in its story",
         conjBtn:"Workshop",
         sarfLabTab:"Sarf",
@@ -4105,10 +4146,10 @@ const L = {
                      muthanna:"dual", "jam-mudhakkar":"sound masculine plural",
                      "jam-muannath":"sound feminine plural", khamsa:"one of the five nouns" },
         coachTitle:"Your coach", mapTitle:"Map of the sciences", mapLead:"Your rating in each science, moved by every answer you give in the games. The weakest is marked.", mapGo:"Practise the weakest: {a}", mapWeak:"weakest",
-        coachReview:"{n} card(s) are due — reviewing them now is worth more than anything else.",
-        coachFading:"{n} word(s) are fading below the recall line — the games will seat them first.",
-        coachWeak:"Your weakest area is {a} — one round now, while it costs the least.",
-        coachFresh:"Nothing is due and nothing is fading — read on, or bank a round in your weakest area.",
+        coachReview:"Cards to review today: {n}. They come first.",
+        coachFading:"Words to refresh: {n}. The game starts with them.",
+        coachWeak:"Practising {a} helps you most right now. One round is enough.",
+        coachFresh:"Nothing to review today. Read on, or play a round.",
         coachGo:"Do it",
         coachAreas:{vocab:"vocabulary", sarf:"sarf", nahw:"nahw / i'rab", adad:"numbers", balagha:"balagha"},
         coachAbility:"Ability (Elo)",
@@ -4362,7 +4403,7 @@ const L = {
         searchFound:"{n} occurrences of {w} words.",
         searchMore:"+{n} more", searchInText:"In the text · {n}", storySentence:"{story} · chapter {c}, sentence {n}", searchShowAll:"Show all {n}",
         dayStreak:"day streak", goalEdit:"change goal",
-        goalReviews:"{a} of {b} reviews today", goalNew:"{a} of {b} new words today",
+        goalReviews:"Reviews: {a}/{b}", goalNew:"New words: {a}/{b}",
         learnHere:"Learn {n} new words from this story",
         goalAskReviews:"How many reviews a day?", goalAskNew:"How many new words a day?",
         qawaidTab:"Qawaid",
@@ -4445,7 +4486,7 @@ const L = {
         onbF1:"Kelimeye dokun — anlamı, sarfı ve i'rabı tek bakışta", onbF2:"Senin yerine hatırlayan deste", onbF3:"Seri, oyunlar ve rozetler",
         goalRelaxed:"Rahat", goalRegular:"Düzenli", goalSerious:"Ciddi", goalIntense:"Yoğun", goalPreset:"{r} tekrar · {n} yeni kelime",
         playerSent:"Cümle {i} / {n}", playerListening:"Dinleniyor", playerPrev:"Önceki cümle", playerNext:"Sonraki cümle", playerStop:"Durdur",
-        /* wave 79 */ goalH:"Günlük hedef · %{p}", goalSub:"Bugün {r} tekrar ve {n} yeni kelime kaldı.", goalDone:"Bugünün hedefi tamam — seri güvende.",
+        /* wave 79 */ goalH:"Günlük hedef · %{p}", goalSub:"Bugün {r} tekrar ve {n} yeni kelime kaldı.", goalDone:"Bugünün hedefi tamam.",
         /* v338 */ vmPending:"Yazar çözümlemesi · hoca onayı bekliyor", vmReviewed:"Hoca onaylı", vmAuto:"Otomatik çözümleme", vmReport:"Hata bildir", vmBackup:"Yedekle / Geri yükle",
         /* v344 */ rv344Mode:"Hoca incelemesi", rv344On:"Açık", rv344Off:"Kapalı", rv344Intro:"Hoca için: kelime kartındaki her i'rab satırını onaylayın, düzeltin ya da şüpheli işaretleyin. Kararlar bu cihazda kalır ve tek bir dosya olarak çıkar.", rv344NameAsk:"İnceleyenin adı", rv344NameSave:"Kaydet", rv344Approve:"Onayla", rv344Correct:"Düzelt", rv344DoubtBtn:"Şüpheli", rv344All:"Bu cümlenin bütün satırlarını onayla", rv344AllDone:"{n} satır onaylandı", rv344Approved:"Hoca onaylı · {name}", rv344Fixed:"Düzeltme önerildi", rv344Doubt:"Şüpheli işaretlendi", rv344Changed:"satır değişti — yeniden incelenmeli", rv344Legend:"Bu cihazdaki inceleme — paketle gelmez", rv344Tally:"İnceleme: {a}/{n} onaylı · {c} düzeltme · {d} şüpheli", rv344TallyChg:"{x} değişti", rv344File:"İnceleme dosyası", rv344FileIntro:"Kararlarınız geliştiriciler için tek bir JSON dosyası. Başka bir hocanın dosyasını içe aktarıp nerede ayrıştığınızı görün; hiçbir şey birleştirilmez.", rv344Reviewer:"İnceleyen", rv344Counts:"{a} onay · {c} düzeltme · {d} şüpheli", rv344Export:"İncelemeyi dışa aktar", rv344Import:"İnceleme içe aktar", rv344Files:"İçe aktarılan dosyalar", rv344Conflicts:"Hocaların ayrıştığı satırlar: {n}", rv344NoConflict:"Ayrışan satır yok.", rv344Bad:"Bu bir Qissa inceleme dosyası değil.", rv344Imported:"{by}: {n} karar",
         kh344Row:"Bu meselede Basra–Kûfe ihtilafı var:", kh344Title:"Basra ve Kûfe — ihtilaf", rd344Label:"Günün kaidesi", rd344Line:"satır {n}", rd344Verbatim:"kitaptan, aynen", rd344Open:"Notu aç", rd344Play:"Bir tur oyna", lv344Says:"Okumana göre seviyen: {l}", lv344Evidence:"son {d} gün: seviye {l} — {n} sorudan {c} doğru", lv344Go:"Geç", lv344Keep:"Kalsın", lv344None:"Okumana göre seviye: son {d} günde henüz yeterli cevap yok (bir seviyede en az {n}).",
@@ -4453,11 +4494,11 @@ const L = {
         vmReportOn:"Bildirim açık — bir cümlenin yanındaki ⚑'ye ya da kelimenin i'râbındaki «Hata bildir»e dokun; notların yedekle birlikte taşınır.",
         /* v340 */ close340:"Kapat", wsMeaning340:"Anlam", wsSarf340:"Sarf", wsIrab340:"İ'rab", wsGrammar340:"Gramer", wsDict340:"Sözlük hâli", wsListen340:"Dinle", wsAdd340:"＋ Desteye ekle",
         qRight340:"Doğru", qWrong340:"Yanlış", qProg340:"Soru {i} / {n}",
-        ceDone340:"Bölüm {n} tamamlandı", ceLead340:"«{t}» bölümünü baştan sona okudun.", ceSent340:"Cümle", ceWords340:"Kelime", ceXp340:"Okuma XP'si", ceWordsH340:"Bu bölümün kelimeleri", ceHint340:"Dokunarak desteye ekle ya da çıkar; eklediklerin yarın tekrar kartı olarak gelir.", ceOpen340:"Bölüm özeti", ceLater340:"Metne dön",
+        ceDone340:"Bölüm {n} tamamlandı", ceLead340:"«{t}» bölümünü baştan sona okudun.", ceSent340:"Cümle", ceWords340:"Kelime", ceXp340:"Okuma XP'si", ceWordsH340:"Bu bölümün kelimeleri", ceHint340:"Dokunarak desteye ekle ya da çıkar. Eklediklerin tekrara hazır olur; istersen yarına bırak.", ceOpen340:"Bölüm özeti", ceLater340:"Metne dön",
         doorSettings340:"Ayarlar", setLang340:"Dil", setTheme340:"Tema", filter340:"Filtrele", filterTitle340:"Sırala ve kaynaklar", lvAll340:"Tümü",
-        lsReadCont340:"devam et — aşağıdaki kart", heroCh340:"Bölüm {n}", heroLv340:"Seviye {n}", heroSent340:"cümle",
+        lsReadCont340:"kaldığın yerden devam et", heroCh340:"Bölüm {n}", heroLv340:"Seviye {n}", heroSent340:"cümle",
         freeLine340:"Bu hafta {n} kilitli hikâye ücretsiz · {d} gün kaldı; diğerleri Premium ile açılır.",
-        emptyGo340:"Kelime toplamak için bir hikâye aç", searchClear340:"Aramayı temizle",
+        emptyGo340:"Kelime toplamak için bir hikâye aç", dkDone380:"Bugünkü tekrar tamam", dkDid380:"{n} tekrar yaptın.", dkTmr380:"Yarın {k} kart gelecek.", dkIn380:"{x} sonra", searchClear340:"Aramayı temizle",
         lsH:"Bugünün dersi", lsStart:"Derse başla", lsNext:"Sıradaki: {s}", lsDone:"Bugünlük tamam — iyi çalıştın.", lsStepDone:"Adım tamam — kart sıradakini gösteriyor.",
         lsFirst:"Okurken herhangi bir kelimeye dokun: anlamı, kökü ve cümledeki görevi aşağıda açılır.",
         lsRecall:"Hatırla", lsRecallSub:"vakti gelen {n} kartı tekrar et", lsRecallNone:"bugün tekrar yok", lsCollect:"İlk kelimelerini topla", lsCollectSub:"okurken kelime kaydet — 1. adım",
@@ -4468,8 +4509,8 @@ const L = {
         chqMeaningOf:"{w} kelimesinin anlamı", chqWordIn:"{w} kelimesi cümlesinde", chqNone:"Bu bölümden henüz güvenli bir soru çıkmıyor.",
         chRead:"okundu", chQDone:"soruları tamamlandı ({a} sorudan {c})", chRecalled:"hatırlandı", backToLesson:"Bugünün dersine dön", backToReading:"Metne dön",
         xpLbl:"XP", xpToday:"bugün", hubTask:"Günün görevi: {n} cevap", hubTaskSub:"Ödül: +{x} XP", hubTaskDone:"Tamam — ödül senin.",
-        hubReco:"Önerilen", hubRecoDesc:"Kendi puanlarına göre şu an en zayıf alanın — soruları yaklaşık %75 başarı beklenen yerden seçilir.", pgStreakSub:"en iyisi {b}",
-        pgShield:"Haftalık affın duruyor — bir gün kaçırırsan seri bozulmaz.", pgShieldUsed:"Haftalık af kullanıldı — hafta dönene kadar her gün oku.",
+        hubReco:"Önerilen", hubRecoDesc:"Şu an en çok bunu çalışmak işine yarar. Sorular, yaklaşık dörtte üçünü bileceğin zorlukta seçilir.", pgStreakSub:"en iyisi {b}",
+        pgShield:"Haftada bir gün ara versen de okuma serin sürer.", pgShieldUsed:"Bu hafta bir gün ara verdin. Kaldığın yerden devam.",
         pgXp:"Haftalık XP", pgXpTotal:"toplam {n} XP", pgPath:"Seviye yolu", pgPathSub:"Okuma seviyen {n} · kütüphanede seviyenin metinleri", pgPathNone:"Seviyeni seç, yol aydınlansın.",
         pgBadges:"Rozetler", badgeStory:"İlk hikâye", badgeStreak:"7 gün seri", badgeWords:"100 kelime", badgeSarf:"Sarf ustası", badgeNahw:"Nahiv ustası", badgeDeck:"50 kart", badgeQa:"Suâl-cevap", badgeRound:"Kusursuz tur",
         themeTitle:"Görünüm", themeAuto:"Cihaza uy", themeAutoSub:"Gündüz Kâğıt, karanlıkta Gece", themeTap:"Birine dokun — uygulama parmağının altında değişir.",
@@ -4477,9 +4518,9 @@ const L = {
         word:"Kelime", sarf:"Çekim (Sarf)", irab:"İ'rab", grammar:"Gramer",
         save:"＋ Kart destesine ekle", saved:"✓ Destede", gnote:"Gramer notu",
         deck:"Deste", grammarBtn:"Gramer", levels:"Seviye", chapter:"Bölüm",
-        yourDeck:"Desteniz", empty:"Henüz kart yok — hikâyede bir kelimeye dokunun, sonra “Kart destesine ekle”.",
-        step1:"Hatırlayın, sonra harekeleri görmek için dokunun", step2:"Anlamı görmek için dokunun", step3:"Biliyor muydunuz?",
-        dfAll:"hepsi", dfSearch:"Kartlarınızda arayın…", dfNone:"Bu süzgece uyan kart yok.",
+        yourDeck:"Desten", empty:"Henüz kart yok. Hikâyede bir kelimeye dokun, sonra desteye ekle.",
+        step1:"Hatırla, sonra harekeleri görmek için dokun", step2:"Anlamı görmek için dokun", step3:"Bildin mi?",
+        dfAll:"hepsi", dfSearch:"Kartlarında ara…", dfNone:"Bu süzgece uyan kart yok.",
         again:"↻ Tekrar", good:"✓ İyi", card:"kart", remove:"sil",
         mistakes:"أخطاء شائعة · Yaygın hatalar", sources:"المصادر · Klasik kaynaklar",
         back:"← Tüm gramer konuları", refTitle:"Gramer başvurusu",
@@ -4490,7 +4531,7 @@ const L = {
         tawkidNote:"Te'kid nûnu SAKLANMAZ, KURULUR: şeddeli nûn (نَّ) fetha alır, tesniye elifi ve nisve nûnundan sonra kesre alır; hafif nûn (نْ) orada reddedilir (—), çünkü iki sâkin buluşurdu (Yûnus izin verir). Nûndan önce cemi vâvı ve muhataba yâ'sı düşüp harekesini iz olarak bırakır; önlerinde fetha varsa kalır ve harekelenir (تَرَوُنَّ، تَرَيِنَّ). Muhatabın emri muzâriden yeniden kurulur, çünkü saklı emir nûnun ihtiyaç duyduğu sonu kaybetmiştir (قُلْ → قُولَنَّ).",
         nakilDerivedNote:"Bu çekim SAKLANMADI, KURULDU: kök vezne oturtuldu ve i'lâl kaideleri hâne hâne işletildi. Kütüphanedeki bütün saklı çekimleri yeniden üreten motor aynı motordur; burada güvenilebilmesinin sebebi budur. Cetvelin kurabildiği her kalıp, lugatın kullandığı bir kalıp demek değildir.",
         nakilNote:"Bablara nakil — aynı kökün önce Binâ'nın altı mücerred bâbı (fiilin kendi bâbı vurgulu), sonra on iki mezîd bâb üzerinden okunması; medresenin nakil cetvelidir. Kalıplar üzerine sınâî bir alıştırmadır; her kalıp lugatte kullanılıyor değildir.",
-        mercyUsed:"\u{1F6E1} Kaçan bir gün bağışlandı — haftalık müsamahan seriyi korudu.",
+        mercyUsed:"Bir gün ara verdin, okuma serin sürüyor.",
         ctxJump:"Bu cümleyi hikâyesinde aç",
         conjBtn:"Atölye",
         sarfLabTab:"Sarf",
@@ -4556,11 +4597,11 @@ const L = {
         alamaShape:{ sahih:"sahîhu'l-âhir isim", maqsur:"ism-i maksûr", manqus:"ism-i menkūs",
                      muthanna:"tesniye", "jam-mudhakkar":"cem'-i müzekker-i sâlim",
                      "jam-muannath":"cem'-i müennes-i sâlim", khamsa:"esmâ-i hamseden" },
-        coachTitle:"Koçun", mapTitle:"İlim haritası", mapLead:"Her ilimdeki puanın; oyunlarda verdiğin her cevap onu oynatır. En zayıfı işaretli.", mapGo:"En zayıfı çalış: {a}", mapWeak:"en zayıf",
-        coachReview:"{n} kart vadesinde — şimdi tekrarlamak her şeyden değerlidir.",
-        coachFading:"{n} kelime hatırlama çizgisinin altına düşüyor — oyunlar önce onları oturtacak.",
-        coachWeak:"En zayıf alanın: {a} — maliyeti en düşükken bir tur şimdi.",
-        coachFresh:"Vadesi gelen de sönen de yok — okumaya devam et, ya da en zayıf alanında bir tur biriktir.",
+        coachTitle:"Koçun", mapTitle:"İlim haritası", mapLead:"Oyunlardaki cevaplarına göre her ilimdeki puanın. En düşüğü işaretli.", mapGo:"En zayıfı çalış: {a}", mapWeak:"en zayıf",
+        coachReview:"Bugün tekrarlanacak {n} kart var. Önce onlar.",
+        coachFading:"{n} kelimeyi tazeleme vakti geldi. Oyun onlarla başlar.",
+        coachWeak:"Şu an en çok şu alan işine yarar: {a}. Bir tur yeter.",
+        coachFresh:"Bugün tekrar yok. Okumaya devam et ya da bir tur oyna.",
         coachGo:"Başla",
         coachAreas:{vocab:"kelime", sarf:"sarf", nahw:"nahiv / i'râb", adad:"sayılar", balagha:"belâgat"},
         coachAbility:"Seviye (Elo)",
@@ -4685,7 +4726,7 @@ const L = {
         tahqiqNone:"—",
         tahqiqFoot:"Uyuşmama, birinin hatalı olduğu anlamına gelmez: motor bâzı yerlerde yüzeyin tayin edemediğini bildirir. Bu satırların tamamı content/drills/generated.json dosyasında saklanır ve algoritmaların eğitim/ölçüm kümesini oluşturur.",
         colWord:"Kelime", colIrab:"İ'rab", sheetTopics:"Bu cümledeki konular",
-        roleGame:"Cümledeki görevi ne?", roleGameDesc:"Dört kelime birden merfû olabilir — i'rabı değil, görevi söyleyin.",
+        roleGame:"Cümledeki görevi ne?", roleGameDesc:"Dört kelime birden merfû olabilir; i'rabı değil, görevi söyle.",
         duelGame:"Modele Karşı", duelGameDesc:"Uygulamanın istatistik okuyucusu aynı soruya cevap verir — yanlış tahminleri sizin çeldiricilerinizdir. Onu geçin.",
         duelAsk:"İşaretli kelimenin görevini söyleyin — model tahminini çoktan yaptı.",
         duelModelSaid:"model şöyle okudu:", duelModelRight:"bildi.", duelModelWrong:"bilemedi — el ile yazılmış tahlil kazanır.",
@@ -4814,7 +4855,7 @@ const L = {
         searchFound:"{w} kelimede {n} geçiş.",
         searchMore:"+{n} tane daha", searchInText:"Metinde geçtiği yerler · {n}", storySentence:"{story} · {c}. bölüm, {n}. cümle", searchShowAll:"Hepsini göster ({n})",
         dayStreak:"günlük seri", goalEdit:"hedefi değiştir",
-        goalReviews:"Bugün {b} tekrardan {a} tanesi", goalNew:"Bugün {b} yeni kelimeden {a} tanesi",
+        goalReviews:"Tekrar: {a}/{b}", goalNew:"Yeni kelime: {a}/{b}",
         learnHere:"Bu hikâyeden {n} yeni kelime öğren",
         goalAskReviews:"Günde kaç tekrar?", goalAskNew:"Günde kaç yeni kelime?",
         qawaidTab:"Kavâid",
@@ -4898,9 +4939,9 @@ Object.assign(L.en, {
   whichCorrect:"Which one is correct?", chooseForm:"Choose the correct form for this sentence:", back2:"← Games"
 });
 Object.assign(L.tr, {
-  games:"Oyunlar", match:"Eşleştir", matchDesc:"Her Arapça kelimeyi anlamıyla eşleştirin.",
-  harakat:"Son harekeler (i'rab)", harakatDesc:"Cümleye uygun doğru harekeli şekli seçin — i'rab sonlarını çalıştırır.",
-  spot:"Hatayı bul", spotDesc:"İkisinden biri klasik bir öğrenci hatası. Doğru olanı seçin.",
+  games:"Oyunlar", match:"Eşleştir", matchDesc:"Her Arapça kelimeyi anlamıyla eşleştir.",
+  harakat:"Son harekeler (i'rab)", harakatDesc:"Cümleye uyan harekeli şekli seç; i'rab sonlarını çalıştırır.",
+  spot:"Hatayı bul", spotDesc:"İkisinden biri klasik bir öğrenci hatası. Doğru olanı seç.",
   hizliGame:"Hızlı tur — 60 saniye", hizliGameDesc:"Bir dakika karışık soru: bir hareke, doğru harekelenmiş cümle, bir ibarenin tercümesi.", hizliAsk:"Süre dolmadan olabildiğince çok soruyu cevaplayın.", hizliOver:"Altmış saniyede {t} sorudan {n} doğru.", hizliClock:"sn kaldı",
   moves:"Hamle", matchDone:"Tüm çiftler bulundu —", next:"İleri →", replay:"Tekrar oyna", score:"Puan",
   due:"bekliyor", dueNow:"şimdi", allDone:"Şimdilik tüm tekrarlar bitti.", nextReview:"Sonraki tekrar",
@@ -4914,7 +4955,7 @@ Object.assign(L.en, {
   sayWord:"Pronounce this word",
   hard:"Hard", easy:"Easy", tenMin:"10m", dayShort:"d", conjCard:"conjugation drill",
   stNew:"new", stLearning:"learning", stMature:"mature", stLeech:"leech",
-  fsrsNote:"Intervals come from the FSRS memory model — weights machine-learned from millions of real reviews, then fitted to your own recall.",
+  fsrsNote:"The better you know a card, the less often it is asked (FSRS memory model).",
   retentionLbl:"Target recall",
   fadingHub:"{n} deck words are fading — this round rescues them first.",
   fadingNote:"The memory model seated {n} fading words from your deck in this round.",
@@ -4937,13 +4978,13 @@ Object.assign(L.tr, {
   accessFree:"Ücretsiz hikâye", accessUpload:"Yüklemeniz · makine analizi",
   accessPremium:"★ Premium", chaptersWord:"bölüm", backLib:"← Kütüphane",
   sayWord:"Bu kelimeyi seslendir",
-  hard:"Zor", easy:"Kolay", tenMin:"10dk", dayShort:"g", conjCard:"çekim alıştırması",
+  hard:"Zor", easy:"Kolay", tenMin:"10 dk", dayShort:" gün", conjCard:"çekim alıştırması",
   stNew:"yeni", stLearning:"öğreniliyor", stMature:"pekişmiş", stLeech:"takıldı",
-  fsrsNote:"Aralıkları FSRS bellek modeli belirler — ağırlıkları milyonlarca gerçek tekrardan makine öğrenimiyle çıkarılmış, sonra sizin hatırlamanıza uydurulur.",
+  fsrsNote:"Bir kartı ne kadar iyi bilirsen o kadar seyrek sorulur (FSRS bellek modeli).",
   retentionLbl:"Hedef hatırlama",
   fadingHub:"Destede {n} kelime solmak üzere — bu tur önce onları kurtarır.",
   fadingNote:"Bellek modeli bu tura destenizden solmakta olan {n} kelimeyi oturttu.",
-  fadingCloze:"Destenizden solmakta olan bir kelime — yakalayın.",
+  fadingCloze:"Destenden unutulmaya yüz tutan bir kelime.",
   inText:"فِي النَّصِّ · Metinde",
   sarfGame:"Sarf alıştırması", sarfGameDesc:"Sîgayı oku, şekli seç — Emsile-i Muhtelife.",
   sarfGameAsk:"Bu fiilin hangi sîgası isteniyor?",
@@ -5020,7 +5061,7 @@ Object.assign(L.tr, {
   footerNote:"Gramer medrese müfredatını takip eder — Emsile, Binâ, Birgivî'nin Avâmil ve İzhâr'ı, İbnü'l-Hâcib'in Kâfiye'si, İbn Hişâm'ın Katru'n-Nedâ'sı. Hikâye sesi şimdilik cihazınızın Arapça sesini kullanır; kayıtlı okuma hazırlanıyor.",
   sortBy:"Sırala", sortLevel:"Seviyeye göre", sortNewest:"En yeni",
   newBadge:"YENİ", newCount:"Son {d} günde {n} yeni",
-  clozeGame:"Boşluğu doldur", clozeDesc:"Okuduğunuz bir cümleden bir kelime eksik. Yerine koyun.",
+  clozeGame:"Boşluğu doldur", clozeDesc:"Okuduğun bir cümleden bir kelime eksik. Yerine koy.",
   clozeAsk:"Boşluğa hangi kelime gelmeli?",
   clozeNeedsReading:"Önce birkaç cümle okuyun — bu oyun okuduklarınızdan kurulur.",
   seeInStory:"Hikâyede gör",
@@ -5030,8 +5071,8 @@ Object.assign(L.tr, {
   addNote:"＋ Bu konuyu tekrar et", noteAdded:"✓ Destede", noteCard:"gramer konusu",
   qaCard:"soru", qaAdd:"＋ Bu soruyu tekrar et", qaStep1:"Kendi cümlelerinle cevapla — kitabın ifadesi için dokun", qaStep2:"Kitabın ifadesi — açıklama için dokun", qaStep3:"Ne kadar biliyordun?",
   deckFull:"Deste dolu — Premium 100 kart sınırını kaldırır",
-  noteStep1:"Bu terimin manasını hatırlayın, sonra dokunun",
-  noteStep2:"İşlenmiş bir misal için dokunun",
+  noteStep1:"Bu terimin manasını hatırla, sonra dokun",
+  noteStep2:"Çözülmüş bir misal için dokun",
   noteStep3:"Biliyor muydunuz?"
 });
 Object.assign(L.en, {
@@ -5043,7 +5084,7 @@ Object.assign(L.en, {
   bkExport:"⬇ Save backup", bkCopy:"Copy", bkImport:"Restore from file…", bkAsk:"Put this backup in place of what is on this device?\n\nBackup{d}\ncards: {c} · stories started: {s} · sentences read: {r}\n\nThis device now\ncards: {c2} · stories started: {s2} · sentences read: {r2}\n\nThe app will then open again.", bkMore:"This device holds more. To keep it, cancel and save a backup first.", bkNo:"The backup could not be put in. Everything on this device is as before.", bkHeld:"The backup could not be put in, and this device does not let the app save. Keep this page open and press «Save backup»: the file will hold everything as it was.", bkAside:"Some saved data could not be read when the app opened. It was not deleted: it is set aside and goes into the backup file.", bkDone:"{n} items restored — reloading", bkBad:"That file is not a Qissa backup.", bkCopied:"Copied — paste it somewhere safe.",
   storyDone:"✓ Story finished — marked on your shelf",
   dcHead:"How it was decided", dcDabt:"Ḍabṭ engine", dcDabtSub:"vowelled the bare spelling", dcRule:"Rule engine", dcModel:"ML model", dcModelSub:"statistical — gives odds, the rule decides", dcModelNone:"not needed", dcModelNoneSub:"the rule alone decides for this word", dcAgree:"Rule and model agree", dcUnsure:"Model unsure — the rule decides", dcRuleOnly:"Decided by the rule engine",
-  seEyebrow:"Story finished", seLead:"You read it from the first sentence to the last.", seSentences:"sentences", seWords:"words", seInDeck:"in your deck", seWordsHead:"Words from this story", seAddAll:"Add all", seRemoveAll:"Remove all", seHint:"Tap a word to add it to your deck or take it out. Added words come back tomorrow as review cards.", seStudy:"Study these words", seBack:"Back to the library", seEndOf:"End of the story", seFinish:"Finish the story", seDeckFull:"Your deck is full",
+  seEyebrow:"Story finished", seLead:"You read it from the first sentence to the last.", seSentences:"sentences", seWords:"words", seInDeck:"in your deck", seWordsHead:"Words from this story", seAddAll:"Add all", seRemoveAll:"Remove all", seHint:"Tap a word to add it to your deck or take it out. Added words are ready to review; leave them for tomorrow if you like.", seStudy:"Study these words", seBack:"Back to the library", seEndOf:"End of the story", seFinish:"Finish the story", seDeckFull:"Your deck is full",
   vocabChip:"{n} words", vocabTitle:"Vocabulary of this story",
   vocabHint:"Every teachable word in this story, counted once, easiest first. Save the ones you want to drill.",
   statsBtn:"Progress", statsTitle:"Your progress",
@@ -5067,7 +5108,7 @@ Object.assign(L.en, {
   modeSwitched:"{m}: {h}"
 });
 Object.assign(L.tr, {
-  continueReading:"Kaldığınız yerden devam",
+  continueReading:"Kaldığın yerden devam",
   finishedLbl:"Tamamlandı",
   newWordsChip:"{n} yeni kelime", reviewNudge:"{n} kart tekrara hazır",
   exportBtn:"⬇ Dışa aktar (Anki)",
@@ -5075,17 +5116,17 @@ Object.assign(L.tr, {
   bkExport:"⬇ Yedeği kaydet", bkCopy:"Kopyala", bkImport:"Dosyadan geri yükle…", bkAsk:"Bu yedek, cihazdakilerin yerine konsun mu?\n\nYedek{d}\nkart: {c} · başlanan hikâye: {s} · okunan cümle: {r}\n\nBu cihaz, şu an\nkart: {c2} · başlanan hikâye: {s2} · okunan cümle: {r2}\n\nSonra uygulama yeniden açılacak.", bkMore:"Bu cihazda daha fazlası var. Kalmasını isterseniz iptal edip önce yedek kaydedin.", bkNo:"Yedek yerine konamadı. Bu cihazdaki her şey önceki gibi duruyor.", bkHeld:"Yedek yerine konamadı ve bu cihaz şu an kayda izin vermiyor. Bu sayfayı kapatmadan «Yedeği kaydet»e basın: dosyada her şey önceki hâliyle bulunur.", bkAside:"Uygulama açılırken kayıtlı verilerin bir kısmı okunamadı. Silinmedi: ayrı duruyor ve yedek dosyasına da giriyor.", bkDone:"{n} öğe geri yüklendi — yeniden yükleniyor", bkBad:"Bu dosya bir Qissa yedeği değil.", bkCopied:"Kopyalandı — güvenli bir yere yapıştırın.",
   storyDone:"✓ Hikâye bitti — rafında işaretlendi",
   dcHead:"Nasıl karar verildi", dcDabt:"Zabt motoru", dcDabtSub:"harekesiz yazımı harekeledi", dcRule:"Kaide motoru", dcModel:"ML modeli", dcModelSub:"istatistik — ihtimal söyler, kaide karar verir", dcModelNone:"gerekmedi", dcModelNoneSub:"bu kelimede kaide tek başına karar verir", dcAgree:"Kaide ve model aynı fikirde", dcUnsure:"Model kararsız — kaide karar verdi", dcRuleOnly:"Kaide motoru karar verdi",
-  seEyebrow:"Hikâye bitti", seLead:"İlk cümlesinden sonuncusuna kadar okudun.", seSentences:"cümle", seWords:"kelime", seInDeck:"destende", seWordsHead:"Bu hikâyenin kelimeleri", seAddAll:"Hepsini ekle", seRemoveAll:"Hepsini çıkar", seHint:"Dokunarak desteye ekle ya da çıkar. Eklediklerin yarın tekrar kartı olarak gelir.", seStudy:"Kelimeleri çalış", seBack:"Kütüphaneye dön", seEndOf:"Hikâyenin sonu", seFinish:"Hikâyeyi bitir", seDeckFull:"Destende yer kalmadı",
+  seEyebrow:"Hikâye bitti", seLead:"Baştan sona okudun.", seSentences:"cümle", seWords:"kelime", seInDeck:"destende", seWordsHead:"Bu hikâyenin kelimeleri", seAddAll:"Hepsini ekle", seRemoveAll:"Hepsini çıkar", seHint:"Dokunarak desteye ekle ya da çıkar. Eklediklerin tekrara hazır olur; istersen yarına bırak.", seStudy:"Kelimeleri çalış", seBack:"Kütüphaneye dön", seEndOf:"Hikâyenin sonu", seFinish:"Hikâyeyi bitir", seDeckFull:"Destende yer kalmadı",
   vocabChip:"{n} kelime", vocabTitle:"Bu hikâyenin kelimeleri",
   vocabHint:"Bu hikâyedeki bütün öğretilebilir kelimeler — bir kez, kolaydan zora. Çalışmak istediklerinizi desteye ekleyin.",
-  statsBtn:"İlerleme", statsTitle:"İlerlemeniz",
+  statsBtn:"İlerleme", statsTitle:"İlerlemen",
   stStories:"biten hikâye", stSentences:"okunan cümle",
   stCards:"destedeki kart", stKnown:"iyi bilinen kelime", stTopics:"kayıtlı gramer konusu",
   todayLine:"Bugün: {r} tekrar · {n} yeni kelime · {s} okunan cümle",
-  welcomeTitle:"Qissa'ya hoş geldiniz",
+  welcomeTitle:"Qissa'ya hoş geldin",
   welcomeBody:"Hikâyeler {a}. seviyeden (ilk kelimeler) {b}. seviyeye (asıl klasik metinler) kadar uzanır. Size uyan seviyeyi seçin; kütüphane en yakın hikâyeleri öne dizsin — istediğiniz zaman değiştirebilirsiniz.",
   welcomeUnsure:"Emin değil misiniz? {a}. seviyeden başlayın",
-  sortForYou:"Size göre",
+  sortForYou:"Sana göre",
   srcHead:"Kaynaklarından", srcClear:"Kaldırmak için tekrar dokun", srcCount:"{n} metin", srcCount1:"1 metin",
   srcWasaya:"Vesâyâ", srcWasayaSub:"İmam-ı Âzam'ın vasiyetleri", srcMutun:"Mütûn", srcMutunSub:"Kâfiye, İzhâr, İzzî, Telhîs…",
   srcFiqh:"Fıkıh dersleri", srcFiqhSub:"bölümler, meseleler, bilmeceler", srcMaqamat:"Makâmât", srcMaqamatSub:"Birgivî'nin Makâmât'ı",
@@ -6778,7 +6819,7 @@ function renderLibrary(){
   if (due) {
     const nudge = document.createElement("button");
     nudge.className = "review-nudge";
-    nudge.textContent = "\u{1F514} " + ui().reviewNudge.replace("{n}", due);
+    nudge.innerHTML = IconSet.svg("deck", false) + `<span>${ui().reviewNudge.replace("{n}", due)}</span>` + IconSet.svg("chev", false);
     nudge.addEventListener("click", openDeck);
     storyEl.appendChild(nudge);
   }
@@ -9309,7 +9350,7 @@ class Studio347 {
     if (n && CUR) buildSenAudio(); return n; }
   static settingsHtml(){ const U = ui(), E = escapeAttr, on = this.on();
     return `<div class="set-group" id="st347Set"><span class="ls-lbl">${E(U.set347Studio)}</span>
-      <button class="tbtn rv344-sw${on ? " on" : ""}" id="st347Toggle" role="switch" aria-checked="${on}" type="button">${E(on ? U.rv344On : U.rv344Off)}</button>
+      <button class="tbtn rv344-sw${on ? " on" : ""}" id="st347Toggle" role="switch" aria-label="${E(U.set347Studio)}" aria-checked="${on}" type="button">${E(on ? U.rv344On : U.rv344Off)}</button>
       ${on ? `<button class="btn" id="st347Open" type="button">${E(U.st347Open)}</button>` : ""}<p class="ref-intro">${E(U.st347Intro)}</p></div>`; }
   static bindSettings(redraw){ const tg = document.getElementById("st347Toggle"); if (tg) tg.addEventListener("click", () => { const d = this.load(); d.on = !d.on; this.save(d); redraw(); });
     const op = document.getElementById("st347Open"); if (op) op.addEventListener("click", () => this.open());
@@ -9525,7 +9566,7 @@ function stripAr(s){ if (!s) return ""; if (s.length > 48) { const u = s.replace
 function conjTable(forms, rows, highlight, hlIdx){
   const hlBare = stripAr(highlight);
   let h = `<div class="conj-wrap"><table class="conj">
-    <tr><th class="person"></th><th>المفرد</th><th>المثنى</th><th>الجمع</th></tr>`;
+    <tr><th class="person"></th><th lang="ar">المفرد</th><th lang="ar">المثنى</th><th lang="ar">الجمع</th></tr>`;
   rows.forEach(r => {
     h += `<tr><th class="person">${r.label}</th>`;
     r.idx.forEach(i => {
@@ -22250,6 +22291,7 @@ function renderLabBody0(){
     syncConjSeg(); renderConjOut();
   }));
   conjAutoPick(); syncConjSeg(); renderConjOut();
+  { const m = document.querySelector("#conjMulhaqSeg .on"), g = m && m.parentNode; if (g) g.scrollLeft += m.getBoundingClientRect().right - g.getBoundingClientRect().right + (conjState.mulhaq ? 48 : 0); }   // (v380-DES) the row slides: the chosen bāb is in view, with the edge of the one before it
 }
 // ---------- the qawaid ledger, the sarf ledger, the shajara and the atlas: renderers ----
 // ---------- the DABT lab: the sentence, its endings written by the rules ----------
@@ -44466,7 +44508,7 @@ function notePrompt(card){
 let reviewStep = 0;
 function openDeck(){
   if (bodyGate341(() => openDeck())) return;   /* (v341-S) */
-  reviewStep = 0;
+  reviewStep = 0; Done380.start();
   renderDeck();
   showSheet();
   if (activeWordEl) { activeWordEl.classList.remove("active"); activeWordEl = null; }
@@ -44474,12 +44516,22 @@ function openDeck(){
 function fmtDue(c){
   const ms = ensureSrs(c).srs.due - Date.now();
   if (ms <= 0) return ui().dueNow;
-  const m = Math.round(ms / 60000);
-  if (m < 60) return m + "m";
+  const m = Math.round(ms / 60000), tr = state.uiLang === "tr";
+  if (m < 60) return m + (tr ? " dk" : "m");
   const hrs = Math.round(m / 60);
-  if (hrs < 24) return hrs + "h";
-  return Math.round(hrs / 24) + "d";
+  if (hrs < 24) return hrs + (tr ? " sa" : "h");
+  return Math.round(hrs / 24) + ui().dayShort;
 }
+/* (v380-DES) the deck after its last card. A star only in the sitting that did it, never after a card from a verse or a ḥadīth */
+const Done380 = { start(){ this.n = 0; this.calm = this.shown = false; },
+  took(c){ this.n++; const s = JSON.stringify(c); if (/quran|hadith|deeds-are|tafsir/i.test(s) || typeof Joy376 === "undefined" || !Joy376 || Joy376.sacred(s)) this.calm = true; },
+  html(next){ const U = ui(), done = rollDay().reviewed, end = d => { const x = new Date(); x.setHours(24 * d, 0, 0, 0); return x.getTime(); }, due = ensureSrs(next).srs.due;
+    const later = due < end(1);   /* a card pressed «again» comes back today: then the day is not called done, and no star */
+    const k = later ? 0 : state.deck.filter(c => ensureSrs(c).srs.due < end(2)).length, star = this.n && !this.calm && !later, fx = star && !this.shown && Fx376.get().fx; this.shown = true;
+    const pic = Scene377.img("rest", { w: 160, h: 160 });   /* (v377-ART) */
+    return `<section class="done380${fx ? " fx376" : ""}">${pic}${star ? Joy376.star(1, 1) : pic ? "" : IconSet.svg("checkc", false)}<h3>${done && !later ? U.dkDone380 : U.allDone.replace(/\.$/, "")}</h3>
+      <p class="empty">${done ? U.dkDid380.replace("{n}", done) + " " : ""}${k ? U.dkTmr380.replace("{k}", k) : U.nextReview + ": " + U.dkIn380.replace("{x}", fmtDue(next)) + "."}</p>
+      <button class="btn primary" id="deckGo380">${U.continueReading}</button></section>`; } };
 // q: "again" | "hard" | "good" | "easy"
 function grade(card, q){
   if (q === true) q = "good";            // older call sites passed a boolean
@@ -44796,7 +44848,7 @@ function renderDeck(){
     html += `<div class="empty-box"><p class="empty e340">${ui().empty}</p><button class="btn primary" id="deckEmptyGo">${ui().emptyGo340}</button></div>`;   // (v340) one sentence, one action
   } else if (!queue.length) {
     const next = state.deck.slice().sort((x, y) => ensureSrs(x).srs.due - ensureSrs(y).srs.due)[0];
-    { const pic = Scene377.img("rest", { w: 160, h: 160 }), say = `<${pic ? 'div class="empty rest377"' : 'p class="empty"'}>${pic}${ui().allDone} ${ui().nextReview}: ${fmtDue(next)}</${pic ? "div" : "p"}>`, i = html.indexOf('<div class="daily">'); html = html.slice(0, i) + say + html.slice(i); }   // (v377-ART) nothing is due: said first, it is what the deck was opened for
+    html = html.slice(0, head376) + Done380.html(next) + html.slice(head376);   /* (v380-DES; the picture of v377-ART stands in its head) */
   } else if (queue[0].type === "slip" && Slip378.ask(queue[0])) { html += Slip378.html(queue[0], queue.length);   /* (v376-GAM) a missed office, in another sentence */
   } else {
     const card = queue[0];
@@ -44874,7 +44926,7 @@ function renderDeck(){
   if (state.deck.length && !shown.length)
     html += `<p class="empty">${ui().dfNone}</p>`;
   sheetInner.innerHTML = html;
-  { const eg = document.getElementById("deckEmptyGo"); if (eg) eg.addEventListener("click", () => { const ls = lessonStory(); closeSheet(); if (ls) openStory(ls.st, ls.cont); else toDoor(); }); }   // (v340) the empty deck's one action
+  { const eg = document.getElementById("deckEmptyGo") || document.getElementById("deckGo380"); if (eg) eg.addEventListener("click", () => { const ls = lessonStory(); closeSheet(); if (ls) openStory(ls.st, ls.cont); else toDoor(); }); }   // (v340) the empty deck's one action
   const rc = document.getElementById("reviewCard");
   if (rc) rc.addEventListener("click", () => { if (reviewStep < 2) { reviewStep++; renderDeck(); } });
   // The snapshot is a door: tap the birth-sentence to stand in it again.
@@ -44913,7 +44965,7 @@ function renderDeck(){
   sheetInner.querySelectorAll(".grade[data-q]").forEach(b =>
     b.addEventListener("click", () => {
       const c = dueCards()[0];
-      if (c) { c.pick = (c.pick || 0) + 1; grade(c, b.dataset.q); }
+      if (c) { c.pick = (c.pick || 0) + 1; Done380.took(c); grade(c, b.dataset.q); }
       reviewStep = 0;
       // (v338) the Today card's recall step: five cards, then back to the door
       if (LESSON && LESSON.step === "recall" && (--LESSON.left <= 0 || !dueCards().length)) { lessonStepEnd(); return; }
@@ -55175,7 +55227,7 @@ class IconSet {
 // The four themes: the paper the app shipped with, and the three the design package drew. The preview colours
 // are the theme's own tokens, so a card can never promise a look the theme does not deliver. `auto` follows the device.
 const THEMES = {
-  paper:    { name: { en: "Paper", tr: "Kâğıt" }, sub: { en: "Cream and teal — the reader you know", tr: "Krem ve çam yeşili — alıştığın okuyucu" }, bg: "#FAF6EE", line: "#E4DCCB", ac: "#0E7C74", ink: "#22303A" },
+  paper:    { name: { en: "Paper", tr: "Kâğıt" }, sub: { en: "Cream and teal — the reader you know", tr: "Krem ve çam yeşili — alıştığın okuyucu" }, bg: "#FAF6EE", line: "#E4DCCB", ac: "#0C736C", ink: "#22303A" },
   murekkep: { name: { en: "Ink", tr: "Mürekkep" }, sub: { en: "Paper, ink, a quiet serif — the most book-like", tr: "Kâğıt, mürekkep, sakin serif — en «kitap» olanı" }, bg: "#F3EDE1", line: "#DED3C0", ac: "#A5432B", ink: "#1E1A16" },
   gece:     { name: { en: "Night", tr: "Gece" }, sub: { en: "Deep navy, gold accents — for long evenings", tr: "Koyu lacivert, altın vurgu — uzun gece okumaları" }, bg: "#0E131D", line: "#283247", ac: "#E2B65C", ink: "#EEE8DA" },
   bahce:    { name: { en: "İznik", tr: "İznik" }, sub: { en: "Turquoise, cobalt and coral — the tile palette", tr: "Turkuaz, kobalt ve mercan; çini ferahlığı" }, bg: "#EDF3F2", line: "#CCDCD9", ac: "#17777A", ink: "#132A30" },
@@ -55692,7 +55744,7 @@ const Review344 = {
     showSheet(); },
   settingsHtml(){ const U = ui(), E = escapeAttr, d = this.load();
     return `<div class="set-group" id="rv344Set"><span class="ls-lbl">${E(U.rv344Mode)}</span>
-      <button class="tbtn rv344-sw${d.on ? " on" : ""}" id="rv344Toggle" role="switch" aria-checked="${d.on}">${E(d.on ? U.rv344On : U.rv344Off)}</button>
+      <button class="tbtn rv344-sw${d.on ? " on" : ""}" id="rv344Toggle" role="switch" aria-label="${E(U.rv344Mode)}" aria-checked="${d.on}">${E(d.on ? U.rv344On : U.rv344Off)}</button>
       ${d.on && !d.by ? `<label class="rv344-nm">${E(U.rv344NameAsk)} <input type="text" id="rv344SetName" autocomplete="name"></label><button class="btn" id="rv344SetNameOk">${E(U.rv344NameSave)}</button>` : ""}
       ${d.on ? `<button class="btn" id="rv344Open">${E(U.rv344File)}${d.by ? " · " + E(d.by) : ""}</button>` : ""}
       <p class="ref-intro">${E(U.rv344Intro)}</p></div>`; },
@@ -57724,7 +57776,7 @@ class Say368 {
   // (7) Settings' voice section and the voice sheet: speed, «vakıf», what the picker knows of a voice, and the fix when there is none
   static settingsHtml(){ this.bind(); this.css(); const U = ui(), E = s => this.E(s), on = this.waqfOn();
     return `<div class="set368"><span class="ls-lbl">${E(U.set368Rate)}</span><div class="seg" role="group" aria-label="${E(U.set368Rate)}">${Listen347.RATES.map(r => `<button type="button" data-set368-rate="${r}" class="${(state.rate || 1) === r ? "on" : ""}">${r}×</button>`).join("")}</div>
-      <span class="ls-lbl">${E(U.set368Waqf)}</span><button class="tbtn rv344-sw${on ? " on" : ""}" type="button" role="switch" aria-checked="${on}" data-set368-waqf>${E(on ? U.rv344On : U.rv344Off)}</button><p class="ref-intro">${E(U.set368WaqfSub)}</p></div>`; }
+      <span class="ls-lbl">${E(U.set368Waqf)}</span><button class="tbtn rv344-sw${on ? " on" : ""}" type="button" role="switch" aria-label="${E(U.set368Waqf)}" aria-checked="${on}" data-set368-waqf>${E(on ? U.rv344On : U.rv344Off)}</button><p class="ref-intro">${E(U.set368WaqfSub)}</p></div>`; }
   static syncSet(){ const on = this.waqfOn(), U = ui();
     document.querySelectorAll("[data-set368-rate]").forEach(x => x.classList.toggle("on", parseFloat(x.dataset.set368Rate) === (state.rate || 1)));
     document.querySelectorAll("[data-set368-waqf]").forEach(x => { x.classList.toggle("on", on); x.setAttribute("aria-checked", String(on)); x.textContent = on ? U.rv344On : U.rv344Off; }); }
@@ -61838,14 +61890,14 @@ Object.assign(L.tr, { fx376T: "Cevaplar ve turlar", fx376Fx: "Cevapta hareket", 
 Object.assign(L.en, { jy376No: "The answer is", jy376Run: "{n} right in a row", jy376See: "See the round", jy376Got: "{k} of {n} right", jy376All: "All {n} right", jy376Best: "Longest run: {n} in a row", jy376Miss: "Look at these again", jy376Held: "You knew these",
   jy376Why: "Show the rule", jy376Again: "Try the missed ones again ({n})", jy376More: "New round", jy376Games: "All games", jy376MHint: "Tap a word, then its meaning.", jy376MNo: "{w} does not mean «{g}». Try another.", jy376MMiss: "Look at these again", jy376MFirst: "Matched the first time",
   jy376MoreT: "Read more", jy376LessT: "Show less", jy376Ex: "An example, worked below. Tap another, or write your own.", jy376Own: "Your turn", jy376MAll: "All {n} pairs found", jy376ExQ: "An example, worked below. The other two each hide a mistake: tap one and the ledger finds it.", jy376Tas: "Read the note under the word, then choose its form.",
-  jy376Reco: "Your weakest area right now, by your own ratings.", jy376Q: "Today's three", jy376QDone: "Done", jy376QRule: "Get {r} right {n} times. It is worth a second look just now.", jy376QRound: "Finish one round", jy376QRun: "Answer {n} in a row correctly, in any game", jy376QRead: "Read a chapter to its end",
+  jy376Reco: "This is what helps you most right now, by your own answers.", jy376Q: "Today's three", jy376QDone: "Done", jy376QRule: "Get {r} right {n} times. It is worth a second look just now.", jy376QRound: "Finish one round", jy376QRun: "Answer {n} in a row correctly, in any game", jy376QRead: "Read a chapter to its end",
   jy376C: "Proverb cards", jy376CNot: "Read its tale to hold this card", jy376CGot: "You hold this proverb now: {n} of {t}", jy376Ch: "{n} of {t} chapters read", jy376Next: "Next chapter",
   jy376L: "On the way to level {l}", jy376LNone: "Read or answer something from level {l}: {m} answers in 14 days, {q}% right, show that you are ready.", jy376LHave: "{n} of {m} answers at level {l} in 14 days, {p}% right (needed: {q}%).", jy376LOk: "{n} answers at level {l} in 14 days, {p}% right: you are ready to try it." });
 Object.assign(L.tr, { jy376No: "Doğrusu", jy376Run: "{n} doğru üst üste", jy376See: "Turu gör", jy376Got: "{n} soruda {k} doğru", jy376All: "{n} sorunun hepsi doğru", jy376Best: "En uzun dizi: {n} doğru üst üste", jy376Miss: "Bunlara yeniden bak", jy376Held: "Bunları bildin",
   jy376Why: "Kaidesini göster", jy376Again: "Kaçanları yeniden dene ({n})", jy376More: "Yeni tur", jy376Games: "Bütün oyunlar", jy376MHint: "Bir kelimeye, sonra manasına dokun.", jy376MNo: "{w} «{g}» demek değil. Başka birini dene.", jy376MMiss: "Bunlara yeniden bak", jy376MFirst: "İlk denemede buldukların",
   jy376MoreT: "Devamını oku", jy376LessT: "Kısalt", jy376Ex: "Aşağıda bir örnek çözüldü. Başka birine dokun ya da kendin yaz.", jy376Own: "Sıra sende", jy376MAll: "{n} çiftin hepsi bulundu", jy376ExQ: "Aşağıda bir örnek çözüldü. Öbür ikisinde birer yanlış saklı: dokun, defter bulsun.", jy376Tas: "Kelimenin altındaki notu oku, sonra kalıbını seç.",
-  jy376Reco: "Kendi puanlarına göre şu an en zayıf alanın.", jy376Q: "Bugünün üç hedefi", jy376QDone: "Tamam", jy376QRule: "{r}: {n} kez doğru bil. Şu ara üzerinde durmaya değer.", jy376QRound: "Bir turu bitir", jy376QRun: "Herhangi bir oyunda üst üste {n} doğru cevap ver", jy376QRead: "Bir bölümü sonuna kadar oku",
-  jy376C: "Mesel kartları", jy376CNot: "Hikâyesini okuyunca bu kart senin olur", jy376CGot: "Bu mesel artık sende: {t} kartın {n} tanesi", jy376Ch: "{t} bölümün {n} tanesi okundu", jy376Next: "Sonraki bölüm",
+  jy376Reco: "Cevaplarına göre şu an en çok bunu çalışmak işine yarar.", jy376Q: "Bugünün üç hedefi", jy376QDone: "Tamam", jy376QRule: "{r}: {n} kez doğru bil. Şu ara üzerinde durmaya değer.", jy376QRound: "Bir turu bitir", jy376QRun: "Bir oyunda üst üste {n} doğru yap", jy376QRead: "Bir bölümü sonuna kadar oku",
+  jy376C: "Mesel kartları", jy376CNot: "Hikâyesini okuyunca bu kart senin olur", jy376CGot: "Bu mesel artık sende: {t} kartın {n} tanesi", jy376Ch: "{n}/{t} bölüm okundu", jy376Next: "Sonraki bölüm",
   jy376L: "{l}. seviyeye doğru", jy376LNone: "{l}. seviyeden bir şey oku ya da cevapla: 14 günde {m} cevap ve %{q} doğru, hazır olduğunu gösterir.", jy376LHave: "14 günde {l}. seviyeden {n}/{m} cevap, %{p} doğru (gereken: %{q}).", jy376LOk: "14 günde {l}. seviyeden {n} cevap, %{p} doğru: denemeye hazırsın." });
 /* ==== v376-GAM END ==== */
 /* ==== v377-ART BEGIN ==== */
