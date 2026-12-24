@@ -93,7 +93,7 @@ class Tafdil(Qaida):
         if c and c.get("i") == 12 and t("^(?:[وف]َ)?أَ[ء-ي](?:ْ[ء-ي]َ[ء-ي]\u064f|ْ[ء-ي]\u064eى|َ[ء-ي]\u064f?\u0651\u064f?)$", x.w) and (
                 x.p and not x.pe and not t("^[وف]?(?:مع|عند|بين|لدى|لدي|خلف|أمام|فوق|تحت)(?:ه|ها|هم|هما|ك|كم|كما|نا|ي)?$", x.p1)
                 and not t("^ال.*\u064e\u0651?$|[^ا]\u064e(?:هُ|هَا|هُمْ|كَ|كُمْ)$", x.nw)
-                and x.pk == "noun" and not t("^[وف]?(?:أنا|انا|إذا|ما|من|الذي|الذين)$", x.p1) and not t("[\u064e\u0650]$", x.pw) and not (t("ي$", x.pw) and t("^[وف]", x.w)) and not x.p1.startswith("إن") or t("^مِنْ?$", x.nw)):
+                and x.pk == "noun" and not t("^[وف]?(?:أنا|انا|إذا|ما|من|الذي|الذين)$", x.p1) and not t("[\u064e\u0650]$|\u064bا$|ا\u064b$", x.pw) and not (t("ي$", x.pw) and t("^[وف]", x.w)) and not x.p1.startswith("إن") or t("^مِنْ?$", x.nw)):
             return {"k": "afal"}
         if not t("^(?:[وف]َ)?أَ[ء-ي](?:ْ[ء-ي]َ[ء-ي][\u064e\u064f]|ْ[ء-ي]\u064eى|َ[ء-ي][\u064e\u064f]?\u0651[\u064e\u064f]?)$", x.w):
             return None
