@@ -112,6 +112,45 @@
     return { probs: out, samples: S };
   }
 
-  const API = { loadVocab, wordpiece, charMap, Pieces, feeds, softmax, argmax, readRow };
+  // (v377-ML) the vowels of the words: tools/ml/sinav.py model_forms, letter for letter — each letter's probabilities scaled by the head's temperature
+  // (ft_calib.scale), summed in key space (ft_final_test.DKEY: a sukūn is no mark, a dagger alif a fatḥa), the first of the highest taken, its mark
+  // set after the bare letter. p = the lowest of the letters' probabilities, 0 when a letter had none (a word of more than maxc letters).
+  const MARK = { '-': '', a: '\u064E', u: '\u064F', i: '\u0650', o: '\u0652', an: '\u064B', un: '\u064C', in: '\u064D', e: '\u0670', ae: '\u064E\u0670' }, KEY = { o: '-', e: 'a', ae: 'a', Sae: 'Sa' };
+  // «the page's list» (sinav.py listed, step for step): offers[i] = the readings the page itself has for an open word, its own first. The stem among them
+  // that the model likes best is taken when it lies within t nats of the model's free one; the last letter's mark stays the model's. t was chosen on other sets than it was judged on.
+  const SGN = { '\u064E': 'a', '\u064F': 'u', '\u0650': 'i', '\u064B': 'an', '\u064C': 'un', '\u064D': 'in', '\u0652': 'o', '\u0670': 'e' };
+  function stem(v) { const L = [], C = []; for (const ch of v.normalize('NFC')) { if (ch >= '\u0621' && ch <= '\u064A' && ch !== '\u0640') { L.push(ch); C.push(['', '']); } else if (!C.length) continue; else if (ch === '\u0651') C[C.length - 1][0] = 'S'; else if (SGN[ch] && !(SGN[ch] === 'e' && C[C.length - 1][1])) C[C.length - 1][1] = SGN[ch]; }
+    const c = C.map(([s, m]) => (s + m) || '-').map(x => KEY[x] || x).map(x => x === 'Se' ? 'Sa' : x), n = c.length; return { w: L.join(''), c: c.slice(0, n > 2 && /[\u0627\u0649]/.test(L[n - 1]) && c[n - 1] === '-' && /^S?an$/.test(c[n - 2]) ? -2 : -1) }; }
+  // «the books' count» (sinav.py counted, step for step): E = [[frame, times in this slot, times anywhere], …] of the bare word (the page's Shahid378.ask). It chooses the inside of
+  // the word only: the last letter's mark, the fatḥatān before a closing alif and the vowel before an attached pronoun stay as they are.
+  const FRAME = { '-': '-', a: 'a', u: 'u', i: 'i', '=': 'S', A: 'Sa', U: 'Su', I: 'Si' }, PRON = /(?:هما|كما|هم|هن|كم|كن|ها|نا|ه|ك)$/, WEIGHT = 2, SLOTW = 10;
+  function counted(W, S, K, free, E, labels) {
+    const n = W.length, m = n > 3 ? PRON.exec(W.join('')) : null, tan = n > 2 && 'اى'.includes(W[n - 1]) && /^S?an$/.test(labels[K[n - 2]]), pos = W.map((_, j) => j).filter(j => j !== n - 1 && !(m && j === m.index - 1) && !(tan && j === n - 2));
+    const inside = k => pos.map(j => k[j]), lp = s => s.reduce((a, x, i) => a + Math.log(Math.max(S[pos[i]][x], 1e-9)), 0), H = new Map(); let N = 0, NS = 0;
+    for (const [f, a, b] of E) { const c = Array.from(f); if (c.length !== n || !c.every(x => x in FRAME)) continue; const s = inside(c.map(x => labels.indexOf(FRAME[x]))), k = s.join(), h = H.get(k) || { s, a: 0, b: 0 }; h.a += a; h.b += b; H.set(k, h); N += b; NS += a; }
+    if (!H.size) return K;
+    const a = inside(K), ka = a.join(), at = h => WEIGHT * Math.log(((h ? h.a : 0) + SLOTW * ((h ? h.b : 0) + .5) / (N + 1)) / (NS + SLOTW)); let best = a, top = Math.max(lp(a), lp(inside(free))) + at(H.get(ka));
+    for (const [k, h] of H) if (k !== ka) { const v = lp(h.s) + at(h); if (v > top) { top = v; best = h.s; } }
+    const R = K.slice(); pos.forEach((j, i) => { R[j] = best[i]; }); return R; }
+  function forms(words, diac, labels, T, offers, t, counts) {
+    const to = labels.map(c => labels.indexOf(KEY[c] || c)), mk = labels.map(c => c[0] === 'S' ? '\u0651' + MARK[c.slice(1) || '-'] : MARK[c]);
+    return words.map((w, i) => { const L = diac[i], W = Array.from(w), S = [], K = []; let lo = 1;
+      W.forEach((ch, j) => { const q = L && L[j]; if (!q) { lo = 0; K.push(-1); return; } const g = q.map(x => Math.log(Math.max(x, 1e-6)) / T), m = Math.max(...g), r = g.map(x => Math.exp(x - m)), z = r.reduce((a, b) => a + b, 0), s = labels.map(() => 0); r.forEach((x, k) => { s[to[k]] += x / z; });
+        const k = argmax(s); lo = Math.min(lo, s[k]); K.push(k); S.push(s); }); const free = K.slice();
+      if (offers && offers[i] && W.length > 1 && S.length === W.length) { const lp = c => c.reduce((a, k, j) => a + Math.log(Math.max(S[j][k], 1e-9)), 0); let best = null, top = -Infinity;
+        for (const v of offers[i]) { if (!/[\u064B-\u0652\u0670]/.test(v)) continue; const { w: b, c } = stem(v), k = c.map(x => labels.indexOf(x)); if (b !== w || k.includes(-1)) continue; const x = lp(k); if (x > top) { top = x; best = k; } }
+        if (best && lp(K.slice(0, best.length)) - top <= t) best.forEach((k, j) => { K[j] = k; }); }
+      if (counts && counts[i] && W.length > 1 && S.length === W.length) counted(W, S, K.slice(), free, counts[i], labels).forEach((k, j) => { K[j] = k; });
+      return { f: W.map((ch, j) => ch + (K[j] < 0 ? '' : mk[K[j]])).join('').normalize('NFC'), p: lo }; });
+  }
+
+  // as a reader writes it: the head has one class for «sukūn» and «no mark», so the sukūn is written back (tashkil_silver.dress, letter for letter)
+  function dress(v) { const L = []; for (const ch of v.normalize('NFC')) if (/[\u064B-\u0652\u0670]/.test(ch) && L.length) L[L.length - 1][1] += ch; else L.push([ch, '']);
+    const n = L.length, out = []; L.forEach(([c, m], i) => { if (!m && i && !'اآٱىإة'.includes(c)) { const pm = L[i - 1][1], nx = L[i + 1]; if (nx && nx[0] === 'ى' && !nx[1]) { out.push(c); return; }
+        const long = (c === 'و' && pm.includes('\u064F')) || (c === 'ي' && pm.includes('\u0650')) || (c === 'و' && i + 1 === n && /[\u064B-\u064D]/.test(pm));
+        if (!long && !(nx && nx[0] === 'ا' && !nx[1] && !(c === 'و' && i + 2 === n)) && !(c === 'ل' && 'اٱل'.includes(L[i - 1][0]) && nx && nx[1].includes('\u0651'))) m = '\u0652'; }
+      out.push(c + m); }); return out.join('').normalize('NFC'); }
+
+  const API = { loadVocab, wordpiece, charMap, Pieces, feeds, softmax, argmax, readRow, forms, counted, stem, dress };
   if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.FtWeb = API;
 })(typeof self !== 'undefined' ? self : this);
