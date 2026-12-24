@@ -6,11 +6,12 @@ from pathlib import Path
 
 from qissa_core.ingestion_pipeline.schema import validate
 from qissa_core.rule_extractor import SCHEMA, RuleExtractor, Vocabulary
+from qissa_core.rule_extractor.argument import Argument
 from qissa_core.rule_extractor.books import books
 from qissa_core.rule_extractor.evaluate import recall
 from qissa_core.rule_extractor.chapter import by_chapter, subjects
 from qissa_core.rule_extractor.probes import ProbeBuilder, is_nisba, is_origin, is_tasgir
-from qissa_core.rule_extractor.sources import BracketPageReader, HeadedShamelaReader, PagedLinesReader, PlainReader, ShamelaReader, reader_for
+from qissa_core.rule_extractor.sources import BracketPageReader, HeadedShamelaReader, PagedLinesReader, PlainReader, ShamelaReader, TabledShamelaReader, reader_for
 from qissa_core.rule_extractor.statements import StatementCutter
 from qissa_core.rule_extractor.sources import Passage
 from qissa_core.rule_extractor.text import Folded
@@ -157,13 +158,42 @@ class RuleExtractorTest(unittest.TestCase):
 
     def test_the_fed_books_of_v376(self):
         ev = json.loads((ROOT / "research/rule-extractor/evaluation-rul376.json").read_text(encoding="utf-8"))
-        for bid in ("mufassal", "mumti", "awdah", "ajurrumiyya"):
+        for bid in ("mufassal", "mumti", "awdah", "ajurrumiyya", "kafiya_shafiya"):
             led = json.loads((ROOT / f"content/rules/coverage_{bid}.json").read_text(encoding="utf-8"))
             ids = {e["id"] for e in led["entries"]}
             said = next(v for k, v in ev.items() if k.startswith(bid + " "))
             self.assertEqual(said["precision"][1] - said["precision"][0], len(said["not_rules"]))
             self.assertLessEqual(len(set(said["not_rules"]) - ids), 1, bid)
-            self.assertNotIn("hashiya", (ROOT / books()[bid].feeds[0].path).read_text(encoding="utf-8"))
+            if bid != "kafiya_shafiya":          # in the tree since v339 with the editor's notes under their own mark; the reader leaves them
+                self.assertNotIn("hashiya", (ROOT / books()[bid].feeds[0].path).read_text(encoding="utf-8"))
+            asked = led["probes"]["dev"]["asked"] + led["probes"]["held"]["asked"]
+            self.assertEqual(asked, led["counts"].get("probes ok", 0) + led["counts"].get("probes fail", 0), bid)
+        self.assertNotIn("Lāmiyya", json.loads((ROOT / "content/rules/coverage_lamiyya.json").read_text(encoding="utf-8")).get("built_by", ""))
+
+    def test_the_chapters_of_stage_two(self):
+        """v376-RUL: the causes of the wrong terms, one line each (the largest first)."""
+        look = self.voc.of
+        about = lambda h: subjects(h, look(h), look)
+        self.assertEqual(about("المعتل العين واللام")[0], "lafif")
+        self.assertEqual(about("نواسخ الابتداء"), ["kana", "inna", "zann"])
+        self.assertEqual(about("باب الموصولات")[0], "mawsul")                  # «لات» is a word, not a piece of one
+        self.assertEqual(about("باب جمع التكسير › مدخل")[0], about("باب جمع التكسير")[0])
+        self.assertEqual(about("الكلام وما يتألف منه › علامات الاسم"), [])      # many subjects: the statement's own words decide
+
+    def test_an_argument_is_no_rule(self):
+        x = RuleExtractor(self.voc)
+        x.recognisers = [*x.recognisers, Argument()]
+        for ar, rule in (("ألا ترى أن الواو لا يجوز حذفها هنا", False), ("وقد تقدم ذكر ما يجوز فيه الحذف", False), ("يلزمه أن لا يجوز حذف الواو", False),
+                         ("ولا يجوز تقديم خبر ما دام عليها", True), ("وكل اسم على فعلى لا يكون إلا ممنوعا من الصرف", True)):
+            r = x.statement(ar, section="باب")
+            self.assertEqual(r.is_rule, rule, ar)
+            self.assertTrue(rule or r.why_raw)
+            self.assertTrue(self.read(ar, "باب").is_rule, ar)                  # the filter is what sends it back
+
+    def test_a_table_that_names_a_chapter_once(self):
+        page = "=== p. 1 (1) [باب الحال] ===\nالحال وصف\n=== p. 2 (2) [مدخل] ===\nوهو فضلة\n=== p. 3 (3) [فصل] ===\nالتمييز نكرة\n"
+        self.assertEqual([p.section for p in TabledShamelaReader().read(page)], ["باب الحال", "باب الحال › مدخل", "فصل"])
+        self.assertNotIsInstance(reader_for(page), TabledShamelaReader)          # by the feed's word only
 
     def test_schema_and_recall_floors(self):
         """The floors are the frozen figures (research/rule-extractor/evaluation-frozen.json): an edit of the cues must not lose what was found."""

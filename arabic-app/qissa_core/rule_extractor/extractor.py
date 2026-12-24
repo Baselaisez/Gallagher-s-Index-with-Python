@@ -8,7 +8,7 @@ from typing import Iterator, List, Optional, Sequence, Tuple
 
 from .recognisers import Recogniser, Statement, default
 from .record import RuleRecord
-from .sources import HEADING, VERSE, HeadedShamelaReader, Passage, Reader, reader_for
+from .sources import HEADING, VERSE, HeadedShamelaReader, TabledShamelaReader, Passage, Reader, reader_for
 from .statements import StatementCutter, clean
 from .text import Folded, words
 from .cues import CONTINUES
@@ -27,8 +27,9 @@ class Feed:
     skip_sections: Tuple[str, ...] = ()
     woven: bool = False               # a commentary run through its matn (woven.py)
     strict_terms: bool = False        # words that only look like a term are passed over (vocabulary.ELSEWHERE)
-    headings: str = ""                # the headings stand in the text (sources.HeadedShamelaReader, v376-RUL): "inline" = a paragraph's short head too, "bracket" = in brackets only
+    headings: str = ""                # the headings stand in the text (sources.HeadedShamelaReader, v376-RUL): "inline" = a paragraph's short head too, "bracket" = in brackets only, "table" = the bāb kept over its «مدخل»
     chapter_terms: bool = False       # the term is asked of the chapter first (chapter.py, v376-RUL)
+    strict_rules: bool = False        # an argument, a pointer, a headless remark is no rule (argument.py, v376-RUL)
 
 
 class RuleExtractor:
@@ -111,7 +112,10 @@ class RuleExtractor:
         if feed.chapter_terms:
             from .chapter import by_chapter
             self.recognisers = by_chapter(self.recognisers, self.voc)
+        if feed.strict_rules:
+            from .argument import Argument
+            self.recognisers = self.recognisers + [Argument()]
         try:
-            return self.extract((ROOT / feed.path).read_text(encoding="utf-8"), book, feed.path, feed, HeadedShamelaReader(feed.headings == "inline") if feed.headings else None)
+            return self.extract((ROOT / feed.path).read_text(encoding="utf-8"), book, feed.path, feed, None if not feed.headings else TabledShamelaReader() if feed.headings == "table" else HeadedShamelaReader(feed.headings == "inline"))
         finally:
             self.recognisers, self.voc.strict = plain, False

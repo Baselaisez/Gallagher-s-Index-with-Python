@@ -30,6 +30,6 @@ class Book:
 def books() -> Dict[str, Book]:
     out = {}
     for k, b in json.loads(TABLE.read_text(encoding="utf-8"))["books"].items():
-        feeds = [Feed(f["path"], f.get("first"), f.get("last"), tuple(f.get("skip_sections", ())), bool(f.get("woven")), bool(f.get("strict_terms")), f.get("headings", ""), bool(f.get("chapter_terms"))) for f in b["files"]]
+        feeds = [Feed(f["path"], f.get("first"), f.get("last"), tuple(f.get("skip_sections", ())), bool(f.get("woven")), bool(f.get("strict_terms")), f.get("headings", ""), bool(f.get("chapter_terms")), bool(f.get("strict_rules"))) for f in b["files"]]
         out[k] = Book(k, b["title"], feeds, b.get("ledger"), b.get("lang", "ar"), b.get("role", ""))
     return out

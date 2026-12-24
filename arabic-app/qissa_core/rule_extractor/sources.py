@@ -197,6 +197,24 @@ class HeadedShamelaReader(ShamelaReader):
         return "%s › %s" % (chapter, head) if chapter and head and chapter != head else head or chapter
 
 
+class TabledShamelaReader(ShamelaReader):
+    """A Shamela print whose table names a chapter once and then «مدخل» (v376-RUL, Sharḥ al-Kāfiya al-Shāfiya): the bāb stays before it,
+    «باب جمع التكسير › مدخل»; a «فصل» there is often about something else and is left to its own words. Taken by ``"headings": "table"``."""
+
+    @classmethod
+    def owns(cls, text: str) -> bool:
+        return False            # by the feed's word only
+
+    def lines(self, text):
+        bab = None
+        for i, pg, sec, kind, r in super().lines(text):
+            if sec and norm(sec).startswith("باب "):
+                bab = sec
+            elif sec and bab and norm(sec) == "مدخل":
+                sec = "%s › %s" % (bab, sec)
+            yield i, pg, sec, kind, r
+
+
 class PagedLinesReader(Reader):
     """«# page 63», «## 24 الأمر», one statement a line — our own collated transcriptions."""
 
