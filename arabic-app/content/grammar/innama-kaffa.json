@@ -8,6 +8,7 @@
  "level": 3,
  "group": "awamil",
  "amil": "كَفَّتْ مَا إِنَّ عَنِ الْعَمَلِ — the attached ما neutralizes inna's government; the sentence returns to plain mubtada + khabar",
+ "amilTr": "كَفَّتْ مَا إِنَّ عَنِ الْعَمَلِ — bitişen ما inne'nin amelini durdurur; cümle düz mübtedâ + haber olmaya döner",
  "classicalSources": [
   "الكافية (ابن الحاجب)",
   "قطر الندى (ابن هشام)",
@@ -20,15 +21,16 @@
  },
  "explanation": {
   "en": "When ما attaches to إِنَّ, the compound إِنَّمَا loses inna's governing power (the ما is called kaffa, 'the restrainer', and inna is makfufa, 'restrained'): no ism in nasb, no khabar — the sentence after it is an ordinary nominal sentence with both parts in raf'. In exchange, إنما adds the meaning of restriction (hasr): 'only, nothing but'. In the hadith: إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ — deeds are ONLY by intentions, with الأعمال in plain raf' as mubtada.",
-  "tr": "ما, إِنَّ'ye bitişince إِنَّمَا bileşiği إنّ'nin amelini kaybeder (bu ما'ya kâffe 'engelleyici', إنّ'ye mekfûfe denir): mansub isim ve haber kalmaz — sonrası mübteda ve haberi merfu, sıradan bir isim cümlesidir. Buna karşılık إنما hasr ('ancak, yalnızca') anlamı katar. Hadiste: إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ — ameller ANCAK niyetlere göredir; الأعمال merfu mübtedadır."
+  "tr": "ما, إِنَّ'ye bitişince إِنَّمَا bileşiği إنّ'nin amelini kaybeder (bu ما'ya kâffe 'engelleyici', إنّ'ye mekfûfe denir): mansub isim ve haber kalmaz — sonrası mübtedâ ve haberi merfu, sıradan bir isim cümlesidir. Buna karşılık إنما hasr ('ancak, yalnızca') anlamı katar. Hadiste: إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ — ameller ANCAK niyetlere göredir; الأعمال merfu mübtedâdır."
  },
  "examples": [
   {
-   "ar": "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ.",
-   "en": "Deeds are only by intentions. (hadith)",
-   "sourceStory": "deeds-are-by-intentions",
-   "sentence": "s1",
-   "tr": "Ameller ancak niyetlerledir. (hadis)"
+   "ar": "فَقَالُوا إِنَّمَا أَنْتَ مِنَ الْمُسَحَّرِينَ",
+   "en": "So they said: «You are only one of the bewitched» (26:153). — إِنَّ puts its noun in nasb, إِنَّمَا does not: what follows is a plain sentence.",
+   "tr": "Dediler: «Sen ancak büyülenmişlerdensin» (26:153). — إِنَّ ismini nasb eder, إِنَّمَا etmez: arkasından gelen, düz bir cümledir.",
+   "sourceStory": "qisas-al-nabiyyin-2",
+   "chapter": 35,
+   "sentence": "s9"
   },
   {
    "ar": "إِنَّمَا الْمُؤْمِنُونَ إِخْوَةٌ.",

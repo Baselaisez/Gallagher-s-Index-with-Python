@@ -60,7 +60,9 @@
  "commonMistakes": [
   {
    "wrong": "«زَيْدٌ مُنْطَلِقٌ ile يَنْطَلِقُ زَيْدٌ aynı şeyi söyler»",
+   "wrongEn": "«زَيْدٌ مُنْطَلِقٌ and يَنْطَلِقُ زَيْدٌ say the same»",
    "right": "«İsim sübût, fiil teceddüt bildirir — çeviri aynı, mânâ değil»",
+   "rightEn": "«The noun tells of what is settled, the verb of what comes anew: the translation is the same, the meaning is not»",
    "why": {
     "en": "Both translate «Zayd goes», and the books insist they differ: the nominal says going is Zayd's settled way; the verbal says a going happens, now or repeatedly, stamped with a tense. Choosing between them IS the balagha.",
     "tr": "İkisi de «Zeyd gider» diye çevrilir; kitaplar ısrar eder ki farklıdırlar: isim cümlesi gidişin Zeyd'in yerleşik hâli olduğunu, fiil cümlesi bir gidişin — şimdi yahut tekrarla, zaman damgalı — olduğunu söyler. Aralarında seçim yapmak, belâgatin ta kendisidir."
@@ -68,7 +70,9 @@
   },
   {
    "wrong": "«كَانَ زَيْدٌ مُنْطَلِقًا'da haber, كَانَ'yi kayıtlar»",
+   "wrongEn": "«in كَانَ زَيْدٌ مُنْطَلِقًا the khabar limits كَانَ»",
    "right": "«كَانَ mukayyiddir; kayıtlanan haberdir»",
+   "rightEn": "«كَانَ is what limits; what is limited is the khabar»",
    "why": {
     "en": "The matn fixes the direction by name: kana ties the going to past time, so kana is the binder (مُقَيِّد) and the khabar the bound (مُقَيَّد). Reversing it makes the sister a passenger in her own sentence.",
     "tr": "Metin yönü adıyla sabitler: kâne gidişi geçmiş zamana bağlar; öyleyse bağlayan kâne (مُقَيِّد), bağlanan haberdir (مُقَيَّد). Tersine çevirmek, kardeşi kendi cümlesinde yolcu yapar."
@@ -76,13 +80,27 @@
   },
   {
    "wrong": "«إِنْ her şartta kullanılabilir; إِذَا ile farkı üslûptur»",
+   "wrongEn": "«إِنْ serves for every condition; its difference from إِذَا is style»",
    "right": "«Asıl: kesine إِذَا, şüpheli ve nâdire إِنْ — sapma bir nükte ister»",
+   "rightEn": "«At root إِذَا is for the certain, إِنْ for the doubtful and the rare; to depart from this wants a point»",
    "why": {
     "en": "The asl is a real division, and al-A'raf 131 turns every knob at once to honor it. Where إِنْ stands over the certain (لَئِنْ أَشْرَكْتَ), the books do not shrug — they name the nukta: tajahul, a doubting hearer, demotion, or ta'rid.",
     "tr": "Asıl gerçek bir taksimdir ve A'râf 131 ona hürmeten bütün düğmeleri birden çevirir. إِنْ kesinin üzerinde durduğunda (لَئِنْ أَشْرَكْتَ) kitaplar omuz silkmez — nükteyi adlandırır: tecâhül, şüpheci dinleyen, menzile indirme, yahut ta'rîz."
    }
   }
  ],
- "relatedNotes": ["tark-al-musnad", "anwa-al-jumal", "kana-wa-akhawatuha", "in-shartiyya", "idha-shartiyya", "maful-bihi", "maful-mutlaq", "maful-fih", "mubtada-khabar"],
- "gameSeeds": {"spotTheError": true}
+ "relatedNotes": [
+  "tark-al-musnad",
+  "anwa-al-jumal",
+  "kana-wa-akhawatuha",
+  "in-shartiyya",
+  "idha-shartiyya",
+  "maful-bihi",
+  "maful-mutlaq",
+  "maful-fih",
+  "mubtada-khabar"
+ ],
+ "gameSeeds": {
+  "spotTheError": true
+ }
 }

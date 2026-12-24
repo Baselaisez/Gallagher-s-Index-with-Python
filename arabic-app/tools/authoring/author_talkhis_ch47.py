@@ -38,6 +38,8 @@ the shart with a fa-jawab (إِنْ أَرَدْتُمْ … فَادْرُسُ�
 ilayh (أَشْيَاءَ); the nisba sifas; the atf with أَوْ; paradigms اِشْتَرَكَ,
 شَاهَدَ, شَبَّهَ, أَصْلَحَ, أَفْسَدَ, مَشَى; أَرَادَ, دَرَسَ, لَاحَ, لَزِمَ copied.
 """
+# SUPERSEDED (v380): the notes this script wrote were repaired by hand afterwards (research/noterep380.md); running it on the live tree brings the old errors back.
+raise SystemExit("superseded, do not run: it would write the old errors back into content/grammar (research/noterep380.md); this one knows no dry run")
 import json, pathlib, sys, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 PKG = ROOT / "content/samples/talkhis-al-miftah"

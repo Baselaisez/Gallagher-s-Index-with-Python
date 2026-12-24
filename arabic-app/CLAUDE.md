@@ -24052,3 +24052,73 @@ On disk the page goes on growing (105.1 MB with the twelve tales), and a build s
 - All of `content/first_steps.json` is `pending-scholarly-review`.
 - **A verse gets no other ending** (`Verse379`, `content/rules/verse_sentences.json`): gHarakat and gWaqf draw only from `Verse379.free(u)`, for every level. The file holds ids only, made by `tools/verse_sentences.py --quran FILE` (three words in a row as
   in one sūra; it takes some ordinary sentences too, on purpose). **After a new story: run it again** — a package it has not read gives these two games nothing. `--check` says which. gInna, gHamza, gKursi and the others still ask verse words in their own way.
+## v379-FED — more classical books: iʿrāb rows from two more, what each unused book would add, what each grammar note lacks (2026-12-23)
+
+Stage one. No engine, no note and no story changed.
+
+**Rows** (`tools/eval/iarab379.py`, form as v372-DATA's, tests `qissa_core/tests/test_fed379.py`):
+- `content/eval/iarab379_ayni_train.jsonl` — al-ʿAynī, al-Maqāṣid al-naḥwiyya (dump 5225): 652 verses, 1,170 words with one office, 454 with a governor (or «الابتداء»), 111 kept as two views (`alt`). Taken into the student's round 4.
+- `content/eval/iarab379_farid_train.jsonl` — al-Muntajab, al-Farīd (dump 8404): 325 āyas of TRAIN sūras, 382 words. **351 of them already carry a gold role** (319 the same, 11 in the gold's `alt`, 21 differ): a second witness,
+  not new labels. An iʿrāb book on the Qurʾān adds almost nothing while only TRAIN sūras may be read.
+- `gov` = the governor; `of` = a follower's head or the ḥāl's owner. Two offices → `alt`, no role, no case. No case where the ending alone does not say (ـاتٍ, a bare fatḥa). Walls: `shamela373.text_walls`, `ft_iarab372.locked_hit`, the digests.
+- **Read by hand** (`content/eval/iarab379_hand.json`, an agent's reading): draw 1, office 98 of 100, case 97; after mending, a fresh draw 2, office 99, case 98, but the governor wrong in 5 of 22; that rule tightened, 60 governors read, none wrong.
+  No third draw of offices. What was wrong: «كأن» read as «كان» (the letters are folded), «المفعول محذوف», «مفعوله» given to an earlier verb.
+- Not read: words named twice in their verse, whole clauses, 202 verses with no «الإعراب» section.
+
+**What an unused book would add** (`research/fed379-book-yield.json`, 42 books). For rows no other book of verses comes near al-ʿAynī (2,931 statements; the next, Sharḥ abyāt Sībawayh, 234; al-Zawzanī 0): the reader needs his way of naming the word.
+For rules, 27 unused books of naḥw and ṣarf (Sībawayh to Hamʿ) hold 0–7 pairs concept × kind beside the 413 the fed books have. **Another big book opens no new topic**; choose the next by how plainly it says the rule, for the notes.
+al-Raḍī on the Kāfiya, al-Jārabardī, al-Taftāzānī on al-ʿIzzī and Rūḥ al-shurūḥ are not in the dump.
+
+**The notes measured** (`tools/eval/notes379.py`; reads only; what counts was fixed first, three faults of the counter itself were mended after the first count). 357 notes; 151 are pointed at by a word of a level 1–3 story.
+| | all 357 | the 151 |
+|---|---|---|
+| no source with its place (page, or the line of our file) | 277 | 97 |
+| no statement quoted («…», four words) | 315 | 134 |
+| neither | 246 | 84 |
+| no example from a level 1–3 story | 322 | 124 |
+| no common mistake | 0 | 0 |
+| first sentence over 20 words or with an unexplained term | 38 | 17 |
+
+Weakest where beginners look: `ya-al-mutakallim`, `ism-maqsur-manqus`, `al-mabni-wal-mudmar`, `ism-mansub`, then `atf-nasaq` (2,687 words of level 1–3), `al-bariz-al-muttasil`, `naat-sifa`, `mamnu-min-sarf`, `jam-taksir`.
+
+Own quick gate: 219 packages valid, `inventory --check --files-only` OK; three unit tests fail and `reader.html` is rebuilt with other fitted figures — **the same on a clean copy of the base d5acbc19** (the same three tests, the same bytes): the
+fixtures and the refit are the shared gate's work and were left alone. The new tests (7) pass.
+
+### Stage two, part 1 — the rule in the book's own words, on 30 notes (2026-12-23)
+
+New optional field of a note, agreed with RUL: `"statement": [{id, ar, book, page, source: "research/sources/<file>:<line>", en, tr}]`, one or two a note. `id` = the coverage record's id where the sentence is one (`content/rules/coverage_*`), else
+`<book>:<page>.<topic>`. `build_grammar` passes it on, `renderNote` prints it under the first line with book and page, `pubsplit` moves it to the grammar slice. **`python3 tools/eval/notes379.py --check`** (also a unit test) holds: `ar` stands letter
+for letter at that line (the edition's note marks apart) and page; each example of these notes from a level 1–3 story stands in that sentence; the first line has at most 16 words and no term but «tanwin».
+A page «2:250 (الشاملة)» = volume 2, page 250 of the electronic text: our file does not know the printed one (Talkhīṣ, twice).
+- The 30 most pointed at from level 1–3 without source or quotation (idafa-definiteness … tawkid, and ism-mansub). 46 statements: Kāfiya first, then Iẓhār, Ājurrūmiyya, ʿIzzī, Shāfiya, Qawāʿid al-iʿrāb, Talkhīṣ. `plain` is now one short line; where the old one held more, it opens the explanation, unchanged.
+- Measure, notes pointed at from level 1–3 (152): neither source nor quotation 85 → 55; no level 1–3 example 125 → 105; first line not plain 17 → 13.
+- Mended: `ism-mansub` named the Kāfiya for the nisba, which stands in the Shāfiya. Open: «البناء» as a source of `ism-mansub`, `jam-taksir`, `jam-mudhakkar-salim` (a book of verb forms; no text of it here to check).
+- All of it is ours and `pending-scholarly-review`; the Arabic of the statements is the books'.
+
+### Stage two, part 2 — the 30 corrected after two readers, a pointer table, and 25 more (2026-12-23)
+
+- **The 30** were read by a teacher (42 findings) and a beginner (56); each finding was checked against the book line. New notes: `damir-mansub-majrur`, `ma-nafiya`. «البناء» left the sources of `ism-mansub`, `jam-taksir`, `jam-mudhakkar-salim`;
+  `ism-tafdil` and `imperative-amr` still cite it — for the owner's teacher.
+- **Five rules for every further note**, `notes379.py --check` holds what a machine can see: the first line is true for EVERY case under the title, else «many», «some»; a cut statement shows «…»; EN and TR carry the same quantity word; the Turkish says
+  «Arapçada» where Turkish does otherwise; the example shows the very thing in the title. Also: no colon between two Arabic words, no two Arabic words with a comma before a gloss (the right-to-left run swallows them); the new first line never stands again in the explanation.
+  A slip of the source file is printed as read elsewhere only with `read: {read, print, why}` and its witness.
+- **Which note a word opens**: `content/rules/note_pointers379.json` (13 rules) + `class NotePoint379` in the page, twin `tools/eval/notepoint379.py`. The stories' own `grammar` arrays are untouched. First rule that fits wins. Read by hand: 60 of the pronoun words (seed 379),
+  and ALL words of the ten small rules (169 + 25 + 227 + 119). «نافية» stands inside «استئنافية»: match it with `(^|[^ئ])`.
+- **Order in `renderNote`**: title, plain line, the book's words. The governor paragraph (English in both languages) and long question lists are in the full explanation; a short governor and questions of at most 40 letters stay above. «476/undefined» (14 rows of Shudhūr) mended in `page()`.
+- **25 more** (`jam-muannath-salim`, `anwa-ma`, `ism-maful`, … `kaanna-lakinna-layta-laalla-fil-kafiya`), same form. The old first line opens the explanation unless it said the same thing. Measure: `python3 tools/eval/notes379.py`.
+- Open then (the last two are done in stage three): 30 of the 55; the story examples that no longer stand in their story; the governor texts have no Turkish.
+
+### Stage three — three readers' findings, both languages, the rules as data (2026-12-23)
+
+- **Merged `tmp/noterep380`** (the ten notes, the quotations put right) so both branches say the same. About 61 further findings of three readers mended; the nine old generators in `tools/authoring` no longer write the old errors back.
+  **Rule for every further note: a «common mistake» only with a book line that calls it one; «never / always / only» only with the line that says so.**
+- **Pointer rules counted again, every word of the two in question read** (`note_pointers379.json`): 9,462 words; `attached-object-owner` 4,442, `attached-both` 208, `ism-of-inna` 3 (new), `condition` 8 (8 more stood right after لَمْ and keep its note).
+- **The page prints the notes' markup**: `NoteText379` (paragraphs, tables, lists, bold, a note's name for its id; a mark between two Arabic words after a Latin comma, so the order holds). What the PROGRAM reads by itself is folded under «What the app reads by itself»; nothing is deleted.
+- **Each reader in his own language**: `amilTr` (82 notes; the 83rd line is Arabic only) and, in `commonMistakes`, `wrongEn` / `rightEn` (469 mistakes in 208 notes stood in Turkish for both, 63 of them in English). `wrong` / `right` stay the base.
+  A side with words of the reader's language runs from the left (`.mixed379`). `notes379.py --check` holds that both are there with the same Arabic words.
+- **`content/rules/fed379_rules.json`** (for QWD and RUL): every statement the notes quote, and simple rules of the Ājurrūmiyya and the Kāfiya, each with the book's own examples, line and page, the office of the words, and what the engines answered on the bare letters.
+  `node tools/ledger/fed379_prove.js [--ours] [--write]`.
+  First count over 99 book examples: offices 90 of 130 on the letters, 118 of 130 with the vowels; endings 203 right, 32 wrong, 32 left bare.
+  Read `groups[]` first: the disagreements by cause (18 where the answer cannot stand, 5 where the letters allow it). Cheapest: the nūn of dual and plural takes the case vowel (الزيدانُ), and قائمًا is written for a text that has no alif.
+- Open: 30 of the 55; the four red unit tests (`test_gates`, twice `test_noun_lexicon`, `test_step3`) wait for the refit; `condition` / `exception` of a rule stand inside its statement, not in fields of their own.
+- **A new note needs its row in `content/rules/commentary_links.json`** (check v348-F counts them): `damir-mansub-majrur` and `ma-nafiya` were added by hand from `tools/ilal/build_links.py`. A full run of that tool also changes many ledger rows (joined 1,085 → 1,115), because the ledgers grew; that is for the owner of the ledgers.

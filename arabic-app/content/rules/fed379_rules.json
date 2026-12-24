@@ -1,0 +1,7514 @@
+{
+ "about": "(v379-FED) The rules the grammar notes quote and the simple rules of the Ajurrumiyya and the Kafiya, each with the book's own examples, for the rule engines (QWD, RUL). rules[]: id = the coverage record's or the note's statement id (…x = a statement no note quotes); ar as printed, page as the book prints it, source = our file and line; en, tr ours, pending-scholarly-review. examples[]: s = the book's sentence, its vowels the book's where it prints them (the Ajurrumiyya) and ours where it prints letters only (the Kafiya); words[] = the office the rule gives a word (a pattern on the muʿrib's line, letters folded). engine = what the engines of the page answered: offices[] on the letters alone, officesVowelled[] with the vowels in front of it, endings[] (vowel engine, on the letters); each holds only the disagreements, empty = it agrees. An ending the engine leaves bare is not counted as wrong. groups[] = the disagreements read by hand and put together by cause: letters_allow «one reading» = the answer cannot stand; «more than one reading» = a question, no fault. ours[] = the right forms of our notes' common mistakes, endings only (engine[] = wrong endings); some are names or parts of sentences; they are not book examples. Rerun: node tools/ledger/fed379_prove.js [--ours] [--write]. Not for training rows.",
+ "rules": [
+  {
+   "id": "izhar:124.bariz.muttasil",
+   "notes": [
+    "al-bariz-al-muttasil"
+   ],
+   "book": "إظهار الأسرار (البركوي)",
+   "page": "124",
+   "source": "research/sources/izhar-al-asrar-matn-lithograph.txt:86",
+   "ar": "وأما البارز المتصل فوجد في ثاني الأفعال وهو الألف نحو ضربا … وجمعها المذكر وهو الواو نحو ضربوا … وجمعها المؤنث وهو النون نحو ضربن …",
+   "en": "The visible attached pronoun is found in the dual of the verbs, and there it is the alif, as in «the two of them struck»; … in their masculine plural, and there it is the wāw, as in «they struck»; … in their feminine plural, and there it is the nūn, as in «they (women) struck» …",
+   "tr": "Bâriz muttasıl zamir fiillerin tesniyesinde bulunur; orada eliftir: «ikisi dövdü» gibi; … müzekker çoğulunda bulunur; orada vâvdır: «dövdüler» gibi; … müennes çoğulunda bulunur; orada nûndur: «(kadınlar) dövdüler» gibi …",
+   "examples": []
+  },
+  {
+   "id": "qatr:95.damir.muttasil.raf",
+   "notes": [
+    "al-bariz-al-muttasil"
+   ],
+   "book": "قطر الندى وشرحه (ابن هشام)",
+   "page": "95",
+   "source": "research/sources/sharh-qatr-al-nada-src.txt:397",
+   "ar": "فمرفوعه كتاء قُمْت فَإِنَّهُ فَاعل …",
+   "en": "The attached pronoun in rafʿ is like the tāʾ of «I stood»: it is the doer …",
+   "tr": "Muttasıl zamirin merfû olanı «kalktım»ın tâsı gibidir: fâildir …",
+   "examples": []
+  },
+  {
+   "id": "izhar:I-80.1",
+   "notes": [
+    "al-fail-al-mudmar-al-mustatir-wujuban"
+   ],
+   "book": "إظهار الأسرار (البركوي)",
+   "page": "122",
+   "source": "research/sources/izhar-al-asrar-matn-lithograph.txt:80",
+   "ar": "واجب الاستتار بحيث لا يجوز إبرازه ولا يسند عامله إلا إليه …",
+   "en": "The pronoun that must stay hidden: it may not be brought out, and its governor is ascribed to nothing else …",
+   "tr": "Gizli kalması vâcib olan: açığa çıkarılması câiz değildir ve âmili ondan başkasına isnad edilmez …",
+   "examples": []
+  },
+  {
+   "id": "izhar:122.mustatir.wajib.mawdi",
+   "notes": [
+    "al-fail-al-mudmar-al-mustatir-wujuban"
+   ],
+   "book": "إظهار الأسرار (البركوي)",
+   "page": "122",
+   "source": "research/sources/izhar-al-asrar-matn-lithograph.txt:80",
+   "ar": "والأول في المتكلمين والمخاطب المفرد المذكر من غير الماضي نحو أضرب ونضرب وتضرب …",
+   "en": "The first is found in the two forms of the speaker and in «you» (one man), outside the past: «I strike», «we strike», «you strike» … (other places follow).",
+   "tr": "Birincisi, mâzî dışında iki mütekellimde («ben», «biz») ve müfred müzekker muhâtabda (bir erkeğe «sen») olur: «vururum», «vururuz», «vurursun» gibi … (başka yerler de sayılır).",
+   "examples": []
+  },
+  {
+   "id": "kafiya:24.hal.jumla",
+   "notes": [
+    "al-hal-jumla-wa-rabituha"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "24",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:319",
+   "ar": "وتكون جملة خبرية، فالاسميّة بالواو والضّمير، أو بالواو، أو بالضّمير على ضعف.",
+   "en": "The ḥāl may be a sentence that states something. The nominal one comes with the wāw and the pronoun, or with the wāw, or, weakly, with the pronoun.",
+   "tr": "Hâl, haber cümlesi de olur. İsim cümlesi vâv ve zamirle, yahut vâvla, yahut zayıf olarak zamirle gelir.",
+   "examples": []
+  },
+  {
+   "id": "kafiya:24.hal.mudari",
+   "notes": [
+    "al-hal-jumla-wa-rabituha"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "24",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:320",
+   "ar": "والمضارع المثبت بالضّمير وحده، وما سواهما بالواو والضّمير، أو بأحدهما.",
+   "en": "The affirmed present verb comes with the pronoun alone; what is other than these two, with the wāw and the pronoun or with one of them.",
+   "tr": "Olumlu muzâri yalnız zamirle gelir; bu ikisinden başkası vâv ve zamirle yahut ikisinden biriyle gelir.",
+   "examples": []
+  },
+  {
+   "id": "talkhis:4-679.iqtibas",
+   "notes": [
+    "al-iqtibas-wal-tadmin"
+   ],
+   "book": "تلخيص المفتاح (الخطيب القزويني)",
+   "page": "4:679 (الشاملة)",
+   "source": "research/sources/bughyat-al-idah-talkhis-src.txt:7100-7101",
+   "ar": "أما الاقتباس: فهو أن يُضمَّن الكلام شيئا من القرآن أو الحديث لا على أنه منه …",
+   "en": "Iqtibās is that speech takes in something of the Qurʾān or the hadith, without saying that it is from there …",
+   "tr": "İktibas, sözün içine Kur'ân'dan yahut hadisten bir şeyin, oradan olduğu söylenmeden katılmasıdır …",
+   "examples": []
+  },
+  {
+   "id": "talkhis:2-250.istifham.alfaz",
+   "notes": [
+    "al-istifham"
+   ],
+   "book": "تلخيص المفتاح (الخطيب القزويني)",
+   "page": "2:250 (الشاملة)",
+   "source": "research/sources/bughyat-al-idah-talkhis-src.txt:3263",
+   "ar": "والألفاظ الموضوعة له: \"الهمزة\"، و\"هل\"، و\"ما\"، و\"من\"، و\"أي\"، و\"كم\"، و\"كيف\"، و\"أين\"، و\"أنى\"، و\"متى\"، و\"أيّان\".",
+   "en": "The words set down for asking are: the hamza, «hal» (is it that?), «what», «who», «which», «how many», «how», «where», «how / from where», «when» and «at what time».",
+   "tr": "Soru için konmuş kelimeler: hemze, «hel» (mı?), «ne», «kim», «hangi», «kaç», «nasıl», «nerede», «nasıl / nereden», «ne zaman» ve «hangi vakit».",
+   "examples": []
+  },
+  {
+   "id": "kafiya:55.istifham.harfan",
+   "notes": [
+    "al-istifham"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "55",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:914",
+   "ar": "لهما صدر الكلام، تقول: (أزيد قائم؟)، و (أقام زيد؟)، وكذلك (هل) …",
+   "en": "The hamza and «hal» both stand at the head of the sentence; you say «Is Zayd standing?» and «Did Zayd stand?», and so with «hal» …",
+   "tr": "Hemze ile «hel» cümlenin başında durur; «Zeyd ayakta mı?», «Zeyd kalktı mı?» dersin; «hel» de böyledir …",
+   "examples": [
+    {
+     "s": "أَزَيْدٌ قَائِمٌ",
+     "source": "research/sources/al-kafiya-matn-shamela-src.txt:914",
+     "page": "55",
+     "words": [
+      {
+       "i": 0,
+       "w": "أَزَيْدٌ",
+       "office": "مبتدا"
+      },
+      {
+       "i": 1,
+       "w": "قَائِمٌ",
+       "office": "خبر"
+      }
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 0,
+        "w": "أَزَيْدٌ",
+        "want": "مبتدا",
+        "got": "فِعْلٌ مُضَارِعٌ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ وُجُوبًا تَقْدِيرُهُ «أَنَا»."
+       },
+       {
+        "i": 1,
+        "w": "قَائِمٌ",
+        "want": "خبر",
+        "got": "اسْمٌ، مَفْعُولٌ بِهِ."
+       }
+      ],
+      "officesVowelled": [
+       {
+        "i": 1,
+        "w": "قَائِمٌ",
+        "want": "خبر",
+        "got": "اسْمٌ، مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ، نَعْتٌ."
+       }
+      ],
+      "endings": [
+       {
+        "i": 0,
+        "want": "أَزَيْدٌ",
+        "got": "أَزِيدُ",
+        "rule": "raf"
+       },
+       {
+        "i": 1,
+        "want": "قَائِمٌ",
+        "got": "قائمًا",
+        "rule": "maful"
+       }
+      ]
+     }
+    },
+    {
+     "s": "أَقَامَ زَيْدٌ",
+     "source": "research/sources/al-kafiya-matn-shamela-src.txt:914",
+     "page": "55",
+     "words": [
+      {
+       "i": 1,
+       "w": "زَيْدٌ",
+       "office": "فاعل"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "kafiya:36.kinayat",
+   "notes": [
+    "al-kinayat-wal-zuruf-al-mabniyya"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "36",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:546",
+   "ar": "الكنايات: (كم) و (كذا) للعدد، و (كيت) و (ذيت) للحديث.",
+   "en": "The allusive words: «how many» and «so many» for a number, and «kayta» and «dhayta» (such and such) for what was said.",
+   "tr": "Kinâyeler: sayı için «kem» (kaç) ve «kezâ» (şu kadar), söz için «keyte» ve «zeyte» (şöyle şöyle).",
+   "examples": []
+  },
+  {
+   "id": "kafiya:37.zuruf.ayna",
+   "notes": [
+    "al-kinayat-wal-zuruf-al-mabniyya"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "37",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:566",
+   "ar": "(أين) و (أنّى) للمكان استفهاما وشرطا.",
+   "en": "«Ayna» and «annā» are for place, in asking and in condition.",
+   "tr": "«Eyne» ve «ennâ» mekân içindir; soruda da şartta da.",
+   "examples": []
+  },
+  {
+   "id": "ajurrumiyya:173.1",
+   "notes": [
+    "al-mabni-ghayr-al-lazim-al-maqtu-an-al-idafa-wal-munada"
+   ],
+   "book": "الآجُرُّومِيَّة (ابن آجُرُّوم)",
+   "page": "21",
+   "source": "research/sources/al-ajurrumiyya-src.txt:173",
+   "ar": "فأما المُفرد العَلَمُ والنَّكِرةُ المقصودة فَيُبْنَيَان على الضَّمِّ مِن غير تنوين، نحو: \"يا زيدُ\" و\"يا رجُلُ\".",
+   "en": "The single proper name, and the common noun meant for one person, are fixed on the ḍamma without tanwīn, as in «O Zayd» and «O man».",
+   "tr": "Tek kelimelik özel isim ve belli birine söylenen nekre, tenvinsiz damme üzere mebnî olur: «ey Zeyd», «ey adam» gibi.",
+   "examples": [
+    {
+     "s": "يَا زَيْدُ",
+     "source": "research/sources/al-ajurrumiyya-src.txt:173",
+     "page": "21",
+     "words": [
+      {
+       "i": 1,
+       "w": "زَيْدُ",
+       "office": "منادي"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    },
+    {
+     "s": "يَا رَجُلُ",
+     "source": "research/sources/al-ajurrumiyya-src.txt:173",
+     "page": "21",
+     "words": [
+      {
+       "i": 1,
+       "w": "رَجُلُ",
+       "office": "منادي"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "ajurrumiyya:174.1",
+   "notes": [
+    "al-mabni-ghayr-al-lazim-al-maqtu-an-al-idafa-wal-munada"
+   ],
+   "book": "الآجُرُّومِيَّة (ابن آجُرُّوم)",
+   "page": "21",
+   "source": "research/sources/al-ajurrumiyya-src.txt:174",
+   "ar": "والثلاثة الباقية منصوبةٌ لا غير.",
+   "en": "The other three kinds (of what is called) are in naṣb, and nothing else.",
+   "tr": "Geri kalan üç çeşit (münâdâ) mansûbdur, başka türlü olmaz.",
+   "examples": []
+  },
+  {
+   "id": "kafiya:36.ghayat",
+   "notes": [
+    "al-mabni-ghayr-al-lazim-al-maqtu-an-al-idafa-wal-munada"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "36",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:557",
+   "ar": "الظّروف: منها ما قطع عن الإضافة …",
+   "en": "The fixed adverbs: among them are those cut off from the word they were annexed to …",
+   "tr": "(Mebnî) zarflar: onlardan bir kısmı izâfetten kesilmiş olanlardır …",
+   "examples": []
+  },
+  {
+   "id": "kafiya:54.nida.huruf",
+   "notes": [
+    "al-mabni-ghayr-al-lazim-tawabi-al-munada-wa-huruf-al-nida-wa-ism-la-wal-mudari-bil-nun"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "54",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:884",
+   "ar": "(يا) أعمّها، و (أيا) و (هيا) للبعيد، و (أي) و (الهمزة) للقريب.",
+   "en": "«Yā» is the most general of them; «ayā» and «hayā» are for one far away, «ay» and the hamza for one near.",
+   "tr": "«Yâ» içlerinde en umumî olandır; «eyâ» ve «heyâ» uzak, «ey» ve hemze yakın içindir.",
+   "examples": []
+  },
+  {
+   "id": "kafiya:27.la-jins.mufrad",
+   "notes": [
+    "al-mabni-ghayr-al-lazim-tawabi-al-munada-wa-huruf-al-nida-wa-ism-la-wal-mudari-bil-nun"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "27",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:365",
+   "ar": "فإن كان مفردا فهو مبنيّ على ما ينصب به …",
+   "en": "(The noun after the «lā» that denies a whole kind:) if it is a single word, it is fixed on the sign of its naṣb …",
+   "tr": "(Cinsi nefyeden «lâ»dan sonraki isim:) tek kelime ise nasb alâmeti üzere mebnîdir …",
+   "examples": []
+  },
+  {
+   "id": "kafiya:K3:s1",
+   "notes": [
+    "al-mabni-wal-mudmar"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "32",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:473-474",
+   "ar": "المبنيّ: ما ناسب مبنيّ الأصل، أو وقع غير مركّب. وحكمه أن لا يختلف آخره باختلاف العوامل.",
+   "en": "The mabnī: what resembles a word that is mabnī by origin, or what stands outside any construction. Its rule is that its ending does not change when the governors change.",
+   "tr": "Mebnî: aslen mebnî olana benzeyen yahut terkibe girmemiş kelimedir. Hükmü, âmillerin değişmesiyle sonunun değişmemesidir.",
+   "examples": []
+  },
+  {
+   "id": "kafiya:K3:s6",
+   "notes": [
+    "al-mabni-wal-mudmar"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "32",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:478",
+   "ar": "المضمر: ما وضع لمتكلّم، أو مخاطب، أو غائب تقدّم ذكره لفظا أو معنى أو حكما.",
+   "en": "The pronoun: what is set down for one who speaks, one spoken to, or one absent who was mentioned before, in word, in sense or in effect.",
+   "tr": "Muzmar (zamir): konuşan (mütekellim), kendisine konuşulan (muhâtab) yahut lafzen, manen veya hükmen daha önce anılmış olan üçüncü kişi (gâib) için konmuş kelimedir.",
+   "examples": []
+  },
+  {
+   "id": "ajurrumiyya:6.irab",
+   "notes": [
+    "al-murab-wal-mabni-wal-irab"
+   ],
+   "book": "الآجُرُّومِيَّة (ابن آجُرُّوم)",
+   "page": "6",
+   "source": "research/sources/al-ajurrumiyya-src.txt:7",
+   "ar": "الإعراب هو تغيير أواخرِ الكَلِم، لاختلافِ العوامل الداخلة عليها لفظا أو تقديرا.",
+   "en": "Iʿrāb is the changing of the ends of words, because the governors that come upon them differ, spoken or assumed.",
+   "tr": "İ'rab, başlarına gelen âmillerin değişmesiyle kelimelerin sonlarının lafzen yahut takdiren değişmesidir.",
+   "examples": []
+  },
+  {
+   "id": "kafiya:11.murab",
+   "notes": [
+    "al-murab-wal-mabni-wal-irab"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "11",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:80",
+   "ar": "فالمعرب: المركّب الّذي لم يشبه مبنيّ الأصل.",
+   "en": "The muʿrab is the word in a construction that does not resemble what is fixed by origin.",
+   "tr": "Mu'rab, terkibe girmiş olup aslen mebnî olana benzemeyen kelimedir.",
+   "examples": []
+  },
+  {
+   "id": "kafiya:K12:s1",
+   "notes": [
+    "al-muthanna"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "39",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:611",
+   "ar": "المثنّى: ما لحق آخره ألف، أو ياء مفتوح ما قبلها، ونون مكسورة؛ ليدلّ على أنّ معه مثله من جنسه.",
+   "en": "The dual: at its end come an alif, or a yāʾ with a fatḥa before it, and a nūn with a kasra, to show that with it is another like it, of its own kind.",
+   "tr": "Müsennâ: sonuna bir elif yahut öncesi fethalı bir yâ ile kesreli bir nûn gelen kelimedir; yanında kendi cinsinden bir benzeri daha bulunduğunu göstermek için.",
+   "examples": []
+  },
+  {
+   "id": "ajurrumiyya:43.1",
+   "notes": [
+    "al-muthanna"
+   ],
+   "book": "الآجُرُّومِيَّة (ابن آجُرُّوم)",
+   "page": "9",
+   "source": "research/sources/al-ajurrumiyya-src.txt:43",
+   "ar": "فأما التثنيةُ: فتُرفَعُ بالألف، وتُنصَبُ وتُخفَضُ بالياء.",
+   "en": "The dual has rafʿ by the alif, and naṣb and jarr by the yāʾ.",
+   "tr": "Tesniye elif ile ref', yâ ile nasb ve cer olunur.",
+   "examples": []
+  },
+  {
+   "id": "kafiya:24.tamyiz",
+   "notes": [
+    "al-tamyiz-wa-ahkamuh"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "24",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:325",
+   "ar": "التّمييز: ما يرفع الإبهام المستقرّ عن ذات مذكورة أو مقدّرة.",
+   "en": "The tamyīz: what lifts the unclearness that rests on a thing mentioned or understood.",
+   "tr": "Temyîz: anılmış yahut takdir edilmiş bir şeyin üzerindeki yerleşik kapalılığı kaldıran kelimedir.",
+   "examples": [
+    {
+     "s": "عِشْرُونَ دِرْهَمًا",
+     "source": "research/sources/al-kafiya-matn-shamela-src.txt:326",
+     "page": "24",
+     "words": [
+      {
+       "i": 1,
+       "w": "دِرْهَمًا",
+       "office": "تمييز"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": [
+       {
+        "i": 1,
+        "want": "دِرْهَمًا",
+        "got": "درَّهُمَا",
+        "rule": "tamyiz"
+       }
+      ]
+     }
+    },
+    {
+     "s": "رِطْلٌ زَيْتًا",
+     "source": "research/sources/al-kafiya-matn-shamela-src.txt:326",
+     "page": "24",
+     "words": [
+      {
+       "i": 1,
+       "w": "زَيْتًا",
+       "office": "تمييز"
+      }
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 1,
+        "w": "زَيْتًا",
+        "want": "تمييز",
+        "got": "اسْمٌ، مَنْصُوبٌ، وَالْأَلِفُ عِوَضٌ مِنَ التَّنْوِينِ فِي الْوَقْفِ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": []
+     }
+    },
+    {
+     "s": "طَابَ زَيْدٌ نَفْسًا",
+     "source": "research/sources/al-kafiya-matn-shamela-src.txt:333",
+     "page": "25",
+     "words": [
+      {
+       "i": 2,
+       "w": "نَفْسًا",
+       "office": "تمييز"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "ajurrumiyya:153.1",
+   "notes": [
+    "al-tamyiz-wa-ahkamuh"
+   ],
+   "book": "الآجُرُّومِيَّة (ابن آجُرُّوم)",
+   "page": "19",
+   "source": "research/sources/al-ajurrumiyya-src.txt:153",
+   "ar": "ولا يكون إلا نَكِرَة، ولا يكون إلا بعد تمام الكلام.",
+   "en": "It is only ever indefinite, and comes only after the sentence is complete.",
+   "tr": "Ancak nekre olur ve ancak söz tamamlandıktan sonra gelir.",
+   "examples": [
+    {
+     "s": "تَصَبَّبَ زَيْدٌ عَرَقًا",
+     "source": "research/sources/al-ajurrumiyya-src.txt:152",
+     "page": "19",
+     "words": [
+      {
+       "i": 2,
+       "w": "عَرَقًا",
+       "office": "تمييز"
+      }
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 2,
+        "w": "عَرَقًا",
+        "want": "تمييز",
+        "got": "اسْمٌ، وَعَلَامَتُهُ مُقَدَّرَةٌ، خَبَرٌ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": [
+       {
+        "i": 0,
+        "want": "تَصَبَّبَ",
+        "got": "تصببُ",
+        "rule": "mubtada"
+       },
+       {
+        "i": 1,
+        "want": "زَيْدٌ",
+        "got": "زيدٍ",
+        "rule": "mudafIlayh"
+       }
+      ]
+     }
+    },
+    {
+     "s": "تَفَقَّأَ بَكْرٌ شَحْمًا",
+     "source": "research/sources/al-ajurrumiyya-src.txt:152",
+     "page": "19",
+     "words": [
+      {
+       "i": 2,
+       "w": "شَحْمًا",
+       "office": "تمييز"
+      }
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 2,
+        "w": "شَحْمًا",
+        "want": "تمييز",
+        "got": "اسْمٌ، وَعَلَامَتُهُ مُقَدَّرَةٌ، خَبَرٌ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": [
+       {
+        "i": 0,
+        "want": "تَفَقَّأَ",
+        "got": "تفقأُ",
+        "rule": "mubtada"
+       },
+       {
+        "i": 1,
+        "want": "بَكْرٌ",
+        "got": "بكرٍ",
+        "rule": "mudafIlayh"
+       }
+      ]
+     }
+    },
+    {
+     "s": "طَابَ مُحَمَّدٌ نَفْسًا",
+     "source": "research/sources/al-ajurrumiyya-src.txt:152",
+     "page": "19",
+     "words": [
+      {
+       "i": 2,
+       "w": "نَفْسًا",
+       "office": "تمييز"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    },
+    {
+     "s": "مَلَكْتُ تِسْعِينَ نَعْجَةً",
+     "source": "research/sources/al-ajurrumiyya-src.txt:152",
+     "page": "19",
+     "words": [
+      {
+       "i": 2,
+       "w": "نَعْجَةً",
+       "office": "تمييز"
+      }
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 2,
+        "w": "نَعْجَةً",
+        "want": "تمييز",
+        "got": "اسْمٌ، وَالظَّاهِرُ أَنَّهُ مَفْعُولٌ بِهِ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": []
+     }
+    },
+    {
+     "s": "زَيْدٌ أَكْرَمُ مِنْكَ أَبًا",
+     "source": "research/sources/al-ajurrumiyya-src.txt:152",
+     "page": "19",
+     "words": [
+      {
+       "i": 3,
+       "w": "أَبًا",
+       "office": "تمييز"
+      }
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 3,
+        "w": "أَبًا",
+        "want": "تمييز",
+        "got": "اسْمٌ، مَنْصُوبٌ، مَفْعُولٌ بِهِ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": [
+       {
+        "i": 1,
+        "want": "أَكْرَمُ",
+        "got": "أَكْرَمَ",
+        "rule": "mazi"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "izhar:153.taqdiri.ya",
+   "notes": [
+    "al-taqdiri-al-thani-wal-thalith-al-mudaf-ila-al-ya-wal-mahki"
+   ],
+   "book": "إظهار الأسرار (البركوي)",
+   "page": "153",
+   "source": "research/sources/izhar-al-asrar-matn-lithograph.txt:177",
+   "ar": "والثاني ما أضيف إلى ياء المتكلم غير التثنية فإن كان جمع المذكر السالم فرفعه تقديري فقط … وإن كان غيره فالكل تقديري نحو غلامي ورجالي ومسلماتي.",
+   "en": "The second is what is annexed to the speaker's yāʾ, the dual apart. If it is a sound masculine plural, only its rafʿ is assumed …; if it is anything else, all are assumed, as in «my servant boy», «my men» and «my Muslim women».",
+   "tr": "İkincisi, tesniye dışında mütekellim yâsına muzâf olandır. Cem-i müzekker-i sâlim ise yalnız ref'i takdîrîdir …; başkası ise hepsi takdîrîdir: «kölem», «adamlarım», «müslüman kadınlarım» gibi.",
+   "examples": []
+  },
+  {
+   "id": "izhar:153.taqdiri.mahki",
+   "notes": [
+    "al-taqdiri-al-thani-wal-thalith-al-mudaf-ila-al-ya-wal-mahki"
+   ],
+   "book": "إظهار الأسرار (البركوي)",
+   "page": "153",
+   "source": "research/sources/izhar-al-asrar-matn-lithograph.txt:177",
+   "ar": "والثالث ما في آخره إعراب محكي …",
+   "en": "The third is what carries at its end an ending quoted as it was …",
+   "tr": "Üçüncüsü, sonunda olduğu gibi aktarılan (mahkî) bir i'rab bulunandır …",
+   "examples": []
+  },
+  {
+   "id": "kafiya:31.tawkid.lafzi",
+   "notes": [
+    "al-tawkid-al-lafzi-wal-manawi"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "31",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:444",
+   "ar": "فاللّفظيّ: تكرير اللّفظ الأوّل، مثل (جاءني زيد زيد) …",
+   "en": "The one by the word repeats the first word, as in «Zayd, Zayd came to me» …",
+   "tr": "Lafzî olan, ilk kelimenin tekrarıdır: «Bana Zeyd, Zeyd geldi» gibi …",
+   "examples": [
+    {
+     "s": "جَاءَنِي زَيْدٌ زَيْدٌ",
+     "source": "research/sources/al-kafiya-matn-shamela-src.txt:444",
+     "page": "31",
+     "words": [
+      {
+       "i": 2,
+       "w": "زَيْدٌ",
+       "office": "توكيد|تاكيد"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "ajurrumiyya:112.1",
+   "notes": [
+    "al-tawkid-al-lafzi-wal-manawi"
+   ],
+   "book": "الآجُرُّومِيَّة (ابن آجُرُّوم)",
+   "page": "15",
+   "source": "research/sources/al-ajurrumiyya-src.txt:112",
+   "ar": "ويكونُ بألفاظٍ معلومة، وهي: النَّفْسُ، والعَيْنُ، وكُلٌّ، وأجْمَعُ …",
+   "en": "It is made with known words: «self», «very self», «all», ajmaʿ «altogether» …",
+   "tr": "Belli kelimelerle olur: «kendisi», «ta kendisi», «hepsi», ecma' «topyekûn» …",
+   "examples": [
+    {
+     "s": "قَامَ زَيْدٌ نَفْسُهُ",
+     "source": "research/sources/al-ajurrumiyya-src.txt:112",
+     "page": "15",
+     "words": [
+      {
+       "i": 2,
+       "w": "نَفْسُهُ",
+       "office": "توكيد|تاكيد"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    },
+    {
+     "s": "رَأَيْتُ الْقَوْمَ كُلَّهُمْ",
+     "source": "research/sources/al-ajurrumiyya-src.txt:112",
+     "page": "15",
+     "words": [
+      {
+       "i": 2,
+       "w": "كُلَّهُمْ",
+       "office": "توكيد|تاكيد"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    },
+    {
+     "s": "مَرَرْتُ بِالْقَوْمِ أَجْمَعِينَ",
+     "source": "research/sources/al-ajurrumiyya-src.txt:112",
+     "page": "15",
+     "words": [
+      {
+       "i": 2,
+       "w": "أَجْمَعِينَ",
+       "office": "توكيد|تاكيد"
+      }
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 2,
+        "w": "أَجْمَعِينَ",
+        "want": "توكيد|تاكيد",
+        "got": "اسْمٌ، مَفْعُولٌ بِهِ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": [
+       {
+        "i": 2,
+        "want": "أَجْمَعِينَ",
+        "got": "أجمعَيْنِ",
+        "rule": "maful"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "kafiya:56.amma",
+   "notes": [
+    "amma-tafsiliyya"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "56",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:930",
+   "ar": "(أمّا) للتّفصيل، والتزم حذف فعلها …",
+   "en": "«Ammā» is for taking a matter apart, and its verb is always left out …",
+   "tr": "«Emmâ» tafsil (ayırıp açıklama) içindir ve fiili her zaman hazfedilir …",
+   "examples": []
+  },
+  {
+   "id": "mughni:80.amma.fa",
+   "notes": [
+    "amma-tafsiliyya"
+   ],
+   "book": "مغني اللبيب (ابن هشام)",
+   "page": "80",
+   "source": "research/sources/mughni-al-labib-src.txt:555",
+   "ar": "أما أَنَّهَا شَرط فبدليل لُزُوم الْفَاء بعْدهَا …",
+   "en": "That it is a condition is shown by the fāʾ which must come after it …",
+   "tr": "Onun şart oluşunun delili, kendisinden sonra fâ gelmesinin lâzım olmasıdır …",
+   "examples": []
+  },
+  {
+   "id": "qawaid_al_irab:Q403",
+   "notes": [
+    "anwa-al-waw"
+   ],
+   "book": "الإعراب عن قواعد الإعراب (ابن هشام)",
+   "page": "137",
+   "source": "research/sources/qawaid-al-irab-ibn-hisham-matn.txt:403",
+   "ar": "وواوًا يكون ما بعدها على حسبِ ما قبلها، وهي واو العطف.",
+   "en": "And a wāw after which the word goes by what is before it; that is the wāw of joining.",
+   "tr": "Bir de vâv vardır ki kendisinden sonraki kelime, öncekinin i'rabına uyar; o da atıf vâvıdır.",
+   "examples": []
+  },
+  {
+   "id": "qawaid:137.waw.qasam",
+   "notes": [
+    "anwa-al-waw"
+   ],
+   "book": "الإعراب عن قواعد الإعراب (ابن هشام)",
+   "page": "137",
+   "source": "research/sources/qawaid-al-irab-ibn-hisham-matn.txt:400",
+   "ar": "وواوين ينجرُ ما بعدَهُما، وهما: واو القسم … وواو رُبَّ …",
+   "en": "And two wāws after which the word is in jarr: the wāw of the oath … and the wāw of rubba («many a …») …",
+   "tr": "Ve kendisinden sonraki kelimeyi mecrûr yapan iki vâv: kasem (yemin) vâvı … ve rubbe («nice …») vâvı …",
+   "examples": []
+  },
+  {
+   "id": "qawaid_al_irab:Q415",
+   "notes": [
+    "anwa-ma"
+   ],
+   "book": "الإعراب عن قواعد الإعراب (ابن هشام)",
+   "page": "141",
+   "source": "research/sources/qawaid-al-irab-ibn-hisham-matn.txt:415",
+   "ar": "فإنها على ضربين: اسمية، وأوجهها سبعة: معرفة تامة …",
+   "en": "It is of two sorts. As a noun it has seven ways: a complete definite …",
+   "tr": "O iki çeşittir: isim olanın yedi vechi vardır: tam marife …",
+   "examples": []
+  },
+  {
+   "id": "qawaid_al_irab:Q439",
+   "notes": [
+    "anwa-ma"
+   ],
+   "book": "الإعراب عن قواعد الإعراب (ابن هشام)",
+   "page": "146",
+   "source": "research/sources/qawaid-al-irab-ibn-hisham-matn.txt:439",
+   "ar": "وتأتي حرفيةً، وأوجهها خمسة: …",
+   "en": "It also comes as a particle, and then it has five ways: …",
+   "tr": "Harf olarak da gelir; o zaman beş vechi vardır: …",
+   "examples": []
+  },
+  {
+   "id": "kafiya:K10:s1",
+   "notes": [
+    "asma-al-adad-fil-kafiya"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "38",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:587",
+   "ar": "أسماء العدد: ما وضع لكمّيّة آحاد الأشياء. أصولها اثنتا عشرة كلمة.",
+   "en": "The nouns of number: what is set down for how many single things there are. Their roots are twelve words.",
+   "tr": "Sayı isimleri: şeylerin tek tek miktarı için konmuş kelimelerdir. Asılları on iki kelimedir.",
+   "examples": []
+  },
+  {
+   "id": "kafiya:38.adad.mumayyaz",
+   "notes": [
+    "asma-al-adad-fil-kafiya"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "38",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:592",
+   "ar": "ومميّز الثّلاثة إلى العشرة مخفوض مجموع لفظا أو معنى …",
+   "en": "What is counted by three to ten is in jarr and plural, in form or in sense …",
+   "tr": "Üçten ona kadar sayıların saydığı kelime mecrûrdur ve lafzen yahut manen çoğuldur …",
+   "examples": []
+  },
+  {
+   "id": "kafiya:34.ishara.qarib",
+   "notes": [
+    "asma-al-ishara-wa-sighuha"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "34",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:518",
+   "ar": "ويقال: (ذا) للقريب، و (ذلك) للبعيد، و (ذاك) للمتوسط …",
+   "en": "It is said: «dhā» is for what is near, «dhālika» for what is far, and «dhāka» for what is between …",
+   "tr": "Denir ki: «zâ» yakın için, «zâlike» uzak için, «zâke» ortada olan içindir …",
+   "examples": []
+  },
+  {
+   "id": "kafiya:34.ishara.ha-kaf",
+   "notes": [
+    "asma-al-ishara-wa-sighuha"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "34",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:516",
+   "ar": "ويلحقها حرف التّنبيه، ويتّصل بها حرف الخطاب.",
+   "en": "The letter that alerts («hā») is put to them, and the letter of address («-ka») is joined to them.",
+   "tr": "Onlara tenbih harfi («hâ») katılır ve hitap harfi («-ke») bitişir.",
+   "examples": []
+  },
+  {
+   "id": "kafiya:34.ishara",
+   "notes": [
+    "asma-al-ishara"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "34",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:512",
+   "ar": "أسماء الإشارة: ما وضع لمشار إليه …",
+   "en": "The demonstratives: words set down for a thing that is pointed at …",
+   "tr": "İsm-i işaretler: kendisine işaret edilen şey için konmuş kelimelerdir …",
+   "examples": []
+  },
+  {
+   "id": "kafiya:30.atf",
+   "notes": [
+    "atf-nasaq"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "30",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:432",
+   "ar": "العطف: تابع مقصود بالنّسبة مع متبوعه، يتوسّط بينه وبين متبوعه أحد الحروف العشرة …",
+   "en": "Coupling: a word that follows another, and what is said is meant of the two together; one of the ten letters stands between them …",
+   "tr": "Atıf: kendinden önceki kelimeye uyan kelimedir (tâbi); söylenen söz ikisi hakkında birlikte kastedilir. Aralarında on harften biri bulunur …",
+   "examples": [
+    {
+     "s": "ضَرَبْتُ أَنَا وَزَيْدٌ",
+     "source": "research/sources/al-kafiya-matn-shamela-src.txt:433",
+     "page": "30",
+     "words": [
+      {
+       "i": 1,
+       "w": "أَنَا",
+       "office": "توكيد|تاكيد"
+      },
+      {
+       "i": 2,
+       "w": "وَزَيْدٌ",
+       "office": "معطوف"
+      }
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 2,
+        "w": "وَزَيْدٌ",
+        "want": "معطوف",
+        "got": "اسْمٌ، مَفْعُولٌ بِهِ."
+       }
+      ],
+      "officesVowelled": [
+       {
+        "i": 2,
+        "w": "وَزَيْدٌ",
+        "want": "معطوف",
+        "got": "اسْمٌ، مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ."
+       }
+      ],
+      "endings": [
+       {
+        "i": 2,
+        "want": "وَزَيْدٌ",
+        "got": "وزيدًا",
+        "rule": "maful"
+       }
+      ]
+     }
+    },
+    {
+     "s": "مَرَرْتُ بِكَ وَبِزَيْدٍ",
+     "source": "research/sources/al-kafiya-matn-shamela-src.txt:434",
+     "page": "30",
+     "words": [
+      {
+       "i": 2,
+       "w": "وَبِزَيْدٍ",
+       "office": "معطوف|مجرور"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "ajurrumiyya:106.1",
+   "notes": [
+    "atf-nasaq"
+   ],
+   "book": "الآجُرُّومِيَّة (ابن آجُرُّوم)",
+   "page": "15",
+   "source": "research/sources/al-ajurrumiyya-src.txt:107",
+   "ar": "فإن عَطَفْتَ بها على مرفوعٍ رَفَعْتَ، أو على منصوب نَصَبْتَ، أو على مخفوض خَفَضْتَ، أو على مجزوم جَزَمْتَ …",
+   "en": "Join with them to a word in rafʿ and you give rafʿ; to one in naṣb, naṣb; to one in jarr, jarr; to one in jazm, jazm …",
+   "tr": "Onlarla merfûa atfedersen ref', mansûba nasb, mecrûra cer, meczûma cezm verirsin …",
+   "examples": [
+    {
+     "s": "قَامَ زَيْدٌ وَعَمْرٌو",
+     "source": "research/sources/al-ajurrumiyya-src.txt:107",
+     "page": "15",
+     "words": [
+      {
+       "i": 2,
+       "w": "وَعَمْرٌو",
+       "office": "معطوف"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    },
+    {
+     "s": "رَأَيْتُ زَيْدًا وَعَمْرًا",
+     "source": "research/sources/al-ajurrumiyya-src.txt:107",
+     "page": "15",
+     "words": [
+      {
+       "i": 2,
+       "w": "وَعَمْرًا",
+       "office": "معطوف"
+      }
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 2,
+        "w": "وَعَمْرًا",
+        "want": "معطوف",
+        "got": "فِعْلٌ مَاضٍ، مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْأَلِفُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ رَفْعٍ فَاعِلٌ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": [
+       {
+        "i": 2,
+        "want": "وَعَمْرًا",
+        "got": "وَعَمَرَا",
+        "rule": "mazi"
+       }
+      ]
+     }
+    },
+    {
+     "s": "مَرَرْتُ بِزَيْدٍ وَعَمْرٍو",
+     "source": "research/sources/al-ajurrumiyya-src.txt:107",
+     "page": "15",
+     "words": [
+      {
+       "i": 2,
+       "w": "وَعَمْرٍو",
+       "office": "معطوف"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "kafiya:31.badal",
+   "notes": [
+    "badal"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "31",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:454",
+   "ar": "البدل: تابع مقصود بما نسب إلى المتبوع دونه.",
+   "en": "The badal: a word that follows another and is itself, not the first one, what is meant by what was said of the first.",
+   "tr": "Bedel: kendinden önceki kelimeye uyan (tâbi) kelimedir; öncekine nisbet edilen şeyle asıl kastedilen önceki değil, odur.",
+   "examples": [
+    {
+     "s": "ضَرَبْتُهُ زَيْدًا",
+     "source": "research/sources/al-kafiya-matn-shamela-src.txt:462",
+     "page": "31",
+     "words": [
+      {
+       "i": 1,
+       "w": "زَيْدًا",
+       "office": "بدل"
+      }
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 1,
+        "w": "زَيْدًا",
+        "want": "بدل",
+        "got": "اسْمٌ، فَاعِلٌ."
+       }
+      ],
+      "officesVowelled": [
+       {
+        "i": 1,
+        "w": "زَيْدًا",
+        "want": "بدل",
+        "got": "اسْمٌ، مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ."
+       }
+      ],
+      "endings": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "ajurrumiyya:116.1",
+   "notes": [
+    "badal"
+   ],
+   "book": "الآجُرُّومِيَّة (ابن آجُرُّوم)",
+   "page": "16",
+   "source": "research/sources/al-ajurrumiyya-src.txt:116",
+   "ar": "إذا أُبدِلَ اسمٌ مِن اسم أو فعلٌ مِن فعلٍ تَبِعَهُ في جميع إعرابِهِ.",
+   "en": "When a noun stands in for a noun, or a verb for a verb, it follows it in all its iʿrāb.",
+   "tr": "Bir isim bir isimden veya bir fiil bir fiilden bedel yapılırsa, bütün i'rabında ona uyar.",
+   "examples": [
+    {
+     "s": "قَامَ زَيْدٌ أَخُوكَ",
+     "source": "research/sources/al-ajurrumiyya-src.txt:118",
+     "page": "16",
+     "words": [
+      {
+       "i": 2,
+       "w": "أَخُوكَ",
+       "office": "بدل"
+      }
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 2,
+        "w": "أَخُوكَ",
+        "want": "بدل",
+        "got": "اسْمٌ، مُبْتَدَأٌ، وَالضَّمِيرُ مُضَافٌ إِلَيْهِ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": []
+     }
+    },
+    {
+     "s": "أَكَلْتُ الرَّغِيفَ ثُلُثَهُ",
+     "source": "research/sources/al-ajurrumiyya-src.txt:118",
+     "page": "16",
+     "words": [
+      {
+       "i": 2,
+       "w": "ثُلُثَهُ",
+       "office": "بدل"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": [
+       {
+        "i": 1,
+        "want": "الرَّغِيفَ",
+        "got": "الرغيفُ",
+        "rule": "fail"
+       }
+      ]
+     }
+    },
+    {
+     "s": "نَفَعَنِي زَيْدٌ عِلْمُهُ",
+     "source": "research/sources/al-ajurrumiyya-src.txt:118",
+     "page": "16",
+     "words": [
+      {
+       "i": 2,
+       "w": "عِلْمُهُ",
+       "office": "بدل"
+      }
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 2,
+        "w": "عِلْمُهُ",
+        "want": "بدل",
+        "got": "فِعْلٌ مَاضٍ، مَبْنِيٌّ عَلَى الْفَتْحِ، وَفِيهِ ضَمِيرٌ هُوَ الْمَفْعُولُ بِهِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ جَوَازًا تَقْدِيرُهُ «هُوَ»."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": []
+     }
+    },
+    {
+     "s": "رَأَيْتُ زَيْدًا الْفَرَسَ",
+     "source": "research/sources/al-ajurrumiyya-src.txt:118",
+     "page": "16",
+     "words": [
+      {
+       "i": 2,
+       "w": "الْفَرَسَ",
+       "office": "بدل"
+      }
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 2,
+        "w": "الْفَرَسَ",
+        "want": "بدل",
+        "got": "اسْمٌ، وَالظَّاهِرُ أَنَّهُ مَفْعُولٌ بِهِ."
+       }
+      ],
+      "officesVowelled": [
+       {
+        "i": 2,
+        "w": "الْفَرَسَ",
+        "want": "بدل",
+        "got": "اسْمٌ، مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ، مَفْعُولٌ بِهِ ثَانٍ لِـ«رَأَيْتُ» إِنْ كَانَ قَلْبِيًّا، أَوْ حَالٌ إِنْ كَانَ بَصَرِيًّا."
+       }
+      ],
+      "endings": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "kafiya:33.fasl",
+   "notes": [
+    "damir-fasl"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "33",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:503",
+   "ar": "ويتوسّط بين المبتدأ والخبر قبل العوامل وبعدها صيغة مرفوع منفصل مطابق للمبتدأ يسمّى فصلا؛ ليفصل بين كونه نعتا وخبرا.",
+   "en": "Between the subject and the predicate, before the governors come in and after, stands a separate pronoun in rafʿ that agrees with the subject; it is called «separation», because it settles whether the word is an adjective or the predicate.",
+   "tr": "Mübtedâ ile haber arasına, âmiller gelmeden önce de sonra da, mübtedâya uyan merfû munfasıl bir zamir girer; ona «fasl» denir; çünkü kelimenin na't mı haber mi olduğunu ayırır.",
+   "examples": []
+  },
+  {
+   "id": "kafiya:33.fasl.shart",
+   "notes": [
+    "damir-fasl"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "33",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:504",
+   "ar": "وشرطه أن يكون الخبر معرفة، أو (أفعل من كذا) …",
+   "en": "Its condition is that the predicate is definite, or is «more … than» …",
+   "tr": "Şartı, haberin marife yahut «…den daha …» olmasıdır …",
+   "examples": [
+    {
+     "s": "كَانَ زَيْدٌ هُوَ أَفْضَلَ مِنْ عَمْرٍو",
+     "source": "research/sources/al-kafiya-matn-shamela-src.txt:504",
+     "page": "33",
+     "words": [
+      {
+       "i": 2,
+       "w": "هُوَ",
+       "office": "فصل"
+      },
+      {
+       "i": 3,
+       "w": "أَفْضَلَ",
+       "office": "خبر"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "qatr:95.damir.muttasil.nasb-jarr",
+   "notes": [
+    "damir-mansub-majrur"
+   ],
+   "book": "قطر الندى وشرحه (ابن هشام)",
+   "page": "95",
+   "source": "research/sources/sharh-qatr-al-nada-src.txt:397",
+   "ar": "ومنصوبه ككاف أكرمك فَإِنَّهُ مفعول ومخفوضه كهاء غُلَامه فَإِنَّهُ مُضَاف إِلَيْهِ …",
+   "en": "The attached pronoun in naṣb is like the kāf of «he honoured you»: it is an object. The one in jarr is like the hāʾ of «his boy»: the noun is annexed to it …",
+   "tr": "Mansûb olanı «sana ikram etti»nin kâfı gibidir: mef'ûldür. Mecrûr olanı «onun oğlanı»nın hâsı gibidir: muzâfun ileyhtir …",
+   "examples": []
+  },
+  {
+   "id": "izhar:142.mudmar.mansub-majrur",
+   "notes": [
+    "damir-mansub-majrur"
+   ],
+   "book": "إظهار الأسرار (البركوي)",
+   "page": "142",
+   "source": "research/sources/izhar-al-asrar-matn-lithograph.txt:140",
+   "ar": "والقسم الثالث مشترك بين منصوب متصل ومجرور متصل نحو ضربه ضربهما ضربهم",
+   "en": "The third kind serves both as the attached pronoun in naṣb and as the attached one in jarr: «he struck him», «… the two of them», «… them».",
+   "tr": "Üçüncü kısım, muttasıl mansûb ile muttasıl mecrûr arasında ortaktır: «onu dövdü», «o ikisini dövdü», «onları dövdü».",
+   "examples": []
+  },
+  {
+   "id": "kafiya:14.fail",
+   "notes": [
+    "fail"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "14",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:130",
+   "ar": "الفاعل: وهو ما أسند إليه الفعل أو شبهه، وقدّم عليه على جهة قيامه به …",
+   "en": "The doer: that to which the verb, or what is like a verb, is ascribed, and before which it stands, in the sense that the verb is found in it …",
+   "tr": "Fâil: fiilin yahut benzerinin, onunla kâim olması (onda bulunması) yönüyle kendisine isnad edildiği ve kendisinden önce geldiği şeydir …",
+   "examples": [
+    {
+     "s": "زَيْدٌ قَائِمٌ أَبُوهُ",
+     "source": "research/sources/al-kafiya-matn-shamela-src.txt:131",
+     "page": "14",
+     "words": [
+      {
+       "i": 2,
+       "w": "أَبُوهُ",
+       "office": "فاعل"
+      }
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 2,
+        "w": "أَبُوهُ",
+        "want": "فاعل",
+        "got": "اسْمٌ، وَالضَّمِيرُ مُضَافٌ إِلَيْهِ، وَخَبَرُهُ «قائم» مُقَدَّمٌ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": [
+       {
+        "i": 1,
+        "want": "قَائِمٌ",
+        "got": "قائمُ",
+        "rule": "khabar"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "ajurrumiyya:64.1",
+   "notes": [
+    "fail"
+   ],
+   "book": "الآجُرُّومِيَّة (ابن آجُرُّوم)",
+   "page": "11",
+   "source": "research/sources/al-ajurrumiyya-src.txt:64",
+   "ar": "الفاعل هو: الاسم المرفوعُ المذكورُ قبلَهُ فِعلُهُ.",
+   "en": "The doer is the noun in rafʿ whose verb is mentioned before it.",
+   "tr": "Fâil, fiili kendisinden önce anılan merfû isimdir.",
+   "examples": [
+    {
+     "s": "قَامَ زَيْدٌ",
+     "source": "research/sources/al-ajurrumiyya-src.txt:66",
+     "page": "11",
+     "words": [
+      {
+       "i": 1,
+       "w": "زَيْدٌ",
+       "office": "فاعل"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    },
+    {
+     "s": "يَقُومُ الزَّيْدَانِ",
+     "source": "research/sources/al-ajurrumiyya-src.txt:66",
+     "page": "11",
+     "words": [
+      {
+       "i": 1,
+       "w": "الزَّيْدَانِ",
+       "office": "فاعل"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": [
+       {
+        "i": 1,
+        "want": "الزَّيْدَانِ",
+        "got": "الزيدانُ",
+        "rule": "fail"
+       }
+      ]
+     }
+    },
+    {
+     "s": "قَامَ الزَّيْدُونَ",
+     "source": "research/sources/al-ajurrumiyya-src.txt:66",
+     "page": "11",
+     "words": [
+      {
+       "i": 1,
+       "w": "الزَّيْدُونَ",
+       "office": "فاعل"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": [
+       {
+        "i": 1,
+        "want": "الزَّيْدُونَ",
+        "got": "الزيدونُ",
+        "rule": "fail"
+       }
+      ]
+     }
+    },
+    {
+     "s": "قَامَ الرِّجَالُ",
+     "source": "research/sources/al-ajurrumiyya-src.txt:66",
+     "page": "11",
+     "words": [
+      {
+       "i": 1,
+       "w": "الرِّجَالُ",
+       "office": "فاعل"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    },
+    {
+     "s": "قَامَ أَخُوكَ",
+     "source": "research/sources/al-ajurrumiyya-src.txt:66",
+     "page": "11",
+     "words": [
+      {
+       "i": 1,
+       "w": "أَخُوكَ",
+       "office": "فاعل"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    }
+   ],
+   "read": {
+    "print": "فِعلَهُ",
+    "read": "فِعلُهُ",
+    "why": "the deputy doer of «المذكور», so rafʿ; our source file prints a fatḥa. Read as the matn stands vowelled in Shamela 1605, p. 124."
+   }
+  },
+  {
+   "id": "kafiya:K27:s1",
+   "notes": [
+    "fil-al-taajjub-fil-kafiya"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "49",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:796-797",
+   "ar": "فعل التّعجّب: ما وضع لإنشاء التّعجّب، وله صيغتان: ما أفعله، وأفعل به.",
+   "en": "The verb of wonder: what is set down to express wonder. It has two forms: «mā afʿalahu» and «afʿil bihi».",
+   "tr": "Taaccüb fiili: şaşmayı ifade etmek için konmuş olandır. İki sîgası vardır: «mâ ef'alehû» ve «ef'il bihî».",
+   "examples": []
+  },
+  {
+   "id": "kafiya:K27:s2",
+   "notes": [
+    "fil-al-taajjub-fil-kafiya"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "49",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:798",
+   "ar": "وهما غير متصرّفين …",
+   "en": "The two are not conjugated …",
+   "tr": "İkisi de çekimlenmez (mutasarrıf değildir) …",
+   "examples": []
+  },
+  {
+   "id": "ajurrumiyya:45.1",
+   "notes": [
+    "five-nouns"
+   ],
+   "book": "الآجُرُّومِيَّة (ابن آجُرُّوم)",
+   "page": "9",
+   "source": "research/sources/al-ajurrumiyya-src.txt:45",
+   "ar": "وأما الأسماء الخمسة: فتُرفَعُ بالواو، وتُنصَبُ بالألف، وتُخفَضُ بالياء.",
+   "en": "The five nouns have rafʿ by the wāw, naṣb by the alif and jarr by the yāʾ.",
+   "tr": "Esmâ-i hamse vâv ile ref', elif ile nasb, yâ ile cer olunur.",
+   "examples": []
+  },
+  {
+   "id": "kafiya:12.asma-sitta",
+   "notes": [
+    "five-nouns"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "12",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:92",
+   "ar": "(أخوك)، و (أبوك)، و (حموك)، و (هنوك)، و (فوك)، و (ذومال)، مضافة إلى غير ياء المتكلّم، بالواو، والألف، والياء.",
+   "en": "«Your brother», «your father», «your father-in-law», «your thing», «your mouth» and «owner of wealth», annexed to anything but the speaker's yāʾ, take the wāw, the alif and the yāʾ. (Ibn al-Ḥājib counts six; the Ājurrūmiyya leaves out «your thing» and so has five.)",
+   "tr": "«Kardeşin», «baban», «kayınpederin», «şeyin», «ağzın» ve «mal sahibi», mütekellim yâsından başkasına muzâf olduklarında, vâv, elif ve yâ ile i'rab alır. (İbnü'l-Hâcib altı sayar; Âcurrûmiyye «şeyin» kelimesini saymaz, bu yüzden beştir.)",
+   "examples": []
+  },
+  {
+   "id": "kafiya:16.mubtada.hadhf",
+   "notes": [
+    "hadhf-wa-taqdir"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "16",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:181",
+   "ar": "وقد يحذف المبتدأ لقيام قرينة جوازا، كقول المستهلّ: (الهلال والله!).",
+   "en": "The subject of the sentence may be left out when something points to it, as when one who sees the new moon says: «The new moon, by God!»",
+   "tr": "Bir karîne bulununca mübtedâ câiz olarak hazfedilebilir; hilâli görenin «Hilâl, vallahi!» demesi gibi.",
+   "examples": [
+    {
+     "s": "الْهِلَالُ وَاللهِ",
+     "source": "research/sources/al-kafiya-matn-shamela-src.txt:181",
+     "page": "16",
+     "words": [
+      {
+       "i": 0,
+       "w": "الْهِلَالُ",
+       "office": "خبر"
+      },
+      {
+       "i": 1,
+       "w": "وَاللهِ",
+       "office": "مجرور"
+      }
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 0,
+        "w": "الْهِلَالُ",
+        "want": "خبر",
+        "got": "اسْمٌ، مُبْتَدَأٌ."
+       }
+      ],
+      "officesVowelled": [
+       {
+        "i": 0,
+        "w": "الْهِلَالُ",
+        "want": "خبر",
+        "got": "اسْمٌ، مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ، مُبْتَدَأٌ."
+       }
+      ],
+      "endings": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "kafiya:17.khabar.hadhf",
+   "notes": [
+    "hadhf-wa-taqdir"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "17",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:187-188",
+   "ar": "والخبر جوازا، مثل (خرجت فإذا السّبع). ووجوبا فيما التزم في موضعه غيره، مثل: (لولا زيد لكان كذا) …",
+   "en": "The khabar too: by choice, as in «I went out, and there was the lion»; and by necessity where something else is always put in its place, as in «Were it not for Zayd, it would be so» …",
+   "tr": "Haber de: câiz olarak, «çıktım, bir de baktım aslan» gibi; yerine hep başkası konan yerde ise vâcib olarak, «Zeyd olmasaydı şöyle olurdu» gibi …",
+   "examples": [
+    {
+     "s": "خَرَجْتُ فَإِذَا السَّبُعُ",
+     "source": "research/sources/al-kafiya-matn-shamela-src.txt:187",
+     "page": "17",
+     "words": [
+      {
+       "i": 2,
+       "w": "السَّبُعُ",
+       "office": "مبتدا"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "kafiya:51.qasam",
+   "notes": [
+    "huruf-al-qasam-fil-kafiya"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "51",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:835-837",
+   "ar": "(واو القسم) إنما تكون عند حذف الفعل لغير السّؤال مختصّة بالظّاهر. و (التّاء) مثلها مختصّة باسم الله تعالى. و (الباء) أعمّ منهما في الجميع.",
+   "en": "The wāw of the oath comes only when the verb is left out, not when something is requested, and only before a noun, not a pronoun. The tāʾ is like it, and only for the name of Allah. The bāʾ is wider than both in all of this.",
+   "tr": "Kasem vâvı ancak fiil hazfedilince, istek dışında ve yalnız açık isimle olur. Tâ da onun gibidir, yalnız Allah Teâlâ'nın ismine mahsustur. Bâ hepsinde ikisinden daha umumîdir.",
+   "examples": []
+  },
+  {
+   "id": "kafiya:55.shart.in-law",
+   "notes": [
+    "huruf-al-shart-fil-kafiya"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "55",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:918",
+   "ar": "(إن) للاستقبال وإن دخل على الماضي، و (لو) عكسه.",
+   "en": "«In» is for the future, even when it comes before a past verb, and «law» is the opposite.",
+   "tr": "«İn», mâzînin başına gelse bile gelecek içindir; «lev» bunun aksidir.",
+   "examples": []
+  },
+  {
+   "id": "kafiya:55.shart.fil",
+   "notes": [
+    "huruf-al-shart-fil-kafiya"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "55",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:919",
+   "ar": "ويلزمان الفعل لفظا أو تقديرا …",
+   "en": "Both must have a verb, spoken or understood …",
+   "tr": "İkisi de, söylenmiş yahut takdir edilmiş bir fiil ister …",
+   "examples": []
+  },
+  {
+   "id": "kafiya:28.idafa.fayda",
+   "notes": [
+    "idafa-definiteness"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "28",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:390-391",
+   "ar": "فالمعنويّة: أن يكون المضاف فيها غير صفة مضافة إلى معمولها … وتفيد تعريفا مع المعرفة، وتخصيصا مع النّكرة.",
+   "en": "The iḍāfa of meaning is the one whose first noun is not a describing word annexed to the word it governs … It makes the first noun definite when the second is definite, and narrows it when the second is indefinite.",
+   "tr": "Manevî izâfet, muzâfı kendi ma'mûlüne muzâf bir sıfat olmayandır … İkincisi marife (belirli) ise birinciyi marife kılar; nekre (belirsiz) ise onu daraltır.",
+   "examples": []
+  },
+  {
+   "id": "kafiya:37.idha",
+   "notes": [
+    "idha-shartiyya"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "37",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:564",
+   "ar": "ومنها (إذا)، وهي للمستقبل، وفيها معنى الشّرط، فلذلك اختير بعدها الفعل …",
+   "en": "One of them is «idhā»; it is for the future and has the sense of a condition, and so a verb is preferred after it …",
+   "tr": "Onlardan biri «izâ»dır; gelecek içindir ve onda şart manası vardır; bu yüzden ondan sonra fiil getirilmesi tercih edilir …",
+   "examples": []
+  },
+  {
+   "id": "kafiya:51.ila",
+   "notes": [
+    "ila-hatta-fi-wal-ba-fil-kafiya"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "51",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:828",
+   "ar": "(إلى) للانتهاء، وبمعنى (مع) قليلا.",
+   "en": "«Ilā» is for the end that is reached, and seldom has the sense of «with».",
+   "tr": "«İlâ» varılan son içindir; az olarak «ile birlikte» manasına gelir.",
+   "examples": []
+  },
+  {
+   "id": "kafiya:51.fi",
+   "notes": [
+    "ila-hatta-fi-wal-ba-fil-kafiya"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "51",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:830",
+   "ar": "(في) للظّرفيّة، وبمعنى (على) قليلا.",
+   "en": "«Fī» is for what holds a thing (place or time), and seldom has the sense of «on».",
+   "tr": "«Fî» zarfiyet (içinde olma) içindir; az olarak «üzerinde» manasına gelir.",
+   "examples": []
+  },
+  {
+   "id": "kafiya:51.ba",
+   "notes": [
+    "ila-hatta-fi-wal-ba-fil-kafiya"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "51",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:831",
+   "ar": "(الباء) للإلصاق، والاستعانة، والمصاحبة …",
+   "en": "The bāʾ is for touching, for the tool one uses, for company …",
+   "tr": "Bâ, bitişme, kendisiyle yardımlaşma (âlet), birliktelik içindir …",
+   "examples": []
+  },
+  {
+   "id": "kafiya:52.anna.mufrad",
+   "notes": [
+    "inna-am-anna"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "52",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:853",
+   "ar": "(أنّ) مع جملتها في حكم المفرد، ومن ثمّ وجب الكسر في موضع الجمل، والفتح فى موضع المفرد.",
+   "en": "«Anna» with its sentence counts as a single word; hence the kasra is required where a sentence stands, and the fatḥa where a single word stands.",
+   "tr": "«Enne», cümlesiyle birlikte tek kelime hükmündedir; bu yüzden cümle yerinde kesre, tek kelime yerinde fetha vâcib olur.",
+   "examples": []
+  },
+  {
+   "id": "kafiya:52.inna.kasr",
+   "notes": [
+    "inna-am-anna"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "52",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:854",
+   "ar": "فكسرت ابتداء، وبعد القول، وبعد الموصول.",
+   "en": "So it has the kasra at the beginning, after «say», and after the relative noun.",
+   "tr": "Buna göre başta, «demek» fiilinden sonra ve ism-i mevsûlden sonra kesrelenir.",
+   "examples": []
+  },
+  {
+   "id": "kafiya:K16:s1",
+   "notes": [
+    "ism-fail"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "40",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:639",
+   "ar": "اسم الفاعل: ما اشتقّ من فعل لمن قام به بمعنى الحدوث.",
+   "en": "The active participle: what is derived from a verb for the one in whom its meaning is found, in the sense that it comes about.",
+   "tr": "İsm-i fâil: fiilden, o fiil kendisiyle kâim olan (kendisinde bulunan) için, hudûs (sonradan olma) manasıyla türetilen kelimedir.",
+   "examples": []
+  },
+  {
+   "id": "kafiya:41.ism-fail.amal",
+   "notes": [
+    "ism-fail"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "41",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:645",
+   "ar": "ويعمل عمل فعله بشرط معنى الحال أو الاستقبال، والاعتماد على صاحبه أو الهمزة أو (ما).",
+   "en": "It governs as its verb does, on condition that it means the present or the future, and that it leans on the word it belongs to, on the hamza or on «mā».",
+   "tr": "Fiilinin amelini yapar; şartı, hâl veya istikbâl manasında olması ve sahibine, hemzeye yahut «mâ»ya dayanmasıdır.",
+   "examples": []
+  },
+  {
+   "id": "kafiya:41.ism-maful",
+   "notes": [
+    "ism-maful"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "41",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:652",
+   "ar": "اسم المفعول: هو ما اشتقّ من فعل لمن وقع عليه.",
+   "en": "The passive participle is what is derived from a verb for the one the action falls on.",
+   "tr": "İsm-i mef'ûl, fiilden, fiilin üzerine düştüğü kimse için türetilen kelimedir.",
+   "examples": []
+  },
+  {
+   "id": "kafiya:41.ism-maful.sigha",
+   "notes": [
+    "ism-maful"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "41",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:653",
+   "ar": "وصيغته من الثّلاثيّ المجرّد على (مفعول)، كمضروب. ومن غيره على صيغة اسم الفاعل بميم مضمومة وبفتح ما قبل الآخر …",
+   "en": "From the bare three-letter verb its form is mafʿūl, like maḍrūb «struck». From other verbs it has the form of the active participle, with a mīm that takes ḍamma and a fatḥa before the last letter …",
+   "tr": "Sülâsî mücerredden sîgası «mef'ûl» vezni üzeredir: «madrûb» (dövülmüş) gibi. Diğerlerinden, dammeli mîm ve sondan önceki harfin fethasıyla ism-i fâil sîgası üzeredir …",
+   "examples": []
+  },
+  {
+   "id": "radi_shafiya:4750.1",
+   "notes": [
+    "ism-mamdud"
+   ],
+   "book": "الشافية (ابن الحاجب)",
+   "page": "2:324",
+   "source": "research/sources/sharh-al-shafiya-radi-src.txt:4750",
+   "ar": "المقصور: ما آخره الف مفردة كَالْعَصَا والرَّحَى والْمَمْدُودُ مَا كَان بَعْدَهَا فيه هَمْزَة كالكِسَاءِ وَالرِّدَاءِ …",
+   "en": "The maqṣūr ends in a lone alif, like «staff» and «millstone»; the mamdūd is the one in which a hamza comes after it, like «garment» and «cloak» …",
+   "tr": "Maksûr, sonunda tek bir elif bulunandır: «değnek», «değirmen» gibi; memdûd ise eliften sonra hemze bulunandır: «elbise», «ridâ» gibi …",
+   "examples": []
+  },
+  {
+   "id": "kafiya:39.mamdud.tathniya",
+   "notes": [
+    "ism-mamdud"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "39",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:613",
+   "ar": "والممدود إن كانت همزته أصليّة تثبت، وإن كانت للتّأنيث قلبت واوا، وإلاّ فالوجهان.",
+   "en": "(In the dual) the hamza of the mamdūd stays if it is of the root, becomes a wāw if it is for the feminine, and otherwise both are allowed.",
+   "tr": "(Tesniyede) memdûdun hemzesi aslî ise kalır, müenneslik için ise vâva döner, değilse iki vecih de câizdir.",
+   "examples": []
+  },
+  {
+   "id": "radi_shafiya:2406.1",
+   "notes": [
+    "ism-mansub"
+   ],
+   "book": "الشافية (ابن الحاجب)",
+   "page": "2:4",
+   "source": "research/sources/sharh-al-shafiya-radi-src.txt:2406",
+   "ar": "المَنْسُوبُ الْمُلْحَقُ بِآخِرِهِ يَاءٌ مُشَدَّدَة لِيَدُلَّ عَلَى نِسْبتِهِ إِلَى الْمُجَرَّدِ عَنْهَا، وَقِيَاسُهُ حَذْفُ تاء التَّأْنِيثِ مُطْلَقاً …",
+   "en": "The noun of relation: a doubled yāʾ is joined to its end, to show that it belongs to the word without that yāʾ; by rule the feminine tāʾ is always dropped …",
+   "tr": "Mensûb: yâsız hâline nisbet edildiğini göstermek için sonuna şeddeli bir yâ eklenen isimdir; kural olarak müenneslik tâsı her zaman düşer …",
+   "examples": []
+  },
+  {
+   "id": "kafiya:12.taqdir",
+   "notes": [
+    "ism-maqsur-manqus"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "12",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:95",
+   "ar": "التّقدير فيما تعذّر، ك‍ (عصا)، و (غلامي) مطلقا، أو استثقل، ك‍ (قاض) رفعا وجرّا … واللّفظيّ فيما عداه.",
+   "en": "The ending is only assumed where it is impossible, as in ʿaṣā «staff» and ghulāmī «my servant boy» in every case, or where it is heavy, as in qāḍī «judge» in rafʿ and jarr … everywhere else the ending is spoken.",
+   "tr": "Takdîr, hareke imkânsız olduğunda olur: «asâ» (değnek) ve «gulâmî» (kölem) her hâlde; yahut ağır geldiğinde: «kâdî» (hâkim) ref' ve cer hâlinde … bunların dışında i'rab söylenir (lafzîdir).",
+   "examples": []
+  },
+  {
+   "id": "kafiya:40.jam-muannath",
+   "notes": [
+    "jam-muannath-salim"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "40",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:627",
+   "ar": "المؤنّث: ما لحق آخره ألف وتاء.",
+   "en": "The (sound) feminine plural: the word at whose end come an alif and a tāʾ.",
+   "tr": "(Sâlim) müennes çoğul: sonuna elif ve tâ gelen kelimedir.",
+   "examples": []
+  },
+  {
+   "id": "ajurrumiyya:22.1",
+   "notes": [
+    "jam-muannath-salim"
+   ],
+   "book": "الآجُرُّومِيَّة (ابن آجُرُّوم)",
+   "page": "7",
+   "source": "research/sources/al-ajurrumiyya-src.txt:22",
+   "ar": "وأما الكسرة: فتكون علامة للنصب في جمع المؤنث السالم.",
+   "en": "As for the kasra, it is the sign of naṣb in the sound feminine plural.",
+   "tr": "Kesreye gelince, cem-i müennes-i sâlimde nasbın alâmeti olur.",
+   "examples": []
+  },
+  {
+   "id": "kafiya:39.jam-mudhakkar",
+   "notes": [
+    "jam-mudhakkar-salim"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "39",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:619",
+   "ar": "المذكّر: ما لحق آخره واو مضموم ما قبلها، أو ياء مكسور ما قبلها، ونون مفتوحة؛ ليدلّ على أنّ معه أكثر منه.",
+   "en": "The (sound) masculine plural: at its end come a wāw with a ḍamma before it, or a yāʾ with a kasra before it, and a nūn with a fatḥa, to show that with it there are more than one like it.",
+   "tr": "(Sâlim) müzekker çoğul: sonuna, öncesi dammeli bir vâv veya öncesi kesreli bir yâ ile fethalı bir nûn gelen kelimedir; onunla birlikte daha fazlası bulunduğunu göstermek için.",
+   "examples": []
+  },
+  {
+   "id": "ajurrumiyya:44.1",
+   "notes": [
+    "jam-mudhakkar-salim"
+   ],
+   "book": "الآجُرُّومِيَّة (ابن آجُرُّوم)",
+   "page": "9",
+   "source": "research/sources/al-ajurrumiyya-src.txt:44",
+   "ar": "وأما جمع المذكر السالم: فيُرفَعُ بالواو، ويُنصَبُ ويُخفَضُ بالياء.",
+   "en": "The sound masculine plural has rafʿ by the wāw, and naṣb and jarr by the yāʾ.",
+   "tr": "Cem-i müzekker-i sâlim vâv ile ref', yâ ile nasb ve cer olunur.",
+   "examples": []
+  },
+  {
+   "id": "kafiya:40.jam-taksir",
+   "notes": [
+    "jam-taksir"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "40",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:629",
+   "ar": "جمع التّكسير: ما تغيّر بناء واحده ك‍ (رجال) و (أفراس).",
+   "en": "The broken plural is the one in which the shape of the singular has changed, like «men» and «horses».",
+   "tr": "Cem-i teksîr, müfredinin yapısı değişen çoğuldur: «adamlar», «atlar» gibi.",
+   "examples": []
+  },
+  {
+   "id": "kafiya:53.kaanna",
+   "notes": [
+    "kaanna-lakinna-layta-laalla-fil-kafiya"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "53",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:868",
+   "ar": "(كأنّ) للتّشبيه …",
+   "en": "«Kaʾanna» is for likening …",
+   "tr": "«Keenne» benzetme içindir …",
+   "examples": []
+  },
+  {
+   "id": "kafiya:53.lakinna",
+   "notes": [
+    "kaanna-lakinna-layta-laalla-fil-kafiya"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "53",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:869",
+   "ar": "(لكنّ) للاستدراك، تتوسّط بين كلامين متغايرين معنى …",
+   "en": "«Lākinna» is for setting right what was said; it stands between two statements that differ in sense …",
+   "tr": "«Lâkinne» istidrâk (öncekini düzeltme) içindir; mana bakımından farklı iki söz arasında bulunur …",
+   "examples": []
+  },
+  {
+   "id": "kafiya:53.layta",
+   "notes": [
+    "kaanna-lakinna-layta-laalla-fil-kafiya"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "53",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:870-871",
+   "ar": "(ليت) للتّمنّي … و (لعلّ) للتّرجّي …",
+   "en": "«Layta» is for wishing … and «laʿalla» for hoping …",
+   "tr": "«Leyte» temennî içindir … «lealle» ise ümit etmek içindir …",
+   "examples": []
+  },
+  {
+   "id": "talkhis:2-258.istifham.khuruj",
+   "notes": [
+    "khuruj-al-istifham"
+   ],
+   "book": "تلخيص المفتاح (الخطيب القزويني)",
+   "page": "2:258 (الشاملة)",
+   "source": "research/sources/bughyat-al-idah-talkhis-src.txt:3307",
+   "ar": "ثم هذه الألفاظ كثيرا ما تستعمل في معانٍ غير الاستفهام بحسب ما يناسب …",
+   "en": "Then these words are often used for meanings other than asking, according to what fits …",
+   "tr": "Sonra bu kelimeler çok kere, uygun düşene göre, sormaktan başka manalarda kullanılır …",
+   "examples": []
+  },
+  {
+   "id": "izzi:src75",
+   "notes": [
+    "la-nafiya"
+   ],
+   "book": "تصريف العزي (الزنجاني)",
+   "page": "61",
+   "source": "research/sources/tasrif-al-izzi-src.txt:75",
+   "ar": "وَاعْلَمْ أَنَّهُ يَدْخُلُ عَلَى الْفِعْلِ الْمُضَارِعِ مَا وَلَا النَّافِيَتَانِ، فَلَا تُغَيِّرَانِ صِيغَتَهُ …",
+   "en": "Know that the «mā» and the «lā» of negation come before the present verb and do not change its form …",
+   "tr": "Bil ki nefiy «mâ»sı ile «lâ»sı muzâri fiilin başına gelir ve onun sîgasını değiştirmez …",
+   "examples": []
+  },
+  {
+   "id": "kafiya:46.la-nahy",
+   "notes": [
+    "la-nahiya"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "46",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:739",
+   "ar": "(لا) النّهي: المطلوب بها التّرك.",
+   "en": "The «lā» of forbidding: with it one asks that a thing be left undone.",
+   "tr": "Nehiy «lâ»sı: kendisiyle bir işin yapılmaması istenen «lâ»dır.",
+   "examples": []
+  },
+  {
+   "id": "kafiya:46.jazm.huruf",
+   "notes": [
+    "la-nahiya",
+    "lam-jazim"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "46",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:735",
+   "ar": "وينجزم ب‍ (لم) و (لمّا)، ولام الأمر، و (لا) في النّهي …",
+   "en": "The present verb is put in jazm by «lam», «lammā», the lām of command and the «lā» of forbidding …",
+   "tr": "Muzâri fiil «lem», «lemmâ», emir lâmı ve nehiydeki «lâ» ile meczûm olur …",
+   "examples": []
+  },
+  {
+   "id": "kafiya:46.lam",
+   "notes": [
+    "lam-jazim"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "46",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:737",
+   "ar": "(لم) لقلب المضارع ماضيا ونفيه …",
+   "en": "«Lam» turns the present verb to a past meaning and negates it …",
+   "tr": "«Lem», muzâriyi mâzî manasına çevirmek ve nefyetmek içindir …",
+   "examples": []
+  },
+  {
+   "id": "mughni:399.ma-nafiya.fil",
+   "notes": [
+    "ma-nafiya"
+   ],
+   "book": "مغني اللبيب (ابن هشام)",
+   "page": "399",
+   "source": "research/sources/mughni-al-labib-src.txt:3390",
+   "ar": "وَإِن دخلت على الفعلية لم تعْمل نَحْو {وَمَا تنفقون إِلَّا ابْتِغَاء وَجه الله}",
+   "en": "When this «mā» comes before a sentence with a verb it governs nothing, as in «and you spend only to seek the face of Allah» (al-Baqara 272).",
+   "tr": "Bu «mâ» fiil cümlesinin önüne gelirse amel etmez: «siz ancak Allah'ın rızasını arayarak infak edersiniz» (el-Bakara 272) gibi.",
+   "examples": []
+  },
+  {
+   "id": "mughni:33.in-nafiya",
+   "notes": [
+    "ma-nafiya"
+   ],
+   "book": "مغني اللبيب (ابن هشام)",
+   "page": "33",
+   "source": "research/sources/mughni-al-labib-src.txt:159",
+   "ar": "الثَّانِي أَن تكون نَافِيَة وَتدْخل على الْجُمْلَة الاسمية نَحْو {إِن الْكَافِرُونَ إِلَّا فِي غرور}",
+   "en": "The second use of «in»: it negates and comes before a sentence without a verb, as in «the unbelievers are in nothing but delusion» (al-Mulk 20).",
+   "tr": "«İn»in ikincisi: nâfiye olur ve isim cümlesinin önüne gelir: «kâfirler ancak bir aldanış içindedir» (el-Mülk 20) gibi.",
+   "examples": []
+  },
+  {
+   "id": "kafiya:18.maful-bih",
+   "notes": [
+    "maful-bihi"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "18",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:216",
+   "ar": "المفعول به: هو ما وقع عليه فعل الفاعل، مثل: (ضربت زيدا) …",
+   "en": "The object is what the doer's action falls on, as in «I struck Zayd» …",
+   "tr": "Mef'ûlün bih, fâilin fiilinin üzerine düştüğü şeydir: «Zeyd'e vurdum» gibi …",
+   "examples": [
+    {
+     "s": "ضَرَبْتُ زَيْدًا",
+     "source": "research/sources/al-kafiya-matn-shamela-src.txt:216",
+     "page": "18",
+     "words": [
+      {
+       "i": 1,
+       "w": "زَيْدًا",
+       "office": "مفعول به"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "kafiya:12.ghayr-munsarif.hukm",
+   "notes": [
+    "mamnu-min-sarf"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "12",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:101",
+   "ar": "وحكمه أن لا كسر ولا تنوين …",
+   "en": "Its rule: no kasra and no tanwīn …",
+   "tr": "Hükmü: kesre de yoktur, tenvin de …",
+   "examples": []
+  },
+  {
+   "id": "ajurrumiyya:7.khafd.fatha",
+   "notes": [
+    "mamnu-min-sarf"
+   ],
+   "book": "الآجُرُّومِيَّة (ابن آجُرُّوم)",
+   "page": "7",
+   "source": "research/sources/al-ajurrumiyya-src.txt:29",
+   "ar": "وأما الفتحة: فتكون علامة للخفض في الاسم الذي لا ينصَرِف.",
+   "en": "As for the fatḥa, it is the sign of jarr in the noun that is not fully declined (ghayr munṣarif).",
+   "tr": "Fethaya gelince, gayr-ı munsarif isimde cerrin alâmeti olur.",
+   "examples": []
+  },
+  {
+   "id": "kafiya:29.nat",
+   "notes": [
+    "naat-sifa"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "29",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:418",
+   "ar": "النّعت: تابع يدلّ على معنى في متبوعه مطلقا.",
+   "en": "The adjective: a word that follows another and points to something found in it, without restriction.",
+   "tr": "Na't: kendinden önceki kelimeye uyan (tâbi) ve onda bulunan bir manayı mutlak olarak (kayıtsız) gösteren kelimedir.",
+   "examples": [
+    {
+     "s": "مَرَرْتُ بِرَجُلٍ حَسَنٍ غُلَامُهُ",
+     "source": "research/sources/al-kafiya-matn-shamela-src.txt:427",
+     "page": "30",
+     "words": [
+      {
+       "i": 2,
+       "w": "حَسَنٍ",
+       "office": "نعت|صفه"
+      },
+      {
+       "i": 3,
+       "w": "غُلَامُهُ",
+       "office": "فاعل"
+      }
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 2,
+        "w": "حَسَنٍ",
+        "want": "نعت|صفه",
+        "got": "اسْمٌ، مُضَافٌ إِلَيْهِ."
+       },
+       {
+        "i": 3,
+        "w": "غُلَامُهُ",
+        "want": "فاعل",
+        "got": "اسْمٌ، مُضَافٌ إِلَيْهِ، وَالضَّمِيرُ مُضَافٌ إِلَيْهِ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": [
+       {
+        "i": 1,
+        "want": "بِرَجُلٍ",
+        "got": "برجلِ",
+        "rule": "jarr"
+       },
+       {
+        "i": 2,
+        "want": "حَسَنٍ",
+        "got": "حسنِ",
+        "rule": "mudafIlayh"
+       },
+       {
+        "i": 3,
+        "want": "غُلَامُهُ",
+        "got": "غلامِهِ",
+        "rule": "mudafIlayh"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "ajurrumiyya:14.nat",
+   "notes": [
+    "naat-sifa"
+   ],
+   "book": "الآجُرُّومِيَّة (ابن آجُرُّوم)",
+   "page": "14",
+   "source": "research/sources/al-ajurrumiyya-src.txt:99",
+   "ar": "النَّعتُ: تابِعٌ للمنعوت في رَفعِهِ، ونصبِهِ، وخفضِهِ، وتعريفِهِ، وتنكيرِهِ …",
+   "en": "The adjective follows its noun in rafʿ, naṣb and jarr, and in being definite or indefinite …",
+   "tr": "Na't, nitelediği isme ref'inde, nasbında, cerrinde, marifeliğinde ve nekreliğinde uyar …",
+   "examples": [
+    {
+     "s": "قَامَ زَيْدٌ الْعَاقِلُ",
+     "source": "research/sources/al-ajurrumiyya-src.txt:99",
+     "page": "14",
+     "words": [
+      {
+       "i": 2,
+       "w": "الْعَاقِلُ",
+       "office": "نعت|صفه"
+      }
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 2,
+        "w": "الْعَاقِلُ",
+        "want": "نعت|صفه",
+        "got": "اسْمٌ، وَالظَّاهِرُ أَنَّهُ فَاعِلٌ."
+       }
+      ],
+      "officesVowelled": [
+       {
+        "i": 2,
+        "w": "الْعَاقِلُ",
+        "want": "نعت|صفه",
+        "got": "اسْمٌ، مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ."
+       }
+      ],
+      "endings": [
+       {
+        "i": 2,
+        "want": "الْعَاقِلُ",
+        "got": "العاقلَ",
+        "rule": "maful"
+       }
+      ]
+     }
+    },
+    {
+     "s": "رَأَيْتُ زَيْدًا الْعَاقِلَ",
+     "source": "research/sources/al-ajurrumiyya-src.txt:99",
+     "page": "14",
+     "words": [
+      {
+       "i": 2,
+       "w": "الْعَاقِلَ",
+       "office": "نعت|صفه"
+      }
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 2,
+        "w": "الْعَاقِلَ",
+        "want": "نعت|صفه",
+        "got": "اسْمٌ، وَالظَّاهِرُ أَنَّهُ مَفْعُولٌ بِهِ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": []
+     }
+    },
+    {
+     "s": "مَرَرْتُ بِزَيْدٍ الْعَاقِلِ",
+     "source": "research/sources/al-ajurrumiyya-src.txt:99",
+     "page": "14",
+     "words": [
+      {
+       "i": 2,
+       "w": "الْعَاقِلِ",
+       "office": "نعت|صفه"
+      }
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 2,
+        "w": "الْعَاقِلِ",
+        "want": "نعت|صفه",
+        "got": "اسْمٌ، مُضَافٌ إِلَيْهِ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": [
+       {
+        "i": 1,
+        "want": "بِزَيْدٍ",
+        "got": "بزيدِ",
+        "rule": "jarr"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "kafiya:15.naib-fail",
+   "notes": [
+    "naib-al-fail"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "15",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:154",
+   "ar": "كلّ مفعول حذف فاعله وأقيم هو مقامه.",
+   "en": "(The mafʿūl whose doer is not named:) every mafʿūl whose doer has been left out and which has been put in his place.",
+   "tr": "(Fâili anılmayan mef'ûl:) fâili hazfedilip onun yerine konan her mef'ûldür.",
+   "examples": []
+  },
+  {
+   "id": "ajurrumiyya:70.1",
+   "notes": [
+    "naib-al-fail"
+   ],
+   "book": "الآجُرُّومِيَّة (ابن آجُرُّوم)",
+   "page": "12",
+   "source": "research/sources/al-ajurrumiyya-src.txt:72",
+   "ar": "فإن كان الفعل ماضيا: ضُمَّ أوَّلُهُ وكُسِرَ ما قبل آخِرِه، واِن كان مضارعا: ضُمَّ أولُهُ وفُتِحَ ما قبل آخره.",
+   "en": "If the verb is past, its first letter takes ḍamma and the letter before its last takes kasra; if it is present, the first takes ḍamma and the letter before the last takes fatḥa.",
+   "tr": "Fiil mâzî ise ilk harfi dammelenir, sondan önceki kesrelenir; muzâri ise ilk harfi dammelenir, sondan önceki fethalanır.",
+   "examples": [
+    {
+     "s": "ضُرِبَ زَيْدٌ",
+     "source": "research/sources/al-ajurrumiyya-src.txt:72",
+     "page": "12",
+     "words": [
+      {
+       "i": 1,
+       "w": "زَيْدٌ",
+       "office": "نائب"
+      }
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 1,
+        "w": "زَيْدٌ",
+        "want": "نائب",
+        "got": "اسْمٌ، فَاعِلٌ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": []
+     }
+    },
+    {
+     "s": "يُضْرَبُ زَيْدٌ",
+     "source": "research/sources/al-ajurrumiyya-src.txt:72",
+     "page": "12",
+     "words": [
+      {
+       "i": 1,
+       "w": "زَيْدٌ",
+       "office": "نائب"
+      }
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 1,
+        "w": "زَيْدٌ",
+        "want": "نائب",
+        "got": "اسْمٌ، فَاعِلٌ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": []
+     }
+    },
+    {
+     "s": "أُكْرِمَ عَمْرٌو",
+     "source": "research/sources/al-ajurrumiyya-src.txt:72",
+     "page": "12",
+     "words": [
+      {
+       "i": 1,
+       "w": "عَمْرٌو",
+       "office": "نائب"
+      }
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 1,
+        "w": "عَمْرٌو",
+        "want": "نائب",
+        "got": "اسْمٌ، فَاعِلٌ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "talkhis:2-220.qasr",
+   "notes": [
+    "qasr"
+   ],
+   "book": "تلخيص المفتاح (الخطيب القزويني)",
+   "page": "2:220 (الشاملة)",
+   "source": "research/sources/bughyat-al-idah-talkhis-src.txt:3060",
+   "ar": "القصر حقيقي، وغير حقيقي …",
+   "en": "Restriction is real or not real …",
+   "tr": "Kasr hakikîdir yahut hakikî değildir …",
+   "examples": []
+  },
+  {
+   "id": "talkhis:2-228.qasr.nafy",
+   "notes": [
+    "qasr"
+   ],
+   "book": "تلخيص المفتاح (الخطيب القزويني)",
+   "page": "2:228 (الشاملة)",
+   "source": "research/sources/bughyat-al-idah-talkhis-src.txt:3108",
+   "ar": "ومنها النفي والاستثناء؛ كقولك في قصر الموصوف على الصفة إفرادا: \"ما زيد إلا شاعر\" …",
+   "en": "One of its ways is «not … but»; as when you say, to hold one man to one quality: «Zayd is nothing but a poet» …",
+   "tr": "Yollarından biri nefiy ve istisnâdır; bir kimseyi tek bir sıfata hasrederken «Zeyd ancak şairdir» demen gibi …",
+   "examples": []
+  },
+  {
+   "id": "talkhis:2-234.qasr.munazzal",
+   "notes": [
+    "qasr"
+   ],
+   "book": "تلخيص المفتاح (الخطيب القزويني)",
+   "page": "2:234 (الشاملة)",
+   "source": "research/sources/bughyat-al-idah-talkhis-src.txt:3143",
+   "ar": "وقد يُنَزَّل المعلوم منزلة المجهول لاعتبار مناسب …",
+   "en": "What is known is at times put in the place of what is not known, for a reason that fits …",
+   "tr": "Bilinen bir şey, uygun bir sebeple bazen bilinmeyenin yerine konur …",
+   "examples": []
+  },
+  {
+   "id": "kafiya:41.sifa-mushabbaha",
+   "notes": [
+    "sifa-mushabbaha"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "41",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:656",
+   "ar": "الصّفة المشبّهة: ما اشتقّ من فعل لازم لمن قام به على معنى الثّبوت.",
+   "en": "The ṣifa mushabbaha: what is derived from a verb without an object, for the one who has the quality, in the sense that it stays.",
+   "tr": "Sıfat-ı müşebbehe: lâzım bir fiilden, o vasfı taşıyan için, sübût (sabit olma) manasıyla türetilen kelimedir.",
+   "examples": []
+  },
+  {
+   "id": "kafiya:41.sifa-mushabbaha.sigha",
+   "notes": [
+    "sifa-mushabbaha"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "41",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:657",
+   "ar": "وصيغتها مخالفة لصيغة اسم الفاعل على حسب السماع، ك‍ (حسن) و (صعب) و (شديد).",
+   "en": "Its form differs from that of the active participle and is known by hearing, like «beautiful», «hard» and «severe».",
+   "tr": "Sîgası ism-i fâilin sîgasından ayrıdır ve semâa göredir: «güzel», «zor», «şiddetli» gibi.",
+   "examples": []
+  },
+  {
+   "id": "kafiya:30.tawkid",
+   "notes": [
+    "tawkid"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "30",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:438",
+   "ar": "التّأكيد: تابع يقرّر أمر المتبوع في النّسبة أو الشّمول، وهو لفظيّ ومعنويّ:",
+   "en": "Emphasis: a word that follows another and makes sure what was said of it, or that all of it is meant; it is by the word itself or by meaning:",
+   "tr": "Te'kîd: kendinden önceki kelimeye uyan (tâbi) ve onun hakkında söyleneni yahut hepsinin kastedildiğini pekiştiren kelimedir; lafzî ve manevî olur:",
+   "examples": []
+  },
+  {
+   "id": "kafiya:31.tawkid.manawi",
+   "notes": [
+    "tawkid"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "31",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:444-445",
+   "ar": "فاللّفظيّ: تكرير اللّفظ الأوّل، مثل (جاءني زيد زيد) … والمعنويّ بألفاظ محصورة، وهي: نفسه، وعينه، وكلاهما، وكلّه، وأجمع، وأكتع، وأبتع، وأبصع.",
+   "en": "The one by the word repeats the first word, as in «Zayd, Zayd came to me» … The one by meaning has a fixed set of words: «himself», «his very self», «both of them», «all of it», and ajmaʿ, aktaʿ, abtaʿ and abṣaʿ (all four: «altogether»).",
+   "tr": "Lafzî olan, ilk kelimenin tekrarıdır: «Bana Zeyd, Zeyd geldi» gibi … Manevî olan sayılı kelimelerle olur: «kendisi», «ta kendisi», «her ikisi», «hepsi», bir de ecma', ekta', ebta' ve ebsa' (dördü de «topyekûn»).",
+   "examples": [
+    {
+     "s": "أَكْرَمْتُ الْقَوْمَ كُلَّهُمْ",
+     "source": "research/sources/al-kafiya-matn-shamela-src.txt:450",
+     "page": "31",
+     "words": [
+      {
+       "i": 2,
+       "w": "كُلَّهُمْ",
+       "office": "توكيد|تاكيد"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    },
+    {
+     "s": "اِشْتَرَيْتُ الْعَبْدَ كُلَّهُ",
+     "source": "research/sources/al-kafiya-matn-shamela-src.txt:450",
+     "page": "31",
+     "words": [
+      {
+       "i": 2,
+       "w": "كُلَّهُ",
+       "office": "توكيد|تاكيد"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    },
+    {
+     "s": "ضَرَبْتَ أَنْتَ نَفْسُكَ",
+     "source": "research/sources/al-kafiya-matn-shamela-src.txt:451",
+     "page": "31",
+     "words": [
+      {
+       "i": 2,
+       "w": "نَفْسُكَ",
+       "office": "توكيد|تاكيد"
+      }
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 2,
+        "w": "نَفْسُكَ",
+        "want": "توكيد|تاكيد",
+        "got": "اسْمٌ، وَالضَّمِيرُ مُضَافٌ إِلَيْهِ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "kafiya:29.ya-mutakallim",
+   "notes": [
+    "ya-al-mutakallim"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "29",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:405",
+   "ar": "وإذا أضيف الاسم الصّحيح، أو الملحق به إلى ياء المتكلّم كسر آخره، والياء مفتوحة أو ساكنة.",
+   "en": "When a sound noun, or one treated like it, is annexed to the speaker's yāʾ, its last letter takes a kasra, and the yāʾ has a fatḥa or a sukūn.",
+   "tr": "Sahih isim veya onun hükmünde olan (mülhak) isim, mütekellim yâsına muzâf olursa sonu kesrelenir; yâ ise fethalı veya sâkin olur.",
+   "examples": []
+  },
+  {
+   "id": "kafiya:33.nun-wiqaya",
+   "notes": [
+    "ya-al-mutakallim"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "33",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:500",
+   "ar": "ونون الوقاية مع الياء لازمة في الماضي، وفي المضارع عريا عن نون الإعراب.",
+   "en": "The nūn of protection is required with the yāʾ in the past verb, and in the present verb when it has no nūn of iʿrāb.",
+   "tr": "Vikâye (koruma) nûnu, yâ ile birlikte mâzîde ve i'rab nûnu bulunmayan muzâride lâzımdır.",
+   "examples": []
+  },
+  {
+   "id": "kafiya:47.qulub",
+   "notes": [
+    "zanna-wa-akhawatuha"
+   ],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "47",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:763",
+   "ar": "تدخل على الجملة الاسميّة لبيان ما هي عنه، فتنصب الجزءين.",
+   "en": "They come before a nominal sentence to show what it rests on (thought or knowledge), and put both its parts in naṣb.",
+   "tr": "İsim cümlesinin başına, onun neye (zanna yahut ilme) dayandığını göstermek için gelir ve iki parçasını da nasb eder.",
+   "examples": []
+  },
+  {
+   "id": "ajurrumiyya:95.1",
+   "notes": [
+    "zanna-wa-akhawatuha"
+   ],
+   "book": "الآجُرُّومِيَّة (ابن آجُرُّوم)",
+   "page": "14",
+   "source": "research/sources/al-ajurrumiyya-src.txt:95",
+   "ar": "وأما ظَنَنتُ وأخواتُها فإنها تَنصِبُ المبتدأَ والخبَرَ على أنهما مفعولان لها …",
+   "en": "As for «I thought» and its sisters, they put the subject and the predicate in naṣb as their two objects …",
+   "tr": "«Zannettim» ve kardeşlerine gelince, mübtedâ ile haberi iki mef'ûlü olarak nasb ederler …",
+   "examples": [
+    {
+     "s": "ظَنَنْتُ زَيْدًا قَائِمًا",
+     "source": "research/sources/al-ajurrumiyya-src.txt:95",
+     "page": "14",
+     "words": [
+      {
+       "i": 1,
+       "w": "زَيْدًا",
+       "office": "مفعول"
+      },
+      {
+       "i": 2,
+       "w": "قَائِمًا",
+       "office": "مفعول"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    },
+    {
+     "s": "رَأَيْتُ عَمْرًا شَاخِصًا",
+     "source": "research/sources/al-ajurrumiyya-src.txt:95",
+     "page": "14",
+     "words": [
+      {
+       "i": 1,
+       "w": "عَمْرًا",
+       "office": "مفعول"
+      },
+      {
+       "i": 2,
+       "w": "شَاخِصًا",
+       "office": "مفعول"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [
+       {
+        "i": 2,
+        "w": "شَاخِصًا",
+        "want": "مفعول",
+        "got": "اسْمٌ، مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ، نَعْتٌ."
+       }
+      ],
+      "endings": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "ajurrumiyya:76.x",
+   "notes": [],
+   "book": "الآجُرُّومِيَّة (ابن آجُرُّوم)",
+   "page": "12",
+   "source": "research/sources/al-ajurrumiyya-src.txt:76",
+   "ar": "المبتدأ: هو الاسم المرفوعُ العاري عن العوامل اللفظية.",
+   "en": "The mubtadaʾ is the noun in rafʿ that is free of spoken governors.",
+   "tr": "Mübtedâ, lafzî âmillerden uzak olan merfû isimdir.",
+   "examples": [
+    {
+     "s": "زَيْدٌ قَائِمٌ",
+     "source": "research/sources/al-ajurrumiyya-src.txt:77",
+     "page": "12",
+     "words": [
+      {
+       "i": 0,
+       "w": "زَيْدٌ",
+       "office": "مبتدا"
+      },
+      {
+       "i": 1,
+       "w": "قَائِمٌ",
+       "office": "خبر"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    },
+    {
+     "s": "الزَّيْدَانِ قَائِمَانِ",
+     "source": "research/sources/al-ajurrumiyya-src.txt:77",
+     "page": "12",
+     "words": [
+      {
+       "i": 0,
+       "w": "الزَّيْدَانِ",
+       "office": "مبتدا"
+      },
+      {
+       "i": 1,
+       "w": "قَائِمَانِ",
+       "office": "خبر"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": [
+       {
+        "i": 0,
+        "want": "الزَّيْدَانِ",
+        "got": "الزيدانُ",
+        "rule": "mubtada"
+       }
+      ]
+     }
+    },
+    {
+     "s": "الزَّيْدُونَ قَائِمُونَ",
+     "source": "research/sources/al-ajurrumiyya-src.txt:77",
+     "page": "12",
+     "words": [
+      {
+       "i": 0,
+       "w": "الزَّيْدُونَ",
+       "office": "مبتدا"
+      },
+      {
+       "i": 1,
+       "w": "قَائِمُونَ",
+       "office": "خبر"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": [
+       {
+        "i": 0,
+        "want": "الزَّيْدُونَ",
+        "got": "الزيدونُ",
+        "rule": "mubtada"
+       }
+      ]
+     }
+    },
+    {
+     "s": "أَنَا قَائِمٌ",
+     "source": "research/sources/al-ajurrumiyya-src.txt:83",
+     "page": "13",
+     "words": [
+      {
+       "i": 0,
+       "w": "أَنَا",
+       "office": "مبتدا"
+      },
+      {
+       "i": 1,
+       "w": "قَائِمٌ",
+       "office": "خبر"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    },
+    {
+     "s": "زَيْدٌ فِي الدَّارِ",
+     "source": "research/sources/al-ajurrumiyya-src.txt:86",
+     "page": "13",
+     "words": [
+      {
+       "i": 0,
+       "w": "زَيْدٌ",
+       "office": "مبتدا"
+      },
+      {
+       "i": 2,
+       "w": "الدَّارِ",
+       "office": "مجرور"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    },
+    {
+     "s": "زَيْدٌ عِنْدَكَ",
+     "source": "research/sources/al-ajurrumiyya-src.txt:86",
+     "page": "13",
+     "words": [
+      {
+       "i": 0,
+       "w": "زَيْدٌ",
+       "office": "مبتدا"
+      },
+      {
+       "i": 1,
+       "w": "عِنْدَكَ",
+       "office": "ظرف"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    },
+    {
+     "s": "زَيْدٌ قَامَ أَبُوهُ",
+     "source": "research/sources/al-ajurrumiyya-src.txt:86",
+     "page": "13",
+     "words": [
+      {
+       "i": 0,
+       "w": "زَيْدٌ",
+       "office": "مبتدا"
+      },
+      {
+       "i": 2,
+       "w": "أَبُوهُ",
+       "office": "فاعل"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "kafiya:170.x",
+   "notes": [],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "16",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:170",
+   "ar": "والخبر قد يكون جملة …",
+   "en": "The khabar may be a sentence …",
+   "tr": "Haber cümle olabilir …",
+   "examples": [
+    {
+     "s": "زَيْدٌ أَبُوهُ قَائِمٌ",
+     "source": "research/sources/al-kafiya-matn-shamela-src.txt:170",
+     "page": "16",
+     "words": [
+      {
+       "i": 0,
+       "w": "زَيْدٌ",
+       "office": "مبتدا"
+      },
+      {
+       "i": 1,
+       "w": "أَبُوهُ",
+       "office": "مبتدا"
+      },
+      {
+       "i": 2,
+       "w": "قَائِمٌ",
+       "office": "خبر"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    },
+    {
+     "s": "زَيْدٌ عَالِمٌ عَاقِلٌ",
+     "source": "research/sources/al-kafiya-matn-shamela-src.txt:177",
+     "page": "16",
+     "words": [
+      {
+       "i": 1,
+       "w": "عَالِمٌ",
+       "office": "خبر"
+      },
+      {
+       "i": 2,
+       "w": "عَاقِلٌ",
+       "office": "خبر"
+      }
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 2,
+        "w": "عَاقِلٌ",
+        "want": "خبر",
+        "got": "اسْمٌ، مُضَافٌ إِلَيْهِ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": []
+     }
+    },
+    {
+     "s": "فِي الدَّارِ رَجُلٌ",
+     "source": "research/sources/al-kafiya-matn-shamela-src.txt:168",
+     "page": "16",
+     "words": [
+      {
+       "i": 2,
+       "w": "رَجُلٌ",
+       "office": "مبتدا"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    },
+    {
+     "s": "مَا قَائِمٌ الزَّيْدَانِ",
+     "source": "research/sources/al-kafiya-matn-shamela-src.txt:159",
+     "page": "15",
+     "words": [
+      {
+       "i": 1,
+       "w": "قَائِمٌ",
+       "office": "مبتدا"
+      },
+      {
+       "i": 2,
+       "w": "الزَّيْدَانِ",
+       "office": "فاعل"
+      }
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 1,
+        "w": "قَائِمٌ",
+        "want": "مبتدا",
+        "got": "اسْمٌ، خَبَرٌ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": [
+       {
+        "i": 1,
+        "want": "قَائِمٌ",
+        "got": "قائمُ",
+        "rule": "khabar"
+       }
+      ]
+     }
+    },
+    {
+     "s": "أَقَائِمٌ الزَّيْدَانِ",
+     "source": "research/sources/al-kafiya-matn-shamela-src.txt:159",
+     "page": "15",
+     "words": [
+      {
+       "i": 0,
+       "w": "أَقَائِمٌ",
+       "office": "مبتدا"
+      },
+      {
+       "i": 1,
+       "w": "الزَّيْدَانِ",
+       "office": "فاعل"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": [
+       {
+        "i": 0,
+        "want": "أَقَائِمٌ",
+        "got": "أقائمُ",
+        "rule": "mubtada"
+       }
+      ]
+     }
+    },
+    {
+     "s": "أَيْنَ زَيْدٌ",
+     "source": "research/sources/al-kafiya-matn-shamela-src.txt:175",
+     "page": "16",
+     "words": [
+      {
+       "i": 0,
+       "w": "أَيْنَ",
+       "office": "خبر"
+      },
+      {
+       "i": 1,
+       "w": "زَيْدٌ",
+       "office": "مبتدا"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "ajurrumiyya:91.x",
+   "notes": [],
+   "book": "الآجُرُّومِيَّة (ابن آجُرُّوم)",
+   "page": "13",
+   "source": "research/sources/al-ajurrumiyya-src.txt:91",
+   "ar": "فأما كان وأخواتها …",
+   "en": "As for kāna and its sisters …",
+   "tr": "Kâne ve kardeşlerine gelince …",
+   "examples": [
+    {
+     "s": "كَانَ زَيْدٌ قَائِمًا",
+     "source": "research/sources/al-ajurrumiyya-src.txt:91",
+     "page": "13",
+     "words": [
+      {
+       "i": 1,
+       "w": "زَيْدٌ",
+       "office": "اسم كان"
+      },
+      {
+       "i": 2,
+       "w": "قَائِمًا",
+       "office": "خبر"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "ajurrumiyya:94.x",
+   "notes": [],
+   "book": "الآجُرُّومِيَّة (ابن آجُرُّوم)",
+   "page": "14",
+   "source": "research/sources/al-ajurrumiyya-src.txt:94",
+   "ar": "وأما إنَّ وأخواتُها فإنها تَنصِبُ الاسمَ وتَرفَعُ الخَبَرَ …",
+   "en": "As for inna and its sisters, they put the ism in naṣb and the khabar in rafʿ …",
+   "tr": "İnne ve kardeşleri ismi nasb, haberi ref eder …",
+   "examples": [
+    {
+     "s": "إِنَّ زَيْدًا قَائِمٌ",
+     "source": "research/sources/al-ajurrumiyya-src.txt:94",
+     "page": "14",
+     "words": [
+      {
+       "i": 1,
+       "w": "زَيْدًا",
+       "office": "اسم"
+      },
+      {
+       "i": 2,
+       "w": "قَائِمٌ",
+       "office": "خبر"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    },
+    {
+     "s": "لَيْتَ عَمْرًا شَاخِصٌ",
+     "source": "research/sources/al-ajurrumiyya-src.txt:94",
+     "page": "14",
+     "words": [
+      {
+       "i": 1,
+       "w": "عَمْرًا",
+       "office": "اسم"
+      },
+      {
+       "i": 2,
+       "w": "شَاخِصٌ",
+       "office": "خبر"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [
+       {
+        "i": 2,
+        "w": "شَاخِصٌ",
+        "want": "خبر",
+        "got": "اسْمٌ، مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ."
+       }
+      ],
+      "endings": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "ajurrumiyya:127.x",
+   "notes": [],
+   "book": "الآجُرُّومِيَّة (ابن آجُرُّوم)",
+   "page": "17",
+   "source": "research/sources/al-ajurrumiyya-src.txt:127",
+   "ar": "وهو الاسمُ المنصوب الذي يقَعُ بِهِ الفِعل …",
+   "en": "It is the noun in naṣb upon which the verb falls …",
+   "tr": "O, fiilin üzerine düştüğü mansûb isimdir …",
+   "examples": [
+    {
+     "s": "رَكِبْتُ الْفَرَسَ",
+     "source": "research/sources/al-ajurrumiyya-src.txt:127",
+     "page": "17",
+     "words": [
+      {
+       "i": 1,
+       "w": "الْفَرَسَ",
+       "office": "مفعول به"
+      }
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 1,
+        "w": "الْفَرَسَ",
+        "want": "مفعول به",
+        "got": "اسْمٌ، وَالظَّاهِرُ أَنَّهُ فَاعِلٌ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "ajurrumiyya:138.x",
+   "notes": [],
+   "book": "الآجُرُّومِيَّة (ابن آجُرُّوم)",
+   "page": "18",
+   "source": "research/sources/al-ajurrumiyya-src.txt:138",
+   "ar": "واِنْ وافَقَ معنى فعلِهِ دون لفظِهِ فهو معنويٌّ …",
+   "en": "If it agrees with its verb in meaning, not in letters, it is one of meaning …",
+   "tr": "Fiiline lafızda değil manada uyarsa manevîdir …",
+   "examples": [
+    {
+     "s": "جَلَسْتُ قُعُودًا",
+     "source": "research/sources/al-ajurrumiyya-src.txt:138",
+     "page": "18",
+     "words": [
+      {
+       "i": 1,
+       "w": "قُعُودًا",
+       "office": "مفعول مطلق"
+      }
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 1,
+        "w": "قُعُودًا",
+        "want": "مفعول مطلق",
+        "got": "اسْمٌ، مَنْصُوبٌ، وَالْأَلِفُ عِوَضٌ مِنَ التَّنْوِينِ فِي الْوَقْفِ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": []
+     }
+    },
+    {
+     "s": "قُمْتُ وُقُوفًا",
+     "source": "research/sources/al-ajurrumiyya-src.txt:138",
+     "page": "18",
+     "words": [
+      {
+       "i": 1,
+       "w": "وُقُوفًا",
+       "office": "مفعول مطلق"
+      }
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 1,
+        "w": "وُقُوفًا",
+        "want": "مفعول مطلق",
+        "got": "اسْمٌ، مَنْصُوبٌ، وَالْأَلِفُ عِوَضٌ مِنَ التَّنْوِينِ فِي الْوَقْفِ."
+       }
+      ],
+      "officesVowelled": [
+       {
+        "i": 1,
+        "w": "وُقُوفًا",
+        "want": "مفعول مطلق",
+        "got": "اسْمٌ، مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ."
+       }
+      ],
+      "endings": []
+     }
+    },
+    {
+     "s": "قَتَلْتُهُ قَتْلًا",
+     "source": "research/sources/al-ajurrumiyya-src.txt:137",
+     "page": "18",
+     "words": [
+      {
+       "i": 1,
+       "w": "قَتْلًا",
+       "office": "مفعول مطلق"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "ajurrumiyya:147.x",
+   "notes": [],
+   "book": "الآجُرُّومِيَّة (ابن آجُرُّوم)",
+   "page": "19",
+   "source": "research/sources/al-ajurrumiyya-src.txt:147",
+   "ar": "الحال هو: الاسم المنصوب, المُفَسِّرُ لما انْبَهَمَ من الهَيْئاتِ …",
+   "en": "The ḥāl is the noun in naṣb that explains what was unclear of the manner …",
+   "tr": "Hâl, durumlardan müphem kalanı açıklayan mansûb isimdir …",
+   "examples": [
+    {
+     "s": "جَاءَ زَيْدٌ رَاكِبًا",
+     "source": "research/sources/al-ajurrumiyya-src.txt:147",
+     "page": "19",
+     "words": [
+      {
+       "i": 2,
+       "w": "رَاكِبًا",
+       "office": "حال"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    },
+    {
+     "s": "رَكِبْتُ الْفَرَسَ مُسْرَجًا",
+     "source": "research/sources/al-ajurrumiyya-src.txt:147",
+     "page": "19",
+     "words": [
+      {
+       "i": 2,
+       "w": "مُسْرَجًا",
+       "office": "حال"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    },
+    {
+     "s": "لَقِيتُ عَبْدَ اللهِ رَاكِبًا",
+     "source": "research/sources/al-ajurrumiyya-src.txt:147",
+     "page": "19",
+     "words": [
+      {
+       "i": 3,
+       "w": "رَاكِبًا",
+       "office": "حال"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "kafiya:311.x",
+   "notes": [],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "24",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:311",
+   "ar": "الحال: ما يبيّن هيئة الفاعل أو المفعول به لفظا أو معنى …",
+   "en": "The ḥāl: what shows the manner of the doer or of the object, in wording or in sense …",
+   "tr": "Hâl: fâilin yahut mef'ûlün bihin durumunu lafızda veya manada bildirendir …",
+   "examples": [
+    {
+     "s": "ضَرَبْتُ زَيْدًا قَائِمًا",
+     "source": "research/sources/al-kafiya-matn-shamela-src.txt:311",
+     "page": "24",
+     "words": [
+      {
+       "i": 2,
+       "w": "قَائِمًا",
+       "office": "حال"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    },
+    {
+     "s": "زَيْدٌ فِي الدَّارِ قَائِمًا",
+     "source": "research/sources/al-kafiya-matn-shamela-src.txt:311",
+     "page": "24",
+     "words": [
+      {
+       "i": 3,
+       "w": "قَائِمًا",
+       "office": "حال"
+      }
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 3,
+        "w": "قَائِمًا",
+        "want": "حال",
+        "got": "اسْمٌ، وَعَلَامَتُهُ مُقَدَّرَةٌ، خَبَرٌ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": []
+     }
+    },
+    {
+     "s": "هٰذَا زَيْدٌ قَائِمًا",
+     "source": "research/sources/al-kafiya-matn-shamela-src.txt:311",
+     "page": "24",
+     "words": [
+      {
+       "i": 1,
+       "w": "زَيْدٌ",
+       "office": "خبر"
+      },
+      {
+       "i": 2,
+       "w": "قَائِمًا",
+       "office": "حال"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "ajurrumiyya:158.x",
+   "notes": [],
+   "book": "الآجُرُّومِيَّة (ابن آجُرُّوم)",
+   "page": "20",
+   "source": "research/sources/al-ajurrumiyya-src.txt:158",
+   "ar": "فالمستثنى بإلا يُنصَبُ إذا كان الكلامُ تاماً موجَبَاً …",
+   "en": "What is excepted with illā is in naṣb when the speech is complete and affirmative …",
+   "tr": "İllâ ile müstesnâ, söz tam ve müsbet olunca mansûb olur …",
+   "examples": [
+    {
+     "s": "قَامَ الْقَوْمُ إِلَّا زَيْدًا",
+     "source": "research/sources/al-ajurrumiyya-src.txt:158",
+     "page": "20",
+     "words": [
+      {
+       "i": 3,
+       "w": "زَيْدًا",
+       "office": "مستثني"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    },
+    {
+     "s": "خَرَجَ النَّاسُ إِلَّا عَمْرًا",
+     "source": "research/sources/al-ajurrumiyya-src.txt:158",
+     "page": "20",
+     "words": [
+      {
+       "i": 3,
+       "w": "عَمْرًا",
+       "office": "مستثني"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "ajurrumiyya:160.x",
+   "notes": [],
+   "book": "الآجُرُّومِيَّة (ابن آجُرُّوم)",
+   "page": "20",
+   "source": "research/sources/al-ajurrumiyya-src.txt:160",
+   "ar": "وإن كان الكلامُ ناقِصَاً كان على حَسَبِ العوامل …",
+   "en": "If the speech is incomplete it follows the governors …",
+   "tr": "Söz eksikse âmillere göre olur …",
+   "examples": [
+    {
+     "s": "مَا قَامَ إِلَّا زَيْدٌ",
+     "source": "research/sources/al-ajurrumiyya-src.txt:160",
+     "page": "20",
+     "words": [
+      {
+       "i": 3,
+       "w": "زَيْدٌ",
+       "office": "فاعل"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    },
+    {
+     "s": "مَا ضَرَبْتُ إِلَّا زَيْدًا",
+     "source": "research/sources/al-ajurrumiyya-src.txt:160",
+     "page": "20",
+     "words": [
+      {
+       "i": 3,
+       "w": "زَيْدًا",
+       "office": "مفعول"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": [
+       {
+        "i": 1,
+        "want": "ضَرَبْتُ",
+        "got": "ضُرِبَتْ",
+        "rule": "mazi"
+       }
+      ]
+     }
+    },
+    {
+     "s": "مَا مَرَرْتُ إِلَّا بِزَيْدٍ",
+     "source": "research/sources/al-ajurrumiyya-src.txt:160",
+     "page": "20",
+     "words": [
+      {
+       "i": 3,
+       "w": "بِزَيْدٍ",
+       "office": "مجرور"
+      }
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 3,
+        "w": "بِزَيْدٍ",
+        "want": "مجرور",
+        "got": "اسْمٌ، فَاعِلٌ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": [
+       {
+        "i": 3,
+        "want": "بِزَيْدٍ",
+        "got": "بزيدٌ",
+        "rule": "fail"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "ajurrumiyya:166.x",
+   "notes": [],
+   "book": "الآجُرُّومِيَّة (ابن آجُرُّوم)",
+   "page": "21",
+   "source": "research/sources/al-ajurrumiyya-src.txt:166",
+   "ar": "اِعلم أَنَّ \"لا\" تَنصِبُ النَّكِراتِ بغير تنوين إذا باشَرَت النكرةَ ولم تَتَكرَّر \"لا\" …",
+   "en": "Know that «lā» puts indefinite nouns in naṣb without tanwīn when it stands right before the noun and is not repeated …",
+   "tr": "Bil ki «lâ», nekreye bitişik olup tekrarlanmadıkça nekreleri tenvînsiz nasb eder …",
+   "examples": [
+    {
+     "s": "لَا رَجُلَ فِي الدَّارِ",
+     "source": "research/sources/al-ajurrumiyya-src.txt:166",
+     "page": "21",
+     "words": [
+      {
+       "i": 1,
+       "w": "رَجُلَ",
+       "office": "اسم لا"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "ajurrumiyya:167.x",
+   "notes": [],
+   "book": "الآجُرُّومِيَّة (ابن آجُرُّوم)",
+   "page": "21",
+   "source": "research/sources/al-ajurrumiyya-src.txt:167",
+   "ar": "فإن لم تباشِرها وجَبَ الرفعُ ووَجَب تَكرارُ \"لا\" …",
+   "en": "If it does not stand right before it, rafʿ is a must and «lā» must be repeated …",
+   "tr": "Ona bitişik değilse ref ve «lâ»nın tekrarı vâcibdir …",
+   "examples": [
+    {
+     "s": "لَا فِي الدَّارِ رَجُلٌ وَلَا امْرَأَةٌ",
+     "source": "research/sources/al-ajurrumiyya-src.txt:167",
+     "page": "21",
+     "words": [
+      {
+       "i": 3,
+       "w": "رَجُلٌ",
+       "office": "مبتدا"
+      },
+      {
+       "i": 5,
+       "w": "امْرَأَةٌ",
+       "office": "معطوف"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "kafiya:229.x",
+   "notes": [],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "19",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:229",
+   "ar": "وينصب ما سواهما …",
+   "en": "What is other than these two is in naṣb …",
+   "tr": "Bu ikisinin dışındakiler mansûbdur …",
+   "examples": [
+    {
+     "s": "يَا عَبْدَ اللهِ",
+     "source": "research/sources/al-kafiya-matn-shamela-src.txt:229",
+     "page": "19",
+     "words": [
+      {
+       "i": 1,
+       "w": "عَبْدَ",
+       "office": "منادي"
+      },
+      {
+       "i": 2,
+       "w": "اللهِ",
+       "office": "مضاف اليه"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    },
+    {
+     "s": "يَا طَالِعًا جَبَلًا",
+     "source": "research/sources/al-kafiya-matn-shamela-src.txt:229",
+     "page": "19",
+     "words": [
+      {
+       "i": 1,
+       "w": "طَالِعًا",
+       "office": "منادي"
+      },
+      {
+       "i": 2,
+       "w": "جَبَلًا",
+       "office": "مفعول"
+      }
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 2,
+        "w": "جَبَلًا",
+        "want": "مفعول",
+        "got": "اسْمٌ، مَنْصُوبٌ، وَالْأَلِفُ عِوَضٌ مِنَ التَّنْوِينِ فِي الْوَقْفِ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "ajurrumiyya:178.x",
+   "notes": [],
+   "book": "الآجُرُّومِيَّة (ابن آجُرُّوم)",
+   "page": "22",
+   "source": "research/sources/al-ajurrumiyya-src.txt:178",
+   "ar": "وهو: الاسم المنصوب الذي يُذكَرُ بياناً لسبب وقوع الفعل …",
+   "en": "It is the noun in naṣb that is named to make clear the cause of the deed …",
+   "tr": "O, fiilin meydana gelme sebebini açıklamak için anılan mansûb isimdir …",
+   "examples": [
+    {
+     "s": "قَامَ زَيْدٌ إِجْلَالًا لِعَمْرٍو",
+     "source": "research/sources/al-ajurrumiyya-src.txt:178",
+     "page": "22",
+     "words": [
+      {
+       "i": 2,
+       "w": "إِجْلَالًا",
+       "office": "لاجله"
+      }
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 2,
+        "w": "إِجْلَالًا",
+        "want": "لاجله",
+        "got": "اسْمٌ، وَعَلَامَتُهُ مُقَدَّرَةٌ، مَفْعُولٌ بِهِ، وَهُوَ مُضَافٌ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": []
+     }
+    },
+    {
+     "s": "قَصَدْتُكَ ابْتِغَاءَ مَعْرُوفِكَ",
+     "source": "research/sources/al-ajurrumiyya-src.txt:178",
+     "page": "22",
+     "words": [
+      {
+       "i": 1,
+       "w": "ابْتِغَاءَ",
+       "office": "لاجله"
+      },
+      {
+       "i": 2,
+       "w": "مَعْرُوفِكَ",
+       "office": "مضاف اليه"
+      }
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 1,
+        "w": "ابْتِغَاءَ",
+        "want": "لاجله",
+        "got": "اسْمٌ، فَاعِلٌ، وَهُوَ مُضَافٌ."
+       }
+      ],
+      "officesVowelled": [
+       {
+        "i": 1,
+        "w": "ابْتِغَاءَ",
+        "want": "لاجله",
+        "got": "اسْمٌ، مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ، حَالٌ، وَهُوَ مُضَافٌ."
+       }
+      ],
+      "endings": [
+       {
+        "i": 1,
+        "want": "ابْتِغَاءَ",
+        "got": "ابتغاءُ",
+        "rule": "fail"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "ajurrumiyya:182.x",
+   "notes": [],
+   "book": "الآجُرُّومِيَّة (ابن آجُرُّوم)",
+   "page": "22",
+   "source": "research/sources/al-ajurrumiyya-src.txt:182",
+   "ar": "وهو: الاسم المنصوب الذي يُذكَرُ لبيان مَن فُعِلَ معه الفعل …",
+   "en": "It is the noun in naṣb that is named to make clear with whom the deed was done …",
+   "tr": "O, fiilin kiminle beraber yapıldığını açıklamak için anılan mansûb isimdir …",
+   "examples": [
+    {
+     "s": "جَاءَ الْأَمِيرُ وَالْجَيْشَ",
+     "source": "research/sources/al-ajurrumiyya-src.txt:182",
+     "page": "22",
+     "words": [
+      {
+       "i": 2,
+       "w": "وَالْجَيْشَ",
+       "office": "معه"
+      }
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 2,
+        "w": "وَالْجَيْشَ",
+        "want": "معه",
+        "got": "اسْمٌ، مَعْطُوفٌ."
+       }
+      ],
+      "officesVowelled": [
+       {
+        "i": 2,
+        "w": "وَالْجَيْشَ",
+        "want": "معه",
+        "got": "اسْمٌ، مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ، مَعْطُوفٌ."
+       }
+      ],
+      "endings": [
+       {
+        "i": 2,
+        "want": "وَالْجَيْشَ",
+        "got": "والجيشُ",
+        "rule": "atf"
+       }
+      ]
+     }
+    },
+    {
+     "s": "اِسْتَوَى الْمَاءُ وَالْخَشَبَةَ",
+     "source": "research/sources/al-ajurrumiyya-src.txt:182",
+     "page": "22",
+     "words": [
+      {
+       "i": 2,
+       "w": "وَالْخَشَبَةَ",
+       "office": "معه"
+      }
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 2,
+        "w": "وَالْخَشَبَةَ",
+        "want": "معه",
+        "got": "اسْمٌ، مَعْطُوفٌ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": [
+       {
+        "i": 2,
+        "want": "وَالْخَشَبَةَ",
+        "got": "والخشبةُ",
+        "rule": "atf"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "ajurrumiyya:193.x",
+   "notes": [],
+   "book": "الآجُرُّومِيَّة (ابن آجُرُّوم)",
+   "page": "23",
+   "source": "research/sources/al-ajurrumiyya-src.txt:193",
+   "ar": "وأما ما يُخفَضُ بالإضافة …",
+   "en": "As for what is put in jarr by annexation …",
+   "tr": "İzafetle mecrûr olana gelince …",
+   "examples": [
+    {
+     "s": "غُلَامُ زَيْدٍ",
+     "source": "research/sources/al-ajurrumiyya-src.txt:193",
+     "page": "23",
+     "words": [
+      {
+       "i": 1,
+       "w": "زَيْدٍ",
+       "office": "مضاف اليه"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    },
+    {
+     "s": "ثَوْبُ خَزٍّ",
+     "source": "research/sources/al-ajurrumiyya-src.txt:193",
+     "page": "23",
+     "words": [
+      {
+       "i": 1,
+       "w": "خَزٍّ",
+       "office": "مضاف اليه"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    },
+    {
+     "s": "بَابُ سَاجٍ",
+     "source": "research/sources/al-ajurrumiyya-src.txt:193",
+     "page": "23",
+     "words": [
+      {
+       "i": 1,
+       "w": "سَاجٍ",
+       "office": "مضاف اليه"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    },
+    {
+     "s": "خَاتَمُ حَدِيدٍ",
+     "source": "research/sources/al-ajurrumiyya-src.txt:193",
+     "page": "23",
+     "words": [
+      {
+       "i": 1,
+       "w": "حَدِيدٍ",
+       "office": "مضاف اليه"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": [
+       {
+        "i": 0,
+        "want": "خَاتَمُ",
+        "got": "خاتمٌ",
+        "rule": "mubtada"
+       },
+       {
+        "i": 1,
+        "want": "حَدِيدٍ",
+        "got": "حديدٌ",
+        "rule": "nat"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "kafiya:360.x",
+   "notes": [],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "26",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:360",
+   "ar": "المنصوب ب‍ (لا) الّتي لنفي الجنس: هو المسند إليه بعد دخولها، يليها نكرة مضافا أو مشبّها به …",
+   "en": "What is put in naṣb by the lā that denies the kind: that to which something is ascribed after it has come in, when it follows it as an indefinite noun, a muḍāf or like one …",
+   "tr": "Cinsi nefyeden lâ'nın nasb ettiği: lâ girdikten sonra kendisine isnad edilen, ona bitişik, nekre, muzâf yahut benzeri olan kelimedir …",
+   "examples": [
+    {
+     "s": "لَا غُلَامَ رَجُلٍ",
+     "source": "research/sources/al-kafiya-matn-shamela-src.txt:360",
+     "page": "26",
+     "words": [
+      {
+       "i": 1,
+       "w": "غُلَامَ",
+       "office": "اسم لا"
+      },
+      {
+       "i": 2,
+       "w": "رَجُلٍ",
+       "office": "مضاف اليه"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    },
+    {
+     "s": "لَا عِشْرِينَ دِرْهَمًا لَكَ",
+     "source": "research/sources/al-kafiya-matn-shamela-src.txt:360",
+     "page": "26",
+     "words": [
+      {
+       "i": 1,
+       "w": "عِشْرِينَ",
+       "office": "اسم لا"
+      },
+      {
+       "i": 2,
+       "w": "دِرْهَمًا",
+       "office": "تمييز"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": [
+       {
+        "i": 2,
+        "want": "دِرْهَمًا",
+        "got": "درَّهُمَا",
+        "rule": "tamyiz"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "kafiya:300.x",
+   "notes": [],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "23",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:300",
+   "ar": "المفعول له: هو ما فعل لأجله فعل مذكور …",
+   "en": "The mafʿūl lahu: that for whose sake a mentioned deed was done …",
+   "tr": "Mef'ûlün leh: anılan fiilin kendisi için yapıldığı şeydir …",
+   "examples": [
+    {
+     "s": "ضَرَبْتُهُ تَأْدِيبًا",
+     "source": "research/sources/al-kafiya-matn-shamela-src.txt:300",
+     "page": "23",
+     "words": [
+      {
+       "i": 1,
+       "w": "تَأْدِيبًا",
+       "office": "لاجله"
+      }
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 1,
+        "w": "تَأْدِيبًا",
+        "want": "لاجله",
+        "got": "اسْمٌ، وَعَلَامَتُهُ مُقَدَّرَةٌ، تَمْيِيزٌ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "kafiya:203.x",
+   "notes": [],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "18",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:203",
+   "ar": "وقد يكون بغير لفظه …",
+   "en": "It may be of other letters …",
+   "tr": "Başka lafızdan olabilir …",
+   "examples": [
+    {
+     "s": "قَعَدْتُ جُلُوسًا",
+     "source": "research/sources/al-kafiya-matn-shamela-src.txt:203",
+     "page": "18",
+     "words": [
+      {
+       "i": 1,
+       "w": "جُلُوسًا",
+       "office": "مفعول مطلق"
+      }
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 1,
+        "w": "جُلُوسًا",
+        "want": "مفعول مطلق",
+        "got": "اسْمٌ، مَنْصُوبٌ، وَالْأَلِفُ عِوَضٌ مِنَ التَّنْوِينِ فِي الْوَقْفِ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "kafiya:343.x",
+   "notes": [],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "25",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:343",
+   "ar": "ويعرب على حسب العوامل إذا كان المستثنى منه غير مذكور …",
+   "en": "It takes its case from the governors when what it is excepted from is not named …",
+   "tr": "Müstesnâ minh anılmamışsa âmillere göre i'rablanır …",
+   "examples": [
+    {
+     "s": "مَا ضَرَبَنِي إِلَّا زَيْدٌ",
+     "source": "research/sources/al-kafiya-matn-shamela-src.txt:343",
+     "page": "25",
+     "words": [
+      {
+       "i": 3,
+       "w": "زَيْدٌ",
+       "office": "فاعل"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "kafiya:193.x",
+   "notes": [],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "17",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:193",
+   "ar": "اسم (ما) و (لا) المشبّهتين …",
+   "en": "The ism of the mā and lā that are like «laysa» …",
+   "tr": "«Leyse»ye benzeyen mâ ve lâ'nın ismi …",
+   "examples": [
+    {
+     "s": "مَا زَيْدٌ قَائِمًا",
+     "source": "research/sources/al-kafiya-matn-shamela-src.txt:194",
+     "page": "17",
+     "words": [
+      {
+       "i": 1,
+       "w": "زَيْدٌ",
+       "office": "اسم"
+      },
+      {
+       "i": 2,
+       "w": "قَائِمًا",
+       "office": "خبر"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "kafiya:536.x",
+   "notes": [],
+   "book": "الكافية (ابن الحاجب)",
+   "page": "35",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:536",
+   "ar": "أسماء الأفعال: ما كان بمعنى الأمر أو الماضي …",
+   "en": "The nouns of verb: what has the sense of a command or of a past verb …",
+   "tr": "İsm-i fiiller: emir yahut mâzî manasında olanlardır …",
+   "examples": [
+    {
+     "s": "رُوَيْدَ زَيْدًا",
+     "source": "research/sources/al-kafiya-matn-shamela-src.txt:536",
+     "page": "35",
+     "words": [
+      {
+       "i": 1,
+       "w": "زَيْدًا",
+       "office": "مفعول"
+      }
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
+    },
+    {
+     "s": "هَيْهَاتَ ذَاكَ",
+     "source": "research/sources/al-kafiya-matn-shamela-src.txt:536",
+     "page": "35",
+     "words": [
+      {
+       "i": 1,
+       "w": "ذَاكَ",
+       "office": "فاعل"
+      }
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 1,
+        "w": "ذَاكَ",
+        "want": "فاعل",
+        "got": "اسْمُ إِشَارَةٍ، مَبْنِيٌّ عَلَى السُّكُونِ، وَالْكَافُ حَرْفُ خِطَابٍ."
+       }
+      ],
+      "officesVowelled": [
+       {
+        "i": 1,
+        "w": "ذَاكَ",
+        "want": "فاعل",
+        "got": "اسْمُ إِشَارَةٍ، مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْكَافُ حَرْفُ خِطَابٍ."
+       }
+      ],
+      "endings": []
+     }
+    }
+   ]
+  }
+ ],
+ "ours": [
+  {
+   "note": "afal-al-madh-wal-dhamm-fil-kafiya",
+   "s": "نِعْمَ الرَّجُلُ زَيْدٌ",
+   "engine": []
+  },
+  {
+   "note": "afal-al-madh-wal-dhamm-fil-kafiya",
+   "s": "نِعْمَتِ الْمَرْأَةُ هِنْدٌ",
+   "engine": []
+  },
+  {
+   "note": "afal-al-madh-wal-dhamm-fil-kafiya",
+   "s": "حَبَّذَا الزَّيْدَانِ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "الزَّيْدَانِ",
+     "got": "الزيدانُ",
+     "rule": "fail"
+    }
+   ]
+  },
+  {
+   "note": "afal-al-muqaraba-fil-kafiya",
+   "s": "عَسَى زَيْدٌ أَنْ يَخْرُجَ",
+   "engine": []
+  },
+  {
+   "note": "afal-al-muqaraba-fil-kafiya",
+   "s": "طَفِقَ زَيْدٌ يَفْعَلُ",
+   "engine": []
+  },
+  {
+   "note": "afal-al-muqaraba",
+   "s": "كَادَ زَيْدٌ يَخْرُجُ",
+   "engine": []
+  },
+  {
+   "note": "afal-khamsa",
+   "s": "لَمْ يَفْعَلُوا",
+   "engine": []
+  },
+  {
+   "note": "afal-khamsa",
+   "s": "أَنْتِ تَفْعَلِينَ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "تَفْعَلِينَ",
+     "got": "تفعلَيْنِ",
+     "rule": "khabar"
+    }
+   ]
+  },
+  {
+   "note": "afal-tasyir",
+   "s": "يُصَيِّرُ الْقَلِيلَ كَثِيرًا",
+   "engine": [
+    {
+     "i": 1,
+     "want": "الْقَلِيلَ",
+     "got": "القليلُ",
+     "rule": "kanaIsm"
+    }
+   ]
+  },
+  {
+   "note": "al-afal-al-naqisa-fil-kafiya",
+   "s": "كَانَ زَيْدٌ قَائِمًا",
+   "engine": []
+  },
+  {
+   "note": "al-afal-al-naqisa-fil-kafiya",
+   "s": "كَانَتِ الْكَائِنَةُ",
+   "engine": []
+  },
+  {
+   "note": "al-afal-al-naqisa-fil-kafiya",
+   "s": "مَا زَالَ زَيْدٌ قَائِمًا",
+   "engine": []
+  },
+  {
+   "note": "al-amil-al-manawi",
+   "s": "زَيْدٌ قَائِمٌ",
+   "engine": []
+  },
+  {
+   "note": "al-amil-al-manawi",
+   "s": "زَيْدٌ يَضْرِبُ",
+   "engine": []
+  },
+  {
+   "note": "al-amil-al-manawi",
+   "s": "لَنْ يَضْرِبَ",
+   "engine": []
+  },
+  {
+   "note": "al-atf-bil-huruf-wa-ahkamuh",
+   "s": "ضَرَبْتُ أَنَا وَزَيْدٌ",
+   "engine": [
+    {
+     "i": 2,
+     "want": "وَزَيْدٌ",
+     "got": "وزيدًا",
+     "rule": "maful"
+    }
+   ]
+  },
+  {
+   "note": "al-atf-bil-huruf-wa-ahkamuh",
+   "s": "مَرَرْتُ بِكَ وَبِزَيْدٍ",
+   "engine": []
+  },
+  {
+   "note": "al-atf-bil-huruf-wa-ahkamuh",
+   "s": "ضَرَبَ زَيْدٌ عَمْرًا وَبَكْرٌ خَالِدًا",
+   "engine": [
+    {
+     "i": 3,
+     "want": "وَبَكْرٌ",
+     "got": "وبكرًا",
+     "rule": "atf"
+    }
+   ]
+  },
+  {
+   "note": "al-badal-wa-aqsamuh-wa-atf-al-bayan",
+   "s": "بِالنَّاصِيَةِ نَاصِيَةٍ كَاذِبَةٍ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "نَاصِيَةٍ",
+     "got": "ناصيةٌ",
+     "rule": "mubtada"
+    },
+    {
+     "i": 2,
+     "want": "كَاذِبَةٍ",
+     "got": "كاذبةٌ",
+     "rule": "nat"
+    }
+   ]
+  },
+  {
+   "note": "al-badal-wa-aqsamuh-wa-atf-al-bayan",
+   "s": "ضَرَبْتُهُ زَيْدًا",
+   "engine": []
+  },
+  {
+   "note": "al-badal-wa-aqsamuh-wa-atf-al-bayan",
+   "s": "رَأَيْتُ رَجُلًا بَلْ حِمَارًا",
+   "engine": []
+  },
+  {
+   "note": "al-badal-wa-aqsamuh-wa-atf-al-bayan",
+   "s": "جَاءَنِي زَيْدٌ أَخُوكَ",
+   "engine": []
+  },
+  {
+   "note": "al-bariz-al-muttasil",
+   "s": "لَا تَضْرِبِي",
+   "engine": []
+  },
+  {
+   "note": "al-fa-fi-jawab-al-shart",
+   "s": "إِنْ ضَرَبْتَ فَأَنْتَ مَضْرُوبٌ",
+   "engine": []
+  },
+  {
+   "note": "al-fa-fi-jawab-al-shart",
+   "s": "إِنْ ضَرَبَكَ زَيْدٌ فَاضْرِبْهُ",
+   "engine": []
+  },
+  {
+   "note": "al-fa-fi-khabar-al-mubtada",
+   "s": "أَمَّا زَيْدٌ فَمُنْطَلِقٌ",
+   "engine": []
+  },
+  {
+   "note": "al-fa-fi-khabar-al-mubtada",
+   "s": "زَيْدٌ مُنْطَلِقٌ",
+   "engine": []
+  },
+  {
+   "note": "al-fa-fi-khabar-al-mubtada",
+   "s": "إِنَّ الَّذِي يَأْتِينِي فَلَهُ دِرْهَمٌ",
+   "engine": [
+    {
+     "i": 4,
+     "want": "دِرْهَمٌ",
+     "got": "درُّهُمْ",
+     "rule": "mubtada"
+    }
+   ]
+  },
+  {
+   "note": "al-fail-al-mudmar-al-mustatir-wujuban",
+   "s": "أَضْرِبُ زَيْدًا",
+   "engine": []
+  },
+  {
+   "note": "al-fail-al-mudmar-al-mustatir-wujuban",
+   "s": "زَيْدٌ أَفْضَلُ مِنْ عَمْرٍو",
+   "engine": []
+  },
+  {
+   "note": "al-fail-al-mudmar-al-mustatir-wujuban",
+   "s": "جَاءَنِي الْقَوْمُ عَدَا زَيْدًا",
+   "engine": []
+  },
+  {
+   "note": "al-fail-al-muzhar-wa-tanith-amilih",
+   "s": "ضَرَبَ الزَّيْدُونَ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "الزَّيْدُونَ",
+     "got": "الزيدونُ",
+     "rule": "fail"
+    }
+   ]
+  },
+  {
+   "note": "al-fail-al-muzhar-wa-tanith-amilih",
+   "s": "ضَرَبَتْ هِنْدٌ",
+   "engine": [
+    {
+     "i": 0,
+     "want": "ضَرَبَتْ",
+     "got": "ضَرَبْتُ",
+     "rule": "mazi"
+    },
+    {
+     "i": 1,
+     "want": "هِنْدٌ",
+     "got": "هندًا",
+     "rule": "maful"
+    }
+   ]
+  },
+  {
+   "note": "al-fail-al-muzhar-wa-tanith-amilih",
+   "s": "الرِّجَالُ جَاءَتْ أَوْ جَاؤُوا",
+   "engine": []
+  },
+  {
+   "note": "al-fil-al-tamm-wal-naqis",
+   "s": "كَانَ زَيْدٌ عَالِمًا",
+   "engine": []
+  },
+  {
+   "note": "al-fil-al-tamm-wal-naqis",
+   "s": "أَعْلَمَ زَيْدٌ عَمْرًا بَكْرًا فَاضِلًا",
+   "engine": [
+    {
+     "i": 0,
+     "want": "أَعْلَمَ",
+     "got": "أعلمُ",
+     "rule": "mubtada"
+    },
+    {
+     "i": 1,
+     "want": "زَيْدٌ",
+     "got": "زيدٍ",
+     "rule": "mudafIlayh"
+    }
+   ]
+  },
+  {
+   "note": "al-fil-wal-madi-wal-mudari-fil-kafiya",
+   "s": "لَمْ يَضْرِبَا",
+   "engine": []
+  },
+  {
+   "note": "al-fil-wal-madi-wal-mudari-fil-kafiya",
+   "s": "قَدْ يَصْدُقُ",
+   "engine": []
+  },
+  {
+   "note": "al-ghayat-wa-baqiyyat-al-zuruf-al-mabniyya",
+   "s": "مِنْ قَبْلُ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "قَبْلُ",
+     "got": "قبلٍ",
+     "rule": "jarr"
+    }
+   ]
+  },
+  {
+   "note": "al-ghayat-wa-baqiyyat-al-zuruf-al-mabniyya",
+   "s": "حَيْثُ زَيْدٌ جَالِسٌ",
+   "engine": []
+  },
+  {
+   "note": "al-ghayat-wa-baqiyyat-al-zuruf-al-mabniyya",
+   "s": "مَا رَأَيْتُهُ قَطُّ",
+   "engine": []
+  },
+  {
+   "note": "al-ghayat-wa-baqiyyat-al-zuruf-al-mabniyya",
+   "s": "يَوْمَ يَنْفَعُ",
+   "engine": []
+  },
+  {
+   "note": "al-hal-jumla-wa-rabituha",
+   "s": "جَاءَنِي زَيْدٌ يَرْكَبُ",
+   "engine": []
+  },
+  {
+   "note": "al-hal-jumla-wa-rabituha",
+   "s": "جَاءَنِي زَيْدٌ وَعَمْرٌو رَاكِبٌ",
+   "engine": [
+    {
+     "i": 3,
+     "want": "رَاكِبٌ",
+     "got": "راكبًا",
+     "rule": "maful"
+    }
+   ]
+  },
+  {
+   "note": "al-hal-jumla-wa-rabituha",
+   "s": "رَاشِدًا مَهْدِيًّا",
+   "engine": []
+  },
+  {
+   "note": "al-harf-wa-huruf-al-jarr-fil-kafiya",
+   "s": "مَا جَاءَنِي مِنْ أَحَدٍ",
+   "engine": []
+  },
+  {
+   "note": "al-huruf-al-mushabbaha-bil-fil-fil-kafiya",
+   "s": "إِنَّ زَيْدًا قَائِمٌ",
+   "engine": []
+  },
+  {
+   "note": "al-huruf-al-mushabbaha-bil-fil-fil-kafiya",
+   "s": "عَلِمْتُ أَنَّ زَيْدًا قَائِمٌ",
+   "engine": [
+    {
+     "i": 3,
+     "want": "قَائِمٌ",
+     "got": "قائمًا",
+     "rule": "maful"
+    }
+   ]
+  },
+  {
+   "note": "al-huruf-al-mushabbaha-bil-fil-fil-kafiya",
+   "s": "قُلْ إِنَّ اللهَ وَاحِدٌ",
+   "engine": [
+    {
+     "i": 0,
+     "want": "قُلْ",
+     "got": "قَلَّ",
+     "rule": "mazi"
+    }
+   ]
+  },
+  {
+   "note": "al-huruf-al-mushabbaha-bil-fil-fil-kafiya",
+   "s": "إِنَّمَا زَيْدٌ قَائِمٌ",
+   "engine": []
+  },
+  {
+   "note": "al-iqtibas-wal-tadmin",
+   "s": "لَا عَلَى أَنَّهُ مِنْهُ",
+   "engine": [
+    {
+     "i": 2,
+     "want": "أَنَّهُ",
+     "got": "أنهْ",
+     "rule": "mabni"
+    }
+   ]
+  },
+  {
+   "note": "al-irab-wa-taqsimuhu-bil-dhat-wal-mahall",
+   "s": "لَمْ يَغْزُ",
+   "engine": []
+  },
+  {
+   "note": "al-irab-wa-taqsimuhu-bil-dhat-wal-mahall",
+   "s": "رَأَيْتُ أَبَاهُ",
+   "engine": []
+  },
+  {
+   "note": "al-irab-wa-taqsimuhu-bil-dhat-wal-mahall",
+   "s": "مَرَرْتُ بِرِجَالٍ",
+   "engine": []
+  },
+  {
+   "note": "al-ism-al-mubham-al-tamm",
+   "s": "ثَلَاثَةُ رِجَالٍ",
+   "engine": []
+  },
+  {
+   "note": "al-ism-al-mubham-al-tamm",
+   "s": "أَحَدَ عَشَرَ رَجُلًا",
+   "engine": []
+  },
+  {
+   "note": "al-ism-al-mubham-al-tamm",
+   "s": "مِائَةُ رَجُلٍ",
+   "engine": []
+  },
+  {
+   "note": "al-ism-al-mubham-al-tamm",
+   "s": "مِلْؤُهُ عَسَلًا",
+   "engine": []
+  },
+  {
+   "note": "al-istifham",
+   "s": "أَزَيْدٌ قَامَ أَمْ عَمْرٌو",
+   "engine": [
+    {
+     "i": 0,
+     "want": "أَزَيْدٌ",
+     "got": "أَزِيدُ",
+     "rule": "raf"
+    }
+   ]
+  },
+  {
+   "note": "al-jam-al-salim-fil-kafiya",
+   "s": "مُسْلِمُو الْقَوْمِ",
+   "engine": []
+  },
+  {
+   "note": "al-jumu-wa-tanith-amiliha",
+   "s": "الْمُسْلِمُونَ جَاؤُوا",
+   "engine": []
+  },
+  {
+   "note": "al-jumu-wa-tanith-amiliha",
+   "s": "الْأَشْجَارُ قُطِعَتْ أَوْ قُطِعْنَ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "قُطِعَتْ",
+     "got": "قَطَعْتُ",
+     "rule": "mazi"
+    }
+   ]
+  },
+  {
+   "note": "al-kalima-wal-kalam",
+   "s": "لِمَعْنًى مَفْعُولٌ بِهِ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "مَفْعُولٌ",
+     "got": "مفعولٍ",
+     "rule": "nat"
+    }
+   ]
+  },
+  {
+   "note": "al-kalima-wal-kalam",
+   "s": "مَا تَضَمَّنَ كَلِمَتَيْنِ بِالْإِسْنَادِ",
+   "engine": []
+  },
+  {
+   "note": "al-kalima-wal-kalam",
+   "s": "كَزَيْدٌ قَائِمٌ",
+   "engine": [
+    {
+     "i": 0,
+     "want": "كَزَيْدٌ",
+     "got": "كزيدٍ",
+     "rule": "jarr"
+    }
+   ]
+  },
+  {
+   "note": "al-kinayat-wal-zuruf-al-mabniyya",
+   "s": "خَرَجْتُ فَإِذَا السَّبُعُ",
+   "engine": []
+  },
+  {
+   "note": "al-kinayat-wal-zuruf-al-mabniyya",
+   "s": "إِذْ قَالَ إِبْرَاهِيمُ",
+   "engine": []
+  },
+  {
+   "note": "al-lam-wa-rubba-fil-kafiya",
+   "s": "رُبَّ رَجُلٍ كَرِيمٍ لَقِيتُهُ",
+   "engine": []
+  },
+  {
+   "note": "al-lam-wa-rubba-fil-kafiya",
+   "s": "رُبَّ رَجُلٍ كَرِيمٍ",
+   "engine": []
+  },
+  {
+   "note": "al-lazim-wal-mutaaddi",
+   "s": "نِعْمَ رَجُلًا زَيْدٌ",
+   "engine": []
+  },
+  {
+   "note": "al-lazim-wal-mutaaddi",
+   "s": "قَعَدَ زَيْدٌ عَلَى الْكُرْسِيِّ",
+   "engine": []
+  },
+  {
+   "note": "al-mabni-al-lazim-al-kinayat-wal-mutadamminat-wal-zuruf",
+   "s": "عِنْدِي كَذَا دِرْهَمًا",
+   "engine": [
+    {
+     "i": 2,
+     "want": "دِرْهَمًا",
+     "got": "درُّهُمَا",
+     "rule": "mubtada"
+    }
+   ]
+  },
+  {
+   "note": "al-mabni-al-lazim-al-kinayat-wal-mutadamminat-wal-zuruf",
+   "s": "مَا فَعَلْتُهُ قَطُّ",
+   "engine": []
+  },
+  {
+   "note": "al-mabni-al-lazim-al-mudmarat-wal-isharat-wal-mawsulat-wa-faali-wal-aswat-wal-murakkab",
+   "s": "يَا فَسَاقِ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "فَسَاقِ",
+     "got": "فساقُ",
+     "rule": "munada"
+    }
+   ]
+  },
+  {
+   "note": "al-mabni-al-lazim-al-mudmarat-wal-isharat-wal-mawsulat-wa-faali-wal-aswat-wal-murakkab",
+   "s": "جَاءَنِي سِيبَوَيْهِ",
+   "engine": []
+  },
+  {
+   "note": "al-mabni-al-lazim-al-murakkab-al-adadi-wa-bayta-bayta-wa-ithna-ashar",
+   "s": "جَاءَنِي أَحَدَ عَشَرَ رَجُلًا",
+   "engine": []
+  },
+  {
+   "note": "al-mabni-al-lazim-al-murakkab-al-adadi-wa-bayta-bayta-wa-ithna-ashar",
+   "s": "حَادِيْ عَشَرَ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "عَشَرَ",
+     "got": "عشرٍ",
+     "rule": "mudafIlayh"
+    }
+   ]
+  },
+  {
+   "note": "al-mabni-al-lazim-al-murakkab-al-adadi-wa-bayta-bayta-wa-ithna-ashar",
+   "s": "رَأَيْتُ اثْنَيْ عَشَرَ رَجُلًا",
+   "engine": []
+  },
+  {
+   "note": "al-mabni-al-lazim-al-murakkab-al-adadi-wa-bayta-bayta-wa-ithna-ashar",
+   "s": "اثْنَا عَشَرَ",
+   "engine": [
+    {
+     "i": 0,
+     "want": "اثْنَا",
+     "got": "اثْنَيْ",
+     "rule": "mabni"
+    }
+   ]
+  },
+  {
+   "note": "al-mabni-ghayr-al-lazim-al-maqtu-an-al-idafa-wal-munada",
+   "s": "جِئْتُ مِنْ قَبْلُ",
+   "engine": [
+    {
+     "i": 2,
+     "want": "قَبْلُ",
+     "got": "قبلٍ",
+     "rule": "jarr"
+    }
+   ]
+  },
+  {
+   "note": "al-mabni-ghayr-al-lazim-al-maqtu-an-al-idafa-wal-munada",
+   "s": "يَا زَيْدُ",
+   "engine": []
+  },
+  {
+   "note": "al-mabni-ghayr-al-lazim-al-maqtu-an-al-idafa-wal-munada",
+   "s": "يَا عَبْدَ اللهِ",
+   "engine": []
+  },
+  {
+   "note": "al-mabni-ghayr-al-lazim-al-maqtu-an-al-idafa-wal-munada",
+   "s": "يَا لَزَيْدٍ",
+   "engine": []
+  },
+  {
+   "note": "al-mabni-ghayr-al-lazim-tawabi-al-munada-wa-huruf-al-nida-wa-ism-la-wal-mudari-bil-nun",
+   "s": "يَا زَيْدُ وَعَمْرُو",
+   "engine": []
+  },
+  {
+   "note": "al-mabni-ghayr-al-lazim-tawabi-al-munada-wa-huruf-al-nida-wa-ism-la-wal-mudari-bil-nun",
+   "s": "لَا رَجُلَ فِي الدَّارِ",
+   "engine": []
+  },
+  {
+   "note": "al-mabni-ghayr-al-lazim-tawabi-al-munada-wa-huruf-al-nida-wa-ism-la-wal-mudari-bil-nun",
+   "s": "هُنَّ يَضْرِبْنَ",
+   "engine": []
+  },
+  {
+   "note": "al-mabni-wal-mudmar",
+   "s": "ضَرَبَكَ زَيْدٌ",
+   "engine": []
+  },
+  {
+   "note": "al-mabni-wal-mudmar",
+   "s": "أَنَا ضَرَبْتُ",
+   "engine": []
+  },
+  {
+   "note": "al-madi-wal-jumla-mamulayn",
+   "s": "أَعْجَبَنِي أَنْ ضَرَبْتَ وَتَقْتُلَ",
+   "engine": [
+    {
+     "i": 2,
+     "want": "ضَرَبْتَ",
+     "got": "ضَرَبْتُ",
+     "rule": "mazi"
+    }
+   ]
+  },
+  {
+   "note": "al-madi-wal-jumla-mamulayn",
+   "s": "إِنْ ضَرَبْتَ وَتَقْتُلْ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "ضَرَبْتَ",
+     "got": "ضَرَبْتُ",
+     "rule": "mazi"
+    },
+    {
+     "i": 2,
+     "want": "وَتَقْتُلْ",
+     "got": "وَتَقْتُلُ",
+     "rule": "raf"
+    }
+   ]
+  },
+  {
+   "note": "al-madi-wal-jumla-mamulayn",
+   "s": "تَسْمَعُ بِالْمُعَيْدِيِّ خَيْرٌ",
+   "engine": [
+    {
+     "i": 2,
+     "want": "خَيْرٌ",
+     "got": "خيرًا",
+     "rule": "maful"
+    }
+   ]
+  },
+  {
+   "note": "al-maful-bihi-wa-qismah",
+   "s": "زَيْدًا ضَرَبْتُ",
+   "engine": []
+  },
+  {
+   "note": "al-maful-fih-wal-maful-lah",
+   "s": "جَلَسْتُ فِي الدَّارِ",
+   "engine": []
+  },
+  {
+   "note": "al-maful-fih-wal-maful-lah",
+   "s": "جِئْتُكَ لِلسَّمَنِ",
+   "engine": []
+  },
+  {
+   "note": "al-maful-fih-wal-maful-lah",
+   "s": "ضَرَبْتُهُ تَأْدِيبًا",
+   "engine": []
+  },
+  {
+   "note": "al-maful-maah-wal-hal",
+   "s": "جِئْتُ وَزَيْدًا",
+   "engine": [
+    {
+     "i": 1,
+     "want": "وَزَيْدًا",
+     "got": "وَزِيدَا",
+     "rule": "amr"
+    }
+   ]
+  },
+  {
+   "note": "al-maful-maah-wal-hal",
+   "s": "ضَرَبْتُ زَيْدًا قَائِمًا",
+   "engine": []
+  },
+  {
+   "note": "al-maful-maah-wal-hal",
+   "s": "جَاءَنِي رَاكِبًا رَجُلٌ",
+   "engine": [
+    {
+     "i": 2,
+     "want": "رَجُلٌ",
+     "got": "رجلًا",
+     "rule": "hal"
+    }
+   ]
+  },
+  {
+   "note": "al-majrur-bil-harf-wa-bil-idafa",
+   "s": "غُلَامُ زَيْدٍ",
+   "engine": []
+  },
+  {
+   "note": "al-majrur-bil-harf-wa-bil-idafa",
+   "s": "أَنَا زَيْدًا غَيْرُ ضَارِبٍ",
+   "engine": []
+  },
+  {
+   "note": "al-majrur-bil-harf-wa-bil-idafa",
+   "s": "غُلَامُ زَيْدٍ الْيَوْمَ",
+   "engine": [
+    {
+     "i": 2,
+     "want": "الْيَوْمَ",
+     "got": "اليومُ",
+     "rule": "nat"
+    }
+   ]
+  },
+  {
+   "note": "al-majzum-wal-shart-wal-jaza",
+   "s": "إِنْ تَضْرِبْ أَضْرِبْ",
+   "engine": []
+  },
+  {
+   "note": "al-majzum-wal-shart-wal-jaza",
+   "s": "إِنْ ضَرَبْتَ ضَرَبْتُ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "ضَرَبْتَ",
+     "got": "ضَرَبْتُ",
+     "rule": "mazi"
+    }
+   ]
+  },
+  {
+   "note": "al-majzum-wal-shart-wal-jaza",
+   "s": "إِنْ ضَرَبْتَ لَمْ أَضْرِبْ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "ضَرَبْتَ",
+     "got": "ضَرَبْتُ",
+     "rule": "mazi"
+    }
+   ]
+  },
+  {
+   "note": "al-majzum-wal-shart-wal-jaza",
+   "s": "إِنْ تَقُمْ أَقُمْ",
+   "engine": []
+  },
+  {
+   "note": "al-mamul-wa-aqsamuh",
+   "s": "كَانَ زَيْدٌ هُوَ الْقَائِمَ",
+   "engine": []
+  },
+  {
+   "note": "al-mamul-wa-aqsamuh",
+   "s": "جَاءَنِي الضَّارِبُ زَيْدًا",
+   "engine": []
+  },
+  {
+   "note": "al-mansubat-al-maful-al-mutlaq",
+   "s": "ضَرَبْتُ ضَرْبًا",
+   "engine": []
+  },
+  {
+   "note": "al-mansubat-al-tasi-ila-al-thalith-ashar",
+   "s": "لَا غُلَامَ رَجُلٍ عِنْدَنَا",
+   "engine": []
+  },
+  {
+   "note": "al-marfuat-al-fail-wa-naibuh",
+   "s": "ضَرَبَ الزَّيْدَانِ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "الزَّيْدَانِ",
+     "got": "الزيدانُ",
+     "rule": "fail"
+    }
+   ]
+  },
+  {
+   "note": "al-marfuat-al-fail-wa-naibuh",
+   "s": "ضَرَبَ زَيْدٌ",
+   "engine": []
+  },
+  {
+   "note": "al-marfuat-al-fail-wa-naibuh",
+   "s": "ضُرِبَ زَيْدٌ",
+   "engine": []
+  },
+  {
+   "note": "al-marifa-wal-nakira-fil-kafiya",
+   "s": "يَا رَجُلُ",
+   "engine": []
+  },
+  {
+   "note": "al-masdar-fil-kafiya",
+   "s": "أَعْجَبَنِي ضَرْبُ زَيْدٍ عَمْرًا",
+   "engine": [
+    {
+     "i": 1,
+     "want": "ضَرْبُ",
+     "got": "ضَرَبَ",
+     "rule": "mazi"
+    },
+    {
+     "i": 2,
+     "want": "زَيْدٍ",
+     "got": "زيدٌ",
+     "rule": "fail"
+    }
+   ]
+  },
+  {
+   "note": "al-mawsul-wal-muarraf-bil-lam-wal-mudaf",
+   "s": "رَأَيْتُ اللَّذَيْنِ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "اللَّذَيْنِ",
+     "got": "اللذينَ",
+     "rule": "maful"
+    }
+   ]
+  },
+  {
+   "note": "al-mawsul-wal-muarraf-bil-lam-wal-mudaf",
+   "s": "جَاءَنِي الَّذِي قَامَ أَبُوهُ",
+   "engine": []
+  },
+  {
+   "note": "al-muannath-wa-alamatuh",
+   "s": "ثَلَاثَ عَشْرَةَ امْرَأَةً",
+   "engine": [
+    {
+     "i": 2,
+     "want": "امْرَأَةً",
+     "got": "امرأةٌ",
+     "rule": "mubtada"
+    }
+   ]
+  },
+  {
+   "note": "al-muannath-wal-mudhakkar-fil-kafiya",
+   "s": "جَاءَتْ هِنْدٌ",
+   "engine": []
+  },
+  {
+   "note": "al-muannath-wal-mudhakkar-fil-kafiya",
+   "s": "الشَّمْسُ طَلَعَتْ",
+   "engine": []
+  },
+  {
+   "note": "al-mubtada-wa-nawah",
+   "s": "عَبْدٌ مُؤْمِنٌ خَيْرٌ مِنْ مُشْرِكٍ",
+   "engine": [
+    {
+     "i": 0,
+     "want": "عَبْدٌ",
+     "got": "عَبَدَ",
+     "rule": "mazi"
+    },
+    {
+     "i": 2,
+     "want": "خَيْرٌ",
+     "got": "خيرًا",
+     "rule": "maful"
+    }
+   ]
+  },
+  {
+   "note": "al-mubtada-wa-nawah",
+   "s": "زَيْدٌ وَعَمْرٌو قَائِمَانِ",
+   "engine": []
+  },
+  {
+   "note": "al-mudaf-wa-nawa-al-idafa",
+   "s": "ضَارِبَا زَيْدٍ",
+   "engine": [
+    {
+     "i": 0,
+     "want": "ضَارِبَا",
+     "got": "ضاربًا",
+     "rule": "mubtada"
+    },
+    {
+     "i": 1,
+     "want": "زَيْدٍ",
+     "got": "زيدٌ",
+     "rule": "khabar"
+    }
+   ]
+  },
+  {
+   "note": "al-murab-bil-hadhf-wal-munsarif-wa-ghayruh-al-samai",
+   "s": "لَنْ يَضْرِبَا",
+   "engine": []
+  },
+  {
+   "note": "al-murab-bil-hadhf-wal-munsarif-wa-ghayruh-al-samai",
+   "s": "لَنْ يَغْزُوَ",
+   "engine": []
+  },
+  {
+   "note": "al-murab-bil-hadhf-wal-munsarif-wa-ghayruh-al-samai",
+   "s": "مَرَرْتُ بِعُمَرَ",
+   "engine": []
+  },
+  {
+   "note": "al-murab-wal-mabni-wal-irab",
+   "s": "رَأَيْتُ مُسْلِمَاتٍ",
+   "engine": []
+  },
+  {
+   "note": "al-murab-wal-mabni-wal-irab",
+   "s": "مَرَرْتُ بِأَحْمَدَ",
+   "engine": []
+  },
+  {
+   "note": "al-mustathna-badaluhu-wa-jarruh-wa-ghayr-wa-illa",
+   "s": "مَا جَاءَنِي إِلَّا زَيْدٌ",
+   "engine": []
+  },
+  {
+   "note": "al-mustathna-badaluhu-wa-jarruh-wa-ghayr-wa-illa",
+   "s": "جَاءَنِي الْقَوْمُ غَيْرَ زَيْدٍ",
+   "engine": []
+  },
+  {
+   "note": "al-mustathna-badaluhu-wa-jarruh-wa-ghayr-wa-illa",
+   "s": "لَوْ كَانَ فِيهِمَا آلِهَةٌ إِلَّا اللهُ",
+   "engine": []
+  },
+  {
+   "note": "al-mustathna-wa-nawah-wa-nasbuh",
+   "s": "جَاءَنِي الْقَوْمُ إِلَّا زَيْدًا",
+   "engine": []
+  },
+  {
+   "note": "al-mustathna-wa-nawah-wa-nasbuh",
+   "s": "مَا جَاءَنِي إِلَّا زَيْدًا أَحَدٌ",
+   "engine": []
+  },
+  {
+   "note": "al-mustathna-wa-nawah-wa-nasbuh",
+   "s": "جَاءَنِي الْقَوْمُ إِلَّا الْحِمَارَ",
+   "engine": []
+  },
+  {
+   "note": "al-mustatir-jawazan",
+   "s": "زَيْدٌ ضَرَبَ",
+   "engine": []
+  },
+  {
+   "note": "al-mustatir-jawazan",
+   "s": "هِنْدٌ ضَرَبَتْ",
+   "engine": []
+  },
+  {
+   "note": "al-mustatir-jawazan",
+   "s": "زَيْدٌ ضَارِبٌ غُلَامُهُ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "ضَارِبٌ",
+     "got": "ضاربُ",
+     "rule": "khabar"
+    },
+    {
+     "i": 2,
+     "want": "غُلَامُهُ",
+     "got": "غلامِهِ",
+     "rule": "mudafIlayh"
+    }
+   ]
+  },
+  {
+   "note": "al-mutaaddi-wa-afal-al-qulub-fil-kafiya",
+   "s": "عَلِمْتُ زَيْدًا قَائِمًا",
+   "engine": []
+  },
+  {
+   "note": "al-mutaaddi-wa-afal-al-qulub-fil-kafiya",
+   "s": "ضَرَبْتُ نَفْسِي",
+   "engine": []
+  },
+  {
+   "note": "al-mutaaddi-wa-afal-al-qulub",
+   "s": "عَلِمْتُ مَا زَيْدٌ مُنْطَلِقٌ",
+   "engine": [
+    {
+     "i": 2,
+     "want": "زَيْدٌ",
+     "got": "زيدًا",
+     "rule": "maful"
+    },
+    {
+     "i": 3,
+     "want": "مُنْطَلِقٌ",
+     "got": "منطلقًا",
+     "rule": "maful"
+    }
+   ]
+  },
+  {
+   "note": "al-mutaaddi-wa-afal-al-qulub",
+   "s": "عَلِمْتُنِي قَائِمًا",
+   "engine": []
+  },
+  {
+   "note": "al-muthanna-fil-kafiya",
+   "s": "الضَّارِبَا زَيْدٍ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "زَيْدٍ",
+     "got": "زيدٌ",
+     "rule": "khabar"
+    }
+   ]
+  },
+  {
+   "note": "al-muthanna",
+   "s": "رَأَيْتُ الْمُسْلِمَيْنِ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "الْمُسْلِمَيْنِ",
+     "got": "المسلمِينَ",
+     "rule": "maful"
+    }
+   ]
+  },
+  {
+   "note": "al-muthanna",
+   "s": "كِتَابَا الطَّالِبِ",
+   "engine": [
+    {
+     "i": 0,
+     "want": "كِتَابَا",
+     "got": "كتابًا",
+     "rule": "mubtada"
+    },
+    {
+     "i": 1,
+     "want": "الطَّالِبِ",
+     "got": "الطالبُ",
+     "rule": "khabar"
+    }
+   ]
+  },
+  {
+   "note": "al-qasam-wal-shart-fil-kafiya",
+   "s": "وَاللهِ إِنْ أَتَيْتَنِي لَآتِيَنَّكَ",
+   "engine": []
+  },
+  {
+   "note": "al-qasam-wal-shart-fil-kafiya",
+   "s": "لَا يَخْرُجُونَ",
+   "engine": []
+  },
+  {
+   "note": "al-qasam-wal-shart-fil-kafiya",
+   "s": "إِنَّكُمْ لَمُشْرِكُونَ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "لَمُشْرِكُونَ",
+     "got": "لمشركونٍ",
+     "rule": "jarr"
+    }
+   ]
+  },
+  {
+   "note": "al-sifa-al-mushabbaha-fil-kafiya",
+   "s": "حَسَنٌ وَجْهًا",
+   "engine": [
+    {
+     "i": 0,
+     "want": "حَسَنٌ",
+     "got": "حَسُنَ",
+     "rule": "mazi"
+    }
+   ]
+  },
+  {
+   "note": "al-tahdid-wa-qad-wal-istifham-fil-kafiya",
+   "s": "أَفَمَنْ كَانَ",
+   "engine": [
+    {
+     "i": 0,
+     "want": "أَفَمَنْ",
+     "got": "أفمنٌ",
+     "rule": "mubtada"
+    }
+   ]
+  },
+  {
+   "note": "al-tamyiz-wa-ahkamuh",
+   "s": "طَابَ زَيْدٌ نَفْسًا",
+   "engine": []
+  },
+  {
+   "note": "al-tamyiz-wa-ahkamuh",
+   "s": "زَيْدٌ حَسَنٌ وَجْهًا",
+   "engine": []
+  },
+  {
+   "note": "al-tamyiz-wa-ahkamuh",
+   "s": "الْحَوْضُ مُمْتَلِئٌ مَاءً",
+   "engine": []
+  },
+  {
+   "note": "al-taqdiri-al-rabi-ila-al-sadis-al-ya-wal-waw-wal-murab-bil-huruf-qabl-al-sakin",
+   "s": "جَاءَنِي الْقَاضِي",
+   "engine": []
+  },
+  {
+   "note": "al-taqdiri-al-rabi-ila-al-sadis-al-ya-wal-waw-wal-murab-bil-huruf-qabl-al-sakin",
+   "s": "رَأَيْتُ الْقَاضِيَ",
+   "engine": []
+  },
+  {
+   "note": "al-taqdiri-al-rabi-ila-al-sadis-al-ya-wal-waw-wal-murab-bil-huruf-qabl-al-sakin",
+   "s": "رَأَيْتُ مُصْطَفَيِ الْقَوْمِ",
+   "engine": [
+    {
+     "i": 2,
+     "want": "الْقَوْمِ",
+     "got": "القومَ",
+     "rule": "maful"
+    }
+   ]
+  },
+  {
+   "note": "al-taqdiri-al-rabi-ila-al-sadis-al-ya-wal-waw-wal-murab-bil-huruf-qabl-al-sakin",
+   "s": "جَاءَنِي غُلَامَا ابْنِكَ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "غُلَامَا",
+     "got": "غلامًا",
+     "rule": "fail"
+    }
+   ]
+  },
+  {
+   "note": "al-taqdiri-al-sabi-wal-mahalli-wal-mabni-wa-aqsamuh",
+   "s": "رَأَيْتُ زَيْدَا",
+   "engine": [
+    {
+     "i": 1,
+     "want": "زَيْدَا",
+     "got": "زيدًا",
+     "rule": "maful"
+    }
+   ]
+  },
+  {
+   "note": "al-taqdiri-al-sabi-wal-mahalli-wal-mabni-wa-aqsamuh",
+   "s": "مُرَّ بِزَيْدٍ",
+   "engine": []
+  },
+  {
+   "note": "al-taqdiri-al-thani-wal-thalith-al-mudaf-ila-al-ya-wal-mahki",
+   "s": "جَاءَنِي مُسْلِمِيَّ",
+   "engine": []
+  },
+  {
+   "note": "al-taqdiri-al-thani-wal-thalith-al-mudaf-ila-al-ya-wal-mahki",
+   "s": "جَاءَنِي غُلَامِي",
+   "engine": []
+  },
+  {
+   "note": "al-taqdiri-al-thani-wal-thalith-al-mudaf-ila-al-ya-wal-mahki",
+   "s": "جَاءَنِي تَأَبَّطَ شَرًّا",
+   "engine": []
+  },
+  {
+   "note": "al-taqdiri-al-thani-wal-thalith-al-mudaf-ila-al-ya-wal-mahki",
+   "s": "مَرَرْتُ بِعَبْدِ اللهِ",
+   "engine": []
+  },
+  {
+   "note": "al-tawabi-wal-sifa",
+   "s": "جَاءَنِي رَجُلٌ عَالِمٌ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "رَجُلٌ",
+     "got": "رجلُ",
+     "rule": "fail"
+    },
+    {
+     "i": 2,
+     "want": "عَالِمٌ",
+     "got": "عالمٍ",
+     "rule": "mudafIlayh"
+    }
+   ]
+  },
+  {
+   "note": "al-tawabi-wal-sifa",
+   "s": "جَاءَنِي رِجَالٌ رَاكِبٌ غِلْمَانُهُمْ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "رِجَالٌ",
+     "got": "رجالُ",
+     "rule": "fail"
+    },
+    {
+     "i": 2,
+     "want": "رَاكِبٌ",
+     "got": "راكبِ",
+     "rule": "mudafIlayh"
+    }
+   ]
+  },
+  {
+   "note": "al-tawabi-wal-sifa",
+   "s": "جَاءَنِي رَجُلٌ قَامَ أَبُوهُ",
+   "engine": []
+  },
+  {
+   "note": "al-tawkid-al-lafzi-wal-manawi",
+   "s": "زَيْدٌ ضَرَبَ هُوَ نَفْسُهُ",
+   "engine": []
+  },
+  {
+   "note": "al-tawkid-al-lafzi-wal-manawi",
+   "s": "جَاءَ الْقَوْمُ أَجْمَعُونَ أَكْتَعُونَ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "الْقَوْمُ",
+     "got": "القومَ",
+     "rule": "maful"
+    },
+    {
+     "i": 2,
+     "want": "أَجْمَعُونَ",
+     "got": "أجمعونٌ",
+     "rule": "fail"
+    }
+   ]
+  },
+  {
+   "note": "al-tawkid-al-lafzi-wal-manawi",
+   "s": "جَاءَنِي الرَّجُلُ نَفْسُهُ",
+   "engine": []
+  },
+  {
+   "note": "amal-ism-al-tafdil-wal-masdar",
+   "s": "زَيْدٌ أَحْسَنُ عِلْمًا",
+   "engine": []
+  },
+  {
+   "note": "amal-ism-al-tafdil-wal-masdar",
+   "s": "ضَرْبُ زَيْدٍ عَمْرًا",
+   "engine": [
+    {
+     "i": 0,
+     "want": "ضَرْبُ",
+     "got": "ضَرَبَ",
+     "rule": "mazi"
+    },
+    {
+     "i": 1,
+     "want": "زَيْدٍ",
+     "got": "زيدٌ",
+     "rule": "fail"
+    }
+   ]
+  },
+  {
+   "note": "amal-ism-al-tafdil-wal-masdar",
+   "s": "سَقْيًا لَكَ",
+   "engine": []
+  },
+  {
+   "note": "amma-fil-kafiya",
+   "s": "أَمَّا زَيْدٌ فَأَكْرَمْتُهُ",
+   "engine": []
+  },
+  {
+   "note": "amma-fil-kafiya",
+   "s": "أَمَّا بَعْدُ",
+   "engine": []
+  },
+  {
+   "note": "amma-tafsiliyya",
+   "s": "أَمَّا الْكِتَابُ فَهُوَ الْقُرْآنُ",
+   "engine": []
+  },
+  {
+   "note": "an-ala-al-kaf-mudh-wa-huruf-al-istithna-fil-kafiya",
+   "s": "مُذْ دُخُولِ شَهْرِنَا",
+   "engine": []
+  },
+  {
+   "note": "anwa-al-jumal",
+   "s": "جُمْلَةُ الصِّلَةِ لَا مَحَلَّ لَهَا مِنَ الْإِعْرَابِ",
+   "engine": []
+  },
+  {
+   "note": "anwa-al-jumal",
+   "s": "جُمْلَةُ الْجَوَابِ لَا مَحَلَّ لَهَا لِأَنَّهَا لَمْ تَقْتَرِنْ بِالْفَاءِ",
+   "engine": []
+  },
+  {
+   "note": "anwa-al-khabar",
+   "s": "عَلَى الطَّاوِلَةِ فِي مَحَلِّ رَفْعٍ خَبَرٌ",
+   "engine": [
+    {
+     "i": 4,
+     "want": "رَفْعٍ",
+     "got": "رفعِ",
+     "rule": "mudafIlayh"
+    },
+    {
+     "i": 5,
+     "want": "خَبَرٌ",
+     "got": "خبرٍ",
+     "rule": "mudafIlayh"
+    }
+   ]
+  },
+  {
+   "note": "anwa-al-khabar",
+   "s": "الْجُمْلَةُ الْفِعْلِيَّةُ يَجْتَهِدُ فِي مَحَلِّ رَفْعٍ خَبَرٌ",
+   "engine": [
+    {
+     "i": 5,
+     "want": "رَفْعٍ",
+     "got": "رفعِ",
+     "rule": "mudafIlayh"
+    },
+    {
+     "i": 6,
+     "want": "خَبَرٌ",
+     "got": "خبرٍ",
+     "rule": "mudafIlayh"
+    }
+   ]
+  },
+  {
+   "note": "anwa-al-majaz",
+   "s": "أَنْبَتَ الرَّبِيعُ الْبَقْلَ",
+   "engine": [
+    {
+     "i": 0,
+     "want": "أَنْبَتَ",
+     "got": "أَنْبُتُ",
+     "rule": "raf"
+    },
+    {
+     "i": 2,
+     "want": "الْبَقْلَ",
+     "got": "البقلُ",
+     "rule": "nat"
+    }
+   ]
+  },
+  {
+   "note": "anwa-al-waw",
+   "s": "وَفِي قَلْبِهِ وَصِيَّةُ مُعَلِّمِهِ",
+   "engine": []
+  },
+  {
+   "note": "anwa-al-waw",
+   "s": "جَاءَ الطُّلَّابُ وَالْمُعَلِّمَ",
+   "engine": [
+    {
+     "i": 2,
+     "want": "وَالْمُعَلِّمَ",
+     "got": "والمعلمُ",
+     "rule": "atf"
+    }
+   ]
+  },
+  {
+   "note": "anwa-ma",
+   "s": "مَا هٰذَا بَشَرًا",
+   "engine": []
+  },
+  {
+   "note": "anwa-ma",
+   "s": "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ",
+   "engine": []
+  },
+  {
+   "note": "asma-al-adad-fil-kafiya",
+   "s": "خَمْسَةَ عَشَرَ رَجُلًا",
+   "engine": []
+  },
+  {
+   "note": "asma-al-afal-wal-aswat-wal-murakkabat",
+   "s": "رُوَيْدَ زَيْدًا",
+   "engine": []
+  },
+  {
+   "note": "asma-al-ishara-wa-sighuha",
+   "s": "رَأَيْتُ ذَيْنِ الرَّجُلَيْنِ",
+   "engine": []
+  },
+  {
+   "note": "asma-al-ishara-wa-sighuha",
+   "s": "ذٰلِكَ الرَّجُلُ",
+   "engine": []
+  },
+  {
+   "note": "asma-al-ishara-wal-mawsulat",
+   "s": "الَّذِي جَاءَ قَائِمٌ",
+   "engine": [
+    {
+     "i": 2,
+     "want": "قَائِمٌ",
+     "got": "قائمًا",
+     "rule": "hal"
+    }
+   ]
+  },
+  {
+   "note": "at-tahdhir",
+   "s": "إِيَّاكَ وَالْكَذِبَ",
+   "engine": []
+  },
+  {
+   "note": "atf-bayan",
+   "s": "أَقْسَمَ بِاللَّهِ أَبُو حَفْصٍ عُمَرُ",
+   "engine": [
+    {
+     "i": 0,
+     "want": "أَقْسَمَ",
+     "got": "أَقْسِمُ",
+     "rule": "raf"
+    }
+   ]
+  },
+  {
+   "note": "atf-bayan",
+   "s": "عَطْفُ الْبَيَانِ يَكُونُ جَامِدًا",
+   "engine": [
+    {
+     "i": 0,
+     "want": "عَطْفُ",
+     "got": "عَطَفَ",
+     "rule": "mazi"
+    },
+    {
+     "i": 1,
+     "want": "الْبَيَانِ",
+     "got": "البيانُ",
+     "rule": "fail"
+    }
+   ]
+  },
+  {
+   "note": "atf-nasaq",
+   "s": "مَرَرْتُ بِزَيْدٍ وَعَمْرٍو",
+   "engine": []
+  },
+  {
+   "note": "atf-nasaq",
+   "s": "رَأَيْتُ زَيْدًا وَعَمْرًا",
+   "engine": [
+    {
+     "i": 2,
+     "want": "وَعَمْرًا",
+     "got": "وَعَمَرَا",
+     "rule": "mazi"
+    }
+   ]
+  },
+  {
+   "note": "atf-nasaq",
+   "s": "جَاءَ زَيْدٌ فَعَمْرٌو",
+   "engine": []
+  },
+  {
+   "note": "augmented-babs",
+   "s": "عَلَّمَ الْأُسْتَاذُ الطَّالِبَ",
+   "engine": [
+    {
+     "i": 2,
+     "want": "الطَّالِبَ",
+     "got": "الطالبُ",
+     "rule": "nat"
+    }
+   ]
+  },
+  {
+   "note": "augmented-babs",
+   "s": "تَرْجَمَ رُبَاعِيٌّ مُجَرَّدٌ عَلَى فَعْلَلَ",
+   "engine": [
+    {
+     "i": 0,
+     "want": "تَرْجَمَ",
+     "got": "تَرْجُمُ",
+     "rule": "raf"
+    },
+    {
+     "i": 2,
+     "want": "مُجَرَّدٌ",
+     "got": "مجردًا",
+     "rule": "maful"
+    },
+    {
+     "i": 4,
+     "want": "فَعْلَلَ",
+     "got": "فعللٍ",
+     "rule": "jarr"
+    }
+   ]
+  },
+  {
+   "note": "aw-imma-am-la-bal-lakin-fil-kafiya",
+   "s": "جَاءَنِي إِمَّا زَيْدٌ وَإِمَّا عَمْرٌو",
+   "engine": []
+  },
+  {
+   "note": "aw-imma-am-la-bal-lakin-fil-kafiya",
+   "s": "مَا قَامَ زَيْدٌ لَكِنْ عَمْرٌو",
+   "engine": []
+  },
+  {
+   "note": "badal",
+   "s": "إِلَى مَدِينَتِهِ الْبَصْرَةِ",
+   "engine": []
+  },
+  {
+   "note": "badal",
+   "s": "ذَهَبَ إِلَى مُعَلِّمِهِ أَبِي حَنِيفَةَ",
+   "engine": []
+  },
+  {
+   "note": "doubled-verbs",
+   "s": "مَدَدْتُ يَدِي",
+   "engine": []
+  },
+  {
+   "note": "doubled-verbs",
+   "s": "يَمْدُدْنَ صَحِيحٌ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "صَحِيحٌ",
+     "got": "صحيحًا",
+     "rule": "maful"
+    }
+   ]
+  },
+  {
+   "note": "emsile-00-amthila",
+   "s": "لَمْ يَنْصُرْ",
+   "engine": []
+  },
+  {
+   "note": "emsile-06-nafy",
+   "s": "لَمْ يَنْصُرُوا",
+   "engine": []
+  },
+  {
+   "note": "emsile-06-nafy",
+   "s": "لَنْ يَنْصُرَ",
+   "engine": []
+  },
+  {
+   "note": "emsile-06-nafy",
+   "s": "مَا يَنْصُرُ",
+   "engine": []
+  },
+  {
+   "note": "emsile-07-amr-nahy",
+   "s": "لَا تَنْصُرْ",
+   "engine": []
+  },
+  {
+   "note": "emsile-11-taajjub",
+   "s": "مَا أَنْصَرَنِي",
+   "engine": []
+  },
+  {
+   "note": "emsile-11-taajjub",
+   "s": "أَنْصِرْ بِهِمْ",
+   "engine": [
+    {
+     "i": 0,
+     "want": "أَنْصِرْ",
+     "got": "أَنْصُرُ",
+     "rule": "raf"
+    }
+   ]
+  },
+  {
+   "note": "fa-khabar-mubtada",
+   "s": "الَّذِي يَجْتَهِدُ فَهُوَ كَرِيمٌ",
+   "engine": []
+  },
+  {
+   "note": "fail",
+   "s": "أَرَادَ يُوسُفُ أَنْ يَرْجِعَ",
+   "engine": []
+  },
+  {
+   "note": "fail",
+   "s": "قَالَ الْعُلَمَاءُ",
+   "engine": []
+  },
+  {
+   "note": "fil-al-taajjub-fil-kafiya",
+   "s": "مَا أَحْسَنَ زَيْدًا",
+   "engine": []
+  },
+  {
+   "note": "fil-al-taajjub-fil-kafiya",
+   "s": "مَا أَشَدَّ حُمْرَةَ الْوَرْدِ",
+   "engine": []
+  },
+  {
+   "note": "fil-al-taajjub-fil-kafiya",
+   "s": "أَحْسِنْ بِزَيْدٍ",
+   "engine": [
+    {
+     "i": 0,
+     "want": "أَحْسِنْ",
+     "got": "أحسنُ",
+     "rule": "mubtada"
+    }
+   ]
+  },
+  {
+   "note": "form-ii-verbs",
+   "s": "عَلَّمْتُ الطُّلَّابَ الدَّرْسَ",
+   "engine": []
+  },
+  {
+   "note": "form-iii-verbs",
+   "s": "لا تجادلْ أحدًا",
+   "engine": []
+  },
+  {
+   "note": "form-iv-verbs",
+   "s": "أَرْجَعْتُ الْكِتَابَ",
+   "engine": []
+  },
+  {
+   "note": "form-iv-verbs",
+   "s": "أَرَادَ أَنْ يَرْجِعَ",
+   "engine": []
+  },
+  {
+   "note": "form-vii-verbs",
+   "s": "كَسَرَ الْوَلَدُ الزُّجَاجَ",
+   "engine": [
+    {
+     "i": 0,
+     "want": "كَسَرَ",
+     "got": "كسرٍ",
+     "rule": "jarr"
+    },
+    {
+     "i": 2,
+     "want": "الزُّجَاجَ",
+     "got": "الزجاجُ",
+     "rule": "nat"
+    }
+   ]
+  },
+  {
+   "note": "form-vii-verbs",
+   "s": "اِنْعَقَدَ الْعَقْدُ",
+   "engine": []
+  },
+  {
+   "note": "form-viii-verbs",
+   "s": "اِحْتَرَمَ الكبارَ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "الكبارَ",
+     "got": "الكبارُ",
+     "rule": "fail"
+    }
+   ]
+  },
+  {
+   "note": "ghayr-al-munsarif-al-qiyasi-al-alam-wal-sifa-wal-ajami-wal-muannath",
+   "s": "مَرَرْتُ بِيَزِيدَ",
+   "engine": []
+  },
+  {
+   "note": "ghayr-al-munsarif-al-qiyasi-al-alam-wal-sifa-wal-ajami-wal-muannath",
+   "s": "مَرَرْتُ بِنُوحٍ",
+   "engine": []
+  },
+  {
+   "note": "ghayr-al-munsarif-al-qiyasi-al-alam-wal-sifa-wal-ajami-wal-muannath",
+   "s": "ثَوْبٌ أَبْيَضُ",
+   "engine": []
+  },
+  {
+   "note": "ghayr-al-munsarif-al-qiyasi-al-alam-wal-sifa-wal-ajami-wal-muannath",
+   "s": "مَرَرْتُ بِحَمْرَاءَ",
+   "engine": []
+  },
+  {
+   "note": "ghayr-al-munsarif-al-qiyasi-al-tanith-wal-tarkib-wal-alif-nun-wal-jam-wa-insirafuh",
+   "s": "مَرَرْتُ بِحَمْزَةَ",
+   "engine": []
+  },
+  {
+   "note": "ghayr-al-munsarif-al-qiyasi-al-tanith-wal-tarkib-wal-alif-nun-wal-jam-wa-insirafuh",
+   "s": "مَرَرْتُ بِأَحْمَرِنَا",
+   "engine": []
+  },
+  {
+   "note": "ghayr-al-munsarif-al-qiyasi-al-tanith-wal-tarkib-wal-alif-nun-wal-jam-wa-insirafuh",
+   "s": "مَرَرْتُ بِمَسَاجِدَ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "بِمَسَاجِدَ",
+     "got": "بمساجدٍ",
+     "rule": "jarr"
+    }
+   ]
+  },
+  {
+   "note": "ghayr-al-munsarif-al-qiyasi-al-tanith-wal-tarkib-wal-alif-nun-wal-jam-wa-insirafuh",
+   "s": "مَرَرْتُ بِنَدْمَانٍ",
+   "engine": []
+  },
+  {
+   "note": "hadhf-al-jarr",
+   "s": "صَلَّيْتُ فِي دَارٍ",
+   "engine": []
+  },
+  {
+   "note": "hadhf-al-jarr",
+   "s": "أَكْرَمْتُكَ لِإِكْرَامِكَ",
+   "engine": []
+  },
+  {
+   "note": "hadhf-al-jarr",
+   "s": "مَرَرْتُ بِزَيْدٍ وَبِعَمْرٍو",
+   "engine": []
+  },
+  {
+   "note": "hadhf-al-mudaf-wal-mudaf-ilayh",
+   "s": "وَاسْأَلِ الْقَرْيَةَ",
+   "engine": []
+  },
+  {
+   "note": "hadhf-al-mudaf-wal-mudaf-ilayh",
+   "s": "كُلًّا آتَيْنَا",
+   "engine": []
+  },
+  {
+   "note": "hadhf-al-mudaf-wal-mudaf-ilayh",
+   "s": "مِنْ فَوْقُ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "فَوْقُ",
+     "got": "فوقٍ",
+     "rule": "jarr"
+    }
+   ]
+  },
+  {
+   "note": "hadhf-wa-taqdir",
+   "s": "الْمَحْذُوفُ يَعْمَلُ عَمَلَ الْمَذْكُورِ",
+   "engine": []
+  },
+  {
+   "note": "haqiqa-majaz",
+   "s": "لَا مَجَازَ بِلَا قَرِينَةٍ مَانِعَةٍ",
+   "engine": []
+  },
+  {
+   "note": "hollow-verbs",
+   "s": "قِيلَ الْحَقُّ",
+   "engine": []
+  },
+  {
+   "note": "huruf-al-atf-fil-kafiya",
+   "s": "مَاتَ النَّاسُ حَتَّى الْأَنْبِيَاءُ",
+   "engine": []
+  },
+  {
+   "note": "huruf-al-atf-fil-kafiya",
+   "s": "جَاءَنِي الْقَوْمُ حَتَّى زَيْدٌ",
+   "engine": []
+  },
+  {
+   "note": "huruf-al-qasam-fil-kafiya",
+   "s": "أُقْسِمُ بِاللهِ",
+   "engine": []
+  },
+  {
+   "note": "huruf-al-shart-fil-kafiya",
+   "s": "لَوْ أَنَّكَ انْطَلَقْتَ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "أَنَّكَ",
+     "got": "أنكِ",
+     "rule": "mabni"
+    }
+   ]
+  },
+  {
+   "note": "huruf-al-shart-fil-kafiya",
+   "s": "لَوْ تَضْرِبُ أَضْرِبُ",
+   "engine": []
+  },
+  {
+   "note": "huruf-jarr-nawadir",
+   "s": "مَا خَلَا زَيْدًا",
+   "engine": []
+  },
+  {
+   "note": "huruf-jarr-nawadir",
+   "s": "لَوْلَا الْعِلْمُ لَهَلَكَ النَّاسُ",
+   "engine": []
+  },
+  {
+   "note": "huruf-jarr-nawadir",
+   "s": "مُذْ يَوْمِ الْجُمُعَةِ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "يَوْمِ",
+     "got": "يومُ",
+     "rule": "khabar"
+    }
+   ]
+  },
+  {
+   "note": "huruf-jarr-nawadir",
+   "s": "حَاشَا زَيْدٍ",
+   "engine": []
+  },
+  {
+   "note": "huruf-jarr",
+   "s": "ذهبتُ إلى البيتِ",
+   "engine": []
+  },
+  {
+   "note": "huruf-tanbih",
+   "s": "أَلَا إِنَّ زَيْدًا قَائِمٌ",
+   "engine": []
+  },
+  {
+   "note": "husn-al-ibtida-wal-takhallus-wal-intiha",
+   "s": "وَهُوَ مَذْهَبُ الْعَرَبِ الْجَاهِلِيَّةِ وَمَنْ يَلِيهِمْ مِنَ الْمُخَضْرَمِينَ",
+   "engine": [
+    {
+     "i": 3,
+     "want": "الْجَاهِلِيَّةِ",
+     "got": "الجاهليةُ",
+     "rule": "mubtada"
+    }
+   ]
+  },
+  {
+   "note": "husn-al-ibtida-wal-takhallus-wal-intiha",
+   "s": "وَأَحْسَنُهُ مَا نَاسَبَ الْمَقْصُودَ وَيُسَمَّى بَرَاعَةَ الِاسْتِهْلَالِ",
+   "engine": []
+  },
+  {
+   "note": "idafa-definiteness",
+   "s": "كِتَابُ الطَّالِبِ",
+   "engine": []
+  },
+  {
+   "note": "idafa-lafziyya",
+   "s": "الْحَسَنُ الْوَجْهِ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "الْوَجْهِ",
+     "got": "الوجهُ",
+     "rule": "nat"
+    }
+   ]
+  },
+  {
+   "note": "idafa-lafziyya",
+   "s": "كِتَابُ الْوَلَدِ",
+   "engine": []
+  },
+  {
+   "note": "idha-shartiyya",
+   "s": "إذا دخلتَ البصرةَ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "دخلتَ",
+     "got": "دَخَلَتِ",
+     "rule": "mazi"
+    },
+    {
+     "i": 2,
+     "want": "البصرةَ",
+     "got": "البصرةُ",
+     "rule": "fail"
+    }
+   ]
+  },
+  {
+   "note": "ila-hatta-fi-wal-ba-fil-kafiya",
+   "s": "ذَهَبْتُ بِزَيْدٍ",
+   "engine": []
+  },
+  {
+   "note": "ila-hatta-fi-wal-ba-fil-kafiya",
+   "s": "حَتَّى زَيْدٍ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "زَيْدٍ",
+     "got": "زيدٌ",
+     "rule": "mubtada"
+    }
+   ]
+  },
+  {
+   "note": "ila-hatta-fi-wal-ba-fil-kafiya",
+   "s": "مَعَ أَمْوَالِكُمْ",
+   "engine": []
+  },
+  {
+   "note": "imal-al-masdar",
+   "s": "بَذْلُ الْفَقِيهِ وُسْعَهُ",
+   "engine": [
+    {
+     "i": 0,
+     "want": "بَذْلُ",
+     "got": "بذلٍ",
+     "rule": "jarr"
+    },
+    {
+     "i": 1,
+     "want": "الْفَقِيهِ",
+     "got": "الفقيهُ",
+     "rule": "mubtada"
+    }
+   ]
+  },
+  {
+   "note": "imal-al-masdar",
+   "s": "الْعِلْمُ بِالْكِتَابِ",
+   "engine": []
+  },
+  {
+   "note": "imperative-amr",
+   "s": "اسْمَعْ وصيتي",
+   "engine": []
+  },
+  {
+   "note": "in-shartiyya",
+   "s": "إِنْ تَجْتَهِدْ تَنْجَحْ",
+   "engine": []
+  },
+  {
+   "note": "in-shartiyya",
+   "s": "مَنْ يَجْتَهِدْ فَهُوَ نَاجِحٌ",
+   "engine": []
+  },
+  {
+   "note": "inna-am-anna",
+   "s": "عَلِمْتُ أَنَّ اللهَ قَادِرٌ",
+   "engine": []
+  },
+  {
+   "note": "inna-am-anna",
+   "s": "قَالَ زَيْدٌ إِنَّ اللهَ قَادِرٌ",
+   "engine": []
+  },
+  {
+   "note": "inna-wa-akhawatuha",
+   "s": "إنّ العلمَ أمانةٌ",
+   "engine": []
+  },
+  {
+   "note": "inna-wa-akhawatuha",
+   "s": "إنّ الطالبَ يذهبُ",
+   "engine": []
+  },
+  {
+   "note": "ism-al-fail-wal-maful-fil-kafiya",
+   "s": "زَيْدٌ ضَارِبُ عَمْرٍو أَمْسِ",
+   "engine": []
+  },
+  {
+   "note": "ism-al-marra-wal-naw",
+   "s": "رَحِمْتُهُ رَحْمَةً وَاحِدَةً",
+   "engine": []
+  },
+  {
+   "note": "ism-al-marra-wal-naw",
+   "s": "حَسَنُ الْجِلْسَةِ",
+   "engine": []
+  },
+  {
+   "note": "ism-al-tafdil-fil-kafiya",
+   "s": "زَيْدٌ أَشَدُّ حُمْرَةً مِنْ عَمْرٍو",
+   "engine": [
+    {
+     "i": 2,
+     "want": "حُمْرَةً",
+     "got": "حمرةٍ",
+     "rule": "mudafIlayh"
+    }
+   ]
+  },
+  {
+   "note": "ism-al-tafdil-fil-kafiya",
+   "s": "هِنْدٌ أَفْضَلُ مِنْ عَمْرٍو",
+   "engine": []
+  },
+  {
+   "note": "ism-fail",
+   "s": "هٰذَا ضَارِبُ زَيْدٍ أَمْسِ",
+   "engine": []
+  },
+  {
+   "note": "ism-mamdud",
+   "s": "اِزْدَادَ خَفَاءً",
+   "engine": [
+    {
+     "i": 1,
+     "want": "خَفَاءً",
+     "got": "خفاءٌ",
+     "rule": "fail"
+    }
+   ]
+  },
+  {
+   "note": "ism-mamdud",
+   "s": "نَزَلْنَا فِي صَحْرَاءَ",
+   "engine": []
+  },
+  {
+   "note": "ism-mamdud",
+   "s": "مَرَرْتُ بِالصَّحْرَاءِ",
+   "engine": []
+  },
+  {
+   "note": "ism-maqsur-manqus",
+   "s": "جَاءَ قَاضٍ",
+   "engine": []
+  },
+  {
+   "note": "ism-maqsur-manqus",
+   "s": "الْفَتَى مَنْصُوبٌ بِفَتْحَةٍ مُقَدَّرَةٍ عَلَى الْأَلِفِ لِلتَّعَذُّرِ",
+   "engine": [
+    {
+     "i": 3,
+     "want": "مُقَدَّرَةٍ",
+     "got": "مقدرةٌ",
+     "rule": "nat"
+    }
+   ]
+  },
+  {
+   "note": "ism-mawsul",
+   "s": "جَاءَ أَمْسِ صِلَةُ الْمَوْصُولِ لَا مَحَلَّ لَهَا مِنَ الْإِعْرَابِ",
+   "engine": []
+  },
+  {
+   "note": "ism-mawsul",
+   "s": "هَذَا هُوَ الْكِتَابُ الَّذِي قَرَأْتُهُ",
+   "engine": []
+  },
+  {
+   "note": "ism-mawsul",
+   "s": "الَّذِينَ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ رَفْعٍ فَاعِلٌ",
+   "engine": [
+    {
+     "i": 6,
+     "want": "رَفْعٍ",
+     "got": "رفعِ",
+     "rule": "mudafIlayh"
+    },
+    {
+     "i": 7,
+     "want": "فَاعِلٌ",
+     "got": "فاعلٍ",
+     "rule": "mudafIlayh"
+    }
+   ]
+  },
+  {
+   "note": "ism-tafdil",
+   "s": "مَاؤُهُ أَبْيَضُ مِنَ اللَّبَنِ",
+   "engine": []
+  },
+  {
+   "note": "ism-tafdil",
+   "s": "مَرَرْتُ بِأَكْبَرَ مِنْهُ",
+   "engine": []
+  },
+  {
+   "note": "ism-tafdil",
+   "s": "هِيَ أَكْبَرُ مِنْهَا",
+   "engine": []
+  },
+  {
+   "note": "istiara",
+   "s": "الْمَكْنِيَّةُ تَحْذِفُ الْمُشَبَّهَ بِهِ وَتُبْقِي مِنْ لَوَازِمِهِ شَيْئًا",
+   "engine": []
+  },
+  {
+   "note": "istithna-mufarragh",
+   "s": "مَا مُحَمَّدٌ إِلَّا رَسُولٌ",
+   "engine": []
+  },
+  {
+   "note": "istithna-mufarragh",
+   "s": "مَا جَاءَ إِلَّا زَيْدٌ",
+   "engine": []
+  },
+  {
+   "note": "jam-muannath-salim",
+   "s": "رَأَيْتُ الْمُسْلِمَاتِ",
+   "engine": []
+  },
+  {
+   "note": "jam-muannath-salim",
+   "s": "جَاءَتِ الْمُسْلِمَاتُ",
+   "engine": []
+  },
+  {
+   "note": "jam-mudhakkar-salim",
+   "s": "اصحبِ الصالحينَ",
+   "engine": []
+  },
+  {
+   "note": "jam-mudhakkar-salim",
+   "s": "معلمو المدرسةِ",
+   "engine": []
+  },
+  {
+   "note": "jarr-al-jiwar",
+   "s": "الْجَرُّ بِالْمُجَاوَرَةِ شَاذٌّ",
+   "engine": []
+  },
+  {
+   "note": "jawab-al-talab",
+   "s": "لَا تَدْنُ مِنَ الْأَسَدِ يَأْكُلُكَ",
+   "engine": []
+  },
+  {
+   "note": "jawazim-al-mudari-wal-amr-fil-kafiya",
+   "s": "إِنْ لَمْ يَضْرِبْ",
+   "engine": []
+  },
+  {
+   "note": "jawazim-al-mudari-wal-amr-fil-kafiya",
+   "s": "وَلْتَأْتِ طَائِفَةٌ",
+   "engine": [
+    {
+     "i": 0,
+     "want": "وَلْتَأْتِ",
+     "got": "ولتأتُ",
+     "rule": "mubtada"
+    },
+    {
+     "i": 1,
+     "want": "طَائِفَةٌ",
+     "got": "طائفةٍ",
+     "rule": "mudafIlayh"
+    }
+   ]
+  },
+  {
+   "note": "jawazim-al-mudari-wal-amr-fil-kafiya",
+   "s": "إِنْ تَزُرْنِي فَمَا أَزُورُكَ",
+   "engine": []
+  },
+  {
+   "note": "jawazim-al-mudari-wal-amr-fil-kafiya",
+   "s": "لَا تَكْفُرْ تَدْخُلِ الْجَنَّةَ",
+   "engine": [
+    {
+     "i": 2,
+     "want": "تَدْخُلِ",
+     "got": "تُدْخِلُ",
+     "rule": "raf"
+    },
+    {
+     "i": 3,
+     "want": "الْجَنَّةَ",
+     "got": "الجنةُ",
+     "rule": "fail"
+    }
+   ]
+  },
+  {
+   "note": "jinas",
+   "s": "مُلْحَقٌ بِالْجِنَاسِ بِالِاشْتِقَاقِ",
+   "engine": []
+  },
+  {
+   "note": "jinas",
+   "s": "الْمُحَسِّنَاتُ اللَّفْظِيَّةُ بَعْدَ رِعَايَةِ الْمُطَابَقَةِ وَوُضُوحِ الدَّلَالَةِ",
+   "engine": []
+  },
+  {
+   "note": "jumla-mutarida",
+   "s": "تَعَالَى جُمْلَةٌ فِعْلِيَّةٌ دُعَائِيَّةٌ مُعْتَرِضَةٌ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "جُمْلَةٌ",
+     "got": "جملةُ",
+     "rule": "fail"
+    },
+    {
+     "i": 2,
+     "want": "فِعْلِيَّةٌ",
+     "got": "فعليةٍ",
+     "rule": "mudafIlayh"
+    },
+    {
+     "i": 3,
+     "want": "دُعَائِيَّةٌ",
+     "got": "دعائيةٍ",
+     "rule": "nat"
+    },
+    {
+     "i": 4,
+     "want": "مُعْتَرِضَةٌ",
+     "got": "معترضةٍ",
+     "rule": "nat"
+    }
+   ]
+  },
+  {
+   "note": "jumla-mutarida",
+   "s": "رَحِمَهُ اللهُ مُعْتَرِضَةٌ لَا مَحَلَّ لَهَا مِنَ الْإِعْرَابِ",
+   "engine": [
+    {
+     "i": 2,
+     "want": "مُعْتَرِضَةٌ",
+     "got": "معترضةً",
+     "rule": "maful"
+    }
+   ]
+  },
+  {
+   "note": "jumla-sifa",
+   "s": "الْجُمْلَةُ فِي مَحَلِّ رَفْعٍ صِفَةٌ لِـرَجُلٌ",
+   "engine": [
+    {
+     "i": 3,
+     "want": "رَفْعٍ",
+     "got": "رفعِ",
+     "rule": "mudafIlayh"
+    },
+    {
+     "i": 4,
+     "want": "صِفَةٌ",
+     "got": "صفةٍ",
+     "rule": "mudafIlayh"
+    },
+    {
+     "i": 5,
+     "want": "لِـرَجُلٌ",
+     "got": "لـرجلٍ",
+     "rule": "jarr"
+    }
+   ]
+  },
+  {
+   "note": "jumla-sifa",
+   "s": "هَذَا كِتَابٌ قَرَأْتُهُ",
+   "engine": []
+  },
+  {
+   "note": "kaanna-lakinna-layta-laalla-fil-kafiya",
+   "s": "كَأَنْ ثَدْيَاهُ حُقَّانِ",
+   "engine": [
+    {
+     "i": 2,
+     "want": "حُقَّانِ",
+     "got": "حقانٌ",
+     "rule": "innaKhabar"
+    }
+   ]
+  },
+  {
+   "note": "kaanna-lakinna-layta-laalla-fil-kafiya",
+   "s": "جَاءَنِي زَيْدٌ لَكِنَّ عَمْرًا لَمْ يَجِئْ",
+   "engine": []
+  },
+  {
+   "note": "kaanna-lakinna-layta-laalla-fil-kafiya",
+   "s": "لَيْتَ زَيْدًا قَائِمٌ",
+   "engine": []
+  },
+  {
+   "note": "kaanna-lakinna-layta-laalla-fil-kafiya",
+   "s": "لَعَلَّ زَيْدًا قَائِمٌ",
+   "engine": []
+  },
+  {
+   "note": "kalla-wa-ta-al-tanith-wal-tanwin-fil-kafiya",
+   "s": "جَاءَنِي زَيْدُ بْنُ عَمْرٍو",
+   "engine": []
+  },
+  {
+   "note": "kana-wa-akhawatuha",
+   "s": "كَانَ الْعِلْمُ أَمَانَةً",
+   "engine": []
+  },
+  {
+   "note": "khabar-al-mubtada-wa-ahkamuh",
+   "s": "زَيْدٌ أَبُوهُ قَائِمٌ",
+   "engine": []
+  },
+  {
+   "note": "khabar-al-mubtada-wa-ahkamuh",
+   "s": "الْكُرُّ مِنْهُ بِسِتِّينَ",
+   "engine": [
+    {
+     "i": 2,
+     "want": "بِسِتِّينَ",
+     "got": "بستينٍ",
+     "rule": "jarr"
+    }
+   ]
+  },
+  {
+   "note": "khabar-insha",
+   "s": "اِغْفِرْ لِي",
+   "engine": []
+  },
+  {
+   "note": "khilaf-muqtada-al-zahir",
+   "s": "اعْتِبَارَاتُ الْكَلَامِ الْمَنْفِيِّ كَاعْتِبَارَاتِ الْمُثْبَتِ",
+   "engine": []
+  },
+  {
+   "note": "la-nafiya-lil-jins",
+   "s": "لَا إِلَهَ إِلَّا اللهُ",
+   "engine": []
+  },
+  {
+   "note": "la-nahiya",
+   "s": "لا تتكلمْ كثيرًا",
+   "engine": []
+  },
+  {
+   "note": "la-nahiya",
+   "s": "لا تحتقرْ أحدًا",
+   "engine": []
+  },
+  {
+   "note": "la-nahiya",
+   "s": "لا تذهبوا",
+   "engine": []
+  },
+  {
+   "note": "lam-amr",
+   "s": "لِيَذْهَبْ إِلَى السُّوقِ",
+   "engine": []
+  },
+  {
+   "note": "lam-amr",
+   "s": "وَلْتَكُنْ صَابِرًا",
+   "engine": []
+  },
+  {
+   "note": "lam-jazim",
+   "s": "لَمْ يَذْهَبْ",
+   "engine": []
+  },
+  {
+   "note": "lam-jazim",
+   "s": "لَمَّا يَذْهَبْ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "يَذْهَبْ",
+     "got": "يُذْهِبُ",
+     "rule": "raf"
+    }
+   ]
+  },
+  {
+   "note": "lamiyya-fail-by-bab",
+   "s": "حَسُنَ فَهُوَ حَسَنٌ",
+   "engine": [
+    {
+     "i": 0,
+     "want": "حَسُنَ",
+     "got": "حسنٌ",
+     "rule": "mubtada"
+    }
+   ]
+  },
+  {
+   "note": "lamiyya-fail-by-bab",
+   "s": "شَبِعَ فَهُوَ شَبْعَانُ",
+   "engine": [
+    {
+     "i": 2,
+     "want": "شَبْعَانُ",
+     "got": "شبعانَ",
+     "rule": "mazi"
+    }
+   ]
+  },
+  {
+   "note": "lamiyya-masdar-qiyas",
+   "s": "فَرِحَ فَرَحًا",
+   "engine": []
+  },
+  {
+   "note": "lamiyya-masdar-qiyas",
+   "s": "قَعَدَ قُعُودًا",
+   "engine": []
+  },
+  {
+   "note": "lamiyya-masdar-qiyas",
+   "s": "طَلَبَهُ طَلَبًا",
+   "engine": []
+  },
+  {
+   "note": "lamiyya-mudari-ayn-qiyas",
+   "s": "وَعَدَ يَعِدُ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "يَعِدُ",
+     "got": "يَعُدْ",
+     "rule": "jazm"
+    }
+   ]
+  },
+  {
+   "note": "lamiyya-mudari-ayn-qiyas",
+   "s": "مَدَّهُ يَمُدُّهُ",
+   "engine": []
+  },
+  {
+   "note": "lamiyya-mudari-ayn-qiyas",
+   "s": "كَرُمَ يَكْرُمُ",
+   "engine": []
+  },
+  {
+   "note": "ma-la-laysa-wa-la-al-jins",
+   "s": "مَا زَيْدٌ إِلَّا قَائِمٌ",
+   "engine": []
+  },
+  {
+   "note": "ma-la-laysa-wa-la-al-jins",
+   "s": "لَا غُلَامَ رَجُلٍ جَالِسٌ",
+   "engine": []
+  },
+  {
+   "note": "ma-la-laysa-wa-la-al-jins",
+   "s": "مَا قَائِمٌ زَيْدٌ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "قَائِمٌ",
+     "got": "قائمُ",
+     "rule": "khabar"
+    },
+    {
+     "i": 2,
+     "want": "زَيْدٌ",
+     "got": "زيدٍ",
+     "rule": "mudafIlayh"
+    }
+   ]
+  },
+  {
+   "note": "ma-la-mushabbaha",
+   "s": "مَا هَذَا بَشَرًا",
+   "engine": []
+  },
+  {
+   "note": "ma-la-mushabbaha",
+   "s": "مَا اللَّهُ مُتَمَكِّنًا",
+   "engine": []
+  },
+  {
+   "note": "ma-nafiya",
+   "s": "مَا وَجَدَ",
+   "engine": []
+  },
+  {
+   "note": "maful-bihi",
+   "s": "أَكْرِمِ الْعُلَمَاءَ",
+   "engine": [
+    {
+     "i": 0,
+     "want": "أَكْرِمِ",
+     "got": "أَكْرَمَ",
+     "rule": "mazi"
+    },
+    {
+     "i": 1,
+     "want": "الْعُلَمَاءَ",
+     "got": "العلماءُ",
+     "rule": "fail"
+    }
+   ]
+  },
+  {
+   "note": "maful-fih",
+   "s": "جلستُ أمامَ البيتِ",
+   "engine": []
+  },
+  {
+   "note": "maful-fih",
+   "s": "أمامَ الْبَيْتِ",
+   "engine": []
+  },
+  {
+   "note": "maful-lah",
+   "s": "قمتُ إجلالًا للعالمِ",
+   "engine": []
+  },
+  {
+   "note": "maful-lah",
+   "s": "جئتُ لِلْعِلْمِ",
+   "engine": []
+  },
+  {
+   "note": "maful-maah",
+   "s": "سرتُ والنيلَ",
+   "engine": []
+  },
+  {
+   "note": "maful-mutlaq",
+   "s": "ضربتُ ضربًا شديدًا",
+   "engine": []
+  },
+  {
+   "note": "maful-mutlaq",
+   "s": "جلستُ جُلُوسًا",
+   "engine": []
+  },
+  {
+   "note": "mafulayn",
+   "s": "سُمِّيَ الْكَلَامُ ابْتِدَائِيًّا",
+   "engine": [
+    {
+     "i": 1,
+     "want": "الْكَلَامُ",
+     "got": "الكلامَ",
+     "rule": "maful"
+    }
+   ]
+  },
+  {
+   "note": "majaz-aqli",
+   "s": "إِسْنَادُ الْفِعْلِ أَوْ مَعْنَاهُ",
+   "engine": []
+  },
+  {
+   "note": "mamnu-min-sarf",
+   "s": "قَالَ أَبُو حَنِيفَةَ",
+   "engine": []
+  },
+  {
+   "note": "mamnu-min-sarf",
+   "s": "جَاءَ يُوسُفُ",
+   "engine": []
+  },
+  {
+   "note": "mamnu-min-sarf",
+   "s": "صَلَّيْتُ فِي مَسَاجِدَ",
+   "engine": []
+  },
+  {
+   "note": "mamnu-min-sarf",
+   "s": "صَلَّيْتُ فِي الْمَسَاجِدِ",
+   "engine": []
+  },
+  {
+   "note": "mamnu-min-sarf",
+   "s": "مَرَرْتُ بِسِيبَوَيْهِ",
+   "engine": []
+  },
+  {
+   "note": "mana-al-fil-wa-asma-al-afal",
+   "s": "هَا زَيْدًا",
+   "engine": []
+  },
+  {
+   "note": "mana-al-fil-wa-asma-al-afal",
+   "s": "هَيْهَاتَ الْأَمْرُ",
+   "engine": []
+  },
+  {
+   "note": "mana-al-fil-wa-asma-al-afal",
+   "s": "زَيْدٌ فِي الدَّارِ أَبُوهُ",
+   "engine": []
+  },
+  {
+   "note": "mana-al-fil-wa-asma-al-afal",
+   "s": "مَرَرْتُ بِرَجُلٍ هَاشِمِيٍّ أَخُوهُ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "بِرَجُلٍ",
+     "got": "برجلِ",
+     "rule": "jarr"
+    },
+    {
+     "i": 2,
+     "want": "هَاشِمِيٍّ",
+     "got": "هاشميِّ",
+     "rule": "mudafIlayh"
+    }
+   ]
+  },
+  {
+   "note": "mana-al-fil",
+   "s": "هٰذَا زَيْدٌ قَائِمًا",
+   "engine": []
+  },
+  {
+   "note": "masail-al-sifa-al-mushabbaha-fil-kafiya",
+   "s": "الزَّيْدَانِ حَسَنَا وَجْهٍ",
+   "engine": [
+    {
+     "i": 0,
+     "want": "الزَّيْدَانِ",
+     "got": "الزيدانُ",
+     "rule": "mubtada"
+    },
+    {
+     "i": 1,
+     "want": "حَسَنَا",
+     "got": "حسنًا",
+     "rule": "khabar"
+    }
+   ]
+  },
+  {
+   "note": "masail-inna-wal-mukhaffafa-fil-kafiya",
+   "s": "إِنَّ زَيْدًا وَعَمْرًا ذَاهِبَانِ",
+   "engine": [
+    {
+     "i": 2,
+     "want": "وَعَمْرًا",
+     "got": "وَعَمَرَا",
+     "rule": "mazi"
+    }
+   ]
+  },
+  {
+   "note": "masail-inna-wal-mukhaffafa-fil-kafiya",
+   "s": "وَإِنْ كَانَتْ لَكَبِيرَةً",
+   "engine": [
+    {
+     "i": 2,
+     "want": "لَكَبِيرَةً",
+     "got": "لَكبيرةٌ",
+     "rule": "innaKhabar"
+    }
+   ]
+  },
+  {
+   "note": "masail-inna-wal-mukhaffafa-fil-kafiya",
+   "s": "عَلِمَ أَنْ سَيَكُونُ مِنْكُمْ مَرْضَى",
+   "engine": []
+  },
+  {
+   "note": "masdar",
+   "s": "حَبْسُ شَيْءٍ",
+   "engine": [
+    {
+     "i": 0,
+     "want": "حَبْسُ",
+     "got": "حَبَسَ",
+     "rule": "mazi"
+    },
+    {
+     "i": 1,
+     "want": "شَيْءٍ",
+     "got": "شيءٌ",
+     "rule": "fail"
+    }
+   ]
+  },
+  {
+   "note": "mawadi-al-munfasil-wa-damir-al-fasl-wal-shan",
+   "s": "أَعْطَيْتُهُ إِيَّاهُ",
+   "engine": []
+  },
+  {
+   "note": "mawadi-al-munfasil-wa-damir-al-fasl-wal-shan",
+   "s": "زَيْدٌ هُوَ الْقَائِمُ",
+   "engine": []
+  },
+  {
+   "note": "mawadi-fath-anna",
+   "s": "عَلِمْتُ أَنْ زَيْدٌ قَائِمٌ",
+   "engine": [
+    {
+     "i": 2,
+     "want": "زَيْدٌ",
+     "got": "زيدًا",
+     "rule": "maful"
+    },
+    {
+     "i": 3,
+     "want": "قَائِمٌ",
+     "got": "قائمًا",
+     "rule": "maful"
+    }
+   ]
+  },
+  {
+   "note": "mawadi-fath-anna",
+   "s": "عَلِمْتُ أَنْ لَا تَقُومُ",
+   "engine": [
+    {
+     "i": 3,
+     "want": "تَقُومُ",
+     "got": "تَقُومَ",
+     "rule": "nasbVerb"
+    }
+   ]
+  },
+  {
+   "note": "mawadi-fath-anna",
+   "s": "وَلٰكِنْ عَمْرٌو حَاضِرٌ",
+   "engine": []
+  },
+  {
+   "note": "mawadi-irab-al-jumla",
+   "s": "إِنْ تُكْرِمْنِي فَأَنْتَ مُكْرَمٌ",
+   "engine": []
+  },
+  {
+   "note": "mawadi-irab-al-jumla",
+   "s": "جَاءَنِي زَيْدٌ وَهُوَ رَاكِبٌ",
+   "engine": []
+  },
+  {
+   "note": "mawadi-kasr-inna",
+   "s": "عَلِمْتُ إِنَّ زَيْدًا لَقَائِمٌ",
+   "engine": []
+  },
+  {
+   "note": "mithal-verbs",
+   "s": "لَمْ يَصِلْ إِلَى مَكَّةَ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "يَصِلْ",
+     "got": "يُصَلَّ",
+     "rule": "jazm"
+    }
+   ]
+  },
+  {
+   "note": "mubtada-khabar",
+   "s": "الْعِلْمُ نَافِعٌ",
+   "engine": []
+  },
+  {
+   "note": "mubtada-khabar",
+   "s": "الْأَعْمَالُ بِالنِّيَّاتِ",
+   "engine": []
+  },
+  {
+   "note": "mudari-marfu",
+   "s": "رَفْعُهُ بِالتَّجَرُّدِ",
+   "engine": []
+  },
+  {
+   "note": "mudari-marfu",
+   "s": "أُرِيدُ أَنْ أَذْهَبَ",
+   "engine": []
+  },
+  {
+   "note": "muqabala",
+   "s": "مُقَابَلَةٌ بَيْنَ ثَلَاثَةٍ وَثَلَاثَةٍ",
+   "engine": []
+  },
+  {
+   "note": "muqabala",
+   "s": "لَا بُدَّ مِنْ مَجِيءِ الْمُقَابِلَاتِ عَلَى تَرْتِيبِ الْأُوَلِ",
+   "engine": []
+  },
+  {
+   "note": "muraat-al-nazir",
+   "s": "لَا بُدَّ مِنْ مُنَاسَبَةٍ فِي الْمَعْنَى بَيْنَ الْمُجْتَمِعَيْنِ",
+   "engine": [
+    {
+     "i": 7,
+     "want": "الْمُجْتَمِعَيْنِ",
+     "got": "المجتمعِينَ",
+     "rule": "mudafIlayh"
+    }
+   ]
+  },
+  {
+   "note": "naat-sifa",
+   "s": "قرأتُ كتابًا مفيدًا",
+   "engine": []
+  },
+  {
+   "note": "naat-sifa",
+   "s": "الرجلُ الْكَرِيمُ",
+   "engine": []
+  },
+  {
+   "note": "naat-sifa",
+   "s": "طالبةٌ مجتهدةٌ",
+   "engine": []
+  },
+  {
+   "note": "naib-al-fail",
+   "s": "كُتِبَ الدَّرْسُ",
+   "engine": []
+  },
+  {
+   "note": "naib-al-fail",
+   "s": "كَتَبَ الطَّالِبُ الدَّرْسَ",
+   "engine": []
+  },
+  {
+   "note": "naib-al-fail",
+   "s": "قِيلَ لَهُ",
+   "engine": []
+  },
+  {
+   "note": "naqis-al-irab-bil-harakat-wal-murab-bil-huruf",
+   "s": "رَأَيْتُ أُولِي مَالٍ",
+   "engine": []
+  },
+  {
+   "note": "naqis-al-irab-bil-harakat-wal-murab-bil-huruf",
+   "s": "رَأَيْتُ كِلَيْهِمَا",
+   "engine": []
+  },
+  {
+   "note": "naqis-verbs",
+   "s": "لَمْ يَرْمِ",
+   "engine": []
+  },
+  {
+   "note": "naqis-verbs",
+   "s": "رَمَتِ الطُّيُورُ",
+   "engine": []
+  },
+  {
+   "note": "naqis-verbs",
+   "s": "مَرْفُوعٌ بِضَمَّةٍ مُقَدَّرَةٍ عَلَى الْيَاءِ",
+   "engine": [
+    {
+     "i": 2,
+     "want": "مُقَدَّرَةٍ",
+     "got": "مقدرةٌ",
+     "rule": "nat"
+    }
+   ]
+  },
+  {
+   "note": "naqis-verbs",
+   "s": "اِرْمِ الْحَجَرَ",
+   "engine": []
+  },
+  {
+   "note": "nawasib-al-mudari-fil-kafiya",
+   "s": "عَلِمْتُ أَنْ سَيَقُومُ",
+   "engine": []
+  },
+  {
+   "note": "nawasib-al-mudari-fil-kafiya",
+   "s": "أَنَا إِذَنْ أَظُنُّكَ كَاذِبًا",
+   "engine": []
+  },
+  {
+   "note": "nawasib-wa-jawazim-al-mudari",
+   "s": "إِذَنْ أَظُنُّكَ كَاذِبًا",
+   "engine": []
+  },
+  {
+   "note": "nawasib-wa-jawazim-al-mudari",
+   "s": "أَنَا إِذَنْ أُكْرِمُكَ",
+   "engine": []
+  },
+  {
+   "note": "nawasib-wa-jawazim-al-mudari",
+   "s": "زُرْنِي فَأُكْرِمَكَ",
+   "engine": []
+  },
+  {
+   "note": "nawasib-wa-jawazim-al-mudari",
+   "s": "زُرْنِي أُكْرِمْكَ",
+   "engine": []
+  },
+  {
+   "note": "nawasib-wa-jawazim-al-mudari",
+   "s": "إِذَنْ يَا زَيْدُ أُكْرِمُكَ",
+   "engine": []
+  },
+  {
+   "note": "nawasib-wa-jawazim-al-mudari",
+   "s": "مَا تَزَالُ تَأْتِينَا فَتُحَدِّثُنَا",
+   "engine": []
+  },
+  {
+   "note": "nawasib-wa-jawazim-al-mudari",
+   "s": "صَهْ فَنُكْرِمُكَ",
+   "engine": []
+  },
+  {
+   "note": "nun-al-tawkid-fil-kafiya",
+   "s": "وَاللهِ لَأَفْعَلَنَّ الْفَرَائِضَ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "لَأَفْعَلَنَّ",
+     "got": "لأفعلنِ",
+     "rule": "jazm"
+    }
+   ]
+  },
+  {
+   "note": "nun-tawkid",
+   "s": "فِعْلٌ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ جَزْمٍ بِلَا النَّاهِيَةِ",
+   "engine": [
+    {
+     "i": 0,
+     "want": "فِعْلٌ",
+     "got": "فَعَلَ",
+     "rule": "mazi"
+    }
+   ]
+  },
+  {
+   "note": "nun-tawkid",
+   "s": "لَا تَقُولَنَّ",
+   "engine": []
+  },
+  {
+   "note": "qad-harf",
+   "s": "قَدْ ذَهَبَ الرَّجُلُ",
+   "engine": []
+  },
+  {
+   "note": "qad-harf",
+   "s": "قَدْ ذَهَبَ أَمْسِ",
+   "engine": []
+  },
+  {
+   "note": "rubai-babs",
+   "s": "دَحْرَجَ يُدَحْرِجُ",
+   "engine": []
+  },
+  {
+   "note": "saj",
+   "s": "الْأَسْجَاعُ مَبْنِيَّةٌ عَلَى الْوَقْفِ وَالسُّكُونِ",
+   "engine": []
+  },
+  {
+   "note": "sariqat-ghayr-zahira",
+   "s": "وَهَذَا كُلُّهُ إِذَا عُلِمَ أَنَّ الثَّانِيَ أَخَذَ مِنَ الْأَوَّلِ",
+   "engine": []
+  },
+  {
+   "note": "sariqat-ghayr-zahira",
+   "s": "وَكُلَّمَا كَانَ أَشَدَّ خَفَاءً كَانَ أَقْرَبَ إِلَى الْقَبُولِ",
+   "engine": []
+  },
+  {
+   "note": "sariqat-shiriyya",
+   "s": "وَكَذَا إِنْ بُدِّلَ بِكَلَامِهِ كُلِّهِ أَوْ بَعْضِهِ مَا يُرَادِفُهُ",
+   "engine": [
+    {
+     "i": 2,
+     "want": "بُدِّلَ",
+     "got": "بدلٍ",
+     "rule": "jarr"
+    }
+   ]
+  },
+  {
+   "note": "shurut-amal-ism-al-fail",
+   "s": "جَاءَنِي ضَارِبٌ غُلَامَهُ شَدِيدٌ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "ضَارِبٌ",
+     "got": "ضاربُ",
+     "rule": "fail"
+    },
+    {
+     "i": 2,
+     "want": "غُلَامَهُ",
+     "got": "غلامِهِ",
+     "rule": "mudafIlayh"
+    },
+    {
+     "i": 3,
+     "want": "شَدِيدٌ",
+     "got": "شديدًا",
+     "rule": "maful"
+    }
+   ]
+  },
+  {
+   "note": "shurut-amal-ism-al-fail",
+   "s": "ضَارِبُ غُلَامِهِ أَمْسِ",
+   "engine": []
+  },
+  {
+   "note": "shurut-amal-ism-al-fail",
+   "s": "أَقَائِمٌ الزَّيْدَانِ",
+   "engine": [
+    {
+     "i": 0,
+     "want": "أَقَائِمٌ",
+     "got": "أقائمُ",
+     "rule": "mubtada"
+    }
+   ]
+  },
+  {
+   "note": "shurut-amal-ism-al-fail",
+   "s": "زَيْدٌ حَسَنٌ وَجْهُهُ",
+   "engine": []
+  },
+  {
+   "note": "sifa-mushabbaha",
+   "s": "زَيْدٌ الْحَسَنُ الْوَجْهِ",
+   "engine": [
+    {
+     "i": 2,
+     "want": "الْوَجْهِ",
+     "got": "الوجهُ",
+     "rule": "nat"
+    }
+   ]
+  },
+  {
+   "note": "sifa-mushabbaha",
+   "s": "الصِّفَةُ الْمُشَبَّهَةُ لِلثُّبُوتِ وَاسْمُ الْفَاعِلِ لِلْحُدُوثِ",
+   "engine": []
+  },
+  {
+   "note": "sighat-mubalagha",
+   "s": "مِفْتَاحٌ اسْمُ آلَةٍ",
+   "engine": [
+    {
+     "i": 0,
+     "want": "مِفْتَاحٌ",
+     "got": "مفتاحُ",
+     "rule": "mubtada"
+    },
+    {
+     "i": 1,
+     "want": "اسْمُ",
+     "got": "اسمِ",
+     "rule": "mudafIlayh"
+    }
+   ]
+  },
+  {
+   "note": "tanazu",
+   "s": "ضَرَبَنِي وَأَكْرَمَنِي زَيْدٌ",
+   "engine": []
+  },
+  {
+   "note": "taqsim-al-irab-bil-naw-wal-sifa-wal-taqdiri-al-awwal",
+   "s": "لَمْ يَخْشَ",
+   "engine": []
+  },
+  {
+   "note": "taqsim-al-irab-bil-naw-wal-sifa-wal-taqdiri-al-awwal",
+   "s": "رَأَيْتُ الْعَصَا",
+   "engine": []
+  },
+  {
+   "note": "tashbih",
+   "s": "مُرْسَلٌ مُفَصَّلٌ",
+   "engine": []
+  },
+  {
+   "note": "tawkid",
+   "s": "جَاءَ الْقَوْمُ كُلُّهُمْ",
+   "engine": []
+  },
+  {
+   "note": "tawkid",
+   "s": "رَأَيْتُ الْأَمِيرَ نَفْسَهُ",
+   "engine": []
+  },
+  {
+   "note": "tawkid",
+   "s": "جَاءَ الرَّجُلُ نَفْسُهُ",
+   "engine": []
+  },
+  {
+   "note": "thulathi-mujarrad-babs",
+   "s": "ضَرَبَ يَضْرِبُ",
+   "engine": []
+  },
+  {
+   "note": "thulathi-mujarrad-babs",
+   "s": "أَكْرَمَ الرَّجُلُ الضَّيْفَ",
+   "engine": []
+  },
+  {
+   "note": "thulathi-mujarrad-babs",
+   "s": "كَتَبَ يَكْتُبُ",
+   "engine": []
+  },
+  {
+   "note": "vocative-munada",
+   "s": "يَا يُوسُفُ",
+   "engine": []
+  },
+  {
+   "note": "vocative-munada",
+   "s": "يَا أَيُّهَا الطَّالِبُ",
+   "engine": []
+  },
+  {
+   "note": "vocative-munada",
+   "s": "يَا مُسْلِمُونَ",
+   "engine": []
+  },
+  {
+   "note": "vocative-munada",
+   "s": "يَا رَجُلًا خُذْ بِيَدِي",
+   "engine": []
+  },
+  {
+   "note": "zanna-wa-akhawatuha",
+   "s": "ظَنَنْتُ زَيْدًا عَالِمًا",
+   "engine": []
+  }
+ ],
+ "counts": {
+  "rules": 128,
+  "examples": 99,
+  "officesOnLetters": [
+   90,
+   130
+  ],
+  "officesWithVowels": [
+   118,
+   130
+  ],
+  "endings": {
+   "right": 203,
+   "wrong": 32,
+   "bare": 32
+  },
+  "ours": {
+   "forms": 430,
+   "right": 812,
+   "wrong": 152,
+   "bare": 270
+  }
+ },
+ "groups": [
+  {
+   "id": "nun-of-dual-and-plural",
+   "letters_allow": "one reading",
+   "question": "endings",
+   "rules": [
+    "ajurrumiyya:64.1",
+    "ajurrumiyya:76.x"
+   ],
+   "what": "The final nūn of a dual or a sound masculine plural gets the case vowel (الزيدانُ، الزيدونُ، أجمعونٌ، بستينٍ). Its vowel is fixed (ـَانِ، ـُونَ، ـَيْنِ، ـِينَ); the case is in the alif, wāw or yāʾ before it."
+  },
+  {
+   "id": "tanwin-fath-without-alif",
+   "letters_allow": "one reading",
+   "question": "endings",
+   "rules": [
+    "kafiya:55.istifham.harfan",
+    "kafiya:30.atf"
+   ],
+   "what": "The engine writes an alif the text does not have (قائم -> قائمًا، زيد -> زيدًا). A noun of this kind in the naṣb with tanwīn is written with the alif, so its absence already rules the naṣb out."
+  },
+  {
+   "id": "adjective-before-its-doer",
+   "letters_allow": "one reading",
+   "question": "both",
+   "rules": [
+    "kafiya:14.fail",
+    "kafiya:29.nat",
+    "kafiya:170.x"
+   ],
+   "what": "A noun and the adjective after it, or an adjective and its doer with a pronoun, are taken for an iḍāfa and lose the tanwīn (قائمُ أبوه، برجلِ حسنِ غلامِه). «رجل حسن غلامه» is a description by what belongs to the noun."
+  },
+  {
+   "id": "name-with-adjective",
+   "letters_allow": "one reading",
+   "question": "offices",
+   "rules": [
+    "ajurrumiyya:14.nat"
+   ],
+   "what": "A proper name with an adjective in «ال»: read as doer, object or muḍāf ilayh. After a name that cannot be muḍāf (زيد العاقل) the word with «ال» is its naʿt; قام takes no object. With vowels only the case is named, no office, when the name has its tanwīn."
+  },
+  {
+   "id": "dirham-read-as-verb",
+   "letters_allow": "one reading",
+   "question": "endings",
+   "rules": [
+    "kafiya:24.tamyiz",
+    "kafiya:360.x"
+   ],
+   "what": "«درهما» after a number becomes دَرَّهُمَا, a verb with a pronoun, although the rule itself says tamyīz. In the notes' forms also درُّهُمْ."
+  },
+  {
+   "id": "form-five-at-the-head",
+   "letters_allow": "one reading",
+   "question": "both",
+   "rules": [
+    "ajurrumiyya:153.1"
+   ],
+   "what": "«تصبب، تفقأ» at the head of the sentence are not known as verbs; so the doer becomes muḍāf ilayh and the tamyīz the khabar. In the notes' forms also أعلم، ترجم."
+  },
+  {
+   "id": "alif-of-tanwin-read-as-maqsur",
+   "letters_allow": "one reading",
+   "question": "offices",
+   "rules": [
+    "ajurrumiyya:153.1",
+    "kafiya:311.x",
+    "kafiya:300.x",
+    "ajurrumiyya:178.x"
+   ],
+   "what": "«عرقا، قائما، تأديبا، إجلالا»: the line says «وعلامته مقدرة» as if the word ended in a root alif. The alif stands for the tanwīn, the word is manṣūb, its mark is visible."
+  },
+  {
+   "id": "preposition-after-illa",
+   "letters_allow": "one reading",
+   "question": "both",
+   "rules": [
+    "ajurrumiyya:160.x"
+   ],
+   "what": "«ما مررت إلا بزيد»: the word after إلا is given the doer's case although the bāʾ stands before it. The exception with its complement missing follows the governor, here the preposition."
+  },
+  {
+   "id": "hamza-of-question-before-a-name",
+   "letters_allow": "one reading",
+   "question": "both",
+   "rules": [
+    "kafiya:55.istifham.harfan"
+   ],
+   "what": "«أزيد قائم» is read as the verb أَزِيدُ. Before a noun in the rafʿ the hamza is the question; with vowels the first word is right, but the khabar is then called naʿt, and an indefinite word cannot describe a name."
+  },
+  {
+   "id": "indefinite-after-a-name",
+   "letters_allow": "one reading",
+   "question": "offices, with the vowels",
+   "rules": [
+    "ajurrumiyya:95.1",
+    "ajurrumiyya:94.x",
+    "kafiya:55.istifham.harfan"
+   ],
+   "what": "An indefinite word after a proper name is called naʿt or gets no office: «رأيت عمرا شاخصا» (second object of رأى of the heart), «ليت عمرا شاخص» (khabar of ليت), «أزيد قائم» (khabar)."
+  },
+  {
+   "id": "wa-amran-read-as-verb",
+   "letters_allow": "one reading",
+   "question": "both",
+   "rules": [
+    "ajurrumiyya:106.1"
+   ],
+   "what": "«وعمرا» after a manṣūb becomes وَعَمَرَا, a dual verb with no one before it who could be its doer."
+  },
+  {
+   "id": "masdar-by-meaning",
+   "letters_allow": "one reading",
+   "question": "offices, with the vowels",
+   "rules": [
+    "ajurrumiyya:138.x",
+    "kafiya:203.x"
+   ],
+   "what": "A maṣdar of the same meaning but another root (قمت وقوفا، قعدت جلوسا، جلست قعودا) is mafʿūl muṭlaq too. With vowels only وقوفا is left without an office; on the letters all three."
+  },
+  {
+   "id": "cause-with-idafa",
+   "letters_allow": "one reading",
+   "question": "offices, with the vowels",
+   "rules": [
+    "ajurrumiyya:178.x"
+   ],
+   "what": "«ابتغاء معروفك» is called ḥāl. A maṣdar of the heart that is muḍāf to a definite word is definite and gives the reason: mafʿūl li-ajlih."
+  },
+  {
+   "id": "wa-with-other-case",
+   "letters_allow": "one reading",
+   "question": "offices, with the vowels",
+   "rules": [
+    "ajurrumiyya:182.x"
+   ],
+   "what": "«جاء الأمير والجيش» with the fatḥa printed is still called maʿṭūf on a word in the rafʿ. If the cases differ and nothing else is there to join, it is mafʿūl maʿah. On the letters alone the joining stays possible (open)."
+  },
+  {
+   "id": "appositive-and-joined-on-pronoun",
+   "letters_allow": "one reading",
+   "question": "offices, with the vowels",
+   "rules": [
+    "kafiya:31.badal",
+    "kafiya:30.atf"
+   ],
+   "what": "After an attached pronoun: «ضربته زيدا» (badal), «ضربت أنا وزيد» (joined to the pronoun, which is why أنا stands there). The case is named, the office is not."
+  },
+  {
+   "id": "doer-of-the-verbal-noun",
+   "letters_allow": "one reading",
+   "question": "offices, with the vowels",
+   "rules": [
+    "kafiya:536.x"
+   ],
+   "what": "«هيهات ذاك»: ذاك is the doer of the ism al-fiʿl of the past; the line names only the kind of word."
+  },
+  {
+   "id": "words-of-emphasis",
+   "letters_allow": "one reading",
+   "question": "offices",
+   "rules": [
+    "ajurrumiyya:112.1",
+    "kafiya:31.tawkid.manawi"
+   ],
+   "what": "«أجمعين» after «بالقوم» is read as an object (and as a dual), «نفسك» after «أنت» gets no office. أجمع and its kin come only as tawkīd; نفس with the pronoun of the word before it is tawkīd in these two."
+  },
+  {
+   "id": "object-of-the-called",
+   "letters_allow": "one reading",
+   "question": "offices",
+   "rules": [
+    "kafiya:229.x"
+   ],
+   "what": "«يا طالعا جبلا»: the agent noun that is called governs an object; the line names only the naṣb."
+  },
+  {
+   "id": "ta-of-the-verb",
+   "letters_allow": "more than one reading",
+   "question": "both",
+   "rules": [
+    "ajurrumiyya:127.x",
+    "ajurrumiyya:116.1"
+   ],
+   "what": "«ركبت الفرس، أكلت الرغيف»: the tāʾ is read as that of the feminine, so the next word becomes the doer. The letters allow it; the books' own examples, and the meaning, want the speaker."
+  },
+  {
+   "id": "ring-of-iron",
+   "letters_allow": "more than one reading",
+   "question": "endings",
+   "rules": [
+    "ajurrumiyya:193.x"
+   ],
+   "what": "«خاتم حديد»: the engine makes it a description; the book gives it for the iḍāfa of the kind (مِنْ)."
+  },
+  {
+   "id": "passive-on-the-letters",
+   "letters_allow": "more than one reading",
+   "question": "offices",
+   "rules": [
+    "ajurrumiyya:70.1"
+   ],
+   "what": "«ضرب زيد، يضرب زيد، أكرم عمرو» on the letters: doer or deputy of the doer. With the vowels the engine is right in all three. A line on bare letters could say both."
+  },
+  {
+   "id": "appositive-on-the-letters",
+   "letters_allow": "more than one reading",
+   "question": "offices",
+   "rules": [
+    "ajurrumiyya:116.1"
+   ],
+   "what": "«قام زيد أخوك» and «نفعني زيد علمه» on the letters; «رأيت زيدا الفرس» with the vowels too (a slip of the tongue put right; the text alone cannot show it)."
+  },
+  {
+   "id": "which-part-is-dropped",
+   "letters_allow": "more than one reading",
+   "question": "offices",
+   "rules": [
+    "kafiya:16.mubtada.hadhf"
+   ],
+   "what": "«الهلال والله»: the book takes the mubtadaʾ as dropped (this is the new moon); the words alone allow the other way."
+  }
+ ]
+}

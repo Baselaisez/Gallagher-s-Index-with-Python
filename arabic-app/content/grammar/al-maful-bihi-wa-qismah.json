@@ -13,6 +13,7 @@
   "شرح قطر الندى لابن هشام — المفعول به"
  ],
  "amil": "the second manṣūb is the mafʿūl bih, the noun of what the doer's act fell upon; two kinds — general (the noun in jarr by the particle: مَرَرْتُ بِزَيْدٍ) and particular to the transitive verb (ضَرَبْتُ زَيْدًا, passed in the governors' bāb); it may be fronted before its governor (زَيْدًا ضَرَبْتُ), dropped absolutely, and its verb dropped on a clue (زَيْدًا to one who asked مَنْ أَضْرِبُ)",
+ "amilTr": "mansûbların ikincisi mef'ûlün bihtir: fâilin fiilinin üzerine düştüğü şeyin ismi; iki çeşittir — umumî (harfle mecrûr isim: مَرَرْتُ بِزَيْدٍ) ve müteaddî fiile mahsus olan (ضَرَبْتُ زَيْدًا, âmiller bâbında geçti); âmilinin önüne geçebilir (زَيْدًا ضَرَبْتُ), mutlaka hazfedilebilir, fiili de karîne ile hazfedilir (زَيْدًا — şu sorunun cevabında: مَنْ أَضْرِبُ)",
  "question": {
   "en": [
    "What is the mafʿūl bih? The noun of what the doer's act fell upon: زَيْدًا in ضَرَبْتُ زَيْدًا.",
@@ -79,7 +80,8 @@
  ],
  "commonMistakes": [
   {
-   "wrong": "زَيْدٌ ضَرَبْتُ (meaning «Zayd I struck»)",
+   "wrong": "زَيْدٌ ضَرَبْتُ («Zeyd'i dövdüm» manasında)",
+   "wrongEn": "زَيْدٌ ضَرَبْتُ (meaning «Zayd I struck»)",
    "right": "زَيْدًا ضَرَبْتُ",
    "why": {
     "en": "the fronted object keeps its naṣb; rafʿ would make Zayd a mubtadaʾ whose khabar lacks a returner",
@@ -87,7 +89,8 @@
    }
   },
   {
-   "wrong": "زَيْدٌ (answering مَنْ أَضْرِبُ)",
+   "wrong": "زَيْدٌ (مَنْ أَضْرِبُ sorusunun cevabı olarak)",
+   "wrongEn": "زَيْدٌ (answering مَنْ أَضْرِبُ)",
    "right": "زَيْدًا",
    "why": {
     "en": "the answer is the object of a dropped اضْرِبْ and takes its case",
@@ -95,8 +98,10 @@
    }
   },
   {
-   "wrong": "بِزَيْدٍ counted as no object at all",
-   "right": "بِزَيْدٍ is the general mafʿūl bih",
+   "wrong": "بِزَيْدٍ hiç mef'ûl sayılmaz",
+   "wrongEn": "بِزَيْدٍ counted as no object at all",
+   "right": "بِزَيْدٍ umumî mef'ûlün bihtir",
+   "rightEn": "بِزَيْدٍ is the general mafʿūl bih",
    "why": {
     "en": "the act reaches the noun through the particle — the general kind",
     "tr": "fiil isme harfle ulaşır — umûmî kısım"

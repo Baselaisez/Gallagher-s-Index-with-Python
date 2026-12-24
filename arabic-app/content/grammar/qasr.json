@@ -7,30 +7,78 @@
  },
  "level": 4,
  "group": "balagha",
+ "review": "pending-scholarly-review",
  "classicalSources": [
   "تلخيص المفتاح (القزويني) — علم المعاني",
   "مختصر السعد",
   "الكافية (ابن الحاجب)"
+ ],
+ "statement": [
+  {
+   "id": "talkhis:2-220.qasr",
+   "ar": "القصر حقيقي، وغير حقيقي …",
+   "book": "تلخيص المفتاح (الخطيب القزويني)",
+   "page": "2:220 (الشاملة)",
+   "source": "research/sources/bughyat-al-idah-talkhis-src.txt:3060",
+   "en": "Restriction is real or not real …",
+   "tr": "Kasr hakikîdir yahut hakikî değildir …"
+  },
+  {
+   "id": "talkhis:2-228.qasr.nafy",
+   "ar": "ومنها النفي والاستثناء؛ كقولك في قصر الموصوف على الصفة إفرادا: \"ما زيد إلا شاعر\" …",
+   "book": "تلخيص المفتاح (الخطيب القزويني)",
+   "page": "2:228 (الشاملة)",
+   "source": "research/sources/bughyat-al-idah-talkhis-src.txt:3108",
+   "en": "One of its ways is «not … but»; as when you say, to hold one man to one quality: «Zayd is nothing but a poet» …",
+   "tr": "Yollarından biri nefiy ve istisnâdır; bir kimseyi tek bir sıfata hasrederken «Zeyd ancak şairdir» demen gibi …"
+  },
+  {
+    "id": "talkhis:2-234.qasr.munazzal",
+    "ar": "وقد يُنَزَّل المعلوم منزلة المجهول لاعتبار مناسب …",
+    "en": "What is known is at times put in the place of what is not known, for a reason that fits …",
+    "tr": "Bilinen bir şey, uygun bir sebeple bazen bilinmeyenin yerine konur …",
+    "book": "تلخيص المفتاح (الخطيب القزويني)",
+    "page": "2:234 (الشاملة)",
+    "source": "research/sources/bughyat-al-idah-talkhis-src.txt:3143"
+  }
  ],
  "plain": {
   "en": "The ways of saying «only this, and nothing else».",
   "tr": "«Yalnız bu, başkası değil» demenin yolları."
  },
  "explanation": {
-  "en": "Qasr is confining one thing to another: this predicate to this subject and to nothing else. Arabic has four standard ways to do it, and they are not interchangeable. (1) NEGATION THEN EXCEPTION — مَا مُحَمَّدٌ إِلَّا رَسُولٌ. By origin it is for what the listener does not know and denies, and it denies before it affirms. (2) إِنَّمَا — إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ. Softer, and used when the point is treated as already granted or easily granted; it affirms without a preceding denial. (3) FRONTING what would normally come later — إِيَّاكَ نَعْبُدُ puts the object first and thereby confines the worship. (4) The particles إِنَّمَا's cousins, بَلْ and لَا and لَكِنْ, which restrict by correcting. Reading the choice is the skill: the hadith says إِنَّمَا الْأَعْمَالُ because nobody was denying it, while the verse says مَا مُحَمَّدٌ إِلَّا رَسُولٌ although the Companions knew it and did not deny it: the death of the Prophet, peace be upon him, was more than they could bear, and the book says that this was TREATED AS IF it were a denial.",
-  "tr": "Kasr, bir şeyi başka bir şeye hasretmektir: bu hükmü bu konuya, başkasına değil. Arapçada dört yolu vardır ve birbirinin yerine geçmezler. (1) NEFY VE İSTİSNÂ — مَا مُحَمَّدٌ إِلَّا رَسُولٌ. Asıl itibarıyla muhatabın bilmediği ve inkâr ettiği şey içindir; ispattan önce nefyeder. (2) إِنَّمَا — إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ. Daha yumuşaktır; hüküm zaten kabul edilmiş yahut kolay kabul edilir sayıldığında kullanılır, öncesinde nefy olmadan ispat eder. (3) TAKDÎM — normalde sonra gelecek olanı öne almak: إِيَّاكَ نَعْبُدُ mef'ûlü öne alır ve ibadeti böylece hasreder. (4) بَلْ، لَا، لَكِنْ gibi tashih yoluyla hasreden edatlar. Hangisinin seçildiğini okumak asıl hünerdir: hadis إِنَّمَا الْأَعْمَالُ der, çünkü kimse bunu inkâr etmiyordu; âyet ise مَا مُحَمَّدٌ إِلَّا رَسُولٌ der, hâlbuki Ashâb bunu biliyordu ve inkâr etmedi: Peygamber'in (sallallâhu aleyhi ve sellem) vefâtı onlara çok ağır geldi; kitap, bu hâlin inkâr YERİNE KONULDUĞUNU söyler."
+  "en": "Qasr is confining one thing to another: this predicate to this subject and to nothing else. The books name four ways, and each has its own place.\n\n(1) NEGATION THEN EXCEPTION, مَا … إِلَّا. By origin it is for what the listener does not know and denies: ﴿وَمَا مِنْ إِلٰهٍ إِلَّا اللهُ﴾ «there is no god but Allah» (3:62).\n\n(2) إِنَّمَا. By origin it is for what the listener knows and does not deny: إِنَّمَا هُوَ أَخُوكَ «he is your brother, after all», said to make him gentle with him.\n\n(3) FRONTING what would normally come later: إِيَّاكَ نَعْبُدُ «You alone we worship» puts the object first.\n\n(4) JOINING with لَا or بَلْ: زَيْدٌ شَاعِرٌ لَا كَاتِبٌ «Zayd is a poet, not a writer». This way says both halves aloud, what is affirmed and what is denied.\n\nWhat is known can also be spoken of as if it were not known, when the moment calls for it. So it is in ﴿وَمَا مُحَمَّدٌ إِلَّا رَسُولٌ﴾ «Muhammad is but a messenger» (3:144). The Companions did not deny it. The death of the Prophet, peace be upon him, was more than they could bear, and the book says that this is TREATED AS IF it were a denial.",
+  "tr": "Kasr, bir şeyi başka bir şeye hasretmektir: bu hükmü bu konuya, başkasına değil. Kitaplar dört yol sayar; her birinin kendi yeri vardır.\n\n(1) NEFİY VE İSTİSNÂ, مَا … إِلَّا. Asıl itibarıyla muhatabın bilmediği ve inkâr ettiği şey içindir: ﴿وَمَا مِنْ إِلٰهٍ إِلَّا اللهُ﴾ «Allah'tan başka ilâh yoktur» (3:62).\n\n(2) إِنَّمَا. Asıl itibarıyla muhatabın bildiği ve inkâr etmediği şey içindir: إِنَّمَا هُوَ أَخُوكَ «o senin kardeşindir», ona karşı yumuşasın diye söylenir.\n\n(3) TAKDÎM, normalde sonra gelecek olanı öne almak: إِيَّاكَ نَعْبُدُ «yalnız Sana ibadet ederiz» mef'ûlü öne alır.\n\n(4) لَا veya بَلْ ile ATIF: زَيْدٌ شَاعِرٌ لَا كَاتِبٌ «Zeyd şairdir, kâtip değildir». Bu yol iki yarıyı da açıkça söyler: hem isbat edileni hem nefyedileni.\n\nBilinen bir şey, yerine göre, bilinmiyormuş gibi de söylenir. ﴿وَمَا مُحَمَّدٌ إِلَّا رَسُولٌ﴾ «Muhammed ancak bir resûldür» (3:144) âyetinde böyledir. Ashâb bunu inkâr etmedi. Peygamber'in (sallallâhu aleyhi ve sellem) vefâtı onlara çok ağır geldi; kitap, bu hâlin inkâr YERİNE KONULDUĞUNU söyler."
  },
  "examples": [
   {
-   "ar": "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ.",
-   "en": "Deeds are only by intentions — إِنَّمَا, affirming what nobody was contesting.",
-   "tr": "Ameller ancak niyetlerledir — kimsenin itiraz etmediğini ispat eden إِنَّمَا.",
-   "sourceStory": "deeds-are-by-intentions"
+   "ar": "لَا تَعْبُدُوا إِلَّا إِيَّاهُ",
+   "en": "«Worship none but Him.» (after Yūsuf 12:40) — «not … but Him»: لَا and إِلَّا together mean «only».",
+   "tr": "«O'ndan başkasına kulluk etmeyin.» (Yûsuf 12:40'tan) — لَا ve إِلَّا birlikte «yalnız» demektir: yalnız O'na.",
+   "sourceStory": "qisas-al-nabiyyin-1",
+   "chapter": 13,
+   "sentence": "s36"
+  },
+  {
+   "ar": "فَقَالُوا إِنَّمَا أَنْتَ مِنَ الْمُسَحَّرِينَ",
+   "en": "So they said: «You are only one of the bewitched» (26:153). — one word is enough here: إِنَّمَا «only».",
+   "tr": "Dediler: «Sen ancak büyülenmişlerdensin» (26:153). — burada bir kelime yeter: إِنَّمَا «ancak, yalnız».",
+   "sourceStory": "qisas-al-nabiyyin-2",
+   "chapter": 35,
+   "sentence": "s9"
+  },
+  {
+    "ar": "قَالَ الثَّوْرُ الْأَحْمَرُ إِنَّمَا أُكِلْتُ يَوْمَ أُكِلَ الثَّوْرُ الْأَبْيَضُ",
+    "en": "The red bull said: I was only eaten the day the white bull was eaten! — إِنَّمَا «only»: my end began on that day, and on no other.",
+    "tr": "Kızıl öküz dedi ki: Ben ancak beyaz öküzün yendiği gün yendim! — إِنَّمَا «ancak»: benim sonum o gün başladı, başka gün değil.",
+    "sourceStory": "sahl-al-thawr-al-abyad",
+    "chapter": 1,
+    "sentence": "s9"
   },
   {
    "ar": "وَمَا مُحَمَّدٌ إِلَّا رَسُولٌ.",
-   "en": "Muhammad is but a messenger — negation then exception. The hearers knew this; the death of the Prophet, peace be upon him, was so heavy for them that they are spoken to as if they denied it.",
-   "tr": "Muhammed ancak bir resuldür — nefy ve istisnâ. Muhataplar bunu biliyordu; Peygamber'in (sallallâhu aleyhi ve sellem) vefâtı onlara o kadar ağır geldi ki inkâr ediyorlarmış gibi hitap edilmiştir.",
+   "en": "Muhammad is but a messenger — negation, then exception. The hearers knew this; the death of the Prophet, peace be upon him, was so heavy for them that they are spoken to as if they denied it.",
+   "tr": "Muhammed ancak bir resûldür — nefiy ve istisnâ. Muhataplar bunu biliyordu; Peygamber'in (sallallâhu aleyhi ve sellem) vefâtı onlara o kadar ağır geldi ki inkâr ediyorlarmış gibi hitap edilmiştir.",
    "sourceStory": "aqaid-ahl-al-sunna",
    "chapter": 4,
    "sentence": "s4"
@@ -44,7 +92,7 @@
    "sentence": "s12"
   },
   {
-   "ar": "شَرٌّ أَهَرَّ ذَا نَابٍ — أَيْ: مَا أَهَرَّ ذَا نَابٍ إِلَّا شَرٌّ.",
+   "ar": "شَرٌّ أَهَرَّ ذَا نَابٍ (أَيْ: مَا أَهَرَّ ذَا نَابٍ إِلَّا شَرٌّ)",
    "en": "A qasr carried by WORD ORDER alone: the nahw scholars read the Arabs' proverb as «nothing makes the fanged one snarl but an evil», with no illa on the page at all.",
    "tr": "Yalnız SÖZ DİZİMİNİN taşıdığı bir kasr: nahivciler Arabların meselini «dişliyi ancak bir şer hırlatır» okur — sayfada hiçbir «illâ» yokken.",
    "sourceStory": "talkhis-al-miftah",
@@ -56,8 +104,8 @@
    "wrong": "إِنَّمَا وَمَا … إِلَّا سَوَاءٌ",
    "right": "لَا؛ الْأَصْلُ فِي «مَا … إِلَّا» أَنَّهُ لِلْمُنْكِرِ، وَفِي «إِنَّمَا» أَنَّهُ لِغَيْرِ الْمُنْكِرِ",
    "why": {
-    "en": "They restrict the same thing but by origin address different listeners. Choosing the wrong one is a mistake of tone, and tone is what balagha is about.",
-    "tr": "İkisi de aynı şeyi hasreder fakat asılda farklı muhataba hitap eder. Yanlışını seçmek üslup hatasıdır; belâgat da zaten üsluptur."
+    "en": "Both confine, but by origin they speak to different listeners: مَا … إِلَّا to one who denies, إِنَّمَا to one who knows and does not deny. So the Īḍāḥ (2:234 and 2:236).",
+    "tr": "İkisi de hasreder; fakat asılda farklı muhataba söylenir: مَا … إِلَّا inkâr edene, إِنَّمَا ise bilip inkâr etmeyene. Îzâh böyle der (2:234 ve 2:236)."
    }
   },
   {

@@ -7,6 +7,7 @@
  },
  "level": 2,
  "group": "nahw",
+ "review": "pending-scholarly-review",
  "question": {
   "tr": [
    "Neyi?",
@@ -22,8 +23,8 @@
   ]
  },
  "plain": {
-  "en": "What the action was done to.",
-  "tr": "İşin kendisine yapıldığı şey."
+  "en": "The person or thing the action is done to.",
+  "tr": "İşin kendisine yapıldığı kişi veya şey."
  },
  "explanation": {
   "en": "The maf'ul bihi is the direct object — the noun in nasb upon which the verb's action falls. Its governor is the transitive verb (الفعل المتعدّي), and it is always mansub. In «أَكْرِمِ الْعُلَمَاءَ» (honor the scholars) the honoring lands on الْعُلَمَاءَ, so it is mansub. The object can be a visible noun — الْبَصْرَةَ، أَحَدًا، الْكِبَارَ — or an attached pronoun in the position of nasb, like the ـه of «يُوَدِّعَهُ» (to bid *him* farewell) and the ـك of «يَأْتِيكَ» (comes to *you*). Default order is verb–fa'il–maf'ul, but Arabic allows the object to move for emphasis while the nasb stays as its fixed sign. Ibn Ajurrum defines it as \"the mansub noun upon which the action occurs\"; it heads the منصوبات in the Ajurrumiyya and is detailed in Qatr al-Nada.",
@@ -34,7 +35,26 @@
   "الكافية (ابن الحاجب)",
   "قطر الندى (ابن هشام)"
  ],
+ "statement": [
+  {
+   "id": "kafiya:18.maful-bih",
+   "ar": "المفعول به: هو ما وقع عليه فعل الفاعل، مثل: (ضربت زيدا) …",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "18",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:216",
+   "en": "The object is what the doer's action falls on, as in «I struck Zayd» …",
+   "tr": "Mef'ûlün bih, fâilin fiilinin üzerine düştüğü şeydir: «Zeyd'e vurdum» gibi …"
+  }
+ ],
  "examples": [
+  {
+   "ar": "رَمَى الْغُرَابُ الْعِقْدَ عِنْدَ الْحَيَّةِ",
+   "en": "The crow threw the necklace beside the snake. — what did it throw? «the necklace».",
+   "tr": "Karga gerdanlığı yılanın yanına attı. — neyi attı? «gerdanlığı».",
+   "sourceStory": "kalila-04-al-ghurab-wa-al-hayya",
+   "chapter": 1,
+   "sentence": "s8"
+  },
   {
    "ar": "أَكْرِمِ الْعُلَمَاءَ.",
    "en": "Honor the scholars — الْعُلَمَاءَ is the direct object of أَكْرِم, mansub by fatha.",
@@ -71,7 +91,7 @@
    "right": "أَكْرِمِ الْعُلَمَاءَ",
    "why": {
     "en": "أَكْرَمَ is transitive and takes a direct object with no preposition. Inserting لـ (from English 'be kind TO') puts the noun in jarr and loses the maf'ul bihi.",
-    "tr": "أَكْرَمَ geçişlidir ve nesnesini harf-i cersiz doğrudan alır. İngilizce 'to' etkisiyle لـ eklemek ismi mecrur yapar ve mef'ûlün bihi kaybeder."
+    "tr": "أَكْرَمَ geçişlidir ve nesnesini harf-i cersiz doğrudan alır. Türkçedeki «-e» ekinin etkisiyle لـ eklemek ismi mecrur yapar ve mef'ûlün bihi kaybeder."
    }
   }
  ],

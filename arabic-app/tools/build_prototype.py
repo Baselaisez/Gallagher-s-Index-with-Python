@@ -179,8 +179,13 @@ def build_grammar(grammar_dir: Path):
         # in JS and would render an empty styled paragraph above the fold.
         if g.get("plain"):
             note["plain"] = bilingual(g["plain"])
+        # (v379-FED) the rule in the book's own words, with its book and printed page; id and source stay in the file (tools/eval/notes379.py --check)
+        if g.get("statement"):
+            note["statement"] = [{"ar": x["ar"], "gloss": bilingual({"en": x["en"], "tr": x["tr"]}), "book": x["book"], "page": x["page"]} for x in g["statement"]]
         if g.get("amil"):
             note["amil"] = g["amil"]
+        if g.get("amilTr"):   # (v379-FED) the governor's line in Turkish, the Arabic in it letter by letter that of «amil»
+            note["amilTr"] = g["amilTr"]
         if g.get("mamul"):
             note["mamul"] = g["mamul"]
         if g.get("classicalSources"):
@@ -200,7 +205,7 @@ def build_grammar(grammar_dir: Path):
                                   "src": x.get("sourceStory")},
                                  **({"cite": x["source"]} if x.get("source") else {}))
                             for x in g.get("examples", [])]
-        note["mistakes"] = [{"wrong": m["wrong"], "right": m["right"],
+        note["mistakes"] = [{"wrong": m["wrong"], "right": m["right"], **{k: m[k] for k in ("wrongEn", "rightEn") if m.get(k)},   # (v379-FED) the English side
                              "why": bilingual(m.get("why"))}
                             for m in g.get("commonMistakes", [])]
         # The dependency links the atlas draws — ids only, resolved in the reader.
@@ -618,6 +623,14 @@ def load_amthal():
     p = ROOT / "content/rules/amthal_index.json"
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
+def load_note_pointers():
+    """(v379-FED) content/rules/note_pointers379.json — which note answers best when a note is opened from a word. Only the rules that are switched on,
+    and of each only what NotePoint379 reads (the twin: tools/eval/notepoint379.py)."""
+    p = ROOT / "content/rules/note_pointers379.json"
+    if not p.exists(): return []
+    return [{k: r[k] for k in ("note", "to", "keep", "w", "irab", "without", "prev") if k in r} for r in json.loads(p.read_text(encoding="utf-8"))["rules"] if r.get("on")]
+
+
 def load_istilah372():
     """(v372-QWD) the grammarians' vocabulary for the Istilah372 lexicon class: content/rules/istilah372.json (the heads no glossary owns: root,
     pos, kind, gloss) and content/rules/iarab_terms.json (v372-DATA's 218 terms: category, meaning, label) — one lazy string, parsed on first use."""
@@ -737,6 +750,7 @@ def main():
         js("AMTHAL", load_amthal()),
         # (v372-QWD) the grammarians' vocabulary — Istilah372's heads and the 218 terms, one lazy string
         js("ISTILAH372", load_istilah372()),
+        js("NOTE_POINTERS379", load_note_pointers()),
         # (v365-M) set expressions + the verb's preposition — two lazy strings (the last body slice on the hosted copy)
         js("IBARI365", load_sila365("ibari.json")),
         js("SILA365", load_sila365("sila.json")),

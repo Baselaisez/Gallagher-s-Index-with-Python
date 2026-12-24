@@ -3,17 +3,14 @@
  "title": {
   "ar": "الْمَمْنُوعُ مِنَ الصَّرْف",
   "en": "The diptote (mamnu' min as-sarf)",
-  "tr": "Gayr-ı munsarif isim"
+  "tr": "Gayr-i munsarif isim"
  },
  "level": 2,
  "group": "nahw",
- "plain": {
-  "en": "Words that refuse tanwin and take fatha where other nouns take kasra.",
-  "tr": "Tenvin almayan ve başka isimlerin kesre aldığı yerde fetha alan kelimeler."
- },
+ "review": "pending-scholarly-review",
  "explanation": {
-  "en": "A diptote is a noun \"barred from full inflection\": it refuses tanwin, and in the jarr position it takes fatha instead of kasra. The label lives on the border of sarf and nahw — the *reasons* it is barred are morphological (the causes are sarf: proper-name + feminine, proper-name + foreignness, the plural pattern مَفَاعِل/مَفَاعِيل, the adjectival أَفْعَل pattern, ألف التأنيث…), but the *effect* is a nahw rule about case endings, which is why al-Ajurrumiyya files it under علامات الجر (\"jarr is shown by fatha in the noun that does not inflect fully\"). In this story حَنِيفَة is a diptote through عَلَمِيَّة + تَأْنِيث (a feminine proper name), so «أَبِي حَنِيفَةَ» ends in fatha though it is majrur. يُوسُف is a diptote through عَلَمِيَّة + عُجْمَة (a foreign proper name): notice it never takes tanwin even in raf' (يُوسُفُ). One escape hatch: add الـ or make it a mudaf, and the kasra returns (فِي الْمَسَاجِدِ). The Şerhu'l-Muğnî notes count NINE causes, and a noun is barred by TWO of them together, one of which must be that it is a proper name or an adjective (the tāʾ counts only in a proper name): (1) ʿalamiyya — a proper name; (2) taʾnīth — femininity, by the tāʾ or by meaning (زَيْنَب، طَلْحَة، مَكَّة; cities and countries count as feminine); (3) waṣfiyya — being an adjective; (4) wazn al-fiʿl — the pattern of a verb (أَحْمَد، يَزِيد، يَحْيَى، شَمَّر); (5) ʿadl — a pattern deflected from its base (عُمَر، زُفَر from عَامِر، زَافِر; ثُلَاث، مَثْلَث; أُخَر); (6) ṣīghat muntahā al-jumūʿ — the ultimate-plural pattern (مَسَاجِد، مَفَاتِيح), which bars alone; (7) tarkīb mazjī — a fused compound (حَضْرَمَوْت، بَعْلَبَكّ); (8) ʿujma — foreign origin (إِبْرَاهِيم، يَعْقُوب، فِرْعَوْن); (9) the added alif and nūn (عُثْمَان، رَمَضَان; سَكْرَان whose feminine is سَكْرَى). The alif of femininity, long (حَمْرَاء، عُلَمَاء) or short (صُغْرَى، بُشْرَى), bars alone like the plural. The exits: the article or an idafa gives the kasra back without un-barring the noun (فِي الْمَسَاجِدِ، فِي مَسَاجِدِ الْمَدِينَةِ); رُبَّ makes a name indefinite, so ʿalamiyya falls and ʿujma alone can no longer bar it (رُبَّ إِبْرَاهِيمٍ); a name ending in ـوَيْهِ is mabni on the kasra, not a diptote (سِيبَوَيْهِ); a three-letter foreign name with a quiet middle may decline in full (نُوح، لُوط، هُود — and مِصْر, which the texts read both ways); an ultimate plural that took the tāʾ marbūṭa declines in full (أَسَاتِذَة، زَنَادِقَة). The MamnuEngine in the workshop walks exactly these causes and exits, and the Alama engine asks it before the learned tagger.",
-  "tr": "Gayr-ı munsarif, \"tam çekimden men edilmiş\" isimdir: tenvin almaz ve cer halinde kesre yerine fetha alır. Terim sarf ile nahiv sınırındadır — men sebepleri sarfîdir (alemiyet + te'nis, alemiyet + ucme, مَفَاعِل/مَفَاعِيل müntehe'l-cumû kalıbı, أَفْعَل sıfat kalıbı, elif-i te'nis…), ama sonucu i'rab (harekeler) ile ilgili bir nahiv kuralıdır; bu yüzden Âcurrûmiyye onu cer alâmetleri babında zikreder. Bu hikâyede حَنِيفَة alemiyet + te'nis ile gayr-ı munsariftir; bu yüzden «أَبِي حَنِيفَةَ» mecrur olduğu halde fetha ile biter. يُوسُف alemiyet + ucme ile gayr-ı munsariftir: ref halinde bile tenvin almaz (يُوسُفُ). İstisna: başına الـ gelirse veya muzaf olursa kesre geri döner (فِي الْمَسَاجِدِ). Şerhu'l-Muğnî notları DOKUZ sebep sayar; bir ismi bunlardan İKİSİ birden men eder, ikisinden biri de kelimenin özel isim veya sıfat olması olmalıdır (tâ yalnız özel isimde sayılır): (1) alemiyet — özel isim; (2) te'nîs — müenneslik, tâ ile yahut mânâ ile (زَيْنَب، طَلْحَة، مَكَّة; şehir ve ülke adları müennes sayılır); (3) vasfiyet — sıfat olmak; (4) fiil vezni (أَحْمَد، يَزِيد، يَحْيَى، شَمَّر); (5) adl — aslî sîgadan çıkmış kalıp (عَامِر'den عُمَر، زَافِر'den زُفَر; ثُلَاث، مَثْلَث; أُخَر); (6) münteha'l-cümû vezni (مَسَاجِد، مَفَاتِيح) — tek başına men eder; (7) mezcî terkib (حَضْرَمَوْت، بَعْلَبَكّ); (8) ucmet — yabancı asıl (إِبْرَاهِيم، يَعْقُوب، فِرْعَوْن); (9) elif-nûn ziyadesi (عُثْمَان، رَمَضَان; müennesi سَكْرَى olan سَكْرَان). Elif-i te'nîs, memdûde (حَمْرَاء، عُلَمَاء) yahut maksûre (صُغْرَى، بُشْرَى), çoğul gibi tek başına men eder. Çıkışlar: harf-i tarif yahut izâfet, ismi munsarif kılmadan kesrayı geri verir (فِي الْمَسَاجِدِ، فِي مَسَاجِدِ الْمَدِينَةِ); رُبَّ ismi nekre kılar, alemiyet düşer ve ucmet tek başına men edemez (رُبَّ إِبْرَاهِيمٍ); ـوَيْهِ ile biten alem kesre üzere mebnîdir, gayr-i munsarif değil (سِيبَوَيْهِ); ortası sâkin üç harfli yabancı alem tam çekim alabilir (نُوح، لُوط، هُود — ve metinlerin iki türlü okuduğu مِصْر); tâ-i merbûta almış münteha'l-cümû munsariftir (أَسَاتِذَة، زَنَادِقَة). Atölyedeki MamnuEngine tam bu sebep ve çıkışları yürür; Alâmet motoru, öğrenilmiş etiketleyiciden önce ona sorar."
+  "en": "Words that refuse tanwin and take fatha where other nouns take kasra.\n\nA diptote is a noun \"barred from full inflection\": it refuses tanwin, and in the jarr position it takes fatha instead of kasra. The label lives on the border of sarf and nahw — the *reasons* it is barred are morphological (the causes are sarf: proper-name + feminine, proper-name + foreignness, the plural pattern مَفَاعِل/مَفَاعِيل, the adjectival أَفْعَل pattern, ألف التأنيث…), but the *effect* is a nahw rule about case endings, which is why al-Ajurrumiyya files it under علامات الجر (\"jarr is shown by fatha in the noun that does not inflect fully\"). In this story حَنِيفَة is a diptote through عَلَمِيَّة + تَأْنِيث (a feminine proper name), so «أَبِي حَنِيفَةَ» ends in fatha though it is majrur. يُوسُف is a diptote through عَلَمِيَّة + عُجْمَة (a foreign proper name): notice it never takes tanwin even in raf' (يُوسُفُ). One escape hatch: add الـ or make it a mudaf, and the kasra returns (فِي الْمَسَاجِدِ). The Şerhu'l-Muğnî notes count NINE causes, and a noun is barred by TWO of them together, one of which must be that it is a proper name or an adjective (the tāʾ counts only in a proper name): (1) ʿalamiyya — a proper name; (2) taʾnīth — femininity, by the tāʾ or by meaning (زَيْنَب، طَلْحَة، مَكَّة; cities and countries count as feminine); (3) waṣfiyya — being an adjective; (4) wazn al-fiʿl — the pattern of a verb (أَحْمَد، يَزِيد، يَحْيَى، شَمَّر); (5) ʿadl — a pattern deflected from its base (عُمَر، زُفَر from عَامِر، زَافِر; ثُلَاث، مَثْلَث; أُخَر); (6) ṣīghat muntahā al-jumūʿ — the ultimate-plural pattern (مَسَاجِد، مَفَاتِيح), which bars alone; (7) tarkīb mazjī — a fused compound (حَضْرَمَوْت، بَعْلَبَكّ); (8) ʿujma — foreign origin (إِبْرَاهِيم، يَعْقُوب، فِرْعَوْن); (9) the added alif and nūn (عُثْمَان، رَمَضَان; سَكْرَان whose feminine is سَكْرَى). The alif of femininity, long (حَمْرَاء، عُلَمَاء) or short (صُغْرَى، بُشْرَى), bars alone like the plural. The exits: the article or an idafa gives the kasra back without un-barring the noun (فِي الْمَسَاجِدِ، فِي مَسَاجِدِ الْمَدِينَةِ); رُبَّ makes a name indefinite, so ʿalamiyya falls and ʿujma alone can no longer bar it (رُبَّ إِبْرَاهِيمٍ); a name ending in ـوَيْهِ is mabni on the kasra, not a diptote (سِيبَوَيْهِ); a three-letter foreign name of a man with a quiet middle declines in full (نُوح، لُوط، هُود); مِصْر, a feminine name, is read both ways; an ultimate plural that took the tāʾ marbūṭa declines in full (أَسَاتِذَة، زَنَادِقَة). The MamnuEngine in the workshop walks exactly these causes and exits, and the Alama engine asks it before the learned tagger.",
+  "tr": "Tenvin almayan ve başka isimlerin kesre aldığı yerde fetha alan kelimeler.\n\nGayr-i munsarif, \"tam çekimden men edilmiş\" isimdir: tenvin almaz ve cer halinde kesre yerine fetha alır. Terim sarf ile nahiv sınırındadır — men sebepleri sarfîdir (alemiyet + te'nis, alemiyet + ucme, مَفَاعِل/مَفَاعِيل müntehe'l-cumû kalıbı, أَفْعَل sıfat kalıbı, elif-i te'nis…), ama sonucu i'rab (harekeler) ile ilgili bir nahiv kuralıdır; bu yüzden Âcurrûmiyye onu cer alâmetleri babında zikreder. Bu hikâyede حَنِيفَة alemiyet + te'nis ile gayr-i munsariftir; bu yüzden «أَبِي حَنِيفَةَ» mecrur olduğu halde fetha ile biter. يُوسُف alemiyet + ucme ile gayr-i munsariftir: ref halinde bile tenvin almaz (يُوسُفُ). İstisna: başına الـ gelirse veya muzaf olursa kesre geri döner (فِي الْمَسَاجِدِ). Şerhu'l-Muğnî notları DOKUZ sebep sayar; bir ismi bunlardan İKİSİ birden men eder, ikisinden biri de kelimenin özel isim veya sıfat olması olmalıdır (tâ yalnız özel isimde sayılır): (1) alemiyet — özel isim; (2) te'nîs — müenneslik, tâ ile yahut mânâ ile (زَيْنَب، طَلْحَة، مَكَّة; şehir ve ülke adları müennes sayılır); (3) vasfiyet — sıfat olmak; (4) fiil vezni (أَحْمَد، يَزِيد، يَحْيَى، شَمَّر); (5) adl — aslî sîgadan çıkmış kalıp (عَامِر'den عُمَر، زَافِر'den زُفَر; ثُلَاث، مَثْلَث; أُخَر); (6) münteha'l-cümû vezni (مَسَاجِد، مَفَاتِيح) — tek başına men eder; (7) mezcî terkib (حَضْرَمَوْت، بَعْلَبَكّ); (8) ucmet — yabancı asıl (إِبْرَاهِيم، يَعْقُوب، فِرْعَوْن); (9) elif-nûn ziyadesi (عُثْمَان، رَمَضَان; müennesi سَكْرَى olan سَكْرَان). Elif-i te'nîs, memdûde (حَمْرَاء، عُلَمَاء) yahut maksûre (صُغْرَى، بُشْرَى), çoğul gibi tek başına men eder. Çıkışlar: harf-i tarif yahut izâfet, ismi munsarif kılmadan kesreyi geri verir (فِي الْمَسَاجِدِ، فِي مَسَاجِدِ الْمَدِينَةِ); رُبَّ ismi nekre kılar, alemiyet düşer ve ucmet tek başına men edemez (رُبَّ إِبْرَاهِيمٍ); ـوَيْهِ ile biten alem kesre üzere mebnîdir, gayr-i munsarif değil (سِيبَوَيْهِ); ortası sâkin üç harfli yabancı erkek adı munsariftir (نُوح، لُوط، هُود); müennes bir ad olan مِصْر iki türlü okunur; tâ-i merbûta almış münteha'l-cümû munsariftir (أَسَاتِذَة، زَنَادِقَة). Atölyedeki MamnuEngine tam bu sebep ve çıkışları yürür; Alâmet motoru, öğrenilmiş etiketleyiciden önce ona sorar."
  },
  "classicalSources": [
   "الآجُرُّومِيَّة (ابن آجُرُّوم)",
@@ -22,13 +19,42 @@
   "قطر الندى (ابن هشام)",
   "شرح المغني — ders notları (kısa 1)"
  ],
+ "statement": [
+  {
+   "id": "kafiya:12.ghayr-munsarif.hukm",
+   "ar": "وحكمه أن لا كسر ولا تنوين …",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "12",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:101",
+   "en": "Its rule: no kasra and no tanwīn …",
+   "tr": "Hükmü: kesre de yoktur, tenvin de …"
+  },
+  {
+   "id": "ajurrumiyya:7.khafd.fatha",
+   "ar": "وأما الفتحة: فتكون علامة للخفض في الاسم الذي لا ينصَرِف.",
+   "book": "الآجُرُّومِيَّة (ابن آجُرُّوم)",
+   "page": "7",
+   "source": "research/sources/al-ajurrumiyya-src.txt:29",
+   "en": "As for the fatḥa, it is the sign of jarr in the noun that is not fully declined (ghayr munṣarif).",
+   "tr": "Fethaya gelince, gayr-i munsarif isimde cerrin alâmeti olur."
+  }
+ ],
  "examples": [
   {
-   "ar": "قَالَ أَبُو حَنِيفَةَ.",
-   "en": "Abu Hanifa said — حَنِيفَةَ is mudaf ilayh, majrur but marked by fatha because it is a diptote (feminine proper name).",
-   "sourceStory": "wasiyyat-abi-hanifa-L2",
-   "sentence": "s3",
-   "tr": "Ebû Hanîfe dedi — حَنِيفَةَ muzâfun ileyhtir, mecrûrdur fakat gayr-i munsarif olduğu için fetha ile (müennes alem)."
+   "ar": "فَخَرَجَ مُوسَى مِنْ مِصْرَ خَائِفًا",
+   "en": "So Musa left Egypt afraid. — مِصْرَ has no tanwin; and after مِنْ, where most nouns end in «-i», it ends in «-a».",
+   "tr": "Mûsâ korku içinde Mısır'dan çıktı. — مِصْرَ tenvin almaz; مِنْ harfinden sonra çoğu isim «-i» ile biterken bu kelime «-a» ile biter.",
+   "sourceStory": "musa-fi-madyan",
+   "chapter": 1,
+   "sentence": "s10"
+  },
+  {
+    "ar": "قَالَ أَبُو حَنِيفَةَ",
+    "en": "Abu Hanifa said — حَنِيفَةَ is mudaf ilayh, majrur but marked by fatha because it is a diptote (feminine proper name).",
+    "sourceStory": "wasiyyat-abi-hanifa-L2",
+    "sentence": "s4",
+    "tr": "Ebû Hanîfe dedi — حَنِيفَةَ muzâfun ileyhtir, mecrûrdur fakat gayr-i munsarif olduğu için fetha ile (müennes alem).",
+    "chapter": 2
   },
   {
    "ar": "أَرَادَ يُوسُفُ أَنْ يَرْجِعَ.",
@@ -105,7 +131,7 @@
    "right": "قَالَ أَبُو حَنِيفَةَ",
    "why": {
     "en": "A diptote never takes tanwin and shows jarr by fatha, so «حنيفة» must end in a plain fatha — not the kasra-with-tanwin (ـةٍ) that a normal noun would take as mudaf ilayh.",
-    "tr": "Gayr-ı munsarif tenvin almaz ve cerri fetha ile gösterir; bu yüzden «حنيفة» düz fetha ile bitmeli — sıradan bir muzafun ileyhin alacağı tenvinli kesre (ـةٍ) ile değil."
+    "tr": "Gayr-i munsarif tenvin almaz ve cerri fetha ile gösterir; bu yüzden «حنيفة» düz fetha ile bitmeli — sıradan bir muzafun ileyhin alacağı tenvinli kesre (ـةٍ) ile değil."
    }
   },
   {
@@ -113,7 +139,7 @@
    "right": "جَاءَ يُوسُفُ",
    "why": {
     "en": "Even in raf' a diptote refuses tanwin: يُوسُفُ takes a single damma, not tanwin damma (ـٌ). Learners add tanwin by analogy with ordinary triptote nouns.",
-    "tr": "Ref halinde bile gayr-ı munsarif tenvin almaz: يُوسُفُ tek ötre alır, tenvinli ötre (ـٌ) değil. Öğrenciler sıradan munsarif isimlere kıyasla tenvin ekler."
+    "tr": "Ref halinde bile gayr-i munsarif tenvin almaz: يُوسُفُ tek ötre alır, tenvinli ötre (ـٌ) değil. Öğrenciler sıradan munsarif isimlere kıyasla tenvin ekler."
    }
   },
   {
@@ -129,7 +155,7 @@
    "right": "صَلَّيْتُ فِي الْمَسَاجِدِ",
    "why": {
     "en": "The article is an exit: the kasra comes back. The noun is still a diptote — it only looks like one when it is bare.",
-    "tr": "Harf-i tarif bir çıkıştır: kesra geri gelir. İsim yine gayr-i munsariftir — yalnız çıplakken öyle görünür."
+    "tr": "Harf-i tarif bir çıkıştır: kesre geri gelir. İsim yine gayr-i munsariftir — yalnız çıplakken öyle görünür."
    }
   },
   {
@@ -175,8 +201,12 @@
    "SIFAT mı? Öyleyse ortağı fiil veznidir (أَحْمَر، أَفْضَل), müennesi فَعْلَى olan elif-nûn (سَكْرَان) yahut adl (ثُلَاث، أُخَر).",
    "Nasıl bitiyor? Hemzesi ZÂİD olan ـَاء (حَمْرَاء، عُلَمَاء — hemzesi kökün yâsı olan خَفَاء değil) yahut dört harfli ـى (صُغْرَى — üç harfli فَتًى değil): elif-i te'nîs, tek başına men eder.",
    "Münteha'l-cümû vezninde mi — ikinci harften sonra elif, eliften sonra iki yahut üç harf (مَسَاجِد، مَفَاتِيح)? Tek başına men eder — tâ almadıkça (أَسَاتِذَة).",
-   "Bir ÇIKIŞ var mı? Harf-i tarif yahut izâfet: kesra döner, isim men edilmiş kalır. رُبَّ: alem nekre olur, ucmet tek başına tutamaz. ـوَيْهِ: mebnî, gayr-i munsarif değil.",
-   "Ne GİYER? Asla tenvin; cerde fetha — bir çıkış kesrayı geri vermedikçe. Dokuz görünmez sebebin bütün görünür sonucu budur."
+   "Bir ÇIKIŞ var mı? Harf-i tarif yahut izâfet: kesre döner, isim men edilmiş kalır. رُبَّ: alem nekre olur, ucmet tek başına tutamaz. ـوَيْهِ: mebnî, gayr-i munsarif değil.",
+   "Ne GİYER? Asla tenvin; cerde fetha — bir çıkış kesreyi geri vermedikçe. Dokuz görünmez sebebin bütün görünür sonucu budur."
   ]
+ },
+ "plain": {
+  "en": "Some nouns, many of them names, do not take the «-n» sound (tanwin) at the end.",
+  "tr": "Arapçada bazı isimler, birçoğu özel ad, sonunda «-n» sesi (tenvin) almaz."
  }
 }

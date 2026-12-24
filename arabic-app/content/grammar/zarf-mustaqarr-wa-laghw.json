@@ -8,6 +8,7 @@
  "level": 4,
  "group": "nahw",
  "amil": "الْمُسْتَقَرُّ عَامِلُهُ مَحْذُوفٌ تَقْدِيرُهُ «كَائِنٌ» أَوِ «اسْتَقَرَّ»، وَاللَّغْوُ عَامِلُهُ مَذْكُورٌ — the settled one hangs on an ESTIMATED amil, the idle one on a written amil",
+ "amilTr": "الْمُسْتَقَرُّ عَامِلُهُ مَحْذُوفٌ تَقْدِيرُهُ «كَائِنٌ» أَوِ «اسْتَقَرَّ»، وَاللَّغْوُ عَامِلُهُ مَذْكُورٌ — müstekar zarf TAKDÎR EDİLEN bir âmile, lağv zarf söylenmiş bir âmile bağlıdır",
  "classicalSources": [
   "قواعد الإعراب (ابن هشام) — الباب الثاني: في تعلق الجار والمجرور",
   "مغني اللبيب (ابن هشام) — الباب الخامس",
@@ -52,7 +53,9 @@
  "commonMistakes": [
   {
    "wrong": "«زَيْدٌ فِي الدَّارِ — mübtedâ var, haber yok»",
+   "wrongEn": "«زَيْدٌ فِي الدَّارِ — there is a mubtada and no khabar»",
    "right": "«فِي الدَّارِ» müstakardır ve haberdir",
+   "rightEn": "«فِي الدَّارِ» is mustaqarr and is the khabar",
    "why": {
     "en": "The estimated amil (كَائِنٌ) carries a concealed pronoun, so the phrase holds a predication and can be the khabar. A sentence is not missing a half just because the half is unwritten.",
     "tr": "Takdîr edilen âmil (كَائِنٌ) müstetir bir zamir taşır; öyleyse terkîbin kendi isnâdı vardır ve haber olabilir. Yazılmamış olması, yarısının eksik olması demek değildir."
@@ -60,7 +63,9 @@
   },
   {
    "wrong": "«لَهُ» dâima müstakardır",
+   "wrongEn": "«لَهُ» is always mustaqarr",
    "right": "Önünde onu amel edecek bir kelime varsa lağvdır",
+   "rightEn": "If a word that governs it stands before it, it is laghw",
    "why": {
     "en": "The very same two letters are laghw and mustaqarr three words apart in the Talkhis's definition. The state belongs to the position, not to the word.",
     "tr": "Telhîs'in tarifinde aynı iki harf, üç kelime arayla bir lağv bir müstakardır. Hâl, kelimenin değil, mevkiin vasfıdır."
@@ -68,7 +73,9 @@
   },
   {
    "wrong": "«Âmil bulunamadı» = i'râb eksik kaldı",
+   "wrongEn": "«No governor was found» = the iʿrāb is unfinished",
    "right": "«Âmili mahzûftur, takdîri كَائِنٌ» = i'râbın klasik cevabı",
+   "rightEn": "«Its governor is left out, understood as كَائِنٌ» = the classical answer of the iʿrāb",
    "why": {
     "en": "An estimated amil is the answer the books give, not a confession of failure. Every khabar, sifa, hal and sila that is a bare jarr phrase has one.",
     "tr": "Mahzûf âmil, kitapların verdiği cevaptır; bir başarısızlık itirafı değil. Çıplak câr-mecrûr olan her haber, sıfat, hâl ve sılanın böyle bir âmili vardır."

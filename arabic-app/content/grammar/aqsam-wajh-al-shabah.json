@@ -70,7 +70,9 @@
  "commonMistakes": [
   {
    "wrong": "«فَالْوَاحِدُ الْحِسِّيُّ كَالْحُمْرَةِ bir teşbihtir: vâhid hissî kızıllığa benzetilmiştir»",
+   "wrongEn": "«فَالْوَاحِدُ الْحِسِّيُّ كَالْحُمْرَةِ is a likening: the single thing of sense is likened to redness»",
    "right": "«Kâf burada örnek kâfıdır: vâhid hissî vechin misali kızıllıktır»",
+   "rightEn": "«The kāf here is the kāf of example: redness is an example of a single point seen by the senses»",
    "why": {
     "en": "A category term of the art before the kaf names a division and gives its instance. The engine refuses a likening after الْوَاحِدُ، الْمُرَكَّبُ، الْمُتَعَدِّدُ، الْمُخْتَلِفُ and their kin.",
     "tr": "Kâftan önceki kısım adı bir bölüm adlandırır ve örneğini verir. Motor الْوَاحِدُ، الْمُرَكَّبُ، الْمُتَعَدِّدُ، الْمُخْتَلِفُ ve benzerlerinden sonra benzetme okumaz."
@@ -78,7 +80,9 @@
   },
   {
    "wrong": "«لَقَدْ أَطْمَعَتْنِي بِالْوِصَالِ تَبَسُّمًا mısraında vech: tebessümle umutlandırmak»",
+   "wrongEn": "«the point of the line لَقَدْ أَطْمَعَتْنِي بِالْوِصَالِ تَبَسُّمًا: giving hope with a smile»",
    "right": "«Vech beytin bütününden çıkarılır: umut veren başlangıcın mahrum bırakan sona bitişmesi»",
+   "rightEn": "«The point is drawn from the whole verse: a hopeful beginning joined to an end that denies»",
    "why": {
     "en": "A composite wajh is a picture; cutting it at the hemistich leaves half a picture, and the Talkhis calls that the error.",
     "tr": "Mürekkeb vech bir tablodur; mısrada kesmek yarım tablo bırakır ve Telhîs buna hata der."
@@ -86,7 +90,9 @@
   },
   {
    "wrong": "«كَاللَّوْنِ وَالطَّعْمِ وَالرَّائِحَةِ: mürekkeb vech»",
+   "wrongEn": "«كَاللَّوْنِ وَالطَّعْمِ وَالرَّائِحَةِ: a compound point»",
    "right": "«Müteaddid vech: üç vasıf, her biri kendi başına; mürekkeb tek bir hey'ettir»",
+   "rightEn": "«Several points: three qualities, each for itself; a compound is one single picture»",
    "why": {
     "en": "Joined by وَ, the qualities stay separate — several. A picture needs the things to be held in ONE hay'a: an idafa, a clause, an alternation.",
     "tr": "وَ ile bağlı vasıflar ayrı kalır — müteaddid. Tablo, şeylerin TEK hey'ette tutulmasını ister: izâfet, cümle, nöbetleşme."

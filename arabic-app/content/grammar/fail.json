@@ -7,6 +7,7 @@
  },
  "level": 2,
  "group": "nahw",
+ "review": "pending-scholarly-review",
  "question": {
   "tr": [
    "Ne?",
@@ -18,8 +19,8 @@
   ]
  },
  "plain": {
-  "en": "Who or what did it.",
-  "tr": "İşi kim yaptı, ne yaptı."
+  "en": "Who does what the verb says, or is so: «the mouse heard», «the man died».",
+  "tr": "Fiilin söylediği işi yapan veya o hâlde olan: «fare duydu», «adam öldü»."
  },
  "explanation": {
   "en": "The fa'il is the doer — the noun in raf' that comes after a complete active verb and performs its action. Its governor (عامل) is the verb itself, and it is always marfu'. In Arabic the verb comes first (VSO), so the fa'il follows it: «أَرَادَ يُوسُفُ» — يُوسُفُ is the fa'il, marfu' by damma. The fa'il may be a visible noun (اسم ظاهر) or a hidden pronoun (ضمير مستتر): in «ذَهَبَ» the doer is a concealed «هو» (he). One rule surprises beginners: when the fa'il is a visible noun, the verb stays singular even if that noun is dual or plural — قَامَ الرِّجَالُ, not قاموا الرجالُ; the verb shows only the gender, by ت (قَامَتِ الْمَرْأَةُ), and does not show the number. Ibn Ajurrum defines it as \"the marfu' noun whose verb is mentioned before it\"; it is the first of the مرفوعات in the Ajurrumiyya and Qatr al-Nada.",
@@ -28,9 +29,43 @@
  "classicalSources": [
   "الآجُرُّومِيَّة (ابن آجُرُّوم)",
   "الكافية (ابن الحاجب)",
-  "قطر الندى (ابن هشام)"
+  "قطر الندى (ابن هشام)",
+  "الآجرومية، باب الفاعل: في نسختنا «فِعلَهُ» بالفتح، والصواب «فِعلُهُ» بالرفع لأنه نائب فاعل «المذكور»؛ وكذلك ضُبط المتن في الشاملة 1605، ص 124"
+ ],
+ "statement": [
+  {
+   "id": "kafiya:14.fail",
+   "ar": "الفاعل: وهو ما أسند إليه الفعل أو شبهه، وقدّم عليه على جهة قيامه به …",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "14",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:130",
+   "en": "The doer: that to which the verb, or what is like a verb, is ascribed, and before which it stands, in the sense that the verb is found in it …",
+   "tr": "Fâil: fiilin yahut benzerinin, onunla kâim olması (onda bulunması) yönüyle kendisine isnad edildiği ve kendisinden önce geldiği şeydir …"
+  },
+  {
+   "id": "ajurrumiyya:64.1",
+   "ar": "الفاعل هو: الاسم المرفوعُ المذكورُ قبلَهُ فِعلُهُ.",
+   "book": "الآجُرُّومِيَّة (ابن آجُرُّوم)",
+   "page": "11",
+   "source": "research/sources/al-ajurrumiyya-src.txt:64",
+   "en": "The doer is the noun in rafʿ whose verb is mentioned before it.",
+   "tr": "Fâil, fiili kendisinden önce anılan merfû isimdir.",
+   "read": {
+    "print": "فِعلَهُ",
+    "read": "فِعلُهُ",
+    "why": "the deputy doer of «المذكور», so rafʿ; our source file prints a fatḥa. Read as the matn stands vowelled in Shamela 1605, p. 124."
+   }
+  }
  ],
  "examples": [
+  {
+   "ar": "سَمِعَ الْفَأْرُ صَوْتَهُ فَجَاءَ سَرِيعًا",
+   "en": "The mouse heard his voice and came quickly. — who heard? «the mouse».",
+   "tr": "Fare onun sesini duydu ve hızla geldi. — kim duydu? «fare».",
+   "sourceStory": "al-asad-wa-al-far",
+   "chapter": 3,
+   "sentence": "s3"
+  },
   {
    "ar": "أَرَادَ يُوسُفُ أَنْ يَرْجِعَ.",
    "en": "Yusuf wanted to return — يُوسُفُ is the fa'il of أراد, marfu' by damma.",
@@ -39,18 +74,20 @@
    "tr": "Yusuf dönmek istedi — يُوسُفُ, أراد fiilinin fâilidir, damme ile merfûdur."
   },
   {
-   "ar": "قَالَ أَبُو حَنِيفَةَ.",
-   "en": "Abu Hanifa said — أَبُو is the fa'il of قال, marfu' by و (one of the five nouns).",
-   "sourceStory": "wasiyyat-abi-hanifa-L2",
-   "sentence": "s3",
-   "tr": "Ebû Hanîfe dedi — أَبُو, قال fiilinin fâilidir, vâv ile merfûdur (esmâ-i hamse)."
+    "ar": "قَالَ أَبُو حَنِيفَةَ",
+    "en": "Abu Hanifa said — أَبُو is the fa'il of قال, marfu' by و (one of the five nouns).",
+    "sourceStory": "wasiyyat-abi-hanifa-L2",
+    "sentence": "s4",
+    "tr": "Ebû Hanîfe dedi — أَبُو, قال fiilinin fâilidir, vâv ile merfûdur (esmâ-i hamse).",
+    "chapter": 2
   },
   {
-   "ar": "قَالَ رَسُولُ اللهِ.",
-   "en": "The Messenger of Allah said — رَسُولُ is the fa'il, marfu' and mudaf.",
-   "sourceStory": "deeds-are-by-intentions",
-   "sentence": "s1",
-   "tr": "Allah'ın Resulü buyurdu — رَسُولُ merfû fâil ve muzâftır."
+    "ar": "وَخَافَ فِرْعَوْنُ",
+    "en": "And Pharaoh was afraid. — who was afraid? «Pharaoh».",
+    "tr": "Ve Firavun korktu. — kim korktu? «Firavun».",
+    "sourceStory": "musa-wa-firawn",
+    "chapter": 5,
+    "sentence": "s4"
   }
  ],
  "commonMistakes": [
@@ -59,7 +96,7 @@
    "right": "أَرَادَ يُوسُفُ أَنْ يَرْجِعَ",
    "why": {
     "en": "The fa'il is marfu'. Giving يوسف a fatha treats the doer as an object — but يوسف here is who wanted, so it must be marfu' (a bare damma, since it is also a diptote).",
-    "tr": "Fâil merfudur. يوسف'a fetha vermek yapanı nesne saymaktır — oysa يوسف isteyen kişidir, bu yüzden merfu olmalı (gayr-ı munsarif olduğu için düz ötre)."
+    "tr": "Fâil merfudur. يوسف'a fetha vermek yapanı nesne saymaktır — oysa يوسف isteyen kişidir, bu yüzden merfu olmalı (gayr-i munsarif olduğu için düz ötre)."
    }
   },
   {

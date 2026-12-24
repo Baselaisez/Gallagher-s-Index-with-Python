@@ -3,13 +3,35 @@
  "title": {
   "ar": "الْمُعْرَبُ وَالْمَبْنِيُّ وَالْإِعْرَابُ",
   "en": "The declinable and the indeclinable, and the iʿrab: the Kafiya's definitions",
-  "tr": "Mu'reb ve mebnî, ve i'râb: Kâfiye'nin tarifleri"
+  "tr": "Mu'rab ve mebnî, ve i'râb: Kâfiye'nin tarifleri"
  },
  "level": 5,
  "group": "nahw",
+ "review": "pending-scholarly-review",
  "classicalSources": [
   "الكافية لابن الحاجب — الاسم منه معرب ومبني؛ المعرب المركب الذي لم يشبه مبني الأصل؛ الإعراب ما اختلف آخره به ليدل على المعاني المعتورة عليه",
-  "الفوائد الضيائية لملا جامي — مسألة الأسماء المعدودة: مبنية عند المصنف، معربة عند الزمخشري"
+  "الفوائد الضيائية لملا جامي — مسألة الأسماء المعدودة: مبنية عند المصنف، معربة عند الزمخشري",
+  "الآجُرُّومِيَّة (ابن آجُرُّوم) — ص 6"
+ ],
+ "statement": [
+  {
+   "id": "ajurrumiyya:6.irab",
+   "ar": "الإعراب هو تغيير أواخرِ الكَلِم، لاختلافِ العوامل الداخلة عليها لفظا أو تقديرا.",
+   "book": "الآجُرُّومِيَّة (ابن آجُرُّوم)",
+   "page": "6",
+   "source": "research/sources/al-ajurrumiyya-src.txt:7",
+   "en": "Iʿrāb is the changing of the ends of words, because the governors that come upon them differ, spoken or assumed.",
+   "tr": "İ'rab, başlarına gelen âmillerin değişmesiyle kelimelerin sonlarının lafzen yahut takdiren değişmesidir."
+  },
+  {
+   "id": "kafiya:11.murab",
+   "ar": "فالمعرب: المركّب الّذي لم يشبه مبنيّ الأصل.",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "11",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:80",
+   "en": "The muʿrab is the word in a construction that does not resemble what is fixed by origin.",
+   "tr": "Mu'rab, terkibe girmiş olup aslen mebnî olana benzemeyen kelimedir."
+  }
  ],
  "question": {
   "en": [
@@ -21,8 +43,8 @@
    "What does the engine read? The DabtEngine's case layer is exactly this chapter: it assigns rafʿ / nasb / jarr by the seat (doer, object, annex, after a preposition) and then writes the SIGN by the class — the vowel for the triptote, the kasra-for-fatha of the sound feminine plural, the fatha-for-kasra of the diptote, the waw/alif/ya of the six nouns and the sound masculine plural, the alif/ya of the dual and of كِلَا before a pronoun. The example triplets of s7–s21 are graded against the notebook's own marks."
   ],
   "tr": [
-   "MU'REB nedir? Aslen mebnî olana benzemeyen mürekkeb: الْمُرَكَّبُ الَّذِي لَمْ يُشْبِهْ مَبْنِيَّ الْأَصْلِ. «Mürekkeb», âmiliyle terkibe girmiş demektir: ضَرَبَ زَيْدٌ'deki Zeyd darabe ile terkib edilmiştir ve hiçbir harfe benzemez, öyleyse mu'rebdir. قَامَ هَؤُلَاءِ'deki هَؤُلَاءِ harfe benzer (harf başka bir kelimeye muhtaç olduğu gibi, o da işaret edilen şeye muhtaçtır), öyleyse mebnîdir.",
-   "Molla Câmî'nin sorusu: tek tek sayılan kelimeler — elif, bâ, tâ, Zeyd, Amr, Bekr — mu'reb mi mebnî mi? Müellife göre mebnîdir, çünkü terkibde vâki olmamışlardır; Zemahşerî'ye göre mu'rebdir, çünkü mebnîye benzemezler ve terkibe girdikleri an i'râbı kabul ederler.",
+   "MU'RAB nedir? Aslen mebnî olana benzemeyen mürekkeb: الْمُرَكَّبُ الَّذِي لَمْ يُشْبِهْ مَبْنِيَّ الْأَصْلِ. «Mürekkeb», âmiliyle terkibe girmiş demektir: ضَرَبَ زَيْدٌ'deki Zeyd darabe ile terkib edilmiştir ve hiçbir harfe benzemez, öyleyse mu'rabdır. قَامَ هَؤُلَاءِ'deki هَؤُلَاءِ harfe benzer (harf başka bir kelimeye muhtaç olduğu gibi, o da işaret edilen şeye muhtaçtır), öyleyse mebnîdir.",
+   "Molla Câmî'nin sorusu: tek tek sayılan kelimeler — elif, bâ, tâ, Zeyd, Amr, Bekr — mu'rab mi mebnî mi? Müellife göre mebnîdir, çünkü terkibde vâki olmamışlardır; Zemahşerî'ye göre mu'rabdır, çünkü mebnîye benzemezler ve terkibe girdikleri an i'râbı kabul ederler.",
    "İ'RÂB nedir? Üzerine sırayla gelen manalara delâlet etmesi için kendisiyle kelimenin sonunun değiştiği şey — مَا اخْتَلَفَ آخِرُهُ بِهِ لِيَدُلَّ عَلَى الْمَعَانِي الْمُعْتَوِرَةِ عَلَيْهِ. «Manalar» fâiliyet, mef'ûliyet ve izâfettir; i'râb sonda değişip hangisinin bulunduğunu gösteren hareke ya da harftir. Çeşitleri üçtür: REF' fâiliyetin, NASB mef'ûliyetin, CER izâfetin alâmeti — hakikaten ya da hükmen (haber, fâil imiş gibi «hükmen» merfûdur).",
    "ÂMİL nedir? İ'râbı gerektiren mananın kendisiyle hâsıl olduğu şey: مَا بِهِ يَتَقَوَّمُ الْمَعْنَى الْمُقْتَضِي لِلْإِعْرَابِ. جَاءَنِي زَيْدٌ'de ref'i gerektiren fâiliyet جَاءَ ile hâsıl olmuştur, öyleyse âmil جَاءَ'dir.",
    "Sınıflar nasıl i'râb alır? HAREKE ile: munsarif müfred ve cem-i mükesser (damme / fetha / kesre: زَيْدٌ، رِجَالٌ), cem-i müennes sâlim (damme / kesre / kesre: مُسْلِمَاتٌ), gayr-i munsarif (damme / fetha / fetha: أَحْمَدُ). HARF ile: mütekellim yâsından başkasına muzâf esmâ-i sitte (vâv / elif / yâ: أَبُوهُ), أُولُو ve onlarla birlikte cem-i müzekker sâlim (vâv / yâ / yâ: مُسْلِمُونَ), اثْنَانِ ve zamire muzâf كِلَا ile tesniye (elif / yâ / yâ: الِاثْنَانِ كِلَاهُمَا). Defterin جَاءَنِي / رَأَيْتُ / مَرَرْتُ بِـ üçlüsü her sınıfın deney tezgâhıdır.",
@@ -30,18 +52,34 @@
   ]
  },
  "plain": {
-  "en": "A noun is declinable when it sits in a construction and resembles no particle; iʿrab is the changing ending that marks doer (rafʿ), object (nasb) or annex (jarr); the governor is what brings that meaning about. Vowel classes and letter classes each have their own signs.",
-  "tr": "İsim, terkibde durup harfe benzemiyorsa mu'rebdir; i'râb, fâili (ref'), mef'ûlü (nasb) ya da muzâfun ileyhi (cer) gösteren değişen sondur; âmil o manayı meydana getirendir. Hareke sınıflarının ve harf sınıflarının kendi alâmetleri vardır."
+  "en": "Most nouns change their ending with their job in the sentence; some never do: هَذِهِ «this».",
+  "tr": "Arapçada çoğu ismin sonu cümledeki görevine göre değişir; bazı isimlerin sonu hiç değişmez: هَذِهِ «bu»."
  },
  "explanation": {
-  "en": "الْمُعْرَبُ الْمُرَكَّبُ الَّذِي لَمْ يُشْبِهْ مَبْنِيَّ الْأَصْلِ. Ibn al-Hajib defines the declinable by two conditions — it must stand in a construction (the tarkib with a governor) and must not resemble the things that are indeclinable by origin (the particle, the mazi, the amr). The iʿrab is then defined by its function: the changing end that points to the meanings that alternate on the word — doerhood, objecthood, annexation — and its three kinds are named as signs (ʿalam) of those meanings. The ʿamil is what makes the meaning come about. The rest of the chapter is the notebook's table of classes: three that decline by vowel (the triptote single and broken plural; the sound feminine plural with its kasra for the fatha; the diptote with its fatha for the kasra) and three that decline by letter (the six nouns; the sound masculine plural with its attached أُولُو and the tens; the dual with اثْنَانِ and كِلَا before a pronoun), each proved by the triplet جَاءَنِي / رَأَيْتُ / مَرَرْتُ بِـ.",
-  "tr": "الْمُعْرَبُ الْمُرَكَّبُ الَّذِي لَمْ يُشْبِهْ مَبْنِيَّ الْأَصْلِ. İbnü'l-Hâcib mu'rebi iki şartla tarif eder — terkibde bulunmalı (âmille terkib) ve aslen mebnî olanlara (harf, mâzî, emir) benzememeli. İ'râb ise işleviyle tarif edilir: kelime üzerinde nöbetleşen manalara — fâiliyet, mef'ûliyet, izâfet — delâlet eden değişen son; üç çeşidi bu manaların alâmetleri (alem) olarak adlandırılır. Âmil, manayı meydana getirendir. Bâbın kalanı defterin sınıflar tablosudur: hareke ile i'râb alan üç sınıf (munsarif müfred ve cem-i mükesser; fetha yerine kesresiyle cem-i müennes sâlim; kesre yerine fethasıyla gayr-i munsarif) ve harf ile i'râb alan üç sınıf (esmâ-i sitte; mülhakı أُولُو ve onlarla cem-i müzekker sâlim; اثْنَانِ ve zamir önündeki كِلَا ile tesniye), her biri جَاءَنِي / رَأَيْتُ / مَرَرْتُ بِـ üçlüsüyle ispat edilir."
+  "en": "A noun is declinable when it sits in a construction and resembles no particle; iʿrab is the changing ending that marks doer (rafʿ), object (nasb) or annex (jarr); the governor is what brings that meaning about. Vowel classes and letter classes each have their own signs.\n\nالْمُعْرَبُ الْمُرَكَّبُ الَّذِي لَمْ يُشْبِهْ مَبْنِيَّ الْأَصْلِ. Ibn al-Hajib defines the declinable by two conditions — it must stand in a construction (the tarkib with a governor) and must not resemble the things that are indeclinable by origin (the particle, the mazi, the amr). The iʿrab is then defined by its function: the changing end that points to the meanings that alternate on the word — doerhood, objecthood, annexation — and its three kinds are named as signs (ʿalam) of those meanings. The ʿamil is what makes the meaning come about. The rest of the chapter is the notebook's table of classes: three that decline by vowel (the triptote single and broken plural; the sound feminine plural with its kasra for the fatha; the diptote with its fatha for the kasra) and three that decline by letter (the six nouns; the sound masculine plural with its attached أُولُو and the tens; the dual with اثْنَانِ and كِلَا before a pronoun), each proved by the triplet جَاءَنِي / رَأَيْتُ / مَرَرْتُ بِـ.",
+  "tr": "İsim, terkibde durup harfe benzemiyorsa mu'rabdır; i'râb, fâili (ref'), mef'ûlü (nasb) ya da muzâfun ileyhi (cer) gösteren değişen sondur; âmil o manayı meydana getirendir. Hareke sınıflarının ve harf sınıflarının kendi alâmetleri vardır.\n\nالْمُعْرَبُ الْمُرَكَّبُ الَّذِي لَمْ يُشْبِهْ مَبْنِيَّ الْأَصْلِ. İbnü'l-Hâcib mu'rabı iki şartla tarif eder — terkibde bulunmalı (âmille terkib) ve aslen mebnî olanlara (harf, mâzî, emir) benzememeli. İ'râb ise işleviyle tarif edilir: kelime üzerinde nöbetleşen manalara — fâiliyet, mef'ûliyet, izâfet — delâlet eden değişen son; üç çeşidi bu manaların alâmetleri (alem) olarak adlandırılır. Âmil, manayı meydana getirendir. Bâbın kalanı defterin sınıflar tablosudur: hareke ile i'râb alan üç sınıf (munsarif müfred ve cem-i mükesser; fetha yerine kesresiyle cem-i müennes sâlim; kesre yerine fethasıyla gayr-i munsarif) ve harf ile i'râb alan üç sınıf (esmâ-i sitte; mülhakı أُولُو ve onlarla cem-i müzekker sâlim; اثْنَانِ ve zamir önündeki كِلَا ile tesniye), her biri جَاءَنِي / رَأَيْتُ / مَرَرْتُ بِـ üçlüsüyle ispat edilir."
  },
  "examples": [
   {
+   "ar": "قَالَتِ الْبَطَّةُ هَذِهِ سَمَكَةٌ",
+   "en": "The duck said: This is a fish! — سَمَكَةٌ can change to سَمَكَةً or سَمَكَةٍ, but هَذِهِ always stays as it is.",
+   "tr": "Ördek dedi ki: Bu bir balık! — سَمَكَةٌ kelimesi سَمَكَةً veya سَمَكَةٍ olabilir; هَذِهِ ise her zaman olduğu gibi kalır.",
+   "sourceStory": "kalila-06-al-batta-wa-al-najm",
+   "chapter": 1,
+   "sentence": "s4"
+  },
+  {
+   "ar": "إِنَّهُمْ فَجَعُوهُ أَمْسِ فِي يُوسُفَ أَفَيَفْجَعُونَهُ الْيَوْمَ فِي بِنْيَامِينَ",
+   "en": "They had bereaved him yesterday of Yūsuf; will they bereave him today of Binyāmīn! — both words tell when. الْيَوْمَ «today» has «-a» for that; أَمْسِ «yesterday» stays with «-i».",
+   "tr": "Dün onu Yusuf'tan mahrum ettiler; bugün de mi Bünyamin'den mahrum edecekler! — iki kelime de zamanı söyler. الْيَوْمَ «bugün» bunun için «-e» alır; أَمْسِ «dün» ise «-i» ile kalır.",
+   "sourceStory": "qisas-al-nabiyyin-1",
+   "chapter": 20,
+   "sentence": "s3"
+  },
+  {
    "ar": "الْمُعْرَبُ الْمُرَكَّبُ الَّذِي لَمْ يُشْبِهْ مَبْنِيَّ الْأَصْلِ",
    "en": "The definition of the declinable.",
-   "tr": "Mu'rebin tarifi.",
+   "tr": "Mu'rabın tarifi.",
    "sourceStory": "al-kafiya",
    "sentence": "s2"
   },
@@ -83,16 +121,20 @@
  ],
  "commonMistakes": [
   {
-   "wrong": "«Mu'reb, sonu değişen kelimedir; mebnî ise değişmeyen»",
-   "right": "«الْمُعْرَبُ الْمُرَكَّبُ الَّذِي لَمْ يُشْبِهْ مَبْنِيَّ الْأَصْلِ — tarif terkib ve benzememe iledir, sonun değişmesi netice»",
+   "wrong": "«Mu'rab, sonunun değiştiği GÖRÜLEN kelimedir; عَصًا'nın sonu hep aynı, demek ki mebnîdir»",
+   "wrongEn": "«A declinable word is one whose end is SEEN to change; the end of عَصًا is always the same, so it is mabnī»",
+   "right": "«عَصًا mu'rabdır: terkibde bulunur, mebnî olana benzemez; sonunun değişmesi takdîr edilir»",
+   "rightEn": "«عَصًا is muʿrab: it stands in a construction and does not resemble what is mabnī; the change of its end is assumed»",
    "why": {
-    "en": "The Kafiya defines the declinable by its conditions (construction, no resemblance to the particle), not by the visible change; the change is what follows, and it may even be estimated (عَصًا, قَاضٍ).",
-    "tr": "Kâfiye mu'rebi şartlarıyla (terkib, harfe benzememe) tarif eder, görünen değişmeyle değil; değişme neticedir, hattâ takdîrî olabilir (عَصًا, قَاضٍ)."
+    "en": "The first line tells you how to recognise such words. The Kāfiya defines them by the cause: the word stands in a construction and does not resemble what is fixed by origin. The change is the result, and it may be hidden (عَصًا، قَاضٍ).",
+    "tr": "İlk satır bu kelimeleri nasıl tanıyacağını söyler. Kâfiye ise sebebiyle tarif eder: kelime terkibde bulunur ve aslen mebnî olana benzemez. Sonun değişmesi bunun neticesidir ve gizli de olabilir (عَصًا، قَاضٍ)."
    }
   },
   {
    "wrong": "«رَأَيْتُ مُسْلِمَاتًا — cem-i müennes sâlim fetha ile nasb edilir»",
+   "wrongEn": "«رَأَيْتُ مُسْلِمَاتًا — the sound feminine plural takes fatḥa in naṣb»",
    "right": "«رَأَيْتُ مُسْلِمَاتٍ — nasbı da cerri de kesre iledir»",
+   "rightEn": "«رَأَيْتُ مُسْلِمَاتٍ — it takes kasra in naṣb as well as in jarr»",
    "why": {
     "en": "The sound feminine plural takes the kasra in place of the fatha; the tanwin stays but the vowel is the kasra.",
     "tr": "Cem-i müennes sâlim fetha yerine kesre alır; tenvin kalır ama hareke kesredir."
@@ -100,7 +142,9 @@
   },
   {
    "wrong": "«مَرَرْتُ بِأَحْمَدٍ — her isim harf-i cerden sonra kesre alır»",
+   "wrongEn": "«مَرَرْتُ بِأَحْمَدٍ — every noun takes kasra after a jarr letter»",
    "right": "«مَرَرْتُ بِأَحْمَدَ — gayr-i munsarifin cerri fetha ile, tenvinsiz»",
+   "rightEn": "«مَرَرْتُ بِأَحْمَدَ — a diptote is put in jarr with fatḥa and without tanwīn»",
    "why": {
     "en": "The diptote refuses the kasra and the tanwin; its jarr is by the fatha (unless it is annexed or takes the article).",
     "tr": "Gayr-i munsarif kesreyi ve tenvini kabul etmez; cerri fetha iledir (muzâf olmadıkça ya da lâm almadıkça)."
@@ -108,7 +152,9 @@
   },
   {
    "wrong": "«كِلَا her zaman elif ile merfû, yâ ile mansûb ve mecrûrdur»",
+   "wrongEn": "«كِلَا always takes alif in rafʿ and yāʾ in naṣb and jarr»",
    "right": "«جَاءَنِي كِلَا الرَّجُلَيْنِ، وَرَأَيْتُ كِلَا الرَّجُلَيْنِ — zâhir isme muzâf olunca i'râbı takdîrî harekeyledir»",
+   "rightEn": "«جَاءَنِي كِلَا الرَّجُلَيْنِ، وَرَأَيْتُ كِلَا الرَّجُلَيْنِ — annexed to a noun, not a pronoun, it is declined by hidden vowels»",
    "why": {
     "en": "Only كِلَا annexed to a pronoun declines by letter like the dual; annexed to an overt noun it keeps its alif and its iʿrab is estimated.",
     "tr": "Yalnız zamire muzâf كِلَا tesniye gibi harfle i'râb alır; zâhir isme muzâf olunca elifi kalır, i'râbı takdîrîdir."

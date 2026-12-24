@@ -7,19 +7,39 @@
  },
  "level": 2,
  "group": "nahw",
+ "review": "pending-scholarly-review",
  "classicalSources": [
   "الكافية (ابن الحاجب) — المضاف إليه",
   "الإظهار (البركوي) — الإضافة"
  ],
+ "statement": [
+  {
+   "id": "kafiya:28.idafa.fayda",
+   "ar": "فالمعنويّة: أن يكون المضاف فيها غير صفة مضافة إلى معمولها … وتفيد تعريفا مع المعرفة، وتخصيصا مع النّكرة.",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "28",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:390-391",
+   "en": "The iḍāfa of meaning is the one whose first noun is not a describing word annexed to the word it governs … It makes the first noun definite when the second is definite, and narrows it when the second is indefinite.",
+   "tr": "Manevî izâfet, muzâfı kendi ma'mûlüne muzâf bir sıfat olmayandır … İkincisi marife (belirli) ise birinciyi marife kılar; nekre (belirsiz) ise onu daraltır."
+  }
+ ],
  "plain": {
-  "en": "Two nouns joined to mean «the X of Y». The second one decides whether the whole thing counts as definite.",
-  "tr": "«Bir şeyin bir şeyi» manasında iki ismin birleşmesi. Bütünün belirli olup olmadığını ikincisi tayin eder."
+  "en": "Two nouns side by side can mean «the X of Y»: أُمُّ الْأَسَدِ «the lion's mother».",
+  "tr": "Arapçada yan yana iki isim tamlama olabilir: أُمُّ الْأَسَدِ «aslanın annesi»; «anne» önce gelir."
  },
  "explanation": {
   "en": "Two nouns chained: the first (mudaf) never takes الـ or tanwin; the second (mudaf ilayh) is always majrur and supplies the definiteness. مُعَلِّمِهِ = مُعَلِّم + ه: \"his teacher\" — definite because of the pronoun, though مُعَلِّم itself carries no الـ. An attached pronoun (ـه، ـي…) counts as a mudaf ilayh in the position of jarr.",
   "tr": "İki isim tamlaması: birincisi (muzaf) asla الـ ve tenvin almaz; ikincisi (muzafun ileyh) daima mecrurdur ve belirliliği sağlar. مُعَلِّمِهِ = مُعَلِّم + ه: 'onun hocası'. Bitişik zamir, cer mahallinde muzafun ileyhtir."
  },
  "examples": [
+  {
+   "ar": "ذَهَبَ النَّمِرُ إِلَى أُمِّ الْأَسَدِ",
+   "en": "The leopard went to the lion's mother. — أُمِّ has no الـ, yet it means «the mother», because الْأَسَدِ after it has one.",
+   "tr": "Pars, aslanın annesine gitti. — أُمِّ kelimesinde الـ yoktur, ama belli bir anne kastedilir; çünkü ondan sonraki الْأَسَدِ kelimesinde vardır.",
+   "sourceStory": "kalila-10-al-haqq",
+   "chapter": 1,
+   "sentence": "s1"
+  },
   {
    "ar": "ذَهَبَ إِلَى مُعَلِّمِهِ.",
    "en": "He went to his teacher.",

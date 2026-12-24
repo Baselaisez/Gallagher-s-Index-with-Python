@@ -7,6 +7,7 @@
  },
  "level": 4,
  "group": "nahw",
+ "review": "pending-scholarly-review",
  "question": {
   "tr": [
    "Ne?",
@@ -17,22 +18,51 @@
    "Who?"
   ]
  },
+ "plain": {
+  "en": "The doer is not named, so another word takes his place: «the lesson was heard».",
+  "tr": "İşi yapan söylenmez; yerine başka bir kelime geçer: «ders işitildi»."
+ },
  "mamul": "marfu",
  "classicalSources": [
   "العوامل (البيركوي) — المرفوعات",
   "إظهار الأسرار (البيركوي)",
   "الفوائد الضيائية (ملا جامي)",
-  "الكافية (ابن الحاجب)"
+  "الكافية (ابن الحاجب)",
+  "الآجُرُّومِيَّة (ابن آجُرُّوم) — ص 12"
  ],
- "plain": {
-  "en": "When nobody is named as doing it, the thing acted on moves into the doer's place.",
-  "tr": "Yapan anılmadığında, kendisine iş yapılan şey fâilin yerine geçer."
- },
+ "statement": [
+  {
+   "id": "kafiya:15.naib-fail",
+   "ar": "كلّ مفعول حذف فاعله وأقيم هو مقامه.",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "15",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:154",
+   "en": "(The mafʿūl whose doer is not named:) every mafʿūl whose doer has been left out and which has been put in his place.",
+   "tr": "(Fâili anılmayan mef'ûl:) fâili hazfedilip onun yerine konan her mef'ûldür."
+  },
+  {
+   "id": "ajurrumiyya:70.1",
+   "ar": "فإن كان الفعل ماضيا: ضُمَّ أوَّلُهُ وكُسِرَ ما قبل آخِرِه، واِن كان مضارعا: ضُمَّ أولُهُ وفُتِحَ ما قبل آخره.",
+   "book": "الآجُرُّومِيَّة (ابن آجُرُّوم)",
+   "page": "12",
+   "source": "research/sources/al-ajurrumiyya-src.txt:72",
+   "en": "If the verb is past, its first letter takes ḍamma and the letter before its last takes kasra; if it is present, the first takes ḍamma and the letter before the last takes fatḥa.",
+   "tr": "Fiil mâzî ise ilk harfi dammelenir, sondan önceki kesrelenir; muzâri ise ilk harfi dammelenir, sondan önceki fethalanır."
+  }
+ ],
  "explanation": {
-  "en": "When the doer is not named, Arabic rebuilds the verb rather than adding a word for «by». The verb is put into the majhul pattern and the former direct object steps up into the doer's place, in RAF', as the نَائِبُ الْفَاعِل — the deputy subject. The vowelling is fixed: in the past, damma on the first letter and kasra on the letter before the last (سَأَلَ ← سُئِلَ, كَتَبَ ← كُتِبَ); in the present, damma on the prefix and fatha before the last (يَسْأَلُ ← يُسْأَلُ, يَكْتُبُ ← يُكْتَبُ). Hollow verbs shift to kasra instead: قَالَ ← قِيلَ, يَقُولُ ← يُقَالُ. Birgivi counts the naib al-fail second among the nine marfu'at, immediately after the fa'il, because it occupies the same position.",
-  "tr": "Fâil zikredilmediğinde Arapça, «tarafından» diye bir kelime eklemek yerine fiili yeniden kurar. Fiil meçhul kalıbına sokulur ve önceki mef'ûlün bih, fâilin yerine geçerek REF hâlini alır: NÂİB-İ FÂİL. Harekeleme sabittir: mazide ilk harf ötreli, son harften önceki kesreli olur (سَأَلَ ← سُئِلَ, كَتَبَ ← كُتِبَ); muzaride önek ötreli, son harften önceki fethalı olur (يَسْأَلُ ← يُسْأَلُ, يَكْتُبُ ← يُكْتَبُ). Ecvef fiiller kesreye döner: قَالَ ← قِيلَ, يَقُولُ ← يُقَالُ. Birgivî, nâib-i fâili dokuz merfûâtın ikincisi sayar, hemen fâilden sonra; çünkü onun yerini tutar."
+  "en": "When nobody is named as doing it, the thing acted on moves into the doer's place.\n\nWhen the doer is not named, Arabic rebuilds the verb rather than adding a word for «by». The verb is put into the majhul pattern and the former direct object steps up into the doer's place, in RAF', as the نَائِبُ الْفَاعِل — the deputy subject. The vowelling is fixed: in the past, damma on the first letter and kasra on the letter before the last (سَأَلَ ← سُئِلَ, كَتَبَ ← كُتِبَ); in the present, damma on the prefix and fatha before the last (يَسْأَلُ ← يُسْأَلُ, يَكْتُبُ ← يُكْتَبُ). Hollow verbs take a kasra and ي in the past (قَالَ ← قِيلَ) and an alif in the present (يَقُولُ ← يُقَالُ). Birgivi counts the naib al-fail second among the nine marfu'at, immediately after the fa'il, because it occupies the same position.",
+  "tr": "Yapan anılmadığında, kendisine iş yapılan şey fâilin yerine geçer.\n\nFâil zikredilmediğinde Arapça, «tarafından» diye bir kelime eklemek yerine fiili yeniden kurar. Fiil meçhul kalıbına sokulur ve önceki mef'ûlün bih, fâilin yerine geçerek REF hâlini alır: NÂİB-İ FÂİL. Harekeleme sabittir: mazide ilk harf ötreli, son harften önceki kesreli olur (سَأَلَ ← سُئِلَ, كَتَبَ ← كُتِبَ); muzaride önek ötreli, son harften önceki fethalı olur (يَسْأَلُ ← يُسْأَلُ, يَكْتُبُ ← يُكْتَبُ). Ecvef fiiller mâzîde kesre ve ي alır (قَالَ ← قِيلَ), muzâride elif alır (يَقُولُ ← يُقَالُ). Birgivî, nâib-i fâili dokuz merfûâtın ikincisi sayar, hemen fâilden sonra; çünkü onun yerini tutar."
  },
  "examples": [
+  {
+   "ar": "سُمِعَ الدَّرْسُ فِي الْبَيْتِ",
+   "en": "The lesson was heard in the house. — سَمِعَ «he heard», سُمِعَ «was heard»; who heard is not said, and «the lesson» takes his place.",
+   "tr": "Ders evde işitildi. — سَمِعَ «işitti», سُمِعَ «işitildi»; kimin işittiği söylenmez, onun yerine «ders» geçer.",
+   "sourceStory": "jumal-al-tadrib",
+   "chapter": 4,
+   "sentence": "s8"
+  },
   {
    "ar": "وَلَا تَتَكَلَّمْ بَيْنَ يَدَيِ الْعَامَّةِ إِلَّا بِمَا تُسْأَلُ عَنْهُ.",
    "en": "Do not speak before the common people except about what you are asked — تُسْأَلُ is majhul; its deputy subject is the hidden «you».",

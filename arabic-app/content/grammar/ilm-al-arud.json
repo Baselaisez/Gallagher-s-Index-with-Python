@@ -59,7 +59,9 @@
  "commonMistakes": [
   {
    "wrong": "«كِتَابٌ üç harftir: /○/»",
+   "wrongEn": "«كِتَابٌ is three letters: /○/»",
    "right": "«كِتَابُنْ — tenvin bir nûndur: //○/○»",
+   "rightEn": "«كِتَابُنْ — the tanwīn is a nūn: //○/○»",
    "why": {
     "en": "The scansion reads what is SAID: the tanwīn is a sākin nūn, the shadda two letters, the article's alif nothing mid-line.",
     "tr": "Taktî' SÖYLENENİ okur: tenvin sâkin bir nûn, şedde iki harf, harf-i tarifin elifi mısra içinde hiçtir."
@@ -67,7 +69,9 @@
   },
   {
    "wrong": "«Her tef'ilede مُتْفَاعِلُنْ var: kâmil»",
-   "right": "«Bir yerde bile مُتَفَاعِلُنْ yoksa rajazdır — مُسْتَفْعِلُنْ ile aynı birimler»",
+   "wrongEn": "«مُتْفَاعِلُنْ is in every foot: kāmil»",
+   "right": "«Bir yerde bile مُتَفَاعِلُنْ yoksa recezdir — مُسْتَفْعِلُنْ ile aynı birimler»",
+   "rightEn": "«If مُتَفَاعِلُنْ does not stand even once it is rajaz: the same units as مُسْتَفْعِلُنْ»",
    "why": {
     "en": "The kāmil with every foot stilled is indistinguishable from the rajaz; the books call it rajaz, and the engine prefers the baḥr that needs fewer changes.",
     "tr": "Her tef'ilesi sâkinleşmiş kâmil recezden ayırt edilemez; kitaplar ona recez der, motor daha az değişim isteyen bahri yeğler."

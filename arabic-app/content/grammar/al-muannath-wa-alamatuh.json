@@ -13,6 +13,7 @@
   "شرح قطر الندى لابن هشام — علامات التأنيث والعدد"
  ],
  "amil": "the feminine carries the sign of the feminine in wording or estimate: the tāʾ paused on as hāʾ (طَلْحَة، شَمْس), the shortened alif (حُبْلَى، دَعْوَى), the lengthened alif (حَمْرَاء); three to ten are reversed — the masculine takes the tāʾ, the feminine drops it (ثَلَاثَةُ رِجَالٍ، أَرْبَعُ نِسْوَةٍ) — and compounded with ten the tāʾ stays on the first only in the masculine (ثَلَاثَةَ عَشَرَ رَجُلًا) and on the second only in the feminine (ثَلَاثَ عَشْرَةَ امْرَأَةً)",
+ "amilTr": "müennes, lafzen veya takdîren te'nîs alâmeti taşır: vakıfta hâ okunan tâ (طَلْحَة، شَمْس), elif-i maksûre (حُبْلَى، دَعْوَى), elif-i memdûde (حَمْرَاء); üçten ona kadar olan sayılar terstir — müzekker için tâ'lı, müennes için tâ'sızdır (ثَلَاثَةُ رِجَالٍ، أَرْبَعُ نِسْوَةٍ) — on ile terkîb edilince tâ müzekkerde yalnız birincide (ثَلَاثَةَ عَشَرَ رَجُلًا), müenneste yalnız ikincide kalır (ثَلَاثَ عَشْرَةَ امْرَأَةً)",
  "question": {
   "en": [
    "What is the feminine? What carries the sign of the feminine, shown in the wording (طَلْحَة) or estimated (شَمْس — its tāʾ appears in the diminutive شُمَيْسَة).",
@@ -28,7 +29,7 @@
    "Üçten ona kadar niçin farklıdır? Müzekkeri tâ alır, müennesi tâyı düşürür: selâsetü ricâlin, erba'u nisvetin — sayı ma'dûda ters uyar.",
    "On ile terkîb edilince? Tâ müzekkerde yalnız ilk cüzde kalır (selâsete aşera racülen), müenneste yalnız ikincisinde (selâse aşrate imraeten).",
    "Şems görünür alâmeti olmadan niçin müennestir? Tâsı takdîrîdir: şümeyse'de ve tala'ati'ş-şemsü'de görünür.",
-   "Motor burada neyi OKUR? DabtEngine zikredilen adları ve alâmetleri nahvu'ya muzâf nakledilmiş kelimeler olarak okur, gayr-ı munsarif Talhate ve hamrâe'yi fetha ile çeker, mürekkeb sayıları fetha üzere mebnî tutar ve ardındaki racülen ve imraeten'i temyîz okur."
+   "Motor burada neyi OKUR? DabtEngine zikredilen adları ve alâmetleri nahvu'ya muzâf nakledilmiş kelimeler olarak okur, gayr-i munsarif Talhate ve hamrâe'yi fetha ile çeker, mürekkeb sayıları fetha üzere mebnî tutar ve ardındaki racülen ve imraeten'i temyîz okur."
   ]
  },
  "plain": {
@@ -87,8 +88,10 @@
    }
   },
   {
-   "wrong": "طَلَعَ الشَّمْسُ taken as proof that شَمْس is masculine",
-   "right": "شَمْس is feminine by an estimated tāʾ; the masculine verb is merely allowed",
+   "wrong": "طَلَعَ الشَّمْسُ sözü شَمْس kelimesinin müzekker olduğuna delil sayılır",
+   "wrongEn": "طَلَعَ الشَّمْسُ taken as proof that شَمْس is masculine",
+   "right": "شَمْس takdîr edilen tâ ile müennestir; fiilin müzekker gelmesi yalnız câizdir",
+   "rightEn": "شَمْس is feminine by an estimated tāʾ; the masculine verb is merely allowed",
    "why": {
     "en": "a formal feminine lets its governor stay masculine",
     "tr": "lafzî müennes âmilinin müzekker kalmasına izin verir"

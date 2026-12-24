@@ -7,15 +7,38 @@
  },
  "level": 2,
  "group": "nahw",
+ "review": "pending-scholarly-review",
  "mamul": "tabai",
  "classicalSources": [
   "العوامل (البيركوي) — التوابع",
   "إظهار الأسرار (البيركوي)",
-  "قطر الندى (ابن هشام)"
+  "قطر الندى (ابن هشام)",
+  "الكافية (ابن الحاجب) — ص 30",
+  "الآجُرُّومِيَّة (ابن آجُرُّوم) — ص 15"
+ ],
+ "statement": [
+  {
+   "id": "kafiya:30.atf",
+   "ar": "العطف: تابع مقصود بالنّسبة مع متبوعه، يتوسّط بينه وبين متبوعه أحد الحروف العشرة …",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "30",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:432",
+   "en": "Coupling: a word that follows another, and what is said is meant of the two together; one of the ten letters stands between them …",
+   "tr": "Atıf: kendinden önceki kelimeye uyan kelimedir (tâbi); söylenen söz ikisi hakkında birlikte kastedilir. Aralarında on harften biri bulunur …"
+  },
+  {
+   "id": "ajurrumiyya:106.1",
+   "ar": "فإن عَطَفْتَ بها على مرفوعٍ رَفَعْتَ، أو على منصوب نَصَبْتَ، أو على مخفوض خَفَضْتَ، أو على مجزوم جَزَمْتَ …",
+   "book": "الآجُرُّومِيَّة (ابن آجُرُّوم)",
+   "page": "15",
+   "source": "research/sources/al-ajurrumiyya-src.txt:107",
+   "en": "Join with them to a word in rafʿ and you give rafʿ; to one in naṣb, naṣb; to one in jarr, jarr; to one in jazm, jazm …",
+   "tr": "Onlarla merfûa atfedersen ref', mansûba nasb, mecrûra cer, meczûma cezm verirsin …"
+  }
  ],
  "plain": {
-  "en": "Joining words with «and», «or», «then». The joined word copies the case of the one before it.",
-  "tr": "Kelimeleri «ve», «veya», «sonra» ile bağlamak. Bağlanan kelime, öncekinin i'rabını alır."
+  "en": "«And», «or», «then» join two words, and the second does the same work as the first.",
+  "tr": "«Ve», «veya», «sonra» iki kelimeyi bağlar; ikincisi birinciyle aynı görevi görür."
  },
  "explanation": {
   "en": "Coupling joins a second word to a first through one of the letters of atf, and the second then takes the FIRST'S CASE — it is governed «by way of following» (بِالتَّبَعِيَّةِ), which is why Birgivi puts it among the tawabi' rather than among the governed-by-a-word. The Awamil lists ten letters: وَ (mere joining), فَ (joining with sequence), ثُمَّ (sequence with delay), حَتَّى (up to and including), أَوْ and إِمَّا (alternatives), أَمْ (in questions), لَا and بَلْ and لَكِنْ (correcting or setting aside). The rule to hold onto is that the conjunct copies whatever case the first word had: after a mansub it is mansub, after a majrur it is majrur.",
@@ -23,11 +46,20 @@
  },
  "examples": [
   {
-   "ar": "وَاعْمَلْ بِهَا يَنْفَعْكَ اللَّهُ بِعِلْمِكَ.",
-   "en": "And act upon it — the وَ couples this command to the one before it.",
-   "sourceStory": "wasiyyat-abi-yusuf-L5",
-   "sentence": "s3",
-   "tr": "Ve onunla amel et — vâv bu emri öncekine bağlar."
+   "ar": "قَالَ كَلِيلَةُ الثَّوْرُ قَوِيٌّ وَعَاقِلٌ",
+   "en": "Kalīla said: The bull is strong and wise. — both words tell about the bull; here both show it with the same sign ـٌ.",
+   "tr": "Kelîle dedi ki: Öküz hem güçlü hem akıllıdır. — iki kelime de öküzü anlatır; burada ikisi de bunu aynı işaretle, ـٌ ile gösterir.",
+   "sourceStory": "kalila-04-al-ghurab-wa-al-hayya",
+   "chapter": 1,
+   "sentence": "s10"
+  },
+  {
+    "ar": "فَخَرَجَ دِمْنَةُ وَذَهَبَ إِلَى الثَّوْرِ",
+    "en": "So Dimna went out and went to the bull. — وَ joins «he went» to «he went out».",
+    "tr": "Bunun üzerine Dimne çıktı ve öküze gitti. — وَ, «gitti» fiilini «çıktı» fiiline bağlar.",
+    "sourceStory": "kalila-05-al-samakat-al-thalath",
+    "chapter": 1,
+    "sentence": "s10"
   },
   {
    "ar": "لِمَصْلَحَتِكَ وَمَصْلَحَةِ الْمُسْلِمِينَ.",

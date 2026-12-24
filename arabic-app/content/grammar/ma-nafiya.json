@@ -1,0 +1,85 @@
+{
+ "id": "ma-nafiya",
+ "title": {
+  "ar": "مَا وَإِنْ النَّافِيَتَانِ",
+  "en": "مَا and إِنْ that mean «not»",
+  "tr": "«Değil, -medi» anlamındaki مَا ve إِنْ"
+ },
+ "level": 1,
+ "group": "nahw",
+ "review": "pending-scholarly-review",
+ "classicalSources": [
+  "مغني اللبيب (ابن هشام) — ص 33، 399"
+ ],
+ "statement": [
+  {
+   "id": "mughni:399.ma-nafiya.fil",
+   "ar": "وَإِن دخلت على الفعلية لم تعْمل نَحْو {وَمَا تنفقون إِلَّا ابْتِغَاء وَجه الله}",
+   "book": "مغني اللبيب (ابن هشام)",
+   "page": "399",
+   "source": "research/sources/mughni-al-labib-src.txt:3390",
+   "en": "When this «mā» comes before a sentence with a verb it governs nothing, as in «and you spend only to seek the face of Allah» (al-Baqara 272).",
+   "tr": "Bu «mâ» fiil cümlesinin önüne gelirse amel etmez: «siz ancak Allah'ın rızasını arayarak infak edersiniz» (el-Bakara 272) gibi."
+  },
+  {
+   "id": "mughni:33.in-nafiya",
+   "ar": "الثَّانِي أَن تكون نَافِيَة وَتدْخل على الْجُمْلَة الاسمية نَحْو {إِن الْكَافِرُونَ إِلَّا فِي غرور}",
+   "book": "مغني اللبيب (ابن هشام)",
+   "page": "33",
+   "source": "research/sources/mughni-al-labib-src.txt:159",
+   "en": "The second use of «in»: it negates and comes before a sentence without a verb, as in «the unbelievers are in nothing but delusion» (al-Mulk 20).",
+   "tr": "«İn»in ikincisi: nâfiye olur ve isim cümlesinin önüne gelir: «kâfirler ancak bir aldanış içindedir» (el-Mülk 20) gibi."
+  }
+ ],
+ "question": {
+  "tr": [
+   "Oldu mu, olmadı mı?"
+  ],
+  "en": [
+   "Did it happen, or not?"
+  ]
+ },
+ "plain": {
+  "en": "مَا before a verb can mean «not»: مَا وَجَدَ «he did not find».",
+  "tr": "Fiilin önündeki مَا olumsuz yapabilir: مَا وَجَدَ «bulmadı»."
+ },
+ "explanation": {
+  "en": "Put مَا before a past verb and the deed did not happen: وَجَدَ «he found», مَا وَجَدَ «he did not find». The verb itself does not change. Before a noun it also says «not»: مَا هَذَا بَشَرًا «this is no human».\n\nWith إِلَّا after it the two make «nothing but»: مَا هَذَا إِلَّا بَشَرٌ «this is nothing but a human».\n\nThe small إِنْ can do the same, mostly with إِلَّا: إِنْ هُوَ إِلَّا رَجُلٌ «he is only a man». It looks like إِنْ «if»; an إِلَّا further on tells you it is «not».\n\nمَا has other work too: it asks («what?») and it joins («what, that which»). If the sentence says that something did not happen or is not so, it is this one.\n\nBefore a noun the people of the Ḥijāz let مَا work like لَيْسَ, so the word after it can take naṣb (بَشَرًا above); before a verb it governs nothing. [Explanation ours — awaiting the hoca's review.]",
+  "tr": "Mâzî fiilin önüne مَا gelirse iş olmamıştır: وَجَدَ «buldu», مَا وَجَدَ «bulmadı». Fiilin kendisi değişmez. İsmin önünde de «değil» der: مَا هَذَا بَشَرًا «bu bir insan değil».\n\nArdından إِلَّا gelirse ikisi birlikte «-den başka bir şey değil» olur: مَا هَذَا إِلَّا بَشَرٌ «bu, bir insandan başka bir şey değil».\n\nKüçük إِنْ de aynı işi görebilir, çoğu zaman إِلَّا ile: إِنْ هُوَ إِلَّا رَجُلٌ «o ancak bir adamdır». «Eğer» anlamındaki إِنْ'e benzer; ileride gelen إِلَّا onun «değil» olduğunu söyler.\n\nمَا'nın başka işleri de vardır: sorar («ne?») ve bağlar («şey ki»). Cümle bir şeyin olmadığını veya öyle olmadığını söylüyorsa, bu مَا'dır.\n\nİsimden önce Hicazlılar مَا'yı لَيْسَ gibi çalıştırır; ardından gelen haber nasb alabilir (yukarıdaki بَشَرًا); fiilin önünde ise amel etmez. [Açıklama bizimdir — hocanın tasdiki beklenir.]"
+ },
+ "examples": [
+  {
+   "ar": "مِسْكِينٌ أَبُوكَ مَا نَالَ خَيْرًا مِنْكَ",
+   "en": "Poor your father: he got no good from you. — نَالَ «he got», مَا نَالَ «he did not get».",
+   "tr": "Zavallı baban: senden bir hayır görmedi. — نَالَ «elde etti», مَا نَالَ «elde etmedi».",
+   "sourceStory": "qisas-al-nabiyyin-2",
+   "chapter": 33,
+   "sentence": "s7"
+  },
+  {
+   "ar": "وَقَالَ الْجُهَّالُ مَا هٰذَا إِلَّا بَشَرٌ مِثْلُكُمْ",
+   "en": "And the ignorant said: «this is nothing but a human like you». — مَا … إِلَّا: «nothing but».",
+   "tr": "Câhiller dedi: «bu, sizin gibi bir insandan başka bir şey değil». — مَا … إِلَّا: «-den başka bir şey değil».",
+   "sourceStory": "qisas-al-nabiyyin-2",
+   "chapter": 6,
+   "sentence": "s14"
+  }
+ ],
+ "commonMistakes": [
+  {
+   "wrong": "مَا يَجِدْ",
+   "right": "مَا وَجَدَ",
+   "why": {
+    "en": "مَا does not shorten the verb; that is the work of لَمْ: لَمْ يَجِدْ. With مَا the past verb stays as it is.",
+    "tr": "مَا fiili kısaltmaz; bu لَمْ'in işidir: لَمْ يَجِدْ. مَا ile mâzî fiil olduğu gibi kalır."
+   }
+  }
+ ],
+ "relatedNotes": [
+  "anwa-ma",
+  "la-nafiya",
+  "lam-jazim",
+  "ma-la-mushabbaha",
+  "emsile-06-nafy"
+ ]
+}

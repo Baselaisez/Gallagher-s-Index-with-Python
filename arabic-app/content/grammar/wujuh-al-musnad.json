@@ -60,7 +60,9 @@
  "commonMistakes": [
   {
    "wrong": "«Nekre müsned her zaman belirsizlik, bilgisizlik demektir»",
+   "wrongEn": "«An indefinite predicate always means vagueness, not knowing»",
    "right": "«Nekre bir VECİH taşır: ne-kasr-ne-ahd, tefhîm veya tahkir — makām hangisini seçtiyse»",
+   "rightEn": "«It carries one of these: neither restriction nor something known, or greatness, or lowness, as the situation chooses»",
    "why": {
     "en": "The same surface serves opposite ends: هُدًى magnifies the Qur'an, شَيْئًا belittles Zayd. Reading every nakira as vagueness erases the wajh — the one thing this chapter teaches you to name.",
     "tr": "Aynı yüzey zıt amaçlara hizmet eder: هُدًى Kur'ân'ı yüceltir, شَيْئًا Zeyd'i küçültür. Her nekreyi belirsizlik okumak vechi siler — bu bâbın sana adlandırmayı öğrettiği tek şeyi."
@@ -68,7 +70,9 @@
   },
   {
    "wrong": "«زَيْدٌ الْأَمِيرُ sadece 'Zeyd emirdir' demektir»",
+   "wrongEn": "«زَيْدٌ الْأَمِيرُ only means «Zayd is the emir»»",
    "right": "«Cins lâmı kasr ifade eder: 'Emîr, Zeyd'in ta kendisidir' — hakikaten veya mübalağa yoluyla»",
+   "rightEn": "«The lām of kind restricts: «the emir is Zayd and no other», in truth or as an exaggeration»",
    "why": {
     "en": "With the jins lam on the musnad the genus itself is confined to the subject. Flatten it to a plain predication and the whole restriction — the reason the lam was chosen — is lost in translation.",
     "tr": "Müsneddeki cins lâmıyla cinsin kendisi özneye hasredilir. Bunu düz bir yükleme indirirsen sınırlamanın tamamı — lâmın seçilme sebebi — çeviride kaybolur."
@@ -76,13 +80,27 @@
   },
   {
    "wrong": "«مَا زَيْدٌ شَيْئًا'da شَيْئًا mef'ûl olduğu için mansubdur»",
+   "wrongEn": "«in مَا زَيْدٌ شَيْئًا the word شَيْئًا is manṣūb because it is an object»",
    "right": "«Hicaz مَا'sı لَيْسَ gibi amel eder: شَيْئًا onun HABERİdir, nasb bundandır»",
+   "rightEn": "«The مَا of the Ḥijāz works like لَيْسَ: شَيْئًا is its KHABAR, and its naṣb comes from that»",
    "why": {
     "en": "There is no verb here to take an object. Hijazi ما enters on a nominal sentence, keeps its subject in raf and sets its khabar in nasb — exactly the working of لَيْسَ. The accusative is the particle's signature, not a maf'ul.",
     "tr": "Burada mef'ûl alacak bir fiil yok. Hicaz مَا'sı isim cümlesine girer, ismini ref'te tutar, haberini nasbeder — tam لَيْسَ'nin işleyişi. Mansubluk edatın imzasıdır, mef'ûllük değil."
    }
   }
  ],
- "relatedNotes": ["tankir-al-musnad-ilayh", "tarif-al-musnad-ilayh", "qasr", "anwa-al-lam-al-tarif", "anwa-ma", "naat-sifa", "tarif-bil-idafa", "tark-al-musnad", "tajaddud-wa-thubut"],
- "gameSeeds": {"spotTheError": true}
+ "relatedNotes": [
+  "tankir-al-musnad-ilayh",
+  "tarif-al-musnad-ilayh",
+  "qasr",
+  "anwa-al-lam-al-tarif",
+  "anwa-ma",
+  "naat-sifa",
+  "tarif-bil-idafa",
+  "tark-al-musnad",
+  "tajaddud-wa-thubut"
+ ],
+ "gameSeeds": {
+  "spotTheError": true
+ }
 }

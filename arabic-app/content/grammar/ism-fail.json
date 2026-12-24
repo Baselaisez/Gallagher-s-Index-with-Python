@@ -7,20 +7,49 @@
  },
  "level": 5,
  "group": "awamil",
+ "review": "pending-scholarly-review",
  "classicalSources": [
   "الكافية (ابن الحاجب) — اسم الفاعل",
   "العوامل (البركوي) — العامل القياسي",
   "قطر الندى (ابن هشام)"
  ],
+ "statement": [
+  {
+   "id": "kafiya:K16:s1",
+   "ar": "اسم الفاعل: ما اشتقّ من فعل لمن قام به بمعنى الحدوث.",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "40",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:639",
+   "en": "The active participle: what is derived from a verb for the one in whom its meaning is found, in the sense that it comes about.",
+   "tr": "İsm-i fâil: fiilden, o fiil kendisiyle kâim olan (kendisinde bulunan) için, hudûs (sonradan olma) manasıyla türetilen kelimedir."
+  },
+  {
+   "id": "kafiya:41.ism-fail.amal",
+   "ar": "ويعمل عمل فعله بشرط معنى الحال أو الاستقبال، والاعتماد على صاحبه أو الهمزة أو (ما).",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "41",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:645",
+   "en": "It governs as its verb does, on condition that it means the present or the future, and that it leans on the word it belongs to, on the hamza or on «mā».",
+   "tr": "Fiilinin amelini yapar; şartı, hâl veya istikbâl manasında olması ve sahibine, hemzeye yahut «mâ»ya dayanmasıdır."
+  }
+ ],
  "plain": {
-  "en": "The noun for the one doing the action — «striking», «thanking» — and it can take a subject and an object exactly as its verb would.",
-  "tr": "İşi yapanın ismi — «vuran», «şükreden» — ve tıpkı fiili gibi fâil ve mef'ûl alabilir."
+  "en": "Made from a verb, for the one who does it or is so: كَاتِب «writer».",
+  "tr": "Fiilden yapılır; işi yapanı veya o hâlde olanı anlatır: كَاتِب «yazan»."
  },
  "explanation": {
-  "en": "The ism fa'il names the one doing the act: فَاعِل from the bare triliteral (شَاكِر «thanking», خَالِص «pure»), and for every augmented bab the mudari' shape with مُ and a kasra before the end — مُوَدِّع from وَدَّعَ, مُخْلِص from أَخْلَصَ. Birgivi counts it among the nine QIYASI governors, and the Kafiya states the terms of its amal: it works the work of its verb — raising a doer, and if the verb is transitive putting an object in nasb — on two conditions. It must carry the meaning of the present or the future, not the past; and it must LEAN (اِعْتِمَاد) on something before it: a negation, a question, a mubtada it serves as khabar, or a noun it describes or accompanies as hal. So in عَامِلًا بِوَصِيَّةِ إِمَامِهِ the ism fa'il, standing as hal, still reaches its object through the بِ exactly as the verb عَمِلَ بِ would. With الـ in front (الضَّارِبُ) it governs unconditionally, because the tradition reads it there as standing for a relative clause: الَّذِي يَضْرِبُ. Where either condition fails the amal is gone. With a past meaning the construction falls back to idafa: ضَارِبُ زَيْدٍ أَمْسِ, with jarr, not nasb.",
-  "tr": "İsm-i fâil işi yapanı adlandırır: sülâsî mücerredden فَاعِل vezni (شَاكِر «şükreden», خَالِص «hâlis»), mezîd bâbların hepsinden ise muzâri şekli başında مُ ve sondan önce kesre ile — وَدَّعَ'dan مُوَدِّع, أَخْلَصَ'dan مُخْلِص. Birgivî onu dokuz KIYASÎ âmilden sayar; Kâfiye amelinin şartlarını söyler: fiilinin amelini yapar — fâilini ref eder, fiili müteaddî ise mef'ûlünü nasb eder — iki şartla. Manası hâl veya istikbâl olmalı, mâzî olmamalı; ve kendinden önce bir şeye DAYANMALI (i'timâd): bir nefiy, bir istifham, haberi olduğu bir mübteda, yahut sıfatı veya hâli olduğu bir isim. عَامِلًا بِوَصِيَّةِ إِمَامِهِ'de hâl olarak duran ism-i fâil, mef'ûlüne بِ üzerinden tıpkı عَمِلَ بِ fiili gibi ulaşır. Başında الـ varsa (الضَّارِبُ) kayıtsız şartsız amel eder; çünkü gelenek onu orada bir sıla hükmünde okur: الَّذِي يَضْرِبُ. Şartlardan biri düşerse amel gider. Mâzî manasında terkip izafete döner: ضَارِبُ زَيْدٍ أَمْسِ, nasb ile değil cer ile."
+  "en": "The noun for the one doing the action — «striking», «thanking» — and it can take a subject and an object exactly as its verb would.\n\nThe ism fa'il names the one doing the act: فَاعِل from the bare triliteral (شَاكِر «thanking», خَالِص «pure»), and for every augmented bab the mudari' shape with مُ and a kasra before the end — مُوَدِّع from وَدَّعَ, مُخْلِص from أَخْلَصَ. Birgivi counts it among the nine QIYASI governors, and the Kafiya states the terms of its amal: it works the work of its verb — raising a doer, and if the verb is transitive putting an object in nasb — on two conditions. It must carry the meaning of the present or the future, not the past; and it must LEAN (اِعْتِمَاد) on something before it: a negation, a question, a mubtada it serves as khabar, or a noun it describes or accompanies as hal. So in عَامِلًا بِوَصِيَّةِ إِمَامِهِ the ism fa'il, standing as hal, still reaches its object through the بِ exactly as the verb عَمِلَ بِ would. With الـ in front (الضَّارِبُ) it governs unconditionally, because the tradition reads it there as standing for a relative clause: الَّذِي يَضْرِبُ. Where either condition fails the amal is gone. With a past meaning the construction falls back to idafa: ضَارِبُ زَيْدٍ أَمْسِ, with jarr, not nasb.",
+  "tr": "İşi yapanın ismi — «vuran», «şükreden» — ve tıpkı fiili gibi fâil ve mef'ûl alabilir.\n\nİsm-i fâil işi yapanı adlandırır: sülâsî mücerredden فَاعِل vezni (شَاكِر «şükreden», خَالِص «hâlis»), mezîd bâbların hepsinden ise muzâri şekli başında مُ ve sondan önce kesre ile — وَدَّعَ'dan مُوَدِّع, أَخْلَصَ'dan مُخْلِص. Birgivî onu dokuz KIYASÎ âmilden sayar; Kâfiye amelinin şartlarını söyler: fiilinin amelini yapar — fâilini ref eder, fiili müteaddî ise mef'ûlünü nasb eder — iki şartla. Manası hâl veya istikbâl olmalı, mâzî olmamalı; ve kendinden önce bir şeye DAYANMALI (i'timâd): bir nefiy, bir istifham, haberi olduğu bir mübtedâ, yahut sıfatı veya hâli olduğu bir isim. عَامِلًا بِوَصِيَّةِ إِمَامِهِ'de hâl olarak duran ism-i fâil, mef'ûlüne بِ üzerinden tıpkı عَمِلَ بِ fiili gibi ulaşır. Başında الـ varsa (الضَّارِبُ) kayıtsız şartsız amel eder; çünkü gelenek onu orada bir sıla hükmünde okur: الَّذِي يَضْرِبُ. Şartlardan biri düşerse amel gider. Mâzî manasında terkip izafete döner: ضَارِبُ زَيْدٍ أَمْسِ, nasb ile değil cer ile."
  },
  "examples": [
+  {
+   "ar": "حَكَى رِحْلَتَهُ وَكَتَبَهَا كَاتِبٌ",
+   "en": "He told his journey, and a writer wrote it. — كَتَبَ «he wrote» gives كَاتِب «one who writes».",
+   "tr": "Yolculuğunu anlattı, bir kâtip de onu yazdı. — كَتَبَ «yazdı» fiilinden كَاتِب «yazan» olur.",
+   "sourceStory": "rihla-10-khayl-al-bahr",
+   "chapter": 1,
+   "sentence": "s9"
+  },
   {
    "ar": "فَخَرَجَ يُوسُفُ مِنْ عِنْدِهِ شَاكِرًا عَامِلًا بِوَصِيَّةِ إِمَامِهِ.",
    "en": "Two doer-nouns as hal, and the second still governs: عَامِلًا reaches its object through بِ exactly as the verb عَمِلَ would.",
@@ -60,7 +89,7 @@
    "right": "يَعْمَلُ بِشَرْطَيْنِ: مَعْنَى الْحَالِ أَوِ الِاسْتِقْبَالِ، وَالِاعْتِمَادُ — إِلَّا الْمُحَلَّى بِالـ",
    "why": {
     "en": "The amal is conditional: present-or-future meaning, and support from a negation, question, mubtada or described noun. Only the الـ-form governs unconditionally, being read as الَّذِي with its verb.",
-    "tr": "Amel şartlıdır: hâl-istikbâl manası ve nefiy, istifham, mübteda yahut mevsûfa i'timâd. Yalnız الـ'lı şekil kayıtsız amel eder; çünkü الَّذِي ve fiili hükmünde okunur."
+    "tr": "Amel şartlıdır: hâl-istikbâl manası ve nefiy, istifham, mübtedâ yahut mevsûfa i'timâd. Yalnız الـ'lı şekil kayıtsız amel eder; çünkü الَّذِي ve fiili hükmünde okunur."
    }
   },
   {

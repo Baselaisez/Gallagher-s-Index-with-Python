@@ -76,6 +76,7 @@
   {
    "wrong": "«وَاللهِ إِنْ تَأْتِنِي آتِكَ»",
    "right": "«وَاللهِ إِنْ أَتَيْتَنِي لَآتِيَنَّكَ — kasem başta olunca şart mâzî, cevap kasemin»",
+   "rightEn": "«وَاللهِ إِنْ أَتَيْتَنِي لَآتِيَنَّكَ — when the oath comes first the condition is a past verb and the answer belongs to the oath»",
    "why": {
     "en": "An oath at the head takes the answer and makes the condition past.",
     "tr": "Baştaki kasem cevabı alır ve şartı mâzî kılar."
@@ -84,6 +85,7 @@
   {
    "wrong": "«لَئِنْ أُخْرِجُوا لَا يَخْرُجُوا»",
    "right": "«لَا يَخْرُجُونَ — cevap takdirî kasemindir, cezm yoktur»",
+   "rightEn": "«لَا يَخْرُجُونَ — the answer belongs to the oath that is understood; there is no jazm»",
    "why": {
     "en": "The nūn is kept because the oath, not the condition, owns the answer.",
     "tr": "Nûn korunur, çünkü cevap şartın değil kasemindir."
@@ -91,7 +93,9 @@
   },
   {
    "wrong": "«وَإِنْ أَطَعْتُمُوهُمْ فَإِنَّكُمْ لَمُشْرِكُونَ (âyet böyle)»",
+   "wrongEn": "«وَإِنْ أَطَعْتُمُوهُمْ فَإِنَّكُمْ لَمُشْرِكُونَ (so the verse)»",
    "right": "«إِنَّكُمْ لَمُشْرِكُونَ — fâ'sız; cevap kasemin»",
+   "rightEn": "«إِنَّكُمْ لَمُشْرِكُونَ — without the fāʾ; the answer belongs to the oath»",
    "why": {
     "en": "A nominal answer to a condition would need the fāʾ; its absence marks the oath's answer.",
     "tr": "Şarta isim cümlesi cevap fâ isterdi; yokluğu kasem cevabını gösterir."

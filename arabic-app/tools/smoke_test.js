@@ -2131,7 +2131,7 @@ if (!CHROME) {
     // The classical account is present but folded away by default.
     const open = await page.locator('.gnote details.deep').first().evaluate(d => d.open);
     if (open) throw new Error('the full explanation should start closed');
-    const deepText = await page.locator('.gnote details.deep p').first().textContent();
+    const deepText = await page.locator('.gnote details.deep').first().textContent();   // the explanation stands in paragraphs since v379
     if (!/Badi/.test(deepText)) throw new Error('full explanation missing: ' + deepText.slice(0, 60));
     // Opening it is remembered, so a reader who wants depth asks once.
     await page.locator('.gnote details.deep summary').first().click();

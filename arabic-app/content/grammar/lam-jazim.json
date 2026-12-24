@@ -7,22 +7,61 @@
  },
  "level": 2,
  "group": "awamil",
+ "review": "pending-scholarly-review",
  "mamul": "majzum",
  "amil": "تَجْزِمُ الْمُضَارِعَ وَتَقْلِبُ زَمَانَهُ إِلَى الْمُضِيِّ — it puts the present verb in the jussive and turns its time into the past",
+ "amilTr": "تَجْزِمُ الْمُضَارِعَ وَتَقْلِبُ زَمَانَهُ إِلَى الْمُضِيِّ — muzâriyi cezm eder ve zamanını geçmişe çevirir",
  "classicalSources": [
   "العوامل (البيركوي) — الجوازم",
   "الأمثلة المختلفة",
-  "إظهار الأسرار (البيركوي)"
+  "إظهار الأسرار (البيركوي)",
+  "الكافية (ابن الحاجب) — ص 46"
+ ],
+ "statement": [
+  {
+   "id": "kafiya:46.lam",
+   "ar": "(لم) لقلب المضارع ماضيا ونفيه …",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "46",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:737",
+   "en": "«Lam» turns the present verb to a past meaning and negates it …",
+   "tr": "«Lem», muzâriyi mâzî manasına çevirmek ve nefyetmek içindir …"
+  },
+  {
+   "id": "kafiya:46.jazm.huruf",
+   "ar": "وينجزم ب‍ (لم) و (لمّا)، ولام الأمر، و (لا) في النّهي …",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "46",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:735",
+   "en": "The present verb is put in jazm by «lam», «lammā», the lām of command and the «lā» of forbidding …",
+   "tr": "Muzâri fiil «lem», «lemmâ», emir lâmı ve nehiydeki «lâ» ile meczûm olur …"
+  }
  ],
  "plain": {
-  "en": "لَمْ negates a present-tense verb and flips its meaning into the past: «he did not…».",
-  "tr": "لَمْ muzâriyi nefyeder ve manasını mâzîye çevirir: «…-madı»."
+  "en": "لَمْ before a verb means «did not», and the verb's ending is cut short.",
+  "tr": "Fiilin önündeki لَمْ «-medi» demektir; Arapça fiilin sonu da kısalır."
  },
  "explanation": {
   "en": "«Lam» does three things at once, which is why the grammarians call it حَرْفُ نَفْيٍ وَجَزْمٍ وَقَلْبٍ: it NEGATES, it puts the following present verb in the JUSSIVE, and it FLIPS the verb's time from present to past. So لَمْ يَطْلُبْهُ means «he did not seek it» — a past meaning carried by a present-tense form. Birgivi lists it first among the fifteen jawazim, of which the first four put one present verb in the jussive and the other eleven put two. In the Emsile-i Muhtelife this is the row called جَحْدُ الْمُطْلَق (cahd-i mutlak), the absolute denial of the past, and its neighbour لَمَّا is the same construction denying the past up to the present moment.",
   "tr": "«Lem» aynı anda üç iş yapar; bu yüzden gramerciler ona «harf-i nefy, cezm ve kalb» derler: NEFYEDER, ardından gelen muzari fiili CEZMEDER ve fiilin zamanını maziye ÇEVİRİR. Böylece لَمْ يَطْلُبْهُ «onu talep etmedi» demektir — muzari kalıbıyla taşınan mazi mânâsı. Birgivî onu on beş cezm edatının başında sayar; ilk dördü bir muzari fiili, öteki on biri iki muzari fiili cezmeder. Emsile-i Muhtelife'de bu sîgaya «cahd-ı mutlak» denir; komşusu لَمَّا ise aynı yapının şimdiye kadar uzanan olumsuzluğudur (cahd-ı müstağrak)."
  },
  "examples": [
+  {
+   "ar": "وَلَمْ يُؤْمِنْ فِرْعَوْنُ",
+   "en": "And Pharaoh did not believe. — «he believes» is يُؤْمِنُ; after لَمْ the last vowel goes: يُؤْمِنْ.",
+   "tr": "Ve Firavun iman etmedi. — «iman eder» يُؤْمِنُ demektir; لَمْ'den sonra son hareke düşer: يُؤْمِنْ.",
+   "sourceStory": "musa-wa-firawn",
+   "chapter": 3,
+   "sentence": "s10"
+  },
+  {
+   "ar": "وَلٰكِنَّ قَوْمَ نُوحٍ لَمْ يُؤْمِنُوا",
+   "en": "But the people of Nūḥ did not believe. — «they believe» is يُؤْمِنُونَ; after لَمْ the ن goes, and a silent ا is written.",
+   "tr": "Fakat Nûh'un kavmi iman etmedi. — «iman ederler» يُؤْمِنُونَ demektir; لَمْ'den sonra ن düşer ve okunmayan bir ا yazılır.",
+   "sourceStory": "qisas-al-nabiyyin-2",
+   "chapter": 10,
+   "sentence": "s3"
+  },
   {
    "ar": "أَمْكَنَهُ طَلَبُ الْعِلْمِ فِي الدُّنْيَا فَلَمْ يَطْلُبْهُ.",
    "en": "Seeking knowledge was within his reach in this world, and he did not seek it — present form, past meaning, jussive ending.",

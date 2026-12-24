@@ -7,21 +7,58 @@
  },
  "level": 5,
  "group": "awamil",
+ "review": "pending-scholarly-review",
  "mamul": "marfu",
  "classicalSources": [
   "مغني اللبيب (ابن هشام) — حرف الهمزة",
   "قطر الندى (ابن هشام)",
   "الكافية (ابن الحاجب)"
  ],
+ "statement": [
+  {
+   "id": "kafiya:56.amma",
+   "ar": "(أمّا) للتّفصيل، والتزم حذف فعلها …",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "56",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:930",
+   "en": "«Ammā» is for taking a matter apart, and its verb is always left out …",
+   "tr": "«Emmâ» tafsil (ayırıp açıklama) içindir ve fiili her zaman hazfedilir …"
+  },
+  {
+   "id": "mughni:80.amma.fa",
+   "ar": "أما أَنَّهَا شَرط فبدليل لُزُوم الْفَاء بعْدهَا …",
+   "book": "مغني اللبيب (ابن هشام)",
+   "page": "80",
+   "source": "research/sources/mughni-al-labib-src.txt:555",
+   "en": "That it is a condition is shown by the fāʾ which must come after it …",
+   "tr": "Onun şart oluşunun delili, kendisinden sonra fâ gelmesinin lâzım olmasıdır …"
+  }
+ ],
  "plain": {
-  "en": "«As for X — it is Y.» It takes a list apart item by item, and the answer must carry فَ.",
-  "tr": "«X'e gelince — o Y'dir.» Bir listeyi tek tek ayırır; cevabı mutlaka فَ taşır."
+  "en": "أَمَّا usually takes things one by one: «as for the ship…, as for the boy…».",
+  "tr": "أَمَّا çoğu zaman şeyleri tek tek ele alır: «gemiye gelince…, çocuğa gelince…»."
  },
  "explanation": {
-  "en": "أَمَّا is a letter of THREE jobs at once, and the books name all three: it is a conditional (حَرْفُ شَرْطٍ), it DETAILS a list item by item (تَفْصِيل), and it EMPHASISES what follows it (تَوْكِيد). The grammarians' paraphrase is مَهْمَا يَكُنْ مِنْ شَيْءٍ — «whatever may be of the matter…» — which is why it behaves like a condition even though no verb appears after it.\n\nIts one hard rule is the FA. Because أَمَّا stands in for an omitted conditional clause, what follows is the ANSWER of that condition, and an answer needs فَ: أَمَّا الْكِتَابُ فَهُوَ الْقُرْآنُ. Drop the fa and the sentence is broken, not merely plainer. The fa may never sit straight against أَمَّا either — something must come between them, which is exactly the word being singled out.\n\nWhat comes between them is normally the MUBTADA, and the fa introduces its khabar; the whole is then a nominal sentence. The word between them may also be in nasb, governed by what comes after the fa, as in فَأَمَّا الْيَتِيمَ فَلَا تَقْهَرْ (93:9). أَمَّا is also the standard way a matn moves from an enumeration to its items: the list is given whole first (الْأَدِلَّةُ أَرْبَعَةٌ), then أَمَّا … فَ takes them up one at a time, and وَأَمَّا carries the series on.",
-  "tr": "أَمَّا aynı anda ÜÇ vazife gören bir harftir ve kitaplar üçünü de sayar: şart harfidir, bir listeyi tek tek AYIRIR (tafsîl), ve kendisinden sonrakini TE'KÎD eder. Nahivcilerin takdiri مَهْمَا يَكُنْ مِنْ شَيْءٍ'dir — «her ne olursa olsun» — arkasında fiil görünmediği hâlde şart gibi davranmasının sebebi budur.\n\nTek katı kuralı FÂ'dır. أَمَّا mahzûf bir şart cümlesinin yerini tuttuğu için sonrası o şartın CEVABIdır ve cevap فَ ister: أَمَّا الْكِتَابُ فَهُوَ الْقُرْآنُ. Fâ düşerse cümle sadeleşmez, bozulur. Fâ, أَمَّا'ya bitişik de olamaz: aralarına mutlaka bir şey girer — o giren şey de zaten ayrılıp öne çıkarılan kelimedir.\n\nAraya giren normalde MÜBTEDÂdır, fâ da onun haberini getirir; o zaman bütünü isim cümlesidir. Araya giren kelime, fâ'dan sonrakinin ameliyle mansûb da olabilir: فَأَمَّا الْيَتِيمَ فَلَا تَقْهَرْ (93:9). أَمَّا ayrıca bir metnin sayımdan maddelere geçmesinin standart yoludur: liste önce toptan verilir (الْأَدِلَّةُ أَرْبَعَةٌ), sonra أَمَّا … فَ onları teker teker ele alır, وَأَمَّا ile seri sürdürülür."
+  "en": "«As for X — it is Y.» It takes a list apart item by item, and the answer must carry فَ.\n\nأَمَّا is a letter of THREE jobs at once, and the books name all three: it is a conditional (حَرْفُ شَرْطٍ), it DETAILS a list item by item (تَفْصِيل), and it EMPHASISES what follows it (تَوْكِيد). The grammarians' paraphrase is مَهْمَا يَكُنْ مِنْ شَيْءٍ — «whatever may be of the matter…» — which is why it behaves like a condition even though no verb appears after it.\n\nIts one hard rule is the FA. Because أَمَّا stands in for an omitted conditional clause, what follows is the ANSWER of that condition, and an answer needs فَ: أَمَّا الْكِتَابُ فَهُوَ الْقُرْآنُ. Drop the fa and the sentence is broken, not merely plainer; it falls only in verse, or together with a dropped «it is said» (3:106). The fa may never sit straight against أَمَّا either — something must come between them, which is exactly the word being singled out.\n\nWhat comes between them is normally the MUBTADA, and the fa introduces its khabar; the whole is then a nominal sentence. The word between them may also be in nasb, governed by what comes after the fa, as in فَأَمَّا الْيَتِيمَ فَلَا تَقْهَرْ (93:9). أَمَّا is also the standard way a matn moves from an enumeration to its items: the list is given whole first (الْأَدِلَّةُ أَرْبَعَةٌ), then أَمَّا … فَ takes them up one at a time, and وَأَمَّا carries the series on.",
+  "tr": "«X'e gelince — o Y'dir.» Bir listeyi tek tek ayırır; cevabı mutlaka فَ taşır.\n\nأَمَّا aynı anda ÜÇ vazife gören bir harftir ve kitaplar üçünü de sayar: şart harfidir, bir listeyi tek tek AYIRIR (tafsîl), ve kendisinden sonrakini TE'KÎD eder. Nahivcilerin takdiri مَهْمَا يَكُنْ مِنْ شَيْءٍ'dir — «her ne olursa olsun» — arkasında fiil görünmediği hâlde şart gibi davranmasının sebebi budur.\n\nTek katı kuralı FÂ'dır. أَمَّا mahzûf bir şart cümlesinin yerini tuttuğu için sonrası o şartın CEVABIdır ve cevap فَ ister: أَمَّا الْكِتَابُ فَهُوَ الْقُرْآنُ. Fâ düşerse cümle sadeleşmez, bozulur; ancak şiirde, bir de «denir ki» sözüyle birlikte düşer (3:106). Fâ, أَمَّا'ya bitişik de olamaz: aralarına mutlaka bir şey girer — o giren şey de zaten ayrılıp öne çıkarılan kelimedir.\n\nAraya giren normalde MÜBTEDÂdır, fâ da onun haberini getirir; o zaman bütünü isim cümlesidir. Araya giren kelime, fâ'dan sonrakinin ameliyle mansûb da olabilir: فَأَمَّا الْيَتِيمَ فَلَا تَقْهَرْ (93:9). أَمَّا ayrıca bir metnin sayımdan maddelere geçmesinin standart yoludur: liste önce toptan verilir (الْأَدِلَّةُ أَرْبَعَةٌ), sonra أَمَّا … فَ onları teker teker ele alır, وَأَمَّا ile seri sürdürülür."
  },
  "examples": [
+  {
+   "ar": "أَمَّا السَّفِينَةُ فَكَانَتْ لِمَسَاكِينَ",
+   "en": "As for the ship, it belonged to poor people. — the answer begins with فَ, here in فَكَانَتْ.",
+   "tr": "Gemiye gelince: o, yoksul kimselerin idi. — cevap فَ ile başlar: فَكَانَتْ.",
+   "sourceStory": "musa-wal-khadir",
+   "chapter": 4,
+   "sentence": "s1"
+  },
+  {
+   "ar": "وَأَمَّا الْغُلَامُ فَكَانَ أَبَوَاهُ مُؤْمِنَيْنِ",
+   "en": "And as for the boy, his two parents were believers. — the next one in the row, and again فَ, here in فَكَانَ.",
+   "tr": "Oğlana gelince: onun anne-babası mümin idiler. — sıradaki; yine فَ ile: فَكَانَ.",
+   "sourceStory": "musa-wal-khadir",
+   "chapter": 4,
+   "sentence": "s4"
+  },
   {
    "ar": "أَمَّا الْكِتَابُ فَهُوَ الْقُرْآنُ الْمَنْقُولُ إِلَيْنَا بَيْنَ دَفَّتَيِ الْمُصْحَفِ.",
    "en": "As for the Book, it is the Qur'an transmitted to us between the two covers of the codex — أَمَّا, then the mubtada, then the fa carrying the khabar.",

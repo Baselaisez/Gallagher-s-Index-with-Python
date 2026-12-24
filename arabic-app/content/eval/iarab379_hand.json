@@ -1,0 +1,107 @@
+{
+ "what": "(v379-FED) two draws of 100 rows each, read by the agent against the page of the book. An agent's reading, not a teacher's: pending-scholarly-review.",
+ "books": {
+  "ayni": "al-ʿAynī, al-Maqāṣid al-naḥwiyya (Shamela dump 5225)",
+  "farid": "al-Muntajab al-Hamadhānī, al-Farīd (Shamela dump 8404)"
+ },
+ "draws": [
+  {
+   "seed": "v379-hand",
+   "n": 100,
+   "office": 98,
+   "case": 97,
+   "wrong": [
+    {
+     "id": "ay:1945382",
+     "i": 2,
+     "what": "office+case",
+     "note": "ismKana/raf read for «اسم كأن»"
+    },
+    {
+     "id": "ay:1943370",
+     "i": 1,
+     "what": "office+case",
+     "note": "ismKana/raf read for «اسم كأن»"
+    },
+    {
+     "id": "ay:678370",
+     "i": 5,
+     "what": "case",
+     "note": "jarr read from ـاتٍ: it is naṣb"
+    },
+    {
+     "id": "ay:2233628",
+     "i": 7,
+     "what": "governor",
+     "note": "يقترب for يخش"
+    },
+    {
+     "id": "ay:2409078",
+     "i": 3,
+     "what": "governor",
+     "note": "لا for أرى"
+    }
+   ]
+  },
+  {
+   "seed": "v379-second",
+   "n": 100,
+   "drawnFrom": "the rows after the first draw's faults were mended, without the first hundred",
+   "office": 99,
+   "case": 98,
+   "governorStated": 22,
+   "governorWrong": 5,
+   "wrong": [
+    {
+     "id": "fa:36:14",
+     "i": 4,
+     "what": "office",
+     "note": "«المفعول محذوف» read as the verb's office; the row is now gone"
+    },
+    {
+     "id": "ay:1661438",
+     "i": 1,
+     "what": "case",
+     "note": "a call built on ḍamm written raf"
+    },
+    {
+     "id": "ay:2222048",
+     "i": 5,
+     "what": "governor",
+     "note": "تستقم for يقدر"
+    },
+    {
+     "id": "ay:1146463",
+     "i": null,
+     "what": "governor",
+     "note": "عاب for جفا"
+    },
+    {
+     "id": "ay:1692047",
+     "i": 4,
+     "what": "governor",
+     "note": "صح for عون (taken out by hand, see HAND in tools/eval/iarab379.py)"
+    },
+    {
+     "id": "ay:2214775",
+     "i": null,
+     "what": "governor",
+     "note": "خرجنا for دام"
+    },
+    {
+     "id": "ay:1836396",
+     "i": null,
+     "what": "governor",
+     "note": "جاؤوا for رأيت"
+    }
+   ]
+  },
+  {
+   "seed": "gov3",
+   "n": 60,
+   "only": "stated governors, after the rule was tightened",
+   "governorWrong": 0
+  }
+ ],
+ "note": "All faults named here are mended in the files. No third draw of offices was read after the last mending."
+}

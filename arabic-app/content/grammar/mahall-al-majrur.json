@@ -13,6 +13,7 @@
   "العوامل للبركوي"
  ],
  "amil": "لَا بُدَّ لِهٰذِهِ الْحُرُوفِ مِنْ مُتَعَلَّقٍ — every jarr letter's phrase hangs on a governor, and the majrūr has a place beside its wording",
+ "amilTr": "لَا بُدَّ لِهٰذِهِ الْحُرُوفِ مِنْ مُتَعَلَّقٍ — her cer harfinin öbeği bir âmile bağlıdır (müteallak), mecrûrun da lafzının yanında bir mahalli vardır",
  "question": {
   "en": [
    "What does a jarr phrase HANG ON? A verb, something like a verb (the ism fāʿil and its kin) or something with a verb's meaning (a demonstrative, a kināya) — Birgivī says لَا بُدَّ, there is no escape from it. The TaalluqEngine walks the same rule: nothing hangs in the air, and the nearest governor wins.",
@@ -90,7 +91,9 @@
  "commonMistakes": [
   {
    "wrong": "«كَفَى بِاللهِ'de Allah lafzı mecrûrdur, fâil gizlidir»",
+   "wrongEn": "«in كَفَى بِاللهِ the name of Allah is majrūr and the doer is hidden»",
    "right": "«Bâ zâiddir: lafza-i celâl lafzen mecrûr, mahallen merfû FÂİLDİR»",
+   "rightEn": "«The bāʾ is extra: the name of Allah is majrūr in wording and the DOER, in the place of rafʿ»",
    "why": {
     "en": "The extra letter changes only the ending; the majrūr keeps the seat it had before the letter came.",
     "tr": "Zâid harf yalnız sonu değiştirir; mecrûr harften önceki yerini korur."
@@ -98,7 +101,9 @@
   },
   {
    "wrong": "«Her câr-mecrûr mahallen mansûbdur»",
+   "wrongEn": "«Every jarr phrase is in the place of naṣb»",
    "right": "«Yedi harfin mecrûru hariç: zâid ve رُبَّ'ninki olduğu gibi kalır, istisnâ harflerininki müstesnâ gibidir, لَوْلَا ve لَعَلَّ'ninki mübtedâdır»",
+   "rightEn": "«Except what seven letters put in jarr: after an extra letter and رُبَّ it stays as it was, after the letters of exception it is like an exception, after لَوْلَا and لَعَلَّ it is a mubtada»",
    "why": {
     "en": "The place is decided by the letter's meaning, and the seven are named exceptions.",
     "tr": "Mahalli harfin manası belirler; yedisi adıyla sayılmış istisnâdır."
@@ -106,7 +111,9 @@
   },
   {
    "wrong": "«زَيْدٌ فِي الدَّارِ أَكَلَ'de فِي الدَّارِ haberdir, أَكَلَ hâldir»",
+   "wrongEn": "«in زَيْدٌ فِي الدَّارِ أَكَلَ the words فِي الدَّارِ are the khabar and أَكَلَ is a ḥāl»",
    "right": "«أَكَلَ haberdir; فِي الدَّارِ ona bağlı zarf-ı LAĞVdır»",
+   "rightEn": "«أَكَلَ is the khabar; فِي الدَّارِ is a LAGHW adverb phrase tied to it»",
    "why": {
     "en": "A stated governor makes the phrase an idle ẓarf; only an omitted general verb makes it the settled khabar.",
     "tr": "Zikredilen âmil terkibi lağv kılar; yalnız hazfedilmiş umumî fiil onu müstakar haber yapar."
@@ -114,7 +121,9 @@
   },
   {
    "wrong": "«مُرَّ بِزَيْدٍ'de Zeyd mef'ûldür»",
+   "wrongEn": "«in مُرَّ بِزَيْدٍ Zayd is the object»",
    "right": "«Câr-mecrûr ref' mahallinde NÂİB-İ FÂİLDİR»",
+   "rightEn": "«The jarr phrase is the DEPUTY DOER, in the place of rafʿ»",
    "why": {
     "en": "The passive rests on the phrase itself, so the phrase takes the deputy's place.",
     "tr": "Meçhul terkibin kendisine isnad edilir; terkip nâibin yerini alır."

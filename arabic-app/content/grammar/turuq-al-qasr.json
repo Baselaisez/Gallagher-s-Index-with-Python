@@ -60,7 +60,9 @@
  "commonMistakes": [
   {
    "wrong": "«إِنْ أَنْتُمْ إِلَّا بَشَرٌ'daki إِنْ şart edatıdır; nûnu sükûnlu»",
+   "wrongEn": "«the إِنْ in إِنْ أَنْتُمْ إِلَّا بَشَرٌ is the conditional particle; its nūn has sukūn»",
    "right": "«İlerde إِلَّا duran sükûn-إن NEFİY in'idir: إِنْ…إِلَّا = مَا…إِلَّا»",
+   "rightEn": "«A still إن with إِلَّا standing further on is the in of NEGATION: إِنْ…إِلَّا = مَا…إِلَّا»",
    "why": {
     "en": "The sukun-nun usually says conditional — but a shart demands its verb, and this in opens on a pronoun and closes on an exception. The إِلَّا is the surface observable that picks the third face; reading shart here invents a jawab the sentence never had.",
     "tr": "Sükûnlu nûn çoğu kez şart der — fakat şart fiilini ister; bu in zamirle açılıp istisnâ ile kapanır. Üçüncü yüzü seçen yüzey işareti إِلَّا'dır; burada şart okumak, cümlenin hiç sahip olmadığı bir cevap uydurmaktır."
@@ -68,7 +70,9 @@
   },
   {
    "wrong": "«مَا زَيْدٌ إِلَّا قَائِمٌ لَا قَاعِدٌ demek câizdir — لا atfı her kasra eklenir»",
+   "wrongEn": "«one may say مَا زَيْدٌ إِلَّا قَائِمٌ لَا قَاعِدٌ — the joining لا is added to every restriction»",
    "right": "«Atıf lâ'sı illâ çatısıyla birleşmez: şartı, kelâmın önceden nefyedilmemiş olmasıdır»",
+   "rightEn": "«The joining lā does not come with the frame of illā: its condition is that the speech has not been negated before»",
    "why": {
     "en": "The atf-la denies AFTER an affirmation; the illa-frame's sentence is already negated, so the la would deny inside a denial. It rides innama and the fronting instead (إِنَّمَا أَنَا تَمِيمِيٌّ لَا قَيْسِيٌّ) — with the Sakkaki/Abd al-Qahir khilaf on the innama case, and his «possible but not beautiful» judged nearer the truth.",
     "tr": "Atıf lâ'sı bir İSBATTAN sonra nefyeder; illâ çatısının cümlesi zaten menfîdir — lâ, nefyin içinde nefyetmiş olurdu. Onun yerine innemâ ve takdime biner (إِنَّمَا أَنَا تَمِيمِيٌّ لَا قَيْسِيٌّ) — innemâ hâlinde Sekkâkî/Abdülkāhir hilâfıyla; onun «mümkün ama güzel değil» görüşü hakikate daha yakın bulunur."
@@ -76,13 +80,27 @@
   },
   {
    "wrong": "«أَلَا إِنَّهُمْ'daki أَلَا, soru hemzesi + nefiy lâ'sıdır»",
+   "wrongEn": "«the أَلَا in أَلَا إِنَّهُمْ is the hamza of question + the lā of negation»",
    "right": "«إِنَّ'den önceki أَلَا, TENBİH edatıdır: tek kelime, ameli yok»",
+   "rightEn": "«أَلَا before إِنَّ is the particle of ALERTING: one word, no work»",
    "why": {
     "en": "Split it and you must explain a question and a negation neither of which the aya carries. The inna-table lists أَلَا beside إِنَّ itself: it wakes the hearer for the emphasis that follows — the first stone of the four-fold fortification.",
     "tr": "Bölersen, âyetin taşımadığı bir soruyu ve bir nefyi açıklamak zorunda kalırsın. İnne tablosu أَلَا'yı bizzat إِنَّ'nin yanında sayar: ardından gelen te'kid için dinleyeni uyandırır — dört katlı tahkimatın ilk taşı."
    }
   }
  ],
- "relatedNotes": ["qasr", "aqsam-al-qasr", "innama-kaffa", "hadhf-al-maful", "in-shartiyya", "huruf-tanbih", "damir-fasl", "anwa-ma", "inna-am-anna"],
- "gameSeeds": {"spotTheError": true}
+ "relatedNotes": [
+  "qasr",
+  "aqsam-al-qasr",
+  "innama-kaffa",
+  "hadhf-al-maful",
+  "in-shartiyya",
+  "huruf-tanbih",
+  "damir-fasl",
+  "anwa-ma",
+  "inna-am-anna"
+ ],
+ "gameSeeds": {
+  "spotTheError": true
+ }
 }

@@ -7,19 +7,57 @@
  },
  "level": 2,
  "group": "nahw",
+ "review": "pending-scholarly-review",
  "classicalSources": [
   "الكافية (ابن الحاجب) — الأسماء الستة",
-  "الإظهار (البركوي) — المعرب بالحروف"
+  "الإظهار (البركوي) — المعرب بالحروف",
+  "الآجُرُّومِيَّة (ابن آجُرُّوم) — ص 9"
+ ],
+ "statement": [
+  {
+   "id": "ajurrumiyya:45.1",
+   "ar": "وأما الأسماء الخمسة: فتُرفَعُ بالواو، وتُنصَبُ بالألف، وتُخفَضُ بالياء.",
+   "book": "الآجُرُّومِيَّة (ابن آجُرُّوم)",
+   "page": "9",
+   "source": "research/sources/al-ajurrumiyya-src.txt:45",
+   "en": "The five nouns have rafʿ by the wāw, naṣb by the alif and jarr by the yāʾ.",
+   "tr": "Esmâ-i hamse vâv ile ref', elif ile nasb, yâ ile cer olunur."
+  },
+  {
+   "id": "kafiya:12.asma-sitta",
+   "ar": "(أخوك)، و (أبوك)، و (حموك)، و (هنوك)، و (فوك)، و (ذومال)، مضافة إلى غير ياء المتكلّم، بالواو، والألف، والياء.",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "12",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:92",
+   "en": "«Your brother», «your father», «your father-in-law», «your thing», «your mouth» and «owner of wealth», annexed to anything but the speaker's yāʾ, take the wāw, the alif and the yāʾ. (Ibn al-Ḥājib counts six; the Ājurrūmiyya leaves out «your thing» and so has five.)",
+   "tr": "«Kardeşin», «baban», «kayınpederin», «şeyin», «ağzın» ve «mal sahibi», mütekellim yâsından başkasına muzâf olduklarında, vâv, elif ve yâ ile i'rab alır. (İbnü'l-Hâcib altı sayar; Âcurrûmiyye «şeyin» kelimesini saymaz, bu yüzden beştir.)"
+  }
  ],
  "plain": {
-  "en": "Five nouns — «father», «brother», «mouth» and two more — that show their case with a long letter (أَبُو / أَبِي / أَبَا) instead of a vowel.",
-  "tr": "Beş isim — «baba», «kardeş», «ağız» ve ikisi daha — i'rablarını harekeyle değil, uzun harfle gösterir: أَبُو / أَبِي / أَبَا."
+  "en": "Five words like «father» end in a long letter when joined to another: أَبُو، أَبَا، أَبِي.",
+  "tr": "Arapçada «baba» gibi beş kelime, ardına bir kelime bağlanınca uzun harfle biter: أَبُو، أَبَا، أَبِي."
  },
  "explanation": {
-  "en": "أَب، أَخ، حَم، فُو، ذُو show case with long vowels instead of harakat when they are mudaf: raf' with و (أَبُو), nasb with ا (أَبَا), jarr with ي (أَبِي). Watch the same kunya change through this story: قَالَ أَبُو حَنِيفَةَ (subject) but ذَهَبَ إِلَى أَبِي حَنِيفَةَ (after a preposition).",
-  "tr": "أَب، أَخ، حَم، فُو، ذُو muzaf olduklarında i'rabı uzun harflerle gösterir: ref و ile (أَبُو), nasb ا ile (أَبَا), cer ي ile (أَبِي). Hikâyede aynı künye değişir: قَالَ أَبُو حَنِيفَةَ ama إِلَى أَبِي حَنِيفَةَ."
+  "en": "Five nouns — «father», «brother», «mouth» and two more — that show their case with a long letter (أَبُو / أَبِي / أَبَا) instead of a vowel.\n\nأَب، أَخ، حَم، فُو، ذُو show case with long vowels instead of harakat when they are mudaf: raf' with و (أَبُو), nasb with ا (أَبَا), jarr with ي (أَبِي). Watch the same kunya change through this story: قَالَ أَبُو حَنِيفَةَ (subject) but ذَهَبَ إِلَى أَبِي حَنِيفَةَ (after a preposition).",
+  "tr": "Beş isim — «baba», «kardeş», «ağız» ve ikisi daha — i'rablarını harekeyle değil, uzun harfle gösterir: أَبُو / أَبِي / أَبَا.\n\nأَب، أَخ، حَم، فُو، ذُو muzaf olduklarında i'rabı uzun harflerle gösterir: ref و ile (أَبُو), nasb ا ile (أَبَا), cer ي ile (أَبِي). Hikâyede aynı künye değişir: قَالَ أَبُو حَنِيفَةَ ama إِلَى أَبِي حَنِيفَةَ."
  },
  "examples": [
+  {
+   "ar": "قَالَ لَهُ أَبُو حَنِيفَةَ يَا يُوسُفُ اسْمَعْ وَصِيَّتِي",
+   "en": "Abu Hanifa said to him: \"O Yusuf, listen to my testament.\" — «father of Ḥanīfa» is the doer here, so the long letter is و, as in أَبُو.",
+   "tr": "Ebu Hanife ona dedi ki: \"Ey Yusuf, vasiyetimi dinle.\" — «Hanîfe'nin babası» burada işi yapandır; bu yüzden uzun harf و olur: أَبُو.",
+   "sourceStory": "wasiyyat-abi-hanifa-L2",
+   "chapter": 1,
+   "sentence": "s3"
+  },
+  {
+   "ar": "وَاشْتَاقَ يُوسُفُ إِلَى أَخِيهِ بِنْيَامِينَ",
+   "en": "And Yūsuf longed for his brother Binyāmīn. — أَخِي + هِ «his»: after إِلَى the long letter is ي.",
+   "tr": "Yusuf kardeşi Bünyamin'i özledi. — أَخِي + هِ «onun»: إِلَى harfinden sonra uzun harf ي olur.",
+   "sourceStory": "qisas-al-nabiyyin-1",
+   "chapter": 17,
+   "sentence": "s13"
+  },
   {
    "ar": "قَالَ لَهُ أَبُو حَنِيفَةَ.",
    "en": "Abu Hanifa (subject → أبو) said to him.",

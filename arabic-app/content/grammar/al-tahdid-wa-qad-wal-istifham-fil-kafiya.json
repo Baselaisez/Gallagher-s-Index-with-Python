@@ -22,7 +22,7 @@
   ],
   "tr": [
    "Dört tahdîd harfi ne yapar? Lafzen ya da takdiren bir fiil ister ve fiilin zamanı mânâyı belirler: MÂZÎ üzerinde هَلَّا نَصَرْتَ زَيْدًا yardım etmediğin için seni kınar ve etmeye teşvik eder; MUZÂRİ üzerinde هَلَّا تَنْصُرُ زَيْدًا teşvik kılığında bir emirdir. Harften sonraki zaman karar verir; i'râb satırları cümleyi ona göre etiketler.",
-   "Buradaki لَوْلَا, لَوْلَا زَيْدٌ لَهَلَكَ عَمْرٌو'daki لَوْلَا ile aynı mı? Hayır. İSİM önünde imtinâ levlâ'sıdır (haberi hazfedilmiş bir mübteda izler); FİİL önünde bir tahdîd harfidir. Sonraki kelime karar verir ve hazif motorunun haber-i levlâ kuralı tam bu sebeple isim hâliyle sınırlıdır.",
+   "Buradaki لَوْلَا, لَوْلَا زَيْدٌ لَهَلَكَ عَمْرٌو'daki لَوْلَا ile aynı mı? Hayır. İSİM önünde imtinâ levlâ'sıdır (haberi hazfedilmiş bir mübtedâ izler); FİİL önünde bir tahdîd harfidir. Sonraki kelime karar verir ve hazif motorunun haber-i levlâ kuralı tam bu sebeple isim hâliyle sınırlıdır.",
    "قَدْ mâzîye ne katar? BEKLENTİ ile tahkik — قَدْ رَكِبَ زَيْدٌ onu bekleyene cevaptır — ve bu yüzden mâzîyi hâle de çeker: müezzinin قَدْ قَامَتِ الصَّلَاةُ'si «şimdi» demektir. Muzâriye AZLIK ile tahkik katar: إِنَّ الْكَذُوبَ قَدْ يَصْدُقُ, «bazen».",
    "İki istifham harfi nereye gidebilir? İsim ya da fiil cümlesinin başına, ikisine de: أَزَيْدٌ قَائِمٌ / هَلْ زَيْدٌ قَائِمٌ, أَقَامَ زَيْدٌ / هَلْ قَامَ زَيْدٌ.",
    "Hemze nereye gider de هَلْ gidemez? Dört yer: (1) fiil varken öne alınmış isim üzerine — أَزَيْدًا ضَرَبْتَ, asla هَلْ زَيْدًا ضَرَبْتَ; (2) isbat eden inkârî soru — أَتَضْرِبُ زَيْدًا وَهُوَ أَخُوكَ; (3) muttasıl أَمْ'in karşısında — أَزَيْدٌ عِنْدَكَ أَمْ عَمْرٌو, هَلْ ise yalnız munkatı أَمْ'in karşısında; (4) ثُمَّ, fâ ve vâv'dan önce — أَثُمَّ، أَفَمَنْ، أَوَمَنْ. Analizörün harf tablosu هَلْ'i taşır; buradaki i'râb satırları dört kısıtı taşır.",
@@ -85,6 +85,7 @@
   {
    "wrong": "«هَلْ زَيْدًا ضَرَبْتَ؟»",
    "right": "«أَزَيْدًا ضَرَبْتَ؟ — fiil varken öne alınmış ismin üstüne yalnız hemze gelir»",
+   "rightEn": "«أَزَيْدًا ضَرَبْتَ — where there is a verb, only the hamza stands before a noun put first»",
    "why": {
     "en": "Hal cannot sit on a fronted noun when a verb is present.",
     "tr": "Fiil varken hel öne alınmış ismin üstüne oturamaz."
@@ -92,7 +93,9 @@
   },
   {
    "wrong": "«هَلْ زَيْدٌ عِنْدَكَ أَمْ عَمْرٌو — muttasıl em»",
+   "wrongEn": "«هَلْ زَيْدٌ عِنْدَكَ أَمْ عَمْرٌو — the connected am»",
    "right": "«hel'den sonraki em munkatıdır; muttasıl em'in önüne hemze gelir»",
+   "rightEn": "«the am after hal is the cut-off one; the connected am has a hamza before it»",
    "why": {
     "en": "The joined am needs the hamza, not hal.",
     "tr": "Muttasıl em hemze ister, hel değil."
@@ -101,6 +104,7 @@
   {
    "wrong": "«فَأَمَنْ كَانَ»",
    "right": "«أَفَمَنْ كَانَ — hemze sadru'l-kelâmdır, fâ ona yol verir»",
+   "rightEn": "«أَفَمَنْ كَانَ — the hamza stands at the very head, and the fāʾ gives way to it»",
    "why": {
     "en": "The question letter takes the head of the sentence; the coordinator follows it.",
     "tr": "İstifham harfi sözün başını alır; atıf harfi onu izler."
@@ -108,7 +112,9 @@
   },
   {
    "wrong": "«قَدْ يَصْدُقُ = kesinlikle doğru söyler»",
+   "wrongEn": "«قَدْ يَصْدُقُ = he certainly tells the truth»",
    "right": "«bazen doğru söyler — muzâri önünde kad taklil içindir»",
+   "rightEn": "«he sometimes tells the truth: before a present verb qad means «seldom, sometimes»»",
    "why": {
     "en": "On a present verb qad adds fewness, not emphasis.",
     "tr": "Muzâri önünde kad te'kid değil azlık katar."

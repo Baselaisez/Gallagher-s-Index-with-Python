@@ -7,9 +7,30 @@
  },
  "level": 5,
  "group": "nahw",
+ "review": "pending-scholarly-review",
  "classicalSources": [
   "الكافية لابن الحاجب — الكنايات: كم وكذا للعدد وكيت وذيت للحديث؛ كم اسم لعدد مبهم ولها صدر الكلام، استفهامية وخبرية؛ كأين؛ الظروف المبنية: إذا، إذ، أين وأنى، متى، أيان، كيف، مذ ومنذ",
   "ضياء صونغور اوغلى — دفتر الكافية: أمثلة الكنايات، محال كم الثلاثة بأمثلتها، الآيات الست، الزجاج في مذ ومنذ"
+ ],
+ "statement": [
+  {
+   "id": "kafiya:36.kinayat",
+   "ar": "الكنايات: (كم) و (كذا) للعدد، و (كيت) و (ذيت) للحديث.",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "36",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:546",
+   "en": "The allusive words: «how many» and «so many» for a number, and «kayta» and «dhayta» (such and such) for what was said.",
+   "tr": "Kinâyeler: sayı için «kem» (kaç) ve «kezâ» (şu kadar), söz için «keyte» ve «zeyte» (şöyle şöyle)."
+  },
+  {
+   "id": "kafiya:37.zuruf.ayna",
+   "ar": "(أين) و (أنّى) للمكان استفهاما وشرطا.",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "37",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:566",
+   "en": "«Ayna» and «annā» are for place, in asking and in condition.",
+   "tr": "«Eyne» ve «ennâ» mekân içindir; soruda da şartta da."
+  }
  ],
  "question": {
   "en": [
@@ -32,32 +53,48 @@
   ]
  },
  "plain": {
-  "en": "«How many», «so-many» and «such-and-such» stand in for a number or for words; كَمْ is a question (its noun in naṣb) or a claim of many (its noun in jarr). Then the frozen adverbs: إِذَا «when / there was», إِذْ «when (past)», أَيْنَ «where», مَتَى «when», كَيْفَ «how», مُذْ «since».",
-  "tr": "«Kaç», «şu kadar» ve «şöyle şöyle» bir sayının ya da sözün yerini tutar; كَمْ ya sorudur (ismi mansûb) ya da çokluk bildirir (ismi mecrûr). Sonra donmuş zarflar: إِذَا «-ince / bir de ne göreyim», إِذْ «hani», أَيْنَ «nerede», مَتَى «ne zaman», كَيْفَ «nasıl», مُذْ «-den beri»."
+  "en": "Some words keep one ending in every sentence: كَمْ «how many», إِذَا «when», أَيْنَ «where».",
+  "tr": "Arapçada bazı kelimeler her cümlede aynı sonla biter: كَمْ «kaç», إِذَا «-ınca», أَيْنَ «nerede»."
  },
  "explanation": {
-  "en": "Two more of the eight mabnī classes. The kināyāt are words coined to stand in for something definite without naming it — a number (كَمْ، كَذَا) or a stretch of reported speech (كَيْتَ، ذَيْتَ) — and the chapter spends itself on كَمْ, because كَمْ is two words in one spelling: the question «how many?», whose tamyīz is a singular in naṣb like the tamyīz of eleven to ninety-nine, and the exclamation «how many a…!», whose tamyīz is in jarr, singular or plural, like the muḍāf ilayh of a hundred. Before the tamyīz of both مِنْ is allowed. Both take the head of the sentence, and both hold whatever maḥall their place demands; the notebook works the three maḥalls through with a drill of paired examples — the verb after it making it an object, an absolute object or a time-object; a jarr letter or a muḍāf before it making it majrūr; and otherwise rafʿ, as mubtada when its tamyīz is a thing and as khabar when its tamyīz is a span of time. كَأَيِّنْ is the predicative كَمْ once more, bound to مِنْ. The built adverbs then follow with their uses: إِذَا carries the future and a condition, so the verb is the natural word after it — and in its other life, the إِذَا of surprise, it is followed of necessity by a mubtada; إِذْ carries the past and annexes a whole clause of either kind; أَيْنَ، أَنَّى، مَتَى are built because they can be questions and conditions at once, أَيَّانَ is the question about the great and the distant, كَيْفَ asks the state; مُذْ and مُنْذُ measure a span from its first day or across its whole length, and the nominative after them (يَوْمُ الْجُمُعَةِ، يَوْمَانِ) is why the grammarians read them here as nouns in a nominal sentence.",
-  "tr": "Sekiz mebnî sınıfından iki tanesi daha. Kinâyeler, muayyen bir şeyi adını anmadan yerini tutmak için konulmuş kelimelerdir — bir sayı (كَمْ، كَذَا) ya da nakledilen bir söz parçası (كَيْتَ، ذَيْتَ) — ve bâb kendini كَمْ'e harcar; çünkü كَمْ tek yazılışta iki kelimedir: on bir–doksan dokuzun temyîzi gibi temyîzi müfred mansûb olan «kaç?» sorusu ile yüzün muzâfun ileyhi gibi temyîzi müfred ya da cemi mecrûr olan «nice…!» ünlemi. İkisinin temyîzinin önüne de مِنْ gelebilir. İkisi de cümlenin başını alır, ikisi de yerinin istediği mahalli taşır; defter üç mahalli eşleştirilmiş örneklerle çalışır — sonrasındaki fiil onu mef'ûl, mef'ûl-i mutlak ya da mef'ûlün fîh yapar; önündeki cer harfi ya da muzâf onu mecrûr kılar; yoksa ref': temyîzi bir şeyse mübtedâ, bir zaman süresiyse haber. كَأَيِّنْ, مِنْ'e bağlı haberiyye كَمْ'dir. Sonra mebnî zarflar kullanımlarıyla gelir: إِذَا geleceği ve bir şartı taşır, dolayısıyla ondan sonraki tabiî kelime fiildir — öteki hayatında, müfâcee izâ'sında, ardından zorunlu olarak mübtedâ gelir; إِذْ geçmişi taşır ve iki cinsten bütün bir cümleyi muzâfun ileyh alır; أَيْنَ، أَنَّى، مَتَى hem soru hem şart olabildikleri için mebnîdir, أَيَّانَ büyük ve uzak olan hakkında sorudur, كَيْفَ hâli sorar; مُذْ ve مُنْذُ bir süreyi ilk gününden ya da bütün uzunluğunca ölçer ve ardındaki merfû (يَوْمُ الْجُمُعَةِ، يَوْمَانِ), nahivcilerin onları burada isim cümlesinde isim okumasının sebebidir."
+  "en": "«How many», «so-many» and «such-and-such» stand in for a number or for words; كَمْ is a question (its noun in naṣb) or a claim of many (its noun in jarr). Then the frozen adverbs: إِذَا «when; and suddenly there is», إِذْ «when (in the past)», أَيْنَ «where», مَتَى «when», كَيْفَ «how», مُذْ «since».\n\nTwo more of the eight mabnī classes. The kināyāt are words coined to stand in for something definite without naming it — a number (كَمْ، كَذَا) or a stretch of reported speech (كَيْتَ، ذَيْتَ) — and the chapter spends itself on كَمْ, because كَمْ is two words in one spelling: the question «how many?», whose tamyīz is a singular in naṣb like the tamyīz of eleven to ninety-nine, and the exclamation «how many a…!», whose tamyīz is in jarr, singular or plural, like the muḍāf ilayh of a hundred. Before the tamyīz of both مِنْ is allowed. Both take the head of the sentence, and both hold whatever maḥall their place demands; the notebook works the three maḥalls through with a drill of paired examples — the verb after it making it an object, an absolute object or a time-object; a jarr letter or a muḍāf before it making it majrūr; and otherwise rafʿ, as mubtada when its tamyīz is a thing and as khabar when its tamyīz is a span of time. كَأَيِّنْ is the predicative كَمْ once more, bound to مِنْ. The built adverbs then follow with their uses: إِذَا carries the future and a condition, so the verb is the natural word after it — and in its other life, the إِذَا of surprise, it is followed of necessity by a mubtada; إِذْ carries the past and annexes a whole clause of either kind; أَيْنَ، أَنَّى، مَتَى are built because they can be questions and conditions at once, أَيَّانَ is the question about the great and the distant, كَيْفَ asks the state; مُذْ and مُنْذُ measure a span from its first day or across its whole length, and the nominative after them (يَوْمُ الْجُمُعَةِ، يَوْمَانِ) is why the grammarians read them here as nouns in a nominal sentence.",
+  "tr": "«Kaç», «şu kadar» ve «şöyle şöyle» bir sayının ya da sözün yerini tutar; كَمْ ya sorudur (ismi mansûb) ya da çokluk bildirir (ismi mecrûr). Sonra donmuş zarflar: إِذَا «-ince; ansızın karşısında», إِذْ «-diği zaman (geçmişte)», أَيْنَ «nerede», مَتَى «ne zaman», كَيْفَ «nasıl», مُذْ «-den beri».\n\nSekiz mebnî sınıfından iki tanesi daha. Kinâyeler, muayyen bir şeyi adını anmadan yerini tutmak için konulmuş kelimelerdir — bir sayı (كَمْ، كَذَا) ya da nakledilen bir söz parçası (كَيْتَ، ذَيْتَ) — ve bâb kendini كَمْ'e harcar; çünkü كَمْ tek yazılışta iki kelimedir: on bir–doksan dokuzun temyîzi gibi temyîzi müfred mansûb olan «kaç?» sorusu ile yüzün muzâfun ileyhi gibi temyîzi müfred ya da cemi mecrûr olan «nice…!» ünlemi. İkisinin temyîzinin önüne de مِنْ gelebilir. İkisi de cümlenin başını alır, ikisi de yerinin istediği mahalli taşır; defter üç mahalli eşleştirilmiş örneklerle çalışır — sonrasındaki fiil onu mef'ûl, mef'ûl-i mutlak ya da mef'ûlün fîh yapar; önündeki cer harfi ya da muzâf onu mecrûr kılar; yoksa ref': temyîzi bir şeyse mübtedâ, bir zaman süresiyse haber. كَأَيِّنْ de haberiyye كَمْ gibidir ve temyîzi مِنْ ile gelir. Sonra mebnî zarflar kullanımlarıyla gelir: إِذَا geleceği ve bir şartı taşır, dolayısıyla ondan sonraki tabiî kelime fiildir — öteki hayatında, müfâcee izâ'sında, ardından zorunlu olarak mübtedâ gelir; إِذْ geçmişi taşır ve iki cinsten bütün bir cümleyi muzâfun ileyh alır; أَيْنَ، أَنَّى، مَتَى hem soru hem şart olabildikleri için mebnîdir, أَيَّانَ büyük ve uzak olan hakkında sorudur, كَيْفَ hâli sorar; مُذْ ve مُنْذُ bir süreyi ilk gününden ya da bütün uzunluğunca ölçer ve ardındaki merfû (يَوْمُ الْجُمُعَةِ، يَوْمَانِ), nahivcilerin onları burada isim cümlesinde isim okumasının sebebidir."
  },
  "examples": [
   {
+   "ar": "ثُمَّ بَعَثَهُمُ اللهُ مِنْ نَوْمِهِمْ فَقَامُوا وَسَأَلَ بَعْضُهُمْ بَعْضًا كَمْ نِمْنَا",
+   "en": "Then Allah raised them from their sleep; they rose and asked one another: «How long did we sleep?» — كَمْ asks for a number: how long?",
+   "tr": "Sonra Allah onları uykularından kaldırdı; kalktılar ve birbirlerine sordular: «Ne kadar uyuduk?» — كَمْ bir sayı sorar: ne kadar?",
+   "sourceStory": "ashab-al-kahf",
+   "chapter": 4,
+   "sentence": "s1"
+  },
+  {
+   "ar": "وَلٰكِنْ أَيْنَ الْمَاءُ",
+   "en": "But where is the water? — أَيْنَ asks for a place, and always ends in «-a».",
+   "tr": "Fakat su nerede? — أَيْنَ bir yer sorar ve her zaman «-e» sesiyle biter.",
+   "sourceStory": "qisas-al-nabiyyin-1",
+   "chapter": 5,
+   "sentence": "s26"
+  },
+  {
    "ar": "عِنْدِي كَذَا دِرْهَمًا، وَقَالَ فُلَانٌ كَيْتَ كَيْتَ",
-   "en": "The kināyāt for number and for speech.",
-   "tr": "Sayı ve söz kinâyeleri.",
+   "en": "I have so many dirhams; and so-and-so said such and such. — The kināyāt for number and for speech.",
+   "tr": "Bende şu kadar dirhem var; filan da şöyle şöyle dedi. — Sayı ve söz kinâyeleri.",
    "sourceStory": "al-kafiya",
    "sentence": "s2"
   },
   {
    "ar": "كَمْ رَجُلًا عِنْدَكَ — كَمْ رَجُلٍ عِنْدَكَ",
-   "en": "The question and the claim: naṣb against jarr on the same noun.",
-   "tr": "Soru ve çokluk: aynı isimde nasb ile cer.",
+   "en": "How many men are with you? How many a man is with you! — The question and the claim: naṣb against jarr on the same noun.",
+   "tr": "Yanında kaç adam var? Yanında nice adam var! — Soru ve çokluk: aynı isimde nasb ile cer.",
    "sourceStory": "al-kafiya",
    "sentence": "s4"
   },
   {
    "ar": "كَمْ مِنْ قَرْيَةٍ أَهْلَكْنَاهَا",
-   "en": "مِنْ before the tamyīz (7:4).",
-   "tr": "Temyîzden önce مِنْ (7:4).",
+   "en": "How many a town We have destroyed! — مِنْ before the tamyīz (7:4).",
+   "tr": "Nice beldeleri helâk ettik! — Temyîzden önce مِنْ (7:4).",
    "sourceStory": "al-kafiya",
    "sentence": "s6"
   },
@@ -70,22 +107,22 @@
   },
   {
    "ar": "إِذَا كَانَتِ الشَّمْسُ طَالِعَةً فَالنَّهَارُ مَوْجُودٌ",
-   "en": "The conditional إِذَا with its verb.",
-   "tr": "Fiiliyle şart izâ'sı.",
+   "en": "When the sun is up, it is day. — The conditional إِذَا with its verb.",
+   "tr": "Güneş doğmuşsa gündüzdür. — Fiiliyle şart izâ'sı.",
    "sourceStory": "al-kafiya",
    "sentence": "s11"
   },
   {
    "ar": "خَرَجْتُ فَإِذَا السَّبُعُ",
-   "en": "The إِذَا of surprise with its mubtada.",
-   "tr": "Mübtedâsıyla müfâcee izâ'sı.",
+   "en": "I went out, and suddenly there was the lion. — The إِذَا of surprise with its mubtada.",
+   "tr": "Çıktım, ansızın karşımda arslan! — Mübtedâsıyla müfâcee izâ'sı.",
    "sourceStory": "al-kafiya",
    "sentence": "s12"
   },
   {
    "ar": "مَا رَأَيْتُهُ مُذْ يَوْمُ الْجُمُعَةِ — مُنْذُ يَوْمَانِ",
-   "en": "The start of a span and the whole of it.",
-   "tr": "Sürenin başı ve tamamı.",
+   "en": "I have not seen him since Friday; for two days. — The start of a span and the whole of it.",
+   "tr": "Onu cuma gününden beri görmedim; iki gündür. — Sürenin başı ve tamamı.",
    "sourceStory": "al-kafiya",
    "sentence": "s16"
   }
@@ -93,7 +130,9 @@
  "commonMistakes": [
   {
    "wrong": "«كَمْ رَجُلٍ عِنْدَكَ؟ — soru kem'i, temyîzi mecrûr olur»",
+   "wrongEn": "«كَمْ رَجُلٍ عِنْدَكَ — the kam of question, its tamyīz is majrūr»",
    "right": "«كَمْ رَجُلًا عِنْدَكَ؟ — soru kem'inin temyîzi müfred mansûbdur; mecrûr temyîz haberiyye kem'indir»",
+   "rightEn": "«كَمْ رَجُلًا عِنْدَكَ — the tamyīz of the asking kam is singular and manṣūb; the majrūr one belongs to the informing kam»",
    "why": {
     "en": "The two كَمْ's are told apart by their tamyīz: naṣb for the question, jarr for «many a…».",
     "tr": "İki كَمْ temyîziyle ayrılır: soruda nasb, «nice…»de cer."
@@ -101,7 +140,9 @@
   },
   {
    "wrong": "«خَرَجْتُ فَإِذَا السَّبُعَ — izâ'dan sonra mef'ûl gelir»",
+   "wrongEn": "«خَرَجْتُ فَإِذَا السَّبُعَ — an object comes after idhā»",
    "right": "«خَرَجْتُ فَإِذَا السَّبُعُ — müfâcee izâ'sından sonra mübtedâ lâzımdır, haberi mahzûf»",
+   "rightEn": "«خَرَجْتُ فَإِذَا السَّبُعُ — after the idhā of surprise a mubtada is needed; its khabar is dropped»",
    "why": {
     "en": "The surprise إِذَا opens a nominal sentence; nothing governs the noun after it in naṣb.",
     "tr": "Müfâcee izâ'sı bir isim cümlesi açar; sonrasındaki ismi nasb edecek bir şey yoktur."
@@ -109,7 +150,9 @@
   },
   {
    "wrong": "«إِذْ قَالَ إِبْرَاهِيمُ — iz şart zarfıdır, sonrası cevap ister»",
+   "wrongEn": "«إِذْ قَالَ إِبْرَاهِيمُ — idh is an adverb of condition and wants an answer»",
    "right": "«إِذْ قَالَ إِبْرَاهِيمُ — iz geçmiş zarfıdır, sonrasındaki cümle onun muzâfun ileyhidir»",
+   "rightEn": "«إِذْ قَالَ إِبْرَاهِيمُ — idh is an adverb of the past, and the sentence after it is its muḍāf ilayh»",
    "why": {
     "en": "إِذْ is for the past and annexes its clause; it is إِذَا that carries the condition and wants an answer.",
     "tr": "إِذْ geçmiş içindir ve cümlesini muzâfun ileyh alır; şartı taşıyıp cevap isteyen إِذَا'dır."

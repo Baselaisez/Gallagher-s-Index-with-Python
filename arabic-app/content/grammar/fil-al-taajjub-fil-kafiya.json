@@ -7,9 +7,30 @@
  },
  "level": 4,
  "group": "nahw",
+ "review": "pending-scholarly-review",
  "classicalSources": [
   "الكافية لابن الحاجب — فعل التعجب: ما وضع لإنشاء التعجب؛ وله صيغتان: ما أفعله وأفعل به",
   "ضياء صونغور اوغلى — دفتر الكافية: غير متصرفين؛ لا يبنيان إلا مما يبنى منه أفعل التفضيل؛ أشد وبابه؛ لا تقديم ولا تأخير ولا فصل، والمازني بالظرف والأكثر بكان؛ ما عند سيبويه نكرة وعند الأخفش موصولة؛ به فاعل عند سيبويه ومفعول عند الأخفش"
+ ],
+ "statement": [
+  {
+   "id": "kafiya:K27:s1",
+   "ar": "فعل التّعجّب: ما وضع لإنشاء التّعجّب، وله صيغتان: ما أفعله، وأفعل به.",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "49",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:796-797",
+   "en": "The verb of wonder: what is set down to express wonder. It has two forms: «mā afʿalahu» and «afʿil bihi».",
+   "tr": "Taaccüb fiili: şaşmayı ifade etmek için konmuş olandır. İki sîgası vardır: «mâ ef'alehû» ve «ef'il bihî»."
+  },
+  {
+   "id": "kafiya:K27:s2",
+   "ar": "وهما غير متصرّفين …",
+   "book": "الكافية (ابن الحاجب)",
+   "page": "49",
+   "source": "research/sources/al-kafiya-matn-shamela-src.txt:798",
+   "en": "The two are not conjugated …",
+   "tr": "İkisi de çekimlenmez (mutasarrıf değildir) …"
+  }
  ],
  "question": {
   "en": [
@@ -32,14 +53,30 @@
   ]
  },
  "plain": {
-  "en": "The verb of wonder is Arabic's exclamation: «how beautiful Zayd is!» said either as mā aḥsana Zaydan or as aḥsin bi-Zayd. The two shapes never conjugate, never move their words, and can only be made from simple verbs; for the rest you say «how intense is his …» with the maṣdar.",
-  "tr": "Taaccüb fiili Arapçanın ünlemidir: «Zeyd ne güzel!» ya mâ ahsene Zeyden ya da ahsin bi-Zeyd diye söylenir. İki kalıp hiç çekimlenmez, kelimelerini oynatmaz ve yalnız basit fiillerden yapılır; gerisi için masdarla «onun ... ne şiddetli» dersin."
+  "en": "One way to say «how …!»: مَا أَعْجَبَ هٰذَا الْوَلَدَ «how strange this boy is!».",
+  "tr": "«Ne kadar …!» demenin bir yolu: مَا أَعْجَبَ هٰذَا الْوَلَدَ «bu çocuk ne kadar tuhaf!»."
  },
  "explanation": {
-  "en": "The definition is the Kafiya's and it names the class by its speech-act: inshāʾ, not khabar — the sentence does not report a state but performs the wonder. The notebook gives the two forms with their stock examples, and the three restrictions that follow are one idea seen three times: the forms are frozen (no tenses, no passive), their word order is frozen (no fronting, no separation), and their lexical base is frozen (only roots that give an elative — a colour, a defect or an augmented verb is barred, and أَشَدّ with the maṣdar supplies what the form cannot). The two licensed separations are given with their holders, al-Māzinī's ẓarf and the majority's كَانَ, the latter a redundant كَانَ that merely dates the wonder, which ties this chapter to كَانَ's fifth face in chapter 25. The parsing dispute is the chapter's crown: Sībawayh takes مَا as a complete indefinite and the verb clause as its khabar, al-Akhfash takes it as a relative with its khabar suppressed, and in the second form the same two readers divide over whether the bāʾ-phrase is the doer itself or an object beside a hidden doer. Both pairs are kept, named, and not adjudicated.",
-  "tr": "Tarif Kâfiye'nindir ve sınıfı söz edimiyle adlandırır: haber değil inşâ — cümle bir hâli bildirmez, taaccübü icra eder. Defter iki sîgayı alışılmış örnekleriyle verir; ardından gelen üç kısıtlama üç kez görülen tek fikirdir: sîgalar donmuştur (zaman yok, meçhul yok), kelime sıraları donmuştur (takdim yok, fasıl yok) ve sözlük tabanları donmuştur (yalnız ism-i tafdîl veren kökler — renk, kusur ya da mezîd fiil mümteni; masdarlı أَشَدّ sîganın veremediğini verir). İzin verilen iki fasıl sahipleriyle verilir: Mâzinî'nin zarfı ve çoğunluğun كَانَ'si — ikincisi taaccübü yalnızca tarihleyen zâid bir كَانَ'dir ve bu bâbı yirmi beşinci bâbdaki كَانَ'nin beşinci yüzüne bağlar. İ'rab ihtilâfı bâbın tacıdır: Sîbeveyh مَا'yı tam bir nekre, fiil cümlesini haberi sayar; Ahfeş onu haberi gizlenmiş bir ism-i mevsûl sayar; ikinci sîgada aynı iki okuyucu bâ'lı ibarenin fâilin kendisi mi yoksa gizli bir fâilin yanında mef'ûl mü olduğunda ayrılır. Her iki çift de korunur, adlandırılır ve hüküm verilmez."
+  "en": "The verb of wonder is Arabic's exclamation: «how beautiful Zayd is!» said either as mā aḥsana Zaydan or as aḥsin bi-Zayd. The two shapes never conjugate, never move their words, and can only be made from simple verbs; for the rest you say «how intense is his …» with the maṣdar.\n\nThe definition is the Kafiya's and it names the class by its speech-act: inshāʾ, not khabar — the sentence does not report a state but performs the wonder. The notebook gives the two forms with their stock examples, and the three restrictions that follow are one idea seen three times: the forms are frozen (no tenses, no passive), their word order is frozen (no fronting, no separation), and their lexical base is frozen (only roots that give an elative — a colour, a defect or an augmented verb is barred, and أَشَدّ with the maṣdar supplies what the form cannot). The two licensed separations are given with their holders, al-Māzinī's ẓarf and the majority's كَانَ, the latter a redundant كَانَ that merely dates the wonder, which ties this chapter to كَانَ's fifth face in chapter 25. The parsing dispute is the chapter's crown: Sībawayh takes مَا as a complete indefinite and the verb clause as its khabar, al-Akhfash takes it as a relative with its khabar suppressed, and in the second form the same two readers divide over whether the bāʾ-phrase is the doer itself or an object beside a hidden doer. Both pairs are kept, named, and not adjudicated.",
+  "tr": "Taaccüb fiili Arapçanın ünlemidir: «Zeyd ne güzel!» ya mâ ahsene Zeyden ya da ahsin bi-Zeyd diye söylenir. İki kalıp hiç çekimlenmez, kelimelerini oynatmaz ve yalnız basit fiillerden yapılır; gerisi için masdarla «onun ... ne şiddetli» dersin.\n\nTarif Kâfiye'nindir ve sınıfı söz edimiyle adlandırır: haber değil inşâ — cümle bir hâli bildirmez, taaccübü icra eder. Defter iki sîgayı alışılmış örnekleriyle verir; ardından gelen üç kısıtlama üç kez görülen tek fikirdir: sîgalar donmuştur (zaman yok, meçhul yok), kelime sıraları donmuştur (takdim yok, fasıl yok) ve sözlük tabanları donmuştur (yalnız ism-i tafdîl veren kökler — renk, kusur ya da mezîd fiil mümteni; masdarlı أَشَدّ sîganın veremediğini verir). İzin verilen iki fasıl sahipleriyle verilir: Mâzinî'nin zarfı ve çoğunluğun كَانَ'si — ikincisi taaccübü yalnızca tarihleyen zâid bir كَانَ'dir ve bu bâbı yirmi beşinci bâbdaki كَانَ'nin beşinci yüzüne bağlar. İ'rab ihtilâfı bâbın tacıdır: Sîbeveyh مَا'yı tam bir nekre, fiil cümlesini haberi sayar; Ahfeş onu haberi gizlenmiş bir ism-i mevsûl sayar; ikinci sîgada aynı iki okuyucu bâ'lı ibarenin fâilin kendisi mi yoksa gizli bir fâilin yanında mef'ûl mü olduğunda ayrılır. Her iki çift de korunur, adlandırılır ve hüküm verilmez."
  },
  "examples": [
+  {
+   "ar": "ثُمَّ مَرَّ بِهِمَا قَوْمٌ آخَرُونَ فَقَالُوا مَا أَعْجَبَ هٰذَا الْوَلَدَ يَرْكَبُ وَأَبُوهُ الشَّيْخُ يَمْشِي عَلَى رِجْلَيْهِ",
+   "en": "Then other people passed them and said: How strange this boy is! He rides while his old father walks on his feet. — مَا, then a word on the pattern أَفْعَلَ, then the one wondered at.",
+   "tr": "Sonra başka insanlar geçti ve dediler ki: Bu çocuk ne kadar tuhaf! Kendisi biniyor, yaşlı babası ise yaya yürüyor. — مَا, sonra أَفْعَلَ vezninde bir kelime, sonra şaşılan kimse.",
+   "sourceStory": "juha-wa-al-himar",
+   "chapter": 2,
+   "sentence": "s1"
+  },
+  {
+   "ar": "فَقَالَتْ الظَّبْيَةُ انْزِلِي قَبْلَ أَنْ تَقُولِي مَا أَفْرَهَ حِمَارِي",
+   "en": "The gazelle said: «Get down, before you say: How brisk my donkey is!» — the same pattern: أَفْرَهَ.",
+   "tr": "Ceylan dedi ki: «“Eşeğim ne kadar da canlı!” demeden önce in aşağı!» — aynı vezin: أَفْرَهَ.",
+   "sourceStory": "adhkiya-al-dabu-wa-al-zabya",
+   "chapter": 1,
+   "sentence": "s5"
+  },
   {
    "ar": "فِعْلُ التَّعَجُّبِ: مَا وُضِعَ لِإِنْشَاءِ التَّعَجُّبِ",
    "en": "The definition.",
@@ -87,6 +124,7 @@
   {
    "wrong": "«مَا زَيْدًا أَحْسَنَ»",
    "right": "«مَا أَحْسَنَ زَيْدًا — taaccüb fiilinde takdim yoktur»",
+   "rightEn": "«مَا أَحْسَنَ زَيْدًا — in the verb of wonder nothing is put first»",
    "why": {
     "en": "The maʿmūl may not precede the verb of wonder.",
     "tr": "Ma'mûl taaccüb fiilinin önüne geçemez."
@@ -95,6 +133,7 @@
   {
    "wrong": "«مَا أَحْمَرَ الْوَرْدَ»",
    "right": "«مَا أَشَدَّ حُمْرَةَ الْوَرْدِ — renkten taaccüb fiili yapılmaz»",
+   "rightEn": "«مَا أَشَدَّ حُمْرَةَ الْوَرْدِ — no verb of wonder is made from a colour»",
    "why": {
     "en": "Colour and defect roots give no elative and no verb of wonder; ashadd carries the maṣdar.",
     "tr": "Renk ve kusur kökleri ne ism-i tafdîl ne taaccüb fiili verir; eşedd masdarı taşır."
@@ -102,7 +141,9 @@
   },
   {
    "wrong": "«أَحْسِنْ بِزَيْدٍ — Zeyd'e iyilik et!»",
+   "wrongEn": "«أَحْسِنْ بِزَيْدٍ — do good to Zayd!»",
    "right": "«أَحْسِنْ بِزَيْدٍ — Zeyd ne güzel! (emir sûretinde taaccüb)»",
+   "rightEn": "«أَحْسِنْ بِزَيْدٍ — how good Zayd is! (wonder in the form of a command)»",
    "why": {
     "en": "The second form wears the imperative's shape but commands nothing.",
     "tr": "İkinci sîga emir kalıbını giyer ama hiçbir şey emretmez."
@@ -110,7 +151,9 @@
   },
   {
    "wrong": "«يُحْسِنُ بِزَيْدٍ — taaccübün muzârisi»",
+   "wrongEn": "«يُحْسِنُ بِزَيْدٍ — the present of the verb of wonder»",
    "right": "«taaccüb fiilinin muzârisi ve meçhulü yoktur»",
+   "rightEn": "«the verb of wonder has no present and no passive»",
    "why": {
     "en": "Both forms are jāmid; the paradigm offers only what exists.",
     "tr": "İki sîga da câmiddir; çekim yalnız var olanı sunar."

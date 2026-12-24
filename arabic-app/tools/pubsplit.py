@@ -108,7 +108,7 @@ for k,chunk in enumerate([] if PACK else bodies):
 # the door and merges into the same objects in their original key order. Until it is in, BODY341.ready() is false, so every door that
 # reads the corpus (search, games, Atölye, deck, progress, a word's sheet, a grammar note, a story) waits exactly as for a story body.
 # A smoke check proves the door reads no missing field and that the merged tables equal the repository reader's.
-G_HEAVY=("explanation","question","mistakes","plain","emsile359")+(("sources","related","amil","mamul") if CODESPLIT else ())   # (v359-E) the Amthila tables ride in the grammar slice
+G_HEAVY=("explanation","question","mistakes","plain","statement","emsile359")+(("sources","related","amil","amilTr","mamul") if CODESPLIT else ())   # (v359-E) the Amthila tables ride in the grammar slice
 C_KEEP=("n","id","story","chapter","verified","src","kind")
 # (v374-WEB) tables only the engines read (late code): they ride before the grammar slice's arrival call. A read before that is written down (__lateMiss374).
 DATA_LATE=("IRAB_MODEL","INSAF","ILAL","ISTILAH372","USUL","BAB_MODEL","FIGURE_MODEL","ISHTIQAQ_LAW")

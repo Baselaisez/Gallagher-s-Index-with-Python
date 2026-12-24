@@ -7,6 +7,7 @@
   },
   "level": 6,
   "group": "nahw",
+  "review": "pending-scholarly-review",
   "mamul": "marfu",
   "classicalSources": [
     "أوزان صفة مشبهة (جدول المدرسة)",
@@ -14,15 +15,43 @@
     "الكافية (ابن الحاجب)",
     "قطر الندى (ابن هشام)"
   ],
+  "statement": [
+    {
+      "id": "kafiya:41.sifa-mushabbaha",
+      "ar": "الصّفة المشبّهة: ما اشتقّ من فعل لازم لمن قام به على معنى الثّبوت.",
+      "book": "الكافية (ابن الحاجب)",
+      "page": "41",
+      "source": "research/sources/al-kafiya-matn-shamela-src.txt:656",
+      "en": "The ṣifa mushabbaha: what is derived from a verb without an object, for the one who has the quality, in the sense that it stays.",
+      "tr": "Sıfat-ı müşebbehe: lâzım bir fiilden, o vasfı taşıyan için, sübût (sabit olma) manasıyla türetilen kelimedir."
+    },
+    {
+      "id": "kafiya:41.sifa-mushabbaha.sigha",
+      "ar": "وصيغتها مخالفة لصيغة اسم الفاعل على حسب السماع، ك‍ (حسن) و (صعب) و (شديد).",
+      "book": "الكافية (ابن الحاجب)",
+      "page": "41",
+      "source": "research/sources/al-kafiya-matn-shamela-src.txt:657",
+      "en": "Its form differs from that of the active participle and is known by hearing, like «beautiful», «hard» and «severe».",
+      "tr": "Sîgası ism-i fâilin sîgasından ayrıdır ve semâa göredir: «güzel», «zor», «şiddetli» gibi."
+    }
+  ],
   "plain": {
-    "en": "An adjective for a settled quality rather than something happening right now: «beautiful», as against «striking (at this moment)».",
-    "tr": "Geçici bir işi değil, yerleşik bir vasfı bildiren sıfat: «güzel», «(şu anda) vuran»ın karşısında."
+    "en": "A describing word for a quality that stays: «huge», «beautiful».",
+    "tr": "Kalıcı bir özelliği anlatan kelime: «kocaman», «güzel»."
   },
   "explanation": {
     "en": "The sifa mushabbaha is «likened» to the ism fail because it too is derived and governs like a verb — but it names a SETTLED quality rather than a passing act: حَسَن «beautiful» as against ضَارِب «striking (now)». Like its verb it needs a doer, and here is the whole difficulty: the noun after it (وَجْه, «face») may be read in raf', nasb or jarr, and the sifa itself may be bare or carry ال. That is eighteen possible constructions, and the tradition grades each as أَحْسَن (best), حَسَن (good), قَبِيح (poor) or مُمْتَنِع (not permitted).\n\nOne rule explains almost all of them: COUNT THE PRONOUNS. If the noun after the sifa is marfu', it IS the doer, and no hidden pronoun exists; in nasb or jarr the doer is a hidden pronoun inside the sifa. Add to that any pronoun attached to the noun itself (وَجْهُهُ). A construction carrying exactly ONE pronoun is best; TWO is merely good; NONE is poor — a derived word governing with no doer at all in sight is weak Arabic. Separately, a sifa carrying ال may only be made mudaf to a noun that also carries ال, which is why الْحَسَنُ وَجْهِهِ and الْحَسَنُ وَجْهٍ are simply not said.\n\nThat rule settles seventeen of the eighteen. The one it leaves open — حَسَنُ وَجْهِهِ — is precisely the case the tables mark اخْتِلَاف, disputed among the grammarians.",
     "tr": "Sıfat-ı müşebbehe, ism-i fâile «benzetilmiştir»; çünkü o da müştaktır ve fiil gibi amel eder — fakat geçici bir işi değil, SABİT bir vasfı bildirir: حَسَن «güzel», ضَارِب «(şimdi) vuran»ın karşısında. Fiili gibi bir fâile ihtiyaç duyar ve bütün güçlük buradadır: ardından gelen isim (وَجْه) ref, nasb veya cer ile okunabilir; sıfatın kendisi de ال'lı veya ال'sız olabilir. Bu on sekiz vecih eder ve gelenek her birini اَحْسَن (en güzel), حَسَن (güzel), قَبِيح (çirkin) veya مُمْتَنِع (caiz değil) diye derecelendirir.\n\nNeredeyse hepsini tek bir kural açıklar: ZAMİRLERİ SAY. Sıfattan sonraki isim merfû ise fâilin kendisidir ve gizli zamir yoktur; nasb veya cer ile okunursa fâil, sıfatın içindeki gizli zamirdir. Buna ismin kendisine bitişen zamiri ekle (وَجْهُهُ). Tam BİR zamir taşıyan vecih en güzeldir; İKİ taşıyan yalnızca güzeldir; HİÇ taşımayan çirkindir — ortada hiçbir fâil görünmeden amel eden müştak kelime zayıf Arapçadır. Ayrıca ال taşıyan bir sıfat, yalnızca yine ال taşıyan bir isme muzâf olabilir; الْحَسَنُ وَجْهِهِ ve الْحَسَنُ وَجْهٍ'in söylenmemesinin sebebi budur.\n\nBu kural on sekizden on yedisini çözer. Açık bıraktığı tek vecih — حَسَنُ وَجْهِهِ — tam da cetvellerin اِخْتِلَاف, yani gramerciler arasında ihtilaflı diye işaretlediği vecihtir."
   },
   "examples": [
+    {
+      "ar": "فَخَرَجَتْ مِنَ الْجَبَلِ نَاقَةٌ عَظِيمَةٌ",
+      "en": "And out of the mountain came a huge she-camel. — being huge is not an act; it stays with her.",
+      "tr": "Dağdan kocaman bir dişi deve çıktı. — kocaman olmak bir iş değildir; onda kalan bir özelliktir.",
+      "sourceStory": "salih-wa-al-naqa",
+      "chapter": 2,
+      "sentence": "s3"
+    },
     {
       "ar": "زَيْدٌ حَسَنٌ وَجْهُهُ.",
       "en": "Zayd is beautiful of face — أَحْسَن: the noun is marfu' as the doer, and carries one pronoun.",

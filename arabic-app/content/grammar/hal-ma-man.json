@@ -67,16 +67,20 @@
  ],
  "commonMistakes": [
   {
-   "wrong": "«هَلِ الْحَرَكَةُ'daki kesra i'râbdır»",
-   "right": "«O kesra iltikā-i sâkineyn tamiridir — harf i'râb almaz»",
+   "wrong": "«هَلِ الْحَرَكَةُ'daki kesre i'râbdır»",
+   "wrongEn": "«the kasra in هَلِ الْحَرَكَةُ is iʿrāb»",
+   "right": "«O kesre iltikā-i sâkineyn tamiridir — harf i'râb almaz»",
+   "rightEn": "«That kasra mends the meeting of two still letters; a particle takes no iʿrāb»",
    "why": {
     "en": "Hal's sukun meets the article's silent alif and two sukuns will not stand; the lam bends with a kasra. Reading it as a case reads a particle as a noun.",
-    "tr": "Hel'in sükûnu, harf-i tarifin sessiz elifiyle karşılaşır ve iki sükûn bir arada durmaz; lâm kesrayla eğilir. Onu hâl okumak, harfi isim okumaktır."
+    "tr": "Hel'in sükûnu, harf-i tarifin sessiz elifiyle karşılaşır ve iki sükûn bir arada durmaz; lâm kesreyle eğilir. Onu hâl okumak, harfi isim okumaktır."
    }
   },
   {
    "wrong": "«مَا عِنْدَكَ = yanında bir şey yok (nefiy)»",
+   "wrongEn": "«مَا عِنْدَكَ = there is nothing with you (negation)»",
    "right": "«Yalın zarf öbeğiyle biten cümlede مَا sorudur: yanında NE var?»",
+   "rightEn": "«In a sentence that ends in a bare adverb phrase مَا is a question: WHAT is with you?»",
    "why": {
     "en": "A negating ma needs a clause to deny — a verb, or a mubtada with its khabar. The bare zarf-phrase offers neither, so the negation is excluded by structure; the question (or the relative) is what remains.",
     "tr": "Nefiy mâsı inkâr edecek bir cümle ister — fiil yahut haberli mübtedâ. Yalın zarf öbeği ikisini de sunmaz; nefiy yapıca dışlanır, kalan soru (yahut mevsûl)dür."
@@ -84,7 +88,9 @@
   },
   {
    "wrong": "«مَا الْعَنْقَاءُ mâhiyeti sorar, başka bir şey değil»",
+   "wrongEn": "«مَا الْعَنْقَاءُ asks for the essence and nothing else»",
    "right": "«Ad şerhi de olabilir mâhiyet de — yüzey ayıramaz; sıradaki yeri karar verir»",
+   "rightEn": "«It may ask what the name means or what the thing is; the wording cannot tell them apart, its place in the row decides»",
    "why": {
     "en": "The same written ma asks the name of the unknown word and the essence of the known thing. The books' four-question order — name, being, essence, qualities — is what carries the difference; a fabled bird with no being can only have its NAME explained.",
     "tr": "Aynı yazılı mâ, bilinmeyen kelimenin adını da bilinen şeyin mâhiyetini de sorar. Farkı taşıyan, kitapların dört soru sırasıdır — ad, varlık, mâhiyet, vasıflar; varlığı olmayan masal kuşunun ancak ADI şerh edilir."

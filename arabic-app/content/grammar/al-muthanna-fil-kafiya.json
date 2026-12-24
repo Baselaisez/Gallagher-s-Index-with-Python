@@ -46,10 +46,11 @@
    "sentence": "s1"
   },
   {
-   "ar": "عَصَوَانِ — رَحَيَانِ، أَعْلَيَانِ",
-   "en": "The maqṣūr's alif.",
-   "tr": "Maksûrun elifi.",
+   "ar": "وَتُقْلَبُ أَلِفُ الْمَقْصُورِ وَاوًا إِنْ كَانَتْ ثَالِثَةً بَدَلًا مِنْ وَاوٍ نَحْوُ عَصَوَانِ وَيَاءً فِيمَا سِوَاهُ نَحْوُ رَحَيَانِ وَأَعْلَيَانِ",
+   "en": "And the alif of the maqṣūr is turned into a wāw if it is a third letter standing for a wāw, as in عَصَوَانِ; and into a yāʾ otherwise, as in رَحَيَانِ and أَعْلَيَانِ. — The maqṣūr's alif.",
+   "tr": "Maksûrun elifi, üçüncü harf olup vâvdan münkalib ise vâva çevrilir, عَصَوَانِ gibi; bunun dışında yâya çevrilir, رَحَيَانِ ve أَعْلَيَانِ gibi. — Maksûrun elifi.",
    "sourceStory": "al-kafiya",
+   "chapter": 12,
    "sentence": "s2"
   },
   {
@@ -77,7 +78,9 @@
  "commonMistakes": [
   {
    "wrong": "«عَصَيَانِ — maksûrun elifi her zaman yâ olur»",
+   "wrongEn": "«عَصَيَانِ — the alif of a maqṣūr always becomes yāʾ»",
    "right": "«عَصَوَانِ — üçüncü elif vâvdan geldiyse vâva döner; yâ yalnız diğer hâllerde: رَحَيَانِ»",
+   "rightEn": "«عَصَوَانِ — a third-letter alif that came from wāw goes back to wāw; yāʾ only in the other cases: رَحَيَانِ»",
    "why": {
     "en": "The alif only disguises a radical; the dual restores the radical it came from.",
     "tr": "Elif yalnız bir aslî harfi gizler; tesniye geldiği harfi geri getirir."
@@ -85,7 +88,9 @@
   },
   {
    "wrong": "«حَمْرَاءَانِ — hemze olduğu gibi kalır»",
+   "wrongEn": "«حَمْرَاءَانِ — the hamza stays as it is»",
    "right": "«حَمْرَاوَانِ — te'nîs hemzesi vâva çevrilir; yalnız kök hemzesi kalır: قُرَّاءَانِ»",
+   "rightEn": "«حَمْرَاوَانِ — the hamza of the feminine turns into wāw; only a hamza of the root stays: قُرَّاءَانِ»",
    "why": {
     "en": "The hamza of femininity is not a root letter, so it cannot carry the dual's alif and gives way to wāw.",
     "tr": "Te'nîs hemzesi kök harfi değildir; tesniyenin elifini taşıyamaz, vâva bırakır."
@@ -93,7 +98,9 @@
   },
   {
    "wrong": "«الضَّارِبَانِ زَيْدٍ — tesniye nûnu izâfette kalır»",
+   "wrongEn": "«الضَّارِبَانِ زَيْدٍ — the nūn of the dual stays in annexation»",
    "right": "«الضَّارِبَا زَيْدٍ — izâfette tesniyenin nûnu, sâlim ceminki gibi düşer»",
+   "rightEn": "«الضَّارِبَا زَيْدٍ — in annexation the nūn of the dual falls, like that of the sound plural»",
    "why": {
     "en": "The nūn stands in for the tanwīn, and a muḍāf takes no tanwīn.",
     "tr": "Nûn tenvinin yerini tutar; muzâf tenvin almaz."
@@ -101,7 +108,9 @@
   },
   {
    "wrong": "«خُصْيَانِ gibi her tâlı ismin tesniyesinde tâ düşer»",
+   "wrongEn": "«as in خُصْيَانِ, the tāʾ falls in the dual of every noun that has one»",
    "right": "«خُصْيَتَانِ kıyâstır; خُصْيَانِ ve أَلْيَانِ kıyâsa aykırı iki kelimedir, kural değil»",
+   "rightEn": "«خُصْيَتَانِ is the rule; خُصْيَانِ and أَلْيَانِ are two words against the rule, not a rule»",
    "why": {
     "en": "The Kafiya cites them as heard exceptions; the tāʾ stays in every regular dual (امْرَأَتَانِ، نَاقَتَانِ).",
     "tr": "Kâfiye onları işitilmiş istisnâlar olarak nakleder; her kıyâsî tesniyede tâ kalır (امْرَأَتَانِ، نَاقَتَانِ)."

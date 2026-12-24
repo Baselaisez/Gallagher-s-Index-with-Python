@@ -8,6 +8,8 @@ Source: the Ottoman notebook, lines ~118-160 of the transcription.
   COMMENTARY (the teacher's worked example, not the matn): s3, s10 — marked C_EN/C_TR.
   python3 tools/authoring/author_kafiya_ch2.py
 """
+# SUPERSEDED (v380): the notes this script wrote were repaired by hand afterwards (research/noterep380.md); running it on the live tree brings the old errors back.
+raise SystemExit("superseded, do not run: it would write the old errors back into content/grammar (research/noterep380.md); this one knows no dry run")
 import json, os, sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from kafiya_common import *

@@ -40,10 +40,11 @@
   },
   "examples": [
     {
-      "ar": "اِضْرِبَنَّ — اِضْرِبُنَّ — اِضْرِبِنَّ — اِضْرِبَانِّ — اِضْرِبْنَانِّ",
-      "en": "The heavy nūn across the persons.",
-      "tr": "Şahıslar boyunca şeddeli nûn.",
+      "ar": "نُونُ التَّأْكِيدِ قِسْمَانِ مُخَفَّفَةٌ وَمُشَدَّدَةٌ فَالْمُخَفَّفَةُ سَاكِنَةٌ وَالْمُشَدَّدَةُ مَفْتُوحَةٌ مَعَ غَيْرِ أَلِفِ التَّثْنِيَةِ وَجَمْعِ الْمُؤَنَّثِ نَحْوُ اِضْرِبَنَّ اِضْرِبُنَّ اِضْرِبِنَّ وَمَكْسُورَةٌ مَعَ أَلِفِ التَّثْنِيَةِ وَجَمْعِ الْمُؤَنَّثِ نَحْوُ اِضْرِبَانِّ اِضْرِبْنَانِّ",
+      "en": "The nūn of emphasis is of two kinds, light and heavy. The light one is quiescent; the heavy one takes a fatḥa except with the alif of the dual and the feminine plural — as اِضْرِبَنَّ، اِضْرِبُنَّ، اِضْرِبِنَّ — and a kasra with the alif of the dual and the feminine plural, as اِضْرِبَانِّ، اِضْرِبْنَانِّ. — The heavy nūn across the persons.",
+      "tr": "Te'kid nûnu, hafif ve şeddeli olmak üzere iki kısımdır. Hafif nûn sâkindir; şeddeli nûn tesniye elifi ve cemi müennes dışında fethalıdır — اِضْرِبَنَّ، اِضْرِبُنَّ، اِضْرِبِنَّ gibi — tesniye elifi ve cemi müennesle kesrelidir — اِضْرِبَانِّ، اِضْرِبْنَانِّ gibi. — Şahıslar boyunca şeddeli nûn.",
       "sourceStory": "al-kafiya",
+      "chapter": 45,
       "sentence": "s1"
     },
     {
@@ -54,10 +55,11 @@
       "sentence": "s2"
     },
     {
-      "ar": "اِضْرِبُنْ — اِضْرِبِنْ — اِضْرِبَنْ",
-      "en": "The vowel before the light nūn.",
-      "tr": "Hafif nûndan önceki hareke.",
+      "ar": "وَمَا قَبْلَ النُّونِ الْمُشَدَّدَةِ وَالْمُخَفَّفَةِ مَضْمُومٌ مَعَ وَاوِ جَمْعِ الْمُذَكَّرِ نَحْوُ اِضْرِبُنْ اِضْرِبُنَّ وَمَكْسُورٌ مَعَ يَاءِ الْمُفْرَدَةِ الْمُخَاطَبَةِ نَحْوُ اِضْرِبِنْ اِضْرِبِنَّ وَمَفْتُوحٌ فِي غَيْرِهِمَا نَحْوُ اِضْرِبَنْ اِضْرِبَنَّ",
+      "en": "And what precedes the heavy and the light nūn takes a ḍamma with the wāw of the masculine plural — as اِضْرِبُنْ، اِضْرِبُنَّ — a kasra with the yāʾ of the addressed woman — as اِضْرِبِنْ، اِضْرِبِنَّ — and a fatḥa in the rest — as اِضْرِبَنْ، اِضْرِبَنَّ. — The vowel before the light nūn.",
+      "tr": "Şeddeli ve hafif nûnun öncesi cemi müzekker vâvıyla mazmumdur — اِضْرِبُنْ، اِضْرِبُنَّ gibi; müfred müennes muhataba yâ'sıyla meksurdur — اِضْرِبِنْ، اِضْرِبِنَّ gibi; diğerlerinde meftuhtur — اِضْرِبَنْ، اِضْرِبَنَّ gibi. — Hafif nûndan önceki hareke.",
       "sourceStory": "al-kafiya",
+      "chapter": 45,
       "sentence": "s3"
     },
     {
@@ -158,7 +160,7 @@
     {
       "ar": "وَالنَّهْيُ مِثْلُ الْأَمْرِ فِي جَمِيعِ الْوُجُوهِ إِلَّا أَنَّهُ مُعْرَبٌ بِالْإِجْمَاعِ.",
       "en": "And the nahy is like the amr in every respect, except that it is declined, by agreement of all.",
-      "tr": "Nehiy her bakımdan emir gibidir; ancak o, icmâ ile mu'rebdir.",
+      "tr": "Nehiy her bakımdan emir gibidir; ancak o, icmâ ile mu'rabdır.",
       "sourceStory": "marah-al-arwah",
       "chapter": 30,
       "sentence": "s5",
@@ -223,6 +225,7 @@
     {
       "wrong": "«اِضْرِبُونَّ»",
       "right": "«اِضْرِبُنَّ — vâv düşer, dammesi kalır»",
+      "rightEn": "«اِضْرِبُنَّ — the wāw falls, its ḍamma stays»",
       "why": {
         "en": "Before the nūn the plural wāw drops unless a fatḥa precedes it.",
         "tr": "Nûndan önce cemi vâvı, önünde fetha yoksa düşer."
@@ -231,6 +234,7 @@
     {
       "wrong": "«اِضْرِبَانْ»",
       "right": "«اِضْرِبَانِّ — tesniyede yalnız şeddeli nûn, kesre ile»",
+      "rightEn": "«اِضْرِبَانِّ — in the dual only the doubled nūn, with kasra»",
       "why": {
         "en": "The light nūn would meet the quiescent alif.",
         "tr": "Hafif nûn sâkin elifle buluşurdu."
@@ -239,6 +243,7 @@
     {
       "wrong": "«وَاللهِ لَأَفْعَلُ الْفَرَائِضَ»",
       "right": "«وَاللهِ لَأَفْعَلَنَّ الْفَرَائِضَ — kasemin müsbet cevabında nûn lâzımdır»",
+      "rightEn": "«وَاللهِ لَأَفْعَلَنَّ الْفَرَائِضَ — in the affirmative answer of an oath the nūn is necessary»",
       "why": {
         "en": "An affirmative oath-answer in the present takes the lām and the nūn together.",
         "tr": "Muzâride müsbet kasem cevabı lâm ile nûnu birlikte alır."

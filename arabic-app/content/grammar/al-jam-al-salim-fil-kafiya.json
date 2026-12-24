@@ -46,11 +46,12 @@
    "sentence": "s1"
   },
   {
-   "ar": "رِجَالٌ — كُتُبٌ — أُسْدٌ",
-   "en": "The three changes.",
-   "tr": "Üç değişiklik.",
+   "ar": "جَمْعُ التَّكْسِيرِ مَا تَغَيَّرَ بِنَاءُ وَاحِدِهِ نَحْوُ رِجَالٌ وَأَفْرَاسٌ",
+   "en": "The broken plural: that in which the build of its singular has changed — as in رِجَالٌ and أَفْرَاسٌ. — the inside of the word is another one: رَجُل «man», رِجَال «men».",
+   "tr": "Cem-i teksîr: müfredinin binâsı (sîgası) değişmiş olandır — رِجَالٌ ve أَفْرَاسٌ gibi. — kelimenin içi başkadır: رَجُل «adam», رِجَال «adamlar».",
    "sourceStory": "al-kafiya",
-   "sentence": "s2"
+   "chapter": 14,
+   "sentence": "s1"
   },
   {
    "ar": "مُسْلِمُونَ وَمُسْلِمِينَ — قَاضُونَ — مُصْطَفَوْنَ",
@@ -84,7 +85,9 @@
  "commonMistakes": [
   {
    "wrong": "«أَحْمَرُونَ — kırmızılar, sâlim cemi»",
+   "wrongEn": "«أَحْمَرُونَ — «red ones», a sound plural»",
    "right": "«حُمْرٌ — أَفْعَلُ فَعْلَاءُ sıfatı vâvlı cemi almaz; mükesser gelir»",
+   "rightEn": "«حُمْرٌ — an adjective of the shape أَفْعَلُ فَعْلَاءُ does not take the plural with wāw; its plural is broken»",
    "why": {
     "en": "The colour-and-defect pattern is excluded by name from the sound masculine plural.",
     "tr": "Renk-kusur vezni sâlim müzekker cemiden adıyla dışlanmıştır."
@@ -92,7 +95,9 @@
   },
   {
    "wrong": "«قَاضِيُونَ — mankûs yâsıyla cemi'lenir»",
+   "wrongEn": "«قَاضِيُونَ — a manqūṣ is made plural with its yāʾ»",
    "right": "«قَاضُونَ — yânın dammesi dâd'a taşınır, iki sâkin birleşince yâ düşer»",
+   "rightEn": "«قَاضُونَ — the ḍamma of the yāʾ moves to the ḍād, two still letters meet and the yāʾ falls»",
    "why": {
     "en": "The notebook's derivation: قَاضِيُونَ → the kasra of the ḍād removed, the yāʾ's ḍamma given to it, two sakins meet, the yāʾ falls.",
     "tr": "Defterin türetimi: قَاضِيُونَ → dâd'ın kesresi atılır, yânın dammesi ona verilir, iki sâkin birleşir, yâ düşer."
@@ -100,7 +105,9 @@
   },
   {
    "wrong": "«حَائِضَاتٌ — hayızlı kadınlar»",
+   "wrongEn": "«حَائِضَاتٌ — women in their courses»",
    "right": "«حُيَّضٌ — hâiz'in müzekkeri yok ve tâ'sı yok; -ât alamaz. حَائِضَاتٌ ancak حَائِضَة'dan»",
+   "rightEn": "«حُيَّضٌ — ḥāʾiḍ has no masculine and no tāʾ, so it cannot take -āt. حَائِضَاتٌ comes only from حَائِضَة»",
    "why": {
     "en": "A description with no masculine must carry the tāʾ to take the alif-and-tāʾ plural.",
     "tr": "Müzekkeri olmayan sıfat, elif-tâ cemisini alabilmek için tâ taşımalıdır."
@@ -108,7 +115,9 @@
   },
   {
    "wrong": "«مُسْلِمُونَ الْقَوْمِ — izâfette nûn kalır»",
+   "wrongEn": "«مُسْلِمُونَ الْقَوْمِ — the nūn stays in annexation»",
    "right": "«مُسْلِمُو الْقَوْمِ — sâlim ceminin nûnu izâfette düşer, tesniyeninki gibi»",
+   "rightEn": "«مُسْلِمُو الْقَوْمِ — the nūn of the sound plural falls in annexation, like that of the dual»",
    "why": {
     "en": "The nūn stands for the tanwīn; a muḍāf takes neither.",
     "tr": "Nûn tenvinin yerini tutar; muzâf ikisini de almaz."

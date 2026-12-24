@@ -7,12 +7,35 @@
   },
   "level": 5,
   "group": "awamil",
+  "review": "pending-scholarly-review",
   "classicalSources": [
     "إظهار الأسرار للبركوي — الفاعل: البارز المتصل",
     "الكافية لابن الحاجب — المضمر المتصل المرفوع",
-    "شرح قطر الندى لابن هشام — الضمائر المتصلة"
+    "شرح قطر الندى لابن هشام — الضمائر المتصلة",
+    "قطر الندى وشرحه (ابن هشام) — ص 95"
+  ],
+  "statement": [
+    {
+      "id": "izhar:124.bariz.muttasil",
+      "ar": "وأما البارز المتصل فوجد في ثاني الأفعال وهو الألف نحو ضربا … وجمعها المذكر وهو الواو نحو ضربوا … وجمعها المؤنث وهو النون نحو ضربن …",
+      "book": "إظهار الأسرار (البركوي)",
+      "page": "124",
+      "source": "research/sources/izhar-al-asrar-matn-lithograph.txt:86",
+      "en": "The visible attached pronoun is found in the dual of the verbs, and there it is the alif, as in «the two of them struck»; … in their masculine plural, and there it is the wāw, as in «they struck»; … in their feminine plural, and there it is the nūn, as in «they (women) struck» …",
+      "tr": "Bâriz muttasıl zamir fiillerin tesniyesinde bulunur; orada eliftir: «ikisi dövdü» gibi; … müzekker çoğulunda bulunur; orada vâvdır: «dövdüler» gibi; … müennes çoğulunda bulunur; orada nûndur: «(kadınlar) dövdüler» gibi …"
+    },
+    {
+      "id": "qatr:95.damir.muttasil.raf",
+      "ar": "فمرفوعه كتاء قُمْت فَإِنَّهُ فَاعل …",
+      "book": "قطر الندى وشرحه (ابن هشام)",
+      "page": "95",
+      "source": "research/sources/sharh-qatr-al-nada-src.txt:397",
+      "en": "The attached pronoun in rafʿ is like the tāʾ of «I stood»: it is the doer …",
+      "tr": "Muttasıl zamirin merfû olanı «kalktım»ın tâsı gibidir: fâildir …"
+    }
   ],
   "amil": "the apparent attached pronoun as doer is the alif of the dual (second of the verbs: ضَرَبَا، ضَرَبَتَا، ضَرَبْتُمَا، يَضْرِبَانِ، تَضْرِبَانِ، لِيَضْرِبَا، لِتَضْرِبَا، اضْرِبَا، لَا يَضْرِبَا، لَا تَضْرِبَا), the wāw of the masculine plural (ضَرَبُوا، ضَرَبْتُمْ from ضَرَبْتُمُوا، يَضْرِبُونَ، تَضْرِبُونَ، لِيَضْرِبُوا), the nūn of the feminine plural (ضَرَبْنَ، ضَرَبْتُنَّ، يَضْرِبْنَ، تَضْرِبْنَ، لِيَضْرِبْنَ، اضْرِبْنَ، لَا يَضْرِبْنَ، لَا تَضْرِبْنَ), the tāʾ of the single addressee and the speaker alone in the past (ضَرَبْتَ with its vowels), nā of the speaker with others in the past (ضَرَبْنَا), and the yāʾ of the single feminine addressee outside the past (تَضْرِبِينَ، اضْرِبِي، لَا تَضْرِبِي)",
+  "amilTr": "fâil olan bârız muttasıl zamirler: tesniye elifi (fiillerin ikincileri: ضَرَبَا، ضَرَبَتَا، ضَرَبْتُمَا، يَضْرِبَانِ، تَضْرِبَانِ، لِيَضْرِبَا، لِتَضْرِبَا، اضْرِبَا، لَا يَضْرِبَا، لَا تَضْرِبَا), cem'-i müzekker vâvı (ضَرَبُوا، ضَرَبْتُمْ, aslı ضَرَبْتُمُوا، يَضْرِبُونَ، تَضْرِبُونَ، لِيَضْرِبُوا), cem'-i müennes nûnu (ضَرَبْنَ، ضَرَبْتُنَّ، يَضْرِبْنَ، تَضْرِبْنَ، لِيَضْرِبْنَ، اضْرِبْنَ، لَا يَضْرِبْنَ، لَا تَضْرِبْنَ), mâzîde müfred muhâtab ile yalnız mütekellimin tâ'sı (ضَرَبْتَ harekeleriyle), mâzîde mütekellim maa'l-gayrın nâ'sı (ضَرَبْنَا), mâzî dışında müfred müennes muhâtabın yâ'sı (تَضْرِبِينَ، اضْرِبِي، لَا تَضْرِبِي)",
   "question": {
     "en": [
       "Where is the apparent attached pronoun found as doer? In the second of the verbs — the dual — and it is the alif: ضَرَبَا، ضَرَبَتَا، ضَرَبْتُمَا، يَضْرِبَانِ، تَضْرِبَانِ، لِيَضْرِبَا، لِتَضْرِبَا، اضْرِبَا، لَا يَضْرِبَا، لَا تَضْرِبَا.",
@@ -34,14 +57,22 @@
     ]
   },
   "plain": {
-    "en": "Some subjects are letters stuck to the verb: the alif for «they two», the wāw for «they», the nūn for «they (women)», the tāʾ for «you» and «I» in the past, nā for «we», and the yāʾ for «you (woman)». This chapter lists them with every form of «strike», including the command and prohibition forms.",
-    "tr": "Bazı özneler fiile yapışık harflerdir: «o ikisi» için elif, «onlar» için vâv, «onlar (kadınlar)» için nûn, mâzîde «sen» ve «ben» için tâ, «biz» için nâ, «sen (kadın)» için yâ. Bu bölüm onları «vurmak» fiilinin her sîgasıyla, emir ve nehiy sîgaları dahil, sayar."
+    "en": "A letter or two at a verb's end can be the doer: خَرَقْتَ «you tore».",
+    "tr": "Fiilin sonuna bitişen bir iki harf, işi yapanı gösterebilir: خَرَقْتَ «deldin»."
   },
   "explanation": {
-    "en": "As for the apparent attached pronoun, it is found in the second of the verbs, the dual, and that is the alif (ضَرَبَا، ضَرَبَتَا، ضَرَبْتُمَا، يَضْرِبَانِ، تَضْرِبَانِ، لِيَضْرِبَا، لِتَضْرِبَا، اضْرِبَا، لَا يَضْرِبَا، لَا تَضْرِبَا); in its masculine plural, the wāw (ضَرَبُوا، ضَرَبْتُمْ — since its origin is ضَرَبْتُمُوا — يَضْرِبُونَ، تَضْرِبُونَ، لِيَضْرِبُوا); in its feminine plural, the nūn (ضَرَبْنَ، ضَرَبْتُنَّ، يَضْرِبْنَ، تَضْرِبْنَ، لِيَضْرِبْنَ، اضْرِبْنَ، لَا يَضْرِبْنَ، لَا تَضْرِبْنَ); in the single addressee, masculine or feminine, and the speaker alone in the past, the tāʾ (ضَرَبْتَ with the tāʾ's vowels); in the speaker with others in the past, nā (ضَرَبْنَا); and in the single feminine addressee outside the past, the yāʾ (تَضْرِبِينَ، اضْرِبِي، لَا تَضْرِبِي).",
-    "tr": "Bâriz muttasıl zamire gelince, fiillerin ikincisinde, tesniyede bulunur ve o eliftir (darabâ, darabetâ, darabtümâ, yadribâni, tadribâni, li-yadribâ, li-tadribâ, idribâ, lâ yadribâ, lâ tadribâ); müzekker cem'inde vâv (darabû, darabtüm — aslı darabtümû — yadribûne, tadribûne, li-yadribû); müennes cem'inde nûn (darabne, darabtünne, yadribne, tadribne, li-yadribne, idribne, lâ yadribne, lâ tadribne); mâzîde müfred muhâtab — müzekker ya da müennes — ve tek başına mütekellimde tâ (darabte, tânın harekeleriyle); mâzîde başkalarıyla mütekellimde nâ (darabnâ); mâzî dışında müfred müennes muhâtabada yâ (tadribîne, idribî, lâ tadribî)."
+    "en": "Some subjects are letters stuck to the verb: the alif for «they two», the wāw for «they», the nūn for «they (women)», the tāʾ for «you» and «I» in the past, nā for «we», and the yāʾ for «you (woman)». This chapter lists them with every form of «strike», including the command and prohibition forms.\n\nAs for the apparent attached pronoun, it is found in the second of the verbs, the dual, and that is the alif (ضَرَبَا، ضَرَبَتَا، ضَرَبْتُمَا، يَضْرِبَانِ، تَضْرِبَانِ، لِيَضْرِبَا، لِتَضْرِبَا، اضْرِبَا، لَا يَضْرِبَا، لَا تَضْرِبَا); in its masculine plural, the wāw (ضَرَبُوا، ضَرَبْتُمْ — since its origin is ضَرَبْتُمُوا — يَضْرِبُونَ، تَضْرِبُونَ، لِيَضْرِبُوا); in its feminine plural, the nūn (ضَرَبْنَ، ضَرَبْتُنَّ، يَضْرِبْنَ، تَضْرِبْنَ، لِيَضْرِبْنَ، اضْرِبْنَ، لَا يَضْرِبْنَ، لَا تَضْرِبْنَ); in the single addressee, masculine or feminine, and the speaker alone in the past, the tāʾ (ضَرَبْتَ with the tāʾ's vowels); in the speaker with others in the past, nā (ضَرَبْنَا); and in the single feminine addressee outside the past, the yāʾ (تَضْرِبِينَ، اضْرِبِي، لَا تَضْرِبِي).",
+    "tr": "Bazı özneler fiile yapışık harflerdir: «o ikisi» için elif, «onlar» için vâv, «onlar (kadınlar)» için nûn, mâzîde «sen» ve «ben» için tâ, «biz» için nâ, «sen (kadın)» için yâ. Bu bölüm onları «vurmak» fiilinin her sîgasıyla, emir ve nehiy sîgaları dahil, sayar.\n\nBâriz muttasıl zamire gelince, fiillerin ikincisinde, tesniyede bulunur ve o eliftir (darabâ, darabetâ, darabtümâ, yadribâni, tadribâni, li-yadribâ, li-tadribâ, idribâ, lâ yadribâ, lâ tadribâ); müzekker cem'inde vâv (darabû, darabtüm — aslı darabtümû — yadribûne, tadribûne, li-yadribû); müennes cem'inde nûn (darabne, darabtünne, yadribne, tadribne, li-yadribne, idribne, lâ yadribne, lâ tadribne); mâzîde müfred muhâtab — müzekker ya da müennes — ve tek başına mütekellimde tâ (darabte, tânın harekeleriyle); mâzîde başkalarıyla mütekellimde nâ (darabnâ); mâzî dışında müfred müennes muhâtabada yâ (tadribîne, idribî, lâ tadribî)."
   },
   "examples": [
+    {
+      "ar": "فَقَالَ مُوسَى لِمَاذَا خَرَقْتَ السَّفِينَةَ",
+      "en": "So Musa said: «Why did you tear the ship?» — the ـتَ on the verb means «you», the one who did it.",
+      "tr": "Mûsâ dedi ki: «Gemiyi niçin deldin?» — fiilin sonundaki ـتَ «sen» demektir; işi yapan odur.",
+      "sourceStory": "musa-wal-khadir",
+      "chapter": 2,
+      "sentence": "s5"
+    },
     {
       "ar": "ضَرَبَا وَضَرَبَتَا وَضَرَبْتُمَا وَيَضْرِبَانِ وَتَضْرِبَانِ",
       "en": "the dual's alif",
@@ -293,7 +324,8 @@
       }
     },
     {
-      "wrong": "ضَرَبْتُمُوا (as the current form)",
+      "wrong": "ضَرَبْتُمُوا (bugün kullanılan şekil olarak)",
+      "wrongEn": "ضَرَبْتُمُوا (as the current form)",
       "right": "ضَرَبْتُمْ",
       "why": {
         "en": "the wāw is the origin's; it is dropped for lightness, the mīm keeps its trace",
@@ -301,7 +333,8 @@
       }
     },
     {
-      "wrong": "لَا تَضْرِبِينَ (as a prohibition)",
+      "wrong": "لَا تَضْرِبِينَ (nehiy olarak)",
+      "wrongEn": "لَا تَضْرِبِينَ (as a prohibition)",
       "right": "لَا تَضْرِبِي",
       "why": {
         "en": "the prohibitive lā drops the nūn of the five verbs",

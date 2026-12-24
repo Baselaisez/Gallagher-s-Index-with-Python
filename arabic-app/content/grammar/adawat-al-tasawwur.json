@@ -61,7 +61,9 @@
  "commonMistakes": [
   {
    "wrong": "«أَيْنَ زَيْدٌ'deki أَيْنَ bir harftir»",
+   "wrongEn": "«the أَيْنَ in أَيْنَ زَيْدٌ is a particle»",
    "right": "«O bir İSİMDİR — mebnî, zarfiyye üzere nasb mevkiinde mukaddem haber»",
+   "rightEn": "«It is a NOUN: indeclinable, an adverb in the place of naṣb, a khabar put first»",
    "why": {
     "en": "Every book files the interrogatives among the ASMA: they take i'rab positions (khabar, zarf, object), which no harf can hold. Mabni does not mean harf — it means the ending is fixed while the POSITION still declines.",
     "tr": "Her kitap soru edatlarını İSİMLER arasında sayar: haber, zarf, mef'ûl gibi i'râb mevkileri alırlar — hiçbir harf bu mevkileri tutamaz. Mebnî, harf demek değildir — son sabitken MEVKİİN i'râb almaya devam etmesi demektir."
@@ -69,7 +71,9 @@
   },
   {
    "wrong": "«مَتَى جِئْتَ bir şart cümlesidir»",
+   "wrongEn": "«مَتَى جِئْتَ is a conditional sentence»",
    "right": "«Tek fiille biten cümlede مَتَى sorudur — şart iki fiil ister»",
+   "rightEn": "«In a sentence that ends with one verb مَتَى is a question; a condition needs two verbs»",
    "why": {
     "en": "The conditional mata is a jazim and a jazim binds TWO clauses: its shart and its jawab. One verb and the sentence ends leaves the jazim with nothing to bind — the frame, not the word, decides the face.",
     "tr": "Şart metâ'sı bir câzimdir ve câzim İKİ cümleyi bağlar: şartını ve cevabını. Tek fiille biten cümle câzime bağlayacak şey bırakmaz — yüzü kelime değil, çerçeve belirler."
@@ -77,7 +81,9 @@
   },
   {
    "wrong": "«كَمْ her zaman soru sorar»",
-   "right": "«Haberiyye كَمْ sormaz, söyler: نice… — ve temyizi mecrurdur»",
+   "wrongEn": "«كَمْ always asks»",
+   "right": "«Haberiyye كَمْ sormaz, söyler: nice… — ve temyizi mecrurdur»",
+   "rightEn": "«The informing كَمْ does not ask, it tells: how many a …; and its tamyīz is majrūr»",
    "why": {
     "en": "One spelling, two offices: the istifhamiyya demands a number for an answer, the khabariyya marvels at a large one. Where no مِنْ is written the tamyiz's case splits them — the asker's mansub, the teller's majrur.",
     "tr": "Tek imlâ, iki vazife: istifhâmiyye cevap olarak sayı ister, haberiyye çokluğa hayret eder. مِنْ yazılmadığı yerde ikisini temyizin hâli ayırır — soranınki mansub, söyleyeninki mecrur."

@@ -4,6 +4,9 @@
 # maʿrifas: نَفْسُهُ وَعَيْنُهُ وَكِلَاهُمَا وَكِلْتَاهُمَا وَكُلُّهُ وَأَجْمَعُ وَأَكْتَعُ وَأَبْتَعُ وَأَبْصَعُ — the last three followers of أَجْمَع, never before it nor without it in
 # eloquent speech; the attached rafʿ pronoun confirmed by نَفْس or عَيْن is first confirmed by a detached one (زَيْدٌ ضَرَبَ هُوَ نَفْسُهُ أَوْ عَيْنُهُ). Print pp. 145–146.
 #   python3 author_izhar_ch50.py   (DRY_PKG=<copy> DRY_GR=<grammar copy> for a dry run)
+# SUPERSEDED (v380): the notes this script wrote were repaired by hand afterwards (research/noterep380.md); running it on the live tree brings the old errors back.
+import os as _os
+if not _os.environ.get("DRY_GR"): raise SystemExit("superseded, do not run: it would write the old errors back into content/grammar (research/noterep380.md); a dry run on a copy: DRY_PKG=… DRY_GR=…")
 import json, os, sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from izhar_common import *
