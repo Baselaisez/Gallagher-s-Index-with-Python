@@ -13724,9 +13724,15 @@ class RootFinder {
     try { if (!this.pass378 || !/^majhul/.test(String((cell && cell.tense) || "")) || /[\u064B-\u0652\u0670]/.test(String(word || "").normalize("NFC"))) return false;
       const lm = stripAr(String(v.lemma || "")).replace(/[^ء-ي]/g, ""), D = DabtEngine; return !(D.DITRANS.test(lm) || D.TWO_OBJ.test(lm) || D.MAFULAYN.test(lm) || D.QULUB_VERBS.test(lm) || LazimEngine.ditransitive(v.lemma || "")); } catch (e) { return false; } }
   static common333(hit, v, over, word, pass){
-    try { const F = this.lexFreq333(), n0 = F.get(v.lex) || 0; if (n0 > 2) return hit; let best = null, bn = Math.max(20, 10 * n0);
+    try { const F = this.lexFreq333(), n0 = F.get(v.lex) || 0; let best = null, bn = Math.max(20, 10 * n0);
+      /* (v381-HOM) «وأشهد أن محمدا رسول الله», typed bare: «أشهد» is the speaker's muḍāriʿ of شَهِدَ and the Form-IV māḍī أَشْهَدَ alike. While one story told أَشْهَدَ the weight below gave the word to شَهِدَ; five tell it now, and the
+         limit of two let it go. Between two verbs of ONE root in these two cells the plain verb takes the bare word when at most five entries tell the Form IV
+         and the plain verb has five times as many («أدخل» stays أَدْخَلَ, which many tell). Switch RootFinder.offOne381 */
+      const one381 = !this.offOne381 && pass === false && n0 > 2 && n0 <= 5 && hit.cell && hit.cell.tense === "mazi" && Number(hit.cell.i) === 0 && /^أَ/.test(String(hit.cell.form || "").normalize("NFC")) && !/[\u064B-\u0652]/.test(String(word || ""));
+      if (n0 > 2 && !one381) return hit; if (one381) bn = Math.max(20, 5 * n0);
       for (const v2 of over) { if (v2 === v) continue; const n2 = F.get(v2.lex) || 0; if (n2 < bn) continue;
         const c2 = findFormInParadigm(v2.m, word, (pass === "w0e" || pass === "w1e") ? false : typeof pass === "string" ? true : pass); if (!c2) continue;
+        if (one381 && !(v2.root && v2.root === v.root && c2.tense === "mudari" && Number(c2.i) === 12)) continue;
         { const t2 = String(c2.tense || ""), i2 = c2.i; if ((/^(mazi|mudari|mansub|majzum)$/.test(t2) && [1, 4, 7, 10].includes(i2)) || (t2 === "amr" && [1, 4].includes(i2))) continue; }   /* a DUAL cell is the marked reading (wave 157: عَدَا is no عِدَا) — the weight never hands the word to one */
         best = { root: v2.root, via: "corpus", lemma: v2.lemma, form: v2.form, bab: v2.bab, gloss: v2.gloss, cell: c2 }; bn = n2; }
       return best || hit; } catch (e) { return hit; } }
@@ -17934,7 +17940,8 @@ class SentenceAnalyzer {
         const p2 = out[out.length - 2]; if (min && p2 && /^(?:او|و|بل|لا)$/.test(pb) && /^noun/.test(p2.kind || "") && /ً/.test(N(p2.w))) return "atf"; }
       if (/^verb/.test(prev.kind || "") && !/^(?:قَالَ|كَانَ|صَارَ|أَصْبَحَ|أَمْسَى|ظَلَّ|بَاتَ|لَيْسَ|كَادَ|عَسَى|أَوْشَكَ|جَعَلَ|طَفِقَ|أَخَذَ)$/.test(N(prev.lemma)) && ((!enc && elat && min) || (enc && !prev.enc))) {
         for (let k = out.length - 2; k >= 0; k--) { const b = B(out[k].w).replace(/^[وف](?=..)/, "").replace(/[أإآ]/g, "ا"), full = N(out[k].w); if (/^(?:لما|اذا|كلما|لو|لولا|مهما|متى|اينما|حيثما|حتى|الذي|التي|الذين|بينما|اذ)$/.test(b) || (b === "ان" && !/ّ/.test(full)) || (b === "ما" && k > 0)) return null;
-          if (b === "من" && /^(?:[وف]َ)?مَن/.test(full)) { const q = out[k - 1]; if (q && (/^verb/.test(q.kind || "") || (q.pk || "") === "jarr" || (/^noun/.test(q.kind || "") && !/[ًٌٍ]/.test(N(q.w)) && !/^ال/.test(B(q.w))) || !!this.PARTICLES[B(q.w)] && /zarf/.test(q.pk || ""))) break; return null; } }   // «مَنْ» behind a verb, a jarr letter or its muḍāf is the relative: its clause has one verb
+          if (b === "من" && /^(?:[وف]َ)?مَن/.test(full)) { const q = out[k - 1]; if (q && (/^[وف]?كل$/.test(B(q.w)) || (/^noun/.test(q.kind || "") && /ُّ?$/.test(N(q.w)) && !out.slice(0, k - 1).some(o => /^verb/.test(o.kind || ""))))) return null;   // «كُلُّ مَنْ دَخَلَ طَلَبَهُ»: the relative's muḍāf is a mubtadaʾ, so behind its clause comes the khabar, a second verb
+            if (q && (/^verb/.test(q.kind || "") || (q.pk || "") === "jarr" || (/^noun/.test(q.kind || "") && !/[ًٌٍ]/.test(N(q.w)) && !/^ال/.test(B(q.w))) || !!this.PARTICLES[B(q.w)] && /zarf/.test(q.pk || ""))) break; return null; } }   // «مَنْ» behind a verb, a jarr letter or its muḍāf is the relative: its clause has one verb
         return "obj"; }
       return null; } catch (e) { return null; } }
   static doer381(w, out, words){
@@ -17945,6 +17952,7 @@ class SentenceAnalyzer {
     try { const N = x => String(x || "").normalize("NFC").replace(/[«»،.:!؟]/g, ""), wn = N(w); if (!/^(?:(?:[وف]َ)?لِ)?أَ.*[ء-ي]َّ?$/.test(wn.replace(/َّ$|َّ$/, "َ"))) return null;
       const p = N((out[out.length - 1] || {}).w).replace(/^[وف]َ(?=..)/, ""), an = /^(?:أَنْ|أَلَّا)$/.test(p); if (!lam && !an && !/^(?:لَنْ|كَيْ|لِكَيْ)$/.test(p)) return null;
       if (an && /[ٌُ]ّ?$/.test(N((words || [])[out.length + 1]))) return null;
+      if (an && /^[وف]?(?:بعد|لولا)$/.test(stripAr(N((out[out.length - 2] || {}).w)).replace(/[^ء-ي]/g, ""))) return null;   // «بَعْدَ أَنْ أَعْلَمَ النَّاسَ»: a thing done, so the māḍī stands behind أَنْ
       const f = wn.replace(/^(?:[وف]َ)?لِ(?=أ)/, "").replace(/َ(ّ?)$/, "ُ$1"), x = RootFinder.find(f, "mudari"); return x && x.via === "corpus" && x.cell && x.cell.tense === "mudari" && String(x.cell.form || "").normalize("NFC") === f ? x : null; } catch (e) { return null; } }
   /* «أَتْبَاعٌ لِأَجْمَعَ», «قَالَ لِأَعْوَرَ»: behind «لِ» the diptote's fatḥa is spelled as the speaker's muḍāriʿ in naṣb («لِأَجْمَعَ الْمَالَ»). The lām of purpose hangs on a verb's doing and its verb takes its object: with no verb before it in the
      sentence, or right behind an indefinite noun in rafʿ that waits for its attribute, or behind قَالَ (its addressee), and no object written after it, the word is the noun the lexicon owns, in jarr; a NAME («لِأَحْمَدَ») wherever no object follows */
