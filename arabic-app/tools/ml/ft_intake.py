@@ -83,25 +83,30 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--work", required=True); ap.add_argument("--out", required=True); ap.add_argument("--zips")
     for k in ("run", "students", "onnx"): ap.add_argument("--%s-zip" % k)
     ap.add_argument("--final-test", help="(v373) qissa_final_test_v372.zip from final_test.ipynb: after the DEV step, THE ONE read of the engines against the model on TEST")
+    ap.add_argument("--tag", default="v372", help="(v374) the round in the zips' names; v373 = teach_v2.ipynb's students (no run zip: the teacher is v372's)")
     A = ap.parse_args(); work = pathlib.Path(A.work); out = pathlib.Path(A.out); out.mkdir(parents=True, exist_ok=True)
+    if A.tag != "v372":   # the same members under the round's own name
+        for d in (EXPECT, FOLDER):
+            for k in list(d): d[k.replace("v372", A.tag)] = d.pop(k)
+    RZ, SZ, OZ = ("qissa_%s_%s.zip" % (k, A.tag) for k in ("run", "students", "onnx"))
     if A.final_test: return final_test(A, work, out)
     for f in ("dev.jsonl", "hosts.json", "engine_dev.jsonl"):
         if not (work / f).exists(): die("WORK/%s is missing (%s)" % (f, "the engines' DEV dump: ft_eval.py records + node tools/ml/ft_engine.js --run" if f.startswith("engine") else "ft_data.py build"))
     if (work / "test.jsonl").exists(): print("note: WORK holds test.jsonl — not read here (its one read is ft_eval.py test --final)")
     dev_ids = {r["id"] for r in read_jsonl(work / "dev.jsonl")}
     zips = {}
-    for z, k in (("qissa_run_v372.zip", "run"), ("qissa_students_v372.zip", "students"), ("qissa_onnx_v372.zip", "onnx")):
+    for z, k in ((RZ, "run"), (SZ, "students"), (OZ, "onnx")):
         p = getattr(A, k + "_zip") or (pathlib.Path(A.zips) / z if A.zips else None)
         if p and pathlib.Path(p).exists(): zips[z] = pathlib.Path(p)
-    if "qissa_run_v372.zip" not in zips: die("qissa_run_v372.zip not found (--zips DIR or --run-zip F)")
+    if RZ not in zips and not (A.tag != "v372" and SZ in zips): die("%s not found (--zips DIR or --run-zip F)" % RZ)
     L = ["v373-ML — the owner's Colab files against the engines on DEV", "work: %s · out: %s" % (work, out), ""]
     for z, p in zips.items():
         names = unpack(p, out / FOLDER[z]); miss = [m for m in EXPECT[z] if m not in names]
         if miss: die("%s lacks %s" % (z, ", ".join(miss)))
         L.append("unpacked %-26s %9.1f MB · %d members · every expected member present" % (z, p.stat().st_size / 1e6, len(names)))
     n = wall(out, dev_ids); L.append("TEST wall: %d prediction rows read, every one a DEV row; no test file, no TEST row" % n)
-    readers = [("teacher", out / "run" / "run_v372", None)]
-    if "qissa_students_v372.zip" in zips:
+    readers = [("teacher", out / "run" / "run_v372", None)] if RZ in zips else []
+    if SZ in zips:
         for s in ("s4", "s6"):
             readers.append((s, out / "students" / s, None))
             src = out / "onnx" / s / "pred_dev.int8pc.jsonl"

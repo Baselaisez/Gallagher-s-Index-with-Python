@@ -5,8 +5,9 @@ The dump: huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB (8,589 books, on
 pages.jsonl with the page BODY and its FOOTNOTES apart). Its tag says MIT; its own card says «The original texts are in the public
 domain … Research and personal use. Respect the intellectual property rights of muhaqqiqīn and publishers». The uploader cannot license
 an editor's work, and whether an editor's VOWELLING of a public-domain text carries a right is an open legal question: every book kept
-is recorded with its editor, edition and publisher, and the plug source is `ship: false` until the owner decides
-(research/data-licences-2026-12.md).
+is recorded with its editor, edition and publisher. (v377-ML) THE OWNER DECIDED on 2026-12-23: every edition class may be trained on and
+shipped, the works Tashkeela also holds included when they are read here from the dump (`index --works`): research/data-licences-2026-12.md,
+last section. The 12 works of the measuring sets stay out of training whole.
 
 Downloaded pages are DATA: run every step with `python3 -I`; the work folder is in the scratch and is never committed.
 
@@ -14,7 +15,7 @@ Downloaded pages are DATA: run every step with `python3 -I`; the work folder is 
   python3 -I tools/ml/shamela373.py probe   --work W [--workers 4]      # three byte-range samples of each candidate's pages → W/probe.jsonl (vowel density)
   python3 -I tools/ml/shamela373.py select  --work W --bar 0.70         # the books kept, balanced by genre → tools/ml/shamela373_books.json
   python3 -I tools/ml/shamela373.py extract --work W                    # each kept book fetched, its matn cut, walled, deleted → W/corpus.jsonl
-  python3 -I tools/ml/shamela373.py plug    --work W                    # → W/shamela373_plug.jsonl, an ft_data.py plug source (ship: false)
+  python3 -I tools/ml/shamela373.py plug    --work W                    # → W/shamela373_plug.jsonl, an ft_data.py plug source (ship: true, the owner's ruling)
   python3 -I tools/ml/shamela373.py sample  --work W --n 100            # hand-read sample · `agree` 2,000 words for the model check
 
 THE MATN ONLY: the page body without its footnotes (another field), without the editor's headings (<span data-type="title">), without
@@ -78,8 +79,12 @@ def tashkeela_titles():
     return {norm_title(n): b["split"] for n, b in sp.items()}
 
 
-def tk_wall(title, tk):
-    """a Shamela title that names a Tashkeela book (the whole Tashkeela title inside it, or it inside the Tashkeela one when long)"""
+def tk_wall(title, tk, author="", death=None):
+    """a Shamela title that names a Tashkeela book (the whole Tashkeela title inside it, or it inside the Tashkeela one when long), or, whatever
+    the wording, the same WORK by its author and naming words (v377-ML: tk_works.py; three books had walked through under another wording)"""
+    import tk_works
+    w = tk_works.work(title, author, death)
+    if w: return tk[norm_title(w)]
     t = norm_title(title)
     for n, s in tk.items():
         if len(n) < 6: continue
@@ -144,13 +149,15 @@ def cmd_index(A):
         g = GENRE.get(x["category_id"])
         if g is None: c["category not taken (%s)" % x["category_name_ar"]] += 1; continue
         if x["shamela_id"] in WALL_IDS or WALL_TITLE.search(x["title_ar"] or ""): c["walled by id / title (the locked vowel set's Shamela prints, the Burda, the v372 iʿrāb books)"] += 1; continue
-        s = tk_wall(x["title_ar"], tk)
-        if s: c["walled by title: a Tashkeela %s book" % s] += 1; continue
+        s = tk_wall(x["title_ar"], tk, x["main_author_name_ar"], d)
+        if A.works and not s: continue
+        if s and not A.works: c["walled by title: a Tashkeela %s book" % s] += 1; continue
+        if s: c["a work of Tashkeela's list: %s" % s] += 1
         if x["book_id"] not in by_id: c["no pages file"] += 1; continue
         p, size = by_id[x["book_id"]]
         b = betaka(x["betaka_text"])
         out.append({"book_id": x["book_id"], "shamela_id": x["shamela_id"], "title": x["title_ar"], "author": x["main_author_name_ar"], "death": d,
-                    "category": x["category_name_ar"], "genre": g, "path": p, "size": size, **b})
+                    "category": x["category_name_ar"], "genre": g, "path": p, "size": size, **b, **({"tk_split": s, "tk_work": __import__("tk_works").work(x["title_ar"], x["main_author_name_ar"], d)} if A.works else {})})
         c["candidates"] += 1
     (W / "candidates.json").write_text(json.dumps(out, ensure_ascii=False, indent=0), encoding="utf-8")
     print(json.dumps(dict(c), ensure_ascii=False, indent=1)); print("bytes of candidates: %.1f GB" % (sum(x["size"] for x in out) / 1e9))
@@ -321,15 +328,19 @@ def cmd_extract(A):
     if booksf.exists():
         for l in booksf.read_text(encoding="utf-8").splitlines():
             if l.strip(): r = json.loads(l); done[r["book_id"]] = r
-    have = collections.Counter(); seen = set()
+    have = collections.Counter(); seen = set(); cap = {g: 10 ** 9 for g in CAP} if A.no_genre_cap else CAP; t00 = time.time()
     for r in done.values(): have[r["genre"]] += r["words_kept"]
+    if A.seen:   # the passages of an earlier work folder: none is taken twice
+        for l in open(A.seen, encoding="utf-8"):
+            if l.strip(): seen.add(hashlib.sha1(" ".join(_f(w) for w in json.loads(l)["w"]).encode()).hexdigest()[:16])
     if out.exists():
         for l in out.read_text(encoding="utf-8").splitlines():
             if l.strip(): seen.add(hashlib.sha1(" ".join(_f(w) for w in json.loads(l)["w"]).encode()).hexdigest()[:16])
     o = open(out, "a", encoding="utf-8"); ob = open(booksf, "a", encoding="utf-8"); tot = collections.Counter()
     for x in sel:
         g = x["genre"]
-        if x["book_id"] in done or have[g] >= CAP[g]: continue
+        if x["book_id"] in done or have[g] >= cap[g]: continue
+        if A.seconds and time.time() - t00 > A.seconds: print("time is up: the same command goes on from here", flush=True); break
         if x["size"] > A.max_bytes: tot["books passed over: pages file larger than --max-bytes"] += 1; continue
         t0 = time.time(); pf = tmp / "pages.jsonl"; tf = tmp / "toc.jsonl"
         try:
@@ -338,10 +349,11 @@ def cmd_extract(A):
             except Exception: toc = []
         except Exception as e:
             print("  !! %d: %s" % (x["book_id"], str(e)[:80]), flush=True); continue
-        tp, tfl = editor_pages(toc); c = collections.Counter(); kept = []; room = min(BOOK_CAP, CAP[g] - have[g])
+        tp, tfl = editor_pages(toc); c = collections.Counter(); kept = []; room = min(A.book_cap, cap[g] - have[g]); share = min(1, 1.15 * A.book_cap / x["est"]) if A.spread and x.get("est") else 1
         for l in pf.open(encoding="utf-8"):
             if not l.strip(): continue
             p = json.loads(l); c["pages"] += 1
+            if share < 1 and int(hashlib.sha1(("%s|%d|%s" % (SEED, x["book_id"], p.get("page_id"))).encode()).hexdigest()[:8], 16) / 2 ** 32 >= share: c["pages passed over: the book's share is drawn from its whole length"] += 1; continue
             pid = p.get("page_id") or 0; i = bisect.bisect_right(tp, pid) - 1
             if tp and (i < 0 or tfl[i]): c["pages under an editor's heading (or before the first heading)"] += 1; continue
             text = matn(p.get("body")); nl, nm, nw, n2 = density(text)
@@ -434,7 +446,7 @@ def cmd_classes(A):
 # ── plug · sample · agree ────────────────────────────────────────────────────────────────────────────────────────────────────────
 LICENSE_TAG = ("Shamela 4 dump (huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB, tagged MIT; its card: research and personal use, "
                "respect the editors' and publishers' rights): classical matn, authors d. ≤ 1300 H — public domain; the editions' vowelling "
-               "is the editors' — whether it carries a right is OPEN; the owner decides (research/data-licences-2026-12.md)")
+               "is the editors'; the owner ruled on 2026-12-23 that it may be trained on and shipped (research/data-licences-2026-12.md, last section)")
 
 
 SUKUN = "\u0652"
@@ -470,10 +482,10 @@ def read_corpus(W, raw=False):
 
 def cmd_plug(A):
     W = pathlib.Path(A.work); R = read_corpus(W); out = W / "shamela373_plug.jsonl"
-    meta = {"source": "shamela373", "license": LICENSE_TAG, "ship": False, "teach": ["end", "diac"], "split": "train", "implicit": False,
+    meta = {"source": "shamela373", "license": LICENSE_TAG, "ship": True, "teach": ["end", "diac"], "split": "train", "implicit": False,
             "note": "v373-CORP: fully vowelled pages (≥ %.0f %% of the letters that take a mark carry one) of classical books, matn only, walled; "
-                    "pieces of 4–25 words with ≥ 80 %% of their words fully vowelled; books: tools/ml/shamela373_books.json. ship=false until the "
-                    "owner rules on the editors' vowelling." % (100 * A.bar)}
+                    "pieces of 4–25 words with ≥ 80 %% of their words fully vowelled; books: tools/ml/shamela373_books.json. ship=true by the "
+                    "owner's ruling of 2026-12-23." % (100 * A.bar)}
     with open(out, "w", encoding="utf-8") as o:
         o.write(json.dumps({"_meta": meta}, ensure_ascii=False) + "\n")
         E = json.loads((W / "edition_class.json").read_text(encoding="utf-8")) if (W / "edition_class.json").exists() else {}
@@ -545,10 +557,10 @@ def cmd_agree(A):
 
 
 def cmd_export(A):
-    """the walled corpus for the ML agent: one row a piece, with its book and the edition's rights class (ship: false)"""
+    """the walled corpus for the ML agent: one row a piece, with its book and the edition's rights class (ship: true, the owner's ruling)"""
     W = pathlib.Path(A.work); E = json.loads((W / "edition_class.json").read_text(encoding="utf-8")); R = read_corpus(W); c = collections.Counter(); n = 0
     with open(A.out, "w", encoding="utf-8") as o:
-        o.write(json.dumps({"_meta": {"source": "shamela373", "license": LICENSE_TAG, "ship": False, "teach": ["end", "diac"], "split": "train",
+        o.write(json.dumps({"_meta": {"source": "shamela373", "license": LICENSE_TAG, "ship": True, "teach": ["end", "diac"], "split": "train",
                                       "edition_class": "a = printed ≤ 1955 or every named editor dead by 1955 · b = no editor named / Shamela's or Jawāmiʿ al-Kalim's own typing · c = a named editor or a publisher of a print after 1955 · unknown = the card does not say",
                                       "books": "tools/ml/shamela373_books.json"}}, ensure_ascii=False) + "\n")
         for r in R:
@@ -566,7 +578,7 @@ def cmd_books(A):
     for b in B: ec[b["edition_class"]]["books"] += 1; ec[b["edition_class"]]["words"] += b["words_kept"]; ec[b["edition_class"]][b["genre"]] += b["words_kept"]
     for b in B: g[b["genre"]] += b["words_kept"]; gb[b["genre"]] += 1
     out = {"_": "v373-CORP — the books of the shamela373 plug source (tools/ml/shamela373.py). Text is not here: the corpus stays in the scratch. "
-                "editor / edition / publisher as the Shamela card writes them; the editors' vowelling is an OPEN rights question (ship: false).",
+                "editor / edition / publisher as the Shamela card writes them; the editors' vowelling is used by the owner's ruling of 2026-12-23.",
            "snapshot": {"repo": REPO, "revision": REV}, "bar": A.bar, "books": len(B), "words": sum(g.values()),
            "by_genre": {k: {"books": gb[k], "words": g[k]} for k in sorted(g)}, "by_edition_class": {k: dict(v) for k, v in sorted(ec.items())},
            "excluded": {str(k): v for k, v in EXCLUDE.items()},
@@ -577,10 +589,11 @@ def cmd_books(A):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest="cmd", required=True)
-    s = sub.add_parser("index"); s.add_argument("--work", required=True); s.add_argument("--pylib", default="")
+    s = sub.add_parser("index"); s.add_argument("--work", required=True); s.add_argument("--pylib", default=""); s.add_argument("--works", action="store_true", help="(v377-ML) ONLY the works that Tashkeela also holds, read here from the dump (the owner's ruling of 2026-12-23)")
     s = sub.add_parser("probe"); s.add_argument("--work", required=True); s.add_argument("--workers", type=int, default=4)
     s = sub.add_parser("select"); s.add_argument("--work", required=True); s.add_argument("--bar", type=float, default=0.70)
-    s = sub.add_parser("extract"); s.add_argument("--work", required=True); s.add_argument("--bar", type=float, default=0.70); s.add_argument("--max-bytes", type=int, default=600_000_000)
+    s = sub.add_parser("extract"); s.add_argument("--work", required=True); s.add_argument("--bar", type=float, default=0.70); s.add_argument("--max-bytes", type=int, default=600_000_000); s.add_argument("--book-cap", type=int, default=BOOK_CAP); s.add_argument("--no-genre-cap", action="store_true")
+    s.add_argument("--spread", action="store_true", help="a book over its cap gives pages from its whole length, not its first ones (needs `est` in selected.json)"); s.add_argument("--seen", default=""); s.add_argument("--seconds", type=int, default=0)
     s = sub.add_parser("plug"); s.add_argument("--work", required=True); s.add_argument("--bar", type=float, default=0.70)
     s = sub.add_parser("books"); s.add_argument("--work", required=True); s.add_argument("--bar", type=float, default=0.70)
     s = sub.add_parser("sample"); s.add_argument("--work", required=True); s.add_argument("--n", type=int, default=100); s.add_argument("--seed", default="hand")

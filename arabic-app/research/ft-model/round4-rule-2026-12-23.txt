@@ -1,0 +1,35 @@
+ROUND 4: THE RULE BY WHICH A NEW STUDENT (s7) MAY REPLACE s6
+Written and fixed 2026-12-23, before any training of round 4. Accepted by the coordinator the same day.
+
+System compared: page with the second table (G2), the page's list for open words (idea A, closeness 3.5), and the student. The same system with s6 is the
+other side. Same words, paired; 95 % intervals over sentences (10,000 resamples, seed 374). Whole word unless said otherwise.
+s7 replaces s6 only if ALL hold:
+ 1. books C, closed half: the lower bound of the gain is above 0.
+ 2. owner DEV, typed DEV and the closed half of the fresh chains: no lower bound below -1.0 point.
+ 3. endings on the closed half of C: the lower bound is above -0.3 point.
+ 4. roles on the open role rows: at most 0.5 point below s6.
+ 5. the page's certain set is identical, and no answer of the student is ever shown as certain. (This stands where round 3 had a certain bar, by which
+    s6 could not be judged.)
+The training step is chosen on rows held out of the training material, never on these sets.
+Reported beside it, deciding nothing: of the forms of C's closed half that round 3's training never held, how many s7 gets right and how many s6 does.
+That is what the new vocabulary is for; a gain that comes from elsewhere must be seen as such.
+
+The closed half: sentences of devside_vowel.jsonl (without its Quran genre) and of the fresh chains whose sha256("gap377|" + set + "|" + id) begins with an
+odd byte: 1,250 sentences, 1,105 of them of C. The list of their ids has sha256 f6d9bf853a0727e8…. The other half was read for the engines' list of missing
+readings and may not decide. Before the split, about 110 words of C had been read by eye, from both halves, to sort the kinds of error.
+Not used: the exam (spent), any TEST record, any locked set.
+Sources: rights-clean by default (our stories, madrasa books, the owner's TRAIN gold). The vowels of the old prints of v373-CORP, of al-Tibyan and of
+Suwar min hayat al-sahaba stay out until the owner has answered.
+
+ADDED 2026-12-23, 18:25 UTC, before the first figure of any training of round 4; ordered by the coordinator.
+1. The system compared has idea W on BOTH sides (w-rule-2026-12-23.txt): page with G2, the page's list, the books' count, and the student. A form the list can give is no merit of s7.
+   What s7 can bring beyond the list is the ending and the choice by context; points 1 to 5 above stay as they are.
+2. Sources: the owner opened the vowels of the Shamela dump, every edition class, at 16:35 and 16:48 (data-licences-2026-12.md, last section). Al-Tibyan is open too; Suwar min hayat
+   al-sahaba stays out. The 12 works of the measuring sets stay out whole, and so do the six held-out books of w-rule-2026-12-23.txt; every measuring row is walled by six-word runs.
+3. The rows are chosen by what they teach, not by what a measuring set lacks (ft_round4.py, head: the floor of a book, two books for a form, every form once before any again).
+4. Books C, owner DEV, typed DEV and the chains also chose the two numbers of idea W. Both sides carry the same numbers, so the comparison of students stands.
+5. The trial on the CPU (R against ALL, 500 steps from s6) can stop round 4, not approve it: if ALL is below R on books C with the whole interval, on whole words or on endings, no kit goes out.
+6. (19:35 UTC, by the coordinator, before any figure) If the interval of ALL minus R holds 0 on books C and on typed DEV, the report says «no proven gain» and the owner is told so.
+   Read with the whole system on both arms: page with G2, the page's list, the books' count (the packed table without the six held-out books), and the arm's student.
+7. (20:05 UTC, before any figure; the owner's day ends at 03:00 UTC) The number of steps, the same for R and for ALL, is set by the clock when R may start: before 22:00 UTC 500, before 23:00 300,
+   before 24:00 200, later no trial and therefore no kit. With fewer than 500 the report says that the decision rests on a shorter trial. The rule of points 5 and 6 does not change.

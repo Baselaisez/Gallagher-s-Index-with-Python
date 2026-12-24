@@ -427,6 +427,12 @@ def tashkil369_js():
             js("TASHKIL369_F", m["frame"]["w"]), js("TASHKIL369_E", m["ending"]["w"])]
 
 
+def shahid378_js():
+    """(v377-QWD) content/models/shahid378.txt (tools/ml/shahid378.py table): the witness counts, one sorted line a word, one string constant."""
+    p = ROOT / "content/models/shahid378.txt"
+    return js("SHAHID378_T", p.read_text(encoding="utf-8").rstrip("\n") if p.exists() else None)
+
+
 def load_qatr():
     """(v368-Q) Sharḥ Qaṭr al-Nadā's map (content/rules/toc_qatr.json, tools/ledger/qatr_toc.py) with the ledger's status of each rule
     (content/rules/coverage_qatr.json) as ONE compact JSON string: tools/pubsplit.py moves it into the LAST body slice; the reader parses
@@ -768,6 +774,7 @@ def main():
         # (v369-vowel) the trained prior under the vowelling engine — four lazy strings (the last body slice on the hosted copy): the
         # meta JSON, the table of frames, the frame model's and the ending model's weights (one character a weight; nothing is parsed)
         *tashkil369_js(),
+        shahid378_js(),
 
         # (v352-U) the kinds of ʿilla (al-Iqtirāḥ) and the khilaf lab's «İki yöntem» cards
         js("USUL", load_usul()),
