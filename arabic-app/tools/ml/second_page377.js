@@ -23,8 +23,8 @@ if (Late374.on) { const go = () => setTimeout(() => New374.late(), 1500); if (BO
    (twin of books377.unsqueeze), and ask() reads them without lending them to the engines: what is measured with the model is a page whose own answers are the same with and without the list. */
 const Kutub377 = {
   t: null,
-  async take(b){ if (this.t !== null) return; const z = await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).text(), [w, f, q, s] = z.split("\x01").map(x => x.split("\n")), out = []; let last = "";
-    for (let y = 0; y < w.length; y++) { if (y % 3000 === 2999) await new Promise(r => setTimeout(r)); last = last.slice(0, w[y].charCodeAt(0) - 48) + w[y].slice(1); out.push(this.line(last, f[y], q[y], s[y])); }
+  async take(b){ if (this.t !== null) return; const z = await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).text(), [w, f, q, s] = z.split("\x01").map(x => x.split("\n")), out = []; let last = "", t = performance.now();
+    for (let y = 0; y < w.length; y++) { if (y % 100 === 99 && performance.now() - t > 8) { await new Promise(r => setTimeout(r)); t = performance.now(); } last = last.slice(0, w[y].charCodeAt(0) - 48) + w[y].slice(1); out.push(this.line(last, f[y], q[y], s[y])); }
     this.t = out.join("\n"); },
   // one word's line: in a run of silent letters (ا ى آ and the last one) the marks are written, after «'», only when one of them has a vowel
   line(w, f, q, s){ const n = w.length - 1, R = [], S = s ? s.split("|") : null; for (let i = 0; i <= n; i++) { const d = i === n || "اىآ".includes(w[i]), r = R[R.length - 1]; if (r && r[1] === d) r[0]++; else R.push([1, d]); }
