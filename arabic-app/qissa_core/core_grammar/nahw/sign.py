@@ -14,8 +14,9 @@ sign table a written word declines by (Shudhūr, the signs of iʿrāb; the Ājur
 * ``mabni``        no sign — the case is a place
 
 The answer is ``{cls, why, word, viaTag, mamnu}`` as the page returns it (``why`` the page's own English reason). The page reads one other
-engine on the way, for the diptote by its causes: ``MamnuEngine.verdict(stem, {propn})``. It is not twinned yet; its answers arrive in
-``mamnu`` keyed ``"<stem>|<propn>"`` (true / false), as the page answered them.
+engine on the way, for the diptote by its causes: ``MamnuEngine.verdict(stem, {propn})``. (v380-OOP) Its twin answers it when the classifier
+is built with one — ``SignClassifier(mabni, diptotes=MamnuEngine(lexicon, vouch))``, nahw/mamnu380.py — and no record is read; without one the
+page's recorded answers are read from ``mamnu``, keyed ``"<stem>|<propn>"`` (true / false / u).
 
 The check «v371-P — the case engine's twins agree» (tools/case_agree.py) classifies every token of the shelf with the options
 ``SignEngine.audit`` builds (pos, lex, lemma, plural, cell, the authored kase, the corpus tags, the next word, the rhyme).
@@ -244,13 +245,21 @@ Result = Dict[str, Any]
 class SignClassifier:
     """The page's ``SignEngine.classify``: the lexicon's letter-signs first (``fix345``), then the written word."""
 
-    def __init__(self, mabni: FrozenSet[str], off_int372: bool = False) -> None:
+    def __init__(self, mabni: FrozenSet[str], off_int372: bool = False, diptotes: Optional[Any] = None) -> None:
         self.mabni = mabni
+        self.diptotes = diptotes       # (v380-OOP) mamnu380.MamnuEngine: asked instead of the record
         self.off_int372 = off_int372   # the page's SignEngine.offInt372
 
     @staticmethod
     def _R(f0: str) -> Callable[..., Result]:
         return lambda cls, why="", via_tag=False, mamnu=False: {"cls": cls, "why": why or "", "word": f0, "viaTag": bool(via_tag), "mamnu": bool(mamnu)}
+
+    def _barred(self, stem: str, propn: Optional[bool], record: Mapping[str, Any]) -> Optional[Any]:
+        """``MamnuEngine.verdict(stem, propn is None ? {} : {propn})``: the twin's :class:`~.mamnu380.Verdict`, or the page's recorded answer."""
+        if self.diptotes is not None:
+            return self.diptotes.verdict(stem, propn=propn)
+        v = record.get(stem + "|" + ("u" if propn is None else "true" if propn else "false"))
+        return v if isinstance(v, Mapping) else None
 
     # ── (v345-R) the letter-signs read from the lexicon before the surface (Shudhūr src l. 34, 39 / 41, 43, 48, 54, 30)
     def fix345(self, f0: str, f1: str, f: str, enc: bool, o: Opt, is_verb: bool, R) -> Optional[Result]:
@@ -500,12 +509,12 @@ class SignClassifier:
                 why = "diptote (tagged)"
             else:
                 # (v371-G) behind a fused jarr letter the page asks MamnuEngine with no pos («u»: the lexicon decides whether it is a name)
-                v = mv.get(g + "|" + ("u" if o.fused371 else ("true" if propn else "false")))
-                if isinstance(v, dict) and v.get("sure") and v.get("barred") and not v.get("mabni"):
+                v = self._barred(g, None if o.fused371 else propn, mv)
+                if v is not None and v.get("sure") and v.get("barred") and not v.get("mabni"):
                     why = "diptote: " + "+".join(_s(c) for c in (v.get("causes") or []))
                 # (v371-G) a name certainly in jarr wearing the fatḥa, free of al / tanwīn / a pronoun / an annexation: the diptote's own sign (Shudhūr l. 30)
                 # (v371-K) … the WRITTEN fatḥa: a question marked ``supposed371`` (QawaidEngine's mamnuJarr asks «were this kasra a fatḥa?») carries none
-                elif ((propn or (o.fused371 and isinstance(v, dict) and v.get("propn"))) and f.replace("ّ", "").endswith("َ") and not annexed
+                elif ((propn or (o.fused371 and v is not None and v.get("propn"))) and f.replace("ّ", "").endswith("َ") and not annexed
                       and not o.supposed371 and (kase == "jarr" or (o.fused371 and not kase))):
                     why = "diptote: a name in jarr wearing the fatḥa"
             annexed_dip = ((annexed and not f.replace("ّ", "").endswith("َ")) or (own_tail and f.endswith("ِ"))
