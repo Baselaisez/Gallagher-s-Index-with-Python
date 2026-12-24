@@ -73,6 +73,12 @@ Amiri stands ready beside it (`FACE = "amiri"`): 12 % narrower, taller marks, tw
 change of face look again at the line heights, the underline's distance and the card titles. The same
 lines in the three faces that were compared: `research/design/font_specimen_v491.webp`.
 
+**A line under a word is a statement (v491-DSA).** «New words», the default, underlines only a word above
+the reader's level (the story's while he has chosen none) that is not in his deck: solid for one level up,
+dotted for two or more, one quiet colour. «All words» is the older look, a colour per level; «Off» stays
+off. A new kind of underline in the text needs a reason stronger than these. Its distance is `--ul-off`
+(.46em for Noto Naskh Arabic: 1.4 % of the shelf's words touch the line; at the 7 px before, 56 %), never px.
+
 Small-caps labels (`.k`, `.if-lbl`, `.game-group`) are `--t-xs`, weight 600–700,
 `letter-spacing: --track-caps`, `text-transform: uppercase`, `opacity: .55–.6`.
 That combination is the app's one "label" voice; do not invent a second.
@@ -1236,8 +1242,8 @@ willing to give. The same frame lines appear under the Jumla lab's muʿrib, so t
 ## Phone: the text first (wave 72)
 
 Below 860px the sticky bar carries three things — the reading mode, Listen, «Aa» — and the reading sheet carries the
-rest (vowel layer, level underlines, speed, size, tint, role colours, estimated pronouns), each sheet button clicking
-the bar's own hidden control. Gated at 390×844: the first sentence of a story and the first card of the library sit in
+rest (vowel layer, underlines, speed, size, tint, role colours, estimated pronouns), each sheet button clicking
+the bar's own hidden control (the underlines are a segment of three of their own, v491-DSA). Gated at 390×844: the first sentence of a story and the first card of the library sit in
 the upper half of the first screen (measured 293px / 335px; gate = measurement + 45px). Desktop keeps the full bar.
 
 ## The design package: four themes, one icon set, the goal ring, the walk (waves 79–80)

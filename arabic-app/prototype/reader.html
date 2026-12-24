@@ -438,15 +438,24 @@
   }
   .word {
     cursor: pointer; border-radius: 6px; padding: 0 .07em;
-    text-decoration-thickness: 2px; text-underline-offset: 7px;
+    text-decoration-thickness: 2px; text-underline-offset: var(--ul-off, .46em);   /* (v491-DSA) under the marks: 1.4 % of the shelf's words touch the line, 56 % did at 7 px */
     transition: background .12s, color .12s;
   }
   .word:hover { background: var(--accent-soft); }
   .word.active { background: var(--accent); color: var(--accent-ink); }
-  .underlines .word[data-lvl="1"] { text-decoration: underline; text-decoration-color: var(--lvl1); }
-  .underlines .word[data-lvl="2"] { text-decoration: underline; text-decoration-color: var(--lvl2); }
-  .underlines .word[data-lvl="3"] { text-decoration: underline; text-decoration-color: var(--lvl3); }
-  .underlines .word[data-lvl="4"] { text-decoration: underline; text-decoration-color: var(--lvl4); }
+  /* v491-DSA BEGIN — the setting «new» (the default): a line only under a word above the reader's level (the story's, when none is chosen) that is not in
+     the deck. One quiet colour; dotted from two levels above on, so the shape says it, not the hue. «all»: every word in its level's colour, as before. */
+  body:not(.role-mode) .underlines:not(.ul-all) .word.up491:not(.in-deck):not(.stacked), body:not(.role-mode) .underlines:not(.ul-all) .word.stacked.up491:not(.in-deck) > .w-ar {   /* a word over its meaning (medium): the word alone */
+    text-decoration: underline 2px color-mix(in srgb, var(--ink-soft) 80%, transparent); }
+  body:not(.role-mode) .underlines:not(.ul-all) .word.far491:not(.in-deck):not(.stacked), body:not(.role-mode) .underlines:not(.ul-all) .word.stacked.far491:not(.in-deck) > .w-ar { text-decoration-style: dotted; }
+  .underlines:where(.ul-all) .word[data-lvl="1"] { text-decoration: underline; text-decoration-color: var(--lvl1); }
+  .underlines:where(.ul-all) .word[data-lvl="2"] { text-decoration: underline; text-decoration-color: var(--lvl2); }
+  .underlines:where(.ul-all) .word[data-lvl="3"] { text-decoration: underline; text-decoration-color: var(--lvl3); }
+  .underlines:where(.ul-all) .word[data-lvl="4"] { text-decoration: underline; text-decoration-color: var(--lvl4); }
+  .ul491 { display: none; } body:not(.lib-mode) .legend[data-ul="new"] .ul491 { display: inline-flex; align-items: baseline; gap: .4em; } body:not(.lib-mode) .legend[data-ul="new"] .lv491 { display: none; }
+  .ul491 i { font-style: normal; text-decoration: underline 2px; text-underline-offset: .3em; } .ul491 i.far { text-decoration-style: dotted; }
+  .rc-hint491 { margin: 0; flex-basis: 100%; font-family: var(--ui-font); font-size: var(--t-xs); line-height: 1.45; color: var(--ink-soft); }
+  /* v491-DSA END */
   /* the role-color layer: paint FUNCTION, not difficulty — the RoleEngine's
      reading of each word's own i'rab. It overrides the level underlines. */
   /* one muted family, defined once — full-strength primaries proved tiring
@@ -463,7 +472,7 @@
     --role-jarr:    #b58bc0;
   }
   body.role-mode .word[data-role] { text-decoration: underline; text-decoration-thickness: 2px;
-    text-underline-offset: .18em; }
+    text-underline-offset: var(--ul-off, .46em); }   /* (v491-DSA) .18em ran through nine words in ten */
   body.role-mode .word:not([data-role]) { text-decoration: none; }
   body.role-mode .word[data-role="fail"]    { text-decoration-color: var(--role-fail); }
   body.role-mode .word[data-role="maful"]   { text-decoration-color: var(--role-maful); }
@@ -1443,7 +1452,7 @@
   #qWhy:empty, #qWhy[hidden] { display: none; }
   /* A saved word's underline turns the deck's green in every story — the
      page shows what is already yours (and flips live on save/remove). */
-  .underlines .word.in-deck { text-decoration-color: color-mix(in srgb, var(--ok) 62%, transparent); }
+  .underlines:where(.ul-all) .word.in-deck { text-decoration-color: color-mix(in srgb, var(--ok) 62%, transparent); }
   .word.in-deck:hover { background: color-mix(in srgb, var(--ok) 9%, transparent); }
   /* The card's birth-sentence, shown on reveal: the word at home. */
   .card-ctx {
@@ -4081,10 +4090,12 @@ window.__op377(); })();</script>
 
   <div class="player-pill" id="playerPill" hidden role="group" aria-label="Listening"></div>
   <div class="legend" id="legend">
-    <span><span class="sw" style="background:var(--lvl1)"></span><span class="lvl-label" data-lvl="1">Level 1</span></span>
-    <span><span class="sw" style="background:var(--lvl2)"></span><span class="lvl-label" data-lvl="2">Level 2</span></span>
-    <span><span class="sw" style="background:var(--lvl3)"></span><span class="lvl-label" data-lvl="3">Level 3</span></span>
-    <span><span class="sw" style="background:var(--lvl4)"></span><span class="lvl-label" data-lvl="4">Level 4</span></span>
+    <span class="lv491"><span class="sw" style="background:var(--lvl1)"></span><span class="lvl-label" data-lvl="1">Level 1</span></span>
+    <span class="lv491"><span class="sw" style="background:var(--lvl2)"></span><span class="lvl-label" data-lvl="2">Level 2</span></span>
+    <span class="lv491"><span class="sw" style="background:var(--lvl3)"></span><span class="lvl-label" data-lvl="3">Level 3</span></span>
+    <span class="lv491"><span class="sw" style="background:var(--lvl4)"></span><span class="lvl-label" data-lvl="4">Level 4</span></span>
+    <span class="ul491"><i lang="ar" dir="rtl">كَلِمَة</i><span id="legUp491"></span></span>
+    <span class="ul491"><i class="far" lang="ar" dir="rtl">كَلِمَة</i><span id="legFar491"></span></span>
     <span id="legendHelp">Tap any word for meaning, صرف conjugation, إعراب &amp; grammar · tap ▶ to hear the sentence</span>
     <span id="legendVerify"></span>
   </div>
@@ -4276,7 +4287,8 @@ const L = {
         aboutChip:"About this text", aboutTitle:"About this text", aboutSource:"Where the Arabic comes from", aboutPending:"Machine-parsed and checked against the text's own parsing; scholarly review pending — the app says so until a reviewer signs it off.", aboutReviewed:"Scholarly review completed.", aboutNone:"This package carries no provenance note yet.",
         readCtrlTheme:"Page tint", rtAuto:"Auto", rtSepia:"Sepia", rtNight:"Night",
         readCtrlHint:"These apply to the reading column only — the app theme stays yours.",
-        readCtrlLayer:"Vowel marks", readCtrlSpeed:"Listening speed", readCtrlLevels:"Level underlines", readCtrlPaint:"Role colours", readCtrlTaqdir:"Estimated pronouns",
+        readCtrlLayer:"Vowel marks", readCtrlSpeed:"Listening speed", readCtrlLevels:"Underlines", ul491_new:"New words", ul491_all:"All words", ul491_off:"Off", ul491Bar:"Lines: {k}", ul491Up:"one level above yours", ul491Far:"two or more levels above",
+        ul491h_new:"Only words above your level that are not in your deck (no level chosen: above the story’s). Dotted: two or more levels above.", ul491h_all:"Every word, in the colour of its level. Green: in your deck.", ul491h_off:"No word is underlined.", readCtrlPaint:"Role colours", readCtrlTaqdir:"Estimated pronouns",
         laJinsFrame:"La of the genus", laJinsIsm:"its ism (mabni on fath)",
         laJinsKh:"its khabar",
         roughLbl:"Rough gloss:",
@@ -4728,7 +4740,8 @@ const L = {
         aboutChip:"Bu metin hakkında", aboutTitle:"Bu metin hakkında", aboutSource:"Arapça nereden geliyor", aboutPending:"Makine tahlili, metnin kendi irabıyla karşılaştırıldı; ilmî inceleme bekliyor — bir hoca onaylayana kadar uygulama bunu söyler.", aboutReviewed:"İlmî incelemesi tamamlandı.", aboutNone:"Bu paketin henüz bir kaynak notu yok.",
         readCtrlTheme:"Sayfa rengi", rtAuto:"Otomatik", rtSepia:"Sepya", rtNight:"Gece",
         readCtrlHint:"Yalnız okuma sütununa uygulanır — uygulama teması sizde kalır.",
-        readCtrlLayer:"Harekeler", readCtrlSpeed:"Dinleme hızı", readCtrlLevels:"Seviye çizgileri", readCtrlPaint:"Rol renkleri", readCtrlTaqdir:"Takdîrî zamirler",
+        readCtrlLayer:"Harekeler", readCtrlSpeed:"Dinleme hızı", readCtrlLevels:"Alt çizgiler", ul491_new:"Yeni kelimeler", ul491_all:"Bütün kelimeler", ul491_off:"Kapalı", ul491Bar:"Çizgi: {k}", ul491Up:"seviyenin bir üstü", ul491Far:"iki ya da daha çok üstü",
+        ul491h_new:"Yalnız seviyenin üstünde olan ve destende olmayan kelimeler (seviye seçmediysen hikâyeninki sayılır). Noktalı: iki ya da daha çok seviye üstü.", ul491h_all:"Her kelime, seviyesinin renginde. Yeşil: destende.", ul491h_off:"Hiçbir kelimenin altı çizilmez.", readCtrlPaint:"Rol renkleri", readCtrlTaqdir:"Takdîrî zamirler",
         laJinsFrame:"Cins lâ'sı", laJinsIsm:"ismi (fetha üzere mebnî)",
         laJinsKh:"haberi",
         roughLbl:"Kaba çeviri:",
@@ -5497,7 +5510,7 @@ function saved380(k){
 // ---------- state ----------
 const state = {
   layer: localStorage.getItem("qissa-layer") || "full",
-  underlines: true,
+  underlines: localStorage.getItem("qissa-underlines") !== "off", ulKind: localStorage.getItem("qissa-underlines") === "all" ? "all" : "new",   // (v491-DSA) shown or not; which: Ul491
   // Reading mode, the app's difficulty dial. easy: the whole sentence is
   // translated. medium: no sentence translation, but each word carries its
   // gloss underneath. hard: nothing but the Arabic — meaning only on a tap.
@@ -5816,6 +5829,23 @@ const ReviewNotes = {
     root.querySelectorAll("[data-rev-go]").forEach(b => b.addEventListener("click", () => { const [story, ch, sid] = b.dataset.revGo.split("|"); self.goto({ story, ch, sid }); }));
     root.querySelectorAll("[data-rev-del]").forEach(b => b.addEventListener("click", () => { const [story, ch, sid] = b.dataset.revDel.split("|"); const d = self.load(); delete d.notes[story + "/" + ch + ":" + sid]; self.save(d); openStats(); if (CUR) renderStory(); })); }
 };
+// v491-DSA BEGIN — THE UNDERLINES. 97.7 % of the shelf's words wore one, so it said nothing. Three kinds: «new» (anyone who never chose: a word above the
+// reader's level, or the story's when he has none, that is not in his deck), «all» (every word in its level's colour, the look before), «off».
+// state.underlines = shown now (a mode's preset may hide them for a while), state.ulKind = which; only the learner's own tap is written down.
+const Ul491 = {
+  KINDS: ["new", "all", "off"], KEY: "qissa-underlines",
+  saved(){ try { return localStorage.getItem(this.KEY) || ""; } catch (e) { return ""; } },
+  now(){ return state.underlines ? state.ulKind : "off"; },
+  base(){ return state.myLevel || (CUR && CUR.level) || 1; },
+  // the classes of a word's glossary entry: one level above, two or more above
+  marks(entry){ const d = entry && entry.level > 0 ? entry.level - this.base() : 0; return d >= 2 ? ["up491", "far491"] : d > 0 ? ["up491"] : []; },
+  set(k){ state.underlines = k !== "off"; if (k !== "off") state.ulKind = k; try { localStorage.setItem(this.KEY, k); } catch (e) {} this.paint(); },
+  paint(){ const U = ui(), k = this.now(); storyEl.classList.toggle("underlines", state.underlines); storyEl.classList.toggle("ul-all", state.ulKind === "all");
+    const b = document.getElementById("ulToggle"); if (b) { b.classList.toggle("on", state.underlines); b.textContent = U.ul491Bar.replace("{k}", U["ul491_" + k]); b.title = U["ul491h_" + k]; b.removeAttribute("aria-pressed"); }
+    const g = document.getElementById("legend"); if (g) g.dataset.ul = k;
+    for (const [id, t] of [["legUp491", U.ul491Up], ["legFar491", U.ul491Far]]) { const e = document.getElementById(id); if (e) e.textContent = t; } },
+};
+// v491-DSA END
 function renderStory(open362){
   if (!CUR) return;
   if (playAllActive) stopPlayAll(); // section elements are about to be replaced
@@ -5825,7 +5855,7 @@ function renderStory(open362){
   if (!open362 && WIN362.story === CUR.id) { let best = null; storyEl.querySelectorAll(".chapter-head").forEach(h => { const t = h.getBoundingClientRect().top; if (t <= 80) best = { n: h.dataset.ch, top: t }; }); keep362 = best; }
   WIN362.reset(); WIN362.story = null;
   storyEl.innerHTML = ""; shelf350();
-  storyEl.classList.toggle("underlines", state.underlines);
+  Ul491.paint();   // (v491-DSA)
   SENTENCE_FLAT = [];
   // The deck is visible while reading (LingQ's most-loved idea): a word
   // already saved wears its underline in the deck's green — the page itself
@@ -5886,7 +5916,7 @@ function renderStory(open362){
       } else {
         w.textContent = tok.s[layer];
       }
-      if (entry && entry.level > 0) w.dataset.lvl = levelBucket(entry.level);
+      if (entry && entry.level > 0) { w.dataset.lvl = levelBucket(entry.level); w.classList.add(...Ul491.marks(entry)); }   // (v491-DSA)
       const role = role372(tok);   // (v372-OOP) RoleEngine.of, kept by the line
       if (role) w.dataset.role = role;
       w.dataset.lex = tok.lex;
@@ -7131,8 +7161,10 @@ function openReadCtrls(){
       <div class="rc-group"><span class="ls-lbl">${U.voiceLbl}</span>${(() => { const vs = arabicVoices(); if (!vs.length) return `<span class="rc-voice-none">${escapeAttr(U.voiceNone)}</span>`;
         const want = localStorage.getItem("qissa-voice") || "";
         return `<select class="rc-voice" data-rcv aria-label="${escapeAttr(U.voiceLbl)}"><option value="">${escapeAttr(U.voiceAuto)}</option>${vs.map(v => `<option value="${escapeAttr(v.voiceURI)}"${want === v.voiceURI ? " selected" : ""}>${escapeAttr(v.name)} (${escapeAttr(v.lang)})</option>`).join("")}</select>`; })()}</div>
+      <div class="rc-group"><span class="ls-lbl">${U.readCtrlLevels}</span>
+        <div class="seg" role="group" aria-label="${escapeAttr(U.readCtrlLevels)}">${Ul491.KINDS.map(k => `<button data-ul491="${k}" class="${Ul491.now() === k ? "on" : ""}" aria-pressed="${Ul491.now() === k}">${U["ul491_" + k]}</button>`).join("")}</div>
+        <p class="rc-hint491">${U["ul491h_" + Ul491.now()]}</p></div>
       <div class="rc-group rc-toggles">
-        <button class="tbtn${state.underlines ? " on" : ""}" data-rct="ulToggle">${U.readCtrlLevels}</button>
         <button class="tbtn${state.roles ? " on" : ""}" data-rct="roleToggle">🎨 ${U.readCtrlPaint}</button>
         <button class="tbtn${state.taqdir ? " on" : ""}" data-rct="taqdirToggle"><span lang="ar">[هُوَ]</span> ${U.readCtrlTaqdir}</button>
       </div>
@@ -7146,6 +7178,7 @@ function openReadCtrls(){
       b.addEventListener("click", () => { const t = document.querySelector(`#speedSeg [data-rate="${b.dataset.rcr}"]`); if (t) t.click(); draw(); }));
     sheetInner.querySelectorAll("[data-rct]").forEach(b =>
       b.addEventListener("click", () => { const t = document.getElementById(b.dataset.rct); if (t) t.click(); draw(); }));
+    sheetInner.querySelectorAll("[data-ul491]").forEach(b => b.addEventListener("click", () => { Ul491.set(b.dataset.ul491); draw(); }));   // (v491-DSA)
     const vsel = sheetInner.querySelector("[data-rcv]"); if (vsel) vsel.addEventListener("change", () => { setVoice(vsel.value); draw(); });
     sheetInner.querySelectorAll("[data-ars]").forEach(b =>
       b.addEventListener("click", () => { setArSizeStep(parseInt(b.dataset.ars, 10)); draw(); }));
@@ -55629,12 +55662,7 @@ document.querySelectorAll(".controls .seg [data-layer]").forEach(b =>
     document.querySelectorAll(".controls .seg [data-layer]").forEach(x => x.classList.toggle("on", x === b));
     renderStory();
   }));
-document.getElementById("ulToggle").addEventListener("click", e => {
-  state.underlines = !state.underlines;
-  e.currentTarget.classList.toggle("on", state.underlines);
-  e.currentTarget.setAttribute("aria-pressed", state.underlines);
-  storyEl.classList.toggle("underlines", state.underlines);
-});
+document.getElementById("ulToggle").addEventListener("click", () => Ul491.set(Ul491.KINDS[(Ul491.KINDS.indexOf(Ul491.now()) + 1) % 3]));   // (v491-DSA) new → all → off
 // (wave 105) the design brief's three reading modes couple the dials: Easy = full tashkil, level lines, the translation;
 // Medium = smart tashkil with the lines; Hard = bare, no lines, no translation — a real book. The preset applies on the
 // learner's tap only; a stored mode never rewrites a stored layer, and each dial can still be moved on its own afterwards.
@@ -55643,12 +55671,7 @@ function applyModePreset105(m){
   const pr = MODE_PRESET105[m]; if (!pr) return;
   state.layer = pr.layer; localStorage.setItem("qissa-layer", pr.layer);
   document.querySelectorAll(".controls .seg [data-layer]").forEach(x => x.classList.toggle("on", x.dataset.layer === pr.layer));
-  if (state.underlines !== pr.underlines) {
-    state.underlines = pr.underlines;
-    const ul = document.getElementById("ulToggle");
-    if (ul) { ul.classList.toggle("on", pr.underlines); ul.setAttribute("aria-pressed", pr.underlines); }
-    storyEl.classList.toggle("underlines", pr.underlines);
-  }
+  state.underlines = pr.underlines && Ul491.saved() !== "off"; Ul491.paint();   // (v491-DSA) a mode shows the learner's own kind of line, and none where he turned them off
 }
 /* (v374-WEB) a word's own box is 30 px high in a 62 px line: a tap up to 9 px above or below it is that word's, as on any 44 px target */
 storyEl.addEventListener("click", e => { const l = e.target; if (!l.classList || !l.classList.contains("ar-line") || !e.isTrusted) return;
@@ -55677,7 +55700,7 @@ document.querySelectorAll("#uiLangSeg [data-ui]").forEach(b =>
     localStorage.setItem("qissa-lang", state.uiLang); document.documentElement.lang = state.uiLang;
     document.querySelectorAll("#uiLangSeg [data-ui]").forEach(x => x.classList.toggle("on", x === b));
     renderModeSeg();   // the mode labels are localized too
-    document.getElementById("refOpen").textContent = ui().grammarBtn; document.getElementById("ulToggle").textContent = ui().levels;
+    document.getElementById("refOpen").textContent = ui().grammarBtn; Ul491.paint();   // (v491-DSA)
 document.getElementById("conjOpen").textContent = ui().conjBtn; { const rt = document.getElementById("roleToggle"); if (rt) { rt.setAttribute("aria-label", ui().readCtrlPaint); rt.setAttribute("aria-pressed", String(!!state.roles)); } }
     document.getElementById("gamesOpen").textContent = ui().games;
     document.getElementById("searchOpen").textContent = ui().searchBtn;
@@ -55781,7 +55804,7 @@ document.querySelectorAll("#uiLangSeg [data-ui]").forEach(x => x.classList.toggl
 renderModeSeg();
 document.querySelectorAll("#speedSeg [data-rate]").forEach(x => x.classList.toggle("on", parseFloat(x.dataset.rate) === state.rate));
 document.querySelectorAll(".controls .seg [data-layer]").forEach(x => x.classList.toggle("on", x.dataset.layer === state.layer));
-document.getElementById("refOpen").textContent = ui().grammarBtn; document.getElementById("ulToggle").textContent = ui().levels;
+document.getElementById("refOpen").textContent = ui().grammarBtn; Ul491.paint();   // (v491-DSA)
 document.getElementById("conjOpen").textContent = ui().conjBtn; { const rt = document.getElementById("roleToggle"); if (rt) { rt.setAttribute("aria-label", ui().readCtrlPaint); rt.setAttribute("aria-pressed", String(!!state.roles)); } }
 document.getElementById("gamesOpen").textContent = ui().games;
     document.getElementById("searchOpen").textContent = ui().searchBtn;

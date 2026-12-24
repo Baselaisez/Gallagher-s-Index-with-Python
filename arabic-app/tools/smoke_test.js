@@ -12695,10 +12695,10 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
     const r1 = await p9.evaluate(() => ({ layer: state.layer, barOn: document.querySelector('.controls .seg [data-layer="smart"]').classList.contains('on'), sheetOn: document.querySelector('.sheet.show [data-rcl="smart"]').classList.contains('on') }));
     if (r1.layer !== 'smart' || !r1.barOn || !r1.sheetOn) throw new Error('the sheet did not drive the bar: ' + JSON.stringify(r1));
     await p9.locator('.sheet.show [data-rcl="full"]').click(); await p9.waitForTimeout(150);
-    await p9.locator('.sheet.show [data-rct="ulToggle"]').click(); await p9.waitForTimeout(150);
-    const r2 = await p9.evaluate(() => ({ layer: state.layer, ul: state.underlines, cls: storyEl.classList.contains('underlines') }));
-    if (r2.layer !== 'full' || r2.ul !== r2.cls) throw new Error('toggle through the sheet: ' + JSON.stringify(r2));
-    await p9.locator('.sheet.show [data-rct="ulToggle"]').click(); await p9.waitForTimeout(150);
+    // (v491-DSA) the underlines have three kinds, a segment of the sheet in place of the toggle: each tap changes the state, the class and the chosen button together
+    for (const k of ['off', 'all', 'new']) { await p9.locator(`.sheet.show [data-ul491="${k}"]`).click(); await p9.waitForTimeout(150);
+      const r2 = await p9.evaluate(() => ({ layer: state.layer, now: Ul491.now(), ul: state.underlines, cls: storyEl.classList.contains('underlines'), all: storyEl.classList.contains('ul-all'), on: document.querySelector('.sheet.show [data-ul491].on').dataset.ul491 }));
+      if (r2.layer !== 'full' || r2.now !== k || r2.on !== k || r2.ul !== r2.cls || r2.ul !== (k !== 'off') || (k !== 'off' && r2.all !== (k === 'all'))) throw new Error('the underlines through the sheet: ' + k + ' ' + JSON.stringify(r2)); }
     await ctx.close();
     const desk = await page.evaluate(() => { const vis = id => { const e = document.getElementById(id); return !!(e && e.offsetParent); }; return { speed: vis('speedSeg') || document.body.classList.contains('lib-mode'), aa: vis('readCtrlBtn') }; });
     if (desk.aa) throw new Error('the Aa bar button must not show on the desktop');
@@ -27580,7 +27580,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
           document.querySelectorAll('#story .word')[1].click(); await W(500); const x = box(document.getElementById('sheetClose')), top = document.querySelector('.ws-top'), main = document.querySelector('.ws-main'); o.head = box(main).right > x.left && box(main).top >= x.bottom - 4 && box(top).right <= x.left + 1; closeSheet(); await W(400);
           conjState.lab = 'qawaid'; openConjugator(); await W(500); const q = document.getElementById('qawaidIn'); o.ph = q ? getComputedStyle(q, '::placeholder').letterSpacing : 'none'; closeSheet(); return o; });
         if (r.on || r.pill) bad.push(lang + ': Late374 is not inert in the one-file reader'); if (r.ui !== lang || r.lang !== lang) bad.push(lang + ': the entrance page\'s language is not taken: ' + r.ui + '/' + r.lang);
-        if (r.seg !== 'English/Türkçe' || r.ul !== (lang === 'tr' ? 'Seviye' : 'Levels')) bad.push(lang + ': labels ' + r.seg + ' ' + r.ul); if (!r.levels) bad.push(lang + ': the six levels are not on the first screen'); if (!r.wide || !r.head) bad.push(lang + ': the head stands narrow beside the close button ' + JSON.stringify(r));
+        if (r.seg !== 'English/Türkçe' || r.ul !== (lang === 'tr' ? 'Çizgi: Yeni kelimeler' : 'Lines: New words')/* (v491-DSA) the button names the kind of underline it shows, no longer «Levels» */) bad.push(lang + ': labels ' + r.seg + ' ' + r.ul); if (!r.levels) bad.push(lang + ': the six levels are not on the first screen'); if (!r.wide || !r.head) bad.push(lang + ': the head stands narrow beside the close button ' + JSON.stringify(r));
         if (Math.min(r.langTap, r.modeTap, r.chTap) < 43) bad.push(lang + ': taps under 44 px ' + [r.langTap, r.modeTap, r.chTap]); if (!/^(normal|0px)$/.test(r.ph)) bad.push(lang + ': the lab hint is letter-spaced ' + r.ph);
       }
       if (errs.length) bad.push(errs.slice(0, 3).join(' | '));
@@ -28896,6 +28896,31 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     const w = fs.readFileSync(R('prototype/welcome.html'), 'utf8'); for (const f of files) if (!w.includes('url("fonts/' + f + '")')) bad.push('the entrance page does not name ' + f);
     if (!/SIL OPEN FONT LICENSE Version 1\.1/.test(fs.readFileSync(R('prototype/fonts/OFL-' + id + '.txt'), 'utf8')) || !fs.readFileSync(R('COPYRIGHT.md'), 'utf8').includes(family)) bad.push('the licence');
     if (bad.length) throw new Error(bad.join(' | ')); console.log('      ' + family + ': ' + want.filter(ar).length + ' Arabic code points of the shelf, all drawn; ' + bytes + ' bytes in two weights');
+  });
+  await check('v491-DSA underlines — «new» for who never chose: a line only under a word above the reader\'s level (the story\'s when he has none) that is not in his deck, dotted from two levels above; over the shelf 97.7 % of the words wore a line, now at most 45 / 15 / 9 / 8 % in the stories of levels 1–4, each read at its own level; «all» is the look before, «off» stays off through a change of mode and a new visit; a change turns classes only, never the text; the line stands .46 of the size under the words, in the roles\' colours too', async () => {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    try {
+      await ctx.addInitScript(() => { window.__QISSA_RENDER_SYNC = true; window.__QISSA_QUIET_OFF = true; localStorage.setItem('qissa-welcomed', '1'); });
+      const p = await ctx.newPage(), up = () => p.waitForFunction(() => typeof STORIES !== 'undefined' && document.querySelector('.lib-card:not(.skel)') && !document.body.classList.contains('data-pending'), null, { timeout: 180000 }); await p.goto(url); await up();
+      const r = await p.evaluate(() => { const o = { kind: Ul491.now(), share: {} }, st0 = STORIES.find(s => s.id === 'musa-wa-firawn'), line = w => { const f = e => getComputedStyle(e), t = w.classList.contains('stacked') ? w.querySelector('.w-ar') : w; return f(t).textDecorationLine === 'underline' ? f(t).textDecorationStyle : ''; };
+        let n = 0, any = 0; const cnt = {}; for (const st of STORIES) { const c0 = cnt[st.level] = cnt[st.level] || [0, 0]; for (const c of st.chapters) for (const s of c.sentences) for (const t of s.tokens) { const e = st.glossary[t.lex]; n++; c0[0]++; if (e && e.level > 0) any++; if (e && e.level > st.level) c0[1]++; } }
+        o.share = [any / n, ...[1, 2, 3, 4].map(k => cnt[k][1] / cnt[k][0])].map(x => +(100 * x).toFixed(1));
+        const read = () => { const ws = [...document.querySelectorAll('#story .word')]; let wrong = 0, lines = 0, dots = 0; const base = state.myLevel || CUR.level; ws.forEach(w => { const e = GLOSSARY[w.dataset.lex], d = e && e.level > 0 ? e.level - base : 0, want = w.classList.contains('in-deck') || d <= 0 ? '' : d >= 2 ? 'dotted' : 'solid', got = line(w); if (got !== want) wrong++; if (got) lines++; if (got === 'dotted') dots++; }); return { n: ws.length, wrong, lines, dots }; };
+        openStory(st0); o.own = read(); const html = () => [...document.querySelectorAll('#story .word')].map(w => w.textContent).join('|'), t0 = html(), px = () => { const c = getComputedStyle(document.querySelector('#story .word')); return +(parseFloat(c.textUnderlineOffset) / parseFloat(c.fontSize)).toFixed(2); }; o.off = [px()];
+        state.myLevel = 2; openStory(st0); o.one = read(); document.querySelector('#modeSeg [data-mode="medium"]').click(); o.medium = read(); document.querySelector('#modeSeg [data-mode="easy"]').click();
+        { const w = [...document.querySelectorAll('#story .word.up491')][0], lex = w.dataset.lex; w.classList.add('in-deck'); o.deck = line(w); w.classList.remove('in-deck'); }
+        const nodes = [...document.querySelectorAll('#story .word')]; Ul491.set('all'); o.all = [nodes.filter(w => w.dataset.lvl && line(w) === 'solid').length === nodes.filter(w => w.dataset.lvl).length, nodes.every(w => w.isConnected), html() === t0];
+        document.body.classList.add('role-mode'); o.off.push(px()); Ul491.set('new'); { const rw = nodes.filter(w => w.dataset.role); o.roles = rw.length > 0 && rw.every(w => getComputedStyle(w).textDecorationLine === 'underline'); } document.body.classList.remove('role-mode');
+        document.querySelector('#modeSeg [data-mode="hard"]').click(); o.hard = [Ul491.now(), localStorage.getItem('qissa-underlines')]; document.querySelector('#modeSeg [data-mode="easy"]').click(); o.easy = Ul491.now();
+        Ul491.set('off'); document.querySelector('#modeSeg [data-mode="medium"]').click(); document.querySelector('#modeSeg [data-mode="easy"]').click(); o.kept = [Ul491.now(), nodes.length && [...document.querySelectorAll('#story .word')].filter(w => line(w)).length];
+        const b = document.getElementById('ulToggle'); o.bar = []; for (let i = 0; i < 3; i++) { b.click(); o.bar.push(Ul491.now()); } o.label = b.textContent === ui().ul491Bar.replace('{k}', ui().ul491_off); o.tr = ['ul491_new', 'ul491_all', 'ul491_off', 'ul491h_new', 'ul491h_all', 'ul491h_off', 'ul491Up', 'ul491Far', 'ul491Bar'].filter(k => !L.en[k] || !L.tr[k] || L.en[k] === L.tr[k]); return o; });
+      await p.reload(); await up(); const again = await p.evaluate(() => { openStory(STORIES[0]); return [Ul491.now(), storyEl.classList.contains('underlines')]; });
+      const bad = []; if (r.kind !== 'new') bad.push('first visit: ' + r.kind); [100, 45, 15, 9, 8].forEach((m, i) => { if (r.share[i] > m) bad.push('share ' + i + ': ' + r.share[i] + ' %'); });
+      if (r.own.wrong || r.one.wrong || r.medium.wrong || !r.one.lines || !r.own.dots || !(r.one.lines < r.own.lines) || r.medium.lines !== r.one.lines) bad.push('the marked words: ' + JSON.stringify([r.own, r.one, r.medium]));
+      if (r.deck !== '') bad.push('a word of the deck keeps its line'); if (JSON.stringify(r.all) !== '[true,true,true]') bad.push('«all»: ' + JSON.stringify(r.all)); if (r.off.some(x => x < 0.45)) bad.push('the distance: ' + r.off); if (!r.roles) bad.push('the roles lost their lines');
+      if (r.hard[0] !== 'off' || r.hard[1] !== 'new' || r.easy !== 'new' || r.kept[0] !== 'off' || r.kept[1] !== 0) bad.push('modes: ' + JSON.stringify([r.hard, r.easy, r.kept])); if (r.bar.join() !== 'new,all,off' || !r.label || r.tr.length) bad.push('the bar: ' + JSON.stringify([r.bar, r.label, r.tr])); if (JSON.stringify(again) !== '["off",false]') bad.push('a new visit: ' + JSON.stringify(again));
+      if (bad.length) throw new Error(bad.join(' | ')); console.log('      words that wear a line: ' + r.share[0] + ' % (all) → ' + r.share.slice(1).join(' / ') + ' % in the stories of levels 1–4, read at their own level');
+    } finally { await ctx.close(); }
   });
   // <<< v491-DSA
   await check('no JS errors on page', async () => {
