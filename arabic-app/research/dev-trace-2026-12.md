@@ -2762,3 +2762,14 @@ The push of v488 is made together with this entry; GitHub's run stands in the ne
 - **Judged**: 27 new disagreements of the case engine with authored lines (22 E, 5 K); the rate 1.405 % → 1.365 %. One is a real loss against v488: «قَدَمَ» in Iẓhār 56:s1. Old readings sample: right 2,217 → 2,222 of 2,644.
 - **Not done yet**: the speed pass, the inventory, the web bundle tests, the screens, the push. v490's five jobs wait behind it (the balāgha branch is merged on tmp/v490, untested in a browser).
 - **Waiting on people**: the owner's Colab result (edu2_sonuc.zip); the lists named in the earlier entries.
+
+## 2026-12-24 12:31 UTC — v489's whole suite down to two measuring faults; the speed pass shows five reds
+
+- **Owner since the last entry**: «Ok, go on and finish the remaining tasks for v490 except the fourth training tour. It is ok». So v490 is the five remaining jobs, after v489 is green.
+- **Running**: v489's speed pass in /home/user/q-int378 (tmp/v489 bdc62f89, not pushed), scratch int377/v489. No agent runs. The site stands on v486.
+- **Refit and records** of v489 were made anew on 265 stories. Two unit tests went red on them (the Tawkid twin looked for «اشاره», the line writes «اشارة»); the twin is mended, 289 pass. The 10:42 entry's «289 pass» was true of the older records only.
+- **Whole run w8** without the speed pass: 797 checks, 795 pass, 2 red. Both were faults of the check: in one, six right and two wrong answers can give back exactly the rating they began with; in the other the button was taken from a list a second drawing replaced. Both now set their own start or wait; both pass.
+- **Speed pass, not finished**: 32 pass, 5 red so far: v341 keystroke 18.5 ms (15), v343 root lab 5,311 ms, v362 jump 95 ms (70), v368-D card row 60 ms (50), and v368-ML noun-or-verb arbiter 88 of 104 right. Causes not looked at yet.
+- **v490**: worse380 and sui377 merged on tmp/v490 (f9414273), rul376 on trial (tmp/v490r f6b0cde3). On the retired role set the grammar books' rules give first choice 3,163 → 3,210 bare and 3,416 → 3,506 vowelled, certain and wrong unchanged (1, 5); about 100 single words got worse and are to be read.
+- **A warning**: tmp/v490 without those rules stands at 3,163 / 3,713 bare where v489 stood at 3,180 / 3,763. Something merged there loses places; the cause is open.
+- **Waiting on people**: the owner's Colab result (edu2_sonuc.zip); the lists named in the earlier entries.
