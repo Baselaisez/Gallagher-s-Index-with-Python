@@ -23885,6 +23885,17 @@ day's work. Eleven from Kalīla wa-Dimna, one from Akhbār al-Ḥamqā; same rul
 - **The pictures, rewritten without loss.** 179 SVGs, six of them (goose, hotbowl, keptbox, pearls, plot, target) then given back their old text, because Chromium drew their joined paths up to 53 of 255 differently: compare in Chromium, not only in another renderer. What was done: whole discs as `<circle>`, neighbours of one paint joined, unused root attributes dropped; each kept only if the picture is the same (2 of 255 at most) at every width the page uses, at scale 2 and 3, light and dark.
 **Checks**: «v376-STO» (stage one), «v377-STO» (stage two), «v378-STO» (the second serial), «v379-STO» twice (round 379's twelve tales; the seven passages and their table).
 
+### v380-STO — nine received tales of relief, wit, giving and learning (night of 2026-12-23)
+- **On the shelf «akhbār», all Level 3** (sentences / words, measured index): al-Tanūkhī `faraj-al-arabiyya-wa-al-barad` 14/54 2.53, `faraj-al-kis-wa-al-sariya` 17/74 2.70, `faraj-al-qurud-wa-al-qalanis` 21/123 3.14; Ibn Qutayba
+  `uyun-umar-wa-al-hulla` 11/87 2.92; Ibn ʿAbd Rabbih `uyun-al-mansur-wa-azhar` 33/210 3.19 (2 chapters); al-Ibshīhī `uyun-ibn-jafar-wa-al-ghulam` 18/139 2.95; al-Khaṭīb `ilm-hushaym-wa-ibn-asim` 25/159 2.72;
+  Ibn ʿAbd al-Barr `ilm-ibn-abbas-ala-al-bab` 21/159 3.03; al-Damīrī `ilm-al-qubbara-wa-al-khisal` 22/148 3.18. Books and pages: `research/sources/README.md`, list `research/stories380.json`.
+- **Sentences are cut at the print's pauses**: a tale of long periods measures a level higher with the same words (al-Manṣūr: 3.55 in 25 sentences, 3.19 in 33).
+- **Letters corrected: 3** («سليمان» → «سَلْمَانُ» twice, «وأنه» → «وَإِنَّهُ»), witnesses in the `-witness.txt` files. **Printed vowels changed: 4**, each named in the note with its witness; the one that needs the hoca is «مِنْ تَرَى» → «مَنْ تَرَى».
+- **For the hoca**: `research/hoca-stories-sto380.md`, 51 points in Turkish; first of all whether the tale of Azhar (a joke on an unanswered prayer) and the two reports on Companions without a chain stay on the shelf.
+- **Kits**: `faraj380_common.py`, `uyun380_common.py`, `ilm380_common.py`, each on top of `stories376_common.py`; edit the author scripts, not the JSON. 43 new glossary keys, none taken twice.
+- **Pictures**: nine new covers (hailfield, pillarpurse, monkeycaps, minbarcloth, fourpurses, dogloaves, inkroad, cloakstep, larkpearl), 7,918 B.
+- **The shelf's rule** (`LIB_SOURCES` › «akhbar» in `prototype/reader.html`) needs `faraj-|uyun-|ilm-`. The check «v380-STO» fails without it.
+
 - **The owner's rule for this shelf.** «Fiqh texts has to be the authority texts of Classic Hanafi School like al-Hidayah or Mukhtar kind of». No more tellings from al-Ṣaymarī, Wakīʿ or Ibn Nujaym's riddles come here; a text about a jurist goes to the story shelf.
 - **Stage three, the authority texts with their reasons.** Eight packages, 914 tokens. al-Marghīnānī, al-Hidāya (Shamela 11820; the vowelled witness is al-ʿInāya, 9403): `fiqh-hidaya-niyyat-al-wudu` L5 132 w ·
   `fiqh-hidaya-waqt-al-zuhr` («ظِلٌّ أَمْ ظِلَّانِ؟») L4 94 w · `fiqh-hidaya-khata-al-zakat` L5 112 w · `fiqh-hidaya-al-luqata` L5 125 w · `fiqh-hidaya-al-wadia` L6 123 w · `fiqh-hidaya-al-ariya` L5 112 w.

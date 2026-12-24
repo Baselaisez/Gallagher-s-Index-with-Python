@@ -1,0 +1,856 @@
+{
+ "entries": {
+  "abadan": {
+   "lemma": "أَبَدًا",
+   "root": "أ ب د",
+   "pos": "noun",
+   "gloss": {
+    "en": "ever, never (with negation)",
+    "tr": "asla, ebediyen"
+   },
+   "level": 2
+  },
+  "abd": {
+   "lemma": "عَبْد",
+   "pos": "noun",
+   "gloss": {
+    "en": "servant, slave",
+    "tr": "kul; abd"
+   },
+   "level": 1,
+   "root": "ع ب د"
+  },
+  "akala": {
+   "lemma": "أَكَلَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to eat",
+    "tr": "yemek"
+   },
+   "level": 1,
+   "root": "أ ك ل",
+   "form": "I"
+  },
+  "ala": {
+   "lemma": "عَلَى",
+   "pos": "prep",
+   "gloss": {
+    "en": "on, upon",
+    "tr": "üzerine, üzere"
+   },
+   "level": 1
+  },
+  "alat": {
+   "lemma": "آلَة",
+   "pos": "noun",
+   "gloss": {
+    "en": "a tool; here the tools of the garden (pl. آلَات)",
+    "tr": "alet; burada bahçenin aletleri (çoğ. آلَات)"
+   },
+   "level": 3,
+   "root": "أ و ل",
+   "plural": "آلَات"
+  },
+  "allah": {
+   "lemma": "اللَّه",
+   "pos": "propn",
+   "gloss": {
+    "en": "Allah",
+    "tr": "Allah"
+   },
+   "level": 0
+  },
+  "an": {
+   "lemma": "عَنْ",
+   "pos": "prep",
+   "gloss": {
+    "en": "from, about",
+    "tr": "-den; hakkında"
+   },
+   "level": 1
+  },
+  "an-masdariyya": {
+   "lemma": "أَنْ",
+   "pos": "part",
+   "gloss": {
+    "en": "that (masdar-maker, governs nasb)",
+    "tr": "-mesi (masdariyye, nasbeder)"
+   },
+   "level": 3
+  },
+  "ana": {
+   "lemma": "أَنَا",
+   "pos": "pron",
+   "gloss": {
+    "en": "I (detached)",
+    "tr": "ben (munfasıl)"
+   },
+   "level": 1
+  },
+  "anta": {
+   "lemma": "أَنْتَ",
+   "pos": "pron",
+   "gloss": {
+    "en": "you (masc. sg., detached)",
+    "tr": "sen (munfasıl, eril)"
+   },
+   "level": 1
+  },
+  "ard": {
+   "lemma": "أَرْض",
+   "root": "أ ر ض",
+   "pos": "noun",
+   "plural": "أَرَاضٍ",
+   "gloss": {
+    "en": "land, earth",
+    "tr": "arazi, yer"
+   },
+   "level": 1
+  },
+  "askha": {
+   "lemma": "أَسْخَى",
+   "root": "س خ و",
+   "pos": "noun",
+   "gloss": {
+    "en": "more generous, most generous (comparative of سَخِيّ)",
+    "tr": "daha cömert, en cömert (سَخِيّ'in ism-i tafdîli)"
+   },
+   "level": 3
+  },
+  "aswad": {
+   "lemma": "أَسْوَد",
+   "pos": "noun",
+   "gloss": {
+    "en": "black (adjective; the colour-أَفْعَل; diptote)",
+    "tr": "siyah (renk أَفْعَل'i; gayr-i munsarif)"
+   },
+   "level": 2,
+   "root": "س و د"
+  },
+  "ata": {
+   "lemma": "أَتَى",
+   "root": "أ ت ي",
+   "pos": "verb",
+   "form": "I",
+   "gloss": {
+    "en": "to come; أُتِيَ بِهِ: it was brought",
+    "tr": "gelmek; أُتِيَ بِهِ: getirildi"
+   },
+   "level": 2
+  },
+  "ataqa-free": {
+   "lemma": "أَعْتَقَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to free a slave (Form IV)",
+    "tr": "köle âzâd etmek"
+   },
+   "level": 5,
+   "root": "ع ت ق",
+   "bab": "IV"
+  },
+  "athara-prefer": {
+   "lemma": "آثَرَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to prefer, to give preference (Form IV; آثَرَكَ عَلَيْنَا = preferred you over us)",
+    "tr": "tercih etmek, üstün tutmak (if'âl bâbı)"
+   },
+   "level": 3,
+   "root": "أ ث ر",
+   "form": "IV"
+  },
+  "baid": {
+   "lemma": "بَعِيد",
+   "pos": "noun",
+   "gloss": {
+    "en": "far, distant",
+    "tr": "uzak; baîd"
+   },
+   "level": 2,
+   "root": "ب ع د"
+  },
+  "bakhila": {
+   "lemma": "بَخِلَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to be stingy",
+    "tr": "cimrilik etmek"
+   },
+   "level": 3,
+   "root": "ب خ ل",
+   "form": "I"
+  },
+  "bi": {
+   "lemma": "بِ",
+   "pos": "prep",
+   "gloss": {
+    "en": "with, by",
+    "tr": "ile"
+   },
+   "level": 1
+  },
+  "dakhala": {
+   "lemma": "دَخَلَ",
+   "root": "د خ ل",
+   "pos": "verb",
+   "form": "I",
+   "gloss": {
+    "en": "to enter",
+    "tr": "girmek"
+   },
+   "level": 1
+  },
+  "dana": {
+   "lemma": "دَنَا",
+   "root": "د ن و",
+   "pos": "verb",
+   "form": "I",
+   "gloss": {
+    "en": "to draw near (مِن: to)",
+    "tr": "yaklaşmak"
+   },
+   "level": 3
+  },
+  "daya-estate": {
+   "lemma": "ضَيْعَة",
+   "root": "ض ي ع",
+   "pos": "noun",
+   "gloss": {
+    "en": "an estate, a piece of farm land (pl. ضِيَاع)",
+    "tr": "çiftlik, arazi (çoğ. ضِيَاع)"
+   },
+   "level": 4
+  },
+  "dhalika": {
+   "lemma": "ذَلِكَ",
+   "pos": "pron",
+   "gloss": {
+    "en": "that (masc.)",
+    "tr": "şu; o (eril)"
+   },
+   "level": 1
+  },
+  "fa": {
+   "lemma": "فَ",
+   "pos": "conj",
+   "gloss": {
+    "en": "so, for (fa)",
+    "tr": "böylece; zira (fâ)"
+   },
+   "level": 1
+  },
+  "fi": {
+   "lemma": "فِي",
+   "pos": "prep",
+   "gloss": {
+    "en": "in",
+    "tr": "içinde, -de"
+   },
+   "level": 1
+  },
+  "ghulam": {
+   "lemma": "غُلَام",
+   "pos": "noun",
+   "gloss": {
+    "en": "a young servant, here a slave; a boy",
+    "tr": "genç hizmetçi, burada köle; oğlan"
+   },
+   "level": 3,
+   "root": "غ ل م",
+   "plural": "غِلْمَان"
+  },
+  "hadha": {
+   "lemma": "هَذَا",
+   "pos": "pron",
+   "gloss": {
+    "en": "this (masc.)",
+    "tr": "bu (eril)"
+   },
+   "level": 1
+  },
+  "hait": {
+   "lemma": "حَائِط",
+   "root": "ح و ط",
+   "pos": "noun",
+   "gloss": {
+    "en": "a walled garden of palms; a wall",
+    "tr": "etrafı çevrili hurma bahçesi; duvar"
+   },
+   "level": 2
+  },
+  "hiya": {
+   "lemma": "هِيَ",
+   "pos": "pron",
+   "gloss": {
+    "en": "she, it (detached)",
+    "tr": "o (müennes, munfasıl)"
+   },
+   "level": 1
+  },
+  "huwa": {
+   "lemma": "هُوَ",
+   "pos": "pron",
+   "gloss": {
+    "en": "he",
+    "tr": "o"
+   },
+   "level": 1
+  },
+  "ibn-bn": {
+   "lemma": "بْن",
+   "pos": "noun",
+   "gloss": {
+    "en": "son of (between two names)",
+    "tr": "oğlu (iki isim arasında)"
+   },
+   "level": 3,
+   "root": "ب ن و"
+  },
+  "ila": {
+   "lemma": "إِلَى",
+   "pos": "prep",
+   "gloss": {
+    "en": "to, towards",
+    "tr": "-e, -e doğru"
+   },
+   "level": 1
+  },
+  "in-shartiyya": {
+   "lemma": "إِنْ",
+   "pos": "part",
+   "gloss": {
+    "en": "if (conditional, governs jazm)",
+    "tr": "eğer (câzim şart harfi)"
+   },
+   "level": 2
+  },
+  "inna": {
+   "lemma": "إِنَّ",
+   "pos": "part",
+   "gloss": {
+    "en": "truly, indeed (governs like a verb)",
+    "tr": "şüphesiz, muhakkak (fiil gibi amel eder)"
+   },
+   "level": 2
+  },
+  "ishtara": {
+   "lemma": "اشْتَرَى",
+   "pos": "verb",
+   "gloss": {
+    "en": "to buy",
+    "tr": "satın almak"
+   },
+   "level": 2,
+   "root": "ش ر ي"
+  },
+  "istazama": {
+   "lemma": "اِسْتَعْظَمَ",
+   "root": "ع ظ م",
+   "pos": "verb",
+   "form": "X",
+   "gloss": {
+    "en": "to think something great (Form X)",
+    "tr": "büyük bulmak, büyük görmek (istif'âl bâbı)"
+   },
+   "level": 4
+  },
+  "jaa": {
+   "lemma": "جَاءَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to come; (with ba) to bring",
+    "tr": "gelmek; (bâ ile) getirmek"
+   },
+   "level": 1,
+   "root": "ج ي أ"
+  },
+  "jada": {
+   "lemma": "جَادَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to be generous, to give freely",
+    "tr": "cömert davranmak, cömertçe vermek"
+   },
+   "level": 2,
+   "root": "ج و د",
+   "form": "I"
+  },
+  "jafar": {
+   "lemma": "جَعْفَر",
+   "pos": "propn",
+   "gloss": {
+    "en": "Jaʿfar — here Jaʿfar ibn Abī Ṭālib, the father of ʿAbd Allāh",
+    "tr": "Ca'fer — burada Abdullah'ın babası Ca'fer b. Ebî Tâlib"
+   },
+   "level": 5
+  },
+  "jai": {
+   "lemma": "جَائِع",
+   "pos": "noun",
+   "gloss": {
+    "en": "hungry (ism fa'il of جَاعَ)",
+    "tr": "aç (جَاعَ'nın ism-i fâili)"
+   },
+   "level": 2,
+   "root": "ج و ع"
+  },
+  "kalb": {
+   "lemma": "كَلْب",
+   "pos": "noun",
+   "gloss": {
+    "en": "a dog",
+    "tr": "köpek"
+   },
+   "level": 1,
+   "root": "ك ل ب",
+   "plural": "كِلَاب"
+  },
+  "kam": {
+   "lemma": "كَمْ",
+   "pos": "pron",
+   "gloss": {
+    "en": "how much? how many? (a question noun)",
+    "tr": "ne kadar? kaç? (soru ismi)"
+   },
+   "level": 3
+  },
+  "kana": {
+   "lemma": "كَانَ",
+   "root": "ك و ن",
+   "pos": "verb",
+   "form": "I",
+   "gloss": {
+    "en": "to be (defective verb)",
+    "tr": "olmak (nâkıs fiil)"
+   },
+   "level": 2
+  },
+  "kariha": {
+   "lemma": "كَرِهَ",
+   "root": "ك ر هـ",
+   "pos": "verb",
+   "form": "I",
+   "gloss": {
+    "en": "to dislike, not to want",
+    "tr": "hoşlanmamak, istememek"
+   },
+   "level": 2
+  },
+  "kharaja": {
+   "lemma": "خَرَجَ",
+   "root": "خ ر ج",
+   "pos": "verb",
+   "gloss": {
+    "en": "to go out, pass beyond",
+    "tr": "çıkmak"
+   },
+   "level": 2
+  },
+  "kull": {
+   "lemma": "كُلّ",
+   "root": "ك ل ل",
+   "pos": "noun",
+   "gloss": {
+    "en": "every, all",
+    "tr": "her, bütün"
+   },
+   "level": 1
+  },
+  "la-ibtida": {
+   "lemma": "لَ",
+   "pos": "part",
+   "gloss": {
+    "en": "the lam of emphasis (lam al-ibtida', sliding onto inna's khabar)",
+    "tr": "te'kîd lâmı (lâm-ı ibtidâ, innenin haberine kayar)"
+   },
+   "level": 4
+  },
+  "la-nafiya": {
+   "lemma": "لَا",
+   "pos": "part",
+   "gloss": {
+    "en": "no; not",
+    "tr": "hayır; değil"
+   },
+   "level": 1
+  },
+  "lama": {
+   "lemma": "لَامَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to blame (hollow; لَامَ يَلُومُ)",
+    "tr": "kınamak (ecvef; lâme yelûmu)"
+   },
+   "level": 3,
+   "root": "ل و م"
+  },
+  "li": {
+   "lemma": "لِ",
+   "pos": "prep",
+   "gloss": {
+    "en": "for, to",
+    "tr": "için; -e"
+   },
+   "level": 1
+  },
+  "lima": {
+   "lemma": "لِمَ",
+   "pos": "pron",
+   "gloss": {
+    "en": "why? — li + the question mā, its alif dropped (لِمَ)",
+    "tr": "niçin? — li + soru mâ'sı; elifi düşmüş (لِمَ)"
+   },
+   "level": 1
+  },
+  "ma-istifham": {
+   "lemma": "مَا (الاِسْتِفْهَامِيَّة)",
+   "pos": "pron",
+   "gloss": {
+    "en": "what? (interrogative ma)",
+    "tr": "ne? (istifhâm mâsı)"
+   },
+   "level": 3
+  },
+  "ma-mawsula": {
+   "lemma": "مَا (الْمَوْصُولَة)",
+   "pos": "pron",
+   "gloss": {
+    "en": "that which, what",
+    "tr": "olan şey, -dığı şey"
+   },
+   "level": 3
+  },
+  "ma-nafiya": {
+   "lemma": "مَا (النَّافِيَة)",
+   "pos": "part",
+   "gloss": {
+    "en": "not (negating ma)",
+    "tr": "değil (nefy edatı)"
+   },
+   "level": 2
+  },
+  "masafa": {
+   "lemma": "مَسَافَة",
+   "pos": "noun",
+   "gloss": {
+    "en": "distance",
+    "tr": "mesafe"
+   },
+   "level": 2,
+   "root": "س و ف"
+  },
+  "min": {
+   "lemma": "مِنْ",
+   "pos": "prep",
+   "gloss": {
+    "en": "from; than (with ism tafdil)",
+    "tr": "-den; -den daha (ism-i tafdîl ile)"
+   },
+   "level": 1
+  },
+  "nakhil": {
+   "lemma": "نَخِيل",
+   "pos": "noun",
+   "gloss": {
+    "en": "palm trees (a collective)",
+    "tr": "hurma ağaçları (cins ismi)"
+   },
+   "level": 1,
+   "root": "ن خ ل"
+  },
+  "nazala": {
+   "lemma": "نَزَلَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to stop and stay at a place; to come down",
+    "tr": "bir yerde konaklamak; inmek"
+   },
+   "level": 2,
+   "root": "ن ز ل",
+   "form": "I"
+  },
+  "nazara": {
+   "lemma": "نَظَرَ",
+   "root": "ن ظ ر",
+   "pos": "verb",
+   "form": "I",
+   "gloss": {
+    "en": "to look (at)",
+    "tr": "bakmak"
+   },
+   "level": 1
+  },
+  "pron-1p": {
+   "lemma": "نَا",
+   "pos": "pron",
+   "gloss": {
+    "en": "we, us (attached)",
+    "tr": "biz (muttasıl)"
+   },
+   "level": 1
+  },
+  "pron-1s": {
+   "lemma": "ـي",
+   "pos": "pron",
+   "gloss": {
+    "en": "my (attached pronoun)",
+    "tr": "benim (bitişik zamir)"
+   },
+   "level": 1
+  },
+  "pron-2ms": {
+   "lemma": "كَ",
+   "pos": "pron",
+   "gloss": {
+    "en": "you (masc. sg., attached)",
+    "tr": "sen/senin (muttasıl, eril)"
+   },
+   "level": 1
+  },
+  "pron-3d": {
+   "lemma": "هُمَا",
+   "pos": "pron",
+   "gloss": {
+    "en": "the two of them (dual pronoun)",
+    "tr": "onlar ikisi (tesniye zamîri)"
+   },
+   "level": 2
+  },
+  "pron-3ms": {
+   "lemma": "ـهُ",
+   "pos": "pron",
+   "gloss": {
+    "en": "his / its (attached pronoun)",
+    "tr": "onun (bitişik zamir)"
+   },
+   "level": 1
+  },
+  "qala": {
+   "lemma": "قَالَ",
+   "root": "ق و ل",
+   "pos": "verb",
+   "form": "I",
+   "gloss": {
+    "en": "to say",
+    "tr": "demek"
+   },
+   "level": 1
+  },
+  "qama": {
+   "lemma": "قَامَ",
+   "root": "ق و م",
+   "pos": "verb",
+   "form": "I",
+   "gloss": {
+    "en": "to look after (قَامَ عَلَيْهِ); to stand",
+    "tr": "bakmak, ilgilenmek (قَامَ عَلَيْهِ); ayağa kalkmak"
+   },
+   "level": 2
+  },
+  "qawm": {
+   "lemma": "قَوْم",
+   "pos": "noun",
+   "gloss": {
+    "en": "a people, a group",
+    "tr": "kavim, topluluk"
+   },
+   "level": 2,
+   "root": "ق و م"
+  },
+  "qurs": {
+   "lemma": "قُرْص",
+   "root": "ق ر ص",
+   "pos": "noun",
+   "gloss": {
+    "en": "a round flat loaf of bread",
+    "tr": "yuvarlak yassı ekmek, pide"
+   },
+   "level": 4
+  },
+  "qut": {
+   "lemma": "قُوت",
+   "pos": "noun",
+   "gloss": {
+    "en": "sustenance, food",
+    "tr": "azık, gıda"
+   },
+   "level": 4,
+   "root": "ق و ت"
+  },
+  "raa": {
+   "lemma": "رَأَى",
+   "root": "ر أ ي",
+   "pos": "verb",
+   "gloss": {
+    "en": "to see",
+    "tr": "görmek"
+   },
+   "level": 2
+  },
+  "radda": {
+   "lemma": "رَدَّ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to turn away, to send back",
+    "tr": "geri çevirmek"
+   },
+   "level": 3,
+   "root": "ر د د",
+   "form": "I"
+  },
+  "radiya": {
+   "lemma": "رَضِيَ",
+   "root": "ر ض ي",
+   "pos": "verb",
+   "form": "I",
+   "gloss": {
+    "en": "to be pleased (رَضِيَ عَنْهُ: he was pleased with him; رَضِيَ بِهِ: he accepted it)",
+    "tr": "razı olmak (رَضِيَ عَنْهُ: ondan razı oldu; رَضِيَ بِهِ: ona razı oldu)"
+   },
+   "level": 2
+  },
+  "rama": {
+   "lemma": "رَمَى",
+   "root": "ر م ي",
+   "pos": "verb",
+   "form": "I",
+   "gloss": {
+    "en": "to throw, pelt (بِ: with)",
+    "tr": "atmak, fırlatmak"
+   },
+   "level": 2
+  },
+  "sabil": {
+   "lemma": "سَبِيل",
+   "pos": "noun",
+   "gloss": {
+    "en": "a way, a road; فِي سَبِيلِ اللَّهِ: in the way of God",
+    "tr": "yol; فِي سَبِيلِ اللَّهِ: Allah yolunda"
+   },
+   "level": 2,
+   "root": "س ب ل",
+   "plural": "سُبُل"
+  },
+  "sakha": {
+   "lemma": "سَخَاء",
+   "pos": "noun",
+   "gloss": {
+    "en": "generosity, open-handed giving",
+    "tr": "cömertlik, sehâ"
+   },
+   "level": 4,
+   "root": "س خ و"
+  },
+  "sani-craftsman": {
+   "lemma": "صَانِع",
+   "root": "ص ن ع",
+   "pos": "noun",
+   "gloss": {
+    "en": "doing, making (active participle of صَنَعَ); a craftsman",
+    "tr": "yapan (صَنَعَ'nın ism-i fâili); zanaatkâr"
+   },
+   "level": 5
+  },
+  "taala": {
+   "lemma": "تَعَالَى",
+   "root": "ع ل و",
+   "pos": "part",
+   "form": "VI",
+   "gloss": {
+    "en": "exalted is He (said of God)",
+    "tr": "yüce olsun (Allah için)"
+   },
+   "level": 2
+  },
+  "tawa": {
+   "lemma": "طَوَى",
+   "pos": "verb",
+   "gloss": {
+    "en": "to go hungry on purpose, to pass (a day) without food; to fold",
+    "tr": "aç durmak, (günü) yemeden geçirmek; dürmek"
+   },
+   "level": 5,
+   "root": "ط و ي"
+  },
+  "thalatha": {
+   "lemma": "ثَلَاثَة",
+   "pos": "noun",
+   "gloss": {
+    "en": "three",
+    "tr": "üç"
+   },
+   "level": 1,
+   "root": "ث ل ث"
+  },
+  "thalith": {
+   "lemma": "ثَالِث",
+   "pos": "noun",
+   "gloss": {
+    "en": "third",
+    "tr": "üçüncü"
+   },
+   "level": 2,
+   "root": "ث ل ث"
+  },
+  "thani": {
+   "lemma": "ثَانِي",
+   "pos": "noun",
+   "gloss": {
+    "en": "second (ordinal; a manqus noun)",
+    "tr": "ikinci (menkūs isim)"
+   },
+   "level": 2,
+   "root": "ث ن ي"
+  },
+  "thumma": {
+   "lemma": "ثُمَّ",
+   "pos": "part",
+   "gloss": {
+    "en": "then (in order, after an interval)",
+    "tr": "sonra (tertîb ve terâhî)"
+   },
+   "level": 1
+  },
+  "wa": {
+   "lemma": "وَ",
+   "pos": "conj",
+   "gloss": {
+    "en": "and",
+    "tr": "ve"
+   },
+   "level": 1
+  },
+  "wahaba": {
+   "lemma": "وَهَبَ",
+   "pos": "verb",
+   "gloss": {
+    "en": "to grant, to give freely (وَهَبَ يَهَبُ — a mithal verb)",
+    "tr": "bağışlamak, hibe etmek (وَهَبَ يَهَبُ — misâl fiil)"
+   },
+   "level": 3,
+   "root": "و ه ب",
+   "form": "I"
+  },
+  "ya-nida": {
+   "lemma": "يَا",
+   "pos": "part",
+   "gloss": {
+    "en": "O! (vocative)",
+    "tr": "ey! (nidâ)"
+   },
+   "level": 1
+  },
+  "yawm": {
+   "lemma": "يَوْم",
+   "root": "ي و م",
+   "pos": "noun",
+   "plural": "أَيَّام",
+   "gloss": {
+    "en": "day",
+    "tr": "gün"
+   },
+   "level": 1
+  }
+ }
+}

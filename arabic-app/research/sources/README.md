@@ -681,3 +681,10 @@ Shamela pages, one request at a time. The survey behind the choice is `research/
   The few phrases kept from the book are listed under `kept` in `research/retellings377.json`; the plan is `research/beginner-shelf-plan-2026-12-23.md`.
 - the second serial `rihla-01…10` (2026-12-23) carries no source text either: Ibn Baṭṭūṭa (d. 779), «تحفة النظار في غرائب الأمصار وعجائب الأسفار» (Shamela book 12009), retold; volume and page
   stand in each package's note, the few words kept under `kept` in `research/retellings377.json`. The editor's notes, headings and vowels were not used.
+- night 380 (2026-12-23), nine received spans on the shelf «akhbar», each saved before the package was written, with its Shamela page (list: `research/stories380.json`):
+  - al-Tanūkhī (d. 384), «الفرج بعد الشدة», ed. ʿAbbūd al-Shāljī, Dār Ṣādir 1398/1978 (Shamela book 12828): `faraj-al-arabiyya-wa-al-barad-src.txt` 1:181, `faraj-al-kis-wa-al-sariya-src.txt` 3:93;
+    the same, «نشوار المحاضرة» (10275): `faraj-al-qurud-wa-al-qalanis-src.txt` 2:347.
+  - Ibn Qutayba (d. 276), «عيون الأخبار», DKI 1418 (23790): `uyun-umar-wa-al-hulla-src.txt` 1:118; Ibn ʿAbd Rabbih (d. 328), «العقد الفريد», DKI 1404 (23789): `uyun-al-mansur-wa-azhar-src.txt` 1:216;
+    al-Ibshīhī (d. 850 or 852), «المستطرف», ʿĀlam al-Kutub 1419 (23802): `uyun-ibn-jafar-wa-al-ghulam-src.txt` p. 170. The passages that carry the three corrected letters, or a like wording: the three `uyun-*-witness.txt`.
+  - al-Khaṭīb al-Baghdādī (d. 463), «الرحلة في طلب الحديث», ed. Nūr al-Dīn ʿItr 1395/1975 (13020): `ilm-hushaym-wa-ibn-asim-src.txt` no. 73, pp. 173–175; Ibn ʿAbd al-Barr (d. 463), «جامع بيان العلم وفضله», 1414/1994
+    (22367): `ilm-ibn-abbas-ala-al-bab-src.txt` no. 507, 1:365–366; al-Damīrī (d. 808), «حياة الحيوان الكبرى», DKI 1424 (10664): `ilm-al-qubbara-wa-al-khisal-src.txt` 2:327. Their witnesses are named in the packages' notes.
