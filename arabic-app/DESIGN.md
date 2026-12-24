@@ -1320,8 +1320,8 @@ its size and gets v320's invisible 44 px hit area, a control in a sheet grows; r
 - **What is chosen can be read.** `--accent` on `--accent-soft` is at least 4.5:1 on paper (`#0C736C`: 4.90 on the panel, 4.64 on the ground). İznik is still 4.05 on its ground: its accent is pinned by a check of the theme picker.
   A chosen tab wears the accent and a 1 px line of it; on Gece a tab that is only a panel is darker than its track.
 - **A sheet speaks in `--ui-font`**, segmented rows too. The serif stands where a rule names it (`.ws-head .w-g1`, `.se-lead`, `.trans`, a note's title). An element with `lang="ar"` inside a sheet takes `--ar-font` by itself, so mark Arabic with `lang`.
-- **The end of the day's cards has a place** (`.done380`, above the numbers): what was done, what comes, one button. The star only in the sitting that did it; never when a card of it came from a verse or a ḥadīth.
-- **A picker of forms is a grid of 44 px cells**; Arabic sequences (the six bābs) run from the right. A list longer than three rows slides in one row.
+- **The end of the day's cards has a place** (`.done380`, above the numbers): what was done, what comes, one button. The star only in the sitting that did it; never when a card of it came from a verse or a ḥadīth. A card pressed «again» comes back today: then the day is not called done, and there is no star.
+- **A picker of forms is a grid of 44 px cells**; Arabic sequences (the six bābs) run from the right. A list longer than three rows slides in one row. It opens with the chosen form in view, and wraps where a mouse is used (a hidden scroll bar cannot be dragged).
 - **A switch** (`.rv344-sw`, `role="switch"`) is one row: the name, the word (Açık / Kapalı), the track. Its note stands under it. Give it an `aria-label` when the name is outside the button.
 - **The app says «sen» to the learner**; «siz» only in texts for a hoca. No word of loss, mercy or safety about the streak. No promise the schedule does not keep.
 - **The entrance wears the app's own tokens** (`welcome.html` has its own `:root`: change both), and shows one line of a story with one word's iʿrāb instead of telling of it.

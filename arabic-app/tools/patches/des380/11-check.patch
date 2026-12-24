@@ -1,0 +1,42 @@
+--- a/arabic-app/prototype/reader.html
++++ b/arabic-app/prototype/reader.html
+@@ -3842,4 +3842,9 @@
+ @media (prefers-reduced-motion: no-preference) { .rv344-sw::after { transition: transform var(--dur-fast) var(--ease); } }
+ .review-nudge { display: flex; align-items: center; gap: var(--s2); border: 0; border-radius: var(--r-sm); padding: 0 var(--s1); margin: var(--s1) 0 var(--s2); } .review-nudge svg { width: 20px; height: 20px; flex: none; } .review-nudge svg:last-child { width: 16px; height: 16px; margin-inline-start: auto; }
++.sheet-inner .facts { align-items: center; }
++#conjMulhaqSeg > button:not([lang]) { direction: ltr; }
++@media (hover: hover) and (pointer: fine) { #conjMulhaqSeg { flex-wrap: wrap; } }
++.tabbar button { min-width: 0; } .tabbar button .tb-l { font-size: min(.6875rem, 3.5vw); }   /* a large text setting: five names, one bar */
++:is(#conjFormSeg, #conjBabSeg) > button.attested::after { margin-inline-start: .3em; }
+ /* ==== v380-DES END ==== */
+ </style>
+@@ -4423,5 +4428,5 @@
+         xpLbl:"XP", xpToday:"bugün", hubTask:"Günün görevi: {n} cevap", hubTaskSub:"Ödül: +{x} XP", hubTaskDone:"Tamam — ödül senin.",
+         hubReco:"Önerilen", hubRecoDesc:"Cevaplarına göre şu an en çok bunu çalışmak işine yarar.", pgStreakSub:"en iyisi {b}",
+-        pgShield:"Haftada bir gün ara versen de serin sürer.", pgShieldUsed:"Bu hafta bir gün ara verdin. Kaldığın yerden devam.",
++        pgShield:"Haftada bir gün ara versen de okuma serin sürer.", pgShieldUsed:"Bu hafta bir gün ara verdin. Kaldığın yerden devam.",
+         pgXp:"Haftalık XP", pgXpTotal:"toplam {n} XP", pgPath:"Seviye yolu", pgPathSub:"Okuma seviyen {n} · kütüphanede seviyenin metinleri", pgPathNone:"Seviyeni seç, yol aydınlansın.",
+         pgBadges:"Rozetler", badgeStory:"İlk hikâye", badgeStreak:"7 gün seri", badgeWords:"100 kelime", badgeSarf:"Sarf ustası", badgeNahw:"Nahiv ustası", badgeDeck:"50 kart", badgeQa:"Suâl-cevap", badgeRound:"Kusursuz tur",
+@@ -4444,5 +4449,5 @@
+         nakilDerivedNote:"Bu çekim SAKLANMADI, KURULDU: kök vezne oturtuldu ve i'lâl kaideleri hâne hâne işletildi. Kütüphanedeki bütün saklı çekimleri yeniden üreten motor aynı motordur; burada güvenilebilmesinin sebebi budur. Cetvelin kurabildiği her kalıp, lugatın kullandığı bir kalıp demek değildir.",
+         nakilNote:"Bablara nakil — aynı kökün önce Binâ'nın altı mücerred bâbı (fiilin kendi bâbı vurgulu), sonra on iki mezîd bâb üzerinden okunması; medresenin nakil cetvelidir. Kalıplar üzerine sınâî bir alıştırmadır; her kalıp lugatte kullanılıyor değildir.",
+-        mercyUsed:"Bir gün ara verdin, serin sürüyor.",
++        mercyUsed:"Bir gün ara verdin, okuma serin sürüyor.",
+         ctxJump:"Bu cümleyi hikâyesinde aç",
+         conjBtn:"Atölye",
+@@ -21825,4 +21830,5 @@
+   }));
+   conjAutoPick(); syncConjSeg(); renderConjOut();
++  { const m = document.querySelector("#conjMulhaqSeg .on"), g = m && m.parentNode; if (g) g.scrollLeft += m.getBoundingClientRect().right - g.getBoundingClientRect().right + (conjState.mulhaq ? 48 : 0); }   // (v380-DES) the row slides: the chosen bāb is in view, with the edge of the one before it
+ }
+ // ---------- the qawaid ledger, the sarf ledger, the shajara and the atlas: renderers ----
+@@ -43862,6 +43868,7 @@
+   took(c){ this.n++; const s = JSON.stringify(c); if (/quran|hadith|deeds-are|tafsir/i.test(s) || typeof Joy376 === "undefined" || !Joy376 || Joy376.sacred(s)) this.calm = true; },
+   html(next){ const U = ui(), done = rollDay().reviewed, end = d => { const x = new Date(); x.setHours(24 * d, 0, 0, 0); return x.getTime(); }, due = ensureSrs(next).srs.due;
+-    const k = due < end(1) ? 0 : state.deck.filter(c => ensureSrs(c).srs.due < end(2)).length, star = this.n && !this.calm, fx = star && !this.shown && Fx376.get().fx; this.shown = true;
+-    return `<section class="done380${fx ? " fx376" : ""}">${star ? Joy376.star(1, 1) : IconSet.svg("checkc", false)}<h3>${done ? U.dkDone380 : U.allDone.replace(/\.$/, "")}</h3>
++    const later = due < end(1);   /* a card pressed «again» comes back today: then the day is not called done, and no star */
++    const k = later ? 0 : state.deck.filter(c => ensureSrs(c).srs.due < end(2)).length, star = this.n && !this.calm && !later, fx = star && !this.shown && Fx376.get().fx; this.shown = true;
++    return `<section class="done380${fx ? " fx376" : ""}">${star ? Joy376.star(1, 1) : IconSet.svg("checkc", false)}<h3>${done && !later ? U.dkDone380 : U.allDone.replace(/\.$/, "")}</h3>
+       <p class="empty">${done ? U.dkDid380.replace("{n}", done) + " " : ""}${k ? U.dkTmr380.replace("{k}", k) : U.nextReview + ": " + U.dkIn380.replace("{x}", fmtDue(next)) + "."}</p>
+       <button class="btn primary" id="deckGo380">${U.continueReading}</button></section>`; } };
