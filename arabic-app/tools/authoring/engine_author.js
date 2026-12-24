@@ -26,6 +26,7 @@ for (const raw of text.split(/\r?\n/)) {
   cur.sentences.push({ page, text: clean, notes });
 }
 (async () => {
+  require('../page_ready')(process.env.READER);   // (v380-SIZE) the page on disk is this tree's
   const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH }); const p = await b.newPage();
   await p.addInitScript(() => { window.__QISSA_QUIET_OFF = true; });
   await p.goto('file://' + require('path').resolve(process.env.READER)); await p.waitForFunction(() => window.__qissaBootedAt, null, { timeout: 180000 });

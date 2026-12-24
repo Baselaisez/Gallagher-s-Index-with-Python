@@ -359,6 +359,7 @@ def shelf_sentences():
 
 def page_roles(lines, work):
     """the authored iʿrāb lines read by the page (Yaqin369.read): cached in WORK by the lines' and the page's hash"""
+    sys.path.insert(0, str(ROOT / "tools")); import page_data; page_data.ensure()   # (v380-SIZE) before the page's size goes into the key
     key = sha(json.dumps(lines, ensure_ascii=False) + str((ROOT / "prototype/reader.html").stat().st_size))[:16]
     cf = pathlib.Path(work) / ("shelf_roles_%s.json" % key)
     if not cf.exists():

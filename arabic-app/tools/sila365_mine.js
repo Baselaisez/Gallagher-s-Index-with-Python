@@ -24,6 +24,7 @@ const MINE = String.raw`
 })()
 `;
 (async () => {
+  require('./page_ready')(process.argv[2]);   // (v380-SIZE) the page on disk is this tree's
   const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
   const p = await b.newPage();
   p.on('pageerror', e => console.error('pageerror', String(e).slice(0, 300)));

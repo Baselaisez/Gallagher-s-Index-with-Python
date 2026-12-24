@@ -6,7 +6,8 @@ prototype/reader.html carries four generated blocks (CATALOG, COVERS369, SCENES3
 content/page_data.lock.json says which blocks belong to it (size + sha256 of each), and tools/build_prototype.py puts them in.
 
     python3 tools/build_prototype.py          the one rule: run it after a clone, a branch switch, a stash or a checkout of the page
-    python3 tools/page_data.py ensure         the same, only when the page on disk is not the one the lock names (the release tools and the suite do it)
+    python3 tools/page_data.py ensure         the same, only when the page on disk is not the one the lock names (the release tools and the suite do it;
+                                              the tools started by hand that write files do it through tools/page_ready.js)
     python3 tools/page_data.py sizes          what git stores, against GitHub's limit: every tracked file, every commit not yet pushed; exit 1 above it
     python3 tools/page_data.py sizes --range A..B     the same for the commits of a range
     python3 tools/page_data.py whole REV OUT  the whole page of a revision (the speed A/B base of the suite)
@@ -30,7 +31,10 @@ LOCK = os.path.join(ROOT, "content", "page_data.lock.json")
 BLOCKS = ("CATALOG", "COVERS369", "SCENES377", "DATA")
 LATER = ("COVERS369", "SCENES377")      # a page older than such a block does not name it at all
 STUB_MARK = b"reader.html: data not filled in"
-STUB = b'\nthrow new Error("' + STUB_MARK + b' - run: python3 tools/build_prototype.py");\n'
+# What stands in the DATA block of the stored page: one line the reader sees (the app does not start without its data), then the error for the tools.
+STUB = '''
+if (typeof document !== "undefined" && document.body) document.body.insertAdjacentHTML("afterbegin", '<p style="position:fixed;top:0;left:0;right:0;z-index:2147483647;margin:0;padding:16px;background:#fff;color:#000;font:16px sans-serif">This page has no stories yet. / Bu sayfada henüz hikâye yok. Run: <code>python3 tools/build_prototype.py</code></p>');
+throw new Error("'''.encode() + STUB_MARK + b' - run: python3 tools/build_prototype.py");\n'
 HARD = 104857600                        # GitHub's own limit for one file in any commit of a push
 FILE_MAX = 50000000                     # a tracked file above this fails the gate (GitHub warns from 50 MB)
 WARN = 95000000
@@ -78,7 +82,10 @@ def blocks_of(b):
 
 
 def clean(b):
-    return swap(b, {n: STUB if n == "DATA" else b"\n" for n in BLOCKS})
+    """The stored form. A block leaves as many newlines as it had (each of the first three is one line, so two), so line N of the stored page is line N on
+    disk up to DATA: git blame and git diff name the lines an editor shows. DATA is the last block, only its end mark and </script> follow; its stub is
+    the same text whatever the data are, so that two branches with other tables do not conflict in empty lines."""
+    return swap(b, {n: STUB if n == "DATA" else b"\n" * max(2, x.count(b"\n")) for n, x in blocks_of(b).items()})
 
 
 def is_stub(b):

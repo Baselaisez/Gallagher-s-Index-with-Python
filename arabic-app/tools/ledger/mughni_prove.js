@@ -1,6 +1,7 @@
 // v368-M — runs probes in the built page once: node tools/ledger/mughni_prove.js <in.json> <out.json>   (in: {name: [probes], …})
 const { chromium } = require('playwright-core'); const fs = require('fs'); const path = require('path');
 (async () => {
+  require('../page_ready')(process.env.SMOKE_READER);   // (v380-SIZE) the page on disk is this tree's
   const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH }); const p = await b.newPage();
   await p.addInitScript(() => { try { localStorage.setItem('qissa-welcomed', '1'); } catch (e) {} });
   await p.goto('file://' + path.resolve(process.env.SMOKE_READER || path.join(__dirname, '../../prototype/reader.html')), { waitUntil: 'load', timeout: 600000 });

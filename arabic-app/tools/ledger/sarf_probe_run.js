@@ -11,6 +11,7 @@ const { chromium } = require('playwright-core');
   // (v345-Q) the hand list defaults to the Maqṣūd's applied units (tools/ledger/maqsud_hand_probes.py writes it)
   const H0 = hand || path.join(__dirname, 'maqsud_hand_probes.json');
   const H = fs.existsSync(H0) ? JSON.parse(fs.readFileSync(H0, 'utf8')) : [];
+  require('../page_ready')();   // (v380-SIZE) the page on disk is this tree's
   const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
   const p = await b.newPage();
   await p.addInitScript(() => { try { localStorage.setItem('qissa-welcomed', '1'); } catch (e) {} });

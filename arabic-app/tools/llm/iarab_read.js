@@ -25,6 +25,7 @@ const arg = k => { const i = process.argv.indexOf(k); return i > 0 ? process.arg
 async function openPage() {
   const { chromium } = require('playwright-core');
   const c = [process.env.CHROMIUM_PATH, '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome', '/usr/bin/chromium'].find(p => p && fs.existsSync(p));
+  require('../page_ready')();   // (v380-SIZE) the page on disk is this tree's
   const browser = await chromium.launch({ executablePath: c, args: ['--no-sandbox'] });
   const page = await browser.newPage();
   await page.addInitScript(() => { try { localStorage.setItem('qissa-welcomed', '1'); } catch (e) {} });

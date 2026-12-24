@@ -4,6 +4,7 @@
 #   1. git merge --no-ff --no-commit BRANCH, with merge.renormalize for this one merge (v380-SIZE): git stores prototype/reader.html without
 #      its data, and a branch from before v380 still holds the whole page; so both sides and the base are compared in the stored form.
 #      A branch with a file above GitHub's limit in one of its commits is refused: python3 tools/slim_branch.py BRANCH, then again.
+#      So is a branch with the whole page that has more than one merge base with HEAD: renormalize does not reach the page then.
 #   2. conflicts resolved by kind:
 #        CLAUDE.md, *.md under research/, *.jsonl   APPEND-APPEND: both sides kept (ours first, then theirs — `git merge-file --union`);
 #                                                   a conflict marker left behind fails the merge
@@ -26,7 +27,7 @@ PRE=${APP#"$TOP"/}   # arabic-app
 BR=""; SIDE=ours; REBUILD=1; COMMIT=1; CONT=0
 for a in "$@"; do case "$a" in
   --theirs) SIDE=theirs;; --ours) SIDE=ours;; --no-rebuild) REBUILD=0;; --no-commit) COMMIT=0;; --continue) CONT=1;;
-  -h|--help) sed -n 2,26p "$0"; exit 0;; -*) echo "unknown option $a"; exit 2;; *) BR="$a";; esac; done
+  -h|--help) sed -n 2,23p "$APP/tools/merge_branch.sh"; exit 0;; -*) echo "unknown option $a"; exit 2;; *) BR="$a";; esac; done
 GEN_RE="^$PRE/(content/page_data\.lock\.json|content/catalog\.json|content/models/[^/]+|content/rules/masdar_tendencies\.json|content/user-uploads/deeds-are-by-intentions/reader\.html)$"
 UNION_RE="(^|/)CLAUDE\.md$|^$PRE/research/.*\.md$|\.jsonl$"
 MODEL_RE="^$PRE/(content/models/|content/rules/masdar_tendencies\.json|content/samples/|content/user-uploads/|content/rules/|qissa_core/ml_engine/|tools/ml/|tools/gen_irab_model\.js)"
@@ -39,6 +40,11 @@ if [ "$CONT" = 0 ]; then
   git merge-base --is-ancestor "$BR" HEAD && { echo "nothing to merge: $BR is in HEAD already"; exit 0; }
   ( cd "$APP" && python3 tools/page_data.py setup >/dev/null )
   if ! out=$(cd "$APP" && python3 tools/page_data.py sizes --range "HEAD..$BR"); then echo "$out"; echo "== $BR cannot be pushed as it is. Run: python3 tools/slim_branch.py $BR   and merge it then"; exit 2; fi
+  # (v380-SIZE) more than one merge base: git merges the bases first, takes the attributes of that older tree for the whole merge, and the page filter
+  # is never asked. A branch whose page is still whole would then leave conflict marks inside the 100 MB of data.
+  if [ "$(git merge-base --all HEAD "$BR" | wc -l)" -gt 1 ] && [ "$(git show "$BR:$PRE/prototype/reader.html" 2>/dev/null | grep -c 'reader\.html: data not filled in' || true)" = 0 ]; then
+    echo "== $BR and HEAD have more than one merge base, and $BR still holds the whole page: git cannot compare it in the stored form."
+    echo "   Run: python3 tools/slim_branch.py $BR   and merge it then"; exit 2; fi
   out=$(git -c merge.renormalize=true merge --no-ff --no-commit "$BR" 2>&1) || true
   git rev-parse -q --verify MERGE_HEAD >/dev/null || { echo "== git did not start the merge:"; echo "$out"; exit 1; }
 else

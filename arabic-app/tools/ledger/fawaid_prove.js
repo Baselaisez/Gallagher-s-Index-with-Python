@@ -2,6 +2,7 @@
 const fs = require('fs'), path = require('path'); const { chromium } = require('playwright-core');
 (async () => {
   const [inf, out] = process.argv.slice(2); const I = JSON.parse(fs.readFileSync(inf, 'utf8')); const src = require('./fawaid_probe_eval.js');
+  require('../page_ready')(process.env.SMOKE_READER);   // (v380-SIZE) the page on disk is this tree's
   const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH }); const p = await b.newPage();
   await p.addInitScript(() => { try { localStorage.setItem('qissa-welcomed', '1'); } catch (e) {} });
   await p.goto('file://' + path.resolve(process.env.SMOKE_READER || path.join(__dirname, '../../prototype/reader.html')), { waitUntil: 'load', timeout: 600000 });

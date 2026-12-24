@@ -39,6 +39,7 @@ async function dump(page, out, opt = {}) {
 module.exports = { dump };
 if (require.main === module) (async () => {
   const { chromium } = require('playwright-core'), APP = path.resolve(__dirname, '..');
+  require('./page_ready')(process.env.READER);   // (v380-SIZE) the page on disk is this tree's
   const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH }), p = await b.newPage();
   await p.addInitScript(() => { try { localStorage.setItem('qissa-welcomed', '1'); } catch (e) {} });
   await p.goto('file://' + path.resolve(process.env.READER || path.join(APP, 'prototype/reader.html')), { waitUntil: 'load', timeout: 600000 });

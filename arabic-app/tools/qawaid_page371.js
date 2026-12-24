@@ -153,6 +153,7 @@ const PROBES = () => JSON.parse(fs.readFileSync(path.join(__dirname, 'qawaid_pro
 module.exports = { dump, PROBES };
 if (require.main === module) (async () => {
   const { chromium } = require('playwright-core'), APP = path.resolve(__dirname, '..');
+  require('./page_ready')();   // (v380-SIZE) the page on disk is this tree's
   const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH }), p = await b.newPage();
   await p.addInitScript(() => { try { localStorage.setItem('qissa-welcomed', '1'); } catch (e) {} });
   await p.goto('file://' + path.join(APP, 'prototype/reader.html'), { waitUntil: 'load', timeout: 600000 });

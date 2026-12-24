@@ -31,10 +31,11 @@ const fn = () => {
   return { tokens: n, sents, out, speed: { sentences: sample.length, words: sample.reduce((a, s) => a + s.split(' ').length, 0), off_ms: off.map(x => +x.toFixed(1)), on_ms: on.map(x => +x.toFixed(1)), off_median: +med(off).toFixed(1), on_median: +med(on).toFixed(1) } };
 };
 (async () => {
+  require('../page_ready')(process.env.SMOKE_READER);   // (v380-SIZE) the page on disk is this tree's
   const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH }); const p = await b.newPage();
   await p.addInitScript(() => { try { localStorage.setItem('qissa-welcomed', '1'); } catch (e) {} });
   await p.goto('file://' + path.resolve(process.env.SMOKE_READER || path.join(__dirname, '../../prototype/reader.html')), { waitUntil: 'load', timeout: 600000 });
-  await p.waitForFunction(() => typeof SentenceAnalyzer !== 'undefined' && typeof Murib !== 'undefined' && typeof Qatr368 !== 'undefined', null, { timeout: 600000, polling: 1000 });
+  await p.waitForFunction(() => typeof SentenceAnalyzer !== 'undefined' && typeof Murib !== 'undefined' && typeof Qatr368 !== 'undefined' && typeof STORIES !== 'undefined' && STORIES.length > 10, null, { timeout: 600000, polling: 1000 });
   const res = await p.evaluate(fn);
   if (process.env.QATR_PROBES) { const src = fs.readFileSync(path.join(__dirname, 'jana_probe.js'), 'utf8'); const f = src.slice(src.indexOf('(probes)'));
     res.probes_off = await p.evaluate(([f, ps]) => { Qatr368.off = true; try { return (0, eval)('(' + f + ')')(ps); } finally { Qatr368.off = false; } }, [f, JSON.parse(fs.readFileSync(process.env.QATR_PROBES, 'utf8'))]); }

@@ -19,6 +19,8 @@ banks (550 questions), 1,139 generated drill items (34 endings · 36 iḍāfa ·
 
 ## 2. Run it today (no account needed)
 
+- **First, after a clone or a download from GitHub:** `python3 tools/build_prototype.py` in `arabic-app/` (Python 3, nothing to
+  install). Git stores the page without its stories; until it is built, the page only says so and the app does not start.
 - **Web:** open `prototype/reader.html` from disk, or serve `prototype/` from any static host over HTTPS and it installs
   as a PWA (Chrome: ⋮ → Add to Home screen) and works offline. For a host with a page-size limit, serve the split copy
   from `tools/pubsplit.py` instead (same files plus `data/`).

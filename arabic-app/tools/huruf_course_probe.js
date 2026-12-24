@@ -10,6 +10,7 @@
 const { chromium } = require('playwright-core'); const fs = require('fs'); const path = require('path');
 (async () => {
   const [tf, out] = process.argv.slice(2); const T = JSON.parse(fs.readFileSync(tf, 'utf8')); if (process.env.HURUF_LAZY === '1') T.lazy = true;
+  require('./page_ready')(process.env.SMOKE_READER);   // (v380-SIZE) the page on disk is this tree's
   const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH }); const p = await b.newPage();
   p.on('pageerror', e => console.error('PAGEERR', e.message.slice(0, 200)));
   await p.addInitScript(() => { try { localStorage.setItem('qissa-welcomed', '1'); } catch (e) {} });

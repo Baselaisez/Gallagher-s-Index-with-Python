@@ -6,6 +6,7 @@ const { chromium } = require('playwright-core');
 const path = require('path');
 const FILE = process.argv[2] || path.resolve(__dirname, '../../prototype/reader.html');
 (async () => {
+  require('../page_ready')(FILE);   // (v380-SIZE) the page on disk is this tree's
   const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
   const p = await b.newPage(); p.on('pageerror', e => console.error('PAGEERR', e.message)); p.setDefaultTimeout(0);
   await p.goto('file://' + FILE); await p.waitForFunction(() => typeof window.__qissaBootedAt === 'number', null, { timeout: 300000 });

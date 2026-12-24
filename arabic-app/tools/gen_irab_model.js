@@ -31,6 +31,7 @@ function findChrome() {
 }
 
 (async () => {
+  require('./page_ready')(READER);   // (v380-SIZE) the page on disk is this tree's
   const browser = await chromium.launch({ executablePath: findChrome() });
   const page = await browser.newPage();
   const errs = [];

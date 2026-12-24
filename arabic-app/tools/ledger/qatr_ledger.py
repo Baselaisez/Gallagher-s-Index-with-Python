@@ -39,6 +39,8 @@ def main():
         tmp = os.path.join(HERE, ".qatr-probes.json"); json.dump(pin, open(tmp, "w", encoding="utf-8"), ensure_ascii=False)
         subprocess.run(["node", os.path.join(HERE, "jana_prove.js"), tmp, CACHE], check=True); os.unlink(tmp)
     res = json.load(open(CACHE, encoding="utf-8")); assert len(res) == len(pin), "proof cache is stale: run without --no-prove"
+    err = [(p["id"], v["all"][:120]) for p, v in zip(P, res) if v.get("all", "").startswith("ERR ")]   # the probe itself failed (jana_probe.js): that is no «open» rule
+    if err: sys.exit(f"qatr_ledger: {len(err)} of {len(res)} probes failed in the page, nothing written: {err[:3]}")
     rows = []
     for r in toc["rules"]:
         row = {"id": r["id"], "bab": r["bab"], "ar": r["ar"], "page": r["page"], "printed": r["printed"]}

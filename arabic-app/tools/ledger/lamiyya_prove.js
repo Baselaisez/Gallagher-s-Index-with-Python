@@ -4,6 +4,7 @@ const fs = require('fs'), path = require('path'); const { chromium } = require('
 (async () => {
   const P = JSON.parse(fs.readFileSync(path.join(__dirname, 'lamiyya_probes.json'), 'utf8')).probes;
   const src = require('./lamiyya_probe_eval.js')(require('./sarf_probe_eval.js'));
+  require('../page_ready')(process.env.SMOKE_READER);   // (v380-SIZE) the page on disk is this tree's
   const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH }); const p = await b.newPage();
   await p.addInitScript(() => { try { localStorage.setItem('qissa-welcomed', '1'); } catch (e) {} });
   await p.goto('file://' + path.resolve(process.env.SMOKE_READER || path.join(__dirname, '../../prototype/reader.html')), { waitUntil: 'load', timeout: 600000 });

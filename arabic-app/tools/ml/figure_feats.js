@@ -7,6 +7,7 @@ const { chromium } = require('playwright-core');
 const path = require('path');
 const FILE = process.argv[2] || path.resolve(__dirname, '../../prototype/reader.html');
 (async () => {
+  require('../page_ready')(FILE);   // (v380-SIZE) the page on disk is this tree's
   const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
   // a fresh page every few chapters: the renderer's caches grow with every analysed sentence, and one page over the
   // whole corpus was closed by Chromium (v174 dry run, after 46 chapters) — so the page is renewed, and a chapter whose

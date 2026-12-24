@@ -33,6 +33,7 @@ async function openPage() {
   const { chromium } = require('playwright-core');
   const file = path.resolve(arg('--reader') || process.env.READER || path.join(ROOT, 'prototype/reader.html'));
   const c = [process.env.CHROMIUM_PATH, '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome', '/usr/bin/chromium'].find(p => p && fs.existsSync(p));
+  require('../page_ready')(file);   // (v380-SIZE) the page on disk is this tree's
   const browser = await chromium.launch({ executablePath: c, args: ['--no-sandbox'] });
   const page = await browser.newPage();
   await page.addInitScript(() => { try { localStorage.setItem('qissa-welcomed', '1'); } catch (e) {} });

@@ -9,6 +9,7 @@
 // --time: the A/B reading time of 200 corpus sentences (every word's line; rules off / on swapped sentence by sentence), median of 5 rounds.
 const { chromium } = require('playwright-core'); const fs = require('fs'); const path = require('path');
 (async () => {
+  require('../page_ready')(process.env.SMOKE_READER);   // (v380-SIZE) the page on disk is this tree's
   const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH }); const p = await b.newPage();
   await p.addInitScript(() => { try { localStorage.setItem('qissa-welcomed', '1'); } catch (e) {} });
   await p.goto('file://' + path.resolve(process.env.SMOKE_READER || path.join(__dirname, '../../prototype/reader.html')), { waitUntil: 'load', timeout: 600000 });

@@ -9,6 +9,7 @@ const { chromium } = require('playwright-core'); const fs = require('fs'); const
 const root = path.resolve(__dirname, '..', '..');
 (async () => {
   const spec = JSON.parse(fs.readFileSync(path.join(__dirname, 'emsile359_spec.json'), 'utf8'));
+  require('../page_ready')();   // (v380-SIZE) the page on disk is this tree's
   const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH }); const p = await b.newPage();
   await p.addInitScript(() => { try { localStorage.setItem('qissa-welcomed', '1'); } catch (e) {} });
   await p.goto('file://' + path.join(root, 'prototype', 'reader.html'), { waitUntil: 'load', timeout: 300000 });

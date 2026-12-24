@@ -5,6 +5,7 @@ const { chromium } = require('playwright-core'); const fs = require('fs'); const
 const BOOK = 'مُنْطَلِق مُغْتَلِم مُضَارِب مُقَدِّم زَعْفَرَان عَبْقَرِيّ مُسْلِمَات مُسْلِمِين حُبَارَى قَرْقَرَى لُغَّيْزَى قِيمَة مُوقِن نَاب عِيد حَمْرَاء سَكْرَان أَجْمَال سِنّ مَسَاجِد قُصَيّ أُمَيَّة عَدِيّ طَوِيلَة جَلِيلَة جُهَيْنَة قُلَيْلَة طَيِّب نَمِر إِبِل دُئِل شَجٍ قَاضٍ مُعْتَدٍ مُسْتَعْلٍ مُصْطَفًى حُبْلَى مَلْهًى جَمَزَى شَافِعِيّ مَرْمِيّ كِسَاء قُرَّاء بِنْت أُخْت عِدَة صِفَة حَيّ طَيّ الدُّنْيَا النَّصَارَى الْتِقَاء رَجُلٍ عَنْكَبُوت مُسْتَعَان مَحَلِّيّ كُرْسِيّ إِجْرَاء كِتَاب عُصْفُور مَدِينَة'.split(' ');
 (async () => {
   const out = process.argv[2], every = process.argv.includes('--every') ? +process.argv[process.argv.indexOf('--every') + 1] : 9;
+  require('./page_ready')(process.env.SMOKE_READER);   // (v380-SIZE) the page on disk is this tree's
   const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH }); const p = await b.newPage();
   await p.addInitScript(() => { try { localStorage.setItem('qissa-welcomed', '1'); } catch (e) {} });
   await p.goto('file://' + path.resolve(process.env.SMOKE_READER || path.join(__dirname, '../prototype/reader.html')), { waitUntil: 'load', timeout: 600000 });

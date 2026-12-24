@@ -61,6 +61,7 @@ async function dumpOn(page, OUT, OUT2, errs) {
 async function main() {
   const { chromium } = require('playwright-core');
   const exe = [process.env.CHROMIUM_PATH, '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome', '/usr/bin/chromium'].find(p => p && fs.existsSync(p));
+  require('./page_ready')();   // (v380-SIZE) the page on disk is this tree's
   const b = await chromium.launch({ executablePath: exe, args: ['--no-sandbox'] }); const page = await b.newPage(); const errs = [];
   page.on('pageerror', e => errs.push(String(e).slice(0, 200)));
   await page.addInitScript(() => { try { localStorage.setItem('qissa-welcomed', '1'); } catch (e) {} });

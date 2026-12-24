@@ -6,6 +6,7 @@ const fs = require('fs'), path = require('path');
   const list = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
   const html = path.resolve(process.argv[3] || path.join(__dirname, '..', '..', 'prototype', 'reader.html'));
   const fn = fs.readFileSync(path.join(__dirname, 'aux_probe.js'), 'utf8').replace(/^\s*\/\/.*$/mg, '').trim();
+  require('../page_ready')(html);   // (v380-SIZE) the page on disk is this tree's
   const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
   const p = await b.newPage();
   await p.addInitScript(() => { try { localStorage.setItem('qissa-welcomed', '1'); } catch (e) {} });

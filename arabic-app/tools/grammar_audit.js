@@ -127,6 +127,7 @@ function fromSh336(R) {
 
 (async () => {
   const t0 = Date.now();
+  require('./page_ready')();   // (v380-SIZE) the page on disk is this tree's
   const browser = await chromium.launch({ executablePath: CHROME });
   const page = await browser.newPage();
   await page.addInitScript(() => { try { localStorage.setItem('qissa-welcomed', '1'); localStorage.setItem('qissa-atolye-seen', '1'); } catch (e) {} });

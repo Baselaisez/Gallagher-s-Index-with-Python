@@ -22158,8 +22158,8 @@ Shudhūr package's DERIVED layers.
   OOP core's twins agree» PASS (the shelf against R1: 839 / 850, the same 11 on both sides).
 - **Into the repository:** `tools/trace_push.sh` (the scratch push_trace.sh, behaviour kept; QISSA_REPO / TRACE_BRANCH / TRACE_TRAILER
   overridable; proved against a local bare remote) and `tools/merge_branch.sh BRANCH [--theirs] [--no-rebuild] [--no-commit]` (CLAUDE.md,
-  research/*.md, *.jsonl conflicts: both sides kept, `git merge-file --union`; generated files — reader.html, catalog.json,
-  content/models/*, masdar_tendencies.json, the hadith reader — taken from one side, then rebuilt; any other conflict stops the merge,
+  research/*.md, *.jsonl conflicts: both sides kept, `git merge-file --union`; generated files — reader.html (no longer: since
+  v380-SIZE a conflict in it is settled by hand, see there), catalog.json, content/models/*, masdar_tendencies.json, the hadith reader — taken from one side, then rebuilt; any other conflict stops the merge,
   named, `--continue` after; prints release.py's REFIT chain when a model, a fitted table or the corpus moved on a side). Proved on
   throw-away branches: union + generated + rebuild + commit; a code conflict stops, `--continue` completes, the refit chain is printed.
 - `tools/release.py --check` with `QISSA_SKIP=smoke,dart`: ALL GATES GREEN (7.5 min under load). It rebuilt the hadith package's
@@ -23899,11 +23899,12 @@ GitHub refuses a push when any file in any of its commits has more than 104,857,
 Now **git stores the page without its four generated blocks (8.0 MB); the page on disk is the same file as before, byte for byte**. What the browser, the suite, the site and the Android build open has not changed.
 
 **The one rule.** After a clone, a branch switch, a stash or `git checkout -- prototype/reader.html`: `python3 tools/build_prototype.py`. `git status` cannot warn you: it compares only what git stores, so the page on disk may be empty or another
-branch's while the status is clean. The release tools, `pubsplit.py`, the suite, `inventory.py`, the review bundle and `analyze_text.py` look for themselves (`page_data.ensure`) and build when needed. **A probe or research script you start by hand does not**: an empty page
-stops it with the command to run, but another branch's page would be read without a word.
+branch's while the status is clean. The release tools, `pubsplit.py`, the suite, `inventory.py`, the review bundle and `analyze_text.py` look for themselves (`page_data.ensure`) and build when needed. So do the tools started by hand that WRITE what they read in the page (the refit's `gen_irab_model.js`, `gen_drills.js`, `figure_feats.js`; the ledgers' `*_prove.js`;
+the `*_page37x.js` records; the course probes; `tools/ml`, `tools/llm`), by one line: `require('./page_ready')();` (`tools/page_ready.js`). **Put it into every new tool that opens the page and writes.**
+**The measurements do not look** (`eval_*.js`, `owner_sentences.js`, the gauges): an empty page stops them, but another branch's page is read without a word. Build first.
 
 **How it works** (`tools/page_data.py`, standard library only)
-- **The filter** `qissa-page` (`.gitattributes`; `build_prototype.py` switches it on in each clone, `git config filter.qissa-page.*`) drops what stands between the marks of CATALOG, COVERS369, SCENES377 and DATA when the page is added. A missing or doubled mark refuses the `git add`.
+- **The filter** `qissa-page` (`.gitattributes`; `build_prototype.py` switches it on in each clone, `git config filter.qissa-page.*`) drops what stands between the marks of CATALOG, COVERS369, SCENES377 and DATA when the page is added. The first three leave their two newlines, so line N on disk is line N in git (blame, diff) up to DATA, the last block; in its place stands a line that says on the page itself what to run. A missing or doubled mark refuses the `git add`.
 - **The lock** `content/page_data.lock.json`: size and sha256 of the four blocks, of each table and of each story, one line each. The build writes it, the gate and CI require it to be current; its diff names the story that moved. Commit it with the page.
 - **Loud, not silent**: when the content gives other data than the committed lock names, `ensure` stops with «content and lock disagree», and goes on stopping until someone builds and commits. A single-package build from an empty page stops too.
 - **The speed A/B base** of the suite comes from `page_data.py whole REV OUT`, which makes the whole page of any revision, before or after v380.
@@ -23911,8 +23912,8 @@ stops it with the command to run, but another branch's page would be read withou
 - The hadith reader (16.3 MB) stays whole in git: the suite opens it directly and CI does not build it.
 
 **Bringing in a branch that waits**, from the integration branch, whose tree is clean:
-1. `bash tools/merge_branch.sh BRANCH`. It takes branches from before v380 as they are: for this merge both sides are compared in the stored form (`merge.renormalize`), the data are built again from the merged content, the lock is written. Done, unless it says one of the next two things.
-2. *«BRANCH cannot be pushed as it is»*: one of its commits holds a page above the limit. When its author has stopped: `python3 tools/slim_branch.py BRANCH` (branches that share commits, such as tmp/sto376 and tmp/bal379, in ONE call), then step 1 again. It rewrites only the commits that are not
+1. `bash tools/merge_branch.sh BRANCH`. It takes a branch from before v380 as it is when it has ONE merge base with HEAD: for this merge both sides are compared in the stored form (`merge.renormalize`), the data are built again from the merged content, the lock is written. Done, unless it says one of the next things.
+2. *«BRANCH cannot be pushed as it is»*: one of its commits holds a page above the limit. Or *«more than one merge base»*: git then merges the bases first and never asks the page filter, so a whole page would leave conflict marks inside its data. When its author has stopped: `python3 tools/slim_branch.py BRANCH` (branches that share commits, such as tmp/sto376 and tmp/bal379, in ONE call), then step 1 again. It rewrites only the commits that are not
    yet in HEAD and changes nothing but the page in them; the old head stays under `refs/original-380/`. Nobody goes on working on the old head. A branch that is checked out somewhere is refused; `--as-new` makes `BRANCH-slim` beside it instead.
 3. *Conflicts*: a conflict in `prototype/reader.html` is now a real one, in hand-written code; the script used to take one side of it silently. Settle it, `git add`, `bash tools/merge_branch.sh --continue`.
 4. Before the push: `bash tools/local_gate.sh --quick` (it ends with the size check).
