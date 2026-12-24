@@ -1516,7 +1516,7 @@
 
   @media print {
     nav.controls, .legend, footer.note, .readbar, .sent-tools .play,
-    .jml-chip, .peek, .ch-nav, #toast, .scrim, .sheet { display: none !important; }
+    .jml-chip, .peek, .ch-nav, .ch-end, .story-end-cta, #toast, .scrim, .sheet { display: none !important; }
     body { background: #fff; color: #000; }
     section.sentence { break-inside: avoid; margin: .7rem 0; }
     .wrap { max-width: none; padding: 0; }
@@ -6400,6 +6400,7 @@ function openStoryEnd(st, again){   /* (v376-GAM) again: drawn after a word was 
       <div><b class="se-ac">${inDeck}</b><span>${ui().seInDeck}</span></div>
     </div>
     ${Cards376.got(st) /* (v376-GAM) */}
+    ${Next380.lead(st)}
     <div class="se-head"><span>${ui().seWordsHead}</span>
       <button class="se-all" data-se-all>${allIn ? ui().seRemoveAll : ui().seAddAll}</button></div>
     <div class="se-chips">
@@ -6412,7 +6413,7 @@ function openStoryEnd(st, again){   /* (v376-GAM) again: drawn after a word was 
     </div>
     <p class="se-hint">${ui().seHint}</p>
     <div class="se-actions">
-      <button class="btn primary" data-se-study>${ui().seStudy} →</button>${Build378.btn(st) /* (v376-GAM) */}
+      <button class="btn${Next380.ask(st) ? "" : " primary"}" data-se-study>${ui().seStudy} →</button>${Build378.btn(st) /* (v376-GAM) */}
       <button class="btn" data-se-back>${ui().seBack}</button>${Down378.end(st, true) /* (v376-GAM) */}
     </div>
   </section>`;
@@ -6427,7 +6428,7 @@ function openStoryEnd(st, again){   /* (v376-GAM) again: drawn after a word was 
   });
   sheetInner.querySelector("[data-se-study]").addEventListener("click", () => { closeSheet(); openDeck(); });
   sheetInner.querySelector("[data-se-back]").addEventListener("click", () => { closeSheet(); renderLibrary(); });
-  Joy376.story(st, again); Build378.bind(st, null, () => openStoryEnd(st, true)); Down378.bind();   /* (v376-GAM) */
+  Joy376.story(st, again); Build378.bind(st, null, () => openStoryEnd(st, true)); Down378.bind(); Next380.bind(st);   /* (v376-GAM; v380-ID) */
   showSheet();
 }
 
@@ -6443,7 +6444,7 @@ function openChapterEnd(st, ch){
   if (!st || !ch) return;
   const U = ui(), all = chapterEndWords(st, ch), words = all.slice(0, 14), n = ch.sentences.length, q = chqOf(st, ch);
   const allIn = words.length > 0 && words.every(w => cardSaved("word:" + w.tok.lex));
-  const tAr = ch.title && ch.title.ar ? ch.title.ar : st.title.ar, tLoc = T(ch.title || {}) || T(st.title);
+  const tAr = ch.title && ch.title.ar ? ch.title.ar : st.title.ar, tLoc = T(ch.title || {}) || T(st.title), xp = Read380.earned(st, ch);
   sheetInner.innerHTML = `
   <section class="story-end ch-done" id="chapterEnd" data-ch="${chN(ch)}" aria-labelledby="ceTitle">
     <div class="se-hero ce-hero">
@@ -6452,10 +6453,10 @@ function openChapterEnd(st, ch){
       <h2 class="se-title" id="ceTitle" lang="ar" dir="rtl">${tAr}</h2>
       <p class="se-lead">${U.ceLead340.replace("{t}", escapeAttr(tLoc))}</p>
     </div>
-    <div class="se-stats">
+    <div class="se-stats"${xp ? "" : ` style="grid-template-columns:repeat(2,minmax(0,1fr))"` /* (v380-ID) */}>
       <div><b>${n}</b><span>${U.ceSent340}</span></div>
       <div><b>${all.length}</b><span>${U.ceWords340}</span></div>
-      <div><b class="se-ac">+${n * Xp.READ}</b><span>${U.ceXp340}</span></div>
+      ${xp ? `<div><b class="se-ac">+${xp}</b><span>${U.ceXp340}</span></div>` : ""}
     </div>
     ${Chap376.path(st, ch)}
     <div class="se-actions">
@@ -6483,15 +6484,36 @@ function openChapterEnd(st, ch){
   showSheet();
 }
 
+// (v380-ID) the last page leads on: the last chapter's questions where they were not asked yet, then ONE story. A numbered series gives its next number
+// (one that is locked is not jumped over), then a number left out; else another text of the same group, never an easier one; else the most familiar
+// story at the learner's level (Next378.best), or at the level nearest to it. Where the text was too hard (Down378) no card: «one level lower» leads on. Only what may be opened and is not finished; no picture and no motion,
+// so it stands as it is under a text from the Quran too. Late code: only the late sheets call it.
+const Next380 = {
+  num(st){ const m = /^(.+?)-(\d+)(?=-|$)/.exec(st.id); return m ? { k: m[1], n: +m[2] } : null; },
+  of(st){ const open = s => s !== st && !storyLocked(s) && !Next378.done(s), me = this.num(st);
+    if (me) { const row = STORIES.map(s => [s, this.num(s)]).filter(x => x[1] && x[1].k === me.k).sort((a, b) => a[1].n - b[1].n).map(x => x[0]), up = row.slice(row.indexOf(st) + 1).find(s => !Next378.done(s)); if (up && open(up)) return up; const left = !up && row.find(open); if (left) return left; }
+    else { const g = STORIES.filter(s => s.group && s.group === st.group), i = g.indexOf(st), x = g.slice(i + 1).concat(g.slice(0, i)).find(s => open(s) && s.level >= st.level); if (x) return x; }
+    const lv = state.myLevel || st.level || 1, far = s => s.level > lv ? 2 * (s.level - lv) + 1 : 2 * (lv - s.level), xs = storiesSorted().filter(s => open(s) && !(me && (this.num(s) || {}).k === me.k)), d = Math.min(...xs.map(far)); return Next378.best(xs.filter(s => far(s) === d)); },
+  ask(st){ const c = st.chapters[st.chapters.length - 1]; return c && chapterRead(st, c) && !chqOf(st, c) ? c : null; },
+  html(st){ const s = Down378.hard(st) ? null : this.of(st); if (!s) return ""; const U = ui(), E = escapeAttr, n = storyStats(s);
+    return `<div class="se-head"><span>${U.nx380}</span></div><div class="same377"><button class="btn" type="button" data-nx380="${E(s.id)}"><b lang="ar" dir="rtl">${E(s.title.ar)}</b><span>${E(T(s.title))}</span><span>${E(U.level)} ${s.level} \u00b7 ${E(levelName(s))}${n.read ? ` \u00b7 ${E(U.same377Read.replace("{a}", n.read).replace("{b}", n.total))}` : ""}</span></button></div>`; },
+  lead(st){ return `${this.ask(st) ? `<div class="se-actions"><button class="btn primary" type="button" data-se-check>${ui().chqOffer.replace("{n}", 3)}</button></div>` : ""}${this.html(st)}`; },
+  bind(st){ const c = sheetInner.querySelector("[data-se-check]"), b = sheetInner.querySelector("[data-nx380]"); if (c) c.addEventListener("click", () => startChapterCheck(st, this.ask(st)));
+    if (b) b.addEventListener("click", () => { const s = STORIES.find(x => x.id === b.dataset.nx380); LESSON = null; if (s) openStory(s, storyStats(s).read > 0); }); },
+};
 /* 4) The block after the last sentence — append at the end of renderStory(), after the last chapter */
+// (v380-ID) what «Finish the story» also does, with the amount: read out with the button, brought up to date by every reading, gone when nothing is left.
+// Early code: the foot is drawn with it.
+function rest380(st, box){ const e = (box || storyEl).querySelector(".rd380"); if (!e) return; const { total, read } = storyStats(st);
+  if (read < total) e.textContent = ui().rd380All.replace("{n}", total - read); else { e.previousElementSibling.removeAttribute("aria-describedby"); e.remove(); } }
 function storyEndCta(st){
   const box = document.createElement("div");
   box.className = "story-end-cta";
   const { total } = storyStats(st);
   box.innerHTML = `<div class="sec-orn" aria-hidden="true"><i></i><b></b><i></i></div>
     <p>${ui().seEndOf} · ${total} ${ui().seSentences}<span class="se-n"></span></p>
-    <button class="btn primary" type="button">${ui().seFinish}</button>`;
-  box.querySelector("button").addEventListener("click", () => openStoryEnd(st));
+    <button class="btn primary" type="button" aria-describedby="rd380">${ui().seFinish}</button><p class="rd380" id="rd380"></p>`; rest380(st, box);
+  box.querySelector("button").addEventListener("click", () => Read380.story(st));
   // speed: the word walk is not on the render path — it fills in when the browser is idle
   (window.requestIdleCallback || (f => setTimeout(f, 200)))(() => {
     const n = box.querySelector(".se-n"); if (n && box.isConnected) n.textContent = ` · ${storyEndWords(st).length} ${ui().seWords}`;
@@ -6538,28 +6560,39 @@ function showToast(msg){
   toastTimer = setTimeout(() => t.classList.remove("show"), 2800);
 }
 function markRead(sen, ch){
+  Visit380.own();   // (v380-ID)
   if (!CUR) return;
   const prog = state.progress[CUR.id] || (state.progress[CUR.id] = {});
   const senId = progKey(sen, ch || (typeof sen === "string" ? null : (SENTENCE_FLAT.find(f => f.sen === sen) || {}).ch), CUR);
   if (!prog[senId]) {
     prog[senId] = 1;
     localStorage.setItem("qissa-progress", JSON.stringify(state.progress));
-    countActivity("read");
+    countActivity("read"); rest380(CUR);
     // (v338) the read that finishes a chapter: counted for the Today card, and the chapter's foot offers its questions
     const chx = ch || (typeof sen === "string" ? null : ((SENTENCE_FLAT.find(f => f.sen === sen) || {}).ch || chapterOf(CUR, sen)));
     if (chx && chapterRead(CUR, chx)) { const t = rollDay(); t.chDone = (t.chDone || 0) + 1; lessonSave(t); refreshChapterMarks(CUR, chx); if (!Late374.code()) Chap376.fresh(CUR, chx); /* (v376-GAM) */ }
     // The completion moment: exactly once, on the read that finishes the story.
-    const st = storyStats(CUR);
-    if (st.total && st.read === st.total) {
-      showToast(ui().storyDone); if (!Late374.code()) Week378.note("s", CUR.id);   /* (v376-GAM) */
-      const story = CUR, t0 = Date.now();
-      // Polite: only if the reader is still in this story, nothing else is open, and they have not tapped or typed
-      // since — a sheet that lands on top of what someone just opened steals their tap. The card at the story's foot
-      // offers the same screen whenever they want it.
-      setTimeout(() => { if (CUR === story && !sheet.classList.contains("show") && LAST_TOUCH <= t0) openStoryEnd(story); }, 700);
-    }
+    if (Next378.done(CUR)) Read380.end(CUR);
   }
 }
+// (v380-ID) «I have read this chapter»: whoever reads without tapping gets the chapter, its questions and the finished story too. One press is one
+// write and one reading of the day, however many sentences it marks. The sentence that carried the reading holds 1, as a tap's does; the ones marked
+// with it hold 2, so that the chapter's sheet names only the XP that was earned (earned()). Late code: called by taps the gate holds until it is in.
+const Read380 = {
+  mark(st, chs){ if (!st || storyLocked(st)) return 0; const p = state.progress[st.id] || {}, got = chs.filter(ch => ch.sentences.length && !chapterRead(st, ch)); let n = 0;
+    for (const ch of got) for (const s of ch.sentences) if (!senRead(p, s, ch, st)) p[progKey(s, ch, st)] = n++ ? 2 : 1;
+    if (!n) return 0; state.progress[st.id] = p; if (!Next378.done(st) || !continueStory()) Visit380.own(true); localStorage.setItem("qissa-progress", JSON.stringify(state.progress)); countActivity("read");
+    const t = rollDay(); t.chDone = (t.chDone || 0) + got.length; lessonSave(t); got.forEach(ch => refreshChapterMarks(st, ch)); try { Vis366.refreshRing(); } catch (e) {}
+    rest380(st); return n; },
+  chapter(st, ch){ if (!this.mark(st, [ch])) return; Chap376.fresh(st, ch); const b = storyEl.querySelector(`.ch-end[data-ch="${chN(ch)}"] button`); if (b) b.focus({ preventScroll: true }); if (Next378.done(st)) this.end(st); },
+  // «Finish the story»: the same for every chapter still open, then the story's sheet at once
+  story(st){ if (this.mark(st, st.chapters) && Next378.done(st)) Week378.note("s", st.id); openStoryEnd(st); },
+  earned(st, ch){ const p = state.progress[st.id] || {}, one = st.chapters.length === 1; return Xp.READ * ch.sentences.filter(s => (p[progKey(s, ch, st)] || (one && p[s.id])) === 1).length; },
+  // the story is read to its end. Polite: the sheet comes only if the reader is still in this story, nothing else is open, and they have not tapped
+  // or typed since — a sheet that lands on top of what someone just opened steals their tap. The card at the story's foot offers it at any time.
+  end(st){ const t0 = Date.now(); showToast(ui().storyDone); if (!Late374.code()) Week378.note("s", st.id);   /* (v376-GAM) */
+    setTimeout(() => { if (CUR === st && !sheet.classList.contains("show") && LAST_TOUCH <= t0) openStoryEnd(st); }, 700); },
+};
 function setHeader(titleAr, sub, chipsHtml){
   document.getElementById("storyTitle").textContent = titleAr;
   document.getElementById("storySub").textContent = sub;
@@ -6632,7 +6665,7 @@ function coverArt(st, theme = coverTheme340()){
 function renderLibrary(){
   stopPlayAll();
   const fresh368 = !!CUR || !Door368.booted || Door368.lv !== (state.myLevel || 0); Door368.booted = true; Door368.lv = state.myLevel || 0;   // (v368-D) a door opened anew — the boot, back from a story, a new level — lands on the student's level
-  RENDER_GEN++; STORY_RENDER_FLUSH = null; WIN362.reset(); WIN362.story = null;
+  RENDER_GEN++; STORY_RENDER_FLUSH = null; WIN362.reset(); WIN362.story = null; Visit380.end();
   CUR = null; GLOSSARY = {}; MORPH = {}; CHAPTERS = [];
   document.body.classList.add("lib-mode");
   document.getElementById("backLib").hidden = true;
@@ -7026,11 +7059,25 @@ function resumeScroll(){
   hit.sec.classList.add("resume-target");
   hit.sec.addEventListener("animationend", () => hit.sec.classList.remove("resume-target"), { once: true });
 }
+/* (v380-ID) a jump into another text (a search hit, a card's sentence, an example of a note) is a VISIT: «continue» stays with the story in hand, the
+   jump marks no sentence, and one button in the bar leads back to the place he left. The library, or a story opened by hand, ends it. A visit that began
+   in the library has nowhere to lead back to: there the first sentence he reads himself makes it the story in hand; «I have read this chapter» does so
+   too, unless it finishes the visited text (then the one in hand stays), and so does a sentence of his own when the story in hand is finished. Early code: openStory, markRead and renderLibrary read it. */
+const Visit380 = { at: null, from: null,
+  where(){ const e = (activeWordEl && activeWordEl.isConnected && activeWordEl.closest(".sentence")) || [...storyEl.querySelectorAll(".sentence")].find(x => x.getBoundingClientRect().bottom > 120), f = e && SENTENCE_FLAT.find(x => x.sec === e); return f ? { id: CUR.id, ch: f.ch.n, sid: f.sen.id } : { id: CUR.id }; },
+  begin(st){ const f = this.at && this.from || (CUR ? this.where() : null); if (st.id === state.lastRead || !STORIES.some(s => s.id === state.lastRead)) return this.end(); this.at = st.id; this.from = f && f.id !== st.id ? f : null; },
+  end(){ this.at = this.from = null; this.bar(); },
+  own(sure){ if (!this.at || !CUR || CUR.id !== this.at || (this.from && !sure && continueStory())) return; state.lastRead = this.at; localStorage.setItem("qissa-lastread", this.at); if (!this.from) this.at = null; },
+  bar(){ const old = document.getElementById("back380"); if (old) old.remove(); const f = this.from, st = f && STORIES.find(s => s.id === f.id); if (!st) return; const b = document.createElement("button"), U = ui();
+    b.id = "back380"; b.type = "button"; b.className = "tbtn"; b.style.cssText = "flex:1 0 100%;min-width:0;gap:0;justify-content:center;white-space:nowrap"; b.innerHTML = `<span style="min-width:0;overflow:hidden;text-overflow:ellipsis">${escapeAttr(U.bk380.replace("{s}", () => T(st.title) || st.title.ar))}</span><span>${f.ch && st.chapters.length > 1 ? U.bk380Ch.replace("{n}", chOrd362(st, f.ch)) : ""}</span>`;   // one line: a long title is cut, the chapter stays
+    b.addEventListener("click", () => { if (f.sid) jumpTo(f.id, f.sid, null, f.ch); else openStory(st, true); }); document.querySelector("nav.controls").appendChild(b); },
+};
 function openStory(st, resume){
   if (st && bodyGate341(() => openStory(st, resume), st.id)) return;   /* (v341-S) its body first */
   stopPlayAll();
   CUR = st; GLOSSARY = st.glossary; MORPH = st.morph; CHAPTERS = st.chapters;
-  if (STORIES.length > 1) {
+  if (Visit380.at && Visit380.at !== st.id) Visit380.end(); else Visit380.bar();   // (v380-ID)
+  if (STORIES.length > 1 && !Visit380.at) {
     state.lastRead = st.id;
     localStorage.setItem("qissa-lastread", st.id);
   }
@@ -25608,7 +25655,7 @@ function jumpTo(storyId, senId, ti, chN){
   const wantCh = chN === undefined || chN === null || Number.isNaN(chN) ? null : Number(chN);
   const tc362 = (st.chapters || []).find(c => (wantCh === null || c.n === wantCh) && (c.sentences || []).some(s => s.id === senId));   // (v362-S)
   let alone371 = false;
-  if (!CUR || CUR.id !== st.id) { WIN362.at = tc362 ? tc362.n : null; WIN362.alone = alone371 = !!tc362 && window.__QISSA_JUMP371 !== false; openStory(st); }   // (v371-W) its chapter alone in this task
+  if (!CUR || CUR.id !== st.id) { WIN362.at = tc362 ? tc362.n : null; WIN362.alone = alone371 = !!tc362 && window.__QISSA_JUMP371 !== false; Visit380.begin(st); openStory(st); }   // (v371-W) its chapter alone in this task
   closeSheet();
   if (WIN362.on) { if (tc362) ensureChapter362(tc362.n); } else flushStoryRender();
   const found = SENTENCE_FLAT.find(({ sen, ch }) => sen.id === senId && (wantCh === null || ch.n === wantCh));
@@ -25623,7 +25670,7 @@ function jumpTo(storyId, senId, ti, chN){
     if (se.scrollTop + se.clientHeight >= se.scrollHeight - 1 && WIN362.fill()) found.sec.scrollIntoView({ block: "center" }); }
   const words = found.sec.querySelectorAll(".word");
   const w = words[ti];
-  if (w) { markRead(found.sen, found.ch); openWord(found.sen.tokens[ti], w, null, { sen: found.sen, ti }); }
+  if (w) { if (!Visit380.at) markRead(found.sen, found.ch); openWord(found.sen.tokens[ti], w, null, { sen: found.sen, ti }); }
 }
 
 // Every word from one root, across every story. The root chip in the word sheet
@@ -55455,7 +55502,7 @@ function startChapterCheck(st, ch){
   });
 }
 function chapterCheckResult(st, ch, got, asked){
-  const U = ui(), correct = got.filter(g => g.ok).length, role = got.find(g => g.it.kind === "role");
+  const U = ui(), correct = got.filter(g => g.ok).length, role = got.find(g => g.it.kind === "role"), end = CUR === st && Next378.done(st) && ch === st.chapters[st.chapters.length - 1];
   chqPut(st, ch, { asked, correct, date: todayKey(), note: role ? role.it.note : null });
   if (LESSON && LESSON.step === "check") LESSON = null;
   // the result speaks in learning terms: the grammar note's own title, the word, the meaning — never a count of taps
@@ -55465,10 +55512,11 @@ function chapterCheckResult(st, ch, got, asked){
     <div class="chq-result" id="chqResult"><p class="chq-h">${U.chqResultH.replace("{n}", chN(ch)).replace("{c}", correct).replace("{a}", asked)}</p>
     <ul class="chq-lines">${got.map(g => `<li class="${g.ok ? "ok" : "miss"}" data-kind="${g.it.kind}">${what(g.it)} — <b>${g.ok ? U.chqRight : U.chqWrong}</b></li>`).join("")}</ul>
     <div class="ch-states">${chStateHtml(st, ch)}</div>
-    <div class="sheet-actions">${CUR === st ? `<button class="btn" id="chqText">${U.backToReading}</button>` : ""}<button class="btn primary" id="chqLesson">${U.backToLesson}</button></div></div>`;
+    ${end ? Next380.html(st) : "" /* (v380-ID) the story is read: its end leads on */}
+    <div class="sheet-actions">${CUR === st ? `<button class="btn" id="chqText">${U.backToReading}</button>` : ""}<button class="btn primary" id="chqLesson">${U.backToLesson}</button>${end ? Down378.end(st) : ""}</div></div>`;
   refreshChapterMarks(st, ch);
   const bt = document.getElementById("chqText"); if (bt) bt.addEventListener("click", () => closeSheet());
-  document.getElementById("chqLesson").addEventListener("click", toDoor);
+  document.getElementById("chqLesson").addEventListener("click", toDoor); Next380.bind(st); Down378.bind();
 }
 // ---- v338 · 3 — the analysis says where it comes from, where the learner reads it ----
 // The story's own review field (the About sheet's source): «reviewed» only when the package says so; an engine-made
@@ -55721,6 +55769,8 @@ function chStateHtml(st, ch){
 }
 function fillChEnd(d, st, ch){
   const s = chStateHtml(st, ch);
+  // (v380-ID) not read yet: one quiet button. A text of one chapter has «Finish the story» right under it, which does the same
+  if (!s && st.chapters.length > 1) { d.hidden = false; d.innerHTML = `<button class="btn" type="button" data-rd380="${chN(ch)}">${ui().rd380Ch}</button>`; d.firstChild.addEventListener("click", () => Read380.chapter(st, ch)); return; }
   d.hidden = !s;
   d.innerHTML = s ? `<div class="ch-states">${s}</div>` + (chqOf(st, ch) ? "" : `<button class="btn primary ch-check">${ui().chqOffer.replace("{n}", 3)}</button>`)
     + `<button class="btn ch-sum">${ui().ceOpen340}</button>` : "";   // (v340) the chapter-end sheet
@@ -61326,6 +61376,8 @@ const Next378 = {
   best(xs){ let b = xs[0], v = -1; for (const st of xs) { const s = this.share(st); if (s !== null && s > v) { b = st; v = s; } } return b || null; },
   sort(a, b){ const s = this.shares(), x = s[a.id], y = s[b.id]; return (y === undefined ? -1 : y) - (x === undefined ? -1 : x); },
 };
+Object.assign(L.en, { rd380Ch: "I have read this chapter", rd380All: "Sentences this also marks as read: {n}.", nx380: "Next", bk380: "← Back to {s}", bk380Ch: ", chapter {n}" });
+Object.assign(L.tr, { rd380Ch: "Bu bölümü okudum", rd380All: "Kalan {n} cümle de okundu olarak işaretlenir.", nx380: "Sırada", bk380: "← Dön: {s}", bk380Ch: ", {n}. bölüm" });
 Object.assign(L.en, { ms378Chip: "Map of the rulings", kn378: "{p}% familiar", pl378Go: "Find it with a few questions" });
 Object.assign(L.tr, { ms378Chip: "Mesele haritası", kn378: "%{p} tanıdık", pl378Go: "Birkaç soruyla bul" });
 const Joy376 = {
