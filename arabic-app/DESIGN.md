@@ -63,6 +63,16 @@ comfortable — a shared scale across scripts would be a false economy. Arabic
 display sizes in this app run 1.05rem (an inline rule) to 1.7rem (a headline
 form) and always carry `direction: rtl`.
 
+**The Arabic face (v491-DSA)** is Noto Naskh Arabic, 400 and 700, shipped with the app: before, each
+device drew its own. `FACE` in `tools/ar_font.py` is the one place that names it; the build writes the
+`@font-face` rules, `--ar-font` and `--ul-off` into `style#arfont491` of the reader and the entrance page.
+Never name an Arabic family in a rule: write `var(--ar-font)`. The files draw Arabic only; «», full stops
+and figures come from the fallback, as before. The fallback is set to the face's own ascent and descent,
+so a line keeps its height when the file arrives. Bold is a real weight: use 400 or 700, nothing between.
+Amiri stands ready beside it (`FACE = "amiri"`): 12 % narrower, taller marks, twice the bytes. After a
+change of face look again at the line heights, the underline's distance and the card titles. The same
+lines in the three faces that were compared: `research/design/font_specimen_v491.webp`.
+
 Small-caps labels (`.k`, `.if-lbl`, `.game-group`) are `--t-xs`, weight 600–700,
 `letter-spacing: --track-caps`, `text-transform: uppercase`, `opacity: .55–.6`.
 That combination is the app's one "label" voice; do not invent a second.

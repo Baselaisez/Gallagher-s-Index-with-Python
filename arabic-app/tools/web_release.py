@@ -49,6 +49,7 @@ CACHE = [
     (r"^manifest\.webmanifest$", NOCACHE),
     (rf"^(?:data/|model/)?{HASHED}$", LONG),                          # one name, one content, forever
     (r"^pictures/[a-z0-9-]+-[0-9a-f]{10}\.(?:webp|avif|jpg|png)$", LONG),   # (v375-WEB) named by content (tools/picture.py)
+    (r"^fonts/[a-z0-9-]+-[0-9a-f]{10}\.woff2$", LONG),   # (v491-DSA) the Arabic face, named by content (tools/ar_font.py)
     (r"^narration/.*-[0-9a-f]{10}\.(?:m4a|aac|mp3|ogg|opus)$", LONG),
     (r"^narration/.*\.json$", NOCACHE),                        # the lists of recordings: they name the files, so a corrected clip is heard at the next listen
     (r"^icons/", "public, max-age=604800"),
@@ -164,7 +165,7 @@ def write_htaccess(site, policy, version):
           f'    Header set Cache-Control "{NOCACHE}"', "  </FilesMatch>",
           f'  <FilesMatch "^{HASHED}(\\.br|\\.gz)?$">', f'    Header set Cache-Control "{LONG}"', "  </FilesMatch>",
           '  <FilesMatch "\\.(png|ico|m4a|aac|mp3|ogg|opus|wav|woff2?|ttf|otf|webp|jpe?g)$">', '    Header set Cache-Control "public, max-age=604800"', "  </FilesMatch>",
-          '  <FilesMatch "-[0-9a-f]{10}\\.(webp|avif|jpg|png|m4a|aac|mp3|ogg|opus)$">', f'    Header set Cache-Control "{LONG}"', "  </FilesMatch>",
+          '  <FilesMatch "-[0-9a-f]{10}\\.(webp|avif|jpg|png|m4a|aac|mp3|ogg|opus|woff2)$">', f'    Header set Cache-Control "{LONG}"', "  </FilesMatch>",
           "  # the service worker's scope is the folder sw.js is in (the app's folder): no Service-Worker-Allowed header, so it can",
           "  # never claim more of the domain than the app", "</IfModule>", "",
           "# ---- nothing but the app is served from here", '<FilesMatch "^\\.">', "  Require all denied", "</FilesMatch>", ""]
@@ -223,7 +224,7 @@ location ~ ^/narration/.*\\.json$ {{   # the lists of recordings
 location = / {{
     add_header Cache-Control "{NOCACHE}" always;
 {add('    ')}}}
-location ~ ^/(?:pictures/|narration/.*-[0-9a-f]+\\.(?:m4a|aac|mp3|ogg|opus)$) {{
+location ~ ^/(?:pictures/|fonts/.*\\.woff2$|narration/.*-[0-9a-f]+\\.(?:m4a|aac|mp3|ogg|opus)$) {{
     add_header Cache-Control "{LONG}" always;
 {add('    ')}}}
 location ~ ^/(?:icons|narration)/ {{

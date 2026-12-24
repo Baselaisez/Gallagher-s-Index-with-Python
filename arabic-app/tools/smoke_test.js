@@ -10926,7 +10926,8 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
     const out = cp.execSync(`python3 tools/pubsplit.py prototype/reader.html "${dir}"`, { encoding: 'utf8', env: { ...process.env, QISSA_SPLIT_CACHE: '' } });
     { /* (v377-SUI) the one split made without the run's stored copy; the copy the other checks are handed is this one, byte for byte */
       const d2 = fsx.mkdtempSync(pathx.join(os.tmpdir(), 'qissa-split2-')); try { const out2 = cp.execSync(`python3 tools/pubsplit.py prototype/reader.html "${d2}"`, { encoding: 'utf8' });
-        const ls = d => fsx.readdirSync(d).concat(fsx.readdirSync(pathx.join(d, 'data')).map(f => 'data/' + f)).filter(f => f !== 'data').sort();
+        const ls = d => fsx.readdirSync(d).concat(...['data', 'fonts'].map(k => fsx.readdirSync(pathx.join(d, k)).map(f => k + '/' + f))).filter(f => f !== 'data' && f !== 'fonts').sort();   /* (v491-DSA) fonts/ beside data/ */
+        if (ls(dir).filter(f => /^fonts\/[a-z0-9-]+-[0-9a-f]{10}\.woff2$/.test(f)).length !== 2) throw new Error('(v491-DSA) the two weights of the Arabic face are not files of the split');
         if (out2 !== out || ls(dir).join() !== ls(d2).join() || ls(dir).some(f => !fsx.readFileSync(pathx.join(dir, f)).equals(fsx.readFileSync(pathx.join(d2, f))))) throw new Error('(v377-SUI) the stored split is not the splitter\'s own output');
       } finally { fsx.rmSync(d2, { recursive: true, force: true }); } }
     const page = fsx.readFileSync(pathx.join(dir, 'reader.html'), 'utf8'), appName = (fsx.readdirSync(dir).find(f => /^app-[0-9a-f]{10}\.js$/.test(f)) || 'app.js'), app = fsx.readFileSync(pathx.join(dir, appName), 'utf8');   /* (v372-OPS) the code is named by its content hash */
@@ -28872,6 +28873,31 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (r.one[0] !== 0 || !r.one[1] || r.one[2] !== 2 || !r.one[3] || r.off !== 2) throw new Error('the four sentences and the switch: ' + JSON.stringify([r.one, r.off]));
   });
   // <<< v490-BAL
+  // >>> v491-DSA
+  await check('v491-DSA font — one Arabic face for everyone: the page carries both weights of the face tools/ar_font.py names, they are loaded and drawn with, every Arabic code point of the page is in their own character maps (read here from the woff2 files, not from faces.json), the entrance page names the same files, the licence stands beside them; the two weights weigh at most 107 KB', async () => {
+    const fs = require('node:fs'), zlib = require('node:zlib'), R = f => path.join(__dirname, '..', f), bad = [];
+    const cp = require('node:child_process').spawnSync('python3', ['tools/ar_font.py', '--check'], { cwd: R('.'), encoding: 'utf8' }); if (cp.status !== 0) throw new Error((cp.stdout + cp.stderr).slice(0, 400));
+    const src = fs.readFileSync(R('tools/ar_font.py'), 'utf8'), id = /^FACE = "([a-z-]+)"$/m.exec(src)[1], row = src.slice(src.indexOf('    "' + id + '": {')), family = /"family": "([^"]+)"/.exec(row)[1], files = [.../"files": \{400: "([^"]+)", 700: "([^"]+)"\}/.exec(row)].slice(1), lacks = (/"lacks": "([^"]*)"/.exec(row)[1].match(/[0-9A-F]+/g) || []).map(x => parseInt(x, 16));
+    // the character map of a woff2 file: header, table directory, one Brotli stream; cmap is stored as it is
+    const cmap = b => { let p = 48; const n = b.readUInt16BE(12), tabs = [], num = () => { let v = 0; for (let i = 0; i < 5; i++) { const c = b[p++]; v = v * 128 + (c & 127); if (!(c & 128)) return v; } throw new Error('base128'); };
+      for (let i = 0; i < n; i++) { const f = b[p++], k = f & 63, tag = k === 63 ? b.toString('latin1', p, p += 4) : k === 0 ? 'cmap' : k === 10 ? 'glyf' : k === 11 ? 'loca' : '#' + k, len = num(), glyf = tag === 'glyf' || tag === 'loca', turned = glyf ? (f >> 6) === 0 : (f >> 6) !== 0; tabs.push([tag, turned ? num() : len]); }
+      const d = zlib.brotliDecompressSync(b.subarray(p, p + b.readUInt32BE(20))); let at = 0; for (const [tag, len] of tabs) { if (tag === 'cmap') break; at += len; }
+      const c = d.subarray(at), has = new Set(); for (let i = 0; i < c.readUInt16BE(2); i++) { const o = c.readUInt32BE(8 + 8 * i), fm = c.readUInt16BE(o);
+        if (fm === 12) { for (let g = 0; g < c.readUInt32BE(o + 12); g++) { const q = o + 16 + 12 * g; for (let u = c.readUInt32BE(q); u <= c.readUInt32BE(q + 4); u++) has.add(u); } }
+        if (fm === 4) { const s = c.readUInt16BE(o + 6) / 2; for (let g = 0; g < s; g++) { const end = c.readUInt16BE(o + 14 + 2 * g), st = c.readUInt16BE(o + 16 + 2 * s + 2 * g), dl = c.readUInt16BE(o + 16 + 4 * s + 2 * g), q = o + 16 + 6 * s + 2 * g, ro = c.readUInt16BE(q); for (let u = st; u <= end && u < 65535; u++) { const gl = ro ? c.readUInt16BE(q + ro + 2 * (u - st)) : 1; if (gl && ((gl + (ro ? dl : u + dl)) & 65535)) has.add(u); } } } }
+      return has; };
+    const ar = u => (u >= 0x600 && u <= 0x6ff) || (u >= 0x750 && u <= 0x77f) || (u >= 0x870 && u <= 0x8ff) || (u >= 0xfb50 && u <= 0xfdff) || (u >= 0xfe70 && u <= 0xfeff);
+    const want = await page.evaluate(() => { const s = new Set(); for (const st of STORIES) for (const c of st.chapters) for (const x of c.sentences) for (const t of x.tokens) for (const k of ['full', 'smart', 'bare']) for (const ch of (t.s[k] || '')) s.add(ch.codePointAt(0)); for (const st of STORIES) for (const e of Object.values(st.glossary)) for (const ch of JSON.stringify(e)) s.add(ch.codePointAt(0)); return [...s]; });
+    let bytes = 0; for (const f of files) { const b = fs.readFileSync(R('prototype/fonts/' + f)), has = cmap(b), gone = want.filter(u => ar(u) && !lacks.includes(u) && !has.has(u)); bytes += b.length; if (has.size < 500) bad.push(f + ': only ' + has.size + ' code points read'); if (gone.length) bad.push(f + ' lacks ' + gone.map(u => u.toString(16))); }
+    if (want.filter(ar).length < 45) bad.push('only ' + want.filter(ar).length + ' Arabic code points on the shelf'); if (bytes > 107 * 1024) bad.push('the two weights: ' + bytes + ' bytes');
+    const r = await page.evaluate(async fam => { await document.fonts.ready; const q = w => document.fonts.check(w + ' 16px "' + fam + '"', 'بِسْمِ'); await Promise.all([400, 700].map(w => document.fonts.load(w + ' 16px "' + fam + '"', 'بِسْمِ')));
+      return { faces: [...document.fonts].filter(f => f.family.replace(/"/g, '') === fam).map(f => f.weight + ' ' + f.status), check: [q(400), q(700)], first: getComputedStyle(document.documentElement).getPropertyValue('--ar-font').split(',')[0].trim() }; }, family);
+    if (JSON.stringify(r) !== JSON.stringify({ faces: ['400 loaded', '700 loaded'], check: [true, true], first: '"' + family + '"' })) bad.push(JSON.stringify(r));
+    const w = fs.readFileSync(R('prototype/welcome.html'), 'utf8'); for (const f of files) if (!w.includes('url("fonts/' + f + '")')) bad.push('the entrance page does not name ' + f);
+    if (!/SIL OPEN FONT LICENSE Version 1\.1/.test(fs.readFileSync(R('prototype/fonts/OFL-' + id + '.txt'), 'utf8')) || !fs.readFileSync(R('COPYRIGHT.md'), 'utf8').includes(family)) bad.push('the licence');
+    if (bad.length) throw new Error(bad.join(' | ')); console.log('      ' + family + ': ' + want.filter(ar).length + ' Arabic code points of the shelf, all drawn; ' + bytes + ' bytes in two weights');
+  });
+  // <<< v491-DSA
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
   });

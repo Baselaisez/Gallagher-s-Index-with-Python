@@ -263,16 +263,31 @@ page=page.replace(tags,"<!-- data/*.js are loaded by the loader above: "+" ".joi
 if os.environ.get("QISSA_NO_PRELOAD373") != "1" and '<link rel="manifest"' in page:
     page=page.replace('<link rel="manifest"','<link rel="preload" as="script" href="'+core+'">\n<link rel="manifest"',1)
 names[0:0]=[appname]+late_names
+# v491-DSA BEGIN — the Arabic face (tools/ar_font.py put its two files into the page as data URIs) becomes one content-named file a weight, fonts/<family>-<weight>-<hash>.woff2,
+# preloaded: the same bytes, once, kept for ever. Before the comments go: the block stands between two. No other tool is asked, so a copy of this file alone does it too. QISSA_FONT_INLINE=1 (the APK) leaves them in the page.
+fonts=[]
+if os.environ.get("QISSA_FONT_INLINE")!="1":
+    import base64
+    def fontfile(m):
+        raw=base64.b64decode(m[4]); n="fonts/%s-%s-%s.woff2"%(re.sub(r"[^a-z0-9]+","-",m[2].lower()),m[3],hashlib.sha256(raw).hexdigest()[:10])
+        os.makedirs(os.path.join(out,"fonts"),exist_ok=True); open(os.path.join(out,n),"wb").write(raw); fonts.append(n)
+        return m[1]+'"'+n+'"'+m[5]
+    a=page.find("/*ARFONT491[*/"); z=page.find("/*]ARFONT491*/")
+    if 0<=a<z:
+        page=page[:a]+re.sub(r'(@font-face\{font-family:"([^"]+)";font-style:normal;font-weight:(\d+);[^{}]*?url\()data:font/woff2;base64,([A-Za-z0-9+/=]+)(\))',fontfile,page[a:z])+page[z:]
+        page=page.replace('<link rel="manifest"',"".join('<link rel="preload" as="font" type="font/woff2" crossorigin href="'+n+'">\n' for n in fonts)+'<link rel="manifest"',1)
+# v491-DSA END
 # (v374-WEB) the hosted page without its stylesheets' comments (the design's notes: a sixth of the page's gzip); the rules are untouched
 if CODESPLIT:
     page=re.sub(r"(<style[^>]*>)(.*?)(</style>)",lambda m: m[1]+re.sub(r"[ \t]*/\*(?:[^*]|\*(?!/))*\*/[ \t]*\n?",lambda c: "\n" if c[0].endswith("\n") else " ",m[2])+m[3],page,flags=re.S)
 name=os.path.basename(src)
 open(os.path.join(out,name),"w",encoding="utf-8").write(page)
+names+=fonts   # (v491-DSA)
 say="".join(f"{n} {os.path.getsize(os.path.join(out,n))}\n" for n in names)
 say+=" ".join(map(str,["page", name, os.path.getsize(os.path.join(out,name)), "body slices", len(body_list), "stories per slice", [len(b[1]) for b in body_list]]))+"\n"
 say+="files=" + json.dumps({n:n for n in names})+"\n"
 if CACHE377:   # (v377-SUI) stored from what was just written, by content name; the manifest last, so a stopped run leaves no half copy that counts
-    shutil.rmtree(C377,ignore_errors=True); o377=os.path.join(C377,"out"); os.makedirs(os.path.join(o377,"data"))
+    shutil.rmtree(C377,ignore_errors=True); o377=os.path.join(C377,"out"); os.makedirs(os.path.join(o377,"data")); os.makedirs(os.path.join(o377,"fonts"))
     for n in names+[name]: shutil.copyfile(os.path.join(out,n),os.path.join(o377,n))
     json.dump({"sig":_sig(o377),"say":say},open(C377+".json","w",encoding="utf-8"))
 sys.stdout.write(say)

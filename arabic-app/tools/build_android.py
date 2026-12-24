@@ -51,7 +51,7 @@ def write_www(WWW=WWW):
     if WWW.exists(): shutil.rmtree(WWW)
     WWW.mkdir(parents=True)
     out = subprocess.run([sys.executable, str(ROOT / "tools/pubsplit.py"), str(PROTO / "reader.html"), str(WWW)],
-                         check=True, capture_output=True, text=True).stdout
+                         check=True, capture_output=True, text=True, env={**os.environ, "QISSA_FONT_INLINE": "1"}).stdout
     print(out.strip().splitlines()[-2])
     shutil.copy(WWW / "reader.html", WWW / "index.html")          # Capacitor loads index.html and nothing else
     shutil.copy(PROTO / "manifest.webmanifest", WWW / "manifest.webmanifest")

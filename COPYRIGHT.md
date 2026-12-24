@@ -22,7 +22,7 @@ You may not copy, modify, redistribute, publish, sell, or use any part of the ab
 
 - The classical Arabic texts themselves are the heritage of their authors and are in the public domain.
 - Printed and digital editions quoted as sources (for example Shamela editions) remain under their own publishers' terms.
-- Third-party libraries and data keep their own licences (listed in `LICENSE`: the FSRS-4.5 weights, MIT; the Android shell's Capacitor, MIT; the build and test tools, which are not shipped).
+- Third-party libraries and data keep their own licences (listed in `LICENSE`: the Arabic font Noto Naskh Arabic, © The Noto Project Authors, SIL Open Font License 1.1, its text beside the files in `arabic-app/prototype/fonts/` and on the site under `fonts/`; the FSRS-4.5 weights, MIT; the Android shell's Capacitor, MIT; the build and test tools, which are not shipped).
 
 ## Contact
 

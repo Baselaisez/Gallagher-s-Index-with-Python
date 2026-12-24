@@ -31,6 +31,10 @@ cp -r prototype/icons "$OUT/icons"
 if [ -d prototype/narration ]; then cp -r prototype/narration "$OUT/narration"; fi
 # (v375-WEB) pictures/<name>-<10 hex>.webp (tools/picture.py names and checks them): fetched only when a screen shows one
 if [ -d prototype/pictures ]; then python3 tools/picture.py --check >/dev/null || { python3 tools/picture.py --check >&2; exit 3; }; mkdir "$OUT/pictures"; find prototype/pictures -maxdepth 1 -type f ! -name '*.json' -exec cp {} "$OUT/pictures/" \;; fi
+# (v491-DSA) fonts/: pubsplit wrote the reader's files from the page itself; the entrance page names the same ones. The licence goes with them.
+python3 tools/ar_font.py --check >&2 || exit 3; face="$(python3 -c 'import sys; sys.path.insert(0, "tools"); import ar_font; print(ar_font.FACE)')"
+cp "prototype/fonts/OFL-$face.txt" "$OUT/fonts/"
+if [ -f prototype/welcome.html ]; then for f in $(grep -oE 'fonts/[a-z0-9-]+\.woff2' prototype/welcome.html | sort -u); do [ -f "$OUT/$f" ] || { echo "build_site.sh: the entrance page names $f, which the split did not write" >&2; exit 3; }; done; fi
 # (v377-ML) model/: the second vowelling table and the model on the device — fetched by the page alone, after the shelf / when the learner asks
 if [ -d prototype/model ]; then python3 tools/ml/web/pack_web.py --check >&2 || exit 3; cp -r prototype/model "$OUT/model"; fi
 # the front door is the entrance page (it warms the offline cache); without it, the app itself
@@ -46,7 +50,8 @@ find "$OUT" -depth -type d -empty -delete; mkdir -p "$OUT"
 bad="$(python3 - "$OUT" <<'PY'
 import os, re, sys
 ok = re.compile(r"(index|reader|privacy)\.html|sw\.js|manifest\.webmanifest|app(-[0-9a-f]{10})?\.js|data/[a-z][0-9]*-[0-9a-f]{10}\.(js|bin)"
-                r"|model/(second|net|rt|ort|worker|books)-[0-9a-f]{10}\.(js|bin)|icons/(?:[a-z0-9-]+\.png|favicon\.svg)|pictures/[a-z0-9-]+-[0-9a-f]{10}\.(webp|avif|jpg|png)|narration/.+\.(m4a|aac|mp3|ogg|opus|json)")
+                r"|model/(second|net|rt|ort|worker|books)-[0-9a-f]{10}\.(js|bin)|icons/(?:[a-z0-9-]+\.png|favicon\.svg)|pictures/[a-z0-9-]+-[0-9a-f]{10}\.(webp|avif|jpg|png)|narration/.+\.(m4a|aac|mp3|ogg|opus|json)"
+                r"|fonts/(?:[a-z0-9-]+-[0-9a-f]{10}\.woff2|OFL-[a-z0-9-]+\.txt)")
 for d, _, fs in os.walk(sys.argv[1]):
     for f in fs:
         rel = os.path.relpath(os.path.join(d, f), sys.argv[1]).replace(os.sep, "/")
