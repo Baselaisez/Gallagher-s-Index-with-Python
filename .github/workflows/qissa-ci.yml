@@ -103,6 +103,13 @@ jobs:
         run: |
           python -m unittest discover -s tools/ml/tests
 
+      # (v491-SPD) no browser, some seconds: the offline cache while a new build arrives, whole and by deltas. Nobody ran it before: v490's new icon had stopped it unseen
+      - name: The deltas and the offline cache (tools/delta.js, tools/sw_test.js)
+        run: |
+          cd arabic-app
+          node tools/delta.js --selftest
+          node tools/sw_test.js
+
       - name: Rebuild prototype with build_prototype.py
         env:
           PYTHONUTF8: '1'

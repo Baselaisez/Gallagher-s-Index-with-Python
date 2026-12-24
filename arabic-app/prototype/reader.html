@@ -3209,6 +3209,9 @@ body.data-pending header.app::after{content:"";position:absolute;left:0;right:0;
 @media (prefers-reduced-motion: no-preference) { #wait374.show i { animation: w374 1s linear infinite; } }
 @media (prefers-reduced-motion: reduce) { #wait374 { transition: none; } }
 @keyframes w374 { to { transform: rotate(1turn); } }
+/* (v491-SPD) the calm line of a metered connection: over the shelf, and at the foot of a word's first sheet */
+#rest491 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s3); margin: 0 0 var(--s3); font: 400 var(--t-sm)/1.45 var(--ui-font); color: var(--ink-soft); } #rest491[hidden], body:not(.lib-mode) #rest491 { display: none; }
+#rest491 .tbtn, #qwait374 .tbtn, #keep491 .tbtn { min-height: var(--tap); padding: 0 var(--s3); font-family: var(--ui-font); } #qwait374 .tbtn { display: block; margin-top: var(--s2); }
 
 /* 5) COVERS: the generated art (coverArt) under the Arabic title, on the level's tint, the same at every width; the title sits on
    the calm end of the field, the medallion and the level seal on the other */
@@ -4504,7 +4507,7 @@ const L = {
         fahmStruct:"Structure", fahmWords:"Word by word", fahmColWord:"word", fahmColGloss:"lemma · gloss", fahmColSeat:"seat", fahmColSarf:"ṣarf", fahmByShape:"a verb by its vowel-shape (the lexicon lacks it)", fahmMutaaddi:"mutaʿaddī by the shelf: an object after it in {o} of {n} uses", fahmLazim:"lāzim by the shelf: {n} uses, never an object", fahmDitrans:"takes two objects by the shelf ({o} objects / {n} uses)", fahmLedgerMixed:"the shelf: {o} objects, {d} noun doers in {n} uses", fahmFeatures:"Grammar it carries", fahmNear:"Closest analysed sentences", fahmNearNone:"no analysed sentence shares a word with this one yet",
         fahmSure:"{k} of {n} words known to the lexicon · {d} seats decided by rule · {u} read by root only", fahmByRoot:"by root only", fahmByPattern:"read by its pattern {w} on the root", fahmUnknown:"unknown", fahmShared:"shares: {w}", fahmJump:"open in its text", fahmSeeds:"try a sentence",
         fahmNearFeat:"seen in the closest sentences", fahmPast:"past", fahmPresent:"present", fahmAmr:"command", fahmPassive:"passive", fahmVerbal:"verbal sentence", fahmNominal:"nominal sentence", fahmClauses:"{n} clauses",
-        loadingStory:"Loading the stories…", w374Load:"Loading… {n}%", w375Count:"This count is made when all the stories are in ({n}%).", w374Full:"The full grammar of this word is loading… {n}%", w374Off:"No connection. It continues when the network is back.", w374Retry:"Try again", dabtTab:"Dabt", dabtIntro:"Type a sentence WITHOUT its endings — or with them, to be checked. The engine reads the governors (the verb, the jarr letter, inna, kana, the idafa, the shart…) and WRITES every ending itself; in the full mode it also rebuilds the vowels inside each word from the paradigm cells and the lexicon. Tap a word for the rule that decided it.",
+        loadingStory:"Loading the stories…", w491Shelf:"On this connection only the story you read is loaded.", w491Word:"The full grammar of this word needs the rest of the library.", w491Go:"Load the whole library ({n} MB)", w374Load:"Loading… {n}%", w375Count:"This count is made when all the stories are in ({n}%).", w374Full:"The full grammar of this word is loading… {n}%", w374Off:"No connection. It continues when the network is back.", w374Retry:"Try again", dabtTab:"Dabt", dabtIntro:"Type a sentence WITHOUT its endings — or with them, to be checked. The engine reads the governors (the verb, the jarr letter, inna, kana, the idafa, the shart…) and WRITES every ending itself; in the full mode it also rebuilds the vowels inside each word from the paradigm cells and the lexicon. Tap a word for the rule that decided it.",
         dabtPh:"e.g. ذهب الطالب الى المدرسة",
         dabtEndings:"endings", dabtFull:"every mark", dabtModeHint:"endings: the inner marks are yours, the last letter's is derived · every mark: the whole word is rebuilt",
         dabtLegendNahw:"nahw — the governors wrote this ending", dabtLegendCell:"sarf — a paradigm cell", dabtLegendLex:"lexicon — the stored head-word",
@@ -4956,7 +4959,7 @@ const L = {
         fahmStruct:"Yapı", fahmWords:"Kelime kelime", fahmColWord:"kelime", fahmColGloss:"kök · karşılık", fahmColSeat:"mahal", fahmColSarf:"sarf", fahmByShape:"harekesinin vezniyle fiil (sözlükte yok)", fahmMutaaddi:"rafa göre müteaddî: {n} kullanımın {o}\'unda ardında mef\'ûl", fahmLazim:"rafa göre lâzım: {n} kullanım, hiç mef\'ûl yok", fahmDitrans:"rafa göre iki mef\'ûl alır ({o} mef\'ûl / {n} kullanım)", fahmLedgerMixed:"raf: {n} kullanımda {o} mef\'ûl, {d} isim fâil", fahmFeatures:"Taşıdığı gramer", fahmNear:"En yakın tahlilli cümleler", fahmNearNone:"henüz bu cümleyle kelime paylaşan tahlilli cümle yok",
         fahmSure:"{n} kelimeden {k}\'ü sözlükte · {d} mahal kuralla kararlaştırıldı · {u} yalnız kökten okundu", fahmByRoot:"yalnız kökten", fahmByPattern:"{w} vezniyle kökünden okundu", fahmUnknown:"bilinmiyor", fahmShared:"ortak: {w}", fahmJump:"metninde aç", fahmSeeds:"bir cümle dene",
         fahmNearFeat:"en yakın cümlelerde görülen", fahmPast:"mazi", fahmPresent:"muzari", fahmAmr:"emir", fahmPassive:"meçhul", fahmVerbal:"fiil cümlesi", fahmNominal:"isim cümlesi", fahmClauses:"{n} cümlecik",
-        loadingStory:"Hikâyeler yükleniyor…", w374Load:"Yükleniyor… %{n}", w375Count:"Bu sayım, hikâyelerin tamamı gelince yapılır (%{n}).", w374Full:"Bu kelimenin tam çözümlemesi yükleniyor… %{n}", w374Off:"Bağlantı yok. İnternet gelince devam eder.", w374Retry:"Tekrar dene", dabtTab:"Zabt", dabtIntro:"Bir cümleyi SONLARI OLMADAN yazın — ya da sonlarıyla, denetlensin diye. Motor âmilleri okur (fiil, cer harfi, inne, kâne, izâfet, şart…) ve her sonu kendisi YAZAR; tam kipte kelimenin içindeki harekeleri de çekim hücrelerinden ve sözlükten yeniden kurar. Kararı veren kaide için kelimeye dokunun.",
+        loadingStory:"Hikâyeler yükleniyor…", w491Shelf:"Bu bağlantıda yalnızca okuduğunuz hikâye yüklenir.", w491Word:"Bu kelimenin tam çözümlemesi için kütüphanenin geri kalanı gerekir.", w491Go:"Bütün kütüphaneyi yükle ({n} MB)", w374Load:"Yükleniyor… %{n}", w375Count:"Bu sayım, hikâyelerin tamamı gelince yapılır (%{n}).", w374Full:"Bu kelimenin tam çözümlemesi yükleniyor… %{n}", w374Off:"Bağlantı yok. İnternet gelince devam eder.", w374Retry:"Tekrar dene", dabtTab:"Zabt", dabtIntro:"Bir cümleyi SONLARI OLMADAN yazın — ya da sonlarıyla, denetlensin diye. Motor âmilleri okur (fiil, cer harfi, inne, kâne, izâfet, şart…) ve her sonu kendisi YAZAR; tam kipte kelimenin içindeki harekeleri de çekim hücrelerinden ve sözlükten yeniden kurar. Kararı veren kaide için kelimeye dokunun.",
         dabtPh:"örn. ذهب الطالب الى المدرسة",
         dabtEndings:"sonlar", dabtFull:"bütün harekeler", dabtModeHint:"sonlar: iç harekeler sizin, son harfinki türetilir · bütün harekeler: kelimenin tamamı yeniden kurulur",
         dabtLegendNahw:"nahiv — sonu âmiller yazdı", dabtLegendCell:"sarf — bir çekim hücresi", dabtLegendLex:"sözlük — kayıtlı madde başı",
@@ -5155,6 +5158,7 @@ Object.assign(L.en, {
   exportBtn:"⬇ Export (Anki)",
   bkTitle:"Backup", bkIntro:"Everything the app remembers — your deck, progress, streak, ratings and settings — as one file. Save it, move it to another phone, restore it there. Nothing leaves your device unless you send the file.",
   bkExport:"⬇ Save backup", bkCopy:"Copy", bkImport:"Restore from file…", bkAsk:"Put this backup in place of what is on this device?\n\nBackup{d}\ncards: {c} · stories started: {s} · sentences read: {r}\n\nThis device now\ncards: {c2} · stories started: {s2} · sentences read: {r2}\n\nThe app will then open again.", bkMore:"This device holds more. To keep it, cancel and save a backup first.", bkNo:"The backup could not be put in. Everything on this device is as before.", bkHeld:"The backup could not be put in, and this device does not let the app save. Keep this page open and press «Save backup»: the file will hold everything as it was.", bkAside:"Some saved data could not be read when the app opened. It was not deleted: it is set aside and goes into the backup file.", bkDone:"{n} items restored — reloading", bkBad:"That file is not a Qissa backup.", bkCopied:"Copied — paste it somewhere safe.",
+  k491T:"Your data", k491Yes:"This browser has promised to keep your data.", k491No:"This browser has not promised to keep your data when space runs short. A backup file keeps it in any case.", k491Ask:"Ask the browser", k491NoYet:"The browser did not promise. It may say yes later, when you have used the app more.",
   storyDone:"✓ Story finished — marked on your shelf",
   dcHead:"How it was decided", dcDabt:"Ḍabṭ engine", dcDabtSub:"vowelled the bare spelling", dcRule:"Rule engine", dcModel:"ML model", dcModelSub:"statistical — gives odds, the rule decides", dcModelNone:"not needed", dcModelNoneSub:"the rule alone decides for this word", dcAgree:"Rule and model agree", dcUnsure:"Model unsure — the rule decides", dcRuleOnly:"Decided by the rule engine",
   seEyebrow:"Story finished", seLead:"You read it from the first sentence to the last.", seSentences:"sentences", seWords:"words", seInDeck:"in your deck", seWordsHead:"Words from this story", seAddAll:"Add all", seRemoveAll:"Remove all", seHint:"Tap a word to add it to your deck or take it out. Added words are ready to review; leave them for tomorrow if you like.", seStudy:"Study these words", seBack:"Back to the library", seEndOf:"End of the story", seFinish:"Finish the story", seDeckFull:"Your deck is full",
@@ -5187,6 +5191,7 @@ Object.assign(L.tr, {
   exportBtn:"⬇ Dışa aktar (Anki)",
   bkTitle:"Yedek", bkIntro:"Uygulamanın hatırladığı her şey — desteniz, ilerlemeniz, seriniz, puanlarınız ve ayarlarınız — tek bir dosya olarak. Kaydedin, başka bir telefona taşıyın, orada geri yükleyin. Dosyayı siz göndermedikçe hiçbir şey cihazınızdan çıkmaz.",
   bkExport:"⬇ Yedeği kaydet", bkCopy:"Kopyala", bkImport:"Dosyadan geri yükle…", bkAsk:"Bu yedek, cihazdakilerin yerine konsun mu?\n\nYedek{d}\nkart: {c} · başlanan hikâye: {s} · okunan cümle: {r}\n\nBu cihaz, şu an\nkart: {c2} · başlanan hikâye: {s2} · okunan cümle: {r2}\n\nSonra uygulama yeniden açılacak.", bkMore:"Bu cihazda daha fazlası var. Kalmasını isterseniz iptal edip önce yedek kaydedin.", bkNo:"Yedek yerine konamadı. Bu cihazdaki her şey önceki gibi duruyor.", bkHeld:"Yedek yerine konamadı ve bu cihaz şu an kayda izin vermiyor. Bu sayfayı kapatmadan «Yedeği kaydet»e basın: dosyada her şey önceki hâliyle bulunur.", bkAside:"Uygulama açılırken kayıtlı verilerin bir kısmı okunamadı. Silinmedi: ayrı duruyor ve yedek dosyasına da giriyor.", bkDone:"{n} öğe geri yüklendi — yeniden yükleniyor", bkBad:"Bu dosya bir Qissa yedeği değil.", bkCopied:"Kopyalandı — güvenli bir yere yapıştırın.",
+  k491T:"Verileriniz", k491Yes:"Bu tarayıcı verilerinizi saklama sözü verdi.", k491No:"Bu tarayıcı, yer azaldığında verilerinizi saklama sözü vermedi. Yedek dosyası onları her durumda korur.", k491Ask:"Tarayıcıya sor", k491NoYet:"Tarayıcı söz vermedi. Uygulamayı daha çok kullandığınızda kabul edebilir.",
   storyDone:"✓ Hikâye bitti — rafında işaretlendi",
   dcHead:"Nasıl karar verildi", dcDabt:"Zabt motoru", dcDabtSub:"harekesiz yazımı harekeledi", dcRule:"Kaide motoru", dcModel:"ML modeli", dcModelSub:"istatistik — ihtimal söyler, kaide karar verir", dcModelNone:"gerekmedi", dcModelNoneSub:"bu kelimede kaide tek başına karar verir", dcAgree:"Kaide ve model aynı fikirde", dcUnsure:"Model kararsız — kaide karar verdi", dcRuleOnly:"Kaide motoru karar verdi",
   seEyebrow:"Hikâye bitti", seLead:"Baştan sona okudun.", seSentences:"cümle", seWords:"kelime", seInDeck:"destende", seWordsHead:"Bu hikâyenin kelimeleri", seAddAll:"Hepsini ekle", seRemoveAll:"Hepsini çıkar", seHint:"Dokunarak desteye ekle ya da çıkar. Eklediklerin tekrara hazır olur; istersen yarına bırak.", seStudy:"Kelimeleri çalış", seBack:"Kütüphaneye dön", seEndOf:"Hikâyenin sonu", seFinish:"Hikâyeyi bitir", seDeckFull:"Destende yer kalmadı",
@@ -6298,6 +6303,13 @@ const BODY341 = {
   g350: null, gst350: 0,
   /* (v375-WEB) the packed form (Pack375): slices are [data/p<k>-….bin, ids]; `one` names each story's own small file, taken for a story the reader waits for
      (hurry); `t375` the tables only the labs read (tab375 while they are out: the shelf is not ready without them); base375 the packs' common base */
+  /* (v491-SPD) A METERED LINE (data saver, mobile data, 2g/3g — what the browser says of the connection; Safari and Firefox say nothing: a normal line there).
+     thin(): the hosted copy brings the story in hand, the one after it and the rest of the code; of the tables and the packs only what the device has already.
+     One line on the shelf offers the rest (Rest491); a tap on anything that needs the shelf is a yes (wait), and a yes holds for this visit. A line that
+     becomes a normal one is taken as such at once. On a normal line nothing here runs. */
+  yes491: false, metered(){ const c = navigator.connection; return !!(c && (c.saveData || /cellular/.test(c.type || "") || /(^|-)[23]g$/.test(c.effectiveType || ""))); },
+  thin(){ return !!(this.one && !this.yes491 && this.missing && this.missing.size && this.metered()); }, held491(f){ return !!this.have && (this.have.has(f.split("/").pop()) || this.have.has(Pack375.plain(f).split("/").pop())); }, all491(){ this.yes491 = true; this.pump(); Late374.paint(); },
+  next491(){ if (this.inflight || Late374.code()) return; const st = CUR || STORIES.find(x => x.id === Late374.fi); let nx = null; try { nx = st && Next380.of(st); } catch (e) {} if (nx && this.missing.has(nx.id) && this.hurry(nx.id)) return; if (!this.kept491) { this.kept491 = true; Late374.keep(true); } },
   one: null, ones: {}, have: null, t375: null, tab375: false, tst375: 0, base375: null, packs: 0,
   init(){ const S = window.__qissaSlices341; Late374.init(S); if (S && S.tables) { this.t375 = S.tables; this.tab375 = true; } if (S && S.one) { this.one = {}; let n = 0; for (const [, ids] of S.bodies) for (const id of ids) this.one[id] = S.one[n++]; } if (S && S.grammar && typeof GRAMMAR !== "undefined") this.g350 = S.grammar;
     if (!S || !Array.isArray(S.bodies) || typeof STORIES === "undefined") return;
@@ -6305,7 +6317,7 @@ const BODY341 = {
     this.missing = new Set(miss.map(st => st.id)); this.slices = S.bodies; this.of = new Map();
     this.slices.forEach(([f, ids], i) => { this.state[i] = 0; ids.forEach(id => this.of.set(id, i)); });
     miss.forEach(st => this.stub(st)); window.__bodiesAt = 0;
-    try { addEventListener("online", () => this.pump()); } catch (e) {}
+    try { addEventListener("online", () => this.pump()); if (this.one && navigator.connection) navigator.connection.addEventListener("change", () => this.pump()); } catch (e) {}
     const go = () => { if (!this.one || !window.caches) return this.pump(); caches.open("qissa-data").then(c => c.keys()).then(ks => { this.have = new Set(ks.map(r => r.url.split("/").pop())); }).catch(() => {}).then(() => this.pump()); };   // (v375-WEB) which packs a returning reader has
     if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 300 }); else setTimeout(go, 0); },
   ready(id){ if (Late374.on) { if (!id && Late374.code()) return false; if (this.g350 && !id) return false; } else if (this.g350) return false; if (this.tab375 && !id) return false;   /* (v374-WEB) a story needs its own body only: the core code draws it without the grammar tables */
@@ -6348,8 +6360,9 @@ const BODY341 = {
     s.onerror = () => { this.inflight--; this.state[i] = 0; s.remove(); Late374.net(false); if (navigator.onLine !== false) setTimeout(() => this.pump(), 4000); };
     document.body.appendChild(s); },
   pump(){ if (Late374.on && Late374.turn()) return;   /* (v374-WEB) the hosted split: the first story, then the rest of the code, then the tables */
-    if (this.g350 && !this.gst350 && /\.bin$/.test(this.g350)) { this.gst350 = 1; this.got(Pack375.vars(this.g350), () => { if (this.g350) this.gst350 = 0; }); }
-    if (this.g350 && !this.gst350) { this.gst350 = 1; this.inflight++; const s = document.createElement("script"); s.src = this.g350; s.async = true;   /* (v350-S) the grammar tables first */
+    const thin = this.thin(), tab = thin && [...this.waiters.values()].some(w => w.tab), may = f => !thin || this.held491(f);   /* (v491-SPD) */
+    if (this.g350 && !this.gst350 && (may(this.g350) || tab) && /\.bin$/.test(this.g350)) { this.gst350 = 1; this.got(Pack375.vars(this.g350), () => { if (this.g350) this.gst350 = 0; }); }
+    if (this.g350 && !this.gst350 && !thin) { this.gst350 = 1; this.inflight++; const s = document.createElement("script"); s.src = this.g350; s.async = true;   /* (v350-S) the grammar tables first */
       s.onload = () => { this.inflight--; s.remove(); if (this.g350) this.gst350 = 0; Late374.net(true); this.pump(); };
       s.onerror = () => { this.inflight--; this.gst350 = 0; s.remove(); Late374.net(false); if (navigator.onLine !== false) setTimeout(() => this.pump(), 4000); };
       document.body.appendChild(s); }
@@ -6358,9 +6371,9 @@ const BODY341 = {
        first story (slow 4G at 4x CPU: the tapped story's slice was in at 23 s and the story waited for the grammar slice until 35 s). A slice
        a tapped story waits for (above) still goes beside it. BODY341.par373 = false: the old three at once. */
     const cap = this.gst350 === 1 && this.par373 !== false ? 1 : 3;
-    if (this.t375 && !this.tst375 && this.inflight < cap) { this.tst375 = 1; this.got(Pack375.vars(this.t375), ok => { this.tst375 = ok ? 2 : 0; if (ok) { this.tab375 = false; this.settle350(); } }); }   /* (v375-WEB) what the labs read, before the shelf */
-    for (let i = 0; i < this.slices.length && this.inflight < cap; i++) if (!this.state[i]) this.load(i); },
-  wait(fn, id, slot, tab){ this.waiters.set(slot || "ui", { fn, id, tab }); this.pump(); },   /* (v375-WEB) tab: the tables are enough (Lab375) */
+    if (this.t375 && !this.tst375 && this.inflight < cap && (may(this.t375) || tab)) { this.tst375 = 1; this.got(Pack375.vars(this.t375), ok => { this.tst375 = ok ? 2 : 0; if (ok) { this.tab375 = false; this.settle350(); } }); }   /* (v375-WEB) what the labs read, before the shelf */
+    for (let i = 0; i < this.slices.length && this.inflight < cap; i++) if (!this.state[i] && may(this.slices[i][0])) this.load(i); if (thin) { this.next491(); Late374.paint(); } },
+  wait(fn, id, slot, tab){ if (!id && !tab && !/^count/.test(slot || "")) this.yes491 = true; /* (v491-SPD) someone tapped what needs the shelf */ this.waiters.set(slot || "ui", { fn, id, tab }); this.pump(); },   /* (v375-WEB) tab: the tables are enough (Lab375) */
   // the offline cache keeps only this build's data slices once every body is in (the service worker keeps hashed slices across versions)
   prune(){ try { if (!window.caches || !/^https?:$/.test(location.protocol) || (typeof NATIVE_SHELL !== "undefined" && NATIVE_SHELL)) return; const keep = new Set(), S = window.__qissaSlices341; for (const x of this.slices.map(x => x[0]).concat(S.core || [], S.grammar || [], S.tables || [], S.base || [])) for (const n of [x, Pack375.plain(x)]) keep.add(new URL(n, location.href).href);
     /* (v375-WEB) and the code of older builds: the worker drops it when it takes over, but a page of the old build still open then (its Late374.keep)
@@ -6377,7 +6390,7 @@ window.BODY341 = BODY341;
 window.__qissaBodies341 = m => BODY341.arrive(m);
 window.__qissaGrammar350 = m => BODY341.arriveG350(m);
 /* a door that reads the corpus: true (and the call is kept for the moment the bodies are in) while a body is missing */
-function bodyGate341(fn, id){ if (BODY341.ready(id)) return false; BODY341.wait(fn, id); if (Late374.on) { Late374.show(); return true; } try { showToast(ui().loadingStory); } catch (e) {} return true; }
+function bodyGate341(fn, id){ if (BODY341.ready(id)) { if (id && BODY341.thin()) setTimeout(() => BODY341.pump(), 0); /* (v491-SPD) the one after it */ return false; } BODY341.wait(fn, id); if (Late374.on) { Late374.show(); return true; } try { showToast(ui().loadingStory); } catch (e) {} return true; }
 /* (v374-WEB) THE DOOR BEFORE THE CODE. The hosted copy (tools/split_code.js, with tools/code_split.json) ships the code in two parts too: the CORE —
    what the door, the onboarding and a story's reading run, measured by tools/split_measure.js — and the LATE files (the grammar engines, the labs, the
    games), fetched after the first story's text. Late374 is the core's side of it, and does nothing in a copy whose code is whole (window.__lateMiss374,
@@ -6391,7 +6404,7 @@ function bodyGate341(fn, id){ if (BODY341.ready(id)) return false; BODY341.wait(
      the network returns, or by the pill's button. */
 const Late374 = {
   on: !!window.__lateMiss374, parts: null, got: 0, busy: false, ran: false, bad: false, want: null, after: [], marks: [], lexN: false,
-  OWN: "#wait374,.lib-card,.bk368,button[data-lvf],button[data-all368],#lb368,#tx368,#todayGo,#uiLangSeg button,#modeSeg button,#backLib,#navLibrary,.ch-pill,#onb button,#onb input,#tour351 button,.h351 button,#sheetClose,#scrim,#readCtrlBtn,#readCtrlChip,[data-theme-pick],[data-rcl],[data-rcr],[data-rct],[data-rch],a[href]",
+  OWN: "#wait374,.lib-card,.bk368,button[data-lvf],button[data-all368],#lb368,#tx368,#todayGo,#uiLangSeg button,#modeSeg button,#backLib,#navLibrary,.ch-pill,#onb button,#onb input,#tour351 button,.h351 button,#sheetClose,#scrim,#readCtrlBtn,#readCtrlChip,[data-theme-pick],[data-rcl],[data-rcr],[data-rct],[data-rch],[data-rest491],a[href]",
   code(){ return this.on && !this.ran; },
   init(S){ if (!this.on) return; this.parts = S && Array.isArray(S.code) ? S.code : null; try { addEventListener("online", () => { this.bad = false; this.paint(); BODY341.pump(); }); addEventListener("offline", () => this.paint()); } catch (e) {} },
   when(fn){ if (this.code()) this.after.push(fn); else fn(); },   // a boot job that reads late names
@@ -6422,8 +6435,8 @@ const Late374 = {
     const t = e.target && e.target.closest ? e.target.closest(k ? "[role=button]:not(button)" : "button,a,summary,input,select,label,[role=button],[role=tab],[data-story-id]") : null; if (!t) return; const L = Late374;
     const stop = () => { e.preventDefault(); e.stopImmediatePropagation(); };
     if (t.matches("#story .word")) { stop(); L.quick(t); return; }
-    if (Lab375.holds(t)) { stop(); L.want = { el: t, sel: L.sel(t), shelf: true }; L.show(); return; }   /* (v375-WEB) */
-    if (!L.code() || t.closest(L.OWN)) { if (L.want && !t.closest("#wait374")) { L.want = null; L.paint(); } return; }
+    if (Lab375.holds(t)) { stop(); L.want = { el: t, sel: L.sel(t), shelf: true }; BODY341.all491(); /* (v491-SPD) */ L.show(); return; }   /* (v375-WEB) */
+    if (!L.code() || t.closest(L.OWN)) { if (L.want && !t.closest("#wait374,[data-rest491]")) { L.want = null; L.paint(); } return; }
     stop(); L.want = { el: t, sel: L.sel(t) }; L.show(); BODY341.pump(); },
   sel(el){ if (el.id) return "#" + CSS.escape(el.id); for (const a of el.attributes) if (/^data-/.test(a.name) && a.value) return `[${a.name}="${CSS.escape(a.value)}"]`; return ""; },
   quick(el){ const f = SENTENCE_FLAT.find(x => x.sec === el.closest(".sentence")), tok = f && f.sen.tokens[+el.dataset.ti]; if (!tok) return; const { sen, ch } = f, ti = +el.dataset.ti, U = ui();
@@ -6443,19 +6456,38 @@ const Late374 = {
     const have = new Set(state.deck.filter(d => d.type === "word").map(d => d.lex)); storyEl.querySelectorAll(".lib-card:not(.skel):not(.ph368)").forEach(c => { const b = c.querySelector(".newwords"), st = b && STORIES.find(x => x.id === c.dataset.storyId); if (!st) return; const k = storyNewWords(st, have); if (k) b.textContent = ui().newWordsChip.replace("{n}", k); else b.remove(); }); },
   // everything is in: what came before the worker took over (a first visit straight to the reader: the code, the core slice, the first story) goes to the
   // offline cache too, so one complete visit is enough to open without a network
-  keep(){ try { if (!window.caches || !navigator.serviceWorker || !/^https?:$/.test(location.protocol)) return; const S = window.__qissaSlices341, own = [...document.scripts].map(s => s.getAttribute("src")).filter(s => /^app-[0-9a-f]+(\.b)?\.js$/.test(s || ""));
-    navigator.serviceWorker.ready.then(() => caches.open("qissa-data")).then(async c => { for (const n of own.concat(S.core || [], S.code || [], S.grammar || [], S.tables || [], S.base || [], S.bodies.map(b => b[0])).map(n => Pack375.pick(n))) if (!(await c.match(n))) await c.add(n); window.__kept374 = true; }).catch(() => {}); } catch (e) {} },
+  keep(few){ try { if (!window.caches || !navigator.serviceWorker || !/^https?:$/.test(location.protocol)) return; const S = window.__qissaSlices341, own = [...document.scripts].map(s => s.getAttribute("src")).filter(s => /^app-[0-9a-f]+(\.b)?\.js$/.test(s || ""));
+    navigator.serviceWorker.ready.then(() => caches.open("qissa-data")).then(async c => { for (const n of own.concat(S.core || [], S.code || [], few ? Object.keys(BODY341.ones).filter(id => BODY341.ready(id)).map(id => BODY341.one[id]) : [].concat(S.grammar || [], S.tables || [], S.base || [], S.bodies.map(b => b[0]))).map(n => Pack375.pick(n))) if (!(await c.match(n))) await c.add(n); window.__kept374 = few ? "few" : true; }).catch(() => {}); } catch (e) {} },
   // the waiting state: one pill above the thumb bar (a word's own sheet carries it in its last line)
   net(ok){ this.bad = !ok; this.paint(); },
   pct(){ const B = BODY341, p = this.parts || [], w = this.want, all = !w || w.word || w.shelf, a = [this.got, p.length]; if (all) { if (window.__qissaSlices341 && __qissaSlices341.grammar) { a[0] += B.g350 ? 0 : 1; a[1]++; } if (B.t375) { a[0] += B.tab375 ? 0 : 1; a[1]++; } if (B.slices) { a[0] += B.state.filter(x => x === 2).length; a[1] += B.slices.length; } } return a[1] ? Math.min(99, Math.round(100 * a[0] / a[1])) : 0; },
   line(full){ const U = ui(); return this.bad || navigator.onLine === false ? U.w374Off : (full ? U.w374Full : U.w374Load).replace("{n}", this.pct()); },
   show(){ if (!this.el) { const d = this.el = document.createElement("div"); d.id = "wait374"; d.setAttribute("role", "status"); d.innerHTML = `<i aria-hidden="true"></i><span></span><button type="button"></button>`; document.body.appendChild(d);
       d.querySelector("button").addEventListener("click", () => { this.bad = false; this.paint(); BODY341.pump(); }); void d.offsetHeight; } this.paint(); },
-  paint(){ if (!this.on) return; const q = document.getElementById("qwait374"); if (q) q.textContent = BODY341.ready() ? "" : this.line(!q.dataset.lab); Lab375.paint(); if (!this.el) return;
+  paint(){ if (!this.on) return; const q = document.getElementById("qwait374"); if (q) { if (!q.dataset.lab && BODY341.thin() && !this.code()) Rest491.word(q); else q.textContent = BODY341.ready() ? "" : this.line(!q.dataset.lab); } Rest491.paint(); Lab375.paint(); if (!this.el) return;
     const on = !!(this.want && !this.want.word) || [...BODY341.waiters.keys()].some(k => !/^lab:|^count/.test(k)), bad = this.bad || navigator.onLine === false, said = !!q && !bad, story = !this.want && [...BODY341.waiters.values()].some(w => w.id);
     this.el.classList.toggle("show", on && !said); this.el.classList.toggle("bad", bad); if (!on) return; const t = story && !bad ? ui().loadingStory : this.line(false), sp = this.el.children[1]; if (sp.textContent !== t) sp.textContent = t; const b = this.el.children[2]; b.hidden = !bad; b.textContent = ui().w374Retry; },
 };
 window.Late374 = Late374;
+/* (v491-SPD) the calm line of a metered connection, and its one button. After the yes it says how far the shelf is, and goes when the last story is in */
+const Rest491 = { el: null, said: false,
+  html(t){ const n = (window.__qissaSlices341 || {}).mb; return `<span>${t}</span> <button type="button" class="tbtn" data-rest491>${n ? ui().w491Go.replace("{n}", n) : ui().w491Go.replace(/ \(.*/, "")}</button>`; },
+  word(q){ const h = this.html(ui().w491Word); if (q._h491 !== h || !q.firstElementChild) { q.innerHTML = h; q._h491 = h; } },
+  paint(){ const thin = BODY341.thin() && !Late374.code(), on = thin || (this.said && !BODY341.ready()); if (!on) { if (this.el) this.el.hidden = true; return; }
+    if (!this.el) { const p = this.el = document.createElement("p"); p.id = "rest491"; p.setAttribute("role", "status"); storyEl.before(p); document.addEventListener("click", e => { if (e.target.closest && e.target.closest("[data-rest491]")) BODY341.all491(); }); }
+    const h = thin ? this.html(ui().w491Shelf) : `<span>${Late374.line(false)}</span>`; this.said = true; this.el.hidden = false; if (this._h !== h) { this.el.innerHTML = h; this._h = h; } } };
+/* (v491-SPD) WILL THE BROWSER KEEP THE DATA? Asked once, without a word, when the first story is finished: Chrome and Safari decide by themselves. Firefox would open
+   a question of its own over the reader's sheet: there only the button in Settings asks. The mark's name does not begin with «qissa-»: a backup put in on
+   another device must not carry it there. Settings says, beside the backup, what the browser answered. */
+const Keep491 = {
+  can(){ try { return !NATIVE_SHELL && !!(navigator.storage && navigator.storage.persist && navigator.storage.persisted) && window.isSecureContext && /^https?:$/.test(location.protocol); } catch (e) { return false; } },
+  first(){ try { if (!this.can() || localStorage.getItem("keep491-asked") || /Firefox\//.test(navigator.userAgent)) return; localStorage.setItem("keep491-asked", "1"); navigator.storage.persist().catch(() => {}); } catch (e) {} },
+  html(){ const U = ui(); return `<div class="set-group" id="keep491"><span class="ls-lbl">${U.k491T}</span>${this.can() ? `<p class="ref-intro" role="status" id="keep491Line">…</p>` : ""}<div class="rc-group rc-toggles"><button type="button" class="tbtn" data-k491="backup">💾 ${U.vmBackup}</button>${this.can() ? `<button type="button" class="tbtn" data-k491="ask" hidden>${U.k491Ask}</button>` : ""}</div></div>`; },
+  bind(){ const box = document.getElementById("keep491"), p = document.getElementById("keep491Line"), ask = box && box.querySelector('[data-k491="ask"]'); if (!box) return;
+    const show = (ok, asked) => { if (!p) return; p.textContent = ok ? ui().k491Yes : asked ? ui().k491NoYet : ui().k491No; ask.hidden = ok || asked; };
+    if (p) { navigator.storage.persisted().then(ok => show(ok), () => p.remove()); ask.addEventListener("click", () => navigator.storage.persist().then(ok => show(ok, true), () => show(false, true))); }
+    box.querySelector('[data-k491="backup"]').addEventListener("click", () => { openStats(); const bx = document.getElementById("backupBox"); if (bx) bx.scrollIntoView({ block: "start" }); }); },
+};
 /* (v375-WEB) THE LABS BEFORE THE SHELF. A lab is a frame (its words, its field) and an answer (render…Out). What each of them reads was measured tool by
    tool (tools/lab_reads.js, CLAUDE.md «v375-WEB»), and only the hosted copy asks: elsewhere, and once every story is in, nothing here runs.
    · the frames open on the code and the tables, before the stories; WHOLE names the tools whose frame itself asks the shelf, and FREE those that never
@@ -6737,11 +6769,11 @@ const Read380 = {
     rest380(st); return n; },
   chapter(st, ch){ if (!this.mark(st, [ch])) return; Chap376.fresh(st, ch); const b = storyEl.querySelector(`.ch-end[data-ch="${chN(ch)}"] button`); if (b) b.focus({ preventScroll: true }); if (Next378.done(st)) this.end(st); },
   // «Finish the story»: the same for every chapter still open, then the story's sheet at once
-  story(st){ if (this.mark(st, st.chapters) && Next378.done(st)) Week378.note("s", st.id); openStoryEnd(st); },
+  story(st){ if (this.mark(st, st.chapters) && Next378.done(st)) { Week378.note("s", st.id); Keep491.first(); /* (v491-SPD) */ } openStoryEnd(st); },
   earned(st, ch){ const p = state.progress[st.id] || {}, one = st.chapters.length === 1; return Xp.READ * ch.sentences.filter(s => (p[progKey(s, ch, st)] || (one && p[s.id])) === 1).length; },
   // the story is read to its end. Polite: the sheet comes only if the reader is still in this story, nothing else is open, and they have not tapped
   // or typed since — a sheet that lands on top of what someone just opened steals their tap. The card at the story's foot offers it at any time.
-  end(st){ const t0 = Date.now(); showToast(ui().storyDone); if (!Late374.code()) Week378.note("s", st.id);   /* (v376-GAM) */
+  end(st){ const t0 = Date.now(); showToast(ui().storyDone); Keep491.first(); /* (v491-SPD) */ if (!Late374.code()) Week378.note("s", st.id);   /* (v376-GAM) */
     setTimeout(() => { if (CUR === st && !sheet.classList.contains("show") && LAST_TOUCH <= t0) openStoryEnd(st); }, 700); },
 };
 function setHeader(titleAr, sub, chipsHtml){
@@ -6828,7 +6860,7 @@ function renderLibrary(){
     state.premium ? `<button class="chip sib" id="premiumReset">${ui().premiumActive}</button>` : "");
   const pr = document.getElementById("premiumReset");
   if (pr) pr.addEventListener("click", () => { setPremium(false); renderLibrary(); });
-  doorHeader340();
+  doorHeader340(); Rest491.paint();   // (v491-SPD) in the language of now
   storyEl.innerHTML = ""; shelf350();
   const rows368 = Door368.rows(), open368 = Door368.seeing(); storyEl.classList.toggle("rows368", rows368); document.body.classList.toggle("rows369", rows368);   // (v368-D) rows: levels down, stories across · open368: «see all» — one level or shelf as the list
   { const old = sheetInner.querySelector(".lib-sort"); if (old) old.remove(); }   // a sort bar the filter sheet borrowed is rebuilt below
@@ -7014,7 +7046,7 @@ function openDoorSettings340(){
           <button data-set-ui="en" class="${state.uiLang === "en" ? "on" : ""}">English</button>
           <button data-set-ui="tr" class="${state.uiLang === "tr" ? "on" : ""}">Türkçe</button></div></div>
       <div class="set-group"><span class="ls-lbl">${U.setTheme340}</span>${themeCardsHtml()}</div>
-      ${Door368.settingsHtml()}${LevelEv344.html()}${Review344.settingsHtml()}${Listen347.settingsHtml()}${Studio347.settingsHtml()}${Guide351.settingsHtml()}${Fx376.settingsHtml()}${Scene377.again()}${About371D.html()}`;   // (v371-D) «About / Hakkında»: the copyright
+      ${Door368.settingsHtml()}${LevelEv344.html()}${Review344.settingsHtml()}${Listen347.settingsHtml()}${Studio347.settingsHtml()}${Guide351.settingsHtml()}${Fx376.settingsHtml()}${Keep491.html() /* (v491-SPD) */}${Scene377.again()}${About371D.html()}`;   // (v371-D) «About / Hakkında»: the copyright
     sheetInner.querySelectorAll("[data-set-ui]").forEach(b => b.addEventListener("click", () => {
       const t = document.querySelector(`#uiLangSeg [data-ui="${b.dataset.setUi}"]`); if (t) t.click();
       openDoorSettings340();
@@ -7024,6 +7056,7 @@ function openDoorSettings340(){
     LevelEv344.bind(draw); Review344.bindSettings(draw);   // (v344)
     Studio347.bindSettings(draw);   // (v347) the voice sheet and the narration studio
     Guide351.bindSettings();   // (v351) the Guide page
+    Keep491.bind();   // (v491-SPD) does the browser keep the data; the backup
     Fx376.bindSettings();   // (v376-GAM) motion, sound, vibration, the round's summary
     Door368.bindSettings();   // (v368-D) the library's view: rows / list
   };
@@ -9169,7 +9202,7 @@ class Own349 {
   static site(){ return this._site || (this._site = this.get(this.base() + "narration/app-voice.json").then(b => b.text()).then(t => { try { this.vid = JSON.parse(t).id || this.vid; } catch (x) {} return true; }, e => {
     if (/^HTTP 4\d\d/.test(String(e && e.message || ""))) { this.off = true; this.say(null); } else this._site = null; return false; })); }
   static fail(){ this.site().then(() => { if (!this.off) this.say({ k: "fail" }); }); }
-  static metered(){ const c = navigator.connection; return !!(c && (c.saveData || /cellular/.test(c.type || "") || /(^|-)[23]g$/.test(c.effectiveType || ""))); }
+  static metered(){ return BODY341.metered(); }   // (v491-SPD) one place
   static async cache(){ try { if (window.caches && /^https?:$/.test(location.protocol)) return await caches.open("qissa-narration"); } catch (e) {} return null; }
   static async get(url, onProg, signal){
     const c = await this.cache(); const hit = c && await c.match(url).catch(() => null);

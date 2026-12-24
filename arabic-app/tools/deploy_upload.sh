@@ -143,6 +143,15 @@ else
     else KEEP_ALL=1; fi; fi
   choose_form "$DEPLOY_PATH"
   hashed_names "$P/reader.html" > "$W/new.txt"
+  # 0b. (v491-SPD) AN UPDATE SENDS WHAT CHANGED: the live build's files are read back and compared with this one's (tools/delta.js), which puts delta/ into
+  # the bundle and their list into its sw.js. A bundle that has its deltas already (web_release.py --prev) keeps them, unless they are from another build.
+  # Nothing here can stop a deploy: without deltas a browser fetches the whole files, as it always did.
+  if [ "$KEEP_ALL" = 0 ] && [ -s "$W/live.txt" ] && [ "${DEPLOY_DELTA:-1}" = 1 ] && command -v node >/dev/null; then
+    mkdir -p "$W/prev/data"; cp "$W/live.html" "$W/prev/reader.html"
+    { echo "set cmd:fail-exit no"; grep -vE '\.b\.|^data/o[0-9]' "$W/live.txt" | while IFS= read -r f; do printf 'get "%s/%s" -o "%s/prev/%s"\n' "$DEPLOY_PATH" "$f" "$W" "$f"; done; echo "set cmd:fail-exit yes"; } > "$W/prev.lftp"
+    lf < "$W/prev.lftp" >/dev/null 2>&1 || true
+    if D="$(node "$(dirname "${BASH_SOURCE[0]}")/delta.js" "$W/prev" "$B" 2>"$W/delta.err")"; then echo "== deltas: $D"
+    else echo "== deltas: none ($(tail -c 300 "$W/delta.err" | tr '\n' ' ')); updates fetch whole files"; fi; rm -rf "$W/prev"; fi
   if [ -s "$W/live.txt" ] && cmp -s "$W/live.txt" "$W/new.txt"; then KEEP_ALL=1; fi
   printf 'mkdir -p -f "%s/data"\n' "$DEPLOY_PATH" > "$W/a.lftp"
   # 1. the content-hashed files (new names; nothing live changes)
@@ -153,9 +162,10 @@ else
   for d in pictures narration; do [ -d "$B/$d" ] && [ -n "$(find "$B/$d" -type f -regextype posix-extended -regex ".*-[0-9a-f]{10}\.$MEDIA" | head -1)" ] || continue
     printf 'mirror -R %s --no-perms --no-empty-dirs --ignore-time --include "-[0-9a-f]{10}\\.%s$" "%s" "%s"\n' "$PAR" "$MEDIA" "$B/$d" "$DEPLOY_PATH/$d" >> "$W/a.lftp"; done
   # 1c. (v377-ML) model/: named by content too (30 MB) — sent when they are new, before the code that names them; an older one stays
+  if [ -d "$B/delta" ]; then printf 'mirror -R %s --no-perms --ignore-time "%s" "%s"\n' "$PAR" "$B/delta" "$DEPLOY_PATH/delta" >> "$W/a.lftp"; fi
   if [ -d "$B/model" ]; then printf 'mirror -R %s --no-perms --ignore-time "%s" "%s"\n' "$PAR" "$B/model" "$DEPLOY_PATH/model" >> "$W/a.lftp"; fi
   # 2. everything else but the entry files (icons, the privacy page, narration)
-  printf 'mirror -R %s --no-perms %s "%s" "%s"\n' "$PAR" "$ENTRY_GLOBS --exclude-glob app-*.js* --exclude-glob data/ --exclude-glob model/ --exclude \"-[0-9a-f]{10}\\.$MEDIA\$\"" "$B" "$DEPLOY_PATH" >> "$W/a.lftp"
+  printf 'mirror -R %s --no-perms %s "%s" "%s"\n' "$PAR" "$ENTRY_GLOBS --exclude-glob app-*.js* --exclude-glob data/ --exclude-glob model/ --exclude-glob delta/ --exclude \"-[0-9a-f]{10}\\.$MEDIA\$\"" "$B" "$DEPLOY_PATH" >> "$W/a.lftp"
   # 3. the entry files, sw.js last of all
   for f in .htaccess manifest.webmanifest manifest.webmanifest.br manifest.webmanifest.gz reader.html.br reader.html.gz reader.html index.html.br index.html.gz index.html sw.js.br sw.js.gz sw.js; do
     s="$B"; case "$f" in reader.html|index.html) s="$P";; esac
@@ -172,6 +182,9 @@ else
     while IFS= read -r f; do f="${f%/}"; f="${f##*/}"; case "$f" in app-*) gone "$f";; esac
       [[ "$f" =~ ^((reader|index|privacy)\.html\.(br|gz)|(sw\.js|manifest\.webmanifest)\.(br|gz))$ ]] && [ ! -f "$B/$f" ] && echo "rm \"$DEPLOY_PATH/$f\"" >> "$W/del.lftp"; done < "$W/root.txt"
     while IFS= read -r f; do f="${f%/}"; gone "data/${f##*/}"; done < "$W/data.txt"
+    # (v491-SPD) a delta is of use to one build's worker only, the one that is live now
+    if grep -qE '(^|/)delta/?$' "$W/root.txt"; then printf 'cls -1 "%s/delta/"\n' "$DEPLOY_PATH" | lf > "$W/deltas.txt" || : > "$W/deltas.txt"
+      while IFS= read -r f; do f="${f##*/}"; [[ "$f" =~ ^[0-9a-f]{10}-[0-9a-f]{10}\.bin$ ]] && [ ! -f "$B/delta/$f" ] && echo "rm \"$DEPLOY_PATH/delta/$f\"" >> "$W/del.lftp"; done < "$W/deltas.txt"; fi
     echo "== kept from the build live until now: $(comm -23 "$W/live.txt" "$W/new.txt" | wc -l) file(s)"
   fi
   if [ -s "$W/del.lftp" ]; then echo "== removing $(wc -l < "$W/del.lftp") file(s) of older builds"; lf < "$W/del.lftp"; fi

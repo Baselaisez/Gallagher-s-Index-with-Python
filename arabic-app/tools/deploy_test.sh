@@ -52,12 +52,12 @@ up v3 vps symlink; ok "symlink: the third release keeps the second one's, not th
 # ---- (v375-WEB) the two forms: the real rules (web_release.py) and stored copies (stored_br.js) of a small bundle, a real Apache behind them, and
 # hosts that do not do what the rule asks
 if command -v apache2 >/dev/null && command -v node >/dev/null; then M=/usr/lib/apache2/modules; HP=$((PORT + 1)); AP=""
-  mini() {   # NAME WORDS: a bundle with a code file, a core slice and a pack, its rules and its stored form
-    node - "$T/$1" "$2" <<'JS'
-const fs=require('fs'),z=require('zlib'),c=require('crypto'),[d,w]=process.argv.slice(2),h=b=>c.createHash('sha256').update(b).digest('hex').slice(0,10);fs.mkdirSync(d+'/data',{recursive:true});
-const js='/*! code */\n'+Array.from({length:4000},(_,i)=>`var a${i}="${w} ${i*7919%9973}";`).join('\n')+'\n',core='const STORIES = ['+Array.from({length:900},(_,i)=>`"${w}${i}"`)+'];\n',pk='Q375\u0002'+Array.from({length:9000},(_,i)=>w+i*31%977).join('\n')+'\u0002.';
+  mini() {   # NAME WORDS [TAIL: a word put in a few places]: a bundle with a code file, a core slice and a pack, its rules and its stored form
+    node - "$T/$1" "$2" "$HERE/../prototype/sw.js" "${3:-}" <<'JS'
+const fs=require('fs'),z=require('zlib'),c=require('crypto'),[d,w,swsrc,tail='']=process.argv.slice(2),h=b=>c.createHash('sha256').update(b).digest('hex').slice(0,10);fs.mkdirSync(d+'/data',{recursive:true});
+const js='/*! code */\n'+Array.from({length:4000},(_,i)=>`var a${i}="${w} ${i*7919%9973}${i%900==5?tail:''}";`).join('\n')+'\n',core='const STORIES = ['+Array.from({length:900},(_,i)=>`"${w}${i}"`)+'];\n',pk='Q375\u0002'+Array.from({length:9000},(_,i)=>w+i*31%977+(i%2000==5?tail:'')).join('\n')+'\u0002.';
 const A='app-'+h(js)+'.js',D='data/d1-'+h(core)+'.js',S='data/s1-'+h(pk)+'.bin';fs.writeFileSync(d+'/'+A,js);fs.writeFileSync(d+'/'+D,core);fs.writeFileSync(d+'/'+S,z.gzipSync(pk,{level:9}));
-fs.writeFileSync(d+'/reader.html',`<!doctype html><title>${w}</title><script src="${A}"></script><script>var L=["${D}"],b="${S}";</script>`);fs.writeFileSync(d+'/index.html',`<p>${w} (~11 MB)</p>`);fs.writeFileSync(d+'/sw.js',`const CACHE = 'qissa-${w}';`);fs.writeFileSync(d+'/manifest.webmanifest','{}');fs.writeFileSync(d+'/privacy.html','p');
+fs.writeFileSync(d+'/reader.html',`<!doctype html><title>${w}</title><script src="${A}"></script><script>var L=["${D}"],b="${S}";</script>`);fs.writeFileSync(d+'/index.html',`<p>${w} (~11 MB)</p>`);fs.writeFileSync(d+'/sw.js',fs.readFileSync(swsrc,'utf8').replace(/const CACHE = 'qissa-v\d+'/,`const CACHE = 'qissa-${w}${tail}'`));fs.writeFileSync(d+'/manifest.webmanifest','{}');fs.writeFileSync(d+'/privacy.html','p');
 JS
     node "$HERE/stored_br.js" "$T/$1" "$T/$1.b" >/dev/null; python3 - "$HERE" "$T/$1" <<'PY'
 import sys; sys.path.insert(0, sys.argv[1]); sys.argv = sys.argv[:1] + sys.argv[2:]
@@ -95,6 +95,13 @@ Header unset Content-Encoding
 ForceType $ty
 </Files>"; rm -rf "$T/h7"; mkdir "$T/h7"; upf m1 h7; n="$(cd "$T/m1" && ls app-*.js)"; h() { curl -s -D - -o "$T/got" -H "Accept-Encoding: $1" "http://127.0.0.1:$HP/$n" | tr -d '\r' | tr 'A-Z' 'a-z'; }; hb="$(h br)"; zb="$(stat -c %s "$T/got")"; hg="$(h gzip)"; zg="$(stat -c %s "$T/got")"; z0="$(stat -c %s "$T/m1/$n")"
     ok "a host that forces $ty on .js: still compressed ($z0 bytes → br $zb, gzip $zg), the stored form still labelled once" 'grep -q "^content-type: $ty" <<<"$hb" && grep -q "^content-encoding: br$" <<<"$hb" && grep -q "^content-encoding: gzip$" <<<"$hg" && [ "$zb" -lt $((z0 / 2)) ] && [ "$zg" -lt $((z0 / 2)) ] && grep -q "FORM: stored" "$T/out"'; done
+  # (v491-SPD) deltas: made from what is live, on the host before the page, gone with the next build but one
+  mini m4 kitab jadid; host h8 ""; rm -rf "$T/h8"; mkdir "$T/h8"; D0=$DEPLOY_STORED; export DEPLOY_STORED=0; dls() { ls "$T/h8/delta" 2>/dev/null | wc -l; }; swd() { sed -n 's/^const DELTA = //p' "$T/h8/sw.js"; }
+  upf m1 h8; ok "a first upload has no deltas" '[ "$(dls)" = 0 ] && [ "$(swd)" = "{};" ]'
+  upf m4 h8; n4="$(cd "$T/m4" && ls app-*.js)"; n1="$(cd "$T/m1" && ls app-*.js)"; ok "the next build brings the deltas from the live one, and its worker their list" '[ "$(dls)" = 2 ] && swd | grep -q "\"$n4\":\"$n1\"" && has "h8/delta/$(sed "s/app-//;s/.js//" <<<"$n1")-$(sed "s/app-//;s/.js//" <<<"$n4").bin"'
+  s4="$(swd)"; upf m4 h8; ok "the same bundle again keeps them" '[ "$(dls)" = 2 ] && [ "$(swd)" = "$s4" ]'
+  upf m2 h8; ok "the build after it: the old deltas are gone" '[ -z "$(comm -12 <(ls "$T/m4/delta") <(ls "$T/h8/delta" 2>/dev/null))" ] && [ "$(swd)" != "$s4" ]'
+  rm -rf "$T/h8"/data/*; rm -rf "$T/m4/delta"; upf m4 h8; ok "a live build whose files cannot be read back stops nothing" 'grep -q "deltas:" "$T/out" && page | grep -q "$n4"'; export DEPLOY_STORED=$D0
   mv "$T/m1.b" "$T/m1.away"; host h2 "headers"; upf m1 h2; ok "a bundle without its stored form: the plain form, as before" 'grep -q "FORM: plain" "$T/out" && grep -q "no stored form" "$T/out"'
 else echo "SKIP the two forms: apache2 and node are needed"; fi
 [ "$FAIL" = 0 ] && echo "deploy_test: all passed"; exit "$FAIL"
