@@ -13662,6 +13662,10 @@ class RootFinder {
     /* >>> v380-RUL (f) bare «يقربه» is يُقَرِّبُهُ: a verb on فَعُلَ takes no object («فَعُلَ: وَلَا يَتَعَدَّى الْبَتَّةَ», al-Mumtiʿ l. 1019; Ibn ʿAqīl l. 7406), so the muḍāriʿ with its pronoun goes to another verb of these letters, where there is one. Switch RootFinder.offFaula380 <<< */
     if (!this.offFaula380 && pron && r && r.cell && /^(mudari|majzum|mansub)$/.test(r.cell.tense) && LazimEngine.faula(r.lemma) && !/[\u064B-\u0652\u0670]/.test(key)) {
       const s = this._fromCorpusWalk(word, idx, prefer, c380.filter(v => !LazimEngine.faula(v.lemma)), pron); if (s && s.cell && /^(mudari|majzum|mansub)$/.test(s.cell.tense)) r = s; }
+    /* >>> v380-RUL (h) bare «يَجِبُ» was أَجَابَ's shortened «يُجِبْ», and «يَصِلُ» was صَلَّى's «يُصَلِّ»: the jussive stands only behind what governs it («وَالْمُضَارِعُ مُعْرَبٌ», its jazm by لم and its sisters), so with no governor asked for,
+       the unmarked word goes to a verb whose full muḍāriʿ has these letters, where there is one. Not where the lexicon has a noun of these letters («تِسْع»), nor the first person («أَسَد»: its lone jussive is what proves the noun). Switch RootFinder.offJazm380 <<< */
+    if (!this.offJazm380 && !prefer && r && r.cell && /^majzum/.test(r.cell.tense) && /^[وف]?[يتن]/.test(key) && !/[\u064B-\u0652\u0670]/.test(key) && !this.nounFromCorpus(word)) {
+      const s = this._fromCorpusWalk(word, idx, prefer, c380.filter(v => v.lemma !== r.lemma), pron); if (s && s.cell && s.cell.tense === "mudari") r = s; }
     if (this._fcMemo.size > 6000) this._fcMemo.clear();
     this._fcMemo.set(key, copy(r));
     return r;
@@ -60416,6 +60420,22 @@ class Kalima374 {
 { const A0374 = SentenceAnalyzer.analyze; let d = 0;
   SentenceAnalyzer.analyze = function (text) { if (Kalima374.off || d) return A0374.apply(this, arguments); d++; let rows; try { rows = A0374.apply(this, arguments); } finally { d--; } if (!Array.isArray(rows)) return rows; d++;   // the outermost call only: an engine that asks again on its way gives the rows back to this one
     try { Kalima374.pass(rows, A0374, text); } catch (e) { Kalima374.err = String(e && e.stack || e); } finally { d--; } return rows; }; }
+/* >>> v380-RUL (g) A ROW READ AS A NOUN SHOWS THE NOUN. «رأيت الأسد», typed bare: the row said «noun» and kept the lemma, the meaning and the root of the verb that shares the letters (سَادَ, «to prevail»); «نحو» was حَوَى.
+   Where the lexicon owns the word as a noun, a noun's row without a verb's cell takes that noun's lemma, meaning and root («الِاسْمُ مَا دَلَّ عَلَى مَعْنًى فِي نَفْسِهِ غَيْرِ مُقْتَرِنٍ بِأَحَدِ الْأَزْمِنَةِ الثَّلَاثَةِ», al-Kāfiya: no noun is
+   explained by a deed in time), and the note «a noun from that root» is put right where the roots differ. The seat and the vowels do not move. Switch SentenceAnalyzer.offIsm380 */
+SentenceAnalyzer.ism380 = function (rows) {
+  const N = x => String(x || "").normalize("NFC"), R = x => N(x).replace(/[أإآؤئء]/g, "ا").replace(/\s+/g, ""), I = RootFinder.corpusIndex(); if (this._fi380 !== I) { this._fi380 = I; this._fs380 = new Set(I.map(v => N(v.lemma))); }
+  for (let i = 0; i < rows.length; i++) { const x = rows[i]; if (!x || x.cell || !/^noun/.test(x.kind || "")) continue;
+    /* «أبو، أبا، أبي», «أخوه»: the five nouns' annexed forms are أَب and أَخ («وَارْفَعْ بِوَاوٍ …», the Alfiyya), not the man «أَبُو بَكْرٍ» nor أَبِيّ; before «بن» «أبي» is the name أُبَيّ and stays */
+    const five = !/[\u064B-\u0652]/.test(N(x.w)) && N(x.w).match(/^[وفبل]?(أب|أخ)[اوي](?:ه|ها|هما|هم|هن|ك|كما|كم|كن|نا)?$/);
+    const nx = five ? stripAr(N((rows[i + 1] || {}).w)) : ""; if (five && !/^ا?بن/.test(nx) && !(nx && stripAr(N(x.lemma)).split(" ")[1] === nx)) { const m = RootFinder.nounFromCorpus(five[1]), l = five[1] === "أب" ? "أَب" : "أَخ"; if (m && m.gloss && N(m.lemma) === N(l) && N(x.lemma) !== N(l)) { x.lemma = m.lemma; x.gloss = m.gloss; if (m.root) x.root = m.root; } continue; }
+    if (!x.lemma || !this._fs380.has(N(x.lemma))) continue;
+    let n = RootFinder.nounFromCorpus(N(x.w).replace(/[«»،.:!؟]/g, "")); if (n && n.pos !== "propn" && /^ال/.test(N(n.lemma))) { const p = N(n.lemma).replace(/^ال\u0652?/, "").replace(/^([ء-ي])\u0651/, "$1").replace(/^([ء-ي])([\u064B-\u0650])\u0651/, "$1$2"), c = RootFinder.nounFromCorpus(stripAr(p)); if (c && c.gloss && N(c.lemma) === p) n = c; }   /* «الْحَقّ» of one glossary is حَقّ */
+    if (!n || !n.gloss || (n.pos && !/^(noun|adj|propn)/.test(n.pos)) || N(n.lemma) === N(x.lemma)) continue;
+    const other = R(n.root) !== R(x.root); x.lemma = n.lemma; x.gloss = n.gloss; if (n.root) x.root = n.root; else delete x.root; if (n.verbal) x.verbal = true;
+    if (other) for (const o of x.notes || []) { if (o.en) o.en = o.en.replace("It is a noun from that root.", "It is the noun «" + n.lemma + "»" + (n.root ? ", from another root." : ".")); if (o.tr) o.tr = o.tr.replace("Bu, o kökten bir isimdir.", n.root ? "Bu, başka kökten bir isimdir: «" + n.lemma + "»." : "Bu, «" + n.lemma + "» ismidir."); } } };
+{ const A0380 = SentenceAnalyzer.analyze; SentenceAnalyzer.analyze = function (text) { const rows = A0380.apply(this, arguments); if (!SentenceAnalyzer.offIsm380 && Array.isArray(rows)) try { SentenceAnalyzer.ism380(rows); } catch (e) { SentenceAnalyzer.err380 = String(e && e.message); } return rows; }; }
+/* <<< v380-RUL (g) */
 /* a verb the nūn of protection proves: when its written vowels rest on better evidence than any the calibration saw in that seat, the seat's cell measured on the weaker evidence stands (better evidence does not lower a card) */
 if (typeof Yaqin369 !== "undefined") { const K0 = Yaqin369.keys; Yaqin369.keys = function (rows, i, mb, tv) { const K = K0.apply(this, arguments), r = rows[i] || {}; if (!Kalima374.off && String(r.enc || "") === "ني" && K.rd.cls === "verb" && K.vt === "l" && !this.CAL[K.keys[0]] && !this.CAL[K.keys[1]]) { const o = K.keys[0].replace("|l|", "|o|"); if (this.CAL[o]) K.keys = [K.keys[0], o, ...K.keys.slice(1)]; } return K; }; }
 /* (v374-QWD) THE RULES OF THE LINE, one object each: its book's line, its condition, its exceptions, its switch. `at(R, i, S)` reads the plain FACTS of the words (what the

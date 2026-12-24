@@ -28193,6 +28193,21 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (!same(r.f, ['قَرَّبَ', 'أَبْعَدَ']) || !same(r.f0, ['قَرُبَ', 'بَعُدَ']) || J(r.fk) !== J(r.fk0)) throw new Error('يقربه: ' + J(r));
     if (!same(r.v, ['وَإِنَّ أَبَا بَكْرٍ وَعُمَرَ مِنْهُمْ', 'يُبْنَى عَلَى الْفَتْحِ'])) throw new Error('harakat: ' + J(r));
   });
+  await check('v380-RUL — a row read as a noun shows the noun: «رأيت الأسد» typed bare is أَسَد, «aslan», and no longer the verb سَادَ that shares its letters, and the note says «another root» where the roots differ; a bare «يجب» with no governor of jazm is يَجِبُ (وَجَبَ), not أَجَابَ\'s shortened «يُجِبْ»; «لم يصل», «تسع» and the first person stay, and each switch gives the older reading', async () => {
+    const r = await page.evaluate(() => { const N = s => String(s || '').normalize('NFC'), o = {}, cl = () => { RootFinder._fcMemo && RootFinder._fcMemo.clear(); RootFinder._memo.clear(); }, T = ['رأيت الأسد', 'هذا نحو جديد', 'كتبت التنوين', 'رأيت الفعل'];
+      const row = (t, i) => SentenceAnalyzer.analyze(t)[i], g = () => T.map(t => { const x = row(t, 1); return [N(x.lemma), x.root, x.kind].join('|'); }), sw = (K, k, f) => { const was = K[k]; K[k] = true; cl(); try { return f(); } finally { K[k] = was; cl(); } };
+      const keep = () => [['قال زيد', 0], ['أكل الرجل', 0], ['فتح الباب', 0]].map(([t, i]) => { const x = row(t, i); return N(x.lemma) + '|' + x.kind; });
+      cl(); o.g0 = sw(SentenceAnalyzer, 'offIsm380', g); o.k0 = sw(SentenceAnalyzer, 'offIsm380', keep); o.g = g(); o.k = keep(); const a = row(T[0], 1), b = row(T[3], 1); o.tr = (a.gloss || {}).tr; o.note = a.notes.map(x => x.en + ' ' + x.tr).join(' '); o.note2 = b.notes.map(x => x.en).join(' ');
+      const F = w => { const x = RootFinder.fromCorpus(w); return x ? N(x.lemma) + '/' + x.cell.tense : '-'; }, G = w => { const x = RootFinder.find(w); return x ? N(x.lemma) + '/' + (x.cell || {}).tense : '-'; }, h = () => ['يجب', 'ويجب', 'يصل', 'يستحل'].map(G), hk = () => ['تسع', 'أحد', 'أسد', 'أصل', 'يكتب', 'يُجِبْ'].map(F).concat(N((RootFinder.fromCorpus('يصل', 'mudari') || {}).lemma)); o.h = h(); o.hk = hk(); o.h0 = sw(RootFinder, 'offJazm380', h); o.hk0 = sw(RootFinder, 'offJazm380', hk);
+      o.five = [['جاء أبوه', 1], ['قال أبو زيد', 1], ['رأيت أخاه', 1], ['عن أبي بن كعب', 1], ['قال أبو بكر', 1]].map(([t, i]) => N(row(t, i).lemma));
+      o.v = DabtEngine.vowel('يجب الإدغام', 'full').words.map(x => N(x.out)).join(' '); return o; });
+    const J = JSON.stringify, n = a => a.map(x => x.normalize('NFC')), same = (a, b) => J(a) === J(n(b)), lem = a => a.map(x => x.split('|')[0]);
+    if (!same(lem(r.g), ['أَسَد', 'نَحْو', 'تَنْوِين', 'فِعْل']) || !same(lem(r.g0), ['سَادَ', 'حَوَى', 'نَوَى', 'فَعَلَ']) || r.g.some(x => !/\|noun/.test(x)) || J(r.k) !== J(r.k0) || r.tr !== 'aslan') throw new Error('the noun: ' + J(r));
+    if (!/another root/.test(r.note) || !/başka kökten/.test(r.note) || /noun from that root/.test(r.note) || !/noun from that root/.test(r.note2)) throw new Error('the note: ' + J([r.note, r.note2]));
+    if (!same(r.h, ['وَجَبَ/mudari', 'وَجَبَ/mudari', 'وَصَلَ/mudari', 'اسْتَحَلَّ/mudari']) || r.h0.some(x => !/\/majzum/.test(x)) || J(r.hk) !== J(r.hk0)) throw new Error('the jussive: ' + J(r));
+    if (!same(r.five.slice(0, 3), ['أَب', 'أَب', 'أَخ']) || r.five.slice(3).some(x => x === 'أَب'.normalize('NFC'))) throw new Error('the five nouns: ' + J(r.five));
+    if (r.v !== 'يَجِبُ الْإِدْغَامُ'.normalize('NFC')) throw new Error('يجب: ' + r.v);
+  });
   // <<< v380-RUL END
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));

@@ -23923,4 +23923,6 @@ Blocks `v380-RUL` in `reader.html`; checks of the same name in the suite.
 - **(e) Bare «أبا»** is أَب in naṣb, never أَبَى. Off: `offAba380`. «أباه» still gives أَبَى.
 - **(f) A verb on فَعُلَ takes no object** (al-Mumtiʿ l. 1019), so a bare muḍāriʿ with a pronoun goes to another verb of these letters. Off: `offFaula380`.
 - **Shelf typed bare**, the 155 sentences that hold a changed word (2,693 words): 8 won, 5 lost, 0 newly certain and wrong. Lost: «الكوفي», «الباقر» (usul-munifa 31), «طيب», «وأبوة» (izhar 37), «الملك» as doer (musa-wal-khadir 4:s3).
+- **(g) A row read as a noun shows the noun** («الأسد»: أَسَد «aslan», not سَادَ; «نحو»: not حَوَى): lemma, gloss, root and the note about the root; the seat and the vowels do not move. Off: `SentenceAnalyzer.offIsm380`. Half the shelf typed bare: 3,018 rows change, 2,793 become right, 64 wrong (most of them verbs already seated as nouns; «الألف» the letter becomes أَلْف, 19 times).
+- **(h) No shortened jussive without a governor**: bare «يجب» is وَجَبَ, not أَجَابَ («يُجِبْ»). Not where the lexicon has a noun of these letters, nor in the first person. Off: `RootFinder.offJazm380`. The 123 shelf sentences with such a word (2,296 words): 79 won, 5 lost, 0 newly certain and wrong.
 - **Known and open**: «أوسع» before a noun is still read as the verb أَوْسَعَ (two stories each).
