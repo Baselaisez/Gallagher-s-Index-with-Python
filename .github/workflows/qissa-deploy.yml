@@ -30,6 +30,10 @@ on:
       keep_releases:
         description: 'symlink only: how many releases to keep on the server (rollback = point current at an older one)'
         default: '3'
+      stored_form:
+        description: 'a try: offer the host the best-compressed files (DEPLOY_STORED=1); they go up only if the host passes the test, otherwise the usual form'
+        type: boolean
+        default: false
       dry_run:
         description: 'build and connect, list the target folder, change nothing'
         type: boolean
@@ -102,6 +106,7 @@ jobs:
           DEPLOY_SWITCH: ${{ inputs.switch }}
           DEPLOY_KEEP: ${{ inputs.keep_releases }}
           DEPLOY_DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+          DEPLOY_STORED: ${{ inputs.stored_form && '1' || '0' }}
         run: bash arabic-app/tools/deploy_upload.sh "$BUNDLE"
       - name: The live site answers with this build (when the host's address is the site's)
         if: ${{ !inputs.dry_run && vars.QISSA_SITE_URL != '' }}

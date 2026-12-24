@@ -26,8 +26,8 @@ smoke suite. `--quick` runs all but the smoke suite in seconds. Every agent runs
 reports; nothing is pushed until the full gate is green. A step added to the CI workflow is added to the script the same day.
 (Why: on 2026-12-04 CI failed on a Python unit test — the Python ṣarf analyzer lacked a rule its reader.html twin had — that the
 local whole-suite run did not include.)
-The full gate runs the smoke suite as `python3 tools/smoke_shards.py` (v371-T): four parallel shards, then the speed checks alone —
-proven equal to a serial run check for check (below). CI still runs `node tools/smoke_test.js` serially; the two are the same suite.
+The full gate runs the smoke suite as `python3 tools/smoke_shards.py` (v371-T): parallel blocks, then the speed checks alone —
+proven equal to a serial run check for check (below). Since v491-SPD GitHub runs the same blocks on ten machines and the speed checks on an eleventh; see «v491-SPD».
 
 ## The locked sets (owner, 2026-12-03; the role set replaced 2026-12-11)
 
