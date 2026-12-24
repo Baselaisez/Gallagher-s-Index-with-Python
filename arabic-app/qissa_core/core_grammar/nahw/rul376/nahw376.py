@@ -10,7 +10,7 @@ from typing import Optional
 from ..nahw374 import Nahw374, Qaida, Sentence, Word
 from .harf import t
 
-MAWSUL = "^[وف]?[بلك]?(?:الذي|التي|الذين|اللذين|اللاتي|هذا|هذه|ذلك|تلك|هولاء|اولئك)$"
+MAWSUL = "^[وف]?[بلك]?(?:الذي|التي|الذين|اللذين|اللاتي|هذا|هذه|ذلك|تلك|ه[ؤو]لاء|[أا]ولئك)$"
 ZARF = ("^(?:كل|جميع|نفس|عين|غير|وحد|يوم|ليل|ليله|عام|سنه|شهر|ساعه|حين|وقت|زمان|صباح|مساء|غداه|عشيه|امام|خلف|فوق|تحت|عند|بين|حول|قبل|بعد|وراء|نحو|مثل|سوي|لدن|لدي|ذات|اذ|اول|مره|ابد|غد|بكره|اصيل|ليالي|ايام|سنين"
         "|سبحان|معاذ|حق|جزاء|خلال|وسط|دون|مع|كلما|ايان|انا?)(?:ه|ها|هم|ك|كم|نا|ا)?$")
 MUQATTAA = "^(?:الم|المص|المر|الر|كهيعص|طه|طسم|طس|يس|حم|عسق|ص|ق|ن)$"
@@ -57,7 +57,7 @@ def wants(s: Sentence, i: int) -> int:
 def doer(s: Sentence, i: int) -> int:
     """The verb before word i that has shown no doer yet: over the phrases of jarr and the words in naṣb, and over nothing else."""
     r = s[i]
-    if not r or not r.noun or r.guess or r.fused or r.jarr or r.joined or named(r) or not (r.v == "raf" or not r.v and r.enc == "ي" or relative(r)):
+    if not r or not r.noun or r.guess or r.fused or r.jarr or r.joined or t(OFFICE, lo(r).replace("والضمير مضاف اليه", "", 1)) or not (r.v == "raf" or not r.v and r.enc == "ي" or relative(r)):
         return -1
     for j in range(i - 1, max(-1, i - 7), -1):
         x = s[j]
@@ -93,7 +93,7 @@ class MajrurHarf(Qaida):
 
     def at(self, s, i):
         r = s[i]
-        return self.say("majrur") if r.noun and r.fused and t("^[وف]?(?:[بك]ال|لل)", r.b) and not t("زائد|جر|مضاف اليه", r.L) and t("مبتدا|نعت|خبر|مفعول|فاعل|حال", r.L) else None
+        return self.say("majrur") if r.noun and r.fused and t("^[وف]?(?:[بك]ال|لل)", r.b) and not t("^(?:[وف]\u064e?)?(?:ب\u064e|[بك][\u064e\u0650]?ال[\u064e-\u0650](?!ا))", r.w) and not t("زائد|جر|مضاف اليه", r.L) and t("مبتدا|نعت|خبر|مفعول|فاعل|حال", r.L) else None
 
 
 class MubtadaAwwal(Qaida):
@@ -200,7 +200,7 @@ class MudafIlayh(Qaida):
 
     def at(self, s, i):
         r, p = s[i], s[i - 1]
-        if not p or p.stop or not p.noun or p.pron or p.al or p.enc or p.propn or t(MAWSUL, p.b) or t("^[وف]?(?:ها)?(?:هاتان|هذان|هذين|هاتين|اولئك|هولاء)$", p.b) or not r.noun or r.pron or r.guess or r.fused or r.jarr \
+        if not p or p.stop or not p.noun or p.pron or p.al or p.enc or p.propn or t(MAWSUL, p.b) or t("^[وف]?(?:ها)?(?:هاتان|هذان|هذين|هاتين|[أا]ولئك|ه[ؤو]لاء)$", p.b) or not r.noun or r.pron or r.guess or r.fused or r.jarr \
                 or r.joined or p.tan or t("[\u064b-\u064d]ا?$", p.w) or not t("[\u064e-\u0650]$", p.w):
             return None
         time = t("^(?:بين|قبل|بعد|عند|فوق|تحت|خلف|امام|حول|دون)$", p.b) and not t(OFFICE, lo(r).replace("والضمير مضاف اليه", "", 1)) and r.v not in ("raf", "nasb")

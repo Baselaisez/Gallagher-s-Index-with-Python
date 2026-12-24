@@ -21,7 +21,7 @@ class Rasm:
 
     @classmethod
     def word(cls, w: str) -> str:
-        if not cls.MARK.search(w):
+        if not cls.MARK.search(w) or re.match("(?:[وف]\u064e?)?بال[\u064e-\u0650](?!ا)", w):   # «بالِغُوهُ»: a vowelled lām is no article's; v371-R reads it as typed
             return w
 
         # «رَجُلا»: a last alif after a bare letter is as often the tanwīn's as the dual's; nothing is written before it

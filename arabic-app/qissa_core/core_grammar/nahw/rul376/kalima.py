@@ -123,7 +123,10 @@ class Maful(Qaida):
             return e.ism(x)
         return e.ism(x) if ((not c or c.get("tense") == "mazi" and c.get("i") == 0 or c.get("shape138")) and t("\u064e(?:هُ|هَا|هُمْ|هُمَا|كُمْ|نَا|كَ)$|ا(?:هُ|هَا|هُمْ|كَ|كُمْ)$", x.w)
                             and not t("^(?:كان|كاد|كانوا|ليس)$", x.p1)
-                            and not (t("^(?:جاء|أتى|دخل|قام|خرج|حضر|قدم|رجع|عاد|وصل|ذهب)$", x.p1) and x.i > 1 and t("^[وف]?(?:من|إذا|إن|لما|كلما)$", letters(x.R[x.i - 2].get("w") or ""))) and not x.p.get("enc") and not t("\u0652ت[\u064e\u064f\u0650](?:نَا|هُ|هَا|هُمْ|هُمَا)$", x.w)) else None
+                            and not (t("^(?:جاء|أتى|دخل|قام|خرج|حضر|قدم|رجع|عاد|وصل|ذهب)$", x.p1) and x.i > 1 and t("^[وف]?(?:من|إذا|إن|لما|كلما)$", letters(x.R[x.i - 2].get("w") or "")))
+                            and not t("^(?:تعالى|تبارك|سبحانه)$", x.p1)   # «اللهُ تَعَالَى زَادَهُمْ», «مَنْ رَحِمَ رَحِمَهُ اللهُ»: praise, or the doer follows
+                            and not (x.n and not x.e and (t("\u064f\u0651?$", x.nw) and Fact.kind(x.n) == "noun" or x.n1 == "الله" and not t("[\u064e\u0650]$", x.nw)))
+                            and not x.p.get("enc") and not t("\u0652ت[\u064e\u064f\u0650](?:نَا|هُ|هَا|هُمْ|هُمَا)$", x.w)) else None
 
 
 class Yanna(Qaida):
@@ -138,6 +141,9 @@ class Fil(Qaida):
 
     def at(self, x, e):
         r = x.r
+        if (t("^[ء-ي]\u064eا[ء-ي]\u064fو(?:هُ|هَا|هُمْ|هُمَا|هُنَّ)$", x.w) and x.i > 2 and not x.pe and Fact.kind(x.R[x.i - 3]) == "verb"
+                and t("^[وف]?(?:في|من|عن|على|إلى)$", letters(Fact.word(x.R[x.i - 2])))):   # «يَطْغَى فِي الرِّوَايَاتِ عَارُوهَا»: the doer the verb still owes (Marāḥ)
+            return None
         if (x.k == "verb" or x.bare or r.get("pk") or r.get("al") or t("^[وف]?َ?كَ[ء-ي]\u064eا[ء-ي]\u064eت\u0652?$", x.w) or t("^(?:[وفبلك][\u064e\u0650])*ا?ل[\u0652\u0651]", x.w) or t("[\u064b-\u064d]ا?$", x.w) and not x.w.startswith("ل") or "ة" in x.w
                 or x.k == "noun" and r.get("gloss") and x.pk == "verb" and t("\u064e(?:هُ|هَا|هُمْ|هُمَا|هُنَّ|كَ|كِ|كُمْ|نَا)$", x.w)
                 and not t("^[وف]?(?:قال|قالت|قالوا|يقول|تقول|كان|كانت|كانوا|يكون|تكون|كاد|يكاد|ليس|ليست|عسى|جعل|أخذ|طفق)$", x.p1)
@@ -409,7 +415,7 @@ class Kalima376:
                 if x.endswith("ؤُنَ"):
                     add(sub1("ؤُنَ$", "ؤُونَ", x), None, enc)
                     add(sub1("ؤُنَ$", "أُونَ", x), None, enc)
-                if x.endswith("اؤُ"):
+                if x.endswith("اؤُ") and not enc:   # «بَاؤُهُ» is the letter bāʾ and its pronoun
                     add(sub1("ؤُ$", "ءُوا", x), 2, enc)
                 if x.endswith("ُوا") and x[0] in "نأيت":
                     add(sub1("ُوا$", "ُو", x), None, enc)
@@ -429,7 +435,9 @@ class Kalima376:
                         add(sub1("ُ?نَّ$", "ُونَ", x), None, enc)
                     if t("َاً$|ًا$", x):
                         add(sub1("َاً$|ًا$", "ُ", x), None, enc)
-                if x.endswith("ُونِ"):
+                if enc and x.endswith("نِ"):   # «بُطُونِهَا»: the nūn of protection stands before the speaker's yāʾ alone
+                    pass
+                elif x.endswith("ُونِ"):
                     add(sub1("ُونِ$", "ُوا", x), None, "ني")
                     add(x[:-1] + "َ", None, "ني")
                 elif t("[\u064eا]نِ$", x):

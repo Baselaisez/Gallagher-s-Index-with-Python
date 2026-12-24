@@ -218,7 +218,7 @@ class NounLexicon:
 
     def common380(self) -> None:
         """The page's v380-RUL (d): a name of at most five glossaries that is a common noun with «ال» (الْفَتْح the man, فَتْح; vowel for vowel, not الصِّدِّيق) gives the UNMARKED
-        word to that noun, when ten times as many glossaries hold it."""
+        word to that noun, when eight times as many glossaries hold it (الْمَلِك 4, مَلِك 32)."""
         for b, v in self.index.items():
             if v.pos != "propn" or not b.startswith("ال"):
                 continue
@@ -226,7 +226,7 @@ class NounLexicon:
             if c is None or c.via_plural or not re.match("noun|adj", js_str(c.pos or "")):
                 continue
             names = self._held.get(b + "|" + nfc(js_str(v.lemma)), [0, 0])[0]
-            if names <= 5 and self._held.get(b[2:] + "|" + nfc(js_str(c.lemma)), [0, 0])[1] >= 10 * max(1, names) \
+            if names <= 5 and self._held.get(b[2:] + "|" + nfc(js_str(c.lemma)), [0, 0])[1] >= 8 * max(1, names) \
                     and re.sub("^[اٱ]ل\u0652?", "", nfc(js_str(v.lemma))) == nfc(js_str(c.lemma)):
                 v.common = c
 

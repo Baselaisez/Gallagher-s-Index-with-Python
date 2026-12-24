@@ -109,7 +109,7 @@ _UNIT = "^(درهم|دراهم|دينار|دنانير|درهما|دينارا|�
 class Jawab378:
     """Each rule has its switch: an id in ``off`` is not asked."""
 
-    SEAT = (("reply", "mubtadaJawab", "هُوَ"), ("count", "mubtadaJawab", "هُوَ / هِيَ"), ("fa", "mubtadaFa", "هُوَ"), ("speech", "mubtadaJawab", ""), ("def", "mubtadaJawab", "هُوَ"), ("ka", "mubtadaNahw", "ذٰلِكَ"), ("like", "mubtadaNahw", "ذٰلِكَ"))
+    SEAT = (("reply", "mubtadaJawab", "هُوَ"), ("count", "mubtadaJawab", "هُوَ / هِيَ"), ("fa", "mubtadaFa", "هُوَ"), ("speech", "mubtadaJawab", ""), ("def", "mubtadaJawab", "هُوَ"), ("hukm", "mubtadaJawab", "هُوَ"), ("ka", "mubtadaNahw", "ذٰلِكَ"), ("like", "mubtadaNahw", "ذٰلِكَ"))
 
     def __init__(self, off: Sequence[str] = ()) -> None:
         self.off = frozenset(off)
@@ -255,6 +255,19 @@ class Jawab378:
             own = t("ِيّ?[ّ]?َ[ّ]?ةُ?ٌ?$", w) or t("^مُ[ء-ي]", w) or t("^مَ[ء-ي]ْ[ء-ي]ُو[ء-ي]َة", w) or t("^[ء-ي]َا[ء-ي]ِ[ء-ي]َة", w)
             return "هِيَ" if own else "هُوَ / هِيَ"
         return "هُوَ / هِيَ" if t(_NUM, b) else taqdir
+
+    def hukm(self, F: Sequence[Mapping[str, Any]], i: int) -> bool:
+        """«وَمَأْجُورٌ عَلَيْهِ، وَهُوَ مَا زَادَ …», «فَرْضٌ، وَهُوَ …» (al-Ikhtiyār): the sentence opens with a judgement, and «وَهُوَ» goes on to say what it is."""
+        r = F[i]
+        if i != 0 or not r["noun"] or r["al"] or r["enc"] or r["name"] or not t("\u064c\u0651?$", r["w"]):
+            return False
+        own = re.sub("^و(?=...)", "", re.sub("[\u064b-\u0652]", "", r["w"]))
+        if not t(self.JUDGE, own) and not t("^(?:وَ)?مَ[ء-ي]ْ[ء-ي]ُو[ء-ي]ٌ", r["w"]):
+            return False
+        k = 1
+        while k < len(F) and k < 4 and not F[k]["verb"] and (t("^(?:[بلف]ِ|فِي$|مِن|عَنْ?|عَلَى|عَلَيْ|إِلَ)", F[k]["w"]) or F[k]["noun"] and F[k]["c"] == "jarr"):
+            k += 1
+        return k < len(F) and t("^وَهُوَ$|^وَهِيَ$", F[k]["w"])
 
     def ka(self, F: Sequence[Mapping[str, Any]], i: int) -> bool:
         return i == 0 and t("^كَال", F[0]["w"]) and F[0]["c"] == "jarr" and not any(x["verb"] or (x["noun"] and x["c"] == "raf") for x in F)
