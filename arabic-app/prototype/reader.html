@@ -51570,8 +51570,6 @@ function renderInnaOut(){
   const seeds = `<div class="dabt-seeds qw-seeds"><div class="qw-head">${u.dabtSeeds}</div><ul>${INNA_SEEDS.map(s0 =>
     `<li><button class="qw-seed" data-seed="${E(s0)}" lang="ar" dir="rtl">${E(s0)}</button></li>`).join("")}</ul></div>`;
   const tally = `<p class="ref-intro inna-tally" id="innaTally">…</p>`;   /* (wave 32p) filled after the panel paints, remembered per build */
-  Relax.laterUntil334("inna-audit", b => InnaEngine.auditStep350(b), () => { const a = InnaEngine.audit(); return a ? { n: a.n, acc: a.acc, coverage: a.coverage } : null; },   /* (v350-S) stepped */
-    a => { const el = document.getElementById("innaTally"); if (!el) return; el.textContent = a ? u.innaAudit.replace("{n}", a.n).replace("{acc}", a.acc).replace("{cov}", a.coverage) : "…"; }, { persist: true });
   if (!txt) { out.innerHTML = `<p class="empty">${u.innaEmpty}</p>` + seeds + tally + innaLegendHtml(lang); }
   else {
     let T0 = null; try { T0 = InnaEngine.table(txt); } catch (e) { T0 = null; }
@@ -51581,6 +51579,9 @@ function renderInnaOut(){
       out.innerHTML = line + `<div class="shop-floor">${T0.inna.map(v => innaCardHtml(v, lang)).join("")}</div>` + seeds + tally + innaLegendHtml(lang);
     }
   }
+  /* (v489) after the panel stands: a remembered count is written at once, and what is written before the innerHTML is wiped by it */
+  Relax.laterUntil334("inna-audit", b => InnaEngine.auditStep350(b), () => { const a = InnaEngine.audit(); return a ? { n: a.n, acc: a.acc, coverage: a.coverage } : null; },   /* (v350-S) stepped */
+    a => { const el = document.getElementById("innaTally"); if (!el) return; el.textContent = a ? u.innaAudit.replace("{n}", a.n).replace("{acc}", a.acc).replace("{cov}", a.coverage) : "…"; }, { persist: true });
   out.querySelectorAll("[data-note]").forEach(b => b.addEventListener("click", () => openRef(b.dataset.note)));
   out.querySelectorAll("[data-seed]").forEach(b => b.addEventListener("click", () => {
     conjState.inna = b.dataset.seed;
@@ -52029,14 +52030,15 @@ function renderHadhfOut(){
   const seeds = `<div class="dabt-seeds qw-seeds"><div class="qw-head">${u.dabtSeeds}</div><ul>${HADHF_SEEDS.map(s0 =>
     `<li><button class="qw-seed" data-seed="${E(s0)}" lang="ar" dir="rtl">${E(s0)}</button></li>`).join("")}</ul></div>`;
   const tally = `<p class="ref-intro hadhf-tally" id="hadhfTally">…</p>`;
-  Relax.laterUntil334("hadhf-audit", b => HadhfEngine.auditStep334(b), () => { const a = HadhfEngine.audit(); return a ? { n: a.n, acc: a.acc, verbN: a.verbN, verbAcc: a.verbAcc, false: a.false } : null; },
-    a => { const el = document.getElementById("hadhfTally"); if (!el) return; el.textContent = a ? u.hadhfAudit.replace("{n}", a.n).replace("{acc}", a.acc).replace("{vn}", a.verbN).replace("{vacc}", a.verbAcc).replace("{false}", a.false) : "…"; }, { persist: true });
   if (!txt) { out.innerHTML = `<p class="empty">${u.hadhfEmpty}</p>` + seeds + tally + hadhfLegendHtml(lang); }
   else {
     let T0 = null; try { T0 = HadhfEngine.table(txt); } catch (e) { T0 = null; }
     if (!T0 || !T0.items.length) { out.innerHTML = `<p class="empty">${u.hadhfNone}</p>` + seeds + tally + hadhfLegendHtml(lang); }
     else out.innerHTML = hadhfLineHtml(T0) + `<div class="shop-floor">${T0.items.map(v => hadhfCardHtml(v, lang)).join("")}</div>` + seeds + tally + hadhfLegendHtml(lang);
   }
+  /* (v489) after the panel stands: a remembered count is written at once, and what is written before the innerHTML is wiped by it */
+  Relax.laterUntil334("hadhf-audit", b => HadhfEngine.auditStep334(b), () => { const a = HadhfEngine.audit(); return a ? { n: a.n, acc: a.acc, verbN: a.verbN, verbAcc: a.verbAcc, false: a.false } : null; },
+    a => { const el = document.getElementById("hadhfTally"); if (!el) return; el.textContent = a ? u.hadhfAudit.replace("{n}", a.n).replace("{acc}", a.acc).replace("{vn}", a.verbN).replace("{vacc}", a.verbAcc).replace("{false}", a.false) : "…"; }, { persist: true });
   out.querySelectorAll("[data-seed]").forEach(b => b.addEventListener("click", () => {
     conjState.hadhf = b.dataset.seed;
     const inp = document.getElementById("hadhfIn"); if (inp) inp.value = b.dataset.seed;
@@ -52134,8 +52136,6 @@ function renderWujuhOut(){
   const seeds = `<div class="dabt-seeds qw-seeds"><div class="qw-head">${u.dabtSeeds}</div><ul>${WUJUH_SEEDS.map(s0 =>
     `<li><button class="qw-seed" data-seed="${E(s0)}" lang="ar" dir="rtl">${E(s0)}</button></li>`).join("")}</ul></div>`;
   const tally = `<p class="ref-intro wujuh-tally" id="wujuhTally">…</p>`;
-  Relax.laterUntil334("wujuh-audit", b => WujuhEngine.auditStep334(b, { withMa: true }), () => { const a = WujuhEngine.audit(0, { withMa: true }); const m = a && a.byWord && a.byWord.ma; return a ? { n: a.n, acc: a.acc, ma: m ? m.acc : 0, man: m ? m.n : 0 } : null; },
-    a => { const el = document.getElementById("wujuhTally"); if (!el) return; el.textContent = a ? u.wujuhAudit.replace("{n}", a.n).replace("{acc}", a.acc).replace("{ma}", a.ma).replace("{man}", a.man) : "…"; }, { persist: true });
   if (!txt) { out.innerHTML = `<p class="empty">${u.wujuhEmpty}</p>` + seeds + tally + wujuhLegendHtml(lang); }
   else {
     let T0 = null; try { T0 = WujuhEngine.table(txt); } catch (e) { T0 = null; }
@@ -52145,6 +52145,9 @@ function renderWujuhOut(){
       out.innerHTML = line + `<div class="shop-floor">${T0.items.map(v => wujuhCardHtml(v, lang)).join("")}</div>` + seeds + tally + wujuhLegendHtml(lang);
     }
   }
+  /* (v489) after the panel stands: a remembered count is written at once, and what is written before the innerHTML is wiped by it */
+  Relax.laterUntil334("wujuh-audit", b => WujuhEngine.auditStep334(b, { withMa: true }), () => { const a = WujuhEngine.audit(0, { withMa: true }); const m = a && a.byWord && a.byWord.ma; return a ? { n: a.n, acc: a.acc, ma: m ? m.acc : 0, man: m ? m.n : 0 } : null; },
+    a => { const el = document.getElementById("wujuhTally"); if (!el) return; el.textContent = a ? u.wujuhAudit.replace("{n}", a.n).replace("{acc}", a.acc).replace("{ma}", a.ma).replace("{man}", a.man) : "…"; }, { persist: true });
   out.querySelectorAll("[data-seed]").forEach(b => b.addEventListener("click", () => {
     conjState.wujuh = b.dataset.seed;
     const inp = document.getElementById("wujuhIn"); if (inp) inp.value = b.dataset.seed;

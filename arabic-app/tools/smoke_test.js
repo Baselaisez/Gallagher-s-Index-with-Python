@@ -28192,6 +28192,17 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (r.b !== 'jarr,nat,true') throw new Error('الثاني: ' + J(r));
   });
   // <<< v380-RUL END
+  // >>> v489-LAB BEGIN
+  await check('v489-LAB — the count under the inna, hadhf and wujuh labs stands on EVERY drawing: a remembered count is written after the panel, with a sentence, with a word of no use and with an empty line (before v489 it was wiped and «…» stayed for ever)', async () => {
+    const r = await page.evaluate(() => { const o = {}, had = {}, K = { inna: ['inna-audit', { n: 713, acc: 91, coverage: 92 }], hadhf: ['hadhf-audit', { n: 713, acc: 91, verbN: 5, verbAcc: 93, false: 0 }], wujuh: ['wujuh-audit', { n: 713, acc: 91, ma: 94, man: 6 }] };
+      const S = { inna: 'عَلِمْتُ إِنَّ زَيْدًا لَقَائِمٌ', hadhf: 'أَهْلًا وَسَهْلًا', wujuh: 'لَوْ جِئْتَ لَأَكْرَمْتُكَ' }, was = conjState.lab;
+      for (const [lab, [k, v]] of Object.entries(K)) { had[k] = Relax._mem.get(k); Relax._mem.set(k, v); const f = { inna: renderInnaOut, hadhf: renderHadhfOut, wujuh: renderWujuhOut }[lab]; o[lab] = [];
+        for (const txt of [S[lab], S[lab], 'كتاب', '']) { conjState.lab = lab; conjState[lab] = txt; openConjugator(); f(); const e = document.getElementById(lab + 'Tally'); o[lab].push(e ? e.textContent : 'no line'); }
+        if (had[k] === undefined) Relax._mem.delete(k); else Relax._mem.set(k, had[k]); conjState[lab] = ''; }
+      conjState.lab = was; const sc = document.getElementById('scrim'); if (sc) sc.click(); return o; });
+    const bad = Object.entries(r).filter(([, v]) => v.length !== 4 || v.some(x => !/713/.test(x))); if (bad.length) throw new Error(JSON.stringify(bad));
+  });
+  // <<< v489-LAB END
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
   });
