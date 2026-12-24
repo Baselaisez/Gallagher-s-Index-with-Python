@@ -2799,3 +2799,18 @@ The push of v488 is made together with this entry; GitHub's run stands in the ne
 - The 51 red checks: 27 passed in the second run, 24 were still red; a third run of eleven of them is going on, on a page that is already older than the last mends. Five test expectations were changed, each with its reason in the file (the new stories changed the word counts, or the older reading was wrong).
 - Found wrong: v352-A counts an Ibn Aqil entry (A987.1) as proved that was proved by an accident; to be set to open.
 - Waiting on the owner: the deploy, the Colab result (edu2_sonuc.zip). Dropped by his word: the fourth training round.
+## 2026-12-24 18:29 UTC — v490: the red checks closed, the closing chain runs
+
+**Running** (one session, no agents; worktree /home/user/q-bal379, branch tmp/v490, scratch `int377/v490`): ledgers → refit → fixtures → whole suite with the shelf's sharing OFF (`SMOKE_FRESH=1 SMOKE_SHELF_SUM=1`), to be compared later with a run with sharing on. Log: `chain90.sh`.
+
+**Landed on tmp/v490 since 16:22** (not pushed): the mends below, v489's last three commits merged, notes of v376-RUL in CLAUDE.md, the check `v376-RUL` (every door of the page against the twins' record).
+- v490 (q-bal379): shelf ending contradictions 403 (v489 411) of 111,575; clause answers against the lines 163 → 149, phrases 281 → 265.
+- mends after 16:30: a doer or a pronoun behind the word is heard first (رحم، هؤلاء، وبدونها، أمهاتهم، بنينا); the light nūn that fell («اضْرِبَ الرَّجُلَ», Ibn ʿAqīl 8446); a condition keeps its answer («وَإِنْ شَاءَ أَمْسَكَهَا», «حَفِظَهُ أَحَدُهُمَا»): a noun must have the word's own vowels, not only its letters.
+- the case twin on the whole shelf: 112,047 words, 0 differ. 22 new disagreements with the authored lines: 13 were faults of the new rules and are mended, 10 judged with a reason (3 authored lines wrong, for the hoca).
+- a check for the four books' rules stands in the suite now (v376-RUL); red checks of the first whole run mended one after another (v352-A, v356, v371-L/X, v372-ENG, v373-RULE, v374-QWD).
+- found by hand, not by any check: «قال أبو يوسف ومحمد» typed bare came out «وَمُحَمَّدٍ». A name joined to a kunya follows its first word now (وَمُحَمَّدٌ وَزُفَرُ; «عَنْ أَبِي بَكْرٍ وَعُمَرَ» stays). Page and Python twin: 0 differ at every door (1,412 compared).
+- retired role set, v489 → v490: bare first office right 3,179 → 3,228, certain wrong 1 → 1; vowelled 3,427 → 3,533, certain wrong 5 → 4. Typed-bare development set: first choice 3,052 → 3,128, right or offered 3,708 → 3,742 of 4,426.
+
+**Failed or found wrong:** the first refit was stopped by me at 18:25 to put the kunya rule in (about ten minutes lost); the mends cost three first choices on the development set (3,131 → 3,128). Still open: «لَا يَقْرَبُهُ أَحَدٌ» typed bare gives «يُقَرِّبُهُ»; «أَبُو بَكْرٍ الصِّدِّيقِ» gives the epithet jarr where rafʿ is meant.
+
+**Waiting on the owner:** the deploy of v489 (green since 16:28, site still v486); `edu2_sonuc.zip` from Colab; no new message since 16:22.
