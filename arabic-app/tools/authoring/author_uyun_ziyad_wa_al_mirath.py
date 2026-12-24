@@ -35,7 +35,7 @@ GLOSS_HERE = {"ziyad-name": ("Ziyād — Ziyād ibn Abīhi, governor of al-Baṣ
  "dayyaa": ("to lose, to waste (Form II)", "kaybetmek, zâyi etmek (tef'îl)"), "daa-lose": ("to be lost", "kaybolmak, zâyi olmak"), "nafs": ("self, soul", "kendi, nefis"), "akthar": ("more, most", "daha çok, en çok"), "mal": ("money, property", "mal, para"),
  "akh": ("a brother (one of the five nouns: أَخُو، أَخَا، أَخِي)", "kardeş (beş isimden: أَخُو، أَخَا، أَخِي)"), "ab": ("a father (one of the five nouns: أَبُو، أَبَا، أَبِي)", "baba (beş isimden: أَبُو، أَبَا، أَبِي)")}
 CHAPS = [S1]
-MANIFEST = manifest376(SLUG, 3, {"ar": "زِيَادٌ وَالْمِيرَاثُ", "en": "Ziyād and the Inheritance", "tr": "Ziyâd ve Miras"},
+MANIFEST = manifest376(SLUG, 4, {"ar": "زِيَادٌ وَالْمِيرَاثُ", "en": "Ziyād and the Inheritance", "tr": "Ziyâd ve Miras"},
     {"ar": "إِنَّ أَبَانَا، لَا إِنَّ أَبِينَا", "en": "What he lost of himself was more", "tr": "Kendinden kaybettiği daha çoktu"},
     "uyun", ("ج ٢ ص ١٧٤ (صَفْحَةُ الشَّامِلَةِ ٦٣٣)", "2:174 (Shamela p. 633)", "2:174 (Şâmile s. 633)"),
     ("خَبَرٌ وَاحِدٌ تَامٌّ مِنْ «دَخَلَ رَجُلٌ عَلَى زِيَادٍ» إِلَى «مِنْ مَالِكَ»", "one whole report, from «دخل رجل على زياد» to «من مالك»", "«دخل رجل على زياد»dan «من مالك»e kadar tam bir haber"),

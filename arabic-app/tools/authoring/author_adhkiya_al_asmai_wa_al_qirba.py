@@ -49,7 +49,7 @@ GLOSS_HERE = {"fam": ("a mouth, an opening (one of the five nouns: فُو، فَ
  "ghalaba": ("to overcome, to be too strong for", "yenmek, baskın gelmek"), "adraka": ("to catch, to reach in time", "yetişmek, yetişip tutmak"), "bad": ("some; (of a plural) one of", "bazı; (çoğula muzâf) -den biri"),
  "arabiyya": ("the Arabic language, its grammar", "Arap dili, grameri"), "thalath": ("three", "üç")}
 CHAPS = [S1]
-MANIFEST = manifest376(SLUG, 3, {"ar": "الْأَصْمَعِيُّ وَالْقِرْبَةُ", "en": "Al-Aṣmaʿī and the Water-skin", "tr": "Asmaî ve Kırba"},
+MANIFEST = manifest376(SLUG, 4, {"ar": "الْأَصْمَعِيُّ وَالْقِرْبَةُ", "en": "Al-Aṣmaʿī and the Water-skin", "tr": "Asmaî ve Kırba"},
     {"ar": "فَاهَا، فُوهَا، فِيهَا", "en": "One word, three cases", "tr": "Bir kelime, üç hâl"},
     "adhkiya", ("ص ١٩٧ (صَفْحَةُ الشَّامِلَةِ ٢٠١)", "p. 197 (Shamela p. 201)", "s. 197 (Şâmile s. 201)"),
     ("خَبَرٌ وَاحِدٌ تَامٌّ مِنْ «قَالَ الْأَصْمَعِيُّ» إِلَى «فِي ثَلَاثٍ»", "one whole report, from «قال الأصمعي» to «في ثلاث»", "«قال الأصمعي»den «في ثلاث»a kadar tam bir haber"),

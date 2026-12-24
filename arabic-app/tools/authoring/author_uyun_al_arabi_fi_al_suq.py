@@ -27,7 +27,7 @@ NEW = {"lahana-err": NV("لَحَنَ", "ل ح ن", "I", "to make a mistake in s
 V_NEW = {"lahana-err": SG.sound1("fataha", "لَحَن", "لْحَن", "اِلْحَن", "لَحْن", "لَاحِن", None, None, None, "لَحَنَ فِي كَلَامِهِ: أَخْطَأَ فِي الْإِعْرَابِ.")}
 GLOSS_HERE = {"suq": ("a market", "çarşı, pazar"), "rabiha": ("to make a profit, to gain", "kâr etmek, kazanmak"), "samia": ("to hear", "duymak, işitmek")}
 CHAPS = [S1]
-MANIFEST = manifest376(SLUG, 2, {"ar": "الْأَعْرَابِيُّ فِي السُّوقِ", "en": "The Bedouin in the Market", "tr": "Çarşıdaki Bedevî"},
+MANIFEST = manifest376(SLUG, 3, {"ar": "الْأَعْرَابِيُّ فِي السُّوقِ", "en": "The Bedouin in the Market", "tr": "Çarşıdaki Bedevî"},
     {"ar": "يَلْحَنُونَ وَيَرْبَحُونَ", "en": "They err and they gain", "tr": "Hata ediyorlar, kazanıyorlar"},
     "uyun", ("ج ٢ ص ١٧٤ (صَفْحَةُ الشَّامِلَةِ ٦٣٣)", "2:174 (Shamela p. 633)", "2:174 (Şâmile s. 633)"),
     ("خَبَرٌ وَاحِدٌ تَامٌّ مِنْ «دَخَلَ أَعْرَابِيٌّ» إِلَى «وَلَا نَرْبَحُ»", "one whole report, from «دخل أعرابي» to «ولا نربح»", "«دخل أعرابي»den «ولا نربح»a kadar tam bir haber"), vow="part",

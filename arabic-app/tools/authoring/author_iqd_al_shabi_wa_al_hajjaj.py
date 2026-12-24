@@ -18,7 +18,7 @@ S1 = [
   QALA_HID(HJ, pre=("fa",), p=None), PRON_J("لَهُ", "li", "هُ", hg("قَالَ", "said", "«kâle»ye"), ref=SB, p=":"), KAM(),
   LAHN(NOUN("عَطَاءَكَ", "ata-gift", "mubtm", enc="كَ", p="؟"), "عَطَاؤُكَ", "al-Ḥajjāj gives the subject the vowel of an object", "Haccâc özneye mef'ûl harekesi verir", ("، بِالضَّمَّةِ لِأَنَّهُ الْمَسْؤُولُ عَنْهُ", ", with the ḍamma: it is the thing asked about", ", damme ile: sorulan şey odur"), g=["mubtada-khabar"])]),
  SEN(2, "He said: «Two thousand.» (with the ending of an object)", "Şa'bî: «İki bin» dedi (mef'ûl hâlinde).",
- [QALA_HID(SB), LAHN(NOUN("أَلْفَيْنِ", "alf", "khmh", sign="du", p="."), "أَلْفَانِ", "al-Shaʿbī answers in the governor's own way", "Şa'bî, valinin konuştuğu gibi cevap verir", ("، بِالْأَلِفِ", ", with the alif", ", elif ile"))]),
+ [QALA_HID(SB), LAHN(NOUN("أَلْفَيْنِ", "alf", "khmh", sign="du", p="."), "أَلْفَانِ", "al-Shaʿbī answers in the governor's own way", "Şa'bî, valinin konuştuğu gibi cevap verir", ("، بِالْأَلِفِ", ", with the alif", ", elif ile"), g=["al-muthanna"])]),
  SEN(3, "He said: «Woe to you! How much is your pay?»", "Haccâc: «Yazık sana! Maaşın ne kadar?» dedi.",
  [QALA_HID(HJ), NOUN("وَيْحَكَ", "wayh", "mm", enc="كَ", ref=SB, note=(" — بِفِعْلٍ مَحْذُوفٍ وُجُوبًا، وَهِيَ كَلِمَةُ تَرَحُّمٍ وَعِتَابٍ", " — of a verb always left out: a word of pity and reproach", " — fiili vücûben mahzûf; acıma ve sitem sözü"), p="!"),
   KAM(), NOUN("عَطَاؤُكَ", "ata-gift", "mubtm", enc="كَ", ref=SB, p="؟")]),
@@ -42,7 +42,7 @@ S1 = [
   PRON_J("لَهُ", "li", "هُ", hg("الْمُقَرِّعِ", "one who shames", "«mukarri'»a"), ref=("الْأَمِيرِ", "the governor", "emîr")), NOUN("بِلَحْنِهِ", "lahn-mistake", "majr", pre=("bi",), enc="هِ", ref=("الْأَمِيرِ", "the governor", "emîr"), note=HG(hg("الْمُقَرِّعِ", "one who shames", "«mukarri'»a")), p="،"),
   NOUN("وَالْمُسْتَطِيلِ", "mustatil-above", "atf", "jarr", of=("الْمُقَرِّعِ", "one who shames", "«mukarri'»"), pre=("wa",)), PRON_J("عَلَيْهِ", "ala", "هِ", hg("الْمُسْتَطِيلِ", "who sets himself above", "«müstatîl»e"), ref=("الْأَمِيرِ", "the governor", "emîr")),
   NOUN("بِفَضْلِ", "fadl", "majr", pre=("bi",), mudaf=True, note=HG(hg("الْمُسْتَطِيلِ", "who sets himself above", "«müstatîl»e"))), NOUN("الْقَوْلِ", "qawl", "mi"), NOUN("قَبْلَهُ", "qabla", "zarf", enc="هُ", ref=("الْأَمِيرِ", "the governor", "emîr"), note=("، مُتَعَلِّقٌ بِـ«الْقَوْلِ»", "; it hangs on «speaking»", "; «kavl»e müteallik"), p="!")]),
- SEN(9, "That pleased him in him, and he gave him money.", "Bu cevap Haccâc'ın hoşuna gitti ve ona mal verdi.",
+ SEN(9, "This answer of his pleased al-Ḥajjāj, and he gave him money.", "Bu cevap Haccâc'ın hoşuna gitti ve ona mal verdi.",
  [VERB("فَأَعْجَبَهُ", "ajaba-please", "m", form="form-iv-verbs", doer_after=True, enc="هُ", encref=HJ, pre=("fa",)), ISHARA_T("ذَلِكَ", "dhalika", "فِي مَحَلِّ رَفْعٍ فَاعِلٌ", "in the seat of raf' as the doer", "fâil olarak mahallen merfû", g=["fail"]),
   PRON_J("مِنْهُ", "min", "هُ", hg("أَعْجَبَ", "pleased", "«a'cebe»ye"), ref=SB), VERB("وَوَهَبَهُ", "wahaba", "m", g=["mithal-verbs"], hid="هُوَ", ref=HJ, enc="هُ", encref=SB, pre=("wa",)), NOUN("مَالًا", "mal", "maful2", p=".")]),
 ]
@@ -55,7 +55,7 @@ GLOSS_HERE = {"ata-gift": ("a grant, a soldier's or scholar's yearly pay from th
  "alf": ("a thousand", "bin"), "amir": ("a commander, a governor", "emîr, vali"), "mithl": ("like; مِثْلُكَ: a man like you", "gibi; مِثْلُكَ: senin gibi biri"), "ajaba-please": ("to please (Form IV)", "hoşuna gitmek (if'âl)"),
  "fadl": ("excess, superiority", "fazlalık, üstünlük"), "kam": ("how much? how many? (a question noun)", "ne kadar? kaç? (soru ismi)"), "wahaba": ("to give as a gift", "hibe etmek, bağışlamak"), "mal": ("money, property", "mal, para")}
 CHAPS = [S1]
-MANIFEST = manifest376(SLUG, 4, {"ar": "الشَّعْبِيُّ وَالْحَجَّاجُ", "en": "Al-Shaʿbī and al-Ḥajjāj", "tr": "Şa'bî ve Haccâc"},
+MANIFEST = manifest376(SLUG, 3, {"ar": "الشَّعْبِيُّ وَالْحَجَّاجُ", "en": "Al-Shaʿbī and al-Ḥajjāj", "tr": "Şa'bî ve Haccâc"},
     {"ar": "أَلْفَيْنِ أَمْ أَلْفَانِ؟", "en": "The governor erred, so I erred", "tr": "Emîr hata yaptı, ben de yaptım"},
     "iqd", ("ج ٢ ص ٦ (صَفْحَةُ الشَّامِلَةِ ٣٦٥)", "2:6 (Shamela p. 365)", "2:6 (Şâmile s. 365)"),
     ("خَبَرٌ وَاحِدٌ تَامٌّ مِنْ «وَدَخَلَ الشَّعْبِيُّ» إِلَى «وَوَهَبَهُ مَالًا»", "one whole report, from «ودخل الشعبي» to «ووهبه مالا»", "«ودخل الشعبي»den «ووهبه مالا»ya kadar tam bir haber"),

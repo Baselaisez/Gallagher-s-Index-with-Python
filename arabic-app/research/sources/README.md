@@ -688,3 +688,9 @@ Shamela pages, one request at a time. The survey behind the choice is `research/
     al-Ibshīhī (d. 850 or 852), «المستطرف», ʿĀlam al-Kutub 1419 (23802): `uyun-ibn-jafar-wa-al-ghulam-src.txt` p. 170. The passages that carry the three corrected letters, or a like wording: the three `uyun-*-witness.txt`.
   - al-Khaṭīb al-Baghdādī (d. 463), «الرحلة في طلب الحديث», ed. Nūr al-Dīn ʿItr 1395/1975 (13020): `ilm-hushaym-wa-ibn-asim-src.txt` no. 73, pp. 173–175; Ibn ʿAbd al-Barr (d. 463), «جامع بيان العلم وفضله», 1414/1994
     (22367): `ilm-ibn-abbas-ala-al-bab-src.txt` no. 507, 1:365–366; al-Damīrī (d. 808), «حياة الحيوان الكبرى», DKI 1424 (10664): `ilm-al-qubbara-wa-al-khisal-src.txt` 2:327. Their witnesses are named in the packages' notes.
+- v491 (2026-12-24), eight received tales about grammar on the shelf «akhbar», each saved before the package was written, with its Shamela page (list: `research/stories491.json`):
+  - Ibn al-Jawzī (d. 597), «الأذكياء» (6938): `adhkiya-al-asmai-wa-al-qirba-src.txt` p. 197; the same, «أخبار الحمقى والمغفلين», 1410/1990 (11068): `hamqa-al-qassab-wa-al-nahwi-src.txt` p. 122,
+    `hamqa-abu-alqama-wa-al-tabib-src.txt` p. 123.
+  - Ibn ʿAbd Rabbih (d. 328), «العقد الفريد», DKI 1404 (23789): `iqd-al-shabi-wa-al-hajjaj-src.txt` 2:6, `iqd-shurayh-wa-al-mirath-src.txt` 2:310, `iqd-abu-bakr-wa-bai-al-thawb-src.txt` 2:322.
+  - Ibn Qutayba (d. 276), «عيون الأخبار», DKI 1418 (23790): `uyun-al-arabi-fi-al-suq-src.txt` and `uyun-ziyad-wa-al-mirath-src.txt`, both 2:174.
+- v491, the prayer of the sick: `kitab-al-salat-al-marid-src.txt` — al-Qudūrī (d. 428), «المختصر», DKI 1418/1997 (124336), printed p. 36; its two misprints were read on al-Jawhara (21596) 1:80 and al-Lubāb (21496) 1:100.

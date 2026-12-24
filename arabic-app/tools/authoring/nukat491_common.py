@@ -20,7 +20,6 @@ import json
 import uyun380_common as _u
 from uyun380_common import *               # noqa: F401,F403
 from uyun380_common import _k, _ns, ROOT, VK
-from tabaqat_common import PRE_TXT
 
 SLUGS491 = tuple(json.loads((ROOT / "research/stories491.json").read_text(encoding="utf-8"))["slugs"])
 _k.SLUGS376 = tuple(sorted(set(_k.SLUGS376) | set(SLUGS491))); _ns["SLUGS376"] = _k.SLUGS376
@@ -33,7 +32,7 @@ VK.update({
  "usjuh": ("فِعْلٌ مُضَارِعٌ مَنْصُوبٌ بِـ«أَنْ» مُضْمَرَةً بَعْدَ لَامِ الْجُحُودِ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ", "a present verb in nasb by a hidden أَنْ after the lam of denial, by the fatḥa",
            "cühûd lâmından sonra gizli «en» ile mansûb muzâri, fetha ile"),
 })
-PRE_TXT["li-juh"] = ("اللَّامُ لَامُ الْجُحُودِ، حَرْفُ جَرٍّ بَعْدَ كَوْنٍ مَنْفِيٍّ، وَ", "The lam of denial, a jarr letter after «was not»; ", "Cühûd lâmı, nefyedilmiş «kâne»den sonra gelen cer harfi; ")
+LAM_JUH = ("اللَّامُ لَامُ الْجُحُودِ، حَرْفُ جَرٍّ بَعْدَ كَوْنٍ مَنْفِيٍّ، وَ", "The lam of denial, a jarr letter after «was not»; ", "Cühûd lâmı, nefyedilmiş «kâne»den sonra gelen cer harfi; ")
 
 _k.NAQ["usatf"] = ("فِعْلٌ مُضَارِعٌ نَاقِصٌ مَعْطُوفٌ عَلَى الْمَنْصُوبِ قَبْلَهُ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ", "An incomplete present verb conjoined to the one in nasb before it, in nasb by the fatḥa",
                     "Önceki mansûba ma'tûf, nâkıs mansûb muzâri, fetha ile")
@@ -43,8 +42,8 @@ def LAHN(t, right, en, tr, why=("", "", ""), g=()):
     """`t` = the token as the DSL makes it; `right` = the right form, vowelled (or None where the fault is not one of ending);
     en / tr = who says it and what it was meant to be; `why` (ar, en, tr) = the rule in a few words"""
     a = (LAHN_AR if right else MADE_AR) + "، أُبْقِيَ كَمَا قِيلَ" + ("، وَصَوَابُهُ «" + right + "»" if right else "") + why[0] + "."
-    e = ("A mistake quoted on purpose" if right else "A made-up word, quoted on purpose") + ", kept as it was said: " + en + (". The right form is «" + right + "»" if right else "") + why[1] + "."
-    r = ("Bilerek aktarılan bir hata" if right else "Bilerek aktarılan uydurma bir söz") + ", söylendiği gibi bırakıldı: " + tr + ("; doğrusu «" + right + "»" if right else "") + why[2] + "."
+    e = ("A mistake quoted on purpose" if right else "A made-up word, quoted on purpose") + ", kept as it was said: " + en + (". The right form is «" + right + "»" + why[1] if right else "") + "."
+    r = ("Bilerek aktarılan bir hata" if right else "Bilerek aktarılan uydurma bir söz") + ", söylendiği gibi bırakıldı: " + tr + ("; doğrusu «" + right + "»" + why[2] if right else "") + "."
     t["irab"] = {"ar": a, "en": e, "tr": r}
     t["grammar"] = list(g) or [x for x in t.get("grammar", []) if x in ("five-nouns", "al-muthanna", "huruf-jarr")]
     t["lahn"] = True
@@ -75,6 +74,12 @@ def MIMMA(hang, p=None):
 _fin = _u.finish
 def finish(SLUG, TITLES, CHAPS, *a, **k):
     n = [t for S in CHAPS for s in S for t in s["tokens"] if t.get("lahn")]
+    for S in CHAPS:
+        for s in S:
+            for t in s["tokens"]:   # a name given with its own quotation marks is not quoted twice; the bare verb of «عَافَاكَ» is written «عَافَى»
+                t["irab"]["tr"] = t["irab"]["tr"].replace("««", "«").replace("»»", "»"); t["irab"]["ar"] = t["irab"]["ar"].replace("وَعَافَا فِعْلٌ", "وَعَافَى فِعْلٌ")
+                if t["irab"]["ar"].startswith(VK["usjuh"][0]):      # the kit's openings of a line pass over a jarr letter fused to a verb
+                    t["irab"] = {"ar": LAM_JUH[0] + t["surface"]["full"][2:] + " " + t["irab"]["ar"], "en": LAM_JUH[1] + t["irab"]["en"][0].lower() + t["irab"]["en"][1:], "tr": LAM_JUH[2] + t["irab"]["tr"]}
     for t in n: assert t["irab"]["ar"].startswith((LAHN_AR, MADE_AR)) and all(len(v) <= 160 for v in t["lahnNote"].values()), (SLUG, t["surface"]["full"], t["lahnNote"])
     print(SLUG, "—", len(n), "quoted mistake(s):", " ".join(t["surface"]["full"] for t in n) or "none")
     return _fin(SLUG, TITLES, CHAPS, *a, **k)

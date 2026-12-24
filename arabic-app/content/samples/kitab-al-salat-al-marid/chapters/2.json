@@ -1,0 +1,1333 @@
+{
+ "chapter": 2,
+ "sentences": [
+  {
+   "id": "s1",
+   "translation": {
+    "en": "If he is not able to sit, he lies on his back, puts his feet towards the qibla, and nods for the bowing and the prostration.",
+    "tr": "Oturmaya da gücü yetmezse sırtüstü yatar, ayaklarını kıbleye doğru uzatır, rükû ve secdeyi îmâ ile yapar."
+   },
+   "tokens": [
+    {
+     "surface": {
+      "full": "فَإِنْ",
+      "smart": "فَإِنْ",
+      "bare": "فإن"
+     },
+     "lex": "in-shartiyya",
+     "pos": "part",
+     "grammar": [
+      "in-shartiyya",
+      "al-majzum-wal-shart-wal-jaza"
+     ],
+     "irab": {
+      "ar": "الْفَاءُ عَاطِفَةٌ، وَإِنْ حَرْفُ شَرْطٍ جَازِمٌ مَبْنِيٌّ عَلَى السُّكُونِ.",
+      "en": "The fa conjoins; إِنْ «if», the particle of condition that puts its verbs in jazm.",
+      "tr": "«bunun üzerine» + «İn» — cezmeden şart harfi."
+     },
+     "segments": [
+      {
+       "form": "فَ",
+       "lex": "fa",
+       "pos": "conj"
+      },
+      {
+       "form": "إِنْ",
+       "lex": "in-shartiyya",
+       "pos": "part"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "لَمْ",
+      "smart": "لَمْ",
+      "bare": "لم"
+     },
+     "lex": "lam-jazima",
+     "pos": "part",
+     "grammar": [
+      "lam-jazim"
+     ],
+     "irab": {
+      "ar": "حَرْفُ نَفْيٍ وَجَزْمٍ وَقَلْبٍ مَبْنِيٌّ عَلَى السُّكُونِ.",
+      "en": "لَمْ «did not», which denies, puts the verb in jazm and turns it to the past.",
+      "tr": "«Lem» — nefy, cezm ve kalb harfi."
+     }
+    },
+    {
+     "surface": {
+      "full": "يَسْتَطِعِ",
+      "smart": "يَسْتَطِعِ",
+      "bare": "يستطع"
+     },
+     "lex": "istataa",
+     "pos": "verb",
+     "grammar": [
+      "form-x-verbs",
+      "hollow-verbs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مُضَارِعٌ مَجْزُومٌ بِـ«لَمْ» وَعَلَامَةُ جَزْمِهِ السُّكُونُ، وَحُرِّكَ بِالْكَسْرِ لِالْتِقَاءِ السَّاكِنَيْنِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى الْمَرِيضِ، وَأَصْلُهُ «يَسْتَطِيعُ»، حُذِفَتِ الْيَاءُ لِالْتِقَاءِ السَّاكِنَيْنِ — وَالْجُمْلَةُ فِعْلُ الشَّرْطِ.",
+      "en": "A present verb in jazm after لَمْ, by a sukūn turned to kasra before the next sukūn; its doer is the hidden «he» (the sick man); it is «yastaṭīʿu», its ya dropped where two still letters met; the clause is the condition.",
+      "tr": "«Lem» ile meczûm muzâri; iki sâkin karşılaştığı için kesre ile harekelendi; fâili gizli «hüve» (hasta); aslı «yestatî'u»dur, iki sâkin buluşunca yâ düşmüştür; cümle şarttır."
+     }
+    },
+    {
+     "surface": {
+      "full": "الْقُعُودَ",
+      "smart": "الْقُعُودَ",
+      "bare": "القعود"
+     },
+     "lex": "quud",
+     "pos": "noun",
+     "grammar": [
+      "maful-bihi"
+     ],
+     "irab": {
+      "ar": "مَفْعُولٌ بِهِ مَنْصُوبٌ بِالْفَتْحَةِ.",
+      "en": "The object, in nasb.",
+      "tr": "Mef'ûlün bih, mansûb."
+     },
+     "punctAfter": "،"
+    },
+    {
+     "surface": {
+      "full": "اسْتَلْقَى",
+      "smart": "اسْتَلْقَى",
+      "bare": "استلقى"
+     },
+     "lex": "istalqa",
+     "pos": "verb",
+     "grammar": [
+      "form-x-verbs",
+      "naqis-verbs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ الْمُقَدَّرِ عَلَى الْأَلِفِ لِلتَّعَذُّرِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى الْمَرِيضِ — وَهُوَ جَوَابُ الشَّرْطِ فِي مَحَلِّ جَزْمٍ.",
+      "en": "A past verb built on a fatḥa estimated on the alif; its doer is the hidden «he» (the sick man); it is the condition's answer, in the seat of jazm.",
+      "tr": "Elif üzerinde takdîrî fetha üzere mebnî mâzî; fâili gizli «hüve» (hasta); şartın cevabıdır, mahallen meczûm."
+     }
+    },
+    {
+     "surface": {
+      "full": "عَلَى",
+      "smart": "عَلَى",
+      "bare": "على"
+     },
+     "lex": "ala",
+     "pos": "prep",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "حَرْفُ جَرٍّ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«اسْتَلْقَى».",
+      "en": "A jarr letter; the phrase hangs on «lies».",
+      "tr": "Cer harfi; câr-mecrûr istelkā'ya müteallik."
+     }
+    },
+    {
+     "surface": {
+      "full": "ظَهْرِهِ",
+      "smart": "ظَهْرِهِ",
+      "bare": "ظهره"
+     },
+     "lex": "zahr",
+     "pos": "noun",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "اسْمٌ بِـ«عَلَى» مَجْرُورٌ بِالْكَسْرَةِ، مُضَافٌ، وَالْهَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ جَرٍّ مُضَافٌ إِلَيْهِ، يَعُودُ عَلَى الْمَرِيضِ.",
+      "en": "A noun after «عَلَى», in jarr, annexed; the attached pronoun is in the seat of jarr, the second term (the sick man).",
+      "tr": "İsim, mecrûr, muzâf; bitişik zamir mahallen mecrûr muzâfun ileyh (hasta)."
+     },
+     "segments": [
+      {
+       "form": "ظَهْرِ",
+       "lex": "zahr",
+       "pos": "noun"
+      },
+      {
+       "form": "هِ",
+       "lex": "pron-3ms",
+       "pos": "pron"
+      }
+     ],
+     "punctAfter": "،"
+    },
+    {
+     "surface": {
+      "full": "وَجَعَلَ",
+      "smart": "وَجَعَلَ",
+      "bare": "وجعل"
+     },
+     "lex": "jaala",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَجَعَلَ فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى الْمَرِيضِ.",
+      "en": "The waw conjoins; a past verb built on fatḥa; its doer is the hidden «he» (the sick man).",
+      "tr": "«ve» + Fetha üzere mebnî mâzî; fâili gizli «hüve» (hasta)."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "جَعَلَ",
+       "lex": "jaala",
+       "pos": "verb"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "رِجْلَيْهِ",
+      "smart": "رِجْلَيْهِ",
+      "bare": "رجليه"
+     },
+     "lex": "rijl",
+     "pos": "noun",
+     "grammar": [
+      "maful-bihi",
+      "al-muthanna"
+     ],
+     "irab": {
+      "ar": "مَفْعُولٌ بِهِ مَنْصُوبٌ بِالْيَاءِ لِأَنَّهُ مُثَنًّى، مُضَافٌ، وَالْهَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ جَرٍّ مُضَافٌ إِلَيْهِ، يَعُودُ عَلَى الْمَرِيضِ.",
+      "en": "The object, in nasb by the ya (a dual), annexed; the attached pronoun is in the seat of jarr, the second term (the sick man).",
+      "tr": "Mef'ûlün bih, mansûb (yâ ile; tesniye), muzâf; bitişik zamir mahallen mecrûr muzâfun ileyh (hasta)."
+     },
+     "segments": [
+      {
+       "form": "رِجْلَيْ",
+       "lex": "rijl",
+       "pos": "noun"
+      },
+      {
+       "form": "هِ",
+       "lex": "pron-3ms",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "إِلَى",
+      "smart": "إِلَى",
+      "bare": "إلى"
+     },
+     "lex": "ila",
+     "pos": "prep",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "حَرْفُ جَرٍّ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِمَحْذُوفٍ مَفْعُولٍ ثَانٍ لِـ«جَعَلَ».",
+      "en": "A jarr letter; the phrase hangs on an omitted second object of «puts».",
+      "tr": "Cer harfi; câr-mecrûr mahzûf «ceale»nin ikinci mef'ûlüne müteallik."
+     }
+    },
+    {
+     "surface": {
+      "full": "الْقِبْلَةِ",
+      "smart": "الْقِبْلَةِ",
+      "bare": "القبلة"
+     },
+     "lex": "qibla",
+     "pos": "noun",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "اسْمٌ بِـ«إِلَى» مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "A noun after «إِلَى», in jarr.",
+      "tr": "İsim, mecrûr."
+     },
+     "punctAfter": "،"
+    },
+    {
+     "surface": {
+      "full": "وَأَوْمَأَ",
+      "smart": "وَأَوْمَأَ",
+      "bare": "وأومأ"
+     },
+     "lex": "awmaa",
+     "pos": "verb",
+     "grammar": [
+      "form-iv-verbs",
+      "mahmuz-verbs"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَأَوْمَأَ فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى الْمَرِيضِ.",
+      "en": "The waw conjoins; a past verb built on fatḥa; its doer is the hidden «he» (the sick man).",
+      "tr": "«ve» + Fetha üzere mebnî mâzî; fâili gizli «hüve» (hasta)."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "أَوْمَأَ",
+       "lex": "awmaa",
+       "pos": "verb"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "بِالرُّكُوعِ",
+      "smart": "بِالرُّكُوعِ",
+      "bare": "بالركوع"
+     },
+     "lex": "bi",
+     "pos": "prep",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "الْبَاءُ حَرْفُ جَرٍّ، وَالرُّكُوعِ مَجْرُورٌ بِالْكَسْرَةِ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«أَوْمَأَ».",
+      "en": "The ba is a jarr letter; a noun, in jarr; the phrase hangs on «nods».",
+      "tr": "Bâ cer harfi; İsim, mecrûr; câr-mecrûr evmee'ye müteallik."
+     },
+     "segments": [
+      {
+       "form": "بِ",
+       "lex": "bi",
+       "pos": "prep"
+      },
+      {
+       "form": "الرُّكُوعِ",
+       "lex": "ruku",
+       "pos": "noun"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "وَالسُّجُودِ",
+      "smart": "وَالسُّجُودِ",
+      "bare": "والسجود"
+     },
+     "lex": "sujud",
+     "pos": "noun",
+     "grammar": [
+      "atf-nasaq"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَالسُّجُودِ مَعْطُوفٌ عَلَى «الرُّكُوعِ» مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "The waw conjoins; conjoined to «the bowing», in jarr.",
+      "tr": "«ve» + Ma'tûf («rükû»), mecrûr."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "السُّجُودِ",
+       "lex": "sujud",
+       "pos": "noun"
+      }
+     ],
+     "punctAfter": "."
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "translation": {
+    "en": "If he lies on his side with his face towards the qibla, and nods, that is allowed.",
+    "tr": "Yüzü kıbleye dönük olarak yanı üzerine yatıp îmâ ederse caizdir."
+   },
+   "tokens": [
+    {
+     "surface": {
+      "full": "وَإِنِ",
+      "smart": "وَإِنِ",
+      "bare": "وإن"
+     },
+     "lex": "in-shartiyya",
+     "pos": "part",
+     "grammar": [
+      "in-shartiyya",
+      "al-majzum-wal-shart-wal-jaza"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَإِنِ حَرْفُ شَرْطٍ جَازِمٌ مَبْنِيٌّ عَلَى السُّكُونِ، وَحُرِّكَ بِالْكَسْرِ لِالْتِقَاءِ السَّاكِنَيْنِ.",
+      "en": "The waw conjoins; إِنْ «if», the particle of condition that puts its verbs in jazm.",
+      "tr": "«ve» + «İn» — cezmeden şart harfi."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "إِنِ",
+       "lex": "in-shartiyya",
+       "pos": "part"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "اسْتَلْقَى",
+      "smart": "اسْتَلْقَى",
+      "bare": "استلقى"
+     },
+     "lex": "istalqa",
+     "pos": "verb",
+     "grammar": [
+      "form-x-verbs",
+      "naqis-verbs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ الْمُقَدَّرِ عَلَى الْأَلِفِ لِلتَّعَذُّرِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى الْمَرِيضِ — وَهُوَ فِعْلُ الشَّرْطِ فِي مَحَلِّ جَزْمٍ.",
+      "en": "A past verb built on a fatḥa estimated on the alif; its doer is the hidden «he» (the sick man); it is the condition's verb, in the seat of jazm.",
+      "tr": "Elif üzerinde takdîrî fetha üzere mebnî mâzî; fâili gizli «hüve» (hasta); şart fiilidir, mahallen meczûm."
+     }
+    },
+    {
+     "surface": {
+      "full": "عَلَى",
+      "smart": "عَلَى",
+      "bare": "على"
+     },
+     "lex": "ala",
+     "pos": "prep",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "حَرْفُ جَرٍّ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«اسْتَلْقَى».",
+      "en": "A jarr letter; the phrase hangs on «lies».",
+      "tr": "Cer harfi; câr-mecrûr istelkā'ya müteallik."
+     }
+    },
+    {
+     "surface": {
+      "full": "جَنْبِهِ",
+      "smart": "جَنْبِهِ",
+      "bare": "جنبه"
+     },
+     "lex": "janb-ant",
+     "pos": "noun",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "اسْمٌ بِـ«عَلَى» مَجْرُورٌ بِالْكَسْرَةِ، مُضَافٌ، وَالْهَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ جَرٍّ مُضَافٌ إِلَيْهِ، يَعُودُ عَلَى الْمَرِيضِ.",
+      "en": "A noun after «عَلَى», in jarr, annexed; the attached pronoun is in the seat of jarr, the second term (the sick man).",
+      "tr": "İsim, mecrûr, muzâf; bitişik zamir mahallen mecrûr muzâfun ileyh (hasta)."
+     },
+     "segments": [
+      {
+       "form": "جَنْبِ",
+       "lex": "janb-ant",
+       "pos": "noun"
+      },
+      {
+       "form": "هِ",
+       "lex": "pron-3ms",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "وَوَجْهُهُ",
+      "smart": "وَوَجْهُهُ",
+      "bare": "ووجهه"
+     },
+     "lex": "wajh",
+     "pos": "noun",
+     "grammar": [
+      "mubtada-khabar"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ حَالِيَّةٌ، وَوَجْهُ مُبْتَدَأٌ مَرْفُوعٌ بِالضَّمَّةِ، مُضَافٌ، وَالْهَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ جَرٍّ مُضَافٌ إِلَيْهِ، يَعُودُ عَلَى الْمَرِيضِ — وَالْجُمْلَةُ فِي مَحَلِّ نَصْبٍ حَالٌ.",
+      "en": "The waw of the ḥāl; the mubtadaʾ, in raf', annexed; the attached pronoun is in the seat of jarr, the second term (the sick man); the clause is a ḥāl, in the seat of nasb.",
+      "tr": "Hâl vâvı; Mübtedâ, merfû, muzâf; bitişik zamir mahallen mecrûr muzâfun ileyh (hasta); cümle hâldir, mahallen mansûb."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "وَجْهُ",
+       "lex": "wajh",
+       "pos": "noun"
+      },
+      {
+       "form": "هُ",
+       "lex": "pron-3ms",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "إِلَى",
+      "smart": "إِلَى",
+      "bare": "إلى"
+     },
+     "lex": "ila",
+     "pos": "prep",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "حَرْفُ جَرٍّ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِمَحْذُوفٍ خَبَرِ الْمُبْتَدَإِ.",
+      "en": "A jarr letter; the phrase hangs on an omitted khabar.",
+      "tr": "Cer harfi; câr-mecrûr mahzûf mübtedânın haberine müteallik."
+     }
+    },
+    {
+     "surface": {
+      "full": "الْقِبْلَةِ",
+      "smart": "الْقِبْلَةِ",
+      "bare": "القبلة"
+     },
+     "lex": "qibla",
+     "pos": "noun",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "اسْمٌ بِـ«إِلَى» مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "A noun after «إِلَى», in jarr.",
+      "tr": "İsim, mecrûr."
+     }
+    },
+    {
+     "surface": {
+      "full": "وَأَوْمَأَ",
+      "smart": "وَأَوْمَأَ",
+      "bare": "وأومأ"
+     },
+     "lex": "awmaa",
+     "pos": "verb",
+     "grammar": [
+      "form-iv-verbs",
+      "mahmuz-verbs"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَأَوْمَأَ فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى الْمَرِيضِ.",
+      "en": "The waw conjoins; a past verb built on fatḥa; its doer is the hidden «he» (the sick man).",
+      "tr": "«ve» + Fetha üzere mebnî mâzî; fâili gizli «hüve» (hasta)."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "أَوْمَأَ",
+       "lex": "awmaa",
+       "pos": "verb"
+      }
+     ],
+     "punctAfter": "،"
+    },
+    {
+     "surface": {
+      "full": "جَازَ",
+      "smart": "جَازَ",
+      "bare": "جاز"
+     },
+     "lex": "jaaza",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs",
+      "hollow-verbs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى الْفِعْلِ — وَهُوَ جَوَابُ الشَّرْطِ فِي مَحَلِّ جَزْمٍ.",
+      "en": "A past verb built on fatḥa; its doer is the hidden «he» (what he did); it is the condition's answer, in the seat of jazm.",
+      "tr": "Fetha üzere mebnî mâzî; fâili gizli «hüve» (yaptığı); şartın cevabıdır, mahallen meczûm."
+     },
+     "punctAfter": "."
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "translation": {
+    "en": "If he is not able to nod with his head, he puts the prayer off; he does not nod with his eyes, nor with his heart, nor with his eyebrows.",
+    "tr": "Başıyla îmâya da gücü yetmezse namazı erteler; gözleriyle, kalbiyle ve kaşlarıyla îmâ etmez."
+   },
+   "tokens": [
+    {
+     "surface": {
+      "full": "فَإِنْ",
+      "smart": "فَإِنْ",
+      "bare": "فإن"
+     },
+     "lex": "in-shartiyya",
+     "pos": "part",
+     "grammar": [
+      "in-shartiyya",
+      "al-majzum-wal-shart-wal-jaza"
+     ],
+     "irab": {
+      "ar": "الْفَاءُ عَاطِفَةٌ، وَإِنْ حَرْفُ شَرْطٍ جَازِمٌ مَبْنِيٌّ عَلَى السُّكُونِ.",
+      "en": "The fa conjoins; إِنْ «if», the particle of condition that puts its verbs in jazm.",
+      "tr": "«bunun üzerine» + «İn» — cezmeden şart harfi."
+     },
+     "segments": [
+      {
+       "form": "فَ",
+       "lex": "fa",
+       "pos": "conj"
+      },
+      {
+       "form": "إِنْ",
+       "lex": "in-shartiyya",
+       "pos": "part"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "لَمْ",
+      "smart": "لَمْ",
+      "bare": "لم"
+     },
+     "lex": "lam-jazima",
+     "pos": "part",
+     "grammar": [
+      "lam-jazim"
+     ],
+     "irab": {
+      "ar": "حَرْفُ نَفْيٍ وَجَزْمٍ وَقَلْبٍ مَبْنِيٌّ عَلَى السُّكُونِ.",
+      "en": "لَمْ «did not», which denies, puts the verb in jazm and turns it to the past.",
+      "tr": "«Lem» — nefy, cezm ve kalb harfi."
+     }
+    },
+    {
+     "surface": {
+      "full": "يَسْتَطِعِ",
+      "smart": "يَسْتَطِعِ",
+      "bare": "يستطع"
+     },
+     "lex": "istataa",
+     "pos": "verb",
+     "grammar": [
+      "form-x-verbs",
+      "hollow-verbs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مُضَارِعٌ مَجْزُومٌ بِـ«لَمْ» وَعَلَامَةُ جَزْمِهِ السُّكُونُ، وَحُرِّكَ بِالْكَسْرِ لِالْتِقَاءِ السَّاكِنَيْنِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى الْمَرِيضِ، وَأَصْلُهُ «يَسْتَطِيعُ»، حُذِفَتِ الْيَاءُ لِالْتِقَاءِ السَّاكِنَيْنِ — وَالْجُمْلَةُ فِعْلُ الشَّرْطِ.",
+      "en": "A present verb in jazm after لَمْ, by a sukūn turned to kasra before the next sukūn; its doer is the hidden «he» (the sick man); it is «yastaṭīʿu», its ya dropped where two still letters met; the clause is the condition.",
+      "tr": "«Lem» ile meczûm muzâri; iki sâkin karşılaştığı için kesre ile harekelendi; fâili gizli «hüve» (hasta); aslı «yestatî'u»dur, iki sâkin buluşunca yâ düşmüştür; cümle şarttır."
+     }
+    },
+    {
+     "surface": {
+      "full": "الْإِيمَاءَ",
+      "smart": "الْإِيمَاءَ",
+      "bare": "الإيماء"
+     },
+     "lex": "ima",
+     "pos": "noun",
+     "grammar": [
+      "maful-bihi"
+     ],
+     "irab": {
+      "ar": "مَفْعُولٌ بِهِ مَنْصُوبٌ بِالْفَتْحَةِ.",
+      "en": "The object, in nasb.",
+      "tr": "Mef'ûlün bih, mansûb."
+     }
+    },
+    {
+     "surface": {
+      "full": "بِرَأْسِهِ",
+      "smart": "بِرَأْسِهِ",
+      "bare": "برأسه"
+     },
+     "lex": "bi",
+     "pos": "prep",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "الْبَاءُ حَرْفُ جَرٍّ، وَرَأْسِ مَجْرُورٌ بِالْكَسْرَةِ، مُضَافٌ، وَالْهَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ جَرٍّ مُضَافٌ إِلَيْهِ، يَعُودُ عَلَى الْمَرِيضِ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«الْإِيمَاءَ».",
+      "en": "The ba is a jarr letter; a noun, in jarr, annexed; the attached pronoun is in the seat of jarr, the second term (the sick man); the phrase hangs on «nodding».",
+      "tr": "Bâ cer harfi; İsim, mecrûr, muzâf; bitişik zamir mahallen mecrûr muzâfun ileyh (hasta); câr-mecrûr îmâ'ya müteallik."
+     },
+     "segments": [
+      {
+       "form": "بِ",
+       "lex": "bi",
+       "pos": "prep"
+      },
+      {
+       "form": "رَأْسِ",
+       "lex": "ras",
+       "pos": "noun"
+      },
+      {
+       "form": "هِ",
+       "lex": "pron-3ms",
+       "pos": "pron"
+      }
+     ],
+     "punctAfter": "،"
+    },
+    {
+     "surface": {
+      "full": "أَخَّرَ",
+      "smart": "أَخَّرَ",
+      "bare": "أخر"
+     },
+     "lex": "akhkhara",
+     "pos": "verb",
+     "grammar": [
+      "form-ii-verbs",
+      "mahmuz-verbs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى الْمَرِيضِ — وَهُوَ جَوَابُ الشَّرْطِ فِي مَحَلِّ جَزْمٍ.",
+      "en": "A past verb built on fatḥa; its doer is the hidden «he» (the sick man); it is the condition's answer, in the seat of jazm.",
+      "tr": "Fetha üzere mebnî mâzî; fâili gizli «hüve» (hasta); şartın cevabıdır, mahallen meczûm."
+     }
+    },
+    {
+     "surface": {
+      "full": "الصَّلَاةَ",
+      "smart": "الصَّلَاةَ",
+      "bare": "الصلاة"
+     },
+     "lex": "salat",
+     "pos": "noun",
+     "grammar": [
+      "maful-bihi"
+     ],
+     "irab": {
+      "ar": "مَفْعُولٌ بِهِ مَنْصُوبٌ بِالْفَتْحَةِ.",
+      "en": "The object, in nasb.",
+      "tr": "Mef'ûlün bih, mansûb."
+     },
+     "punctAfter": "،"
+    },
+    {
+     "surface": {
+      "full": "وَلَا",
+      "smart": "وَلَا",
+      "bare": "ولا"
+     },
+     "lex": "la-nafiya",
+     "pos": "part",
+     "grammar": [
+      "la-nafiya"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَلَا حَرْفُ نَفْيٍ مَبْنِيٌّ عَلَى السُّكُونِ لَا عَمَلَ لَهُ.",
+      "en": "The waw conjoins; لَا «not», which denies the verb and governs nothing.",
+      "tr": "«ve» + «Lâ» — nefy harfi, amel etmez."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "لَا",
+       "lex": "la-nafiya",
+       "pos": "part"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "يُومِئُ",
+      "smart": "يُومِئُ",
+      "bare": "يومئ"
+     },
+     "lex": "awmaa",
+     "pos": "verb",
+     "grammar": [
+      "form-iv-verbs",
+      "mahmuz-verbs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ لِتَجَرُّدِهِ مِنَ النَّاصِبِ وَالْجَازِمِ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى الْمَرِيضِ.",
+      "en": "A present verb in raf' (nothing puts it in nasb or jazm), by the ḍamma; its doer is the hidden «he» (the sick man).",
+      "tr": "Nâsıb ve câzimden boş olduğu için merfû muzâri, damme ile; fâili gizli «hüve» (hasta)."
+     }
+    },
+    {
+     "surface": {
+      "full": "بِعَيْنَيْهِ",
+      "smart": "بِعَيْنَيْهِ",
+      "bare": "بعينيه"
+     },
+     "lex": "bi",
+     "pos": "prep",
+     "grammar": [
+      "huruf-jarr",
+      "al-muthanna"
+     ],
+     "irab": {
+      "ar": "الْبَاءُ حَرْفُ جَرٍّ، وَعَيْنَيْ مَجْرُورٌ بِالْيَاءِ لِأَنَّهُ مُثَنًّى، مُضَافٌ، وَالْهَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ جَرٍّ مُضَافٌ إِلَيْهِ، يَعُودُ عَلَى الْمَرِيضِ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«يُومِئُ».",
+      "en": "The ba is a jarr letter; a noun, in jarr by the ya (a dual), annexed; the attached pronoun is in the seat of jarr, the second term (the sick man); the phrase hangs on «nods».",
+      "tr": "Bâ cer harfi; İsim, mecrûr (yâ ile; tesniye), muzâf; bitişik zamir mahallen mecrûr muzâfun ileyh (hasta); câr-mecrûr yûmiü'ye müteallik."
+     },
+     "segments": [
+      {
+       "form": "بِ",
+       "lex": "bi",
+       "pos": "prep"
+      },
+      {
+       "form": "عَيْنَيْ",
+       "lex": "ayn-eye",
+       "pos": "noun"
+      },
+      {
+       "form": "هِ",
+       "lex": "pron-3ms",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "وَلَا",
+      "smart": "وَلَا",
+      "bare": "ولا"
+     },
+     "lex": "la-nafiya",
+     "pos": "part",
+     "grammar": [
+      "la-nafiya",
+      "atf-nasaq"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَلَا زَائِدَةٌ لِتَوْكِيدِ النَّفْيِ، مَبْنِيَّةٌ عَلَى السُّكُونِ.",
+      "en": "The waw conjoins; «nor»: this لَا only strengthens the denial already made.",
+      "tr": "«ve» + «ne de»: bu «lâ» zâidedir, önceki nefyi pekiştirir."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "لَا",
+       "lex": "la-nafiya",
+       "pos": "part"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "بِقَلْبِهِ",
+      "smart": "بِقَلْبِهِ",
+      "bare": "بقلبه"
+     },
+     "lex": "bi",
+     "pos": "prep",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "الْبَاءُ حَرْفُ جَرٍّ، وَقَلْبِ مَجْرُورٌ بِالْكَسْرَةِ، مُضَافٌ، وَالْهَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ جَرٍّ مُضَافٌ إِلَيْهِ، يَعُودُ عَلَى الْمَرِيضِ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«يُومِئُ».",
+      "en": "The ba is a jarr letter; a noun, in jarr, annexed; the attached pronoun is in the seat of jarr, the second term (the sick man); the phrase hangs on «nods».",
+      "tr": "Bâ cer harfi; İsim, mecrûr, muzâf; bitişik zamir mahallen mecrûr muzâfun ileyh (hasta); câr-mecrûr yûmiü'ye müteallik."
+     },
+     "segments": [
+      {
+       "form": "بِ",
+       "lex": "bi",
+       "pos": "prep"
+      },
+      {
+       "form": "قَلْبِ",
+       "lex": "qalb",
+       "pos": "noun"
+      },
+      {
+       "form": "هِ",
+       "lex": "pron-3ms",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "وَلَا",
+      "smart": "وَلَا",
+      "bare": "ولا"
+     },
+     "lex": "la-nafiya",
+     "pos": "part",
+     "grammar": [
+      "la-nafiya",
+      "atf-nasaq"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَلَا زَائِدَةٌ لِتَوْكِيدِ النَّفْيِ، مَبْنِيَّةٌ عَلَى السُّكُونِ.",
+      "en": "The waw conjoins; «nor»: this لَا only strengthens the denial already made.",
+      "tr": "«ve» + «ne de»: bu «lâ» zâidedir, önceki nefyi pekiştirir."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "لَا",
+       "lex": "la-nafiya",
+       "pos": "part"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "بِحَاجِبَيْهِ",
+      "smart": "بِحَاجِبَيْهِ",
+      "bare": "بحاجبيه"
+     },
+     "lex": "bi",
+     "pos": "prep",
+     "grammar": [
+      "huruf-jarr",
+      "al-muthanna"
+     ],
+     "irab": {
+      "ar": "الْبَاءُ حَرْفُ جَرٍّ، وَحَاجِبَيْ مَجْرُورٌ بِالْيَاءِ لِأَنَّهُ مُثَنًّى، مُضَافٌ، وَالْهَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ جَرٍّ مُضَافٌ إِلَيْهِ، يَعُودُ عَلَى الْمَرِيضِ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«يُومِئُ».",
+      "en": "The ba is a jarr letter; a noun, in jarr by the ya (a dual), annexed; the attached pronoun is in the seat of jarr, the second term (the sick man); the phrase hangs on «nods».",
+      "tr": "Bâ cer harfi; İsim, mecrûr (yâ ile; tesniye), muzâf; bitişik zamir mahallen mecrûr muzâfun ileyh (hasta); câr-mecrûr yûmiü'ye müteallik."
+     },
+     "segments": [
+      {
+       "form": "بِ",
+       "lex": "bi",
+       "pos": "prep"
+      },
+      {
+       "form": "حَاجِبَيْ",
+       "lex": "hajib-eyebrow",
+       "pos": "noun"
+      },
+      {
+       "form": "هِ",
+       "lex": "pron-3ms",
+       "pos": "pron"
+      }
+     ],
+     "punctAfter": "."
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "translation": {
+    "en": "If he is able to stand but not able to bow and prostrate, standing is not binding on him,",
+    "tr": "Ayakta durabilir de rükû ve secde edemezse, kıyam ona gerekmez;"
+   },
+   "tokens": [
+    {
+     "surface": {
+      "full": "فَإِنْ",
+      "smart": "فَإِنْ",
+      "bare": "فإن"
+     },
+     "lex": "in-shartiyya",
+     "pos": "part",
+     "grammar": [
+      "in-shartiyya",
+      "al-majzum-wal-shart-wal-jaza"
+     ],
+     "irab": {
+      "ar": "الْفَاءُ عَاطِفَةٌ، وَإِنْ حَرْفُ شَرْطٍ جَازِمٌ مَبْنِيٌّ عَلَى السُّكُونِ.",
+      "en": "The fa conjoins; إِنْ «if», the particle of condition that puts its verbs in jazm.",
+      "tr": "«bunun üzerine» + «İn» — cezmeden şart harfi."
+     },
+     "segments": [
+      {
+       "form": "فَ",
+       "lex": "fa",
+       "pos": "conj"
+      },
+      {
+       "form": "إِنْ",
+       "lex": "in-shartiyya",
+       "pos": "part"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "قَدَرَ",
+      "smart": "قَدَرَ",
+      "bare": "قدر"
+     },
+     "lex": "qadara-able",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى الْمَرِيضِ — وَهُوَ فِعْلُ الشَّرْطِ فِي مَحَلِّ جَزْمٍ.",
+      "en": "A past verb built on fatḥa; its doer is the hidden «he» (the sick man); it is the condition's verb, in the seat of jazm.",
+      "tr": "Fetha üzere mebnî mâzî; fâili gizli «hüve» (hasta); şart fiilidir, mahallen meczûm."
+     }
+    },
+    {
+     "surface": {
+      "full": "عَلَى",
+      "smart": "عَلَى",
+      "bare": "على"
+     },
+     "lex": "ala",
+     "pos": "prep",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "حَرْفُ جَرٍّ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«قَدَرَ».",
+      "en": "A jarr letter; the phrase hangs on «is able».",
+      "tr": "Cer harfi; câr-mecrûr kadera'ya müteallik."
+     }
+    },
+    {
+     "surface": {
+      "full": "الْقِيَامِ",
+      "smart": "الْقِيَامِ",
+      "bare": "القيام"
+     },
+     "lex": "qiyam",
+     "pos": "noun",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "اسْمٌ بِـ«عَلَى» مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "A noun after «عَلَى», in jarr.",
+      "tr": "İsim, mecrûr."
+     }
+    },
+    {
+     "surface": {
+      "full": "وَلَمْ",
+      "smart": "وَلَمْ",
+      "bare": "ولم"
+     },
+     "lex": "lam-jazima",
+     "pos": "part",
+     "grammar": [
+      "lam-jazim"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَلَمْ حَرْفُ نَفْيٍ وَجَزْمٍ وَقَلْبٍ مَبْنِيٌّ عَلَى السُّكُونِ.",
+      "en": "The waw conjoins; لَمْ «did not», which denies, puts the verb in jazm and turns it to the past.",
+      "tr": "«ve» + «Lem» — nefy, cezm ve kalb harfi."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "لَمْ",
+       "lex": "lam-jazima",
+       "pos": "part"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "يَقْدِرْ",
+      "smart": "يَقْدِرْ",
+      "bare": "يقدر"
+     },
+     "lex": "qadara-able",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مُضَارِعٌ مَجْزُومٌ بِـ«لَمْ» وَعَلَامَةُ جَزْمِهِ السُّكُونُ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى الْمَرِيضِ.",
+      "en": "A present verb in jazm after لَمْ, by the sukūn; its doer is the hidden «he» (the sick man).",
+      "tr": "«Lem» ile meczûm muzâri, sükûn ile; fâili gizli «hüve» (hasta)."
+     }
+    },
+    {
+     "surface": {
+      "full": "عَلَى",
+      "smart": "عَلَى",
+      "bare": "على"
+     },
+     "lex": "ala",
+     "pos": "prep",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "حَرْفُ جَرٍّ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِـ«يَقْدِرْ».",
+      "en": "A jarr letter; the phrase hangs on «is able».",
+      "tr": "Cer harfi; câr-mecrûr yakdir'e müteallik."
+     }
+    },
+    {
+     "surface": {
+      "full": "الرُّكُوعِ",
+      "smart": "الرُّكُوعِ",
+      "bare": "الركوع"
+     },
+     "lex": "ruku",
+     "pos": "noun",
+     "grammar": [
+      "huruf-jarr"
+     ],
+     "irab": {
+      "ar": "اسْمٌ بِـ«عَلَى» مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "A noun after «عَلَى», in jarr.",
+      "tr": "İsim, mecrûr."
+     }
+    },
+    {
+     "surface": {
+      "full": "وَالسُّجُودِ",
+      "smart": "وَالسُّجُودِ",
+      "bare": "والسجود"
+     },
+     "lex": "sujud",
+     "pos": "noun",
+     "grammar": [
+      "atf-nasaq"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَالسُّجُودِ مَعْطُوفٌ عَلَى «الرُّكُوعِ» مَجْرُورٌ بِالْكَسْرَةِ.",
+      "en": "The waw conjoins; conjoined to «the bowing», in jarr.",
+      "tr": "«ve» + Ma'tûf («rükû»), mecrûr."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "السُّجُودِ",
+       "lex": "sujud",
+       "pos": "noun"
+      }
+     ],
+     "punctAfter": "،"
+    },
+    {
+     "surface": {
+      "full": "لَمْ",
+      "smart": "لَمْ",
+      "bare": "لم"
+     },
+     "lex": "lam-jazima",
+     "pos": "part",
+     "grammar": [
+      "lam-jazim"
+     ],
+     "irab": {
+      "ar": "حَرْفُ نَفْيٍ وَجَزْمٍ وَقَلْبٍ مَبْنِيٌّ عَلَى السُّكُونِ.",
+      "en": "لَمْ «did not», which denies, puts the verb in jazm and turns it to the past.",
+      "tr": "«Lem» — nefy, cezm ve kalb harfi."
+     }
+    },
+    {
+     "surface": {
+      "full": "يَلْزَمْهُ",
+      "smart": "يَلْزَمْهُ",
+      "bare": "يلزمه"
+     },
+     "lex": "lazima",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs",
+      "al-bariz-al-muttasil"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مُضَارِعٌ مَجْزُومٌ بِـ«لَمْ» وَعَلَامَةُ جَزْمِهِ السُّكُونُ، وَالْهَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ، يَعُودُ عَلَى الْمَرِيضِ، وَالْفَاعِلُ بَعْدَهُ — وَالْجُمْلَةُ جَوَابُ الشَّرْطِ.",
+      "en": "A present verb in jazm after لَمْ, by the sukūn; the attached pronoun is in the seat of nasb, the object (the sick man); its doer follows; the clause is the condition's answer.",
+      "tr": "«Lem» ile meczûm muzâri, sükûn ile; bitişik zamir mahallen mansûb mef'ûlün bih (hasta); fâili sonra gelir; cümle şartın cevabıdır."
+     },
+     "segments": [
+      {
+       "form": "يَلْزَمْ",
+       "lex": "lazima",
+       "pos": "verb"
+      },
+      {
+       "form": "هُ",
+       "lex": "pron-3ms",
+       "pos": "pron"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "الْقِيَامُ",
+      "smart": "الْقِيَامُ",
+      "bare": "القيام"
+     },
+     "lex": "qiyam",
+     "pos": "noun",
+     "grammar": [
+      "fail"
+     ],
+     "irab": {
+      "ar": "فَاعِلٌ مَرْفُوعٌ بِالضَّمَّةِ.",
+      "en": "The doer (fāʿil), in raf'.",
+      "tr": "Fâil, merfû."
+     },
+     "punctAfter": "،"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "translation": {
+    "en": "and it is allowed that he pray sitting, nodding.",
+    "tr": "oturarak, îmâ ederek kılması caizdir."
+   },
+   "tokens": [
+    {
+     "surface": {
+      "full": "وَجَازَ",
+      "smart": "وَجَازَ",
+      "bare": "وجاز"
+     },
+     "lex": "jaaza",
+     "pos": "verb",
+     "grammar": [
+      "thulathi-mujarrad-babs",
+      "hollow-verbs"
+     ],
+     "irab": {
+      "ar": "الْوَاوُ عَاطِفَةٌ، وَجَازَ فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ، وَفَاعِلُهُ الْمَصْدَرُ الْمُؤَوَّلُ بَعْدَهُ.",
+      "en": "The waw conjoins; a past verb built on fatḥa; its doer is the maṣdar clause that follows.",
+      "tr": "«ve» + Fetha üzere mebnî mâzî; fâili sonraki te'vîlî masdardır."
+     },
+     "segments": [
+      {
+       "form": "وَ",
+       "lex": "wa",
+       "pos": "conj"
+      },
+      {
+       "form": "جَازَ",
+       "lex": "jaaza",
+       "pos": "verb"
+      }
+     ]
+    },
+    {
+     "surface": {
+      "full": "أَنْ",
+      "smart": "أَنْ",
+      "bare": "أن"
+     },
+     "lex": "an-masdariyya",
+     "pos": "part",
+     "grammar": [
+      "an-masdariyya",
+      "nawasib-wa-jawazim-al-mudari"
+     ],
+     "irab": {
+      "ar": "حَرْفٌ مَصْدَرِيٌّ وَنَصْبٍ مَبْنِيٌّ عَلَى السُّكُونِ.",
+      "en": "The maṣdar-making أَنْ, which puts the verb in nasb.",
+      "tr": "Masdar ve nasb harfi «en»."
+     }
+    },
+    {
+     "surface": {
+      "full": "يُصَلِّيَ",
+      "smart": "يُصَلِّيَ",
+      "bare": "يصلي"
+     },
+     "lex": "salla",
+     "pos": "verb",
+     "grammar": [
+      "form-ii-verbs",
+      "naqis-verbs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مُضَارِعٌ مَنْصُوبٌ بِـ«أَنْ» وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى الْمَرِيضِ — وَالْمَصْدَرُ الْمُؤَوَّلُ فِي مَحَلِّ رَفْعٍ فَاعِلٌ.",
+      "en": "A present verb in nasb after أَنْ, by the fatḥa; its doer is the hidden «he» (the sick man); the maṣdar it makes is the doer, in the seat of raf'.",
+      "tr": "«En» ile mansûb muzâri, fetha ile; fâili gizli «hüve» (hasta); te'vîlî masdar mahallen merfû fâildir."
+     }
+    },
+    {
+     "surface": {
+      "full": "قَاعِدًا",
+      "smart": "قَاعِدًا",
+      "bare": "قاعدا"
+     },
+     "lex": "qaid",
+     "pos": "noun",
+     "grammar": [
+      "hal"
+     ],
+     "irab": {
+      "ar": "حَالٌ مَنْصُوبٌ بِالْفَتْحَةِ.",
+      "en": "A ḥāl (state), in nasb.",
+      "tr": "Hâl, mansûb."
+     }
+    },
+    {
+     "surface": {
+      "full": "يُومِئُ",
+      "smart": "يُومِئُ",
+      "bare": "يومئ"
+     },
+     "lex": "awmaa",
+     "pos": "verb",
+     "grammar": [
+      "form-iv-verbs",
+      "mahmuz-verbs"
+     ],
+     "irab": {
+      "ar": "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ لِتَجَرُّدِهِ مِنَ النَّاصِبِ وَالْجَازِمِ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ: هُوَ، يَعُودُ عَلَى الْمَرِيضِ — وَالْجُمْلَةُ فِي مَحَلِّ نَصْبٍ حَالٌ ثَانِيَةٌ.",
+      "en": "A present verb in raf' (nothing puts it in nasb or jazm), by the ḍamma; its doer is the hidden «he» (the sick man); the clause is a second ḥāl, in the seat of nasb.",
+      "tr": "Nâsıb ve câzimden boş olduğu için merfû muzâri, damme ile; fâili gizli «hüve» (hasta); cümle ikinci hâldir, mahallen mansûb."
+     }
+    },
+    {
+     "surface": {
+      "full": "إِيمَاءً",
+      "smart": "إِيمَاءً",
+      "bare": "إيماء"
+     },
+     "lex": "ima",
+     "pos": "noun",
+     "grammar": [
+      "maful-mutlaq"
+     ],
+     "irab": {
+      "ar": "مَفْعُولٌ مُطْلَقٌ مَنْصُوبٌ بِالْفَتْحَةِ.",
+      "en": "The absolute object (mafʿūl muṭlaq), in nasb.",
+      "tr": "Mef'ûl-i mutlak, mansûb."
+     },
+     "punctAfter": "."
+    }
+   ]
+  }
+ ]
+}

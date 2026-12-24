@@ -62979,7 +62979,7 @@ const Fx376 = {
 // «Read next» (core): how much of a story's vocabulary the learner has already met. Met = a word of a story read to its end, or a card answered at
 // least once (its FSRS state; a card last answered «again» is not met). The share is over DIFFERENT words, from the build's own list (lexNew), so no
 // story is parsed for it. The hosted copy gets those lists late: the shares are kept from one visit to the next, and nothing on the door moves for them.
-const MASALA_IDS378 = new Set(["kitab-al-wudu", "kitab-al-tayammum", "kitab-al-salat-al-mawaqit", "kitab-al-salat-al-shurut", "kitab-al-zakat", "kitab-al-sawm-al-udhr"]);   // the chapters that have a map (the map itself comes late)
+const MASALA_IDS378 = new Set(["kitab-al-wudu", "kitab-al-tayammum", "kitab-al-salat-al-mawaqit", "kitab-al-salat-al-shurut", "kitab-al-zakat", "kitab-al-sawm-al-udhr", "kitab-al-salat-al-marid"]);   // the chapters that have a map (the map itself comes late)
 const Next378 = {
   KEY: "qissa-known378", _s: null, _k: "",
   done(st){ const p = state.progress[st.id]; if (!p) return false; const { total, read } = storyStats(st); return total > 0 && read >= total; },

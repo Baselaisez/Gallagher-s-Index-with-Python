@@ -108,7 +108,7 @@ function shelfItems(limit) {
     const cd = path.join(dir, p, 'chapters'); if (!fs.existsSync(cd)) continue;
     for (const f of fs.readdirSync(cd).filter(x => x.endsWith('.json')).sort()) {
       const ch = JSON.parse(fs.readFileSync(path.join(cd, f), 'utf8'));
-      for (const s of ch.sentences || []) { const sen = (s.tokens || []).map(t => ({ full: (t.surface || {}).full || '', ar: (t.irab || {}).ar || '' }));
+      for (const s of ch.sentences || []) { const sen = (s.tokens || []).map(t => ({ full: (t.surface || {}).full || '', ar: t.lahn ? '' : (t.irab || {}).ar || '' }));   // (v491-STA) the line of a quoted mistake reads no word
         sen.forEach((t, i) => { if (t.ar) out.push({ line: t.ar, sentence: sen, i }); }); if (limit && out.length >= limit) return out; }
     }
   }

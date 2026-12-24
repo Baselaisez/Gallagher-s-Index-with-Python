@@ -19,7 +19,7 @@ S1 = [
   VERB("تَقُولُ", "qala", "u", g=["hollow-verbs"], hid="أَنْتَ", ref=SH), PREPT("فِي", "fi", hg("تَقُولُ", "say", "«tekûlü»ye")), NOUN("رَجُلٍ", "rajul", "majr", by="فِي"),
   VERB("تُوُفِّيَ", "tawaffa", "p", form="form-v-verbs", g=["naqis-verbs"], hid="هُوَ", ref=DEAD, cl=NAAT_JARR), VERB("وَتَرَكَ", "taraka", "m", hid="هُوَ", ref=DEAD, pre=("wa",)),
   NOUN("أَبًا", "ab", "maful"), LAHN(NOUN("وَأَخِيهِ", "akh", "maful", sign="5", enc="هِ", pre=("wa",)), "وَأَخَاهُ", "the asker says «his brother» in the shape for jarr, where the word joins an object", "soran «kardeşi» kelimesini cer hâlinde söyler, oysa kelime mef'ûle ma'tûftur",
-       ("، لِأَنَّهُ مِمَّا تَرَكَ", ", for it is among what he left", ", çünkü bırakılanlardandır")), ]),
+       ("، لِأَنَّهُ مِمَّا تَرَكَ", ", for it is among what he left", ", çünkü bırakılanlardandır"), g=["five-nouns"])]),
  SEN(2, "He said to him: «(Say) his father and his brother.»", "Şüreyh ona: «Babasını ve kardeşini (demelisin)» dedi.",
  [QALA_HID(SH, pre=("fa",), p=None), PRON_J("لَهُ", "li", "هُ", hg("قَالَ", "said", "«kâle»ye"), ref=MN, p=":"),
   LINK(NOUN("أَبَاهُ", "ab", "maful", sign="5", enc="هُ", ref=DEAD, note=OBJ), "five-nouns"), LINK(NOUN("وَأَخَاهُ", "akh", "atf", "nasb", sign="5", enc="هُ", ref=DEAD, of=("أَبَاهُ", "his father", "«ebâhu»"), pre=("wa",), p="."), "five-nouns")]),
@@ -41,7 +41,7 @@ GLOSS_HERE = {"shurayh": ("Shurayḥ — Shurayḥ ibn al-Ḥārith, the judge o
  "tawaffa": ("to take in full; تُوُفِّيَ: he died", "tam almak; تُوُفِّيَ: vefat etti"), "taraka": ("to leave, to leave behind", "bırakmak, geride bırakmak"), "kam": ("how much? how many? (a question noun)", "ne kadar? kaç? (soru ismi)"),
  "akh": ("a brother (one of the five nouns: أَخُو، أَخَا، أَخِي)", "kardeş (beş isimden: أَخُو، أَخَا، أَخِي)"), "ab": ("a father (one of the five nouns: أَبُو، أَبَا، أَبِي)", "baba (beş isimden: أَبُو، أَبَا، أَبِي)")}
 CHAPS = [S1]
-MANIFEST = manifest376(SLUG, 3, {"ar": "شُرَيْحٌ وَالْمِيرَاثُ", "en": "Shurayḥ and the Inheritance", "tr": "Şüreyh ve Miras"},
+MANIFEST = manifest376(SLUG, 2, {"ar": "شُرَيْحٌ وَالْمِيرَاثُ", "en": "Shurayḥ and the Inheritance", "tr": "Şüreyh ve Miras"},
     {"ar": "كَمْ لِأَبِيهِ وَأَخِيهِ؟", "en": "Corrected twice, wrong twice", "tr": "İki kere düzeltildi, iki kere yanıldı"},
     "iqd", ("ج ٢ ص ٣١٠ (صَفْحَةُ الشَّامِلَةِ ٦٦٩)", "2:310 (Shamela p. 669)", "2:310 (Şâmile s. 669)"),
     ("خَبَرٌ وَاحِدٌ تَامٌّ مِنْ «وَقَالَ رَجُلٌ لِشُرَيْحٍ» إِلَى «فَمَا أَصْنَعُ»", "one whole report, from «وقال رجل لشريح» to «فما أصنع»", "«وقال رجل لشريح»den «فما أصنع»ya kadar tam bir haber"),
