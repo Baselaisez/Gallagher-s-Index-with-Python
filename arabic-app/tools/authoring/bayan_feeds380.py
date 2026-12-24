@@ -3,7 +3,7 @@
 
   notes     the grammar notes its words lead to: id, level, how many words of the passage, how many words of the REST of the shelf, the first places
   bayan     the ruling sentences of the likenesses (research/bayan-passages-379.json «rules»), how many likenesses each decides
-  engines   what the engines of the built reader say of the passage: agreements, silences, contradictions, and the words each rule spoke of
+  engines   what the engines of the built reader say of the passage: agreements, silences, contradictions, the words each rule spoke of, and the likeness engine beside our labels
   offices   offices the authored line names that are rare on the shelf, with their places: ground for a new rule or a probe
 
   faults    where an engine is wrong on the passage (verdict E of the audit), with the book's line that settles it: work for QWD and RUL
@@ -86,6 +86,25 @@ def build():
     return rows
 
 
+def likeness(st, r):
+    """the tashbih engine beside our labels (both sides of every label are ours and wait for a scholar): a label is found when a frame of its sentence begins its image where the label does"""
+    L = [x for x in json.loads((ROOT / "research" / "bayan-passages-379.json").read_text(encoding="utf-8"))["records"] if x["story"] == st and x["kind"] == "tashbih"]
+    fr = {s["id"]: (s["text"].split(), (s.get("tashbih") or {}).get("frames", [])) for s in r["sen"]}; used = set()
+    o = dict(labelled=len(L), found=0, missed=[], differs=[], unlabelled=[])
+    for x in L:
+        b, y = x["mushabbah_bihi"], x["type"]; k = "%d:%s" % (x["chapter"], b["sentence"]); at = "%s:%d %s" % (k, b["from"] + 1, b["ar"].split()[0])
+        j = next((j for j, f in enumerate(fr[k][1]) if f["bihi"] and b["from"] <= f["bihi"][0] <= b["to"]), None)
+        if j is None: o["missed"].append(dict(at=at, adat=y["adat"])); continue
+        f = fr[k][1][j]; used.add((k, j)); o["found"] += 1; d = []
+        if f["bihi"] != list(range(b["from"], b["to"] + 1)): d.append("image")
+        if bool(f["mufassal"]) != (y["wajh"] == "mufassal"): d.append("wajh")
+        if bool(f["tamthil"]) != bool(y["tamthili"]): d.append("tamthili")
+        if d: o["differs"].append(dict(at=at, on=d))
+    for k, (W, F) in fr.items():
+        o["unlabelled"] += ["%s:%d %s" % (k, f["bihi"][0] + 1, W[f["bihi"][0]]) for j, f in enumerate(F) if (k, j) not in used and f["bihi"]]
+    return o
+
+
 def engines(f):
     """the reads of the built page, in short: one entry a rule that spoke"""
     R = json.loads(pathlib.Path(f).read_text(encoding="utf-8")); out = {}
@@ -95,11 +114,11 @@ def engines(f):
             W = s["text"].split()
             def put(name, i): e["rules"].setdefault(name, []).append("%s:%d %s" % (s["id"], i, W[i - 1] if 0 < i <= len(W) else ""))
             for m in ("full", "bare"):
-                for i, q in s.get("nahw_" + m) or (): put("Nahw374.%s%s" % (q, "" if m == "full" else " (typed without marks)"), i)
-                for i, q in s.get("kal_" + m) or (): put("Kalima374.%s%s" % (q, "" if m == "full" else " (typed without marks)"), i)
+                for i, q, *_ in s.get("nahw_" + m) or (): put("Nahw374.%s%s" % (q, "" if m == "full" else " (typed without marks)"), i)
+                for i, q, *_ in s.get("kal_" + m) or (): put("Kalima374.%s%s" % (q, "" if m == "full" else " (typed without marks)"), i)
             for q, v in (s.get("sh336") or {}).items():
                 for i in v: put("Sh336Engine." + q, i)
-        out[st] = e
+        out[st] = dict(e, likeness=likeness(st, r))
     return out
 
 

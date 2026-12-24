@@ -426,7 +426,85 @@
       "ar": "فَإِن سَقَطت الْفَاء بعد الطّلب وَقصد الْجَزَاء جزم نَحْو قَوْله تَعَالَى قل تَعَالَوْا أتل"
      }
     }
-   ]
+   ],
+   "engines": {
+    "audit": {
+     "jumla": [
+      2,
+      10,
+      0
+     ],
+     "sign": [
+      47,
+      0,
+      0
+     ],
+     "case": [
+      84,
+      0,
+      2
+     ],
+     "taalluq": [
+      0,
+      0,
+      0
+     ],
+     "adab": [
+      40,
+      3,
+      0
+     ],
+     "inna": [
+      0,
+      0,
+      0
+     ],
+     "tartib": [
+      2,
+      0,
+      0
+     ]
+    },
+    "rules": {
+     "Nahw374.maful-sarih": [
+      "1:s1:3 الْمَرْءَ"
+     ],
+     "Kalima374.niswa (typed without marks)": [
+      "1:s7:5 ضَعْنِي،",
+      "1:s7:10 دَعْنِي."
+     ]
+    },
+    "likeness": {
+     "labelled": 4,
+     "found": 2,
+     "missed": [
+      {
+       "at": "1:s3:3 الْأَبُ",
+       "adat": "muakkad"
+      },
+      {
+       "at": "1:s4:3 الْأُمُّ",
+       "adat": "muakkad"
+      }
+     ],
+     "differs": [
+      {
+       "at": "1:s8:3 كَالْمِطْمَرِ",
+       "on": [
+        "image",
+        "tamthili"
+       ]
+      },
+      {
+       "at": "1:s8:7 كَالرِّشَاءِ",
+       "on": [
+        "tamthili"
+       ]
+      }
+     ],
+     "unlabelled": []
+    }
+   }
   },
   {
    "passage": "bayan-al-rajul-fi-al-bir",
@@ -1030,7 +1108,95 @@
       "ar": "النعت يجب فيه أن يتبع ما قبله في إعرابه"
      }
     }
-   ]
+   ],
+   "engines": {
+    "audit": {
+     "jumla": [
+      5,
+      10,
+      1
+     ],
+     "sign": [
+      105,
+      0,
+      1
+     ],
+     "case": [
+      196,
+      4,
+      2
+     ],
+     "taalluq": [
+      1,
+      1,
+      0
+     ],
+     "adab": [
+      87,
+      4,
+      0
+     ],
+     "inna": [
+      3,
+      0,
+      0
+     ],
+     "tartib": [
+      3,
+      0,
+      0
+     ]
+    },
+    "rules": {
+     "Nahw374.nasb-la-idafa (typed without marks)": [
+      "1:s1:2 لِلْإِنْسَانِ",
+      "1:s1:3 مَثَلًا،"
+     ],
+     "Sh336Engine.taliq": [
+      "1:s10:9 يَدْرِي"
+     ],
+     "Nahw374.maful-sarih": [
+      "2:s2:4 الْأَخْلَاطَ"
+     ]
+    },
+    "likeness": {
+     "labelled": 7,
+     "found": 3,
+     "missed": [
+      {
+       "at": "1:s1:6 مَثَلُ",
+       "adat": "muakkad"
+      },
+      {
+       "at": "2:s1:2 بِالْبِئْرِ",
+       "adat": "mursal"
+      },
+      {
+       "at": "2:s2:2 بِالْحَيَّاتِ",
+       "adat": "mursal"
+      },
+      {
+       "at": "2:s6:2 بِالْعَسَلِ",
+       "adat": "mursal"
+      }
+     ],
+     "differs": [
+      {
+       "at": "2:s4:2 بِالْجُرَذَيْنِ",
+       "on": [
+        "image"
+       ]
+      },
+      {
+       "at": "2:s5:2 بِالتِّنِّينِ",
+       "on": [
+        "image"
+       ]
+      }
+     ],
+     "unlabelled": []
+    }
+   }
   },
   {
    "passage": "bayan-amthilat-al-tashbih",
@@ -1170,7 +1336,96 @@
      "1:s5:2 الْخَبَرُ"
     ]
    },
-   "faults": []
+   "faults": [],
+   "engines": {
+    "audit": {
+     "jumla": [
+      0,
+      0,
+      0
+     ],
+     "sign": [
+      34,
+      0,
+      0
+     ],
+     "case": [
+      48,
+      0,
+      0
+     ],
+     "taalluq": [
+      0,
+      0,
+      0
+     ],
+     "adab": [
+      8,
+      0,
+      0
+     ],
+     "inna": [
+      0,
+      0,
+      0
+     ],
+     "tartib": [
+      2,
+      0,
+      0
+     ]
+    },
+    "rules": {},
+    "likeness": {
+     "labelled": 18,
+     "found": 13,
+     "missed": [
+      {
+       "at": "1:s8:2 الْأَسَدُ",
+       "adat": "muakkad"
+      },
+      {
+       "at": "1:s8:3 وَالشَّمْسُ",
+       "adat": "muakkad"
+      },
+      {
+       "at": "1:s8:4 وَالْبَحْرُ",
+       "adat": "muakkad"
+      },
+      {
+       "at": "1:s8:7 وَشَمْسٌ",
+       "adat": "muakkad"
+      },
+      {
+       "at": "1:s8:9 وَبَحْرٌ",
+       "adat": "muakkad"
+      }
+     ],
+     "differs": [
+      {
+       "at": "1:s3:5 وَكَالنَّسِيمِ",
+       "on": [
+        "image",
+        "wajh"
+       ]
+      },
+      {
+       "at": "1:s3:8 وَكَالْعَسَلِ",
+       "on": [
+        "image",
+        "wajh"
+       ]
+      },
+      {
+       "at": "1:s8:6 أَسَدٌ",
+       "on": [
+        "image"
+       ]
+      }
+     ],
+     "unlabelled": []
+    }
+   }
   },
   {
    "passage": "bayan-jurh-al-lisan",
@@ -1506,7 +1761,67 @@
      "engine_does": "gives the third joined noun nasb after two in jarr",
      "right": "joined to «الْحِقْدِ»; one chain, one case"
     }
-   ]
+   ],
+   "engines": {
+    "audit": {
+     "jumla": [
+      4,
+      4,
+      0
+     ],
+     "sign": [
+      39,
+      0,
+      0
+     ],
+     "case": [
+      66,
+      0,
+      1
+     ],
+     "taalluq": [
+      0,
+      0,
+      1
+     ],
+     "adab": [
+      47,
+      0,
+      0
+     ],
+     "inna": [
+      1,
+      0,
+      0
+     ],
+     "tartib": [
+      2,
+      0,
+      0
+     ]
+    },
+    "rules": {},
+    "likeness": {
+     "labelled": 3,
+     "found": 0,
+     "missed": [
+      {
+       "at": "1:s5:2 النَّصْلِ",
+       "adat": "mursal"
+      },
+      {
+       "at": "1:s8:1 وَنَارُ",
+       "adat": "muakkad"
+      },
+      {
+       "at": "1:s9:7 شَجَرَ",
+       "adat": "muakkad"
+      }
+     ],
+     "differs": [],
+     "unlabelled": []
+    }
+   }
   },
   {
    "passage": "bayan-kalimat-ibn-hazm",
@@ -1829,7 +2144,98 @@
      "engine_does": "joins «وَالْحَلْوَاءَ» to the jarr phrase",
      "right": "joined to «الْعَسَلَ», the object of the masdar"
     }
-   ]
+   ],
+   "engines": {
+    "audit": {
+     "jumla": [
+      0,
+      7,
+      0
+     ],
+     "sign": [
+      48,
+      0,
+      0
+     ],
+     "case": [
+      74,
+      2,
+      1
+     ],
+     "taalluq": [
+      1,
+      0,
+      0
+     ],
+     "adab": [
+      41,
+      3,
+      0
+     ],
+     "inna": [
+      0,
+      0,
+      0
+     ],
+     "tartib": [
+      3,
+      0,
+      0
+     ]
+    },
+    "rules": {},
+    "likeness": {
+     "labelled": 7,
+     "found": 6,
+     "missed": [
+      {
+       "at": "1:s7:5 خَيَالُ",
+       "adat": "mursal"
+      }
+     ],
+     "differs": [
+      {
+       "at": "1:s1:6 كَبَائِعِ",
+       "on": [
+        "tamthili"
+       ]
+      },
+      {
+       "at": "1:s3:1 كَإِطْعَامِكَ",
+       "on": [
+        "wajh",
+        "tamthili"
+       ]
+      },
+      {
+       "at": "1:s4:2 كَتَشْمِيمِكَ",
+       "on": [
+        "wajh",
+        "tamthili"
+       ]
+      },
+      {
+       "at": "1:s5:3 كَالدَّوَاءِ",
+       "on": [
+        "tamthili"
+       ]
+      },
+      {
+       "at": "1:s6:3 كَالنَّارِ",
+       "on": [
+        "tamthili"
+       ]
+      },
+      {
+       "at": "1:s9:3 كَالسَّبْكِ",
+       "on": [
+        "tamthili"
+       ]
+      }
+     ],
+     "unlabelled": []
+    }
+   }
   },
   {
    "passage": "bayan-shajarat-al-sana",
@@ -2117,7 +2523,113 @@
       "ar": "لَا بُد من تعلقهما بِالْفِعْلِ أَو مَا يُشبههُ أَو مَا أول بِمَا يُشبههُ أَو مَا يُشِير إِلَى مَعْنَاه"
      }
     }
-   ]
+   ],
+   "engines": {
+    "audit": {
+     "jumla": [
+      0,
+      7,
+      0
+     ],
+     "sign": [
+      71,
+      0,
+      0
+     ],
+     "case": [
+      96,
+      0,
+      0
+     ],
+     "taalluq": [
+      1,
+      0,
+      1
+     ],
+     "adab": [
+      56,
+      1,
+      0
+     ],
+     "inna": [
+      1,
+      0,
+      0
+     ],
+     "tartib": [
+      2,
+      0,
+      0
+     ]
+    },
+    "rules": {
+     "Nahw374.zarf-mudaf (typed without marks)": [
+      "1:s4:5 الْمَعَادِ؛"
+     ]
+    },
+    "likeness": {
+     "labelled": 13,
+     "found": 0,
+     "missed": [
+      {
+       "at": "1:s1:2 شَجَرَةٌ",
+       "adat": "muakkad"
+      },
+      {
+       "at": "1:s1:4 فُرُوعُهَا",
+       "adat": "muakkad"
+      },
+      {
+       "at": "1:s1:6 أَغْصَانُهَا",
+       "adat": "muakkad"
+      },
+      {
+       "at": "1:s1:8 أَوْرَاقُهَا",
+       "adat": "muakkad"
+      },
+      {
+       "at": "1:s1:10 ثَمَرُهَا",
+       "adat": "muakkad"
+      },
+      {
+       "at": "1:s3:6 حَنْظَلٌ",
+       "adat": "muakkad"
+      },
+      {
+       "at": "1:s5:3 شَجَرَةٌ",
+       "adat": "muakkad"
+      },
+      {
+       "at": "1:s5:6 فُرُوعُهَا",
+       "adat": "muakkad"
+      },
+      {
+       "at": "1:s6:1 وَثَمَرُهَا",
+       "adat": "muakkad"
+      },
+      {
+       "at": "1:s7:3 ثِمَارَ",
+       "adat": "mursal"
+      },
+      {
+       "at": "1:s8:4 شَجَرَةٌ",
+       "adat": "muakkad"
+      },
+      {
+       "at": "1:s9:1 ثَمَرُهَا",
+       "adat": "muakkad"
+      },
+      {
+       "at": "1:s10:1 وَثَمَرُهَا",
+       "adat": "muakkad"
+      }
+     ],
+     "differs": [],
+     "unlabelled": [
+      "1:s9:9 وَظُلْمَةُ"
+     ]
+    }
+   }
   },
   {
    "passage": "bayan-yawm-al-id",
@@ -2437,7 +2949,85 @@
       "ar": "وان كَانَ اسْمهَا غير مُضَاف وَلَا شبهه بني على الْفَتْح فِي نَحْو لَا رجل"
      }
     }
-   ]
+   ],
+   "engines": {
+    "audit": {
+     "jumla": [
+      2,
+      8,
+      0
+     ],
+     "sign": [
+      49,
+      0,
+      0
+     ],
+     "case": [
+      82,
+      2,
+      2
+     ],
+     "taalluq": [
+      2,
+      0,
+      0
+     ],
+     "adab": [
+      52,
+      2,
+      0
+     ],
+     "inna": [
+      3,
+      0,
+      0
+     ],
+     "tartib": [
+      1,
+      0,
+      0
+     ]
+    },
+    "rules": {
+     "Nahw374.zarf-mudaf (typed without marks)": [
+      "1:s1:4 الْعِيدِ،",
+      "1:s4:6 الْقِيَامَةِ."
+     ]
+    },
+    "likeness": {
+     "labelled": 5,
+     "found": 1,
+     "missed": [
+      {
+       "at": "1:s2:9 كَخُرُوجِ",
+       "adat": "mursal"
+      },
+      {
+       "at": "1:s5:3 مَنْ",
+       "adat": "mursal"
+      },
+      {
+       "at": "1:s6:1 وَالْأَعْلَامُ",
+       "adat": "mursal"
+      },
+      {
+       "at": "1:s7:1 وَالْبُوقُ",
+       "adat": "mursal"
+      }
+     ],
+     "differs": [
+      {
+       "at": "1:s1:7 بِالْقِيَامَةِ",
+       "on": [
+        "tamthili"
+       ]
+      }
+     ],
+     "unlabelled": [
+      "1:s1:3 يَوْمَ"
+     ]
+    }
+   }
   }
  ]
 }
