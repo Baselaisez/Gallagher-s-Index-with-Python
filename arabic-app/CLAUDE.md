@@ -24413,7 +24413,7 @@ a whole run compared check by check, and after a planted wrong reading has turne
 
 ## v491-SPD — the GitHub check on eleven machines, an update that sends what changed, a metered line, will the browser keep the data (2026-12-24)
 
-**A · GitHub.** Before: one machine, one row of checks, 44–72 minutes a run; a commit pushed to a branch with an open pull request ran twice (six seen in one week), and a trace commit started runs of its own, because GitHub
+**A · GitHub.** Before: one machine, one row of checks, 44–72 minutes a run; a commit pushed to a branch with an open pull request ran twice, and a trace commit started runs of its own, because GitHub
 holds a pull request's paths against the WHOLE pull request, not against the new commit.
 - `qissa-ci.yml` starts on a push only (paths: `arabic-app/**` without `research/**` and `*.md`), one group per branch, a newer commit ends the older run. A commit of `research/dev-trace-*.md` alone starts nothing and ends nothing.
 - Jobs: `plan` (`smoke_shards.py --selftest`, `--plan`) → `smoke` (one machine per part, each builds the page itself: 9 s, cheaper than waiting for an artifact) beside `prepare` (packages, unit tests, `delta.js`, `sw_test.js`, build,
@@ -24423,8 +24423,8 @@ holds a pull request's paths against the WHOLE pull request, not against the new
 - Computed from run 16b0c9cf's own seconds: the longest machine 322 s of checks, the speed checks 631 s, the whole ~12–13 min. On the slowest runner seen (the 72-minute row) the speed checks alone would be ~14 min. Not measured.
 
 **A · here.** Two of the longest blocks are cut in two and one more (13 blocks). A block's memory grows while it runs, so a peak alone said too much: `blocks.json` now holds each block's `curve` (ten tenths), `--learn DIR` writes it, and a
-block starts when the curves of all that run stay under the limit. The limit follows the free memory (6,000–9,000 MB; `SMOKE_MEM` sets it). Learning the peaks alone would have made the suite SLOWER (simulated: 2,188 → 3,264 s), because a block without a figure counted 1,500 MB
-while the runs really held 7.9 GB. An unknown argument no longer starts the suite. **`tools/shelf377.js` was ON in v490 without its proof** (80 uses); it runs only with `SMOKE_SHARE=1` now.
+block starts when the curves of all that run stay under the limit. The limit follows the free memory (6,000–9,000 MB; `SMOKE_MEM` sets it). Learning the peaks alone would have made the suite SLOWER (simulated 3,486 s; the last whole run's blocks took 2,165 s, of which 970 s were waiting), because a block without a figure counted 1,500 MB
+while the runs really held more. With the curves the simulation says 2,330 s at 6,000 MB and 1,824 s at 7,900 MB; the real figure comes from the next whole run. An unknown argument no longer starts the suite. **`tools/shelf377.js` was ON in v490 without its proof** (80 uses); it runs only with `SMOKE_SHARE=1` now.
 
 **B · An update sends what changed.** `node tools/delta.js PREV BUNDLE` (PREV: a bundle's folder or the live address; `--size` writes nothing, `--selftest`): for each named file that has a forerunner, `delta/<old>-<new>.bin` = the runs both share, as places in the
 old file, and the new text; counted on the UNPACKED text (two gzip files of nearly the same text share nothing), gzip inside, so no header of the host is needed. The list new → old goes into the bundle's `sw.js` (`const DELTA = {…}`). `web_release.py --prev OLD` calls it,
