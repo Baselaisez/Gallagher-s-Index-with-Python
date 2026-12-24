@@ -61483,7 +61483,9 @@ const Like379 = {
   bind(y){ const $ = id => document.getElementById(id), G = this.G; $("il379Back").addEventListener("click", () => this.open()); const n = $("il379Next");
     if (n) n.addEventListener("click", () => { const it = G.q[G.i]; G.i++; if (!it.easy && !it.again) G.at++; G.pick = -1; G.o = null; this.draw(); });
     sheetInner.querySelectorAll("[data-o]").forEach(b => b.addEventListener("click", () => this.answer(+b.dataset.o)));
-    if (y >= 0) { sheet.scrollTop = y; if (n) n.focus({ preventScroll: true }); } else Ilk379.top("il379H"); },
+    if (y >= 0) { sheet.scrollTop = y; const d = sheetInner.querySelector(".dock376"), r = sheetInner.querySelector("[data-o].right");   // a long reason makes the bar high: the right option must stay in sight above it
+      if (d && r) { const c = r.getBoundingClientRect().bottom + 6 - (sheet.getBoundingClientRect().bottom - (parseFloat(getComputedStyle(d).bottom) || 0) - d.offsetHeight); if (c > 0) sheet.scrollTop = y + Math.ceil(c); }
+      if (n) n.focus({ preventScroll: true }); } else Ilk379.top("il379H"); },
   answer(i){ const G = this.G, it = G.q[G.i], o = G.o; if (G.pick >= 0) return; G.pick = i; const ok = !!o[i].ok; G.log.push({ k: it.k, s: it.s, ok }); Joy376.feel(ok, null, 1);
     if (!ok) { G.hard.add(it.s); if (!it.easy && !it.again) { const e = this.easier(it, o[i]); if (e) G.q.splice(G.i + 1, 0, e); G.q.splice(Math.min(G.i + 4, G.q.length), 0, Object.assign({}, it, { again: 1 })); } }
     this.draw(); },
