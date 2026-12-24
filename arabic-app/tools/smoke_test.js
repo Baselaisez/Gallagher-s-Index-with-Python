@@ -27962,7 +27962,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       for (const s of ['وَفَرَسَا الْمَلِكِ', 'وَطَرَفَاهَا', 'وَكِتَابَا الطَّالِبِ', 'فَرَسَا الْمَلِكِ']) if (!/^noun/.test(K(s))) bad.push(s + ': ' + K(s));
       const seen = new Set(), PART = /^(خَلَا|بَلَا|عَدَا|حَاشَا)$/, TAKEN = /^(نَوَى|كَنَى|لَهَا)$/; let n = 0;   // «خَلَا، بَلَا» are particles too; «وَنَوَاهُ», «وَكَنَاهُ» have a noun of their own; (v489) «وَلَهَا» is the lām with its pronoun, whatever verb لَهَا a new passage brings
       for (const e of RootFinder.corpusIndex()) { const l = String(e.lemma || '').split(/[(\s]/)[0].normalize('NFC'); if (e.form !== 'I' || !/^[ء-ي]َ[ء-ي]َ[اى]$/.test(l) || PART.test(l) || TAKEN.test(l) || seen.has(l)) continue; seen.add(l); const h = l.replace(/ى$/, 'ا');
-        for (const j of ['وَ', 'فَ']) for (const t of [j + l, j + h + 'هُ', j + h + 'هَا', j + l + ' الْمَلِك']) { n++; if (!/^verb/.test(K(t))) bad.push(t + ': ' + K(t)); } }
+        for (const j of ['وَ', 'فَ']) for (const t of [j + l, j + h + 'هُ', j + h + 'هَا', j + l + ' الْمَلِك']) { if (l === 'أَبَى'.normalize('NFC') && /ه[ُ\u064E]ا?$/.test(t.normalize('NFC'))) continue; /* (v490) «وَأَبَاهُ» is «and his father», one of the five nouns by its letters; the verb there was the older slip, against the line's own words */ n++; if (!/^verb/.test(K(t))) bad.push(t + ': ' + K(t)); } }
       if (n < 700) bad.push('only ' + n + ' forms');
       SentenceAnalyzer.offJoin379 = true; if (!/^noun/.test(K('وَدَعَاهَا'))) bad.push('the switch'); SentenceAnalyzer.offJoin379 = false; return bad; });
     if (r.length) throw new Error(r.length + ': ' + r.slice(0, 6).join(' | '));

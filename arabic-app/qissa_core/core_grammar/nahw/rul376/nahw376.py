@@ -10,12 +10,12 @@ from typing import Optional
 from ..nahw374 import Nahw374, Qaida, Sentence, Word
 from .harf import t
 
-MAWSUL = "^[وف]?(?:الذي|التي|الذين|اللذين|اللاتي|هذا|هذه|ذلك|تلك|هولاء|اولئك)$"
+MAWSUL = "^[وف]?[بلك]?(?:الذي|التي|الذين|اللذين|اللاتي|هذا|هذه|ذلك|تلك|هولاء|اولئك)$"
 ZARF = ("^(?:كل|جميع|نفس|عين|غير|وحد|يوم|ليل|ليله|عام|سنه|شهر|ساعه|حين|وقت|زمان|صباح|مساء|غداه|عشيه|امام|خلف|فوق|تحت|عند|بين|حول|قبل|بعد|وراء|نحو|مثل|سوي|لدن|لدي|ذات|اذ|اول|مره|ابد|غد|بكره|اصيل|ليالي|ايام|سنين"
         "|سبحان|معاذ|حق|جزاء|خلال|وسط|دون|مع|كلما|ايان|انا?)(?:ه|ها|هم|ك|كم|نا|ا)?$")
 MUQATTAA = "^(?:الم|المص|المر|الر|كهيعص|طه|طسم|طس|يس|حم|عسق|ص|ق|ن)$"
 OPEN = "^[وف]?(?:الذي|التي|الذين|من|ما|ان|انما|لكن|بل|اولئك|ف|و)$"
-OFFICE = "مبتدا|خبر|فاعل|مفعول|مضاف اليه|نعت|بدل|حال|تمييز|معطوف|توكيد|ظرف|مستثني|منادي|اسم (?:ان|كان|لا|ليت|لعل)|مجرور|جر ب"
+OFFICE = "مبتدا|خبر|فاعل|مفعول|مضاف اليه|نعت|بدل|حال|تمييز|معطوف|توكيد|ظرف|مستثني|منادي|اسم (?:ان|كان|لا|ليت|لعل|ليس|صار|اصبح|امسي|اضحي|ظل|بات|كاد)|مجرور|جر ب"
 
 
 def qual(r: Optional[Word]) -> bool:
@@ -138,7 +138,7 @@ class MafulBih(Qaida):
         m = t(MAWSUL, r.b)
         if not m and (r.v != "nasb" and not (r.enc == "ي" and not r.v) or t(ZARF, re.sub("^ال", "", r.b))):
             return None
-        if qual(r) and not r.al and not r.enc if "حال" in r.L and not m else named(r) and not (r.v == "nasb" and "فاعل" in r.L and not t("مفعول|نائب", r.L)):
+        if qual(r) and not r.al and not r.enc if "حال" in r.L and not m and not t("تمييز|مفعول لاجله", r.L) else named(r) and not (r.v == "nasb" and "فاعل" in r.L and not t("مفعول|نائب", r.L)):
             return None
         j = wants(s, i)
         return None if j < 0 or r.root and r.root == s[j].root and not r.al and not r.enc else self.say("maful", j)

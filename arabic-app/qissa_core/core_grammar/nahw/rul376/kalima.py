@@ -16,7 +16,7 @@ H = "[\u064b-\u0652]"
 LETTER = "[ء-ي]"
 WF = "^[وف]َ(?=[ء-ي][\u064b-\u0652].*[ء-ي].*[ء-ي])"
 ENC = "(?:نِي|نَا|كَ|كِ|كُمْ|كُمُ|كُمَا|كُنَّ|هُ|هِ|هَا|هُمَا|هِمَا|هُمْ|هِمْ|هُمُ|هِمُ|هُنَّ|هِنَّ)$"
-HARF = "^[وفأ]*(?:قد|لقد|سوف|لم|لن|أن|كي|لكي|إما|هل|إنما|الذي|الذين|التي|لما|حتى|إذا|لو|لولا)$"
+HARF = "^(?![وف]?أهل$)[وفأ]*(?:قد|لقد|سوف|لم|لن|أن|كي|لكي|إما|هل|إنما|الذي|الذين|التي|لما|حتى|إذا|لو|لولا)$"
 PRE = {"أ": 12, "ن": 13, "ي": 0, "ت": 3}
 NOT_NOUN = "verb|part|pron"
 
@@ -92,13 +92,15 @@ class Tafdil(Qaida):
             return None
         if c and c.get("i") == 12 and t("^(?:[وف]َ)?أَ[ء-ي](?:ْ[ء-ي]َ[ء-ي]\u064f|ْ[ء-ي]\u064eى|َ[ء-ي]\u064f?\u0651\u064f?)$", x.w) and (
                 x.p and not x.pe and not t("^[وف]?(?:مع|عند|بين|لدى|لدي|خلف|أمام|فوق|تحت)(?:ه|ها|هم|هما|ك|كم|كما|نا|ي)?$", x.p1)
+                and not t("^ال.*\u064e\u0651?$|[^ا]\u064e(?:هُ|هَا|هُمْ|كَ|كُمْ)$", x.nw)
                 and x.pk == "noun" and not t("^[وف]?(?:أنا|انا|إذا|ما|من|الذي|الذين)$", x.p1) and not t("[\u064e\u0650]$", x.pw) and not (t("ي$", x.pw) and t("^[وف]", x.w)) and not x.p1.startswith("إن") or t("^مِنْ?$", x.nw)):
             return {"k": "afal"}
         if not t("^(?:[وف]َ)?أَ[ء-ي](?:ْ[ء-ي]َ[ء-ي][\u064e\u064f]|ْ[ء-ي]\u064eى|َ[ء-ي][\u064e\u064f]?\u0651[\u064e\u064f]?)$", x.w):
             return None
         return {"k": "afal"} if (
             t("[^ا]\u064bا$|[^ا]ا\u064b$", x.nw) and x.p and not x.pe and x.pk == "noun" and not t("^(?:أنا|انا|الذي)$", x.p1) and not t("^(?:[وف]َ)?أَ(?:صْبَحَ|مْسَى|ضْحَى)$", x.w)
-            and (t("\u064f\u0651?$", x.w) or x.w.startswith("وَ") or x.w.endswith("ى") and not t("^(?:من|ما)$", x.p1))
+            and (t("\u064f\u0651?$", x.w) or x.w.startswith("وَ") or x.w.endswith("ى") and not t("^(?:من|ما)$", x.p1)
+                 and not (not Fact.ends(x.n) and x.i + 2 < len(x.R) and t("\u064bا$|ا\u064b$", Fact.word(x.R[x.i + 2]))))
             or t("^(?:[وف]َ)?أَعْمَى$", x.w) or x.w.startswith("وَ") and (t("^(?:خير|شر|أشد)$", x.p1) or t("^أ[ء-ي]{3}$", x.p1) and x.pk == "noun")
             or x.w == "أَدْنَى" and x.nw == "أَنْ") else None
 
@@ -120,7 +122,8 @@ class Maful(Qaida):
         if c and c.get("tense") == "majhulMazi" and t("^[ء-ي]ُو[ء-ي]َ$", x.w):
             return e.ism(x)
         return e.ism(x) if ((not c or c.get("tense") == "mazi" and c.get("i") == 0 or c.get("shape138")) and t("\u064e(?:هُ|هَا|هُمْ|هُمَا|كُمْ|نَا|كَ)$|ا(?:هُ|هَا|هُمْ|كَ|كُمْ)$", x.w)
-                            and not t("^(?:كان|كاد|كانوا|ليس)$", x.p1) and not x.p.get("enc") and not t("\u0652ت[\u064e\u064f\u0650](?:نَا|هُ|هَا|هُمْ|هُمَا)$", x.w)) else None
+                            and not t("^(?:كان|كاد|كانوا|ليس)$", x.p1)
+                            and not (t("^(?:جاء|أتى|دخل|قام|خرج|حضر|قدم|رجع|عاد|وصل|ذهب)$", x.p1) and x.i > 1 and t("^[وف]?(?:من|إذا|إن|لما|كلما)$", letters(x.R[x.i - 2].get("w") or ""))) and not x.p.get("enc") and not t("\u0652ت[\u064e\u064f\u0650](?:نَا|هُ|هَا|هُمْ|هُمَا)$", x.w)) else None
 
 
 class Yanna(Qaida):
@@ -135,8 +138,10 @@ class Fil(Qaida):
 
     def at(self, x, e):
         r = x.r
-        if (x.k == "verb" or x.bare or r.get("pk") or r.get("al") or t("^(?:[وفبلك][\u064e\u0650])*ا?ل[\u0652\u0651]", x.w) or t("[\u064b-\u064d]ا?$", x.w) and not x.w.startswith("ل") or "ة" in x.w
-                or t("^[وف]?[بل]?(?:يد|دم|فم|نفس)(?:ه|ها|هم|هما|هن|ك|كم|كما|نا)$|^[وف]?[بلك]أم(?:ه|ها|هم|هما|هن|ك|كم|كما|نا|ي)?$|^[وفبلك]?(?:اثن(?:ا|ي|تا|تي)|هذ|هؤلا)", x.b)
+        if (x.k == "verb" or x.bare or r.get("pk") or r.get("al") or t("^[وف]?َ?كَ[ء-ي]\u064eا[ء-ي]\u064eت\u0652?$", x.w) or t("^(?:[وفبلك][\u064e\u0650])*ا?ل[\u0652\u0651]", x.w) or t("[\u064b-\u064d]ا?$", x.w) and not x.w.startswith("ل") or "ة" in x.w
+                or x.k == "noun" and r.get("gloss") and x.pk == "verb" and t("\u064e(?:هُ|هَا|هُمْ|هُمَا|هُنَّ|كَ|كِ|كُمْ|نَا)$", x.w)
+                and not t("^[وف]?(?:قال|قالت|قالوا|يقول|تقول|كان|كانت|كانوا|يكون|تكون|كاد|يكاد|ليس|ليست|عسى|جعل|أخذ|طفق)$", x.p1)
+                or t("^[وف]?[بل]?(?:يد|دم|فم|نفس)(?:ه|ها|هم|هما|هن|ك|كم|كما|نا)$|^[وف]?[بلك]أمت?(?:ه|ها|هم|هما|هن|ك|كم|كما|نا|ي)?$|^[وفبلك]?(?:اثن(?:ا|ي|تا|تي)|هذ|هؤلا)", x.b)
                 or t("^(?:[وفكل][\u064e\u0650])?[أإ][\u064e\u0650]ن\u064e?\u0651\u064e?$", x.pw) and not t("^[وف]?[يتن]", x.b) or e.atf(x) or t("^[وف]?لد(?:ن|ى$|ي)|^[وفبلك]?(?:أب|أخ|حم)[ويا](?:ه|ها|هم|هما|هن|ك|كم|كما|نا)$", x.b)
                 or t("^[وف]?َ?[نتيأ]َ[ء-ي]ْ[ء-ي]َ(?:هُ|هَا|هُمْ|كَ|كُمْ|نَا)$", x.w) and r.get("gloss") and not t("^[وف]?(?:ل?أن|لن|ل?كي|حتى|ألا)$", x.p1)
                 or x.pk == "particle" and t("^[وف]?(?:في|من|عن|على|إلى|مع)$", x.p1) or x.k == "particle"):
@@ -177,10 +182,15 @@ class Zaman(Qaida):
         def C(tense, i):
             return {"k": "zaman", "c": cell(tense, i, s + "\u064e" if pl and b.endswith("ون") and s.endswith("ن") else s)}
 
+        e0 = re.search(ENC, s) if en else None
+        if t("^[يتن]\u064f.*(?:\u064e\u0651?ا?[ء-ي]\u0651?(?:[\u064e-\u0652]|\u064fون\u064e?)?|\u064eو\u0652ن\u064e?|\u064eى)$", s[:-len(e0[0])] if e0 else s):
+            return C("majhulMudari", (2 if pl else 0) if b[0] == "ي" else 8 if pl else PRE[s[0]])
         if b[0] == "ي" and not b.startswith("يا"):
             return C("mudari", 2 if pl else 0)
         if x.bare:
             return C("mudari", 8) if t("^ت.{2,}ون$", b) else None
+        if t("^ت[\u064e\u064f].*(?:\u0650ي|\u064eي\u0652)نَ$", s):
+            return C("mudari", 9)
         if t("^[تنأ][\u064e\u064f][ء-ي]\u0652", s) or t("^[تنأ]\u064f", s) and s.endswith("\u064f") or t("^ت.*ونَ$", s):
             return C("mudari", 8 if pl else PRE[s[0]])
         if t("\u064f\u0651?وا$", s):
@@ -336,9 +346,12 @@ class Sitta:
     @staticmethod
     def take(r: Row, a: Dict[str, Any]) -> None:
         n = a["n"]
-        r.update(kind="noun", cell=None, pk=None, lemma=n["lemma"], gloss=n["gloss"], enc=a["enc"], by=a["by"])
-        if n.get("root"):
-            r["root"] = n["root"]
+        name = r.get("kind") == "noun" and r.get("gloss") and re.match("^أَب[ُ\u064e\u0650][ويا] ", nfc(str(r.get("lemma") or "")))   # «أَبُو بَكْرٍ» is a man's name in the lexicon and stays it
+        r.update(kind="noun", cell=None, pk=None, enc=a["enc"], by=a["by"])
+        if not name:
+            r.update(lemma=n["lemma"], gloss=n["gloss"])
+            if n.get("root"):
+                r["root"] = n["root"]
 
 
 class Kalima376:
@@ -437,6 +450,8 @@ class Kalima376:
                     if i == 13:
                         f = sub1(WF, "", sub1(ENC, "", w) if enc else w)
                         c["form"] = f if (v.get("lemma") or "").startswith("أ") else sub1("^أَ(?=[ء-ي][\u064e-\u0652])", "", f)
+                if c.get("tense") == "mudari" and not enc and w.endswith("\u0650") and str(c.get("form") or "").endswith("\u0650ي"):   # «قِفَا نَبْكِ»: the yāʾ is cut
+                    c["tense"], c["form"] = "majzum", c["form"][:-1]
                 return {"cell": c, "enc": v["enc"] or (letters(enc) if enc else None)}
         return None
 

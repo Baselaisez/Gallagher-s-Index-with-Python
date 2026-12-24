@@ -27,7 +27,7 @@ class Rasm:
         # «رَجُلا»: a last alif after a bare letter is as often the tanwīn's as the dual's; nothing is written before it
         h = "[\u064b-\u0652]"
         e = re.match("^(.*[ء-ي]%s*[ء-ي]%s*)([ء-ي]\u0651?ا)$" % (h, h), w)
-        if e and not (e[2][0] in "هن" and re.search("[\u064e\u064f]\u0651?$", e[1])) and not re.search(cls.OWN_FATHA, w):
+        if e and (re.search("^(?:[وفبلك][\u064e\u0650])*تَ[ء-ي]َ[ء-ي]ُّنا$", w) or not (e[2][0] in "هن" and re.search("[\u064e\u064f]\u0651?$", e[1]))) and not re.search(cls.OWN_FATHA, w):
             return cls.word(e[1]) + e[2]
 
         def fix(m: "re.Match[str]") -> str:

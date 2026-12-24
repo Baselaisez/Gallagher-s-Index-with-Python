@@ -75,7 +75,7 @@ class Word:
 
     @property
     def joined(self) -> bool:
-        return bool(re.match("[وف]", self.b)) and not re.match("[وف]", self.lem) and not self.own_waw
+        return bool(re.match("[وف]", self.b)) and not re.match("في(?:ه|ها|هم|هما|هن|ك|كم|كما|نا)?$", self.b) and not re.match("[وف]", self.lem) and not self.own_waw
 
     @property
     def own_waw(self) -> bool:

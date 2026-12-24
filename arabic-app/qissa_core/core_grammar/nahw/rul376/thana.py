@@ -16,6 +16,9 @@ ONE = re.compile(r"^(?:تعالي|تبارك|جل|عز|سبحانه|تقدس)$")
 NEXT = re.compile(r"^و?(?:تعالي|جل|عز|تبارك|تقدس)$")
 RAHIMA = re.compile(r"^رحم(?:ه|ها|هم|هما)$")
 ANHU = re.compile(r"^عن(?:ه|ها|هم|هما)$")
+SAY = re.compile("^[وف]?[بلك]?(?:قول(?:ه)?|قال|يقول)$")
+SAID = re.compile("^[وف]?[بلك]?(?:قول|قال|يقول)$")
+NEW = re.compile("[ء-ي]\u0651?\u064e$")
 STOP = re.compile(r"[.:!؟?؛،,]\s*$")
 
 
@@ -60,6 +63,12 @@ class Thana:
         out, i = [], 1
         while i < len(b) - 1:
             end = -1 if stop[i - 1] else cls._end(b, i)
+            if end >= 0 and (SAY.match(b[i - 1]) or b[i - 1] == "الله" and i > 1 and SAID.match(b[i - 2])):
+                i = end + 1             # «وَقَوْلُهُ تَعَالَى وَقَضَى رَبُّكَ»: only the formula parts the word of saying from what is said
+                continue
+            if end >= 0 and b[end + 1:end + 2] == ["لا"] and NEW.search(unicodedata.normalize("NFC", (rows[end + 2] if end + 2 < len(rows) else {}).get("w") or "")):
+                i = end + 1             # a new sentence follows («لِلهِ تَعَالَى، لَا صُنْعَ لِلْعَبْدِ»)
+                continue
             if end >= 0:
                 while end + 1 < len(b) and not stop[end] and NEXT.match(b[end + 1]) and not (end + 2 < len(b) and b[end + 2] == "الله"):
                     end += 1

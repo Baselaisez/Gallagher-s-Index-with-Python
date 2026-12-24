@@ -118,7 +118,7 @@ class Dabt:
         if not m or self.end(i + 1) or not t("^(?:jarr|mudafIlayh|atf|raf|nat)$", self.rule(i)) or t("^[وفبلك]*ال", b) or t("^(?:كل|بعض|أحد|شيء|يومئذ|حينئذ)$", b):
             return
         n, no, nr = self.B[i + 1], self.o(i + 1), self.rule(i + 1)
-        if not bare(self.W[i + 1]) or self.propn(o) and not t("^(?:عبيد|عبد)$", one("^[وفبلك]", "", b)) or i > 0 and not self.end(i) and t("^[وف]?(?:بن|ابن|ابنة|أب[ويا]|بني|بنو|قوم|عن|آل|معشر|أم)$", self.B[i - 1]):
+        if not bare(self.W[i + 1]) or (self.propn(o) or self.q.ask("nameLex", b)) and not t("^(?:عبيد|عبد)$", one("^[وفبلك]", "", b)) or i > 0 and not self.end(i) and t("^[وف]?(?:بن|ابن|ابنة|أب[ويا]|بني|بنو|قوم|عن|آل|معشر|أم)$", self.B[i - 1]):
             return
         al = t("^ال[ء-ي]{2}", n) and not t("^(?:الذي|التي|الذين|اللذين|الآن|اليوم|الحديث|الآية|التقى|الت.*وا)$", n) and not t("^(?:mazi|raf|jazm|nasbVerb|amr|mabni|fail|mubtada)$", nr)
         name = t("^(?:ابن|أبي|عبد|عبيد|بني|أم)$", n) or len(n) > 2 and not self.q.ask("closed", n) and not t("^[وفبل]", n) and self.propn(no) and not t(VERBAL, nr)

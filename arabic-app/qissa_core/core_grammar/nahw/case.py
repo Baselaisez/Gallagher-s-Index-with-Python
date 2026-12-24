@@ -877,7 +877,13 @@ class CaseEngine:
             c = self.SEAT.seat(rows, i, c) or c
         if not c:
             c = self.DECADE.decide(rows, i)
-        return self.NEG.decide(rows, i, c, lambda k: self.claim(rows, k, None, oracles))
+        c = self.NEG.decide(rows, i, c, lambda k: self.claim(rows, k, None, oracles))
+        # (v376-RUL) «إِوَزِّي»: the kasra before the speaker's yāʾ stands in every case, so by itself it says nothing; a word with «ال» has no such yāʾ
+        if c and c.k == "jarr" and c.by != "office" and r is not None and r.enc == "ي" and not r.afterJarr and not r.fusedJarr:
+            w = re.sub("[^ء-ي\u064b-\u0652]", "", nfc(str(r.w or "")))
+            if w.endswith("\u0650\u0651ي") and not re.match("^[وف]?[بك]?ل?ال|^[وف]?لل", re.sub("[^ء-ي]", "", w)):
+                return None
+        return c
 
     def stage_of(self, rows: Sequence[Row], i: int, oracle: Mapping[str, Any],
                  oracles: Optional[Sequence[Mapping[str, Any]]] = None) -> str:

@@ -16,6 +16,7 @@ const RUN = `((PROBES, step) => {
   wrap(RootFinder, 'nounFromCorpus', function (a, g) { const n = a.apply(this, g); if (sec === 'kalima') say('nounFromCorpus', g[0], noun(n)); return n; });
   wrap(RootFinder, 'cellsAll', function (a, g) { const r = a.apply(this, g); if (sec === 'dabt') { let c = null; try { c = (r || []).map(c => String((c.cell || c).form || '')).find(f => /\\u064F\\u0651?$/.test(f.normalize('NFC'))); } catch (e) {} say('rafForm', g[0], c || null); } return r; });
   wrap(DabtEngine, 'lex', function (a, g) { const l = a.apply(this, g); if (sec === 'harf') say('pos', g[0], String((l || {}).pos || '')); if (sec === 'kalima') say('lex', g[0], noun(l)); return l; });
+  wrap(Isnad376, 'nameLex', function (a, g) { const c = a.apply(this, g); if (sec === 'dabt') say('nameLex', g[0], !!c); return c; });
   wrap(DabtEngine, 'closedClass', function (a, g) { const c = a.apply(this, g); if (sec === 'harf' || sec === 'dabt') say('closed', g[0], !!c); return c; });
   wrap(Fil371, 'verbLike', function (a, g) { const v = at(null, () => a.apply(this, g)); if (sec === 'harf') say('verbLike', g[0], !!v); return v; });
   wrap(Fil371, 'nounLex', function (a, g) { const v = at(null, () => a.apply(this, g)); if (sec === 'harf') say('nounLex', g[0], !!v); return v; });
