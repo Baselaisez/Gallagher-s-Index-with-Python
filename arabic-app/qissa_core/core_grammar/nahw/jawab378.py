@@ -6,9 +6,11 @@ of a sentence. ``facts(rows)`` is what the page reads of each word; ``Jawab378.r
 
 * nisba — «قَالَ دَاوُدُ الطَّائِيُّ»; * reply — «قَالَتْ دَاوُدُ الطَّائِيُّ» (a masculine name is no doer of a feminine verb: it is what she said);
 * count — «كَمْ قِيمَتُهُ؟ قَالَ ثَلَاثَةُ دَنَانِيرَ»; * speech — «قَالَ: شَرَارَةٌ وَقَعَتْ فِي جُبَّتِكَ», «قَالَ: مِنْ كِنَانَةَ» (behind the colon no doer
-follows); * fa — «فَمَنْ لَمْ يَجِدْ فَصِيَامُ ثَلَاثَةِ أَيَّامٍ», «فَسِتُّونَ ذِرَاعًا», «وَإِلَّا فَاسْتِعَارَةٌ»; * ka — «كَالتُّرَابِ وَالرَّمْلِ»; * like — «، نَحْوُ …», «، مِثْلُ …».
+follows); * fa — «فَمَنْ لَمْ يَجِدْ فَصِيَامُ ثَلَاثَةِ أَيَّامٍ», «فَسِتُّونَ ذِرَاعًا», «وَإِلَّا فَاسْتِعَارَةٌ»; * def (v376-RUL) — «وَفِي الشَّرْعِ: عَقْدٌ يَرْتَفِعُ بِهِ …», «وَعِنْدَ الشَّافِعِيِّ فَرْضٌ»; * ka — «كَالتُّرَابِ وَالرَّمْلِ»; * like — «، نَحْوُ …», «، مِثْلُ …».
 
-``python3 -m qissa_core.core_grammar.nahw.jawab378 DUMP.jsonl`` compares with the page's answers, one ``{id, rows, facts, read, nisba}`` a line.
+``Jawab378.pronoun(F, i, taqdir)`` (v376-RUL) is WHICH pronoun is unsaid: a derived khabar agrees with it, a jāmid one says nothing of it.
+
+``python3 -m qissa_core.core_grammar.nahw.jawab378 DUMP.jsonl`` compares with the page's answers, one ``{id, rows, facts, read, nisba[, pron]}`` a line.
 """
 
 from __future__ import annotations
@@ -107,7 +109,7 @@ _UNIT = "^(درهم|دراهم|دينار|دنانير|درهما|دينارا|�
 class Jawab378:
     """Each rule has its switch: an id in ``off`` is not asked."""
 
-    SEAT = (("reply", "mubtadaJawab", "هُوَ"), ("count", "mubtadaJawab", "هُوَ / هِيَ"), ("fa", "mubtadaFa", "هُوَ"), ("speech", "mubtadaJawab", ""), ("ka", "mubtadaNahw", "ذٰلِكَ"), ("like", "mubtadaNahw", "ذٰلِكَ"))
+    SEAT = (("reply", "mubtadaJawab", "هُوَ"), ("count", "mubtadaJawab", "هُوَ / هِيَ"), ("fa", "mubtadaFa", "هُوَ"), ("speech", "mubtadaJawab", ""), ("def", "mubtadaJawab", "هُوَ"), ("ka", "mubtadaNahw", "ذٰلِكَ"), ("like", "mubtadaNahw", "ذٰلِكَ"))
 
     def __init__(self, off: Sequence[str] = ()) -> None:
         self.off = frozenset(off)
@@ -190,6 +192,55 @@ class Jawab378:
             return n is not None and n["b"] == "من"
         return t("ُ$", r["w"]) and not r["stop"] and n is not None and (n["c"] == "jarr" or t("ِّ?ينَ$", n["w"])) and self.ends(F, i + 1, False)
 
+    TERM = "^(شرع|شريعة|لغة|اصطلاح|عرف|حقيقة)$"
+    JUDGE = "^(فرض|واجب|سنة|مستحب|مندوب|مكروه|مباح|حلال|حرام|جائز|باطل|فاسد|صحيح|لازم|شرط|ركن|طاهر|نجس|معرب|مبني|زائد|أصلي|موصول)ة?$"
+    SEATS = "^(خبر|فعل|فاعل|اسم|حرف|صفة|بدل|حال|عطف|جمع)$"
+    PRAY = "^(رحمه|رحمها|رحمهم|رحمهما|رضي|تعالى|الله|عنه|عنها|عنهم|عنهما)$"
+    REAL = "^(أم|ام|بنت|أخت|اخت|امرأة|ابنة|زوجة|جارية|عجوز|جدة|عمة|خالة)$"
+
+    def def_(self, F: Sequence[Mapping[str, Any]], i: int) -> bool:
+        r = F[i]
+        if i < 2 or not r["noun"] or r["al"] or r["enc"] or r["name"] or r["c"] != "raf":
+            return False
+        k = i - 1
+        while k > 0 and not (F[k - 1]["stop"] and not t("^(الشرع|الشريعة|اللغة|الاصطلاح|العرف)$", F[k - 1]["b"])) and not t("^(عند|في)$", F[k]["b"]):
+            k -= 1
+        h, n = F[k], F[i + 1] if i + 1 < len(F) else None
+        own = re.sub("^و(?=...)", "", re.sub("[\u064b-\u0652]", "", r["w"]))
+        annexed = r["w"].endswith(D) and n is not None and n["noun"] and n["c"] == "jarr"
+        if not t("^(عند|في)$", h["b"]) or not (k == 0 or F[k - 1]["stop"] or h["w"].startswith("وَ")):
+            return False
+        for j in range(i + 1, len(F)):
+            if F[j - 1]["stop"] or F[j - 1]["comma"]:
+                break
+            x = F[j]
+            if (x["noun"] and x["c"] == "raf" and not t("^[وف]َ", x["w"]) and not any(y["verb"] for y in F[i + 1:j])
+                    and not (not x["al"] and "\u064c" in x["w"] and "\u064c" in r["w"])):
+                return False
+        if h["b"] == "في":
+            return (k == i - 2 and t(self.TERM, re.sub("^ال", "", F[i - 1]["b"])) and n is not None and not r["stop"]
+                    and (n["verb"] or own == "عبارة" or annexed))
+        for x in F[k + 1:i]:
+            if t(self.PRAY, x["b"]):
+                continue
+            if not x["noun"] or not (x["c"] == "jarr" or x["name"] or x["enc"] or t("ِينَ$|ِّ?ي$", x["w"])):
+                return False
+        return k < i - 1 and (t(self.JUDGE, own) or t("^مَ[ء-ي]ْ[ء-ي]ُو[ء-ي]", r["w"]) or annexed and t(self.SEATS, r["b"]))
+
+    def pronoun(self, F: Sequence[Mapping[str, Any]], i: int, taqdir: str) -> str:
+        r = F[i] if i < len(F) else None
+        if "agree" in self.off or r is None or not r["noun"] or taqdir not in ("هُوَ", "هِيَ"):
+            return taqdir
+        w, b = re.sub("^فَ(?=.)", "", r["w"]), re.sub("^ف(?=...)", "", r["b"])
+        if t("َانِ$", w):
+            return "هُمَا"
+        if t(self.REAL, b):
+            return "هِيَ"
+        if b.endswith("ة"):
+            own = t("ِيّ?[ّ]?َ[ّ]?ةُ?ٌ?$", w) or t("^مُ[ء-ي]", w) or t("^مَ[ء-ي]ْ[ء-ي]ُو[ء-ي]َة", w) or t("^[ء-ي]َا[ء-ي]ِ[ء-ي]َة", w)
+            return "هِيَ" if own else "هُوَ / هِيَ"
+        return "هُوَ / هِيَ" if t(_NUM, b) else taqdir
+
     def ka(self, F: Sequence[Mapping[str, Any]], i: int) -> bool:
         return i == 0 and t("^كَال", F[0]["w"]) and F[0]["c"] == "jarr" and not any(x["verb"] or (x["noun"] and x["c"] == "raf") for x in F)
 
@@ -197,7 +248,7 @@ class Jawab378:
         if i >= len(F) or F[i]["verb"]:
             return None
         for rid, seat, taqdir in self.SEAT:
-            if rid not in self.off and getattr(self, rid)(F, i):
+            if rid not in self.off and getattr(self, "def_" if rid == "def" else rid)(F, i):
                 if rid == "speech":
                     b = F[i]["b"]
                     taqdir = "أَنَا" if F[i - 1]["b"] == "قلت" or b == "من" else "هِيَ" if b.endswith("ة") else "هُوَ"
@@ -221,6 +272,9 @@ def agree(path: str) -> Dict[str, Any]:
                 if d["read"][i]:
                     out["read"][d["read"][i]["id"]] = out["read"].get(d["read"][i]["id"], 0) + 1
                 out["nisba"] += bool(d["nisba"][i])
+                if "pron" in d:
+                    page.append(d["pron"][i])
+                    mine.append([J.pronoun(F, i, p) for p in ("هُوَ", "هِيَ")])
                 if page != mine:
                     out["differ"] += 1
                     if len(out["first"]) < 5:

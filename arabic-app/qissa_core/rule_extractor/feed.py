@@ -24,6 +24,7 @@ from .extractor import RuleExtractor
 from .match import LedgerIndex, engines
 from .probes import Probe, ProbeBuilder
 from .record import RuleRecord
+from .split import half
 from .turkish import TurkishExtractor
 from .vocabulary import Vocabulary
 
@@ -110,9 +111,14 @@ class SourceFeed:
             rows.append(e)
         c = Counter(e["status"] for e in rows)
         c.update("probes ok" if p["ok"] else "probes fail" for v in by.values() for p in v)
+        halves: Dict[str, List[int]] = {"dev": [0, 0], "held": [0, 0]}
+        for p, o in zip(self.probes, self.answers):       # split.py: the dev half may be read, the held half is only counted
+            h = halves[half(p.as_json())]
+            h[0] += bool(o["ok"])
+            h[1] += 1
         return {"book": self.book.title, "source_files": [f.path for f in self.book.feeds], "built_by": "python3 -m qissa_core.rule_extractor feed --book %s" % self.book.id,
                 "about": __doc__.split("\n\n", 1)[1].strip(), "review": "extracted by rule; not read by a teacher",
-                "counts": dict(sorted(c.items())), "kinds": kinds(self.records), "entries": rows}
+                "counts": dict(sorted(c.items())), "probes": {k: {"right": v[0], "asked": v[1]} for k, v in halves.items()}, "kinds": kinds(self.records), "entries": rows}
 
     # ── the work order
     def work_order(self) -> List[Dict[str, Any]]:

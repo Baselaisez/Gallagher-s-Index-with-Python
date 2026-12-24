@@ -27,12 +27,24 @@ HEADS: Tuple[Tuple[str, Tuple[str, ...]], ...] = (
     (r"لم يسم فاعله|لم يسم$|النايب عن الفاعل", ("naib-fail",)),
     (r"علامات الاعراب", ("irab",)),
     (r"ما الحجازيه", ("ma-laysa",)),
+    (r"كان واخوات|الافعال الرافعه الاسم", ("kana",)),
+    (r"الافعال التي تنصب المبتدا والخبر|القول مجري الظن", ("zann",)),
+    (r"(الحروف|الاحرف) المشبهه|الحروف الناصبه الاسم|المشبهه بالفعل|ان واخوات|باب ان$", ("inna",)),
     (r"اعراب الفعل|(نواصب|نصب|ناصب|رفع) (ال)?(فعل )?(ال)?(مضارع|فعل)( |$)|(المضارع|الفعل) (المنصوب|المرفوع)|(حروف|الحروف) (النصب|الناصبه)", ("irab-fil",)),
     (r"يجزم|جواز(م|يم)|عوامل الجزم|جزم (ال)?(فعل|مضارع)|^الجزم |(المضارع|الفعل) المجزوم|(حرفا|حروف|ادوات|اسماء) الشرط|الشرط والجزاء|الجزاء", ("jazm-shart", "law")),
     (r"^(باب |فصل )?(في )?لو( |$)|لولا", ("law", "jazm-shart")),
     (r"لا (التي لنفي|النافيه للجنس)|نفي الجنس|اسم لا|خبر لا", ("la-jins",)),
-    (r"ما ولا|لات|المشبه(ات|تين|ه)? ب(ليس|لا)|بليس|ما الحجازيه|لا النافيه|ما النافيه", ("ma-laysa",)),
-    (r"(ان|كان|كاد|ظن|ليت|لعل) واخوات|باب ان$|الحروف المشبهه|المشبهه بالفعل", ()),               # the vocabulary knows them; kept apart from what follows
+    (r"ما ولا|(^| )لات( |$)|المشبه(ات|تين|ه)? ب(ليس|لا)|بليس|ما الحجازيه|لا النافيه|ما النافيه", ("ma-laysa",)),
+    (r"العوامل الداخله علي المبتدا|نواسخ الابتداء$", ("kana", "inna", "zann")),
+    (r"(كاد|ظن|ليت|لعل) واخوات", ()),               # the vocabulary knows them; kept apart from what follows
+    (r"^باب لا$|لا العامله عمل ان", ("la-jins",)),
+    (r"مصادر الفعل|تصريف الفعل غير", ("masdar", "ism-fail", "ism-maful", "mudari")),
+    (r"يركب من الاحوال|تمييز العدد", ("adad",)),
+    (r"^اضافه ", ("idafa",)),
+    (r"المعتل (العين واللام|العين مع اللام|الفاء واللام|اللام والعين)|اللفيف", ("lafif", "ilal", "qalb", "idgham", "ibdal", "hadhf")),
+    (r"المعتل اللام|المعتل العين|المعتل الفاء", ()),
+    (r"المعتل", ("ilal", "qalb", "naqis")),
+    (r"^المضارع (الثلاثي|الرباعي|من)", ("bab", "mudari")),
     (r"الاخبار بالذي|الذي والالف واللام", ("mawsul", "khabar")),
     (r"(^|› )(وزن|اوزان) ", ("maani", "bab", "wazn")),
     (r"النون الموكده|نون(ا|ي)? الت[اوء]كيد|النون الخفيفه|النون الثقيله", ("nun-tawkid",)),
@@ -63,9 +75,17 @@ HEADS: Tuple[Tuple[str, Tuple[str, ...]], ...] = (
     (r"(ال)?(حروف|حرفا|حرف) (العطف|التصديق|الايجاب|التنبيه|الاستثناء|الخطاب|الصله|التفسير|التقريب|الاستقبال|التحضيض|التعليل|الردع)", ("huruf", "atf", "nida")),
 )
 #: a chapter that holds many subjects: its name decides nothing
-WIDE = re.compile(r"المعرب والمبني|الي معرب|النكره والمعرفه|^النكره$|المعرفه واقسام|علامات|انواع الاعراب|المشترك|تعريف الك|اقسام الفعل|^القسم (الاول|الثاني|الثالث|الرابع)( |$)(الاسماء|الافعال|الحروف|المشترك)?$|^ما يعمل عمل|المفعول وانواعه|^المجرورات$|بابي كان وان|^الفعل (الثلاثي|الرباعي)$|^التوابع$|مقدمه|خاتمه|تكمله|^$")
+WIDE = re.compile(r"تمييز ما|تقسيم التصريف|المعرب والمبني|الي معرب|النكره والمعرفه|^النكره$|المعرفه واقسام|علامات|انواع الاعراب|المشترك|تعريف الك|اقسام الفعل|^القسم (الاول|الثاني|الثالث|الرابع)( |$)(الاسماء|الافعال|الحروف|المشترك)?$|^ما يعمل عمل|المفعول وانواعه|^المجرورات$|بابي كان وان|^الفعل (الثلاثي|الرباعي)$|^التوابع$|مقدمه|خاتمه|تكمله|^$")
 #: a thing said OF a subject, in every chapter; to name it is not to speak about it
 ATTRIBUTE = frozenset("tanith hadhf jumla madi mudari sahih amr hamza alif waw ya ta nun letter haraka ziyada marifa amil irab bina kalam muqaddar nafy raf nasb jarr jarrcase jazm ism fil huruf wazn law".split())
+
+
+#: a heading under a chapter that names its own subject outright, whatever the chapter's is
+OWN = r"ما الحجازيه|لا النافيه للجنس|^المضارع (الثلاثي|الرباعي|من)|^اضافه |المشبهات بليس|العامله عمل ليس"
+
+
+def folded(heading: Optional[str]) -> str:
+    return " ".join(norm(re.sub(r"[()\[\]«»:.،]", " ", heading or "")).split())
 
 
 def subjects(heading: Optional[str], concepts: List, look: Optional[Callable[[str], List]] = None) -> List[str]:
@@ -75,10 +95,15 @@ def subjects(heading: Optional[str], concepts: List, look: Optional[Callable[[st
         if not look:
             return []
         first, below = subjects(up, look(up)), [c for c in look(own) if c.weight >= 2]
+        o = folded(own)
+        if WIDE.search(o):
+            return []                            # «علامات الاسم» under «الكلام»: one statement for each sign
+        if re.search(OWN, o):
+            return subjects(own, look(own)) or first
         if below and (len(own.split()) <= 2 and not own.startswith("حكم") and below[0].id not in ATTRIBUTE or not first):
             return subjects(own, below) or first
-        return first or [c.id for c in look(up) if c.weight >= 2][:1]
-    h = " ".join(norm(re.sub(r"[()\[\]«»:.،]", " ", heading or "")).split())
+        return first or ([] if WIDE.search(folded(up)) else [c.id for c in look(up) if c.weight >= 2][:1])
+    h = folded(heading)
     h = re.sub("^التوابع (?=ال)", "", h)          # «التوابع النعت»: the bāb, then the one of it
     named = [c.id for c in concepts if c.weight >= 2]
     for pat, ids in HEADS:
@@ -89,6 +114,10 @@ def subjects(heading: Optional[str], concepts: List, look: Optional[Callable[[st
     if named:
         return named if re.search(r" و(?=ال|ما )", h) else named[:1]      # «المبتدأ والخبر» are two subjects, «تأكيد المضمر» is one
     return [c.id for c in concepts if c.weight == 1]
+
+
+#: «والمعرفة خمسة أشياء», «والنكرة كلّ اسم …»: what stands before the count is what the statement is about
+COUNT = re.compile("^(قسمان|ثلاثه|اربعه|خمسه|سته|سبعه|ثمانيه|تسعه|عشره|نوعان|ضربان|كل)$")
 
 
 class ChapterTerm(Term):
@@ -106,7 +135,8 @@ class ChapterTerm(Term):
         own = [m for m in s.mentions if s.own(m.at) or s.in_quote[m.at]]
         said = next((m for a in about for m in own if m.concept.id == a), None)
         opens = "definition" in r.kinds or bool(own) and bool(own[0].at) and s.f.toks[own[0].at - 1].n in ("واما", "اما", "فاما")
-        head = own[0] if own and own[0].at <= 2 and opens and own[0].concept.weight >= 2 and own[0].concept.id not in ATTRIBUTE else None
+        counted = bool(own) and own[0].at <= 1 and own[0].to < len(s.f.toks) and bool(COUNT.match(s.f.toks[own[0].to].n))
+        head = own[0] if own and own[0].at <= 2 and (opens and own[0].concept.weight >= 2 and own[0].concept.id not in ATTRIBUTE or counted) and about[0] != "naib-fail" else None
         if said is not None and (head is None or head is said or head.concept.id in about):
             r.term = {"id": said.concept.id, "ar": s.f.cut(said.at, said.to), "via": "chapter"}
             r.science = said.concept.sci

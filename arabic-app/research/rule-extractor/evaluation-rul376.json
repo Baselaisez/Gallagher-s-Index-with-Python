@@ -164,5 +164,150 @@
    79
   ],
   "note": "the whole book, not a sample. Three chapter words (the unnamed doer, the marks of iʿrāb, the Ḥijāzī mā) were added to chapter.py AFTER its misses were read: 50 is the unseen figure, 66 is not"
+ },
+ "kafiya_shafiya (seed 390)": {
+  "precision": [
+   75,
+   100
+  ],
+  "not_rules": [
+   "kafiya_shafiya:22839.1",
+   "kafiya_shafiya:34069.1",
+   "kafiya_shafiya:34711.1",
+   "kafiya_shafiya:24090.1",
+   "kafiya_shafiya:21146.1",
+   "kafiya_shafiya:2547.1",
+   "kafiya_shafiya:13440.2",
+   "kafiya_shafiya:24334.1",
+   "kafiya_shafiya:11628.1",
+   "kafiya_shafiya:33638.1",
+   "kafiya_shafiya:31699.1",
+   "kafiya_shafiya:19464.1",
+   "kafiya_shafiya:5280.2",
+   "kafiya_shafiya:34412.1",
+   "kafiya_shafiya:34080.2",
+   "kafiya_shafiya:9922.1",
+   "kafiya_shafiya:23853.1",
+   "kafiya_shafiya:32726.1",
+   "kafiya_shafiya:12560.1",
+   "kafiya_shafiya:20196.1",
+   "kafiya_shafiya:21645.2",
+   "kafiya_shafiya:4315.1",
+   "kafiya_shafiya:8489.1",
+   "kafiya_shafiya:3900.2",
+   "kafiya_shafiya:33753.1"
+  ],
+  "term_unseen": [
+   58,
+   75
+  ],
+  "term_after": [
+   68,
+   75
+  ],
+  "note": "stage two: the term reader and the argument filter were frozen, then this book was read once. The source was already in the tree. The older reader on the same records: at least 36 of 75, a lower bound (its own readings were not re-judged). After the reading the filter was narrowed (it had taken 13 true rules of 40 it cut) and six golds were widened to a second admissible term; so term_after is a seen figure."
+ },
+ "bahraq (seed 391)": {
+  "precision": [
+   59,
+   100
+  ],
+  "not_rules": [
+   "bahraq:823.2",
+   "bahraq:313.1",
+   "bahraq:1172.3",
+   "bahraq:425.4",
+   "bahraq:264.1",
+   "bahraq:300.1",
+   "bahraq:124.2",
+   "bahraq:703.3",
+   "bahraq:197.4",
+   "bahraq:401.1",
+   "bahraq:1083.3",
+   "bahraq:224.2",
+   "bahraq:624.1",
+   "bahraq:1175.2",
+   "bahraq:371.2",
+   "bahraq:827.1",
+   "bahraq:962.4",
+   "bahraq:543.2",
+   "bahraq:948.2",
+   "bahraq:498.1",
+   "bahraq:398.6",
+   "bahraq:1221.1",
+   "bahraq:777.4",
+   "bahraq:485.6",
+   "bahraq:649.3",
+   "bahraq:187.2",
+   "bahraq:422.6",
+   "bahraq:193.13",
+   "bahraq:495.2",
+   "bahraq:436.4",
+   "bahraq:529.3",
+   "bahraq:515.7",
+   "bahraq:439.1",
+   "bahraq:337.9",
+   "bahraq:142.2",
+   "bahraq:738.2",
+   "bahraq:77.3",
+   "bahraq:703.4",
+   "bahraq:1021.2",
+   "bahraq:197.8",
+   "bahraq:324.1"
+  ],
+  "note": "measured once, unseen, and NOT fed: a commentary whose pages are mostly lists of verbs with their meanings; the hand-built ledger coverage_lamiyya.json stays the book's ledger. The terms were not scored."
+ },
+ "stage two on the four books already read (seen figures)": {
+  "term": {
+   "mufassal": [
+    81,
+    86
+   ],
+   "mumti": [
+    67,
+    74
+   ],
+   "awdah": [
+    74,
+    80
+   ],
+   "ajurrumiyya": [
+    72,
+    79
+   ]
+  },
+  "precision with the argument filter": {
+   "mumti": [
+    73,
+    80
+   ],
+   "awdah": [
+    80,
+    90
+   ],
+   "mufassal": [
+    86,
+    99
+   ],
+   "ajurrumiyya": [
+    78,
+    80
+   ]
+  },
+  "true rules the filter lost": {
+   "mumti": 1,
+   "awdah": 0,
+   "mufassal": 0,
+   "ajurrumiyya": 1
+  },
+  "causes of the wrong terms, largest first": [
+   "a ṣarf chapter named by its weak letter («المعتل اللام»)",
+   "a chapter of several subjects («نواسخ الابتداء»)",
+   "a pattern that matched inside a word («لات» in «الموصولات»)",
+   "chapters too wide to name a subject",
+   "a subject counted or defined at the head of the statement",
+   "a sub-heading that names its own subject"
+  ],
+  "note": "every figure here was read after the misses were; the unseen test of the same work is kafiya_shafiya: the term holds (58 of 75), the filter does not (75 of 100, as without it)"
  }
 }
