@@ -3222,6 +3222,36 @@
    "verdict": "E",
    "why": "«مَا» denies the past verb after it; the line is right. The engine reads the built (relative) noun: «مَا وَجَدَ عَلَيْهَا ثَمَرًا», where «ثَمَرًا» is the verb's object and nothing returns to a relative.",
    "by": "v488-gate"
+  },
+  {
+   "engine": "case371",
+   "key": "al-usul-al-munifa:24:s21:48",
+   "pkg": "al-usul-al-munifa",
+   "ch": "24",
+   "sen": "s21",
+   "tok": 48,
+   "word": "وَلِيَزِيدَ",
+   "engineClaim": "nasb",
+   "authored": "jarr",
+   "judged": "E",
+   "verdict": "E",
+   "why": "«بَعَثَ رَسُولَهُ رَحْمَةً لِيَجْمَعَ بِهِ التَّفْرِقَةَ وَلِيَزِيدَ بِهِ الْأُلْفَةَ»: the lām of taʿlīl and a muḍāriʿ in naṣb, joined to «لِيَجْمَعَ», with «الْأُلْفَةَ» its object (authored as an object). The authored line takes the word for the name Yazīd in jarr. For the hoca; the line is not changed here.",
+   "by": "v488-gate"
+  },
+  {
+   "engine": "case371",
+   "key": "al-usul-al-munifa:24:s21:78",
+   "pkg": "al-usul-al-munifa",
+   "ch": "24",
+   "sen": "s21",
+   "tok": 78,
+   "word": "أَقَلَّ",
+   "engineClaim": "mabni",
+   "authored": "nasb",
+   "judged": "E",
+   "verdict": "E",
+   "why": "«مَا أَقَلَّ اهْتِمَامَهُمْ بِأَمْرِ عَاقِبَتِهِمْ»: the «مَا» of wonder and its built past verb; what follows stands in naṣb and is authored as an object, which a muḍāf ilayh cannot be. The authored line makes «أَقَلَّ» an object and muḍāf behind a relative «مَا». For the hoca; the line is not changed here.",
+   "by": "v488-gate"
   }
  ],
  "corrected_other": [
@@ -3775,7 +3805,7 @@
  },
  "v488": {
   "date": "2026-12-23",
-  "note": "The 88 new texts of v488 bring 77 disagreements, each read against its sentence by two readers and by a third who attacked the judgements: 73 the engine's, 2 where both readings stand (K), 2 slips of the kit's doubled word («وَلَا لَا», «وَلَمْ لَمْ»), corrected in the two unpublished tales. Eleven words of OLDER stories had moved with the grown lexicon; none was judged away, the engine was mended (v380-RUL, v381-HOM).",
-  "added": 75
+  "note": "The 88 new texts of v488 bring 77 disagreements, each read against its sentence by two readers and by a third who attacked the judgements: 73 the engine's, 2 where both readings stand (K), 2 slips of the kit's doubled word («وَلَا لَا», «وَلَمْ لَمْ»), corrected in the two unpublished tales. Eleven words of OLDER stories had moved with the grown lexicon; none was judged away, the engine was mended (v380-RUL, v381-HOM). Two older places stay: al-usul-al-munifa 24:s21 «وَلِيَزِيدَ» and «مَا أَقَلَّ اهْتِمَامَهُمْ». There v487 agreed with a wrong authored line, and builder and attacker of v381-HOM each found the new reading right; both lines go to the hoca.",
+  "added": 77
  }
 }
