@@ -10,7 +10,7 @@ def kind(e, k):
     if e == "TashbihEngine": return "tashbih"
     if e == "MajazEngine": return {"istiara": "istiara", "makniyya": "istiara", "takhyiliyya": "istiara", "aqli": "majaz-aqli"}.get(k)
     return {"KinayaEngine": "kinaya", "HadhfEngine": "hadhf", "QasrEngine": "qasr", "TaqdimEngine": "taqdim", "IstifhamEngine": "istifham", "WaslEngine": "wasl-fasl"}.get(e) or k or None
-def claims(o, sure): return {kind(c[0], c[1]) for c in o["claims"] if c[1] != "ERR" and not c[1].endswith("~faint") and (not sure or c[3] == 1)} - {None}
+def claims(o, sure): return {kind(c[0], c[1]) for c in o["claims"] if isinstance(c[1], str) and c[1] != "ERR" and not c[1].endswith("~faint") and (not sure or c[3] == 1)} - {None}
 print("items", len(H), "of", len(G), "controls", len(C), "engine errors", sum(c[1] == "ERR" for o in O for c in o["claims"]))
 gold = lambda o: set(G[o["id"]]["gold"]); wide = lambda o: set(G[o["id"]]["lenient"]) | gold(o); allk = {k for o in H for k in claims(o, False)}
 for k in E["kinds"]:

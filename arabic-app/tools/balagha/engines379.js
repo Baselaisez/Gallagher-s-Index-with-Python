@@ -30,7 +30,7 @@ const vmPage = () => { const vm = require('vm'), B = fs.readFileSync(FILE);
   return { evaluate: async (f, arg) => JSON.parse(vm.runInContext('JSON.stringify((' + f + ')(' + (arg === undefined ? '' : JSON.stringify(arg)) + '))', c)) }; };
 (async () => {
   const b = DEV ? null : await require('playwright-core').chromium.launch({ executablePath: process.env.CHROMIUM_PATH }); let p = null; const t0 = Date.now();
-  const fresh = async () => { if (DEV) { p = p || vmPage(); return; } if (p) await p.close().catch(() => {}); p = await b.newPage(); await p.goto('file://' + FILE); await p.waitForSelector('.lib-card', { timeout: 60000 }); };
+  const fresh = async () => { if (DEV) { p = p || vmPage(); return; } if (p) await p.close().catch(() => {}); p = await b.newPage(); await p.goto('file://' + FILE, { timeout: 200000 }); await p.waitForSelector('.lib-card', { timeout: 200000 }); };
   await fresh();
   const ctl = await p.evaluate(() => { const o = []; for (const st of STORIES) { const lv = +(st.level || 9); if (lv > 3) continue; for (const ch of st.chapters) for (const s of ch.sentences) { const n = s.tokens.length; if (n >= 4 && n <= 20) o.push({ id: st.id + '/' + ch.n + '/' + s.id, lv, text: s.tokens.map(t => t.s.full).join(' ') }); } } return o; });
   let seed = 379; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648; const C = ctl.map(x => [rnd(), x]).sort((a, b) => a[0] - b[0]).slice(...(DEV ? [400, 1000] : [0, 400])).map(x => x[1]);
