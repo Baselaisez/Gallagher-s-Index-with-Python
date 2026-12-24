@@ -54,7 +54,9 @@ function pageSource() {
   P.push(`const SignEngine = { SIGN_WORD: ${val(SignEngine.SIGN_WORD)}, CASE_WORD: ${val(SignEngine.CASE_WORD)},\n  ${SignEngine.authored.toString()} };`);
   P.push(`const AmilEngine = { GOV: ${val(AmilEngine.GOV)}, MAM: ${val(AmilEngine.MAM)}, TABI: ${re(AmilEngine.TABI)}, NAMED: ${re(AmilEngine.NAMED)}, BY: ${re(AmilEngine.BY)},\n  ${AmilEngine.govOf.toString()},\n  ${AmilEngine.mamOf.toString()} };`);
   P.push('/*HELPERS*/');
-  P.push(`AmilEngine.pairs = ${AmilEngine.pairs.toString()};`, `AmilEngine.word = ${AmilEngine.word.toString()};`);
+  // (v380-AMIL) the page now reads the clause about the word only; the runs and their gold were measured with the reading before it, and a ruler is not changed under a run
+  const amil = typeof AmilEngine380 !== 'undefined' ? AmilEngine380.before : AmilEngine;
+  P.push(`AmilEngine.pairs = ${amil.pairs.toString()};`, `AmilEngine.word = ${amil.word.toString()};`);
   return P.join('\n');
 }
 
@@ -94,7 +96,8 @@ function compose(ar, sen, i, Y, CE, SE, AE) {
 // runs IN the page: the same composition over the page's own objects
 function pageReadAll(items, csrc) {
   const compose = (new Function('return (' + csrc + ')'))();
-  return items.map(({ line, sentence, i }) => compose(line, sentence, i, Yaqin369, CaseEngine, SignEngine, AmilEngine));
+  const amil = typeof AmilEngine380 !== 'undefined' ? Object.assign(Object.create(AmilEngine), AmilEngine380.before) : AmilEngine;
+  return items.map(({ line, sentence, i }) => compose(line, sentence, i, Yaqin369, CaseEngine, SignEngine, amil));
 }
 
 // every authored token of the shelf (content/samples), with its sentence

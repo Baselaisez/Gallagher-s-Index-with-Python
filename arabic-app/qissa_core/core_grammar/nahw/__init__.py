@@ -33,6 +33,7 @@ The fifth (v372-OOP) — the reading gates the checker and the case twin consult
 * :mod:`.nasikh`  ``NasikhGate`` — kāna and her sisters, and whether the sister works (the decision's gate above);
 * :mod:`.nida`    ``NidaEngine`` — the vocative, tarkhīm and nudba;
 * :mod:`.zarf`    ``TaalluqEngine``'s ẓarf reading (``zarfBase328``, ``endVowel328``, ``timeZarf328``);
+* :mod:`.amil`    ``AmilEngine380`` — the governor of a word, read from the clause of its iʿrāb line that is about the word itself;
 * :mod:`.lazim`   ``LazimEngine`` — transitivity mined from the shelf's own iʿrāb lines, and the lāzim patterns.
 
 They consult the engines with no twin through :mod:`.oracle` (five questions); their tables are :mod:`.gate_tables`, generated from the
