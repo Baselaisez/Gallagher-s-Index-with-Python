@@ -27890,6 +27890,31 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
   });
   // <<< v374-QWD
 
+  // >>> v376-RUL (the rules of four grammar books: al-Mufaṣṣal, al-Mumtiʿ, Awḍaḥ al-masālik, al-Ājurrūmiyya)
+  await check('v376-RUL — the engines taken from four grammar books: the live page gives what the twins\' record holds at every door (Rasm376, Harf376, Kalima376, Nahw376, Isnad376 / Dabt376 / Shakl376), every rule of office speaks and falls silent with its own switch, each cited line stands in its book, and the book\'s own sentences read as the book reads them', async () => {
+    const root = path.resolve(__dirname, '..'), T = require('./rul_page376.js'), fx = JSON.parse(fs.readFileSync(path.join(root, 'qissa_core/tests/fixtures/rul376_page.json'), 'utf8')), J = JSON.stringify;
+    const REC = {}; for (const x of fx.out.nahw) for (const [, a] of x.at) if (!REC[a.rule]) REC[a.rule] = x.rows;
+    const r = await page.evaluate(([RUN, PROBES, REC]) => { const R = (0, eval)(RUN)(PROBES, 145), sw = [], says = (rows, id) => rows.some((_, i) => (Nahw374.decide(rows, i) || {}).rule === id);
+      for (const q of Nahw376.RULES) { const x = REC[q.id] && REC[q.id].map(w => Object.assign({}, w)); if (!x || !says(x, q.id)) { sw.push(q.id + ' is silent'); continue; } q.on = false; try { if (says(x, q.id)) sw.push(q.id + ' speaks when it is off'); } finally { q.on = true; } }
+      const K = (t, i) => { const y = SentenceAnalyzer.analyze(t)[i]; return [String(y.kind).split(' ')[0], (y.cell || {}).tense || '', y.enc || ''].join('|'); }, L = (t, i) => stripAr((Murib.line(SentenceAnalyzer.analyze(t), i) || {}).ar || '');
+      const o = { sons: K('وَنُورِثُهَا إِذَا مُتْنَا بَنِينَا', 3), bab: K('مِنْ شِعَابِ مَكَّةَ وَبُطُونِهَا', 3), ba: K('وَوَاوُ الْقَسَمِ وَتَاؤُهُ وَبَاؤُهُ', 3), fard: K('فَرْدًا أَذْهَبُ', 1), rahim: K('فَمَنْ رَحِمَ رَحِمَهُ اللهُ', 2), umm: K('ما هن أمهاتهم', 2), khafifa: L('اضْرِبَ الرَّجُلَ', 0), thaqila: L('اضْرِبِ الرَّجُلَ', 0), badal: L('جَاءَ هٰذَا الرَّجُلُ', 2) };
+      const at = t => { const F = Jumla378.facts(SentenceAnalyzer.analyze(t)); return Jumla378.answers(F).map(a => a.at + a.how).join(); }; o.jawab = ['هٰذَا إِنْ صَحَّتِ الرِّوَايَةُ لَا يَقُولُهُ عَاقِلٌ', 'فَإِنْ طَلَبَهَا صَاحِبُهَا فَجَحَدَهَا ثُمَّ عَادَ اعْتَرَفَ ضَمِنَ', 'أَيَّمَا خُطَّةٍ أَرَدْتُمْ فَأَدُّوهَا إِلَيْنَا تُشْفَى بِهَا الْأَمْلَاءُ', 'وَمَنْ قُلِّدَ الْقَضَاءَ يُسَلَّمُ إِلَيْهِ دِيوَانُ الْقَاضِي', 'إِنْ قَامَ أَخُوكَ قَامَ عَمْرٌو', 'وَمَنْ ظَلَمَ لَمْ يَرْحَمْهُ اللهُ'].map(at);
+      Jumla378.off.add('v490'); o.off = at('هٰذَا إِنْ صَحَّتِ الرِّوَايَةُ لَا يَقُولُهُ عَاقِلٌ'); Jumla378.off.delete('v490');
+      return { out: R.out, err: R.err, cite: R.cite, src: R.src, on: R.on, sw, o }; }, [T.RUN, T.PROBES, REC]);
+    if (r.err || r.sw.length) throw new Error('switches: ' + r.sw.join(', ') + ' ' + r.err);
+    if (J([r.cite, r.src, r.on]) !== J([fx.cite, fx.src, fx.on])) throw new Error('the rules, their lines and their order are the record\'s (node tools/rul_page376.js)');
+    const key = { rasm: x => x[0], harf: x => J(x.slice(0, 2)), kalima: x => J(x.rows), nahw: x => x.id + ' ' + x.rows.map(w => w.w).join(' '), word: x => J(x.words) + x.text }, n = {};
+    for (const k in key) { const F = new Map(fx.out[k].map(x => [key[k](x), J(x)])), G = r.out[k].filter(x => F.has(key[k](x))), df = G.filter(x => F.get(key[k](x)) !== J(x)); n[k] = G.length; if (df.length || G.length < 20) throw new Error('the twins\' record, ' + k + ': ' + df.length + ' of ' + G.length + ' differ — ' + J(df[0] || '').slice(0, 400)); }
+    const w = { sons: 'noun||نا', bab: 'noun||ها', ba: 'noun||ه', fard: 'verb|mudari|', rahim: 'verb|mazi|ه', umm: 'noun||هم' }; for (const k in w) if (r.o[k] !== w[k]) throw new Error(k + ': ' + r.o[k]);
+    if (!/مبني على الفتح لاتصاله بنون التوكيد الخفيفة المحذوفة/.test(r.o.khafifa) || /التوكيد/.test(r.o.thaqila) || !/بدل/.test(r.o.badal)) throw new Error('the lines: ' + J([r.o.khafifa, r.o.thaqila, r.o.badal]));
+    if (J(r.o.jawab) !== J(['', '7bare', '3fa', '', '3bare', '3bare'])) throw new Error('the answer of the condition: ' + J(r.o.jawab)); if (r.o.off !== '5only') throw new Error('its switch: ' + r.o.off);
+    const src = { mufassal: 'al-mufassal-zamakhshari-src.txt', mumti: 'al-mumti-ibn-usfur-src.txt', awdah: 'awdah-al-masalik-src.txt', ajurrumiyya: 'al-ajurrumiyya-src.txt' }, L = {}, P = x => x.replace(/[\u0610-\u061a\u064b-\u0652\u0670\u0640]/g, '').replace(/\([٠-٩0-9]+\)/g, '').replace(/[^ء-ي ]/g, ' ').replace(/\s+/g, ' ').trim();
+    for (const k in src) L[k] = fs.readFileSync(path.join(root, 'research/sources', src[k]), 'utf8').split('\n');
+    const lost = Object.entries(r.cite).filter(([, [ar, c]]) => { const [b, i] = c.split(':'); return !P(L[b].slice(i - 1, +i + 1).join(' ')).includes(P(ar)); }); if (lost.length) throw new Error('a line not in its book: ' + lost.map(x => x[0]).join(' '));
+    console.log('      equal at every door: ' + Object.entries(n).map(x => x.join(' ')).join(' · '));
+  });
+  // <<< v376-RUL
+
   // >>> v377-QWD (one registry for the naḥw rules, the owner's spelling of what the engine vowels)
   await check('v377-QWD sijill — every rule of the older naḥw engines carries its trigger: the registry holds the engines\' own lists in their order, no rule it leaves out would have spoken, the lines are the same with it and without it, and a sentence tries under a third of the rules', async () => {
     const r = await page.evaluate(() => { const S = NahwSijill377, N = Nahw342Engine, bad = [], names = f => [...String(f).match(/for \(const f of \[([\s\S]*?)\]\)/)[1].matchAll(/this\.(\w+)/g)].map(m => m[1]);
@@ -28594,12 +28619,12 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     const r = await page.evaluate(() => { const N = s => String(s || '').normalize('NFC'), o = {}, cl = () => { RootFinder._fcMemo && RootFinder._fcMemo.clear(); RootFinder._memo.clear(); }, T = ['رأيت الأسد', 'هذا نحو جديد', 'كتبت التنوين', 'رأيت الفعل'];
       const row = (t, i) => SentenceAnalyzer.analyze(t)[i], g = () => T.map(t => { const x = row(t, 1); return [N(x.lemma), x.root, x.kind].join('|'); }), sw = (K, k, f) => { const was = K[k]; K[k] = true; cl(); try { return f(); } finally { K[k] = was; cl(); } };
       const keep = () => [['قال زيد', 0], ['أكل الرجل', 0], ['فتح الباب', 0]].map(([t, i]) => { const x = row(t, i); return N(x.lemma) + '|' + x.kind; });
-      cl(); o.g0 = sw(SentenceAnalyzer, 'offIsm380', g); o.k0 = sw(SentenceAnalyzer, 'offIsm380', keep); o.g = g(); o.k = keep(); const a = row(T[0], 1), b = row(T[3], 1); o.tr = (a.gloss || {}).tr; o.note = a.notes.map(x => x.en + ' ' + x.tr).join(' '); o.note2 = b.notes.map(x => x.en).join(' ');
+      cl(); o.g0 = sw(SentenceAnalyzer, 'offIsm380', g); o.k0 = sw(SentenceAnalyzer, 'offIsm380', keep); o.g = g(); o.k = keep(); const a = row(T[2], 1), b = row(T[3], 1); /* (v490) the note of the other root is asked of «التنوين» (نَوَى): «الأسد» is found as a noun at once now */ o.tr = (row(T[0], 1).gloss || {}).tr; o.note = a.notes.map(x => x.en + ' ' + x.tr).join(' '); o.note2 = b.notes.map(x => x.en).join(' ');
       const F = w => { const x = RootFinder.fromCorpus(w); return x ? N(x.lemma) + '/' + x.cell.tense : '-'; }, G = w => { const x = RootFinder.find(w); return x ? N(x.lemma) + '/' + (x.cell || {}).tense : '-'; }, h = () => ['يجب', 'ويجب', 'يصل', 'يستحل'].map(G), hk = () => ['تسع', 'أحد', 'أسد', 'أصل', 'يكتب', 'يُجِبْ'].map(F).concat(N((RootFinder.fromCorpus('يصل', 'mudari') || {}).lemma)); o.h = h(); o.hk = hk(); o.h0 = sw(RootFinder, 'offJazm380', h); o.hk0 = sw(RootFinder, 'offJazm380', hk);
       o.five = [['جاء أبوه', 1], ['قال أبو زيد', 1], ['رأيت أخاه', 1], ['عن أبي بن كعب', 1], ['قال أبو بكر', 1]].map(([t, i]) => N(row(t, i).lemma));
       o.v = DabtEngine.vowel('يجب الإدغام', 'full').words.map(x => N(x.out)).join(' '); return o; });
     const J = JSON.stringify, n = a => a.map(x => x.normalize('NFC')), same = (a, b) => J(a) === J(n(b)), lem = a => a.map(x => x.split('|')[0]);
-    if (!same(lem(r.g), ['أَسَد', 'نَحْو', 'تَنْوِين', 'فِعْل']) || !same(lem(r.g0), ['سَادَ', 'حَوَى', 'نَوَى', 'فَعَلَ']) || r.g.some(x => !/\|noun/.test(x)) || J(r.k) !== J(r.k0) || r.tr !== 'aslan') throw new Error('the noun: ' + J(r));
+    if (!same(lem(r.g), ['أَسَد', 'نَحْو', 'تَنْوِين', 'فِعْل']) || !same(lem(r.g0).slice(2), ['نَوَى', 'فَعَلَ']) /* (v490) أسد and نحو stand among the dictionaries' nouns now, so they are found without this rule too; the other two still show it */ || r.g.some(x => !/\|noun/.test(x)) || J(r.k) !== J(r.k0) || r.tr !== 'aslan') throw new Error('the noun: ' + J(r));
     if (!/another root/.test(r.note) || !/başka kökten/.test(r.note) || /noun from that root/.test(r.note) || !/noun from that root/.test(r.note2)) throw new Error('the note: ' + J([r.note, r.note2]));
     if (!same(r.h, ['وَجَبَ/mudari', 'وَجَبَ/mudari', 'وَصَلَ/mudari', 'اسْتَحَلَّ/mudari']) || r.h0.slice(0, 2).some(x => !/\/majzum/.test(x)) /* (v490) يصل and يستحل have their own muḍāriʿ in the grown shelf now */ || J(r.hk) !== J(r.hk0)) throw new Error('the jussive: ' + J(r));
     if (!same(r.five.slice(0, 3), ['أَب', 'أَب', 'أَخ']) || r.five.slice(3).some(x => x === 'أَب'.normalize('NFC'))) throw new Error('the five nouns: ' + J(r.five));

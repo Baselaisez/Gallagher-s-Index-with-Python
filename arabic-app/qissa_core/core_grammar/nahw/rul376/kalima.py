@@ -99,7 +99,8 @@ class Tafdil(Qaida):
             return None
         return {"k": "afal"} if (
             t("[^ا]\u064bا$|[^ا]ا\u064b$", x.nw) and x.p and not x.pe and x.pk == "noun" and not t("^(?:أنا|انا|الذي)$", x.p1) and not t("^(?:[وف]َ)?أَ(?:صْبَحَ|مْسَى|ضْحَى)$", x.w)
-            and (t("\u064f\u0651?$", x.w) or x.w.startswith("وَ") or x.w.endswith("ى") and not t("^(?:من|ما)$", x.p1)
+            and (t("\u064f\u0651?$", x.w) or x.w.startswith("وَ") and any(t("^(?:[وف]َ)?أَ[ء-ي](?:\u0652[ء-ي]\u064e[ء-ي]|\u064e[ء-ي]\u064f?\u0651|\u0652[ء-ي]\u064eى)", Fact.word(q)) and Fact.kind(q) == "noun" for q in x.R[max(0, x.i - 4):x.i])
+                 or x.w.endswith("ى") and not t("^(?:من|ما)$", x.p1)
                  and not (not Fact.ends(x.n) and x.i + 2 < len(x.R) and t("\u064bا$|ا\u064b$", Fact.word(x.R[x.i + 2]))))
             or t("^(?:[وف]َ)?أَعْمَى$", x.w) or x.w.startswith("وَ") and (t("^(?:خير|شر|أشد)$", x.p1) or t("^أ[ء-ي]{3}$", x.p1) and x.pk == "noun")
             or x.w == "أَدْنَى" and x.nw == "أَنْ") else None
@@ -117,14 +118,21 @@ class Maful(Qaida):
 
     def at(self, x, e):
         c = x.r.get("cell")
+        sh = re.search("^((?:أَ[ء-ي]\u0652|[ء-ي]\u064e)[ء-ي](?:\u064e\u0651|\u064e|\u0650|\u0651\u064e)[ء-ي]\u064e)(?:هُ|هَا|هُمْ|هُمَا|كُمْ|نَا|كَ)$", x.w)
+        if sh and x.k == "verb" and not x.pe and x.pk == "verb":   # «وَإِنْ كَانَ لَا يُقْسَمُ حَفِظَهُ أَحَدُهُمَا»: the condition waits for its answer; and «حَفِظَ» is not the noun «حِفْظ»
+            w = any(t("^(?:[وف]َ)?(?:إِن[\u0650\u0652]?|إِذَا|لَمَّا|كُلَّمَا|مَن[\u0650\u0652]?)$", Fact.word(r)) for r in x.R[max(0, x.i - 6):max(0, x.i - 1)])
+            g = sub1("\u064e$", "", sh[1])
+            n = e.noun(g)
+            if (w or n and c and c.get("tense") == "mazi") and not (n and n.get("pos") != "adj" and nfc(n.get("lemma") or "") == nfc(g)):
+                return None
         if x.k != "verb" or x.bare or x.pe or x.pk != "verb" or t("^[وفسل]َ", x.w):
             return None
         if c and c.get("tense") == "majhulMazi" and t("^[ء-ي]ُو[ء-ي]َ$", x.w):
             return e.ism(x)
         return e.ism(x) if ((not c or c.get("tense") == "mazi" and c.get("i") == 0 or c.get("shape138")) and t("\u064e(?:هُ|هَا|هُمْ|هُمَا|كُمْ|نَا|كَ)$|ا(?:هُ|هَا|هُمْ|كَ|كُمْ)$", x.w)
                             and not t("^(?:كان|كاد|كانوا|ليس)$", x.p1)
-                            and not (t("^(?:جاء|أتى|دخل|قام|خرج|حضر|قدم|رجع|عاد|وصل|ذهب)$", x.p1) and x.i > 1 and t("^[وف]?(?:من|إذا|إن|لما|كلما)$", letters(x.R[x.i - 2].get("w") or "")))
-                            and not t("^(?:تعالى|تبارك|سبحانه)$", x.p1)   # «اللهُ تَعَالَى زَادَهُمْ», «مَنْ رَحِمَ رَحِمَهُ اللهُ»: praise, or the doer follows
+                            and not (t("^(?:جاء|أتى|دخل|قام|خرج|حضر|قدم|رجع|عاد|وصل|ذهب|شاء|أراد)$", x.p1) and x.i > 1 and t("^[وف]?(?:من|إذا|إن|لما|كلما)$", letters(x.R[x.i - 2].get("w") or "")))
+                            and not t("^(?:تعالى|تبارك|سبحانه|وسلم)$", x.p1)   # «اللهُ تَعَالَى زَادَهُمْ», «مَنْ رَحِمَ رَحِمَهُ اللهُ»: praise, or the doer follows
                             and not (x.n and not x.e and (t("\u064f\u0651?$", x.nw) and Fact.kind(x.n) == "noun" or x.n1 == "الله" and not t("[\u064e\u0650]$", x.nw)))
                             and not x.p.get("enc") and not t("\u0652ت[\u064e\u064f\u0650](?:نَا|هُ|هَا|هُمْ|هُمَا)$", x.w)) else None
 
@@ -153,10 +161,14 @@ class Fil(Qaida):
                 or t("^[وف]?َ?[نتيأ]َ[ء-ي]ْ[ء-ي]َ(?:هُ|هَا|هُمْ|كَ|كُمْ|نَا)$", x.w) and r.get("gloss") and not t("^[وف]?(?:ل?أن|لن|ل?كي|حتى|ألا)$", x.p1)
                 or x.pk == "particle" and t("^[وف]?(?:في|من|عن|على|إلى|مع)$", x.p1) or x.k == "particle"):
             return None
+        if t("^وَ[ء-ي]\u0650ينَا$|\u0652نَانِ$|\u064e\u0651?تِ(?:نَا|هِ|هَا|هِمْ|هِمَا|كَ|كُمْ)$|^أَ[ء-ي]\u064eا[ء-ي]\u0650ي", x.w) or t("^[وف]?ب?دون|^[وف]?مع(?:ه|ها|هم|هما|هن|ك|كم|كما|نا|ي)$", x.b) or t("^[وف]?يا$", x.p1):   # nouns by their letters: «وَطِينَا، عَيْنَانِ، أُمَّتِنَا، بِدُونِ، مَعَكَ»
+            return None
         known, V = bool(r.get("gloss")), e.verb_end(x)
         if known and not V and not (x.k == "noun" and t(HARF, x.p1) and not x.pe) and not e.clash(x.w, r):
             return None
         v = e.read(x.w)
+        if v and (v["cell"].get("tense") or "").startswith("amr") and (v.get("enc") or "").startswith("ك"):   # «قِرَاكُمْ»: no one commands you to yourself
+            return None
         if v:
             return {"k": "verb", "v": v}
         if known and not V or not t("[\u064b-\u0652ا]$", x.w):
@@ -171,7 +183,7 @@ class Zaman(Qaida):
     id, src = "zaman", "mufassal:1935"
 
     def at(self, x, e):
-        if x.k != "verb" or x.r.get("cell") or x.r.get("pk") or x.r.get("al") or x.p and not x.pe and x.pk == "particle" and t("^[وف]?(?:في|من|عن|على|إلى)$", x.p1) and not t("[\u064e\u064f\u0652]$", x.w):
+        if x.k != "verb" or t("^[وف]?(?:عدا|خلا|حاشا)$", letters(x.w)) or x.r.get("cell") or x.r.get("pk") or x.r.get("al") or x.p and not x.pe and x.pk == "particle" and t("^[وف]?(?:في|من|عن|على|إلى)$", x.p1) and not t("[\u064e\u064f\u0652]$", x.w):
             return None
         if not x.bare:
             v = e.read(x.w)
@@ -338,7 +350,7 @@ class Sitta:
             stem = "ف"
         if not m[5] and m[3] == "أب" and m[4] == "ي" and t("^(?:بن|ابن)$", x.n1):
             return {"n": {"lemma": "أُبَيّ", "gloss": True, "root": "أ ب ي"}, "enc": None, "by": "ubayy"}
-        if t("\u064f(?!و|خ?\u064eو)", x.w[:4]) and t("أ\u064f", x.w) or x.k == "verb" and not x.bare and t("\u064fو\u0652?ا|\u064eو\u0652", x.w) or m[4] == "و" and t("\u064eو", x.w):
+        if t("\u064f(?!و|خ?\u064eو)", x.w[:4]) and t("أ\u064f", x.w) or x.k == "verb" and not x.bare and t("\u064fو\u0652?ا|\u064e[وي]\u0652", x.w) or m[4] == "و" and t("\u064eو", x.w):
             return None
         n = e.noun(cls.LEMMA[stem])
         if not n:
