@@ -14,7 +14,7 @@
   The RETIRED sūras' file (iarab372_quran_retired.jsonl) is NO source: those verses are the Qurʾān part of the locked vowelling set.
   The LOCKED ḥadīth test (content/eval/locked_hadith372.jsonl) is NOT opened here. What protects it: content/eval/hadith372_wall.json
   holds the sha1 of every five-word window of its items; `locked_hit` drops a training row of ANY source that holds one of them."""
-import hashlib, json, pathlib, re, sys
+import collections, hashlib, json, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools" / "eval"))
 import iarab372_common as IC
@@ -23,6 +23,7 @@ LICENSE = {"iarab-quran": "text: the Qurʾān; labels: classical iʿrāb books (
            "iarab-hadith": "ḥadīth text and labels as quoted and stated by classical authors (d. 616–911 H) — public domain; the editions' notes are not used",
            "dev-iarab-quran": "as iarab-quran", "dev-iarab-hadith": "as iarab-hadith"}
 CASE = {"raf": "marfu", "nasb": "mansub", "jarr": "majrur", "jazm": "majzum"}
+REFUTED = collections.Counter()   # corpus → labels _rows masked (0 since the files were corrected on 23 Dec 2026)
 _LOCKED = None
 def locked_grams():
     global _LOCKED
@@ -49,6 +50,7 @@ def _rows(recs, source, split, row, clean, bare, MARK, with_vowels, group):
             v = clean(t); b = bare(v)
             if not b: continue
             w = lab.get(i) or {}
+            if w.get("cls") and IC.word_refutes(w["cls"], t): w = {}; REFUTED[r["id"].split(":")[0]] += 1   # (v380) a label the word itself refutes («مِنْ» a noun, «وَهُوَ» a verb): masked, whatever file it came from
             # the ending is a label only on a word whose office the author states AND whose written vowel agrees with it (the editions' vowelling of
             # the other words is the modern editor's: not a label)
             ok = with_vowels and MARK.search(v) and w.get("cls") and IC.strong(w, toks, i)

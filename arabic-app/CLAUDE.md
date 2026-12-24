@@ -37,6 +37,9 @@ They are the only honest measure of what a learner sees on a sentence that is in
 whole-suite run: not `cat`, not `grep`, not a row count by hand, not a parser run that prints a word. Only the two checks «v369-vowel» and «v371-R
 roles» read them, and only inside the whole suite; they print sums. Nothing is fitted, calibrated or debugged on them; a failure there is read through
 the sets that may be read (`roles_dev`, `roles_train`, `roles_retired369`, `roles371_open`, `devside_vowel`, the shelf typed bare).
+**Search by file name, never `grep -r content/eval` (v380).** `.rgignore` and `.gitattributes` (`-diff`) at the repository's root keep the locked sets, the owner's sentences,
+`research/owner-sentences/` and the wall file out of a plain `rg`, `git grep`, `git diff` and `git log -p`: a guard against an accident, no lock (`grep -r`, `rg -g`, a search tool's «glob» filter — which is `rg -g` —, a shell pattern like
+`content/eval/*.jsonl`, `git grep -a` still print them). A change of the gold therefore shows as «Binary files differ»: report it by counts from a script.
 **Keep both checks out of every `SMOKE_ONLY` pattern** — a bare «conjugation», «roles» or «v371-» matches one by accident (it happened on 2026-12-10);
 «v371-R roles» refuses to read its file under `SMOKE_ONLY` and fails unread. The 17 sūras of the retired role set are still the Qurʾān part of the
 locked VOWELLING set (`roles_split.json` → `vowel_locked`): their verses are not material for the vowelling engine, a prior or a model.
@@ -19954,7 +19957,7 @@ exists to calibrate on (every Shamela print fetched went to the locked set).
   (+1.61 MB: the model, fetched after the door; parsed on the first typed sentence — the meta only); bodies 12.96 → 14.58 MB gzip.
 - **Check** «v369-vowel — …» (the strings, bisection, dress, CRC, fields on three typed sentences, OFF, endings mode and a hinted call untouched;
   the locked set's every 8th sentence and the devside twin's against `content/eval/locked_vowel_floor.json`). `node tools/eval_locked_vowel.js
-  --floor` checks the whole locked set against the same file. «v368-ML»'s passive probe now finds the passive's two tables by their
+  --floor` checks the whole locked set against the same file (since v380 it fails before it reads: the whole set has no pinned floor, the old prior's is history). «v368-ML»'s passive probe now finds the passive's two tables by their
   «… لِلْمَجْهُولِ» headings, not as tables 4 and 5 (the emphatic nūn's tables follow them; same answers on the base build).
 - **Commands.** `node tools/eval_locked_vowel.js [--set devside | --file F] [--no-jumla] [--json F] [--rows F (not locked)]`;
   `QISSA_T369=observe|off`; `python3 tools/ml/calib_tashkil.py <rows…> --consensus 10 [--holdout f] [--write]`; `python3 tools/build_prototype.py`.
@@ -22043,6 +22046,8 @@ python3 tools/owner_sentences_score.py --gold content/eval/owner_sentences.jsonl
   (gold = his preferred reading, the word's `alts` the others), «misprint (owner DATE)» (no value; `misprint.reading` = the right word),
   «owner to clarify» (no value; `pending` keeps the candidates), «unruled (second check C|D|E)» (C keeps the value the gold has — the checker's;
   D / E stay held). Each touched word: `rulings[field]` = {ruledAt, kind, row, ruling (his text), note}; each touched record: `ruledAt`.
+  (v380) «dash (the owner wrote «—»: no case named, not scored)» — no value: a dash is neither an answer nor agreement (a BLANK case cell is «confirmed», a
+  dash never is). The 8 stored «text:—» (7 TRAIN, 1 TEST) carry it since 23 Dec 2026, a change of form only; the case figures' denominators fall by up to 8.
 - **Readers taught:** `owner_sentences_sheet.py` (`answer_of` writes a gold code as the sheet's answer — round-trip proven in the selftest;
   `unscored`, `not_a_label`); the scorer (`--gold`: a fresh analysis against the gold, no sheet; an allowed alternative is right; misprint /
   to clarify / blank D–E not scored; blank C scored as before; `--rulings` also takes the READ .json); `tools/ml/ft_data.py` takes no label
@@ -22264,10 +22269,14 @@ is the trace; the fetched pages stay there). The card with every table: **`resea
 - `content/eval/iarab372_hadith_{train,dev}.jsonl` and **`content/eval/locked_hadith372.jsonl` — the NEW LOCKED PROSE TEST** — stretches of ḥadīth (≤ 25 words, cut at the
   book's own stops) as four classical books quote and analyse them: al-ʿUkbarī «إعراب ما يشكل من ألفاظ الحديث» (7001), al-Suyūṭī «عقود الزبرجد» (14299), Ibn Mālik «شواهد
   التوضيح» (98123) and — added, because the three «mushkil» books leave few words with one analysis — Ibn Farḥūn «العدة في إعراب العمدة» (150600), the only word-by-word
-  iʿrāb of a ḥadīth text. Train 454 items / 591 labelled words · dev 45 / 52 · **locked 67 items (66 of 4–25 words), 85 graded words, 58 noun offices**.
+  iʿrāb of a ḥadīth text. Train 454 items / 591 labelled words (585 since v380: six labels the word itself refutes were taken off, «مِنْ» five times a noun, «وَهُوَ» once a verb;
+  one more in the Qurʾān TRAIN file, 3:19, 895 → 894; `iarab372_common.word_refutes` stands in both gates and where the rows are loaded for training) · dev 45 / 52 · **locked 67 items (66 of 4–25 words), 85 graded words, 58 noun offices**.
 - `content/rules/iarab_terms.json` — 218 terms of the grammarians' own vocabulary (term → category, meaning, the app's label where it names one; the Kufan and older
   wordings marked). The engines' lexicon does not know these words (667 of the 9,038 words of the owner's iʿrāb passages): this file is for it.
 - `research/sources/` — nine source files (README «v372-DATA»); the four ḥadīth books are written unit by unit WITHOUT the units of the locked draw.
+
+**(v380) No longer pristine, and it stays closed.** The whole suite has read `locked_hadith372.jsonl` and rules were changed after a read (v373-HAD); its labels come from the reader
+that labelled «مِنْ» a noun in the open TRAIN file, so it may hold the same fault. It is a floor against going back, not evidence of the accuracy on unseen prose. Do not repair its labels.
 
 **The locked ḥadīth set — `locked_hadith372.jsonl` is LOCKED like the two sets at the top of this file.** Nobody opens it: not `cat`, not `grep`, not a count by hand. Only the
 check **«v372-H roles — the locked ḥadīth role test»** reads it, inside the whole suite, and prints sums. **Keep «v372-H roles» out of every `SMOKE_ONLY` pattern** («v372»,
@@ -23135,7 +23144,11 @@ TEST row was opened: TEST rows went into a sealed zip and into n-gram walls by m
   - fp32 ONNX = torch: 100 %.
 - Why: onnxruntime's u8×s8 kernel saturates (int16 sums in vpmaddubsw) on an x86 CPU without VNNI. The documented remedy is `reduce_range=True`.
 - His export.json and pred_dev.int8pc.jsonl measure Colab's CPU, so they are redone on our side.
-- Round 3: export_onnx records the CPU flags and tries reduce_range; the web trial is run on the real file before any 8-bit file ships.
+- (Corrected, v380.) This line said that round 3's export «records the CPU flags and tries reduce_range»: it did neither; no run with reduce_range has been made on a CPU without VNNI,
+  so the saturation above is the likely cause, not a proven one. Since 23 Dec 2026 `ft_export.py` has the variants `int8_rr`, `int8pc_rr`, `int8head_rr`, `int8pchead_rr` (asked for by
+  name) and writes the CPU into export.json. On our CPU (it HAS VNNI; s4, 120 DEV sentences, 1,508 words with gold) the 7 bits cost little:
+  int8pc → int8pc_rr same first choice as torch: ending 99.75 → 99.75 %, role 99.37 → 98.86 %, case 98.92 → 98.80 %; ending accuracy 94.30 → 94.16 % (torch 94.16 %); same size.
+  That says nothing about a CPU without VNNI. Open: `--variants float32,int8pc,int8pc_rr` on the owner's Colab CPU. The web trial is run on the real file before any 8-bit file ships.
 ## v373-SRC — the next stories from the owner's Shamela links, and the sources the shelf rests on (2026-12-22)
 
 The owner (2026-12-22): «Extracting the sources implying the stories. Finding new stories and texts from given shamel links.» Worktree `q-src373`

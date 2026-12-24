@@ -27295,6 +27295,9 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     // is never opened, printed or run by an agent or a script outside the whole-suite run. This check prints sums only. A named subset that matches it by accident does NOT read the file: it fails here,
     // unread (`SMOKE_LOCKED=1` is the coordinator's own switch). KEEP «v372-H roles» OUT OF EVERY SMOKE_ONLY PATTERN (a pattern «v372», «roles» or «hadith» matches it).
     if (process.env.SMOKE_ONLY && process.env.SMOKE_LOCKED !== '1') throw new Error('NOT READ — the locked ḥadīth role set is read by the whole suite only; this check was selected by SMOKE_ONLY (keep «v372-H roles» out of every subset pattern)');
+    // (v380) NO LONGER PRISTINE: the whole suite has read this set and rules were changed after a read (v373-HAD). Its labels came from the same reader as the open TRAIN file, where «مِنْ» stood
+    // labelled as a noun (six such labels taken off on 23 Dec 2026); the same fault is possible here and is not looked for, because nobody opens the file. So: a floor against going back, no
+    // evidence of the accuracy on unseen prose. It stays closed, and its labels are not repaired.
     const ER = require('./eval_roles.js'); const bad = []; const recs = ER.load('hadith372'); const all = [];
     for (let i = 0; i < recs.length; i += 40) all.push(...await page.evaluate(ER.pageRun, { recs: recs.slice(i, i + 40), modes: ['bare', 'vowelled'] }));   // «vowelled» = as the edition prints the ḥadīth (the vowels it writes; ʿUqūd and the ʿUdda vowel fully or nearly, the other two lightly)
     const M = ER.summarize(all, ['bare', 'vowelled']);

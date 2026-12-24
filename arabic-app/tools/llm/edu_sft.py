@@ -243,6 +243,7 @@ def build(A):
             for x in r["words"]:
                 src = (x.get("src") or [x])[0]; ph = src.get("phrase")
                 if not ph or not x.get("cls") or x["i"] >= len(bw): continue
+                if FD.I372.IC.word_refutes(x["cls"], tk[x["i"]]): drop["classical labels the word itself refutes («مِنْ» a noun, «وَهُوَ» a verb)"] += 1; continue   # (v380)
                 ph = re.sub(r"^[^()«»]{1,40}\)\s*", "", ph).strip(" :،.")
                 add(sd, "book", src.get("book") or r.get("book"), "classical", "%s#%d" % (r["id"], x["i"]), "ar", "الجملة: %s\nالكلمة: %s" % (P.sentence_text(bw, x["i"]), bw[x["i"]]["full"]), S._MARK.sub("", ph), {"cls": x["cls"], "role": x.get("role") or "", "kase": x.get("case") or ""})
     # the last pass of wall 2, over EVERY written text (explanations quote the same matn in several places): DEV gives way to TEST, TRAIN to both

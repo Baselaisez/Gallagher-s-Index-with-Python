@@ -15,6 +15,10 @@ app, and no weight file belongs in the repository.
     int8         dynamic quantisation to 8 bits of the MatMul weights and the Gather tables, one scale per tensor (the naive one)
     int8pc       the same with one scale per output channel
     int8head     int8, but the heads and the last encoder layer keep their float weights;  int8pchead: the same with int8pc
+    int8_rr / int8pc_rr / int8head_rr / int8pchead_rr
+                 (v380) the same four with reduce_range: the weights in 7 bits, onnxruntime's remedy for an x86 CPU WITHOUT VNNI, whose 8-bit
+                 kernel adds two products in 16 bits and may saturate — try explicitly. Judge a file by «same_top_as_torch_pct» on such a CPU
+                 (the owner's Colab) AND on ours; export.json's «cpu» says which kind measured it. 7 bits may cost a little accuracy
     w4 / w8      (v372) WEIGHT-ONLY quantisation (MatMulNBits, 4 / 8 bits in blocks of 32; the word-piece table too at 4 bits): float32
                  arithmetic, so no activation is rounded — try explicitly
     static       static quantisation (QDQ, per channel, activations calibrated on 64 TRAIN sentences) — slow to make; try it explicitly
@@ -30,13 +34,24 @@ THE WEB VECTORS (v372 R6): the first --web-n DEV rows of 4–40 words in sha1(id
 probabilities Python onnxruntime gives with the SAME file — tools/ml/web/index.html must reproduce both.
 Needs: torch, transformers, onnx, onnxruntime.
 """
-import argparse, gzip, hashlib, json, os, pathlib, shutil, statistics, sys, time
+import argparse, gzip, hashlib, json, os, pathlib, platform, shutil, statistics, sys, time
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import ft_train as F
 
 ALL = ["float32", "fp16w", "int8", "int8pc", "int8head", "int8pchead"]
 QOPS = ["MatMul", "Gather"]
+INT8 = [v + r for r in ("", "_rr") for v in ("int8", "int8pc", "int8head", "int8pchead")]
+
+
+def cpu_kind(info=None):
+    """the CPU an 8-bit file was measured on: its name and the flags that decide which integer kernel runs (no VNNI: 16-bit sums, may saturate)"""
+    if info is None:
+        try: info = pathlib.Path("/proc/cpuinfo").read_text(encoding="utf-8", errors="replace")
+        except OSError: info = ""
+    get = lambda k: next((l.split(":", 1)[1].strip() for l in info.splitlines() if l.split(":", 1)[0].strip() == k and ":" in l), "")
+    fl = sorted(x for x in get("flags").split() if x == "avx2" or x.startswith("avx512") or "vnni" in x or x == "amx_int8")
+    return {"name": get("model name") or platform.processor() or platform.machine(), "flags": fl, "vnni": any("vnni" in x for x in fl)}
 
 
 def fp16_weights(src, dst, onnx, np):
@@ -50,6 +65,11 @@ def fp16_weights(src, dst, onnx, np):
         else: new.append(init)
     del g.initializer[:]; g.initializer.extend(new)
     nodes = list(g.node); del g.node[:]; g.node.extend(casts + nodes); onnx.save(m, dst)
+
+
+def run_max_len(m):
+    """the window the run was trained with (ft_train / ft_distill store it; a run older than that had 128). The page cuts by meta.json's value: it must be this one"""
+    return int(m.get("max_len") or 128)
 
 
 def feeds(s, pad, torch, tasks):
@@ -99,7 +119,7 @@ def same_rate(A_, B_):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--work", required=True); ap.add_argument("--base", required=True); ap.add_argument("--run", required=True)
     ap.add_argument("--rows"); ap.add_argument("--n", type=int, default=300); ap.add_argument("--threads", type=int, default=1)
-    ap.add_argument("--variants", default=",".join(ALL)); ap.add_argument("--pred-dev", default=""); ap.add_argument("--keep", default="")
+    ap.add_argument("--variants", default=",".join(ALL), help="comma list; default %s; also: %s, w4, w8, static" % (",".join(ALL), ", ".join(v for v in INT8 if v.endswith("_rr")))); ap.add_argument("--pred-dev", default=""); ap.add_argument("--keep", default="")
     ap.add_argument("--web", default="", help="write the web trial's files to this folder"); ap.add_argument("--web-variant", default="int8pc"); ap.add_argument("--web-n", type=int, default=200)
     A = ap.parse_args()
     import numpy as np, onnx, torch, onnxruntime as ort
@@ -109,8 +129,8 @@ def main():
     torch.set_num_threads(A.threads); dev = torch.device("cpu"); variants = [v for v in A.variants.split(",") if v]
     keep = set(A.keep.split(",")) | set(A.pred_dev.split(",")) | ({A.web_variant} if A.web else set())
     if A.web and A.web_variant not in variants: variants.append(A.web_variant)
-    tok = BertTokenizer.from_pretrained(A.base, do_lower_case=False); P = F.Pieces(tok, 128); pad = tok.pad_token_id
     model, m = F.load_run(A.run, A.base, torch, dev); model.eval(); tasks = model.tasks; withc = "diac" in tasks
+    tok = BertTokenizer.from_pretrained(A.base, do_lower_case=False); P = F.Pieces(tok, run_max_len(m)); pad = tok.pad_token_id
 
     class Wrap(torch.nn.Module):
         def __init__(s, t): super().__init__(); s.t = t
@@ -141,8 +161,8 @@ def main():
 
     def make(v, f):
         if v == "fp16w": fp16_weights(f32, f, onnx, np)
-        elif v in ("int8", "int8pc", "int8head", "int8pchead"):
-            quantize_dynamic(f32, f, weight_type=QuantType.QInt8, per_channel="pc" in v, op_types_to_quantize=QOPS, nodes_to_exclude=keep_float if "head" in v else None, extra_options={"MatMulConstBOnly": True})
+        elif v in INT8:
+            quantize_dynamic(f32, f, weight_type=QuantType.QInt8, per_channel="pc" in v, reduce_range=v.endswith("_rr"), op_types_to_quantize=QOPS, nodes_to_exclude=keep_float if "head" in v else None, extra_options={"MatMulConstBOnly": True})
         elif v in ("w4", "w8"):   # (v372) WEIGHT-ONLY quantisation (MatMulNBits, blocks of 32, symmetric): the activations stay float32
             from onnxruntime.quantization.matmul_nbits_quantizer import MatMulNBitsQuantizer
             q = MatMulNBitsQuantizer(onnx.load(f32), bits=int(v[1]), block_size=32, is_symmetric=True, op_types_to_quantize=("MatMul", "Gather"), quant_axes=(("MatMul", 0), ("Gather", 1)))
@@ -157,7 +177,7 @@ def main():
         else: raise ValueError("unknown variant " + v)
 
     so = ort.SessionOptions(); so.intra_op_num_threads = A.threads; so.inter_op_num_threads = 1
-    res = {"exporter": how, "onnxruntime": ort.__version__, "torch": torch.__version__, "threads": A.threads, "sentences": len(S), "load_1min_start": round(os.getloadavg()[0], 1),
+    res = {"exporter": how, "onnxruntime": ort.__version__, "torch": torch.__version__, "cpu": cpu_kind(), "threads": A.threads, "sentences": len(S), "load_1min_start": round(os.getloadavg()[0], 1),
            "arch": m.get("arch"), "params": sum(p.numel() for p in model.parameters()), "tasks": tasks,
            "words_per_sentence": round(sum(len(s["first"]) for s in S) / len(S), 1), "subtokens_per_sentence": round(sum(len(s["ids"]) for s in S) / len(S), 1),
            "matmul_kept_float_in_head_variants": len(keep_float), "matmul_in_graph": sum(1 for nd in g.node if nd.op_type in MM), "variants": {}}
@@ -201,9 +221,10 @@ def web_files(A, f, sess, allrows, P, pad, torch, tasks, np, tok, m):
     T = {}
     cf = pathlib.Path(A.run) / "calib.json"
     if cf.exists(): T = json.loads(cf.read_text())["T"]
-    meta = {"tasks": tasks, "labels": {h: F.LABELS[h] for h in tasks}, "chars": "".join(F.CHARS), "maxc": F.MAXC, "maxp": F.MAXP, "max_len": 128,
+    meta = {"tasks": tasks, "labels": {h: F.LABELS[h] for h in tasks}, "chars": "".join(F.CHARS), "maxc": F.MAXC, "maxp": F.MAXP, "max_len": run_max_len(m),
             "cls": tok.cls_token_id, "sep": tok.sep_token_id, "pad": pad, "unk": tok.unk_token_id, "arch": m.get("arch"), "calibration_T": T,
             "model_sha256": hashlib.sha256((d / "model.onnx").read_bytes()).hexdigest(), "model_bytes": (d / "model.onnx").stat().st_size, "variant": A.web_variant}
+    assert meta["max_len"] == P.max + 2, "the vectors were cut by another window than meta.json names"
     (d / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1))
     rows = sorted([r for r in allrows if 4 <= len(r["words"]) <= 40], key=lambda r: hashlib.sha1(r["id"].encode("utf-8")).hexdigest())[:A.web_n]
     S = F.make_samples(rows, P, tasks, train=False); PR = ort_rows(sess, S, rows, pad, torch, tasks, np); TP = top(PR)

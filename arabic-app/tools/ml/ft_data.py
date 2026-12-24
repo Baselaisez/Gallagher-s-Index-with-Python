@@ -78,6 +78,7 @@ END_CLASSES = ["a", "u", "i", "an", "un", "in", "o", "-"]
 ROLES = ["mubtada", "khabar", "fail", "naib", "maful", "mutlaq", "lah", "maah", "zarf", "ismKana", "khabarKana", "ismInna", "khabarInna",
          "mudafIlayh", "majrur", "nat", "atf", "badal", "hal", "tamyiz", "tawkid", "munada", "mustathna", "noun", "verb", "particle"]
 CASES = ["marfu", "mansub", "majrur", "majzum", "mabni", "mabni:marfu", "mabni:mansub", "mabni:majrur", "mabni:majzum"]
+OWNER_CASE = {"mabni:-": "mabni"}   # (v380) the owner's «built, and no seat at all» (mahalsiz): the gold keeps it — the scorer judges by it —, the model's class for it is «mabni»
 DIAC = ["-", "a", "u", "i", "o", "an", "un", "in", "S", "Sa", "Su", "Si", "San", "Sun", "Sin", "e", "ae", "Sae"]
 _DMAP = {frozenset(): "-", frozenset([C.FA]): "a", frozenset([C.DA]): "u", frozenset([C.KA]): "i", frozenset([C.SU]): "o", frozenset([C.FN]): "an",
          frozenset([C.DN]): "un", frozenset([C.KN]): "in", frozenset([C.SH]): "S", frozenset([C.SH, C.FA]): "Sa", frozenset([C.SH, C.DA]): "Su",
@@ -175,6 +176,22 @@ def plug_rows(meta, recs, hosts, stats):
         stats["words"] += len(ws); stats["ending labels"] += sum(1 for e in en if e); stats["role labels"] += sum(1 for e in ro if e); stats["case labels"] += sum(1 for e in ca if e)
         out.append({"id": "%s:%s" % (meta["source"], r.get("id")), "group": r.get("group") or "", "genre": r.get("genre") or "", "words": ws, "vow": vs, "end": en, "role": ro, "case": ca, "implicit": imp})
     return out
+
+
+def owner_case(v, source, guard, status=None):
+    """a case value of the owner's gold → the class the model learns, against the schema (counts only: the gold holds TEST rows, so no word and
+    no record is ever named). OWNER_CASE is mapped, for training only; «—» is named as what it is — he gives no case, which is no agreement
+    with the engine —; any other value outside CASES is counted under «!!», and the build stops on it (case_stop)"""
+    st = str(status or "")
+    if st.startswith("dash") or (isinstance(v, str) and v.startswith("text:") and v[5:].strip() in ("—", "–", "-")): guard["%s: case «—» (he names none: no label, no agreement)" % source] += 1; return None
+    if v in OWNER_CASE: guard["%s: case «%s» taught as «%s»" % (source, v, OWNER_CASE[v])] += 1; return OWNER_CASE[v]
+    if v and v not in CASES: guard["!! %s: case values the schema does not know" % source] += 1; return None
+    return v or None
+
+
+def case_stop(guard):
+    """the owner's case values the schema does not know → the lines the build stops with ([] = go on)"""
+    return ["%s: %d" % kv for kv in sorted(guard.items()) if kv[0].startswith("!!")]
 
 
 def grams(words, n=6):
@@ -392,7 +409,9 @@ def cmd_build(A):
 
     def row(id, source, split, group, words, vow, role=None, case=None, implicit=False, end=None, license=None, ship=None, teach=None):
         n = len(words); vow = [v or None for v in vow]
-        case = [x if x in CASES else None for x in (case or [None] * n)]
+        case = case or [None] * n; off = sum(1 for x in case if x and x not in CASES)
+        if off: guard["%s: case values outside CASES (no label)" % source] += off   # (v380) never silently
+        case = [x if x in CASES else None for x in case]
         return {"id": id, "source": source, "split": split, "group": group, "license": license or LICENSE.get(source, "own"),
                 "ship": SHIP.get(source, True) if ship is None else bool(ship), "teach": list(teach or TEACH.get(source, ["end", "role", "case", "diac"])),
                 "words": words, "vow": vow, "end": end or [E(v, implicit) for v in vow], "role": role or [None] * n, "case": case,
@@ -448,10 +467,11 @@ def cmd_build(A):
             # does NOT write must not become the label «-» (no mark) just because its last letter is ا و ي ى; a mark it does write stays a label
             if en[i] == "-" and (x.get("status") or {}).get("vowelled") == "typed by the owner" and T.wcode(clean(vs[i])) < 2:
                 en[i] = None; guard[source + ": «no mark» not taken from a half-vowelled typed word"] += 1
-        return dict(row(r["id"], source, split, r["id"].split("-")[0], ws, vs, [lab(x, "role") or None for x in X], [lab(x, "case") or None for x in X], end=en), text=r["text"])
+        return dict(row(r["id"], source, split, r["id"].split("-")[0], ws, vs, [lab(x, "role") or None for x in X], [owner_case(lab(x, "case"), source, guard, (x.get("status") or {}).get("case")) for x in X], end=en), text=r["text"])
     take([owner_row(r, "owner", "train") for r in R if r.get("split") == "train" and r["id"] not in devids], "owner", W, own_of=lambda r: r["id"])
     # ── TRAIN · (v372-DATA) the classical iʿrāb corpora: partial ROLE labels (a word the books do not speak of is masked)
     iq, ih = I372.train_rows(row, clean, bare, C.MARK)
+    for k, v in I372.REFUTED.items(): guard["%s: labels the word itself refutes (masked)" % k] += v
     take(iq, "iarab-quran", W); take(ih, "iarab-hadith", W)
     # ── TRAIN · Tashkeela sample (support; endings only)
     tk = work / "tashkeela_sample.jsonl"
@@ -489,6 +509,7 @@ def cmd_build(A):
     for r in R:
         if r["id"] in devids: dev.append(dict(owner_row(r, "owner-dev", "dev"), genre="owner " + r["id"].split("-")[0]))
         elif r.get("split") == "test": test.append(dict(owner_row(r, "owner-test", "test"), genre="owner " + r["id"].split("-")[0]))
+    if case_stop(guard): print("\n".join(case_stop(guard)) + "\n!! the owner's gold holds a case value the schema does not know: name it in CASES / OWNER_CASE, or correct the reader (tools/owner_sentences_sheet.py read_case). No row file was written."); sys.exit(1)
     # ── the proof pass on what is written: no training row collides with TEST / DEV / the sūras; no outside-corpus row with any owner record
     bad = collections.Counter()
     for r in train:

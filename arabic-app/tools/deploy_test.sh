@@ -62,7 +62,7 @@ JS
     node "$HERE/stored_br.js" "$T/$1" "$T/$1.b" >/dev/null; python3 - "$HERE" "$T/$1" <<'PY'
 import sys; sys.path.insert(0, sys.argv[1]); sys.argv = sys.argv[:1] + sys.argv[2:]
 from pathlib import Path; import web_release as w
-s = Path(sys.argv[1]); w.write_htaccess(s, w.csp([]), 1); w.write_probe(Path(str(s) + ".b"))
+s = Path(sys.argv[1]); w.write_htaccess(s, w.csp([]), 1); w.write_probe(Path(str(s) + ".b")); w.write_nginx(Path(str(s) + ".nginx"), w.csp([]), 1)
 PY
   }
   host() {   # NAME «modules left out» «extra lines»: Apache on $T/$NAME
@@ -88,6 +88,13 @@ PY
   host h6 "" "<LocationMatch \"^/(app-|data/).*[.]b[.]\">
 Header unset Content-Encoding
 </LocationMatch>"; upf m1 h6; ok "a host that is right for the probe and wrong for the real place: the plain page takes the stored one's place at once" 'grep -q "FORM: stored" "$T/out" && grep -q "FORM: plain — the stored form was up" "$T/out" && ! page | grep -q "\.b\.js"'
+  # (v380) one list of types to compress, in the site's rules, the probe's and nginx's; and a host that forces its own type on .js
+  lst() { sed -nE "s/.*$2 +([a-z][^;]*);?\$/\1/p" "$1" | tr ' ' '\n' | grep . | sort | tr '\n' ' '; }; L0="$(lst "$T/m1/.htaccess" DEFLATE)"
+  ok "one list of types: Brotli and deflate, the site and the probe, nginx (which names no text/html)" '[ "$(wc -w <<<"$L0")" -gt 8 ] && [ "$L0" = "$(lst "$T/m1/.htaccess" BROTLI_COMPRESS)" ] && [ "$L0" = "$(lst "$T/m1.b/probe.htaccess" DEFLATE)" ] && [ "$L0" = "$(lst "$T/m1.b/probe.htaccess" BROTLI_COMPRESS)" ] && [ "${L0/text\/html /}" = "$(lst "$T/m1.nginx" "min_length 1024; gzip_vary on; gzip_types")" ] && [ "${L0/text\/html /}" = "$(lst "$T/m1.nginx" brotli_types)" ]'
+  for ty in application/javascript application/x-javascript; do host h7 "" "<Files \"*.js\">
+ForceType $ty
+</Files>"; rm -rf "$T/h7"; mkdir "$T/h7"; upf m1 h7; n="$(cd "$T/m1" && ls app-*.js)"; h() { curl -s -D - -o "$T/got" -H "Accept-Encoding: $1" "http://127.0.0.1:$HP/$n" | tr -d '\r' | tr 'A-Z' 'a-z'; }; hb="$(h br)"; zb="$(stat -c %s "$T/got")"; hg="$(h gzip)"; zg="$(stat -c %s "$T/got")"; z0="$(stat -c %s "$T/m1/$n")"
+    ok "a host that forces $ty on .js: still compressed ($z0 bytes → br $zb, gzip $zg), the stored form still labelled once" 'grep -q "^content-type: $ty" <<<"$hb" && grep -q "^content-encoding: br$" <<<"$hb" && grep -q "^content-encoding: gzip$" <<<"$hg" && [ "$zb" -lt $((z0 / 2)) ] && [ "$zg" -lt $((z0 / 2)) ] && grep -q "FORM: stored" "$T/out"'; done
   mv "$T/m1.b" "$T/m1.away"; host h2 "headers"; upf m1 h2; ok "a bundle without its stored form: the plain form, as before" 'grep -q "FORM: plain" "$T/out" && grep -q "no stored form" "$T/out"'
 else echo "SKIP the two forms: apache2 and node are needed"; fi
 [ "$FAIL" = 0 ] && echo "deploy_test: all passed"; exit "$FAIL"

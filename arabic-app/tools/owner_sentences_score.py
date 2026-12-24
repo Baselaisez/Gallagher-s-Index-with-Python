@@ -360,7 +360,9 @@ def score(doc, rows, done, seen, source, second=None, rulings=None):
             elif not g and er:
                 put('role', er, er, True, ir.get('tier')); gw['role'] = er; gw['status']['role'] = 'confirmed'
             g = row.get('case_gold', ''); ec = (case_of_line(ir['ar'], ir.get('cls', '')) if ir.get('ar') else ir.get('case', '')) if ir else ''   # a verb's own state, never its pronoun's seat
-            if g and g != '?':
+            if is_dash(g) and read_case(g) is None:   # (v380) «—»: he names no case — no value, no figure, and never the branch below that writes the engine's case as «confirmed»
+                gw['status']['case'] = SH.DASH_CASE; tally['«—» for a case (no value, not scored)'] += 1
+            elif g and g != '?':
                 gc = read_case(g)
                 if gc is None: warn(f"{s['n']}:{w['i']} case «{g}» not read"); gc = 'text:' + g
                 put('case', ec or '(none)', gc, bool(same_case(ec, gc)), ir.get('tier')); gw['case'] = gc; gw['status']['case'] = 'corrected'
@@ -682,6 +684,13 @@ def selftest():
     d1, rows1, _, _ = load_sheet(xf); R1 = score(d1, rows1, set(), set(), 'selftest')
     g1 = {w['i']: w for w in R1['records'][0]['expect']['words']}
     assert g1[h]['role'] == 'maful' and g1[h]['status']['role'] == 'corrected' and g1[h]['status']['case'] == 'unreviewed (focus: not shown)' and R1['stat']['role']['n'] == R0['stat']['role']['n'] + 1
+    # (v380) «—» in the case column: no value and no figure, and it stays so when the gold is read back; a blank cell is still «confirmed», an unreadable answer still counted
+    cd = {'mode': 'bare', 'sentences': [{'n': 1, 'id': 'd-001', 'split': 'train', 'raw': 'a b c', 'words': [word(i, 'زيد', 'زَيْدٌ', 'likely', 'likely') for i in (1, 2, 3)]}]}
+    R2 = score(cd, {(1, 1): {'case_gold': '—'}, (1, 2): {'case_gold': ''}, (1, 3): {'case_gold': 'xyz'}}, {1}, set(), 'selftest'); g2 = R2['records'][0]['expect']['words']
+    assert 'case' not in g2[0] and g2[0]['status']['case'] == SH.DASH_CASE and SH.unscored(SH.DASH_CASE) and SH.not_a_label(SH.DASH_CASE) and 'confirmed' not in SH.DASH_CASE
+    assert g2[1]['case'] == 'marfu' and g2[1]['status']['case'] == 'confirmed' and g2[2]['case'] == 'text:xyz' and R2['stat']['case']['n'] == 2
+    r2, _, _ = rows_from_gold(cd, {'d-001': R2['records'][0]}); assert r2[(1, 1)]['case_gold'] == '?' and r2[(1, 2)]['case_gold'] == 'merfû'
+    assert score(cd, r2, {1}, set(), 'selftest')['stat']['case']['n'] == 2
     print('selftest OK')
 
 def main():
