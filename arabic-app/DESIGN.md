@@ -1323,3 +1323,8 @@ its size and gets v320's invisible 44 px hit area, a control in a sheet grows; r
 - **The opening** (first visit, and «watch again» in the settings): a lantern is lit, a book opens, the road rises out of it. Transform and opacity only. The moment the app is ready it goes over to its last picture and fades, over a page that already takes taps; a tap or a key ends it. The light is the lamp's: the book itself never shines. Its cover wears a lobed shamsa with pendants; never an almond with a round centre, which reads as an eye.
 - **The cards.** Untouched: the picture alone. In hand: one bar at its foot (no ring beside it: one fact, one mark). Finished: an illuminated frame and a gold seal. The states differ in shape, not only in colour. A press: the picture gives way, one light passes, under half a second.
 - **Still means still**: with reduced motion or the motion setting off, no opening, no light, no settling frame.
+
+## v380 — search and backup
+
+- **A story found by its name stands above the word hits**, in the same row as an in-text hit (`.txt-hit`): three, then one button for all. A story found only by its subtitle stands there only when no word was found: the words a student looked for come as near to the top as they can.
+- **Before something is replaced, both sides are shown** (date, cards, stories started, sentences read), and a line says so when this device holds more. A failure says first what stayed as it was.

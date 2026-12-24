@@ -28257,6 +28257,56 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (py.differ || py.words !== r.words || py.verbUnderVerb) throw new Error('the twin: ' + J(py)); console.log('      v380-AMIL: ' + r.verbs + ' verbs, governed by a verb ' + r.before + ' before, ' + r.after + ' now · ' + r.pairs + ' pairs · ' + r.unclear + ' of ' + r.words + ' words «not clear» · twin ' + py.differ + ' differ · ' + r.ms + ' ms');
   });
   // <<< v380-AMIL END
+  // >>> v380-ID
+  await check('v380-ID — a restore that fails changes nothing: a write refused at the k-th place, for every k, leaves every key as it was; a damaged or foreign file is refused before anything is touched; the caches are neither saved nor restored; a storage that dies half way keeps the old state for «Save backup»', async () => {
+    const r = await page.evaluate(() => {
+      const P = Storage.prototype, put = P.setItem, rm = P.removeItem, all = () => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); o[k] = localStorage.getItem(k); } return o; }, keep = all(), J = o => JSON.stringify(Object.keys(o).sort().map(k => [k, o[k]])), o = { bad: [] };
+      const lay = d => { localStorage.clear(); for (const k in d) put.call(localStorage, k, d[k]); };
+      const dev = { 'qissa-deck': JSON.stringify(Array.from({ length: 40 }, (_, i) => ({ lex: 'l' + i, type: 'word' }))), 'qissa-progress': '{"a":{"1:s1":1},"b":{"1:s1":1}}', 'qissa-streak': '{"days":9,"last":"x"}', 'qissa-only-here': 'zz', 'qissa-relax-1-a': '[1]', 'not-ours': 'q' };
+      const src = { 'qissa-deck': '[{"lex":"n","type":"word"}]', 'qissa-progress': '{"a":{"1:s1":1}}', 'qissa-goal': '{"reviews":7,"newWords":2}', 'qissa-new': 'n'.repeat(3000), 'qissa-relax-0-b': 'old' }, F = d => JSON.stringify({ app: 'qissa-backup', version: 1, exportedAt: '2026-12-12T10:00:00Z', data: d }), file = F(src);
+      try {
+        for (const mode of ['once', 'dead']) for (let k = 1; k <= 5; k++) { lay(dev); const b = J(all()); let n = 0; P.setItem = function(a, v){ n++; if (mode === 'once' ? n === k : n >= k) throw new Error('full'); return put.call(this, a, v); };
+          const x = Backup.importText(file); P.setItem = put; if (x === 0 ? J(all()) !== b : !(x === -1 && mode === 'dead' && JSON.stringify(JSON.parse(Backup.exportJson()).data['qissa-deck']) === JSON.stringify(dev['qissa-deck']))) o.bad.push([mode, k, x]);
+          if (x === -1) { P.setItem = () => { throw new Error('full'); }; const y = [Backup.importText(file), Backup.importText(F({ 'qissa-deck': '[{' })), /role="status">[^<]{20}/.test(Backup.html())]; P.setItem = put; const w = JSON.parse(Backup.exportJson()).data['qissa-deck'] === dev['qissa-deck'], z = Backup.importText(file); if (y.join() !== '-1,-1,true' || !w || z !== 4 || Backup.held) o.bad.push(['again', k, y, w, z]); } Backup.held = null; }
+        for (const [t, w] of [['nope', null], ['{"app":"other"}', null], [F({ ...src, 'qissa-deck': '[{' }), 0], [F({ ...src, 'qissa-progress': '[]' }), 0], [F({ ...src, 'qissa-xp': 5 }), 0]]) { lay(dev); const b = J(all()), x = Backup.importText(t); if (x !== w || J(all()) !== b) o.bad.push(['file', t.slice(0, 40), x]); }
+        lay({ 'qissa-goal': 'null' }); for (const k in SAVED380) { const v = saved380(k); if (Array.isArray(v)) v.push({ x: 1 }); else v.x = { y: 1 }; if (/"x"/.test(JSON.stringify([saved380(k), SAVED380[k]]))) o.bad.push(['not a copy', k]); }
+        lay({ 'qissa-progress': JSON.stringify({ a: Object.fromEntries(Array.from({ length: 380 }, (_, i) => ['1:s' + i, 1])) }), 'qissa-aside380-deck': '[{' }); o.long = Backup.ask(Backup.parse(F({ 'qissa-progress': '{"a":{"1:s1":1}}' }))).includes(ui().bkMore); Backup.importText(F({ 'qissa-progress': '{}' })); o.aside = localStorage.getItem('qissa-aside380-deck');
+        lay(dev); const f = Backup.parse(file), was = state.uiLang; o.ask = ['tr', 'en'].map(l => { state.uiLang = l; return Backup.ask(f); }); state.uiLang = was; o.n = Backup.importText(file); o.after = all(); o.exp = Object.keys(JSON.parse(Backup.exportJson()).data);
+      } finally { P.setItem = put; P.removeItem = rm; Backup.held = null; lay(keep); } return o; });
+    const J = JSON.stringify; if (r.bad.length) throw new Error('not as before: ' + J(r.bad));
+    if (r.n !== 4 || r.after['qissa-only-here'] || r.after['qissa-relax-1-a'] !== '[1]' || r.after['qissa-relax-0-b'] || r.after['not-ours'] !== 'q' || r.after['qissa-new'].length !== 3000 || r.exp.some(k => /relax|not-ours/.test(k))) throw new Error('a whole restore: ' + J([r.n, r.exp]));
+    if (!r.long || r.aside !== '[{') throw new Error('more inside one story, and what was set aside: ' + J([r.long, r.aside]));
+    if (!/12 Aralık 2026/.test(r.ask[0]) || !/kart: 1 · başlanan hikâye: 1 · okunan cümle: 1[\s\S]*kart: 40 · başlanan hikâye: 2 · okunan cümle: 2[\s\S]*Bu cihazda daha fazlası var/.test(r.ask[0]) || !/12 December 2026[\s\S]*cards: 1 · stories started: 1 · sentences read: 1[\s\S]*cards: 40 · stories started: 2 · sentences read: 2[\s\S]*holds more/.test(r.ask[1])) throw new Error('the question shows both sides: ' + J(r.ask));
+  });
+  await check('v380-ID — the app always opens: with all eight saved values of the start cut off the library opens without an error, each is set aside under its own key, the Backup box says so, and choosing a file asks first (cancel changes nothing)', async () => {
+    const ctx = await browser.newContext(), pg = await ctx.newPage(), errs = [], asked = []; pg.on('pageerror', e => errs.push(String(e).slice(0, 160))); pg.on('dialog', d => { asked.push(d.message()); d.dismiss(); });
+    try { const K = ['deck', 'progress', 'streak', 'today', 'goal', 'elo', 'elo-items', 'elo-hist'];
+      await pg.addInitScript(K => { if (localStorage.getItem('id380')) return; localStorage.setItem('id380', '1'); localStorage.setItem('qissa-welcomed', '1'); K.forEach(k => localStorage.setItem('qissa-' + k, '{')); }, K);
+      await pg.goto(url); await pg.waitForFunction(() => document.querySelectorAll('.lib-card:not(.skel)').length > 5, null, { timeout: 60000 });
+      const a = await pg.evaluate(K => { openStats(); return { aside: K.filter(k => localStorage.getItem('qissa-aside380-' + k) === '{'), deck: state.deck.length, goal: state.goal.reviews, elo: state.elo.nahw, note: !!document.getElementById('bkAside'), before: JSON.stringify(Backup.now()) }; }, K);
+      if (errs.length || a.aside.length !== 8 || a.deck !== 0 || a.goal !== 20 || a.elo !== 1200 || !a.note) throw new Error(JSON.stringify([errs.slice(0, 2), a]).slice(0, 500));
+      const file = d => ({ name: 'b.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ app: 'qissa-backup', version: 1, exportedAt: '2026-12-12T10:00:00Z', data: d })) });
+      await pg.setInputFiles('#bkImport', file({ 'qissa-deck': '[{' })); await pg.waitForFunction(() => document.getElementById('bkMsg').textContent === ui().bkNo, null, { timeout: 5000 });
+      await pg.setInputFiles('#bkImport', file({ 'qissa-deck': '[{"lex":"n","type":"word"}]' })); for (let i = 0; i < 40 && !asked.length; i++) await pg.waitForTimeout(50);
+      const same = await pg.evaluate(b => JSON.stringify(Backup.now()) === b, a.before); if (asked.length !== 1 || !same) throw new Error('the question, and cancel: ' + JSON.stringify([asked, same]));
+    } finally { await ctx.close(); }
+  });
+  await check('v380-ID — search finds a story by its name: every title of the shelf, typed whole in Turkish, in English or in bare Arabic, is among the first three; the cards stand above the word hits while the index is still being built, three and a button for the rest; a card opens its story, a word hit still opens its word', async () => {
+    const r = await page.evaluate(async () => { const o = { bad: [] }, was = state.uiLang, lv = state.myLevel, plain = x => String(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’'ʿʾ]/g, ''), ids = () => [...sheetInner.querySelectorAll('[data-name380]')].map(b => b.dataset.name380);
+      try { for (const l of ['tr', 'en']) { state.uiLang = l; for (const st of STORIES) for (const q of [st.title.tr, st.title.en, strip(st.title.ar), plain(st.title.en).toLowerCase()]) { const k = Names380.find(q).findIndex(h => h.st === st); if (k < 0 || k > 2) o.bad.push([st.id, q, k]); } }
+        state.uiLang = 'tr'; closeSheet(); const C = CORPUS, C2 = CORPUS_PART144; CORPUS = null; CORPUS_PART144 = null; window.__QISSA_RENDER_SYNC = false;
+        try { openSearch('ayn'); o.early = [!!sheetInner.querySelector('.search-wait'), ids()]; const t = Date.now(); while (sheetInner.querySelector('.search-wait') && Date.now() - t < 60000) await new Promise(x => setTimeout(x, 50)); } finally { window.__QISSA_RENDER_SYNC = true; if (!CORPUS) { CORPUS = C; CORPUS_PART144 = C2; } }
+        o.late = [!!sheetInner.querySelector('.search-wait'), ids()]; openSearch('الأسد'); const n = document.getElementById('names380'), hit = sheetInner.querySelector('.hit'); o.above = !!(n && hit && n.compareDocumentPosition(hit) & 4);
+        openSearch('kelile'); o.three = ids().length; o.mark = [...sheetInner.querySelectorAll('#names380 mark')].map(m => m.textContent).join(); document.getElementById('names380All').click(); o.all = ids().length; o.want = Names380.find('kelile').filter(h => !h.sub || !sheetInner.querySelector('.hit')).length; o.h = Math.min(...[...sheetInner.querySelectorAll('#names380 .txt-hit')].slice(0, 3).map(b => b.getBoundingClientRect().height));
+        const i = document.getElementById('corpusSearch'); i.value = 'kelil'; i.dispatchEvent(new Event('input')); o.again = ids().length; i.value = 'xqzw'; i.dispatchEvent(new Event('input')); o.none = [!!document.getElementById('names380'), !!document.getElementById('searchClear340')];
+        openSearch('baba'); o.sub = [...sheetInner.querySelectorAll('.hit')].length ? Names380.find('baba').filter(h => h.sub && ids().includes(h.st.id)).length : 0; openSearch('the'); const all = document.getElementById('names380All'), nb = Number(all.textContent.match(/\d+/)[0]); all.click(); o.many = nb > 60 && ids().length === nb && !document.getElementById('names380All');
+        openSearch('ayn calut'); sheetInner.querySelector('[data-name380]').click(); await new Promise(x => setTimeout(x, 400)); o.open = CUR && CUR.id; o.closed = !sheet.classList.contains('show');
+      } finally { state.uiLang = was; state.myLevel = lv; closeSheet(); renderLibrary(); } return o; });
+    const J = JSON.stringify; if (r.bad.length) throw new Error('titles not among the first three: ' + r.bad.length + ' ' + J(r.bad.slice(0, 5)));
+    if (!r.early[0] || r.early[1][0] !== 'ayn-jalut' || r.late[0] || J(r.late[1]) !== J(r.early[1]) || !r.above) throw new Error('above the hits, before the index: ' + J([r.early, r.late, r.above]));
+    if (r.three !== 3 || r.mark !== 'Kelîle,Kelîle,Kelîle' || r.all < 10 || r.all !== r.want || r.sub || !r.many || r.h < 44 || r.again !== 3 || r.none[0] || !r.none[1] || r.open !== 'ayn-jalut' || !r.closed) throw new Error(J(r));
+  });
+  // <<< v380-ID
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
   });
