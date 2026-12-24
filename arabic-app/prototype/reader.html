@@ -21153,7 +21153,7 @@ function* jumlaGen367(){
   if (rd) h += `<div class="vread"><span class="vr-lbl">${ui().readLbl}</span>
     <p>${rd.text}</p>${rd.why ? `<p class="vnote">${rd.why}</p>` : ""}</div>`;
   h += `<p class="sarf-note">${ui().jumlaHonest}</p>`;
-  try { Office491.at = { s: conjState.jumla, w: rows.map(r => String(r.w || "").normalize("NFC").replace(/[ً-ْٰـ]/g, "")), y: yq491 }; } catch (e) {}   // (v491) what the model may add to: the words and their cards
+  try { Office491.at = { s: conjState.jumla, w: rows.map(r => String(r.w || "").normalize("NFC").replace(/[ً-ْٰـ]/g, "")), y: yq491, r: tv368 ? null : rows }; } catch (e) {}   // (v491) what the model may add to: the words and their cards; r: the rows, where the learner wrote the vowels
   return h;
 }
 function renderJumlaOut(pre){
@@ -59338,7 +59338,11 @@ Object.assign(L.tr, { h377Ask: "Burada {n} kelime hâlâ açık. Küçük bir di
 const Office491 = {
   MIN: .9, NOT: /^(?:noun|verb|particle)$/, at: null,
   kin(r){ return /^khabar/.test(r || "") ? "khabar" : r; },   // the khabar of kāna or inna is a khabar: no second office
-  offer(y, r){ if (!y || y.tier !== "open" || !r || !(r[1] >= this.MIN) || this.NOT.test(r[0]) || !Yaqin369.ROLE_LBL[r[0]]) return null; if (this.kin(r[0]) === this.kin(y.role)) return { role: r[0], same: true };
+  // where the learner wrote the vowels, the case they show (CaseEngine) is not contradicted: the model reads bare words and cannot see it
+  CASE: { mubtada: "raf", khabar: "raf", fail: "raf", naib: "raf", ismKana: "raf", khabarInna: "raf", maful: "nasb", mutlaq: "nasb", lah: "nasb", maah: "nasb", zarf: "nasb", khabarKana: "nasb", ismInna: "nasb", hal: "nasb", tamyiz: "nasb", mudafIlayh: "jarr", majrur: "jarr" },
+  fits(role, c){ const k = this.CASE[role]; return !k || !/^(raf|nasb|jarr)$/.test(c || "") || c === k; },
+  written(a, i){ if (!a.r) return null; try { return (CaseEngine.claim(a.r, i) || {}).k || null; } catch (e) { return null; } },
+  offer(y, r, c){ if (!y || y.tier !== "open" || !r || !(r[1] >= this.MIN) || this.NOT.test(r[0]) || !Yaqin369.ROLE_LBL[r[0]] || !this.fits(r[0], c)) return null; if (this.kin(r[0]) === this.kin(y.role)) return { role: r[0], same: true };
     return y.alts.some(a => this.kin(a.role) === this.kin(r[0])) ? null : { role: r[0], same: false }; },
   // the received text: its marks and the words that bring it in, the pieces the rhetoric lab holds, and every sentence of the shelf that carries a verse or belongs to a ḥadīth
   b(t){ return Joy376.bare(t).replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/[^\u0621-\u064A ]/g, " ").replace(/\s+/g, " ").trim(); }, _q: null,
@@ -59348,7 +59352,7 @@ const Office491 = {
   paint(){ const out = document.getElementById("jumlaOut"), a = this.at, H = Harekele377; if (!out || !a || a.s !== conjState.jumla || !H.can()) return; const L = [...out.querySelectorAll("li[data-yq]")], sum = out.querySelector(".yq-sum"); if (!sum || L.length !== a.y.filter(Boolean).length) return;
     const n = a.y.filter(y => y && y.tier === "open").length; if (!n) return; if (a.q === undefined) { if (!BODY341.ready()) { BODY341.wait(() => this.paint(), undefined, "office491"); return; } a.q = this.quiet(a.s); } if (a.q) return;
     const U = ui(), E = escapeAttr, tr = state.uiLang === "tr" ? 2 : 1; let el = document.getElementById("of491"); if (!el) { el = document.createElement("div"); el.id = "of491"; sum.after(el); }
-    const m = H.st === "on" && !H.old ? H.send("o|" + a.w.join(" "), () => ({ words: a.w })) : null; let k = 0; const O = m && m.r ? a.y.map((y, i) => this.offer(y, m.r[i])) : []; for (const o of O) if (o && !o.same) k++;
+    const m = H.st === "on" && !H.old ? H.send("o|" + a.w.join(" "), () => ({ words: a.w })) : null; let k = 0; const O = m && m.r ? a.y.map((y, i) => this.offer(y, m.r[i], this.written(a, i))) : []; for (const o of O) if (o && !o.same) k++;
     H.box(el, n, { ask: H.old ? U.o491Old : U.o491Ask, use: !H.old, on: H.old ? `<p>${E(U.o491Old)}</p>` : !m ? `<p>${E(U.h377Read)}</p>` : !m.r ? `<p>${E(U.h377Bad)}</p>` : `<p><b>${E((k ? U.o491Done : U.o491None).replace("{n}", k))}</b> ${E(k ? U.o491Note : "")}</p>` });
     let j = 0; a.y.forEach((y, i) => { if (!y) return; const li = L[j++], o = O[i]; if (!o || li.querySelector(".yq-m491")) return; const R = Yaqin369.ROLE_LBL[o.role], at = li.querySelector(".yq-alts");
       if (o.same) { if (at) at.insertAdjacentHTML("beforeend", `<div class="yq-m491">${E(U.o491Same)}</div>`); return; }
