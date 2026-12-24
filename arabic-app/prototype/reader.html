@@ -31799,10 +31799,13 @@ class LazimEngine {
     return o;
   }
   /* mutaʿaddī: the text seated a direct object after the verb, and at least twice as often as it seated a noun doer there */
-  static transitive(lemma, ex){ if (this.faula(lemma)) return false; const o = this.of(lemma, ex), b = this.both378 ? o.both || 0 : 0; return o.obj >= 1 && o.obj >= 2 * o.doer || o.obj + b >= 2 && o.obj + b >= 2 * (o.doer - b); }
+  static transitive(lemma, ex){ if (this.faula(lemma)) return false; const o = this.of(lemma, ex), b = this.both378 ? o.both || 0 : 0; return o.obj >= 1 && o.obj >= 2 * o.doer || o.obj + b >= 2 && o.obj + b >= LazimEngine.wide381 * (o.doer - b); }
   /* (v378-FIX) «سَأَلَ الرَّجُلُ الْإِمَامَ»: the object behind the noun doer is as good a witness as one that stands next to the verb. Counted as a doer row it spoke AGAINST the verb: a few new
      tales with such lines, and سَأَلَ (36 object rows, 21 doer rows, 14 of them with an object) was no longer transitive, «سأل الطالب المعلم» had no object. One such row alone is not enough (اِشْتَمَلَ, فَكَّرَ). false: the older count */
   static both378 = true;
+  /* (v488 gate) the wider count asks for three to one. At two to one it also took the verbs of arriving, whose object is a TOWN («قَدِمَ الْكُوفَةَ»: 12 lines against 6), and «قدم صديقك خالد» lost its doer.
+     Read bare on the whole shelf (2 → 3): unmarked endings 7 words back and none lost, no mark at all 5 back and 4 lost. */
+  static wide381 = 3;
   /* the measure فَعُلَ is never transitive (Ibn ʿAqīl 3:126, p. 804: «إذا كان الفعل على فعل ولا يكون إلا لازما»): the ledger's key has no short vowels, and «كَرُمَ» took the objects of كَرَّمَ */
   static faula378 = true;
   static faula(l){ return this.faula378 && /^[ء-ي]\u064E[ء-ي]\u064F[ء-ي]\u064E$/.test(String(l || "").normalize("NFC")); }
