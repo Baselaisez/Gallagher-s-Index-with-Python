@@ -93,7 +93,7 @@ class TestRowsGuard(unittest.TestCase):
     OPEN = ("arabic-app/content/eval/roles_dev.jsonl", "arabic-app/content/eval/locked_vowel_floor.json", "arabic-app/research/sources/a.txt")
 
     def test_one_list(self):
-        rd = lambda n: [l.split()[0] for l in (ROOT.parent / n).read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith(("#", "* "))]
+        rd = lambda n: [l.split()[0] for l in (ROOT.parent / n).read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith(("#", "* ")) and "filter=" not in l]   # (v489) the page's own filter line (v380-SIZE) holds no rows
         last = lambda x: x.replace("/**", "/").rstrip("/").split("/")[-1]
         self.assertEqual([last(x) for x in rd(".rgignore")], [last(x) for x in rd(".gitattributes")]); self.assertEqual(len(rd(".rgignore")), 4)
 
