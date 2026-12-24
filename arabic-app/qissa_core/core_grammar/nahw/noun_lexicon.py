@@ -255,6 +255,7 @@ class NounLexicon:
                 continue
             t = best[1]
             if lem == l0:
+                t.verbal = t.verbal or v.verbal   # كَفّ «refraining (masdar)» and كَفّ «the palm» are one written word: a governor's word it stays
                 t.alts, t.twin = v.alts, v.twin
             else:
                 t.alts = [v] + [a for a in (v.alts or []) if a is not t and nfc(js_str(a.lemma)) != lem]

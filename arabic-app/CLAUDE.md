@@ -23910,3 +23910,9 @@ The engines read their lexicon from STORIES in package order, so one new story a
 - **Measure of the index**: processor time of the first build in a fresh node, runs in turn. The median is noisy when other jobs run; compare the least.
 - **The standing check** `tools/old_readings378.js` (suite: one sentence in forty; `OLD378=all`: the whole shelf): the sentences of `content/eval/shelf_old.json` read with that shelf's stories alone and with all. A changed answer needs a verdict in `content/eval/old_readings_judged.json`; its `known` list (words the order by use lost) can only become shorter. After a release, write the new shelf into `shelf_old.json` and empty `records`.
 - **Known and open**: bare «يعاد المريض» shows «repeated» (same vowels); «لم أدخله», «لم أكرمه», «لم أعاده»: a first person of Form IV with a pronoun is read as a past behind «لم».
+
+### v488 gate (2026-12-23): what the first full run taught
+- The 88 new stories grew the lexicon, and a grown lexicon turns the ORDER of homographs. Thirty checks went red; every loss on an older story was mended in the engine (v380-QWD, v380-RUL, v381-HOM), and only counts proved record by record against v487 moved their pins (each pin names its new records).
+- `WujuhEngine.maOf488`: the page's reader of «مَا» asks `MaEngine` for the letter of time («آخِرُ وَقْتِهَا مَا لَمْ …»), the exception («مَا خَلَا») and «بَعْدَ مَا»; switch `offMaLam488`. 1,151 of 1,350 agree (older stories: five gained, none lost).
+- `RootFinder.orderNouns378` and `NounLexicon.order378`: when another SENSE of the same written word takes the key, the maṣdar mark stays (كَفّ «refraining» / «the palm»).
+- The Sarf lab's passive of Form I goes by the ROOT'S BASE before it asks `MaqsudEngine.majhul` (v380-MAJ; twin `LabFormI` in `qissa_core/.../tasrif/passive.py`, cells from the books in `qissa_core/tests/majhul380.json`); older notes in this file that say it comes straight from `majhul` are superseded.
