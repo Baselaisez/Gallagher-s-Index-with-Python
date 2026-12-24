@@ -14,7 +14,7 @@ const RUN = L => { const H = x => String(x || '').normalize('NFC').replace(/[\u0
     for (const k of ['_lex24', '_pos24', '_orig24', '_lastGraded26', '_carry26']) DabtEngine[k] = null;
     try { out = (DabtEngine.vowel(t, 'endings').words || []).map(w => [String(w.out || ''), String(w.rule || '')]); } catch (e) { out = [['ERR ' + e.message, '']]; }
     return { lines, plain: lines.map(H), full, fplain: full.map(H), out }; }); };
-const marks = w => (String(w).normalize('NFC').replace(/[اى]$/, '').match(/[\u064b-\u0652]+$/) || [''])[0].split('').sort().join('');
+const marks = w => (String(w).normalize('NFC').replace(/[اى]$/, '').match(/[\u064b-\u0652]+$/) || [''])[0].replace(/\u0651/g, ''); // the vowel alone: a shadda the engine leaves out is no wrong ending
 (async () => {
   const D = JSON.parse(fs.readFileSync(FILE, 'utf8')), E = D.rules.flatMap(r => r.examples.map(e => [r, e])), all = [...E.map(x => x[1].s), ...D.ours.map(x => x.s)];
   const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH, args: ['--no-sandbox'] }), p = await b.newPage();

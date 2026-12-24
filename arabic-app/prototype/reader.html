@@ -24720,7 +24720,7 @@ class NotePoint379 {
    word: there it is «←»; and a
    Latin comma or dash between two Arabic words made one run from the right of them, so «A, B is …» stood as «B, A is …»: a mark (U+200E) keeps the order. inline() for a line, block() for an explanation; the first <p> stays the opening paragraph. */
 class NoteText379 {
-  static inline(t){ return String(t || "").replace(/([\u0621-\u0652\u0670\u0671\u0640][)»\]*]*(?: ?[,;:]| —)) (?=[(«\[*]*[\u0621-\u064a\u0671])/g, "$1\u200e ").replace(/([\u0621-\u0652\u0670\u0671\u0640][)»\]*]*\s*)→(\s*[(«\[*]*[\u0621-\u064a\u0671])/g, "$1←$2").replace(/\*\*([^*\n]+)\*\*/g, "<b>$1</b>")
+  static inline(t){ return String(t || "").replace(/([\u0621-\u0652\u0670\u0671\u0640]»)([،؛] ?)(?=«[\u0621-\u064a\u0671])/g, "$1\u200e$2\u200e").replace(/([\u0621-\u0652\u0670\u0671\u0640][)»\]*]*(?: ?[,;:]| —)) (?=[(«\[*]*[\u0621-\u064a\u0671])/g, "$1\u200e ").replace(/([\u0621-\u0652\u0670\u0671\u0640][)»\]*]*\s*)→(\s*[(«\[*]*[\u0621-\u064a\u0671])/g, "$1←$2").replace(/\*\*([^*\n]+)\*\*/g, "<b>$1</b>")
     .replace(/`([a-z0-9-]+)`/g, (m, id) => GRAMMAR[id] ? "«" + T(GRAMMAR[id].title) + "»" : m); }
   /* a side of a common mistake in the reader's own language (469 stood in Turkish for both); one with words of his language in it runs from the left */
   static side(m, f){ return state.uiLang !== "tr" && m[f + "En"] || m[f]; }

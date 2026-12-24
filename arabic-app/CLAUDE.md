@@ -23884,7 +23884,7 @@ A page «2:250 (الشاملة)» = volume 2, page 250 of the electronic text: o
   and ALL words of the ten small rules (169 + 25 + 227 + 119). «نافية» stands inside «استئنافية»: match it with `(^|[^ئ])`.
 - **Order in `renderNote`**: title, plain line, the book's words. The governor paragraph (English in both languages) and long question lists are in the full explanation; a short governor and questions of at most 40 letters stay above. «476/undefined» (14 rows of Shudhūr) mended in `page()`.
 - **25 more** (`jam-muannath-salim`, `anwa-ma`, `ism-maful`, … `kaanna-lakinna-layta-laalla-fil-kafiya`), same form. The old first line opens the explanation unless it said the same thing. Measure: `python3 tools/eval/notes379.py`.
-- Open: 30 of the 55; the story examples that no longer stand in their story; the governor texts have no Turkish.
+- Open then (the last two are done in stage three): 30 of the 55; the story examples that no longer stand in their story; the governor texts have no Turkish.
 
 ### Stage three — three readers' findings, both languages, the rules as data (2026-12-23)
 
@@ -23895,4 +23895,7 @@ A page «2:250 (الشاملة)» = volume 2, page 250 of the electronic text: o
 - **Each reader in his own language**: `amilTr` (82 notes; the 83rd line is Arabic only) and, in `commonMistakes`, `wrongEn` / `rightEn` (469 mistakes in 208 notes stood in Turkish for both, 63 of them in English). `wrong` / `right` stay the base.
   A side with words of the reader's language runs from the left (`.mixed379`). `notes379.py --check` holds that both are there with the same Arabic words.
 - **`content/rules/fed379_rules.json`** (for QWD and RUL): every statement the notes quote, and simple rules of the Ājurrūmiyya and the Kāfiya, each with the book's own examples, line and page, the office of the words, and what the engines answered on the bare letters.
-  `node tools/ledger/fed379_prove.js [--ours] [--write]`. @@PROVE@@
+  `node tools/ledger/fed379_prove.js [--ours] [--write]`.
+  First count over 99 book examples: offices 90 of 130 on the letters, 118 of 130 with the vowels; endings 203 right, 32 wrong, 32 left bare.
+  Read `groups[]` first: the disagreements by cause (18 where the answer cannot stand, 5 where the letters allow it). Cheapest: the nūn of dual and plural takes the case vowel (الزيدانُ), and قائمًا is written for a text that has no alif.
+- Open: 30 of the 55; the four red unit tests (`test_gates`, twice `test_noun_lexicon`, `test_step3`) wait for the refit; `condition` / `exception` of a rule stand inside its statement, not in fields of their own.

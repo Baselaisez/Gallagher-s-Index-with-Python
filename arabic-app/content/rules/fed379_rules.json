@@ -1,5 +1,5 @@
 {
- "about": "(v379-FED) The rules the grammar notes quote and the simple rules of the Ajurrumiyya and the Kafiya, each with the book's own examples, for the rule engines (QWD, RUL). rules[]: id = the coverage record's or the note's statement id (…x = a statement no note quotes); ar as printed, page as the book prints it, source = our file and line; en, tr ours, pending-scholarly-review. examples[]: s = the book's sentence, its vowels the book's where it prints them (the Ajurrumiyya) and ours where it prints letters only (the Kafiya); words[] = the office the rule gives a word (a pattern on the muʿrib's line, letters folded). engine = what the engines of the page answered on the LETTERS alone: endings[] and offices[] hold only the disagreements; empty = it agrees. A disagreement is a question, not a verdict: the line may give another reading that grammar allows. ours[] = the right forms of our notes' common mistakes, endings only; they are not book examples. Rerun: node tools/ledger/fed379_prove.js [--ours] [--write]. Not for training rows.",
+ "about": "(v379-FED) The rules the grammar notes quote and the simple rules of the Ajurrumiyya and the Kafiya, each with the book's own examples, for the rule engines (QWD, RUL). rules[]: id = the coverage record's or the note's statement id (…x = a statement no note quotes); ar as printed, page as the book prints it, source = our file and line; en, tr ours, pending-scholarly-review. examples[]: s = the book's sentence, its vowels the book's where it prints them (the Ajurrumiyya) and ours where it prints letters only (the Kafiya); words[] = the office the rule gives a word (a pattern on the muʿrib's line, letters folded). engine = what the engines of the page answered: offices[] on the letters alone, officesVowelled[] with the vowels in front of it, endings[] (vowel engine, on the letters); each holds only the disagreements, empty = it agrees. An ending the engine leaves bare is not counted as wrong. groups[] = the disagreements read by hand and put together by cause: letters_allow «one reading» = the answer cannot stand; «more than one reading» = a question, no fault. ours[] = the right forms of our notes' common mistakes, endings only (engine[] = wrong endings); some are names or parts of sentences; they are not book examples. Rerun: node tools/ledger/fed379_prove.js [--ours] [--write]. Not for training rows.",
  "rules": [
   {
    "id": "izhar:124.bariz.muttasil",
@@ -132,7 +132,45 @@
        "w": "قَائِمٌ",
        "office": "خبر"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 0,
+        "w": "أَزَيْدٌ",
+        "want": "مبتدا",
+        "got": "فِعْلٌ مُضَارِعٌ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ وُجُوبًا تَقْدِيرُهُ «أَنَا»."
+       },
+       {
+        "i": 1,
+        "w": "قَائِمٌ",
+        "want": "خبر",
+        "got": "اسْمٌ، مَفْعُولٌ بِهِ."
+       }
+      ],
+      "officesVowelled": [
+       {
+        "i": 1,
+        "w": "قَائِمٌ",
+        "want": "خبر",
+        "got": "اسْمٌ، مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ، نَعْتٌ."
+       }
+      ],
+      "endings": [
+       {
+        "i": 0,
+        "want": "أَزَيْدٌ",
+        "got": "أَزِيدُ",
+        "rule": "raf"
+       },
+       {
+        "i": 1,
+        "want": "قَائِمٌ",
+        "got": "قائمًا",
+        "rule": "maful"
+       }
+      ]
+     }
     },
     {
      "s": "أَقَامَ زَيْدٌ",
@@ -144,7 +182,12 @@
        "w": "زَيْدٌ",
        "office": "فاعل"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     }
    ]
   },
@@ -196,7 +239,12 @@
        "w": "زَيْدُ",
        "office": "منادي"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     },
     {
      "s": "يَا رَجُلُ",
@@ -208,7 +256,12 @@
        "w": "رَجُلُ",
        "office": "منادي"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     }
    ]
   },
@@ -364,7 +417,19 @@
        "w": "دِرْهَمًا",
        "office": "تمييز"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": [
+       {
+        "i": 1,
+        "want": "دِرْهَمًا",
+        "got": "درَّهُمَا",
+        "rule": "tamyiz"
+       }
+      ]
+     }
     },
     {
      "s": "رِطْلٌ زَيْتًا",
@@ -376,7 +441,19 @@
        "w": "زَيْتًا",
        "office": "تمييز"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 1,
+        "w": "زَيْتًا",
+        "want": "تمييز",
+        "got": "اسْمٌ، مَنْصُوبٌ، وَالْأَلِفُ عِوَضٌ مِنَ التَّنْوِينِ فِي الْوَقْفِ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": []
+     }
     },
     {
      "s": "طَابَ زَيْدٌ نَفْسًا",
@@ -388,7 +465,12 @@
        "w": "نَفْسًا",
        "office": "تمييز"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     }
    ]
   },
@@ -414,7 +496,32 @@
        "w": "عَرَقًا",
        "office": "تمييز"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 2,
+        "w": "عَرَقًا",
+        "want": "تمييز",
+        "got": "اسْمٌ، وَعَلَامَتُهُ مُقَدَّرَةٌ، خَبَرٌ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": [
+       {
+        "i": 0,
+        "want": "تَصَبَّبَ",
+        "got": "تصببُ",
+        "rule": "mubtada"
+       },
+       {
+        "i": 1,
+        "want": "زَيْدٌ",
+        "got": "زيدٍ",
+        "rule": "mudafIlayh"
+       }
+      ]
+     }
     },
     {
      "s": "تَفَقَّأَ بَكْرٌ شَحْمًا",
@@ -426,7 +533,32 @@
        "w": "شَحْمًا",
        "office": "تمييز"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 2,
+        "w": "شَحْمًا",
+        "want": "تمييز",
+        "got": "اسْمٌ، وَعَلَامَتُهُ مُقَدَّرَةٌ، خَبَرٌ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": [
+       {
+        "i": 0,
+        "want": "تَفَقَّأَ",
+        "got": "تفقأُ",
+        "rule": "mubtada"
+       },
+       {
+        "i": 1,
+        "want": "بَكْرٌ",
+        "got": "بكرٍ",
+        "rule": "mudafIlayh"
+       }
+      ]
+     }
     },
     {
      "s": "طَابَ مُحَمَّدٌ نَفْسًا",
@@ -438,7 +570,12 @@
        "w": "نَفْسًا",
        "office": "تمييز"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     },
     {
      "s": "مَلَكْتُ تِسْعِينَ نَعْجَةً",
@@ -450,7 +587,19 @@
        "w": "نَعْجَةً",
        "office": "تمييز"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 2,
+        "w": "نَعْجَةً",
+        "want": "تمييز",
+        "got": "اسْمٌ، وَالظَّاهِرُ أَنَّهُ مَفْعُولٌ بِهِ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": []
+     }
     },
     {
      "s": "زَيْدٌ أَكْرَمُ مِنْكَ أَبًا",
@@ -462,7 +611,26 @@
        "w": "أَبًا",
        "office": "تمييز"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 3,
+        "w": "أَبًا",
+        "want": "تمييز",
+        "got": "اسْمٌ، مَنْصُوبٌ، مَفْعُولٌ بِهِ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": [
+       {
+        "i": 1,
+        "want": "أَكْرَمُ",
+        "got": "أَكْرَمَ",
+        "rule": "mazi"
+       }
+      ]
+     }
     }
    ]
   },
@@ -514,7 +682,12 @@
        "w": "زَيْدٌ",
        "office": "توكيد|تاكيد"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     }
    ]
   },
@@ -540,7 +713,12 @@
        "w": "نَفْسُهُ",
        "office": "توكيد|تاكيد"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     },
     {
      "s": "رَأَيْتُ الْقَوْمَ كُلَّهُمْ",
@@ -552,7 +730,12 @@
        "w": "كُلَّهُمْ",
        "office": "توكيد|تاكيد"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     },
     {
      "s": "مَرَرْتُ بِالْقَوْمِ أَجْمَعِينَ",
@@ -564,7 +747,26 @@
        "w": "أَجْمَعِينَ",
        "office": "توكيد|تاكيد"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 2,
+        "w": "أَجْمَعِينَ",
+        "want": "توكيد|تاكيد",
+        "got": "اسْمٌ، مَفْعُولٌ بِهِ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": [
+       {
+        "i": 2,
+        "want": "أَجْمَعِينَ",
+        "got": "أجمعَيْنِ",
+        "rule": "maful"
+       }
+      ]
+     }
     }
    ]
   },
@@ -738,7 +940,33 @@
        "w": "وَزَيْدٌ",
        "office": "معطوف"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 2,
+        "w": "وَزَيْدٌ",
+        "want": "معطوف",
+        "got": "اسْمٌ، مَفْعُولٌ بِهِ."
+       }
+      ],
+      "officesVowelled": [
+       {
+        "i": 2,
+        "w": "وَزَيْدٌ",
+        "want": "معطوف",
+        "got": "اسْمٌ، مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ."
+       }
+      ],
+      "endings": [
+       {
+        "i": 2,
+        "want": "وَزَيْدٌ",
+        "got": "وزيدًا",
+        "rule": "maful"
+       }
+      ]
+     }
     },
     {
      "s": "مَرَرْتُ بِكَ وَبِزَيْدٍ",
@@ -750,7 +978,12 @@
        "w": "وَبِزَيْدٍ",
        "office": "معطوف|مجرور"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     }
    ]
   },
@@ -776,7 +1009,12 @@
        "w": "وَعَمْرٌو",
        "office": "معطوف"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     },
     {
      "s": "رَأَيْتُ زَيْدًا وَعَمْرًا",
@@ -788,7 +1026,26 @@
        "w": "وَعَمْرًا",
        "office": "معطوف"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 2,
+        "w": "وَعَمْرًا",
+        "want": "معطوف",
+        "got": "فِعْلٌ مَاضٍ، مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْأَلِفُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ فِي مَحَلِّ رَفْعٍ فَاعِلٌ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": [
+       {
+        "i": 2,
+        "want": "وَعَمْرًا",
+        "got": "وَعَمَرَا",
+        "rule": "mazi"
+       }
+      ]
+     }
     },
     {
      "s": "مَرَرْتُ بِزَيْدٍ وَعَمْرٍو",
@@ -800,7 +1057,12 @@
        "w": "وَعَمْرٍو",
        "office": "معطوف"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     }
    ]
   },
@@ -826,7 +1088,26 @@
        "w": "زَيْدًا",
        "office": "بدل"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 1,
+        "w": "زَيْدًا",
+        "want": "بدل",
+        "got": "اسْمٌ، فَاعِلٌ."
+       }
+      ],
+      "officesVowelled": [
+       {
+        "i": 1,
+        "w": "زَيْدًا",
+        "want": "بدل",
+        "got": "اسْمٌ، مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ."
+       }
+      ],
+      "endings": []
+     }
     }
    ]
   },
@@ -852,7 +1133,19 @@
        "w": "أَخُوكَ",
        "office": "بدل"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 2,
+        "w": "أَخُوكَ",
+        "want": "بدل",
+        "got": "اسْمٌ، مُبْتَدَأٌ، وَالضَّمِيرُ مُضَافٌ إِلَيْهِ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": []
+     }
     },
     {
      "s": "أَكَلْتُ الرَّغِيفَ ثُلُثَهُ",
@@ -864,7 +1157,19 @@
        "w": "ثُلُثَهُ",
        "office": "بدل"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": [
+       {
+        "i": 1,
+        "want": "الرَّغِيفَ",
+        "got": "الرغيفُ",
+        "rule": "fail"
+       }
+      ]
+     }
     },
     {
      "s": "نَفَعَنِي زَيْدٌ عِلْمُهُ",
@@ -876,7 +1181,19 @@
        "w": "عِلْمُهُ",
        "office": "بدل"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 2,
+        "w": "عِلْمُهُ",
+        "want": "بدل",
+        "got": "فِعْلٌ مَاضٍ، مَبْنِيٌّ عَلَى الْفَتْحِ، وَفِيهِ ضَمِيرٌ هُوَ الْمَفْعُولُ بِهِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ جَوَازًا تَقْدِيرُهُ «هُوَ»."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": []
+     }
     },
     {
      "s": "رَأَيْتُ زَيْدًا الْفَرَسَ",
@@ -888,7 +1205,26 @@
        "w": "الْفَرَسَ",
        "office": "بدل"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 2,
+        "w": "الْفَرَسَ",
+        "want": "بدل",
+        "got": "اسْمٌ، وَالظَّاهِرُ أَنَّهُ مَفْعُولٌ بِهِ."
+       }
+      ],
+      "officesVowelled": [
+       {
+        "i": 2,
+        "w": "الْفَرَسَ",
+        "want": "بدل",
+        "got": "اسْمٌ، مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ، مَفْعُولٌ بِهِ ثَانٍ لِـ«رَأَيْتُ» إِنْ كَانَ قَلْبِيًّا، أَوْ حَالٌ إِنْ كَانَ بَصَرِيًّا."
+       }
+      ],
+      "endings": []
+     }
     }
    ]
   },
@@ -932,7 +1268,12 @@
        "w": "أَفْضَلَ",
        "office": "خبر"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     }
    ]
   },
@@ -984,7 +1325,26 @@
        "w": "أَبُوهُ",
        "office": "فاعل"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 2,
+        "w": "أَبُوهُ",
+        "want": "فاعل",
+        "got": "اسْمٌ، وَالضَّمِيرُ مُضَافٌ إِلَيْهِ، وَخَبَرُهُ «قائم» مُقَدَّمٌ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": [
+       {
+        "i": 1,
+        "want": "قَائِمٌ",
+        "got": "قائمُ",
+        "rule": "khabar"
+       }
+      ]
+     }
     }
    ]
   },
@@ -1010,7 +1370,12 @@
        "w": "زَيْدٌ",
        "office": "فاعل"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     },
     {
      "s": "يَقُومُ الزَّيْدَانِ",
@@ -1022,7 +1387,19 @@
        "w": "الزَّيْدَانِ",
        "office": "فاعل"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": [
+       {
+        "i": 1,
+        "want": "الزَّيْدَانِ",
+        "got": "الزيدانُ",
+        "rule": "fail"
+       }
+      ]
+     }
     },
     {
      "s": "قَامَ الزَّيْدُونَ",
@@ -1034,7 +1411,19 @@
        "w": "الزَّيْدُونَ",
        "office": "فاعل"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": [
+       {
+        "i": 1,
+        "want": "الزَّيْدُونَ",
+        "got": "الزيدونُ",
+        "rule": "fail"
+       }
+      ]
+     }
     },
     {
      "s": "قَامَ الرِّجَالُ",
@@ -1046,7 +1435,12 @@
        "w": "الرِّجَالُ",
        "office": "فاعل"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     },
     {
      "s": "قَامَ أَخُوكَ",
@@ -1058,7 +1452,12 @@
        "w": "أَخُوكَ",
        "office": "فاعل"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     }
    ],
    "read": {
@@ -1146,7 +1545,26 @@
        "w": "وَاللهِ",
        "office": "مجرور"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 0,
+        "w": "الْهِلَالُ",
+        "want": "خبر",
+        "got": "اسْمٌ، مُبْتَدَأٌ."
+       }
+      ],
+      "officesVowelled": [
+       {
+        "i": 0,
+        "w": "الْهِلَالُ",
+        "want": "خبر",
+        "got": "اسْمٌ، مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ، مُبْتَدَأٌ."
+       }
+      ],
+      "endings": []
+     }
     }
    ]
   },
@@ -1172,7 +1590,12 @@
        "w": "السَّبُعُ",
        "office": "مبتدا"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     }
    ]
   },
@@ -1628,7 +2051,12 @@
        "w": "زَيْدًا",
        "office": "مفعول به"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     }
    ]
   },
@@ -1685,7 +2113,44 @@
        "w": "غُلَامُهُ",
        "office": "فاعل"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 2,
+        "w": "حَسَنٍ",
+        "want": "نعت|صفه",
+        "got": "اسْمٌ، مُضَافٌ إِلَيْهِ."
+       },
+       {
+        "i": 3,
+        "w": "غُلَامُهُ",
+        "want": "فاعل",
+        "got": "اسْمٌ، مُضَافٌ إِلَيْهِ، وَالضَّمِيرُ مُضَافٌ إِلَيْهِ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": [
+       {
+        "i": 1,
+        "want": "بِرَجُلٍ",
+        "got": "برجلِ",
+        "rule": "jarr"
+       },
+       {
+        "i": 2,
+        "want": "حَسَنٍ",
+        "got": "حسنِ",
+        "rule": "mudafIlayh"
+       },
+       {
+        "i": 3,
+        "want": "غُلَامُهُ",
+        "got": "غلامِهِ",
+        "rule": "mudafIlayh"
+       }
+      ]
+     }
     }
    ]
   },
@@ -1711,7 +2176,33 @@
        "w": "الْعَاقِلُ",
        "office": "نعت|صفه"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 2,
+        "w": "الْعَاقِلُ",
+        "want": "نعت|صفه",
+        "got": "اسْمٌ، وَالظَّاهِرُ أَنَّهُ فَاعِلٌ."
+       }
+      ],
+      "officesVowelled": [
+       {
+        "i": 2,
+        "w": "الْعَاقِلُ",
+        "want": "نعت|صفه",
+        "got": "اسْمٌ، مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ."
+       }
+      ],
+      "endings": [
+       {
+        "i": 2,
+        "want": "الْعَاقِلُ",
+        "got": "العاقلَ",
+        "rule": "maful"
+       }
+      ]
+     }
     },
     {
      "s": "رَأَيْتُ زَيْدًا الْعَاقِلَ",
@@ -1723,7 +2214,19 @@
        "w": "الْعَاقِلَ",
        "office": "نعت|صفه"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 2,
+        "w": "الْعَاقِلَ",
+        "want": "نعت|صفه",
+        "got": "اسْمٌ، وَالظَّاهِرُ أَنَّهُ مَفْعُولٌ بِهِ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": []
+     }
     },
     {
      "s": "مَرَرْتُ بِزَيْدٍ الْعَاقِلِ",
@@ -1735,7 +2238,26 @@
        "w": "الْعَاقِلِ",
        "office": "نعت|صفه"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 2,
+        "w": "الْعَاقِلِ",
+        "want": "نعت|صفه",
+        "got": "اسْمٌ، مُضَافٌ إِلَيْهِ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": [
+       {
+        "i": 1,
+        "want": "بِزَيْدٍ",
+        "got": "بزيدِ",
+        "rule": "jarr"
+       }
+      ]
+     }
     }
    ]
   },
@@ -1774,7 +2296,19 @@
        "w": "زَيْدٌ",
        "office": "نائب"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 1,
+        "w": "زَيْدٌ",
+        "want": "نائب",
+        "got": "اسْمٌ، فَاعِلٌ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": []
+     }
     },
     {
      "s": "يُضْرَبُ زَيْدٌ",
@@ -1786,7 +2320,19 @@
        "w": "زَيْدٌ",
        "office": "نائب"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 1,
+        "w": "زَيْدٌ",
+        "want": "نائب",
+        "got": "اسْمٌ، فَاعِلٌ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": []
+     }
     },
     {
      "s": "أُكْرِمَ عَمْرٌو",
@@ -1798,7 +2344,19 @@
        "w": "عَمْرٌو",
        "office": "نائب"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 1,
+        "w": "عَمْرٌو",
+        "want": "نائب",
+        "got": "اسْمٌ، فَاعِلٌ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": []
+     }
     }
    ]
   },
@@ -1902,7 +2460,12 @@
        "w": "كُلَّهُمْ",
        "office": "توكيد|تاكيد"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     },
     {
      "s": "اِشْتَرَيْتُ الْعَبْدَ كُلَّهُ",
@@ -1914,7 +2477,12 @@
        "w": "كُلَّهُ",
        "office": "توكيد|تاكيد"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     },
     {
      "s": "ضَرَبْتَ أَنْتَ نَفْسُكَ",
@@ -1926,7 +2494,19 @@
        "w": "نَفْسُكَ",
        "office": "توكيد|تاكيد"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 2,
+        "w": "نَفْسُكَ",
+        "want": "توكيد|تاكيد",
+        "got": "اسْمٌ، وَالضَّمِيرُ مُضَافٌ إِلَيْهِ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": []
+     }
     }
    ]
   },
@@ -1996,7 +2576,12 @@
        "w": "قَائِمًا",
        "office": "مفعول"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     },
     {
      "s": "رَأَيْتُ عَمْرًا شَاخِصًا",
@@ -2013,7 +2598,19 @@
        "w": "شَاخِصًا",
        "office": "مفعول"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [
+       {
+        "i": 2,
+        "w": "شَاخِصًا",
+        "want": "مفعول",
+        "got": "اسْمٌ، مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ، نَعْتٌ."
+       }
+      ],
+      "endings": []
+     }
     }
    ]
   },
@@ -2042,7 +2639,12 @@
        "w": "قَائِمٌ",
        "office": "خبر"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     },
     {
      "s": "الزَّيْدَانِ قَائِمَانِ",
@@ -2059,7 +2661,19 @@
        "w": "قَائِمَانِ",
        "office": "خبر"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": [
+       {
+        "i": 0,
+        "want": "الزَّيْدَانِ",
+        "got": "الزيدانُ",
+        "rule": "mubtada"
+       }
+      ]
+     }
     },
     {
      "s": "الزَّيْدُونَ قَائِمُونَ",
@@ -2076,7 +2690,19 @@
        "w": "قَائِمُونَ",
        "office": "خبر"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": [
+       {
+        "i": 0,
+        "want": "الزَّيْدُونَ",
+        "got": "الزيدونُ",
+        "rule": "mubtada"
+       }
+      ]
+     }
     },
     {
      "s": "أَنَا قَائِمٌ",
@@ -2093,7 +2719,12 @@
        "w": "قَائِمٌ",
        "office": "خبر"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     },
     {
      "s": "زَيْدٌ فِي الدَّارِ",
@@ -2110,7 +2741,12 @@
        "w": "الدَّارِ",
        "office": "مجرور"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     },
     {
      "s": "زَيْدٌ عِنْدَكَ",
@@ -2127,7 +2763,12 @@
        "w": "عِنْدَكَ",
        "office": "ظرف"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     },
     {
      "s": "زَيْدٌ قَامَ أَبُوهُ",
@@ -2144,7 +2785,12 @@
        "w": "أَبُوهُ",
        "office": "فاعل"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     }
    ]
   },
@@ -2178,7 +2824,12 @@
        "w": "قَائِمٌ",
        "office": "خبر"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     },
     {
      "s": "زَيْدٌ عَالِمٌ عَاقِلٌ",
@@ -2195,7 +2846,19 @@
        "w": "عَاقِلٌ",
        "office": "خبر"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 2,
+        "w": "عَاقِلٌ",
+        "want": "خبر",
+        "got": "اسْمٌ، مُضَافٌ إِلَيْهِ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": []
+     }
     },
     {
      "s": "فِي الدَّارِ رَجُلٌ",
@@ -2207,7 +2870,12 @@
        "w": "رَجُلٌ",
        "office": "مبتدا"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     },
     {
      "s": "مَا قَائِمٌ الزَّيْدَانِ",
@@ -2224,7 +2892,26 @@
        "w": "الزَّيْدَانِ",
        "office": "فاعل"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 1,
+        "w": "قَائِمٌ",
+        "want": "مبتدا",
+        "got": "اسْمٌ، خَبَرٌ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": [
+       {
+        "i": 1,
+        "want": "قَائِمٌ",
+        "got": "قائمُ",
+        "rule": "khabar"
+       }
+      ]
+     }
     },
     {
      "s": "أَقَائِمٌ الزَّيْدَانِ",
@@ -2241,7 +2928,19 @@
        "w": "الزَّيْدَانِ",
        "office": "فاعل"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": [
+       {
+        "i": 0,
+        "want": "أَقَائِمٌ",
+        "got": "أقائمُ",
+        "rule": "mubtada"
+       }
+      ]
+     }
     },
     {
      "s": "أَيْنَ زَيْدٌ",
@@ -2258,7 +2957,12 @@
        "w": "زَيْدٌ",
        "office": "مبتدا"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     }
    ]
   },
@@ -2287,7 +2991,12 @@
        "w": "قَائِمًا",
        "office": "خبر"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     }
    ]
   },
@@ -2316,7 +3025,12 @@
        "w": "قَائِمٌ",
        "office": "خبر"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     },
     {
      "s": "لَيْتَ عَمْرًا شَاخِصٌ",
@@ -2333,7 +3047,19 @@
        "w": "شَاخِصٌ",
        "office": "خبر"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [
+       {
+        "i": 2,
+        "w": "شَاخِصٌ",
+        "want": "خبر",
+        "got": "اسْمٌ، مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ."
+       }
+      ],
+      "endings": []
+     }
     }
    ]
   },
@@ -2357,7 +3083,19 @@
        "w": "الْفَرَسَ",
        "office": "مفعول به"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 1,
+        "w": "الْفَرَسَ",
+        "want": "مفعول به",
+        "got": "اسْمٌ، وَالظَّاهِرُ أَنَّهُ فَاعِلٌ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": []
+     }
     }
    ]
   },
@@ -2381,7 +3119,19 @@
        "w": "قُعُودًا",
        "office": "مفعول مطلق"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 1,
+        "w": "قُعُودًا",
+        "want": "مفعول مطلق",
+        "got": "اسْمٌ، مَنْصُوبٌ، وَالْأَلِفُ عِوَضٌ مِنَ التَّنْوِينِ فِي الْوَقْفِ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": []
+     }
     },
     {
      "s": "قُمْتُ وُقُوفًا",
@@ -2393,7 +3143,26 @@
        "w": "وُقُوفًا",
        "office": "مفعول مطلق"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 1,
+        "w": "وُقُوفًا",
+        "want": "مفعول مطلق",
+        "got": "اسْمٌ، مَنْصُوبٌ، وَالْأَلِفُ عِوَضٌ مِنَ التَّنْوِينِ فِي الْوَقْفِ."
+       }
+      ],
+      "officesVowelled": [
+       {
+        "i": 1,
+        "w": "وُقُوفًا",
+        "want": "مفعول مطلق",
+        "got": "اسْمٌ، مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ."
+       }
+      ],
+      "endings": []
+     }
     },
     {
      "s": "قَتَلْتُهُ قَتْلًا",
@@ -2405,7 +3174,12 @@
        "w": "قَتْلًا",
        "office": "مفعول مطلق"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     }
    ]
   },
@@ -2429,7 +3203,12 @@
        "w": "رَاكِبًا",
        "office": "حال"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     },
     {
      "s": "رَكِبْتُ الْفَرَسَ مُسْرَجًا",
@@ -2441,7 +3220,12 @@
        "w": "مُسْرَجًا",
        "office": "حال"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     },
     {
      "s": "لَقِيتُ عَبْدَ اللهِ رَاكِبًا",
@@ -2453,7 +3237,12 @@
        "w": "رَاكِبًا",
        "office": "حال"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     }
    ]
   },
@@ -2477,7 +3266,12 @@
        "w": "قَائِمًا",
        "office": "حال"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     },
     {
      "s": "زَيْدٌ فِي الدَّارِ قَائِمًا",
@@ -2489,7 +3283,19 @@
        "w": "قَائِمًا",
        "office": "حال"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 3,
+        "w": "قَائِمًا",
+        "want": "حال",
+        "got": "اسْمٌ، وَعَلَامَتُهُ مُقَدَّرَةٌ، خَبَرٌ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": []
+     }
     },
     {
      "s": "هٰذَا زَيْدٌ قَائِمًا",
@@ -2506,7 +3312,12 @@
        "w": "قَائِمًا",
        "office": "حال"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     }
    ]
   },
@@ -2530,7 +3341,12 @@
        "w": "زَيْدًا",
        "office": "مستثني"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     },
     {
      "s": "خَرَجَ النَّاسُ إِلَّا عَمْرًا",
@@ -2542,7 +3358,12 @@
        "w": "عَمْرًا",
        "office": "مستثني"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     }
    ]
   },
@@ -2566,7 +3387,12 @@
        "w": "زَيْدٌ",
        "office": "فاعل"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     },
     {
      "s": "مَا ضَرَبْتُ إِلَّا زَيْدًا",
@@ -2578,7 +3404,19 @@
        "w": "زَيْدًا",
        "office": "مفعول"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": [
+       {
+        "i": 1,
+        "want": "ضَرَبْتُ",
+        "got": "ضُرِبَتْ",
+        "rule": "mazi"
+       }
+      ]
+     }
     },
     {
      "s": "مَا مَرَرْتُ إِلَّا بِزَيْدٍ",
@@ -2590,7 +3428,26 @@
        "w": "بِزَيْدٍ",
        "office": "مجرور"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 3,
+        "w": "بِزَيْدٍ",
+        "want": "مجرور",
+        "got": "اسْمٌ، فَاعِلٌ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": [
+       {
+        "i": 3,
+        "want": "بِزَيْدٍ",
+        "got": "بزيدٌ",
+        "rule": "fail"
+       }
+      ]
+     }
     }
    ]
   },
@@ -2614,7 +3471,12 @@
        "w": "رَجُلَ",
        "office": "اسم لا"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     }
    ]
   },
@@ -2643,7 +3505,12 @@
        "w": "امْرَأَةٌ",
        "office": "معطوف"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     }
    ]
   },
@@ -2672,7 +3539,12 @@
        "w": "اللهِ",
        "office": "مضاف اليه"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     },
     {
      "s": "يَا طَالِعًا جَبَلًا",
@@ -2689,7 +3561,19 @@
        "w": "جَبَلًا",
        "office": "مفعول"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 2,
+        "w": "جَبَلًا",
+        "want": "مفعول",
+        "got": "اسْمٌ، مَنْصُوبٌ، وَالْأَلِفُ عِوَضٌ مِنَ التَّنْوِينِ فِي الْوَقْفِ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": []
+     }
     }
    ]
   },
@@ -2713,7 +3597,19 @@
        "w": "إِجْلَالًا",
        "office": "لاجله"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 2,
+        "w": "إِجْلَالًا",
+        "want": "لاجله",
+        "got": "اسْمٌ، وَعَلَامَتُهُ مُقَدَّرَةٌ، مَفْعُولٌ بِهِ، وَهُوَ مُضَافٌ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": []
+     }
     },
     {
      "s": "قَصَدْتُكَ ابْتِغَاءَ مَعْرُوفِكَ",
@@ -2730,7 +3626,33 @@
        "w": "مَعْرُوفِكَ",
        "office": "مضاف اليه"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 1,
+        "w": "ابْتِغَاءَ",
+        "want": "لاجله",
+        "got": "اسْمٌ، فَاعِلٌ، وَهُوَ مُضَافٌ."
+       }
+      ],
+      "officesVowelled": [
+       {
+        "i": 1,
+        "w": "ابْتِغَاءَ",
+        "want": "لاجله",
+        "got": "اسْمٌ، مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ، حَالٌ، وَهُوَ مُضَافٌ."
+       }
+      ],
+      "endings": [
+       {
+        "i": 1,
+        "want": "ابْتِغَاءَ",
+        "got": "ابتغاءُ",
+        "rule": "fail"
+       }
+      ]
+     }
     }
    ]
   },
@@ -2754,7 +3676,33 @@
        "w": "وَالْجَيْشَ",
        "office": "معه"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 2,
+        "w": "وَالْجَيْشَ",
+        "want": "معه",
+        "got": "اسْمٌ، مَعْطُوفٌ."
+       }
+      ],
+      "officesVowelled": [
+       {
+        "i": 2,
+        "w": "وَالْجَيْشَ",
+        "want": "معه",
+        "got": "اسْمٌ، مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ، مَعْطُوفٌ."
+       }
+      ],
+      "endings": [
+       {
+        "i": 2,
+        "want": "وَالْجَيْشَ",
+        "got": "والجيشُ",
+        "rule": "atf"
+       }
+      ]
+     }
     },
     {
      "s": "اِسْتَوَى الْمَاءُ وَالْخَشَبَةَ",
@@ -2766,7 +3714,26 @@
        "w": "وَالْخَشَبَةَ",
        "office": "معه"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 2,
+        "w": "وَالْخَشَبَةَ",
+        "want": "معه",
+        "got": "اسْمٌ، مَعْطُوفٌ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": [
+       {
+        "i": 2,
+        "want": "وَالْخَشَبَةَ",
+        "got": "والخشبةُ",
+        "rule": "atf"
+       }
+      ]
+     }
     }
    ]
   },
@@ -2790,7 +3757,12 @@
        "w": "زَيْدٍ",
        "office": "مضاف اليه"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     },
     {
      "s": "ثَوْبُ خَزٍّ",
@@ -2802,7 +3774,12 @@
        "w": "خَزٍّ",
        "office": "مضاف اليه"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     },
     {
      "s": "بَابُ سَاجٍ",
@@ -2814,7 +3791,12 @@
        "w": "سَاجٍ",
        "office": "مضاف اليه"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     },
     {
      "s": "خَاتَمُ حَدِيدٍ",
@@ -2826,7 +3808,25 @@
        "w": "حَدِيدٍ",
        "office": "مضاف اليه"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": [
+       {
+        "i": 0,
+        "want": "خَاتَمُ",
+        "got": "خاتمٌ",
+        "rule": "mubtada"
+       },
+       {
+        "i": 1,
+        "want": "حَدِيدٍ",
+        "got": "حديدٌ",
+        "rule": "nat"
+       }
+      ]
+     }
     }
    ]
   },
@@ -2855,7 +3855,12 @@
        "w": "رَجُلٍ",
        "office": "مضاف اليه"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     },
     {
      "s": "لَا عِشْرِينَ دِرْهَمًا لَكَ",
@@ -2872,7 +3877,19 @@
        "w": "دِرْهَمًا",
        "office": "تمييز"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": [
+       {
+        "i": 2,
+        "want": "دِرْهَمًا",
+        "got": "درَّهُمَا",
+        "rule": "tamyiz"
+       }
+      ]
+     }
     }
    ]
   },
@@ -2896,7 +3913,19 @@
        "w": "تَأْدِيبًا",
        "office": "لاجله"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 1,
+        "w": "تَأْدِيبًا",
+        "want": "لاجله",
+        "got": "اسْمٌ، وَعَلَامَتُهُ مُقَدَّرَةٌ، تَمْيِيزٌ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": []
+     }
     }
    ]
   },
@@ -2920,7 +3949,19 @@
        "w": "جُلُوسًا",
        "office": "مفعول مطلق"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 1,
+        "w": "جُلُوسًا",
+        "want": "مفعول مطلق",
+        "got": "اسْمٌ، مَنْصُوبٌ، وَالْأَلِفُ عِوَضٌ مِنَ التَّنْوِينِ فِي الْوَقْفِ."
+       }
+      ],
+      "officesVowelled": [],
+      "endings": []
+     }
     }
    ]
   },
@@ -2944,7 +3985,12 @@
        "w": "زَيْدٌ",
        "office": "فاعل"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     }
    ]
   },
@@ -2973,7 +4019,12 @@
        "w": "قَائِمًا",
        "office": "خبر"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     }
    ]
   },
@@ -2997,7 +4048,12 @@
        "w": "زَيْدًا",
        "office": "مفعول"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [],
+      "officesVowelled": [],
+      "endings": []
+     }
     },
     {
      "s": "هَيْهَاتَ ذَاكَ",
@@ -3009,7 +4065,26 @@
        "w": "ذَاكَ",
        "office": "فاعل"
       }
-     ]
+     ],
+     "engine": {
+      "offices": [
+       {
+        "i": 1,
+        "w": "ذَاكَ",
+        "want": "فاعل",
+        "got": "اسْمُ إِشَارَةٍ، مَبْنِيٌّ عَلَى السُّكُونِ، وَالْكَافُ حَرْفُ خِطَابٍ."
+       }
+      ],
+      "officesVowelled": [
+       {
+        "i": 1,
+        "w": "ذَاكَ",
+        "want": "فاعل",
+        "got": "اسْمُ إِشَارَةٍ، مَبْنِيٌّ عَلَى الْفَتْحِ، وَالْكَافُ حَرْفُ خِطَابٍ."
+       }
+      ],
+      "endings": []
+     }
     }
    ]
   }
@@ -3017,1723 +4092,3423 @@
  "ours": [
   {
    "note": "afal-al-madh-wal-dhamm-fil-kafiya",
-   "s": "نِعْمَ الرَّجُلُ زَيْدٌ"
+   "s": "نِعْمَ الرَّجُلُ زَيْدٌ",
+   "engine": []
   },
   {
    "note": "afal-al-madh-wal-dhamm-fil-kafiya",
-   "s": "نِعْمَتِ الْمَرْأَةُ هِنْدٌ"
+   "s": "نِعْمَتِ الْمَرْأَةُ هِنْدٌ",
+   "engine": []
   },
   {
    "note": "afal-al-madh-wal-dhamm-fil-kafiya",
-   "s": "حَبَّذَا الزَّيْدَانِ"
+   "s": "حَبَّذَا الزَّيْدَانِ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "الزَّيْدَانِ",
+     "got": "الزيدانُ",
+     "rule": "fail"
+    }
+   ]
   },
   {
    "note": "afal-al-muqaraba-fil-kafiya",
-   "s": "عَسَى زَيْدٌ أَنْ يَخْرُجَ"
+   "s": "عَسَى زَيْدٌ أَنْ يَخْرُجَ",
+   "engine": []
   },
   {
    "note": "afal-al-muqaraba-fil-kafiya",
-   "s": "طَفِقَ زَيْدٌ يَفْعَلُ"
+   "s": "طَفِقَ زَيْدٌ يَفْعَلُ",
+   "engine": []
   },
   {
    "note": "afal-al-muqaraba",
-   "s": "كَادَ زَيْدٌ يَخْرُجُ"
+   "s": "كَادَ زَيْدٌ يَخْرُجُ",
+   "engine": []
   },
   {
    "note": "afal-khamsa",
-   "s": "لَمْ يَفْعَلُوا"
+   "s": "لَمْ يَفْعَلُوا",
+   "engine": []
   },
   {
    "note": "afal-khamsa",
-   "s": "أَنْتِ تَفْعَلِينَ"
+   "s": "أَنْتِ تَفْعَلِينَ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "تَفْعَلِينَ",
+     "got": "تفعلَيْنِ",
+     "rule": "khabar"
+    }
+   ]
   },
   {
    "note": "afal-tasyir",
-   "s": "يُصَيِّرُ الْقَلِيلَ كَثِيرًا"
+   "s": "يُصَيِّرُ الْقَلِيلَ كَثِيرًا",
+   "engine": [
+    {
+     "i": 1,
+     "want": "الْقَلِيلَ",
+     "got": "القليلُ",
+     "rule": "kanaIsm"
+    }
+   ]
   },
   {
    "note": "al-afal-al-naqisa-fil-kafiya",
-   "s": "كَانَ زَيْدٌ قَائِمًا"
+   "s": "كَانَ زَيْدٌ قَائِمًا",
+   "engine": []
   },
   {
    "note": "al-afal-al-naqisa-fil-kafiya",
-   "s": "كَانَتِ الْكَائِنَةُ"
+   "s": "كَانَتِ الْكَائِنَةُ",
+   "engine": []
   },
   {
    "note": "al-afal-al-naqisa-fil-kafiya",
-   "s": "مَا زَالَ زَيْدٌ قَائِمًا"
+   "s": "مَا زَالَ زَيْدٌ قَائِمًا",
+   "engine": []
   },
   {
    "note": "al-amil-al-manawi",
-   "s": "زَيْدٌ قَائِمٌ"
+   "s": "زَيْدٌ قَائِمٌ",
+   "engine": []
   },
   {
    "note": "al-amil-al-manawi",
-   "s": "زَيْدٌ يَضْرِبُ"
+   "s": "زَيْدٌ يَضْرِبُ",
+   "engine": []
   },
   {
    "note": "al-amil-al-manawi",
-   "s": "لَنْ يَضْرِبَ"
+   "s": "لَنْ يَضْرِبَ",
+   "engine": []
   },
   {
    "note": "al-atf-bil-huruf-wa-ahkamuh",
-   "s": "ضَرَبْتُ أَنَا وَزَيْدٌ"
+   "s": "ضَرَبْتُ أَنَا وَزَيْدٌ",
+   "engine": [
+    {
+     "i": 2,
+     "want": "وَزَيْدٌ",
+     "got": "وزيدًا",
+     "rule": "maful"
+    }
+   ]
   },
   {
    "note": "al-atf-bil-huruf-wa-ahkamuh",
-   "s": "مَرَرْتُ بِكَ وَبِزَيْدٍ"
+   "s": "مَرَرْتُ بِكَ وَبِزَيْدٍ",
+   "engine": []
   },
   {
    "note": "al-atf-bil-huruf-wa-ahkamuh",
-   "s": "ضَرَبَ زَيْدٌ عَمْرًا وَبَكْرٌ خَالِدًا"
+   "s": "ضَرَبَ زَيْدٌ عَمْرًا وَبَكْرٌ خَالِدًا",
+   "engine": [
+    {
+     "i": 3,
+     "want": "وَبَكْرٌ",
+     "got": "وبكرًا",
+     "rule": "atf"
+    }
+   ]
   },
   {
    "note": "al-badal-wa-aqsamuh-wa-atf-al-bayan",
-   "s": "بِالنَّاصِيَةِ نَاصِيَةٍ كَاذِبَةٍ"
+   "s": "بِالنَّاصِيَةِ نَاصِيَةٍ كَاذِبَةٍ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "نَاصِيَةٍ",
+     "got": "ناصيةٌ",
+     "rule": "mubtada"
+    },
+    {
+     "i": 2,
+     "want": "كَاذِبَةٍ",
+     "got": "كاذبةٌ",
+     "rule": "nat"
+    }
+   ]
   },
   {
    "note": "al-badal-wa-aqsamuh-wa-atf-al-bayan",
-   "s": "ضَرَبْتُهُ زَيْدًا"
+   "s": "ضَرَبْتُهُ زَيْدًا",
+   "engine": []
   },
   {
    "note": "al-badal-wa-aqsamuh-wa-atf-al-bayan",
-   "s": "رَأَيْتُ رَجُلًا بَلْ حِمَارًا"
+   "s": "رَأَيْتُ رَجُلًا بَلْ حِمَارًا",
+   "engine": []
   },
   {
    "note": "al-badal-wa-aqsamuh-wa-atf-al-bayan",
-   "s": "جَاءَنِي زَيْدٌ أَخُوكَ"
+   "s": "جَاءَنِي زَيْدٌ أَخُوكَ",
+   "engine": []
   },
   {
    "note": "al-bariz-al-muttasil",
-   "s": "لَا تَضْرِبِي"
+   "s": "لَا تَضْرِبِي",
+   "engine": []
   },
   {
    "note": "al-fa-fi-jawab-al-shart",
-   "s": "إِنْ ضَرَبْتَ فَأَنْتَ مَضْرُوبٌ"
+   "s": "إِنْ ضَرَبْتَ فَأَنْتَ مَضْرُوبٌ",
+   "engine": []
   },
   {
    "note": "al-fa-fi-jawab-al-shart",
-   "s": "إِنْ ضَرَبَكَ زَيْدٌ فَاضْرِبْهُ"
+   "s": "إِنْ ضَرَبَكَ زَيْدٌ فَاضْرِبْهُ",
+   "engine": []
   },
   {
    "note": "al-fa-fi-khabar-al-mubtada",
-   "s": "أَمَّا زَيْدٌ فَمُنْطَلِقٌ"
+   "s": "أَمَّا زَيْدٌ فَمُنْطَلِقٌ",
+   "engine": []
   },
   {
    "note": "al-fa-fi-khabar-al-mubtada",
-   "s": "زَيْدٌ مُنْطَلِقٌ"
+   "s": "زَيْدٌ مُنْطَلِقٌ",
+   "engine": []
   },
   {
    "note": "al-fa-fi-khabar-al-mubtada",
-   "s": "إِنَّ الَّذِي يَأْتِينِي فَلَهُ دِرْهَمٌ"
+   "s": "إِنَّ الَّذِي يَأْتِينِي فَلَهُ دِرْهَمٌ",
+   "engine": [
+    {
+     "i": 4,
+     "want": "دِرْهَمٌ",
+     "got": "درُّهُمْ",
+     "rule": "mubtada"
+    }
+   ]
   },
   {
    "note": "al-fail-al-mudmar-al-mustatir-wujuban",
-   "s": "أَضْرِبُ زَيْدًا"
+   "s": "أَضْرِبُ زَيْدًا",
+   "engine": []
   },
   {
    "note": "al-fail-al-mudmar-al-mustatir-wujuban",
-   "s": "زَيْدٌ أَفْضَلُ مِنْ عَمْرٍو"
+   "s": "زَيْدٌ أَفْضَلُ مِنْ عَمْرٍو",
+   "engine": []
   },
   {
    "note": "al-fail-al-mudmar-al-mustatir-wujuban",
-   "s": "جَاءَنِي الْقَوْمُ عَدَا زَيْدًا"
+   "s": "جَاءَنِي الْقَوْمُ عَدَا زَيْدًا",
+   "engine": []
   },
   {
    "note": "al-fail-al-muzhar-wa-tanith-amilih",
-   "s": "ضَرَبَ الزَّيْدُونَ"
+   "s": "ضَرَبَ الزَّيْدُونَ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "الزَّيْدُونَ",
+     "got": "الزيدونُ",
+     "rule": "fail"
+    }
+   ]
   },
   {
    "note": "al-fail-al-muzhar-wa-tanith-amilih",
-   "s": "ضَرَبَتْ هِنْدٌ"
+   "s": "ضَرَبَتْ هِنْدٌ",
+   "engine": [
+    {
+     "i": 0,
+     "want": "ضَرَبَتْ",
+     "got": "ضَرَبْتُ",
+     "rule": "mazi"
+    },
+    {
+     "i": 1,
+     "want": "هِنْدٌ",
+     "got": "هندًا",
+     "rule": "maful"
+    }
+   ]
   },
   {
    "note": "al-fail-al-muzhar-wa-tanith-amilih",
-   "s": "الرِّجَالُ جَاءَتْ أَوْ جَاؤُوا"
+   "s": "الرِّجَالُ جَاءَتْ أَوْ جَاؤُوا",
+   "engine": []
   },
   {
    "note": "al-fil-al-tamm-wal-naqis",
-   "s": "كَانَ زَيْدٌ عَالِمًا"
+   "s": "كَانَ زَيْدٌ عَالِمًا",
+   "engine": []
   },
   {
    "note": "al-fil-al-tamm-wal-naqis",
-   "s": "أَعْلَمَ زَيْدٌ عَمْرًا بَكْرًا فَاضِلًا"
+   "s": "أَعْلَمَ زَيْدٌ عَمْرًا بَكْرًا فَاضِلًا",
+   "engine": [
+    {
+     "i": 0,
+     "want": "أَعْلَمَ",
+     "got": "أعلمُ",
+     "rule": "mubtada"
+    },
+    {
+     "i": 1,
+     "want": "زَيْدٌ",
+     "got": "زيدٍ",
+     "rule": "mudafIlayh"
+    }
+   ]
   },
   {
    "note": "al-fil-wal-madi-wal-mudari-fil-kafiya",
-   "s": "لَمْ يَضْرِبَا"
+   "s": "لَمْ يَضْرِبَا",
+   "engine": []
   },
   {
    "note": "al-fil-wal-madi-wal-mudari-fil-kafiya",
-   "s": "قَدْ يَصْدُقُ"
+   "s": "قَدْ يَصْدُقُ",
+   "engine": []
   },
   {
    "note": "al-ghayat-wa-baqiyyat-al-zuruf-al-mabniyya",
-   "s": "مِنْ قَبْلُ"
+   "s": "مِنْ قَبْلُ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "قَبْلُ",
+     "got": "قبلٍ",
+     "rule": "jarr"
+    }
+   ]
   },
   {
    "note": "al-ghayat-wa-baqiyyat-al-zuruf-al-mabniyya",
-   "s": "حَيْثُ زَيْدٌ جَالِسٌ"
+   "s": "حَيْثُ زَيْدٌ جَالِسٌ",
+   "engine": []
   },
   {
    "note": "al-ghayat-wa-baqiyyat-al-zuruf-al-mabniyya",
-   "s": "مَا رَأَيْتُهُ قَطُّ"
+   "s": "مَا رَأَيْتُهُ قَطُّ",
+   "engine": []
   },
   {
    "note": "al-ghayat-wa-baqiyyat-al-zuruf-al-mabniyya",
-   "s": "يَوْمَ يَنْفَعُ"
+   "s": "يَوْمَ يَنْفَعُ",
+   "engine": []
   },
   {
    "note": "al-hal-jumla-wa-rabituha",
-   "s": "جَاءَنِي زَيْدٌ يَرْكَبُ"
+   "s": "جَاءَنِي زَيْدٌ يَرْكَبُ",
+   "engine": []
   },
   {
    "note": "al-hal-jumla-wa-rabituha",
-   "s": "جَاءَنِي زَيْدٌ وَعَمْرٌو رَاكِبٌ"
+   "s": "جَاءَنِي زَيْدٌ وَعَمْرٌو رَاكِبٌ",
+   "engine": [
+    {
+     "i": 3,
+     "want": "رَاكِبٌ",
+     "got": "راكبًا",
+     "rule": "maful"
+    }
+   ]
   },
   {
    "note": "al-hal-jumla-wa-rabituha",
-   "s": "رَاشِدًا مَهْدِيًّا"
+   "s": "رَاشِدًا مَهْدِيًّا",
+   "engine": []
   },
   {
    "note": "al-harf-wa-huruf-al-jarr-fil-kafiya",
-   "s": "مَا جَاءَنِي مِنْ أَحَدٍ"
+   "s": "مَا جَاءَنِي مِنْ أَحَدٍ",
+   "engine": []
   },
   {
    "note": "al-huruf-al-mushabbaha-bil-fil-fil-kafiya",
-   "s": "إِنَّ زَيْدًا قَائِمٌ"
+   "s": "إِنَّ زَيْدًا قَائِمٌ",
+   "engine": []
   },
   {
    "note": "al-huruf-al-mushabbaha-bil-fil-fil-kafiya",
-   "s": "عَلِمْتُ أَنَّ زَيْدًا قَائِمٌ"
+   "s": "عَلِمْتُ أَنَّ زَيْدًا قَائِمٌ",
+   "engine": [
+    {
+     "i": 3,
+     "want": "قَائِمٌ",
+     "got": "قائمًا",
+     "rule": "maful"
+    }
+   ]
   },
   {
    "note": "al-huruf-al-mushabbaha-bil-fil-fil-kafiya",
-   "s": "قُلْ إِنَّ اللهَ وَاحِدٌ"
+   "s": "قُلْ إِنَّ اللهَ وَاحِدٌ",
+   "engine": [
+    {
+     "i": 0,
+     "want": "قُلْ",
+     "got": "قَلَّ",
+     "rule": "mazi"
+    }
+   ]
   },
   {
    "note": "al-huruf-al-mushabbaha-bil-fil-fil-kafiya",
-   "s": "إِنَّمَا زَيْدٌ قَائِمٌ"
+   "s": "إِنَّمَا زَيْدٌ قَائِمٌ",
+   "engine": []
   },
   {
    "note": "al-iqtibas-wal-tadmin",
-   "s": "لَا عَلَى أَنَّهُ مِنْهُ"
+   "s": "لَا عَلَى أَنَّهُ مِنْهُ",
+   "engine": [
+    {
+     "i": 2,
+     "want": "أَنَّهُ",
+     "got": "أنهْ",
+     "rule": "mabni"
+    }
+   ]
   },
   {
    "note": "al-irab-wa-taqsimuhu-bil-dhat-wal-mahall",
-   "s": "لَمْ يَغْزُ"
+   "s": "لَمْ يَغْزُ",
+   "engine": []
   },
   {
    "note": "al-irab-wa-taqsimuhu-bil-dhat-wal-mahall",
-   "s": "رَأَيْتُ أَبَاهُ"
+   "s": "رَأَيْتُ أَبَاهُ",
+   "engine": []
   },
   {
    "note": "al-irab-wa-taqsimuhu-bil-dhat-wal-mahall",
-   "s": "مَرَرْتُ بِرِجَالٍ"
+   "s": "مَرَرْتُ بِرِجَالٍ",
+   "engine": []
   },
   {
    "note": "al-ism-al-mubham-al-tamm",
-   "s": "ثَلَاثَةُ رِجَالٍ"
+   "s": "ثَلَاثَةُ رِجَالٍ",
+   "engine": []
   },
   {
    "note": "al-ism-al-mubham-al-tamm",
-   "s": "أَحَدَ عَشَرَ رَجُلًا"
+   "s": "أَحَدَ عَشَرَ رَجُلًا",
+   "engine": []
   },
   {
    "note": "al-ism-al-mubham-al-tamm",
-   "s": "مِائَةُ رَجُلٍ"
+   "s": "مِائَةُ رَجُلٍ",
+   "engine": []
   },
   {
    "note": "al-ism-al-mubham-al-tamm",
-   "s": "مِلْؤُهُ عَسَلًا"
+   "s": "مِلْؤُهُ عَسَلًا",
+   "engine": []
   },
   {
    "note": "al-istifham",
-   "s": "أَزَيْدٌ قَامَ أَمْ عَمْرٌو"
+   "s": "أَزَيْدٌ قَامَ أَمْ عَمْرٌو",
+   "engine": [
+    {
+     "i": 0,
+     "want": "أَزَيْدٌ",
+     "got": "أَزِيدُ",
+     "rule": "raf"
+    }
+   ]
   },
   {
    "note": "al-jam-al-salim-fil-kafiya",
-   "s": "مُسْلِمُو الْقَوْمِ"
+   "s": "مُسْلِمُو الْقَوْمِ",
+   "engine": []
   },
   {
    "note": "al-jumu-wa-tanith-amiliha",
-   "s": "الْمُسْلِمُونَ جَاؤُوا"
+   "s": "الْمُسْلِمُونَ جَاؤُوا",
+   "engine": []
   },
   {
    "note": "al-jumu-wa-tanith-amiliha",
-   "s": "الْأَشْجَارُ قُطِعَتْ أَوْ قُطِعْنَ"
+   "s": "الْأَشْجَارُ قُطِعَتْ أَوْ قُطِعْنَ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "قُطِعَتْ",
+     "got": "قَطَعْتُ",
+     "rule": "mazi"
+    }
+   ]
   },
   {
    "note": "al-kalima-wal-kalam",
-   "s": "لِمَعْنًى مَفْعُولٌ بِهِ"
+   "s": "لِمَعْنًى مَفْعُولٌ بِهِ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "مَفْعُولٌ",
+     "got": "مفعولٍ",
+     "rule": "nat"
+    }
+   ]
   },
   {
    "note": "al-kalima-wal-kalam",
-   "s": "مَا تَضَمَّنَ كَلِمَتَيْنِ بِالْإِسْنَادِ"
+   "s": "مَا تَضَمَّنَ كَلِمَتَيْنِ بِالْإِسْنَادِ",
+   "engine": []
   },
   {
    "note": "al-kalima-wal-kalam",
-   "s": "كَزَيْدٌ قَائِمٌ"
+   "s": "كَزَيْدٌ قَائِمٌ",
+   "engine": [
+    {
+     "i": 0,
+     "want": "كَزَيْدٌ",
+     "got": "كزيدٍ",
+     "rule": "jarr"
+    }
+   ]
   },
   {
    "note": "al-kinayat-wal-zuruf-al-mabniyya",
-   "s": "خَرَجْتُ فَإِذَا السَّبُعُ"
+   "s": "خَرَجْتُ فَإِذَا السَّبُعُ",
+   "engine": []
   },
   {
    "note": "al-kinayat-wal-zuruf-al-mabniyya",
-   "s": "إِذْ قَالَ إِبْرَاهِيمُ"
+   "s": "إِذْ قَالَ إِبْرَاهِيمُ",
+   "engine": []
   },
   {
    "note": "al-lam-wa-rubba-fil-kafiya",
-   "s": "رُبَّ رَجُلٍ كَرِيمٍ لَقِيتُهُ"
+   "s": "رُبَّ رَجُلٍ كَرِيمٍ لَقِيتُهُ",
+   "engine": []
   },
   {
    "note": "al-lam-wa-rubba-fil-kafiya",
-   "s": "رُبَّ رَجُلٍ كَرِيمٍ"
+   "s": "رُبَّ رَجُلٍ كَرِيمٍ",
+   "engine": []
   },
   {
    "note": "al-lazim-wal-mutaaddi",
-   "s": "نِعْمَ رَجُلًا زَيْدٌ"
+   "s": "نِعْمَ رَجُلًا زَيْدٌ",
+   "engine": []
   },
   {
    "note": "al-lazim-wal-mutaaddi",
-   "s": "قَعَدَ زَيْدٌ عَلَى الْكُرْسِيِّ"
+   "s": "قَعَدَ زَيْدٌ عَلَى الْكُرْسِيِّ",
+   "engine": []
   },
   {
    "note": "al-mabni-al-lazim-al-kinayat-wal-mutadamminat-wal-zuruf",
-   "s": "عِنْدِي كَذَا دِرْهَمًا"
+   "s": "عِنْدِي كَذَا دِرْهَمًا",
+   "engine": [
+    {
+     "i": 2,
+     "want": "دِرْهَمًا",
+     "got": "درُّهُمَا",
+     "rule": "mubtada"
+    }
+   ]
   },
   {
    "note": "al-mabni-al-lazim-al-kinayat-wal-mutadamminat-wal-zuruf",
-   "s": "مَا فَعَلْتُهُ قَطُّ"
+   "s": "مَا فَعَلْتُهُ قَطُّ",
+   "engine": []
   },
   {
    "note": "al-mabni-al-lazim-al-mudmarat-wal-isharat-wal-mawsulat-wa-faali-wal-aswat-wal-murakkab",
-   "s": "يَا فَسَاقِ"
+   "s": "يَا فَسَاقِ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "فَسَاقِ",
+     "got": "فساقُ",
+     "rule": "munada"
+    }
+   ]
   },
   {
    "note": "al-mabni-al-lazim-al-mudmarat-wal-isharat-wal-mawsulat-wa-faali-wal-aswat-wal-murakkab",
-   "s": "جَاءَنِي سِيبَوَيْهِ"
+   "s": "جَاءَنِي سِيبَوَيْهِ",
+   "engine": []
   },
   {
    "note": "al-mabni-al-lazim-al-murakkab-al-adadi-wa-bayta-bayta-wa-ithna-ashar",
-   "s": "جَاءَنِي أَحَدَ عَشَرَ رَجُلًا"
+   "s": "جَاءَنِي أَحَدَ عَشَرَ رَجُلًا",
+   "engine": []
   },
   {
    "note": "al-mabni-al-lazim-al-murakkab-al-adadi-wa-bayta-bayta-wa-ithna-ashar",
-   "s": "حَادِيْ عَشَرَ"
+   "s": "حَادِيْ عَشَرَ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "عَشَرَ",
+     "got": "عشرٍ",
+     "rule": "mudafIlayh"
+    }
+   ]
   },
   {
    "note": "al-mabni-al-lazim-al-murakkab-al-adadi-wa-bayta-bayta-wa-ithna-ashar",
-   "s": "رَأَيْتُ اثْنَيْ عَشَرَ رَجُلًا"
+   "s": "رَأَيْتُ اثْنَيْ عَشَرَ رَجُلًا",
+   "engine": []
   },
   {
    "note": "al-mabni-al-lazim-al-murakkab-al-adadi-wa-bayta-bayta-wa-ithna-ashar",
-   "s": "اثْنَا عَشَرَ"
+   "s": "اثْنَا عَشَرَ",
+   "engine": [
+    {
+     "i": 0,
+     "want": "اثْنَا",
+     "got": "اثْنَيْ",
+     "rule": "mabni"
+    }
+   ]
   },
   {
    "note": "al-mabni-ghayr-al-lazim-al-maqtu-an-al-idafa-wal-munada",
-   "s": "جِئْتُ مِنْ قَبْلُ"
+   "s": "جِئْتُ مِنْ قَبْلُ",
+   "engine": [
+    {
+     "i": 2,
+     "want": "قَبْلُ",
+     "got": "قبلٍ",
+     "rule": "jarr"
+    }
+   ]
   },
   {
    "note": "al-mabni-ghayr-al-lazim-al-maqtu-an-al-idafa-wal-munada",
-   "s": "يَا زَيْدُ"
+   "s": "يَا زَيْدُ",
+   "engine": []
   },
   {
    "note": "al-mabni-ghayr-al-lazim-al-maqtu-an-al-idafa-wal-munada",
-   "s": "يَا عَبْدَ اللهِ"
+   "s": "يَا عَبْدَ اللهِ",
+   "engine": []
   },
   {
    "note": "al-mabni-ghayr-al-lazim-al-maqtu-an-al-idafa-wal-munada",
-   "s": "يَا لَزَيْدٍ"
+   "s": "يَا لَزَيْدٍ",
+   "engine": []
   },
   {
    "note": "al-mabni-ghayr-al-lazim-tawabi-al-munada-wa-huruf-al-nida-wa-ism-la-wal-mudari-bil-nun",
-   "s": "يَا زَيْدُ وَعَمْرُو"
+   "s": "يَا زَيْدُ وَعَمْرُو",
+   "engine": []
   },
   {
    "note": "al-mabni-ghayr-al-lazim-tawabi-al-munada-wa-huruf-al-nida-wa-ism-la-wal-mudari-bil-nun",
-   "s": "لَا رَجُلَ فِي الدَّارِ"
+   "s": "لَا رَجُلَ فِي الدَّارِ",
+   "engine": []
   },
   {
    "note": "al-mabni-ghayr-al-lazim-tawabi-al-munada-wa-huruf-al-nida-wa-ism-la-wal-mudari-bil-nun",
-   "s": "هُنَّ يَضْرِبْنَ"
+   "s": "هُنَّ يَضْرِبْنَ",
+   "engine": []
   },
   {
    "note": "al-mabni-wal-mudmar",
-   "s": "ضَرَبَكَ زَيْدٌ"
+   "s": "ضَرَبَكَ زَيْدٌ",
+   "engine": []
   },
   {
    "note": "al-mabni-wal-mudmar",
-   "s": "أَنَا ضَرَبْتُ"
+   "s": "أَنَا ضَرَبْتُ",
+   "engine": []
   },
   {
    "note": "al-madi-wal-jumla-mamulayn",
-   "s": "أَعْجَبَنِي أَنْ ضَرَبْتَ وَتَقْتُلَ"
+   "s": "أَعْجَبَنِي أَنْ ضَرَبْتَ وَتَقْتُلَ",
+   "engine": [
+    {
+     "i": 2,
+     "want": "ضَرَبْتَ",
+     "got": "ضَرَبْتُ",
+     "rule": "mazi"
+    }
+   ]
   },
   {
    "note": "al-madi-wal-jumla-mamulayn",
-   "s": "إِنْ ضَرَبْتَ وَتَقْتُلْ"
+   "s": "إِنْ ضَرَبْتَ وَتَقْتُلْ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "ضَرَبْتَ",
+     "got": "ضَرَبْتُ",
+     "rule": "mazi"
+    },
+    {
+     "i": 2,
+     "want": "وَتَقْتُلْ",
+     "got": "وَتَقْتُلُ",
+     "rule": "raf"
+    }
+   ]
   },
   {
    "note": "al-madi-wal-jumla-mamulayn",
-   "s": "تَسْمَعُ بِالْمُعَيْدِيِّ خَيْرٌ"
+   "s": "تَسْمَعُ بِالْمُعَيْدِيِّ خَيْرٌ",
+   "engine": [
+    {
+     "i": 2,
+     "want": "خَيْرٌ",
+     "got": "خيرًا",
+     "rule": "maful"
+    }
+   ]
   },
   {
    "note": "al-maful-bihi-wa-qismah",
-   "s": "زَيْدًا ضَرَبْتُ"
+   "s": "زَيْدًا ضَرَبْتُ",
+   "engine": []
   },
   {
    "note": "al-maful-fih-wal-maful-lah",
-   "s": "جَلَسْتُ فِي الدَّارِ"
+   "s": "جَلَسْتُ فِي الدَّارِ",
+   "engine": []
   },
   {
    "note": "al-maful-fih-wal-maful-lah",
-   "s": "جِئْتُكَ لِلسَّمَنِ"
+   "s": "جِئْتُكَ لِلسَّمَنِ",
+   "engine": []
   },
   {
    "note": "al-maful-fih-wal-maful-lah",
-   "s": "ضَرَبْتُهُ تَأْدِيبًا"
+   "s": "ضَرَبْتُهُ تَأْدِيبًا",
+   "engine": []
   },
   {
    "note": "al-maful-maah-wal-hal",
-   "s": "جِئْتُ وَزَيْدًا"
+   "s": "جِئْتُ وَزَيْدًا",
+   "engine": [
+    {
+     "i": 1,
+     "want": "وَزَيْدًا",
+     "got": "وَزِيدَا",
+     "rule": "amr"
+    }
+   ]
   },
   {
    "note": "al-maful-maah-wal-hal",
-   "s": "ضَرَبْتُ زَيْدًا قَائِمًا"
+   "s": "ضَرَبْتُ زَيْدًا قَائِمًا",
+   "engine": []
   },
   {
    "note": "al-maful-maah-wal-hal",
-   "s": "جَاءَنِي رَاكِبًا رَجُلٌ"
+   "s": "جَاءَنِي رَاكِبًا رَجُلٌ",
+   "engine": [
+    {
+     "i": 2,
+     "want": "رَجُلٌ",
+     "got": "رجلًا",
+     "rule": "hal"
+    }
+   ]
   },
   {
    "note": "al-majrur-bil-harf-wa-bil-idafa",
-   "s": "غُلَامُ زَيْدٍ"
+   "s": "غُلَامُ زَيْدٍ",
+   "engine": []
   },
   {
    "note": "al-majrur-bil-harf-wa-bil-idafa",
-   "s": "أَنَا زَيْدًا غَيْرُ ضَارِبٍ"
+   "s": "أَنَا زَيْدًا غَيْرُ ضَارِبٍ",
+   "engine": []
   },
   {
    "note": "al-majrur-bil-harf-wa-bil-idafa",
-   "s": "غُلَامُ زَيْدٍ الْيَوْمَ"
+   "s": "غُلَامُ زَيْدٍ الْيَوْمَ",
+   "engine": [
+    {
+     "i": 2,
+     "want": "الْيَوْمَ",
+     "got": "اليومُ",
+     "rule": "nat"
+    }
+   ]
   },
   {
    "note": "al-majzum-wal-shart-wal-jaza",
-   "s": "إِنْ تَضْرِبْ أَضْرِبْ"
+   "s": "إِنْ تَضْرِبْ أَضْرِبْ",
+   "engine": []
   },
   {
    "note": "al-majzum-wal-shart-wal-jaza",
-   "s": "إِنْ ضَرَبْتَ ضَرَبْتُ"
+   "s": "إِنْ ضَرَبْتَ ضَرَبْتُ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "ضَرَبْتَ",
+     "got": "ضَرَبْتُ",
+     "rule": "mazi"
+    }
+   ]
   },
   {
    "note": "al-majzum-wal-shart-wal-jaza",
-   "s": "إِنْ ضَرَبْتَ لَمْ أَضْرِبْ"
+   "s": "إِنْ ضَرَبْتَ لَمْ أَضْرِبْ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "ضَرَبْتَ",
+     "got": "ضَرَبْتُ",
+     "rule": "mazi"
+    }
+   ]
   },
   {
    "note": "al-majzum-wal-shart-wal-jaza",
-   "s": "إِنْ تَقُمْ أَقُمْ"
+   "s": "إِنْ تَقُمْ أَقُمْ",
+   "engine": []
   },
   {
    "note": "al-mamul-wa-aqsamuh",
-   "s": "كَانَ زَيْدٌ هُوَ الْقَائِمَ"
+   "s": "كَانَ زَيْدٌ هُوَ الْقَائِمَ",
+   "engine": []
   },
   {
    "note": "al-mamul-wa-aqsamuh",
-   "s": "جَاءَنِي الضَّارِبُ زَيْدًا"
+   "s": "جَاءَنِي الضَّارِبُ زَيْدًا",
+   "engine": []
   },
   {
    "note": "al-mansubat-al-maful-al-mutlaq",
-   "s": "ضَرَبْتُ ضَرْبًا"
+   "s": "ضَرَبْتُ ضَرْبًا",
+   "engine": []
   },
   {
    "note": "al-mansubat-al-tasi-ila-al-thalith-ashar",
-   "s": "لَا غُلَامَ رَجُلٍ عِنْدَنَا"
+   "s": "لَا غُلَامَ رَجُلٍ عِنْدَنَا",
+   "engine": []
   },
   {
    "note": "al-marfuat-al-fail-wa-naibuh",
-   "s": "ضَرَبَ الزَّيْدَانِ"
+   "s": "ضَرَبَ الزَّيْدَانِ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "الزَّيْدَانِ",
+     "got": "الزيدانُ",
+     "rule": "fail"
+    }
+   ]
   },
   {
    "note": "al-marfuat-al-fail-wa-naibuh",
-   "s": "ضَرَبَ زَيْدٌ"
+   "s": "ضَرَبَ زَيْدٌ",
+   "engine": []
   },
   {
    "note": "al-marfuat-al-fail-wa-naibuh",
-   "s": "ضُرِبَ زَيْدٌ"
+   "s": "ضُرِبَ زَيْدٌ",
+   "engine": []
   },
   {
    "note": "al-marifa-wal-nakira-fil-kafiya",
-   "s": "يَا رَجُلُ"
+   "s": "يَا رَجُلُ",
+   "engine": []
   },
   {
    "note": "al-masdar-fil-kafiya",
-   "s": "أَعْجَبَنِي ضَرْبُ زَيْدٍ عَمْرًا"
+   "s": "أَعْجَبَنِي ضَرْبُ زَيْدٍ عَمْرًا",
+   "engine": [
+    {
+     "i": 1,
+     "want": "ضَرْبُ",
+     "got": "ضَرَبَ",
+     "rule": "mazi"
+    },
+    {
+     "i": 2,
+     "want": "زَيْدٍ",
+     "got": "زيدٌ",
+     "rule": "fail"
+    }
+   ]
   },
   {
    "note": "al-mawsul-wal-muarraf-bil-lam-wal-mudaf",
-   "s": "رَأَيْتُ اللَّذَيْنِ"
+   "s": "رَأَيْتُ اللَّذَيْنِ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "اللَّذَيْنِ",
+     "got": "اللذينَ",
+     "rule": "maful"
+    }
+   ]
   },
   {
    "note": "al-mawsul-wal-muarraf-bil-lam-wal-mudaf",
-   "s": "جَاءَنِي الَّذِي قَامَ أَبُوهُ"
+   "s": "جَاءَنِي الَّذِي قَامَ أَبُوهُ",
+   "engine": []
   },
   {
    "note": "al-muannath-wa-alamatuh",
-   "s": "ثَلَاثَ عَشْرَةَ امْرَأَةً"
+   "s": "ثَلَاثَ عَشْرَةَ امْرَأَةً",
+   "engine": [
+    {
+     "i": 2,
+     "want": "امْرَأَةً",
+     "got": "امرأةٌ",
+     "rule": "mubtada"
+    }
+   ]
   },
   {
    "note": "al-muannath-wal-mudhakkar-fil-kafiya",
-   "s": "جَاءَتْ هِنْدٌ"
+   "s": "جَاءَتْ هِنْدٌ",
+   "engine": []
   },
   {
    "note": "al-muannath-wal-mudhakkar-fil-kafiya",
-   "s": "الشَّمْسُ طَلَعَتْ"
+   "s": "الشَّمْسُ طَلَعَتْ",
+   "engine": []
   },
   {
    "note": "al-mubtada-wa-nawah",
-   "s": "عَبْدٌ مُؤْمِنٌ خَيْرٌ مِنْ مُشْرِكٍ"
+   "s": "عَبْدٌ مُؤْمِنٌ خَيْرٌ مِنْ مُشْرِكٍ",
+   "engine": [
+    {
+     "i": 0,
+     "want": "عَبْدٌ",
+     "got": "عَبَدَ",
+     "rule": "mazi"
+    },
+    {
+     "i": 2,
+     "want": "خَيْرٌ",
+     "got": "خيرًا",
+     "rule": "maful"
+    }
+   ]
   },
   {
    "note": "al-mubtada-wa-nawah",
-   "s": "زَيْدٌ وَعَمْرٌو قَائِمَانِ"
+   "s": "زَيْدٌ وَعَمْرٌو قَائِمَانِ",
+   "engine": []
   },
   {
    "note": "al-mudaf-wa-nawa-al-idafa",
-   "s": "ضَارِبَا زَيْدٍ"
+   "s": "ضَارِبَا زَيْدٍ",
+   "engine": [
+    {
+     "i": 0,
+     "want": "ضَارِبَا",
+     "got": "ضاربًا",
+     "rule": "mubtada"
+    },
+    {
+     "i": 1,
+     "want": "زَيْدٍ",
+     "got": "زيدٌ",
+     "rule": "khabar"
+    }
+   ]
   },
   {
    "note": "al-murab-bil-hadhf-wal-munsarif-wa-ghayruh-al-samai",
-   "s": "لَنْ يَضْرِبَا"
+   "s": "لَنْ يَضْرِبَا",
+   "engine": []
   },
   {
    "note": "al-murab-bil-hadhf-wal-munsarif-wa-ghayruh-al-samai",
-   "s": "لَنْ يَغْزُوَ"
+   "s": "لَنْ يَغْزُوَ",
+   "engine": []
   },
   {
    "note": "al-murab-bil-hadhf-wal-munsarif-wa-ghayruh-al-samai",
-   "s": "مَرَرْتُ بِعُمَرَ"
+   "s": "مَرَرْتُ بِعُمَرَ",
+   "engine": []
   },
   {
    "note": "al-murab-wal-mabni-wal-irab",
-   "s": "رَأَيْتُ مُسْلِمَاتٍ"
+   "s": "رَأَيْتُ مُسْلِمَاتٍ",
+   "engine": []
   },
   {
    "note": "al-murab-wal-mabni-wal-irab",
-   "s": "مَرَرْتُ بِأَحْمَدَ"
+   "s": "مَرَرْتُ بِأَحْمَدَ",
+   "engine": []
   },
   {
    "note": "al-mustathna-badaluhu-wa-jarruh-wa-ghayr-wa-illa",
-   "s": "مَا جَاءَنِي إِلَّا زَيْدٌ"
+   "s": "مَا جَاءَنِي إِلَّا زَيْدٌ",
+   "engine": []
   },
   {
    "note": "al-mustathna-badaluhu-wa-jarruh-wa-ghayr-wa-illa",
-   "s": "جَاءَنِي الْقَوْمُ غَيْرَ زَيْدٍ"
+   "s": "جَاءَنِي الْقَوْمُ غَيْرَ زَيْدٍ",
+   "engine": []
   },
   {
    "note": "al-mustathna-badaluhu-wa-jarruh-wa-ghayr-wa-illa",
-   "s": "لَوْ كَانَ فِيهِمَا آلِهَةٌ إِلَّا اللهُ"
+   "s": "لَوْ كَانَ فِيهِمَا آلِهَةٌ إِلَّا اللهُ",
+   "engine": []
   },
   {
    "note": "al-mustathna-wa-nawah-wa-nasbuh",
-   "s": "جَاءَنِي الْقَوْمُ إِلَّا زَيْدًا"
+   "s": "جَاءَنِي الْقَوْمُ إِلَّا زَيْدًا",
+   "engine": []
   },
   {
    "note": "al-mustathna-wa-nawah-wa-nasbuh",
-   "s": "مَا جَاءَنِي إِلَّا زَيْدًا أَحَدٌ"
+   "s": "مَا جَاءَنِي إِلَّا زَيْدًا أَحَدٌ",
+   "engine": []
   },
   {
    "note": "al-mustathna-wa-nawah-wa-nasbuh",
-   "s": "جَاءَنِي الْقَوْمُ إِلَّا الْحِمَارَ"
+   "s": "جَاءَنِي الْقَوْمُ إِلَّا الْحِمَارَ",
+   "engine": []
   },
   {
    "note": "al-mustatir-jawazan",
-   "s": "زَيْدٌ ضَرَبَ"
+   "s": "زَيْدٌ ضَرَبَ",
+   "engine": []
   },
   {
    "note": "al-mustatir-jawazan",
-   "s": "هِنْدٌ ضَرَبَتْ"
+   "s": "هِنْدٌ ضَرَبَتْ",
+   "engine": []
   },
   {
    "note": "al-mustatir-jawazan",
-   "s": "زَيْدٌ ضَارِبٌ غُلَامُهُ"
+   "s": "زَيْدٌ ضَارِبٌ غُلَامُهُ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "ضَارِبٌ",
+     "got": "ضاربُ",
+     "rule": "khabar"
+    },
+    {
+     "i": 2,
+     "want": "غُلَامُهُ",
+     "got": "غلامِهِ",
+     "rule": "mudafIlayh"
+    }
+   ]
   },
   {
    "note": "al-mutaaddi-wa-afal-al-qulub-fil-kafiya",
-   "s": "عَلِمْتُ زَيْدًا قَائِمًا"
+   "s": "عَلِمْتُ زَيْدًا قَائِمًا",
+   "engine": []
   },
   {
    "note": "al-mutaaddi-wa-afal-al-qulub-fil-kafiya",
-   "s": "ضَرَبْتُ نَفْسِي"
+   "s": "ضَرَبْتُ نَفْسِي",
+   "engine": []
   },
   {
    "note": "al-mutaaddi-wa-afal-al-qulub",
-   "s": "عَلِمْتُ مَا زَيْدٌ مُنْطَلِقٌ"
+   "s": "عَلِمْتُ مَا زَيْدٌ مُنْطَلِقٌ",
+   "engine": [
+    {
+     "i": 2,
+     "want": "زَيْدٌ",
+     "got": "زيدًا",
+     "rule": "maful"
+    },
+    {
+     "i": 3,
+     "want": "مُنْطَلِقٌ",
+     "got": "منطلقًا",
+     "rule": "maful"
+    }
+   ]
   },
   {
    "note": "al-mutaaddi-wa-afal-al-qulub",
-   "s": "عَلِمْتُنِي قَائِمًا"
+   "s": "عَلِمْتُنِي قَائِمًا",
+   "engine": []
   },
   {
    "note": "al-muthanna-fil-kafiya",
-   "s": "الضَّارِبَا زَيْدٍ"
+   "s": "الضَّارِبَا زَيْدٍ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "زَيْدٍ",
+     "got": "زيدٌ",
+     "rule": "khabar"
+    }
+   ]
   },
   {
    "note": "al-muthanna",
-   "s": "رَأَيْتُ الْمُسْلِمَيْنِ"
+   "s": "رَأَيْتُ الْمُسْلِمَيْنِ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "الْمُسْلِمَيْنِ",
+     "got": "المسلمِينَ",
+     "rule": "maful"
+    }
+   ]
   },
   {
    "note": "al-muthanna",
-   "s": "كِتَابَا الطَّالِبِ"
+   "s": "كِتَابَا الطَّالِبِ",
+   "engine": [
+    {
+     "i": 0,
+     "want": "كِتَابَا",
+     "got": "كتابًا",
+     "rule": "mubtada"
+    },
+    {
+     "i": 1,
+     "want": "الطَّالِبِ",
+     "got": "الطالبُ",
+     "rule": "khabar"
+    }
+   ]
   },
   {
    "note": "al-qasam-wal-shart-fil-kafiya",
-   "s": "وَاللهِ إِنْ أَتَيْتَنِي لَآتِيَنَّكَ"
+   "s": "وَاللهِ إِنْ أَتَيْتَنِي لَآتِيَنَّكَ",
+   "engine": []
   },
   {
    "note": "al-qasam-wal-shart-fil-kafiya",
-   "s": "لَا يَخْرُجُونَ"
+   "s": "لَا يَخْرُجُونَ",
+   "engine": []
   },
   {
    "note": "al-qasam-wal-shart-fil-kafiya",
-   "s": "إِنَّكُمْ لَمُشْرِكُونَ"
+   "s": "إِنَّكُمْ لَمُشْرِكُونَ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "لَمُشْرِكُونَ",
+     "got": "لمشركونٍ",
+     "rule": "jarr"
+    }
+   ]
   },
   {
    "note": "al-sifa-al-mushabbaha-fil-kafiya",
-   "s": "حَسَنٌ وَجْهًا"
+   "s": "حَسَنٌ وَجْهًا",
+   "engine": [
+    {
+     "i": 0,
+     "want": "حَسَنٌ",
+     "got": "حَسُنَ",
+     "rule": "mazi"
+    }
+   ]
   },
   {
    "note": "al-tahdid-wa-qad-wal-istifham-fil-kafiya",
-   "s": "أَفَمَنْ كَانَ"
+   "s": "أَفَمَنْ كَانَ",
+   "engine": [
+    {
+     "i": 0,
+     "want": "أَفَمَنْ",
+     "got": "أفمنٌ",
+     "rule": "mubtada"
+    }
+   ]
   },
   {
    "note": "al-tamyiz-wa-ahkamuh",
-   "s": "طَابَ زَيْدٌ نَفْسًا"
+   "s": "طَابَ زَيْدٌ نَفْسًا",
+   "engine": []
   },
   {
    "note": "al-tamyiz-wa-ahkamuh",
-   "s": "زَيْدٌ حَسَنٌ وَجْهًا"
+   "s": "زَيْدٌ حَسَنٌ وَجْهًا",
+   "engine": []
   },
   {
    "note": "al-tamyiz-wa-ahkamuh",
-   "s": "الْحَوْضُ مُمْتَلِئٌ مَاءً"
+   "s": "الْحَوْضُ مُمْتَلِئٌ مَاءً",
+   "engine": []
   },
   {
    "note": "al-taqdiri-al-rabi-ila-al-sadis-al-ya-wal-waw-wal-murab-bil-huruf-qabl-al-sakin",
-   "s": "جَاءَنِي الْقَاضِي"
+   "s": "جَاءَنِي الْقَاضِي",
+   "engine": []
   },
   {
    "note": "al-taqdiri-al-rabi-ila-al-sadis-al-ya-wal-waw-wal-murab-bil-huruf-qabl-al-sakin",
-   "s": "رَأَيْتُ الْقَاضِيَ"
+   "s": "رَأَيْتُ الْقَاضِيَ",
+   "engine": []
   },
   {
    "note": "al-taqdiri-al-rabi-ila-al-sadis-al-ya-wal-waw-wal-murab-bil-huruf-qabl-al-sakin",
-   "s": "رَأَيْتُ مُصْطَفَيِ الْقَوْمِ"
+   "s": "رَأَيْتُ مُصْطَفَيِ الْقَوْمِ",
+   "engine": [
+    {
+     "i": 2,
+     "want": "الْقَوْمِ",
+     "got": "القومَ",
+     "rule": "maful"
+    }
+   ]
   },
   {
    "note": "al-taqdiri-al-rabi-ila-al-sadis-al-ya-wal-waw-wal-murab-bil-huruf-qabl-al-sakin",
-   "s": "جَاءَنِي غُلَامَا ابْنِكَ"
+   "s": "جَاءَنِي غُلَامَا ابْنِكَ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "غُلَامَا",
+     "got": "غلامًا",
+     "rule": "fail"
+    }
+   ]
   },
   {
    "note": "al-taqdiri-al-sabi-wal-mahalli-wal-mabni-wa-aqsamuh",
-   "s": "رَأَيْتُ زَيْدَا"
+   "s": "رَأَيْتُ زَيْدَا",
+   "engine": [
+    {
+     "i": 1,
+     "want": "زَيْدَا",
+     "got": "زيدًا",
+     "rule": "maful"
+    }
+   ]
   },
   {
    "note": "al-taqdiri-al-sabi-wal-mahalli-wal-mabni-wa-aqsamuh",
-   "s": "مُرَّ بِزَيْدٍ"
+   "s": "مُرَّ بِزَيْدٍ",
+   "engine": []
   },
   {
    "note": "al-taqdiri-al-thani-wal-thalith-al-mudaf-ila-al-ya-wal-mahki",
-   "s": "جَاءَنِي مُسْلِمِيَّ"
+   "s": "جَاءَنِي مُسْلِمِيَّ",
+   "engine": []
   },
   {
    "note": "al-taqdiri-al-thani-wal-thalith-al-mudaf-ila-al-ya-wal-mahki",
-   "s": "جَاءَنِي غُلَامِي"
+   "s": "جَاءَنِي غُلَامِي",
+   "engine": []
   },
   {
    "note": "al-taqdiri-al-thani-wal-thalith-al-mudaf-ila-al-ya-wal-mahki",
-   "s": "جَاءَنِي تَأَبَّطَ شَرًّا"
+   "s": "جَاءَنِي تَأَبَّطَ شَرًّا",
+   "engine": []
   },
   {
    "note": "al-taqdiri-al-thani-wal-thalith-al-mudaf-ila-al-ya-wal-mahki",
-   "s": "مَرَرْتُ بِعَبْدِ اللهِ"
+   "s": "مَرَرْتُ بِعَبْدِ اللهِ",
+   "engine": []
   },
   {
    "note": "al-tawabi-wal-sifa",
-   "s": "جَاءَنِي رَجُلٌ عَالِمٌ"
+   "s": "جَاءَنِي رَجُلٌ عَالِمٌ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "رَجُلٌ",
+     "got": "رجلُ",
+     "rule": "fail"
+    },
+    {
+     "i": 2,
+     "want": "عَالِمٌ",
+     "got": "عالمٍ",
+     "rule": "mudafIlayh"
+    }
+   ]
   },
   {
    "note": "al-tawabi-wal-sifa",
-   "s": "جَاءَنِي رِجَالٌ رَاكِبٌ غِلْمَانُهُمْ"
+   "s": "جَاءَنِي رِجَالٌ رَاكِبٌ غِلْمَانُهُمْ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "رِجَالٌ",
+     "got": "رجالُ",
+     "rule": "fail"
+    },
+    {
+     "i": 2,
+     "want": "رَاكِبٌ",
+     "got": "راكبِ",
+     "rule": "mudafIlayh"
+    }
+   ]
   },
   {
    "note": "al-tawabi-wal-sifa",
-   "s": "جَاءَنِي رَجُلٌ قَامَ أَبُوهُ"
+   "s": "جَاءَنِي رَجُلٌ قَامَ أَبُوهُ",
+   "engine": []
   },
   {
    "note": "al-tawkid-al-lafzi-wal-manawi",
-   "s": "زَيْدٌ ضَرَبَ هُوَ نَفْسُهُ"
+   "s": "زَيْدٌ ضَرَبَ هُوَ نَفْسُهُ",
+   "engine": []
   },
   {
    "note": "al-tawkid-al-lafzi-wal-manawi",
-   "s": "جَاءَ الْقَوْمُ أَجْمَعُونَ أَكْتَعُونَ"
+   "s": "جَاءَ الْقَوْمُ أَجْمَعُونَ أَكْتَعُونَ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "الْقَوْمُ",
+     "got": "القومَ",
+     "rule": "maful"
+    },
+    {
+     "i": 2,
+     "want": "أَجْمَعُونَ",
+     "got": "أجمعونٌ",
+     "rule": "fail"
+    }
+   ]
   },
   {
    "note": "al-tawkid-al-lafzi-wal-manawi",
-   "s": "جَاءَنِي الرَّجُلُ نَفْسُهُ"
+   "s": "جَاءَنِي الرَّجُلُ نَفْسُهُ",
+   "engine": []
   },
   {
    "note": "amal-ism-al-tafdil-wal-masdar",
-   "s": "زَيْدٌ أَحْسَنُ عِلْمًا"
+   "s": "زَيْدٌ أَحْسَنُ عِلْمًا",
+   "engine": []
   },
   {
    "note": "amal-ism-al-tafdil-wal-masdar",
-   "s": "ضَرْبُ زَيْدٍ عَمْرًا"
+   "s": "ضَرْبُ زَيْدٍ عَمْرًا",
+   "engine": [
+    {
+     "i": 0,
+     "want": "ضَرْبُ",
+     "got": "ضَرَبَ",
+     "rule": "mazi"
+    },
+    {
+     "i": 1,
+     "want": "زَيْدٍ",
+     "got": "زيدٌ",
+     "rule": "fail"
+    }
+   ]
   },
   {
    "note": "amal-ism-al-tafdil-wal-masdar",
-   "s": "سَقْيًا لَكَ"
+   "s": "سَقْيًا لَكَ",
+   "engine": []
   },
   {
    "note": "amma-fil-kafiya",
-   "s": "أَمَّا زَيْدٌ فَأَكْرَمْتُهُ"
+   "s": "أَمَّا زَيْدٌ فَأَكْرَمْتُهُ",
+   "engine": []
   },
   {
    "note": "amma-fil-kafiya",
-   "s": "أَمَّا بَعْدُ"
+   "s": "أَمَّا بَعْدُ",
+   "engine": []
   },
   {
    "note": "amma-tafsiliyya",
-   "s": "أَمَّا الْكِتَابُ فَهُوَ الْقُرْآنُ"
+   "s": "أَمَّا الْكِتَابُ فَهُوَ الْقُرْآنُ",
+   "engine": []
   },
   {
    "note": "an-ala-al-kaf-mudh-wa-huruf-al-istithna-fil-kafiya",
-   "s": "مُذْ دُخُولِ شَهْرِنَا"
+   "s": "مُذْ دُخُولِ شَهْرِنَا",
+   "engine": []
   },
   {
    "note": "anwa-al-jumal",
-   "s": "جُمْلَةُ الصِّلَةِ لَا مَحَلَّ لَهَا مِنَ الْإِعْرَابِ"
+   "s": "جُمْلَةُ الصِّلَةِ لَا مَحَلَّ لَهَا مِنَ الْإِعْرَابِ",
+   "engine": []
   },
   {
    "note": "anwa-al-jumal",
-   "s": "جُمْلَةُ الْجَوَابِ لَا مَحَلَّ لَهَا لِأَنَّهَا لَمْ تَقْتَرِنْ بِالْفَاءِ"
+   "s": "جُمْلَةُ الْجَوَابِ لَا مَحَلَّ لَهَا لِأَنَّهَا لَمْ تَقْتَرِنْ بِالْفَاءِ",
+   "engine": []
   },
   {
    "note": "anwa-al-khabar",
-   "s": "عَلَى الطَّاوِلَةِ فِي مَحَلِّ رَفْعٍ خَبَرٌ"
+   "s": "عَلَى الطَّاوِلَةِ فِي مَحَلِّ رَفْعٍ خَبَرٌ",
+   "engine": [
+    {
+     "i": 4,
+     "want": "رَفْعٍ",
+     "got": "رفعِ",
+     "rule": "mudafIlayh"
+    },
+    {
+     "i": 5,
+     "want": "خَبَرٌ",
+     "got": "خبرٍ",
+     "rule": "mudafIlayh"
+    }
+   ]
   },
   {
    "note": "anwa-al-khabar",
-   "s": "الْجُمْلَةُ الْفِعْلِيَّةُ يَجْتَهِدُ فِي مَحَلِّ رَفْعٍ خَبَرٌ"
+   "s": "الْجُمْلَةُ الْفِعْلِيَّةُ يَجْتَهِدُ فِي مَحَلِّ رَفْعٍ خَبَرٌ",
+   "engine": [
+    {
+     "i": 5,
+     "want": "رَفْعٍ",
+     "got": "رفعِ",
+     "rule": "mudafIlayh"
+    },
+    {
+     "i": 6,
+     "want": "خَبَرٌ",
+     "got": "خبرٍ",
+     "rule": "mudafIlayh"
+    }
+   ]
   },
   {
    "note": "anwa-al-majaz",
-   "s": "أَنْبَتَ الرَّبِيعُ الْبَقْلَ"
+   "s": "أَنْبَتَ الرَّبِيعُ الْبَقْلَ",
+   "engine": [
+    {
+     "i": 0,
+     "want": "أَنْبَتَ",
+     "got": "أَنْبُتُ",
+     "rule": "raf"
+    },
+    {
+     "i": 2,
+     "want": "الْبَقْلَ",
+     "got": "البقلُ",
+     "rule": "nat"
+    }
+   ]
   },
   {
    "note": "anwa-al-waw",
-   "s": "وَفِي قَلْبِهِ وَصِيَّةُ مُعَلِّمِهِ"
+   "s": "وَفِي قَلْبِهِ وَصِيَّةُ مُعَلِّمِهِ",
+   "engine": []
   },
   {
    "note": "anwa-al-waw",
-   "s": "جَاءَ الطُّلَّابُ وَالْمُعَلِّمَ"
+   "s": "جَاءَ الطُّلَّابُ وَالْمُعَلِّمَ",
+   "engine": [
+    {
+     "i": 2,
+     "want": "وَالْمُعَلِّمَ",
+     "got": "والمعلمُ",
+     "rule": "atf"
+    }
+   ]
   },
   {
    "note": "anwa-ma",
-   "s": "مَا هٰذَا بَشَرًا"
+   "s": "مَا هٰذَا بَشَرًا",
+   "engine": []
   },
   {
    "note": "anwa-ma",
-   "s": "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ"
+   "s": "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ",
+   "engine": []
   },
   {
    "note": "asma-al-adad-fil-kafiya",
-   "s": "خَمْسَةَ عَشَرَ رَجُلًا"
+   "s": "خَمْسَةَ عَشَرَ رَجُلًا",
+   "engine": []
   },
   {
    "note": "asma-al-afal-wal-aswat-wal-murakkabat",
-   "s": "رُوَيْدَ زَيْدًا"
+   "s": "رُوَيْدَ زَيْدًا",
+   "engine": []
   },
   {
    "note": "asma-al-ishara-wa-sighuha",
-   "s": "رَأَيْتُ ذَيْنِ الرَّجُلَيْنِ"
+   "s": "رَأَيْتُ ذَيْنِ الرَّجُلَيْنِ",
+   "engine": []
   },
   {
    "note": "asma-al-ishara-wa-sighuha",
-   "s": "ذٰلِكَ الرَّجُلُ"
+   "s": "ذٰلِكَ الرَّجُلُ",
+   "engine": []
   },
   {
    "note": "asma-al-ishara-wal-mawsulat",
-   "s": "الَّذِي جَاءَ قَائِمٌ"
+   "s": "الَّذِي جَاءَ قَائِمٌ",
+   "engine": [
+    {
+     "i": 2,
+     "want": "قَائِمٌ",
+     "got": "قائمًا",
+     "rule": "hal"
+    }
+   ]
   },
   {
    "note": "at-tahdhir",
-   "s": "إِيَّاكَ وَالْكَذِبَ"
+   "s": "إِيَّاكَ وَالْكَذِبَ",
+   "engine": []
   },
   {
    "note": "atf-bayan",
-   "s": "أَقْسَمَ بِاللَّهِ أَبُو حَفْصٍ عُمَرُ"
+   "s": "أَقْسَمَ بِاللَّهِ أَبُو حَفْصٍ عُمَرُ",
+   "engine": [
+    {
+     "i": 0,
+     "want": "أَقْسَمَ",
+     "got": "أَقْسِمُ",
+     "rule": "raf"
+    }
+   ]
   },
   {
    "note": "atf-bayan",
-   "s": "عَطْفُ الْبَيَانِ يَكُونُ جَامِدًا"
+   "s": "عَطْفُ الْبَيَانِ يَكُونُ جَامِدًا",
+   "engine": [
+    {
+     "i": 0,
+     "want": "عَطْفُ",
+     "got": "عَطَفَ",
+     "rule": "mazi"
+    },
+    {
+     "i": 1,
+     "want": "الْبَيَانِ",
+     "got": "البيانُ",
+     "rule": "fail"
+    }
+   ]
   },
   {
    "note": "atf-nasaq",
-   "s": "مَرَرْتُ بِزَيْدٍ وَعَمْرٍو"
+   "s": "مَرَرْتُ بِزَيْدٍ وَعَمْرٍو",
+   "engine": []
   },
   {
    "note": "atf-nasaq",
-   "s": "رَأَيْتُ زَيْدًا وَعَمْرًا"
+   "s": "رَأَيْتُ زَيْدًا وَعَمْرًا",
+   "engine": [
+    {
+     "i": 2,
+     "want": "وَعَمْرًا",
+     "got": "وَعَمَرَا",
+     "rule": "mazi"
+    }
+   ]
   },
   {
    "note": "atf-nasaq",
-   "s": "جَاءَ زَيْدٌ فَعَمْرٌو"
+   "s": "جَاءَ زَيْدٌ فَعَمْرٌو",
+   "engine": []
   },
   {
    "note": "augmented-babs",
-   "s": "عَلَّمَ الْأُسْتَاذُ الطَّالِبَ"
+   "s": "عَلَّمَ الْأُسْتَاذُ الطَّالِبَ",
+   "engine": [
+    {
+     "i": 2,
+     "want": "الطَّالِبَ",
+     "got": "الطالبُ",
+     "rule": "nat"
+    }
+   ]
   },
   {
    "note": "augmented-babs",
-   "s": "تَرْجَمَ رُبَاعِيٌّ مُجَرَّدٌ عَلَى فَعْلَلَ"
+   "s": "تَرْجَمَ رُبَاعِيٌّ مُجَرَّدٌ عَلَى فَعْلَلَ",
+   "engine": [
+    {
+     "i": 0,
+     "want": "تَرْجَمَ",
+     "got": "تَرْجُمُ",
+     "rule": "raf"
+    },
+    {
+     "i": 2,
+     "want": "مُجَرَّدٌ",
+     "got": "مجردًا",
+     "rule": "maful"
+    },
+    {
+     "i": 4,
+     "want": "فَعْلَلَ",
+     "got": "فعللٍ",
+     "rule": "jarr"
+    }
+   ]
   },
   {
    "note": "aw-imma-am-la-bal-lakin-fil-kafiya",
-   "s": "جَاءَنِي إِمَّا زَيْدٌ وَإِمَّا عَمْرٌو"
+   "s": "جَاءَنِي إِمَّا زَيْدٌ وَإِمَّا عَمْرٌو",
+   "engine": []
   },
   {
    "note": "aw-imma-am-la-bal-lakin-fil-kafiya",
-   "s": "مَا قَامَ زَيْدٌ لَكِنْ عَمْرٌو"
+   "s": "مَا قَامَ زَيْدٌ لَكِنْ عَمْرٌو",
+   "engine": []
   },
   {
    "note": "badal",
-   "s": "إِلَى مَدِينَتِهِ الْبَصْرَةِ"
+   "s": "إِلَى مَدِينَتِهِ الْبَصْرَةِ",
+   "engine": []
   },
   {
    "note": "badal",
-   "s": "ذَهَبَ إِلَى مُعَلِّمِهِ أَبِي حَنِيفَةَ"
+   "s": "ذَهَبَ إِلَى مُعَلِّمِهِ أَبِي حَنِيفَةَ",
+   "engine": []
   },
   {
    "note": "doubled-verbs",
-   "s": "مَدَدْتُ يَدِي"
+   "s": "مَدَدْتُ يَدِي",
+   "engine": []
   },
   {
    "note": "doubled-verbs",
-   "s": "يَمْدُدْنَ صَحِيحٌ"
+   "s": "يَمْدُدْنَ صَحِيحٌ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "صَحِيحٌ",
+     "got": "صحيحًا",
+     "rule": "maful"
+    }
+   ]
   },
   {
    "note": "emsile-00-amthila",
-   "s": "لَمْ يَنْصُرْ"
+   "s": "لَمْ يَنْصُرْ",
+   "engine": []
   },
   {
    "note": "emsile-06-nafy",
-   "s": "لَمْ يَنْصُرُوا"
+   "s": "لَمْ يَنْصُرُوا",
+   "engine": []
   },
   {
    "note": "emsile-06-nafy",
-   "s": "لَنْ يَنْصُرَ"
+   "s": "لَنْ يَنْصُرَ",
+   "engine": []
   },
   {
    "note": "emsile-06-nafy",
-   "s": "مَا يَنْصُرُ"
+   "s": "مَا يَنْصُرُ",
+   "engine": []
   },
   {
    "note": "emsile-07-amr-nahy",
-   "s": "لَا تَنْصُرْ"
+   "s": "لَا تَنْصُرْ",
+   "engine": []
   },
   {
    "note": "emsile-11-taajjub",
-   "s": "مَا أَنْصَرَنِي"
+   "s": "مَا أَنْصَرَنِي",
+   "engine": []
   },
   {
    "note": "emsile-11-taajjub",
-   "s": "أَنْصِرْ بِهِمْ"
+   "s": "أَنْصِرْ بِهِمْ",
+   "engine": [
+    {
+     "i": 0,
+     "want": "أَنْصِرْ",
+     "got": "أَنْصُرُ",
+     "rule": "raf"
+    }
+   ]
   },
   {
    "note": "fa-khabar-mubtada",
-   "s": "الَّذِي يَجْتَهِدُ فَهُوَ كَرِيمٌ"
+   "s": "الَّذِي يَجْتَهِدُ فَهُوَ كَرِيمٌ",
+   "engine": []
   },
   {
    "note": "fail",
-   "s": "أَرَادَ يُوسُفُ أَنْ يَرْجِعَ"
+   "s": "أَرَادَ يُوسُفُ أَنْ يَرْجِعَ",
+   "engine": []
   },
   {
    "note": "fail",
-   "s": "قَالَ الْعُلَمَاءُ"
+   "s": "قَالَ الْعُلَمَاءُ",
+   "engine": []
   },
   {
    "note": "fil-al-taajjub-fil-kafiya",
-   "s": "مَا أَحْسَنَ زَيْدًا"
+   "s": "مَا أَحْسَنَ زَيْدًا",
+   "engine": []
   },
   {
    "note": "fil-al-taajjub-fil-kafiya",
-   "s": "مَا أَشَدَّ حُمْرَةَ الْوَرْدِ"
+   "s": "مَا أَشَدَّ حُمْرَةَ الْوَرْدِ",
+   "engine": []
   },
   {
    "note": "fil-al-taajjub-fil-kafiya",
-   "s": "أَحْسِنْ بِزَيْدٍ"
+   "s": "أَحْسِنْ بِزَيْدٍ",
+   "engine": [
+    {
+     "i": 0,
+     "want": "أَحْسِنْ",
+     "got": "أحسنُ",
+     "rule": "mubtada"
+    }
+   ]
   },
   {
    "note": "form-ii-verbs",
-   "s": "عَلَّمْتُ الطُّلَّابَ الدَّرْسَ"
+   "s": "عَلَّمْتُ الطُّلَّابَ الدَّرْسَ",
+   "engine": []
   },
   {
    "note": "form-iii-verbs",
-   "s": "لا تجادلْ أحدًا"
+   "s": "لا تجادلْ أحدًا",
+   "engine": []
   },
   {
    "note": "form-iv-verbs",
-   "s": "أَرْجَعْتُ الْكِتَابَ"
+   "s": "أَرْجَعْتُ الْكِتَابَ",
+   "engine": []
   },
   {
    "note": "form-iv-verbs",
-   "s": "أَرَادَ أَنْ يَرْجِعَ"
+   "s": "أَرَادَ أَنْ يَرْجِعَ",
+   "engine": []
   },
   {
    "note": "form-vii-verbs",
-   "s": "كَسَرَ الْوَلَدُ الزُّجَاجَ"
+   "s": "كَسَرَ الْوَلَدُ الزُّجَاجَ",
+   "engine": [
+    {
+     "i": 0,
+     "want": "كَسَرَ",
+     "got": "كسرٍ",
+     "rule": "jarr"
+    },
+    {
+     "i": 2,
+     "want": "الزُّجَاجَ",
+     "got": "الزجاجُ",
+     "rule": "nat"
+    }
+   ]
   },
   {
    "note": "form-vii-verbs",
-   "s": "اِنْعَقَدَ الْعَقْدُ"
+   "s": "اِنْعَقَدَ الْعَقْدُ",
+   "engine": []
   },
   {
    "note": "form-viii-verbs",
-   "s": "اِحْتَرَمَ الكبارَ"
+   "s": "اِحْتَرَمَ الكبارَ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "الكبارَ",
+     "got": "الكبارُ",
+     "rule": "fail"
+    }
+   ]
   },
   {
    "note": "ghayr-al-munsarif-al-qiyasi-al-alam-wal-sifa-wal-ajami-wal-muannath",
-   "s": "مَرَرْتُ بِيَزِيدَ"
+   "s": "مَرَرْتُ بِيَزِيدَ",
+   "engine": []
   },
   {
    "note": "ghayr-al-munsarif-al-qiyasi-al-alam-wal-sifa-wal-ajami-wal-muannath",
-   "s": "مَرَرْتُ بِنُوحٍ"
+   "s": "مَرَرْتُ بِنُوحٍ",
+   "engine": []
   },
   {
    "note": "ghayr-al-munsarif-al-qiyasi-al-alam-wal-sifa-wal-ajami-wal-muannath",
-   "s": "ثَوْبٌ أَبْيَضُ"
+   "s": "ثَوْبٌ أَبْيَضُ",
+   "engine": []
   },
   {
    "note": "ghayr-al-munsarif-al-qiyasi-al-alam-wal-sifa-wal-ajami-wal-muannath",
-   "s": "مَرَرْتُ بِحَمْرَاءَ"
+   "s": "مَرَرْتُ بِحَمْرَاءَ",
+   "engine": []
   },
   {
    "note": "ghayr-al-munsarif-al-qiyasi-al-tanith-wal-tarkib-wal-alif-nun-wal-jam-wa-insirafuh",
-   "s": "مَرَرْتُ بِحَمْزَةَ"
+   "s": "مَرَرْتُ بِحَمْزَةَ",
+   "engine": []
   },
   {
    "note": "ghayr-al-munsarif-al-qiyasi-al-tanith-wal-tarkib-wal-alif-nun-wal-jam-wa-insirafuh",
-   "s": "مَرَرْتُ بِأَحْمَرِنَا"
+   "s": "مَرَرْتُ بِأَحْمَرِنَا",
+   "engine": []
   },
   {
    "note": "ghayr-al-munsarif-al-qiyasi-al-tanith-wal-tarkib-wal-alif-nun-wal-jam-wa-insirafuh",
-   "s": "مَرَرْتُ بِمَسَاجِدَ"
+   "s": "مَرَرْتُ بِمَسَاجِدَ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "بِمَسَاجِدَ",
+     "got": "بمساجدٍ",
+     "rule": "jarr"
+    }
+   ]
   },
   {
    "note": "ghayr-al-munsarif-al-qiyasi-al-tanith-wal-tarkib-wal-alif-nun-wal-jam-wa-insirafuh",
-   "s": "مَرَرْتُ بِنَدْمَانٍ"
+   "s": "مَرَرْتُ بِنَدْمَانٍ",
+   "engine": []
   },
   {
    "note": "hadhf-al-jarr",
-   "s": "صَلَّيْتُ فِي دَارٍ"
+   "s": "صَلَّيْتُ فِي دَارٍ",
+   "engine": []
   },
   {
    "note": "hadhf-al-jarr",
-   "s": "أَكْرَمْتُكَ لِإِكْرَامِكَ"
+   "s": "أَكْرَمْتُكَ لِإِكْرَامِكَ",
+   "engine": []
   },
   {
    "note": "hadhf-al-jarr",
-   "s": "مَرَرْتُ بِزَيْدٍ وَبِعَمْرٍو"
+   "s": "مَرَرْتُ بِزَيْدٍ وَبِعَمْرٍو",
+   "engine": []
   },
   {
    "note": "hadhf-al-mudaf-wal-mudaf-ilayh",
-   "s": "وَاسْأَلِ الْقَرْيَةَ"
+   "s": "وَاسْأَلِ الْقَرْيَةَ",
+   "engine": []
   },
   {
    "note": "hadhf-al-mudaf-wal-mudaf-ilayh",
-   "s": "كُلًّا آتَيْنَا"
+   "s": "كُلًّا آتَيْنَا",
+   "engine": []
   },
   {
    "note": "hadhf-al-mudaf-wal-mudaf-ilayh",
-   "s": "مِنْ فَوْقُ"
+   "s": "مِنْ فَوْقُ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "فَوْقُ",
+     "got": "فوقٍ",
+     "rule": "jarr"
+    }
+   ]
   },
   {
    "note": "hadhf-wa-taqdir",
-   "s": "الْمَحْذُوفُ يَعْمَلُ عَمَلَ الْمَذْكُورِ"
+   "s": "الْمَحْذُوفُ يَعْمَلُ عَمَلَ الْمَذْكُورِ",
+   "engine": []
   },
   {
    "note": "haqiqa-majaz",
-   "s": "لَا مَجَازَ بِلَا قَرِينَةٍ مَانِعَةٍ"
+   "s": "لَا مَجَازَ بِلَا قَرِينَةٍ مَانِعَةٍ",
+   "engine": []
   },
   {
    "note": "hollow-verbs",
-   "s": "قِيلَ الْحَقُّ"
+   "s": "قِيلَ الْحَقُّ",
+   "engine": []
   },
   {
    "note": "huruf-al-atf-fil-kafiya",
-   "s": "مَاتَ النَّاسُ حَتَّى الْأَنْبِيَاءُ"
+   "s": "مَاتَ النَّاسُ حَتَّى الْأَنْبِيَاءُ",
+   "engine": []
   },
   {
    "note": "huruf-al-atf-fil-kafiya",
-   "s": "جَاءَنِي الْقَوْمُ حَتَّى زَيْدٌ"
+   "s": "جَاءَنِي الْقَوْمُ حَتَّى زَيْدٌ",
+   "engine": []
   },
   {
    "note": "huruf-al-qasam-fil-kafiya",
-   "s": "أُقْسِمُ بِاللهِ"
+   "s": "أُقْسِمُ بِاللهِ",
+   "engine": []
   },
   {
    "note": "huruf-al-shart-fil-kafiya",
-   "s": "لَوْ أَنَّكَ انْطَلَقْتَ"
+   "s": "لَوْ أَنَّكَ انْطَلَقْتَ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "أَنَّكَ",
+     "got": "أنكِ",
+     "rule": "mabni"
+    }
+   ]
   },
   {
    "note": "huruf-al-shart-fil-kafiya",
-   "s": "لَوْ تَضْرِبُ أَضْرِبُ"
+   "s": "لَوْ تَضْرِبُ أَضْرِبُ",
+   "engine": []
   },
   {
    "note": "huruf-jarr-nawadir",
-   "s": "مَا خَلَا زَيْدًا"
+   "s": "مَا خَلَا زَيْدًا",
+   "engine": []
   },
   {
    "note": "huruf-jarr-nawadir",
-   "s": "لَوْلَا الْعِلْمُ لَهَلَكَ النَّاسُ"
+   "s": "لَوْلَا الْعِلْمُ لَهَلَكَ النَّاسُ",
+   "engine": []
   },
   {
    "note": "huruf-jarr-nawadir",
-   "s": "مُذْ يَوْمِ الْجُمُعَةِ"
+   "s": "مُذْ يَوْمِ الْجُمُعَةِ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "يَوْمِ",
+     "got": "يومُ",
+     "rule": "khabar"
+    }
+   ]
   },
   {
    "note": "huruf-jarr-nawadir",
-   "s": "حَاشَا زَيْدٍ"
+   "s": "حَاشَا زَيْدٍ",
+   "engine": []
   },
   {
    "note": "huruf-jarr",
-   "s": "ذهبتُ إلى البيتِ"
+   "s": "ذهبتُ إلى البيتِ",
+   "engine": []
   },
   {
    "note": "huruf-tanbih",
-   "s": "أَلَا إِنَّ زَيْدًا قَائِمٌ"
+   "s": "أَلَا إِنَّ زَيْدًا قَائِمٌ",
+   "engine": []
   },
   {
    "note": "husn-al-ibtida-wal-takhallus-wal-intiha",
-   "s": "وَهُوَ مَذْهَبُ الْعَرَبِ الْجَاهِلِيَّةِ وَمَنْ يَلِيهِمْ مِنَ الْمُخَضْرَمِينَ"
+   "s": "وَهُوَ مَذْهَبُ الْعَرَبِ الْجَاهِلِيَّةِ وَمَنْ يَلِيهِمْ مِنَ الْمُخَضْرَمِينَ",
+   "engine": [
+    {
+     "i": 3,
+     "want": "الْجَاهِلِيَّةِ",
+     "got": "الجاهليةُ",
+     "rule": "mubtada"
+    }
+   ]
   },
   {
    "note": "husn-al-ibtida-wal-takhallus-wal-intiha",
-   "s": "وَأَحْسَنُهُ مَا نَاسَبَ الْمَقْصُودَ وَيُسَمَّى بَرَاعَةَ الِاسْتِهْلَالِ"
+   "s": "وَأَحْسَنُهُ مَا نَاسَبَ الْمَقْصُودَ وَيُسَمَّى بَرَاعَةَ الِاسْتِهْلَالِ",
+   "engine": []
   },
   {
    "note": "idafa-definiteness",
-   "s": "كِتَابُ الطَّالِبِ"
+   "s": "كِتَابُ الطَّالِبِ",
+   "engine": []
   },
   {
    "note": "idafa-lafziyya",
-   "s": "الْحَسَنُ الْوَجْهِ"
+   "s": "الْحَسَنُ الْوَجْهِ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "الْوَجْهِ",
+     "got": "الوجهُ",
+     "rule": "nat"
+    }
+   ]
   },
   {
    "note": "idafa-lafziyya",
-   "s": "كِتَابُ الْوَلَدِ"
+   "s": "كِتَابُ الْوَلَدِ",
+   "engine": []
   },
   {
    "note": "idha-shartiyya",
-   "s": "إذا دخلتَ البصرةَ"
+   "s": "إذا دخلتَ البصرةَ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "دخلتَ",
+     "got": "دَخَلَتِ",
+     "rule": "mazi"
+    },
+    {
+     "i": 2,
+     "want": "البصرةَ",
+     "got": "البصرةُ",
+     "rule": "fail"
+    }
+   ]
   },
   {
    "note": "ila-hatta-fi-wal-ba-fil-kafiya",
-   "s": "ذَهَبْتُ بِزَيْدٍ"
+   "s": "ذَهَبْتُ بِزَيْدٍ",
+   "engine": []
   },
   {
    "note": "ila-hatta-fi-wal-ba-fil-kafiya",
-   "s": "حَتَّى زَيْدٍ"
+   "s": "حَتَّى زَيْدٍ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "زَيْدٍ",
+     "got": "زيدٌ",
+     "rule": "mubtada"
+    }
+   ]
   },
   {
    "note": "ila-hatta-fi-wal-ba-fil-kafiya",
-   "s": "مَعَ أَمْوَالِكُمْ"
+   "s": "مَعَ أَمْوَالِكُمْ",
+   "engine": []
   },
   {
    "note": "imal-al-masdar",
-   "s": "بَذْلُ الْفَقِيهِ وُسْعَهُ"
+   "s": "بَذْلُ الْفَقِيهِ وُسْعَهُ",
+   "engine": [
+    {
+     "i": 0,
+     "want": "بَذْلُ",
+     "got": "بذلٍ",
+     "rule": "jarr"
+    },
+    {
+     "i": 1,
+     "want": "الْفَقِيهِ",
+     "got": "الفقيهُ",
+     "rule": "mubtada"
+    }
+   ]
   },
   {
    "note": "imal-al-masdar",
-   "s": "الْعِلْمُ بِالْكِتَابِ"
+   "s": "الْعِلْمُ بِالْكِتَابِ",
+   "engine": []
   },
   {
    "note": "imperative-amr",
-   "s": "اسْمَعْ وصيتي"
+   "s": "اسْمَعْ وصيتي",
+   "engine": []
   },
   {
    "note": "in-shartiyya",
-   "s": "إِنْ تَجْتَهِدْ تَنْجَحْ"
+   "s": "إِنْ تَجْتَهِدْ تَنْجَحْ",
+   "engine": []
   },
   {
    "note": "in-shartiyya",
-   "s": "مَنْ يَجْتَهِدْ فَهُوَ نَاجِحٌ"
+   "s": "مَنْ يَجْتَهِدْ فَهُوَ نَاجِحٌ",
+   "engine": []
   },
   {
    "note": "inna-am-anna",
-   "s": "عَلِمْتُ أَنَّ اللهَ قَادِرٌ"
+   "s": "عَلِمْتُ أَنَّ اللهَ قَادِرٌ",
+   "engine": []
   },
   {
    "note": "inna-am-anna",
-   "s": "قَالَ زَيْدٌ إِنَّ اللهَ قَادِرٌ"
+   "s": "قَالَ زَيْدٌ إِنَّ اللهَ قَادِرٌ",
+   "engine": []
   },
   {
    "note": "inna-wa-akhawatuha",
-   "s": "إنّ العلمَ أمانةٌ"
+   "s": "إنّ العلمَ أمانةٌ",
+   "engine": []
   },
   {
    "note": "inna-wa-akhawatuha",
-   "s": "إنّ الطالبَ يذهبُ"
+   "s": "إنّ الطالبَ يذهبُ",
+   "engine": []
   },
   {
    "note": "ism-al-fail-wal-maful-fil-kafiya",
-   "s": "زَيْدٌ ضَارِبُ عَمْرٍو أَمْسِ"
+   "s": "زَيْدٌ ضَارِبُ عَمْرٍو أَمْسِ",
+   "engine": []
   },
   {
    "note": "ism-al-marra-wal-naw",
-   "s": "رَحِمْتُهُ رَحْمَةً وَاحِدَةً"
+   "s": "رَحِمْتُهُ رَحْمَةً وَاحِدَةً",
+   "engine": []
   },
   {
    "note": "ism-al-marra-wal-naw",
-   "s": "حَسَنُ الْجِلْسَةِ"
+   "s": "حَسَنُ الْجِلْسَةِ",
+   "engine": []
   },
   {
    "note": "ism-al-tafdil-fil-kafiya",
-   "s": "زَيْدٌ أَشَدُّ حُمْرَةً مِنْ عَمْرٍو"
+   "s": "زَيْدٌ أَشَدُّ حُمْرَةً مِنْ عَمْرٍو",
+   "engine": [
+    {
+     "i": 2,
+     "want": "حُمْرَةً",
+     "got": "حمرةٍ",
+     "rule": "mudafIlayh"
+    }
+   ]
   },
   {
    "note": "ism-al-tafdil-fil-kafiya",
-   "s": "هِنْدٌ أَفْضَلُ مِنْ عَمْرٍو"
+   "s": "هِنْدٌ أَفْضَلُ مِنْ عَمْرٍو",
+   "engine": []
   },
   {
    "note": "ism-fail",
-   "s": "هٰذَا ضَارِبُ زَيْدٍ أَمْسِ"
+   "s": "هٰذَا ضَارِبُ زَيْدٍ أَمْسِ",
+   "engine": []
   },
   {
    "note": "ism-mamdud",
-   "s": "اِزْدَادَ خَفَاءً"
+   "s": "اِزْدَادَ خَفَاءً",
+   "engine": [
+    {
+     "i": 1,
+     "want": "خَفَاءً",
+     "got": "خفاءٌ",
+     "rule": "fail"
+    }
+   ]
   },
   {
    "note": "ism-mamdud",
-   "s": "نَزَلْنَا فِي صَحْرَاءَ"
+   "s": "نَزَلْنَا فِي صَحْرَاءَ",
+   "engine": []
   },
   {
    "note": "ism-mamdud",
-   "s": "مَرَرْتُ بِالصَّحْرَاءِ"
+   "s": "مَرَرْتُ بِالصَّحْرَاءِ",
+   "engine": []
   },
   {
    "note": "ism-maqsur-manqus",
-   "s": "جَاءَ قَاضٍ"
+   "s": "جَاءَ قَاضٍ",
+   "engine": []
   },
   {
    "note": "ism-maqsur-manqus",
-   "s": "الْفَتَى مَنْصُوبٌ بِفَتْحَةٍ مُقَدَّرَةٍ عَلَى الْأَلِفِ لِلتَّعَذُّرِ"
+   "s": "الْفَتَى مَنْصُوبٌ بِفَتْحَةٍ مُقَدَّرَةٍ عَلَى الْأَلِفِ لِلتَّعَذُّرِ",
+   "engine": [
+    {
+     "i": 3,
+     "want": "مُقَدَّرَةٍ",
+     "got": "مقدرةٌ",
+     "rule": "nat"
+    }
+   ]
   },
   {
    "note": "ism-mawsul",
-   "s": "جَاءَ أَمْسِ صِلَةُ الْمَوْصُولِ لَا مَحَلَّ لَهَا مِنَ الْإِعْرَابِ"
+   "s": "جَاءَ أَمْسِ صِلَةُ الْمَوْصُولِ لَا مَحَلَّ لَهَا مِنَ الْإِعْرَابِ",
+   "engine": []
   },
   {
    "note": "ism-mawsul",
-   "s": "هَذَا هُوَ الْكِتَابُ الَّذِي قَرَأْتُهُ"
+   "s": "هَذَا هُوَ الْكِتَابُ الَّذِي قَرَأْتُهُ",
+   "engine": []
   },
   {
    "note": "ism-mawsul",
-   "s": "الَّذِينَ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ رَفْعٍ فَاعِلٌ"
+   "s": "الَّذِينَ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ رَفْعٍ فَاعِلٌ",
+   "engine": [
+    {
+     "i": 6,
+     "want": "رَفْعٍ",
+     "got": "رفعِ",
+     "rule": "mudafIlayh"
+    },
+    {
+     "i": 7,
+     "want": "فَاعِلٌ",
+     "got": "فاعلٍ",
+     "rule": "mudafIlayh"
+    }
+   ]
   },
   {
    "note": "ism-tafdil",
-   "s": "مَاؤُهُ أَبْيَضُ مِنَ اللَّبَنِ"
+   "s": "مَاؤُهُ أَبْيَضُ مِنَ اللَّبَنِ",
+   "engine": []
   },
   {
    "note": "ism-tafdil",
-   "s": "مَرَرْتُ بِأَكْبَرَ مِنْهُ"
+   "s": "مَرَرْتُ بِأَكْبَرَ مِنْهُ",
+   "engine": []
   },
   {
    "note": "ism-tafdil",
-   "s": "هِيَ أَكْبَرُ مِنْهَا"
+   "s": "هِيَ أَكْبَرُ مِنْهَا",
+   "engine": []
   },
   {
    "note": "istiara",
-   "s": "الْمَكْنِيَّةُ تَحْذِفُ الْمُشَبَّهَ بِهِ وَتُبْقِي مِنْ لَوَازِمِهِ شَيْئًا"
+   "s": "الْمَكْنِيَّةُ تَحْذِفُ الْمُشَبَّهَ بِهِ وَتُبْقِي مِنْ لَوَازِمِهِ شَيْئًا",
+   "engine": []
   },
   {
    "note": "istithna-mufarragh",
-   "s": "مَا مُحَمَّدٌ إِلَّا رَسُولٌ"
+   "s": "مَا مُحَمَّدٌ إِلَّا رَسُولٌ",
+   "engine": []
   },
   {
    "note": "istithna-mufarragh",
-   "s": "مَا جَاءَ إِلَّا زَيْدٌ"
+   "s": "مَا جَاءَ إِلَّا زَيْدٌ",
+   "engine": []
   },
   {
    "note": "jam-muannath-salim",
-   "s": "رَأَيْتُ الْمُسْلِمَاتِ"
+   "s": "رَأَيْتُ الْمُسْلِمَاتِ",
+   "engine": []
   },
   {
    "note": "jam-muannath-salim",
-   "s": "جَاءَتِ الْمُسْلِمَاتُ"
+   "s": "جَاءَتِ الْمُسْلِمَاتُ",
+   "engine": []
   },
   {
    "note": "jam-mudhakkar-salim",
-   "s": "اصحبِ الصالحينَ"
+   "s": "اصحبِ الصالحينَ",
+   "engine": []
   },
   {
    "note": "jam-mudhakkar-salim",
-   "s": "معلمو المدرسةِ"
+   "s": "معلمو المدرسةِ",
+   "engine": []
   },
   {
    "note": "jarr-al-jiwar",
-   "s": "الْجَرُّ بِالْمُجَاوَرَةِ شَاذٌّ"
+   "s": "الْجَرُّ بِالْمُجَاوَرَةِ شَاذٌّ",
+   "engine": []
   },
   {
    "note": "jawab-al-talab",
-   "s": "لَا تَدْنُ مِنَ الْأَسَدِ يَأْكُلُكَ"
+   "s": "لَا تَدْنُ مِنَ الْأَسَدِ يَأْكُلُكَ",
+   "engine": []
   },
   {
    "note": "jawazim-al-mudari-wal-amr-fil-kafiya",
-   "s": "إِنْ لَمْ يَضْرِبْ"
+   "s": "إِنْ لَمْ يَضْرِبْ",
+   "engine": []
   },
   {
    "note": "jawazim-al-mudari-wal-amr-fil-kafiya",
-   "s": "وَلْتَأْتِ طَائِفَةٌ"
+   "s": "وَلْتَأْتِ طَائِفَةٌ",
+   "engine": [
+    {
+     "i": 0,
+     "want": "وَلْتَأْتِ",
+     "got": "ولتأتُ",
+     "rule": "mubtada"
+    },
+    {
+     "i": 1,
+     "want": "طَائِفَةٌ",
+     "got": "طائفةٍ",
+     "rule": "mudafIlayh"
+    }
+   ]
   },
   {
    "note": "jawazim-al-mudari-wal-amr-fil-kafiya",
-   "s": "إِنْ تَزُرْنِي فَمَا أَزُورُكَ"
+   "s": "إِنْ تَزُرْنِي فَمَا أَزُورُكَ",
+   "engine": []
   },
   {
    "note": "jawazim-al-mudari-wal-amr-fil-kafiya",
-   "s": "لَا تَكْفُرْ تَدْخُلِ الْجَنَّةَ"
+   "s": "لَا تَكْفُرْ تَدْخُلِ الْجَنَّةَ",
+   "engine": [
+    {
+     "i": 2,
+     "want": "تَدْخُلِ",
+     "got": "تُدْخِلُ",
+     "rule": "raf"
+    },
+    {
+     "i": 3,
+     "want": "الْجَنَّةَ",
+     "got": "الجنةُ",
+     "rule": "fail"
+    }
+   ]
   },
   {
    "note": "jinas",
-   "s": "مُلْحَقٌ بِالْجِنَاسِ بِالِاشْتِقَاقِ"
+   "s": "مُلْحَقٌ بِالْجِنَاسِ بِالِاشْتِقَاقِ",
+   "engine": []
   },
   {
    "note": "jinas",
-   "s": "الْمُحَسِّنَاتُ اللَّفْظِيَّةُ بَعْدَ رِعَايَةِ الْمُطَابَقَةِ وَوُضُوحِ الدَّلَالَةِ"
+   "s": "الْمُحَسِّنَاتُ اللَّفْظِيَّةُ بَعْدَ رِعَايَةِ الْمُطَابَقَةِ وَوُضُوحِ الدَّلَالَةِ",
+   "engine": []
   },
   {
    "note": "jumla-mutarida",
-   "s": "تَعَالَى جُمْلَةٌ فِعْلِيَّةٌ دُعَائِيَّةٌ مُعْتَرِضَةٌ"
+   "s": "تَعَالَى جُمْلَةٌ فِعْلِيَّةٌ دُعَائِيَّةٌ مُعْتَرِضَةٌ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "جُمْلَةٌ",
+     "got": "جملةُ",
+     "rule": "fail"
+    },
+    {
+     "i": 2,
+     "want": "فِعْلِيَّةٌ",
+     "got": "فعليةٍ",
+     "rule": "mudafIlayh"
+    },
+    {
+     "i": 3,
+     "want": "دُعَائِيَّةٌ",
+     "got": "دعائيةٍ",
+     "rule": "nat"
+    },
+    {
+     "i": 4,
+     "want": "مُعْتَرِضَةٌ",
+     "got": "معترضةٍ",
+     "rule": "nat"
+    }
+   ]
   },
   {
    "note": "jumla-mutarida",
-   "s": "رَحِمَهُ اللهُ مُعْتَرِضَةٌ لَا مَحَلَّ لَهَا مِنَ الْإِعْرَابِ"
+   "s": "رَحِمَهُ اللهُ مُعْتَرِضَةٌ لَا مَحَلَّ لَهَا مِنَ الْإِعْرَابِ",
+   "engine": [
+    {
+     "i": 2,
+     "want": "مُعْتَرِضَةٌ",
+     "got": "معترضةً",
+     "rule": "maful"
+    }
+   ]
   },
   {
    "note": "jumla-sifa",
-   "s": "الْجُمْلَةُ فِي مَحَلِّ رَفْعٍ صِفَةٌ لِـرَجُلٌ"
+   "s": "الْجُمْلَةُ فِي مَحَلِّ رَفْعٍ صِفَةٌ لِـرَجُلٌ",
+   "engine": [
+    {
+     "i": 3,
+     "want": "رَفْعٍ",
+     "got": "رفعِ",
+     "rule": "mudafIlayh"
+    },
+    {
+     "i": 4,
+     "want": "صِفَةٌ",
+     "got": "صفةٍ",
+     "rule": "mudafIlayh"
+    },
+    {
+     "i": 5,
+     "want": "لِـرَجُلٌ",
+     "got": "لـرجلٍ",
+     "rule": "jarr"
+    }
+   ]
   },
   {
    "note": "jumla-sifa",
-   "s": "هَذَا كِتَابٌ قَرَأْتُهُ"
+   "s": "هَذَا كِتَابٌ قَرَأْتُهُ",
+   "engine": []
   },
   {
    "note": "kaanna-lakinna-layta-laalla-fil-kafiya",
-   "s": "كَأَنْ ثَدْيَاهُ حُقَّانِ"
+   "s": "كَأَنْ ثَدْيَاهُ حُقَّانِ",
+   "engine": [
+    {
+     "i": 2,
+     "want": "حُقَّانِ",
+     "got": "حقانٌ",
+     "rule": "innaKhabar"
+    }
+   ]
   },
   {
    "note": "kaanna-lakinna-layta-laalla-fil-kafiya",
-   "s": "جَاءَنِي زَيْدٌ لَكِنَّ عَمْرًا لَمْ يَجِئْ"
+   "s": "جَاءَنِي زَيْدٌ لَكِنَّ عَمْرًا لَمْ يَجِئْ",
+   "engine": []
   },
   {
    "note": "kaanna-lakinna-layta-laalla-fil-kafiya",
-   "s": "لَيْتَ زَيْدًا قَائِمٌ"
+   "s": "لَيْتَ زَيْدًا قَائِمٌ",
+   "engine": []
   },
   {
    "note": "kaanna-lakinna-layta-laalla-fil-kafiya",
-   "s": "لَعَلَّ زَيْدًا قَائِمٌ"
+   "s": "لَعَلَّ زَيْدًا قَائِمٌ",
+   "engine": []
   },
   {
    "note": "kalla-wa-ta-al-tanith-wal-tanwin-fil-kafiya",
-   "s": "جَاءَنِي زَيْدُ بْنُ عَمْرٍو"
+   "s": "جَاءَنِي زَيْدُ بْنُ عَمْرٍو",
+   "engine": []
   },
   {
    "note": "kana-wa-akhawatuha",
-   "s": "كَانَ الْعِلْمُ أَمَانَةً"
+   "s": "كَانَ الْعِلْمُ أَمَانَةً",
+   "engine": []
   },
   {
    "note": "khabar-al-mubtada-wa-ahkamuh",
-   "s": "زَيْدٌ أَبُوهُ قَائِمٌ"
+   "s": "زَيْدٌ أَبُوهُ قَائِمٌ",
+   "engine": []
   },
   {
    "note": "khabar-al-mubtada-wa-ahkamuh",
-   "s": "الْكُرُّ مِنْهُ بِسِتِّينَ"
+   "s": "الْكُرُّ مِنْهُ بِسِتِّينَ",
+   "engine": [
+    {
+     "i": 2,
+     "want": "بِسِتِّينَ",
+     "got": "بستينٍ",
+     "rule": "jarr"
+    }
+   ]
   },
   {
    "note": "khabar-insha",
-   "s": "اِغْفِرْ لِي"
+   "s": "اِغْفِرْ لِي",
+   "engine": []
   },
   {
    "note": "khilaf-muqtada-al-zahir",
-   "s": "اعْتِبَارَاتُ الْكَلَامِ الْمَنْفِيِّ كَاعْتِبَارَاتِ الْمُثْبَتِ"
+   "s": "اعْتِبَارَاتُ الْكَلَامِ الْمَنْفِيِّ كَاعْتِبَارَاتِ الْمُثْبَتِ",
+   "engine": []
   },
   {
    "note": "la-nafiya-lil-jins",
-   "s": "لَا إِلَهَ إِلَّا اللهُ"
+   "s": "لَا إِلَهَ إِلَّا اللهُ",
+   "engine": []
   },
   {
    "note": "la-nahiya",
-   "s": "لا تتكلمْ كثيرًا"
+   "s": "لا تتكلمْ كثيرًا",
+   "engine": []
   },
   {
    "note": "la-nahiya",
-   "s": "لا تحتقرْ أحدًا"
+   "s": "لا تحتقرْ أحدًا",
+   "engine": []
   },
   {
    "note": "la-nahiya",
-   "s": "لا تذهبوا"
+   "s": "لا تذهبوا",
+   "engine": []
   },
   {
    "note": "lam-amr",
-   "s": "لِيَذْهَبْ إِلَى السُّوقِ"
+   "s": "لِيَذْهَبْ إِلَى السُّوقِ",
+   "engine": []
   },
   {
    "note": "lam-amr",
-   "s": "وَلْتَكُنْ صَابِرًا"
+   "s": "وَلْتَكُنْ صَابِرًا",
+   "engine": []
   },
   {
    "note": "lam-jazim",
-   "s": "لَمْ يَذْهَبْ"
+   "s": "لَمْ يَذْهَبْ",
+   "engine": []
   },
   {
    "note": "lam-jazim",
-   "s": "لَمَّا يَذْهَبْ"
+   "s": "لَمَّا يَذْهَبْ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "يَذْهَبْ",
+     "got": "يُذْهِبُ",
+     "rule": "raf"
+    }
+   ]
   },
   {
    "note": "lamiyya-fail-by-bab",
-   "s": "حَسُنَ فَهُوَ حَسَنٌ"
+   "s": "حَسُنَ فَهُوَ حَسَنٌ",
+   "engine": [
+    {
+     "i": 0,
+     "want": "حَسُنَ",
+     "got": "حسنٌ",
+     "rule": "mubtada"
+    }
+   ]
   },
   {
    "note": "lamiyya-fail-by-bab",
-   "s": "شَبِعَ فَهُوَ شَبْعَانُ"
+   "s": "شَبِعَ فَهُوَ شَبْعَانُ",
+   "engine": [
+    {
+     "i": 2,
+     "want": "شَبْعَانُ",
+     "got": "شبعانَ",
+     "rule": "mazi"
+    }
+   ]
   },
   {
    "note": "lamiyya-masdar-qiyas",
-   "s": "فَرِحَ فَرَحًا"
+   "s": "فَرِحَ فَرَحًا",
+   "engine": []
   },
   {
    "note": "lamiyya-masdar-qiyas",
-   "s": "قَعَدَ قُعُودًا"
+   "s": "قَعَدَ قُعُودًا",
+   "engine": []
   },
   {
    "note": "lamiyya-masdar-qiyas",
-   "s": "طَلَبَهُ طَلَبًا"
+   "s": "طَلَبَهُ طَلَبًا",
+   "engine": []
   },
   {
    "note": "lamiyya-mudari-ayn-qiyas",
-   "s": "وَعَدَ يَعِدُ"
+   "s": "وَعَدَ يَعِدُ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "يَعِدُ",
+     "got": "يَعُدْ",
+     "rule": "jazm"
+    }
+   ]
   },
   {
    "note": "lamiyya-mudari-ayn-qiyas",
-   "s": "مَدَّهُ يَمُدُّهُ"
+   "s": "مَدَّهُ يَمُدُّهُ",
+   "engine": []
   },
   {
    "note": "lamiyya-mudari-ayn-qiyas",
-   "s": "كَرُمَ يَكْرُمُ"
+   "s": "كَرُمَ يَكْرُمُ",
+   "engine": []
   },
   {
    "note": "ma-la-laysa-wa-la-al-jins",
-   "s": "مَا زَيْدٌ إِلَّا قَائِمٌ"
+   "s": "مَا زَيْدٌ إِلَّا قَائِمٌ",
+   "engine": []
   },
   {
    "note": "ma-la-laysa-wa-la-al-jins",
-   "s": "لَا غُلَامَ رَجُلٍ جَالِسٌ"
+   "s": "لَا غُلَامَ رَجُلٍ جَالِسٌ",
+   "engine": []
   },
   {
    "note": "ma-la-laysa-wa-la-al-jins",
-   "s": "مَا قَائِمٌ زَيْدٌ"
+   "s": "مَا قَائِمٌ زَيْدٌ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "قَائِمٌ",
+     "got": "قائمُ",
+     "rule": "khabar"
+    },
+    {
+     "i": 2,
+     "want": "زَيْدٌ",
+     "got": "زيدٍ",
+     "rule": "mudafIlayh"
+    }
+   ]
   },
   {
    "note": "ma-la-mushabbaha",
-   "s": "مَا هَذَا بَشَرًا"
+   "s": "مَا هَذَا بَشَرًا",
+   "engine": []
   },
   {
    "note": "ma-la-mushabbaha",
-   "s": "مَا اللَّهُ مُتَمَكِّنًا"
+   "s": "مَا اللَّهُ مُتَمَكِّنًا",
+   "engine": []
   },
   {
    "note": "ma-nafiya",
-   "s": "مَا وَجَدَ"
+   "s": "مَا وَجَدَ",
+   "engine": []
   },
   {
    "note": "maful-bihi",
-   "s": "أَكْرِمِ الْعُلَمَاءَ"
+   "s": "أَكْرِمِ الْعُلَمَاءَ",
+   "engine": [
+    {
+     "i": 0,
+     "want": "أَكْرِمِ",
+     "got": "أَكْرَمَ",
+     "rule": "mazi"
+    },
+    {
+     "i": 1,
+     "want": "الْعُلَمَاءَ",
+     "got": "العلماءُ",
+     "rule": "fail"
+    }
+   ]
   },
   {
    "note": "maful-fih",
-   "s": "جلستُ أمامَ البيتِ"
+   "s": "جلستُ أمامَ البيتِ",
+   "engine": []
   },
   {
    "note": "maful-fih",
-   "s": "أمامَ الْبَيْتِ"
+   "s": "أمامَ الْبَيْتِ",
+   "engine": []
   },
   {
    "note": "maful-lah",
-   "s": "قمتُ إجلالًا للعالمِ"
+   "s": "قمتُ إجلالًا للعالمِ",
+   "engine": []
   },
   {
    "note": "maful-lah",
-   "s": "جئتُ لِلْعِلْمِ"
+   "s": "جئتُ لِلْعِلْمِ",
+   "engine": []
   },
   {
    "note": "maful-maah",
-   "s": "سرتُ والنيلَ"
+   "s": "سرتُ والنيلَ",
+   "engine": []
   },
   {
    "note": "maful-mutlaq",
-   "s": "ضربتُ ضربًا شديدًا"
+   "s": "ضربتُ ضربًا شديدًا",
+   "engine": []
   },
   {
    "note": "maful-mutlaq",
-   "s": "جلستُ جُلُوسًا"
+   "s": "جلستُ جُلُوسًا",
+   "engine": []
   },
   {
    "note": "mafulayn",
-   "s": "سُمِّيَ الْكَلَامُ ابْتِدَائِيًّا"
+   "s": "سُمِّيَ الْكَلَامُ ابْتِدَائِيًّا",
+   "engine": [
+    {
+     "i": 1,
+     "want": "الْكَلَامُ",
+     "got": "الكلامَ",
+     "rule": "maful"
+    }
+   ]
   },
   {
    "note": "majaz-aqli",
-   "s": "إِسْنَادُ الْفِعْلِ أَوْ مَعْنَاهُ"
+   "s": "إِسْنَادُ الْفِعْلِ أَوْ مَعْنَاهُ",
+   "engine": []
   },
   {
    "note": "mamnu-min-sarf",
-   "s": "قَالَ أَبُو حَنِيفَةَ"
+   "s": "قَالَ أَبُو حَنِيفَةَ",
+   "engine": []
   },
   {
    "note": "mamnu-min-sarf",
-   "s": "جَاءَ يُوسُفُ"
+   "s": "جَاءَ يُوسُفُ",
+   "engine": []
   },
   {
    "note": "mamnu-min-sarf",
-   "s": "صَلَّيْتُ فِي مَسَاجِدَ"
+   "s": "صَلَّيْتُ فِي مَسَاجِدَ",
+   "engine": []
   },
   {
    "note": "mamnu-min-sarf",
-   "s": "صَلَّيْتُ فِي الْمَسَاجِدِ"
+   "s": "صَلَّيْتُ فِي الْمَسَاجِدِ",
+   "engine": []
   },
   {
    "note": "mamnu-min-sarf",
-   "s": "مَرَرْتُ بِسِيبَوَيْهِ"
+   "s": "مَرَرْتُ بِسِيبَوَيْهِ",
+   "engine": []
   },
   {
    "note": "mana-al-fil-wa-asma-al-afal",
-   "s": "هَا زَيْدًا"
+   "s": "هَا زَيْدًا",
+   "engine": []
   },
   {
    "note": "mana-al-fil-wa-asma-al-afal",
-   "s": "هَيْهَاتَ الْأَمْرُ"
+   "s": "هَيْهَاتَ الْأَمْرُ",
+   "engine": []
   },
   {
    "note": "mana-al-fil-wa-asma-al-afal",
-   "s": "زَيْدٌ فِي الدَّارِ أَبُوهُ"
+   "s": "زَيْدٌ فِي الدَّارِ أَبُوهُ",
+   "engine": []
   },
   {
    "note": "mana-al-fil-wa-asma-al-afal",
-   "s": "مَرَرْتُ بِرَجُلٍ هَاشِمِيٍّ أَخُوهُ"
+   "s": "مَرَرْتُ بِرَجُلٍ هَاشِمِيٍّ أَخُوهُ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "بِرَجُلٍ",
+     "got": "برجلِ",
+     "rule": "jarr"
+    },
+    {
+     "i": 2,
+     "want": "هَاشِمِيٍّ",
+     "got": "هاشميِّ",
+     "rule": "mudafIlayh"
+    }
+   ]
   },
   {
    "note": "mana-al-fil",
-   "s": "هٰذَا زَيْدٌ قَائِمًا"
+   "s": "هٰذَا زَيْدٌ قَائِمًا",
+   "engine": []
   },
   {
    "note": "masail-al-sifa-al-mushabbaha-fil-kafiya",
-   "s": "الزَّيْدَانِ حَسَنَا وَجْهٍ"
+   "s": "الزَّيْدَانِ حَسَنَا وَجْهٍ",
+   "engine": [
+    {
+     "i": 0,
+     "want": "الزَّيْدَانِ",
+     "got": "الزيدانُ",
+     "rule": "mubtada"
+    },
+    {
+     "i": 1,
+     "want": "حَسَنَا",
+     "got": "حسنًا",
+     "rule": "khabar"
+    }
+   ]
   },
   {
    "note": "masail-inna-wal-mukhaffafa-fil-kafiya",
-   "s": "إِنَّ زَيْدًا وَعَمْرًا ذَاهِبَانِ"
+   "s": "إِنَّ زَيْدًا وَعَمْرًا ذَاهِبَانِ",
+   "engine": [
+    {
+     "i": 2,
+     "want": "وَعَمْرًا",
+     "got": "وَعَمَرَا",
+     "rule": "mazi"
+    }
+   ]
   },
   {
    "note": "masail-inna-wal-mukhaffafa-fil-kafiya",
-   "s": "وَإِنْ كَانَتْ لَكَبِيرَةً"
+   "s": "وَإِنْ كَانَتْ لَكَبِيرَةً",
+   "engine": [
+    {
+     "i": 2,
+     "want": "لَكَبِيرَةً",
+     "got": "لَكبيرةٌ",
+     "rule": "innaKhabar"
+    }
+   ]
   },
   {
    "note": "masail-inna-wal-mukhaffafa-fil-kafiya",
-   "s": "عَلِمَ أَنْ سَيَكُونُ مِنْكُمْ مَرْضَى"
+   "s": "عَلِمَ أَنْ سَيَكُونُ مِنْكُمْ مَرْضَى",
+   "engine": []
   },
   {
    "note": "masdar",
-   "s": "حَبْسُ شَيْءٍ"
+   "s": "حَبْسُ شَيْءٍ",
+   "engine": [
+    {
+     "i": 0,
+     "want": "حَبْسُ",
+     "got": "حَبَسَ",
+     "rule": "mazi"
+    },
+    {
+     "i": 1,
+     "want": "شَيْءٍ",
+     "got": "شيءٌ",
+     "rule": "fail"
+    }
+   ]
   },
   {
    "note": "mawadi-al-munfasil-wa-damir-al-fasl-wal-shan",
-   "s": "أَعْطَيْتُهُ إِيَّاهُ"
+   "s": "أَعْطَيْتُهُ إِيَّاهُ",
+   "engine": []
   },
   {
    "note": "mawadi-al-munfasil-wa-damir-al-fasl-wal-shan",
-   "s": "زَيْدٌ هُوَ الْقَائِمُ"
+   "s": "زَيْدٌ هُوَ الْقَائِمُ",
+   "engine": []
   },
   {
    "note": "mawadi-fath-anna",
-   "s": "عَلِمْتُ أَنْ زَيْدٌ قَائِمٌ"
+   "s": "عَلِمْتُ أَنْ زَيْدٌ قَائِمٌ",
+   "engine": [
+    {
+     "i": 2,
+     "want": "زَيْدٌ",
+     "got": "زيدًا",
+     "rule": "maful"
+    },
+    {
+     "i": 3,
+     "want": "قَائِمٌ",
+     "got": "قائمًا",
+     "rule": "maful"
+    }
+   ]
   },
   {
    "note": "mawadi-fath-anna",
-   "s": "عَلِمْتُ أَنْ لَا تَقُومُ"
+   "s": "عَلِمْتُ أَنْ لَا تَقُومُ",
+   "engine": [
+    {
+     "i": 3,
+     "want": "تَقُومُ",
+     "got": "تَقُومَ",
+     "rule": "nasbVerb"
+    }
+   ]
   },
   {
    "note": "mawadi-fath-anna",
-   "s": "وَلٰكِنْ عَمْرٌو حَاضِرٌ"
+   "s": "وَلٰكِنْ عَمْرٌو حَاضِرٌ",
+   "engine": []
   },
   {
    "note": "mawadi-irab-al-jumla",
-   "s": "إِنْ تُكْرِمْنِي فَأَنْتَ مُكْرَمٌ"
+   "s": "إِنْ تُكْرِمْنِي فَأَنْتَ مُكْرَمٌ",
+   "engine": []
   },
   {
    "note": "mawadi-irab-al-jumla",
-   "s": "جَاءَنِي زَيْدٌ وَهُوَ رَاكِبٌ"
+   "s": "جَاءَنِي زَيْدٌ وَهُوَ رَاكِبٌ",
+   "engine": []
   },
   {
    "note": "mawadi-kasr-inna",
-   "s": "عَلِمْتُ إِنَّ زَيْدًا لَقَائِمٌ"
+   "s": "عَلِمْتُ إِنَّ زَيْدًا لَقَائِمٌ",
+   "engine": []
   },
   {
    "note": "mithal-verbs",
-   "s": "لَمْ يَصِلْ إِلَى مَكَّةَ"
+   "s": "لَمْ يَصِلْ إِلَى مَكَّةَ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "يَصِلْ",
+     "got": "يُصَلَّ",
+     "rule": "jazm"
+    }
+   ]
   },
   {
    "note": "mubtada-khabar",
-   "s": "الْعِلْمُ نَافِعٌ"
+   "s": "الْعِلْمُ نَافِعٌ",
+   "engine": []
   },
   {
    "note": "mubtada-khabar",
-   "s": "الْأَعْمَالُ بِالنِّيَّاتِ"
+   "s": "الْأَعْمَالُ بِالنِّيَّاتِ",
+   "engine": []
   },
   {
    "note": "mudari-marfu",
-   "s": "رَفْعُهُ بِالتَّجَرُّدِ"
+   "s": "رَفْعُهُ بِالتَّجَرُّدِ",
+   "engine": []
   },
   {
    "note": "mudari-marfu",
-   "s": "أُرِيدُ أَنْ أَذْهَبَ"
+   "s": "أُرِيدُ أَنْ أَذْهَبَ",
+   "engine": []
   },
   {
    "note": "muqabala",
-   "s": "مُقَابَلَةٌ بَيْنَ ثَلَاثَةٍ وَثَلَاثَةٍ"
+   "s": "مُقَابَلَةٌ بَيْنَ ثَلَاثَةٍ وَثَلَاثَةٍ",
+   "engine": []
   },
   {
    "note": "muqabala",
-   "s": "لَا بُدَّ مِنْ مَجِيءِ الْمُقَابِلَاتِ عَلَى تَرْتِيبِ الْأُوَلِ"
+   "s": "لَا بُدَّ مِنْ مَجِيءِ الْمُقَابِلَاتِ عَلَى تَرْتِيبِ الْأُوَلِ",
+   "engine": []
   },
   {
    "note": "muraat-al-nazir",
-   "s": "لَا بُدَّ مِنْ مُنَاسَبَةٍ فِي الْمَعْنَى بَيْنَ الْمُجْتَمِعَيْنِ"
+   "s": "لَا بُدَّ مِنْ مُنَاسَبَةٍ فِي الْمَعْنَى بَيْنَ الْمُجْتَمِعَيْنِ",
+   "engine": [
+    {
+     "i": 7,
+     "want": "الْمُجْتَمِعَيْنِ",
+     "got": "المجتمعِينَ",
+     "rule": "mudafIlayh"
+    }
+   ]
   },
   {
    "note": "naat-sifa",
-   "s": "قرأتُ كتابًا مفيدًا"
+   "s": "قرأتُ كتابًا مفيدًا",
+   "engine": []
   },
   {
    "note": "naat-sifa",
-   "s": "الرجلُ الْكَرِيمُ"
+   "s": "الرجلُ الْكَرِيمُ",
+   "engine": []
   },
   {
    "note": "naat-sifa",
-   "s": "طالبةٌ مجتهدةٌ"
+   "s": "طالبةٌ مجتهدةٌ",
+   "engine": []
   },
   {
    "note": "naib-al-fail",
-   "s": "كُتِبَ الدَّرْسُ"
+   "s": "كُتِبَ الدَّرْسُ",
+   "engine": []
   },
   {
    "note": "naib-al-fail",
-   "s": "كَتَبَ الطَّالِبُ الدَّرْسَ"
+   "s": "كَتَبَ الطَّالِبُ الدَّرْسَ",
+   "engine": []
   },
   {
    "note": "naib-al-fail",
-   "s": "قِيلَ لَهُ"
+   "s": "قِيلَ لَهُ",
+   "engine": []
   },
   {
    "note": "naqis-al-irab-bil-harakat-wal-murab-bil-huruf",
-   "s": "رَأَيْتُ أُولِي مَالٍ"
+   "s": "رَأَيْتُ أُولِي مَالٍ",
+   "engine": []
   },
   {
    "note": "naqis-al-irab-bil-harakat-wal-murab-bil-huruf",
-   "s": "رَأَيْتُ كِلَيْهِمَا"
+   "s": "رَأَيْتُ كِلَيْهِمَا",
+   "engine": []
   },
   {
    "note": "naqis-verbs",
-   "s": "لَمْ يَرْمِ"
+   "s": "لَمْ يَرْمِ",
+   "engine": []
   },
   {
    "note": "naqis-verbs",
-   "s": "رَمَتِ الطُّيُورُ"
+   "s": "رَمَتِ الطُّيُورُ",
+   "engine": []
   },
   {
    "note": "naqis-verbs",
-   "s": "مَرْفُوعٌ بِضَمَّةٍ مُقَدَّرَةٍ عَلَى الْيَاءِ"
+   "s": "مَرْفُوعٌ بِضَمَّةٍ مُقَدَّرَةٍ عَلَى الْيَاءِ",
+   "engine": [
+    {
+     "i": 2,
+     "want": "مُقَدَّرَةٍ",
+     "got": "مقدرةٌ",
+     "rule": "nat"
+    }
+   ]
   },
   {
    "note": "naqis-verbs",
-   "s": "اِرْمِ الْحَجَرَ"
+   "s": "اِرْمِ الْحَجَرَ",
+   "engine": []
   },
   {
    "note": "nawasib-al-mudari-fil-kafiya",
-   "s": "عَلِمْتُ أَنْ سَيَقُومُ"
+   "s": "عَلِمْتُ أَنْ سَيَقُومُ",
+   "engine": []
   },
   {
    "note": "nawasib-al-mudari-fil-kafiya",
-   "s": "أَنَا إِذَنْ أَظُنُّكَ كَاذِبًا"
+   "s": "أَنَا إِذَنْ أَظُنُّكَ كَاذِبًا",
+   "engine": []
   },
   {
    "note": "nawasib-wa-jawazim-al-mudari",
-   "s": "إِذَنْ أَظُنُّكَ كَاذِبًا"
+   "s": "إِذَنْ أَظُنُّكَ كَاذِبًا",
+   "engine": []
   },
   {
    "note": "nawasib-wa-jawazim-al-mudari",
-   "s": "أَنَا إِذَنْ أُكْرِمُكَ"
+   "s": "أَنَا إِذَنْ أُكْرِمُكَ",
+   "engine": []
   },
   {
    "note": "nawasib-wa-jawazim-al-mudari",
-   "s": "زُرْنِي فَأُكْرِمَكَ"
+   "s": "زُرْنِي فَأُكْرِمَكَ",
+   "engine": []
   },
   {
    "note": "nawasib-wa-jawazim-al-mudari",
-   "s": "زُرْنِي أُكْرِمْكَ"
+   "s": "زُرْنِي أُكْرِمْكَ",
+   "engine": []
   },
   {
    "note": "nawasib-wa-jawazim-al-mudari",
-   "s": "إِذَنْ يَا زَيْدُ أُكْرِمُكَ"
+   "s": "إِذَنْ يَا زَيْدُ أُكْرِمُكَ",
+   "engine": []
   },
   {
    "note": "nawasib-wa-jawazim-al-mudari",
-   "s": "مَا تَزَالُ تَأْتِينَا فَتُحَدِّثُنَا"
+   "s": "مَا تَزَالُ تَأْتِينَا فَتُحَدِّثُنَا",
+   "engine": []
   },
   {
    "note": "nawasib-wa-jawazim-al-mudari",
-   "s": "صَهْ فَنُكْرِمُكَ"
+   "s": "صَهْ فَنُكْرِمُكَ",
+   "engine": []
   },
   {
    "note": "nun-al-tawkid-fil-kafiya",
-   "s": "وَاللهِ لَأَفْعَلَنَّ الْفَرَائِضَ"
+   "s": "وَاللهِ لَأَفْعَلَنَّ الْفَرَائِضَ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "لَأَفْعَلَنَّ",
+     "got": "لأفعلنِ",
+     "rule": "jazm"
+    }
+   ]
   },
   {
    "note": "nun-tawkid",
-   "s": "فِعْلٌ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ جَزْمٍ بِلَا النَّاهِيَةِ"
+   "s": "فِعْلٌ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ جَزْمٍ بِلَا النَّاهِيَةِ",
+   "engine": [
+    {
+     "i": 0,
+     "want": "فِعْلٌ",
+     "got": "فَعَلَ",
+     "rule": "mazi"
+    }
+   ]
   },
   {
    "note": "nun-tawkid",
-   "s": "لَا تَقُولَنَّ"
+   "s": "لَا تَقُولَنَّ",
+   "engine": []
   },
   {
    "note": "qad-harf",
-   "s": "قَدْ ذَهَبَ الرَّجُلُ"
+   "s": "قَدْ ذَهَبَ الرَّجُلُ",
+   "engine": []
   },
   {
    "note": "qad-harf",
-   "s": "قَدْ ذَهَبَ أَمْسِ"
+   "s": "قَدْ ذَهَبَ أَمْسِ",
+   "engine": []
   },
   {
    "note": "rubai-babs",
-   "s": "دَحْرَجَ يُدَحْرِجُ"
+   "s": "دَحْرَجَ يُدَحْرِجُ",
+   "engine": []
   },
   {
    "note": "saj",
-   "s": "الْأَسْجَاعُ مَبْنِيَّةٌ عَلَى الْوَقْفِ وَالسُّكُونِ"
+   "s": "الْأَسْجَاعُ مَبْنِيَّةٌ عَلَى الْوَقْفِ وَالسُّكُونِ",
+   "engine": []
   },
   {
    "note": "sariqat-ghayr-zahira",
-   "s": "وَهَذَا كُلُّهُ إِذَا عُلِمَ أَنَّ الثَّانِيَ أَخَذَ مِنَ الْأَوَّلِ"
+   "s": "وَهَذَا كُلُّهُ إِذَا عُلِمَ أَنَّ الثَّانِيَ أَخَذَ مِنَ الْأَوَّلِ",
+   "engine": []
   },
   {
    "note": "sariqat-ghayr-zahira",
-   "s": "وَكُلَّمَا كَانَ أَشَدَّ خَفَاءً كَانَ أَقْرَبَ إِلَى الْقَبُولِ"
+   "s": "وَكُلَّمَا كَانَ أَشَدَّ خَفَاءً كَانَ أَقْرَبَ إِلَى الْقَبُولِ",
+   "engine": []
   },
   {
    "note": "sariqat-shiriyya",
-   "s": "وَكَذَا إِنْ بُدِّلَ بِكَلَامِهِ كُلِّهِ أَوْ بَعْضِهِ مَا يُرَادِفُهُ"
+   "s": "وَكَذَا إِنْ بُدِّلَ بِكَلَامِهِ كُلِّهِ أَوْ بَعْضِهِ مَا يُرَادِفُهُ",
+   "engine": [
+    {
+     "i": 2,
+     "want": "بُدِّلَ",
+     "got": "بدلٍ",
+     "rule": "jarr"
+    }
+   ]
   },
   {
    "note": "shurut-amal-ism-al-fail",
-   "s": "جَاءَنِي ضَارِبٌ غُلَامَهُ شَدِيدٌ"
+   "s": "جَاءَنِي ضَارِبٌ غُلَامَهُ شَدِيدٌ",
+   "engine": [
+    {
+     "i": 1,
+     "want": "ضَارِبٌ",
+     "got": "ضاربُ",
+     "rule": "fail"
+    },
+    {
+     "i": 2,
+     "want": "غُلَامَهُ",
+     "got": "غلامِهِ",
+     "rule": "mudafIlayh"
+    },
+    {
+     "i": 3,
+     "want": "شَدِيدٌ",
+     "got": "شديدًا",
+     "rule": "maful"
+    }
+   ]
   },
   {
    "note": "shurut-amal-ism-al-fail",
-   "s": "ضَارِبُ غُلَامِهِ أَمْسِ"
+   "s": "ضَارِبُ غُلَامِهِ أَمْسِ",
+   "engine": []
   },
   {
    "note": "shurut-amal-ism-al-fail",
-   "s": "أَقَائِمٌ الزَّيْدَانِ"
+   "s": "أَقَائِمٌ الزَّيْدَانِ",
+   "engine": [
+    {
+     "i": 0,
+     "want": "أَقَائِمٌ",
+     "got": "أقائمُ",
+     "rule": "mubtada"
+    }
+   ]
   },
   {
    "note": "shurut-amal-ism-al-fail",
-   "s": "زَيْدٌ حَسَنٌ وَجْهُهُ"
+   "s": "زَيْدٌ حَسَنٌ وَجْهُهُ",
+   "engine": []
   },
   {
    "note": "sifa-mushabbaha",
-   "s": "زَيْدٌ الْحَسَنُ الْوَجْهِ"
+   "s": "زَيْدٌ الْحَسَنُ الْوَجْهِ",
+   "engine": [
+    {
+     "i": 2,
+     "want": "الْوَجْهِ",
+     "got": "الوجهُ",
+     "rule": "nat"
+    }
+   ]
   },
   {
    "note": "sifa-mushabbaha",
-   "s": "الصِّفَةُ الْمُشَبَّهَةُ لِلثُّبُوتِ وَاسْمُ الْفَاعِلِ لِلْحُدُوثِ"
+   "s": "الصِّفَةُ الْمُشَبَّهَةُ لِلثُّبُوتِ وَاسْمُ الْفَاعِلِ لِلْحُدُوثِ",
+   "engine": []
   },
   {
    "note": "sighat-mubalagha",
-   "s": "مِفْتَاحٌ اسْمُ آلَةٍ"
+   "s": "مِفْتَاحٌ اسْمُ آلَةٍ",
+   "engine": [
+    {
+     "i": 0,
+     "want": "مِفْتَاحٌ",
+     "got": "مفتاحُ",
+     "rule": "mubtada"
+    },
+    {
+     "i": 1,
+     "want": "اسْمُ",
+     "got": "اسمِ",
+     "rule": "mudafIlayh"
+    }
+   ]
   },
   {
    "note": "tanazu",
-   "s": "ضَرَبَنِي وَأَكْرَمَنِي زَيْدٌ"
+   "s": "ضَرَبَنِي وَأَكْرَمَنِي زَيْدٌ",
+   "engine": []
   },
   {
    "note": "taqsim-al-irab-bil-naw-wal-sifa-wal-taqdiri-al-awwal",
-   "s": "لَمْ يَخْشَ"
+   "s": "لَمْ يَخْشَ",
+   "engine": []
   },
   {
    "note": "taqsim-al-irab-bil-naw-wal-sifa-wal-taqdiri-al-awwal",
-   "s": "رَأَيْتُ الْعَصَا"
+   "s": "رَأَيْتُ الْعَصَا",
+   "engine": []
   },
   {
    "note": "tashbih",
-   "s": "مُرْسَلٌ مُفَصَّلٌ"
+   "s": "مُرْسَلٌ مُفَصَّلٌ",
+   "engine": []
   },
   {
    "note": "tawkid",
-   "s": "جَاءَ الْقَوْمُ كُلُّهُمْ"
+   "s": "جَاءَ الْقَوْمُ كُلُّهُمْ",
+   "engine": []
   },
   {
    "note": "tawkid",
-   "s": "رَأَيْتُ الْأَمِيرَ نَفْسَهُ"
+   "s": "رَأَيْتُ الْأَمِيرَ نَفْسَهُ",
+   "engine": []
   },
   {
    "note": "tawkid",
-   "s": "جَاءَ الرَّجُلُ نَفْسُهُ"
+   "s": "جَاءَ الرَّجُلُ نَفْسُهُ",
+   "engine": []
   },
   {
    "note": "thulathi-mujarrad-babs",
-   "s": "ضَرَبَ يَضْرِبُ"
+   "s": "ضَرَبَ يَضْرِبُ",
+   "engine": []
   },
   {
    "note": "thulathi-mujarrad-babs",
-   "s": "أَكْرَمَ الرَّجُلُ الضَّيْفَ"
+   "s": "أَكْرَمَ الرَّجُلُ الضَّيْفَ",
+   "engine": []
   },
   {
    "note": "thulathi-mujarrad-babs",
-   "s": "كَتَبَ يَكْتُبُ"
+   "s": "كَتَبَ يَكْتُبُ",
+   "engine": []
   },
   {
    "note": "vocative-munada",
-   "s": "يَا يُوسُفُ"
+   "s": "يَا يُوسُفُ",
+   "engine": []
   },
   {
    "note": "vocative-munada",
-   "s": "يَا أَيُّهَا الطَّالِبُ"
+   "s": "يَا أَيُّهَا الطَّالِبُ",
+   "engine": []
   },
   {
    "note": "vocative-munada",
-   "s": "يَا مُسْلِمُونَ"
+   "s": "يَا مُسْلِمُونَ",
+   "engine": []
   },
   {
    "note": "vocative-munada",
-   "s": "يَا رَجُلًا خُذْ بِيَدِي"
+   "s": "يَا رَجُلًا خُذْ بِيَدِي",
+   "engine": []
   },
   {
    "note": "zanna-wa-akhawatuha",
-   "s": "ظَنَنْتُ زَيْدًا عَالِمًا"
+   "s": "ظَنَنْتُ زَيْدًا عَالِمًا",
+   "engine": []
+  }
+ ],
+ "counts": {
+  "rules": 128,
+  "examples": 99,
+  "officesOnLetters": [
+   90,
+   130
+  ],
+  "officesWithVowels": [
+   118,
+   130
+  ],
+  "endings": {
+   "right": 203,
+   "wrong": 32,
+   "bare": 32
+  },
+  "ours": {
+   "forms": 430,
+   "right": 812,
+   "wrong": 152,
+   "bare": 270
+  }
+ },
+ "groups": [
+  {
+   "id": "nun-of-dual-and-plural",
+   "letters_allow": "one reading",
+   "question": "endings",
+   "rules": [
+    "ajurrumiyya:64.1",
+    "ajurrumiyya:76.x"
+   ],
+   "what": "The final nūn of a dual or a sound masculine plural gets the case vowel (الزيدانُ، الزيدونُ، أجمعونٌ، بستينٍ). Its vowel is fixed (ـَانِ، ـُونَ، ـَيْنِ، ـِينَ); the case is in the alif, wāw or yāʾ before it."
+  },
+  {
+   "id": "tanwin-fath-without-alif",
+   "letters_allow": "one reading",
+   "question": "endings",
+   "rules": [
+    "kafiya:55.istifham.harfan",
+    "kafiya:30.atf"
+   ],
+   "what": "The engine writes an alif the text does not have (قائم -> قائمًا، زيد -> زيدًا). A noun of this kind in the naṣb with tanwīn is written with the alif, so its absence already rules the naṣb out."
+  },
+  {
+   "id": "adjective-before-its-doer",
+   "letters_allow": "one reading",
+   "question": "both",
+   "rules": [
+    "kafiya:14.fail",
+    "kafiya:29.nat",
+    "kafiya:170.x"
+   ],
+   "what": "A noun and the adjective after it, or an adjective and its doer with a pronoun, are taken for an iḍāfa and lose the tanwīn (قائمُ أبوه، برجلِ حسنِ غلامِه). «رجل حسن غلامه» is a description by what belongs to the noun."
+  },
+  {
+   "id": "name-with-adjective",
+   "letters_allow": "one reading",
+   "question": "offices",
+   "rules": [
+    "ajurrumiyya:14.nat"
+   ],
+   "what": "A proper name with an adjective in «ال»: read as doer, object or muḍāf ilayh. After a name that cannot be muḍāf (زيد العاقل) the word with «ال» is its naʿt; قام takes no object. With vowels only the case is named, no office, when the name has its tanwīn."
+  },
+  {
+   "id": "dirham-read-as-verb",
+   "letters_allow": "one reading",
+   "question": "endings",
+   "rules": [
+    "kafiya:24.tamyiz",
+    "kafiya:360.x"
+   ],
+   "what": "«درهما» after a number becomes دَرَّهُمَا, a verb with a pronoun, although the rule itself says tamyīz. In the notes' forms also درُّهُمْ."
+  },
+  {
+   "id": "form-five-at-the-head",
+   "letters_allow": "one reading",
+   "question": "both",
+   "rules": [
+    "ajurrumiyya:153.1"
+   ],
+   "what": "«تصبب، تفقأ» at the head of the sentence are not known as verbs; so the doer becomes muḍāf ilayh and the tamyīz the khabar. In the notes' forms also أعلم، ترجم."
+  },
+  {
+   "id": "alif-of-tanwin-read-as-maqsur",
+   "letters_allow": "one reading",
+   "question": "offices",
+   "rules": [
+    "ajurrumiyya:153.1",
+    "kafiya:311.x",
+    "kafiya:300.x",
+    "ajurrumiyya:178.x"
+   ],
+   "what": "«عرقا، قائما، تأديبا، إجلالا»: the line says «وعلامته مقدرة» as if the word ended in a root alif. The alif stands for the tanwīn, the word is manṣūb, its mark is visible."
+  },
+  {
+   "id": "preposition-after-illa",
+   "letters_allow": "one reading",
+   "question": "both",
+   "rules": [
+    "ajurrumiyya:160.x"
+   ],
+   "what": "«ما مررت إلا بزيد»: the word after إلا is given the doer's case although the bāʾ stands before it. The exception with its complement missing follows the governor, here the preposition."
+  },
+  {
+   "id": "hamza-of-question-before-a-name",
+   "letters_allow": "one reading",
+   "question": "both",
+   "rules": [
+    "kafiya:55.istifham.harfan"
+   ],
+   "what": "«أزيد قائم» is read as the verb أَزِيدُ. Before a noun in the rafʿ the hamza is the question; with vowels the first word is right, but the khabar is then called naʿt, and an indefinite word cannot describe a name."
+  },
+  {
+   "id": "indefinite-after-a-name",
+   "letters_allow": "one reading",
+   "question": "offices, with the vowels",
+   "rules": [
+    "ajurrumiyya:95.1",
+    "ajurrumiyya:94.x",
+    "kafiya:55.istifham.harfan"
+   ],
+   "what": "An indefinite word after a proper name is called naʿt or gets no office: «رأيت عمرا شاخصا» (second object of رأى of the heart), «ليت عمرا شاخص» (khabar of ليت), «أزيد قائم» (khabar)."
+  },
+  {
+   "id": "wa-amran-read-as-verb",
+   "letters_allow": "one reading",
+   "question": "both",
+   "rules": [
+    "ajurrumiyya:106.1"
+   ],
+   "what": "«وعمرا» after a manṣūb becomes وَعَمَرَا, a dual verb with no one before it who could be its doer."
+  },
+  {
+   "id": "masdar-by-meaning",
+   "letters_allow": "one reading",
+   "question": "offices, with the vowels",
+   "rules": [
+    "ajurrumiyya:138.x",
+    "kafiya:203.x"
+   ],
+   "what": "A maṣdar of the same meaning but another root (قمت وقوفا، قعدت جلوسا، جلست قعودا) is mafʿūl muṭlaq too. With vowels only وقوفا is left without an office; on the letters all three."
+  },
+  {
+   "id": "cause-with-idafa",
+   "letters_allow": "one reading",
+   "question": "offices, with the vowels",
+   "rules": [
+    "ajurrumiyya:178.x"
+   ],
+   "what": "«ابتغاء معروفك» is called ḥāl. A maṣdar of the heart that is muḍāf to a definite word is definite and gives the reason: mafʿūl li-ajlih."
+  },
+  {
+   "id": "wa-with-other-case",
+   "letters_allow": "one reading",
+   "question": "offices, with the vowels",
+   "rules": [
+    "ajurrumiyya:182.x"
+   ],
+   "what": "«جاء الأمير والجيش» with the fatḥa printed is still called maʿṭūf on a word in the rafʿ. If the cases differ and nothing else is there to join, it is mafʿūl maʿah. On the letters alone the joining stays possible (open)."
+  },
+  {
+   "id": "appositive-and-joined-on-pronoun",
+   "letters_allow": "one reading",
+   "question": "offices, with the vowels",
+   "rules": [
+    "kafiya:31.badal",
+    "kafiya:30.atf"
+   ],
+   "what": "After an attached pronoun: «ضربته زيدا» (badal), «ضربت أنا وزيد» (joined to the pronoun, which is why أنا stands there). The case is named, the office is not."
+  },
+  {
+   "id": "doer-of-the-verbal-noun",
+   "letters_allow": "one reading",
+   "question": "offices, with the vowels",
+   "rules": [
+    "kafiya:536.x"
+   ],
+   "what": "«هيهات ذاك»: ذاك is the doer of the ism al-fiʿl of the past; the line names only the kind of word."
+  },
+  {
+   "id": "words-of-emphasis",
+   "letters_allow": "one reading",
+   "question": "offices",
+   "rules": [
+    "ajurrumiyya:112.1",
+    "kafiya:31.tawkid.manawi"
+   ],
+   "what": "«أجمعين» after «بالقوم» is read as an object (and as a dual), «نفسك» after «أنت» gets no office. أجمع and its kin come only as tawkīd; نفس with the pronoun of the word before it is tawkīd in these two."
+  },
+  {
+   "id": "object-of-the-called",
+   "letters_allow": "one reading",
+   "question": "offices",
+   "rules": [
+    "kafiya:229.x"
+   ],
+   "what": "«يا طالعا جبلا»: the agent noun that is called governs an object; the line names only the naṣb."
+  },
+  {
+   "id": "ta-of-the-verb",
+   "letters_allow": "more than one reading",
+   "question": "both",
+   "rules": [
+    "ajurrumiyya:127.x",
+    "ajurrumiyya:116.1"
+   ],
+   "what": "«ركبت الفرس، أكلت الرغيف»: the tāʾ is read as that of the feminine, so the next word becomes the doer. The letters allow it; the books' own examples, and the meaning, want the speaker."
+  },
+  {
+   "id": "ring-of-iron",
+   "letters_allow": "more than one reading",
+   "question": "endings",
+   "rules": [
+    "ajurrumiyya:193.x"
+   ],
+   "what": "«خاتم حديد»: the engine makes it a description; the book gives it for the iḍāfa of the kind (مِنْ)."
+  },
+  {
+   "id": "passive-on-the-letters",
+   "letters_allow": "more than one reading",
+   "question": "offices",
+   "rules": [
+    "ajurrumiyya:70.1"
+   ],
+   "what": "«ضرب زيد، يضرب زيد، أكرم عمرو» on the letters: doer or deputy of the doer. With the vowels the engine is right in all three. A line on bare letters could say both."
+  },
+  {
+   "id": "appositive-on-the-letters",
+   "letters_allow": "more than one reading",
+   "question": "offices",
+   "rules": [
+    "ajurrumiyya:116.1"
+   ],
+   "what": "«قام زيد أخوك» and «نفعني زيد علمه» on the letters; «رأيت زيدا الفرس» with the vowels too (a slip of the tongue put right; the text alone cannot show it)."
+  },
+  {
+   "id": "which-part-is-dropped",
+   "letters_allow": "more than one reading",
+   "question": "offices",
+   "rules": [
+    "kafiya:16.mubtada.hadhf"
+   ],
+   "what": "«الهلال والله»: the book takes the mubtadaʾ as dropped (this is the new moon); the words alone allow the other way."
   }
  ]
 }
