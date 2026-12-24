@@ -67,6 +67,8 @@ and the new cuts are proven the same way (one serial run, one sharded run, `diff
   branch (695 = the same 694 + the new ṣarf check; shards 504 / 86 / 29 / 41 checks + the speed pass 38): every one of the 692 checks
   outside the converted speed checks has the same verdict (all PASS), no check ran twice or nowhere, every cut was found. The only
   difference is v367, whose verdict is now against the release (below). No order dependence surfaced at these cuts.
+- **Since v377-SUI** the runner is a queue: at most `SMOKE_WORKERS` blocks (4) run at once, and a block starts only while the peaks written in the json (`mb`; unknown = 1,500)
+  stay under `SMOKE_MEM` (6,000 MB) together. It says one line as each block ends; a process whose page never opened (no check run) is started once more, alone, after the others. See «v377-SUI».
 - **Wall time (the same loaded machine, 4 cores, two other agents' jobs):** serial 57.2 min; sharded 34.6 min = the shards 22.6 min
   (finishing at 14.6 / 16.3 / 18.6 / 22.6 min) + the speed pass 12.0 min. The cuts were balanced on the serial times; shard 1 is the
   long pole under contention — a re-balance (`--cuts-from` a sharded SMOKE_TIMES log) must be proven again.
@@ -24333,3 +24335,25 @@ Blocks `v380-RUL` in `reader.html`; checks of the same name in the suite.
 - **(g) A row read as a noun shows the noun** («الأسد»: أَسَد «aslan», not سَادَ; «نحو»: not حَوَى): lemma, gloss, root and the note about the root; the seat and the vowels do not move. Off: `SentenceAnalyzer.offIsm380`. Half the shelf typed bare: 3,018 rows change, 2,793 become right, 64 wrong (most of them verbs already seated as nouns; «الألف» the letter becomes أَلْف, 19 times).
 - **(h) No shortened jussive without a governor**: bare «يجب» is وَجَبَ, not أَجَابَ («يُجِبْ»). Not where the lexicon has a noun of these letters, nor in the first person. Off: `RootFinder.offJazm380`. The 123 shelf sentences with such a word (2,296 words): 79 won, 5 lost, 0 newly certain and wrong.
 - **Known and open**: «أوسع» before a noun is still read as the verb أَوْسَعَ (two stories each).
+
+## v377-SUI — where the suite's time and memory go, the runner as a queue, and the line that depends on the order (2026-12-23)
+
+**Where the time goes** (a complete run of 771 checks with CPU priority, load 12.8: shards 2,210 s, speed pass 896 s). The top 30 checks are 65 % of the shards' time; 566 checks under 2 s are 202 s together. 27 checks
+walk the whole shelf through the engines, 2,218 s. The old four blocks ended at 1,708 / 1,284 / 1,124 / 2,209 s: 18 minutes of the longest are imbalance. Fixed waits are 47 s, not the cause.
+- **Do the shelf's work once.** The Talkhīṣ check audited the whole shelf a second time (139 s) for its own story; now it asks `GameFactory.forStory(st).content`. A check about one story never calls a shelf-wide audit.
+- **Memory grows with the length of a block** (one page, never reopened): 1.6–2.6 GB a block. Shorter blocks are the cure, not fewer workers.
+
+**`tools/smoke_shards.py`**: `SMOKE_WORKERS`, `SMOKE_MEM`, `logs/blocks.json` (seconds, peak of the process tree, wait), `--learn DIR` writes those into `smoke_shards.json`. A block that died with «page.goto: Timeout» and no
+check run is started once more, alone (first log: `shardN.first.log`, a NOTE in `merged.log`); every other death stays an ERROR. The suite's own page opens within 180 s and says so above 30.
+
+**A word's iʿrāb line depends on what was asked before (OPEN, the engine's).** `Murib.line` reads `r.kind` at its start; `DabtEngine.decide`, reached inside the same call, retypes the rows in place. So the FIRST word asked in a
+sentence gets the class from before the decision, every later one (and the same word asked twice) the class from after it. The Jumla card draws the later form. Neither form is always right (`al-kafiya:33:s6:3` «وَعَدَا»
+becomes a muḍāf noun; «أَنَعْبُدُ» becomes a verb). Counted over the whole shelf (8,968 sentences, 107,965 words, the app of d66b2ff8): 690 words
+have two lines; the later form has the right class for 386 of them, the first form for 287 (cited verbs in the grammar books, above all: `DabtEngine.decide` makes a noun of a verb after a jarr particle), neither for 11. A lower
+bound: a word whose class stays and whose tense changes is not counted (`shudhur-al-dhahab:26:s2:10`). Until it is repaired: a check that asks one word of a sentence and a check that asks all of them may print different lines, and both are what the engine says.
+
+**`tools/shelf377.js` (the shelf's readings kept once per process for the 27 walkers) is on this branch and NOT proven.** In a partial whole run 228 of 236 checks kept their verdict; two changed because of the sharing («v336-Sh — the
+two incidental bugs», «v330 — the ism fiʿl»), for the reason above: they ask one word, the shared reading asks all. `SMOKE_FRESH=1` turns the sharing off. It enters a gate only after the engine's repair or without those two checks, after
+a whole run compared check by check, and after a planted wrong reading has turned the converted checks red. The ten cuts of `smoke_shards.json` here belong to it (their seconds are estimates); the release keeps the four old ones.
+
+**A check sets its own viewport.** «v369-T roles» passed only because a speed check before it had left the page at 1280 px; at 390 px the summary moved the cards by 12.3 px. It now sets 1280 and measures 390 as well.
