@@ -2814,3 +2814,23 @@ The push of v488 is made together with this entry; GitHub's run stands in the ne
 **Failed or found wrong:** the first refit was stopped by me at 18:25 to put the kunya rule in (about ten minutes lost); the mends cost three first choices on the development set (3,131 → 3,128). Still open: «لَا يَقْرَبُهُ أَحَدٌ» typed bare gives «يُقَرِّبُهُ»; «أَبُو بَكْرٍ الصِّدِّيقِ» gives the epithet jarr where rafʿ is meant.
 
 **Waiting on the owner:** the deploy of v489 (green since 16:28, site still v486); `edu2_sonuc.zip` from Colab; no new message since 16:22.
+## 2026-12-24 20:27 UTC — v490's whole run: 839 of 847, all eight read; v491 planned, its first wave at work
+
+**Running.** (a) v490's speed checks again, this time alone on the machine (`int377/v490/speedB.sh`), then the site bundle. (b) Workflow v491-wave1: five engineers, each in his own worktree, then a fresh reviewer each:
+- spd491 (9885cc04, scratch spd491/): 20:23 v489->v490 measured: 5,216,280 -> 328,995 bytes, 7 deltas
+- dsa491 (80513302, scratch dsa491/): 20:08 host.js, spec.js, look.js, p1.sh written; COPYRIGHT/LICENSE; smoke check v491-DSA font
+- sta491 (fb2dbdd0, scratch sta491/): 20:11 eight tales written, span guard ok; notes link next
+- mod491 (d9d4c51e, scratch mod491/): 20:05 B+C page code written, first look queued
+- eng491 (5c273c34, scratch eng491/): 20:18 class in reader.html, twin pair491.py: 0 differences on 12k recorded sentences (facts replay); asl/zarfJumla twins next
+
+**Landed on tmp/v490 since 18:29** (not pushed): 80513302 models and fixtures anew on the final page (303 unit tests OK); 9a2432b1 three checks no longer mistake a loaded machine for a fault; the note on the kunya.
+
+**Whole suite of v490** (nothing shared between checks, `SMOKE_FRESH=1`): 847 checks, 839 pass, 8 fail. Six of the eight are speed checks that ran while the five engineers were starting on the same four cores (my fault: the wave was started before the speed pass was over); they are run again now and count only then. The other two (v376-GAM the scrolled sheet, v369-T the «?» chip) pass alone and failed because the list was drawn again under the measuring hand.
+
+- the owner at 19:28: «go on and tell me when v490 is green. Also we can apply v491 I'll send you the Colab results tonight. Lets brainstorm … more stories optimisation speed design engines models oop's and further improvements in games and atölye … Just one or two waves is ok. Kind of 8-10 tasks are ok». A workflow of seven scouts and one judge (8 agents) read the tree and the web: 10 tasks in two waves (scratch r491/, one brief a task). Wave 1 (from 19:47, v490 at 80513302): spd491 GitHub check in ten jobs and updates by differences; dsa491 one Arabic font, underlines only for new words, contrast; sta491 eight tales about iʿrāb mistakes and the prayer of the sick; mod491 the model says how sure it is, intake of the Colab zip; eng491 object and mubtadaʾ/khabar rules. Wave 2: stb491 the Kalīla originals, gam491 Harekele and governor games, cet491 the iʿrāb table, klv491 Arabic keyboard, dsb491 the half-height word card.
+- GitHub run 51643933444 (trace commit 16b0c9cf, code of v489) is RED: only «v317 shelves», the browser lost the stored key at the reload twice; the same code was green twice before. A false alarm of the test, not of the app; the check is being made sturdier in v490.
+- five finished worktrees were renamed and moved to the wave's branches (des380, oop380, size380, ml489, sto376); nothing deleted.
+- the owner at ~20:10: «Ok, go on and tell me when v490 is green. Can I push v489 now?» → yes, with the table (protocol ftps, not the preset sftp).
+- 28 or so old worktrees stand on the disk (3.5 GB free).
+
+**Waiting on the owner:** the deploy of v489; `edu2_sonuc.zip` tonight; the earlier list stands.
