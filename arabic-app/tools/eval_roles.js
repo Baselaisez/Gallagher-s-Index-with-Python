@@ -77,7 +77,7 @@ function pageRun({ recs, modes }) {
     const head = body.split(' ').slice(0, 4).join(' ');
     if (/(^| |و)(ال)?فعل( |$)/.test(head) && !/اسم فعل/.test(head)) { o.cls = 'verb'; o.sub = /ماض/.test(body.slice(0, 40)) ? 'madi' : /مضارع/.test(body.slice(0, 40)) ? 'mudari' : /امر/.test(body.slice(0, 40)) ? 'amr' : null; if (/مبني للمجهول|للمفعول|لما لم يسم/.test(body)) o.voice = 'majhul';
       if (o.sub === 'mudari') o.mood = /مجزوم|في محل جزم/.test(body) ? 'jazm' : /منصوب/.test(body) ? 'nasb' : /مرفوع/.test(body) ? 'raf' : null; }
-    else if (/(^| |و)(حرف|اداه|نافيه|ناهيه|جار ومجرور|عاطفه|زائده|مصدريه)( |،|$)/.test(head) && !/^«?[^ ]+»? (اسم|ضمير)/.test(head)) o.cls = 'particle';
+    else if (/(^| |و)(حرف|ادا[هة]|نافي[هة]|ناهي[هة]|جار ومجرور|عاطف[هة]|زائد[هة]|مصدري[هة])( |،|$)/.test(head) && !/^«?[^ ]+»? (اسم|ضمير)/.test(head)) o.cls = 'particle';
     else o.cls = 'noun';
     if (o.cls === 'noun') { const segs = body.split(/[،؛—:]/).map(x => x.trim()).filter(Boolean); let best = null, fb = null;
       for (let si = 0; si < segs.length && !best; si++) { let sg = segs[si].replace(/^«[^»]*»\s*/, ''); if (/^والظاهر انه /.test(sg)) { sg = sg.replace(/^والظاهر انه /, ''); o.hedged = true; }   // «وَالظَّاهِرُ أَنَّهُ فَاعِلٌ»: the line's first choice, said with reserve (the story-corpus reader skips it and counts the word silent)

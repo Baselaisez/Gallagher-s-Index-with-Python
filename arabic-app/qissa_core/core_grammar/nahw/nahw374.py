@@ -75,7 +75,13 @@ class Word:
 
     @property
     def joined(self) -> bool:
-        return bool(re.match("[وف]", self.b)) and not re.match("[وف]", self.lem)
+        return bool(re.match("[وف]", self.b)) and not re.match("[وف]", self.lem) and not self.own_waw
+
+    @property
+    def own_waw(self) -> bool:
+        """«واسعة»: the wāw is the root's first letter and joins nothing."""
+        q = str(self.root or "").split()
+        return len(q) == 3 and q[0] in ("و", "ف") and self.b[:3] == q[0] + "ا" + q[1]
 
     @property
     def raf(self) -> bool:

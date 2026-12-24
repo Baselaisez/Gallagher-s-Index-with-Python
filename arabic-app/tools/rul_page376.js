@@ -11,7 +11,7 @@ const RUN = `((PROBES, step) => {
   const undo = [], wrap = (o, f, w) => { const a = o[f]; o[f] = function () { return w.call(this, a, [].slice.call(arguments)); }; undo.push(() => { o[f] = a; }); };
   const at = (name, f) => { const s = sec; sec = name; try { return f(); } finally { sec = s; } };
   const cellOf = c => c ? Object.assign({ tense: c.tense || '', i: c.i === undefined ? null : c.i, form: String(c.form || '') }, c.shape138 ? { shape138: true } : {}) : null;
-  const noun = n => n ? { lemma: n.lemma || null, pos: String(n.pos || ''), gloss: !!n.gloss, root: n.root || null } : null;
+  const noun = n => n ? { lemma: n.lemma || null, pos: String(n.pos || ''), gloss: !!n.gloss, root: n.root || null, masdar: !!n.verbal || /ma[sṣ]dar|verbal noun|\\badverb|in truth|\\b\\w+ing\\b/i.test(String((n.gloss || {}).en || '')), plural: /plural/i.test(String((n.gloss || {}).en || '')) } : null;
   wrap(RootFinder, 'fromCorpus', function (a, g) { const f = a.apply(this, g); if (sec === 'harf') say('tense', g[0], f && f.cell ? String(f.cell.tense || '') : ''); if (sec === 'kalima') say('fromCorpus', g[0], f && f.cell ? cellOf(f.cell) : null); return f; });
   wrap(RootFinder, 'nounFromCorpus', function (a, g) { const n = a.apply(this, g); if (sec === 'kalima') say('nounFromCorpus', g[0], noun(n)); return n; });
   wrap(RootFinder, 'cellsAll', function (a, g) { const r = a.apply(this, g); if (sec === 'dabt') { let c = null; try { c = (r || []).map(c => String((c.cell || c).form || '')).find(f => /\\u064F\\u0651?$/.test(f.normalize('NFC'))); } catch (e) {} say('rafForm', g[0], c || null); } return r; });

@@ -64,15 +64,31 @@ class Harf:
             return
         self.os[i], self.hit = w, True
 
+    def amana(self, i: int) -> bool:
+        """«مَنْ آمَنَ بِاللَّهِ»: behind «مَنْ» and before what one believes in, «آمن» is the verb and not «آمِن»."""
+        if self.b(i + 1) != "آمن" or self.end(i + 2) or not t("^(?:ب..|وعمل|وأصلح|واتقى|وهاجر|منهم|منكم|معه|معك|لي$|له$)", self.B[i + 2]):
+            return False
+        self.put(i + 1, "آمَنَ", "man-verb")
+        return True
+
+    def liman(self, i: int, pre: str) -> None:
+        if self.end(i + 1):
+            return
+        n = self.B[i + 1]
+        if t("^(?:حوله|حولها|حولهم|عنده|معه|معهم|في|كان|كانت|لم|لا|هو|هي|قال)$", n) or self.amana(i) or n.startswith("ي") and len(n) > 2 and not t(self.NOUN_Y, n) or self.own(i + 1).startswith("mazi"):
+            self.put(i, pre + "لِمَنْ", "man-verb")
+
     def man(self, i: int, c: str, pre: str) -> None:
         if c != "من" or self.end(i + 1):
             return
+        if self.amana(i):
+            return self.put(i, pre + "مَنْ", "man-verb")
         n, p = self.B[i + 1], self.B[i - 1] if not pre and not self.end(i) and i > 0 else ""
         if t("^أن(?:ه|ها|هم|هما|ك|كم|ي|ني|نا)?$", n):
             return self.put(i, pre + "مِنْ", "min-an")
         if t(self.MAN, n) or n.startswith("ي") and len(n) > 2 and not t(self.NOUN_Y, n):
             return self.put(i, pre + "مَنْ", "man-verb")
-        if t("^(?:في|إلى|عليه|عليها|له|لها|لهم|فيه|فيها|مع|معه|معها|معهم|معي|معك|معنا|حولها|حوله|حولهم)$", n) or pre and n == "أظلم" or self.object(i + 1) \
+        if t("^(?:في|إلى|عليه|عليها|له|لها|لهم|فيه|فيها|مع|معه|معها|معهم|معي|معك|معنا)$", n) or t("^(?:حولها|حوله|حولهم)$", n) and t("^[وف]?(?:على|إلى|الى|عن|في|كل|بعض)$", p) or pre and n == "أظلم" or self.object(i + 1) \
                 or pre and self.own(i + 1).startswith("mazi") and not t("^(?:قبل|بعد|هنا|ثم|أجل|جهة)$", n):
             return self.put(i, pre + "مَنْ", "man-verb")
         if t("^[وف]?(?:قال|قيل|يقال|قالت|قلت)$", p) and t("^(?:هذا|هؤلاء|هذه|ذا)$", n):
@@ -105,7 +121,7 @@ class Harf:
                 return self.put(i, pre + "إِنْ", "in-illa")
             k += 1
         n = self.B[i + 1]
-        if n in ("عبد", "ابن", "أبا") or self.b(i + 2) == "بن" and not self.end(i + 2):
+        if t("^(?:عبد|ابن|أبا|(?:أب|أخ|حم)ا(?:ه|ها|هم|هما|ك|كم|نا))$", n) or self.b(i + 2) == "بن" and not self.end(i + 2):
             return self.put(i, pre + "إِنَّ", "in-noun")
         if t("^كاد(?:وا|ت)?$", n) or self.object(i + 1):
             self.put(i, pre + "إِنْ", "in-verb")
@@ -148,7 +164,9 @@ class Harf:
                 continue
             m = re.search("^([وف]?)(.+)$", w)
             pre, c = (m[1] + "َ" if m[1] else "", m[2]) if m else ("", "")
-            if t("^(?:من|[بل]?أن|إن|لكن|كلا|ألا|لما|أم)$", c):
+            if c == "لمن":
+                self.liman(i, pre)
+            elif t("^(?:من|[بل]?أن|إن|لكن|كلا|ألا|لما|أم)$", c):
                 for f in (self.man, self.an, self.in_, self.lakin, self.kalla, self.ala, self.lima, self.umm):
                     f(i, c, pre)
         return self.hit

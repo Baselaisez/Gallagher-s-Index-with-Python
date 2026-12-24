@@ -92,7 +92,7 @@ class Tafdil(Qaida):
             return None
         if c and c.get("i") == 12 and t("^(?:[وف]َ)?أَ[ء-ي](?:ْ[ء-ي]َ[ء-ي]\u064f|ْ[ء-ي]\u064eى|َ[ء-ي]\u064f?\u0651\u064f?)$", x.w) and (
                 x.p and not x.pe and not t("^[وف]?(?:مع|عند|بين|لدى|لدي|خلف|أمام|فوق|تحت)(?:ه|ها|هم|هما|ك|كم|كما|نا|ي)?$", x.p1)
-                and x.pk == "noun" and not t("^[وف]?(?:أنا|انا|إذا|ما|من|الذي|الذين)$", x.p1) and not t("[\u064e\u0650]$", x.pw) and not x.p1.startswith("إن") or t("^مِنْ?$", x.nw)):
+                and x.pk == "noun" and not t("^[وف]?(?:أنا|انا|إذا|ما|من|الذي|الذين)$", x.p1) and not t("[\u064e\u0650]$", x.pw) and not (t("ي$", x.pw) and t("^[وف]", x.w)) and not x.p1.startswith("إن") or t("^مِنْ?$", x.nw)):
             return {"k": "afal"}
         if not t("^(?:[وف]َ)?أَ[ء-ي](?:ْ[ء-ي]َ[ء-ي][\u064e\u064f]|ْ[ء-ي]\u064eى|َ[ء-ي][\u064e\u064f]?\u0651[\u064e\u064f]?)$", x.w):
             return None
@@ -136,7 +136,7 @@ class Fil(Qaida):
     def at(self, x, e):
         r = x.r
         if (x.k == "verb" or x.bare or r.get("pk") or r.get("al") or t("^(?:[وفبلك][\u064e\u0650])*ا?ل[\u0652\u0651]", x.w) or t("[\u064b-\u064d]ا?$", x.w) and not x.w.startswith("ل") or "ة" in x.w
-                or t("^[وف]?لد(?:ن|ى$|ي)|^[وفبلك]?(?:أب|أخ|حم)[ويا](?:ه|ها|هم|هما|هن|ك|كم|كما|نا)$", x.b)
+                or t("^[وف]?[بل]?(?:يد|دم|فم|نفس)(?:ه|ها|هم|هما|هن|ك|كم|كما|نا)$", x.b) or t("^[وف]?لد(?:ن|ى$|ي)|^[وفبلك]?(?:أب|أخ|حم)[ويا](?:ه|ها|هم|هما|هن|ك|كم|كما|نا)$", x.b)
                 or t("^[وف]?َ?[نتيأ]َ[ء-ي]ْ[ء-ي]َ(?:هُ|هَا|هُمْ|كَ|كُمْ|نَا)$", x.w) and r.get("gloss") and not t("^[وف]?(?:ل?أن|لن|ل?كي|حتى|ألا)$", x.p1)
                 or x.pk == "particle" and t("^[وف]?(?:في|من|عن|على|إلى|مع)$", x.p1) or x.k == "particle"):
             return None
@@ -158,7 +158,7 @@ class Zaman(Qaida):
     id, src = "zaman", "mufassal:1935"
 
     def at(self, x, e):
-        if x.k != "verb" or x.r.get("cell") or x.r.get("pk") or x.r.get("al"):
+        if x.k != "verb" or x.r.get("cell") or x.r.get("pk") or x.r.get("al") or x.p and not x.pe and x.pk == "particle" and t("^[وف]?(?:في|من|عن|على|إلى)$", x.p1) and t("[\u0650\u064d]$", x.w):
             return None
         if not x.bare:
             v = e.read(x.w)
@@ -211,7 +211,8 @@ class NasbAlif(Qaida):
             b = letters(Fact.word(r))
             if t("(?:[^س]ان|هما|تما)$", b) or b.endswith("ا") and (r.get("cell") or {}).get("i") == 1:
                 return None
-        return e.ism_bare(x, None, "ا$")
+        n = e.ism_bare(x, None, "ا$")
+        return None if n and e.alone(x, n.get("n")) else n
 
 
 class Baina(Qaida):
@@ -287,10 +288,62 @@ class Ya(Qaida):
         return {"k": "verb", "v": {"cell": cell("mudari", i, stem), "enc": None if stem == g else en}}
 
 
+class Mitta(Qaida):
+    """«مِتُّ، دِمْنَا»: the hollow verb whose first letter takes the kasra."""
+
+    id, src = "mitta", "mumti:2311"
+
+    def at(self, x, e):
+        m = re.search("^((?:[وف]\u064e)?)([مد])\u0650(ت[\u064e-\u0650]\u0651(?:مْ)?|تْنَا|مْت[\u064e-\u0650](?:مْ)?|مْنَا)$", x.w)
+        if not m or m[2] == "م" and m[3].startswith("م") or m[2] == "د" and m[3].startswith("ت"):
+            return None
+        v = e.one(m[2] + "\u064f" + m[3])
+        return {"k": "verb", "v": dict(v, cell=dict(v["cell"], form=m[2] + "\u0650" + m[3]))} if v else None
+
+
+class Sitta:
+    """The five nouns by their letters: «أبو، أبا، أبي» are «أَب», «فو، فا» with a pronoun is «فَم» (al-Ājurrūmiyya 28; Awḍaḥ 165)."""
+
+    LEMMA = {"أب": "أَب", "أخ": "أَخ", "ف": "فَم"}
+    PRON = "(ه|ها|هم|هما|هن|ك|كم|كما|كن|نا)"
+
+    @classmethod
+    def at(cls, x: Fact, e: "Kalima376") -> Optional[Dict[str, Any]]:
+        if t("[\u064b-\u064d\u0651]", x.w) or t("\u0650ي\u064e", x.w) and not t("^[وفبلك]?[بل]?[أ]", x.b):
+            return None
+        m = re.search("^([وف]?)([لبك]?)(أب|أخ)([ويا])" + cls.PRON + "?$", x.b)
+        stem = m[3] if m else ""
+        if not m:
+            m = re.search("^([وف]?)()(ف)([وا])" + cls.PRON + "$", x.b)
+            if not m or x.pk != "verb" or x.pe or t("^[وف]?ب", x.n1):
+                return None
+            stem = "ف"
+        if not m[5] and m[3] == "أب" and m[4] == "ي" and t("^(?:بن|ابن)$", x.n1):
+            return {"n": {"lemma": "أُبَيّ", "gloss": True, "root": "أ ب ي"}, "enc": None, "by": "ubayy"}
+        if t("\u064f(?!و|خ?\u064eو)", x.w[:4]) and t("أ\u064f", x.w) or x.k == "verb" and not x.bare and t("\u064fو\u0652?ا|\u064eو\u0652", x.w) or m[4] == "و" and t("\u064eو", x.w):
+            return None
+        n = e.noun(cls.LEMMA[stem])
+        if not n:
+            return None
+        jarr = bool(m[2]) or x.pk == "particle" and t("^[وف]?(?:من|عن|إلى|الى|على|في|مع)$", x.p1)
+        ya = not m[5] and m[4] == "ي"
+        lem = re.sub("[\u064b-\u0652]", "", str((x.n or {}).get("lemma") or ""))
+        own = ya and not jarr and x.pk in ("verb", "particle") and not x.pe or ya and (
+            x.e or bool(x.n) and Fact.kind(x.n) in ("verb", "particle") or t("^[وفبلك][ء-ي]{2,}$", x.n1) and bool(x.n) and not t("^[وفبلك]", lem))
+        return {"n": n, "enc": m[5] or ("ي" if own and not (x.n and not x.e and Fact.kind(x.n) == "noun") else None), "by": "sitta"}
+
+    @staticmethod
+    def take(r: Row, a: Dict[str, Any]) -> None:
+        n = a["n"]
+        r.update(kind="noun", cell=None, pk=None, lemma=n["lemma"], gloss=n["gloss"], enc=a["enc"], by=a["by"])
+        if n.get("root"):
+            r["root"] = n["root"]
+
+
 class Kalima376:
     """The rules in the page's order; the first that speaks of a word changes it, and the word after it sees the change."""
 
-    RULES = (Kunna, Tafdil, Inna, Maful, Yanna, Fil, Zaman, Ba, NasbAlif, Baina, Filan, Li, Sila, Qul, Ya)
+    RULES = (Kunna, Tafdil, Inna, Maful, Yanna, Fil, Zaman, Mitta, Ba, NasbAlif, Baina, Filan, Li, Sila, Qul, Ya)
 
     def __init__(self, oracle: Oracle):
         self.q, self.rules = oracle, [c() for c in self.RULES]
@@ -450,6 +503,28 @@ class Kalima376:
         return None
 
     @staticmethod
+    def alone(x: Fact, n: Optional[Dict[str, Any]]) -> bool:
+        """«ذهبا إلى السوق»: with nothing before it that governs, a noun in naṣb could only be a maṣdar (Awḍaḥ 2:193)."""
+        c = x.r.get("cell") or {}
+        if not n or c.get("i") != 1 or "mazi" not in (c.get("tense") or "") or not (
+                x.pe or t("^[وف]?(?:ثم|قد|لقد|لما|حتى|اذا|إذا|حين)$", x.p1) or x.b.startswith("ف") and not nfc(x.lem).startswith("ف")):
+            return False
+        lem = sub1("[\u064b-\u0650]$", "", nfc(str(n.get("lemma") or "")))
+        if n.get("masdar") or t("^(?:مثلا|غدا|ابدا|أبدا|يوما|ليلا)$", x.b):
+            return False
+        return not (t("^[ء-ي][\u064e-\u0650][ء-ي](?:\u0652[ء-ي]ة?|\u0651)$", lem) and not n.get("plural"))
+
+    @staticmethod
+    def own(r: Row) -> None:
+        """«ليتمكن»: the letters taken for an attached pronoun are the verb's own, its cell ends with them already."""
+        c = r.get("cell")
+        if not r.get("enc") or not c or not c.get("form") or not (r.get("kind") or "").startswith("verb"):
+            return
+        f, b = re.sub("[^ء-ي]", "", nfc(c["form"])), letters(Fact.word(r))
+        if len(f) >= 3 and b.endswith(f) and re.fullmatch("[وف]?[لس]?", b[:len(b) - len(f)]):
+            r["enc"] = None
+
+    @staticmethod
     def clash(w: str, r: Row) -> bool:
         """The noun the lexicon gives is written with other vowels than the word bears («صَرَّفْنَا» is no «صَرْف»)."""
         lem = sub1("[\u064b-\u0650]$", "", re.sub("[^ء-ي\u064b-\u0652]", "", nfc(str(r.get("lemma") or ""))))
@@ -500,6 +575,11 @@ class Kalima376:
                 continue
             x = Fact(R, i)
             if len(x.w) < 3:
+                continue
+            self.own(r)
+            s = Sitta.at(x, self)
+            if s:
+                Sitta.take(r, s)
                 continue
             for q in self.rules:
                 a = q.at(x, self) if q.on else None
