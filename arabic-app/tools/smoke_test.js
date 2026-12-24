@@ -69,7 +69,7 @@ const lazy377 = make => { let o = null; const t = () => o || (o = make());
   await page.addInitScript(() => (localStorage.setItem('qissa-welcomed', '1'), localStorage.setItem('qissa-atolye-seen', '1')));
   // (wave 127) a long text renders in frames; these checks read a whole text the moment it opens, so every page renders synchronously
   await page.addInitScript(() => { window.__QISSA_RENDER_SYNC = true; window.__QISSA_QUIET_OFF = true; });
-  await page.addInitScript(require('./shelf377.js').install, { fresh: !!process.env.SMOKE_FRESH, sample: +process.env.SMOKE_SHELF_SAMPLE || 0 });   // (v377-SUI) the shelf read once for the checks that read it again and again — main page only
+  await page.addInitScript(require('./shelf377.js').install, { fresh: process.env.SMOKE_SHARE !== '1' || !!process.env.SMOKE_FRESH, sample: +process.env.SMOKE_SHELF_SAMPLE || 0 });   // (v377-SUI) the shelf read once for the checks that read it again and again — main page only. (v491-SPD) Only with SMOKE_SHARE=1: its proof is still owed
   { const t0 = Date.now(); await page.goto(url, { timeout: 180000 }); const ms = Date.now() - t0;   // (v377-SUI) no check's budget: the suite's own first page. At load 25 five of ten blocks died on Playwright's 30 s before their first check
     if (ms > 30000) console.log('      the suite\'s page took ' + Math.round(ms / 1000) + ' s to open: the machine is overloaded, its timings say nothing'); }
   let checkN = 0;
