@@ -13,7 +13,7 @@ const RUN = `(([BOOK, every]) => {
 })`;
 module.exports = { RUN, BOOK };
 if (require.main === module) (async () => {
-  const { chromium } = require('playwright'); const every = process.argv.includes('--every') ? +process.argv[process.argv.indexOf('--every') + 1] : 40;
+  const { chromium } = require('playwright-core'); const every = process.argv.includes('--every') ? +process.argv[process.argv.indexOf('--every') + 1] : 40;
   const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH }); const p = await b.newPage();
   await p.addInitScript(() => { try { localStorage.setItem('qissa-welcomed', '1'); } catch (e) {} });
   await p.goto('file://' + path.resolve(process.env.SMOKE_READER || path.join(__dirname, '../prototype/reader.html')), { waitUntil: 'load', timeout: 600000 });

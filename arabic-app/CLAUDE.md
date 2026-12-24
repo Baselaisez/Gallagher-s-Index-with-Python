@@ -23916,3 +23916,6 @@ The engines read their lexicon from STORIES in package order, so one new story a
 - `WujuhEngine.maOf488`: the page's reader of «مَا» asks `MaEngine` for the letter of time («آخِرُ وَقْتِهَا مَا لَمْ …»), the exception («مَا خَلَا») and «بَعْدَ مَا»; switch `offMaLam488`. 1,151 of 1,350 agree (older stories: five gained, none lost).
 - `RootFinder.orderNouns378` and `NounLexicon.order378`: when another SENSE of the same written word takes the key, the maṣdar mark stays (كَفّ «refraining» / «the palm»).
 - The Sarf lab's passive of Form I goes by the ROOT'S BASE before it asks `MaqsudEngine.majhul` (v380-MAJ; twin `LabFormI` in `qissa_core/.../tasrif/passive.py`, cells from the books in `qissa_core/tests/majhul380.json`); older notes in this file that say it comes straight from `majhul` are superseded.
+
+### v488: GitHub has `playwright-core` only
+`package.json` installs `playwright-core`, not `playwright`; this machine has both, so a tool that asks for `playwright` passes here and fails there («Cannot find module 'playwright'», v488's first run, 51 minutes in). Tools and checks use `require('playwright-core')` and pass `executablePath: process.env.CHROMIUM_PATH`. To try GitHub's condition here: a `NODE_PATH` folder that holds `playwright-core` alone.
