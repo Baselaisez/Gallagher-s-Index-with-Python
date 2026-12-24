@@ -28750,6 +28750,18 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     const r = require('node:child_process').spawnSync('python3', ['tools/ayat380.py', '--text'], { cwd: path.join(__dirname, '..'), encoding: 'utf8' }); if (r.status !== 0) throw new Error((r.stdout + r.stderr).slice(0, 600)); console.log('      v380-ID: ' + r.stdout.trim());
   });
   // <<< v380-ID
+  // >>> v490-BAL
+  await check('v490-BAL — «like» that shows nothing through another: of our own marked sentences (research/balagha/stories379.json) no plain one and no comparison inside one kind is called a certain likeness, and all 21 likenesses are found, 15 of them certain at least; a list behind the kāf, a term of grammar and «a man like the men» are none; an annexed image and a coordinated earlier word keep theirs; the rules have an off-switch', async () => {
+    const D = JSON.parse(require('node:fs').readFileSync(path.join(__dirname, '../research/balagha/stories379.json'), 'utf8'));
+    const r = await page.evaluate(rows => { const top = t => { const f = TashbihEngine.readText(t).frames.filter(x => !x.faint); return f.length ? (f.some(x => x.sure === true) ? 2 : 1) : 0; };
+      const o = { rows: rows.map(x => [x.figure, top(x.text), x.st + ':' + x.ch + ':' + x.sen]), one: ['الْمُلُوكُ بَشَرٌ كَالْبَشَرِ', 'لَهُ عِلْمٌ كَعِلْمِ الْحُكَمَاءِ', 'وَلَهُ رَأْيٌ كَالسَّيْفِ فِي الْمَضَاءِ', 'وَجِفَانٍ كَالْجَوَابِ وَقُدُورٍ رَاسِيَاتٍ'].map(top) };
+      TashbihEngine.KIND490 = false; try { o.off = top('الْمُلُوكُ بَشَرٌ كَالْبَشَرِ'); } finally { TashbihEngine.KIND490 = true; } return o; }, D.rows);
+    const wrong = r.rows.filter(x => /^(none|same-kind)$/.test(x[0]) && x[1] === 2), T = r.rows.filter(x => x[0] === 'tashbih');
+    if (wrong.length) throw new Error('called certain and none: ' + JSON.stringify(wrong));
+    if (T.length !== 21 || T.some(x => !x[1]) || T.filter(x => x[1] === 2).length < 15) throw new Error('the likenesses: ' + JSON.stringify(T.filter(x => x[1] < 2)));
+    if (r.one[0] !== 0 || !r.one[1] || r.one[2] !== 2 || !r.one[3] || r.off !== 2) throw new Error('the four sentences and the switch: ' + JSON.stringify([r.one, r.off]));
+  });
+  // <<< v490-BAL
   await check('no JS errors on page', async () => {
     if (errors.length) throw new Error(errors.join(' | '));
   });

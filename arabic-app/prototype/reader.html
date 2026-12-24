@@ -39786,7 +39786,21 @@ class TashbihEngine {
     function fusedJ(q){ try { return QawaidEngine.fused(rows[q]) || !!rows[q].afterJarr; } catch (e) { return false; } }
     frames.forEach(f => { if (f.loose) { f.sure = false; return; } const j = f.bihi.find(q => isNoun(rows[q])), kn = /^كَأَنّ/.test(f.adatText || "");
       f.sure = !!f.bihi.length && (f.mushabbah.length > 0 || !!f.mushPron) && !f.tamthilPossible && ["harf", "masdar", "shabbaha", "ism", null].includes(f.adatKind) && (!kn || thing(j ?? -1)) && (f.adatKind !== null || thing(j ?? -1)); });
+    /* (v490-BAL) THREE WAYS OF SAYING «LIKE» THAT SHOW NOTHING THROUGH ANOTHER (research/balagha/stories379.json: nine plain sentences of our own stories were called certain):
+       · one of a kind beside its own kind is «تشبيه حقيقة», no figure (al-Rummānī in Taḥrīr al-taḥbīr 159): «بشر كالبشر» is not said at all (an annexed image is another thing: «لا علم عندهم إلا كعلم الأباعر»); two animals, or a man held up to a named man («أنت مثل نوح»), are possible;
+       · the kāf of example counts («كالمطر وماء العيون والآبار»): two joined nouns behind the image are a list and no likeness, one leaves it possible («كالشمس والقمر»); a noun with tanwīn behind an image with «ال» joins an earlier word («وجفان كالجواب وقدور»);
+       · in a book of grammar the kāf says «has the same ruling»: a term of the art, a relative noun or a number as the image is none.
+       Off-switch: TashbihEngine.KIND490 = false */
+    if (this.KIND490) for (let q = frames.length - 1; q >= 0; q--) { const f = frames[q]; if (!/^(harf|ism)$/.test(f.adatKind || "") || /^كأن/.test(this.bare(f.adatText || "")) || !f.bihi.length) continue;
+      const j = f.bihi.find(x => isNoun(rows[x])) ?? f.bihi[0], im = b(j).replace(/^[وف]?ك(?=ال|..)/, j === f.adat ? "" : "$&").replace(/^ال/, ""), core = x => b(x).replace(/^[وف]?[بلك]?ال/, "");
+      let n = 0; if (!/^[وف]?كمثل$/.test(b(f.adat)) && !/^[وف]?كمثل$/.test(b(j))) for (let k = j + 1; k < rows.length && k <= j + 6 && !/^و?مثل$/.test(b(k)); k++) if (/^و(ال)?..+/.test(b(k)) && isNoun(rows[k]) && !/^و(هو|هي|هم|هن|هما|انا|انت|نحن|كم)$/.test(b(k)) && !(/^ك?ال/.test(b(j)) && /[ًٌٍ]/.test(W(k))) && !/^و/.test(lem(k).replace(/[أإآ]/g, "ا"))) n++; else if (n && isVerb(rows[k])) break;
+      if (n >= 2 || this.TERM490.test(im) || im !== "مثل" && !(rows[j + 1] && isNoun(rows[j + 1]) && !/^و/.test(b(j + 1)) && !/^ك?ال/.test(b(j))) && f.mushabbah.some(x => core(x) === im)) { frames.splice(q, 1); continue; }
+      const beast = x => this.BEAST490.test(core(x)) || this.BEAST490.test(im) && x === j, who = (() => { try { return /propn/.test(String((RootFinder.nounFromCorpus(rows[j].w) || {}).pos || rows[j].pos || "")); } catch (e) { return false; } })();
+      if (n || (beast(j) && f.mushabbah.some(beast)) || (who && (f.mushPron || f.mushabbah.some(x => /^(انا|انت|انتم|هو|هي|هم|نحن|رجل|ولد|نبي)$/.test(core(x)))))) f.sure = false; }
     return frames; }
+  static KIND490 = true;
+  static TERM490 = /^(الذي|التي|الذين|ذي|تي|منادى|مضاف|مثنى|جمع|فعل|اسم|حرف|مبتدا|خبر|فاعل|مفعول|ظرف|حال|تمييز|مصدر|ضمير|علم|موصول|صفه|صفة|نعت|بدل|احد|عشره|عشرة|عشرين|ثلاثه|ثلاثة|خمسه|خمسة|مائه|مائة)$/;
+  static BEAST490 = /^(غراب|حجله|حجلة|حمامه|حمامة|عصفور|بوم|بومه|بومة|صقر|نسر|دجاجه|دجاجة|ديك|طاووس|اسد|ذئب|ثعلب|كلب|قط|سنور|جمل|ناقه|ناقة|فرس|حصان|حمار|بغل|ثور|بقره|بقرة|شاه|شاة|كبش|غنم|فيل|قرد|ارنب|فار|فاره|فأرة|حيه|حية|نمله|نملة|نحله|نحلة|سمكه|سمكة|ضفدع|سلحفاه|سلحفاة)$/;
   /* ==== end v379-BAL ==== */
   static readText(text){
     let rows = []; try { rows = SentenceAnalyzer.analyze((text || "").normalize("NFC").replace(/[«»،.:!؟]/g, " ").trim()) || []; } catch (e) { rows = []; }
