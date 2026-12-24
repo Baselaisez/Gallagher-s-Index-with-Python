@@ -27807,6 +27807,29 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       KinayaEngine.offFaula380 = true; if (K('هُوَ طَاهِرُ الْقَلْبِ') !== '-') bad.push('the switch'); KinayaEngine.offFaula380 = false; return bad; });
     if (r.length) throw new Error(r.join(' | '));
   });
+  await check('v380-QWD wonder — «مَا أَحْسَنَهُ», «مَا أَجْمَلَ الرَّبِيعَ», «مَا كَانَ أَحْسَنَ زَيْدًا», «مَا أَشَدَّ حَرًّا»: it opens its clause, «أَفْعَلَ» of a quality follows and its object stands in naṣb (Ibn ʿAqīl, bāb al-taʿajjub); «مَا أَرْسَلَهُ», «مَا أَنْزَلَ شَيْئًا», «مَا أَكْرَمَ زَيْدٌ عَمْرًا» deny; the switch gives the old reading back', async () => {
+    const r = await page.evaluate(() => { const bad = [], K = s => { const R = SentenceAnalyzer.analyze(s.normalize('NFC')), i = R.findIndex(x => /^[وف]?ما$/.test(stripAr(x.w))); return ((R[i] || {}).wajh || {}).k; }, L = (s, i) => (Murib.line(SentenceAnalyzer.analyze(s.normalize('NFC')), i) || {}).ar || '';
+      for (const s of ['مَا أَحْسَنَ زَيْدًا', 'مَا أَحْسَنَهُ', 'مَا أَجْمَلَ الرَّبِيعَ', 'مَا أَكْرَمَكَ', 'مَا أَكْرَمَكَ رَجُلًا', 'مَا كَانَ أَحْسَنَ زَيْدًا', 'مَا أَشَدَّ حَرًّا', 'مَا أَحْلَى عَسَلًا', 'وَمَا أَعْظَمَ دَارًا', 'مَا أَطْوَلَ لَيْلًا']) if (K(s) !== 'taajjub') bad.push(s + ': ' + K(s));
+      for (const s of ['مَا أَكْرَمَ زَيْدٌ عَمْرًا', 'مَا أَكَلَ خُبْزًا', 'مَا أَنْزَلَ شَيْئًا', 'مَا أَرْسَلَهُ', 'مَا أَكْرَمَهُ زَيْدٌ', 'مَا أَخْرَجَكَ']) if (K(s) !== 'nafiya') bad.push(s + ': ' + K(s));
+      for (const [s, i] of [['مَا أَحْسَنَهُ', 1], ['مَا أَطْوَلَ لَيْلًا', 1], ['وَمَا أَعْظَمَ دَارًا', 1]]) if (!/لِإِنْشَاءِ التَّعَجُّبِ/.test(L(s, i))) bad.push(s + ': ' + L(s, i)); if (!/مَفْعُولٌ بِهِ/.test(L('وَمَا أَعْظَمَ دَارًا', 2))) bad.push('its object: ' + L('وَمَا أَعْظَمَ دَارًا', 2));
+      MaEngine.offWonder380 = true; if (K('مَا أَحْسَنَهُ') === 'taajjub') bad.push('the switch'); MaEngine.offWonder380 = false; return bad; });
+    if (r.length) throw new Error(r.join(' | '));
+  });
+  await check('v380-QWD order — a word has ONE line, whatever was asked before it: each word of a sample alone, in order, and once more in order; no certain line names a sign the written ending contradicts («إِلَى مِصْرَ» is the diptote\'s fatḥa, «بَيْنَ يَدَيِ الْعَامَّةِ» the dual\'s yāʾ); the switches give the old lines back', async () => {
+    const r = await page.evaluate(() => { const bad = [], A = t => SentenceAnalyzer.analyze(t.normalize('NFC')), L = (R, i) => (Murib.line(R, i) || {}).ar || ''; let k = 0, n = 0;
+      const T = []; for (const st of STORIES) for (const c of st.chapters || []) for (const s of c.sentences || []) if (k++ % 300 === 7 && (s.tokens || []).length < 16) T.push(s.tokens.map(t => t.s.full).join(' '));
+      for (const t of T) { const R = A(t), a = R.map((_, i) => L(R, i)), b = R.map((_, i) => L(R, i)); R.forEach((x, i) => { n++; const c = L(A(t), i); if (a[i] !== b[i] || a[i] !== c) bad.push(x.w + ': ' + c + ' / ' + a[i] + ' / ' + b[i]); if (Kind380.clash(R, i, a[i])) bad.push('the sign: ' + x.w + ' ' + a[i]); }); }
+      if (n < 200) bad.push('the sample is ' + n + ' words');
+      const E = 'فَصَارَ سُلْطَانًا عَلَى مِصْرَ', D = 'وَلَا تَتَكَلَّمْ بَيْنَ يَدَيِ الْعَامَّةِ'; if (!/الْفَتْحَةُ نِيَابَةً عَنِ الْكَسْرَةِ/.test(L(A(E), 3))) bad.push(L(A(E), 3)); if (!/الْيَاءُ/.test(L(A(D), 3))) bad.push(L(A(D), 3));
+      Kind380.off = true; if (/نِيَابَةً/.test(L(A(E), 3))) bad.push('the switch'); Kind380.off = false; return bad; });
+    if (r.length) throw new Error(r.slice(0, 12).join(' | '));
+  });
+  await check('v380-QWD lisan — «لِسَانِي» is لِسَان and the speaker\'s ي, also when the lexicon learns the manqūṣ «سَانٍ»; «بِسَانِي» is still the manqūṣ behind its letter', async () => {
+    const r = await page.evaluate(() => { const bad = [], m = RootFinder.nounIndex(), had = m.get('ساني'), L = w => (RootFinder.nounFromCorpus(w) || {}).lemma || '', clr = () => RootFinder._nfcMemo136.clear();
+      m.set('ساني', { lemma: 'سَانٍ', pos: 'noun', root: 'س ن و' }); clr(); for (const w of ['لِسَانِي', 'لساني']) if (stripAr(L(w)) !== 'لسان') bad.push(w + ': ' + L(w)); if (stripAr(L('بِسَانِي')) !== 'سان') bad.push('بِسَانِي: ' + L('بِسَانِي'));
+      RootFinder.offLisan380 = true; clr(); if (stripAr(L('لِسَانِي')) !== 'سان') bad.push('the switch: ' + L('لِسَانِي')); RootFinder.offLisan380 = false; if (had) m.set('ساني', had); else m.delete('ساني'); clr(); return bad; });
+    if (r.length) throw new Error(r.join(' | '));
+  });
   await check('v379-QWD keep — vowels nobody decided do not take a verb\'s meaning away: the verb the shelf uses twice as often keeps it («يفرح المؤمنون»), «قدمت من البصرة» says nothing on فَعَّلَ, «لم يحول» is no hollow verb; the written «يُصْلِحُ» is Form IV always; known misses, bare only: «يصلح» beside «يفسد», «عد عن ذا»', async () => {
     const r = await page.evaluate(() => { const bad = [], N = x => String(x || '').normalize('NFC'), L = (s, k, m) => { const v = DabtEngine.vowel(N(s), m || 'full'); return N(FahmEngine.word(v.rows[k], v.words[k], k, v.rows).lemma); };
       for (const [s, k, w, m] of [['ويومئذ يفرح المؤمنون بنصر الله', 1, 'فَرِحَ'], ['قدمت من البصرة فلقيت اويسا', 0, 'قَدِمَ'], ['ولم يحول ولم يغيروا', 1, 'حَوَّلَ'], ['إِنَّ قَلِيلَهُ يُصْلِحُ وَكَثِيرَهُ يُفْسِدُ', 2, 'أَصْلَحَ', 'endings'], ['يُصْلِحُ الرَّجُلُ الْبَابَ', 0, 'أَصْلَحَ', 'endings']]) if (L(s, k, m) !== N(w)) bad.push(s + ': ' + L(s, k, m));
