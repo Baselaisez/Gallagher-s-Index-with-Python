@@ -2397,6 +2397,9 @@
   .learn-table { width: 100%; border-collapse: collapse; font-family: var(--ui-font); font-size: var(--t-sm); margin: var(--s2) 0; } .learn-table th, .learn-table td { border-bottom: 1px solid var(--line); padding: .25rem .4rem; text-align: start; } .learn-table td[lang="ar"] { font-family: var(--ar-font); font-size: var(--t-md); }
   .learn-rules { list-style: none; padding: 0; margin: var(--s2) 0; font-family: var(--ui-font); font-size: var(--t-sm); } .learn-rules li { padding: .2rem 0; border-bottom: 1px dashed var(--line); } .learn-rules code { font-size: var(--t-xs); background: var(--accent-soft); border-radius: var(--r-sm); padding: 0 .3em; } .learn-rules b { font-family: var(--ar-font); font-size: var(--t-md); }
   .learn-badge { font-family: var(--ui-font); font-size: var(--t-sm); color: var(--ink); border: 1px dashed var(--accent); border-radius: var(--r-md); padding: var(--s1) var(--s2); margin: var(--s2) 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1); }
+  .mj490 { font-family: var(--ui-font); font-size: var(--t-sm); color: var(--ink); background: var(--accent-soft); border-radius: var(--r-md); padding: var(--s2); margin: var(--s2) 0; }
+  .mj490 ul { list-style: none; margin: var(--s1) 0; padding: 0; } .mj490 li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1); margin: var(--s1) 0; }
+  .mj490 small { display: block; color: var(--ink-soft); } .mj490-cite { color: var(--ink-soft); } button.mj490-bab { min-height: 44px; cursor: pointer; } button.mj490-bab[aria-pressed="true"] { border-color: var(--accent); font-weight: 700; }
   .learn-brain { font-size: var(--t-lg); } .learn-meta { font-size: var(--t-xs); color: var(--ink-soft); }
   .ghost-slot { background: var(--accent-soft); border-radius: var(--r-sm); padding: 0 .2em; } .ghost.g-q { display: inline-block; color: var(--accent); border-color: var(--accent); }
   /* the majaz bridge: literal on the right, intended on the left, the qarina barring the literal */
@@ -39794,7 +39797,7 @@ class TashbihEngine {
     if (this.KIND490) for (let q = frames.length - 1; q >= 0; q--) { const f = frames[q]; if (!/^(harf|ism)$/.test(f.adatKind || "") || /^كأن/.test(this.bare(f.adatText || "")) || !f.bihi.length) continue;
       const j = f.bihi.find(x => isNoun(rows[x])) ?? f.bihi[0], im = b(j).replace(/^[وف]?ك(?=ال|..)/, j === f.adat ? "" : "$&").replace(/^ال/, ""), core = x => b(x).replace(/^[وف]?[بلك]?ال/, "");
       let n = 0; if (!/^[وف]?كمثل$/.test(b(f.adat)) && !/^[وف]?كمثل$/.test(b(j))) for (let k = j + 1; k < rows.length && k <= j + 6 && !/^و?مثل$/.test(b(k)); k++) if (/^و(ال)?..+/.test(b(k)) && isNoun(rows[k]) && !/^و(هو|هي|هم|هن|هما|انا|انت|نحن|كم)$/.test(b(k)) && !(/^ك?ال/.test(b(j)) && /[ًٌٍ]/.test(W(k))) && !/^و/.test(lem(k).replace(/[أإآ]/g, "ا"))) n++; else if (n && isVerb(rows[k])) break;
-      if (n >= 2 || this.TERM490.test(im) || im !== "مثل" && !(rows[j + 1] && isNoun(rows[j + 1]) && !/^و/.test(b(j + 1)) && !/^ك?ال/.test(b(j))) && f.mushabbah.some(x => core(x) === im)) { frames.splice(q, 1); continue; }
+      if (n >= 2 || (this.TERM490.test(im) && !(im === "علم" && /عِلْ/.test(W(j) + String(rows[j].lemma || "")))) || /* «كَعِلْمِ الْحُكَمَاءِ» is knowledge, not the proper noun عَلَم */ im !== "مثل" && !(rows[j + 1] && isNoun(rows[j + 1]) && !/^و/.test(b(j + 1)) && !/^ك?ال/.test(b(j))) && f.mushabbah.some(x => core(x) === im)) { frames.splice(q, 1); continue; }
       const beast = x => this.BEAST490.test(core(x)) || this.BEAST490.test(im) && x === j, who = (() => { try { return /propn/.test(String((RootFinder.nounFromCorpus(rows[j].w) || {}).pos || rows[j].pos || "")); } catch (e) { return false; } })();
       if (n || (beast(j) && f.mushabbah.some(beast)) || (who && (f.mushPron || f.mushabbah.some(x => /^(انا|انت|انتم|هو|هي|هم|نحن|رجل|ولد|نبي)$/.test(core(x)))))) f.sure = false; }
     return frames; }
@@ -60036,6 +60039,40 @@ Object.assign(L.en, { lam371Qiyas: "the qiyās gives", lam371Also: "also allowed
 Object.assign(L.tr, { lam371Qiyas: "kıyas şunu verir:", lam371Also: "şu da caiz:", lam371Page: "Lâmiyye, s. {p}", lam371Unless: "mânâ ya da semâî bir kalıp başka demiyorsa",
   lam371MsYes: "Lâmiyye'nin kıyası {shape} (s. {p}) — rivayet edilen masdar uyuyor", lam371MsNo: "Lâmiyye'nin kıyası {shape} (s. {p}) — rivayet edilen masdar semâî olarak başka" });
 /* ==== v371-S END ==== */
+/* ==== v490-LEX BEGIN · the dictionaries before the guess. Which bāb a verb takes is HEARD, not reckoned: al-Miṣbāḥ, Mukhtār al-ṣiḥāḥ, al-Mughrib,
+   Dīwān al-adab … say it, each on its page («مِنْ بَابِ ضَرَبَ»). A root the shelf does not recite was answered by the model's guess alone (right on two
+   of three); now the books are asked first, the guess stands behind them and says whether it agrees. MUJAM490 = root → bābs with one place a voice,
+   built by tools/build_prototype.py from content/rules/mujam380.json (Python: Mujam.bab_table, BabRow). `Mujam490.off = true` gives the old page. */
+class Mujam490 {
+  static off = false;
+  static data(){ return !this.off && typeof MUJAM490 !== "undefined" && MUJAM490 ? MUJAM490 : null; }
+  static key(root){ return (Array.isArray(root) ? root.join("") : String(root || "")).replace(/[\u064b-\u0652\u0670\u0640\s]/g, "").replace(/[أإآؤئ]/g, "ء").replace(/ى/g, "ي"); }
+  /* → [{ bab, places: [{ code, vol, page }] }], the best attested first */
+  static of(root){
+    const d = this.data(), row = d ? d.roots[this.key(root)] : null; if (!row) return [];
+    return row.split(";").map(part => ({ bab: +part[0], places: part.slice(1).split(",").map(x => { const at = x.slice(1).split(":"); return { code: x[0], vol: at.length > 1 ? +at[0] : null, page: +at[at.length - 1] }; }) }));
+  }
+  static cite(p, tr){ const b = this.data().books[p.code]; return `${b[1]}، ${b[0]} ${p.vol ? p.vol + "/" : ""}${p.page}`; }
+  /* the line itself. In the Sarf lab each bāb is a button that sets the table to it */
+  static badge(root, pick){
+    const rows = this.of(root); if (!rows.length) return "";
+    const u = ui(), E = escapeAttr, g = BabModel.predict(root), key = b => BabModel.BAB_KEY[b];
+    const chip = r => { const nm = `<span lang="ar">${BabModel.NAMES[key(r.bab)].ar}</span>`;
+      return pick ? `<button type="button" class="ts-chip mj490-bab" data-mj490="${r.bab}" aria-pressed="${conjState.bab === r.bab}">${nm}</button>` : `<span class="ts-chip mj490-bab">${nm}</span>`; };
+    const line = r => `<li>${chip(r)} <span class="mj490-cite" lang="ar" dir="rtl">${r.places.slice(0, 2).map(p => E(this.cite(p))).join(" · ")}</span></li>`;
+    const at = g ? rows.findIndex(r => key(r.bab) === g.best) : -1, said = at === 0 ? u.mj490Agrees : at > 0 ? u.mj490One : u.mj490Differs;
+    return `<div class="mj490"><div class="mj490-head">📖 ${E(u.mj490Head)}</div><ul>${rows.map(line).join("")}</ul>${rows.length > 1 ? `<small>${E(u.mj490Many)}</small>` : ""}${g ? `<small>${E(said)}</small>` : ""}</div>`;
+  }
+  /* a typed root the shelf has never recited: the table opens on the dictionaries' first bāb, not on the last root's */
+  static pick(root){ const r = this.of(root)[0]; return r ? r.bab : 0; }
+}
+{ const B0 = BabModel.badge; BabModel.badge = function (rootLetters) { let x = ""; try { x = Mujam490.badge(rootLetters, conjState.lab === "sarf"); } catch (e) {} return x + B0.call(this, rootLetters); };
+  const P0 = conjAutoPick; conjAutoPick = function () { P0(); if (conjState.known) return; try { const cls = conjClass(); const b = !cls.err && !cls.rubai && cls.rs ? Mujam490.pick(cls.rs) : 0; if (b) { conjState.form = "I"; conjState.bab = b; } } catch (e) {} }; }
+document.addEventListener("click", e => { const b = e.target && e.target.closest ? e.target.closest("[data-mj490]") : null; if (!b) return; conjState.bab = +b.dataset.mj490; syncConjSeg(); renderConjOut();
+  const again = document.querySelector(`#conjOut [data-mj490="${b.dataset.mj490}"]`); if (again) again.focus(); });
+Object.assign(L.en, { mj490Head: "The dictionaries give this verb:", mj490Many: "More than one bāb is heard, sometimes with another meaning.", mj490Agrees: "The model's guess below is the same.", mj490One: "The model's guess below is one of them, not the best attested.", mj490Differs: "The model's guess below differs; the dictionary is right." });
+Object.assign(L.tr, { mj490Head: "Sözlüklerde bu fiil:", mj490Many: "Birden çok bâb işitilmiştir, bazen mânâ da değişir.", mj490Agrees: "Aşağıdaki model tahmini de aynı.", mj490One: "Aşağıdaki model tahmini bunlardan biri, ama en yaygın olanı değil.", mj490Differs: "Aşağıdaki model tahmini farklı; doğrusu sözlükteki." });
+/* ==== v490-LEX END ==== */
 /* ==== v371-F BEGIN · al-Jāmī's «الفوائد الضيائية» (Molla Câmî on the Kāfiya; CLAUDE.md «v371-F»). Rules the Kāfiya and Jāmī state that the naḥw
    engines lacked, each with its place in research/sources/fawaid-diyaiyya-jami-src.txt; `Fawaid371.off = true` switches them off.
    F1 faKhabar — the fāʾ in the KHABAR of a mubtadaʾ that carries a condition's sense (the Kāfiya «وقد يتضمن المبتدأ معنى الشرط فيصح دخول الفاء

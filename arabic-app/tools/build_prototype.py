@@ -16,6 +16,7 @@ broken input but does not repeat full validation.
 """
 import argparse
 import json
+import sys
 from pathlib import Path
 
 START = "// __DATA_START__"
@@ -355,6 +356,20 @@ def build_shelf_catalog(stories):
              "levelName": st.get("levelName"), "chapters": len(st.get("chapters") or []),
              "sentences": sum(len(c.get("sentences") or []) for c in (st.get("chapters") or [])),
              "published": st.get("published"), "access": st.get("access")} for st in stories]
+
+
+def load_mujam490():
+    """(v490) the bāb of a verb as the classical dictionaries give it (content/rules/mujam380.json): root → bābs with their pages, and the books'
+    names. BabModel asks it before it guesses."""
+    p = ROOT / "content/rules/mujam380.json"
+    if not p.exists():
+        return None
+    sys.path.insert(0, str(ROOT))
+    from qissa_core.core_grammar.sarf.mujam380 import Mujam
+    data = json.loads(p.read_text(encoding="utf-8"))
+    table = Mujam(data).bab_table()
+    used = {x[0] if i else x[1] for row in table.values() for part in row.split(";") for i, x in enumerate(part.split(","))}
+    return {"books": {c: [b["title"], b["author"]] for c, b in data["books"].items() if c in used}, "roots": table}
 
 
 def load_ishtiqaq():
@@ -744,6 +759,7 @@ def main():
         js("STORIES", stories),
         js("GRAMMAR", grammar),
         js("BAB_MODEL", json.loads((ROOT / "content/models/bab_model.json").read_text(encoding="utf-8")) if (ROOT / "content/models/bab_model.json").exists() else None),
+        js("MUJAM490", load_mujam490()),
         # (v379-BAL) the figure model's weight rides only while the page shows its shortlist (FigurePredictor.SHOWN379 in the template) — off since its reading on four held-out balāgha books
         js("FIGURE_MODEL", json.loads((ROOT / "content/models/figure_model.json").read_text(encoding="utf-8")) if figure_shown379() and (ROOT / "content/models/figure_model.json").exists() else None),
         # (wave 136) the IrabModel's weights, fitted by tools/gen_irab_model.js and gated against a fresh fit; the reader

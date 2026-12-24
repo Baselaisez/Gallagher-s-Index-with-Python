@@ -24023,6 +24023,19 @@ On disk the page goes on growing (105.1 MB with the twelve tales), and a build s
 
 ### v488: GitHub has `playwright-core` only
 `package.json` installs `playwright-core`, not `playwright`; this machine has both, so a tool that asks for `playwright` passes here and fails there («Cannot find module 'playwright'», v488's first run, 51 minutes in). Tools and checks use `require('playwright-core')` and pass `executablePath: process.env.CHROMIUM_PATH`. To try GitHub's condition here: a `NODE_PATH` folder that holds `playwright-core` alone.
+## v490 — the dictionaries before the guess (2026-12-24)
+
+- **The store** (`content/rules/mujam380.json`, built by `tools/mujam380.py`). A reading of the twelve books on their own pages found six serious faults of the EXTRACTION, none of the books. They are mended in the builder
+  (`mend`), each with its place: 13 witnesses gave the bāb of another verb of the same article (`NOT_ITS_BAB`); 12 entries of the Dīwān al-adab came out of prose, a verse or a heading (`NOT_A_VERB`: «ولم», «هذه», «ذلك»); the
+  verb that keeps its wāw or yāʾ stood under the hollow one (`SOUND`: عَوِجَ is not عَاجَ, مَيِلَ is not مَالَ); a plural read across «…» was another noun's (no inferred plural is taken from such a quote); 26 unit nouns stood the wrong
+  way round (the lemma is the unit noun, always in ة); an INFERRED preposition is no word on government (one in seven was an adjunct), so none is kept. 11,845 → 11,375 entries, khilāf 157 → 152. The bāb lists are a lower bound:
+  the detector does not see another verb with the same letters.
+- **`Mujam490`** (page) / `Mujam.bab_table`, `BabRow` (Python): root → bābs with one place for each independent voice, 3,294 roots, 27 KB gzipped, a late table (`pubsplit.py` DATA_LATE). `BabModel.badge` shows it before the
+  guess, in the Sarf lab each bāb is a button that sets the table; `conjAutoPick` opens a root the shelf does not recite on the best attested bāb (it used to keep the LAST root's). The shelf's own verb still comes first and
+  is not touched. Why a look-up and not more training rows: as teachers the dictionaries gave no proven gain (+0.45 points, interval −1.24 to 2.12; `tools/ml/bab_mujam380.py`), as a look-up they answer 1,074 of the 1,433 roots
+  that were guesses. Off: `Mujam490.off`. Check `v490-LEX`; `test_mujam380.py`.
+- What a dictionary says of a bāb is no word on the MEANING: «قَشَرَ» and «قَشِرَ» are two verbs. The line says so where there is more than one.
+
 ## v380-AMIL — the word's governor is read from the clause about the word (2026-12-23)
 `AmilEngine.word / pairs` (reader.html, block `v380-AMIL`; twin `qissa_core/core_grammar/nahw/amil.py`) tell a card, the ʿibāra game and the reason ladder which word puts another in its case. The older reading looked for «فاعل» or «مفعول» anywhere in the iʿrāb line, so «وَحَضَرَ فِعْلٌ … وَالْهَاءُ … مَفْعُولٌ بِهِ» made the VERB the object of the verb before it.
 - **Now**: only the clause about the word itself counts. A verb is never another verb's doer or object. The khabar, the mubtadaʾ and a raised muḍāriʿ have the abstract governor (Iẓhār, the maʿnawī governors). Where the line does not say which word governs, the answer is «not clear», never the nearest verb.

@@ -118,9 +118,21 @@ class StoreTest(unittest.TestCase):
             for f in e.facts:
                 self.assertTrue(f.witnesses, (e.lemma, f.kind))
 
-    def test_not_wired_into_the_page(self):
-        self.assertFalse(STORE.name.endswith(".cites.json"))
-        self.assertNotIn("mujam380", (ROOT / "tools/build_prototype.py").read_text(encoding="utf-8"))
+    def test_the_table_the_page_reads(self):
+        """(v490) root → bābs with one place a voice; every row says what the store says, and only what an author states or vowels"""
+        table = self.m.bab_table()
+        self.assertGreater(len(table), 3200)
+        self.assertEqual(table["عوج"].split(";")[0][:7], "4M2:435")
+        rows = M.BabRow.read(table["قشر"])                     # Miṣbāḥ 2:503 «مِنْ بَابَيْ ضَرَبَ وَقَتَلَ»
+        self.assertEqual({r.bab for r in rows[:2]}, {1, 2})
+        self.assertEqual(rows[0].places[0], ("M", 2, 503))
+        self.assertTrue(rows[0].agreed)
+        for root, text in table.items():
+            said = {f.value: {(w.source.code, w.vol, w.page) for w in f.witnesses if w.how != "inferred"} for e in self.m.verbs(root) for f in e.of("bab")}
+            for r in M.BabRow.read(text):
+                everywhere = set().union(*({(w.source.code, w.vol, w.page) for w in f.witnesses if w.how != "inferred"} for e in self.m.verbs(root) for f in e.of("bab") if f.value == str(r.bab)))
+                self.assertLessEqual(set(r.places), everywhere, root)
+                self.assertIn(str(r.bab), said, root)
 
 
 class RulesTest(unittest.TestCase):

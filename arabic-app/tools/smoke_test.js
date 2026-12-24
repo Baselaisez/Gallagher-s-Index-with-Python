@@ -17439,6 +17439,17 @@ if (!CHROME) {
     if (!r.unknownShelf && /learn-badge-shelf/.test(r.unknown)) bad.push('a root the shelf does not recite gets the guess alone');
     if (bad.length) throw new Error(bad.join(' ;; '));
   });
+  await check('v490-LEX — the dictionaries before the guess: a typed root the shelf does not recite opens the Sarf lab on the bāb al-Miṣbāḥ and Mukhtār name, with book and page; the other bābs are buttons; the model\'s guess stands behind and says whether it agrees; a root no dictionary has gets the guess alone; the shelf\'s own answer is untouched', async () => {
+    const r = await page.evaluate(() => { const M = Mujam490, was = { ...conjState }, o = {}; const plain = h => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+      try { o.n = Object.keys(M.data().roots).length; o.bad = Object.keys(M.data().roots).filter(k => { const w = M.of(k); return k.length !== 3 || !w.length || w.some(x => !BabModel.BAB_KEY[x.bab] || !x.places.length || x.places.some(p => !M.data().books[p.code] || !(p.page > 0))); }).length;
+        o.first = ['عوج', 'أبق', 'ميل'].map(k => (M.of(k)[0] || {}).bab); o.hamza = JSON.stringify(M.of('أ ب ق')) === JSON.stringify(M.of('ءبق'));
+        o.none = M.badge('ظظظ') === '' && /learn-badge/.test(BabModel.badge('ظظظ')); o.shelf = M.of('كتب').length > 0 && !/mj490/.test(BabModel.labBadge('كتب'));
+        conjState.lab = 'sarf'; conjState.root = 'ق ش ر'; conjState.form = 'I'; conjState.bab = 5; openConjugator(); const B = () => [...document.querySelectorAll('#conjOut [data-mj490]')];
+        o.opened = conjState.bab; o.cite = plain((document.querySelector('#conjOut .mj490') || { innerHTML: '' }).innerHTML); o.guess = document.querySelectorAll('#conjOut .learn-badge').length;
+        const line0 = document.querySelector('#conjOut .bab-line').textContent; B()[1].click(); o.moved = conjState.bab !== o.opened && document.querySelector('#conjOut .bab-line').textContent !== line0; o.pressed = B().map(b => b.getAttribute('aria-pressed')).join();
+        M.off = true; o.off = !/mj490/.test(BabModel.badge('قشر')); } finally { M.off = false; Object.assign(conjState, was); closeSheet(); } return o; });
+    if (r.n < 3200 || r.bad || r.first.join() !== '4,2,2' || !r.hamza || !r.none || !r.shelf || ![1, 2].includes(r.opened) || !/المصباح المنير 2\/503/.test(r.cite) || r.guess !== 1 || !r.moved || r.pressed !== 'false,true,false' || !r.off) throw new Error(JSON.stringify(r).slice(0, 900));
+  });
   // <<< v334-C
   await check('v334-S — the naive-Bayes taggers score a word from one table per model and return the per-label loop\'s numbers to the digit (the trained model and a fold\'s); their held-out grades run in slices and equal the whole run; the Jumla lab fills its grade line with no long task', async () => {
     const r = await page.evaluate(async () => {

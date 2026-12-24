@@ -31,6 +31,9 @@ HOW: Mapping[str, str] = {"": "stated", "v": "vowels", "i": "inferred"}
 #: the kinds in which two values exclude one another; in every other kind (plural, maṣdar …) a second value is only a second form
 EXCLUSIVE: FrozenSet[str] = frozenset({"bab", "trans", "gender", "maqsur_mamdud", "diptote"})
 
+#: which book the page names first: the two that name the model verb («مِنْ بَابِ …») before those that only list the verb under its bāb
+PAGE_ORDER = "MRGSFHDTBNWQ"
+
 _MARKS = "\u064b-\u0652\u0670"
 _UNIT = re.compile(f"([ء-ي])([{_MARKS}]*)")
 _REF = re.compile(r"([A-Z])(?:(\d+):)?(\d+)(?:-(\d+))?([vi]?)(~?)$")
@@ -307,5 +310,47 @@ class Mujam:
     def pairs(self, root: str) -> Tuple[Pair, ...]:
         return tuple(p for p in self._pairs if root_of(p.root) == root_of(root))
 
+    def bab_table(self) -> Dict[str, str]:
+        """(v490) What the page looks up before its model guesses: a three-letter root → its bābs, the best attested first, each with one place for
+        every voice that states it (or prints its vowels). «عوج» → «4M2:435,R220,D3:414;1R221,D3:390»; read back by ``BabRow.read``."""
+        found: Dict[str, Dict[str, List[Witness]]] = {}
+        for e in self.entries:
+            root = root_of(e.root)
+            if e.pos != "verb" or len(root) != 3:
+                continue
+            for f in e.of("bab"):
+                found.setdefault(root, {}).setdefault(f.value, []).extend(w for w in f.witnesses if w.how != "inferred")
+        out: Dict[str, str] = {}
+        for root in sorted(found):
+            rows = []
+            for value, ws in found[root].items():
+                places: Dict[str, str] = {}
+                for w in sorted(ws, key=lambda w: (w.how != "stated", PAGE_ORDER.find(w.source.code), w.vol or 0, w.page)):
+                    places.setdefault(w.source.voice, f"{w.source.code}{f'{w.vol}:' if w.vol else ''}{w.page}")
+                if places:
+                    rows.append((-len(places), int(value), value + ",".join(sorted(places.values(), key=lambda x: PAGE_ORDER.find(x[0])))))
+            if rows:
+                out[root] = ";".join(r[2] for r in sorted(rows))
+        return out
 
-__all__ = ["Answer", "Entry", "Fact", "Lahn", "Mujam", "Pair", "Source", "Witness", "bare", "compatible", "claims", "disagree", "root_of", "units", "without_article"]
+
+@dataclass(frozen=True)
+class BabRow:
+    """One bāb of the page's table with its places."""
+
+    bab: int
+    places: Tuple[Tuple[str, Optional[int], int], ...]
+
+    @property
+    def agreed(self) -> bool:
+        return len(self.places) > 1
+
+    @classmethod
+    def read(cls, text: str) -> Tuple["BabRow", ...]:
+        def place(x: str) -> Tuple[str, Optional[int], int]:
+            vol, _, page = x[1:].rpartition(":")
+            return x[0], int(vol) if vol else None, int(page)
+        return tuple(cls(int(part[0]), tuple(place(x) for x in part[1:].split(","))) for part in text.split(";") if part)
+
+
+__all__ = ["Answer", "BabRow", "Entry", "Fact", "Lahn", "Mujam", "Pair", "Source", "Witness", "bare", "compatible", "claims", "disagree", "root_of", "units", "without_article"]
