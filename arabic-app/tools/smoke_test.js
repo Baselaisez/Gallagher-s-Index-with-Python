@@ -27780,6 +27780,12 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       Kind380.off = true; if (/نِيَابَةً/.test(L(A(E), 3))) bad.push('the switch'); Kind380.off = false; return bad; });
     if (r.length) throw new Error(r.slice(0, 12).join(' | '));
   });
+  await check('v380-QWD lisan — «لِسَانِي» is لِسَان and the speaker\'s ي, also when the lexicon learns the manqūṣ «سَانٍ»; «بِسَانِي» is still the manqūṣ behind its letter', async () => {
+    const r = await page.evaluate(() => { const bad = [], m = RootFinder.nounIndex(), had = m.get('ساني'), L = w => (RootFinder.nounFromCorpus(w) || {}).lemma || '', clr = () => RootFinder._nfcMemo136.clear();
+      m.set('ساني', { lemma: 'سَانٍ', pos: 'noun', root: 'س ن و' }); clr(); for (const w of ['لِسَانِي', 'لساني']) if (stripAr(L(w)) !== 'لسان') bad.push(w + ': ' + L(w)); if (stripAr(L('بِسَانِي')) !== 'سان') bad.push('بِسَانِي: ' + L('بِسَانِي'));
+      RootFinder.offLisan380 = true; clr(); if (stripAr(L('لِسَانِي')) !== 'سان') bad.push('the switch: ' + L('لِسَانِي')); RootFinder.offLisan380 = false; if (had) m.set('ساني', had); else m.delete('ساني'); clr(); return bad; });
+    if (r.length) throw new Error(r.join(' | '));
+  });
   await check('v379-QWD keep — vowels nobody decided do not take a verb\'s meaning away: the verb the shelf uses twice as often keeps it («يفرح المؤمنون»), «قدمت من البصرة» says nothing on فَعَّلَ, «لم يحول» is no hollow verb; the written «يُصْلِحُ» is Form IV always; known misses, bare only: «يصلح» beside «يفسد», «عد عن ذا»', async () => {
     const r = await page.evaluate(() => { const bad = [], N = x => String(x || '').normalize('NFC'), L = (s, k, m) => { const v = DabtEngine.vowel(N(s), m || 'full'); return N(FahmEngine.word(v.rows[k], v.words[k], k, v.rows).lemma); };
       for (const [s, k, w, m] of [['ويومئذ يفرح المؤمنون بنصر الله', 1, 'فَرِحَ'], ['قدمت من البصرة فلقيت اويسا', 0, 'قَدِمَ'], ['ولم يحول ولم يغيروا', 1, 'حَوَّلَ'], ['إِنَّ قَلِيلَهُ يُصْلِحُ وَكَثِيرَهُ يُفْسِدُ', 2, 'أَصْلَحَ', 'endings'], ['يُصْلِحُ الرَّجُلُ الْبَابَ', 0, 'أَصْلَحَ', 'endings']]) if (L(s, k, m) !== N(w)) bad.push(s + ': ' + L(s, k, m));

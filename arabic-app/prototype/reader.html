@@ -14052,6 +14052,8 @@ class RootFinder {
       // a ب/ك/ل peeled off a word may not land on a PARTICLE: no jarr letter
       // enters on a harf, so كُلُّهُمْ is never كَ + لَهُمْ — the kaf is radical
       if (viaBKL.has(t) && /^(part|prep|conj)/.test(hit.pos || "")) continue;
+      /* (v380-QWD) «لِسَانِي» is لِسَان and the speaker's ي, never لِـ + the manqūṣ «سَانٍ»: where the word less its ي is a noun owned whole, its first letter is a radical */
+      if (viaBKL.has(t) && /ي$/.test(raw) && /ٍ$/.test(String(hit.lemma || "").split(/[()\s]/)[0].normalize("NFC")) && !this.offLisan380) { const s380 = raw.slice(0, -1), n380 = s380.length >= 3 && m.get(s380); if (n380 && !/verb|part|prep|conj|pron/.test(n380.pos || "") && stripAr(String(n380.lemma || "").split(/[()\s]/)[0]).replace(/[^ء-ي]/g, "") === s380 && this._agree193(word, n380.lemma) !== false) return n380; }
       if (hit.alts && /ٍ/.test((word || "").normalize("NFC")) && !/ٍ/.test(String(hit.lemma || "").split(/[()\s]/)[0])) { const a = hit.alts.find(x => /ٍ/.test(String(x.lemma || "").split(/[()\s]/)[0])); if (a) return a; }   // (wave 20u) only when the key's own word is no manqus (جَار vs جَارٍ; رَاضٍ keeps its entry)   // (wave 20r) نَهْرٌ جَارٍ: the written kasratan is the manqus lemma's
       if (/[َُِ]/.test((word || "").normalize("NFC"))) {   /* (wave 54sh: also with no alternates, so the shadda test below may pass the key over) */   /* (wave 27j) قِسْمَانِ is قِسْم, not the oath قَسَم: the marks the page writes pick the homograph */
         const units = x => { const o = []; for (const ch of String(x || "").normalize("NFC")) { if (/[ء-ي]/.test(ch)) o.push([ch, ""]); else if (o.length && /[َُِّْ]/.test(ch)) o[o.length - 1][1] += ch; } return o; };
