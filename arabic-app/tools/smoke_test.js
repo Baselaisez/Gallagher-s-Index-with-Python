@@ -7988,7 +7988,7 @@ if (!CHROME) {
         tagged: toks.filter(t => (t.grammar || []).includes('aqsam-al-qasr')).length,
         jumal: ch.sentences.map(s => (s.jumal || []).length),
         k1: kindOf(q1), k2: kindOf(q2), k3: kindOf(q3),
-        n0: q0.length, nGuard: qGuard.length,
+        n0: q0.length, nGuard: qGuard.map(f => [f.maqsur, f.alayh].map(x => (x || []).join('+')).join('|')).join(';'),
         docN: Object.keys(QasrEngine.DOC).length,
         maHouse: maHouse && maHouse.kind,
         maManar: maManar && maManar.kind,
@@ -8011,8 +8011,9 @@ if (!CHROME) {
     if (!/الْمَوْصُوفِ عَلَى الصِّفَةِ/.test(r.k3 || ''))
       throw new Error('مَا زَيْدٌ إِلَّا كَاتِبٌ: the propn before the illa is the mawsuf: ' + r.k3);
     if (r.n0 !== 0) throw new Error('a plain jumla opens no qasr frame: ' + r.n0);
-    if (r.nGuard !== 0)
-      throw new Error('the illa pairs with the NEAREST negation — the Manar definitional frame opens none: ' + r.nGuard);
+    // (v379-BAL) before: no frame at all. The sentence IS a qasr by its «لَا … إِلَّا»; what must not happen is the pairing with «مَا»: one frame, its limbs after the nearest negation
+    if (r.nGuard !== '6+7|9')
+      throw new Error('the illa pairs with the NEAREST negation — one frame, «يُنَالُ الْمُرَادُ» confined to «بِالطَّلَبِ», nothing from the Manar «مَا»: ' + r.nGuard);
     if (r.docN < 8) throw new Error('the QasrEngine doctrine table: ' + r.docN);
     if (r.maHouse !== 'particle')
       throw new Error('مَا فِي الدَّارِ: the frame ma is the negation, a particle: ' + r.maHouse);
@@ -27965,7 +27966,7 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
       o.miss = miss; localStorage.removeItem('qissa-like379'); for (const l of [1, 2, 4]) { state.myLevel = l; openGames(); const b = document.getElementById('lk379Hub'); o['l' + l] = !!b && b.getBoundingClientRect().height >= 44; }
       document.getElementById('lk379Hub').click(); o.path = document.querySelectorAll('.il-path [data-lk]').length; Like379.play('parca'); let g = 0; while (!X.over() && g++ < 40) { if (document.querySelector('.sheet.show [data-o]')) X.tap(X.ok()); X.next(); }
       const e = Like379.data().sentences[Like379.data().steps[1].end.s]; document.getElementById('il379Story').click(); await w(600); o.story = !!CUR && CUR.id === e.st && !document.querySelector('.sheet.show'); return o; });
-    if (r.bad.length || r.miss < 40 || r.l1 || !r.l2 || !r.l4 || r.path !== 3 || !r.story) throw new Error(JSON.stringify(r));
+    if (r.bad.length || r.miss < 40 || r.l1 || !r.l2 || !r.l4 || r.path !== 5 || !r.story) throw new Error(JSON.stringify(r));
   });
   await check('v379-BAL — a likeness and a metaphor are said by their books\' conditions: the tool, the image, the proof; a lion that is a lion, a king\'s sun, «towards Mecca», «a good loan» are none; what only fits says «possible»; each rule has its off-switch', async () => {
     const r = await page.evaluate(() => { const bad = [], ts = t => TashbihEngine.readText(t).frames, mj = t => MajazEngine.readText(t).frames.filter(f => ['istiara', 'makniyya'].includes(f.kind));
