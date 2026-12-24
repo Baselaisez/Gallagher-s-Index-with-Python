@@ -1,0 +1,15 @@
+--- a/arabic-app/prototype/reader.html
++++ b/arabic-app/prototype/reader.html
+@@ -3841,4 +3841,5 @@
+ .rv344-sw::after { right: 21px; width: 20px; height: 20px; margin-top: -10px; background: var(--panel); } .rv344-sw.on::after { transform: translateX(18px); }
+ @media (prefers-reduced-motion: no-preference) { .rv344-sw::after { transition: transform var(--dur-fast) var(--ease); } }
++.review-nudge { display: flex; align-items: center; gap: var(--s2); border: 0; border-radius: var(--r-sm); padding: 0 var(--s1); margin: var(--s1) 0 var(--s2); } .review-nudge svg { width: 20px; height: 20px; flex: none; } .review-nudge svg:last-child { width: 16px; height: 16px; margin-inline-start: auto; }
+ /* ==== v380-DES END ==== */
+ </style>
+@@ -6635,5 +6636,5 @@
+     const nudge = document.createElement("button");
+     nudge.className = "review-nudge";
+-    nudge.textContent = "\u{1F514} " + ui().reviewNudge.replace("{n}", due);
++    nudge.innerHTML = IconSet.svg("deck", false) + `<span>${ui().reviewNudge.replace("{n}", due)}</span>` + IconSet.svg("chev", false);
+     nudge.addEventListener("click", openDeck);
+     storyEl.appendChild(nudge);

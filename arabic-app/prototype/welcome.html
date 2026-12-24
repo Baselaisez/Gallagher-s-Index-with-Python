@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Qissa — Arapça kademeli okuma</title>
 <meta name="description" content="Klasik İslâmî metinler, seviyelere göre; her kelimede medrese usûlü i'râb. Classical Islamic texts, graded by level, with madrasah grammar on every word.">
-<meta name="theme-color" content="#0f5c4a">
+<meta name="theme-color" content="#0C736C">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
 <link rel="icon" href="icons/favicon.svg" sizes="any" type="image/svg+xml">
@@ -17,14 +17,14 @@
      which the Home-Screen icon opens directly (manifest start_url). No external fonts, scripts or trackers. -->
 <style>
   :root {
-    --bg: #faf6ef; --card: #ffffff; --ink: #1d2a26; --muted: #5d6b66; --line: #e5ddcf;
-    --brand: #0f5c4a; --brand-ink: #ffffff; --accent: #b8862b; --ok: #1f7a4d;
+    --bg: #FAF6EE; --card: #FFFDF7; --ink: #22303A; --muted: #5A6B76; --line: #E4DCCB;
+    --brand: #0C736C; --brand-ink: #ffffff; --accent: #B8862F; --ok: #2E7D46;
     color-scheme: light;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #101716; --card: #17211f; --ink: #e9efe9; --muted: #a3b2ac; --line: #2a3734;
-      --brand: #3fa98a; --brand-ink: #0c1412; --accent: #d9ad57; --ok: #5cc28d; color-scheme: dark;
+      --bg: #0E131D; --card: #161D2B; --ink: #EEE8DA; --muted: #9BA3B4; --line: #283247;
+      --brand: #E2B65C; --brand-ink: #1B1404; --accent: #E2B65C; --ok: #6CC3A6; color-scheme: dark;
     }
   }
   * { box-sizing: border-box; }
@@ -44,7 +44,7 @@
   .lead { color: var(--muted); margin: 0 auto; max-width: 28rem; }
   .open { display: block; width: 100%; margin: 1.5rem 0 .6rem; padding: 1rem 1.25rem; border: 0; border-radius: 14px;
           background: var(--brand); color: var(--brand-ink); font: inherit; font-size: 1.15rem; font-weight: 700; text-align: center;
-          text-decoration: none; cursor: pointer; box-shadow: 0 6px 18px rgba(15, 92, 74, .22); }
+          text-decoration: none; cursor: pointer; box-shadow: 0 6px 18px rgba(12, 115, 108, .22); }
   .open:active { transform: translateY(1px); }
   .prep { font-size: .9rem; color: var(--muted); text-align: center; min-height: 2.2rem; }
   .bar { height: 6px; background: var(--line); border-radius: 999px; overflow: hidden; margin: .35rem auto 0; max-width: 18rem; }
@@ -52,8 +52,11 @@
   .prep.done { color: var(--ok); }
     .lang button:focus-visible, .open:focus-visible, summary:focus-visible, .prep button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .prep button { min-height: 44px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; border-radius: 999px; padding: .3rem .9rem; cursor: pointer; }
-  .feats { display: grid; grid-template-columns: 1fr; gap: .6rem; margin: 1.5rem 0; padding: 0; list-style: none; }
-  .feats li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .75rem .9rem; }
+  .feats { display: grid; grid-template-columns: 1fr; margin: 1.5rem 0; padding: 0; list-style: none; }
+  .feats li { border-top: 1px solid var(--line); padding: .75rem 0; }
+  .demo { margin: 1.5rem 0; padding: 1rem; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+  .demo .ar { font-size: 1.6rem; line-height: 2.1; color: var(--ink); } .demo mark { background: var(--brand); color: var(--brand-ink); border-radius: 6px; padding: 0 .12em; }
+  .demo p { margin: 0; color: var(--muted); font-size: .92rem; } .demo p + p { margin-top: .5rem; } .demo .w { display: block; font: 400 1.25rem/1.8 "Noto Naskh Arabic", "Geeza Pro", serif; color: var(--brand); border-top: 1px solid var(--line); padding-top: .5rem; }
   .feats b { display: block; }
   .feats span { color: var(--muted); font-size: .92rem; }
   h2 { font-size: 1.1rem; margin: 2rem 0 .6rem; }
@@ -69,7 +72,7 @@
   .note a { color: var(--muted); display: inline-block; padding: .75rem .25rem; }
   /* the language switch outranks every layout rule: the other language's elements are never shown */
   html:not([lang="tr"]) [data-l="tr"], html:not([lang="en"]) [data-l="en"] { display: none !important; }
-  @media (min-width: 560px) { .feats { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 560px) { .feats li { display: grid; grid-template-columns: 11rem 1fr; gap: 0 1rem; } }
   @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
 </style>
 </head>
@@ -85,7 +88,7 @@
 
   <section class="hero">
     <p class="ar" lang="ar">قِصَّة</p>
-    <h1 data-l="tr">Arapçayı metnin içinde öğrenin</h1>
+    <h1 data-l="tr">Arapçayı metnin içinde öğren</h1>
     <h1 data-l="en">Learn Arabic inside the text</h1>
     <p class="lead" data-l="tr">Klasik İslâmî metinler, başlangıçtan ileri seviyeye; her kelimede medrese usûlüyle i'râb, sarf ve belâgat.</p>
     <p class="lead" data-l="en">Classical Islamic texts from beginner to master level, with madrasah iʿrāb, ṣarf and balāgha on every word.</p>
@@ -99,18 +102,22 @@
     </div>
   </section>
 
+  <div class="demo">
+    <p class="ar" lang="ar">كَانَ أَسَدٌ كَبِيرٌ <mark>نَائِمًا</mark> تَحْتَ شَجَرَةٍ فِي الْغَابَةِ</p>
+    <p data-l="tr">Büyük bir aslan ormanda bir ağacın altında uyuyordu.</p><p data-l="en">A big lion was asleep under a tree in the forest.</p>
+    <p><b class="w" lang="ar" dir="rtl">خَبَرُ كَانَ مَنْصُوبٌ بِالْفَتْحَةِ.</b></p>
+    <p data-l="tr">Kâne'nin haberi, mansûb.</p><p data-l="en">The predicate of كَانَ, in nasb.</p>
+  </div>
+
   <ul class="feats">
     <li><b data-l="tr">Hikâyeler ve klasik metinler</b><b data-l="en">Stories and classical texts</b>
       <span data-l="tr">Siyer, Zehebî'nin Siyer'i, Tenûhî, Muallakalar ve daha fazlası — altı seviye.</span>
       <span data-l="en">Prophets' stories, al-Dhahabī's Siyar, al-Tanūkhī, the Muʿallaqāt and more — six levels.</span></li>
-    <li><b data-l="tr">Her kelimede i'râb</b><b data-l="en">Iʿrāb on every word</b>
-      <span data-l="tr">Bir kelimeye dokunun: görevi, i'râbı, kökü ve vezni — Arapça, Türkçe, İngilizce.</span>
-      <span data-l="en">Tap a word: its role, case, root and pattern — in Arabic, Turkish and English.</span></li>
     <li><b data-l="tr">Atölye</b><b data-l="en">The Atölye</b>
       <span data-l="tr">Sarf, i'lâl, i'râb, belâgat ve aruz laboratuvarları; İzzî, Merâh, Şuzûr ve Telhîs'ten.</span>
       <span data-l="en">Labs for ṣarf, iʿlāl, iʿrāb, balāgha and ʿarūḍ, fed from ʿIzzī, Marāḥ, Shudhūr and the Talkhīṣ.</span></li>
     <li><b data-l="tr">İnternetsiz çalışır</b><b data-l="en">Works offline</b>
-      <span data-l="tr">Bir kez yüklendikten sonra bağlantı gerekmez; ilerlemeniz cihazınızda kalır.</span>
+      <span data-l="tr">Bir kez yüklendikten sonra bağlantı gerekmez; ilerlemen cihazında kalır.</span>
       <span data-l="en">After one full load no connection is needed; your progress stays on your device.</span></li>
   </ul>
 
@@ -120,8 +127,8 @@
   <details id="ios">
     <summary><span data-l="tr">iPhone / iPad</span><span data-l="en">iPhone / iPad</span></summary>
     <ol data-l="tr">
-      <li>Bu sayfayı <b>Safari</b> ile açın.</li>
-      <li>Alttaki <b>Paylaş</b> düğmesine dokunun (yukarı oklu kare).</li>
+      <li>Bu sayfayı <b>Safari</b> ile aç.</li>
+      <li>Alttaki <b>Paylaş</b> düğmesine dokun (yukarı oklu kare).</li>
       <li><b>Ana Ekrana Ekle</b> → <b>Ekle</b>.</li>
       <li>Ana ekrandaki Qissa simgesi uygulamayı doğrudan, tam ekran açar.</li>
     </ol>
@@ -136,9 +143,9 @@
   <details id="android">
     <summary><span data-l="tr">Android / Samsung</span><span data-l="en">Android / Samsung</span></summary>
     <ol data-l="tr">
-      <li>Bu sayfayı <b>Chrome</b> veya <b>Samsung Internet</b> ile açın.</li>
-      <li>Menüden (⋮ veya ≡) <b>Uygulamayı yükle</b> ya da <b>Ana ekrana ekle</b>'yi seçin<span class="inst" hidden> — veya aşağıdaki düğmeye dokunun</span>.</li>
-      <li>Test kullanıcılarına gönderilen <b>APK</b> dosyası da aynı uygulamadır; ikisinden birini kurmanız yeterli.</li>
+      <li>Bu sayfayı <b>Chrome</b> veya <b>Samsung Internet</b> ile aç.</li>
+      <li>Menüden (⋮ veya ≡) <b>Uygulamayı yükle</b> ya da <b>Ana ekrana ekle</b>'yi seç<span class="inst" hidden> — veya aşağıdaki düğmeye dokun</span>.</li>
+      <li>Test kullanıcılarına gönderilen <b>APK</b> dosyası da aynı uygulamadır; ikisinden birini kurman yeterli.</li>
     </ol>
     <ol data-l="en">
       <li>Open this page in <b>Chrome</b> or <b>Samsung Internet</b>.</li>

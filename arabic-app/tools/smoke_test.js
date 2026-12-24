@@ -210,6 +210,12 @@ if (!CHROME) {
     await page.locator('.grade-row .grade[data-q="good"]').click();
     const txt = await page.locator('.empty').textContent();
     if (!txt.includes('Next review')) throw new Error('no next-review text: ' + txt);
+    // (v380-DES) the deck's end stands above its numbers: what was done, what comes, one way on
+    const end380 = await page.evaluate(() => { const y = q => { const e = sheetInner.querySelector(q); return e ? e.getBoundingClientRect().top : -1; }; return { h: (sheetInner.querySelector('.done380 h3') || {}).textContent, first: y('.done380') > 0 && y('.done380') < y('.daily'), go: !!document.getElementById('deckGo380'), star: !!sheetInner.querySelector('.done380 .star378') }; });
+    if (end380.h !== "Today's review is done" || !end380.first || !end380.go || !end380.star) throw new Error('the deck\'s end: ' + JSON.stringify(end380));
+    // (v380-DES 11) a card pressed «again» comes back today: the day is not called done and wears no star
+    const back380 = await page.evaluate(() => { const c = JSON.parse(JSON.stringify(state.deck[0])); c.srs.due = Date.now() + 1000; const h = Done380.html(c); return h.includes(ui().dkDone380) || h.includes('star378'); });
+    if (back380) throw new Error('the deck calls the day done while a card is still to come back today');
     if (!(await page.locator('#deckCount').isHidden())) throw new Error('badge should hide when nothing due');
     // A first Good seeds the machine-learned initial stability: w[2] ≈ 3.7,
     // so the card is due in about four days — not SM-2's fixed one day.
@@ -12793,6 +12799,9 @@ if (!CHROME) {
       out.hero = !!document.querySelector('.sheet.show .pg-hero');
       out.week = document.querySelectorAll('.sheet.show .pg-week > span').length;
       out.bars = document.querySelectorAll('.sheet.show #pgXp .pg-bars > span').length;
+      { const i = document.querySelector('.sheet.show #pgXp .pg-bars .today i'), was = i && i.style.height; if (i) { i.style.height = '100%'; out.barPx = i.getBoundingClientRect().height; i.style.height = was; } }
+      document.querySelectorAll('.sheet.show .pg-week > span')[3].classList.add('hit');   // a day read stands on one line with the others
+      out.wkTops = new Set([...document.querySelectorAll('.sheet.show .pg-week i')].map(i => Math.round(i.getBoundingClientRect().top))).size;   // (v380-DES) a full bar is seen: it was 0 px high
       out.path = document.querySelectorAll('.sheet.show #pgPath .pg-path > span').length;
       out.badges = document.querySelectorAll('.sheet.show .pg-badges > span').length;
       out.gridTiles = document.querySelectorAll('.sheet.show .stat-tile b').length;
@@ -12808,6 +12817,7 @@ if (!CHROME) {
     if (r.xp.join() !== '9,9,2' || !r.xpRestored) throw new Error('XP ledger: earn 3 + hit 5 + miss 1 = 9, two answers: ' + JSON.stringify(r));
     if (!r.task || !r.taskOutside || !r.reco || !r.recoPlayable) throw new Error('hub: ' + JSON.stringify(r));
     if (!r.hero || r.week !== 7 || r.bars !== 7 || r.path !== 6 || r.badges !== 8 || r.gridTiles !== 6) throw new Error('progress: ' + JSON.stringify(r));
+    if (!(r.barPx > 40) || r.wkTops !== 1) throw new Error('the week is not seen as it was read: ' + JSON.stringify(r));
     if (r.dots !== 5 || !r.autoDot) throw new Error('reading sheet theme dots: ' + JSON.stringify(r));
   });
   await check('wave 80 — the design package, part II: Listen raises the player pill with the sentence count, next and previous move the reading, stop lowers it; the word sheet leads with the meaning in the reader\'s language', async () => {
