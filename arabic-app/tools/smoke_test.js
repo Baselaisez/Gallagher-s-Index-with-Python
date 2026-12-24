@@ -4956,8 +4956,15 @@ if (!CHROME) {
       .every(b => { const d = sarfDerive(nakilClass({ root }), b.dataset.nform,
         Number(b.dataset.nbab)); return !!(d && d.ok); }), picked.root);
     if (!allOk) throw new Error('a row is a button but the conjugator cannot build it');
+    // (v488) on GitHub this tap once opened nothing in 10 s (run 51505049039; the same code passed in three other runs, 535 tries here lost none): the cause is
+    // NOT known. The check asks what it always asked; if it happens again the error says where the tap went and what the sheet did meanwhile.
+    await page.evaluate(() => { const m = window.__nak488 = [], T = () => Math.round(performance.now()), on = e => m.push([T(), e.type, String(e.target.className || e.target.tagName).slice(0, 24) + '#' + (e.target.id || ''), e.clientX, e.clientY]);
+      const o = new MutationObserver(l => l.forEach(x => { if (x.addedNodes.length + x.removedNodes.length) m.push([T(), String(x.target.id || x.target.className || x.target.tagName).slice(0, 24), x.addedNodes.length, x.removedNodes.length]); })); o.observe(document.getElementById('sheetInner'), { childList: true, subtree: true });
+      for (const k of ['mousedown', 'mouseup', 'click']) document.addEventListener(k, on, true); window.__nakEnd = () => { o.disconnect(); for (const k of ['mousedown', 'mouseup', 'click']) document.removeEventListener(k, on, true); }; });
     await page.locator('.nakil-go').nth(6).click();
-    await page.waitForSelector('.nakil-head .nk-form', { timeout: 10000 });
+    try { await page.waitForSelector('.nakil-head .nk-form', { timeout: 10000 }); }
+    catch (e) { throw new Error('the tapped bab did not open: ' + JSON.stringify(await page.evaluate(() => ({ pick: sarfNakilPick, tense: sarfTense, body: document.body.className, rows: document.querySelectorAll('.nakil-go').length, seen: window.__nak488.slice(-20) })))); }
+    finally { await page.evaluate(() => window.__nakEnd()); }
     const shown = await page.locator('.lemma').last().innerText();
     if (!shown.trim()) throw new Error('the opened bab shows no lemma');
     const tenses = await page.locator('[data-ntense]').count();
