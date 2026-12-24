@@ -43,4 +43,15 @@ Her satırda **A = şu anda yazılı olan**, **B = diğer vecih**. Numaranın ya
 | 24 | K10, 9. | Kitapta Dimne zindanda öldürülür. | «Zindanda öldü» denildi, künyede açıklandı. | Kitaptaki gibi söylensin. |
 | 25 | Adam ile Hırsız, 8. | «الْعِلْمُ شَجَرَةٌ، وَالْعَمَلُ ثَمَرُهَا» kitabın fikridir, sözü bizimdir. | Hikâyenin sonunda kalsın. | Çıkarılsın. |
 
+## 4. Yeni on iki tekil hikâye (379. tur)
+
+| No | Hikâye, cümle | Metin | A (yaptığımız) | B |
+|---|---|---|---|---|
+| 26 | Koç ile Köpek, 3. | **مَا** هَذَا الْكَلْبُ؟ | mâ mübtedâ, hâzâ haber, el-kelbu bedel | mâ öne alınmış haber, hâzâ mübtedâ |
+| 27 | Fare ile Kedi, 3. ve 4. | رَأَى السِّنَّوْرَ **فِي الشَّبَكَةِ** | «رأى» fiiline müteallik | mahzûf hâle müteallik |
+| 28 | Fare ile Kedi, 11. | أَنَا **أُحِبُّكَ** مِنْ بَعِيدٍ | kitabın «وأنا أودك من بعيد» sözü, okurun bildiği fiille | kitabın fiiliyle: أَوَدُّكَ |
+| 29 | Bir Günlük İş, 4. ve 6. | عَمَلُ يَوْمٍ وَاحِدٍ **ثَمَنُهُ** دِرْهَمٌ | ikinci mübtedâ; cümle ilk mübtedânın haberi | bedel-i iştimâl |
+| 30 | Bir Günlük İş, 12. | هَذَا كُلُّهُ مِنَ اللَّهِ | kitabın «قضاء وقدر من الله» sözünün ilk seviye için kısası | kitabın sözü aynen konsun |
+| 31 | Sadık Gelincik, 6. | vurdu ve gelincik öldü | kitapta olduğu gibi, tek cümleyle | ilk seviye için daha yumuşak söylensin |
+
 **En acil üç nokta:** 1 (iki hikâyemiz farklı söylüyor), 19 (üç hikâyeyi birden etkiliyor), 5 (vâv; bütün dizide aynı kural uygulanacak). Diğerlerinde A bir vecih olarak doğruysa metin değişmez.
