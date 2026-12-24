@@ -25,6 +25,7 @@ class Dabt:
     def __init__(self, words: List[Dict[str, Any]], rows: List[Dict[str, Any]], oracle: Oracle, skip: Sequence[str] = (), typed: Optional[List[str]] = None):
         self.W, self.R, self.q, self.skip = words, rows, oracle, set(skip)
         self.B = [b_of(x.get("w") or "") for x in words]
+        self.joined = -1
         self.typed = typed if typed is not None and len(typed) == len(self.B) else None
 
     # ── what stands at a place
@@ -163,6 +164,29 @@ class Dabt:
                     return
             self.put(i, u, "raf", "kanaIsm" if kana else "fail", "ibn")
 
+    def kunya(self, i: int) -> None:
+        """«قَالَ أَبُو يُوسُفَ وَمُحَمَّدٌ»: a name joined to a kunya follows its first word, not the word beside it."""
+        m, j = re.search("^([وف]?)([ء-ي]{3,})$", self.B[i]), i - 1
+        if not m or j < 1 or self.end(i) or m[2].startswith("ال"):
+            return
+        if not m[1]:
+            if self.B[j] != "ثم" or self.end(j):
+                return
+            j -= 1
+        o = self.o(i)
+        e = re.search("([\u064d\u064e\u0650])(\u0651?)$", o)
+        if not e or j < 1:
+            return
+        if t("^ال[ء-ي]{2}", self.B[j]) and j > 1 and not self.end(j):
+            j -= 1
+        raf = not self.end(j) and (t("^[وف]?(?:أبو|أخو)$", self.B[j - 1]) or t("^[وف]?ابن$", self.B[j - 1]) and self.o(j - 1).endswith("\u064f"))
+        if not raf and self.joined != j:
+            return
+        if not self.q.ask("nameLex", m[2]) and self.propn(o[2:] if m[1] else o) is not True:
+            return
+        self.joined = i
+        self.put(i, o[:-len(e[0])] + ("\u064c" if e[1] == "\u064d" else "\u064f") + e[2], "raf", "atf", "kunya")
+
     def forms(self, i: int) -> None:
         b, p = self.B[i], self.B[i - 1] if i > 0 and not self.end(i) else ""
         if b == "فرق" and t("^[وف]?لا$", p):
@@ -181,5 +205,5 @@ class Dabt:
                 continue
             if i > 0:
                 d.nasb(i)
-            for f in (d.tajrid, d.ghayr, d.idafa, d.basmala, d.wallah, d.ibn, d.forms):
+            for f in (d.tajrid, d.ghayr, d.idafa, d.basmala, d.wallah, d.ibn, d.kunya, d.forms):
                 f(i)
