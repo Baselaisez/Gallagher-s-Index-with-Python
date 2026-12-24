@@ -68,6 +68,7 @@ class Entry:
     wazn: Optional[str] = None
     alts: Optional[List["Entry"]] = None
     twin: Optional["Entry"] = None
+    common: Optional["Entry"] = None   # v380-RUL (d): the common noun that has the unmarked word
 
 
 @dataclass(frozen=True)
@@ -215,6 +216,20 @@ class NounLexicon:
                 v.twin = v.alts = None
                 self.index[b] = t
 
+    def common380(self) -> None:
+        """The page's v380-RUL (d): a name of at most five glossaries that is a common noun with «ال» (الْفَتْح the man, فَتْح; vowel for vowel, not الصِّدِّيق) gives the UNMARKED
+        word to that noun, when ten times as many glossaries hold it."""
+        for b, v in self.index.items():
+            if v.pos != "propn" or not b.startswith("ال"):
+                continue
+            c = self.index.get(b[2:])
+            if c is None or c.via_plural or not re.match("noun|adj", js_str(c.pos or "")):
+                continue
+            names = self._held.get(b + "|" + nfc(js_str(v.lemma)), [0, 0])[0]
+            if names <= 5 and self._held.get(b[2:] + "|" + nfc(js_str(c.lemma)), [0, 0])[1] >= 10 * max(1, names) \
+                    and re.sub("^[اٱ]ل\u0652?", "", nfc(js_str(v.lemma))) == nfc(js_str(c.lemma)):
+                v.common = c
+
     def _held378(self, word: Any, lex: str, rec: Entry, story: Any) -> None:
         b = letters(js_str(word))
         if not b:
@@ -361,6 +376,7 @@ class NounLexicon:
             lx.add_story(st)
         lx.majority373()
         lx.order378()
+        lx.common380()
         lx.gloss378()
         if istilah is not None:
             lx.feed_istilah(istilah)
@@ -381,6 +397,8 @@ class NounLexicon:
             r = self._memo[key]
             return replace(r) if (r is not None and r.via_dual) else r
         r = self._plain0(key)
+        if r is not None and r.common is not None and not re.search("[\u064b-\u0652\u0670]", key):
+            r = r.common   # v380-RUL (d)
         if r is not None and r.alts and not r.via_plural and re.match("[وفبك]?ال", strip_ar(key)) and nfc(js_str(r.lemma)) == "مِثْل":
             r = next((a for a in r.alts if nfc(js_str(a.lemma)) == "مَثَل"), r)   # (v378-FIX) مِثْل takes no article: «الْمَثَلُ» is the proverb
         if r is not None and not r.via_plural and not r.via_dual:

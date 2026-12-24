@@ -28540,6 +28540,34 @@ print(json.dumps(bad))`], { cwd: path.resolve(__dirname, '..'), input: JSON.stri
     if (J(r.c) !== J(['عَادَى/majzum', 'عَادَى/majzum', 'أَدْخَلَ/mudari', 'أَحْسَنَ/mudari', 'أَكْرَمَ/mudari', 'أَرْسَلَ/mudari'].map(n)) || r.c0.some(x => !/mazi$/.test(x)) || J(r.k) !== J(r.k0) || r.k[0] !== n('أَعَادَ/mazi')) throw new Error('لم: ' + J(r));
     if (r.b !== 'jarr,nat,true') throw new Error('الثاني: ' + J(r));
   });
+  await check('v380-RUL — four readings the grown shelf had lost: a name of few glossaries that is a common noun with «ال» gives the UNMARKED word to that noun («الفتح» is فَتْح, not the man الْفَتْح); bare «أبا» is أَب in naṣb («وَارْفَعْ بِوَاوٍ وَانْصِبَنَّ بِالْأَلِفْ», the Alfiyya), never أَبَى; a verb on فَعُلَ takes no object («وَلَا يَتَعَدَّى الْبَتَّةَ», al-Mumtiʿ l. 1019), so «يقربه» is يُقَرِّبُهُ; the marked and the plain words stay, and each switch gives the older reading', async () => {
+    const r = await page.evaluate(() => { const N = s => String(s || '').normalize('NFC'), o = {}, cl = () => { RootFinder._fcMemo && RootFinder._fcMemo.clear(); RootFinder._memo.clear(); RootFinder._nfcMemo136 && RootFinder._nfcMemo136.clear(); };
+      const L = w => N((RootFinder.find(w) || {}).lemma), M = w => N((RootFinder.nounFromCorpus(w) || {}).lemma), idx = RootFinder._nouns;
+      const sw = (k, g, re) => { const was = RootFinder[k]; RootFinder[k] = true; if (re) RootFinder._nouns = null; cl(); try { return g(); } finally { RootFinder[k] = was; if (re) RootFinder._nouns = idx; cl(); } };
+      const d = () => ['الفتح', 'بالفتح', 'الملك'].map(w => M(w) + '|' + L(w)), dk = () => ['الْفَتْحُ', 'الصديق', 'المثنى', 'الحسن', 'فتح'].map(M), e = () => ['أبا', 'وأبا'].map(L), ek = () => ['أبى', 'أباه', 'أب'].map(L), f = () => ['يقربه', 'يبعدها'].map(L), fk = () => ['يقرب', 'يبعد', 'يكرمه', 'يقربون'].map(L);
+      RootFinder.nounIndex(); cl(); o.d = d(); o.dk = dk(); o.d0 = sw('offCommon380', d, 1); o.dk0 = sw('offCommon380', dk, 1); o.e = e(); o.ek = ek(); o.e0 = sw('offAba380', e); o.ek0 = sw('offAba380', ek); o.f = f(); o.fk = fk(); o.f0 = sw('offFaula380', f); o.fk0 = sw('offFaula380', fk);
+      o.v = ['وإن أبا بكر وعمر منهم', 'يبنى على الفتح'].map(t => DabtEngine.vowel(t, 'full').words.map(x => N(x.out)).join(' ')); return o; });
+    const J = JSON.stringify, n = a => a.map(x => x.normalize('NFC')), same = (a, b) => J(a) === J(n(b));
+    if (!same(r.d, ['فَتْح|فَتْح', 'فَتْح|فَتْح', 'مَلِك|مَلِك']) || !same(r.d0, ['الْفَتْح|', 'الْفَتْح|', 'الْمَلِك|']) || J(r.dk) !== J(r.dk0) || !same(r.dk.slice(0, 2), ['الْفَتْح', 'الصِّدِّيق'])) throw new Error('الفتح: ' + J(r));
+    if (!same(r.e, ['أَب', 'أَب']) || !same(r.e0, ['أَبَى', 'أَبَى']) || J(r.ek) !== J(r.ek0)) throw new Error('أبا: ' + J(r));
+    if (!same(r.f, ['قَرَّبَ', 'أَبْعَدَ']) || !same(r.f0, ['قَرُبَ', 'بَعُدَ']) || J(r.fk) !== J(r.fk0)) throw new Error('يقربه: ' + J(r));
+    if (!same(r.v, ['وَإِنَّ أَبَا بَكْرٍ وَعُمَرَ مِنْهُمْ', 'يُبْنَى عَلَى الْفَتْحِ'])) throw new Error('harakat: ' + J(r));
+  });
+  await check('v380-RUL — a row read as a noun shows the noun: «رأيت الأسد» typed bare is أَسَد, «aslan», and no longer the verb سَادَ that shares its letters, and the note says «another root» where the roots differ; a bare «يجب» with no governor of jazm is يَجِبُ (وَجَبَ), not أَجَابَ\'s shortened «يُجِبْ»; «لم يصل», «تسع» and the first person stay, and each switch gives the older reading', async () => {
+    const r = await page.evaluate(() => { const N = s => String(s || '').normalize('NFC'), o = {}, cl = () => { RootFinder._fcMemo && RootFinder._fcMemo.clear(); RootFinder._memo.clear(); }, T = ['رأيت الأسد', 'هذا نحو جديد', 'كتبت التنوين', 'رأيت الفعل'];
+      const row = (t, i) => SentenceAnalyzer.analyze(t)[i], g = () => T.map(t => { const x = row(t, 1); return [N(x.lemma), x.root, x.kind].join('|'); }), sw = (K, k, f) => { const was = K[k]; K[k] = true; cl(); try { return f(); } finally { K[k] = was; cl(); } };
+      const keep = () => [['قال زيد', 0], ['أكل الرجل', 0], ['فتح الباب', 0]].map(([t, i]) => { const x = row(t, i); return N(x.lemma) + '|' + x.kind; });
+      cl(); o.g0 = sw(SentenceAnalyzer, 'offIsm380', g); o.k0 = sw(SentenceAnalyzer, 'offIsm380', keep); o.g = g(); o.k = keep(); const a = row(T[0], 1), b = row(T[3], 1); o.tr = (a.gloss || {}).tr; o.note = a.notes.map(x => x.en + ' ' + x.tr).join(' '); o.note2 = b.notes.map(x => x.en).join(' ');
+      const F = w => { const x = RootFinder.fromCorpus(w); return x ? N(x.lemma) + '/' + x.cell.tense : '-'; }, G = w => { const x = RootFinder.find(w); return x ? N(x.lemma) + '/' + (x.cell || {}).tense : '-'; }, h = () => ['يجب', 'ويجب', 'يصل', 'يستحل'].map(G), hk = () => ['تسع', 'أحد', 'أسد', 'أصل', 'يكتب', 'يُجِبْ'].map(F).concat(N((RootFinder.fromCorpus('يصل', 'mudari') || {}).lemma)); o.h = h(); o.hk = hk(); o.h0 = sw(RootFinder, 'offJazm380', h); o.hk0 = sw(RootFinder, 'offJazm380', hk);
+      o.five = [['جاء أبوه', 1], ['قال أبو زيد', 1], ['رأيت أخاه', 1], ['عن أبي بن كعب', 1], ['قال أبو بكر', 1]].map(([t, i]) => N(row(t, i).lemma));
+      o.v = DabtEngine.vowel('يجب الإدغام', 'full').words.map(x => N(x.out)).join(' '); return o; });
+    const J = JSON.stringify, n = a => a.map(x => x.normalize('NFC')), same = (a, b) => J(a) === J(n(b)), lem = a => a.map(x => x.split('|')[0]);
+    if (!same(lem(r.g), ['أَسَد', 'نَحْو', 'تَنْوِين', 'فِعْل']) || !same(lem(r.g0), ['سَادَ', 'حَوَى', 'نَوَى', 'فَعَلَ']) || r.g.some(x => !/\|noun/.test(x)) || J(r.k) !== J(r.k0) || r.tr !== 'aslan') throw new Error('the noun: ' + J(r));
+    if (!/another root/.test(r.note) || !/başka kökten/.test(r.note) || /noun from that root/.test(r.note) || !/noun from that root/.test(r.note2)) throw new Error('the note: ' + J([r.note, r.note2]));
+    if (!same(r.h, ['وَجَبَ/mudari', 'وَجَبَ/mudari', 'وَصَلَ/mudari', 'اسْتَحَلَّ/mudari']) || r.h0.some(x => !/\/majzum/.test(x)) || J(r.hk) !== J(r.hk0)) throw new Error('the jussive: ' + J(r));
+    if (!same(r.five.slice(0, 3), ['أَب', 'أَب', 'أَخ']) || r.five.slice(3).some(x => x === 'أَب'.normalize('NFC'))) throw new Error('the five nouns: ' + J(r.five));
+    if (r.v !== 'يَجِبُ الْإِدْغَامُ'.normalize('NFC')) throw new Error('يجب: ' + r.v);
+  });
   // <<< v380-RUL END
   // >>> v489-LAB BEGIN
   await check('v489-LAB — the count under the inna, hadhf and wujuh labs stands on EVERY drawing: a remembered count is written after the panel, with a sentence, with a word of no use and with an empty line (before v489 it was wiped and «…» stayed for ever)', async () => {
