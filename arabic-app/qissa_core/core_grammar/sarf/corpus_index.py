@@ -495,7 +495,22 @@ class _Walk:
         def cell_of(v: VerbEntry) -> Optional[Cell]:
             c = self._cell(v, p.exact)
             return None if c is None or c.dual else c      # the weight never hands a word to a dual: عَدَا is no عِدَا
-        return self._heavier(hit, cell_of)
+        return self._plain_verb_of_the_speaker(hit, p, cell_of) or self._heavier(hit, cell_of)
+
+    def _plain_verb_of_the_speaker(self, hit: VerbHit, p: Pass, cell_of: Callable[[VerbEntry], Optional[Cell]]) -> Optional[VerbHit]:
+        """«وأشهد أن محمدا رسول الله» typed bare (v381-HOM, the page's ``one381``): «أشهد» is the speaker's present of شَهِدَ and the past أَشْهَدَ alike. Between two verbs
+        of ONE root in these two cells the plain one takes the word when the shelf writes the Form IV three to five times and the plain verb five times as often."""
+        told, cell = self.weight.of(hit.entry), hit.cell
+        if p.name != "letters" or not 2 < told <= 5 or (cell.tense, cell.i) != ("mazi", 0) or not cell.form.startswith("\u0623\u064e") or _VOWEL_OR_SUKUN.search(self.w0):
+            return None
+        best, need = None, max(self.weight.COMMON, 5 * told)
+        for v in self.verbs:
+            if v is hit.entry or self.weight.of(v) < need or not v.root or v.root != hit.entry.root:
+                continue
+            c = cell_of(v)
+            if c is not None and (c.tense, c.i) == ("mudari", 12):
+                best, need = VerbHit(v, c), self.weight.of(v)
+        return best
 
     def _mood_of_a_common_verb(self, hit: VerbHit) -> VerbHit:
         """«أُرِيدُ أَنْ أَذْهَبَ»: whole, the past of a rare أَذْهَبَ; but for its mood vowel, the present of ذَهَبَ — «فَيُبْدِلُ مِنَ الضَّمَّةِ فَتْحَةً» (ʿIzzī L83)."""
