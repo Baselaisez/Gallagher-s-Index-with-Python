@@ -72,7 +72,7 @@ function closure(src, phases, skip){
   const ends = new Map(), find = (M, fn) => { const k = fn.start + '-' + fn.end; if (fn.m0 === undefined) return M.get(k); if (!ends.has(M)) { const E = new Map(); for (const x of M.keys()) { const [a, b] = x.split('-').map(Number); if (!E.has(b)) E.set(b, []); E.get(b).push([a, x]); } ends.set(M, E); }
     const h = (ends.get(M).get(fn.end) || []).find(([a]) => a >= fn.m0 && a <= fn.start); return h && M.get(h[1]); };
   const covered = (f, pos) => f.un.some(un => !un.some(([s, e]) => pos >= s && pos < e)), starts = S.map(n => n.start), at = p => { let lo = 0, hi = S.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (starts[m] <= p) lo = m; else hi = m - 1; } return lo; };
-  /* the shelf's skeleton is drawn while the code loads */ const SEED = ['renderLibrarySkeleton', 'Late374'];
+  /* the shelf's skeleton is drawn while the code loads; the copy measured here has no packs, the hosted one does (v375-WEB: Pack375 opens them) */ const SEED = ['renderLibrarySkeleton', 'Late374', 'Pack375'];
   const core = new Map(), q = [], add = (i, w) => { if (!core.has(i)) { core.set(i, w); q.push(i); } }, nm = i => declared(S[i])[0] || '@' + src.slice(S[i].start, S[i].start + 50).replace(/\s+/g, ' ');
   for (const [k, f] of ran) { const [s, e] = k.split('-').map(Number), i = at(s); if (e <= S[i].end) add(i, 'ran ' + (f.n || '(anonymous)')); }
   SEED.forEach(n => tops.has(n) && add(tops.get(n), 'the skeleton'));

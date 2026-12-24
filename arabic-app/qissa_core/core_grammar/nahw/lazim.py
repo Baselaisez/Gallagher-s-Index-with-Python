@@ -190,6 +190,8 @@ class TransitivityLedger:
             n, obj, doer, dit, both = n + 1, obj + x.obj, doer + x.doer, dit + x.dit, both + (x.both or 0)
         return Counts(n, obj, doer, dit, both)
 
+    WIDE381 = 3
+
     @staticmethod
     def faula(lemma: Any) -> bool:
         """(v378-FIX, ``LazimEngine.faula``) the measure فَعُلَ is never transitive (Ibn ʿAqīl 3:126, p. 804)."""
@@ -202,7 +204,7 @@ class TransitivityLedger:
         if o.obj >= 1 and o.obj >= 2 * o.doer:
             return True
         w = o.obj + o.both   # (v378-FIX, LazimEngine.both378) the object behind the noun doer witnesses for the verb, not against it
-        return w >= 2 and w >= 2 * (o.doer - o.both)
+        return w >= 2 and w >= self.WIDE381 * (o.doer - o.both)   # (v488, LazimEngine.wide381) three to one: «قَدِمَ الْكُوفَةَ» must not give «قَدِمَ صَدِيقُكَ» an object
 
     def takes_object(self, lemma: Any, exclude: Optional[str] = None) -> bool:
         if self.faula(lemma):

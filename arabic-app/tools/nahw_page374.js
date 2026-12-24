@@ -2,7 +2,7 @@
 // (qissa_core/core_grammar/nahw/nahw374.py, kalima374.py):
 //   node tools/nahw_page374.js qissa_core/tests/fixtures/nahw374_page.json     the probes and every fifth shelf sentence, with its marks and without: each one a rule speaks in, and some it is silent in.
 // The facts of a word are written once, less those that are empty; `at` holds what the rules said of it.
-const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
+const { chromium } = require('playwright-core'); const fs = require('fs'); const path = require('path');
 const PROBES = fs.readFileSync(path.join(__dirname, 'nahw_probes374.txt'), 'utf8').split('\n').map(x => x.trim()).filter(x => x && !x.startsWith('#'));
 const RUN = `((PROBES, step) => { const A = SentenceAnalyzer.analyze, list = PROBES.map(s => ['probe', s]); let k = 0;
   for (const st of STORIES) for (const c of st.chapters || []) for (const s of c.sentences || []) { if (k++ % step) continue; const x = (s.tokens || []).map(t => ((t.s && t.s.full) || '') + (t.p || '')).join(' ').normalize('NFC'); list.push([st.id + ' ' + c.n + ':' + s.id, x]); list.push([st.id + ' ' + c.n + ':' + s.id + ' bare', stripAr(x)]); }

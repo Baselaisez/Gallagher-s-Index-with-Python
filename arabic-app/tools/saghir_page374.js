@@ -1,7 +1,7 @@
 // v374-QWD — the page's record of Saghir374 (more of al-Raḍī's and Ibn ʿAqīl's diminutive and nisba) for its Python twin.
 //   node tools/saghir_page374.js OUT.json [--every N]     N = 1: every noun of the glossaries, vowelled and bare (SAGHIR374=OUT.json python3 -m unittest
 //   qissa_core.tests.test_saghir374); the default writes the fixture (every 12th word + the books' own).
-const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
+const { chromium } = require('playwright-core'); const fs = require('fs'); const path = require('path');
 const BOOK = 'صِلِّيَان عَبَوْثَرَان قَرَعْبَلَانَة مَاء سِقَايَة تَرْقُوَة عَفَنْجَج مَنْجَنِين عَطَوَّد حَبَنْطَى أجمال عبقري سَمَاء كِسَاء عَطَاء قَضَاء إِدَاوَة قَلَنْسُوَة مُقْشَعِرّ مُحْرَنْجِم اِحْرِنْجَام اِفْتِقَار اِنْطِلَاق اِسْتِخْرَاج اِضْطِرَاب قَمَحْدُوَة سُلَحْفَاة طُمَأْنِينَة قُشَعْرِيرَة عَنْتَرِيس مَنْجَنِيق خَنْشَلِيل عَيْضَمُوز جَحَنْفَل عَجَنَّس عَنْكَبُوت إِبْرَاهِيم إِسْمَاعِيل مُدَحْرِج مُقَوَّم مُقَدِّم مُنْطَلِق مُسْتَنْكَر اِتِّفَاق الْتِقَاء تَأَوُّل رَايَة آيَة غَايَة شَاء اِثْنَان شَقَاوَة بَعْلَبَكّ الْفَرَائِض مَسَاجِد أَنْصَار كِتَاب عُصْفُور رَجُل مُرْتَضَى'.split(' ')
   .concat(['تَأَبَّطَ شَرًّا', 'ابْنُ الزُّبَيْرِ', 'أَبُو بَكْرٍ', 'عَبْدُ الْأَشْهَلِ', 'عَبْدُ الْقَيْسِ', 'امْرُؤُ الْقَيْسِ', 'غُلَامُ زَيْدٍ', 'رجل صالح']);
 (async () => {
