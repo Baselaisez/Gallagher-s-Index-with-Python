@@ -22,7 +22,8 @@
    "line": "1.1",
    "tr": "Bir hırsız bir eve girdi; evde bir adam vardı.",
    "draw": "The wooden door of a poor house stands open at night; moonlight falls through it on a bare clean floor, four empty walls and one folded mat.",
-   "leave_out": "no thief, no sleeper, no shape under the mat, no shadow of anybody in the doorway"
+   "leave_out": "no thief, no sleeper, no shape under the mat, no shadow of anybody in the doorway",
+   "mark": "signature-like mark at the lower edge, cut off (lower right, y about 709)"
   },
   "sahl-al-dhib-wa-al-qaws": {
    "level": 1,
@@ -58,7 +59,8 @@
    "tr": "Fil, Mekke'nin önünde durdu.",
    "draw": "One huge grey elephant has stopped at the mouth of a dry rocky valley and will not go on, ears wide, one foot half lifted, a plain red cloth on its back. The valley before it is empty and quiet.",
    "leave_out": "no Kaaba, no town, no army, no rider, nothing falling from the sky",
-   "agreed": "by the coordinator, 23 Dec 2026; the owner is told and may change it"
+   "agreed": "by the coordinator, 23 Dec 2026; the owner is told and may change it",
+   "mark": "signature-like mark at the lower edge, cut off (lower left, y about 713)"
   },
   "hud-wa-aad": {
    "level": 1,
@@ -72,7 +74,8 @@
    "line": "2.7",
    "tr": "Bunun üzerine Mûsâ onlar için koyunları suladı.",
    "draw": "A desert well with a stone trough full of water; a flock of sheep drinks along it, a wooden bucket stands on the rim, one large tree gives shade to the side. Late afternoon.",
-   "leave_out": "no shepherd, no staff"
+   "leave_out": "no shepherd, no staff",
+   "mark": "signature-like mark at the lower edge, cut off (a row of faint dark marks, lower left, y about 703)"
   },
   "musa-wa-bani-israil": {
    "level": 1,
@@ -122,7 +125,8 @@
    "line": "2.8",
    "tr": "Deve topraktan yer, sudan içerdi.",
    "draw": "One very large pale she-camel lowers her head to drink at a spring in a sandstone valley; tall smooth red cliffs behind, with plain square doorways cut into them. Clear day.",
-   "leave_out": "no rope or saddle on her, no wound, no copy of a real monument"
+   "leave_out": "no rope or saddle on her, no wound, no copy of a real monument",
+   "mark": "signature-like mark at the lower edge, cut off (a row of faint marks, lower left, y about 695)"
   },
   "sulayman-wa-al-hudhud": {
    "level": 1,
@@ -390,13 +394,20 @@
    "step": 2,
    "what": "the serial, episode 3 first, the other nine with it as reference",
    "stories": 10,
-   "credits_at_most": 4085
+   "credits_at_most": 4085,
+   "done": "2026-12-23: ten pictures, 1,434 credits; none thrown away"
+  },
+  {
+   "step": "2b",
+   "what": "with the rest of the credits: the second serial (rihla-01 to 10) and six tales of level 2, chosen by level and order, not by a count of readers",
+   "stories": 16,
+   "done": "2026-12-23: sixteen pictures, 1,710 credits by the counter (two were charged 190 instead of 95, at the same settings); rihla-04 and rihla-09 thrown away. The prompts really sent are in content/scenes.json."
   },
   {
    "step": 3,
-   "what": "level 2, not asked for yet",
-   "stories": 23,
-   "credits_at_most": 4378
+   "what": "level 2, the rest: not asked for yet; without the six of step 2b",
+   "stories": 17,
+   "credits_at_most": 3247
   }
  ],
  "serial": {
@@ -424,5 +435,17 @@
  },
  "no_picture": {
   "tabaqat-lastu-bi-khalifat-allah": "four lines of speech, no scene of its own: it keeps its drawn cover"
+ },
+ "not_used": {
+  "rihla-04-al-sahn": "id 134Zpg37jOLEdauKKyWO: a mosque with a dome and a minaret, made up, stands over the lane of Damascus. Another time: say «no minaret, no dome».",
+  "rihla-09-rajul-min-sabta": "id SvxjFLMUEOqnrl01qikJ: two lines of false letters in the lower right corner."
+ },
+ "price_rule": "Plan with the highest price ever quoted (191 plain, 433 with a reference), send in twos, read the counter between. Step 2 passed its limit by 144 credits because it did not. After 23 Dec 2026 nothing is made before the owner gives new credits in his own words.",
+ "marks_cut_off": {
+  "ashab-al-kahf": "signature-like mark at the lower edge, cut off (lower left, y about 690 of 720)",
+  "sahl-al-naim-wa-al-liss": "signature-like mark at the lower edge, cut off (lower right, y about 709)",
+  "ashab-al-fil": "signature-like mark at the lower edge, cut off (lower left, y about 713)",
+  "musa-fi-madyan": "signature-like mark at the lower edge, cut off (a row of faint dark marks, lower left, y about 703)",
+  "salih-wa-al-naqa": "signature-like mark at the lower edge, cut off (a row of faint marks, lower left, y about 695)"
  }
 }
